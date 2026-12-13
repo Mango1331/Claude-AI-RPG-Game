@@ -1,6 +1,8 @@
 # Avereth – Fachplan großer User29-Verbesserungspatch
 
-**Status: Fachplan, keine Implementierungsfreigabe.** Erstellt am 12./13.12.2026 von Claude im Auftrag „Avereth – Fachplan großer User29-Verbesserungspatch“, einschließlich der „Ergänzung zu P03“. Es gibt keine Produktänderung, keine Änderung am Entwicklungsbranch, keine Versionsanhebung, keine Installation, keine Modellanfrage und keine Produktfreigabe. Im Plan beschriebene Regeln sind **geplant**. Sie gelten erst als Produktkanon, wenn der Nutzer sie freigibt, sie umgesetzt und abgenommen sind. GPT prüft diesen Plan als Nächstes.
+**Status: Fachplan, keine Implementierungsfreigabe.** Erstellt am 12./13.12.2026 von Claude im Auftrag „Avereth – Fachplan großer User29-Verbesserungspatch“, einschließlich der „Ergänzung zu P03“. Es gibt keine Produktänderung, keine Änderung am Entwicklungsbranch, keine Versionsanhebung, keine Installation, keine Modellanfrage und keine Produktfreigabe. Im Plan beschriebene Regeln sind **geplant**. Sie gelten erst als Produktkanon, wenn der Nutzer sie freigibt, sie umgesetzt und abgenommen sind.
+
+**Stand 13.12.2026 nach GPT-Gegenreview (§14):** Plan grundsätzlich angenommen. Die Präzisierungen GPT-FP01 bis GPT-FP09 sowie §14.3 und §14.4 sind in die betroffenen Abschnitte eingearbeitet, jeweils mit dem Vermerk „GPT-FPnn“. Der Änderungsnachweis steht in [§15](#15-änderungsnachweis-zum-gpt-gegenreview). Umfang (34 Punkte), E1–E7 und die Rückstellung von P03 bleiben unverändert. Weiterhin keine Implementierungsfreigabe.
 
 **Grundlagen:** [User29-Runordner](../testrun_10b/user-20261212-092111-287/README.md) mit [GPT-Review 01](../testrun_10b/user-20261212-092111-287/REVIEW.md), [GPT-Review 02](../testrun_10b/user-20261212-092111-287/REVIEW_02.md), [Claude-Runreview](../testrun_10b/user-20261212-092111-287/CLAUDE_RUNREVIEW.md), [Claude-Gegenreview](../testrun_10b/user-20261212-092111-287/CLAUDE_GEGENREVIEW.md) und [Patchvormerkung U28-02-R1](../testrun_10b/user-20261212-092111-287/PATCH_VORMERKUNG.md). Dazu der [User28-Runordner](../testrun_10b/user-20261212-025145-287/README.md) mit [Review 01](../testrun_10b/user-20261212-025145-287/REVIEW.md), [Review 02](../testrun_10b/user-20261212-025145-287/REVIEW_02.md) und dem [Umsetzungsbericht der User28-Korrekturen](../testrun_10b/user-20261212-025145-287/UMSETZUNG_KORREKTUREN.md). Außerdem [Arbeitsweise](../01_ARBEITSWEISE_GPT_CODEX.md), [Design-Kanon](../02_DESIGN_KANON.md), [Projektstand](../03_AKTUELLER_PROJEKTSTAND.md), [Ideenregister](../ideenregister/REGISTER.md) und `avereth-engine/docs/TESTS.md` am Entwicklungsbranch.
 
@@ -31,6 +33,8 @@ P-Kennungen (P01–P35) sind lokale Auswahlkennungen dieses Patches, keine Regis
 11. [Abdeckungsmatrix P01–P35](#11-abdeckungsmatrix-p01p35)
 12. [Registerzuordnung](#12-registerzuordnung)
 13. [Grenzen dieses Plans](#13-grenzen-dieses-plans)
+14. [GPT-Gegenreview – 13.12.2026](#14-gpt-gegenreview--13122026)
+15. [Änderungsnachweis zum GPT-Gegenreview](#15-änderungsnachweis-zum-gpt-gegenreview)
 
 ---
 
@@ -62,7 +66,7 @@ P-Kennungen (P01–P35) sind lokale Auswahlkennungen dieses Patches, keine Regis
   7. AP5 HUD;
   8. AP6 Brett;
   9. eine Release-Abnahme am Abschlussstand (§7, §9).
-- **Nutzerentscheidungen:** Für die Umsetzung ist **keine** weitere Nutzerentscheidung zwingend erforderlich (§10). Die Festlegungen, die der Plan selbst trifft, sind gekennzeichnet und von GPT prüfbar. Dazu gehören XP und Beute bei NPC-Hilfe, der Ort der Abholung verwahrter Anteile und die Standardposition von Begleitern.
+- **Nutzerentscheidungen:** Für die Umsetzung ist **keine** weitere Nutzerentscheidung zwingend erforderlich (§10). Die Festlegungen, die der Plan selbst trifft, sind gekennzeichnet und von GPT prüfbar. Dazu gehören XP und Beute bei NPC-Hilfe, der Ort der Abholung verwahrter Anteile und die Standardposition von Begleitern. Nach dem GPT-Gegenreview sind F3, F6, F8 und F10 präzisiert (§10, §15).
 
 ---
 
@@ -202,7 +206,8 @@ Eine Wegwerfkopie von `e8f4cf8c` (nicht committet, kein Branch, keine Modellanfr
 - **Vorbereitung ohne Mehrkosten:**
   - P06 führt die Trennung zwischen Linie (Geometrie) und Gruppenteilnahme an genau den Stellen ein, die ein Helfer berührt.
   - Ein späteres P03 kann darauf aufbauen.
-  - Diese Trennung ist so zu schreiben, dass die Solokämpfe ohne Helfer bitgleich bleiben. Der Batch-Korpus muss für Kämpfe ohne Helfer unverändert sein (§9).
+  - Diese Trennung ist so zu schreiben, dass **P06** an Kämpfen ohne Helfer nichts ändert.
+  - Der Schutztest ist **AP-spezifisch** (GPT-FP02): Er vergleicht den Stand nach P06 mit dem unmittelbar vorherigen Stand (nach P01/P02/P04/P05) und beschränkt sich auf Ereignisse und Mechanik der Kämpfe ohne Helfer. Beabsichtigte Solokampfabweichungen aus P01, P02, P04, den Ressourcen (P14/P15), der Identität und den Texten sind davon nicht betroffen. Ein Gesamt-Batch-Gleichheitsnachweis gegen die AP0-Basis wird nicht verlangt (§9.4).
 - **Wiederaufnahme** nur mit ausdrücklichem Nutzerbeschluss, sinnvoll nach einem Spieltest mit P01/P02/P04–P06. Dann als eigener Patch mit:
   1. vollständiger Trennung von Geometrie und Gruppenlogik;
   2. Festlegung der Solo-Flucht- und Randregeln als Kampfregel;
@@ -215,8 +220,8 @@ Eine Wegwerfkopie von `e8f4cf8c` (nicht committet, kein Branch, keine Modellanfr
 Der Patch führt keine neue Architektur ein. Er stärkt fünf bestehende Linien:
 
 1. **Engine bucht, was sie entscheidet, und zwar einmal und mit stabiler Referenz.**
-   - Bezahlte Heilung (P11): bei Erfüllung der Leistung, gebunden an die Leistungsreferenz `service.granted`/`service.fulfilled`.
-   - Gildenverwahrung (P12): bei der Abgabe, an der Forderung `party.claim`.
+   - Bezahlte Heilung (P11): bei ausdrücklich sofortiger Behandlung im Kaufzug oder bei ausdrücklicher Einlösung eines gehaltenen Anspruchs, gebunden an eine eindeutige Kauf- und Einheitenkennung (`service.granted`/`service.fulfilled` über den bestehenden Weg `id`+`patient`).
+   - Gildenverwahrung (P12): bei der Abgabe, an der Forderung `party.claim`, im bestehenden Abrechnungspfad aus Bruttolohn und anschließender Verwahrungsbuchung (GPT-FP05).
    - Regeneration (P14/P15): bei Rast und Reise, mit Bruchteilsübertrag.
    - Passivannahme (P16): über den Befehl.
    - Jedes Mal folgt das Modell der gebuchten Zeile und erfindet keine eigenen Werte. Ein Extraktorwert für dieselbe Sache wird abgewiesen.
@@ -225,7 +230,7 @@ Der Patch führt keine neue Architektur ein. Er stärkt fünf bestehende Linien:
    - Das HUD misst nichts selbst.
 3. **Gleiche Linie für Gruppen und Helfer.**
    - P05 und P06 nutzen `startLine` und `addCombatant` mit Linie.
-   - Neu ist der Helferstatus `enc.helpers`. Er ist getrennt von `enc.participation`: Teilnahme an XP, Beute und Party gibt es nur für Party-Mitglieder.
+   - Neu ist der Helferstatus `enc.helpers`. Er ist getrennt von `enc.participation`: Teilnahme an XP, Beute und Party gibt es nur für Party-Mitglieder. In einem Helferkampf ohne Party erhält Alaric einen gültigen eigenen Teilnahmeeintrag, weil der Bestand die Linie an `participation` koppelt (GPT-FP02).
 4. **Identität mit Beleg statt Namensgleichheit.**
    - P17 hebt die exakte Namensübereinstimmung und die bekannte ID auf dieselbe Belegstufe wie Kurznamen (ENT-323/333).
    - P17 verdrahtet `distinct_from` wieder.
@@ -272,6 +277,7 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
   - `needsTarget` für `closer` entfällt. Es bleibt nur auf der Linie gesetzt, wenn `projectedStep(enc,'pc','closer',null)` die Seitenwahl verlangt.
   - Die Vorschau ruft dieselben Funktionen auf wie die Buchung (`approachedBy`/`sceneStep` bzw. `projectedStep`). Sie zeigt etwa „rückt Späher (MEDIUM → SHORT) und Speerträger (LONG → MEDIUM) näher“.
   - Die Ziel-Auswahlliste bietet „(alle sichtbaren Gegner)“ als ersten Eintrag.
+  - **Präzisierung (GPT-FP01):** Die ganze Kette unterscheidet eine **bewusst fehlende** Bewegungsreferenz von einer gewählten: HUD-Auswahl, Validator und Composer, IR-Lowering, beide Vorschauen (vor und im Kampf) und die Engine-Ausführung. Eine explizit gerichtete Bewegung bleibt erhalten. Die Vorschau ist eine Projektion des aktuellen Zustands und keine Zusage für den Zustand nach den Zügen der Gegner.
 - **Grenzen/Schutz:**
   - Unbeteiligte neben den Gegnern bleiben stehen (bestehende Regel in `approachedBy`).
   - Keine Bewegung außerhalb taktischer Szenen: ohne taktische Anwesende kein gebuchter Schritt, nur Erzählung.
@@ -302,6 +308,7 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
   - Die Vorschau zeigt genau die Bänder und Getroffenen, die die Engine bucht.
 - **Lösung:**
   - IR-Felder: `move`, `move_target` (null erlaubt) und `target` als Anker plus `expected_band` sind schon vorhanden. Der Composer setzt `move_target` nur, wenn der Spieler eines wählt.
+  - **Lowering (GPT-FP01):** `lowerActionSelection` leitet heute bei Angriff mit Annäherung zwingend `move_target: s.approach ? s.target : null` ab (`action_input.js:79`) [C]. Künftig trägt die HUD-Auswahl ein eigenes Feld `move_target`. Ist das Feld vorhanden, gilt es, auch als `null` („bewusst ohne Ziel“). Fehlt es, gilt die bisherige implizite Referenz `s.target`. So bleiben ältere gespeicherte Auswahlen und Replays in ihrer Bedeutung, und die neue zielfreie Annäherung ist eindeutig.
   - Die Vorschau berechnet das Band nach dem Schritt mit `projectedStep(enc,'pc',dir,move_target)` statt mit `s.target`. Vor dem Kampf nutzt sie `approachedBy({move, moveTarget})`.
   - `expected_band` wird aus dieser Vorschau gesetzt.
   - Die Engine prüft weiter mit `singlePcAction`. Bei `BAND_LOST` bleibt die bestehende Meldung.
@@ -312,6 +319,7 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
 - **Tests:**
   - Rot/Grün: Flächenangriff mit Annäherung ohne Bewegungsziel (zwei Gegner in verschiedenen Bändern).
   - Ausdrückliches Bewegungsziel bleibt erhalten.
+  - Ältere Auswahl ohne Feld `move_target` wird wie bisher gelowert; neue Auswahl mit `move_target: null` bewegt ohne Ziel (GPT-FP01).
   - Vorschau gleich Ausführung (Getroffene und Bänder) vor und im Kampf.
   - Relevante Modern-Replays mit HUD-Kampfaktionen.
 - **Aufwand/Risiko:** S–M / gering bis mittel. Vorschau und Ausführung müssen dieselbe Funktion nutzen, sonst entsteht neue Abweichung.
@@ -326,7 +334,7 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
 - **Codepfade:** `engine.js:355–368` (Kommando-Mapping), `v4/scene_handles.js` (`sceneStep`), `combat.js:891–935` (`sprintAction`), `action_input.js:488` (Sprintknopf nur bei `state.encounter`).
 - **Ziel und festgelegte Regeln:**
   1. **Verfügbarkeit:**
-     - Außerhalb eines Kampfes nur, wenn mindestens ein **taktisches Ziel** anwesend ist. Das sind die anwesenden, sichtbaren, nicht toten Wesen mit Band, die `tacticalHere(state,{friendly:false})` liefert, oder ein ausdrücklich genanntes anwesendes Wesen nach der `sceneStep`-Regel.
+     - Außerhalb eines Kampfes nur, wenn mindestens ein **taktisches Ziel** anwesend ist. Das sind die anwesenden, sichtbaren, nicht toten Wesen mit Band, die `tacticalHere(state,{friendly:false})` liefert. Ein ausdrücklich genanntes Wesen ist nur Ziel, wenn es selbst diese Bedingungen erfüllt: Der Name umgeht die taktische Zulässigkeit nicht (GPT-FP01). Verdeckte oder unbeteiligte Wesen werden nie als Ziele markiert.
      - Kein Sprint für Reisen, Wege oder Personen ohne taktische Bedeutung. Dort bleibt es Erzählung, mit der Notiz „Kein taktisches Ziel: Laufen wird erzählt, nichts gebucht“.
   2. **Wirkung:**
      - Zwei Szenenschritte nach der P01-Regel (mit oder ohne Ziel), als ganze Handlung.
@@ -335,7 +343,8 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
   3. **Maximaler Restschritt:**
      - Höchstens zwei Bänder, nie über ENGAGED hinaus.
      - Erreicht schon der erste Schritt das Ziel, wird vor dem Kampf genau ein Schritt gebucht, mit der Notiz „Ein Schritt reicht bereits“. Außerhalb des Kampfes kostet das nichts. Im Kampf bleibt die bestehende Verweigerung `SPRINT_SHORT`.
-     - Ohne Ziel zählt der nächste Gegner. Der Sprint endet, sobald einer ENGAGED ist.
+     - Ohne Ziel zählt der nächste Gegner. Bei **Annäherung** ohne Ziel endet der Sprint, sobald einer ENGAGED ist. Beim **Zurückweichen** gilt diese Grenze nicht: zwei Schritte weg, höchstens bis LONG (GPT-FP01).
+     - Gibt es **keinen legalen Schritt**, findet kein Sprint statt: keine Buchung, kein Wechsel der Wahrnehmung, nur die Notiz mit dem Grund.
   4. **Wahrnehmung:**
      - Ein Sprint ist nicht leise. Sprintet Alaric auf Wesen zu, die ihn nicht bemerkt haben (`scene.awareness` ≠ `aware`), werden diese als `aware` gebucht, und zwar nur die Ziele des Sprints.
      - Ein nachfolgender Angriff ist damit kein Hinterhalt. Das verhindert die Lücke „ungesehen heransprinten und kritisch treffen“.
@@ -343,7 +352,7 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
      - Die Engine bucht beide Schritte vor der Erzählung. Ein Sprint ohne Angriff beginnt selbst keinen Kampf.
      - Reagiert ein Gegner in der Antwort mit einem Angriff, entsteht der Kampf wie heute aus seiner Festlegung, mit den Bändern **nach** dem Sprint.
      - Alarics Sprint war seine Handlung dieses Spielerzugs. Im eröffneten Kampf erhält er seinen ersten Zug regulär in der Initiativereihenfolge, ohne zusätzlichen freien Schritt.
-     - Steht schon ein Kampf bevor (`pending_combat`) oder läuft einer, gilt der bestehende Kampfsprint unverändert.
+     - Steht schon ein Kampf bevor (`pending_combat`) oder läuft einer, gilt der bestehende Kampfsprint unverändert. Eine bereits eröffnete `pending_combat`-Lage erhält durch den neuen Pfad **keinen** zusätzlichen kostenlosen Zug (GPT-FP01).
   6. **HUD:** Der Sprintknopf erscheint auch vor dem Kampf, wenn Regel 1 erfüllt ist, mit optionalem Ziel und Vorschau beider Schritte. Im Kampf bleibt er wie bisher.
 - **Lösung:**
   - Im Kommando-Mapping wird `sprint` ohne Kampf zu `{kind:'scene_sprint', dir, target}`.
@@ -361,6 +370,7 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
   - Sprint plus Angriff: verweigert.
   - Unbemerkte Ziele werden `aware`, danach kein Hinterhalt.
   - Kampfsprint unverändert, folgender Kampfbeginn mit den Bändern nach dem Sprint.
+  - GPT-FP01: Gegner auf SHORT und LONG gleichzeitig; Zurückweichen (zwei Schritte trotz ENGAGED-Gegner); Wesen ohne Bandangabe (Standard MEDIUM nach U28-03); Ziel in voller Deckung nach der bestehenden Sichtregel von `tacticalHere`; null legale Schritte (keine Buchung, keine Wahrnehmungsänderung); Sprint bei bereits offener `pending_combat`-Lage ohne Zusatzzug; Kampferöffnung nach dem Sprint.
   - Swipe und Regenerate verwerfen die Schritte.
   - HUD-Sichtbarkeit.
 - **Aufwand/Risiko:** M / mittel. Eine neue Kommandoart vor dem Kampf; Planner-Vertrag prüfen: „sprint“ ist im Vokabular, die Regel „nur im Kampf“ ändert sich (Modern-Replays).
@@ -376,20 +386,21 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
 - **Ziel und festgelegte Standardregel** (Formation und etablierte Lage zuerst, sonst sinnvoller Standard):
   1. `formation: 'rear'` → x = −1, wie bisher.
   2. `formation: 'front'` → einen Schritt vor Alaric in Richtung der Gegner, x = +1, höchstens bis zur Position des nächsten Gegners.
-  3. Ohne Formation und mit etabliertem Band ENGAGED oder SHORT zu Alaric oder ohne Band → **neben Alaric**, x = 0.
-  4. Ohne Formation und mit etabliertem Band MEDIUM oder LONG zu Alaric → **hinter Alaric** im etablierten Abstand, x = −Band. Der etablierte Abstand zu Alaric bleibt erhalten, ohne den Begleiter in die Gegnergruppe zu stellen.
-  5. Ein Begleiter, den die Erzählung im selben Zug ausdrücklich bei einem bestimmten Gegner festgelegt hat, steht bei diesem Gegner. Gemeint ist ein typisierter `position`-Beleg mit Bezug auf diesen Gegner.
+  3. Ohne Formation und ohne Band oder mit Band ENGAGED zu Alaric → **neben Alaric**, x = 0.
+  4. Ohne Formation und mit etabliertem Band SHORT, MEDIUM oder LONG zu Alaric → **auf Alarics Seite** im etablierten Abstand, x = −bandIndex (SHORT −1, MEDIUM −2, LONG −3). Gewählt wird nur die Seite; der bekannte Abstand wird nicht still verändert, insbesondere wird SHORT nicht zu ENGAGED (GPT-FP01).
+  5. Ein Begleiter steht nur dann bei einem bestimmten Gegner, wenn eine bestehende typisierte Lage das belegt und der Abstand zu Alaric damit verträglich ist. Das ist praktisch nur der Beitritt eines Helfers mit belegtem Nahkontakt zu diesem Gegner (P06). **Keine neue Positionssprache:** Die `position`-Zeile in `content/deltas.json` kennt nur `who`, `band` (Abstand zu Alaric) und `cover`, **keinen** Gegnerbezug [C], und bleibt so (GPT-FP01).
   - Gegner bleiben auf `+Band`.
-  - Dieselbe Regel gilt in `addCombatant`, wenn ein Mitglied während des Kampfes dazukommt. Der Schritt-5-Beleg gilt auch dort.
+  - Dieselbe Regel gilt in `addCombatant`, wenn ein Mitglied während des Kampfes dazukommt, dann **relativ zum aktuellen x von Alaric** (nicht zum Ursprung) und innerhalb der Liniengrenzen `lo`/`hi`. Stehen auf beiden Seiten Gegner, kommt der Begleiter auf die dem nächsten Gegner abgewandte Seite; ist dort kein Platz, auf das nächste zulässige x derselben Seite.
 - **Grenzen/Schutz:**
-  - Keine Seitenerkennung aus Prosa: Nur Formation und typisierte Positionszeilen zählen.
+  - Keine Seitenerkennung aus Prosa: Nur Formation, typisierte Bänder und belegter Nahkontakt (P06) zählen.
   - Keine neue Formation.
   - Spätere Bewegung, `lineTarget`, Schutz- und Taktikaufträge bleiben unverändert.
 - **Wechselwirkung:** P06 verwendet dieselbe Regel für Helfer. Die P03-Rückstellung ist davon unberührt.
 - **Tests:**
   - Rot/Grün: Begleiter auf MEDIUM steht nicht neben dem Gegner.
+  - Begleiter auf SHORT bleibt SHORT (x = −1), nicht ENGAGED.
   - `front` und `rear`.
-  - Beitritt während des Kampfes.
+  - Beitritt während des Kampfes relativ zu Alarics aktuellem x, auch nach Alarics Bewegung und am Linienrand.
   - Bestehende Party-Kampftests: Erwartungen nur dort ändern, wo die Startposition die fachlich gewollte Ursache ist; im Testkommentar begründen.
   - Batch- und Modern-Fälle mit Party-Kampf einzeln abnehmen.
 - **Aufwand/Risiko:** S / mittel. Klein im Code, aber jeder Party-Kampf beginnt anders; das erzeugt Replay-Abweichungen in den Party-Korpora.
@@ -409,13 +420,15 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
   - NPC-Entscheidung: der bestehende Entscheidungsaufruf für Einladungen in `party_actions.js` (`decision`).
 - **Ziel:** Ein anwesender NPC kann Alaric in **einem** Kampf beistehen:
   - **Ausdrückliche Absprache:** Alaric bittet um Hilfe (Freitext oder Party-Reiter „um Kampfhilfe bitten“). Der NPC entscheidet über den bestehenden NPC-Entscheidungsaufruf selbst: annehmen, ablehnen oder Bedingung. Kein Automatismus.
-  - **Autonome Teilnahme:** Die Antwort zeigt eine eigene Tat des NPC gegen Alarics Gegner oder eine nicht verneinte Zusage in eigenen Worten. Das ist die bestehende Haltung `ally` mit Beleg. Freundlichkeit oder bloße Anwesenheit genügen nie.
+  - **Autonome Teilnahme:** Die Antwort zeigt eine eigene Tat des NPC gegen einen Gegner **dieses** Konflikts oder eine nicht verneinte Zusage in eigenen Worten, die sich auf **diesen** Konflikt bezieht. Freundlichkeit oder bloße Anwesenheit genügen nie. Die bestehende Haltung `ally` allein genügt ebenfalls nicht (GPT-FP02): Ihr Leser akzeptiert eine allgemeine Zusage nach dem Muster `STANCE_PLEDGE` ohne Konfliktbezug (`world.js:887–906`) [C]. Eine ältere `ally`-Notiz ist keine neue Hilfe.
   - Der NPC kann ablehnen und sich jederzeit zurückziehen.
 - **Lösung:**
   1. **Helferstatus:**
      - `enc.helpers[id] = {from, to, via:'agreement'|'stance', evidence}`, getrennt von `enc.participation`.
      - `npcTurn` behandelt `participation[id] || helpers[id]` gleich für Zielwahl (`lineTarget`), Angriff, Bewegung und Flucht.
      - `participation` bleibt Party-Mitgliedern vorbehalten (XP-Anteile, Beute, Fortschritt, Gruppenbefehle).
+     - **PC-Teilnahme (GPT-FP02):** Im Bestand setzt `enc.line` auch `enc.participation` voraus: `initEncounter` setzt beide zusammen (`combat.js:216–224`), und das Kampfende liest die Teilnahme für Kontakte und Gruppenende (`combat.js:1448, 1464, 1501`) [C]. Ein Helferkampf ohne Party erhält deshalb `participation = {pc:{from:0}}`. Beim Übergang aus einem Solokampf übernimmt der PC-Eintrag die bisherige Leistung (`from:0` und `qualified`, wenn Alaric schon gekämpft hat), damit bereits verdiente XP (`pending_xp`) nicht verloren gehen. Der Helfer wird dadurch nicht Party-Arbeiter.
+     - **Besiegte Helfer (GPT-FP02):** Heute kommt jeder besiegte Kämpfer ohne Teilnahmeeintrag in `enc.defeated` (`combat.js:1259`) und zählt damit als Gegnersieg mit XP (`combat.js:1810, 1816`). Für Helfer gilt künftig `!participation[id] && !helpers[id]`. Ein toter oder bewusstloser Helfer ist kein Gegnersieg, keine XP-Quelle, keine Beutequelle (`v4/loot.js`) und kein Questfortschritt. Der Filter `!participation` in `endEncounterEvents` allein reicht nicht, weil Helfer absichtlich außerhalb der Teilnahme stehen.
   2. **Geometrie:**
      - Kampf mit Helfer heißt immer Linie. Beginnt der Kampf mit Helfer, erzeugt `initEncounter` die Linie (`startLine` mit dem Helfer als Linienmitglied nach der P05-Regel).
      - Tritt ein Helfer einem laufenden **Solokampf** bei, wird der Kampf einmalig auf die Linie überführt:
@@ -423,6 +436,9 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
        - der Helfer nach P05, bei einer Tat gegen einen bestimmten Gegner im Nahkampf an dessen Position;
        - `projectBands`.
      - Ab da gelten die Linienregeln (Flucht als Wurf, Rand) für den Rest dieses Kampfes. Das ist die bestehende Regel für Kämpfe mit Verbündeten.
+     - **Überführung einmalig und vollständig (GPT-FP02):** als ein Event bzw. Encounter-Schnappschuss im Turn-Record, der beim Fold genau so wieder entsteht. Erhalten bleiben aktuelle Bänder, Deckung, HP/MP/STA, Initiative und Rundencursor, bestehende Zusagen und Absprachen, bereits erzielte Siege, Log und RNG-Stand.
+     - Keine zweite Initiativeziehung für die bisherigen Kämpfer. Der Helfer erhält seinen Platz nach der bestehenden Beitrittsregel von `addCombatant`.
+     - Kein rückwirkender Schlag des Helfers: Die erzählte Tat, die den Beitritt belegt, ist Beitrittsgrund und wird nicht zusätzlich mechanisch ausgeführt. Seine erste mechanische Handlung ist sein nächster eigener Zug.
      - Solokämpfe ohne Helfer bleiben unverändert (§4.5).
   3. **Eigene Ressourcen:**
      - Der Helfer kämpft mit seinem eigenen Bogen (`combatantOf` aus seiner Entität; `materialise`, falls er noch keinen Bogen hat, wie bei Party-Mitgliedern).
@@ -433,10 +449,13 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
      - Eine Haltung `stand_down` mit Beleg in der Antwort.
      - Oder Alarics Flucht: Kampfende für Alaric; der Helfer bleibt am Ort, seine Werte bleiben gebucht.
      - Ein gegnerischer Seitenwechsel bleibt nur über die bestehende `hostile`-Haltung möglich.
+     - Bei Rückzug, Tod, Kapitulation, Alarics Flucht und Kampfende werden Ressourcen und Status des Helfers tatsächlich gebucht und persistiert. Er bleibt danach kein aktiver Kämpfer und ist nie Ziel von Gruppenbefehlen (GPT-FP02).
+     - **Kein hängendes Kampfende:** `terminal` prüft Kontakte über `participation` und `helpers`. Fällt der letzte Helfer aus und kämpft nur noch Alaric auf der Linie, endet der Kampf nach der bestehenden Linien-Endregel mit Alaric allein.
   5. **XP, Beute, Auftrag** (einfache Festlegung, keine Nutzerfrage nötig):
      - Der Helfer erhält **keinen** XP-Anteil und keinen Fertigkeitsfortschritt aus Alarics Kampf, keinen Beuteanteil und keine Forderung.
-     - Alaric erhält XP und Beute wie im Solokampf.
-     - Von Helfern besiegte Gegner zählen für Alarics Auftrag wie Siege von Party-Mitgliedern (bestehende Zählung über `enc.defeated`).
+     - „Alaric wie im Solokampf“ heißt nur: Der Helfer ist **kein zusätzlicher Teilungsempfänger** (GPT-FP02). Bei bestehender Party bleiben deren XP-Teilung und Ansprüche unverändert.
+     - Von einem Helfer besiegte Gegner zählen für Alarics Auftrag wie Siege von Party-Mitgliedern (bestehende Zählung über `enc.defeated`), aber nur, wenn der Helfer **in Alarics Begegnung** mitkämpft. Fremde, selbständig ablaufende NPC-Kämpfe werden Alaric nicht gutgeschrieben.
+     - Für bloßes Zuschauen entsteht kein persönlicher Skill-, Passiv- oder Lernfortschritt. `fightProgress` und `fightGrowth` verlangen weiter eigene Leistungsbelege Alarics.
      - Eine **vereinbarte Bezahlung** des Helfers ist gewöhnlicher Handel oder ein Geschenk und keine Forderung des Party-Systems.
   6. **Keine dauerhafte Party, kein dauerhafter Anteilsvertrag:**
      - Mit dem Kampfende entfällt `enc.helpers`.
@@ -444,11 +463,13 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
   7. **Absprache vor und während des Kampfes:**
      - Vor dem Kampf: Die angenommene Bitte hält bis zum nächsten Kampf an diesem Ort und in dieser Szene, längstens bis zum Szenenwechsel. Dann tritt der NPC mit dem Kampfbeginn bei.
      - Während des Kampfes: Die Bitte ist Alarics Zug (wie die Taktikanfrage im Party-Kampf). Der NPC entscheidet im selben Zug über den bestehenden Aufruf; bei Annahme tritt er in seiner Initiative bei.
+     - Ein Entscheidungsaufruf je ausdrücklicher Bitte, **kein** Aufruf je Runde (GPT-FP02).
+     - Ein **bedingtes Ja** („wenn du zahlst“, „wenn er zuerst angreift“) ist vor Erfüllung der Bedingung keine Teilnahme und bucht keinen Preis. Eine vereinbarte Bezahlung bleibt gewöhnlicher Handel.
 - **Grenzen/Schutz:**
   - Keine neue Modellrolle und kein dauerhafter Modellprozess.
   - Ein Toter, ein Bewusstloser, ein Abwesender oder ein Wesen, das Alaric nicht bemerkt hat, tritt nicht bei.
   - Kein Beitritt allein durch hohe Haltungszahl, keine Bindung an Party-Befehle (`coordinate` gilt nur für Mitglieder).
-  - Helfer werden von Flächenangriffen Alarics weiterhin nur getroffen, wenn sie im Bereich stehen; Freund-Feind-Regeln unverändert.
+  - Helfer werden von Alarics Flächenangriffen nur getroffen, wenn die bestehenden Regeln es zulassen (`skillAreaTarget`, `caughtBy`, `areaLegal`), also bei ausdrücklicher Angriffsabsicht. Im Bereich zu stehen ist **keine** ausreichende Treffererlaubnis (GPT-FP02).
   - Kein Helfer in Party-Abstimmungen.
 - **Save, Load, Revision:**
   - `enc.helpers` ist Teil des Kampfzustands und wird über die Kampfevents gefaltet.
@@ -463,10 +484,20 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
   - XP, Beute und Auftrag zählen nach Festlegung 5.
   - Keine Partyfolgen, kein Beitritt aus Freundlichkeit.
   - Save, Reload, Swipe.
-  - **Schutztest:** Solokämpfe ohne Helfer sind im Batch-Korpus bitgleich.
+  - GPT-FP02:
+    - Helfer stirbt (kein Gegnersieg, keine XP, keine Beute, kein Questfortschritt), flieht, wechselt die Seite;
+    - mehrere Helfer zusammen mit Party (Party-Teilung unverändert);
+    - Hilfe nach bereits besiegtem Gegner (Siege und `pending_xp` bleiben, PC-Teilnahme übernimmt sie);
+    - verbündeter NPC in Flächenreichweite ohne Angriffsabsicht (nicht getroffen);
+    - Rückkehr aus einem Save mitten im Kampf mit Helfer;
+    - keine Quest- oder XP-Buchung bei bloßem Zuschauen;
+    - allgemeine Zusage ohne Konfliktbezug und alte `ally`-Notiz (kein Beitritt);
+    - bedingtes Ja (kein Beitritt vor Erfüllung);
+    - letzter Helfer fällt, Alaric allein: Kampf endet regulär.
+  - **Schutztest, AP-spezifisch:** Kämpfe ohne Helfer sind nach P06 gegenüber dem Stand unmittelbar vor P06 in Ereignissen und Mechanik unverändert (§4.5, §9.4).
 - **Aufwand/Risiko:** L / mittel bis hoch. Der größte Einzelpunkt. Er berührt Kampfstart, Kampfverhalten, Kampfende und Ressourcen und ist streng auf Kämpfe mit Helfer begrenzt.
 - **Offen:**
-  - Die Festlegungen in Punkt 5 und Punkt 7 sind Vorschläge des Plans und von GPT prüfbar.
+  - Die Festlegungen in Punkt 5 und Punkt 7 (F4/F5) hat GPT im beschriebenen Rahmen angenommen (§14.2).
   - Die Variante „Helfer erhält einen XP-Anteil“ wäre nur mit eigener Nutzerentscheidung sinnvoll und ist nicht nötig.
 
 ### AP2 – Handel
@@ -481,15 +512,21 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
 - **Ziel:** Eine Bedingung bindet ihre eigene Klausel und eine **unmittelbar folgende Klausel, die mit dem Bedingungswort beginnt** („Room's eight gold, if you pay now“). Klauseln anderer Waren im selben Satz bleiben fest.
   - Die bestehende Folgesatzregel bleibt: Ein eigener Folgesatz ohne eigenen Preis kann eine Voraussetzung nennen.
   - Ebenso bleiben Zeitangaben („tomorrow“) und Rückgabeforderungen.
-- **Lösung:** In `openConditionNear` ersetzt `clauseOf(raw,start,end)` den Satz `statement`. Die Folgeklausel wird geprüft, wenn sie mit `if|unless|once|when|provided|as long as` beginnt; die Regel bleibt in `CONDITIONAL_IF`. `PRICE_TIMING` und `tradeReturn` bleiben auf dem Satzrest.
+- **Lösung:** In `openConditionNear` ersetzt `clauseOf(raw,start,end)` den Satz `statement`. Die Folgeklausel wird geprüft, wenn sie mit `if|unless|once|when|provided|as long as` beginnt; die Regel bleibt in `CONDITIONAL_IF`.
+  - **Alle bedingungsgebundenen Zweige auf die Klausel (GPT-FP03):** Auch der Rückgabezweig liest heute den Satzrest. Er nimmt alles nach dem ersten Komma bis zum Satzende (`raw.slice(end, a.end).match(/^[^,;"”]*[,;]\s*([^"”]+)/)`, danach `tradeReturn`) [C] und kann so die Rückgabeklausel einer anderen Ware binden. Er wird auf die eigene Klausel und die unmittelbar folgende Bedingungsklausel begrenzt.
+  - `PRICE_TIMING` ist schon heute an den Rest bis zum Satzende **ohne Komma** gebunden (`/^(?:\s+for\s+[^,;"”]+?)?\s+(?:tomorrow|the next day)\s*[,"”]?\s*$/i`, `finance_evidence.js:390`) [C]. Ein „tomorrow“ einer anderen Klausel kann diesen Zweig daher strukturell nicht erreichen. Er bleibt unverändert und erhält einen Schutztest (technischer Teilwiderspruch zu GPT-FP03, §15).
+  - Erhalten bleiben echte Gesamtbedingungen und gekoppelte Lose („all of it, if …“, „the lot …“) sowie die Folgesatzregel.
+  - **Zahlungsmodalität (GPT-FP03):** „if you pay now / up front / in advance / today“ ist eine Bedingung, die der Kauf selbst erfüllt, kein externer Vorbehalt. Sie macht die Zeile nicht unverbindlich. Heute behandelt `CONDITIONAL_IF` sie als Bedingung (`finance_evidence.js:389`) [C]; die Ausnahme kommt eng in dieselbe Ausschlussliste wie „if you want“.
 - **Grenzen/Schutz:**
   - Keine Lockerung des Finanzlesers: Preiswille, Gegenpartei und Menge bleiben belegpflichtig.
   - Ein Satz mit einer einzigen Ware und Bedingung bleibt bedingt.
   - „Fifty-six copper the lot. The appraiser has to approve first.“ bleibt bedingt (Folgesatz).
+  - Die Ausnahme für die Zahlungsmodalität gilt nur für die eng aufgezählten Formeln, nicht für andere Bedingungen mit „pay“ („if you pay the toll first“).
 - **Wechselwirkung:** P08 (dadurch wird das Zimmerangebot wählbar), P10.
 - **Tests:**
   - User29-Satz (Zimmer fest, Stall bedingt).
   - „X, if Y“ bedingt; Folgesatz-Voraussetzung.
+  - GPT-FP03: Rückgabeklausel einer anderen Ware im selben Satz bindet nicht; „tomorrow“ einer anderen Klausel bindet nicht; gekoppeltes Los mit Gesamtbedingung bleibt bedingt; „Room's eight gold if you pay now“ ist bei bloßer Annahme fest.
   - Bestehende Finanztests (`finance_evidence`, HANDEL-12-Fälle) unverändert grün.
   - Modern-Replay der Handelsfälle.
 - **Aufwand/Risiko:** S / mittel. Zentraler Leser; Replay-Abweichungen in Handelsfällen sind zu erwarten und einzeln abzunehmen.
@@ -507,8 +544,10 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
   - Die Kennzeichnung kommt in den Optionstext.
   - Die Titelzahl zählt nur wählbare Angebote; Restangebote erscheinen als „+ n Auskünfte“.
 - **Grenzen/Schutz:** Keine Änderung an `selectableLine` (feste Bedingungen, Dienstleistungen ohne Bedingung, Gebote, Kanon). Kein Angebot verschwindet.
+  - Eine aktuelle gültige, bewusst getroffene Auswahl des Spielers wird beim Aktualisieren **nicht** überschrieben; der neue Standard gilt nur ohne gültige Auswahl (§14.3).
+  - Wählbarkeit kommt ausschließlich aus `offerRows` (gültige Zeilen, Lose, Gebote). Es gibt kein zweites, abweichendes Kaufbarkeitskriterium (§14.3).
 - **Wechselwirkung:** P07, P09, P13.
-- **Tests:** UI-Test mit dem User29-Zustand #77 (Standard = Zimmer); Restangebot gekennzeichnet; `trade_hud` isoliert.
+- **Tests:** UI-Test mit dem User29-Zustand #77 (Standard = Zimmer); Restangebot gekennzeichnet; bewusste Auswahl bleibt nach Aktualisierung; `trade_hud` isoliert.
 - **Aufwand/Risiko:** S / gering.
 - **Offen:** keine.
 
@@ -517,7 +556,9 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
 - **Ausgangslage:** `localOffers` filtert Angebote anderer Orte still weg (`trade_input.js:48–50`, `offerLocationWhy` in `trade.js:333–340`). Bei #81 war nur das 10-Gold-Zimmer sichtbar; das 6-Gold-Zimmer `offer.t80.5` lag an einem anderen Ort [R].
 - **Ziel:** Unter der Angebotsliste ein ausklappbarer Hinweis, z. B. „Offene Angebote anderswo (2)“, mit Verkäufer (Perspektivname, P13), Ort, Ware und Preis. Ohne Kaufknopf, nur Information.
 - **Lösung:**
-  - Neuer Selektor `remoteOffers(s)`: offen, nicht Tor oder Gilde, Grund „another offer location“ oder „the seller is not here“, Ort für Alaric bekannt (`places[at].known` nicht `false`).
+  - Neuer Selektor `remoteOffers(s)`: offen, nicht Tor oder Gilde, Grund „another offer location“ oder „the seller is not here“, Ort für Alaric bekannt.
+  - **Bekanntheit (§14.3):** über die vorhandene Perspektiv- und Ortsabfrage. Ein fehlendes Feld `known` begründet keine Bekanntheit.
+  - Nur wirklich bekannte und noch offene Angebote. Die Anzeige kennzeichnet sie als **früheres Angebot** („gehört am Tag 3“), nicht als garantiert aktuell.
   - Darstellung im Handelsreiter.
 - **Grenzen/Schutz:**
   - Kein ortsübergreifender Kauf. Die Kaufprüfung `offerAvailability` bleibt.
@@ -534,12 +575,14 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
   - „Room's eight gold, dinner's two on top of that“: „two“ ohne „gold“ wird als `currency_missing` nicht bestätigt [R].
   - `moneyLiteral` nimmt die Münze aus dem eigenen Satz oder aus `scope || within` des Angebots (`finance_evidence.js:225–245`).
   - Zitiert die Zeile nur ihren eigenen Teil, fehlt „gold“.
-- **Ziel:** Eine bloße Zahl übernimmt „gold“ aus der **zusammenhängenden Rede desselben Sprechers** im selben Angebot, wenn alle folgenden Bedingungen gelten:
-  1. Eine Geschwisterzeile desselben Angebots nennt dort ausdrücklich „gold“.
-  2. Keine andere Münze kommt in dieser Rede vor.
-  3. Die Zahl ist die einzige in ihrer Klausel.
-  4. Ware, Menge, Gegenpartei und Preiswille sind wie bisher belegt.
-- **Lösung:** Die Zone in `moneyLiteral` wird auf die Redepassage erweitert (`speechPassages`, schon in `finance_evidence.js`). Das gilt nur, wenn die Zeile zu einem Angebot mit einer Geschwisterzeile in Gold gehört. Das Ergebnis trägt `reason:'currency_from_passage'` für die Diagnose.
+- **Ziel:** Eine bloße Zahl übernimmt „gold“ aus einer **eng belegten zusammenhängenden Preisrede**, wenn alle folgenden Bedingungen gelten (präzisiert nach GPT-FP03):
+  1. **Derselbe nachgewiesene Sprecher** nennt die Goldangabe und die bloße Zahl.
+  2. Die Zahl steht **in derselben Preisaufzählung** wie die Goldangabe (#70: „Room's eight gold, dinner's two, …“) oder bezieht sich **unmittelbar** auf sie (#76: „Eight gold,“ … „Dinner's two on top of that“, nächste Rede desselben Sprechers mit „on top of that“, „besides“, „more“, „extra“) [O].
+  3. Keine andere Münze steht dazwischen oder in derselben Aufzählung.
+  4. Die Zahl ist die einzige in ihrer Klausel und bezeichnet eindeutig den Preis einer Ware oder Leistung.
+  5. Ware, Menge, Gegenpartei und Preiswille sind wie bisher belegt.
+  - Die Bindung hängt **nicht** an einer gemeinsamen Angebots-ID: #76 kann als eigenes Angebot oder eigene Zeile extrahiert sein.
+- **Lösung:** Die Zone in `moneyLiteral` wird auf diese belegte Preisrede erweitert (`speechPassages`, schon in `finance_evidence.js`, plus die unmittelbar folgende Rede desselben Sprechers bei einem Bezugswort). Das Ergebnis trägt `reason:'currency_from_passage'` für die Diagnose. Es werden kein fehlender Stückpreis und keine Summe errechnet.
 - **Grenzen/Schutz:**
   - Keine allgemeine Lockerung.
   - Keine Zahl aus Erzählertext oder einer anderen Person.
@@ -548,8 +591,8 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
   - Brüche nach ENT-359.
 - **Wechselwirkung:** P07 (gleiche Inn-Sätze), P08.
 - **Tests:**
-  - User29-Satz (Essen 2 Gold bestätigt).
-  - Gegenbeispiele: Zahl ohne Geschwister-Gold, andere Sprecherin, Silber in der Passage, zwei Zahlen.
+  - Beide echten Inn-Texte: #70 (Aufzählung) und #76 (Bezug „on top of that“), jeweils Essen 2 Gold bestätigt.
+  - Gegenbeispiele (GPT-FP03): Aufzählung mit Mengen („two rooms, eight gold“), fremde Münze in der Aufzählung, zwei Sprecher, Gesamtangebot („eight for both“), Zahl ohne Goldangabe derselben Rede, nicht zusammenhängende Aussage, zwei Zahlen in der Klausel.
   - Finanztests grün; Handels-Replays abnehmen.
 - **Aufwand/Risiko:** S–M / mittel. Finanzleser; nur mit strengen Gegenbeispielen.
 - **Offen:** keine.
@@ -561,21 +604,32 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
   - HP gibt es nur über die vom Extraktor gewählte `recover`-Zeile (`world.js` ab 2501): für einen Patienten aus der Party mit bezahlter Heilung in diesem Zug, für Alaric bei Rast oder einer Leistung dieses Zuges.
   - In User29 fehlte die Zeile: Kauf in #151 (Zug 65), Erzählung in #152, kein HP-Zuwachs [O].
   - `service.fulfilled` existiert und erfüllt Leistungen stückweise (`domain.js:285–296`).
-- **Ziel:** Eine bezahlte Behandlung heilt den Patienten genau einmal um `floor(MaxHP × 0,30)`, höchstens bis zum Maximum. MaxHP ist der wirksame Höchstwert inklusive Modifikatoren.
-  - **Sofortige Behandlung:** Erfüllung im Kaufzug.
-  - **Spätere oder vorausbezahlte Behandlung:** Heilung erst, wenn die Leistung als gegeben gebucht wird. Das ist der bestehende Weg `claimsGiven` → `service.fulfilled`.
+- **Ziel:** Eine bezahlte Behandlung heilt den Patienten genau einmal um `floor(MaxHP × 0,30)`, höchstens bis zum Maximum. MaxHP ist der wirksame Höchstwert inklusive Modifikatoren. **Kauf und Erfüllung sind getrennt** (GPT-FP04).
+  - **Sofortige Behandlung:** Erfüllung im Kaufzug, wenn die Behandlung eindeutig als jetzt zu erbringende Leistung vereinbart ist.
+  - **Spätere, vorausbezahlte oder reservierte Behandlung:** kein HP beim Kauf. Sie bleibt ein gehaltener, eindeutig adressierbarer Anspruch und heilt erst bei ausdrücklicher Einlösung.
+  - **Korrektur nach GPT-FP04:** Der Plan nannte dafür den bestehenden Weg `claimsGiven` → `service.fulfilled`. Das trifft nicht zu: `claimsGiven` (`trade.js:711ff`) erkennt Übergabe, Ortswechsel, Thread-Auflösung und Wissen, aber **keinen** Heilungsnachweis, und `paidServices` hält eine Heilleistung nur in ihrer laufenden sozialen Begegnung (`trade.js:610–634`, `owed`: `x.service === 'healing' && … && current(x)`) [C].
 - **Lösung:**
-  1. **Sofort oder später** entscheidet die Engine beim Kauf: sofort, wenn Verkäufer und Patient anwesend sind und die Zeile keine Aufschubangabe trägt. Aufschub heißt `PRICE_TIMING`-artige Wörter wie „tomorrow“, „in the morning“, „when you return“ in `what` oder `said`, oder eine Bedingung. Sonst später.
-  2. **Buchung:**
-     - Bei sofortiger Behandlung emittiert der Kauf `service.fulfilled {ref:<service id>}` und `resource.changed {id:patient, resource:'hp', value, delta, why:'treatment', service:<ref>}`.
-     - Bei späterer Behandlung erzeugt der Reducer-nahe Engineschritt beim ersten `service.fulfilled` dieser Leistung dasselbe `resource.changed`.
-     - Jede Heilleistung erhält beim Kauf eine stabile ID. Heute bekommen nur Training oder benannte Patienten eine `id` (`trade.js:910`); künftig alle Heilleistungen.
-  3. **Einmaligkeit:** Die Heilung hängt an der Leistungsreferenz. Eine zweite Erfüllung derselben Referenz bucht nichts. Mehrere gekaufte Einheiten: je Zug und Patient eine Behandlung; weitere Einheiten bleiben als Anspruch für später (Festlegung des Plans).
-  4. **Extraktor:**
+  1. **Sofort oder gehalten** entscheidet die Engine beim Kauf. **Sofort** nur, wenn alle Bedingungen gelten:
+     - die Angebotszeile ist eine Behandlung dieses Patienten, die der Anbieter als jetzt zu erbringende Leistung anbietet, nicht als Termin, Reservierung oder Vorauszahlung;
+     - keine Aufschub- oder Bedingungsangabe in Zeile oder Angebotsrede („tomorrow“, „in the morning“, „when you return“, eine offene Bedingung);
+     - Anbieter und Patient sind anwesend, der Patient lebt und hat nicht volle HP;
+     - der Kauf wird von der Engine ausgeführt.
+     - Fehlt eine Bedingung, ist die Leistung **gehalten**. Anwesenheit und fehlendes Zeitwort allein sind kein Erfüllungsnachweis (GPT-FP04).
+  2. **Buchung sofort:** Der Kaufzug bucht `service.granted` mit eindeutiger Kauf- und Einheitenkennung (`id`) und `patient`, danach `service.fulfilled {id, patient}` über den **bestehenden** Reducerweg `id`+`patient` (`domain.js:280–304`) [C] und `resource.changed {id:patient, resource:'hp', value, delta, why:'treatment', service:id}`.
+     - Alle Events entstehen im Engineschritt des Zuges und stehen im Turn-Record. Der Reducer erzeugt beim Fold **keine** neuen Events (GPT-FP04).
+     - Ein Feld `ref` wird nicht eingeführt. Heute bekommen nur Training oder benannte Patienten eine `id` (`trade.js:910`); künftig erhält jede Heileinheit eine.
+     - Mehrere Käufe derselben Angebotszeile werden über ihre eigene `id` unterschieden, nicht über „erste passende Angebotszeile“ (`offer`+`line`).
+     - Der Narrator erhält die Behandlung als gebuchtes Engineergebnis und erzählt sie als geschehen. Eine Erzählung, die das widerspricht, ändert die Buchung nicht (bestehende Engine-Hoheit).
+  3. **Gehaltener Anspruch und Einlösung:**
+     - Die Heilleistung mit `id` wird ein dauerhafter Anspruch über Begegnung, Ortswechsel, Save und Reload hinweg. Dafür wird `lastingClaim` (`domain.js`) für Heilleistungen mit `id` erweitert.
+     - **Eingelöst wird nicht aus der Erzählung.** `claimsGiven` erhält keinen Heilungszweig. Eingelöst wird, wenn Alaric, Anbieter und Patient zusammen sind und Alarics eigene Worte die bezahlte Behandlung verlangen (bestehende Zuordnung `claimFor`, „ein erneutes Bezahlen ist kein neuer Kauf“). Dann bucht die Engine wie bei sofortiger Behandlung.
+     - Kein Heilen aus einer bloßen Zusage. Kein neues Medizinsystem.
+  4. **Einmaligkeit:** Die Heilung hängt an der Kennung. Eine zweite Erfüllung derselben Kennung bucht nichts. Mehrere gekaufte Einheiten (F6): je Zug und Patient höchstens eine Behandlung. Bezahlte Restleistung bleibt als gehaltener Anspruch und verschwindet nicht. Bei vollen HP wird nichts erfüllt; die Leistung bleibt gehalten, mit Hinweis im Panel.
+  5. **Extraktor:**
      - Eine `recover`-Zeile für Behandlung dieses Zuges oder einer bereits erfüllten Leistung wird mit dem bestehenden Grund `engine_recovery` abgewiesen. Keine zusätzlichen modellgewählten HP.
      - Spätere Szenen heilen nicht erneut.
      - Rast-, Unterkunfts- und Mahlzeitregeln bleiben unverändert.
-  5. **Narrator:** Er erhält „TREATED — engine: Alaric +49 HP (paid treatment by the physicker)“ und schildert die Behandlung. Es gibt kein Heilsubsystem, keine Verletzungsarten und keine Krankheiten.
+  6. **Narrator:** Er erhält „TREATED — engine: Alaric +49 HP (paid treatment by the physicker)“ und schildert die Behandlung. Es gibt kein Heilsubsystem, keine Verletzungsarten und keine Krankheiten.
 - **Grenzen/Schutz:**
   - Heiltränke sind Waren und bleiben unberührt.
   - Kein Heilen ohne bezahlte Leistung.
@@ -584,15 +638,21 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
   - Keine Änderung an Preis, Rast-HP oder Tränken.
 - **Wechselwirkung:** P14/P15 (Ressourcenpfad), P30 (Systemmeldung), Kanon-Nachzug beim Etappenabschluss.
 - **Tests:**
-  - Rot/Grün mit dem User29-Zustand vor #151 (HUD-Kauf heilt `floor(165 × 0,30) = 49` und nicht 0).
-  - Grenze am Maximum.
-  - Spätere Leistung heilt erst bei Erfüllung.
-  - Zweite Erfüllung bucht nichts.
+  - Rot/Grün mit dem User29-Zustand vor #151: Der HUD-Kauf heilt `floor(165 × 0,30) = 49` und nicht 0. Der User29-Fall muss +49 HP bei MaxHP 165 ergeben (GPT-FP04).
+  - Grenze am Maximum; volle HP: nichts erfüllt, Anspruch bleibt.
+  - GPT-FP04:
+    - mehrere Käufe derselben Zeile mit getrennten Kennungen;
+    - mehrere Einheiten in einem Kauf: eine je Zug, Rest bleibt gehalten;
+    - vorausbezahlte bzw. spätere Leistung: kein HP beim Kauf; Einlösung nach Szenenwechsel und nach Reload;
+    - Erzählung „he treats you“ ohne Einlösung: kein HP;
+    - Unterbrechung: Anbieter oder Patient vor der Einlösung abwesend, Anspruch bleibt;
+    - Revision des Kaufzugs und des Einlösezugs.
+  - Zweite Erfüllung derselben Kennung bucht nichts.
   - Extraktor-`recover` derselben Behandlung abgewiesen.
   - Patient aus der Party.
   - Swipe verwirft die Heilung.
   - Fold mit Reload.
-- **Aufwand/Risiko:** M / mittel. Engine-Buchung im Kaufpfad und im Erfüllungspfad; Modern-Replays mit Heilkäufen ändern sich.
+- **Aufwand/Risiko:** M / mittel. Engine-Buchung im Kaufpfad und im Einlösepfad, Anspruchsdauer für Heilleistungen; Modern-Replays mit Heilkäufen ändern sich.
 - **Offen:** keine.
 
 #### P12 – Automatische Gildenverwahrung abwesender Begleiteranteile (E6)
@@ -607,15 +667,22 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
   - Die Abrechnung zeigt Gesamtlohn, eigene Auszahlung, direkte Begleiterauszahlungen und verwahrte Anteile. Beispiel: „Gildenlohn 150 · an Alaric 75 · verwahrt für Oak 75“.
   - Ein verwahrter Anteil ist **keine** offene Schuld Alarics mehr.
 - **Lösung:**
-  1. **Abrechnung in `settleQuest`:**
-     - Für jede Forderungszeile mit offenem Rest (`amount − paid`): Ist der Berechtigte anwesend, bezahlt `payClaim` wie bisher. Ist er abwesend, lebt und hat einen Bogen, bucht `party.claim {…, custody:{amount: Rest, by:<Gildenzweig>, since}}`.
-     - Die Gildenauszahlung an Alaric (`completeContract`, `guild.js:1033`) mindert sich um die Summe der Verwahrungen. Es ist dieselbe Summe Gold; es entsteht kein Geld.
+  1. **Abrechnung in einem deterministischen Pfad (präzisiert nach GPT-FP05):**
+     - Heute zahlt `completeContract` zuerst den gesamten Lohn an Alaric (`coin.changed` und `transaction.completed` von der Gilde an Alaric, `guild.js:1031–1035`). Danach legt `settleQuest` die Ansprüche an, gleicht sie ab und überweist anwesenden Berechtigten (`party_rewards.js:123–165`) [C].
+     - Diese Reihenfolge und der **Bruttobeleg** bleiben. Die Verwahrung wird in `settleQuest` **nach** dem Abgleich gebucht: Für jeden abwesenden, lebenden Berechtigten mit Bogen bucht die Engine `coin.changed {id:'pc', delta:−X, why:'Guild custody: <Auftrag>'}`, `transaction.completed {from:'pc', to:'guild', gold:X, claim:<id>, custody:true}` und `party.claim {…, custody:{amount:X, by:<Gildenzweig>, since}}`. Die Abrechnung zeigt dann Brutto und Netto („Gildenlohn 150 · an Alaric netto 75 · verwahrt für Oak 75“).
+     - **X ist der effektiv zustehende Rest,** nicht die rohe Zeilensumme. Er kommt aus derselben Rechnung wie `payClaim`: alle Zeilen dieses Berechtigten zu diesem Auftrag, `questEntitlement`, bereits gezahlte Beträge, halbe Verträge, Festgebühr und Teilabrechnung.
+     - **Deckung:** Die Summe aller Verwahrungen dieser Abrechnung ist höchstens der Auftragslohn abzüglich der in derselben Abrechnung direkt ausgezahlten Anteile. Keine negative Gildenauszahlung, kein fingiertes Gildengold.
+     - Ein **nicht gedeckter Rest** (etwa eine Festgebühr über dem tatsächlichen Lohn) bleibt nach der bisherigen Anspruchsregel als Anspruch gegen Alaric bestehen. Er erlischt nicht still, und es gibt keine neue automatische Belastung Alarics außerhalb der Verwahrung.
+     - Weder vom Gildenlohn noch von Alarics Konto wird etwas doppelt abgezogen. Es entsteht kein Geld.
   2. **Abholung:**
-     - Steht der Berechtigte später anwesend in einer Szene in einer Gildenhalle (jeder Zweig), bucht die Engine am Zugende `coin.changed {id: Begleiter, delta: Rest, why:'Guild custody'}` und `party.claim {paid: amount, custody: null}`.
+     - Steht der Berechtigte später anwesend in einer Szene in einer Gildenhalle (jeder Zweig), bucht die Engine am Zugende `coin.changed {id: Begleiter, delta: X, why:'Guild custody'}`, `transaction.completed {from:'guild', to:<Begleiter>, gold:X, claim:<id>}` und `party.claim {paid: paid + X, custody: null}`.
+     - Die Abholung läuft über **dieselbe Anspruchskennung** und genau einmal. Abholen kann nur die Entität mit genau dieser ID; eine andere gleichnamige Person nicht (GPT-FP05).
      - Die Engine kennt die Anwesenheit nur aus Alarics Szene, also geschieht die Abholung praktisch beim nächsten gemeinsamen Besuch einer Gildenhalle (Festlegung des Plans). Eine Abholung außerhalb von Alarics Szene wird nicht simuliert.
      - Die Narratorzeile meldet „Oak collects his held share (75) at the Guild“.
   3. **Schutz:**
      - `payClaim` verweigert Zeilen mit `custody`. Alaric kann nicht doppelt zahlen.
+     - **Verwahrt heißt nicht mehr von Alaric geschuldet,** und zwar überall (GPT-FP05): in Narrator- und Planner-Prompt („owed“), im HUD, in Abfragen offener Ansprüche und in der Forderungsrechnung. „Noch nicht an den NPC ausgezahlt“ ist nicht „noch von Alaric geschuldet“.
+     - Kein Wiederaufleben der Schuld durch `claim()` (auch nicht `amend`), `vestQuest`, Revision oder mehrfaches Betreten einer Halle. Eine Zeile mit `custody` wird von diesen Pfaden nicht als offen behandelt.
      - Vereinbarungen, Festgebühren, halbe Anteile und bereits gezahlte Beträge kommen aus derselben `claim`/`questEntitlement`-Rechnung.
      - Ein Geschenk Alarics an den Begleiter begleicht keine Forderung (bestehende Regel).
 - **Grenzen/Schutz:**
@@ -627,8 +694,9 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
 - **Tests:**
   - Rot/Grün mit dem User29-Zustand vor #47:
     - Oak abwesend → verwahrt 75;
-    - Alaric erhält 75 statt 150;
-    - keine offene Schuld im Prompt.
+    - Alaric erhält brutto 150, netto 75; Bruttobeleg der Gilde bleibt;
+    - keine offene Schuld im Prompt und im HUD.
+  - GPT-FP05: gemischt anwesend und abwesend; mehrere Sonder- und Standardansprüche je NPC; Festgebühr über dem Lohn (gedeckter Teil verwahrt, Rest bleibt Anspruch, keine negative Auszahlung); Teilzahlung vor der Abgabe; Teilabrechnung; Abholung erst beim zweiten Hallenbesuch; zweiter Besuch nach der Abholung zahlt nichts; gleichnamige andere Person holt nichts ab; `claim()`/`vestQuest` nach der Abgabe lassen keine Schuld aufleben.
   - Anwesender Begleiter direkt.
   - Festgebühr und halber Anteil.
   - Bereits gezahlte Teilbeträge.
@@ -638,14 +706,14 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
   - Summe Gold vor und nach gleich Gildenlohn.
   - Revision der Abgabe.
 - **Aufwand/Risiko:** M / mittel. Geld; nur mit strenger Summenprüfung.
-- **Offen:** keine. Der Abholort „jede Gildenhalle“ ist eine Festlegung des Plans und von GPT prüfbar.
+- **Offen:** keine. Der Abholort „jede Gildenhalle“ (F7) hat GPT angenommen (§14.2).
 
 #### P13 – Verkäufername statt „SHOP — merchant:“
 
 - **Ausgangslage:** `offerCard` nutzt `state.entities[offer.seller]?.name || 'merchant'` (`items.js:223–233`), also den wahren Namen, auch wenn Alaric ihn nicht kennt, und „merchant“ bei fehlender Entität.
 - **Ziel:** In Spieleranzeigen (`display.js:354`, `ui_trade.js:123`) steht der Name, den Alaric kennt, sonst die Rolle, z. B. „SHOP — Bren:“ oder „SHOP — the innkeeper:“. Die Narratorzeile (`commands.js:2748`) bleibt unverändert.
 - **Lösung:** `offerCard(…, {perspective:true})` nutzt `personLabel(s,content,id)` wie der Party-Reiter (`ui_trade.js:153`). Der Rückfall ist die Rolle aus dem Szenenhandle.
-- **Grenzen/Schutz:** Kein Namenswissen aus der Anzeige; Gilde bleibt „Guild“.
+- **Grenzen/Schutz:** Kein Namenswissen aus der Anzeige; Gilde bleibt „Guild“. Fehlt die Entität, wird kein Name als echter Name ausgegeben, sondern die Rolle oder „unbekannter Anbieter“ (§14.3).
 - **Tests:** UI-Test unbekannter und bekannter Verkäufer; Host-Faltung „Warenangebot (n)“ unverändert.
 - **Aufwand/Risiko:** S / gering.
 - **Offen:** keine.
@@ -682,6 +750,8 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
   - `travelManaEvent` wird zu `travelRegenEvents(resources)` verallgemeinert. Derselbe Pfad und dieselbe Teilnehmerliste gelten für MP 5 und STA 10 aus `rules.recovery.travel_pct`.
   - Das bestehende Ereignis ist `resource.changed {resource, why:'travel', fraction}`.
   - Bruchteile gehen nicht verloren. Bei vollem Vorrat verfällt der Rest wie bei MP.
+  - Der Bruchteil `travel_sta_fraction` wird wie `travel_mp_fraction` **im Reducer/Fold** am Bogen gespeichert, nicht nur im ausgegebenen Event; er übersteht Save und Reload (§14.3).
+  - Der bestehende MP-Parameter und `travel_mp_fraction` bleiben in Name und Bedeutung unverändert. Neu ist nur der STA-Wert in `rules.recovery.travel_pct`. Dieselbe tatsächlich gebuchte Reisezeit und dieselbe Teilnehmerregel gelten für beide.
 - **Grenzen/Schutz:**
   - Nur **gebuchte Reiseminuten** der Wegeschritte zählen: kein Gespräch, kein Kampf, keine Wartezeit, keine Rast.
   - Keine doppelte Regeneration derselben Minuten. Rast und Reise sind getrennte Buchungen. Ein Lager während der Reise ist Rast und keine Reise. Die Prüfung gilt für Halt, Abbruch und gekoppelte Wege.
@@ -714,6 +784,8 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
   - Keine automatische Annahme.
   - Kein Umgehen der Slotgrenze (vier unter B-Rang), kein Ersetzen ohne ausdrückliche Wahl.
   - Nicht im Kampf und nur im sicheren Moment: dieselbe `growthCheck`-Prüfung.
+  - Nur für **echte Passivangebote** mit eindeutiger Angebotsreferenz bzw. eindeutiger Auswahl und mit den vorhandenen Austauschbedingungen. Kein zusätzlicher Zeit-Tick, kein PULSE (§14.3).
+  - Nach `decline` trifft die Engine keine neue automatische Entscheidung. HUD und Befehl nutzen genau denselben Pfad.
   - Angebote zu Skills und Klassen bleiben auf ihrem bisherigen Weg. Der Handler wird geteilt, aber nur Passive gehen über den Befehl.
   - Dokumentation: Das ist eine **vom Nutzer gewünschte Ergänzung** der Annahmeregel („Erwerb … nur mit ausdrücklicher Zustimmung“). Der Befehl ist die ausdrückliche Zustimmung. Der Kanon wird beim Etappenabschluss ergänzt.
 - **Wechselwirkung:** P30 (Systemmeldungsstil).
@@ -737,29 +809,39 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
   1. **Exakter Name:** `resolvePersonRef` gibt bei genau einem Treffer `existing` zurück, **ohne** Beleg (`identity.js:130–158`, `pick(exact)`). Die Belegpflicht (`met` und eines von here/party/returning/calledAs/usual) gilt nur für Kurznamen.
   2. **Bekannte ID:** `personIdentity` übernimmt `d.id` direkt (`world.js:3431–3458`). Ein abweichender Name wird still ignoriert. `admitPresence` blockiert nur Tote, wartende Begleiter anderswo und anderswo gebundene Kämpfer.
   - `distinct_from` ist in `resolvePersonRef` vorhanden, wird aber von keinem Aufrufer übergeben. Die JSON-Lines-Zeile `person` kennt das Feld seit delta-2.0 nicht mehr [C].
-- **Ziel:** Ein bekannter, **nicht anwesender** Mensch wird nur mit Beleg wieder in die Szene geführt. Beide Wege brauchen denselben Beleg. Ohne Beleg entsteht ein neuer Namensvetter: keine stille Umbenennung, keine Umdeutung bestehender IDs, keine Reparaturaufrufe.
+- **Ziel:** Ein bekannter, **nicht anwesender** Mensch wird nur mit Beleg wieder in die Szene geführt. Beide Wege brauchen denselben Beleg. Keine stille Umbenennung, keine Umdeutung bestehender IDs, keine Reparaturaufrufe.
+  - **Drei Ausgänge statt „im Zweifel Namensvetter“ (GPT-FP06, ersetzt die frühere Fassung von F8):**
+    1. **Belegte Neueinführung** → neue ID mit Unterscheidung. Belegt heißt: Die Antwort führt die Person als für Alaric neu ein („a young Guild man named Tam“, „who introduced himself as Tam“) **und** zeigt kein Wiedererkennen. Das ist der User29-Fall: Der bekannte Tam ist der etwa zehnjährige Gehilfe des Physickers, der neue ein junger Gildenmann.
+    2. **Eindeutiger bekannter Bezug** (Belegliste unten) → echte Rückkehr.
+    3. **Sonst** (mehrere plausible Kandidaten, unklare Referenz, weder Rückkehr- noch Neueinführungsbeleg) → **Mehrdeutigkeit**. Die zustandsverändernde Zuordnung wird zurückgehalten: Die Zeile wird mit Grund `identity_ambiguous` abgewiesen, ohne Zusammenführung und ohne Neuanlage. Ein fehlender Rückkehrbeleg ist kein positiver Beleg einer anderen Person.
 - **Belege für eine Wiederkehr** (jeder genügt; dieselben Funktionen wie für Kurznamen):
   - bereits anwesend, in der Party oder folgend;
   - die Antwort zeigt Wiedererkennen oder ausdrückliche Identität, etwa „Tam again“, „the same ferryman“ oder ein Gruß mit gemeinsamer Vorgeschichte. Typisiert ist das ein `returning`-Feld mit Zitat, geprüft mit dem bestehenden `shownBy`-Leser;
-  - Alaric nennt ihn mit dem Namen, unter dem er ihn kennt (`calledAs`);
+  - Alaric nennt ihn mit dem Namen, unter dem er ihn kennt (`calledAs`). Quelle ist **Alarics tatsächliche Ansprache** in seiner eigenen Nachricht, nicht das Namensfeld der Extraktorzeile; sonst wäre der Beleg tautologisch (GPT-FP06);
   - sein gewöhnlicher Ort (`usual`) oder eine offene Verabredung bzw. ein Plan-Thread an diesem Ort und zu dieser Zeit;
   - **erste persönliche Begegnung** einer nur vom Hörensagen bekannten Person: Name plus ein gehörtes Merkmal wie Rolle, Ort oder Beziehung;
   - **spätere Benennung** eines anwesenden unbenannten NPC: bestehende `person.named`/`expandsName`/`shownHere`-Regel.
 - **Lösung:**
-  1. `resolvePersonRef` prüft auch bei exaktem Namen den Beleg, wenn der Treffer nicht anwesend ist. Ohne Beleg wird `{new, namesake_of}` zurückgegeben.
-  2. `personIdentity` nimmt eine bekannte, nicht anwesende `d.id` nur mit Beleg an. Ohne Beleg wird die Zeile wie eine neue Person mit diesem Namen behandelt und als `namesake` diagnostiziert.
-  3. Die `person`-Zeile erhält wieder ein optionales Feld `distinct_from` (ID oder Liste, Semantik wie delta-1.21/ENT-378), das an `resolvePersonRef` geht. Das ist eine Änderung des Extraktorvertrags.
-  4. Namensvettern erhalten im Szenenhandle eine Unterscheidung (Rolle oder Ort, z. B. „Tam (Guild)“). Die Narratorkarte trägt den Hinweis „not the Tam of the ford“.
+  1. **Reihenfolge:** Eine belegte ausdrückliche Abgrenzung (`distinct_from`) greift **vor** exaktem Namen und bekannter ID. Danach gelten die vorhandenen Regeln in ihrer bisherigen Rangfolge: gleicher lokaler Ref derselben Antwort, `roleBound`, legitim bekannte ID, spätere Benennung eines Rollen-NPC (`person.named`).
+  2. `resolvePersonRef` prüft auch bei exaktem Namen den Beleg, wenn der Treffer nicht anwesend ist. Ergebnis nach den drei Ausgängen: Rückkehr, `{new, namesake_of}` bei belegter Neueinführung, sonst `ambiguous`.
+  3. `personIdentity` nimmt eine bekannte, nicht anwesende `d.id` nur mit Beleg an. Eine bekannte ID allein wird nicht blind umgedeutet: ohne Rückkehrbeleg und ohne Neueinführungsbeleg `ambiguous`.
+  4. **Gleicher Ref innerhalb einer Antwort:** Ein lokaler Ref wird einmal aufgelöst; Folgezeilen derselben Antwort mit demselben Ref nutzen diese Auflösung und werden nicht erneut als neue Person behandelt.
+  5. Die `person`-Zeile erhält wieder ein optionales Feld `distinct_from` (ID oder Liste, Semantik wie delta-1.21/ENT-378), das an `resolvePersonRef` geht. Das ist eine Änderung des Extraktorvertrags. Es gilt nur mit belegter Abgrenzung und mit gültigen konkreten IDs. Es schließt **alle** plausiblen Kandidaten aus (ENT-378). Bei Widerspruch (etwa `distinct_from` nennt dieselbe ID wie `id`) wird die Zeile abgewiesen; das zuletzt gelesene Modellfeld gewinnt nicht einfach.
+  6. `party` holt einen ausgeschiedenen oder anderswo wartenden NPC nicht ohne Beleg herein (bestehende `admitPresence`-Regel bleibt).
+  7. Namensvettern erhalten im Szenenhandle eine Unterscheidung (Rolle oder Ort, z. B. „Tam (Guild)“). Die Narratorkarte trägt den Hinweis „not the Tam of the ford“.
+  8. Die Diagnose (`namesake`, `identity_ambiguous`) steht nur in `#audit` und erweitert **nicht** das Namenswissen des Spielers.
 - **Grenzen/Schutz:**
   - Ein anderer Ort oder Beruf allein beweist weder Identität noch Verschiedenheit. Ortswechsel und Berufswechsel bekannter Personen sind mit Beleg erlaubt.
   - Echte Namensvettern bleiben getrennt.
   - Namenswissen und Erinnerungen bleiben an der richtigen Entität.
   - Kein allgemeiner Identitätsumbau, keine Namensliste.
-  - Tote bleiben tot (`admitPresence`).
-  - Die Abwägung: Eine fälschliche Trennung ist weniger schädlich als eine fälschliche Zusammenführung, denn diese überschreibt Erinnerungen. Die Belegliste deckt echte Rückkehrfälle ab.
+  - Tote bleiben tot (`admitPresence`). Der Totenschutz wird nicht durch automatische Neuanlage umgangen: Der Name eines Toten ohne Neueinführungsbeleg ergibt `ambiguous`, keine neue Person.
+  - Auch ein **anwesender** gleichnamiger NPC kann ein anderer sein: Zeigt die Antwort eine belegte Neueinführung, entsteht eine neue ID; sonst bleibt der Anwesende gemeint (bestehende Regel).
+  - Die Abwägung: Weder Zusammenführung noch Trennung ohne Beleg. Bei Mehrdeutigkeit wird zurückgehalten, damit weder Erinnerungen überschrieben noch Doppelgänger erzeugt werden (GPT-FP06).
 - **Wechselwirkung:** P18 (weniger Kollisionen), P20 (Namenswissen), ENT-323/333/378, NPC-02.
 - **Tests:**
-  - Rot/Grün: User29-Tam-Zeile, alle drei reproduzierten Varianten (mit ID, ohne ID, ohne Ref), ergibt einen neuen Namensvetter.
+  - Rot/Grün: User29-Tam-Zeile, alle drei reproduzierten Varianten (mit ID, ohne ID, ohne Ref), ergibt bei belegter Neueinführung einen neuen Namensvetter und keine Zusammenführung.
+  - GPT-FP06: gleichnamiger Anwesender; bekannte ID ohne neuen Ref; echte Erstbegegnung nach Hörensagen; Rückkehr über PULSE; Mehrdeutigkeit bei mehreren Namensträgern (`identity_ambiguous`, keine Buchung); gleicher Ref in mehreren Zeilen einer Antwort; Toter und legitimer Namensvetter; widersprüchliches `distinct_from`; `calledAs` nur aus Alarics eigener Nachricht; Diagnose ohne Namenswissen.
   - Echte Rückkehr mit Wiedererkennen.
   - Rückkehr an den gewöhnlichen Ort.
   - Verabredung.
@@ -783,17 +865,18 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
   1. **Inhalt:**
      - Datei `content/names/npc_names.json` mit `{male:[], female:[], family:[]}`.
      - Einmalig offline erstellt (Teil des Implementierungsauftrags), mit Prüfskript.
-     - Ausgeschlossen werden Dubletten, Alaric, Kanon- und Lorebooknamen (Personen, Orte, Gottheiten), Namen bekannter realer Personen und bekannter Fiktion sowie anstößige Wörter.
+     - Ausgeschlossen werden Dubletten, Alaric, Kanon- und Lorebooknamen (Personen, Orte, Gottheiten) und anstößige Wörter. Dazu kommt eine technische Ausschlussliste bekannter Fiktions- und Kanonnamen. Es gibt **keine** Garantie, jeden Namen einer realen Person auszuschließen (GPT-FP06).
   2. **Auswahl:**
-     - Deterministisch aus `hash(campaign.seed, turn, revision, Kategorie)`, getrennt vom Kampf-RNG. Kein `dice.n`, also kein Einfluss auf Würfel.
-     - Unbenutzt heißt: kein `name`, `known_name` oder Namensteil einer Entität im Zustand, nicht Alaric, nicht im Kanon-Ausschluss.
+     - Deterministisch aus `hash(campaign.seed, turn, Kategorie)`, also aus der stabilen Kampagnen- und Zugidentität, getrennt vom Kampf-RNG. Kein `dice.n`, also kein Einfluss auf Würfel. Die Revision geht nicht ein: Swipe und Regenerate desselben Zuges sehen dieselbe Auswahl.
+     - Unbenutzt heißt (GPT-FP06): kein `name`, `known_name`, Rufname oder Namensteil einer Entität im Zustand, auch nicht in normalisierter Schreibweise (Groß-/Kleinschreibung, Diakritika, Bindestrich), keine verstorbene Person, nicht Alaric, nicht im Kanon-Ausschluss. Mehrere neue Personen derselben Antwort erhalten verschiedene Kandidaten.
      - Familiennamen dürfen sich wiederholen (Familien).
   3. **Prompt:**
-     - Eine Zeile „NEW NAMES — if a new person needs a name, use one of these or another uncommon name no known person bears: men …; women …; families …“.
+     - Eine Zeile mit **Vorrangregel** statt gleichrangiger freier Wahl (GPT-FP06): „NEW NAMES — a new person who needs an ordinary name takes one of these: men …; women …; families …. Another name only if none fits the person or the name is already established in the story.“
+     - Sonst bleibt die beobachtete Modellvorliebe für Tam und Bren bestehen.
      - Dazu die Vertragsregel im Narratorvertrag: neue Personen nie mit dem Namen einer bekannten Person.
      - Keine vollständige Liste, keine zusätzliche Anfrage.
   4. **Keine Reservierung:** Angebotene Namen bleiben frei. Gebunden wird ein Name erst, wenn eine `person`-Zeile ihn etabliert. Mehrere neue NPCs in einer Antwort nehmen verschiedene Namen; eine Kollision fängt P17 ab.
-  5. **Swipe, Edit, Regenerate:** Derselbe Zug mit derselben Revision ergibt dieselbe Auswahl. Ein Regenerate mit neuer Revision kann andere Namen ergeben. Kein gespeicherter Zustand, also Fold-, Save- und Load-neutral.
+  5. **Swipe, Edit, Regenerate:** Derselbe Zug ergibt dieselbe Auswahl, unabhängig von der Revision. Kein gespeicherter Zustand, also Fold-, Save- und Load-neutral.
   6. **Rückkehr:** Wiederkehrende NPCs behalten ihren Namen; der Pool betrifft nur neue Personen.
   7. **Namenswissen:** Der Pool verleiht kein Wissen. Alaric kennt einen Namen nur, wenn er gesagt wird (P20, bestehende Regeln).
 - **Grenzen/Schutz:**
@@ -804,8 +887,9 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
   - Prüfskript des Pools: Größen, Dubletten, Ausschlüsse.
   - Auswahl deterministisch und ohne benutzte Namen.
   - Kein Einfluss auf den RNG (Kampfreplay bitgleich).
-  - Promptzeile vorhanden und kurz.
-  - Swipe gleiche Auswahl.
+  - Promptzeile vorhanden, kurz und mit Vorrangregel.
+  - Ausschluss von Rufnamen, normalisierten Schreibweisen und Toten; mehrere neue Personen erhalten verschiedene Kandidaten.
+  - Swipe und Regenerate: gleiche Auswahl.
   - Modern-Replays: Narratorprompt geändert, als Protokollabweichung mit Regel annehmen.
 - **Aufwand/Risiko:** M / gering. Hauptarbeit ist der kuratierte Inhalt.
 - **Offen:** keine. Stil und Kulturmischung des Pools prüft der Nutzer beim Review des Inhalts, nicht vorab.
@@ -826,6 +910,7 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
   - `where` bucht `entity.updated away` (bestehend).
 - **Grenzen/Schutz:**
   - Kein Abgang aus Schweigen; keine automatische Leerung bei „GO scene“.
+  - Verlangt sind eine konkret erzählte Abwesenheit und ein `where`-Beleg (§14.3). Der Mock belegt nur die Verarbeitung; die natürliche Wirksamkeit bleibt offen (§9.5).
   - Begleiter in der Party: Ihr Weggehen ist Szenenabgang, die Mitgliedschaft bleibt (bestehende Vertragsregel).
 - **Wechselwirkung:** P34 (ACTIVE SCENE), U28-17.
 - **Tests:**
@@ -841,11 +926,14 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
 - **Ausgangslage:**
   - T67/M149 (User28): „First of its Alaric …“ zu Harsk. Harsk nennt ihn in M150 „Alaric“. Das Lernen des Namens wurde mit „his own message does not introduce him by this name“ abgewiesen [B].
   - `pcNameSourceCheck` verlangt ein Vorstellungsmuster („my name is / I'm / call me …“, `pcSaysName`, `knowledge.js:251–302`). Der Tippfehler verdeckte es (`knowledge.js:703–736`) [C].
-- **Ziel:** Eine **direkte bestätigende Antwort** des angesprochenen NPC kann den fehlenden Musterbeleg ersetzen. Alle folgenden Bedingungen müssen gelten:
-  1. Der Name (bzw. Namensteil) steht in Alarics eigener Nachricht.
-  2. Der NPC ist Hörer dieser Nachricht nach `pcNameRecipients`: offen gesprochen oder angesprochen, nicht unbemerkt, nicht ausgeschlossen.
-  3. Die eigene direkte Rede des NPC in der Antwort (`quotesIn` mit `q.by === who`) verwendet genau diesen Namen für Alaric.
-- **Lösung:** Im Zweig `from === 'pc'` von `pcNameSourceCheck` gilt zusätzlich: Ist `said` falsch, aber `mentions && hearer && confirmedBy(who)`, ergibt sich `{source:'told:pc', confirmed:'reply'}`. Wo die Engine das Lernen am Zugende selbst bucht (`engine.js:1248–1271`), gilt dieselbe Regel.
+- **Korrektur nach GPT-FP07:** Die frühere Fassung (Hörer nach `pcNameRecipients` plus Bestätigung durch den NPC) löst den Fall nicht. `pcNameRecipients` gibt ohne erkanntes Vorstellungsmuster leere Hörer zurück (`knowledge.js:318–322`: `if (!spoken) return { …, recipients: [], hearers: [] }`) [C]. Name in Alarics Nachricht plus Nennung durch den Narrator ist **kein** Beleg.
+- **Ziel:** Eine **gesprochene, erkennbare Selbstvorstellung mit Tippfehler oder verkürzter Formel** zählt als Vorstellung, wenn alle folgenden Bedingungen gelten:
+  1. Der Name steht in Alarics eigener **gesprochener** Rede, nicht in Gedanken, Sternchen-Handlung oder einem Zitat einer dritten Person.
+  2. Er steht als Ergänzung einer Vorstellungsformel mit eng begrenzter Toleranz: `it's|its|it is|I'm|im|I am|name's|names|the name's` + Name, am Klauselanfang oder nach einer Einleitung („First of its Alaric“ ← „First off, it's Alaric“).
+  3. Keine Verneinung oder Verbergung („don't tell him I'm Alaric“), keine Frage nach einer anderen Person.
+  - Danach gilt **dieselbe** Empfänger-, Sicht-, Flüster- und Schreibprüfung wie bei jeder Vorstellung.
+  - Ein Bestätigungszitat des NPC ist nur unterstützend und muss ihm tatsächlich zuordenbar sein.
+- **Lösung:** Eine eigene enge Erkennung (`pcSaysNameLoose`) wird in `pcSaysName` als Zusatzzweig eingehängt, damit `pcNameRecipients` und `pcNameSourceCheck` unverändert dieselbe Empfängerprüfung anwenden. Wo die Engine das Lernen am Zugende selbst bucht (`engine.js:1248–1271`), gilt dieselbe Regel.
 - **Grenzen/Schutz:**
   - Keine Lockerung sonst: Der Narrator allein (Erzählerstimme) zählt nicht.
   - Ein nicht angesprochener oder abwesender NPC lernt nichts.
@@ -855,9 +943,8 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
 - **Wechselwirkung:** P17, P21.
 - **Tests:**
   - User28-Fall (gelernt).
-  - Kein Bestätigungszitat → nicht gelernt.
-  - Bestätigung durch eine andere Person → nicht für den Angesprochenen.
-  - Erzählerstimme statt Zitat → nicht gelernt.
+  - GPT-FP07, jeweils nicht gelernt: Alaric in Gedanken oder Sternchen; Zitat einer dritten Person; „do not tell him I'm Alaric“; Frage nach jemand anderem; unbekannter Nachname; privates Schreiben ohne Leser.
+  - Name nur in Alarics Nachricht und vom Narrator genannt, ohne Vorstellungsformel → nicht gelernt.
   - Flüstern an einen anderen.
   - Bestehende Namenswissen-Tests (NPC-02, ENT-276/314) grün.
 - **Aufwand/Risiko:** S / gering bis mittel.
@@ -876,13 +963,13 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
   - „(read in <doc>)“.
 - **Lösung:**
   - `privateRecall` hängt an Threads und Wissen die Quelle an: `report.by` → `sceneHandle`/`personLabel`, sonst `source.kind`. Quest-Notizen tragen „(Guild record)“.
-  - Kopfzeile: „Only the named source and those present then know it.“
+  - Kopfzeile (GPT-FP07): „Private recall; the source says where Alaric learned this, not what other people know. Others know only from their own established evidence.“ Die frühere Fassung („Only the named source and those present then know it“) war zu stark: Anwesenheit heißt nicht Kenntnis, andere können unabhängig informiert sein, und Quellen können irren.
 - **Grenzen/Schutz:**
   - Keine Erweiterung des NPC-Wissens, keine neue Wissensdatenbank.
-  - Quellen nur aus vorhandenen Feldern; unbekannt heißt „hearsay“.
+  - Quellen nur aus vorhandenen Feldern. Unbekannt heißt „source not recorded“; es wird keine konkrete Quelle erfunden (GPT-FP07). Keine neuen Wissensbuchungen.
   - Höchstens drei Einträge wie bisher.
 - **Wechselwirkung:** P20, WELT-05, NPC-08.
-- **Tests:** Promptschnappschuss mit Quelle je Eintragsart; unbekannte Quelle → „hearsay“; Modern-Replays (Promptänderung, Protokollregel).
+- **Tests:** Promptschnappschuss mit Quelle je Eintragsart und neuer Kopfzeile; unbekannte Quelle → „source not recorded“; Modern-Replays (Promptänderung, Protokollregel).
 - **Aufwand/Risiko:** S / gering. Die Wirkung hängt vom Narrator ab.
 - **Offen:** keine.
 
@@ -896,6 +983,7 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
   - Nur Passiv mit Hilfsverb, Passiv mit „by“, intransitive Formen („died“, „lay dead“) oder ein Verb am Satzende machen sie zum Opfer.
 - **Lösung:**
   - In `COUNTED_DEAD` bleibt das Hilfsverb optional, aber mit einem negativen Lookahead nach `DEATH`: kein folgendes Objekt `(the|a|an|his|her|their|its|it|him|them|<Zahl>|<Großbuchstabe>…)`.
+  - Der Lookahead gilt **nur im Zweig ohne Hilfsverb** (§14.3). Passiv mit Hilfsverb bleibt Todesbehauptung, auch wenn danach „the …“ oder „by …“ folgt („two wolves were killed the same night“). Es ist also eine Unterscheidung von Aktiv und Passiv, keine bloße Regex-Ausnahme.
   - Dieselbe Prüfung gilt für die benannten Kämpfer (`combat_truth.js:121–130`).
 - **Grenzen/Schutz:**
   - „two wolves lay dead“, „the guard was felled by the boar“ und „Bandits, all slain.“ bleiben Todesbehauptungen.
@@ -907,6 +995,7 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
   - Passiv mit und ohne „by“.
   - Intransitiv.
   - Satzende.
+  - §14.3: echtes Opfer mit nachfolgendem Objekt- oder „by“-Text („the guard was felled by the boar's tusk“, „two wolves were killed the same night“); zusammengesetzte Sätze („the boar gored the guard, who died“, „the young man felled the boar and the second one killed him“).
   - Bestehende `combat_truth`-Tests grün.
   - Batch-Replays (Kampftexte) prüfen.
 - **Aufwand/Risiko:** S / mittel. Regex-Grenzfälle; nur mit breiter Gegenprobe.
@@ -915,7 +1004,8 @@ Aufwand S = klein (bis etwa ein Arbeitstag inklusive Tests), M = mittel (mehrere
 ### AP5 – HUD (unabhängig vom HUD-Overhaul)
 
 Allgemein gilt für P23–P30:
-- Nur die Spieleranzeige ändert sich. Ausnahme ist P27, dort ändert sich der Nachrichtentext der HUD-Eingabe.
+- Nur die Spieleranzeige ändert sich. Ausnahme ist P27, dort ändert sich der Nachrichtentext der HUD-Eingabe; der maschinelle Schutzkontext bleibt unverändert und wird getrennt weitergegeben (GPT-FP09).
+- Keine Anzeige erfundener Anker, Quellen oder Namen.
 - Kein Redesign, kein neues Layout.
 - Prüfung mit `npm run test:ui` und den isolierten Modi `hud_matrix` und `trade_hud`.
 
@@ -937,8 +1027,9 @@ Allgemein gilt für P23–P30:
 - **Ziel:**
   - Bei Flächenangriffen nennt die Kopfzeile den gewählten Anker bzw. das feste Band und die Zahl der Getroffenen, z. B. „Cleave → Band SHORT (Anker: Späher) · 2 getroffen“.
   - Die Einzelzeilen je Treffer bleiben.
-- **Lösung:** Der Angriffsdatensatz trägt Anker und Band bereits (`target`, `expected_band`/`area_band`). Die Anzeige liest diese Felder.
-- **Tests:** Anzeige mit Anker, mit festem Band und mit Einzelziel (unverändert).
+- **Lösung:** Die Anzeige liest Anker und Band aus dem Angriffsdatensatz (`target`, `expected_band`/`area_band`).
+  - Die Umsetzung prüft am **tatsächlichen** `outcome.recorded`-Datensatz, welche Felder dort gespeichert sind (§14.3). Fehlt ein Feld, zeigt die Kopfzeile nur, was belegt ist; ein Anker wird nicht erfunden. Fehlen die Felder ganz, werden sie im Datensatz ergänzt, wo die Engine sie ohnehin kennt (Diagnosefeld, keine Mechanikänderung).
+- **Tests:** Anzeige mit Anker, mit festem Band und mit Einzelziel (unverändert); Datensatz ohne Anker-Feld zeigt keinen Anker.
 - **Aufwand/Risiko:** S / gering.
 - **Offen:** keine.
 
@@ -965,13 +1056,14 @@ Allgemein gilt für P23–P30:
   - Spielerrelevante Ablehnungen bleiben sichtbar in Klartext: Geld, Besitz, Gebot, Party, gescheiterte Handlung, Weltabgleich fehlgeschlagen.
   - `#audit`, Eventexport und Details bleiben vollständig.
 - **Lösung:**
-  - Eine Tabelle `REJECTION_VISIBILITY` je Regel: `player` (Klartext), `detail` (Details der Zugkarte) oder `audit` (nur `#audit`/Export).
-  - **Unbekannte Regeln gelten als `detail`.** Es gibt keine pauschale Unterdrückung.
+  - Eine Tabelle `REJECTION_VISIBILITY` je Regel: `player` (Klartext), `detail` (Details der Zugkarte) oder `audit` (nur `#audit`/Export). Die Tabelle ist nur der **Standard je Regel** (GPT-FP09).
+  - **Überschreibung nach der tatsächlichen Folge:** `audit` gilt für `engine_recovery`, doppelte Meldungen und ähnliche Regeln nur, wenn die gewünschte Buchung tatsächlich schon erfolgt ist. Fehlen danach HP, ging eine Spielerhandlung verloren, wurde falsch korrigiert oder eine relevante Modellbuchung verweigert, wird die Zeile mindestens `detail`; wesentliche Handlungsfehler sind `player` im normalen Panel.
+  - **Unbekannte Regeln gelten mindestens als `detail`.** Es gibt keine pauschale Unterdrückung.
   - Die Zeile „ENGINE REFUSED“ zählt nur Ablehnungen der Stufe `player` und `detail`.
 - **Grenzen/Schutz:**
   - Echte Fehler bleiben sichtbar: Weltabgleich, nicht gebuchte Handlung, Kampfverweigerung.
   - Die Audit-Daten bleiben unverändert.
-- **Tests:** Tabelle deckt alle bekannten Regeln ab (Test listet die Regeln aus dem Code); unbekannte Regel → Details; User29-Züge mit Ablehnungen.
+- **Tests:** Tabelle deckt alle bekannten Regeln ab (Test listet die Regeln aus dem Code); unbekannte Regel → Details; `engine_recovery` mit erfolgter Engine-Heilung → nur Audit, ohne erfolgte Heilung (User29 #151 vor P11) → sichtbar; User29-Züge mit Ablehnungen.
 - **Aufwand/Risiko:** S–M / gering.
 - **Offen:** keine.
 
@@ -982,22 +1074,27 @@ Allgemein gilt für P23–P30:
   - Narrator und Extraktor lesen dann Zeilen wie „Näher gehen → Heavy Slash → Wolf A · 10 STA“ (`host.js:347–349`, `extract.js:202`).
   - Bei Handelsgeboten steht der Satz „The goods stay mine until I accept.“ in der Nachricht (`trade_input.js:83`, U28-09) [C][O].
 - **Ziel:**
-  - Die sichtbare und an die Modelle gegebene Nachricht ist ein kurzer natürlicher Satz in Alarics Ich-Form im Stil der Spielereingaben (Englisch), z. B. „I close in and bring Heavy Slash down on the wolf.“ oder „I ask Bren what he'd give for my three wolf pelts.“
+  - Die sichtbare und an die Modelle gegebene Spielernachricht ist ein kurzer natürlicher Satz in Alarics Ich-Form im Stil der Spielereingaben (Englisch), z. B. „I close in and try a Heavy Slash at the wolf.“ oder „I ask Bren what he'd give for my three wolf pelts.“
+  - **Präzisierung nach GPT-FP09:** GPT bevorzugt die vorhandene getrennte Anzeige (`displayInput`, `action_composer.js:32`) und eine getrennte Weitergabe des Schutzkontexts. Der Plan wählt die von GPT als gleichwertig genannte Variante: `m.mes` wird der natürliche Satz mit **exakt derselben** typisierten Autorität. Der bisherige maschinelle Schutzkontext, einschließlich „The goods stay mine until I accept.“, bleibt **wörtlich** erhalten, aber als Teil des bestehenden HUD-Modushinweises im Modellkontext, nicht als Rede Alarics. Begründung: Narrator und Extraktor lesen `m.mes` als Spielerrede (`host.js:347–349`, `extract.js:202`) [C]; eine reine Anzeigeänderung ließe die Modelle weiter die Beschriftung als Rede lesen.
   - Die HUD-Beschriftung, die Kosten und das Etikett „Auswahl + Rollenspiel“ stehen klein darunter (`displayInput`).
 - **Lösung:**
   - Eine Funktion `naturalText(selection, state)` je Aktionsart (Kampf, Bewegung, Handel, Auftrag, Entwicklung) aus festen Vorlagen und Perspektivnamen (P13), ohne Modell.
   - `reserve()` setzt diesen Text statt der Beschriftung.
   - Die typisierte Auswahl (`extra.avereth_action_input.selection`) bleibt die Autorität für Ausführung und Autorisierung. Die Prüfung `actionInput.text === msg.mes` gilt weiter, weil der Text identisch gesetzt wird.
-  - Der Satz „The goods stay mine until I accept.“ entfällt aus dem Text. Der Schutz „kein Verkauf ohne Annahme“ liegt in der typisierten Gebotsanfrage und in der Engine (U28-15).
+  - Der Satz „The goods stay mine until I accept.“ entfällt aus der Spielerrede und steht unverändert im Modellhinweis. Der Schutz „kein Verkauf ohne Annahme“ liegt zusätzlich in der typisierten Gebotsanfrage und in der Engine (U28-15).
 - **Grenzen/Schutz:**
   - Ein vom Spieler getippter Text bleibt unverändert.
   - Originaleingabe, IR, Autorisierung, Modellkontext (HUD-Modushinweis), Replay und Revision bleiben erhalten.
   - Alte Chats werden nicht umgeschrieben.
   - Keine Zusatzwörter, die eine nicht gewählte Handlung beschreiben: Die Vorlage nennt nur Gewähltes.
+  - Vorlagen sprechen in Absichtsform (GPT-FP09): keine Rede als bereits geschehen, kein ausgeführter Angriff vor der Prüfung („I try …“, „I go for …“) und kein Kauf statt einer Gebotsanfrage.
+  - Ist die typisierte Auswahl veraltet oder ungültig, gibt es **keine** ungewählte Freitextdeutung des natürlichen Satzes; es gilt die bestehende Verweigerung.
 - **Wechselwirkung:** P13, P01/P02 (Bewegungsteile), U28-15 (Gebotsschutz).
 - **Tests:**
   - Vorlagen je Aktionsart (Schnappschuss).
-  - Getippter Text unverändert.
+  - Getippter Text unverändert; Freitext zusammen mit HUD-Auswahl.
+  - Modellhinweis enthält den Schutzsatz wörtlich, Spielerrede nicht.
+  - Edit, Swipe und Regenerate; gemischtes Gebot; veraltete typisierte Auswahl ohne Freitextdeutung.
   - Gebot ohne Schutzsatz bucht keinen Verkauf ohne Annahme (Engine-Test mit Mock-Antwort „he counts out coins“).
   - Revision.
   - Modern-Replays mit HUD-Fällen (Text geändert → Protokollabweichung mit Regel).
@@ -1028,6 +1125,8 @@ Allgemein gilt für P23–P30:
   - Nichts wird gelöscht; Weltwissen und Erzählerkontext bleiben.
 - **Lösung:** Ein reiner Anzeigefilter in `travel_options.js` (Gruppe `archive`) und in der Darstellung. Die Schwelle ist eine Konstante.
 - **Grenzen/Schutz:** Kein Statusfeld im Zustand, keine Änderung an `threadCurrent` für Narrator oder Planner.
+  - Die sieben Spieltage (F9) sind eine unverbindliche reine Anzeigegrenze (§14.3).
+  - Hinweise zu aktiven Aufträgen und Absichten bleiben aktiv sichtbar, auch wenn ihr Thread `resolved` ist.
 - **Tests:** Erledigter Hinweis im Archiv; alter Hinweis im Archiv; Hinweis mit aktivem Auftrag bleibt aktiv; Reisen aus dem Archiv bleibt möglich.
 - **Aufwand/Risiko:** S / gering.
 - **Offen:** keine. Sieben Tage ist eine Festlegung des Plans.
@@ -1062,18 +1161,25 @@ Allgemein gilt für P23–P30:
   - Das Schema verbietet zusätzliche Felder (`schema.js:11`, `additionalProperties:false`).
   - `normalizeListing` entfernt `habitat.place` nur bei genau einer DEFEAT-Aufgabe mit gleichem Ort (`guild.js:1613–1634`).
   - Jeder andere Fall verwirft das ganze Brett und löst eine Wiederholung aus. Am Tag 1 war das „$.listings[0].habitat: unexpected property "place"“ [O][C].
-- **Ziel:**
-  - Unbekannte Felder werden vor der Validierung lokal entfernt, in jeder Tiefe der Auftragsobjekte, und mit Pfad in der Diagnose vermerkt (`board.pruned`).
-  - Pflichtfelder, Typen, Wertelisten, Lohn- und Zielprüfungen bleiben unverändert streng.
-- **Lösung:** `pruneUnknown(listing, listingSchema)` vor `validate` in `parseBoard` (`guild.js:1636–1646`). Die bestehende Regel in `normalizeListing` bleibt für den Sonderfall gleicher Orte.
+- **Korrektur nach GPT-FP08:** Das frühere Ziel, unbekannte Felder in jeder Tiefe rekursiv zu entfernen, entfällt. Es ginge über harmlose Zusätze hinaus und könnte einen widersprüchlichen Ort, eine andere Art oder eine mechanische Aussage still verwerfen.
+- **Originalwert geprüft [O]:** Am Tag 1 sind alle abgelehnten `habitat.place`-Werte **Anfangsstücke** des Auftragsorts `where` derselben Jagd: „the reed banks by the mill ford“ ↔ „the reed banks by the mill ford, below Ashbridge's mill“, „the grazing downs along the Sheep Walks“ ↔ „…, west of Ashbridge“, „Quarry Wood“ ↔ „Quarry Wood, along the old quarry track …“, „the disused workings of the old quarry“ ↔ „…, east of Ashbridge“. Es ist kein anderer Ort; die frühere Planangabe „anderer Ort“ war ungenau.
+- **Ziel:** Die bestehende enge Regel in `normalizeListing` (`guild.js:1613–1634`) erkennt neben der exakten Kopie auch die **verkürzte Kopie desselben Orts**. Alles andere bleibt wie heute: Ein anderer Ort, eine andere Art oder jedes andere unbekannte Feld lehnt das Angebot ab und löst die Wiederholung aus.
+- **Lösung:**
+  - `same(a, b)` erweitert auf: normalisiert gleich **oder** einer der Werte ist ein Anfangsstück des anderen, das an einem Komma oder am Ende endet, mit mindestens einem Ortswort bzw. einem bekannten Ortsnamen.
+  - Weiter nur bei genau einer DEFEAT-Aufgabe (bestehende Bedingung `hunts.length === 1`).
+  - Die Entfernung wird mit Pfad als Diagnose `board.pruned` vermerkt. Der Diagnosepfad der Ablehnung bleibt.
+  - Eine kleine Allowlist harmloser Zusätze ist **nicht** nötig: Der einzige belegte Fall ist die Ortskopie.
 - **Grenzen/Schutz:**
-  - Fehlt ein Pflichtfeld oder ist es falsch typisiert, wird das Brett weiter abgelehnt.
+  - Pflichtfelder, Typen, Wertelisten, Mechanik, Lohn- und Zielprüfungen bleiben unverändert streng.
+  - Widersprüchliche Orte oder Arten werden nicht still verworfen, sondern abgelehnt wie heute.
   - Kein Erraten von Feldern, kein Umhängen von Werten.
 - **Tests:**
-  - Tag-1-Antwort aus User29 (`habitat.place` mit anderem Ort) → angenommen mit Diagnose.
+  - Tag-1-Antwort aus User29 (verkürzte Ortskopien) → ohne Wiederholung angenommen, mit Diagnose.
+  - Anderer Ort in `habitat.place` → abgelehnt wie heute.
+  - Anderes unbekanntes Feld in `habitat` → abgelehnt wie heute.
   - Unbekanntes Feld neben fehlendem Pflichtfeld → abgelehnt.
   - Bestehende Brett-Schematests grün.
-- **Aufwand/Risiko:** S / gering. Spart in solchen Fällen eine Wiederholungsanfrage.
+- **Aufwand/Risiko:** S / gering. Spart im belegten Fall eine Wiederholungsanfrage.
 - **Offen:** keine.
 
 ### AP7 – Zustand und Ausgabe
@@ -1084,19 +1190,21 @@ Allgemein gilt für P23–P30:
   - In #136 legte die besondere Belohnung zwei F-Rank Stamina Tonics ins Inventar (`special_rewards.js:83–96`, `obj.reward.*`).
   - Der Extraktor erzeugte zusätzlich `obj.t136.small_stoppered_vials` (Menge 2) als Bodenobjekt in `l1_s4` [O].
   - `firewall.js:205–214` (`granted`) vergleicht nur mit `booked.grants`. Dort stehen Gildenplakette, Käufe, Vertragszettel und Sammelfunde, aber keine Beute und keine besonderen Belohnungen [C].
-- **Ziel:** Ein vom Extraktor gemeldetes Objekt, das eine in **diesem Zug** von der Engine gebuchte Beute oder Belohnung erneut erzählt, wird nicht angelegt. Namensähnlichkeit allein genügt dafür nicht.
+- **Ziel:** Ein vom Extraktor gemeldetes Objekt, das **nachweislich** eine in diesem Zug von der Engine gebuchte Beute oder Belohnung erneut erzählt, wird nicht angelegt. Echte zusätzliche Funde bleiben möglich, auch mit gleicher Menge und Klasse.
+- **Korrektur nach GPT-FP08:** Die frühere Regel (gleicher Zug, gleiche Menge, grobe Klasse, Ort) ist **kein** hinreichender Identitätsbeleg. Zwei echte zusätzliche Tränke neben zwei Belohnungstränken würden gelöscht. `granted()` schützt bewusst gegen grobe Wortgleichheit, und `booked.grants` ist ein String-Array für den Namensabgleich (`firewall.js:143, 192, 205–214`) [C].
 - **Lösung:**
-  1. Beute und besondere Belohnungen dieses Zuges kommen in `booked.grants` als Paar `{name, qty, kind, profile}`.
-  2. Abgleich ohne Namensgleichheit: gleicher Zug, **gleiche Menge**, verträgliche Gegenstandsklasse (z. B. Tränke und Restaurative ↔ Gefäßwörter vial, flask, bottle, draught, tonic, potion; Ausrüstung ↔ Waffen- und Rüstungswörter), Ort am Kampfplatz oder bei Alaric, und **kein Spieler-TAKE** eines anderen Gegenstands.
-  3. Treffer → Ablehnung `engine_booked` mit Diagnose.
-  4. Der Extraktor erhält zusätzlich in seiner bestehenden Liste gebuchter Dinge die Zeile „ENGINE GRANTED THIS TURN: 2× F-Rank Stamina Tonic (in Alaric's pack) — not a new object“, sofern sie dort noch fehlt. Das prüft die Umsetzung.
+  1. **Herkunft an der Quelle:** Narrator und Extraktor erhalten die Engine-Gaben dieses Zuges mit Objekt-ID und Ort, z. B. „ENGINE GRANTED THIS TURN: 2× F-Rank Stamina Tonic (obj.reward.…, already in Alaric's pack) — already granted, not a second object“. Der Narrator erfährt, dass die Belohnung schon im Gepäck ist und nicht in der Szene abgelegt wird.
+  2. `booked.grants` bleibt ein String-Array und wird nicht durch Objekte ersetzt. Neu ist eine getrennte Liste `booked.engineObjects` (`{id, name, qty, holder}`).
+  3. **Eindeutige Referenz → keine Doppelanlage:** Eine Objektzeile, die die Gabe eindeutig referenziert, wird mit `engine_booked` abgewiesen. Eindeutig heißt: das neue optionale Feld `same_as: <Objekt-ID>` der Objektzeile (Teil der gebündelten Extraktorrevision) oder ein Namensabgleich nach der bestehenden `granted()`-Regel.
+  4. **Nicht auflösbare Identität:** Ohne eindeutige Referenz wird das Objekt nicht gelöscht. Es erhält aber **keine** zweite Gutschrift an Alaric allein aus der Beschreibung (kein Halter `pc` in diesem Zug) und wird als `possible_engine_duplicate` diagnostiziert. Ein späteres Aufnehmen läuft über die gewöhnlichen TAKE- und Besitzregeln.
 - **Grenzen/Schutz:**
-  - Ein wirklich zusätzlicher Fund bleibt möglich: andere Menge, andere Klasse oder ein späterer Zug.
+  - Ein wirklich zusätzlicher Fund bleibt möglich, auch mit gleicher Menge und Klasse. Kein genereller Lootumbau.
   - Keine Namenslisten, keine Änderung an Bossbeute (MON-02).
 - **Tests:**
-  - Rot/Grün mit dem User29-Zug #136.
+  - Rot/Grün mit dem User29-Zug #136: Narrator- und Extraktorkontext enthalten die Gabe mit ID; eine Objektzeile mit `same_as` wird abgewiesen.
+  - Original-Extraktorzeile von #136 ohne Referenz: keine Löschung, keine PC-Gutschrift, Diagnose.
+  - Gegenprobe (GPT-FP08): echter weiterer Fund **gleicher Menge und Klasse** im selben Zug bleibt erhalten.
   - Gleicher Name in anderer Menge → angelegt.
-  - Echter zusätzlicher Fund.
   - Kauf- und Sammelfälle unverändert.
 - **Aufwand/Risiko:** S–M / gering bis mittel.
 - **Offen:** keine.
@@ -1112,27 +1220,30 @@ Allgemein gilt für P23–P30:
   - Tote des aktuellen Abschnitts dürfen als Leichen erscheinen.
   - U28-03 (Standardband) und U28-17 (vorab eingesetzte Kreaturen) bleiben unverändert.
 - **Lösung:**
-  1. **Zustand:** Beim Wechsel in einen anderen Abschnitt desselben Ortes (Dungeonabschnitt bzw. Passagenbewegung) werden tote und zurückgelassene Kreaturen des alten Abschnitts mit `scene.left` aus `present` genommen. Der Pfad ist derselbe wie beim Zurücklassen lebender Kreaturen (`arrival.js:73–79`).
-  2. **Anzeige als Rückfallsicherung:** ACTIVE SCENE und HUD zeigen Tote nur, wenn ihr Tod seit dem letzten `scene.moved` gebucht wurde.
-- **Grenzen/Schutz:** Keine Änderung an Kampfgegnern, Beute am Kampfplatz oder Rückkehr; die Toten bleiben an ihrem Abschnitt als Weltbestand.
-- **Tests:** User29-Zustand vor #106 (Prompt ohne tote Späher); Leiche im aktuellen Abschnitt sichtbar; U28-03/17-Tests grün; Rückkehr in Abschnitt 1 zeigt dort die Toten.
+  1. **Zustand:** Beim Wechsel in einen anderen Abschnitt desselben Ortes (Dungeonabschnitt bzw. Passagenbewegung) werden nur **erwiesenermaßen zurückgelassene** Wesen mit `scene.left` aus `present` genommen (GPT-FP09). Tote des alten Abschnitts gehören immer dazu. Lebende nur nach der bestehenden Zurücklassregel (`arrival.js:73–79`), nicht pauschal. Verfolgende Gegner und aktive Kampfteilnehmer bleiben.
+  2. **Anzeige als Rückfallsicherung nach Ort, nicht nach Todeszeit:** ACTIVE SCENE und HUD zeigen einen Toten nur, wenn sein gebuchter Ort (Todesort bzw. Abschnitt des Kampfes) der **aktuelle** Abschnitt ist. Die frühere Regel „Tod seit dem letzten `scene.moved`“ entfällt: Sie hätte bei der Rückkehr die Leichen am tatsächlichen Ort verborgen und widersprach dem eigenen Test (GPT-FP09).
+- **Grenzen/Schutz:** Keine Änderung an Kampfgegnern, Beute am Kampfplatz oder Rückkehr; die Toten bleiben an ihrem Abschnitt als Weltbestand. Keine Identitätslöschung; Beute und Leichen bleiben am richtigen Ort.
+  - P05 und P06 respektieren diese Szenenbereinigung (§14.3): Ein zurückgelassener Helfer oder Begleiter tritt keinem späteren Kampf im neuen Abschnitt bei.
+- **Tests:** User29-Zustand vor #106 (Prompt ohne tote Späher); Leiche im aktuellen Abschnitt sichtbar; Rückkehr in Abschnitt 1 zeigt dort die Toten; verfolgender Gegner bleibt beim Abschnittswechsel anwesend; lebende Unbeteiligte nur nach der Zurücklassregel; U28-03/17-Tests grün.
 - **Aufwand/Risiko:** S–M / gering bis mittel.
 - **Offen:** keine.
 
 #### P35 – `</think>`-Artefakte entfernen
 
 - **Ausgangslage:**
-  - In #22 enthielt die Narratorantwort einen ersten Entwurf, dann `</think>` und dann die eigentliche Fassung [O].
+  - In #22 steht in der Narratorantwort ein einzelnes `</think>` ohne öffnendes Tag [O].
+  - **Korrektur nach Prüfung des Originals (GPT-FP09):** Der Text davor ist **kein** doppelter Entwurf. Er ist gültige Erzählung (1.447 Zeichen: Abschied vom Holzfäller, Annäherung, Angriff des Ebers). Er teilt keinen einzigen Satz mit dem Text danach (0 von 15 bzw. 14 Sätzen). Der Text danach (1.558 Zeichen) setzt mit dem Angriff des Ebers neu an [O]. Die frühere Beschreibung „erster Entwurf, dann eigentliche Fassung“ war falsch.
   - `<think>` wird nur in Modell-JSON-Antworten entfernt (`v4/json.js:9`, `extract.js:341`, `planner.js:615`), nicht in Narratorprosa.
   - `processReplyAny` entfernt nur `<avereth>`-Tags und Trackerblöcke (`v4/runtime.js:1226–1229`) [C] (TECH-26).
 - **Ziel:** Keine Denk-Artefakte im Chat; Original und Diagnose bleiben erhalten; kein aggressiver Filter.
-- **Lösung** (in `processReplyAny` vor Speicherung, Hashing und Extraktion):
-  1. Vollständige Blöcke `<think>…</think>` werden entfernt.
-  2. Ein **einzelnes** `</think>` ohne öffnendes Tag: Ist der Text danach nicht leer und mindestens 200 Zeichen lang, entfallen Text davor und Tag. Sonst entfällt nur das Tag.
-  3. Der entfernte Text wird mit Länge und Hash in `extra.avereth_removed_reasoning` gespeichert. Das Original ist damit erhalten; Diagnose und `#audit` zeigen es.
-  4. Auf denselben Text wirken danach Extraktion, Anzeige und Hash.
-- **Grenzen/Schutz:** Keine anderen Tags, keine inhaltlichen Filter, keine Kürzung ohne Tag. `narrator_stream` (Streaming) nutzt dieselbe Funktion am Ende.
-- **Tests:** #22-Text; vollständiger Block; Tag am Ende; kurzer Rest (nur Tag weg); kein Tag (unverändert); Streaming-Abschluss; isolierter Modus `narrator_streaming`.
+- **Lösung** (in `processReplyAny` vor Speicherung, Hashing und Extraktion; präzisiert nach GPT-FP09):
+  1. Vollständige, eindeutig begrenzte Blöcke `<think>…</think>` werden entfernt.
+  2. Ein **einzelnes** `</think>` oder `<think>` ohne Gegenstück: Es entfällt **nur das Tag**. Es wird kein Text allein wegen einer Restlänge abgeschnitten. Die frühere Regel „Text davor entfällt bei mindestens 200 Zeichen danach“ (F10) entfällt; sie hätte in #22 gültige Erzählung gelöscht.
+  3. **Reversibel gespeichert:** Jeder entfernte Teil steht mit Position und Originaltext in `extra.avereth_removed_reasoning` (`[{at, text}]`), nicht nur mit Länge und Hash. Die Originalantwort lässt sich daraus genau rekonstruieren. Diagnose und `#audit` zeigen es.
+  4. Auf die bereinigte Fassung wirken Anzeige, Extraktion und `text_hash` einheitlich, auch beim Streaming (`narrator_stream` nutzt dieselbe Funktion am Ende) und je Swipe (jede Swipe-Variante hat ihre eigene Liste).
+  5. `runtime.js:1226–1228` verlangt bewusst bytegetreue Erzählung „apart from retired blocks“ [C]. Die Entfernung von Denk-Tags ist eine ausdrückliche, dokumentierte Erweiterung dieser Ausnahme, keine Textveränderung.
+- **Grenzen/Schutz:** Keine anderen Tags, keine inhaltlichen Filter, keine Kürzung ohne Tag, keine Veränderung normaler englischer Dialoge.
+- **Tests:** #22-Text (nur Tag entfernt, beide Teile bleiben, Rekonstruktion ergibt das Original); gültige Prosa vor `</think>` mit langem Rest (nichts gekürzt); vollständiger Block (entfernt, mit Position gespeichert); Tag mit leerem Rest; kein Tag (unverändert); mehrfache Revision und Swipe; Streaming-Abschluss; isolierter Modus `narrator_streaming`.
 - **Aufwand/Risiko:** S / gering.
 - **Offen:** keine.
 
@@ -1142,11 +1253,11 @@ Allgemein gilt für P23–P30:
 
 | Schritt | Inhalt | hängt ab von | Begründung |
 |---|---|---|---|
-| **AP0** | Ausgangsmessung | – | Am Ausgangscommit `e8f4cf8c` wird die Batch- und Modern-Ausgabe lokal als Vergleichsbasis geschrieben (`replay.mjs --write-baseline … --sha e8f4cf8c`, ohne Referenz-Rebase). Die 257 offenen Abweichungen gegen die aktive Referenz werden als **bestehend** gelistet (§9.4). |
+| **AP0** | Ausgangsmessung | – | Am Ausgangscommit `e8f4cf8c`, ohne Referenzwechsel (§14.4): **Batch** mit `node tools/replay/replay.mjs --write-baseline <ap0_batch> --sha e8f4cf8c` als Vergleichsbasis; **Modern** mit `node tools/replay/modern.mjs --write-review <ap0_modern>` als Ausgangsmenge der offenen Fälle mit Fingerabdrücken (Modern kennt kein `--write-baseline`). Die 257 offenen Batch-Abweichungen und die offenen Modern-Fälle werden als **bestehend** gelistet (§9.4). Argumente am Referenzstand gegen `package.json` und die Werkzeugköpfe geprüft. |
 | **AP3** | P14, P15, P16 | AP0 | Klein und unabhängig; reine Zahl- und Pfadänderungen; früh sichtbare Spielerleichterung |
 | **AP2** | P07, P10, P08, P09, P13, P11, P12 | AP0 | P07 und P10 zuerst (Leser), dann P08/P09/P13 (Anzeige, nutzt P07). P11 nutzt den Ressourcenpfad von AP3. P12 ist unabhängig. |
 | **AP7** | P35, P33, P34 | AP0 | P35 vor allen Narratorvertrags-Tests, weil er den gespeicherten Text bestimmt. P34 vor P06 (Szenenmenge). |
-| **AP4** | P22, P20, P21, P19, P18, P17 | AP7 | P22, P20, P21 und P19 klein. P18 vor P17, weil der Pool die Kollisionsrate senkt und die P17-Tests realistischer macht. P17 und P19 ändern den Extraktorvertrag in **einer** gemeinsamen Revision. |
+| **AP4** | P22, P20, P21, P19, P17, P18 | AP7 | P22, P20, P21 und P19 klein. **P17 vor P18** (§14.3): Die Identitätskorrektur wird ohne Namenspool mit eigenem Rot/Grün nachgewiesen; der Pool darf Fehler nur seltener machen, nicht Tests verdecken. P17, P19 und P33 ändern den Extraktorvertrag in **einer** gemeinsamen Revision. |
 | **AP1** | P01, P02, P04, P05, P06 | AP2 (P13 für Namen), AP7 (P34) | P01 → P02 (gemeinsame Vorschau) → P04 (nutzt P01-Zielregel) → P05 (Linienstart) → P06 (nutzt P05 und die Linie) |
 | **AP5** | P23–P30 | AP1 (P23/P24 nach P02), AP3 (P30 nach P16), AP2 (P27 nach P13) | Reine Anzeige; zuletzt, damit sie die geänderten Daten zeigt |
 | **AP6** | P31, P32 | AP0 | Unabhängig; kann parallel zu AP5 laufen |
@@ -1154,10 +1265,12 @@ Allgemein gilt für P23–P30:
 
 - Jedes AP wird nach eigener Rot/Grün- und Schutzprüfung committet, gepusht und mit dem Remote-HEAD verifiziert (01, „Arbeitsstand sichern“). Zwischenpushes sind keine Gesamtabnahme.
 - **Vertragsrevisionen** werden gebündelt:
-  - Extraktor einmal (P17, P19);
-  - Narrator einmal (P18 und P21 im Prompt, Vertragsregel P18);
+  - Extraktor einmal (P17 `distinct_from`, P19 `gone`, P33 `same_as` und Liste der Engine-Gaben);
+  - Narrator einmal (P18 Namenszeile mit Vorrangregel, P21 Kopfzeile und Quellen, P33 Engine-Gaben, P11 Behandlungszeile);
+  - HUD-Modushinweis im Modellkontext (P27, Schutzsatz wörtlich);
   - Brett einmal (P31);
   - Planner nur, falls P04 das Sprintvokabular ändert.
+  - Die tatsächlich betroffenen Planner-, Extraktor- und Narratorkontexte werden nach der Änderung erfasst, nicht vorab angenommen (§14.3).
   - Jede Revision wird in TESTS.md und am Abschluss im Projektstand dokumentiert.
 
 ## 8. Risiken
@@ -1165,12 +1278,18 @@ Allgemein gilt für P23–P30:
 | Risiko | betrifft | Gegenmaßnahme |
 |---|---|---|
 | Echte Rückkehr bekannter NPCs wird durch strengere Identitätsbelege verhindert | P17 | Belegliste aus vorhandenen Funktionen; Gegenprobe an den User28/User29-Wiederkehrfällen (`npc.exchange_buyer`, PULSE-Wiederkehr); Modern-Fälle mit Wiederbegegnung einzeln prüfen; Diagnose `namesake` sichtbar in `#audit` |
-| Helferpfad verändert Solokämpfe | P06 | Schutztest: Batch-Korpus für Kämpfe ohne Helfer bitgleich zur AP0-Basis; Helferstatus getrennt von `participation` |
+| Helferpfad verändert Solokämpfe | P06 | AP-spezifischer Schutztest: Kämpfe ohne Helfer nach P06 unverändert gegenüber dem Stand unmittelbar vor P06 (§4.5); Helferstatus getrennt von `participation` |
+| Toter Helfer zählt als Gegnersieg, XP- oder Beutequelle | P06 | Filter `!participation && !helpers` an `enc.defeated` und Kampfende; Tests mit totem Helfer |
+| Echte Rückkehr wird durch Mehrdeutigkeit zurückgehalten | P17 | Belegliste vollständig; `identity_ambiguous` sichtbar in `#audit`; Gegenprobe an User28/User29-Wiederkehrfällen |
+| Bezahlte Heilung verschwindet zwischen Kauf und Einlösung | P11 | Heilleistung mit `id` als dauerhafter Anspruch; Tests über Szenenwechsel, Reload und Revision |
 | Gruppenlogik leckt in Kämpfe mit Helfer (XP, Beute, Befehle) | P06 | Tests zu XP/Beute/Auftrag nach Festlegung 5; `coordinate` und Gruppenrückzug nur für Mitglieder |
-| Geldsumme stimmt nach Verwahrung nicht | P12 | Summeninvariante je Abgabe (Alaric + direkt + verwahrt = Gildenlohn); Doppelzahlung verweigert |
+| Geldsumme stimmt nach Verwahrung nicht | P12 | Summeninvariante je Abgabe (Alaric netto + direkt + verwahrt = Gildenlohn); Deckung höchstens bis zum Lohn; ungedeckter Rest bleibt Anspruch; Doppelzahlung verweigert |
+| Verwahrte Schuld lebt wieder auf | P12 | `claim()`, `vestQuest`, Revision und Prompt behandeln `custody` nicht als offen |
 | Heilung doppelt (Engine plus Extraktor) oder zu früh | P11 | Leistungsreferenz, `engine_recovery`-Ablehnung, Aufschub-Erkennung, Tests für Folgeszenen |
 | Finanzleser wird zu großzügig | P07, P10 | Strenge Gegenbeispiele; keine Änderung an Preiswille und Gegenpartei; Handels-Replays einzeln |
-| Natürlicher Text ohne Schutzsatz führt zu ungewolltem Verkauf | P27 | Engine-Test mit erzählter Münzübergabe ohne Annahme; typisierte Auswahl bleibt Autorität |
+| Natürlicher Text ohne Schutzsatz führt zu ungewolltem Verkauf | P27 | Schutzsatz wörtlich im Modellhinweis; Engine-Test mit erzählter Münzübergabe ohne Annahme; typisierte Auswahl bleibt Autorität |
+| Echte zusätzliche Funde werden als Doppelung gelöscht | P33 | Löschung nur bei eindeutiger Referenz; Gegenprobe mit gleicher Menge und Klasse |
+| Bereinigung löscht gültige Erzählung | P35 | Bei einzelnem Tag nur das Tag entfernen; Entferntes reversibel speichern; Test mit #22 |
 | Regex-Grenzfälle bei der Todeslesung | P22 | Breite Gegenprobe; Batch-Kampftexte vergleichen |
 | Namenspool enthält ungeeignete oder Kanonnamen | P18 | Prüfskript mit Ausschlusslisten; Nutzerreview des Inhalts vor der Freigabe zum Spieltest |
 | Party-Kämpfe beginnen anders und erzeugen Replay-Abweichungen | P05 | Einzelannahme mit Fingerabdruck und Ursache „Startposition P05“ |
@@ -1203,7 +1322,9 @@ Grundlage sind die [Abnahmestrategie](../01_ARBEITSWEISE_GPT_CODEX.md#abnahmestr
 
 ### 9.3 Abschlussabnahme (einmal am Abschlussstand)
 
-1. `npm run test:release`: core, ui, replay und host, dann Batch- und Modern-Korpus.
+Befehle und Argumente am Referenzstand gegen `package.json` und die Werkzeugköpfe geprüft (§14.4); die Umsetzung prüft sie erneut gegen `docs/TESTS.md`.
+
+1. `npm run test:release`: core, ui, replay und host, dann Batch- und Modern-Korpus. Wegen der bestehenden offenen Abweichungen wird das Ergebnis **nicht** pauschal als vollständig grün bezeichnet. Es wird getrennt berichtet nach bestehender AP0-Menge, neuen beabsichtigten und ungeklärten Abweichungen (§14.4).
 2. Isolierte ST/HUD-Prüfung ausschließlich in der Sandbox:
    - `npm run smoke:st:check`;
    - `npm run smoke:st:isolated` (`campaign_current` mit neuen kurzen Haken für Passivbefehl, Rastmeldung, Handels-Standardquelle und Annäherung ohne Ziel);
@@ -1216,16 +1337,19 @@ Grundlage sind die [Abnahmestrategie](../01_ARBEITSWEISE_GPT_CODEX.md#abnahmestr
 
 ### 9.4 Replay-Abweichungen
 
-- **Bestehend** sind die 257 offenen Batch-Abweichungen von `e8f4cf8c` gegen die aktive Referenz `b7e4dc9a` (142 `state:mechanical`, 83 `protocol`, 32 `diagnostic`) [M]. Sie werden in AP0 als Liste mit Fingerabdruck festgehalten. Ihre Klärung ist **nicht** Teil dieses Patches und wird nicht pauschal angenommen. Ob sie aus den User28-Korrekturen stammen oder älter sind, klärt eine getrennte Prüfung oder ein gesonderter Auftrag.
+- **Bestehend** sind die 257 offenen Batch-Abweichungen von `e8f4cf8c` gegen die aktive Referenz `b7e4dc9a` (142 `state:mechanical`, 83 `protocol`, 32 `diagnostic`) [M] und die in AP0 erfasste Modern-Ausgangsmenge. Beide werden in AP0 als Liste mit Fingerabdruck festgehalten.
+  - Sie werden nicht als neue Fehler gezählt, aber auch **nicht** automatisch als akzeptiert ausgegeben (§14.4).
+  - Ihre Klärung ist **nicht** Teil dieses Patches. Ob sie aus den User28-Korrekturen stammen oder älter sind, klärt eine getrennte Prüfung oder ein gesonderter Auftrag.
+  - Keine allgemeine Übernahme ins reguläre Produkt ohne ihre Klärung.
 - **Neu** sind Abweichungen des Kandidaten gegenüber der AP0-Basis.
   - Zustandswirksame Abweichungen werden einzeln mit exaktem Fingerabdruck, Ursache (P-Kennung) und Begründung angenommen.
-  - Protokoll- und Diagnoseabweichungen aus Vertragsänderungen werden mit einer begründeten Regel je Vertragsänderung angenommen.
+  - Protokoll- und Diagnoseabweichungen aus Vertragsänderungen werden mit einer begründeten Regel je Vertragsänderung angenommen. Promptänderungen werden nicht mit Zustandsänderungen verwechselt: Eine Regel für Prompt-Fingerabdrücke deckt nie eine Änderung von Ausgabe oder Welt (§14.4).
 - **Keine Referenzumstellung** (`--rebase`) in diesem Patch ohne geklärte bestehende Abweichungen. Keine wachsende Annahmekette.
 - Erwartete Quellen neuer Abweichungen:
-  - P05 (Party-Kampfstart), P07/P10 (Handel), P11 (Heilkäufe), P14/P15 (Rast/Reise);
-  - P17 (Wiederbegegnungen), P22 (Kampftexte), P27 (HUD-Texte);
-  - Vertragsrevisionen P18/P19/P21/P31.
-  - Für Solokämpfe ohne Helfer werden **keine** Abweichungen erwartet (Schutz aus §4.5).
+  - P01/P02/P04 (Bewegung, auch in Solokämpfen), P05 (Party-Kampfstart), P07/P10 (Handel), P11 (Heilkäufe), P12 (Abgaben mit Begleitern), P14/P15 (Rast/Reise);
+  - P17 (Wiederbegegnungen), P22 (Kampftexte), P27 (HUD-Texte und Modellhinweis), P32/P33/P35 (Brett, Objekte, Antworttext);
+  - Vertragsrevisionen P17/P18/P19/P21/P31/P33.
+  - **Schutz P06, AP-spezifisch** (GPT-FP02): Der Schritt P06 selbst erzeugt in Kämpfen ohne Helfer keine Abweichung gegenüber dem Stand unmittelbar vor P06. Beabsichtigte Solokampfabweichungen der anderen Punkte bleiben davon unberührt; ein Gesamt-Batch-Gleichheitsnachweis gegen AP0 wird nicht verlangt.
 
 ### 9.5 Natürliche Prüfung
 
@@ -1235,20 +1359,20 @@ Grundlage sind die [Abnahmestrategie](../01_ARBEITSWEISE_GPT_CODEX.md#abnahmestr
 ## 10. Erforderliche Nutzerentscheidungen
 
 - **Für die Umsetzung ist keine weitere Nutzerentscheidung zwingend.** E1–E7 und die Auswahl P01–P35 genügen.
-- Der Fachplan trifft folgende **Festlegungen**. Sie sind keine Nutzerentscheidungen und GPT prüft sie im Review:
+- Der Fachplan trifft folgende **Festlegungen**. Sie sind keine Nutzerentscheidungen. GPT hat F1/F2, F4/F5, F7 und F9 im beschriebenen Rahmen angenommen; F3, F6, F8 und F10 sind nach §14 präzisiert (Fassung unten):
 
 | Nr. | Festlegung | Punkt |
 |---|---|---|
 | F1 | Sprint vor dem Kampf macht unbemerkte Ziele aufmerksam, danach kein Hinterhalt | P04 |
 | F2 | Reicht vor dem Kampf ein Schritt, wird ein Schritt gebucht statt verweigert | P04 |
-| F3 | Begleiter-Standardposition: neben Alaric (ENGAGED/SHORT/ohne Band), sonst hinter ihm im etablierten Abstand; `front` einen Schritt vor | P05, P06 |
-| F4 | NPC-Helfer: kein XP-, PP- oder Beuteanteil; seine Siege zählen für Alarics Auftrag | P06 |
-| F5 | Hilfsabsprache vor dem Kampf gilt bis zum nächsten Kampf in dieser Szene, längstens bis zum Szenenwechsel | P06 |
-| F6 | Mehrere gekaufte Behandlungen: eine je Zug und Patient, Rest als Anspruch | P11 |
-| F7 | Verwahrte Anteile werden in jeder Gildenhalle bei Anwesenheit des Begleiters ausgezahlt | P12 |
-| F8 | Im Zweifel ein neuer Namensvetter statt einer Zusammenführung | P17 |
+| F3 | Begleiter-Standardposition: neben Alaric bei ENGAGED oder ohne Band, sonst auf Alarics Seite im **etablierten** Abstand (SHORT bleibt SHORT); `front` einen Schritt vor; bei einem bestimmten Gegner nur mit belegtem Nahkontakt; Beitritt relativ zu Alarics aktuellem x (präzisiert, GPT-FP01) | P05, P06 |
+| F4 | NPC-Helfer: kein XP-, PP- oder Beuteanteil, kein zusätzlicher Teilungsempfänger; seine Siege in Alarics Begegnung zählen für Alarics Auftrag; kein Fortschritt durch Zuschauen | P06 |
+| F5 | Hilfsabsprache vor dem Kampf gilt bis zum nächsten Kampf in dieser Szene, längstens bis zum Szenenwechsel; bedingtes Ja ist vor Erfüllung keine Teilnahme | P06 |
+| F6 | Mehrere gekaufte Behandlungen: höchstens eine je Zug und Patient; bezahlte Restleistung bleibt als gehaltener, eindeutig adressierbarer Anspruch und wird nur durch ausdrückliche Einlösung erfüllt (präzisiert, GPT-FP04) | P11 |
+| F7 | Verwahrte Anteile werden in jeder Gildenhalle bei Anwesenheit des Begleiters ausgezahlt, genau einmal über dieselbe Anspruchskennung | P12 |
+| F8 | **Ersetzt (GPT-FP06):** belegte Neueinführung → neuer Namensvetter; eindeutiger Bezug → Rückkehr; sonst Mehrdeutigkeit mit zurückgehaltener Zuordnung, weder Zusammenführung noch Neuanlage | P17 |
 | F9 | Archivschwelle für Hinweise: erledigt oder 7 Spieltage ohne Bezug | P29 |
-| F10 | `</think>` ohne Öffnung: Text davor entfällt nur bei mindestens 200 Zeichen danach | P35 |
+| F10 | **Ersetzt (GPT-FP09):** Einzelnes Denk-Tag: nur das Tag entfällt, kein Text; vollständige Blöcke werden entfernt und mit Position und Originaltext reversibel gespeichert | P35 |
 
 - **Optional**, nur falls der Nutzer es anders wünscht:
   - einen XP-Anteil für Helfer (F4);
@@ -1283,19 +1407,19 @@ Grundlage sind die [Abnahmestrategie](../01_ARBEITSWEISE_GPT_CODEX.md#abnahmestr
 | P22 | Kein falscher Tod durch Aktivsätze | AP4 | C29-06 | – | S / mittel | KAMPF-23 | §6 P22 |
 | P23 | Hinweistext U28-02-R1 | AP5 | Patchvormerkung | – (vom Nutzer ausgewählt) | S / gering | ENT-308, ENT-447 | §6 P23 |
 | P24 | Zusammenfassung nennt Anker | AP5 | C29-07 | – | S / gering | KAMPF-23, UI-01 | §6 P24 |
-| P25 | Kein Deckungsetikett bei ENGAGED | AP5 | C29-07 | – | S / gering | UI-01 | §6 P25 |
+| P25 | Kein Deckungsetikett bei ENGAGED | AP5 | C29-08 | – | S / gering | UI-01 | §6 P25 |
 | P26 | Weniger technische Ablehnungen | AP5 | U29-01, Claude-Runreview | – | S–M / gering | UI-29, UI-03 | §6 P26 |
 | P27 | Natürliche HUD-Spielernachrichten | AP5 | U28-09 | – | M / mittel | UI-07, UI-29 | §6 P27 |
 | P28 | Lesbare Ortshierarchie | AP5 | U28-18 | – | S / gering | UI-01, WELT-28 | §6 P28 |
 | P29 | Alte Gerüchte archivieren | AP5 | U28-07 | – | S / gering | UI-I2, WELT-05 | §6 P29 |
 | P30 | Verständliche Rastmeldungen | AP5 | Claude-Runreview (Rastmeldungen) | – | S / gering | UI-08 | §6 P30 |
-| P31 | Erledigte Aufträge im Brettkontext | AP6 | Claude-Runreview (Brett) | – | S / gering | QUEST-05 | §6 P31 |
-| P32 | Toleranter Brettgenerator | AP6 | Claude-Runreview (Brett) | – | S / gering | QUEST-05 | §6 P32 |
+| P31 | Erledigte Aufträge im Brettkontext | AP6 | C29-09 (Claude-Runreview, Brett) | – | S / gering | QUEST-05 | §6 P31 |
+| P32 | Verkürzte Ortskopie im Brett akzeptieren | AP6 | C29-09 (Claude-Runreview, Brett Tag 1) | – | S / gering | QUEST-05 | §6 P32 |
 | P33 | Keine doppelte Belohnung als Bodenobjekt | AP7 | C29-10 | – | S–M / gering–mittel | MON-02 | §6 P33 |
 | P34 | ACTIVE SCENE ohne alte Tote | AP7 | Claude-Runreview (#106) | – | S–M / gering–mittel | WELT-31, ENT-447 | §6 P34 |
 | P35 | `</think>`-Artefakte | AP7 | Claude-Runreview (#22) | – | S / gering | TECH-26 | §6 P35 |
 
-**Summe:** 34 geplante Punkte (1 L, 6 M, 7 S–M, 20 S) und P03 zurückgestellt. Der Gesamtumfang entspricht einem großen zusammenhängenden Produktpatch im Sinne der Abnahmestrategie mit **einer** Release-Abnahme am Abschlussstand.
+**Summe:** 34 geplante Punkte (1 L, 6 M, 7 S–M, 20 S) und P03 zurückgestellt. Die Einarbeitung des GPT-Gegenreviews ändert keine Aufwandsklasse; P06, P11, P12 und P17 werden innerhalb ihrer Klasse umfangreicher, P32 kleiner. Der Gesamtumfang entspricht einem großen zusammenhängenden Produktpatch im Sinne der Abnahmestrategie mit **einer** Release-Abnahme am Abschlussstand.
 
 ## 12. Registerzuordnung
 
@@ -1327,6 +1451,7 @@ Die abgeleiteten Ansichten (`04`, `ideenregister/REGISTER.md`, `ideenregister/ZU
 - Modellabhängige Wirkungen sind offline nur am Vertrag prüfbar (§9.5).
 - Die Herkunft der 257 bestehenden Batch-Abweichungen ist nicht geklärt (§9.4).
 - Aufwandsangaben sind Schätzungen ohne Zeitmessung.
+- Die Einarbeitung des GPT-Gegenreviews (§15) hat nur die dort genannten Codestellen am Referenzstand und drei Originalstellen (Brett Tag 1, #22, #70/#76) gegengeprüft. Es gab keine neue Gesamtanalyse und keine Ausführung von Tests.
 
 
 ---
@@ -1400,3 +1525,48 @@ Die abgeleiteten Ansichten (`04`, `ideenregister/REGISTER.md`, `ideenregister/ZU
 - Keine vollständige Suite nach jedem kleinen AP-Einzelschritt; gezielte Rot/Grün-/Schutzprüfungen, betroffene core/ui/quick-Profile, einmalige gemeinsame technische Schlussabnahme und isolierte ST-Prüfung. Tatsächliche Befehlsargumente gegen docs/TESTS.md und package.json prüfen. Keine echten Provideranfragen, persönlichen ST-Daten oder Save-Migrationen.
 - F1/F2, F4/F5, F7 und F9 im beschriebenen Rahmen angenommen; F3, F6, F8 und F10 nur mit den obenstehenden Präzisierungen. Keine weitere fachliche Nutzerentscheidung erforderlich, sofern diese einfachen Grenzen eingehalten werden. Keine neue Aufgabe/Feature außerhalb der gewählten 34 Punkte.
 - **Empfehlung:** Claude soll die gezielten fachlichen Schutzpräzisierungen in den Plan einarbeiten und einen kompakten Änderungsnachweis zu GPT-FP01–09 liefern. Kein zweiter umfassender Fachplan und keine erneute Grundsatzdiskussion. Danach kann der Nutzer über die Implementierung des gesamten 34-Punkte-Patches entscheiden. P03 bleibt zurückgestellt. Die jetzige Prüfung ist keine Implementierungsfreigabe.
+
+---
+
+## 15. Änderungsnachweis zum GPT-Gegenreview
+
+Eingearbeitet am 13.12.2026 von Claude. Der Abschnitt §14 bleibt wörtlich unverändert. Umfang (34 Punkte), E1–E7, die Rückstellung von P03 (ENT-455, ENT-307) und die Reihenfolge der Arbeitspakete bleiben gleich; nur AP4 tauscht P17 und P18. Keine Produktänderung, keine Implementierungsfreigabe. Codestellen sind am Referenzstand `e8f4cf8c` geprüft [C]. Drei Originalstellen sind neu gelesen [O]: das Brett vom Tag 1, #22 und die Gasthaustexte #70/#76.
+
+### 15.1 GPT-FP01 bis GPT-FP09
+
+| Kennung | Forderung (kurz) | Einarbeitung | Abschnitte | Ergebnis |
+|---|---|---|---|---|
+| GPT-FP01 | Bewegung durchgängig, keine erfundenen Positionen | Bewusst fehlende Bewegungsreferenz durch die ganze Kette; Lowering mit eigenem Feld `move_target` und Altform für alte Auswahlen (`action_input.js:79` bestätigt); Sprint: Name umgeht Zulässigkeit nicht, null Schritte bucht nichts, ENGAGED-Grenze nur bei Annäherung, kein Zusatzzug bei `pending_combat`; P05: keine Gegnerbezüge aus der `position`-Zeile (hat keinen, bestätigt), SHORT bleibt SHORT, Beitritt relativ zu Alarics aktuellem x | §6 P01, P02, P04, P05; §10 F3 | übernommen |
+| GPT-FP02 | P06 mit klaren Kampf- und Belohnungsgrenzen | PC-Teilnahmeeintrag bei Helferkampf (Kopplung `line`/`participation` bestätigt, `combat.js:216–224`, 1448, 1464, 1501); tote Helfer nicht in `enc.defeated` (`combat.js:1259` bestätigt); einmalige vollständige Überführung ohne zweite Initiative und ohne rückwirkenden Schlag; persistente Ressourcen beim Austritt; Kampfende hängt nicht; autonome Hilfe nur mit Konfliktbezug (`STANCE_PLEDGE` allein reicht nicht, bestätigt); bedingtes Ja ist keine Teilnahme; Flächenangriff nur mit Angriffsabsicht; Schutztest AP-spezifisch | §4.5, §5, §6 P06, §8, §9.4, §10 F4/F5 | übernommen |
+| GPT-FP03 | Klauselbindung auch bei Timing und Mengen | Rückgabezweig auf die Klausel begrenzt (liest heute den Satzrest, bestätigt); Zahlungsmodalität „if you pay now“ fest; P10 an Sprecher und zusammenhängende Preisrede gebunden statt an Angebots-ID, mit beiden echten Texten #70 und #76 | §6 P07, P10 | übernommen, **ein Teilwiderspruch** (15.3, W1) |
+| GPT-FP04 | Heilung: Erfüllung, stabiler Anspruch, einmaliges Ereignis | Kauf und Erfüllung getrennt; sofort nur bei eindeutig sofortiger Leistung; sonst gehaltener Anspruch mit Einlösung über Alarics eigene Worte, nicht aus der Erzählung; bestehender Reducerweg `id`+`patient` statt neuem `ref` (`domain.js:280–304` bestätigt); keine Events aus dem Reducer; volle HP: nichts erfüllt; User29 +49 HP | §5, §6 P11, §8, §10 F6 | übernommen; eigene Fehlannahme korrigiert (15.2) |
+| GPT-FP05 | Gildenabrechnung ohne Bruch alter Ansprüche | Bruttobeleg bleibt (`guild.js:1031–1035` zahlt zuerst voll, bestätigt), Verwahrung als eigene Buchung in `settleQuest`; effektiv zustehender Rest aus derselben Rechnung wie `payClaim`; Deckung höchstens bis zum Lohn, ungedeckter Rest bleibt Anspruch; Verwahrung gilt überall als nicht mehr geschuldet; kein Wiederaufleben; Abholung genau einmal über dieselbe Kennung | §5, §6 P12, §8, §10 F7 | übernommen |
+| GPT-FP06 | Identität mit Beleg, wirksame Namensauswahl | F8 ersetzt durch drei Ausgänge (Neueinführung, Rückkehr, Mehrdeutigkeit); `distinct_from` vor Name und ID, mit Widerspruchsregel; `calledAs` aus Alarics eigener Nachricht; gleicher Ref einer Antwort einmal aufgelöst; Totenschutz bleibt; P18 mit Vorrangregel, Ausschluss von Rufnamen, Schreibvarianten und Toten, keine Garantie gegen reale Namen, Auswahl ohne Revision | §6 P17, P18; §7 AP4; §10 F8 | übernommen |
+| GPT-FP07 | Keine Wissensfreigabe durch Modellselbstbestätigung | P20: eigene enge Erkennung einer gesprochenen Selbstvorstellung mit Tippfehler, danach dieselbe Empfängerprüfung (leere Hörer ohne Vorstellungsmuster, `knowledge.js:318–322`, bestätigt); P21: Kopfzeile nach GPT-Vorschlag, „source not recorded“ statt „hearsay“ | §6 P20, P21 | übernommen; eigene Fehlannahme korrigiert (15.2) |
+| GPT-FP08 | Toleranz und Doppelvergabe eng absichern | P32: keine rekursive Entfernung; nur verkürzte Ortskopie desselben Orts (Originalwert geprüft); P33: keine Löschung allein aus Zug, Menge, Klasse und Ort; Engine-Gaben mit ID an Narrator und Extraktor, `same_as` als eindeutige Referenz, `booked.grants` bleibt String-Array (bestätigt) | §6 P32, P33 | übernommen; eigene Fehlannahme korrigiert (15.2) |
+| GPT-FP09 | UI und Evidenz nicht vermischen | P26 Standard je Regel mit Überschreibung nach Folge; P27 Schutzsatz wörtlich im Modellhinweis statt als Spielerrede, Vorlagen in Absichtsform, keine Freitextdeutung veralteter Auswahl; P34 Filter nach Ort statt nach Todeszeit, nur erwiesenermaßen Zurückgelassene; P35 nur Tag entfernen, reversibel mit Position und Originaltext | §6 P26, P27, P34, P35; §10 F10 | übernommen; bei P27 begründete Variantenwahl (15.3, W2) |
+
+### 15.2 §14.3, §14.4 und korrigierte eigene Planangaben
+
+| Punkt | Einarbeitung |
+|---|---|
+| P08, P09, P13 (§14.3) | Bewusste Auswahl bleibt bei Aktualisierung; Wählbarkeit nur aus `offerRows`; Fernangebote nur bekannt und offen, als „früheres Angebot“; kein erfundener Anbietername |
+| P14, P15, P16 (§14.3) | Reise-STA-Bruchteil im Reducer gespeichert, MP-Parameter unverändert; Passivbefehl nur für echte Angebote, ohne Tick und PULSE, nach Ablehnung keine neue automatische Entscheidung |
+| P19, P22, P24, P29, P34 (§14.3) | `gone` nur mit konkretem `where`; Aktiv/Passiv-Unterscheidung mit zusammengesetzten Sätzen; Anker nur aus dem tatsächlich gespeicherten Datensatz; aktive Aufträge bleiben trotz `resolved` sichtbar; P05/P06 respektieren die Szenenbereinigung |
+| P25 Quelle (§14.3) | Matrix korrigiert: C29-08 statt C29-07; P31/P32 mit Quelle C29-09 ergänzt |
+| Reihenfolge P17/P18 (§14.3) | P17 vor P18, eigenes Rot/Grün ohne Namenspool |
+| Vertragsrevisionen (§14.3) | Gebündelt; betroffene Kontexte werden nach der tatsächlichen Änderung erfasst |
+| AP0 (§14.4) | Batch **und** Modern am Referenzstand ohne Referenzwechsel; Argumente geprüft (`replay.mjs --write-baseline … --sha`, `modern.mjs --write-review`, da Modern kein `--write-baseline` kennt) |
+| Abnahme (§14.4) | Bestehende Abweichungen weder als neu noch automatisch als akzeptiert; Release-Suite getrennt berichtet statt pauschal grün; Prompt- nicht mit Zustandsänderungen verwechseln; P06-Schutztest AP-spezifisch |
+| Festlegungen (§14.4) | F1/F2, F4/F5, F7, F9 angenommen und nur präzisiert; F3, F6 präzisiert; F8 und F10 ersetzt |
+| Korrektur P11 | Die frühere Angabe, spätere Heilung laufe über `claimsGiven` → `service.fulfilled`, war falsch: `claimsGiven` kennt keinen Heilungsnachweis (`trade.js:711ff`), `paidServices` hält Heilung nur in der laufenden Begegnung (`trade.js:610–634`) |
+| Korrektur P05 | Ein „typisierter `position`-Beleg mit Gegnerbezug“ existiert nicht; die Zeile hat nur `who`, `band`, `cover` (`content/deltas.json`) |
+| Korrektur P20 | Die frühere Lösung hätte den Fall nicht gelöst, weil `pcNameRecipients` ohne Vorstellungsmuster keine Hörer liefert |
+| Korrektur P32 | Die abgelehnten `habitat.place`-Werte vom Tag 1 sind verkürzte Kopien desselben Orts, kein „anderer Ort“ [O] |
+| Korrektur P35 | #22 enthält keinen doppelten Entwurf; der Text vor `</think>` ist gültige Erzählung ohne gemeinsamen Satz mit dem Rest [O]. Die frühere Regel F10 hätte 1.447 Zeichen Erzählung gelöscht |
+
+### 15.3 Begründete technische Abweichungen von GPT-Vorschlägen
+
+- **W1 – `PRICE_TIMING` (GPT-FP03), Teilwiderspruch:** GPT nennt `PRICE_TIMING` neben `tradeReturn` als Zweig, der auf dem Satzrest eine fremde Klausel binden kann. Für `PRICE_TIMING` trifft das am Referenzstand nicht zu. Der Ausdruck ist am Anfang und am Ende verankert und schließt Kommas aus: `/^(?:\s+for\s+[^,;"”]+?)?\s+(?:tomorrow|the next day)\s*[,"”]?\s*$/i` (`finance_evidence.js:390`). Er trifft nur, wenn der gesamte Rest nach dem Preis bis zum Satzende ein „(for …) tomorrow“ ohne weitere Klausel ist. Ein „tomorrow“ einer anderen Ware im selben Satz erreicht ihn deshalb nicht. Der Zweig bleibt unverändert und erhält einen Schutztest. Für `tradeReturn` trifft GPTs Befund zu; dieser Zweig wird auf die Klausel begrenzt.
+- **W2 – Weg der HUD-Nachricht (GPT-FP09), begründete Wahl zwischen GPT-Varianten:** GPT bevorzugt die getrennte Anzeige über `displayInput` mit separater Weitergabe des Schutzkontexts und nennt als Alternative eine natürliche Nachricht mit gleicher typisierter Autorität plus unverändertem Modellhinweis. Der Plan wählt die Alternative, weil Narrator und Extraktor `m.mes` als Spielerrede lesen (`host.js:347–349`, `extract.js:202`). Eine Änderung nur der Anzeige ließe die Modelle weiter die HUD-Beschriftung als Rede lesen, und genau das ist der Befund U28-09. Der Schutzsatz bleibt wörtlich erhalten, nur nicht mehr als Rede Alarics.
+- **Kein weiterer Widerspruch.** Alle übrigen Codebefunde aus §14 sind am Referenzstand bestätigt.

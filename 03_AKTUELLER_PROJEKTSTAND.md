@@ -1,12 +1,12 @@
 # Avereth Engine – aktueller Projektstand
 
-**12.12.2026 · User29, Zwischenstand 02 archiviert.** User28-Korrekturen auf `e8f4cf8c` statisch gegengeprüft; neuer persönlicher Test: Inn-Wechsel erfolgreich, Mossback Warrens abgeschlossen, bezahlte Behandlung ohne HP-Zuwachs. Keine neue Implementierung oder reguläre Produktfreigabe.
+**13.12.2026 · Fachplan großer User29-Verbesserungspatch erstellt.** 34 geplante Punkte (P01–P35 ohne P03), Nutzerentscheidungen E1–E7 als Planungsrichtung (ENT-448–455); P03 einheitliches relatives Bandsystem zurückgestellt (ENT-307 bleibt). Keine Implementierungsfreigabe, keine Produktänderung. Zuvor: User29-Zwischenstand 02 mit Claude-Runreview und Gegenreview archiviert.
 
 ## Verifizierte Referenzen
 
 | Zweck | Stand bei dieser Dokumentationspflege |
 |---|---|
-| Dokumentation und Originale | `main`, vor diesem Pflegecommit `0604fab8` |
+| Dokumentation und Originale | `main`, vor diesem Pflegecommit `2d9e9824` |
 | Aktiver experimenteller Arbeitsbranch | `experiment/287-architecture-simplification`, HEAD [`e8f4cf8c`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/e8f4cf8c319db1d9e04684b99497808b8bd0f57b) (User28-Korrekturen, gezielte Abnahme laut Implementiererbericht und statischer GPT-Gegenreview); keine reguläre Gesamtabnahme |
 | Laufender persönlicher Run | [User29](testrun_10b/user-20261212-092111-287/README.md) auf Referenz `e8f4cf8c`, tatsächlicher Installations-SHA nicht belegt |
 | Persönliche Spielreferenz User28 | N10.1 [`d257bf64`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/d257bf642af6812064497b2cbf1585dc66d96ca5); tatsächlicher lokaler Installations-SHA nicht belegt |
@@ -21,7 +21,7 @@ HEADs und Vertragsrevisionen vor neuer Arbeit live prüfen. Gleiche Engineversio
 
 [ENT-409–417 und Kanon](02_DESIGN_KANON.md#neue-architekturrichtung--mechanik-und-weltgedächtnis) bestimmen die Richtung: Engine = Mechanik, Schutzfolgen, dauerhafter Event-/Fold-Zustand und Weltgedächtnis; Narrator = freie gewöhnliche Szenen und Details. Keine mechanische Micro-Geografie; wiederbesuchbare Orte, NPC-Identitäten und relevante Weltfolgen bleiben. UI ergänzt Freitext. Die Zielarchitektur ist im Experiment implementiert und mehrfach überarbeitet; sie ist noch **nicht** als regulärer Produktstand übernommen. [Fachplan §13/14](recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#13--abschlussfassung-des-architekturfachplans) · [Kanonentwurf](recherche/AVERETH_ARCHITEKTUR_KANONENTWURF.md) (kein Ersatz des verbindlichen Kanons).
 
-Die späteren Entscheidungen sind im [Register](ideenregister/REGISTER.md) maßgeblich: N1–N10/T1–T9 (ENT-418–427; N7 ursprüngliche Claude-Variante, T10 entfällt), D1–D7 (ENT-428–434; D7 Bewertungsmaßstab), E1–E6 und Priorisierung (ENT-435–441), Bergungspause (ENT-442), Jagd/PER (ENT-443–446), User28-Korrekturen (ENT-447). E3: keine Balanceänderung. Gewöhnliche Suche und Spurverfolgung ohne Würfel, PER nur für wirklich Verborgenes; Initiative floor(AGI + PER × 0,5), gezielte physische Fertigkeiten im bisherigen Budget mit PER. Keine Save-Migration vor Beta.
+Die späteren Entscheidungen sind im [Register](ideenregister/REGISTER.md) maßgeblich: N1–N10/T1–T9 (ENT-418–427; N7 ursprüngliche Claude-Variante, T10 entfällt), D1–D7 (ENT-428–434; D7 Bewertungsmaßstab), E1–E6 und Priorisierung (ENT-435–441), Bergungspause (ENT-442), Jagd/PER (ENT-443–446), User28-Korrekturen (ENT-447), User29-Patchrichtung E1–E7 und Umfang (ENT-448–455, geplant, nicht umgesetzt). E3 (ENT-437): keine Balanceänderung außer den in ENT-450/451 beschlossenen Werten nach Umsetzung. Gewöhnliche Suche und Spurverfolgung ohne Würfel, PER nur für wirklich Verborgenes; Initiative floor(AGI + PER × 0,5), gezielte physische Fertigkeiten im bisherigen Budget mit PER. Keine Save-Migration vor Beta.
 
 <a id="stand"></a>
 
@@ -46,7 +46,7 @@ Die späteren Entscheidungen sind im [Register](ideenregister/REGISTER.md) maßg
 
 **Umsetzungsstand:** Die fünf Korrekturen sind in `61bd3dc0`, `052de44b`, `26b01f10`, `1537d5ca` und `b9cde171` gepusht, die Replay-Annahme der Schnellläufe in `e8f4cf8c`. Laut [Implementiererbericht](testrun_10b/user-20261212-025145-287/UMSETZUNG_KORREKTUREN.md) sind die Zieltests rot auf N10.1 und grün nach der Änderung. Betroffene Profile sind grün, darunter `test:core` 3975/3975 und `test:ui` 293/293. Die isolierte ST-Prüfung ergab `trade_hud` 46/46, `hud_matrix` 98/98 und `campaign_current` 72/72. Die vollständigen Batch- und Modern-Korpora bleiben offen; die 117 im Batch geänderten Datensätze stammen nur aus U28-03 und U28-15. Der unabhängige GPT-Diffreview ist abgeschlossen: alle fünf Korrekturen angenommen, U28-02 mit kleiner HUD-Textanmerkung. Keine selbst ausgeführten Node-/Browser- oder Modelltests im GPT-Review.
 
-**Jetzt:** User29-Zwischenstand 02 [Review und Originale](testrun_10b/user-20261212-092111-287/README.md) liegt auf main. Run nicht ausdrücklich abgeschlossen. U28-02-R1 ([HUD-Vormerkung](testrun_10b/user-20261212-092111-287/PATCH_VORMERKUNG.md)) bleibt ausgewählt. Neue User29-Befunde erst nach Nutzerentscheidung umsetzen; keine Buildänderung während des Runs.
+**Jetzt:** [Fachplan großer User29-Verbesserungspatch](recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md) liegt zur GPT-Prüfung vor: sieben Arbeitspakete (Kampfgeometrie/NPC-Hilfe, Handel/Heilung/Anteile, Regeneration/Passive, Identität/Namen/Orte, HUD/Ablehnungen, Brett, Szenen-/Antwortschutz), Reihenfolge AP0-Baseline → AP3 → AP2 → AP7 → AP4 → AP1 → AP5 → AP6. P03 nach Messung zurückgestellt (Linie in jedem Kampf: 202/2235 Batch-Fälle geändert). Keine zwingende Nutzerentscheidung offen; Implementierung erst nach ausdrücklicher Freigabe. User29 [Review und Originale](testrun_10b/user-20261212-092111-287/README.md); U28-02-R1 ([HUD-Vormerkung](testrun_10b/user-20261212-092111-287/PATCH_VORMERKUNG.md)) ist im Plan als P23 enthalten. Keine Buildänderung während eines laufenden Runs.
 
 **Beobachten / später:** Szenenabgänge (Ferrywoman), dauerhafte Ortsidentität vs. vergängliche Tätigkeit/Spur, Phantom-Entitäten, NPC-Wissen und Namen, Dungeon-Dichte, HP-Erzählton, Skill-Stone-Angebote, Questbrett-Latenz. Kein Auftrag hierzu. Finanzleser, GIVE-DESK, Stückwaren, Listenpreise, Kartenverfall und übrige ENT-441-Restpunkte bleiben zurückgestellt; Bergungsaufträge auf neuen Brettern pausiert (ENT-442). Vor einer regulären Übernahme stehen passende technische Gesamtabnahme einschließlich voller Replays und ausdrückliche natürliche Abnahme/Nutzerannahme aus.
 

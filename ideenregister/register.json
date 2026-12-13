@@ -2893,6 +2893,10 @@
     [
      "Nutzerentscheidung und GPT-Präzisierung N10",
      "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n10"
+    ],
+    [
+     "User29-Verbesserungspatch, Fachplan (P21/P29, geplant, nicht umgesetzt)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
     ]
    ],
    "quellen_d": "W9, AIR §4.3",
@@ -4481,6 +4485,10 @@
     [
      "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
      "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
+    ],
+    [
+     "User29-Verbesserungspatch, Fachplan (P17/P20, geplant, nicht umgesetzt)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
     ]
    ],
    "quellen_d": "W3-Kern, K09, U16, U79",
@@ -5065,6 +5073,10 @@
     [
      "Unabhängiger GPT-Diffreview .280 und Restabgleich",
      "recherche/AVERETH_280_GPT_DIFFREVIEW.md"
+    ],
+    [
+     "User29-Verbesserungspatch, Fachplan (P19, geplant, nicht umgesetzt)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
     ]
    ],
    "beobachtung": "Forschung C: Rollenüberschreibung (`occupation`) und Verlust von Treffpunkt/Zeit bei Thread-Updates als Stufe-0-Punkte in NPC-13 gebündelt. C0-Kartenhygiene, Rollen-/Treffpunktschutz in NPC-13; allgemeine übrige Restbefunde bleiben unverändert zurückgestellt. R2-07 ist separater .277-K4-Befund. GPT-280-03/04: tatsächliche Namenshörer und Aussageinhalt mit ENT-314 vereinheitlichen; thread.said belegt Zitat/Sprecher/Zeitpunkt, bei verbatim wird aber die Prüfung gegenteiliger Zusammenfassung übersprungen (verneinte Zusage vor Abschied). Neue Schutzprobe, keine allgemeine Thread-NLP-Neuarchitektur. F12 wie beschlossen C1/C2."
@@ -5660,6 +5672,10 @@
     [
      "Unabhängiger OR282-Codegegenreview und Abschluss (§15–§17)",
      "recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#17-unabhängige-gpt-restabnahme-c01"
+    ],
+    [
+     "User29-Verbesserungspatch, Fachplan (P05/P12, geplant, nicht umgesetzt)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
     ]
    ],
    "quellen_d": "U14, U18",
@@ -6899,6 +6915,10 @@
     [
      "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
      "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
+    ],
+    [
+     "User29-Verbesserungspatch, Fachplan (P01/P02/P04, geplant, nicht umgesetzt)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
     ]
    ],
    "quellen_d": ".192-A/B/C, Main/Minor-Plan Z. 174",
@@ -7233,6 +7253,10 @@
     [
      "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
      "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
+    ],
+    [
+     "User29-Verbesserungspatch, Fachplan (P33, geplant, nicht umgesetzt)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
     ]
    ],
    "quellen_d": "Bossloot V1, U1–U11",
@@ -7952,6 +7976,10 @@
     [
      "Nutzerentscheidungen S1–S15 (GR1)",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
+    ],
+    [
+     "User29-Verbesserungspatch, Fachplan (P16, geplant, nicht umgesetzt)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
     ]
    ],
    "quellen_d": "K14, K15, S-B",
@@ -9310,6 +9338,10 @@
     [
      "User23: unabhängiger GPT-Gegenreview der Korrekturen 63c3aaf9",
      "testrun_10b/user-20261202-141141-283/KORREKTUR_R1_S14.md#gpt-gegenreview"
+    ],
+    [
+     "User29-Verbesserungspatch, Fachplan (P31/P32, geplant, nicht umgesetzt)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
     ]
    ],
    "quellen_d": "K08, U07 Z25–29",
@@ -10180,6 +10212,10 @@
     [
      "User24: bestehendes Angebot im Handels-Tab",
      "testrun_10b/user-20261202-204327-283/REVIEW.md"
+    ],
+    [
+     "User29-Verbesserungspatch, Fachplan (P08/P09/P13, geplant, nicht umgesetzt)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
     ]
    ],
    "quellen_d": "Q2, K01, Board-Plan A",
@@ -10319,6 +10355,10 @@
     [
      "Unabhängiger OR282-Codegegenreview und Abschluss (§15–§17)",
      "recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#17-unabhängige-gpt-restabnahme-c01"
+    ],
+    [
+     "User29-Verbesserungspatch, Fachplan (P10, geplant, nicht umgesetzt)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
     ]
    ],
    "quellen_d": "U12 Z23–37, R263",
@@ -11356,6 +11396,10 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "User29-Verbesserungspatch, Fachplan (P27, geplant, nicht umgesetzt)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
     ]
    ],
    "quellen_d": "K20, .200-Zielbild §1",
@@ -11411,6 +11455,10 @@
     [
      "Bericht D §3 (UI-08)",
      "recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#35-bedienung"
+    ],
+    [
+     "User29-Verbesserungspatch, Fachplan (P14/P30, geplant, nicht umgesetzt)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
     ]
    ],
    "quellen_d": "Q3",
@@ -14668,6 +14716,10 @@
     [
      "Nutzertest, Abschlussbericht",
      "recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md"
+    ],
+    [
+     "User29-Verbesserungspatch, Fachplan (P26/P27, geplant, nicht umgesetzt)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
     ]
    ]
   },
@@ -14713,6 +14765,10 @@
     [
      "N9 Abschlusskorrektur",
      "recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md"
+    ],
+    [
+     "User29-Verbesserungspatch, Fachplan (P19/P34, geplant, nicht umgesetzt)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
     ]
    ]
   },
@@ -14902,6 +14958,10 @@
     [
      "N9 Abschlusskorrektur",
      "recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md"
+    ],
+    [
+     "User29-Verbesserungspatch, Fachplan (P01/P22/P24, geplant, nicht umgesetzt)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
     ]
    ]
   },
@@ -15109,6 +15169,10 @@
     [
      "N9 Abschlusskorrektur",
      "recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md"
+    ],
+    [
+     "User29-Verbesserungspatch, Fachplan (P07, geplant, nicht umgesetzt)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
     ]
    ]
   },
@@ -15440,6 +15504,126 @@
     [
      "Archiv Nutzertest",
      "testrun_10b/openrouter-20261211-nutzertest/README.md"
+    ],
+    [
+     "User29-Verbesserungspatch, Fachplan (P35, geplant, nicht umgesetzt)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
+    ]
+   ]
+  },
+  {
+   "id": "KAMPF-24",
+   "domaene": "KAMPF",
+   "titel": "Vorübergehende NPC-Kampfhilfe ohne Party (Absprache und autonome Teilnahme)",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Auftrag „Avereth – Fachplan großer User29-Verbesserungspatch“, 12.12.2026) – E2 = C, ENT-449",
+    "hinweis": "Beschlossen als Planungsrichtung des User29-Patches (P06), keine Implementierungsfreigabe."
+   },
+   "besitzstand": "",
+   "rest": "Heute kämpft ein Verbündeter außerhalb der Party nicht (asideTurn: „keeps out of the fight“); geplant: Helferstatus getrennt von der Party-Teilnahme, Kampf mit Helfer auf der bestehenden Party-Linie, eigene Ressourcen, Rückzug, keine dauerhafte Party.",
+   "beobachtung": "",
+   "bedingung": "Umsetzung erst nach ausdrücklicher Implementierungsfreigabe des Nutzers (Fachplan User29).",
+   "leitplanke": "",
+   "einwaende": [],
+   "spielerwunsch": "User29: NPC-Hilfe ohne Party gewünscht (U29-03).",
+   "forschung": "",
+   "codebelege": [],
+   "siehe": [
+    "ENT-449",
+    "NPC-06",
+    "KAMPF-18",
+    "PARTY-01",
+    "ENT-307"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "User29-Verbesserungspatch, Fachplan",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
+    ],
+    [
+     "User29, Runordner mit Reviews",
+     "testrun_10b/user-20261212-092111-287/README.md"
+    ]
+   ]
+  },
+  {
+   "id": "NPC-17",
+   "domaene": "NPC",
+   "titel": "Kuratierter lokaler NPC-Namenspool mit kleiner Narratorauswahl unbenutzter Namen",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Auftrag „Avereth – Fachplan großer User29-Verbesserungspatch“, 12.12.2026) – E7 = C, ENT-454",
+    "hinweis": "Beschlossen als Planungsrichtung des User29-Patches (P18), keine Implementierungsfreigabe."
+   },
+   "besitzstand": "",
+   "rest": "Kein Namenspool vorhanden; Narrator wiederholt Namen (Tam, Bren, Marta in User29). Geplant: 800–1.300 Einträge, 4–6 unbenutzte Namen je Kategorie und Anfrage, deterministisch, ohne Reservierung.",
+   "beobachtung": "",
+   "bedingung": "Umsetzung erst nach ausdrücklicher Implementierungsfreigabe des Nutzers (Fachplan User29).",
+   "leitplanke": "",
+   "einwaende": [],
+   "spielerwunsch": "User29: Namensvielfalt und Identitätsschutz (U29-14).",
+   "forschung": "",
+   "codebelege": [],
+   "siehe": [
+    "ENT-454",
+    "ENT-277",
+    "NPC-02",
+    "ENT-333"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "User29-Verbesserungspatch, Fachplan",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
+    ],
+    [
+     "User29, Runordner mit Reviews",
+     "testrun_10b/user-20261212-092111-287/README.md"
+    ]
+   ]
+  },
+  {
+   "id": "HANDEL-18",
+   "domaene": "HANDEL",
+   "titel": "Deterministische bezahlte Heilung (einmalig 30 % MaxHP je Leistung)",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Auftrag „Avereth – Fachplan großer User29-Verbesserungspatch“, 12.12.2026) – E3 = B, ENT-450",
+    "hinweis": "Beschlossen als Planungsrichtung des User29-Patches (P11), keine Implementierungsfreigabe."
+   },
+   "besitzstand": "",
+   "rest": "Heute heilt eine bezahlte Behandlung nur, wenn der Extraktor eine recover-Zeile meldet (User29 Zug 65: 0 HP). Geplant: Engine-Buchung bei Erfüllung der Leistung, gebunden an die Leistungsreferenz, genau einmal.",
+   "beobachtung": "",
+   "bedingung": "Umsetzung erst nach ausdrücklicher Implementierungsfreigabe des Nutzers (Fachplan User29).",
+   "leitplanke": "",
+   "einwaende": [],
+   "spielerwunsch": "User29: bezahlte Physicker-Behandlung ohne HP-Zuwachs (U29-13).",
+   "forschung": "",
+   "codebelege": [],
+   "siehe": [
+    "ENT-450",
+    "ENT-417"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "User29-Verbesserungspatch, Fachplan",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
+    ],
+    [
+     "User29, Runordner mit Reviews",
+     "testrun_10b/user-20261212-092111-287/README.md"
     ]
    ]
   }
@@ -27864,6 +28048,221 @@
     [
      "User28 – gezielte Korrekturen: Umsetzung und Abnahme",
      "testrun_10b/user-20261212-025145-287/UMSETZUNG_KORREKTUREN.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-448",
+   "titel": "User29 E1 = B: Annäherung ohne Pflichtziel, Sprint vor Kampfbeginn, bessere Startpositionen der Begleiter",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag „Avereth – Fachplan großer User29-Verbesserungspatch“, 12.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Annäherung und Zurückweichen ohne Pflichtziel (Vorschau gleich Ausführung), Flächenangriff mit Annäherung ohne Fokus (Bewegungsrichtung, Anker und festes Band getrennt), Sprint als ganze Handlung auch vor Kampfbeginn nur bei taktischen Zielen (kein Sprint für Reisen), Begleiter starten auf Alarics Seite der Party-Linie (Formation und etablierte Lage zuerst). Keine volle Vereinheitlichung der Geometrie (ENT-307 bleibt; P03 siehe ENT-455). Patchpunkte P01, P02, P04, P05. Festgelegt als Planungsrichtung für den großen User29-Verbesserungspatch; keine Implementierungsfreigabe, keine Kanonänderung vor Umsetzung, Abnahme und Nutzerannahme. Umsetzungsstand: nicht umgesetzt.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "12.12.2026 (Nutzerentscheidung im Fachplanauftrag User29; geplant, nicht umgesetzt)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-307",
+    "ENT-381",
+    "ENT-421",
+    "KAMPF-12",
+    "ENT-455"
+   ],
+   "belege": [
+    [
+     "User29-Verbesserungspatch, Fachplan",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#2-verbindliche-nutzerentscheidungen-e1e7"
+    ],
+    [
+     "User29, Runordner mit Reviews",
+     "testrun_10b/user-20261212-092111-287/README.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-449",
+   "titel": "User29 E2 = C: vorübergehende NPC-Kampfhilfe per ausdrücklicher Absprache und per autonomer Entscheidung des NPC",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag „Avereth – Fachplan großer User29-Verbesserungspatch“, 12.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Ein anwesender NPC kann Alaric in einem Kampf beistehen: nach einer Bitte entscheidet er selbst über den bestehenden NPC-Entscheidungsaufruf, oder er tritt autonom mit belegter eigener Tat oder Zusage bei (bestehende Kampfhaltung ally). Nicht schon, weil er freundlich oder anwesend ist; Ablehnung und Rückzug sind möglich. Wiederverwendung der Entscheidungs-, Kämpfer- und Verbündetenpfade, kein neuer dauerhafter Modellprozess, keine dauerhafte Party und kein dauerhafter Anteilsvertrag. Patchpunkt P06; Festlegungen zu XP, Beute und Auftrag im Fachplan (F4/F5, Empfehlung). Festgelegt als Planungsrichtung für den großen User29-Verbesserungspatch; keine Implementierungsfreigabe, keine Kanonänderung vor Umsetzung, Abnahme und Nutzerannahme. Umsetzungsstand: nicht umgesetzt.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "12.12.2026 (Nutzerentscheidung im Fachplanauftrag User29; geplant, nicht umgesetzt)",
+   "reaktivierung": "",
+   "siehe": [
+    "KAMPF-24",
+    "NPC-06",
+    "PARTY-01",
+    "ENT-307"
+   ],
+   "belege": [
+    [
+     "User29-Verbesserungspatch, Fachplan",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#2-verbindliche-nutzerentscheidungen-e1e7"
+    ],
+    [
+     "User29, Runordner mit Reviews",
+     "testrun_10b/user-20261212-092111-287/README.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-450",
+   "titel": "User29 E3 = B: bezahlte Heilung stellt einmalig 30 % MaxHP wieder her",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag „Avereth – Fachplan großer User29-Verbesserungspatch“, 12.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Eine bezahlte Behandlung heilt deterministisch floor(MaxHP × 0,30), höchstens bis zum Maximum, genau einmal je Leistung; sofortige Behandlungen im Kaufzug, vorausbezahlte oder spätere erst bei Erfüllung; keine zusätzlichen modellgewählten HP für dieselbe Behandlung, Folgeszenen heilen nicht erneut; kein medizinisches Subsystem. Patchpunkt P11. Festgelegt als Planungsrichtung für den großen User29-Verbesserungspatch; keine Implementierungsfreigabe, keine Kanonänderung vor Umsetzung, Abnahme und Nutzerannahme. Umsetzungsstand: nicht umgesetzt.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "12.12.2026 (Nutzerentscheidung im Fachplanauftrag User29; geplant, nicht umgesetzt)",
+   "reaktivierung": "",
+   "siehe": [
+    "HANDEL-18",
+    "ENT-417"
+   ],
+   "belege": [
+    [
+     "User29-Verbesserungspatch, Fachplan",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#2-verbindliche-nutzerentscheidungen-e1e7"
+    ],
+    [
+     "User29, Runordner mit Reviews",
+     "testrun_10b/user-20261212-092111-287/README.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-451",
+   "titel": "User29 E4 = C: STA bei Rast und Schlaf 50 %/h, zusätzlich 10 %/h gebuchter Reisezeit",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag „Avereth – Fachplan großer User29-Verbesserungspatch“, 12.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Rast und Schlaf: STA 50 %/h statt 25 %/h; HP 10 %/h und MP 15 %/h unverändert. Reise: STA 10 %/h der gebuchten Reisezeit mit Bruchteilsübertrag; Reise-MP bleibt 5 %/h, keine Reise-HP; keine doppelte Regeneration derselben Zeit, keine Reiseregeneration für Gesprächs- oder Kampfzeit. Ändert nach Umsetzung und Annahme die Kanonregel User15-D1 (Reise-STA bisher null, Rast-STA 25 %). Patchpunkte P14, P15. Festgelegt als Planungsrichtung für den großen User29-Verbesserungspatch; keine Implementierungsfreigabe, keine Kanonänderung vor Umsetzung, Abnahme und Nutzerannahme. Umsetzungsstand: nicht umgesetzt.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "12.12.2026 (Nutzerentscheidung im Fachplanauftrag User29; geplant, nicht umgesetzt)",
+   "reaktivierung": "",
+   "siehe": [
+    "UI-08"
+   ],
+   "belege": [
+    [
+     "User29-Verbesserungspatch, Fachplan",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#2-verbindliche-nutzerentscheidungen-e1e7"
+    ],
+    [
+     "User29, Runordner mit Reviews",
+     "testrun_10b/user-20261212-092111-287/README.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-452",
+   "titel": "User29 E5 = C: Passive Annahme per Enginebefehl und HUD-Knopf, Freitext bleibt möglich",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag „Avereth – Fachplan großer User29-Verbesserungspatch“, 12.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Annahme und Ablehnung angebotener Passive über einen deterministischen Befehl (#passives accept/decline) und denselben Pfad über den HUD-Knopf, ohne Planner, Narrator, Extraktor und PULSE; keine automatische Annahme, keine Umgehung der Slotgrenze; Freitext bleibt. Vom Nutzer gewünschte Ergänzung der Regel „Erwerb nur mit ausdrücklicher Zustimmung“ (der Befehl ist die ausdrückliche Zustimmung). Patchpunkt P16. Festgelegt als Planungsrichtung für den großen User29-Verbesserungspatch; keine Implementierungsfreigabe, keine Kanonänderung vor Umsetzung, Abnahme und Nutzerannahme. Umsetzungsstand: nicht umgesetzt.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "12.12.2026 (Nutzerentscheidung im Fachplanauftrag User29; geplant, nicht umgesetzt)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-04"
+   ],
+   "belege": [
+    [
+     "User29-Verbesserungspatch, Fachplan",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#2-verbindliche-nutzerentscheidungen-e1e7"
+    ],
+    [
+     "User29, Runordner mit Reviews",
+     "testrun_10b/user-20261212-092111-287/README.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-453",
+   "titel": "User29 E6 = A: Gilde behält Anteile abwesender berechtigter Begleiter bei der Abgabe automatisch ein und verwahrt sie",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag „Avereth – Fachplan großer User29-Verbesserungspatch“, 12.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Bei der Auftragsabgabe verwahrt die Gilde den offenen Anteil eines abwesenden, lebenden berechtigten Begleiters; Alaric erhält den Gildenlohn abzüglich der Verwahrung; der verwahrte Anteil ist keine offene Schuld Alarics mehr. Abrechnung zeigt Gesamtlohn, eigene Auszahlung, direkte Begleiterauszahlungen und verwahrte Anteile. Vereinbarungen, Festgebühren und gezahlte Beträge bleiben maßgeblich; keine Doppelzahlung, kein Geld aus dem Nichts; beliebige Drittzahlungen sind keine Forderungsbegleichung; keine Migration alter Spielstände; keine neue Zahlungsarchitektur. Patchpunkt P12; Abholort im Fachplan (F7, Empfehlung). Festgelegt als Planungsrichtung für den großen User29-Verbesserungspatch; keine Implementierungsfreigabe, keine Kanonänderung vor Umsetzung, Abnahme und Nutzerannahme. Umsetzungsstand: nicht umgesetzt.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "12.12.2026 (Nutzerentscheidung im Fachplanauftrag User29; geplant, nicht umgesetzt)",
+   "reaktivierung": "",
+   "siehe": [
+    "PARTY-01",
+    "ENT-121"
+   ],
+   "belege": [
+    [
+     "User29-Verbesserungspatch, Fachplan",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#2-verbindliche-nutzerentscheidungen-e1e7"
+    ],
+    [
+     "User29, Runordner mit Reviews",
+     "testrun_10b/user-20261212-092111-287/README.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-454",
+   "titel": "User29 E7 = C: kuratierter lokaler NPC-Namenspool (etwa 800–1.300 Einträge) mit kleiner Auswahl unbenutzter Namen für den Narrator",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag „Avereth – Fachplan großer User29-Verbesserungspatch“, 12.12.2026)",
+   "gueltig": "gilt",
+   "grund": "300–500 männliche und 300–500 weibliche Vornamen sowie 200–300 Familiennamen als lokale Inhaltsdatei; je Narratoranfrage 4–6 unbenutzte Namen je Kategorie, deterministisch aus Kampagnenseed und Zug/Revision, getrennt vom Kampf-RNG; benutzte Namen, Alaric und Kanonnamen ausgeschlossen, Familiennamen dürfen sich wiederholen; keine Reservierung, Bindung erst bei Etablierung; keine zusätzliche Anfrage, keine vollständige Liste im Prompt. Regionale oder prozedurale Pools später (ENT-277). Patchpunkt P18. Festgelegt als Planungsrichtung für den großen User29-Verbesserungspatch; keine Implementierungsfreigabe, keine Kanonänderung vor Umsetzung, Abnahme und Nutzerannahme. Umsetzungsstand: nicht umgesetzt.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "12.12.2026 (Nutzerentscheidung im Fachplanauftrag User29; geplant, nicht umgesetzt)",
+   "reaktivierung": "",
+   "siehe": [
+    "NPC-17",
+    "ENT-277",
+    "ENT-333",
+    "NPC-02"
+   ],
+   "belege": [
+    [
+     "User29-Verbesserungspatch, Fachplan",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#2-verbindliche-nutzerentscheidungen-e1e7"
+    ],
+    [
+     "User29, Runordner mit Reviews",
+     "testrun_10b/user-20261212-092111-287/README.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-455",
+   "titel": "Auswahl des großen User29-Verbesserungspatchs P01–P35; P03 (einheitliches relatives Bandsystem) nach den Kriterien des Nutzers zurückgestellt",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag „Avereth – Fachplan großer User29-Verbesserungspatch“, 12.12.2026); Beurteilung von P03 durch den Fachplan nach den vom Nutzer festgelegten Kriterien",
+   "gueltig": "gilt",
+   "grund": "Der Nutzer wählte P01–P35 für den Fachplan des nächsten großen Patches und ließ P03 nach einer offenen Prüfung aufnehmen, falls der Mehraufwand gegenüber P01/P02/P04–P06 gering oder mittel ist, sonst zurückstellen. Befund des Fachplans: Die Linie selbst ist übertragbar, aber enc.line ist im Produkt zugleich der Schalter für Gruppenlogik (rund 80 Prüfstellen in 14 Dateien); eine Messung in einer Wegwerfkopie mit Linie in jedem Kampf ändert 202 von 2.235 Batch-Fällen (162 mechanisch, 28 Spielerzüge beginnen nicht), und die Übertragung ändert Kampfregeln jedes Solokampfs und den Kampfprompt. Hoher Aufwand mit erheblichem Regressionsrisiko: P03 bleibt zurückgestellt, ENT-307 bleibt in Kraft; geplant werden 34 Punkte. P06 nutzt die bestehende Party-Linie nur für Kämpfe mit Helfer und trennt dort Helferstatus und Gruppenteilnahme. Implementierungsfreigabe bleibt beim Nutzer.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "12.12.2026 (Nutzerentscheidung im Fachplanauftrag User29; geplant, nicht umgesetzt)",
+   "reaktivierung": "P03 nur mit ausdrücklichem Nutzerbeschluss, sinnvoll nach einem Spieltest mit P01/P02/P04–P06, als eigener Patch mit vollständiger Trennung von Geometrie und Gruppenlogik, festgelegten Solo-Flucht- und Randregeln und eigener Replay-Abnahme.",
+   "siehe": [
+    "ENT-307",
+    "ENT-310",
+    "ENT-448",
+    "ENT-449"
+   ],
+   "belege": [
+    [
+     "User29-Verbesserungspatch, Fachplan §4 (P03)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#4-p03--entscheidung-zum-einheitlichen-relativen-bandsystem"
+    ],
+    [
+     "Abdeckungsmatrix P01–P35",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#11-abdeckungsmatrix-p01p35"
     ]
    ]
   }

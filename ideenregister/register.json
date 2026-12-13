@@ -2897,10 +2897,14 @@
     [
      "User29-Verbesserungspatch, Fachplan (P21/P29, geplant, nicht umgesetzt)",
      "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
+    ],
+    [
+     "User29-Verbesserungspatch, Umsetzung und interne Abnahme (P21/P29, Experiment .288, nicht übernommen)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
     ]
    ],
    "quellen_d": "W9, AIR §4.3",
-   "beobachtung": ""
+   "beobachtung": "Fortschreibung 13.12.2026: P21/P29 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand."
   },
   {
    "id": "WELT-06",
@@ -4489,10 +4493,14 @@
     [
      "User29-Verbesserungspatch, Fachplan (P17/P20, geplant, nicht umgesetzt)",
      "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
+    ],
+    [
+     "User29-Verbesserungspatch, Umsetzung und interne Abnahme (P17/P20, Experiment .288, nicht übernommen)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
     ]
    ],
    "quellen_d": "W3-Kern, K09, U16, U79",
-   "beobachtung": "User21: Doran kennt plausibel Red, keine Namensbuchung; Disband löscht nichts. GPT korrigiert memoryText()-Verbraucher mit; keine neutrale Verdeckung der Identitätszeile. C setzt korrektes Namensetikett und Quelle aus R2-02 voraus. Kein konkurrierender Namenspatch. Extractor-Namensregel (Quelle, „from“ beim Lesen) in User22 natürlich beobachten. User22 M8/M10/M12/M24/M52 mit den Originalantworten nachgespielt. Nachspiel-Artefakt M12 (zweite Person neben dem namenlosen Schreiber) ist eine Folge der älteren Antwort. Fable F8–F10, V2, W1/W4–W6 und GPT-279-02–04: Gedanken/Negation/Farbwort als Namensquelle, Nachname in Erinnerungen, Sprecher-/Leserfehler. Gemeinsame Evidenz und perspektivische Darstellung, keine weitere separate Wortliste. R6 Namensvetter beobachten. Korrekturpaket GPT-279 (eddeb001): GPT-279-02–04 behoben. Ein Dokument trägt nur, was sein Datensatz nennt, und muss als geschehen gelesen erzählt sein, auch im allgemeinen Lernpfad. Zitate gehören dem Sprecher ihres Begleitsatzes. Die gemeldete Aussage selbst muss vor dem Abschied liegen. F8–F11 offen. Fachplan F: 2/2 Kurznamen-Rückkehrproben erzeugen Doppelperson; voller Name kann Rückkehr blockieren. F-P5-A mit legitimer Identitätsbindung, gleichnamige neue Personen und distinct_from erhalten; Namenswissen getrennt. .280 (502b4c76): F8–F11 und die GPT-Gegenproben behoben: eine Selbstvorstellung (pcSaysName) für Engine und Lernpfad, eine Liste der Namensprädikate, Leser und Sprecher aus dem eigenen Satzteil bzw. Begleitsatz mit Sprechverb, Aussage vor Abschied im Sinn (thread.said), voller Name als ein Platzhalter. V2 (übersehene Quellen) bleibt Beobachtung. GPT-280-03: .280 pcSaysName gemeinsam, konkrete Empfängerentscheidung noch verschieden (Engine discloseName berücksichtigt told/Vokativ, Lernpfad nur spoken + Anwesenheit). Eindeutige leise Anrede, legitimes Mithören, schriftliche Quelle und Verbergung gezielt prüfen; kein pauschales Empfänger-/Wortlistenverbot. .281 (Etappen 4/9, Gegenreview 1): GPT-280-03/04 behoben (eine Empfängerfunktion pcNameRecipients für Engine und Lernpfad; ein wörtliches said bindet Sprecher und Zeit, nicht den Inhalt); Personenauflösung vor den Kappen (identity.js resolvePersonRef): Kurzname nur mit Beleg, Nachname allein bindet nicht, Mehrdeutigkeit ohne neue Person, distinct_from erhalten, kein Namenswissen aus der Auflösung (ENT-323/333). Belegbegriff als Entscheidungsbedarf; GPT-Gegenreview 1 B.3 für den Korrekturpatch nach .281. E1-B/ENT-378 ist entschieden; Auflösung mit mehreren konkret ausgeschlossenen Namensvettern ist .282-Rest, keine erneute Grundsatzfrage."
+   "beobachtung": "User21: Doran kennt plausibel Red, keine Namensbuchung; Disband löscht nichts. GPT korrigiert memoryText()-Verbraucher mit; keine neutrale Verdeckung der Identitätszeile. C setzt korrektes Namensetikett und Quelle aus R2-02 voraus. Kein konkurrierender Namenspatch. Extractor-Namensregel (Quelle, „from“ beim Lesen) in User22 natürlich beobachten. User22 M8/M10/M12/M24/M52 mit den Originalantworten nachgespielt. Nachspiel-Artefakt M12 (zweite Person neben dem namenlosen Schreiber) ist eine Folge der älteren Antwort. Fable F8–F10, V2, W1/W4–W6 und GPT-279-02–04: Gedanken/Negation/Farbwort als Namensquelle, Nachname in Erinnerungen, Sprecher-/Leserfehler. Gemeinsame Evidenz und perspektivische Darstellung, keine weitere separate Wortliste. R6 Namensvetter beobachten. Korrekturpaket GPT-279 (eddeb001): GPT-279-02–04 behoben. Ein Dokument trägt nur, was sein Datensatz nennt, und muss als geschehen gelesen erzählt sein, auch im allgemeinen Lernpfad. Zitate gehören dem Sprecher ihres Begleitsatzes. Die gemeldete Aussage selbst muss vor dem Abschied liegen. F8–F11 offen. Fachplan F: 2/2 Kurznamen-Rückkehrproben erzeugen Doppelperson; voller Name kann Rückkehr blockieren. F-P5-A mit legitimer Identitätsbindung, gleichnamige neue Personen und distinct_from erhalten; Namenswissen getrennt. .280 (502b4c76): F8–F11 und die GPT-Gegenproben behoben: eine Selbstvorstellung (pcSaysName) für Engine und Lernpfad, eine Liste der Namensprädikate, Leser und Sprecher aus dem eigenen Satzteil bzw. Begleitsatz mit Sprechverb, Aussage vor Abschied im Sinn (thread.said), voller Name als ein Platzhalter. V2 (übersehene Quellen) bleibt Beobachtung. GPT-280-03: .280 pcSaysName gemeinsam, konkrete Empfängerentscheidung noch verschieden (Engine discloseName berücksichtigt told/Vokativ, Lernpfad nur spoken + Anwesenheit). Eindeutige leise Anrede, legitimes Mithören, schriftliche Quelle und Verbergung gezielt prüfen; kein pauschales Empfänger-/Wortlistenverbot. .281 (Etappen 4/9, Gegenreview 1): GPT-280-03/04 behoben (eine Empfängerfunktion pcNameRecipients für Engine und Lernpfad; ein wörtliches said bindet Sprecher und Zeit, nicht den Inhalt); Personenauflösung vor den Kappen (identity.js resolvePersonRef): Kurzname nur mit Beleg, Nachname allein bindet nicht, Mehrdeutigkeit ohne neue Person, distinct_from erhalten, kein Namenswissen aus der Auflösung (ENT-323/333). Belegbegriff als Entscheidungsbedarf; GPT-Gegenreview 1 B.3 für den Korrekturpatch nach .281. E1-B/ENT-378 ist entschieden; Auflösung mit mehreren konkret ausgeschlossenen Namensvettern ist .282-Rest, keine erneute Grundsatzfrage. Fortschreibung 13.12.2026: P17/P20 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand."
   },
   {
    "id": "NPC-03",
@@ -5077,9 +5085,13 @@
     [
      "User29-Verbesserungspatch, Fachplan (P19, geplant, nicht umgesetzt)",
      "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
+    ],
+    [
+     "User29-Verbesserungspatch, Umsetzung und interne Abnahme (P19, Experiment .288, nicht übernommen)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
     ]
    ],
-   "beobachtung": "Forschung C: Rollenüberschreibung (`occupation`) und Verlust von Treffpunkt/Zeit bei Thread-Updates als Stufe-0-Punkte in NPC-13 gebündelt. C0-Kartenhygiene, Rollen-/Treffpunktschutz in NPC-13; allgemeine übrige Restbefunde bleiben unverändert zurückgestellt. R2-07 ist separater .277-K4-Befund. GPT-280-03/04: tatsächliche Namenshörer und Aussageinhalt mit ENT-314 vereinheitlichen; thread.said belegt Zitat/Sprecher/Zeitpunkt, bei verbatim wird aber die Prüfung gegenteiliger Zusammenfassung übersprungen (verneinte Zusage vor Abschied). Neue Schutzprobe, keine allgemeine Thread-NLP-Neuarchitektur. F12 wie beschlossen C1/C2."
+   "beobachtung": "Forschung C: Rollenüberschreibung (`occupation`) und Verlust von Treffpunkt/Zeit bei Thread-Updates als Stufe-0-Punkte in NPC-13 gebündelt. C0-Kartenhygiene, Rollen-/Treffpunktschutz in NPC-13; allgemeine übrige Restbefunde bleiben unverändert zurückgestellt. R2-07 ist separater .277-K4-Befund. GPT-280-03/04: tatsächliche Namenshörer und Aussageinhalt mit ENT-314 vereinheitlichen; thread.said belegt Zitat/Sprecher/Zeitpunkt, bei verbatim wird aber die Prüfung gegenteiliger Zusammenfassung übersprungen (verneinte Zusage vor Abschied). Neue Schutzprobe, keine allgemeine Thread-NLP-Neuarchitektur. F12 wie beschlossen C1/C2. Fortschreibung 13.12.2026: P19 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand."
   },
   {
    "id": "NPC-12",
@@ -5676,10 +5688,14 @@
     [
      "User29-Verbesserungspatch, Fachplan (P05/P12, geplant, nicht umgesetzt)",
      "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
+    ],
+    [
+     "User29-Verbesserungspatch, Umsetzung und interne Abnahme (P05/P12, Experiment .288, nicht übernommen)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
     ]
    ],
    "quellen_d": "U14, U18",
-   "beobachtung": "Fable F7/F14/F18/F19, V3/R7 und GPT-279-01: beide Rekrutierungspfade, falsche Anteilsablehnungen und fifty-fifty-Untertyp, Vergütung nach Austritt, Abschied/HUD konsistent. FV1 und FV2 bestätigt; vereinbarte Führung direkt mit eigener Handlung, neue Anfrage weiterhin autonom; keine Prozentarchitektur. Umsetzung nach Restabgleich offen. Korrekturpaket GPT-279 (eddeb001): GPT-279-01 behoben. Ein nicht buchbarer Anteil bleibt Gespräch, gleich ob der Planner invite oder offer meldet; sein Gegenvorschlag zählt nach seinem eigenen Zitat. F7, F18/F19 und V3 offen. Dungeon B5/R7: Partyarbeitsschlüssel aus tatsächlicher Etageninstanz; Return Stone versetzt nur Alaric, tatsächliche Trennung vorab transparent und konsistent buchen. Wirtschaftsreview I2: Begleiterhandel aus tatsächlich persönlicher Börse und konkretem Besitz beider Parteien, kein Münzerzeugen/-verlust. WP2-A kurzfristig, kein autonomes Shopping oder neue E7-Freigabe. B6 Munition pro Besitzer; B7 echte Ausrüstungsidentität. .280 (502b4c76): F7, F14, F18, F19, R7 und V3 behoben: Anteile nur im Anteilskontext, gemischt bleibt Gespräch; eine Buchung beim Austritt für Abschied und Entfernen, vor der Abgabebereitschaft der gewöhnliche Anteil (FV1); Anweisung innerhalb vereinbarter Führung ohne Modellaufruf und Zug (FV2). GPT-280-01/06/07: pro tatsächlicher GO-Etappe Mitreise/solo/with; bei gemischten Führungsabreden UI pro gewähltem Begleiter (Engine entscheidet bereits pro Person), Entwurf nur nach tatsächlich gebuchter Anweisung neu binden. Anteilsschutz-Gegenprobe: odds im gleichen Teilsatz überspringt auch eine ausdrücklich benannte 60%-Vergütung; nachgelagerte Annahme prüfen, keine Prozentarchitektur. VestOnLeave und gewöhnlicher Früh-Austrittsanspruch sind .280-Besitzstand laut Abnahme. .281 (Etappen 3–5 und 12, Gegenreviews): GPT-280-06/07 und Fable W3 behoben (Führung je gewähltem Begleiter; eine Einordnung der Anteilswörter shareOf); Begleiterhandel aus beiden Börsen und konkretem Besitz (I2, ENT-355); Partyarbeit an der Etageninstanz und erst nach der Annahme; Return Stone lässt Begleiter mit Status zurück (ENT-345); Hälfte-Abrede bei Teilabrechnung auf den gezahlten Betrag. Entscheidungsbedarf: Anspruch aus einer vestierten Hälfte-Abrede bei Vertragsende ohne Zahlung; GPT-Gegenreview 1 E4-04/E5-04 für den Korrekturpatch nach .281."
+   "beobachtung": "Fable F7/F14/F18/F19, V3/R7 und GPT-279-01: beide Rekrutierungspfade, falsche Anteilsablehnungen und fifty-fifty-Untertyp, Vergütung nach Austritt, Abschied/HUD konsistent. FV1 und FV2 bestätigt; vereinbarte Führung direkt mit eigener Handlung, neue Anfrage weiterhin autonom; keine Prozentarchitektur. Umsetzung nach Restabgleich offen. Korrekturpaket GPT-279 (eddeb001): GPT-279-01 behoben. Ein nicht buchbarer Anteil bleibt Gespräch, gleich ob der Planner invite oder offer meldet; sein Gegenvorschlag zählt nach seinem eigenen Zitat. F7, F18/F19 und V3 offen. Dungeon B5/R7: Partyarbeitsschlüssel aus tatsächlicher Etageninstanz; Return Stone versetzt nur Alaric, tatsächliche Trennung vorab transparent und konsistent buchen. Wirtschaftsreview I2: Begleiterhandel aus tatsächlich persönlicher Börse und konkretem Besitz beider Parteien, kein Münzerzeugen/-verlust. WP2-A kurzfristig, kein autonomes Shopping oder neue E7-Freigabe. B6 Munition pro Besitzer; B7 echte Ausrüstungsidentität. .280 (502b4c76): F7, F14, F18, F19, R7 und V3 behoben: Anteile nur im Anteilskontext, gemischt bleibt Gespräch; eine Buchung beim Austritt für Abschied und Entfernen, vor der Abgabebereitschaft der gewöhnliche Anteil (FV1); Anweisung innerhalb vereinbarter Führung ohne Modellaufruf und Zug (FV2). GPT-280-01/06/07: pro tatsächlicher GO-Etappe Mitreise/solo/with; bei gemischten Führungsabreden UI pro gewähltem Begleiter (Engine entscheidet bereits pro Person), Entwurf nur nach tatsächlich gebuchter Anweisung neu binden. Anteilsschutz-Gegenprobe: odds im gleichen Teilsatz überspringt auch eine ausdrücklich benannte 60%-Vergütung; nachgelagerte Annahme prüfen, keine Prozentarchitektur. VestOnLeave und gewöhnlicher Früh-Austrittsanspruch sind .280-Besitzstand laut Abnahme. .281 (Etappen 3–5 und 12, Gegenreviews): GPT-280-06/07 und Fable W3 behoben (Führung je gewähltem Begleiter; eine Einordnung der Anteilswörter shareOf); Begleiterhandel aus beiden Börsen und konkretem Besitz (I2, ENT-355); Partyarbeit an der Etageninstanz und erst nach der Annahme; Return Stone lässt Begleiter mit Status zurück (ENT-345); Hälfte-Abrede bei Teilabrechnung auf den gezahlten Betrag. Entscheidungsbedarf: Anspruch aus einer vestierten Hälfte-Abrede bei Vertragsende ohne Zahlung; GPT-Gegenreview 1 E4-04/E5-04 für den Korrekturpatch nach .281. Fortschreibung 13.12.2026: P05/P12 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand."
   },
   {
    "id": "PARTY-02",
@@ -6919,10 +6935,14 @@
     [
      "User29-Verbesserungspatch, Fachplan (P01/P02/P04, geplant, nicht umgesetzt)",
      "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
+    ],
+    [
+     "User29-Verbesserungspatch, Umsetzung und interne Abnahme (P01/P02/P04, Experiment .288, nicht übernommen)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
     ]
    ],
    "quellen_d": ".192-A/B/C, Main/Minor-Plan Z. 174",
-   "beobachtung": "Forschung J: Lauern, Riposte und Parade als vorbereitete Reaktion (B-04) mit Hauptaktion als Preis Fable W11/F17: spätere gemeinsame Geometrie erst nach Bewegungsentscheidung; keine neue Begrenzung für Solokampf. .280 (502b4c76): F17 behoben; die Vorschau nennt Gegner, die vorher handeln können."
+   "beobachtung": "Forschung J: Lauern, Riposte und Parade als vorbereitete Reaktion (B-04) mit Hauptaktion als Preis Fable W11/F17: spätere gemeinsame Geometrie erst nach Bewegungsentscheidung; keine neue Begrenzung für Solokampf. .280 (502b4c76): F17 behoben; die Vorschau nennt Gegner, die vorher handeln können. Fortschreibung 13.12.2026: P01/P02/P04 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand."
   },
   {
    "id": "KAMPF-13",
@@ -7257,10 +7277,14 @@
     [
      "User29-Verbesserungspatch, Fachplan (P33, geplant, nicht umgesetzt)",
      "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
+    ],
+    [
+     "User29-Verbesserungspatch, Umsetzung und interne Abnahme (P33, Experiment .288, nicht übernommen)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
     ]
    ],
    "quellen_d": "Bossloot V1, U1–U11",
-   "beobachtung": "R4/R6: Verlust von Loot bei verhandeltem Ende nur beobachten/gezielt prüfen; Erstbelohnungsbeleg je Dungeon/Etage/Rolle unabhängig von aktiven Gegnern und begrenzter Historie erhalten, kein zusätzlicher Erstsieg durch Reset."
+   "beobachtung": "R4/R6: Verlust von Loot bei verhandeltem Ende nur beobachten/gezielt prüfen; Erstbelohnungsbeleg je Dungeon/Etage/Rolle unabhängig von aktiven Gegnern und begrenzter Historie erhalten, kein zusätzlicher Erstsieg durch Reset. Fortschreibung 13.12.2026: P33 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand."
   },
   {
    "id": "MON-03",
@@ -7980,10 +8004,14 @@
     [
      "User29-Verbesserungspatch, Fachplan (P16, geplant, nicht umgesetzt)",
      "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
+    ],
+    [
+     "User29-Verbesserungspatch, Umsetzung und interne Abnahme (P16, Experiment .288, nicht übernommen)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
     ]
    ],
    "quellen_d": "K14, K15, S-B",
-   "beobachtung": "LP-/Lernraten nur falls Lernen unpraktisch Meisterschaft langsamer als Level; P5 bei 18 PP/Kampf und 50/75/100 PP je Stufe mindestens 12/17/23 qualifizierte Kämpfe pro Skill. User21-Fortsetzung zwei weitere PC-Beförderungen (Basic Attack P2/22 PP, Flame Lance P2/15 PP), zuvor User15. Keine natürliche Evolution, kein natürlicher E-Beleg. E-K2 PP unverändert beobachten; E-K1/K3 neue Klassenwirkung nicht jetzt. B1/B9–B12: konkrete bedingte Gegenstandsverwendung, tatsächliche Trainingsabschnitte, eindeutig gemeintes Fortsetzen, gleichwertige legitime Quelle und ausdrückliche Aufgabe (WP3-B); Attribute nur außerhalb Kampf (WP4-A). Lernen vor E4/E6, keine automatische neue Klassenwirkung oder LP-Verwertung. .281 (Etappe 7 e2de7f9d): B9–B12 behoben: Trainingsabschnitte für die Spielweise, Fortsetzung des einen offenen Ziels bzw. Rückfrage ohne Zeitverbrauch, gleichwertige Quelle (growth.bound), #abandon mit HUD-Knopf, Attributverteilung nicht im Kampf. Entscheidungsbedarf: Aufgabe im Freitext, Training ohne Lernbezug, Lehrerersatz, #abandon im Kampf, mehrere gleichwertige Handbücher. GPT-Gegenreview 1 B.7 für den Korrekturpatch nach .281. S12-A/S15-A in ENT-356 entscheiden #abandon auch im Kampf und nur über HUD/Systembefehl, nicht Freitext. Lehrerersatz, Training ohne Lernbezug und mehrere Handbücher getrennt betrachten."
+   "beobachtung": "LP-/Lernraten nur falls Lernen unpraktisch Meisterschaft langsamer als Level; P5 bei 18 PP/Kampf und 50/75/100 PP je Stufe mindestens 12/17/23 qualifizierte Kämpfe pro Skill. User21-Fortsetzung zwei weitere PC-Beförderungen (Basic Attack P2/22 PP, Flame Lance P2/15 PP), zuvor User15. Keine natürliche Evolution, kein natürlicher E-Beleg. E-K2 PP unverändert beobachten; E-K1/K3 neue Klassenwirkung nicht jetzt. B1/B9–B12: konkrete bedingte Gegenstandsverwendung, tatsächliche Trainingsabschnitte, eindeutig gemeintes Fortsetzen, gleichwertige legitime Quelle und ausdrückliche Aufgabe (WP3-B); Attribute nur außerhalb Kampf (WP4-A). Lernen vor E4/E6, keine automatische neue Klassenwirkung oder LP-Verwertung. .281 (Etappe 7 e2de7f9d): B9–B12 behoben: Trainingsabschnitte für die Spielweise, Fortsetzung des einen offenen Ziels bzw. Rückfrage ohne Zeitverbrauch, gleichwertige Quelle (growth.bound), #abandon mit HUD-Knopf, Attributverteilung nicht im Kampf. Entscheidungsbedarf: Aufgabe im Freitext, Training ohne Lernbezug, Lehrerersatz, #abandon im Kampf, mehrere gleichwertige Handbücher. GPT-Gegenreview 1 B.7 für den Korrekturpatch nach .281. S12-A/S15-A in ENT-356 entscheiden #abandon auch im Kampf und nur über HUD/Systembefehl, nicht Freitext. Lehrerersatz, Training ohne Lernbezug und mehrere Handbücher getrennt betrachten. Fortschreibung 13.12.2026: P16 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand."
   },
   {
    "id": "PROG-05",
@@ -9342,10 +9370,14 @@
     [
      "User29-Verbesserungspatch, Fachplan (P31/P32, geplant, nicht umgesetzt)",
      "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
+    ],
+    [
+     "User29-Verbesserungspatch, Umsetzung und interne Abnahme (P31/P32, Experiment .288, nicht übernommen)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
     ]
    ],
    "quellen_d": "K08, U07 Z25–29",
-   "beobachtung": "D1a: Tagesablauf unverändert; stabile Auswahl auch bei fremder Räumung. Vorbereitete Angebote/Orte von tatsächlicher Anzeige und Wissen trennen. .281: Die frühere Sandbox-Frage nach einem Pflicht-Einstiegsauftrag ist durch S14-B für das Startbrett entschieden; eine freiere Boardzusammensetzung ist nicht freigegeben. S14-B keine dauerhafte L1-Pflicht oder PC-Skalierung; keine weitere Boardfreigabe. Nicht allein Boardablehnung oder vorhandenen Reparaturpfad als Beweis der Garantie ansehen; User23 Claude-Gegenreview: erste Brettantwort war mit der Einstiegsjagd der Engine bereits gültig; die Reparatur vor dem Engine-Ersatz kostete eine zweite Generatoranfrage (54 s) – Nutzerentscheidung, ob der Engine-Ersatz bei alleinigem Einstiegsgrund sofort greift (ENT-377) User23-Korrektur 63c3aaf9: S14 von GPT unabhängig bestätigt (Originalantwort ein Aufruf; Schutz der anderen Ablehnungen und späteren Bretter). Keine gemessene neue Providerlatenz."
+   "beobachtung": "D1a: Tagesablauf unverändert; stabile Auswahl auch bei fremder Räumung. Vorbereitete Angebote/Orte von tatsächlicher Anzeige und Wissen trennen. .281: Die frühere Sandbox-Frage nach einem Pflicht-Einstiegsauftrag ist durch S14-B für das Startbrett entschieden; eine freiere Boardzusammensetzung ist nicht freigegeben. S14-B keine dauerhafte L1-Pflicht oder PC-Skalierung; keine weitere Boardfreigabe. Nicht allein Boardablehnung oder vorhandenen Reparaturpfad als Beweis der Garantie ansehen; User23 Claude-Gegenreview: erste Brettantwort war mit der Einstiegsjagd der Engine bereits gültig; die Reparatur vor dem Engine-Ersatz kostete eine zweite Generatoranfrage (54 s) – Nutzerentscheidung, ob der Engine-Ersatz bei alleinigem Einstiegsgrund sofort greift (ENT-377) User23-Korrektur 63c3aaf9: S14 von GPT unabhängig bestätigt (Originalantwort ein Aufruf; Schutz der anderen Ablehnungen und späteren Bretter). Keine gemessene neue Providerlatenz. Fortschreibung 13.12.2026: P31/P32 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand."
   },
   {
    "id": "QUEST-06",
@@ -10216,10 +10248,14 @@
     [
      "User29-Verbesserungspatch, Fachplan (P08/P09/P13, geplant, nicht umgesetzt)",
      "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
+    ],
+    [
+     "User29-Verbesserungspatch, Umsetzung und interne Abnahme (P08/P09/P13, Experiment .288, nicht übernommen)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
     ]
    ],
    "quellen_d": "Q2, K01, Board-Plan A",
-   "beobachtung": "User24 (.283): Fest bepreiste Bäder werden als Angebot angezeigt, haben aber im Panel keine wählbare Position. Der Hinweis fordert dennoch eine Auswahl. Freitextzahlung korrekt; UI-Befund mit den Originaldaten im Browser reproduziert."
+   "beobachtung": "User24 (.283): Fest bepreiste Bäder werden als Angebot angezeigt, haben aber im Panel keine wählbare Position. Der Hinweis fordert dennoch eine Auswahl. Freitextzahlung korrekt; UI-Befund mit den Originaldaten im Browser reproduziert. Fortschreibung 13.12.2026: P08/P09/P13 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand."
   },
   {
    "id": "HANDEL-03",
@@ -10359,10 +10395,14 @@
     [
      "User29-Verbesserungspatch, Fachplan (P10, geplant, nicht umgesetzt)",
      "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
+    ],
+    [
+     "User29-Verbesserungspatch, Umsetzung und interne Abnahme (P10, Experiment .288, nicht übernommen)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
     ]
    ],
    "quellen_d": "U12 Z23–37, R263",
-   "beobachtung": "Verkaufspreise stark variabel (historisch etwa ×1,6 bis ×32 des Richtwerts); Richtwerttransparenz als mögliche Richtung, keine Preisdeckel- oder Buchungssperre beschlossen. Flexible tatsächliche Preise und Zustimmung bleiben. Wirtschaftsreview B2/S5: gemeinsamer Münzleser unterstützt exakt darstellbare Bruchteile/Tausender; einheitlicher verbindlicher Preis, keine stillen Rundungen. S13-B (ENT-376) ist verbindliche Teilentscheidung zur Angebotsgültigkeit innerhalb einer Begegnung; weitergehende Transparenz/Erstgebotsgestaltung nicht automatisch beschlossen. GPT-282-03/ENT-383: eine neue persönliche Entwicklungsmöglichkeit setzt verbindliche Angebote nicht zurück."
+   "beobachtung": "Verkaufspreise stark variabel (historisch etwa ×1,6 bis ×32 des Richtwerts); Richtwerttransparenz als mögliche Richtung, keine Preisdeckel- oder Buchungssperre beschlossen. Flexible tatsächliche Preise und Zustimmung bleiben. Wirtschaftsreview B2/S5: gemeinsamer Münzleser unterstützt exakt darstellbare Bruchteile/Tausender; einheitlicher verbindlicher Preis, keine stillen Rundungen. S13-B (ENT-376) ist verbindliche Teilentscheidung zur Angebotsgültigkeit innerhalb einer Begegnung; weitergehende Transparenz/Erstgebotsgestaltung nicht automatisch beschlossen. GPT-282-03/ENT-383: eine neue persönliche Entwicklungsmöglichkeit setzt verbindliche Angebote nicht zurück. Fortschreibung 13.12.2026: P10 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand."
   },
   {
    "id": "HANDEL-05",
@@ -11400,10 +11440,14 @@
     [
      "User29-Verbesserungspatch, Fachplan (P27, geplant, nicht umgesetzt)",
      "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
+    ],
+    [
+     "User29-Verbesserungspatch, Umsetzung und interne Abnahme (P27, Experiment .288, nicht übernommen)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
     ]
    ],
    "quellen_d": "K20, .200-Zielbild §1",
-   "beobachtung": "Fable F15/F17, V3, §6.2: Taktik-UI von englischem Narratorinhalt trennen, im Entwurf nur Kampf; Initiativevorschau und explizite Zielsemantik, Führung vs neue Anfrage. UI-Modell erhalten. Fachplan F F0: randomUUID ohne Fallback bei nicht sicherem LAN-Kontext; geeignete ID-Erzeugung und ehrliche Einschränkung tabübergreifender Locks. Keine zusätzliche Produktfreigabe. .280 (502b4c76): F15, F17 und V3 behoben: Taktikanfrage im Entwurf nur im Kampf, „Anweisen“ bei vereinbarter Führung mit behaltenem Entwurf, englische Erzählerzeile. .281: Entwurfsetikett „Ziel“/„Band“ und Taktikanfrage je gewähltem Begleiter (Etappe 4), Knopf „Aufgeben…“ für Lernziele (Etappe 7), Zielzeilen und Teilabrechnung bei unmöglichem Vollziel im HUD (Etappe 12, Gegenreview 2 Nr. 6); Composer und HUD-Klickpfade ohne DOM-Test."
+   "beobachtung": "Fable F15/F17, V3, §6.2: Taktik-UI von englischem Narratorinhalt trennen, im Entwurf nur Kampf; Initiativevorschau und explizite Zielsemantik, Führung vs neue Anfrage. UI-Modell erhalten. Fachplan F F0: randomUUID ohne Fallback bei nicht sicherem LAN-Kontext; geeignete ID-Erzeugung und ehrliche Einschränkung tabübergreifender Locks. Keine zusätzliche Produktfreigabe. .280 (502b4c76): F15, F17 und V3 behoben: Taktikanfrage im Entwurf nur im Kampf, „Anweisen“ bei vereinbarter Führung mit behaltenem Entwurf, englische Erzählerzeile. .281: Entwurfsetikett „Ziel“/„Band“ und Taktikanfrage je gewähltem Begleiter (Etappe 4), Knopf „Aufgeben…“ für Lernziele (Etappe 7), Zielzeilen und Teilabrechnung bei unmöglichem Vollziel im HUD (Etappe 12, Gegenreview 2 Nr. 6); Composer und HUD-Klickpfade ohne DOM-Test. Fortschreibung 13.12.2026: P27 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand."
   },
   {
    "id": "UI-08",
@@ -11459,10 +11503,14 @@
     [
      "User29-Verbesserungspatch, Fachplan (P14/P30, geplant, nicht umgesetzt)",
      "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
+    ],
+    [
+     "User29-Verbesserungspatch, Umsetzung und interne Abnahme (P14/P30, Experiment .288, nicht übernommen)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
     ]
    ],
    "quellen_d": "Q3",
-   "beobachtung": ""
+   "beobachtung": "Fortschreibung 13.12.2026: P14/P30 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand."
   },
   {
    "id": "UI-09",
@@ -14685,7 +14733,7 @@
    },
    "besitzstand": "Nur Experimentstand `experiment/287-architecture-simplification`, nicht im regulären Stand A0 `851f6278` (D6 `f28ad574`/`315f6773`, HUD-18 in N5 `4f58f7d3`, HUD-19 in N6 `adb2d3ca`, empfohlener Stand N8 `b7dc9559`): Meldung „Nicht ausgeführt – HUD-Auswahl und Text widersprechen sich …“ mit Auswahl, Textzitat, Widerspruch und Korrekturwegen, interne Ursache als `code`; leere Zusatzfelder, offener Kapitulationsadressat und leerer Plan mit vollständiger Bindung blockieren nicht mehr.",
    "rest": "Übernahme in einen regulären Stand (nicht beschlossen; A0 `851f6278` unverändert); HUD-Grundregeln (UI-30).",
-   "beobachtung": "Mechanik-Naturtest: Passen HUD-Auswahl und getippte Worte nicht zusammen, sieht der Spieler nur die interne Zeile („Unbekannte Felder in der Auswahlbindung“, „Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert“); M3-W-32063 #17, M4-E-31008 #17, M4-G-31015-T1 #15/#16. Die Ablehnung ist nach der Bindungsregel richtig, gebucht wird nichts. Fortschreibung 11.12.2026: Durch ENT-433 (D6) entschieden und im Experimentstand umgesetzt; D6 vereinfacht zusätzlich den Abgleich bei Planerrauschen. Nutzertest Phase 2: 8 echte Widersprüche richtig abgelehnt, mit Auswahl, Widerspruch und Korrekturweg, 0 Fehlbuchungen; Erklärungslücken führten zu HUD-18/HUD-19.",
+   "beobachtung": "Mechanik-Naturtest: Passen HUD-Auswahl und getippte Worte nicht zusammen, sieht der Spieler nur die interne Zeile („Unbekannte Felder in der Auswahlbindung“, „Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert“); M3-W-32063 #17, M4-E-31008 #17, M4-G-31015-T1 #15/#16. Die Ablehnung ist nach der Bindungsregel richtig, gebucht wird nichts. Fortschreibung 11.12.2026: Durch ENT-433 (D6) entschieden und im Experimentstand umgesetzt; D6 vereinfacht zusätzlich den Abgleich bei Planerrauschen. Nutzertest Phase 2: 8 echte Widersprüche richtig abgelehnt, mit Auswahl, Widerspruch und Korrekturweg, 0 Fehlbuchungen; Erklärungslücken führten zu HUD-18/HUD-19. Fortschreibung 13.12.2026: P26/P27 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand.",
    "bedingung": "",
    "leitplanke": "Bei echtem Widerspruch entscheidet die Engine nicht selbst; Rollenspieltext neben HUD-Aktionen bleibt erlaubt (ENT-433). Ursprünglich: Bindungsregel unverändert, nur die Rückmeldung.",
    "einwaende": [],
@@ -14720,6 +14768,10 @@
     [
      "User29-Verbesserungspatch, Fachplan (P26/P27, geplant, nicht umgesetzt)",
      "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
+    ],
+    [
+     "User29-Verbesserungspatch, Umsetzung und interne Abnahme (P26/P27, Experiment .288, nicht übernommen)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
     ]
    ]
   },
@@ -14735,7 +14787,7 @@
    },
    "besitzstand": "Nur Experimentstand `experiment/287-architecture-simplification`, nicht im regulären Stand A0 `851f6278` (empfohlener Stand N9 `62ab7868`): N9-01 `8a34bd0b`: Der Abschied von einem Ort schreibt für eine gesehene, nicht bekämpfte lebende Kreatur `left.standing: true` (`arrival.js`, `living.js` returnStone); `witnessedOccupants` stellt sie bei seiner Rückkehr wieder in die Szene. Identität, Lebenspunkte und Zustand bleiben, keine Wiederbelebung, keine Kopie; Tote, Geflohene und Entfernte bleiben außen vor. Tests `nutzertest_n9_return` (rot auf N8, grün).",
    "rest": "Natürliche Bewährung steht aus (persönlicher Usertest).",
-   "beobachtung": "Nutzertest 11.12.2026 (nach dem Einfrieren von N8): P3-R-43002-N8-T1 #37–#41 – eine gesehene, nicht bekämpfte Bossgegnerin fehlte nach Rückzug und Rückkehr in der Szene; der Auftrag war nicht abschließbar (blockierend, einmal).",
+   "beobachtung": "Nutzertest 11.12.2026 (nach dem Einfrieren von N8): P3-R-43002-N8-T1 #37–#41 – eine gesehene, nicht bekämpfte Bossgegnerin fehlte nach Rückzug und Rückkehr in der Szene; der Auftrag war nicht abschließbar (blockierend, einmal). Fortschreibung 13.12.2026: P19/P34 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand.",
    "bedingung": "",
    "leitplanke": "",
    "einwaende": [],
@@ -14769,6 +14821,10 @@
     [
      "User29-Verbesserungspatch, Fachplan (P19/P34, geplant, nicht umgesetzt)",
      "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
+    ],
+    [
+     "User29-Verbesserungspatch, Umsetzung und interne Abnahme (P19/P34, Experiment .288, nicht übernommen)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
     ]
    ]
   },
@@ -14927,7 +14983,7 @@
    },
    "besitzstand": "Nur Experimentstand `experiment/287-architecture-simplification`, nicht im regulären Stand A0 `851f6278` (empfohlener Stand N9 `62ab7868`): N9-02 `71251a0c`: „Näher gehen“ mit Kampffertigkeit beim ersten Kampfbeginn – ein vom Spieler gewählter Schritt wird auch in der Eröffnungsrunde ausgeführt, in der `state.encounter` noch fehlt (`combat.js` approachInstead prüft den aufgelösten Kampf statt des Zustands); der Angriff folgt nur in Reichweite, keine ungewählte Bewegung, Reichweite, Ressourcen und Initiative unverändert. HUD-Matrix im isolierten Browser einschließlich P3-W-43001-N8 #79 grün.",
    "rest": "Irreführende Kampfmeldungen („no movement was declared“ bei „wrench free“, falsche „killed none“-Korrekturen) bewusst zurückgestellt (ENT-441).",
-   "beobachtung": "Nutzertest 11.12.2026 (nach dem Einfrieren von N8): P3-W-43001-N8 #79 „Näher gehen → Heavy Slash“ im ersten Kampfzug, der Schritt fiel weg, falscher Grund, eine Zusatzeingabe. P3-R-43002-N8-T3 #20 und #42: „wrench free“ als Rückzug mit der Meldung „no movement was declared“, obwohl ENGAGED angezeigt wird. Falsche „killed none“-Korrekturen ohne Buchungsfolge: P3-M-43003-N8-T1 #51, P3-R-43002-N8-T3 #30/#31, früher N6-R-42010-T1 und N6-R-42010.",
+   "beobachtung": "Nutzertest 11.12.2026 (nach dem Einfrieren von N8): P3-W-43001-N8 #79 „Näher gehen → Heavy Slash“ im ersten Kampfzug, der Schritt fiel weg, falscher Grund, eine Zusatzeingabe. P3-R-43002-N8-T3 #20 und #42: „wrench free“ als Rückzug mit der Meldung „no movement was declared“, obwohl ENGAGED angezeigt wird. Falsche „killed none“-Korrekturen ohne Buchungsfolge: P3-M-43003-N8-T1 #51, P3-R-43002-N8-T3 #30/#31, früher N6-R-42010-T1 und N6-R-42010. Fortschreibung 13.12.2026: P01/P22/P24 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand.",
    "bedingung": "",
    "leitplanke": "",
    "einwaende": [],
@@ -14962,6 +15018,10 @@
     [
      "User29-Verbesserungspatch, Fachplan (P01/P22/P24, geplant, nicht umgesetzt)",
      "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
+    ],
+    [
+     "User29-Verbesserungspatch, Umsetzung und interne Abnahme (P01/P22/P24, Experiment .288, nicht übernommen)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
     ]
    ]
   },
@@ -15122,16 +15182,16 @@
    "id": "HANDEL-12",
    "domaene": "HANDEL",
    "titel": "Bedingte Formulierungen im Handel machen ein klares Geschäft unverbindlich (COND-01/FIN-UNV)",
-   "status": "nicht umgesetzt",
+   "status": "teilweise",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (Nutzerentscheidungen E1–E6 nach dem GPT-Gegenreview, 11.12.2026)",
-    "hinweis": "ENT-435 (E1 C); beschlossen, nicht implementiert."
+    "hinweis": "ENT-435 (E1 C); beschlossen, nicht implementiert. Umgesetzt im User29-Patch (Experiment .288, 13.12.2026), keine Produktübernahme."
    },
-   "besitzstand": "",
-   "rest": "Vorschlag COND-01: Eine Bedingung, die nur sein eigenes Ja ist („if you say yes“, „if you agree“), ist mit seiner Zustimmung erfüllt (`CONDITIONAL_IF` in `finance_evidence.js`). Rot/Grün am Original N6-R-42010-T1 #41→#42; Schutzfälle („if the appraiser says yes“, „if the hides are dry“, „if you can bring the claws“) bleiben offen. Nicht übernommen, weil der Schutztest „N9 B: the finance reader is frozen“ rot wird. Entwurf, Test und Fixture im Archiv unter `auswertung/proposals/COND-01/`.",
-   "beobachtung": "Nutzertest 11.12.2026: „if you've it“, „if the walker wants a bed“, „ten if you eat less“ machten ein klares Geschäft unverbindlich. Auf N8 viermal (P3-W-43001-N8 #22, P3-R-43002-N8-T1 #61, P3-M-43003-N8-T1 #48, P3-M-43003-N8-T3 #21), davor N6-R-42010-T1 #41/#42 und N2-W-42001-T1 #36/#37 („if you can stand up at the table“: Abendessen für 5 Gold abgelehnt). Folge: je eine Zusatzeingabe, einmal 5 Gold mehr bezahlt, keine Fehlbuchung.",
-   "bedingung": "Umsetzung bewusst zurückgestellt (Auftrag N9, 11.12.2026): nicht Voraussetzung für den persönlichen Usertest auf N9; Aufnahme erst nach dem Usertest und der Nutzerentscheidung.",
+   "besitzstand": "Nur Experimentstand `experiment/287-architecture-simplification` (.288, `a95b8ca0`), nicht im regulären Stand A0 `851f6278`: Eine Bedingung, die nur seine eigene Zahlung oder seinen eigenen Preis nennt („if you pay now“), ist keine Bedingung; eine Rückgabe gilt nur für den unmittelbar folgenden Satzteil (P07, `finance_evidence.js`).",
+   "rest": "Übernahme in einen regulären Stand (nicht beschlossen); unabhängige Abnahme (GPT-Diffreview) und natürliche Prüfung stehen aus. Vorheriger Rest: Vorschlag COND-01: Eine Bedingung, die nur sein eigenes Ja ist („if you say yes“, „if you agree“), ist mit seiner Zustimmung erfüllt (`CONDITIONAL_IF` in `finance_evidence.js`). Rot/Grün am Original N6-R-42010-T1 #41→#42; Schutzfälle („if the appraiser says yes“, „if the hides are dry“, „if you can bring the claws“) bleiben offen. Nicht übernommen, weil der Schutztest „N9 B: the finance reader is frozen“ rot wird. Entwurf, Test und Fixture im Archiv unter `auswertung/proposals/COND-01/`.",
+   "beobachtung": "Nutzertest 11.12.2026: „if you've it“, „if the walker wants a bed“, „ten if you eat less“ machten ein klares Geschäft unverbindlich. Auf N8 viermal (P3-W-43001-N8 #22, P3-R-43002-N8-T1 #61, P3-M-43003-N8-T1 #48, P3-M-43003-N8-T3 #21), davor N6-R-42010-T1 #41/#42 und N2-W-42001-T1 #36/#37 („if you can stand up at the table“: Abendessen für 5 Gold abgelehnt). Folge: je eine Zusatzeingabe, einmal 5 Gold mehr bezahlt, keine Fehlbuchung. Fortschreibung 13.12.2026: P07 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand.",
+   "bedingung": "Übernahme nur nach unabhängiger Abnahme und ausdrücklicher Nutzerentscheidung.",
    "leitplanke": "Der Finanzleser bleibt eingefroren (ENT-425; nach D3 neuer SHA-Stand); eine Änderung nur mit Nutzerentscheidung. Echte Bedingungen Dritter oder einer Sache bleiben offen; keine Wortliste.",
    "einwaende": [],
    "spielerwunsch": "",
@@ -15173,6 +15233,10 @@
     [
      "User29-Verbesserungspatch, Fachplan (P07, geplant, nicht umgesetzt)",
      "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
+    ],
+    [
+     "User29-Verbesserungspatch, Umsetzung und interne Abnahme (P07, Experiment .288, nicht übernommen)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
     ]
    ]
   },
@@ -15473,16 +15537,16 @@
    "id": "TECH-26",
    "domaene": "TECH",
    "titel": "Erzähler: durchgesickertes Modelldenken bei Abbruch an der Längengrenze",
-   "status": "nicht umgesetzt",
+   "status": "teilweise",
    "entscheidung": {
     "stand": "vorgeschlagen",
     "durch": "Reviewer (Claude, Nutzertest 11.12.2026)",
-    "hinweis": "Produktfehler für eine nächste Runde, ohne neue Grundregel behebbar; kein Implementierungsauftrag."
+    "hinweis": "Produktfehler für eine nächste Runde, ohne neue Grundregel behebbar; kein Implementierungsauftrag. Umgesetzt im User29-Patch (Experiment .288, 13.12.2026), keine Produktübernahme."
    },
-   "besitzstand": "",
-   "rest": "Schutz läge im Host-Streaming; nur live prüfbar.",
-   "beobachtung": "Nutzertest 11.12.2026: P3-M-43003-N8 #10 (`finish=length`, etwa 17 000 Zeichen); früher Wortsalat bei `finish=length` in N2-R-42002 #71 und N3-M-42006 #6. Wirkung auf die Lesbarkeit, keine Buchungsfolge.",
-   "bedingung": "",
+   "besitzstand": "Nur Experimentstand `experiment/287-architecture-simplification` (.288, `a95b8ca0`), nicht im regulären Stand A0 `851f6278`: Reste von `<think>`/`</think>` werden aus der Erzählantwort entfernt, je Swipe gespeichert und in `#audit` genannt (P35, `util.stripReasoning`).",
+   "rest": "Übernahme in einen regulären Stand (nicht beschlossen); unabhängige Abnahme (GPT-Diffreview) und natürliche Prüfung stehen aus. Vorheriger Rest: Schutz läge im Host-Streaming; nur live prüfbar.",
+   "beobachtung": "Nutzertest 11.12.2026: P3-M-43003-N8 #10 (`finish=length`, etwa 17 000 Zeichen); früher Wortsalat bei `finish=length` in N2-R-42002 #71 und N3-M-42006 #6. Wirkung auf die Lesbarkeit, keine Buchungsfolge. Fortschreibung 13.12.2026: P35 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand.",
+   "bedingung": "Übernahme nur nach unabhängiger Abnahme und ausdrücklicher Nutzerentscheidung.",
    "leitplanke": "",
    "einwaende": [],
    "spielerwunsch": "",
@@ -15508,6 +15572,10 @@
     [
      "User29-Verbesserungspatch, Fachplan (P35, geplant, nicht umgesetzt)",
      "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten"
+    ],
+    [
+     "User29-Verbesserungspatch, Umsetzung und interne Abnahme (P35, Experiment .288, nicht übernommen)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
     ]
    ]
   },
@@ -15515,16 +15583,16 @@
    "id": "KAMPF-24",
    "domaene": "KAMPF",
    "titel": "Vorübergehende NPC-Kampfhilfe ohne Party (Absprache und autonome Teilnahme)",
-   "status": "nicht umgesetzt",
+   "status": "teilweise",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (Auftrag „Avereth – Fachplan großer User29-Verbesserungspatch“, 12.12.2026) – E2 = C, ENT-449",
-    "hinweis": "Beschlossen als Planungsrichtung des User29-Patches (P06), keine Implementierungsfreigabe."
+    "hinweis": "Beschlossen als Planungsrichtung des User29-Patches (P06), keine Implementierungsfreigabe. Umgesetzt im User29-Patch (Experiment .288, 13.12.2026), keine Produktübernahme."
    },
-   "besitzstand": "",
-   "rest": "Heute kämpft ein Verbündeter außerhalb der Party nicht (asideTurn: „keeps out of the fight“); geplant: Helferstatus getrennt von der Party-Teilnahme, Kampf mit Helfer auf der bestehenden Party-Linie, eigene Ressourcen, Rückzug, keine dauerhafte Party.",
-   "beobachtung": "",
-   "bedingung": "Umsetzung erst nach ausdrücklicher Implementierungsfreigabe des Nutzers (Fachplan User29).",
+   "besitzstand": "Nur Experimentstand `experiment/287-architecture-simplification` (.288, `a95b8ca0`), nicht im regulären Stand A0 `851f6278`: Kampfhilfe einer anwesenden Person außerhalb der Party für einen Kampf: Absprache (`helper.agreement` über die bestehende Entscheidung) oder gebuchte ally-Haltung mit Tat oder Zusage; Linie nur in Kämpfen mit Helfer, Seitenwechsel möglich, kein XP, Loot oder Anteil; verfällt mit Kampfende oder Szenenwechsel (P06).",
+   "rest": "Übernahme in einen regulären Stand (nicht beschlossen); unabhängige Abnahme (GPT-Diffreview) und natürliche Prüfung stehen aus. Vorheriger Rest: Heute kämpft ein Verbündeter außerhalb der Party nicht (asideTurn: „keeps out of the fight“); geplant: Helferstatus getrennt von der Party-Teilnahme, Kampf mit Helfer auf der bestehenden Party-Linie, eigene Ressourcen, Rückzug, keine dauerhafte Party.",
+   "beobachtung": "Fortschreibung 13.12.2026: P06 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand.",
+   "bedingung": "Übernahme nur nach unabhängiger Abnahme und ausdrücklicher Nutzerentscheidung.",
    "leitplanke": "",
    "einwaende": [],
    "spielerwunsch": "User29: NPC-Hilfe ohne Party gewünscht (U29-03).",
@@ -15548,6 +15616,10 @@
     [
      "User29, Runordner mit Reviews",
      "testrun_10b/user-20261212-092111-287/README.md"
+    ],
+    [
+     "User29-Verbesserungspatch, Umsetzung und interne Abnahme (P06, Experiment .288, nicht übernommen)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
     ]
    ]
   },
@@ -15555,16 +15627,16 @@
    "id": "NPC-17",
    "domaene": "NPC",
    "titel": "Kuratierter lokaler NPC-Namenspool mit kleiner Narratorauswahl unbenutzter Namen",
-   "status": "nicht umgesetzt",
+   "status": "teilweise",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (Auftrag „Avereth – Fachplan großer User29-Verbesserungspatch“, 12.12.2026) – E7 = C, ENT-454",
-    "hinweis": "Beschlossen als Planungsrichtung des User29-Patches (P18), keine Implementierungsfreigabe."
+    "hinweis": "Beschlossen als Planungsrichtung des User29-Patches (P18), keine Implementierungsfreigabe. Umgesetzt im User29-Patch (Experiment .288, 13.12.2026), keine Produktübernahme."
    },
-   "besitzstand": "",
-   "rest": "Kein Namenspool vorhanden; Narrator wiederholt Namen (Tam, Bren, Marta in User29). Geplant: 800–1.300 Einträge, 4–6 unbenutzte Namen je Kategorie und Anfrage, deterministisch, ohne Reservierung.",
-   "beobachtung": "",
-   "bedingung": "Umsetzung erst nach ausdrücklicher Implementierungsfreigabe des Nutzers (Fachplan User29).",
+   "besitzstand": "Nur Experimentstand `experiment/287-architecture-simplification` (.288, `a95b8ca0`), nicht im regulären Stand A0 `851f6278`: Kuratierter Vorrat `content/names/npc_names.json` (1.122 Namen), deterministische Auswahl unbenutzter Namen im Erzählkontext (NEW NAMES), Namensregel im Narratorvertrag .288, Prüfwerkzeug `tools/names/check_npc_names.mjs` (P18).",
+   "rest": "Übernahme in einen regulären Stand (nicht beschlossen); unabhängige Abnahme (GPT-Diffreview) und natürliche Prüfung stehen aus. Vorheriger Rest: Kein Namenspool vorhanden; Narrator wiederholt Namen (Tam, Bren, Marta in User29). Geplant: 800–1.300 Einträge, 4–6 unbenutzte Namen je Kategorie und Anfrage, deterministisch, ohne Reservierung.",
+   "beobachtung": "Fortschreibung 13.12.2026: P18 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand.",
+   "bedingung": "Übernahme nur nach unabhängiger Abnahme und ausdrücklicher Nutzerentscheidung.",
    "leitplanke": "",
    "einwaende": [],
    "spielerwunsch": "User29: Namensvielfalt und Identitätsschutz (U29-14).",
@@ -15587,6 +15659,10 @@
     [
      "User29, Runordner mit Reviews",
      "testrun_10b/user-20261212-092111-287/README.md"
+    ],
+    [
+     "User29-Verbesserungspatch, Umsetzung und interne Abnahme (P18, Experiment .288, nicht übernommen)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
     ]
    ]
   },
@@ -15594,16 +15670,16 @@
    "id": "HANDEL-18",
    "domaene": "HANDEL",
    "titel": "Deterministische bezahlte Heilung (einmalig 30 % MaxHP je Leistung)",
-   "status": "nicht umgesetzt",
+   "status": "teilweise",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (Auftrag „Avereth – Fachplan großer User29-Verbesserungspatch“, 12.12.2026) – E3 = B, ENT-450",
-    "hinweis": "Beschlossen als Planungsrichtung des User29-Patches (P11), keine Implementierungsfreigabe."
+    "hinweis": "Beschlossen als Planungsrichtung des User29-Patches (P11), keine Implementierungsfreigabe. Umgesetzt im User29-Patch (Experiment .288, 13.12.2026), keine Produktübernahme."
    },
-   "besitzstand": "",
-   "rest": "Heute heilt eine bezahlte Behandlung nur, wenn der Extraktor eine recover-Zeile meldet (User29 Zug 65: 0 HP). Geplant: Engine-Buchung bei Erfüllung der Leistung, gebunden an die Leistungsreferenz, genau einmal.",
-   "beobachtung": "",
-   "bedingung": "Umsetzung erst nach ausdrücklicher Implementierungsfreigabe des Nutzers (Fachplan User29).",
+   "besitzstand": "Nur Experimentstand `experiment/287-architecture-simplification` (.288, `a95b8ca0`), nicht im regulären Stand A0 `851f6278`: Bezahlte Behandlung bucht in der Engine einmalig floor(MaxHP × 0,30) je Leistung mit Leistungsreferenz und Patient; eine im Voraus gekaufte Behandlung wird gehalten und auf Bitte eingelöst (P11, `rules.recovery.treatment_pct`).",
+   "rest": "Übernahme in einen regulären Stand (nicht beschlossen); unabhängige Abnahme (GPT-Diffreview) und natürliche Prüfung stehen aus. Vorheriger Rest: Heute heilt eine bezahlte Behandlung nur, wenn der Extraktor eine recover-Zeile meldet (User29 Zug 65: 0 HP). Geplant: Engine-Buchung bei Erfüllung der Leistung, gebunden an die Leistungsreferenz, genau einmal.",
+   "beobachtung": "Fortschreibung 13.12.2026: P11 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand.",
+   "bedingung": "Übernahme nur nach unabhängiger Abnahme und ausdrücklicher Nutzerentscheidung.",
    "leitplanke": "",
    "einwaende": [],
    "spielerwunsch": "User29: bezahlte Physicker-Behandlung ohne HP-Zuwachs (U29-13).",
@@ -15624,6 +15700,10 @@
     [
      "User29, Runordner mit Reviews",
      "testrun_10b/user-20261212-092111-287/README.md"
+    ],
+    [
+     "User29-Verbesserungspatch, Umsetzung und interne Abnahme (P11, Experiment .288, nicht übernommen)",
+     "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
     ]
    ]
   }
@@ -28060,7 +28140,7 @@
    "grund": "Annäherung und Zurückweichen ohne Pflichtziel (Vorschau gleich Ausführung), Flächenangriff mit Annäherung ohne Fokus (Bewegungsrichtung, Anker und festes Band getrennt), Sprint als ganze Handlung auch vor Kampfbeginn nur bei taktischen Zielen (kein Sprint für Reisen), Begleiter starten auf Alarics Seite der Party-Linie (Formation und etablierte Lage zuerst). Keine volle Vereinheitlichung der Geometrie (ENT-307 bleibt; P03 siehe ENT-455). Patchpunkte P01, P02, P04, P05. Festgelegt als Planungsrichtung für den großen User29-Verbesserungspatch; keine Implementierungsfreigabe, keine Kanonänderung vor Umsetzung, Abnahme und Nutzerannahme. Umsetzungsstand: nicht umgesetzt.",
    "aliase": [],
    "kennungen": [],
-   "seit": "12.12.2026 (Nutzerentscheidung im Fachplanauftrag User29; geplant, nicht umgesetzt)",
+   "seit": "12.12.2026 (Nutzerentscheidung im Fachplanauftrag User29; Implementierungsauftrag 13.12.2026: im Experimentstand .288 umgesetzt, nicht übernommen)",
    "reaktivierung": "",
    "siehe": [
     "ENT-307",
@@ -28089,7 +28169,7 @@
    "grund": "Ein anwesender NPC kann Alaric in einem Kampf beistehen: nach einer Bitte entscheidet er selbst über den bestehenden NPC-Entscheidungsaufruf, oder er tritt autonom mit belegter eigener Tat oder Zusage bei (bestehende Kampfhaltung ally). Nicht schon, weil er freundlich oder anwesend ist; Ablehnung und Rückzug sind möglich. Wiederverwendung der Entscheidungs-, Kämpfer- und Verbündetenpfade, kein neuer dauerhafter Modellprozess, keine dauerhafte Party und kein dauerhafter Anteilsvertrag. Patchpunkt P06; Festlegungen zu XP, Beute und Auftrag im Fachplan (F4/F5, Empfehlung). Festgelegt als Planungsrichtung für den großen User29-Verbesserungspatch; keine Implementierungsfreigabe, keine Kanonänderung vor Umsetzung, Abnahme und Nutzerannahme. Umsetzungsstand: nicht umgesetzt.",
    "aliase": [],
    "kennungen": [],
-   "seit": "12.12.2026 (Nutzerentscheidung im Fachplanauftrag User29; geplant, nicht umgesetzt)",
+   "seit": "12.12.2026 (Nutzerentscheidung im Fachplanauftrag User29; Implementierungsauftrag 13.12.2026: im Experimentstand .288 umgesetzt, nicht übernommen)",
    "reaktivierung": "",
    "siehe": [
     "KAMPF-24",
@@ -28117,7 +28197,7 @@
    "grund": "Eine bezahlte Behandlung heilt deterministisch floor(MaxHP × 0,30), höchstens bis zum Maximum, genau einmal je Leistung; sofortige Behandlungen im Kaufzug, vorausbezahlte oder spätere erst bei Erfüllung; keine zusätzlichen modellgewählten HP für dieselbe Behandlung, Folgeszenen heilen nicht erneut; kein medizinisches Subsystem. Patchpunkt P11. Festgelegt als Planungsrichtung für den großen User29-Verbesserungspatch; keine Implementierungsfreigabe, keine Kanonänderung vor Umsetzung, Abnahme und Nutzerannahme. Umsetzungsstand: nicht umgesetzt.",
    "aliase": [],
    "kennungen": [],
-   "seit": "12.12.2026 (Nutzerentscheidung im Fachplanauftrag User29; geplant, nicht umgesetzt)",
+   "seit": "12.12.2026 (Nutzerentscheidung im Fachplanauftrag User29; Implementierungsauftrag 13.12.2026: im Experimentstand .288 umgesetzt, nicht übernommen)",
    "reaktivierung": "",
    "siehe": [
     "HANDEL-18",
@@ -28143,7 +28223,7 @@
    "grund": "Rast und Schlaf: STA 50 %/h statt 25 %/h; HP 10 %/h und MP 15 %/h unverändert. Reise: STA 10 %/h der gebuchten Reisezeit mit Bruchteilsübertrag; Reise-MP bleibt 5 %/h, keine Reise-HP; keine doppelte Regeneration derselben Zeit, keine Reiseregeneration für Gesprächs- oder Kampfzeit. Ändert nach Umsetzung und Annahme die Kanonregel User15-D1 (Reise-STA bisher null, Rast-STA 25 %). Patchpunkte P14, P15. Festgelegt als Planungsrichtung für den großen User29-Verbesserungspatch; keine Implementierungsfreigabe, keine Kanonänderung vor Umsetzung, Abnahme und Nutzerannahme. Umsetzungsstand: nicht umgesetzt.",
    "aliase": [],
    "kennungen": [],
-   "seit": "12.12.2026 (Nutzerentscheidung im Fachplanauftrag User29; geplant, nicht umgesetzt)",
+   "seit": "12.12.2026 (Nutzerentscheidung im Fachplanauftrag User29; Implementierungsauftrag 13.12.2026: im Experimentstand .288 umgesetzt, nicht übernommen)",
    "reaktivierung": "",
    "siehe": [
     "UI-08"
@@ -28168,7 +28248,7 @@
    "grund": "Annahme und Ablehnung angebotener Passive über einen deterministischen Befehl (#passives accept/decline) und denselben Pfad über den HUD-Knopf, ohne Planner, Narrator, Extraktor und PULSE; keine automatische Annahme, keine Umgehung der Slotgrenze; Freitext bleibt. Vom Nutzer gewünschte Ergänzung der Regel „Erwerb nur mit ausdrücklicher Zustimmung“ (der Befehl ist die ausdrückliche Zustimmung). Patchpunkt P16. Festgelegt als Planungsrichtung für den großen User29-Verbesserungspatch; keine Implementierungsfreigabe, keine Kanonänderung vor Umsetzung, Abnahme und Nutzerannahme. Umsetzungsstand: nicht umgesetzt.",
    "aliase": [],
    "kennungen": [],
-   "seit": "12.12.2026 (Nutzerentscheidung im Fachplanauftrag User29; geplant, nicht umgesetzt)",
+   "seit": "12.12.2026 (Nutzerentscheidung im Fachplanauftrag User29; Implementierungsauftrag 13.12.2026: im Experimentstand .288 umgesetzt, nicht übernommen)",
    "reaktivierung": "",
    "siehe": [
     "PROG-04"
@@ -28193,7 +28273,7 @@
    "grund": "Bei der Auftragsabgabe verwahrt die Gilde den offenen Anteil eines abwesenden, lebenden berechtigten Begleiters; Alaric erhält den Gildenlohn abzüglich der Verwahrung; der verwahrte Anteil ist keine offene Schuld Alarics mehr. Abrechnung zeigt Gesamtlohn, eigene Auszahlung, direkte Begleiterauszahlungen und verwahrte Anteile. Vereinbarungen, Festgebühren und gezahlte Beträge bleiben maßgeblich; keine Doppelzahlung, kein Geld aus dem Nichts; beliebige Drittzahlungen sind keine Forderungsbegleichung; keine Migration alter Spielstände; keine neue Zahlungsarchitektur. Patchpunkt P12; Abholort im Fachplan (F7, Empfehlung). Festgelegt als Planungsrichtung für den großen User29-Verbesserungspatch; keine Implementierungsfreigabe, keine Kanonänderung vor Umsetzung, Abnahme und Nutzerannahme. Umsetzungsstand: nicht umgesetzt.",
    "aliase": [],
    "kennungen": [],
-   "seit": "12.12.2026 (Nutzerentscheidung im Fachplanauftrag User29; geplant, nicht umgesetzt)",
+   "seit": "12.12.2026 (Nutzerentscheidung im Fachplanauftrag User29; Implementierungsauftrag 13.12.2026: im Experimentstand .288 umgesetzt, nicht übernommen)",
    "reaktivierung": "",
    "siehe": [
     "PARTY-01",
@@ -28219,7 +28299,7 @@
    "grund": "300–500 männliche und 300–500 weibliche Vornamen sowie 200–300 Familiennamen als lokale Inhaltsdatei; je Narratoranfrage 4–6 unbenutzte Namen je Kategorie, deterministisch aus Kampagnenseed und Zug/Revision, getrennt vom Kampf-RNG; benutzte Namen, Alaric und Kanonnamen ausgeschlossen, Familiennamen dürfen sich wiederholen; keine Reservierung, Bindung erst bei Etablierung; keine zusätzliche Anfrage, keine vollständige Liste im Prompt. Regionale oder prozedurale Pools später (ENT-277). Patchpunkt P18. Festgelegt als Planungsrichtung für den großen User29-Verbesserungspatch; keine Implementierungsfreigabe, keine Kanonänderung vor Umsetzung, Abnahme und Nutzerannahme. Umsetzungsstand: nicht umgesetzt.",
    "aliase": [],
    "kennungen": [],
-   "seit": "12.12.2026 (Nutzerentscheidung im Fachplanauftrag User29; geplant, nicht umgesetzt)",
+   "seit": "12.12.2026 (Nutzerentscheidung im Fachplanauftrag User29; Implementierungsauftrag 13.12.2026: im Experimentstand .288 umgesetzt, nicht übernommen)",
    "reaktivierung": "",
    "siehe": [
     "NPC-17",
@@ -28247,7 +28327,7 @@
    "grund": "Der Nutzer wählte P01–P35 für den Fachplan des nächsten großen Patches und ließ P03 nach einer offenen Prüfung aufnehmen, falls der Mehraufwand gegenüber P01/P02/P04–P06 gering oder mittel ist, sonst zurückstellen. Befund des Fachplans: Die Linie selbst ist übertragbar, aber enc.line ist im Produkt zugleich der Schalter für Gruppenlogik (rund 80 Prüfstellen in 14 Dateien); eine Messung in einer Wegwerfkopie mit Linie in jedem Kampf ändert 202 von 2.235 Batch-Fällen (162 mechanisch, 28 Spielerzüge beginnen nicht), und die Übertragung ändert Kampfregeln jedes Solokampfs und den Kampfprompt. Hoher Aufwand mit erheblichem Regressionsrisiko: P03 bleibt zurückgestellt, ENT-307 bleibt in Kraft; geplant werden 34 Punkte. P06 nutzt die bestehende Party-Linie nur für Kämpfe mit Helfer und trennt dort Helferstatus und Gruppenteilnahme. Implementierungsfreigabe bleibt beim Nutzer.",
    "aliase": [],
    "kennungen": [],
-   "seit": "12.12.2026 (Nutzerentscheidung im Fachplanauftrag User29; geplant, nicht umgesetzt)",
+   "seit": "12.12.2026 (Nutzerentscheidung im Fachplanauftrag User29; Implementierungsauftrag 13.12.2026: 34 Punkte im Experimentstand .288 umgesetzt, nicht übernommen; P03 weiter zurückgestellt)",
    "reaktivierung": "P03 nur mit ausdrücklichem Nutzerbeschluss, sinnvoll nach einem Spieltest mit P01/P02/P04–P06, als eigener Patch mit vollständiger Trennung von Geometrie und Gruppenlogik, festgelegten Solo-Flucht- und Randregeln und eigener Replay-Abnahme.",
    "siehe": [
     "ENT-307",

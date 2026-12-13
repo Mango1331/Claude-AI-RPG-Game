@@ -213,6 +213,13 @@ export function applyEvent(state, e) {
         case 'party.member': case 'party.agreement': case 'party.claim':
             reduceParty(state,e.t,d);
             break;
+        // User29 P06 (Fachplan §6 P06 item 7, §16.5): a present person's help in his next fight here, outside his party:
+        // their own answer to his request (accepted, declined, conditional) or their stance shown against a foe of this
+        // conflict (accepted); during the fight their stand-down or a hostile turn; spent when the fight ends ('ended')
+        case 'helper.agreement':
+            if (d.phase === 'ended') { if (state.helpers) delete state.helpers[d.who]; break; }
+            (state.helpers ||= {})[d.who] = clone(d);
+            break;
         case 'entity.sheet_set': // full combat-profile materialisation for an NPC (npcgen)
             state.entities[d.id].sheet = clone(d.sheet);
             break;
@@ -237,6 +244,9 @@ export function applyEvent(state, e) {
             state.scene.location = d.location ?? state.scene.location;
             state.scene.place = d.place ?? state.scene.place;
             if (d.at !== undefined) state.scene.at = d.at; // V4: the place node
+            // User29 P06: a help agreed for a fight here lasts at most until the scene changes
+            if (state.helpers && (d.reset_present || (d.at !== undefined && d.at !== from)))
+                for (const [who, h] of Object.entries(state.helpers)) if (h.at !== state.scene.at || d.reset_present) delete state.helpers[who];
             if (d.reset_present) {
                 state.scene.present = ['pc'];
                 state.scene.positions = {};
@@ -472,6 +482,8 @@ export function applyEvent(state, e) {
         case 'encounter.ended':
             state.encounter = null;
             state.mode = 'story';
+            // User29 P06: a help agreed for the next fight here is spent with it (no lasting helper, no next fight)
+            if (state.helpers) for (const [who, h] of Object.entries(state.helpers)) if (h.at === state.scene.at) delete state.helpers[who];
             break;
         // ------------------------------------------------------------------ knowledge / memory / relations
         case 'fact.asserted':

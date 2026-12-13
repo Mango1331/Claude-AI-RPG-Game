@@ -434,6 +434,30 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
     const rest = guarded.kept.filter(c=>c!==pc);
     let organisation;
 
+    // User29 P06 (Fachplan §6 P06 item 7): his request in words that a person here help him in this fight: their own
+    // decision through the existing call, once; in a fight it is his Turn (the hold of a tactical request)
+    if (pc?.type==='party' && pc.act==='help' && rest.every(c=>c.type==='other')) {
+        const local=await partyControl(before,content,{act:'help',ref:pc.who,source:msg.mes,revision:actionPrefix(chat,u),quote:pc.quote},
+            messages=>ask(llm,messages,'party_decision',{maxTokens:200,temperature:0.3}));
+        if (!local.combatRequest) return {v:RECORD_V4,input_hash:inputHash,route:'v4',ir:irRecord(ir),plan,interp,...local};
+        const turn=await executeMappedTurn(chat,content,{u,before:after(before,local.events),m:{route:'v3',intent:{kind:'hold'}},
+            inputHash,llm,previous:null,plan,interp,typed:true,irRec:{v:IR_VERSION,route:'v3',reason:'planner',links:ir.links,acts:[{...pc,act:'party',source:'planner'}].map(({type,...a})=>a)}});
+        if (turn.action_error) return turn;
+        turn.events.unshift(...local.events);
+        turn.events.findLast(e=>e.t==='outcome.recorded').d.outcome.party_answer=local.combatRequest;
+        if (local.party_call) turn.party_call=local.party_call;
+        return turn;
+    }
+    // User29 P06: his request before a fight, beside what he does then ("Hild, help me!" and his attack): their answer first
+    // (the same single call), then the rest of his message on the state with it, as an invitation goes before a departure
+    const helpAsked=pc?.type==='party' && pc.act==='help' && !before.encounter && pc.needs==null;
+    if (helpAsked) {
+        const local=await partyControl(before,content,{act:'help',ref:pc.who,source:msg.mes,revision:actionPrefix(chat,u),quote:pc.quote},
+            messages=>ask(llm,messages,'party_decision',{maxTokens:200,temperature:0.3}));
+        before=after(before,local.events);
+        guarded.kept=rest.map(c=>c.needs===pc.seq ? {...c,needs:null} : c);
+        organisation=local;
+    }
     const recruitment=pc?.type==='party' && (pc.act==='invite' || pc.act==='offer' && !pc.agreement &&
         (!before.party?.members[pc.who] || before.party.members[pc.who].mode==='left'));
     if(pc?.type==='party' && (!recruitment || rest.every(c=>c.seq>pc.seq)) && pc.needs==null && rest.every(c=>['go','other'].includes(c.type)) && (recruitment || pc.act === 'disband' || ['wait','follow','leave'].includes(pc.act) && before.party?.members[pc.who] && before.party.members[pc.who].mode!=='left')){
@@ -515,7 +539,7 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
     if (organisation && !turn.action_error) {
         turn.events=[...organisation.events,...turn.events];
         const outcome=turn.events.findLast(e=>e.t==='outcome.recorded')?.d.outcome;
-        if (outcome?.actions && recruitment) outcome.actions.unshift(organisation.command.panels[0].replace('[SYSTEM // PARTY]\n','PARTY — '));
+        if (outcome?.actions && (recruitment || helpAsked)) outcome.actions.unshift(organisation.command.panels[0].replace('[SYSTEM // PARTY]\n','PARTY — '));
         if (organisation.party_call) turn.party_call=organisation.party_call;
     }
     return turn;
@@ -1027,8 +1051,9 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
         // .287 A4 (V2): the board an earlier resolution of this message generated (an edit keeps its record): generateBoard
         // reads its answers again where the request is the same
         const boardPrior = r?.route === 'v4' && r.board?.answers?.length && !r.board.failed ? r.board : null;
-        const management = /^#party\s+(invite|tactic|wait|follow|remove|disband|accept|pay)(?:\s+(.+))?$/i.exec(msg.mes.trim());
-        const partyMode = before.mode==='story' || (before.mode==='combat' && management?.[1].toLowerCase()==='tactic');
+        const management = /^#party\s+(invite|tactic|wait|follow|remove|disband|accept|pay|help)(?:\s+(.+))?$/i.exec(msg.mes.trim());
+        // User29 P06: a request for help in this fight is a party act in a fight too (his Turn there, as a tactical request)
+        const partyMode = before.mode==='story' || (before.mode==='combat' && ['tactic','help'].includes(management?.[1].toLowerCase()));
         const native = management && !actionInput && partyMode && isC && rulesetOf(before)>=2
             ? await nativePartyControl(before,content,{act:management[1].toLowerCase(),ref:management[2]?.trim(),source:msg.mes,revision:actionPrefix(chat,u)},
                 messages=>ask(llm,messages,'party_decision',{maxTokens:200,temperature:0.3}),current)

@@ -23,7 +23,8 @@ import { selectClass, selectSkills } from './creation.js';
 import { scaleCreature, chooseCreatureLevel, humanSheet } from './npcgen.js';
 import { allyAssets, allyReceiptEvents, checkTerms, describeTerms, negotiators, surrenderAssets } from './v4/surrender.js';
 import { surrenderTransfers, SurrenderTransferError } from './v4/commands.js';
-import { characterCombatant, initEncounter, addCombatant, runCombat, endEncounterEvents, terminal } from './combat.js';
+import { characterCombatant, initEncounter, addCombatant, runCombat, endEncounterEvents, terminal, joinHelper, helperTurns, helperStandsDown } from './combat.js';
+import { joinableHelpers } from './v4/fight_help.js';
 import { parseIntent } from './intent.js';
 import { runCommands, creationPanel } from './commands.js';
 import { stealthEvents, resolveCheck } from './checks.js';
@@ -743,12 +744,14 @@ function combatTurn(s, content, dice, emit, { trigger = null, pcAction: declared
         const group = groupJoiners(s, content, combatants(s, lead, committed), { c, pcAttacks: trigger.actor === 'pc' });
         alerted = group.later;
         const ids = uniq([...combatants(s, lead, committed), ...group.now]);
+        // User29 P06: who agreed to help him here (or showed it against a foe of this conflict) is in from the start
+        const helpers = c ? joinableHelpers(s, ids) : [];
         // legality first: an attack that is impossible from the start begins nothing and costs nothing (Core #24)
         if (trigger.actor === 'pc') {
             const trial = clone(s);
             const tdice = new Dice(dice.seed, dice.n);
-            for (const id of ids) materialise(trial, content, tdice, (e) => applyEvent(trial, e), id);
-            const tenc = initEncounter(trial, content, tdice, trigger, ids.map((id) => ({ id, side: sides?.[id] || 'hostile' })), 'trial', { c });
+            for (const id of [...ids, ...helpers.map((h) => h.id)]) materialise(trial, content, tdice, (e) => applyEvent(trial, e), id);
+            const tenc = initEncounter(trial, content, tdice, trigger, ids.map((id) => ({ id, side: sides?.[id] || 'hostile' })), 'trial', { c, helpers });
             const tr = runCombat({ enc: tenc, content, dice: tdice, state: trial, c }, null);
             if (tr.stopped === 'illegal' && !tr.records.length) {
                 // N5 B (Mechanikrunde, ENT-421): his declared step closer is made when the attack with it is still out of reach
@@ -756,8 +759,8 @@ function combatTurn(s, content, dice, emit, { trigger = null, pcAction: declared
                 return approach || { kind: 'combat', records: [], illegal: tr.illegal, not_started: true };
             }
         }
-        for (const id of ids) materialise(s, content, dice, emit, id);
-        enc = initEncounter(s, content, dice, trigger, ids.map((id) => ({ id, side: sides?.[id] || 'hostile' })), `enc.t${s.turn}`, { c });
+        for (const id of [...ids, ...helpers.map((h) => h.id)]) materialise(s, content, dice, emit, id);
+        enc = initEncounter(s, content, dice, trigger, ids.map((id) => ({ id, side: sides?.[id] || 'hostile' })), `enc.t${s.turn}`, { c, helpers });
         Object.assign(enc.intents, s.pending_intents || {});
         started = { reason: enc.ambush_reason, order: enc.order.map(named).join(' > '), ambush: enc.ambush };
     } else {
@@ -766,6 +769,20 @@ function combatTurn(s, content, dice, emit, { trigger = null, pcAction: declared
             const actor=enc.combatants[member.who];
             if(actor && member.priority) actor.current.priority={...member.priority};
             else if(!actor && member.combat && s.entities[member.who].sheet) addCombatant(enc,s,content,member.who,'ally',null,{c});
+        }
+        // User29 P06 (§16.5): an active helper whose hostile stance the reply booked is a foe from now on; one whose
+        // stand-down it booked is out of the fight; a new helper joins (a solo fight goes on the line once, in full)
+        const helped = [];
+        if (c) {
+            for (const id of Object.keys(enc.helpers || {})) {
+                if (s.helpers?.[id]?.phase === 'turned') helperTurns(enc, s, content, id);
+                else if (s.helpers?.[id]?.phase === 'withdrawn') helperStandsDown(enc, id);
+            }
+            for (const h of joinableHelpers(s, Object.keys(enc.combatants))) {
+                materialise(s, content, dice, emit, h.id);
+                joinHelper(enc, s, content, h, { c });
+                helped.push(h.id);
+            }
         }
         // opened by the reply that reported the commitment (see openCommitted): the player already saw Initiative,
         // Turn order and the Turns before Alaric's (enc.preface); the narrator hears of the start and of those Turns
@@ -777,6 +794,7 @@ function combatTurn(s, content, dice, emit, { trigger = null, pcAction: declared
             addCombatant(enc, s, content, id, 'hostile', 'attack', { c });
         }
         if (joiners.length) started = { reason: `${joiners.map(named).join(', ')} ${joiners.length > 1 ? 'join' : 'joins'} the fight`, order: enc.order.map(named).join(' > '), joined: joiners };
+        if (helped.length) started = { ...(started || {}), reason: [started?.reason, `${helped.map(named).join(', ')} ${helped.length > 1 ? 'join' : 'joins'} the fight at his side (help for this fight, no party)`].filter(Boolean).join('; '), order: enc.order.map(named).join(' > '), joined: [...(started?.joined || []), ...helped] };
         const fresh = pcAction?.kind === 'attack' && pcAction.target && !enc.combatants[pcAction.target] ? pcAction.target : null;
         if (fresh) {
             materialise(s, content, dice, emit, pcAction.target);

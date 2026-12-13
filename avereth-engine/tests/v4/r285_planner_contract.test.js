@@ -25,7 +25,7 @@ import { playTurn, observe, archivedReport, proseOf, PLAN, EXTRACT, assertAK1, a
 import { foldChat, rec } from '../../src/host.js';
 import { buildCatalog } from '../../src/v4/catalog.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
-import { PLANNER_VERSION, RELATION_RULE, MECH_RULES, ELSEWHERE_RULE, PLAN_ELSEWHERE_RULE, SPRINT_FIGHT_ONLY, SPRINT_SCENE, planContext, plannerSystem, plannerUser, parsePlan, withContentSkills } from '../../src/v4/planner.js';
+import { PLANNER_VERSION, RELATION_RULE, MECH_RULES, ELSEWHERE_RULE, PLAN_ELSEWHERE_RULE, SPRINT_FIGHT_ONLY, SPRINT_SCENE, PARTY_HELP, planContext, plannerSystem, plannerUser, parsePlan, withContentSkills } from '../../src/v4/planner.js';
 import { interpreterRequest, interpreterSchema, interpreterSystem, parseInterpretation } from '../../src/v4/interpret.js';
 import { strictProblems } from '../../src/v4/schema.js';
 import { reconcileHudPlan } from '../../src/action_input.js';
@@ -112,8 +112,10 @@ test('P1 the prompt: one relation rule where travel_frame stood; the go lists re
     // prompts of Ruleset 2 what it means there (271 characters more; tests/v4/n2_attack_rule.test.js), none in a fight's
     // User29 P04 (Fachplan §6 P04): the move line's sprint in the story prompts of Ruleset 2 also before a fight (src/v4/
     // planner.js SPRINT_SCENE, 29 characters more); a fight's prompts and Ruleset 1 unchanged
-    const T6 = 146, N2_09 = 271, U29_P04 = 29;
-    for (const [n, max] of sizes.map((n, i) => [n, [51504 + 469 + 26 + T6 + N2_09 + U29_P04, 50941 + 469 + 26 + T6 + N2_09 + U29_P04, 21344 + 26, 20948 + 26][i]])) assert.ok(n <= max, `${n} > ${max}`);
+    // User29 P06 (Fachplan §6 P06): the party line's act help (planner.js PARTY_HELP and its space, 139 characters) in every
+    // prompt of Ruleset 2, story and fight (his request for a present person's help in one fight); Ruleset 1 and V4-A unchanged
+    const T6 = 146, N2_09 = 271, U29_P04 = 29, U29_P06 = PARTY_HELP.length + 1;
+    for (const [n, max] of sizes.map((n, i) => [n, [51504 + 469 + 26 + T6 + N2_09 + U29_P04 + U29_P06, 50941 + 469 + 26 + T6 + N2_09 + U29_P04 + U29_P06, 21344 + 26 + U29_P06, 20948 + 26 + U29_P06][i]])) assert.ok(n <= max, `${n} > ${max}`);
 });
 
 test('P2 the catalog: MARKS names the shown sign the rule refers to; LOCAL REACH, CURRENT HABITAT and the gate hint are gone (they were there until plan-c0.6)', () => {
@@ -351,7 +353,12 @@ test('P9 Ruleset 1 keeps the planner prompt of plan-c0.5 (review of E3, round 2)
         const n2 = (l) => l === `- ${ELSEWHERE_RULE}` || l === `- ${PLAN_ELSEWHERE_RULE}`;
         const was0 = linesOnly(before, now), is0 = linesOnly(now, before);
         assert.deepEqual([was0.filter(n2), is0.filter(n2)], fight ? [[], []] : [[`- ${ELSEWHERE_RULE}`], [`- ${PLAN_ELSEWHERE_RULE}`]]);
-        const was = was0.filter((l) => !n2(l)), is = is0.filter((l) => !n2(l));
+        // User29 P06 (Fachplan §6 P06): Ruleset 2's party line, story and fight, names the act help (planner.js planVocab,
+        // PARTY_HELP); Ruleset 1, the vocabulary and V4-A keep it
+        const partyLine = (l) => l.startsWith('- party {');
+        assert.deepEqual([was0.filter(partyLine).length, is0.filter(partyLine).length], [1, 1]);
+        assert.equal(is0.find(partyLine), was0.find(partyLine).replace(' Only what the current player actually decides.', ` ${PARTY_HELP} Only what the current player actually decides.`));
+        const was = was0.filter((l) => !n2(l) && !partyLine(l)), is = is0.filter((l) => !n2(l) && !partyLine(l));
         // Mechanikrunde N6 A (ENT-422): Ruleset 2's use line (content/commands.json plan_summary) adds his use of a thing
         // where it is; Ruleset 1 keeps the use line of plan-c0.5
         // User29 P04: Ruleset 2's story prompt names a sprint before a fight in the move line (SPRINT_SCENE); a fight's and

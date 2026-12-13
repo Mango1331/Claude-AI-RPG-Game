@@ -173,9 +173,13 @@ export function alive(c) {
  * Start an encounter (Core #26). trigger = {actor, action, target}.
  * participants: [{id, side}] (the PC is added automatically).
  */
-export function initEncounter(state, content, dice, trigger, participants, encId, { c = false, preview = false } = {}) {
+export function initEncounter(state, content, dice, trigger, participants, encId, { c = false, preview = false, helpers = [] } = {}) {
     const members = c ? fighters(state).filter(m=>m.who!==trigger.actor && !(trigger.actor==='pc' && trigger.target===m.who)) : [];
     if(members.length) participants=[...participants.filter(p=>!members.some(m=>m.who===p.id)),...members.map(m=>({id:m.who,side:'ally'}))];
+    // User29 P06: a person who agreed to help him (or showed it against a foe of this conflict) is in from its start, on
+    // his side, outside the party (enc.helpers, never enc.participation)
+    const help = c ? helpers.filter(h => h.id !== trigger.actor && !members.some(m => m.who === h.id)) : [];
+    if(help.length) participants=[...participants.filter(p=>!help.some(h=>h.id===p.id)),...help.map(h=>({id:h.id,side:'ally'}))];
     const combatants = { pc: combatantOf(state, 'pc', content, 'pc') };
     for (const p of participants) {
         if (p.id === 'pc') continue;
@@ -213,8 +217,9 @@ export function initEncounter(state, content, dice, trigger, participants, encId
     // 18.10.2026, so that an area attack among closing hounds struck those in reach when it was declared). An open attack
     // that starts a fight is made on its maker's own Turn in the ordinary Initiative order; with the bands of that moment
     // it is checked again, and one that has become impossible books nothing. A true Ambush keeps its Opening Action.
-    if (members.length) {
-        enc.line=startLine(state,enc,members);
+    if (members.length || help.length) {
+        // User29 P06: a fight with a helper is always on the line; the helper stands by the companions' start rule (P05)
+        enc.line=startLine(state,enc,[...members,...help.map(h=>({who:h.id,formation:null}))]);
         const known = new Map();
         for (const m of members) if (m.lastContact?.at === state.scene.at)
             for (const g of m.lastContact.agreements || []) if (g.pairs?.some(([a,b])=>combatants[a] && combatants[b])) known.set(g.offer,g);
@@ -222,13 +227,64 @@ export function initEncounter(state, content, dice, trigger, participants, encId
         projectBands(enc);
         enc.participation=Object.fromEntries(['pc',...members.map(m=>m.who).sort()].map(id=>[id,{from:0}]));
         for(const m of members) if(m.priority) combatants[m.who].current.priority={...m.priority};
+        if (help.length) enc.helpers=Object.fromEntries(help.map(h=>[h.id,helperEntry(h,0)]));
     }
     enc.order = preview ? [] : initiativeOrder(enc, dice);
     return enc;
 }
 
+// ------------------------------------------------------------------------------------------ helpers (User29 P06)
+/**
+ * User29 P06 (Fachplan §6 P06, §16.5; GPT-FP02): a person outside his party who helps him in this one fight. The entry is
+ * kept apart from enc.participation (party share, loot, progress, group orders stay the party's): from/to the pending XP
+ * of the span they fought in, how they came in (agreement or stance) with its words, and the foe their deed was against.
+ */
+const helperEntry = (h, from) => ({ from, to: null, via: h.via, ...(h.evidence ? { evidence: h.evidence } : {}), ...(h.foe ? { foe: h.foe } : {}) });
+/** an active helper: in this fight on his side now (one who turned on him is a foe like any other, one who stood down is out) */
+export const helperNow = (enc, id) => !!enc?.helpers?.[id] && enc.helpers[id].to == null && enc.combatants[id]?.side === 'ally';
+const helperOut = (enc, id) => { if (enc.helpers?.[id] && enc.helpers[id].to == null) enc.helpers[id].to = enc.pending_xp; };
+/**
+ * A helper joins a fight under way. A solo fight (no line) goes on the line once and in full: Alaric at 0, everyone at
+ * +band from him as the fight has them, nothing else of it changed (bands, cover, resources, Initiative order and its
+ * cursor, agreements, defeats, log, dice); the PC's share entry takes over what he already did (pending XP stays his).
+ * No second Initiative: the helper takes his place by the ordinary joining rule (addCombatant), his first act is his
+ * own next Turn (the deed that showed his help is its cause, never struck again).
+ */
+export function joinHelper(enc, state, content, h, { c = false } = {}) {
+    if (!enc.line) {
+        enc.line = { lo: -3, hi: 3, x: { pc: 0 } };
+        for (const [id, x] of Object.entries(enc.combatants)) if (id !== 'pc') enc.line.x[id] = bandIndex(x.current.band ?? 'MEDIUM');
+        enc.participation = { pc: { from: 0, ...(enc.log.some((r) => r.actor === 'pc') ? { qualified: true } : {}) } };
+        projectBands(enc);
+    }
+    addCombatant(enc, state, content, h.id, 'ally', null, { c, helper: true });
+    // a deed against one foe in melee: at that foe (the only typed contact a helper brings, Fachplan §6 P05 rule 5)
+    const melee = !['bow', 'focus'].includes(enc.combatants[h.id].fixed?.weapon_family);
+    if (h.foe && melee && Number.isFinite(enc.line.x[h.foe]) && alive(enc.combatants[h.foe])) { enc.line.x[h.id] = enc.line.x[h.foe]; projectBands(enc); }
+    (enc.helpers ||= {})[h.id] = helperEntry(h, enc.pending_xp);
+}
+/** an active helper turned on him (their hostile stance booked): a foe from now on, as any (XP, loot by the foes' rules) */
+export function helperTurns(enc, state, content, id) {
+    const me = enc.combatants[id];
+    if (!helperNow(enc, id)) return false;
+    helperOut(enc, id);
+    enc.helpers[id].turned = true;
+    me.side = 'hostile';
+    me.fixed.defeat_xp = hostileXp(me, state, content, enc.pc_rank);
+    projectBands(enc);
+    return true;
+}
+/** an active helper stands down (their stance stand_down booked): out of the fight, no one's foe, nobody's target */
+export function helperStandsDown(enc, id) {
+    if (!helperNow(enc, id)) return false;
+    helperOut(enc, id);
+    enc.helpers[id].stood_down = true;
+    enc.combatants[id].side = 'neutral';
+    return true;
+}
+
 /** A new combatant joins an ACTIVE encounter (e.g. a narrated attacker). Inserted into the fixed order by Initiative. */
-export function addCombatant(enc, state, content, id, side, intent = 'attack', { c: cPath = false } = {}) {
+export function addCombatant(enc, state, content, id, side, intent = 'attack', { c: cPath = false, helper = false } = {}) {
     const c = combatantOf(state, id, content, side);
     const pos = state.scene.positions[id] || { band: 'MEDIUM', cover: 'none' };
     c.current.band = pos.band;
@@ -240,7 +296,7 @@ export function addCombatant(enc, state, content, id, side, intent = 'attack', {
     if (enc.line) {
         const line=enc.line;
         // User29 P05: a companion who joins stands by the start rule from Alaric's x as it is now, within the line's bounds
-        const member = side === 'ally' ? fighters(state).find(m => m.who === id) : null;
+        const member = side === 'ally' ? fighters(state).find(m => m.who === id) || (helper ? { who: id, formation: null } : null) : null;
         const foes = Object.keys(line.x).filter(k => k !== 'pc' && k !== id && enc.combatants[k]?.side === 'hostile' && alive(enc.combatants[k])).map(k => line.x[k]);
         line.x[id] ??= member ? memberX(line.x.pc, pos.band, member.formation, foes, line) : line.x.pc + bandIndex(pos.band);
         line.lo=Math.min(line.lo,line.x[id]); line.hi=Math.max(line.hi,line.x[id]);
@@ -444,6 +500,8 @@ function onDefeat(ctx, target, record) {
     const enc = ctx.enc;
     // livetest 21.10.2026: one that surrendered gave no XP; struck down after it, it gives its XP, once (xp_counted)
     const afterSurrender = target.current.surrendered && !target.current.xp_counted;
+    // User29 P06 (GPT-FP02): a helper who falls is no foe's defeat (no XP, no loot, no quest); his span ends
+    if (helperNow(enc, target.id)) { helperOut(enc, target.id); return; }
     if (!enc.defeated.includes(target.id) || afterSurrender) {
         if (!enc.defeated.includes(target.id)) enc.defeated.push(target.id);
         if (target.side === 'hostile' && typeof target.fixed.defeat_xp === 'number') {
@@ -1053,7 +1111,7 @@ export function npcDecide(ctx, npcId, target='pc') {
     const holdsBack = ctx.c
         ? enc.trigger?.actor !== npcId && !opensViolence({ sapient: true, attitude, harmed, hostileRole: outlaw() }).ok
         : !opensViolence({ sapient: true, temperament: temper, attitude, harmed }).ok;
-    if (!intent && !enc.participation?.[npcId] && me.fixed.sapient && holdsBack) {
+    if (!intent && !enc.participation?.[npcId] && !helperNow(enc, npcId) && me.fixed.sapient && holdsBack) {
         return canSeekCover && band !== 'ENGAGED' ? { kind: 'cover', why: 'not hostile, not yet harmed: seeks cover' } : { kind: 'hold', why: 'not hostile, not yet harmed' };
     }
     // Patch 4 (Prototype C): one that fled on its own last Turn goes on fleeing until it is out of the fight (live:
@@ -1151,7 +1209,7 @@ function npcAttackSkill(ctx, me, target='pc') {
         const reach = s.range.extra_band ? 'SHORT' : s.range.band;
         if (bandIndex(band) > bandIndex(reach) + 1) continue;
         const raw = rawPower(s, me.fixed.stats, { atk: me.fixed.atk, matk: me.fixed.matk });
-        const bow = !!(ctx.enc.participation?.[me.id] && me.fixed.weapon_family === 'bow' && s.ammo && band !== 'ENGAGED');
+        const bow = !!((ctx.enc.participation?.[me.id] || helperNow(ctx.enc, me.id)) && me.fixed.weapon_family === 'bow' && s.ammo && band !== 'ENGAGED');
         if (!best || (bow !== best.bow ? bow : raw > best.raw)) best = { id:s.id,raw,bow };
     }
     return best ? best.id : null;
@@ -1211,7 +1269,8 @@ export function reachesThisTurn(ctx, actorId, targetId) {
 
 function npcTurn(ctx, npcId) {
     const me = ctx.enc.combatants[npcId];
-    if (ctx.enc.line && (me.side==='hostile' || ctx.enc.participation[npcId])) {
+    // User29 P06: an active helper chooses, strikes, moves and flees as a companion does (never bound by group orders)
+    if (ctx.enc.line && (me.side==='hostile' || ctx.enc.participation[npcId] || helperNow(ctx.enc, npcId))) {
         const anchor=ctx.state?.entities[npcId]?.profile?.anchor;
         const traits=ctx.content.monsters?.loot?.anchors?.[anchor];
         // Ordinary fauna already have a disposition and a natural attack. Humanoid
@@ -1257,9 +1316,11 @@ function npcAct(ctx, npcId, decided = null, target='pc') {
     if (ctx.c && me.current.caught && (decision.kind === 'flee' || decision.kind === 'retreat')) decision = { kind: 'attack', why: 'caught: cornered' };
     if (decision.kind === 'surrender') {
         if (enc.participation?.[npcId]) enc.participation[npcId].to=enc.pending_xp;
+        const helping = helperNow(enc, npcId);
+        if (helping) helperOut(enc, npcId);
         me.current.surrendered = true;
         // livetest 21.10.2026: a surrender ends its part in the fight but is no defeat: no XP (a kill later gives it, once)
-        if (!enc.participation?.[npcId] && !enc.defeated.includes(npcId)) enc.defeated.push(npcId);
+        if (!enc.participation?.[npcId] && !helping && !enc.defeated.includes(npcId)) enc.defeated.push(npcId);
         return { round: enc.round, actor: npcId, kind: 'surrender', why: decision.why, pending_xp_added: 0 };
     }
     if (decision.kind === 'flee') return { ...moveAction(ctx, npcId, 'away',target), why: decision.why, ...(ctx.c ? { fleeing: true } : {}) };
@@ -1448,7 +1509,8 @@ function terminal(enc) {
     // bystanders) is resolved before the fight can be over
     const opening = enc.trigger?.actor === 'pc' && !enc.trigger.engage && !enc.trigger_done;
     if(enc.line) {
-        const contacts=Object.keys(enc.participation).some(id=>Object.keys(enc.combatants).some(other=>canFight(enc,id,other)));
+        // User29 P06: a helper's contact keeps the fight going too; the last helper out and Alaric alone, the line's own end
+        const contacts=[...Object.keys(enc.participation),...Object.keys(enc.helpers || {}).filter(id=>helperNow(enc,id))].some(id=>Object.keys(enc.combatants).some(other=>canFight(enc,id,other)));
         return pc.current.defeated || (pc.current.escaped && (!enc.observe || enc.observe.closed)) || (!contacts && !opening);
     }
     return (activeHostiles(enc).length === 0 && !opening) || pc.current.defeated || pc.current.escaped;
@@ -1505,6 +1567,7 @@ function actorFlight(ctx,id) {
         c.current.escaped=true;
         if(!enc.escaped.includes(id)) enc.escaped.push(id);
         if(enc.participation[id]) enc.participation[id].to=enc.pending_xp;
+        helperOut(enc,id);
     }
     return {round:enc.round,actor:id,kind:'flee',escaped,...escape?{escape}:{},why:held.length?'break away from contact':'clear route'};
 }

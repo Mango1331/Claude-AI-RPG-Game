@@ -351,6 +351,19 @@ export const UNLISTED_RULE = 'Unlisted targets: a person, creature, thing or pla
 export const SPRINT_FIGHT_ONLY = 'sprint: true only in a fight when he runs as fast as he can, two bands as his whole turn ("I sprint away", "I dash at the archer"), else null';
 export const SPRINT_SCENE = 'sprint: true when he runs as fast as he can, two bands as his whole turn ("I sprint away", "I dash at the archer"), in a fight or toward or away from foes here, else null';
 export const ELSEWHERE_RULE = 'Attacks, sneaking and # commands are handled elsewhere: no command.';
+// User29 P06 (Fachplan §6 P06, §10 F4): his request for a present person's help in one fight is the party command's act
+// help, in the planner contract of Ruleset 2 only (its story and fight prompts and its parse); the vocabulary
+// (content/commands.json), the interpreter of Runtime V4-A and Ruleset 1 (plan-c0.5) keep the party command as it was
+export const PARTY_HELP = 'help: he asks a present person outside his party to fight at his side in this one fight here (no party, no share); their answer is theirs.';
+const PARTY_LAST = ' Only what the current player actually decides.';
+/** The command vocabulary of the planner contract (Ruleset 2): the party command with its act help (User29 P06). */
+export function planVocab(vocab, ruleset) {
+    if (ruleset < 2) return vocab;
+    return { ...vocab, commands: vocab.commands.map((c) => c.type !== 'party' || c.args?.act?.enum?.includes('help') ? c : {
+        ...c, summary: c.summary.endsWith(PARTY_LAST) ? c.summary.slice(0, -PARTY_LAST.length) + ' ' + PARTY_HELP + PARTY_LAST : c.summary + ' ' + PARTY_HELP,
+        args: { ...c.args, act: { ...c.args.act, enum: [...c.args.act.enum, 'help'] } },
+    }) };
+}
 export const PLAN_ELSEWHERE_RULE = '# commands (#assign, #skills, #quests and the like) are handled elsewhere: no command for them. Attacks and sneaking are actions with skills (below), also outside a fight: an attack he makes now on a creature or person is use_skill, also right after he sneaks up; readying a weapon or spell, a threat or an attack for later is no command.';
 
 /**
@@ -359,7 +372,7 @@ export const PLAN_ELSEWHERE_RULE = '# commands (#assign, #skills, #quests and th
  * with activity. ruleset: the campaign's (planContext); Ruleset 1 keeps the prompt of plan-c0.5 (PLAN_C05, review of E3).
  */
 export function plannerSystem(vocab, { fight = false, privateQuests = true, ruleset } = {}) {
-    vocab = commandVocabFor(vocab, privateQuests);
+    vocab = planVocab(commandVocabFor(vocab, privateQuests), ruleset);
     const contract = !(ruleset < 2);
     const base = contract ? MECH_RULES : MECH_RULES_C05;
     const rules = privateQuests ? base : base.split('\n').filter(r => !r.startsWith('Private jobs:')).join('\n').replace('except actually supplying requested private-job information', 'except actually supplying requested information');
@@ -635,6 +648,7 @@ export function planRepairMessage(errors) {
  * @returns {{commands: object[]|null, errors: string[]}} commands in the planner's order (seq), or the error lines
  */
 export function parsePlan(answer, vocab, ctx, message) {
+    vocab = planVocab(vocab, ctx.ruleset);
     // Build .180 (P2-3, batch 12./13.11.2026 Mage T24, T46–T48): an answer that is nothing but an empty JSON array is the
     // empty command list {"commands":[]}: no action of his is booked, nothing is made of it. Only the whole answer (a
     // <think> block or a code fence around it aside) counts; a non-empty array, or an array beside prose, stays invalid.

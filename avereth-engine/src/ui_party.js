@@ -26,7 +26,8 @@ export function installPartyPanel(box,{state,content,revision,blocked,send,tell}
     let drawn=null;
     function draw(s=state()) {
         const members=membersOf(s), active=members.filter(m=>m.mode!=='left');
-        panel.hidden=!s.party && !(s.mode==='story' && s.meta?.ruleset>=2);
+        // User29 P06: in a fight without a party too, where a person here can be asked for help
+        panel.hidden=!s.party && !(s.meta?.ruleset>=2 && (s.mode==='story' || (s.encounter && partyControls(s,content()).some(a=>a.act==='help'))));
         const waiting=active.filter(m=>m.mode==='wait').length;
         summary.textContent='Party · '+active.length+(waiting?' · wartend '+waiting:'');
         if (!panel.open) return;
@@ -34,7 +35,7 @@ export function installPartyPanel(box,{state,content,revision,blocked,send,tell}
         const organisation=s.encounter?'Partyverwaltung nach der Begegnung.':'';
         reason.textContent=why || organisation;
         const lockControls=()=>body.querySelectorAll('button,input,select').forEach(b=>{
-            b.disabled=!!why || !!organisation && !b.closest('[data-party-tactics]');
+            b.disabled=!!why || !!organisation && !b.closest('[data-party-tactics],[data-party-help]');
         });
         if (stamp===drawn) {
             lockControls();
@@ -48,7 +49,7 @@ export function installPartyPanel(box,{state,content,revision,blocked,send,tell}
             if (typeof ref==='string') b.dataset.ref=ref;
             const go=()=>{
                 if (revision()!==stamp) {draw();tell('Die Welt hat sich geändert. Auswahl prüfen.');return;}
-                const message=blocked() || (act!=='tactic' && organisation);
+                const message=blocked() || (!['tactic','help'].includes(act) && organisation);
                 if (message) {reason.textContent=message;return;}
                 const value=typeof ref==='function'?ref():ref;
                 if (value===null) {reason.textContent='Bitte zuerst eine Auswahl treffen.';return;}
@@ -97,7 +98,13 @@ export function installPartyPanel(box,{state,content,revision,blocked,send,tell}
             }
             button(group,'Auswahl einladen','invite',()=>[...group.querySelectorAll('input:checked')].map(i=>i.value).join(',') || null);
         }
-        for(const a of actions.filter(a=>a.act!=='invite')) button(body,a.label,a.act,a.ref,a.act==='remove'?sceneHandle(s,content(),a.ref):null);
+        // User29 P06: asking a person here for help in this fight (no party): before it or in it (his Turn there)
+        const helps=actions.filter(a=>a.act==='help');
+        if(helps.length) {
+            const group=el('div',body);group.dataset.partyHelp='';
+            for (const a of helps) button(group,a.label,a.act,a.ref);
+        }
+        for(const a of actions.filter(a=>!['invite','help'].includes(a.act))) button(body,a.label,a.act,a.ref,a.act==='remove'?sceneHandle(s,content(),a.ref):null);
         lockControls();
     }
     panel.ontoggle=()=>{ if (panel.open) draw(); else drawn=null; };

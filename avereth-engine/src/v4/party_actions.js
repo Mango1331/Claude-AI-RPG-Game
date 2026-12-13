@@ -9,6 +9,7 @@ import {canFight, lineBand} from '../party_line.js';
 import { sceneHandle, tacticalHere, sideOf, attackTargetHere } from './scene_handles.js';
 import { trueDungeonOf } from './dungeon.js';
 import { hash32, normText } from '../util.js';
+import { helperRefusal, conflictFoes, HELP_DECISION } from './fight_help.js';
 
 const standard = 'Travel and fight together; equal shares of shared quest work. Personal gear stays personal.';
 const available = (s,id) => s.scene.present.includes(id) && s.entities[id]?.kind==='npc' && s.entities[id].status!=='dead';
@@ -112,6 +113,13 @@ export function partyControls(s, content = null) {
         if (due > 0 && available(s, row.who) && s.entities.pc.sheet.gold >= due)
             actions.push({act:'pay', ref:row.id+' '+due, label:'Anspruch bezahlen · '+label(row.who)+' · '+due+' gold · '+(s.quests[row.source]?.title || row.source)});
     }
+    // User29 P06 (Fachplan §6 P06 item 7): before a fight here or in it, a present person outside his party may be asked for
+    // help in this one fight (their own decision; in a fight the request is his Turn)
+    for (const id of s.scene.present.filter(id=>available(s,id) && !helperRefusal(s,id))) {
+        const h=s.helpers?.[id];
+        if (h?.phase==='accepted' && h.at===s.scene.at) continue;
+        actions.push({act:'help',ref:id,label:'Um Kampfhilfe bitten · '+label(id)+(s.encounter?' (eigener Zug)':'')});
+    }
     const members=membersOf(s).filter(m=>m.mode!=='left');
     for(const m of members) actions.push({act:'remove',ref:m.who,label:'Entfernen · '+label(m.who)});
     if(members.length) actions.push({act:'disband',ref:'',label:'Party auflösen'});
@@ -127,7 +135,7 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
     const emit=e=>{applyEvent(s,e);events.push(e);};
     let call;
     const result=text=>({events,command:{panels:['[SYSTEM // PARTY]\n'+text],llm:null},...(call?{party_call:call}:{})});
-    if((s.encounter && act!=='tactic') || s.pending_combat?.length) return result('Finish the encounter first.');
+    if((s.encounter && !['tactic','help'].includes(act)) || (s.pending_combat?.length && act!=='help')) return result('Finish the encounter first.');
     // review of .275: a dead PC has no party to lead (the campaign has ended, as for every other system action)
     if(s.entities?.pc?.status==='dead') return result('Alaric is dead (0 HP). The campaign has ended; nothing further is resolved.');
     if (act === 'pay') {
@@ -179,6 +187,7 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
         const answerLine=called(s,content,who)+(d.decision==='accept'?' agreed to ':' declined to ')+told;
         return {...result(answerLine),...(s.encounter ? {combatRequest:answerLine} : {})};
     }
+    if (act === 'help') return helpRequest(s,content,{ref,source,revision},ask,emit,events,result,(c)=>{call=c;});
     const a=s.party?.agreements[ref];
     const ids=act==='accept' && a ? [a.who] : Object.keys(s.entities).filter(id=>
         (available(s,id) || active.some(m=>m.who===id)) && (id===ref || normText(s.entities[id].name)===normText(ref)));
@@ -264,4 +273,40 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
         answer:{actor:who,decision:d.decision},previous:offered?.revision || 0}});
     if(d.decision==='accept'){memberEvent(who,'follow',{agreement:id,standard:true,combat:true,priority:null,watch:false,formation:null});equip();}
     return result(counter?terms.text+' Offer open.':called(s,content,who)+(d.decision==='accept'?' joined the party.':' declined the invitation.'));
+}
+
+/**
+ * User29 P06 (Fachplan §6 P06 item 7, §10 F4/F5; GPT-FP02): his request that a present person outside his party help him
+ * in this one fight. They decide themselves, through the existing NPC decision call (party_decision), once per explicit
+ * request (never once per round): accept, decline or a condition. Accepted, they come in with the next fight here (in a
+ * fight: in their own Initiative from now); a condition is no help before it is met and books no price; declined, nothing.
+ * In a fight the request is his Turn (combatRequest), as a tactical request to a companion is.
+ */
+async function helpRequest(s,content,{ref,source,revision},ask,emit,events,result,setCall) {
+    const ids=s.scene.present.filter(id=>id!=='pc' && s.entities[id] && (id===ref || normText(s.entities[id].name || '')===normText(ref) || normText(sceneHandle(s,content,id) || '')===normText(ref)));
+    if (ids.length!==1) return result('Select one person here to ask for help.');
+    const [who]=ids, person=s.entities[who];
+    const refusal=helperRefusal(s,who);
+    if (refusal) return result(called(s,content,who)+': '+refusal+'. Nothing changed.');
+    const prior=s.helpers?.[who];
+    if (prior?.phase==='accepted' && prior.at===s.scene.at) return result(called(s,content,who)+' already agreed to help in this fight.');
+    const id='help.'+who+'.'+hash32(revision+'|'+source);
+    const situation={request:id,who,name:person.name,traits:person.descriptors,occupation:truth(s,who,'occupation').map(f=>f.o),role:person.sheet?.class || person.role,
+        temperament:person.sheet?.generated?.temperament,place:s.places?.[s.scene.at]?.name,fight:s.encounter?'under way':'about to begin',
+        foes:conflictFoes(s).map(f=>sceneHandle(s,content,f)),source,...invitationContext(s,who),
+        ...(prior && prior.at===s.scene.at ? {earlier:{answer:prior.phase,...(prior.condition?{condition:prior.condition}:{})}} : {})};
+    const answer=await ask([{role:'system',content:HELP_DECISION},{role:'user',content:JSON.stringify(situation)}]);
+    setCall(answer.call);
+    const d=readDecision(answer);
+    const condition=d?.decision==='condition' && typeof d.condition==='string' ? d.condition.trim() : null;
+    if (!d || d.request!==id || d.who!==who || !['accept','decline','condition'].includes(d.decision) || (d.decision==='condition' && (!condition || condition.length>120)) ||
+        Object.keys(d).some(k=>!['request','who','decision',...(d.decision==='condition'?['condition']:[])].includes(k))) {
+        events.length=0; return result('Their decision could not be recorded. The request can be made again.');
+    }
+    const phase=d.decision==='accept'?'accepted':d.decision==='decline'?'declined':'conditional';
+    emit({t:'helper.agreement',d:{who,phase,via:'agreement',request:id,at:s.scene.at,turn:s.turn,quote:source,...(condition?{condition}:{})}});
+    const name=called(s,content,who);
+    const line=phase==='accepted' ? name+' agreed to fight at his side in this fight (help, no party: no share, no claim).'
+        : phase==='declined' ? name+' declined to help.' : name+' will help only if: '+condition+' Not in the fight before that is met; nothing is booked.';
+    return {...result(line),...(s.encounter ? {combatRequest:line} : {})};
 }

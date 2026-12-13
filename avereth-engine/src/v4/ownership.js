@@ -61,6 +61,9 @@ export function eventKind(e, s = null) {
     const heldByPc = (id) => pcHolder(s?.objects?.[id]?.holder);
     switch (e.t) {
         case 'party.agreement': case 'party.member': case 'party.claim': return 'party';
+        // User29 P06 (Fachplan §6 P06, §16.5): help for one fight agreed with a present person outside the party: the party
+        // domain's (no membership, no share); the story reaches it only through the engine's check of a booked ally stance
+        case 'helper.agreement': return 'party';
         case 'coin.changed': return PC(d.id) ? 'pc.coin' : 'entities';
         case 'item.changed': case 'item.equipped': return PC(d.id ?? 'pc') ? 'pc.inventory' : 'entities';
         case 'resource.changed': return PC(d.id) ? 'pc.vitals' : 'entities';
@@ -245,7 +248,8 @@ export const DELTA_WRITES = {
     fact: { writes: ['facts', 'entities', 'knowledge'] },
     // a present witness who sees it happen: the narration establishes the fact (delta.js); hearsay only makes a claim
     learn: { writes: ['knowledge', 'facts', 'scene'] },
-    attitude: { writes: ['relations'] },
+    // User29 P06: a booked ally stance beside a fight here is help for that fight once the engine's check passed (world.js)
+    attitude: { writes: ['relations'], gates: { party: 'owner.helper_stance' } },
     memory: { writes: ['memory'] },
     thread: { writes: ['threads'] },
     // Patch 2: a place known by report (src/v4/known.js): the place tree only, never a fact

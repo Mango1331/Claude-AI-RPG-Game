@@ -31,6 +31,8 @@ import { trainingOfferWhy } from './growth.js';
 import { deriveCharacter } from '../derived.js';
 import { reportToEvents, makeResolver, isGroup, GROUP_WORDS, heardNamePart, heardNameEvents } from '../delta.js';
 import { sceneHandle } from './scene_handles.js';
+import { conflictReference, helperRefusal } from './fight_help.js';
+import { helperNow } from '../combat.js';
 // .279 (K1.2): the predicates of a name (.280 W4: one list, knowledge.js NAME_PREDICATE)
 import { engineGrantGroups, engineGrants, lootStackOf } from './loot.js';
 import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore, sharedDevelopment, stanceShown, deniesOrRefuses, socialSince, shownBy, REGARD_FACETS, pcNamePart, pcNamesKnown, heldDocument, spokeBeforeLeaving, documentReading, NAME_PREDICATE, writtenAsName, PC_LOOK_FACT } from '../knowledge.js';
@@ -871,6 +873,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const playerWords = () => ` ${flatWords([...(s.last?.carry || []), s.last?.input || ''].join(' '))} `;
     const personHere = (id) => typeof id === 'string' && s.entities[id]?.kind === 'npc' && statusOf(s, id) !== 'dead'
         && s.scene.present.includes(id) && s.scene.awareness[id] !== 'unaware';
+    // the sentence of a stance's evidence and the sentences beside it (its aim is read there: stanceShown)
+    const aroundOf = (evidence) => {
+        const deed = String(evidence).replace(/’/g, "'");
+        const all = String(prose || ''), at = all.indexOf(String(evidence));
+        const parts = all.split(/(?<=[.!?])\s+/);
+        let pos = 0, k = -1;
+        for (let i = 0; i < parts.length; i++) { if (at >= pos && at < pos + parts[i].length + 1) { k = i; break; } pos += parts[i].length + 1; }
+        return (k < 0 ? deed : parts.slice(Math.max(0, k - 1), k + 2).join(' ')).replace(/’/g, "'");
+    };
     const stanceRefusal = (who, d) => {
         if (!['hostile', 'ally', 'stand_down'].includes(d.kind) || typeof d.evidence !== 'string' || !d.evidence.trim())
             return 'only a fight stance moves the engine\'s attitude (kind hostile, ally or stand_down, with the reply\'s words that show it); how someone regards Alaric – gratitude, trust, liking, offence, a grudge – is regard on the memory of that moment';
@@ -892,11 +903,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const e = s.entities[who];
         const labels = [e?.name, e?.known_name, sceneHandle(s, content, who), ...(e?.descriptors || [])].filter((x) => typeof x === 'string' && x.trim());
         const deed = String(d.evidence).replace(/’/g, "'");
-        const all = String(prose || ''), at = all.indexOf(String(d.evidence));
-        const parts = all.split(/(?<=[.!?])\s+/);
-        let pos = 0, k = -1;
-        for (let i = 0; i < parts.length; i++) { if (at >= pos && at < pos + parts[i].length + 1) { k = i; break; } pos += parts[i].length + 1; }
-        const around = (k < 0 ? deed : parts.slice(Math.max(0, k - 1), k + 2).join(' ')).replace(/’/g, "'");
+        const around = aroundOf(d.evidence);
         // the others here: an attack of theirs on one of them is no attack on him (his side excepted)
         const others = s.scene.present.filter((x) => x !== who && x !== 'pc' && !side.includes(x)).flatMap((x) => [s.entities[x]?.name, sceneHandle(s, content, x)]).filter(Boolean);
         const attacks = labels.length > 0 && attackCommitted(around, null, labels, others);
@@ -2194,7 +2201,21 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const who = mapRef(d.who);
                 const why = stanceRefusal(who, d);
                 if (why) { reject(d, 'attitude_social', why); break; }
-                v3({ attitude: [{ who, kind: d.kind, why: d.why, evidence: d.evidence }] }, d);
+                const booked = v3({ attitude: [{ who, kind: d.kind, why: d.why, evidence: d.evidence }] }, d);
+                if (booked?.rejected?.length) break;
+                // User29 P06 (Fachplan §6 P06, §16.5; GPT-FP02): their ally stance with a deed or pledge naming a foe of
+                // this very conflict is their help in it (the next fight here, or this one from their next Turn); a
+                // pledge in general, an older ally note or kindness is none. An active helper's stand-down takes them
+                // out of the fight; their hostile stance turns them into his foe (src/engine.js, src/combat.js)
+                const helping = helperNow(s.encounter, who);
+                if (d.kind === 'ally' && !helping && !helperRefusal(s, who)) {
+                    const ref = conflictReference(s, content, aroundOf(d.evidence));
+                    if (ref.ok) grant('owner.helper_stance');
+                    if (ref.ok) emit({ t: 'helper.agreement', d: { who, phase: 'accepted', via: 'stance', at: s.scene.at, turn: s.turn, evidence: d.evidence, ...(ref.foe ? { foe: ref.foe } : {}) } });
+                } else if (helping && (d.kind === 'stand_down' || d.kind === 'hostile')) {
+                    grant('owner.helper_stance');
+                    emit({ t: 'helper.agreement', d: { who, phase: d.kind === 'hostile' ? 'turned' : 'withdrawn', via: s.encounter.helpers[who].via, at: s.scene.at, turn: s.turn, evidence: d.evidence } });
+                }
                 break;
             }
             case 'memory': {

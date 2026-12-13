@@ -624,7 +624,8 @@ function internalLine(type, x, { placeOf, objectOf, knownPlace }) {
             const at = x.at != null ? placeOf(x.at) : null;
             const holder = x.holder ?? (typeof at === 'string' ? at : 'here');
             return [{ type: 'object.new', name: x.name, kind: x.kind || 'item', qty: x.qty || 1, unit: x.unit, holder, for_quest: x.for_quest, in: x.in,
-                equipment: x.equipment, teaches: x.teaches, anchor: x.anchor, effect: x.effect, ...(x.ref ? { ref: x.ref } : {}) }];
+                equipment: x.equipment, teaches: x.teaches, anchor: x.anchor, effect: x.effect, ...(x.ref ? { ref: x.ref } : {}),
+                ...(typeof x.same_as === 'string' && x.same_as.trim() ? { same_as: x.same_as.trim() } : {}) }];
         }
         case 'object_moved':
             return [defined({ type: 'object.move', object: objectOf(x.object), to: x.to, qty: x.qty, said: x.said ?? undefined })];

@@ -266,3 +266,31 @@ export function lootEvents(s, content, enc) {
 export const LOOT_WORDS = /\b(?:loot\w*|plunder\w*|corpses?|bod(?:y|ies)|carcass(?:es)?|remains|skin(?:s|ning)?|pelts?|hides?|fangs?|claws?|harvest\w*|dead (?:beast|wolf|wolves|creature|bandits?|goblins?))\b/i;
 /** The foes here whose loot the engine credited already (their remains hold nothing more for him). */
 export const lootedHere = (s) => (s.scene?.present || []).filter((id) => s.entities?.[id]?.looted);
+
+/**
+ * User29 P33 (#136: two Stamina Tonics of the special reward in his pack, and "two small stoppered vials" the story laid
+ * beside the dead chief made a second object on the ground): the things the engine's fight end created this turn, its
+ * special reward and its loot objects, with id, name, units and holder. Read from the state, nothing new is stored.
+ * @returns {{id: string, name: string, qty: number, holder: object, kind: string, use: string|null}[]}
+ */
+export function engineGrants(s) {
+    const o = s?.last?.outcome;
+    if (!o?.ended) return [];
+    const ids = new Set((o.rewards || []).flatMap((r) => r.objects || []));
+    for (const x of Object.values(s.objects || {})) if (x?.source?.how === 'loot' && x.source.turn === s.turn) ids.add(x.id);
+    return [...ids].map((id) => s.objects?.[id]).filter((x) => x && !x.holder?.consumed)
+        .map((x) => ({ id: x.id, name: x.name, qty: x.qty ?? 1, holder: x.holder, kind: x.kind || 'item', use: x.use || null }));
+}
+
+/** The engine's grants of this turn by name: "2× fine F-Rank Stamina Tonic (obj.a, obj.b)". */
+export function engineGrantGroups(grants) {
+    const by = new Map();
+    for (const g of grants) {
+        const k = normText(g.name);
+        const x = by.get(k) || { name: g.name, qty: 0, ids: [], kind: g.kind, use: g.use };
+        x.qty += g.qty;
+        x.ids.push(g.id);
+        by.set(k, x);
+    }
+    return [...by.values()];
+}

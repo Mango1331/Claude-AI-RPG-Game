@@ -140,9 +140,10 @@ export const pcWound = (d) => isPc(d?.s) && WOUND.test(`${words(d.p)} ${words(d.
  * @property {boolean} [inGuildHall]  Alaric is in a Guild hall (there a clerk or a desk is the Guild's)
  * @property {{id: string, title: string, payout_gold: number|null, client: string|null, status: string}[]} [contracts]
  *           the Guild's contracts (listed, active, completed)
- * @property {{registration?: boolean, grants?: string[], turnIns?: string[], accepted?: string[]}} [booked]  what the
+ * @property {{registration?: boolean, grants?: string[], turnIns?: string[], accepted?: string[], engineObjects?: object[]}} [booked]  what the
  *           engine resolved this turn: registration paid, names of what it handed Alaric (the Guild plate, a contract
- *           slip), contracts turned in (or conditionally, on arrival), contracts accepted
+ *           slip), contracts turned in (or conditionally, on arrival), contracts accepted; User29 P33: the objects its
+ *           fight end created ({id, name, qty, holder}, loot.js engineGrants; grants stays the list of names)
  * @property {{go?: boolean, forced?: boolean, roam?: boolean, take?: boolean, gather?: boolean}} [auth]  what the
  *           player's commands authorised: a go; a forced move; an activity that moves him (search, gather, errand); a
  *           take; an activity that yields things (gather, search, craft)
@@ -202,7 +203,7 @@ export function firewall(deltas, ctx = {}) {
     //   but not something else that shares a word ("oil lamp" is no "oil flask"): one name's essential words hold
     //   all of the other's.
     // (Prototype C only; with the planner off A keeps the shared-word check of 4.2.1)
-    const granted = (name) => booked.grants.some((g) => {
+    const grantMatches = (name, g) => {
         if (!ctx.c) return words(name).includes(words(g)) || words(g).split(' ').some((w) => w.length > 3 && !/^(?:guild|novice|copper|brass|iron|pewter|silver)$/.test(w) && words(name).includes(w));
         const n = words(name);
         const grant = words(g);
@@ -212,7 +213,16 @@ export function firewall(deltas, ctx = {}) {
         const a = essentialWords(n);
         const b = essentialWords(grant);
         return a.size > 0 && b.size > 0 && ([...a].every((w) => b.has(w)) || [...b].every((w) => a.has(w)));
-    });
+    };
+    const granted = (name) => booked.grants.some((g) => grantMatches(name, g));
+    // User29 P33 (GPT-FP08): a thing of the name of the engine's fight-end grants of this turn (booked.engineObjects:
+    // special reward, loot) in MORE units than it granted is no retelling of that grant: another find, created as usual
+    // (fewer or as many units stay the grant's). Only where the name matches nothing else the engine handed him
+    const moreThanGranted = (d) => {
+        const own = (booked.engineObjects || []).filter((o) => grantMatches(d.name, o.name));
+        if (!own.length || booked.grants.some((g) => grantMatches(d.name, g) && !own.some((o) => o.name === g))) return false;
+        return (Number(d.qty) || 1) > own.reduce((n, o) => n + (o.qty || 1), 0);
+    };
     // known refs are exact; a {new: "<title>"} that names a known Guild contract is that contract (the engine
     // canonicalises it the same way when it applies the delta)
     const questOf = (ref) => (typeof ref === 'string' ? contracts.find((q) => q.id === ref)
@@ -242,7 +252,7 @@ export function firewall(deltas, ctx = {}) {
                 break;
             }
             case 'object.new': {
-                if (granted(d.name) || (booked.registration && GUILD_CANON_ITEM.test(text(d.name)))) {
+                if ((granted(d.name) && !moreThanGranted(d)) || (booked.registration && GUILD_CANON_ITEM.test(text(d.name)))) {
                     no(d, 'engine_booked', 'the engine already created/handed over this object with its own resolution');
                     continue;
                 }

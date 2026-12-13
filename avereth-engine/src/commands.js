@@ -409,13 +409,17 @@ function log(state, content, arg) {
  */
 function integrityLines(state, content, log) {
     const problems = validateState(state, content), hints = stateHints(state);
-    const found = typeof log === 'function' ? log() : null;
+    // the log scan: its problems, and (User29 P35) notes that are not problems, e.g. reasoning markup removed from replies
+    const scanned = typeof log === 'function' ? log() : null;
+    const found = Array.isArray(scanned) ? scanned : scanned?.problems || (scanned ? [] : null);
+    const notes = Array.isArray(scanned) ? [] : scanned?.notes || [];
     const L = [`Integrity (read only): state ${problems.length ? `${problems.length} problem${problems.length > 1 ? 's' : ''}` : 'whole'}`
         + ` | log ${found ? (found.length ? `${found.length} problem${found.length > 1 ? 's' : ''}` : 'every once-only booking booked once') : 'not scanned here'}`];
     const all = [...problems, ...(found || [])];
     for (const p of all.slice(0, 8)) L.push(`- ${p}`);
     if (all.length > 8) L.push(`- … ${all.length - 8} more`);
     for (const h of hints.slice(0, 4)) L.push(`Note: ${h}`);
+    for (const n of notes.slice(-4)) L.push(`Note: ${n}`);
     return L;
 }
 
@@ -430,6 +434,9 @@ function audit(state, content, log = null) {
     for (const r of state.last.rejected) lines.push(`Rejected world report [${r.rule || 'rule'}]: ${r.reason || 'not accepted'}`);
     if (state.last.extract_error) lines.push(`World report FAILED: ${state.last.extract_error} (world state not updated from the reply)`);
     for (const r of state.last.overreach || []) lines.push(`Narrator overreach [${r.kind}]: ${r.what} (not applied)`);
+    // User29 P33: a thing the story laid out beside the engine's grant of its kind and number, its identity open (world.js)
+    for (const x of Object.values(state.objects || {}).filter((x) => x?.source?.possible_duplicate_of?.length && x.holder?.loc).slice(-4))
+        lines.push(`Possible engine duplicate: ${x.name}${x.qty > 1 ? ` ×${x.qty}` : ''} (${x.id}, turn ${x.source.turn}) may retell the engine's grant ${x.source.possible_duplicate_of.join(', ')}; it lies where the story put it, no credit to Alaric, a take of it is not booked`);
     if (lines.length === 1) lines.push('No rolls or recorded world-report problems in the last turn. This is normal.');
     if (state.meta?.started) lines.push(...integrityLines(state, content, log));
     lines.push(`RNG: seed ${state.rng.seed} | draws ${state.rng.n} | Engine ${ENGINE_VERSION}`);

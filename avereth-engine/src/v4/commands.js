@@ -2055,6 +2055,14 @@ const HANDLERS = {
         const o = objectOf(s, content, c.object);
         if (!o) return { status: 'refused', reason: 'unknown object', line: 'CANNOT TAKE — there is no such thing here.' };
         if (o.holder?.entity === 'pc') return { status: 'refused', reason: 'he holds it already', done: true, line: `NOTHING TO DO — he holds ${o.name} already.` };
+        // User29 P33 (#136, §16.3): a thing the story laid out in the turn the engine granted a reward of its kind and number,
+        // without saying which (world.js engineDuplicate): it may be that reward, already his. A take books no second one on
+        // that claim; it stays where it lies (a real further find of another number or kind is taken as usual)
+        const dupOf = (o.source?.possible_duplicate_of || []).filter((id) => s.objects?.[id]);
+        if (dupOf.length) {
+            const g = s.objects[dupOf[0]];
+            return { status: 'refused', reason: 'possible engine duplicate', done: true, line: `NOT TAKEN — ${o.name}: the story laid ${o.qty > 1 ? 'them' : 'it'} out in the turn the engine granted ${dupOf.length > 1 ? `${dupOf.length}× ` : ''}${g.name} (${dupOf.join(', ')}), already ${g.holder?.entity === 'pc' ? 'in his pack' : `with ${who(s, g.holder?.entity)}`}; ${o.qty > 1 ? 'they may be' : 'it may be'} that very reward. The engine books no second one on that claim: nothing changed hands.` };
+        }
         // Nutzertest N3 (TAKE-01, N2-M-42003 #27/#28, D3: the engine protects possession and double bookings): "*i put a coin
         // down beside the pot*" with the ground's "Take" became buy of the salve pot (no price known: WANTS) and take of the
         // clerk's displayed pot, which went into his pack for nothing; his purchase at #28 then made a second pot. A thing a

@@ -162,6 +162,50 @@ export function stripTrackerBlocks(text) {
     return out.replace(/\n{3,}/g, '\n\n').trim();
 }
 
+/**
+ * User29 P35: reasoning markup in narrator prose. Complete <think>…</think> blocks are removed; a lone <think> or
+ * </think> loses only the tag (no text is cut for its length). Every removed piece is kept as {at, text[, put]}: `at` is
+ * its offset in the cleaned text, `put` the paragraph break that stands in its place when the tag glued two words
+ * (User29 #22: "Then it came.</think>The boar's breath"). restoreReasoning rebuilds the text it was given byte for byte (in the runtime: the reply after the tracker strip).
+ * Whitespace after a removed piece that already follows whitespace (or the start) goes with it, so no blank lead remains.
+ */
+const REASONING_RE = /<think>[\s\S]*?<\/think>|<\/?think>/gi;
+export function stripReasoning(text) {
+    const src = String(text ?? '');
+    if (!/<\/?think>/i.test(src)) return { text: src, removed: [] };
+    let out = '', last = 0;
+    const removed = [];
+    for (const m of src.matchAll(REASONING_RE)) {
+        out += src.slice(last, m.index);
+        let end = m.index + m[0].length;
+        const before = out.length ? out[out.length - 1] : '';
+        const after = src[end] ?? '';
+        let put = '';
+        if (!before || /\s/.test(before)) {
+            while (end < src.length && /\s/.test(src[end]) && !/<\/?think>/i.test(src.slice(end, end + 8))) end++;
+        } else if (after && !/\s/.test(after)) put = '\n\n';
+        removed.push({ at: out.length, text: src.slice(m.index, end), ...(put ? { put } : {}) });
+        out += put;
+        last = end;
+    }
+    out += src.slice(last);
+    // a trailing gap left by a removed tail block is whitespace only: kept with the last piece
+    const tail = out.length - out.trimEnd().length;
+    if (tail && removed.length && removed[removed.length - 1].at + (removed[removed.length - 1].put?.length || 0) >= out.length - tail) {
+        const r = removed[removed.length - 1];
+        const cut = out.length - tail;
+        if (r.at >= cut) { r.text = out.slice(cut, r.at) + r.text; r.at = cut; out = out.slice(0, cut); }
+    }
+    return { text: out, removed };
+}
+
+/** The text stripReasoning was given, from its cleaned text and removed pieces. */
+export function restoreReasoning(text, removed = []) {
+    let out = String(text ?? '');
+    for (const r of [...removed].sort((a, b) => b.at - a.at)) out = out.slice(0, r.at) + r.text + out.slice(r.at + (r.put?.length || 0));
+    return out;
+}
+
 /** Display name of an item: the content pack's, else the name the narrator gave it (state.item_names), else its id. */
 export function itemLabel(state, content, id) {
     return content.items.get(id)?.name || state?.item_names?.[id] || String(id).replace(/_/g, ' ');

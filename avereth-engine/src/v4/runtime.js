@@ -40,7 +40,8 @@ import { renderHud, boardView, targetChoices, hudMode } from '../hud.js';
 import { worldPanel } from '../display.js';
 import { applyEvent } from '../state.js';
 import { scanChat } from '../validate.js';
-import { hash32, clone, swapWords, stripTrackerBlocks } from '../util.js';
+import { hash32, clone, swapWords, stripReasoning, stripTrackerBlocks } from '../util.js';
+import { engineGrantGroups, engineGrants } from './loot.js';
 import { playerTurnV4, storySequence, replyTurnV4 } from './turn.js';
 import { readTurn, irRecord, interpretedActs, IR_VERSION } from '../ir.js';
 import { buildCatalog, extractorCatalog, guardContext } from './catalog.js';
@@ -1073,7 +1074,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             }
             dirty = true;
         } else if (ir.route === 'v3') {
-            const t = playerTurn(before, content, msg.mes, { msg: u, intent: ir.intent, auditLog: () => scanChat(chat, { eventsOf: messageEvents, recordOf: rec }, u) });
+            const t = playerTurn(before, content, msg.mes, { msg: u, intent: ir.intent, auditLog: () => ({ problems: scanChat(chat, { eventsOf: messageEvents, recordOf: rec }, u), notes: reasoningNotes(chat, u) }) });
             r = { v: RECORD_V4, input_hash: inputHash, route: 'v3', ir: irRecord(ir), events: t.events, command: t.command ? { panels: t.command.panels, llm: t.command.llm } : null };
         } else {
             if (typeof llm !== 'function') throw new Error('Runtime V4 needs an LLM call for the interpreter');
@@ -1191,6 +1192,19 @@ export function restoreStoredReply(chat, id, content, projection) {
     return !!(view.panel || view.hud);
 }
 
+/** User29 P35: #audit's notes on reasoning markup removed from the active replies before message end. */
+export function reasoningNotes(chat, end = chat.length) {
+    const notes = [];
+    for (let i = 0; i < Math.min(end, chat.length); i++) {
+        const msg = chat[i], removed = msg?.extra?.avereth_removed_reasoning;
+        if (!activeMessage(msg) || msg.is_user || !Array.isArray(removed) || !removed.length) continue;
+        const chars = removed.reduce((n, r) => n + String(r.text || '').length, 0);
+        const shown = removed.map(r => JSON.stringify(String(r.text).length > 40 ? String(r.text).slice(0, 37) + '…' : String(r.text))).join(', ');
+        notes.push(`message ${i}: reasoning markup removed from the narrator's reply (${removed.length} piece${removed.length > 1 ? 's' : ''}, ${chars} characters: ${shown}); the original is kept with the reply`);
+    }
+    return notes;
+}
+
 /**
  * A reply was received: V3 campaigns as processReply (host.js). In a V4 campaign the reply is prose only (a stray
  * <avereth> block or tracker is removed) and its world waits for the extractor: extraction 'pending'.
@@ -1202,6 +1216,7 @@ export function processReplyAny(chat, id, content, opts = {}) {
     if (bindGeneratedReply(chat, id, opts.generatedFrom)) {
         delete msg.extra.avereth;
         delete msg.extra.display_text;
+        delete msg.extra.avereth_removed_reasoning;
         delete msg.avereth_prior_display;
     }
     refreshRevisionDisplay(chat);
@@ -1225,8 +1240,15 @@ export function processReplyAny(chat, id, content, opts = {}) {
     if (blocked) return { changed: false, foldBlocked: blocked };
     const clean = extractReport(msg.mes).clean;
     // V4 prose is also the extractor's evidence. Post-generation word swaps can corrupt canonical names/content
-    // (live 28.09.: "Deliver a Ledger" became "Deliver a Register"). Keep V4 text byte-faithful apart from retired blocks.
-    msg.mes = opts.stripTrackers === false ? clean : stripTrackerBlocks(clean);
+    // (live 28.09.: "Deliver a Ledger" became "Deliver a Register"). Keep V4 text byte-faithful apart from retired blocks
+    // and (User29 P35, #22) reasoning markup: <think>…</think> blocks and lone tags. What that removes stays with the
+    // reply (extra.avereth_removed_reasoning, offsets in the cleaned text; util.restoreReasoning rebuilds the original);
+    // display, extraction and text_hash read the cleaned prose. Each swipe has its own extra, so its own list.
+    const reasoning = stripReasoning(opts.stripTrackers === false ? clean : stripTrackerBlocks(clean));
+    msg.mes = reasoning.text;
+    msg.extra ??= {};
+    if (reasoning.removed.length) msg.extra.avereth_removed_reasoning = reasoning.removed;
+    else delete msg.extra.avereth_removed_reasoning;
     rememberRevision(msg);
     if (rec(chat[u])?.command?.llm) {
         setRec(msg, { v: RECORD_V4, events: [], system_answer: true, text_hash: hash32(msg.mes) });
@@ -1299,6 +1321,9 @@ export function extractionRequest(chat, id, content, { catalogCaps = true } = {}
         if (began && began !== state.scene.at) actions += `\nSearch began at ${began}. Set scene on evidence observed there before an arrival.`;
     }
     if (state.encounter || o.kind === 'combat') actions += `\n${chronicleLine(combatChronicle(chat.slice(0, id), messageEvents))}`;
+    // User29 P33 (#136): what the engine's fight end created this turn, by id and holder: its telling is no new find
+    const granted = engineGrantGroups(engineGrants(state));
+    if (granted.length) actions += `\nENGINE GRANTED THIS TURN (the engine created these; already in Alaric's pack or with the one it names, not lying in the scene): ${granted.map((g) => `${g.qty > 1 ? `${g.qty}× ` : ''}${g.name} (${g.ids.join(', ')})`).join('; ')}. The reply showing them is no new find: write no object line for them; if you do write one for such a thing, give its id as same_as. Other, additional things the reply shows are reported as usual, without same_as.`;
     const expectedKeys = o.expected_keys || {};
     const vocab = worldVocab(content.deltaVocab, state);
     const req = extractorRequest(vocab, { catalog: cat.text, actions, player, expectedKeys, reply: msg.mes });

@@ -547,6 +547,18 @@ function stateNow(state, content, outcome) {
 /** Patch 9C-2b: how a learned Skill came to him (its source's kind). */
 export const fromWord = (l) => (l.source === 'stone' ? 'drawn from' : l.source === 'material' ? 'studied from' : 'learned from');
 
+/**
+ * User29 P34 (#106: the dead lookouts of part 1 stood in ACTIVE SCENE of the way into part 2): the dead here when this
+ * turn's own way leaves this place (a GO of his to another place or Dungeon part, not one waiting for a condition or a
+ * guide). The living stay listed (one may follow him; the arrival's leave-behind rule decides), the dead do not come.
+ */
+export function deadLeftBehind(state, outcome) {
+    const at = state.scene.at;
+    const leaves = outcome?.kind === 'v4' && (outcome.auth?.gos || []).some((g) => !g.after && !g.guide && !g.forced
+        && (g.section ? g.section.id !== at : (g.to ? g.to !== at : !!(g.newName || g.name))));
+    return new Set(leaves ? state.scene.present.filter((id) => id !== 'pc' && state.entities[id]?.status === 'dead') : []);
+}
+
 function outcomeBlock(state, content, outcome, opts = {}) {
     const block = outcomeLines(state, content, outcome, opts);
     // prototype C (src/v4/planner.js): what of the player's message the engine did not take this turn
@@ -614,7 +626,7 @@ function outcomeLines(state, content, outcome, { v4 = false, hudSpeech = false, 
             const s = outcome.ended;
             lines.push(`- Combat is over.${s.pc_dead ? ' Alaric is dead.' : ''}${s.xp_awarded ? ` Alaric gains ${s.xp_awarded} XP.` : ''}${outcome.levelups?.length ? ` LEVEL UP -> ${outcome.levelups.join(', ')} (+5 free Stat Points each; resources are not refilled).` : ''}${s.pp?.length ? ` Skill Proficiency (the engine's, from how he fought; mention it at most in passing): ${s.pp.map((p) => `${skillOf(content, p.skill, state)?.name || p.skill} +${p.gained} PP${p.to.prof > p.from.prof ? `, now P${p.to.prof}` : ''}`).join(', ')}.` : ''}${s.lp?.length ? ` Learning Progress (the engine's; no new Skill until the engine names one): ${s.lp.map((l) => `${l.goal} +${l.lp} LP, ${l.total}/${l.need}`).join(', ')}.` : ''}${s.reason==='negotiated' ? ' This was a negotiated exit.' : outcome.loot ? '' : ' Loot is only what the defeated actually carried or what can be harvested; nothing is taken automatically.'}`);
             // Prototype C (4.3.0-c.6.6.4): the engine's automatic loot, already in his pack (src/v4/loot.js)
-            if (outcome.rewardLines?.length) lines.push(`- SPECIAL REWARD (engine-booked, already in his pack): ${outcome.rewardLines.join('; ')}. Describe these exact finds only; no extra item, coin, chest contents or magical effect. A hoard is a narrative frame, not a new room or an opening action. Gear found beside the defeated need not have been worn or used by them. Value guides are not guaranteed sale prices.`);
+            if (outcome.rewardLines?.length) lines.push(`- SPECIAL REWARD (engine-booked, already in his pack): ${outcome.rewardLines.join('; ')}. Describe these exact finds only, going into his pack in the same beat (never left lying in the scene as a further find: they are granted already, not a second object); no extra item, coin, chest contents or magical effect. A hoard is a narrative frame, not a new room or an opening action. Gear found beside the defeated need not have been worn or used by them. Value guides are not guaranteed sale prices.`);
             if (s.xp_shares) lines.push('  Encounter pool '+s.xp_pool+' XP · '+Object.entries(s.xp_shares).map(([id,xp])=>fightLabel(state,id)+' '+xp).join(', '));
             if (outcome.loot && s.xp_shares) lines.push('  Actual party loot: '+outcome.loot.join(', ')+'. Respect recorded owners.');
             else if (outcome.loot) lines.push(`- LOOT (the engine's automatic loot at the fight's end, already in Alaric's pack): ${outcome.loot.join(', ')}. It is no decision of his and took no time: mention it in a few words or leave it to the HUD; do not show him skinning, carving or searching bodies, and add no other drop, coin or item. It sits in his magic pouch: no weight, bulk, packing, straps or carrying effort, now or later.`);
@@ -1072,7 +1084,10 @@ export function buildContext(state, content, opts = {}) {
 
     const queryText = `${input} ${lastReply}`;
     const focusWords = new Set(tokenize(queryText));
-    const others = state.scene.present.filter((id) => id !== 'pc' && state.entities[id]);
+    // User29 P34 (#106): the dead of the place a way of this turn leaves stay there; the reply that tells that way starts
+    // here but is not here, so they are no actors of it (its arrival resets the scene: arrival.js reset_present)
+    const behind = v4 && !state.encounter ? deadLeftBehind(state, opts.outcome || state.last?.outcome) : new Set();
+    const others = state.scene.present.filter((id) => id !== 'pc' && state.entities[id] && !behind.has(id));
     const presentHead = v4 ? 'ACTIVE SCENE — canonical handles (use these exact handles to distinguish or target actors; card knowledge is authoritative relevant recall, not an exhaustive mind dump):' : 'PRESENT (each NPC knows ONLY what its card lists):';
     const scored = v4 && !state.encounter ? interlocutorScores(state, input, lastReply, opts.outcome || state.last?.outcome) : [];
     let focusNpcIds = scored.slice(0, 2).map((x) => x.id);
@@ -1117,7 +1132,7 @@ export function buildContext(state, content, opts = {}) {
     }
     // v2: the cards of the scene in the selection's order (the addressed and acting, then by relevance): a long scene
     // keeps its most relevant cards
-    const detailOf = (people ? people.order : others).map(id => {
+    const detailOf = (people ? people.order.filter((id) => !behind.has(id)) : others).map(id => {
         const card = npcCard(state, content, id, focusWords);
         if (!focusNpcIds.includes(id)) return [id, card];
         // .281 Etappe 11 (C-3): an agenda the compact card names as their own concern is not repeated here

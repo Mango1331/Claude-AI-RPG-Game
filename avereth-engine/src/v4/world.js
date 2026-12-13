@@ -32,7 +32,7 @@ import { deriveCharacter } from '../derived.js';
 import { reportToEvents, makeResolver, isGroup, GROUP_WORDS, heardNamePart, heardNameEvents } from '../delta.js';
 import { sceneHandle } from './scene_handles.js';
 // .279 (K1.2): the predicates of a name (.280 W4: one list, knowledge.js NAME_PREDICATE)
-import { lootStackOf } from './loot.js';
+import { engineGrantGroups, engineGrants, lootStackOf } from './loot.js';
 import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore, sharedDevelopment, stanceShown, deniesOrRefuses, socialSince, shownBy, REGARD_FACETS, pcNamePart, pcNamesKnown, heldDocument, spokeBeforeLeaving, documentReading, NAME_PREDICATE, writtenAsName } from '../knowledge.js';
 import { perceiveAll, selfIntro, episode, openCommitted, materialise } from '../engine.js';
 import { firewall, pcWound, pcActIn, contractFactNote } from './firewall.js';
@@ -148,7 +148,7 @@ export function firewallContext(s, content, chronicle = null, excludedFoes = [])
         establishedBoardFact: d => truth(s, d.s, normPredicate(d.p)).some(f=>normText(String(f.o)) === normText(String(d.o))),
         // .281 Etappe 12 Teil C (D1a): a contract v2 is known as such (the firewall leaves its failure to the engine, N12)
         contracts: contracts(s).map((q) => ({ id: q.id, title: q.title, payout_gold: q.payout_gold ?? null, client: q.client || null, status: q.status, ...(q.terms_v ? { terms_v: q.terms_v } : {}) })),
-        booked: o.booked || { registration: false, grants: [], turnIns: [], accepted: [] },
+        booked: { ...(o.booked || { registration: false, grants: [], turnIns: [], accepted: [] }), engineObjects: engineGrants(s) },
         // Fachplan Reise/Ort/Szene §6.1 B (E1): the authority to arrive anywhere is a step of his own, a way (gos) or a local
         // step (local); where it may end is the step's (the arrive case below), a search alone is no longer a free pass
         // (a record from before the local steps keeps its search as the pass it was)
@@ -594,6 +594,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         emit(e);
     };
     const boughtNames = new Set(); // a refused object.new's name: its object.move {new: name} goes with it
+    const grantedNames = new Set(); // User29 P33: the same for a line that retold the engine's grant (same_as)
     const deferred = []; // the hand-overs waiting for the offer of this answer that his purchase decision may take
     const purchaseOf = (name, from, units) => bought.find((g) => g.left > 0 && g.seller === from && g.left === units && sameGoods(name, g.what)) || null;
     const awaitsPurchase = (name, from, units, seq) => cPath
@@ -4212,8 +4213,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             reject(d, 'object_quantity', 'an object exists at least once, in whole units');
             return;
         }
-        const holder = holderOf(d.holder);
+        let holder = holderOf(d.holder);
         if (!holder) { reject(d, 'object', `unknown holder ${String(d.holder).slice(0, 40)}`); return; }
+        // User29 P33 (#136; Fachplan §6 P33, §16.3): what the engine's fight end granted this turn is no second object
+        const engineDup = settling ? null : engineDuplicate(d, holder);
+        if (engineDup?.same) return;
+        if (engineDup?.possible && holder.entity === 'pc') holder = { loc: s.scene.at };
         if (camp && holder.entity === 'pc' && !(camp.gather || []).some(n => sameGoods(n, d.name))) {
             reject(d, 'pc_inventory', 'a look cannot take an item from the camp'); return;
         }
@@ -4313,10 +4318,47 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const named = ` ${normText(String(d.name || '')).replace(/[^a-z-]+/g, ' ').trim()}`;
         const gearHead = (content.gear?.instances?.gear_kinds || []).some((k) => (k.words || []).some((w) => named.endsWith(` ${w}`) || named.endsWith(` ${w}s`)));
         const toolOnly = (d.equipment === false || (d.equipment == null && !gearHead)) && traits.profile?.kind === 'gear';
-        emit({ t: 'object.created', d: { object: { id, name: String(d.name).slice(0, 80), kind: d.kind, stack: d.kind === 'resource', qty: d.qty ?? 1, unit: d.unit || null, ...(toolOnly ? { use: 'tool', profile: null } : traits), holder, marks: [], for_quests: q ? [q.id] : [], ...(box ? { in: box } : d.in && holder.loc ? { in_name: String(d.in).slice(0, 80) } : {}), source: { turn: s.turn, how: holder.entity === 'pc' ? (((auth.take || []).length || auth.gather) ? 'taken' : 'world_gift') : 'story' } } } });
+        emit({ t: 'object.created', d: { object: { id, name: String(d.name).slice(0, 80), kind: d.kind, stack: d.kind === 'resource', qty: d.qty ?? 1, unit: d.unit || null, ...(toolOnly ? { use: 'tool', profile: null } : traits), holder, marks: [], for_quests: q ? [q.id] : [], ...(box ? { in: box } : d.in && holder.loc ? { in_name: String(d.in).slice(0, 80) } : {}), source: { turn: s.turn, how: holder.entity === 'pc' ? (((auth.take || []).length || auth.gather) ? 'taken' : 'world_gift') : 'story', ...(engineDup?.possible ? { possible_duplicate_of: engineDup.possible.ids } : {}) } } } });
         if (campAt() && holder.loc === s.scene.at && !d.in) newlySeen.push(id);
         const key = normText(d.name);
         objectsNew.set(key, objectsNew.has(key) ? null : id); // duplicate labels are ambiguous, never last-wins
+    }
+
+    /**
+     * User29 P33 (#136; Fachplan §6 P33, GPT-FP08, §16.3): an object line against the engine's fight-end grants of this
+     * turn (loot.js engineGrants: special reward, loot; already in his pack or with their carrier).
+     * - same_as naming such a grant whose thing it can be (its kind; its name or, for an unnamed vessel, its use; no more
+     *   units than granted): that grant, told again. Refused (engine_booked), no second object; its object.move goes too.
+     *   A same_as naming nothing granted this turn, or a thing it cannot be, is no evidence (diagnosis same_as_unmatched).
+     * - without that reference, a thing of a grant's kind, use and number lying here or put in his hands: its identity is
+     *   open. It is not deleted (two real tonics may lie beside the two granted), but it is no second credit to Alaric
+     *   (it lies here) and carries possible_duplicate_of: a later take of it is not booked on that claim (commands.js).
+     *   A real further find of another number or kind is created as usual; a name the firewall's granted() rule matches
+     *   was refused there already (in more units than granted it is another find).
+     * @returns {{same?: true, possible?: {ids: string[]}}|null}
+     */
+    function engineDuplicate(d, holder) {
+        const grants = cPath ? engineGrants(s) : [];
+        if (!grants.length || (holder.entity && holder.entity !== 'pc')) return null;
+        const units = Number(d.qty) || 1;
+        const kindOf = (x) => x.kind || 'item';
+        const useOf = itemTraits(content, { ...d, balance: true }, s.clock.minute)?.use || null;
+        const groups = engineGrantGroups(grants);
+        const fits = (g) => kindOf(d) === kindOf(g) && units <= g.qty && (sameGoods(d.name, g.name) || (!!useOf && useOf === g.use));
+        if (d.same_as != null) {
+            const ref = String(d.same_as).trim();
+            const g = groups.find((x) => x.ids.includes(ref));
+            if (g && fits(g)) {
+                grantedNames.add(normText(d.name));
+                reject(d, 'engine_booked', `the engine granted it this turn already: ${g.qty > 1 ? `${g.qty}× ` : ''}${g.name} (${g.ids.join(', ')}), already with ${entityLabel(s, grants.find((x) => x.id === ref).holder?.entity || 'pc')}; the story telling of it is no second object`);
+                return { same: true };
+            }
+            snap(d, 'same_as_unmatched', `same_as ${ref.slice(0, 60)} names no thing the engine granted this turn that ${String(d.name).slice(0, 40)} can be`);
+        }
+        const open = groups.find((g) => kindOf(d) === kindOf(g) && units === g.qty && !!useOf && useOf === g.use);
+        if (!open) return null;
+        snap(d, 'possible_engine_duplicate', `${String(d.name).slice(0, 50)} ×${units} may retell the engine's grant of this turn (${open.qty}× ${open.name}: ${open.ids.join(', ')}): kept where it lies, no credit to Alaric, a take of it is not booked`);
+        return { possible: { ids: open.ids } };
     }
 
     /** The anchor an extractor's field names: its id, its reserved identity, or a key of the one active contract v2 that has it. */
@@ -4395,6 +4437,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
 
     function objectMove(d, settling = false) {
         const fresh = typeof d.object?.new === 'string' ? normText(d.object.new) : null;
+        if (fresh && grantedNames.has(fresh) && !objectsNew.get(fresh)) { reject(d, 'engine_booked', 'the engine granted it this turn already'); return; }
         if (fresh && objectsNew.has(fresh) && !objectsNew.get(fresh)) { reject(d, 'object', 'ambiguous new object name; distinguish the objects'); return; }
         if (fresh && !objectsNew.has(fresh)) {
             if (boughtNames.has(fresh)) { reject(d, 'engine_booked', 'the purchase handed it to him already'); return; }
@@ -4403,6 +4446,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const o = objectRef(d.object);
         const to = holderOf(d.to);
         if (!to) { reject(d, 'object', `unknown receiver ${String(d.to).slice(0, 40)}`); return; }
+        // User29 P33 (§16.3): the thing whose identity with the engine's grant is open never reaches him by the story's move
+        if (to.entity === 'pc' && (o?.source?.possible_duplicate_of || []).some((id) => s.objects?.[id])) {
+            reject(d, 'possible_engine_duplicate', `${o.name} may be the engine's grant ${o.source.possible_duplicate_of.join(', ')}, already his: no second credit on that claim`); return;
+        }
         const stock = o || (typeof d.object === 'string' && d.object.startsWith('item.') ? tradeObject(s, content, d.object) : null);
         if (stock && d.qty != null && (!Number.isSafeInteger(d.qty) || d.qty < 1 || d.qty > (stock.qty ?? 1))) {
             reject(d, 'object_quantity', 'only existing whole units can change hands'); return;

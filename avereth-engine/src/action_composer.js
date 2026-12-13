@@ -19,6 +19,7 @@ import {guardArea} from './ui/view/guard.js';
 import {randomId} from './util.js';
 import {tacticAsk,leadInstruction,leadBooked} from './ui/model/tactic_ask.js';
 import {areaAim,aimLabel} from './ui/model/area_aim.js';
+import {naturalText} from './action_text.js';
 
 // A single typed draft and ST send path; the current combat panel is its input surface.
 export function installActionComposer({context,state,content,enabled,settings,blocked,save,retry,status,revision=null}) {
@@ -140,6 +141,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         for(const g of t.groups){
             const list=g.options.filter(match);
             if(!list.length)continue;
+            // User29 P29: older hints stay choosable, folded away unless opened or searched for
+            if(g.key==='archive'){html.push(`<details class="av-more av-archive" data-more="archive"${travelOpen.has('archive')||want?' open':''}><summary>${escape(g.label)} (${list.length})</summary><div class="av-options">${list.map(travelCard).join('')}</div></details>`);continue;}
             // D10/GPR3: the four destinations of the combined way out are a limit of the view only; the rest is under
             // "Mehr" (and #go reaches all of them). Elsewhere six per group, the rest under "Mehr" or the search
             const shown=want?list:g.key==='out'?list.filter(o=>!o.more).slice(0,OUT_SHOWN):list.filter(o=>!o.more).slice(0,SHOWN);
@@ -343,9 +346,16 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     // before him, that a fixed band can lose them (the attack is then not made this turn and costs nothing)
     function aimHint(d){
         const name=id=>actionLabel(state(),content(),id),a=d?.area;
-        if(a?.ahead.length && a.aim==='band')return `Achtung: ${a.ahead.map(name).join(', ')} ${a.ahead.length>1?'können':'kann'} vor ihm handeln. Das Band ${a.band} bleibt fest: wer es vorher verlässt, wird nicht getroffen; steht dort niemand mehr, entfällt der Angriff in diesem Zug (ohne Kosten). Einen Gegner als Anker wählen, damit die Fläche ihm folgt.`;
-        if(a?.ahead.length && a.aim==='target')return `${a.ahead.map(name).join(', ')} ${a.ahead.length>1?'können':'kann'} vor ihm handeln. Die Fläche folgt ${name(a.target)} in das Band, in dem er bei seinem Zug steht, und trifft alle dort.`;
-        return 'Festes Band: trifft, wer bei seinem Zug in diesem Band steht. Gegner als Anker: die Fläche folgt dem Gegner in sein Band.';
+        // User29 P23 (Fachplan §6 P23; U28-02-R1): what the engine checks. A fixed band is the band the reference foe stands in
+        // now (combat.js expected_band against act.target): if that foe leaves it before his turn or falls, the attack lapses
+        // at no cost, even if others stand there; a foe as anchor is followed, and only on his turn does the engine check
+        // reach and whom the area strikes there
+        const ahead=a?.ahead.length?`${a.ahead.map(name).join(', ')} ${a.ahead.length>1?'können':'kann'} vor ihm handeln. `:'';
+        const band=a=>`Die Fläche zielt auf das Band ${a.band}, in dem ${name(a.target)} jetzt steht. Verlässt ${name(a.target)} es vor seinem Zug oder fällt aus, entfällt der Angriff (ohne Kosten), auch wenn andere dort stehen.`;
+        const follow=a=>`Die Fläche folgt ${name(a.target)} in das Band, in dem er bei seinem Zug steht. Ob sie dort jemanden trifft und ob es in Reichweite liegt, prüft die Engine erst dann.`;
+        if(a?.aim==='band' && a.target)return (ahead?'Achtung: '+ahead:'')+band(a)+(ahead?' Einen Gegner als Anker wählen, damit die Fläche ihm folgt.':'');
+        if(a?.aim==='target' && a.target)return ahead+follow(a);
+        return 'Festes Band: zielt auf das Band, in dem der gewählte Gegner jetzt steht; verlässt er es vor seinem Zug oder fällt aus, entfällt der Angriff (ohne Kosten), auch wenn andere dort stehen. Gegner als Anker: die Fläche folgt dem Gegner in sein Band; ob sie dort jemanden trifft, prüft die Engine bei seinem Zug.';
     }
     function refresh(){
         box.hidden=!enabled();controls.hidden=box.hidden;if(box.hidden)return;
@@ -740,10 +750,13 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         if(!capture.system)hub?.closeForTurn?.();
         if(capture.system && passSystem){passSystem=null;return;}
         const d=draft();if(!d)return;
-        if(!textarea().value.trim()){textarea().value=d.label;capture.generatedLabel=d.label;}
+        // User29 P27 (Fachplan §6 P27): with nothing written, the message is his natural sentence for the choice (action_text.js);
+        // the label and its costs stay beneath it (displayInput), the selection stays the authority; no template: the label
+        if(!textarea().value.trim()){const said=naturalText(d.selection,state(),content()) || d.label;textarea().value=said;capture.generatedLabel=said;}
         const c=context(),text=textarea().value;
         const input={v:1,id:uid(),revision:1,origin:{...origin(),campaign:c.chat[0]?.extra?.avereth?.events?.find(e=>e.t==='campaign.started')?.d?.seed},base_revision:d.base_revision,
-            encounter:state().encounter?.id || null,mode:capture.generatedLabel===text?'hud_roleplay':d.mode,selection:structuredClone(d.selection),text,label:d.label};
+            encounter:state().encounter?.id || null,mode:capture.generatedLabel===text?'hud_roleplay':d.mode,selection:structuredClone(d.selection),text,label:d.label,
+            ...(capture.generatedLabel===text && text!==d.label?{generated:true}:{})};
         c.chatMetadata.pending_action_input={index:c.chat.length,input,expectedText:text};capture.reserved=true;
     }
     async function bind(index){

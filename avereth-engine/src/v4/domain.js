@@ -593,6 +593,27 @@ export const umlandId = (town) => `${town}.umland`;
 export const umlandOf = (state, town) => (town && state.places?.[umlandId(town)]?.umland_of === town ? umlandId(town) : null);
 export const settlementOf = (state, id) => lineage(state, id).find((x) => state.places[x].kind === 'settlement') || null;
 export const realmOf = (state, id) => lineage(state, id).find((x) => state.places[x].kind === 'realm') || null;
+/**
+ * User29 P28 (U28-18): the place he stands at as the readable chain of its known lineage, root first: the realm, the
+ * Umland or the settlement, a Dungeon's root, the place itself; repeated names drop. Inside a settlement the realm is
+ * left out unless `realm` is asked for ("Glassmere · Adventurers' Guild hall"), outside it leads ("Caelreth · Glassmere
+ * countryside · Reed Marshes"). Display only: it reads the lineage and writes nothing.
+ */
+export function placeTrail(state, at, { realm = false } = {}) {
+    if (!at || !state.places?.[at]) return [];
+    const line = lineage(state, at);
+    const town = line.find((x) => state.places[x].kind === 'settlement') || null;
+    const land = line.find((x) => !!state.places[x].umland_of) || null;
+    const king = line.find((x) => state.places[x].kind === 'realm') || null;
+    const deep = [...line].reverse().find((x) => x !== at && x !== town && x !== land && x !== king && !!(state.places[x].dungeon || state.places[x].rooms)) || null;
+    const ids = [(realm || !town) ? king : null, land || town, deep, at].filter(Boolean);
+    const out = [];
+    for (const id of ids) {
+        const name = String(state.places[id]?.name || '').trim();
+        if (name && !out.some((n) => n.toLowerCase() === name.toLowerCase())) out.push(name);
+    }
+    return out;
+}
 /** The Guild hall node that contains a place (the hall itself or anything below it), or null. */
 export const hallOf = (state, id) => lineage(state, id).find((x) => (state.places[x].tags || []).includes('guild_hall')) || null;
 /** A GO encoded as the town may explicitly target its Guild hall; it still authorizes no arrival by itself. */

@@ -346,7 +346,7 @@ export function turnBlock(chat, u, content, settings = {}) {
     const context = turnContext(state, content, {
         input: r?.own_phase_refused ? '' : chat[u].mes,
         hudSpeech: !!r?.action_input,
-        corrections: [...(r?.action_input ? [`INPUT MODE: ${r.action_input.mode === 'hud_roleplay' ? 'HUD + ROLEPLAY. The booked HUD action is his complete mechanical choice; accompanying PLAYER MESSAGE is speech/roleplay, never a second action or an order granting allies extra turns.' : 'HUD + FREE ACTIONS. Use only the engine-resolved combined plan; honor every not-taken action.'}`] : []), ...notExecuted, ...paidCards, ...restCut, ...(prev && !prev.system_answer ? (state.meta?.runtime === 'v4' ? pCorrections(prev) : prev.corrections || []) : [])],
+        corrections: [...(r?.action_input ? [`INPUT MODE: ${r.action_input.mode === 'hud_roleplay' ? 'HUD + ROLEPLAY. The booked HUD action is his complete mechanical choice; accompanying PLAYER MESSAGE is speech/roleplay, never a second action or an order granting allies extra turns.' : 'HUD + FREE ACTIONS. Use only the engine-resolved combined plan; honor every not-taken action.'}${hudSelectionLine(r.action_input)}`] : []), ...notExecuted, ...paidCards, ...restCut, ...(prev && !prev.system_answer ? (state.meta?.runtime === 'v4' ? pCorrections(prev) : prev.corrections || []) : [])],
         // Fachplan Reise/Ort/Szene §4.9 (E1, AK3): the turn end of the last story reply, for WHERE and its bridge
         // (src/v4/turn_end.js); a System answer asked in between (about that very line) does not take it away
         lastEnd: lastStoryEnd(chat, p),
@@ -569,6 +569,18 @@ const displayEsc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '
  * Patch 10A: the full panel stays in the message record; the player sees useful mechanics
  * and actionable failures, not ordinary internal bookkeeping rejections.
  */
+/**
+ * User29 P27 (Fachplan §6 P27, GPT-FP09): the HUD choice as the engine recorded it (its label, word for word, with the
+ * machine context it carried, e.g. a bid's "The goods stay mine until I accept."), in the HUD mode line where the message
+ * sent is his natural sentence (input.generated, action_composer.js reserve) and not the label; never as his speech. A
+ * message he wrote himself and older messages (the label as message) as before.
+ */
+export function hudSelectionLine(input) {
+    const label = typeof input?.label === 'string' ? input.label.replace(/[`<>]/g, '').trim() : '';
+    if (!input?.generated || !label || input.text === input.label) return '';
+    return ` HUD SELECTION (the engine's record of his choice, not his words): "${label.slice(0, 300)}"`;
+}
+
 export function playerFacingLines(panel) {
     const clean = (line) => line.startsWith('\x60') && line.endsWith('\x60') ? line.slice(1, -1) : line;
     const out = [];

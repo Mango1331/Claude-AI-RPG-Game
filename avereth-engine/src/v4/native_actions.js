@@ -150,7 +150,13 @@ export function nativeAction(state, content, text, msg, { hintSlot = true } = {}
     const turn = playerTurnV4(state,content,text,{msg,commands:[{seq:1,quote:text,...action}],
         interp:{source:'native'},c:true,skipPulse:ADMIN.has(name),hintSlot,panelUnlessOpen:true});
     if (!turn.command && !turn.outcome?.auth?.pulse?.open) {
-        const lines = [...turn.outcome.actions,...(turn.outcome.engine_lines || [])];
+        // User29 P30: a step with a player line shows it instead of its narrator line and the engine's TIME/RECOVERY
+        // lines (their content is in it); the narrator's lines in the record stay as they are
+        const shown = turn.display || {};
+        const lines = Object.keys(shown).length
+            ? [...turn.outcome.actions.map((a) => { const seq = /^(\d+)\. /.exec(a)?.[1]; return seq && shown[seq] ? shown[seq] : a; }),
+                ...(turn.outcome.engine_lines || []).filter((l) => !/^(TIME|RECOVERY) — /.test(l))]
+            : [...turn.outcome.actions,...(turn.outcome.engine_lines || [])];
         turn.command = panel(lines.join('\n')).command;
     }
     return turn;

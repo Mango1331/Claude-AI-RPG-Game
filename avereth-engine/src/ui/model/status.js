@@ -7,7 +7,7 @@ import { guildRankOf } from '../../hud.js';
 import { formatGold } from '../../economy.js';
 import { formatClock } from '../../util.js';
 import { dayPart } from '../../v4/settlement.js';
-import { placeName, settlementOf } from '../../v4/domain.js';
+import { placeName, placeTrail } from '../../v4/domain.js';
 import { membersOf } from '../../party.js';
 import { sceneHandle } from '../../v4/scene_handles.js';
 
@@ -18,7 +18,7 @@ export function statusModel(s, content) {
     if (!sh || !s.meta?.started) return null;
     const dv = deriveCharacter(sh, content);
     const per = content.rules.progression.xp_to_next_per_level;
-    const at = s.scene?.at, town = at ? settlementOf(s, at) : null;
+    const at = s.scene?.at;
     const clock = formatClock(s.clock?.minute ?? 0);
     const offers = (s.decisions || []).filter((d) => ['passive', 'skill', 'class'].includes(d.kind) && d.state !== 'closed').length;
     const party = membersOf(s).filter((m) => m.mode !== 'left' && s.entities[m.who] && s.entities[m.who].status !== 'dead').map((m) => {
@@ -30,7 +30,8 @@ export function statusModel(s, content) {
         name: pc.name || 'Alaric', level: sh.level, cls: sh.class ? className(sh, content) : 'ohne Klasse', power: dv.rank, guild: guildRankOf(s),
         hp: { v: sh.hp, max: dv.maxHp }, mp: { v: sh.mp, max: dv.maxMp }, sta: { v: sh.sta, max: dv.maxSta }, xp: { v: sh.xp, max: sh.level * per },
         coin: formatGold(sh.gold), gold: sh.gold,
-        place: at && s.places[at] ? placeName(s, at) : '—', town: town && town !== at ? s.places[town]?.name || null : null,
+        // User29 P28: the readable chain (Umland or town · place); the town is part of it, not a second label
+        place: at && s.places[at] ? (placeTrail(s, at).join(' · ') || placeName(s, at)) : '—', town: null,
         clock: clock.split(' (')[0], dayPart: PART[dayPart(s)] || '',
         freePoints: sh.free_points || 0, offers, party, combat: !!s.encounter, dead: pc.status === 'dead', creation: s.mode === 'creation',
     };

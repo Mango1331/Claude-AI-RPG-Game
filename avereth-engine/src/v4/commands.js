@@ -84,6 +84,21 @@ const UNTIL = { done: 'until it is done', noon: 'until noon', evening: 'until ev
 const YIELDING = new Set(['gather', 'search', 'craft']);
 const ROAMING = new Set(['gather', 'search', 'errand']);
 const RESTING = new Set(['rest', 'sleep']);
+// User29 P30 (#54/#74/#84/#118): the player's line of a booked pause (a panel shows it; the narrator keeps `line`)
+const PAUSE_DE = { rest: 'Rast', sleep: 'Schlaf', wait: 'Warten', work: 'Arbeit', train: 'Training', study: 'Studium', craft: 'Handwerk', gather: 'Sammeln', errand: 'Besorgungen' };
+const UNTIL_DE = { done: 'bis es getan ist', noon: 'bis Mittag', evening: 'bis zum Abend', end_of_day: 'bis Tagesende', night: 'bis zur Nacht', dawn: 'bis Tagesanbruch', morning: 'bis zum Morgen' };
+const CAUSE_DE = { danger: 'eine feindliche Gruppe kam heran', obstacle: 'Wetter oder Gelände wandten sich gegen ihn', strange: 'ein unerklärliches Licht oder Geräusch ganz nah', trouble: 'jemand an seinen Sachen oder ein Streit direkt neben ihm' };
+const clockDe = (minute) => { const m = Math.max(0, Math.floor(minute)); return `Tag ${Math.floor(m / 1440) + 1}, ${String(Math.floor((m % 1440) / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
+const recoveredDe = (text) => (/^nothing to recover/.test(text) ? 'nichts zu erholen (HP, MP und STA voll)' : text);
+function pauseDisplay(s, c, { booked, planned, cut, rec, companions }) {
+    const what = `${PAUSE_DE[c.kind] || c.kind}${c.what ? ` (${String(c.what).slice(0, 60)})` : ''}`;
+    const span = cut && !cut.at_end ? `unterbrochen nach ${booked} von ${planned} Minuten` : c.until && UNTIL_DE[c.until] ? `${UNTIL_DE[c.until]} (${booked} Minuten)` : `${booked} Minuten`;
+    const parts = [`${what} ${span}`, `jetzt ${clockDe(s.clock.minute)}`];
+    if (rec) parts.push(`erholt: ${recoveredDe(rec)}`);
+    for (const m of companions) parts.push(`${m.name}: ${recoveredDe(m.text)}`);
+    if (cut) parts.push(`${cut.at_end ? 'am Ende gestört' : 'Grund'}: ${CAUSE_DE[cut.cause] || 'siehe Erzählung'}`);
+    return parts.join(' · ');
+}
 const PAUSE_KINDS = new Set(['rest', 'sleep', 'wait']); // PULSE: the pauses of a turn's window (src/v4/pulse.js)
 // 4.3.0-c.6.6.51: the steps that pay for something, and the words of a room or bed he takes to sleep in
 const PURCHASES = new Set(['offer.accept', 'buy', 'pay']);
@@ -1887,7 +1902,8 @@ const HANDLERS = {
             ctx.auth.booked_min = (ctx.auth.booked_min || 0) + booked;
             ctx.auth.timeCap = Math.max(ctx.auth.timeCap, ctx.auth.booked_min);
             ctx.engineLines.push(cut && !cut.at_end ? `TIME — ${c.kind} ${span}: cut short after ${booked} of ${planned} min (now ${formatClock(s.clock.minute)})` : `TIME — ${c.kind} ${span}: ${booked} min (now ${formatClock(s.clock.minute)})`);
-            let rec = '';
+            let rec = '', recText = '';
+            const companions = [];
             if (RESTING.has(c.kind)) {
                 const r = recoveryEvents(s, content, booked, c.kind);
                 r.events.forEach(emit);
@@ -1895,16 +1911,19 @@ const HANDLERS = {
                     const own = recoveryEvents(s,content,booked,c.kind,m.who);
                     own.events.forEach(emit);
                     ctx.engineLines.push('RECOVERY — '+s.entities[m.who].name+' · '+own.text);
+                    companions.push({ name: s.entities[m.who].name, text: own.text });
                 }
+                recText = r.text;
                 ctx.auth.recovered = true;
                 ctx.engineLines.push(`RECOVERY — ${r.text}`);
                 // Patch 8.4.3 (live 22.10.2026 09:00: MP 8→29 booked, the story said the mana stayed spent): what came back
                 rec = ` Recovery booked: ${r.text}; tell what came back as it came back, never that it did not.`;
             }
+            const display = pauseDisplay(s, c, { booked, planned, cut, rec: recText, companions });
             if (find) return { status: 'resolved', cap, line: `${find.line} ${booked} minutes pass; it is now ${formatClock(s.clock.minute)}.` };
-            if (cut && !cut.at_end) return { status: 'resolved', cap, line: `${VERBS[c.kind] || String(c.kind).toUpperCase()} ${c.what ? `${c.what} ` : ''}${span} — CUT SHORT by the engine after ${booked} of the ${planned} minutes (REST INTERRUPTED below): it is now ${formatClock(s.clock.minute)}.${rec} Narrate the ${c.kind} up to that moment and what ends it; he does not get the rest of it.` };
-            if (cut) return { status: 'resolved', cap, line: `${VERBS[c.kind] || String(c.kind).toUpperCase()} ${c.what ? `${c.what} ` : ''}${span} — resolved by the engine: ${booked} minutes pass; it is now ${formatClock(s.clock.minute)}.${rec} Narrate it as done, at that length; as it ends comes what REST INTERRUPTED below names.` };
-            return { status: 'resolved', cap, line: `${VERBS[c.kind] || String(c.kind).toUpperCase()} ${c.what ? `${c.what} ` : ''}${span} — resolved by the engine: ${booked} minutes pass; it is now ${formatClock(s.clock.minute)}.${rec} Narrate it as done, at that length; do not cut it short or add time.` };
+            if (cut && !cut.at_end) return { status: 'resolved', cap, display, line: `${VERBS[c.kind] || String(c.kind).toUpperCase()} ${c.what ? `${c.what} ` : ''}${span} — CUT SHORT by the engine after ${booked} of the ${planned} minutes (REST INTERRUPTED below): it is now ${formatClock(s.clock.minute)}.${rec} Narrate the ${c.kind} up to that moment and what ends it; he does not get the rest of it.` };
+            if (cut) return { status: 'resolved', cap, display, line: `${VERBS[c.kind] || String(c.kind).toUpperCase()} ${c.what ? `${c.what} ` : ''}${span} — resolved by the engine: ${booked} minutes pass; it is now ${formatClock(s.clock.minute)}.${rec} Narrate it as done, at that length; as it ends comes what REST INTERRUPTED below names.` };
+            return { status: 'resolved', cap, display, line: `${VERBS[c.kind] || String(c.kind).toUpperCase()} ${c.what ? `${c.what} ` : ''}${span} — resolved by the engine: ${booked} minutes pass; it is now ${formatClock(s.clock.minute)}.${rec} Narrate it as done, at that length; do not cut it short or add time.` };
         }
         if (c.kind === 'search' && envx?.dice) {
             // Patch 6: the same search at the same place, nothing changed there and nothing new in his hands: no second
@@ -2574,7 +2593,7 @@ const HANDLERS = {
         if (r.refuse) return { status: 'refused', reason: r.refuse, line: r.line };
         for (const e of r.events) emit(e);
         (ctx.booked.passives ||= []).push(r.gained);
-        return { status: 'resolved', line: r.line };
+        return { status: 'resolved', line: r.line, display: r.display };
     },
     'passive.decline'(s, content, c, ctx, emit, envx) {
         if (skillOffers(s).some((d) => d.id === c.offer)) return HANDLERS['development.decline'](s, content, c, ctx, emit, envx);
@@ -2583,7 +2602,7 @@ const HANDLERS = {
         const r = declinePassive(s, content, c.offer ?? null);
         if (r.refuse) return { status: 'refused', reason: r.refuse, line: r.line };
         for (const e of r.events) emit(e);
-        return { status: 'resolved', line: r.line };
+        return { status: 'resolved', line: r.line, display: r.display };
     },
     // 9C completion (src/v4/skill_growth.js): his answer to any development the engine offers him, a Passive or a Skill:
     // the offer he names, else the one offered when there is exactly one
@@ -3461,6 +3480,8 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
             ...(envx.c && rulesetOf(s) >= 2 && c.job && jobAction(c) && jobOf(s, c.job) ? { job: c.job, ...(typeof r.success === 'boolean' ? { work_ok: r.success } : {}) } : {}) });
         if (ctx.resolutions.at(-1).job && r.line) r.line += ` For "${jobOf(s, c.job).title}": "${String(c.quote || '').slice(0, 200)}" is his chosen work action, not an automatic success or completion.`;
         if (r.line) lines.set(c.seq, r.line);
+        // User29 P30: the player's words of the same step, for a panel only (never in the record or a prompt)
+        if (r.display) (ctx.display ||= {})[c.seq] = r.display;
         if (r.extra) ctx.extra.push(...r.extra);
     }
     // "Register me, here is the fee": a registration a later command of the same message paid is no open decision

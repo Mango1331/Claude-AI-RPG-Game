@@ -13,7 +13,7 @@ import { playerLabel, truth } from './knowledge.js';
 import { deriveCharacter } from './derived.js';
 import { formatGold } from './economy.js';
 import { bandIndex, itemLabel } from './util.js';
-import { damagePreview, combatTargets, targetLabel } from './combat.js';
+import { damagePreview, combatTargets, targetLabel, partialCoverAt, distance } from './combat.js';
 import { sceneHandle, tacticalHere, sideOf, sellerHandle } from './v4/scene_handles.js';
 import { livingOf, gateCard, floorAt, entryGroup } from './v4/living.js';
 import { masteryChange } from './proficiency_display.js';
@@ -22,6 +22,7 @@ import { promotion, SLIP_READY, slipId } from './v4/guild.js';
 import { isV2 } from './v4/contract_terms.js';
 import { offerCard } from './v4/items.js';
 import { hintPanelLines } from './v4/reply_hints.js';
+import { shownRejections } from './v4/rejection_visibility.js';
 
 const sys = (text) => `\`${text}\``;
 // a combatant by its target label (from the board of that step, which outlives the fight), anyone else as the player knows them
@@ -327,7 +328,10 @@ export function worldPanel(state, content, reply = {}) {
         const t = id ? reply.state?.threads?.[id] : null;
         return !!t && !['request', 'plan'].includes(t.kind);
     };
-    const refused = (reply.rejected || []).filter((r) => !flagOnly(r));
+    // User29 P26 (Fachplan §6 P26): the count names only what the player is to know (src/v4/rejection_visibility.js): the
+    // engine's own bookkeeping without consequence stays in #audit and the export; an unknown rule counts as a detail
+    const withItem = (r) => ({ ...r, item: (reply.events || []).find((e) => e.t === 'delta.rejected' && e.d.rule === r.rule && (e.d.item?.seq ?? 0) === r.seq)?.d.item });
+    const refused = shownRejections((reply.rejected || []).map(withItem), { state, after: reply.state, threadFlagOnly: flagOnly });
     if (refused.length) lines.push(sys(`ENGINE REFUSED ${refused.length} reported change${refused.length > 1 ? 's' : ''} (${[...new Set(refused.map((r) => r.rule))].join(', ')}): see #audit or the event export`));
     // Fachplan Reise/Ort/Szene §4.9 (E1): the player sees in plain words from the reply's turn end that a way did not
     // arrive (src/v4/turn_end.js). Arch-P5 (Rückbau §13.8): the reading of refused arrive reports (NOT ARRIVED, .190 N2)
@@ -398,7 +402,12 @@ function optionsLine(state, content) {
     const opts = damagePreview(enc, content, near.id, state);
     if (!opts.length) return [];
     const dmg = (o) => `${o.strikes > 1 ? `${o.strikes}×` : ''}${o.min === o.max ? o.min : `${o.min}–${o.max}`}${o.cover === 'ignored' ? ' (ignores cover)' : ''}`;
-    const cover = near.current.cover === 'partial' ? ' (partial cover: -25%)' : '';
+    // User29 P25 (Fachplan §6 P25): the label only where the engine's own rule lets it work (combat.js partialCoverAt: not
+    // ENGAGED, a sidestep counted as such), with its number from the rules
+    const at = enc.line ? distance(enc, 'pc', near.id) : near.current.band;
+    const pct = content.rules?.cover?.partial_damage_reduction_pct;
+    const cover = partialCoverAt(near, at) && Number.isFinite(pct)
+        ? ` (${near.current.cover === 'partial' ? 'partial cover' : 'sidestep'}: -${pct}%)` : '';
     return [sys(`${playerLabel(state, 'pc')}'s attacks vs ${near.label || playerLabel(state, near.id)}${cover}: ${opts.map((o) => `${o.name} ${dmg(o)}`).join(' · ')} damage`)];
 }
 
@@ -536,7 +545,12 @@ function recordLines(name, r) {
             ? ` (moves closer: ${String(r.move.change).replace(/ -> /g, ' → ')})`
             : ` (moves ${r.move.from} → ${r.move.to})`) : '';
         const back = r.after_move ? ` · then steps back (${String(r.after_move.change).replace(/ -> /g, ' → ')})` : '';
-        const lines = [sys(`${who}${move}: ${r.skill_name}${r.opening ? ' (AMBUSH opening)' : ''}${r.first_strike ? ' (FIRST STRIKE)' : ''} → ${name(r.strikes?.[0]?.target || r.target)}${cost}${ammo}${back}`)];
+        // User29 P24 (Fachplan §6 P24): an area attack names the band it struck and the foe it was aimed by (the record's
+        // area_band and target, as booked), and how many it struck; never the first struck as if it were the aim. A record
+        // without area_band (a single target, an older record) keeps the line as it was; no anchor is made up
+        const struck = new Set((r.strikes || []).filter((s) => !(s.hit && !s.hit.success)).map((s) => s.target)).size;
+        const aim = r.area_band ? `Band ${r.area_band}${r.target ? ` (Anker: ${name(r.target)})` : ''} · ${struck} getroffen` : name(r.strikes?.[0]?.target || r.target);
+        const lines = [sys(`${who}${move}: ${r.skill_name}${r.opening ? ' (AMBUSH opening)' : ''}${r.first_strike ? ' (FIRST STRIKE)' : ''} → ${aim}${cost}${ammo}${back}`)];
         const many = (r.strikes || []).length > 1;
         for (const [i, s] of (r.strikes || []).entries()) {
             const pre = many ? `${name(s.target)}${r.strikes.every((x) => x.target === s.target) ? ` #${i + 1}` : ''}: ` : '';

@@ -16,6 +16,7 @@ import { endCardItems } from '../../v4/turn_end.js';
 import { VERB, refusalText } from './system_actions.js';
 import { AFTER_TRAVEL_TYPES } from '../../v4/commands.js';
 import { incompleteOf, hintCardItems } from '../../v4/reply_hints.js';
+import { rejectionLevel } from '../../v4/rejection_visibility.js';
 
 const dur = (m) => { const h = Math.floor(m / 60), r = m % 60; return h ? `${h} h${r ? ` ${r} min` : ''}` : `${r} min`; };
 const sign = (n) => (n > 0 ? `+${n}` : `−${Math.abs(n)}`);
@@ -235,7 +236,8 @@ export function turnChanges(before, after, player, answer, content) {
         // .276 (review B3): the former line for payments asked for report types V4 does not have (pay, buy, transaction,
         // coin); a payment, purchase or sale not done is told from its own step above
         // the rule only: a rejection's own words can name a hidden feature, a hidden way or the room of a rolled trap
-        details.push(`${t || '?'} abgelehnt (${rule})`);
+        // User29 P26: the engine's own bookkeeping without consequence stays in #audit and the export, not in the details
+        if (rejectionLevel({ rule, item: e.d.item }, { state: before, after }) !== 'audit') details.push(`${t || '?'} abgelehnt (${rule})`);
     }
     return { items, details, world };
 }

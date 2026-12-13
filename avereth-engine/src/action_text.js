@@ -1,0 +1,99 @@
+// User29 P27 (Fachplan §6 P27, GPT-FP09): the message a HUD choice sends when the player wrote nothing is a short natural
+// sentence in Alaric's own voice (English, as the players write), not the HUD's label ("Näher gehen → Heavy Slash → Wolf A ·
+// 10 STA"). Fixed templates per kind, no model. They name only what was chosen and speak as intent, never as done ("I try
+// …", "I go for …", "I ask … what they'd give"): the typed selection stays the authority for what is executed and booked,
+// the label and its costs are shown small beneath (action_composer.js displayInput), and the machine context the label
+// carried (the bid's "The goods stay mine until I accept.") goes to the models in the HUD mode line, never as his words.
+// A kind without a template keeps its label (as before).
+import { actionLabel } from './action_input.js';
+import { skillOf } from './content.js';
+import { sceneHandle } from './v4/scene_handles.js';
+import { tradeDraft } from './trade_input.js';
+
+const clean = (t) => String(t ?? '').replace(/[`<>]/g, '').replace(/\s+/g, ' ').trim();
+const units = (n, name) => (n > 1 ? `${n} × ${clean(name)}` : clean(name));
+
+/** one step of a fight or scene choice, as the rest of a sentence after "I" (null: no template) */
+function step(s, state, content) {
+    const who = (id) => clean(actionLabel(state, content, id));
+    const skill = s.skill ? skillOf(content, s.skill, state) : null;
+    const named = skill?.name ? clean(skill.name) : null;
+    const basic = !skill || /(^|\.)basic_attack$/.test(s.skill || '');
+    switch (s.kind) {
+        case 'attack': {
+            const close = s.approach && s.target ? `close in on ${who(s.target)} and ` : '';
+            const them = close ? 'them' : who(s.target);
+            if (s.aim === 'band' && s.band) return `${close}try ${named || 'an attack'} on the ${s.band} band where ${close ? 'they stand' : `${who(s.target)} stands`}`;
+            if (s.target == null) return `try ${named || 'an attack'}`;
+            return basic ? `${close}go for ${them}` : `${close}try ${named} on ${them}`;
+        }
+        case 'skill': {
+            const where = s.dir === 'closer' ? ' moving closer' : s.dir === 'away' ? ' falling back' : '';
+            return `try ${named || 'my skill'}${s.target && s.target !== 'pc' ? ` on ${who(s.target)}` : ''}${where}`;
+        }
+        case 'move': return s.dir === 'away' ? `fall back${s.target ? ` from ${who(s.target)}` : ''}` : `move closer${s.target ? ` to ${who(s.target)}` : ''}`;
+        case 'sprint': return s.dir === 'away' ? `sprint away${s.target ? ` from ${who(s.target)}` : ''}` : `sprint${s.target ? ` at ${who(s.target)}` : ' forward'}`;
+        case 'use': {
+            const o = state.objects?.[s.object];
+            return `try to use ${clean(o?.name) || 'it'}${s.target && s.target !== 'pc' ? ` on ${who(s.target)}` : ''}`;
+        }
+        case 'sidestep': return 'try to sidestep';
+        case 'flee': return s.together ? 'try to get us away' : 'try to get away';
+        case 'surrender': return s.target ? `offer ${who(s.target)} terms to end the fight` : 'offer terms to end the fight';
+        default: return null;
+    }
+}
+
+/**
+ * The natural sentence for a HUD selection, or null where there is no template (the label stays the message).
+ * @param {object} selection the typed selection (the authority; nothing here changes it)
+ */
+export function naturalText(selection, state, content) {
+    const s = selection || {};
+    try {
+        if (s.kind === 'phase') {
+            const parts = (s.steps || []).map((x) => step(x, state, content));
+            return parts.length === 2 && parts.every(Boolean) ? `I ${parts[0]}, then ${parts[1]}.` : null;
+        }
+        const one = step(s, state, content);
+        if (one) return `I ${one}.`;
+        const who = (id) => clean(sceneHandle(state, content, id));
+        switch (s.kind) {
+            case 'negotiation_answer': return s.accept ? 'I accept their terms.' : 'I turn their terms down.';
+            case 'quest.accept': return `I take on the contract: ${clean(state.quests?.[s.quest]?.title) || 'this one'}.`;
+            case 'quest.turn_in': return `I hand in the contract: ${clean(state.quests?.[s.quest]?.title) || 'this one'}.`;
+            case 'quest.abandon': return `I give up the contract: ${clean(state.quests?.[s.quest]?.title) || 'this one'}.`;
+            case 'board.read': return 'I read the notices on the board.';
+            case 'go': return s.label ? `I head for ${clean(s.label)}${s.stealth ? ', keeping out of sight' : ''}.` : null;
+            case 'give': {
+                const o = state.objects?.[s.object];
+                return o && s.to ? `I hand ${units(s.qty ?? 1, o.name)} to ${who(s.to)}.` : null;
+            }
+            case 'trade.ask': case 'trade.accept': {
+                const { id, ...choice } = s;
+                const d = tradeDraft(state, content, choice);
+                if (!d.ok) return null;
+                const party = who(s.party);
+                if (s.kind === 'trade.ask') {
+                    if (s.offer) {
+                        const o = (state.offers || {})[s.offer] || Object.values(state.offers || {}).find((x) => x.id === s.offer);
+                        const what = (o?.lines || []).map((l) => clean(l.what)).filter(Boolean).join(', ');
+                        return `I ask ${party} for better terms${what ? ` on ${what}` : ''}.`;
+                    }
+                    if (s.rows?.length) {
+                        const what = s.rows.map((r) => units(r.units, state.objects?.[r.id]?.name)).join(', ');
+                        return `I ask ${party} what they'd give for my ${what}.`;
+                    }
+                    return `I ask ${party} what wares they have and at what prices.`;
+                }
+                const what = (d.selection.terms || []).map((t) => units(t.units, t.name)).join(', ');
+                return d.selection.direction === 'sell'
+                    ? `I'd sell ${party} my ${what} for ${d.selection.total_gold} gold in all.`
+                    : `I'd take ${what} from ${party} for ${d.selection.total_gold} gold in all.`;
+            }
+            default: return null;
+        }
+    } catch {
+        return null;
+    }
+}

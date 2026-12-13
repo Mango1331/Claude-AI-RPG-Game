@@ -23,7 +23,36 @@ export const TRAVEL_GROUPS = [
     ['out', 'Hinaus und weiter'],
     ['here', 'Hier'],
     ['far', 'Weiter weg'],
+    ['archive', 'Ältere Hinweise'],
 ];
+/**
+ * User29 P29 (U28-07, F9): a place known only by report drops into "Ältere Hinweise" (collapsed) after this many game
+ * days without a new report or update of its matter. A non-binding limit of the view only (Fachplan §14.3): nothing is
+ * deleted, the world, the narrator's and the planner's context keep it, and #go still reaches it.
+ */
+export const HINT_ARCHIVE_DAYS = 7;
+const DAY = 1440;
+const CLOSED = (status) => !['active', 'listed', 'offered', 'open'].includes(status);
+
+/**
+ * Is this reported place an older hint (P29)? Never while an active contract, a goal (intent) or the journey names it.
+ * Older: its matter is settled (every thread of the place resolved, or every contract that named it closed) or it is
+ * older than HINT_ARCHIVE_DAYS without a newer report or thread update. Reads only.
+ */
+export function olderHint(s, id) {
+    const p = s.places?.[id];
+    if (!p || p.known !== 'reported') return false;
+    const named = (q) => q.hunt?.at === id || q.clear?.dungeon === id || q.hunt?.area === id;
+    if (contracts(s).some((q) => q.status === 'active' && named(q))) return false;
+    if (Object.values(s.intents || {}).some((i) => (i.status === 'active' || i.status === 'paused') && i.place === id)) return false;
+    if (s.scene?.approaching === id) return false;
+    const threads = Object.values(s.threads || {}).filter((t) => t.at === id || t.recall_at === id);
+    const deals = contracts(s).filter(named);
+    if (threads.length && threads.every((t) => t.status === 'resolved')) return true;
+    if (!threads.some((t) => t.status === 'open') && deals.length && deals.every((q) => CLOSED(q.status))) return true;
+    const touched = Math.max(p.created?.minute ?? 0, ...(p.reports || []).map((r) => r.minute ?? 0), ...threads.map((t) => t.updated?.minute ?? 0));
+    return (s.clock?.minute ?? 0) - touched > HINT_ARCHIVE_DAYS * DAY;
+}
 /** D10/GPR3: the combined way out of a Dungeon shows at most this many destinations; the rest is under "Mehr". */
 export const OUT_SHOWN = 4;
 
@@ -224,7 +253,8 @@ export function travelOptions(s, content) {
             for (const p of Object.values(s.places)) if (p.kind === 'settlement' && realmOf(s, p.id) === realm) add('far', p.id);
             for (const id of nearDungeons(s, town, realm)) add('far', id);
         }
-        for (const p of reportedPlaces(s)) add('far', p.id);
+        // User29 P29: an older hint folds into "Ältere Hinweise" (still a choice, #go reaches it)
+        for (const p of reportedPlaces(s)) add(olderHint(s, p.id) ? 'archive' : 'far', p.id);
         for (const p of Object.values(s.places)) if (realm && realmOf(s, p.id) === realm && !isRoom(s, p.id) && !(trueDungeonOf(s, p.id) && trueDungeonOf(s, p.id) !== p.id)) add('far', p.id, { more: true });
     }
 

@@ -29,7 +29,7 @@ import { worldVocab } from './extract.js';
 //
 // A V3 campaign never reaches this module's V4 branches: prepareGenerationAsync and processReplyAny hand it to host.js.
 import {
-    rec, setRec, foldChat, foldBlock, hasCampaign, lastUserIndex, lastPlayerIndex, lastReplyIndex, prepareGeneration, processReply,
+    rec, setRec, foldChat, foldBlock, hasCampaign, hudSelectionLine, lastUserIndex, lastPlayerIndex, lastReplyIndex, prepareGeneration, processReply,
     turnBlock, laterTurns, showPanel, syncSwipe, messageEvents, foldStats, inputRecordError,
 } from '../host.js';
 import { negotiationReaction, playerTurn } from '../engine.js';
@@ -1338,6 +1338,9 @@ export function extractionRequest(chat, id, content, { catalogCaps = true } = {}
         const {id, from, name} = go.section;
         actions += '\nGO '+go.seq+' from '+from+' to '+name+': the engine room ID "'+id+'" is where he is when he gets there (the final scene may use it); if he is still at the departure point, report halt with step '+go.seq+'.';
     }
+    // User29 P27 (Fachplan §6 P27): the HUD choice as recorded (its label with the machine context it carried) where the message
+    // was his natural sentence: in the engine's lines, never as his words (host.js hudSelectionLine)
+    { const hud = hudSelectionLine(rec(chat[lastUserIndex(chat, id)])?.action_input).trim(); if (hud) actions += '\n' + hud; }
     if (o.booked?.registration) actions += '\nThe measuring stone is part of the completed in-hall service. Report no arrival or escort for its routine movements; separate authorized travel still uses normal arrivals.';
     if (o.auth?.roam && o.search_checks?.some(check => check.success)) {
         // .286 (OPT D2): a search held for the place his way goes to began there (review K4, finding 9). .287 (V1): only then;

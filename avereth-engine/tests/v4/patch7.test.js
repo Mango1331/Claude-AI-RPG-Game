@@ -683,7 +683,8 @@ test('patch 7 (42): the HUD shows where he is and the ways he knows, never a hid
     ] });
     const s = g.state();
     const rows = Object.fromEntries(worldRows(s, content));
-    assert.match(rows.Location, /Old watchtower › Main corridor/);
+    // User29 P28 (AP5): the place reads as its lineage (realm · Umland · the ruin · its room), no longer the spot "›" path
+    assert.match(rows.Location, /Ashbridge countryside · Old watchtower · Main corridor/);
     assert.match(rows.Exits, /iron door → Armory, blocked by \(locked iron door\)/);
     assert.match(rows.Exits, /stair down → Cellar, down/);
     assert.doesNotMatch(renderHud(s, content), /crack|Bolt-hole/i);

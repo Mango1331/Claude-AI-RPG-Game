@@ -154,7 +154,8 @@ export function* storySequence(state, content, text, { msg = null, commands = []
         ...(c && coinBooked(events).length ? { coin: coinBooked(events) } : {}),
     };
     emit({ t: 'outcome.recorded', d: { outcome, situations: [] } });
-    return { events, outcome, state: s, command: null };
+    // User29 P30: a step's player line (the panel's), beside the record, never in it
+    return { events, outcome, state: s, command: null, ...(ctx.display ? { display: ctx.display } : {}) };
 }
 
 /**

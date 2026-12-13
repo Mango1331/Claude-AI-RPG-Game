@@ -139,7 +139,10 @@ test('P16: "#passives accept <offer>" books the offered Passive at once, through
     assert.deepEqual(calls, []);
     const panel = g.chat.at(-1).mes;
     assert.match(panel, /^\[SYSTEM \/\/ PASSIVE\]/);
-    assert.match(panel, /NEW PASSIVE — /);
+    // User29 P30 (AP5): the panel speaks to the player; the narrator's line stays in the record
+    assert.match(panel, /Neue Passive: .+ · Passiv-Plätze 1\/\d/);
+    assert.doesNotMatch(panel, /NEW PASSIVE|Show the change|settling in him/);
+    assert.match(lastUser(g).events.findLast((e) => e.t === 'outcome.recorded').d.outcome.actions[0], /NEW PASSIVE — .*Show the change settling in him/);
     assert.equal(g.state().clock.minute, clock, 'no time passes');
     const types = lastUser(g).events.map((e) => e.t);
     assert.ok(!types.includes('pulse.rolled'), 'no PULSE');
@@ -166,11 +169,11 @@ test('P16: the offer by its number, by its name, or alone without one; "decline"
     // decline by number
     const n = passiveOffers(g.state()).findIndex((d) => d.id === b.id) + 1;
     await say(g, `#passives decline ${n}`);
-    assert.match(g.chat.at(-1).mes, /DECLINES — /);
+    assert.match(g.chat.at(-1).mes, /Abgelehnt: .+ · diese Entwicklung kommt nicht wieder/);
     assert.deepEqual(passiveOffers(g.state()).map((d) => d.id), [a.id]);
     // the one left: by its name
     await say(g, `#passives accept ${a.passive.name}`);
-    assert.match(g.chat.at(-1).mes, /NEW PASSIVE — /);
+    assert.match(g.chat.at(-1).mes, /Neue Passive: /);
     assert.deepEqual(passiveOffers(g.state()), []);
     // nothing offered any more
     await say(g, '#passives accept');
@@ -198,7 +201,7 @@ test('P16: all slots held — accept without "replace" is refused; with it the n
     await say(g, `#passives accept nonsense`);
     assert.match(g.chat.at(-1).mes, /No offered Passive "nonsense"/);
     await say(g, `#passives accept ${offer.id} replace dyn.passive_alpha_calm`);
-    assert.match(g.chat.at(-1).mes, /Alpha Calm is given up for good/);
+    assert.match(g.chat.at(-1).mes, /Alpha Calm aufgegeben, seine Wirkung endet/);
     const held = Object.keys(g.state().entities.pc.sheet.passives);
     assert.ok(!held.includes('dyn.passive_alpha_calm') && held.length === 4);
     // a Skill offer id is not a Passive offer: passiveAnswer only knows Passive offers

@@ -27,7 +27,7 @@ import { bandIndex, formatClock, itemLabel, normText, roundHalfUp } from './util
 import { sceneHandle, attackTargetHere } from './v4/scene_handles.js';
 import { dungeonOf, trueDungeonOf, dungeonText, exitsFrom, exitText } from './v4/dungeon.js';
 import { groundAccess } from './v4/features.js';
-import { hallOf, settlementOf, lineage } from './v4/domain.js';
+import { hallOf, settlementOf, lineage, placeTrail } from './v4/domain.js';
 import { hudRows as livingRows, floorAt } from './v4/living.js';
 import { goalText, huntHereText } from './v4/guild.js';
 
@@ -38,6 +38,16 @@ const list = (xs, none = '—') => (xs.length ? xs.join(' · ') : none);
 
 // Patch 10A: consistent, non-repeating location names in expanded and collapsed HUD.
 function locationLabels(state, content) {
+    // User29 P28: a V4 place reads as its lineage (realm · Umland or settlement · place), not the realm as a "location"
+    const trail = placeTrail(state, state.scene?.at, { realm: true });
+    if (trail.length) {
+        const brief = placeTrail(state, state.scene.at);
+        const spot = String(state.scene.place || '').trim();
+        // the spot only where it adds a word: "Adventurers' Guild hall, Ashbridge" or "Warrens › part 2" repeat the chain
+        const told = (x) => trail.some((part) => normText(part) === normText(x));
+        const detail = spot && !told(spot) && !spot.split(/\s*[,›·]\s*/).every(told) ? ` — ${spot}` : '';
+        return { full: `${trail.join(' · ')}${detail}`, brief: `${brief.join(' · ')}${detail}` };
+    }
     const loc = state.entities[state.scene.location] || content.locations.get(state.scene.location) || state.places?.[state.scene.location];
     const name = loc?.name || 'unknown';
     const realm = loc?.realm ? content.factions.get(loc.realm)?.name || null : null;

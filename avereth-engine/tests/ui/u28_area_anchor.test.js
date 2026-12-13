@@ -106,7 +106,9 @@ test('U28 T18 (state before M37): the area attack offers a fixed band and each f
         const text = await targetsText(t);
         assert.match(text, /Festes Band:\s*MEDIUM · Crystal Beetle A, Crystal Beetle B/);
         assert.match(text, /Gegner als Anker:\s*Crystal Beetle A · MEDIUM\s*Crystal Beetle B · MEDIUM/);
-        assert.match(await hint(t), /Festes Band: trifft, wer bei seinem Zug in diesem Band steht\. Gegner als Anker: die Fläche folgt dem Gegner in sein Band\./);
+        // User29 P23 (Fachplan §6 P23): the general text says what the engine checks (the reference foe's band; the anchor followed)
+        assert.equal(await hint(t), 'Festes Band: zielt auf das Band, in dem der gewählte Gegner jetzt steht; verlässt er es vor seinem Zug oder fällt aus, entfällt der Angriff (ohne Kosten), auch wenn andere dort stehen. Gegner als Anker: die Fläche folgt dem Gegner in sein Band; ob sie dort jemanden trifft, prüft die Engine bei seinem Zug.');
+        assert.doesNotMatch(await hint(t), /trifft, wer bei seinem Zug in diesem Band steht/, 'no promise the engine does not keep (U28-02-R1)');
         assert.deepEqual(t.errors, []);
         await t.page.close();
     } finally { await browser.close(); }
@@ -124,7 +126,9 @@ test('U28 T18: a fixed band with foes who may act first is a warning, not a prom
         assert.equal(d.selection.band, 'MEDIUM');
         assert.match(d.label, /^Arcane Wave → Band MEDIUM · trifft: Crystal Beetle A, Crystal Beetle B · 14 MP · vor ihm am Zug möglich: Crystal Beetle A, Crystal Beetle B \(festes Band\)$/);
         assert.doesNotMatch(d.label, /das gewählte Band bleibt/);
-        assert.equal(await hint(t), 'Achtung: Crystal Beetle A, Crystal Beetle B können vor ihm handeln. Das Band MEDIUM bleibt fest: wer es vorher verlässt, wird nicht getroffen; steht dort niemand mehr, entfällt der Angriff in diesem Zug (ohne Kosten). Einen Gegner als Anker wählen, damit die Fläche ihm folgt.');
+        // User29 P23: the fixed band is the band of the reference foe (the selection's target) now; it leaving or falling ends the attack
+        assert.equal(d.selection.target, A);
+        assert.equal(await hint(t), 'Achtung: Crystal Beetle A, Crystal Beetle B können vor ihm handeln. Die Fläche zielt auf das Band MEDIUM, in dem Crystal Beetle A jetzt steht. Verlässt Crystal Beetle A es vor seinem Zug oder fällt aus, entfällt der Angriff (ohne Kosten), auch wenn andere dort stehen. Einen Gegner als Anker wählen, damit die Fläche ihm folgt.');
         assert.equal(await pressed(t, '[data-avereth-band="MEDIUM"]'), 'true');
         assert.equal(await pressed(t, `[data-avereth-aim="${A}"]`), 'false');
         // the selection the engine books is the one of before: the band binds the attack (expected_band, ENT-308)
@@ -148,7 +152,8 @@ test('U28 T18: one click on a beetle as anchor – the wave follows it to its ba
         assert.equal(d.selection.aim, 'target');
         assert.equal(d.selection.target, A);
         assert.match(d.label, /^Arcane Wave → Ziel Crystal Beetle A · trifft: Crystal Beetle A, Crystal Beetle B · 14 MP · vor ihm am Zug möglich: Crystal Beetle A, Crystal Beetle B \(folgt dem Ziel\)$/);
-        assert.equal(await hint(t), 'Crystal Beetle A, Crystal Beetle B können vor ihm handeln. Die Fläche folgt Crystal Beetle A in das Band, in dem er bei seinem Zug steht, und trifft alle dort.');
+        // User29 P23: no promise whom it strikes there; the engine checks reach and the struck on his turn
+        assert.equal(await hint(t), 'Crystal Beetle A, Crystal Beetle B können vor ihm handeln. Die Fläche folgt Crystal Beetle A in das Band, in dem er bei seinem Zug steht. Ob sie dort jemanden trifft und ob es in Reichweite liegt, prüft die Engine erst dann.');
         assert.equal(await pressed(t, `[data-avereth-aim="${A}"]`), 'true');
         assert.equal(await pressed(t, '[data-avereth-band="MEDIUM"]'), 'false');
         // the existing foe anchor (.281 GPT-280-05): no band binds the attack, the foe is checked again on his turn

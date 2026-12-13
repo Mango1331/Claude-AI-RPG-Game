@@ -24,7 +24,9 @@ test('CMD-01 / U29 P16 N2-W-42001-T1 #27: "#passives accept" with the one offere
     assert.deepEqual(t.errors, []);
     assert.deepEqual(t.events.map((e) => e.t), ['turn.begun', 'cmd.interpreted', 'passive.defined', 'passive.gained', 'growth.decided', 'decision.closed', 'cmd.resolved', 'outcome.recorded']);
     const panel = E.host.rec(t.chat[t.index]).command.panels.join('\n');
-    assert.match(panel, /^\[SYSTEM \/\/ PASSIVE\]\n1\. NEW PASSIVE — Boar-Grounded Resolve \(Rare\)/);
+    // User29 P30 (AP5): the panel speaks to the player; the record keeps the narrator's line
+    assert.match(panel, /^\[SYSTEM \/\/ PASSIVE\]\nNeue Passive: Boar-Grounded Resolve \(Rare\) · in a fight at 50% HP or less, DEF \+4, physical damage taken -10% · Passiv-Plätze 1\/4$/);
+    assert.match(t.events.at(-1).d.outcome.actions[0], /^1\. NEW PASSIVE — Boar-Grounded Resolve \(Rare\)/);
     assert.equal(t.after.clock.minute, t.before.clock.minute);
     assert.deepEqual(t.after.decisions.filter((d) => d.kind === 'passive'), []);
 });

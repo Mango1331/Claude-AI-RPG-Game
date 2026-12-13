@@ -193,3 +193,14 @@ Grundlage: Fachplan `recherche/AVERETH_FACHPLAN_NATURTEST_MECHANIKVERBESSERUNGEN
   - Originalketten: zwölf Läufe, 755 Züge, 0 Replay-, Fold- und Zustandsfehler, Speichern/Laden gleich.
   - Die Abweichungen der Mechanikrunde (P2: T1, N5, T2; P4: N7, T4; P5: N9; P6: T3) stehen mit ihren Ursachentexten unter `causes` in `accepted.json`. Die Referenzbasis bleibt `b7e4dc9a`; ein Rebase gehört zu einer späteren Übernahme.
   - Bericht: `recherche/AVERETH_MECHANIKVERBESSERUNGEN_UMSETZUNG.md` auf `main`.
+
+## User29-Verbesserungspatch (Experiment .288, P01–P35 ohne P03)
+
+Grundlage: Fachplan `recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md` auf `main`; Inhalt und Commits in [BUILD_288_USER29_VERBESSERUNGSPATCH.md](BUILD_288_USER29_VERBESSERUNGSPATCH.md).
+
+- **Originale:** `tests/v4/fixtures/user29_287.json.gz` (User29-Chat #0–#152, Index n = Nachricht #n) und `tests/v4/fixtures/user29_board_day1.json` (erste Brettantwort von Tag 1 aus dem ST-Log). Mehrere Tests spielen einen Zug auf dem Originalpräfix mit `foldChat(chat, n)` und `playerTurn`/`nativeAction`/`parseBoard`.
+- **Je Arbeitspaket eine Testdatei** `tests/v4/user29_ap<N>_<thema>.test.js`, dazu `tests/ui/u29_trade_hud`, `u29_passive_command` sowie in `tests/ui/u28_area_anchor.test.js` der Sendeklick-Test von P27 und der Sprint-Knopf vor dem Kampf (P04). `npm run test:quick -- user29_ap5` wählt ein Paket.
+- **Abschluss:** `tests/v4/user29_final_revision.test.js` prüft Rast (P14) und Passivbefehl (P16) in einer neuen Kampagne mit Speichern, Neuladen, Fortsetzen, Regenerate, Swipe und Edit. Die übrigen Revisionsfälle (P06, P11, P12, P35) stehen in ihren AP-Dateien.
+- **Isolierte ST-Haken (Fachplan §9.3):** `campaign_current` mit `u29P01StepWithoutTarget`, `u29P30RestPanel` und `u29P16PassiveCommand` (Passiv mit Neuladen) sowie die P27-Nachricht der Brettkarte in `v2TakenByBoardCard`; `trade_hud` mit `u29P08DefaultChoosable`; `hud_matrix` mit dem Sprint vor dem Kampf über das HUD.
+- **Rot/Grün:** Jeder neue Test wurde gegen den Stand vor seinem Paket ausgeführt. Bei fehlenden Exporten diente ein Stub, damit die Datei lädt. Grün am alten Stand blieben nur ausdrücklich benannte Schutzfälle und Einheitstests neuer Module.
+- **Replay:** Jede Abweichung gegen den Vorgängerstand ist je Fall begründet: Batch in `tests/replay/reference/accepted.json` mit den Ursachen `U29-P11`, `U29-P14P15`, `U29-P17` und `U29-P22`, Modern in `modern_accepted.json` mit den Suffixen `U29-AP…`. Neue Prompt-Fingerabdrücke wurden nur nach einer Gegenprobe erneuert, z. B. P31 mit unterdrückter Zeile. Die offenen Modern-Fälle sind dieselben 19 wie am Ausgangsstand `e8f4cf8c`.

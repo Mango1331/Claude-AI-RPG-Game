@@ -49,7 +49,8 @@ const VARIABLE = { family: 'reach', title: 'Is the boundary stone still standing
     task: `Walk out to ${STONE} and see whether it still stands.`, desired_end_state: `Someone has been at ${STONE} since the storm.`,
     anchors: [{ key: 'a1', kind: 'site', name: STONE, parent: null, desc: null, scope: null }], objectives: [{ id: 'o1', block: 'REACH', anchor: 'a1' }], partial: null };
 const SPARE = 'Cull the pasture wolves 3';
-const TAKE = `Annehmen: ${VARIABLE.title}`;
+// User29 P27: the board card's click sends his natural sentence (the label 'Annehmen: …' stays shown beneath it)
+const TAKE = `I take on the contract: ${VARIABLE.title}`;
 const EDITED = 'I thank Hild for holding the gallery.';
 // rules.pulse.force entries of the installed copy (run_c.mjs) for the messages this run adds
 export const CAMPAIGN_CURRENT_FORCE = [{ open: false, when: TAKE }, { open: false, when: EDITED }];
@@ -107,7 +108,8 @@ async function afterContractV2({ page, calls, idle, state, purposesSince, setRep
 }
 
 /** Regenerate and Edit, after campaign279's last reload (its continuation "I thank Hild …" is the last exchange). */
-async function afterRevision({ page, base, calls, idle, getDriver, setDriver, purposesSince, setReplies, checks, notes, reloaded }) {
+async function afterRevision(h) {
+    const { page, base, calls, idle, getDriver, setDriver, purposesSince, setReplies, checks, notes, reloaded } = h;
     // F12-1: the preceding reload selected the first of two genuine swipes. Check
     // the stored alternatives as well as the visible answer before regenerating it.
     checks.compactSwipeReceipt = await page.evaluate(async () => {
@@ -166,6 +168,58 @@ async function afterRevision({ page, base, calls, idle, getDriver, setDriver, pu
     notes.editReloaded = loaded;
     checks.editSavedAndReloaded = sameMech(played, loaded) && loaded.length === played.length && loaded.events === played.events && loaded.input.mes === EDITED && !loaded.input.unplayed
         && loaded.last.mes === played.last.mes && loaded.last.swipe === played.last.swipe && !loaded.last.inactive && loaded.errors === 0 && loaded.verify === true;
+    await u29AfterRevision(h);
+}
+
+// ------------------------------------------------------------------ User29 (Fachplan §9.3 item 2): short hooks
+const folded = (page, base, src) => page.evaluate(async ({ base, src }) => {
+    const c = SillyTavern.getContext(), { foldChat } = await import(base + 'src/host.js'), f = foldChat(c.chat);
+    return new Function('s', 'f', 'c', src)(f.state, f, c);
+}, { base, src });
+/** P30 the rest panel speaks to the player; P16 an offered Passive is answered by "#passives accept" (no model call, no time), kept through a reload. */
+async function u29AfterRevision(h) {
+    const { page, base, calls, send, idle, getDriver, setDriver, purposesSince, setReplies, checks, notes } = h;
+    const before = await folded(page, base, "return { fight: !!s.encounter, minute: s.clock.minute };");
+    let n = calls.length;
+    await send('#rest 30');
+    await idle();
+    const rest = await folded(page, base, "return { minute: s.clock.minute, panel: c.chat.at(-1)?.mes || '', errors: (f.errors || []).length };");
+    notes.u29Rest = { before, ...rest, calls: purposesSince(n) };
+    checks.u29P30RestPanel = !before.fight && /^(?:```\n)?\[SYSTEM \/\/ REST\]\nRast 30 Minuten · jetzt Tag \d+, \d\d:\d\d · erholt: /.test(rest.panel)
+        && !/RECOVERY —|TIME —/.test(rest.panel) && rest.minute === before.minute + 30 && notes.u29Rest.calls.length === 0 && rest.errors === 0;
+    // P16: an engine source's evidence (as tests/v4/user29_ap3_regen_passive.test.js), offered by the next story turn
+    const evidence = await page.evaluate(async (base) => {
+        const c = SillyTavern.getContext(), [{ foldChat }, { engineEvidence }, cm] = await Promise.all([import(base + 'src/host.js'), import(base + 'src/v4/passive_growth.js'), import(base + 'src/content.js')]);
+        const content = await cm.loadContentPack(async (x) => await (await fetch(base + 'content/' + x)).json());
+        const r = engineEvidence(foldChat(c.chat).state, content, { key: 'u29.st_smoke', quality: 'legendary', why: 'an engine fixture of the User29 ST smoke', effects: [{ kind: 'stat_bonus', stat: 'DEF', value: 4 }] });
+        if (r.errors.length) return r.errors;
+        c.chat.findLast((m) => m.extra?.avereth?.events).extra.avereth.events.push(...r.events);
+        await c.saveChat(); await c.reloadCurrentChat();
+        return [];
+    }, base);
+    setDriver();
+    await idle();
+    setReplies({ plan: JSON.stringify({ commands: [{ seq: 1, type: 'activity', kind: 'rest', what: null, minutes: 10, until: null, learn: null, teacher: null, tags: null, aspects: null, material: null, quote: 'I rest for ten minutes.' }] }),
+        narrator: 'Alaric sits on the bench by the door for a few minutes.', extract: EXTRACT });
+    await send('I rest for ten minutes.');
+    await idle();
+    setReplies(null);
+    const offered = await page.evaluate(async (base) => {
+        const c = SillyTavern.getContext(), [{ foldChat }, { passiveOffers }] = await Promise.all([import(base + 'src/host.js'), import(base + 'src/v4/passive_growth.js')]);
+        return passiveOffers(foldChat(c.chat).state).find((d) => d.evidence === 'engine:u29.st_smoke')?.id || null;
+    }, base);
+    n = calls.length;
+    const clock = await folded(page, base, "return s.clock.minute;");
+    if (offered) { await send(`#passives accept ${offered}`); await idle(); }
+    const taken = await folded(page, base, "return { passives: Object.keys(s.entities.pc.sheet.passives || {}).length, minute: s.clock.minute, panel: c.chat.at(-1)?.mes || '', errors: (f.errors || []).length };");
+    const accepted = calls.length - n;
+    await getDriver().reload();
+    setDriver();
+    await idle();
+    const reloaded = await folded(page, base, "return { passives: Object.keys(s.entities.pc.sheet.passives || {}).length, errors: (f.errors || []).length, verify: globalThis.averethProjection?.verify?.() ?? null };");
+    notes.u29Passive = { evidence, offered, taken, accepted, reloaded };
+    checks.u29P16PassiveCommand = !evidence.length && !!offered && /^(?:```\n)?\[SYSTEM \/\/ PASSIVE\]\nNeue Passive: .+ · Passiv-Plätze \d+\/\d+/.test(taken.panel) && taken.passives >= 1
+        && taken.minute === clock && accepted === 0 && taken.errors === 0 && reloaded.passives === taken.passives && reloaded.errors === 0 && reloaded.verify === true;
 }
 
 // ------------------------------------------------------------------ .282: S14 start board, E3-C start city, S2 sprint
@@ -207,6 +261,19 @@ async function inFight(h) {
     // S2: the draft offers both sprints on the line; "Sprint weg" is his whole turn of two steps, no planner call
     const offered = await page.evaluate(() => [...document.querySelectorAll('[data-avereth-action^="sprint:"]')].map((b) => ({ key: b.dataset.averethAction, label: b.textContent.trim() })));
     const before = await page.evaluate(async (base) => { const { foldChat } = await import(base + 'src/host.js'); const e = foldChat(SillyTavern.getContext().chat).state.encounter; return e?.line ? { pc: e.line.x.pc, lo: e.line.lo } : null; }, base);
+    // User29 P01 (Fachplan §9.3 item 2): a step closer needs no target; the draft is ready to send without one, taken back unsent
+    const n0 = calls.length, step = page.locator('[data-avereth-action="move:closer"]').first();
+    let stepDraft = null;
+    if (await step.count()) {
+        await step.click();
+        await page.waitForTimeout(200);
+        stepDraft = await page.evaluate(() => ({ ready: !document.querySelector('#avereth-action-send-row')?.hidden && !document.querySelector('#avereth-action-send')?.disabled,
+            chip: document.querySelector('#avereth-action-chip [role=status]')?.textContent.replace(/\s+/g, ' ').trim() || '' }));
+        await page.locator('#avereth-action-clear').click();
+        await page.waitForTimeout(150);
+    }
+    notes.u29Step = stepDraft;
+    checks.u29P01StepWithoutTarget = !!stepDraft?.ready && calls.length === n0;
     const n = calls.length;
     setReplies({ narrator: 'Alaric breaks off and runs two long strides back up the gallery; Hild holds the bones at the niches.', extract: EXTRACT });
     await page.locator('[data-avereth-action="sprint:away"]').first().click();

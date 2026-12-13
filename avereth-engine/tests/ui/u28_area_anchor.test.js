@@ -19,6 +19,7 @@ import { loadContentPack } from '../../src/content.js';
 import { validateActionSelection } from '../../src/action_input.js';
 import { loadPlaywright } from '../../tools/st_live/live/driver.mjs';
 import { scanHud, markHud } from '../../tools/st_live/live/hud.mjs';
+import { naturalText } from '../../src/action_text.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const F = JSON.parse(gunzipSync(fs.readFileSync(new URL('../v4/fixtures/user28_287_trade.json.gz', import.meta.url))));
@@ -164,6 +165,54 @@ test('U28 T18: one click on a beetle as anchor – the wave follows it to its ba
         // and back: the band again is the fixed band
         assert.equal(await t.use('band:MEDIUM'), 'ok');
         assert.equal((await t.draft()).selection.aim, 'band');
+        assert.deepEqual(t.errors, []);
+        await t.page.close();
+    } finally { await browser.close(); }
+});
+
+// User29 P27 (Fachplan §6 P27): the send click with an empty field writes his natural sentence for the choice, not the
+// HUD label (the click fills the field before ST sends it; reserve sees it already filled). Found in the AP5 review: the
+// click path still wrote the label, only reserve wrote the sentence.
+test('U29 P27: an empty field sent with a HUD choice carries his natural sentence; a typed text stays his', { skip }, async () => {
+    const browser = await pw.chromium.launch();
+    try {
+        const t = await open(browser, BEFORE_M37);
+        assert.equal(await t.use(WAVE), 'ok');
+        assert.equal(await t.use(`aim:${A}`), 'ok');
+        const d = await t.draft();
+        assert.ok(d, `a draft (chip: ${await t.chip()})`);
+        const expected = naturalText(d.selection, t.state, t.content);
+        assert.ok(expected && expected !== d.label, `a sentence of its own (${expected})`);
+        await t.page.click('#send_but');
+        const sent = await t.page.evaluate(() => window.__sent.slice());
+        assert.deepEqual(sent, [expected]);
+        assert.doesNotMatch(sent[0], /→|MP|vor ihm am Zug/, 'none of the label\'s machine words');
+        // a text he wrote himself is sent as written
+        await t.page.fill('#send_textarea', 'I raise my hands and let the wave go.');
+        await t.page.click('#send_but');
+        assert.equal((await t.page.evaluate(() => window.__sent.slice())).at(-1), 'I raise my hands and let the wave go.');
+        assert.deepEqual(t.errors, []);
+        await t.page.close();
+    } finally { await browser.close(); }
+});
+
+// User29 P04 (Fachplan §6 P04, E1): before a fight, with a foe here, the HUD offers the sprint as his whole action beside
+// the attacks and the step; the final ST hud_matrix case warrior-pre-MEDIUM-aware-sprint-hud found no such control (the
+// composer's filter outside a fight kept only attacks and steps, though action_input offered the sprint)
+test('U29 P04: before a fight the sprint is a control of the HUD; its draft is the sprint, sent as his sentence', { skip }, async () => {
+    const browser = await pw.chromium.launch();
+    try {
+        const t = await open(browser, BEFORE_M37);
+        assert.ok(!t.state.encounter, 'before the fight');
+        const keys = (await t.scan()).map((a) => a.key);
+        assert.ok(keys.includes('action:sprint:closer') && keys.includes('action:sprint:away'), keys.join(' '));
+        assert.equal(await t.use('action:sprint:closer'), 'ok');
+        const d = await t.draft();
+        assert.equal(d?.selection.kind, 'sprint');
+        assert.equal(d.selection.dir, 'closer');
+        assert.equal(validateActionSelection(d.selection, t.state, t.content).ok, true);
+        await t.page.click('#send_but');
+        assert.deepEqual(await t.page.evaluate(() => window.__sent.slice()), [naturalText(d.selection, t.state, t.content)]);
         assert.deepEqual(t.errors, []);
         await t.page.close();
     } finally { await browser.close(); }

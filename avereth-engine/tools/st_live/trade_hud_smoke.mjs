@@ -68,6 +68,11 @@ async function tradeHudChecks({page,calls,worldTimings,idle,onReload,out},checks
     // on its own seed, so a later step cannot hide it (the run log carries the checks of a failed run)
     await seed();
     const hired=await world();
+    // User29 P08 (Fachplan §9.3 item 2): the panel opens on an offer he can choose now, never on one that is only information
+    // (the newest choosable offer, here the open bid offer.t60.3; an offer that is only information comes after all of them)
+    const opened=await source.evaluate(e=>({value:e.value,text:e.selectedOptions[0]?.text||'',order:[...e.options].map(o=>o.value.startsWith('offer.')?(o.text.includes('nur Auskunft')?'info':'open'):'other')}));
+    checks.u29P08DefaultChoosable=opened.value.startsWith('offer.') && !opened.text.includes('nur Auskunft') && opened.order.lastIndexOf('open')<(opened.order.indexOf('info')<0?Infinity:opened.order.indexOf('info'));
+    if(!checks.u29P08DefaultChoosable) console.log('[trade_hud] u29P08 opened on '+JSON.stringify(opened));
     await source.selectOption(service);
     checks.serviceRow=await rowOf('guide').count()===1;
     await pick('guide',1);

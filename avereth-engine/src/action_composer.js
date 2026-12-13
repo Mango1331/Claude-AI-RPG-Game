@@ -379,7 +379,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const items=options.filter(a=>a.kind==='use');
         // N5 B / N10 B (HUD matrix, ENT-421/426): before a fight "Näher gehen" and "Zurückweichen" stand beside the attacks
         // (the scene's step, one band; nothing starts): the step alone the engine accepts there had no button of its own
-        const actions=options.filter(a=>a.kind!=='use' && (s.encounter || a.kind==='attack' || a.kind==='move') && (!activePanel || ['move','sprint','flee','sidestep','surrender','negotiation_answer'].includes(a.kind)));
+        // User29 P04: and the sprint, his whole action before a fight with a foe here (action_input offers it only then)
+        const actions=options.filter(a=>a.kind!=='use' && (s.encounter || a.kind==='attack' || a.kind==='move' || a.kind==='sprint') && (!activePanel || ['move','sprint','flee','sidestep','surrender','negotiation_answer'].includes(a.kind)));
         // User20 R1 (UI-1 §4.1): outside a fight the attacks are "Kampf beginnen", open while foes are present, folded
         // when only someone attackable is; choosing a target or a skill only marks, the sent draft attacks
         const startFight=!s.encounter && targets.length && actions.length;
@@ -693,7 +694,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         }
         const no=refusal();if(no){e.preventDefault();e.stopImmediatePropagation();tell(no);return;}
         armedUI={origin:origin(),type:'normal',blocked:null};
-        const d=draft();if(d && !textarea().value.trim()){textarea().value=d.label;armedUI.generatedLabel=d.label;}
+        // User29 P27: the send click fills the empty field first (as reserve would): his natural sentence, else the label
+        const d=draft();if(d && !textarea().value.trim()){const said=naturalText(d.selection,state(),content()) || d.label;textarea().value=said;armedUI.generatedLabel=said;}
         // .277 (E3): a system action ("#equip …", "#party …") is no narrated turn: its pane stays open
         armedUI.system=/^#/.test(textarea().value.trim());
     }

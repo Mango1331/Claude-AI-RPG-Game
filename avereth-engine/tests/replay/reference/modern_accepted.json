@@ -416,18 +416,18 @@
    "reason": "Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Bekannter Fehlerfall: Ausgabe und Welt unverändert, nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft). | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert. Das Objektvokabular des Extraktors (content/deltas.json, Feld same_as und ein Satz in der summary) ändert jeden extract-Prompt; geprüft gegen den AP2-Stand df3c341f mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms normalisiert), nur der extract-Fingerabdruck neu. | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef."
   },
   "vale-242#34": {
-   "entry": "cdf25dc1f1c1f3532e25444f26309d58caf6a58b5ce041da6e7023d23aa384b2",
+   "entry": "93b3f75847dac596fc37d0675b56d315fe8692a341eae9301f61323b128ff5a3",
    "fields": {
     "prompts": [
      [
       "extract",
-      "2553d4f13bb62c5b16f8ab7dba535aa527a76940a58d49179c89102cec09ef91"
+      "a526716e621acb55276d1e4b798da265fbfd8b91c53ed68f49e1ba48afc124d1"
      ]
     ]
    },
    "known_error": true,
    "cause": "P1-HAN-01",
-   "reason": "Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Bekannter Fehlerfall: Ausgabe und Welt unverändert, nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef."
+   "reason": "Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Bekannter Fehlerfall: Ausgabe und Welt unverändert, nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft). | User29-Abschluss (13.12.2026): bewusst nicht erneuert. Der Fall war schon am AP0-Stand e8f4cf8c ein geänderter bekannter Fehlerfall (Ausgabe anders als dieser Eintrag) und bleibt offen; seine Klärung ist nicht Teil des User29-Patches (Fachplan §9.4). Eine Erneuerung in AP4 hätte die bestehende Ausgabeabweichung mit angenommen und wurde zurückgenommen."
   },
   "hearth-243#64": {
    "entry": "c889803dcd4a1c8991b1366a18e5e5a20f0b1b07bcc59e6783c85170f7589443",

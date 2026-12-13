@@ -49,6 +49,12 @@ function step(s, state, content) {
  * @param {object} selection the typed selection (the authority; nothing here changes it)
  */
 export function naturalText(selection, state, content) {
+    const said = sentence(selection, state, content);
+    // a name that ends its own sentence ("Is the boundary stone still standing?") takes no second stop
+    return said ? said.replace(/([.!?…])\.$/, '$1') : said;
+}
+
+function sentence(selection, state, content) {
     const s = selection || {};
     try {
         if (s.kind === 'phase') {

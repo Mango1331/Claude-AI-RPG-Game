@@ -15,6 +15,7 @@ Grundsätzlich:
 - Lorebook `lorebook/Avereth_World_Lore_v0.15.json` als Character Lore der Karte;
 - je Build eine neue Kampagne; vor der Beta gibt es keine versionsübergreifende Spielstandskompatibilität (Arbeitsweise 01).
 - **Medienpaket (ab .283, optional):** Bilder, Musik und Umgebungsgeräusche liegen nur lokal und werden mit `tools/media/Install-AverethMedia.ps1` (Vorschau, dann `-Ausfuehren`) in die SillyTavern-Benutzerordner kopiert; Anleitung und Bedienung in [docs/ATMOSPHAERE_MEDIEN.md](docs/ATMOSPHAERE_MEDIEN.md). Der Erzählervertrag bleibt der von .282 (`Contract revision: 4.3.0-c.6.6.282`).
+- **Experiment .288 (User29-Verbesserungspatch, `experiment/287-architecture-simplification`):** Engine `4.3.0-c.6.6.288`, Erzählervertrag `Contract revision: 4.3.0-c.6.6.288` (eine Karte mit dem bisherigen Vertrag `4.3.0-c.6.6.282` wird als veraltet gemeldet; neu einzusetzen ist `content/narrator/Avereth_Narrator_Contract_v4.txt`), Extractor `extract-6.1-exp-u29`, Brett `board-5.9`. Intern technisch geprüft, nicht für Spieltests freigegeben; Inhalt und Grenzen in [docs/BUILD_288_USER29_VERBESSERUNGSPATCH.md](docs/BUILD_288_USER29_VERBESSERUNGSPATCH.md).
 
 Runtime V4-C ist der Standard für neue Kampagnen; laufende Kampagnen behalten ihren Pfad. Runtime V3 bleibt wählbar; ihre historischen Testrun-Fixtures laufen im Profil `test:legacy`.
 

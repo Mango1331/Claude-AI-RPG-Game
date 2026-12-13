@@ -150,6 +150,9 @@ test('P27 the templates: his sentence for each kind names only what he chose, as
     assert.equal(n({ kind: 'flee' }), 'I try to get away.');
     assert.equal(n({ kind: 'phase', steps: [{ kind: 'move', dir: 'closer', target: SP2 }, { kind: 'attack', skill: 'warrior.cleave', target: SP2 }] }), 'I move closer to Goblin Spearman B, then try Cleave on Goblin Spearman B.');
     assert.equal(n({ kind: 'board.read', rank: null }), 'I read the notices on the board.');
+    const asked = { ...at112, quests: { ...at112.quests, 'quest.q': { id: 'quest.q', title: 'Is the boundary stone still standing?' }, 'quest.r': { id: 'quest.r', title: 'Cull the pasture wolves' } } };
+    assert.equal(n({ kind: 'quest.accept', quest: 'quest.q' }, asked), 'I take on the contract: Is the boundary stone still standing?', 'a title that ends its sentence takes no second stop');
+    assert.equal(n({ kind: 'quest.accept', quest: 'quest.r' }, asked), 'I take on the contract: Cull the pasture wolves.');
     assert.equal(n({ kind: 'development.decline', offer: 'x' }), null, 'no template: the label stays the message');
     for (const t of [n({ kind: 'attack', skill: 'warrior.cleave', target: SP2 }), n({ kind: 'flee' })]) assert.doesNotMatch(t, /\b(?:hits?|struck|kills?|defeats?|bought|sold)\b/i, 'intent, never done');
 });

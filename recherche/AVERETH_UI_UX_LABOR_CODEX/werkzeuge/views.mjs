@@ -18,20 +18,23 @@ export function makeViews(E, content) {
 
     // Nur für Projektionen und Entwurfstexte. Die Buchung erhält stets den Originalzustand.
     function perspective(state) {
-        const s = structuredClone(state);
+        // Copy-on-write für reine Leseadapter. Auch für die historischen Schnitte
+        // der Chronik werden nur die hier geänderten Zweige kopiert.
+        const s = {...state, facts:{...state.facts},entities:{...state.entities},
+            scene:state.scene && {...state.scene},encounter:state.encounter && {
+                ...state.encounter,combatants:{...state.encounter.combatants}
+            }};
         for (const [k,f] of Object.entries(s.facts || {}))
             if (f.p === 'occupation' && (f.visibility || 'public') !== 'public' && !s.knowledge?.pc?.[f.id]) delete s.facts[k];
         for (const e of Object.values(s.entities || {})) {
             if (e.kind !== 'npc') continue;
-            e.name = e.known_name ?? e.name;
-            e.role = null;
-            e.template = 'commoner';
+            s.entities[e.id]={...e,name:e.known_name ?? e.name,role:null,template:'commoner'};
         }
         const hidden = new Set(s.scene?.concealed || []); hidden.delete('pc');
         if (s.scene) s.scene.present = (s.scene.present || []).filter(id => !hidden.has(id));
         if (s.encounter) {
             for (const id of hidden) delete s.encounter.combatants[id];
-            s.encounter.order = s.encounter.order.filter(id=>!hidden.has(id));
+            s.encounter.order = (s.encounter.order||[]).filter(id=>!hidden.has(id));
             if (hidden.has(s.encounter.current)) s.encounter.current = null;
         }
         return s;
@@ -225,7 +228,7 @@ export function makeViews(E, content) {
             const stop = Math.min(u + 2, end);
             const after = E.foldChat(chat, stop, { state: before, index: u }).state;
             prev = { state: after, index: stop };
-            const tc = safe(() => E.turnChanges(before, after, E.rec(chat[u]), u+1<end && chat[u + 1] && !chat[u + 1].is_user ? E.rec(chat[u + 1]) : null, content), { items: [] });
+            const tc = safe(() => changes(before, after, E.rec(chat[u]), u+1<end && chat[u + 1] && !chat[u + 1].is_user ? E.rec(chat[u + 1]) : null, content), { items: [] });
             const st = after.entities?.pc?.sheet;
             out.push({ user_index: u, input: chat[u].mes, reply: u+1<end && chat[u + 1] && !chat[u + 1].is_user ? chat[u + 1].mes : null,
                 clock: E.formatClock(after.clock?.minute ?? 0).split(' (')[0], minute: after.clock?.minute ?? 0,
@@ -253,7 +256,7 @@ export function makeViews(E, content) {
         c.push({ name: 'Erzähler', mes: '', is_user: false, is_system: false, extra: { avereth_proto_placeholder: true } });
         const after = E.foldChat(c).state;
         return { chat: c, events, models, error, booked: events.length > 0, outcome: outcomeOf(events,before), before, after,
-            turn: safe(() => E.turnChanges(before, after, E.rec(c.at(-2)), null, content), { items: [] }) };
+            turn: safe(() => changes(before, after, E.rec(c.at(-2)), null, content), { items: [] }) };
     }
 
     /** Ein Systembefehl (#rest, #assign, #equip …) wie F2 ihn ohne Erzählung bucht – ebenfalls über prepareGenerationAsync. */
@@ -272,7 +275,7 @@ export function makeViews(E, content) {
             extra: { type: 'comment', isSmallSys: false, avereth_panel: true, avereth_proto_placeholder: true } });
         const after = E.foldChat(c).state;
         return { chat: c, events, models, error, booked: events.length > 0, before, after, panels,
-            turn: safe(() => E.turnChanges(before, after, E.rec(c[c.length - (panels.length ? 2 : 1)]), null, content), { items: [] }) };
+            turn: safe(() => changes(before, after, E.rec(c[c.length - (panels.length ? 2 : 1)]), null, content), { items: [] }) };
     }
 
     /** Charaktererstellung über den echten Ablauf (startCampaign → Klasse → zwei Fähigkeiten), ohne Modell. */
@@ -298,5 +301,9 @@ export function makeViews(E, content) {
             events: r2.events.map((e) => e.t) };
     }
 
-    return { tradeDraft, actionText, combatView, checkSelection, tradeView, atlasView, peopleBook, boardView, situation, outcomeOf, chronicle, runSelection, runCommand, creationOptions, creationResult, BANDS };
+    function changes(before,after,player,reply) {
+        const card=E.turnChanges(perspective(before),perspective(after),player,reply,content);
+        return {items:card.items,world:card.world};
+    }
+    return { changes, tradeDraft, actionText, combatView, checkSelection, tradeView, atlasView, peopleBook, boardView, situation, outcomeOf, chronicle, runSelection, runCommand, creationOptions, creationResult, BANDS };
 }

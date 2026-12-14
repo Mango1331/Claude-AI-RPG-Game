@@ -106,7 +106,7 @@
     const inv = AV.view.inventory || {};
     const items = (inv.groups || []).flatMap((g) => g.items.filter((i) => !i.quest).map((i) => ({ ...i, group: g.label })));
     const box = $('#sellbox');
-    box.innerHTML = `<div class="card" style="max-height:260px;overflow:auto">${items.map((i) => `<div class="row" style="font-size:12px"><span title="${esc(i.id)}">${esc(i.name)}${items.some((x) => x !== i && x.name === i.name) ? `<div class="faint num" style="font-size:9.5px">${esc(i.id)}</div>` : ''}</span>
+    box.innerHTML = `<div class="card" style="max-height:260px;overflow:auto">${items.map((i,j) => `<div class="row" style="font-size:12px"><span>${esc(i.name)}${items.some((x) => x !== i && x.name === i.name) ? `<div class="faint num" style="font-size:9.5px">Posten ${j+1}</div>` : ''}</span>
       <span class="qty"><input type="number" min="0" max="${i.units}" value="${esc(H.sell[i.id] || '')}" data-sell="${esc(i.id)}"><span class="faint">/ ${i.units}</span></span></div>`).join('') || '<span class="faint">Nichts zu verkaufen.</span>'}</div>
       <div id="sellsum" style="font-size:12px;margin:4px 0"></div><button class="btn small primary" id="sellask" disabled>Gebot erfragen</button>`;
     const upd = () => {

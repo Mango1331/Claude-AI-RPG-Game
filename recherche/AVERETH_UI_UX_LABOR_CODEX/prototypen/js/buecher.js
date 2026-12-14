@@ -73,7 +73,7 @@
 
   // ------------------------------------------------------------------ Chronik (Zeitleiste aus turnChanges je Spielerzug)
   function chronik() {
-    const ch = B.chron && B.chronLen === AV.chat.length ? B.chron : (B.chron = AV.boot.V.chronicle(AV.chat), B.chronLen = AV.chat.length, B.chron);
+    const ch = B.chron && B.chronChat === AV.chat ? B.chron : (B.chron = AV.boot.V.chronicle(AV.chat), B.chronChat = AV.chat, B.chron);
     let day = null;
     const items = ch.map((t, i) => {
       const d = t.clock.split(',')[0];

@@ -24,6 +24,10 @@ vm.runInThisContext(fs.readFileSync(p+'engine/avereth_engine_289.js','utf8'));
     else for(const steps of [[...selection.steps].reverse(),[attack],[attack,{kind:'sidestep'}],[attack,{kind:'move',dir:'closer'}]])
       assert.ok(!matches({kind,steps}));
   }
+  const phase=input(181).selection;
+  assert.ok(test(181,phase));
+  assert.ok(!test(181,{...phase,steps:[...phase.steps].reverse()}));
+  assert.ok(!test(181,{...phase,steps:[{...phase.steps[0],dir:'away'},phase.steps[1]]}));
   const offer=input(59).selection;
   assert.ok(test(59,offer));
   for(const change of [{party:'x'},{total_gold:0},{terms:[]},{rows:[{id:'xx',units:1},offer.rows[1]]}])

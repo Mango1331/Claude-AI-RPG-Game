@@ -35,7 +35,8 @@ export async function probe({page,calls,idle,out,hold,turns,hud,pageErrors,media
   const input='#send_textarea', send='#send_but';
   let n=calls.length;
   await click('#sheetLab');await page.waitForSelector('[data-book]:visible');
-  await click('#bagLab');await shot('inventar');await click('#bagLab');
+  assert.match(await page.locator('#av-lab [data-book]').innerText(),/Kampfwerte.*MATK/);
+  await click('#bagLab'); assert.ok((await page.locator('#av-lab [data-book]').innerText()).length>4);await shot('inventar');await click('#bagLab');
   await page.fill(input,'cijpq m123');await page.locator(input).press('ArrowLeft');
   check('keyboard',await page.inputValue(input)==='cijpq m123' && calls.length===n);
   await page.fill(input,turns[0].player);
@@ -91,6 +92,10 @@ export async function probe({page,calls,idle,out,hold,turns,hud,pageErrors,media
     assert.ok(results[k].typed && results[k].same && results[k].x==='applied');
   }
   assert.equal(results.during.draft,'m123');
+  assert.deepEqual(results.stop.calls,['narrator']);
+  assert.ok(results.stop.n===results.hud.n-1 && results.edit.events<results.stop.events && results.edit.mp===results.free.mp);
+  assert.ok(results.trace.some(x=>x.name==='GENERATION_STOPPED') && results.trace.some(x=>x.name==='gesperrt'));
+  assert.deepEqual(pageErrors.filter(x=>!x.includes('Clicked stop button')),[]);
   assert.equal(results.during.x,'pending');
   assert.equal(results.stop.mp,results.hud.mp);
   assert.equal(results.edit.prefix,results.reload.prefix);

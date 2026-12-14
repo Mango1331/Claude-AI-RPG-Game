@@ -8,10 +8,10 @@
 // Die Choreografie spielt nur ab, was gebucht wurde. Sie erfindet nichts dazu. Silhouetten und Effekte sind Demo-Assets.
 (function () {
   const { $, $$, esc, h } = AV;
-  const X = { pc: 10, ENGAGED: 30, SHORT: 50, MEDIUM: 70, LONG: 90 };
+
   const BAND_DE = { ENGAGED: 'Nahkampf', SHORT: 'kurz', MEDIUM: 'mittel', LONG: 'weit' };
   const K = AV.Kampf = { sel: null, playing: false, snap: null, pre: false, log: [] };
-  const wait = (ms) => AV.wait(ms);
+
 
   // ------------------------------------------------------------------ Daten
   /** Kampfansicht: echte Begegnung, sonst die Vorbereitung aus dem Szenenwissen (Gegner sichtbar, TP noch unbekannt). */
@@ -20,7 +20,7 @@
     if (v.combat) return { ...v.combat, pre: false };
     const s = AV.state;
     const avail = (() => { try { return E.availableActions(s, content); } catch { return { actions: [], targets: [] }; } })();
-    const foes = (v.people || []).filter((p) => p.hostile && !p.dead);
+    const foes = (v.people || []).filter(p=>!p.dead && (p.hostile || p.id===K.focus));
     const first = foes[0]?.id;
     const skills = (avail.actions || []).filter((a) => a.kind === 'attack' && a.skill).map((a) => {
       const sk = E.skillOf(content, a.skill, s) || {};
@@ -29,14 +29,14 @@
       return { id: a.skill, name: a.label, kind: 'attack', band: sk.range?.band || null, area: !!a.area, cost, type: sk.type_text || null, effect: sk.effect_text || null,
         short: cost && Number(v.status?.[cost.resource]?.v ?? 0) < cost.amount ? cost.resource.toUpperCase() : null };
     });
-    return { pre: true, round: 0, current: 'pc', figures: foes.map((p) => ({ id: p.id, label: p.label, side: 'hostile', hp: null, max: null, band: p.band, out: false, body: null, awareness: p.awareness })),
+    return { pre: true, round: 0, current: 'pc', figures: foes.map((p) => ({ id: p.id, label: p.label, side: p.hostile?'hostile':'neutral', hp: null, max: null, band: p.band, out: false, body: null, awareness: p.awareness })),
       skills, order: [], actions: avail.actions || [], targets: avail.targets || [],
       pc: { hp: v.status?.hp?.v, max_hp: v.status?.hp?.max, mp: v.status?.mp?.v, max_mp: v.status?.mp?.max, sta: v.status?.sta?.v, max_sta: v.status?.sta?.max } };
   };
   const label = (id) => (id === 'pc' ? (AV.view.status?.name || 'Alaric') : (K.snap?.figures || K.data().figures).find((f) => f.id === id)?.label || AV.last?.outcome?.board?.labels?.[id] || 'Unbekannt');
 
   K.prepareStart = function (target) {
-    K.pre = true; K.sel = null;
+    K.focus=target; K.pre = true; K.sel = K.minor = null;
     AV.closeOverlay();
     AV.setMode('kampf');
     if (target) AV.toast('Kampfvorbereitung: Wähle eine Fähigkeit (1–3) und dann das Ziel. Erst „Ausführen“ bucht den Zug.');
@@ -112,19 +112,8 @@
 
   // ------------------------------------------------------------------ Bühne
   function positions(figs) {
-    const byBand = {};
-    figs.forEach((f) => (byBand[f.band || 'MEDIUM'] ||= []).push(f));
-    const pos = {};
-    // Gleichstand im selben Band: in die Tiefe staffeln (vordere/hintere Reihe). Die hintere Reihe steht höher, kleiner und
-    // trägt ihr Namensschild oben (Jury-Befund zu Bild 04). Seitlich rücken die Figuren nur so weit auseinander, dass sie
-    // innerhalb ihrer Bandzelle bleiben (±7,5 von 20 Punkten): Im Solokampf kennt die Engine keine Lage innerhalb eines
-    // Bands und keine Paarabstände (ENT-307, ENT-455). Die x-Achse bleibt reine Bandanzeige.
-    for (const [band, list] of Object.entries(byBand)) list.forEach((f, i) => {
-      const row = i % 2, col = Math.floor(i / 2), cols = Math.ceil(list.length / 2);
-      const step = Math.min(11, 7.5 / ((cols - 1) / 2 + 0.25));
-      const dx = (col - (cols - 1) / 2) * step + (list.length > 1 ? (row ? step / 4 : -step / 4) : 0);
-      pos[f.id] = { x: AV.ax((X[band] ?? 70) + dx), y: 12 + row * 14, back: row === 1, first: i === 0 };
-    });
+    const pos=Stage.places(figs);
+    for(const f of figs) pos[f.id].x=AV.ax(pos[f.id].x);
     return pos;
   }
   K.draw = function () {
@@ -139,12 +128,12 @@
       return AV.boot.V.checkSelection(AV.state, probe).ok;
     };
     const pcSvg = AvFig.FIG.mage(K.sel?.kind === 'attack' ? '#ffe2a8' : undefined);
-    $('#figures').innerHTML = `<button class="fig pc idle" data-cf="pc" style="left:${AV.ax(X.pc)}%;bottom:14%"><div class="fhp"><i style="width:${pct(d.pc.hp, d.pc.max_hp)}%"></i></div><span class="fig-svg">${pcSvg}</span><span class="plate">${esc(AV.view.status?.name || 'Alaric')}</span></button>` +
+    $('#figures').innerHTML = `<button class="fig pc idle" data-cf="pc" style="left:${AV.ax(14)}%;bottom:14%"><div class="fhp"><i style="width:${pct(d.pc.hp, d.pc.max_hp)}%"></i></div><span class="fig-svg">${pcSvg}</span><span class="plate">${esc(AV.view.status?.name || 'Alaric')}</span></button>` +
       d.figures.map((f) => {
         const ok = valid(f);
         const cls = ['fig', 'idle', pos[f.id].back ? 'back' : '', f.side === 'hostile' ? 'hostile' : 'ally', f.out ? 'out' : '', f.cover === 'full' ? 'covered' : '', ok === true ? 'targetable' : ok === false ? 'invalid' : '', K.sel?.target === f.id ? 'chosen' : '', area.has(f.id) ? 'inarea' : ''].join(' ');
         const hp = f.hp != null ? `<div class="fhp" title="${f.hp}/${f.max} TP"><i style="width:${pct(f.hp, f.max)}%"></i></div>` : '<div class="fhp" title="TP erst im Kampf sichtbar" style="opacity:.25"></div>';
-        return `<button class="${cls}" data-cf="${esc(f.id)}" style="left:${pos[f.id].x}%;bottom:${pos[f.id].y}%" title="${esc(f.label)}${f.hp != null ? ` · ${f.hp}/${f.max} TP` : ''}">${hp}${AvFig.figureFor(f)}<span class="plate">${esc(f.label)}${f.state ? ` · ${esc(f.state)}` : ''}${f.cover === 'full' && !f.out ? ' · volle Deckung' : ''}</span>${pos[f.id].first ? `<span class="fband">${esc(BAND_DE[f.band] || f.band || '')}</span>` : ''}</button>`;
+        return `<button class="${cls}" data-cf="${esc(f.id)}" style="left:${pos[f.id].x}%;bottom:${pos[f.id].y}%" title="${esc(f.label)}${f.hp != null ? ` · ${f.hp}/${f.max} TP` : ''}">${hp}${AvFig.figureFor(f)}<span class="plate">${esc(f.label)}${f.state ? ` · ${esc(f.state)}` : ''}${f.cover === 'full' && !f.out ? ' · volle Deckung' : ''}</span>${f.band ? `<span class="fband">${esc(BAND_DE[f.band] || f.band || '')}</span>` : ''}</button>`;
       }).join('');
     $$('#figures [data-cf]').forEach((b) => {
       b.onclick = () => (b.dataset.cf === 'pc' ? null : K.pickTarget(b.dataset.cf));
@@ -177,7 +166,7 @@
     const prev = !K.sel ? '<div class="faint" style="font-size:12px">Fähigkeit oder Zug wählen, dann Ziel auf der Bühne anklicken. Doppelklick auf ein Ziel führt sofort aus.</div>'
       : `<div style="font-size:13px"><b>${esc(K.sel.kind === 'attack' ? d.skills.find((k) => k.id === K.sel.skill)?.name : '')}${K.sel.kind === 'attack' ? '' : lab(selAction(d)?.label || K.sel.kind)}</b>
           ${K.sel.target ? ` → ${esc(label(K.sel.target))}` : ''}${K.sel.aim === 'band' ? ` (Band ${esc(BAND_DE[K.sel.band])})` : ''}</div>
-        ${chk ? (chk.ok ? `<div class="good" style="font-size:12px">✓ Engine: zulässig${chk.preview?.cost ? ` · ${chk.preview.cost} ${(d.skills.find((k) => k.id === K.sel.skill)?.cost?.resource || 'mp').toUpperCase()}` : ''}${chk.targets?.length ? ` · trifft ${chk.targets.map(label).map(esc).join(', ')}` : ''}${chk.preview?.moved ? ` · bewegt ${chk.preview.moved} Band` : ''}</div>`
+        ${chk ? (chk.ok ? `<div class="good" style="font-size:12px">✓ Engine: zulässig${chk.preview?.cost ? ` · ${chk.preview.cost} ${(d.skills.find((k) => k.id === K.sel.skill)?.cost?.resource || 'mp').toUpperCase()}` : ''}${chk.targets?.length ? ` · mögliche Ziele ${chk.targets.map(label).map(esc).join(', ')}` : ''}${chk.preview?.moved ? ` · bewegt ${chk.preview.moved} Band` : ''}</div>`
           : `<div class="why">✗ ${esc(chk.why || 'nicht zulässig')}</div>`) : ''}
         ${K.minorChoices(d).length ? `<div class="chips minor" style="margin:4px 0;align-items:center"><span class="faint" style="font-size:11px">Nebenaktion</span>
           <button class="btn small ${!K.minor ? 'on' : ''}" data-minor="">keine</button>${K.minorChoices(d).map((a) => `<button class="btn small ${K.minor?.key === a.key ? 'on' : ''}" data-minor="${esc(a.key)}" title="${esc(a.label)}">${lab(a.label)}</button>`).join('')}
@@ -213,6 +202,7 @@
     if (side) items.push(`<button class="hk" data-hka="${esc(side.key)}" title="${esc(side.label)}"><span class="n">${items.length + 1}</span><span class="ic">↺</span>Ausweichen</button>`);
     // Ohne Einzelflucht steht hier der Gruppenrückzug; sein Klammerhinweis bleibt sichtbar (Schlussprüfung zu N-B56-03).
     if (flee && items.length < 8) items.push(`<button class="hk ${flee.key === 'flee' ? '' : 'wide'}" data-hka="${esc(flee.key)}" title="${esc(flee.label)}"><span class="n">${items.length + 1}</span><span class="ic">⇠</span>${flee.key === 'flee' ? 'Flucht' : lab(flee.label)}</button>`);
+    if (K.sel) items.push(`<button id="quick" class="btn primary" ${K.check()?.ok?'':'disabled'}>Ausführen ↵</button>`);
     return items.join('');
   };
   K.bindHotbar = function () {
@@ -220,6 +210,7 @@
     $$('#hotbar [data-hka]').forEach((b) => { b.dataset.hk = $$('#hotbar .hk').indexOf(b); b.onclick = () => K.pickAction(b.dataset.hka); });
     $$('[data-skill]').forEach((b) => b.onclick = () => K.pickSkill(b.dataset.skill));
     $$('[data-act]').forEach((b) => b.onclick = () => K.pickAction(b.dataset.act));
+    if ($('#quick')) $('#quick').onclick=K.execute;
     $('#kexec') && ($('#kexec').onclick = K.execute);
     $('#kdraft') && ($('#kdraft').onclick = () => AV.draft(K.text()));
     $('#kcancel') && ($('#kcancel').onclick = K.clear);
@@ -238,27 +229,21 @@
     K.snap = structuredClone(K.data());
     K.playing = true;
     const wasDead = !!AV.view.status?.dead;
+    const bounds=AV.capture();
     const r = await AV.act({ selection: sel, text, label: text });
     K.sel = null; K.minor = null;
     if (!(r?.booked || r?.recorded) || !r.outcome) { K.playing = false; K.snap = null; AV.render(); return; }
-    const film=K.snap;
+
     K.playing = false; K.snap = null; K.pre = false;
     AV.render();
     K.afterFight(wasDead);
-    AV.effects?.(r.outcome,film);
+    $('#right').classList.remove('drawer');
+    AV.effects(r.outcome,bounds);
   };
   K.replay = async function () {
     if (K.playing || !AV.last?.outcome) return;
     const o = AV.last.outcome;
-    const snap = structuredClone(K.data());
-    // vor dem Zug: TP aus den ersten Treffern zurückrechnen (Spielerwissen: genau das zeigt das Kampf-HUD)
-    const first = {};
-    o.records.forEach((r) => r.strikes.forEach((t) => { if (!(t.target in first)) first[t.target] = t.hp_before; }));
-    snap.figures.forEach((f) => { if (f.id in first) { f.hp = first[f.id]; f.out = false; f.state = null; } });
-    if ('pc' in first) snap.pc.hp = first.pc;
-    K.snap = snap; K.playing = true; AV.render();
-    K.playing = false; K.snap = null; AV.render();
-    AV.effects?.(o,snap);
+    AV.effects(o);
   };
 
   K.afterFight = function () {

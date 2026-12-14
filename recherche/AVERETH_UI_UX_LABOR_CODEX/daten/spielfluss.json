@@ -1,0 +1,280 @@
+{
+  "results": {
+    "route": "5 → 19, Gilde, Auftrag, Überfall, Stufe 2",
+    "audio": "zwei Demokanäle gestartet und gestoppt",
+    "battle": "Fläche, Handel, Heilung, Animation aus, Party und Jagd"
+  },
+  "sizes": [
+    {
+      "width": 760,
+      "layout": "buehne",
+      "arr": [
+        {
+          "width": 305.859375,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        },
+        {
+          "width": 305.859375,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        },
+        {
+          "width": 305.859375,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        }
+      ]
+    },
+    {
+      "width": 760,
+      "layout": "foliant",
+      "arr": [
+        {
+          "width": 320.765625,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        },
+        {
+          "width": 320.765625,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        },
+        {
+          "width": 320.765625,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "layout": "buehne",
+      "arr": [
+        {
+          "width": 303.390625,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        },
+        {
+          "width": 303.390625,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        },
+        {
+          "width": 303.390625,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "layout": "foliant",
+      "arr": [
+        {
+          "width": 430.84375,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        },
+        {
+          "width": 430.84375,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        },
+        {
+          "width": 430.84375,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        }
+      ]
+    },
+    {
+      "width": 1180,
+      "layout": "buehne",
+      "arr": [
+        {
+          "width": 349.4375,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        },
+        {
+          "width": 349.4375,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        },
+        {
+          "width": 349.4375,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        }
+      ]
+    },
+    {
+      "width": 1180,
+      "layout": "foliant",
+      "arr": [
+        {
+          "width": 497.921875,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        },
+        {
+          "width": 497.921875,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        },
+        {
+          "width": 497.921875,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "layout": "buehne",
+      "arr": [
+        {
+          "width": 440.6875,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        },
+        {
+          "width": 440.6875,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        },
+        {
+          "width": 440.6875,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "layout": "foliant",
+      "arr": [
+        {
+          "width": 609.71875,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        },
+        {
+          "width": 609.71875,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        },
+        {
+          "width": 609.71875,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "layout": "buehne",
+      "arr": [
+        {
+          "width": 602.9375,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        },
+        {
+          "width": 602.9375,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        },
+        {
+          "width": 602.9375,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "layout": "foliant",
+      "arr": [
+        {
+          "width": 816.125,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        },
+        {
+          "width": 816.125,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        },
+        {
+          "width": 816.125,
+          "fit": true,
+          "overflow": false,
+          "visible": true,
+          "targets": true
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

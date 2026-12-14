@@ -20,7 +20,7 @@ globalThis.mountFrame = async function (image) {
   }
   function showBook(){
     const el=q('[data-book]');el.hidden=!book;
-    el.textContent=book==='sheet'?Stage.status(view).join('   ·   ')+'   ·   '+view.sheet.rows.map(r=>r.title).join(' / '):
+    el.textContent=book==='sheet'?Stage.status(view).join('   ·   ')+'   ·   '+view.sheet.rows.map(r=>r.label+' '+r.value).join(' / '):
       book==='bag'?view.inventory.groups.map(g=>g.label+' · '+g.items.map(i=>i.name).join(', ')).join(' — '):'';
   }
   function refresh(){

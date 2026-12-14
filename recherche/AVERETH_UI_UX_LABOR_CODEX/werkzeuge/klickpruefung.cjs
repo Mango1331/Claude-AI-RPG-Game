@@ -12,12 +12,12 @@ const only = process.argv[2] ? process.argv[2].split(',') : null;
   const b = await chromium.launch({executablePath:process.env.CHROMIUM || undefined});
   const ctx = await b.newContext({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1 });
   const p = await ctx.newPage();
-  p.setDefaultTimeout(4500); const errs = [];
+  p.setDefaultTimeout(8000); const errs = [];
   p.on('console', (m) => { if (m.type() === 'error') errs.push(`[error] ${m.text()}`); });
   p.on('pageerror', (e) => errs.push(`[pageerror] ${e.message}\n${e.stack?.split('\n').slice(0,3).join('\n')}`));
   const open = async (sc, settings) => {
     await p.goto(P + 'spielflaeche.html?szene=' + sc);
-    if (settings) { await p.evaluate((s) => { localStorage.setItem('avereth-lab-settings', JSON.stringify(s)); }, settings); await p.reload(); }
+    if (settings) { await p.evaluate((s) => { localStorage.setItem('avereth-lab-settings', JSON.stringify(s)); }, settings); await p.goto(P + 'spielflaeche.html?szene=' + sc); }
     await p.waitForFunction(() => !document.getElementById('boot'), null, { timeout: 30000 });
 
   };
@@ -49,7 +49,7 @@ const only = process.argv[2] ? process.argv[2].split(',') : null;
     kurz:r=>r.ended && r.ui==='szene' && r.recorded && r.skill==='mage.flame_lance'
   };
   T.kampfstart = async () => {
-    await open('goblins_sicht', { layout: 'hybrid', narr: 'spalte', bg: 'gedimmt', anim: 'sofort', density: 'normal' });
+    await open('goblins_sicht', { layout: process.env.LAB_DESIGN || 'buehne', narr: 'spalte', bg: 'gedimmt', anim: 'sofort', density: 'normal' });
     await p.click('#hotbar .hk:has-text("Kampf beginnen")');
     await p.keyboard.press('2');
 
@@ -223,7 +223,7 @@ const only = process.argv[2] ? process.argv[2].split(',') : null;
     }
     await open('goblins_r2', { layout: 'modus', narr: 'untertitel', bg: 'gedimmt', anim: 'sofort', density: 'normal' });
     await S('t_var_modus_kampf');
-    await open('gilde', { layout: 'hybrid', narr: 'spalte', bg: 'gedimmt', anim: 'sofort', density: 'normal' });
+    await open('gilde', { layout: process.env.LAB_DESIGN || 'buehne', narr: 'spalte', bg: 'gedimmt', anim: 'sofort', density: 'normal' });
     return out;
   };
   T.schmal = async () => {

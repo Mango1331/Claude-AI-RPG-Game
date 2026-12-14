@@ -12,10 +12,15 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
-  const wait = (ms) => new Promise((r) => setTimeout(r, ms * Number(getComputedStyle(document.body).getPropertyValue('--anim') || 1)));
+
 
   // ------------------------------------------------------------------ Szenen (Indizes im aufgezeichneten Chat, Ende exklusiv)
   const SCENES = [
+    { key:'stadt',src:'user30',end:5,title:'Vor Alderwatch',sub:'Über den Originalzug zur Gilde',tags:['Stadt'] },
+    { key:'woelfe',src:'user30',end:17,title:'Wölfe am Weg',sub:'Arcane Wave · ein Zug in der Aufnahme',tags:['Reise','Kampf'] },
+    { key:'suche',src:'user30',end:39,title:'In der Mühle',sub:'Den Weg erfragen und Spuren folgen',tags:['Entdeckung'] },
+    { key:'jagd',src:'user30',end:179,title:'Auf der Fährte',sub:'Originalzug für die Spurensuche',tags:['Jagd'] },
+    { key:'rudel',src:'user30',end:181,title:'Wolfsrudel',sub:'Erst näher gehen, dann Arcane Wave',tags:['Nebenaktion'] },
     { key: 'gilde', src: 'user30', end: 13, title: 'Gildenhalle Alderwatch', sub: 'Brett gelesen · Tag 1', tags: ['Stadt', 'Brett', 'Personen'] },
     { key: 'goblins_sicht', src: 'user30', end: 41, title: 'Mühlenfurt – Goblins in Sicht', sub: 'vor dem Kampf · Angriff wählbar', tags: ['Erkundung', 'Kampfbeginn'] },
     { key: 'goblins_r2', src: 'user30', end: 43, title: 'Mühlenfurt – Kampf, Runde 2', sub: 'vier Goblins · Flächenzauber', tags: ['Kampf'] },
@@ -28,15 +33,16 @@
     { key: 'markt', src: 'user30', end: 193, title: 'Hart & Hide – Monsterteile', sub: 'Gebot 37 Gold (nicht bindend)', tags: ['Handel', 'Verkauf'] },
     { key: 'markt2', src: 'user30', end: 197, title: 'Hart & Hide – nachverhandelt', sub: 'Gebot 42 Gold unter Bedingung', tags: ['Handel'] },
     { key: 'ende', src: 'user30', end: null, title: 'Endstand Snapshot 3', sub: 'Tag 3 · Level 11', tags: ['Bücher'] },
+    { key:'gruppe',src:'party',end:33,title:'Partykampf · Rückblick',sub:'Zug vor und nach dem Kampf · Linie ansehen',tags:['Gruppe'],fixture:true },
     { key: 'party', src: 'party', end: null, title: 'Mit Gefährten (Fixture)', sub: 'Engine-Testdaten s09_party', tags: ['Party'], fixture: true },
     { key: 'eklasse', src: 'charakter', end: null, title: 'Rang E: Klassenwahl (Fixture)', sub: 'Engine-Testdaten s10_charakter', tags: ['Aufstieg', 'Rang E'], fixture: true },
   ];
 
   const AV = window.AV = {
-    $, $$, esc, h, wait, SCENES,
+     $, $$, esc, h, SCENES,
     requests: [], boot: null, chats: null, orig: null, chat: null, scene: null, state: null, view: null, ui: { mode: 'szene', sel: null },
     last: null, // letzter Zug: {input, narration, recorded, events, turn, models, phases, outcome}
-    settings: JSON.parse(localStorage.getItem('avereth-lab-settings') || 'null') || { layout: 'hybrid', narr: 'spalte', bg: 'gedimmt', anim: 'voll', density: 'normal' },
+    settings: (()=>{try{return JSON.parse(localStorage.getItem('avereth-lab-settings'))}catch{return null}})() || { layout: 'buehne', narr: 'spalte', bg: 'voll', anim: matchMedia('(prefers-reduced-motion: reduce)').matches?'sofort':'voll', density: 'normal' },
     media: { bg: new Map(), music: new Map(), ambient: new Map(), audio: null },
     hooks: { mode: [] },
   };
@@ -47,6 +53,8 @@
     const t0 = performance.now();
     AV.boot = await AverethEngine.boot();
     AV.chats = window.AVERETH_CHATS;
+    const skin=new URLSearchParams(location.search).get('design');
+    if (['buehne','foliant'].includes(skin)) Object.assign(AV.settings,{layout:skin,narr:'spalte'});
     AV.applySettings();
     const want = new URLSearchParams(location.search).get('szene') || 'gilde';
     await AV.loadScene(want);
@@ -57,19 +65,23 @@
 
   AV.loadScene = async function (key) {
     if (AV.busy) return;
+    $('#right').classList.remove('drawer');
     if (AV.Kampf) Object.assign(AV.Kampf,{sel:null,minor:null,pre:false,snap:null,playing:false});
     $('.victory')?.remove(); $('#say').value = '';
+    $('#fx').replaceChildren();
     const sc = SCENES.find((s) => s.key === key) || SCENES[0];
     AV.scene = sc;
     AV.orig = AV.chats[sc.src];
     const end = sc.end ?? AV.orig.length;
     AV.chat = structuredClone(AV.orig.slice(0, end));
+    AV.baseLength=end;
     AV.ui = { mode: 'szene', sel: null };
+    AV.Buecher.chronSel=null;
     AV.last = AV.recordedTurn(end);
     AV.refresh();
     AV.setMode(AV.view.combat ? 'kampf' : 'szene', { quiet: true });
     AV.closeOverlay();
-    history.replaceState(null, '', `?szene=${sc.key}`);
+    AV.route();
   };
 
   /** Der zuletzt aufgezeichnete Zug vor `end`: Eingabe, echte Erzählung, gebuchte Events. */
@@ -80,7 +92,7 @@
     if (u < 0) return null;
     const E = AV.boot.E;
     const before = E.foldChat(c, u).state, after = E.foldChat(c, end).state;
-    const turn = (() => { try { return E.turnChanges(before, after, E.rec(c[u]), E.rec(c[r]), AV.boot.content); } catch { return { items: [] }; } })();
+    const turn = (() => { try { return AV.boot.V.changes(before, after, E.rec(c[u]), E.rec(c[r]), AV.boot.content); } catch { return { items: [] }; } })();
     return { input: c[u].mes, narration: c[r].mes, replyIndex: r, recorded: true, events: E.rec(c[u])?.events || [], turn, outcome: AV.boot.V.outcomeOf(E.rec(c[u])?.events,before),
       system: c[u].mes.trim().startsWith('#'),
       phases: { input: 'done', booked: (E.rec(c[u])?.events || []).length ? 'done' : 'skip', narr: c[u].mes.trim().startsWith('#') ? 'skip' : 'done', world: E.rec(c[r])?.extraction?.status ? 'done' : 'skip', saved: 'done' } };
@@ -92,7 +104,7 @@
     AV.state = E.foldChat(AV.chat).state;
     AV.view = V.situation(AV.chat, AV.chat.length, AV.state);
     AV.foldMs = Math.round(performance.now() - t0);
-    AV.render();
+    AV.render(); AV.playAudio();
   };
 
   // ------------------------------------------------------------------ Aktionen über den echten HUD-Pfad
@@ -104,8 +116,10 @@
     if (!Replay.equal(AV.chat,AV.orig.slice(0,AV.chat.length)) || !AV.orig[AV.chat.length]?.is_user || !AV.orig[AV.chat.length+1]) return null;
     const end = Math.min(AV.chat.length + 2, AV.orig.length);
     AV.chat = structuredClone(AV.orig.slice(0, end));
+    const hp=AV.view.status.hp.v;
     AV.last = AV.recordedTurn(end);
     AV.refresh();
+    if(AV.view.status.hp.v>hp) AV.heal(AV.view.status.hp.v-hp);
     return AV.last;
   };
 
@@ -129,6 +143,7 @@
     AV.last = { input: text || command, narration: command && r.panels?.length ? r.panels.join('\n\n') : null, system: !!command, recorded: false, events: r.events, turn: r.turn, models: r.models, outcome: r.outcome,
       phases: { input: 'done', booked: 'done', narr: narrNeeded ? 'open' : 'skip', world: narrNeeded ? 'open' : 'skip', saved: 'local' } };
     AV.refresh();
+    if (AV.view.status.hp.v > r.before.entities.pc.sheet.hp && r.events.length) AV.heal?.(AV.view.status.hp.v-r.before.entities.pc.sheet.hp);
     return r;
   };
 
@@ -146,7 +161,7 @@
     if (!t) return;
     // UI-02 Vortippen: während ein Zug läuft bleibt das Feld tippbar, nur Senden ist gesperrt.
     if (AV.Kampf?.playing || AV.busy) { AV.toast('Zug läuft – Senden gesperrt, dein Text bleibt als Entwurf erhalten.', 'warn'); return; }
-    if (sameAsRecorded(null, t)) { AV.followRecording(); $('#say').value = ''; return; }
+    if (sameAsRecorded(null, t)) { $('#recnext').click(); $('#say').value = ''; return; }
     AV.toast('Freitext geht im Spiel an den Planer (ein Modellaufruf). Der Prototyp ruft kein Modell auf – nutze Aktionen oder die aufgezeichnete Eingabe.', 'warn');
   };
   AV.draft = function (text) { const t = $('#say'); t.value = text; t.focus(); AV.toast('✎ Entwurf: steht nur im Eingabefeld, nichts wird gesendet.'); };
@@ -166,6 +181,7 @@
     AV.drawStage();
     // rechts
     $('#right').innerHTML = AV.ui.mode === 'kampf' && AV.Kampf ? AV.Kampf.sideHtml() : AV.rightHtml(v);
+    if (AV.ui.mode==='kampf' && AV.Kampf.sel) $('#right').scrollTop=0;
     AV.bindPeople();
     // Erzählung
     AV.drawNarr();
@@ -237,6 +253,7 @@
   /** Der freie Teil der Bühne (ohne Erzählspalte), in Prozent der Bühnenbreite. */
   AV.area = function () {
     const b = document.body.dataset;
+    if (b.layout==='foliant') return {x0:46,x1:97};
     if (b.narr === 'spalte' && b.layout !== 'aplus') {
       const st = $('#stage').getBoundingClientRect().width || 1, nw = $('#narr').getBoundingClientRect().width || 0;
       return { x0: 4, x1: Math.max(34, 100 - (nw / st) * 100 - 2) };
@@ -249,54 +266,40 @@
   AV.drawStage = function () {
     const v = AV.view, sit = v.atmosphere && !v.atmosphere.error ? v.atmosphere : null;
     const place = v.status?.place || '';
-    const key = AvFig.backdropKey(sit, place);
+    const key = Stage.plate(v);
     const part = sit?.part || 'day';
     const media = AV.mediaBackground();
     const sig = media ? `m:${media}` : `${key}:${part}`;
     if ($('#backdrop').dataset.sig !== sig) {
       $('#backdrop').dataset.sig = sig;
-      $('#backdrop').innerHTML = media ? `<img alt="" src="${media}">` : AvFig.backdrop(key, part);
+      $('#backdrop').innerHTML = media ? `<img alt="" src="${media}">` : `<div class="art ${key}"></div>`;
     }
-    $('#scenetitle').innerHTML = `<span class="h">${esc(AV.scene.title)}</span>${media ? '<span class="src engine">Hintergrund: eigene Datei, Wahl durch Engine</span>' : '<span class="src demo">Bühnenbild: Platzhalter</span>'}`;
+    $('#origin').textContent = (AV.scene.fixture?'Fixture':'User30') + (AV.last?.recorded?' · Aufzeichnung':' · lokal gebucht');
+    $('#recnext').disabled=!AV.last?.recorded || !AV.orig[AV.chat.length+1];
+    const title=AV.chat.length===AV.baseLength?AV.scene.title:place.split(' · ').at(-1);
+    $('#scenetitle').innerHTML = `<span class="h">${esc(title)}</span>${media ? '<span class="src engine">Hintergrund: eigene Datei, Wahl durch Engine</span>' : '<span class="src demo">Ersatzkulisse</span>'}`;
     if (AV.ui.mode === 'kampf' && AV.Kampf) { AV.Kampf.draw(); return; }
     $('#lane').innerHTML = '';
     // Figuren der Szene (Spielerwissen: peopleModel)
     const ppl = (v.people || []).filter((p) => !p.dead).slice(0, 6);
-    // Wer ein gebuchtes Distanzband hat (Gegner in Sicht), steht nach diesem Band in der Tiefe: weiter weg = weiter rechts, höher,
-    // kleiner. Gleichstand im selben Band wird wie auf der Kampfbühne (kampf.js positions) in vordere/hintere Reihe gestaffelt.
-    // Gefährten stehen getrennt bei Alaric. Alle anderen stehen auf neutralen Plätzen ohne Lagebehauptung; sind Gegner mit Band
-    // in Sicht, rücken sie in eine hintere, kleinere Reihe, damit sie nicht wie ein Band gelesen werden.
-    const DEP = { ENGAGED: 0, SHORT: 1, MEDIUM: 2, LONG: 3 };
-    const party = ppl.filter((p) => p.party).map((p) => p.id);
-    const neutral = ppl.filter((p) => !p.party && DEP[p.band] == null).map((p) => p.id);
-    const banded = {};
-    ppl.forEach((p) => { if (!p.party && DEP[p.band] != null) (banded[DEP[p.band]] ||= []).push(p.id); });
-    const anyBand = Object.keys(banded).length > 0;
-    const spot = (p) => {
-      const d = DEP[p.band];
-      if (p.party) { const k = party.indexOf(p.id); return { x: 20 + k * 7, y: 12 + (k % 2) * 4, ds: 1, back: false }; }
-      if (d != null) {
-        const list = banded[d], j = list.indexOf(p.id), row = j % 2, col = Math.floor(j / 2), cols = Math.ceil(list.length / 2);
-        const dx = (col - (cols - 1) / 2) * 6 + (list.length > 1 ? (row ? 1.5 : -1.5) : 0);
-        return { x: 36 + d * 17 + dx, y: 14 + d * 6 + row * 12, ds: (1 - d * 0.15) * (row ? 0.85 : 1), back: row === 1 };
-      }
-      const k = neutral.indexOf(p.id), m = Math.max(neutral.length, 1);
-      return anyBand ? { x: 36 + (k + .5) * (58 / m), y: 36 + (k % 2) * 3, ds: 0.7, back: true } : { x: 36 + (k + .5) * (58 / m), y: 14 + (k % 2) * 4, ds: 1, back: false };
-    };
-    $('#figures').innerHTML = `<button class="fig pc idle" style="left:${AV.ax(12)}%"><span class="fig-svg">${AvFig.FIG.mage()}</span><span class="plate">${esc(v.status?.name || 'Alaric')}</span></button>` +
+    const positions=Stage.places(ppl);
+    const spot=p=>positions[p.id];
+    $('#figures').innerHTML = `<button class="fig pc idle" style="left:${AV.ax(14)}%"><span class="fig-svg">${AvFig.FIG.mage()}</span><span class="plate">${esc(v.status?.name || 'Alaric')}</span></button>` +
       ppl.map((p) => {
         const q = spot(p);
-        return `<button class="fig idle ${q.back ? 'back' : ''} ${p.hostile ? 'hostile' : p.party ? 'ally' : ''}" data-fig="${esc(p.id)}" style="left:${AV.ax(q.x)}%;bottom:${q.y}%;--ds:${q.ds}">${AvFig.figureFor(p)}<span class="plate">${esc(p.label)}</span></button>`;
+        return `<button class="fig idle ${q.back ? 'back' : ''} ${p.hostile ? 'hostile' : p.party ? 'ally' : ''}" data-fig="${esc(p.id)}" style="left:${AV.ax(q.x)}%;bottom:${q.y}%;--ds:${q.ds}">${AvFig.figureFor(p)}<span class="plate">${esc(p.label)}${p.band?" · "+Stage.distance(p):""}</span></button>`;
       }).join('');
-    $$('#figures [data-fig]').forEach((b) => b.onclick = () => { const el = $(`.person[data-person="${CSS.escape(b.dataset.fig)}"]`); if (el) { el.classList.add('open'); el.scrollIntoView({ block: 'nearest' }); } });
+    $$('#figures [data-fig]').forEach((b) => b.onclick = () => { const narrow=$('#narrow-tabs').offsetWidth;
+      if(narrow) $('[data-narrow="right"]').click();
+      const el = $(`.person[data-person="${CSS.escape(b.dataset.fig)}"]`,narrow?$('#ov'):document); if (el) { el.classList.add('open'); el.scrollIntoView({ block: 'nearest' }); } });
     // Hotspots aus Engine-Daten
     const hs = [];
-    if (v.board?.here) hs.push({ x: 80, y: 34, ic: '▤', lbl: 'Auftragsbrett', on: () => AV.openBook('auftraege') });
-    if ((v.trade?.offers || []).some((o) => !o.canon) || (v.trade?.offers || []).length) hs.push({ x: 74, y: 58, ic: '⚖', lbl: 'Handel', on: () => AV.Handel?.open() });
+    if (v.board?.here) hs.push({ x: 73, y: 26, ic: '▤', lbl: 'Auftragsbrett', on: () => AV.openBook('auftraege') });
+    if ((v.trade?.offers || []).some((o) => !o.canon) || (v.trade?.offers || []).length) hs.push({ x: 76, y: 40, ic: '⚖', lbl: 'Handel', on: () => AV.Handel?.open() });
     if (v.dungeon && !v.dungeon.error) hs.push({ x: 86, y: 18, ic: '⌖', lbl: 'Dungeonkarte', on: () => AV.Atlas?.open({ dungeon: true }) });
     const exits = (v.travel?.options || []).filter((o) => o.group === 'exits' || o.group === 'underway').slice(0, 2);
-    exits.forEach((o, i) => hs.push({ x: 8 + i * 4, y: 22 + i * 14, ic: '➜', lbl: o.label.length > 34 ? `${o.label.slice(0, 33)}…` : o.label, on: () => AV.Atlas?.goOption(o.key) }));
-    if (v.rest && typeof v.rest === 'string' && !v.combat) hs.push({ x: 50, y: 76, ic: '☾', lbl: 'Rasten', on: () => AV.Rast?.open() });
+    exits.forEach((o, i) => hs.push({ x: 14, y: 27 + i * 19, ic: '➜', lbl: o.label.length > 34 ? `${o.label.slice(0, 33)}…` : o.label, on: () => AV.Atlas?.goOption(o.key) }));
+    if (v.rest && typeof v.rest === 'string' && !v.combat) hs.push({ x: 46, y: 37, ic: '☾', lbl: 'Rasten', on: () => AV.Rast?.open() });
     $('#hotspots').innerHTML = hs.map((x, i) => `<button class="hot" data-hot="${i}" style="left:${AV.ax(x.x)}%;top:${x.y}%"><span class="ring">${x.ic}</span><span class="lbl">${esc(x.lbl)}</span></button>`).join('');
     $$('#hotspots .hot').forEach((b) => b.onclick = () => hs[+b.dataset.hot].on());
   };
@@ -348,6 +351,7 @@
   AV.drawHotbar = function () {
     if (AV.ui.mode === 'kampf' && AV.Kampf) { $('#hotbar').innerHTML = AV.Kampf.hotbarHtml(); AV.Kampf.bindHotbar(); return; }
     const v = AV.view, acts = [];
+    if (AV.scene.key==='gruppe') acts.push({ic:'◇',l:'Aufstellung',on:AV.lineReview});
     if (v.board?.here) acts.push({ ic: '▤', l: 'Brett', on: () => AV.openBook('auftraege') });
     if ((v.trade?.partners || []).length) acts.push({ ic: '⚖', l: 'Handel', on: () => AV.Handel?.open() });
     const foes = (v.people || []).filter((p) => p.actions?.attack && p.hostile);
@@ -373,56 +377,66 @@
     AV.playAudio();
   };
   AV.overlay = function (el) { AV.closeOverlay(); el.classList.add('overlay'); el.id = 'ov'; $('#stage').append(el); return el; };
-  AV.closeOverlay = function () { $('#ov')?.remove(); $('.ceremony')?.remove(); };
+  AV.closeOverlay = function () { $('#ov')?.remove(); $('.ceremony')?.remove(); $('#campglow')?.remove(); };
   AV.openBook = function (k) { if (k === 'atlas') return AV.Atlas?.open({}); AV.Buecher?.open(k); };
 
   AV.toast = function (msg, kind = '') { $('.toast')?.remove(); const t = h(`<div class="toast ${kind}">${esc(msg)}</div>`); document.body.append(t); setTimeout(() => t.remove(), 5200); };
 
   AV.keys = function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
     if (e.target.matches('textarea, input')) { if (e.key === 'Enter' && !e.shiftKey && e.target.id === 'say') { e.preventDefault(); AV.send(); } return; }
     const k = e.key.toLowerCase();
-    if (k === 'escape') { AV.closeOverlay(); $('.settings')?.classList.add('hidden'); $('.scenepick')?.classList.add('hidden'); if (AV.Kampf) AV.Kampf.clear(); return; }
+    if (k === 'escape') { $('#right').classList.remove('drawer'); AV.closeOverlay(); $('.settings')?.classList.add('hidden'); $('.scenepick')?.classList.add('hidden'); if (AV.Kampf) AV.Kampf.clear(); return; }
+    if ($('.settings:not(.hidden),.scenepick:not(.hidden)')) return;
+    if ($('#ov,.ceremony') && (k==='enter'||/^[1-8]$/.test(k))) return;
     const books = { c: 'charakter', i: 'inventar', j: 'chronik', p: 'personen', q: 'auftraege', m: 'atlas' };
     if (books[k]) { AV.openBook(books[k]); return; }
     if (/^[1-8]$/.test(k)) { const b = $(`#hotbar [data-hk="${+k - 1}"]`); if (b && !b.disabled) b.click(); return; }
-    if (k === 'enter' && AV.ui.mode === 'kampf') AV.Kampf?.execute();
+    if (k === 'enter' && !e.repeat && !$('#ov,.ceremony') && AV.ui.mode === 'kampf' && !e.target.closest('button')) AV.Kampf?.execute();
     if (document.body.dataset.narr === 'untertitel' && (k === 'arrowright' || k === ' ')) { AV.vnStep?.(1); e.preventDefault(); }
     if (document.body.dataset.narr === 'untertitel' && k === 'arrowleft') AV.vnStep?.(-1);
   };
 
   // ------------------------------------------------------------------ Designschalter
   const OPTS = {
-    layout: [['hybrid', 'Abenteurer-Rahmen + Bühne'], ['vn', 'Erzählbühne (VN)'], ['modus', 'Modusbildschirme'], ['aplus', 'Layout A+ (Chat)']],
-    narr: [['spalte', 'Spalte'], ['untertitel', 'Untertitel'], ['buch', 'Buchseite'], ['aus', 'nur Zugkarte']],
+    fig: [['sprite','Pixel'],['silhouette','Schatten'],['token','Medaillon']],
+    layout: [['buehne','Bühne'],['foliant','Foliant'],['hybrid', 'Abenteurer-Rahmen + Bühne'], ['vn', 'Erzählbühne (VN)'], ['modus', 'Modusbildschirme'], ['aplus', 'Layout A+ (Chat)']],
+    narr: [['spalte', 'Spalte'], ['untertitel', 'Absatzseiten'], ['buch', 'Buchseite'], ['aus', 'nur Zugkarte']],
     bg: [['voll', 'voll'], ['gedimmt', 'gedimmt'], ['vignette', 'Vignette'], ['aus', 'aus']],
     anim: [['voll', 'voll'], ['reduziert', 'reduziert'], ['sofort', 'sofort']],
     density: [['normal', 'normal'], ['kompakt', 'kompakt']],
   };
   AV.applySettings = function () {
     const s = AV.settings, b = document.body.dataset;
+    b.fig=s.fig || 'sprite';
+    if (['buehne','foliant'].includes(s.layout)) s.narr='spalte';
     b.layout = s.layout; b.narr = s.layout === 'vn' && s.narr === 'spalte' ? 'untertitel' : s.narr; b.bg = s.bg; b.anim = s.anim; b.density = s.density;
     document.documentElement.style.setProperty('--anim', s.anim === 'voll' ? '1' : s.anim === 'reduziert' ? '.5' : '.01');
-    localStorage.setItem('avereth-lab-settings', JSON.stringify(s));
+    try { localStorage.setItem('avereth-lab-settings', JSON.stringify(s)); } catch { /* privates Fenster */ }
   };
   AV.settingsHtml = function () {
     const grp = (k, t, note = '') => `<div class="grp"><div class="h">${t}</div>${note ? `<p>${note}</p>` : ''}<div class="opts">${OPTS[k].map(([v, l]) => `<button class="btn small ${AV.settings[k] === v ? 'on' : ''}" data-set="${k}" data-val="${v}">${l}</button>`).join('')}</div></div>`;
     return `<div class="h" style="font-size:13px;margin-bottom:8px">Designschalter</div>
-      ${grp('layout', 'Gesamtaufbau', 'Gleiche Engine-Daten, verschiedene Oberflächen – zum direkten Vergleich.')}
-      ${grp('narr', 'Erzählung', '„nur Zugkarte“ verliert Such-, Jagd- und Fährtenergebnisse: Sie stehen nur in der Prosa (ENT-446).')}${grp('bg', 'Hintergrund')}${grp('anim', 'Animation', '„sofort“ zeigt jedes Ergebnis ohne Choreografie (keine Wartezeit).')}${grp('density', 'Dichte')}
+      ${grp('fig','Figuren · reine Gestaltung')}
+      <p>Plätze sind grafisch. Entfernung gilt nur laut Bandtext. Die vier gemalten Bilder und der synthetische Ton sind Ersatzmedien.</p>
+      ${grp('bg', 'Hintergrund')}${grp('anim', 'Animation', '„sofort“ zeigt jedes Ergebnis ohne Choreografie (keine Wartezeit).')}${grp('density', 'Dichte')}
       <div class="grp"><div class="h">Eigene Medien</div><p>Wähle den Ordner mit deinen Avereth-Hintergründen und/oder Musik (SillyTavern: backgrounds/, assets/bgm/, assets/ambient/). Die Dateien bleiben lokal; welches Bild und welcher Titel passt, entscheidet die Medienlogik der Engine (chooseBackground, audioChoice).</p>
         <div class="opts"><label class="btn small">Ordner wählen…<input type="file" id="mediadir" webkitdirectory multiple hidden></label><button class="btn small" id="audiotoggle">${AV.media.on ? '♪ Ton an' : '♪ Ton aus'}</button></div><p id="mediainfo" class="faint">${AV.media.bg.size} Bilder · ${AV.media.music.size} Musik · ${AV.media.ambient.size} Ambiente geladen</p></div>
+      <details><summary>Frühere Varianten · Vergleich</summary>${grp('layout','Phase II')}${grp('narr','Leseform','Nur Zugkarte blendet auch Suchergebnisse aus. Bei Bühne und Foliant gilt die Lesespalte.')}</details>
       <div class="grp"><div class="h">Messwerte</div><p>Engine-Start ${AV.bootMs ?? '–'} ms · letzte Faltung ${AV.foldMs} ms · Engine ${esc(AV.boot.version)}</p></div>`;
   };
   AV.openSettings = function () {
+    $('.scenepick').classList.add('hidden');
     const p = $('.settings'); p.classList.toggle('hidden'); p.innerHTML = AV.settingsHtml();
-    $$('[data-set]', p).forEach((b) => b.onclick = () => { AV.settings[b.dataset.set] = b.dataset.val; AV.applySettings(); p.innerHTML = AV.settingsHtml(); AV.openSettings(); AV.openSettings(); AV.render(); });
+    $$('[data-set]', p).forEach((b) => b.onclick = () => { AV.settings[b.dataset.set] = b.dataset.val; AV.applySettings(); AV.route(); p.innerHTML = AV.settingsHtml(); AV.openSettings(); AV.openSettings(); AV.render(); });
     $('#mediadir', p).onchange = (e) => AV.loadMedia(e.target.files);
     $('#audiotoggle', p).onclick = () => { AV.media.on = !AV.media.on; AV.playAudio(); AV.openSettings(); AV.openSettings(); };
   };
   AV.openScenes = function () {
+    $('.settings').classList.add('hidden');
     const p = $('.scenepick'); p.classList.toggle('hidden');
-    p.innerHTML = `<div class="h" style="font-size:13px;margin-bottom:6px">Szene wählen</div><p class="faint" style="font-size:11.5px;margin:0 0 8px">Jede Szene ist ein echter Spielstand: der aufgezeichnete Chat bis zu dieser Stelle, von der Engine gefaltet.</p>` +
-      SCENES.map((s) => `<div class="sc ${AV.scene?.key === s.key ? 'on' : ''}" data-sc="${s.key}"><b>${esc(s.title)}</b><span>${s.fixture ? '<span class="src fixture">Fixture</span>' : '<span class="src engine">User30</span>'}</span><small>${esc(s.sub)} · ${s.tags.map(esc).join(', ')}</small></div>`).join('');
+    p.innerHTML = `<div class="h" style="font-size:13px;margin-bottom:6px">Szene wählen</div><p class="faint" style="font-size:11.5px;margin:0 0 8px">17 Ausschnitte aus User30 und drei aus zwei Fixtures. Szenenwechsel setzt eigene Züge zurück.</p>` +
+      SCENES.map((s) => `<button class="sc ${AV.scene?.key === s.key ? 'on' : ''}" data-sc="${s.key}"><b>${esc(s.title)}</b><span>${s.fixture ? '<span class="src fixture">Fixture</span>' : '<span class="src engine">User30</span>'}</span><small>${esc(s.sub)} · ${s.tags.map(esc).join(', ')}</small></button>`).join('');
     $$('[data-sc]', p).forEach((d) => d.onclick = () => { p.classList.add('hidden'); AV.loadScene(d.dataset.sc); });
   };
 
@@ -441,21 +455,6 @@
     if (!AV.media.bg.size) return null;
     try { const pick = AV.boot.E.chooseBackground(AV.state, AV.boot.content, [...AV.media.bg.keys()]); return pick?.file ? AV.media.bg.get(pick.file) : null; } catch { return null; }
   };
-  AV.playAudio = function () {
-    if (!AV.media.on || !(AV.media.music.size || AV.media.ambient.size)) { AV.media.audio?.pause(); return; }
-    try {
-      const sit = AV.view.atmosphere;
-      const ch = AV.boot.E.audioChoice(sit, { music: [...AV.media.music.keys()], ambient: [...AV.media.ambient.keys()] });
-      const file = ch.music.track ? AV.boot.E.trackFile(ch.music.track, [...AV.media.music.keys()]) : null;
-      const url = file && AV.media.music.get(file);
-      if (!url) return;
-      if (AV.media.audio?.dataset?.src === url) return;
-      AV.media.audio?.pause();
-      const a = new Audio(url); a.loop = true; a.volume = .45; a.dataset = { src: url }; a.play().catch(() => {}); AV.media.audio = a;
-      AV.toast(`Musik: ${ch.music.label || ch.music.cat} (Wahl der Engine)`);
-    } catch (e) { /* Medienwahl ist Zierde, nie Bedingung */ }
-  };
-
   document.addEventListener('DOMContentLoaded', () => {
     $('#btn-settings').onclick = AV.openSettings; $('#btn-scenes').onclick = AV.openScenes;
     $('#send').onclick = AV.send;

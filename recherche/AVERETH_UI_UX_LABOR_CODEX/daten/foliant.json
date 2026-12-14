@@ -1,0 +1,132 @@
+{
+  "results": {
+    "kampfstart": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 7,
+      "actionMs": 110.69999999995343
+    },
+    "neben": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 5,
+      "actionMs": 92.19999999995343
+    },
+    "flaeche": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 7,
+      "actionMs": 40.200000000186265
+    },
+    "tod": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 12,
+      "actionMs": 77
+    },
+    "boss": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 14,
+      "actionMs": 64.10000000009313
+    },
+    "handel": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 9,
+      "actionMs": 132.0999999998603
+    },
+    "markt": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 55
+    },
+    "aufstieg": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 9,
+      "actionMs": 54.800000000046566
+    },
+    "eklasse": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 13,
+      "actionMs": 184.30000000004657
+    },
+    "rast": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 8,
+      "actionMs": 50.39999999990687
+    },
+    "rast2": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 3,
+      "actionMs": 20.199999999953434
+    },
+    "atlas": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 14,
+      "actionMs": 98.60000000009313
+    },
+    "atlas2": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 3,
+      "actionMs": 39.799999999813735
+    },
+    "dungeonkarte": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 16
+    },
+    "buecher": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 28,
+      "booksMs": {
+        "charakter": 76,
+        "inventar": 34,
+        "chronik": 371,
+        "personen": 28,
+        "auftraege": 18
+      }
+    },
+    "auftrag": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 3,
+      "actionMs": 33.699999999953434
+    },
+    "varianten": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 4
+    },
+    "schmal": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 11
+    },
+    "erstellung": {
+      "ok": true
+    },
+    "modell": {
+      "ok": true,
+      "modelRequests": [
+        "party_decision"
+      ],
+      "foldMs": 6,
+      "actionMs": 18.100000000093132
+    },
+    "kurz": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 14,
+      "actionMs": 67.0999999998603
+    }
+  },
+  "errs": []
+}

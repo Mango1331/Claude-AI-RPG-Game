@@ -1,0 +1,248 @@
+// Original artwork for Avereth. All paths are in the local coordinates of a joint.
+// No unique SVG identifiers, dynamic URLs, external styles or game text in markup.
+const line='#12141d', black='#191923', shine='#fff3c6', gold='#d6943d', light='#ffdb82', brass='#92512e',
+    dark='#352633', leather='#694138', hide='#995941', bone='#e7d2ab', ivory='#fff3d4', shade='#937969',
+    teal='#53e6dc', ice='#cefffe';
+const path=(fill,d,stroke='none',width=1.5)=>`<path fill="${fill}" d="${d}" stroke="${stroke}" stroke-width="${width}"/>`;
+const ink=(fill,d)=>path(fill,d,line,2);
+const pen=(color,width,d)=>path('none',d,color,width);
+const dot=(color,x,y,r)=>`<circle fill="${color}" cx="${x}" cy="${y}" r="${r}"/>`;
+const group=(children,attr='')=>`<g ${attr}>${children}</g>`;
+const place=(x,y,children)=>group(children,`transform="translate(${x} ${y})"`);
+function hinge(p) {
+    return (joint,x,y,art)=>place(x,y,group(art,`data-joint="${joint}" transform="${joint==='root'?`translate(${p.x} ${p.y}) `:''}rotate(${p[joint]})"`));
+}
+const rivet=(x,y)=>place(x,y,dot(brass,0,0,3)+dot(light,0,-.8,2)+dot(shine,-.5,-1,1));
+const star=(x,y)=>place(x,y,path(shine,'M0 -5 1 -1 4 0 1 1 0 5 -1 1 -4 0 -1 -1Z'));
+const gem=(x,y)=>place(x,y,ink(gold,'M0 -9 7 0 0 9 -7 0Z')+path(teal,'M0 -6 4 0 0 6 -4 0Z')+path(ice,'M0 -6 1 0 -4 0Z'));
+const blue=['#151c46','#243474','#445cbb','#819af7'];
+const red=['#351325','#741f33','#b1343b','#f16c45'];
+const green=['#112823','#1b4841','#397459','#82b777'];
+const smoke=['#1b202b','#313849','#535765','#8d8a85'];
+const iron=['#222235','#47475c','#817983','#cfccc0'];
+const steel=['#232435','#4b5164','#8d9ba4','#e0e7e5'];
+const bronze=['#1b262c','#224746','#39716b','#81b7a3'];
+
+// A bright lining makes a moving hem readable against the darker painted backdrops.
+function cloak([d,m,b,h],ragged) {
+    return ink(m,'M-7 0Q-16 12 -23 52T-57 96L-43 92 -52 107 -29 105 -23 118 -16 111 -5 121 18 105 27 66Q8 23 14 5Z')+
+        path(d,'M7 3Q-4 64 -30 101L-36 98Q-25 77 -23 58Q-25 81 -48 104L-29 102 -23 116 -16 107 -4 118 18 102Z')+
+        path(b,'M-5 10Q-16 27 -18 50T-49 92Q-15 76 -14 48L-15 73Q-4 39 -5 10')+
+        path(h,'M-9 22Q-18 69 -32 72Q-20 62 -20 38Z')+
+        pen(ragged?'#bb8257':gold,2,'M-45 99 -31 98 -24 108 -19 103 -8 112 9 101M-12 20Q-21 34 -21 54T-48 94')+
+        (ragged?'':star(-31,91)+star(-24,81)+star(-19,96));
+}
+
+function skull(helm) {
+    return ink(shade,'M-15 -18Q-12 -37 6 -35Q23 -34 17 -16L19 -11 14 -8 14 0 3 2 -4 -6 -11 -7Z')+
+        path(bone,'M-12 -19Q-11 -33 7 -32Q19 -31 17 -15L16 -9 12 -10 12 -6 3 -6 1 -10 -3 -9 -6 -15Z')+
+        path(ivory,'M-5 -19Q-6 -30 6 -30Q15 -30 16 -20L11 -18Z M-3 -13 7 -11 1 -9Z')+
+        path(line,'M-4 -18Q-4 -8 4 -14L7 -17 -3 -20Z M12 -16 17 -20Q19 -11 13 -13Z M9 -14 7 -9 11 -9Z M2 -5 14 -5 13 -2 4 -2Z')+
+        pen(ivory,1.5,'M4 -7v3M7 -7v3M10 -7v3M13 -7v2M5 -1h7')+
+        pen(brass,1,'M6 -33 3 -28 6 -26 4 -23')+
+        dot(teal,2,-16,2.4)+dot(teal,15,-16,1.9)+dot(ice,2,-16,1)+dot(ice,15,-16,.9)+
+        (helm?ink(bronze[1],'M-13 3Q-24 -6 -22 -23Q-22 -41 -4 -44L-2 -49 5 -44Q19 -42 20 -29L6 -34 -8 -29 -9 -12 -4 -2Z')+
+            path(bronze[2],'M-20 -19Q-22 -40 -3 -42L-12 -28Z M-6 -31 2 -42 16 -32Z')+
+            pen(gold,2.5,'M-15 1 -6 -3 -11 -13 -10 -27 6 -35 19 -29M-3 -43 1 -45 6 -35')+
+            ink(bronze[0],'M-14 -22 -3 -36 24 -34 19 -22 5 -26Z')+
+            path(bronze[2],'M-9 -24 -2 -34 18 -33 4 -29Z')+pen(light,1.5,'M-9 -24 5 -28 20 -24 M-4 -33 20 -33')+
+            rivet(-13,-21):'');
+}
+
+function hood(c) {
+    return ink(c[0],'M-25 -5 -20 -27Q-7 -47 16 -32L22 -23 16 -11 15 1 -1 7Z')+
+        path(c[2],'M-22 -7 -19 -28Q-7 -42 13 -32L19 -25Q0 -30 -5 -19L-10 -5Z')+
+        path(c[3],'M-17 -27Q-5 -40 13 -31Q-6 -34 -17 -21Z')+
+        pen(gold,2,'M-8 -4 -6 -16Q-2 -32 20 -24L18 -17')+
+        path('#815549','M3 -15 15 -18 17 -11 12 -8Z')+path('#e5b282','M6 -14 14 -16 17 -12 12 -11Z')+
+        pen(line,1.8,'M5 -15 10 -14')+
+        ink(c[1],'M-13 -10 14 -11 17 -5 10 5 -8 4Z')+path(c[2],'M-7 -7 14 -10 10 -6 10 -1Z');
+}
+function mageHead() {
+    return ink('#a95f40','M-13 -18Q-14 -34 9 -32L16 -24 15 -17 20 -12 16 -10 14 -4 9 -1 4 -2 -3 5 -16 2Z')+
+        path('#e8a26b','M-5 -23 12 -25 15 -21 14 -16 19 -12 14 -11 14 -5 10 -3 3 -6 0 -14Z')+
+        path('#ffe09c','M8 -24 14 -21 13 -17 7 -17 3 -22Z M7 -13 13 -14 17 -12 14 -11 8 -9Z M9 -6H14L11 -4Z')+
+        pen(line,2,'M4 -18 13 -17 M7 -15 11 -15 M12 -8 15 -8')+
+        ink('#352332','M-17 -3 -15 -10 -23 -8 -19 -17 -25 -15 -18 -26 -23 -27 -14 -31 -15 -36 -6 -35 -3 -39Q1 -43 9 -37L16 -39 15 -34Q26 -32 18 -23L12 -28 8 -20 5 -24 -3 -14 -2 -8 -8 -14 -10 -6Z')+
+        path('#6a4140','M-20 -19 -12 -30 0 -32 -11 -35 1 -36 10 -32 17 -34 12 -29 6 -31 0 -24 0 -29 -9 -22 -14 -15 -12 -23Z')+
+        pen('#b77a4e',1.8,'M-17 -27 -8 -32M-3 -36 3 -37 8 -34M-6 -24 1 -31')+
+        pen(light,1.8,'M-16 -23 -6 -22 4 -27')+dot(light,-5,-11,2);
+}
+function helm() {
+    return ink(red[1],'M-1 -35Q-17 -60 -40 -42L-57 -21 -48 -24 -54 -14Q-31 -36 -29 -28L-35 -22Q-14 -30 -1 -34')+
+        path(red[2],'M-7 -39Q-31 -54 -49 -29Q-34 -43 -23 -38L-36 -34Z')+
+        pen(red[3],2,'M-40 -40Q-31 -48 -22 -46')+
+        ink(steel[1],'M-17 -1 -19 -22Q-18 -40 0 -41Q18 -40 19 -22L16 -14 20 -6 8 3 -4 -1 -8 3Z')+
+        path(steel[2],'M-16 -25Q-10 -40 3 -38Q15 -37 17 -24L3 -21Z M-13 -19 0 -16 -4 -3 -12 -4Z M3 -12 15 -16 17 -6 6 0Z')+
+        path(steel[3],'M-1 -38 6 -36 3 -24 -7 -24Z M4 -10 15 -15 9 -6 6 -1Z')+
+        path(line,'M-7 -22 9 -19 21 -23 18 -16 7 -14 -6 -17Z')+
+        pen(gold,2.8,'M-16 -22 9 -21 21 -26 M4 -40 9 -22 M4 0 17 -7')+
+        pen(line,1.5,'M9 -11 10 -6M12 -12 13 -8 M15 -13 16 -10')+rivet(-9,-19);
+}
+
+function chest(type,c,plate) {
+    if(type==='skeleton')return ink(black,'M-14 -42 -20 -26 -6 -15 -6 -2 9 -1 10 -12 22 -33 16 -45Z')+
+        pen(bone,5,'M8 -43 6 -30 2 -4')+
+        [0,1,2,3].map(i=>place(i,-6*i,pen(shade,4,`M${-9-i*2} -16Q-7 -11 4 -15Q11 -10 ${11+i*2} -16`)+
+            pen(bone,2.6,`M${-10-i*2} -18Q-7 -13 4 -17Q11 -12 ${10+i*2} -17`))).join('')+
+        ink(c[1],'M-21 -48 -3 -40 -11 -24 -16 -26 -15 -19 -25 -26Z');
+    const [d,m,b,h]=plate||c;
+    return ink(m,'M-15 -48Q-4 -52 20 -47L24 -28 14 -16 13 0 -15 2 -13 -20 -24 -35Z')+
+        path(d,'M-20 -35 -8 -26 9 -23 4 -13 -7 -10 -8 -1 -15 0 -13 -24Z')+
+        path(b,'M-12 -38 1 -45 16 -46 23 -29 9 -22 -7 -27Z M-6 -19 8 -18 16 -21 12 -13 5 -11Z')+
+        path(h,'M0 -39 15 -44 20 -31 10 -25 13 -32 9 -36 4 -29Z')+
+        pen(plate?gold:light,2,plate?'M-10 -28 9 -22 22 -29 M-11 -18 6 -13 16 -18':'M-14 -45 8 -23 17 -42 M9 -22 5 -3')+
+        (plate?pen(plate[0],1.7,'M-9 -22 8 -17 19 -23 M-9 -15 6 -9 14 -12'):pen(gold,1,'M-8 -43 9 -27 12 -35'));
+}
+function tunic(type,c,plate) {
+    if(plate)return [-1,1].map(s=>group(ink(plate[1],'M1 -4 16 -8 26 19 13 24 6 18Z')+
+        path(plate[2],'M9 -3 14 -5 22 17 15 21Z')+pen(gold,2,'M7 14 13 19 24 15 M5 5 19 1 M8 10 21 7'),`transform="scale(${s} 1)"`)).join('')+
+        ink(c[1],'M-7 -5 12 -6 15 29 5 40 -5 34Z')+pen(light,2,'M-3 5 -1 32 5 36 11 28 9 6')+star(5,25);
+    return ink(c[1],'M-14 -3Q-20 20 -34 49L-24 47 -22 56 -12 53 -8 59 4 51 9 35 14 48 32 43Q16 16 15 -1Z')+
+        path(c[0],'M-9 1Q-10 34 -22 53L-10 51 0 52 6 41 8 12 16 41 25 43 11 -1Z')+
+        path(c[2],'M-14 3 -10 9 -17 38 -29 45Z M-5 4 4 7 -7 49 -11 52Z M13 4 15 24 27 41 18 41Z')+
+        pen(gold,2,'M5 4 -3 50 -11 54 M12 7 16 45 29 42')+
+        (type==='mage'?star(-8,39)+star(21,37):'');
+}
+function collar(c,plate) {
+    return ink(c[1],'M-22 -50 -11 -55 0 -50 18 -52 23 -45 10 -38 -3 -39 -16 -43Z')+
+        path(c[2],'M-18 -51 -12 -53 3 -47 20 -50 8 -43Z')+
+        pen(light,1.5,'M-16 -48 4 -41 18 -45')+(plate?rivet(8,-42):gem(7,-42));
+}
+const belt=ink(leather,'M-17 -8 15 -10 17 -2 -15 3Z')+pen(gold,1.8,'M-12 -6 14 -9 M-11 0 12 -3')+
+    ink(gold,'M0 -9 11 -11 14 -2 3 0Z')+dot(dark,7,-5,2.7)+
+    ink(hide,'M-18 -4 -8 -5 -6 7 -15 10 -20 5Z')+rivet(-13,0);
+const shaft=(top,bottom)=>ink(leather,`M-3 ${bottom}V${top}H3V${bottom}L0 ${bottom+5}Z`)+
+    pen(gold,1.3,`M1 ${top}V${bottom}`)+place(0,bottom,ink(gold,'M-4 -5H4L0 6Z'));
+const staff=shaft(-59,76)+
+    ink(brass,'M-4 -46 -5 -57 -15 -73 -12 -85 -8 -77 -10 -71 0 -62 12 -75 11 -81 15 -86 17 -71 5 -56 3 -46Z')+
+    pen(light,2.4,'M-11 -79 -12 -72 0 -59 15 -73 14 -81M-3 -51H4M-4 -55H4')+
+    dot('#42b5ff25',0,-77,23)+dot('#53fff34d',0,-77,16)+
+    ink('#1775a6','M0 -92 9 -78 1 -65 -8 -77Z')+path('#64ffff','M0 -90 6 -78 1 -68 -5 -76Z')+
+    path('#f5ffff','M0 -90 2 -76 0 -70 -3 -76Z')+star(12,-88)+star(-16,-65);
+function blade(end,edge,keeper) {
+    return ink(edge,`M-5 -12 -6 ${end+22} 0 ${end} 7 ${end+22} 5 -12Z`)+
+        path(keeper?teal:ivory,`M0 ${end+3} 6 ${end+22} 4 -14 0 -12Z`)+
+        pen(keeper?ice:steel[1],1.6,`M0 ${end+22}V-18`)+
+        shaft(-11,14)+ink(gold,'M-17 -10 -19 -20 -10 -15 12 -15 19 -21 16 -10 3 -9 -6 -9Z')+
+        pen(shine,1.8,'M-17 -17 -12 -13 13 -13 17 -17')+(keeper?gem(0,-12):rivet(0,-12));
+}
+const bill=shaft(-56,35)+ink('#995a41','M-4 -44 -7 -76 -2 -94 3 -78 4 -68 14 -78 15 -52 10 -58 5 -51 5 -44Z')+
+    path('#c69769','M-3 -81 -2 -91 2 -71 -1 -48Z M10 -69 12 -75 15 -56Z')+
+    pen(steel[3],2,'M-5 -66 -4 -78 -2 -91 M13 -76 14 -64')+pen(gold,2,'M-4 -47H5M-4 -51H4');
+const bow=ink(hide,'M-7 -50Q9 -37 6 -10L6 10Q11 38 -7 50Q3 34 1 11V-10Q4 -29 -7 -50')+
+    pen(gold,1.8,'M-4 -44Q3 -36 4 -22M3 32 0 42 -5 48')+pen(shine,1.1,'M-7 -50 -9 0 -7 50');
+function mitten(fill,open) {
+    if(open)return ink(fill,'M-5 -6 -6 -12 -3 -13 0 -7 6 -11 9 -10 5 -4 12 -5 10 0 6 5 -3 6 -6 3Z')+
+        pen(shade,1.5,'M0 -5 2 0 9 -2M1 3 8 0');
+    return ink(fill,'M-7 -5 2 -7 7 -4 6 4 2 7 -7 5Z')+
+        pen(line,1.3,'M-1 -5 -2 -2 5 -1 M-3 1 5 2')+pen(shine,1.6,'M-4 -4 2 -5');
+}
+function bones(length) {
+    return ink(bone,`M-6 0Q-5 -8 0 -4Q7 -8 6 0L3 7 3 ${length-6}Q10 ${length} 3 ${length+3}L-6 ${length+1} -3 ${length-5} -3 6Z`)+
+        pen(shade,1.8,`M-1 6V${length-5}`)+pen(shine,1.5,`M2 5V${length-6}`);
+}
+function pauldron(c,lord) {
+    return ink(c[0],lord?'M-17 11 -21 -7 -28 -23 -12 -15 -10 -21 0 -14 13 -10 16 6 -1 16Z':'M-15 9 -17 -2 -9 -13 1 -15 12 -8 14 5 -1 15Z')+
+        path(c[1],'M-13 6 -14 -1 -8 -11 2 -13 11 -7 12 3 0 11Z')+
+        path(c[2],'M-11 -2 -6 -10 3 -11 11 -5 7 -4 -1 6Z')+
+        path(c[3],'M-7 -5 -2 -10 4 -10 9 -6 1 -7 -4 -2Z')+
+        pen(gold,2,'M-15 6 0 13 13 5M-12 -7 -4 -13 5 -13')+
+        (lord?pen(light,1.7,'M-24 -19 -17 -8 -13 -9M-14 3 0 8 11 2')+gem(0,-1):rivet(0,2));
+}
+function cuff(c,length) {
+    return place(0,length,ink(c[1],'M-7 -4 -10 -23 0 -27 9 -23 6 -3 0 0Z')+
+        path(c[2],'M-6 -23 6 -22 5 -5 0 -3Z')+path(c[3],'M0 -24 6 -22 3 -8Z')+
+        pen(gold,2,'M-8 -21 0 -18 8 -22M-6 -5 0 -3 6 -5'));
+}
+function arm(j,type,c,plate,far) {
+    const bare=type==='skeleton',lord=type==='warden',mage=type==='mage';
+    const prop=far?(type==='ranger'?bow:''):mage?staff:bare?bill:lord?blade(-95,bronze[2],true):
+        type==='warrior'?blade(-88,steel[2]):type==='rogue'?blade(-51,steel[2]):'';
+    const fill=bare?bone:plate?plate[2]:mage?'#dd9267':hide;
+    const hand=j(far?'farHand':'hand',0,28,prop+mitten(fill,!prop && (mage||type==='traveller')));
+    const lower=j(far?'farElbow':'elbow',0,28,(bare?bones(28):
+        ink(leather,'M-9 0Q0 -13 9 0L5 27H-6Z')+cuff(plate||iron,27))+hand);
+    const upper=bare?bones(28):ink(c[0],'M-11 -3 9 0 9 22 5 30 -9 27Z')+
+        path(c[1],'M-8 9 8 7 8 19 -4 24Z')+path(c[2],'M-6 12 9 7 6 14 -1 19Z');
+    const shoulder=plate||bare?pauldron(plate||iron,lord):ink(c[1],'M-13 12Q-15 -9 -3 -10L8 -8 12 11 0 18Z')+
+        path(c[2],'M-10 4Q-7 -11 7 -5L8 4 0 10Z')+pen(gold,2,'M-12 9 0 14 11 8')+star(0,3);
+    return j(far?'farArm':'arm',far?15:-14,-42,upper+lower+shoulder);
+}
+function leg(j,type,plate,far) {
+    const bare=type==='skeleton';
+    const c=plate||[dark,leather,hide,'#cd8959'];
+    const foot=j(far?'farFoot':'foot',0,42,
+        ink(c[0],'M-8 -6 7 -7 11 -2 20 1 22 6 18 9 -9 9Z')+
+        path(c[1],'M-6 -5 5 -5 14 2 18 3 17 6 -5 6Z')+
+        path(c[2],'M5 -4 11 0 18 2 20 5H8Z')+pen(c[3],1.7,'M10 1 16 2M0 -3 6 -5'));
+    const lower=j(far?'farKnee':'knee',0,42,(bare?bones(42):
+        ink(c[0],'M-9 -2 10 -2 7 39 1 45 -7 42 -10 19Z')+
+        path(c[1],'M-8 4 7 4 2 37 -4 40Z')+path(c[2],'M-1 10 9 6 5 37 2 41Z')+
+        pen(c[3],1.8,'M5 10 3 30 M-5 34 4 36 7 33')+
+        pen(plate?gold:brass,2,'M-8 16 3 19 8 16 M-7 21 5 24 8 22'))+foot+
+        (plate?ink(c[1],'M-10 -1 -5 -10 8 -8 12 1 6 12 -9 8Z')+
+            path(c[2],'M-2 -8 7 -6 10 1 5 8Z')+pen(gold,2,'M-7 7 6 10 10 5'):''));
+    return j(far?'farHip':'hip',far?9:-10,0,(bare?bones(42):
+        ink(dark,'M-13 0 -7 -10 14 -5 8 42 -8 42Z')+path(leather,'M1 5 11 4 6 36 2 38 -3 23Z')+
+        pen(hide,2,'M-8 24 7 29 M-4 30 6 32'))+lower);
+}
+function person(type,j) {
+    const mage=type==='mage',lord=type==='warden',warrior=type==='warrior',bare=type==='skeleton';
+    const c=mage?blue:lord||type==='ranger'?green:warrior||type==='rogue'||bare?red:smoke;
+    const plate=lord?bronze:warrior?steel:null;
+    const head=bare||lord?skull(lord):mage?mageHead():warrior?helm():hood(c);
+    // The mantle is behind both boots. Its second pivot follows torso pitch.
+    return j('body',0,0,
+        j('cape',-11,-48,cloak(c,bare)))+
+        leg(j,type,plate,true)+leg(j,type,plate,false)+
+        j('chest',0,0,arm(j,type,c,plate,true)+j('skirt',0,0,tunic(type,c,plate))+
+            chest(type,c,plate)+belt+j('head',4,-51,head)+collar(c,plate)+arm(j,type,c,plate,false));
+}
+const fur='#778398',pelt='#acb5c3',snow='#ebe7d7',shadow='#46516a';
+function paw(j,front,far) {
+    const dark=far?'#374054':shadow,mid=far?shadow:fur,lit=far?fur:pelt;
+    const toe=j(front?(far?'farHand':'hand'):(far?'farFoot':'foot'),0,31,
+        ink(dark,'M-5 -3 4 -4 5 7 11 10 14 16 8 18 -5 17Z')+
+        path(lit,'M-2 0 3 2 3 10 9 10 13 15 -2 14Z')+pen(line,1.3,'M4 13 6 16M8 13 10 16'));
+    const shin=j(front?(far?'farElbow':'elbow'):(far?'farKnee':'knee'),0,31,
+        ink(dark,'M-10 -2 -5 -8 9 -6 5 15 4 30 -5 32 -7 16Z')+
+        path(mid,'M-6 -4 6 0 1 24 -4 28 -3 14Z')+path(lit,'M-1 0 7 -5 3 16 3 28 1 29Z')+toe);
+    return j(front?(far?'farArm':'arm'):(far?'farHip':'hip'),front?(far?35:29):(far?-28:-35),front?-3:3,
+        ink(dark,'M-12 -7Q-2 -21 12 -9L10 19 6 35 -9 36 -15 12Z')+
+        path(mid,'M-12 0Q-5 -13 10 -7L9 16 3 29 -6 28 -10 15Z')+
+        path(lit,'M-9 -4 7 -8 11 0 6 13 3 6 -1 16 -4 9 -8 10Z')+shin);
+}
+function wolf(j) {
+    const tail=j('tail',-39,-8,ink(shadow,'M5 8Q-12 13 -15 28Q-20 47 -49 48L-44 42 -55 42Q-36 37 -31 17Q-28 -7 -3 -9Z')+
+        path(fur,'M-3 -7Q-22 -6 -27 13T-47 41L-32 36 -35 41Q-23 36 -19 20L-18 25Q-16 7 -1 6Z')+
+        path(pelt,'M-9 -6Q-25 3 -27 24L-16 10 -18 15Z')+path(snow,'M-49 41 -37 36 -39 39 -28 37 -42 45 -39 42Z'));
+    const head=j('head',40,-15,
+        ink(shadow,'M1 -10 12 -30 20 -10Z')+
+        j('jaw',16,9,ink(dark,'M-4 -1 15 -1 28 3 29 8 19 13 3 13Z')+
+            path(snow,'M1 7 16 9 27 6 25 10 9 13Z M14 6 16 0 19 5 23 0 25 6Z'))+
+        ink(fur,'M-19 -8Q-2 -23 18 -13L26 -4 43 0 45 5 39 13 23 11 11 16 -2 25 1 18 -16 21 -10 14 -24 9 -12 7Z')+
+        path(pelt,'M-14 -7 4 -14 15 -12 26 -2 41 2 32 6 15 2 10 11 4 7 -5 15 -9 7 -17 5 1 1Z')+
+        path(snow,'M-8 9 5 4 17 6 28 2 40 4 35 10 20 9 12 13 1 21 3 15 -12 19 -3 13Z')+
+        path(line,'M34 0 44 0 45 5 40 8 35 4Z M15 9 23 9 25 14 36 11 41 10 30 17 22 17Z M6 -9 22 -5 17 0 10 -2Z')+
+        path(light,'M10 -6 19 -4 15 -2 12 -3Z')+dot(shine,14,-4,1)+
+        path(snow,'M22 10 26 9 25 16Z M31 10 33 11 32 14Z')+
+        pen(shadow,1.6,'M16 5 21 7 31 7 M-3 5 2 3 9 4')+
+        j('ear',0,-9,ink(fur,'M-10 4 -11 -7 -9 -12 -13 -14 -15 -25 -4 -21 6 -5 5 1Z')+
+            path(dark,'M-8 0 -12 -19 -4 -14 4 -2Z')+path(pelt,'M-3 -16 -12 -22 -5 -20 5 -6 3 -4Z')));
+    const body=ink(shadow,'M-52 -9Q-41 -27 -14 -20L2 -23 -5 -29 14 -26 6 -34 26 -32 18 -38 39 -32Q53 -28 53 -8L44 25 32 19 29 26 16 15 8 19 -11 10 -40 16 -50 11Z')+
+        path(fur,'M-51 -6Q-38 -22 -19 -17L4 -21 1 -25 20 -22 15 -30 35 -28 29 -34 49 -24 41 6 25 15 3 12 -7 6 -29 8Z')+
+        path(pelt,'M-36 -17 -14 -14 4 -19 22 -17 12 -25 30 -23 34 -29 48 -22 38 -14 26 -9 20 -14 -2 -10 -10 -7 -13 -10Z')+
+        path(snow,'M-24 4 3 3 0 -2 23 8 42 -5 43 8 30 21 20 14 9 16 -10 9Z');
+    return j('body',0,0,tail+paw(j,false,true)+paw(j,true,true)+body+paw(j,false,false)+paw(j,true,false)+head);
+}
+function mist(j) {
+    return j('body',0,0,j('cape',0,0,ink(smoke[1],'M-13 70Q-55 54 -38 10L-49 19Q-54 -23 -20 -57L-25 -37Q6 -69 27 -65L17 -58Q63 -32 43 24L37 5Q38 50 -13 70Z')+
+        path(smoke[2],'M-23 46Q-42 9 -11 -38L-14 -21 23 -56 8 -20 28 4 0 42 5 27Z'))+
+        j('head',0,-9,gem(0,0)+pen(light,1.6,'M-20 0 0 -24 20 0 0 24Z')+star(0,0)));
+}
+export function drawActor(type,p) {
+    const j=hinge(p);
+    const art=type==='wolf'?wolf(j):type==='unknown'?mist(j):person(type,j);
+    return `<svg class="avs-rig" data-rig="${type}" aria-hidden="true" focusable="false" width="100%" height="100%" viewBox="0 0 160 200" style="overflow:visible;pointer-events:none" stroke-linecap="round" stroke-linejoin="round">${j('root',0,0,art)}</svg>`;
+}

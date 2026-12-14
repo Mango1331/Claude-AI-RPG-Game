@@ -55,8 +55,11 @@ function layout(items, w, h, style) {
     const height = Math.max(h, ring && n >= 4 ? 595 : Math.max(280,Math.ceil(n / Math.max(1,cols)) * 226));
     items.forEach((p, i) => {
         if (ring) {
-            const a = i * 2 * Math.PI / n - (n !== 4 ? Math.PI/2 : 0);
-            pos.set(p.id, [width*.5 + Math.cos(a)*(width*.5 - 110), height*.5 + Math.sin(a)*(height*.5 - 116)]);
+            const a = i * 2 * Math.PI / n - (n === 2 || n === 4 ? 0 : Math.PI/2);
+            // Six stations need the full horizontal radius to keep every
+            // rectangular hit target distinct on the narrowest chart.
+            const rx = width*.5 - (n === 6 ? 97 : 110);
+            pos.set(p.id, [width*.5 + Math.cos(a)*rx, height*.5 + Math.sin(a)*(height*.5 - 116)]);
         } else if (tiles[n]) {
             const [x,y] = tiles[n][i];
             pos.set(p.id, [x*width,y*height]);

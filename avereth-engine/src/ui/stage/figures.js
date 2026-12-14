@@ -5,8 +5,8 @@ function cameo(name) {
     // A repeatable costume for a known caption. Never derive age, appearance or gender from an unobserved fact.
     if(/apprentice|scribe|scholar/i.test(name))return 9;
     if(/buyer|merchant|seller|trader/i.test(name))return 10;
-    if(/innkeep|taver[n]|hostess/i.test(name))return 11;
-    if(/smith|armourer|artisan/i.test(name))return 8;
+    if(/innkeep|tavern|hostess/i.test(name))return 11;
+    if(/smith|armourer|artisan|woodcutter/i.test(name))return 8;
     let h=0;
     for(const c of name)h=(Math.imul(h,31)+c.codePointAt(0))>>>0;
     return [4,8,9,10,11][h%5];
@@ -17,7 +17,7 @@ export function art(f, style='paint') {
         /spider|spinne/i.test(name)?14:/\bboar|wildschwein/i.test(name)?15:/wolf|warg/i.test(name) ? 6 : /goblin|orc/i.test(name) ? 5 : /skeleton|undead|wight|ghoul/i.test(name) ? 7 :
         /mage|wizard|sorcer/i.test(name) ? 0 : /rogue|thief|bandit/i.test(name) ? 1 :
         /warrior|guard|knight/i.test(name) ? 2 : /scout|ranger|archer/i.test(name) ? 3 :
-        f.kind==='pc' ? 2 : f.kind==='monster' ? -1 : cameo(name);
+        f.kind==='pc' ? 2 : ['monster','creature'].includes(f.kind) ? -1 : cameo(name);
     const slot=index%8;
     const motif=slot < 0 ? '<path fill="#29242d" stroke="#f0c983" stroke-width="6" d="M75 70l80 54q38-20 74 0l80-54-22 115 30 180-125 91-125-91 30-180z"/><path fill="#efb254" d="M108 216l58 18-21 17zm168 0-58 18 21 17z"/>' :
         `<image href="${index>=8?guests:cast}" x="${-384*(slot%4)}" y="${slot>=4?-512:0}" width="1536" height="1024"/>`;

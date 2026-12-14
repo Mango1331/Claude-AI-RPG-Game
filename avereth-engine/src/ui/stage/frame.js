@@ -34,10 +34,19 @@ export function installStage({context,composer,enabled,projection,content,record
       <div class="avs-sheet" role="dialog" aria-labelledby="avs-caption" hidden><div class="avs-title"><strong id="avs-caption"></strong>
       <button id="avs-back" aria-label="Buch schließen">Zurück ×</button></div><div id="avs-book"></div></div>`;
     body.append(root);
+    // The host can prepend the mixer or panels. Dock inside the status line so no
+    // floating button can cover either channel, a retry, or the send controls.
+    const dock=by('avs-dock'),reader=by('avs-reader');
+    entry.before(dock);
+    const line=entry.parentElement,home=line.nextElementSibling,actionBox=line.parentElement;
+    line.classList.add('avs-status-row');
+    const edit=()=>by('send_textarea').focus({preventScroll:true});
+    by('avereth-action-clear').addEventListener('click',()=>{if(active)edit();});
     const sheet=root.querySelector('.avs-sheet'),scene=by('avs-scene'),book=by('avs-book');
     let active=false,reading=0,motion=matchMedia('(prefers-reduced-motion: reduce)').matches?'reduced':'full',style='paint';
     let page=null,origin=null,rev=null,frame=0,last='',returnTo=null,toast=0,pending=null,cleanup,clearScene,clearFx,prep=false;
     const modules={};
+    let fxMessage=null,fxIndex=-1,fxPlace=null,fxVisibility='';
     function notify(t){const note=by('avs-note');note.textContent=t;note.hidden=false;clearTimeout(toast);toast=setTimeout(()=>note.hidden=true,4400);}
     guardArea([root],{tell:notify});
     function close(){
@@ -50,15 +59,20 @@ export function installStage({context,composer,enabled,projection,content,record
         body.classList.toggle('avs-tools',show);
         by('avs-tools').setAttribute('aria-expanded',String(show));
         if(!show)composer.hub.close();
+        actionBox.scrollTop=0;
     }
-    function hub(key){close();tools(true);composer.hub.select(key);}
+    function hub(key){
+        close();tools(true);composer.hub.select(key);
+        actionBox.scrollTop=0;
+        if(key==='rest')by('avereth-rest')?.querySelector('select')?.focus({preventScroll:true});
+    }
     function apiFor(state,model){
         const chat=origin,revision=rev,blocked=composer.stageState().busy;
         const valid=()=>active && enabled() && context().chat===chat && projection.revision(chat)===revision;
         function request(fn) {
             if(!valid() || composer.stageState().busy){notify('Szene geändert oder Zug läuft. Bitte erneut wählen.');schedule();return false;}
             const ok=fn();
-            if(ok)close();else notify(by('avereth-action-status').textContent || 'Auswahl derzeit nicht möglich.');
+            if(ok){close();if(composer.selected() || by('send_textarea').value)edit();}else notify(by('avereth-action-status').textContent || 'Auswahl derzeit nicht möglich.');
             return !!ok;
         }
         const action=(key,...args)=>{
@@ -109,10 +123,10 @@ export function installStage({context,composer,enabled,projection,content,record
             if(typeof handle==='function')cleanup=handle;
         }catch(e){console.warn('[Avereth] Buch',e);book.textContent='Dieses Buch konnte nicht geladen werden. Die bisherigen Reiter bleiben unter Werkzeuge erreichbar.';}
     }
-    function stopFx(){if(typeof clearFx==='function')clearFx();clearFx=null;by('avs-motion').replaceChildren();}
+    function stopFx(){fxMessage=null;fxIndex=-1;fxPlace=null;fxVisibility='';if(typeof clearFx==='function')clearFx();clearFx=null;by('avs-motion').replaceChildren();}
     function heading(state,m){
         const header=by('avs-place');
-        if(!m || m.creation){header.textContent='Dein Abenteuer';return;}
+        if(!m || m.creation){header.textContent='Dein Abenteuer';header.removeAttribute('title');return;}
         const current=state.places?.[state.scene?.at]?.name;
         const {name,subtitle}=placeCaption(current);
         const trail=m.place.split(' · ');
@@ -138,7 +152,9 @@ export function installStage({context,composer,enabled,projection,content,record
         const chat=context().chat,revision=projection.revision(chat),state=projection.current(chat).state;
         const changed=origin!==chat || rev!==revision;
         if(changed){
-            close();if(origin!==chat){stopFx();pending=null;tools(false);jump();}
+            if(fxMessage && (chat[fxIndex]!==fxMessage || state.scene?.at!==fxPlace ||
+                JSON.stringify(state.scene?.concealed || [])!==fxVisibility || chat.slice(fxIndex+1).some(row=>row.is_user)))stopFx();
+            close();if(origin!==chat){stopFx();pending=null;tools(false);jump();by('avs-note').hidden=true;}
             prep=false;origin=chat;rev=revision;last='';
         }
         const m=statusModel(state,content()),api=apiFor(state,m),d=composer.stageState();
@@ -173,6 +189,8 @@ export function installStage({context,composer,enabled,projection,content,record
             const receipt=pending;pending=null;
             if(receipt.chat===chat && receipt.message===chat[receipt.index]){
                 stopFx();
+                fxMessage=receipt.message;fxIndex=receipt.index;fxPlace=state.scene?.at;
+                fxVisibility=JSON.stringify(state.scene?.concealed || []);
                 clearFx=modules.combat.playResult(by('avs-motion'),{...api,receipt,before:receipt.before});
             }
         }
@@ -189,18 +207,21 @@ export function installStage({context,composer,enabled,projection,content,record
     function read(){
         body.dataset.avsRead=String(reading);
         by('avs-read').textContent=['Lesen ＋','Einklappen','Lesen ↗'][reading];
+        if(reading===2)dock.prepend(reader);else root.append(reader);
         by('chat').inert=reading===2;
     }
     function setActive(on){
         by('avs-hud').setAttribute('aria-pressed','true');active=on;entry.hidden=on || !enabled();root.hidden=!on;body.classList.toggle('avs-active',on);
         if(on){
             for(const [key,load] of Object.entries(loaders))if(!modules[key])load().then(mod=>{modules[key]=mod;schedule();}).catch(e=>console.warn('[Avereth] '+key,e));
-            observer.observe(by('form_sheld'));read();size();jump();by('avs-exit').focus({preventScroll:true});
+            actionBox.prepend(line);observer.observe(by('form_sheld'));read();size();jump();by('avs-exit').focus({preventScroll:true});
         }else{
             close();stopFx();if(typeof clearScene==='function')clearScene();clearScene=null;
             origin=rev=pending=null;last='';scene.replaceChildren();observer.disconnect();
+            for(const id of ['avs-place','avs-pin','avs-note','avs-pools'])by(id).replaceChildren();
+            by('avs-note').hidden=true;by('avs-place').removeAttribute('title');by('avs-land').style.backgroundImage='';
             body.classList.remove('avs-tools','avs-audio','avs-fold-hud');body.style.removeProperty('--avs-foot');delete body.dataset.avsRead;
-            by('chat').inert=false;entry.focus({preventScroll:true});
+            actionBox.insertBefore(line,home);root.append(reader);by('chat').inert=false;entry.focus({preventScroll:true});
         }
         composer.refresh();schedule();
     }

@@ -685,7 +685,20 @@ async function onMessageReceived(messageId, type) {
         if (r.foldBlocked) { showFoldBlock(r.foldBlocked); renderDebug(); return; }
         if (!r.changed) return;
         rerender(c, Number(messageId));
-        await saveAtOrigin(c);
+        try {
+            await saveAtOrigin(c);
+        } catch (error) {
+            // The very first save can race a host metadata update. The campaign already exists
+            // in memory, but the normal composer refresh below has not run yet. Expose the
+            // existing explicit completion action for this exact greeting. Never retry here.
+            if (type !== 'first_message' || chat.length !== 1 || chat[0] !== msg ||
+                chat !== ctx().chat || chatId !== hostChatKey(ctx()) || !hasCampaign(chat)) throw error;
+            blockPersistence(c, 0);
+            setActionStatus('Speichern offen – Kampagnenstart prüfen');
+            renderDebug();
+            console.warn('[Avereth] greeting save pending', error);
+            return;
+        }
         // MESSAGE_RECEIVED can finish saving after the user switched chats.
         // Never start a world job at the same index in an unrelated chat.
         if (ctx().chat !== chat || hostChatKey(ctx()) !== chatId) return;

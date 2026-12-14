@@ -6,6 +6,7 @@ import {skillOf} from '../../content.js';
 import {deriveCharacter} from '../../derived.js';
 import {clone} from '../../util.js';
 import {combatLine} from './combat_line.js';
+import {knownHandle} from './visibility.js';
 
 function resources(current,fixed) {
     return Object.fromEntries(['hp','mp','sta'].filter(k=>Number.isFinite(current[k]))
@@ -18,7 +19,7 @@ function knownParty(state,content) {
         const sh=here ? e?.sheet : m.lastSeen?.sheet;
         const d=sh && deriveCharacter(sh,content);
         const pools=c ? resources(c.current,c.fixed) : sh ? resources(sh,{max_hp:d.maxHp,max_mp:d.maxMp,max_sta:d.maxSta}) : {};
-        return {id,label:e?.name || id,here,pools,...here?{}:{lastSeen:m.lastSeen?.minute??null}};
+        return {id,label:knownHandle(state,content,id),here,pools,...here?{}:{lastSeen:m.lastSeen?.minute??null}};
     });
 }
 export function combatView(state,revision,content,{relativeTo='pc'}={}) {
@@ -31,11 +32,14 @@ export function combatView(state,revision,content,{relativeTo='pc'}={}) {
     const figures=[...ids].filter(seen).map(id=>{
         const c=enc?.combatants[id], cur=c?.current, pos=state.scene.positions[id];
         const member=state.party?.members?.[id];
-        const role=id==='pc'?'pc':!c?'spectator':c.side==='hostile'?'hostile':enc.helpers?.[id]?'helper':member?'companion':c.side;
-        const status=cur?.defeated?'defeated':cur?.escaped?'escaped':cur?.surrendered?'surrendered':cur?.peace?'agreed':c?'active':'present';
+        const role=id==='pc'?'pc':!c?(member?'companion':menu.targets.find(t=>t.id===id)?.hostile?'hostile':'spectator'):
+            c.side==='hostile'?'hostile':enc.helpers?.[id]?'helper':member?'companion':c.side;
+        const status=cur?.surrendered?'surrendered':cur?.defeated?'defeated':cur?.escaped?'escaped':
+            cur?.peace?'agreed':enc?.helpers?.[id]?.stood_down?'withdrawn':c?'active':'present';
         const x=line?.x[id]??null;
         const where=x==null?{dx:null,steps:null,band:cur?.band??pos?.band??null}:relation(line,origin,id);
         return {id,label:label(id),role,status,x,...where,cover:cur?.cover || pos?.cover || 'none',
+            sidestep:!!cur?.effects?.some(e=>e.kind==='sidestep'),
             target:targets.has(id),movement:targets.has(id) && (!line || ['closer','away'].some(dir=>!projectMove(enc,'pc',dir,id,{state}).illegal)),
             ...(c?{pools:resources(cur,c.fixed),initiative:c.fixed.init}:{})};
     });
@@ -79,23 +83,33 @@ export function preview(state,revision,content,draft) {
         bands,options,costs,ahead:p.ahead||[],revision});
 }
 
-export function resultView(state,revision,{events=[],opened=null,previousRevision}={}) {
+export function resultView(state,revision,{events=[],opened=null,previousRevision,before}={}) {
     const receipt=events.findLast(e=>e.t==='outcome.recorded')?.d.outcome;
     const outcome=opened || (receipt?.kind==='combat'?receipt:null);
     if(!outcome || outcome.not_started && !outcome.approach || !events.length) return null;
-    const encounter=events.findLast(e=>e.t==='encounter.ended')?.d.id ||
-        events.findLast(e=>e.d?.encounter)?.d.encounter.id || state.encounter?.id;
+    const snapshot=events.findLast(e=>e.t==='encounter.started' || e.t==='encounter.updated')?.d.encounter;
+    const encounter=events.findLast(e=>e.t==='encounter.ended')?.d.id || snapshot?.id || state.encounter?.id;
     const seen=id=>visibleToPc(state,id);
     const timeline=[];
     function add(kind,data) {
         timeline.push({key:JSON.stringify([revision,encounter,timeline.length]),kind,...data});
     }
-    // joined remains the complete list. Only the engine knows which entries followed the turn.
+    // A newly attacked outsider and a following party member may enter without started.joined.
+    // Compare the committed snapshot (even on the terminal turn) only to this message's
+    // input for the same encounter. Never infer entry from targets or the rolling log.
     const late=new Set(outcome.started?.joined_after || []);
-    const opening=outcome.started && !outcome.started.previewed &&
-        (!outcome.started.joined || events.some(e=>e.t==='encounter.started'));
-    const joined=opened?.ids || (opening ? outcome.board?.order?.map(x=>x.id) : outcome.started?.joined);
-    for(const id of joined || []) if(!late.has(id) && seen(id)) add('enter',{actor:id});
+    const opening=events.some(e=>e.t==='encounter.started' && e.d.encounter.id===encounter);
+    const prior=before?.encounter?.id===encounter ? before?.encounter : null;
+    const joined=new Set(opening?outcome.board?.order?.map(x=>x.id):null);
+    for(const id of opened?.ids || outcome.started?.joined || []) joined.add(id);
+    if(snapshot && (opening || prior)) for(const id of Object.keys(snapshot.combatants))
+        if(!prior?.combatants[id]) joined.add(id);
+    for(const id of joined) if(!late.has(id) && seen(id)) add('enter',{actor:id});
+    if(prior) for(const [id,h] of Object.entries(snapshot?.helpers||{})) {
+        if(!seen(id) || !prior.helpers?.[id])continue;
+        if(h.stood_down && !prior.helpers[id].stood_down)add('withdraw',{actor:id});
+        if(h.turned && !prior.helpers[id].turned)add('turn_hostile',{actor:id});
+    }
     for(const r of (outcome.records||[]).slice(outcome.shown||0)) {
         if(!seen(r.actor))continue;
         const actor={actor:r.actor,round:r.round,slot:r.phase_slot??null};
@@ -105,7 +119,7 @@ export function resultView(state,revision,{events=[],opened=null,previousRevisio
                 focus:seen(path.focus)?path.focus??null:null});
         };
         walk(r.move || r,'before');
-        add(r.kind,{...actor,target:seen(r.target)?r.target??null:null,skill:r.skill??null,band:r.area_band??r.band??null,
+        add(r.kind,{...actor,target:seen(r.target)?r.target??null:null,skill:r.skill??null,skillName:r.skill_name??null,band:r.area_band??r.band??null,
             cost:r.cost??null,ammo:r.ammo??null,restore:r.restore??null,item:r.item??null,used_up:r.used_up??null,
             escaped:!!r.escaped,opening:!!r.opening});
         for(const hit of r.strikes||[]) if(seen(hit.target)) add('hit',{...actor,target:hit.target,before:hit.hp_before,after:hit.hp_after,defeated:!!hit.defeated});
@@ -118,7 +132,8 @@ export function resultView(state,revision,{events=[],opened=null,previousRevisio
         add('approach',{actor:'pc',target,from,to});
     }
     const end=outcome.ended;
-    if(end)add('end',{reason:end.reason,pcDead:!!end.pc_dead,xp:end.xp_awarded??0,defeated:(end.defeated||[]).filter(seen)});
+    if(end)add('end',{reason:end.reason,pcDead:!!end.pc_dead,pcEscaped:!!end.pc_escaped,xp:end.xp_awarded??0,
+        escaped:(end.escaped||[]).filter(seen),defeated:(end.defeated||[]).filter(seen)});
     if(!timeline.length && !outcome.approach)return null;
     return clone({previousRevision,revision,encounter,phase:end?'ended':state.encounter?.negotiation?'negotiation':state.encounter?'active':'scene',
         initiative:(outcome.board?.order||[]).filter(x=>seen(x.id)).map(({id,init})=>({id,init})),timeline});

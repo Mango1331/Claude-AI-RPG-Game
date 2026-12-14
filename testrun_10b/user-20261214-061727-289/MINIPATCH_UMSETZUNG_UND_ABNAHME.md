@@ -2,7 +2,7 @@
 
 14.12.2026 · Umsetzung und interne Abnahme durch Claude · [Review 01](REVIEW.md) · [Review 02 mit Nutzerfreigabe](snapshot_02/REVIEW.md) · Userfeedback [01](Userfeedback%20Spielgef%C3%BChl(20261214-093818).txt) / [02](snapshot_02/Userfeedback%20Spielgef%C3%BChl(20261214-110915).txt)
 
-**Stand:** Produktkorrekturen auf `experiment/287-architecture-simplification`, Commit **fbe79bee** auf `9bef629d`. Engineversion unverändert `4.3.0-c.6.6.289`, Verträge unverändert. Kein Merge in die reguläre Linie. Die unabhängige GPT-/Codex-Gegenprüfung steht aus.
+**Stand:** Produktkorrekturen auf `experiment/287-architecture-simplification`: Mini-Patch **fbe79bee** auf `9bef629d`, danach Restkorrektur GPT-U31-REST-01 **d53ae656** (§9). Engineversion unverändert `4.3.0-c.6.6.289`, Verträge unverändert. Kein Merge in die reguläre Linie. [GPT-Mini-Patch-Review](GPT_MINIPATCH_REVIEW.md) liegt vor.
 
 **Datenbasis:** Die Originalexporte von User31 (Chat-JSONL, Eventexport, ST-Log) lagen dieser Umsetzung **nicht** vor; der Auftrag nannte sie beigefügt, in der Sitzung kamen keine Dateien an. Grundlage sind die Ereignisangaben der beiden GPT-Reviews und der Code. Alle drei Fälle sind deshalb mechanisch nachgebaut:
 - U31-01 und U31-02 auf der User30-Kampagne (Rotte M111/M112: vier Wildschweine der Obstgarten-Population, zwei jung, zwei ausgewachsen);
@@ -188,3 +188,22 @@ Unabhängig davon sollte die UI später „SUCCESS, aber Ziel suspicious → kei
 - U31-01: Wild ohne Population, etwa ein einzelnes erzähltes Tier außerhalb jeder Population, bleibt für Flächenangriffe neutral wie bisher. Einzelangriffe sind möglich.
 - U31-02: Die Verfolgung wird am Wortlaut des Weges erkannt (after, behind, chasing, trail of). Nennt der Planner das Ziel ganz anders, gilt das alte Verhalten. Die erzählte Laufzeit der Verfolgung bucht die Engine nicht als Reise.
 - U31-04: keine Änderung; Entscheidung offen (§4).
+
+## 9. Restkorrektur GPT-U31-REST-01 (nach dem GPT-Mini-Patch-Review)
+
+**Befund bestätigt.** Im Original nannte M152 die Sau „wild boar sow“, die geflohene Rotte hieß „wild boar“ (`threat:true`, `more:null`). Die Sau wurde über ihre Familie derselben Population zugeordnet, behielt aber ihren Namen. Die Rückkehrpfade verglichen den Artnamen exakt, deshalb entstand trotz U31-02 ein neues Tier. Der bisherige Test nutzte den Populationsnamen selbst und deckte diese Variante nicht ab.
+
+**Korrektur** (`world.js`, Commit `d53ae656`):
+- Die Verfolgung merkt sich die verfolgten Tiere.
+- Nur diese dürfen unter einem anderen Namen ihrer Art zurückkehren, und nur, wenn die Erzählung das Tier über seine Familie genau dieser Population zuordnet. Das gilt im Einzel- und im Gruppenpfad.
+- Population, Altersstufe, ID, Profil und HP bleiben erhalten; die Altersstufe der Erzählung wird wie bisher beachtet.
+- Ohne Verfolgung, bei `more:true`, für tote Tiere und für andere Populationen bleibt der exakte Namensvergleich. Es gibt keine allgemeine Lockerung der Kreaturenidentifikation.
+
+**Tests:** In `user31_minipatch.test.js` ergänzt:
+- der Originalfall mit der M152-Zeile, rot am Stand `fbe79bee`, grün danach: zurück kommt das ausgewachsene `sounder_3`, unverändert, Neuladen gleich;
+- Gegenproben „ohne Verfolgung“ und „another“: beide bleiben ein neues Tier.
+
+Gezielt ausgeführt: 7/7. Volle Suiten, Replays und ST wurden auf Auftrag nicht wiederholt; sie folgen bei der technischen Konsolidierung.
+
+**Nutzerentscheidungen:** Die Stealth-/Ambush-Regel (.155) bleibt unverändert (U31-04). Die Klassenentwicklung bleibt unverändert (U31-03).
+

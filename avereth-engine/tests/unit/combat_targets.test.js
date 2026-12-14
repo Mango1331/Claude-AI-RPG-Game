@@ -356,7 +356,8 @@ test('Prototype C targetless close-in + Arcane Burst moves the whole hostile fie
     for (const id of ids) { enc2.line.x[id]=2; enc2.combatants[id].current.band = 'MEDIUM'; }
     const mp2 = enc2.combatants.pc.current.mp;
     const no = attackAction({ enc: enc2, content, dice: Dice.from(s), state: s, c: true }, 'pc', crossbow, 'mage.arcane_burst', { move: 'closer', moveTarget: null });
-    assert.deepEqual(no.range,{from:'MEDIUM',to:'SHORT',need:'ENGAGED',moved:1});
+    assert.match(no.illegal, /needs a valid target ENGAGED/);
+    assert.equal(no.range, undefined, 'an empty targetless area does not authorize an approach-only booking');
     assert.equal(enc2.combatants.pc.current.mp, mp2, 'illegal combined action spends nothing');
     assert.ok(ids.every((id) => enc2.combatants[id].current.band === 'MEDIUM'), 'illegal combined action commits no partial movement');
 });

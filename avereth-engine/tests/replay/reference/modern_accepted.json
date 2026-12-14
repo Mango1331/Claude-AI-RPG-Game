@@ -48,7 +48,7 @@
    "reason": "P03 E1/E2. Dritte Schildkröte geht von 2 auf 1. Ihr Bewegungsbezug Ossen wird festgehalten. Alte Startgrenzen entfallen bei neuer Aufstellung. Gleiche Aktionen, Treffer, Ressourcen und Folgeereignisse. Planner und relativer Kampfkontext aus der neuen Projektion."
   },
   "heron-250#121": {
-   "entry": "b840710390f160cbc10b38f620d36c09e40fd01c46490e7f28bee605309a3398",
+   "entry": "761820680d5992fdc52e25dbd4bbd3bd7d8721547647b6208f79ed0809b227ed",
    "fields": {
     "output": "af81b2514bb90fa38529214f1bd81a6de8995c6cbd3fcdcf289d7a8106da3025",
     "world": "4e5cff4cba32d3e887a017336af10f88c492988c4f680e4c6616ac6b77f667ad",
@@ -59,11 +59,11 @@
      ],
      [
       "narrator",
-      "d48854705e87b8149222b23a0b5f553f0fc7fdd753f294d0e4640fea921ab8a4"
+      "2ba1902a511eea9a918e914f83c8ce7dfeb21051d9c83b40856a96c1f720e12d"
      ]
     ]
    },
-   "reason": "P03 E1/E2. Biss des Hundes nach SHORT → ENGAGED, jetzt 1 → 0 mit Fokus PC. Sololinie und eigener Kontakt sowie Angriffsband im Beleg. Alte Startgrenzen entfallen bei neuer Aufstellung. Gleiche Aktionen, Treffer, Ressourcen und Folgeereignisse. Planner und relativer Kampfkontext aus der neuen Projektion."
+   "reason": "P03 E1/E2. Biss des Hundes nach SHORT → ENGAGED, jetzt 1 → 0 mit Fokus PC. Sololinie und eigener Kontakt sowie Angriffsband im Beleg. Alte Startgrenzen entfallen bei neuer Aufstellung. Gleiche Aktionen, Treffer, Ressourcen und Folgeereignisse. Planner und relativer Kampfkontext aus der neuen Projektion. Der Erzähler liest die Bewegung auch beim Zielplatz 0 vor dem Biss mit erreichtem Band ENGAGED. Ausgabe und Welt identisch zum geprüften Stand 993a468a."
   },
   "moss-242#49": {
    "entry": "5b674753bf439972d1630fdbf03b034224b95bef6eeed5910528147300bf293c",

@@ -848,10 +848,28 @@ function combatTurn(s, content, dice, emit, { trigger = null, pcAction: declared
             emit({t:'scene.position',d:{id,band,cover:known?.cover || 'none'}});
     }
     // Historical replay inputs without a line retain their own scene-step projection.
-    if(c && !enc.line) for(const r of res.records) {
-        if(r.actor!=='pc' || r.kind!=='move')continue;
-        for(const x of approachedBy(s,{move:r.dir,moveTarget:r.focus??null}))
-            emit({t:'scene.position',d:{id:x.id,band:x.to,cover:s.scene.positions[x.id]?.cover||'none'}});
+    if (c && !enc.line && !res.illegal) {
+        const act = pcAction || (trigger?.actor === 'pc' ? trigger : null);
+        for (const mine of res.records.filter(r => r.actor === 'pc')) {
+            // .282 K9 (S2): his sprint is two such steps among those outside the fight too
+            if (mine.kind === 'sprint' && act) {
+                // .282 Gegenreview (area 3, no. 4): one projection, then its second band (the fight's line snapshot does
+                // not move between two projections)
+                // the second band goes the way the first went for that person (he may run toward someone as he runs off)
+                for (const x of approachedBy(s,{move:mine.dir,moveTarget:mine.focus ?? act.target ?? null}).filter(x=>!enc.combatants[x.id])) {
+                    const was = s.scene.positions[x.id]?.band;
+                    const step = was ? bandIndex(x.to) - bandIndex(was) : 0;
+                    emit({t:'scene.position',d:{id:x.id,band:bandName(bandIndex(x.to) + step),cover:s.scene.positions[x.id]?.cover || 'none'}});
+                }
+                continue;
+            }
+            const step = !act ? null : mine.kind === 'move' ? {move:mine.dir,moveTarget:Object.hasOwn(mine,'focus') ? mine.focus : act.target ?? null}
+                : mine.reposition && mine.phase_slot ? {move:mine.dir,moveTarget:mine.focus}
+                : mine.move ? {move:'closer',moveTarget:mine.phase_slot ? mine.target : act.move_target ?? null}
+                : mine.after_move ? {move:'away',moveTarget:null} : null;
+            for (const x of step ? approachedBy(s,step).filter(x=>!enc.combatants[x.id]) : [])
+                emit({t:'scene.position',d:{id:x.id,band:x.to,cover:s.scene.positions[x.id]?.cover || 'none'}});
+        }
     }
     if (enc.log.length > 20) enc.log = enc.log.slice(-20);
     // the Turns resolved when the reply opened the fight come first for the narrator; the panel showed them already

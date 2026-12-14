@@ -44,7 +44,7 @@ import { soughtMatch, CAUSE_SHORT, motifOf, huntOwed } from './pulse.js';
 import { findIndividual, quarryTrail, reportedQuarry } from './quarry.js';
 import { hintUsed } from './hint_slot.js';
 import {
-    PLACE_PARENTS, HALL_NAME, belongsAt, lineage, guildDestination, hallOf, hallOfSettlement, settlementOf, sameSettlement, placeName, contracts, heldBy, openOffers, membership, isLooseCoin, today, namesKind, SERVICE_ROLE, collectivePerson,
+    PLACE_PARENTS, HALL_NAME, belongsAt, lineage, guildDestination, hallOf, hallOfSettlement, settlementOf, sameSettlement, placeName, contracts, heldBy, openOffers, membership, isLooseCoin, today, namesKind, SERVICE_ROLE, collectivePerson, groupSize, singularPerson, oneOfGroup,
     progressKey, sameKinds, kindOf, realmOf, encounterArea, sameSpecies, umlandOf,
 } from './domain.js';
 import { takeOver, isArea, habitatOf } from './population.js'; // Arch-P3/4 fix (§13.4.3): isArea for a halt out in his area; T5: the area of a halt
@@ -971,6 +971,50 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const profile = npcTemplate(content, 2, 'experienced_adventurer');
         return {template:profile.id, level:encounterHumanLevel(profile, null, `${s.rng.seed}|${id}`)};
     };
+    // User30 .289 (A2, C30-08): the groups of people who face him that this reply brought (their members not yet told
+    // apart on a line of their own), and the group itself: those already facing him here count among the number told (the
+    // leader of this reply, the group named again) unless more of them come (more true); only the rest are new
+    const foeGroups = [];
+    const groupMember = () => {
+        for (const x of foeGroups) { const id = x.ids.find((y) => !x.used.has(y)); if (id) { x.used.add(id); return id; } }
+        return null;
+    };
+    // the living members of a group of people here (two or more of them) whose work is the line's ("toll-man")
+    const groupMatesHere = (d) => {
+        const head = (x) => normText(singularPerson(String(x || ''))).split(/\s+/).filter(Boolean).at(-1) || null;
+        const want = head(d.role);
+        if (!want) return [];
+        const living = s.scene.present.filter((id) => s.entities[id]?.kind === 'npc' && s.entities[id].group && statusOf(s, id) !== 'dead');
+        const sized = living.filter((id) => living.filter((x) => s.entities[x].group === s.entities[id].group).length > 1);
+        return sized.filter((id) => head(truth(s, id, 'occupation')[0]?.o || s.entities[id].descriptors?.[0]) === want);
+    };
+    const foeGroup = (d, told) => {
+        const facing = s.scene.present.filter((id) => id !== 'pc' && s.entities[id]?.kind === 'npc' && statusOf(s, id) !== 'dead'
+            && (s.scene.threats || []).includes(id) && !s.party?.members?.[id] && !following(s).some((m) => m.who === id));
+        const n = d.more === true ? told : Math.max(0, told - facing.length);
+        const made = n ? newEntity({ ...d, name: null, role: singularPerson(d.role || '') || null, desc: (d.desc || []).map(oneOfGroup), count: n, relevant: true }, 'npc') : [];
+        const ids = [...(d.more === true ? [] : facing), ...made];
+        if (!ids.length) return;
+        refs.set(normText(d.ref), ids[0]);
+        if (d.name) refs.set(normText(d.name), ids[0]);
+        groups.set(normText(d.ref), ids);
+        // (those who come to join them – more – join their group)
+        foeGroups.push({ ref: normText(d.ref), ids: made, all: [...new Set([...facing, ...made])], used: new Set() });
+    };
+    // ... and at the reply's end the adversaries it brought (a group's, each one on a line of its own) and those already
+    // facing him that a group of it counted face him as one group: a fight with one of them is a fight with all of them
+    // (group_combat.js groupJoiners); never one who is no threat, a creature or a member of his party
+    const foesTogether = () => {
+        const foes = [...new Set([...foeGroups.flatMap((x) => x.all), ...[...bornHere].filter((id) => s.entities[id]?.kind === 'npc' && (s.scene.threats || []).includes(id))])]
+            .filter((id) => s.entities[id]?.kind === 'npc' && s.scene.present.includes(id) && statusOf(s, id) !== 'dead' && !s.party?.members?.[id]);
+        if (foes.length < 2) return;
+        const taken = new Set(Object.values(s.entities).map((e) => e.group).filter(Boolean));
+        const base = foeGroups[0]?.ref || normText(s.entities[foes[0]].descriptors?.[0] || 'adversaries');
+        let group = foes.filter((id) => !bornHere.has(id)).map((id) => s.entities[id].group).find(Boolean)
+            || foeGroups.flatMap((x) => x.ids).map((id) => s.entities[id]?.group).find(Boolean) || null;
+        if (!group) { group = base; for (let n = 2; taken.has(group); n++) group = `${base} ${n}`; }
+        for (const id of foes) if (s.entities[id].group !== group) emit({ t: 'entity.updated', d: { id, set: { group } } });
+    };
     const newEntity = (d, kind, { slot = null, sightAt = null } = {}) => {
         // Patch 8 (src/v4/living.js): a creature of an encounter the engine placed ahead is that encounter, its slot of
         // this cycle (its ref, else its kind where he went on); one of a slot already resolved (the boss he killed) is
@@ -1132,7 +1176,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         const before = new Set(Object.keys(s.entities));
         const entries = [];
-        const count = kind === 'creature' ? Math.max(1, Math.min(12, d.count || 1)) : 1;
+        // (User30 .289 A2: a group of people who face him – foeGroup – is as many persons as it counts)
+        const count = kind === 'creature' || (kind === 'npc' && d.count > 1) ? Math.max(1, Math.min(12, d.count || 1)) : 1;
         // Patch 4 (live 18.10.2026: the quarry wolves, named again as a group of four, would have been four more): the
         // creatures of this kind already here are the ones the reply names again, the same individuals with their HP,
         // places and letters; only those beyond them are new. One that joins a running fight (hostile in this reply)
@@ -1244,7 +1289,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (ids.length) refs.set(normText(d.ref), ids[0]);
         // Scene relevance is ephemeral; an important person is not automatically an enemy.
         // The NPC identity persists, but relevance and explicit threat expire when the scene ends.
-        if (cPath && kind === 'npc' && d.present !== false && d.relevant === true) {
+        // (User30 .289 A2: one who stands against him here – threat true – matters to his decision now as well)
+        if (cPath && kind === 'npc' && d.present !== false && (d.relevant === true || d.threat === true)) {
             for (const id of ids) emit({ t: 'scene.tactical', d: { id, relevant: true, threat: d.threat === true } });
         }
         if (d.name && ids.length) refs.set(normText(d.name), ids[0]);
@@ -1848,6 +1894,31 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 break;
             case 'person.new': {
                 // Arch-P4 (§13.5): a person line that names no one known (personSteps): a new person, here or elsewhere
+                // User30 .289 (A2, C30-08): a group of visible adversaries who face him together (the six toll-men barring the
+                // road) is each of them a person of the scene – identity, place in a fight, XP and loot as any person's –, never
+                // one person and never scene colour: how many, the line's count, else the number its words give. A threat is no
+                // fight begun: what he does about them is his decision
+                const told = cPath && rulesetOf(s) >= 2 && d.present !== false && d.threat === true && d.unseen !== true
+                    ? (Number.isInteger(d.count) && d.count > 1 ? Math.min(12, d.count) : collectivePerson(d.role, d.desc, d.name) ? groupSize(d.role, d.desc, d.name) : null) : null;
+                if (told) { foeGroup(d, told); break; }
+                // (one of such a group this reply brought, told on its own line: that one of them, not one more)
+                const member = cPath && rulesetOf(s) >= 2 && d.present !== false && d.threat === true && !d.name && d.more !== true ? groupMember() : null;
+                if (member) {
+                    refs.set(normText(d.ref), member);
+                    if (d.role && normText(d.role) !== normText(truth(s, member, 'occupation')[0]?.o || '')) occupation(member, d.role);
+                    armedFact(member, d.armed);
+                    if (d.relevant === true) emit({ t: 'scene.tactical', d: { id: member, relevant: true, threat: true } });
+                    break;
+                }
+                // (a later line of one of such a group here, none of them coming anew: one of those here – which one, the line does
+                // not say; never one more beside them, as with creatures: group_unclear)
+                const mates = cPath && rulesetOf(s) >= 2 && d.present !== false && d.threat === true && !d.name && d.more !== true ? groupMatesHere(d) : [];
+                if (mates.length) {
+                    reject(d, 'group_unclear', `${d.role || d.ref}: one of ${mates.length} here; the reply does not say which (their id), or that one more came (more)`);
+                    const fix = `The engine holds ${mates.map((id) => sceneHandle(s, content, id)).join(', ')} here; the ${d.role || 'adversary'} of the last reply was not added as one more: the story names which of them it is.`;
+                    if (!corrections.includes(fix)) corrections.push(fix);
+                    break;
+                }
                 // NPC E2-A (R3): one person per line; a group is scene colour until one of them acts
                 if (cPath && rulesetOf(s) >= 2 && collectivePerson(d.role, d.desc, d.name)) {
                     reject(d, 'collective_person', 'a group of people is scene colour, not one person; when one of them acts, that one is a person line of their own');
@@ -1855,7 +1926,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 }
                 // Prototype C (4.3.0-c.6): an unnamed person whom nothing else of this answer deals with is scene colour (a gate
                 // guard, a mailed man at the board), kept until it matters; never a place's service person
-                if (cPath && !d.name && !d.relevant && !d.snapped && !SERVICE_ROLE.test(String(d.role || ''))
+                // (User30 .289 A2: never one who stands against him here – threat true is dealing with him; M258 five armed men)
+                if (cPath && !d.name && !d.relevant && !(d.threat === true && d.present !== false) && !d.snapped && !SERVICE_ROLE.test(String(d.role || ''))
                     // (Arch-P4: where they stand – a position or aware line of theirs – is colour too, no dealing with them)
                     && !(answer.deltas || []).some((x) => x && x.seq !== d.seq && !['position', 'aware'].includes(x.type) && JSON.stringify(x).includes(String(d.ref)))) {
                     reject(d, 'ambient', 'scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter');
@@ -3064,6 +3136,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // .286 (GPT-OPT-05, C2-s286 T132): what follows is the engine's own turn end (perception, his introduction, the episode
     // memory of the reply), never a write of the reply's last delta (a leave does not write memory: Decision Ownership)
     step = { kind: 'engine' };
+    if (cPath && rulesetOf(s) >= 2) foesTogether(); // User30 .289 (A2, C30-08)
     perceive();
     selfIntro(s, emit, content.start.pc.full_name);
     const ep = episode(s, msg);
@@ -3469,6 +3542,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 ...(namesake ? { namesake_of: namesake, newcomer: true } : {}),
                 name: d.name ?? null, role: d.role ?? null, desc: d.desc || [], present: !away, at: away ? d.away?.where ?? null : null, home: d.home ?? null,
                 armed: d.armed ?? null, individual_rank: d.individual_rank ?? null, threat: d.threat ?? null, relevant: d.relevant ?? null, unseen: d.unseen ?? null,
+                ...(Number.isInteger(d.count) && d.count > 1 ? { count: d.count } : {}), ...(d.more === true ? { more: true } : {}), // (User30 .289 A2: a group of adversaries)
                 ...(d.snapped ? { snapped: d.snapped } : {}) }];
         }
         for (const k of [d.ref, d.id, d.name]) if (typeof k === 'string' && k.trim()) refs.set(normText(k), id);

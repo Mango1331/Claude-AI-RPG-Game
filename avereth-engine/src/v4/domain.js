@@ -842,9 +842,46 @@ export const SERVICE_ROLE = /\b(?:clerks?|registrars?|receptionists?|desk|innkee
 // guards", "a pair of porters") is scene colour; when one of them acts, that one is a person of their own. Only the
 // words of the role and the description's start are read; creatures keep their own group rules.
 const GROUP_PEOPLE = /^(?:men|women|people|folk|crowd|crew|gang|band|staff|patrol|children|twins)$/;
-const PERSON_NOUN = /^(?:clerk|registrar|receptionist|innkeeper|keeper|barkeep|barkeeper|bartender|publican|shopkeeper|proprietor|quartermaster|smith|blacksmith|armorer|armourer|apothecar(?:y|ie)|herbalist|healer|ferryman|steward|landlord|landlady|chandler|merchant|trader|guard|soldier|adventurer|worker|villager|brother|sister|farmer|sailor|monk|priest|priestess|mercenar(?:y|ie)|hunter|labou?rer|apprentice|porter|servant|maid|warden|knight|bandit|thug|scholar|acolyte|novice|pilgrim|traveller|traveler|patron|customer|drinker|carter|fisherm[ae]n|stablehand|stableboy|cook|server|waiter|waitress|dockhand|clansm[ae]n)$/;
+const PERSON_NOUN = /^(?:clerk|registrar|receptionist|innkeeper|keeper|barkeep|barkeeper|bartender|publican|shopkeeper|proprietor|quartermaster|smith|blacksmith|armorer|armourer|apothecar(?:y|ie)|herbalist|healer|ferryman|steward|landlord|landlady|chandler|merchant|trader|guard|soldier|adventurer|worker|villager|brother|sister|farmer|sailor|monk|priest|priestess|mercenar(?:y|ie)|hunter|labou?rer|apprentice|porter|servant|maid|warden|knight|bandit|thug|scholar|acolyte|novice|pilgrim|traveller|traveler|patron|customer|drinker|carter|fisherm[ae]n|stablehand|stableboy|cook|server|waiter|waitress|dockhand|clansm[ae]n|brigand|robber|raider|outlaw|cutthroat|footpad|ruffian|tough|smuggler|poacher|deserter|marauder|reaver|cultist|rider|archer|sellsword|collector|enforcer|lout|thief)$/;
 const QUANTIFIED = /^(?:two|three|four|five|six|several|both|a few|a pair of|a couple of|a group of|a handful of|a crowd of|a knot of|a gang of|the two|the three|the four)\s+(?:[a-z-]+\s+){0,2}?([a-z-]+)\b/;
-const pluralPerson = (w) => !!w && (GROUP_PEOPLE.test(w) || (/s$/.test(w) && !/(?:ss|us)$/.test(w) && PERSON_NOUN.test(w.replace(/ies$/, 'y').replace(/(?:sh|ch|x)es$/, (m) => m.slice(0, -2)).replace(/s$/, ''))));
+// User30 .289 (A2): "toll-men", "horsemen", "watchmen" are people in the plural as "men" is (not an omen or a specimen)
+const MEN = /(?:^|[a-z-])men$/, NOT_MEN = /^(?:omen|specimen|abdomen|regimen|stamen|amen|semen|hymen)$/;
+const pluralPerson = (w) => !!w && (GROUP_PEOPLE.test(w) || (MEN.test(w) && !NOT_MEN.test(w)) || (/s$/.test(w) && !/(?:ss|us)$/.test(w) && PERSON_NOUN.test(w.replace(/ies$/, 'y').replace(/(?:sh|ch|x)es$/, (m) => m.slice(0, -2)).replace(/ves$/, 'f').replace(/s$/, ''))));
+const NUMBER_WORD = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, dozen: 12, pair: 2, couple: 2, both: 2, twin: 2, twins: 2,
+    several: 3, few: 3, handful: 3, knot: 3, group: 3, gang: 3, band: 3, crew: 3, party: 3, troop: 3, squad: 3 };
+/**
+ * User30 .289 (A2, C30-08): how many people a group of them is by the words of a person line ("six armed toll-men", "a
+ * pair of bandits", "several riders"): a number word or digits before the people (within three words); a vague word
+ * (several, a few, a handful, a band of) is three; null where no number goes with people.
+ */
+export function groupSize(role, desc = [], name = null) {
+    for (const x of [role, ...(desc || []), name]) {
+        const w = String(x || '').toLowerCase().replace(/[^a-z0-9\s-]+/g, ' ').split(/\s+/).filter(Boolean);
+        for (let i = 0; i < w.length; i++) {
+            const n = /^\d{1,2}$/.test(w[i]) ? Number(w[i]) : NUMBER_WORD[w[i]];
+            if (!n) continue;
+            if (w.slice(i + 1, i + 5).some((y) => pluralPerson(y)) || (n >= 2 && GROUP_PEOPLE.test(w[i]))) return Math.max(1, Math.min(12, n));
+        }
+    }
+    return null;
+}
+/** User30 .289 (A2): the words of a group of people as one of them ("six armed toll-men in sashes" → "armed toll-man in sashes"). */
+export function oneOfGroup(text) {
+    const w = String(text || '').trim().split(/\s+/);
+    while (w.length > 1 && (/^\d{1,2}$/.test(w[0]) || NUMBER_WORD[w[0].toLowerCase()] || /^(?:a|an|the|of)$/i.test(w[0]))) w.shift();
+    return w.map((x) => (pluralPerson(x.toLowerCase()) ? singularPerson(x) : x)).join(' ');
+}
+/** User30 .289 (A2): one of a group of people by its plural word ("toll-men" → "toll-man", "bandits" → "bandit"). */
+export function singularPerson(role) {
+    const text = String(role || '').trim();
+    const m = /^(.*?)([a-z-]+)((?:\s+(?:of|at|in|on|with|by|from|near|behind|beside|who|that)\b.*)?)$/i.exec(text);
+    if (!m) return text;
+    const w = m[2].toLowerCase();
+    if (!pluralPerson(w) || GROUP_PEOPLE.test(w) && !/^(?:men|women)$/.test(w)) return text;
+    const one = MEN.test(w) ? w.replace(/men$/, 'man') : /ies$/.test(w) ? w.replace(/ies$/, 'y') : /ves$/.test(w) ? w.replace(/ves$/, 'f')
+        : /(?:sh|ch|x)es$/.test(w) ? w.slice(0, -2) : w.replace(/s$/, '');
+    return `${m[1]}${one}${m[3] || ''}`;
+}
 export function collectivePerson(role, desc = [], name = null) {
     const words = (x) => String(x || '').toLowerCase().replace(/[^a-z\s-]+/g, ' ').trim();
     const head = (x) => { const w = words(x).split(/\s+/); const end = w.findIndex((y) => ['of', 'at', 'in', 'on', 'with', 'by', 'from', 'near', 'behind', 'beside', 'who', 'that'].includes(y)); return (end < 0 ? w : w.slice(0, end)).at(-1); };

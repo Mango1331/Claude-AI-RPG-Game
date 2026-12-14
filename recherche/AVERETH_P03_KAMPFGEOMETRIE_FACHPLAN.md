@@ -456,3 +456,17 @@ Das wirkt sich auch auf getrennte Gruppen aus. Zwei Kämpfer können vier oder m
 ### 11.4 Prüfgrenze und nächster Schritt
 
 Remote main `93ac644f`, Produkt `d53ae656`, reguläre Linie `851f6278` vor Review bestätigt. Fachplan §§1–10, ausgewählte vollständige Produktfunktionen (combat.js, party_line.js, action_input.js, engine.js, scene_handles.js, fight_help.js) und Quellcode der Bestandsprobe sowie HTML-Bedienlogik statisch gegengeprüft. Keine eigene Engine-/Browserausführung und keine unabhängige Wiederholung der gemeldeten zwölf Prüfungen oder vollständige Inventur aller 90 Zugriffszeilen. Keine Produktänderung. Nach den zwei Nutzerentscheidungen die drei Präzisierungen in den Fachplan übernehmen, dann UI-Fachplan erstellen. Technische Konsolidierung vor Produktintegration bleibt separat.
+
+
+## 12. Nutzerentscheidungen – 14.12.2026
+
+Der Nutzer übernimmt beide Entscheidungen aus §10 entsprechend Codex' Empfehlung:
+
+- **E1: gemeinsame Positionslinie und Bewegung.** Eine Bewegung verschiebt den handelnden Akteur; mehrere Figuren am selben Platz werden dadurch gemeinsam erreichbar. Einzelzielangriffe bleiben Einzelzielangriffe. Bei Gegnern auf beiden Seiten ist eine eindeutige Bewegungsreferenz/Richtung erforderlich.
+- **E2: relative Rückzugsgrenze statt fester Startwand.** Gewöhnlicher Rückzug bis LONG zur maßgeblichen Referenz; Gruppen dürfen weiter auseinanderliegen. LONG bleibt das oberste Band auch für größere Schrittzahlen. Flucht bleibt eine gesonderte Aktion.
+
+Beide Entscheidungen gelten als fachliche Planungsfreigabe. Die drei GPT-Präzisierungen aus §11.2 sind in der Abschlussfassung zu berücksichtigen. Keine Produktimplementierungs- oder Mergefreigabe. Registerabgleich der geänderten Altentscheidungen bei Fachplanabschluss.
+
+### Ergänzende Designfrage des Nutzers: gerichtete und beidseitige Bandflächen
+
+Noch keine Entscheidung über neue Skills oder Änderung vorhandener Flächenangriffe. GPT-Einschätzung: Mit der beschlossenen signierten Linie ist die zusätzliche Form geometrisch klein: gleicher Bandfilter, optional gleiche Seite wie der Anker bzw. die gewählte Richtung. Beispiel PC 0, Gegner −1 und +1: beidseitig SHORT trifft beide, gerichtet SHORT rechts nur +1. Keine zusätzliche 2D-Geometrie. Aufwand der vollständigen Integration eher klein bis mittel, wenn der gemeinsame P03-Flächenpfad ohnehin neu geordnet wird: Skilldefinition, Anker-/Band-/Seitenbindung, Vorschau, Rekrutierung, tatsächliche Treffer, NPC-Auswahl, Freitext, Anzeige und gezielte Gegenproben. ENGAGED besitzt keine Seite; eigene Nahflächen bleiben separat. LONG bleibt gesättigtes Band. Bestehende beidseitige Zielbandflächen und Wild-/Deckungs-/Beziehungsregeln erhalten, keine pauschale Umstellung. Neue Skills und Balance separat entscheiden. Empfehlung: bei P03 die Erweiterbarkeit der gemeinsamen Flächenschnittstelle vorsehen; tatsächliche zusätzliche Flächenform oder neue Skills erst nach ausdrücklicher Entscheidung. Keine zusätzliche allgemeine Forschung.

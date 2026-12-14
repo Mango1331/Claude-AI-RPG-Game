@@ -1,6 +1,6 @@
 // One player, one disposable SillyTavern chat. Input/revision tests precede the historical long-chat replay.
 // No UI injection, direct action calls, forced clicks, or generated personal media.
-const field = '#send_textarea', sendButton = '#send_but', inventory = '[data-avs-open="inventory"]';
+const field = '#send_textarea', sendButton = '#send_but', inventory = 'nav [data-avs-open="inventory"]';
 
 export async function journey({page, idle, fixture, status, shot, hold, calls, turns, hud, check, details, greeting}) {
     const click = selector => page.locator(selector).click();

@@ -1,6 +1,6 @@
 // The tactical stage is a second input surface for the installed composer. No send
 // handler, target fallback, saved choice or combat simulation lives in this module.
-import {combatView,preview} from '../model/combat_view.js';
+import {combatView,combatSkillInfo,preview} from '../model/combat_view.js';
 import {skillOf} from '../../content.js';
 import {bandRank} from '../model/combat_line.js';
 export {playResult,combatResult} from './combat-motion.js';
@@ -29,11 +29,11 @@ function icon(a) {
 }
 const button=(attrs,body,pressed,disabled=false)=>`<button type="button" ${attrs}${pressed==null?'':` aria-pressed="${!!pressed}"`}${disabled?' disabled':''}>${body}</button>`;
 
-function pools(values,all=false) {
-    return Object.entries(values||{}).filter(([k])=>all || k==='hp').map(([key,{value,max}])=>{
-        const pct=max?Math.min(100,Math.max(0,100*value/max)):0;
-        return `<span class="ac-pool ac-${key}" style="--pct:${pct}%">${key.toUpperCase()} ${esc(value)}${max!=null?'/'+esc(max):''}</span>`;
-    }).join('');
+function health(hp) {
+    if(!hp)return '';
+    const {value,max}=hp;
+    const pct=max?Math.min(100,Math.max(0,100*value/max)):0;
+    return `<span class="ac-pool" style="--pct:${pct}%">HP ${esc(value)}${max!=null?'/'+esc(max):''}</span>`;
 }
 function header(v,panel) {
     const title=v.phase==='negotiation'?'Verhandlung':v.encounter?'Runde '+v.round:v.phase==='pending'?'Begegnung':'Vorbereitung';
@@ -52,8 +52,9 @@ function toolbar(menu,cs,panel,api) {
     const actions=menu.filter(a=>category(a)===here).map(a=>{
         const key=skills.indexOf(a)+1;
         const hot=key && key<10;
-        const skill=a.skill && skillOf(api.content,a.skill,api.state);
-        const info=[skill?.range?.band,skill?.cost?.amount?skill.cost.amount+' '+skill.cost.resource.toUpperCase():''].filter(Boolean).join(' · ');
+        const skill=a.skill && combatSkillInfo(api.state,api.content,a.skill);
+        const info=[skill?.range,skill?.amount && skill.amount+' '+skill.resource.toUpperCase(),
+            skill?.short && 'zu wenig',skill?.arrows && skill.arrows+' × Pfeil'].filter(Boolean).join(' · ');
         return button(`data-avs-action="${esc(a.key)}" title="${esc(a.label)}"${hot?` data-avs-skill="${key}" aria-keyshortcuts="${key}"`:''}`,
             `${hot?'<kbd>'+key+'</kbd>':''}${icon(a)}<span>${esc(names[a.key]||a.label)}${info?'<small>'+esc(info)+'</small>':''}</span>`,
             cs.choice.action===a.key,api.blocked || cs.busy);
@@ -87,9 +88,10 @@ function plan(a,cs,panel,projected,label) {
     const ref=impact?.aim==='band'?'Referenz '+label(impact.reference):a?.area && impact?'Anker '+label(impact.reference):null;
     const warning=p.status==='approach_only'?'Nur Annäherung · kein Angriff':cs.choice.hint||p.reason;
     const action=p.status==='legal' && a?.label;
+    const changes=p.paths?.length?[]:(p.steps||[]).map(s=>label(s.id)+' '+path(s));
     const text=[...before,action,...costs,ref,action && impact?.reach && 'Reichweite '+impact.reach,
         action && impact && [impact.band,...impact.targets.map(label)].filter(Boolean).join(' · '),
-        ...after,warning,p.ahead?.length && 'Eventuell früher am Zug · '+p.ahead.map(label).join(', '),
+        ...after,...changes,warning,p.ahead?.length && 'Eventuell früher am Zug · '+p.ahead.map(label).join(', '),
         panel.move && 'Bewegungsziel wählen',!a && 'Figur oder Fähigkeit wählen'].filter(Boolean);
     return `<div class="ac-plan" role="status"${warning?' data-warning':''}><b>Entwurf</b> ${esc(text.join('  ·  '))}</div>`;
 }
@@ -105,20 +107,20 @@ function field(v,panel,api,cs,a,p) {
         const {id,label,role}=f;
         const actor=api.state.entities[id];
         const target=v.menu.targets.find(t=>t.id===id);
-        const selectable=target && (panel.move || a?.optionalTarget ? target.hostile || target.quarry :
-            (!a || a.needsTarget) && f.cover!=='full');
+        const selectable=panel.move || a?.optionalTarget ? target?.hostile || target?.quarry :
+            f.target && (!a || a.needsTarget) && f.cover!=='full';
         const affected=impact?.targets.includes(id);
         const chosen=current===id && (!a || a.needsTarget || a.optionalTarget);
-        const move=(cs.minor && cs.minor!=='sidestep' && c.moveTarget===id) || (a?.optionalTarget && chosen);
-        const other=v.origin!=='pc' && (id==='pc' || v.figures.find(t=>t.id==='pc')?.x!=null);
-        const band=f.band && (id!=='pc' || other)?f.band:'';
-        const place=`${f.x!=null?'x '+signed(f.x)+' · ':''}${band}${f.steps!=null && id!==v.origin?' ('+signed(f.dx)+')':''}`;
+        const step=cs.draft?.selection?.steps?.find(s=>s.kind==='move' || s.dir);
+        const move=(cs.minor && cs.minor!=='sidestep' && (step?.target || c.moveTarget)===id) || (a?.optionalTarget && chosen);
+        const band=f.band && (id!=='pc' || v.origin!=='pc')?f.band:'';
+        const place=[f.x!=null?'x '+signed(f.x):'',band,f.steps!=null && id!==v.origin?signed(f.dx):''].filter(Boolean).join(' · ');
         const tag=[roles[role],states[f.status],covers[f.cover],f.sidestep?'Ausweichen':''].filter(Boolean).join(' · ');
         const flag=[move?'Schritt':'',chosen && !a?.optionalTarget?c.aim==='band'?'Referenz':a?.area?'Anker':'Ziel':'',affected?'Wirkung':''].filter(Boolean).join(' · ');
         const portrait=api.art({id,label,kind:id==='pc'?'pc':actor?.kind==='creature'?'monster':'npc',side:role==='hostile'?'hostile':'ally'});
         const attrs=`data-avs-figure="${esc(id)}" data-role="${role}"${affected?' data-impact':''}${chosen?' data-chosen':''}${move?' data-step':''}`;
         return button(attrs,`<span class="ac-art" aria-hidden="true">${portrait}</span><span class="ac-caption"><b>${esc(label)}</b>
-            <small>${esc(tag)}</small>${list || !v.line || f.x==null?`<small>${esc(place)}</small>`:''}${pools(f.pools)}
+            <small>${esc(tag)}</small>${list || !v.line || f.x==null?`<small>${esc(place)}</small>`:''}${health(f.pools?.hp)}
             ${flag?`<strong>${flag}</strong>`:''}</span>`,selectable?panel.move?move:chosen:null,!selectable || api.blocked || cs.busy);
     }
     const grid=new Map();
@@ -135,9 +137,10 @@ function field(v,panel,api,cs,a,p) {
         if(exact)last=x;
         const position=exact?'x '+signed(x):f.id==='pc'?'Alaric':'';
         const text=exact?f.band+(f.steps?' ('+signed(f.dx)+')':''):f.id==='pc'?'':f.band || 'Unbekannt';
-        const inReach=reach && !impact && v.origin==='pc' && f.band && bandRank(f.band)<=bandRank(reach);
-        return `<div class="ac-lane"${inReach?' data-reach':''}${people.length>1?' data-stack':''}>
-            <div class="ac-distance">${gap}<b>${esc(position)}</b> ${esc(text)}</div>
+        const inReach=reach && !(p?.paths||[]).some(m=>m.when==='before') && v.origin==='pc' && f.band && bandRank(f.band)<=bandRank(reach);
+        const destination=exact && p?.paths?.some(m=>m.to===x);
+        return `<div class="ac-lane"${inReach?' data-reach':''}${destination?' data-destination':''}${people.length>1?' data-stack':''}>
+            <div class="ac-distance">${gap}${destination?'◆ ':''}<b>${esc(position)}</b> ${esc(text)}</div>
             <div class="ac-stack">${people.map(figure).join('')}</div></div>`;
     });
     const main=list?`<div class="ac-roster">${lanes.flatMap(([,people])=>people.map(figure)).join('')}</div>`:

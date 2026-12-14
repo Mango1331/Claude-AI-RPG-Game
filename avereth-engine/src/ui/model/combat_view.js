@@ -4,9 +4,11 @@ import {availableActions,actionLabel,actionBands,validateActionSelection} from '
 import {relation,visibleToPc,projectMove} from '../../party_line.js';
 import {skillOf} from '../../content.js';
 import {deriveCharacter} from '../../derived.js';
+import {skillCostAmount,passiveTotals} from '../../passives.js';
 import {clone} from '../../util.js';
 import {combatLine} from './combat_line.js';
 import {knownHandle} from './visibility.js';
+import {attackTargetHere} from '../../v4/scene_handles.js';
 
 function resources(current,fixed) {
     return Object.fromEntries(['hp','mp','sta'].filter(k=>Number.isFinite(current[k]))
@@ -28,10 +30,15 @@ export function combatView(state,revision,content,{relativeTo='pc'}={}) {
     const targets=new Set(menu.targets.map(t=>t.id));
     const label=id=>id==='pc'?'Alaric':actionLabel(state,content,id);
     const line=enc?.line, origin=seen(relativeTo) && Number.isFinite(line?.x[relativeTo])?relativeTo:'pc';
-    const ids=new Set(['pc',...Object.keys(enc?.combatants||{}),...targets,...Object.keys(line?.x||{})]);
+    // As in the original combat HUD, an individual can be addressed directly
+    // even if the tactical shortlist excludes them. This grants no band or
+    // movement option and never makes a bystander automatically hostile.
+    const spectators=enc?state.scene.present.filter(id=>!enc.combatants[id] &&
+        state.entities[id]?.status!=='expired' && attackTargetHere(state,id)):[];
+    const ids=new Set(['pc',...Object.keys(enc?.combatants||{}),...targets,...Object.keys(line?.x||{}),...spectators]);
     const figures=[...ids].filter(seen).map(id=>{
         const c=enc?.combatants[id], cur=c?.current, pos=state.scene.positions[id];
-        const member=state.party?.members?.[id];
+        const member=state.party?.members?.[id]?.mode!=='left' && state.party?.members?.[id];
         const role=id==='pc'?'pc':!c?(member?'companion':menu.targets.find(t=>t.id===id)?.hostile?'hostile':'spectator'):
             c.side==='hostile'?'hostile':enc.helpers?.[id]?'helper':member?'companion':c.side;
         const status=cur?.surrendered?'surrendered':cur?.defeated?'defeated':cur?.escaped?'escaped':
@@ -40,7 +47,8 @@ export function combatView(state,revision,content,{relativeTo='pc'}={}) {
         const where=x==null?{dx:null,steps:null,band:cur?.band??pos?.band??null}:relation(line,origin,id);
         return {id,label:label(id),role,status,x,...where,cover:cur?.cover || pos?.cover || 'none',
             sidestep:!!cur?.effects?.some(e=>e.kind==='sidestep'),
-            target:targets.has(id),movement:targets.has(id) && (!line || ['closer','away'].some(dir=>!projectMove(enc,'pc',dir,id,{state}).illegal)),
+            target:!member && (targets.has(id) || spectators.includes(id)),
+            movement:targets.has(id) && (!line || ['closer','away'].some(dir=>!projectMove(enc,'pc',dir,id,{state}).illegal)),
             ...(c?{pools:resources(cur,c.fixed),initiative:c.fixed.init}:{})};
     });
     const phase=enc?.negotiation?'negotiation':enc?'active':state.pending_combat?.length?'pending':state.last?.outcome?.ended?'ended':'scene';
@@ -50,6 +58,19 @@ export function combatView(state,revision,content,{relativeTo='pc'}={}) {
 }
 
 const refuse=reason=>({status:'refused',reason});
+/** Match combat.js's current proficiency, mastery and passive modifiers. The
+ * static skill definition alone only gives a rank-one price. */
+export function combatSkillInfo(state,content,id) {
+    const skill=skillOf(content,id,state);
+    if(!skill)return null;
+    const pc=state.encounter?.combatants.pc,sheet=state.entities.pc.sheet;
+    const prof=(pc?pc.fixed.actions?.[id]:sheet.skills?.[id])?.prof || 1;
+    const mods=pc?pc.fixed.passive?.cost:passiveTotals(sheet,content).cost;
+    const amount=skillCostAmount(content,skill,prof,mods,true);
+    const resource=skill.cost?.resource;
+    return {range:skill.range?.band,amount,resource,short:amount>0 && (pc?.current || sheet)[resource]<amount,
+        arrows:pc?.fixed.weapon_family==='bow'?skill.ammo?.qty:null};
+}
 export function preview(state,revision,content,draft) {
     if(!draft || revision!==draft.base_revision || (state.encounter?.id??null)!==(draft.encounter??null) ||
         draft.scene && draft.scene!==state.scene.at) return refuse('Die Welt hat sich geändert. Aktion erneut auswählen.');

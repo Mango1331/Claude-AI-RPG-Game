@@ -6,6 +6,7 @@ import { restPlaceLine } from './ui/model/rest.js';
 import { systemPreview, FOES } from './ui/model/system_actions.js';
 import { adminBlocked } from './v4/native_actions.js';
 import { talkDraft, teachDraft } from './ui/model/people.js';
+import { attackTargetHere } from './v4/scene_handles.js';
 import { knownHandle as sceneHandle } from './ui/model/visibility.js';
 import { dungeonOf } from './v4/dungeon.js';
 import { tradeObject } from './v4/trade.js';
@@ -782,7 +783,13 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             tell('Eine andere Aktion ist vorbereitet. Erst senden oder entfernen.');return false;
         }
         if(input.action && !options.some(a=>a.key===input.action))return false;
-        if([input.target,input.moveTarget,input.reference].some(id=>id && !targets.some(t=>t.id===id)))return false;
+        if([input.moveTarget,input.reference].some(id=>id && !targets.some(t=>t.id===id)))return false;
+        // A visible bystander need not have joined the tactical roster yet.
+        // Match the native single-target path, never turn a bystander into a movement reference.
+        if(input.target && !targets.some(t=>t.id===input.target)){
+            const s=state(), member=s.party?.members?.[input.target];
+            if(!s.encounter || !attackTargetHere(s,input.target) || (member && member.mode!=='left'))return false;
+        }
         chooseAction(input);return true;
     }
     function started(type,params,dryRun){

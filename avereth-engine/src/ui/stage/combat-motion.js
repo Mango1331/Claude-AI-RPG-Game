@@ -77,6 +77,24 @@ function effect(overlay,e,animate) {
             {transform:`translate(${to.x-from.x}px,${to.y-from.y}px) rotate(${angle}rad) scale(1.3)`,opacity:0}],610);
     }
 }
+// A terminal turn may have no board left to animate. Its miniature and path stay
+// attached to the event caption. Only numeric engine waypoints get an arrow.
+function beat(status,e,api,animate) {
+    const id=e.kind==='hit'?e.target:e.actor;
+    if(!id || !api.art)return;
+    const label=knownHandle(api.state,api.content,id);
+    const actor=document.createElement('span');
+    actor.className='ac-mini';
+    actor.setAttribute('aria-hidden','true');
+    actor.innerHTML=api.art({id,label,kind:id==='pc'?'pc':api.state.entities[id]?.kind==='creature'?'monster':'npc'});
+    status.prepend(actor);
+    if(e.kind==='path') {
+        const path=[e.from,e.via,e.to].filter(Number.isFinite);
+        animate(actor,path.map(x=>({transform:'translateX('+Math.sign(x-e.to)*14+'px)'})),560);
+    }else if(e.kind==='hit') {
+        animate(actor,[{filter:'brightness(1.7)'},{filter:'none'}],430);
+    }
+}
 export function playResult(overlay,api) {
     const result=combatResult(api);
     const entries=result?.timeline;
@@ -124,6 +142,7 @@ export function playResult(overlay,api) {
         const e=entries[index++];
         status.textContent=e.text;
         if(api.motion==='full') {
+            beat(status,e,api,animate);
             animate(status,[{opacity:.4,transform:'translateY(4px)'},{opacity:1,transform:'none'}],220);
             effect(root,e,animate);
         }

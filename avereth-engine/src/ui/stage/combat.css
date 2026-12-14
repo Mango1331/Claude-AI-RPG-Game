@@ -51,8 +51,6 @@
     background:linear-gradient(to right,var(--ac-bar,#e18675) var(--pct),#77635d82 var(--pct)) left bottom / 100% 3px no-repeat;
     white-space:nowrap;display:inline-block;font-size:13px;font-weight:600;color:#fbedda;padding:1px 2px 4px;
 }
-.avs-combat .ac-mp {--ac-bar:#91c8fd}
-.avs-combat .ac-sta {--ac-bar:#97d8a8}
 .avs-combat .ac-board {
     flex:1 1 auto;min-height:145px;overflow:auto;border-block:1px solid var(--ac-line);
 }
@@ -70,6 +68,7 @@
 }
 .avs-combat .ac-distance b {color:var(--ac-accent)}
 .avs-combat .ac-lane[data-reach] .ac-distance {box-shadow:inset 0 -2px var(--ac-cyan)}
+.avs-combat .ac-lane[data-destination] .ac-distance {color:var(--ac-cyan);background:#18312e;border-bottom:1px solid currentColor}
 .avs-combat .ac-gap {color:var(--ac-cyan);margin-right:5px}
 .avs-combat .ac-stack {display:flex;flex-direction:column;align-items:center;justify-content:center;flex:auto;gap:4px;padding:6px 0}
 .avs-combat .ac-stack [data-avs-figure],.avs-combat .ac-roster [data-avs-figure] {
@@ -146,6 +145,28 @@
     .avs-combat .ac-lane:only-child .ac-stack [data-avs-figure] {flex-basis:42%;max-width:48%;flex-direction:row}
     .avs-combat .ac-lane:only-child .ac-stack .ac-art {height:72px;width:40px}
 }
+/* With ST's full draft controls expanded, preserve a visible action row.
+   Tall stacks continue to scroll inside the board, separately from the tray. */
+@container combat (height < 400px) {
+    .avs-combat .ac-head strong {font-size:18px}
+    .avs-combat .ac-head,.avs-combat .ac-aim,.avs-combat .ac-tabs,.avs-combat .ac-actions {font-size:13px}
+    .avs-combat .ac-head select,.avs-combat .ac-head button,.avs-combat .ac-aim button,
+    .avs-combat .ac-tabs button,.avs-combat .ac-actions button {padding:2px 6px;min-height:25px}
+    .avs-combat .ac-actions small {font-size:12px;margin-top:1px}
+    .avs-combat .ac-plan {font-size:13px;max-height:38px;padding-block:2px}
+    .avs-combat .ac-order {padding-block:1px}
+    .avs-combat .ac-board {min-height:106px}
+    .avs-combat .ac-stack {padding:2px 0;gap:2px}
+    .avs-combat .ac-distance {padding:2px;font-size:12px}
+    .avs-combat .ac-field .ac-stack [data-avs-figure] {flex-direction:row;padding:1px;justify-content:center}
+    .avs-combat .ac-field .ac-stack .ac-art {width:26px;height:36px;flex:none}
+    .avs-combat .ac-field .ac-caption {
+        flex-direction:row;flex-wrap:wrap;justify-content:center;padding:1px 3px;
+        gap:0 4px;font-size:13px;background:#0a151be8;
+    }
+    .avs-combat .ac-field .ac-caption :is(small,strong,.ac-pool) {font-size:12px}
+    .avs-combat .ac-field [data-impact] .ac-caption {background:#422915}
+}
 .avs-combat.ac-results {
     position:absolute;inset:0;z-index:3;display:flex;justify-content:center;align-items:flex-start;
     pointer-events:none;gap:4px;padding:5px;overflow:hidden;
@@ -155,7 +176,9 @@
     padding:7px 10px;box-shadow:0 4px 10px #0006;max-height:95%;overflow:auto;
 }
 .avs-combat.ac-results summary {color:var(--ac-accent);cursor:pointer}
-.avs-combat.ac-results [role=status] {pointer-events:none;color:#fff4d9}
+.avs-combat.ac-results [role=status] {pointer-events:none;color:#fff4d9;display:flex;align-items:center;gap:8px;padding:3px 12px}
+.avs-combat .ac-mini {height:29px;width:23px;display:grid;place-items:center;flex:none}
+.avs-combat .ac-mini svg {height:auto;width:auto;aspect-ratio:382/510;max-width:100%;max-height:100%}
 .avs-combat.ac-results details[open] {width:min(100%,520px)}
 .avs-combat.ac-results ol {padding-left:22px;line-height:1.55;margin:9px 0}
 .avs-combat.ac-results.ac-done {justify-content:center}

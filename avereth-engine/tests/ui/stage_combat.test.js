@@ -11,7 +11,7 @@ import {validateActionSelection} from '../../src/action_input.js';
 import {npcTemplate} from '../../src/content.js';
 import {humanSheet} from '../../src/npcgen.js';
 import {joinHelper} from '../../src/combat.js';
-import {combatView,preview,resultView} from '../../src/ui/model/combat_view.js';
+import {combatView,combatSkillInfo,preview,resultView} from '../../src/ui/model/combat_view.js';
 
 const content=await loadProductContent();
 const chat=gunzipSync(fs.readFileSync(new URL('../v4/fixtures/user22_277.jsonl.gz',import.meta.url)))
@@ -38,6 +38,11 @@ const lance=target=>({kind:'attack',skill:'mage.flame_lance',target});
 test('G20 · Direkter Angriff auf einen Außenstehenden belegt genau einen Eintritt vor dem Angriff',()=>{
     const s=field();
     person(s,visitor,'Rita');
+    const v=combatView(s,'r',content);
+    assert.ok(!v.menu.targets.some(t=>t.id===visitor));
+    assert.equal(v.figures.find(f=>f.id===visitor)?.target,true);
+    assert.equal(v.figures.find(f=>f.id===visitor)?.movement,false);
+    assert.equal(validateActionSelection({...lance(visitor),id:'r'},s,content).ok,true);
     const r=turn(s,lance(visitor));
     assert.equal(r.state.encounter.combatants[visitor]?.side,'hostile');
     assert.deepEqual(entered(s,r),[visitor]);
@@ -110,4 +115,14 @@ test('G20 · Sofortiges Ende ohne aktive Begegnung, keine Animation allein aus d
     assert.equal(result(s,{state:r.state,events:[]}),null);
     r.state.scene.concealed.push(right);
     assert.equal(JSON.stringify(result(s,r)).includes(right),false);
+});
+
+test('Stufe P5 · Die Leiste und der geprüfte Entwurf zeigen dieselben tatsächlichen Kosten',()=>{
+    const s=field(),selection={id:'a',...lance(right)};
+    s.encounter.combatants.pc.fixed.actions[selection.skill].prof=5;
+    const p=preview(s,'r',content,{base_revision:'r',encounter:s.encounter.id,selection});
+    const info=combatSkillInfo(s,content,selection.skill);
+    assert.equal(info.amount,14);
+    assert.equal(info.amount,p.costs[0].amount);
+    assert.equal(info.resource,p.costs[0].resource);
 });

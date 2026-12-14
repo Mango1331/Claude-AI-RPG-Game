@@ -2,12 +2,18 @@
 
 Wegweiser zu Berichten, nicht zweite Statusdatei. Aktuelle Arbeiten und Freigaben stehen ausschließlich in [03](../03_AKTUELLER_PROJEKTSTAND.md), Originale im [Runindex](../testrun_10b/README.md). Zahlen, Kosten, Tests und einzelne Kandidaten stehen in den verlinkten Berichten.
 
-## Aktuelle Architekturplanung und letzte Teststände
+## Aktuelle Fachplanungsgrundlagen
+
+- P03: [früherer Fachplan §4](AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#4-p03--entscheidung-zum-einheitlichen-relativen-bandsystem), jetzt eigenständige Planung nach Nutzerauftrag; [Projektstand](../03_AKTUELLER_PROJEKTSTAND.md).
+- UI: [abgeschlossenes Codex-Labor](AVERETH_UI_UX_LABOR_CODEX/README.md) · [GPT-Gegenreview](AVERETH_UI_UX_LABOR_CODEX/GPT_REVIEW.md) · [verbindliche Planungsvorgaben und persönliches Feedback](AVERETH_UI_UX_LABOR_CODEX/USERFEEDBACK_01.md). Claude Phase I/II sind Vorstufen, keine laufenden Aufträge.
+- Produktbasis: [User31-Mini-Patch](../testrun_10b/user-20261214-061727-289/MINIPATCH_UMSETZUNG_UND_ABNAHME.md) · [GPT-GO](../testrun_10b/user-20261214-061727-289/GPT_MINIPATCH_REVIEW.md).
+
+## Abgeschlossene Architekturarbeiten und letzte Teststände
 
 | Etappe | Quellen |
 |---|---|
 | User30-Korrekturpatch .289 (Experiment), 14.12.2026 | [Umsetzung und interne technische Abnahme, Restkorrekturen nach GPT-Codereview (§13), Vorbereitung des nächsten Tests](AVERETH_USER30_KORREKTURPATCH_289_UMSETZUNG_UND_ABNAHME.md) · [User30-Originale und Reviews](../testrun_10b/user-20261213-083903-288/README.md) |
-| User29-Verbesserungspatch .288 (Experiment), 13.12.2026 | [Umsetzung, interne Abnahme, GPT-Review und Restkorrekturen](AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md) · [Fachplan P01–P35 (P03 zurückgestellt)](AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md) · [User29-Originale und Reviews](../testrun_10b/user-20261212-092111-287/README.md) |
+| User29-Verbesserungspatch .288 (Experiment), 13.12.2026 | [Umsetzung, interne Abnahme, GPT-Review und Restkorrekturen](AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md) · [Fachplan P01–P35 (P03 damals zurückgestellt, jetzt separate Fachplanung)](AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md) · [User29-Originale und Reviews](../testrun_10b/user-20261212-092111-287/README.md) |
 | User28, N10.1, 12.12.2026 | [Originale und GPT-/Claude-Reviews](../testrun_10b/user-20261212-025145-287/README.md) |
 | N10/N10.1, Suche und PER | [Umsetzung und gezielte Abnahme](AVERETH_N10_JAGDSUCHE_UND_PER.md) |
 | N9, Abschlusskorrektur | [Bericht](AVERETH_N9_ABSCHLUSSKORREKTUR.md) |
@@ -36,8 +42,8 @@ Nur teilweise umgesetzte bzw. zurückgestellte Pakete; kein automatischer Auftra
 | I · Content | [Fachplan I](AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md) |
 | J · Langzeitprogression | [Forschung J](AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md) |
 | UI/UX · Designforschung (Claude, 14.12.2026, nicht freigegeben) | [Forschungsbericht: Bewertung, fünf Gesamtvisionen, Ideenkatalog UX-01–UX-126, Empfehlungen, experimentelle Phase](AVERETH_UI_UX_DESIGNFORSCHUNG_CLAUDE.md) · [Mockups und Bilder](AVERETH_UI_UX_DESIGNFORSCHUNG_CLAUDE/) · [GPT-Inspirationssammlung](AVERETH_HUD_UI_DESIGN_INSPIRATION.md) · [Unabhängiges GPT-Forschungsreview und nächste Experimente](AVERETH_UI_UX_DESIGNFORSCHUNG_GPT_REVIEW.md) |
-| UI/UX · Designforschung II (Claude, 14.12.2026, Zwischenstand, nicht freigegeben) | [Phase-2-Bericht: GPT-Einschätzung, Register- und Entscheidungsneubewertung, Visionen mit Jury, Experimente, Empfehlungen, offene Entscheidungen](AVERETH_UI_UX_DESIGNFORSCHUNG_PHASE2_EXPERIMENTE_CLAUDE.md) · [Bedienbare Prototypen (im Browser öffnen: `prototypen/index.html`)](AVERETH_UI_UX_DESIGNFORSCHUNG_PHASE2_EXPERIMENTE_CLAUDE/) · [Registerneubewertung, nicht angewendet](AVERETH_UI_UX_DESIGNFORSCHUNG_PHASE2_EXPERIMENTE_CLAUDE/REGISTER_NEUBEWERTUNG.md) · [GPT-Gegenreview Phase 2](AVERETH_UI_UX_DESIGNFORSCHUNG_PHASE2_GPT_REVIEW.md) |
-| UI/UX · Spiellabor (Codex, 14.12.2026, Forschung auf .289) | [Bühne und Foliant ausprobieren, ST-Versuch, Ergebnisse und Entscheidungen](AVERETH_UI_UX_LABOR_CODEX/README.md) · [51 Bilder](AVERETH_UI_UX_LABOR_CODEX/bilder/) · [94 Befunde](AVERETH_UI_UX_LABOR_CODEX/BEFUNDE.md) |
+| UI/UX · Designforschung II (Claude, 14.12.2026, historischer Zwischenstand; durch Codex-Labor abgeschlossen) | [Phase-2-Bericht: GPT-Einschätzung, Register- und Entscheidungsneubewertung, Visionen mit Jury, Experimente, Empfehlungen, offene Entscheidungen](AVERETH_UI_UX_DESIGNFORSCHUNG_PHASE2_EXPERIMENTE_CLAUDE.md) · [Bedienbare Prototypen (im Browser öffnen: `prototypen/index.html`)](AVERETH_UI_UX_DESIGNFORSCHUNG_PHASE2_EXPERIMENTE_CLAUDE/) · [Registerneubewertung, nicht angewendet](AVERETH_UI_UX_DESIGNFORSCHUNG_PHASE2_EXPERIMENTE_CLAUDE/REGISTER_NEUBEWERTUNG.md) · [GPT-Gegenreview Phase 2](AVERETH_UI_UX_DESIGNFORSCHUNG_PHASE2_GPT_REVIEW.md) |
+| UI/UX · Spiellabor (Codex, 14.12.2026, Forschungsabschluss auf .289) | [Bühne und Foliant ausprobieren, ST-Versuch, Ergebnisse und Entscheidungen](AVERETH_UI_UX_LABOR_CODEX/README.md) · [51 Bilder](AVERETH_UI_UX_LABOR_CODEX/bilder/) · [94 Befunde](AVERETH_UI_UX_LABOR_CODEX/BEFUNDE.md) |
 
 ## Historische Etappen
 

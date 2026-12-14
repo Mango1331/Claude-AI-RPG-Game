@@ -22,7 +22,7 @@ function ware(box, title, meta, info) {
 
 // "Alle" means the available stock, never the unbounded sentinel of a service
 // or a guild manual. Singletons toggle on the row, no intermediate dialog.
-function quantity(row, title, maximum, step, update) {
+function quantity(row, title, maximum, step, update, initial = 0) {
     const controls = el('div', 'g-quantity');
     row.append(controls);
     if (!(maximum >= step)) {
@@ -30,17 +30,15 @@ function quantity(row, title, maximum, step, update) {
         return () => 0;
     }
     if (maximum === 1) {
-        let picked = false;
-        const toggle = button('Hinzufügen', () => {
-            picked = !picked;
+        let picked = initial === 1;
+        const toggle = button(null, () => { picked = !picked; paint(); update(); });
+        function paint() {
             toggle.textContent = picked ? '✓ Entfernen' : 'Hinzufügen';
             toggle.setAttribute('aria-pressed', String(picked));
             toggle.setAttribute('aria-label', toggle.textContent + ' · ' + title);
             row.classList.toggle('g-picked', picked);
-            update();
-        });
-        toggle.setAttribute('aria-pressed', 'false');
-        toggle.setAttribute('aria-label', 'Hinzufügen · ' + title);
+        }
+        paint();
         controls.append(toggle);
         return () => Number(picked);
     }
@@ -51,16 +49,16 @@ function quantity(row, title, maximum, step, update) {
     input.min = '0';
     if (maximum !== Number.MAX_SAFE_INTEGER) input.max = String(cap);
     input.step = String(step);
-    input.value = '0';
+    input.value = String(Number.isSafeInteger(initial) && initial >= 0 && initial <= cap && initial % step === 0 ? initial : 0);
     input.setAttribute('aria-label', 'Menge · ' + title);
     const units = () => input.value === '' && !input.validity.badInput ? 0 : input.valueAsNumber;
-    const change = () => {
+    const change = (notify = true) => {
         const n = units();
         minus.disabled = n === 0;
         plus.disabled = n >= cap;
         row.classList.toggle('g-picked', n > 0);
         input.setAttribute('aria-invalid', String(!input.validity.valid));
-        update();
+        if (notify) update();
     };
     const set = n => { input.value = String(Math.max(0, Math.min(cap, n))); change(); };
     const minus = button('−', () => set((Math.ceil((units() || 0) / step) - 1) * step), '', true);
@@ -71,6 +69,7 @@ function quantity(row, title, maximum, step, update) {
     input.addEventListener('focus', () => input.select());
     input.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); });
     controls.append(minus, input, plus);
+    change(false);
     if (maximum !== Number.MAX_SAFE_INTEGER) {
         const all = button('Alle', () => set(cap));
         all.setAttribute('aria-label', 'Alle ' + cap + ' · ' + title);
@@ -84,10 +83,10 @@ function price(line) {
     return line.qty > 1 ? line.qty + ' für ' + gold(line.price_gold) : gold(line.price_gold);
 }
 
-function wares(box, s, content, source, who, update) {
+function wares(box, s, content, source, who, update, initial) {
     const picks = [];
     function choose(row, id, label, max, step = 1) {
-        const units = quantity(row, label, max, step, update);
+        const units = quantity(row, label, max, step, update, initial?.find(p => p.id === id)?.units);
         picks.push(() => ({ id, units: units() }));
     }
     const read = () => picks.map(get => get()).filter(p => p.units !== 0);
@@ -142,7 +141,14 @@ function shopPage(api, stamp, page, party, source) {
     const negotiate = button('Verhandeln', e => send(e, 'ask'));
     submit.setAttribute('aria-describedby', output.id);
     free.setAttribute('aria-describedby', output.id);
-    const read = wares(sheet, s, content, source, who, update);
+    // Only the open book owns this draft. A new partner, price, lot or set
+    // of terms discards it. No previous confirmation or live revision is reused.
+    const key = JSON.stringify([party, source]);
+    const drafts = api.memory && (api.memory.drafts ??= new Map());
+    const draft = drafts?.get(key);
+    companion.checked = !!draft?.companion;
+    companion.addEventListener('change', update);
+    const read = wares(sheet, s, content, source, who, update, draft?.rows);
     let shown;
     function preview(current, ask = false) {
         if (ask || source === 'catalog') return tradeDraft(current, content, { kind: 'trade.ask', party, offer: offer?.id });
@@ -151,6 +157,7 @@ function shopPage(api, stamp, page, party, source) {
         return tradeDraft(current, content, { kind: offer ? 'trade.accept' : 'trade.ask', party, offer: offer?.id, rows });
     }
     function update() {
+        drafts?.set(key, { rows: read(), companion: companion.checked });
         shown = preview(s);
         const verb = !offer ? inventory ? 'Gebot erfragen' : mode : offer.bid ? 'Verkaufen' : 'Kaufen';
         submit.textContent = line(verb, gold(shown.selection?.total_gold));
@@ -220,12 +227,14 @@ function payments(api, page, cards) {
 export function mountTrade(root, api) {
     const { state: s, content } = api;
     const stamp = api.trade.revision();
+    const memory = api.memory ?? {};
     const bar = el('div', 'g-toolbar');
     const partners = tradePartnerOrder(s);
     const select = el('select');
     select.setAttribute('aria-label', 'Handelspartner');
     for (const id of partners) select.add(new Option(knownHandle(s, content, id), id));
-    if (partners.includes(api.focus)) select.value = api.focus;
+    const initialParty = memory.party ?? api.focus;
+    if (partners.includes(initialParty)) select.value = initialParty;
     const far = remoteOffers(s);
     const cards = paymentsModel(s, content);
     const notes = el('div', 'g-choices');
@@ -242,7 +251,7 @@ export function mountTrade(root, api) {
         const open = offers.filter(o => choosableOffer(s, o));
         const latest = open.reduce((a, o) => (!a || (o.turn ?? 0) >= (a.turn ?? 0) ? o : a), null);
         const pay = api.focus === 'payments' && cards.length;
-        const current = pay ? 'cards' : latest || offers.find(o => o.bid) || (party ? 'inventory' : cards.length ? 'cards' : 'far');
+        const fallback = pay ? 'cards' : latest || offers.find(o => o.bid) || (party ? 'inventory' : cards.length ? 'cards' : 'far');
         const choices = [];
         for (const o of [...open, ...offers.filter(o => !open.includes(o))]) {
             const what = o.lines.map(l => l.what).join(', ');
@@ -253,7 +262,12 @@ export function mountTrade(root, api) {
         if (party) choices.push(['inventory', 'Eigene Waren', 'Gebot erfragen'], ['catalog', 'Sortiment', 'Preise erfragen']);
         if (cards.length) choices.unshift(['cards', 'Offene Zahlungen', cards.length + ' in diesem Zug']);
         if (far.length) choices.push(['far', 'Anderswo', far.length + ' frühere Angebote']);
+        const key = source => typeof source === 'object' ? source.id : source;
+        const previous = memory.party === party && choices.find(([source]) => key(source) === memory.choice);
+        const current = previous ? previous[0] : fallback;
         function pick(source) {
+            memory.party = party;
+            memory.choice = key(source);
             if (source === 'far' && far.length) elsewhere(api, page, far);
             else if (source === 'cards') payments(api, page, cards);
             else if (party) shopPage(api, stamp, page, party, source);

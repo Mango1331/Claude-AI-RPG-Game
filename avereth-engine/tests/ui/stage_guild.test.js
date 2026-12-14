@@ -42,7 +42,8 @@ window.render = data => {
     const trade = { revision: () => window.stamp, live: () => data.state,
         submit(...args) { calls.push(['submit', ...args]); return true; },
         draftText(label) { calls.push(['draft', label]); return true; } };
-    const api = { ...data, trade, content };
+    const memory = data.remount ? window.memory : (window.memory = {});
+    const api = { ...data, trade, content, memory };
     for (const verb of ['action', 'notify', 'open', 'close', 'go', 'typed']) api[verb] = (...args) => { calls.push([verb, ...args]); return true; };
     const before = JSON.stringify(data.state);
     questPin(document.querySelector('#pin'), api);
@@ -239,5 +240,74 @@ test('Stage trade · finite stock, unrestricted guild manuals, native prices, ty
         assert.equal(selection.rows[0].units, 3);
         assert.equal(validateActionSelection({ id: 'check', ...selection }, stall.state, content).ok, true);
         assert.deepEqual(errors, []);
+    } finally { await browser.close(); }
+});
+
+test('Stage Guild · direct consent, contextual shortcuts and the open book across a busy revision', { skip }, async () => {
+    const browser = await pw.chromium.launch({ executablePath });
+    try {
+        const { page, render, click, calls } = await setup(browser);
+        const first = folded(city, 7);
+        await render(first, 'quests');
+        await click('Registrieren – 20 Gold');
+        const [verb, sel, , opts] = (await calls())[0];
+        assert.equal(verb, 'typed');
+        assert.equal(sel.kind, 'guild.register');
+        assert.equal(sel.fee, 20);
+        assert.equal(validateActionSelection({ id: 'check', ...sel }, first.state, content).ok, true);
+        assert.deepEqual(opts, { immediate: true, guildRoutine: true });
+        first.state.scene.concealed = [sel.clerk];
+        await render(first, 'quests');
+        assert.equal(await page.locator('[data-avs-guild=register]').count(), 0);
+
+        const ongoing = folded(city, 15);
+        await render(ongoing, 'quests');
+        await page.locator('#pin [data-avs-guild=atlas]').click();
+        assert.deepEqual((await calls())[0], ['open', 'atlas', 'loc.mossback_warrens']);
+        await page.locator('#pin [data-avs-guild=travel]').click();
+        assert.equal((await calls())[1][0], 'go');
+        await page.locator('.g-toolbar button').nth(1).click();
+        await page.locator('.g-item').nth(1).click();
+        const picked = await page.locator('.g-heading h3').innerText();
+        await render({ ...ongoing, remount: true, blocked: true }, 'quests');
+        assert.equal(await page.locator('.g-heading h3').innerText(), picked);
+        assert.equal(await page.locator('.g-actions .g-primary').isDisabled(), true);
+        assert.deepEqual(await calls(), []);
+        await render(folded(city, 65), 'quests');
+        assert.equal(await page.locator('#pin [data-avs-guild=travel]').innerText(), 'Zur Halle');
+        await render(folded(city, 67), 'quests');
+        await page.locator('#pin [data-avs-guild=turn_in]').click();
+        assert.equal((await calls())[0][1].kind, 'quest.turn_in');
+        assert.equal((await calls())[0][3].guildRoutine, true);
+    } finally { await browser.close(); }
+});
+
+test('Stage Guild · trade remembers an open draft only under the same terms, no automatic confirmation', { skip }, async () => {
+    const browser = await pw.chromium.launch({ executablePath });
+    try {
+        const { page, render, click, calls } = await setup(browser);
+        const room = folded(inn, 77);
+        await render(room, 'trade');
+        await click('Hinzufügen');
+        await render({ ...room, remount: true, blocked: true }, 'trade');
+        assert.match(await page.locator('.g-primary').innerText(), /Kaufen · 8 Gold/);
+        assert.equal(await page.locator('.g-primary').isDisabled(), true);
+        await render({ ...room, remount: true }, 'trade');
+        assert.equal(await page.locator('.g-primary').isEnabled(), true);
+        room.state.offers['offer.t76.4'].lines[0].price_gold++;
+        await render({ ...room, remount: true }, 'trade');
+        assert.equal(await page.locator('.g-primary').isEnabled(), false);
+        assert.deepEqual(await calls(), []);
+        const stall = folded(town, 23);
+        const offer = stall.state.offers['offer.t22.3'];
+        offer.lines[0].qty = 8;
+        offer.lines[0].price_gold = 16;
+        await render(stall, 'trade');
+        const field = page.getByRole('spinbutton');
+        await field.fill('3');
+        await render({ ...stall, remount: true }, 'trade');
+        assert.equal(await field.inputValue(), '3');
+        assert.equal(await page.locator('.g-primary').innerText(), 'Kaufen · 6 Gold');
+        assert.deepEqual(await calls(), []);
     } finally { await browser.close(); }
 });

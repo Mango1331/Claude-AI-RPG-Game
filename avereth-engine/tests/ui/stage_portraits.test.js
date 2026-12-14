@@ -77,3 +77,14 @@ test('Preferences survive views, validate shape and tolerate storage denial',()=
         assert.equal(preference('pace',1),1);
     } finally { if(previous)Object.defineProperty(globalThis,'localStorage',previous);else delete globalThis.localStorage; }
 });
+test('A visible guard uses a closed helm until the public description identifies a better costume',()=>{
+    const s=actor(),f={...clerk,label:'Temple Warden'};
+    s.entities[id].traits='older woman, silver hair';
+    const chat=[narration('An older woman keeps the gate.',true)];
+    assert.equal(motifIndex(portrait(s,[],f)),35);
+    assert.equal(motifIndex(portrait(s,chat,f)),32);
+    const bones=actor('creature');
+    bones.entities[id].species='armoured skeleton';
+    const later=[narration('A skeletal warden lurks in the armour.',true)];
+    assert.equal(motifIndex(portrait(bones,later,{...f,kind:'creature'})),21);
+});

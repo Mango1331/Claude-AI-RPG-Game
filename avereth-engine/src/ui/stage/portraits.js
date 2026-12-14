@@ -51,5 +51,6 @@ export function portrait(s, chat, f) {
     const look = witnessed ? String(e.traits || '').split(/[,;]|\bwith\b/i)[0] : '';
     const dress = costume(look) || costume(label) || (witnessed && /\b(clerk|registrar)\b/i.test(label)
         ? deskCostume(chat, f.id, first) : '');
-    return { ...f, role, dress };
+    return { ...f, role, dress, older:/\b(old|older|elderly|grey-haired|gray-haired)\b/i.test(look),
+        stout:/\b(stout|heavyset|fat|rotund)\b/i.test(look) };
 }

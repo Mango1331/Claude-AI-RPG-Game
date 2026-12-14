@@ -1,6 +1,7 @@
 // Original theatre miniatures. Only the public illustration model may choose a costume.
 const cast = new URL('./cast.png', import.meta.url).href;
 const guests = new URL('./guests.png', import.meta.url).href;
+const townsfolk = new URL('./townsfolk.png', import.meta.url).href;
 const beasts = new URL('./beasts.png', import.meta.url).href;
 const travellers = new URL('./travellers.png', import.meta.url).href;
 export function motifIndex(f) {
@@ -9,11 +10,20 @@ export function motifIndex(f) {
         const job = [f.role,name].join(' ');
         const desk = /clerk|scribe|scholar|registrar|schreiber/i.test(job);
         const trade = /buyer|merchant|seller|trader|händler|innkeep|hostess/i.test(job);
-        if (f.dress === 'woman') return desk ? 16 : trade ? 11 : 8;
-        if (f.dress === 'man') return desk ? 9 : trade ? 10 : /shepherd|hirte/i.test(job) ? 17 : 4;
+        const guard = /guard|knight|warden|sentry|wache/i.test(job);
+        const shepherd = /shepherd|hirte/i.test(job);
+        if (f.dress === 'woman') {
+            if(f.older && (guard || desk || /priest|temple/i.test(job)))return 32;
+            return guard ? 33 : desk ? 16 : shepherd ? 38 : /innkeep|hostess/i.test(job) ? 11 : trade ? 37 : 8;
+        }
+        if (f.dress === 'man') {
+            if(/smith|armourer|schmied/i.test(job))return 39;
+            if(trade)return f.stout ? 36 : 10;
+            return guard ? 34 : desk ? 9 : shepherd ? 17 : 4;
+        }
         if (desk) return 18;
         if (trade) return 23;
-        if (/guard|knight|wache/i.test(job)) return 2;
+        if (guard) return 35;
         return 19;
     }
     const beast = f.kind === 'monster' || f.kind === 'creature';
@@ -34,7 +44,7 @@ export function motifIndex(f) {
 export function art(f, style='paint') {
     const index = motifIndex(f);
     const slot=index%8;
-    const source=index>=24?beasts:index>=16?travellers:index>=8?guests:cast;
+    const source=index>=32?townsfolk:index>=24?beasts:index>=16?travellers:index>=8?guests:cast;
     const motif=`<image href="${source}" x="${-384*(slot%4)}" y="${slot>=4?-512:0}" width="1536" height="1024"/>`;
     return `<svg aria-hidden="true" focusable="false" class="avs-mini ${style==='ink'?'avs-ink':''}" viewBox="${index>=8?'1 1 382 510':slot>=4?'1 17 382 493':'1 1 382 504'}" width="100%" height="100%" style="overflow:hidden">${motif}</svg>`;
 }

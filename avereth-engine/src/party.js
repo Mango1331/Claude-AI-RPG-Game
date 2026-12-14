@@ -626,7 +626,7 @@ export function partyView(s,content,compact=false,who=null) {
     for (const m of membersOf(s)) {
         if (who && who !== m.who) continue;
         const e=s.entities[m.who];
-        const here=s.scene.present.includes(m.who);
+        const here=s.scene.present.includes(m.who) && !s.scene.concealed?.includes(m.who);
         const sheet=here ? e?.sheet : m.lastSeen?.sheet;
         if (compact && (m.mode==='left' || !here)) continue;
         const known = here ? s.scene.at : m.lastSeen?.at || m.at;

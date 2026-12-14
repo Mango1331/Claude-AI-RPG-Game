@@ -69,17 +69,24 @@ test('A12: F plans once with actual anchor and executes it without a fabricated 
  }});
  assert.equal(calls,1);assert.ok(rec(msg).events.some(e=>e.t==='outcome.recorded'));assert.equal(rec(msg).action_error,undefined);
 });
-test('A06/A07: original .191 W #29 approaches once; #127/#129 never perform a partial move',async()=>{
+test('A06/A07: original .191 W #29 approaches once; #127/#129 show and perform only the ENT-421 approach',async()=>{
  for(const i of [29,127,129]){
   const source=run191('w191').chat,original=source[i],mapped=original.extra.avereth.plan.mapped;
   const s=before191('w191',i),sel={id:'original',kind:'attack',skill:mapped.skill,target:mapped.target,approach:true};
   const check=validateActionSelection(sel,s,content);
-  assert.equal(check.ok,i===29,`W #${i}: ${check.reason}`);
+  assert.equal(check.ok,true,`W #${i}: ${check.reason}`);
   const chat=structuredClone(source.slice(0,i)),base_revision=actionPrefix(chat);
   chat.push({mes:original.mes,is_user:true,extra:{avereth_action_input:{id:`w-${i}`,revision:1,mode:'hud_roleplay',base_revision,selection:sel,text:original.mes}}});
   await prepareGenerationAsync(chat,content,{settings:{planner:true},llm:async()=>{throw Error('unexpected model request');}});
   if(i===29){const expected=await player191('w191',i);assert.deepEqual(rec(chat.at(-1)).events,expected.record.events);}
-  else {assert.deepEqual(rec(chat.at(-1)).events,[]);assert.deepEqual(foldChat(chat).state,s);}
+  else {
+    assert.ok(check.preview.approach_only);
+    const o=rec(chat.at(-1)).events.find(e=>e.t==='outcome.recorded').d.outcome;
+    assert.deepEqual([o.approach.from,o.approach.to,o.records],['LONG','MEDIUM',[]]);
+    const after=foldChat(chat).state;
+    assert.equal(after.entities.pc.sheet.sta,s.entities.pc.sheet.sta);
+    assert.deepEqual(after.rng,s.rng);
+  }
  }
 });
 test('A04/A05: defensive skill and focused movement retain ordinary combat consequences',async()=>{

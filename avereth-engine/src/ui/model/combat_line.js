@@ -3,7 +3,7 @@
 // view draws these values and computes no distance of its own. Movement is what the fight log booked since Alaric's
 // last action began (his own step included): where each figure stood before it moved, and a foe whose whole Turn was a
 // move without an attack.
-import { lineBand } from '../../party_line.js';
+import { lineBand,visibleToPc } from '../../party_line.js';
 
 const BANDS = ['ENGAGED', 'SHORT', 'MEDIUM', 'LONG'];
 export const bandRank = (band) => BANDS.indexOf(band);
@@ -46,9 +46,9 @@ export function combatLine(state, label) {
     const enc = state?.encounter;
     if (!enc?.line?.x || !Number.isFinite(enc.line.x.pc)) return null;
     const line = enc.line;
-    const ids = Object.keys(line.x).filter((id) => id === 'pc' || active(enc.combatants[id]));
+    const ids = Object.keys(line.x).filter((id) => id === 'pc' || visibleToPc(state,id) && active(enc.combatants[id]));
     const cells = [];
-    for (let x = line.lo; x <= line.hi; x++) cells.push({ x, band: lineBand({ x: { pc: line.x.pc, at: x } }, 'pc', 'at') });
+
     const log = enc.log || [];
     const since = log.slice(windowStart(log));
     const before = {}, turns = {};
@@ -76,6 +76,12 @@ export function combatLine(state, label) {
     // what the others did, told by their band to Alaric where he stands now (his own step is the ghost in the line)
     const moved = figures.filter((f) => f.before !== null && f.id !== 'pc').map((f) => ({ id: f.id, label: f.label, from: f.beforeBand, to: f.toPc, moveOnly: f.moveOnly,
         dir: bandRank(f.toPc) < bandRank(f.beforeBand) ? 'closer' : bandRank(f.toPc) > bandRank(f.beforeBand) ? 'away' : 'along' }));
-    return { lo: line.lo, hi: line.hi, pcX: line.x.pc, cells, figures, bands, moved };
+    // Seven nearby cells and occupied positions (including booked departures). Never allocate a
+    // board the size of a raw gap. The limits here describe this view only.
+    const center=Number.isFinite(line.lo) && line.x.pc>=-3 && line.x.pc<=3 ? 0 : line.x.pc;
+    const points=new Set(Array.from({length:7},(_,i)=>center+i-3));
+    for(const f of figures) for(const n of [f.x,f.before]) if(Number.isFinite(n)) points.add(n);
+    for(const x of [...points].sort((a,b)=>a-b)) cells.push({x,band:lineBand({x:{pc:line.x.pc,at:x}},'pc','at')});
+    return { lo: cells[0].x, hi: cells.at(-1).x, pcX: line.x.pc, cells, figures, bands, moved };
 }
 

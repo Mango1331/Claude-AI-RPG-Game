@@ -825,7 +825,7 @@ export function skillAction(ctx, actorId, skillId, extra = {}) {
         const step=mobility=projectMove(enc,actorId,extra.dir==='closer'?'closer':'away',extra.target,{state:ctx.state,direction:extra.direction,after:extra.after});
         if (step.illegal) return {illegal:step.illegal};
     }
-    if (extra.validateOnly) return { legal:true, cost };
+    if (extra.validateOnly) return { legal:true, cost, ...(mobility?{move:mobility}:{}) };
     const record = { round: enc.round, actor: actorId, kind: 'skill', skill: skill.id, skill_name: skill.name, effects: [] };
     if (cost) {
         record.cost = { resource: skill.cost.resource, amount: cost, before: actor.current[skill.cost.resource] };

@@ -1,3 +1,4 @@
+import { visibleToPc } from './party_line.js';
 import { skillDetails } from './commands.js';
 import { skillOfferLines } from './v4/skill_growth.js';
 import { partyView } from './party.js';
@@ -161,7 +162,7 @@ export function worldRows(state, content) {
     if (area) rows.push(['Known danger', `${area.name}: L${area.encounter_levels.join('–')}`]);
     // Arch-Paket 3 (§13.4.5): the populations of the area he is in
     for (const p of populationsAround(state, state.scene.at)) {
-        const seen = state.scene.present.filter(id => populationOf(state, state.entities[id])?.key === p.key && statusOf(state, id) !== 'dead');
+        const seen = state.scene.present.filter(id => visibleToPc(state,id) && populationOf(state, state.entities[id])?.key === p.key && statusOf(state, id) !== 'dead');
         const contract = Object.values(state.quests).some(q => questVisible(state,q) && q.hunt?.area === p.area && q.hunt.species === p.species);
         if (seen.length || contract) rows.push(['Known population', `${p.species}${contract ? ' · L'+p.levels.join('–') : ''}${seen.length ? ' · visible '+seen.length : ''}`]);
     }
@@ -187,7 +188,7 @@ export function worldRows(state, content) {
     // in a fight everyone by the target label the combat panel shows (Cellar Rat A), else as the player knows them
     // Runtime V4 shows the stable scene handle before a fight (Wolf A); V3 as the player knows them
     const label = (id) => enc || state.meta?.runtime !== 'v4' ? targetLabel(state, id, (x) => playerLabel(state, x)) : sceneHandle(state, content, id);
-    const present = state.scene.present.filter((id) => id !== 'pc' && state.entities[id]).map((id) => {
+    const present = state.scene.present.filter((id) => id !== 'pc' && visibleToPc(state,id) && state.entities[id]).map((id) => {
         const e = state.entities[id];
         const c = enc?.combatants?.[id];
         const role = e.kind === 'npc' ? truth(state, id, 'occupation')[0]?.o : null;
@@ -202,8 +203,8 @@ export function worldRows(state, content) {
     const ground = Object.values(state.objects || {}).filter(o => groundAccess(state, o).ok);
     if (ground.length) rows.push(['On the ground', ground.map(o => `${o.name}${o.qty > 1 ? ` ×${o.qty}` : ''}${o.unit ? ` ${o.unit}` : ''} ${ground.some(x => x !== o && x.name === o.name) ? ` (${o.id})` : ''}`).join(' · ') + ' — take by name; nothing collected automatically']);
     if (enc) {
-        const current = enc.round === 0 ? 'starting' : `Round ${enc.round}, ${label(enc.current)} to act`;
-        rows.push(['Combat', `${current} · Turn order ${enc.order.map(label).join(' › ')}`]);
+        const current = enc.round === 0 ? 'starting' : `Round ${enc.round}, ${visibleToPc(state,enc.current)?label(enc.current):'…'} to act`;
+        rows.push(['Combat', `${current} · Turn order ${enc.order.filter(id=>visibleToPc(state,id)).map(label).join(' › ')}`]);
     } else if ((state.pending_combat || []).length) {
         rows.push(['Combat', `${state.pending_combat.map((p) => label(p.by)).join(', ')} committed to attack`]);
     }
@@ -290,7 +291,7 @@ function effectShort(skill) {
 function combatLineHtml(line) {
     const attr = (v) => esc(v).replace(/"/g, '&quot;');
     const side = (f) => (f.side === 'pc' ? 'pc' : f.side === 'hostile' ? 'hostile' : f.side === 'ally' ? 'ally' : 'other');
-    const tip = (f) => (f.side === 'pc' ? 'Alaric' : `${f.label} · ${f.toPc} from Alaric${f.moveOnly ? ' · moved without attacking' : ''}`);
+    const tip = (f) => (f.side === 'pc' ? 'Alaric' : `${f.label} · ${f.toPc} from Alaric · x ${f.x}${f.moveOnly ? ' · moved without attacking' : ''}`);
     const dot = (f) => `<span class="avereth-line-dot avereth-line-${side(f)}" data-line-id="${attr(f.id)}" title="${attr(tip(f))}"></span>`;
     const ghost = (f) => `<span class="avereth-line-dot avereth-line-ghost avereth-line-${side(f)}" title="${attr(`${f.label} stood here before moving`)}"></span>`;
     const name = (f) => `<span class="avereth-line-name avereth-line-${side(f)}" data-line-id="${attr(f.id)}" title="${attr(tip(f))}">${esc(f.label)}</span>`;
@@ -309,7 +310,7 @@ function combatHud(state, content) {
     const pc = enc.combatants.pc;
     const name = (id) => targetLabel(state, id, (x) => playerLabel(state, x));
     const foes = Object.values(enc.combatants)
-        .filter((x) => x.side === 'hostile' && !x.current.defeated && !x.current.escaped && !x.current.surrendered)
+        .filter((x) => visibleToPc(state,x.id) && x.side === 'hostile' && !x.current.defeated && !x.current.escaped && !x.current.surrendered)
         .sort((a, b) => bandIndex(a.current.band) - bandIndex(b.current.band) || name(a.id).localeCompare(name(b.id)));
     const range = (b) => `<span class="avereth-range avereth-range-${String(b || 'unknown').toLowerCase()}">${esc(b || '—')}</span>`;
     // .279 (K4.1, variant D): under the band to Alaric the composer names the band to the chosen target (data-line-of)
@@ -318,12 +319,12 @@ function combatHud(state, content) {
     // Patch 10A: non-hostile combatants already in Initiative also deserve a row.
     // This is presentation-only: it never creates an ally or changes the encounter.
     const othersInFight = Object.values(enc.combatants)
-        .filter((x) => x.id !== 'pc' && x.side !== 'hostile' && !x.current.defeated && !x.current.escaped && !x.current.surrendered)
+        .filter((x) => x.id !== 'pc' && visibleToPc(state,x.id) && x.side !== 'hostile' && !x.current.defeated && !x.current.escaped && !x.current.surrendered)
         .sort((a, b) => bandIndex(a.current.band) - bandIndex(b.current.band) || name(a.id).localeCompare(name(b.id)));
     const otherRows = othersInFight.map((x) => `<div class="avereth-combat-row avereth-combat-other-row"><span class="avereth-combat-name"><button type="button" data-avereth-select-target="${esc(x.id)}">${esc(name(x.id))}</button></span><span class="avereth-combat-hp">${x.current.hp}/${x.fixed.max_hp}</span><span class="avereth-combat-range">${range(x.current.band)}${toTarget(x.id)}</span><span class="avereth-combat-cover">${esc(x.current.cover && x.current.cover !== 'none' ? x.current.cover : '—')}<small class="avereth-awareness">${esc(awareness(state, x.id))}</small></span></div>`).join('');
     // Keep tactical context the player can already see even when those actors have not formally joined the encounter yet.
     // This is display-only: it never makes a bystander hostile or inserts them into Initiative.
-    const visible = (state.scene?.present || []).filter((id) => id !== 'pc' && state.entities?.[id] && !enc.combatants[id] && statusOf(state, id) !== 'dead')
+    const visible = (state.scene?.present || []).filter((id) => id !== 'pc' && visibleToPc(state,id) && state.entities?.[id] && !enc.combatants[id] && statusOf(state, id) !== 'dead')
         .map((id) => ({ id, band: state.scene.positions?.[id]?.band || null, cover: state.scene.positions?.[id]?.cover || 'none' }))
         .filter((x) => x.band)
         .sort((a, b) => bandIndex(a.band) - bandIndex(b.band) || sceneHandle(state, content, a.id).localeCompare(sceneHandle(state, content, b.id)));
@@ -332,7 +333,7 @@ function combatHud(state, content) {
     // then checks reach and lets it enter the fight), nothing makes it hostile or a fighter before that
     const pick = (id) => attackTargetHere(state, id) && !(state.party?.members?.[id] && state.party.members[id].mode !== 'left');
     const visibleRows = visible.map((x) => `<div class="avereth-combat-row avereth-combat-visible-row"><span class="avereth-combat-name">${pick(x.id) ? `<button type="button" data-avereth-select-target="${esc(x.id)}">${esc(sceneHandle(state, content, x.id))}</button>` : esc(sceneHandle(state, content, x.id))}</span><span class="avereth-combat-hp">—</span><span class="avereth-combat-range">${range(x.band)}</span><span class="avereth-combat-cover">${esc(x.cover && x.cover !== 'none' ? x.cover : '—')}<small class="avereth-awareness">${esc(awareness(state, x.id))}</small></span></div>`).join('');
-    const order = enc.order.filter((id) => enc.combatants[id] && !enc.combatants[id].current.defeated && !enc.combatants[id].current.escaped && !enc.combatants[id].current.surrendered)
+    const order = enc.order.filter((id) => visibleToPc(state,id) && enc.combatants[id] && !enc.combatants[id].current.defeated && !enc.combatants[id].current.escaped && !enc.combatants[id].current.surrendered)
         .map((id) => id === enc.current ? `<strong>${esc(name(id))}</strong>` : esc(name(id))).join(' <span class="avereth-turn-arrow">›</span> ');
     // Patch 9A: every action he has in this fight (his Skills and his weapon's attack), by kind: attacks with reach and
     // cost, defenses and utilities with cost and a short effect; one he cannot pay now stays listed, marked
@@ -349,7 +350,7 @@ function combatHud(state, content) {
     const attacks = skillRow('attack');
     const defenses = skillRow('defense');
     const utilities = skillRow('utility');
-    const current = enc.current === 'pc' ? "Alaric's turn" : `${name(enc.current)} to act`;
+    const current = enc.current === 'pc' ? "Alaric's turn" : `${visibleToPc(state,enc.current)?name(enc.current):'…'} to act`;
     const arrows = Object.values(pc.current.ammo || {}).reduce((a, n) => a + n, 0);
     const arrowText = arrows || state.entities.pc?.sheet?.equipment?.quiver ? ` · Arrows ${arrows}` : '';
     const line = combatLine(state, name);
@@ -369,7 +370,7 @@ ${defenses ? `<div class="avereth-combat-meta"><strong>Defense</strong> · ${def
  * shows the essentials), 'open', or 'off' (''). Empty before the campaign has a character.
  */
 export function targetChoices(state, content, candidates, sourceIndex) {
-    return '<div class="avereth-target-choices">' + candidates.filter(id => state.scene.present.includes(id) && statusOf(state,id) !== 'dead').map(id =>
+    return '<div class="avereth-target-choices">' + candidates.filter(id => visibleToPc(state,id) && state.scene.present.includes(id) && statusOf(state,id) !== 'dead').map(id =>
         `<button type="button" data-avereth-target-choice="${esc(id).replaceAll('"','&quot;')}" data-source="${sourceIndex}">${esc(sceneHandle(state,content,id))}</button>`
     ).join(' ') + '</div>';
 }
@@ -394,7 +395,7 @@ export function renderHud(state, content, mode = 'closed', options = {}) {
     const open = mode === 'open';
     const cls = s.class ? className(s, content) : 'no Class';
     const location = locationLabels(state, content);
-    const others = state.scene.present.filter((id) => id !== 'pc' && state.entities[id] && statusOf(state, id) !== 'dead').length;
+    const others = state.scene.present.filter((id) => id !== 'pc' && visibleToPc(state,id) && state.entities[id] && statusOf(state, id) !== 'dead').length;
     const charSummary = `L${s.level} ${cls} · HP ${s.hp}/${dv.maxHp} · MP ${s.mp}/${dv.maxMp} · STA ${s.sta}/${dv.maxSta} · ${formatGold(s.gold)}`;
     const rows = characterRows(state, content, options);
     const previews = rows.find(([label]) => label === 'Skills')[1].split('\n');

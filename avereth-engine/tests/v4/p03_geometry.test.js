@@ -111,3 +111,56 @@ test('P03 G05/G07: four steps are still LONG after the declared step, no spent r
     assert.equal(distance(s.encounter,'pc',A),'LONG');
     assert.equal(s.encounter.combatants.pc.current.cover,'none');
 });
+
+import {combatView,preview,resultView} from '../../src/ui/model/combat_view.js';
+import {renderHud} from '../../src/hud.js';
+test('P03 G18–G20: visible views, unsigned gaps bounded, ordered paths, revision and preface',()=>{
+    const s=field(),e=s.encounter;
+    e.line.x[B]=200;
+    s.scene.concealed.push(B);
+    const v=combatView(s,'r1',content);
+    assert.ok(v.line.cells.length<=9);
+    assert.ok(!JSON.stringify(v).includes(B));
+    assert.ok(!renderHud(s,content).includes(B));
+    assert.equal(v.figures.find(f=>f.id===A).dx,-1);
+    assert.equal(preview(s,'r1',content,{base_revision:'r1',encounter:e.id,selection:wave}).status,'refused');
+    s.scene.concealed.pop();
+    e.line.x[B]=1;
+    const draft={encounter:e.id,base_revision:'r1',selection:{...wave,approach:true,move_target:A}};
+    const before=structuredClone(s);
+    const p=preview(s,'r1',content,draft);
+    assert.equal(p.status,'legal');
+    assert.deepEqual([p.impact.x,p.impact.targets,p.impact.band,p.costs[0].amount],[-1,[B],'MEDIUM',14]);
+    assert.deepEqual(s,before);
+    assert.equal(preview(s,'r2',content,draft).status,'refused');
+    e.preface=[{actor:A,kind:'hold',round:0}];
+    const r=turn(s,check(s,draft.selection).mapped.intent);
+    const view=resultView(r.state,'r2',r);
+    const actions=view.timeline;
+    assert.ok(!actions.some(a=>a.round===0));
+    assert.deepEqual(actions.filter(a=>a.actor==='pc').slice(0,3).map(a=>a.kind),['path','attack','hit']);
+    assert.equal(new Set(actions.map(x=>x.key)).size,actions.length);
+    assert.deepEqual(resultView(JSON.parse(JSON.stringify(r.state)),'r2',JSON.parse(JSON.stringify(r))),view);
+    assert.equal(resultView(s,'r1',{}),null);
+});
+
+
+import {withContentSkills,planContext,parsePlan,mapPlan} from '../../src/v4/planner.js';
+import {buildCatalog} from '../../src/v4/catalog.js';
+test('P03 G19: planner side, fixed reference and rejected contradictions',()=>{
+    const s=field(),ctx=withContentSkills(planContext(s,content,buildCatalog(s,content)),content,s);
+    const commands=[{seq:1,type:'move',dir:'closer',target:null,direction:'left',quote:'I move left'},
+        {seq:2,type:'use_skill',skill:wave.skill,target:B,expected_band:'MEDIUM',quote:'I cast Wave at B in MEDIUM'}];
+    const text=commands.map(c=>c.quote).join('. ');
+    const parse=()=>parsePlan(JSON.stringify({commands}),content.commandVocab,ctx,text);
+    const parsed=parse();
+    assert.ok(parsed.commands,JSON.stringify(parsed.errors));
+    const mapped=mapPlan(parsed.commands,ctx,content,text,s,{orderedTurn:true});
+    const [step,cast]=mapped.intent.phase;
+    assert.deepEqual([step.direction,step.target,cast.expected_band,cast.target],['left',null,'MEDIUM',B]);
+    const r=turn(s,mapped.intent);
+    assert.deepEqual(r.outcome.records.find(r=>r.actor==='pc' && r.kind==='attack').strikes.map(k=>k.target),[B]);
+    commands[0].direction='east';
+    assert.ok(parse().errors.length);
+    assert.equal(check(s,{id:'m',kind:'move',target:A,dir:'closer',direction:'right'}).ok,false);
+});

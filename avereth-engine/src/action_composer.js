@@ -43,6 +43,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     controls.innerHTML=`<div id="avereth-action-choices"></div><div id="avereth-action-targets"></div>
       <div id="avereth-negotiation-status" role="status"></div><fieldset id="avereth-surrender-terms" hidden><legend>Angebot</legend></fieldset>
       <label id="avereth-mobility-label" hidden>Bewegungsrichtung <select id="avereth-mobility-dir"><option value="away">Zurück</option><option value="closer">Näher</option></select></label>
+        <label id="avereth-way-label" hidden>Weg <select id="avereth-way"><option value="">Automatisch</option><option value="left">← Nach links</option><option value="right">Nach rechts →</option></select></label>
       <div id="avereth-phase-controls" hidden><select id="avereth-minor" aria-label="Nebenaktion"></select>
         <label id="avereth-move-target-label" hidden>Bewegungsziel <select id="avereth-move-target" aria-label="Bewegungsziel"></select></label>
         <button type="button" id="avereth-order" aria-label="Reihenfolge umkehren" hidden>⇄ Tauschen</button></div>
@@ -67,24 +68,15 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     function compose(s) {
         const m=minorChoices().find(a=>a.key===minor.value);
         if (s.kind==='negotiation_answer' || !m || combatSlot(s,content(),state())!=='major') return s;
-        // User29 P02 (GPT-FP01): with an area attack his step has its own aim (choice.moveTarget, none: the P01 rule),
-        // never the foe or band the area is aimed at; with any other attack the step goes to the one he attacks
         const area=options.find(a=>a.key===choice.action)?.anyArea;
+        const focus=Object.hasOwn(choice,'moveTarget') ? choice.moveTarget :
+            m.dir==='closer' && !area && !choice.way ? s.target || choice.target : null;
         const step={kind:m.kind,id:uid(),...(m.skill?{skill:m.skill}:{}),
-            ...(m.kind==='move' || m.skill ? {dir:m.dir || 'away',target:m.dir==='closer'?(area && m.kind==='move'?choice.moveTarget || null:s.target || choice.target):null} : {})};
-        if (m.dir==='closer' && !step.target && !(area && m.kind==='move')) return null;
+            ...(m.kind==='move' || m.skill ? {dir:m.dir || 'away',target:focus??null,...choice.way?{direction:choice.way}:{}} : {})};
         return {id:s.id,kind:'phase',steps:choice.minorFirst?[step,s]:[s,step]};
     }
     function bands(s) {
-        if (!minor.value) return actionBands(s,state(),content());
-        const rows=[];
-        for (const t of targets.filter(t=>t.hostile)) {
-            if (rows.some(r=>r.band===t.band)) continue;
-            const phase=compose({...s,target:t.id,band:t.band});
-            const v=phase && validateActionSelection(phase,state(),content());
-            if (v?.ok) rows.push({band:t.band,at:v.preview.band,target:t.id,targets:v.preview.targets || [t.id]});
-        }
-        return rows;
+        return actionBands(s,state(),content(),compose);
     }
     const tradeRevision = () => key() + '|' + stampNow();
     const rest = document.createElement('details');
@@ -427,10 +419,14 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         minor.value=[...minor.options].some(o=>o.value===prior)?prior:'';
         // User29 P02: the step's own aim beside the area's anchor and band (three choices, each visible)
         const moveBox=controls.querySelector('#avereth-move-target-label'),moveSel=controls.querySelector('#avereth-move-target');
-        const stepCloser=minorChoices().find(m=>m.key===minor.value)?.kind==='move' && minorChoices().find(m=>m.key===minor.value)?.dir==='closer';
-        moveBox.hidden=!(a?.anyArea && stepCloser);
+        const minorMove=minorChoices().find(m=>m.key===minor.value);
+        const moving=minorMove?.kind==='move' || minorMove?.skill;
+        const way=controls.querySelector('#avereth-way');
+        way.value=choice.way || '';
+        controls.querySelector('#avereth-way-label').hidden=!(s.encounter?.line && (moving || a?.optionalTarget || a?.kind==='skill' && combatSlot(a,content(),s)==='minor'));
+        moveBox.hidden=!moving;
         if(!moveBox.hidden){
-            moveSel.replaceChildren(new Option('(alle sichtbaren Gegner)',''),...targets.filter(t=>t.hostile).map(t=>new Option(t.label+(t.band?' · '+t.band:''),t.id)));
+            moveSel.replaceChildren(new Option('(alle sichtbaren Gegner)',''),...targets.filter(t=>t.hostile || t.quarry).map(t=>new Option(t.label+(t.band?' · '+t.band:''),t.id)));
             moveSel.value=[...moveSel.options].some(o=>o.value===(choice.moveTarget || ''))?(choice.moveTarget || ''):'';
         }
         order.hidden=!minor.value;
@@ -439,11 +435,11 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         let aims='';
         if(a?.area){
             const choices=bands({id:'preview',kind:a.kind,skill:a.skill,approach:false});
-            aims=choices.map(b=>`<button type="button" data-avereth-band="${b.band}" aria-pressed="${choice.band===b.band}">${b.band}${b.at && b.at!==b.band?' → '+b.at:''} · ${b.targets.map(id=>escape(actionLabel(s,content(),id))).join(', ')}</button>`).join('');
+            aims=choices.map(b=>`<button type="button" data-avereth-band="${b.band}" data-avereth-reference="${escape(b.target)}" aria-pressed="${choice.band===b.band}">${b.band}${b.at && b.at!==b.band?' → '+b.at:''} · ${b.targets.map(id=>escape(actionLabel(s,content(),id))).join(', ')}</button>`).join('');
             // U28-02 (User28 T18: Arcane Wave on MEDIUM, both beetles sprinted to ENGAGED before his turn and the wave was
             // lost): the two ways to aim an area attack side by side, named: a fixed band, or a foe the area follows to the
             // band it stands in on his turn (the existing aim 'target', .281 GPT-280-05; the fight rules are unchanged)
-            const anchors=[...new Set(choices.flatMap(b=>b.targets))].map(id=>targets.find(t=>t.id===id)).filter(t=>t?.hostile);
+            const anchors=[...new Set(choices.flatMap(b=>b.targets))].map(id=>targets.find(t=>t.id===id)).filter(t=>t?.hostile || t?.quarry);
             if(choices.length)aims=`<span class="av-dim avereth-aim-group">Festes Band:</span>${aims}`
                 +(anchors.length?`<span class="av-dim avereth-aim-group">Gegner als Anker:</span>${anchors.map(t=>`<button type="button" data-avereth-aim="${escape(t.id)}" aria-pressed="${choice.aim==='target' && choice.target===t.id}">${escape(t.label)}${t.band?' · '+escape(t.band):''}</button>`).join('')}`:'')
                 +`<div class="av-note av-dim" id="avereth-aim-hint">${escape(aimHint(draft()))}</div>`;
@@ -543,6 +539,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         if(kind==='attack')selection.approach=false;
         if(kind==='skill' && combatSlot(a,content(),state())==='minor') {
             selection.dir=direction.value;
+            if(choice.way)selection.direction=choice.way;
             if(choice.target)selection.target=choice.target;
         }
         if(a.area){
@@ -559,6 +556,9 @@ export function installActionComposer({context,state,content,enabled,settings,bl
                     : available.length?'Angriffsband wählen.':'Kein erreichbares Angriffsband.'));
             }
             selection.target=aim.target;selection.band=aim.band;selection.aim=aim.aim;
+        }else if(a.optionalTarget && choice.way) {
+            selection.direction=choice.way;
+            selection.target=null;
         }else if(a.needsTarget){
             // Mechanik-Naturtest HUD-10 (M3-W-32047-T1 #11, #22: "Aktionsziel wählen." in a fight with one foe left, one more
             // look each): the one foe there is is the target of an action against a foe; with several he chooses
@@ -574,6 +574,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const affected=check.preview?.targets || [];
         // .281 (GPT-280-05): the label says whether he aims at a foe ("Ziel …") or at a band ("Band …")
         let label=a.label+aimLabel(main,id=>actionLabel(state(),content(),id))+(affected.length>1?` · trifft: ${affected.map(id=>actionLabel(state(),content(),id)).join(', ')}`:'');
+        const walks=check.preview?.paths || (check.preview?.move?[check.preview.move]:[]);
+        for(const m of walks) if(Number.isFinite(m.from)) label+=' · '+[m.from,m.via,m.to].filter(Number.isFinite).join(' → ');
         if(a.kind==='surrender'){
             const assets=surrenderAssets(state(),content());
             label+=' · '+(main.terms.map(l=>l.qty+' × '+assets.find(a=>a.object===l.object).name).join(' + ') || 'ohne Gegenleistung');
@@ -614,7 +616,15 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     // HUD-01: a side action that steps closer goes before the attack unless he turns the order (⇄ Tauschen)
     minor.onchange=()=>{if(!minor.value)choice.minorFirst=false;else if(minorChoices().find(m=>m.key===minor.value)?.dir==='closer' && options.find(a=>a.key===choice.action)?.kind==='attack')choice.minorFirst=true;selectChoice();};
     order.onclick=()=>{choice.minorFirst=!choice.minorFirst;selectChoice();};
-    controls.querySelector('#avereth-move-target').onchange=e=>{choice.moveTarget=e.target.value || null;selectChoice();};
+    controls.querySelector('#avereth-way').onchange=e=>{
+        choice.way=e.target.value;
+        if(choice.way) {
+            choice.moveTarget=null;
+            if(!minor.value) choice.target=null;
+        }
+        selectChoice();
+    };
+    controls.querySelector('#avereth-move-target').onchange=e=>{choice.moveTarget=e.target.value || null;choice.way=null;selectChoice();};
     controls.querySelector('#avereth-action-clear').onclick=()=>{drafts.delete(key());clearControls();refresh();};
     // .279 (K4.2): asking is his turn: the drafted action is set aside first, said in the button and the note; only a
     // request that can be sent sets it aside (typed text or a closed input keep both as they are)
@@ -731,13 +741,13 @@ export function installActionComposer({context,state,content,enabled,settings,bl
                 if([...minor.options].some(o=>o.value===step.key)){minor.value=step.key;choice.minorFirst=true;}
                 selectChoice();return;
             }
-            if(next!==choice.action){delete choice.quantities;delete choice.recipient;minor.value='';choice.minorFirst=false;direction.value='away';}
+            if(next!==choice.action){delete choice.moveTarget;delete choice.way;delete choice.reference;delete choice.quantities;delete choice.recipient;minor.value='';choice.minorFirst=false;direction.value='away';}
             choice.action=next;choice.band=null;
         }
         // .280 (FV4): what he chose last, a foe or a band, is what an area attack aims at (.281, GPT-280-05: a foe chosen
         // after a band clears the band, so no band stays marked or is used in the foe's place)
-        if(aim || target){choice.target=aim?aim.dataset.averethSelectTarget:target.dataset.averethAim;choice.aim='target';choice.band=null;}
-        if(band){choice.band=band.dataset.averethBand;choice.aim='band';}
+        if(aim || target){if(!minor.value)choice.way=null;choice.target=aim?aim.dataset.averethSelectTarget:target.dataset.averethAim;choice.aim='target';choice.band=null;}
+        if(band){choice.reference=band.dataset.averethReference;choice.band=band.dataset.averethBand;choice.aim='band';}
         selectChoice();
     });
     function started(type,params,dryRun){

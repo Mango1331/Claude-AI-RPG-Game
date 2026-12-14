@@ -13,7 +13,7 @@ export function areaAim(rows, choice) {
         const row = rows.find((b) => b.targets.includes(choice.target));
         return row ? { aim: 'target', target: choice.target, band: row.band } : { missing: 'target' };
     }
-    const row = rows.find((b) => b.band === choice.band);
+    const row = rows.find((b) => b.band === choice.band && (!choice.reference || choice.reference===b.target));
     return row ? { aim: 'band', target: row.target, band: row.band } : { missing: 'band' };
 }
 

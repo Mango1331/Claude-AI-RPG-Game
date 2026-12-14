@@ -1,0 +1,119 @@
+// Read-only hand-offs for the combat HUD and its successor. A result is derived from one
+// committed message, never from a preview, the rolling log or a replay of the dice.
+import {availableActions,actionLabel,actionBands,validateActionSelection} from '../../action_input.js';
+import {relation,visibleToPc,projectMove} from '../../party_line.js';
+import {skillOf} from '../../content.js';
+import {deriveCharacter} from '../../derived.js';
+import {clone} from '../../util.js';
+import {combatLine} from './combat_line.js';
+
+function resources(current,fixed) {
+    return Object.fromEntries(['hp','mp','sta'].filter(k=>Number.isFinite(current[k]))
+        .map(k=>[k,{value:current[k],max:fixed['max_'+k]}]));
+}
+function knownParty(state,content) {
+    return Object.values(state.party?.members || {}).filter(m=>m.mode!=='left' && visibleToPc(state,m.who)).map(m=>{
+        const id=m.who, here=state.scene.present.includes(id), e=state.entities[id];
+        const c=here && state.encounter?.combatants[id];
+        const sh=here ? e?.sheet : m.lastSeen?.sheet;
+        const d=sh && deriveCharacter(sh,content);
+        const pools=c ? resources(c.current,c.fixed) : sh ? resources(sh,{max_hp:d.maxHp,max_mp:d.maxMp,max_sta:d.maxSta}) : {};
+        return {id,label:e?.name || id,here,pools,...here?{}:{lastSeen:m.lastSeen?.minute??null}};
+    });
+}
+export function combatView(state,revision,content,{relativeTo='pc'}={}) {
+    const enc=state.encounter, seen=id=>visibleToPc(state,id);
+    const menu=availableActions(state,content);
+    const targets=new Set(menu.targets.map(t=>t.id));
+    const label=id=>id==='pc'?'Alaric':actionLabel(state,content,id);
+    const line=enc?.line, origin=seen(relativeTo) && Number.isFinite(line?.x[relativeTo])?relativeTo:'pc';
+    const ids=new Set(['pc',...Object.keys(enc?.combatants||{}),...targets,...Object.keys(line?.x||{})]);
+    const figures=[...ids].filter(seen).map(id=>{
+        const c=enc?.combatants[id], cur=c?.current, pos=state.scene.positions[id];
+        const member=state.party?.members?.[id];
+        const role=id==='pc'?'pc':!c?'spectator':c.side==='hostile'?'hostile':enc.helpers?.[id]?'helper':member?'companion':c.side;
+        const status=cur?.defeated?'defeated':cur?.escaped?'escaped':cur?.surrendered?'surrendered':cur?.peace?'agreed':c?'active':'present';
+        const x=line?.x[id]??null;
+        const where=x==null?{dx:null,steps:null,band:cur?.band??pos?.band??null}:relation(line,origin,id);
+        return {id,label:label(id),role,status,x,...where,cover:cur?.cover || pos?.cover || 'none',
+            target:targets.has(id),movement:targets.has(id) && (!line || ['closer','away'].some(dir=>!projectMove(enc,'pc',dir,id,{state}).illegal)),
+            ...(c?{pools:resources(cur,c.fixed),initiative:c.fixed.init}:{})};
+    });
+    const phase=enc?.negotiation?'negotiation':enc?'active':state.pending_combat?.length?'pending':state.last?.outcome?.ended?'ended':'scene';
+    return clone({revision,phase,encounter:enc?.id??null,scene:state.scene.at,round:enc?.round??null,
+        current:seen(enc?.current)?enc?.current??null:null,order:(enc?.order||[]).filter(seen),
+        origin,figures,party:knownParty(state,content),line:combatLine(state,label),menu});
+}
+
+const refuse=reason=>({status:'refused',reason});
+export function preview(state,revision,content,draft) {
+    if(!draft || revision!==draft.base_revision || (state.encounter?.id??null)!==(draft.encounter??null) ||
+        draft.scene && draft.scene!==state.scene.at) return refuse('Die Welt hat sich geändert. Aktion erneut auswählen.');
+    const sel=draft.selection;
+    if(!sel) return {status:'choose',options:clone(availableActions(state,content))};
+    const steps=sel.kind==='phase'?sel.steps:[sel];
+    if(!Array.isArray(steps) || steps.some(s=>!s || !visibleToPc(state,s.target) || !visibleToPc(state,s.move_target)))
+        return refuse('Kein bekanntes Ziel.');
+    const strike=steps.find(s=>s.kind==='attack');
+    const skill=skillOf(content,(strike || sel).skill,state);
+    const cast=action=>sel.kind==='phase'?{...sel,steps:steps.map(s=>s===strike?action:s)}:action;
+    const bands=strike && skill?.effects?.some(e=>e.shape==='target_band')?actionBands(strike,state,content,cast):[];
+    const options=strike?availableActions(state,content).targets.flatMap(t=>{
+        const {band,...base}=strike;
+        const check=validateActionSelection(cast({...base,target:t.id}),state,content);
+        return check.ok?[{id:t.id,band:check.preview.area_band??null,targets:check.preview.targets||[],approachOnly:!!check.preview.approach_only}]:[];
+    }):[];
+    if(strike && !strike.target) return {status:'choose',bands,options};
+    const v=validateActionSelection(sel,state,content);
+    if(!v.ok) {
+        if(/Richtung wählen|Choose which side/.test(v.reason)) return {status:'choose',reason:v.reason,directions:['left','right'],bands,options};
+        return {...refuse(v.reason),bands,options};
+    }
+    const p=v.preview || {}, enc=state.encounter;
+    const paths=p.paths || [p.move && {...p.move,when:'before'},p.after_move && {...p.after_move,when:'after'}].filter(Boolean);
+    const x=paths.findLast(m=>m.when==='before')?.to ?? enc?.line?.x.pc ?? null;
+    const costs=p.costs || (p.cost && skill?.cost?[{amount:p.cost,resource:skill.cost.resource}]:[]);
+    return clone({status:p.approach_only?'approach_only':'legal',reason:p.attack_not_made??null,paths,steps:p.steps||[],
+        impact:strike?{x,band:p.area_band??p.band??null,reach:skill?.range?.band??null,targets:p.targets||[],
+            reference:strike.target,aim:strike.aim || (strike.band?'band':'target')}:null,
+        bands,options,costs,ahead:p.ahead||[],revision});
+}
+
+export function resultView(state,revision,{events=[],opened=null,previousRevision}={}) {
+    const receipt=events.findLast(e=>e.t==='outcome.recorded')?.d.outcome;
+    const outcome=opened || (receipt?.kind==='combat'?receipt:null);
+    if(!outcome || outcome.not_started && !outcome.approach || !events.length) return null;
+    const encounter=events.findLast(e=>e.t==='encounter.ended')?.d.id ||
+        events.findLast(e=>e.d?.encounter)?.d.encounter.id || state.encounter?.id;
+    const seen=id=>visibleToPc(state,id);
+    const timeline=[];
+    function add(kind,data) {
+        timeline.push({key:JSON.stringify([revision,encounter,timeline.length]),kind,...data});
+    }
+    const joined=opened?.ids || outcome.started?.joined || (outcome.started && !outcome.started.previewed?outcome.board?.order?.map(x=>x.id):[]);
+    for(const id of (joined||[]).filter(seen)) add('enter',{actor:id});
+    for(const r of (outcome.records||[]).slice(outcome.shown||0)) {
+        if(!seen(r.actor))continue;
+        const actor={actor:r.actor,round:r.round,slot:r.phase_slot??null};
+        const walk=(path,when)=>{
+            if(!Number.isFinite(path?.from) || !Number.isFinite(path.to) || !seen(path.actor))return;
+            add('path',{...actor,actor:path.actor||r.actor,from:path.from,to:path.to,via:path.via??null,when,
+                focus:seen(path.focus)?path.focus??null:null});
+        };
+        walk(r.move || r,'before');
+        add(r.kind,{...actor,target:seen(r.target)?r.target??null:null,skill:r.skill??null,band:r.area_band??r.band??null,
+            cost:r.cost??null,ammo:r.ammo??null,escaped:!!r.escaped,opening:!!r.opening});
+        for(const hit of r.strikes||[]) if(seen(hit.target)) add('hit',{...actor,target:hit.target,before:hit.hp_before,after:hit.hp_after,defeated:!!hit.defeated});
+        walk(r.displacement,'chase');
+        walk(r.after_move,'after');
+    }
+    if(outcome.not_started && outcome.approach && seen(outcome.approach.target)) {
+        const {target,from,to}=outcome.approach;
+        add('approach',{actor:'pc',target,from,to});
+    }
+    const end=outcome.ended;
+    if(end)add('end',{reason:end.reason,pcDead:!!end.pc_dead,xp:end.xp_awarded??0,defeated:(end.defeated||[]).filter(seen)});
+    if(!timeline.length && !outcome.approach)return null;
+    return clone({previousRevision,revision,encounter,phase:end?'ended':state.encounter?.negotiation?'negotiation':state.encounter?'active':'scene',
+        initiative:(outcome.board?.order||[]).filter(x=>seen(x.id)).map(({id,init})=>({id,init})),timeline});
+}

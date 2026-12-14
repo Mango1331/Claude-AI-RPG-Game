@@ -187,7 +187,10 @@ function validatePhase(selection,state,content) {
         if(selection.steps[aimed].band!==attack?.area_band) return refusal('Das gewählte Flächenband hat sich geändert. Erneut wählen.');
         if(selection.steps[aimed].aim!=='target') phase[aimed].expected_band=attack.area_band;
     }
-    return {ok:true,mapped:{route:'v3',intent:{...lead,phase}},preview:{targets:attack?.targets.filter(id=>visibleToPc(state,id)), band:attack?.area_band, area_band:attack?.area_band, paths:checked.records.flatMap(r=>r.move?[r.move]:r.from!=null?[{from:r.from,to:r.to}]:[]), costs:checked.records.filter(r=>r.cost).map(r=>r.cost),...firstUp(state,enc)}};
+    return {ok:true,mapped:{route:'v3',intent:{...lead,phase}},preview:{targets:attack?.targets.filter(id=>visibleToPc(state,id)), band:attack?.area_band, area_band:attack?.area_band, paths:checked.records.flatMap((r,i)=>{
+        const m=r.move||r;
+        return Number.isFinite(m.from)?[{from:m.from,to:m.to,...m.via!=null?{via:m.via}:{},when:i>checked.records.indexOf(attack) && attack?'after':'before'}]:[];
+    }), costs:checked.records.filter(r=>r.cost).map(r=>r.cost),...firstUp(state,enc)}};
 }
 
 /**
@@ -504,7 +507,10 @@ export function validateActionSelection(selection,state,content,{ordered = false
         if(!ordered && s.kind==='attack' && s.aim!=='target')mapped.intent.expected_band=s.band;
     }
     // User29 P01/P04: the bands his step or sprint changes, by the functions that book it (stepPreview)
-    if(!ordered && (s.kind==='move' || s.kind==='sprint') && !preview.illegal) preview={...preview,steps:stepPreview(state,content,s.kind,s.dir,s.target ?? null,s.direction) || []};
+    if(!ordered && (s.kind==='move' || s.kind==='sprint') && !preview.illegal) {
+        const path=enc?.line && projectMove(enc,'pc',s.dir,s.target,{state,sprint:s.kind==='sprint',...way(s)});
+        preview={...preview,...path && !path.illegal?{move:path}:{},steps:stepPreview(state,content,s.kind,s.dir,s.target ?? null,s.direction) || []};
+    }
     if(preview.targets) preview.targets=preview.targets.filter(id=>visibleToPc(state,id));
     if(preview.range && s.approach) {
         const partial=reachOnly({enc,state,content,c:true},mapped.intent,{kind:'move',dir:'closer',target:mapped.intent.move_target,...way(s)});
@@ -567,11 +573,13 @@ export function availableActions(state,content) {
  * boars he hunted, MEDIUM, "Kein erreichbares Angriffsband"): the bands of his foes, and the bands of wild quarry he may
  * aim at on purpose; the band of a foe first, so a band with both stays aimed at the foe (the .148 rule then spares the
  * quarry beside it, as before). */
-export function actionBands(selection,state,content) {
+export function actionBands(selection,state,content,compose=s=>s) {
     const a=availableActions(state,content),out=[];
     for(const t of [...a.targets.filter(t=>t.hostile),...a.targets.filter(t=>!t.hostile && t.quarry)]) {
         const {band:discard,...candidate}=selection;
-        const check=validateActionSelection({...candidate,target:t.id},state,content);
+        const planned=compose({...candidate,target:t.id});
+        if(!planned) continue;
+        const check=validateActionSelection(planned,state,content);
         const band=check.preview?.area_band;
         if(check.ok && band && !out.some(x=>x.band===band && x.targets.length===check.preview.targets.length && x.targets.every(id=>check.preview.targets.includes(id))))out.push({band,target:t.id,targets:check.preview.targets});
     }

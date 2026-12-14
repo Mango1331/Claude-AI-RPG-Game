@@ -100,7 +100,7 @@ export function targetQuestion(state, content, intent) {
             scene.length ? `ACTIVE SCENE — ${scene.map((x) => `${x.label}${x.hp !== null ? ` · HP ${x.hp}/${x.max ?? x.hp}` : ''}${x.band ? ` · ${x.band}` : ''}`).join(' | ')}` : 'ACTIVE SCENE — no targetable actor',
         ].join('\n');
     }
-    const targets = combatTargets(state.encounter);
+    const targets = combatTargets(state.encounter).filter(t=>visibleToPc(state,t.id));
     const ask = intent.kind === 'ambiguous_target' ? `which target — ${intent.candidates.map(name).join(' or ')}?`
         : intent.dead ? `${intent.ref} is already dead; no one else is attacked in its place.`
         : intent.ref ? `"${intent.ref}" is not a target in this fight.` : 'no target in this fight.';
@@ -374,8 +374,22 @@ export function worldPanel(state, content, reply = {}) {
  * A fight the reply's report started (or someone joining it): the fixed order, the Turns before Alaric's first one
  * (engine.js openCommitted), everyone's HP, and who acts next.
  */
+import { visibleToPc } from './party_line.js';
+function visibleBoard(state,b) {
+    if(!b || !state.scene?.concealed?.length)return b;
+    const seen=id=>visibleToPc(state,id);
+    return {...b,order:b.order.filter(x=>seen(x.id)),hp:b.hp.filter(x=>seen(x.id)),
+        labels:Object.fromEntries(Object.entries(b.labels || {}).filter(([id])=>seen(id))),
+        ...(b.first?{first:{before:b.first.before.filter(seen),ambush:seen(b.first.ambush)?b.first.ambush:null}}:{})};
+}
+function visibleRecords(state,records) {
+    return records.filter(r=>visibleToPc(state,r.actor) && visibleToPc(state,r.target))
+        .map(r=>r.strikes?{...r,strikes:r.strikes.filter(k=>visibleToPc(state,k.target))}:r);
+}
 function openedLines(state, content, op) {
-    const b = op.board;
+    const b = visibleBoard(state,op.board);
+    op={...op,ids:op.ids.filter(id=>visibleToPc(state,id)),records:visibleRecords(state,op.records || [])};
+    if(!op.ids.length && !op.records.length) return [];
     const name = namer(state, b);
     const out = [];
     const order = b.order.map((x) => name(x.id)).join(' › ');
@@ -405,7 +419,7 @@ function openedLines(state, content, op) {
 function optionsLine(state, content) {
     const enc = state.encounter;
     if (!enc) return [];
-    const foes = Object.values(enc.combatants).filter((c) => c.side === 'hostile' && !c.current.defeated && !c.current.escaped && !c.current.surrendered && c.current.band);
+    const foes = Object.values(enc.combatants).filter((c) => visibleToPc(state,c.id) && c.side === 'hostile' && !c.current.defeated && !c.current.escaped && !c.current.surrendered && c.current.band);
     if (!foes.length) return [];
     const near = foes.sort((a, b) => bandIndex(a.current.band) - bandIndex(b.current.band))[0];
     const opts = damagePreview(enc, content, near.id, state);
@@ -481,7 +495,7 @@ function combatLines(state, content, o) {
     if (o.not_started && o.approach) return [sys(`APPROACH — ${namer(state, o.board)(o.approach.target)}: ${o.approach.from} → ${o.approach.to}. No fight started.`),
         sys(`ATTACK NOT MADE — ${o.approach.attack_not_made}. Nothing spent, nothing rolled.`)];
     if (o.not_started) return [sys(`COMBAT — not possible: ${o.illegal}. Nothing spent, nothing rolled.`)];
-    const b = o.board;
+    const b = visibleBoard(state,o.board);
     const name = namer(state, b);
     const out = [];
     // a start the previous reply already showed (the fight its report opened) is not repeated
@@ -490,7 +504,7 @@ function combatLines(state, content, o) {
         out.push(sys(`Initiative: ${b.order.map((x) => `${name(x.id)} ${x.init}`).join(' · ')} → Turn order: ${b.order.map((x) => name(x.id)).join(' › ')}`));
     }
     // the Turns the reply that opened the fight already showed (o.shown) are the narrator's to tell, not shown again
-    const records = o.records.slice(o.shown || 0);
+    const records = visibleRecords(state,o.records.slice(o.shown || 0));
     out.push(...roundLines(name, records));
     if (o.note) out.push(sys(o.notice || o.note));
     if (o.illegal) out.push(sys(`${name('pc')}: not possible — ${o.illegal} (nothing spent, nothing rolled)`));

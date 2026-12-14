@@ -6,7 +6,7 @@ import { restPlaceLine } from './ui/model/rest.js';
 import { systemPreview, FOES } from './ui/model/system_actions.js';
 import { adminBlocked } from './v4/native_actions.js';
 import { talkDraft, teachDraft } from './ui/model/people.js';
-import { sceneHandle } from './v4/scene_handles.js';
+import { knownHandle as sceneHandle } from './ui/model/visibility.js';
 import { dungeonOf } from './v4/dungeon.js';
 import { tradeObject } from './v4/trade.js';
 import {availableActions,validateActionSelection,actionPrefix,actionInputOf,actionLabel,actionBands} from './action_input.js';
@@ -57,6 +57,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     // .276 (review B5–B7): the area's keys stay in the area (no swipe or regenerate of SillyTavern), and the second click
     // of a double-click acts only on what the first one hit (no confirmation, pane action or draft under the pointer)
     const areaGuard=guardArea([box,controls],{tell});
+    let stageUpdate=null;
     let options=[],targets=[],choice={},controlsOrigin=null,activePanel=null;
     const minor = controls.querySelector('#avereth-minor'), order = controls.querySelector('#avereth-order');
     const clearControls=()=>{choice={};minor.value='';direction.value='away';}; // choice.openFight (E10) goes with it
@@ -152,17 +153,17 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         else if(focused)body.querySelector(`[data-avereth-travel="${CSS.escape(focused)}"]`)?.focus();
     }
     /** The travel draft of a chosen card (D3: a draft, sent deliberately; F5/UI-1: "Text ist nur Rollenspiel" by default). */
-    function proposeTravel(o){
+    function proposeTravel(o,stealth=false){
         const field=textarea(),d=draft();
         const why=blocked() || (generating && 'Erzählung läuft.') || ((field.disabled || field.readOnly) && 'Das Eingabefeld ist gesperrt.')
             || (/^\s*[#/]/.test(field.value) && 'Systembefehl im Eingabefeld: zuerst senden oder leeren.')
             || (d && d.selection.kind!=='go' && 'Eine andere Aktion ist bereits gewählt. Erst senden oder entfernen.') || (o.disabled && `Gesperrt: ${o.disabled}`) || null;
-        if(why){tell(why);return;}
-        const selection={id:uid(),kind:'go',move:o.kind,...(o.kind==='go'?{to:o.to}:{}),...(o.gate?{gate:true}:{}),...(o.enter?{enter:true}:{}),label:o.label};
+        if(why){tell(why);return false;}
+        const selection={id:uid(),kind:'go',move:o.kind,...(o.kind==='go'?{to:o.to}:{}),...(o.gate?{gate:true}:{}),...(o.enter?{enter:true}:{}),label:o.label,...(stealth && stealthOf(o)?{stealth:true}:{})};
         const check=validateActionSelection(selection,state(),content());
-        if(!check.ok){tell(check.reason);return;}
-        drafts.set(key(),{selection,label:`Reise: ${o.label}`,mode:'hud_roleplay',base_revision:stampNow(),optionKey:o.key,stealth:stealthOf(o)});
-        refresh();
+        if(!check.ok){tell(check.reason);return false;}
+        drafts.set(key(),{selection,label:`Reise: ${o.label}${selection.stealth?" · "+stealthOf(o).label:""}`,mode:'hud_roleplay',base_revision:stampNow(),optionKey:o.key,stealth:stealthOf(o)});
+        refresh();return true;
     }
     const duration = rest.querySelector('select'), minutes = rest.querySelector('input');
     const startRest = rest.querySelector('button');
@@ -199,24 +200,24 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         field.dispatchEvent(new Event('input', {bubbles:true}));
         document.getElementById('send_but')?.click();
     };
-    const refreshTrade = installTradePanel(box, {
+    const tradeHandlers = {
         revision: tradeRevision, live: state, notice: tell,
         draftText(text, system = false) {
             const field = textarea();
             if (draft() || field.disabled || field.readOnly || (system && field.value.trim()) || /^\s*[#/]/.test(field.value)) {
-                tell('Vorhandene Eingabe oder Auswahl zuerst abschließen.'); return;
+                tell('Vorhandene Eingabe oder Auswahl zuerst abschließen.'); return false;
             }
             field.value = [text, field.value.trim()].filter(Boolean).join('\n');
-            field.dispatchEvent(new Event('input',{bubbles:true})); field.focus();
+            field.dispatchEvent(new Event('input',{bubbles:true})); field.focus();return true;
         },
         submit(result, stamp, companion) {
             const field = textarea(), extra = field.value.trim();
             if (draft() || field.disabled || field.readOnly || generating || blocked() || stamp !== tradeRevision() || /^\s*[#/]/.test(extra)) {
-                tell(blocked() || 'Zug läuft oder die Auswahl muss erneuert werden.'); return;
+                tell(blocked() || 'Zug läuft oder die Auswahl muss erneuert werden.'); return false;
             }
             const settling = result.selection.kind === 'trade.accept';
             if (settling && extra && !companion) {
-                tell('Bedingungen als freien Text vorbereiten. Für einen festen Abschluss den Zusatz als Begleitrede bestätigen.'); return;
+                tell('Bedingungen als freien Text vorbereiten. Für einen festen Abschluss den Zusatz als Begleitrede bestätigen.'); return false;
             }
             const text = [result.label, extra].filter(Boolean).join('\n');
             const selection = {...result.selection, id:uid()};
@@ -224,9 +225,10 @@ export function installActionComposer({context,state,content,enabled,settings,bl
                 mode:!extra || companion ? 'hud_roleplay' : 'hud_free'});
             field.value = text;
             field.dispatchEvent(new Event('input',{bubbles:true}));
-            refresh(); document.getElementById('send_but')?.click();
+            refresh(); document.getElementById('send_but')?.click();return true;
         },
-    });
+    };
+    const refreshTrade=installTradePanel(box,tradeHandlers);
     // E3 (UI masterplan §6.4, Layout A): status bar, one tab row, one open pane; the panels above are its panes
     // .280 (FV2): the one system command sent past a kept draft (an instruction within the agreed lead); it is never bound
     // to the draft, which stays for his own turn
@@ -253,7 +255,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         if(why){tell(why);return false;}
         const sel={id:uid(),...selection},check=validateActionSelection(sel,state(),content());
         if(!check.ok){tell(check.reason);return false;}
-        drafts.set(key(),{selection:sel,label,mode:'hud_roleplay',base_revision:stampNow(),pane:true});
+        drafts.set(key(),{selection:sel,label,mode:selection.kind==='quest.accept'?(settings().actionTextMode || 'hud_free'):'hud_roleplay',base_revision:stampNow(),pane:selection.kind!=='quest.accept'});
         refresh();
         if(immediate && !field.value.trim())document.getElementById('send_but')?.click();
         return true;
@@ -276,27 +278,27 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     const wordsWith=(id,make)=>{const s=state(),label=s?.entities?.[id]?sceneHandle(s,content(),id):id,field=textarea();
         if(draft() || /^\s*[#/]/.test(field.value) || field.disabled || field.readOnly){tell('Vorhandene Eingabe oder Auswahl zuerst abschließen.');return;}
         field.value=make(label,id,field.value);
-        field.dispatchEvent(new Event('input',{bubbles:true}));field.focus();};
-    const hub=installHub(box,{state,content,generating:()=>generating,tell,
-        panes:{travel,rest,party:box.querySelector('#avereth-party-panel'),trade:box.querySelector('#avereth-trade')},
-        counts:s=>({travel:travelCount,travelBlocked,trade:s?.entities?.pc?.sheet?tradePartners(s).length:0,partyShown:!!s?.party || (s?.mode==='story' && s?.meta?.ruleset>=2),restOk:!!s?.entities?.pc?.sheet && canRestHere(s),
-            map:!!(s?.scene?.at && dungeonOf(s,s.scene.at))}),
-        actions:{
+        field.dispatchEvent(new Event('input',{bubbles:true}));field.focus();return true;};
+    const actions={
             travelOption:id=>travelById(state(),content(),id),
             travel:id=>{const o=travelById(state(),content(),id);if(o)proposeTravel(o);else tell('Dieses Ziel ist von hier aus nicht verfügbar.');},
             // E9: a map node is the travel option of "Wege & Ziele" with that key (the map has no way of its own)
-            travelKey:key=>{const o=travelOptions(state(),content()).options.find(x=>x.key===key);if(o)proposeTravel(o);else tell('Dieses Ziel ist von hier aus nicht verfügbar.');},
+            travelKey:(key,stealth=false)=>{
+                const o=travelOptions(state(),content()).options.find(x=>x.key===key);
+                if(o)return proposeTravel(o,stealth);
+                tell('Dieses Ziel ist von hier aus nicht verfügbar.');return false;
+            },
             usable:()=>options.filter(a=>a.kind==='use').map(a=>a.object),
             use:id=>{const a=options.find(x=>x.kind==='use' && x.object===id);if(!a){tell('Dieser Gegenstand ist jetzt nicht als Aktion verfügbar.');return;}choice.action=a.key;choice.band=null;selectChoice();},
             // .276 (review C4): the same foe check as #equip itself, before anything is sent
-            equip:id=>{const s=state(),why=adminBlocked(s)?FOES:null;if(why){tell(why);return;}sendSystem('#equip '+id);},
+            equip:id=>{const s=state(),why=adminBlocked(s)?FOES:null;if(why){tell(why);return;}return sendSystem('#equip '+id);},
             board:()=>proposeTyped({kind:'board.read'},'Gildenbrett lesen',{immediate:true}),
             turnIn:id=>proposeTyped({kind:'quest.turn_in',quest:id},`Abgeben: ${questTitle(id)}`,{immediate:true}),
             abandon:id=>proposeTyped({kind:'quest.abandon',quest:id},`Aufgeben: ${questTitle(id)}`,{immediate:true}),
             useNow:id=>systemAction('#use '+id,{type:'use',object:id,qty:1}),
             useTurn:id=>proposeTyped({kind:'use',object:id},`Benutzen: ${itemName(id)}`),
             unequip:slot=>{const r=state()?.entities?.pc?.sheet?.equipment?.[slot];const ref=typeof r==='string'?r:r?.object || r?.id;
-                if(!ref){tell('Das ist nicht ausgerüstet.');return;}systemAction('#unequip '+slot,{type:'unequip',object:'item.'+ref});},
+                if(!ref){tell('Das ist nicht ausgerüstet.');return;}return systemAction('#unequip '+slot,{type:'unequip',object:'item.'+ref});},
             take:id=>systemAction('#take '+id,{type:'take',object:id}),
             drop:id=>systemAction('#drop '+id,{type:'drop',object:id}),
             give:(id,to,qty)=>proposeTyped({kind:'give',object:id,to,...(qty?{qty}:{})},`Geben: ${itemName(id)}${qty?` ×${qty}`:''} an ${to && state()?.entities?.[to] ? sceneHandle(state(),content(),to) : to}`,{immediate:true}),
@@ -309,7 +311,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             learn:(selection,what,duration)=>proposeTyped(selection,`Lernen: ${what}${duration?` (${duration})`:''}`),
             // .281 Etappe 7 (ENT-356): giving up a learning goal is the System command, confirmed in the pane
             abandonGoal:id=>sendSystem('#abandon '+id),
-            pay:id=>{const d=(state()?.decisions||[]).find(x=>x.id===id);if(!d){tell('Diese Zahlungskarte gilt nicht mehr.');return;}sendSystem('#pay '+id);},
+            pay:id=>{const d=(state()?.decisions||[]).find(x=>x.id===id);if(!d){tell('Diese Zahlungskarte gilt nicht mehr.');return;}return sendSystem('#pay '+id);},
             // E10 (§6.9): the jumps of a person card; nothing here is sent but the party's invitation (a request)
             talk:id=>wordsWith(id,talkDraft),
             // E8 (review of .275): a teacher's lesson starts with his own words (what to learn is his to name)
@@ -322,8 +324,14 @@ export function installActionComposer({context,state,content,enabled,settings,bl
                 tell(`Ziel markiert: ${sceneHandle(state(),content(),id)}. Fähigkeit wählen; angegriffen wird erst mit „Aktion senden“.`);
                 controls.querySelector('#avereth-action-targets')?.scrollIntoView?.({block:'nearest'});},
             invite:id=>sendSystem('#party invite '+id),
-        }});
+    };
+    const hub=installHub(box,{state,content,generating:()=>generating,tell,
+        panes:{travel,rest,party:box.querySelector('#avereth-party-panel'),trade:box.querySelector('#avereth-trade')},
+        counts:s=>({travel:travelCount,travelBlocked,trade:s?.entities?.pc?.sheet?tradePartners(s).length:0,partyShown:!!s?.party || (s?.mode==='story' && s?.meta?.ruleset>=2),restOk:!!s?.entities?.pc?.sheet && canRestHere(s),
+            map:!!(s?.scene?.at && dungeonOf(s,s.scene.at))}),
+        actions});
     function updateStatus(){
+        stageUpdate?.();
         partyPanel.update();
         updateRest();
         const v=status(),text=typeof v==='string'?v:v.text;
@@ -350,7 +358,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         return 'Festes Band: zielt auf das Band, in dem der gewählte Gegner jetzt steht; verlässt er es vor seinem Zug oder fällt aus, entfällt der Angriff (ohne Kosten), auch wenn andere dort stehen. Gegner als Anker: die Fläche folgt dem Gegner in sein Band; ob sie dort jemanden trifft, prüft die Engine bei seinem Zug.';
     }
     function refresh(){
-        box.hidden=!enabled();controls.hidden=box.hidden;if(box.hidden)return;
+        box.hidden=!enabled();controls.hidden=box.hidden;if(box.hidden){stageUpdate?.();return;}
         // .280 (FV2): a draft kept across an instruction within the agreed lead takes the world after it as its base, once
         // the instruction is booked and the drafted action is still valid there (else it is refused on sending, as ever)
         rebaseKept();
@@ -366,7 +374,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         if(activePanel)areaGuard.add(activePanel);
         // Historical panels remain history, never additional input surfaces.
         for(const p of panels)p.querySelectorAll('[data-avereth-select-skill],[data-avereth-select-target]').forEach(b=>b.disabled=p!==activePanel);
-        const home=activePanel || box.querySelector('#avereth-action-home');if(controls.parentNode!==home)home.append(controls);
+        const home=(!document.body.classList.contains('avs-active') && activePanel) || box.querySelector('#avereth-action-home');if(controls.parentNode!==home)home.append(controls);
         const button=(a)=>`<button type="button" data-avereth-action="${escape(a.key)}" aria-pressed="${choice.action===a.key}">${escape(a.label)}</button>`;
         const items=options.filter(a=>a.kind==='use');
         // N5 B / N10 B (HUD matrix, ENT-421/426): before a fight "Näher gehen" and "Zurückweichen" stand beside the attacks
@@ -697,6 +705,9 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         }
         const send=e.type==='click'?e.target.closest?.('#send_but'):e.target===textarea() && e.key==='Enter' && !e.shiftKey && !e.isComposing;
         if(!send)return;
+        if(document.body.classList.contains('avs-active') && (e.repeat || e.detail>1 || generating || binding)){
+            e.preventDefault();e.stopImmediatePropagation();return;
+        }
         if (textarea().value.trim().toLowerCase()==='#party') {
             e.preventDefault(); e.stopImmediatePropagation();
             textarea().value='';
@@ -730,8 +741,14 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         if((skill || aim) && (!activePanel || !(skill || aim).closest(':is(.avereth-combat-hud,.custom-avereth-combat-hud)')?.isSameNode(activePanel)))return;
         if((action || target || band) && !controls.contains(action || target || band))return;
         event.preventDefault();
-        if(skill || action){
-            const next=skill?`skill:${skill.dataset.averethSelectSkill}`:action.dataset.averethAction;
+        chooseAction(skill || action ? {action:skill?`skill:${skill.dataset.averethSelectSkill}`:action.dataset.averethAction}
+            : band ? {band:band.dataset.averethBand,reference:band.dataset.averethReference}
+            : {target:aim?aim.dataset.averethSelectTarget:target.dataset.averethAim});
+    });
+    function chooseAction(input) {
+        if(input.moveTarget!==undefined){choice.moveTarget=input.moveTarget || null;choice.way=null;}
+        if(input.action){
+            const next=input.action;
             // HUD-01 (Mechanik-Naturtest 10.12.2026, M1-G-31015 Rogue, M1-E-31008 Warrior; ENT-421): "Näher gehen" and an
             // attack chosen one after the other are both his choices – the attack with the step as its side action, the step
             // first (the approach before the strike); neither replaces the other any more. Nothing is chosen for him.
@@ -747,10 +764,27 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         }
         // .280 (FV4): what he chose last, a foe or a band, is what an area attack aims at (.281, GPT-280-05: a foe chosen
         // after a band clears the band, so no band stays marked or is used in the foe's place)
-        if(aim || target){if(!minor.value)choice.way=null;choice.target=aim?aim.dataset.averethSelectTarget:target.dataset.averethAim;choice.aim='target';choice.band=null;}
-        if(band){choice.reference=band.dataset.averethReference;choice.band=band.dataset.averethBand;choice.aim='band';}
+        if(input.target!==undefined){if(!minor.value)choice.way=null;choice.target=input.target;choice.aim='target';choice.band=null;}
+        if(input.band){choice.reference=input.reference;choice.band=input.band;choice.aim='band';}
         selectChoice();
-    });
+    }
+    function stageState() {
+        const a=options.find(a=>a.key===choice.action);
+        return {choice:{...choice},minor:minor.value,direction:direction.value,options,targets,draft:draft(),
+            bands:a?.area?bands({id:'preview',kind:a.kind,skill:a.skill,approach:false}):[],
+            generating,busy:generating || !!binding || !!blocked()};
+    }
+    function stageChoice(input,revision) {
+        if(!enabled() || revision!==stampNow() || controlsOrigin!==key() || generating || binding || blocked()){
+            tell('Zug läuft oder die Szene wurde geändert. Auswahl erneuern.');return false;
+        }
+        if(draft()?.pane || ['go','trade.accept','trade.ask','quest.accept'].includes(draft()?.selection.kind)){
+            tell('Eine andere Aktion ist vorbereitet. Erst senden oder entfernen.');return false;
+        }
+        if(input.action && !options.some(a=>a.key===input.action))return false;
+        if([input.target,input.moveTarget,input.reference].some(id=>id && !targets.some(t=>t.id===id)))return false;
+        chooseAction(input);return true;
+    }
     function started(type,params,dryRun){
         if(dryRun || !enabled())return;
         generating=true;capture=armedUI || {origin:origin(),type:type || 'normal',blocked:null};armedUI=null;updateStatus();
@@ -799,5 +833,6 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     c.eventSource.on(e.GENERATION_STARTED,started);c.eventSource.on(e.GENERATION_AFTER_COMMANDS,reserve);c.eventSource.on(e.MESSAGE_SENT,bind);
     // Reload may finish only an exact persisted reservation. No draft is inferred from an arbitrary user message.
     async function resume(){try{if(context().chatMetadata.pending_action_input)await bind(context().chatMetadata.pending_action_input.index);refresh();}catch(e){tell(e.message);}}
-    return {refresh,updateStatus,guard,resume,invalidate:reason=>{if(capture)capture.blocked=reason;if(armedUI)armedUI.blocked=reason;},inspect:()=>({capture,binding:!!binding}),selected:()=>draft()};
+    return {refresh,updateStatus,guard,resume,stageState,stageChoice,actions,hub,tradeHandlers,proposeTyped,sendSystem,
+        onStageUpdate:fn=>{stageUpdate=fn;},invalidate:reason=>{if(capture)capture.blocked=reason;if(armedUI)armedUI.blocked=reason;},inspect:()=>({capture,binding:!!binding}),selected:()=>draft()};
 }

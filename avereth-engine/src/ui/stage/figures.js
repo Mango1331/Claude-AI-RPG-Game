@@ -1,26 +1,41 @@
-// Original theatre miniatures. The motif depends on the public caption only, never on a concealed sheet.
+// Original theatre miniatures. Only the public illustration model may choose a costume.
 const cast = new URL('./cast.png', import.meta.url).href;
 const guests = new URL('./guests.png', import.meta.url).href;
-function cameo(name) {
-    // A repeatable costume for a known caption. Never derive age, appearance or gender from an unobserved fact.
-    if(/apprentice|scribe|scholar/i.test(name))return 9;
-    if(/buyer|merchant|seller|trader/i.test(name))return 10;
-    if(/innkeep|tavern|hostess/i.test(name))return 11;
-    if(/smith|armourer|artisan|woodcutter/i.test(name))return 8;
-    let h=0;
-    for(const c of name)h=(Math.imul(h,31)+c.codePointAt(0))>>>0;
-    return [4,8,9,10,11][h%5];
+const beasts = new URL('./beasts.png', import.meta.url).href;
+const travellers = new URL('./travellers.png', import.meta.url).href;
+export function motifIndex(f) {
+    const name=String(f.label || '');
+    if (f.kind === 'npc') {
+        const job = [f.role,name].join(' ');
+        const desk = /clerk|scribe|scholar|registrar|schreiber/i.test(job);
+        const trade = /buyer|merchant|seller|trader|händler|innkeep|hostess/i.test(job);
+        if (f.dress === 'woman') return desk ? 16 : trade ? 11 : 8;
+        if (f.dress === 'man') return desk ? 9 : trade ? 10 : /shepherd|hirte/i.test(job) ? 17 : 4;
+        if (desk) return 18;
+        if (trade) return 23;
+        if (/guard|knight|wache/i.test(job)) return 2;
+        return 19;
+    }
+    const beast = f.kind === 'monster' || f.kind === 'creature';
+    const species = beast && f.species || name;
+    if(beast) {
+        const animal = [/\b(ewe|sheep|ram|schaf)\b/i,/\b(elk|deer|stag|hirsch)\b/i,/\b(horse|mare|stallion|pferd)\b/i,
+            /\b(bear|grizzly|bär)\b/i,/\b(hawk|falcon|eagle|bird|adler)\b/i,/dragon|drake|wyvern|drache/i,
+            /snake|serpent|viper|schlange/i,/golem/i].findIndex(rx=>rx.test(species));
+        if(animal!==-1) return 24+animal;
+    }
+    return /\b(dog|hound|collie|hund)\b/i.test(species)?20:
+        /scorpion|skorpion/i.test(species)?12:/\brats?\b|ratte/i.test(species)?13:
+        /spider|spinne/i.test(species)?14:/\bboar|wildschwein/i.test(species)?15:/wolf|warg/i.test(species) ? 6 : /goblin|orc/i.test(species) ? 5 :
+        /skeleton|skeletal|undead|wight|ghoul/i.test(species) ? (/armo[u]?red|plate|warden|knight/i.test(species) ? 21 : 7) :
+        beast ? 22 : /mage|wizard|sorcer/i.test(name) ? 0 : /rogue|thief|bandit/i.test(name) ? 1 :
+        /scout|ranger|archer/i.test(name) ? 3 : 2;
 }
 export function art(f, style='paint') {
-    const name=String(f.label || '');
-    const index = /scorpion|skorpion/i.test(name)?12:/\brats?\b|ratte/i.test(name)?13:
-        /spider|spinne/i.test(name)?14:/\bboar|wildschwein/i.test(name)?15:/wolf|warg/i.test(name) ? 6 : /goblin|orc/i.test(name) ? 5 : /skeleton|undead|wight|ghoul/i.test(name) ? 7 :
-        /mage|wizard|sorcer/i.test(name) ? 0 : /rogue|thief|bandit/i.test(name) ? 1 :
-        /warrior|guard|knight/i.test(name) ? 2 : /scout|ranger|archer/i.test(name) ? 3 :
-        f.kind==='pc' ? 2 : ['monster','creature'].includes(f.kind) ? -1 : cameo(name);
+    const index = motifIndex(f);
     const slot=index%8;
-    const motif=slot < 0 ? '<path fill="#29242d" stroke="#f0c983" stroke-width="6" d="M75 70l80 54q38-20 74 0l80-54-22 115 30 180-125 91-125-91 30-180z"/><path fill="#efb254" d="M108 216l58 18-21 17zm168 0-58 18 21 17z"/>' :
-        `<image href="${index>=8?guests:cast}" x="${-384*(slot%4)}" y="${slot>=4?-512:0}" width="1536" height="1024"/>`;
+    const source=index>=24?beasts:index>=16?travellers:index>=8?guests:cast;
+    const motif=`<image href="${source}" x="${-384*(slot%4)}" y="${slot>=4?-512:0}" width="1536" height="1024"/>`;
     return `<svg aria-hidden="true" focusable="false" class="avs-mini ${style==='ink'?'avs-ink':''}" viewBox="${index>=8?'1 1 382 510':slot>=4?'1 17 382 493':'1 1 382 504'}" width="100%" height="100%" style="overflow:hidden">${motif}</svg>`;
 }
 export function landscape(cls, name='') {

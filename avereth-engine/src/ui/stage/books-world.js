@@ -34,7 +34,8 @@ function packItem({ ui, model, s, c, pc, act, ask, action, title, note, select, 
     const restore = fx && bag.calm && restoreEffect(c, fx, { level: sh.level, current: sh,
         max: { hp: pc.hp.max, mp: pc.mp.max, sta: pc.sta.max } });
     const requirement = item.equippable && rankRefusal(c, sh.level, gear);
-    const receiver = () => bag.people[ui.receiver];
+    const recipient = select('Empfänger', 'receiver', bag.people);
+    const receiver = recipient.current;
     const give = () => ask(`${ui.qty} × ${item.name} an ${receiver().label} geben? Ohne Begleittext wird die Übergabe sofort gesendet.`,
         'Jetzt übergeben', () => action('give', item.id, receiver().id, item.units > 1 ? ui.qty : null));
     const drop = () => ask(item.name + ' fallen lassen?' + (item.quest ? ' Dieses Stück gehört zu einem Auftrag.' : ''),
@@ -50,10 +51,7 @@ function packItem({ ui, model, s, c, pc, act, ask, action, title, note, select, 
             action(item.useAs === 'turn' ? 'useTurn' : 'useNow', item.id), 'bb-highlight', !!restore?.refused) : ''}
         ${item.drop ? act('Fallen lassen …', drop, 'bb-warn') : ''}</div>` +
         (item.give && bag.people.length ? '<h4>Übergeben</h4>' +
-            select('Empfänger', ui.receiver < 0 ? ['Neu auswählen', ...bag.people.map(r => r.label)] : bag.people.map(r => r.label),
-                Math.max(0, ui.receiver), i => {
-                    if (ui.receiver < 0) { ui.receiver = i - 1; render(); } else ui.receiver = i;
-                }) +
+            recipient.html +
             `<div class="bb-row">${item.units > 1 ? qty('−', ui.qty - 1, 'fewer') + '<strong>' + ui.qty + '</strong>' +
                 qty('+', ui.qty + 1, 'more') + qty('Alle', item.units, 'all') : ''}${act('Geben …', give, '', !receiver())}</div>` : '') +
         note(!bag.calm ? 'Im Kampf sind Gegenstände über die Kampfaktionen verfügbar.' : bag.foes ? 'In Gefahr ist die Ausrüstung gesperrt.' : '');
@@ -111,20 +109,20 @@ export function peopleBook(ctx) {
 }
 
 function partner(ctx, m) {
-    const { s, c, api, ui, button, command, title, note, select, act, seal } = ctx;
+    const { s, c, api, button, command, title, note, select, act, seal } = ctx;
     const id = m.id;
     const options = m.here && !s.pending_combat?.length ? tacticOptions(s, id, c) : [];
+    const tactic = select('Auswahl', 'tactic', options, o => JSON.stringify([o.kind, o.target]));
     const lead = tacticalLead(s, id);
     const request = () => {
-        const o = options.find(o => key(o) === ui.tactic) || options[0];
+        const o = tactic.current();
         command(['#party tactic', id, o.kind, o.target].filter(Boolean).join(' '));
     };
-    const key = o => JSON.stringify([o.kind, o.target]);
-    const choose = options.length ? '<h4>Taktik</h4>' + select('Auswahl', options.map(o => o.label), Math.max(0, options.findIndex(o => key(o) === ui.tactic)), i => { ui.tactic = key(options[i]); }) +
+    const choose = options.length ? '<h4>Taktik</h4>' + tactic.html +
         note(s.encounter ? lead ? 'Führung vereinbart. Die Anweisung gilt sofort und kostet keinen Zug.' :
             'Fragen verbraucht deinen Kampfzug. Die Person entscheidet selbst.' : 'Die Person entscheidet über deine Bitte.') +
         note(options.some(o => o.kind === 'protect') ? 'Wer schützt, greift die Angreifer der gewählten Person an und fängt keine Schläge ab.' : '') +
-        act(s.encounter && lead ? 'Anweisen' : 'Taktik anfragen', request) : '';
+        act(s.encounter && lead ? 'Anweisen' : 'Taktik anfragen', request, '', !tactic.current()) : '';
     const details = partyView(s, c, false, id).slice(1).filter(line => !line.startsWith('HP '));
     return `<div class="bb-person">${seal({ id, label: m.label, kind: 'npc', side: 'ally' })}<div>
         ${title(m.mode === 'wait' ? 'Wartet' : 'Folgt', m.label)}${m.here ? button('Person ansehen', () => api.open('people', id)) :

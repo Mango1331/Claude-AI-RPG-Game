@@ -27,8 +27,9 @@ export function gearSummary(s, content) {
     if (!content || !s?.entities?.pc?.sheet) return [];
     const eq = s.entities.pc.sheet.equipment || {};
     return gearSlots.flatMap(slot => {
-        if (!eq[slot]) return [];
+        if (!eq[slot] || (typeof eq[slot] === 'string' && !content.items.has(eq[slot]))) return [];
         const gear = itemOf(eq[slot], content);
+        if (!gear.name || gear.hidden) return [];
         return [{ name: gear.name, icon: emblem(gear, { ...gear, slot }), effects: values(gear) }];
     });
 }
@@ -82,7 +83,7 @@ export function rewardModel({ before, after, events = [] }, content) {
         !e.d.object.hidden && ['special_reward', 'loot'].includes(e.d.object.source?.how));
     if (!victory && !levels.length && !completed && !dungeon && !xp && !gold && !guild && !learned.length && !offers && !transfer && !loot) return null;
     const items = end || gold || loot || completed ? gainedItems(before, after, events, content) : [];
-    const special = items.find(o => o.special);
+    const special = items.find(o => o.special && o.effects) || items.find(o => o.special);
     return { xp, gold, items, special, victory, dungeon, completed, learned, guild, rank, offers, transfer,
         levels, prior: old.level, free: sh.free_points || 0 };
 }

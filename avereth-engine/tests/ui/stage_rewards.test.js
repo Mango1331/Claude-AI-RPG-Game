@@ -1,0 +1,117 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { loadProductContent } from '../helpers.js';
+import { foldChat } from '../../src/host.js';
+import { rewardModel, gearSummary } from '../../src/ui/stage/rewards-model.js';
+import { rewardsHtml } from '../../src/ui/stage/rewards.js';
+import { statusModel } from '../../src/ui/model/status.js';
+import { pools } from '../../src/ui/stage/surface.js';
+
+const content = await loadProductContent();
+const SC = JSON.parse(gunzipSync(fs.readFileSync(new URL('./fixtures/scenarios.json.gz', import.meta.url)))).scenarios;
+function receipt(name, i) {
+    const { chat } = SC[name];
+    const start = foldChat(chat, i), end = foldChat(chat, i + 1);
+    assert.deepEqual(end.errors, []);
+    return { before: start.state, after: end.state, events: structuredClone(chat[i].extra.avereth.events) };
+}
+
+test('Two actual level gains and a floor boss appear in a single non-mutating receipt', () => {
+    const r = receipt('s10_charakter', 81), initial = structuredClone(r);
+    const m = rewardModel(r, content);
+    assert.equal(m.prior, 20);
+    assert.deepEqual(m.levels, [21, 22]);
+    assert.equal(m.free, 10);
+    assert.equal(m.xp, 3610);
+    assert.equal(m.victory, true);
+    assert.deepEqual(m.dungeon, { name: 'Old Crown Catacombs', floor: 2 });
+    assert.equal(m.offers, true);
+    assert.deepEqual(m.items.filter(o => o.special).map(o => o.name), ['E-Rank Skill Stone', 'E-Rank Ossuary Lord Trophy']);
+    const html = rewardsHtml(m);
+    for (const text of ['Stufe 20', '→ 21', '→ 22', '+3610 XP', '10 Punkte verteilen', 'data-avs-focus="points"',
+        'E-Rank Ossuary Lord Trophy', 'Richtwert 800 Gold', 'Richtwert 180 Gold', 'Return Stone']) {
+        assert.ok(html.includes(text), text);
+    }
+    assert.equal(html.match(/<article/g).length, 1);
+    assert.doesNotMatch(rewardsHtml(m, false), /avr-animate/);
+    assert.deepEqual(r, initial);
+});
+
+test('Identical drops share one count on the plate and stay separate in inventory', () => {
+    const r = receipt('s01_stadt', 25), m = rewardModel(r, content);
+    const html = rewardsHtml(m);
+    assert.ok(html.includes('2 × F-Rank Crude Goblin Scout Knife'));
+    assert.equal(m.items.length, 2);
+    assert.equal(m.items[0].count, 1);
+    assert.equal(m.items[1].count, 1);
+});
+
+test('Special quality, guide value and effects are read from the acquired gear', () => {
+    const r = receipt('s01_stadt', 51);
+    const m = rewardModel(r, content);
+    assert.equal(m.xp, 495);
+    assert.equal(m.special.name, 'superior F-Rank sceptre');
+    assert.equal(m.special.quality, 'superior');
+    assert.equal(m.special.worth, 252);
+    assert.equal(m.special.effects, 'MATK +18');
+    assert.ok(rewardsHtml(m).includes('avr-rare'));
+    const o = Object.values(r.after.objects).find(o => o.name === m.special.name);
+    o.name = '<img src=x onerror=alert()>';
+    const html = rewardsHtml(rewardModel(r, content));
+    assert.doesNotMatch(html, /<img/);
+    assert.ok(html.includes('&lt;img'));
+    o.hidden = true;
+    const redacted = rewardModel(r, content);
+    assert.ok(!redacted.special);
+    assert.doesNotMatch(rewardsHtml(redacted), /onerror|MATK|avr-rare/);
+});
+
+test('No benefit inferred from another actor, unknown places, a hidden enemy, a mere draft or a dead hero', () => {
+    const r = receipt('s01_stadt', 51);
+    const before = r.before, after = structuredClone(before);
+    const id = 'npc.unknown';
+    after.scene.concealed = [id];
+    const events = [
+        { t: 'level.up', d: { id, level: 2 } }, { t: 'xp.changed', d: { id, amount: 300 } },
+        { t: 'object.created', d: { object: { id: 'secret', holder: { entity: id }, source: { how: 'special_reward' } } } },
+        { t: 'dungeon.cleared', d: { id: 'loc.hidden', credit: 'pc', floor: 1 } },
+        { t: 'encounter.ended', d: { summary: { defeated: [id] } } },
+    ];
+    assert.equal(rewardModel({ before, after, events }, content), null);
+    assert.equal(rewardModel({ ...r, events: [] }, content), null);
+    r.after.entities.pc.status = 'dead';
+    assert.equal(rewardModel(r, content), null);
+});
+
+test('Learning, evolution, guild and rank use named, distinct presentations', () => {
+    for (const [name, i, expected] of [
+        ['s07_kampf', 45, ['Neue Fähigkeit', 'Rimed Aegis Ward']],
+        ['s10_charakter', 83, ['Weiterentwickelt', 'Ascendant Flame Lance']],
+        ['s10_charakter', 85, ['Klassenentwicklung', "Spellweaver's Insight"]],
+    ]) assert.deepEqual(rewardModel(receipt(name, i), content).learned, [expected]);
+    const entry = rewardModel(receipt('s01_stadt', 9), content);
+    assert.equal(entry.guild, 'Novice');
+    assert.equal(entry.gold, -20);
+    const { before } = receipt('s10_charakter', 81), after = structuredClone(before);
+    before.entities.pc.sheet.level = 14;
+    after.entities.pc.sheet.level = 15;
+    const events = [{ t: 'level.up', d: { id: 'pc', level: 15 } }];
+    const html = rewardsHtml(rewardModel({ before, after, events }, content));
+    assert.match(html, /Rangaufstieg/);
+    assert.match(html, /Rang E/);
+});
+
+test('Equipped gear and direct links to three chapters reflect the current hero', () => {
+    const { after } = receipt('s10_charakter', 81);
+    const gear = gearSummary(after, content);
+    assert.deepEqual(gear.map(g => g.effects), ['MATK +20', 'DEF +2 · MDEF +3']);
+    const html = pools(statusModel(after, content), after, content);
+    for (const g of gear) {
+        assert.ok(html.includes(g.name));
+        assert.ok(html.includes(g.effects));
+    }
+    for (const key of ['worn', 'points', 'offers']) assert.ok(html.includes('data-avs-focus="' + key + '"'));
+    assert.doesNotMatch(html, /E-Rank Skill Stone|E-Rank Ossuary Lord Trophy/);
+});

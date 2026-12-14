@@ -7,6 +7,19 @@ const sprite = icon => `<i class="avr-art avr-${icon}" aria-hidden="true"></i>`;
 const signed = n => (n > 0 ? '+' : '−') + Math.abs(n);
 const lootLine = o => `${o.count > 1 ? o.count + ' × ' : ''}${o.name}`;
 const join = rows => rows.filter(Boolean).join(' · ');
+const details = o => join([o.quality, o.rank && 'Rang ' + o.rank, o.effects, o.worth != null && 'Richtwert ' + o.worth + ' Gold']);
+
+function ordinaryLoot(items) {
+    // Two drops with the same label but different effects are still distinct.
+    const rows = new Map();
+    for (const o of items) {
+        if (o.special) continue;
+        const key = JSON.stringify([o.name, o.icon, details(o)]);
+        const total = (rows.get(key)?.count || 0) + o.count;
+        rows.set(key, { name: o.name, count: total });
+    }
+    return join([...rows.values()].slice(0, 3).map(lootLine).concat(rows.size > 3 && '+' + (rows.size - 3) + ' weitere'));
+}
 function heading(m) {
     if (m.special) return 'Besondere Beute';
     if (m.rank) return 'Rangaufstieg';
@@ -63,11 +76,10 @@ export function rewardsHtml(m, animated = true) {
         <span>Stufe ${esc(m.prior)}</span>${m.levels.map((lv, idx) =>
             `<strong style="--reveal:${Math.min(idx, 5) * 350 + 310}ms">→ ${esc(lv)}</strong>`).join('')}</div>` : '';
     const main = m.special;
-    const details = main && join([main.quality, main.rank && 'Rang ' + main.rank, main.effects, main.worth != null && 'Wert ' + main.worth + ' Gold']);
-    const items = m.items.filter(o => o !== main);
-    const itemText = join([...items.slice(0, 3).map(lootLine), items.length > 3 && '+' + (items.length - 3) + ' weitere']);
+    const itemText = ordinaryLoot(m.items);
     const icon = !rich && (m.gold ? 'coins' : m.offers ? 'book' : 'chest');
-    const special = main ? `<div class="avr-gem"><strong>${esc(lootLine(main))}</strong><span>${esc(details)}</span></div>` : '';
+    const special = main ? [main, ...m.items.filter(o => o.special && o !== main)].map(o =>
+        `<div class="avr-gem"><strong>${esc(lootLine(o))}</strong><span>${esc(details(o))}</span></div>`).join('') : '';
     return `<article class="avr-toast ${rich ? 'avr-festival' : 'avr-brief'}${main ? ' avr-rare' : ''}${animated ? ' avr-animate' : ''}">
         <button type="button" class="avr-close" aria-label="Belohnung ausblenden">×</button>
         ${rich ? medallion(m, animated) : sprite(icon)}
@@ -103,8 +115,8 @@ export function playRewards(host, api) {
     plate.querySelector('.avr-close').onclick = finish;
     // The frame opens the selected book through the ordinary delegated click.
     plate.querySelector('.avr-cta')?.addEventListener('click', () => queueMicrotask(finish));
-    plate.onfocusin = () => clearTimeout(timer);
-    plate.onfocusout = show;
+    plate.addEventListener('focusin', () => clearTimeout(timer));
+    plate.addEventListener('focusout', show);
     show();
     return finish;
 }

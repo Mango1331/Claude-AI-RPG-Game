@@ -39,7 +39,7 @@
 }
 
 /* Portrait seal and banner occupy only the stage field, never the reader or editor.
-   All decoration is click-through. Only the explicit controls receive events. */
+   The plate catches clicks over obscured controls. Its surroundings remain live. */
 #avs-rewards {
     position: absolute; inset: 0; z-index: 4; display: grid; place-items: center;
     pointer-events: none; overflow: clip; isolation: isolate;
@@ -50,7 +50,7 @@
     display: flex; position: relative; align-items: center; gap: clamp(10px,2cqw,32px);
     width: min(680px, calc(100% - 44px)); padding: clamp(18px,3cqh,32px) clamp(22px,3cqw,38px);
     isolation: isolate; color: #fff5dc; font: 15px/1.4 AvText, sans-serif;
-    text-align: left; text-shadow: 0 2px 3px #020913; overflow-wrap: anywhere;
+    text-align: left; text-shadow: 0 2px 3px #020913; overflow-wrap: anywhere; pointer-events: auto;
 }
 #avs-rewards .avr-rare { --avr-glint: #a0f1ff; --avr-dust: #59bdea; }
 #avs-rewards .avr-toast::before {
@@ -65,7 +65,7 @@
     background: linear-gradient(90deg, transparent, var(--avr-glint),transparent);
     filter: drop-shadow(0 0 6px var(--avr-dust));
 }
-#avs-rewards .avr-main { min-width: 0; flex: 1; }
+#avs-rewards .avr-main { min-width: 0; flex: 1; max-height: calc(100cqh - 82px); overflow: auto; }
 #avs-rewards .avr-cap {
     max-width: calc(100% - 28px); font-weight: 600; color: var(--avr-glint); letter-spacing: .12em;
     text-transform: uppercase; font-size: clamp(11px,1.35cqw,13px);
@@ -86,7 +86,6 @@
 #avs-rewards .avr-route span { font-size: .88em; color: #f6e1bb; }
 #avs-rewards .avr-route strong { color: #fff0bf; }
 #avs-rewards .avr-itemline { color: #dbd3bc; font-size: 14px; }
-#avs-rewards .avr-close, #avs-rewards .avr-cta { pointer-events: auto; }
 #avs-rewards .avr-close {
     position: absolute; top: 9px; right: 9px; width: 32px; height: 32px; border-radius: 50%;
     padding: 0; border-color: #d7bb7f66; font-size: 21px; line-height: 1;
@@ -137,7 +136,6 @@
     #avs-rewards .avr-animate .avr-crest { animation: avr-seal .8s cubic-bezier(.16,.67,.26,1.1) both; }
     #avs-rewards .avr-animate .avr-orb .avr-art { animation: avr-prize .85s .25s cubic-bezier(.14,.81,.24,1.1) both; }
     #avs-rewards .avr-animate .avr-sparks i { animation: avr-spark 1.7s calc(.32s + var(--delay)) ease-out both; }
-    #avs-rewards .avr-animate .avr-hero,
     #avs-rewards .avr-animate .avr-gem { animation: avr-glint 1.2s .45s both; }
     #avs-rewards .avr-animate .avr-route strong { animation: avr-glint .7s var(--reveal) both; }
 }
@@ -150,6 +148,9 @@
     0% { opacity: 0; transform: scale(.25); }
     23% { opacity: 1; }
     100% { opacity: 0; transform: translate(var(--dx),var(--dy)) scale(.5); }
+}
+@container field (min-width: 961px) {
+    #avs-rewards .avr-festival { margin-inline-start: clamp(0px, 1230px - 100cqw, 100cqw - 720px); }
 }
 @container field (max-width: 560px) {
     #avs-rewards .avr-festival { width: calc(100% - 20px); padding: 19px 14px; --avr-sigil: 112px; }

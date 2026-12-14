@@ -45,19 +45,18 @@ function showPage(container, api, saved) {
     if (['character', 'growth'].includes(book)) {
         model.growth = growthModel(s, c);
         model.sheet = sheetModel(s, c);
+        const skills = Object.keys(s.entities.pc.sheet.skills || {});
+        model.sheet.skills.forEach((row, i) => { row.id = skills[i]; });
         ui.tab ||= api.focus === 'points' ? 'stats' : api.focus === 'offers' ? 'offers' :
             book === 'growth' ? (model.growth.offers.length && !model.growth.free ? 'offers' : 'stats') : 'hero';
         // Never reincorporate already spent points (e.g. #assign entered in ST).
         if (saved && model.growth.free < saved.free && model.growth.stats.some(r => saved.stats[r.key] !== r.value)) ui.picks = {};
-        ui.duration = Math.max(0, model.growth.durations.findIndex(d => d.value === saved?.duration));
     }
     if (book === 'inventory') {
         model.inventory = inventoryModel(s, c);
         model.present = presentModel(s, c);
         if (api.focus === 'worn') ui.tab ||= 'worn';
-        const receiver = saved?.receiver ?? (api.focus === 'worn' ? null : api.focus);
-        const index = model.inventory.people.findIndex(p => p.id === receiver);
-        ui.receiver = index < 0 && receiver ? -1 : Math.max(0, index);
+        if (api.focus !== 'worn') ui.receiver ??= api.focus;
     }
     if (book === 'people') {
         model.people = personIndex(s, c, entries);
@@ -72,9 +71,20 @@ function showPage(container, api, saved) {
             ${key ? `data-bkey="${esc(key)}"` : ''} ${label ? `aria-label="${esc(label)}"` : ''}
             ${current == null ? '' : `aria-pressed="${!!current}"`}>${html ?? esc(text)}</button>`;
     }
-    function select(label, rows, value, fn) {
-        return `<label class="bb-field">${esc(label)}<select data-bchange="${on(el => fn(el.selectedIndex))}">
-            ${rows.map((r, i) => `<option value="${i}"${i === value ? ' selected' : ''}>${esc(r)}</option>`).join('')}</select></label>`;
+    // Keep an explicit choice even when options reorder. If a target, passive
+    // or duration disappears, require a new selection before enabling the action.
+    function select(label, key, rows, identify = r => r.id) {
+        if (rows.length) ui[key] ??= identify(rows[0]);
+        const current = () => rows.find(r => identify(r) === ui[key]);
+        const chosen = current();
+        const change = el => {
+            ui[key] = identify(rows[Number(el.value)]);
+            if (!chosen) render(key);
+        };
+        const html = `<label class="bb-field">${esc(label)}<select data-bkey="${key}" data-bchange="${on(change)}">
+            ${chosen ? '' : '<option selected disabled>Neu auswählen</option>'}
+            ${rows.map((r, i) => `<option value="${i}"${r === chosen ? ' selected' : ''}>${esc(r.label ?? r.name)}</option>`).join('')}</select></label>`;
+        return { current, html };
     }
     function issue(method, ...args) {
         if (closed || locked || inFlight) return;
@@ -107,7 +117,7 @@ function showPage(container, api, saved) {
     function tabs(rows) {
         if (!ui.tab) ui.tab = rows[0][0];
         return `<nav class="bb-tabs" aria-label="Kapitel">${rows.map(([key, text]) => button(text, () => {
-            Object.assign(ui, { tab: key, selected: null, offset: 0, search: '', qty: 1 });
+            Object.assign(ui, { tab: key, selected: null, missing: false, offset: 0, search: '', qty: 1 });
             render('tab-' + key, true);
         }, { current: ui.tab === key, key: 'tab-' + key })).join('')}</nav>`;
     }
@@ -122,6 +132,7 @@ function showPage(container, api, saved) {
     function browse(rows, name, subtitle, detail, { heading = '', empty = 'Keine Einträge.', terms = name } = {}) {
         if (ui.restore != null) {
             ui.selected = rows.find(row => keyOf(row) === ui.restore);
+            ui.missing = !ui.selected;
             if (ui.selected?.units < ui.qty) ui.qty = 1;
             delete ui.restore;
         }
@@ -131,20 +142,21 @@ function showPage(container, api, saved) {
         if (ui.selected && matches.includes(ui.selected)) ui.offset = Math.floor(matches.indexOf(ui.selected) / size) * size;
         if (ui.offset >= matches.length) ui.offset = 0;
         const page = matches.slice(ui.offset, ui.offset + size);
-        if (!page.includes(ui.selected)) Object.assign(ui, { selected: page[0], tactic: 0, replacement: 0, qty: 1 });
-        const move = step => { ui.selected = null; ui.offset += step; render('entry-0', true); };
+        if (!page.includes(ui.selected)) Object.assign(ui, { selected: ui.missing ? null : page[0], tactic: null, replacement: null, qty: 1 });
+        const move = step => { ui.selected = null; ui.missing = false; ui.offset += step; render('entry-0', true); };
         const pagination = matches.length > size ? `<div class="bb-row bb-pages">${button('‹', () => move(-size),
             { label: 'Vorige Seite', disabled: ui.offset === 0 })}${ui.offset + 1}–${ui.offset + page.length} / ${matches.length}
             ${button('›', () => move(size), { label: 'Nächste Seite', disabled: ui.offset + size >= matches.length })}</div>` : '';
         const find = rows.length > 5 || ui.search ? `<input type="search" aria-label="Einträge durchsuchen" placeholder="Suchen …"
             data-bkey="search" value="${esc(ui.search)}">` : '';
         const buttons = page.map((r, i) => button('', () => {
-            ui.selected = r; ui.qty = 1; ui.replacement = 0; ui.tactic = 0; render('entry-' + i);
+            ui.selected = r; ui.missing = false; ui.qty = 1; ui.replacement = null; ui.tactic = null; render('entry-' + i);
             root.querySelector('.bb-leaf').scrollTop = 0;
         }, { style: 'bb-entry', current: ui.selected === r, key: 'entry-' + i,
             html: `<strong>${esc(name(r))}</strong><small>${esc(subtitle(r))}</small>` })).join('');
         return split(`<div class="bb-tools">${heading}${find}${pagination}</div>${buttons}`,
-            ui.selected ? detail(ui.selected) : note(needle ? 'Keine Treffer.' : empty));
+            ui.selected ? detail(ui.selected) : note(ui.missing && page.length ? 'Eintrag nicht mehr verfügbar. Bitte neu auswählen.' :
+                needle ? 'Keine Treffer.' : empty));
     }
     const ctx = { api, s, c, pc, model, entries, ui, button, act, ask, action, command, select, on,
         tabs, split, browse, note, title, seal, render, preview: () => pointPreview(s, c, ui.picks) };
@@ -169,7 +181,7 @@ function showPage(container, api, saved) {
     root.oninput = e => {
         if (e.target.dataset.bkey !== 'search' || e.isComposing || closed) return;
         const { selectionStart, selectionEnd, value } = e.target;
-        Object.assign(ui, { search: value, selected: null, offset: 0, qty: 1 });
+        Object.assign(ui, { search: value, selected: null, missing: false, offset: 0, qty: 1 });
         render('search', true);
         root.querySelector('input[type=search]')?.setSelectionRange(selectionStart, selectionEnd);
     };
@@ -189,8 +201,6 @@ function showPage(container, api, saved) {
                 ui: { ...ui, selected: null, restore: keyOf(ui.selected) },
                 free: model.growth?.free,
                 stats: model.growth && Object.fromEntries(model.growth.stats.map(r => [r.key, r.value])),
-                receiver: model.inventory?.people[ui.receiver]?.id,
-                duration: model.growth?.durations[ui.duration]?.value,
                 scroll: [...root.querySelectorAll(scrollables)].map(el => el.scrollTop),
                 focus: focus?.startsWith('entry-') ? null : focus,
                 caret: focus === 'search' ? [active.selectionStart, active.selectionEnd] : null,

@@ -19,15 +19,19 @@ const TEXT = 'I charge the nearer lookout and cut it down with my sword before i
 const outcome = (r) => r.events.find((e) => e.t === 'outcome.recorded')?.d.outcome;
 const pcRecords = (r) => (outcome(r)?.records || []).filter((x) => x.actor === 'pc');
 
-test('MECH-03 M1-E-31008 turn 10: "I charge the nearer lookout" with Charge steps closer and charges; the fight starts', async () => {
+test('MECH-03 M1-E-31008 turn 10: "I charge the nearer lookout" with Charge starts the fight, reached before his turn', async () => {
     const r = await replayTurn(E, E08, 10, { reply: false });
     assert.deepEqual(r.errors, []);
     assert.equal(outcome(r).illegal ?? null, null);
     assert.ok(r.after.encounter, 'the fight is on');
     const mine = pcRecords(r);
-    assert.deepEqual(mine.map((x) => x.kind), ['move', 'attack']);
-    assert.equal(mine[0].dir, 'closer');
-    assert.deepEqual([mine[1].skill, mine[1].target, mine[1].cost.amount], ['warrior.charge', LOOKOUT, 8]);
+    const first=outcome(r).records.find(x=>x.actor===LOOKOUT);
+    assert.deepEqual([first.kind,first.from,first.via,first.to],['sprint',2,1,0]);
+    assert.deepEqual(mine.map((x) => x.kind), ['attack']);
+    assert.equal(mine[0].move,undefined,'contact fulfilled before his turn');
+    assert.deepEqual([mine[0].skill, mine[0].target, mine[0].cost.amount], ['warrior.charge', LOOKOUT, 8]);
+    const opening=r.events.find(e=>e.t==='encounter.started').d.encounter;
+    assert.deepEqual(opening.trigger.phase.map(a=>a.kind),['move','attack'],'one ordinary approach was actually declared');
 });
 
 test('MECH-03 guard: the same words planned with Heavy Slash (the word names Charge, another skill he knows) read no step: refused, nothing moves', async () => {

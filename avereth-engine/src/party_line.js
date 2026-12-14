@@ -69,7 +69,16 @@ export function projectedStep(enc, actor, dir, target=null, {state, direction, a
     if (!Number.isSafeInteger(from) || (!closer && dir!=='away') || (direction!=null && !selected))
         return fail('direction','Invalid direction.');
     const known=id=>actor!=='pc' || visibleToPc(state,id);
-    const others=Object.keys(enc.combatants).filter(id=>known(id) && canFight(enc,actor,id));
+    // A deliberate opening against a neutral target activates that reference
+    // for the opening only. No bystander supplies a side or becomes hostile.
+    const opening = actor==='pc' && enc.trigger?.actor==='pc' && !enc.trigger.engage &&
+        !enc.log?.some(r=>r.actor==='pc') ? enc.trigger.target : null;
+    const others=Object.keys(enc.combatants).filter(id=>{
+        if (!known(id)) return false;
+        const c=enc.combatants[id];
+        return canFight(enc,actor,id) || (id===opening && c.side==='neutral' &&
+            !c.current.escaped && !c.current.defeated && !c.current.surrendered && !protectedPair(enc,actor,id));
+    });
     const c=enc.combatants[target];
     if (target!=null && (!known(target) || actor===target || !Number.isSafeInteger(x[target]) ||
         (c && (c.current.escaped || c.current.surrendered || (c.current.defeated && !after)))))

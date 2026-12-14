@@ -146,6 +146,9 @@ export function observe(before, after, record, { sent = true, reason = null } = 
         sent, reason,
         pc: mine.map((r) => r.kind),
         // his step: a move of his own, the concealed approach inside his opening strike (record.move), or a scene step
+        // An earlier enemy turn may already have closed the declared gap.
+        met: mine[0]?.kind === 'attack' && mine[0].band === 'ENGAGED' && !mine[0].move &&
+            outcome.records.slice(0, outcome.records.indexOf(mine[0])).some(r => r.actor === mine[0].target && r.move?.from === 1 && r.move.to === 0),
         stepped: mine.some((r) => r.kind === 'move' || r.move) || !!outcome?.approach?.to,
         opened: (record?.events || []).some((e) => e.t === 'encounter.started'),
         ambush: !!(record?.events || []).some((e) => e.t === 'encounter.started' && e.d?.encounter?.ambush),
@@ -194,7 +197,7 @@ export function judge(c, o, t = targetOf(c)) {
                 want(o.opened && o.ambush && attacked, 'in reach after his step: his concealed approach strikes, the fight opens with it (Ambush)');
                 if (b > reach) want(o.stepped, 'his step brings him into reach');
             } else {
-                want(o.opened && !o.ambush, 'an aware, hostile one: the fight opens, no ambush, no free approach'); want(o.stepped, 'his step is his turn\'s');
+                want(o.opened && !o.ambush, 'an aware, hostile one: the fight opens, no ambush, no free approach'); want(o.stepped || (b === 1 && o.met), 'his step or earlier contact with his target');
                 want(o.others > 0, 'it acts in the order'); want(attacked !== o.notMade, 'his attack made, or said not made');
                 if (!attacked) want(o.spent(res) === 0, 'the attack not made costs nothing');
             }

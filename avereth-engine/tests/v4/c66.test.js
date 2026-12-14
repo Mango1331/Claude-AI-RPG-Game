@@ -190,7 +190,7 @@ test('c.6.6 before a fight: a targetless step in and Arcane Burst among visible 
     assert.deepEqual(Object.keys(opened.combatants).filter((id) => id !== 'pc').sort(), [...field].sort(), 'the visible field, not the passer-by');
     assert.equal(opened.ambush, true, 'they had not noticed him: his burst is the opening action');
     const burst = outcomeOf(g).records.find((r) => r.actor === 'pc' && r.kind === 'attack');
-    assert.match(burst.move.change, /Bandit Leader SHORT -> ENGAGED/);
+    assert.deepEqual(burst.move, {from:0, to:1, focus:null, bands:1});
     assert.deepEqual(burst.strikes.map((k) => k.target), [leader], 'only the leader was ENGAGED after the one-band step');
     assert.equal(burst.cost.amount, 14);
 

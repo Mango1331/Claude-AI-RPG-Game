@@ -1015,6 +1015,11 @@ function areaLegal(s, content, dice, enc, caught, act, c) {
 function persistCombat(s, content, emit, enc, records, isNew, { c: cPath = false } = {}) {
     emit({ t: isNew ? 'encounter.started' : 'encounter.updated', d: { encounter: enc } });
     for (const id of Object.keys(enc.combatants)) if (id !== 'pc' && s.scene.awareness[id] !== 'aware') emit({ t: 'scene.awareness', d: { id, level: 'aware' } });
+    // Only the actual attack reveals its actor. A pending commitment, the rest
+    // of the pack or an attack that never resolved does not lift concealment.
+    const unseen = s.scene.concealed || [];
+    const hidden = unseen.filter(id => id === 'pc' || !records.some(r => r.kind === 'attack' && r.actor === id && r.target === 'pc'));
+    if (hidden.length !== unseen.length) emit({ t: 'scene.concealed', d: { ids: hidden } });
     // mirror the PC's resources and every sheet-bearer's ammunition into the sheet (the snapshot stays authoritative for NPCs)
     const pcC = enc.combatants.pc;
     for (const r of ['hp', 'mp', 'sta']) if (pcC.current[r] !== s.entities.pc.sheet[r]) emit({ t: 'resource.changed', d: { id: 'pc', resource: r, value: pcC.current[r], ...fullMana(s.entities.pc.sheet,r,pcC.current[r],pcC.fixed.max_mp,pcC.fixed.max_sta) } });

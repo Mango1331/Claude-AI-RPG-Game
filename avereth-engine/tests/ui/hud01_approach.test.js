@@ -86,7 +86,7 @@ test('HUD-01: both melee classes start a fight from the HUD with "Näher gehen" 
             assert.ok(d, `${who}: the step and the attack are one sendable action (chip: ${await t.chip()})`);
             assert.deepEqual(shape(d.selection), ['move:closer', `attack:${scene.attack.slice(6)}`], who);
             assert.equal(d.selection.steps[0].target, scene.foe);
-            assert.match(d.label, /^Näher gehen → /, who);
+            assert.match(d.label, /^Näher gehen · [^→]+ → /, who);
             assert.equal(await t.page.locator('#avereth-action-send-row').isHidden(), false);
             assert.deepEqual(t.errors, []);
             await t.page.close();

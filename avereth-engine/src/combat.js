@@ -563,7 +563,7 @@ export function attackAction(ctx, actorId, targetId, skillId, extra = {}) {
         if(error) return error;
     }
     const after=distance(proposed,actorId,targetId);
-    const clean={...extra,move:null,autoNormalMove:false};
+    const clean={...extra,move:null,autoNormalMove:false,freeApproach:extra.move==='closer' && focus===null};
     const valid=resolveAttack({...ctx,enc:proposed},actorId,targetId,skillId,{...clean,validateOnly:true});
     if (valid.illegal) {
         if (valid.range && path.length) {
@@ -626,6 +626,7 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
         const prof = PROF(content, byItem ? 1 : actor.fixed.actions[skill.id].prof);
         // range + movement (only the declared/written movement; Core #12, #24 PC ACTION SCOPE)
         const isArea = charArea && !burst;
+        const checkCosts = extra.validateOnly && extra.checkExceptRange;
         const bandBefore = distance(enc, actorId, targetId);
         let band = bandBefore;
         let moved = 0;
@@ -645,7 +646,7 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
                 moved += 1;
             }
             if (!enc.line && skill.range.extra_band && band !== 'ENGAGED') return { illegal: `${skill.name} must end ENGAGED; ${target.name} is too far (${bandBefore})` };
-            if (!rangeReaches(skill.range.band, band)) {
+            if (!checkCosts && !rangeReaches(skill.range.band, band)) {
                 // T1 (Mechanikrunde): the band before his step, where his declared step brings him, and the next legal step
                 const left = bandIndex(band) - bandIndex(skill.range.band);
                 const range = { from: bandBefore, to: band, need: skill.range.band, moved };
@@ -668,14 +669,14 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
         const plannedAreaTargets = isArea ? Object.values(enc.combatants)
             .filter((c) => areaVictim(ctx, actor, c, explicit) && (!bandArea || c.current.cover !== 'full') && plannedBand(c) === selectedBand)
             .map((c) => c.id) : [];
-        if (isArea && !plannedAreaTargets.length) {
+        if (isArea && !plannedAreaTargets.length && !(checkCosts && areaVictim(ctx,actor,target,explicit))) {
             // GPT-MECH-02 (Mechanik-Naturtest, N5 B for an area around him: Cleave, Arcane Burst): when the one he steps
             // toward (else the attack's nominal target) is still out of the area's reach after his declared movement, the
             // refusal is the reach refusal of a single attack (T1 wording and range), so that his declared step is made and
             // the attack is not, before a fight (src/engine.js approachBeforeFight), in one (approachInstead) and from the
             // HUD (src/action_input.js) alike. Any other empty area (no valid foe in reach for another reason) and a step
             // toward no one in particular (the whole field one band nearer, Prototype C groupMove) as before.
-            const focus = ctx.c && actorId === 'pc' && !bandArea && !groupMove ? enc.combatants[moveTarget ?? targetId] : null;
+            const focus = ctx.c && actorId === 'pc' && !bandArea && !groupMove && !extra.freeApproach ? enc.combatants[enc.line ? targetId : moveTarget ?? targetId] : null;
             if (focus && focus.id !== actorId && alive(focus) && !rangeReaches(skill.range.band, plannedBand(focus))) {
                 const from = distance(enc, actorId, focus.id), to = plannedBand(focus);
                 const step = to !== from ? 1 : 0;
@@ -1802,7 +1803,12 @@ export function reachOnly(ctx,attack,step) {
     if(near.line) {
         const path=projectMove(near,'pc','closer',step.target,{state:ctx.state,direction:step.direction??step.implicitDirection});
         if(path.illegal || Math.abs(path.to-near.line.x[attack.target])>=relation(near.line,'pc',attack.target).steps) return null;
-        placeActor(near,'pc',near.line.x[attack.target]);
+        // Check the remaining requirements where the normal step actually ends.
+        // No artificial contact, no second step and no dice or resource changes.
+        placeActor(near,'pc',path.to);
+        const permitted=resolveAttack({...ctx,enc:near},'pc',attack.target,attack.skill,
+            {...options,move:null,checkExceptRange:true});
+        return permitted.illegal ? {refuse:permitted.illegal} : check;
     } else {
         if(check.range.from===check.range.to) return null;
         near.combatants[attack.target].current.band=check.range.need;
@@ -1910,9 +1916,15 @@ export function runCombat(ctx, pcAction) {
             // (.277: the whole phase, in its order, as he chose it)
             const t = enc.trigger;
             const act = pcAction || (t && t.actor === 'pc' && !enc.trigger_done ? (t.phase?.length ? { phase: t.phase }
-                : { kind: 'attack', skill: t.skill, target: t.target, move: t.move, move_target: t.move_target, direction:t.direction??t.implicitDirection, item: t.item, burst: t.burst, field: t.field, crowd: t.crowd, expected_band: t.expected_band }) : null);
+                : { kind: 'attack', skill: t.skill, target: t.target, move: t.move, move_target: t.move_target, direction:t.direction, implicitDirection:t.implicitDirection, item: t.item, burst: t.burst, field: t.field, crowd: t.crowd, expected_band: t.expected_band }) : null);
             if (enc.trigger && enc.trigger.actor === 'pc') enc.trigger_done = true;
             if (!act) return { enc, records, stopped: 'pc_turn' };
+            const held=act.phase?.find(a=>a.kind==='move') || act;
+            if (held.implicitDirection && !held.direction && enc.line) {
+                const way=projectedStep(enc,'pc',held.move || held.dir,null,{state:ctx.state});
+                if (way.illegal || (way.from!==way.to && (way.to>way.from?'right':'left')!==held.implicitDirection))
+                    return {enc,records,stopped:'illegal',illegal:way.illegal || 'The direction changed. Choose a side.'};
+            }
             let result = act.phase ? orderedPhase(ctx, act.phase) : {records:[singlePcAction(ctx, act)]};
             const illegal = result.illegal || result.records[0]?.illegal;
             // N5 B (Mechanikrunde, ENT-421): his declared approach is made when the attack with it is still out of reach

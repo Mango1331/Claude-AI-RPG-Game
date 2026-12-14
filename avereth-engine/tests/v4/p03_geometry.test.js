@@ -221,3 +221,38 @@ test('P03 G10/G13: an old body and an unlocated spectator do not gain scene posi
     assert.ok(!(id in e.line.x) && !(B in e.line.x));
     assert.deepEqual(e.line.x[A],1);
 });
+
+import {reachesThisTurn} from '../../src/combat.js';
+import {Dice} from '../../src/rng.js';
+test('P03 G07: Charge alone, with an ordinary step and beyond both steps',()=>{
+    const s=at(u29,97);
+    s.entities.pc.sheet.skills['warrior.charge']={prof:1,pp:0};
+    const skill='warrior.charge';
+    const enc=initEncounter(s,content,null,{actor:'pc',target:A},[{id:A,side:'hostile'}],'trial',{c:true,preview:true});
+    const trial={enc,state:s,content,c:true,dice:Dice.from(s)};
+    enc.line.x[A]=2; projectBands(enc);
+    const before=structuredClone(enc);
+    assert.ok(attackAction(trial,'pc',A,skill).illegal);
+    assert.deepEqual(enc,before);
+    const sta=enc.combatants.pc.current.sta;
+    const r=attackAction(trial,'pc',A,skill,{move:'closer'});
+    assert.deepEqual([r.move.from,r.move.via,r.move.to,r.band],[0,1,2,'ENGAGED']);
+    assert.equal(sta-enc.combatants.pc.current.sta,8);
+    before.line.x[A]=3;projectBands(before);
+    const far=structuredClone(before);
+    assert.ok(attackAction({...trial,enc:far},'pc',A,skill,{move:'closer'}).illegal);
+    assert.deepEqual(far,before);
+});
+test('P03 GPT-P03-02: MEDIUM cannot reach from four in one step, a nearby ally is a valid retreat reference',()=>{
+    const s=field(6,7),e=s.encounter,id='npc.dole',d=e.combatants[id];
+    d.fixed.actions={[wave.skill]:{prof:1,pp:0}};
+    d.fixed.weapon_family='focus';
+    d.current.mp=100;
+    e.line.x[id]=2;projectBands(e);
+    assert.equal(reachesThisTurn(ctx(s),id,A),false);
+    e.line.x[id]=3;projectBands(e);
+    assert.equal(reachesThisTurn(ctx(s),id,A),true);
+    e.line.x[id]=5;projectBands(e);
+    assert.equal(distance(e,'pc',A),'LONG');
+    assert.equal(moveAction(ctx(s),A,'away',id).to,7);
+});

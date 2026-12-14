@@ -265,7 +265,7 @@ test('B1 1D (U6, GPT-B-03): wolves stealing up on the camp: seen in time by the 
     // no band; the reply's distance is its position line (scene.position), and the fight opens from it
     assert.deepEqual([...new Set(seen.r.events.filter((e) => e.t === 'scene.entered').map((e) => e.d.band))], [null]);
     assert.deepEqual([...new Set(seen.r.events.filter((e) => e.t === 'scene.position').map((e) => e.d.band))], ['SHORT'], 'the reply\'s distance, not a watch\'s minimum');
-    assert.ok(seen.s.encounter.log.filter((l) => l.move).every((l) => l.move.from === 'SHORT'), 'the fight opens at that distance');
+    assert.ok(seen.s.encounter.log.filter((l) => l.move).every((l) => l.move.from === 1 && l.move.to === 0 && l.band === 'ENGAGED'), 'the fight opens at that distance');
 });
 
 test('B1 1D: "unseen" counts only for the danger that cuts a pause short; on a road or in a scene it hides nobody', async () => {

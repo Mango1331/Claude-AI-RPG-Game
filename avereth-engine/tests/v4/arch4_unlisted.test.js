@@ -68,7 +68,7 @@ test('P4-R contract: the planner field, its fields and the words it is checked b
     assert.deepEqual(['the man in the grey cloak', 'Hal', 'two grey wolves', "the smith's apprentice"].map(headNoun), ['man', 'hal', 'wolves', 'apprentice']);
     assert.ok(namedIn('a grey wolf', 'Two wolves slunk out of the ditch.'), 'plural and singular are one word');
     assert.ok(!namedIn('a grey wolf', 'A dog barked somewhere.'));
-    assert.match(PLANNER_VERSION, /-exp-arch4$/);
+    assert.equal(PLANNER_VERSION, 'plan-c0.9-p03');
     assert.match(UNLISTED_RULE, /"here": true\|false/);
 });
 

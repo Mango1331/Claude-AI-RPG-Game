@@ -176,6 +176,13 @@ export function stateRegions(s) {
     const held = objects.filter(pcHeld).map((o) => [o.id, o.name, o.kind, o.qty, o.unit, o.holder]);
     const worldObjects = objects.filter((o) => !pcHeld(o) || o.marks?.length || o.for_quests?.length)
         .map((o) => (pcHeld(o) ? [o.id, o.marks, o.for_quests] : o));
+    // The projected coordinates of bystanders belong to their scene positions.
+    // Every combatant's coordinate, including an inactive one, stays combat-owned.
+    const enc = s.encounter;
+    const positions = Object.entries(enc?.line?.x || {});
+    const spectators = positions.filter(([id]) => !enc.combatants[id]);
+    const combat = spectators.length ? {...enc, line: {...enc.line,
+        x: Object.fromEntries(positions.filter(([id]) => enc.combatants[id]))}} : enc;
     const quests = Object.values(s.quests || {});
     const contracts = quests.filter((q) => q.kind === 'guild_contract');
     return {
@@ -187,8 +194,8 @@ export function stateRegions(s) {
         skills: j([s.skill_defs, s.passive_defs]),
         'pc.location': j([s.scene?.location, s.scene?.place, s.scene?.at, location, at]),
         entities: j([Object.entries(s.entities || {}).filter(([id]) => id !== 'pc'), pcRest]),
-        scene: j([s.scene?.present, s.scene?.positions, s.scene?.awareness, s.scene?.concealed, s.scene?.relevant, s.scene?.threats, s.scene?.since, s.social ?? null,Object.values(s.party?.members || {}).filter(m=>m.lastSeen).map(m=>[m.who,m.lastSeen])]),
-        combat: j([s.encounter, s.pending_combat, s.pending_intents, s.mode]),
+        scene: j([spectators, s.scene?.present, s.scene?.positions, s.scene?.awareness, s.scene?.concealed, s.scene?.relevant, s.scene?.threats, s.scene?.since, s.social ?? null,Object.values(s.party?.members || {}).filter(m=>m.lastSeen).map(m=>[m.who,m.lastSeen])]),
+        combat: j([combat, s.pending_combat, s.pending_intents, s.mode]),
         'quest.delivery': j(contracts.map(q => [q.id, q.deliveries || []])),
         'quest.status': j(contracts.map((q) => [q.id, q.status, q.history])),
         'guild.board': j([s.guild?.boards, contracts.map((q) => q.id)]),

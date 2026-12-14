@@ -253,7 +253,10 @@ test('patch 4 (21, 22, 23): a group fight pays each kill once, loots each body o
     for (let n = 0; n < 6 && g.state().encounter; n++) {
         const b = g.state().encounter.combatants[W[1]];
         if (!b.current.defeated) await say(g, '*i flame lance it*', LANCE(W[1]));
-        else await say(g, '*i back away*', { type: 'move', dir: 'away', target: null, quote: 'i back away' });
+        else if (g.state().encounter.combatants[W[2]].current.band === 'LONG') {
+            // At LONG he cannot step back again. Let the fleeing wolf take its final turn.
+            await say(g, '*i hold my ground*', { type: 'activity', kind: 'wait', what: null, minutes: null, until: null, quote: 'i hold my ground' });
+        } else await say(g, '*i back away*', { type: 'move', dir: 'away', target: null, quote: 'i back away' });
         ended = outcome(g).ended || ended;
         await g.reply('The fight goes on.', { expected: {}, deltas: [] });
     }

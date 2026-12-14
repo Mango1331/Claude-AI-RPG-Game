@@ -66,14 +66,15 @@ test('reference: the four quick runs replay exactly as the reference, from whole
 });
 
 test('reference: the Batch16 sale (record 78) is part of the reference as the current engine books it', () => {
-    // .126 stored the clerk's 17 cp bid as an offer; since .144 (finance S2, reviewed in the archived chain as "finance 144
-    // price open") a bid without a binding total books nothing: the goods and the coin stay, the player reads PRICE OPEN
-    // and the narrator a PRICE CONTRACT correction
+    // D3-price (.289), audited at 2e38a8bd: “17 gold for everything” binds the
+    // total of the bid. No sale, transfer or payment until Alaric agrees.
     const out = reference.runs['b16-rogue-sale'].cases['b16-rogue-sale#78'];
-    assert.ok(!out.events.some((e) => ['offer.created', 'transaction.completed', 'coin.changed', 'object.moved'].includes(e.t)), 'nothing is sold or bought');
-    assert.deepEqual(out.rejected.map((r) => [r.type, r.rule]), [['bid', 'offer']]);
-    assert.ok(out.system.some((x) => x.startsWith('PRICE OPEN') && x.includes('4 F-Rank Otterhound Pelt, 9 F-Rank Otterhound Fang')));
-    assert.ok(out.corrections.some((x) => x.startsWith('PRICE CONTRACT')));
+    assert.ok(!out.events.some(e => ['transaction.completed', 'coin.changed', 'object.moved'].includes(e.t)));
+    const offers = out.events.filter(e => e.t === 'offer.created').map(e => e.d.offer);
+    assert.equal(offers.length, 1);
+    const [bid] = offers;
+    assert.deepEqual([bid.bid, bid.status, bid.price_gold], [true, 'open', 17]);
+    assert.deepEqual(bid.lines.map(l => [l.what, l.qty]), [['F-Rank Otterhound Pelt', 4], ['F-Rank Otterhound Fang', 9]]);
 });
 
 test('A1: only the named diagnostic fields are ignored; every other difference is reported', () => {

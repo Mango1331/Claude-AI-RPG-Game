@@ -91,7 +91,7 @@ test('c.6.6.7 A (.277 R2-05): among four aware hounds his Arcane Burst waits for
     assert.match(o.started.reason, /the trigger action waits for Alaric's Turn/);
     assert.equal(enc.order.at(-1), 'pc', 'the hounds are quicker (Initiative 12-14 against his 7)');
     assert.deepEqual(before(o), enc.order.slice(0, -1), 'every hound ahead of him acts first, in the order');
-    for (const id of [C, D]) assert.equal(o.records.find((r) => r.actor === id).move?.from, 'SHORT', `${id} closes in its Turn before his`);
+    for (const id of [C, D]) assert.equal(o.records.find((r) => r.actor === id).move?.from, 1, `${id} closes in its Turn before his`);
     const mine = pcRecords(o);
     assert.equal(mine.length, 1, 'one action of his in Round 1');
     const first = mine[0];
@@ -124,7 +124,7 @@ test('c.6.6.7 A2 (.277 R2-05): when he is the quicker, his burst comes first in 
     assert.deepEqual(struckBy(o.records[0]), [A, B].sort(), 'exactly the two in reach on his Turn');
     for (const id of [C, D]) {
         const own = o.records.filter((r) => r.actor === id);
-        if (own.length) assert.equal(own[0].move?.from, 'SHORT', `${id} was at SHORT when he cast`);
+        if (own.length) assert.equal(own[0].move?.from, 1, `${id} was at SHORT when he cast`);
     }
     assert.equal(pcRecords(o).length, 1);
 });
@@ -206,7 +206,7 @@ test('c.6.6.7 E (.277 R2-05): a step combined with the burst is taken with it on
     assert.equal(first.actor, 'pc');
     assert.ok(!first.first_strike);
     assert.ok(first.move, 'the step is part of his action');
-    assert.deepEqual(struckBy(first), [A, B, C].sort(), 'ENGAGED after his one-band step; D was at MEDIUM');
+    assert.deepEqual(struckBy(first), [B, C].sort(), 'he leaves A at 0 and reaches B and C at 1, D stays at 2');
     // slower than the hounds (the live sheet): they close first; on his Turn the step and the burst together, once
     const k = hounds({ [A]: 'ENGAGED', [B]: 'SHORT', [C]: 'SHORT', [D]: 'MEDIUM' });
     const mp = k.state().entities.pc.sheet.mp;
@@ -214,7 +214,8 @@ test('c.6.6.7 E (.277 R2-05): a step combined with the burst is taken with it on
     const o = outcomeOf(k);
     const mine = pcRecords(o);
     assert.equal(mine.length, 1);
-    assert.ok(mine[0].move, 'the step he chose, taken on his Turn');
+    assert.equal(mine[0].move, undefined, 'the hounds have already closed, no zero-length step');
+    assert.deepEqual(struckBy(mine[0]), [A, B, C, D].sort(), 'all four at contact when he casts');
     assert.equal(mine[0].cost.amount, 14);
     assert.equal(k.state().entities.pc.sheet.mp, mp - 14);
     const engaged = Object.entries(k.state().scene.positions).filter(([id, p]) => [A, B, C, D].includes(id) && p.band === 'ENGAGED').map(([id]) => id);
@@ -380,7 +381,7 @@ test('c.6.6.7 P2: the narrator reads each hound\'s step before its bite, in orde
     await say(g, '*i arcane burst*', BURST);
     const u = g.chat.findLastIndex((m) => m.is_user);
     const block = turnBlock(g.chat, u, content).context.text;
-    assert.match(block, /Feral Hound C: first moves SHORT -> ENGAGED \(now ENGAGED\), then Bite -> Alaric/);
+    assert.match(block, /Feral Hound C: first moves 1 -> 0 \(now ENGAGED\), then Bite -> Alaric/);
     const stand = block.split('\n').find((l) => l.startsWith('- Where everyone stands after these steps'));
     assert.ok(stand, block);
     assert.match(stand, /Feral Hound C ENGAGED/);

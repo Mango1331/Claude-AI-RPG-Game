@@ -94,7 +94,7 @@ test('161 original User01 explicit LONG is mapped away from its known MEDIUM tar
     assert.equal(m.intent.move, 'away'); assert.deepEqual(s, saved);
     const t = playerTurn(s, content, f.retreat.input, { c: true, intent: m.intent });
     assert.ok(!t.outcome.records.some(r => r.actor === 'pc' && r.move?.dir === 'closer'));
-    assert.deepEqual(t.outcome.records.find(r => r.actor === 'pc').after_move, { dir: 'away', change: 'Glimmer Queen MEDIUM -> LONG' });
+    assert.deepEqual(t.outcome.records.find(r => r.actor === 'pc').after_move, { dir: 'away', focus: m.intent.target, from: 0, to: -1, change: '0 → -1' });
     assert.ok(t.outcome.records.filter(r => r.actor === 'pc').length <= 2);
 });
 test('161 an unnamed or unknown target keeps ordinary direction/clarification without fabricated range', () => {

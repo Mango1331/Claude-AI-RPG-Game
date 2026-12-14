@@ -460,7 +460,7 @@ export function recordLine(state, r, name = (id) => fightLabel(state, id), conte
         const parts = [];
         // Prototype C (4.3.0-c.6.6.7, live: Hounds C and D closed SHORT -> ENGAGED before biting and were still told in
         // the den): a step before the attack is told first, in its order, with where it ends
-        const before = content && r.move?.from && r.move?.to ? ` first moves ${r.move.from} -> ${r.move.to} (now ${r.move.to}), then` : '';
+        const before = content && r.move?.from != null && r.move?.to != null ? ` first moves ${r.move.from} -> ${r.move.to} (now ${r.band ?? r.move.to}), then` : '';
         if (r.move && !before) parts.push(`moves ${r.move.from} -> ${r.move.to}`);
         // 4.3.0-c.6.6.5 (live 15.10.2026: the Mage's Basic Attack, a magical bolt at MEDIUM, was told as a staff blow after
         // walking around the roots): what kind of attack it is and that a ranged one leaves him where he stands

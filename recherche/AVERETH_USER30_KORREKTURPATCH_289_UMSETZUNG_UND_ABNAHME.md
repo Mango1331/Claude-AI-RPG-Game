@@ -1,6 +1,6 @@
 # Avereth – User30-Korrekturpatch .289: Umsetzung und interne technische Abnahme
 
-**Stand 14.12.2026 · Experiment `.289` auf `experiment/287-architecture-simplification`.**
+**Stand 14.12.2026 · Experiment `.289` auf `experiment/287-architecture-simplification`, mit den Restkorrekturen nach dem unabhängigen GPT-Codereview (§13).**
 
 Grundlage:
 - die abgeschlossenen User30-Reviews [Abschlussreview](../testrun_10b/user-20261213-083903-288/ABSCHLUSSREVIEW.md), [Claude-Gesamtprüfung](../testrun_10b/user-20261213-083903-288/CLAUDE_ABSCHLUSSREVIEW.md) und [GPT-Gegenreview](../testrun_10b/user-20261213-083903-288/GPT_GEGENREVIEW_CLAUDE.md);
@@ -14,7 +14,7 @@ Umgesetzt sind A1–A4, die einfachen B-Korrekturen B1 und B3–B7 einschließli
 |---|---|
 | implementiert | ja: AP1–AP6 |
 | intern technisch geprüft | ja, mit den in §6–§8 genannten bestehenden Abweichungen |
-| unabhängig abgenommen | **nein**: GPT-Gegenreview steht aus (§10) |
+| unabhängig geprüft | GPT-Codereview: AP1–AP6 angenommen, drei Restbefunde GPT-U30-01 bis -03 bestätigt und korrigiert (§13); **kurze GPT-Abschlussprüfung der Restkorrekturen steht aus** |
 | für Spieltests freigegeben | **nein**: die Freigabe liegt allein beim Nutzer |
 
 Kein Merge in die reguläre Entwicklungslinie. Keine Installation im persönlichen SillyTavern. Keine kostenpflichtigen Modellanfragen: alle Nachweise sind offline oder Mock.
@@ -27,7 +27,8 @@ Kein Merge in die reguläre Entwicklungslinie. Keine Installation im persönlich
 |---|---|---|
 | Start (AP0-Basis) | [`a4274641`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/a4274641cf237beeb6bddd2138c766fb69489767) | User29-Patch .288 mit Restkorrekturen; Engine `4.3.0-c.6.6.288`. Remote-HEAD vor Beginn geprüft: gleich dem erwarteten Startcommit. |
 | Produktendstand | [`8166f07d`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/8166f07de35a8a48736c6810e3b5754eff75ab52) | letzte Änderung an `src`, `content`, `index.js` und `manifest.json` (Version .289) |
-| Experiment-Endstand | [`1d47e23a`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/1d47e23ad5d1fa85283fdd6394ff36963d194be3) | Revisionstest der Gruppenjagd und Dokumentation; nach dem Produktendstand nur Tests und Dokumentation |
+| Experiment-Endstand vor dem Codereview | [`1d47e23a`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/1d47e23ad5d1fa85283fdd6394ff36963d194be3) | Revisionstest der Gruppenjagd und Dokumentation; nach `8166f07d` nur Tests und Dokumentation |
+| **Experiment- und Produktendstand** | [`9bef629d`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/9bef629d216704946edf94c91f113906797ae87b) | Restkorrekturen GPT-U30-01 bis -03 (§13); Engine weiter `4.3.0-c.6.6.289` |
 | Replay-Referenz | `b7e4dc9a` | unverändert; kein `--rebase` |
 | `main` vor diesem Bericht | `d7ce2453` | GPT-Gegenreview User30 |
 
@@ -64,6 +65,7 @@ Alle Commits sind regulär gepusht. Der Remote-HEAD wurde vor jeder Änderung un
 | [`8166f07d`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/8166f07d) | Abschluss | Version .289, Replay-Annahmen, ST-Haken |
 | [`1b63eedf`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/1b63eedf) | Abschluss | B3-Folgen in zwei Replay-Tests |
 | [`1d47e23a`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/1d47e23ad5d1fa85283fdd6394ff36963d194be3) | Abschluss | Revisionstest Gruppenjagd, Dokumentation |
+| [`9bef629d`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/9bef629d216704946edf94c91f113906797ae87b) | Restkorrekturen | GPT-U30-01 Handelszustimmung, GPT-U30-02 Einzelreferenzen der Gruppenjagd, GPT-U30-03 getrennte menschliche Gruppen (§13) |
 
 ## 4. Änderungen je Paket
 
@@ -251,6 +253,8 @@ Alle Läufe fanden ausschließlich in der markierten Sandbox `/tmp/avereth-st-sa
 
 ## 10. Prüfpunkte für den GPT-Gegenreview
 
+*Nachtrag:* Der GPT-Codereview hat AP1–AP6 angenommen und drei Restbefunde benannt (§13). Die Prüfpunkte für die Abschlussprüfung der Restkorrekturen stehen in §13.
+
 1. **B3-Buchstaben im Kampf (R1):** In einem laufenden Kampf gilt die Bezeichnung des Kampfbeginns, außerhalb des Kampfes die Buchstabierung „im Spiel“ (lebend, hier oder im Kampf). Bitte prüfen, ob ein Kampf, der neue Teilnehmer aufnimmt (Verstärkung, `more`), Bezeichnungen doppelt vergeben kann (`sceneHandle` fight-Zweig, `combat.js assignLabels`).
 2. **A3 Zustimmungszuordnung:** `consentTarget` nach Gegenüber und Gesamtpreis, `null` nur bei offenem Angebot hier, Rückfrage bei mehreren. Preis allein ist nie Zustimmung. `lotOnTable` bindet „whole lot“ an die Waren vor dem Käufer.
 3. **A2 Gruppenbildung:** `foeGroup` nur bei sichtbarer Bedrohung mit Zahl, mitgezählte Anwesende, `group_unclear` statt Vervielfachung. `heron-250#120` als natürliche Folge von `foesTogether` (§7).
@@ -267,7 +271,7 @@ Alle Läufe fanden ausschließlich in der markierten Sandbox `/tmp/avereth-st-sa
 
 Nur nach ausdrücklicher Nutzerfreigabe; hier wurde nichts installiert. Eine technische Abnahme ersetzt diese Freigabe nicht.
 
-- **Build:** `experiment/287-architecture-simplification` am Experiment-Endstand `1d47e23a` (Produkt `8166f07d`), Engine `4.3.0-c.6.6.289`. Den Ordner `avereth-engine/` vollständig ersetzen; den Installations-SHA beim Test festhalten.
+- **Build:** `experiment/287-architecture-simplification` am Endstand `9bef629d` (mit den Restkorrekturen, §13), Engine `4.3.0-c.6.6.289`. Den Ordner `avereth-engine/` vollständig ersetzen; den Installations-SHA beim Test festhalten.
 - **Narratorkarte:** unverändert `Contract revision: 4.3.0-c.6.6.288`. Eine Karte mit dem Vertrag von .288 bleibt aktuell. Preset und Lorebook v0.15 sind unverändert.
 - **Neue Kampagne** (Nutzerentscheidung), keine Migration.
 - **XP-Faktor 1,5:**
@@ -299,3 +303,101 @@ Nur nach ausdrücklicher Nutzerfreigabe; hier wurde nichts installiert. Eine tec
 - **Keine B-Korrektur wurde wegen Umbauumfangs zurückgestellt.** B2 ist in AP4 als Gruppenjagd umgesetzt, die Claude-Variante B2 bewusst nicht (§2).
 - **Beobachtungen ohne Auftrag** (aus dem Review, unverändert): C30-13 Kreaturen aus Spuren, C30-14 Müller/P19, C30-15 Erinnerung aus falscher Prämisse, C30-20 Garrick-Rang, C30-24 Latenz.
 - **Der XP-Faktor** ist eine Testeinstellung ohne HUD-Anzeige und keine Balanceänderung.
+
+## 13. Restkorrekturen nach dem unabhängigen GPT-Codereview
+
+Der GPT-Codereview nahm die Umsetzung AP1–AP6 an und benannte drei gezielte Restbefunde. Alle drei habe ich reproduziert und am Stand `1d47e23a` mit Rot-Tests belegt. Die Korrektur ist [`9bef629d`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/9bef629d216704946edf94c91f113906797ae87b), Remote-HEAD nach dem Push geprüft. Unverändert sind:
+- AP1, AP5 und AP6;
+- die Balance;
+- Prompts sowie Extraktor- und Deltavertrag;
+- die Engineversion `4.3.0-c.6.6.289`.
+
+### 13.1 GPT-U30-01 – Handelszustimmung
+
+**Reproduziert** auf dem User30-Präfix am Hart-&-Hide-Tresen, Gesamtgebot 52 Gold für elf Warenposten. „Deal, but I keep the bones.“ verkaufte alle elf Posten mit den Knochen, auf 4 von 5 Zustimmungswegen:
+- ohne Angebot;
+- ohne Angebot, aber mit gewählten Fleischpositionen;
+- Angebot genannt, keine Positionen;
+- Verkauf, der keine Ware nennt.
+
+Nur „Angebot und Positionen“ fragte nach. Weitere Befunde:
+- „Deal, but only five of the fangs.“ auf „20 Gold für zehn Fänge“ verkaufte auf allen drei Wegen alle zehn.
+- Eine gewählte Position eines Verkaufsangebots („Deal, I'll take the tanning salt“) ging ohne Angebots-ID verloren; die Engine fragte nach.
+- `lotOnTable` machte aus „Thirty gold for the whole lot“ für die eben aufgelegten Felle Felle plus das ältere, eigenständige Knochengebot derselben Händlerin.
+
+**Ursachen:**
+- `consentTarget` (neu in .289) ersetzte die Positionen des Schritts durch die Zuordnung; der `sell`-Weg setzte Positionen und Zahl auf null.
+- `acceptBid` las Zurückbehaltenes und kleinere Mengen nur, wenn Zeilen mitkamen. Dieser Teil ist **älter als .289**; der Weg „Angebot genannt, keine Positionen“ verkaufte schon vorher das ganze Los.
+- `lotOnTable` (neu in .289) nahm jedes ältere offene Gebot des Käufers hier und Verkaufsschritte früherer Züge auf.
+
+**Korrektur:**
+- Die Zuordnung behält Positionen und Zahl des Schritts. Bei einem nur im Ganzen bepreisten Gebot gilt dieselbe Regel wie in `acceptBid`: Seine Worte halten einen Teil zurück; mitkopierte IDs bleiben keine Wahl.
+- Neues `bidPart` liest aus seinen Worten:
+  - Zurückbehaltenes: keep, except, but not, apart from, without, leave out, stay with me;
+  - „only/just“;
+  - Stückzahlen vor einer Ware. Eine Zahlwortfolge gilt als eine Zahl.
+- `acceptBid` verkauft nie Zurückbehaltenes. Ein Teil eines nur im Ganzen bepreisten Loses ergibt „NOT SOLD“ mit dem Hinweis, dass der Käufer einen neuen Preis nennen kann. Wer alles zurückbehält, verkauft nichts.
+- `lotOnTable` ergänzt nur mit älteren Geboten für Waren dieses Preises (dasselbe Los neu bepreist, C30-A3 M196 bleibt) und mit Verkaufsschritten dieses Zugs.
+
+**Gegenproben grün auf beiden Ständen:**
+- „Deal.“ verkauft das Gesamtlos einmal.
+- Eine mitkopierte Zeilen-ID ist keine Wahl.
+- „Deal, 42 gold, but I keep the bones“ wählt zwischen zwei Alternativen die Fleischseite, die Knochen bleiben.
+- Ohne Wahl unter zwei Positionen fragt die Engine nach.
+
+### 13.2 GPT-U30-02 – Einzelreferenzen der Gruppenjagd
+
+**Reproduziert** (M143 mit Dreiergruppe, `world.js` Zweig `creature.new` des Suchfunds). Drei Kreaturenzeilen mit eigenen Positionen und Aufmerksamkeit für die drei Goblins wurden alle an `found[0]` gebunden, auch die Zeile mit der konkreten ID des dritten:
+- LONG und SHORT gingen beide an Goblin E; F und G blieben MEDIUM.
+- Die Aufmerksamkeit des Schläfers wurde gegen Goblin E abgelehnt.
+
+**Korrektur:**
+- Eine Zeile mit der ID eines Mitglieds ist dieses Mitglied, wo immer sie steht; sie ist vorab reserviert.
+- Eine Einzelzeile nimmt das erste Mitglied, das noch keine Einzelzeile benannt hat.
+- Eine Zeile für mehrere nimmt zuerst die noch nicht benannten.
+- Eine weitere Einzelzeile, wenn alle schon benannt sind, benennt niemanden (`group_unclear`).
+
+Es entsteht nie ein weiteres Tier. Eine Zeile für alle drei bewegt weiter alle drei; mehr als gefunden bleibt die Rückfrage.
+
+### 13.3 GPT-U30-03 – Getrennte menschliche Gruppen
+
+**Reproduziert** (M117, PULSE-Gefahrenfenster offen, eine Antwort mit „three toll-men“ und „four poachers“). Es entstanden 4 Personen statt 7: Die Poachers-Zeile zählte die eben erzeugten Toll-Men unter ihre vier, und `foesTogether` legte alle in eine Gruppe. Mit Anführer und einer Einzelzeile „the poacher with the loaded crossbow“ ging die Armbrust an einen Toll-Man.
+
+**Korrektur:**
+- Gruppenzeilen einer Antwort mit verschiedener Art zählen einander nicht mit.
+- Eine Einzelzeile wird bei mehreren noch nicht unterschiedenen Gruppen der Gruppe ihrer Art zugeordnet, sonst `group_unclear` (niemand neu).
+- Eine Verstärkung (`more`) schließt sich bei mehreren Gruppen der Gruppe ihrer Art an, bei nur einer Gruppe wie bisher dieser.
+- Am Ende der Antwort ist jede Gruppenzeile eine eigene Gruppe. Ein Kampf mit einem Toll-Man umfasst die drei Toll-Men, nicht die Poachers.
+
+**Unverändert:** der Banditenfall C30-08 (Anführer zählt unter die sechs), eine erneut genannte Gruppe sowie Verstärkungen bei einer Gruppe (AP2-Tests grün). Bewusst **nicht** geändert: Eine Gruppe aus einem früheren Zug wird weiter mitgezählt, wenn eine spätere Zeile sie ohne `more` erneut nennt, auch mit anderem Wort („the men“). So entsteht keine Doppelanlage; eine wirklich neue zweite Gruppe in einem späteren Zug braucht wie bisher `more` oder eine eigene Zeile derselben Antwort.
+
+### 13.4 Tests und Abnahme
+
+| Datei | Tests | rot an `1d47e23a` |
+|---|---|---|
+| `tests/v4/user30_gpt_rest_trade.test.js` | 6 | 4; die Gegenprobe ist auf beiden Ständen grün, der Einheitstest gilt dem neuen `bidPart` |
+| `tests/v4/user30_gpt_rest_world.test.js` | 6 | 6 (3 × U30-02, 3 × U30-03) |
+
+- **Revision:** Jeder Test prüft das Neuladen aus JSON auf denselben Zustand mit gültiger Validierung.
+- **Gezielte Regression:** Handel, Jagd/Kreaturen und Personen/Gruppen sowie alle User30-Dateien, 184 Dateien: **2123/2123**.
+- **In der Prüfung gefunden und behoben:**
+  - Der neue Gruppenhelfer `kindOf` verdeckte in `applyWorld` den gleichnamigen Import und brach `soughtHere`. Das waren 5 rote Tests in `patch_prebatch99` und `r285_planner_contract`, außerhalb der ersten gezielten Auswahl. Der Helfer heißt jetzt `foeKind`. Wegen dieses Fundes lief das Release-Profil einmal vollständig.
+  - Ein Zwischenstand öffnete Batch `b17-rogue#163`: „I accept Doss's offer of 65 gold for the twenty-seven plates“ las nur „seven“ und verweigerte den Verkauf. Behoben, als Einheitstest gesichert.
+- **`npm run test:release`:** **4893/4893** Tests in 537 Dateien (4881 + 12 neue), nichts übersprungen. Die Korpusvergleiche melden weiter FEHLER, nur wegen der bestehenden offenen Fälle.
+- **Batch:** 704 abweichend, 447 angenommen, **257 offen** – dieselben IDs und Detailzeilen wie an `1d47e23a`. Die Restkorrekturen ändern **0 von 2235** Fällen.
+- **Modern:** Ausgabe zeilengleich mit `1d47e23a` (19 offen plus bekannter Fehlerfall `vale-242#34`). Im Audit (`AVERETH_REPLAY_AUDIT`) ist **0 von 298** Fällen in Ausgabe, Welt oder Ereignissen verschieden.
+- **SillyTavern:** nicht erneut ausgeführt. Die Änderungen betreffen weder HUD noch Host, und der HUD-Handelsweg (`hudTrade`) ist unverändert. Die Läufe aus §8 gelten für die Oberfläche weiter.
+
+### 13.5 Prüfpunkte für die kurze GPT-Abschlussprüfung
+
+1. **`bidPart` (trade.js):** Die Wortregeln sind bewusst eng; nur benannte Waren zählen, Wörter ohne Ware ändern nichts („keep the change“). Bitte prüfen:
+   - Fehlauslösungen auf übliche Zustimmungen;
+   - eine Mengenangabe in einem Zurückbehalten-Satz („I keep three of the fangs“ verkauft sieben, bei nur im Ganzen bepreistem Gebot eine Rückfrage).
+2. **`offer.accept`-Zuordnung:** Positionen des Schritts bleiben, bei nur im Ganzen bepreisten Geboten nur mit Teilworten. Die Rückfrage bei mehreren offenen Dingen hier (Gebot und Verkaufsangebot desselben Händlers) bleibt unverändert.
+3. **`lotOnTable`:** Ältere Gebote nur bei gemeinsamer Ware; Verkaufsschritte nur dieses Zugs.
+4. **Jagdgruppe:** Reservierung per ID (`ref` oder `id`) über die ganze Antwort; `group_unclear` statt Bindung an ein zufälliges Mitglied.
+5. **Personengruppen:**
+   - Die Art ist das letzte Wort der Rolle im Singular (`singularPerson`).
+   - Bei verschiedenen Wörtern für dieselbe Gruppe in einer Antwort entstehen zwei Gruppen. Das bleibt eine Grenze; mit Gruppen aus früheren Zügen gilt die bisherige Mitzählung.
+   - Reihenfolge-Grenze: Steht eine Einzelzeile (Anführer) **nach** der ersten von zwei Gruppenzeilen, wird sie wie bisher dieser Gruppe zugeordnet.
+

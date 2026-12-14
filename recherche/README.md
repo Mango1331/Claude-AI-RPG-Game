@@ -6,7 +6,7 @@ Wegweiser zu Berichten, nicht zweite Statusdatei. Aktuelle Arbeiten und Freigabe
 
 | Etappe | Quellen |
 |---|---|
-| User30-Korrekturpatch .289 (Experiment), 14.12.2026 | [Umsetzung und interne technische Abnahme, Prüfpunkte für GPT, Vorbereitung des nächsten Tests](AVERETH_USER30_KORREKTURPATCH_289_UMSETZUNG_UND_ABNAHME.md) · [User30-Originale und Reviews](../testrun_10b/user-20261213-083903-288/README.md) |
+| User30-Korrekturpatch .289 (Experiment), 14.12.2026 | [Umsetzung und interne technische Abnahme, Restkorrekturen nach GPT-Codereview (§13), Vorbereitung des nächsten Tests](AVERETH_USER30_KORREKTURPATCH_289_UMSETZUNG_UND_ABNAHME.md) · [User30-Originale und Reviews](../testrun_10b/user-20261213-083903-288/README.md) |
 | User29-Verbesserungspatch .288 (Experiment), 13.12.2026 | [Umsetzung, interne Abnahme, GPT-Review und Restkorrekturen](AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md) · [Fachplan P01–P35 (P03 zurückgestellt)](AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md) · [User29-Originale und Reviews](../testrun_10b/user-20261212-092111-287/README.md) |
 | User28, N10.1, 12.12.2026 | [Originale und GPT-/Claude-Reviews](../testrun_10b/user-20261212-025145-287/README.md) |
 | N10/N10.1, Suche und PER | [Umsetzung und gezielte Abnahme](AVERETH_N10_JAGDSUCHE_UND_PER.md) |

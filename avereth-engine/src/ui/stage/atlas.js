@@ -22,7 +22,7 @@ function button(cls, name, click, title) {
 
 // UI II. The window owns the measurement, the port owns scrolling. Never use
 // changing scrollbar dimensions as input to the layout or the user's zoom.
-function connections(dungeon, pos) {
+function connections(dungeon, { pos, width, compact }) {
     const svg = name => document.createElementNS('http://www.w3.org/2000/svg',name);
     const layer = svg('svg');
     layer.setAttribute('aria-hidden','true');
@@ -34,13 +34,21 @@ function connections(dungeon, pos) {
         const g = svg('g');
         g.setAttribute('class',edge.blocked ? 'is-barred' : back ? 'is-return' : '');
         // Elbows stay outside the room label. Only observed links get strokes.
-        const side = x < Math.max(...[...pos.values()].map(point=>point[0]))/2 ? -1 : 1;
-        const elbow = x + side * Math.min(94,x*.85);
+        const reach = compact ? 70 : 99;
         let d = `M${x} ${y}L${u} ${v}`;
         let mx = (x+u)/2, my = (y+v)/2;
+        let angle = Math.atan2(v-y,u-x)*180/Math.PI;
         if (x===u) {
-            mx = elbow;
-            d = `M${x} ${y}H${elbow}V${v}H${u}`;
+            mx = x + (x<width/2 ? -1 : 1) * reach;
+            d = `M${x} ${y}H${mx}V${v}H${u}`;
+        } else if (y!==v) {
+            // Level change after an incomplete row. Pass through the gap
+            // under the last chamber rather than crossing its name.
+            const elbow = (y<v ? x : u) + (y<v ? 1 : -1)*Math.sign(u-x)*reach;
+            my = Math.max(y,v) - (compact ? 62 : 83);
+            mx = ((y<v ? u : x)+elbow)/2;
+            angle = u>x ? 0 : 180;
+            d = y<v ? `M${x} ${y}H${elbow}V${my}H${u}V${v}` : `M${x} ${y}V${my}H${elbow}V${v}H${u}`;
         }
         for (const cls of ['bed','floor','pavers','trace']) {
             const line = svg('path');
@@ -51,7 +59,7 @@ function connections(dungeon, pos) {
         if (edge.blocked || edge.oneWay) {
             const sigil = svg('path');
             sigil.setAttribute('d',edge.blocked ? 'M-4 -9V9M4 -9V9' : 'M-6 -9L5 0 -6 9');
-            sigil.setAttribute('transform',`translate(${mx} ${my}) rotate(${Math.atan2(v-y,u-x)*180/Math.PI})`);
+            sigil.setAttribute('transform',`translate(${mx} ${my}) rotate(${angle})`);
             g.append(sigil);
         }
         layer.append(g);
@@ -98,10 +106,10 @@ export function mountAtlas(container, api) {
     const path = id => ancestry(model,id);
     const get = id => entries.get(id);
     const title = id => get(id)?.name || 'Welt';
-    const inVault = () => dungeon && scope === dungeon.id;
-    const canOpen = p => p && (p.children.length || p.id === dungeon?.id) && p.id !== scope;
+    const inVault = () => model.charts.has(scope);
+    const canOpen = p => p && (p.children.length || model.charts.has(p.id)) && p.id !== scope;
     const who = p => p.here ? 'Hier' : p.visited ? 'Besucht' : p.reported ? 'Hinweis' : 'Bekannt';
-    const kind = p => p.room?.gate ? 'Eingang' : p.room?.level != null ? `Ebene ${p.room.level}` : p.type;
+    const kind = p => p.room?.gate ? (inVault() ? 'Eingang' : p.type) : p.room?.level != null ? `Ebene ${p.room.level}` : p.type;
     const below = (p,id) => path(id).includes(p.id);
     const quests = [...entries.values()].flatMap(p=>p.quests.map(q=>({ q,p })));
     const home = button('at-home','◎ Mein Ort',()=>locate(here));
@@ -130,8 +138,13 @@ export function mountAtlas(container, api) {
         const b = button('at-shortcut',label,()=>open && get(id).children.length ? enter(id) : locate(id),label+' · '+title(id));
         links.append(b);
     }
-    const showGoals = () => shortcuts.targets.length === 1 ? locate(shortcuts.targets[0]) : selectTab('Ziele');
-    if (shortcuts.targets.length) links.append(button('at-objective',shortcuts.targets.length===1 ? '✦ Ziel' : '✦ Ziele',showGoals));
+    if (shortcuts.targets.length===1) {
+        const [target] = shortcuts.targets;
+        const label = get(target).quests.some(q=>q.label==='Abgabe') ? '✦ Abgabe' : '✦ Ziel';
+        links.append(button('at-objective',label,()=>locate(target),label+' · '+title(target)));
+    } else if (shortcuts.targets.length) {
+        links.append(button('at-objective','✦ Ziele',()=>selectTab('Ziele')));
+    }
     if (model.goal) links.append(button('at-shortcut','➳ Reise',()=>locate(model.goal),'Reiseziel · '+title(model.goal)));
 
     function pathBar() {
@@ -166,6 +179,7 @@ export function mountAtlas(container, api) {
     }
     function capture() {
         return { selected,scope,tab,sheet,query:search.value,x:port.scrollLeft,y:port.scrollTop,top:pane.scrollTop,
+            caret:document.activeElement===search ? [search.selectionStart,search.selectionEnd] : null,
             expanded:[...pane.querySelectorAll('details')].map(e=>e.open) };
     }
     const valid = snap => !!snap && (!snap.selected || entries.has(snap.selected)) && (!snap.scope || entries.has(snap.scope));
@@ -179,6 +193,7 @@ export function mountAtlas(container, api) {
         port.scrollTop = snap.y;
         [...pane.querySelectorAll('details')].forEach((el,i)=>{ if (snap.expanded[i]!=null) el.open = snap.expanded[i]; });
         pane.scrollTop = snap.top;
+        if (snap.caret) { search.focus({preventScroll:true}); search.setSelectionRange(...snap.caret); }
     }
     function bookmark() {
         if (diagram) trail.push(capture());
@@ -195,7 +210,9 @@ export function mountAtlas(container, api) {
     function locate(id) {
         bookmark();
         selected = id;
-        scope = get(id)?.room && dungeon ? dungeon.id : get(id)?.parent || null;
+        const p = get(id);
+        const inside = p?.room && (!p.room.gate || id===dungeon?.id || id===scope);
+        scope = inside ? p.room.vault : p?.parent || null;
         sheet = atlasPage(cards(),selected);
         selectTab('Ort');
         draw(true);
@@ -213,7 +230,7 @@ export function mountAtlas(container, api) {
         }
     }
     function cards() {
-        return inVault() ? [...entries.values()].filter(p=>p.room) : (get(scope)?.children || model.roots).map(get);
+        return inVault() ? [...entries.values()].filter(p=>p.room?.vault===scope) : (get(scope)?.children || model.roots).map(get);
     }
     function showPage(offset) {
         bookmark();
@@ -287,7 +304,7 @@ export function mountAtlas(container, api) {
         map.style.width = `${diagram.width}px`;
         map.style.height = `${diagram.height}px`;
         if (inVault()) {
-            map.append(connections(dungeon,diagram.pos));
+            map.append(connections(model.charts.get(scope),diagram));
             for (const { y,level } of diagram.bands) {
                 const band = block('at-band','Ebene '+level);
                 band.style.top = `${y}px`;
@@ -305,7 +322,7 @@ export function mountAtlas(container, api) {
             next.disabled = sheet+1===diagram.pages;
             legend.append(prev,mark('',`${sheet+1} / ${diagram.pages}`),next);
         }
-        legend.append(mark('',inVault() ? 'Gold · Rückweg   /   ‖ versperrt   /   > Einbahnweg' : 'Illustration · Lage und Wege schematisch'));
+        legend.append(mark('',inVault() ? (scope===dungeon?.id ? 'Gold · Rückweg' : 'Bekannte Räume')+'   /   ‖ versperrt   /   › Einbahnweg' : 'Illustration · Lage und Wege schematisch'));
         scale();
         if (!keep) center();
     }
@@ -329,16 +346,17 @@ export function mountAtlas(container, api) {
         pane.append(button('at-link',`✦ ${q.label} · ${q.title} ›`,() => api.open('quests',q.id)));
     }
     function ways(p) {
-        const ways = dungeon.edges.filter(e => e.from === p.id || e.to === p.id);
+        const chart = model.charts.get(scope);
+        const ways = chart.edges.filter(e => e.from === p.id || e.to === p.id);
         if (ways.length) pane.append(block('at-heading','Bekannte Verbindungen'));
         for (const e of ways) {
             const out = e.from === p.id;
             const label = e.blocked ? 'Versperrt · '+e.blocked : e.oneWay ? (out ? 'Nur hin' : 'Nur von dort') : 'Beidseitig';
             pane.append(item(out ? e.to : e.from, e.oneWay ? (out ? '→' : '←') : '↔', label));
         }
-        if (dungeon.back.length > 1) {
+        if (chart.back.length > 1) {
             pane.append(block('at-heading','Bekannter Rückweg'));
-            pane.append(block('at-meta',dungeon.back.map(title).join(' › ')));
+            pane.append(block('at-meta',chart.back.map(title).join(' › ')));
         }
     }
     function details() {
@@ -349,12 +367,12 @@ export function mountAtlas(container, api) {
             return;
         }
         const picture = block('at-illustration');
-        const scene = { house: 'inside', city: 'street', stall:'street', gate:'gate', chamber:'dungeon' }[p.art];
+        const scene = { house: 'inside', city: 'street', stall:'street', gate:'gate', chamber:'dungeon' }[markerArt(p)];
         picture.dataset.motif = landscape({ frame:scene, fn: p.art === 'guild' ? 'guild_hall' : null }, p.name);
         picture.setAttribute('aria-hidden','true');
         pane.append(picture);
         pane.append(block('at-title',p.name),block('at-heading',`${kind(p)}   ·   ${who(p)}`));
-        if (canOpen(p)) pane.append(button('at-open', p.id === dungeon?.id ? 'Dungeonkarte öffnen ›' : 'Unterorte öffnen ›', () => enter(p.id)));
+        if (canOpen(p)) pane.append(button('at-open', model.charts.has(p.id) ? 'Dungeonkarte öffnen ›' : 'Unterorte öffnen ›', () => enter(p.id)));
         if (p.room?.danger) pane.append(block('at-alert',`Zurückgelassene Gegner · ${p.room.danger}`));
         for (const q of p.quests) quest(q);
         if (p.here && shortcuts.guild && !inVault() && shortcuts.guild!==p.id && get(shortcuts.guild).travel.length)

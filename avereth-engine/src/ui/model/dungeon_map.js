@@ -6,6 +6,7 @@
 // a level). Nothing hidden is read: no hidden feature or way, no encounter not met, no slot, no track length. A click on
 // a node is the travel option of that place (the map has no way of its own). Nothing is stored.
 import { dungeonOf, roomsOf, roomKnown, visited, exitsFrom, blockerOf, dungeonText } from '../../v4/dungeon.js';
+import { knownPlace } from '../../v4/place_book.js';
 import { featuresAt } from '../../v4/features.js';
 import { travelOptions, travelById } from '../../v4/travel_options.js';
 
@@ -13,21 +14,25 @@ import { travelOptions, travelById } from '../../v4/travel_options.js';
 // .281 (ENT-347): as dungeon.js dangerAt, never one of a renewed Dungeon level (entity.expired)
 const leftIn = (s, id) => Object.values(s.entities || {}).filter((e) => e.kind === 'creature' && e.status !== 'dead' && !e.expired && e.threat !== false && e.left?.at === id && !(s.scene.present || []).includes(e.id));
 
-/** The map model of the Dungeon he is in (null outside one). */
-export function dungeonMapModel(s, content) {
-    const here = s?.scene?.at;
-    const d = here ? dungeonOf(s, here) : null;
+/** With no id, the Dungeon he is in (null outside one). A previous Dungeon's
+ * chart contains only remembered rooms and links. No current action, way back,
+ * occupants, feature inventory or floor length can be read from it. */
+export function dungeonMapModel(s, content, archiveId = null) {
+    const here = archiveId ? null : s?.scene?.at;
+    const d = archiveId || (here ? dungeonOf(s, here) : null);
     if (!d || !s.places[d]) return null;
-    const rooms = [s.places[d], ...roomsOf(s, d)].filter((p) => roomKnown(s, p.id));
+    if (archiveId && (!knownPlace(s,d) || !s.places[d].dungeon?.real)) return null;
+    const rooms = [s.places[d], ...roomsOf(s, d)].filter((p) => roomKnown(s, p.id) && (!archiveId || knownPlace(s,p.id)));
+    if (archiveId && rooms.length < 2) return null;
     const ids = new Set(rooms.map((p) => p.id));
     const nodes = rooms.map((p) => {
-        const option = p.id === here ? null : travelById(s, content, p.id);
+        const option = archiveId || p.id === here ? null : travelById(s, content, p.id);
         return {
             id: p.id, name: p.name, gate: p.id === d, here: p.id === here, visited: p.id === d || visited(s, p.id),
             level: p.id === d ? 0 : Number.isInteger(p.level) ? p.level : null, section: Number.isInteger(p.section) ? p.section : null,
             // what he knows of the room: its features he found (not hidden), the creatures he left there
-            notes: featuresAt(s, p.id).filter((f) => !f.hidden && f.at === p.id).map((f) => ({ name: f.name, kind: f.kind, status: f.status })),
-            danger: leftIn(s, p.id).length,
+            notes: archiveId ? [] : featuresAt(s, p.id).filter((f) => !f.hidden && f.at === p.id).map((f) => ({ name: f.name, kind: f.kind, status: f.status })),
+            danger: archiveId ? 0 : leftIn(s, p.id).length,
             travel: option ? { key: option.key, disabled: option.disabled || null } : null,
         };
     });
@@ -39,10 +44,10 @@ export function dungeonMapModel(s, content) {
         edges.push({ id: e.link.id, from: p.id, to: e.to, dir: e.dir || null, oneWay: !e.link.both, blocked: bar && !bar.hidden ? bar.name : null });
     }
     // the way back he knows: through rooms he stood in, over ways he knows and can take, past no bar he knows of
-    const back = wayBack(nodes, edges, here, d);
-    const stubs = travelOptions(s, content).options.filter((o) => o.to && typeof o.to === 'object' && o.to.new)
+    const back = archiveId ? [] : wayBack(nodes, edges, here, d);
+    const stubs = archiveId ? [] : travelOptions(s, content).options.filter((o) => o.to && typeof o.to === 'object' && o.to.new)
         .map((o) => ({ key: o.key, label: o.label, down: o.to.new === 'down', disabled: o.disabled || null }));
-    return { id: d, name: s.places[d].name, known: dungeonText(s, d), here, nodes, edges, back, stubs };
+    return { id: d, name: s.places[d].name, known: archiveId ? null : dungeonText(s, d), here, nodes, edges, back, stubs };
 }
 
 function wayBack(nodes, edges, from, gate) {

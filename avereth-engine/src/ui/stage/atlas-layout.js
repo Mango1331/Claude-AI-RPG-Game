@@ -3,8 +3,8 @@
 // move earlier ones. Neither the zoom nor the art edition is a layout input.
 const plates = {
     world: [[.49,.28],[.17,.30],[.79,.70],[.83,.24],[.19,.74],[.49,.72]],
-    city: [[.55,.26],[.16,.71],[.18,.25],[.52,.68],[.82,.27],[.83,.71]],
-    land: [[.48,.29],[.18,.29],[.82,.26],[.50,.72],[.18,.73],[.81,.68]],
+    city: [[.54,.26],[.16,.71],[.18,.25],[.52,.68],[.82,.27],[.83,.71]],
+    land: [[.48,.69],[.18,.29],[.82,.26],[.50,.25],[.18,.73],[.81,.68]],
     region: [[.48,.69],[.20,.26],[.81,.28],[.50,.25],[.17,.72],[.81,.73]],
 };
 export const realms = ['realm.valedorn_crown','realm.caelreth','realm.duskreach','realm.ashen_scale_dominion','realm.verdant_fang_court'];
@@ -34,7 +34,8 @@ export function markerArt(p) {
         if (/\b(ford|stream|river|bridge|leat|brook|mill)\b/i.test(p.name)) return 'river';
         if (/\b(pastures?|grazing|farm|sheep|meadows?)\b/i.test(p.name)) return 'meadow';
         if (/\b(orchards?|forest|grove|woods?|timber)\b/i.test(p.name)) return 'forest';
-        if (/\b(cottage|hut|mill|inn|house)\b/i.test(p.name)) return 'house';
+        if (/\b(cottage|hut|inn|house)\b/i.test(p.name)) return 'house';
+        if (/\b(trader|merchant|dealer|shop|market)\b/i.test(p.name)) return 'stall';
         if (/\b(verge|roadside|outskirts)\b/i.test(p.name)) return 'meadow';
     }
     return p.art;
@@ -56,11 +57,13 @@ function dungeonLayout(items, width, minimum, compact) {
         if (!rows.length && gate) places.unshift(gate);
         for (let i=0; i<places.length; i+=3) rows.push({ level, places:places.slice(i,i+3), first:i===0 });
     }
-    const height = Math.max(minimum,rows.length*(compact ? 202 : 238));
+    // Keep row positions when another chamber or floor is revealed.
+    const pitch = Math.max(minimum/2,compact ? 208 : 264);
+    const height = Math.max(minimum,rows.length*pitch);
     const bands = [];
     rows.forEach(({ level, places, first },i) => {
-        const y = height*(i+.48)/rows.length;
-        if (first && level != null) bands.push({ y:height*i/rows.length, level });
+        const y = pitch*(i+.48);
+        if (first && level != null) bands.push({ y:pitch*i, level });
         places.forEach((p,j) => pos.set(p.id,[width*(i%2 ? 2.5-j : .5+j)/3,y]));
     });
     return { width, height, pos, bands, pages:1, compact };

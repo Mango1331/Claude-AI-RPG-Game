@@ -91,8 +91,5 @@ export function plate(style) {
         ${sky ? `<g opacity=".24">${arcs}${circle(600,400,257)}${meridian}</g>${stars}${rose(600,400,2.1)}`
         : `<g opacity=".44">${contour(40,4)}${contour(635,-4)}</g>${stars}`}
 
-
-
-
         </svg>`;
 }

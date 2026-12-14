@@ -41,14 +41,25 @@ export function atlasModel(s, content) {
     const places = Object.fromEntries(known.map(p => [p.id, p]));
     const view = { places, scene: {}, entities: {}, booked: s.lodging?.at };
     const recent = [...(s.scene.history || []), s.scene.at].filter(id => Object.hasOwn(places, id));
-    const chart = dungeonMapModel(s, content);
-    const rooms = new Map(chart?.nodes.filter(n => Object.hasOwn(places, n.id)).map(n => [n.id, n]));
-    const dungeon = chart && rooms.has(chart.id) && rooms.has(chart.here) ? {
-        id: chart.id,
-        edges: chart.edges.filter(e => rooms.has(e.from) && rooms.has(e.to)),
-        back: chart.back.filter(id => rooms.has(id)),
-        stubs: chart.stubs,
-    } : null;
+    const current = dungeonMapModel(s, content);
+    const charts = new Map(), rooms = new Map();
+    function include(chart) {
+        if (!chart || !Object.hasOwn(places,chart.id)) return;
+        const ids = new Set(chart.nodes.filter(n => Object.hasOwn(places,n.id)).map(n=>n.id));
+        if (chart.here && !ids.has(chart.here)) return;
+        for (const n of chart.nodes) if (ids.has(n.id)) rooms.set(n.id,{ ...n, vault:chart.id });
+        charts.set(chart.id,{
+            id: chart.id,
+            edges: chart.edges.filter(e => ids.has(e.from) && ids.has(e.to)),
+            back: chart.back.filter(id => ids.has(id)),
+            stubs: chart.stubs,
+        });
+    }
+    include(current);
+    for (const p of known) {
+        if (p.dungeon?.real && p.id!==current?.id) include(dungeonMapModel(s,content,p.id));
+    }
+    const dungeon = charts.get(current?.id) || null;
     const entries = new Map();
     for (const p of known) {
         const node = rooms.get(p.id);
@@ -64,7 +75,7 @@ export function atlasModel(s, content) {
             parent: p.parent !== p.id && Object.hasOwn(places, p.parent) ? p.parent : null,
             children: [], quests: [], travel: [],
             visited: p.visited === true || recent.includes(p.id) || p.known === 'visited' || !!node?.visited, reported: p.known === 'reported',
-            room: node && { gate: node.gate, level: node.level, section: node.section, notes: node.notes, danger: node.danger },
+            room: node && { vault: node.vault, gate: node.gate, level: node.level, section: node.section, notes: node.notes, danger: node.danger },
         });
     }
     const roots = [];
@@ -81,7 +92,7 @@ export function atlasModel(s, content) {
     }
     const here = entries.has(s.scene.at) ? s.scene.at : null;
     const goal = entries.has(s.scene.approaching) ? s.scene.approaching : null;
-    return { entries, roots, dungeon, blocked, ongoing, recent, here, goal };
+    return { entries, roots, dungeon, charts, blocked, ongoing, recent, here, goal };
 }
 
 // Fast links are bookmarks, never assertions of accessibility. The nearest
@@ -98,7 +109,10 @@ export function atlasShortcuts(model, id = model.here) {
     const halls = places.filter(p => p.art === 'guild');
     const guild = halls.find(p => p.quests.some(q => q.label === 'Abgabe')) ||
         halls.find(p => p.parent === town?.id) || (halls.length === 1 ? halls[0] : null);
-    const targets = places.filter(p => p.quests.some(q => q.label === 'Auftragsziel'));
+    // The quest model supplies a hall only for a contract that can be settled.
+    // Keep both locations in the index, but lead the player to the next stop.
+    const ready = new Set(places.flatMap(p => p.quests.filter(q => q.label==='Abgabe').map(q => q.id)));
+    const targets = places.filter(p => p.quests.some(q => q.label==='Abgabe' || !ready.has(q.id)));
     return { town: town?.id, region: region?.id, guild: guild?.id, targets: targets.map(p => p.id) };
 }
 

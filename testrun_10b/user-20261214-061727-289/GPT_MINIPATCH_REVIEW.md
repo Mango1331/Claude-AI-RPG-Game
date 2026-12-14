@@ -35,3 +35,14 @@ Claude meldet 4898/4898 Release-Einzeltests, ST campaign_current 77/77, hud_matr
 Empfehlung nach der einzigen Restkorrektur: gezielte Tests, kurzer Diffreview, anschließend einmalige technische Konsolidierung der historischen Abweichungen für die neue Architektur. Nach Arbeitsweise zustandswirksame Fälle mit exaktem Fingerabdruck abnehmen, Protokoll-/Diagnosefälle dürfen regelbasiert begründet werden. Keine pauschale Referenzneufassung ohne geklärte Fälle; keine neue Naturtestserie. Erst dann reguläre Übernahme mit Nutzerfreigabe. Proven/E-Brett nicht erprobt, kein erneuter allgemeiner Architekturtest notwendig.
 
 Prüfgrenze: Remote-HEADs, kompletter Patchdiff, ausgewählte vollständige Codefunktionen, beide Originalfeedbacks gemäß gespeichertem Review, lokale Original-JSONL/Eventdaten M148–152,184/192,242 und Claude-Abnahmebericht. Keine eigene Engine-Faltung, Live-Ausführung oder Replay-Wiederholung. Keine Originalexporte hochgeladen. Keine Produktänderung.
+
+## 5. Abschlussreview REST-01 – 14.12.2026
+
+**GPT-GO zur Mini-Patch-Freigabe auf `d53ae6560809d10810da9ed609369e98f4ad0b34`.** Der einzige verlangte Restfix ist im Diff nachvollziehbar geschlossen. Die zuvor erteilte Architekturfreigabe bleibt bestehen.
+
+- `world.js`: `chased` erfasst im aktuellen Weltabgleich die unmittelbar verfolgten Individuen; `chasedKin` erweitert nur deren Wiederkehr bei Familienzuordnung zur gleichen Population. Beide Wiederkehrpfade verwenden die enge Ausnahme. Alte exakte Identitätsprüfung und Ausschlüsse (tot, ausdrücklich neu, andere Population bei Familienausnahme) bleiben bestehen. Keine allgemeine Namenslockerung.
+- `user31_minipatch.test.js`: nachgebauter M152-Fall mit `wild boar sow`, `threat:true`, `more:null`; Erwartung: kein neues Tier, erwachsenes vorhandenes Individuum, unveränderte Identität/Population/Profil/HP und gleiche Faltung nach Neuladen. Gegenproben ohne Verfolgung und mit `more:true`. Claude berichtet Originalvariante rot auf `fbe79bee`, zielgerichtet 7/7 grün auf Abschlussstand.
+- Nutzerentscheidung: Stealth/Ambush nach .155 unverändert lassen; keine Klassenänderung. Im Diff eingehalten.
+- Nur vier Dateien im Restcommit (world.js, Testdatei, zwei Produkt-Dokumente). Claude-Bericht §9 auf main vorhanden. Kein weiterer Mini-Fix und keine zusätzliche Testserie empfohlen.
+
+Prüfgrenze: Remote-HEAD, vollständiger Restdiff, betroffene Codepfade und Testassertionen sowie Claude-Bericht §9 statisch gegengeprüft. Keine eigene Testausführung. Die 4898 Release-Einzeltests und ST-Smokes gelten für den vorherigen Commit, nicht als wiederholte Vollabnahme von `d53ae656`. Historische Replay-Abweichungen bleiben Gegenstand der einmaligen technischen Konsolidierung. Keine automatische Produktübernahme oder Mergefreigabe. Nächster Schritt: ausdrücklich beauftragte technische Konsolidierung und anschließend reguläre Übernahme; keine erneute Naturtestserie.

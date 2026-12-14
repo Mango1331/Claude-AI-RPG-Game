@@ -1,4 +1,5 @@
-import {rig,rigType,playRig} from './rig.js';
+import {playRig} from './rig.js';
+import {battleArt} from './combat-art.js';
 import {paintBattle} from './combat-effects.js';
 import {stageSlots} from './combat-timeline.js';
 import {relation} from '../../party_line.js';
@@ -22,9 +23,9 @@ function actor(host,f,api,variant) {
     const hp=add(data,'div','ac-health');
     const resources=add(data,'span','ac-reserves');
     const body=add(node,'div','ac-body'),face=add(body,'div','ac-facing');
-    const type=rigType(f);
-    const jointed=variant==='actor' && !['unknown','traveller'].includes(type);
-    face.innerHTML=jointed?rig(f):api.art(f);
+    const {type,jointed,basis,foot,html}=battleArt(f,api,variant);
+    face.innerHTML=html;
+    if(foot)face.style.translate='0 '+(100*foot)+'%';
     face.setAttribute('aria-hidden','true');
     const grip=jointed && type==='mage' && face.querySelector('[data-joint=hand]');
     const floor=add(node,'span','ac-mark');
@@ -54,7 +55,7 @@ function actor(host,f,api,variant) {
         resources.textContent=['mp','sta'].filter(k=>pools[k]).map(k=>k.toUpperCase()+' '+pools[k].value+'/'+pools[k].max).join('  ·  ');
     }
     refresh();
-    return {f,node,hud,face,body,floor,hp,number,badge,pools,refresh,play,sync,stop,hero,type,jointed,grip,
+    return {f,node,hud,face,body,floor,hp,number,badge,pools,refresh,play,sync,stop,hero,type,jointed,grip,basis,
         facing:f.side==='hostile'?-1:1,defeated:false};
 }
 
@@ -104,7 +105,7 @@ export function createScene(host,api,result,score,variant) {
     function face(a,x) {
         if(!a || !x)return;
         a.facing=Math.sign(x);
-        a.face.style.transform='scaleX('+a.facing+')';
+        a.face.style.transform='scaleX('+(a.facing*a.basis)+')';
     }
     function distances() {
         const pc=units.get('pc');
@@ -163,8 +164,9 @@ export function createScene(host,api,result,score,variant) {
             if(!a)continue;
             a.hud.classList.add('ac-struck');
             const lost=Number.isFinite(h.before) && Number.isFinite(h.after)?h.before-h.after:null;
-            const value=Number.isFinite(h.damage)?h.damage:lost;
+            const value=h.absorbed?lost:Number.isFinite(h.damage)?h.damage:lost;
             a.number.textContent=value==null?'':value===0?'0':'−'+value;
+            if(h.absorbed)add(a.number,'small','ac-block',h.absorbed+' absorbiert');
             if(a.pools.hp && Number.isFinite(h.after))a.pools.hp.value=h.after;
             a.refresh();a.play('hit',clock,620);
         }
@@ -216,6 +218,7 @@ export function createScene(host,api,result,score,variant) {
             const bob=path && a===from && !a.jointed?Math.abs(Math.sin(progress*(path.length>2?6:3)*Math.PI))*a.height*.036:0;
             const offset=reduced?0:a.facing*(lunge-knock);
             a.point={x:x+offset,y:feet-a.height*scale*.50,feet,height:a.height,facing:a.facing};
+            if(a.type==='mage' && !a.jointed)a.point.crystal={x:x+a.facing*a.height*.224,y:feet-a.height*.84};
             a.node.style.transform=a.hud.style.transform=`translate3d(${x}px,${feet}px,0)`;
             a.body.style.transform=`translate(${offset}px,${reduced?0:-bob}px)`;
             a.node.style.zIndex=String(a===from?5:hit?4:a.defeated?1:2);

@@ -3,7 +3,7 @@
 import {combatView,combatSkillInfo,preview} from '../model/combat_view.js';
 import {skillOf} from '../../content.js';
 import {bandRank} from '../model/combat_line.js';
-import {rig,rigType} from './rig.js';
+import {battleArt} from './combat-art.js';
 import {portrait} from './portraits.js';
 export {playResult,combatResult} from './combat-motion.js';
 
@@ -121,11 +121,11 @@ function field(v,panel,api,cs,a,p) {
         const flag=[move?'Schritt':'',chosen && !a?.optionalTarget?c.aim==='band'?'Referenz':a?.area?'Anker':'Ziel':'',affected?'Wirkung':''].filter(Boolean).join(' · ');
         const art={id,label,kind:id==='pc'?'pc':actor?.kind==='creature'?'monster':'npc',side:role==='hostile'?'hostile':'ally'};
         if(id==='pc')art.role=actor.sheet?.class;
-        const design=api.battle==='actor' && !list && portrait(api.state,api.chat || [],art);
-        const useRig=design && !['unknown','traveller'].includes(rigType(design));
-        const illustration=useRig?rig(design):api.art(art);
+        const design=portrait(api.state,api.chat || [],art);
+        const {html:illustration,basis}=battleArt(design,api,list?'clear':api.battle);
         const reference=role==='hostile'?active.find(x=>x.id==='pc'):active.find(x=>x.role==='hostile');
-        const flip=useRig && (f.x!=null && reference?.x!=null && reference.x!==f.x?f.x>reference.x:role==='hostile');
+        const left=f.x!=null && reference?.x!=null && reference.x!==f.x?f.x>reference.x:role==='hostile';
+        const flip=!list && (left?-1:1)!==basis;
         const attrs=`data-avs-figure="${esc(id)}" data-role="${role}"${affected?' data-impact':''}${chosen?' data-chosen':''}${move?' data-step':''}`;
         return button(attrs,`<span class="ac-art" aria-hidden="true"${flip?' data-flip':''}>${illustration}</span><span class="ac-caption"><b>${esc(label)}</b>
             <small>${esc(tag)}</small>${list || !v.line || f.x==null?`<small>${esc(place)}</small>`:''}${health(f.pools?.hp)}

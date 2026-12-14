@@ -24,7 +24,8 @@ function describe(e,name,item) {
     if(e.kind==='hit') {
         const hp=Number.isFinite(e.before) && Number.isFinite(e.after)?' · HP '+e.before+' → '+e.after:'';
         const amount=Number.isFinite(e.damage)?' · '+e.damage+' Schaden':'';
-        return name(e.target)+amount+hp+(e.dead?' · tot':e.defeated?' · besiegt':'');
+        const barrier=e.absorbed?' · '+e.absorbed+' absorbiert':'';
+        return name(e.target)+amount+barrier+hp+(e.dead?' · tot':e.defeated?' · besiegt':'');
     }
     const label=e.escaped?'entkommen':e.skillName || (e.item && item(e.item)) || actionNames[e.kind] || 'Aktion';
     return prefix+[label,e.target && name(e.target),e.band,
@@ -77,6 +78,18 @@ export function battleScore(result) {
             while(timeline[i+1]?.kind==='hit' && timeline[i+1].actor===e.actor)hits.push(timeline[++i]);
             pose=e.skill==='mage.arcane_wave'?'wave':e.skill?.startsWith('mage.')?'cast':'attack';
             contact=pose==='wave'?1250:pose==='cast'?1170:595;
+            // Multi-hit skills book successive HP values for one victim. An
+            // area spell instead hits distinct victims together. Never replay
+            // costs or fill omitted strikes after the victim has fallen.
+            if(hits.length>1 && hits.every(h=>h.target===hits[0].target)) {
+                for(const [index,hit] of hits.entries()) {
+                    const event=index?{...e,cost:null,ammo:null,restore:null,
+                        text:(e.skillName || 'Angriff')+' · Treffer '+(index+1)+'/'+hits.length}:e;
+                    score.push({e:event,enter,hits:[hit],pose,contact,
+                        duration:contact+(hit.defeated?1780:index===hits.length-1?1050:565)});
+                }
+                continue;
+            }
             duration=contact+(hits.some(h=>h.defeated)?1780:1050);
         }
         score.push({e,enter,hits,pose,duration,contact});
@@ -103,7 +116,15 @@ export function stageSlots(cast,score) {
         position.set(id,place);
         return place;
     }
-    for(const f of cast) {
+    // At a shared coordinate put the first mover on the edge they leave by.
+    // This avoids drawing them across every stationary nameplate in the group.
+    const departure=new Map();
+    for(const [i,{e}] of score.entries()) {
+        if(e.kind==='path' && !departure.has(e.actor))
+            departure.set(e.actor,Math.sign(e.to-e.from)*(score.length-i));
+    }
+    const order=f=>departure.get(f.id) || 0;
+    for(const f of [...cast].sort((a,b)=>order(a)-order(b))) {
         const col=f.x??(f.id==='pc'?0:Math.max(0,bandRank(f.band)));
         initial.set(f.id,arrive(f.id,col));
     }

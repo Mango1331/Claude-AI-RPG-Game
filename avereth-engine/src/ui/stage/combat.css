@@ -279,6 +279,11 @@
     font-variant-numeric:lining-nums;color:#fff6da;paint-order:stroke fill;-webkit-text-stroke:.09em #521a0a;
     text-shadow:0 3px 0 #842306,2px 0 0 #842306,-2px 0 0 #842306,0 0 10px #d34312,0 4px 6px black;
 }
+.avs-combat .ac-number .ac-block {
+    display:block;text-align:center;padding:2px 6px;background:#082333e8;border:1px solid #89cddb;
+    color:#b5edff;border-radius:4px;font:600 clamp(11px,1.2cqw,14px)/1.2 AvText,sans-serif;
+    -webkit-text-stroke:0;text-shadow:none;
+}
 .avs-combat .ac-effects {position:absolute;inset:0;z-index:6;display:block;width:100%;height:100%;pointer-events:none}
 .avs-combat .ac-report {
     position:absolute;inset:auto 0 0;min-height:59px;display:grid;grid-template-rows:auto auto;

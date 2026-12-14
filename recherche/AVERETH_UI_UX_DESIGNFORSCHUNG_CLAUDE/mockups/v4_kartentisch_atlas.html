@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Vision D – Kartentisch (Konzeptmockup)</title>
+<link rel="stylesheet" href="_mock.css">
+<style>
+.frame { background: #0c0a08; }
+.map { position: absolute; left: 0; top: 0; width: 1010px; bottom: 0; overflow: hidden;
+  background: radial-gradient(ellipse at 45% 45%, #3a2e20 0%, #211a12 55%, #120e0a 100%); }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mtop { position: absolute; top: 14px; left: 16px; right: 16px; display: flex; gap: 8px; align-items: center; z-index: 5; }
+.realm { font: 600 11.5px/1 var(--head); letter-spacing: .1em; text-transform: uppercase; padding: 7px 11px; border-radius: 99px; border: 1px solid var(--line-strong); color: var(--ink-dim); background: rgba(12,10,8,.7); }
+.realm.on { color: #1a140c; background: linear-gradient(180deg, #e7c27c, #b98d46); border-color: var(--gold); }
+.realm.unk { border-style: dashed; color: var(--ink-faint); }
+.legend { position: absolute; left: 16px; bottom: 34px; width: 232px; z-index: 5; background: rgba(12,10,8,.82); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 11.5px; display: grid; gap: 4px; }
+.legend i { display: inline-block; width: 26px; height: 0; border-top: 2px solid var(--gold); vertical-align: middle; margin-right: 6px; }
+.lbl { font-family: var(--body); }
+.plan { position: absolute; left: 262px; right: 16px; bottom: 34px; z-index: 6; background: rgba(14,11,8,.94); border: 1px solid var(--gold); border-radius: 10px; padding: 10px 14px; display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; box-shadow: var(--shadow); }
+.plan .route { font: 600 15px/1.2 var(--head); letter-spacing: .04em; color: var(--gold-hi); }
+.plan .facts { display: flex; gap: 6px; flex-wrap: wrap; }
+.side { position: absolute; left: 1010px; right: 0; top: 0; bottom: 0; border-left: 1px solid var(--line-strong); background: linear-gradient(180deg, #17120d, #0d0a08); display: flex; flex-direction: column; }
+.status { padding: 12px 14px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; }
+.status .portrait { width: 48px; height: 48px; font-size: 18px; }
+.status .bars { display: grid; gap: 3px; }
+.status .bar { grid-template-columns: 26px 1fr auto; font-size: 10.5px; }
+.clock { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+.ring { width: 38px; height: 38px; border-radius: 50%; background: conic-gradient(from -90deg, #e7c27c 0 52%, #2c3550 52% 100%); position: relative; }
+.ring::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: #17120d; }
+.story { flex: 1; padding: 12px 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 9px; }
+.story .prose { font-size: 14.5px; line-height: 1.55; }
+.story .old { opacity: .45; }
+.mark { font-size: 12px; color: var(--ink-dim); border: 1px solid var(--line); border-radius: 99px; padding: 3px 9px; align-self: flex-start; }
+.inbox { padding: 10px 14px 30px; border-top: 1px solid var(--line); }
+.pulse { position: absolute; z-index: 4; font-size: 11px; background: rgba(12,10,8,.86); border: 1px solid rgba(227,172,79,.7); border-radius: 6px; padding: 4px 7px; color: var(--warn); }
+.city { position: absolute; z-index: 4; left: 360px; top: 250px; width: 300px; height: 230px; border-radius: 50%; border: 1px dashed rgba(240,215,158,.35); }
+</style></head><body>
+<div class="frame">
+  <div class="map">
+    <svg viewBox="0 0 1010 900">
+      <defs>
+        <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><line x1="0" y1="0" x2="0" y2="8" stroke="rgba(240,215,158,.06)" stroke-width="3"/></pattern>
+        <radialGradient id="fog" cx=".5" cy=".5" r=".6"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+      </defs>
+      <rect width="1010" height="900" fill="url(#hatch)"/>
+      <!-- Reichsgrenze schematisch -->
+      <path d="M120 130 Q420 60 760 140 Q900 300 860 560 Q700 760 380 740 Q150 690 110 470 Q80 300 120 130Z" fill="rgba(212,174,104,.05)" stroke="rgba(212,174,104,.35)" stroke-width="2" stroke-dasharray="10 6"/>
+      <text x="150" y="160" fill="rgba(240,215,158,.55)" font-family="Cinzel,Palatino,Georgia,serif" font-size="22" letter-spacing="6">VALEDORN CROWN</text>
+      <!-- Wege: besucht (fest), gehört (gestrichelt) -->
+      <g stroke="#d4ae68" stroke-width="3" fill="none" stroke-linecap="round">
+        <path d="M510 365 L700 520"/>
+        <path d="M510 365 L300 560"/>
+      </g>
+      <g stroke="#d4ae68" stroke-width="2" fill="none" stroke-dasharray="7 6" opacity=".7">
+        <path d="M510 365 L620 190"/>
+        <path d="M700 520 L860 640"/>
+        <path d="M300 560 L190 700"/>
+      </g>
+      <!-- geplante Route hervorgehoben -->
+      <path d="M585 318 L510 365 L575 425 L700 520" stroke="#ffcf7a" stroke-width="9" fill="none" opacity=".18" stroke-linecap="round"/>
+      <path d="M585 318 L510 365 L575 425 L700 520" stroke="#ffcf7a" stroke-width="2" fill="none" stroke-dasharray="2 8" stroke-linecap="round"/>
+      <circle cx="585" cy="318" r="16" fill="none" stroke="#f0d79e" stroke-width="1.5" opacity=".6"/>
+      <!-- Stadtteile Alderwatch -->
+      <g stroke="rgba(240,215,158,.55)" stroke-width="1.5" fill="none"><path d="M510 365 L440 320 M510 365 L585 318 M510 365 L455 420 M510 365 L575 425"/></g>
+      <rect width="1010" height="900" fill="url(#fog)"/>
+      <!-- Knoten -->
+      <g font-family="Noto Sans,Segoe UI,sans-serif" font-size="13">
+        <circle cx="510" cy="365" r="17" fill="#2a2016" stroke="#f0d79e" stroke-width="3"/><circle cx="510" cy="365" r="6" fill="#f0d79e"/>
+        <text x="535" y="370" fill="#f0d79e" font-family="Cinzel,Palatino,Georgia,serif" font-size="17" font-weight="700">Alderwatch</text>
+        <circle cx="440" cy="320" r="7" fill="#1f1812" stroke="#d4ae68" stroke-width="2"/><text x="350" y="314" fill="#ece4d4">Gildenhalle</text>
+        <circle cx="585" cy="318" r="7" fill="#f0d79e" stroke="#f0d79e" stroke-width="2"/><text x="598" y="314" fill="#f0d79e" font-weight="700">Markt · hier</text>
+        <circle cx="455" cy="420" r="7" fill="#1f1812" stroke="#d4ae68" stroke-width="2" stroke-dasharray="3 2"/><text x="330" y="414" fill="#b9ad96">Tanner's Lane</text>
+        <circle cx="575" cy="425" r="7" fill="#1f1812" stroke="#d4ae68" stroke-width="2"/><text x="590" y="446" fill="#ece4d4">Kapellenruine</text>
+        <circle cx="700" cy="520" r="13" fill="#3a1614" stroke="#e07a6a" stroke-width="3"/><text x="720" y="516" fill="#f2b3a8" font-weight="700">Old Crown Catacombs</text><text x="720" y="534" fill="#b9ad96" font-size="11.5">Dungeon · F–E · Ebene 1 bekannt</text>
+        <circle cx="300" cy="560" r="12" fill="#2a2016" stroke="#d4ae68" stroke-width="3"/><text x="150" y="588" fill="#ece4d4" font-weight="700">Westtor-Wachturm</text><text x="150" y="604" fill="#b9ad96" font-size="11.5">besucht · Tag 7</text>
+        <circle cx="620" cy="190" r="14" fill="#1f1812" stroke="#d4ae68" stroke-width="2.5" stroke-dasharray="4 3"/><text x="642" y="186" fill="#ece4d4" font-family="Cinzel,Palatino,Georgia,serif" font-size="15">Crownheart</text><text x="642" y="204" fill="#b9ad96" font-size="11.5">Hauptstadt · gehört von Ossen</text>
+        <circle cx="860" cy="640" r="9" fill="none" stroke="#8a7f6b" stroke-width="2" stroke-dasharray="3 3"/><text x="790" y="676" fill="#8a7f6b">? „Hof hinter dem Moor“</text>
+        <circle cx="190" cy="700" r="9" fill="none" stroke="#8a7f6b" stroke-width="2" stroke-dasharray="3 3"/><text x="120" y="728" fill="#8a7f6b">? Südstraße (Gerücht)</text>
+      </g>
+      <!-- Zeitbeschriftung der Wege -->
+      <g font-family="JetBrains Mono,monospace" font-size="11" fill="#e7c27c">
+        <text x="612" y="458">≈ 1 h</text><text x="378" y="480">≈ 1 h</text><text x="520" y="290">15 min</text>
+      </g>
+    </svg>
+    <div class="mtop">
+      <span class="realm on">Valedorn Crown</span><span class="realm">Duskreach</span><span class="realm unk">Caelreth · nur gehört</span><span class="realm unk">? weitere Reiche</span>
+      <span style="margin-left:auto" class="chip">⌕ Ort suchen</span><span class="chip">Stadtansicht</span><span class="chip gold">Region</span><span class="chip">Welt</span>
+    </div>
+    <div class="pulse" style="left:640px;top:470px">⚠ Wegereignis möglich</div>
+    <div class="pulse" style="left:330px;top:262px;border-color:rgba(141,187,111,.7);color:var(--good)">✓ Auftrag: Gilde hier abgeben</div>
+    <div class="legend">
+      <div class="h" style="font-size:10px">Legende</div>
+      <div><i></i>besucht</div>
+      <div><i style="border-top-style:dashed"></i>gehört / berichtet</div>
+      <div><i style="border-top:2px dotted #8a7f6b"></i>Gerücht, nicht verortet</div>
+      <div class="note">Schematisch: Lage und Abstände sind Darstellung, keine belegte Geografie.</div>
+    </div>
+    <div class="plan">
+      <div><div class="route">Markt → Old Crown Catacombs</div>
+        <div class="dim" style="font-size:12px;margin-top:3px">über die Kapellenruine · 1 Etappe · Ankunft ≈ Tag 9, 14:00 (Nachmittag)</div></div>
+      <div style="display:flex;gap:6px;align-items:center"><span class="btn">✎ Als Entwurf</span><span class="btn primary">Aufbrechen ⏎</span></div>
+      <div class="facts" style="grid-column:1/-1"><span class="tag gold">Auftrag: Clear Old Crown Catacombs, Level 1</span><span class="tag">Ossen folgt</span><span class="tag red">Dungeon · Rang F–E</span><span class="tag dash">Reisedauer aus Engine-Regel, nicht geschätzt</span></div>
+    </div>
+  </div>
+  <div class="side">
+    <div class="status"><div class="portrait">A</div>
+      <div class="bars"><div style="display:flex;justify-content:space-between"><b class="gold" style="font-family:var(--head)">Alaric</b><span class="faint" style="font-size:11px">Stufe 15 · Mage · Rang E</span></div>
+        <div class="bar hp"><b>HP</b><div class="track"><div class="fill" style="width:76%"></div></div><span class="num">182/240</span></div>
+        <div class="bar mp"><b>MP</b><div class="track"><div class="fill" style="width:78%"></div></div><span class="num">301/388</span></div></div></div>
+    <div class="clock"><div class="ring"></div><div><b>Tag 9 · 13:10</b> · Mittag<div class="faint" style="font-size:11px">Dämmerung in ≈ 5 h · Satt bis 19:00</div></div><span class="num gold" style="margin-left:auto">◎ 1 393</span></div>
+    <div style="padding:10px 14px;border-bottom:1px solid var(--line);display:grid;gap:7px">
+      <div class="h" style="font-size:10.5px">Hier · Markt, Proviantstand</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">H · Händler</span><span class="chip good">O · Ossen (Party)</span><span class="chip">⚖ Handel</span><span class="chip">☾ Rasten</span></div>
+      <div class="h" style="font-size:10.5px;margin-top:4px">Ziele in Reichweite</div>
+      <div style="display:grid;gap:4px;font-size:12.5px">
+        <div style="display:flex;justify-content:space-between"><span>Adventurers' Guild hall</span><span class="num dim">15 min</span></div>
+        <div style="display:flex;justify-content:space-between"><span>Tanner's Lane <span class="tag dash">gehört</span></span><span class="num dim">15 min</span></div>
+        <div style="display:flex;justify-content:space-between"><span class="bad">Old Crown Catacombs</span><span class="num dim">≈ 1 h</span></div>
+      </div>
+    </div>
+    <div class="story">
+      <div class="prose old" style="opacity:.3">Under the awnings of the north row the stallholders were already lowering the side cloths, and the smell of wet wool hung over the market.</div>
+      <div class="prose old">"Twenty's fair," Ossen murmured. "The furrier on Tanner's Lane pays worse."</div>
+      <div class="mark">⟶ Alaric nimmt das Angebot an · sofort gebucht: −4 Klauen, +20 gold</div>
+      <div class="prose">The merchant counted the coins out onto the wet plank one by one, as if each needed persuading. Behind the stall the rain thinned, and over the roofs to the south-east the broken bell-tower of the old chapel showed black against the cloud.</div>
+      <div class="prose"><span class="say">"Catacombs are under that,"</span> Ossen said, following your look. <span class="say">"An hour's walk, if the lane's not flooded."</span></div>
+    </div>
+    <div class="inbox">
+      <div class="input">Was tut Alaric?<span class="send">➤</span></div>
+      <div class="faint" style="font-size:11px;margin-top:6px">Karte ist Eingabe: Klick auf einen Ort = Reiseplan · Doppelklick = Aufbrechen · Freitext bleibt vorrangig</div>
+    </div>
+  </div>
+  <div class="pin" style="left:20px;top:56px">1</div>
+  <div class="pin" style="left:486px;top:300px">2</div>
+  <div class="pin" style="left:820px;top:166px">3</div>
+  <div class="pin" style="left:236px;top:780px">4</div>
+  <div class="pin" style="left:1018px;top:300px">5</div>
+  <div class="pin" style="left:1022px;top:96px">6</div>
+  <div class="mock-label">Konzeptmockup · Vision D „Kartentisch“ · nicht freigegeben · schematische Karte, Platzhalter</div>
+</div>
+</body></html>

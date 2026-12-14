@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Detail – Chronik, Journal und Personen (Konzeptmockup)</title>
+<link rel="stylesheet" href="_mock.css">
+<style>
+.frame { background: radial-gradient(ellipse at 50% 30%, #2b2117, #0b0907 75%); }
+.win { position: absolute; left: 40px; right: 40px; top: 30px; bottom: 40px; border: 1px solid var(--gold); border-radius: 12px; background: linear-gradient(180deg, #1c1610, #110d0a); box-shadow: var(--shadow); display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
+.tabs { display: flex; gap: 2px; padding: 10px 14px 0; border-bottom: 1px solid var(--line-strong); align-items: flex-end; }
+.tab { font: 600 12px/1 var(--head); letter-spacing: .12em; text-transform: uppercase; padding: 10px 14px; border: 1px solid var(--line); border-bottom: none; border-radius: 8px 8px 0 0; color: var(--ink-dim); background: rgba(255,255,255,.02); }
+.tab.on { color: var(--gold-hi); background: #1c1610; border-color: var(--line-strong); position: relative; top: 1px; }
+.tabs .x { margin-left: auto; padding-bottom: 8px; display: flex; gap: 8px; align-items: center; }
+.body { display: grid; grid-template-columns: 400px 1fr 400px; }
+.col { padding: 14px 16px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 9px; overflow: hidden; }
+.col:last-child { border-right: none; }
+.q { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: rgba(255,255,255,.02); display: grid; gap: 4px; font-size: 12.5px; }
+.q .t { display: flex; gap: 8px; align-items: baseline; } .q .t b { font-size: 13.5px; }
+.q.pinned { border-color: var(--gold); }
+.clock { display: inline-flex; align-items: center; gap: 6px; }
+.clock i { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: conic-gradient(var(--warn) 0 70%, rgba(255,255,255,.1) 70%); }
+.quote { font: italic 13px/1.4 var(--prose); color: var(--ink-dim); border-left: 2px solid var(--line-strong); padding-left: 8px; }
+.days { display: flex; gap: 4px; }
+.days span { flex: 1; text-align: center; font: 600 11px/1 var(--num); padding: 6px 0; border: 1px solid var(--line); border-radius: 5px; color: var(--ink-dim); }
+.days span.on { border-color: var(--gold); color: var(--gold-hi); background: rgba(212,174,104,.1); }
+.days span.tp { box-shadow: inset 0 -3px 0 var(--gold); }
+.ev { display: grid; grid-template-columns: 54px 16px 1fr; gap: 0 10px; font-size: 13px; }
+.ev .tm { font: 12px/1.6 var(--num); color: var(--ink-faint); text-align: right; }
+.ev .dot { position: relative; } .ev .dot::before { content: ""; position: absolute; left: 7px; top: 0; bottom: -8px; width: 2px; background: rgba(204,166,98,.25); }
+.ev .dot::after { content: ""; position: absolute; left: 3px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: #1c1610; border: 2px solid var(--gold); }
+.ev.big .dot::after { width: 14px; height: 14px; left: 1px; top: 4px; background: var(--gold-hi); box-shadow: 0 0 10px rgba(240,215,158,.7); }
+.ev .tx { padding-bottom: 10px; line-height: 1.45; }
+.ev .tx small { display: block; color: var(--ink-faint); font-size: 11px; }
+.ev.big .tx b { color: var(--gold-hi); font-family: var(--head); letter-spacing: .04em; }
+.person { display: grid; grid-template-columns: 46px 1fr; gap: 4px 10px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255,255,255,.02); }
+.person .portrait { width: 46px; height: 46px; font-size: 17px; grid-row: span 2; }
+.person .nm { font-size: 13.5px; font-weight: 600; display: flex; gap: 6px; align-items: center; }
+.person .mt { font-size: 11.5px; color: var(--ink-dim); line-height: 1.4; }
+.filters { display: flex; gap: 5px; flex-wrap: wrap; }
+</style></head><body>
+<div class="frame">
+  <div class="win">
+    <div class="tabs">
+      <span class="tab on">Journal</span><span class="tab">Chronik</span><span class="tab">Personen</span><span class="tab">Orte</span><span class="tab">Bestiarium</span><span class="tab">Wissen</span>
+      <div class="x"><span class="faint" style="font-size:12px">Chronikbuch · Taste J · nur Spielerwissen, nichts wird gesendet</span><span class="btn ghost">✕</span></div>
+    </div>
+    <div class="body">
+      <div class="col">
+        <span class="h">Aufträge</span>
+        <div class="q pinned"><div class="t"><b>Clear Old Crown Catacombs, Level 1</b><span class="tag gold" style="margin-left:auto">angeheftet</span></div>
+          <div>✓ Aufsuchen: Old Crown Catacombs</div><div>○ Ebene 1 räumen <span class="faint">(2 von 3 Abschnitten bekannt)</span></div>
+          <div class="faint">Gilde Alderwatch · Rang F · 60 gold · seit Tag 8</div></div>
+        <div class="q"><div class="t"><b>Cull the Barrow Ghouls</b><span class="tag" style="margin-left:auto">angenommen</span></div><div class="faint">3 Tötungen insgesamt · gemeldet L8–11 · 280 gold</div></div>
+        <span class="h" style="margin-top:6px">Absichten <span class="faint" style="letter-spacing:0;text-transform:none;font-family:var(--body);font-weight:400">· was Alaric sich vorgenommen hat</span></span>
+        <div class="q"><div class="t"><b>Einen besseren Stab finden</b><span class="tag" style="margin-left:auto">offen · seit Tag 7</span></div><div class="quote">„I want to find a proper staff before the catacombs.“</div></div>
+        <div class="q"><div class="t"><b>Ossen das Geld für die Herberge zurückgeben</b><span class="tag good" style="margin-left:auto">erledigt</span></div></div>
+        <span class="h" style="margin-top:6px">Fäden <span class="faint" style="letter-spacing:0;text-transform:none;font-family:var(--body);font-weight:400">· was in der Welt auf dich wartet</span></span>
+        <div class="q"><div class="t"><b>Die Lieferung für Hargun</b><span class="clock warn" style="margin-left:auto"><i></i>noch ≈ 30 h</span></div><div class="faint">Frist: Tag 10 abends · Zeichen: „Hargun wartet am Tor“</div></div>
+        <div class="note">Fristen als Uhr (Citizen Sleeper). Pläne der Welt bleiben verborgen – gezeigt wird nur, was die Engine als Spielerwissen führt.</div>
+      </div>
+      <div class="col">
+        <div style="display:flex;align-items:center;gap:8px"><span class="h">Chronik</span><div class="filters" style="margin-left:auto"><span class="chip gold">Alles</span><span class="chip">Wendepunkte</span><span class="chip">Kämpfe</span><span class="chip">Begegnungen</span><span class="chip">Handel</span></div></div>
+        <div class="days"><span>1</span><span>2</span><span class="tp">3</span><span>4</span><span>5</span><span class="tp">6</span><span>7</span><span>8</span><span class="on tp">9</span></div>
+        <div style="font:600 15px/1.2 var(--head);color:var(--gold-hi);letter-spacing:.05em;margin-top:4px">Tag 9 · Alderwatch</div>
+        <div class="ev"><span class="tm">07:30</span><span class="dot"></span><span class="tx">Erwacht in der Copper Kettle, Regen über der Stadt.<small>Rast · Ossen</small></span></div>
+        <div class="ev"><span class="tm">09:50</span><span class="dot"></span><span class="tx">Gildenbrett: <b>Cull the Barrow Ghouls</b> angenommen.<small>Gildenhalle · Auftrag</small></span></div>
+        <div class="ev big"><span class="tm">11:40</span><span class="dot"></span><span class="tx"><b>Rang E erreicht · Spellweaver's Insight</b><br>„Wer das Gewebe einmal gelesen hat …“<small>Wendepunkt · Stufe 15</small></span></div>
+        <div class="ev"><span class="tm">12:45</span><span class="dot"></span><span class="tx">Zum Markt, Proviantstand an der Nordreihe.<small>Reise · 15 min</small></span></div>
+        <div class="ev"><span class="tm">13:00</span><span class="dot"></span><span class="tx">Vier Bärenklauen für 20 gold an den Händler verkauft. Ossen erwähnt einen Kürschner in der <span class="kw-l">Tanner's Lane</span>.<small>Handel · neu gehört: Tanner's Lane</small></span></div>
+        <div class="ev"><span class="tm">—</span><span class="dot"></span><span class="tx faint">Heute noch: Old Crown Catacombs (angeheftet)</span></div>
+        <div class="note" style="margin-top:auto">Quelle: Erinnerungen der Engine (Wichtigkeit, Ort, Zeugen), Wendepunkte ab hoher Wichtigkeit, Zugkarten. Klick auf einen Eintrag springt zur Nachricht.</div>
+      </div>
+      <div class="col">
+        <div style="display:flex;align-items:center"><span class="h">Personen</span><span class="faint" style="margin-left:auto;font-size:11.5px">14 bekannt · 2 hier</span></div>
+        <div class="person"><div class="portrait">O</div><div class="nm">Ossen <span class="tag good">Party</span><span class="tag">hier</span></div><div class="mt">Abenteurer · folgt seit Tag 6 · 4 gemeinsame Momente<br>Zuletzt: „Twenty's fair.“ – Markt, Tag 9 mittags</div></div>
+        <div class="person"><div class="portrait">H</div><div class="nm">Hargun <span class="tag">Hargun &amp; Sons</span></div><div class="mt">Händler in Ashbridge · zuletzt gesehen: Ashbridge, Tag 2 nachmittags<br>Gemeinsam: Felle verkauft, Lieferung versprochen</div></div>
+        <div class="person"><div class="portrait">M</div><div class="nm">Mirela <span class="tag">Gilde</span></div><div class="mt">Empfang der Gildenhalle Alderwatch · zuletzt: heute Vormittag<br>Gab dir den Katakomben-Auftrag</div></div>
+        <div class="person" style="opacity:.65"><div class="portrait">?</div><div class="nm">„Der Mann mit der Laterne“ <span class="tag dash">Name unbekannt</span></div><div class="mt">gesehen in Glimmerdeep, Tag 5 · hat dich gewarnt</div></div>
+        <div class="note" style="margin-top:auto">Nie gezeigt: Haltung/Zuneigungswerte, eigene Anliegen, Pläne, geheime Fakten. Namen nur, wenn Alaric sie kennt.</div>
+      </div>
+    </div>
+  </div>
+  <div class="pin" style="left:30px;top:84px">1</div>
+  <div class="pin" style="left:30px;top:360px">2</div>
+  <div class="pin" style="left:30px;top:470px">3</div>
+  <div class="pin" style="left:444px;top:120px">4</div>
+  <div class="pin" style="left:444px;top:300px">5</div>
+  <div class="pin" style="left:988px;top:84px">6</div>
+  <div class="mock-label">Konzeptmockup · Detail „Chronikbuch“ · nicht freigegeben · Einträge beispielhaft</div>
+</div>
+</body></html>

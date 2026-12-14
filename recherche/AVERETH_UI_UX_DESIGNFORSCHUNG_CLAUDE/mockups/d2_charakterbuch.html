@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Detail – Charakterbuch (Konzeptmockup)</title>
+<link rel="stylesheet" href="_mock.css">
+<style>
+.frame { background: radial-gradient(ellipse at 50% 30%, #2b2117, #0b0907 75%); }
+.win { position: absolute; left: 40px; right: 40px; top: 30px; bottom: 40px; border: 1px solid var(--gold); border-radius: 12px; background: linear-gradient(180deg, #1c1610, #110d0a); box-shadow: var(--shadow); display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
+.tabs { display: flex; gap: 2px; padding: 10px 14px 0; border-bottom: 1px solid var(--line-strong); align-items: flex-end; }
+.tab { font: 600 12px/1 var(--head); letter-spacing: .12em; text-transform: uppercase; padding: 10px 14px; border: 1px solid var(--line); border-bottom: none; border-radius: 8px 8px 0 0; color: var(--ink-dim); background: rgba(255,255,255,.02); }
+.tab.on { color: var(--gold-hi); background: #1c1610; border-color: var(--line-strong); position: relative; top: 1px; }
+.tabs .x { margin-left: auto; padding-bottom: 8px; display: flex; gap: 8px; align-items: center; }
+.body { display: grid; grid-template-columns: 360px 1fr 410px; gap: 0; }
+.col { padding: 14px 16px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+.col:last-child { border-right: none; }
+.doll { position: relative; height: 380px; border: 1px solid var(--line); border-radius: 10px; background: radial-gradient(ellipse at 50% 45%, rgba(212,174,104,.12), transparent 65%); }
+.doll svg.fig { position: absolute; left: 50%; top: 30px; transform: translateX(-50%); width: 150px; height: 320px; }
+.slot { position: absolute; width: 132px; border: 1px solid var(--line-strong); border-radius: 8px; padding: 6px 8px; background: rgba(20,16,12,.92); font-size: 11.5px; }
+.slot .k { font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); }
+.slot b { display: block; font-size: 12.5px; margin-top: 2px; }
+.slot.empty { border-style: dashed; color: var(--ink-faint); }
+.rk { display: inline-block; font: 700 9.5px/1 var(--num); padding: 2px 4px; border-radius: 3px; margin-right: 4px; vertical-align: 1px; }
+.rkE { background: #3c6a2f; color: #dff2cf; } .rkF { background: #5a5246; color: #e8e2d6; }
+.attr { display: grid; grid-template-columns: 52px 1fr 40px 74px; align-items: center; gap: 8px; font-size: 13px; padding: 5px 0; border-bottom: 1px solid rgba(204,166,98,.1); }
+.attr b { font: 700 12px/1 var(--num); color: var(--gold); letter-spacing: .06em; }
+.attr .num { text-align: right; font-size: 14px; }
+.step { display: flex; gap: 4px; justify-content: flex-end; }
+.step span { width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 5px; font-weight: 700; background: rgba(70,56,40,.6); }
+.step .plus { border-color: var(--gold); color: var(--gold-hi); }
+.add { color: var(--good); font: 700 12px var(--num); }
+.derived { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; font-size: 12.5px; }
+.derived div { display: flex; justify-content: space-between; border-bottom: 1px dotted rgba(204,166,98,.15); padding: 3px 0; }
+.sk { display: grid; grid-template-columns: 34px 1fr auto; gap: 4px 10px; align-items: center; padding: 7px 8px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255,255,255,.02); }
+.sk .ic { width: 34px; height: 34px; border-radius: 7px; display: grid; place-items: center; font-size: 17px; grid-row: span 2; }
+.sk .nm { font-size: 13.5px; font-weight: 600; }
+.sk .mt { font-size: 11px; color: var(--ink-dim); }
+.pips { display: flex; gap: 3px; }
+.pips i { width: 14px; height: 6px; border-radius: 2px; background: rgba(255,255,255,.1); }
+.pips i.f { background: var(--gold); }
+.tl { position: relative; padding-left: 18px; display: grid; gap: 9px; font-size: 12.5px; }
+.tl::before { content: ""; position: absolute; left: 5px; top: 4px; bottom: 4px; width: 2px; background: linear-gradient(var(--gold), rgba(212,174,104,.15)); }
+.tl div { position: relative; } .tl div::before { content: ""; position: absolute; left: -17px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: #1c1610; border: 2px solid var(--gold); }
+.tl div.big::before { background: var(--gold-hi); box-shadow: 0 0 8px rgba(240,215,158,.7); }
+.tl small { display: block; color: var(--ink-faint); font-size: 11px; }
+.confirm { border: 1px solid var(--gold); border-radius: 8px; padding: 8px 10px; background: rgba(212,174,104,.07); font-size: 12px; display: grid; gap: 6px; }
+</style></head><body>
+<div class="frame">
+  <div class="win">
+    <div class="tabs">
+      <span class="tab on">Alaric</span><span class="tab">Fertigkeiten</span><span class="tab">Laufbahn</span><span class="tab">Inventar</span>
+      <div class="x"><span class="faint" style="font-size:12px">Charakterbuch · Taste C · Öffnen und Lesen ändern nichts</span><span class="btn ghost">✕</span></div>
+    </div>
+    <div class="body">
+      <div class="col">
+        <div style="display:flex;gap:12px;align-items:center"><div class="portrait">A</div><div><div style="font:600 20px/1.1 var(--head);color:var(--gold-hi)">Alaric</div><div class="dim" style="font-size:12.5px">Stufe 15 · Mage · Rang E · Gilde: Novice</div><div class="faint" style="font-size:11.5px">Spellweaver's Insight · seit Tag 9</div></div></div>
+        <div class="doll">
+          <svg class="fig" viewBox="0 0 150 320"><g fill="rgba(212,174,104,.08)" stroke="rgba(240,215,158,.5)" stroke-width="1.5"><circle cx="75" cy="34" r="22"/><path d="M40 70 Q75 56 110 70 L124 190 L104 188 L100 312 L50 312 L46 188 L26 190Z"/></g><path d="M18 68 L10 300" stroke="rgba(201,161,106,.8)" stroke-width="4"/><circle cx="12" cy="62" r="7" fill="#8fb6f2"/></svg>
+          <div class="slot" style="left:10px;top:20px"><div class="k">Waffe</div><b><span class="rk rkE">E</span>Ashwood Staff</b><span class="dim">MATK +14</span></div>
+          <div class="slot" style="right:10px;top:20px"><div class="k">Nebenhand</div><b><span class="rk rkF">F</span>Focus Lantern</b><span class="dim">MP-Regen</span></div>
+          <div class="slot" style="left:10px;top:150px"><div class="k">Rüstung</div><b><span class="rk rkE">E</span>Quilted Robe</b><span class="dim">DEF +9 · MDEF +12</span></div>
+          <div class="slot" style="right:10px;top:150px"><div class="k">Kleidung</div><b>Wool Cloak</b><span class="dim">Regen, Kälte</span></div>
+          <div class="slot empty" style="left:10px;top:282px"><div class="k">Köcher / Munition</div><b>leer</b></div>
+          <div class="slot" style="right:10px;top:282px"><div class="k">Behälter</div><b>Travel Pack</b><span class="dim">17 Gegenstände</span></div>
+        </div>
+        <div class="card" style="font-size:12px;display:grid;gap:4px"><span class="h" style="font-size:10px">Zuletzt erhalten</span>
+          <div><span class="rk rkE">E</span><b>4 × E-Rank Bear Claw</b> <span class="faint">· Beute · Tag 8 · Mossback Warrens</span></div>
+          <div><span class="rk rkF">F</span><b>Healing Draught ×3</b> <span class="faint">· gekauft · Tag 9 · Markt</span></div></div>
+        <div class="note">Vergleich beim Überfahren eines Inventarstücks: Werte grün/rot gegen das Angelegte. Anlegen bleibt #equip (sofort, Systemaktion).</div>
+      </div>
+      <div class="col">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="h">Attribute</span><span class="chip gold">5 freie Punkte</span></div>
+        <div class="attr"><b>STR</b><span class="dim">Stärke</span><span class="num">14</span><div class="step"><span>−</span><span class="plus">+</span></div></div>
+        <div class="attr"><b>VIT</b><span class="dim">Vitalität</span><span class="num">22</span><div class="step"><span>−</span><span class="plus">+</span></div></div>
+        <div class="attr"><b>AGI</b><span class="dim">Gewandtheit</span><span class="num">18</span><div class="step"><span>−</span><span class="plus">+</span></div></div>
+        <div class="attr" style="background:rgba(141,187,111,.07)"><b>INT</b><span class="dim">Intelligenz</span><span class="num">48 <span class="add">+3</span></span><div class="step"><span>−</span><span class="plus">+</span></div></div>
+        <div class="attr"><b>PER</b><span class="dim">Wahrnehmung</span><span class="num">16</span><div class="step"><span>−</span><span class="plus">+</span></div></div>
+        <div class="attr" style="background:rgba(141,187,111,.07)"><b>WIL</b><span class="dim">Willenskraft</span><span class="num">27 <span class="add">+2</span></span><div class="step"><span>−</span><span class="plus">+</span></div></div>
+        <div class="confirm"><div><b>Vorschau</b> · MATK 120 → <span class="good">126</span> · Max-MP 388 → <span class="good">402</span> · MDEF 41 → <span class="good">43</span></div>
+          <div style="display:flex;gap:8px;align-items:center"><span class="faint num" style="font-size:11px">wird zu: #assign int 3 wil 2</span><span class="btn primary" style="margin-left:auto">Punkte verteilen</span><span class="btn ghost">Zurücksetzen</span></div></div>
+        <div class="h" style="margin-top:4px">Abgeleitete Werte</div>
+        <div class="derived"><div><span class="dim">HP</span><span class="num">182 / 240</span></div><div><span class="dim">MP</span><span class="num">301 / 388</span></div><div><span class="dim">MATK</span><span class="num">120</span></div><div><span class="dim">ATK</span><span class="num">38</span></div><div><span class="dim">DEF</span><span class="num">31</span></div><div><span class="dim">MDEF</span><span class="num">41</span></div><div><span class="dim">Initiative</span><span class="num">22</span></div><div><span class="dim">Krit.</span><span class="num">6 %</span></div></div>
+        <div class="h" style="margin-top:4px">Passive und Wirkungen</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip gold">Spellweaver's Insight</span><span class="chip">Mana Attunement · MP-Regen</span><span class="chip good">Satt bis 19:00</span><span class="chip">Ruhig</span><span class="chip dash" style="border-style:dashed">Rast: zuletzt Tag 8, Copper Kettle</span></div>
+        <div class="note">Herleitung per Tooltip (verschachtelt, wie in CK3): „MATK 120 = INT 48 × … + Waffe 14 + Klassenwahl 8“ – nur aus Engine-Regeln.</div>
+      </div>
+      <div class="col">
+        <span class="h">Meisterschaft</span>
+        <div class="sk"><div class="ic" style="background:radial-gradient(circle,#f19a4b,#5a1c0e)">🜂</div><div class="nm">Flame Lance <span class="tag gold">Entwicklung bereit</span></div><div class="pips"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div><div class="mt">LONG · 14 MP · P5: Kosten −10 %, Kraft +20 %</div><span class="faint" style="font-size:11px">gemeistert</span></div>
+        <div class="sk"><div class="ic" style="background:radial-gradient(circle,#8fb6f2,#1c2b55)">✺</div><div class="nm">Arcane Wave</div><div class="pips"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></div><div class="mt">MEDIUM · Fläche · P3 → P4 noch 6 Einsätze</div><span class="faint" style="font-size:11px">P3</span></div>
+        <div class="sk"><div class="ic" style="background:radial-gradient(circle,#cfeaf7,#284b63)">❄</div><div class="nm">Rimed Aegis Ward</div><div class="pips"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div><div class="mt">Barriere · 8 MP · P2</div><span class="faint" style="font-size:11px">P2</span></div>
+        <span class="h" style="margin-top:6px">Laufbahn</span>
+        <div class="tl">
+          <div>Erwacht in Alderwatch<small>Tag 1 · Stufe 1 · Rang F</small></div>
+          <div>Erster Auftrag: Eber am Mossback-Pfad<small>Tag 3 · mit Ossen</small></div>
+          <div>Glimmerdeep Grotto geräumt<small>Tag 6 · Stufe 11</small></div>
+          <div class="big">Rang E · Spellweaver's Insight<small>Tag 9 · Stufe 15 · Wendepunkt</small></div>
+        </div>
+        <div class="note">Titel/Errungenschaften aus career.feats; „Wendepunkt“ = Erinnerung mit hoher Wichtigkeit. Nur Spielerwissen.</div>
+      </div>
+    </div>
+  </div>
+  <div class="pin" style="left:30px;top:150px">1</div>
+  <div class="pin" style="left:412px;top:84px">2</div>
+  <div class="pin" style="left:412px;top:400px">3</div>
+  <div class="pin" style="left:980px;top:84px">4</div>
+  <div class="pin" style="left:980px;top:480px">5</div>
+  <div class="mock-label">Konzeptmockup · Detail „Charakterbuch“ · nicht freigegeben · Werte und Gegenstände beispielhaft</div>
+</div>
+</body></html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Vision B – Abenteurer-Rahmen (Konzeptmockup)</title>
+<link rel="stylesheet" href="_mock.css">
+<style>
+.frame { background: #120f0b; }
+.bg { position: absolute; inset: 0; }
+.bg svg { width: 100%; height: 100%; }
+.vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(0,0,0,.15), rgba(0,0,0,.75) 75%); }
+.top { position: absolute; left: 0; right: 0; top: 0; height: 46px; display: flex; align-items: center; gap: 18px; padding: 0 16px;
+  background: linear-gradient(180deg, rgba(14,11,8,.97), rgba(14,11,8,.86)); border-bottom: 1px solid var(--line-strong); }
+.crumb { font-size: 13px; color: var(--ink-dim); } .crumb b { color: var(--ink); font-weight: 600; }
+.dayarc { margin-left: auto; margin-right: auto; display: flex; align-items: center; gap: 10px; font-size: 12.5px; }
+.menu { display: flex; gap: 6px; }
+.menu .m { display: flex; align-items: center; gap: 5px; font-size: 12px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 5px; background: rgba(40,32,24,.8); }
+.left { position: absolute; top: 58px; left: 14px; width: 272px; bottom: 110px; display: flex; flex-direction: column; gap: 10px; }
+.right { position: absolute; top: 58px; right: 14px; width: 300px; bottom: 110px; display: flex; flex-direction: column; gap: 10px; }
+.center { position: absolute; top: 58px; left: 300px; right: 328px; bottom: 110px; display: flex; flex-direction: column; }
+.story { flex: 1; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px 30px 10px; background: linear-gradient(180deg, rgba(14,11,8,.78), rgba(14,11,8,.9)); border: 1px solid var(--line); border-radius: 10px; position: relative; }
+.story .fade { position: absolute; left: 0; right: 0; top: 0; height: 70px; background: linear-gradient(180deg, rgba(14,11,8,.95), transparent); border-radius: 10px 10px 0 0; }
+.actmark { display: inline-flex; gap: 8px; align-items: center; font-size: 12.5px; color: var(--gold-hi); border: 1px solid rgba(212,174,104,.45); border-radius: 99px; padding: 3px 11px; background: rgba(212,174,104,.08); margin: 4px 0 10px; }
+.ledger { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0 2px; border-top: 1px dashed var(--line); margin-top: 8px; }
+.hero { padding: 12px; display: grid; grid-template-columns: 70px 1fr; gap: 10px; align-items: center; }
+.hero .portrait { width: 70px; height: 70px; font-size: 26px; }
+.bars { padding: 0 12px 12px; display: grid; gap: 6px; }
+.attn { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 12px 12px; }
+.attn .chip { background: rgba(212,174,104,.12); }
+.sec { padding: 10px 12px; }
+.mate { display: grid; grid-template-columns: 40px 1fr; gap: 8px; align-items: center; }
+.mate .portrait { width: 40px; height: 40px; font-size: 15px; border-width: 1.5px; }
+.goal li { list-style: none; margin: 3px 0; font-size: 12.5px; }
+.goal ul { padding: 0; margin: 6px 0; }
+.person { display: grid; grid-template-columns: 44px 1fr; gap: 9px; align-items: center; padding: 7px 8px; border-radius: 7px; border: 1px solid transparent; }
+.person:hover, .person.sel { border-color: var(--line-strong); background: rgba(255,255,255,.04); }
+.person .portrait { width: 44px; height: 44px; font-size: 16px; border-width: 1.5px; }
+.person .acts { grid-column: 1 / -1; display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
+.route { display: grid; grid-template-columns: 1fr auto; gap: 4px; font-size: 12.5px; padding: 5px 0; border-bottom: 1px solid rgba(204,166,98,.1); }
+.bottom { position: absolute; left: 14px; right: 14px; bottom: 30px; height: 74px; display: grid; grid-template-columns: 1fr 560px; gap: 12px; }
+.inputwrap { display: flex; flex-direction: column; gap: 6px; }
+.modes { display: flex; gap: 6px; font-size: 11.5px; }
+.modes span { padding: 2px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--ink-dim); }
+.modes span.on { border-color: var(--gold); color: var(--gold-hi); }
+.hotbar { display: flex; gap: 6px; align-items: flex-end; padding: 6px 8px; background: rgba(14,11,8,.92); border: 1px solid var(--line-strong); border-radius: 10px; }
+.slot { width: 56px; height: 56px; border-radius: 8px; border: 1px solid var(--line-strong); position: relative; display: grid; place-items: center; font-size: 22px;
+  background: radial-gradient(circle at 50% 35%, rgba(255,255,255,.08), rgba(0,0,0,.4)); }
+.slot small { position: absolute; bottom: 2px; right: 4px; font: 600 9px/1 var(--num); color: var(--ink-dim); }
+.slot .k { position: absolute; top: 2px; left: 4px; font: 600 9px/1 var(--num); color: var(--ink-faint); }
+.slot.ctx { border-color: rgba(141,187,111,.6); }
+.slot.off { opacity: .42; }
+.slot.fire { background: radial-gradient(circle at 50% 40%, #f19a4b, #5a1c0e 75%); }
+.slot.arc { background: radial-gradient(circle at 50% 40%, #8fb6f2, #1c2b55 75%); }
+.slot.ice { background: radial-gradient(circle at 50% 40%, #cfeaf7, #284b63 75%); }
+.slot.pot { background: radial-gradient(circle at 50% 40%, #e0696a, #4a1515 75%); }
+.sep { width: 1px; align-self: stretch; background: var(--line-strong); margin: 0 4px; }
+.hbl { font-size: 10px; color: var(--ink-faint); writing-mode: vertical-rl; transform: rotate(180deg); }
+</style></head><body>
+<div class="frame">
+  <div class="bg"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f6f8f"/><stop offset=".55" stop-color="#c9b48d"/><stop offset="1" stop-color="#5a4a35"/></linearGradient></defs>
+    <rect width="1440" height="900" fill="url(#sky)"/>
+    <path d="M0 470 Q200 400 420 450 T860 430 T1440 440 V900 H0Z" fill="#4c5a4a" opacity=".7"/>
+    <path d="M0 520 H1440 V900 H0Z" fill="#3a3024"/>
+    <g fill="#2a2219"><rect x="120" y="360" width="60" height="170"/><rect x="110" y="345" width="80" height="22"/><rect x="180" y="420" width="420" height="110"/><rect x="600" y="330" width="70" height="200"/><rect x="590" y="315" width="90" height="22"/><rect x="670" y="410" width="520" height="120"/><rect x="1190" y="350" width="64" height="180"/><rect x="1182" y="336" width="80" height="20"/></g>
+    <g fill="#5b3f26" opacity=".95"><path d="M220 600 l70 -50 l70 50z"/><path d="M520 610 l80 -55 l80 55z"/><path d="M880 600 l70 -48 l70 48z"/><path d="M1120 615 l75 -52 l75 52z"/></g>
+    <g fill="#8c3b2a" opacity=".85"><rect x="225" y="600" width="130" height="16"/><rect x="525" y="610" width="150" height="16"/><rect x="885" y="600" width="130" height="16"/><rect x="1125" y="615" width="140" height="16"/></g>
+  </svg></div>
+  <div class="vignette"></div>
+
+  <div class="top">
+    <div class="crumb">Valedorn Crown › <b>Alderwatch</b> › Markt · Proviantstand an der Nordreihe</div>
+    <div class="dayarc">
+      <svg width="120" height="26" viewBox="0 0 120 26"><path d="M6 24 Q60 -10 114 24" fill="none" stroke="rgba(204,166,98,.45)" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="60" cy="7" r="6" fill="#f0d79e"/><line x1="0" y1="24" x2="120" y2="24" stroke="rgba(204,166,98,.35)"/></svg>
+      <span><b>Tag 9</b> · <span class="num">13:00</span> · Mittag</span>
+    </div>
+    <span class="chip gold num">◎ 1 393 gold</span>
+    <div class="menu"><span class="m">⌖ Atlas <span class="kbd">M</span></span><span class="m">✉ Chronik <span class="kbd">J</span></span><span class="m">✦ Charakter <span class="kbd">C</span></span><span class="m">⚱ Inventar <span class="kbd">I</span></span><span class="m">☉ Personen <span class="kbd">P</span></span></div>
+  </div>
+
+  <div class="left">
+    <div class="panel">
+      <div class="hero"><div class="portrait">A</div><div><div style="font-family:var(--head);font-size:18px">Alaric</div><div class="dim" style="font-size:12px">Stufe 15 · Mage · Rang E<br>Gilde: Novice</div></div></div>
+      <div class="bars">
+        <div class="bar hp"><b>HP</b><div class="track"><div class="fill" style="width:76%"></div></div><span class="num">182/240</span></div>
+        <div class="bar mp"><b>MP</b><div class="track"><div class="fill" style="width:78%"></div></div><span class="num">301/388</span></div>
+        <div class="bar sta"><b>STA</b><div class="track"><div class="fill" style="width:100%"></div></div><span class="num">100/100</span></div>
+        <div class="bar xp"><b>XP</b><div class="track"><div class="ghost" style="width:31%"></div><div class="fill" style="width:24%"></div></div><span class="num">390/1600</span></div>
+      </div>
+      <div class="attn"><span class="chip gold">✦ Klassenentwicklung wählbar</span><span class="chip">5 freie Punkte</span></div>
+    </div>
+    <div class="panel sec">
+      <div class="h">Party</div>
+      <div class="mate" style="margin-top:8px"><div class="portrait">O</div><div><div style="font-size:13px">Ossen <span class="tag" style="margin-left:4px">folgt</span></div>
+        <div class="bar hp" style="grid-template-columns:22px 1fr auto"><b style="font-size:9px">HP</b><div class="track"><div class="fill" style="width:97%"></div></div><span class="num" style="font-size:10px">155/160</span></div></div></div>
+    </div>
+    <div class="panel sec goal">
+      <div class="h">Angeheftet</div>
+      <div style="font-family:var(--head);font-size:14px;margin-top:6px">Clear Old Crown Catacombs, Level 1</div>
+      <ul><li>✓ Aufsuchen: Old Crown Catacombs</li><li>○ Ebene 1 räumen <span class="faint">(2 von 3 Abschnitten bekannt)</span></li></ul>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag gold">Rang F</span><span class="tag">60 gold</span><span class="btn ghost" style="padding:4px 8px;font-size:11.5px">✎ Zum Ziel</span></div>
+    </div>
+    <div class="panel sec">
+      <div class="h">Wirkungen</div>
+      <div style="font-size:12px;margin-top:6px" class="dim">Satt (bis 19:00) · Ruhig</div>
+    </div>
+  </div>
+
+  <div class="center">
+    <div class="story">
+      <div class="fade"></div>
+      <div class="prose" style="opacity:.4"><p>Alaric counted the claws twice on the walk from the gate. Four, clean at the root, the fourth still with a thread of sinew he had not been able to cut away in the rain.</p></div>
+      <div class="prose" style="opacity:.55"><p>Rain had followed them in from the west gate. Under the awnings of the <span class="kw-l">north row</span> the stallholders were already lowering the side cloths, and the smell of wet wool and smoked fish hung over the market.</p></div>
+      <div class="actmark">⟶ Alaric bietet dem <span class="kw-p">Händler</span> die Bärenfelle an <span class="faint">· über HUD gewählt</span></div>
+      <div class="prose">
+        <p>The <span class="kw-p">merchant</span> came around the stack of hams. He pinched the hide, turned the claw in the light, and ran his thumb along the guard edge where the fat had been poorly cut away.</p>
+        <p><span class="say">"Dock bear, this. Coldwell water."</span> He glanced up. <span class="say">"Hide's in fair order—few bolt holes, see, here and by the shoulder—no rot, good winter coat. Claws go to fletchers and knife-wrights. Four gold each in ones and twos, but a set of four clean ones I'd give twenty for."</span></p>
+        <p><span class="kw-p">Ossen</span> leaned on the post beside the stall, watching the rain drift over the <span class="kw-l">north row</span>. <span class="say">"Twenty's fair,"</span> he murmured. <span class="say">"The furrier on Tanner's Lane pays worse."</span></p>
+      </div>
+      <div class="ledger">
+        <span class="chip gold">⚖ Angebot: 4 × <span class="kw-i">E-Rank Bear Claw</span> für <b class="num">20 gold</b></span>
+        <span class="chip">◷ +10 min</span>
+        <span class="chip good">☉ Neu bekannt: Tanner's Lane (gehört)</span>
+        <span class="btn primary" style="padding:4px 10px">Annehmen…</span><span class="btn" style="padding:4px 10px">Gegenangebot ✎</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="panel sec" style="flex:1">
+      <div class="h">Szene · Proviantstand</div>
+      <div class="person sel" style="margin-top:8px"><div class="portrait">H</div><div><div style="font-size:13.5px">Merchant <span class="faint" style="font-size:11px">(Name unbekannt)</span></div><div class="dim" style="font-size:11.5px">Proviantier · ENGAGED · bemerkt Alaric</div></div>
+        <div class="acts"><span class="btn" style="padding:4px 8px">⚖ Handel</span><span class="btn" style="padding:4px 8px">✎ Ansprechen</span><span class="btn" style="padding:4px 8px">Geben…</span><span class="btn ghost" style="padding:4px 8px">⋯</span></div></div>
+      <div class="person"><div class="portrait">O</div><div><div style="font-size:13.5px">Ossen <span class="tag">Party</span></div><div class="dim" style="font-size:11.5px">Abenteurer · Gemeinsam erlebt: 4 Momente</div></div></div>
+      <div class="divider"></div>
+      <div class="h">Am Boden · Merkmale</div>
+      <div style="font-size:12.5px;margin-top:6px" class="dim">Nichts Freies am Boden · Marktbrunnen · Tor zur Nordreihe</div>
+      <div class="divider"></div>
+      <div class="h">Nahe Wege</div>
+      <div style="margin-top:4px">
+        <div class="route"><span>Adventurers' Guild hall</span><span class="tag">besucht</span></div>
+        <div class="route"><span>Tanner's Lane</span><span class="tag dash">gehört</span></div>
+        <div class="route"><span>The old west watchtower</span><span class="tag">besucht</span></div>
+        <div class="route"><span>Old Crown Catacombs</span><span class="tag red">Dungeon</span></div>
+      </div>
+      <div style="margin-top:8px"><span class="btn ghost" style="font-size:11.5px">Alle 19 Ziele · Atlas öffnen <span class="kbd">M</span></span></div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="inputwrap">
+      <div class="modes"><span class="on">✍ Frei</span><span>„ Sagen</span><span>✦ Tun</span><span class="faint" style="border:none">Präfixe formen nur deinen Text – die Deutung bleibt beim Planner</span></div>
+      <div class="input">Was tut Alaric? <span class="faint" style="font-size:12px">– freie Eingabe bleibt immer möglich</span><span class="send">➤</span></div>
+    </div>
+    <div class="hotbar">
+            <div class="slot ctx"><span class="k">1</span>⚖<small>Handel</small></div>
+      <div class="slot ctx"><span class="k">2</span>☾<small>Rast</small></div>
+      <div class="slot ctx"><span class="k">3</span>➶<small>Wege</small></div>
+      <div class="sep"></div>
+            <div class="slot fire off"><span class="k">4</span>🜂<small>14</small></div>
+      <div class="slot arc off"><span class="k">5</span>✺<small>14</small></div>
+      <div class="slot ice off"><span class="k">6</span>❄<small>8</small></div>
+      <div class="slot pot"><span class="k">7</span>⚗<small>×3</small></div>
+      <div class="slot"><span class="k">8</span>＋</div>
+    </div>
+  </div>
+
+  <div class="pin" style="left:760px;top:14px">1</div>
+  <div class="pin" style="left:258px;top:66px">2</div>
+  <div class="pin" style="left:314px;top:322px">3</div>
+  <div class="pin" style="left:290px;top:736px">4</div>
+  <div class="pin" style="left:1102px;top:64px">5</div>
+  <div class="pin" style="left:862px;top:796px">6</div>
+  <div class="mock-label">Konzeptmockup · Vision B „Abenteurer-Rahmen“ · nicht freigegeben · Platzhaltergrafik</div>
+</div>
+</body></html>

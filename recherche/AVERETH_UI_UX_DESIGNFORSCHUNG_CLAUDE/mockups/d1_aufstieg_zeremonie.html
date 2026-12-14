@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Detail – Aufstieg und Klassenwahl als Zeremonie (Konzeptmockup)</title>
+<link rel="stylesheet" href="_mock.css">
+<style>
+.frame { background: #0b0907; }
+.under { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 60%, #3b2a19, #0b0907 70%); filter: blur(3px); opacity: .6; }
+.rays { position: absolute; left: 50%; top: 120px; width: 1100px; height: 1100px; transform: translate(-50%, -50%);
+  background: repeating-conic-gradient(from 0deg, rgba(240,215,158,.10) 0 4deg, transparent 4deg 13deg); border-radius: 50%; -webkit-mask: radial-gradient(circle, #000 0 30%, transparent 62%); mask: radial-gradient(circle, #000 0 30%, transparent 62%); }
+.seal { position: absolute; left: 50%; top: 34px; transform: translateX(-50%); width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; text-align: center;
+  background: radial-gradient(circle at 35% 30%, #f3d896, #a8792f 60%, #5c3d12); box-shadow: 0 0 0 6px rgba(0,0,0,.5), 0 0 0 8px #d4ae68, 0 0 60px rgba(240,215,158,.55); color: #2a1a08; }
+.seal b { display: block; font: 700 64px/0.9 var(--head); }
+.seal small { font: 700 11px/1.2 var(--head); letter-spacing: .2em; }
+.title { position: absolute; left: 0; right: 0; top: 196px; text-align: center; }
+.title h1 { margin: 0; font: 600 30px/1.1 var(--head); letter-spacing: .14em; color: var(--gold-hi); text-shadow: 0 2px 10px rgba(0,0,0,.8); }
+.title p { margin: 6px 0 0; color: var(--ink-dim); font-size: 14px; }
+.choices { position: absolute; left: 150px; right: 150px; top: 290px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.cc { border: 1px solid var(--line-strong); border-radius: 12px; padding: 18px 20px; background: linear-gradient(180deg, rgba(46,38,29,.96), rgba(20,16,12,.97)); position: relative; box-shadow: var(--shadow); display: grid; grid-template-columns: 96px 1fr; gap: 6px 16px; }
+.cc.sel { border-color: var(--gold-hi); box-shadow: 0 0 0 1px var(--gold-hi), 0 0 34px rgba(240,215,158,.28), var(--shadow); }
+.emb { width: 96px; height: 96px; border-radius: 14px; display: grid; place-items: center; font-size: 46px; grid-row: span 3; }
+.cc h2 { margin: 0; font: 600 21px/1.15 var(--head); letter-spacing: .05em; color: var(--gold-hi); }
+.cc .sub { font-size: 12px; color: var(--ink-faint); }
+.eff { display: flex; gap: 6px; flex-wrap: wrap; }
+.eff .tag { font-size: 12px; padding: 3px 9px; }
+.delta { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto auto auto; gap: 4px 10px; font-size: 13px; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); align-items: center; }
+.delta .num { text-align: right; }
+.delta .to { color: var(--good); font-weight: 700; } .delta .worse { color: var(--bad); font-weight: 700; }
+.flav { grid-column: 1 / -1; font: italic 14px/1.5 var(--prose); color: var(--ink-dim); margin-top: 6px; }
+.bottom { position: absolute; left: 150px; right: 150px; top: 584px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 26px; }
+.life { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: rgba(12,10,8,.85); }
+.stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 8px; }
+.stats div { text-align: center; } .stats b { display: block; font: 700 22px/1.1 var(--num); color: var(--gold-hi); } .stats span { font-size: 11px; color: var(--ink-dim); }
+.acts { display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.acts .btn { justify-content: center; padding: 10px 14px; font-size: 14px; }
+.evo { border: 1px dashed var(--line-strong); border-radius: 10px; padding: 8px 12px; font-size: 12.5px; display: flex; gap: 10px; align-items: center; }
+</style></head><body>
+<div class="frame">
+  <div class="under"></div>
+  <div class="rays"></div>
+  <div class="seal"><div><small>RANG</small><b>E</b><small>ERREICHT</small></div></div>
+  <div class="title"><h1>Alaric · Stufe 15</h1><p>Tag 9, Alderwatch · Ein neuer Rang öffnet einen Weg, der nur einmal gewählt wird.</p></div>
+  <div class="choices">
+    <div class="cc sel">
+      <div class="emb" style="background:radial-gradient(circle at 40% 35%, #9ec0f0, #23376b 70%); box-shadow: 0 0 24px rgba(82,135,207,.5)">✺</div>
+      <h2>Spellweaver's Insight</h2>
+      <div class="sub">Klassenwahl · Rang E · immer aktiv</div>
+      <div class="eff"><span class="tag gold">MATK +8</span><span class="tag gold">Arkane MP-Kosten −8 %</span></div>
+      <div class="delta"><span class="dim">Magischer Angriff</span><span class="num dim">112</span><span class="faint">→</span><span class="num to">120</span>
+        <span class="dim">Flame Lance kostet</span><span class="num dim">14 MP</span><span class="faint">→</span><span class="num to">13 MP</span>
+        <span class="dim">Arcane Wave kostet</span><span class="num dim">14 MP</span><span class="faint">→</span><span class="num to">13 MP</span></div>
+      <div class="flav">„Wer das Gewebe einmal gelesen hat, verschwendet keinen Faden mehr.“</div>
+      <div class="badge" style="position:absolute;right:14px;top:14px">ausgewählt</div>
+    </div>
+    <div class="cc">
+      <div class="emb" style="background:radial-gradient(circle at 40% 35%, #e6d4a6, #5b4630 70%); box-shadow: 0 0 24px rgba(212,174,104,.35)">⛨</div>
+      <h2>Mage Warden</h2>
+      <div class="sub">Klassenwahl · Rang E · immer aktiv</div>
+      <div class="eff"><span class="tag gold">DEF +4</span><span class="tag gold">Erlittener phys. Schaden −8 %</span></div>
+      <div class="delta"><span class="dim">Verteidigung</span><span class="num dim">31</span><span class="faint">→</span><span class="num to">35</span>
+        <span class="dim">Treffer von 50 phys. Schaden</span><span class="num dim">50</span><span class="faint">→</span><span class="num to">46</span>
+        <span class="dim">Magischer Angriff</span><span class="num dim">112</span><span class="faint">→</span><span class="num dim">112</span></div>
+      <div class="flav">„Ein Zauberer, der stehen bleibt, wenn die Klingen kommen.“</div>
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="life">
+      <div class="h">Bilanz von Rang F · aus der Chronik</div>
+      <div class="stats"><div><b>9</b><span>Tage</span></div><div><b>7</b><span>Aufträge</span></div><div><b>41</b><span>Gegner besiegt</span></div><div><b>12</b><span>Orte besucht</span></div><div><b>4</b><span>Momente mit Ossen</span></div></div>
+      <div class="evo" style="margin-top:10px"><span class="tag gold">Bereit</span>Skill-Entwicklung: <b>Ascendant Flame Lance</b> <span class="faint">(Flame Lance gemeistert, P5)</span><span class="btn" style="margin-left:auto">Ansehen</span></div>
+    </div>
+    <div class="acts">
+      <span class="btn primary">Spellweaver's Insight endgültig wählen</span>
+      <span class="btn">Später entscheiden – Angebot bleibt im Charakterbuch</span>
+      <div class="note" style="text-align:center">Die Engine bucht die Wahl; die Erzählung würdigt sie danach. Werte = Vorschau aus bekannten Formeln.</div>
+    </div>
+  </div>
+  <div style="position:absolute;left:150px;right:150px;top:790px;display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--ink-dim)">
+    <span class="h" style="font-size:10.5px">Danach</span>
+    <span class="chip">① Engine bucht die Wahl</span><span class="faint">→</span><span class="chip">② kurze Erzählszene würdigt den Moment</span><span class="faint">→</span><span class="chip">③ Wendepunkt in der Chronik</span><span class="faint">→</span><span class="chip">④ Charakterbuch zeigt den neuen Pfad</span>
+  </div>
+  <div class="pin" style="left:612px;top:40px">1</div>
+  <div class="pin" style="left:126px;top:296px">2</div>
+  <div class="pin" style="left:126px;top:450px">3</div>
+  <div class="pin" style="left:126px;top:590px">4</div>
+  <div class="pin" style="left:756px;top:590px">5</div>
+  <div class="mock-label">Konzeptmockup · Detail „Aufstieg als Zeremonie“ · nicht freigegeben · Werte und Namen beispielhaft (Sandbox-Fixture)</div>
+</div>
+</body></html>

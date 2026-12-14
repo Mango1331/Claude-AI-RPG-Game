@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Vision A – Chronik (Konzeptmockup)</title>
+<link rel="stylesheet" href="_mock.css">
+<style>
+.frame { background: radial-gradient(ellipse at 50% 40%, #2a2016 0%, #0c0907 70%); }
+.desk { position: absolute; inset: 0; background:
+  repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 2px, transparent 2px 9px), radial-gradient(ellipse at 50% 120%, rgba(212,174,104,.12), transparent 60%); }
+.book { position: absolute; left: 70px; right: 70px; top: 54px; bottom: 74px; display: grid; grid-template-columns: 1fr 1fr; filter: drop-shadow(0 22px 40px rgba(0,0,0,.7)); }
+.page { position: relative; padding: 38px 44px 30px 52px; color: #2b2116;
+  background: linear-gradient(90deg, #d9c9a6 0%, #e9dcbe 8%, #efe4c9 60%, #e3d3b1 100%); }
+.page.left { border-radius: 10px 0 0 10px; padding-right: 150px; }
+.page.right { border-radius: 0 10px 10px 0; background: linear-gradient(270deg, #d9c9a6 0%, #e9dcbe 8%, #efe4c9 60%, #e1d0ad 100%); padding-left: 46px; }
+.gutter { position: absolute; top: 0; bottom: 0; left: 50%; width: 46px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, rgba(60,40,20,.28), transparent); pointer-events: none; z-index: 3; }
+.runhead { font: 600 11px/1 var(--head); letter-spacing: .22em; text-transform: uppercase; color: #7a5b33; display: flex; justify-content: space-between; border-bottom: 1px solid rgba(122,91,51,.35); padding-bottom: 8px; margin-bottom: 16px; }
+.bprose { font-family: var(--prose); font-size: 16px; line-height: 1.62; color: #2b2116; }
+.bprose p { margin: 0 0 11px; }
+.bprose .old { color: rgba(43,33,22,.5); }
+.bprose .say { color: #8a3a16; }
+.drop::first-letter { float: left; font: 700 52px/0.9 var(--head); color: #8a3a16; margin: 6px 8px 0 0; text-shadow: 1px 1px 0 #d4ae68; }
+.k-p { border-bottom: 1.5px dotted #3d5a78; color: #23415f; } .k-l { border-bottom: 1.5px dotted #3f6b2c; color: #2f5420; } .k-i { border-bottom: 1.5px dotted #8a5a12; color: #6d470e; }
+.marg { position: absolute; right: 18px; width: 118px; font: italic 12px/1.3 var(--prose); color: #6d4b22; border-left: 2px solid rgba(138,90,18,.45); padding-left: 7px; }
+.marg b { font-style: normal; font-family: var(--num); font-size: 11.5px; color: #8a2f1c; }
+.marg .g { color: #3f6b2c; } .marg small { display: block; color: #8b7556; font-size: 10.5px; }
+.actline { font: 600 12px/1.3 var(--body); color: #6d4b22; letter-spacing: .02em; margin: 6px 0 12px; display: flex; align-items: center; gap: 8px; }
+.actline::before, .actline::after { content: ""; flex: 1; height: 1px; background: rgba(122,91,51,.35); }
+.tip { position: absolute; left: 52px; top: 372px; width: 300px; z-index: 20; background: #1b1510; color: var(--ink); border: 1px solid var(--gold); border-radius: 8px; padding: 10px 12px; box-shadow: var(--shadow); font-size: 12.5px; }
+.tip::before { content: ""; position: absolute; top: -7px; left: 40px; width: 12px; height: 12px; background: #1b1510; border-left: 1px solid var(--gold); border-top: 1px solid var(--gold); transform: rotate(45deg); }
+.ribbons { position: absolute; right: -30px; top: 40px; display: flex; flex-direction: column; gap: 6px; z-index: 4; }
+.rib { writing-mode: vertical-rl; transform: rotate(180deg); font: 600 11px/1 var(--head); letter-spacing: .14em; text-transform: uppercase; padding: 12px 7px; color: #f3e3bd; border-radius: 0 4px 4px 0; box-shadow: 0 2px 4px rgba(0,0,0,.35); }
+.vign { height: 170px; border-radius: 6px; border: 1px solid rgba(122,91,51,.5); position: relative; overflow: hidden;
+  background: linear-gradient(180deg, rgba(43,33,22,.0), rgba(43,33,22,.55)), radial-gradient(ellipse at 30% 30%, #b98d5a, #5a3c22 75%); }
+.vign svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vign .cap { position: absolute; left: 12px; bottom: 9px; color: #f6ecd6; font: 600 15px/1.2 var(--head); letter-spacing: .06em; text-shadow: 0 1px 3px #000; }
+.vign .cap small { display: block; font: 400 11.5px/1.3 var(--body); letter-spacing: 0; opacity: .9; }
+.psec { font: 700 10.5px/1 var(--head); letter-spacing: .2em; text-transform: uppercase; color: #7a5b33; margin: 14px 0 7px; }
+.who { display: flex; gap: 14px; }
+.who .p { display: flex; gap: 8px; align-items: center; font-size: 12.5px; }
+.who .p .portrait { width: 38px; height: 38px; font-size: 15px; }
+.opts { display: grid; gap: 6px; }
+.opt { font: 15px/1.35 var(--prose); color: #2b2116; display: flex; gap: 8px; align-items: baseline; }
+.opt .m { font: 700 11px/1 var(--head); color: #8a3a16; width: 16px; }
+.opt .t { flex: 1; border-bottom: 1px dashed rgba(122,91,51,.35); padding-bottom: 3px; }
+.opt .k { font: 600 10px/1 var(--body); color: #7a5b33; border: 1px solid rgba(122,91,51,.5); border-radius: 99px; padding: 2px 6px; }
+.quill { margin-top: 12px; border: 1.5px solid rgba(122,91,51,.55); border-radius: 6px; padding: 10px 12px; font: italic 15px/1.3 var(--prose); color: rgba(43,33,22,.55); background: rgba(255,255,255,.25); display: flex; align-items: center; }
+.quill .send { margin-left: auto; font: 700 12px/1 var(--body); font-style: normal; color: #f3e3bd; background: #6d4b22; border-radius: 4px; padding: 7px 10px; }
+.seal { position: absolute; right: 54px; bottom: 30px; width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; text-align: center;
+  background: radial-gradient(circle at 35% 30%, #c4534a, #6e1d18 75%); color: #f6e0c8; font: 700 10px/1.15 var(--head); letter-spacing: .06em; box-shadow: 0 3px 8px rgba(0,0,0,.4), inset 0 0 0 3px rgba(255,255,255,.12); transform: rotate(-8deg); }
+.foot { position: absolute; left: 70px; right: 70px; bottom: 26px; height: 38px; display: flex; align-items: center; gap: 18px; padding: 0 16px; background: rgba(12,10,8,.78); border: 1px solid var(--line-strong); border-radius: 8px; font-size: 12.5px; }
+.foot .bar { width: 150px; grid-template-columns: 24px 1fr auto; }
+.topbar { position: absolute; left: 70px; right: 70px; top: 14px; display: flex; align-items: center; gap: 14px; color: var(--ink-dim); font-size: 12.5px; }
+</style></head><body>
+<div class="frame"><div class="desk"></div>
+  <div class="topbar"><span class="h" style="font-size:12px">Avereth · Chronik des Alaric</span><span>Band I · Rang E</span><span style="margin-left:auto" class="faint">Blättern: ← → · Lesezeichen 1–6 · Ansicht: Chronik ▾ (Abenteuer · Kommandotisch)</span></div>
+  <div class="book">
+    <div class="page left">
+      <div class="runhead"><span>Kapitel IX · Der Markt von Alderwatch</span><span>Tag 9 · Mittag</span></div>
+      <div class="bprose">
+        <p class="old">Rain had followed them in from the west gate. Under the awnings of the <span class="k-l">north row</span> the stallholders were already lowering the side cloths.</p>
+        <div class="actline">Alaric bietet dem Händler die vier Klauen an</div>
+        <p class="drop">The <span class="k-p">merchant</span> came around the stack of hams. He pinched the hide, turned the claw in the light, and ran his thumb along the guard edge where the fat had been poorly cut away.</p>
+        <p><span class="say">"Dock bear, this. Coldwell water."</span> He glanced up. <span class="say">"Claws go to fletchers and knife-wrights. Four gold each in ones and twos, but a set of four clean ones I'd give twenty for."</span></p>
+        <p><span class="k-p">Ossen</span> leaned on the post beside the stall. <span class="say">"Twenty's fair,"</span> he murmured. <span class="say">"The furrier on <span class="k-l">Tanner's Lane</span> pays worse."</span></p>
+      </div>
+      <div class="marg" style="top:150px"><small>Zug 214</small>+10 min · 13:00</div>
+      <div class="marg" style="top:236px"><small>Angebot (bindend)</small><b>4 × E-Rank Bear Claw</b> für <b>20 gold</b><small>Annehmen: Lesezeichen „Handel“</small></div>
+      <div class="marg" style="top:390px"><small>Neu bekannt</small><span class="g">Tanner's Lane</span><small>gehört, nicht besucht</small></div>
+      <div class="tip">
+        <div style="display:flex;gap:10px;align-items:center"><div class="portrait" style="width:42px;height:42px;font-size:16px">O</div>
+          <div><b>Ossen</b> <span class="tag">Party</span><div class="dim" style="font-size:11.5px">Abenteurer · folgt dir seit Tag 6</div></div></div>
+        <div class="divider"></div>
+        <div style="font-size:12px" class="dim">Gemeinsam erlebt</div>
+        <div style="font-size:12px">· Der Eber am Mossback-Pfad (Tag 6)<br>· Zwei Nächte in der Copper Kettle<br>· Hat dir bei den Ghulen den Rücken freigehalten</div>
+        <div class="note" style="margin-top:6px">Nur Spielerwissen – keine Gesinnungswerte, keine Pläne.</div>
+      </div>
+    </div>
+    <div class="page right">
+      <div class="runhead"><span>Die Szene</span><span>Valedorn Crown · Alderwatch</span></div>
+      <div class="vign">
+        <svg viewBox="0 0 560 170" preserveAspectRatio="none"><g fill="#3a2716" opacity=".75"><path d="M0 120 L40 70 L90 70 L120 40 L160 75 L230 75 L260 50 L300 80 L380 80 L410 30 L450 80 L560 70 V170 H0Z"/></g>
+          <g fill="#2a1b0e"><rect x="60" y="100" width="120" height="70"/><path d="M50 100 L120 70 L190 100Z"/><rect x="330" y="95" width="150" height="75"/><path d="M320 95 L405 62 L490 95Z"/></g>
+          <g stroke="rgba(230,220,200,.35)" stroke-width="1"><path d="M20 0 L12 170 M90 0 L82 170 M160 0 L152 170 M240 0 L232 170 M320 0 L312 170 M400 0 L392 170 M480 0 L472 170 M540 0 L532 170"/></g></svg>
+        <div class="cap">Proviantstand an der Nordreihe<small>Markt · Regen · Mittag · Hintergrundbild aus dem lokalen Bildsatz</small></div>
+      </div>
+      <div class="psec">Hier sind</div>
+      <div class="who">
+        <div class="p"><div class="portrait">H</div><div>Händler<div class="faint" style="font-size:11px">Name unbekannt · Proviantier</div></div></div>
+        <div class="p"><div class="portrait">O</div><div>Ossen<div class="faint" style="font-size:11px">Party · 155/160</div></div></div>
+      </div>
+      <div class="psec">Was könnte Alaric tun? <span style="letter-spacing:0;text-transform:none;font-family:var(--body);font-weight:400">· Vorschläge sind Entwürfe, nichts wird ohne dich gesendet</span></div>
+      <div class="opts">
+        <div class="opt"><span class="m">I</span><span class="t">Das Angebot über zwanzig Gold annehmen</span><span class="k">sofort · Engine</span></div>
+        <div class="opt"><span class="m">II</span><span class="t">Ein Gegenangebot machen …</span><span class="k">Entwurf ✎</span></div>
+        <div class="opt"><span class="m">III</span><span class="t">Nach dem Kürschner in der Tanner's Lane fragen</span><span class="k">Entwurf ✎</span></div>
+        <div class="opt"><span class="m">IV</span><span class="t">Weiterziehen – Wege & Ziele</span><span class="k">Lesezeichen</span></div>
+      </div>
+      <div class="quill">Was tut Alaric? – mit eigener Feder schreiben …<span class="send">Schreiben ⏎</span></div>
+      <div class="psec">Angeheftet</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:12.5px">
+        <div style="border:1px solid rgba(122,91,51,.45);border-radius:6px;padding:8px 10px;background:rgba(255,255,255,.18)"><b style="font-family:var(--prose);font-size:14px">Clear Old Crown Catacombs, Level 1</b><div style="margin-top:4px">✓ Aufsuchen · ○ Ebene 1 räumen</div><div style="color:#7a5b33;margin-top:3px">Gilde · Rang F · 60 gold</div></div>
+        <div style="border:1px dashed rgba(138,58,22,.55);border-radius:6px;padding:8px 10px;background:rgba(255,255,255,.12)"><b style="font-family:var(--prose);font-size:14px">Die Lieferung für Hargun</b><div style="margin-top:4px">bis Tag 10 abends · <span style="color:#8a3a16">noch ~30 h</span></div><div style="color:#7a5b33;margin-top:3px">Faden · Zeichen: „Hargun wartet am Tor“</div></div>
+      </div>
+      <div class="seal">RANG<br>E<br>ERREICHT</div>
+    </div>
+    <div class="gutter"></div>
+    <div class="ribbons">
+      <div class="rib" style="background:#7d2a20">Chronik</div>
+      <div class="rib" style="background:#28456b">Personen</div>
+      <div class="rib" style="background:#3f5f2b">Orte</div>
+      <div class="rib" style="background:#8a6420">Aufträge</div>
+      <div class="rib" style="background:#4d3a5c">Bestiarium</div>
+      <div class="rib" style="background:#5a4632">Alaric</div>
+    </div>
+  </div>
+  <div class="foot">
+    <b class="gold" style="font-family:var(--head);letter-spacing:.08em">Alaric</b>
+    <div class="bar hp"><b>HP</b><div class="track"><div class="fill" style="width:76%"></div></div><span class="num">182/240</span></div>
+    <div class="bar mp"><b>MP</b><div class="track"><div class="fill" style="width:78%"></div></div><span class="num">301/388</span></div>
+    <div class="bar sta"><b>STA</b><div class="track"><div class="fill" style="width:100%"></div></div><span class="num">100</span></div>
+    <span class="num gold">◎ 1 393</span><span class="dim">Satt bis 19:00</span>
+    <span class="chip gold" style="margin-left:auto">✦ Klassenentwicklung wartet</span>
+  </div>
+  <div class="pin" style="left:96px;top:188px">1</div>
+  <div class="pin" style="left:566px;top:222px">2</div>
+  <div class="pin" style="left:98px;top:436px">3</div>
+  <div class="pin" style="left:1384px;top:60px">4</div>
+  <div class="pin" style="left:748px;top:420px">5</div>
+  <div class="pin" style="left:744px;top:600px">6</div>
+  <div class="mock-label">Konzeptmockup · Vision A „Chronik“ · nicht freigegeben · Platzhaltergrafik</div>
+</div>
+</body></html>

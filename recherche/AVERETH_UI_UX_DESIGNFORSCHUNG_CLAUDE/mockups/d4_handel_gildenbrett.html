@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Detail – Handelsfenster und Gildenbrett (Konzeptmockup)</title>
+<link rel="stylesheet" href="_mock.css">
+<style>
+.frame { background: radial-gradient(ellipse at 30% 30%, #2b2117, #0b0907 75%); }
+.trade { position: absolute; left: 24px; top: 24px; width: 700px; bottom: 40px; border: 1px solid var(--gold); border-radius: 12px; background: linear-gradient(180deg, #1c1610, #110d0a); box-shadow: var(--shadow); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.thead { display: flex; gap: 12px; align-items: center; }
+.thead .portrait { width: 52px; height: 52px; font-size: 19px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.list { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.list .hd { display: flex; justify-content: space-between; padding: 7px 10px; background: rgba(255,255,255,.03); border-bottom: 1px solid var(--line); }
+.it { display: grid; grid-template-columns: 30px 1fr auto; gap: 8px; align-items: center; padding: 6px 10px; border-bottom: 1px solid rgba(204,166,98,.08); font-size: 12.5px; }
+.it:last-child { border-bottom: none; }
+.it .ic { width: 30px; height: 30px; border-radius: 6px; display: grid; place-items: center; background: rgba(70,56,40,.7); border: 1px solid var(--line-strong); font-size: 15px; position: relative; }
+.it .ic small { position: absolute; right: -4px; bottom: -4px; font: 700 9.5px/1 var(--num); background: #1c1610; border: 1px solid var(--line-strong); border-radius: 4px; padding: 1px 3px; }
+.it.sel { background: rgba(212,174,104,.1); box-shadow: inset 3px 0 0 var(--gold); }
+.it .sub { display: block; font-size: 10.5px; color: var(--ink-faint); }
+.rk { display: inline-block; font: 700 9.5px/1 var(--num); padding: 2px 4px; border-radius: 3px; margin-right: 4px; vertical-align: 1px; background: #3c6a2f; color: #dff2cf; }
+.rk.f { background: #5a5246; color: #e8e2d6; }
+.deal { border: 1px solid var(--gold); border-radius: 10px; padding: 10px 12px; background: rgba(212,174,104,.06); display: grid; gap: 8px; }
+.deal .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.scale { display: grid; grid-template-columns: 1fr 60px 1fr; align-items: center; gap: 6px; text-align: center; }
+.scale .side { border: 1px dashed var(--line-strong); border-radius: 8px; padding: 8px; font-size: 12.5px; }
+.scale .mid { font-size: 28px; color: var(--gold); }
+.state { font-size: 11.5px; padding: 6px 9px; border-radius: 6px; }
+.state.ok { border: 1px solid rgba(141,187,111,.6); color: var(--good); }
+.state.no { border: 1px dashed rgba(227,172,79,.7); color: var(--warn); }
+.board { position: absolute; left: 744px; right: 24px; top: 24px; bottom: 40px; border-radius: 12px; padding: 16px 18px;
+  background: repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 3px, transparent 3px 60px), linear-gradient(180deg, #5b3f24, #3b2816); border: 10px solid #2a1b0e; box-shadow: inset 0 0 40px rgba(0,0,0,.6), var(--shadow); }
+.board .bh { display: flex; align-items: center; gap: 10px; color: #f3e3bd; }
+.board .bh h2 { margin: 0; font: 600 18px/1 var(--head); letter-spacing: .14em; text-transform: uppercase; text-shadow: 0 2px 4px #000; }
+.prog { margin-left: auto; background: rgba(12,10,8,.75); border: 1px solid var(--line-strong); border-radius: 8px; padding: 6px 10px; font-size: 12px; color: var(--ink); display: grid; gap: 4px; min-width: 220px; }
+.prog .pips { display: flex; gap: 4px; } .prog .pips i { flex: 1; height: 7px; border-radius: 2px; background: rgba(255,255,255,.12); } .prog .pips i.f { background: var(--gold); }
+.notes { position: relative; height: 640px; margin-top: 12px; }
+.n { position: absolute; width: 196px; padding: 12px 12px 10px; background: linear-gradient(180deg, #efe4c9, #dccba6); color: #2b2116; border-radius: 3px; box-shadow: 0 6px 14px rgba(0,0,0,.5); font-size: 12px; line-height: 1.35; }
+.n::before { content: ""; position: absolute; top: -6px; left: 50%; width: 14px; height: 14px; border-radius: 50%; transform: translateX(-50%); background: radial-gradient(circle at 35% 30%, #e6735f, #7a1f14); box-shadow: 0 2px 3px rgba(0,0,0,.5); }
+.n h3 { padding-right: 30px; margin: 4px 0 5px; font: 700 14px/1.2 var(--prose); }
+.n .rs { position: absolute; right: 8px; top: 8px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 700 14px/1 var(--head); color: #f6e6c6; box-shadow: inset 0 0 0 2px rgba(255,255,255,.2); }
+.n .rs.F { background: #6b5f4d; } .n .rs.E { background: #3f6b2c; } .n .rs.D { background: #2d4f7a; }
+.n .meta { color: #6d4b22; font-size: 11px; margin-top: 5px; }
+.n .act { margin-top: 8px; display: flex; gap: 5px; }
+.n .act span { font: 600 11px/1 var(--body); padding: 5px 8px; border-radius: 4px; border: 1px solid #8a6420; color: #5a3c12; }
+.n .act span.p { background: #6d4b22; color: #f3e3bd; border-color: #6d4b22; }
+.n.taken { opacity: .78; } .n.taken::after { content: "ANGENOMMEN"; position: absolute; left: 22px; top: 70px; transform: rotate(-14deg); font: 800 17px/1 var(--head); letter-spacing: .12em; color: rgba(138,58,22,.75); border: 3px solid rgba(138,58,22,.7); padding: 4px 8px; border-radius: 4px; }
+.n.dim { filter: grayscale(.6) brightness(.8); }
+</style></head><body>
+<div class="frame">
+  <div class="trade">
+    <div class="thead"><div class="portrait">H</div><div><div style="font:600 18px/1.1 var(--head);color:var(--gold-hi)">Handel · Händler</div><div class="dim" style="font-size:12px">Proviantstand an der Nordreihe · Name unbekannt · kauft: Felle, Klauen, Fleisch</div></div><span class="num gold" style="margin-left:auto;font-size:15px">◎ 1 393</span><span class="btn ghost">✕</span></div>
+    <div class="cols">
+      <div class="list"><div class="hd"><span class="h" style="font-size:10.5px">Dein Gepäck</span><span class="faint" style="font-size:11px">gestapelt</span></div>
+        <div class="it sel"><div class="ic">⟆<small>4</small></div><div><span class="rk">E</span>E-Rank Bear Claw<span class="sub">Beute · Mossback Warrens · Tag 8</span></div><span class="tag gold">angeboten</span></div>
+        <div class="it"><div class="ic">▦<small>2</small></div><div><span class="rk">E</span>Dock-Bear Pelt<span class="sub">Beute · Tag 8 · frisch bis Tag 11</span></div><span class="btn" style="padding:3px 7px;font-size:11px">✎ anbieten</span></div>
+        <div class="it"><div class="ic">⚗<small>3</small></div><div><span class="rk f">F</span>Healing Draught<span class="sub">gekauft · Tag 9</span></div><span class="faint" style="font-size:11px">—</span></div>
+        <div class="it"><div class="ic">✦</div><div><span class="rk f">F</span>Boar Tusk<span class="sub">Beute · Tag 3</span></div><span class="btn" style="padding:3px 7px;font-size:11px">✎ anbieten</span></div>
+      </div>
+      <div class="list"><div class="hd"><span class="h" style="font-size:10.5px">Was er zeigt</span><span class="faint" style="font-size:11px">nur Genanntes</span></div>
+        <div class="it"><div class="ic">◍</div><div>Smoked Ham<span class="sub">genannt, ohne Preis</span></div><span class="btn" style="padding:3px 7px;font-size:11px">✎ nach Preis fragen</span></div>
+        <div class="it"><div class="ic">◌</div><div>Salt Pork, Lantern Oil<span class="sub">gesehen am Stand</span></div><span class="btn" style="padding:3px 7px;font-size:11px">✎ fragen</span></div>
+        <div class="it"><div class="ic">≋</div><div>Waxed Cheese ×1<span class="sub">bindend: 3 gold</span></div><span class="btn" style="padding:3px 7px;font-size:11px">Kaufen</span></div>
+      </div>
+    </div>
+    <div class="deal">
+      <div class="h" style="font-size:10.5px">Auf dem Tisch</div>
+      <div class="scale"><div class="side">4 × <b>E-Rank Bear Claw</b><div class="faint" style="font-size:11px">von dir</div></div><div class="mid">⚖</div><div class="side"><b class="num gold">20 gold</b><div class="faint" style="font-size:11px">von ihm</div></div></div>
+      <div class="state ok">✓ Bindendes Angebot – von der Engine gebucht, weil die Erzählung den Preis nennt („a set of four clean ones I'd give twenty for“).</div>
+      <div class="row"><span class="btn primary">Annehmen ⏎</span><span class="btn">✎ Gegenangebot: 24 gold …</span><span class="btn">✎ Felle dazulegen …</span><span class="faint" style="font-size:11px;margin-left:auto">Annehmen = sofort · ✎ = Entwurf in die Eingabe</span></div>
+      <div class="state no">Nicht bindend: „Four gold each in ones and twos“ – Stückpreis nur genannt, kein Angebot für diese Menge.</div>
+    </div>
+    <div class="list"><div class="hd"><span class="h" style="font-size:10.5px">Verlauf dieses Handels</span><span class="faint" style="font-size:11px">aus den Zügen</span></div>
+      <div class="it"><div class="ic">⚖</div><div>Händler nennt 20 gold für alle vier Klauen<span class="sub">13:00 · bindend gebucht</span></div><span class="tag gold">offen</span></div>
+      <div class="it"><div class="ic">✎</div><div>Alaric bietet die Bärenklauen an<span class="sub">12:58 · über HUD gewählt</span></div><span class="faint" style="font-size:11px">—</span></div>
+      <div class="it"><div class="ic">≋</div><div>Waxed Cheese für 3 gold genannt<span class="sub">12:50 · bindend, nicht gekauft</span></div><span class="faint" style="font-size:11px">—</span></div>
+    </div>
+    <div class="row" style="display:flex;gap:8px;align-items:center"><span class="btn">✎ Alles Beutegut zusammen anbieten (3 Posten)</span><span class="faint" style="font-size:11px">Sammelangebot als ein Satz – Wunsch aus dem Nutzertest</span></div>
+    <div class="note">Das Fenster legt keine Preise fest: es zeigt, was die Engine aus der Erzählung gebucht hat, und formuliert Gegenangebote als Text.</div>
+  </div>
+  <div class="board">
+    <div class="bh"><h2>Gildenbrett · Alderwatch</h2>
+      <div class="prog"><div style="display:flex;justify-content:space-between"><span>Beförderung zu <b class="gold">Proven</b></span><span class="num">3 / 5</span></div><div class="pips"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></div><span class="faint" style="font-size:10.5px">abgeschlossene Gildenaufträge · Rang Novice</span></div></div>
+    <div class="notes">
+      <div class="n taken" style="left:4px;top:14px;transform:rotate(-2deg)"><div class="rs F">F</div><h3>Clear Old Crown Catacombs, Level 1</h3>Under the ruined chapel. Clear the first level and report back.<div class="meta">Stufe 4 · 130 gold · Gruppe empfohlen</div></div>
+      <div class="n" style="left:226px;top:30px;transform:rotate(1.5deg)"><div class="rs E">E</div><h3>Cull the Barrow Ghouls</h3>3 kills total. Reported individuals L8–11. Groups may be dangerous.<div class="meta">Stufe 8 · 280 gold · gemeldet: Gruppe</div><div class="act"><span class="p">Annehmen</span><span>✎ Nachfragen</span></div></div>
+      <div class="n" style="left:446px;top:8px;transform:rotate(-1deg)"><div class="rs E">E</div><h3>Boars at the Mossback Edge</h3>1 kill reported. A big boar has been tearing up the hunters' snares.<div class="meta">Stufe 4 · 150 gold · Einzeltier</div><div class="act"><span class="p">Annehmen</span><span>✎ Nachfragen</span></div></div>
+      <div class="n" style="left:110px;top:270px;transform:rotate(2deg)"><div class="rs F">F</div><h3>Escort to the Watchtower</h3>A clerk needs company to the old west watchtower and back.<div class="meta">Stufe 2 · 40 gold · bis heute Abend</div><div class="act"><span class="p">Annehmen</span><span>✎ Nachfragen</span></div></div>
+      <div class="n dim" style="left:340px;top:262px;transform:rotate(-2.5deg)"><div class="rs D">D</div><h3>Something in Glimmerdeep</h3>Proven rank and above. Ask at the desk.<div class="meta">Rang D · über deinem Rang</div><div class="act"><span>✎ Am Empfang fragen</span></div></div>
+    </div>
+  </div>
+  <div style="position:absolute;left:770px;right:50px;bottom:56px;background:rgba(12,10,8,.85);border:1px solid var(--line-strong);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--ink-dim)">Zettel = Gildenaufträge, die die Engine schon als Angebot führt. Das Brett erfindet keine Aufträge; Nachfragen sind Entwürfe. Rangsiegel F/E/D zeigen das Risiko, „über deinem Rang“ wird gedimmt statt versteckt.</div>
+  <div class="pin" style="left:12px;top:130px">1</div>
+  <div class="pin" style="left:12px;top:520px">2</div>
+  <div class="pin" style="left:12px;top:600px">3</div>
+  <div class="pin" style="left:1180px;top:36px">4</div>
+  <div class="pin" style="left:740px;top:120px">5</div>
+  <div class="mock-label">Konzeptmockup · Detail „Handel“ und „Gildenbrett“ · nicht freigegeben · Inhalte beispielhaft</div>
+</div>
+</body></html>

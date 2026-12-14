@@ -35,6 +35,7 @@ Nur teilweise umgesetzte bzw. zurückgestellte Pakete; kein automatischer Auftra
 | G · Spielvielfalt | [Fachplan G](AVERETH_FACHPLAN_G_SPIELVIELFALT_UND_WELTANKER.md) |
 | I · Content | [Fachplan I](AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md) |
 | J · Langzeitprogression | [Forschung J](AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md) |
+| UI/UX · Designforschung (Claude, 14.12.2026, nicht freigegeben) | [Forschungsbericht: Bewertung, fünf Gesamtvisionen, Ideenkatalog UX-01–UX-126, Empfehlungen, experimentelle Phase](AVERETH_UI_UX_DESIGNFORSCHUNG_CLAUDE.md) · [Mockups und Bilder](AVERETH_UI_UX_DESIGNFORSCHUNG_CLAUDE/) · [GPT-Inspirationssammlung](AVERETH_HUD_UI_DESIGN_INSPIRATION.md) |
 
 ## Historische Etappen
 

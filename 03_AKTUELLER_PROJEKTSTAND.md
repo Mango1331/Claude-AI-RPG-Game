@@ -1,19 +1,20 @@
 # Avereth Engine – aktueller Projektstand
 
-**14.12.2026 · P03 auf der regulären Entwicklungslinie umgesetzt.** Die technische Konsolidierung der übernommenen .289 ist abgeschlossen. .290 verwendet eine einheitliche Kampfgeometrie. [Umsetzung, Abnahme und Übergabe an die UI-Planung](recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md). Als Nächstes folgt der unabhängige GPT-Gegenreview.
+**14.12.2026 · P03 abgeschlossen, GPT-GO; UI-Experiment beauftragt.** .290 auf `bc4de7331ba1bf06d8bac366860411d689489c7f` ist die feste Mechanikbasis. [P03-Abschlussreview](recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md) und gezielte Resttests abgeschlossen; persönliche .290-Spielabnahme steht aus. Der Nutzer wählt einen großen kreativen UI-Entwicklungsauftrag mit Agententests, statt eines weiteren starren Vorab-Fachplans. [Masterauftrag](recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md) · geplanter Experimentbranch `experiment/290-ui-stage`; Anlage und Implementierung durch Codex, kein automatischer Merge.
 
 ## Verifizierte Referenzen
 
 | Zweck | Stand bei dieser Dokumentationspflege |
 |---|---|
-| Dokumentation und Originale | `main`, Ausgangsstand dieser Pflege `2f8330e3` |
+| Dokumentation und Originale | `main`, Ausgangsstand dieser Pflege `1a441eec` |
 | Abgeschlossener Architekturbranch | `experiment/287-architecture-simplification`, HEAD [`d53ae656`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/d53ae6560809d10810da9ed609369e98f4ad0b34); unveränderte Referenz, keine parallele Weiterentwicklung |
 | Letzter persönlicher Run | [User31](testrun_10b/user-20261214-061727-289/snapshot_02/REVIEW.md), .289, Referenz `9bef629d`, L16/E, persönliche Architekturabnahme erteilt; Installations-SHA nicht separat belegt |
 | Persönliche Spielreferenz User28 | N10.1 [`d257bf64`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/d257bf642af6812064497b2cbf1585dc66d96ca5); tatsächlicher lokaler Installations-SHA nicht belegt |
-| Reguläre Entwicklungslinie (A0), aktiver Arbeitsbranch | `experiment/211-openrouter-helper-single-runner`, Produkt [`70ccd880`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/70ccd880f0540d31bc3fb5afec30905bd0d2bec3), Abschluss mit Referenzen und Hostprüfungen [`03e9c921`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/03e9c9214d5829ba8d0381179cf99a1036cd73d6) |
+| Reguläre Entwicklungslinie (A0), feste Produktbasis | `experiment/211-openrouter-helper-single-runner`, HEAD [`bc4de733`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/bc4de7331ba1bf06d8bac366860411d689489c7f), P03-Restfixe und GPT-GO. Während des UI-Experiments unverändert lassen. |
+| Geplanter UI-Experimentbranch | `experiment/290-ui-stage`, Anlage durch Codex von genau `bc4de733`; noch nicht angelegt bzw. Implementierungsstand nicht belegt. |
 | Aktive Produktversion | Engine `4.3.0-c.6.6.290`, Planner `plan-c0.9-p03`. Unverändert sind Erzählerkarte `4.3.0-c.6.6.288`, Extractor `extract-6.2-exp-u30`, Deltas `delta-2.2-exp-u30` und Brett `board-5.9` |
 | Historische .287-Verträge | Planner `plan-c0.6`, Extractor `extract-5.33`, Brettgenerator `board-5.8`, Erzählerkarte `4.3.0-c.6.6.282` (historischer Abnahmestand, [Bericht](recherche/AVERETH_287_USER26_KORREKTUREN_ABNAHME.md)) |
-| Replay | 2.235 Batch- und 298 Modern-Fälle. Goldreferenzen von `b7e4dc9a` über `d53ae656` (AP0) auf `70ccd880` (P03) fortgeschrieben. Keine offenen oder veralteten Abweichungen. Bekannte Altfehler und unvollständige Aufzeichnungen bleiben ausgewiesen. [Belege](recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md) |
+| Replay | 2.235 Batch- und 298 Modern-Fälle. Goldreferenzen von `b7e4dc9a` über `d53ae656` (AP0) auf `70ccd880` (P03) fortgeschrieben. Auf 70ccd880 keine offenen oder veralteten Abweichungen laut Abschlussbericht. REST-Stand bc4de733: neun gezielte Replays, acht identisch, b18-warrior#293 als einzelner Protokollfingerabdruck akzeptiert, kein Rebase. Bekannte Altfehler und unvollständige Aufzeichnungen bleiben ausgewiesen. [Belege](recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md) |
 
 HEADs und Vertragsrevisionen vor neuer Arbeit live prüfen. Gleiche Engineversionsnummer bedeutet nicht gleicher Produktstand. Installations-SHA, lokale Änderungen und laufende Prozesse sind aus Git nicht ableitbar.
 
@@ -35,13 +36,13 @@ Die späteren Entscheidungen sind im [Register](ideenregister/REGISTER.md) maßg
 
 - **User31-Mini-Patch abgeschlossen:** Arcane Wave gegen friedliches Populationswild, unmittelbare Verfolgung ohne künstlichen Ort und Wiederkehr derselben Kreatur auch unter Familiennamen derselben Population. Nutzer belässt Stealth/Ambush (.155) und Klassenentwicklung unverändert. [Claude-Bericht](testrun_10b/user-20261214-061727-289/MINIPATCH_UMSETZUNG_UND_ABNAHME.md) · [GPT-Abschlussreview](testrun_10b/user-20261214-061727-289/GPT_MINIPATCH_REVIEW.md). Release-Einzeltests 4898/4898, isoliert ST 77/77 und HUD 98/98 beziehen sich auf `fbe79bee`; Restfix `d53ae656` nur zielgerichtet 7/7 laut Claude, GPT statisch geprüft.
 - **UI-Forschung abgeschlossen:** [Codex-Labor](recherche/AVERETH_UI_UX_LABOR_CODEX/README.md), gepinnte .289 `9bef629d`, 20 Spielzustände, zwei Hauptvarianten, 42/42 Klickproben und echte isolierte ST-Rahmenprobe laut Bericht. [GPT-Gegenreview](recherche/AVERETH_UI_UX_LABOR_CODEX/GPT_REVIEW.md). Bühne als Hauptoberfläche gewählt, keine weitere allgemeine Designforschung. Kein vollständiger Produktclient. Persönliche Medien und laufende Party-/Helferkämpfe im neuen UI noch nicht erprobt.
-- **Maßgebliche UI-Planungsvorgaben:** [Nutzerfeedback und sechs angenommene Entscheidungen](recherche/AVERETH_UI_UX_LABOR_CODEX/USERFEEDBACK_01.md): direkte Kampfsteuerung, gemeinsame alternative Liste, flexible feste Lesespalte, grafische Attributverteilung zusätzlich zu `#assign`, kompakter Grundstatus, sofortige Animation gebuchter Ergebnisse, vorhandene ST-Revision. Questkarten zentral, Audio zweikanalig mit Lautstärke, hierarchischer Atlas mit stabilen Namen/Funktion, Plus/Minus und bestehender Handelskomfort, lesbare Party-HP/MP/STA. Konkrete Ausgestaltung und Neufassung betroffener älterer UI-Regeln im Fachplan. Keine Produktimplementierungsfreigabe.
+- **Maßgebliche UI-Planungsvorgaben:** [Nutzerfeedback und sechs angenommene Entscheidungen](recherche/AVERETH_UI_UX_LABOR_CODEX/USERFEEDBACK_01.md): direkte Kampfsteuerung, gemeinsame alternative Liste, flexible feste Lesespalte, grafische Attributverteilung zusätzlich zu `#assign`, kompakter Grundstatus, sofortige Animation gebuchter Ergebnisse, vorhandene ST-Revision. Questkarten zentral, Audio zweikanalig mit Lautstärke, hierarchischer Atlas mit stabilen Namen/Funktion, Plus/Minus und bestehender Handelskomfort, lesbare Party-HP/MP/STA. Konkrete Ausgestaltung und Registerpflege im nun genehmigten UI-Experiment; keine reguläre Übernahmefreigabe.
 
 ## Nächste Schritte
 
-1. **Unabhängiger GPT-Gegenreview** der [P03-Umsetzung und Abnahme](recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md) anhand des [Fachplans mit Entscheidungen §12](recherche/AVERETH_P03_KAMPFGEOMETRIE_FACHPLAN.md). Technische Befunde vor der UI-Planung klären.
-2. **Nach dem Review** den UI-Fachplan mit [Nutzerfeedback](recherche/AVERETH_UI_UX_LABOR_CODEX/USERFEEDBACK_01.md), abgeschlossener Forschung und der tatsächlichen P03-Schnittstelle ausarbeiten und prüfen. SillyTavern vorerst beibehalten, portable Komponenten.
-3. **Nach Freigabe des UI-Fachplans** die Oberfläche etappenweise mit Browser- und Bedienproben umsetzen. Hierzu gehören die grafische G20-Abnahme, die restliche Registerpflege zur UI und der persönliche Test.
+1. **UI-Experiment (Codex):** [Masterauftrag UI-0–UI-9](recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md) auf separatem Branch `experiment/290-ui-stage` ab `bc4de733`. Tatsächliche ST-integrierte Bühne, kreative Weiterentwicklung insbesondere des Atlas, vollständige Funktionsabdeckung und unabhängige Agententests. Keine weitere allgemeine Vorab-Forschung und keine neue Mechanik. Eine Folgeetappe nach Teilprüfung ohne erneute Nutzerfreigabe beginnen.
+2. **Begleitende unabhängige Reviews:** GPT und Claude prüfen feste Zwischenstände und dokumentieren Feedback; nur Codex implementiert auf dem Experimentbranch. Keine konkurrierenden Produktänderungen. P03-G20 und Eintrittsbelege, Medien, Spielerwissen, Revision, lange Narration und Bedienkomfort im echten Host gezielt prüfen.
+3. **Abschluss:** ein fester UI-Kandidat, technische Gesamtprüfung, Galerie, Agentenberichte, persönliche Testanleitung; GPT-/Claude-Gegenreview und Nutzerentscheidung. Regulärer Branch bleibt bis zur ausdrücklichen Übernahme unberührt. Keine Providerkosten oder Beta-Freigabe.
 
 ## Abgeschlossene Etappen seit .283
 
@@ -49,7 +50,7 @@ Historische Abnahmen und Zwischenkandidaten sind keine neuen Aufträge. Die ausf
 
 | Etappe | Ergebnis / Quelle |
 |---|---|
-| .290 · P03, AP0 bis AP5 | [Umsetzung, Replay-Fortschreibung und Schnittstelle](recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md) |
+| .290 · P03, AP0 bis AP5 und REST-01–03 (GPT-GO) | [Umsetzung, Replay-Fortschreibung und Schnittstelle](recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md) |
 | .283–.287 regulär, User23–26, Lorebook v0.15 | [Abnahmen und Etappen](06_PATCH10B_MASTERPLAN_UND_REVIEWS.md); A0 `851f6278`, Lorebook-Endkandidat `d847e975` |
 | K0–K3/B3 | Vergleich abgeschlossen, keine Gesamtübernahme; [Bericht](recherche/AVERETH_CODEX_REGULAERE_ARCHITEKTUR_KONSOLIDIERUNG.md) |
 | Architekturtransformation, KR1/KR2 bis K14 `11d7ab1b` | [Architektur-Naturtest](recherche/AVERETH_ARCHITEKTUR_NATURTEST_ABSCHLUSS.md), damaliges NO-GO, durch spätere Entwicklungsphasen überholt |

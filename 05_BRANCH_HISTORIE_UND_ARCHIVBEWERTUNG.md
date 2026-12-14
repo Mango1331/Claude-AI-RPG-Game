@@ -10,6 +10,10 @@
 | **`experiment/211-openrouter-helper-single-runner`** | reguläre fortlaufende Entwicklungs- und Testlinie (A0), seit 14.12.2026 wieder aktiver Produktbranch, aktueller Stand in [03](03_AKTUELLER_PROJEKTSTAND.md) |
 | **`experiment/211-scene-continuity`** | eingefrorene historische Referenz [`c2ddc780`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/c2ddc780d4c57b219f9cd7a1d134efceca7e459d); nicht bewegen |
 
+## Genehmigte temporäre UI-Experimentphase (14.12.2026)
+
+Nutzerentscheidung: Codex legt für die umfangreiche kreative UI-Implementierung `experiment/290-ui-stage` ab `bc4de7331ba1bf06d8bac366860411d689489c7f` an; siehe [Masterauftrag](recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md). Die reguläre .290-Linie bleibt währenddessen unverändert. Kein automatischer Merge, keine parallelen Claude-Produktänderungen. Anlage durch Codex vorgesehen; diese Dokumentationspflege erzeugt den Branch nicht. Vor Übernahme unabhängiger Review und persönliche Test-/Übernahmeentscheidung.
+
 ## Weitere vorhandene Referenzbranches
 
 **Übernahme 14.12.2026:** Auf ausdrückliche Nutzerentscheidung wurde die reguläre Linie per Fast-Forward von `851f6278268222d7be73aa454c069f900884486c` auf `d53ae6560809d10810da9ed609369e98f4ad0b34` aktualisiert (148 Commits voraus, 0 dahinter); Remote-HEAD verifiziert. Kein Force-Push, keine Historienumschreibung. Der alte Stand bleibt als Vorfahr erhalten. Der Architekturbranch bleibt auf demselben Abschlusscommit als Referenz. Die technische Konsolidierung der .289 ist mit AP0 abgeschlossen. [P03 und seine Replay-Abnahme](recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md) liegen auf der regulären Linie. Die früheren Reise-/Vergleichsexperimente sind beendet; ihre Originale und Commitreferenzen bleiben erhalten.

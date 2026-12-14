@@ -24,10 +24,16 @@ function human(type,action) {
     // x, y = hip. Lean, grip point, prop angle, off hand, head pitch and cloak drag.
     const pose=(at,x=80,y=108,body=0,hx=grip,hy=high,prop=angle,[fx,fy]=off,neck=0,cloth=0,feet=[48,187,0,110,187,0])=>{
         const p={at,x,y,root:0,body,chest:body,head:neck-body*.72,cape:cloth-body*.52,skirt:cloth*.45-body*.6};
+        // The mantle and coat fold under the torso as the knees give way.
+        if(action==='death' && y>140){
+            p.cape=(y<150?-8:y<168?-57:-91)-body;
+            p.skirt=(y<150?-12:y<168?-76:-99)-body;
+            p.fold=y<150?[.84,.65]:y<168?[.6,.52]:[.34,.83];
+        }
         limb(p,'root','hip','knee','foot',-10,0,...feet.slice(0,3),42,-1);
         limb(p,'root','farHip','farKnee','farFoot',9,0,...feet.slice(3),42,-1);
         limb(p,'body','arm','elbow','hand',-14,-42,hx,hy,prop,28,1);
-        limb(p,'body','farArm','farElbow','farHand',15,-43,fx,fy,bow?-8:-20,28,1);
+        limb(p,'body','farArm','farElbow','farHand',15,-42,fx,fy,bow?-8:-20,28,1);
         return p;
     };
     const start=pose(0),end=pose(1);
@@ -43,9 +49,10 @@ function human(type,action) {
             const steps=Array.from({length:frames-1},(_,i)=>{
                 const at=(i+1)/frames,t=at*cycles-.25,d=stride(t),bounce=stride(2*t+.25);
                 const x=80,y=(fast?112:109)-5*bounce;
+                const drag=Math.min(1,at*8,(1-at)*8);
                 const f=pose(at,x,y,(fast?21:10)+3*d,
-                    grip+(mage?7:15)*d,high-5-7*d,angle+(lord?-42:6)+d*10,
-                    [122-16*d,87+14*d],3, (fast?38:19)+7*bounce,
+                    grip+8-(mage?6:15)*d,high-4+7*d,angle+(lord?-42:12)-d*8,
+                    [131+16*d,88-13*d],3,drag*((fast?38:19)+7*bounce),
                     [...leg(t,75),...leg(t+.5,92)]);
                 f.ease='linear';
                 return f;
@@ -54,10 +61,10 @@ function human(type,action) {
         }
         case 'cast':case 'wave': {
             const wave=action==='wave';
-            return [start,pose(.2,72,113,-9,73,71,-20,[107,82],-10,8),
-                pose(.4,75,105,-4,88,45,wave?-20:1,[115,54],-13,15),
-                pose(.54,90,114,17,134,79,wave?24:60,[152,74],2,28),
-                pose(.72,88,112,14,132,88,wave?26:67,[147,80],2,19),end];
+            return [start,pose(.2,72,113,-9,97,88,22,[122,88],-10,8),
+                pose(.39,75,105,-4,108,67,wave?24:30,[130,47],-13,15),
+                pose(.54,90,114,17,131,96,wave?31:75,[159,61],2,28),
+                pose(.72,88,112,14,132,95,wave?34:79,[148,66],2,19),end];
         }
         case 'attack':
             if(bow)return [start,pose(.24,80,106,-3,84,66,-10,[149,66],-6,9),
@@ -68,8 +75,8 @@ function human(type,action) {
                 pose(.55,94,115,22,148,80,84,[118,106],4,29),
                 pose(.67,96,118,26,144,106,121,[106,101],10,32),
                 pose(.81,88,114,14,133,109,lord?152:100,[117,95],6,9),end];
-        case 'hit':return [start,pose(.17,68,113,-19,71,86,angle-33,[107,54],-23,-13),
-            pose(.34,67,116,-16,75,89,angle-23,[117,73],-10,-9),
+        case 'hit':return [start,pose(.17,68,113,-19,95,89,angle-6,[107,54],-23,-13),
+            pose(.34,67,116,-16,90,90,angle-8,[117,73],-10,-9),
             pose(.64,77,119,12,108,116,angle+13,[125,106],19,11),end];
         case 'guard':return [start,pose(.26,74,119,7,95,71,angle>90?14:-18,[129,77],11,12),
             pose(.74,72,117,6,96,70,angle>90?15:-16,[130,77],9,10),end];
@@ -78,9 +85,9 @@ function human(type,action) {
         case 'death':return [start,pose(.16,69,116,-16,75,85,angle-21,[112,66],-18,-10),
             pose(.4,69,146,12,114,148,lord?129:53,[125,157],29,8,[51,187,9,119,187,0]),
             pose(.61,70,164,-24,83,166,81,[107,155],15,38,[91,187,0,135,187,-18]),
-            pose(.8,76,176,-79,74,185,91,[80,161],-17,-30,[127,187,-31,160,187,-39]),
-            pose(.88,76,172,-71,78,177,82,[78,159],-10,-29,[133,187,-32,163,187,-45]),
-            pose(1,76,176,-79,78,185,91,[82,165],-17,-30,[138,187,-32,165,187,-47])];
+            pose(.8,76,173,-79,74,182,91,[80,161],-17,-30,[127,187,-31,160,187,-39]),
+            pose(.88,76,169,-71,78,177,82,[78,159],-10,-29,[133,187,-32,163,187,-45]),
+            pose(1,76,173,-79,78,182,91,[82,165],-17,-30,[138,187,-32,165,187,-47])];
         default:return [start];
     }
 }
@@ -102,7 +109,7 @@ function wolf(action) {
             const strideLeg=(x,t)=>[x+stride(t)*(fast?34:22),178-24*Math.max(0,Math.cos(t*Math.PI*2))];
             const steps=Array.from({length:n-1},(_,i)=>{
                 const t=(i+1)/12;
-                const f=pose((i+1)/n,80,133-11*stride(t+.1),8*stride(t),6-10*stride(t),8,-31+19*stride(t),
+                const f=pose((i+1)/n,80,133-11*stride(t+.1),8*stride(t),6-10*stride(t),8,43+15*stride(t),
                     [...strideLeg(39,t),...strideLeg(49,t+(fast?.2:.5)),
                         ...strideLeg(114,t+(fast?.52:.5)),...strideLeg(122,t+(fast?.68:0))]);
                 f.ease='linear';
@@ -110,18 +117,18 @@ function wolf(action) {
             });
             return [start,...steps,end];
         }
-        case 'hit':return [start,pose(.18,68,134,-13,-18,18,-32),pose(.46,69,148,11,12,5,12),end];
+        case 'hit':return [start,pose(.18,68,134,-13,-18,18,32),pose(.46,69,148,11,12,5,12),end];
         case 'death':return [start,pose(.17,72,136,-9,-18,12,-27),
-            pose(.46,74,153,16,2,0,8,[30,178,51,178,128,178,147,178]),
-            pose(.76,72,172,3,14,0,13,[11,178,26,178,148,178,160,178]),
-            pose(.85,72,168,2,5,0,8,[8,178,21,178,149,178,161,178]),
-            pose(1,72,172,3,14,0,13,[8,178,21,178,149,178,161,178])];
+            pose(.46,74,151,12,2,0,17,[12,174,38,172,137,176,154,176]),
+            pose(.76,72,172,3,14,0,13,[-18,178,-11,178,152,178,162,178]),
+            pose(.85,72,168,2,5,0,8,[-19,178,-12,178,154,178,163,178]),
+            pose(1,72,172,3,14,0,13,[-19,178,-12,178,154,178,163,178])];
         case 'guard':return [start,pose(.35,70,141,7,-14,12,21),pose(.76,72,143,6,-13,13,16),end];
         case 'victory':return [start,pose(.42,80,132,-10,-42,17,-16),pose(.75,80,131,-11,-46,19,-9),end];
-        default:return [start,pose(.27,63,148,10,-16,18,-23),
-            pose(.46,95,119,-12,-12,28,-35,[47,171,62,177,151,131,164,141]),
-            pose(.56,111,124,-4,3,0,-29,[57,175,69,175,152,146,173,149]),
-            pose(.78,92,139,8,7,6,-10),end];
+        default:return [start,pose(.27,63,148,10,-16,18,23),
+            pose(.46,95,119,-12,-12,28,40,[47,171,62,177,151,131,164,141]),
+            pose(.56,111,124,-4,3,0,33,[57,175,69,175,152,146,173,149]),
+            pose(.78,92,139,8,7,6,12),end];
     }
 }
 export function poses(type,action){

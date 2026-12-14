@@ -6,7 +6,10 @@ test('Actor drawing reads only a public motif, role or caption, never hidden att
     assert.equal(rigType({kind:'pc',label:'Alaric',role:'Mage'}),'mage');
     assert.equal(rigType({kind:'monster',label:'Gray Wolf A'}),'wolf');
     assert.equal(rigType({kind:'monster',label:'Restless Skeleton C'}),'skeleton');
-    assert.equal(rigType({kind:'monster',label:'Gallery Warden',archetype:'armoured skeleton'}),'warden');
+    assert.equal(rigType({kind:'monster',label:'Gallery Warden',species:'armoured skeleton'}),'warden');
+    assert.equal(rigType({kind:'monster',label:'Gallery Warden'}),'unknown');
+    assert.equal(rigType({kind:'monster',label:'Herding dog',species:'dog'}),'unknown');
+    assert.equal(rigType({kind:'monster',label:'Old Foe',species:'gray wolf'}),'wolf');
     const disguised={kind:'monster',label:'?',id:'mon.wolf',anchor:'skeleton',sheet:{class:'mage'},traits:'armoured skeleton'};
     assert.equal(rigType(disguised),'unknown');
     assert.equal(rig(disguised),rig({kind:'monster',label:'?'}));
@@ -47,6 +50,7 @@ test('A stride alternates knees, a swing rotates hand and elbow, the wolf uses f
     assert.ok(run.foot && run.farFoot && run.cape);
     assert.ok(wolf.knee && wolf.farKnee && wolf.elbow && wolf.farElbow && wolf.tail);
     assert.ok(sample('wolf','attack').jaw);
+    assert.equal(sample('warden','death').eyes.frames.at(-1).opacity,0);
     const swing=sample('warden','attack'),spell=sample('mage','cast');
     assert.ok(swing.hand && swing.elbow && spell.hand && spell.elbow);
     assert.notDeepEqual(swing.hand.frames,spell.hand.frames);

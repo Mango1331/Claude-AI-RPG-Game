@@ -7,9 +7,27 @@ import { journal, storyPages, personIndex } from './books-model.js';
 import { heroBook } from './books-hero.js';
 import { packBook, peopleBook, partyBook, chronicleBook } from './books-world.js';
 
-// Internal indices instead of engine IDs in data attributes and select values.
-// All selections and previews belong to this mount and expire with its revision.
+// Preserve reading position and unsubmitted inputs only. Each revision has its
+// own handlers, fresh engine projections and guards. Never restore a confirmation.
 export function mountBook(container, api) {
+    let page = showPage(container, api);
+    const cleanup = () => { page?.destroy(); page = null; };
+    cleanup.update = next => {
+        if (!page) return;
+        const saved = next.book === api.book && next.chat === api.chat ? page.view() : null;
+        cleanup();
+        api = next;
+        page = showPage(container, api, saved);
+    };
+    return cleanup;
+}
+
+// Engine IDs stay out of HTML. Resolve display selections by identity rather
+// than index, e.g. after another party member or inventory entry appeared.
+const keyOf = row => row?.id ?? row?.slot ?? row?.title ??
+    (row && JSON.stringify([row.number, row.subject, row.other, row.text]));
+const scrollables = '.bb-index,.bb-leaf,.bb-scroll';
+function showPage(container, api, saved) {
     const { state: s, content: c, book } = api;
     const root = document.createElement('div');
     root.className = 'avs-books';
@@ -17,9 +35,9 @@ export function mountBook(container, api) {
     const pc = statusModel(s, c);
     if (!pc || pc.creation) {
         root.textContent = 'Das Buch öffnet sich nach der Charaktererstellung.';
-        return;
+        return { view: () => null, destroy: () => root.remove() };
     }
-    const ui = { tab: '', search: '', offset: 0, selected: null, qty: 1, picks: {}, invites: new Set() };
+    const ui = { tab: '', search: '', offset: 0, selected: null, qty: 1, picks: {}, invites: new Set(), ...saved?.ui };
     let closed = false, inFlight = false, answer = null, handlers = [];
     const locked = api.blocked || pc.dead;
     const entries = ['people', 'chronicle'].includes(book) ? journal(s, c) : [];
@@ -27,17 +45,24 @@ export function mountBook(container, api) {
     if (['character', 'growth'].includes(book)) {
         model.growth = growthModel(s, c);
         model.sheet = sheetModel(s, c);
-        ui.tab = book === 'growth' ? (model.growth.offers.length && !model.growth.free ? 'offers' : 'stats') : 'hero';
+        ui.tab ||= api.focus === 'points' ? 'stats' : api.focus === 'offers' ? 'offers' :
+            book === 'growth' ? (model.growth.offers.length && !model.growth.free ? 'offers' : 'stats') : 'hero';
+        // Never reincorporate already spent points (e.g. #assign entered in ST).
+        if (saved && model.growth.free < saved.free && model.growth.stats.some(r => saved.stats[r.key] !== r.value)) ui.picks = {};
+        ui.duration = Math.max(0, model.growth.durations.findIndex(d => d.value === saved?.duration));
     }
     if (book === 'inventory') {
         model.inventory = inventoryModel(s, c);
         model.present = presentModel(s, c);
-        ui.receiver = Math.max(0, model.inventory.people.findIndex(p => p.id === api.focus));
+        if (api.focus === 'worn') ui.tab ||= 'worn';
+        const receiver = saved?.receiver ?? (api.focus === 'worn' ? null : api.focus);
+        const index = model.inventory.people.findIndex(p => p.id === receiver);
+        ui.receiver = index < 0 && receiver ? -1 : Math.max(0, index);
     }
     if (book === 'people') {
         model.people = personIndex(s, c, entries);
-        ui.selected = model.people.find(p => p.id === api.focus);
-        ui.tab = ui.selected?.remembered || !model.people.some(p => !p.remembered) ? 'known' : 'here';
+        if (!saved) ui.selected = model.people.find(p => p.id === api.focus);
+        ui.tab ||= ui.selected?.remembered || !model.people.some(p => !p.remembered) ? 'known' : 'here';
     }
     if (book === 'chronicle') model.pages = storyPages(api.chat);
 
@@ -95,6 +120,11 @@ export function mountBook(container, api) {
     const seal = person => `<div class="bb-seal" aria-hidden="true">${api.art(person)}</div>`;
     // Keep only a page of buttons even in a long campaign. Search the entire source.
     function browse(rows, name, subtitle, detail, { heading = '', empty = 'Keine Einträge.', terms = name } = {}) {
+        if (ui.restore != null) {
+            ui.selected = rows.find(row => keyOf(row) === ui.restore);
+            if (ui.selected?.units < ui.qty) ui.qty = 1;
+            delete ui.restore;
+        }
         const needle = ui.search.trim().toLocaleLowerCase();
         const matches = needle ? rows.filter(r => terms(r).toLocaleLowerCase().includes(needle)) : rows;
         const size = 24;
@@ -120,12 +150,12 @@ export function mountBook(container, api) {
         tabs, split, browse, note, title, seal, render, preview: () => pointPreview(s, c, ui.picks) };
     function render(key, reset = false) {
         if (closed || answer) return;
-        const scroll = reset ? [] : [...root.querySelectorAll('.bb-index,.bb-leaf,.bb-scroll')].map(e => e.scrollTop);
+        const scroll = reset ? [] : saved?.scroll || [...root.querySelectorAll(scrollables)].map(e => e.scrollTop);
         handlers = [];
         const draw = ({ character: heroBook, growth: heroBook, inventory: packBook, people: peopleBook,
             party: partyBook, chronicle: chronicleBook })[book];
-        root.innerHTML = `<div class="bb-body">${locked ? note(pc.dead ? 'Die Reise ist zu Ende.' : 'Nur zum Lesen, bis die laufende Aktion abgeschlossen ist.') : ''}${draw(ctx)}</div>`;
-        root.querySelectorAll('.bb-index,.bb-leaf,.bb-scroll').forEach((el, i) => { el.scrollTop = scroll[i] || 0; });
+        root.innerHTML = `<div class="bb-body">${locked ? note(pc.dead ? 'Die Reise ist zu Ende.' : 'Abgleich läuft. Du kannst bereits auswählen und später bestätigen.') : ''}${draw(ctx)}</div>`;
+        root.querySelectorAll(scrollables).forEach((el, i) => { el.scrollTop = scroll[i] || 0; });
         if (key) {
             const target = [...root.querySelectorAll('[data-bkey]')].find(e => e.dataset.bkey === key);
             (target?.disabled ? root.querySelector('.bb-leaf') : target)?.focus({ preventScroll: true });
@@ -147,6 +177,24 @@ export function mountBook(container, api) {
         if (e.key === 'Escape' && answer) { e.preventDefault(); e.stopPropagation(); answer(); }
         if (e.key === 'Enter' && e.repeat) e.preventDefault();
     };
-    render();
-    return () => { closed = true; root.remove(); };
+    render(saved?.focus);
+    if (saved?.caret) root.querySelector('input[type=search]')?.setSelectionRange(...saved.caret);
+    saved = null;
+    return {
+        destroy() { closed = true; root.remove(); },
+        view() {
+            const active = document.activeElement;
+            const focus = root.contains(active) ? active.dataset.bkey : null;
+            return {
+                ui: { ...ui, selected: null, restore: keyOf(ui.selected) },
+                free: model.growth?.free,
+                stats: model.growth && Object.fromEntries(model.growth.stats.map(r => [r.key, r.value])),
+                receiver: model.inventory?.people[ui.receiver]?.id,
+                duration: model.growth?.durations[ui.duration]?.value,
+                scroll: [...root.querySelectorAll(scrollables)].map(el => el.scrollTop),
+                focus: focus?.startsWith('entry-') ? null : focus,
+                caret: focus === 'search' ? [active.selectionStart, active.selectionEnd] : null,
+            };
+        },
+    };
 }

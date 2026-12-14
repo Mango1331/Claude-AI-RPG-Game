@@ -53,7 +53,9 @@ function overview({ pc, model, s, c, ui, button, seal, title, note, render, spli
 
 function allocation({ model: { growth: g }, api, pc, ui, render, title, note, button, act, ask, command, split, preview }) {
     const p = preview(), spent = g.free - p.left;
-    const active = !api.blocked && g.calm;
+    const active = g.calm && !pc.dead;
+    const planned = g.stats.reduce((total, row) => total + (ui.picks[row.key] || 0), 0);
+    const excess = planned > g.free;
     const change = (r, delta) => {
         const key = r.key;
         ui.picks[key] = (ui.picks[key] || 0) + delta;
@@ -64,7 +66,7 @@ function allocation({ model: { growth: g }, api, pc, ui, render, title, note, bu
         const n = ui.picks[r.key] || 0;
         const step = delta => button(delta > 0 ? '+' : '−', () => change(r, delta), {
             key: r.key + delta, label: r.label + (delta === 1 ? ' erhöhen' : ' verringern'),
-            disabled: !active || (delta === 1 ? !p.left : !n),
+            disabled: !active || (delta === 1 ? excess || !p.left : !n),
         });
         return `<div class="bb-step">${symbol(r.key)}<span>${esc(r.label)}<small>${esc(r.key)} · ${r.value}${n ? ` <b>+${n}</b>` : ''}</small></span>
             ${step(-1)}<strong>${r.value + n}</strong>${step(1)}</div>`;
@@ -73,10 +75,10 @@ function allocation({ model: { growth: g }, api, pc, ui, render, title, note, bu
     const submit = () => ask(summary + ' endgültig verteilen? ' + p.left + ' Punkte bleiben frei.',
         'Verteilung bestätigen', () => command(p.command));
     return split(`${title('Attributpunkte', 'Punkte verteilen')}${stats}`,
-        `<div aria-live="polite">${title('Vorschau · ' + pc.name, p.left + ' von ' + g.free + ' frei')}
+        `<div aria-live="polite">${title('Vorschau · ' + pc.name, excess ? 'Zu viele Punkte ausgewählt' : p.left + ' von ' + g.free + ' frei')}
         <progress aria-label="Verteilte Punkte" max="${g.free || 1}" value="${spent}"></progress>${note(summary)}
         ${derived(p.before, p.after)}</div>
-        ${note(!g.calm ? 'Während einer Begegnung ist die Verteilung gesperrt.' : !g.free ? 'Gerade sind keine Punkte frei.' :
+        ${note(excess ? 'Die verfügbaren Punkte haben sich geändert. Bitte entferne Punkte aus der Auswahl.' : !g.calm ? 'Während einer Begegnung ist die Verteilung gesperrt.' : !g.free ? 'Gerade sind keine Punkte frei.' :
             'Die Verteilung ist dauerhaft. Aktuelle HP, MP und STA werden nicht aufgefüllt.')}
         <div class="bb-row">${act('Verteilung prüfen', submit, 'bb-highlight', !p.command)}
         ${button('Zurücksetzen', () => { ui.picks = {}; render('tab-stats'); }, { disabled: !spent })}</div>`, 'bb-wide');
@@ -89,14 +91,15 @@ function offers({ model: { growth: g }, s, c, ui, act, action, ask, note, select
     if (!g.offers.length) return '<div class="bb-scroll" tabindex="0">' + title('Entwicklung', 'Kein offenes Angebot') + summary + '</div>';
     return browse(g.offers, o => o.name, type, o => {
         const later = o.kind === 'class';
-        const chosen = () => o.replace?.[ui.replacement || 0];
+        const current = Math.max(0, o.replace?.findIndex(x => x.id === ui.replacement) ?? -1);
+        const chosen = () => o.replace?.find(x => x.id === ui.replacement) || o.replace?.[0];
         const take = x => ask(`${x.name} endgültig wählen?${chosen() ? ' Dafür geht ' + chosen().name + ' für immer verloren.' : ''}`,
             'Ja, wählen', () => action('accept', x.id, chosen()?.id || null));
         const decline = () => ask(later ? 'Die Klassenwahl verschieben? Sie bleibt mit #class verfügbar.' :
             o.name + ' endgültig ablehnen? Das Angebot kehrt nicht zurück.', later ? 'Ja, später' : 'Ja, ablehnen', () => action('decline', o.id));
         return title(type(o), o.name) + note(o.text) + note(o.blocked) +
             (g.calm ? '' : note('Die Entscheidung wartet bis nach dem Kampf.')) +
-            (o.replace ? select('Dafür dauerhaft aufgeben', o.replace.map(x => x.name), ui.replacement || 0, i => { ui.replacement = i; }) : '') +
+            (o.replace ? select('Dafür dauerhaft aufgeben', o.replace.map(x => x.name), current, i => { ui.replacement = o.replace[i].id; }) : '') +
             (o.options || [o]).map(x => `<section class="bb-rule">${x !== o ? `<h4>${esc(x.name)}</h4><p>${esc(x.text)}</p>` : ''}
             ${act(later ? 'Wählen …' : 'Annehmen …', () => take(x), 'bb-highlight', !g.calm || o.blocked)}</section>`).join('') +
             act(later ? 'Später' : 'Ablehnen …', decline, '', !g.calm) + summary;

@@ -66,7 +66,7 @@ await runPlaytest(async ({page,fixture,shot,status,calls,check,details})=>{
         check.noBooking=s0.revision===s1.revision && calls.length===c0;
         await page.click('#avs-sound');
         await fixture('user30',43);await enter();
-        await page.locator('#avs-hud[aria-pressed=true]').click();
+        if(await page.isVisible('#avs-hud[aria-pressed=true]'))await page.click('#avs-hud');
         await page.waitForSelector('[data-avs-skill]');
         for(const [width,height] of [[760,740],[1440,900],[980,770],[760,820]]){
             await page.setViewportSize({width,height});

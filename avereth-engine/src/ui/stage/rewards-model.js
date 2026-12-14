@@ -1,0 +1,88 @@
+// Display projections for the player, based on a single already committed message.
+// No award tables, no dice, no use of narrative predictions or NPC inventories.
+import { itemOf, rankOf } from '../../derived.js';
+import { skillOf, questVisible } from '../../content.js';
+import { guildRankOf } from '../../hud.js';
+import { knownPlace } from '../../v4/place_book.js';
+import { placeName } from '../../v4/domain.js';
+import { carriedObjects, heldUnits } from '../../v4/trade.js';
+import { visibleToPc } from '../../party_line.js';
+
+const gearSlots = ['weapon', 'armor', 'shield', 'offhand'];
+function emblem(o, p = o.profile || o) {
+    if (o.return_stone) return 'stone';
+    if (p.family === 'focus' || /staff|wand|focus/i.test(o.name)) return 'staff';
+    if (p.slot === 'shield' || p.slot === 'offhand') return 'shield';
+    if (p.slot === 'armor') return 'armor';
+    if (p.slot === 'weapon') return 'blade';
+    if (p.kind === 'skill_source') return 'book';
+    return 'chest';
+}
+function values(p) {
+    return ['atk', 'matk', 'def', 'mdef'].filter(k => Number.isFinite(p[k]) && p[k] !== 0)
+        .map(k => k.toUpperCase() + ' ' + (p[k] > 0 ? '+' : '') + p[k]).join(' · ');
+}
+
+export function gearSummary(s, content) {
+    if (!content || !s?.entities?.pc?.sheet) return [];
+    const eq = s.entities.pc.sheet.equipment || {};
+    return gearSlots.flatMap(slot => {
+        if (!eq[slot]) return [];
+        const gear = itemOf(eq[slot], content);
+        return [{ name: gear.name, icon: emblem(gear, { ...gear, slot }), effects: values(gear) }];
+    });
+}
+
+// A stack may be extended instead of a new object being created. Compare only
+// the two carried inventories. A change of holder by itself proves no reward.
+function gainedItems(before, after, events, content) {
+    const created = new Set(events.filter(e => e.t === 'object.created' && e.d.object?.holder?.entity === 'pc')
+        .map(e => e.d.object.id));
+    return carriedObjects(after, content).flatMap(o => {
+        if (!o.name || o.hidden) return [];
+        const count = heldUnits(after, o.id) - heldUnits(before, o.id);
+        if (count < 1) return [];
+        const p = o.profile || {};
+        const special = created.has(o.id) && o.source?.how === 'special_reward';
+        return [{ name: o.name, count, icon: emblem(o), special, quality: p.quality, rank: p.rank || o.rank,
+            effects: values(p), worth: p.value_gold ?? o.value_gold }];
+    });
+}
+
+export function rewardModel({ before, after, events = [] }, content) {
+    const old = before?.entities?.pc?.sheet, sh = after?.entities?.pc?.sheet;
+    if (!old || !sh || !events.length || after.entities.pc.status === 'dead') return null;
+    const player = events.filter(e => e.d?.id === 'pc');
+    const xp = player.filter(e => e.t === 'xp.changed').reduce((n, e) => n + (e.d.amount || 0), 0);
+    const gold = player.some(e => e.t === 'coin.changed') ? sh.gold - old.gold : 0;
+    const levels = player.filter(e => e.t === 'level.up').map(e => e.d.level);
+    const rank = levels.length && rankOf(sh.level, content) !== rankOf(old.level, content) ? rankOf(sh.level, content) : null;
+    const guild = guildRankOf(after) !== guildRankOf(before) ? guildRankOf(after) : null;
+    const learned = [];
+    for (const { t, d } of player) {
+        if (t === 'class.evolved' && sh.evolution?.name) learned.push(['Klassenentwicklung', sh.evolution.name]);
+        if (t === 'passive.gained' && sh.passives?.[d.passive]) learned.push(['Neues Passiv', sh.passives[d.passive].name]);
+        if (t === 'skill.learned' || t === 'skill.evolved') {
+            const id = d.skill || d.to;
+            const name = sh.skills?.[id] && skillOf(content, id, after)?.name;
+            if (name) learned.push([t === 'skill.evolved' ? 'Weiterentwickelt' : 'Neue Fähigkeit', name]);
+        }
+    }
+    const offers = events.some(e => e.t === 'decision.opened' && ['class','skill','passive'].includes(e.d.decision?.kind));
+    const quest = events.find(e => e.t === 'quest.status' && e.d.to === 'completed')?.d.id;
+    const completed = quest && after.quests[quest] && questVisible(after, after.quests[quest]) ? after.quests[quest].title : null;
+    const floor = events.find(e => e.t === 'dungeon.cleared' && e.d.credit === 'pc')?.d;
+    const dungeon = floor && knownPlace(after, floor.id) ? { name: placeName(after, floor.id), floor: floor.floor } : null;
+    const end = events.find(e => e.t === 'encounter.ended')?.d.summary;
+    const victory = !!end && !end.pc_dead && !end.pc_escaped && end.reason !== 'negotiated' &&
+        !end.escaped?.some(id => visibleToPc(after, id)) && !!end.defeated?.some(id => visibleToPc(after, id));
+    const transfer = events.some(e => e.t === 'object.moved' && e.d.to?.entity && e.d.to.entity !== 'pc' &&
+        before.objects?.[e.d.id]?.holder?.entity === 'pc' && visibleToPc(after, e.d.to.entity));
+    const loot = events.some(e => e.t === 'object.created' && e.d.object?.holder?.entity === 'pc' &&
+        !e.d.object.hidden && ['special_reward', 'loot'].includes(e.d.object.source?.how));
+    if (!victory && !levels.length && !completed && !dungeon && !xp && !gold && !guild && !learned.length && !offers && !transfer && !loot) return null;
+    const items = end || gold || loot || completed ? gainedItems(before, after, events, content) : [];
+    const special = items.find(o => o.special);
+    return { xp, gold, items, special, victory, dungeon, completed, learned, guild, rank, offers, transfer,
+        levels, prior: old.level, free: sh.free_points || 0 };
+}

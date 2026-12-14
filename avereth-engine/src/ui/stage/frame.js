@@ -2,16 +2,18 @@ import { statusModel } from '../model/status.js';
 import { placeClass } from '../model/atmosphere.js';
 import { sceneBackgroundState } from '../view/background_layer.js';
 import { guardArea } from '../view/guard.js';
+import { preference, remember } from './preferences.js';
+import { portrait } from './portraits.js';
 import { art,landscape } from './figures.js';
 import { placeCaption } from './atlas-model.js';
 import { nav,titles,pools,tableau,creation } from './surface.js';
 
 const by=id=>document.getElementById(id);
 const sections=['atlas','quests','character','inventory','people','trade','chronicle','fight'];
-const loaders={atlas:()=>import('./atlas.js'),guild:()=>import('./guild.js'),combat:()=>import('./combat.js'),books:()=>import('./books.js')};
+const loaders={rewards:()=>import('./rewards.js'),atlas:()=>import('./atlas.js'),guild:()=>import('./guild.js'),combat:()=>import('./combat.js'),books:()=>import('./books.js')};
 
 // A reversible layout around the host's actual editor, message list and action composer.
-// Only ephemeral view preferences live here. The selected action stays in the composer.
+// Only display preferences persist locally. The selected action stays in the composer.
 export function installStage({context,composer,enabled,projection,content,record}) {
     if(!composer || by('avs-stage'))return;
     const body=document.body, entry=document.createElement('button');
@@ -26,9 +28,9 @@ export function installStage({context,composer,enabled,projection,content,record
       <div id="avs-field"><div id="avs-land"></div>
         <div class="avs-ribbon"><button data-avs-open="atlas" id="avs-place"></button><div id="avs-pin"></div></div>
         <div id="avs-body"><aside id="avs-pools"></aside><div id="avs-scene"></div></div>
-        <div id="avs-motion"></div>
+        <div id="avs-motion"></div><div id="avs-rewards"></div>
       </div>
-      <div id="avs-reader"><button id="avs-read"></button><button id="avs-hud" title="Kampfdetails in den Nachrichten ein- oder ausblenden" aria-pressed="true">HUD</button><button id="avs-stop">■ Stopp</button><button id="avs-again" title="Letzte Antwort in SillyTavern neu generieren">↻ Neu</button></div>
+      <div id="avs-reader"><button id="avs-read"></button><button id="avs-hud" title="Historische Kampf-, Charakter- und Brettanzeigen ein- oder ausblenden" aria-pressed="true">HUD</button><button id="avs-stop">■ Stopp</button><button id="avs-again" title="Letzte Antwort in SillyTavern neu generieren">↻ Neu</button></div>
       <div id="avs-dock"><button id="avs-tools" aria-expanded="false">Werkzeuge</button></div>
       <div id="avs-note" role="status" hidden></div>
       <div class="avs-sheet" role="dialog" aria-labelledby="avs-caption" hidden><div class="avs-title"><strong id="avs-caption"></strong>
@@ -43,7 +45,11 @@ export function installStage({context,composer,enabled,projection,content,record
     const edit=()=>by('send_textarea').focus({preventScroll:true});
     by('avereth-action-clear').addEventListener('click',()=>{if(active)edit();});
     const sheet=root.querySelector('.avs-sheet'),scene=by('avs-scene'),book=by('avs-book');
-    let active=false,reading=0,motion=matchMedia('(prefers-reduced-motion: reduce)').matches?'reduced':'full',style='paint';
+    let active=false, reading=preference('reader',0,[0,1,2]), hud=preference('hud',false);
+    let motion=preference('motion',matchMedia('(prefers-reduced-motion: reduce)').matches?'reduced':'full',['reduced','full','off']);
+    let style=preference('art','paint',['paint','ink']), battle=preference('battle','actor',['actor','flash','clear']);
+    let pace=preference('pace',1,[1,2,3]), clearRewards=null;
+    const copies='[class*="avereth-combat-hud"], [class*="avereth-board"], [class*="avereth-party"], [class*="avereth-skill-detail"]';
     let page=null,origin=null,rev=null,frame=0,last='',returnTo=null,toast=0,pending=null,cleanup,clearScene,clearFx,prep=false;
     const modules={};
     let fxMessage=null,fxIndex=-1,fxPlace=null,fxVisibility='';
@@ -76,11 +82,12 @@ export function installStage({context,composer,enabled,projection,content,record
             return !!ok;
         }
         const action=(key,...args)=>{
-            if(key==='attackTarget'){if(!valid() || blocked)return false;close();prep=true;composer.actions.attackTarget(...args);schedule();return true;}
+            if(key==='attackTarget'){if(!valid() || blocked || composer.stageState().busy)return false;close();prep=true;composer.actions.attackTarget(...args);schedule();return true;}
             return request(()=>composer.actions[key]?.(...args));
         };
-        return {state,content:content(),chat,revision,blocked,motion,notify,open,close,composer,update:schedule,hub,action,
-            art:f=>art(f.kind==='pc'?{...f,label:model?.cls || f.label}:f,style),
+        const api={state,content:content(),chat,revision,blocked,motion,battle,pace,notify,open,close,composer,update:schedule,hub,action,
+            art:f=>art(f.kind==='pc'?{...f,label:model?.cls || f.label}:portrait(state,chat,f),style),
+            registration:id=>modules.guild?.registration?.(api,id),
             command:text=>request(()=>composer.sendSystem(text)),
             go:(key,quiet)=>action('travelKey',key,quiet),
             typed:(...args)=>request(()=>composer.proposeTyped(...args)),
@@ -88,18 +95,57 @@ export function installStage({context,composer,enabled,projection,content,record
                 submit:(...args)=>request(()=>composer.tradeHandlers.submit(...args)),
                 draftText:(...args)=>request(()=>composer.tradeHandlers.draftText(...args))},
             native:sel=>request(()=>{const el=by('avereth-action-composer').querySelector(sel);if(!el || el.disabled)return false;el.click();return true;})};
+        return api;
     }
     function options(){
         book.innerHTML=`<div class="avs-settings"><h2>Darstellung</h2>
-          <label>Ergebnisse <select id="avs-tempo"><option value="full">Ruhig animiert</option><option value="reduced">Reduziert</option><option value="off">Ohne Bewegung</option></select></label>
+          <label>Kampfregie <select id="avs-battle"><option value="actor">Figuren · Gelenkanimationen</option><option value="flash">Spektakel · Große Effekte</option><option value="clear">Klar · Ruhige Abfolge</option></select></label>
+          <label>Tempo <select id="avs-pace"><option value="1">1 ×</option><option value="2">2 ×</option><option value="3">3 ×</option></select></label>
+          <label>Bewegung <select id="avs-tempo"><option value="full">Animiert</option><option value="reduced">Reduziert</option><option value="off">Ohne Bewegung</option></select></label>
           <label>Figuren <select id="avs-art"><option value="paint">Gemalte Miniaturen</option><option value="ink">Schattenrisse</option></select></label>
-          <p>Figuren und Ersatzkulissen illustrieren die Szene. Namen, Werte und Ziele stehen auf den Karten. Eigene zugeordnete ST-Bilder haben Vorrang.</p>
-          <p>♫ öffnet den vorhandenen Tonmischer. Unter Werkzeuge findest du alle bisherigen Aktionsreiter, darunter Rast und Reise.</p>
-          <p>„Lesen“ vergrößert oder schließt die Erzählspalte. Bearbeiten und Wischen bleiben in der Nachricht. ↻ Neu erzeugt eine Antwort. Mit ST kehrst du jederzeit zurück.</p>
-          <p>Esc schließt ein Buch. Die Auswahl der Darstellung gilt bis zum Neuladen.</p></div>`;
-        by('avs-tempo').value=motion;by('avs-art').value=style;
-        by('avs-tempo').onchange=e=>{motion=e.target.value;stopFx();schedule();};
-        by('avs-art').onchange=e=>{style=e.target.value;schedule();};
+          <p>Rollenbilder illustrieren die Szene. Namen, Werte und Ziele stehen auf den Karten. Eigene zugeordnete ST-Kulissen haben Vorrang.</p>
+          <p>♫ öffnet den Tonmischer. Unter Werkzeuge findest du Wege und Ziele. „Lesen“ ändert die Breite der Erzählspalte, „HUD“ zeigt historische Zusatzanzeigen.</p>
+          <p>Esc schließt das Buch. ST führt zurück zur klassischen Ansicht. Darstellung und Atlaszoom bleiben in diesem Browser gespeichert, sofern er lokale Speicherung erlaubt.</p></div>`;
+        const bind=(id,key,current,set)=>{
+            const control=by('avs-'+id);
+            control.value=current;
+            control.onchange=()=>{
+                const value=typeof current==='number'?Number(control.value):control.value;
+                set(value);remember(key,value);stopFx();schedule();
+            };
+        };
+        bind('battle','battle',battle,v=>battle=v);
+        bind('pace','pace',pace,v=>pace=v);
+        bind('tempo','motion',motion,v=>motion=v);
+        bind('art','art',style,v=>style=v);
+    }
+    function mountPage(api,refresh=false){
+        const {key,focus,memory}=page;
+        const next={...api,book:key,focus,placeId:key==='atlas'?focus:null,memory};
+        page.blocked=api.blocked;
+        const mount=key==='atlas'?modules.atlas?.mountAtlas:['quests','trade'].includes(key)?modules.guild?.mountGuild:modules.books?.mountBook;
+        page.mount=mount;
+        try {
+            if(refresh && cleanup?.update){cleanup.update(next);return;}
+            // A replacement view receives fresh handlers. Retain layout only in the same live book.
+            const positions=refresh && key!=='atlas'?[book,...book.querySelectorAll('*')].filter(el=>el.scrollTop||el.scrollLeft)
+                .map(el=>[el.className,el.scrollTop,el.scrollLeft]):[];
+            cleanup?.();cleanup=null;book.replaceChildren();
+            if(!mount){book.textContent='Buch derzeit nicht verfügbar. Verwende die klassische ST-Ansicht.';return;}
+            const handle=mount(book,next);
+            if(typeof handle==='function')cleanup=handle;
+            if(positions.length && key!=='atlas'){
+                const elements=[book,...book.querySelectorAll('*')];
+                for(const [name,y,x] of positions){
+                    const el=elements.find(el=>el.className===name);
+                    if(el){el.scrollTop=y;el.scrollLeft=x;}
+                }
+            }
+        } catch(e) {
+            cleanup?.();cleanup=null;
+            console.warn('[Avereth] Buch',e);
+            book.textContent='Dieses Buch konnte nicht geladen werden. Die klassische ST-Ansicht bleibt erreichbar.';
+        }
     }
     function open(key,focus){
         if(!active || !titles[key])return;
@@ -113,17 +159,18 @@ export function installStage({context,composer,enabled,projection,content,record
         if(origin!==context().chat || rev!==projection.revision(origin)){schedule();return;}
         const api=apiFor(state,statusModel(state,content()));
         const restore=returnTo || document.activeElement;
-        close();returnTo=restore;page={key,focus,blocked:api.blocked};
+        close();returnTo=restore;page={key,focus,memory:{}};sheet.dataset.book=key;
         sheet.hidden=false;by('avs-caption').textContent=titles[key];by('avs-back').focus({preventScroll:true});
         if(key==='options'){options();return;}
-        const mount=key==='atlas'?modules.atlas?.mountAtlas:['quests','trade'].includes(key)?modules.guild?.mountGuild:modules.books?.mountBook;
-        try{
-            if(!mount){book.textContent='Buch derzeit nicht verfügbar. Verwende die bisherigen Reiter unter Werkzeuge.';return;}
-            const handle=mount(book,{...api,book:key,focus,placeId:key==='atlas'?focus:null});
-            if(typeof handle==='function')cleanup=handle;
-        }catch(e){console.warn('[Avereth] Buch',e);book.textContent='Dieses Buch konnte nicht geladen werden. Die bisherigen Reiter bleiben unter Werkzeuge erreichbar.';}
+        mountPage(api);
     }
-    function stopFx(){fxMessage=null;fxIndex=-1;fxPlace=null;fxVisibility='';if(typeof clearFx==='function')clearFx();clearFx=null;by('avs-motion').replaceChildren();}
+    function stopFx(){
+        fxMessage=null;fxIndex=-1;fxPlace=null;fxVisibility='';
+        if(typeof clearFx==='function')clearFx();
+        if(typeof clearRewards==='function')clearRewards();
+        clearFx=clearRewards=null;
+        by('avs-motion').replaceChildren();by('avs-rewards').replaceChildren();
+    }
     function heading(state,m){
         const header=by('avs-place');
         if(!m || m.creation){header.textContent='Dein Abenteuer';header.removeAttribute('title');return;}
@@ -154,7 +201,7 @@ export function installStage({context,composer,enabled,projection,content,record
         if(changed){
             if(fxMessage && (chat[fxIndex]!==fxMessage || state.scene?.at!==fxPlace ||
                 JSON.stringify(state.scene?.concealed || [])!==fxVisibility || chat.slice(fxIndex+1).some(row=>row.is_user)))stopFx();
-            close();if(origin!==chat){stopFx();pending=null;tools(false);jump();by('avs-note').hidden=true;}
+            if(origin!==chat){close();stopFx();pending=null;tools(false);jump();by('avs-note').hidden=true;}
             prep=false;origin=chat;rev=revision;last='';
         }
         const m=statusModel(state,content()),api=apiFor(state,m),d=composer.stageState();
@@ -163,19 +210,19 @@ export function installStage({context,composer,enabled,projection,content,record
         // Keep Neu at the right edge. Stopp appears beside it so a fast, deliberate
         // stop is never a different control under the previous click (guardArea).
         by('avs-stop').hidden=!d.generating;
-        if(page && page.blocked!==d.busy && page.key!=='options')open(page.key,page.focus);
+        if(page && page.key!=='options' && (changed || page.blocked!==d.busy || !page.mount))mountPage(api,true);
         backdrop(state);
         const fight=!!state.encounter || prep;
-        const signature=JSON.stringify([d.choice,d.minor,d.direction,d.draft?.selection,d.busy,prep,motion,style,Object.keys(modules)]);
+        const signature=JSON.stringify([d.choice,d.minor,d.direction,d.draft?.selection,d.busy,prep,motion,style,battle,pace,Object.keys(modules)]);
         if(signature!==last){
             last=signature;
             root.classList.toggle('avs-fighting',fight);
-            by('avs-hud').hidden=!by('chat').querySelector('[class*="avereth-combat-hud"]');
+            by('avs-hud').hidden=!by('chat').querySelector(copies);
             root.querySelector('nav [data-avs-open="fight"]').setAttribute('aria-pressed',String(fight));
             heading(state,m);
             const pin=by('avs-pin');pin.replaceChildren();
             if(m && !m.creation)modules.guild?.questPin(pin,api);
-            const meters=by('avs-pools'),markup=pools(m);
+            const meters=by('avs-pools'),markup=pools(m,state,api.content);
             if(meters.innerHTML!==markup)meters.innerHTML=markup;
             meters.hidden=!markup;
             const prev=scene.querySelector(':focus')?.getAttribute('data-avs-skill');
@@ -185,15 +232,21 @@ export function installStage({context,composer,enabled,projection,content,record
             else if(fight && modules.combat){
                 clearScene=modules.combat.renderCombat(scene,api);
                 if(prev)scene.querySelector('[data-avs-skill="'+CSS.escape(prev)+'"]')?.focus({preventScroll:true});
-            }else if(m)tableau(scene,api,m);
+            }else if(m)clearScene=tableau(scene,api,m);
         }
-        if(pending && modules.combat){
+        if(pending && modules.combat && Object.hasOwn(modules,'rewards')){
             const receipt=pending;pending=null;
             if(receipt.chat===chat && receipt.message===chat[receipt.index]){
                 stopFx();
                 fxMessage=receipt.message;fxIndex=receipt.index;fxPlace=state.scene?.at;
                 fxVisibility=JSON.stringify(state.scene?.concealed || []);
-                clearFx=modules.combat.playResult(by('avs-motion'),{...api,receipt,before:receipt.before});
+                const view={...api,receipt,before:receipt.before};
+                const onBattleEnd=()=>{
+                    if(!active || fxMessage!==receipt.message || chat[receipt.index]!==fxMessage || origin!==chat)return;
+                    clearRewards=modules.rewards?.playRewards(by('avs-rewards'),view);
+                };
+                if(receipt.combat)clearFx=modules.combat.playResult(by('avs-motion'),{...view,onBattleEnd});
+                else onBattleEnd();
             }
         }
     }
@@ -213,9 +266,9 @@ export function installStage({context,composer,enabled,projection,content,record
         by('chat').inert=reading===2;
     }
     function setActive(on){
-        by('avs-hud').setAttribute('aria-pressed','true');active=on;entry.hidden=on || !enabled();root.hidden=!on;body.classList.toggle('avs-active',on);
+        showHud(hud);active=on;entry.hidden=on || !enabled();root.hidden=!on;body.classList.toggle('avs-active',on);
         if(on){
-            for(const [key,load] of Object.entries(loaders))if(!modules[key])load().then(mod=>{modules[key]=mod;schedule();}).catch(e=>console.warn('[Avereth] '+key,e));
+            for(const [key,load] of Object.entries(loaders))if(!modules[key])load().then(mod=>{modules[key]=mod;schedule();}).catch(e=>{modules[key]=null;schedule();console.warn('[Avereth] '+key,e);});
             actionBox.prepend(line);observer.observe(by('form_sheld'));read();size();jump();by('avs-exit').focus({preventScroll:true});
         }else{
             close();stopFx();if(typeof clearScene==='function')clearScene();clearScene=null;
@@ -232,12 +285,16 @@ export function installStage({context,composer,enabled,projection,content,record
     by('avs-back').onclick=close;
     by('avs-tools').onclick=()=>tools(!body.classList.contains('avs-tools'));
     by('avs-options').onclick=()=>open('options');
-    by('avs-read').onclick=()=>{reading=(reading+1)%3;read();};
-    by('avs-hud').onclick=()=>{by('avs-hud').setAttribute('aria-pressed',String(!body.classList.toggle('avs-fold-hud')));};
+    by('avs-read').onclick=()=>{reading=(reading+1)%3;remember('reader',reading);read();};
+    function showHud(value){
+        body.classList.toggle('avs-fold-hud',!value);
+        by('avs-hud').setAttribute('aria-pressed',String(value));
+    }
+    by('avs-hud').onclick=()=>{hud=!hud;remember('hud',hud);showHud(hud);};
     by('avs-sound').onclick=()=>{body.classList.toggle('avs-audio');if(by('avereth-atmosphere').hidden)notify('Keine Audiobibliothek verbunden. Medien in den Avereth-Einstellungen einrichten.');};
     by('avs-stop').onclick=()=>by('mes_stop')?.click();
     by('avs-again').onclick=e=>{if(e.detail<=1 && !composer.stageState().busy && !composer.selected())by('option_regenerate')?.click();};
-    root.addEventListener('click',e=>{const key=e.target.closest('[data-avs-open]')?.dataset.avsOpen;if(key)open(key);});
+    root.addEventListener('click',e=>{const button=e.target.closest('[data-avs-open]');if(button)open(button.dataset.avsOpen,button.dataset.avsFocus);});
     document.addEventListener('keydown',e=>{
         if(!active || e.isComposing)return;
         if(page && e.key==='Escape'){
@@ -259,8 +316,14 @@ export function installStage({context,composer,enabled,projection,content,record
         try{
             const r=record(chat[index]);
             const events=r?.events || [],opened=r?.reply_view?.opened;
-            if(!opened && !events.some(e=>e.t==='outcome.recorded' && e.d?.outcome?.kind==='combat'))return;
-            pending={chat,index,message:chat[index],events,opened,previousRevision:rev,before:projection.before(chat,index).state};schedule();
+            const combat=!!opened || events.some(e=>e.t==='outcome.recorded' && e.d?.outcome?.kind==='combat');
+            if(!combat && !events.some(e=>['xp.changed','level.up','dungeon.cleared','quest.status','coin.changed',
+                'guild.registered','skill.learned','skill.evolved','class.evolved','passive.gained','object.moved',
+                'object.created','decision.opened'].includes(e.t)))return;
+            const before=projection.before(chat,index),after=projection.before(chat,index+1);
+            if(before.failures?.length || after.failures?.length)return;
+            pending={chat,index,message:chat[index],events,opened,combat,previousRevision:rev,before:before.state,after:after.state};
+            schedule();
         }catch(e){console.warn('[Avereth] Ergebnis',e);}
     }};
 }

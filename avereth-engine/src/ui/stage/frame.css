@@ -179,3 +179,16 @@ body.avs-active #chat .mes .mesAvatarWrapper{margin-right:8px;min-width:27px}
   .avs-pool{line-height:1.35;gap:3px}
   .avs-troupe{padding:1%;min-height:145px}
 }
+
+/* Only the redundant panels are folded. Keep World, payments, system replies and the original nodes. */
+body.avs-active.avs-fold-hud #chat .mes_text :is([class*="avereth-board"],[class*="avereth-party"],details[class*="avereth-hud"]:has([class*="avereth-skill-detail"])){display:none!important}
+body.avs-active #avereth-statusbar .av-status>:not(.av-payments){display:none}
+body.avs-active #avereth-statusbar:not(:has(.av-payments)){display:none}
+.avs-settings{margin:0 auto}
+.avs-settings label{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#avs-stage .avs-settings select{min-width:min(38vw,290px);max-width:70%;padding:8px;color:#fae3b3;background:#15282e;border:1px solid #806d4b;border-radius:4px}
+@media(min-width:1340px){
+  body.avs-active[data-avs-read="0"] .avs-sheet:not([data-book=atlas]){
+    right:calc(var(--avs-read) + 10px);left:10px;box-shadow:0 12px 50px #000b
+  }
+}

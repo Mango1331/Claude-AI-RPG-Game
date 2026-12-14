@@ -1,0 +1,110 @@
+import { esc } from '../view/components.js';
+import { rewardModel } from './rewards-model.js';
+
+// The burst, engraving and orbiting sparks are scenery, not part of game time.
+// There is one self-contained presentation for a receipt, no action queue.
+const sprite = icon => `<i class="avr-art avr-${icon}" aria-hidden="true"></i>`;
+const signed = n => (n > 0 ? '+' : '−') + Math.abs(n);
+const lootLine = o => `${o.count > 1 ? o.count + ' × ' : ''}${o.name}`;
+const join = rows => rows.filter(Boolean).join(' · ');
+function heading(m) {
+    if (m.special) return 'Besondere Beute';
+    if (m.rank) return 'Rangaufstieg';
+    if (m.levels.length > 1) return 'Mehrfachaufstieg';
+    if (m.levels.length) return 'Stufenaufstieg';
+    if (m.learned.length) return m.learned[0][0];
+    if (m.guild) return 'Gildenrang';
+    if (m.dungeon) return 'Ebene geschafft';
+    if (m.completed) return 'Auftrag erfüllt';
+    if (m.victory) return 'Sieg';
+    if (m.offers) return 'Entwicklung verfügbar';
+    if (m.gold) return m.gold < 0 ? 'Bezahlt' : 'Erhalten';
+    if (m.transfer) return 'Übergeben';
+    return m.items.length ? 'Beute' : 'Erfahrung';
+}
+function engraving() {
+    // Radial ticks, a pair of curved gilded fronds and a crown, all original artwork.
+    const ticks = Array.from({ length: 60 }, (_, i) =>
+        `<path transform="rotate(${i * 6} 100 100)" d="M100 17v${i % 5 ? 2 : 6}"/>`).join('');
+    const laurel = Array.from({ length: 9 }, (_, i) =>
+        `<path transform="rotate(${i * 8} 100 100)" d="M86 188Q75 183 73 171Q81 175 86 188M84 187Q71 186 63 189Q69 194 84 187"/>`).join('');
+    return `<svg aria-hidden="true" viewBox="0 0 200 200" fill="none" stroke="currentColor">
+        <circle cx="100" cy="100" r="87"/><circle cx="100" cy="100" r="75" opacity=".55"/>
+        <g class="avr-dial">${ticks}</g>
+        <g fill="currentColor" stroke="none">${laurel}<g transform="translate(200) scale(-1 1)">${laurel}</g>
+        <path d="M100 177l6 10-6 10-6-10zm-13-5L100 149l13 23-13-8z"/></g>
+        <path fill="#604128" d="M100 1l7 14 14-7-8 16H87L79 8l14 7z"/><path fill="#ffefbd" d="M100 7l4 9-4 5-4-5z"/>
+    </svg>`;
+}
+function medallion(m, animated) {
+    const level = m.levels.at(-1);
+    const icon = m.special?.icon || (m.learned.length ? 'book' : m.items.length ? 'chest' : 'shield');
+    const lights = animated ? Array.from({ length: 22 }, (_, i) => {
+        const a = i * 2.4, r = 65 + i % 7 * 12;
+        return `<i style="--dx:${Math.round(r * Math.cos(a))}px;--dy:${Math.round(r * Math.sin(a))}px;--delay:${(i % 5) * 60}ms"></i>`;
+    }).join('') : '';
+    return `<div class="avr-crest" aria-hidden="true"><div class="avr-rays"></div>
+        <div class="avr-orb">${level && !m.special ? `<span>Stufe<b>${esc(level)}</b></span>` : sprite(icon)}</div>
+        ${engraving()}<div class="avr-sparks">${lights}</div></div>`;
+}
+
+export function rewardsHtml(m, animated = true) {
+    const rich = !!(m.levels.length || m.rank || m.dungeon || m.special || m.learned.length || m.guild);
+    const title = heading(m);
+    const prompt = m.levels.length && m.free ? 'points' : m.offers ? 'offers' : '';
+    const subtitle = join([m.victory && title !== 'Sieg' && 'Sieg',
+        m.dungeon && m.dungeon.name + (m.dungeon.floor ? ' · Ebene ' + m.dungeon.floor + ' geschafft' : ''),
+        m.completed && 'Auftrag erfüllt · ' + m.completed]);
+    const rewards = [
+        m.rank && 'Rang ' + m.rank, m.guild && 'Gilde · ' + m.guild,
+        ...m.learned.map(([type, name]) => title === type ? name : type + ' · ' + name),
+    ].filter(Boolean);
+    const levels = m.levels.length ? `<div class="avr-route">
+        <span>Stufe ${esc(m.prior)}</span>${m.levels.map((lv, idx) =>
+            `<strong style="--reveal:${Math.min(idx, 5) * 350 + 310}ms">→ ${esc(lv)}</strong>`).join('')}</div>` : '';
+    const main = m.special;
+    const details = main && join([main.quality, main.rank && 'Rang ' + main.rank, main.effects, main.worth != null && 'Wert ' + main.worth + ' Gold']);
+    const items = m.items.filter(o => o !== main);
+    const itemText = join([...items.slice(0, 3).map(lootLine), items.length > 3 && '+' + (items.length - 3) + ' weitere']);
+    const icon = !rich && (m.gold ? 'coins' : m.offers ? 'book' : 'chest');
+    const special = main ? `<div class="avr-gem"><strong>${esc(lootLine(main))}</strong><span>${esc(details)}</span></div>` : '';
+    return `<article class="avr-toast ${rich ? 'avr-festival' : 'avr-brief'}${main ? ' avr-rare' : ''}${animated ? ' avr-animate' : ''}">
+        <button type="button" class="avr-close" aria-label="Belohnung ausblenden">×</button>
+        ${rich ? medallion(m, animated) : sprite(icon)}
+        <div class="avr-main">
+            <div role="status" aria-atomic="true">
+                ${subtitle ? `<div class="avr-cap">${esc(subtitle)}</div>` : ''}
+                <div class="avr-head">${esc(title)}</div>
+                ${special}
+                ${rewards.length ? `<div class="avr-learned">${esc(join(rewards))}</div>` : ''}
+                <div class="avr-numbers">${levels}
+                    ${m.xp ? `<strong class="avr-xp">${signed(m.xp)} XP</strong>` : ''}
+                    ${m.gold ? `<strong>${signed(m.gold)} Gold</strong>` : ''}
+                </div>
+                ${itemText ? `<div class="avr-itemline">${esc(itemText)}</div>` : ''}
+            </div>
+            ${prompt ? `<button type="button" class="avr-cta" data-avs-open="character" data-avs-focus="${prompt}">${prompt === 'points' ?
+                esc(m.free + (m.free === 1 ? ' Punkt verteilen' : ' Punkte verteilen')) : 'Entwicklung ansehen'} <span aria-hidden="true">›</span></button>` : ''}
+        </div></article>`;
+}
+
+export function playRewards(host, api) {
+    const m = rewardModel(api.receipt, api.content);
+    if (!m) return;
+    const animated = api.motion === 'full';
+    host.innerHTML = rewardsHtml(m, animated);
+    const plate = host.firstElementChild;
+    let timer;
+    function finish() { clearTimeout(timer); plate.remove(); }
+    const show = () => {
+        clearTimeout(timer);
+        timer = setTimeout(finish, plate.classList.contains('avr-festival') ? 9200 : 5100);
+    };
+    plate.querySelector('.avr-close').onclick = finish;
+    // The frame opens the selected book through the ordinary delegated click.
+    plate.querySelector('.avr-cta')?.addEventListener('click', () => queueMicrotask(finish));
+    plate.onfocusin = () => clearTimeout(timer);
+    plate.onfocusout = show;
+    show();
+    return finish;
+}

@@ -49,10 +49,13 @@ function packItem({ ui, model, s, c, pc, act, ask, action, title, note, select, 
         ${item.useAs ? act(item.useAs === 'turn' ? 'Als Zug vorbereiten' : 'Jetzt benutzen', () =>
             action(item.useAs === 'turn' ? 'useTurn' : 'useNow', item.id), 'bb-highlight', !!restore?.refused) : ''}
         ${item.drop ? act('Fallen lassen …', drop, 'bb-warn') : ''}</div>` +
-        (item.give && receiver() ? '<h4>Übergeben</h4>' +
-            select('Empfänger', bag.people.map(r => r.label), ui.receiver, i => { ui.receiver = i; }) +
+        (item.give && bag.people.length ? '<h4>Übergeben</h4>' +
+            select('Empfänger', ui.receiver < 0 ? ['Neu auswählen', ...bag.people.map(r => r.label)] : bag.people.map(r => r.label),
+                Math.max(0, ui.receiver), i => {
+                    if (ui.receiver < 0) { ui.receiver = i - 1; render(); } else ui.receiver = i;
+                }) +
             `<div class="bb-row">${item.units > 1 ? qty('−', ui.qty - 1, 'fewer') + '<strong>' + ui.qty + '</strong>' +
-                qty('+', ui.qty + 1, 'more') + qty('Alle', item.units, 'all') : ''}${act('Geben …', give)}</div>` : '') +
+                qty('+', ui.qty + 1, 'more') + qty('Alle', item.units, 'all') : ''}${act('Geben …', give, '', !receiver())}</div>` : '') +
         note(!bag.calm ? 'Im Kampf sind Gegenstände über die Kampfaktionen verfügbar.' : bag.foes ? 'In Gefahr ist die Ausrüstung gesperrt.' : '');
 }
 export function packBook(ctx) {
@@ -113,10 +116,11 @@ function partner(ctx, m) {
     const options = m.here && !s.pending_combat?.length ? tacticOptions(s, id, c) : [];
     const lead = tacticalLead(s, id);
     const request = () => {
-        const o = options[ui.tactic || 0];
+        const o = options.find(o => key(o) === ui.tactic) || options[0];
         command(['#party tactic', id, o.kind, o.target].filter(Boolean).join(' '));
     };
-    const choose = options.length ? '<h4>Taktik</h4>' + select('Auswahl', options.map(o => o.label), ui.tactic || 0, i => { ui.tactic = i; }) +
+    const key = o => JSON.stringify([o.kind, o.target]);
+    const choose = options.length ? '<h4>Taktik</h4>' + select('Auswahl', options.map(o => o.label), Math.max(0, options.findIndex(o => key(o) === ui.tactic)), i => { ui.tactic = key(options[i]); }) +
         note(s.encounter ? lead ? 'Führung vereinbart. Die Anweisung gilt sofort und kostet keinen Zug.' :
             'Fragen verbraucht deinen Kampfzug. Die Person entscheidet selbst.' : 'Die Person entscheidet über deine Bitte.') +
         note(options.some(o => o.kind === 'protect') ? 'Wer schützt, greift die Angreifer der gewählten Person an und fängt keine Schläge ab.' : '') +
@@ -135,6 +139,7 @@ export function partyBook(ctx) {
     model.controls ??= partyControls(s, c).filter(a => !s.pending_combat?.length && (!s.encounter || a.act === 'help'));
     const controls = model.controls;
     const invites = controls.filter(a => a.act === 'invite');
+    ui.invites = new Set(invites.filter(a => ui.invites.has(a.ref)).map(a => a.ref));
     const helps = controls.filter(a => a.act === 'help');
     const helpers = Object.entries(s.helpers || {}).filter(([id, h]) => h.phase === 'accepted' && h.at === s.scene.at && visibleHere(s, id));
     if (!ui.tab) {

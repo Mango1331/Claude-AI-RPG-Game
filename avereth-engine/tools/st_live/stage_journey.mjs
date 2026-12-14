@@ -74,6 +74,8 @@ export async function journey({page, idle, fixture, status, shot, hold, calls, t
 
     start = calls.length;
     const messageHud = page.locator('#chat .last_mes .mes_text details[class*="avereth-combat-hud"]').first();
+    check.hudDefault = await messageHud.count() === 1 && !await messageHud.isVisible();
+    await click('#avs-hud');
     const seen = await messageHud.isVisible();
     await click('#avs-hud');
     check.hudFold = seen && !await messageHud.isVisible();
@@ -107,7 +109,7 @@ export async function journey({page, idle, fixture, status, shot, hold, calls, t
         details.motion = {msToObserved:Math.round(performance.now()-sending), text:await moving.innerText()};
         check.motionDuringNarration = !!details.motion.text && calls[start].finished == null;
         await shot('narration');
-        await click('#avs-motion .ac-results button');
+        await click('#avs-motion .ac-results [data-ac-skip]');
         check.skip = !await moving.isVisible() && await events() === booked;
         hold('extract');
         await waitForCall(start,'extract');

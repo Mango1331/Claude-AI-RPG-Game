@@ -3,17 +3,26 @@ import { knownHandle, visiblePeople, knownRole } from '../model/visibility.js';
 import { rulesetOf, startClasses, starterPool, skillOf } from '../../content.js';
 import { statusOf } from '../../knowledge.js';
 import { icon } from './figures.js';
+import { gearSummary } from './rewards-model.js';
 
 export const titles={atlas:'Atlas',quests:'Aufträge',character:'Charakter',inventory:'Inventar',people:'Personen',trade:'Handel',chronicle:'Chronik',fight:'Kampf',party:'Gruppe',growth:'Entwicklung',options:'Bühnenbild'};
 export const nav=(keys)=>keys.map(k=>`<button type="button" data-avs-open="${k}" title="${titles[k]}" aria-label="${titles[k]}">${icon(k)}<span>${titles[k]}</span></button>`).join('');
-export function pools(m) {
+export function pools(m, state, content) {
     if(!m || m.creation)return '';
     const meter=(key,p)=>`<span class="avs-pool" data-pool="${key}"><span>${key}</span><i><b style="width:${Math.max(0,Math.min(100,100*p.v/p.max))||0}%"></b></i>${p.v}/${p.max}</span>`;
     const pool=(k,v,max)=>`<span>${k} ${v??'–'}/${max??'–'}</span>`;
+    const kit = gearSummary(state, content);
+    const gear = kit.length ? `<button type="button" class="avr-kit" data-avs-open="inventory" data-avs-focus="worn">${kit.map(g =>
+        `<span title="${esc([g.name, g.effects].filter(Boolean).join(' · '))}"><i class="avr-art avr-${g.icon}" aria-hidden="true"></i>
+            <span><span>${esc(g.name)}</span><b>${esc(g.effects)}</b></span></span>`).join('')}</button>` : '';
+    const badge = (count, label, focus) => count ? `<button type="button" data-avs-open="character" data-avs-focus="${focus}"><b>${esc(count)}</b> ${label}</button>` : '';
+    const growth = m.offers || m.freePoints ? `<span class="avr-badges">
+        ${badge(m.freePoints, m.freePoints === 1 ? 'Punkt' : 'Punkte', 'points')}
+        ${badge(m.offers, m.offers === 1 ? 'Angebot' : 'Angebote', 'offers')}</span>` : '';
     return `<button class="avs-char" data-avs-open="character"><strong>${esc(m.name)} · ${m.level}</strong><span>${esc(m.cls)} · ${esc(m.coin)}</span></button>
       <button class="avs-meters" data-avs-open="growth" aria-label="Werte und Entwicklung">
       ${meter('HP',m.hp)}${meter('MP',m.mp)}${meter('STA',m.sta)}${meter('XP',m.xp)}
-      ${m.offers||m.freePoints?`<em>${m.freePoints} Punkte · ${m.offers} Angebote</em>`:''}</button>
+      </button>${growth}${gear}
       ${m.party.map(p=>`<button data-avs-open="party" class="avs-companion"><strong>${esc(p.label)}${p.here?'':' · zuletzt bekannt'}</strong>
       <span>${pool('HP',p.hp,p.max)}${pool('MP',p.mp,p.maxMp)}${pool('STA',p.sta,p.maxSta)}</span></button>`).join('')}`;
 }

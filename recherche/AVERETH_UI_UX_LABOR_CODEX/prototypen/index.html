@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Avereth · Spiellabor</title>
+<link rel="stylesheet" href="css/labor.css">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eae0ca;background:#0d1419;font:16px/1.6 Inter,sans-serif}
+main{width:min(1200px,93%);margin:0 auto;padding:36px 0}
+header,footer,.quest{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+header{margin-bottom:20px}h1,h2,h3{font:600 32px Cinzel;margin:0;color:#ffe4ae}h1{font-size:clamp(36px,4.4vw,70px);letter-spacing:.13em}
+h3{font-size:17px}.meta{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#dabb84}
+a{color:#f4d8a1;text-decoration:none}a:focus-visible{outline:2px solid gold}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{display:flex;position:relative;isolation:isolate;border:1px solid #9a7a4d;min-height:clamp(330px,49vh,540px);padding:30px;overflow:hidden;align-items:end}
+.art{position:absolute;inset:0;z-index:-1;transition:transform .4s}
+.art:after{background:linear-gradient(transparent 8%,#0a111535 38%,#0b1115 97%)}
+.card:hover{border-color:#f8cc79}.card:hover .art{transform:scale(1.035)}
+.card p{font:20px/1.4 Alegreya;max-width:440px;margin:6px 0 18px}.start{display:inline-block;background:#f8d69c;color:#231708;padding:9px 16px;border-radius:3px;font-size:14px}
+.quest{margin-top:24px;padding-top:20px;border-top:1px solid #6a533b}
+.links{display:flex;gap:12px;flex-wrap:wrap}.links a,header a{border:1px solid #67543b;padding:8px 13px;border-radius:4px;font-size:14px}
+.links a:hover,header a:hover{background:#2c3638}
+footer{color:#bbbdba;font-size:13px;margin:22px 0;align-items:start}
+footer div{flex:1;min-width:272px}b{color:#e2c59a}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.card{min-height:280px;padding:22px}}
+@media(prefers-reduced-motion:reduce){.art{transition:none}}
+</style></head>
+<body><main>
+<header><div><div class="meta">Valedorn Crown &nbsp; / &nbsp; Spiellabor .289</div><h1>Avereth</h1></div><a href="charaktererstellung.html">✧ &nbsp; Charakter erstellen</a></header>
+<div class="grid">
+<a class="card" href="spielflaeche.html?szene=gilde&amp;design=buehne"><div class="art hall"></div><div><div class="meta">01 &nbsp; / &nbsp; Die Szene im Mittelpunkt</div><h2>Bühne</h2><p>Besuche die Gilde, wähle einen Auftrag am Brett und bestimme im Kampf dein Ziel direkt auf der Bühne.</p><span class="start">Die Gilde betreten &nbsp; →</span></div></a>
+<a class="card" href="spielflaeche.html?szene=gilde&amp;design=foliant"><div class="art ford"></div><div><div class="meta">02 &nbsp; / &nbsp; Die Erzählung im Mittelpunkt</div><h2>Foliant</h2><p>Lies links die Geschichte. Rechts siehst du die Szene und kannst handeln. Die Reise beginnt in derselben Gilde.</p><span class="start">Das Buch öffnen &nbsp; →</span></div></a>
+</div>
+<div class="quest"><h3>Direkt einsteigen</h3><div class="links">
+<a href="spielflaeche.html?szene=jagd">Fährtensuche</a><a href="spielflaeche.html?szene=goblins_r2">Vier Goblins</a><a href="spielflaeche.html?szene=katakombe">Gruftwächter</a><a href="spielflaeche.html?szene=waechter">Boss</a><a href="spielflaeche.html?szene=gasthaus">Handel</a><a href="spielflaeche.html?szene=eklasse">Klasse · Fixture</a></div></div>
+<footer><div><b>Zum Vergleichen</b><br>Oben jederzeit zwischen Bühne und Foliant wechseln. „Design“ ändert Figuren, Bilder und Bewegung. Die Plätze sind grafisch. Nur Bandtexte geben Entfernung an.</div>
+<div><b>Zum Weiterspielen</b><br>„Originalzug abspielen“ folgt der Aufzeichnung. Eigene Züge bucht die Engine nur im Tab. Freitext, neue Erzählung und Weltabgleich brauchen im Spiel ein Modell. Die Szenenwahl setzt den Versuch zurück.</div>
+<div><b>Forschung · kein Spielstand</b><br>17 Ausschnitte aus User30 und zwei Test-Fixtures. Eigene Sichtfilter, Ersatzgrafik und synthetischer Ton. Kein Netz. Nur Designoptionen werden lokal gespeichert. Vollbild, Zielklicks, Tasten und Punkteverteilung sind Versuche.</div></footer>
+</main></body></html>

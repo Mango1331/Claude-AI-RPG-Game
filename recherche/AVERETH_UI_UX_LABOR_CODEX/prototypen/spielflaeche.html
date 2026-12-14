@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<link rel="icon" href="data:,">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avereth – Bühne & Foliant · Labor</title>
+<!-- Forschungsprototyp, KEIN Produktcode. Läuft per Doppelklick (file://), ohne Server und ohne Modellaufruf. -->
+<link rel="stylesheet" href="css/proto.css">
+<link rel="stylesheet" href="css/labor.css">
+<style>
+  #boot { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: #0d0b09; color: #d4ae68; font: 600 15px 'Cinzel', Georgia, serif; letter-spacing: .1em; }
+  #top .home { color: var(--ink-dim); font-size: 12px; text-decoration: none; }
+  .prefixes .btn { padding: 3px 7px; font-size: 11px; }
+</style>
+</head>
+<body data-mode="szene">
+<div id="app">
+  <header id="top">
+    <a class="brand" href="index.html">Avereth</a>
+    <div class="switch"><button data-skin="buehne">Bühne</button><button data-skin="foliant">Foliant</button></div>
+    <button class="btn small" id="btn-scenes" title="Szene wählen">☰ Szenen</button>
+    <div id="crumb"></div>
+    <svg id="sun" class="sunarc" viewBox="0 0 110 30" aria-hidden="true"></svg>
+    <span id="clock"></span><span id="coin"></span>
+    <div class="books">
+      <button class="btn" data-book="personen" title="Personen (P)">♙ <span class="lbl">Personen</span></button>
+      <button class="btn" data-book="auftraege" title="Aufträge (Q)">▤ <span class="lbl">Aufträge</span></button>
+      <button class="btn" data-book="charakter" title="Charakter (C)">◈ <span class="lbl">Charakter</span></button>
+      <button class="btn" data-book="inventar" title="Inventar (I)">☰ <span class="lbl">Inventar</span></button>
+      <button class="btn" data-book="chronik" title="Chronik (J)">✎ <span class="lbl">Chronik</span></button>
+      <button class="btn" data-book="atlas" title="Atlas (M)">⌖ <span class="lbl">Atlas</span></button>
+    </div>
+    <button class="btn small" id="btn-settings" title="Designschalter">⚙ Design</button>
+    <button class="btn small" id="tone" title="Ersatzmusik und Atmosphäre oder eigene Dateien">♪ Ton aus</button>
+  </header>
+  <aside id="left"></aside>
+  <main id="stage">
+    <div id="backdrop"></div>
+    <div id="figures"></div>
+    <div id="hotspots"></div>
+    <div id="lane"></div>
+    <div id="fx"></div>
+    <div class="scene-title" id="scenetitle"></div>
+    <div id="combatbar"></div>
+    <div id="narr"></div>
+    <div id="narrow-tabs"><button class="btn small" data-narrow="left">Held</button><button class="btn small" data-narrow="right">Szene</button></div>
+  </main>
+  <aside id="right"></aside>
+  <footer id="bottom">
+    <div class="inputwrap">
+      <div class="prefixes"><span><span id="origin"></span></span><button class="btn small" id="recnext" title="Die nächste Originalzug abspielen ins Feld holen">⟳ Originalzug abspielen</button><span class="faint">Esc schließt · 1–8 Aktionen</span></div>
+      <div class="inputrow"><textarea id="say" placeholder="Entwurf schreiben … Freitext braucht im Spiel den Planer."></textarea><button class="btn primary" id="send">Senden</button></div>
+    </div>
+    <div id="hotbar"></div>
+  </footer>
+</div>
+<div class="settings hidden"></div>
+<div class="scenepick hidden"></div>
+<div id="boot">Engine .289 wird gestartet …</div>
+
+<script src="engine/avereth_engine_289.js"></script>
+<script src="engine/chats.js"></script>
+<script src="js/figuren.js"></script>
+<script src="js/replay.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/kern.js"></script>
+<script src="js/kampf.js"></script>
+<script src="js/handel.js"></script>
+<script src="js/atlas.js"></script>
+<script src="js/buecher.js"></script>
+<script src="js/aufstieg.js"></script>
+<script src="js/varianten.js"></script>
+<script src="js/labor.js"></script>
+<script>
+  // schmale Fenster: Held und Szene als Überlagerung
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-narrow]'); if (!b) return;
+    const src = document.getElementById(b.dataset.narrow);
+    if(AV.ui.mode==='kampf' && src.id==='right'){
+      src.classList.toggle('drawer');return;
+    }
+    const el = AV.h(`<div><div style="width:min(420px,92%);max-height:92%;overflow:auto;display:flex;flex-direction:column;gap:10px">${src.innerHTML}<button class="btn" data-x="1">Schließen</button></div></div>`);
+    AV.overlay(el); el.querySelector('[data-x]').onclick = AV.closeOverlay; AV.bindPeople();
+  });
+  document.getElementById('recnext').onclick = () => {
+    if (AV.busy || AV.Kampf.playing) return;
+    const bounds=AV.capture();
+    const r=AV.followRecording();
+    if (!r) return AV.toast('Keine Fortsetzung an dieser Stelle. Zum Original über Szenen zurückkehren.');
+    AV.closeOverlay(); AV.Kampf.sel=AV.Kampf.minor=null;
+    if (r.outcome?.summary) {
+      AV.ui.mode='kampf';
+      AV.Kampf.afterFight();
+    }
+    AV.effects(r.outcome,bounds);
+    AV.setMode(AV.view.combat?'kampf':'szene');
+  };
+</script>
+</body>
+</html>

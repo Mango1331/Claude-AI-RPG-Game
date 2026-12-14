@@ -1,0 +1,2 @@
+# Avereth · Spiellabor .289
+Forschungskopie von [Phase II](../AVERETH_UI_UX_DESIGNFORSCHUNG_PHASE2_EXPERIMENTE_CLAUDE/README.md), Produktreferenz `9bef629d216704946edf94c91f113906797ae87b`. Zwischenstand der Experimente. Zum Spielen den gesamten Ordner `prototypen` lokal behalten und `spielflaeche.html` öffnen. Keine Produktänderung, nur lokale Chatkopien. Die Aufzeichnung verwendet User30 bzw. ausdrücklich markierte Engine-Fixtures. Eigene Züge buchen im Tab, ohne Modell und ohne Spielstandspeicherung.

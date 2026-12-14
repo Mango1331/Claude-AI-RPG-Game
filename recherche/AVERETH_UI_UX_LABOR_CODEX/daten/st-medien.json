@@ -1,0 +1,29 @@
+{
+  "media": {
+    "testFilesWritten": true,
+    "mediaCheckReport": true,
+    "guildHall": true,
+    "bothChannelsPlay": true,
+    "barShown": true,
+    "barOpens": true,
+    "placeChange": true,
+    "fightChangesMusicOnly": true,
+    "musicReturnsAfterFight": true,
+    "missingIsSilence": true,
+    "dynamicAudioPauses": true,
+    "dynamicAudioBanner": true,
+    "dynamicAudioResumes": true,
+    "fastSwitchesConsistent": true,
+    "noEventBooked": true,
+    "offEmptiesAndAsksNothing": true,
+    "onAgain": true,
+    "autoplayBeforeClick": true,
+    "playsAfterClick": true,
+    "chatChangeSeen": true,
+    "backToChat": true,
+    "noProviderCall": true,
+    "onlyListedFiles": true,
+    "noFailingMediaRequest": true
+  },
+  "mounted": true
+}

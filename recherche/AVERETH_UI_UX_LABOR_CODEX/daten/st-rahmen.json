@@ -1,0 +1,649 @@
+{
+  "keyboard": true,
+  "free": {
+    "n": 7,
+    "swipe": 0,
+    "x": "applied",
+    "mp": 72,
+    "mode": "combat",
+    "place": "loc.the_old_burrow",
+    "typed": false,
+    "turns": 1,
+    "events": 45,
+    "prefix": "25cb2af9",
+    "same": true,
+    "calls": [
+      "plan",
+      "narrator",
+      "extract"
+    ]
+  },
+  "during": {
+    "n": 9,
+    "swipe": 0,
+    "x": "pending",
+    "mp": 56,
+    "mode": "combat",
+    "place": "loc.the_old_burrow",
+    "typed": true,
+    "turns": 1,
+    "events": 55,
+    "prefix": "e277afd3",
+    "same": true,
+    "draft": "m123",
+    "calls": [
+      "narrator",
+      "extract"
+    ]
+  },
+  "hud": {
+    "n": 9,
+    "swipe": 0,
+    "x": "applied",
+    "mp": 56,
+    "mode": "combat",
+    "place": "loc.the_old_burrow",
+    "typed": true,
+    "turns": 1,
+    "events": 56,
+    "prefix": "edb7e090",
+    "same": true,
+    "calls": [
+      "narrator",
+      "extract"
+    ]
+  },
+  "swipe": {
+    "n": 9,
+    "swipe": 1,
+    "x": "applied",
+    "mp": 56,
+    "mode": "combat",
+    "place": "loc.the_old_burrow",
+    "typed": true,
+    "turns": 1,
+    "events": 56,
+    "prefix": "4749d8f2",
+    "same": true,
+    "calls": [
+      "narrator",
+      "extract"
+    ]
+  },
+  "regenerate": {
+    "n": 9,
+    "swipe": 0,
+    "x": "applied",
+    "mp": 56,
+    "mode": "combat",
+    "place": "loc.the_old_burrow",
+    "typed": true,
+    "turns": 1,
+    "events": 56,
+    "prefix": "76b0f675",
+    "same": true,
+    "calls": [
+      "narrator",
+      "extract"
+    ]
+  },
+  "stop": {
+    "n": 8,
+    "mp": 56,
+    "mode": "combat",
+    "place": "loc.the_old_burrow",
+    "typed": true,
+    "turns": 1,
+    "events": 55,
+    "prefix": "ca7280e2",
+    "same": true,
+    "calls": [
+      "narrator"
+    ]
+  },
+  "edit": {
+    "n": 8,
+    "mp": 72,
+    "mode": "story",
+    "place": "loc.alderwatch.the_old_burrow",
+    "typed": true,
+    "turns": 1,
+    "events": 28,
+    "prefix": "97df27f1",
+    "same": true,
+    "calls": [],
+    "edited": true
+  },
+  "reload": {
+    "n": 8,
+    "mp": 72,
+    "mode": "story",
+    "place": "loc.alderwatch.the_old_burrow",
+    "typed": true,
+    "turns": 1,
+    "events": 28,
+    "prefix": "97df27f1",
+    "same": true
+  },
+  "restored": true,
+  "trace": [
+    {
+      "ms": 16041,
+      "name": "Bereit",
+      "n": 5
+    },
+    {
+      "name": "render",
+      "ms": 16041,
+      "cost": 12,
+      "n": 5,
+      "booked": 3
+    },
+    {
+      "ms": 17742,
+      "name": "GENERATION_STARTED",
+      "n": 5
+    },
+    {
+      "ms": 17790,
+      "name": "Eingabe",
+      "n": 6
+    },
+    {
+      "name": "render",
+      "ms": 17790,
+      "cost": 5,
+      "n": 6,
+      "booked": 0
+    },
+    {
+      "ms": 17980,
+      "name": "MESSAGE_SENT",
+      "n": 6
+    },
+    {
+      "name": "render",
+      "ms": 18024,
+      "cost": 6,
+      "n": 6,
+      "booked": 0
+    },
+    {
+      "ms": 18101,
+      "name": "Gebucht · Erzählung",
+      "n": 6
+    },
+    {
+      "name": "render",
+      "ms": 18101,
+      "cost": 7,
+      "n": 6,
+      "booked": 5
+    },
+    {
+      "ms": 18342,
+      "name": "Weltabgleich",
+      "n": 7
+    },
+    {
+      "name": "render",
+      "ms": 18342,
+      "cost": 4,
+      "n": 7,
+      "booked": 5,
+      "x": "pending"
+    },
+    {
+      "ms": 18389,
+      "name": "MESSAGE_RECEIVED",
+      "n": 7
+    },
+    {
+      "name": "render",
+      "ms": 18429,
+      "cost": 4,
+      "n": 7,
+      "booked": 5,
+      "x": "pending"
+    },
+    {
+      "ms": 18565,
+      "name": "GENERATION_ENDED",
+      "n": 7
+    },
+    {
+      "name": "render",
+      "ms": 18583,
+      "cost": 4,
+      "n": 7,
+      "booked": 5,
+      "x": "pending"
+    },
+    {
+      "ms": 18830,
+      "name": "Bereit",
+      "n": 7
+    },
+    {
+      "name": "render",
+      "ms": 18830,
+      "cost": 11,
+      "n": 7,
+      "booked": 5,
+      "x": "applied"
+    },
+    {
+      "ms": 19434,
+      "name": "GENERATION_STARTED",
+      "n": 7
+    },
+    {
+      "name": "render",
+      "ms": 19460,
+      "cost": 8,
+      "n": 7,
+      "booked": 5,
+      "x": "applied"
+    },
+    {
+      "ms": 20328,
+      "name": "GENERATION_STARTED",
+      "n": 7
+    },
+    {
+      "ms": 20344,
+      "name": "gesperrt",
+      "n": 7
+    },
+    {
+      "ms": 20361,
+      "name": "Eingabe",
+      "n": 8
+    },
+    {
+      "name": "render",
+      "ms": 20361,
+      "cost": 8,
+      "n": 8,
+      "booked": 0
+    },
+    {
+      "ms": 20583,
+      "name": "MESSAGE_SENT",
+      "n": 8
+    },
+    {
+      "ms": 20627,
+      "name": "Gebucht · Erzählung",
+      "n": 8
+    },
+    {
+      "name": "render",
+      "ms": 20627,
+      "cost": 11,
+      "n": 8,
+      "booked": 10
+    },
+    {
+      "ms": 20901,
+      "name": "Weltabgleich",
+      "n": 9
+    },
+    {
+      "name": "render",
+      "ms": 20901,
+      "cost": 7,
+      "n": 9,
+      "booked": 10,
+      "x": "pending"
+    },
+    {
+      "ms": 20930,
+      "name": "MESSAGE_RECEIVED",
+      "n": 9
+    },
+    {
+      "name": "render",
+      "ms": 20982,
+      "cost": 9,
+      "n": 9,
+      "booked": 10,
+      "x": "pending"
+    },
+    {
+      "ms": 21228,
+      "name": "GENERATION_ENDED",
+      "n": 9
+    },
+    {
+      "name": "render",
+      "ms": 21252,
+      "cost": 7,
+      "n": 9,
+      "booked": 10,
+      "x": "pending"
+    },
+    {
+      "ms": 21632,
+      "name": "Bereit",
+      "n": 9
+    },
+    {
+      "name": "render",
+      "ms": 21632,
+      "cost": 8,
+      "n": 9,
+      "booked": 10,
+      "x": "applied"
+    },
+    {
+      "ms": 21982,
+      "name": "GENERATION_STARTED",
+      "n": 9
+    },
+    {
+      "name": "render",
+      "ms": 22072,
+      "cost": 22,
+      "n": 9,
+      "booked": 10,
+      "x": "applied"
+    },
+    {
+      "name": "render",
+      "ms": 22845,
+      "cost": 10,
+      "n": 9,
+      "booked": 10,
+      "x": "applied"
+    },
+    {
+      "ms": 23093,
+      "name": "MESSAGE_SWIPED",
+      "n": 9
+    },
+    {
+      "ms": 23110,
+      "name": "GENERATION_STARTED",
+      "n": 9
+    },
+    {
+      "ms": 23236,
+      "name": "Gebucht · Erzählung",
+      "n": 9
+    },
+    {
+      "name": "render",
+      "ms": 23236,
+      "cost": 6,
+      "n": 9,
+      "booked": 10,
+      "x": "applied"
+    },
+    {
+      "ms": 23408,
+      "name": "MESSAGE_RECEIVED",
+      "n": 9
+    },
+    {
+      "ms": 23439,
+      "name": "Weltabgleich",
+      "n": 9
+    },
+    {
+      "name": "render",
+      "ms": 23439,
+      "cost": 12,
+      "n": 9,
+      "booked": 10,
+      "x": "pending"
+    },
+    {
+      "ms": 23610,
+      "name": "GENERATION_ENDED",
+      "n": 9
+    },
+    {
+      "name": "render",
+      "ms": 23622,
+      "cost": 6,
+      "n": 9,
+      "booked": 10,
+      "x": "pending"
+    },
+    {
+      "ms": 23861,
+      "name": "Bereit",
+      "n": 9
+    },
+    {
+      "name": "render",
+      "ms": 23861,
+      "cost": 11,
+      "n": 9,
+      "booked": 10,
+      "x": "applied"
+    },
+    {
+      "ms": 24412,
+      "name": "GENERATION_STARTED",
+      "n": 9
+    },
+    {
+      "name": "render",
+      "ms": 24484,
+      "cost": 7,
+      "n": 9,
+      "booked": 10,
+      "x": "applied"
+    },
+    {
+      "ms": 25000,
+      "name": "GENERATION_STARTED",
+      "n": 9
+    },
+    {
+      "name": "render",
+      "ms": 25062,
+      "cost": 7,
+      "n": 8,
+      "booked": 10
+    },
+    {
+      "ms": 25149,
+      "name": "MESSAGE_DELETED",
+      "n": 8
+    },
+    {
+      "ms": 25252,
+      "name": "Gebucht · Erzählung",
+      "n": 8
+    },
+    {
+      "name": "render",
+      "ms": 25252,
+      "cost": 9,
+      "n": 8,
+      "booked": 10
+    },
+    {
+      "ms": 25382,
+      "name": "Weltabgleich",
+      "n": 9
+    },
+    {
+      "name": "render",
+      "ms": 25383,
+      "cost": 7,
+      "n": 9,
+      "booked": 10,
+      "x": "pending"
+    },
+    {
+      "ms": 25407,
+      "name": "MESSAGE_RECEIVED",
+      "n": 9
+    },
+    {
+      "name": "render",
+      "ms": 25462,
+      "cost": 8,
+      "n": 9,
+      "booked": 10,
+      "x": "pending"
+    },
+    {
+      "ms": 25605,
+      "name": "GENERATION_ENDED",
+      "n": 9
+    },
+    {
+      "name": "render",
+      "ms": 25620,
+      "cost": 6,
+      "n": 9,
+      "booked": 10,
+      "x": "pending"
+    },
+    {
+      "ms": 25870,
+      "name": "Bereit",
+      "n": 9
+    },
+    {
+      "name": "render",
+      "ms": 25870,
+      "cost": 7,
+      "n": 9,
+      "booked": 10,
+      "x": "applied"
+    },
+    {
+      "ms": 26416,
+      "name": "GENERATION_STARTED",
+      "n": 9
+    },
+    {
+      "name": "render",
+      "ms": 26499,
+      "cost": 5,
+      "n": 9,
+      "booked": 10,
+      "x": "applied"
+    },
+    {
+      "ms": 27000,
+      "name": "GENERATION_STARTED",
+      "n": 9
+    },
+    {
+      "name": "render",
+      "ms": 27063,
+      "cost": 6,
+      "n": 8,
+      "booked": 10
+    },
+    {
+      "ms": 27155,
+      "name": "MESSAGE_DELETED",
+      "n": 8
+    },
+    {
+      "ms": 27259,
+      "name": "Gebucht · Erzählung",
+      "n": 8
+    },
+    {
+      "name": "render",
+      "ms": 27260,
+      "cost": 9,
+      "n": 8,
+      "booked": 10
+    },
+    {
+      "ms": 27417,
+      "name": "GENERATION_STOPPED",
+      "n": 8
+    },
+    {
+      "ms": 27417,
+      "name": "GENERATION_ENDED",
+      "n": 8
+    },
+    {
+      "ms": 27472,
+      "name": "Bereit",
+      "n": 8
+    },
+    {
+      "name": "render",
+      "ms": 27472,
+      "cost": 5,
+      "n": 8,
+      "booked": 10
+    },
+    {
+      "ms": 28250,
+      "name": "GENERATION_STARTED",
+      "n": 8
+    },
+    {
+      "name": "render",
+      "ms": 28334,
+      "cost": 5,
+      "n": 8,
+      "booked": 10
+    },
+    {
+      "ms": 28893,
+      "name": "MESSAGE_EDITED",
+      "n": 8
+    },
+    {
+      "name": "render",
+      "ms": 28925,
+      "cost": 5,
+      "n": 8,
+      "booked": 10
+    },
+    {
+      "ms": 29103,
+      "name": "MESSAGE_UPDATED",
+      "n": 8
+    },
+    {
+      "name": "render",
+      "ms": 29140,
+      "cost": 3,
+      "n": 8,
+      "booked": 10
+    },
+    {
+      "ms": 29906,
+      "name": "GENERATION_STARTED",
+      "n": 8
+    },
+    {
+      "name": "render",
+      "ms": 29948,
+      "cost": 6,
+      "n": 8,
+      "booked": 10
+    },
+    {
+      "ms": 30268,
+      "name": "CHAT_CHANGED",
+      "n": 8
+    },
+    {
+      "name": "render",
+      "ms": 30285,
+      "cost": 3,
+      "n": 8,
+      "booked": 10
+    }
+  ],
+  "errors": [
+    "Clicked stop button "
+  ]
+}

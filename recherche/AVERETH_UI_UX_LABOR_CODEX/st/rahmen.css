@@ -1,0 +1,18 @@
+body.av-lab #sheld{left:49%!important;right:1%!important;top:50px!important;bottom:10px!important;width:50%!important;height:calc(100dvh - 60px)!important;max-width:none!important;margin:0!important;transform:none!important;border:1px solid #97714c;background:#121718f2}
+body.av-lab #form_sheld{max-width:100%;width:100%}
+#av-lab{position:fixed;left:1%;width:47%;top:50px;bottom:10px;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:14px;padding:20px;z-index:3;border:1px solid #84623c;color:#fceacf;background:#0e1618ec;font:15px/1.5 Georgia,serif;text-shadow:none}
+#av-lab header,#av-lab footer,#av-lab nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#av-lab b{color:#dfbb73;letter-spacing:4px;margin-right:auto}
+#av-lab button{background:#1d292a;border:1px solid #927446;color:#f9ddad;border-radius:4px;padding:7px;cursor:pointer;font:14px Georgia}
+#av-lab button:hover{background:#524231}
+#av-lab main{display:flex;flex-direction:column;justify-content:space-between;background-size:202% 202%;background-position:0 0;padding:16px;box-shadow:inset 0 0 80px 18px #090f14aa;overflow:auto}
+#av-lab main[data-plate=crypt]{background-position:left bottom}
+#av-lab main[data-plate=town]{background-position:right bottom}
+#av-lab main[data-plate=ford]{background-position:right top}
+#av-lab [data-cast]{display:flex;gap:6px;align-items:end;justify-content:space-around}
+#av-lab section{flex:1;min-width:0;text-align:center;overflow-wrap:anywhere}
+#av-lab svg{width:90%;max-height:160px;display:block;margin:auto}
+#av-lab small,#av-lab strong,#av-lab [data-book]{padding:6px 10px;background:#0b1417e8;border:1px solid #926f48;color:#f2d89d}
+#av-lab [data-book]{overflow:auto;max-height:60%}
+#av-lab output{color:#a6dac7}
+#av-lab footer{color:#ead4b5;border-top:1px solid #6b5436;padding-top:12px}

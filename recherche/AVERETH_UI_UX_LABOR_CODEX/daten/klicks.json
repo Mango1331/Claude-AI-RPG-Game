@@ -1,0 +1,132 @@
+{
+  "results": {
+    "kampfstart": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 6,
+      "actionMs": 104.69999999995343
+    },
+    "neben": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 6,
+      "actionMs": 108.89999999990687
+    },
+    "flaeche": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 8,
+      "actionMs": 42.799999999813735
+    },
+    "tod": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 8,
+      "actionMs": 87.0999999998603
+    },
+    "boss": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 23,
+      "actionMs": 96.80000000004657
+    },
+    "handel": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 9,
+      "actionMs": 211.9000000001397
+    },
+    "markt": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 24
+    },
+    "aufstieg": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 6,
+      "actionMs": 50.5
+    },
+    "eklasse": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 15,
+      "actionMs": 146.10000000009313
+    },
+    "rast": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 13,
+      "actionMs": 55.200000000186265
+    },
+    "rast2": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 4,
+      "actionMs": 25.600000000093132
+    },
+    "atlas": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 17,
+      "actionMs": 95.60000000009313
+    },
+    "atlas2": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 3,
+      "actionMs": 38.300000000046566
+    },
+    "dungeonkarte": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 24
+    },
+    "buecher": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 32,
+      "booksMs": {
+        "charakter": 80,
+        "inventar": 67,
+        "chronik": 450,
+        "personen": 31,
+        "auftraege": 14
+      }
+    },
+    "auftrag": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 5,
+      "actionMs": 37.39999999990687
+    },
+    "varianten": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 4
+    },
+    "schmal": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 11
+    },
+    "erstellung": {
+      "ok": true
+    },
+    "modell": {
+      "ok": true,
+      "modelRequests": [
+        "party_decision"
+      ],
+      "foldMs": 5,
+      "actionMs": 18.199999999953434
+    },
+    "kurz": {
+      "ok": true,
+      "modelRequests": [],
+      "foldMs": 14,
+      "actionMs": 77
+    }
+  },
+  "errs": []
+}

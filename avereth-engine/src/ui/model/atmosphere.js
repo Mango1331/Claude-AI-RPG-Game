@@ -14,7 +14,9 @@ import { trueDungeonOf, dungeonOf } from '../../v4/dungeon.js';
 import { settlementSize, dayPart, placeTrade, headNoun } from '../../v4/settlement.js';
 import { sceneFrame, insideDungeon } from '../../v4/pulse.js';
 import { featuresAt } from '../../v4/features.js';
-import { truth } from '../../knowledge.js';
+import { factLive, truth } from '../../knowledge.js';
+import { visibleToPc } from '../../party_line.js';
+import { visibleFact } from './visibility.js';
 import { foldChat, messageEvents } from '../../host.js';
 import { stampOf, sameStamp } from '../projection.js';
 import { normText } from '../../util.js';
@@ -63,10 +65,10 @@ export function innkeeperHere(s, at) {
     const W = C.innkeeper_words;
     const present = s.scene?.present || [];
     return Object.values(s.entities || {}).some((e) => {
-        if (e?.kind !== 'npc' || e.status === 'dead') return false;
+        if (e?.kind !== 'npc' || !visibleToPc(s, e.id) || e.status === 'dead') return false;
         const where = present.includes(e.id) ? s.scene?.at : e.at;
         if (where !== at) return false;
-        const work = [...Object.values(s.facts || {}).filter((f) => f.s === e.id && f.p === 'occupation' && !f.until).map((f) => f.o), e.descriptors?.[0]];
+        const work = [...Object.values(s.facts || {}).filter((f) => f.s === e.id && f.p === 'occupation' && visibleFact(s, f) && factLive(s, f)).map((f) => f.o), e.descriptors?.[0]];
         return work.some((t) => words(t).some((w) => W.includes(w)));
     });
 }
@@ -90,6 +92,9 @@ export function placeMotifStatic(s, content, at) {
 export function placeClass(s, content, at = s?.scene?.at) {
     const p = at ? s?.places?.[at] : null;
     if (!p) return null;
+    // Trade inference for artwork and music must not classify a place from a hidden person's work.
+    s = { ...s, entities: Object.fromEntries(Object.entries(s.entities || {}).filter(([id]) => visibleToPc(s, id))),
+        facts: Object.fromEntries(Object.entries(s.facts || {}).filter(([, f]) => f.p !== 'occupation' || (visibleFact(s, f) && factLive(s, f)))) };
     const town = settlementOf(s, at);
     const root = trueDungeonOf(s, at);
     const own = ownNameCategory(p.name);
@@ -125,7 +130,8 @@ export function placeClass(s, content, at = s?.scene?.at) {
 }
 
 const isOut = (c) => !!(c?.current?.defeated || c?.current?.escaped || c?.current?.surrendered);
-const bossIn = (enc, { live = true } = {}) => Object.values(enc?.combatants || {}).some((c) => c?.side === 'hostile' && c.fixed?.type === 'boss' && (!live || !isOut(c)));
+const bossIn = (s, enc, { live = true } = {}) => Object.values(enc?.combatants || {}).some((c) =>
+    visibleToPc(s, c?.id) && c?.side === 'hostile' && c.fixed?.type === 'boss' && (!live || !isOut(c)));
 
 /** The events of the last turn: from the last active player message to the end (an unapplied reply carries none). */
 export function lastTurn(chat) {
@@ -142,18 +148,18 @@ export function lastTurn(chat) {
  */
 export function combatSituation(s, chat = null, turn = lastTurn(chat)) {
     const enc = s?.encounter;
-    if (enc) return { kind: bossIn(enc) ? 'boss' : 'fight', fightKey: enc.id };
+    if (enc) return { kind: bossIn(s, enc) ? 'boss' : 'fight', fightKey: enc.id };
     const pending = s?.pending_combat || [];
     if (pending.length) {
         const seen = (id) => (s.scene?.present || []).includes(id) && !(s.scene?.concealed || []).includes(id);
         const boss = pending.some((x) => { const e = s.entities?.[x.by]; return e?.kind === 'creature' && e.profile?.type === 'boss' && seen(x.by); });
-        return { kind: boss ? 'boss' : 'fight', fightKey: `pending:${pending.map((x) => x.by).join(',')}` };
+        return { kind: boss ? 'boss' : 'fight', fightKey: `pending:${pending.filter(x => seen(x.by)).map(x => x.by).join(',')}` };
     }
     const ev = turn?.events || [];
     const started = ev.find((e) => e.t === 'encounter.started')?.d?.encounter;
     const ended = ev.find((e) => e.t === 'encounter.ended')?.d;
     if (!started && !ended) return null;
-    if (started) return { kind: bossIn(started, { live: false }) ? 'boss' : 'fight', fightKey: started.id, thisTurn: true };
+    if (started) return { kind: bossIn(s, started, { live: false }) ? 'boss' : 'fight', fightKey: started.id, thisTurn: true };
     // ended in this turn, begun before: its participants as they stood when this turn began
     let snap = null;
     for (let i = (turn.start ?? 0) - 1; i >= 0 && !snap; i--) {
@@ -163,7 +169,7 @@ export function combatSituation(s, chat = null, turn = lastTurn(chat)) {
             if ((e.t === 'encounter.started' || e.t === 'encounter.updated') && e.d?.encounter?.id === ended.id) { snap = e.d.encounter; break; }
         }
     }
-    return { kind: snap && bossIn(snap) ? 'boss' : 'fight', fightKey: ended.id, thisTurn: true };
+    return { kind: snap && bossIn(s, snap) ? 'boss' : 'fight', fightKey: ended.id, thisTurn: true };
 }
 
 /** O4-B: a visible, burning campfire of the scene's place (out of settlements only). */
@@ -181,7 +187,7 @@ export function campfireHere(s, at = s?.scene?.at) {
 export function rainHere(s, at = s?.scene?.at) {
     if (!at) return false;
     const now = s.clock?.minute ?? 0;
-    const facts = truth(s, at, 'weather').filter((f) => now - (f.since?.minute ?? -Infinity) <= C.weather_max_age_min);
+    const facts = truth(s, at, 'weather').filter((f) => visibleFact(s, f) && now - (f.since?.minute ?? -Infinity) <= C.weather_max_age_min);
     const latest = facts.sort((a, b) => (b.since?.minute ?? 0) - (a.since?.minute ?? 0))[0];
     if (!latest) return false;
     const ws = words(latest.o);

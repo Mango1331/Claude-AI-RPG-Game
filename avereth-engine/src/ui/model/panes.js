@@ -7,9 +7,10 @@ import { questVisible } from '../../content.js';
 import { contractReady, contractSettlement, readyText, goalText } from '../../v4/guild.js';
 import { isV2 } from '../../v4/contract_terms.js';
 import { goalState } from '../../v4/objectives.js';
-import { sceneHandle, sideOf } from '../../v4/scene_handles.js';
-import { statusOf, truth } from '../../knowledge.js';
-import { groundAccess, featuresAt } from '../../v4/features.js';
+import { knownHandle, knownRole, knownSeller, visibleGround, visiblePeople } from './visibility.js';
+import { sideOf } from '../../v4/scene_handles.js';
+import { statusOf } from '../../knowledge.js';
+import { featuresAt } from '../../v4/features.js';
 import { carriedObjects, heldUnits, wareOnSale } from '../../v4/trade.js';
 import { openCard } from '../../v4/native_pay.js';
 import { useOf, profileOf, equipmentComparison, restoreOf } from '../../v4/items.js';
@@ -77,7 +78,7 @@ export function paymentsModel(s, content) {
     return (s.decisions || []).filter((d) => openCard(d) && d.turn === s.turn && d.at === s.scene?.at)
         .map((d) => {
             const incoming = d.route === 'sale' || d.route === 'receipt';
-            return { id: d.id, route: d.route, amount: d.amount_gold, amountText: formatGold(d.amount_gold), payee: s.entities[d.seller] ? sceneHandle(s, content, d.seller) : String(d.seller),
+            return { id: d.id, route: d.route, amount: d.amount_gold, amountText: formatGold(d.amount_gold), payee: knownSeller(s, content, d.seller),
                 what: d.what && d.what !== 'a payment' ? String(d.what).slice(0, 80) : null, enough: incoming || coin >= d.amount_gold,
                 afterText: formatGold(incoming ? coin + d.amount_gold : Math.max(0, coin - d.amount_gold)) };
         });
@@ -88,18 +89,18 @@ export const boardHere = (s) => !!hallOf(s, s?.scene?.at) && !s?.encounter && !s
 
 /** People and creatures of the scene as the HUD shows them; the ground's free objects; the known features here. */
 export function presentModel(s, content) {
-    const people = (s.scene?.present || []).filter((id) => id !== 'pc' && s.entities[id]).map((id) => {
+    const people = visiblePeople(s).map((id) => {
         const e = s.entities[id];
         const dead = statusOf(s, id) === 'dead';
-        const role = e.kind === 'npc' ? truth(s, id, 'occupation')[0]?.o || null : null;
+        const role = e.kind === 'npc' ? knownRole(s, id) : null;
         const member = s.party?.members?.[id];
-        return { id, label: sceneHandle(s, content, id), kind: e.kind, role, dead, hostile: !dead && sideOf(s, id) === 'hostile',
+        return { id, label: knownHandle(s, content, id), kind: e.kind, role, dead, hostile: !dead && sideOf(s, id) === 'hostile',
             band: dead ? null : s.scene.positions?.[id]?.band || null, awareness: dead ? null : awarenessOf(s, id),
             party: member && member.mode !== 'left' ? member.mode : null };
     });
     // E7 (F2): a free object on the ground is taken at once (#take, the handler's own checks); a ware on sale is bought
     const calm = !s.encounter && !s.pending_combat?.length;
-    const ground = Object.values(s.objects || {}).filter((o) => groundAccess(s, o).ok)
+    const ground = Object.values(s.objects || {}).filter((o) => visibleGround(s, o))
         .map((o) => { const sale = !!wareOnSale(s, o), why = sale ? null : takeBlocked(s, o); return { id: o.id, name: o.name, qty: o.qty ?? 1, unit: o.unit || null, sale, take: calm && !sale && !why, why: calm && !sale ? why : null }; });
     const features = featuresAt(s, s.scene?.at).filter((f) => !f.hidden).map((f) => ({ id: f.id, name: f.name, kind: f.kind, status: f.status }));
     return { people, ground, features };
@@ -122,8 +123,8 @@ export function inventoryModel(s, content, { usable = [] } = {}) {
     const foes = calm && !!adminBlocked(s);
     const worn = Object.entries(sh.equipment || {}).filter(([, r]) => r).map(([slot, r]) => ({ slot, name: typeof r === 'string' ? content.items.get(r)?.name || r : r?.name || String(r), unequip: calm && !foes }));
     const can = new Set(usable);
-    const people = calm ? (s.scene?.present || []).filter((id) => id !== 'pc' && s.entities[id]?.kind === 'npc' && statusOf(s, id) !== 'dead' && sideOf(s, id) !== 'hostile')
-        .map((id) => ({ id, label: sceneHandle(s, content, id) })) : [];
+    const people = calm ? visiblePeople(s).filter((id) => s.entities[id]?.kind === 'npc' && statusOf(s, id) !== 'dead' && sideOf(s, id) !== 'hostile')
+        .map((id) => ({ id, label: knownHandle(s, content, id) })) : [];
     const items = carriedObjects(s, content).map((o) => {
         const units = heldUnits(s, o.id);
         const use = useOf(content, o);

@@ -7,7 +7,7 @@
 // A kind without a template keeps its label (as before).
 import { actionLabel } from './action_input.js';
 import { skillOf } from './content.js';
-import { sceneHandle } from './v4/scene_handles.js';
+import { knownHandle } from './ui/model/visibility.js';
 import { tradeDraft } from './trade_input.js';
 import { travelChoice } from './v4/travel_options.js';
 import { placeName } from './v4/domain.js';
@@ -71,7 +71,7 @@ function sentence(selection, state, content) {
         }
         const one = step(s, state, content);
         if (one) return `I ${one}.`;
-        const who = (id) => clean(sceneHandle(state, content, id));
+        const who = (id) => clean(knownHandle(state, content, id));
         switch (s.kind) {
             case 'negotiation_answer': return s.accept ? 'I accept their terms.' : 'I turn their terms down.';
             case 'quest.accept': return `I take on the contract: ${clean(state.quests?.[s.quest]?.title) || 'this one'}.`;

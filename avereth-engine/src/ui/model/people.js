@@ -4,11 +4,12 @@
 // remembers them). Never their values, possessions, attitude, secret facts or anchors. The actions are the existing
 // ones: a draft to speak to them, the trade pane with them, handing something over, marking them in "Kampf beginnen"
 // (no attack), the party's invitation (a request: the person decides). No click creates consent, knowledge or a bond.
-import { sceneHandle, sideOf, attackTargetHere } from '../../v4/scene_handles.js';
-import { statusOf, truth, momentsWith, sharedHistory, historyText, playerLabel } from '../../knowledge.js';
+import { knownHandle, knownRole, visiblePeople } from './visibility.js';
+import { sideOf, attackTargetHere } from '../../v4/scene_handles.js';
+import { statusOf, momentsWith, sharedHistory, historyText, playerLabel } from '../../knowledge.js';
 import { agreementsWith } from '../../context.js';
 import { tradePartners } from '../../trade_input.js';
-import { partyControls } from '../../v4/party_actions.js';
+import { partyControls } from './party_visible.js';
 import { carriedObjects, heldUnits } from '../../v4/trade.js';
 import { formatClock } from '../../util.js';
 
@@ -21,7 +22,7 @@ export function peopleModel(s, content) {
     const partners = new Set(s.entities?.pc?.sheet ? tradePartners(s) : []);
     const invites = new Set(partyControls(s, content).filter((a) => a.act === 'invite').map((a) => a.ref));
     const carries = s.entities?.pc?.sheet ? carriedObjects(s, content).some((o) => heldUnits(s, o.id) > 0) : false;
-    return (s.scene?.present || []).filter((id) => id !== 'pc' && s.entities[id]).map((id) => {
+    return visiblePeople(s).map((id) => {
         const e = s.entities[id];
         const dead = statusOf(s, id) === 'dead';
         const hostile = !dead && sideOf(s, id) === 'hostile';
@@ -33,8 +34,8 @@ export function peopleModel(s, content) {
         const history = e.kind === 'npc' ? historyText(s, id, sharedHistory(s, id, { viewer: 'pc' }), { form: 'player', name: (x) => playerLabel(s, x) }) || null : null;
         const npc = e.kind === 'npc' && !dead;
         return {
-            id, label: sceneHandle(s, content, id), kind: e.kind,
-            role: e.kind === 'npc' ? truth(s, id, 'occupation')[0]?.o || null : null,
+            id, label: knownHandle(s, content, id), kind: e.kind,
+            role: e.kind === 'npc' ? knownRole(s, id) : null,
             band: dead ? null : s.scene.positions?.[id]?.band || null, awareness: dead ? null : awarenessOf(s, id), dead, hostile,
             party: member && member.mode !== 'left' ? member.mode : null,
             agreements: between.open.map((t) => t.text), history, moments,

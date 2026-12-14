@@ -25,7 +25,7 @@ function activeCombatant(enc,id) {
     return c && !c.defeated && !c.escaped && !c.surrendered;
 }
 
-export function tacticOptions(s,who,content) {
+export function tacticOptions(s,who,content, displayName = id => s.encounter?.combatants[id]?.label || sceneHandle(s,content,id)) {
     if (s?.entities?.pc?.status==='dead') return []; // review of .275: the campaign has ended
     const member=s.party?.members[who];
     if (!available(s,who) || member?.mode!=='follow') return [];
@@ -37,7 +37,7 @@ export function tacticOptions(s,who,content) {
             kind==='protect' ? ['pc',...s.scene.present.filter(id=>id!==who && available(s,id) && sideOf(s,id)==='ally')] : [null];
         // .279 (K4.2): protecting a person is going for whoever struck them, never stepping into the blows (no interception);
         // .280 (Fable §6.2): said once in the note under the choice (ui/model/tactic_ask.js), not in every option
-        return targets.filter(id=>!s.encounter || !id || (kind==='target' ? canFight(s.encounter,who,id) : activeCombatant(s.encounter,id))).map(target=>({kind,target,label:label+(target?' · '+(s.encounter?.combatants[target]?.label || sceneHandle(s,content,target)):'')}));
+        return targets.filter(id=>!s.encounter || !id || (kind==='target' ? canFight(s.encounter,who,id) : activeCombatant(s.encounter,id))).map(target=>({kind,target,label:label+(target?' · '+displayName(target):'')}));
     });
 }
 
@@ -93,12 +93,12 @@ function readDecision(answer) {
     try { return JSON.parse(fence ? fence[1] : text); } catch { return null; }
 }
 
-export function partyControls(s, content = null) {
+export function partyControls(s, content = null, displayName = null) {
     const actions=[];
     if(s?.entities?.pc?.status==='dead') return actions; // review of .275: the campaign has ended
     // E2 (UI masterplan §6.3): a person he has no name for is shown by the scene's own label (sceneHandle), never "null";
     // these labels are buttons only and go into no event or System line
-    const label=id=>content ? sceneHandle(s,content,id) : (s.entities[id]?.name || id);
+    const label=displayName || (id=>content ? sceneHandle(s,content,id) : (s.entities[id]?.name || id));
     for (const id of s.scene.present.filter(id=>available(s,id))) {
         const m=s.party?.members[id];
         const name=label(id);

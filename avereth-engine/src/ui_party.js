@@ -1,6 +1,6 @@
-import {partyControls,tacticOptions} from './v4/party_actions.js';
+import {partyControls,tacticOptions} from './ui/model/party_visible.js';
 import {partyView,membersOf} from './party.js';
-import {sceneHandle} from './v4/scene_handles.js';
+import {knownHandle} from './ui/model/visibility.js';
 
 // Selections belong to this chat revision. Opening or reading the panel never sends input.
 // The second steps of the panel (D3): money out, and the end of a bond that only the person can renew.
@@ -81,7 +81,7 @@ export function installPartyPanel(box,{state,content,revision,blocked,send,tell}
             const tactics=el('details',detail);tactics.dataset.partyTactics='';
             el('summary',tactics,'Taktik anfragen');
             const select=el('select',tactics);
-            select.setAttribute('aria-label','Taktik für '+sceneHandle(s,content(),m.who));
+            select.setAttribute('aria-label','Taktik für '+knownHandle(s,content(),m.who));
             for(const o of options) el('option',select,o.label).value=[m.who,o.kind,o.target].filter(Boolean).join(' ');
             button(tactics,s.encounter?'Fragen und eigenen Zug abwarten':'Gefährten fragen','tactic',()=>select.value);
         }
@@ -94,7 +94,7 @@ export function installPartyPanel(box,{state,content,revision,blocked,send,tell}
             for (const a of candidates) {
                 const label=el('label',group);
                 const check=el('input',label); check.type='checkbox';check.value=a.ref;
-                label.append(sceneHandle(s,content(),a.ref));
+                label.append(knownHandle(s,content(),a.ref));
             }
             button(group,'Auswahl einladen','invite',()=>[...group.querySelectorAll('input:checked')].map(i=>i.value).join(',') || null);
         }
@@ -104,7 +104,7 @@ export function installPartyPanel(box,{state,content,revision,blocked,send,tell}
             const group=el('div',body);group.dataset.partyHelp='';
             for (const a of helps) button(group,a.label,a.act,a.ref);
         }
-        for(const a of actions.filter(a=>!['invite','help'].includes(a.act))) button(body,a.label,a.act,a.ref,a.act==='remove'?sceneHandle(s,content(),a.ref):null);
+        for(const a of actions.filter(a=>!['invite','help'].includes(a.act))) button(body,a.label,a.act,a.ref,a.act==='remove'?knownHandle(s,content(),a.ref):null);
         lockControls();
     }
     panel.ontoggle=()=>{ if (panel.open) draw(); else drawn=null; };

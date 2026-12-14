@@ -18,7 +18,7 @@ export const goalLabel = (g) => {
     return `${head}${t.tags?.length ? ` (${t.tags.join(', ')})` : ''} · Rang ${t.rank || 'F'}${g.source?.name ? ` · ${g.source.name}` : ''} · ${g.lp ?? 0}/${g.need ?? '?'} LP`;
 };
 import { skillOf } from '../../content.js';
-import { sceneHandle } from '../../v4/scene_handles.js';
+import { knownHandle, visiblePeople } from './visibility.js';
 import { statusOf } from '../../knowledge.js';
 
 const STAT_DE = { STR: 'Stärke', VIT: 'Zähigkeit', AGI: 'Gewandtheit', INT: 'Verstand', PER: 'Wahrnehmung', WIL: 'Wille' };
@@ -52,8 +52,8 @@ export function growthModel(s, content) {
     const manuals = carriedObjects(s, content).filter((o) => heldUnits(s, o.id) && profileOf(content, o)?.kind === 'skill_source' && profileOf(content, o).source === 'manual')
         .map((o) => ({ id: o.id, name: o.name }));
     const skills = Object.keys(sh.skills || {}).map((id) => ({ id, name: skillOf(content, id, s)?.name || id })).filter((x) => x.name && !/basic attack/i.test(x.name));
-    const teachers = (s.scene?.present || []).filter((id) => id !== 'pc' && s.entities[id]?.kind === 'npc' && statusOf(s, id) !== 'dead' && teachingCommitment(s, id))
-        .map((id) => ({ id, label: sceneHandle(s, content, id) }));
+    const teachers = visiblePeople(s).filter((id) => s.entities[id]?.kind === 'npc' && statusOf(s, id) !== 'dead' && teachingCommitment(s, id))
+        .map((id) => ({ id, label: knownHandle(s, content, id) }));
     // .282 K10 (GPT-281-E7-06): two goals of one kind are told apart by technique, Rank, discipline, source and progress
     const goals = openGoals(s).map((g) => ({ id: g.id, label: goalLabel(g) }));
     return { calm, free: sh.free_points || 0, stats, offers, learning: { manuals, skills, stats, teachers, goals }, durations: learnDurations(s, content) };

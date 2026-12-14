@@ -2,9 +2,10 @@
 // command "#party tactic <who> <kind> [target]", the companion's own decision); no free text, no free action: in a
 // fight the request is Alaric's turn (the engine books it as his hold), so a drafted attack is not carried out with it.
 // Nothing here says the companion agreed: only the engine's answer in the report does.
-import { tacticOptions, tacticalLead, tacticRequest } from '../../v4/party_actions.js';
+import { tacticOptions } from './party_visible.js';
+import { tacticalLead, tacticRequest } from '../../v4/party_actions.js';
 import { membersOf } from '../../party.js';
-import { sceneHandle } from '../../v4/scene_handles.js';
+import { knownHandle } from './visibility.js';
 import { actionPrefix } from '../../action_input.js';
 import { rec } from '../../host.js';
 
@@ -21,7 +22,7 @@ export function tacticAsk(state, content, { draft = false } = {}) {
     // (party_actions.js partyControl), never for all of them by the one with the least
     const asked = membersOf(state).filter((m) => m.mode === 'follow').map((m) => ({ who: m.who, lead: tacticalLead(state, m.who), options: tacticOptions(state, m.who, content) })).filter((m) => m.options.length);
     if (!asked.length) return null;
-    const name = (id) => sceneHandle(state, content, id);
+    const name = (id) => knownHandle(state, content, id);
     const options = asked.flatMap((m) => m.options.map((o) => ({ value: [m.who, o.kind, o.target].filter(Boolean).join(' '), label: asked.length > 1 ? `${name(m.who)} · ${o.label}` : o.label, lead: m.lead })));
     // .280 (Fable §6.2): what protecting means, once, under the choice
     const protect = options.some((o) => / protect /.test(` ${o.value} `)) ? ' „Person schützen“: greift an, wer diese Person trifft; fängt keine Angriffe ab.' : '';

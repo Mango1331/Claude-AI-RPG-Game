@@ -21,13 +21,14 @@ import { passiveOffers } from './v4/passive_growth.js';
 import { currentThreads, threadHere, LOCAL_KINDS } from './threads.js';
 import { goalLines } from './v4/intents.js';
 import { formatGold } from './economy.js';
-import { playerLabel, statusOf, truth, currentFacts, propText } from './knowledge.js';
+import { anyLabel, playerLabel, statusOf, truth, currentFacts, propText } from './knowledge.js';
 import { targetLabel } from './combat.js';
 import { combatLine, bandRank } from './ui/model/combat_line.js';
 import { bandIndex, formatClock, itemLabel, normText, roundHalfUp } from './util.js';
-import { sceneHandle, attackTargetHere } from './v4/scene_handles.js';
+import { knownHandle, knownRole, visibleFact, visibleGround, visiblePeople } from './ui/model/visibility.js';
+import { attackTargetHere } from './v4/scene_handles.js';
 import { dungeonOf, trueDungeonOf, dungeonText, exitsFrom, exitText } from './v4/dungeon.js';
-import { groundAccess } from './v4/features.js';
+import { knownPlace } from './v4/place_book.js';
 import { hallOf, settlementOf, lineage, placeTrail } from './v4/domain.js';
 import { hudRows as livingRows, floorAt } from './v4/living.js';
 import { goalText, huntHereText, contractReady } from './v4/guild.js';
@@ -168,10 +169,10 @@ export function worldRows(state, content) {
     }
     // T7 (Mechanikrunde, ENT-418–420): the animals here an active hunt of his counts, and those of its family it does not
     if (state.meta?.runtime === 'v4') for (const q of Object.values(state.quests).filter(q => q.status === 'active' && q.hunt?.area && (q.taker || 'pc') === 'pc' && questVisible(state, q))) {
-        const line = huntHereText(state, content, q);
+        const line = huntHereText({ ...state, scene: { ...state.scene, present: visiblePeople(state) } }, content, q);
         if (line) rows.push(['Hunt', line]);
     }
-    const weather = truth(state, state.scene.location, 'weather')[0];
+    const weather = truth(state, state.scene.location, 'weather').find(f => visibleFact(state, f));
     if (weather) rows.push(['Weather', weather.o]);
     // Patch 7: in a dungeon, the ways from here he knows (never a hidden one); the whole of it is #map
     // review of Patch 7: a true Dungeon as he knows it (Rank, theme; nothing hidden from him)
@@ -187,11 +188,11 @@ export function worldRows(state, content) {
     const enc = state.encounter;
     // in a fight everyone by the target label the combat panel shows (Cellar Rat A), else as the player knows them
     // Runtime V4 shows the stable scene handle before a fight (Wolf A); V3 as the player knows them
-    const label = (id) => enc || state.meta?.runtime !== 'v4' ? targetLabel(state, id, (x) => playerLabel(state, x)) : sceneHandle(state, content, id);
-    const present = state.scene.present.filter((id) => id !== 'pc' && visibleToPc(state,id) && state.entities[id]).map((id) => {
+    const label = (id) => state.meta?.runtime !== 'v4' ? targetLabel(state, id, (x) => playerLabel(state, x)) : knownHandle(state, content, id);
+    const present = visiblePeople(state).map((id) => {
         const e = state.entities[id];
         const c = enc?.combatants?.[id];
-        const role = e.kind === 'npc' ? truth(state, id, 'occupation')[0]?.o : null;
+        const role = e.kind === 'npc' ? knownRole(state, id) : null;
         // Patch 8.4.2: the dead lie where they fell, at no range band and in no cover (no fighting target)
         const dead = statusOf(state, id) === 'dead';
         const band = dead ? null : c?.current?.band || state.scene.positions[id]?.band;
@@ -200,13 +201,13 @@ export function worldRows(state, content) {
         return `${label(id)}${bits.length ? ` (${bits.join(', ')})` : ''}${state.meta.runtime === 'v4' && !dead && (band || state.scene.awareness?.[id]) ? ` [awareness: ${awareness(state, id)}]` : ''}`;
     });
     rows.push(['Present', list(present, 'nobody besides Alaric')]);
-    const ground = Object.values(state.objects || {}).filter(o => groundAccess(state, o).ok);
+    const ground = Object.values(state.objects || {}).filter(o => visibleGround(state, o));
     if (ground.length) rows.push(['On the ground', ground.map(o => `${o.name}${o.qty > 1 ? ` ×${o.qty}` : ''}${o.unit ? ` ${o.unit}` : ''} ${ground.some(x => x !== o && x.name === o.name) ? ` (${o.id})` : ''}`).join(' · ') + ' — take by name; nothing collected automatically']);
     if (enc) {
         const current = enc.round === 0 ? 'starting' : `Round ${enc.round}, ${visibleToPc(state,enc.current)?label(enc.current):'…'} to act`;
         rows.push(['Combat', `${current} · Turn order ${enc.order.filter(id=>visibleToPc(state,id)).map(label).join(' › ')}`]);
-    } else if ((state.pending_combat || []).length) {
-        rows.push(['Combat', `${state.pending_combat.map((p) => label(p.by)).join(', ')} committed to attack`]);
+    } else if (state.pending_combat?.some(p => visibleToPc(state, p.by))) {
+        rows.push(['Combat', `${state.pending_combat.filter(p => visibleToPc(state, p.by)).map(p => label(p.by)).join(', ')} committed to attack`]);
     }
     const quests = Object.values(state.quests).filter(q => questVisible(state, q)).filter((q) => q.status === 'active').map((q) => `${q.title}${state.meta?.runtime === 'v4' && q.kind === 'guild_contract' ? goalText(state, content, q, { danger: true }) : ''}`);
     if (quests.length) rows.push(['Active quests', `${list(quests.slice(0, 3))}${quests.length > 3 ? ` · +${quests.length - 3} more (#quests)` : ''}`]);
@@ -226,7 +227,10 @@ export function worldRows(state, content) {
     const more = Object.values(state.threads).length - here.length - leads.length - deadlines.length;
     if (more > 0) rows.push(['Journal', `${more} more (older or settled): #journal`]);
     // world events Alaric can know where he stands: the hard facts about this place (a burned bridge, a sealed gate)
-    const known = currentFacts(state, (f) => f.hard && f.visibility !== 'secret' && (f.s === state.scene.at || f.s === state.scene.location)).slice(-3).map((f) => propText(state, f, content));
+    const known = currentFacts(state, f => f.hard && visibleFact(state, f) && (f.s === state.scene.at || f.s === state.scene.location)
+        && visibleToPc(state, f.o) && !state.features?.[f.o]?.hidden && !state.objects?.[f.o]?.hidden
+        && (!state.places?.[f.o] || knownPlace(state, f.o))).slice(-3)
+        .map(f => propText(state, f, content, id => state.entities[id] ? knownHandle(state, content, id) : anyLabel(state, content, id)));
     if (known.length) rows.push(['Known here', list(known)]);
     return rows;
 }
@@ -237,7 +241,7 @@ function panel(title, summary, rows, open, extra = '') {
 }
 
 function groundItems(state) {
-    const objects = Object.values(state.objects || {}).filter(o => groundAccess(state, o).ok);
+    const objects = Object.values(state.objects || {}).filter(o => visibleGround(state, o));
     if (!objects.length) return '';
     return `<section class="avereth-ground"><b>On the ground</b><ul>${objects.map(o => {
         const duplicate = objects.some(other => other.id !== o.id && normText(other.name) === normText(o.name));
@@ -308,7 +312,7 @@ function combatHud(state, content) {
     const enc = state.encounter;
     if (!enc) return '';
     const pc = enc.combatants.pc;
-    const name = (id) => targetLabel(state, id, (x) => playerLabel(state, x));
+    const name = (id) => state.meta?.runtime === 'v4' ? knownHandle(state, content, id) : targetLabel(state, id, (x) => playerLabel(state, x));
     const foes = Object.values(enc.combatants)
         .filter((x) => visibleToPc(state,x.id) && x.side === 'hostile' && !x.current.defeated && !x.current.escaped && !x.current.surrendered)
         .sort((a, b) => bandIndex(a.current.band) - bandIndex(b.current.band) || name(a.id).localeCompare(name(b.id)));
@@ -327,12 +331,12 @@ function combatHud(state, content) {
     const visible = (state.scene?.present || []).filter((id) => id !== 'pc' && visibleToPc(state,id) && state.entities?.[id] && !enc.combatants[id] && statusOf(state, id) !== 'dead')
         .map((id) => ({ id, band: state.scene.positions?.[id]?.band || null, cover: state.scene.positions?.[id]?.cover || 'none' }))
         .filter((x) => x.band)
-        .sort((a, b) => bandIndex(a.band) - bandIndex(b.band) || sceneHandle(state, content, a.id).localeCompare(sceneHandle(state, content, b.id)));
+        .sort((a, b) => bandIndex(a.band) - bandIndex(b.band) || knownHandle(state, content, a.id).localeCompare(knownHandle(state, content, b.id)));
     // .277 (User21 R2-06): one he could attack (attackTargetHere: here, alive, no companion of his) can be chosen as the
     // target like the fighters; choosing marks it only, as in "Kampf beginnen": the attack is his to send (the engine
     // then checks reach and lets it enter the fight), nothing makes it hostile or a fighter before that
     const pick = (id) => attackTargetHere(state, id) && !(state.party?.members?.[id] && state.party.members[id].mode !== 'left');
-    const visibleRows = visible.map((x) => `<div class="avereth-combat-row avereth-combat-visible-row"><span class="avereth-combat-name">${pick(x.id) ? `<button type="button" data-avereth-select-target="${esc(x.id)}">${esc(sceneHandle(state, content, x.id))}</button>` : esc(sceneHandle(state, content, x.id))}</span><span class="avereth-combat-hp">—</span><span class="avereth-combat-range">${range(x.band)}</span><span class="avereth-combat-cover">${esc(x.cover && x.cover !== 'none' ? x.cover : '—')}<small class="avereth-awareness">${esc(awareness(state, x.id))}</small></span></div>`).join('');
+    const visibleRows = visible.map((x) => `<div class="avereth-combat-row avereth-combat-visible-row"><span class="avereth-combat-name">${pick(x.id) ? `<button type="button" data-avereth-select-target="${esc(x.id)}">${esc(knownHandle(state, content, x.id))}</button>` : esc(knownHandle(state, content, x.id))}</span><span class="avereth-combat-hp">—</span><span class="avereth-combat-range">${range(x.band)}</span><span class="avereth-combat-cover">${esc(x.cover && x.cover !== 'none' ? x.cover : '—')}<small class="avereth-awareness">${esc(awareness(state, x.id))}</small></span></div>`).join('');
     const order = enc.order.filter((id) => visibleToPc(state,id) && enc.combatants[id] && !enc.combatants[id].current.defeated && !enc.combatants[id].current.escaped && !enc.combatants[id].current.surrendered)
         .map((id) => id === enc.current ? `<strong>${esc(name(id))}</strong>` : esc(name(id))).join(' <span class="avereth-turn-arrow">›</span> ');
     // Patch 9A: every action he has in this fight (his Skills and his weapon's attack), by kind: attacks with reach and
@@ -371,7 +375,7 @@ ${defenses ? `<div class="avereth-combat-meta"><strong>Defense</strong> · ${def
  */
 export function targetChoices(state, content, candidates, sourceIndex) {
     return '<div class="avereth-target-choices">' + candidates.filter(id => visibleToPc(state,id) && state.scene.present.includes(id) && statusOf(state,id) !== 'dead').map(id =>
-        `<button type="button" data-avereth-target-choice="${esc(id).replaceAll('"','&quot;')}" data-source="${sourceIndex}">${esc(sceneHandle(state,content,id))}</button>`
+        `<button type="button" data-avereth-target-choice="${esc(id).replaceAll('"','&quot;')}" data-source="${sourceIndex}">${esc(knownHandle(state,content,id))}</button>`
     ).join(' ') + '</div>';
 }
 

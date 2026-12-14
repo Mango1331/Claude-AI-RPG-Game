@@ -8,7 +8,7 @@ import { placeName, lineage } from '../../v4/domain.js';
 import { formatGold } from '../../economy.js';
 import { formatClock } from '../../util.js';
 import { deriveCharacter } from '../../derived.js';
-import { sceneHandle } from '../../v4/scene_handles.js';
+import { knownHandle, visiblePeople } from './visibility.js';
 import { carriedObjects, heldUnits } from '../../v4/trade.js';
 import { contractReady } from '../../v4/guild.js';
 import { skillOf } from '../../content.js';
@@ -169,12 +169,15 @@ export function turnChanges(before, after, player, answer, content) {
     }
     // who came, who went (the same place)
     if (after.scene.at === before.scene.at) {
-        for (const id of after.scene.present || []) if (id !== 'pc' && !(before.scene.present || []).includes(id) && after.entities[id]) add('people', 'dim', `Neu hier: ${sceneHandle(after, content, id)}`);
-        for (const id of before.scene.present || []) if (id !== 'pc' && !(after.scene.present || []).includes(id) && after.entities[id]) add('people', 'dim', `Gegangen: ${sceneHandle(after, content, id)}`);
+        const previous = new Set(visiblePeople(before)), current = new Set(visiblePeople(after));
+        for (const id of current) if (!previous.has(id)) add('people', 'dim', `Neu hier: ${knownHandle(after, content, id)}`);
+        // Losing sight of someone does not establish that they left. Use the last label actually seen.
+        for (const id of previous) if (!current.has(id)) add('people', 'dim', `Nicht mehr zu sehen: ${knownHandle(before, content, id)}`);
     }
     // checks with a consequence: plain text, the dice as a detail
     for (const e of events.filter((x) => x.t === 'check.recorded')) {
         const c = e.d, f = c.feature ? after.features?.[c.feature] : null;
+        if (f?.hidden) continue;
         // N10.1 (ENT-446): an ordinary search or hunt rolls nothing; a roll is that of the hidden thing at stake (hidden_success)
         if (c.stat === null && !Number.isInteger(c.roll)) continue;
         const ok = c.hidden_success ?? c.success;

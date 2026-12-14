@@ -1,8 +1,7 @@
 import { offerRows, tradePartners, tradePartnerOrder, localOffers, saleStock, tradeDraft, choosableOffer, remoteOffers } from './trade_input.js';
-import { sellerHandle } from './v4/scene_handles.js';
+import { knownSeller } from './ui/model/visibility.js';
 import { offerLocationWhy, heldUnits } from './v4/trade.js';
 import { offerCard } from './v4/items.js';
-import { personLabel } from './v4/catalog.js';
 
 function element(tag, text) {
     const el = document.createElement(tag);
@@ -124,7 +123,7 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
                 numberField(rows,item.id,item.name,qty,1,'Bestand ' + qty);
             }
         } else if (o) {
-            const cards = !o.bid && offerCard(s,content,o,{seller:sellerHandle(s,content,o.seller)});
+            const cards = !o.bid && offerCard(s,content,o,{seller:knownSeller(s,content,o.seller)});
             for (const [i,l] of o.lines.entries()) {
                 const label = o.bid ? l.what + ' ×' + l.qty + (Number.isInteger(l.price_gold) ? ' · ' + l.price_gold + ' gold' : '') : cards[i];
                 const row = choosable.rows.find(r => r.line === l);
@@ -160,7 +159,7 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
         const far = remoteOffers(s);
         elsewhere.hidden = !far.length;
         elsewhereTitle.textContent = 'Offene Angebote anderswo (' + far.length + ')';
-        elsewhereList.replaceChildren(...far.map(o => element('div', sellerHandle(s,content,o.seller) + ' · ' + (s.places?.[o.at]?.name || 'ein anderer Ort') + ' · '
+        elsewhereList.replaceChildren(...far.map(o => element('div', knownSeller(s,content,o.seller) + ' · ' + (s.places?.[o.at]?.name || 'ein anderer Ort') + ' · '
             + o.lines.map(l => l.what + (Number.isInteger(l.price_gold) ? ' ' + (l.qty > 1 ? l.qty + ' für ' : '') + l.price_gold + ' gold' : '') + ((l.terms ?? 'firm') !== 'firm' ? ' (nicht verbindlich)' : '')).join(', ')
             + ' · früheres Angebot, kann sich geändert haben')));
     }
@@ -171,7 +170,7 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
         if (trading) {
             const prev = party.value;
             party.replaceChildren();
-            for (const id of tradePartnerOrder(s)) party.add(new Option(personLabel(s,content,id),id));
+            for (const id of tradePartnerOrder(s)) party.add(new Option(knownSeller(s,content,id),id));
             if ([...party.options].some(o=>o.value===prev)) party.value = prev;
             purse.textContent = 'Guthaben ' + s.entities.pc.sheet.gold + ' gold';
             drawSources(true); drawElsewhere();

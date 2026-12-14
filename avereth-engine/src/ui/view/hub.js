@@ -28,7 +28,7 @@ const FIGHT_CLOSED = new Set(['travel', 'quests', 'trade', 'rest']);
 export function statusHtml(m) {
     if (!m) return '';
     const hints = [m.freePoints ? `${m.freePoints} freie Attributpunkte` : '', m.offers ? `${m.offers} offene${m.offers === 1 ? 's' : ''} Angebot${m.offers === 1 ? '' : 'e'}` : ''].filter(Boolean);
-    const party = m.party.map((p) => `<span class="av-mark${p.here ? '' : ' av-off'}" title="${esc(p.mode === 'wait' ? 'wartet' : p.here ? 'folgt' : 'nicht hier')}">${esc(p.label)}${p.hp !== null ? ` <small>${p.hp}/${p.max}</small>` : ''}</span>`).join('');
+    const party = m.party.map((p) => `<span class="av-mark${p.here ? '' : ' av-off'}" title="${esc(p.mode === 'wait' ? 'wartet' : p.here ? 'folgt' : 'nicht hier')}">${esc(p.label)}${p.here && p.hp !== null ? ` <small>${p.hp}/${p.max}</small>` : ''}</span>`).join('');
     return `<div class="av-status${m.dead ? ' av-dead' : ''}">`
         + `<div class="av-status-id"><span class="av-status-name">${esc(m.name)}</span><span class="av-status-meta">Stufe ${esc(m.level)} · ${esc(m.cls)} · Rang ${esc(m.power)}${m.guild ? ` · Gilde ${esc(m.guild)}` : ''}${m.combat ? ' · <b class="av-fight">Kampf läuft</b>' : ''}</span></div>`
         + `<div class="av-status-bars">${meter('hp', m.hp.v, m.hp.max)}${meter('mp', m.mp.v, m.mp.max)}${meter('sta', m.sta.v, m.sta.max)}${meter('xp', m.xp.v, m.xp.max)}</div>`

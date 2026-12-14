@@ -1,3 +1,4 @@
+import { knownHandle, visibleHere } from './ui/model/visibility.js';
 import { allyAssets, decisionOf } from './v4/surrender.js';
 import { restoreOf, restoreEffect, rankRefusal, freeObjectId, gearProfile, wornPiece, pieceObject, pieceReturn } from './v4/items.js';
 import { claim, payClaim, workAgreement, vestQuest, vestOnLeave, questEntitlement, questFee, heldOf, openOf } from './party_rewards.js';
@@ -626,12 +627,12 @@ export function partyView(s,content,compact=false,who=null) {
     for (const m of membersOf(s)) {
         if (who && who !== m.who) continue;
         const e=s.entities[m.who];
-        const here=s.scene.present.includes(m.who) && !s.scene.concealed?.includes(m.who);
+        const here=visibleHere(s,m.who);
         const sheet=here ? e?.sheet : m.lastSeen?.sheet;
         if (compact && (m.mode==='left' || !here)) continue;
-        const known = here ? s.scene.at : m.lastSeen?.at || m.at;
+        const known = here ? s.scene.at : m.lastSeen?.at || '?';
         const mode = (here?e?.status:m.lastSeen?.status)==='dead' ? 'dead' : m.mode;
-        lines.push([e?.name || m.who,mode,here ? '' : 'last seen '+known+' · minute '+(m.lastSeen?.minute ?? '?'),
+        lines.push([knownHandle(s,content,m.who),mode,here ? '' : 'last seen '+known+' · minute '+(m.lastSeen?.minute ?? '?'),
             sheet ? 'L'+sheet.level+' '+(sheet.class || sheet.training)+' · Rank '+deriveCharacter(sheet,content).rank : 'profile pending'].filter(Boolean).join(' · '));
         if (sheet) {
             const d=deriveCharacter(sheet,content);
@@ -639,7 +640,7 @@ export function partyView(s,content,compact=false,who=null) {
                 (m.watch?' · on watch':''));
             if(m.formation && !compact) lines.push('Formation · '+m.formation);
             if(m.request) lines.push('Asked · '+m.request.quote);
-            if(m.priority) lines.push('Agreed · '+[m.priority.kind,m.priority.target && (s.entities[m.priority.target]?.name || m.priority.target)].filter(Boolean).join(' '));
+            if(m.priority) lines.push('Agreed · '+[m.priority.kind,m.priority.target && knownHandle(s,content,m.priority.target)].filter(Boolean).join(' '));
             if (!compact) {
                 // .277 (User21 UI-09): a companion's progress lives here, not in the fight's card
                 lines.push('XP '+sheet.xp+' · '+Object.entries(sheet.skills || {}).map(([id,k])=>(content.skills.get(id)?.name || id)+' P'+k.prof+(k.prof<5 && k.pp ? ' ('+k.pp+' PP)' : '')).join(', '));
@@ -654,9 +655,9 @@ export function partyView(s,content,compact=false,who=null) {
         }
     }
     if (!compact) {
-        for (const a of agreementsOf(s).filter(a=>!who || a.who===who)) lines.push(a.phase+' · '+(s.entities[a.who]?.name || a.who)+' · '+a.terms.text);
+        for (const a of agreementsOf(s).filter(a=>!who || a.who===who)) lines.push(a.phase+' · '+knownHandle(s,content,a.who)+' · '+a.terms.text);
         for (const r of claimsOf(s).filter(r=>!who || r.who===who)) lines.push(r.id+' · '+r.paid+'/'+r.amount+' gold paid'+(heldOf(r)?' · '+heldOf(r)+' gold held by the Guild':'')+(openOf(r)>0?' · #party pay '+r.id+' <gold>':'')+
-            (s.entities[r.who]?.status==='dead'?' · payment blocked':''));
+            ((visibleHere(s,r.who) ? s.entities[r.who] : s.party?.members?.[r.who]?.lastSeen)?.status==='dead'?' · payment blocked':''));
     }
     return lines.filter(Boolean);
 }

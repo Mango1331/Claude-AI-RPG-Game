@@ -1,13 +1,15 @@
 // Display only. Never pass a projected label or a filtered roster to the simulation as world truth.
 import { lookOf, truth } from '../../knowledge.js';
 import { visibleToPc } from '../../party_line.js';
+import { groundAccess } from '../../v4/features.js';
 import { sceneHandle } from '../../v4/scene_handles.js';
 
 export const visibleHere = (s, id) => !!s.entities?.[id] && !!s.scene?.present?.includes(id) && visibleToPc(s, id);
 export const visiblePeople = (s) => (s.scene?.present || []).filter(id => id !== 'pc' && visibleHere(s, id));
 
-const disclosed = (s, f) => (f.visibility || 'public') === 'public' || !!s.knowledge?.pc?.[f.id];
-export const knownRole = (s, id) => s.facts ? truth(s, id, 'occupation').find(f => disclosed(s, f))?.o || null : null;
+export const visibleGround = (s, o) => !o?.hidden && !s.features?.[o?.in]?.hidden && groundAccess(s, o).ok;
+export const visibleFact = (s, f) => (f.visibility || 'public') === 'public' || !!s.knowledge?.pc?.[f.id];
+export const knownRole = (s, id) => s.facts ? truth(s, id, 'occupation').find(f => visibleFact(s, f))?.o || null : null;
 
 // Keep sceneHandle's canonical letters, species and namesakes. Its ordinary inputs also serve the engine and include
 // private occupations, fallback roles and concealed peers. Restrict just the inputs to this one display calculation.
@@ -19,13 +21,13 @@ export function knownHandle(s, content, id) {
     const name = actor.known_name ?? actor.name;
     const label = s.encounter?.combatants?.[id]?.label;
     if (name && !actor.namesake_of) {
-        if (label && name === actor.name) return label;
-        return sceneHandle(s, content, id);
+        const base = sceneHandle(s, content, id);
+        return label?.startsWith(base) && /^ (?:[A-Z]|\d+)$/.test(label.slice(base.length)) ? label : base;
     }
     const facts = {}, masked = new Set();
     for (const [key, f] of Object.entries(s.facts || {})) {
         if (f.p !== 'occupation') continue;
-        if (disclosed(s, f)) facts[key] = f;
+        if (visibleFact(s, f)) facts[key] = f;
         else masked.add(f.s);
     }
     const entities = {};
@@ -42,7 +44,7 @@ export function knownHandle(s, content, id) {
     for (const [key, c] of Object.entries(s.encounter?.combatants || {})) {
         if (entities[key]) combatants[key] = masked.has(key) ? { ...c, label: null } : c;
     }
-    return sceneHandle({ ...s, facts, entities, encounter: s.encounter && { combatants } }, content, id);
+    return sceneHandle({ ...s, facts, entities, encounter: s.encounter && { id: s.encounter.id, combatants } }, content, id);
 }
 
 export const knownSeller = (s, content, id) => s.entities?.[id] ? knownHandle(s, content, id) : 'unknown seller';

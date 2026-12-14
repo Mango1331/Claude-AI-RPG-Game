@@ -1,5 +1,8 @@
 // A HUD choice is a request against the folded state. It owns no stock, prices or transactions.
 import { personLabel } from './v4/catalog.js';
+import { knownLabel, lookOf, truth } from './knowledge.js';
+import { visibleToPc } from './party_line.js';
+import { knownRole, knownSeller, visiblePeople } from './ui/model/visibility.js';
 import { bidSale, carriedObjects, heldUnits, pricePositions, offerLocationWhy, offerAvailability,
     tradeTermsWhy, purchaseQuantityLimit, paidWorkLine } from './v4/trade.js';
 import { PLATE_ID } from './v4/guild.js';
@@ -8,7 +11,7 @@ import { knownPlace } from './v4/place_book.js';
 
 export function tradePartners(s) {
     if (!s.scene || s.mode === 'creation' || s.entities.pc?.status === 'dead' || s.encounter || s.pending_combat?.length) return [];
-    return s.scene.present.filter(id => {
+    return visiblePeople(s).filter(id => {
         const e = s.entities[id];
         return e?.kind === 'npc' && e.status !== 'dead' && (!e.at || e.at === s.scene.at);
     });
@@ -23,9 +26,12 @@ export function tradePartnerOrder(s, ids = tradePartners(s)) {
     const rank = (id) => {
         if (s.party?.members?.[id] && s.party.members[id].mode !== 'left') return 3;
         if (Object.values(s.offers || {}).some(o => o.status === 'open' && o.seller === id)) return 0;
-        return traderHere(s, id) ? 1 : 2;
+        // The planner may know the seller's undisclosed profession and full name. Neither may affect order.
+        const e = s.entities[id];
+        const shown = { name: knownLabel(e), role: knownRole(s, id), descriptors: [lookOf(e) || ''] };
+        return traderHere({ ...s, facts: {}, entities: { [id]: shown } }, id) ? 1 : 2;
     };
-    return ids.map((id, i) => ({ id, i, r: rank(id) })).sort((a, b) => a.r - b.r || a.i - b.i).map(x => x.id);
+    return ids.filter(id => visibleToPc(s, id)).map((id, i) => ({ id, i, r: rank(id) })).sort((a, b) => a.r - b.r || a.i - b.i).map(x => x.id);
 }
 
 export function selectableLine(offer, line) {
@@ -58,11 +64,11 @@ export function choosableOffer(s, o) {
  */
 export function remoteOffers(s) {
     return Object.values(s.offers || {}).filter(o => o.status === 'open' && !o.gate && !o.canon && !o.bid && o.at
-        && ['another offer location', 'the seller is not here'].includes(offerLocationWhy(s, o)) && knownPlace(s, o.at));
+        && visibleToPc(s, o.seller) && ['another offer location', 'the seller is not here'].includes(offerLocationWhy(s, o)) && knownPlace(s, o.at));
 }
 
 export function localOffers(s, party) {
-    return Object.values(s.offers || {}).filter(o => o.status === 'open' && !o.gate && o.seller === party && !offerLocationWhy(s, o));
+    return Object.values(s.offers || {}).filter(o => o.status === 'open' && !o.gate && o.seller === party && visibleToPc(s, party) && !offerLocationWhy(s, o));
 }
 
 export function saleStock(s, content) {
@@ -78,7 +84,11 @@ const describe = picks => picks.map(p => p.units + ' × ' + p.name).join(', ');
 /** Freeze the displayed terms. Running the same function on send reconstructs them from live IDs. */
 export function tradeDraft(s, content, {kind, party, offer = null, rows = []}) {
     if (!tradePartners(s).includes(party)) return fail('Die gewählte Person ist hier nicht verfügbar.');
-    const who = personLabel(s, content, party);
+    // Keep an established description when all of it is player-facing. No template, private role or true
+    // name may fill an undisclosed part of the description in the visible request.
+    const e = s.entities[party], role = truth(s, party, 'occupation')[0]?.o;
+    const described = knownLabel(e) && knownLabel(e) === e.name && (role ? role === knownRole(s, party) : !e.role && (!e.template || e.template === 'commoner'));
+    const who = described ? personLabel(s, content, party) : knownSeller(s, content, party);
     const o = offer && localOffers(s, party).find(o => o.id === offer);
     if (offer && !o) return fail('Dieses Angebot ist hier nicht mehr offen.');
     if (!Array.isArray(rows) || rows.some(p => !p || typeof p.id !== 'string' || !Number.isSafeInteger(p.units) || p.units < 1)

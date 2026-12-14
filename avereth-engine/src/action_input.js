@@ -7,7 +7,8 @@ import { hash32, clone, BANDS } from './util.js';
 import { actionsOf, deriveCharacter } from './derived.js';
 import { rulesetOf, skillOf, itemEffectOf } from './content.js';
 import { reachOnly, attackAction, skillAction, itemAction, orderedPhase, combatSlot, initEncounter, joinHelper, addCombatant, alive, sprintAction, moveAction } from './combat.js';
-import { attackTargetHere, tacticalHere, sideOf, sceneHandle, sceneStep, sceneSprint, aimedSide, quarryOf } from './v4/scene_handles.js';
+import { knownHandle } from './ui/model/visibility.js';
+import { attackTargetHere, tacticalHere, sideOf, sceneStep, sceneSprint, aimedSide, quarryOf } from './v4/scene_handles.js';
 import { tradeObject, heldUnits } from './v4/trade.js';
 import { statusOf } from './knowledge.js';
 import { restoreOf, restoreEffect, useOf, profileOf, namedSource } from './v4/items.js';
@@ -283,7 +284,7 @@ export const SELECTION_TYPES = {
             if (typeof s.to !== 'string' || s.to === 'pc' || to?.kind !== 'npc' || statusOf(state, s.to) === 'dead' || !(state.scene.present || []).includes(s.to))
                 return refusal('Diese Person ist nicht hier.');
             return { ok: true, mapped: { route: 'v4', commands: [{ seq: 1, type: 'give', object: o.id, to: s.to, ...(s.qty ? { qty: s.qty } : {}) }] },
-                preview: { label: `${o.name} an ${sceneHandle(state, content, s.to)}`, qty: s.qty ?? null } };
+                preview: { label: `${o.name} an ${knownHandle(state, content, s.to)}`, qty: s.qty ?? null } };
         },
         bound(s) { return [{ seq: 1, type: 'give', object: s.object, to: s.to, qty: s.qty ?? null }]; },
     },
@@ -523,7 +524,7 @@ export function validateActionSelection(selection,state,content,{ordered = false
     }
     return preview.illegal ? refusal(preview.illegal) : {ok:true,mapped,preview:s.kind==='attack' ? {...preview,...firstUp(state,enc)} : preview};
 }
-export const actionLabel = (state,content,id) => state.encounter?.combatants?.[id]?.label || sceneHandle(state,content,id);
+export const actionLabel = (state,content,id) => knownHandle(state,content,id);
 /** .281 (ENT-345, R7): the hint before a Return Stone is used where someone is with him (living.js returnStone behind). */
 export const stoneAloneText = (state,content,behind) => `trägt nur Alaric zum Tor; ${behind.map(id=>actionLabel(state,content,id)).join(', ')} ${behind.length>1?'bleiben':'bleibt'} zurück`;
 export function availableActions(state,content) {

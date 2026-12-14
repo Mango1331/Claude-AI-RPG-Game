@@ -9,7 +9,7 @@ import { formatClock } from '../../util.js';
 import { dayPart } from '../../v4/settlement.js';
 import { placeName, placeTrail } from '../../v4/domain.js';
 import { membersOf } from '../../party.js';
-import { sceneHandle } from '../../v4/scene_handles.js';
+import { knownHandle, visibleHere } from './visibility.js';
 
 const PART = { day: 'Tag', evening: 'Abend', night: 'Nacht' };
 
@@ -21,10 +21,18 @@ export function statusModel(s, content) {
     const at = s.scene?.at;
     const clock = formatClock(s.clock?.minute ?? 0);
     const offers = (s.decisions || []).filter((d) => ['passive', 'skill', 'class'].includes(d.kind) && d.state !== 'closed').length;
-    const party = membersOf(s).filter((m) => m.mode !== 'left' && s.entities[m.who] && s.entities[m.who].status !== 'dead').map((m) => {
-        const e = s.entities[m.who], here = s.scene.present.includes(m.who);
-        const max = e.sheet ? deriveCharacter(e.sheet, content).maxHp : null;
-        return { id: m.who, label: sceneHandle(s, content, m.who), mode: m.mode, here, hp: here && e.sheet ? e.sheet.hp : null, max: here ? max : null };
+    const party = membersOf(s).filter(m => m.mode !== 'left').flatMap(m => {
+        const id = m.who, here = visibleHere(s, id);
+        const observed = here ? s.entities[id] : m.lastSeen;
+        if (observed?.status === 'dead') return [];
+        const fight = here && s.encounter?.combatants?.[id];
+        const sheet = observed?.sheet, stats = sheet && deriveCharacter(sheet, content);
+        return [{
+            id, label: knownHandle(s, content, id), mode: m.mode, here, lastSeen: here ? null : m.lastSeen?.minute ?? null,
+            hp: fight?.current?.hp ?? sheet?.hp ?? null, max: fight?.fixed?.max_hp ?? stats?.maxHp ?? null,
+            mp: fight?.current?.mp ?? sheet?.mp ?? null, maxMp: fight?.fixed?.max_mp ?? stats?.maxMp ?? null,
+            sta: fight?.current?.sta ?? sheet?.sta ?? null, maxSta: fight?.fixed?.max_sta ?? stats?.maxSta ?? null,
+        }];
     });
     return {
         name: pc.name || 'Alaric', level: sh.level, cls: sh.class ? className(sh, content) : 'ohne Klasse', power: dv.rank, guild: guildRankOf(s),

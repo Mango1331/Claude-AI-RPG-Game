@@ -16,7 +16,8 @@ import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { Chat4 } from './harness.js';
 import { say } from './patch8_lib.js';
-import { rec } from '../../src/host.js';
+import { rec, foldChat } from '../../src/host.js';
+import { prepareGenerationAsync, onEditedV4 } from '../../src/v4/runtime.js';
 import { applyEvent } from '../../src/state.js';
 import { Dice } from '../../src/rng.js';
 import { validateState } from '../../src/validate.js';
@@ -222,4 +223,42 @@ test('C30-12/19: a search for something stronger seeks the strongest prey of the
     const h = at(115);
     await say(h, '*i look around the orchard*', { type: 'activity', kind: 'search', what: 'the orchard', quote: 'i look around the orchard' });
     assert.doesNotMatch(userRecord(h).events.findLast((e) => e.t === 'outcome.recorded').d.outcome.actions.join(' '), /HUNT/);
+});
+
+// Abschluss .289: the group a search finds is state like any other – saved and reloaded, regenerated, edited away and
+// restored, and found again the same on the same prefix (the size and levels are drawn from the campaign seed and the
+// turn, apart from the fight's dice).
+test('B2 revision (M143): the group found is the same after a reload and a regenerate, an edit takes it away and restoring the text brings the same group back; the same prefix finds the same group', async () => {
+    const play = async () => {
+        const g = at(143);
+        await withGroups({ goblin: [3, 3] }, () => player(g, 143));
+        return g;
+    };
+    const g = await play();
+    const u = g.chat.length - 1;
+    const r = rec(g.chat[u]);
+    const ids = r.events.find((e) => e.t === 'check.recorded' && e.d.quarry).d.result.ids;
+    const after = g.state();
+    const profiles = ids.map((id) => after.entities[id].profile);
+    assert.equal(ids.length, 3);
+    assert.deepEqual(validateState(after, content), []);
+    // reload: the saved chat folds to the same state
+    assert.deepEqual(foldChat(JSON.parse(JSON.stringify(g.chat))).state, after, 'reload gives the same state');
+    // regenerate: the record is reused, nobody is created twice
+    await prepareGenerationAsync(g.chat, content, { type: 'regenerate', settings: { planner: true }, llm: g.llm });
+    assert.deepEqual(rec(g.chat[u]).events, r.events);
+    assert.equal(g.chat.flatMap((m) => m.extra?.avereth?.events || []).filter((e) => e.t === 'entity.created' && ids.includes(e.d.entity.id)).length, 3);
+    assert.deepEqual(g.state(), after);
+    // an edit of his message: the search is no longer played, the group is not there; the original text restores it
+    const original = g.chat[u].mes;
+    g.chat[u].mes = 'I sit by the mill race and wait.';
+    onEditedV4(g.chat, u, content);
+    const edited = g.state();
+    assert.ok(ids.every((id) => !edited.entities[id]), 'the edited turn books nobody of the old one');
+    g.chat[u].mes = original;
+    onEditedV4(g.chat, u, content);
+    assert.deepEqual(g.state(), after, 'restored: the same group, once');
+    // the same prefix finds the same group: ids, levels and profiles
+    const again = (await play()).state();
+    assert.deepEqual(ids.map((id) => again.entities[id]?.profile), profiles);
 });

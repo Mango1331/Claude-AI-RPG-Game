@@ -204,3 +204,25 @@ Grundlage: Fachplan `recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md` au
 - **Isolierte ST-Haken (Fachplan §9.3):** `campaign_current` mit `u29P01StepWithoutTarget`, `u29P30RestPanel` und `u29P16PassiveCommand` (Passiv mit Neuladen) sowie die P27-Nachricht der Brettkarte in `v2TakenByBoardCard`; `trade_hud` mit `u29P08DefaultChoosable`; `hud_matrix` mit dem Sprint vor dem Kampf über das HUD.
 - **Rot/Grün:** Jeder neue Test wurde gegen den Stand vor seinem Paket ausgeführt. Bei fehlenden Exporten diente ein Stub, damit die Datei lädt. Grün am alten Stand blieben nur ausdrücklich benannte Schutzfälle und Einheitstests neuer Module.
 - **Replay:** Jede Abweichung gegen den Vorgängerstand ist je Fall begründet: Batch in `tests/replay/reference/accepted.json` mit den Ursachen `U29-P11`, `U29-P14P15`, `U29-P17` und `U29-P22`, Modern in `modern_accepted.json` mit den Suffixen `U29-AP…`. Neue Prompt-Fingerabdrücke wurden nur nach einer Gegenprobe erneuert, z. B. P31 mit unterdrückter Zeile. Die offenen Modern-Fälle sind dieselben 19 wie am Ausgangsstand `e8f4cf8c`.
+
+## User30-Korrekturpatch (Experiment .289, A1–A4, B1, B3–B7, Test-XP-Faktor)
+
+Grundlage: Reviews `testrun_10b/user-20261213-083903-288/` und Nutzerentscheidungen; Inhalt, Commits und Aktivierung des XP-Faktors in [BUILD_289_USER30_KORREKTURPATCH.md](BUILD_289_USER30_KORREKTURPATCH.md).
+
+- **Original:** `tests/v4/fixtures/user30_288.json.gz` (User30-Chat #0–#198; `at(n)` = Nachrichten 0..n-1). Gegenproben spielen die aufgezeichneten Antworten auf dem Originalpräfix nach. Der HUD-Weg läuft über `prepareGenerationAsync` mit `base_revision`.
+- **Je Arbeitspaket eine Testdatei** `tests/v4/user30_ap<N>_<thema>.test.js` (AP1–AP6, 45 Tests, darunter aus dem Abschluss `B2 revision (M143)` in der AP4-Datei: Neuladen, Regenerate ohne Doppelanlage, Edit und Wiederherstellen, gleiche Gruppe auf gleichem Präfix). `npm run test:quick -- user30_ap4` wählt ein Paket.
+- **Rot/Grün:** Jede Datei wurde gegen den Stand vor ihrem Paket ausgeführt. Grün am alten Stand blieben nur benannte Schutzfälle (AP2 Schranke, AP3 Gegenprobe, AP4 Einzeltier).
+- **XP-Faktor (AP6):** `user30_ap6_xp_multiplier` prüft:
+  - Startdatensatz;
+  - Kampf mit Levelaufstieg;
+  - Abgabe (v1) und Veröffentlichung samt Teilerfüllung (v2);
+  - Neuladen aus JSON, Regenerate und Edit-Revision;
+  - die Einstellung nach dem Start (wirkungslos);
+  - Gold, Beute und Schwellen als Gegenprobe.
+- **Isolierte ST-Haken:** `campaign_current` mit `u30B4TravelSentence` (HUD-Reisesätze ohne deutsches Wort) und `u30Ap6XpSettingDefault` (Feld 1, kein Faktor im Startdatensatz).
+- **Replay:**
+  - Batch: Ursachen `U30-B3-LETTERS`, `U30-B7-PRIMER` und `U30-B6-CYCLE` in `accepted.json`.
+  - Modern: Suffixe `User30 .289 (AP…)` in `modern_accepted.json`.
+  - Neue Prompt-Fingerabdrücke wurden nur erneuert, wenn Ausgabe, Welt und Ereignisse im Audit (`AVERETH_REPLAY_AUDIT`) gleich dem Ausgangsstand `a4274641` waren.
+  - Die offenen Fälle sind dieselben wie dort: Batch 257, Modern 19 plus der bekannte Fehlerfall `vale-242#34`.
+- **B3 in Replay-Tests:** `mechnt_combat` und `naturtest_combat` erwarten die Einzahl („Feral Dog E“) und die Buchstaben der Gegner im Spiel („Wild Boar B“), mit Begründung im Test.

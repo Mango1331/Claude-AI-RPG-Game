@@ -39,7 +39,7 @@ import { seedPlaces, lineage, encounterArea, namesYoung, kindShown } from './v4/
 import { habitatOf, populationOf, populationFor } from './v4/population.js';
 import { rankAt, dungeonOf, trueDungeonOf } from './v4/dungeon.js';
 import { syncEvents, levelSpan, livingOf } from './v4/living.js';
-import { attackTargetHere, tacticalHere, areaCaught, areaBand, approachedBy, sceneStep, sideOf, burstCaught, skillAreaTarget } from './v4/scene_handles.js';
+import { attackTargetHere, tacticalHere, areaCaught, areaBand, approachedBy, sceneStep, sideOf, burstCaught, skillAreaTarget, aimedSide, quarryKin } from './v4/scene_handles.js';
 import { actorTraits } from './v4/envelope.js';
 import { opensViolence } from './policy.js';
 import { lootEvents, speciesName } from './v4/loot.js';
@@ -230,7 +230,7 @@ function storyTurn(s, content, text, intent, dice, emit, situations, c = false) 
         // Ordinary skills recruit only opponents or deliberate targets in reach; thrown items keep physical areas.
         const caught = c ? caughtBy(s, content, pcAction) : [];
         const committed = uniq([...field, ...caught]);
-        const sides = c && areaSkill(content, pcAction.skill, s) ? Object.fromEntries([pcAction.target, ...committed].filter(Boolean).map((id) => [id, sideOf(s, id)])) : null;
+        const sides = c && areaSkill(content, pcAction.skill, s) ? Object.fromEntries([pcAction.target, ...committed].filter(Boolean).map((id) => [id, aimedSide(s, id, pcAction.target)])) : null;
         const item = pcAction.item ? { item: pcAction.item, burst: pcAction.burst } : {};
         return combatTurn(s, content, dice, emit, { trigger: { actor: 'pc', target: pcAction.target, skill: pcAction.skill, ...(pcAction.phase ? {phase:pcAction.phase} : {}), move: pcAction.move, move_target: pcAction.move_target, ...(pcAction.crowd ? { field: pcAction.field, crowd: true } : {}), ...item, ...(pcAction.expected_band && !pcAction.phase ? { expected_band: pcAction.expected_band } : {}) }, committed, sides, pcAction: null, c }, situations);
     }
@@ -802,7 +802,7 @@ function combatTurn(s, content, dice, emit, { trigger = null, pcAction: declared
         const fresh = pcAction?.kind === 'attack' && pcAction.target && !enc.combatants[pcAction.target] ? pcAction.target : null;
         if (fresh) {
             materialise(s, content, dice, emit, pcAction.target);
-            addCombatant(enc, s, content, pcAction.target, c && areaSkill(content, pcAction.skill, s) ? sideOf(s, pcAction.target) : 'hostile', null, { c });
+            addCombatant(enc, s, content, pcAction.target, c && areaSkill(content, pcAction.skill, s) ? aimedSide(s, pcAction.target, pcAction.target) : 'hostile', null, { c });
         }
         // A legal ordinary area recruits only opponents or explicitly attacked actors in its band;
         // physical thrown bursts retain their separate bystander recruitment.
@@ -810,7 +810,7 @@ function combatTurn(s, content, dice, emit, { trigger = null, pcAction: declared
         if (caught.length && areaLegal(s, content, dice, enc, caught, pcAction, c)) {
             for (const id of caught) {
                 materialise(s, content, dice, emit, id);
-                addCombatant(enc, s, content, id, sideOf(s, id), null, { c });
+                addCombatant(enc, s, content, id, aimedSide(s, id, pcAction.target), null, { c });
             }
             const skill = skillOf(content, pcAction.skill, s)?.name || 'the attack';
             started = { ...(started || {}), reason: `${caught.map(named).join(', ')} ${caught.length > 1 ? 'are' : 'is'} caught in ${skill} and ${caught.length > 1 ? 'join' : 'joins'} the fight`, order: enc.order.map(named).join(' > '), joined: [...(started?.joined || []), ...caught] };
@@ -995,7 +995,8 @@ function caughtBy(s, content, act) {
     const step = first?.kind === 'move' ? first : first?.kind === 'skill' && skillOf(content,first.skill,s)?.effects?.some(e => e.kind === 'reposition') ? first : null;
     return areaCaught(s, { move: step ? step.dir : act.move==='closer' ? 'closer' : null, moveTarget: step ? step.target : act.move_target ?? null, band, visible: bandArea, ...(bandArea ? { target: act.target } : {}) }).filter((id) => {
         const e = s.entities[id];
-        const explicit = [act.target, ...(act.crowd ? act.field || [] : [])];
+        // GPT-U31-01: an area he throws at wild quarry on purpose is thrown at the quarry of its kind there (scene_handles.js)
+        const explicit = [act.target, ...quarryKin(s, act.target), ...(act.crowd ? act.field || [] : [])];
         return skillAreaTarget({ id: 'pc', side: 'pc' }, { id, side: sideOf(s, id) }, explicit)
             && !!(e.sheet || e.profile || e.kind === 'npc' || content.anchors.get(e.anchor) || anchorFor(content, [e.species, ...(e.descriptors || [])].join(' ')));
     });
@@ -1021,7 +1022,7 @@ function areaLegal(s, content, dice, enc, caught, act, c) {
     const tenc = clone(enc);
     for (const id of caught) {
         materialise(trial, content, tdice, (e) => applyEvent(trial, e), id);
-        addCombatant(tenc, trial, content, id, sideOf(trial, id), null, { c });
+        addCombatant(tenc, trial, content, id, aimedSide(trial, id, act.target), null, { c });
     }
     return runCombat({ enc: tenc, content, dice: tdice, state: trial, c }, act).stopped !== 'illegal';
 }

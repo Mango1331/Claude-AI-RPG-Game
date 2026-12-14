@@ -14,7 +14,7 @@ import { defeatXp, awardXp, splitPool, strengthOf } from './progression.js';
 import { scaleCreature } from './npcgen.js';
 import { lookOf } from './knowledge.js';
 import { bandIndex, bandName, clone, num, roundHalfUp } from './util.js';
-import { sceneHandle, areaBand, skillAreaTarget, burstCaught } from './v4/scene_handles.js';
+import { sceneHandle, areaBand, skillAreaTarget, burstCaught, quarryKin } from './v4/scene_handles.js';
 import { itemEffectOf, rulesetOf, skillOf as resolveSkill } from './content.js';
 import { effectValue, flatEffectValue, noteUse, fightProgress, restoration } from './skills.js';
 import { fightGrowth } from './v4/growth.js';
@@ -643,7 +643,8 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
             return bandName(bandIndex(before) - 1);
         };
         const selectedBand = areaBand(skill, plannedBand(target));
-        const explicit = [targetId, ...(extra.crowd ? extra.field || [] : [])];
+        // GPT-U31-01: his area at wild quarry on purpose is at the quarry of its kind (scene_handles.js quarryKin)
+        const explicit = [targetId, ...(actorId === 'pc' ? quarryKin(state, targetId) : []), ...(extra.crowd ? extra.field || [] : [])];
         const plannedAreaTargets = isArea ? Object.values(enc.combatants)
             .filter((c) => areaVictim(ctx, actor, c, explicit) && (!bandArea || c.current.cover !== 'full') && plannedBand(c) === selectedBand)
             .map((c) => c.id) : [];

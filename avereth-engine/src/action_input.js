@@ -6,7 +6,7 @@ import { hash32, clone, BANDS } from './util.js';
 import { actionsOf, deriveCharacter } from './derived.js';
 import { rulesetOf, skillOf, itemEffectOf } from './content.js';
 import { attackAction, skillAction, itemAction, orderedPhase, combatSlot, initEncounter, addCombatant, alive, sprintAction, moveAction } from './combat.js';
-import { attackTargetHere, tacticalHere, sideOf, sceneHandle, sceneStep, sceneSprint } from './v4/scene_handles.js';
+import { attackTargetHere, tacticalHere, sideOf, sceneHandle, sceneStep, sceneSprint, aimedSide, quarryOf } from './v4/scene_handles.js';
 import { tradeObject, heldUnits } from './v4/trade.js';
 import { statusOf } from './knowledge.js';
 import { restoreOf, restoreEffect, useOf, profileOf, namedSource } from './v4/items.js';
@@ -79,18 +79,20 @@ export function stepPreview(state,content,kind,dir,target=null) {
     const after=bandsOf(enc);
     return Object.keys(before).filter(id=>before[id]!==after[id]).map(id=>({id,from:before[id],to:after[id]}));
 }
-function previewEncounter(state,content,target) {
+function previewEncounter(state,content,target,{area=false}={}) {
     // A known person's delayed profile uses the existing resolver on a private copy. No authoritative
     // event/RNG counter changes, no initiative roll or combat simulation. Names never create an entity.
     const at=clone(state),dice=new Dice(state.rng.seed,state.rng.n);
     const ids = [...new Set([...tacticalHere(state),...Object.keys(state.encounter?.combatants || {})])].filter(id=>id!=='pc' && !isGroupCreature(content,state.entities[id]));
     if (!ids.includes(target)) return null;
     for(const id of ids)if(!at.entities[id].profile && !at.entities[id].sheet)materialise(at,content,dice,e=>applyEvent(at,e),id);
+    // GPT-U31-01: an area he throws at wild quarry on purpose opens the fight with that quarry as his foes (src/engine.js)
+    const side=id=>area ? aimedSide(at,id,target) : sideOf(at,id);
     if(at.encounter) {
-        for(const id of ids)if(!at.encounter.combatants[id])addCombatant(at.encounter,at,content,id,sideOf(at,id),null,{c:true});
+        for(const id of ids)if(!at.encounter.combatants[id])addCombatant(at.encounter,at,content,id,side(id),null,{c:true});
         return at.encounter;
     }
-    return initEncounter(at,content,null,{actor:'pc',target},ids.map(id=>({id,side:sideOf(at,id)})),'preview',{c:true,preview:true});
+    return initEncounter(at,content,null,{actor:'pc',target},ids.map(id=>({id,side:side(id)})),'preview',{c:true,preview:true});
 }
 export function lowerActionSelection(selection,state,content) {
     const s=selection;
@@ -422,7 +424,7 @@ export function validateActionSelection(selection,state,content,{ordered = false
     // User29 P01: a step closer or back needs no target; one he names must be here (the P01 rule moves among the rest)
     if(s.kind==='attack' || (s.kind==='move' && s.target!=null) || itemAttack) {
         if(typeof s.target!=='string' || !attackTargetHere(state,s.target))return refusal('Das gewählte Ziel ist nicht aktiv anwesend');
-        enc=previewEncounter(state,content,s.target);
+        enc=previewEncounter(state,content,s.target,{area:s.kind==='attack' && !!skillOf(content,s.skill,state)?.effects?.some(e=>e.kind==='area')});
         if(!enc)return refusal('Für dieses Ziel fehlt noch ein Kampfprofil; Freitext verwenden');
         if(!alive(enc.combatants[s.target]))return refusal('Das Ziel ist nicht mehr kampffähig');
     }
@@ -508,7 +510,9 @@ export const stoneAloneText = (state,content,behind) => `trägt nur Alaric zum T
 export function availableActions(state,content) {
     if(!state?.entities?.pc?.sheet || state.mode==='creation')return {actions:[],targets:[],tactical:false};
     const ids=[...new Set([...tacticalHere(state),...Object.keys(state.encounter?.combatants || {})])];
-    const targets=ids.filter(id=>id!=='pc' && attackTargetHere(state,id)).map(id=>({id,label:actionLabel(state,content,id),band:state.encounter?.combatants?.[id]?.current?.band || state.scene.positions?.[id]?.band,hostile:sideOf(state,id)==='hostile'}));
+    const targets=ids.filter(id=>id!=='pc' && attackTargetHere(state,id)).map(id=>({id,label:actionLabel(state,content,id),band:state.encounter?.combatants?.[id]?.current?.band || state.scene.positions?.[id]?.band,hostile:sideOf(state,id)==='hostile',
+        // GPT-U31-01: wild quarry shown as no foe (threat false) is no foe, but an area may be aimed at it on purpose
+        ...(quarryOf(state,id)?{quarry:true}:{})}));
     const tactical=!!state.encounter || !!state.pending_combat?.length || targets.some(t=>t.hostile),actions=[];
     const negotiation=state.encounter?.negotiation;
     if (negotiation) {
@@ -550,10 +554,13 @@ export function availableActions(state,content) {
     return {actions,targets,tactical};
 }
 
-/** Band choice is only a view of the existing target-band attack, never a new AoE rule. */
+/** Band choice is only a view of the existing target-band attack, never a new AoE rule. GPT-U31-01 (User31 M184: two
+ * boars he hunted, MEDIUM, "Kein erreichbares Angriffsband"): the bands of his foes, and the bands of wild quarry he may
+ * aim at on purpose; the band of a foe first, so a band with both stays aimed at the foe (the .148 rule then spares the
+ * quarry beside it, as before). */
 export function actionBands(selection,state,content) {
     const a=availableActions(state,content),out=[];
-    for(const t of a.targets.filter(t=>t.hostile)) {
+    for(const t of [...a.targets.filter(t=>t.hostile),...a.targets.filter(t=>!t.hostile && t.quarry)]) {
         const band=selection.approach?BANDS[Math.max(0,BANDS.indexOf(t.band)-1)]:t.band;
         if(out.some(x=>x.band===band))continue;
         const check=validateActionSelection({...selection,target:t.id,band},state,content);

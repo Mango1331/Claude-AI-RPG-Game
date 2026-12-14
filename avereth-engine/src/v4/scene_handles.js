@@ -6,6 +6,7 @@ import { truth, lookOf } from '../knowledge.js';
 import { normText } from '../util.js';
 import { kindShown } from './domain.js';
 import { STANCE } from '../policy.js';
+import { populationOf } from './population.js';
 
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 /**
@@ -294,6 +295,35 @@ export function sideOf(state, id) {
     if (tacticalHere(state, { friendly: false }).includes(id)) return 'hostile';
     return (state.relations?.[`rel.${id}.attitude.pc`]?.value ?? 0) >= STANCE ? 'ally' : 'neutral';
 }
+
+/**
+ * User31 .289 Mini-Patch (GPT-U31-01; User31 M148/M184: two boars of the sounder he hunted, MEDIUM, the story had marked
+ * them no foe – threat false – and Arcane Wave had "Kein erreichbares Angriffsband", while his Flame Lance on the same
+ * boar opened a fight): wild quarry, a creature of its habitat's population that is no party to anything here (no foe,
+ * no friend of his, no member of his party). Shown as no foe it stays out of the field of an attack on someone else
+ * (.148, unchanged); he may still aim at it on purpose. A packhorse, a goat or a pet is of no population: not quarry.
+ */
+export function quarryOf(state, id) {
+    const e = state.entities?.[id];
+    if (!e || e.kind !== 'creature' || e.status === 'dead' || e.threat !== false || sideOf(state, id) !== 'neutral') return false;
+    return !!populationOf(state, e);
+}
+
+/**
+ * GPT-U31-01: those his deliberate area attack at a wild quarry `aim` is thrown at – it and the others of its population
+ * here that are quarry as well (the sounder he hunts); where the area falls (its band) decides the rest. [] when the aim
+ * is no quarry: aimed at a foe or at a bystander, the rules of .148 hold as they were (a neutral beside a foe is spared,
+ * a packhorse struck on purpose only backs away).
+ */
+export function quarryKin(state, aim) {
+    if (typeof aim !== 'string' || !quarryOf(state, aim)) return [];
+    const key = populationOf(state, state.entities[aim])?.key;
+    return [aim, ...(state.scene?.present || []).filter((id) => id !== aim && quarryOf(state, id) && populationOf(state, state.entities[id])?.key === key)];
+}
+
+/** GPT-U31-01: the side someone enters a fight on that he opens with a deliberate area attack at `aim`: the quarry he
+ * aims at is his foe, as when he strikes one of them alone (src/engine.js: a single attack makes its target hostile). */
+export const aimedSide = (state, id, aim) => (quarryKin(state, aim).includes(id) ? 'hostile' : sideOf(state, id));
 
 /** Ordinary skill areas target the opposing side or explicitly attacked actors, never incidental bystanders.
  * Shared by precombat recruitment and the actual strike; physical bursts deliberately do not use this rule. */

@@ -47,7 +47,7 @@ import {
     PLACE_PARENTS, HALL_NAME, belongsAt, lineage, guildDestination, hallOf, hallOfSettlement, settlementOf, sameSettlement, placeName, contracts, heldBy, openOffers, membership, isLooseCoin, today, namesKind, SERVICE_ROLE, collectivePerson, groupSize, singularPerson, oneOfGroup,
     progressKey, sameKinds, kindOf, realmOf, encounterArea, sameSpecies, umlandOf, memberSpecies, youngInGroup,
 } from './domain.js';
-import { takeOver, isArea, habitatOf } from './population.js'; // Arch-P3/4 fix (§13.4.3): isArea for a halt out in his area; T5: the area of a halt
+import { takeOver, isArea, habitatOf, lifeStageOf } from './population.js'; // Arch-P3/4 fix (§13.4.3): isArea for a halt out in his area; T5: the area of a halt
 import { completeContract, settlementSplit, contractReady, contractSettlement, reportEvents, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, openRegistration, countShort, tallyText, isHunt, statusCorrection, slipMarks, listingsGone, impossibleEvents } from './guild.js';
 import { latchEvents, isHalt, goalState } from './objectives.js';
 import { bindAnchorEvents, anchorName } from './anchors.js';
@@ -956,6 +956,22 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // .281 (ENT-347): never an individual of a Dungeon level that has been renewed since (entity.expired)
     const nearby = (e) => e.kind === 'creature' && statusOf(s, e.id) !== 'dead' && !e.expired && !s.scene.present.includes(e.id) && !!e.left && e.left.at === s.scene.at
         && (e.left.leg ? e.left.turn === s.turn : s.clock.minute - (e.left.minute ?? 0) <= (content.rules.combat?.wary_min ?? 360));
+    // User31 .289 Mini-Patch (GPT-U31-02; User31 M150–M152: seven boars of the sounder fled into the scrub, "i run after the
+    // ones that scattered" went to a new site "after the scattered boar" and the sow the story called the one that fled
+    // was a new boar there, other HP than any of them): his run after creatures that fled him here in this or his last turn
+    // (nearby, left at this very place) is no way to a place of its own – the chase is told where he is, and the one the
+    // story shows there is one of those that fled (Patch 5 back), as it was. By the words of his way: after / behind / on
+    // the trail of / chasing what fled (its kind, or "them", "the ones" when they are of one kind)
+    const PURSUIT = /^\s*(?:(?:run(?:ning)?|go(?:ing)?|head(?:ing)?)\s+)?(?:after|behind|chasing|following|pursuing|(?:on\s+)?the\s+(?:trail|tracks?)\s+of)\s+/i;
+    const pursued = (name) => {
+        const m = PURSUIT.exec(String(name || ''));
+        if (!m) return [];
+        const rest = String(name).slice(m[0].length).trim();
+        const fled = Object.values(s.entities).filter((e) => nearby(e) && !e.left.leg && (e.left.turn ?? -Infinity) >= s.turn - 1);
+        const told = fled.filter((e) => namesKind(rest, e.species, content.anchors.get(e.anchor || e.profile?.anchor), cPath ? sameKinds(content) : null));
+        if (told.length) return told;
+        return /^(?:them|it|the\s+(?:ones?|rest|others|survivors)\b)/i.test(rest) && new Set(fled.map((e) => normText(e.species || ''))).size === 1 ? fled : [];
+    };
     const kindOk = (d) => !!String(d.name || d.feature || '').trim() && ['obstacle', 'hazard'].includes(d.kind);
     // a ref the V3 rules resolve to a creature that is not here (dead, or left elsewhere)
     const takenRef = (ref) => { const id = makeResolver(s, new Map(), content)(ref); return !!id && s.entities[id]?.kind === 'creature'; };
@@ -1279,6 +1295,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // exists, no precautionary refusal for every thinkable model error. Fewer than were left here are among them, hurt as
         // they were (never unhurt copies): a whole group of just that many first (two groups are not mixed), else in order.
         // As many or more: all of them, only those beyond them are new (as before)
+        if (back.length > count) {
+            // GPT-U31-02 (User31 M152: "a grown sow, the one that fled"): fewer than were left here are of the life stage the
+            // story gives them (adult unless it says young) where enough of that stage fled; else as before (BACK-01)
+            const fit = back.filter((id) => lifeStageOf(s.entities[id]) === (d.life_stage === 'young' ? 'young' : 'adult'));
+            if (fit.length >= count) back = fit;
+        }
         if (back.length > count) {
             const groups = new Map();
             for (const id of back) groups.set(s.entities[id].group || id, [...(groups.get(s.entities[id].group || id) || []), id]);
@@ -1628,6 +1650,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // Every content word of what he enters, its "inside" aside, in the name of the place he stands at (covers).
         const inner = String(g.newName).replace(/^\s*(?:(?:the\s+)?(?:inside|interior)\s+of|inside|into|within)\s+/i, '');
         if ((g.relation === 'enter' || inner !== String(g.newName)) && /[a-z]{4}/i.test(inner) && covers(inner, placeName(s, start))) return start;
+        // GPT-U31-02: his run after what fled him here a moment ago is no new place (pursued, above)
+        if (pursued(g.newName).length) return start;
         const town = settlementOf(s, start);
         // out of a settlement: its Umland where his way leaves it (leavingTown), else a place of the town (P2-R: a walk in
         // town stays a local walk); his chosen frame (go.frame) comes first

@@ -1,7 +1,7 @@
 {
  "format": "avereth-replay-accepted-2",
  "reference_sha": "b7e4dc9aa6bda76d23182ee8861adeb8329d24c9",
- "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Korrekturrunde 1 (7 Fälle gegen 720e7466) liegt in arch5/k1_accepted.json, die von Paket 5 (1.348 Fälle gegen b4abc8ab) am Commit 720e7466. Nutzertest D1–D6 (11.12.2026, Designvereinfachungen ENT-428–433): Ursachen D1-card, D2-price, D3-price, D3-lot (24 Fälle, je am echten Vorzustand und am Antworttext geprüft). Nutzertest Phase 1 (11.12.2026): Ursache D4-desk (3 Fälle b17-mage). Abschlusskorrektur N9 (11.12.2026): Ursache N9-01-RETURN (19 Fälle, je Ereignis geprüft: nur left.standing). | N10 (Jagdsuche und PER, ENT-443–445): N10-02-INIT (2 Fälle der Schnellläufe, einzeln geprüft; der vollständige Korpus wurde laut Auftrag nicht nachgespielt). | User28-Korrekturen (12.12.2026, ENT-447): U28-03-BAND (18 Fälle, davon 3 bereits angenommene mit erneuertem Fingerabdruck: b16-rogue-sale#30, b19-mage#66, b19-mage#88), U28-15-BID (1 Fall) und nachgetragen N10.1-SEARCH (4 Fälle); alle einzeln gegen den Ausgangsstand d257bf64 geprüft. Der vollständige Batch- und Modern-Korpus wurde wie seit N10 nicht angenommen. | User29-Verbesserungspatch AP3 (13.12.2026): U29-P14P15 (164 neue Fälle, 24 bereits angenommene mit erneuertem Fingerabdruck), je Fall gegen den AP0-Stand e8f4cf8c geprüft: nur STA-Ereignisse und STA-Text. 30 weitere betroffene Fälle waren am AP0-Stand bereits offen und bleiben offen. | User29-Verbesserungspatch AP2 (13.12.2026): U29-P11 (4 neue Fälle, 2 bereits angenommene mit erneuertem Fingerabdruck), je Fall gegen den AP3-Stand b3f22a7a geprüft. P07/P10/P08/P09/P13/P12 ändern keinen Batch-Fall. | User29-Verbesserungspatch AP4 (13.12.2026): U29-P17 (1 Fall) und U29-P22 (1 Fall), je gegen den AP7-Stand 718f94ef geprüft; AP7, AP1a/b, AP5, AP6 und der Abschluss ändern keinen Batch-Fall (Abschlussvergleich gegen AP0 e8f4cf8c: 224 Fälle, alle aus AP3, AP2 und AP4).",
+ "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Korrekturrunde 1 (7 Fälle gegen 720e7466) liegt in arch5/k1_accepted.json, die von Paket 5 (1.348 Fälle gegen b4abc8ab) am Commit 720e7466. Nutzertest D1–D6 (11.12.2026, Designvereinfachungen ENT-428–433): Ursachen D1-card, D2-price, D3-price, D3-lot (24 Fälle, je am echten Vorzustand und am Antworttext geprüft). Nutzertest Phase 1 (11.12.2026): Ursache D4-desk (3 Fälle b17-mage). Abschlusskorrektur N9 (11.12.2026): Ursache N9-01-RETURN (19 Fälle, je Ereignis geprüft: nur left.standing). | N10 (Jagdsuche und PER, ENT-443–445): N10-02-INIT (2 Fälle der Schnellläufe, einzeln geprüft; der vollständige Korpus wurde laut Auftrag nicht nachgespielt). | User28-Korrekturen (12.12.2026, ENT-447): U28-03-BAND (18 Fälle, davon 3 bereits angenommene mit erneuertem Fingerabdruck: b16-rogue-sale#30, b19-mage#66, b19-mage#88), U28-15-BID (1 Fall) und nachgetragen N10.1-SEARCH (4 Fälle); alle einzeln gegen den Ausgangsstand d257bf64 geprüft. Der vollständige Batch- und Modern-Korpus wurde wie seit N10 nicht angenommen. | User29-Verbesserungspatch AP3 (13.12.2026): U29-P14P15 (164 neue Fälle, 24 bereits angenommene mit erneuertem Fingerabdruck), je Fall gegen den AP0-Stand e8f4cf8c geprüft: nur STA-Ereignisse und STA-Text. 30 weitere betroffene Fälle waren am AP0-Stand bereits offen und bleiben offen. | User29-Verbesserungspatch AP2 (13.12.2026): U29-P11 (4 neue Fälle, 2 bereits angenommene mit erneuertem Fingerabdruck), je Fall gegen den AP3-Stand b3f22a7a geprüft. P07/P10/P08/P09/P13/P12 ändern keinen Batch-Fall. | User29-Verbesserungspatch AP4 (13.12.2026): U29-P17 (1 Fall) und U29-P22 (1 Fall), je gegen den AP7-Stand 718f94ef geprüft; AP7, AP1a/b, AP5, AP6 und der Abschluss ändern keinen Batch-Fall (Abschlussvergleich gegen AP0 e8f4cf8c: 224 Fälle, alle aus AP3, AP2 und AP4). | User30-Korrekturpatch .289 (14.12.2026): Ursachen U30-B3-LETTERS, U30-B7-PRIMER, U30-B6-CYCLE (nur AP5); 26 neue Fälle, 67 bereits angenommene mit erneuertem Fingerabdruck, je Fall gegen den AP0-Stand a4274641 auf Blattebene geprüft (176 Fälle weichen vom AP0-Stand ab: 164 nur Buchstaben, 11 Primerzeilen, 1 Zyklus-Hinweis). 83 weitere betroffene Fälle waren am AP0-Stand bereits offen und bleiben offen (bekannte 257). AP1–AP4 und AP6 ändern keinen Batch-Fall.",
  "round": "Mechanikrunde (Fachplan Naturtest-Mechanikverbesserungen §12.6, ENT-418–427) auf K14 11d7ab1b: geprüfte Abweichungen je Paket; der Ursachentext steht einmal unter causes, jeder Fall mit Fingerabdruck, Kategorie, Ursache und Begründung. Mechanik-Naturtest (10.12.2026, GPT-MECH-02): Ursachen MECH02-T1 und MECH02-open. GPT-MECH-01: Ursache MECH01-board (25 Brettlesungen). | Nutzertest N3 (Phase 2, Befunde der Welle A): YEAR-01, DESK-02 (Fälle einzeln geprüft). | Nutzertest N4 (Phase 2, Befunde der Welle B): BACK-01 (1 Fall b18-warrior, einzeln geprüft).",
  "rules": [],
  "causes": {
@@ -37,7 +37,10 @@
   "U29-P14P15": "User29 P14/P15 (E4, Fachplan §6): Rast und Schlaf geben 50 % statt 25 % der STA-Höchstwerte je Stunde; gebuchte Reiseminuten geben neu 10 % STA je Stunde mit eigenem Bruchteilsübertrag (travel_sta_fraction) neben der unveränderten Reise-MP. Der Datensatz bekommt ein zusätzliches resource.changed STA (why travel) bzw. einen höheren STA-Wert der Rast samt Handlungstext; sonst nichts.",
   "U29-P11": "User29 P11 (E3, Fachplan §6 P11, GPT-FP04, §16.4): eine bezahlte Behandlung bucht die Engine selbst: jede Heileinheit bekommt eine eigene id und ihren Patienten (service.granted), eine sofort zu erbringende heilt im Kaufzug floor(MaxHP × 30 %) (service.fulfilled, resource.changed hp, Zeile TREATED), sonst bleibt sie gehaltener Anspruch. Heilung gilt nicht mehr als bezahlte Leistung für eine vom Extraktor gewählte recover-Zeile (Ablehnungstext der Regel recover entsprechend).",
   "U29-P17": "User29 P17 (Fachplan §6 P17, GPT-FP06): eine als neu eingeführte Person mit dem Namen einer oder mehrerer bekannter Personen ist ein Namensvetter (entity.updated namesake_of, Korrektur-Snap namesake), keine Rückkehr; sonst unverändert.",
-  "U29-P22": "User29 P22 (Fachplan §6 P22): ein aktiver transitiver Satz mit Objekt (\"Hedwin introduced him … as the one who killed the big boar\") ist keine Todesbehauptung über den Täter; die Erinnerung bleibt vollständig und die Korrektur „did not happen“ entfällt."
+  "U29-P22": "User29 P22 (Fachplan §6 P22): ein aktiver transitiver Satz mit Objekt (\"Hedwin introduced him … as the one who killed the big boar\") ist keine Todesbehauptung über den Täter; die Erinnerung bleibt vollständig und die Korrektur „did not happen“ entfällt.",
+  "U30-B3-LETTERS": "User30 .289 AP5 B3 (C30-06, GPT-Gegenreview B3): Buchstaben der Szenen- und Kampfbezeichnungen zählen nur die im Spiel (lebend, hier, im laufenden Kampf; scene_handles.js inPlay, nur Pfad C), nicht jeden Gefallenen derselben Art aus früheren Kämpfen; ein Kampf behält die Bezeichnungen, die er vergeben hat. Daher beginnen die Buchstaben neuer Begegnungen wieder bei A (z. B. „Otterhound D/C“ → „C/B“, „Tusked Quarry Boar Q/R“ → „K/L“); Ids, Arten, Zahlen und Ausgang unverändert.",
+  "U30-B7-PRIMER": "User30 .289 AP5 B7 (C30-23): die Primer-SHOP-Zeilen der Gilde stehen beim Öffnen des Bestands und bei der Ankunft in der Halle, nicht mehr bei jedem weiteren Brettlesen (commands.js board.read: nur wenn der Bestand in diesem Zug geöffnet wurde); Angebot, Preise und Bestand unverändert.",
+  "U30-B6-CYCLE": "User30 .289 AP5 B6 (C30-17): eine Räumung einer in diesem Zyklus bereits geräumten Dungeon-Ebene nennt am Brett „level N already cleared this cycle (by him|by others); the Dungeon renews in …: only his clear after the renewal fulfils it“ (guild.js goalText)."
  },
  "cases": {
   "b16-rogue-sale#17": {
@@ -53,10 +56,10 @@
    "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Otterhound A is at SHORT; Razor Cut reaches ENGAGED at most and no movement was declared with it (step closer first)"
   },
   "b16-rogue-sale#47": {
-   "fingerprint": "sha256:e44728af0e8803d4123546d708cee5b1c694cbcb960c1fcbb4f363154dddffe9",
+   "fingerprint": "sha256:de360d73eb8d1006049d0776b208885db61694fad07182a7e6581759b7768233",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Otterhound B is at SHORT; Razor Cut reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Otterhound B is at SHORT; Razor Cut reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Otterhound B → A) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b17-mage#151": {
    "fingerprint": "sha256:5a60f04848bd36cf4cfb469c238dc9f090beff67af1940da75dbfde7c8d27d71",
@@ -65,16 +68,16 @@
    "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Quarry Gnoll A is at LONG; Arcane Bolt reaches MEDIUM at most and no movement was declared with it (step closer first)"
   },
   "b17-mage#187": {
-   "fingerprint": "sha256:f263a1787bd08879ee58cf691b9fe915512575db2aaa027f191b5aadbd844566",
+   "fingerprint": "sha256:7ce23ff41415c3b10133011fdc0165b0fd8eae0981f7195a099dde5fc5ee1119",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Quarry Gnoll G is at LONG; Arcane Wave reaches MEDIUM at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Quarry Gnoll G is at LONG; Arcane Wave reaches MEDIUM at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Gnoll G → C) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b17-rogue#51": {
-   "fingerprint": "sha256:ce8ba8c0f61221829c6cc5f27e29c2eb4dd075b5384ec02b6e53abf1e09cc046",
+   "fingerprint": "sha256:fac217aed2c9e6e46060f90b87ca512f280cbec96789ed6ffeb8266aeb6e3807",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Bog Strider C is at MEDIUM; Fan of Blades reaches SHORT at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Bog Strider C is at MEDIUM; Fan of Blades reaches SHORT at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Strider C → A) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b17-rogue#56": {
    "fingerprint": "sha256:193f94558806adf15251a67beb14851f6010761f64112cca3edb54798248d8a6",
@@ -101,16 +104,16 @@
    "reason": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet. Fall: I dash the last few paces … Razor Cut; misstrauisch an SHORT → Kampfbeginn ohne Hinterhalt. Ersetzt die Annahme T1 aus Paket 2."
   },
   "b17-rogue#141": {
-   "fingerprint": "sha256:0324b81e3bdc41489e11921ff3fb59bfd155927caf1eac37ced2b171acd738ff",
+   "fingerprint": "sha256:f9fcd18b2b1cb5fe9f2fe63ef2cdc06a540e92a9cde496b922369d85974717ef",
    "category": "mechanical",
    "cause": "N5-scene",
-   "reason": "N5 B (ENT-421): Erklärte Annäherung (Schritt näher + noch unerreichbarer Angriff) vor Kampfbeginn an ein unaufmerksames oder harmloses Ziel: Die Engine bucht den Schritt um ein Band als Szenenbewegung (scene.position). Der Angriff wird nicht gemacht und kostet nichts. Die Meldung nennt Ausgangsband, Ergebnis und Restreichweite (T1). Kein Kampfstart. Bisher wurde nichts gebucht. Fall: mon.monstridertornpair_1 LONG→MEDIUM"
+   "reason": "N5 B (ENT-421): Erklärte Annäherung (Schritt näher + noch unerreichbarer Angriff) vor Kampfbeginn an ein unaufmerksames oder harmloses Ziel: Die Engine bucht den Schritt um ein Band als Szenenbewegung (scene.position). Der Angriff wird nicht gemacht und kostet nichts. Die Meldung nennt Ausgangsband, Ergebnis und Restreichweite (T1). Kein Kampfstart. Bisher wurde nichts gebucht. Fall: mon.monstridertornpair_1 LONG→MEDIUM | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Strider J → B) in outcome.approach.attack_not_made; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b17-rogue#143": {
-   "fingerprint": "sha256:1f7c1b7fb418ed00142a75aeab4f652e187506533c1bd6372a8d9e2035760f60",
+   "fingerprint": "sha256:9fadf298aaf8d35576be374f1e25c054ed82614d1d928be79ea21c22e3a207af",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Bog Strider J is at MEDIUM; Fan of Blades reaches SHORT at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Bog Strider J is at MEDIUM; Fan of Blades reaches SHORT at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Strider J → B) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b17-rogue#179": {
    "fingerprint": "sha256:da5faeb470b3f20d0113ff7358c274264fb59c7d7c6d5ad2f672a6dc477b051c",
@@ -149,16 +152,16 @@
    "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Glimmer Queen is at SHORT; Razor Cut reaches ENGAGED at most and no movement was declared with it (step closer first)"
   },
   "b17-rogue#241": {
-   "fingerprint": "sha256:d91e270c6f7be5da79cf8dbf349d5c138a535ddc76b1dbda1c9bc555daf26719",
+   "fingerprint": "sha256:2532093c3038dd084bcd67e9aa7f4a9a18620dbecad69b4d36faa4eb1bbc66b3",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Bog Strider L is at SHORT; Razor Cut reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Bog Strider L is at SHORT; Razor Cut reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Strider L → A) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b17-rogue#255": {
-   "fingerprint": "sha256:9ba1fa089de0c1065655c79db64be57c3859a9dfc891ab9668587cf88276c293",
+   "fingerprint": "sha256:5bf4bf357a4c623c50a5a4fcc6045f61b7313d0b3568d144b8822594e8622d0d",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Bog Strider M is at MEDIUM; Fan of Blades reaches SHORT at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Bog Strider M is at MEDIUM; Fan of Blades reaches SHORT at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Strider M → A) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b17-warrior#153": {
    "fingerprint": "sha256:8c86106dd0f52d95d07bbd225b92f232bd9b62b6f744910ad17e028f0d1b9482",
@@ -179,16 +182,16 @@
    "reason": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet. Fall: I charge the fourth wolf … Basic Attack (Charge unbekannt); aufmerksam an SHORT → Kampfbeginn ohne Hinterhalt. Ersetzt die Annahme T1 aus Paket 2."
   },
   "b17-warrior#287": {
-   "fingerprint": "sha256:b7fc9a40486803ca418b6c6a5be5a0d53242ae78c4181b138b2423c4f9dcd3e0",
+   "fingerprint": "sha256:815713a239129e187a3eb56d0be7ce9318afe4d96fc9bf231c316a170ce36752",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Barrowfield Bramble Wolf D is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Barrowfield Bramble Wolf D is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Wolf D → A) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b17-warrior#307": {
-   "fingerprint": "sha256:514d5f1bf8f6a6ab0e2ca7c54da194def81ab38e95fb49b6bf9e9a73546b5407",
+   "fingerprint": "sha256:da7ffba75233fe3b4961852a085cde5b653001fdabbbf0e707ea823f2b0367eb",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Marsh Adder B is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Marsh Adder B is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Adder B → A) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b17-warrior#309": {
    "fingerprint": "sha256:b6cc3146f66fc4a26635a0638b71f5302f7733ff976417102d46c67ecc9211af",
@@ -197,10 +200,10 @@
    "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.creaturebig_marsh_adder LONG→MEDIUM; Ablauf pc:move, mon.creaturebig_marsh_adder:sprint"
   },
   "b17-warrior#315": {
-   "fingerprint": "sha256:ca82c6bc42f3542f3bfd5c8e4cb609376fb335b6209741ef38909592ec08a5cd",
+   "fingerprint": "sha256:8368950e72283a4e17940ee7f63c6b30c99e194a58c3f33f62280f5a8718fabf",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Marsh Adder B is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Marsh Adder B is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Adder B → A) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b17-warrior#317": {
    "fingerprint": "sha256:f8cefc67a0a7d8372431054ba87deecc671866b78ab88cf6ee672b19a2f1f696",
@@ -221,16 +224,16 @@
    "reason": "T2 (ENT-421, §12.6): Ein Band, das die Engine mit seiner Nachricht in diesem Zug gebucht hat (sein Schritt, seine Annäherung oder die Positionen am Kampfende), bleibt bestehen. Die widersprechende Positionszeile des Extraktors für dieselbe Figur wird zum Snap „booked“; andere Figuren bewegen sich wie zuvor. Fall: the the big one: head broad as a dinner plat at LONG: the band the engine booked with his message this turn stays"
   },
   "b17-warrior#323": {
-   "fingerprint": "sha256:de863be6bda818f63ec6c333430dc36c4de68c6b8d024d6b0aaa8799973e47cf",
+   "fingerprint": "sha256:7b3214bb522822185014fb4657d9475d3f0e696221c5800330f218aac5ef8d2c",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Marsh Adder B is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Marsh Adder B is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Adder B → A) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b17-warrior#329": {
-   "fingerprint": "sha256:f6918579c6bccd341608796ce01e9ff8481e6519618718ccd227a0fdea054761",
+   "fingerprint": "sha256:85fb49570a098a2ca1fe61363511e1b47535d0c654212f3716d7cbe950bff570",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Marsh Adder B is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Marsh Adder B is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Adder B → A) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-mage#44": {
    "fingerprint": "sha256:cd8d26c1de49afb0da9791fd7ad140cad23a461f0fd8479500f07083fd1223bf",
@@ -287,34 +290,34 @@
    "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle D is at MEDIUM; Fan of Blades reaches SHORT at most and no movement was declared with it (step closer first)"
   },
   "b18-rogue#105": {
-   "fingerprint": "sha256:2c5809e91c5b130e499cfeef68f7c27f4e2045d5c929909fa7571f72e0a62641",
+   "fingerprint": "sha256:e2dec7fac037ebfe7f05e83136b9a3f9e9a85a1db08694df4c19665b3426c0ec",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle E is at MEDIUM; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle E is at MEDIUM; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Turtle E → B) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-rogue#107": {
-   "fingerprint": "sha256:f882fcba330034539d4f74444ca3a20d6146db2d8c854e8f45509abe8f0c42ff",
+   "fingerprint": "sha256:4240e7480a5ced642572f9bf015740edab92aa68992bb86151f293c9c5a70d5b",
    "category": "mechanical",
    "cause": "N5-open",
-   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.turtlebig_mossback MEDIUM→SHORT; Ablauf pc:move, mon.turtlebig_mossback:attack"
+   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.turtlebig_mossback MEDIUM→SHORT; Ablauf pc:move, mon.turtlebig_mossback:attack | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Giant Snapping Turtle E → Giant Snapping Turtle B) in encounter.combatants, encounter.log.change, encounter.log.attack_not_made, outcome.started.order, outcome.records.change; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-rogue#141": {
-   "fingerprint": "sha256:7a8f1d50ae2d46ef1ac7bb017e7cb5db3c4a5a2d0cff91251c303466825bd078",
+   "fingerprint": "sha256:7e1cedd2262dcf58e1610ac430e49ccc17abd7b6ad9a1592d1bf9c3b5f409a7d",
    "category": "mechanical",
    "cause": "N5-open",
-   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.creaturemillpond_turtles_1 MEDIUM→SHORT; Ablauf pc:move, mon.creaturemillpond_turtles_1:attack, mon.creaturemillpond_turtles_2:sprint, mon.creaturemillpond_turtles_3:sprint"
+   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.creaturemillpond_turtles_1 MEDIUM→SHORT; Ablauf pc:move, mon.creaturemillpond_turtles_1:attack, mon.creaturemillpond_turtles_2:sprint, mon.creaturemillpond_turtles_3:sprint | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Giant Snapping Turtle H → Giant Snapping Turtle C; Giant Snapping Turtle I → Giant Snapping Turtle D; Giant Snapping Turtle J → Giant Snapping Turtle E) in encounter.combatants, encounter.log.change, encounter.log.attack_not_made, outcome.started.order, outcome.records.change; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-rogue#173": {
-   "fingerprint": "sha256:c936e61992b6247f651b52aa3118e923bb8b4791bd5d31e264d528345cdca64b",
+   "fingerprint": "sha256:2ecf6e77cf978c491daed604bdd3cb3c95374f32b7379eddabb076baf82509b5",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle D is at MEDIUM; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle D is at MEDIUM; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Turtle D → A) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-rogue#177": {
-   "fingerprint": "sha256:dc7455a2c0671cd778e55ffc243bf2ea4460779f3ee1dd7a551493dde903d007",
+   "fingerprint": "sha256:330617d3976568bfd4be8ee01f9b775a24e7160b29032d3098fe7e6912aa1c51",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle D is at SHORT; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle D is at SHORT; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Turtle D → A) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-rogue#203": {
    "fingerprint": "sha256:d79fb490fd3e60f73824bfab0407dca3026b9d456884aa58ee7616bcc1167aab",
@@ -329,10 +332,10 @@
    "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.monturtlewake LONG→MEDIUM; Ablauf pc:move, mon.monturtlewake:sprint"
   },
   "b18-rogue#219": {
-   "fingerprint": "sha256:5a8dbd6f77027cef11665a021e3f26c87cef72b372fdb82ce48b2fee5b588cfb",
+   "fingerprint": "sha256:09d514acef7134253e61d3c7d250aeba5936c0fa702f3810d9f162e67da0c110",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle M is at LONG; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle M is at LONG; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Turtle M → B) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-rogue#221": {
    "fingerprint": "sha256:be1e51d6106cb380e660e44d1614269b675fa63972be7d947c8e68c30d3d98de",
@@ -341,10 +344,10 @@
    "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.monturtlewake LONG→MEDIUM; Ablauf pc:move, mon.monturtlewake:sprint"
   },
   "b18-rogue#225": {
-   "fingerprint": "sha256:103ea4062f16e3c55b50d4815d307d1c297ed7974a370e97a79df0bbbf2a7883",
+   "fingerprint": "sha256:62b3b65951cd8ab0c7406aa7d4c32145e3a8b5e5c3008499911b7423b95a61dc",
    "category": "mechanical",
    "cause": "N5-scene",
-   "reason": "N5 B (ENT-421): Erklärte Annäherung (Schritt näher + noch unerreichbarer Angriff) vor Kampfbeginn an ein unaufmerksames oder harmloses Ziel: Die Engine bucht den Schritt um ein Band als Szenenbewegung (scene.position). Der Angriff wird nicht gemacht und kostet nichts. Die Meldung nennt Ausgangsband, Ergebnis und Restreichweite (T1). Kein Kampfstart. Bisher wurde nichts gebucht. Fall: mon.monturtlewake MEDIUM→SHORT"
+   "reason": "N5 B (ENT-421): Erklärte Annäherung (Schritt näher + noch unerreichbarer Angriff) vor Kampfbeginn an ein unaufmerksames oder harmloses Ziel: Die Engine bucht den Schritt um ein Band als Szenenbewegung (scene.position). Der Angriff wird nicht gemacht und kostet nichts. Die Meldung nennt Ausgangsband, Ergebnis und Restreichweite (T1). Kein Kampfstart. Bisher wurde nichts gebucht. Fall: mon.monturtlewake MEDIUM→SHORT | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Turtle M → B) in outcome.approach.attack_not_made; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-rogue#230": {
    "fingerprint": "sha256:b903a9a03e9552658bf1833a105a5e9dfac6e542e1ad3fe833739851ba634a34",
@@ -353,10 +356,10 @@
    "reason": "T2 (ENT-421, §12.6): Ein Band, das die Engine mit seiner Nachricht in diesem Zug gebucht hat (sein Schritt, seine Annäherung oder die Positionen am Kampfende), bleibt bestehen. Die widersprechende Positionszeile des Extraktors für dieselbe Figur wird zum Snap „booked“; andere Figuren bewegen sich wie zuvor. Fall: the a second giant snapping turtle on the mo at SHORT: the band the engine booked with his message this turn stays"
   },
   "b18-rogue#239": {
-   "fingerprint": "sha256:d0da870636df937073c92d8d2f28056749b7b02ae094e5fc43cc3bc837fb522c",
+   "fingerprint": "sha256:80a5540769952995c4cc21b199488ecf07786f5c228214a1194e0b2809cb9d6d",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle L is at SHORT; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle L is at SHORT; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Turtle L → A) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-rogue#273": {
    "fingerprint": "sha256:8906fe260bfec9bda6a8bb7c742b3c42fd26a23fc4398c92cf6b790eabec268a",
@@ -365,10 +368,10 @@
    "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.creaturemillpondturtle1 MEDIUM→SHORT; Ablauf pc:move, mon.creaturemillpondturtle1:attack"
   },
   "b18-rogue#275": {
-   "fingerprint": "sha256:1ebb12ebb39b1c127f420b7ebb83ec5ab32a259a8d5a0c97556396105dd2f3db",
+   "fingerprint": "sha256:410821fb3bbd803d132cf3214b01a920b12f985d7e9d2c54ac14641f0c414e19",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle O is at LONG; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle O is at LONG; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Turtle O → A) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-rogue#278": {
    "fingerprint": "sha256:df365e68d01d1d564d0191f1c13ab5673d752c4598ce3af8fe520e8733d0d96c",
@@ -377,16 +380,16 @@
    "reason": "T2 (ENT-421, §12.6): Ein Band, das die Engine mit seiner Nachricht in diesem Zug gebucht hat (sein Schritt, seine Annäherung oder die Positionen am Kampfende), bleibt bestehen. Die widersprechende Positionszeile des Extraktors für dieselbe Figur wird zum Snap „booked“; andere Figuren bewegen sich wie zuvor. Fall: the a heavy turtle sitting motionless in the at SHORT: the band the engine booked with his message this turn stays"
   },
   "b18-rogue#297": {
-   "fingerprint": "sha256:e0c8051ee85ccc3fde18ca6350935a17e461895042db8e16f00f964e5fb9ece8",
+   "fingerprint": "sha256:bcf9ed751523e1ba7aac5c24849d90341251bb654d1dea57440999f621b326d0",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle Q is at SHORT; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle Q is at SHORT; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Turtle Q → C) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-rogue#299": {
-   "fingerprint": "sha256:aae2d2ebda81a8a574f484e8b340b7d79e7039ca3500ec6861c5e64afc3d1667",
+   "fingerprint": "sha256:26e7f481b4cb53dd1afcfcee7873bde1d5237de6c74b10f2c1de63a5093dfef4",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle Q is at SHORT; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle Q is at SHORT; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Turtle Q → C) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-rogue#385": {
    "fingerprint": "sha256:c71e3a232e36f29b076367f9bd2a9cdcfd04cf2efde3797964e7af7e07cc489f",
@@ -395,10 +398,10 @@
    "reason": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet. Fall: I lunge from the bank … Piercing Thrust (Long Lunge unbekannt); an SHORT → Kampfbeginn ohne Hinterhalt. Ersetzt die Annahme T1 aus Paket 2."
   },
   "b18-rogue#387": {
-   "fingerprint": "sha256:abfc08b32de96d059c319d3d2f95914868e0247af4cd8f797fe1629268bcb633",
+   "fingerprint": "sha256:4e6be48cc6fb1d56489d9975667721253a519f616d7de5b169df249e49a7e46b",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle S is at LONG; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle S is at LONG; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Turtle S → A) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-warrior#67": {
    "fingerprint": "sha256:036d9d849b2803eaf20487db0424d0bc9e3e8091b51588e578d91f9cc6cba6fe",
@@ -419,10 +422,10 @@
    "reason": "T2 (ENT-421, §12.6): Ein Band, das die Engine mit seiner Nachricht in diesem Zug gebucht hat (sein Schritt, seine Annäherung oder die Positionen am Kampfende), bleibt bestehen. Die widersprechende Positionszeile des Extraktors für dieselbe Figur wird zum Snap „booked“; andere Figuren bewegen sich wie zuvor. Fall: the low and broad in the shadow of a fallen  at SHORT: the band the engine booked with his message this turn stays"
   },
   "b18-warrior#117": {
-   "fingerprint": "sha256:dc0433165caacb78334978eeb50f01b8839ac58444562cd31317a8b8e0493766",
+   "fingerprint": "sha256:073b98f772bc57ee94029fee57317d543617631d87e64c1806b828a668ebfe14",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar C is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar C is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Boar C → A) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-warrior#119": {
    "fingerprint": "sha256:4635cec5aeaf45d93f24debdd454a0e1328bea09a21bcb306a22dd1345264fe1",
@@ -437,10 +440,10 @@
    "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.monquarry_boar_c LONG→MEDIUM; Ablauf pc:move, mon.monquarry_boar_c:sprint"
   },
   "b18-warrior#123": {
-   "fingerprint": "sha256:c51593fe4fd5b37e968e44eb2e68b8e5571e5db49ba5e87a81a7153a110798aa",
+   "fingerprint": "sha256:66dc1d22018f47da2af173c0d5a7f262465dd9fe4274de0db27279a6a369a8c3",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar D is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar D is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Boar D → B) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-warrior#141": {
    "fingerprint": "sha256:e3ff396827d34acaa0fd03e82c850e62834dbe3803d5ef562da3e6e820eefc23",
@@ -455,10 +458,10 @@
    "reason": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet. Fall: I rush the remaining distance … Basic Attack; MEDIUM → SHORT, Kampf eröffnet auf seinen Schritt, Angriff nicht gemacht (N5 B). Ersetzt die Annahme T1 aus Paket 2."
   },
   "b18-warrior#145": {
-   "fingerprint": "sha256:c7777c65119976173bc0563ad225f5d910e065e39673bc72882090cc5e09125c",
+   "fingerprint": "sha256:acad1e4b7a5b267ab1d0000c2f77d9c70d5e018f4836c50746d5c2724987293a",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar C is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar C is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Boar C → A) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-warrior#147": {
    "fingerprint": "sha256:506a05f062170530e8c671adff43044764a647c26d8c0c9c093ec9d441931f0d",
@@ -467,16 +470,16 @@
    "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.monquarry_boar_c MEDIUM→SHORT; Ablauf pc:move, mon.monquarry_boar_c:attack"
   },
   "b18-warrior#205": {
-   "fingerprint": "sha256:320c6cdcab0e2128e706bb2acfe34e8da017b8ddce7d31438e9814a726e1ade7",
+   "fingerprint": "sha256:48a300c411b99ded7e1a317d6112d77a187de76b32b64544933cec62c87aea08",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar E is at SHORT; Quick Slash reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar E is at SHORT; Quick Slash reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Boar E → A) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-warrior#209": {
-   "fingerprint": "sha256:fee61d8d1bd225b82054a6650f699f063c040b5707aa54a9711aebd4224af419",
+   "fingerprint": "sha256:ba08d862359daa9bd66e4316a0dd581d5a33ee96a69b54ae5b7c8230d8a067dc",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar E is at SHORT; Quick Slash reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar E is at SHORT; Quick Slash reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Boar E → A) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-warrior#265": {
    "fingerprint": "sha256:ac6af1d0c70c0a734119eaaf065a11cc5060ea26cba5f1075fd657f0a63e81cd",
@@ -491,16 +494,16 @@
    "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.boar_ferns LONG→MEDIUM; Ablauf pc:move, mon.boar_ferns:sprint"
   },
   "b18-warrior#269": {
-   "fingerprint": "sha256:ecdfc0960b98cfa8ecc867f2fb1a382a9be5190ddee2745b8f7177ddc02a9444",
+   "fingerprint": "sha256:3a9aa281ad48e367641c078ac1aee873605ecf11c538d05007ec1e99dcca27cb",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar N is at SHORT; Quick Slash reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar N is at SHORT; Quick Slash reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Boar N → I) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-warrior#271": {
-   "fingerprint": "sha256:f05b2d9046cf842f04db5cbbf7220faf71e780260d2cb41417a901b189460b77",
+   "fingerprint": "sha256:b12bdf06ceba59d8e477e0e9e0e7551891abd9e4459050d0da8e66957375f855",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar N is at SHORT; Quick Slash reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar N is at SHORT; Quick Slash reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Boar N → I) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-warrior#289": {
    "fingerprint": "sha256:e9c31afe6024d349950794d883b694405184a55454bed714a95c431a54c454aa",
@@ -527,34 +530,34 @@
    "reason": "N5 B im laufenden Kampf: Der erklärte Schritt näher ist sein regulärer Zug, der danach noch unerreichbare Angriff wird nicht gemacht und kostet nichts (attack_not_made mit Restreichweite); der Gegnerablauf bleibt regulär. Bisher wurde die ganze Phase abgelehnt. Fall: Tusked Quarry Boar O MEDIUM -> SHORT"
   },
   "b18-warrior#367": {
-   "fingerprint": "sha256:51682e25ae86c5f7bda2ec81a61f108418cd30051ee9a62f0fe0785146fdd86e",
+   "fingerprint": "sha256:8c589b65b712c3f0ef0405cf48f5cdacea9e8493c5a9dabe56e00fbc828cc860",
    "category": "mechanical",
    "cause": "T3-words",
-   "reason": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet. Fall: I rush from the bracken … Basic Attack; MEDIUM → SHORT als Szenenschritt, kein Kampfbeginn, Angriff nicht gemacht. Ersetzt die Annahme T1 aus Paket 2."
+   "reason": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet. Fall: I rush from the bracken … Basic Attack; MEDIUM → SHORT als Szenenschritt, kein Kampfbeginn, Angriff nicht gemacht. Ersetzt die Annahme T1 aus Paket 2. | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Boar V → L) in outcome.approach.attack_not_made; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-warrior#369": {
-   "fingerprint": "sha256:52e4677a9a90a0263c872b72a379d29302b42001e0cb88bade182bcebacfd4b4",
+   "fingerprint": "sha256:775c8727d9cb2a9222f0d07ce26b052f35520ae247a11c7786d4a1828e71e59e",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar V is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar V is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Boar V → L) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-warrior#379": {
-   "fingerprint": "sha256:af51adc81991837a02a33f42e4ff0a41053dd3ed9c0fc6645cfef36033ced1a5",
+   "fingerprint": "sha256:f47fb87d6f4dad067c3958a33e5cb27b09ac1383fc944f4cec6fcabbdc55e8b4",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar W is at LONG; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar W is at LONG; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Boar W → L) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-warrior#381": {
-   "fingerprint": "sha256:245d50671cd5f7a5f1e767bf9752810416abffa5c723124bcddef4c60a71102b",
+   "fingerprint": "sha256:ec336edd3e1ec5bbfefcd6e5458c577a2945d457c65421ff1f6fb08def1105f0",
    "category": "mechanical",
    "cause": "N5-scene",
-   "reason": "N5 B (ENT-421): Erklärte Annäherung (Schritt näher + noch unerreichbarer Angriff) vor Kampfbeginn an ein unaufmerksames oder harmloses Ziel: Die Engine bucht den Schritt um ein Band als Szenenbewegung (scene.position). Der Angriff wird nicht gemacht und kostet nichts. Die Meldung nennt Ausgangsband, Ergebnis und Restreichweite (T1). Kein Kampfstart. Bisher wurde nichts gebucht. Fall: mon.monboar_sow_oak_fold LONG→MEDIUM"
+   "reason": "N5 B (ENT-421): Erklärte Annäherung (Schritt näher + noch unerreichbarer Angriff) vor Kampfbeginn an ein unaufmerksames oder harmloses Ziel: Die Engine bucht den Schritt um ein Band als Szenenbewegung (scene.position). Der Angriff wird nicht gemacht und kostet nichts. Die Meldung nennt Ausgangsband, Ergebnis und Restreichweite (T1). Kein Kampfstart. Bisher wurde nichts gebucht. Fall: mon.monboar_sow_oak_fold LONG→MEDIUM | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Boar W → L) in outcome.approach.attack_not_made; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-warrior#393": {
-   "fingerprint": "sha256:b7b0080f7c77900ce6ed8cf496d62d77b85cbf9a34190720b73abfbae213de37",
+   "fingerprint": "sha256:356c6fa66ac1a54e57f6cfabfb58c0cae099c65e05b4bb974ef7726c2b1765bf",
    "category": "mechanical",
    "cause": "N5-scene",
-   "reason": "N5 B (ENT-421): Erklärte Annäherung (Schritt näher + noch unerreichbarer Angriff) vor Kampfbeginn an ein unaufmerksames oder harmloses Ziel: Die Engine bucht den Schritt um ein Band als Szenenbewegung (scene.position). Der Angriff wird nicht gemacht und kostet nichts. Die Meldung nennt Ausgangsband, Ergebnis und Restreichweite (T1). Kein Kampfstart. Bisher wurde nichts gebucht. Fall: mon.young_boar_oak_fold LONG→MEDIUM"
+   "reason": "N5 B (ENT-421): Erklärte Annäherung (Schritt näher + noch unerreichbarer Angriff) vor Kampfbeginn an ein unaufmerksames oder harmloses Ziel: Die Engine bucht den Schritt um ein Band als Szenenbewegung (scene.position). Der Angriff wird nicht gemacht und kostet nichts. Die Meldung nennt Ausgangsband, Ergebnis und Restreichweite (T1). Kein Kampfstart. Bisher wurde nichts gebucht. Fall: mon.young_boar_oak_fold LONG→MEDIUM | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Boar Z → O) in outcome.approach.attack_not_made; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-warrior#395": {
    "fingerprint": "sha256:a5058c2cfa5595409ee06810663cfedabaafa2fd3783eb45bef8b8226be272ad",
@@ -569,10 +572,10 @@
    "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.boar_sow_oak_fold MEDIUM→SHORT; Ablauf pc:move, mon.boar_sow_oak_fold:attack"
   },
   "b18-warrior#399": {
-   "fingerprint": "sha256:3dbdc863d2d15c238af45c5fa6fc4ac3054d2bfc58f492a0e9ad4db8b3104aea",
+   "fingerprint": "sha256:d530f6f3cf4bd9b2ae6247ccac51e89fcf28b6929041c0397992a1f56efcea21",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar Y is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar Y is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Boar Y → N) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b19-mage#21": {
    "fingerprint": "sha256:a2a66d5c55241b088450254a614798e9d83dca18cc5744472d92c2d588519321",
@@ -581,10 +584,10 @@
    "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Gaunt Wolf A is at LONG; Arcane Bolt reaches MEDIUM at most and no movement was declared with it (step closer first)"
   },
   "b19-mage#119": {
-   "fingerprint": "sha256:cbef53f5dfb0f44c07913782ef79d3d6ea174a63ea84f54fed867b54a6f25726",
+   "fingerprint": "sha256:16a02f63284a60ba61c19830f9ff273e5457c6dcb02dac92e027366f177246fd",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Otterhound F is at LONG; Arcane Wave reaches MEDIUM at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Otterhound F is at LONG; Arcane Wave reaches MEDIUM at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Otterhound F → B) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b19-rogue#25": {
    "fingerprint": "sha256:5b29f947ca836f8de61dac25b9241fc8a26a2967f846e0cfde5bc5ccb90bcb81",
@@ -611,16 +614,16 @@
    "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Wild Boar A is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
   },
   "b19-warrior#143": {
-   "fingerprint": "sha256:eb90cce741bbf615c4892a6322c6232d04f66e37a18ba2dc8fff9db77fdfd755",
+   "fingerprint": "sha256:39476e7d1ae7b49c55ff119c71f9dd5baa853e940a73786cbf9bfae2cbea23dc",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Wild Boar E is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Wild Boar E is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Boar E → B) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b19-warrior#233": {
-   "fingerprint": "sha256:cd77fa5925b87aa2758ea621f95555b357562a26f27f323547e4d5912c366381",
+   "fingerprint": "sha256:d927cf3a771cd0afd6c63940f2f8ba63599994e1cf6a6892a45c6e5bc5875218",
    "category": "mechanical",
    "cause": "T3-words",
-   "reason": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet. Fall: I rush the lone yearling … basic attack; MEDIUM → SHORT als Szenenschritt, kein Kampfbeginn, Angriff nicht gemacht. Ersetzt die Annahme T1 aus Paket 2."
+   "reason": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet. Fall: I rush the lone yearling … basic attack; MEDIUM → SHORT als Szenenschritt, kein Kampfbeginn, Angriff nicht gemacht. Ersetzt die Annahme T1 aus Paket 2. | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Yearling B → A) in outcome.approach.attack_not_made; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b19-warrior#275": {
    "fingerprint": "sha256:69997d95b6aa9c2a05c6284ba56c4ce87b62f8042d41eccc023b62ce568d8141",
@@ -647,10 +650,10 @@
    "reason": "T2 (ENT-421, §12.6): Ein Band, das die Engine mit seiner Nachricht in diesem Zug gebucht hat (sein Schritt, seine Annäherung oder die Positionen am Kampfende), bleibt bestehen. Die widersprechende Positionszeile des Extraktors für dieselbe Figur wird zum Snap „booked“; andere Figuren bewegen sich wie zuvor. Fall: the an old boar with one ear notched and rag at MEDIUM: the band the engine booked with his message this turn stays"
   },
   "b19-warrior#379": {
-   "fingerprint": "sha256:8ca3e118122f69f5651b3fd67f164ff7d6e58085ac0910b9c6044343d86a76ad",
+   "fingerprint": "sha256:7f3a68369f5f5e4557cbe1648f5a1668342bf45db0e5f6806d55e4db9ba5ae71",
    "category": "semantic",
    "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Wild Boar Q is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Wild Boar Q is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Boar Q → I) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b19-warrior#393": {
    "fingerprint": "sha256:4a93308fb381d892fddddb41cf2eaff6227ce57ba506dfe22752334a83511647",
@@ -1103,10 +1106,10 @@
    "reason": "T3 (ENT-421, Paket 6): Ein Wort für eine Bewegung in seiner Nachricht nennt keine Fähigkeit, die er nicht kennt („as the boar coils to charge“ ist die Bewegung des Tiers, nicht Warrior Charge). Der Planner-Angriff ohne Fähigkeit läuft als Grundangriff; bisher kam die Rückfrage nach der genannten, unbekannten Fähigkeit. Fall: I attack again … as the boar coils to charge; Grundangriff im laufenden Kampf statt Rückfrage nach „Charge“."
   },
   "b19-warrior#141": {
-   "fingerprint": "sha256:ace81bc66b2592ad7941bf120c32c7d5f9baf63b2d837c2f36667a2eabcaac5a",
+   "fingerprint": "sha256:a908900d1a79ca4b4ec12de42f28a843eb309d49a95a09d982179d34113d7ab6",
    "category": "mechanical",
    "cause": "MECH02-open",
-   "reason": "„I charge the last few paces and strike the sow with Cleave“ (aufmerksam, MEDIUM; T3 macht die Worte zu seinem Schritt): Kampfbeginn, die Sau schließt nach Initiative auf, Cleave wird gemacht; vorher (Paket 6, T3-area) not_executed mit „needs a valid target ENGAGED“."
+   "reason": "„I charge the last few paces and strike the sow with Cleave“ (aufmerksam, MEDIUM; T3 macht die Worte zu seinem Schritt): Kampfbeginn, die Sau schließt nach Initiative auf, Cleave wird gemacht; vorher (Paket 6, T3-area) not_executed mit „needs a valid target ENGAGED“. | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Wild Boar E → Wild Boar B) in encounter.combatants, outcome.started.order, outcome.board.labels; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b19-warrior#273": {
    "fingerprint": "sha256:88ef58b91d21f5243760c8951bc5ee9e4f08c85976e9dc8ddda8da06b76e4ec3",
@@ -1121,22 +1124,22 @@
    "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
   },
   "b17-warrior#95": {
-   "fingerprint": "sha256:086b2fe5e80e2896fbc2c87e0b4800fbb0f13c7925cab36776a0c97b2be2aad8",
+   "fingerprint": "sha256:7a556e5b7ede361e0f44e53b9232faea36640c358e37a4a235999a36f8936245",
    "category": "protocol",
    "cause": "MECH02-T1",
-   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite). | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Wolf E → B) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b17-warrior#105": {
-   "fingerprint": "sha256:3b3ab6f0efaf054c7c53563a2a91063a7d147684de9390ad90f9bd5528d34c54",
+   "fingerprint": "sha256:d4265a06abec23d4c56514b714bf84bbce123b5605df948545464f9ff8b08e1b",
    "category": "protocol",
    "cause": "MECH02-T1",
-   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite). | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Wolf F → B) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b17-warrior#107": {
-   "fingerprint": "sha256:d89c39d71bab733b7fe00e91320f3abb7bbecc809bf6b6097b816d8d734150aa",
+   "fingerprint": "sha256:4f4203f1de54ef08640e37c9c9d67a955dc1a578ee632fb174b429ac0011cdac",
    "category": "protocol",
    "cause": "MECH02-T1",
-   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite). | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Wolf F → B) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b17-warrior#163": {
    "fingerprint": "sha256:e8a4ba55cad88f16a4d7724b9c9cc61823c9bc9d1b7b2f38f72740910ce74466",
@@ -1145,16 +1148,16 @@
    "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
   },
   "b17-warrior#245": {
-   "fingerprint": "sha256:40ccec4ed4d4bfd321d8291c6e883e017c2b1753ca5bf8b76b778dcf5e9be8c1",
+   "fingerprint": "sha256:19394f86d5a2e4e94b3d29f3b07a2eb3ebc0e4799522514ad206c53f72b45ed9",
    "category": "protocol",
    "cause": "MECH02-T1",
-   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite). | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Boar B → A) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b17-warrior#247": {
-   "fingerprint": "sha256:44c88f34fe2da855fde3ce899bba92685046d8306a787f865c4261af288cf333",
+   "fingerprint": "sha256:830d50e9a85dddb583093520065aa27b9e3b6c112846f9b0eea077ab9e0e7d4a",
    "category": "protocol",
    "cause": "MECH02-T1",
-   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite). | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Boar B → A) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b17-warrior#275": {
    "fingerprint": "sha256:f03f220893e87b56261d334183716d24247d187fdce99cecd9517783e457ed25",
@@ -1163,52 +1166,52 @@
    "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
   },
   "b18-warrior#85": {
-   "fingerprint": "sha256:03c32f0062f4b9989740f6dcfb61e32b5f53467a4cffcdafead7e4540c5b7a5f",
+   "fingerprint": "sha256:8a792d2dc071180b93cbf144841041bb961e98e01a13a415cfa60ddceda218ec",
    "category": "protocol",
    "cause": "MECH02-T1",
-   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite). | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Boar B → A) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-warrior#139": {
-   "fingerprint": "sha256:e22a5dbc0e11b314be1bebd69ade8fc5f5bbe809a5b84ee70d471b326b97b4ad",
+   "fingerprint": "sha256:6a9086d4af5ca4778ee1aa3392b2b2e0b52fdcefdabc8d48e80bb3929a76a768",
    "category": "protocol",
    "cause": "MECH02-T1",
-   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite). | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Boar C → A) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-warrior#345": {
-   "fingerprint": "sha256:f77dc151f5cca9cd5304ba96d23cbdd55171e6e5a97b51f2f5ec0287a2adf64d",
+   "fingerprint": "sha256:27efffa8ec5b11e48f01049a827b29c223a634c4cb1640660fc5511c040d9dc3",
    "category": "protocol",
    "cause": "MECH02-T1",
-   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite). | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Boar P → I) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-warrior#347": {
-   "fingerprint": "sha256:9024b6c9e1f0d78986803528b06dd294daf67f6fc0dfd479ff29970b93eca526",
+   "fingerprint": "sha256:33eae60a0c58995a6a2e5a5c9ec2eccbae2f9f740a0396e6d4b1c877cd5da844",
    "category": "protocol",
    "cause": "MECH02-T1",
-   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite). | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Boar S → J) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-warrior#349": {
-   "fingerprint": "sha256:3c4ded57fd070965b2b6599bc168819002e7753c1269ca420525d9fb5e578777",
+   "fingerprint": "sha256:6b0ea8ef4c74ec48156b12bada7956ae5a391e5ddff42c833d69bfd27b2e9e69",
    "category": "protocol",
    "cause": "MECH02-T1",
-   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite). | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Boar S → J) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b19-warrior#97": {
-   "fingerprint": "sha256:b6f7d8bbbbc3212f060b32f5b03c0cbba8d7c44d68966341db6b96aa09ba1138",
+   "fingerprint": "sha256:bc188cb62b6206bce2a14afeef638ffe4f8945699c6fdb4636d91cdc40c2f70a",
    "category": "protocol",
    "cause": "MECH02-T1",
-   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite). | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Boar C → B) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b19-warrior#139": {
-   "fingerprint": "sha256:ba14a98aefa5e99afe4c93f0024c629ea24310747aaa9ff38c9a408c1bd889f6",
+   "fingerprint": "sha256:1eb1f8e9eadbd045cb0e4ababad4e500b761db75bd175fbc4601c6e3da3832b2",
    "category": "protocol",
    "cause": "MECH02-T1",
-   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite). | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Boar E → B) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b19-warrior#187": {
-   "fingerprint": "sha256:3085d2b6eaceb8bd3bd2883717d3fe08eaab66de526cbbb618814c33d197a3c2",
+   "fingerprint": "sha256:03bc17f0cb947c200ab685ac743ba1dd0b7930e808d02d950ef697b4324c6dc0",
    "category": "protocol",
    "cause": "MECH02-T1",
-   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite). | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Boar G → C) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b19-warrior#215": {
    "fingerprint": "sha256:433345578dcc794ff7b0c1c29535e85a5288bd33a1c97ed1a43b33f7f1adfaf6",
@@ -1217,16 +1220,16 @@
    "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
   },
   "b19-warrior#299": {
-   "fingerprint": "sha256:fce156b86f02271d24bddeae2b813362cc1008e754e5c1fef4c1ec55f955d01d",
+   "fingerprint": "sha256:bb84bd1d44f03e6333e3a013bb13c7bc8114a4a130d24dfc8fec9763e4254abd",
    "category": "protocol",
    "cause": "MECH02-T1",
-   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite). | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Boar M → H) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b19-warrior#377": {
-   "fingerprint": "sha256:04e4a406cef74a0edf058a5ab6c7d7a7bbee4ec125ea1a7ed744e5807e879157",
+   "fingerprint": "sha256:ce1132e6f30fc7b680df0143a46bfe577da64ccca58376b5b37290f613fa835f",
    "category": "protocol",
    "cause": "MECH02-T1",
-   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite). | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Sow C → A) in outcome.illegal; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-warrior#17": {
    "fingerprint": "sha256:1a76c6e21d72c7badaba5a44273a83b262520986c136fa45581d90eaa5fab0d3",
@@ -1295,10 +1298,10 @@
    "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
   },
   "b17-mage#141": {
-   "fingerprint": "sha256:06316c3119063e4a82fec60e3fab53ad179ad54f2a5227140feaff610169f44b",
+   "fingerprint": "sha256:b7f5369df30f26d6bce6d4cbb5800e471864f99a41221a7ffdcba6a7f2da044e",
    "category": "mechanical",
    "cause": "N3-YEAR-01",
-   "reason": "Brettlesung (zuvor nur Text, MECH01-board): Der Aushang „Cull the Half-starved Yearling Wolf at the Lowfields Crofts“ (Jagd auf Erwachsene) nennt die Art im Titel jung und wird abgelehnt; der Ersatz der Antwort füllt den Platz (Brett, Ort und Auftrag dieses Aushangs entfallen)."
+   "reason": "Brettlesung (zuvor nur Text, MECH01-board): Der Aushang „Cull the Half-starved Yearling Wolf at the Lowfields Crofts“ (Jagd auf Erwachsene) nennt die Art im Titel jung und wird abgelehnt; der Ersatz der Antwort füllt den Platz (Brett, Ort und Auftrag dieses Aushangs entfallen). | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B7: die fünf Primer-SHOP-Zeilen der Gilde entfallen beim erneuten Brettlesen (Bestand nicht in diesem Zug geöffnet); die Brettzeilen rücken nach (outcome.engine_lines); Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b17-rogue#5": {
    "fingerprint": "sha256:f337c0f8f63b8882397f53b994bff56d5413c78c93b7795d8993eb1d414709d4",
@@ -1307,16 +1310,16 @@
    "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
   },
   "b17-rogue#97": {
-   "fingerprint": "sha256:3265b99e014c4d9647d1cb508029e06a9f48919460bf2619a9ccfbe37de15fd2",
+   "fingerprint": "sha256:ccfb534fbeb83cfc68ba5f36d0ea3d50e7f8de00ede6222a7d0aa67c412efa8d",
    "category": "protocol",
    "cause": "MECH01-board",
-   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett). | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B7: die fünf Primer-SHOP-Zeilen der Gilde entfallen beim erneuten Brettlesen (Bestand nicht in diesem Zug geöffnet); die Brettzeilen rücken nach (outcome.engine_lines); Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b17-rogue#219": {
-   "fingerprint": "sha256:df01b73cf23960937aeca63c25ddf1ec3748104a9c8f3519391745050fbd0b71",
+   "fingerprint": "sha256:b8481565f8fa968d030f7bc879d556c39170efd625cb08346dd7410045fd1db6",
    "category": "protocol",
    "cause": "MECH01-board",
-   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett). | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B6: die Räumung der in diesem Zyklus schon geräumten Ebene nennt am Brett den Zyklus und die Erneuerung (outcome.actions, outcome.engine_lines); Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b17-warrior#11": {
    "fingerprint": "sha256:3ac037661f57e3da96763763fd6b0800bb6d2e3ca73b05a017a3b81026ed36af",
@@ -1325,16 +1328,16 @@
    "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
   },
   "b17-warrior#25": {
-   "fingerprint": "sha256:60402e1c24d5c1723f4218b937ad1296f6a6c90221a146169971e0dbd325c01b",
+   "fingerprint": "sha256:436eed4d21476f4e9536df9b11737b8eb764daa21578a8f3ec95ae5f1b3d763d",
    "category": "protocol",
    "cause": "MECH01-board",
-   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett). | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B7: die fünf Primer-SHOP-Zeilen der Gilde entfallen beim erneuten Brettlesen (Bestand nicht in diesem Zug geöffnet); die Brettzeilen rücken nach (outcome.engine_lines); Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b17-warrior#135": {
-   "fingerprint": "sha256:438ba84dd974b750e4016fa85c2268b281b61c1bf8b52326ff29b22fcf8a8bce",
+   "fingerprint": "sha256:e3803ae055ebdab054b6a5319a3d02c8ffee2ff74ec7f190896a5bf46482fbc6",
    "category": "protocol",
    "cause": "MECH01-board",
-   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett). | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B7: die fünf Primer-SHOP-Zeilen der Gilde entfallen beim erneuten Brettlesen (Bestand nicht in diesem Zug geöffnet); die Brettzeilen rücken nach (outcome.engine_lines); Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b17-warrior#159": {
    "fingerprint": "sha256:c487899c96f32d3553753cc0907a00f64817d1196e7d1724ee62d0110d3d6f48",
@@ -1349,16 +1352,16 @@
    "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
   },
   "b17-warrior#261": {
-   "fingerprint": "sha256:762de03d569a45177fb2b108cfc48c470d11e2eb6d32fabd6a4e556398d1d3b6",
+   "fingerprint": "sha256:97ece140f802b22ebb017869de6115a705049f50643eddc2ed46e258d2c50d0d",
    "category": "protocol",
    "cause": "MECH01-board",
-   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett). | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 82 (travel, Bruchteil 3000); alle übrigen Ereignisse gleich."
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett). | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 82 (travel, Bruchteil 3000); alle übrigen Ereignisse gleich. | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B7: die fünf Primer-SHOP-Zeilen der Gilde entfallen beim erneuten Brettlesen (Bestand nicht in diesem Zug geöffnet); die Brettzeilen rücken nach (outcome.engine_lines); Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b17-warrior#295": {
-   "fingerprint": "sha256:d33c3287a04cf8a1a3e7541a8fb2b64b5c64ce458d46e609e4e026029c994a65",
+   "fingerprint": "sha256:2487b69ff33ec27d1ccedd52d857b0092688b595e0dcbd31cef74dc42c3e87d4",
    "category": "protocol",
    "cause": "MECH01-board",
-   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett). | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 62 (travel, Bruchteil 3000); alle übrigen Ereignisse gleich."
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett). | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 62 (travel, Bruchteil 3000); alle übrigen Ereignisse gleich. | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B7: die fünf Primer-SHOP-Zeilen der Gilde entfallen beim erneuten Brettlesen (Bestand nicht in diesem Zug geöffnet); die Brettzeilen rücken nach (outcome.engine_lines); Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b18-mage#7": {
    "fingerprint": "sha256:94357656833248f16370964453541b1c7bf1bbad25bf01e61989fd436e88d5cd",
@@ -1415,10 +1418,10 @@
    "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett). Nutzertest D1: „register with the clerk for 20 gold“ liefert der Planer als Anmeldung ohne Zahlungsschritt; zusätzlich zur bisherigen Abnahme eine Registrierungskarte über 20 gold, nichts gebucht (wie zuvor nicht direkt angemeldet)."
   },
   "b19-warrior#171": {
-   "fingerprint": "sha256:a11b42f4f1854b2eb625695545e1519568248bb917e8a81d2fd87936a5c68748",
+   "fingerprint": "sha256:fbfc126c0d681f7688dcabbe285a8e7767c03ecdd5206222e3fcd907780219cf",
    "category": "protocol",
    "cause": "MECH01-board",
-   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett). | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B7: die fünf Primer-SHOP-Zeilen der Gilde entfallen beim erneuten Brettlesen (Bestand nicht in diesem Zug geöffnet); die Brettzeilen rücken nach (outcome.engine_lines); Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b19-warrior#351": {
    "fingerprint": "sha256:ef359b776760f4fe989dfcfd47cb03edcfaa78da2d6f39b47f1cd5bff8999e08",
@@ -1703,16 +1706,16 @@
    "reason": "Einzige Abweichung (geprüft, 2 Ereignisse): entity.updated left von mon.boar_sow_a, mon.boar_sow_b an loc.the_reed_beds_along_the_near_channel trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01). | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 82 (travel); alle übrigen Ereignisse gleich."
   },
   "b16-rogue-sale#49": {
-   "fingerprint": "sha256:a8d52c79d76c62eb2599323893e5b58a302f7e7a05c156c1913b8bb488be45fc",
+   "fingerprint": "sha256:b49e1177b98f74d2119792e3d46a13949867e945efc517a93efcfa69ff151cce",
    "category": "mechanical",
    "cause": "N10-02-INIT",
-   "reason": "Geprüft: Alaric AGI 11, PER 8: Initiative 16 → 15; der Otterhound B (direkte Initiative) handelt nun vor ihm. Er wartet (hold), Alaric tritt näher und trifft mit Razor Cut; geänderte Würfelfolge: Alaric 57 statt 58 HP, Otterhound 21 statt 22 HP, Kampfprotokoll und Ergebnisdatensatz entsprechend. Gleicher Kampf, gleiche Gegner, gleiche Aktionen; keine weitere Ausgabe verändert."
+   "reason": "Geprüft: Alaric AGI 11, PER 8: Initiative 16 → 15; der Otterhound B (direkte Initiative) handelt nun vor ihm. Er wartet (hold), Alaric tritt näher und trifft mit Razor Cut; geänderte Würfelfolge: Alaric 57 statt 58 HP, Otterhound 21 statt 22 HP, Kampfprotokoll und Ergebnisdatensatz entsprechend. Gleicher Kampf, gleiche Gegner, gleiche Aktionen; keine weitere Ausgabe verändert. | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Otterhound B → Otterhound A) in encounter.combatants, outcome.started.order, outcome.board.labels; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b16-rogue-sale#59": {
-   "fingerprint": "sha256:38143b364bf6b3e5296034e024009de76e9cff305e81f29a46649cedcdbd2ad2",
+   "fingerprint": "sha256:7979b821f745ef327b8f903566a97cc4f917475210f883309d57276816696b9b",
    "category": "mechanical",
    "cause": "N10-02-INIT",
-   "reason": "Geprüft (2 Felder): Alarics gespeicherte Initiative 21 → 20 im Kampfbeginn und in der Reihenfolgetafel des Ergebnisses; Reihenfolge, Würfel, Verlauf und alle übrigen Ausgaben unverändert."
+   "reason": "Geprüft (2 Felder): Alarics gespeicherte Initiative 21 → 20 im Kampfbeginn und in der Reihenfolgetafel des Ergebnisses; Reihenfolge, Würfel, Verlauf und alle übrigen Ausgaben unverändert. | User30 .289 AP5 (14.12.2026): Fingerabdruck erneuert – B3: nur Buchstaben der Bezeichnungen (Otterhound D → Otterhound C; Otterhound C → Otterhound B) in encounter.combatants, encounter.log.change, outcome.started.order, outcome.records.change, outcome.board.labels; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify)."
   },
   "b16-rogue-sale#16": {
    "fingerprint": "sha256:3f1e107c39e8bd4450538cd24ad1b3efac0abbb4306ba6f7c34b4233c5a99a91",
@@ -2853,7 +2856,163 @@
    "category": "semantic",
    "cause": "U29-P22",
    "reason": "User29 P22 (13.12.2026). Geprüft gegen den AP7-Stand 718f94ef: die Erinnerung m.t89.m210.d9_5.1 behält ihren ersten Satz („Hedwin introduced {pc} to Bram as the one who killed the big boar“) und die Korrektur „The engine's fights have killed none …“ entfällt; sonst gleich. Am AP0-Stand nicht offen."
+  },
+  "b17-mage#43": {
+   "fingerprint": "sha256:ee4257209f0dd788e4b8fbcbdc7729bc7bd52a9999c521c1b66ba4cd1f281bd5",
+   "category": "protocol",
+   "cause": "U30-B3-LETTERS",
+   "reason": "User30 .289 AP5 (14.12.2026). B3: nur Buchstaben der Bezeichnungen (Fen Adder C → Fen Adder A) in encounter.combatants, reason, outcome.started.order, outcome.board.labels; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify). Am AP0-Stand gleich der Referenz."
+  },
+  "b17-mage#49": {
+   "fingerprint": "sha256:591714a8932afbad93594c8f2b480222c23dbbd33e1cf56632982eb5c9608ae1",
+   "category": "protocol",
+   "cause": "U30-B3-LETTERS",
+   "reason": "User30 .289 AP5 (14.12.2026). B3: nur Buchstaben der Bezeichnungen (Fen Adder D → Fen Adder A) in encounter.combatants, reason, outcome.started.order, outcome.board.labels; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify). Am AP0-Stand gleich der Referenz."
+  },
+  "b17-mage#63": {
+   "fingerprint": "sha256:644aded8d7122b8e1da365475bea5b9b86dcef20f080963764589e0faf6df7f9",
+   "category": "protocol",
+   "cause": "U30-B3-LETTERS",
+   "reason": "User30 .289 AP5 (14.12.2026). B3: nur Buchstaben der Bezeichnungen (Fen Adder E → Fen Adder A) in encounter.combatants, reason, outcome.started.order, outcome.board.labels; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify). Am AP0-Stand gleich der Referenz."
+  },
+  "b17-mage#79": {
+   "fingerprint": "sha256:ef28f6c4bbc72504c79b73212259ac30cde5b5f06376528fa158cc15afb61e7a",
+   "category": "protocol",
+   "cause": "U30-B3-LETTERS",
+   "reason": "User30 .289 AP5 (14.12.2026). B3: nur Buchstaben der Bezeichnungen (Half-Starved Yearling Wolf B → Half-Starved Yearling Wolf A) in encounter.combatants, reason, outcome.started.order, outcome.board.labels; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify). Am AP0-Stand gleich der Referenz."
+  },
+  "b17-mage#93": {
+   "fingerprint": "sha256:b0e89de14d9a09ed2f13a0130136bd9edbbdddb79f3b1b95c760d9e5a04f1846",
+   "category": "protocol",
+   "cause": "U30-B3-LETTERS",
+   "reason": "User30 .289 AP5 (14.12.2026). B3: nur Buchstaben der Bezeichnungen (Fen Adder F → Fen Adder A) in encounter.combatants, reason, outcome.started.order, outcome.board.labels; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify). Am AP0-Stand gleich der Referenz."
+  },
+  "b17-mage#107": {
+   "fingerprint": "sha256:82db589a10d078a564c0e8339b7f1ca634873c2c5ad9914362949134695f17a7",
+   "category": "protocol",
+   "cause": "U30-B3-LETTERS",
+   "reason": "User30 .289 AP5 (14.12.2026). B3: nur Buchstaben der Bezeichnungen (Fen Adder G → Fen Adder A) in encounter.combatants, reason, outcome.started.order, outcome.board.labels; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify). Am AP0-Stand gleich der Referenz."
+  },
+  "b17-mage#125": {
+   "fingerprint": "sha256:cb6bf5cf431916c086c6276a25f2fe06b05d0d2ea7b227b86d5f94b0e5d140ec",
+   "category": "protocol",
+   "cause": "U30-B3-LETTERS",
+   "reason": "User30 .289 AP5 (14.12.2026). B3: nur Buchstaben der Bezeichnungen (Fen Adder H → Fen Adder A) in encounter.combatants, reason, outcome.started.order, outcome.board.labels; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify). Am AP0-Stand gleich der Referenz."
+  },
+  "b17-mage#131": {
+   "fingerprint": "sha256:2631e6332c567188f0841c02ea81c9c2cd92eac26b7aedea8ad1894a34ee3efc",
+   "category": "protocol",
+   "cause": "U30-B3-LETTERS",
+   "reason": "User30 .289 AP5 (14.12.2026). B3: nur Buchstaben der Bezeichnungen (Fen Adder I → Fen Adder B) in encounter.combatants, reason, outcome.started.order, outcome.board.labels; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify). Am AP0-Stand gleich der Referenz."
+  },
+  "b17-mage#135": {
+   "fingerprint": "sha256:4c184edf6ecad2f80a185d0516f0ec601bdf1f36e9022dc11a3d08245ba5ded9",
+   "category": "protocol",
+   "cause": "U30-B3-LETTERS",
+   "reason": "User30 .289 AP5 (14.12.2026). B3: nur Buchstaben der Bezeichnungen (Fen Adder J → Fen Adder C) in encounter.combatants, reason, outcome.started.order, outcome.board.labels; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify). Am AP0-Stand gleich der Referenz."
+  },
+  "b17-mage#189": {
+   "fingerprint": "sha256:3bc6d4b120fb905e484c6b6d58b5c1740894c02a71d55b73f93a52ed848911f5",
+   "category": "mechanical",
+   "cause": "U30-B3-LETTERS",
+   "reason": "User30 .289 AP5 (14.12.2026). B3: nur Buchstaben der Bezeichnungen (Quarry Gnoll G → Quarry Gnoll C; Quarry Gnoll H → Quarry Gnoll D) in encounter.combatants, encounter.log.change, outcome.started.order, outcome.records.change, outcome.board.labels; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify). Am AP0-Stand gleich der Referenz."
+  },
+  "b17-rogue#117": {
+   "fingerprint": "sha256:6a47e51a4035d2560e48784961eb8f6ac14538f18dbb3cea8617299faa605b00",
+   "category": "protocol",
+   "cause": "U30-B7-PRIMER",
+   "reason": "User30 .289 AP5 (14.12.2026). B7: die fünf Primer-SHOP-Zeilen der Gilde entfallen beim erneuten Brettlesen (Bestand nicht in diesem Zug geöffnet); die Brettzeilen rücken nach (outcome.engine_lines); Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify). Am AP0-Stand gleich der Referenz."
+  },
+  "b17-rogue#157": {
+   "fingerprint": "sha256:845a4ee19b61b107d92449136153090e7554b223210bdee865328f9235f46122",
+   "category": "protocol",
+   "cause": "U30-B7-PRIMER",
+   "reason": "User30 .289 AP5 (14.12.2026). B7: die fünf Primer-SHOP-Zeilen der Gilde entfallen beim erneuten Brettlesen (Bestand nicht in diesem Zug geöffnet); die Brettzeilen rücken nach (outcome.engine_lines); Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify). Am AP0-Stand gleich der Referenz."
+  },
+  "b17-warrior#97": {
+   "fingerprint": "sha256:3af029c95b61857fca47bb5cd01500efa65df91a92f18f3a3dc7617439564a7c",
+   "category": "mechanical",
+   "cause": "U30-B3-LETTERS",
+   "reason": "User30 .289 AP5 (14.12.2026). B3: nur Buchstaben der Bezeichnungen (Wolf E → Wolf B) in encounter.combatants, outcome.started.order, outcome.board.labels; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify). Am AP0-Stand gleich der Referenz."
+  },
+  "b17-warrior#109": {
+   "fingerprint": "sha256:6c95d4fd770f3567e5295c5210f939a0e75a2911f72965e9442aa4ddcc1f7fbd",
+   "category": "protocol",
+   "cause": "U30-B3-LETTERS",
+   "reason": "User30 .289 AP5 (14.12.2026). B3: nur Buchstaben der Bezeichnungen (Wolf F → Wolf B) in encounter.combatants, reason, outcome.started.order, outcome.board.labels; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify). Am AP0-Stand gleich der Referenz."
+  },
+  "b19-mage#31": {
+   "fingerprint": "sha256:2cb0dbb8c01cc3be0583c41a6fc8530cf016c4a9848667c852090192495153a6",
+   "category": "protocol",
+   "cause": "U30-B3-LETTERS",
+   "reason": "User30 .289 AP5 (14.12.2026). B3: nur Buchstaben der Bezeichnungen (Gaunt Wolf B → Gaunt Wolf A) in encounter.combatants, reason, outcome.started.order, outcome.board.labels; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify). Am AP0-Stand gleich der Referenz."
+  },
+  "b19-mage#47": {
+   "fingerprint": "sha256:3ac4370c64f051e0a4d56e48a0c14cf83f28cd69d9858c9b3a2358ca8b09e8eb",
+   "category": "protocol",
+   "cause": "U30-B7-PRIMER",
+   "reason": "User30 .289 AP5 (14.12.2026). B7: die fünf Primer-SHOP-Zeilen der Gilde entfallen beim erneuten Brettlesen (Bestand nicht in diesem Zug geöffnet); die Brettzeilen rücken nach (outcome.engine_lines); Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify). Am AP0-Stand gleich der Referenz."
+  },
+  "b19-mage#67": {
+   "fingerprint": "sha256:d23aa2ff123f9b5ccca57eddc148afdca9dce3c58d0e16542a3755656e0c7142",
+   "category": "protocol",
+   "cause": "U30-B3-LETTERS",
+   "reason": "User30 .289 AP5 (14.12.2026). B3: nur Buchstaben der Bezeichnungen (Otterhound B → Otterhound A) in encounter.combatants, reason, outcome.started.order, outcome.board.labels; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify). Am AP0-Stand gleich der Referenz."
+  },
+  "b19-mage#73": {
+   "fingerprint": "sha256:6b057aceb8ab240a2fb22fe5b1c253ed79b3fd9e5adcba27145bd1c833b8229d",
+   "category": "protocol",
+   "cause": "U30-B3-LETTERS",
+   "reason": "User30 .289 AP5 (14.12.2026). B3: nur Buchstaben der Bezeichnungen (Otterhound C → Otterhound A) in encounter.combatants, reason, outcome.started.order, outcome.board.labels; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify). Am AP0-Stand gleich der Referenz."
+  },
+  "b19-mage#89": {
+   "fingerprint": "sha256:44ec072a304e979e33707b9ceac4332ccc709ae3b0a3b67f9760e4fa496f4460",
+   "category": "mechanical",
+   "cause": "U30-B3-LETTERS",
+   "reason": "User30 .289 AP5 (14.12.2026). B3: nur Buchstaben der Bezeichnungen (Otterhound E → Otterhound B) in encounter.combatants, outcome.started.order, outcome.board.labels; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify). Am AP0-Stand gleich der Referenz."
+  },
+  "b19-mage#123": {
+   "fingerprint": "sha256:0adcd87754606dd1c40e5788efb4bbd7b76294b7851de85ab1db29b7c9bfbe4f",
+   "category": "mechanical",
+   "cause": "U30-B3-LETTERS",
+   "reason": "User30 .289 AP5 (14.12.2026). B3: nur Buchstaben der Bezeichnungen (Otterhound F → Otterhound B) in encounter.combatants, outcome.started.order, outcome.board.labels; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify). Am AP0-Stand gleich der Referenz."
+  },
+  "b19-mage#185": {
+   "fingerprint": "sha256:8787b223ac633385ee07cb31256fab78693653472c31380987230eae5e115c0f",
+   "category": "mechanical",
+   "cause": "U30-B3-LETTERS",
+   "reason": "User30 .289 AP5 (14.12.2026). B3: nur Buchstaben der Bezeichnungen (Otterhound G → Otterhound B; Otterhound H → Otterhound C) in encounter.combatants, outcome.started.order, outcome.board.labels; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify). Am AP0-Stand gleich der Referenz."
+  },
+  "b19-warrior#41": {
+   "fingerprint": "sha256:71021e57c074e873c0a318d372b6e0876bd832abd36d01f31d0c016086d8a724",
+   "category": "protocol",
+   "cause": "U30-B7-PRIMER",
+   "reason": "User30 .289 AP5 (14.12.2026). B7: die fünf Primer-SHOP-Zeilen der Gilde entfallen beim erneuten Brettlesen (Bestand nicht in diesem Zug geöffnet); die Brettzeilen rücken nach (outcome.engine_lines); Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify). Am AP0-Stand gleich der Referenz."
+  },
+  "b19-warrior#99": {
+   "fingerprint": "sha256:ef8a9635f6e1629653254f338f58209c0009b4f0062baea7239e7431c6946f8a",
+   "category": "mechanical",
+   "cause": "U30-B3-LETTERS",
+   "reason": "User30 .289 AP5 (14.12.2026). B3: nur Buchstaben der Bezeichnungen (Wild Boar C → Wild Boar B) in encounter.combatants, encounter.log.move.change, outcome.started.order, outcome.records.move.change, outcome.board.labels; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify). Am AP0-Stand gleich der Referenz."
+  },
+  "b19-warrior#119": {
+   "fingerprint": "sha256:0a5a44d410ea01d42360d3b7b3503da6579b4fb1a2f3ded8000de4a6d85060b9",
+   "category": "mechanical",
+   "cause": "U30-B3-LETTERS",
+   "reason": "User30 .289 AP5 (14.12.2026). B3: nur Buchstaben der Bezeichnungen (Wild Boar D → Wild Boar B) in encounter.combatants, outcome.started.order, outcome.board.labels; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify). Am AP0-Stand gleich der Referenz."
+  },
+  "b19-warrior#145": {
+   "fingerprint": "sha256:67be3aa223645ee331da81be2d1c79c198a1f728070ba0c9989e106ea66454ae",
+   "category": "mechanical",
+   "cause": "U30-B3-LETTERS",
+   "reason": "User30 .289 AP5 (14.12.2026). B3: nur Buchstaben der Bezeichnungen (Wild Boar E → Wild Boar B) in encounter.combatants, outcome.started.order, outcome.board.labels; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify). Am AP0-Stand gleich der Referenz."
+  },
+  "b19-warrior#189": {
+   "fingerprint": "sha256:7f68165facb49e09688200402d3464fba6f1216f5033c3f22f1f55e2ec3e0f74",
+   "category": "mechanical",
+   "cause": "U30-B3-LETTERS",
+   "reason": "User30 .289 AP5 (14.12.2026). B3: nur Buchstaben der Bezeichnungen (Wild Boar G → Wild Boar C) in encounter.combatants, encounter.log.change, outcome.started.order, outcome.records.change, outcome.board.labels; Welt sonst gleich. Geprüft gegen den AP0-Stand a4274641 (Blattvergleich, tools: replay detail/classify). Am AP0-Stand gleich der Referenz."
   }
  },
- "engine": "4.3.0-c.6.6.288"
+ "engine": "4.3.0-c.6.6.289"
 }

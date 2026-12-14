@@ -38,6 +38,9 @@
 // checks of campaign279 have no panel to read (seen in two runs of .282, as possible in .281). Seed 11 gives three
 // (computed offline with the engine's own draw: tests/v4/harness.js, the walk to the Catacombs).
 // (Mock answers of the base run; the seed pin below.)
+//
+// .289 (User30-Korrekturpatch): B4, the travel cards sent through the panel post his natural sentence (no German card
+// label); AP6, the test setting "XP-Multiplikator neuer Kampagnen" stands at 1 and this campaign keeps no factor.
 import fs from 'node:fs';
 import { campaignBaseSmoke } from './campaign_base_smoke.mjs';
 import { openPane, closePane } from './hub_helpers.mjs';
@@ -169,6 +172,26 @@ async function afterRevision(h) {
     checks.editSavedAndReloaded = sameMech(played, loaded) && loaded.length === played.length && loaded.events === played.events && loaded.input.mes === EDITED && !loaded.input.unplayed
         && loaded.last.mes === played.last.mes && loaded.last.swipe === played.last.swipe && !loaded.last.inactive && loaded.errors === 0 && loaded.verify === true;
     await u29AfterRevision(h);
+    await u30AfterRevision(h);
+}
+
+// ------------------------------------------------------------------ User30 .289: short hooks
+/**
+ * B4 (C30-10): the travel cards this run sent through the panel (to the Guild hall, into the Catacombs) were posted as his
+ * natural sentence, without the German label of the card ("I head for Weiter nach …"). AP6: the test setting of the XP
+ * multiplier is in the settings at 1, and this campaign, started with it, keeps no factor (its XP as the product's).
+ */
+async function u30AfterRevision(h) {
+    const { page, base, checks, notes } = h;
+    const sent = await page.evaluate(() => SillyTavern.getContext().chat.filter((m) => m.is_user && m.extra?.avereth_action_input?.selection?.kind === 'go')
+        .map((m) => ({ mes: m.mes, label: m.extra.avereth_action_input.selection.label || null })));
+    notes.u30Travel = sent;
+    const german = /\b(?:Weiter|Zum|Zur|Zurück|Eintreten|Ausgang|unerkundet|Hinab|Hinaus|Tor|nach)\b/;
+    checks.u30B4TravelSentence = sent.length >= 2 && sent.every((m) => !german.test(m.mes))
+        && sent.some((m) => /^I head for Adventurers' Guild hall, Alderwatch\.$/.test(m.mes)) && sent.some((m) => /^I enter Old Crown Catacombs\.$/.test(m.mes));
+    const xp = await folded(page, base, "const e = (c.chat[0]?.extra?.avereth?.events || []).find((x) => x.t === 'campaign.started'); const el = document.getElementById('avereth_xp_multiplier'); return { field: el ? el.value : null, setting: c.extensionSettings?.avereth?.xpMultiplier ?? null, recorded: e ? ('xp_multiplier' in e.d) : null, meta: s.meta.xp_multiplier ?? null };");
+    notes.u30Xp = xp;
+    checks.u30Ap6XpSettingDefault = xp.field === '1' && xp.setting === 1 && xp.recorded === false && xp.meta === null;
 }
 
 // ------------------------------------------------------------------ User29 (Fachplan §9.3 item 2): short hooks

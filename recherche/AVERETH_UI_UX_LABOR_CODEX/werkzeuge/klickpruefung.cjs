@@ -142,6 +142,11 @@ const only = process.argv[2] ? process.argv[2].split(',') : null;
     await S('t_aufstieg');
     const pv = await ev(() => document.querySelector('.ceremony').innerText.replace(/\n+/g, ' | ').slice(0, 500));
     await p.click('#uassign');
+    assert.ok(await p.isDisabled('#uassign'));
+    assert.equal(await ev(()=>Object.keys(AV.Aufstieg.add).length),0);
+    const count=await ev(()=>AV.chat.length);
+    await ev(()=>AV.Aufstieg.assign());
+    assert.equal(await ev(()=>AV.chat.length),count);
     return { pv, stats: await ev(() => AV.state.entities.pc.sheet.stats), free: await ev(() => AV.view.growth.free), narr: await ev(() => document.querySelector('#narr').innerText.slice(0, 200)) };
   };
   T.eklasse = async () => {
@@ -149,6 +154,7 @@ const only = process.argv[2] ? process.argv[2].split(',') : null;
     await p.click('[data-open="aufstieg"]');
     await S('t_eklasse');
     await p.click('.ceremony .choice[data-dev="class.e.arcane"]');
+    assert.ok(await ev(()=>!!document.querySelector('.ceremony') && (AV.settings.anim==='voll' || !document.querySelector('.flash'))));
     return { cls: await ev(() => AV.view.status.cls), offers: await ev(() => AV.view.growth.offers.map((o) => o.name)), last: await ev(() => AV.last.events.map((e) => e.t).join(',')) };
   };
   T.rast = async () => {

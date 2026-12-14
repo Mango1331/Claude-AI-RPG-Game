@@ -2,7 +2,14 @@
   "results": {
     "route": "5 → 19, Gilde, Auftrag, Überfall, Stufe 2",
     "audio": "zwei Demokanäle gestartet und gestoppt",
-    "battle": "Fläche, Handel, Heilung, Animation aus, Party und Jagd"
+    "battle": "Fläche, Handel, Heilung, Animation aus, Party und Jagd",
+    "sicht": {
+      "same": true,
+      "targets": 3,
+      "animated": true,
+      "clean": true
+    },
+    "helferLayout": true
   },
   "sizes": [
     {

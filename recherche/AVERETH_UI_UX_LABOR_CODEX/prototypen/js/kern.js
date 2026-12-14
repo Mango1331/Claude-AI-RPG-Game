@@ -1,9 +1,9 @@
 // Avereth Phase-2-Prototyp "Spielfläche": Kern (Engine-Start, Spielstand, Rahmen, Erzählung, Aktionsleiste, Schalter).
 //
 // Woher die Daten kommen:
-// - Alles, was angezeigt wird, kommt aus der echten Engine .289 (engine/avereth_engine_289.js), die den
+// - Mechanische Werte kommen aus der echten Engine .289 (engine/avereth_engine_289.js), die den
 //   aufgezeichneten Chat faltet (engine/chats.js).
-// - Jede Aktion läuft über den echten HUD-Pfad der Engine. Das Ergebnis lebt nur in der Chatkopie dieses Tabs, nichts
+// - Eigene Aktionen nutzen den HUD- oder Befehlspfad, Aufzeichnungen die archivierten Ereignisse. Das Ergebnis lebt nur in der Chatkopie dieses Tabs, nichts
 //   wird gespeichert.
 // - Es gibt keinen Modellaufruf: Wo die Engine ein Modell bräuchte, sagt der Prototyp das.
 // - Gemalte Bühnenbilder und Silhouetten sind Platzhalter (Demo).
@@ -67,7 +67,7 @@
     if (AV.busy) return;
     $('#right').classList.remove('drawer');
     if (AV.Kampf) Object.assign(AV.Kampf,{sel:null,minor:null,pre:false,snap:null,playing:false});
-    $('.victory')?.remove(); $('#say').value = '';
+    $('.toast')?.remove(); $('.victory')?.remove(); $('#say').value = '';
     $('#fx').replaceChildren();
     const sc = SCENES.find((s) => s.key === key) || SCENES[0];
     AV.scene = sc;
@@ -371,7 +371,7 @@
     const prev = AV.ui.mode;
     AV.ui.mode = mode;
     document.body.dataset.mode = mode;
-    if (!quiet && prev !== mode && AV.settings.layout === 'modus') { const w = h('<div class="modeswipe"></div>'); $('#stage').append(w); setTimeout(() => w.remove(), 1000); }
+    if (!quiet && prev !== mode && AV.settings.anim==='voll' && AV.settings.layout === 'modus') { const w = h('<div class="modeswipe"></div>'); $('#stage').append(w); setTimeout(() => w.remove(), 1000); }
     AV.render();
     AV.hooks.mode.forEach((f) => f(mode, prev));
     AV.playAudio();
@@ -408,7 +408,7 @@
   };
   AV.applySettings = function () {
     const s = AV.settings, b = document.body.dataset;
-    b.fig=s.fig || 'sprite';
+    b.fig=s.fig ||= 'sprite';
     if (['buehne','foliant'].includes(s.layout)) s.narr='spalte';
     b.layout = s.layout; b.narr = s.layout === 'vn' && s.narr === 'spalte' ? 'untertitel' : s.narr; b.bg = s.bg; b.anim = s.anim; b.density = s.density;
     document.documentElement.style.setProperty('--anim', s.anim === 'voll' ? '1' : s.anim === 'reduziert' ? '.5' : '.01');

@@ -38,7 +38,9 @@
     $$('#figures .fig').forEach(b=>{if(!b.title)b.title=b.innerText});
     const old=$('#backdrop').dataset.place;
     const here=AV.view.atlas.here;
-    if(old && old!==here && AV.settings.anim==='voll') $('#backdrop').animate([{opacity:.3},{opacity:1}],400);
+    if(AV.settings.anim!=='voll' || AV.settings.bg==='aus'){
+      for(const a of $('#backdrop').getAnimations()) a.cancel();
+    }else if(old && old!==here) $('#backdrop').animate([{opacity:.3},{opacity:1}],400);
     $('#backdrop').dataset.place=here;
   };
   window.addEventListener('resize',()=>{ if(AV.view)AV.render() });

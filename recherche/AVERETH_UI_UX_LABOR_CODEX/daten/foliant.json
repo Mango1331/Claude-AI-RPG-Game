@@ -3,38 +3,38 @@
     "kampfstart": {
       "ok": true,
       "modelRequests": [],
-      "foldMs": 7,
-      "actionMs": 110.69999999995343
+      "foldMs": 6,
+      "actionMs": 126
     },
     "neben": {
       "ok": true,
       "modelRequests": [],
-      "foldMs": 5,
-      "actionMs": 92.19999999995343
+      "foldMs": 9,
+      "actionMs": 100.89999999990687
     },
     "flaeche": {
       "ok": true,
       "modelRequests": [],
-      "foldMs": 7,
-      "actionMs": 40.200000000186265
+      "foldMs": 8,
+      "actionMs": 47.4000000001397
     },
     "tod": {
       "ok": true,
       "modelRequests": [],
       "foldMs": 12,
-      "actionMs": 77
+      "actionMs": 78.19999999995343
     },
     "boss": {
       "ok": true,
       "modelRequests": [],
-      "foldMs": 14,
-      "actionMs": 64.10000000009313
+      "foldMs": 35,
+      "actionMs": 112.39999999990687
     },
     "handel": {
       "ok": true,
       "modelRequests": [],
       "foldMs": 9,
-      "actionMs": 132.0999999998603
+      "actionMs": 160.30000000004657
     },
     "markt": {
       "ok": true,
@@ -44,71 +44,71 @@
     "aufstieg": {
       "ok": true,
       "modelRequests": [],
-      "foldMs": 9,
-      "actionMs": 54.800000000046566
+      "foldMs": 13,
+      "actionMs": 85.10000000009313
     },
     "eklasse": {
       "ok": true,
       "modelRequests": [],
-      "foldMs": 13,
-      "actionMs": 184.30000000004657
+      "foldMs": 36,
+      "actionMs": 241.5999999998603
     },
     "rast": {
       "ok": true,
       "modelRequests": [],
       "foldMs": 8,
-      "actionMs": 50.39999999990687
+      "actionMs": 50.300000000046566
     },
     "rast2": {
       "ok": true,
       "modelRequests": [],
-      "foldMs": 3,
-      "actionMs": 20.199999999953434
+      "foldMs": 2,
+      "actionMs": 22.5
     },
     "atlas": {
       "ok": true,
       "modelRequests": [],
-      "foldMs": 14,
-      "actionMs": 98.60000000009313
+      "foldMs": 17,
+      "actionMs": 104.10000000009313
     },
     "atlas2": {
       "ok": true,
       "modelRequests": [],
       "foldMs": 3,
-      "actionMs": 39.799999999813735
+      "actionMs": 41.39999999990687
     },
     "dungeonkarte": {
       "ok": true,
       "modelRequests": [],
-      "foldMs": 16
+      "foldMs": 18
     },
     "buecher": {
       "ok": true,
       "modelRequests": [],
-      "foldMs": 28,
+      "foldMs": 32,
       "booksMs": {
-        "charakter": 76,
-        "inventar": 34,
-        "chronik": 371,
-        "personen": 28,
-        "auftraege": 18
+        "charakter": 112,
+        "inventar": 19,
+        "chronik": 408,
+        "personen": 36,
+        "auftraege": 47
       }
     },
     "auftrag": {
       "ok": true,
       "modelRequests": [],
       "foldMs": 3,
-      "actionMs": 33.699999999953434
+      "actionMs": 36.199999999953434
     },
     "varianten": {
       "ok": true,
       "modelRequests": [],
-      "foldMs": 4
+      "foldMs": 5
     },
     "schmal": {
       "ok": true,
       "modelRequests": [],
-      "foldMs": 11
+      "foldMs": 51
     },
     "erstellung": {
       "ok": true
@@ -118,14 +118,14 @@
       "modelRequests": [
         "party_decision"
       ],
-      "foldMs": 6,
-      "actionMs": 18.100000000093132
+      "foldMs": 7,
+      "actionMs": 25.5
     },
     "kurz": {
       "ok": true,
       "modelRequests": [],
-      "foldMs": 14,
-      "actionMs": 67.0999999998603
+      "foldMs": 13,
+      "actionMs": 302.5
     }
   },
   "errs": []

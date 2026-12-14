@@ -3,7 +3,11 @@ import base64, json, re, sys
 from pathlib import Path
 src=Path(__file__).resolve().parents[1]/'prototypen'
 def uri(name,typ):
-    return 'data:'+typ+';base64,'+base64.b64encode((src/name).read_bytes()).decode('ascii')
+    data=(src/name).read_bytes()
+    if name=='js/erstellung.js':
+        # Der Wechsel in die Gilde entsteht erst beim Erstellen des Charakters.
+        data=data.replace(b'href="spielflaeche.html?',b'href="?seite=spielflaeche&amp;')
+    return 'data:'+typ+';base64,'+base64.b64encode(data).decode('ascii')
 def resource(name):
     if name.startswith('css/'):
         css=(src/name).read_text().replace('../kulissen.png',uri('kulissen.png','image/png'))

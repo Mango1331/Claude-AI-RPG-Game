@@ -9,12 +9,16 @@ const {chromium}=require('playwright');
  p.setDefaultTimeout(9000);
  const file=fs.readFileSync(process.argv[2]);
  await p.route('**/*',r=>{
-   if(r.request().isNavigationRequest())return r.fulfill({contentType:'text/html; charset=utf-8',body:file});
+   if(r.request().isNavigationRequest() && r.request().url().split("?")[0]===start)return r.fulfill({contentType:'text/html; charset=utf-8',body:file});
    errors.push(r.request().url());return r.abort();
  });
  const start='http://127.0.0.1:4371/Avereth.html';
  const ev=(fn,v)=>p.evaluate(fn,v),click=s=>p.locator(s).first().click();
  await p.goto(start);
+ assert.ok(await ev(()=>[...document.links].every(a=>a.pathname===location.pathname)));
+ await click('a.card:has-text("Foliant")');
+ await p.waitForSelector('#narr .prose');assert.equal(await ev(()=>AV.settings.layout),'foliant');
+ await click('.brand');
  await click('header a');await click('[data-cls="mage"]');
  await click('[data-sk="mage.flame_lance"]');await click('[data-sk="mage.arcane_wave"]');
  await click('#go');await click('#sheet a');
@@ -55,6 +59,43 @@ const {chromium}=require('playwright');
  assert.equal(await p.locator('.effect').count(),0);
  assert.ok(await ev(()=>AV.last.recorded && AV.ui.mode==='szene'));
  results.battle='Fläche, Handel, Heilung, Animation aus, Party und Jagd';
+ // Dieselbe Anzeige auch nach Änderung eines verdeckten Gegners. Zum
+ // Vergleich gehören SVG, Titel, Wahlzustand, Initiative, Log und Effektknoten.
+ await select('goblins_r2');
+ await click('#btn-settings');await click('[data-set=anim][data-val=voll]');await click('#btn-settings');
+ const protection=await ev(()=>{
+   const {E,V}=AV.boot,s=AV.state,id='mon.cregoblin_band_ford_4';
+   const events=structuredClone(E.rec(AV.chat[41]).events);
+   const record=events.find(e=>e.t==='outcome.recorded').d.outcome;
+   s.scene.concealed=[id];
+   const draw=()=>{
+     AV.view=V.situation(AV.chat,43,s);AV.last.outcome=V.outcomeOf(events,s);
+     AV.Kampf.pickSkill('mage.arcane_wave');AV.Kampf.pickBand('ENGAGED');
+     AV.effects(AV.last.outcome);
+     const fields=['figures','lane','combatbar','right','hotbar','fx'];
+     return {html:fields.map(i=>document.getElementById(i).innerHTML).join('|'),
+       n:document.querySelectorAll('.inarea').length, effects:document.querySelectorAll('.effect').length};
+   };
+   const before=draw();
+   s.entities[id].name='SECRET';
+   const foe=s.encounter.combatants[id];foe.label='SECRET';foe.current.hp=189;
+   record.records.find(a=>a.actor===id).skill_name='SECRET';
+   s.encounter.order=[id,...s.encounter.order.filter(k=>k!==id)];
+   record.board.labels[id]='SECRET';
+   const after=draw();
+   return {same:before.html===after.html,targets:after.n,animated:after.effects>0,
+     clean:!after.html.includes('SECRET')&&!after.html.includes(id)};
+ });
+ assert.deepEqual(protection,{same:true,targets:3,animated:true,clean:true});
+ results.sicht=protection;
+ // Rein grafische Helferprobe ohne Mechanik oder zusätzlichen Spieleintrag.
+ const paired=await ev(()=>{
+   const helper={id:'hilfe',side:'ally'},foe={id:'ziel',side:'hostile',band:'SHORT'};
+   const pos=Stage.places([helper,foe]);
+   return pos.hilfe.x!==pos.ziel.x && Stage.distance(helper)==='' &&
+     Stage.distance(foe)!=='' && JSON.stringify(pos)===JSON.stringify(Stage.places([helper,{...foe,band:'LONG'}]));
+ });
+ assert.equal(paired,true);results.helferLayout=paired;
  const sizes=[];
  for(const width of [760,1024,1180,1440,1920]){
   await p.setViewportSize({width,height:820});

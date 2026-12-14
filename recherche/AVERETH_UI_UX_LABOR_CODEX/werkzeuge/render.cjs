@@ -15,7 +15,12 @@ const out=path.resolve(__dirname,'../bilder');
   const ev=(fn,v)=>p.evaluate(fn,v);
   const click=s=>p.locator(s).first().click(), key=k=>p.keyboard.press(k);
   const shot=async(name)=>{
-    await ev(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
+    await ev(async()=>{await document.fonts.ready;
+      // Für identische Motivhelligkeit erst den abgeschlossenen Ortswechsel aufnehmen.
+      const back=document.querySelector('#backdrop');
+      if(back) await Promise.allSettled(back.getAnimations({subtree:true}).map(a=>a.finished));
+      await Promise.allSettled(document.getAnimations().filter(a=>['pop','fadein','wipe'].includes(a.animationName)).map(a=>a.finished));
+      await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
     await p.screenshot({path:path.join(out,name+'.jpg'),quality:87});console.log(name);
   };
   const scene=(key,opts={})=>ev(async({key,opts})=>{
@@ -31,7 +36,12 @@ const out=path.resolve(__dirname,'../bilder');
   await click('[data-cf$="_3"]');await shot('03_kampf_zielwahl_vorschau');
   await click('#quick');
   // Nur im Fotografen: den tatsächlich erzeugten, nicht blockierenden Film anhalten.
-  await ev(()=>{for(const a of document.querySelector('#fx').getAnimations({subtree:true})){a.pause();a.currentTime=530}});
+  await ev(()=>{
+    const flight=document.querySelector('#fx .lance').getAnimations()[0].effect.getTiming();
+    for(const a of document.querySelector('#fx').getAnimations({subtree:true})){
+      a.pause();a.currentTime=flight.delay+flight.duration*.46;
+    }
+  });
   assert.equal(await p.locator('#fx .lance').count(),1);
   await shot('04_kampf_choreografie');
   await ev(()=>document.querySelector('#fx').replaceChildren());await shot('05_kampf_zugergebnis');

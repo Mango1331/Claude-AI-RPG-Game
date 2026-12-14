@@ -52,11 +52,13 @@
     $$('[data-decline]', el).forEach((b) => b.onclick = (e) => { e.stopPropagation(); U.develop('development.decline', b.dataset.decline); });
   };
   U.assign = async function () {
+    if (AV.busy || !Object.keys(U.add).length) return;
     const text = `#assign ${Object.entries(U.add).map(([k, n]) => `${k.toLowerCase()} ${n}`).join(' ')}`;
     const before = structuredClone(AV.state.entities.pc.sheet.stats);
     $('.ceremony')?.remove();
     const r = await AV.act({ command: text, text });
     if (!r?.booked && !r?.recorded) return;
+    U.add = {}; // Punkte sind verbucht, die nächste Vorschau beginnt beim neuen Bogen.
     const after = AV.state.entities.pc.sheet.stats;
     const diff = Object.keys(after).filter((k) => after[k] !== before[k]).map((k) => `${k} ${before[k]}→${after[k]}`).join(' · ');
     AV.toast(`Gebucht (${text}): ${diff}. Hinweis: Die Zugkarte der Engine zeigt das heute nicht an (Befund).`);
@@ -67,10 +69,12 @@
     $('.ceremony')?.remove();
     let text; try { text = AV.boot.V.actionText(sel, AV.state, AV.boot.content); } catch { text = null; }
     const r = await AV.act({ selection: sel, text: text || (kind === 'development.accept' ? `I take ${offer}.` : `I decline ${offer} for now.`) });
-    if (r?.booked) {
+    if (r?.booked || r?.recorded) {
       AV.toast(`Gebucht: ${(r.events || []).map((e) => e.t).filter((t) => !/^turn\.|^outcome/.test(t)).join(', ')}`);
-      const fx = h('<div class="flash" style="--fx:50%;--fy:45%"></div>'); $('#stage').append(fx); setTimeout(() => fx.remove(), 600);
-      if ((AV.view.growth?.offers || []).length || AV.view.growth?.free) setTimeout(U.draw, 400);
+      if(AV.settings.anim==='voll'){
+        const fx = h('<div class="flash" style="--fx:50%;--fy:45%"></div>'); $('#stage').append(fx); setTimeout(() => fx.remove(), 600);
+      }
+      if ((AV.view.growth?.offers || []).length || AV.view.growth?.free) U.draw();
     }
   };
 

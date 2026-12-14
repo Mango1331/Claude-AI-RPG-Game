@@ -28,7 +28,7 @@ for scene,title in [('gilde','Gilde'),('goblins_r2','Vier Goblins'),('gasthaus',
 html.append('<h2 id="medien">Die Furt · dieselbe Runde</h2><section>')
 for key,label in [('stil-sprite','Pixelgrafik · volle Kulisse'),('stil-token','Spielsteine'),('stil-silhouette','Scherenschnitt'),('bild-gedimmt','Pixelgrafik · gedimmt'),('bild-aus','Pixelgrafik · ohne Kulisse')]:fig(key,label)
 html.append('</section><h2 id="st">SillyTavern 1.19.1 · isolierter Test mit lokalem Modellersatz</h2><section>')
-for key,label in [('ort','Vor der Eingabe'),('inventar','Inventar'),('kampf','Kampf nach Freitext'),('abgleich','Weltabgleich nach HUD-Zug'),('zurueck','Zurück in ST')]:fig('st-'+key,label)
+for key,label in [('inventar','Inventar vor der Eingabe'),('ort','Kampfbeginn nach Freitext'),('abgleich','Weltabgleich nach HUD-Zug'),('kampf','Kampf nach dem Abgleich'),('zurueck','Zurück in ST')]:fig('st-'+key,label)
 html.append('</section><h2 id="situationen">Bedienwege 00–28</h2><p>04 friert den gebuchten Angriff für das Foto ein. 09 zeigt die Auswahl vor dem Kauf. 23–26 dienen als Vergleich mit älteren Entwürfen.</p><section>')
 labels=['Einstieg','Gildenhalle','Katakombe','Zielvorschau','Flame Lance','Kampfverlauf','Flächenvorschau','Sieg','Gefallen','Mengenwahl','Textbeleg','Atlas · Reich','Atlas · Ort','Dungeon','Reise · offene Phasen','Punkteverteilung','Klassenwahl','Rast','Charakter','Inventar','Chronik','Personen','Aufträge','Absatzseiten','Moduswechsel','A+','Buch','760 Pixel','Erstellung']
 for i,label in enumerate(labels):

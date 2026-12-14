@@ -1,3 +1,4 @@
+import { lineBand } from './party_line.js';
 import { validEncounterLevels, validPopulationLevels, questStep } from './v4/domain.js';
 import { isArea, populationsOf } from './v4/population.js';
 import { anchorProblems } from './v4/anchors.js';
@@ -265,8 +266,7 @@ export const STATE_REGIONS = {
             // User29 P12: what the Guild holds for them is part of the claim, never more than its unpaid rest
             else if (r.custody && (!isInt(r.custody.amount) || r.custody.amount <= 0 || r.paid + r.custody.amount > r.amount)) p.push(`party claim ${id}: ${r.custody.amount} gold held beside ${r.paid} paid of ${r.amount}`);
     },
-    // S6: a fighter's band is one of the bands; on a fight's line (.279 K4) every fighter has a whole position within its
-    // edges and every position belongs to a person or creature of the world (present bystanders stand on it too)
+    // P03: finite steps and consistent projections. Archived combats can still carry their old display bounds.
     combat(state, content, p) {
         const enc = state.encounter;
         if (!enc) return;
@@ -275,7 +275,9 @@ export const STATE_REGIONS = {
         if (!line?.x) return;
         for (const [id, x] of Object.entries(line.x)) {
             if (!state.entities[id]) p.push(`combat line position of missing ${id}`);
-            if (!isInt(x) || x < line.lo || x > line.hi) p.push(`combat line position ${id} ${x} outside ${line.lo}..${line.hi}`);
+            if (!Number.isSafeInteger(x)) p.push('invalid combat line position '+id+' '+x);
+            else if (line.lo == null && enc.combatants[id] && Number.isSafeInteger(line.x.pc) &&
+                enc.combatants[id].current.band !== lineBand(line,'pc',id)) p.push('inconsistent combat band '+id);
         }
         for (const id of Object.keys(enc.combatants || {})) if (!Object.hasOwn(line.x, id)) p.push(`combatant ${id} has no place on the combat line`);
     },

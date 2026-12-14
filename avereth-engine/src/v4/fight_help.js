@@ -38,7 +38,7 @@ export function helperRefusal(s, id) {
 /** the accepted help agreements that bring someone into a fight here now (spent with the fight's end, src/engine.js) */
 export function joinableHelpers(s, exclude = []) {
     return Object.values(s.helpers || {}).filter((h) => h.phase === 'accepted' && h.at === s.scene.at && !exclude.includes(h.who) && !helperRefusal(s, h.who))
-        .map((h) => ({ id: h.who, via: h.via, evidence: h.evidence || h.quote || null, ...(h.foe && conflictFoes(s).includes(h.foe) ? { foe: h.foe } : {}) }));
+        .map((h) => ({ id: h.who, via: h.via, ...(h.deed?{deed:true}:{}), evidence: h.evidence || h.quote || null, ...(h.foe && conflictFoes(s).includes(h.foe) ? { foe: h.foe } : {}) }));
 }
 
 const words = (t) => ` ${String(t || '').toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim()} `;

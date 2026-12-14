@@ -1,15 +1,30 @@
 const bands = ['ENGAGED','SHORT','MEDIUM','LONG'];
-export const lineBand = (line,a,b) => bands[Math.min(3,Math.abs(line.x[a]-line.x[b]))];
+export function relation(line, from, to) {
+    const dx = line.x[to] - line.x[from];
+    if (!Number.isSafeInteger(dx)) throw new Error('Missing combat position');
+    const steps = Math.abs(dx);
+    return {dx, steps, band:bands[Math.min(3,steps)]};
+}
+export const lineBand = (line,a,b) => relation(line,a,b).band;
+export const visibleToPc = (s,id) => id==='pc' || !s?.scene?.concealed?.includes(id);
+// Keep a spectator's actual side and raw distance when a projected band is written back.
+export function syncSpectator(enc, id, band, left=false) {
+    const line=enc?.line;
+    if (!line || id==='pc' || enc.combatants[id]) return;
+    if (left) { delete line.x[id]; return; }
+    if (Number.isFinite(line.x[id]) && (!band || lineBand(line,'pc',id)===band)) return;
+    line.x[id]=line.x.pc+(line.x[id]<line.x.pc?-1:1)*bandSteps(band);
+}
 const bandSteps = b => bands.includes(b) ? bands.indexOf(b) : 2;
 
 export function startLine(s,enc,members) {
-    const line = {lo:-3,hi:3,x:{pc:0}};
+    const line = {x:{pc:0}};
     const ids = [...new Set([...s.scene.present,...Object.keys(enc.combatants)])].filter(id=>id!=='pc');
     const member = id => members.find(m=>m.who===id);
     // everyone else on the far side at the band the scene gives them (as before)
-    for (const id of ids) if (!member(id)) line.x[id] = bandSteps(s.scene.positions[id]?.band);
-    const foes = ids.filter(id=>!member(id) && enc.combatants[id]?.side==='hostile').map(id=>line.x[id]);
-    for (const id of ids) if (member(id)) line.x[id] = memberX(0, s.scene.positions[id]?.band, member(id).formation, foes, line);
+    for (const id of ids) if (!member(id) && (enc.combatants[id] || ['npc','creature'].includes(s.entities?.[id]?.kind))) line.x[id] = bandSteps(s.scene.positions[id]?.band);
+    const foes = ids.filter(id=>visibleToPc(s,id) && !member(id) && enc.combatants[id]?.side==='hostile').map(id=>line.x[id]);
+    for (const id of ids) if (member(id)) line.x[id] = memberX(0, s.scene.positions[id]?.band, member(id).formation, foes);
     return line;
 }
 /**
@@ -17,9 +32,9 @@ export function startLine(s,enc,members) {
  * formation and the band the scene gives him, never words of a story: rear behind Alaric as before (−band); front one
  * step toward the foes, at most to the nearest foe; without a formation beside Alaric where he has no band or ENGAGED,
  * else on Alaric's side at that very distance (SHORT −1, MEDIUM −2, LONG −3: SHORT stays SHORT). With foes on both sides
- * "his side" is the side away from the nearest foe; within the line's bounds (lo, hi), the nearest x there of that side.
+ * "his side" is the side away from the nearest visible foe, without a wall at the original start.
  */
-export function memberX(pcX, band, formation, foeXs, {lo=-3,hi=3}={}) {
+export function memberX(pcX, band, formation, foeXs) {
     const near = foeXs.length ? foeXs.reduce((a,b)=>Math.abs(b-pcX)<Math.abs(a-pcX) ? b : a) : null;
     const toward = near==null || near===pcX ? 1 : Math.sign(near-pcX);
     let x;
@@ -27,7 +42,7 @@ export function memberX(pcX, band, formation, foeXs, {lo=-3,hi=3}={}) {
     else if (formation==='front') x = near!=null && near===pcX ? pcX : pcX + toward;
     else if (!bands.includes(band) || band==='ENGAGED') x = pcX;
     else x = pcX - toward*bands.indexOf(band);
-    return Math.max(lo, Math.min(hi, x));
+    return x;
 }
 
 const samePair = ([x,y],a,b) => (x===a && y===b) || (x===b && y===a);
@@ -40,32 +55,66 @@ export function canFight(enc,a,b,{renew=false}={}) {
         && (left.side==='hostile') !== (right.side==='hostile') && (renew || !protectedPair(enc,a,b));
 }
 
-export function projectedStep(enc,actor,dir,target=null) {
-    const line=enc.line, from=line.x[actor];
-    let sign;
-    if (target && Number.isFinite(line.x[target])) sign=Math.sign(line.x[target]-from);
-    else {
-        const directions=new Set(Object.keys(enc.combatants).filter(id=>canFight(enc,actor,id)).map(id=>Math.sign(line.x[id]-from)).filter(Boolean));
-        if (directions.size>1) return {illegal:'Choose which side or opponent to move towards or away from.'};
-        sign=[...directions][0] || 0;
+// The direction denotes the walk, including for 'away'. Only a named target binds an identity.
+export function projectedStep(enc, actor, dir, target=null, {state, direction, after=false}={}) {
+    const {x}=enc.line, from=x[actor], closer=dir==='closer';
+    const fail=(reason,illegal)=>({reason,illegal});
+    const selected=direction==='left'?-1:direction==='right'?1:0;
+    if (!Number.isSafeInteger(from) || (!closer && dir!=='away') || (direction!=null && !selected))
+        return fail('direction','Invalid direction.');
+    const known=id=>actor!=='pc' || visibleToPc(state,id);
+    const others=Object.keys(enc.combatants).filter(id=>known(id) && canFight(enc,actor,id));
+    const c=enc.combatants[target];
+    if (target!=null && (!known(target) || actor===target || !Number.isSafeInteger(x[target]) ||
+        (c && (c.current.escaped || c.current.surrendered || (c.current.defeated && !after)))))
+        return fail('target','No valid movement target.');
+    const refs=target==null?others:[target];
+    if (!refs.length) return fail('target','No opponent to run from or to.');
+    const deltas=refs.map(id=>x[id]-from);
+    const dirs=new Set(deltas.filter(d=>d && (closer || Math.abs(d)<3)).map(d=>Math.sign(d)*(closer?1:-1)));
+    const contact=!closer && deltas.includes(0);
+    if (!dirs.size && !contact) {
+        if (closer) return {from,to:from,reason:'contact'};
+        return fail('limit','Already at LONG. Flee to leave the encounter.');
     }
-    if (!sign && dir==='closer') return {from,to:from};
-    if (!sign) sign=enc.combatants[actor].side==='hostile' ? -1 : 1;
-    const to=from+(dir==='closer'?sign:-sign);
-    if(to<line.lo || to>line.hi) return {illegal:'The edge of the encounter is reached. Flee to leave it.'};
-    return {from,to};
+    if (selected) {
+        if (!dirs.has(selected) && !contact) return fail('direction','The chosen direction no longer fits the move.');
+        return {from,to:from+selected};
+    }
+    // A contact can be left either way. Prefer the side away from other foes when unambiguous.
+    if (contact && actor==='pc') for (const id of others) if (x[id]!==from) dirs.add(Math.sign(from-x[id]));
+    if (dirs.size>1) return fail('side','Choose which side or opponent to move towards or away from.');
+    const sign=[...dirs][0] || (enc.combatants[actor].side==='hostile'?1:-1);
+    return {from,to:from+sign};
+}
+
+export function projectMove(enc, actor, dir, target, opts={}) {
+    const first=projectedStep(enc,actor,dir,target,opts);
+    if (first.illegal) return first;
+    if (first.from===first.to) return {reason:'contact',illegal:opts.sprint?'One step already reaches: a sprint is two steps.':'Already ENGAGED. No step is possible.'};
+    if (!opts.sprint) return first;
+    const line={x:{...enc.line.x,[actor]:first.to}};
+    const direction=first.to<first.from?'left':'right';
+    const second=projectedStep({...enc,line},actor,dir,target,{...opts,direction});
+    if (second.illegal || second.to===first.to)
+        return {reason:second.reason,illegal:second.illegal?'Sprint: '+second.illegal:'One step already reaches: a sprint is two steps.'};
+    return {from:first.from,via:first.to,to:second.to};
+}
+
+export function placeActor(enc,actor,to) {
+    if(enc.line.x[actor]!==to) enc.combatants[actor].current.cover='none';
+    enc.line.x[actor]=to;
+    projectBands(enc);
 }
 
 // Old HUD/formatter fields are projections of the single persisted geometry.
 export function projectBands(enc) {
     for(const c of Object.values(enc.combatants)) c.current.band=lineBand(enc.line,'pc',c.id);
 }
-export function stepLine(enc,actor,dir,target) {
-    const step=projectedStep(enc,actor,dir,target);
+export function stepLine(enc,actor,dir,target,opts) {
+    const step=projectMove(enc,actor,dir,target,opts);
     if(step.illegal) return step;
-    enc.line.x[actor]=step.to;
-    if(step.from!==step.to) enc.combatants[actor].current.cover='none';
-    projectBands(enc);
+    placeActor(enc,actor,step.to);
     return {...step,change:step.from+' → '+step.to};
 }
 /**

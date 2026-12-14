@@ -83,7 +83,7 @@ test('F4a S1–S7: each region names its broken state; the whole state of a figh
         ['S4', (t) => { t.party.members['npc.dole'] = { ...t.party.members['npc.dole'], mode: 'wait', at: 'loc.ashbridge' }; }, `party member npc.dole waits at loc.ashbridge and is present at ${s.scene.at}`],
         ['claim', (t) => { t.party.claims.x = { id: 'x', who: 'npc.dole', amount: 80, paid: 90 }; }, 'party claim x: paid 90 of 80 gold'],
         ['S6 band', (t) => { t.encounter.combatants[foe].current.band = 'CLOSE'; }, `combatant ${foe} band CLOSE`],
-        ['S6 line edge', (t) => { t.encounter.line.x[foe] = 9; }, `combat line position ${foe} 9 outside -3..3`],
+        ['S6 line integer', (t) => { t.encounter.line.x[foe] = 9.5; }, `invalid combat line position ${foe} 9.5`],
         ['S6 line identity', (t) => { t.encounter.line.x['npc.ghost'] = 1; }, 'combat line position of missing npc.ghost'],
         ['S6 fighter off the line', (t) => { delete t.encounter.line.x[foe]; }, `combatant ${foe} has no place on the combat line`],
         ['S7 line', (t) => { t.offers.o9 = { id: 'o9', status: 'open', lines: [{ id: 'l1', what: 'rope', qty: 0, price_gold: -2 }] }; }, 'offer o9 line l1 quantity 0'],

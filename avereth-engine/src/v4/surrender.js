@@ -1,4 +1,4 @@
-import { sharedFight } from '../combat_roles.js';
+import { hasPartner, activePartner } from '../combat_roles.js';
 // One material line per physical source. Equipped slots and bag copies are separate choices.
 import { goldEvidence, numbersIn } from '../economy.js';
 import { findQuote, speechPassages, SPEECH_TAG } from './finance_evidence.js';
@@ -218,8 +218,8 @@ export function negotiationExtraction(state,content,prose) {
 // descriptions in the actual sheet; another actor mentioned elsewhere cannot lend their answer.
 function decisionSubject(state,subject) {
     const noun=cleanStatement(subject).replace(/^the /,'');
-    if(sharedFight(state.encounter)) {
-        const ally=Object.keys(state.encounter.participation).filter(id=>id!=='pc' && [state.entities[id]?.name,state.encounter.combatants[id]?.label].some(x=>x && cleanStatement(x)===noun));
+    if(hasPartner(state.encounter)) {
+        const ally=Object.keys(state.encounter.participation).filter(id=>activePartner(state.encounter,id) && [state.entities[id]?.name,state.encounter.combatants[id]?.label].some(x=>x && cleanStatement(x)===noun));
         if(ally.length===1) return ally[0];
     }
     const people=negotiators(state);

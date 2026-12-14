@@ -1,6 +1,6 @@
-import { sharedFight, beginParticipation } from './combat_roles.js';
+import { sharedFight, beginParticipation, hasPartner } from './combat_roles.js';
 import { fighters } from './party.js';
-import { startLine, memberX, canFight, protectedPair, renewedTerms, lineTarget, lineBand, projectBands, projectedStep, stepLine } from './party_line.js';
+import { startLine, memberX, projectMove, placeActor, relation, visibleToPc, canFight, protectedPair, renewedTerms, lineTarget, lineBand, projectBands, projectedStep, stepLine } from './party_line.js';
 // Combat engine: Core #10-#12 (legality, damage, range), #13 (effects), #21 (ammo), #23-#28 (gate, turns, ambush,
 // XP, START/ACTIVE/END loops). Combat V3 (docs/REVIEW_V3.md): a legal attack connects — no Hit roll, no random
 // Crit; PER enters only Initiative and the Skills whose scaling names it (N10-02/03); only a true Ambush Opening Action crits (×1.5, every strike, PC and creatures alike).
@@ -218,14 +218,13 @@ export function initEncounter(state, content, dice, trigger, participants, encId
     // 18.10.2026, so that an area attack among closing hounds struck those in reach when it was declared). An open attack
     // that starts a fight is made on its maker's own Turn in the ordinary Initiative order; with the bands of that moment
     // it is checked again, and one that has become impossible books nothing. A true Ambush keeps its Opening Action.
+    if (c) enc.line=startLine(state,enc,[...members,...help.map(h=>({who:h.id,formation:null}))]);
+    if (enc.line) projectBands(enc);
     if (members.length || help.length) {
-        // User29 P06: a fight with a helper is always on the line; the helper stands by the companions' start rule (P05)
-        enc.line=startLine(state,enc,[...members,...help.map(h=>({who:h.id,formation:null}))]);
         const known = new Map();
         for (const m of members) if (m.lastContact?.at === state.scene.at)
             for (const g of m.lastContact.agreements || []) if (g.pairs?.some(([a,b])=>combatants[a] && combatants[b])) known.set(g.offer,g);
         if (known.size) enc.agreements=clone([...known.values()]);
-        projectBands(enc);
         enc.participation=Object.fromEntries(['pc',...members.map(m=>m.who).sort()].map(id=>[id,{from:0}]));
         for(const m of members) if(m.priority) combatants[m.who].current.priority={...m.priority};
         if (help.length) enc.helpers=Object.fromEntries(help.map(h=>[h.id,helperEntry(h,0)]));
@@ -253,7 +252,7 @@ const helperOut = (enc, id) => { if (enc.helpers?.[id] && enc.helpers[id].to == 
  */
 export function joinHelper(enc, state, content, h, { c = false } = {}) {
     if (!enc.line) {
-        enc.line = { lo: -3, hi: 3, x: { pc: 0 } };
+        enc.line = {x:{pc:0}};
         for (const [id, x] of Object.entries(enc.combatants)) if (id !== 'pc') enc.line.x[id] = bandIndex(x.current.band ?? 'MEDIUM');
         projectBands(enc);
     }
@@ -261,7 +260,9 @@ export function joinHelper(enc, state, content, h, { c = false } = {}) {
     addCombatant(enc, state, content, h.id, 'ally', null, { c, helper: true });
     // a deed against one foe in melee: at that foe (the only typed contact a helper brings, Fachplan §6 P05 rule 5)
     const melee = !['bow', 'focus'].includes(enc.combatants[h.id].fixed?.weapon_family);
-    if (h.foe && melee && Number.isFinite(enc.line.x[h.foe]) && alive(enc.combatants[h.foe])) { enc.line.x[h.id] = enc.line.x[h.foe]; projectBands(enc); }
+    const knownBand=state.scene.positions[h.id]?.band;
+    if (h.foe && h.deed && melee && Number.isFinite(enc.line.x[h.foe]) && alive(enc.combatants[h.foe])
+        && (!knownBand || lineBand(enc.line,'pc',h.foe)===knownBand)) { enc.line.x[h.id] = enc.line.x[h.foe]; projectBands(enc); }
     (enc.helpers ||= {})[h.id] = helperEntry(h, enc.pending_xp);
 }
 /** an active helper turned on him (their hostile stance booked): a foe from now on, as any (XP, loot by the foes' rules) */
@@ -286,6 +287,7 @@ export function helperStandsDown(enc, id) {
 
 /** A new combatant joins an ACTIVE encounter (e.g. a narrated attacker). Inserted into the fixed order by Initiative. */
 export function addCombatant(enc, state, content, id, side, intent = 'attack', { c: cPath = false, helper = false } = {}) {
+    if (enc.combatants[id]) return enc.combatants[id];
     const c = combatantOf(state, id, content, side);
     const pos = state.scene.positions[id] || { band: 'MEDIUM', cover: 'none' };
     c.current.band = pos.band;
@@ -296,11 +298,11 @@ export function addCombatant(enc, state, content, id, side, intent = 'attack', {
     if (enc.log?.length) c.current.joined_log = enc.log.length;
     if (enc.line) {
         const line=enc.line;
-        // User29 P05: a companion who joins stands by the start rule from Alaric's x as it is now, within the line's bounds
+        // User29 P05: a companion who joins stands by the start rule from Alaric's x as it is now
         const member = side === 'ally' ? fighters(state).find(m => m.who === id) || (helper ? { who: id, formation: null } : null) : null;
-        const foes = Object.keys(line.x).filter(k => k !== 'pc' && k !== id && enc.combatants[k]?.side === 'hostile' && alive(enc.combatants[k])).map(k => line.x[k]);
-        line.x[id] ??= member ? memberX(line.x.pc, pos.band, member.formation, foes, line) : line.x.pc + bandIndex(pos.band);
-        line.lo=Math.min(line.lo,line.x[id]); line.hi=Math.max(line.hi,line.x[id]);
+        const foes = Object.keys(line.x).filter(k => k !== 'pc' && k !== id && visibleToPc(state,k) && enc.combatants[k]?.side === 'hostile' && alive(enc.combatants[k])).map(k => line.x[k]);
+        if (member) line.x[id] = memberX(line.x.pc, state.scene.positions[id]?.band, member.formation, foes);
+        else line.x[id] ??= line.x.pc + bandIndex(pos.band);
         projectBands(enc);
     }
     if (side === 'ally' && fighters(state).some(m => m.who === id)) {
@@ -573,7 +575,8 @@ export function attackAction(ctx, actorId, targetId, skillId, extra = {}) {
     }
     if(from!==enc.line.x[actorId]) {actor.current.cover='none'; result.move={from,to:enc.line.x[actorId],bands:Math.abs(from-enc.line.x[actorId])};}
     result.band=distance(enc,actorId,targetId);
-    result.weapon=actor.fixed.weapon_name || actor.fixed.attack?.name || ctx.state.entities[actorId]?.sheet?.equipment?.weapon?.name;
+    const weapon=actor.fixed.weapon_name || actor.fixed.attack?.name || ctx.state.entities[actorId]?.sheet?.equipment?.weapon?.name;
+    if (weapon) result.weapon=weapon;
     return result;
 }
 function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
@@ -806,8 +809,9 @@ export function skillAction(ctx, actorId, skillId, extra = {}) {
     const who = () => ({ stats: actor.fixed.stats, pools: { hp: actor.current.hp, mp: actor.current.mp, sta: actor.current.sta }, max: { hp: actor.fixed.max_hp, mp: actor.fixed.max_mp, sta: actor.fixed.max_sta } });
     const ahead = restoration(content, skill, actor.fixed.actions[skill.id].prof, rulesetOf(ctx.state), who(), cost);
     if (ahead?.full) return { illegal: `${actor.name} is at full ${ahead.resource.toUpperCase()}: ${skill.name} has nothing to restore` };
+    let mobility;
     if (enc.line && skill.effects?.some(e=>e.kind==='reposition')) {
-        const step=projectedStep(enc,actorId,extra.dir==='closer'?'closer':'away',extra.target);
+        const step=mobility=projectMove(enc,actorId,extra.dir==='closer'?'closer':'away',extra.target,{state:ctx.state,direction:extra.direction,after:extra.after});
         if (step.illegal) return {illegal:step.illegal};
     }
     if (extra.validateOnly) return { legal:true, cost };
@@ -848,7 +852,11 @@ export function skillAction(ctx, actorId, skillId, extra = {}) {
             record.effects.push(`${r.resource.toUpperCase()} +${r.after - r.before} (${r.before} -> ${r.after}/${r.max})`);
         } else if (eff.kind === 'reposition') {
             const dir = extra.dir === 'closer' ? -1 : 1;
-            record.reposition = repositionPc(enc, actorId, dir, extra.target);
+            if (mobility) {
+                placeActor(enc,actorId,mobility.to);
+                Object.assign(record,mobility,{focus:extra.target??null,dir:dir<0?'closer':'away'});
+                record.reposition=mobility.from+' → '+mobility.to;
+            } else record.reposition = repositionPc(enc, actorId, dir, extra.target);
             record.effects.push(`repositions ${record.reposition}`);
         }
     }
@@ -928,9 +936,9 @@ export function itemAction(ctx, actorId, act, { validateOnly = false } = {}) {
     return { round: enc.round, actor: actorId, kind: 'item', item: o.id, item_name: o.name, restore: { resource: x.resource, amount: x.amount, of: p.amount, before: x.before, after: x.after, max: x.max }, ...(step ? { step: step.change } : {}) };
 }
 
-export function moveAction(ctx, actorId, dir, focusId) {
+export function moveAction(ctx, actorId, dir, focusId, opts={}) {
     const { enc } = ctx;
-    if (enc.line) return {round:enc.round,actor:actorId,kind:'move',dir,...stepLine(enc,actorId,dir,focusId)};
+    if (enc.line) return {round:enc.round,actor:actorId,kind:'move',dir,...stepLine(enc,actorId,dir,focusId,{state:ctx.state,...opts}),focus:focusId??null};
     const record = { round: enc.round, actor: actorId, kind: 'move', dir };
     if (actorId === 'pc') {
         record.change = repositionPc(enc, 'pc', dir === 'closer' ? -1 : 1, focusId);
@@ -960,26 +968,17 @@ export function moveAction(ctx, actorId, dir, focusId) {
  * A step that would not move (the first one already reaches) is no sprint. It provokes nothing (S3) and is no flight (S4).
  */
 const SPRINT_SHORT = 'One step already reaches: a sprint is two steps.';
-export function sprintAction(ctx, actorId, dir, focusId = null, { validateOnly = false } = {}) {
+export function sprintAction(ctx, actorId, dir, focusId = null, { validateOnly = false, direction } = {}) {
     const { enc } = ctx;
     const actor = enc.combatants[actorId];
     if (!actor || !['closer', 'away'].includes(dir)) return { illegal: 'Ungültige Bewegungsrichtung' };
     const record = { round: enc.round, actor: actorId, kind: 'sprint', dir };
     if (enc.line) {
-        const first = projectedStep(enc, actorId, dir, focusId);
-        if (first.illegal) return { illegal: first.illegal };
-        if (first.from === first.to) return { illegal: dir === 'closer' ? SPRINT_SHORT : 'No step is possible.' };
-        const x = enc.line.x[actorId];
-        enc.line.x[actorId] = first.to;
-        const second = projectedStep(enc, actorId, dir, focusId);
-        enc.line.x[actorId] = x;
-        if (second.illegal) return { illegal: `Sprint: ${second.illegal}` };
-        if (second.from === second.to) return { illegal: SPRINT_SHORT };
-        if (validateOnly) return { legal: true, from: first.from, to: second.to };
-        enc.line.x[actorId] = second.to;
-        actor.current.cover = 'none';
-        projectBands(enc);
-        return { ...record, ...(focusId ? { focus: focusId } : {}), from: first.from, to: second.to, change: `${first.from} → ${first.to} → ${second.to}` };
+        const path=projectMove(enc,actorId,dir,focusId,{state:ctx.state,direction,sprint:true});
+        if(path.illegal) return path;
+        if(validateOnly) return {legal:true,...path};
+        placeActor(enc,actorId,path.to);
+        return {...record,focus:focusId,...path,change:[path.from,path.via,path.to].join(' → ')};
     }
     const shift = dir === 'closer' ? -1 : 1;
     if (actorId === 'pc') {
@@ -1210,7 +1209,8 @@ function npcAttackSkill(ctx, me, target='pc') {
         const cost = skillCostAmount(ctx.content, s, me.fixed.actions[s.id].prof, me.fixed.passive?.cost, true);
         if (s.cost && me.current[s.cost.resource] < cost) continue;
         const reach = s.range.extra_band ? 'SHORT' : s.range.band;
-        if (bandIndex(band) > bandIndex(reach) + 1) continue;
+        const gap = ctx.enc.line ? relation(ctx.enc.line,me.id,target).steps : bandIndex(band);
+        if (reach!=='LONG' && gap > bandIndex(reach) + 1) continue;
         const raw = rawPower(s, me.fixed.stats, { atk: me.fixed.atk, matk: me.fixed.matk });
         const bow = !!((ctx.enc.participation?.[me.id] || helperNow(ctx.enc, me.id)) && me.fixed.weapon_family === 'bow' && s.ammo && band !== 'ENGAGED');
         if (!best || (bow !== best.bow ? bow : raw > best.raw)) best = { id:s.id,raw,bow };
@@ -1326,22 +1326,27 @@ function npcAct(ctx, npcId, decided = null, target='pc') {
         if (!enc.participation?.[npcId] && !helping && !enc.defeated.includes(npcId)) enc.defeated.push(npcId);
         return { round: enc.round, actor: npcId, kind: 'surrender', why: decision.why, pending_xp_added: 0 };
     }
+    if (decision.kind==='flee' && enc.line && distance(enc,npcId,target)==='LONG') {
+        me.current.escaped=true;
+        enc.escaped.push(npcId);
+        return {round:enc.round,actor:npcId,kind:'move',dir:'away',escaped:true,fleeing:true,change:'LONG -> out of range (escaped)',why:decision.why};
+    }
     if (decision.kind === 'flee') return { ...moveAction(ctx, npcId, 'away',target), why: decision.why, ...(ctx.c ? { fleeing: true } : {}) };
-    if (ctx.c && decision.kind === 'retreat' && me.current.band === 'LONG')
+    if (ctx.c && decision.kind === 'retreat' && distance(enc,npcId,target) === 'LONG')
         return {round:enc.round,actor:npcId,kind:'hold',why:'already at LONG; only a full flight leaves the encounter'};
     if (decision.kind === 'retreat') return { ...moveAction(ctx, npcId, 'away',target), kind: 'move', dir: 'away', why: decision.why };
     if (decision.kind === 'cover' && ctx.c && rulesetOf(ctx.state) >= 2) return {...sidestep(ctx,npcId),why:decision.why};
     if (decision.kind === 'cover') {
         const before = me.current.cover;
         let change = '';
-        if (me.current.band !== 'LONG' && before === 'none') change = `${moveAction(ctx, npcId, 'away',target).change}, `;
+        if (distance(enc,npcId,target) !== 'LONG' && before === 'none') change = `${moveAction(ctx, npcId, 'away',target).change}, `;
         me.current.cover = 'partial';
         return { round: enc.round, actor: npcId, kind: 'cover', why: decision.why, change: `${change}cover ${before} -> partial` };
     }
     if (decision.kind === 'hold') return { round: enc.round, actor: npcId, kind: 'hold', why: decision.why };
     // attack (optionally after one band of movement)
     const move = decision.kind === 'close_and_attack' ? 'closer' : null;
-    if (enc.line && move==='closer') {
+    if (sharedFight(enc) && move==='closer') {
         const skill=me.model==='creature'?null:npcAttackSkill(ctx,me,target);
         if (skill || me.model==='creature') {
             const phase=orderedPhase(ctx,[{kind:'move',dir:'closer',target},{kind:'attack',target,skill}],{actor:npcId});
@@ -1578,7 +1583,7 @@ function pcFlee(ctx) {
     if(sharedFight(ctx.enc)) return actorFlight(ctx,'pc');
     const { enc } = ctx;
     const pc = enc.combatants.pc;
-    const held = activeHostiles(enc).filter((c) => c.current.band === 'ENGAGED');
+    const held = activeHostiles(enc).filter((c) => distance(enc,'pc',c.id) === 'ENGAGED');
     const record = { round: enc.round, actor: 'pc', kind: 'flee' };
     if (!held.length) {
         pc.current.escaped = true;
@@ -1596,7 +1601,7 @@ function pcFlee(ctx) {
 /** Who fled on its own last Turn (Prototype C), not one that only gave ground (retreat). */
 function fleeing(enc, id) {
     const c = enc.combatants[id];
-    if (!c || !alive(c) || c.current.band === 'ENGAGED') return false;
+    if (!c || !alive(c) || distance(enc,'pc',id) === 'ENGAGED') return false;
     const own = enc.log.filter((r) => r.actor === id).at(-1);
     return !!own?.fleeing;
 }
@@ -1605,7 +1610,7 @@ function fleeing(enc, id) {
 function chase(ctx, id) {
     const { enc } = ctx;
     const t = enc.combatants[id];
-    const before = t.current.band;
+    const before = distance(enc,'pc',id);
     const r = escapeRoll(ctx, t, [enc.combatants.pc]);
     const record = { round: enc.round, actor: 'pc', kind: 'move', dir: 'closer', target: id, chase: true, escape: r };
     if (r.ok) {
@@ -1613,7 +1618,10 @@ function chase(ctx, id) {
         enc.escaped.push(id);
         return { ...record, caught: false, change: `${t.name} ${before} -> out of range (escaped)`, why: `the chase fails: it gets away (escape d100 ${r.roll} <= ${r.chance})` };
     }
-    t.current.band = 'ENGAGED';
+    if (enc.line) {
+        record.displacement={actor:id,from:enc.line.x[id],to:enc.line.x.pc};
+        placeActor(enc,id,enc.line.x.pc);
+    } else t.current.band = 'ENGAGED';
     t.current.cover = 'none';
     t.current.caught = true;
     return { ...record, caught: true, change: `${t.name} ${before} -> ENGAGED`, why: `caught: it cannot run again (escape d100 ${r.roll} > ${r.chance})` };
@@ -1662,7 +1670,7 @@ function singlePcAction(ctx, act) {
         if (sharedFight(enc)) {
             // Also clear flags from an open .217 encounter when the player goes alone.
             for (const id of Object.keys(enc.participation)) delete enc.combatants[id].current.withdrawing;
-            if (act.together) enc.observe={closed:false};
+            if (act.together && hasPartner(enc)) enc.observe={closed:false};
             else delete enc.observe;
         }
         r = pcFlee(ctx);

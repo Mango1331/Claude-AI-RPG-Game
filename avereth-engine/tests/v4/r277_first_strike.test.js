@@ -41,7 +41,7 @@ test('R2-05 User21 M57: the quicker Ghoul A moves first; his Flame Lance and the
     assert.deepEqual(o.records.map(row), [[A, 1, 'sprint', false, false], ['pc', 1, 'attack', false, false], ['pc', 1, 'move', false, false], [A, 2, 'attack', false, false]]);
     assert.deepEqual(o.records[1].strikes.map((k) => k.target), [A], 'the target he chose');
     assert.deepEqual([o.records[2].dir, o.records[2].phase_slot], ['away', 'minor'], 'the step back he chose with it, as its minor action');
-    assert.match(o.records[2].change, /^Grave Ghoul A \w+ -> \w+$/);
+    assert.deepEqual([o.records[2].from, o.records[2].to], [0, -1]);
     assert.equal(foldChat(c).state.entities.pc.sheet.mp, foldChat(chat, 57).state.entities.pc.sheet.mp - 16, 'one cost');
     assert.equal(o.next, "Alaric's Turn (Round 2)");
     // a regenerate of the turn reuses its record

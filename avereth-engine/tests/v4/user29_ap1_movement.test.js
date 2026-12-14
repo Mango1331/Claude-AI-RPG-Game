@@ -88,10 +88,10 @@ test('P02 Cleave with a step closer without its own aim (#97): both lookouts ENG
     assert.deepEqual([...v.preview.targets].sort(), [L, L2].sort(), 'the preview strikes both');
     const r = await replay(97, free);
     assert.deepEqual(struck(r), [L, L2].sort(), 'the booking strikes both (preview = booking)');
-    // the original selection: the step to the lookout A, Cleave on A alone (unchanged)
+    // the original selection: the step to the lookout A, its neighbour is now reached too
     const orig = chat[97].extra.avereth_action_input.selection;
-    assert.deepEqual(validateActionSelection(orig, at97, content).preview.targets, [L]);
-    assert.deepEqual(struck(await replay(97, orig)), [L]);
+    assert.deepEqual(validateActionSelection(orig, at97, content).preview.targets.sort(), [L, L2].sort());
+    assert.deepEqual(struck(await replay(97, orig)), [L, L2].sort());
 });
 
 test('P02 lowering (GPT-FP01): move_target on the selection is the step\'s aim, null too; without the field the step goes to the foe attacked', () => {

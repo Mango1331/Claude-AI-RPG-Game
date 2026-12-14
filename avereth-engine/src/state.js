@@ -1,3 +1,4 @@
+import { syncSpectator } from './party_line.js';
 import { sharedFight } from './combat_roles.js';
 import { reduceParty, rememberMember } from './party.js';
 // Campaign state = fold(events). Event-sourced: the event log is the only persistent truth; this reducer derives
@@ -265,6 +266,7 @@ export function applyEvent(state, e) {
             break;
         }
         case 'scene.entered':
+            if (['npc','creature'].includes(state.entities[d.id]?.kind)) syncSpectator(state.encounter,d.id,d.band);
             if (!state.scene.present.includes(d.id)) {
                 state.scene.present.push(d.id);
                 // NPC E3 (R10): the turn this person's current presence began, derived from the events (no event of its
@@ -277,6 +279,7 @@ export function applyEvent(state, e) {
             if (state.entities[d.id]?.away) delete state.entities[d.id].away;
             break;
         case 'scene.left':
+            syncSpectator(state.encounter,d.id,null,true);
             rememberMember(state,d.id,state.scene.at);
             if (state.scene.present.includes(d.id)) socialParted(state, d.id);
             state.scene.present = state.scene.present.filter((x) => x !== d.id);
@@ -302,6 +305,7 @@ export function applyEvent(state, e) {
         case 'journey.party':
             break;
         case 'scene.position':
+            if (state.scene.present.includes(d.id) && ['npc','creature'].includes(state.entities[d.id]?.kind)) syncSpectator(state.encounter,d.id,d.band);
             // Patch 7.1: the knot someone stands in stays theirs until the story sets another (or "apart": null)
             state.scene.positions[d.id] = { band: d.band, cover: d.cover || 'none', ...(d.cluster !== undefined ? { cluster: d.cluster } : Object.hasOwn(state.scene.positions[d.id] || {}, 'cluster') ? { cluster: state.scene.positions[d.id].cluster } : {}) };
             break;

@@ -1,8 +1,8 @@
-import { sharedFight } from './combat_roles.js';
+import { sharedFight, hasPartner } from './combat_roles.js';
 import { defeatTally } from './v4/guild.js';
 import { recordWork } from './party_rewards.js';
 import { following, membersOf, partyDecision } from './party.js';
-import { canFight } from './party_line.js';
+import { canFight, lineBand } from './party_line.js';
 // Engine facade — the whole API a host (SillyTavern extension, tests, CLI) needs:
 //
 //   startCampaign(content, {seed, firstMessage})      -> events            (stored with the first message)
@@ -180,7 +180,7 @@ function storyTurn(s, content, text, intent, dice, emit, situations, c = false) 
     }
     const pcAction = pcActionOf(s, content, intent, text);
     let unbookedTactic;
-    if (pcAction && sharedFight(s.encounter) && intent.coordination) {
+    if (pcAction && hasPartner(s.encounter) && intent.coordination) {
         const r=partyDecision(s,content,intent.coordination,text,'pc',emit);
         if (!r.done) {
             if (intent.kind==='hold') return {kind:'note',text:'Tactical discussion. '+r.reason};
@@ -188,7 +188,7 @@ function storyTurn(s, content, text, intent, dice, emit, situations, c = false) 
         }
     }
     if (pcAction?.kind==='flee' && sharedFight(s.encounter))
-        pcAction.together=intent.together===true && !/\b(?:alone|without them|leave them)\b/i.test(text);
+        pcAction.together=hasPartner(s.encounter) && intent.together===true && !/\b(?:alone|without them|leave them)\b/i.test(text);
     const offerStep=(intent.phase || [intent]).find(a=>a.kind==='surrender');
     if (offerStep) {
         const possible=negotiators(s);
@@ -770,7 +770,7 @@ function combatTurn(s, content, dice, emit, { trigger = null, pcAction: declared
         started = { reason: enc.ambush_reason, order: enc.order.map(named).join(' > '), ambush: enc.ambush };
     } else {
         enc = clone(s.encounter);
-        if(sharedFight(enc)) for(const member of following(s)) {
+        if(c) for(const member of following(s)) {
             const actor=enc.combatants[member.who];
             if(actor && member.priority) actor.current.priority={...member.priority};
             else if(!actor && member.combat && s.entities[member.who].sheet) addCombatant(enc,s,content,member.who,'ally',null,{c});
@@ -836,7 +836,7 @@ function combatTurn(s, content, dice, emit, { trigger = null, pcAction: declared
         const transfer=surrenderTransfers(s,content,terms,assets,{target:offer.target});
         transfer.events.forEach(emit);
         if (transfer.events.some(e=>e.t==='item.equipped')) refreshCombatGear(s,content,enc);
-        enc.negotiation={id:enc.id+'.t'+s.turn+'.'+hash32(JSON.stringify([offer.target,terms,negotiationRevision(s)])),stage:'offered',at:s.scene.at,target:offer.target,terms,released:transfer.receipts,...sharedFight(enc) && offer.group?{group:true}:{}};
+        enc.negotiation={id:enc.id+'.t'+s.turn+'.'+hash32(JSON.stringify([offer.target,terms,negotiationRevision(s)])),stage:'offered',at:s.scene.at,target:offer.target,terms,released:transfer.receipts,...hasPartner(enc) && offer.group?{group:true}:{}};
     }
     // Patch 8.1: those of the group who were unaware of him enter once the fight goes on past its opening (never one
     // that ended it); they take their place in the fixed Turn order from here, no Turn is replayed for them
@@ -849,31 +849,12 @@ function combatTurn(s, content, dice, emit, { trigger = null, pcAction: declared
     // Hotfix c.6.6.18: the offensive item his resolved attack used is used up, once; a refused one stays his
     const thrown = res.illegal ? null : res.records.find((r) => r.actor === 'pc' && r.item);
     if (thrown) usedUp(s, content, emit, thrown);
-    // Prototype C (4.3.0-c.6.6.6, live 18.10.2026: "I walk in range of Feral Hound B and C and D" moved him nearer to no
-    // one: B, C and D were not in the fight): his step brings him nearer to those outside the fight he moves among too
-    // (src/v4/scene_handles.js approachedBy); their distances are the engine's then, not the story's
-    if (c && !res.illegal) {
-        const act = pcAction || (trigger?.actor === 'pc' ? trigger : null);
-        for (const mine of res.records.filter(r => r.actor === 'pc')) {
-            // .282 K9 (S2): his sprint is two such steps among those outside the fight too
-            if (mine.kind === 'sprint' && act) {
-                // .282 Gegenreview (area 3, no. 4): one projection, then its second band (the fight's line snapshot does
-                // not move between two projections)
-                // the second band goes the way the first went for that person (he may run toward someone as he runs off)
-                for (const x of approachedBy(s,{move:mine.dir,moveTarget:mine.focus ?? act.target ?? null}).filter(x=>!enc.combatants[x.id])) {
-                    const was = s.scene.positions[x.id]?.band;
-                    const step = was ? bandIndex(x.to) - bandIndex(was) : 0;
-                    emit({t:'scene.position',d:{id:x.id,band:bandName(bandIndex(x.to) + step),cover:s.scene.positions[x.id]?.cover || 'none'}});
-                }
-                continue;
-            }
-            const step = !act ? null : mine.kind === 'move' ? {move:mine.dir,moveTarget:Object.hasOwn(mine,'focus') ? mine.focus : act.target ?? null}
-                : mine.reposition && mine.phase_slot ? {move:mine.dir,moveTarget:mine.focus}
-                : mine.move ? {move:'closer',moveTarget:mine.phase_slot ? mine.target : act.move_target ?? null}
-                : mine.after_move ? {move:'away',moveTarget:null} : null;
-            for (const x of step ? approachedBy(s,step).filter(x=>!enc.combatants[x.id]) : [])
-                emit({t:'scene.position',d:{id:x.id,band:x.to,cover:s.scene.positions[x.id]?.cover || 'none'}});
-        }
+    // Even a two-step pass can end at the same band on the opposite side.
+    if (enc.line) for (const id of s.scene.present) {
+        if (enc.combatants[id] || !Object.hasOwn(enc.line.x,id)) continue;
+        const band=lineBand(enc.line,'pc',id), known=s.scene.positions[id];
+        if (known?.band!==band && (known?.band || res.records.some(r=>r.actor==='pc' && (r.move || r.from!==undefined))))
+            emit({t:'scene.position',d:{id,band,cover:known?.cover || 'none'}});
     }
     if (enc.log.length > 20) enc.log = enc.log.slice(-20);
     // the Turns resolved when the reply opened the fight come first for the narrator; the panel showed them already

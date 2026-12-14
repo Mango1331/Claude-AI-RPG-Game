@@ -52,7 +52,7 @@ test('P05 formation: front one step toward the foes (at most to the nearest foe)
     assert.equal(memberX(0, 'SHORT', 'front', [-2]), -1, 'the foes on the other side: front toward them');
     assert.equal(memberX(0, 'MEDIUM', null, [-2, 3]), 2, 'foes on both sides: the side away from the nearest foe');
     assert.equal(memberX(2, 'LONG', null, [3], { lo: -3, hi: 3 }), -1, 'from Alaric\'s x, not from the origin');
-    assert.equal(memberX(-2, 'LONG', null, [1], { lo: -3, hi: 3 }), -3, 'within the bounds: the nearest x of that side');
+    assert.equal(memberX(-2, 'LONG', null, [1], { lo: -3, hi: 3 }), -5, 'distance maintained across original boundary');
 });
 
 test('P05 joining a fight under way: from Alaric\'s current x, also after he moved and at the edge of the line', () => {
@@ -73,5 +73,5 @@ test('P05 joining a fight under way: from Alaric\'s current x, also after he mov
         assert.equal(line.x[DOLE], memberX(pcX, band, base.party.members[DOLE].formation, foes, line), `Alaric at ${pcX}`);
     }
     const edge = join(-3, (s) => { s.scene.positions[DOLE] = { band: 'MEDIUM', cover: 'none' }; s.party.members[DOLE].formation = null; });
-    assert.deepEqual([edge.x[DOLE], edge.lo], [-3, -3], 'Alaric at the edge: Dole MEDIUM on his side, at the nearest x there (the line not widened)');
+    assert.deepEqual([edge.x[DOLE], lineBand(edge,'pc',DOLE)], [-5, 'MEDIUM'], 'Dole maintains MEDIUM on his side');
 });

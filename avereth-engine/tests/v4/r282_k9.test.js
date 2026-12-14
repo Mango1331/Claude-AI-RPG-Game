@@ -40,13 +40,13 @@ test('S2 party line (User22 M44): Alaric sprints two steps away from the Chief, 
     // with an attack it is no phase: one whole action
     assert.match(combat.orderedPhase(ctxOf(s), [{ kind: 'sprint', dir: 'away' }, { kind: 'attack', target: CHIEF, skill: 'mage.flame_lance' }], { preview: true }).illegal, /Flucht verbraucht den ganzen Zug|Major/);
     assert.deepEqual(combat.orderedPhase(ctxOf(s), [{ kind: 'sprint', dir: 'away' }], { preview: true }).records.map((x) => x.kind), ['sprint']);
-    // one step from the edge: the second step is illegal, so is the sprint; the fight is untouched (no partial booking)
-    const edge = ctxOf(s, (e) => { e.line.x.pc = e.line.lo + 1; });
+    // one step before LONG: the second step is illegal, so is the sprint; the fight is untouched (no partial booking)
+    const edge = ctxOf(s, (e) => { e.line.x.pc = e.line.x[CHIEF] - 2; });
     const before = structuredClone(edge.enc);
-    assert.match(combat.sprintAction(edge, 'pc', 'away').illegal, /^Sprint: The edge of the encounter is reached\. Flee to leave it\./);
+    assert.match(combat.sprintAction(edge, 'pc', 'away').illegal, /^Sprint: Already at LONG\. Flee to leave the encounter\./);
     assert.deepEqual(edge.enc, before);
-    // at the edge itself: refused as the one step is
-    assert.match(combat.sprintAction(ctxOf(s, (e) => { e.line.x.pc = e.line.lo; }), 'pc', 'away').illegal, /edge of the encounter/);
+    // at LONG itself: refused as the one step is
+    assert.match(combat.sprintAction(ctxOf(s, (e) => { e.line.x.pc = e.line.x[CHIEF] - 3; }), 'pc', 'away').illegal, /Already at LONG/);
     // closing in where one step reaches is no sprint
     assert.equal(combat.sprintAction(ctxOf(s, (e) => { e.line.x.pc = e.line.x[CHIEF] - 1; }), 'pc', 'closer', CHIEF).illegal, 'One step already reaches: a sprint is two steps.');
 });
@@ -59,8 +59,8 @@ test('S2 HUD and planner: the sprint is offered in a fight, checked on the fight
     assert.deepEqual([ok.ok, ok.mapped.intent], [true, { kind: 'sprint', dir: 'away', target: null }]);
     assert.deepEqual(hudCommands({ id: 'h1', kind: 'sprint', dir: 'away' }), [{ seq: 1, type: 'move', dir: 'away', target: null, sprint: true }]);
     const edge = structuredClone(s);
-    edge.encounter.line.x.pc = edge.encounter.line.lo + 1;
-    assert.match(validateActionSelection({ id: 'h2', kind: 'sprint', dir: 'away' }, edge, content).reason, /edge of the encounter/);
+    edge.encounter.line.x.pc = edge.encounter.line.x[CHIEF] - 2;
+    assert.match(validateActionSelection({ id: 'h2', kind: 'sprint', dir: 'away' }, edge, content).reason, /Already at LONG/);
     assert.equal(PLANNER_VERSION, 'plan-c0.8-exp-arch4'); // Arch-Paket 4: plan-c0.8-exp-arch4 (unlisted, §13.6); Paket 1C: plan-c0.7-exp-arch1 (gold); User24: plan-c0.5 (LOCAL REACH way out); .285 E3: plan-c0.6 (the go's relation contract); both keep the sprint field
 });
 

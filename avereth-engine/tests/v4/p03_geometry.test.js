@@ -28,3 +28,48 @@ test('P03 G02/G16/G17: coordinates alone never grant group actions, participatio
     assert.ok(!r.outcome.ended.xp_shares);
     assert.equal(r.state.encounter,null);
 });
+import {moveAction,sprintAction,initEncounter,attackAction,orderedPhase,distance} from '../../src/combat.js';
+import * as geometry from '../../src/party_line.js';
+const field=(left=-1,right=1)=>{
+    const s=at(u22,27);
+    Object.assign(s.encounter.line.x,{pc:0,[A]:left,[B]:right});
+    projectBands(s.encounter);
+    return s;
+};
+const ctx=s=>({enc:s.encounter,state:s,content,c:true});
+test('P03 G01/G03: sign, symmetry, two sides, translation and a deliberate direction',()=>{
+    const s=field(), e=s.encounter;
+    assert.equal(distance(e,A,B),'MEDIUM');
+    assert.equal(distance(e,'pc',A),'SHORT');
+    assert.equal(geometry.relation(e.line,'pc',A).dx,-1);
+    assert.equal(geometry.relation(e.line,A,'pc').dx,1);
+    assert.ok(geometry.projectedStep(e,'pc','closer').illegal);
+    for(const id in e.line.x)e.line.x[id]+=7;
+    assert.equal(geometry.projectedStep(e,'pc','closer',null,{direction:'left'}).to,6);
+    assert.equal(geometry.projectedStep(e,'pc','away',null,{direction:'right'}).to,8);
+    assert.equal(distance(e,A,B),'MEDIUM');
+});
+test('P03 G04/G05: no start wall, both steps or neither, real steps beyond LONG',()=>{
+    const s=field(-2,3),e=s.encounter;
+    e.line.x.pc=-3; projectBands(e);
+    const path=sprintAction(ctx(s),'pc','away',A);
+    assert.deepEqual([path.from,path.via,path.to],[-3,-4,-5]);
+    assert.ok(moveAction(ctx(s),'pc','away',A).illegal);
+    assert.equal(geometry.relation(e.line,'pc',B).steps,8);
+    assert.equal(distance(e,'pc',B),'LONG');
+    assert.equal(sprintAction(ctx(s),'pc','closer',B).to,-3);
+    e.line.x.pc=-4; projectBands(e);
+    const old=structuredClone(s);
+    assert.ok(sprintAction(ctx(s),'pc','away',A).illegal);
+    assert.deepEqual(s,old);
+    assert.equal(geometry.memberX(-3,'SHORT',null,[-2]),-4);
+});
+test('P03 G02: new solo encounter and focused Cleave reach both, no party ledger',()=>{
+    const s=at(u29,97);
+    const e=initEncounter(s,content,null,{actor:'pc',target:A},[A,B].map(id=>({id,side:'hostile'})),'preview',{c:true,preview:true});
+    assert.equal(e.line.x[A],1);
+    assert.equal(e.line.x[B],1);
+    assert.equal(e.participation,undefined);
+    const sel=u29[97].extra.avereth_action_input.selection;
+    assert.deepEqual(check(s,sel).preview.targets.sort(),[A,B]);
+});

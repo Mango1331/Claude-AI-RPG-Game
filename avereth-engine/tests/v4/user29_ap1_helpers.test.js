@@ -80,7 +80,7 @@ test('P06 red/green: her deed against a foe of this conflict in the reply is her
     assert.ok(enc.log.some((x) => x.actor === HILD && x.kind !== 'hold'), 'she acts in her own Initiative (until AP1: kept out)');
     // the same fight without her help: she is no part of it (until AP1 for anyone not of his party)
     const without = turn(withHild(at97), ATTACK_L, 'I close in on the lookout and strike.').s.encounter;
-    assert.ok(!without.combatants[HILD] && !without.helpers && !without.line, 'no helper: the solo fight as before');
+    assert.ok(!without.combatants[HILD] && !without.helpers && without.line && !without.participation, 'no helper: the solo fight as before');
 });
 
 test('P06 no help without this conflict: a pledge in general, an older ally note, kindness, a party member, no conflict here', () => {

@@ -123,6 +123,7 @@ function mixed() {
     s.scene.present.push(WREN);
     s.party.members[WREN] = { ...structuredClone(s.party.members[DOLE]), who: WREN, agreement: 'party.wren' };
     s.encounter.combatants[WREN] = { ...structuredClone(s.encounter.combatants[DOLE]), id: WREN, name: 'Wren', label: 'Wren' };
+    s.encounter.participation[WREN] = {from:s.encounter.pending_xp};
     s.encounter.line.x[WREN] = s.encounter.line.x[DOLE];
     return s;
 }

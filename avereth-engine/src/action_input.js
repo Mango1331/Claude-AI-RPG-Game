@@ -1,4 +1,4 @@
-import { sharedFight } from './combat_roles.js';
+import { hasPartner } from './combat_roles.js';
 import { compactCampaign } from './v4/campaign_start.js';
 import { lineBand, projectedStep } from './party_line.js';
 import {negotiators,checkTerms,counterConsentError,identifiesRecipient,literalQuote,offeredTerms} from './v4/surrender.js';
@@ -385,7 +385,7 @@ export function validateActionSelection(selection,state,content,{ordered = false
         return typeof s.accept==='boolean' && (stage==='counter' || stage==='offered' && !s.accept)
             ? {ok:true,mapped:lowerActionSelection(s,state,content),preview:{}} : refusal('Kein passendes offenes Angebot.');
     }
-    if ((s.group != null || s.together != null) && (!sharedFight(state.encounter) || (s.group ?? s.together)!==true))
+    if ((s.group != null || s.together != null) && (!hasPartner(state.encounter) || (s.group ?? s.together)!==true))
         return refusal('Dafür braucht es eine aktive Kampfgruppe.');
     if(state.encounter?.negotiation)return refusal('Die offene Verhandlung zuerst beantworten oder abbrechen.');
     if(s.kind==='surrender'){
@@ -521,7 +521,7 @@ export function availableActions(state,content) {
         actions.push({key:'negotiation:refuse',kind:'negotiation_answer',accept:false,label:'Verhandlung abbrechen'});
         return {actions,targets:[],tactical};
     }
-    if (sharedFight(state.encounter) && state.encounter.current==='pc' && negotiators(state).length)
+    if (hasPartner(state.encounter) && state.encounter.current==='pc' && negotiators(state).length)
         actions.push({key:'surrender:group',kind:'surrender',group:true,label:'Für die Gruppe um Gnade bitten'});
     if (state.encounter?.current==='pc' && negotiators(state).length) actions.push({key:'surrender',kind:'surrender',label:'Kapitulieren'});
     for(const id of Object.keys(actionsOf(state.entities.pc.sheet,content,rulesetOf(state),state))) {
@@ -531,7 +531,7 @@ export function availableActions(state,content) {
             ...(skill.effects?.some(e=>e.kind==='area')?{anyArea:true}:{})});
     }
     if (tactical) actions.push({key:'sidestep',kind:'sidestep',label:'Ausweichen (−25 % Distanzschaden bis zum nächsten Zug)'});
-    if (sharedFight(state.encounter)) actions.push({key:'flee:group',kind:'flee',together:true,label:'Gemeinsamer Rückzug'});
+    if (hasPartner(state.encounter)) actions.push({key:'flee:group',kind:'flee',together:true,label:'Gemeinsamer Rückzug'});
     if (state.encounter) actions.push({key:'flee',kind:'flee',label:'Flucht (ganzer Zug)'});
     // User29 P01: a step closer or back with or without a target (without one: the visible foes, in a fight all living
     // foes, on the line the one side they stand on); only with foes on both sides of the line is a target his to choose
@@ -894,7 +894,7 @@ export function plannedNegotiation(commands,input,hud,state,content,text) {
             if (error) return refusal(TERMS_SAID[error] || error);
             if (c.terms.some(t=>t.mode==='give') && !identifiesRecipient(state,c.target,text))
                 return refusal('Die direkte Übergabe braucht einen eindeutig bezeichneten Empfänger.');
-            steps.push({id,kind:c.type,target:c.target ?? null,terms:c.terms,...sharedFight(state.encounter) && /\b(?:we|all of us|our party|both of us|together)\b/i.test(c.quote)?{group:true}:{}});
+            steps.push({id,kind:c.type,target:c.target ?? null,terms:c.terms,...hasPartner(state.encounter) && /\b(?:we|all of us|our party|both of us|together)\b/i.test(c.quote)?{group:true}:{}});
         } else if (c.type==='negotiation_answer') {
             const error=c.accept && counterConsentError(state,content,text);
             if (error) return refusal(error);

@@ -890,6 +890,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         for (let i = 0; i < parts.length; i++) { if (at >= pos && at < pos + parts[i].length + 1) { k = i; break; } pos += parts[i].length + 1; }
         return (k < 0 ? deed : parts.slice(Math.max(0, k - 1), k + 2).join(' ')).replace(/’/g, "'");
     };
+    const helperDeeds = new WeakSet();
     const stanceRefusal = (who, d) => {
         if (!['hostile', 'ally', 'stand_down'].includes(d.kind) || typeof d.evidence !== 'string' || !d.evidence.trim())
             return 'only a fight stance moves the engine\'s attitude (kind hostile, ally or stand_down, with the reply\'s words that show it); how someone regards Alaric – gratitude, trust, liking, offence, a grudge – is regard on the memory of that moment';
@@ -918,6 +919,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (d.kind === 'hostile' && !attacks)
             return `${entityLabel(s, who)}: the evidence shows no attack of theirs (a look, a word, a threat or a raised weapon is no hostile deed that may open violence)`;
         const fightsForHim = labels.length > 0 && attackCommitted(around, null, labels, []) && !/\b(?:at|on|into|toward|towards)\s+(?:alaric|him)\b/i.test(around);
+        if (d.kind==='ally' && fightsForHim) helperDeeds.add(d);
         if (d.kind === 'ally' && !fightsForHim && !STANCE_PLEDGE.test(deed))
             return `${entityLabel(s, who)}: the evidence shows no pledge or deed of theirs on his side (ordinary words are no alliance)`;
         return null;
@@ -2445,7 +2447,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 if (d.kind === 'ally' && !helping && !helperRefusal(s, who)) {
                     const ref = conflictReference(s, content, aroundOf(d.evidence));
                     if (ref.ok) grant('owner.helper_stance');
-                    if (ref.ok) emit({ t: 'helper.agreement', d: { who, phase: 'accepted', via: 'stance', at: s.scene.at, turn: s.turn, evidence: d.evidence, ...(ref.foe ? { foe: ref.foe } : {}) } });
+                    if (ref.ok) emit({ t: 'helper.agreement', d: { who, phase: 'accepted', via: 'stance', at: s.scene.at, turn: s.turn, evidence: d.evidence, ...(helperDeeds.has(d)?{deed:true}:{}), ...(ref.foe ? { foe: ref.foe } : {}) } });
                 } else if (helping && (d.kind === 'stand_down' || d.kind === 'hostile')) {
                     grant('owner.helper_stance');
                     emit({ t: 'helper.agreement', d: { who, phase: d.kind === 'hostile' ? 'turned' : 'withdrawn', via: s.encounter.helpers[who].via, at: s.scene.at, turn: s.turn, evidence: d.evidence } });

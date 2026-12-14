@@ -60,6 +60,16 @@ export function arrivalFloor(s, content, from, to) {
     return local ? t.go_min_same_settlement : t.go_min_elsewhere;
 }
 
+/**
+ * User30 .289 (A1, C30-07): he stands at a point on the way, not at the place itself – a halt left him in the area he set out
+ * in (world.js bookOnTheWay: the place node stays the area's, the scene is "On the way to …"); back to that place is a way.
+ */
+export function onTheWay(s) {
+    const at = s.scene?.at;
+    return !!at && !!s.places?.[at] && !dungeonOf(s, at) && typeof s.scene.place === 'string' && s.scene.place.startsWith('On the way to ')
+        && s.scene.place !== placeName(s, at);
+}
+
 /** The time of a way's travel (time.advanced why travel) with the travellers' mana and stamina on the road. */
 export function travelTimeEvents(s, content, minutes, travellers = ['pc']) {
     if (!(minutes > 0)) return [];

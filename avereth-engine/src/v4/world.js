@@ -7,7 +7,7 @@ import { floorRefusal, goesFrom } from './dungeon.js';
 import { placeParent, placeIdentity, placeKey, localKind, holderOf as placeHolder, narratedInside, placeBoundHome } from './place_refs.js';
 import { resolvePlaceRef, usualPersonNamed } from './place_book.js';
 import { stepsOf, storedAuth, sceneRelation, covers, leavesSettlement } from './movement.js';
-import { arrivalEvents, arrivalFloor, travelTimeEvents, locationOf, nearbyNewPlace } from './arrival.js';
+import { arrivalEvents, arrivalFloor, travelTimeEvents, locationOf, nearbyNewPlace, onTheWay } from './arrival.js';
 import { sceneSteps } from './extract.js';
 import { privateQuestsOf, questVisible } from '../content.js';
 // Runtime V4: applying the extractor's world deltas (docs/RUNTIME_V4_PLAN.md §5.2). After the narrator's reply the
@@ -103,6 +103,10 @@ const REQUIRE = /\b(?:must|required?|requires|need(?:s|ed)?|before|until|unless|
 /** Natural batch on .191: the kind of a refused creature.new (its species, body plan and count) for the thread guard. */
 /** The reasons a later step of the message waits on another (ui/model/turn_changes.js HALT): no way of its own refused. */
 const HELD_BEFORE = new Set(['walk stopped', 'rest interrupted', 'arrival pending']);
+// User30 .289 (A1, C30-09): a halt's reason that puts him at the edge of a town (its gate, walls, streets), and one that
+// puts him still short of it (on the road toward it, in sight of it, before its gate)
+const TOWN_EDGE = /\b(?:gates?|gatehouse|gateway|walls?|queue|streets?|square|market\w*|toll\s*house|inside\s+(?:the\s+)?(?:town|city))\b/;
+const SHORT_OF_TOWN = /\b(?:before|short\s+of|toward|towards|approach\w*|(?:road|way|path|track)\s+(?:to|toward|towards)|sight\s+of|not|never|miles?|leagues?|hours?|away\s+from|outside\s+(?:the\s+)?(?:walls|town|city))\b/;
 /** Fachplan Reise/Ort/Szene L10: the class of an arrival's refusal by its rule (and the engine's own reason text). */
 export function endClass(rule, why = '') {
     if (rule === 'combat') return 'combat';
@@ -1341,7 +1345,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
      * the land); a way that stays in his settlement or Dungeon stops where he is. Who goes with him: the way's own charge and the
      * report's "with" of it, whoever joins him in this reply by the party's own rules, its followers unless he goes alone.
      */
-    const bookOnTheWay = (g, said = [], { halt = true, minutes = 0 } = {}) => {
+    const bookOnTheWay = (g, said = [], { halt = true, minutes = 0, setOut = false } = {}) => {
         if (s.encounter) return false;
         const start = s.scene.at;
         // Mechanikrunde T5 (ENT-424, §12.6): his stop on the way (a halt: PULSE's, the report's) lies in the area he sets out
@@ -1382,8 +1386,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const previousStep = step;
         step = { kind: 'engine' };
         // Arch-P3/4 fix (§13.4.1; Patch 5): a further leg on the road he is already on moves on as well where the reply tells
-        // time on it (an hour or more): whoever does not go with him (the last leg's creatures, the dead) stays behind
-        if (road !== start || minutes >= content.rules.time.engine_clock.go_min_elsewhere) {
+        // time on it (an hour or more): whoever does not go with him (the last leg's creatures, the dead) stays behind.
+        // User30 .289 (A1, C30-07; GPT: leaving an encounter in the same area resets who is there): so does PULSE's stop (he
+        // set out, something stopped him further on) and the report's halt of a way he set out on from the place itself (not
+        // from a point on the way he already stands at, not from the realm's road): from the open land of an area his stop
+        // lies in that same area (road === start), and until now a stop short of an hour left the dead of his last fight and
+        // the people of the place with him (M256: four dead boars in the orchards on the way to the Guild hall)
+        // (a halt the reply tells time on is way he made, from a point on the way too – the time alone is no reason to keep
+        // him: GPT-U30 A1; never away from a living foe that holds him, whom the halt does not shake off)
+        const held = (s.scene.threats || []).some((id) => s.scene.present.includes(id) && statusOf(s, id) !== 'dead');
+        const leftPlace = setOut || (halt && !held && ((!onTheWay(s) && s.places[start]?.kind !== 'realm') || minutes > 0));
+        if (road !== start || leftPlace || minutes >= content.rules.time.engine_clock.go_min_elsewhere) {
             // .286 (OPT A4): who joins or follows him in this reply by the engine's own party rules walks the road with him
             const joiners = (answer?.deltas || []).filter((x) => x?.type === 'party' && ['accept', 'follow'].includes(x.act) && typeof x.who === 'string')
                 .filter((x) => { const id = idOf(x.who); return id && !said.includes(id) && s.entities[id]?.kind === 'npc' && state.scene.present.includes(id) && s.scene.present.includes(id)
@@ -1520,7 +1533,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // Arch-P3/4 fix (§13.4.1): a stop short of the way's place (the trap that caught him) is no goal reached and ends the
         // walk: the turn's end names the place he did not reach, and the people of that place are not met at the stop
         const short = !!g.stop && g.stop !== g.to;
-        if (to === s.scene.at) { if (!short) reachedGoals.set(String(g.seq), to); return !short; }
+        // (User30 .289 A1: from a point on the way in its area – a halt's – he walks back to the place itself)
+        if (to === s.scene.at && !(onTheWay(s) && !short)) { if (!short) reachedGoals.set(String(g.seq), to); return !short; }
         // a Living Dungeon's gate that turns him back (its fee, who may enter, how many are inside): he reached the gate
         const root = trueDungeonOf(s, to);
         const shut = root && to !== root && trueDungeonOf(s, s.scene.at) !== root ? gateRefusal(to) : null;
@@ -1537,8 +1551,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const said = Array.isArray(expected[String(g.seq)]?.with) ? expected[String(g.seq)].with : null;
         metAtArrival.clear();
         const party = companions(said, { seq: g.seq, type: 'expected' }, [g, ...(auth.gos || []).slice(i + 1).filter((x) => x.along)], to);
+        const back = to === from; // (User30 .289 A1: back from a point on the way to the place itself)
         arriveThrough(to, party);
-        if (s.scene.at === from) return false;
+        if (s.scene.at === from && !back) return false;
         if (!short) travel.push({ seq: 0, ok: true }); // Arch-P3/4 fix (§13.4.1): an arrival applied before the reply's lines
         if (!short) reachedGoals.set(String(g.seq), s.scene.at);
         for (const id of metAtArrival) admitPresence(id, { seq: g.seq, type: 'expected' });
@@ -1547,6 +1562,16 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // §13.4.4: the flat travel time of this arrival (the report's own time for the way is credited against it)
         if (auth.c) bookRoadTime(arrivalFloor(s, content, from, s.scene.at), ['pc', ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)]);
         return !short;
+    };
+    // User30 .289 (A1, C30-09): the town of a way's goal (a place inside a settlement he is not in) that the report's halt
+    // names as where it stopped him – at its gate, walls or streets, not on the way toward it – else null
+    const haltTown = (g, h) => {
+        const town = typeof g.to === 'string' && s.places[g.to] ? settlementOf(s, g.to) : null;
+        if (!town || town === g.to || settlementOf(s, s.scene.at) === town || dungeonOf(s, s.scene.at)) return null;
+        const why = normText(h?.reason || '');
+        const name = normText(s.places[town]?.name || '');
+        if (name.length < 3 || !(` ${why.replace(/[^a-z0-9']+/g, ' ')} `).includes(` ${name.replace(/[^a-z0-9']+/g, ' ')}`)) return null;
+        return TOWN_EDGE.test(why) && !SHORT_OF_TOWN.test(why) ? town : null;
     };
     let openFindGoal = null; // Arch-P3/4 fix (§13.4.1): the way on to a place not known yet that left him on the road
     // Arch-P3/4 fix (§13.4.4): the reply's time for the part of a way he did not finish – the halt's own minutes, else the told
@@ -1570,7 +1595,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // Arch-P4: also when an earlier reply to this outcome took him on into a place of its goal (a place line, alaric_here):
     // he stands inside it, and the command phase had left him elsewhere
     const movedOn = typeof outcome.scene_at === 'string' && outcome.scene_at !== s.scene.at;
-    const behindHim = !!lastOpen && typeof lastOpen.to === 'string' && (lastOpen.to === s.scene.at || (movedOn && !!s.places[lastOpen.to] && lineage(s, s.scene.at).includes(lastOpen.to)))
+    const behindHim = !!lastOpen && typeof lastOpen.to === 'string' && ((lastOpen.to === s.scene.at && !onTheWay(s)) || (movedOn && !!s.places[lastOpen.to] && lineage(s, s.scene.at).includes(lastOpen.to)))
         && !lastOpen.back && !lastOpen.stop && !lastOpen.section;
     if (behindHim) for (const g of auth.gos || []) reachedGoals.set(String(g.seq), g.to ?? s.scene.at);
     // Arch-P3/4 fix (§13.4.2): the last way of the message after a step of it that waits for this reply where he stands (a
@@ -1607,7 +1632,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             // Arch-P3/4 fix (§13.4.4): the way up to PULSE's stop is travel time, booked once as at the report's halt, for him
             // and the followers who set out with him (as before Arch-P3)
             const setOut = following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who);
-            const at = bookOnTheWay(g, leg.with, { minutes: share }) ? s.scene.at : null;
+            const at = bookOnTheWay(g, leg.with, { minutes: share, setOut: true }) ? s.scene.at : null;
             leg.booked.stop = at;
             if (auth.c) bookRoadTime(share, [...new Set(['pc', ...setOut, ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)])]);
             break;
@@ -1626,6 +1651,18 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             const told = said === null ? null : Math.min(said, wayCap(g, floor));
             // Korrekturrunde 1 (K1-04, R04): a halt of 0 minutes is a way he never set out on: he stays where he is (no point
             // on the way, no road, no travel time, no goal of it); nothing after the halt latches
+            // User30 .289 (A1, C30-09; GPT: the town reached is not the place in it): a halt that tells where it stopped him as
+            // the town of his way's goal (its gate, its walls, its streets: "the cart queue at Alderwatch's west gate") is his
+            // arrival in that town, its own place (no new one); the place in it he set out for stays his goal. Until now a halt
+            // of 0 minutes kept him where he set out while the reply's hours on the road were booked (M262)
+            const town = haltTown(g, reportHalt.h);
+            if (town) {
+                if (haltIndex === null) haltIndex = events.length;
+                arriveOnWay({ ...g, stop: town }, i);
+                if (s.scene.at === town) goOnGoal(g);
+                moves.halt = (moves.halt || 0) + 1;
+                break;
+            }
             if (reportHalt.h?.minutes === 0) {
                 if (haltIndex === null) haltIndex = events.length;
                 haltStays = true;

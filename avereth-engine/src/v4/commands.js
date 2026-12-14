@@ -1,6 +1,6 @@
 import { chosenQuarry, findIndividual, quarryTrail } from './quarry.js';
 import { knownRouteTarget } from './known_routes.js';
-import { arrivalEvents, arrivalFloor, travelTimeEvents, travelManaEvent, nearbyNewPlace } from './arrival.js';
+import { arrivalEvents, arrivalFloor, travelTimeEvents, travelManaEvent, nearbyNewPlace, onTheWay } from './arrival.js';
 import { withUnlisted } from './unlisted.js';
 import { resolvePersonRef } from './identity.js';
 
@@ -1488,7 +1488,8 @@ const HANDLERS = {
             ctx.auth.timeCap = Math.max(ctx.auth.timeCap, ctx.auth.gos.some((g) => g.to && !sameSettlement(s, g.to, c.to)) ? content.rules.time.travel_cap_min : content.rules.time.default_cap_min);
             return { status: 'authorized', line: `RETURNS — to ${name} after the steps before (the story decides whether he gets back).${plan ? termsLine(s, cond, origin, c.alone === true && !!back.followers?.length) : ''}` };
         }
-        if (known && c.to === s.scene.at) return { status: 'refused', reason: 'already here', done: true, line: `NOTHING TO DO — he is already at ${placeName(s, c.to)}.` };
+        // User30 .289 (A1): a point on the way in the area of the place (a halt left him there) is not the place: back to it is a way
+        if (known && c.to === s.scene.at && !onTheWay(s)) return { status: 'refused', reason: 'already here', done: true, line: `NOTHING TO DO — he is already at ${placeName(s, c.to)}.` };
         if (envx?.c && rulesetOf(s) >= 2 && !ctx.auth.gos.length && c.within === s.scene.at && s.places[c.within]?.dungeon?.real) {
             const entry = section || (known && positionOf(s, c.to));
             if (entry?.root === c.within && entry.level === 1 && entry.k === 1 && (chosen === 'enter' || c.wayIn || (chosen !== 'approach' && entersThisDungeon(c.quote, placeName(s, c.within)))))

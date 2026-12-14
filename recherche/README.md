@@ -2,9 +2,12 @@
 
 Wegweiser zu Berichten, nicht zweite Statusdatei. Aktuelle Arbeiten und Freigaben stehen ausschließlich in [03](../03_AKTUELLER_PROJEKTSTAND.md), Originale im [Runindex](../testrun_10b/README.md). Zahlen, Kosten, Tests und einzelne Kandidaten stehen in den verlinkten Berichten.
 
-## Aktuelle Fachplanungsgrundlagen
+## Aktuelle Entwicklungsgrundlage
 
-- P03 · [Fachplan, Gegenreview und Nutzerentscheidungen](AVERETH_P03_KAMPFGEOMETRIE_FACHPLAN.md) · [Umsetzung, Abnahme und Schnittstelle .290](AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md).
+- **UI-Experiment:** [Masterauftrag UI-0–UI-9](AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md) – integrierte Bühne, kreativer Atlas, Agentenentwicklung und echte Browser-Spieltests; separater Produktbranch ab `bc4de733`. Keine weitere allgemeine Vorab-Forschung.
+
+
+- P03 · [Fachplan, Gegenreview und Nutzerentscheidungen](AVERETH_P03_KAMPFGEOMETRIE_FACHPLAN.md) · [Umsetzung, Restkorrekturen, GPT-GO und Schnittstelle .290](AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md).
 - UI: [abgeschlossenes Codex-Labor](AVERETH_UI_UX_LABOR_CODEX/README.md) · [GPT-Gegenreview](AVERETH_UI_UX_LABOR_CODEX/GPT_REVIEW.md) · [verbindliche Planungsvorgaben und persönliches Feedback](AVERETH_UI_UX_LABOR_CODEX/USERFEEDBACK_01.md). Claude Phase I/II sind Vorstufen, keine laufenden Aufträge.
 - Übernommene .289 · [User31-Mini-Patch](../testrun_10b/user-20261214-061727-289/MINIPATCH_UMSETZUNG_UND_ABNAHME.md) · [GPT-GO](../testrun_10b/user-20261214-061727-289/GPT_MINIPATCH_REVIEW.md).
 

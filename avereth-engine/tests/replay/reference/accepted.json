@@ -3,5 +3,979 @@
  "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Korrekturrunde 1 (7 Fälle gegen 720e7466) liegt in arch5/k1_accepted.json, die von Paket 5 (1.348 Fälle gegen b4abc8ab) am Commit 720e7466. Nutzertest D1–D6 (11.12.2026, Designvereinfachungen ENT-428–433): Ursachen D1-card, D2-price, D3-price, D3-lot (24 Fälle, je am echten Vorzustand und am Antworttext geprüft). Nutzertest Phase 1 (11.12.2026): Ursache D4-desk (3 Fälle b17-mage). Abschlusskorrektur N9 (11.12.2026): Ursache N9-01-RETURN (19 Fälle, je Ereignis geprüft: nur left.standing). | N10 (Jagdsuche und PER, ENT-443–445): N10-02-INIT (2 Fälle der Schnellläufe, einzeln geprüft; der vollständige Korpus wurde laut Auftrag nicht nachgespielt). | User28-Korrekturen (12.12.2026, ENT-447): U28-03-BAND (18 Fälle, davon 3 bereits angenommene mit erneuertem Fingerabdruck: b16-rogue-sale#30, b19-mage#66, b19-mage#88), U28-15-BID (1 Fall) und nachgetragen N10.1-SEARCH (4 Fälle); alle einzeln gegen den Ausgangsstand d257bf64 geprüft. Der vollständige Batch- und Modern-Korpus wurde wie seit N10 nicht angenommen. | User29-Verbesserungspatch AP3 (13.12.2026): U29-P14P15 (164 neue Fälle, 24 bereits angenommene mit erneuertem Fingerabdruck), je Fall gegen den AP0-Stand e8f4cf8c geprüft: nur STA-Ereignisse und STA-Text. 30 weitere betroffene Fälle waren am AP0-Stand bereits offen und bleiben offen. | User29-Verbesserungspatch AP2 (13.12.2026): U29-P11 (4 neue Fälle, 2 bereits angenommene mit erneuertem Fingerabdruck), je Fall gegen den AP3-Stand b3f22a7a geprüft. P07/P10/P08/P09/P13/P12 ändern keinen Batch-Fall. | User29-Verbesserungspatch AP4 (13.12.2026): U29-P17 (1 Fall) und U29-P22 (1 Fall), je gegen den AP7-Stand 718f94ef geprüft; AP7, AP1a/b, AP5, AP6 und der Abschluss ändern keinen Batch-Fall (Abschlussvergleich gegen AP0 e8f4cf8c: 224 Fälle, alle aus AP3, AP2 und AP4). | User30-Korrekturpatch .289 (14.12.2026): Ursachen U30-B3-LETTERS, U30-B7-PRIMER, U30-B6-CYCLE (nur AP5); 26 neue Fälle, 67 bereits angenommene mit erneuertem Fingerabdruck, je Fall gegen den AP0-Stand a4274641 auf Blattebene geprüft (176 Fälle weichen vom AP0-Stand ab: 164 nur Buchstaben, 11 Primerzeilen, 1 Zyklus-Hinweis). 83 weitere betroffene Fälle waren am AP0-Stand bereits offen und bleiben offen (bekannte 257). AP1–AP4 und AP6 ändern keinen Batch-Fall.",
  "reference_sha": "d53ae6560809d10810da9ed609369e98f4ad0b34",
  "rules": [],
- "cases": {}
+ "cases": {
+  "b16-rogue-sale#17": {
+   "fingerprint": "sha256:92bdc707c2a15b303087180e7da190a432c3d65d85271f8c8ac9747aa883240f",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.sprout, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b16-rogue-sale#19": {
+   "fingerprint": "sha256:1efa0b95f2c4dd50b39e64e2c03a59047451f478789cb4e899595c5543e343da",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.sprout, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b16-rogue-sale#35": {
+   "fingerprint": "sha256:dd08aa300ec97e21f70525f90047d8f10d092f36c8d4a3cfaa7671ccd99d9a37",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.otterhound_second_bar, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b16-rogue-sale#49": {
+   "fingerprint": "sha256:7d1d34b8d71ea99571d70d84302f3b11f8a019ee06a7e9ecad1baa323c7f5112",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monotterhound_willows, PC bei 0 ohne Gruppenrechte. Kontakt beim eigenen Zug bereits erfüllt. Leerer Schritt entfällt vor dem unveränderten Angriff."
+  },
+  "b16-rogue-sale#59": {
+   "fingerprint": "sha256:d40222bb31347d16778c3a86dfa6f801206792044c6093ba1165c2df32aad8f4",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monotterhound_island, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-mage#15": {
+   "fingerprint": "sha256:9848c661f18491acc6625649b8cdb06f7dde8cfeadff4d4a1c02b505069c3eb2",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.wolfyearling, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-mage#29": {
+   "fingerprint": "sha256:b527e0c59f6365e09f4fc12c62dfa8164f57e298d280a91105492f684c923c3e",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.addernear_bank, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-mage#37": {
+   "fingerprint": "sha256:8bd48dbae496d355c0ffee38c3262b5c0cd7957b3c13ef66b9ad60612497edb9",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.monadder2, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-mage#43": {
+   "fingerprint": "sha256:54d493caf9ef4be9852df92d236b943a90ead045b82b84f2c3978d615967b25d",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.monadder3, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-mage#49": {
+   "fingerprint": "sha256:1d6105b6b52c6fe74af23cfcea699272fee6b27151b38173f5bb5255e29f198f",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.monbigadder5, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-mage#63": {
+   "fingerprint": "sha256:96acac5fa2a915c31f37eb4514dfd9b953d9d6291ccbce4792b547887ad90d6c",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.fen_adder_holt, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-mage#79": {
+   "fingerprint": "sha256:34748690da9b22963ebc234d6a1503d5794f2d2bd9fbec47d734217c317f7b37",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.creatureyearling_wolf, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-mage#93": {
+   "fingerprint": "sha256:df53b5b8daeb6d08b64e40957043394ce1f4735e5df73360c5518b709996502a",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.adder_bank, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-mage#107": {
+   "fingerprint": "sha256:aee2311e1df43686e994367a38ae2f364ba75a8de77f91a0f0cf33097230d243",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.monbigadder, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-mage#125": {
+   "fingerprint": "sha256:a79b01ba14f94cbd272b688f4b25b3b1ae8f33118628fc51a298f41dc057ae56",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.adder_stool, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-mage#131": {
+   "fingerprint": "sha256:1011b5b571af15d76bfc8c0efdac42e8a8450f9fa62b358566d386730b5bf99a",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.monadder_stool4, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-mage#135": {
+   "fingerprint": "sha256:46c5dc73127b799443e0f653f6bcf3c0602bf74ab66e2574ad21fcdc0c1c3caa",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.monadder_fifth, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-mage#153": {
+   "fingerprint": "sha256:4c752e40bca0878d1eb232bbb020b2fdb1ea3b559ac2055a1881622ff8f5e390",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.gnoll_lookout, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig. Zuschauer mon.group_quarry_gnoll_workers_1 bleibt auf 3, relativ LONG → MEDIUM. Zuschauer mon.group_quarry_gnoll_workers_2 bleibt auf 3, relativ LONG → MEDIUM. Zuschauer mon.group_quarry_gnoll_workers_3 bleibt auf 3, relativ LONG → MEDIUM."
+  },
+  "b17-mage#159": {
+   "fingerprint": "sha256:98c3c66e586e941921d028a7fae52f74491f9f856b244df83f4b40117d3f2ca7",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.group_quarry_gnoll_workers_1, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-mage#189": {
+   "fingerprint": "sha256:ef20ffde5326a3d6e03d9647a3581cb89387bfbc89bda7499652aa23146ab67b",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monquarry_gnoll_den_pair_1, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-rogue#15": {
+   "fingerprint": "sha256:3222d0ce424e0e603163112cd7f5c77509b2f3cac10ffc00814af9ad1bb2a5d5",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.crebanded_water_snake, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig. Zuschauer npc.npcwasherwoman_elder bleibt auf 1, relativ SHORT → ENGAGED."
+  },
+  "b17-rogue#37": {
+   "fingerprint": "sha256:4edd45c52bfe45dbffb9322e4cbb1e939463751cebd6b22693d4b43f34c127f0",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.cbogstrider1, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-rogue#43": {
+   "fingerprint": "sha256:7e36b376d36c5c827b0658ac6fec186f23dc4937352b57f4b6670da4549e3837",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.cbogstrider2, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig. Zuschauer npc.npcfisher bleibt auf 3, relativ LONG → MEDIUM."
+  },
+  "b17-rogue#55": {
+   "fingerprint": "sha256:6c943b989c2134baa6b9a457be8f4c2c3d76d8c027a73fafdf95f9537a6b2dd5",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.csmallstrider, PC bei -1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-rogue#63": {
+   "fingerprint": "sha256:d1ace47a15a421d29b9737c701cdae823f9db28212b2ff75bc0806bb07986f58",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.cbigstrider, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-rogue#84": {
+   "fingerprint": "sha256:6068b9460ec2f03eea0373c3ce92668947db3325431c18d45a901bd06fc3155f",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monfifth_strider, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-rogue#107": {
+   "fingerprint": "sha256:ba1f9fd9c906e6af8e4eda7a6ef858ce0085213df76329ca50ef4a12a4152154",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.snakebanded_water, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-rogue#109": {
+   "fingerprint": "sha256:ec785a40af346352c66e97d726ca5592c76c7eefb438a891c6d54b4dfbf1c666",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.snakebanded_water, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-rogue#111": {
+   "fingerprint": "sha256:5ce1131f5f3c9fa4813f1c22024e7f5a3320cbcb7671290d8a739bfb603b2064",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.snakebanded_water, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-rogue#113": {
+   "fingerprint": "sha256:fb88e1071fe591a2536f60a2c59409592967fe927671f48512cd5301c1f5c688",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.snakebanded_water, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-rogue#125": {
+   "fingerprint": "sha256:0c68a48268f82b82ffd94d1379b3544fa18594fad9fbb5753e246bf56c2dcff7",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.creepstrider_hidden, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-rogue#133": {
+   "fingerprint": "sha256:3eeffe4fe27bd30151182c35f463163f2f4266c3bcf48aacfcd32e09334e44b8",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.striderdensmall, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-rogue#147": {
+   "fingerprint": "sha256:3d68ed1479d1f2475d4403b507821ea6c4322e4d1bbd0b5ec6d297483256b692",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.monstridertornpair_1, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-rogue#151": {
+   "fingerprint": "sha256:f0c0f14700289fb26c84538e1d0d0c7f320b151fd5196a16c44a80a8aaf36545",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.monstridertornbig, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-rogue#181": {
+   "fingerprint": "sha256:bbaace8d2e12284c25add68e4593df3a2faa47178a7187cd9b1cd0ea4c92cfb9",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.glimmerdeep_grotto_c1_l1_e1_1, PC bei 1 ohne Gruppenrechte. Razor Cut bleibt einzeln auf Käfer A (60). PC geht auf 1. Käfer B und C auf 2 sind nun SHORT, gehen zum PC und treffen für 2 und 4 statt zu sprinten. PC 184 HP, STA weiter 96."
+  },
+  "b17-rogue#197": {
+   "fingerprint": "sha256:9e6d252b8018f6da66f0f3f1f0725002d631877ce070686ff7bb31c5a780d6b4",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.glimmerdeep_grotto_c1_l1_e2_1, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-rogue#211": {
+   "fingerprint": "sha256:aa8a6315e1b49460ddac25569450980e252e1cbb056be8b1b21d1bf33facf3c2",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.glimmerdeep_grotto_c1_l1_e3, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-rogue#243": {
+   "fingerprint": "sha256:faef29e70aef1b847a0776f93599c0e68e0a05e2c5f277db1b89017485bbc084",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.strider_shifting_reeds, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-rogue#257": {
+   "fingerprint": "sha256:d834198e7ef41007f4dded6b262f90d73f9022ca42a8c10be8245a03c4cc7185",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.strider_tall, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-rogue#263": {
+   "fingerprint": "sha256:4c60e532fb01ad70eb4d23a2594d4e9abd9da04b52a395fcbdf180afdc541289",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.monstrider_mound, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-rogue#269": {
+   "fingerprint": "sha256:6d8f02f3029607e7e3aa5110b269a197c487a3a076ecec6a525514e13ebab667",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.monweir_strider, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-warrior#35": {
+   "fingerprint": "sha256:31066c2ebded933b5fda32b70e5e852636cdd7d956ab15932820cddabe823773",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.wolfgrey_flanked_heavy, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-warrior#46": {
+   "fingerprint": "sha256:a924f6af7367162313ad40ddb50093b97f629f7ba1aaf1a16f7b3d709a79ad2c",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monlean_wolf, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-warrior#47": {
+   "fingerprint": "sha256:ff135483aeb0ab057efa149b610b7c1a0fa90e2700bf0544f1458d7851df94aa",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monlean_wolf, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-warrior#97": {
+   "fingerprint": "sha256:7492490117cd31c181567810b3ee2052f71a866bbc2575ba400a12820c202abf",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.wolf_feeding, PC bei 0 ohne Gruppenrechte. Kontakt beim eigenen Zug bereits erfüllt. Leerer Schritt entfällt vor dem unveränderten Angriff."
+  },
+  "b17-warrior#109": {
+   "fingerprint": "sha256:60c5ff40fc8e2eacbd928cffbf2e9cf0497a68595aa43497c6f229b7f50ab8fb",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.monfifth_barrowfield_wolf, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-warrior#155": {
+   "fingerprint": "sha256:b5583d444dd652e481c27ae6e64106aa3442b7a8808c37a1b0b95bbea076088f",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.creaturemarsh_adder, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-warrior#167": {
+   "fingerprint": "sha256:9fdaddf6b46707a8b02e3d2a911bc756cc4580520f7905683670cde95a49c205",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.waspboom1_1, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig. Zuschauer npc.pimm bleibt auf 1, relativ SHORT → ENGAGED."
+  },
+  "b17-warrior#181": {
+   "fingerprint": "sha256:675833da4989538179668222b2a0e010ec09e7e1862709d75bf4c96fad3a75ec",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.waspemerged, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-warrior#199": {
+   "fingerprint": "sha256:727adefb859b56486813cee87bc0f554673dd30bed15b411aa63f79e9a8faf55",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.creepwasp1, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-warrior#205": {
+   "fingerprint": "sha256:2289c3efc83ea96fba4a4b32c101e6b1da5da18b5980f128ed468d713d33c6c8",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.monwasp2, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-warrior#211": {
+   "fingerprint": "sha256:b7d6721c6733dac08148372b53a49cd8b44a752a74f9c341fabc5283544723f8",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.monmonwasp6, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-warrior#230": {
+   "fingerprint": "sha256:d837f77fe81e9f675660ec104c2a5a6b82091011ceabf774bc484f07f96f2c79",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.boar1, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-warrior#233": {
+   "fingerprint": "sha256:3fd7ea48015160c71fd61d1c8b47ab94a3b26afce268109b8f8b779f4b8b2417",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.boar1, PC bei 1 ohne Gruppenrechte. Cleave nach Schritt auf 1 erfasst beide gleich platzierten Eber. Zwei Schadenswürfe (61 und 73 statt 72 allein) und Gegenangriffe 17 und 14. PC 214 statt 232 HP, STA weiter 75."
+  },
+  "b17-warrior#249": {
+   "fingerprint": "sha256:f390b0d60cb878c319327096117f36a0b84c17d3c961b6230ad6c90640e12238",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.boar2, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-warrior#277": {
+   "fingerprint": "sha256:8c0cac5c9586156b948541d2357ae8a3b9741b68d89d33e7935d5bbb079de7b5",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.creaturebramble_wolf_pack_1, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-warrior#285": {
+   "fingerprint": "sha256:814320c13eda680b710d3ec8e3e5644a0561770b7b1592015a8f1615f07c66f9",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.monfourth_bramble_wolf, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-warrior#289": {
+   "fingerprint": "sha256:9404f095ae17544808e20bcef3f25d127421d5ec3b6d35e6011412530b9c5593",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.monfourth_bramble_wolf, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-warrior#309": {
+   "fingerprint": "sha256:35bb4a4ec4da8e81d1a3fe1af362ae345c400efffda689b2f86ad8f1165f2bdd",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.creaturebig_marsh_adder, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-warrior#317": {
+   "fingerprint": "sha256:85148ec97118ccdae436802813f5da1cb8d711b5b34d5410bc277f918828bb7b",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.creaturebig_marsh_adder, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-warrior#319": {
+   "fingerprint": "sha256:c8698c314b68c446243b44d5e418fa1b3c697ece40cf44501cc729c0deb570c6",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.creaturebig_marsh_adder, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b17-warrior#327": {
+   "fingerprint": "sha256:339abf40b7b4bc1015b865aca39865dfc8f8be86905bc8cc1d5790b721df65c9",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.creaturebig_marsh_adder, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig. Zuschauer npc.npceel_man_trestle bleibt auf 1, relativ SHORT → ENGAGED."
+  },
+  "b17-warrior#331": {
+   "fingerprint": "sha256:5bd8d6755c31ea07db9a726c95889ef0915b0119a8792c399ca281c9432250e9",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.creaturebig_marsh_adder, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-mage#17": {
+   "fingerprint": "sha256:a328c3fa035e6f1bf11dde2c6b70e85d2014eabd3ba08128a168b28414dbbaa3",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.addergrey_adder, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-mage#32": {
+   "fingerprint": "sha256:42f7869f81a92f608ee0eb27c00329b762311a5a213184f425fa8a333672ee6e",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.pike1, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-mage#41": {
+   "fingerprint": "sha256:5d5f62af1d32ee678a3a8f0ec5667e801de9dc3e9bee16581c2b5838ce16a404",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monpike2, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-rogue#23": {
+   "fingerprint": "sha256:efc167b65cc43a4ea64891d72bb95e44d7cb09cdbf379378653f903edf8cbd85",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.wolflone_orchard, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-rogue#43": {
+   "fingerprint": "sha256:46fd0670eb7608f9bf10c3c98d86ba03bdede3d40e0a8ad79e58a6612d7a2728",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.turtlenear_willow, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig. Zuschauer mon.turtlefar_trunk bleibt auf 2, relativ MEDIUM → SHORT."
+  },
+  "b18-rogue#45": {
+   "fingerprint": "sha256:c01a42bcc10b0a56aa0d794f9c68a6f937ae8fb2019ca24f062dd2665eebef65",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.turtlenear_willow, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig. Zuschauer mon.turtlefar_trunk bleibt auf 2, relativ MEDIUM → SHORT."
+  },
+  "b18-rogue#57": {
+   "fingerprint": "sha256:dc532d17b6e793cd79f08eee6f1684de7d3e424fa25a423dbe7f4cc9ab6c9068",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.turtlefar_trunk, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-rogue#67": {
+   "fingerprint": "sha256:5ece0d298593d1799126baae96e7116e9fa49b7b59fb64ce29d7106e85f954d0",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monturtle3, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-rogue#75": {
+   "fingerprint": "sha256:a02989d3b74834d834d65b660e5edb3d513f6e2411ded55ae184076108dc3119",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monturtle4, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-rogue#77": {
+   "fingerprint": "sha256:aa7429620c40e4493f748729fb76d15ddac3f6024735b5961d017785785c66e3",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monturtle4, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-rogue#79": {
+   "fingerprint": "sha256:3c88395879a4eb833b2d35edd07ee682c59acedb20bb4c34e491a5ec1e6221f1",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monturtle4, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-rogue#101": {
+   "fingerprint": "sha256:eb2c7271975388ab32710bb6e511bce1873c9a80611ab3fe341991075e7c7919",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.turtlesmaller_ridged, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig. Zuschauer mon.turtlebig_mossback bleibt auf 1, relativ SHORT → ENGAGED."
+  },
+  "b18-rogue#107": {
+   "fingerprint": "sha256:f1f932c095e60e2cf2d44804721d7f8b30c723922a7869de36108233ff441c4e",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.turtlebig_mossback, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-rogue#111": {
+   "fingerprint": "sha256:ddbfdb4c49c55743cb0e2c8f942f9c88967111b1cc7c483bf8be1e07d7e2c70e",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.turtlebig_mossback, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-rogue#141": {
+   "fingerprint": "sha256:83951247b4e9a71da6714a313e3f2e3ba97a1133bd08ac8f05ba3e3e064a7de1",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.creaturemillpond_turtles_1, PC bei 1 ohne Gruppenrechte. ENT-421. Der PC geht auf 1 ohne Treffer. Alle drei Schildkröten auf 2 sind nun SHORT und greifen nach einem Schritt an. 6 + 7 + 7 statt 6 Schaden, 95 statt 109 HP. Zuschauer mon.creaturemillpond_turtle_big bleibt auf 2, relativ MEDIUM → SHORT."
+  },
+  "b18-rogue#143": {
+   "fingerprint": "sha256:bf739a960e36be6979ecf8d3c55ad426416b6243f2fb1af423b6663553cb1f9e",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.creaturemillpond_turtles_1, PC bei 1 ohne Gruppenrechte. Piercing Thrust bleibt einzeln (44). Der Schritt auf 1 bringt auch die dritte Schildkröte auf SHORT, sie kann nach einem Schritt für 7 treffen. PC 94 statt 101 HP, STA weiter 92. Zuschauer mon.creaturemillpond_turtle_big bleibt auf 2, relativ MEDIUM → SHORT."
+  },
+  "b18-rogue#155": {
+   "fingerprint": "sha256:6044be3a0d9a5bd60817837421b9a27a8e0735223367861a8e51974eedbda62b",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.creaturemillpond_turtle_big, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-rogue#179": {
+   "fingerprint": "sha256:5334d900c34ef827a59e6c79cf98926ce45bc8dce5013ae34ce6fc4e0b52df63",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monturtle4, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-rogue#203": {
+   "fingerprint": "sha256:be3bcb2deb172f36855599e697f94c1aa0ee4d216c9dceb1bd45c0ffbcdd44b6",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.turtlesunning, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-rogue#205": {
+   "fingerprint": "sha256:b398a93c4b3dc347d200e5b43cea986a42752f24f2026cc4ed2aa5d87e0d11bd",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.turtlesunning, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-rogue#217": {
+   "fingerprint": "sha256:b7af69cd0ce8a4fcd070d58a46de61173acc1176eeb38e6faf0a490626ad0d2c",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monturtlewake, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig. Zuschauer mon.monturtleinlet bleibt auf 3, relativ LONG → MEDIUM."
+  },
+  "b18-rogue#221": {
+   "fingerprint": "sha256:8179ef476e40b605ea3bb34d8caf672e4493b932a309e6f5c30c951726a9bea8",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monturtlewake, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig. Zuschauer mon.monturtleinlet bleibt auf 3, relativ LONG → MEDIUM."
+  },
+  "b18-rogue#231": {
+   "fingerprint": "sha256:5a21c49a6b8af740a264ab5bac051175fe0b9de94357abef4a3f569fba1d2255",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.monturtlewake, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-rogue#241": {
+   "fingerprint": "sha256:1a300aa4e0653833e019d2983a234ff846f855da9249a08ba2f593941528552f",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.monturtleinlet, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-rogue#249": {
+   "fingerprint": "sha256:c0a09e7e477b074746dd8c2586c06b6bfc1eaf64e932a6e34a78056bf58fb469",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.moncutturtle, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-rogue#273": {
+   "fingerprint": "sha256:4bb15b03229c425c4d612c33be4d41f9988276cea99fd5cdc686f4e223f7ca00",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.creaturemillpondturtle1, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-rogue#279": {
+   "fingerprint": "sha256:bb301b1097d09ef113d40c4572b37622df157050eb3b67531e3d040f9908417e",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.creaturemillpondturtle1, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-rogue#293": {
+   "fingerprint": "sha256:ba2d2a87e244cf819a2976bd4c4ecbdb7774c4b58f2b7f1429642644a347c4f4",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.creatureturtle2, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig. Zuschauer mon.creaturemoorhen1 bleibt auf 2, relativ MEDIUM → SHORT."
+  },
+  "b18-rogue#303": {
+   "fingerprint": "sha256:65ce1677ba9eee66161ad32da7df8a66288ecedd35fcf0c259e5674b29f44b6f",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.moncreatureturtle3, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-rogue#385": {
+   "fingerprint": "sha256:3f74975abff84c524575c018bfa4981027d11b35a47f660c87cb6205ba5f0e4f",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.turtle_cut, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-rogue#391": {
+   "fingerprint": "sha256:1f0ae0a53c98173225b1443f0aeca78d61c414d1f7032519813b3bde3b9b7b96",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.turtle_cut, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-rogue#399": {
+   "fingerprint": "sha256:b7ca5c8eb47a63fe09acb327a0309fdf6c0f0cf07630681c796190bf32928dff",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.turtle_cut_breather, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-warrior#17": {
+   "fingerprint": "sha256:87f30e3b43c637eecd31de18ad9f2ed6b4b515d2a2284237823e00a9e47b7796",
+   "category": "semantic",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.creatureserpent, PC bei 0 ohne Gruppenrechte. Kontakt beim eigenen Zug bereits erfüllt. Leerer Schritt entfällt vor dem unveränderten Angriff. Folge im Kampfgedächtnis ist der um eins vorgezogene Index desselben Sieges."
+  },
+  "b18-warrior#19": {
+   "fingerprint": "sha256:3062a8f5fe03b7b34509fe743b8dc7c9c6f2e3e75e8b4460cebcd4cde9fe4b50",
+   "category": "semantic",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.creatureserpent, PC bei 0 ohne Gruppenrechte. Kontakt beim eigenen Zug bereits erfüllt. Leerer Schritt entfällt vor dem unveränderten Angriff. Folge im Kampfgedächtnis ist der um eins vorgezogene Index desselben Sieges."
+  },
+  "b18-warrior#23": {
+   "fingerprint": "sha256:ce79ad55edaf529c85f0525b944eb3c5ae4540051008ea6a30ba44c96997b448",
+   "category": "semantic",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.creatureserpent, PC bei 0 ohne Gruppenrechte. Kontakt beim eigenen Zug bereits erfüllt. Leerer Schritt entfällt vor dem unveränderten Angriff. Folge im Kampfgedächtnis ist der um eins vorgezogene Index desselben Sieges."
+  },
+  "b18-warrior#24": {
+   "fingerprint": "sha256:853f22064a83446defdf08c297429b84d82f7c8ea4adeb7043831f2ed776949e",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.creatureserpent, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-warrior#25": {
+   "fingerprint": "sha256:de31faf8517111eadb1366b640baafdf925a0247cb0fd8f659447af7cc7e9450",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.creatureserpent, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-warrior#66": {
+   "fingerprint": "sha256:4509524eda8cafb977b83934d22375dbfc9ec5857da985eab93068947f151ee3",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.mongrey_predator_1, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-warrior#71": {
+   "fingerprint": "sha256:5dd2f5c2b666d509bdbbbf019d331567f5c6c0e3356a55b04afda0c5f2256629",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.creaturequarry_boar_1, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-warrior#73": {
+   "fingerprint": "sha256:d33ea3d22825c0391cbd4275b00d3c1f12625f1bb87a9169fda545a0ceee8747",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.creaturequarry_boar_1, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-warrior#75": {
+   "fingerprint": "sha256:33d99731eae8ed851b6301b1fc4703ec3a93bd5fd123e46bed83958473bc7bd9",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.creaturequarry_boar_1, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-warrior#87": {
+   "fingerprint": "sha256:dbbddce794ad167b9c64bd6c4d67026c1b5a879f61082bd96b6a6307bf2bd771",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monquarry_boar_2, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-warrior#89": {
+   "fingerprint": "sha256:7874f041967d68da0cb69489fcbc6e71ce4939cd1e12694d3431359cc1509a22",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monquarry_boar_2, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-warrior#93": {
+   "fingerprint": "sha256:b794a93c8eb86024405f5b9403caebb1a676b6e314dfadf9936dcf2e208ef420",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monquarry_boar_2, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-warrior#96": {
+   "fingerprint": "sha256:f3209993a02d6e351af9d32238b5184721750d68da9fd0b9dc21f1eada1771ae",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monquarry_boar_2, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-warrior#119": {
+   "fingerprint": "sha256:ffc6845e651d832453509f54a16955f4d3ad821d68bb1c586a29a90e6bca4ace",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monquarry_boar_c, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig. Zuschauer mon.monquarry_boar_d bleibt auf 3, relativ LONG → MEDIUM."
+  },
+  "b18-warrior#121": {
+   "fingerprint": "sha256:65985b8b890021f7d19ce3347e552740c4d303762ef391dbb1bb91234553aae2",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monquarry_boar_c, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig. Zuschauer mon.monquarry_boar_d bleibt auf 2, relativ MEDIUM → SHORT."
+  },
+  "b18-warrior#125": {
+   "fingerprint": "sha256:c1969a430ec2659d4f4debe38bed030e298eeb68a8153fba6af40cb6c0f9ee37",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monquarry_boar_d, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig. Zuschauer mon.monquarry_boar_c bleibt auf 3, relativ LONG → MEDIUM."
+  },
+  "b18-warrior#141": {
+   "fingerprint": "sha256:7cab36d56d4478f7f3e67e89048c4563e0150e0a8628aea03aeb4ee0444f568a",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monquarry_boar_c, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-warrior#143": {
+   "fingerprint": "sha256:23a8190e0e7ec4f696f353299b8739741a8cc5dff9a13d5e0afea4f36da8479e",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monquarry_boar_c, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-warrior#147": {
+   "fingerprint": "sha256:7b7acd552ad04738c423d715e75e799f5e32ea644122dee1537be31d0cd92f95",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monquarry_boar_c, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-warrior#149": {
+   "fingerprint": "sha256:2261dba91b848472404005e5e6aa2b7f1b540b9e4b27d1cf2ab990e9b70e0323",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monquarry_boar_c, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-warrior#211": {
+   "fingerprint": "sha256:ae81a9d5da2d2f4fc4d8e1ab9898b1d5655a1ad80d42d706cbf7b0efce00d047",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.creaturebig_sow, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig. Zuschauer mon.creaturesounder_1 bleibt auf 1, relativ SHORT → ENGAGED. Zuschauer mon.creaturesounder_2 bleibt auf 1, relativ SHORT → ENGAGED. Zuschauer mon.creaturesounder_3 bleibt auf 1, relativ SHORT → ENGAGED. Zuschauer mon.creaturesounder_4 bleibt auf 1, relativ SHORT → ENGAGED. Zuschauer mon.creaturesounder_5 bleibt auf 1, relativ SHORT → ENGAGED. Zuschauer mon.creaturesounder_6 bleibt auf 1, relativ SHORT → ENGAGED. Zuschauer mon.creaturesounder_7 bleibt auf 1, relativ SHORT → ENGAGED. Zuschauer mon.creaturesounder_8 bleibt auf 1, relativ SHORT → ENGAGED."
+  },
+  "b18-warrior#248": {
+   "fingerprint": "sha256:f46d033c0a665b5b0259c50ae703f25a626fc3c91338ef8a716bf8de8fa44b71",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.serpentbanded, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-warrior#249": {
+   "fingerprint": "sha256:8e79c735509fb2f06d7704ab5f0202c60b4e1af23bc822a41d247b330fcac022",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.serpentbanded, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-warrior#263": {
+   "fingerprint": "sha256:c33ece223875412cfe6ce01591c601612c35c7f8f1ff83faad76dda01c8d05b6",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.boar_ferns, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-warrior#265": {
+   "fingerprint": "sha256:0a017222c94c45620acccfe5e8f53345373efb251363e32efe7157fdef6d7346",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.boar_ferns, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-warrior#267": {
+   "fingerprint": "sha256:00c825846d4acf9d5e47eec3b45acde86ea4f491a093faed4348a08b32d591dc",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.boar_ferns, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-warrior#273": {
+   "fingerprint": "sha256:d888f1e5213569278db45e1cfa487c883214db7eb9ef452a63f4dbac44f4e147",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.boar_ferns, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig. Zuschauer mon.monboar_second bleibt auf 1, relativ SHORT → ENGAGED."
+  },
+  "b18-warrior#285": {
+   "fingerprint": "sha256:3a3352e897f2de03f280abaa3107ba114517a5d2b674e702360a6a001bb4ecfc",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.crstreambed_boars_2, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig. Zuschauer mon.crbig_boar bleibt auf 3, relativ LONG → MEDIUM."
+  },
+  "b18-warrior#289": {
+   "fingerprint": "sha256:3b871f7f8b5bbf8947948d823395cdffcf8663fa8ec2c66a78491c2602bac3cd",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.crstreambed_boars_2, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig. Zuschauer mon.crbig_boar bleibt auf 3, relativ LONG → MEDIUM."
+  },
+  "b18-warrior#293": {
+   "fingerprint": "sha256:de994d16d2f009ed0c8f8ba33ffb3913702f073c197b57406b958b5614ec346d",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.crstreambed_boars_2, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-warrior#351": {
+   "fingerprint": "sha256:71d631603341b9433694a2ad3909f55cc81f1a8622ffccf35a294949917348e3",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.boar_big_sow, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-warrior#371": {
+   "fingerprint": "sha256:695571521c50addbee4f65666185388b95df3c5124dc15e9f8e8b78090339ec0",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.boar_bull_oak_fold, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b18-warrior#395": {
+   "fingerprint": "sha256:1841d02ac0fd07f0691b720b2170511c7f6468db0b741e2f81b0a0a9beb54ebd",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.young_boar_oak_fold, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig. Zuschauer mon.boar_sow_oak_fold bleibt auf 3, relativ LONG → MEDIUM."
+  },
+  "b18-warrior#397": {
+   "fingerprint": "sha256:7eb224186c407841a0bce1f295316cb5f045fce0298d75663fd1eb2096eee4a1",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.boar_sow_oak_fold, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig. Zuschauer mon.young_boar_oak_fold bleibt auf 3, relativ LONG → MEDIUM."
+  },
+  "b19-mage#23": {
+   "fingerprint": "sha256:c994f0263ce0abdbfa2f7b6dd3e312dddff2b52ceb08c30e8f85558a9e9d5649",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.wolfquarry_gaunt, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b19-mage#31": {
+   "fingerprint": "sha256:6e6fcf54769687c5e488394db3f790643a7e06a481660ebbbc8c3d21d43f17ec",
+   "category": "semantic",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.wolfquarrysecond, PC bei 0 ohne Gruppenrechte. Kontakt beim eigenen Zug bereits erfüllt. Leerer Schritt entfällt vor dem unveränderten Angriff. Folge im Kampfgedächtnis ist der um eins vorgezogene Index desselben Sieges."
+  },
+  "b19-mage#55": {
+   "fingerprint": "sha256:25260c29f5c8aa04d46f8f03083fd02352c1b0eda7e3b654ed0b2ed290fb3f64",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.otterhound_pool, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b19-mage#67": {
+   "fingerprint": "sha256:dc1965e5efe5bfffb27563ff784069c0736ecd4aa62f9fdc0b4dfacfa9cf40b9",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.cotterhoundgrey, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b19-mage#73": {
+   "fingerprint": "sha256:0f88272104801b044dc66ab9a1a561410d301cf080b58ed1a041eaa48be79e2d",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.monottersleekdark, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b19-mage#89": {
+   "fingerprint": "sha256:4b411b48a34a1ab0a65384702432ca63a1cc9e9ed7fe86447c59fc94b5f9c1e3",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.creaturegrey_muzzled_otterhound, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b19-mage#123": {
+   "fingerprint": "sha256:0151773a3ef33407e239f9f6046a8a45a07fc4e2bbe29b8e84e5260b802c61af",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.creatureotterhound_scarred_brute, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b19-mage#185": {
+   "fingerprint": "sha256:5c10e7d6ab6fad5c8b70ca83f30bd507896435dfcc9e7edaed1b7d97a0b86988",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.cotterhoundweir1, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b19-rogue#24": {
+   "fingerprint": "sha256:a1bf2993581d3d6ec19debac28584bd0b5d2216df4f842a6a8d604bb920e0adb",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.grey_lynx, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b19-rogue#59": {
+   "fingerprint": "sha256:9155a88b4b68a23949fedb8148f3ea886035a7b681da9be94cb26d915f8facb3",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.herontrio_1, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig. Zuschauer npc.npcweir_worker bleibt auf 0, relativ ENGAGED → SHORT."
+  },
+  "b19-warrior#35": {
+   "fingerprint": "sha256:cd93a4eacfcc3aeb2a87ee35235b8189041d780fcf7e8e19d678d4d606f418e5",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.harrier, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b19-warrior#59": {
+   "fingerprint": "sha256:f48a97f57f1dbbc991f4726b082f6032f2fa77c436ebeec1ffe36a5a70773847",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.boar_hummock, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b19-warrior#63": {
+   "fingerprint": "sha256:c67781c7673dc0211256989fc513e1f3212ae2e0983e5f63eaeef7dcd7c2e131",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.boar_hummock, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b19-warrior#99": {
+   "fingerprint": "sha256:3e0946f80d41aaa7ba7093a4c3f9b2423eedd4b729deb84c277ceea0e6be48c2",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.boar_sow_windfall, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig. Zuschauer mon.boar_bedded_windfall bleibt auf 2, relativ MEDIUM → SHORT."
+  },
+  "b19-warrior#119": {
+   "fingerprint": "sha256:5bb79d3b216f34a8e9e7aa5346b597195ef262e5130ba530bc2e2e83c508af98",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.creaturewest_corner_boar, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b19-warrior#141": {
+   "fingerprint": "sha256:f3696f6484d2f79dec80d2a9693e75ea0d654a0e57670a251908b90712ad9a96",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.boargray_sow, PC bei 0 ohne Gruppenrechte. Kontakt beim eigenen Zug bereits erfüllt. Leerer Schritt entfällt vor dem unveränderten Angriff."
+  },
+  "b19-warrior#145": {
+   "fingerprint": "sha256:8f526242873980c3c70b32de95c7200db968b56e8d245a5eee55cdece3d4a2f9",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.boargray_sow, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b19-warrior#189": {
+   "fingerprint": "sha256:cc1da584ad4b2f6f62cb97609f972221bb3b9018384bf6128f6d1ffc2288c934",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.boar_sow_wallow, PC bei 1 ohne Gruppenrechte. Cleave am Platz 1 erfasst auch die beiden jungen Eber. Drei Schadenswürfe 45, 48, 45 statt 44. Drei Gegenangriffe 11, 8, 5 statt 12. PC 206 statt 218 HP, STA weiter 90. Zuschauer mon.boar_rooter_bank bleibt auf 2, relativ MEDIUM → SHORT."
+  },
+  "b19-warrior#219": {
+   "fingerprint": "sha256:c6db0fc504b5890bce26087ee4da3efa9afaf59c9ccdba20d0b87694e8ee62c3",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.cryearling_boar, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b19-warrior#222": {
+   "fingerprint": "sha256:1691d7357db0d3b6a71115b5fe2b9ce26ff7f04adc5bb1137c0f60fd743fdf9e",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monyoung_sow, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b19-warrior#225": {
+   "fingerprint": "sha256:ae8cc5b9bea679f564d1c5c95c0c56cef191349b896b8cc9ae2c89ae963905e9",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monyoung_sow, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b19-warrior#237": {
+   "fingerprint": "sha256:0fc4ec0ce3c51cb097246521a53e770a2516d2195280ecd087230cc17e31474a",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.boar_yearling_near, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b19-warrior#273": {
+   "fingerprint": "sha256:647121e8f5c7c71101f37ace1d9b6c2579d4c8a6e6837315aa369b1dd3684e85",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.crthird_terrace_sow, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b19-warrior#275": {
+   "fingerprint": "sha256:bec1b4e8817e771b5cbe578cdd86a69edaae825cfa75f6c2f9a18b76fc6e8f8c",
+   "category": "protocol",
+   "cause": "P03 E1/E2",
+   "reason": "diagnostic · Sololinie mit mon.crthird_terrace_sow, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b19-warrior#277": {
+   "fingerprint": "sha256:c1b6d68a8e6118bcfb6872dc8f2419a01e4629d2f9f6f6945beb2637cb5579bb",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.crthird_terrace_sow, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b19-warrior#279": {
+   "fingerprint": "sha256:d7715bfc41269bd764c351b91697ecdac6e7c520f9400edaece909e23150be8f",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.crthird_terrace_sow, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b19-warrior#287": {
+   "fingerprint": "sha256:26f8f625df178217a45e5d16db42b8a17bfb61ba1f221daa14c409c42478f80f",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monthird_terrace_longheaded_boar, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b19-warrior#298": {
+   "fingerprint": "sha256:72aa2fc8a957076269bd3c0a55a79afa55efe2e06a75e999158dd4aa3d4b3c17",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monhuge_boar_third_terrace, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b19-warrior#303": {
+   "fingerprint": "sha256:2cbdc502c25a661e1088c99c7a9b8b880eedb66d45cd284d92c25e8f7c40084e",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.monhuge_boar_third_terrace, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b19-warrior#359": {
+   "fingerprint": "sha256:2717124985720072e65c5e5f152c67ee0cc826b1d5813c4f3602476203966e8a",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.boar_old_notched, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig. Zuschauer mon.boar_sow_brush_slope bleibt auf 2, relativ MEDIUM → SHORT. Zuschauer mon.boar_yearling_brush_slope bleibt auf 2, relativ MEDIUM → SHORT."
+  },
+  "b19-warrior#362": {
+   "fingerprint": "sha256:49ded62e019c2d6d49de67ac28675669de1591bfbb6f9a13af7781f552c3f0ae",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.boar_old_notched, PC bei 0 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  },
+  "b19-warrior#381": {
+   "fingerprint": "sha256:1b51dc39a2da76061dbe08579e33e205bdc29664c97b6a93d7cfd1289c206e50",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.crbig_boar_wallow, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig. Zuschauer mon.crsow_flat bleibt auf 3, relativ LONG → MEDIUM. Zuschauer mon.cryearling_flat bleibt auf 3, relativ LONG → MEDIUM. Zuschauer mon.crpigs_behind_1 bleibt auf 3, relativ LONG → MEDIUM. Zuschauer mon.crpigs_behind_2 bleibt auf 1, relativ SHORT → ENGAGED."
+  },
+  "b19-warrior#389": {
+   "fingerprint": "sha256:936a8dba66145c5fe54eeb60b3fe891207f38ec7c015707c745422a3f396eda0",
+   "category": "mechanical",
+   "cause": "P03 E1/E2",
+   "reason": "state · Sololinie mit mon.crpigs_behind_2, PC bei 1 ohne Gruppenrechte. Gleiche Aktionen, Treffer und Ressourcen. Weg, Bezug und tatsächliches Angriffsband im Beleg, soweit einschlägig."
+  }
+ },
+ "round": "P03 · .290 gegen d53ae656. Abnahme je Eingabe und Ergebnis, G01–G20."
 }

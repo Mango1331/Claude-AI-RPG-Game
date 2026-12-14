@@ -170,6 +170,42 @@ test('GPT-U31-02 (M151/M152): his run after the boars that fled is no new place;
     assert.deepEqual(foldChat(JSON.parse(JSON.stringify(g.chat))).state, s, 'reload gives the same state');
 });
 
+// GPT-U31-REST-01 (GPT Mini-Patch-Review §2): the original M152 line named the sow by another word of the kind than the
+// sounder that fled ("wild boar sow" of the "wild boar"), threat true, more null. Taken over by its family into the same
+// population it was a new animal still (the returns compared the exact species). Rebuilt: the sounder here is "boars"
+const ORIGINAL_SOW = { type: 'creature', ref: 'cr.thornfell.sow', species: 'wild boar sow', anchor: 'boar', desc: ['a grown sow blowing in a hollow'], count: 1, here: true, band: 'MEDIUM', threat: true, more: null };
+
+test('GPT-U31-REST-01 (M152 original): the "wild boar sow" at the end of his chase is one of the grown boars that fled, as it was', async () => {
+    const g = await scattered();
+    const at = g.state().scene.at;
+    const before = structuredClone(g.state().entities[BOARS[2]]);
+    await chase(g);
+    const r = await g.reply('You crash through the briars. Twenty paces on, a wild boar sow stands blowing in a hollow, the same one that fled you.', LINES(ORIGINAL_SOW));
+    const s = g.state();
+    assert.equal(s.scene.at, at);
+    assert.deepEqual(events(r, 'entity.created'), [], 'until the fix: mon.crthornfellsow, a new animal of the same population');
+    assert.deepEqual(s.scene.present.filter((id) => s.entities[id]?.kind === 'creature'), [BOARS[2]], 'a grown one that fled, never a young one');
+    const e = s.entities[BOARS[2]];
+    assert.deepEqual([e.species, e.life_stage, e.population, e.profile], [before.species, before.life_stage, before.population, before.profile], 'its population, life stage, profile and HP as they were');
+    assert.deepEqual(validateState(s, content), []);
+    assert.deepEqual(foldChat(JSON.parse(JSON.stringify(g.chat))).state, s, 'reload gives the same state');
+});
+
+test('GPT-U31-REST-01 counter-probes: without a chase, or as "another", the sow of another name stays a new animal (no looser identity)', async () => {
+    // they fled, he stays: the story's "wild boar sow" is matched by its name as before (a new one)
+    const g1 = await scattered();
+    await say(g1, '*I wait and watch the scrub*');
+    const r1 = await g1.reply('A wild boar sow noses out of the scrub.', LINES(ORIGINAL_SOW));
+    assert.equal(events(r1, 'entity.created').length, 1);
+    assert.ok(BOARS.every((id) => !g1.state().scene.present.includes(id)));
+    // after the chase, the story calls it another (more true): a new one
+    const g2 = await scattered();
+    await chase(g2);
+    const r2 = await g2.reply('Another boar, a wild boar sow, stands in the hollow.', LINES({ ...ORIGINAL_SOW, more: true }));
+    assert.equal(events(r2, 'entity.created').length, 1);
+    assert.ok(BOARS.every((id) => !g2.state().scene.present.includes(id)));
+});
+
 test('GPT-U31-02 counter-probes: a way to a real place, a chase long after, "another" boar and a stated young one stay as they were', async () => {
     // a way to a place he names (no creature fled by that name) is made as before
     const g1 = await scattered();

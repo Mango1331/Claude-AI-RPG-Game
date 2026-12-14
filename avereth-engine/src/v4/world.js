@@ -47,7 +47,7 @@ import {
     PLACE_PARENTS, HALL_NAME, belongsAt, lineage, guildDestination, hallOf, hallOfSettlement, settlementOf, sameSettlement, placeName, contracts, heldBy, openOffers, membership, isLooseCoin, today, namesKind, SERVICE_ROLE, collectivePerson, groupSize, singularPerson, oneOfGroup,
     progressKey, sameKinds, kindOf, realmOf, encounterArea, sameSpecies, umlandOf, memberSpecies, youngInGroup,
 } from './domain.js';
-import { takeOver, isArea, habitatOf, lifeStageOf } from './population.js'; // Arch-P3/4 fix (§13.4.3): isArea for a halt out in his area; T5: the area of a halt
+import { takeOver, isArea, habitatOf, lifeStageOf, populationOf } from './population.js'; // Arch-P3/4 fix (§13.4.3): isArea for a halt out in his area; T5: the area of a halt
 import { completeContract, settlementSplit, contractReady, contractSettlement, reportEvents, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, openRegistration, countShort, tallyText, isHunt, statusCorrection, slipMarks, listingsGone, impossibleEvents } from './guild.js';
 import { latchEvents, isHalt, goalState } from './objectives.js';
 import { bindAnchorEvents, anchorName } from './anchors.js';
@@ -972,6 +972,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (told.length) return told;
         return /^(?:them|it|the\s+(?:ones?|rest|others|survivors)\b)/i.test(rest) && new Set(fled.map((e) => normText(e.species || ''))).size === 1 ? fled : [];
     };
+    // GPT-U31-REST-01 (User31 M152: the sounder that fled were "wild boar", the one the story showed at the end of his chase
+    // a "wild boar sow"): those his way in this reply ran after (pursued, madeDestination). Only they may come back under
+    // another name of their kind, and only as one of the same population (newEntity, chasedKin); nowhere else is a name
+    // matched more loosely than before
+    const chased = new Set();
     const kindOk = (d) => !!String(d.name || d.feature || '').trim() && ['obstacle', 'hazard'].includes(d.kind);
     // a ref the V3 rules resolve to a creature that is not here (dead, or left elsewhere)
     const takenRef = (ref) => { const id = makeResolver(s, new Map(), content)(ref); return !!id && s.entities[id]?.kind === 'creature'; };
@@ -1117,6 +1122,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if (takeover.population && takeover.population.by !== 'family') d = { ...d, species: takeover.population.species };
             if (anchor) d = { ...d, anchor: anchor.id };
         }
+        // GPT-U31-REST-01: one he chased a moment ago (chased) is of the kind the story names when it is taken over as a
+        // member of that very population by its family ("wild boar sow" of the "wild boar"): never one of another
+        // population, a dead one (leftHere, nearby) or one the story calls another (more true: both paths below skip it)
+        const chasedKin = (e) => chased.has(e.id) && takeover?.population?.by === 'family' && populationOf(s, e)?.key === takeover.population.key;
+        const kindOf = (e) => normText(e.species || '') === normText(d.species || '') || chasedKin(e);
         let hit = slot;
         if (cPath && kind === 'creature' && !hit) {
             // An earlier arrival/classification in this reply may have reached a fresh Dungeon.
@@ -1240,7 +1250,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // Patch 6 (the Patch 5 edge): "another one" (more true) is never the one he left here
         if (kind === 'creature' && (d.count || 1) === 1 && d.present !== false && d.more !== true) {
             const same = Object.values(s.entities).filter((e) => leftHere(e)
-                && normText(e.species || '') === normText(d.species || '') && (e.anchor || e.profile?.anchor) === d.anchor);
+                && kindOf(e) && (e.anchor || e.profile?.anchor) === d.anchor);
             // a stronger one than the ordinary one that left, whose numbers are fixed, is another individual (review of
             // 4.1.5: the returning path skipped the variation); one not yet fixed is this one, shown stronger now
             const other = same.length === 1 && d.stronger === true && same[0].variation !== 'strong' && !!same[0].profile;
@@ -1288,7 +1298,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // story showing that kind here again means them, hurt as they were, never unhurt copies; only those beyond them
         // are new. Fewer than they are, or two groups of them: which is the story's to say, nothing is picked
         let back = kind === 'creature' && !here.length && d.present !== false && d.more !== true && !(s.encounter && hostileRefs.has(normText(d.ref)))
-            ? Object.values(s.entities).filter((e) => nearby(e) && anchorOf(e) === d.anchor && normText(e.species || '') === normText(d.species || '')).map((e) => e.id) : [];
+            ? Object.values(s.entities).filter((e) => nearby(e) && anchorOf(e) === d.anchor && kindOf(e)).map((e) => e.id) : [];
         // Nutzertest N4 BACK-01 (D5, N3-W-42004 #47): two yearlings had fled him at the orchard; after his search the story
         // showed one grown boar standing its ground. Fewer than were left here was "the reply does not say which": the boar was
         // not added, and his four attacks on it found no target ("not a valid target in the active scene"). D5: reuse what
@@ -1651,7 +1661,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const inner = String(g.newName).replace(/^\s*(?:(?:the\s+)?(?:inside|interior)\s+of|inside|into|within)\s+/i, '');
         if ((g.relation === 'enter' || inner !== String(g.newName)) && /[a-z]{4}/i.test(inner) && covers(inner, placeName(s, start))) return start;
         // GPT-U31-02: his run after what fled him here a moment ago is no new place (pursued, above)
-        if (pursued(g.newName).length) return start;
+        const chase = pursued(g.newName);
+        if (chase.length) { for (const e of chase) chased.add(e.id); return start; }
         const town = settlementOf(s, start);
         // out of a settlement: its Umland where his way leaves it (leavingTown), else a place of the town (P2-R: a walk in
         // town stays a local walk); his chosen frame (go.frame) comes first

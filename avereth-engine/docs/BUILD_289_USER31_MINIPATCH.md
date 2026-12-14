@@ -32,3 +32,11 @@ Grundlage: der persönliche Run User31 (`testrun_10b/user-20261214-061727-289/` 
 - Modern-Replay: Ausgabe zeilengleich mit `9bef629d` (19 offen plus bekannter Fehlerfall `vale-242#34`). Im Audit ist **0 von 298** Fällen in Ausgabe, Welt oder Ereignissen verschieden.
 - Damit keine neue Abweichung im Korpus: In keinem aufgezeichneten Fall ändern die neuen Pfade das Ergebnis. Die historischen Abweichungen sind unverändert die von `9bef629d`.
 - SillyTavern isoliert (Sandbox, keine persönlichen Daten): `campaign_current` 77/77, `hud_matrix` 98/98.
+
+## Restkorrektur GPT-U31-REST-01 (nach GPT-Mini-Patch-Review)
+
+Im Original nannte M152 die Sau mit einem anderen Wort ihrer Art als die geflohene Rotte („wild boar sow“ zu „wild boar“, `threat:true`, `more:null`). Sie wurde über ihre Familie derselben Population zugeordnet, behielt aber ihren Namen. Die Rückkehrpfade verglichen den Artnamen exakt, deshalb entstand trotz U31-02 ein neues Tier.
+
+- `world.js`: Die Verfolgung merkt sich die verfolgten Tiere (`chased`, in `madeDestination`). Nur diese dürfen unter einem anderen Namen ihrer Art zurückkehren, und nur, wenn die Erzählung das Tier über seine Familie genau dieser Population zuordnet (`chasedKin`). Das gilt im Einzelpfad (`leftHere`) und im Gruppenpfad (`back`); die Altersstufe wird wie bisher beachtet.
+- Unverändert: ohne Verfolgung, bei `more:true`, für tote Tiere und für andere Populationen bleibt der exakte Namensvergleich. Es gibt keine allgemeine Lockerung.
+- Tests in `user31_minipatch.test.js`: Originalfall (rot am Stand `fbe79bee`, grün danach; `sounder_3` mit unveränderter Population, Altersstufe, Profil und HP, Neuladen gleich) und Gegenproben (ohne Verfolgung, „another“). Ausgeführt wurde nur diese Datei: 7/7. Volle Suiten, Replays und ST folgen bei der technischen Konsolidierung.

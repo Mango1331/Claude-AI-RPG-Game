@@ -25,7 +25,7 @@ import { testXpFactor } from './progression.js';
 import { scaleCreature, chooseCreatureLevel, humanSheet } from './npcgen.js';
 import { allyAssets, allyReceiptEvents, checkTerms, describeTerms, negotiators, surrenderAssets } from './v4/surrender.js';
 import { surrenderTransfers, SurrenderTransferError } from './v4/commands.js';
-import { reachOnly, characterCombatant, initEncounter, addCombatant, runCombat, endEncounterEvents, terminal, joinHelper, helperTurns, helperStandsDown } from './combat.js';
+import { checkAttackEntry, reachOnly, characterCombatant, initEncounter, addCombatant, runCombat, endEncounterEvents, terminal, joinHelper, helperTurns, helperStandsDown } from './combat.js';
 import { joinableHelpers } from './v4/fight_help.js';
 import { parseIntent } from './intent.js';
 import { runCommands, creationPanel } from './commands.js';
@@ -734,7 +734,7 @@ function combatTurn(s, content, dice, emit, { trigger = null, pcAction: declared
     // the fight's own names: every combatant by its target label (Cellar Rat A), others as the engine names them
     const named = (id) => enc?.combatants[id]?.label || entityLabel(s, id);
     // Patch 8.1: the members of a hostile group who enter only once the fight goes on past its opening (unaware of him)
-    let alerted = [];
+    let alerted = [], refused = null;
     if (!s.encounter) {
         const lead = trigger.actor === 'pc' ? trigger.target : trigger.actor;
         const group = groupJoiners(s, content, combatants(s, lead, committed), { c, pcAttacks: trigger.actor === 'pc' });
@@ -791,27 +791,19 @@ function combatTurn(s, content, dice, emit, { trigger = null, pcAction: declared
         }
         if (joiners.length) started = { reason: `${joiners.map(named).join(', ')} ${joiners.length > 1 ? 'join' : 'joins'} the fight`, order: enc.order.map(named).join(' > '), joined: joiners };
         if (helped.length) started = { ...(started || {}), reason: [started?.reason, `${helped.map(named).join(', ')} ${helped.length > 1 ? 'join' : 'joins'} the fight at his side (help for this fight, no party)`].filter(Boolean).join('; '), order: enc.order.map(named).join(' > '), joined: [...(started?.joined || []), ...helped] };
-        const fresh = pcAction?.kind === 'attack' && pcAction.target && !enc.combatants[pcAction.target] ? pcAction.target : null;
-        if (fresh) {
-            materialise(s, content, dice, emit, pcAction.target);
-            addCombatant(enc, s, content, pcAction.target, c && areaSkill(content, pcAction.skill, s) ? aimedSide(s, pcAction.target, pcAction.target) : 'hostile', null, { c });
-        }
-        // A legal ordinary area recruits only opponents or explicitly attacked actors in its band;
-        // physical thrown bursts retain their separate bystander recruitment.
-        const caught = c && pcAction?.kind === 'attack' ? caughtBy({...s,encounter:enc}, content, pcAction).filter(id => !enc.combatants[id]) : [];
-        if (caught.length && areaLegal(s, content, dice, enc, caught, pcAction, c)) {
-            for (const id of caught) {
-                materialise(s, content, dice, emit, id);
-                addCombatant(enc, s, content, id, aimedSide(s, id, pcAction.target), null, { c });
-            }
+        // Independent entrants above are already entitled to their places. Stage only those
+        // who would enter because of this attack, before they can become group leads.
+        const entry = attackEntries(s, content, dice, emit, enc, pcAction, c);
+        refused = entry.refused;
+        const {caught, admitted} = entry;
+        if (caught.length) {
             const skill = skillOf(content, pcAction.skill, s)?.name || 'the attack';
             started = { ...(started || {}), reason: `${caught.map(named).join(', ')} ${caught.length > 1 ? 'are' : 'is'} caught in ${skill} and ${caught.length > 1 ? 'join' : 'joins'} the fight`, order: enc.order.map(named).join(' > '), joined: [...(started?.joined || []), ...caught] };
         }
         // Patch 8.1: one who enters the fight now (he attacks one outside it, an attacker joins, his area attack catches
         // one) brings in the rest of its hostile group, each once; a group already in the fight made its choice when it
         // entered (two wolves rushed him, two hung back: Patch 5), striking one of the fighters drags no one in
-        const leads = [...joiners, ...(fresh ? [fresh] : []), ...caught].filter((id) => enc.combatants[id]);
-        const group = groupJoiners(s, content, leads, { c, pcAttacks: !!fresh || caught.length > 0, exclude: Object.keys(enc.combatants) });
+        const group = groupJoiners(s, content, [...joiners,...admitted], { c, pcAttacks: admitted.length > 0, exclude: Object.keys(enc.combatants) });
         alerted = group.later;
         for (const id of group.now) {
             materialise(s, content, dice, emit, id);
@@ -819,7 +811,15 @@ function combatTurn(s, content, dice, emit, { trigger = null, pcAction: declared
         }
         if (group.now.length) started = { ...(started || {}), reason: `${[started?.reason, `${group.now.map(named).join(', ')} ${group.now.length > 1 ? 'join' : 'joins'} the fight with ${group.now.length > 1 ? 'their' : 'its'} group`].filter(Boolean).join('; ')}`, order: enc.order.map(named).join(' > '), joined: [...(started?.joined || []), ...group.now] };
     }
-    const res = runCombat({ enc, content, dice, state: s, c }, pcAction);
+    // Never replay the rejected attack against a smaller field. Resolve independent turns
+    // normally and, for ENT-421 only, recheck the one permitted step on the real line.
+    const step = refused?.step;
+    const action = step ? {...step, explicitBudget:true} : refused ? null : pcAction;
+    const res = runCombat({ enc, content, dice, state: s, c }, action);
+    if (step) {
+        const move=res.records.find(r=>r.actor==='pc' && r.kind==='move');
+        if (move) move.attack_not_made=refused.illegal;
+    } else if (refused && res.stopped==='pc_turn') res.illegal=refused.illegal;
     const offer=res.records.find(r=>r.kind==='surrender_offer');
     if (offer) {
         const assets=surrenderAssets(s,content);
@@ -1012,16 +1012,33 @@ export function burstOf(s, content, act) {
     });
 }
 
-/** Would the area attack be legal with those it catches in the fight (a trial on copies; nothing is emitted)? */
-function areaLegal(s, content, dice, enc, caught, act, c) {
-    const trial = clone(s);
-    const tdice = new Dice(dice.seed, dice.n);
-    const tenc = clone(enc);
-    for (const id of caught) {
-        materialise(trial, content, tdice, (e) => applyEvent(trial, e), id);
-        addCombatant(tenc, trial, content, id, aimedSide(trial, id, act.target), null, { c });
+// Try a fresh reference first so that the area sees its position, including the default
+// for an unplaced actor. Keep profile generation, initiative and RNG private until legal.
+function attackEntries(s, content, dice, emit, enc, act, c) {
+    const none = {admitted:[], caught:[]};
+    if (act?.kind !== 'attack') return none;
+    const fresh = act.target && !enc.combatants[act.target] ? act.target : null;
+    const outside = fight => c ? caughtBy({...s,encounter:fight}, content, act).filter(id=>!fight.combatants[id]) : [];
+    let caught = fresh ? [] : outside(enc);
+    if (!fresh && !caught.length) return none;
+
+    function join(state, fight, rolls, record, id) {
+        materialise(state, content, rolls, record, id);
+        const side = id===fresh && !(c && areaSkill(content,act.skill,state)) ? 'hostile' : aimedSide(state,id,act.target);
+        addCombatant(fight, state, content, id, side, null, { c });
     }
-    return runCombat({ enc: tenc, content, dice: tdice, state: trial, c }, act).stopped !== 'illegal';
+    const trial=clone(s), fight=clone(enc), rolls=new Dice(dice.seed,dice.n);
+    const stage = id => join(trial, fight, rolls, event=>applyEvent(trial,event), id);
+    if (fresh) {
+        stage(fresh);
+        caught = outside(fight);
+    }
+    caught.forEach(stage);
+    const check=checkAttackEntry({enc:fight,state:trial,content,dice:rolls,c},act);
+    if (check.illegal) return {...none, refused:check};
+    const admitted = fresh ? [fresh,...caught] : caught;
+    for (const id of admitted) join(s,enc,dice,emit,id);
+    return {admitted, caught};
 }
 
 /**

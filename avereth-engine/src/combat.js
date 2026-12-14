@@ -1774,7 +1774,7 @@ export function orderedPhase(ctx, phase, {preview = false,actor='pc'} = {}) {
  * and what is left to close. A sprint stays a sprint (no partial), an extra-band skill (Charge) is no declared step, and
  * every other refusal of a phase stays whole. Only on the planner path. Returns {records} or null.
  */
-function approachInstead(ctx, act, result) {
+function approachInstead(ctx, act, {preview=false}={}) {
     // in a fight only: before one, the opening decides (src/engine.js approachBeforeFight: who sees him come). The opening's
     // trial (encounter 'trial', src/engine.js combatTurn) is before one; the fight that opened this turn is one, also before
     // the state holds it. N9-02 (P3-W-43001-N8 #79): the HUD's "Näher gehen → Heavy Slash" opened the fight, the wolf acted
@@ -1787,6 +1787,7 @@ function approachInstead(ctx, act, result) {
     if (!attack || !step) return null;
     const check=reachOnly(ctx,attack,step);
     if (!check || check.refuse) return check;
+    if (preview) return {step, illegal:check.illegal};
     const r = moveAction(ctx, 'pc', 'closer', step.target ?? null,{direction:step.direction??step.implicitDirection});
     if (r.illegal) return null;
     return { records: [{ ...r, focus: step.target ?? null, attack_not_made: check.illegal }] };
@@ -1815,6 +1816,22 @@ export function reachOnly(ctx,attack,step) {
     }
     const there=attackAction({...ctx,enc:near},'pc',attack.target,attack.skill,{...options,move:null});
     return there.illegal ? {refuse:there.illegal} : check;
+}
+
+// The same initial legality check for openings and action-dependent entries, before initiative.
+function checkDeclaredAttack(ctx, act) {
+    return act.phase?.length ? orderedPhase(ctx, act.phase, {preview:true})
+        : attackAction(ctx, 'pc', act.target, act.skill, { validateOnly:true, move:act.move, moveTarget:act.move_target,
+            direction:act.direction??act.implicitDirection, expected_band:act.expected_band, item:act.item, burst:act.burst,
+            field:act.field, crowd:act.crowd });
+}
+
+// Only on the trial encounter. ENT-421 can authorize a step, never an attacker's new opponents.
+export function checkAttackEntry(ctx, act) {
+    const check = checkDeclaredAttack(ctx, act);
+    if (!check.illegal) return check;
+    const partial = approachInstead(ctx, act, {preview:true});
+    return partial?.step ? partial : {illegal:partial?.refuse || check.illegal};
 }
 
 export function runCombat(ctx, pcAction) {
@@ -1880,8 +1897,7 @@ export function runCombat(ctx, pcAction) {
     // one that becomes impossible by what others do before his Turn books nothing then (checked again on his Turn)
     if (enc.round === 0 && !enc.opening && !pcAction && enc.trigger?.actor === 'pc' && !enc.trigger_done) {
         const t = enc.trigger;
-        const check = t.phase?.length ? orderedPhase(ctx, t.phase, { preview: true })
-            : attackAction(ctx, 'pc', t.target, t.skill, { validateOnly: true, move: t.move, moveTarget: t.move_target, direction:t.direction??t.implicitDirection, expected_band:t.expected_band, item: t.item, burst: t.burst, field: t.field, crowd: t.crowd });
+        const check = checkDeclaredAttack(ctx, t);
         const illegal = check.illegal || check.records?.find((r) => r.illegal)?.illegal;
         if (illegal) return { enc, records, stopped: 'illegal', illegal, range:check.range };
     }
@@ -1928,7 +1944,7 @@ export function runCombat(ctx, pcAction) {
             let result = act.phase ? orderedPhase(ctx, act.phase) : {records:[singlePcAction(ctx, act)]};
             const illegal = result.illegal || result.records[0]?.illegal;
             // N5 B (Mechanikrunde, ENT-421): his declared approach is made when the attack with it is still out of reach
-            const approach = illegal ? approachInstead(ctx, act, result) : null;
+            const approach = illegal ? approachInstead(ctx, act) : null;
             if (approach?.records) result = approach;
             else if (illegal) return { enc, records, stopped:'illegal', illegal: approach?.refuse || illegal };
             result.records.forEach(push);

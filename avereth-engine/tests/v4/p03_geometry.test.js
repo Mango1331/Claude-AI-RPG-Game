@@ -297,3 +297,92 @@ test('REST-01: only the step makes SHORT unique, movement focus is not the ancho
         assert.deepEqual(mine[1].strikes.map(k=>k.target).sort(),[A,B]);
     }
 });
+
+const visitor='npc.visitor', stray='mon.stray', mate='mon.packmate';
+const lance={kind:'attack',skill:'mage.flame_lance',target:visitor};
+function spectator(s,id,{band='SHORT',group}={}) {
+    const body=id.startsWith('npc.') ? {kind:'npc',name:'Rita',template:'guard'} : {kind:'creature',species:'goblin',anchor:'goblin'};
+    const entity={id,...body,group,status:'alive',location:s.scene.location,at:s.scene.at};
+    applyEvent(s,{t:'entity.created',d:{entity}});
+    applyEvent(s,{t:'scene.entered',d:{id,band,cover:'none'}});
+    applyEvent(s,{t:'scene.awareness',d:{id,level:'unaware'}});
+    return s;
+}
+function noMana(s) {
+    s.encounter.combatants.pc.current.mp=s.entities.pc.sheet.mp=0;
+    return s;
+}
+test('REST-02: no MP, no new enemy, awareness, sheet or profile rolls',()=>{
+    for(const id of [visitor,stray]) {
+        const s=noMana(spectator(field(),id)),r=turn(s,{...lance,target:id});
+        assert.match(r.outcome.illegal,/mp/i);
+        assert.deepEqual(r.outcome.records,[]);
+        assert.equal(r.state.rng.n,s.rng.n);
+        assert.deepEqual(r.state.entities[id],s.entities[id]);
+        assert.equal(r.state.scene.awareness[id],'unaware');
+        assert.ok(!r.state.encounter.combatants[id]);
+        assert.equal(r.state.encounter.current,'pc');
+    }
+});
+test('REST-02: an invalid area cannot pass its aggression to a simultaneous independent commitment',()=>{
+    const s=noMana(spectator(field(),stray));
+    spectator(s,visitor,{group:'other',band:'MEDIUM'});
+    spectator(s,mate,{group:'other',band:'LONG'});
+    s.pending_combat=[{by:visitor}];
+    const r=turn(s,wave);
+    assert.match(r.outcome.illegal,/mp/i);
+    assert.equal(r.state.encounter.combatants[visitor]?.side,'hostile');
+    for(const id of [stray,mate]) {
+        assert.ok(!r.state.encounter.combatants[id],id);
+        assert.equal(r.state.scene.awareness[id],'unaware');
+        assert.equal(r.state.entities[id].profile,undefined);
+    }
+});
+test('REST-02: the legal single target and a legal area with a group still enter once',()=>{
+    const r=turn(spectator(field(),visitor),lance);
+    assert.equal(r.state.encounter.combatants[visitor]?.side,'hostile');
+    assert.equal(r.outcome.records.filter(a=>a.actor==='pc' && a.target===visitor).length,1);
+    const s=spectator(field(),stray,{group:'pack'});
+    spectator(s,mate,{group:'pack',band:'LONG'});
+    const legal=turn(s,wave);
+    assert.ok(legal.outcome.records.find(r=>r.actor==='pc').strikes.some(k=>k.target===stray));
+    for(const id of [stray,mate]) assert.equal(legal.state.encounter.order.filter(k=>k===id).length,1);
+});
+test('REST-02: the earlier initiative runs exactly as without the illegal declaration',()=>{
+    const s=noMana(spectator(field(),stray)),enc=s.encounter;
+    enc.current=A;
+    enc.turn_index=enc.order.indexOf(A);
+    const control=turn(s,{...lance,target:B}),r=turn(s,{...lance,target:stray});
+    assert.ok(control.outcome.records.some(a=>a.actor===A));
+    assert.deepEqual(r.outcome.records,control.outcome.records);
+    assert.deepEqual(r.state.encounter,control.state.encounter);
+    assert.deepEqual(r.state.rng,control.state.rng);
+    assert.match(r.outcome.illegal,/mp/i);
+});
+
+test('REST-02: range alone allows the step but does not enlist the spectator',()=>{
+    const s=spectator(field(),stray,{band:'LONG'});
+    s.encounter.line.x[stray]=4;
+    const r=turn(s,{...lance,target:stray,skill:wave.skill,move:'closer'});
+    assert.deepEqual(r.outcome.records.filter(a=>a.actor==='pc').map(a=>[a.kind,a.from,a.to,!!a.attack_not_made]),[['move',0,1,true]]);
+    assert.ok(!r.state.encounter.combatants[stray]);
+    assert.equal(r.state.entities[stray].profile,undefined);
+    assert.equal(r.state.scene.awareness[stray],'unaware');
+});
+
+test('REST-02: moving first checks the fixed band on the copy, with no paid step on refusal',()=>{
+    const s=spectator(field(),stray);
+    const act=expected_band=>{
+        const attack={...wave,target:stray,expected_band};
+        return turn(s,{...attack,phase:[{kind:'move',dir:'closer',target:A,direction:'left'},attack]});
+    };
+    const rejected=act('SHORT');
+    assert.ok(rejected.outcome.illegal);
+    assert.deepEqual(rejected.outcome.records,[]);
+    assert.deepEqual(rejected.state.rng,s.rng);
+    assert.equal(rejected.state.encounter.line.x.pc,0);
+    assert.ok(!rejected.state.encounter.combatants[stray]);
+    const accepted=act('MEDIUM');
+    assert.equal(accepted.outcome.records[1]?.area_band,'MEDIUM');
+    assert.ok(accepted.outcome.records[1].strikes.some(k=>k.target===stray));
+});

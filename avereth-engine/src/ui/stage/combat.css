@@ -167,24 +167,116 @@
     .avs-combat .ac-field .ac-caption :is(small,strong,.ac-pool) {font-size:12px}
     .avs-combat .ac-field [data-impact] .ac-caption {background:#422915}
 }
+
+/* A receipt owns only the stage body while it is playing. Leave the host,
+   navigation, reader, form and open books interactive throughout. */
+#avs-field:has(> #avs-motion.ac-playing) #avs-body {visibility:hidden}
 .avs-combat.ac-results {
-    position:absolute;inset:0;z-index:3;display:flex;justify-content:center;align-items:flex-start;
-    pointer-events:none;gap:4px;padding:5px;overflow:hidden;
+    position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden;
+    --ac-highlight:#f7d38a;--ac-mark:#ffe3a2;
 }
-.avs-combat.ac-results details,.avs-combat.ac-results [role=status],.avs-combat.ac-results button {
-    pointer-events:auto;border:1px solid var(--ac-line);border-radius:5px;background:#10191ef7;
-    padding:7px 10px;box-shadow:0 4px 10px #0006;max-height:95%;overflow:auto;
+.avs-combat.ac-results details {
+    position:absolute;z-index:10;left:50%;top:6px;transform:translateX(-50%);pointer-events:auto;
+    max-height:96%;overflow:auto;color:var(--avs-ink,#fff9e8);background:#09151af2;
+    border:1px solid #e3c18487;border-radius:4px;padding:4px 10px;box-shadow:0 6px 25px #0006;
 }
-.avs-combat.ac-results summary {color:var(--ac-accent);cursor:pointer}
-.avs-combat.ac-results [role=status] {pointer-events:none;color:#fff4d9;display:flex;align-items:center;gap:8px;padding:3px 12px}
-.avs-combat .ac-mini {height:29px;width:23px;display:grid;place-items:center;flex:none}
-.avs-combat .ac-mini svg {height:auto;width:auto;aspect-ratio:382/510;max-width:100%;max-height:100%}
-.avs-combat.ac-results details[open] {width:min(100%,520px)}
+.avs-combat.ac-results summary {color:var(--ac-accent);cursor:pointer;font-size:13px}
+.avs-combat.ac-results details[open] {width:min(97%,520px)}
 .avs-combat.ac-results ol {padding-left:22px;line-height:1.55;margin:9px 0}
-.avs-combat.ac-results.ac-done {justify-content:center}
-.avs-combat.ac-results.ac-done details:not([open]) {font-size:13px;padding:4px 8px}
-.avs-combat .ac-spark {
-    position:absolute;z-index:5;width:65px;height:8px;border-radius:50%;
-    transform-origin:right center;margin:-4px 0 0 -65px;
-    background:linear-gradient(90deg,transparent,var(--ac-flare),#fff);filter:drop-shadow(0 0 7px var(--ac-flare));opacity:0;
+.avs-combat .ac-cinema {
+    container:arena / size;position:absolute;inset:0;overflow:hidden;isolation:isolate;
+    background:linear-gradient(180deg,#040b10c9 0%,#09132340 23%,#05131c00 51%,#07101688 76%,#040c13f7 100%),
+        radial-gradient(ellipse at 50% 58%,transparent 34%,#060b116b 90%);
+    border-top:1px solid #d5bd8578;
+}
+.avs-combat .ac-controls {
+    position:relative;display:flex;align-items:center;justify-content:flex-end;gap:6px;
+    padding:5px 13px;color:#fff4dc;z-index:7;
+}
+.avs-combat .ac-controls :is(select,button) {pointer-events:auto;background:#0a161cdb;font-size:13px;min-height:31px}
+.avs-combat .ac-controls .ac-round {
+    margin-right:auto;font:600 clamp(17px,3cqw,26px)/1 var(--avs-serif,Georgia,serif);
+    color:var(--ac-accent);letter-spacing:.03em;text-shadow:0 2px 6px #000;
+}
+.avs-combat .ac-arena {position:absolute;inset:44px 0 64px;isolation:isolate;overflow:visible}
+.avs-combat .ac-arena:before {
+    content:'';position:absolute;left:-50%;width:200%;bottom:-8%;height:44%;z-index:-1;
+    background:radial-gradient(ellipse at center,#a875382c,transparent 58%),
+       repeating-linear-gradient(90deg,transparent 0 calc(10cqw - 1px),#ffe69924 calc(10cqw - 1px) 10cqw),
+       repeating-linear-gradient(0deg,#cb9e5326 0 1px,transparent 1px 5cqh);
+    mask-image:linear-gradient(transparent,#000a 58%,transparent 100%);
+    transform:perspective(28cqh) rotateX(51deg) translateX(var(--ac-pan,0px));
+}
+.avs-combat .ac-unit {
+    position:absolute;top:0;left:0;width:0;height:0;overflow:visible;will-change:transform;
+    --ac-health:#9ae6cb;--ac-mark:#8ce4d9;
+}
+.avs-combat .ac-unit[data-team=enemy] {--ac-health:#f78565;--ac-mark:#ffb598}
+.avs-combat .ac-unit[data-team=pc] {--ac-mark:#ffdc89;--ac-health:#edbd58}
+.avs-combat .ac-mark {
+    z-index:-1;position:absolute;left:0;bottom:-2px;transform:translate(-50%,50%);width:calc(.58 * var(--ac-unit));
+    height:calc(.11 * var(--ac-unit));border-radius:50%;border:1.5px solid var(--ac-mark);
+    background:radial-gradient(ellipse,#000c 0%,#0007 55%,#0003 100%);box-shadow:0 6px 18px #0008;
+}
+.avs-combat .ac-current .ac-mark {outline:1px solid var(--ac-mark);outline-offset:4px;box-shadow:0 1px 25px var(--ac-mark)}
+.avs-combat .ac-body {
+    position:absolute;bottom:0;left:calc(-.4 * var(--ac-unit));width:calc(.8 * var(--ac-unit));height:var(--ac-unit);
+    transform-origin:50% 97%;filter:drop-shadow(0 8px 6px #0009);
+}
+.avs-combat .ac-facing {height:100%;width:100%;display:flex;align-items:end;justify-content:center}
+.avs-combat .ac-facing svg {height:100%;width:auto;max-width:100%;display:block;flex:none}
+.avs-combat .ac-facing .avs-rig {overflow:visible;height:100%;width:100%;aspect-ratio:4/5}
+.avs-combat .ac-vitals {
+    position:absolute;bottom:calc(var(--ac-unit) + 10px);left:0;transform:translateX(-50%);width:var(--ac-name);
+    color:#fff5e0;font-size:clamp(12px,1.52cqw,15px);font-weight:500;line-height:1.18;
+    text-align:center;background:#060f18e8;border:1px solid #ffe6bd44;border-radius:5px;padding:5px 6px 6px;box-shadow:0 4px 16px #0006;
+}
+.avs-combat .ac-vitals b {font-weight:600;display:block;color:var(--ac-mark);overflow-wrap:anywhere;line-height:1.18}
+.avs-combat .ac-current .ac-vitals {border-color:var(--ac-mark)}
+.avs-combat .ac-health {font-weight:600;white-space:nowrap;position:relative;padding:3px 0 9px;letter-spacing:.01em}
+.avs-combat .ac-health:after {
+    content:'';position:absolute;bottom:0;left:0;right:0;height:5px;background:linear-gradient(to right,var(--ac-health) var(--ac-life),#493b35 var(--ac-life));border-radius:3px;
+}
+.avs-combat .ac-reserves {font-size:clamp(11px,1.18cqw,12px);color:#bae2f2;display:block;margin-top:4px}
+.avs-combat .ac-reserves:empty {display:none}
+.avs-combat .ac-location {
+    position:absolute;top:clamp(8px,2.1cqh,20px);left:0;transform:translateX(-50%);white-space:nowrap;
+    font-size:clamp(11px,1.42cqw,14px);line-height:1.3;font-weight:600;color:#fff4de;
+    text-shadow:0 2px 3px #000,0 0 8px #000;padding:2px 5px;background:#0911198f;border-radius:4px;
+}
+.avs-combat .ac-fallen .ac-location {color:#ffd0c0}
+.avs-combat .ac-fallen .ac-mark {opacity:.33}
+.avs-combat .ac-number {
+    position:absolute;bottom:calc(.29 * var(--ac-unit));left:0;transform:translateX(-50%);white-space:nowrap;
+    font:700 clamp(38px,7cqw,82px)/1 var(--avs-serif,Georgia,serif);font-variant-numeric:lining-nums;color:#fff4d4;
+    text-shadow:0 3px 0 #842306,2px 0 0 #842306,-2px 0 0 #842306,0 0 13px #d34312,0 4px 5px black;
+}
+.avs-combat .ac-effects {position:absolute;inset:0;z-index:6;display:block;width:100%;height:100%;pointer-events:none}
+.avs-combat .ac-report {
+    position:absolute;inset:auto 0 0;min-height:59px;display:grid;grid-template-rows:auto auto;
+    place-items:center;align-content:center;gap:8px;color:#fff5e4;background:linear-gradient(90deg,transparent,#040d15e6 18% 82%,transparent);
+    text-align:center;text-shadow:0 2px 4px black;padding:4px 12px 8px;z-index:8;
+}
+.avs-combat .ac-report [role=status] {font:600 clamp(16px,2.25cqw,25px)/1.13 var(--avs-serif,Georgia,serif);text-wrap:balance;color:#ffebbe}
+.avs-combat .ac-beats {display:flex;gap:5px;max-width:70%}
+.avs-combat .ac-beats i {width:clamp(12px,4cqw,60px);height:3px;border-radius:2px;background:#e8c28342}
+.avs-combat .ac-beats i.ac-logged {background:#f9d793;box-shadow:0 0 6px #ffcf667d}
+.avs-combat.ac-results[data-battle=clear] .ac-number {font:700 clamp(32px,5.1cqw,56px)/1 AvText,sans-serif}
+.avs-combat.ac-results[data-battle=clear] .ac-cinema {background:linear-gradient(#050c15d1,#08182b83,#081422d8)}
+.avs-combat.ac-results[data-battle=clear] .ac-arena:before {display:none}
+.avs-combat.ac-results[data-battle=flash] .ac-current .ac-body {filter:drop-shadow(0 0 11px #ffd48388) drop-shadow(0 8px 6px #0009)}
+@container arena (height < 420px) {
+    .avs-combat .ac-arena {inset:32px 0 44px}
+    .avs-combat .ac-controls {padding:2px 6px}
+    .avs-combat .ac-controls :is(select,button) {min-height:25px;padding:2px 6px}
+    .avs-combat .ac-report {min-height:38px;gap:3px;padding-bottom:4px}
+    .avs-combat .ac-vitals {padding:3px;bottom:calc(var(--ac-unit) + 4px)}
+    .avs-combat .ac-health {padding:0 0 6px}
+    .avs-combat .ac-health:after {height:3px}
+}
+@container arena (width < 620px) {
+    .avs-combat .ac-vitals {font-size:12px;padding:3px}
+    .avs-combat .ac-location {font-size:11px;padding:0 2px}
+    .avs-combat .ac-health {letter-spacing:-.02em;white-space:normal}
+    .avs-combat .ac-number {font-size:38px}
 }

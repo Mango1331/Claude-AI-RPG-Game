@@ -111,6 +111,8 @@ export function resultView(state,revision,{events=[],opened=null,previousRevisio
     const snapshot=events.findLast(e=>e.t==='encounter.started' || e.t==='encounter.updated')?.d.encounter;
     const encounter=events.findLast(e=>e.t==='encounter.ended')?.d.id || snapshot?.id || state.encounter?.id;
     const seen=id=>visibleToPc(state,id);
+    const deaths=new Set(events.filter(e=>e.t==='entity.status' && e.d.status==='dead').map(e=>e.d.id));
+    if(outcome.ended?.pc_dead)deaths.add('pc');
     const timeline=[];
     function add(kind,data) {
         timeline.push({key:JSON.stringify([revision,encounter,timeline.length]),kind,...data});
@@ -143,7 +145,8 @@ export function resultView(state,revision,{events=[],opened=null,previousRevisio
         add(r.kind,{...actor,target:seen(r.target)?r.target??null:null,skill:r.skill??null,skillName:r.skill_name??null,band:r.area_band??r.band??null,
             cost:r.cost??null,ammo:r.ammo??null,restore:r.restore??null,item:r.item??null,used_up:r.used_up??null,
             escaped:!!r.escaped,opening:!!r.opening});
-        for(const hit of r.strikes||[]) if(seen(hit.target)) add('hit',{...actor,target:hit.target,before:hit.hp_before,after:hit.hp_after,defeated:!!hit.defeated});
+        for(const hit of r.strikes||[]) if(seen(hit.target)) add('hit',{...actor,target:hit.target,before:hit.hp_before,after:hit.hp_after,
+            damage:hit.final??null,absorbed:hit.absorbed??0,defeated:!!hit.defeated,dead:!!hit.defeated && deaths.has(hit.target)});
         walk(r.displacement,'chase');
         walk(r.after_move,'after');
     }
@@ -156,6 +159,30 @@ export function resultView(state,revision,{events=[],opened=null,previousRevisio
     if(end)add('end',{reason:end.reason,pcDead:!!end.pc_dead,pcEscaped:!!end.pc_escaped,xp:end.xp_awarded??0,
         escaped:(end.escaped||[]).filter(seen),defeated:(end.defeated||[]).filter(seen)});
     if(!timeline.length && !outcome.approach)return null;
-    return clone({previousRevision,revision,encounter,phase:end?'ended':state.encounter?.negotiation?'negotiation':state.encounter?'active':'scene',
+    // A one-turn encounter can already be gone from state. Use its last committed
+    // snapshot for the cast, but rewind each changing quantity to its first
+    // recorded value. Never borrow paths, actors or HP from the next message.
+    const cast=[];
+    for(const [id,c] of Object.entries(snapshot?.combatants||{})) {
+        if(!seen(id))continue;
+        const was=prior?.combatants[id],cur=was?.current || c.current;
+        const involved=timeline.some(e=>e.actor===id || e.target===id);
+        if(!involved && (cur.defeated || cur.escaped || cur.surrendered || cur.peace || snapshot.helpers?.[id]?.stood_down))continue;
+        const path=timeline.find(e=>e.kind==='path' && e.actor===id);
+        const pools=resources(cur,c.fixed);
+        const companion=!!state.party?.members?.[id] && state.party.members[id].mode!=='left';
+        for(const resource of Object.keys(pools)) {
+            if(resource!=='hp' && id!=='pc' && !companion){delete pools[resource];continue;}
+            for(const e of timeline) {
+                const change=e.kind==='hit' && e.target===id && resource==='hp'?e:
+                    e.actor===id && (e.cost?.resource===resource?e.cost:e.restore?.resource===resource?e.restore:null);
+                if(Number.isFinite(change?.before)){pools[resource].value=change.before;break;}
+            }
+        }
+        cast.push({id,side:was?.side || c.side,companion,pools,
+            x:path?.from ?? prior?.line?.x[id] ?? snapshot.line?.x[id] ?? null,
+            band:cur.band??null,initiative:c.fixed.init});
+    }
+    return clone({previousRevision,revision,encounter,cast,phase:end?'ended':state.encounter?.negotiation?'negotiation':state.encounter?'active':'scene',
         initiative:(outcome.board?.order||[]).filter(x=>seen(x.id)).map(({id,init})=>({id,init})),timeline});
 }

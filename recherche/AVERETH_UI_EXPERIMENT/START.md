@@ -38,3 +38,20 @@ Die Nummern verweisen auf die [Einzelnachweise und ihren historischen Status](..
 | T6, V9–V10, V15, K3, K17, K23 | Lokale Motive und zwei Zeichenstile, Vergleich in ST. Keine Stimmenzählung für ästhetische Fragen. |
 | T7–T9, P2–P3, P5–P6, P10, P12, P14, P16–P18, K0–K1, K4, K8–K10, K15, K19–K20, K22, K25 | Vergleichs- und Messgrenzen, Originalstände exklusiv geschnitten, Mocks und Agentenproben getrennt dokumentieren. Keine Latenzableitung aus Wörtern. |
 | R0–R1, R3–R6, R9, R12–R13, R16–R17, R19–R20, K5, K13, K18 | Register- und Quellenkorrekturen behalten. Keine neue Kosten-, Gesinnungs- oder Weltsimulation. |
+
+## UI-7 und UI-8 · Spielproben und Rücklauf
+
+Die [acht Agentenberichte](AGENTEN.md) dokumentieren Spielstände, Handgriffe, Buchungen und Grenzen. Der Lead hat den integrierten Stand und die Endprüfungen übernommen. Die Umsetzung blieb auf dem Experimentbranch. Auf main wurden die sechs Nutzerentscheidungen als UI-31 und ENT-465 bis ENT-470 in Register und Kanon nachgeführt.
+
+| Stand | Rücklauf |
+|---|---|
+| d6ac2290 | Isolierter Bühnendurchlauf mit tatsächlichen Eingaben, verzögerter Erzählung und Revision |
+| 4bb51bd2 und de2cd774 | ST-Dokumenthöhe, eingeklappte Lesespalte, Rollenbilder, Ortsnamen und Gegenparteien |
+| 478d7360 | G20 im echten Host, effektive Kosten, Einzelziel und Gruppeneintritt |
+| 1c0f345e | Manuelle Fortsetzung eines gesperrten Erststarts, zwei Tonregler, kleine Werkzeugfläche, Fokus nach Entfernen |
+| a13ab5a1 | Freigegebene Zielnamen in der reduzierten Konfliktansicht erhalten. Bei vollständigem Zustand weiterhin Sichtwissen prüfen. |
+| d137b9ba | Die Attributvorschau verlässt die UI-Schicht. Der Befehl liefert der Ansicht nur abgeleitete Werte, Befehl und Restpunkte. 14 Projektions- und Buchtests erfolgreich. |
+
+## UI-9 · Fester Prüfstand
+
+[Kandidat d137b9ba](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/d137b9ba15ab4cb0a047ad5541657531bab18a0a/avereth-engine) aus 14 veröffentlichten Experimentcommits. [Archivwerkzeug](paket.py) und [Zusatzprobe der Kampfausgänge](ausgaenge.mjs). Gegen das entpackte Archiv 10/10 einschließlich der 198 bytegleichen Laufzeitdateien. Die Nachprüfung der Punkteverteilung in ST ergab 10/10 einschließlich Neuladen. Gesamtprüfung mit der aktiven Referenz, ST-Abnahme, Bildauswahl und abschließende Übergabe laufen an diesem Stand weiter.

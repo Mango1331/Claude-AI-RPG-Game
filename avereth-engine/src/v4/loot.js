@@ -1,3 +1,4 @@
+import { sharedFight } from '../combat_roles.js';
 // Prototype C (4.3.0-c.6.6.4): automatic loot at the end of a fight Alaric won. A video-game comfort the engine owns:
 // no "I loot the corpse", no SEARCH check, no time spent. What each foe killed in the fight leaves is credited once, in
 // the events of the turn that ended the fight (event-sourced: a reload or a swipe replays those events and draws
@@ -100,7 +101,7 @@ export function lootEvents(s, content, enc) {
     let coin = 0;
     const items = []; // non-stacking gear
     for (const c of Object.values(enc.combatants)) {
-        if (c.id === 'pc' || enc.participation?.[c.id] || (enc.line && c.side !== 'hostile') || c.current.escaped || c.current.surrendered) continue;
+        if (c.id === 'pc' || enc.participation?.[c.id] || (sharedFight(enc) && c.side !== 'hostile') || c.current.escaped || c.current.surrendered) continue;
         if (pc.current.escaped && !c.current.resolution?.observedAfterFlight) continue;
         const e = s.entities[c.id];
         if (!e || e.status !== 'dead' || e.looted) continue;

@@ -1,3 +1,4 @@
+import { sharedFight } from './combat_roles.js';
 import { partySummary } from './party.js';
 import { newNamesLine } from './v4/new_names.js';
 import { heldOf, openOf } from './party_rewards.js';
@@ -1072,7 +1073,7 @@ export function buildContext(state, content, opts = {}) {
     const add = (name, text, priority, own = false, extra = null) => text && sections.push({ name, text, priority, own, tokens: estimateTokens(text), source: extra?.source || name, ...(extra?.entries ? { head: extra.head ?? '', headSep: extra.headSep ?? extra.sep ?? '\n', sep: extra.sep ?? '\n', entries: extra.entries, ...(extra.entryIds ? { entryIds: extra.entryIds } : {}) } : {}) });
 
     // Reserve room for the visible identities when people participate in a fight.
-    const groupResolution=!!state.encounter?.line || !!opts.outcome?.ended?.xp_shares;
+    const groupResolution=!!sharedFight(state.encounter) || !!opts.outcome?.ended?.xp_shares;
     const npcFight=groupResolution || Object.values(state.encounter?.combatants || {}).some(c=>state.entities[c.id]?.kind==='npc');
     if (!npcFight && !privateQuestsOf(state)) {
         const helpRule = 'FREE HELP — only Guild contracts are formal quests. NPCs may request help, offer paid work, make promises and react freely. Preserve requests, deeds, relationships and outcomes as ordinary world continuity; no private Quest acceptance, objectives, READY, turn-in, work certificate, automatic reward or Quest XP. A present NPC may voluntarily hand over a credible gift or payment now; promises/recounts are not new money.';

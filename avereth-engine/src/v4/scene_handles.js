@@ -1,3 +1,4 @@
+import { sharedFight } from '../combat_roles.js';
 import { lineBand,projectedStep,canFight } from '../party_line.js';
 // Runtime V4: stable player-facing handles for people/creatures before combat.
 // They are views over canonical entity ids, never a second identity system. Anonymous actors keep the same
@@ -17,7 +18,7 @@ export const inPlay = (state, e) => !!e && (!['dead', 'expired'].includes(e.stat
 /** A strike needs a living local actor, or a still active combatant of the current encounter. */
 export function attackTargetHere(state, id) {
     const e = state.entities?.[id], c = state.encounter?.combatants?.[id];
-    if(c && state.encounter?.line && !canFight(state.encounter,'pc',id,{renew:true})) return false;
+    if(c && sharedFight(state.encounter) && !canFight(state.encounter,'pc',id,{renew:true})) return false;
     return !!e && ['npc', 'creature'].includes(e.kind) && e.status !== 'dead'
         && (c ? !c.current.defeated && !c.current.escaped : !!state.scene?.present?.includes(id));
 }

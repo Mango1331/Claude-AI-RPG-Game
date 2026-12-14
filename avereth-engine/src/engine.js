@@ -1,3 +1,4 @@
+import { sharedFight } from './combat_roles.js';
 import { defeatTally } from './v4/guild.js';
 import { recordWork } from './party_rewards.js';
 import { following, membersOf, partyDecision } from './party.js';
@@ -179,14 +180,14 @@ function storyTurn(s, content, text, intent, dice, emit, situations, c = false) 
     }
     const pcAction = pcActionOf(s, content, intent, text);
     let unbookedTactic;
-    if (pcAction && s.encounter?.line && intent.coordination) {
+    if (pcAction && sharedFight(s.encounter) && intent.coordination) {
         const r=partyDecision(s,content,intent.coordination,text,'pc',emit);
         if (!r.done) {
             if (intent.kind==='hold') return {kind:'note',text:'Tactical discussion. '+r.reason};
             unbookedTactic='Tactical request: '+r.reason;
         }
     }
-    if (pcAction?.kind==='flee' && s.encounter?.line)
+    if (pcAction?.kind==='flee' && sharedFight(s.encounter))
         pcAction.together=intent.together===true && !/\b(?:alone|without them|leave them)\b/i.test(text);
     const offerStep=(intent.phase || [intent]).find(a=>a.kind==='surrender');
     if (offerStep) {
@@ -769,7 +770,7 @@ function combatTurn(s, content, dice, emit, { trigger = null, pcAction: declared
         started = { reason: enc.ambush_reason, order: enc.order.map(named).join(' > '), ambush: enc.ambush };
     } else {
         enc = clone(s.encounter);
-        if(enc.line) for(const member of following(s)) {
+        if(sharedFight(enc)) for(const member of following(s)) {
             const actor=enc.combatants[member.who];
             if(actor && member.priority) actor.current.priority={...member.priority};
             else if(!actor && member.combat && s.entities[member.who].sheet) addCombatant(enc,s,content,member.who,'ally',null,{c});
@@ -835,7 +836,7 @@ function combatTurn(s, content, dice, emit, { trigger = null, pcAction: declared
         const transfer=surrenderTransfers(s,content,terms,assets,{target:offer.target});
         transfer.events.forEach(emit);
         if (transfer.events.some(e=>e.t==='item.equipped')) refreshCombatGear(s,content,enc);
-        enc.negotiation={id:enc.id+'.t'+s.turn+'.'+hash32(JSON.stringify([offer.target,terms,negotiationRevision(s)])),stage:'offered',at:s.scene.at,target:offer.target,terms,released:transfer.receipts,...enc.line && offer.group?{group:true}:{}};
+        enc.negotiation={id:enc.id+'.t'+s.turn+'.'+hash32(JSON.stringify([offer.target,terms,negotiationRevision(s)])),stage:'offered',at:s.scene.at,target:offer.target,terms,released:transfer.receipts,...sharedFight(enc) && offer.group?{group:true}:{}};
     }
     // Patch 8.1: those of the group who were unaware of him enter once the fight goes on past its opening (never one
     // that ended it); they take their place in the fixed Turn order from here, no Turn is replayed for them
@@ -920,14 +921,14 @@ function finishNegotiation(s,content,dice,emit,reply,accept) {
         transfer.receipts.push(...allied.receipts);
         for (const {id} of reply.members) {
             const fighter=enc.combatants[id];
-            if(enc.line) continue;
+            if(sharedFight(enc)) continue;
             fighter.side='neutral';
             fighter.current.peace=true;
             delete enc.intents[id];
             emit({t:'scene.tactical',d:{id,relevant:true,threat:false}});
         }
-        (enc.agreements ||= []).push({offer:offer.id,speaker:reply.speaker,members:reply.members.map(m=>m.id),...(enc.line ? {pairs:reply.members.flatMap(m=>['pc',...(reply.allies || []).map(a=>a.id)].map(id=>[m.id,id]))}:{}),terms,receipts:[...offer.released,...transfer.receipts],evidence:reply.evidence});
-        if (enc.line) for(const id of Object.keys(enc.participation)) {
+        (enc.agreements ||= []).push({offer:offer.id,speaker:reply.speaker,members:reply.members.map(m=>m.id),...(sharedFight(enc) ? {pairs:reply.members.flatMap(m=>['pc',...(reply.allies || []).map(a=>a.id)].map(id=>[m.id,id]))}:{}),terms,receipts:[...offer.released,...transfer.receipts],evidence:reply.evidence});
+        if (sharedFight(enc)) for(const id of Object.keys(enc.participation)) {
             if (!Object.keys(enc.combatants).some(other=>canFight(enc,id,other))) enc.participation[id].to ??= enc.pending_xp;
         }
         if (terminal(enc)) enc.negotiatedEnd=true;
@@ -1039,7 +1040,7 @@ function persistCombat(s, content, emit, enc, records, isNew, { c: cPath = false
     // mirror the PC's resources and every sheet-bearer's ammunition into the sheet (the snapshot stays authoritative for NPCs)
     const pcC = enc.combatants.pc;
     for (const r of ['hp', 'mp', 'sta']) if (pcC.current[r] !== s.entities.pc.sheet[r]) emit({ t: 'resource.changed', d: { id: 'pc', resource: r, value: pcC.current[r], ...fullMana(s.entities.pc.sheet,r,pcC.current[r],pcC.fixed.max_mp,pcC.fixed.max_sta) } });
-    if (enc.line) for (const c of Object.values(enc.combatants)) {
+    if (sharedFight(enc)) for (const c of Object.values(enc.combatants)) {
         const sheet=s.entities[c.id]?.sheet;
         if(c.id==='pc' || !sheet) continue;
         for(const resource of ['hp','mp','sta']) if(c.current[resource]!==sheet[resource])
@@ -1066,7 +1067,7 @@ function persistCombat(s, content, emit, enc, records, isNew, { c: cPath = false
     }
     const out = { board: combatBoard(enc), ended: null, levelups: [], next: null, loot: null };
     if (terminal(enc)) {
-        if(enc.line) for(const m of membersOf(s).filter(m=>m.mode==='follow')) {
+        if(sharedFight(enc)) for(const m of membersOf(s).filter(m=>m.mode==='follow')) {
             const member=enc.combatants[m.who];
             if(!member) continue;
             if(member.current.defeated || pcC.current.defeated || !!member.current.escaped!==!!pcC.current.escaped) {
@@ -1087,7 +1088,7 @@ function persistCombat(s, content, emit, enc, records, isNew, { c: cPath = false
             if (e.sheet) for (const r of ['hp', 'mp', 'sta']) { if (c.current[r] !== undefined && c.current[r] !== e.sheet[r]) emit({ t: 'resource.changed', d: { id: c.id, resource: r, value: c.current[r], ...fullMana(e.sheet,r,c.current[r],c.fixed.max_mp,c.fixed.max_sta) } }); }
             else if (e.profile && c.current.hp !== e.profile.hp) emit({ t: 'entity.updated', d: { id: c.id, set: { profile: { ...e.profile, hp: c.current.hp } } } });
             // Prototype C (4.3.0-c.6.6): when Alaric got away, the foes he left behind are out of his scene too
-            const companion=enc.line && !!enc.participation[c.id];
+            const companion=sharedFight(enc) && !!enc.participation[c.id];
             const lost=companion && (!!pcC.current.escaped !== !!c.current.escaped);
             if (lost || !companion && (c.current.escaped || (cPath && pcC.current.escaped && c.side === 'hostile' && s.scene.present.includes(c.id)))) {
                 emit({ t: 'scene.left', d: { id: c.id } });

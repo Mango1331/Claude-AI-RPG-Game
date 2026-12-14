@@ -1,3 +1,4 @@
+import { sharedFight } from '../combat_roles.js';
 import {negotiationPlanText, surrenderWords} from './surrender.js';
 import {combatSlot} from '../combat.js';
 import { reconcileHudPlan, normalizeHudBinding, hudCommands } from '../action_input.js';
@@ -1046,7 +1047,7 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
         if (party.some(c=>c.act!=='coordinate') || commands.some(c=>party.some(p=>c.needs===p.seq)))
             return {route:'panel',panel:'Resolve the party decision before a combat action that depends on it.',notes:[],refused:true};
         const other=commands.filter(c=>c.type!=='party');
-        if (party.length!==1 || !party[0].priority || !state.encounter?.line)
+        if (party.length!==1 || !party[0].priority || !sharedFight(state.encounter))
             return mapPlan(other,ctx,content,message,state,{hudSeqs,orderedTurn});
         const mapped=other.length ? mapPlan(other,ctx,content,message,state,{hudSeqs,orderedTurn}) : {route:'v3',intent:{kind:'hold'},notes:[]};
         return mapped.route==='v3' ? {...mapped,intent:{...mapped.intent,coordination:party[0]}} : mapped;
@@ -1281,7 +1282,7 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
         if (wait && fight) return base({ kind: 'hold' });
         return base({ kind: 'narrative', flags: {} });
     }
-    if (main.type === 'flee') { leaveMove('not taken this turn (fleeing is his whole turn)'); return base({ kind: 'flee', ...(state?.encounter?.line && /\b(?:together|all of us|as a group|we (?:run|flee|retreat|withdraw))\b/i.test(main.quote || message) ? {together:true}:{}) }); }
+    if (main.type === 'flee') { leaveMove('not taken this turn (fleeing is his whole turn)'); return base({ kind: 'flee', ...(sharedFight(state?.encounter) && /\b(?:together|all of us|as a group|we (?:run|flee|retreat|withdraw))\b/i.test(main.quote || message) ? {together:true}:{}) }); }
     if (main.type === 'stealth') { leaveMove('not taken (hiding is his whole action)'); return base({ kind: 'stealth' }); }
 
     // the skill: an unknown one is refused by the engine (never another in its place); null is the class's Basic

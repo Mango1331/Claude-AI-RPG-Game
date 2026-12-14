@@ -1,3 +1,4 @@
+import { sharedFight } from '../combat_roles.js';
 import { materialise } from '../engine.js';
 import { applyEvent } from '../state.js';
 import { truth, sharedHistory, historyText, regardLines, ownConcern, anyLabel } from '../knowledge.js';
@@ -29,7 +30,7 @@ export function tacticOptions(s,who,content) {
     const member=s.party?.members[who];
     if (!available(s,who) || member?.mode!=='follow') return [];
     return Object.entries(tacticLabels).flatMap(([kind,label])=>{
-        if (s.encounter && (!s.encounter.line || s.encounter.current!=='pc' || s.encounter.negotiation ||
+        if (s.encounter && (!sharedFight(s.encounter) || s.encounter.current!=='pc' || s.encounter.negotiation ||
             !['target','protect','independent'].includes(kind) || !activeCombatant(s.encounter,who))) return [];
         if (!member.combat && !['watch','rest'].includes(kind)) return [];
         const targets=kind==='target' ? tacticalHere(s,{friendly:false}).filter(id=>sideOf(s,id)==='hostile' && attackTargetHere(s,id)) :

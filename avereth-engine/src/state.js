@@ -1,3 +1,4 @@
+import { sharedFight } from './combat_roles.js';
 import { reduceParty, rememberMember } from './party.js';
 // Campaign state = fold(events). Event-sourced: the event log is the only persistent truth; this reducer derives
 // the current state. The reducer is deterministic and never rolls dice (rolls are already inside the events).
@@ -99,7 +100,7 @@ function socialRest(state, minutes) {
 export function negotiationRevision(s) {
     const sheet=s.entities.pc.sheet;
     const parts=[s.encounter,s.scene.at,s.scene.present,sheet.gold,sheet.equipment,sheet.inventory,s.objects];
-    if(s.encounter?.line) parts.push(s.party,Object.keys(s.encounter.participation).map(id=>s.entities[id]?.sheet));
+    if(sharedFight(s.encounter)) parts.push(s.party,Object.keys(s.encounter.participation).map(id=>s.entities[id]?.sheet));
     return hash32(JSON.stringify(parts));
 }
 

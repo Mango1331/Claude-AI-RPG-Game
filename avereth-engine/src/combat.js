@@ -1,3 +1,4 @@
+import { sharedFight, beginParticipation } from './combat_roles.js';
 import { fighters } from './party.js';
 import { startLine, memberX, canFight, protectedPair, renewedTerms, lineTarget, lineBand, projectBands, projectedStep, stepLine } from './party_line.js';
 // Combat engine: Core #10-#12 (legality, damage, range), #13 (effects), #21 (ammo), #23-#28 (gate, turns, ambush,
@@ -102,7 +103,7 @@ export function combatantOf(state, id, content, side) {
 }
 
 // Ordinary skills spare non-targeted allies/neutrals. Thrown bursts retain their physical friendly fire.
-const areaVictim = (ctx, actor, c, explicit = [], physical = false) => alive(c) && (!ctx.enc.line || physical || canFight(ctx.enc,actor.id,c.id)) && (ctx.c
+const areaVictim = (ctx, actor, c, explicit = [], physical = false) => alive(c) && (!sharedFight(ctx.enc) || physical || canFight(ctx.enc,actor.id,c.id)) && (ctx.c
     ? physical ? c.id !== actor.id : skillAreaTarget(actor, c, explicit) && (!c.current.surrendered || explicit.includes(c.id))
     : isOpponent(actor, c) && !c.current.surrendered);
 
@@ -161,7 +162,7 @@ export function targetLabel(state, id, fallback = (x) => x) {
 
 /** The opponents the player can target now, in the order they entered: [{id, label, band, cover}]. */
 export function combatTargets(enc) {
-    return activeHostiles(enc).filter(c=>!enc.line || canFight(enc,'pc',c.id)).map((c) => ({ id: c.id, label: c.label || c.name, band: c.current.band, cover: c.current.cover }));
+    return activeHostiles(enc).filter(c=>!sharedFight(enc) || canFight(enc,'pc',c.id)).map((c) => ({ id: c.id, label: c.label || c.name, band: c.current.band, cover: c.current.cover }));
 }
 
 export function alive(c) {
@@ -254,9 +255,9 @@ export function joinHelper(enc, state, content, h, { c = false } = {}) {
     if (!enc.line) {
         enc.line = { lo: -3, hi: 3, x: { pc: 0 } };
         for (const [id, x] of Object.entries(enc.combatants)) if (id !== 'pc') enc.line.x[id] = bandIndex(x.current.band ?? 'MEDIUM');
-        enc.participation = { pc: { from: 0, ...(enc.log.some((r) => r.actor === 'pc') ? { qualified: true } : {}) } };
         projectBands(enc);
     }
+    beginParticipation(enc);
     addCombatant(enc, state, content, h.id, 'ally', null, { c, helper: true });
     // a deed against one foe in melee: at that foe (the only typed contact a helper brings, Fachplan §6 P05 rule 5)
     const melee = !['bow', 'focus'].includes(enc.combatants[h.id].fixed?.weapon_family);
@@ -301,11 +302,12 @@ export function addCombatant(enc, state, content, id, side, intent = 'attack', {
         line.x[id] ??= member ? memberX(line.x.pc, pos.band, member.formation, foes, line) : line.x.pc + bandIndex(pos.band);
         line.lo=Math.min(line.lo,line.x[id]); line.hi=Math.max(line.hi,line.x[id]);
         projectBands(enc);
-        if (side === 'ally' && fighters(state).some(m => m.who === id)) {
-            const old = enc.participation[id];
-            if (!old || old.to != null)
-                enc.participation[id] = {from:enc.pending_xp, qualified:!!(old?.qualified || old?.to > old?.from)};
-        }
+    }
+    if (side === 'ally' && fighters(state).some(m => m.who === id)) {
+        beginParticipation(enc);
+        const old = enc.participation[id];
+        if (!old || old.to != null)
+            enc.participation[id] = {from:enc.pending_xp, qualified:!!(old?.qualified || old?.to > old?.from)};
     }
     assignLabels(enc, state, content, [id], { c: cPath });
     // insert after all combatants with higher or equal Initiative (existing ties keep their locked order)
@@ -524,8 +526,8 @@ function onDefeat(ctx, target, record) {
 export function attackAction(ctx, actorId, targetId, skillId, extra = {}) {
     if (!ctx.enc.line) return resolveAttack(ctx,actorId,targetId,skillId,extra);
     const enc=ctx.enc, actor=enc.combatants[actorId], target=enc.combatants[targetId];
-    const renew = actorId === 'pc' && protectedPair(enc,actorId,targetId);
-    if (!target || !canFight(enc,actorId,targetId,{renew})) return {illegal:'No active hostile relationship with that target.'};
+    const renew = sharedFight(enc) && actorId === 'pc' && protectedPair(enc,actorId,targetId);
+    if (!target || (sharedFight(enc) && !canFight(enc,actorId,targetId,{renew}))) return {illegal:'No active hostile relationship with that target.'};
     const attack=actor.model==='character' ? (extra.item ? itemEffectOf(ctx.content,tradeObject(ctx.state,ctx.content,extra.item)) : resolveSkill(ctx.content,skillId,ctx.state)) : actor.fixed.attack;
     const reach=attack?.range?.band || attack?.range;
     if (!['ENGAGED','SHORT','MEDIUM','LONG'].includes(reach)) return {illegal:'This attack has no valid reach.'};
@@ -1271,7 +1273,7 @@ export function reachesThisTurn(ctx, actorId, targetId) {
 function npcTurn(ctx, npcId) {
     const me = ctx.enc.combatants[npcId];
     // User29 P06: an active helper chooses, strikes, moves and flees as a companion does (never bound by group orders)
-    if (ctx.enc.line && (me.side==='hostile' || ctx.enc.participation[npcId] || helperNow(ctx.enc, npcId))) {
+    if (sharedFight(ctx.enc) && (me.side==='hostile' || ctx.enc.participation[npcId] || helperNow(ctx.enc, npcId))) {
         const anchor=ctx.state?.entities[npcId]?.profile?.anchor;
         const traits=ctx.content.monsters?.loot?.anchors?.[anchor];
         // Ordinary fauna already have a disposition and a natural attack. Humanoid
@@ -1312,7 +1314,7 @@ function npcAct(ctx, npcId, decided = null, target='pc') {
     const { enc } = ctx;
     const me = enc.combatants[npcId];
     let decision = decided || npcDecide(ctx, npcId,target);
-    if(enc.line && decision.kind==='flee') return actorFlight(ctx,npcId);
+    if(sharedFight(enc) && decision.kind==='flee') return actorFlight(ctx,npcId);
     // Prototype C (4.3.0-c.6.6): caught after a chase, it does not run again in this fight; it fights back
     if (ctx.c && me.current.caught && (decision.kind === 'flee' || decision.kind === 'retreat')) decision = { kind: 'attack', why: 'caught: cornered' };
     if (decision.kind === 'surrender') {
@@ -1509,7 +1511,7 @@ function terminal(enc) {
     // Prototype C (4.3.0-c.6.6.6, review): an attack of his that opens a fight among no foes (an area attack among
     // bystanders) is resolved before the fight can be over
     const opening = enc.trigger?.actor === 'pc' && !enc.trigger.engage && !enc.trigger_done;
-    if(enc.line) {
+    if(sharedFight(enc)) {
         // User29 P06: a helper's contact keeps the fight going too; the last helper out and Alaric alone, the line's own end
         const contacts=[...Object.keys(enc.participation),...Object.keys(enc.helpers || {}).filter(id=>helperNow(enc,id))].some(id=>Object.keys(enc.combatants).some(other=>canFight(enc,id,other)));
         return pc.current.defeated || (pc.current.escaped && (!enc.observe || enc.observe.closed)) || (!contacts && !opening);
@@ -1573,7 +1575,7 @@ function actorFlight(ctx,id) {
     return {round:enc.round,actor:id,kind:'flee',escaped,...escape?{escape}:{},why:held.length?'break away from contact':'clear route'};
 }
 function pcFlee(ctx) {
-    if(ctx.enc.line) return actorFlight(ctx,'pc');
+    if(sharedFight(ctx.enc)) return actorFlight(ctx,'pc');
     const { enc } = ctx;
     const pc = enc.combatants.pc;
     const held = activeHostiles(enc).filter((c) => c.current.band === 'ENGAGED');
@@ -1657,7 +1659,7 @@ function singlePcAction(ctx, act) {
     else if (act.kind === 'ability_world') r = worldAction(ctx, 'pc', act);
     else if (act.kind === 'item') r = itemAction(ctx, 'pc', act);
     else if (act.kind === 'flee' && ctx.c) {
-        if (enc.line) {
+        if (sharedFight(enc)) {
             // Also clear flags from an open .217 encounter when the player goes alone.
             for (const id of Object.keys(enc.participation)) delete enc.combatants[id].current.withdrawing;
             if (act.together) enc.observe={closed:false};
@@ -1787,7 +1789,7 @@ export function runCombat(ctx, pcAction) {
             pcActed = true;
         } else {
             const me = enc.combatants[t.actor];
-            const aim=enc.line && canFight(enc,t.actor,t.target) ? t.target : 'pc';
+            const aim=sharedFight(enc) && canFight(enc,t.actor,t.target) ? t.target : 'pc';
             const sid = me.model === 'creature' ? null : npcAttackSkill(ctx, me,aim);
             // a character with no attack that reaches Alaric from where it hides cannot open (it used to crash here)
             r = me.model !== 'creature' && !sid ? { illegal: `${me.name} has no attack that reaches ${enc.combatants.pc.name} from ${me.current.band}` }
@@ -1815,7 +1817,7 @@ export function runCombat(ctx, pcAction) {
         if (terminal(enc)) {
             // Prototype C (4.3.0-c.6.6.7): someone who is no foe of his, struck since their last Turn, answers the strike
             // before the fight ends (asideTurn); that answer is their action of this Round. A turn on him goes on fighting
-            const due = ctx.c && !enc.line ? reactionsDue(enc) : [];
+            const due = ctx.c && !sharedFight(enc) ? reactionsDue(enc) : [];
             if (!due.length) break;
             for (const id of due) {
                 startTurn(enc, id);
@@ -1877,7 +1879,7 @@ export function endEncounterEvents(state, content, enc) {
         defeated: enc.defeated.filter(id => id !== 'pc' && !enc.participation?.[id]),
         escaped: enc.escaped.slice(), xp_awarded: shares.pc || 0,
         ...(enc.participation ? {xp_pool:pool, xp_shares:shares} : {}),
-        ...(enc.negotiatedEnd ? {reason:'negotiated',agreements:enc.agreements} : enc.line ? {reason:pc.current.defeated?'pc_dead':pc.current.escaped?'withdrawal':'resolved',agreements:enc.agreements || []}:{}),
+        ...(enc.negotiatedEnd ? {reason:'negotiated',agreements:enc.agreements} : sharedFight(enc) ? {reason:pc.current.defeated?'pc_dead':pc.current.escaped?'withdrawal':'resolved',agreements:enc.agreements || []}:{}),
         pc_dead: pc.current.defeated, pc_escaped: !!pc.current.escaped,
     };
     const earned = enc.defeated.filter(id => !enc.participation?.[id] && (!enc.combatants[id].current.surrendered || enc.combatants[id].current.xp_counted));

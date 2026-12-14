@@ -1,5 +1,5 @@
 import { sharedFight } from '../combat_roles.js';
-import { lineBand,projectedStep,canFight } from '../party_line.js';
+import { lineBand,projectedStep,canFight,startLine,visibleToPc } from '../party_line.js';
 // Runtime V4: stable player-facing handles for people/creatures before combat.
 // They are views over canonical entity ids, never a second identity system. Anonymous actors keep the same
 // A/B/C handle across scene changes and when another peer leaves; named actors use the name the story established.
@@ -17,6 +17,7 @@ const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 export const inPlay = (state, e) => !!e && (!['dead', 'expired'].includes(e.status) || !!state.scene?.present?.includes(e.id) || !!state.encounter?.combatants?.[e.id]);
 /** A strike needs a living local actor, or a still active combatant of the current encounter. */
 export function attackTargetHere(state, id) {
+    if (!visibleToPc(state,id)) return false;
     const e = state.entities?.[id], c = state.encounter?.combatants?.[id];
     if(c && sharedFight(state.encounter) && !canFight(state.encounter,'pc',id,{renew:true})) return false;
     return !!e && ['npc', 'creature'].includes(e.kind) && e.status !== 'dead'
@@ -140,7 +141,7 @@ export const areaBand = (skill, targetBand) => skill?.effects?.some(e => e.kind 
 export function approachedBy(state, { move = null, moveTarget = null } = {}) {
     if (move !== 'closer' && move !== 'away') return [];
     if(state.encounter?.line) {
-        const enc=state.encounter, step=projectedStep(enc,'pc',move,moveTarget);
+        const enc=state.encounter, step=projectedStep(enc,'pc',move,moveTarget,{state});
         if(step.illegal) return [];
         const projected={...enc.line,x:{...enc.line.x,pc:step.to}};
         return Object.keys(enc.line.x).filter(id=>id!=='pc').map(id=>({id,from:lineBand(enc.line,'pc',id),to:lineBand(projected,'pc',id)})).filter(r=>r.from!==r.to);
@@ -215,7 +216,30 @@ export function sceneSprint(state, { dir = null, target = null } = {}) {
  * (src/engine.js). The optional target selects one band for a band-AoE instead; no cluster test.
  * @returns {string[]}
  */
-export function areaCaught(state, { move = null, moveTarget = null, band = 'ENGAGED', target = null, visible = false } = {}) {
+// At impact a step changes the caster's position. A scene-only walk still uses sceneStep.
+// The opening reference is active on the provisional line. Spectators supply positions, never directions.
+export function impactLine(state, {move,moveTarget,direction,anchor}={}) {
+    const current=state.encounter;
+    if(current && !current.line) return null;
+    const combatants={pc:{side:'pc',current:{}},...current?.combatants};
+    if(anchor && !combatants[anchor]) combatants[anchor]={side:'hostile',current:{}};
+    const line=current?.line || startLine(state,{combatants},[]);
+    if(!move) return line;
+    const step=projectedStep({...current,line,combatants},'pc',move,moveTarget,{state,direction});
+    return step.illegal ? null : {x:{...line.x,pc:step.to}};
+}
+
+export function areaCaught(state, { move = null, moveTarget = null, direction, anchor, band = 'ENGAGED', target = null, visible = false } = {}) {
+    if(anchor || state.encounter?.line) {
+        const line=impactLine(state,{move,moveTarget,direction,anchor});
+        if(line) {
+            const wanted=target ? lineBand(line,'pc',target) : band;
+            return (state.scene?.present || []).filter(id=>id!=='pc' && !state.encounter?.combatants?.[id] &&
+                state.entities?.[id]?.status!=='dead' && Number.isFinite(line.x[id]) &&
+                (!visible || state.scene.positions?.[id]?.cover!=='full') && lineBand(line,'pc',id)===wanted);
+        }
+        if(state.encounter?.line) return [];
+    }
     const stepped = new Map(approachedBy(state, { move, moveTarget }).map((x) => [x.id, x.to]));
     let wanted = target ? (stepped.get(target) || bandOf(state, target)) : band;
     if (!state.encounter?.line && target && state.encounter?.combatants?.[target] && move && (!moveTarget || moveTarget === target)) wanted = BANDS[Math.max(0, Math.min(BANDS.length - 1, BANDS.indexOf(wanted) + (move === 'closer' ? -1 : 1)))];
@@ -257,7 +281,7 @@ export function clusterOf(state, id) {
 export function burstAim(state, range) {
     const reach = BANDS.indexOf(range);
     const fight = Object.values(state.encounter?.combatants || {}).filter((c) => c.side === 'hostile').map((c) => c.id);
-    const foes = [...new Set([...fight, ...tacticalHere(state, { friendly: false })])].filter((id) => standing(state, id) && BANDS.indexOf(bandOf(state, id)) >= 0 && BANDS.indexOf(bandOf(state, id)) <= reach);
+    const foes = [...new Set([...fight, ...tacticalHere(state, { friendly: false })])].filter((id) => visibleToPc(state,id) && standing(state, id) && BANDS.indexOf(bandOf(state, id)) >= 0 && BANDS.indexOf(bandOf(state, id)) <= reach);
     let best = null;
     for (const id of foes) {
         const knot = burstCaught(state, id).filter((x) => foes.includes(x));

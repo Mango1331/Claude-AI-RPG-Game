@@ -2,6 +2,7 @@ import { sharedFight, hasPartner } from './combat_roles.js';
 import { defeatTally } from './v4/guild.js';
 import { recordWork } from './party_rewards.js';
 import { following, membersOf, partyDecision } from './party.js';
+import { reachOnly } from './combat.js';
 import { canFight, lineBand } from './party_line.js';
 // Engine facade — the whole API a host (SillyTavern extension, tests, CLI) needs:
 //
@@ -179,6 +180,7 @@ function storyTurn(s, content, text, intent, dice, emit, situations, c = false) 
         return {kind:'note',text:'NPC decision still open. Retry the reply or withdraw the offer to resume combat.'};
     }
     const pcAction = pcActionOf(s, content, intent, text);
+    if (pcAction && intent.direction) pcAction.direction=intent.direction;
     let unbookedTactic;
     if (pcAction && hasPartner(s.encounter) && intent.coordination) {
         const r=partyDecision(s,content,intent.coordination,text,'pc',emit);
@@ -233,7 +235,7 @@ function storyTurn(s, content, text, intent, dice, emit, situations, c = false) 
         const committed = uniq([...field, ...caught]);
         const sides = c && areaSkill(content, pcAction.skill, s) ? Object.fromEntries([pcAction.target, ...committed].filter(Boolean).map((id) => [id, aimedSide(s, id, pcAction.target)])) : null;
         const item = pcAction.item ? { item: pcAction.item, burst: pcAction.burst } : {};
-        return combatTurn(s, content, dice, emit, { trigger: { actor: 'pc', target: pcAction.target, skill: pcAction.skill, ...(pcAction.phase ? {phase:pcAction.phase} : {}), move: pcAction.move, move_target: pcAction.move_target, ...(pcAction.crowd ? { field: pcAction.field, crowd: true } : {}), ...item, ...(pcAction.expected_band && !pcAction.phase ? { expected_band: pcAction.expected_band } : {}) }, committed, sides, pcAction: null, c }, situations);
+        return combatTurn(s, content, dice, emit, { trigger: { actor: 'pc', target: pcAction.target, skill: pcAction.skill, ...(pcAction.phase ? {phase:pcAction.phase} : {}), move: pcAction.move, move_target: pcAction.move_target, ...(pcAction.direction?{direction:pcAction.direction}:{}), ...(pcAction.crowd ? { field: pcAction.field, crowd: true } : {}), ...item, ...(pcAction.expected_band && !pcAction.phase ? { expected_band: pcAction.expected_band } : {}) }, committed, sides, pcAction: null, c }, situations);
     }
     if (pcAction?.kind === 'engage') return engagementTurn(s, content, dice, emit, pcAction.targets, { c });
     // 3) declared stealth: opposed check (or automatic with nobody around)
@@ -429,12 +431,15 @@ function engagementTurn(s, content, dice, emit, targets = [], { c = false } = {}
  * unaware of him, or aware and no threat, lets him come one band nearer and nothing starts. A sprint, a skill's own
  * extra band and every other refusal stay as they are. Returns the outcome or null.
  */
-function approachBeforeFight(s, content, dice, emit, trigger, ids, illegal, { sides = null, c = false } = {}, situations = []) {
+function approachBeforeFight(s, content, dice, emit, trigger, ids, trialEnc, { sides = null, c = false } = {}, situations = []) {
     const phase = trigger.phase || null;
     const attack = phase ? phase.find((a) => a.kind === 'attack') : trigger;
     const step = phase ? (phase.length === 2 && phase[0].kind === 'move' && phase[0].dir === 'closer' && phase[1] === attack ? phase[0] : null)
-        : trigger.move === 'closer' ? { kind: 'move', dir: 'closer', target: trigger.move_target === undefined ? trigger.target : trigger.move_target } : null;
-    if (!attack?.target || !step || !/ at most /.test(String(illegal || ''))) return null;
+        : trigger.move === 'closer' ? { kind: 'move', dir: 'closer', direction:trigger.direction, target: trigger.move_target === undefined ? trigger.target : trigger.move_target } : null;
+    if (!attack?.target || !step) return null;
+    const check=reachOnly({enc:trialEnc,content,state:s,c},attack,step);
+    if(!check) return null;
+    if(check.refuse) return {kind:'combat',records:[],illegal:check.refuse,not_started:true};
     const focus = step.target ?? attack.target;
     if (!s.scene.present.includes(focus)) return null;
     const from = s.scene.positions?.[focus]?.band || 'MEDIUM';
@@ -446,23 +451,10 @@ function approachBeforeFight(s, content, dice, emit, trigger, ids, illegal, { si
         : (s.scene.threats || []).includes(focus) || opensViolence(actorTraits(s, content, focus, { c })).ok);
     const bands = ['ENGAGED', 'SHORT', 'MEDIUM', 'LONG'];
     const to = bands[Math.max(0, bands.indexOf(from) - 1)];
-    // T1: the band before, where the step brings him, the reach, and the next legal step
-    const m = /^(.+?) is at \w+; (?:his declared approach brings him to \w+; )?(.+?) reaches (ENGAGED|SHORT|MEDIUM|LONG) at most/.exec(String(illegal));
-    const left = m ? bands.indexOf(to) - bands.indexOf(m[3]) : 0;
-    const notMade = m && left > 0 ? `${m[1]} was at ${from}; his step brings him to ${to}; ${m[2]} reaches ${m[3]} at most (${left} more band${left > 1 ? 's' : ''} to close: another step closer or a sprint first)` : illegal;
-    if (!m) return null;
-    // only reach stands in its way: the same attack from within reach must be legal (stamina, skill, item ...), checked as
-    // the opening is checked (a trial on a copy); a refusal of another kind is the turn's refusal, and nothing moves
-    {
-        const trial = clone(s);
-        const tdice = new Dice(dice.seed, dice.n);
-        trial.scene.positions = { ...(trial.scene.positions || {}), [focus]: { band: m[3], cover: s.scene.positions?.[focus]?.cover || 'none' } };
-        for (const id of ids) materialise(trial, content, tdice, (e) => applyEvent(trial, e), id);
-        const { phase: _p, move: _m, move_target: _t, ...plain } = trigger;
-        const tenc = initEncounter(trial, content, tdice, plain, ids.map((id) => ({ id, side: sides?.[id] || 'hostile' })), 'trial', { c });
-        const tr = runCombat({ enc: tenc, content, dice: tdice, state: trial, c }, null);
-        if (tr.stopped === 'illegal' && !/ reaches (?:ENGAGED|SHORT|MEDIUM|LONG) at most/.test(tr.illegal || '')) return { kind: 'combat', records: [], illegal: tr.illegal, not_started: true };
-    }
+    const left=bands.indexOf(to)-bands.indexOf(check.range.need);
+    const name=trialEnc.combatants[attack.target].name;
+    const skill=skillOf(content,attack.skill,s)?.name || 'the attack';
+    const notMade=`${name} was at ${from}; his step brings him to ${to}; ${skill} reaches ${check.range.need} at most (${left} more band${left===1?'':'s'} to close: another step closer or a sprint first)`;
     if (threat) {
         // the fight opens on his step: his Turn holds the step alone, the others act by Initiative (no free approach)
         for (const id of ids) materialise(s, content, dice, emit, id);
@@ -478,7 +470,7 @@ function approachBeforeFight(s, content, dice, emit, trigger, ids, illegal, { si
         return { ...out, ...(out.started ? { started: { ...started, engagement: true } } : {}), approach: { target: focus, from, to, opened: true, ...(made ? { attack_not_made: notMade } : {}) } };
     }
     // a scene step (src/v4/commands.js moveStep): the one he steps toward one band nearer, from MEDIUM where it had no band
-    const moved = sceneStep(s, { move: 'closer', moveTarget: focus });
+    const moved = sceneStep(s, { move: 'closer', moveTarget: step.target ?? null });
     for (const x of moved) emit({ t: 'scene.position', d: { id: x.id, band: x.to, cover: s.scene.positions?.[x.id]?.cover || 'none' } });
     return { kind: 'combat', records: [], not_started: true, illegal: null, approach: { target: focus, from, to, attack_not_made: notMade } };
 }
@@ -760,7 +752,7 @@ function combatTurn(s, content, dice, emit, { trigger = null, pcAction: declared
             const tr = runCombat({ enc: tenc, content, dice: tdice, state: trial, c }, null);
             if (tr.stopped === 'illegal' && !tr.records.length) {
                 // N5 B (Mechanikrunde, ENT-421): his declared step closer is made when the attack with it is still out of reach
-                const approach = c ? approachBeforeFight(s, content, dice, emit, trigger, ids, tr.illegal, { sides, c }, situations) : null;
+                const approach = c ? approachBeforeFight(s, content, dice, emit, trigger, ids, tenc, { sides, c }, situations) : null;
                 return approach || { kind: 'combat', records: [], illegal: tr.illegal, not_started: true };
             }
         }
@@ -807,7 +799,7 @@ function combatTurn(s, content, dice, emit, { trigger = null, pcAction: declared
         }
         // A legal ordinary area recruits only opponents or explicitly attacked actors in its band;
         // physical thrown bursts retain their separate bystander recruitment.
-        const caught = c && pcAction?.kind === 'attack' ? caughtBy(s, content, pcAction).filter(id => !enc.combatants[id]) : [];
+        const caught = c && pcAction?.kind === 'attack' ? caughtBy({...s,encounter:enc}, content, pcAction).filter(id => !enc.combatants[id]) : [];
         if (caught.length && areaLegal(s, content, dice, enc, caught, pcAction, c)) {
             for (const id of caught) {
                 materialise(s, content, dice, emit, id);
@@ -966,7 +958,7 @@ const areaSkill = (content, id, s = null) => !!skillOf(content, id, s)?.effects?
  * Prototype C (4.3.0-c.6.6.6): who Alaric's area attack catches outside the fight (src/v4/scene_handles.js areaCaught),
  * eligible opponents/explicit targets with combat profiles in the selected band after his declared step.
  */
-function caughtBy(s, content, act) {
+export function caughtBy(s, content, act) {
     // Hotfix c.6.6.18: a thrown burst catches whom it was fixed to strike (burstOf), those outside the fight with them
     if (act.item) return (act.burst || []).filter((id) => id !== act.target && !s.encounter?.combatants?.[id]);
     if (!areaSkill(content, act.skill, s)) return [];
@@ -975,7 +967,7 @@ function caughtBy(s, content, act) {
     const band = areaBand(skill, s.encounter?.combatants?.[act.target]?.current.band ?? s.scene.positions?.[act.target]?.band);
     const first = act.phase?.[0];
     const step = first?.kind === 'move' ? first : first?.kind === 'skill' && skillOf(content,first.skill,s)?.effects?.some(e => e.kind === 'reposition') ? first : null;
-    return areaCaught(s, { move: step ? step.dir : act.move==='closer' ? 'closer' : null, moveTarget: step ? step.target : act.move_target ?? null, band, visible: bandArea, ...(bandArea ? { target: act.target } : {}) }).filter((id) => {
+    return areaCaught(s, { move: step ? step.dir : act.move==='closer' ? 'closer' : null, anchor:act.target, direction:step?.direction || act.direction, moveTarget: step ? step.target : act.move_target===undefined ? act.target : act.move_target, band, visible: bandArea, ...(bandArea ? { target: act.target } : {}) }).filter((id) => {
         const e = s.entities[id];
         // GPT-U31-01: an area he throws at wild quarry on purpose is thrown at the quarry of its kind there (scene_handles.js)
         const explicit = [act.target, ...quarryKin(s, act.target), ...(act.crowd ? act.field || [] : [])];
@@ -988,7 +980,7 @@ function caughtBy(s, content, act) {
  * Hotfix c.6.6.18, Patch 7.1: whom a thrown burst of an offensive item strikes: the one it is thrown at and everyone in
  * its knot (src/v4/scene_handles.js burstCaught), however many, each one the engine can give a combat profile.
  */
-function burstOf(s, content, act) {
+export function burstOf(s, content, act) {
     const item = itemEffectOf(content, tradeObject(s, content, act.item)) || skillOf(content, act.skill, s);
     if (!item?.effects?.some((e) => e.kind === 'area' && e.shape === 'burst')) return [];
     return burstCaught(s, act.target).filter((id) => {

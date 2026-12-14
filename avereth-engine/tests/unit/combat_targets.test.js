@@ -344,7 +344,7 @@ test('Prototype C targetless close-in + Arcane Burst moves the whole hostile fie
     const r = attackAction({ enc, content, dice, state: s, c: true }, 'pc', crossbow, 'mage.arcane_burst', { move: 'closer', moveTarget: null });
 
     assert.equal(r.illegal, undefined);
-    assert.match(r.move?.change || '', /SHORT -> ENGAGED/);
+    assert.deepEqual([r.move.from,r.move.to,r.move.focus],[0,1,null]);
     assert.equal(enc.combatants[leader].current.band, 'ENGAGED');
     for (const id of ids.filter((id) => id !== leader)) assert.equal(enc.combatants[id].current.band, 'SHORT');
     assert.deepEqual(r.strikes.map((x) => x.target), [leader], 'AoE hits the foe that is actually ENGAGED after the dash, not the nominal MEDIUM target');
@@ -353,10 +353,10 @@ test('Prototype C targetless close-in + Arcane Burst moves the whole hostile fie
     const enc2 = initEncounter(s, content, Dice.from(s),
         { actor: 'pc', target: crossbow, skill: 'mage.arcane_burst', move: 'closer', move_target: null },
         ids.map((id) => ({ id, side: 'hostile' })), 'enc.aoe.too_far', { c: true });
-    for (const id of ids) enc2.combatants[id].current.band = 'MEDIUM';
+    for (const id of ids) { enc2.line.x[id]=2; enc2.combatants[id].current.band = 'MEDIUM'; }
     const mp2 = enc2.combatants.pc.current.mp;
     const no = attackAction({ enc: enc2, content, dice: Dice.from(s), state: s, c: true }, 'pc', crossbow, 'mage.arcane_burst', { move: 'closer', moveTarget: null });
-    assert.match(no.illegal, /needs a valid target ENGAGED/);
+    assert.deepEqual(no.range,{from:'MEDIUM',to:'SHORT',need:'ENGAGED',moved:1});
     assert.equal(enc2.combatants.pc.current.mp, mp2, 'illegal combined action spends nothing');
     assert.ok(ids.every((id) => enc2.combatants[id].current.band === 'MEDIUM'), 'illegal combined action commits no partial movement');
 });

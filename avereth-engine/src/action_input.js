@@ -1,19 +1,21 @@
 import { hasPartner } from './combat_roles.js';
 import { compactCampaign } from './v4/campaign_start.js';
-import { lineBand, projectedStep } from './party_line.js';
+import { lineBand, projectedStep,projectMove,visibleToPc } from './party_line.js';
 import {negotiators,checkTerms,counterConsentError,identifiesRecipient,literalQuote,offeredTerms} from './v4/surrender.js';
 // Host-owned typed choices. These are inputs to the existing Engine, never events or model authority.
 import { hash32, clone, BANDS } from './util.js';
 import { actionsOf, deriveCharacter } from './derived.js';
 import { rulesetOf, skillOf, itemEffectOf } from './content.js';
-import { attackAction, skillAction, itemAction, orderedPhase, combatSlot, initEncounter, addCombatant, alive, sprintAction, moveAction } from './combat.js';
+import { reachOnly, attackAction, skillAction, itemAction, orderedPhase, combatSlot, initEncounter, joinHelper, addCombatant, alive, sprintAction, moveAction } from './combat.js';
 import { attackTargetHere, tacticalHere, sideOf, sceneHandle, sceneStep, sceneSprint, aimedSide, quarryOf } from './v4/scene_handles.js';
 import { tradeObject, heldUnits } from './v4/trade.js';
 import { statusOf } from './knowledge.js';
 import { restoreOf, restoreEffect, useOf, profileOf, namedSource } from './v4/items.js';
 import { stoneActivation } from './v4/growth.js';
 import { returnStone } from './v4/living.js';
-import { materialise } from './engine.js';
+import { groupJoiners } from './v4/group_combat.js';
+import { joinableHelpers } from './v4/fight_help.js';
+import { materialise,caughtBy,burstOf } from './engine.js';
 import { Dice } from './rng.js';
 import { applyEvent } from './state.js';
 import { isGroupCreature } from './delta.js';
@@ -60,41 +62,49 @@ export const sameActionInput = (a,b) => actionInputHash(a)===actionInputHash(b);
 const refusal = reason => ({ok:false,reason});
 /** User29 P01: on the party line with foes on both sides a step without a target needs his choice of side. */
 const SIDE_CHOICE = 'Richtung wählen: Gegner links oder rechts (ein Ziel wählen).';
-export const sideChoice = (state,dir) => !!state?.encounter?.line && /^Choose which side/.test(projectedStep(state.encounter,'pc',dir,null).illegal || '');
+export const sideChoice = (state,dir) => !!state?.encounter?.line && /^Choose which side/.test(projectedStep(state.encounter,'pc',dir,null,{state}).illegal || '');
 const sideRefusal = (illegal) => refusal(/^(?:Sprint: )?Choose which side/.test(illegal || '') ? SIDE_CHOICE : illegal);
 /**
  * User29 P01/P04 (Fachplan §5.2, GPT-FP01): what his step or sprint changes, by the very functions that book it – before a
  * fight sceneStep / sceneSprint, in one moveAction / sprintAction on a copy of the fight. A view of the world as it stands
  * now, no promise for after the others' turns. Returns [{id, from, to}] or null (no legal step).
  */
-export function stepPreview(state,content,kind,dir,target=null) {
+export function stepPreview(state,content,kind,dir,target=null,direction) {
     if(!state.encounter) {
         if(kind==='sprint') { const r=sceneSprint(state,{dir,target}); return r.none ? null : r.moved; }
         return sceneStep(state,{move:dir,moveTarget:target});
     }
     const enc=clone(state.encounter),ctx={enc,content,state,c:true};
-    const bandsOf=e=>Object.fromEntries(Object.values(e.combatants).filter(c=>c.id!=='pc' && alive(c)).map(c=>[c.id,e.line ? lineBand(e.line,'pc',c.id) : c.current.band]));
+    const bandsOf=e=>Object.fromEntries(Object.values(e.combatants).filter(c=>c.id!=='pc' && visibleToPc(state,c.id) && alive(c)).map(c=>[c.id,e.line ? lineBand(e.line,'pc',c.id) : c.current.band]));
     const before=bandsOf(enc);
-    const r=kind==='sprint' ? sprintAction(ctx,'pc',dir,target) : moveAction(ctx,'pc',dir,target);
+    const r=kind==='sprint' ? sprintAction(ctx,'pc',dir,target,{direction}) : moveAction(ctx,'pc',dir,target,{direction});
     if(r?.illegal) return null;
     const after=bandsOf(enc);
     return Object.keys(before).filter(id=>before[id]!==after[id]).map(id=>({id,from:before[id],to:after[id]}));
 }
-function previewEncounter(state,content,target,{area=false}={}) {
+function previewEncounter(state,content,target,act={}) {
     // A known person's delayed profile uses the existing resolver on a private copy. No authoritative
     // event/RNG counter changes, no initiative roll or combat simulation. Names never create an entity.
     const at=clone(state),dice=new Dice(state.rng.seed,state.rng.n);
-    const ids = [...new Set([...tacticalHere(state),...Object.keys(state.encounter?.combatants || {})])].filter(id=>id!=='pc' && !isGroupCreature(content,state.entities[id]));
-    if (!ids.includes(target)) return null;
-    for(const id of ids)if(!at.entities[id].profile && !at.entities[id].sheet)materialise(at,content,dice,e=>applyEvent(at,e),id);
-    // GPT-U31-01: an area he throws at wild quarry on purpose opens the fight with that quarry as his foes (src/engine.js)
-    const side=id=>area ? aimedSide(at,id,target) : sideOf(at,id);
+    if(!attackTargetHere(state,target) || isGroupCreature(content,state.entities[target])) return null;
+    const area=!!skillOf(content,act.skill,state)?.effects?.some(e=>e.kind==='area');
+    const burst=act.item ? burstOf(state,content,act) : [];
+    const others=caughtBy(state,content,{...act,target,burst});
+    const leads=[...new Set([target,...others])];
+    const exclude=Object.keys(at.encounter?.combatants || {});
+    const group=groupJoiners(at,content,leads.filter(id=>!exclude.includes(id)),{c:true,pcAttacks:true,exclude});
+    const ids=[...new Set([...leads,...group.now])];
+    const helpers=joinableHelpers(at,at.encounter?exclude:ids);
+    for(const id of [...ids,...helpers.map(h=>h.id)])if(!at.entities[id].profile && !at.entities[id].sheet)materialise(at,content,dice,e=>applyEvent(at,e),id);
+    const side=id=>area && leads.includes(id) ? aimedSide(at,id,target) : 'hostile';
     if(at.encounter) {
+        for(const h of helpers)joinHelper(at.encounter,at,content,h,{c:true});
         for(const id of ids)if(!at.encounter.combatants[id])addCombatant(at.encounter,at,content,id,side(id),null,{c:true});
         return at.encounter;
     }
-    return initEncounter(at,content,null,{actor:'pc',target},ids.map(id=>({id,side:side(id)})),'preview',{c:true,preview:true});
+    return initEncounter(at,content,null,{actor:'pc',target},ids.map(id=>({id,side:side(id)})),'preview',{c:true,preview:true,helpers});
 }
+const way=s=>s.direction ? {direction:s.direction} : {};
 export function lowerActionSelection(selection,state,content) {
     const s=selection;
     if(s.kind==='surrender')return {route:'v3',intent:{kind:s.kind,target:s.target,terms:s.terms,...s.group===true?{group:true}:{}}};
@@ -103,12 +113,12 @@ export function lowerActionSelection(selection,state,content) {
     if(s.kind==='quest.accept')return {route:'v4',commands:[{seq:1,type:'quest.accept',quest:s.quest}]};
     // User29 P02 (GPT-FP01): a selection that carries move_target names his step's aim itself, null too (on purpose
     // none: the P01 rule); an older one without the field keeps the step toward the one he attacks
-    if(s.kind==='attack')return {route:'v3',intent:{kind:'attack',skill:s.skill,target:s.target,target_how:'hud',move:s.approach?'closer':null,move_target:s.approach?(Object.hasOwn(s,'move_target')?s.move_target:s.target):null}};
-    if(s.kind==='skill')return {route:'v3',intent:{kind:'skill',skill:s.skill,target:s.target || null,dir:s.dir || 'away'}};
-    if(s.kind==='move')return state?.encounter ? {route:'v3',intent:{kind:'move',dir:s.dir,target:s.target}} : {route:'v4',commands:[{seq:1,type:'move',dir:s.dir,target:s.target ?? null}]};
+    if(s.kind==='attack')return {route:'v3',intent:{kind:'attack',...way(s),skill:s.skill,target:s.target,target_how:'hud',move:s.approach?'closer':null,move_target:s.approach?(Object.hasOwn(s,'move_target')?s.move_target:s.target):null}};
+    if(s.kind==='skill')return {route:'v3',intent:{kind:'skill',...way(s),skill:s.skill,target:s.target || null,dir:s.dir || 'away'}};
+    if(s.kind==='move')return state?.encounter ? {route:'v3',intent:{kind:'move',...way(s),dir:s.dir,target:s.target}} : {route:'v4',commands:[{seq:1,type:'move',dir:s.dir,target:s.target ?? null}]};
     // User29 P04: before a fight (none runs or begins) a sprint is the scene's two steps (src/v4/commands.js moveStep)
     if(s.kind==='sprint')return !state?.encounter && !state?.pending_combat?.length ? {route:'v4',commands:[{seq:1,type:'move',dir:s.dir,target:s.target ?? null,sprint:true}]}
-        : {route:'v3',intent:{kind:'sprint',dir:s.dir,target:s.target ?? null}};
+        : {route:'v3',intent:{kind:'sprint',...way(s),dir:s.dir,target:s.target ?? null}};
     const o=tradeObject(state,content,s.object),fx=o && itemEffectOf(content,o);
     if(fx?.attack)return {route:'v3',intent:{kind:'attack',skill:fx.id,item:o.id,target:s.target,target_how:'hud',move:null,move_target:null}};
     if(state.encounter && restoreOf(content,o))return {route:'v3',intent:{kind:'item',item:o.id}};
@@ -121,7 +131,7 @@ export function lowerActionSelection(selection,state,content) {
 function firstUp(state,enc) {
     const pc=enc?.combatants?.pc;
     if(state.encounter || !pc)return {};
-    const ahead=Object.values(enc.combatants).filter(c=>c.id!=='pc' && c.side==='hostile' && (c.fixed?.init ?? 0)>=(pc.fixed?.init ?? 0)).map(c=>c.id);
+    const ahead=Object.values(enc.combatants).filter(c=>c.id!=='pc' && visibleToPc(state,c.id) && c.side==='hostile' && (c.fixed?.init ?? 0)>=(pc.fixed?.init ?? 0)).map(c=>c.id);
     return ahead.length?{ahead}:{};
 }
 function validatePhase(selection,state,content) {
@@ -130,7 +140,8 @@ function validatePhase(selection,state,content) {
         selection.steps.some(s => !s || !['attack','skill','move','use','sidestep','flee','surrender'].includes(s.kind) || s.approach))
         return refusal('Unerlaubte Kombination');
     const target = selection.steps.find(a => a.kind === 'attack' || a.kind === 'use' && a.target)?.target;
-    const enc = target ? previewEncounter(state,content,target) : state.encounter;
+    const steps=selection.steps.map(s=>s.kind==='use' ? {kind:'attack',target:s.target,item:s.object,skill:itemEffectOf(content,tradeObject(state,content,s.object))?.id} : s);
+    const enc = target ? previewEncounter(state,content,target,{...steps.find(s=>s?.kind==='attack'),phase:steps}) : state.encounter;
     // N10 B / N5 B (HUD matrix, ENT-421/426): before a fight his step closer and then an attack on one unaware of him is
     // the concealed approach, as in free text (src/v4/planner.js mapPlan): one opening action, the step inside the strike
     // (Ambush rules unchanged); with the attack still out of reach after the step, the step is the scene's and the attack
@@ -144,14 +155,9 @@ function validatePhase(selection,state,content) {
         const checked = validateActionSelection(single,state,content);
         const resource = skillOf(content,second.skill,state)?.cost?.resource;
         if (checked.ok) return {...checked,preview:{...checked.preview,costs:checked.preview.cost && resource?[{amount:checked.preview.cost,resource}]:[]}};
-        const need = / reaches (ENGAGED|SHORT|MEDIUM|LONG) at most/.exec(checked.reason || '')?.[1];
-        if (!need || !enc) return checked;
-        // only reach stands in its way: the same attack from within reach must be legal
-        const near = clone(enc);
-        if (near.line) near.line.x.pc = near.line.x[second.target]; else near.combatants[second.target].current.band = need;
-        const there = attackAction({enc:near,content,state,c:true},'pc',second.target,second.skill,{validateOnly:true});
-        if (there.illegal) return refusal(there.illegal);
-        return {ok:true,mapped:lowerActionSelection(single,state,content),preview:{approach_only:true,attack_not_made:checked.reason,costs:[]}};
+        const partial=enc && reachOnly({enc,state,content,c:true},second,first);
+        if(!partial || partial.refuse) return partial?.refuse ? refusal(partial.refuse) : checked;
+        return {ok:true,mapped:lowerActionSelection(single,state,content),preview:{approach_only:true,attack_not_made:partial.illegal,costs:[]}};
     }
     if (!state.encounter && enc?.ambush) return refusal('Hinterhalt: Der erste Zug erlaubt eine einzelne Eröffnungsaktion. Wähle nur den Angriff.');
     if (!enc || !state.encounter && !target) return refusal('Eine Kombination braucht einen regulären Kampfzug oder offenen Erstschlag');
@@ -167,23 +173,21 @@ function validatePhase(selection,state,content) {
     // N5 B (Mechanikrunde, ENT-421): his step closer first and then an attack still out of reach after it: the step is
     // made and the attack is not, as in free text; before a fight src/engine.js approachBeforeFight, in a fight his
     // Turn's step (src/combat.js, N10 B HUD matrix: the HUD no longer refuses what free text books); nothing else is
-    if (checked.illegal && phase.length===2 && phase[0].kind==='move' && phase[0].dir==='closer' && phase[1].kind==='attack'
-        && (phase[0].target==null || phase[0].target===phase[1].target) && / reaches (?:ENGAGED|SHORT|MEDIUM|LONG) at most\b/.test(checked.illegal)) {
-        // only reach stands in its way: the same attack from within reach must be legal
-        const near=clone(enc),need=/ reaches (ENGAGED|SHORT|MEDIUM|LONG) at most/.exec(checked.illegal)[1];
-        if(near.line) near.line.x.pc=near.line.x[phase[1].target]; else near.combatants[phase[1].target].current.band=need;
-        const there=attackAction({enc:near,content,state:projected,c:true},'pc',phase[1].target,phase[1].skill,{validateOnly:true,item:phase[1].item});
-        if(there.illegal) return refusal(there.illegal);
-        return {ok:true,mapped:{route:'v3',intent:{...phase[1],phase}},preview:{approach_only:true,attack_not_made:checked.illegal,costs:[],...firstUp(state,enc)}};
+    if(checked.illegal) {
+        const partial=phase[1]?.kind==='attack' && reachOnly({enc,content,state:projected,c:true},phase[1],phase[0]);
+        if(!partial || partial.refuse) return refusal(partial?.refuse || checked.illegal);
+        return {ok:true,mapped:{route:'v3',intent:{...phase[1],phase}},preview:{approach_only:true,attack_not_made:partial.illegal,costs:[],...firstUp(state,enc)}};
     }
-    if (checked.illegal) return refusal(checked.illegal);
     const lead = phase.find(a => a.kind === 'attack') || phase.find(a => combatSlot(a,content,state) === 'major') || phase[0];
     const attack = checked.records.find(r => r.kind === 'attack');
     // .280 (Fable F17, FV4, ENT-308): a band he chose is his choice and is kept (no silent turn to another band); a foe he
     // chose stays his target when it moves before his own turn (the attack is checked again there and must be legal)
-    const aimed = selection.steps.findIndex(step=>step.kind==='attack' && step.band && step.aim!=='target');
-    if (aimed>=0 && attack?.area_band) phase[aimed].expected_band=attack.area_band;
-    return {ok:true,mapped:{route:'v3',intent:{...lead,phase}},preview:{targets:attack && [...new Set(attack.strikes.map(s => s.target))], band:attack?.area_band, costs:checked.records.filter(r=>r.cost).map(r=>r.cost),...firstUp(state,enc)}};
+    const aimed=selection.steps.findIndex(step=>step.kind==='attack' && step.band);
+    if(aimed>=0) {
+        if(selection.steps[aimed].band!==attack?.area_band) return refusal('Das gewählte Flächenband hat sich geändert. Erneut wählen.');
+        if(selection.steps[aimed].aim!=='target') phase[aimed].expected_band=attack.area_band;
+    }
+    return {ok:true,mapped:{route:'v3',intent:{...lead,phase}},preview:{targets:attack?.targets.filter(id=>visibleToPc(state,id)), band:attack?.area_band, area_band:attack?.area_band, paths:checked.records.flatMap(r=>r.move?[r.move]:r.from!=null?[{from:r.from,to:r.to}]:[]), costs:checked.records.filter(r=>r.cost).map(r=>r.cost),...firstUp(state,enc)}};
 }
 
 /**
@@ -363,7 +367,7 @@ export function validateActionSelection(selection,state,content,{ordered = false
         if (state.mode === 'creation' || state.entities.pc?.status === 'dead') return refusal('Der Charakter kann jetzt keine HUD-Aktion ausführen');
         return typed.check(selection, state, content);
     }
-    const s=selection, fields={surrender:['target','terms','group'],negotiation_answer:['accept'],sidestep:[],flee:['together'],attack:['skill','target','approach','band','aim','move_target'],skill:['skill','target','dir'],move:['dir','target'],sprint:['dir','target'],use:['object','target'],'quest.accept':['quest']};
+    const s=selection, fields={surrender:['target','terms','group'],negotiation_answer:['accept'],sidestep:[],flee:['together'],attack:['skill','target','approach','band','aim','move_target','direction'],skill:['skill','target','dir','direction'],move:['dir','target','direction'],sprint:['dir','target','direction'],use:['object','target'],'quest.accept':['quest']};
     if (s?.kind === 'trade.accept' || s?.kind === 'trade.ask') {
         if (typeof s.id !== 'string' || !s.id) return refusal('Auswahl-ID fehlt');
         const {id, ...choice} = s;
@@ -395,6 +399,7 @@ export function validateActionSelection(selection,state,content,{ordered = false
             return refusal(why || 'Kein gültiger Verhandlungspartner für diese Auswahl.');
         return {ok:true,mapped:lowerActionSelection(s,state,content),preview:{}};
     }
+    if(s.direction!==undefined && (!state.encounter?.line || !['left','right'].includes(s.direction) || s.kind==='attack' && !s.approach))return refusal('Ungültige Richtungswahl');
     if(s.approach!==undefined && typeof s.approach!=='boolean')return refusal('Ungültige Annäherung');
     if(s.kind==='quest.accept') {
         const q=state.quests[s.quest];
@@ -425,9 +430,9 @@ export function validateActionSelection(selection,state,content,{ordered = false
     // User29 P01: a step closer or back needs no target; one he names must be here (the P01 rule moves among the rest)
     if(s.kind==='attack' || (s.kind==='move' && s.target!=null) || itemAttack) {
         if(typeof s.target!=='string' || !attackTargetHere(state,s.target))return refusal('Das gewählte Ziel ist nicht aktiv anwesend');
-        enc=previewEncounter(state,content,s.target,{area:s.kind==='attack' && !!skillOf(content,s.skill,state)?.effects?.some(e=>e.kind==='area')});
-        if(!enc)return refusal('Für dieses Ziel fehlt noch ein Kampfprofil; Freitext verwenden');
-        if(!alive(enc.combatants[s.target]))return refusal('Das Ziel ist nicht mehr kampffähig');
+        if(s.kind!=='move')enc=previewEncounter(state,content,s.target,lowerActionSelection(s,state,content).intent);
+        if(!enc && s.kind!=='move')return refusal('Für dieses Ziel fehlt noch ein Kampfprofil; Freitext verwenden');
+        if(enc?.combatants[s.target] && !alive(enc.combatants[s.target]))return refusal('Das Ziel ist nicht mehr kampffähig');
     }
     if (['sidestep','flee'].includes(s.kind) && !state.encounter) return refusal('Diese Aktion benötigt einen Kampf');
     // User29 P04: before a fight a sprint needs a foe here (sceneSprint); a fight that begins keeps the fight's sprint
@@ -441,12 +446,12 @@ export function validateActionSelection(selection,state,content,{ordered = false
     else if (s.kind==='sprint') {
         if (!['closer','away'].includes(s.dir)) return refusal('Ungültige Bewegungsrichtung');
         if (s.target!=null && !state.encounter.combatants[s.target]) return refusal('Das gewählte Ziel ist nicht aktiv anwesend');
-        const check=sprintAction({enc:clone(state.encounter),state,content,c:true},'pc',s.dir,s.target ?? null,{validateOnly:true});
+        const check=sprintAction({enc:clone(state.encounter),state,content,c:true},'pc',s.dir,s.target ?? null,{validateOnly:true,...way(s)});
         if (check.illegal) return sideRefusal(check.illegal);
     }
     if(s.kind==='move') {
-        if(enc?.line && !ordered) {
-            const step=projectedStep(enc,'pc',s.dir,s.target ?? null);
+        if(state.encounter?.line && !ordered) {
+            const step=projectMove(state.encounter,'pc',s.dir,s.target ?? null,{state,...way(s)});
             if(step.illegal) return sideRefusal(step.illegal);
         }
         if(!['closer','away'].includes(s.dir))return refusal('Ungültige Bewegungsrichtung');
@@ -481,28 +486,31 @@ export function validateActionSelection(selection,state,content,{ordered = false
         const at=object && !state.objects[object.id] ? {...state,objects:{...state.objects,[object.id]:object}} : state;
         const ctx={enc,content,state:at,c:true};
         if(mapped.intent.kind==='attack')preview=attackAction(ctx,'pc',s.target,mapped.intent.skill,{...mapped.intent,moveTarget:mapped.intent.move_target,validateOnly:true});
-        if(mapped.intent.kind==='skill')preview=skillAction(ctx,'pc',s.skill,{validateOnly:true,dir:s.dir,target:s.target});
+        if(mapped.intent.kind==='skill')preview=skillAction(ctx,'pc',s.skill,{validateOnly:true,dir:s.dir,target:s.target,...way(s)});
         if(mapped.intent.kind==='item')preview=itemAction(ctx,'pc',mapped.intent,{validateOnly:true});
     }
     // User29 P02 (GPT-FP01): his step's own aim, apart from the foe he attacks; null is a step on purpose without one
     if(Object.hasOwn(s,'move_target')) {
         if(!s.approach)return refusal('Ein Bewegungsziel gehört zu einer Annäherung');
         if(s.move_target!==null && (typeof s.move_target!=='string' || !attackTargetHere(state,s.move_target)))return refusal('Das gewählte Bewegungsziel ist nicht aktiv anwesend');
-        if(s.move_target===null && sideChoice(state,'closer'))return refusal(SIDE_CHOICE);
+        if(s.move_target===null && !s.direction && sideChoice(state,'closer'))return refusal(SIDE_CHOICE);
     }
     if(s.aim!==undefined && !['target','band'].includes(s.aim))return refusal('Ungültige Zielart');
     if(s.band!==undefined) {
-        const sk=skillOf(content,s.skill,state),band=enc?.combatants?.[s.target]?.current?.band;
-        const line=enc?.line, step=line && s.approach && projectedStep(enc,'pc','closer',Object.hasOwn(s,'move_target')?s.move_target ?? s.target:s.target);
-        const after=step && !step.illegal ? lineBand({...line,x:{...line.x,pc:step.to}},'pc',s.target)
-            : s.approach?BANDS[Math.max(0,BANDS.indexOf(band)-1)]:band;
-        if(!sk?.effects?.some(e=>e.kind==='area' && e.shape==='target_band') || !BANDS.includes(s.band) || after!==s.band)return refusal('Das gewählte Flächenband hat sich geändert; erneut wählen');
+        const sk=skillOf(content,s.skill,state);
+        if(!sk?.effects?.some(e=>e.kind==='area' && e.shape==='target_band') || !BANDS.includes(s.band) || !ordered && !preview.illegal && preview.area_band!==s.band)return refusal('Das gewählte Flächenband hat sich geändert; erneut wählen');
         // .281 (GPT-280-05, ENT-308): a band he chose binds his single attack too, not only one in a combination
         // (validatePhase); a foe he chose (aim 'target') stays his target and is checked again on his turn
         if(!ordered && s.kind==='attack' && s.aim!=='target')mapped.intent.expected_band=s.band;
     }
     // User29 P01/P04: the bands his step or sprint changes, by the functions that book it (stepPreview)
-    if(!ordered && (s.kind==='move' || s.kind==='sprint') && !preview.illegal) preview={...preview,steps:stepPreview(state,content,s.kind,s.dir,s.target ?? null) || []};
+    if(!ordered && (s.kind==='move' || s.kind==='sprint') && !preview.illegal) preview={...preview,steps:stepPreview(state,content,s.kind,s.dir,s.target ?? null,s.direction) || []};
+    if(preview.targets) preview.targets=preview.targets.filter(id=>visibleToPc(state,id));
+    if(preview.range && s.approach) {
+        const partial=reachOnly({enc,state,content,c:true},mapped.intent,{kind:'move',dir:'closer',target:mapped.intent.move_target,...way(s)});
+        if(partial?.refuse) return refusal(partial.refuse);
+        if(partial) return {ok:true,mapped,preview:{approach_only:true,attack_not_made:partial.illegal,costs:[],...firstUp(state,enc)}};
+    }
     return preview.illegal ? refusal(preview.illegal) : {ok:true,mapped,preview:s.kind==='attack' ? {...preview,...firstUp(state,enc)} : preview};
 }
 export const actionLabel = (state,content,id) => state.encounter?.combatants?.[id]?.label || sceneHandle(state,content,id);
@@ -562,10 +570,10 @@ export function availableActions(state,content) {
 export function actionBands(selection,state,content) {
     const a=availableActions(state,content),out=[];
     for(const t of [...a.targets.filter(t=>t.hostile),...a.targets.filter(t=>!t.hostile && t.quarry)]) {
-        const band=selection.approach?BANDS[Math.max(0,BANDS.indexOf(t.band)-1)]:t.band;
-        if(out.some(x=>x.band===band))continue;
-        const check=validateActionSelection({...selection,target:t.id,band},state,content);
-        if(check.ok)out.push({band,target:t.id,targets:check.preview?.targets || [t.id]});
+        const {band:discard,...candidate}=selection;
+        const check=validateActionSelection({...candidate,target:t.id},state,content);
+        const band=check.preview?.area_band;
+        if(check.ok && band && !out.some(x=>x.band===band && x.targets.length===check.preview.targets.length && x.targets.every(id=>check.preview.targets.includes(id))))out.push({band,target:t.id,targets:check.preview.targets});
     }
     return out.sort((a,b)=>BANDS.indexOf(a.band)-BANDS.indexOf(b.band));
 }
@@ -597,7 +605,9 @@ export function hudCommands(selection) {
     if (s.kind === 'trade.ask' || s.kind === 'trade.accept') return tradeCommands(s);
     if (SELECTION_TYPES[s.kind]) return SELECTION_TYPES[s.kind].bound(s);
     const main=s.kind==='quest.accept'?{type:'quest.accept',quest:s.quest}:s.kind==='use'?{type:'use',object:s.object,qty:1,...(s.target?{target:s.target}:{})}:s.kind==='move'?{type:'move',dir:s.dir,target:s.target}:s.kind==='sprint'?{type:'move',dir:s.dir,target:s.target ?? null,sprint:true}:{type:'use_skill',skill:s.skill,target:s.target || null};
-    return s.approach?[{seq:1,type:'move',dir:'closer',target:s.target},{seq:2,...main}]:[{seq:1,...main}];
+    if(main.type==='move')Object.assign(main,way(s));
+    if(s.kind==='attack' && s.band && s.aim!=='target') main.expected_band=s.band;
+    return s.approach?[{seq:1,type:'move',dir:'closer',...way(s),target:Object.hasOwn(s,'move_target')?s.move_target:s.target},{seq:2,...main}]:[{seq:1,...main}];
 }
 const ordinaryStep=c=>c.sprint==null || c.sprint===false;
 /** HUD-05: the seqs of the one run of plan commands that is exactly the selection's steps in order (no condition, no
@@ -749,6 +759,7 @@ export function reconcileHudPlan(input,commands,binding,view=null) {
     const steps=input.selection.kind==='phase' ? input.selection.steps : [input.selection];
     for(let i=0;i<expected.length;i++) {
         const {seq,...fields}=expected[i],c=bound[i];
+        for(const k of ['expected_band','direction']) if(fields[k]!==undefined && c[k]===undefined)c[k]=fields[k];
         // Nutzertest N3 (HUD-15, N2-R-42002 #35/#36: "Näher gehen → Tusker Boar A" chosen, "*i keep low and sneak closer
         // along the bank, downwind of it*" typed, refused twice as "Reise statt Bewegung"): outside a fight the planner's
         // stealth rule writes a quiet approach as go to a spot of this scene with the manner; bound to the chosen step closer
@@ -836,7 +847,7 @@ export function reconcileHudPlan(input,commands,binding,view=null) {
     if (input.selection.kind === 'attack' && !input.selection.approach && bound.length === 1 && commands.length === 2) {
         const c = commands.find(x=>x!==bound[0]);
         if (c.type === 'move' && c.needs==null && bound[0].needs==null && typeof c.quote==='string' && c.quote.trim() && input.text.includes(c.quote) && ['closer','away'].includes(c.dir)) {
-            const move={id:input.selection.id+'-move',kind:'move',dir:c.dir,target:c.target ?? null};
+            const move={id:input.selection.id+'-move',kind:'move',...way(c),dir:c.dir,target:c.target ?? null};
             return {ok:true,bound:[bound[0].seq],commands,phase:{id:input.selection.id,kind:'phase',steps:c.seq<bound[0].seq?[move,input.selection]:[input.selection,move]}};
         }
     }

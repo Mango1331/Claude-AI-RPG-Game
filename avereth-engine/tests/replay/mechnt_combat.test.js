@@ -41,7 +41,7 @@ test('MECH-02 b19-warrior#141 (original): his charge with Cleave opens the fight
     const o = c.events.find((e) => e.t === 'outcome.recorded')?.d.outcome;
     assert.ok(c.events.some((e) => e.t === 'encounter.started'));
     assert.deepEqual([o.approach.target, o.approach.from, o.approach.to, o.approach.opened], [SOW, 'MEDIUM', 'SHORT', true]);
-    assert.deepEqual(o.records.map((x) => [x.actor, x.kind]).slice(0, 3), [[SOW, 'sprint'], ['pc', 'move'], ['pc', 'attack']]);
+    assert.deepEqual(o.records.map((x) => [x.actor, x.kind]).slice(0, 2), [[SOW, 'sprint'], ['pc', 'attack']]);
     assert.equal(o.records.find((x) => x.actor === 'pc' && x.kind === 'attack').skill, CLEAVE);
 });
 
@@ -94,17 +94,19 @@ test('MECH-02 protections before a fight (as at a989a370): no declared step stay
 test('MECH-02 in a fight: his step is his Turn\'s move, the Cleave still out of reach is not made and costs nothing; the fight goes on. In reach the Cleave is made', () => {
     const open = playerTurn(before141(), content, 'x', { intent: { kind: 'engage', targets: [SOW] }, c: true }).state;
     const s = structuredClone(open);
+    s.encounter.line.x[SOW]=3;
     s.encounter.combatants[SOW].current.band = 'LONG';
     s.encounter.order = ['pc', SOW];
     s.encounter.current = 'pc';
     const r = playerTurn(s, content, 'x', { intent: phased, c: true });
     const mine = r.outcome.records.filter((x) => x.actor === 'pc');
-    assert.deepEqual(mine.map((x) => [x.kind, x.change]), [['move', 'Wild Boar B LONG -> MEDIUM']], JSON.stringify(r.outcome).slice(0, 400));
+    assert.deepEqual(mine.map((x) => [x.kind, x.from, x.to]), [['move', 0, 1]], JSON.stringify(r.outcome).slice(0, 400));
     assert.match(mine[0].attack_not_made, /^Wild Boar B is at LONG; his declared approach brings him to MEDIUM; Cleave reaches ENGAGED at most \(2 more bands to close/);
     assert.equal(r.state.entities.pc.sheet.sta, s.entities.pc.sheet.sta);
     assert.ok(r.outcome.records.some((x) => x.actor === SOW), 'the sow acts after him');
     // from SHORT the declared step brings her ENGAGED: the Cleave is made (unchanged)
     const near = structuredClone(s);
+    near.encounter.line.x[SOW]=1;
     near.encounter.combatants[SOW].current.band = 'SHORT';
     const hit = playerTurn(near, content, 'x', { intent: phased, c: true });
     assert.ok(hit.outcome.records.some((x) => x.actor === 'pc' && x.kind === 'attack' && x.skill === CLEAVE), JSON.stringify(hit.outcome).slice(0, 300));

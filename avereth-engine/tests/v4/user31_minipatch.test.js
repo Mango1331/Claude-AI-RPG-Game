@@ -123,7 +123,9 @@ test('GPT-U31-01 counter-probes: aimed at a foe the quarry beside it is spared (
     applyEvent(foe, { t: 'entity.updated', d: { id: BOARS[3], set: { threat: true } } });
     assert.equal(SH.sideOf(foe, BOARS[3]), 'hostile');
     const rows = actionBands(sel(), foe, content);
-    assert.deepEqual(rows.map((x) => [x.band, x.target, x.targets]), [['MEDIUM', BOARS[3], [BOARS[3]]]]);
+    assert.deepEqual([rows[0].band,rows[0].target,rows[0].targets],['MEDIUM',BOARS[3],[BOARS[3]]]);
+    assert.equal(rows.length,2,'a deliberate hunt is a separate choice even on the same band');
+    assert.deepEqual(rows[1].targets.sort(),BOARS);
     assert.deepEqual(struck(wave(foe, BOARS[3], { expected_band: 'MEDIUM' })), [BOARS[3]]);
     // quarry in another band is not in this one
     const apart = apply(structuredClone(g.state()), quiet(BOARS, ['MEDIUM', 'MEDIUM', 'SHORT', 'SHORT']));
@@ -239,3 +241,21 @@ test('GPT-U31-02 counter-probes: a way to a real place, a chase long after, "ano
     assert.notEqual(g5.state().scene.at, at5);
 });
 
+
+test('P03 G11/G12: one concealed approach, target band at impact and no substitution', async()=>{
+    const s=apply((await sounder()).state(),quiet(BOARS,['MEDIUM','MEDIUM','SHORT','LONG']));
+    const pick=sel({target:BOARS[0],band:'SHORT',aim:'band',approach:true,move_target:BOARS[0]});
+    const v=validateActionSelection(pick,s,content);
+    assert.ok(v.ok,v.reason);
+    assert.deepEqual(v.preview.targets.sort(),BOARS.slice(0,2));
+    const r=playerTurn(s,content,'I cast.',{c:true,intent:v.mapped.intent});
+    assert.deepEqual(struck(r),BOARS.slice(0,2));
+    const mine=r.outcome.records.filter(x=>x.actor==='pc');
+    assert.equal(mine.length,1);
+    assert.equal(mine[0].opening,true);
+    assert.equal(mine[0].cost.amount,14);
+    const bad=playerTurn(s,content,'I cast.',{c:true,intent:{...v.mapped.intent,expected_band:'MEDIUM'}});
+    assert.equal(bad.outcome.not_started,true);
+    assert.ok(!bad.state.encounter);
+    assert.equal(bad.state.entities.pc.sheet.mp,s.entities.pc.sheet.mp);
+});

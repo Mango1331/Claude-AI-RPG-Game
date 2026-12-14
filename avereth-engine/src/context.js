@@ -414,9 +414,10 @@ function namedAbsent(state, scan) {
 export function combatBlock(state, content = null, { hudSpeech = false } = {}) {
     const enc = state.encounter;
     if (!enc) return '';
-    const order = enc.order.map((id) => fightLabel(state, id)).join(' > ');
-    const lines = [enc.round === 0 ? `COMBAT STARTING — Turn order fixed: ${order}; Round 1 resolves with the next player message` : `COMBAT ACTIVE — Round ${enc.round}; current actor: ${fightLabel(state, enc.current)}; Turn order: ${order}`];
-    for (const c of Object.values(enc.combatants)) {
+    const known=id=>id==='pc' || !state.scene.concealed?.includes(id);
+    const order = enc.order.filter(known).map((id) => fightLabel(state, id)).join(' > ');
+    const lines = [enc.round === 0 ? `COMBAT STARTING — Turn order fixed: ${order}; Round 1 resolves with the next player message` : `COMBAT ACTIVE — Round ${enc.round}; current actor: ${known(enc.current)?fightLabel(state, enc.current):'unseen'}; Turn order: ${order}`];
+    for (const c of Object.values(enc.combatants).filter(c=>known(c.id))) {
         if (c.id === 'pc') continue;
         const st = c.current.defeated ? 'DEFEATED' : c.current.escaped ? 'ESCAPED' : c.current.surrendered ? 'SURRENDERED' : `HP ${c.current.hp}/${c.fixed.max_hp}, ${c.current.band}${c.current.cover !== 'none' ? `, ${c.current.cover} cover` : ''}`;
         const fx = c.current.effects.length ? `; effects: ${c.current.effects.map((x) => x.name).join(', ')}` : '';
@@ -432,12 +433,12 @@ export function combatBlock(state, content = null, { hudSpeech = false } = {}) {
     }
     // Patch 4 (live 18.10.2026: the pack mates of the one wolf in the fight stood, paced and growled around it): who is
     // here but not in the fight makes no attack and deals no damage; a story that has them attack brings them in
-    const outside = content && state.meta?.runtime === 'v4' ? state.scene.present.filter((id) => id !== 'pc' && !enc.combatants[id] && state.entities[id]?.kind === 'creature' && state.entities[id].status !== 'dead') : [];
+    const outside = content && state.meta?.runtime === 'v4' ? state.scene.present.filter((id) => id !== 'pc' && known(id) && !enc.combatants[id] && state.entities[id]?.kind === 'creature' && state.entities[id].status !== 'dead') : [];
     if (outside.length) lines.push(`  Here but NOT in the fight: ${outside.map((id) => `${sceneHandle(state, content, id)}${state.scene.positions[id]?.band ? ` (${state.scene.positions[id].band})` : ''}`).join(', ')}: no attack and no damage from them this turn; they join only on their own Turns after the story has them attack.`);
-    if (enc.line) lines.push('  Positions (one shared line): '+enc.order.map(id=>{
+    if (enc.line) lines.push('  Positions (one shared line): '+enc.order.filter(known).map(id=>{
         const priority=enc.combatants[id].current.priority;
         const asked=state.party?.members[id]?.request;
-        return fightLabel(state,id)+' '+enc.line.x[id]+(asked?' (asked, awaiting response: '+asked.quote+')':'')+(priority ? ' ('+[priority.kind,priority.target && fightLabel(state,priority.target)].filter(Boolean).join(' ')+')':'');
+        return fightLabel(state,id)+' '+(enc.line.x[id]-enc.line.x.pc)+(asked?' (asked, awaiting response: '+asked.quote+')':'')+(priority ? ' ('+[priority.kind,priority.target && known(priority.target) && fightLabel(state,priority.target)].filter(Boolean).join(' ')+')':'');
     }).join(' · '));
     const pcfx = enc.combatants.pc.current.effects;
     if (pcfx.length) lines.push(`  Alaric effects: ${pcfx.map((x) => x.name).join(', ')}`);
@@ -445,7 +446,7 @@ export function combatBlock(state, content = null, { hudSpeech = false } = {}) {
     // Testrun 3: bystanders kept up a running commentary during the rat fight; Testrun 4: allowed "one short call"
     // from someone with a stake, the malthouse owner counted his losses aloud every round. The player: no talking
     // in a fight. A line is mechanics only when a combatant surrenders or parleys (its engine intent).
-    const bystanders = state.scene.present.filter((id) => id !== 'pc' && !enc.combatants[id] && state.entities[id]?.kind === 'npc' && state.entities[id].status !== 'dead');
+    const bystanders = state.scene.present.filter((id) => id !== 'pc' && known(id) && !enc.combatants[id] && state.entities[id]?.kind === 'npc' && state.entities[id].status !== 'dead');
     if (enc.negotiation) lines.push(negotiationPrompt(state));
     else lines.push(hudSpeech ? '  Combat roleplay: preserve the player-supplied words and allow brief, plausible NPC reactions. Speech grants no extra actions, movement, obedience or tactical bonuses.' : `  Combat silence: nobody talks while the fight runs — neither combatants nor ${bystanders.length ? `${bystanders.map((id) => entityLabel(state, id)).join(', ')} (not fighting)` : 'onlookers'}; show sounds, wordless cries, movement and faces. Only a combatant whose intent is surrender or parley may say one short line.`);
     return lines.join('\n');

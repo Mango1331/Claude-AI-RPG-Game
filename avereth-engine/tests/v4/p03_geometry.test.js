@@ -73,3 +73,41 @@ test('P03 G02: new solo encounter and focused Cleave reach both, no party ledger
     const sel=u29[97].extra.avereth_action_input.selection;
     assert.deepEqual(check(s,sel).preview.targets.sort(),[A,B]);
 });
+
+import {actionBands,hudCommands} from '../../src/action_input.js';
+const wave={id:'w',kind:'attack',skill:'mage.arcane_wave',target:B,aim:'target'};
+test('P03 G03/G06: movement focus, null and side survive lowering, preview and execution',()=>{
+    const s=field(),before=structuredClone(s);
+    const compact={...wave,move_target:A,approach:true,band:'MEDIUM'};
+    const phase={id:'p',kind:'phase',steps:[{id:'m',kind:'move',dir:'closer',target:A},{...wave,band:'MEDIUM'}]};
+    assert.equal(hudCommands(compact)[0].target,A);
+    assert.deepEqual(actionBands({...wave,approach:true,move_target:A},s,content).map(t=>t.band),['ENGAGED','MEDIUM']);
+    for (const sel of [compact,phase,{...compact,move_target:null,direction:'left'}]) {
+        const v=check(s,sel);
+        assert.ok(v.ok,v.reason);
+        assert.deepEqual(v.preview.targets,[B]);
+        const r=turn(s,v.mapped.intent);
+        const hit=r.outcome.records.find(r=>r.actor==='pc' && r.kind==='attack');
+        assert.equal(hit?.area_band,'MEDIUM');
+        assert.deepEqual(hit.strikes.map(k=>k.target),[B]);
+    }
+    assert.equal(check(s,{...compact,move_target:null}).ok,false);
+    assert.deepEqual(check(s,{...phase,steps:[{...wave,band:'SHORT'},phase.steps[0]]}).preview.targets.sort(),[A,B]);
+    assert.deepEqual(s,before);
+    const next=field(0,2);
+    const free=check(next,{...compact,target:A,move_target:null,band:'SHORT'});
+    assert.ok(free.ok,free.reason);
+    assert.deepEqual(free.preview.targets.sort(),[A,B]);
+});
+test('P03 G05/G07: four steps are still LONG after the declared step, no spent resources or cover',()=>{
+    const s=field(-4,4);
+    s.encounter.combatants.pc.current.cover='partial';
+    const old=structuredClone(s);
+    const r=attackAction(ctx(s),'pc',A,wave.skill,{move:'closer'});
+    assert.ok(r.illegal);
+    assert.deepEqual(s,old);
+    const m=moveAction(ctx(s),'pc','closer',A);
+    assert.equal(m.to,-1);
+    assert.equal(distance(s.encounter,'pc',A),'LONG');
+    assert.equal(s.encounter.combatants.pc.current.cover,'none');
+});

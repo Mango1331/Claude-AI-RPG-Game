@@ -49,7 +49,7 @@ test('W-49 #34 (original): no repair, his step is kept; the dog sees him come, t
     assert.equal(o.not_started, undefined, 'K14: not_started, "no declared movement brings it into range"');
     assert.deepEqual([o.approach.target, o.approach.from, o.approach.opened], [DOG, 'MEDIUM', true]);
     assert.equal(o.approach.attack_not_made, undefined, 'the dog came to him: the attack was in reach on his Turn');
-    assert.deepEqual(o.records.map((x) => [x.actor, x.kind]), [[DOG, 'sprint'], ['pc', 'move'], ['pc', 'attack']], 'the dog acts first by Initiative');
+    assert.deepEqual(o.records.map((x) => [x.actor, x.kind]), [[DOG, 'sprint'], ['pc', 'attack']], 'the dog acts first by Initiative');
 });
 
 test('K13-W #78 (original): "sprint": false is no sprint and costs no repair; his step and his spear thrust stand', async () => {
@@ -111,11 +111,12 @@ test('N5 B protections: a sprint stays a sprint; an attack before the step, an i
 test('N5 B in a fight: his step is his Turn\'s move, the attack still out of reach is not made and costs nothing; the fight goes on', () => {
     const open = playerTurn(before34(), content, 'x', { intent: { kind: 'engage', targets: [DOG] }, c: true }).state;
     const s = structuredClone(open);
+    s.encounter.line.x[DOG]=3;
     s.encounter.combatants[DOG].current.band = 'LONG';
     s.encounter.order = ['pc', DOG];
     const r = playerTurn(s, content, 'x', { intent: phased, c: true });
     const mine = r.outcome.records.filter((x) => x.actor === 'pc');
-    assert.deepEqual(mine.map((x) => [x.kind, x.change]), [['move', 'Feral Dog E LONG -> MEDIUM']]);
+    assert.deepEqual(mine.map((x) => [x.kind, x.from, x.to]), [['move', 0, 1]]);
     assert.match(mine[0].attack_not_made, /^Feral Dog E is at LONG; his declared approach brings him to MEDIUM; Basic Attack reaches ENGAGED at most \(2 more bands to close/);
     assert.equal(r.state.entities.pc.sheet.sta, s.entities.pc.sheet.sta);
     assert.ok(r.outcome.records.some((x) => x.actor === DOG), 'the dog acts after him');

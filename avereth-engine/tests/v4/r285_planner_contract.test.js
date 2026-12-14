@@ -55,7 +55,7 @@ function hard(o, report) {
 }
 
 test('P1 the prompt: one relation rule where travel_frame stood; the go lists relation, mark, after, guide, alone and no longer within; 7b no longer ties {scene} to an approach; V4-A keeps its prompt', () => {
-    assert.equal(PLANNER_VERSION, 'plan-c0.8-exp-arch4'); // Arch-Paket 4: plan-c0.8-exp-arch4 (unlisted, §13.6); Paket 1C (gold); .285 E3: plan-c0.6
+    assert.equal(PLANNER_VERSION, 'plan-c0.9-p03'); // Arch-Paket 4: plan-c0.8-exp-arch4 (unlisted, §13.6); Paket 1C (gold); .285 E3: plan-c0.6
     assert.equal(vocab.version, 'cmd-1.12-exp-arch1'); // Paket 1C (gold); .285 E3: cmd-1.11
     const sys = plannerSystem(vocab);
     assert.ok(sys.includes(`\n\n${RELATION_RULE}\n\n`), 'a rule of its own in the story prompt');
@@ -208,7 +208,7 @@ test('P4 the whole turn: a plan with the new fields, valid or not, is one planne
         await prepareGenerationAsync(chat, content, { llm: async (req) => { calls.push(req.purpose); return answer; } });
         assert.deepEqual(calls, ['plan'], 'no planner repetition for the new fields');
         const r = rec(chat[61]);
-        assert.equal(r.plan.version, 'plan-c0.8-exp-arch4');
+        assert.equal(r.plan.version, 'plan-c0.9-p03');
         // the commands the engine receives (cmd.interpreted lists the commands the turn resolves)
         return r.events.find((e) => e.t === 'cmd.interpreted').d.commands;
     };

@@ -28,7 +28,8 @@ test('N9-02 #79 (P3-W-43001-N8): the HUD\'s step with Heavy Slash at the backing
     assert.equal(o.illegal || null, null, `not refused: ${o.illegal}`);
     const mine = pcRecords(o);
     assert.equal(mine[0]?.kind, 'move', JSON.stringify(mine));
-    assert.match(JSON.stringify(mine[0]), /MEDIUM -> SHORT/);
+    assert.deepEqual([mine[0].from,mine[0].to],[0,1]);
+    assert.match(mine[0].attack_not_made, /MEDIUM.*SHORT/);
     assert.ok(mine.some((x) => x.attack_not_made), 'the attack is not made (one more band to close)');
     assert.ok(!mine.some((x) => x.kind === 'attack'), 'no attack out of reach');
     // the wolf acted first (its initiative, its backing off): unchanged

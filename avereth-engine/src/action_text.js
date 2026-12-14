@@ -18,6 +18,7 @@ const units = (n, name) => (n > 1 ? `${n} × ${clean(name)}` : clean(name));
 /** one step of a fight or scene choice, as the rest of a sentence after "I" (null: no template) */
 function step(s, state, content) {
     const who = (id) => clean(actionLabel(state, content, id));
+    const travel=s.direction ? ' to the '+s.direction : '';
     const skill = s.skill ? skillOf(content, s.skill, state) : null;
     const named = skill?.name ? clean(skill.name) : null;
     const basic = !skill || /(^|\.)basic_attack$/.test(s.skill || '');
@@ -27,7 +28,7 @@ function step(s, state, content) {
             // apart from the attack's anchor; a selection without the field keeps the attacked foe as before
             const own = s.approach && Object.hasOwn(s, 'move_target');
             const aim = !s.approach ? null : own ? s.move_target : s.target;
-            const close = !s.approach ? '' : aim ? `close in on ${who(aim)} and ` : own ? 'close in and ' : '';
+            const close = !s.approach ? '' : travel ? 'close in'+travel+(aim?' toward '+who(aim):'')+' and ' : aim ? `close in on ${who(aim)} and ` : own ? 'close in and ' : '';
             const same = Boolean(aim) && aim === s.target;
             const them = same ? 'them' : who(s.target);
             if (s.aim === 'band' && s.band) return `${close}try ${named || 'an attack'} on the ${s.band} band where ${same ? 'they stand' : `${who(s.target)} stands`}`;
@@ -38,8 +39,8 @@ function step(s, state, content) {
             const where = s.dir === 'closer' ? ' moving closer' : s.dir === 'away' ? ' falling back' : '';
             return `try ${named || 'my skill'}${s.target && s.target !== 'pc' ? ` on ${who(s.target)}` : ''}${where}`;
         }
-        case 'move': return s.dir === 'away' ? `fall back${s.target ? ` from ${who(s.target)}` : ''}` : `move closer${s.target ? ` to ${who(s.target)}` : ''}`;
-        case 'sprint': return s.dir === 'away' ? `sprint away${s.target ? ` from ${who(s.target)}` : ''}` : `sprint${s.target ? ` at ${who(s.target)}` : ' forward'}`;
+        case 'move': return s.dir === 'away' ? `fall back${travel}${s.target ? ` from ${who(s.target)}` : ''}` : `move closer${travel}${s.target ? ` to ${who(s.target)}` : ''}`;
+        case 'sprint': return s.dir === 'away' ? `sprint away${travel}${s.target ? ` from ${who(s.target)}` : ''}` : `sprint${travel}${s.target ? ` at ${who(s.target)}` : ' forward'}`;
         case 'use': {
             const o = state.objects?.[s.object];
             return `try to use ${clean(o?.name) || 'it'}${s.target && s.target !== 'pc' ? ` on ${who(s.target)}` : ''}`;

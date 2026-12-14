@@ -90,7 +90,7 @@ import { unlistedOf, beingField } from './unlisted.js';
 // catalog id carries unlisted {kind, name, here} on its command (UNLISTED_RULE; Ruleset 2 only), here read from the end of
 // the last reply, now 1000 characters of it (recentText); the engine restores presence or existence before the handler
 // (src/v4/unlisted.js). No extra call; nothing else changed.
-export const PLANNER_VERSION = 'plan-c0.8-exp-arch4';
+export const PLANNER_VERSION = 'plan-c0.9-p03';
 
 export const MECH_TYPES = ['use_skill', 'ability_world', 'move', 'sidestep', 'flee', 'stealth', 'attempt', 'other', 'clarify'];
 
@@ -424,7 +424,7 @@ export function planContext(state, content, catalog) {
     let opponents = [];
     const enc = state.encounter;
     if (enc) {
-        opponents = activeHostiles(enc).map((c) => ({ id: c.id, label: c.label || c.name, hp: hpWord(c.current.hp, c.fixed.max_hp), band: c.current.band, engaged: c.current.band === 'ENGAGED' }));
+        opponents = activeHostiles(enc).filter(c=>!state.scene.concealed?.includes(c.id)).map((c) => ({ id: c.id, ...(enc.line?{dx:enc.line.x[c.id]-enc.line.x.pc}:{}), label: c.label || c.name, hp: hpWord(c.current.hp, c.fixed.max_hp), band: c.current.band, engaged: c.current.band === 'ENGAGED' }));
     } else if (fight) {
         const by = [...new Set((state.pending_combat || []).map((p) => p.by))].filter((id) => state.entities[id] && state.entities[id].status !== 'dead');
         opponents = by.map((id) => {
@@ -441,6 +441,7 @@ export function planContext(state, content, catalog) {
     if (enc) {
         const label = (id) => (id === 'pc' ? 'Alaric' : enc.combatants[id]?.label || enc.combatants[id]?.name || sceneHandle(state, content, id));
         for (const r of (enc.log || []).slice(-6)) {
+            if([r.actor,r.target,...(r.strikes||[]).map(k=>k.target)].some(id=>id && id!=='pc' && state.scene.concealed?.includes(id))) continue;
             const target = r.strikes?.[0]?.target || r.target;
             const hit = (r.strikes || []).some((x) => x.defeated) ? ' and defeated it' : '';
             if (r.kind === 'attack') facts.push(`${label(r.actor)} ${r.actor === 'pc' ? 'used' : 'attacked with'} ${r.skill_name || 'an attack'} on ${label(target)}${hit} (round ${r.round})`);
@@ -512,7 +513,7 @@ export function plannerUser(ctx, text, { recent = '' } = {}) {
     if (ctx.learning?.length) L.push('LEARNING (his open learning goals; the only learning ids):', ...ctx.learning.map((g) => `- ${g.id}: ${g.text}`));
     if (ctx.fight) {
         L.push(ctx.opponents.length ? 'OPPONENTS (in the fight):' : 'OPPONENTS: none');
-        for (const o of ctx.opponents) L.push(`- ${o.id}: ${o.label} — ${o.hp} · ${o.band}`);
+        for (const o of ctx.opponents) L.push(`- ${o.id}: ${o.label} — ${o.hp} · ${o.band}${o.dx==null?'':' · x relative to you '+o.dx}`);
     }
     if (ctx.facts.length) L.push('ENGINE FACTS (the last rounds):', ...ctx.facts.map((f) => `- ${f}`));
     if (ctx.route?.length) L.push('RECENT ROUTE (older → newer; use these ids/names for "back", "return", "the city" and similar references):', ...ctx.route.map((p) => `- ${p.id}: ${p.name} (${p.kind})`));
@@ -536,6 +537,8 @@ export function plannerRequest(vocab, ctx, text, { recent = '', previous = null,
     const messages = [{ role: 'system', content: system }, { role: 'user', content: user }];
     if (ctx.fight || ['attack','phase','sprint'].includes(ctx.actionInput?.selection.kind))
         messages.push({role:'system',content:'A normal combat turn allows one major and one minor in declared order. A one-band move, movement skill or {"type":"sidestep","quote":"exact words"} is a minor. Sidestep reduces ranged damage; it changes no band. Flee takes the whole turn, as a sprint (move with sprint true: two bands) does. A selected strike and an explicitly ordered complementary step are compatible.'});
+    if(ctx.fight || ctx.ruleset!==1 && ctx.skills?.some(s=>s.text?.includes('ONE band')))
+        messages[0].content+='\nCombat options: move.direction ("left" = negative, "right" = positive) only for explicit travel on the line. A side alone means target null. Movement and attack can name different targets. On target-band use_skill add expected_band (ENGAGED, SHORT, MEDIUM or LONG) only for an explicitly fixed band with its reference target. Otherwise follow the named target. Example: move {dir:"away",target:null,direction:"right"} then use_skill {skill:"mage.arcane_wave",target:"mon.x1",expected_band:"SHORT"}.';
     if (ctx.actionInput) messages.push({role:'user',content:`HOST HUD SELECTION (typed player input, not story): ${JSON.stringify(ctx.actionInput.selection)}\nConsider it together with the PLAYER MESSAGE before any action is executed. The COMPLETE outer answer object is {"commands":[...],"hud_binding":{"id":"${ctx.actionInput.selection.id}","decision":"use","seqs":${JSON.stringify(hudCommands(ctx.actionInput.selection).map((c)=>c.seq))}}}. hud_binding is a sibling of commands at the ROOT, never a field inside a command. Use decision:"conflict" when the player contradicts the choice. Bind the exact selected IDs using the existing commands. Bound commands need no invented quote. Preserve any real conditions with needs. Use conflict for negation, replacement or incompatible choices; do not silently change or duplicate the selection. Additional commands still require exact quotes. No action has been booked yet.`});
     if (ctx.actionInput?.selection.kind === 'trade.ask') {
         messages.at(-1).content += '\nThis is only a request for terms, never consent to a sale, purchase or payment. Bind these selected steps in order (seq may change): ' + JSON.stringify(hudCommands(ctx.actionInput.selection));
@@ -588,9 +591,9 @@ export function inMessage(message, quote) {
 }
 
 const FIELDS = {
-    use_skill: ['skill', 'target', 'targets', 'quote'],
+    use_skill: ['skill', 'target', 'targets', 'expected_band', 'quote'],
     ability_world: ['skill', 'target', 'target_words', 'goal', 'quote'],
-    move: ['dir', 'target', 'sprint', 'quote'],
+    move: ['dir', 'target', 'sprint', 'direction', 'quote'],
     sidestep: ['quote'],
     flee: ['quote'],
     stealth: ['quote'],
@@ -852,12 +855,16 @@ export function parsePlan(answer, vocab, ctx, message) {
         if (c.seq === undefined) c.seq = i + 1;
         for (const k of NULLABLE[type] || []) if (c[k] === undefined) c[k] = null;
         // T3 (Mechanikrunde, K13-W #78: "sprint": false cost the plan a repair and lost his step): no sprint is null
+        if(type==='move' && c.direction!==undefined && (!ctx.fight || !['left','right'].includes(c.direction)))
+            errors.push(at+': direction requires a fight and left or right');
+        if(type==='use_skill' && c.expected_band!==undefined && (!ctx.bandSkills?.has(c.skill) || typeof c.target!=='string' ||
+            !['ENGAGED','SHORT','MEDIUM','LONG'].includes(c.expected_band))) errors.push(at+': expected_band requires a target-band attack and a named reference');
         if (type === 'move' && c.sprint === false) c.sprint = null;
         // T3 (P6, R-46 #68: "targets": null on a single attack failed the repaired plan, his shot was lost): no list is none
         if (type === 'use_skill' && c.targets === null) delete c.targets;
         const extra = Object.keys(c).filter((k) => k !== 'seq' && k !== 'type' && !FIELDS[type].includes(k));
         if (extra.length) errors.push(`${at}: unknown field${extra.length > 1 ? 's' : ''} ${extra.join(', ')} (the engine decides outcomes; write only ${FIELDS[type].join(', ')})`);
-        for (const k of FIELDS[type]) if (c[k] === undefined && !(type === 'use_skill' && k === 'targets') && !(type === 'move' && k === 'sprint')) errors.push(`${at}: "${k}" is missing`);
+        for (const k of FIELDS[type]) if (c[k] === undefined && !(type === 'use_skill' && ['targets','expected_band'].includes(k)) && !(type === 'move' && ['direction','sprint'].includes(k))) errors.push(`${at}: "${k}" is missing`);
         if (type !== 'clarify' && (typeof c.quote !== 'string' || !inMessage(message, c.quote))) errors.push(`${at}: quote must be his exact words from the message`);
         if (type === 'use_skill' || type === 'ability_world') {
             const s = c.skill;
@@ -1134,7 +1141,7 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
             const sprintNotes = !ctx.fight ? actions.filter(c=>c.type==='move' && c.sprint===true).map(c=>`sprint not taken (Sprint ist die ganze Handlung; Annäherung plus Angriff ist ein Schritt): "${String(c.quote ?? '').replace(/[<>`]/g, '').slice(0, 80)}"`) : [];
             for (const command of actions) {
                 // .282 K9 (S2): with another action a sprint is his ordinary step (rule of the command list)
-                if (command.type==='move') phase.push({kind:'move',dir:command.dir,target:command.target});
+                if (command.type==='move') phase.push({kind:'move',dir:command.dir,target:command.target,...command.direction?{direction:command.direction}:{}});
                 else if (command.type==='sidestep') phase.push({kind:'sidestep'});
                 else {
                     const single=mapPlan([command],ctx,content,message,state,{hudSeqs});
@@ -1278,7 +1285,7 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
         ...(main?.job ? { job: main.job, job_seq: main.seq, job_quote: main.quote } : {}),
         ...(notes.length ? { plan_notes: notes } : {}) }, notes, free });
     if (!main || (main.type === 'stealth' && fight)) {
-        if (move && fight) return base({ kind: move.sprint === true ? 'sprint' : 'move', dir: move.dir, target: move.target || null });
+        if (move && fight) return base({ kind: move.sprint === true ? 'sprint' : 'move', dir: move.dir, target: move.target || null,...move.direction?{direction:move.direction}:{} });
         if (wait && fight) return base({ kind: 'hold' });
         return base({ kind: 'narrative', flags: {} });
     }
@@ -1327,7 +1334,7 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
     const dir = move ? move.dir : null;
     if (move && !def.attack && !(def.effects || []).some((e) => e.kind === 'reposition')) leaveMove(`not taken this turn (${def.name} moves no one; the engine resolves no step with it)`);
     const asAction = (target, how) => (def.attack
-        ? { kind: 'attack', skill, target, target_how: how, move: dir, move_target: move?.target || null, ...(main.targets?.length ? { field: main.targets, crowd: true } : {}) }
+        ? { kind: 'attack', skill, target, target_how: how, ...(main.expected_band?{expected_band:main.expected_band}:{}), ...(move?.direction?{direction:move.direction}:{}), move: dir, move_target: move?.target || null, ...(main.targets?.length ? { field: main.targets, crowd: true } : {}) }
         : { kind: 'skill', skill, dir: dir || 'away', target });
     // Arch-Paket 4 (§13.6): an unlisted target goes with it (runtime.js: unlisted.js unlistedIntent restores it or answers)
     if (isNew(main.target)) return base({ kind: 'no_target', skill, ref: String(main.target.new).slice(0, 60), ...(main.unlisted ? { unlisted: main.unlisted } : {}) });
@@ -1448,5 +1455,5 @@ function itemRestore(c, content, state) {
 /** The planner's view of the content: every skill id (for the validator's "is this a skill at all"), Patch 9B-1 the campaign's own too. */
 export function withContentSkills(ctx, content, state = null) {
     const ids = [...content.skills.keys(), ...Object.keys(state?.skill_defs || {})];
-    return { ...ctx, contentSkills: new Set(ids), areaSkills: new Set(ids.filter(id => area(skillOf(content, id, state)))) };
+    return { ...ctx, contentSkills: new Set(ids), bandSkills:new Set(ids.filter(id=>skillOf(content,id,state)?.effects?.some(e=>e.shape==='target_band'))), areaSkills: new Set(ids.filter(id => area(skillOf(content, id, state)))) };
 }

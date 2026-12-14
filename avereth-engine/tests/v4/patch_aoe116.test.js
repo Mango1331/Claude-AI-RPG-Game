@@ -77,12 +77,13 @@ test('same-band neutral actor and nearer neutral are both spared', () => {
 test('movement selects the target band after the declared step', () => {
     const f = setup('target_band', 'MEDIUM', ['MEDIUM', 'SHORT', 'MEDIUM']);
     const r = attack(f, { move: 'closer', move_target: 'mon.test0' });
-    assert.deepEqual(strikes(r).map(x => x.target).sort(), ['mon.test0', 'mon.test1']);
+    assert.deepEqual(strikes(r).map(x => x.target).sort(), ['mon.test0', 'mon.test2']);
 });
 test('an active fight uses current combat bands and includes a same-band outsider', () => {
     const f = setup('target_band', 'MEDIUM', ['MEDIUM', 'MEDIUM', 'SHORT']);
     const opened = attack(f);assert.ok(opened.state.encounter);f.s = opened.state;
     const id = 'mon.outsider';f.s.entities[id] = structuredClone(f.s.entities['mon.test0']);f.s.entities[id].id = id;f.s.scene.present.push(id);f.s.scene.positions[id] = { band: 'SHORT', cover: 'none' };
+    Object.assign(f.s.encounter.line.x,{[id]:1,'mon.test0':1,'mon.test1':2});
     f.s.encounter.combatants['mon.test0'].current.band = 'SHORT';f.s.encounter.combatants['mon.test1'].current.band = 'MEDIUM';
     const r = attack(f);assert.ok(strikes(r).some(x => x.target === id));assert.ok(!strikes(r).some(x => x.target === 'mon.test1'));
 });

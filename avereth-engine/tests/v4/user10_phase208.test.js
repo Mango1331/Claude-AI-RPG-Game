@@ -30,7 +30,7 @@ async function play(chat,input,answer) {
     return {msg,result,calls,run};
 }
 for(const before of [false,true]) test('User10 opening phase on his own Turn (.277: no First Strike) with retreat '+(before?'before':'after')+' Wave',async()=>{
-    const chat=prefix(true), input={...original[27].extra.avereth_action_input,mode:'hud_roleplay',text:'My declared phase',selection:before?phase(retreat,wave):phase(wave,retreat)};
+    const chat=prefix(true), input={...original[27].extra.avereth_action_input,mode:'hud_roleplay',text:'My declared phase',selection:before?phase(retreat,{...wave,band:"MEDIUM"}):phase(wave,retreat)};
     const {calls,msg,result,run}=await play(chat,input);
     assert.equal(result.action,'context',result.notice);
     assert.deepEqual(calls,[]);
@@ -38,7 +38,8 @@ for(const before of [false,true]) test('User10 opening phase on his own Turn (.2
     assert.deepEqual(mine.map(r=>r.kind),before?['move','attack']:['attack','move']);
     const a=mine.find(r=>r.kind==='attack');
     assert.ok(!a.first_strike);assert.equal(a.round,1);assert.equal(a.strikes.length,8);assert.equal(a.cost.amount,14);
-    assert.ok(mine.find(r=>r.kind==='move').change.includes('SHORT -> MEDIUM'));
+    assert.equal(mine.find(r=>r.kind==='move').to,-1);
+    assert.equal(a.area_band,before?'MEDIUM':'SHORT');
     assert.equal(foldChat(chat).state.entities.pc.sheet.mp,58);
     const expected=structuredClone(events);
     for (const type of ['regenerate','swipe']) {
@@ -120,7 +121,7 @@ test('NPC positioning spends one minor and expires at its next own turn; a range
     assert.equal(ctx.enc.combatants[id].current.cover,'none');
     for(const [distance,physical,wanted] of [['SHORT','none',true],['SHORT','partial',true],['ENGAGED','none',false]]){
         const duel=structuredClone(s.encounter),target=duel.combatants[id];
-        target.current.band=distance;target.current.cover=physical;
+        duel.line.x[id]=distance==='SHORT'?1:0;target.current.band=distance;target.current.cover=physical;
         const r=attackAction({...ctx,enc:duel,dice:Dice.from(s)},'pc',id,wave.skill);
         assert.equal(r.strikes[0].steps.filter(line=>/(Partial Cover|Sidestep) -25%/.test(line)).length,wanted?1:0);
     }
@@ -173,6 +174,7 @@ test('an opening phase stops on victory (.277: on his own Turn, no First Strike)
 test('a changed target band after initiative cannot silently redirect the selected HUD area',()=>{
     const s=fight(),target=s.encounter.combatants[wave.target],check=validateActionSelection(phase(wave,retreat),s,content);
     assert.ok(check.ok,check.reason);assert.equal(check.mapped.intent.phase[0].expected_band,'SHORT');
+    s.encounter.line.x[wave.target]=2;
     target.current.band='MEDIUM';
     const before=structuredClone(s),dice=Dice.from(s),oldN=dice.n;
     const result=orderedPhase({enc:s.encounter,state:s,content,c:true,dice},check.mapped.intent.phase);

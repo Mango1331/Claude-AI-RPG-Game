@@ -122,7 +122,7 @@ function whole(g, label) {
 test('.282 campaign (Gesamtabnahme): start city, start board with its introductory hunt, a solo fight with sprints, anchor ownership, a partial settlement with swipe and regenerate, a merchant\'s standing price with an edit, save and load; only the expected model calls', async () => {
     await withForce(QUIET, async () => {
         const g = await newCampaign();
-        assert.deepEqual([BOARD_VERSION, PLANNER_VERSION], ['board-5.9', 'plan-c0.8-exp-arch4']); // Arch-Paket 4: plan-c0.8-exp-arch4 (unlisted, §13.6); Paket 1C: plan-c0.7-exp-arch1 (gold); .287 A3: board-5.8; User24: plan-c0.5 (LOCAL REACH way out); .285 E3: plan-c0.6 (the go's relation contract replaces it) User29 P31/P32: board-5.9 (recently completed work, shortened habitat copy).
+        assert.deepEqual([BOARD_VERSION, PLANNER_VERSION], ['board-5.9', 'plan-c0.9-p03']); // Arch-Paket 4: plan-c0.8-exp-arch4 (unlisted, §13.6); Paket 1C: plan-c0.7-exp-arch1 (gold); .287 A3: board-5.8; User24: plan-c0.5 (LOCAL REACH way out); .285 E3: plan-c0.6 (the go's relation contract replaces it) User29 P31/P32: board-5.9 (recently completed work, shortened habitat copy).
 
         // ---- 1. the first story turn: the start city once, compactly (E3-C); registration at the desk the next turn
         // .287 (QUEST-06): the day's board goes up before the story tells his arrival (one generator call, here)
@@ -171,14 +171,14 @@ test('.282 campaign (Gesamtabnahme): start city, start board with its introducto
         await act(g, 'I cast Flame Lance at the first wolf.', { type: 'use_skill', skill: 'mage.flame_lance', target: w1 });
         assert.equal(g.state().entities[w1].status, 'dead');
         assert.ok(g.state().encounter, 'the second wolf fights on');
-        assert.ok(!g.state().encounter.line, 'the solo fight: relative bands, no party line');
+        assert.ok(g.state().encounter.line && !g.state().encounter.participation, 'solo without group claims');
         await answer(g, 'The lance burns through the first wolf; the second snaps at him.');
         const sprint = await act(g, 'I sprint away from the wolf.', { type: 'move', dir: 'away', target: w2, sprint: true, quote: 'I sprint away from the wolf' });
         const mine = fightLog(g).filter((r) => r.actor === 'pc').at(-1);
         assert.deepEqual([mine.kind, mine.dir], ['sprint', 'away'], JSON.stringify(fightLog(g).slice(-4)));
-        assert.match(mine.change, /ENGAGED -> MEDIUM$/, 'two bands, his whole turn: no attack beside it');
+        assert.deepEqual([mine.from-mine.via,mine.from-mine.to],[1,2], 'two bands, his whole turn: no attack beside it');
         const theirs = fightLog(g).filter((r) => r.actor === w2).at(-1);
-        assert.deepEqual([theirs.kind, theirs.dir, theirs.change], ['sprint', 'closer', 'MEDIUM -> SHORT -> ENGAGED'], 'one step would not reach: the wolf sprints in (GPT-282-01)');
+        assert.deepEqual([theirs.kind, theirs.dir, theirs.from,theirs.via,theirs.to], ['sprint', 'closer',mine.from,mine.via,mine.to], 'one step would not reach: the wolf sprints in (GPT-282-01)');
         assert.ok(!(theirs.strikes || []).length, 'its whole turn: no bite beside it');
         assert.match(sprint.context.text, /sprint/i, 'the narrator is told the sprint');
         await answer(g, 'He sprints off across the grass; the wolf races after him and is at his heels again.');

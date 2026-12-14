@@ -73,7 +73,6 @@ function rose(cx, cy, k) {
 // world at all. In particular mountains and trees cannot hint at discoveries.
 export function plate(style) {
     const sky = style === 'sky';
-    const vault = style === 'vault';
     let seed = 9832;
     const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
     const line = (k, h) => {
@@ -85,31 +84,15 @@ export function plate(style) {
         return points.join('L');
     };
     const contour = (h, angle) => `<g transform="rotate(${angle} 600 400)">${repeat(17, i => path('M'+line(i,h)))}</g>`;
-    const chain = (x, y) => repeat(10, i => group(x+49*i, Math.round(y+Math.sin(i/2)*61), (.55+rnd()*.8).toFixed(2), peaks));
-    const grove = (x, y) => repeat(42, i => group(x+i*7, Math.round(y+Math.sin(i/9)*48+rnd()*40), (.41+rnd()*.4).toFixed(2), pine));
-    // A coastline along the edge of the page, like the ornament on a portolan.
-    const coast = () => {
-        const points = [];
-        for (let x = 0; x <= 1240; x += 4) {
-            const y = 41 + 32*Math.sin(x/70) + 21*Math.cos(x/27) + rnd()*10
-                + 12*Math.sin(x/8) + 115*Math.cos((x-674)/190);
-            points.push(`${x} ${Math.round(y)}`);
-        }
-        const curve = 'M'+points.join('L');
-        return `<g stroke-width="1.8">${path(curve+'V-50H0Z','#3c7976')}
-          ${repeat(6, i => `<g transform="translate(0 ${(i+1)*-5})" stroke="#f1debb" opacity=".65">${path(curve)}</g>`)}
-          ${repeat(42,i=>group(476+i*8,Math.round(20+rnd()*67), .7,path('M0 0h19 M7 4h6')))}
-          </g>`;
-    };
     const arcs = repeat(9, i => circle(600,400,111+i*50));
     const stars = repeat(460, () => circle(Math.floor(rnd()*1200),Math.floor(rnd()*800),rnd()>.98 ? 2 : .6, gold));
     const meridian = repeat(19, i => `<ellipse cx="600" cy="400" rx="${25+i*44}" ry="810"/>`);
     return `<svg aria-hidden="true" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" stroke="currentColor" stroke-width="1" stroke-linejoin="round" fill="none">
         ${sky ? `<g opacity=".24">${arcs}${circle(600,400,257)}${meridian}</g>${stars}${rose(600,400,2.1)}`
-        : vault ? `<g opacity=".44">${contour(40,4)}${contour(635,-4)}</g>${stars}`
-        : `<g opacity=".37">${contour(30,-5)}${contour(585,-5)}${contour(293,15)}</g>
-        ${coast()}<g transform="rotate(180 600 400)">${coast()}</g>
-        <g opacity=".93">${chain(-90,68)}${chain(748,565)}${grove(-20,535)}${grove(916,145)}</g>
-        ${rose(1010,103,1.2)}${rose(165,670,.78)}`}
+        : `<g opacity=".44">${contour(40,4)}${contour(635,-4)}</g>${stars}`}
+
+
+
+
         </svg>`;
 }

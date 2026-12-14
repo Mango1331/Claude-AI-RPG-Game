@@ -57,7 +57,10 @@ export function atlasModel(s, content) {
         const here = p.id === s.scene.at;
         const hints = [where, ...(p.reports || []).map(r => r.where)].filter(t => typeof t === 'string' && t.trim());
         entries.set(p.id, {
-            id: p.id, name, type: subtitle || type, art: subtitle ? 'stall' : art, here, hints: [...new Set(hints)],
+            id: p.id, name, kind: p.kind,
+            umlandFor: Object.hasOwn(places,p.umland_of) ? p.umland_of : null,
+            near: Object.hasOwn(places,p.near) ? p.near : null,
+            type: subtitle || type, art: subtitle ? 'stall' : art, here, hints: [...new Set(hints)],
             parent: p.parent !== p.id && Object.hasOwn(places, p.parent) ? p.parent : null,
             children: [], quests: [], travel: [],
             visited: p.visited === true || recent.includes(p.id) || p.known === 'visited' || !!node?.visited, reported: p.known === 'reported',
@@ -76,7 +79,27 @@ export function atlasModel(s, content) {
         if (kind === 'continue') ongoing.push(choice);
         else if (typeof to === 'string') entries.get(to)?.travel.push(choice);
     }
-    return { entries, roots, dungeon, blocked, ongoing, recent, here: entries.has(s.scene.at) ? s.scene.at : null };
+    const here = entries.has(s.scene.at) ? s.scene.at : null;
+    const goal = entries.has(s.scene.approaching) ? s.scene.approaching : null;
+    return { entries, roots, dungeon, blocked, ongoing, recent, here, goal };
+}
+
+// Fast links are bookmarks, never assertions of accessibility. The nearest
+// city is not inferred from a map distance. Only an explicit anchor or the
+// last known town may identify a city's Guild in the countryside.
+export function atlasShortcuts(model, id = model.here) {
+    const { entries, recent } = model;
+    const places = [...entries.values()];
+    const city = x => ancestry(model, x).map(k => entries.get(k)).reverse()
+        .map(p => p.kind === 'settlement' ? p : entries.get(p.umlandFor || p.near))
+        .find(p => p?.kind === 'settlement');
+    const town = city(id) || [...recent].reverse().map(city).find(Boolean);
+    const region = town && places.find(p => p.umlandFor === town.id);
+    const halls = places.filter(p => p.art === 'guild');
+    const guild = halls.find(p => p.quests.some(q => q.label === 'Abgabe')) ||
+        halls.find(p => p.parent === town?.id) || (halls.length === 1 ? halls[0] : null);
+    const targets = places.filter(p => p.quests.some(q => q.label === 'Auftragsziel'));
+    return { town: town?.id, region: region?.id, guild: guild?.id, targets: targets.map(p => p.id) };
 }
 
 export function ancestry(model, id) {

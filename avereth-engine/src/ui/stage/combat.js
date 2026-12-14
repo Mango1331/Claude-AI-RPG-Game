@@ -3,6 +3,8 @@
 import {combatView,combatSkillInfo,preview} from '../model/combat_view.js';
 import {skillOf} from '../../content.js';
 import {bandRank} from '../model/combat_line.js';
+import {rig,rigType} from './rig.js';
+import {portrait} from './portraits.js';
 export {playResult,combatResult} from './combat-motion.js';
 
 const sessions=new WeakMap();
@@ -117,9 +119,15 @@ function field(v,panel,api,cs,a,p) {
         const place=[f.x!=null?'x '+signed(f.x):'',band,f.steps!=null && id!==v.origin?signed(f.dx):''].filter(Boolean).join(' · ');
         const tag=[roles[role],states[f.status],covers[f.cover],f.sidestep?'Ausweichen':''].filter(Boolean).join(' · ');
         const flag=[move?'Schritt':'',chosen && !a?.optionalTarget?c.aim==='band'?'Referenz':a?.area?'Anker':'Ziel':'',affected?'Wirkung':''].filter(Boolean).join(' · ');
-        const portrait=api.art({id,label,kind:id==='pc'?'pc':actor?.kind==='creature'?'monster':'npc',side:role==='hostile'?'hostile':'ally'});
+        const art={id,label,kind:id==='pc'?'pc':actor?.kind==='creature'?'monster':'npc',side:role==='hostile'?'hostile':'ally'};
+        if(id==='pc')art.role=actor.sheet?.class;
+        const design=api.battle==='actor' && !list && portrait(api.state,api.chat || [],art);
+        const useRig=design && !['unknown','traveller'].includes(rigType(design));
+        const illustration=useRig?rig(design):api.art(art);
+        const reference=role==='hostile'?active.find(x=>x.id==='pc'):active.find(x=>x.role==='hostile');
+        const flip=useRig && (f.x!=null && reference?.x!=null && reference.x!==f.x?f.x>reference.x:role==='hostile');
         const attrs=`data-avs-figure="${esc(id)}" data-role="${role}"${affected?' data-impact':''}${chosen?' data-chosen':''}${move?' data-step':''}`;
-        return button(attrs,`<span class="ac-art" aria-hidden="true">${portrait}</span><span class="ac-caption"><b>${esc(label)}</b>
+        return button(attrs,`<span class="ac-art" aria-hidden="true"${flip?' data-flip':''}>${illustration}</span><span class="ac-caption"><b>${esc(label)}</b>
             <small>${esc(tag)}</small>${list || !v.line || f.x==null?`<small>${esc(place)}</small>`:''}${health(f.pools?.hp)}
             ${flag?`<strong>${flag}</strong>`:''}</span>`,selectable?panel.move?move:chosen:null,!selectable || api.blocked || cs.busy);
     }
@@ -130,21 +138,25 @@ function field(v,panel,api,cs,a,p) {
         grid.get(col).push(f);
     }
     const lanes=[...grid].sort(([x],[y])=>typeof x==='number'?typeof y==='number'?x-y:-1:typeof y==='number'?1:bandRank(x)-bandRank(y));
-    let last=null;
+    let last=null,tracks=0;
     const slots=lanes.map(([x,people])=>{
         const f=people[0],exact=f.x!=null;
         const gap=exact && last!=null && x-last>1?`<span class="ac-gap" title="${x-last} Schritte zwischen den Plätzen">↔${x-last}</span>`:'';
+        const empty=exact && last!=null?Math.min(3,Math.max(0,x-last-1)):0;
         if(exact)last=x;
+        tracks+=empty;
+        const start=tracks+1;
+        tracks+=people.length;
         const position=exact?'x '+signed(x):f.id==='pc'?'Alaric':'';
         const text=exact?f.band+(f.steps?' ('+signed(f.dx)+')':''):f.id==='pc'?'':f.band || 'Unbekannt';
         const inReach=reach && !(p?.paths||[]).some(m=>m.when==='before') && v.origin==='pc' && f.band && bandRank(f.band)<=bandRank(reach);
         const destination=exact && p?.paths?.some(m=>m.to===x);
-        return `<div class="ac-lane"${inReach?' data-reach':''}${destination?' data-destination':''}${people.length>1?' data-stack':''}>
+        return `<div class="ac-lane" style="--ac-start:${start};--ac-span:${people.length}"${inReach?' data-reach':''}${destination?' data-destination':''}${people.length>1?' data-stack':''}>
             <div class="ac-distance">${gap}${destination?'◆ ':''}<b>${esc(position)}</b> ${esc(text)}</div>
             <div class="ac-stack">${people.map(figure).join('')}</div></div>`;
     });
     const main=list?`<div class="ac-roster">${lanes.flatMap(([,people])=>people.map(figure)).join('')}</div>`:
-        `<div class="ac-field" style="--columns:${Math.max(lanes.length,1)}">${slots.join('')}</div>`;
+        `<div class="ac-field" style="--columns:${Math.max(lanes.length,1)};--ac-cells:${tracks};--ac-width:${Math.min(100,30+17*tracks+7*lanes.length)}%">${slots.join('')}</div>`;
     const past=inactive.map(f=>esc(f.label)+' · '+states[f.status]).join('　');
     return `<div class="ac-board" tabindex="0" aria-label="${list?'Figurenliste':'Kampfplätze'}">${main}${past?`<div class="ac-past">${past}</div>`:''}</div>`;
 }

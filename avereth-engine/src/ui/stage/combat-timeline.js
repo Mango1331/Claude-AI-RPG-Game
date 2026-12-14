@@ -3,6 +3,7 @@
 import {resultView} from '../model/combat_view.js';
 import {knownHandle} from '../model/visibility.js';
 import {bandRank} from '../model/combat_line.js';
+import {portrait} from './portraits.js';
 
 const actionNames={
     enter:'tritt in den Kampf ein',move:'Schritt',sprint:'Sprint',sidestep:'Ausweichen',withdraw:'zieht sich zurück',
@@ -22,7 +23,8 @@ function describe(e,name,item) {
     }
     if(e.kind==='hit') {
         const hp=Number.isFinite(e.before) && Number.isFinite(e.after)?' · HP '+e.before+' → '+e.after:'';
-        return name(e.target)+hp+(e.dead?' · tot':e.defeated?' · besiegt':'');
+        const amount=Number.isFinite(e.damage)?' · '+e.damage+' Schaden':'';
+        return name(e.target)+amount+hp+(e.dead?' · tot':e.defeated?' · besiegt':'');
     }
     const label=e.escaped?'entkommen':e.skillName || (e.item && item(e.item)) || actionNames[e.kind] || 'Aktion';
     return prefix+[label,e.target && name(e.target),e.band,
@@ -46,8 +48,8 @@ export function combatResult(api) {
     const item=id=>before?.objects?.[id]?.holder?.entity==='pc'?before.objects[id].name:null;
     const cast=result.cast.map(f=>{
         const actor=state.entities[f.id],pc=f.id==='pc';
-        return {...f,label:name(f.id),kind:pc?'pc':actor?.kind==='creature'?'monster':'npc',
-            role:pc?actor?.sheet?.class:actor?.kind==='creature'?actor.species:null};
+        return portrait(state,api.chat || [],{...f,label:name(f.id),kind:pc?'pc':actor?.kind==='creature'?'monster':'npc',
+            role:pc?actor?.sheet?.class:null});
     });
     return {...result,cast,timeline:result.timeline.map(e=>({...e,text:describe(e,name,item)}))};
 }
@@ -69,7 +71,7 @@ export function battleScore(result) {
             pose=e.via!=null?'run':'walk';
             duration=e.via!=null?1450:940;
         }else if(e.kind==='end') {
-            pose=e.pcDead || e.pcEscaped?'idle':'victory';
+            pose=summary(e)==='Sieg'?'victory':'idle';
             duration=1350;
         }else if(e.kind==='attack') {
             while(timeline[i+1]?.kind==='hit' && timeline[i+1].actor===e.actor)hits.push(timeline[++i]);
@@ -122,7 +124,7 @@ export function stageSlots(cast,score) {
         base.set(x,size);
         size+=peak.get(x);
     }
-    const step=Math.min(.30,.78/Math.max(1,size-1));
+    const step=Math.min(.40,.81/Math.max(1,size-1));
     const at=p=>.5+(base.get(p.x)+p.slot-(size-1)/2)*step;
-    return {initial,trips,at,step};
+    return {initial,trips,at,step,span:Math.max(0,size-1)};
 }

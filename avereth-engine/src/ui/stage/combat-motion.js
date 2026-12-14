@@ -114,12 +114,18 @@ export function playResult(overlay,api) {
             elapsed=0;
             begin();
         }
-        frame=requestAnimationFrame(tick);
+        frame=requestAnimationFrame(advance);
+    }
+    function advance(now) {
+        try {tick(now);} catch(error) {
+            console.warn('[Avereth] Kampfanimation',error);
+            finish();
+        }
     }
     try {
         scene=createScene(cinema,api,result,score,variant);
         begin();
-        tick(performance.now());
+        advance(performance.now());
     } catch(error) {
         // Preserve the plain-text receipt on browsers missing a graphics feature.
         console.warn('[Avereth] Kampfanimation',error);

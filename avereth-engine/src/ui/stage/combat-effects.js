@@ -64,13 +64,14 @@ function burst(c,x,y,r,p,color,n) {
 // tongues of flame and trailing cinders. Orient to both actors in screen space.
 function lance(c,from,to,t,power) {
     const dx=to.x-from.x,dy=to.y-from.y,len=Math.hypot(dx,dy);
-    const flight=clamp((t-.39)/.61),tip=flight*len;
-    const L=Math.min(305,Math.max(108,len*.85))*power;
+    const flight=clamp((t-.53)/.47),tip=flight*len;
+    const L=Math.min(305,Math.max(142,len*.90))*power;
     c.save();
     c.translate(from.x,from.y);
     c.rotate(Math.atan2(dy,dx));
     c.translate(tip,-Math.sin(flight*Math.PI)*Math.min(38,len*.19));
-    c.scale(Math.min(1,t*3),Math.min(1,t*3));
+    const size=clamp(flight*1.95);
+    c.scale(size,size);
     glow(c,-L*.20,0,L*.50,'#f74109',.78);
     const heat=c.createLinearGradient(-L,0,0,0);
     heat.addColorStop(0,'#ff440000');heat.addColorStop(.58,'#ff3e00');heat.addColorStop(.88,'#ffb229');heat.addColorStop(1,'#fff0c1');
@@ -102,7 +103,7 @@ function lance(c,from,to,t,power) {
 }
 
 function wave(c,from,to,t,power) {
-    const f=clamp((t-.35)/.65),x=from.x+(to.x-from.x)*f,y=from.y+(to.y-from.y)*f;
+    const f=clamp((t-.51)/.49),x=from.x+(to.x-from.x)*f,y=from.y+(to.y-from.y)*f;
     const r=Math.min(c.canvas.clientHeight*.31,100)*power;
     c.save();
     c.globalAlpha*=f;
@@ -139,19 +140,19 @@ function slash(c,from,to,t,power) {
 
 export function paintBattle(c,beat,elapsed,from,target,variant) {
     if(!from || beat.e.kind!=='attack' || !target.length)return;
-    const power=variant==='flash'?1.2:variant==='clear'?.62:1;
+    const power=variant==='flash'?1.2:variant==='clear' ? .62 : 1;
     const {contact,pose}=beat;
     const magic=pose==='cast' || pose==='wave';
     const fire=beat.e.skill==='mage.flame_lance';
     const color=fire?'#ff8b29':magic?'#65d8ff':'#ffe19f';
     const p=elapsed/contact;
-    const hand={x:from.x+from.facing*from.height*.20,y:from.y-from.height*.09};
+    const hand=from.crystal || {x:from.x+from.facing*from.height*.20,y:from.y-from.height*.09};
     const r=Math.min(115,from.height*.42)*power;
     c.save();
     c.globalCompositeOperation='lighter';
     c.lineCap='round';
-    if(magic && p<1.17) {
-        const charge=clamp(p*3)*clamp((1.17-p)*2.1);
+    if(magic && p<1) {
+        const charge=clamp(p*2.6)*clamp((1-p)*2.1);
         glow(c,hand.x,hand.y,r*1.55,color,.76*charge);
         if(variant!=='clear'){
             ring(c,hand.x,hand.y,r*.78*charge,p,color);

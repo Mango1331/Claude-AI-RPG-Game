@@ -83,6 +83,8 @@
 .avs-combat .ac-stack [data-avs-figure][data-step],.avs-combat .ac-roster [data-avs-figure][data-step] {border-left:3px solid var(--ac-cyan)}
 .avs-combat .ac-art {display:grid;place-items:center;width:100%;height:clamp(54px,calc(100cqh - 398px),250px);filter:drop-shadow(0 6px 4px #05080caa)}
 .avs-combat .ac-art svg {height:auto;width:auto;aspect-ratio:382/510;max-width:100%;max-height:100%;display:block}
+.avs-combat .ac-art svg.avs-rig {aspect-ratio:4/5;overflow:visible}
+.avs-combat .ac-art[data-flip] {transform:scaleX(-1)}
 .avs-combat .ac-caption {
     display:flex;position:relative;align-items:center;flex-direction:column;text-align:center;gap:2px;
     padding:5px 7px;background:var(--ac-surface);border-radius:4px;border-top:2px solid var(--ac-role,#c7c1ba);
@@ -168,9 +170,31 @@
     .avs-combat .ac-field [data-impact] .ac-caption {background:#422915}
 }
 
+/* Wide boards allocate a track per participant and each empty step between
+   occupied coordinates. A shared distance header still denotes one position. */
+@container combat (width >= 630px) and (height >= 450px) {
+    .avs-combat .ac-field {
+        grid-template-columns:repeat(var(--ac-cells),minmax(116px,1fr));
+        width:var(--ac-width);margin-inline:auto;
+    }
+    .avs-combat .ac-lane {grid-column:var(--ac-start) / span var(--ac-span)}
+    .avs-combat .ac-lane .ac-stack {flex-direction:row;align-items:end;align-content:center;flex-wrap:nowrap;gap:2px}
+    .avs-combat .ac-lane .ac-stack [data-avs-figure] {
+        flex:1 1 0;min-width:0;max-width:236px;flex-direction:column-reverse;gap:7px;
+        background:radial-gradient(ellipse at 50% 70%,#121a2099,transparent 76%);
+    }
+    .avs-combat .ac-lane .ac-stack [data-avs-figure][data-chosen] {background:#412d1d99}
+    .avs-combat .ac-lane .ac-stack [data-avs-figure]:enabled:hover {background:#10181dba}
+    .avs-combat .ac-lane .ac-stack .ac-art {
+        width:100%;height:clamp(72px,calc(100cqh - 377px),260px);place-items:end center;
+    }
+    .avs-combat .ac-stack .ac-caption {min-width:78%}
+    .avs-combat .ac-stack .ac-pool {min-width:90%}
+}
+
 /* A receipt owns only the stage body while it is playing. Leave the host,
    navigation, reader, form and open books interactive throughout. */
-#avs-field:has(> #avs-motion.ac-playing) #avs-body {visibility:hidden}
+#avs-field:has(> #avs-motion.ac-playing) :is(#avs-body,#avs-pin) {visibility:hidden}
 .avs-combat.ac-results {
     position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden;
     --ac-highlight:#f7d38a;--ac-mark:#ffe3a2;
@@ -207,12 +231,13 @@
     mask-image:linear-gradient(transparent,#000a 58%,transparent 100%);
     transform:perspective(28cqh) rotateX(51deg) translateX(var(--ac-pan,0px));
 }
-.avs-combat .ac-unit {
+.avs-combat :is(.ac-unit,.ac-heads) {
     position:absolute;top:0;left:0;width:0;height:0;overflow:visible;will-change:transform;
     --ac-health:#9ae6cb;--ac-mark:#8ce4d9;
 }
-.avs-combat .ac-unit[data-team=enemy] {--ac-health:#f78565;--ac-mark:#ffb598}
-.avs-combat .ac-unit[data-team=pc] {--ac-mark:#ffdc89;--ac-health:#edbd58}
+.avs-combat .ac-heads {z-index:7}
+.avs-combat :is(.ac-unit,.ac-heads)[data-team=enemy] {--ac-health:#f78565;--ac-mark:#ffb598}
+.avs-combat :is(.ac-unit,.ac-heads)[data-team=pc] {--ac-mark:#ffdc89;--ac-health:#edbd58}
 .avs-combat .ac-mark {
     z-index:-1;position:absolute;left:0;bottom:-2px;transform:translate(-50%,50%);width:calc(.58 * var(--ac-unit));
     height:calc(.11 * var(--ac-unit));border-radius:50%;border:1.5px solid var(--ac-mark);
@@ -227,7 +252,7 @@
 .avs-combat .ac-facing svg {height:100%;width:auto;max-width:100%;display:block;flex:none}
 .avs-combat .ac-facing .avs-rig {overflow:visible;height:100%;width:100%;aspect-ratio:4/5}
 .avs-combat .ac-vitals {
-    position:absolute;bottom:calc(var(--ac-unit) + 10px);left:0;transform:translateX(-50%);width:var(--ac-name);
+    position:absolute;bottom:calc(1.13 * var(--ac-unit) + 4px);left:0;transform:translateX(-50%);width:var(--ac-name);
     color:#fff5e0;font-size:clamp(12px,1.52cqw,15px);font-weight:500;line-height:1.18;
     text-align:center;background:#060f18e8;border:1px solid #ffe6bd44;border-radius:5px;padding:5px 6px 6px;box-shadow:0 4px 16px #0006;
 }
@@ -248,8 +273,9 @@
 .avs-combat .ac-fallen .ac-mark {opacity:.33}
 .avs-combat .ac-number {
     position:absolute;bottom:calc(.29 * var(--ac-unit));left:0;transform:translateX(-50%);white-space:nowrap;
-    font:700 clamp(38px,7cqw,82px)/1 var(--avs-serif,Georgia,serif);font-variant-numeric:lining-nums;color:#fff4d4;
-    text-shadow:0 3px 0 #842306,2px 0 0 #842306,-2px 0 0 #842306,0 0 13px #d34312,0 4px 5px black;
+    font:700 clamp(32px,min(6cqw,var(--ac-name) * .40),72px)/1 var(--avs-serif,Georgia,serif);
+    font-variant-numeric:lining-nums;color:#fff6da;paint-order:stroke fill;-webkit-text-stroke:.09em #521a0a;
+    text-shadow:0 3px 0 #842306,2px 0 0 #842306,-2px 0 0 #842306,0 0 10px #d34312,0 4px 6px black;
 }
 .avs-combat .ac-effects {position:absolute;inset:0;z-index:6;display:block;width:100%;height:100%;pointer-events:none}
 .avs-combat .ac-report {
@@ -270,7 +296,7 @@
     .avs-combat .ac-controls {padding:2px 6px}
     .avs-combat .ac-controls :is(select,button) {min-height:25px;padding:2px 6px}
     .avs-combat .ac-report {min-height:38px;gap:3px;padding-bottom:4px}
-    .avs-combat .ac-vitals {padding:3px;bottom:calc(var(--ac-unit) + 4px)}
+    .avs-combat .ac-vitals {padding:3px}
     .avs-combat .ac-health {padding:0 0 6px}
     .avs-combat .ac-health:after {height:3px}
 }

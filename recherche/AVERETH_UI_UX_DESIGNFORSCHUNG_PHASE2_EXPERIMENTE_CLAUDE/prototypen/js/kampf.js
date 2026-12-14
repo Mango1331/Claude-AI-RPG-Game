@@ -49,7 +49,7 @@
     if (K.playing) return;
     const d = K.data(), sk = d.skills.find((x) => x.id === id);
     if (!sk) return;
-    K.sel = { kind: 'attack', skill: id, approach: false, target: null, area: sk.area };
+    K.sel = { kind: 'attack', skill: id, approach: false, target: null, area: sk.area }; K.selKey = null;
     // nur ein mögliches Ziel: gleich vorwählen
     const ok = d.figures.filter((f) => !f.out && AV.boot.V.checkSelection(AV.state, { kind: 'attack', skill: id, approach: false, target: f.id }).ok);
     if (ok.length === 1) K.sel.target = ok[0].id, sk.area && (K.sel.band = ok[0].band, K.sel.aim = 'target');
@@ -77,7 +77,7 @@
     // die Wahl genau so, wie availableActions sie anbietet (Objekt, Richtung …), ohne die Anzeigefelder
     const { key: _k, label: _l, needsTarget: _n, optionalTarget: _o, area: _a, anyArea: _y, ...rest } = a;
     // Flucht und gemeinsamer Rückzug sind zwei Engine-Aktionen (flee / flee:group); die Bühne übernimmt genau die gewählte (ENT-372).
-    K.sel = { ...rest }; K.minor = null;
+    K.sel = { ...rest }; K.selKey = a.key; K.minor = null;
     AV.render();
   };
   // Haupt- und Nebenaktion in einem Zug (Kanon §5, HUD: action_composer.js compose). Neben einer Hauptaktion (Angriff) darf
@@ -163,20 +163,24 @@
   };
   const pct = (v, m) => (m ? Math.max(0, Math.min(100, (v / m) * 100)) : 0);
 
+  // Engine-Labels vollständig zeigen: Der Klammerteil ist oft ein Pflichthinweis (Return Stone: nur Alaric reist, ENT-345;
+  // Sprint: ganzer Zug, zwei Bänder; Ausweichen: −25 % Distanzschaden). Er steht als kleine zweite Zeile, nicht nur im Tooltip.
+  const lab = (l = '') => { const i = l.indexOf(' ('); return i < 0 ? esc(l) : `${esc(l.slice(0, i))}<span class="bh">${esc(l.slice(i + 2).replace(/\)$/, ''))}</span>`; };
+  const selAction = (d) => d.actions.find((a) => a.key === K.selKey) || null;
   // ------------------------------------------------------------------ Seitenleiste und Aktionsleiste
   K.sideHtml = function () {
     const d = K.playing && K.snap ? K.snap : K.data();
     const chk = K.sel ? K.check() : null;
     const skill = (k, i) => `<button class="skill ${K.sel?.skill === k.id ? 'on' : ''} ${k.short ? 'short' : ''}" data-skill="${esc(k.id)}"><span class="sn"><span class="kbd">${i + 1}</span> ${esc(k.name)}</span><span class="sc">${k.cost ? `${k.cost.amount} ${k.cost.resource.toUpperCase()}` : 'frei'}</span>
       <span class="sd">${[k.band ? `bis ${BAND_DE[k.band] || k.band}` : null, k.area ? 'Fläche' : null, k.short ? `zu wenig ${k.short}` : null].filter(Boolean).join(' · ')}</span></button>`;
-    const others = d.actions.filter((a) => a.kind !== 'attack').map((a) => `<button class="btn small ${K.sel?.kind === a.kind && (K.sel.dir || null) === (a.dir || null) ? 'on' : ''}" data-act="${esc(a.key)}" title="${esc(a.label)}">${esc(a.label.split(' (')[0])}</button>`).join('');
+    const others = d.actions.filter((a) => a.kind !== 'attack').map((a) => `<button class="btn small ${K.sel && K.selKey === a.key ? 'on' : ''}" data-act="${esc(a.key)}" title="${esc(a.label)}">${lab(a.label)}</button>`).join('');
     const prev = !K.sel ? '<div class="faint" style="font-size:12px">Fähigkeit oder Zug wählen, dann Ziel auf der Bühne anklicken. Doppelklick auf ein Ziel führt sofort aus.</div>'
-      : `<div style="font-size:13px"><b>${esc(K.sel.kind === 'attack' ? d.skills.find((k) => k.id === K.sel.skill)?.name : d.actions.find((a) => a.kind === K.sel.kind && (a.dir || null) === (K.sel.dir || null))?.label?.split(' (')[0])}</b>
+      : `<div style="font-size:13px"><b>${esc(K.sel.kind === 'attack' ? d.skills.find((k) => k.id === K.sel.skill)?.name : '')}${K.sel.kind === 'attack' ? '' : lab(selAction(d)?.label || K.sel.kind)}</b>
           ${K.sel.target ? ` → ${esc(label(K.sel.target))}` : ''}${K.sel.aim === 'band' ? ` (Band ${esc(BAND_DE[K.sel.band])})` : ''}</div>
         ${chk ? (chk.ok ? `<div class="good" style="font-size:12px">✓ Engine: zulässig${chk.preview?.cost ? ` · ${chk.preview.cost} ${(d.skills.find((k) => k.id === K.sel.skill)?.cost?.resource || 'mp').toUpperCase()}` : ''}${chk.targets?.length ? ` · trifft ${chk.targets.map(label).map(esc).join(', ')}` : ''}${chk.preview?.moved ? ` · bewegt ${chk.preview.moved} Band` : ''}</div>`
           : `<div class="why">✗ ${esc(chk.why || 'nicht zulässig')}</div>`) : ''}
         ${K.minorChoices(d).length ? `<div class="chips minor" style="margin:4px 0;align-items:center"><span class="faint" style="font-size:11px">Nebenaktion</span>
-          <button class="btn small ${!K.minor ? 'on' : ''}" data-minor="">keine</button>${K.minorChoices(d).map((a) => `<button class="btn small ${K.minor?.key === a.key ? 'on' : ''}" data-minor="${esc(a.key)}" title="${esc(a.label)}">${esc(a.label.split(' (')[0])}</button>`).join('')}
+          <button class="btn small ${!K.minor ? 'on' : ''}" data-minor="">keine</button>${K.minorChoices(d).map((a) => `<button class="btn small ${K.minor?.key === a.key ? 'on' : ''}" data-minor="${esc(a.key)}" title="${esc(a.label)}">${lab(a.label)}</button>`).join('')}
           ${K.minor ? `<button class="btn small" id="kfirst" title="Reihenfolge im Zug">${K.minor.first ? 'zuerst ↺' : 'danach ↻'}</button>` : ''}</div>` : ''}
         <div class="said" style="font-size:12.5px;margin:4px 0">„${esc(K.text())}“</div>
         <div class="chips"><button class="btn primary small" id="kexec" ${chk?.ok ? '' : 'disabled'}>Ausführen <span class="kbd">Enter</span></button><button class="btn small" id="kdraft">✎ als Text</button><button class="btn small ghost" id="kcancel">Abbrechen <span class="kbd">Esc</span></button></div>`;
@@ -205,9 +209,9 @@
   K.hotbarHtml = function () {
     const d = K.playing && K.snap ? K.snap : K.data();
     const items = d.skills.slice(0, 6).map((k, i) => `<button class="hk ${K.sel?.skill === k.id ? 'on' : ''} ${k.short ? 'short' : ''}" data-hks="${esc(k.id)}" title="${esc(k.name)}"><span class="n">${i + 1}</span><span class="ic">${k.area ? '✺' : k.cost ? '✦' : '⚔'}</span>${esc(k.name)}${k.cost ? `<span class="cost">${k.cost.amount}</span>` : ''}</button>`);
-    const side = d.actions.find((a) => a.kind === 'sidestep'), flee = d.actions.find((a) => a.kind === 'flee');
+    const side = d.actions.find((a) => a.kind === 'sidestep'), flee = d.actions.find((a) => a.key === 'flee') || d.actions.find((a) => a.kind === 'flee');
     if (side) items.push(`<button class="hk" data-hka="${esc(side.key)}" title="${esc(side.label)}"><span class="n">${items.length + 1}</span><span class="ic">↺</span>Ausweichen</button>`);
-    if (flee && items.length < 8) items.push(`<button class="hk" data-hka="${esc(flee.key)}" title="${esc(flee.label)}"><span class="n">${items.length + 1}</span><span class="ic">⇠</span>Flucht</button>`);
+    if (flee && items.length < 8) items.push(`<button class="hk" data-hka="${esc(flee.key)}" title="${esc(flee.label)}"><span class="n">${items.length + 1}</span><span class="ic">⇠</span>${flee.key === 'flee' ? 'Flucht' : esc(flee.label.split(' (')[0])}</button>`);
     return items.join('');
   };
   K.bindHotbar = function () {

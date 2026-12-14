@@ -42,7 +42,7 @@
         <div style="margin-top:10px">${rows}</div>
         ${g.free || (g.offers || []).length ? `<div class="notice" style="margin-top:10px"><button class="btn primary small" data-aufstieg="1">✦ Aufstieg: ${g.free ? `${g.free} Punkte` : ''}${g.free && g.offers?.length ? ' · ' : ''}${g.offers?.length ? `${g.offers.length} Entwicklung(en)` : ''}</button></div>` : ''}`,
       right: `<div class="h" style="margin-bottom:6px">Fähigkeiten <span class="faint" style="text-transform:none;letter-spacing:0">– aufklappen für die volle Definition</span></div>${skills}
-        ${(g.learning?.teachers || []).length || (g.learning?.goals || []).length ? `<div class="h" style="margin:12px 0 6px">Lernen</div>${(g.learning.goals || []).map((x) => `<div class="card">${esc(x.name || x.id)}</div>`).join('')}` : ''}`,
+        ${(g.learning?.teachers || []).length || (g.learning?.goals || []).length ? `<div class="h" style="margin:12px 0 6px">Lernen</div>${(g.learning.goals || []).map((x) => `<div class="card" title="${esc(x.id)}">${esc(x.label || x.name || 'Lernziel')}</div>`).join('')}` : ''}`,
       bind: (el) => $('[data-aufstieg]', el) && ($('[data-aufstieg]', el).onclick = () => { AV.closeOverlay(); AV.Aufstieg?.open(); }),
     };
   }
@@ -57,14 +57,17 @@
     const groups = (inv.groups || []).map((g) => { const tags = nth(g.items); return `<div class="h" style="margin:12px 0 6px">${esc(g.label)} <span class="faint" style="text-transform:none;letter-spacing:0">${g.items.length}</span></div>
       <div class="grid2">${g.items.map((i, k) => `<div class="item" title="interne ID: ${esc(i.id)} (im Spiel unsichtbar; Befehle senden sie exakt)"><b>${esc(i.name)}</b><span class="num">${i.units > 1 ? `×${i.units}` : ''}</span><span class="id">${tags[k] ? esc(tags[k]) : ''}</span>
         ${i.compare ? `<span class="faint" style="grid-column:1/-1;font-size:11px">${esc(i.compare)}</span>` : ''}
-        <span class="acts">${i.usable ? `<button class="btn small" data-cmd="#use ${esc(i.id)}">${esc(i.useAs || 'Benutzen')}</button>` : ''}${i.equippable ? `<button class="btn small" data-cmd="#equip ${esc(i.id)}">Anlegen</button>` : ''}
+        ${i.hint ? `<span class="why" style="grid-column:1/-1;font-size:11.5px">${esc(i.hint)}</span>` : ''}
+        <span class="acts">${i.usable && i.useAs === 'system' ? `<button class="btn small" data-cmd="#use ${esc(i.id)}" title="sofort, ohne Erzählung">Benutzen</button>` : ''}${i.usable && i.useAs === 'turn' ? `<button class="btn small" data-useturn="${esc(i.id)}" title="ein Spielzug mit Erzählung">✎ Benutzen</button>` : ''}${i.equippable ? `<button class="btn small" data-cmd="#equip ${esc(i.id)}">Anlegen</button>` : ''}
           ${i.drop ? `<button class="btn small ghost" data-cmd="#drop ${esc(i.id)}${i.units > 1 ? ` ${i.units}` : ''}">Ablegen am Boden</button>` : ''}${i.give ? `<button class="btn small ghost" data-draft="I give ${esc(i.name)} to ">✎ Geben…</button>` : ''}${i.quest ? '<span class="tag gold">Auftrag</span>' : ''}</span></div>`).join('')}</div>`; }).join('');
     return {
       left: `<div class="h" style="margin-bottom:6px">Angelegt</div><div style="display:grid;grid-template-columns:140px 1fr;gap:12px;align-items:start"><div style="height:200px;opacity:.9">${AvFig.FIG.mage().replace('<svg', '<svg style="width:130px;height:200px"')}</div><div style="display:flex;flex-direction:column;gap:6px">${worn || '<span class="faint">nichts</span>'}</div></div>
         <div class="card" style="margin-top:12px"><div class="row" style="border:0"><span>Münzen</span><b class="gold num">${inv.gold ?? AV.view.status?.gold} gold</b></div><div class="row" style="border:0"><span>Gegenstände</span><b class="num">${inv.count ?? ''}</b></div></div>
         <p class="faint" style="font-size:11.5px">Jede Schaltfläche sendet den genauen Systembefehl mit der Objekt-ID (eindeutig, auch bei gleichnamigen Stücken). Systembefehle bucht die Engine ohne Erzählung.</p>`,
       right: groups || '<span class="faint">Leer.</span>',
-      bind: (el) => { $$('[data-cmd]', el).forEach((b) => b.onclick = () => cmd(b.dataset.cmd)); $$('[data-draft]', el).forEach((b) => b.onclick = () => { AV.closeOverlay(); AV.draft(b.dataset.draft); }); },
+      bind: (el) => { $$('[data-cmd]', el).forEach((b) => b.onclick = () => cmd(b.dataset.cmd)); $$('[data-draft]', el).forEach((b) => b.onclick = () => { AV.closeOverlay(); AV.draft(b.dataset.draft); });
+        // ein erzählter Zug wie im HUD (useTurn: Auswahl kind use mit genau diesem Objekt)
+        $$('[data-useturn]', el).forEach((b) => b.onclick = async () => { const sel = { kind: 'use', object: b.dataset.useturn }; let t = ''; try { t = AV.boot.E.naturalText(sel, AV.state, AV.boot.content); } catch {} AV.closeOverlay(); await AV.act({ selection: sel, text: t, label: t }); }); },
     };
   }
 

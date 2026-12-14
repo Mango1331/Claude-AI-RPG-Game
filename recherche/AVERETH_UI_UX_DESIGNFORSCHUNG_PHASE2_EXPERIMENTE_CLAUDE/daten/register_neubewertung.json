@@ -7327,9 +7327,12 @@
      "dungeon",
      "chronik"
     ],
-    "grenze": "Keine Hauptquest-Leiste, keine Kapitel- oder Aktfolge der Kampagne und keine vorgezeichnete Route durch den Dungeon. Angeheftet wird nur ein Auftrag, den Alaric wirklich angenommen hat.",
+    "grenze": "Keine Hauptquest-Leiste, keine Kapitel- oder Aktfolge der Kampagne und keine vorgezeichnete Route durch den Dungeon. Angeheftet werden nur angenommene Aufträge und Ziele, die der Spieler selbst gesetzt hat. Eine Karte beim Tageswechsel nennt nur Tag und Zeit, keine Akt- oder Kapitelnummer eines Kampagnenbogens.",
     "begruendung": "Eine geskriptete Kampagne, eine Pflicht-Hauptquest und ein starres Dungeon-Drehbuch sind verworfen. Das betrifft die Oberfläche nur dort, wo sie Fortschritt zeigt. Der Prototyp heftet nur den aktiven Gildenauftrag an.",
-    "_batch": 1
+    "_batch": 1,
+    "_vermerk": [
+     "[korrigiert] Alarics eigene Ziele gibt es schon. src/v4/intents.js: „A goal is his own decision, never the story's: only his commands make one (GO …, intent.set, intent.drop)“. Der Rahmen im Bericht zeigt links ein „Ziel“ (4.4, 7.2). ENT-77 lässt bestehende Reiseabsichten ausdrücklich bestehen. Die alte Grenze würde das Anheften solcher Ziele verbieten. Außerdem schlägt der Bericht eine „Akt-Karte beim Tageswechsel“ vor (4.4, Tabelle der Einzelideen). Die Grenze muss sagen, wann das erlaubt ist."
+    ]
    },
    {
     "id": "ENT-03",
@@ -7357,9 +7360,15 @@
    },
    {
     "id": "ENT-05",
-    "ui_relevant": "nein",
-    "bewertung": "",
-    "_batch": 1
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "_batch": 1,
+    "_vermerk": [
+     "[korrigiert] Verworfene Entscheidung (PC-Level-Skalierung). Eine CRPG-Oberfläche färbt Gegner, Aufträge oder Gebiete gern nach der eigenen Stufe ein („zu stark für dich“). Das täuscht einen Maßstab am PC-Level vor. Stapel 2 bewertet ENT-100 und ENT-150, die sich auf ENT-05 berufen, mit genau dieser Grenze als „teilweise“. Die Grenze von ENT-29 nennt „keine versteckte Levelanpassung“. Der Prototyp hat Stufe und Rang der Gegner bewusst entfernt (Bericht X22).",
+     "[korrigiert] Die Regel ist Mechanik. Die Oberfläche zeigt höchstens Gefahrzeichen der Welt an.",
+     "[korrigiert] Fehlende Grenze zur neuen Einstufung."
+    ],
+    "grenze": "Keine Anzeige, die Gegner, Aufträge oder Gebiete nach Alarics Stufe einfärbt oder einstuft. Keine Schwierigkeitsfarbe nach PC-Level. Gefahr nur über Weltzeichen, die die Engine bucht."
    },
    {
     "id": "ENT-06",
@@ -7530,9 +7539,15 @@
    },
    {
     "id": "ENT-28",
-    "ui_relevant": "nein",
-    "bewertung": "",
-    "_batch": 1
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "_batch": 1,
+    "_vermerk": [
+     "[korrigiert] Verworfene Entscheidung (globale Temperamentmaschine, Fluchtloops). Eine Kampfbühne verleitet zu Moralbalken oder Symbolen wie „flieht bald“. Das würde eine solche Maschine vortäuschen. Die bereits bewertete ENT-22 schließt die Moral-/Temperamentzahl aus. Der Prototyp zeigt Flucht nur aus gebuchten Records (kampf.js Z. 303).",
+     "[korrigiert] Temperament ist Mechanik und Erzählung. Die Oberfläche zeigt höchstens eine gebuchte Flucht an.",
+     "[korrigiert] Fehlende Grenze zur neuen Einstufung."
+    ],
+    "grenze": "Keine Moral-, Temperament- oder Fluchtanzeige für Gegner und NPCs. Eine Flucht erscheint erst, wenn die Engine sie bucht."
    },
    {
     "id": "ENT-29",
@@ -7646,9 +7661,12 @@
      "kampfbuehne",
      "rahmen"
     ],
-    "grenze": "Keine Leiste für Heimlichkeit, keine Geräuschanzeige, kein Entdeckungsauge und kein dauerhafter Schleichschalter. „Leise gehen“ gilt nur für den gewählten Schritt.",
+    "grenze": "Keine Leiste für Heimlichkeit, keine Geräuschanzeige, keine Mess- oder Fortschrittsanzeige der Entdeckung und kein dauerhafter Schleichschalter. „Leise gehen“ gilt nur für den gewählten Schritt. Erlaubt bleibt der gebuchte Wahrnehmungszustand einer Figur (aware, unaware, suspicious), wie ihn HUD und peopleModel heute zeigen.",
     "begruendung": "Eine Stealth-Ressource, eine Geräuschtabelle, eine Beobachter-KI und Dauerstealth sind ausgeschlossen. Im Prototyp bleibt der Haken „ungesehen bleiben“ aber für alle späteren Aufbrüche gesetzt (siehe Konflikte).",
-    "_batch": 1
+    "_batch": 1,
+    "_vermerk": [
+     "[korrigiert] „Kein Entdeckungsauge“ ist zu weit. Die Engine bucht den Wahrnehmungszustand (scene.awareness). src/ui/model/people.js Z. 15–16 und src/hud.js Z. 199 zeigen ihn schon. Der Prototyp zeigt ihn als „bemerkt Alaric“ (kern.js Z. 201). Ausgeschlossen ist eine Beobachter-KI, nicht die Anzeige eines gebuchten Zustands."
+    ]
    },
    {
     "id": "ENT-41",
@@ -7681,9 +7699,12 @@
     "bereiche": [
      "kampfbuehne"
     ],
-    "grenze": "Keine Sieg- oder Trefferchancen in Prozent, keine getrennte Leiste für Main und Minor, kein AP-Pool, keine Geländefelder und keine Fluchtanzeige, die Erfolg verspricht.",
+    "grenze": "Keine Sieg- oder Trefferchancen in Prozent. Kein Gratisschritt zusätzlich zu Haupt- und Nebenaktion. Kein Tausch einer Hauptaktion gegen eine zweite Nebenaktion. Kein AP-Pool, keine Geländefelder und keine Fluchtanzeige, die Erfolg verspricht. Haupt- und Nebenaktion selbst sind Kanon und dürfen getrennt wählbar sein.",
     "begruendung": "Diese Kampfelemente sind verworfen (Kanon §5). Die Vorschau im Prototyp zeigt nur Zulässigkeit, Kosten, Getroffene und Bewegung, keine Chancen.",
-    "_batch": 1
+    "_batch": 1,
+    "_vermerk": [
+     "[korrigiert] Verworfen sind nur das Paket „Main + Minor + Gratisschritt“ und der „Main→Minor-Tausch“. Eine Haupt- und eine Nebenaktion je Zug sind verbindlicher Kanon (02_DESIGN_KANON.md §5: „höchstens eine Haupt- und eine Nebenaktion in frei gewählter Reihenfolge“, seit .208). Das Produkt-HUD hat dafür schon eine eigene Nebenaktionswahl (src/action_composer.js, minor-Auswahl, HUD-01). Die alte Grenze würde eine geltende Bedienung verbieten. Derselbe Fehler steht im Fazit von Stapel 1 („keine Leiste für Main und Minor“)."
+    ]
    },
    {
     "id": "ENT-44",
@@ -7783,9 +7804,12 @@
      "rahmen",
      "chronik"
     ],
-    "grenze": "Keine Tagespläne und keine Aufenthaltsorte von NPCs nach Uhrzeit. Keine Szenen, die an die Uhr gebunden sind. Akt- oder Tageskarten bleiben reine Anzeige.",
+    "grenze": "Keine Tagespläne und keine Aufenthaltsorte von NPCs nach Uhrzeit. Keine Szenen, die die Uhr wie ein Drehbuch auslöst. Erlaubt bleiben abgeleitete Markttage und Feste (ENT-64) und gehörte Verabredungen mit Zeitfenster als Wissen ohne Anwesenheitsgarantie (ENT-91). Tageskarten bleiben reine Anzeige.",
     "begruendung": "Die Uhr als Drehbuch und Tagespläne als Zustand der Engine sind verworfen. Eine Personen- oder Kalenderansicht darf solche Pläne nicht als Wissen zeigen.",
-    "_batch": 1
+    "_batch": 1,
+    "_vermerk": [
+     "[korrigiert] „Keine Szenen, die an die Uhr gebunden sind“ ist zu weit. ENT-64 beschließt einen Siedlungskalender mit Markttagen und Festen. ENT-91 speichert konkrete Verabredungen mit Zeitfenster. Verworfen ist die Uhr als Drehbuch, nicht jede Zeitangabe."
+    ]
    },
    {
     "id": "ENT-57",
@@ -7979,8 +8003,11 @@
      "buecher"
     ],
     "grenze": "Persönliche Vorhaben entstehen nur, wenn der Spieler sie ausdrücklich setzt. Sie kommen später und bringen keinen Lohn, keine XP, keinen Rang und keine Abgabe. Die Oberfläche erzeugt sie nie aus Bitten von NPCs oder aus der Erzählung.",
-    "begruendung": "Optionale persönliche Vorhaben sind beschlossen, aber erst für später und eng begrenzt. Ein Journal oder ein „Ziel“ im linken Flügel darf sie nicht vorziehen. Der Prototyp heftet nur den aktiven Gildenauftrag an.",
-    "_batch": 1
+    "begruendung": "Optionale persönliche Vorhaben sind beschlossen, aber erst für später und eng begrenzt. Ein Journal darf sie nicht vorziehen. Das „Ziel“ im linken Flügel zeigt nur angenommene Aufträge und Alarics eigene Ziele (intent.set), ohne Lohn, Status oder Abgabe. Der Prototyp heftet nur den aktiven Gildenauftrag an.",
+    "_batch": 1,
+    "_vermerk": [
+     "[korrigiert] Die alte Fassung lässt sich so lesen, als dürfe der linke Flügel gar kein Ziel zeigen. Eigene Ziele per GO und intent.set sind aber geltender Bestand (src/v4/intents.js). ENT-77 sagt: „Vorhandene freie Absprachen, Threads und Reiseabsichten bleiben.“"
+    ]
    },
    {
     "id": "ENT-78",
@@ -8357,8 +8384,11 @@
      "dungeon"
     ],
     "grenze": "Reservierte Questanker erscheinen nicht auf der Bühne, im Atlas oder in den Büchern, bevor ein zulässiger Weltvorgang sie zeigt.",
-    "begruendung": "Personen, Objekte und Einzelkreaturen sind bis zum Weltvorgang nur reserviert. Eine vorweggenommene Begegnung und ein sichtbarer Fund sind ausgeschlossen. Der Bericht deckt das mit „Tinte trocknet“ bereits ab.",
-    "_batch": 2
+    "begruendung": "Personen, Objekte und Einzelkreaturen sind bis zum Weltvorgang nur reserviert. Eine vorweggenommene Begegnung und ein sichtbarer Fund sind ausgeschlossen. Der Prototyp hält das ein: Der Zielknopf im Auftragsbuch erscheint nur für Orte, die Alaric kennt oder zu denen ein Weg angeboten wird (buecher.js Z. 108–113). Der Atlas zeigt nur bekannte Orte (knownPlace).",
+    "_batch": 2,
+    "_vermerk": [
+     "[korrigiert] „Tinte trocknet“ betrifft nur die Wartezeit bis zum Weltabgleich bei neuen Personen und Angeboten (Bericht 4.4, 4.5). Mit reservierten Questankern hat das nichts zu tun. Der echte Schutz im Prototyp ist der knownPlace-Filter."
+    ]
    },
    {
     "id": "ENT-119",
@@ -8500,8 +8530,11 @@
      "reise_atlas"
     ],
     "grenze": "Die Reisebühne zeigt keinen erfundenen Durchgangsort und keine Ankunft vor der Buchung. Ein Halt erscheint nur bei gebuchter Gefahr oder Blockade.",
-    "begruendung": "Die Entscheidung verlangt belegte Situationen unterwegs und verbietet eine erfundene Ankunft. Der Bericht hält das mit dem Schwellenzustand ein. E20 behandelt eine frühere Ankunft offen als Frage an die Engine.",
-    "_batch": 2
+    "begruendung": "Die Entscheidung verlangt belegte Situationen unterwegs und verbietet eine erfundene Ankunft. Der Schwellenzustand im Bericht hält das ein. In der geprüften Fassung schlug E20 aber vor, eine Vorabbuchung der Ankunft zu prüfen, ohne ENT-24 zu nennen (Konflikt ENT-24). Die aktuelle Fassung des Gesamtberichts hat E20 korrigiert.",
+    "_batch": 2,
+    "_vermerk": [
+     "[korrigiert] Die alte Begründung widerspricht dem bestätigten Konflikt zu ENT-24 aus Stapel 1. „Das wäre Mechanik, keine UI“ ist keine Kennzeichnung als Abweichung von ENT-24."
+    ]
    },
    {
     "id": "ENT-135",
@@ -8578,8 +8611,11 @@
      "personen"
     ],
     "grenze": "Feindmarkierung und Angriffsangebot folgen nur der mechanischen Kampfseite. Soziale Abneigung oder eine bloße Drohung reichen dafür nie.",
-    "begruendung": "Die qualitative Haltung verändert keine Kampfmechanik, und eine Drohung allein gibt keine Gewaltfreigabe. Der Prototyp leitet „hostile“ aus sideOf ab und hält das ein.",
-    "_batch": 2
+    "begruendung": "Die qualitative Haltung verändert keine Kampfmechanik, und eine Drohung allein gibt keine Gewaltfreigabe. Personenkarten und Kampffiguren im Prototyp leiten „hostile“ aus sideOf bzw. der Kampfseite ab. Die Zugleiste markiert aber jeden Kämpfer außer Alaric als Gegner, auch Gefährten (kampf.js Z. 142, siehe neuer Konflikt).",
+    "_batch": 2,
+    "_vermerk": [
+     "[korrigiert] „hält das ein“ stimmt nur für Personenkarten und Figuren, nicht für die Zugleiste."
+    ]
    },
    {
     "id": "ENT-144",
@@ -8706,14 +8742,17 @@
    {
     "id": "ENT-158",
     "ui_relevant": "teilweise",
-    "bewertung": "beibehalten_im_neuen_rahmen",
+    "bewertung": "beibehalten",
     "bereiche": [
      "buecher",
      "kampfbuehne"
     ],
     "grenze": "Inventar und Figur zeigen Beute neutral aus Engine-Daten; kein erweiterter Ausrüstungsvergleich (UI-I5) und keine eigenen Anlegehinweise für Bossbeute ohne Nutzerentscheidung.",
     "begruendung": "Die Entscheidung untersagt einen vorsorglichen UI-/Beutepatch und verweist auf UI-I5 (erweiterter Ausrüstungsvergleich). Ein neues Inventarbuch ist kein solcher Patch, solange es nur Engine-Werte wie den vorhandenen Vergleichstext zeigt. Eine neue Oberfläche ändert aber die Beobachtungslage und sollte bei der Auswertung vermerkt werden.",
-    "_batch": 3
+    "_batch": 3,
+    "_vermerk": [
+     "[korrigiert] Die Regel (natürlich beobachten, kein vorsorglicher UI-/Beutepatch) ändert ihre Form mit der Oberfläche nicht. Dass eine neue Oberfläche die Beobachtungslage ändert, gehört in die Begründung, nicht in die Bewertung."
+    ]
    },
    {
     "id": "ENT-159",
@@ -8746,8 +8785,11 @@
      "chronik"
     ],
     "grenze": "Keine Countdowns, Echtzeit-Events, Pity- oder Dürreschutzzähler, keine Neu-Würfeln-Knöpfe und keine Bonusanzeige für freiwillige Erschwernis.",
-    "begruendung": "Verworfen sind Dürreschutz, Neu-Würfeln, Echtzeit-Events mit Countdowns und Belohnungsmultiplikatoren; Reaktivierung nur durch ausdrückliche Nutzerentscheidung. Neu-Würfeln widerspricht auch der Swipe-/Reload-Regel. Die Revisionssprache im Bericht („Würfe bleiben“) hält das ein.",
-    "_batch": 3
+    "begruendung": "Verworfen sind Dürreschutz, Neu-Würfeln, Echtzeit-Events mit Countdowns und Belohnungsmultiplikatoren. Die Ablehnung ist eine Reviewerempfehlung (Claude), keine Nutzerentscheidung; der Nutzer bestätigte nur G1-B und G10-B. Sie bleibt trotzdem verbindlich, bis der Nutzer anders entscheidet.",
+    "_batch": 3,
+    "_vermerk": [
+     "[korrigiert] Der Status als Reviewerempfehlung steht ausdrücklich im Register und fehlt in der Begründung."
+    ]
    },
    {
     "id": "ENT-162",
@@ -8807,8 +8849,11 @@
      "buecher"
     ],
     "grenze": "Brett und Auftragsbuch zeigen nur die feste Auftragsstufe, klar als solche benannt; keine konkreten Gegnerwerte und nicht die gezogene Bossstufe.",
-    "begruendung": "Die Questreferenz ist die untere Grenze der Bossspanne, ausdrücklich ohne Spoiler konkreter Gegnerwerte. Der Prototyp zeigt den Wert wie das Produkt-HUD, beschriftet ihn aber nur als „Stufe“ (buecher.js:112); „Auftragsstufe“ wäre eindeutiger.",
-    "_batch": 3
+    "begruendung": "Die Questreferenz ist die untere Grenze der Bossspanne, ausdrücklich ohne Spoiler konkreter Gegnerwerte. Der Prototyp beschriftet den Wert am Brett als „Auftragsstufe“ (buecher.js:115). Die gezogene Bossstufe und Gegnerwerte zeigt er nicht.",
+    "_batch": 3,
+    "_vermerk": [
+     "[korrigiert] Die Aussage beschreibt einen alten Stand. Commit 12b84da6 (07:48) hat die Beschriftung geändert. Zeile 112 zeigt heute nur den Rang-Tag der eigenen Aufträge."
+    ]
    },
    {
     "id": "ENT-170",
@@ -9130,9 +9175,17 @@
    },
    {
     "id": "ENT-206",
-    "ui_relevant": "nein",
-    "bewertung": "",
-    "_batch": 3
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "_batch": 3,
+    "_vermerk": [
+     "[korrigiert] Die Entscheidung begrenzt den Figurenvorrat einer 2D-Bühne. Fertige CC0-Spritesätze (Bericht 7.3, Stil-A/B mit Pixel-Sprites) bringen solche Völker oft mit. Der Prototyp hat keine."
+    ],
+    "bereiche": [
+     "bild_ton",
+     "personen"
+    ],
+    "grenze": "Figurensätze und Bühnenbilder führen keine klassischen Fantasyvölker (Elfen, Zwerge) als Standardfiguren ein. Fremde erscheinen als Menschen anderer Reiche; sapiente Monster nur, wo die Engine sie bucht."
    },
    {
     "id": "ENT-208",
@@ -9143,8 +9196,11 @@
      "chronik"
     ],
     "grenze": "Kopfzeile, Chronik und eine Akt-Karte zeigen Wochentage erst mit dem Kalenderpaket; die Oberfläche erfindet keine Tages- oder Monatsnamen.",
-    "begruendung": "Eigene Wochentagsnamen kommen mit WELT-21; konkrete Namen sind noch offen. Heute liefert die Engine nur „Day n“ (formatClock).",
-    "_batch": 3
+    "begruendung": "Eigene Wochentagsnamen kommen mit WELT-21. Die Namen sind seit ENT-279 festgelegt (Hearthday bis Restday). Offen sind nur die Kalenderparameter. Engine .289 liefert nur „Day n“ (formatClock). Die Oberfläche zeigt Wochentage erst, wenn die Engine sie liefert.",
+    "_batch": 3,
+    "_vermerk": [
+     "[korrigiert] ENT-279 (01.12.2026, im selben Prüflauf in Stapel 4) hat die Namen festgelegt. „konkrete Namen sind noch offen“ stimmt nicht mehr."
+    ]
    },
    {
     "id": "ENT-209",
@@ -9166,9 +9222,17 @@
    },
    {
     "id": "ENT-211",
-    "ui_relevant": "nein",
-    "bewertung": "",
-    "_batch": 3
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "_batch": 3,
+    "_vermerk": [
+     "[korrigiert] Dieselbe Regel (kein Automatismus für Loyalität oder Feindschaft aus Art) ist bei ENT-222 und ENT-253 als teilweise eingestuft. Die Einstufung sollte einheitlich sein."
+    ],
+    "bereiche": [
+     "kampfbuehne",
+     "personen"
+    ],
+    "grenze": "Kobold-Figuren werden nicht nach Art als feindlich oder loyal markiert. Die Markierung folgt nur der gebuchten Feindschaft."
    },
    {
     "id": "ENT-212",
@@ -9230,8 +9294,11 @@
      "gilde_quest"
     ],
     "grenze": "Atlas, Reisebühne, Wegeanzeigen und Stichwort-Links zeigen nur bekannte Ziele; Lage, Linien oder Platzhalter dürfen keinen unbekannten Ort verraten.",
-    "begruendung": "Weltgerüst, Spielerwissen und Erreichbarkeit sind getrennt; geografische Daten dürfen keine unbekannten Ziele offenbaren. Der Prototyp-Atlas filtert nach knownPlace und blendet unbekannte Eltern aus (views.mjs atlasView). Das „Zum Ziel“ aus questsModel nutzt diesen Filter nicht und sollte geprüft werden.",
-    "_batch": 3
+    "begruendung": "Weltgerüst, Spielerwissen und Erreichbarkeit sind getrennt. Geografische Daten dürfen keine unbekannten Ziele offenbaren. Der Prototyp-Atlas filtert nach knownPlace und blendet unbekannte Eltern aus (views.mjs atlasView). Die Zielknöpfe im linken Flügel (kern.js:194) und im Auftragsbuch (buecher.js:110–113) erscheinen nur für bekannte Orte oder angebotene Wege.",
+    "_batch": 3,
+    "_vermerk": [
+     "[korrigiert] Der Filter existiert seit Commit 12b84da6. Die Begründung und der zweite Prüfhinweis im Fazit von Stapel 3 sind damit erledigt."
+    ]
    },
    {
     "id": "ENT-220",
@@ -9272,9 +9339,18 @@
    },
    {
     "id": "ENT-223",
-    "ui_relevant": "nein",
-    "bewertung": "",
-    "_batch": 4
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "_batch": 4,
+    "_vermerk": [
+     "[korrigiert] Die Entscheidung schließt drei verpflichtende Hinweise aus. Ein Hinweiszähler ist ein typisches CRPG-Muster und würde die Heuristik zur sichtbaren Pflicht machen."
+    ],
+    "bereiche": [
+     "gilde_quest",
+     "buecher",
+     "dungeon"
+    ],
+    "grenze": "Auftragsbuch, Atlas und Dungeonkarte zeigen keinen Hinweiszähler („2/3 Hinweise“) und keine Pflichtliste von Suchhandlungen."
    },
    {
     "id": "ENT-224",
@@ -9400,9 +9476,13 @@
     "bereiche": [
      "kampfbuehne"
     ],
-    "grenze": "Die Kampfbühne zeigt Gegnerabsichten oder Ankündigungen erst, wenn die Engine sie bucht. Keine Absichtssymbole je Zug aus Vermutung.",
-    "begruendung": "Gegnersignaturen und Ankündigungen sind Kandidaten mit eigenem Auftrag und Kalibrierung. Bericht 4.6 und 7.2 führen „sichtbare Gegnerabsichten“ offen als spätere Mechanik. Das ist kein Konflikt.",
-    "_batch": 4
+    "grenze": "Die Kampfbühne zeigt nur Ankündigungen starker Angriffe, die die Engine bucht (KAMPF-04). Absichtssymbole in jedem Zug gibt es nicht, auch nicht aus Engine-Daten (ENT-19, verworfen).",
+    "begruendung": "Gegnersignaturen und Ankündigungen sind Kandidaten mit eigenem Auftrag und Kalibrierung. ENT-19 (verworfen) schließt Absichten in jedem Zug aus. bericht_kontext 4.6 und 7.2 nennen „sichtbare Gegnerabsichten“ ohne diese Grenze und ohne ENT-19. Der aktuelle Bericht (Stand 07:48, Z. 605 und 852) beschränkt das auf KAMPF-04 und nennt ENT-19.",
+    "_batch": 4,
+    "_vermerk": [
+     "[korrigiert] Der Zusatz „aus Vermutung“ lässt Absichten je Zug offen, wenn die Engine sie liefert. ENT-19 hat „Gegner-Intent jeden Zug“ verworfen. ENT-238 lässt Signaturen und Ankündigungen nur als Kandidaten mit eigenem Auftrag zu.",
+     "[korrigiert] Die Sichtung hat ENT-19 übersehen. Ohne Einschränkung ist „sichtbare Gegnerabsichten“ genau das verworfene Muster „Absichtssymbol je Zug“."
+    ]
    },
    {
     "id": "ENT-239",
@@ -9558,8 +9638,11 @@
      "kampfbuehne"
     ],
     "grenze": "Aufstieg und Charakterbuch zeigen keine feste Freischaltleiter je Rang. Eine spätere Domain-Anzeige darf keine pauschale Rangminderung darstellen.",
-    "begruendung": "Verworfen sind die numerische Rangunterdrückung (core.19) und feste Freischaltleitern. Beides sind typische CRPG-Muster. Wieder möglich nur durch ausdrückliche Nutzerentscheidung.",
-    "_batch": 4
+    "begruendung": "Verworfen sind die numerische Rangunterdrückung (core.19) und feste Freischaltleitern. Beides sind typische CRPG-Muster. Die Ablehnung ist eine Reviewerempfehlung; der Nutzer bestätigte die Gegenrichtung (J-O1-A, J-O7-A). Sie bleibt verbindlich, bis der Nutzer anders entscheidet.",
+    "_batch": 4,
+    "_vermerk": [
+     "[korrigiert] Das Register kennzeichnet den Eintrag als Reviewerempfehlung. Die Begründung sollte das sagen."
+    ]
    },
    {
     "id": "ENT-257",
@@ -9577,8 +9660,11 @@
      "rahmen"
     ],
     "grenze": "Lesespalte, Chronik und Bücher müssen Kampagnen weit über 1.000 Nachrichten tragen. Kein Kampagnenlimit und kein erzwungener Neustart aus Leistungsgründen.",
-    "begruendung": "5.000 Nachrichten sind die technische Zielgröße. Die Prototyp-Chronik faltet schrittweise, braucht aber 520–615 ms. Bericht 6.3 und 7.2 sagen das offen und schlagen einen Zwischenspeicher je Zug vor.",
-    "_batch": 4
+    "begruendung": "Die Prototyp-Chronik faltet schrittweise und braucht bei 199 Nachrichten 520–615 ms. Bei 5.000 Nachrichten wäre sie ohne Zwischenspeicher um ein Vielfaches langsamer. Bericht 6.3 und 7.2 sagen das offen und schlagen einen Zwischenspeicher je Zug vor. Er muss flüchtig bleiben (ENT-271).",
+    "_batch": 4,
+    "_vermerk": [
+     "[korrigiert] Die Messung gilt nur für 199 Nachrichten. Die Zielgröße der Entscheidung ist 5.000."
+    ]
    },
    {
     "id": "ENT-260",
@@ -9677,9 +9763,12 @@
     "bereiche": [
      "kampfbuehne"
     ],
-    "grenze": "Die Kampfbühne zeigt keine Aggro- oder Bedrohungswerte, keine Tankrolle und keine Bindungs- oder Abfanglinien, solange die Engine sie nicht bucht.",
+    "grenze": "Die Kampfbühne zeigt keine Aggro- oder Bedrohungswerte und keine Tankrolle. Bindungs- oder Abfanglinien zeigt sie erst, wenn die Engine sie nach einer eigenen Nutzerentscheidung bucht.",
     "begruendung": "Gegner wählen Ziele nach tatsächlicher Reichweite; es gibt keine Aggrotabelle und keinen Pflicht-Tank. Bindung und Abfangen sind eigene Nutzerentscheidungen. Der Prototyp zeigt nur Bänder, Zugfolge und gebuchte Records.",
-    "_batch": 4
+    "_batch": 4,
+    "_vermerk": [
+     "[korrigiert] Aggrotabelle und Pflicht-Tank sind ausgeschlossen, nicht nur aufgeschoben. Offen sind nur Bindung und Abfangen (U2/U3, ENT-369/370). Der Nachsatz galt fälschlich für alle vier Elemente."
+    ]
    },
    {
     "id": "ENT-274",
@@ -9722,9 +9811,12 @@
      "gilde_quest",
      "buecher"
     ],
-    "grenze": "Zeigt die Oberfläche Gildenwappen oder Plakette, dann genau so: Schwert und Stab hinter rundem Schild, Bronze auf Dunkelgrün; Stahlplakette mit Kerben je Gildenrang und nie mit Machtrang.",
+    "grenze": "Zeigt die Oberfläche Gildenwappen oder Plakette, dann genau so: Schwert und Stab gekreuzt hinter rundem Schild, Bronze auf Dunkelgrün. Die dunkle Stahlplakette trägt Name, Halle, Registernummer und Kerben je Gildenrang über Novice, nie den Machtrang. Kein anderes Gildensymbol, auch nicht als Platzhalter.",
     "begruendung": "Die Entscheidung legt das Aussehen fest und trennt Gilden- und Machtrang. Für Gilden-Hotspot, Ausweis im Inventar oder Figurenkostüm ist das eine direkte Bildvorgabe.",
-    "_batch": 4
+    "_batch": 4,
+    "_vermerk": [
+     "[korrigiert] Die Grenze lässt „gekreuzt“, den Plakettentext und „Kerben erst über Novice“ weg. Der Prototyp nutzt ein anderes Gildensymbol (⚜, atlas.js:79)."
+    ]
    },
    {
     "id": "ENT-279",
@@ -9881,13 +9973,17 @@
    {
     "id": "ENT-298",
     "ui_relevant": "teilweise",
-    "bewertung": "beibehalten",
+    "bewertung": "ausserhalb_ui",
     "bereiche": [
      "reise_atlas"
     ],
-    "grenze": "Der Atlas darf Wegstufen nur als grobe Größenordnung zeigen. Er darf keine festen Reisezeiten, Distanzen, Zeitkappen je Strecke oder Pflichtzwischenschritte zeigen.",
+    "grenze": "Der Atlas zeigt Reisezeit nur als Engine-Wert (heute die Pauschale 15 oder 60 min aus arrivalFloor). Er zeigt keine Distanz, keine selbst abgeleitete Wegstufe, keine Zeitkappe je Strecke und keine Pflichtzwischenschritte.",
     "begruendung": "Die Entscheidung hält Wegstufen als Größenordnungen fest. Sie verbietet starre Zeitkappen je Strecke und zusätzliche Pflichtzüge. Der Prototyp zeigt nur „nah/Reise · Pauschale … min“ mit dem Hinweis „keine Reisedauer“. Die Karte „mit Reisedauern“ steht im Bericht 7.2 offen als neue Weltmodellentscheidung.",
-    "_batch": 5
+    "_batch": 5,
+    "_vermerk": [
+     "[korrigiert] Wegstufen, organische Kanten und Zeitkappen sind Weltmodell-Mechanik und Planungsrichtung. Die Oberfläche zeigt sie höchstens an. Im selben Themenfeld ist ENT-424 als ausserhalb_ui bewertet. Beide sollten gleich eingestuft sein.",
+     "[korrigiert] „Keine festen Reisezeiten“ widerspricht dem eigenen Befund. Der Prototyp zeigt die feste Engine-Pauschale, und ENT-424 erlaubt sie ausdrücklich. ENT-298 leitet Kanten sogar aus Reisezeiten ab. Verboten sind starre Zeitkappen je Strecke, Pflichtzüge und eine zusätzliche PULSE-Lotterie, nicht der Engine-Wert."
+    ]
    },
    {
     "id": "ENT-299",
@@ -10200,8 +10296,11 @@
      "party"
     ],
     "grenze": "Jeder Benutzen-Knopf für einen Return Stone muss vorab den Engine-Hinweis zeigen, dass Begleiter zurückbleiben. Das gilt für Inventarbuch, Fokusflügel und Aktionsleiste.",
-    "begruendung": "Vor der Verwendung muss klar sein, dass nur Alaric reist. Die Engine liefert dafür hint im inventoryModel. Das Prototyp-Inventar rendert hint nicht, zeigt aber auch nie einen Benutzen-Knopf, weil usable nicht übergeben wird. Vor einem Produktschritt muss der Hinweis mit.",
-    "_batch": 5
+    "begruendung": "Vor der Verwendung muss klar sein, dass nur Alaric reist. Die Engine liefert dafür hint im inventoryModel. Das Prototyp-Inventar rendert hint nicht und zeigt keinen Benutzen-Knopf, weil usable nicht übergeben wird. Zusatz: In der Kampfvorbereitung liefert availableActions die Option use:<Stein> mit dem Label „<Name> (trägt nur Alaric zum Tor; … bleibt zurück)“. Die Seitenleiste der Kampfbühne kürzt jedes Label mit split(' (') (kampf.js Z. 172). Genau der Pflichthinweis fällt weg und steht nur noch im Tooltip.",
+    "_batch": 5,
+    "_vermerk": [
+     "[korrigiert] „Der Benutzen-Knopf erscheint nie“ gilt nur für das Inventarbuch. Auf der Kampfbühne erscheint die Option, aber ohne den Hinweis. Das ist der eigentliche Verstoß gegen ENT-345."
+    ]
    },
    {
     "id": "ENT-346",
@@ -10314,8 +10413,11 @@
      "kampfbuehne"
     ],
     "grenze": "Das Charakterbuch muss Lernziele per Knopf (#abandon) aufgeben lassen, auch im Kampf. Attributverteilung darf im Kampf nicht angeboten werden.",
-    "begruendung": "Lernziele werden nur über HUD und #abandon aufgegeben, auch im Kampf. Attributverteilung im Kampf bleibt gesperrt (ENT-357). Das Prototyp-Charakterbuch zeigt Lernziele ohne Aufgeben-Knopf (Lücke). Die Verteilfläche öffnet auch im Kampf (siehe Konflikt).",
-    "_batch": 5
+    "begruendung": "Lernziele werden nur über HUD und #abandon aufgegeben, auch im Kampf. Attributverteilung im Kampf bleibt gesperrt (ENT-357). Seit Commit 12b84da6 liest der Prototyp growthModel.calm: Im Kampf ist der Punkte-Knopf gesperrt, und die Verteilfläche öffnet nicht (kern.js Z. 185–186, aufstieg.js Z. 14). Offen bleibt: Das Charakterbuch zeigt Lernziele ohne Aufgeben-Knopf und mit roher Ziel-ID. buecher.js Z. 45 nutzt x.name || x.id, growthModel liefert aber {id, label}.",
+    "_batch": 5,
+    "_vermerk": [
+     "[korrigiert] Der Konfliktteil ist inzwischen behoben. Die rohe Ziel-ID im Charakterbuch fehlt im Befund. Sie zeigt dem Spieler einen internen Schlüssel statt des Engine-Labels."
+    ]
    },
    {
     "id": "ENT-358",
@@ -10383,9 +10485,12 @@
      "kampfbuehne",
      "buecher"
     ],
-    "grenze": "Nach dem Sieg darf es keinen Autoloot-Knopf und kein „alles einsammeln“ geben. Aufheben bleibt ein bewusstes TAKE mit den Grenzen der Engine.",
+    "grenze": "Nach dem Sieg wird nichts automatisch aufgehoben, und es gibt keine Zusatzbeute. Jede Aufnahme ist eine bewusste TAKE-Wahl mit den Engine-Grenzen (Ort, Hindernis, Behälter, Besitz, Questbindung, Kampf). Ein Beutestapel zeigt nur, was die Engine als erreichbar führt.",
     "begruendung": "Gegenstände auf erreichbaren Leichen werden über regulären TAKE aufgenommen. Es gibt keinen Autoloot und keine Zusatzbeute. Der Siegbildschirm im Prototyp zeigt nur die gebuchte Zugkarte; „Beute-Stapel“ ist nicht gebaut.",
-    "_batch": 5
+    "_batch": 5,
+    "_vermerk": [
+     "[korrigiert] Die Entscheidung verbietet Autoloot, Zusatzloot und Neugenerierung. Eine bewusst gewählte Sammelaufnahme über reguläre TAKE-Prüfungen schließt sie nicht ausdrücklich aus. „Kein alles einsammeln“ geht über den Wortlaut hinaus. So ein Knopf wäre eine eigene Designfrage."
+    ]
    },
    {
     "id": "ENT-364",
@@ -10443,14 +10548,18 @@
    },
    {
     "id": "ENT-370",
-    "ui_relevant": "ja",
-    "bewertung": "beibehalten",
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
     "bereiche": [
      "kampfbuehne"
     ],
     "grenze": "Sprint bleibt auf der Kampfbühne eine eigene Ganzzugaktion über zwei legale Bänder. Kein freies Ziehen von Figuren und keine Bewegung zusätzlich zum Angriff.",
     "begruendung": "Zwei legale Distanzschritte als ganzer Zug, ohne Angriff und ohne freie Zusatzbewegung. Der Prototyp übernimmt Sprint nur aus availableActions und prüft über validateActionSelection.",
-    "_batch": 5
+    "_batch": 5,
+    "_vermerk": [
+     "[korrigiert] Sprint ist Kampfmechanik. Die Oberfläche zeigt und sendet nur, was availableActions liefert. Die Präzisierung ENT-381 ist im Stapel 6 als teilweise und ausserhalb_ui bewertet. Beide Einträge sollten gleich eingestuft sein.",
+     "[korrigiert] Wie bei ENT-381: reine Kampfregel, die UI zeigt höchstens an."
+    ]
    },
    {
     "id": "ENT-371",
@@ -10471,8 +10580,11 @@
      "kampfbuehne"
     ],
     "grenze": "Die Kampfbühne muss die Fluchtoptionen der Engine (Flucht allein, gemeinsamer Rückzug) unverändert anbieten. Sie darf keine eigene Fluchtchance erfinden.",
-    "begruendung": "Fluchtregel und Fluchtmalus bleiben unverändert. Der Prototyp zeigt keine Prozentchance. Er macht aber aus jeder Flucht mit Party still einen gemeinsamen Rückzug (siehe Konflikt).",
-    "_batch": 5
+    "begruendung": "Fluchtregel und Fluchtmalus bleiben unverändert. Der Prototyp zeigt keine Prozentchance. Das stille together:true ist seit Commit 12b84da6 entfernt (kampf.js Z. 79–80). Ein Rest bleibt: Die Hotbar-Taste „Flucht“ nimmt die erste Aktion mit kind 'flee'. Im Partykampf legt die Engine flee:group zuerst an. Die Taste wählt dann den gemeinsamen Rückzug, und nur der Tooltip sagt das.",
+    "_batch": 5,
+    "_vermerk": [
+     "[korrigiert] Der gemeldete Fehler ist behoben. Der Resteffekt in der Hotbar besteht weiter (neuer Konflikt N-B56-02)."
+    ]
    },
    {
     "id": "ENT-373",
@@ -10491,6 +10603,627 @@
     "ui_relevant": "nein",
     "bewertung": "",
     "_batch": 5
+   },
+   {
+    "id": "ENT-376",
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "bereiche": [
+     "handel"
+    ],
+    "grenze": "Der Kontor zeigt Bindung, Preis und Restmenge nur aus der Engine; er zeigt keinen Countdown, keine eigene Preisgarantie und keine Lagerwirtschaft.",
+    "begruendung": "S13-B regelt, wie lange ein Händlerangebot gilt: verbindlich in derselben Begegnung, ohne festes Zeitlimit, ohne automatische Preis- oder Lagerwirtschaft. Im Experimentstand (auch .289) ersetzt ENT-429 diese Regel, in A0 gilt sie weiter. Der Kontor muss deshalb die Lesart der Engine übernehmen und darf keine eigene festschreiben.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-377",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-378",
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "_batch": 6,
+    "_vermerk": [
+     "[korrigiert] Die Entscheidung schließt „Namenswissen aus Identitätsauflösung“ aus. Das begrenzt, welche Namen Personenbuch, Stichwort-Links und Zielchips zeigen dürfen. ENT-323 mit derselben Klausel ist als teilweise bewertet. Für den Konflikt K-B5-03 (Namensvettern in der Prosa) ist sie direkt einschlägig.",
+     "[korrigiert] Die Auflösung ist Engine-Logik. Die Oberfläche darf sie nur nicht nachbauen.",
+     "ergaenzung (bereiche): personen, erzaehlung — Folgt aus der Neueinstufung.",
+     "[korrigiert] Folgt aus der Neueinstufung und passt zu ENT-323 und ENT-333."
+    ],
+    "grenze": "Personenbuch, Stichwort-Links und Zielchips zeigen Namen nur aus Spielerwissen. Bei mehreren gleichnamigen Kandidaten setzt die Oberfläche selbst keinen Link und kein Ziel."
+   },
+   {
+    "id": "ENT-379",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-380",
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "bereiche": [
+     "erzaehlung",
+     "reise_atlas"
+    ],
+    "grenze": "Eine Titelkarte beim ersten Besuch darf nur vorhandene Engine-Daten lesen; sie behauptet keinen Erstbesuch und braucht keinen neuen Besuchszähler.",
+    "begruendung": "Die Startstadt stellt der Erzähler im ersten Zug vor, ohne falsche Erstbesuchsbehauptung und ohne neuen Besuchszähler. Die Titelkarte 'nur beim Erstbesuch' (Bericht 4.4, E18) ist damit vereinbar, wenn sie den vorhandenen Ortsverlauf (scene.history) nutzt.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-381",
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "bereiche": [
+     "kampfbuehne"
+    ],
+    "grenze": "Die Kampfbühne bietet Sprint nur als ganze Handlung an, wie availableActions ihn liefert; keine Teilbewegung per Ziehen und kein Angriff im selben Zug.",
+    "begruendung": "Sprint ist eine ausschließliche Ganzzugaktion mit zwei legalen Bandschritten, geprüft vor der Buchung. Die Oberfläche zeigt und sendet nur. Der Prototyp übernimmt Sprint aus availableActions und prüft mit checkSelection.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-382",
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "bereiche": [
+     "kampfbuehne"
+    ],
+    "grenze": "Die Kampfbühne zeigt keine Bedrohungs- oder Aggroanzeige und keine vorhergesagten Gegnerziele; die Zielwahl der Gegner wird erst im gebuchten Zug sichtbar.",
+    "begruendung": "Die Zielwahl der Gegner ist Engine-Logik und schließt eine neue Aggrotabelle aus. Eine Bedrohungsleiste bräuchte genau so ein Modell. Die 'sichtbaren Gegnerabsichten' im Bericht (4.6, 7.2) sind als spätere Mechanik markiert und fallen unter ENT-19.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-383",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-384",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-395",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-397",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-398",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-400",
+    "ui_relevant": "teilweise",
+    "bewertung": "beibehalten",
+    "bereiche": [
+     "handel",
+     "reise_atlas"
+    ],
+    "grenze": "Wechselt die Bühne beim Betreten eines Ladens zum Kontor, wird nichts vorausgewählt oder verkauft; ein Verkauf braucht immer eine eigene Handlung.",
+    "begruendung": "Der Erzähler darf bei offener Händlersuche in einen Laden führen, aber 'ein Verkauf erfordert eine eigene Handlung'. Das gilt in jeder Oberfläche. Die Bühnenregie mit Vorrang 'Handel' (Bericht 4.4) darf nur die Ansicht wechseln.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-401",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-402",
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "bereiche": [
+     "reise_atlas"
+    ],
+    "grenze": "Atlas und Reisebühne zeigen als Standort nur den gebuchten Ort; sie legen keine unterwegs passierten Orte an.",
+    "begruendung": "Wo ein Schritt endet, entscheidet die Engine nach offener Bewegungsautorität mit festen Ausnahmen; unterwegs passierte Orte entstehen nicht. Der Prototyp hält das ein: Er zeigt nur knownPlace und die Ankunft erst nach dem Weltabgleich.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-403",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-404",
+    "ui_relevant": "teilweise",
+    "bewertung": "beibehalten",
+    "bereiche": [
+     "reise_atlas",
+     "rahmen",
+     "erzaehlung"
+    ],
+    "grenze": "Keine Oberfläche stellt Alaric ohne eigenen Schritt in einen anderen Raum oder liest einen Ortsnamen aus Prosa oder Überschrift; ein Bühnenwechsel ist nur eine Ansicht.",
+    "begruendung": "W1 ist verworfen, weil es ihn gegen seine Worte bewegte: Spielerhoheit geht vor. B2 (Ortsname aus dem Berichtskopf) ist ebenfalls verworfen. Eine Bühnenregie darf aus Erzählinhalt keinen Ortswechsel machen; der zurückgestellte Katalog B1 betrifft nur Prompts.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-405",
+    "ui_relevant": "teilweise",
+    "bewertung": "beibehalten",
+    "bereiche": [
+     "buecher",
+     "handel"
+    ],
+    "grenze": "Das Inventarbuch entfernt nichts, nur weil die Erzählung es behauptet; Ablegen, Geben und Verkaufen laufen nur als eigene Handlung mit Objekt-ID.",
+    "begruendung": "Was Alaric hält, verlässt ihn nur durch seine eigene Tat. Besitz kommt aus der Engine, jede Abgabe ist eine ausdrückliche Wahl. Der Prototyp folgt dem: #drop mit ID, Geben nur als ✎-Entwurf.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-406",
+    "ui_relevant": "teilweise",
+    "bewertung": "beibehalten",
+    "bereiche": [
+     "gilde_quest",
+     "buecher"
+    ],
+    "grenze": "Titel, Auftraggeber, Ziel, Ort und Lohn erscheinen erst nach dem Lesen des Bretts; ohne gelesenes Brett steht 'noch nicht gelesen', nie ein leeres oder erfundenes Brett.",
+    "begruendung": "Das Brett ist Weltbestand; erst das Lesen macht Aushänge bekannt, und auch dann nicht automatisch verfügbar. Das ist eine Wissensgrenze für jede Oberfläche. Der Prototyp zeigt nur das zuletzt gelesene Brett (board.shown).",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-407",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-408",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-409",
+    "ui_relevant": "teilweise",
+    "bewertung": "beibehalten",
+    "bereiche": [
+     "rahmen",
+     "erzaehlung",
+     "revision"
+    ],
+    "grenze": "Die Oberfläche zeigt Mechanik nur aus Engine-Buchungen und überlässt Szenen, Details und gewöhnliche Weltfolgen der Erzählung; sie simuliert keine lückenlose Raum- oder Bewegungswelt.",
+    "begruendung": "Die Architektur trennt Engine (Mechanik, Besitz, Zeit, Fortschritt) und Erzähler (Szenen, Begegnungen, NPC-Initiative). Der Bericht übernimmt das als 'Die Engine bucht, die Bühne spielt ab, der Erzähler spricht'. Gelegentliche Reswipes sind akzeptiert; die Revisionsbedienung muss sie leicht machen.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-410",
+    "ui_relevant": "teilweise",
+    "bewertung": "beibehalten",
+    "bereiche": [
+     "reise_atlas",
+     "personen",
+     "rahmen"
+    ],
+    "grenze": "Tresen, Tische, Lichtungen und ähnliche Standpunkte sind höchstens Bildpositionen, nie eigene Orte im Atlas; Zugehörigkeit zu einem Ort zeigt keine Anwesenheit.",
+    "begruendung": "Gewöhnliche lokale Standpunkte brauchen keine Orts-ID, Elternbeziehung oder Ankunftsbuchung; Ziel ist Rückbau. Hotspots wie 'Tresen' und 'feste Bühnenanker für Lore-Orte' (Bericht 4.6, 7.2) sind nur zulässig, wenn sie keine neuen Mikro-Orte schaffen. Das Personenbuch des Prototyps zeigt 'hier' nur aus scene.present.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-411",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-412",
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "bereiche": [
+     "reise_atlas"
+    ],
+    "grenze": "Bei offener Reise zeigt die Oberfläche die Ankunft erst mit der Buchung im Weltabgleich, weil ein erzählter Halt sie verhindern kann; vorab gebucht ist nur eine ausdrücklich gekoppelte Handlungsfolge.",
+    "begruendung": "Wahl 2 B: offene Reise mit Standardankunft und erzähltem Halt, gekoppelte Folgen mechanisch vorab. Der Schwellenzustand im Bericht (4.4) passt dazu. Die Rückfalloption in E20 würde dieses Modell ändern (siehe Konflikt).",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-413",
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "bereiche": [
+     "handel",
+     "gilde_quest"
+    ],
+    "grenze": "Der Kontor rundet keine Preise und bietet kein Gebot an, das die Engine nicht darstellen kann; Gebühren einer Einrichtung erscheinen als deren Leistung.",
+    "begruendung": "Nicht darstellbare Gebote werden zum Gegenangebot, und eine Reparatur erweitert nie den Preiswillen. Das bucht die Engine. Die Oberfläche darf es nicht durch eigene Rundung oder freie Preisfelder umgehen.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-414",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-415",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-418",
+    "ui_relevant": "teilweise",
+    "bewertung": "beibehalten_im_neuen_rahmen",
+    "bereiche": [
+     "gilde_quest",
+     "buecher"
+    ],
+    "grenze": "Das Auftragsbuch nennt Zählregel (Familie, Gebiet) und Fortschritt so, wie die Engine sie liefert; es zählt nicht selbst.",
+    "begruendung": "Welche Tiere zählen, ist Engine-Regel. Seit dem Mechanik-Naturtest nennen Brett, Schreibergespräch und HUD die Zählregel. In einer neuen Oberfläche wandert diese Anzeige ins Auftragsbuch.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-419",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-420",
+    "ui_relevant": "teilweise",
+    "bewertung": "beibehalten_im_neuen_rahmen",
+    "bereiche": [
+     "gilde_quest",
+     "reise_atlas"
+    ],
+    "grenze": "Das Gebiet einer Säuberung erscheint so, wie es im Vertrag steht; der Atlas zeigt Jagdgründe nur als bekannte Ziele aus der Engine.",
+    "begruendung": "Allgemeine Säuberungen zählen im ganzen Umland; das Gebiet steht mit der Zählregel im Vertrag. Die Oberfläche übernimmt diese Angabe und erfindet keine eigene Gebietsgrenze.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-422",
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "bereiche": [
+     "buecher",
+     "rahmen"
+    ],
+    "grenze": "Gebrauch an Ort und Stelle erscheint nicht im Inventar; die Oberfläche zeigt keine Leih- oder Besitzanzeige für fremde Dinge.",
+    "begruendung": "Benutzen ist kein Erwerb ('USES HERE'), und es gibt keine Besitz- oder Leihsimulation. Die Oberfläche zeigt nur gebuchten Besitz. Der Prototyp zeigt Bodendinge und Merkmale ohne Besitzaktion.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-423",
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "bereiche": [
+     "reise_atlas"
+    ],
+    "grenze": "Die Reisebühne fragt den Spieler nicht nach der Ankunft und zeigt einen neuen Ort erst, wenn die Engine ihn angelegt hat.",
+    "begruendung": "Die Engine legt neue gewöhnliche Ziele an und bucht die Standardankunft; Variante C ('Spieler fragen') ist verworfen. Eine Oberfläche darf diese Rückfrage nicht als Bestätigungsdialog wieder einführen.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-424",
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "bereiche": [
+     "reise_atlas"
+    ],
+    "grenze": "Der Atlas zeigt Reisezeit nur als Engine-Pauschale (15/60 min) ohne Entfernung; er führt keine Entfernungsklassen oder Reisedauern ein.",
+    "begruendung": "Die Pauschalen bleiben, neue Entfernungsklassen (Variante B, 15/60/240) sind verworfen, 'keine Atlasarbeit'. Der Prototyp zeigt nach X8 'Pauschale 60 min' ohne Distanz. Eine gemalte Karte mit Reisedauern wäre eine neue Mechanikentscheidung.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-427",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-428",
+    "ui_relevant": "teilweise",
+    "bewertung": "beibehalten_im_neuen_rahmen",
+    "bereiche": [
+     "gilde_quest",
+     "handel"
+    ],
+    "grenze": "Die Gebühr erscheint erst, wenn sie im Spiel genannt wurde; eine Registrierungskarte gibt es nur bei unklarer Zustimmung, Plakette und Rang nur aus der Engine.",
+    "begruendung": "Klare Zustimmung meldet direkt an, sonst kommt die Registrierungskarte (#pay <id>). Die Karte ist ein Bedienelement und wandert in den neuen Rahmen. Die Gebühr wird nie als Wissen unterstellt.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-429",
+    "ui_relevant": "teilweise",
+    "bewertung": "beibehalten",
+    "bereiche": [
+     "handel"
+    ],
+    "grenze": "Der Kontor zeigt nur das aktuelle Angebot; ein neuer Preis ersetzt das alte und braucht eine neue Annahme; ein Siegel heißt 'jetzt annehmbar', nicht 'Preis garantiert'.",
+    "begruendung": "Händler dürfen Angebot und Preis ändern; geschützt ist nur der angenommene Kauf, ohne ungefragte höhere Abbuchung. 'Kreide und Siegel' (Bericht 4.4) passt, solange das Siegel mit einem neuen Angebot verschwindet. Der Prototyp prüft jede Annahme über tradeDraft.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-431",
+    "ui_relevant": "teilweise",
+    "bewertung": "beibehalten_im_neuen_rahmen",
+    "bereiche": [
+     "gilde_quest",
+     "buecher"
+    ],
+    "grenze": "Das Auftragsbuch nennt den Verlustort nur als Hinweis ('ein Fund anderswo zählt auch') und zeigt eine bloße Erwähnung nicht als Fund.",
+    "begruendung": "Bei Bergungen zählt der Gegenstand, nicht der Ort; die Engine zeigt dazu 'verloren bei: X; ein Fund anderswo zählt auch'. Diese Anzeige wandert ins Auftragsbuch. Neue Bergungen sind derzeit pausiert (ENT-442).",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-432",
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "bereiche": [
+     "personen",
+     "reise_atlas"
+    ],
+    "grenze": "Personenbuch und Atlas zeigen Identitäten so, wie die Engine sie führt; sie führen keine eigene Zusammenführung nach Namen ein.",
+    "begruendung": "Harmlose Dubletten sind akzeptiert, eine neue Identitätsarchitektur ist ausgeschlossen. Eine Namens-Deduplizierung in der Oberfläche wäre genau das. Der Prototyp liest Personen aus den Engine-Modellen.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-434",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-435",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-436",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-437",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-438",
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "bereiche": [
+     "handel"
+    ],
+    "grenze": "Der Kontor zeigt bei gewöhnlichen Stückwaren keinen Lagerbestand; eine Mengengrenze erscheint nur, wenn die Engine sie liefert.",
+    "begruendung": "Gewöhnliche Stückwaren gelten als ausreichend vorhanden; nur Einzelstücke und ausdrücklich begrenzter Vorrat sind begrenzt, ohne Warenwirtschaft. Noch nicht umgesetzt. Der Prototyp nimmt die Höchstmenge aus offerRows und blendet Werte über 99 aus; das bleibt richtig, wenn die Engine die Regel umsetzt.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-439",
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "bereiche": [
+     "handel",
+     "buecher"
+    ],
+    "grenze": "Ein Listenpreis darf höchstens als Orientierung erscheinen, nie als kaufbares Angebot oder als Maßstab für einen 'fairen' Händlerpreis.",
+    "begruendung": "Der Listenpreis ersetzt einen glaubwürdigen Händlerpreis nicht. Eine Preisvergleichsanzeige würde ihn zur Regel machen. Der Prototyp zeigt keinen Listenpreis.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-440",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-441",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-442",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-443",
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "bereiche": [
+     "erzaehlung",
+     "gilde_quest"
+    ],
+    "grenze": "Bei gewöhnlicher Jagd zeigt die Oberfläche keinen Würfel, keinen Spurfortschritt und keine Fundchance; Spur und Fund stehen in der Erzählung.",
+    "begruendung": "Eine gewöhnliche Jagd würfelt nicht; der Erzähler zeigt Fund, Spur oder Begegnung. Ein neues Spuren-, Fortschritts-, Spawn- oder Würfelsystem ist ausgeschlossen. Eine Jagdleiste wäre Scheinmechanik.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-444",
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "bereiche": [
+     "kampfbuehne",
+     "buecher"
+    ],
+    "grenze": "Initiative erscheint nur als Engine-Wert (initiativeOf); die Oberfläche rechnet sie nicht selbst.",
+    "begruendung": "Die Formel steht in derived.js und content/rules.json und gilt im HUD (#status, Charakter). Eine eigene Formel in der Oberfläche würde bei der nächsten Änderung abweichen. Der Prototyp zeigt die Reihenfolge nur aus der Engine.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-445",
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "bereiche": [
+     "erstellung",
+     "buecher",
+     "aufstieg"
+    ],
+    "grenze": "Texte zu Werten und Fertigkeiten kommen aus der Engine; die Oberfläche behauptet nicht, PER fließe nie in Schaden ein.",
+    "begruendung": "PER skaliert jetzt präzise und Fernkampfangriffe; die alte Aussage 'PER fließt nicht in Schadensformeln ein' gilt nicht mehr. Erstellung, Charakterbuch und Aufstiegsvorschau müssen Engine-Texte und deriveCharacter nutzen; der Prototyp tut das.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-446",
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "bereiche": [
+     "erzaehlung",
+     "dungeon",
+     "rahmen"
+    ],
+    "grenze": "Für gewöhnliche Suche, Jagd und Fährte zeigt die Oberfläche keinen Würfel, keine Fundchance und keine Spurleiste. Eine echte PER-Probe erscheint nur, wenn die Engine sie bucht. Die Oberfläche verstärkt sie nicht, etwa durch Würfelchoreografie vor der Erzählung.",
+    "begruendung": "Gewöhnliche Suche, Jagd und Fährte gehören dem Erzähler; gewürfelt wird nur für wirklich Verborgenes. Die Entscheidung nennt das Restrisiko, dass eine sichtbare Probe Verborgenes verrät. Bühne und Zugkarte dürfen das nicht verstärken, etwa durch Würfelchoreografie im Vorlauf.",
+    "_batch": 6,
+    "_vermerk": [
+     "[korrigiert] Die Entscheidung nennt das Verraten durch eine sichtbare Probe als bekanntes und hingenommenes Restrisiko. Sie verbietet die Anzeige der gebuchten Probe nicht. „Muss bei eingeklappter Erzählung erreichbar bleiben“ ist eine Designempfehlung, keine Grenze aus der Entscheidung."
+    ]
+   },
+   {
+    "id": "ENT-448",
+    "ui_relevant": "ja",
+    "bewertung": "beibehalten_im_neuen_rahmen",
+    "bereiche": [
+     "kampfbuehne",
+     "party"
+    ],
+    "grenze": "Die Kampfbühne verlangt für Annäherung und Zurückweichen kein Ziel, ihre Vorschau muss der Ausführung gleichen, und Sprint vor Kampfbeginn gibt es nur bei taktischen Zielen, nie für Reisen.",
+    "begruendung": "E1 = B legt Bedienregeln fest: Annäherung ohne Pflichtziel, Vorschau gleich Ausführung, Fläche mit Annäherung ohne Fokus, Begleiter auf Alarics Seite. Laut Register ist das im Experimentstand umgesetzt, aber nicht ins Produkt übernommen. Die Prototyp-Engine .289 enthält es: availableActions bietet Annäherung und Zurückweichen ohne Pflichtziel und Sprint auch vor Kampfbeginn (User29 P01/P04, action_input.js). Der Prototyp verlangt für Bewegung kein Ziel. Die Klick-Zielwahl darf daraus keinen Zielzwang machen.",
+    "_batch": 6,
+    "_vermerk": [
+     "[korrigiert] „Noch nicht umgesetzt“ ist falsch für die Engine, auf der der Prototyp läuft. Das Feld „seit“ der Entscheidung nennt die Umsetzung selbst."
+    ]
+   },
+   {
+    "id": "ENT-449",
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "bereiche": [
+     "kampfbuehne",
+     "party",
+     "personen"
+    ],
+    "grenze": "Ein helfender NPC erscheint als Verbündeter nur nach Engine-Buchung und nicht im Party-Flügel; eine Bitte um Hilfe nimmt seine Zustimmung nicht vorweg.",
+    "begruendung": "Kampfhilfe entsteht durch Bitte mit eigener NPC-Entscheidung oder durch belegte eigene Tat, ohne dauerhafte Party. Freundlichkeit oder Anwesenheit ist keine Hilfe. Der Rahmen, der den Party-Flügel 'beim ersten Begleiter' aufbaut (Bericht 4.4), darf ihn für einen Helfer nicht öffnen.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-450",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-451",
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "bereiche": [
+     "rast",
+     "reise_atlas"
+    ],
+    "grenze": "Eine Rastvorschau zeigt Erholung nur über die Engine-Formel, nie mit fest eingebauten Raten.",
+    "begruendung": "Die Raten ändern sich (Rast-STA 25 → 50 %/h, Reise-STA 10 %/h). Der Bericht schlägt eine Vorschau 'mit derselben Formel wie die Erholung' vor (7.2); das passt. In .289 stehen die neuen Werte schon in content/rules.json (sta 50, travel_sta_pct 10), der Register-Umsetzungsstand 'nicht umgesetzt' wirkt veraltet.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-453",
+    "ui_relevant": "teilweise",
+    "bewertung": "beibehalten_im_neuen_rahmen",
+    "bereiche": [
+     "gilde_quest",
+     "party"
+    ],
+    "grenze": "Die Abrechnung zeigt Gesamtlohn, eigene Auszahlung, Begleiterauszahlungen und verwahrte Anteile aus der Engine; ein verwahrter Anteil erscheint nicht als Schuld Alarics.",
+    "begruendung": "Die Entscheidung legt fest, was die Abrechnung zeigt. In einer neuen Oberfläche gehört sie zur Abgabe im Auftragsbuch oder zur Gildenbühne.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-454",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-455",
+    "ui_relevant": "ja",
+    "bewertung": "beibehalten",
+    "bereiche": [
+     "kampfbuehne"
+    ],
+    "grenze": "Im Solokampf zeigt die Kampfbühne nur Bänder relativ zu Alaric; sie behauptet keine Paarabstände, und jede Figur steht sichtbar in ihrem eigenen Band.",
+    "begruendung": "P03 bleibt wegen hohem Aufwand und Regressionsrisiko zurückgestellt, ENT-307 gilt. Der Bericht rät ausdrücklich ab, P03 für eine schönere Bühne vorzuziehen (7.5). Die Partylinie bleibt Kämpfen mit Party oder Helfer vorbehalten.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-456",
+    "ui_relevant": "teilweise",
+    "bewertung": "beibehalten_im_neuen_rahmen",
+    "bereiche": [
+     "handel",
+     "eingabe"
+    ],
+    "grenze": "Der Kontor zeigt Gebote derselben Antwort als Alternativen, die man nicht zusammen annehmen kann; nur eine ausdrückliche Annahme bucht, bei mehreren passenden Angeboten kommt eine Rückfrage.",
+    "begruendung": "A3 vereinfacht den Handel: Alternativen bestehen nebeneinander, Preis allein ist nie Zustimmung, Gebote auf verkaufte Waren schließen. Ein späterer Warenkorb (Bericht 4.6, 7.2) darf Alternativen nicht addieren. Der Prototyp nimmt je Angebot einzeln an.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-457",
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "bereiche": [
+     "kampfbuehne",
+     "rahmen"
+    ],
+    "grenze": "Eine bedrohliche Gruppe erscheint als einzelne Figuren mit Engine-ID, nie als Sammelfigur; eine Menge ohne Bedrohung bleibt Kulisse ohne Klickfläche, und Bedrohung allein zeigt keinen begonnenen Kampf.",
+    "begruendung": "Die Engine macht aus einer bedrohlichen Gruppe einzelne Gegner; Menge ohne Bedrohung bleibt Szenenfarbe. Das passt zum Bühnengesetz 'Nur was leuchtet, existiert' (Bericht 4.2). Der Prototyp zeigt Gegner einzeln und trennt Kampfvorbereitung vom Kampf.",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-458",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-460",
+    "ui_relevant": "teilweise",
+    "bewertung": "ausserhalb_ui",
+    "bereiche": [
+     "kampfbuehne",
+     "bild_ton"
+    ],
+    "grenze": "Die Oberfläche zeigt keine Anteile oder Chancen für stärkere Gegner und verrät eine stärkere Variante nicht über Figur, Größe oder Farbe.",
+    "begruendung": "Stärkere Tiere entstehen aus der Populationsvariation, nie garantiert; hunt_pct und sought_pct sind ausdrücklich keine Balanceaussage. Der Prototyp wählt Figuren nur nach dem angezeigten Namen, nie nach Anker oder Modell (X22, figuren.js figureFor).",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-461",
+    "ui_relevant": "nein",
+    "bewertung": "",
+    "_batch": 6
+   },
+   {
+    "id": "ENT-462",
+    "ui_relevant": "teilweise",
+    "bewertung": "beibehalten",
+    "bereiche": [
+     "rahmen",
+     "aufstieg"
+    ],
+    "grenze": "Der Test-XP-Faktor bleibt eine Erweiterungseinstellung; die Spieloberfläche zeigt ihn nicht und rechnet XP-Anzeigen nicht selbst um.",
+    "begruendung": "Die Entscheidung sagt ausdrücklich 'kein HUD'. XP-Ring und Aufstiegszeremonie zeigen die gebuchten Werte, in denen der Faktor schon steckt.",
+    "_batch": 6
    }
   ],
   "konflikte": [
@@ -10500,7 +11233,9 @@
     "beschreibung": "Der Bericht führt „sichtbare Gegnerabsichten“ als spätere Mechanik für die Kampfbühne. ENT-19 verwirft Gegnerabsichten in jedem Zug. Erlaubt ist nur, starke Angriffe anzukündigen (KAMPF-04). Der Bericht nennt weder ENT-19 noch diese Grenze. So wirkt das wie Absichtssymbole für jeden Zug.",
     "schwere": "mittel",
     "beleg": "4.6: „Paarabstände im Solokampf (P03), sichtbare Gegnerabsichten, Formationen“; 7.2: „Paarabstände im Solokampf (P03), sichtbare Gegnerabsichten“",
-    "_quelle": "Sichtung"
+    "_quelle": "Sichtung",
+    "_urteil": "bestaetigt",
+    "_urteil_grund": "Im Auszug stehen „sichtbare Gegnerabsichten“ ohne Einschränkung als spätere Mechanik. ENT-19 und KAMPF-04 werden an beiden Stellen nicht genannt. Eine Kennzeichnung als Abweichung fehlt. Bei einer Kampfbühne liegt die Lesart „Absichtssymbol je Zug“ nahe. Abschwächend: Der Gesamtbericht nennt die Grenze in 3.1 (Z. 348). Die aktuelle Fassung des Gesamtberichts hat beide Stellen schon korrigiert (Z. 605 und 852). Der Konflikt gilt damit nur noch für den Auszug. Schwere eher gering als mittel."
    },
    {
     "id": "ENT-24",
@@ -10508,7 +11243,9 @@
     "beschreibung": "E20 empfiehlt: Wenn der Schwellenzustand stört, soll als Engine-Frage geprüft werden, ob sichere lokale Wege ihre Ankunft schon im Spielerzug buchen. Das ist eine Vorabbuchung bzw. eine Ankunft vor der Erzählung, und genau das verwirft ENT-24. Als geltende Regel nennt E20 nur FP-03, nicht ENT-24 und auch nicht die Schwelle für eine Wiederaufnahme (mindestens 3 Verluste je 100 GO). Auslöser wäre ein Eindruck am Prototyp statt Messdaten. Die Ausnahme für gekoppelte Wege (ENT-412) deckt einzelne sichere Wege nicht ab. Auch die Standardankunft nach ENT-423 bucht die Engine im Weltabgleich (world.js), also nach der Erzählung.",
     "schwere": "mittel",
     "beleg": "„Erst am Prototyp spüren. Wenn nicht: als Engine-Frage prüfen, ob sichere lokale Wege ihre Ankunft schon im Spielerzug buchen dürfen, nach dem Muster der gekoppelten Wege. Das wäre Mechanik, keine UI“",
-    "_quelle": "Sichtung"
+    "_quelle": "Sichtung",
+    "_urteil": "bestaetigt",
+    "_urteil_grund": "E20 empfiehlt im Auszug, als Engine-Frage zu prüfen, ob sichere lokale Wege ihre Ankunft schon im Spielerzug buchen dürfen. Das ist genau die verworfene Vorabbuchung bzw. Ankunft vor der Erzählung. Als geltende Regel nennt E20 nur FP-03. ENT-24 und die Wiederaufnahmeschwelle (mindestens 3 Verluste je 100 GO) fehlen. „Das wäre Mechanik, keine UI“ ist keine Kennzeichnung als Abweichung. Im Code geprüft: Die Standardankunft nach ENT-423 bucht der Weltabgleich (src/v4/world.js Z. 1595 und 1795). Nur gekoppelte Wege bucht die Engine schon beim Befehl (src/v4/commands.js Z. 637–648, ENT-412). Die Begründung von ENT-134 in Stapel 2 („E20 behandelt … offen“) ist deshalb falsch. Die aktuelle Fassung des Gesamtberichts hat E20 korrigiert (Z. 959)."
    },
    {
     "id": "ENT-39",
@@ -10516,7 +11253,9 @@
     "beschreibung": "Der Haken „ungesehen bleiben“ wird im Modulzustand A.stealth gespeichert und nie zurückgesetzt. Danach geht jeder spätere Aufbruch heimlich los. Das gilt auch für die Liste „Wege von hier“ und für Layout A+, wo kein Haken zu sehen ist. Das wirkt wie ein dauerhafter Schleichschalter, also Dauerstealth aus Sicht des Spielers. Im Produkt hängt der Schalter am gewählten Reiseschritt (action_composer.js Z. 463–466 und 606–611). Die Folge ist gering, weil es nur den Prototyp betrifft. Bei einer Übernahme in das Produkt wäre der Fehler aber echt.",
     "schwere": "gering",
     "beleg": "Z. 8: `const A = AV.Atlas = { zoom: 'reich', sel: null, vb: null, stealth: false };` · Z. 135: `$$('[data-st]', box).forEach((c) => c.onchange = () => { A.stealth = c.checked; });` · Z. 143: `...(A.stealth ? { stealth: true } : {})`",
-    "_quelle": "Sichtung"
+    "_quelle": "Sichtung",
+    "_urteil": "widerlegt",
+    "_urteil_grund": "Im heutigen Code ist der gemeldete Fehler behoben. Die zitierte Zeile mit A.stealth im Aufbruch gibt es nicht mehr. A.go setzt A.stealth bei jedem Aufbruch zurück (Z. 145). Heimlich geht es nur noch über den Parameter (Z. 146). Hotspots (A.goOption, Z. 20) und Layout A+ (varianten.js Z. 47) senden nie stealth. Ein Klick auf einen anderen Ort setzt den Haken zurück (Z. 93, 111, 112). Der Kommentar Z. 141–142 nennt ENT-39. Ein Dauerschleichen gibt es also nicht mehr. Kleiner Rest: A.open (Z. 12–19) und AV.closeOverlay (kern.js Z. 355) setzen den Haken nicht zurück. Wer den Haken setzt, den Atlas ohne Aufbruch schließt und über „Wege“ oder M neu öffnet, bricht aus der Liste „Wege von hier“ (Z. 119, 134) einmal heimlich auf, ohne sichtbaren Haken. Danach ist der Haken weg. Abhilfe: A.stealth in A.open zurücksetzen."
    },
    {
     "id": "K-B3-01",
@@ -10524,7 +11263,9 @@
     "beschreibung": "Der Bericht nennt eine gemalte Karte mit Wegen und Reisedauern als offene Weltmodellfrage. Das Modell ist aber schon festgelegt: Wegstufen statt Kilometer, flexible tatsächliche Dauer, keine universellen Reisezeiten (ENT-199, ENT-220). Feste Reisedauern auf einer Karte widersprechen dem. Der Bericht nennt diese Entscheidungen nicht und markiert die Abweichung nicht. In Bericht 7.5 lehnt er „Distanzen und Ankunftszeiten“ selbst ab, aber nur mit Blick auf die Engine.",
     "schwere": "gering",
     "beleg": "| Atlas als Wissensbuch mit Quellsiegeln | ✓ (`knownPlace`, `travelOptions`) | | Regionalgeografie für eine gemalte Karte mit Wegen und Reisedauern |",
-    "_quelle": "Sichtung"
+    "_quelle": "Sichtung",
+    "_urteil": "widerlegt",
+    "_urteil_grund": "Die Stelle schlägt keine festen Reisedauern vor. Sie steht in der Spalte für offene Mechanik- oder Weltmodellfragen. 7.5 lehnt „Distanzen und Ankunftszeiten“ auf dem Atlas selbst ab. ENT-199 und ENT-220 legen nur die Richtung fest (Wegstufen statt Kilometer, keine universellen Reisezeiten). Die Geometrie bleibt offen (ENT-289), und Wegstufen sind in .289 nicht gebaut. Eine gemalte Karte braucht also wirklich noch eine Entscheidung. Nur das Wort „Reisedauern“ ist ungenau; richtig wäre „Wegstufen“. Der aktuelle Bericht (Stand 07:48, Z. 858) schreibt das bereits so."
    },
    {
     "id": "ENT-278",
@@ -10532,7 +11273,9 @@
     "beschreibung": "Der Bericht übernimmt eine „Rang-Insignie“ an Alarics Figur, die in jeder Szene sichtbar ist. Er sagt nicht, welcher Rang gemeint ist. Der Visionsentwurf V3, aus dem die Idee stammt, meint Insignien für F, E und folgende, also den Machtrang. ENT-278 trennt Gilden- und Machtrang. Das einzige festgelegte Rangabzeichen der Welt, die Plakette, trägt nur Kerben je Gildenrang und nie den Machtrang. Ein sichtbares Weltabzeichen für den Machtrang ist nicht als Abweichung markiert. Zu klären: Insignie nur als Gildenplakette mit Kerben, oder Machtrang nur als Systemanzeige statt als Abzeichen an der Figur. Strenggenommen regelt ENT-278 nur die Plakette, deshalb ist die Schwere gering.",
     "schwere": "gering",
     "beleg": "Bericht 4.4: „Kostüm als Laufbahn: Klasse, Rang-Insignie und angelegte Ausrüstung als Ebenen an Alarics Figur, nur aus gebuchter Klasse und `item.equipped`“. Quelle V3 (einer Arbeitsdatei Z. 382 und 385): „Rang-Insignien F, E und folgende.“ / „bekommt Alarics Puppe die Kostümebene der neuen Klasse und die neue Rang-Insignie. Ab dann sieht man das in jeder Szene“. ENT-278: „Kein Machtrang auf der Plakette.“",
-    "_quelle": "Sichtung"
+    "_quelle": "Sichtung",
+    "_urteil": "unklar",
+    "_urteil_grund": "ENT-278 regelt nur die Plakette: kein Machtrang darauf. Ein Abzeichen an der Figur ist nicht die Plakette. Der Bericht sagt nicht, welcher Rang gemeint ist. Die Quelle V3 meint den Machtrang („Rang-Insignien F, E und folgende“, geprüft in lebendige-2d-welt.txt Z. 382 und 385). Das widerspräche dem Sinn von ENT-278 und ENT-187, ist aber nicht ausdrücklich ausgeschlossen. Der aktuelle Bericht hat die Frage geklärt: Rangzeichen nur als Gildenplakette, der Machtrang bleibt Systemanzeige."
    },
    {
     "id": "K-B5-01",
@@ -10540,7 +11283,9 @@
     "beschreibung": "Die Kampfbühne setzt bei jeder Flucht together:true, sobald Alaric eine Party hat. Die Engine bietet „Flucht (ganzer Zug)“ und „Gemeinsamer Rückzug“ getrennt an. Im Prototyp wird die Einzelflucht still zum Gruppenrückzug. Ist kein Gefährte im Kampf (keine Linie), lehnt validateActionSelection die Flucht ganz ab. Die Oberfläche ändert damit, welche bestehende Fluchtregel gilt. Das ist nicht als Abweichung markiert.",
     "schwere": "gering",
     "beleg": "kampf.js: K.sel = { ...rest, ...(a.kind === 'flee' && (AV.view.status?.party || []).length ? { together: true } : {}) }; Engine: actions.push({key:'flee:group',kind:'flee',together:true,label:'Gemeinsamer Rückzug'}); actions.push({key:'flee',kind:'flee',label:'Flucht (ganzer Zug)'})",
-    "_quelle": "Sichtung"
+    "_quelle": "Sichtung",
+    "_urteil": "widerlegt",
+    "_urteil_grund": "Der Befund stimmte für den gesichteten Stand. Commit 12b84da6 hat together:true entfernt. Die Bühne übernimmt jetzt genau die gewählte Engine-Aktion. Damit ist auch die Ablehnung ohne Linie weg. Ein Rest bleibt in der Hotbar. Er ist als neuer Konflikt N-B56-02 gemeldet."
    },
    {
     "id": "K-B5-02",
@@ -10548,7 +11293,9 @@
     "beschreibung": "Der linke Flügel zeigt freie Punkte in jedem Modus, auch im Kampf. Die Verteilfläche öffnet ohne Kampfprüfung; das Feld calm aus growthModel wird im Prototyp nirgends gelesen. „Verteilen“ sendet dann #assign, das die Engine im Kampf ablehnt. ENT-356 hält fest: Attributverteilung im Kampf bleibt gesperrt (ENT-357). Das ist ein eigener Punkt neben der bekannten ENT-40-Abweichung (Verteilfläche an sich).",
     "schwere": "gering",
     "beleg": "kern.js: const free = g.free ? `<button class=\"btn small\" data-open=\"aufstieg\">✦ ${g.free} freie Punkte</button>` : ''; aufstieg.js: if (!g.free && !(g.offers || []).length) { … return; } U.draw(); (keine Prüfung auf Kampf); Engine: „NOT APPLIED — not during a fight. Stat Points are assigned once the fight is over“",
-    "_quelle": "Sichtung"
+    "_quelle": "Sichtung",
+    "_urteil": "widerlegt",
+    "_urteil_grund": "Der Befund stimmte für den gesichteten Stand. Seit Commit 12b84da6 liest der Prototyp growthModel.calm. Im Kampf ist der Punkte-Knopf gesperrt, und die Verteilfläche öffnet nicht. Offen bleibt nur die bekannte, offen markierte ENT-40-Abweichung (Verteilfläche an sich)."
    },
    {
     "id": "K-B5-03",
@@ -10556,9 +11303,678 @@
     "beschreibung": "Der Bericht will Namen in der Prosa zu Links und zu Zielchips mit ID machen. Er sagt nicht, wie ein Name im Text einer bestimmten ID zugeordnet wird. Eine Zuordnung über den Namenstext ist Namensgleichheit. Bei Namensvettern oder mehreren gleichnamigen Gegnern und Stücken setzt sie ein falsches Ziel, das dann gebucht wird. ENT-333 verlangt belegte Identität statt Namensgleichheit. Nicht gebaut und nicht als Abweichung markiert.",
     "schwere": "gering",
     "beleg": "„Zeigen statt Tippen: Klick auf Figur, Namen oder Requisit setzt einen Zielchip mit ID im bestehenden Muster „(Target: …)““; „Name ↔ Figur: Hover über einen Namen in der Prosa lässt die Figur aufleuchten“; „Namen, Orte und Gegenstände aus Spielerwissen werden zu Stichwort-Links (ST-MessageFormatter).“",
-    "_quelle": "Sichtung"
+    "_quelle": "Sichtung",
+    "_urteil": "bestaetigt",
+    "_urteil_grund": "Die Quelle schlägt Namenslinks und Zielchips mit ID aus der Prosa vor. Eine Identitätsregel fehlt, und eine Abweichung ist nicht markiert. ENT-333 verlangt belegte Identität statt Namensgleichheit. ENT-378 und ENT-323 schließen Namenswissen aus der Identitätsauflösung aus. Der neuere Repo-Bericht hat die Grenze inzwischen ergänzt (Z. 597: Link nur, wenn der Name genau einer ID gehört). Die gelieferte Berichtsfassung enthält sie nicht."
+   },
+   {
+    "id": "ENT-412",
+    "stelle": "Bericht 8.2, Zeile E20 (Reise-Schwellenzustand)",
+    "beschreibung": "E20 schlägt als Rückfall vor, die Ankunft sicherer lokaler Wege schon im Spielerzug zu buchen, 'nach dem Muster der gekoppelten Wege'. ENT-412 behält die Vorabbuchung ausdrücklich gewählten gekoppelten Folgen vor. Offene Reisen haben Standardankunft und erzählten Halt; eine vorgebuchte Ankunft nähme dem Erzähler den Halt. E20 nennt das 'Mechanik, keine UI', aber nicht ENT-412 (oder den verworfenen ENT-24) als berührte Entscheidung.",
+    "schwere": "gering",
+    "beleg": "„Wenn nicht: als Engine-Frage prüfen, ob sichere lokale Wege ihre Ankunft schon im Spielerzug buchen dürfen, nach dem Muster der gekoppelten Wege. Das wäre Mechanik, keine UI“ – ENT-412: „offene Reise mit Standardankunft und erzähltem Halt; gekoppelte ausdrücklich gewählte Handlungsfolge mechanisch vorab“",
+    "_quelle": "Sichtung",
+    "_urteil": "bestaetigt",
+    "_urteil_grund": "E20 schlägt als Rückfall vor, die Ankunft sicherer lokaler Wege schon im Spielerzug zu buchen. Das berührt ENT-412. Wichtiger noch: Es ist der Kern des verworfenen ENT-24 („Engine bucht zuerst … Ankunft vor Erzählung“). Die Spalte „Heute gilt“ nennt nur FP-03. „Das wäre Mechanik, keine UI“ ist keine Kennzeichnung als Abweichung. Weil eine verworfene Entscheidung betroffen ist, wiegt der Konflikt eher mittel als gering. Im Repo-Bericht ist E20 inzwischen korrigiert (Z. 959 nennt ENT-24 und ENT-412)."
+   },
+   {
+    "id": "ENT-424",
+    "stelle": "Bericht 7.2, Zeile 'Atlas als Wissensbuch mit Quellsiegeln' (Spalte 'neue Mechanik'); ähnlich 4.6, Zeile Reise",
+    "beschreibung": "Der Bericht führt eine Karte mit Reisedauern als späteren Baustein. ENT-424 hat neue Entfernungsklassen (Variante B, 15/60/240) verworfen und 'keine Atlasarbeit' festgelegt. Die Spalte verlangt zwar eine neue Entscheidung, und 7.5 rät von Distanzen ab, aber die verworfene Variante wird nicht genannt.",
+    "schwere": "gering",
+    "beleg": "7.2: „Regionalgeografie für eine gemalte Karte mit Wegen und Reisedauern“ – ENT-424: „keine neuen Entfernungsklassen, keine Atlasarbeit … Verworfen: Claude-Empfehlung B (Klassen 15/60/240)“",
+    "_quelle": "Sichtung",
+    "_urteil": "bestaetigt",
+    "_urteil_grund": "Die Quelle nennt eine gemalte Karte „mit Wegen und Reisedauern“ als späteren Baustein. Die Spalte „neue Mechanik“ verlangt zwar eine Entscheidung. Sie nennt aber weder ENT-424 (keine neuen Entfernungsklassen, keine Atlasarbeit) noch ENT-220 (keine universellen Reisezeiten). Kapitel 7.5 desselben Berichts rät von Reisedauern ab (Z. 399). Der Bericht widerspricht sich also selbst. Schwere gering. Im Repo-Bericht korrigiert (Z. 858: „keine festen Reisedauern auf der Karte (ENT-220)“)."
+   },
+   {
+    "id": "ENT-455",
+    "stelle": "prototypen/js/kampf.js, Zeilen 102–107 (positions) mit Zeile 11 (X) und Zeile 138 (Bahnzellen)",
+    "beschreibung": "Laut Kommentar staffelt der Code Figuren eines Bands 'nicht entlang der Distanzachse'. Tatsächlich verschiebt er sie auf der x-Achse um bis zu 16,5 Punkte bei 20 Punkten Bandabstand. Bei vier Goblins im Nahkampfband (Szene 'Kampf, Runde 2') steht der vierte bei x = 41, also über der Bahnzelle 'kurz' (40–60; fünf gleich breite Zellen). Die Bühne zeigt so eine Lage, die die Engine im Solokampf nicht kennt (ENT-307 gilt, P03 zurückgestellt).",
+    "schwere": "gering",
+    "beleg": "// Gleichstand im selben Band: in die Tiefe staffeln …, nicht entlang der Distanzachse.\nconst dx = (col - (cols - 1) / 2) * 11 + (row ? 5.5 : 0);\npos[f.id] = { x: AV.ax((X[band] ?? 70) + dx), … }  // X = { pc: 10, ENGAGED: 30, SHORT: 50, … }; css: #lane .cell { flex: 1; }",
+    "_quelle": "Sichtung",
+    "_urteil": "widerlegt",
+    "_urteil_grund": "Der Befund stimmte für den gesichteten Stand (Versatz bis 16,5 Punkte, vierter Goblin bei x = 41). Im aktuellen Arbeitsbaum ist er behoben, aber noch nicht committet. Der Seitenversatz ist jetzt auf ±7,5 der 20 Punkte breiten Bandzelle begrenzt. Jede Figur bleibt sichtbar in ihrem Band. Vor einem Commit sollte das Bild 05/06 neu geprüft werden."
+   },
+   {
+    "id": "ENT-446",
+    "stelle": "Bericht 4.5 (erster Punkt) und 4.4 ('Überflieger'); Designschalter 'nur Zugkarte' in prototypen/js/kern.js Zeile 375",
+    "beschreibung": "Laut Bericht muss man die Erzählung nicht lesen, um zu wissen, was gilt, und die Spalte soll einklappbar werden, weil 'Erzählung aus' gut trug. Nach ENT-446 und ENT-443 gehören gewöhnliche Suche, Jagd und Fährte dem Erzähler. Die Zugkarte zeigt dafür keine Probe mehr (turn_changes.js überspringt würfellose Suchen), Spur und Fund stehen nur in der Prosa. Im Modus 'nur Zugkarte' oder 'Überflieger' gehen sie verloren. Der Bericht nennt diese Grenze nicht.",
+    "schwere": "gering",
+    "beleg": "4.5: „Die Prosa trägt Stimmung, Deutung, Stimmen, Gerüche. Man muss sie nicht lesen, um zu wissen, was gilt.“ – ENT-446: „Gewöhnliche Suchen, Jagden, Erkundung und Fährtenverfolgung gehören dem Erzähler“ – kern.js: narr: [… ['aus', 'nur Zugkarte']]",
+    "_quelle": "Sichtung",
+    "_urteil": "widerlegt",
+    "_urteil_grund": "Als Entscheidungskonflikt trägt der Befund nicht. ENT-446 verteilt die Suche zwischen Erzähler und Engine. Sie regelt nicht, ob die Erzählung einklappbar sein darf. Mechanische Folgen (Beute, Begegnung, Auftragsfortschritt) bucht die Engine weiter, und Zugkarte und Bücher zeigen sie. Der Satz in 4.5 ist aber zu absolut und sollte eingeschränkt werden. Das ist ein Designhinweis. Der Prototyp nennt ihn inzwischen im Designschalter (kern.js Z. 392, nicht committet)."
+   },
+   {
+    "id": "ENT-144",
+    "stelle": "prototypen/js/kern.js Z. 201, 205, 268; js/handel.js Z. 26; werkzeuge/views.mjs Z. 128; Bericht 4.4 (bericht_kontext.md Z. 59) und 6.4 (Z. 289)",
+    "beschreibung": "Rechter Flügel, Szenenfiguren und Handelsfenster lesen den Beruf aus peopleModel. peopleModel nimmt den ersten Beruf ohne Sichtbarkeitsprüfung (src/ui/model/people.js Z. 37). Nur das Personenbuch nutzt die strenge Regel (views.mjs Z. 100, wie hint_slot.js Z. 234). So zeigt der Prototyp in der Szene einen geheimen oder Alaric unbekannten Beruf als Text. Danach wählt er auch die Silhouette (figureFor nach label und role). Der Bericht behauptet das Gegenteil: Die Rollen der Figuren kämen nach der strengen Regel. Das verletzt die Grenze von ENT-144 (strenge Sichtbarkeitsregel für den Beruf) und die Trennung von Spielerwissen (ENT-74). Kapitel 7.4 nennt dasselbe Leck nur für das Produkt, nicht für den eigenen Prototyp.",
+    "schwere": "mittel",
+    "beleg": "people.js Z. 37: `role: e.kind === 'npc' ? truth(s, id, 'occupation')[0]?.o || null : null` · views.mjs Z. 128: `people: safe(() => E.peopleModel(s, content), [])` · kern.js Z. 201: `const meta = [p.role, p.band, …]` · Bericht Z. 59: „Die Rollen der Figuren kommen nach der strengen Regel aus `hint_slot.js`“; Z. 289: „Rollen nach der strengen Regel aus `hint_slot.js`“",
+    "_quelle": "Prüfer",
+    "_urteil": "vom Prüfer gemeldet"
+   },
+   {
+    "id": "ENT-143",
+    "stelle": "prototypen/js/kampf.js Z. 142; css/proto.css Z. 212; werkzeuge/views.mjs Z. 45",
+    "beschreibung": "Die Zugleiste markiert jeden Kämpfer außer Alaric als Gegner (rote Umrandung). Das gilt auch für Gefährten und Verbündete im Partykampf. Die Figuren selbst nutzen richtig die Kampfseite (Z. 126: f.side). In der Zugleiste folgt die Feindmarkierung also nicht der mechanischen Kampfseite. Betroffen sind ENT-143 und der Party-Flügel (ENT-32). Nur Prototyp. Abhilfe: die Seite in order mitliefern.",
+    "schwere": "gering",
+    "beleg": "kampf.js Z. 142: `<span class=\"ini ${o.current ? 'cur' : ''} ${o.id !== 'pc' ? 'hostile' : ''}\">` · proto.css Z. 212: `.init .ini.hostile { border-color: rgba(201,88,76,.5); }` · views.mjs Z. 45: order nur mit id, label, current",
+    "_quelle": "Prüfer",
+    "_urteil": "vom Prüfer gemeldet"
+   },
+   {
+    "id": "ENT-29",
+    "stelle": "prototypen/js/kampf.js Z. 309–325; Bericht 6.3 (bericht_kontext.md Z. 263) und 4.4 (Z. 54)",
+    "beschreibung": "Nach einem gewonnenen Kampf bleibt die Bühne im Kampfmodus mit der Siegkarte. Zurück zu Szene, Handel, Brett, Rast und Personenaktionen geht es nur über den Knopf „Weiter“. Andere Aktionen lösen die Karte nicht. Das ist ein Pflichtklick nach jedem Sieg, also eine Pflicht-Fortsetzung in Oberflächenform. Kanon §10 schließt Pflicht-Continues aus. Der Bericht nennt für Sieg/Niederlage „Klickaufwand 0“ und will die Bühne nur „bis zur nächsten Spieleraktion“ halten. Nur Prototyp.",
+    "schwere": "gering",
+    "beleg": "kampf.js Z. 321–323: `<button class=\"btn\" id=\"vgo\">Weiter</button>` … `$('#vgo').onclick = () => { v.remove(); K.leave(); };` · Bericht Z. 263: „Sieg/Niederlage | hoch | gut | gut | 0 | gebucht“ · Z. 54: „Ein beendeter Kampf hält die Bühne bis zur nächsten Spieleraktion.“",
+    "_quelle": "Prüfer",
+    "_urteil": "vom Prüfer gemeldet"
+   },
+   {
+    "id": "ENT-51",
+    "stelle": "bericht_kontext.md Z. 97 (4.5) und Z. 426 (8.2, E10)",
+    "beschreibung": "Der Auszug rechnet mit „4–6 s bis zum ersten Token“ und füllt diese Zeit mit Choreografie. E10 empfiehlt als Standard „mit erstem Token“. Beides setzt Streaming voraus und misst die Wartezeit am ersten Token. ENT-51 sagt: Streaming ist keine Wartezeitlösung. Im Profil des Nutzers ist Streaming aus (ENT-256). Ohne Stream stünde die Bühne bei „mit erstem Token“ rund 27 s still. Die aktuelle Fassung des Gesamtberichts hat das korrigiert (Z. 522, 534, 596, 952). Der Konflikt gilt nur für den Auszug.",
+    "schwere": "gering",
+    "beleg": "Auszug Z. 97: „Die 4–6 s bis zum ersten Token füllt die Choreografie bereits gebuchter Ergebnisse. Tote Wartezeit wird zum Spannungsbogen“ · Z. 426: „Standard ‚mit erstem Token‘“ · Gesamtbericht heute Z. 522: „‚4–6 s bis zum ersten Token‘ ist falsch.“",
+    "_quelle": "Prüfer",
+    "_urteil": "vom Prüfer gemeldet"
+   },
+   {
+    "id": "ENT-238",
+    "stelle": "bericht_kontext.md 4.6, Tabelle, Zeile „Kampf“, Spalte „später mit Mechanik“; 7.2, Zeile „Kampfbühne Solo … und Party“, Spalte „Braucht neue Mechanik“",
+    "beschreibung": "Beide Stellen nennen „sichtbare Gegnerabsichten“ ohne Einschränkung als spätere Mechanik der Kampfbühne. ENT-19 hat „Gegner-Intent jeden Zug“ verworfen. Erlaubt sind nur Ankündigungen starker Angriffe (KAMPF-04). ENT-238 lässt Signaturen und Ankündigungen nur als Kandidaten mit eigenem Auftrag zu. Der Bericht nennt ENT-19 dort nicht und markiert keine Abweichung. Im aktuellen Bericht (Stand 07:48) ist das behoben.",
+    "schwere": "gering",
+    "beleg": "bericht_kontext 4.6: „Paarabstände im Solokampf (P03), sichtbare Gegnerabsichten, Formationen“; 7.2: „Paarabstände im Solokampf (P03), sichtbare Gegnerabsichten“. Register ENT-19 (verworfen): „Gegner-Intent jeden Zug als Großumbau – nur starke Angriffe ankündigen (KAMPF-04)“. Aktueller Bericht Z. 605/852: „Absichtssymbole in jedem Zug sind verworfen (ENT-19)“.",
+    "_quelle": "Prüfer",
+    "_urteil": "vom Prüfer gemeldet"
+   },
+   {
+    "id": "ENT-278",
+    "stelle": "Prototyp js/atlas.js:79 (Symbol für Gildenhallen) und js/figuren.js:95 (Kulisse „gilde“)",
+    "beschreibung": "Der Atlas kennzeichnet Gildenhallen mit einer Lilie (⚜). Die Kulisse der Gildenhalle zeigt ein rotes und ein blaues Banner. ENT-278 legt das einzige Gildensymbol fest: Schwert und Stab gekreuzt hinter rundem Schild, Bronze auf Dunkelgrün. Die Kulisse ist als „Bühnenbild: Platzhalter“ markiert. Das Atlas-Symbol ist nicht markiert, und die Legende erklärt es nicht. Die Sichtung meldete „kein Wappen“ und hat das übersehen. Ein Platzhalter in Wappenform setzt sich leicht fest.",
+    "schwere": "gering",
+    "beleg": "atlas.js:79: const icon = p.dungeon ? '☠' : p.guild ? '⚜' : …; figuren.js:95: <path … fill=\"#6b1f1a\" …/><path … fill=\"#2a4a6b\" …/> (zwei Banner in der Gildenhalle). ENT-278: „Schwert und Stab gekreuzt hinter rundem Schild, Bronze auf Dunkelgrün“.",
+    "_quelle": "Prüfer",
+    "_urteil": "vom Prüfer gemeldet"
+   },
+   {
+    "id": "N-B56-01",
+    "stelle": "prototypen/js/kern.js Z. 199 (Personenspalte), Z. 260 (drawStage), Z. 334; prototypen/js/kampf.js Z. 23 (K.data, Kampfvorbereitung); Engine src/ui/model/people.js Z. 24; Produkt src/ui/view/hub.js Z. 437; Bericht 4.4/X22 und Repo-Bericht Z. 410, 558, 708",
+    "beschreibung": "Szenenbühne, Personenspalte und Kampfvorbereitung nehmen Personen aus peopleModel. peopleModel liest nur scene.present. Es filtert weder scene.concealed noch volle Deckung. Verborgene IDs stehen aber in scene.present: Eine PULSE-Gruppe, die ungesehen eintrifft, landet nur zusätzlich in scene.concealed (v4/world.js Z. 648). Diese Gegner erscheinen dann als Figur mit Band und in der Kampfvorbereitung als Gegner. Der Bericht sagt „Verdeckte Gegner und Gegner in voller Deckung erscheinen nicht“. Das gilt nur für combatView im laufenden Kampf. Betroffen sind ENT-349 (keine Preisgabe verborgener Gegner) und ENT-312 (Verborgenheit aus dem gebuchten Stand). Dasselbe Muster steckt im Produkt: Die Anwesenheitsseite in hub.js rendert aus peopleModel. Der Bericht nennt als Leck nur hud.js 326–334.",
+    "schwere": "mittel",
+    "beleg": "people.js Z. 24: return (s.scene?.present || []).filter((id) => id !== 'pc' && s.entities[id]).map(…); v4/fight_help.js Z. 18 filtert dagegen: .filter((id) => s.scene.positions?.[id]?.cover !== 'full' && !(s.scene.concealed || []).includes(id)); kampf.js Z. 23: const foes = (v.people || []).filter((p) => p.hostile && !p.dead);",
+    "_quelle": "Prüfer",
+    "_urteil": "vom Prüfer gemeldet"
+   },
+   {
+    "id": "N-B56-02",
+    "stelle": "prototypen/js/kampf.js Z. 208 (K.hotbarHtml) und Z. 172/174 (Seitenleiste, Markierung und „Gewählt“)",
+    "beschreibung": "Die Engine legt im Partykampf flee:group vor flee an. Die Hotbar nimmt die erste Aktion mit kind 'flee' und beschriftet sie fest mit „Flucht“. Wer im Partykampf diese Taste drückt, wählt den gemeinsamen Rückzug. Nur der Tooltip sagt das. Die Seitenleiste markiert nach kind und dir, nicht nach key. Bei Flucht und Rückzug, bei Kapitulation allein und für die Gruppe (surrender:group) und bei mehreren use:-Optionen leuchten deshalb beide Knöpfe. „Gewählt“ nennt die erste passende Aktion, nicht unbedingt die gewählte. ENT-372 verlangt, dass die Fluchtoptionen der Engine unverändert angeboten werden.",
+    "schwere": "gering",
+    "beleg": "kampf.js Z. 208: flee = d.actions.find((a) => a.kind === 'flee') … <span class=\"ic\">⇠</span>Flucht; Z. 172: K.sel?.kind === a.kind && (K.sel.dir || null) === (a.dir || null) ? 'on' : ''; Engine action_input.js Z. 529–530: if (state.encounter?.line) actions.push({key:'flee:group',…,label:'Gemeinsamer Rückzug'}); if (state.encounter) actions.push({key:'flee',kind:'flee',label:'Flucht (ganzer Zug)'});",
+    "_quelle": "Prüfer",
+    "_urteil": "vom Prüfer gemeldet"
+   },
+   {
+    "id": "N-B56-03",
+    "stelle": "prototypen/js/kampf.js Z. 172, 174, 179 (label.split(' (')[0])",
+    "beschreibung": "Die Kampfbühne zeigt von jedem Engine-Label nur den Teil vor der ersten Klammer. In den Klammern stehen aber Pflichthinweise der Engine. Beim Return Stone fällt „trägt nur Alaric zum Tor; … bleibt zurück“ weg (ENT-345). Beim Sprint fallen „ganzer Zug, zwei Bänder“ und vor Kampfbeginn „ganze Handlung, zwei Bänder, nicht leise“ weg (ENT-370, ENT-381, ENT-448). Bei Flucht fällt „ganzer Zug“ weg, bei Ausweichen der echte Wert „−25 % Distanzschaden“. Die Hinweise stehen nur im title-Tooltip.",
+    "schwere": "gering",
+    "beleg": "kampf.js Z. 172: title=\"${esc(a.label)}\">${esc(a.label.split(' (')[0])}</button>; Engine action_input.js Z. 548: label: behind.length ? `${o.name} (${stoneAloneText(state,content,behind)})` : o.name; Z. 537: 'Sprint heran (ganze Handlung, zwei Bänder, nicht leise)'",
+    "_quelle": "Prüfer",
+    "_urteil": "vom Prüfer gemeldet"
+   },
+   {
+    "id": "N-B56-04",
+    "stelle": "bericht_kontext.md 4.6 (Z. 106) und 7.2 (Z. 337); Repo-Bericht Z. 86 (FP-04), 605, 852; prototypen/js/kampf.js (ganze Datei); werkzeuge/views.mjs Z. 51",
+    "beschreibung": "Der Bericht meldet die Kampfbühne „Party auf der echten 7-Punkt-Linie“ als gebaut. combatView liefert zwar line aus E.combatLine. kampf.js liest dieses Feld aber nirgends. Auch im Partykampf zeigt die Bühne nur Bänder relativ zu Alaric (Tabelle X). Die Lage der Begleiter auf der Linie, Gegner auf beiden Seiten und Paarabstände in der Gruppe sieht man nicht. Betroffen sind ENT-275 (Partylinie im HUD), ENT-455 (P06 nutzt die Party-Linie) und ENT-448 (Begleiter auf Alarics Seite der Party-Linie). Die Aussage steht auch im neueren Repo-Bericht noch.",
+    "schwere": "gering",
+    "beleg": "views.mjs Z. 51: line: safe(() => E.combatLine(s, name)); grep über prototypen/js/*.js findet kein „.line“ außer handel.js (Handelszeilen); bericht_kontext Z. 106: „Party auf der echten 7-Punkt-Linie … ja, gebaut“",
+    "_quelle": "Prüfer",
+    "_urteil": "vom Prüfer gemeldet"
+   },
+   {
+    "id": "N-B56-05",
+    "stelle": "bericht_kontext.md 4.6 (Z. 106, Spalte „später mit Mechanik“) und 7.2 (Z. 337)",
+    "beschreibung": "Die gelieferte Berichtsfassung führt „sichtbare Gegnerabsichten“ als späteren Baustein. Sie nennt weder das verworfene ENT-19 (Gegner-Intent jeden Zug) noch die Grenze aus ENT-382 (keine vorhergesagten Gegnerziele). Erlaubt ist nach Register nur die Ankündigung starker Angriffe (KAMPF-04). Der Repo-Bericht hat das inzwischen korrigiert (Z. 348, 605, 852).",
+    "schwere": "gering",
+    "beleg": "bericht_kontext Z. 106 / Z. 337: „sichtbare Gegnerabsichten“; Repo-Bericht Z. 852: „Absichtssymbole in jedem Zug sind verworfen (ENT-19)“",
+    "_quelle": "Prüfer",
+    "_urteil": "vom Prüfer gemeldet"
    }
   ],
-  "pruefung": {}
+  "pruefung": {
+   "1+2": {
+    "korrekturen": [
+     {
+      "id": "ENT-43",
+      "feld": "grenze",
+      "alt": "Keine Sieg- oder Trefferchancen in Prozent, keine getrennte Leiste für Main und Minor, kein AP-Pool, keine Geländefelder und keine Fluchtanzeige, die Erfolg verspricht.",
+      "neu": "Keine Sieg- oder Trefferchancen in Prozent. Kein Gratisschritt zusätzlich zu Haupt- und Nebenaktion. Kein Tausch einer Hauptaktion gegen eine zweite Nebenaktion. Kein AP-Pool, keine Geländefelder und keine Fluchtanzeige, die Erfolg verspricht. Haupt- und Nebenaktion selbst sind Kanon und dürfen getrennt wählbar sein.",
+      "grund": "Verworfen sind nur das Paket „Main + Minor + Gratisschritt“ und der „Main→Minor-Tausch“. Eine Haupt- und eine Nebenaktion je Zug sind verbindlicher Kanon (02_DESIGN_KANON.md §5: „höchstens eine Haupt- und eine Nebenaktion in frei gewählter Reihenfolge“, seit .208). Das Produkt-HUD hat dafür schon eine eigene Nebenaktionswahl (src/action_composer.js, minor-Auswahl, HUD-01). Die alte Grenze würde eine geltende Bedienung verbieten. Derselbe Fehler steht im Fazit von Stapel 1 („keine Leiste für Main und Minor“).",
+      "schwere": "faktisch_falsch"
+     },
+     {
+      "id": "ENT-02",
+      "feld": "grenze",
+      "alt": "Keine Hauptquest-Leiste, keine Kapitel- oder Aktfolge der Kampagne und keine vorgezeichnete Route durch den Dungeon. Angeheftet wird nur ein Auftrag, den Alaric wirklich angenommen hat.",
+      "neu": "Keine Hauptquest-Leiste, keine Kapitel- oder Aktfolge der Kampagne und keine vorgezeichnete Route durch den Dungeon. Angeheftet werden nur angenommene Aufträge und Ziele, die der Spieler selbst gesetzt hat. Eine Karte beim Tageswechsel nennt nur Tag und Zeit, keine Akt- oder Kapitelnummer eines Kampagnenbogens.",
+      "grund": "Alarics eigene Ziele gibt es schon. src/v4/intents.js: „A goal is his own decision, never the story's: only his commands make one (GO …, intent.set, intent.drop)“. Der Rahmen im Bericht zeigt links ein „Ziel“ (4.4, 7.2). ENT-77 lässt bestehende Reiseabsichten ausdrücklich bestehen. Die alte Grenze würde das Anheften solcher Ziele verbieten. Außerdem schlägt der Bericht eine „Akt-Karte beim Tageswechsel“ vor (4.4, Tabelle der Einzelideen). Die Grenze muss sagen, wann das erlaubt ist.",
+      "schwere": "fragwuerdig"
+     },
+     {
+      "id": "ENT-77",
+      "feld": "begruendung",
+      "alt": "Optionale persönliche Vorhaben sind beschlossen, aber erst für später und eng begrenzt. Ein Journal oder ein „Ziel“ im linken Flügel darf sie nicht vorziehen. Der Prototyp heftet nur den aktiven Gildenauftrag an.",
+      "neu": "Optionale persönliche Vorhaben sind beschlossen, aber erst für später und eng begrenzt. Ein Journal darf sie nicht vorziehen. Das „Ziel“ im linken Flügel zeigt nur angenommene Aufträge und Alarics eigene Ziele (intent.set), ohne Lohn, Status oder Abgabe. Der Prototyp heftet nur den aktiven Gildenauftrag an.",
+      "grund": "Die alte Fassung lässt sich so lesen, als dürfe der linke Flügel gar kein Ziel zeigen. Eigene Ziele per GO und intent.set sind aber geltender Bestand (src/v4/intents.js). ENT-77 sagt: „Vorhandene freie Absprachen, Threads und Reiseabsichten bleiben.“",
+      "schwere": "ergaenzung"
+     },
+     {
+      "id": "ENT-39",
+      "feld": "grenze",
+      "alt": "Keine Leiste für Heimlichkeit, keine Geräuschanzeige, kein Entdeckungsauge und kein dauerhafter Schleichschalter. „Leise gehen“ gilt nur für den gewählten Schritt.",
+      "neu": "Keine Leiste für Heimlichkeit, keine Geräuschanzeige, keine Mess- oder Fortschrittsanzeige der Entdeckung und kein dauerhafter Schleichschalter. „Leise gehen“ gilt nur für den gewählten Schritt. Erlaubt bleibt der gebuchte Wahrnehmungszustand einer Figur (aware, unaware, suspicious), wie ihn HUD und peopleModel heute zeigen.",
+      "grund": "„Kein Entdeckungsauge“ ist zu weit. Die Engine bucht den Wahrnehmungszustand (scene.awareness). src/ui/model/people.js Z. 15–16 und src/hud.js Z. 199 zeigen ihn schon. Der Prototyp zeigt ihn als „bemerkt Alaric“ (kern.js Z. 201). Ausgeschlossen ist eine Beobachter-KI, nicht die Anzeige eines gebuchten Zustands.",
+      "schwere": "ergaenzung"
+     },
+     {
+      "id": "ENT-05",
+      "feld": "ui_relevant",
+      "alt": "nein",
+      "neu": "teilweise",
+      "grund": "Verworfene Entscheidung (PC-Level-Skalierung). Eine CRPG-Oberfläche färbt Gegner, Aufträge oder Gebiete gern nach der eigenen Stufe ein („zu stark für dich“). Das täuscht einen Maßstab am PC-Level vor. Stapel 2 bewertet ENT-100 und ENT-150, die sich auf ENT-05 berufen, mit genau dieser Grenze als „teilweise“. Die Grenze von ENT-29 nennt „keine versteckte Levelanpassung“. Der Prototyp hat Stufe und Rang der Gegner bewusst entfernt (Bericht X22).",
+      "schwere": "fragwuerdig"
+     },
+     {
+      "id": "ENT-05",
+      "feld": "bewertung",
+      "alt": "",
+      "neu": "ausserhalb_ui",
+      "grund": "Die Regel ist Mechanik. Die Oberfläche zeigt höchstens Gefahrzeichen der Welt an.",
+      "schwere": "fragwuerdig"
+     },
+     {
+      "id": "ENT-05",
+      "feld": "grenze",
+      "alt": "",
+      "neu": "Keine Anzeige, die Gegner, Aufträge oder Gebiete nach Alarics Stufe einfärbt oder einstuft. Keine Schwierigkeitsfarbe nach PC-Level. Gefahr nur über Weltzeichen, die die Engine bucht.",
+      "grund": "Fehlende Grenze zur neuen Einstufung.",
+      "schwere": "ergaenzung"
+     },
+     {
+      "id": "ENT-28",
+      "feld": "ui_relevant",
+      "alt": "nein",
+      "neu": "teilweise",
+      "grund": "Verworfene Entscheidung (globale Temperamentmaschine, Fluchtloops). Eine Kampfbühne verleitet zu Moralbalken oder Symbolen wie „flieht bald“. Das würde eine solche Maschine vortäuschen. Die bereits bewertete ENT-22 schließt die Moral-/Temperamentzahl aus. Der Prototyp zeigt Flucht nur aus gebuchten Records (kampf.js Z. 303).",
+      "schwere": "fragwuerdig"
+     },
+     {
+      "id": "ENT-28",
+      "feld": "bewertung",
+      "alt": "",
+      "neu": "ausserhalb_ui",
+      "grund": "Temperament ist Mechanik und Erzählung. Die Oberfläche zeigt höchstens eine gebuchte Flucht an.",
+      "schwere": "fragwuerdig"
+     },
+     {
+      "id": "ENT-28",
+      "feld": "grenze",
+      "alt": "",
+      "neu": "Keine Moral-, Temperament- oder Fluchtanzeige für Gegner und NPCs. Eine Flucht erscheint erst, wenn die Engine sie bucht.",
+      "grund": "Fehlende Grenze zur neuen Einstufung.",
+      "schwere": "ergaenzung"
+     },
+     {
+      "id": "ENT-56",
+      "feld": "grenze",
+      "alt": "Keine Tagespläne und keine Aufenthaltsorte von NPCs nach Uhrzeit. Keine Szenen, die an die Uhr gebunden sind. Akt- oder Tageskarten bleiben reine Anzeige.",
+      "neu": "Keine Tagespläne und keine Aufenthaltsorte von NPCs nach Uhrzeit. Keine Szenen, die die Uhr wie ein Drehbuch auslöst. Erlaubt bleiben abgeleitete Markttage und Feste (ENT-64) und gehörte Verabredungen mit Zeitfenster als Wissen ohne Anwesenheitsgarantie (ENT-91). Tageskarten bleiben reine Anzeige.",
+      "grund": "„Keine Szenen, die an die Uhr gebunden sind“ ist zu weit. ENT-64 beschließt einen Siedlungskalender mit Markttagen und Festen. ENT-91 speichert konkrete Verabredungen mit Zeitfenster. Verworfen ist die Uhr als Drehbuch, nicht jede Zeitangabe.",
+      "schwere": "ergaenzung"
+     },
+     {
+      "id": "ENT-118",
+      "feld": "begruendung",
+      "alt": "Personen, Objekte und Einzelkreaturen sind bis zum Weltvorgang nur reserviert. Eine vorweggenommene Begegnung und ein sichtbarer Fund sind ausgeschlossen. Der Bericht deckt das mit „Tinte trocknet“ bereits ab.",
+      "neu": "Personen, Objekte und Einzelkreaturen sind bis zum Weltvorgang nur reserviert. Eine vorweggenommene Begegnung und ein sichtbarer Fund sind ausgeschlossen. Der Prototyp hält das ein: Der Zielknopf im Auftragsbuch erscheint nur für Orte, die Alaric kennt oder zu denen ein Weg angeboten wird (buecher.js Z. 108–113). Der Atlas zeigt nur bekannte Orte (knownPlace).",
+      "grund": "„Tinte trocknet“ betrifft nur die Wartezeit bis zum Weltabgleich bei neuen Personen und Angeboten (Bericht 4.4, 4.5). Mit reservierten Questankern hat das nichts zu tun. Der echte Schutz im Prototyp ist der knownPlace-Filter.",
+      "schwere": "fragwuerdig"
+     },
+     {
+      "id": "ENT-134",
+      "feld": "begruendung",
+      "alt": "Die Entscheidung verlangt belegte Situationen unterwegs und verbietet eine erfundene Ankunft. Der Bericht hält das mit dem Schwellenzustand ein. E20 behandelt eine frühere Ankunft offen als Frage an die Engine.",
+      "neu": "Die Entscheidung verlangt belegte Situationen unterwegs und verbietet eine erfundene Ankunft. Der Schwellenzustand im Bericht hält das ein. In der geprüften Fassung schlug E20 aber vor, eine Vorabbuchung der Ankunft zu prüfen, ohne ENT-24 zu nennen (Konflikt ENT-24). Die aktuelle Fassung des Gesamtberichts hat E20 korrigiert.",
+      "grund": "Die alte Begründung widerspricht dem bestätigten Konflikt zu ENT-24 aus Stapel 1. „Das wäre Mechanik, keine UI“ ist keine Kennzeichnung als Abweichung von ENT-24.",
+      "schwere": "fragwuerdig"
+     },
+     {
+      "id": "ENT-143",
+      "feld": "begruendung",
+      "alt": "Die qualitative Haltung verändert keine Kampfmechanik, und eine Drohung allein gibt keine Gewaltfreigabe. Der Prototyp leitet „hostile“ aus sideOf ab und hält das ein.",
+      "neu": "Die qualitative Haltung verändert keine Kampfmechanik, und eine Drohung allein gibt keine Gewaltfreigabe. Personenkarten und Kampffiguren im Prototyp leiten „hostile“ aus sideOf bzw. der Kampfseite ab. Die Zugleiste markiert aber jeden Kämpfer außer Alaric als Gegner, auch Gefährten (kampf.js Z. 142, siehe neuer Konflikt).",
+      "grund": "„hält das ein“ stimmt nur für Personenkarten und Figuren, nicht für die Zugleiste.",
+      "schwere": "fragwuerdig"
+     }
+    ],
+    "konflikt_urteile": [
+     {
+      "id": "ENT-19",
+      "stelle": "bericht_kontext.md Z. 106 (4.6, Zeile Kampf, Spalte „später mit Mechanik“) und Z. 337 (7.2, Zeile Kampfbühne, Spalte „Braucht neue Mechanik“)",
+      "urteil": "bestaetigt",
+      "begruendung": "Im Auszug stehen „sichtbare Gegnerabsichten“ ohne Einschränkung als spätere Mechanik. ENT-19 und KAMPF-04 werden an beiden Stellen nicht genannt. Eine Kennzeichnung als Abweichung fehlt. Bei einer Kampfbühne liegt die Lesart „Absichtssymbol je Zug“ nahe. Abschwächend: Der Gesamtbericht nennt die Grenze in 3.1 (Z. 348). Die aktuelle Fassung des Gesamtberichts hat beide Stellen schon korrigiert (Z. 605 und 852). Der Konflikt gilt damit nur noch für den Auszug. Schwere eher gering als mittel.",
+      "beleg": "Auszug Z. 106: „Paarabstände im Solokampf (P03), sichtbare Gegnerabsichten, Formationen“; Z. 337: „Paarabstände im Solokampf (P03), sichtbare Gegnerabsichten“. Gesamtbericht heute Z. 852: „Ankündigung starker Angriffe (KAMPF-04). Absichtssymbole in jedem Zug sind verworfen (ENT-19)“."
+     },
+     {
+      "id": "ENT-24",
+      "stelle": "bericht_kontext.md Z. 433 (8.2, E20, Spalte „Meine Empfehlung“)",
+      "urteil": "bestaetigt",
+      "begruendung": "E20 empfiehlt im Auszug, als Engine-Frage zu prüfen, ob sichere lokale Wege ihre Ankunft schon im Spielerzug buchen dürfen. Das ist genau die verworfene Vorabbuchung bzw. Ankunft vor der Erzählung. Als geltende Regel nennt E20 nur FP-03. ENT-24 und die Wiederaufnahmeschwelle (mindestens 3 Verluste je 100 GO) fehlen. „Das wäre Mechanik, keine UI“ ist keine Kennzeichnung als Abweichung. Im Code geprüft: Die Standardankunft nach ENT-423 bucht der Weltabgleich (src/v4/world.js Z. 1595 und 1795). Nur gekoppelte Wege bucht die Engine schon beim Befehl (src/v4/commands.js Z. 637–648, ENT-412). Die Begründung von ENT-134 in Stapel 2 („E20 behandelt … offen“) ist deshalb falsch. Die aktuelle Fassung des Gesamtberichts hat E20 korrigiert (Z. 959).",
+      "beleg": "Auszug Z. 433: „Wenn nicht: als Engine-Frage prüfen, ob sichere lokale Wege ihre Ankunft schon im Spielerzug buchen dürfen, nach dem Muster der gekoppelten Wege. Das wäre Mechanik, keine UI“. Register ENT-24: reaktivierung „nur bei ≥ 3 Verlusten je 100 GO“. Gesamtbericht heute Z. 959: „Eine frühere Ankunftsbuchung hast du verworfen (ENT-24).“"
+     },
+     {
+      "id": "ENT-39",
+      "stelle": "prototypen/js/atlas.js Z. 8, 93, 111–112, 119, 134–146; js/varianten.js Z. 47; js/kern.js Z. 277, 335, 355",
+      "urteil": "widerlegt",
+      "begruendung": "Im heutigen Code ist der gemeldete Fehler behoben. Die zitierte Zeile mit A.stealth im Aufbruch gibt es nicht mehr. A.go setzt A.stealth bei jedem Aufbruch zurück (Z. 145). Heimlich geht es nur noch über den Parameter (Z. 146). Hotspots (A.goOption, Z. 20) und Layout A+ (varianten.js Z. 47) senden nie stealth. Ein Klick auf einen anderen Ort setzt den Haken zurück (Z. 93, 111, 112). Der Kommentar Z. 141–142 nennt ENT-39. Ein Dauerschleichen gibt es also nicht mehr. Kleiner Rest: A.open (Z. 12–19) und AV.closeOverlay (kern.js Z. 355) setzen den Haken nicht zurück. Wer den Haken setzt, den Atlas ohne Aufbruch schließt und über „Wege“ oder M neu öffnet, bricht aus der Liste „Wege von hier“ (Z. 119, 134) einmal heimlich auf, ohne sichtbaren Haken. Danach ist der Haken weg. Abhilfe: A.stealth in A.open zurücksetzen.",
+      "beleg": "atlas.js Z. 143–146: `A.go = async function (o, stealth = false) { … A.stealth = false; const sel = { … ...(stealth ? { stealth: true } : {}) };` · Z. 134: `A.go(opts.find((o) => o.key === b.dataset.way), A.stealth)` · Z. 12–19 (A.open) ohne `A.stealth = false`"
+     }
+    ],
+    "neue_konflikte": [
+     {
+      "id": "ENT-144",
+      "stelle": "prototypen/js/kern.js Z. 201, 205, 268; js/handel.js Z. 26; werkzeuge/views.mjs Z. 128; Bericht 4.4 (bericht_kontext.md Z. 59) und 6.4 (Z. 289)",
+      "beschreibung": "Rechter Flügel, Szenenfiguren und Handelsfenster lesen den Beruf aus peopleModel. peopleModel nimmt den ersten Beruf ohne Sichtbarkeitsprüfung (src/ui/model/people.js Z. 37). Nur das Personenbuch nutzt die strenge Regel (views.mjs Z. 100, wie hint_slot.js Z. 234). So zeigt der Prototyp in der Szene einen geheimen oder Alaric unbekannten Beruf als Text. Danach wählt er auch die Silhouette (figureFor nach label und role). Der Bericht behauptet das Gegenteil: Die Rollen der Figuren kämen nach der strengen Regel. Das verletzt die Grenze von ENT-144 (strenge Sichtbarkeitsregel für den Beruf) und die Trennung von Spielerwissen (ENT-74). Kapitel 7.4 nennt dasselbe Leck nur für das Produkt, nicht für den eigenen Prototyp.",
+      "schwere": "mittel",
+      "beleg": "people.js Z. 37: `role: e.kind === 'npc' ? truth(s, id, 'occupation')[0]?.o || null : null` · views.mjs Z. 128: `people: safe(() => E.peopleModel(s, content), [])` · kern.js Z. 201: `const meta = [p.role, p.band, …]` · Bericht Z. 59: „Die Rollen der Figuren kommen nach der strengen Regel aus `hint_slot.js`“; Z. 289: „Rollen nach der strengen Regel aus `hint_slot.js`“"
+     },
+     {
+      "id": "ENT-143",
+      "stelle": "prototypen/js/kampf.js Z. 142; css/proto.css Z. 212; werkzeuge/views.mjs Z. 45",
+      "beschreibung": "Die Zugleiste markiert jeden Kämpfer außer Alaric als Gegner (rote Umrandung). Das gilt auch für Gefährten und Verbündete im Partykampf. Die Figuren selbst nutzen richtig die Kampfseite (Z. 126: f.side). In der Zugleiste folgt die Feindmarkierung also nicht der mechanischen Kampfseite. Betroffen sind ENT-143 und der Party-Flügel (ENT-32). Nur Prototyp. Abhilfe: die Seite in order mitliefern.",
+      "schwere": "gering",
+      "beleg": "kampf.js Z. 142: `<span class=\"ini ${o.current ? 'cur' : ''} ${o.id !== 'pc' ? 'hostile' : ''}\">` · proto.css Z. 212: `.init .ini.hostile { border-color: rgba(201,88,76,.5); }` · views.mjs Z. 45: order nur mit id, label, current"
+     },
+     {
+      "id": "ENT-29",
+      "stelle": "prototypen/js/kampf.js Z. 309–325; Bericht 6.3 (bericht_kontext.md Z. 263) und 4.4 (Z. 54)",
+      "beschreibung": "Nach einem gewonnenen Kampf bleibt die Bühne im Kampfmodus mit der Siegkarte. Zurück zu Szene, Handel, Brett, Rast und Personenaktionen geht es nur über den Knopf „Weiter“. Andere Aktionen lösen die Karte nicht. Das ist ein Pflichtklick nach jedem Sieg, also eine Pflicht-Fortsetzung in Oberflächenform. Kanon §10 schließt Pflicht-Continues aus. Der Bericht nennt für Sieg/Niederlage „Klickaufwand 0“ und will die Bühne nur „bis zur nächsten Spieleraktion“ halten. Nur Prototyp.",
+      "schwere": "gering",
+      "beleg": "kampf.js Z. 321–323: `<button class=\"btn\" id=\"vgo\">Weiter</button>` … `$('#vgo').onclick = () => { v.remove(); K.leave(); };` · Bericht Z. 263: „Sieg/Niederlage | hoch | gut | gut | 0 | gebucht“ · Z. 54: „Ein beendeter Kampf hält die Bühne bis zur nächsten Spieleraktion.“"
+     },
+     {
+      "id": "ENT-51",
+      "stelle": "bericht_kontext.md Z. 97 (4.5) und Z. 426 (8.2, E10)",
+      "beschreibung": "Der Auszug rechnet mit „4–6 s bis zum ersten Token“ und füllt diese Zeit mit Choreografie. E10 empfiehlt als Standard „mit erstem Token“. Beides setzt Streaming voraus und misst die Wartezeit am ersten Token. ENT-51 sagt: Streaming ist keine Wartezeitlösung. Im Profil des Nutzers ist Streaming aus (ENT-256). Ohne Stream stünde die Bühne bei „mit erstem Token“ rund 27 s still. Die aktuelle Fassung des Gesamtberichts hat das korrigiert (Z. 522, 534, 596, 952). Der Konflikt gilt nur für den Auszug.",
+      "schwere": "gering",
+      "beleg": "Auszug Z. 97: „Die 4–6 s bis zum ersten Token füllt die Choreografie bereits gebuchter Ergebnisse. Tote Wartezeit wird zum Spannungsbogen“ · Z. 426: „Standard ‚mit erstem Token‘“ · Gesamtbericht heute Z. 522: „‚4–6 s bis zum ersten Token‘ ist falsch.“"
+     }
+    ],
+    "fehlende_ids": [],
+    "fazit": "Beide Sichtungen sind vollständig. Stapel 1 und Stapel 2 haben je 68 IDs, es fehlt keine. Die Arbeit ist im Ganzen sorgfältig. Die meisten Aussagen über den Prototyp habe ich im Code bestätigt: approach:false, Restmenge aus purchaseQuantityLimit, Summen aus tradeDraft, Zahlungen nur als Anzeige, Stummel aus travelOptions, agreementsWith nur mit promise und debt, keine Prozentwerte, kein Gewicht, keine Countdowns.\n\nDie wichtigsten Korrekturen:\n- ENT-43 ist faktisch falsch. Eine Haupt- und eine Nebenaktion sind Kanon (§5), das HUD hat schon eine Nebenaktionswahl. Verworfen sind nur der Gratisschritt und der Tausch Main→Minor. Der Fehler steht auch im Fazit von Stapel 1.\n- ENT-02 ist zu eng. Alarics eigene Ziele (intent.set) dürfen angeheftet werden. Die „Akt-Karte beim Tageswechsel“ braucht eine klare Grenze.\n- ENT-39 und ENT-56 sind zu weit gefasst. Der gebuchte Wahrnehmungszustand darf angezeigt werden. Markttage und Verabredungen mit Zeitfenster sind beschlossen.\n- Zwei verworfene Entscheidungen sind als „nein“ durchgerutscht: ENT-05 (keine Einstufung nach PC-Level) und ENT-28 (keine Moral- oder Fluchtanzeige). Beide sollten „teilweise/ausserhalb_ui“ sein.\n- Die Begründungen von ENT-118, ENT-134 und ENT-143 enthalten falsche Aussagen. Bei ENT-134 widerspricht Stapel 2 dem richtigen Konflikt aus Stapel 1 zu E20.\n- Im Fazit von Stapel 1 stimmen die Zahlen nicht. Richtig sind 34 „beibehalten“ und 11 „ausserhalb_ui“, nicht 31 und 14.\n\nZu den gemeldeten Konflikten:\n- ENT-19 und ENT-24 sind für den Auszug bericht_kontext.md bestätigt. Der Auszug ist aber älter als der Gesamtbericht. Dort sind beide Stellen schon korrigiert (Z. 605/852 und Z. 959).\n- ENT-39 ist im heutigen atlas.js behoben. Ein kleiner Rest bleibt: Nach Schließen und Neuöffnen des Atlas kann der Haken einmal unsichtbar wirken.\n\nNeu gefunden:\n- (mittel) Der Prototyp zeigt in Szene, Figurenwahl und Handel den Beruf nach der laxen Regel. Er widerspricht damit der Behauptung des Berichts in 4.4 und 6.4.\n- (gering) Die Zugleiste markiert Gefährten als Gegner.\n- (gering) Die Siegkarte verlangt einen Pflichtklick auf „Weiter“.\n- (gering) Der Auszug misst die Wartezeit am ersten Token und setzt damit Streaming voraus. Im Gesamtbericht ist das behoben.\n\nNebenbefund außerhalb dieser Stapel: Das Handelsfenster zeigt rohe Objekt-IDs (handel.js Z. 58 und 107). Laut X22 sollte die ID nur im Tooltip stehen.\n\nGeprüfte Dateien: einer Arbeitsdatei batch2.json und bericht_kontext.md; recherche/AVERETH_UI_UX_DESIGNFORSCHUNG_PHASE2_EXPERIMENTE_CLAUDE.md; die Prototypdateien unter recherche/AVERETH_UI_UX_DESIGNFORSCHUNG_PHASE2_EXPERIMENTE_CLAUDE/prototypen/js/ und werkzeuge/views.mjs; dazu Engine .289 (people.js, intents.js, world.js, commands.js, trade.js)."
+   },
+   "3+4": {
+    "fehlende_ids": [],
+    "korrekturen": [
+     {
+      "id": "ENT-169",
+      "feld": "begruendung",
+      "alt": "Der Prototyp zeigt den Wert wie das Produkt-HUD, beschriftet ihn aber nur als „Stufe“ (buecher.js:112); „Auftragsstufe“ wäre eindeutiger.",
+      "neu": "Die Questreferenz ist die untere Grenze der Bossspanne, ausdrücklich ohne Spoiler konkreter Gegnerwerte. Der Prototyp beschriftet den Wert am Brett als „Auftragsstufe“ (buecher.js:115). Die gezogene Bossstufe und Gegnerwerte zeigt er nicht.",
+      "grund": "Die Aussage beschreibt einen alten Stand. Commit 12b84da6 (07:48) hat die Beschriftung geändert. Zeile 112 zeigt heute nur den Rang-Tag der eigenen Aufträge.",
+      "schwere": "faktisch_falsch"
+     },
+     {
+      "id": "ENT-219",
+      "feld": "begruendung",
+      "alt": "Das „Zum Ziel“ aus questsModel nutzt diesen Filter nicht und sollte geprüft werden.",
+      "neu": "Weltgerüst, Spielerwissen und Erreichbarkeit sind getrennt. Geografische Daten dürfen keine unbekannten Ziele offenbaren. Der Prototyp-Atlas filtert nach knownPlace und blendet unbekannte Eltern aus (views.mjs atlasView). Die Zielknöpfe im linken Flügel (kern.js:194) und im Auftragsbuch (buecher.js:110–113) erscheinen nur für bekannte Orte oder angebotene Wege.",
+      "grund": "Der Filter existiert seit Commit 12b84da6. Die Begründung und der zweite Prüfhinweis im Fazit von Stapel 3 sind damit erledigt.",
+      "schwere": "faktisch_falsch"
+     },
+     {
+      "id": "ENT-208",
+      "feld": "begruendung",
+      "alt": "Eigene Wochentagsnamen kommen mit WELT-21; konkrete Namen sind noch offen. Heute liefert die Engine nur „Day n“ (formatClock).",
+      "neu": "Eigene Wochentagsnamen kommen mit WELT-21. Die Namen sind seit ENT-279 festgelegt (Hearthday bis Restday). Offen sind nur die Kalenderparameter. Engine .289 liefert nur „Day n“ (formatClock). Die Oberfläche zeigt Wochentage erst, wenn die Engine sie liefert.",
+      "grund": "ENT-279 (01.12.2026, im selben Prüflauf in Stapel 4) hat die Namen festgelegt. „konkrete Namen sind noch offen“ stimmt nicht mehr.",
+      "schwere": "faktisch_falsch"
+     },
+     {
+      "id": "ENT-238",
+      "feld": "grenze",
+      "alt": "Die Kampfbühne zeigt Gegnerabsichten oder Ankündigungen erst, wenn die Engine sie bucht. Keine Absichtssymbole je Zug aus Vermutung.",
+      "neu": "Die Kampfbühne zeigt nur Ankündigungen starker Angriffe, die die Engine bucht (KAMPF-04). Absichtssymbole in jedem Zug gibt es nicht, auch nicht aus Engine-Daten (ENT-19, verworfen).",
+      "grund": "Der Zusatz „aus Vermutung“ lässt Absichten je Zug offen, wenn die Engine sie liefert. ENT-19 hat „Gegner-Intent jeden Zug“ verworfen. ENT-238 lässt Signaturen und Ankündigungen nur als Kandidaten mit eigenem Auftrag zu.",
+      "schwere": "fragwuerdig"
+     },
+     {
+      "id": "ENT-238",
+      "feld": "begruendung",
+      "alt": "Bericht 4.6 und 7.2 führen „sichtbare Gegnerabsichten“ offen als spätere Mechanik. Das ist kein Konflikt.",
+      "neu": "Gegnersignaturen und Ankündigungen sind Kandidaten mit eigenem Auftrag und Kalibrierung. ENT-19 (verworfen) schließt Absichten in jedem Zug aus. bericht_kontext 4.6 und 7.2 nennen „sichtbare Gegnerabsichten“ ohne diese Grenze und ohne ENT-19. Der aktuelle Bericht (Stand 07:48, Z. 605 und 852) beschränkt das auf KAMPF-04 und nennt ENT-19.",
+      "grund": "Die Sichtung hat ENT-19 übersehen. Ohne Einschränkung ist „sichtbare Gegnerabsichten“ genau das verworfene Muster „Absichtssymbol je Zug“.",
+      "schwere": "fragwuerdig"
+     },
+     {
+      "id": "ENT-273",
+      "feld": "grenze",
+      "alt": "Die Kampfbühne zeigt keine Aggro- oder Bedrohungswerte, keine Tankrolle und keine Bindungs- oder Abfanglinien, solange die Engine sie nicht bucht.",
+      "neu": "Die Kampfbühne zeigt keine Aggro- oder Bedrohungswerte und keine Tankrolle. Bindungs- oder Abfanglinien zeigt sie erst, wenn die Engine sie nach einer eigenen Nutzerentscheidung bucht.",
+      "grund": "Aggrotabelle und Pflicht-Tank sind ausgeschlossen, nicht nur aufgeschoben. Offen sind nur Bindung und Abfangen (U2/U3, ENT-369/370). Der Nachsatz galt fälschlich für alle vier Elemente.",
+      "schwere": "fragwuerdig"
+     },
+     {
+      "id": "ENT-278",
+      "feld": "grenze",
+      "alt": "Zeigt die Oberfläche Gildenwappen oder Plakette, dann genau so: Schwert und Stab hinter rundem Schild, Bronze auf Dunkelgrün; Stahlplakette mit Kerben je Gildenrang und nie mit Machtrang.",
+      "neu": "Zeigt die Oberfläche Gildenwappen oder Plakette, dann genau so: Schwert und Stab gekreuzt hinter rundem Schild, Bronze auf Dunkelgrün. Die dunkle Stahlplakette trägt Name, Halle, Registernummer und Kerben je Gildenrang über Novice, nie den Machtrang. Kein anderes Gildensymbol, auch nicht als Platzhalter.",
+      "grund": "Die Grenze lässt „gekreuzt“, den Plakettentext und „Kerben erst über Novice“ weg. Der Prototyp nutzt ein anderes Gildensymbol (⚜, atlas.js:79).",
+      "schwere": "ergaenzung"
+     },
+     {
+      "id": "ENT-206",
+      "feld": "ui_relevant",
+      "alt": "nein",
+      "neu": "teilweise; bewertung: ausserhalb_ui; bereiche: bild_ton, personen; grenze: Figurensätze und Bühnenbilder führen keine klassischen Fantasyvölker (Elfen, Zwerge) als Standardfiguren ein. Fremde erscheinen als Menschen anderer Reiche; sapiente Monster nur, wo die Engine sie bucht.",
+      "grund": "Die Entscheidung begrenzt den Figurenvorrat einer 2D-Bühne. Fertige CC0-Spritesätze (Bericht 7.3, Stil-A/B mit Pixel-Sprites) bringen solche Völker oft mit. Der Prototyp hat keine.",
+      "schwere": "ergaenzung"
+     },
+     {
+      "id": "ENT-211",
+      "feld": "ui_relevant",
+      "alt": "nein",
+      "neu": "teilweise; bewertung: ausserhalb_ui; bereiche: kampfbuehne, personen; grenze: Kobold-Figuren werden nicht nach Art als feindlich oder loyal markiert. Die Markierung folgt nur der gebuchten Feindschaft.",
+      "grund": "Dieselbe Regel (kein Automatismus für Loyalität oder Feindschaft aus Art) ist bei ENT-222 und ENT-253 als teilweise eingestuft. Die Einstufung sollte einheitlich sein.",
+      "schwere": "fragwuerdig"
+     },
+     {
+      "id": "ENT-223",
+      "feld": "ui_relevant",
+      "alt": "nein",
+      "neu": "teilweise; bewertung: ausserhalb_ui; bereiche: gilde_quest, buecher, dungeon; grenze: Auftragsbuch, Atlas und Dungeonkarte zeigen keinen Hinweiszähler („2/3 Hinweise“) und keine Pflichtliste von Suchhandlungen.",
+      "grund": "Die Entscheidung schließt drei verpflichtende Hinweise aus. Ein Hinweiszähler ist ein typisches CRPG-Muster und würde die Heuristik zur sichtbaren Pflicht machen.",
+      "schwere": "ergaenzung"
+     },
+     {
+      "id": "ENT-158",
+      "feld": "bewertung",
+      "alt": "beibehalten_im_neuen_rahmen",
+      "neu": "beibehalten",
+      "grund": "Die Regel (natürlich beobachten, kein vorsorglicher UI-/Beutepatch) ändert ihre Form mit der Oberfläche nicht. Dass eine neue Oberfläche die Beobachtungslage ändert, gehört in die Begründung, nicht in die Bewertung.",
+      "schwere": "fragwuerdig"
+     },
+     {
+      "id": "ENT-161",
+      "feld": "begruendung",
+      "alt": "Verworfen sind Dürreschutz, Neu-Würfeln, Echtzeit-Events mit Countdowns und Belohnungsmultiplikatoren; Reaktivierung nur durch ausdrückliche Nutzerentscheidung.",
+      "neu": "Verworfen sind Dürreschutz, Neu-Würfeln, Echtzeit-Events mit Countdowns und Belohnungsmultiplikatoren. Die Ablehnung ist eine Reviewerempfehlung (Claude), keine Nutzerentscheidung; der Nutzer bestätigte nur G1-B und G10-B. Sie bleibt trotzdem verbindlich, bis der Nutzer anders entscheidet.",
+      "grund": "Der Status als Reviewerempfehlung steht ausdrücklich im Register und fehlt in der Begründung.",
+      "schwere": "ergaenzung"
+     },
+     {
+      "id": "ENT-255",
+      "feld": "begruendung",
+      "alt": "Verworfen sind die numerische Rangunterdrückung (core.19) und feste Freischaltleitern. Beides sind typische CRPG-Muster. Wieder möglich nur durch ausdrückliche Nutzerentscheidung.",
+      "neu": "Verworfen sind die numerische Rangunterdrückung (core.19) und feste Freischaltleitern. Beides sind typische CRPG-Muster. Die Ablehnung ist eine Reviewerempfehlung; der Nutzer bestätigte die Gegenrichtung (J-O1-A, J-O7-A). Sie bleibt verbindlich, bis der Nutzer anders entscheidet.",
+      "grund": "Das Register kennzeichnet den Eintrag als Reviewerempfehlung. Die Begründung sollte das sagen.",
+      "schwere": "ergaenzung"
+     },
+     {
+      "id": "ENT-258",
+      "feld": "begruendung",
+      "alt": "Die Prototyp-Chronik faltet schrittweise, braucht aber 520–615 ms. Bericht 6.3 und 7.2 sagen das offen und schlagen einen Zwischenspeicher je Zug vor.",
+      "neu": "Die Prototyp-Chronik faltet schrittweise und braucht bei 199 Nachrichten 520–615 ms. Bei 5.000 Nachrichten wäre sie ohne Zwischenspeicher um ein Vielfaches langsamer. Bericht 6.3 und 7.2 sagen das offen und schlagen einen Zwischenspeicher je Zug vor. Er muss flüchtig bleiben (ENT-271).",
+      "grund": "Die Messung gilt nur für 199 Nachrichten. Die Zielgröße der Entscheidung ist 5.000.",
+      "schwere": "ergaenzung"
+     }
+    ],
+    "konflikt_urteile": [
+     {
+      "id": "K-B3-01",
+      "stelle": "bericht_kontext.md 7.2, Zeile „Atlas als Wissensbuch mit Quellsiegeln“, Spalte „Braucht neue Mechanik oder eine Weltmodellentscheidung“",
+      "urteil": "widerlegt",
+      "begruendung": "Die Stelle schlägt keine festen Reisedauern vor. Sie steht in der Spalte für offene Mechanik- oder Weltmodellfragen. 7.5 lehnt „Distanzen und Ankunftszeiten“ auf dem Atlas selbst ab. ENT-199 und ENT-220 legen nur die Richtung fest (Wegstufen statt Kilometer, keine universellen Reisezeiten). Die Geometrie bleibt offen (ENT-289), und Wegstufen sind in .289 nicht gebaut. Eine gemalte Karte braucht also wirklich noch eine Entscheidung. Nur das Wort „Reisedauern“ ist ungenau; richtig wäre „Wegstufen“. Der aktuelle Bericht (Stand 07:48, Z. 858) schreibt das bereits so.",
+      "beleg": "bericht_kontext 7.2: „Regionalgeografie für eine gemalte Karte mit Wegen und Reisedauern“; 7.5: „Den Atlas als Dauerfläche oder mit Distanzen und Ankunftszeiten. Die Engine kennt weder Koordinaten noch Reisedauern“. Aktueller Bericht Z. 858: „Wege nach Wegstufe statt Kilometer (ENT-199), keine festen Reisedauern auf der Karte (ENT-220)“."
+     },
+     {
+      "id": "ENT-278",
+      "stelle": "bericht_kontext.md 4.4, Tabelle „Einzelne Ideen, die ich übernehmen würde“, Zeile „Kostüm als Laufbahn“",
+      "urteil": "unklar",
+      "begruendung": "ENT-278 regelt nur die Plakette: kein Machtrang darauf. Ein Abzeichen an der Figur ist nicht die Plakette. Der Bericht sagt nicht, welcher Rang gemeint ist. Die Quelle V3 meint den Machtrang („Rang-Insignien F, E und folgende“, geprüft in lebendige-2d-welt.txt Z. 382 und 385). Das widerspräche dem Sinn von ENT-278 und ENT-187, ist aber nicht ausdrücklich ausgeschlossen. Der aktuelle Bericht hat die Frage geklärt: Rangzeichen nur als Gildenplakette, der Machtrang bleibt Systemanzeige.",
+      "beleg": "bericht_kontext 4.4: „Kostüm als Laufbahn: Klasse, Rang-Insignie und angelegte Ausrüstung als Ebenen an Alarics Figur“. Aktueller Bericht Z. 577: „Als Rangzeichen nur die Gildenplakette mit Kerben je Gildenrang; der Machtrang (F, E …) bleibt eine Systemanzeige und wird kein Abzeichen an der Figur (ENT-278)“."
+     }
+    ],
+    "neue_konflikte": [
+     {
+      "id": "ENT-238",
+      "stelle": "bericht_kontext.md 4.6, Tabelle, Zeile „Kampf“, Spalte „später mit Mechanik“; 7.2, Zeile „Kampfbühne Solo … und Party“, Spalte „Braucht neue Mechanik“",
+      "beschreibung": "Beide Stellen nennen „sichtbare Gegnerabsichten“ ohne Einschränkung als spätere Mechanik der Kampfbühne. ENT-19 hat „Gegner-Intent jeden Zug“ verworfen. Erlaubt sind nur Ankündigungen starker Angriffe (KAMPF-04). ENT-238 lässt Signaturen und Ankündigungen nur als Kandidaten mit eigenem Auftrag zu. Der Bericht nennt ENT-19 dort nicht und markiert keine Abweichung. Im aktuellen Bericht (Stand 07:48) ist das behoben.",
+      "schwere": "gering",
+      "beleg": "bericht_kontext 4.6: „Paarabstände im Solokampf (P03), sichtbare Gegnerabsichten, Formationen“; 7.2: „Paarabstände im Solokampf (P03), sichtbare Gegnerabsichten“. Register ENT-19 (verworfen): „Gegner-Intent jeden Zug als Großumbau – nur starke Angriffe ankündigen (KAMPF-04)“. Aktueller Bericht Z. 605/852: „Absichtssymbole in jedem Zug sind verworfen (ENT-19)“."
+     },
+     {
+      "id": "ENT-278",
+      "stelle": "Prototyp js/atlas.js:79 (Symbol für Gildenhallen) und js/figuren.js:95 (Kulisse „gilde“)",
+      "beschreibung": "Der Atlas kennzeichnet Gildenhallen mit einer Lilie (⚜). Die Kulisse der Gildenhalle zeigt ein rotes und ein blaues Banner. ENT-278 legt das einzige Gildensymbol fest: Schwert und Stab gekreuzt hinter rundem Schild, Bronze auf Dunkelgrün. Die Kulisse ist als „Bühnenbild: Platzhalter“ markiert. Das Atlas-Symbol ist nicht markiert, und die Legende erklärt es nicht. Die Sichtung meldete „kein Wappen“ und hat das übersehen. Ein Platzhalter in Wappenform setzt sich leicht fest.",
+      "schwere": "gering",
+      "beleg": "atlas.js:79: const icon = p.dungeon ? '☠' : p.guild ? '⚜' : …; figuren.js:95: <path … fill=\"#6b1f1a\" …/><path … fill=\"#2a4a6b\" …/> (zwei Banner in der Gildenhalle). ENT-278: „Schwert und Stab gekreuzt hinter rundem Schild, Bronze auf Dunkelgrün“."
+     }
+    ],
+    "fazit": "Die Sichtung ist insgesamt gut. Sie ist vollständig: Beide Stapel haben je 68 IDs, es fehlt keine. Die fehlenden Nummern (156, 207, 256, 259, 262, 265, 275) sind schon bewertet. Beide verworfenen Einträge (ENT-161, ENT-255) sind richtig als UI-relevant erkannt. Bei den meisten Grenzen sind die Scheinmechanik-Fallen klar benannt.\n\nWichtigste Korrekturen:\n- Veraltete Code-Aussagen. ENT-169 („nur ‚Stufe‘“) und ENT-219 („Zum Ziel ohne Filter“) beschreiben einen alten Stand. Commit 12b84da6 (07:48) hat beides behoben: buecher.js:115 zeigt „Auftragsstufe“, und kern.js:194 sowie buecher.js:110–113 filtern nach bekannten Orten. Die zwei Prüfhinweise im Fazit von Stapel 3 sind damit erledigt.\n- ENT-208 sagt, die Wochentagsnamen seien offen. ENT-279 hat sie aber festgelegt.\n- ENT-238: ENT-19 (verworfen, keine Absicht in jedem Zug) fehlt. Die Grenze „aus Vermutung“ ist zu schwach. Das Urteil „kein Konflikt“ hält gegen bericht_kontext nicht.\n- ENT-273: Aggro und Pflicht-Tank sind ausgeschlossen, nicht nur aufgeschoben.\n- ENT-278: Der Grenze fehlen „gekreuzt“, der Plakettentext und „Kerben erst über Novice“.\n- Einstufung: ENT-206 (keine klassischen Fantasyvölker), ENT-211 (wie ENT-222/253) und ENT-223 (kein Hinweiszähler) sollten „teilweise“ sein. Bei ENT-158 passt „beibehalten“ besser.\n- Das Fazit von Stapel 4 zählt 17 Mal „beibehalten“. Richtig sind 18 (plus 16 außerhalb_ui ergibt 34).\n\nKonflikte:\n- K-B3-01 ist widerlegt. Der Bericht schlägt keine festen Reisedauern vor, sondern nennt eine offene Weltmodellfrage, und 7.5 lehnt Dauern ab.\n- Den Rang-Insignie-Konflikt (ENT-278) werte ich als unklar. ENT-278 regelt nur die Plakette, die Quelle V3 meint aber den Machtrang.\n- Neu: bericht_kontext nennt „sichtbare Gegnerabsichten“ ohne Grenze (ENT-19/ENT-238).\n- Neu: Der Prototyp nutzt ⚜ und rot-blaue Banner als Gildensymbolik (ENT-278).\n\nIm Prototyp fand ich per grep sonst nichts zu den Stapeln 3 und 4: keine Prozent- oder Siegchancen, keine Absichtssymbole, keine Countdowns, keine Ruf- oder Beziehungswerte, keine Trophäen. Preise kommen nur aus gebuchten Angeboten. Der Mengenzähler im Handel ist die Restmenge aus offerRows, kein simulierter Lagerbestand. „stock“ ist nur das Gildenetikett „manuals“. Der Text der Reise-Pauschale ist korrekt. Nur der Code-Kommentar in atlas.js:4 sagt noch „Untergrenze“.\n\nHinweise außerhalb der Stapel:\n- bericht_kontext.md (07:20) ist älter als der Bericht (07:48). Dort sind die ENT-278-Insignie, die Reisedauern in 7.2, ENT-19 und E20/ENT-24 schon nachgezogen.\n- Prototyp und Werkzeuge ändern sich während der Prüfung: views.mjs, kampf.js, handel.js und das Engine-Bündel um 08:01–08:02, noch nicht committet. So kommt die strenge Rollenregel jetzt auch in die Szenenliste.\n- Der Knopf „Einladen“ (kern.js:203) hat keinen Handler. Die Aussage zu ENT-274 stimmt, der Knopf ist aber wirkungslos."
+   },
+   "5+6": {
+    "fehlende_ids": [],
+    "korrekturen": [
+     {
+      "id": "ENT-298",
+      "feld": "bewertung",
+      "alt": "beibehalten",
+      "neu": "ausserhalb_ui",
+      "grund": "Wegstufen, organische Kanten und Zeitkappen sind Weltmodell-Mechanik und Planungsrichtung. Die Oberfläche zeigt sie höchstens an. Im selben Themenfeld ist ENT-424 als ausserhalb_ui bewertet. Beide sollten gleich eingestuft sein.",
+      "schwere": "fragwuerdig"
+     },
+     {
+      "id": "ENT-298",
+      "feld": "grenze",
+      "alt": "Der Atlas darf Wegstufen nur als grobe Größenordnung zeigen. Er darf keine festen Reisezeiten, Distanzen, Zeitkappen je Strecke oder Pflichtzwischenschritte zeigen.",
+      "neu": "Der Atlas zeigt Reisezeit nur als Engine-Wert (heute die Pauschale 15 oder 60 min aus arrivalFloor). Er zeigt keine Distanz, keine selbst abgeleitete Wegstufe, keine Zeitkappe je Strecke und keine Pflichtzwischenschritte.",
+      "grund": "„Keine festen Reisezeiten“ widerspricht dem eigenen Befund. Der Prototyp zeigt die feste Engine-Pauschale, und ENT-424 erlaubt sie ausdrücklich. ENT-298 leitet Kanten sogar aus Reisezeiten ab. Verboten sind starre Zeitkappen je Strecke, Pflichtzüge und eine zusätzliche PULSE-Lotterie, nicht der Engine-Wert.",
+      "schwere": "fragwuerdig"
+     },
+     {
+      "id": "ENT-345",
+      "feld": "begruendung",
+      "alt": "Vor der Verwendung muss klar sein, dass nur Alaric reist. Die Engine liefert dafür hint im inventoryModel. Das Prototyp-Inventar rendert hint nicht, zeigt aber auch nie einen Benutzen-Knopf, weil usable nicht übergeben wird. Vor einem Produktschritt muss der Hinweis mit.",
+      "neu": "Vor der Verwendung muss klar sein, dass nur Alaric reist. Die Engine liefert dafür hint im inventoryModel. Das Prototyp-Inventar rendert hint nicht und zeigt keinen Benutzen-Knopf, weil usable nicht übergeben wird. Zusatz: In der Kampfvorbereitung liefert availableActions die Option use:<Stein> mit dem Label „<Name> (trägt nur Alaric zum Tor; … bleibt zurück)“. Die Seitenleiste der Kampfbühne kürzt jedes Label mit split(' (') (kampf.js Z. 172). Genau der Pflichthinweis fällt weg und steht nur noch im Tooltip.",
+      "grund": "„Der Benutzen-Knopf erscheint nie“ gilt nur für das Inventarbuch. Auf der Kampfbühne erscheint die Option, aber ohne den Hinweis. Das ist der eigentliche Verstoß gegen ENT-345.",
+      "schwere": "ergaenzung"
+     },
+     {
+      "id": "ENT-356",
+      "feld": "begruendung",
+      "alt": "Lernziele werden nur über HUD und #abandon aufgegeben, auch im Kampf. Attributverteilung im Kampf bleibt gesperrt (ENT-357). Das Prototyp-Charakterbuch zeigt Lernziele ohne Aufgeben-Knopf (Lücke). Die Verteilfläche öffnet auch im Kampf (siehe Konflikt).",
+      "neu": "Lernziele werden nur über HUD und #abandon aufgegeben, auch im Kampf. Attributverteilung im Kampf bleibt gesperrt (ENT-357). Seit Commit 12b84da6 liest der Prototyp growthModel.calm: Im Kampf ist der Punkte-Knopf gesperrt, und die Verteilfläche öffnet nicht (kern.js Z. 185–186, aufstieg.js Z. 14). Offen bleibt: Das Charakterbuch zeigt Lernziele ohne Aufgeben-Knopf und mit roher Ziel-ID. buecher.js Z. 45 nutzt x.name || x.id, growthModel liefert aber {id, label}.",
+      "grund": "Der Konfliktteil ist inzwischen behoben. Die rohe Ziel-ID im Charakterbuch fehlt im Befund. Sie zeigt dem Spieler einen internen Schlüssel statt des Engine-Labels.",
+      "schwere": "ergaenzung"
+     },
+     {
+      "id": "ENT-372",
+      "feld": "begruendung",
+      "alt": "Fluchtregel und Fluchtmalus bleiben unverändert. Der Prototyp zeigt keine Prozentchance. Er macht aber aus jeder Flucht mit Party still einen gemeinsamen Rückzug (siehe Konflikt).",
+      "neu": "Fluchtregel und Fluchtmalus bleiben unverändert. Der Prototyp zeigt keine Prozentchance. Das stille together:true ist seit Commit 12b84da6 entfernt (kampf.js Z. 79–80). Ein Rest bleibt: Die Hotbar-Taste „Flucht“ nimmt die erste Aktion mit kind 'flee'. Im Partykampf legt die Engine flee:group zuerst an. Die Taste wählt dann den gemeinsamen Rückzug, und nur der Tooltip sagt das.",
+      "grund": "Der gemeldete Fehler ist behoben. Der Resteffekt in der Hotbar besteht weiter (neuer Konflikt N-B56-02).",
+      "schwere": "ergaenzung"
+     },
+     {
+      "id": "ENT-363",
+      "feld": "grenze",
+      "alt": "Nach dem Sieg darf es keinen Autoloot-Knopf und kein „alles einsammeln“ geben. Aufheben bleibt ein bewusstes TAKE mit den Grenzen der Engine.",
+      "neu": "Nach dem Sieg wird nichts automatisch aufgehoben, und es gibt keine Zusatzbeute. Jede Aufnahme ist eine bewusste TAKE-Wahl mit den Engine-Grenzen (Ort, Hindernis, Behälter, Besitz, Questbindung, Kampf). Ein Beutestapel zeigt nur, was die Engine als erreichbar führt.",
+      "grund": "Die Entscheidung verbietet Autoloot, Zusatzloot und Neugenerierung. Eine bewusst gewählte Sammelaufnahme über reguläre TAKE-Prüfungen schließt sie nicht ausdrücklich aus. „Kein alles einsammeln“ geht über den Wortlaut hinaus. So ein Knopf wäre eine eigene Designfrage.",
+      "schwere": "fragwuerdig"
+     },
+     {
+      "id": "ENT-446",
+      "feld": "grenze",
+      "alt": "Eine Suchprobe wird nicht hervorgehoben oder vor der Erzählung gezeigt, weil schon ihr Erscheinen Verborgenes verrät; Suchergebnisse ohne Probe stehen nur in der Prosa und müssen auch bei eingeklappter Erzählung erreichbar bleiben.",
+      "neu": "Für gewöhnliche Suche, Jagd und Fährte zeigt die Oberfläche keinen Würfel, keine Fundchance und keine Spurleiste. Eine echte PER-Probe erscheint nur, wenn die Engine sie bucht. Die Oberfläche verstärkt sie nicht, etwa durch Würfelchoreografie vor der Erzählung.",
+      "grund": "Die Entscheidung nennt das Verraten durch eine sichtbare Probe als bekanntes und hingenommenes Restrisiko. Sie verbietet die Anzeige der gebuchten Probe nicht. „Muss bei eingeklappter Erzählung erreichbar bleiben“ ist eine Designempfehlung, keine Grenze aus der Entscheidung.",
+      "schwere": "fragwuerdig"
+     },
+     {
+      "id": "ENT-448",
+      "feld": "begruendung",
+      "alt": "E1 = B legt Bedienregeln fest: Annäherung ohne Pflichtziel, 'Vorschau gleich Ausführung', Fläche mit Annäherung ohne Fokus, Begleiter auf Alarics Seite. Das ist Planungsrichtung, noch nicht umgesetzt. Die Klick-Zielwahl darf daraus keinen Zielzwang machen.",
+      "neu": "E1 = B legt Bedienregeln fest: Annäherung ohne Pflichtziel, Vorschau gleich Ausführung, Fläche mit Annäherung ohne Fokus, Begleiter auf Alarics Seite. Laut Register ist das im Experimentstand umgesetzt, aber nicht ins Produkt übernommen. Die Prototyp-Engine .289 enthält es: availableActions bietet Annäherung und Zurückweichen ohne Pflichtziel und Sprint auch vor Kampfbeginn (User29 P01/P04, action_input.js). Der Prototyp verlangt für Bewegung kein Ziel. Die Klick-Zielwahl darf daraus keinen Zielzwang machen.",
+      "grund": "„Noch nicht umgesetzt“ ist falsch für die Engine, auf der der Prototyp läuft. Das Feld „seit“ der Entscheidung nennt die Umsetzung selbst.",
+      "schwere": "faktisch_falsch"
+     },
+     {
+      "id": "ENT-370",
+      "feld": "ui_relevant",
+      "alt": "ja",
+      "neu": "teilweise",
+      "grund": "Sprint ist Kampfmechanik. Die Oberfläche zeigt und sendet nur, was availableActions liefert. Die Präzisierung ENT-381 ist im Stapel 6 als teilweise und ausserhalb_ui bewertet. Beide Einträge sollten gleich eingestuft sein.",
+      "schwere": "fragwuerdig"
+     },
+     {
+      "id": "ENT-370",
+      "feld": "bewertung",
+      "alt": "beibehalten",
+      "neu": "ausserhalb_ui",
+      "grund": "Wie bei ENT-381: reine Kampfregel, die UI zeigt höchstens an.",
+      "schwere": "fragwuerdig"
+     },
+     {
+      "id": "ENT-378",
+      "feld": "ui_relevant",
+      "alt": "nein",
+      "neu": "teilweise",
+      "grund": "Die Entscheidung schließt „Namenswissen aus Identitätsauflösung“ aus. Das begrenzt, welche Namen Personenbuch, Stichwort-Links und Zielchips zeigen dürfen. ENT-323 mit derselben Klausel ist als teilweise bewertet. Für den Konflikt K-B5-03 (Namensvettern in der Prosa) ist sie direkt einschlägig.",
+      "schwere": "fragwuerdig"
+     },
+     {
+      "id": "ENT-378",
+      "feld": "bewertung",
+      "alt": "",
+      "neu": "ausserhalb_ui",
+      "grund": "Die Auflösung ist Engine-Logik. Die Oberfläche darf sie nur nicht nachbauen.",
+      "schwere": "fragwuerdig"
+     },
+     {
+      "id": "ENT-378",
+      "feld": "bereiche",
+      "alt": "",
+      "neu": "personen, erzaehlung",
+      "grund": "Folgt aus der Neueinstufung.",
+      "schwere": "ergaenzung"
+     },
+     {
+      "id": "ENT-378",
+      "feld": "grenze",
+      "alt": "",
+      "neu": "Personenbuch, Stichwort-Links und Zielchips zeigen Namen nur aus Spielerwissen. Bei mehreren gleichnamigen Kandidaten setzt die Oberfläche selbst keinen Link und kein Ziel.",
+      "grund": "Folgt aus der Neueinstufung und passt zu ENT-323 und ENT-333.",
+      "schwere": "ergaenzung"
+     }
+    ],
+    "konflikt_urteile": [
+     {
+      "id": "K-B5-01",
+      "stelle": "prototypen/js/kampf.js Z. 79 (K.pickAction)",
+      "urteil": "widerlegt",
+      "begruendung": "Der Befund stimmte für den gesichteten Stand. Commit 12b84da6 hat together:true entfernt. Die Bühne übernimmt jetzt genau die gewählte Engine-Aktion. Damit ist auch die Ablehnung ohne Linie weg. Ein Rest bleibt in der Hotbar. Er ist als neuer Konflikt N-B56-02 gemeldet.",
+      "beleg": "kampf.js Z. 79–80: „// Flucht und gemeinsamer Rückzug sind zwei Engine-Aktionen (flee / flee:group); die Bühne übernimmt genau die gewählte (ENT-372).“ K.sel = { ...rest };"
+     },
+     {
+      "id": "K-B5-02",
+      "stelle": "prototypen/js/kern.js Z. 185; prototypen/js/aufstieg.js Z. 10–15",
+      "urteil": "widerlegt",
+      "begruendung": "Der Befund stimmte für den gesichteten Stand. Seit Commit 12b84da6 liest der Prototyp growthModel.calm. Im Kampf ist der Punkte-Knopf gesperrt, und die Verteilfläche öffnet nicht. Offen bleibt nur die bekannte, offen markierte ENT-40-Abweichung (Verteilfläche an sich).",
+      "beleg": "kern.js Z. 185–186: „// Verteilen nur in ruhiger Lage (growthModel.calm), nie im Kampf (ENT-356, ENT-357)“ … g.calm === false ? `<button … disabled …>`; aufstieg.js Z. 14: if (g.calm === false) { AV.toast('Im Kampf wird nicht verteilt. …'); return; }"
+     },
+     {
+      "id": "K-B5-03",
+      "stelle": "bericht_kontext.md 4.4 („Name ↔ Figur“, „Zeigen statt Tippen“, Z. 75 und 79) und 4.5 (Stichwort-Links, Z. 98)",
+      "urteil": "bestaetigt",
+      "begruendung": "Die Quelle schlägt Namenslinks und Zielchips mit ID aus der Prosa vor. Eine Identitätsregel fehlt, und eine Abweichung ist nicht markiert. ENT-333 verlangt belegte Identität statt Namensgleichheit. ENT-378 und ENT-323 schließen Namenswissen aus der Identitätsauflösung aus. Der neuere Repo-Bericht hat die Grenze inzwischen ergänzt (Z. 597: Link nur, wenn der Name genau einer ID gehört). Die gelieferte Berichtsfassung enthält sie nicht.",
+      "beleg": "bericht_kontext Z. 79: „Zeigen statt Tippen: Klick auf Figur, Namen oder Requisit setzt einen Zielchip mit ID …“; Repo-Bericht Z. 597: „Grenze: Ein Name im Text ist noch keine Identität (ENT-333). Ein Link entsteht nur, wenn der Name im Spielerwissen genau einer ID gehört.“"
+     },
+     {
+      "id": "ENT-412",
+      "stelle": "bericht_kontext.md 8.2, Zeile E20 (Z. 433)",
+      "urteil": "bestaetigt",
+      "begruendung": "E20 schlägt als Rückfall vor, die Ankunft sicherer lokaler Wege schon im Spielerzug zu buchen. Das berührt ENT-412. Wichtiger noch: Es ist der Kern des verworfenen ENT-24 („Engine bucht zuerst … Ankunft vor Erzählung“). Die Spalte „Heute gilt“ nennt nur FP-03. „Das wäre Mechanik, keine UI“ ist keine Kennzeichnung als Abweichung. Weil eine verworfene Entscheidung betroffen ist, wiegt der Konflikt eher mittel als gering. Im Repo-Bericht ist E20 inzwischen korrigiert (Z. 959 nennt ENT-24 und ENT-412).",
+      "beleg": "bericht_kontext Z. 433: „Wenn nicht: als Engine-Frage prüfen, ob sichere lokale Wege ihre Ankunft schon im Spielerzug buchen dürfen, nach dem Muster der gekoppelten Wege. Das wäre Mechanik, keine UI“; Register ENT-24 (verworfen): „Engine bucht zuerst: Vorabbuchung, Umkehr der Ankunftsregel, Ankunft vor Erzählung“"
+     },
+     {
+      "id": "ENT-424",
+      "stelle": "bericht_kontext.md 7.2, Zeile „Atlas als Wissensbuch mit Quellsiegeln“ (Z. 343)",
+      "urteil": "bestaetigt",
+      "begruendung": "Die Quelle nennt eine gemalte Karte „mit Wegen und Reisedauern“ als späteren Baustein. Die Spalte „neue Mechanik“ verlangt zwar eine Entscheidung. Sie nennt aber weder ENT-424 (keine neuen Entfernungsklassen, keine Atlasarbeit) noch ENT-220 (keine universellen Reisezeiten). Kapitel 7.5 desselben Berichts rät von Reisedauern ab (Z. 399). Der Bericht widerspricht sich also selbst. Schwere gering. Im Repo-Bericht korrigiert (Z. 858: „keine festen Reisedauern auf der Karte (ENT-220)“).",
+      "beleg": "bericht_kontext Z. 343: „Regionalgeografie für eine gemalte Karte mit Wegen und Reisedauern“; Z. 399: „Engine kennt weder Koordinaten noch Reisedauern“"
+     },
+     {
+      "id": "ENT-455",
+      "stelle": "prototypen/js/kampf.js, positions()",
+      "urteil": "widerlegt",
+      "begruendung": "Der Befund stimmte für den gesichteten Stand (Versatz bis 16,5 Punkte, vierter Goblin bei x = 41). Im aktuellen Arbeitsbaum ist er behoben, aber noch nicht committet. Der Seitenversatz ist jetzt auf ±7,5 der 20 Punkte breiten Bandzelle begrenzt. Jede Figur bleibt sichtbar in ihrem Band. Vor einem Commit sollte das Bild 05/06 neu geprüft werden.",
+      "beleg": "kampf.js Z. 118–125: „Seitlich rücken die Figuren nur so weit auseinander, dass sie innerhalb ihrer Bandzelle bleiben (±7,5 von 20 Punkten) … (ENT-307, ENT-455)“; const step = Math.min(11, 7.5 / ((cols - 1) / 2 + 0.25)); const dx = (col - (cols - 1) / 2) * step + (list.length > 1 ? (row ? step / 4 : -step / 4) : 0);"
+     },
+     {
+      "id": "ENT-446",
+      "stelle": "bericht_kontext.md 4.5 (erster Punkt) und 4.4 („Überflieger“); Designschalter „nur Zugkarte“ in prototypen/js/kern.js",
+      "urteil": "widerlegt",
+      "begruendung": "Als Entscheidungskonflikt trägt der Befund nicht. ENT-446 verteilt die Suche zwischen Erzähler und Engine. Sie regelt nicht, ob die Erzählung einklappbar sein darf. Mechanische Folgen (Beute, Begegnung, Auftragsfortschritt) bucht die Engine weiter, und Zugkarte und Bücher zeigen sie. Der Satz in 4.5 ist aber zu absolut und sollte eingeschränkt werden. Das ist ein Designhinweis. Der Prototyp nennt ihn inzwischen im Designschalter (kern.js Z. 392, nicht committet).",
+      "beleg": "kern.js Z. 392: „„nur Zugkarte“ verliert Such-, Jagd- und Fährtenergebnisse: Sie stehen nur in der Prosa (ENT-446).“; bericht_kontext 4.5: „Man muss sie nicht lesen, um zu wissen, was gilt.“"
+     }
+    ],
+    "neue_konflikte": [
+     {
+      "id": "N-B56-01",
+      "stelle": "prototypen/js/kern.js Z. 199 (Personenspalte), Z. 260 (drawStage), Z. 334; prototypen/js/kampf.js Z. 23 (K.data, Kampfvorbereitung); Engine src/ui/model/people.js Z. 24; Produkt src/ui/view/hub.js Z. 437; Bericht 4.4/X22 und Repo-Bericht Z. 410, 558, 708",
+      "beschreibung": "Szenenbühne, Personenspalte und Kampfvorbereitung nehmen Personen aus peopleModel. peopleModel liest nur scene.present. Es filtert weder scene.concealed noch volle Deckung. Verborgene IDs stehen aber in scene.present: Eine PULSE-Gruppe, die ungesehen eintrifft, landet nur zusätzlich in scene.concealed (v4/world.js Z. 648). Diese Gegner erscheinen dann als Figur mit Band und in der Kampfvorbereitung als Gegner. Der Bericht sagt „Verdeckte Gegner und Gegner in voller Deckung erscheinen nicht“. Das gilt nur für combatView im laufenden Kampf. Betroffen sind ENT-349 (keine Preisgabe verborgener Gegner) und ENT-312 (Verborgenheit aus dem gebuchten Stand). Dasselbe Muster steckt im Produkt: Die Anwesenheitsseite in hub.js rendert aus peopleModel. Der Bericht nennt als Leck nur hud.js 326–334.",
+      "schwere": "mittel",
+      "beleg": "people.js Z. 24: return (s.scene?.present || []).filter((id) => id !== 'pc' && s.entities[id]).map(…); v4/fight_help.js Z. 18 filtert dagegen: .filter((id) => s.scene.positions?.[id]?.cover !== 'full' && !(s.scene.concealed || []).includes(id)); kampf.js Z. 23: const foes = (v.people || []).filter((p) => p.hostile && !p.dead);"
+     },
+     {
+      "id": "N-B56-02",
+      "stelle": "prototypen/js/kampf.js Z. 208 (K.hotbarHtml) und Z. 172/174 (Seitenleiste, Markierung und „Gewählt“)",
+      "beschreibung": "Die Engine legt im Partykampf flee:group vor flee an. Die Hotbar nimmt die erste Aktion mit kind 'flee' und beschriftet sie fest mit „Flucht“. Wer im Partykampf diese Taste drückt, wählt den gemeinsamen Rückzug. Nur der Tooltip sagt das. Die Seitenleiste markiert nach kind und dir, nicht nach key. Bei Flucht und Rückzug, bei Kapitulation allein und für die Gruppe (surrender:group) und bei mehreren use:-Optionen leuchten deshalb beide Knöpfe. „Gewählt“ nennt die erste passende Aktion, nicht unbedingt die gewählte. ENT-372 verlangt, dass die Fluchtoptionen der Engine unverändert angeboten werden.",
+      "schwere": "gering",
+      "beleg": "kampf.js Z. 208: flee = d.actions.find((a) => a.kind === 'flee') … <span class=\"ic\">⇠</span>Flucht; Z. 172: K.sel?.kind === a.kind && (K.sel.dir || null) === (a.dir || null) ? 'on' : ''; Engine action_input.js Z. 529–530: if (state.encounter?.line) actions.push({key:'flee:group',…,label:'Gemeinsamer Rückzug'}); if (state.encounter) actions.push({key:'flee',kind:'flee',label:'Flucht (ganzer Zug)'});"
+     },
+     {
+      "id": "N-B56-03",
+      "stelle": "prototypen/js/kampf.js Z. 172, 174, 179 (label.split(' (')[0])",
+      "beschreibung": "Die Kampfbühne zeigt von jedem Engine-Label nur den Teil vor der ersten Klammer. In den Klammern stehen aber Pflichthinweise der Engine. Beim Return Stone fällt „trägt nur Alaric zum Tor; … bleibt zurück“ weg (ENT-345). Beim Sprint fallen „ganzer Zug, zwei Bänder“ und vor Kampfbeginn „ganze Handlung, zwei Bänder, nicht leise“ weg (ENT-370, ENT-381, ENT-448). Bei Flucht fällt „ganzer Zug“ weg, bei Ausweichen der echte Wert „−25 % Distanzschaden“. Die Hinweise stehen nur im title-Tooltip.",
+      "schwere": "gering",
+      "beleg": "kampf.js Z. 172: title=\"${esc(a.label)}\">${esc(a.label.split(' (')[0])}</button>; Engine action_input.js Z. 548: label: behind.length ? `${o.name} (${stoneAloneText(state,content,behind)})` : o.name; Z. 537: 'Sprint heran (ganze Handlung, zwei Bänder, nicht leise)'"
+     },
+     {
+      "id": "N-B56-04",
+      "stelle": "bericht_kontext.md 4.6 (Z. 106) und 7.2 (Z. 337); Repo-Bericht Z. 86 (FP-04), 605, 852; prototypen/js/kampf.js (ganze Datei); werkzeuge/views.mjs Z. 51",
+      "beschreibung": "Der Bericht meldet die Kampfbühne „Party auf der echten 7-Punkt-Linie“ als gebaut. combatView liefert zwar line aus E.combatLine. kampf.js liest dieses Feld aber nirgends. Auch im Partykampf zeigt die Bühne nur Bänder relativ zu Alaric (Tabelle X). Die Lage der Begleiter auf der Linie, Gegner auf beiden Seiten und Paarabstände in der Gruppe sieht man nicht. Betroffen sind ENT-275 (Partylinie im HUD), ENT-455 (P06 nutzt die Party-Linie) und ENT-448 (Begleiter auf Alarics Seite der Party-Linie). Die Aussage steht auch im neueren Repo-Bericht noch.",
+      "schwere": "gering",
+      "beleg": "views.mjs Z. 51: line: safe(() => E.combatLine(s, name)); grep über prototypen/js/*.js findet kein „.line“ außer handel.js (Handelszeilen); bericht_kontext Z. 106: „Party auf der echten 7-Punkt-Linie … ja, gebaut“"
+     },
+     {
+      "id": "N-B56-05",
+      "stelle": "bericht_kontext.md 4.6 (Z. 106, Spalte „später mit Mechanik“) und 7.2 (Z. 337)",
+      "beschreibung": "Die gelieferte Berichtsfassung führt „sichtbare Gegnerabsichten“ als späteren Baustein. Sie nennt weder das verworfene ENT-19 (Gegner-Intent jeden Zug) noch die Grenze aus ENT-382 (keine vorhergesagten Gegnerziele). Erlaubt ist nach Register nur die Ankündigung starker Angriffe (KAMPF-04). Der Repo-Bericht hat das inzwischen korrigiert (Z. 348, 605, 852).",
+      "schwere": "gering",
+      "beleg": "bericht_kontext Z. 106 / Z. 337: „sichtbare Gegnerabsichten“; Repo-Bericht Z. 852: „Absichtssymbole in jedem Zug sind verworfen (ENT-19)“"
+     }
+    ],
+    "fazit": "Die Sichtung ist vollständig, es fehlen keine IDs. Alle 133 Einträge aus Stapel 5 und 6 sind bewertet. Die meisten Einstufungen sind gut begründet und am Code belegt. Die Grenzen zu Handel, Reise, Kampf und Wissen treffen die verworfenen Entscheidungen meist sauber.\n\nWichtigste Korrekturen:\n- ENT-298: Die Grenze „keine festen Reisezeiten“ widerspricht ENT-424 und dem Prototyp. Die Engine-Pauschale ist erlaubt. Die Bewertung sollte ausserhalb_ui sein.\n- ENT-448: „Noch nicht umgesetzt“ ist für Engine .289 falsch. P01/P04 stehen in availableActions.\n- ENT-370 und ENT-381 sind ungleich eingestuft. ENT-378 ist zu Unrecht nicht UI-relevant, weil es Namenswissen begrenzt wie ENT-323.\n- ENT-363 und ENT-446: Die Grenzen gehen über den Wortlaut der Entscheidung hinaus.\n- ENT-345: Das eigentliche Problem ist die Kampfbühne. Sie schneidet den Return-Stone-Hinweis ab.\n\nKonflikte: Die Codebefunde K-B5-01, K-B5-02 und ENT-455 stimmten zum Zeitpunkt der Sichtung. Sie sind inzwischen behoben: die ersten beiden in Commit 12b84da6, ENT-455 im noch nicht committeten Arbeitsbaum. Die Berichtsbefunde K-B5-03, ENT-412 und ENT-424 sind für die gelieferte Fassung bestätigt. Im neueren Repo-Bericht sind sie schon korrigiert. E20 berührt eigentlich die verworfene ENT-24. Das wiegt schwerer als angegeben. ENT-446 ist kein Entscheidungskonflikt, nur ein Designhinweis.\n\nNeu und am wichtigsten ist N-B56-01 (mittel). Bühne, Personenspalte und Kampfvorbereitung zeigen verborgene Gegner und Gegner in voller Deckung, weil peopleModel nicht filtert. Der Bericht behauptet das Gegenteil. Das Produkt hat dieselbe Lücke in hub.js. Weitere neue Befunde sind gering:\n- Die Taste „Flucht“ wählt im Partykampf den Rückzug.\n- Die Labelkürzung schneidet Engine-Hinweise ab.\n- Die Partylinie wird nicht gezeichnet, obwohl der Bericht sie als gebaut meldet.\n- Die Gegnerabsichten stehen ohne ENT-19 im Bericht.\n\nRandbefunde:\n- Die Agenten haben richtig gesehen, dass ENT-450/451 in .289 schon umgesetzt sind (rules.json).\n- Der Kopfkommentar in atlas.js spricht noch von „Untergrenze“.\n- buecher.js zeigt rohe Lernziel-IDs statt label."
+   }
+  }
  }
 }

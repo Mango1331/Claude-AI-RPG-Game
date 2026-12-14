@@ -42,7 +42,8 @@ export function makeViews(E, content) {
                 short: cost && Number(pc.current[cost.resource] ?? 0) < cost.amount ? cost.resource.toUpperCase() : null,
                 type: sk.type_text || null, effect: sk.effect_text || null };
         }).filter(Boolean);
-        const order = (enc.order || []).filter((id) => enc.combatants[id] && alive(enc.combatants[id])).map((id) => ({ id, label: name(id), current: id === enc.current }));
+        // auch die Zugleiste nennt keinen verborgenen Gegner (Prüfbefund N-B56-01)
+        const order = (enc.order || []).filter((id) => enc.combatants[id] && alive(enc.combatants[id]) && !hiddenFoe(enc.combatants[id])).map((id) => ({ id, label: name(id), current: id === enc.current }));
         const avail = safe(() => E.availableActions(s, content), { actions: [], targets: [] });
         return {
             id: enc.id, round: enc.round, current: enc.current, phase: enc.phase || null,
@@ -94,6 +95,10 @@ export function makeViews(E, content) {
      *  nehmen in .289 den ersten Beruf ohne Sichtbarkeitsprüfung (Prüfbefund zu ENT-144, im aufgezeichneten Material ohne Fall). */
     const knownRole = (s, id) => safe(() => E.truth(s, id, 'occupation').find((f) => (f.visibility || 'public') === 'public' || s.knowledge?.pc?.[f.id])?.o || null, null);
 
+    /** Verborgen oder in voller Deckung: erscheint weder auf der Bühne noch in der Personenspalte noch in der Kampfvorbereitung.
+     *  peopleModel liest in .289 nur scene.present und filtert das nicht (Prüfbefund N-B56-01; atmosphere.js filtert concealed). */
+    const hiddenHere = (s, id) => (s.scene?.concealed || []).includes(id) || s.scene?.positions?.[id]?.cover === 'full';
+
     /** Personenbuch: wen Alaric kennt (geteilte Geschichte, Momente, Absprachen). Nur Spielerwissen, keine Werte. */
     function peopleBook(s) {
         return Object.values(s.entities || {}).filter((e) => e.kind === 'npc').map((e) => {
@@ -128,8 +133,9 @@ export function makeViews(E, content) {
         const sit = safe(() => E.atmosphereSituation(s, content, { chat: chat.slice(0, end) }));
         return {
             status: safe(() => E.statusModel(s, content)), sheet: safe(() => E.sheetModel(s, content)), growth: safe(() => E.growthModel(s, content)),
-            inventory: safe(() => E.inventoryModel(s, content)), quests: safe(() => E.questsModel(s, content), []), payments: safe(() => E.paymentsModel(s, content), []),
-            present: safe(() => E.presentModel(s, content)), people: safe(() => E.peopleModel(s, content).map((p) => (p.kind === 'npc' ? { ...p, role: knownRole(s, p.id) } : p)), []), travel: safe(() => E.travelOptions(s, content)),
+            // wie das HUD (action_composer.js: usable = die use-Optionen aus availableActions), sonst erscheint nie ein Benutzen-Knopf
+            inventory: safe(() => E.inventoryModel(s, content, { usable: safe(() => E.availableActions(s, content).actions.filter((a) => a.kind === 'use').map((a) => a.object), []) })), quests: safe(() => E.questsModel(s, content), []), payments: safe(() => E.paymentsModel(s, content), []),
+            present: safe(() => E.presentModel(s, content)), people: safe(() => E.peopleModel(s, content).filter((p) => !hiddenHere(s, p.id)).map((p) => (p.kind === 'npc' ? { ...p, role: knownRole(s, p.id) } : p)), []), travel: safe(() => E.travelOptions(s, content)),
             dungeon: safe(() => E.dungeonMapModel(s, content)), combat: combatView(s), trade: tradeView(s), atlas: atlasView(s), board: boardView(chat, end, s),
             rest: safe(() => E.restPlaceLine(s, content)),
             atmosphere: sit && !sit.error ? { ...sit, music: safe(() => E.musicCategory(sit)), ambient: safe(() => E.ambientCategory(sit)) } : sit,

@@ -2629,7 +2629,8 @@
     "ENT-58",
     "ENT-311",
     "ENT-309",
-    "ENT-349"
+    "ENT-349",
+    "ENT-459"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -2688,10 +2689,14 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "User30-Korrekturpatch .289, Umsetzung und interne Abnahme (Experiment .289, nicht übernommen)",
+     "recherche/AVERETH_USER30_KORREKTURPATCH_289_UMSETZUNG_UND_ABNAHME.md"
     ]
    ],
    "quellen_d": "W6, K12",
-   "beobachtung": "Fable .279 F1/F2/F3/F5, V4/V5: korrekt gemeldeter Halt kann Gefahrengruppe verlieren, Fortsetzung fehlt, lokaler Vorschritt verschiebt Halteort, Wegwortprüfung irrt. Gemeinsame autoritative Etappe; mit GPT-279-05 abgleichen, Restbehebung offen. Korrekturpaket GPT-279 (eddeb001): GPT-279-05 behoben. Ein vor dem Aufbruch erzählter Neuer bleibt trotz Halt am Ausgangsort; die Bezeichnung des Neuen („road guard“) ist kein Wegwort; nach dem Satz der Ankunft Erzählte stehen am Ziel. F5 damit abgedeckt, Fables Probe noch nicht wiederholt; F1–F4 und F6 offen. Dungeon B3: tatsächliche Etappe und erster Halt einschließlich Encounter/Falle an dieselbe autoritative Reisegrundlage anbinden; bereits laufende .280 nicht doppelt bearbeiten. .280 (502b4c76): F1–F3 und F5 behoben: eine Etappe bestimmt Fenster, Start, Halt und Fortsetzung (V4); die Meldung des Halts ist der Halt; das bekannte Ziel bleibt nach Halt oder Unterwegs-Ereignis; der Ort eines Neuen kommt aus der Meldung (Extractorregel 44), keine Wegwörter mehr. GPT-280-01/02 (.280 502b4c76): autoritative Etappe gewählt, aber Halte-/Passingpfade lesen noch letztes GO und sammeln expected.with aller GO; benannter Nicht-Realm-Halt kann eine nachfolgende falsche Ankunft als ok bestätigen, ohne dass der PC teleportiert wird. Gezielte Gegenproben vor Freigabe, mit ENT-311/313/349 koordinieren. Keine erneute PULSE-Balancearbeit. .281 (Etappe 2 508e6a3d; Gegenreview 1): GPT-280-01/02 und Fable W7 behoben: ein je Antwort einmal gebildeter Etappenwert (world.js leg) für Gruppe, Halt, Unterwegs-Punkt, Ankunft, Fortsetzung und Tor; die ausstehende Markierung fällt erst am Start der Etappe; ein benannter Halt bestätigt nur sich (stopAlias); auth.pulse.leg hält den Schritt, über den PULSE entschied. GPT-Gegenreview 1 B.2 (chronologische Haltegrenze, bestätigter Etappenbeginn) für den Korrekturpatch nach .281."
+   "beobachtung": "Fable .279 F1/F2/F3/F5, V4/V5: korrekt gemeldeter Halt kann Gefahrengruppe verlieren, Fortsetzung fehlt, lokaler Vorschritt verschiebt Halteort, Wegwortprüfung irrt. Gemeinsame autoritative Etappe; mit GPT-279-05 abgleichen, Restbehebung offen. Korrekturpaket GPT-279 (eddeb001): GPT-279-05 behoben. Ein vor dem Aufbruch erzählter Neuer bleibt trotz Halt am Ausgangsort; die Bezeichnung des Neuen („road guard“) ist kein Wegwort; nach dem Satz der Ankunft Erzählte stehen am Ziel. F5 damit abgedeckt, Fables Probe noch nicht wiederholt; F1–F4 und F6 offen. Dungeon B3: tatsächliche Etappe und erster Halt einschließlich Encounter/Falle an dieselbe autoritative Reisegrundlage anbinden; bereits laufende .280 nicht doppelt bearbeiten. .280 (502b4c76): F1–F3 und F5 behoben: eine Etappe bestimmt Fenster, Start, Halt und Fortsetzung (V4); die Meldung des Halts ist der Halt; das bekannte Ziel bleibt nach Halt oder Unterwegs-Ereignis; der Ort eines Neuen kommt aus der Meldung (Extractorregel 44), keine Wegwörter mehr. GPT-280-01/02 (.280 502b4c76): autoritative Etappe gewählt, aber Halte-/Passingpfade lesen noch letztes GO und sammeln expected.with aller GO; benannter Nicht-Realm-Halt kann eine nachfolgende falsche Ankunft als ok bestätigen, ohne dass der PC teleportiert wird. Gezielte Gegenproben vor Freigabe, mit ENT-311/313/349 koordinieren. Keine erneute PULSE-Balancearbeit. .281 (Etappe 2 508e6a3d; Gegenreview 1): GPT-280-01/02 und Fable W7 behoben: ein je Antwort einmal gebildeter Etappenwert (world.js leg) für Gruppe, Halt, Unterwegs-Punkt, Ankunft, Fortsetzung und Tor; die ausstehende Markierung fällt erst am Start der Etappe; ein benannter Halt bestätigt nur sich (stopAlias); auth.pulse.leg hält den Schritt, über den PULSE entschied. GPT-Gegenreview 1 B.2 (chronologische Haltegrenze, bestätigter Etappenbeginn) für den Korrekturpatch nach .281. Fortschreibung 14.12.2026: A1: ein PULSE- oder Berichtshalt nach echtem Aufbruch bucht auch im selben Gebiet einen Wegpunkt (Tote und Ortsfiguren bleiben zurück); ein Halt am Tor der Zielstadt ist die Ankunft in der Stadt, das Ziel darin bleibt offen (C30-07, C30-09) im Experimentstand .289 (`experiment/287-architecture-simplification`, Produkt `8166f07d`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand."
   },
   {
    "id": "WELT-03",
@@ -7132,7 +7137,8 @@
    "codebelege": [],
    "siehe": [
     "KAMPF-09",
-    "KAMPF-12"
+    "KAMPF-12",
+    "ENT-457"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -7149,10 +7155,14 @@
     [
      "Abnahme und Installation .277",
      "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "User30-Korrekturpatch .289, Umsetzung und interne Abnahme (Experiment .289, nicht übernommen)",
+     "recherche/AVERETH_USER30_KORREKTURPATCH_289_UMSETZUNG_UND_ABNAHME.md"
     ]
    ],
    "quellen_d": "",
-   "beobachtung": "User21 M64–M67: zwei Ghule einer Grabung als getrennte creature.new (B SHORT, C MEDIUM), Kampf gegen B endete, C sah zu; HUD ohne Zielknopf für C."
+   "beobachtung": "User21 M64–M67: zwei Ghule einer Grabung als getrennte creature.new (B SHORT, C MEDIUM), Kampf gegen B endete, C sah zu; HUD ohne Zielknopf für C. Fortschreibung 14.12.2026: A2: menschliche Gegnergruppen als einzelne kampffähige Personen, Gegner einer Antwort als eine Gruppe (foesTogether, ENT-457) im Experimentstand .289 (`experiment/287-architecture-simplification`, Produkt `8166f07d`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand."
   },
   {
    "id": "MON-01",
@@ -7561,7 +7571,7 @@
    },
    "besitzstand": "",
    "rest": "Eine etablierte Population trägt mit kleiner fester Chance (Seed + Population) ein außergewöhnliches Individuum mit Elite-Profil und einem sichtbaren Merkmal; Zeichen vorab erkennbar (Spuren, Schäden, Gerücht). Später ein seltener höherrangiger Irrläufer (E in F-Gebiet) nach gleicher Regel. Möglicher späterer Einzelzielvertrag (DEFEAT_ONE, Fachplan D). Höherrangige Irrläufer sind noch nicht für die erste Stufe freigegeben; gesondert ausgestalten, mit erkennbarer Gefahr und Ausweich-/Rückzugsmöglichkeiten.",
-   "beobachtung": "G01: außerhalb von Dungeons 40 normale Kreaturenprofile, 0 Elite, 0 Boss. Forschung I: regionale Kandidaten für Populationsbesonderheiten je Beispielregion (Beleg 05 §7). Forschung J: Populationsbesonderheiten als Träger von Signaturen und Wahrnehmungsprofil",
+   "beobachtung": "G01: außerhalb von Dungeons 40 normale Kreaturenprofile, 0 Elite, 0 Boss. Forschung I: regionale Kandidaten für Populationsbesonderheiten je Beispielregion (Beleg 05 §7). Forschung J: Populationsbesonderheiten als Träger von Signaturen und Wahrnehmungsprofil Fortschreibung 14.12.2026: Teilschritt (kein Elite-Profil, kein Merkmal): natürlich stärkere Einzeltiere im Populationsfenster, gezielte Suche nach Stärkerem (ENT-460); Gruppenjagd und Wiederfinden Geflohener (ENT-458) im Experimentstand .289 (`experiment/287-architecture-simplification`, Produkt `8166f07d`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand.",
    "bedingung": "Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend. nach Weltanker v1 oder gemeinsam damit.",
    "leitplanke": "Kein Nemesis, kein Wachstum über bloße Zeit (ENT-22, ENT-65), keine PC-Skalierung (ENT-05); Elite nur als feste Festlegung, nie aus Prosa (Designation Lock); Kampf nach normalen Regeln; Bossloot-Elitestufe unverändert.",
    "einwaende": [],
@@ -7582,7 +7592,8 @@
     "ENT-65",
     "ENT-79",
     "ENT-150",
-    "ENT-231"
+    "ENT-231",
+    "ENT-460"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -7611,6 +7622,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ],
+    [
+     "User30-Korrekturpatch .289, Umsetzung und interne Abnahme (Experiment .289, nicht übernommen)",
+     "recherche/AVERETH_USER30_KORREKTURPATCH_289_UMSETZUNG_UND_ABNAHME.md"
     ]
    ],
    "quellen_d": ""
@@ -7647,7 +7662,8 @@
     "PROG-11",
     "PROG-12",
     "QUEST-14",
-    "ENT-357"
+    "ENT-357",
+    "ENT-462"
    ],
    "klassifikation": "REG „umgesetzt als Fachentscheidung“, INV/HIS „teilweise“. Entschieden: teilweise (Beobachtung offen).",
    "kennungen": [
@@ -7725,10 +7741,14 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "User30-Korrekturpatch .289, Umsetzung und interne Abnahme (Experiment .289, nicht übernommen)",
+     "recherche/AVERETH_USER30_KORREKTURPATCH_289_UMSETZUNG_UND_ABNAHME.md"
     ]
    ],
    "quellen_d": "K8, U01 Z20, U04 Z13",
-   "beobachtung": "User21-Dungeonbalance in QUEST-04 erhalten; kein pauschaler Bossbuff, keine Änderung der PULSE-Chance, keine Neubalance in .277. Forschung D: Lohn-/XP-Spannen und Teilstufen, Nichtkampf-Faktoren, Gegenstandsbelohnungen und Kaufkraft mit E abstimmen; N14 kein Gildencredit bei Teilstufe, N9 neue Taten ohne Klassenwirkung. Keine Balancefreigabe. Forschung E: bei gleichstufigen gewöhnlichen Vergleichsgegnern rechnerisch 1,67 Kills/Level, nicht tatsächliches Spieltempo. Fünf natürliche Mage-Solo-F1-Räumungen ab L1/L2 bis L5; User21 L3→L7 durch Ghoul-Jagd, kein natürlicher E-Beleg. Tränke im betrachteten natürlichen Dungeonspiel ungenutzt. Neue Begegnungen erhöhen XP/Beute, kein XP-Nerf. F→E-Einkommensdelle siehe PROG-12. WP4-A: Attributpunkte im aktiven Kampf nicht verteilen, danach unverändert freie Verteilung; keine Balance- oder XP-Anpassung. B6 tatsächliche Munition; B9 bestehende Lernbelege reparieren. .281 (Etappe 7): WP4-A umgesetzt (#assign und alle Wege im Kampf abgelehnt); B9 Trainingsabschnitte zählen für die Spielweise; keine Balanceänderung."
+   "beobachtung": "User21-Dungeonbalance in QUEST-04 erhalten; kein pauschaler Bossbuff, keine Änderung der PULSE-Chance, keine Neubalance in .277. Forschung D: Lohn-/XP-Spannen und Teilstufen, Nichtkampf-Faktoren, Gegenstandsbelohnungen und Kaufkraft mit E abstimmen; N14 kein Gildencredit bei Teilstufe, N9 neue Taten ohne Klassenwirkung. Keine Balancefreigabe. Forschung E: bei gleichstufigen gewöhnlichen Vergleichsgegnern rechnerisch 1,67 Kills/Level, nicht tatsächliches Spieltempo. Fünf natürliche Mage-Solo-F1-Räumungen ab L1/L2 bis L5; User21 L3→L7 durch Ghoul-Jagd, kein natürlicher E-Beleg. Tränke im betrachteten natürlichen Dungeonspiel ungenutzt. Neue Begegnungen erhöhen XP/Beute, kein XP-Nerf. F→E-Einkommensdelle siehe PROG-12. WP4-A: Attributpunkte im aktiven Kampf nicht verteilen, danach unverändert freie Verteilung; keine Balance- oder XP-Anpassung. B6 tatsächliche Munition; B9 bestehende Lernbelege reparieren. .281 (Etappe 7): WP4-A umgesetzt (#assign und alle Wege im Kampf abgelehnt); B9 Trainingsabschnitte zählen für die Spielweise; keine Balanceänderung. Fortschreibung 14.12.2026: keine XP- oder Balanceänderung (ENT-460); temporärer Test-XP-Faktor neuer Kampagnen als Einstellung, Standard 1 (ENT-462) im Experimentstand .289 (`experiment/287-architecture-simplification`, Produkt `8166f07d`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand."
   },
   {
    "id": "PROG-02",
@@ -12520,7 +12540,8 @@
    "codebelege": [],
    "siehe": [
     "PROG-08",
-    "TECH-23"
+    "TECH-23",
+    "ENT-459"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -12550,10 +12571,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f"
+    ],
+    [
+     "User30-Korrekturpatch .289, Umsetzung und interne Abnahme (Experiment .289, nicht übernommen)",
+     "recherche/AVERETH_USER30_KORREKTURPATCH_289_UMSETZUNG_UND_ABNAHME.md"
     ]
    ],
    "quellen_d": "T2",
-   "beobachtung": "Forschung F: Wachstum gemessen; kompakte Gegnerzählung bleibt zurückgestellt."
+   "beobachtung": "Forschung F: Wachstum gemessen; kompakte Gegnerzählung bleibt zurückgestellt. Abgrenzung 14.12.2026: Der Experimentstand .289 (B3, Produkt `8166f07d`) zeigt einen Gegner und seine Beute im Singular und zählt Buchstaben nur unter Gegnern im Spiel; Ids, species und Stapel-Ids sind unverändert. Das ist keine Umsetzung von TECH-02; der Gegner-Lebenszyklus bleibt zurückgestellt (ENT-459)."
   },
   {
    "id": "TECH-03",
@@ -15190,7 +15215,7 @@
    },
    "besitzstand": "Nur Experimentstand `experiment/287-architecture-simplification` (.288, `a95b8ca0`), nicht im regulären Stand A0 `851f6278`: Eine Bedingung, die nur seine eigene Zahlung oder seinen eigenen Preis nennt („if you pay now“), ist keine Bedingung; eine Rückgabe gilt nur für den unmittelbar folgenden Satzteil (P07, `finance_evidence.js`).",
    "rest": "Übernahme in einen regulären Stand (nicht beschlossen); unabhängige Abnahme (GPT-Diffreview) und natürliche Prüfung stehen aus. Vorheriger Rest: Vorschlag COND-01: Eine Bedingung, die nur sein eigenes Ja ist („if you say yes“, „if you agree“), ist mit seiner Zustimmung erfüllt (`CONDITIONAL_IF` in `finance_evidence.js`). Rot/Grün am Original N6-R-42010-T1 #41→#42; Schutzfälle („if the appraiser says yes“, „if the hides are dry“, „if you can bring the claws“) bleiben offen. Nicht übernommen, weil der Schutztest „N9 B: the finance reader is frozen“ rot wird. Entwurf, Test und Fixture im Archiv unter `auswertung/proposals/COND-01/`.",
-   "beobachtung": "Nutzertest 11.12.2026: „if you've it“, „if the walker wants a bed“, „ten if you eat less“ machten ein klares Geschäft unverbindlich. Auf N8 viermal (P3-W-43001-N8 #22, P3-R-43002-N8-T1 #61, P3-M-43003-N8-T1 #48, P3-M-43003-N8-T3 #21), davor N6-R-42010-T1 #41/#42 und N2-W-42001-T1 #36/#37 („if you can stand up at the table“: Abendessen für 5 Gold abgelehnt). Folge: je eine Zusatzeingabe, einmal 5 Gold mehr bezahlt, keine Fehlbuchung. Fortschreibung 13.12.2026: P07 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand.",
+   "beobachtung": "Nutzertest 11.12.2026: „if you've it“, „if the walker wants a bed“, „ten if you eat less“ machten ein klares Geschäft unverbindlich. Auf N8 viermal (P3-W-43001-N8 #22, P3-R-43002-N8-T1 #61, P3-M-43003-N8-T1 #48, P3-M-43003-N8-T3 #21), davor N6-R-42010-T1 #41/#42 und N2-W-42001-T1 #36/#37 („if you can stand up at the table“: Abendessen für 5 Gold abgelehnt). Folge: je eine Zusatzeingabe, einmal 5 Gold mehr bezahlt, keine Fehlbuchung. Fortschreibung 13.12.2026: P07 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand. Fortschreibung 14.12.2026: A3: konzessive Wörter („even if“) und reine Warenabgrenzung sind keine Bedingung; echte Bedingungen bleiben offen (ENT-456) im Experimentstand .289 (`experiment/287-architecture-simplification`, Produkt `8166f07d`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand.",
    "bedingung": "Übernahme nur nach unabhängiger Abnahme und ausdrücklicher Nutzerentscheidung.",
    "leitplanke": "Der Finanzleser bleibt eingefroren (ENT-425; nach D3 neuer SHA-Stand); eine Änderung nur mit Nutzerentscheidung. Echte Bedingungen Dritter oder einer Sache bleiben offen; keine Wortliste.",
    "einwaende": [],
@@ -15200,7 +15225,8 @@
    "siehe": [
     "ENT-425",
     "ENT-430",
-    "ENT-435"
+    "ENT-435",
+    "ENT-456"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -15237,6 +15263,10 @@
     [
      "User29-Verbesserungspatch, Umsetzung und interne Abnahme (P07, Experiment .288, nicht übernommen)",
      "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
+    ],
+    [
+     "User30-Korrekturpatch .289, Umsetzung und interne Abnahme (Experiment .289, nicht übernommen)",
+     "recherche/AVERETH_USER30_KORREKTURPATCH_289_UMSETZUNG_UND_ABNAHME.md"
     ]
    ]
   },
@@ -28343,6 +28373,217 @@
     [
      "Abdeckungsmatrix P01–P35",
      "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#11-abdeckungsmatrix-p01p35"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-456",
+   "titel": "User30 A3: Handel vollständig vereinfacht, mit den GPT-Präzisierungen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag „Avereth – User30-Korrekturpatch .289 und Vorbereitung der Architekturfreigabe“, 14.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Konzessive Wörter („even if“) und reine Warenabgrenzung sind keine offene Bedingung; Gebote derselben Antwort sind Alternativen und bestehen nebeneinander, nur eine spätere Antwort ersetzt überlappende; „the whole lot“ meint die konkret vor dem Käufer liegenden Waren; eine Zustimmung ohne gelistetes Angebot ordnet die Engine nach Gegenüber und Gesamtpreis zu, bei mehreren passenden Rückfrage; nach einem Verkauf schließen Gebote auf nicht mehr gehaltene Waren. Preis allein ist nie Zustimmung; echte Bedingungen bleiben offen; keine Preis- oder Währungsänderung. Umgesetzt in AP3 (.289).",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "14.12.2026 (Nutzerentscheidung im Auftrag .289; im Experimentstand .289 umgesetzt und intern technisch geprüft, nicht übernommen)",
+   "reaktivierung": "",
+   "siehe": [
+    "HANDEL-04",
+    "HANDEL-12",
+    "ENT-435"
+   ],
+   "belege": [
+    [
+     "User30 Claude-Gesamtprüfung",
+     "testrun_10b/user-20261213-083903-288/CLAUDE_ABSCHLUSSREVIEW.md"
+    ],
+    [
+     "User30 GPT-Gegenreview mit Präzisierungen",
+     "testrun_10b/user-20261213-083903-288/GPT_GEGENREVIEW_CLAUDE.md"
+    ],
+    [
+     "User30-Korrekturpatch .289, Umsetzung und interne Abnahme",
+     "recherche/AVERETH_USER30_KORREKTURPATCH_289_UMSETZUNG_UND_ABNAHME.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-457",
+   "titel": "User30 A2: eine erzählte bedrohliche Gruppe sichtbarer Menschen wird zu einzelnen kampffähigen Gegnern, keine abstrakte Einheit",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag „Avereth – User30-Korrekturpatch .289 und Vorbereitung der Architekturfreigabe“, 14.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Zahl aus dem Personenfeld count oder den Worten der Zeile; bereits Anwesende zählen mit; threat ist nie Kulisse, aber kein begonnener Kampf; Gegner einer Antwort stehen als eine Gruppe; keine Mehrfachmaterialisierung (group_unclear); Menge ohne Bedrohung bleibt Szenenfarbe. Vertrag delta-2.2-exp-u30. Umgesetzt in AP2 (.289).",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "14.12.2026 (Nutzerentscheidung im Auftrag .289; im Experimentstand .289 umgesetzt und intern technisch geprüft, nicht übernommen)",
+   "reaktivierung": "",
+   "siehe": [
+    "KAMPF-17"
+   ],
+   "belege": [
+    [
+     "User30 Claude-Gesamtprüfung",
+     "testrun_10b/user-20261213-083903-288/CLAUDE_ABSCHLUSSREVIEW.md"
+    ],
+    [
+     "User30 GPT-Gegenreview mit Präzisierungen",
+     "testrun_10b/user-20261213-083903-288/GPT_GEGENREVIEW_CLAUDE.md"
+    ],
+    [
+     "User30-Korrekturpatch .289, Umsetzung und interne Abnahme",
+     "recherche/AVERETH_USER30_KORREKTURPATCH_289_UMSETZUNG_UND_ABNAHME.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-458",
+   "titel": "User30 A4/B2: natürliche Einzel- und Gruppenjagd; die Engine bestimmt die Gruppengröße vor der Antwort",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag „Avereth – User30-Korrekturpatch .289 und Vorbereitung der Architekturfreigabe“, 14.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Eine erfolgreiche Suche findet je nach Art ein Einzeltier oder eine ganze Gruppe der Population, unabhängig vom Restbedarf des Auftrags; Geflohene behalten Identität und Habitat und werden wiedergefunden; kein doppeltes XP oder Beute. Die Claude-Variante „count > 1 auf bestehender Einzel-ID materialisiert Mitglieder“ ist nach der GPT-Präzisierung B2 nicht übernommen. Sammelnamen ergeben die Mitgliedsart; gemischtes Alter nur aus der Beschreibung. Umgesetzt in AP4 (.289).",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "14.12.2026 (Nutzerentscheidung im Auftrag .289; im Experimentstand .289 umgesetzt und intern technisch geprüft, nicht übernommen)",
+   "reaktivierung": "",
+   "siehe": [
+    "MON-07",
+    "WELT-08",
+    "QUEST-03"
+   ],
+   "belege": [
+    [
+     "User30 Claude-Gesamtprüfung",
+     "testrun_10b/user-20261213-083903-288/CLAUDE_ABSCHLUSSREVIEW.md"
+    ],
+    [
+     "User30 GPT-Gegenreview mit Präzisierungen",
+     "testrun_10b/user-20261213-083903-288/GPT_GEGENREVIEW_CLAUDE.md"
+    ],
+    [
+     "User30-Korrekturpatch .289, Umsetzung und interne Abnahme",
+     "recherche/AVERETH_USER30_KORREKTURPATCH_289_UMSETZUNG_UND_ABNAHME.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-459",
+   "titel": "Umfang des User30-Korrekturpatchs .289: A1–A4 und die einfachen B-Korrekturen B1, B3–B7 einschließlich Gruppenjagd",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag „Avereth – User30-Korrekturpatch .289 und Vorbereitung der Architekturfreigabe“, 14.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Nicht im Umfang: P03 relativer Kampf, HUD/UI-Neugestaltung (C30-16), Orts-/Regionsumbau, Questfamilien und Dungeons, XP-/Klassen-/Wirtschaftsbalance, TECH-02, kostenpflichtige Modelltests, Spielstandmigration, Übernahme in die reguläre Linie. Eine einfache Korrektur, die zum Umbau würde, wäre zurückzustellen gewesen; keine war es.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "14.12.2026 (Nutzerentscheidung im Auftrag .289; im Experimentstand .289 umgesetzt und intern technisch geprüft, nicht übernommen)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-455",
+    "TECH-02"
+   ],
+   "belege": [
+    [
+     "User30 Claude-Gesamtprüfung",
+     "testrun_10b/user-20261213-083903-288/CLAUDE_ABSCHLUSSREVIEW.md"
+    ],
+    [
+     "User30 GPT-Gegenreview mit Präzisierungen",
+     "testrun_10b/user-20261213-083903-288/GPT_GEGENREVIEW_CLAUDE.md"
+    ],
+    [
+     "User30-Korrekturpatch .289, Umsetzung und interne Abnahme",
+     "recherche/AVERETH_USER30_KORREKTURPATCH_289_UMSETZUNG_UND_ABNAHME.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-460",
+   "titel": "Keine XP-Senkung und kein allgemeiner Rebalance; stattdessen mehr natürlich vorkommende stärkere Gegner",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag „Avereth – User30-Korrekturpatch .289 und Vorbereitung der Architekturfreigabe“, 14.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Stärkere Einzeltiere entstehen im Populationsfenster aus der bestehenden Variation (Hash, ohne Verschiebung des Würfelstroms), eine gezielte Suche nach Stärkerem erhöht ihren Anteil und sucht ohne Art die stärkste Population des Gebiets; nie nach Alarics Stufe, nie garantiert. Startwerte hunt_pct 10 %, sought_pct 35 % sind keine Balanceaussage. Umgesetzt in AP4 (.289).",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "14.12.2026 (Nutzerentscheidung im Auftrag .289; im Experimentstand .289 umgesetzt und intern technisch geprüft, nicht übernommen)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-01",
+    "MON-07",
+    "ENT-48"
+   ],
+   "belege": [
+    [
+     "User30 Claude-Gesamtprüfung",
+     "testrun_10b/user-20261213-083903-288/CLAUDE_ABSCHLUSSREVIEW.md"
+    ],
+    [
+     "User30 GPT-Gegenreview mit Präzisierungen",
+     "testrun_10b/user-20261213-083903-288/GPT_GEGENREVIEW_CLAUDE.md"
+    ],
+    [
+     "User30-Korrekturpatch .289, Umsetzung und interne Abnahme",
+     "recherche/AVERETH_USER30_KORREKTURPATCH_289_UMSETZUNG_UND_ABNAHME.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-461",
+   "titel": "Nächster persönlicher Usertest: eine neue Kampagne auf dem korrigierten Build .289",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag „Avereth – User30-Korrekturpatch .289 und Vorbereitung der Architekturfreigabe“, 14.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Keine Fortsetzung des beschädigten User30-Reise-/Anwesenheitszustands als Abnahmebasis, keine Spielstandmigration. Installation und Testbeginn nur nach ausdrücklicher Nutzerfreigabe; eine technische Abnahme ersetzt sie nicht.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "14.12.2026 (Nutzerentscheidung im Auftrag .289; im Experimentstand .289 umgesetzt und intern technisch geprüft, nicht übernommen)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-459"
+   ],
+   "belege": [
+    [
+     "User30 Claude-Gesamtprüfung",
+     "testrun_10b/user-20261213-083903-288/CLAUDE_ABSCHLUSSREVIEW.md"
+    ],
+    [
+     "User30 GPT-Gegenreview mit Präzisierungen",
+     "testrun_10b/user-20261213-083903-288/GPT_GEGENREVIEW_CLAUDE.md"
+    ],
+    [
+     "User30-Korrekturpatch .289, Umsetzung und interne Abnahme",
+     "recherche/AVERETH_USER30_KORREKTURPATCH_289_UMSETZUNG_UND_ABNAHME.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-462",
+   "titel": "Temporärer XP-Faktor 1,5 für den persönlichen Test über eine Testeinstellung (Standard 1,0); keine Balanceänderung",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag „Avereth – User30-Korrekturpatch .289 und Vorbereitung der Architekturfreigabe“, 14.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Erweiterungseinstellung „Test: XP-Multiplikator neuer Kampagnen“ (gültig über 0 bis 10, sonst 1); beim Start einer neuen Kampagne im campaign.started festgehalten, nur wenn ungleich 1; wirkt auf alle regulären XP-Quellen (Kampf, Aufträge v1/v2 samt Teilerfüllung). Levelschwellen, Gegner, Gold, Beute, PP, Ränge und rules.xp.reward_multiplier bleiben unverändert; kein HUD, kein Konfigurationsumbau; laufende Kampagnen unberührt. Umgesetzt in AP6 (.289).",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "14.12.2026 (Nutzerentscheidung im Auftrag .289; im Experimentstand .289 umgesetzt und intern technisch geprüft, nicht übernommen)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-01",
+    "ENT-460"
+   ],
+   "belege": [
+    [
+     "User30 Claude-Gesamtprüfung",
+     "testrun_10b/user-20261213-083903-288/CLAUDE_ABSCHLUSSREVIEW.md"
+    ],
+    [
+     "User30 GPT-Gegenreview mit Präzisierungen",
+     "testrun_10b/user-20261213-083903-288/GPT_GEGENREVIEW_CLAUDE.md"
+    ],
+    [
+     "User30-Korrekturpatch .289, Umsetzung und interne Abnahme",
+     "recherche/AVERETH_USER30_KORREKTURPATCH_289_UMSETZUNG_UND_ABNAHME.md"
     ]
    ]
   }

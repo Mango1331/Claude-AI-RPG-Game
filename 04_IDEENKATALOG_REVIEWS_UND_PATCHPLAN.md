@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-11:** 205 Einträge (41 umgesetzt, 72 teilweise, 91 nicht umgesetzt, 1 ungeklärt) · 455 Entscheidungen.
+**Stand 2026-12-11:** 205 Einträge (41 umgesetzt, 72 teilweise, 91 nicht umgesetzt, 1 ungeklärt) · 462 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -721,6 +721,13 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-453](ideenregister/REGISTER.md#ent-453) | User29 E6 = A: Gilde behält Anteile abwesender berechtigter Begleiter bei der Abgabe automatisch ein und verwahrt sie | festgelegt | Nutzer (Auftrag „Avereth – Fachplan großer User29-Verbesserungspatch“, 12.12.2026) | gilt |
 | [ENT-454](ideenregister/REGISTER.md#ent-454) | User29 E7 = C: kuratierter lokaler NPC-Namenspool (etwa 800–1.300 Einträge) mit kleiner Auswahl unbenutzter Namen für den Narrator | festgelegt | Nutzer (Auftrag „Avereth – Fachplan großer User29-Verbesserungspatch“, 12.12.2026) | gilt |
 | [ENT-455](ideenregister/REGISTER.md#ent-455) | Auswahl des großen User29-Verbesserungspatchs P01–P35; P03 (einheitliches relatives Bandsystem) nach den Kriterien des Nutzers zurückgestellt | festgelegt | Nutzer (Auftrag „Avereth – Fachplan großer User29-Verbesserungspatch“, 12.12.2026); Beurteilung von P03 durch den Fachplan nach den vom Nutzer festgelegten Kriterien | gilt |
+| [ENT-456](ideenregister/REGISTER.md#ent-456) | User30 A3: Handel vollständig vereinfacht, mit den GPT-Präzisierungen | festgelegt | Nutzer (Auftrag „Avereth – User30-Korrekturpatch .289 und Vorbereitung der Architekturfreigabe“, 14.12.2026) | gilt |
+| [ENT-457](ideenregister/REGISTER.md#ent-457) | User30 A2: eine erzählte bedrohliche Gruppe sichtbarer Menschen wird zu einzelnen kampffähigen Gegnern, keine abstrakte Einheit | festgelegt | Nutzer (Auftrag „Avereth – User30-Korrekturpatch .289 und Vorbereitung der Architekturfreigabe“, 14.12.2026) | gilt |
+| [ENT-458](ideenregister/REGISTER.md#ent-458) | User30 A4/B2: natürliche Einzel- und Gruppenjagd; die Engine bestimmt die Gruppengröße vor der Antwort | festgelegt | Nutzer (Auftrag „Avereth – User30-Korrekturpatch .289 und Vorbereitung der Architekturfreigabe“, 14.12.2026) | gilt |
+| [ENT-459](ideenregister/REGISTER.md#ent-459) | Umfang des User30-Korrekturpatchs .289: A1–A4 und die einfachen B-Korrekturen B1, B3–B7 einschließlich Gruppenjagd | festgelegt | Nutzer (Auftrag „Avereth – User30-Korrekturpatch .289 und Vorbereitung der Architekturfreigabe“, 14.12.2026) | gilt |
+| [ENT-460](ideenregister/REGISTER.md#ent-460) | Keine XP-Senkung und kein allgemeiner Rebalance; stattdessen mehr natürlich vorkommende stärkere Gegner | festgelegt | Nutzer (Auftrag „Avereth – User30-Korrekturpatch .289 und Vorbereitung der Architekturfreigabe“, 14.12.2026) | gilt |
+| [ENT-461](ideenregister/REGISTER.md#ent-461) | Nächster persönlicher Usertest: eine neue Kampagne auf dem korrigierten Build .289 | festgelegt | Nutzer (Auftrag „Avereth – User30-Korrekturpatch .289 und Vorbereitung der Architekturfreigabe“, 14.12.2026) | gilt |
+| [ENT-462](ideenregister/REGISTER.md#ent-462) | Temporärer XP-Faktor 1,5 für den persönlichen Test über eine Testeinstellung (Standard 1,0); keine Balanceänderung | festgelegt | Nutzer (Auftrag „Avereth – User30-Korrekturpatch .289 und Vorbereitung der Architekturfreigabe“, 14.12.2026) | gilt |
 
 ## Historische Quellen
 

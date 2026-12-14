@@ -527,7 +527,13 @@ export function validateActionSelection(selection,state,content,{ordered = false
     }
     return preview.illegal ? refusal(preview.illegal) : {ok:true,mapped,preview:s.kind==='attack' ? {...preview,...firstUp(state,enc)} : preview};
 }
-export const actionLabel = (state,content,id) => knownHandle(state,content,id);
+export function actionLabel(state,content,id) {
+    // A conflict may be rendered with only the already public battle roster.
+    // Never use a roster label to bypass masking in a full world projection.
+    if(!visibleToPc(state,id))return 'Unknown';
+    if(!state.entities)return state.encounter?.combatants?.[id]?.label || 'Unknown';
+    return knownHandle(state,content,id);
+}
 /** .281 (ENT-345, R7): the hint before a Return Stone is used where someone is with him (living.js returnStone behind). */
 export const stoneAloneText = (state,content,behind) => `trägt nur Alaric zum Tor; ${behind.map(id=>actionLabel(state,content,id)).join(', ')} ${behind.length>1?'bleiben':'bleibt'} zurück`;
 export function availableActions(state,content) {

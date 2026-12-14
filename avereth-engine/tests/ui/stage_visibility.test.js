@@ -166,3 +166,10 @@ test('Open payment cards hide a concealed seller while a Guild registration name
     s.scene.concealed = [id];
     assert.deepEqual(payees(), ['Gilde']);
 });
+
+test('D6 · a public combat-only view keeps its labels, concealed or missing actors stay unnamed',()=>{
+    const encounter={combatants:{wolf:{label:'Wolf B'}}};
+    assert.equal(actionLabel({encounter},null,'wolf'),'Wolf B');
+    assert.equal(actionLabel({encounter,scene:{concealed:['wolf']}},null,'wolf'),'Unknown');
+    assert.equal(actionLabel({encounter,entities:{}},null,'wolf'),'Unknown');
+});

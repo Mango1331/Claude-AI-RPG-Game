@@ -1,0 +1,9 @@
+Wieder selber Arcane wave fehler bei den Boars mit 2 auf medium und wenn ich auf arcan wace klicke kommt "Kein erreichbares Angriffsband."
+
+beim Encounter mit 2 weiteren Boars konnte ich endlich arcane Wave auswählen. auch wieder beide auf medium. keine Ahnung was da anders war
+
+Klassen nochmal anschauen was da alles passieren soll und was alles berücksichtigt wird und woraus die klassenwahl erstellt wird.
+
+gegen den Gegner mit 500 leben hat Stealth check success aber kein ambush. prüfen ob technischer fehler oder ob der Narrator es erklärt via boss oder anderen weg.
+
+aber auf jedenfall cool das es ein richtiger boss mit personality ist

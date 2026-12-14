@@ -254,23 +254,22 @@
    "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the town's market“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the town's market, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef. | U29-AP1 (P04, 13.12.2026): nur der Planerprompt geändert (Regelwerk-2-Story-Prompt: sprint auch vor einem Kampf mit Gegnern hier, SPRINT_SCENE); Ausgabe und Welt unverändert, Eintrag und Planer-Fingerabdruck erneuert. | U29-AP1b (P06, 13.12.2026): nur der Fingerabdruck des Planer-Prompts erneuert – die Party-Zeile des Regelwerks 2 nennt den Akt help (planner.js PARTY_HELP); Ausgabe, Welt und übrige Prompts unverändert. | User30 .289 (AP3, 14.12.2026): Fingerabdruck erneuert – der Planervertrag (content/commands.json, Regelwerk 2: plan_summary von sell und offer.accept der vereinfachten Handelsakte, ref nullable) ändert jeden plan-Prompt. Geprüft gegen den Ausgangsstand a4274641 mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms und Versionsfeld normalisiert), nur der plan-Fingerabdruck neu."
   },
   "martin-251#11": {
-   "entry": "d1040efbde4997451afd95070e906e611097abf0a2861734b24177b608ea13c9",
+   "entry": "4156c48500284b492c8038bc8361bf446290d2127bb9447fb71cb9ab8178c468",
    "fields": {
-    "output": "dacc20b4ce16034e73363b4d3243f8f292cf1ed33dc82eac224e925f3b2d8071",
-    "world": "7c5a55097c874d098f26be912c979c3923978668c01e45031be56424a80d2ab1",
+    "output": "70bd3730f0eb4962cc40f03a9bbb398c1a68e5d19ab53f90e73efb4d747e9d5b",
+    "world": "e025ba53dcf635a375e358844e60ebff478fda7a9c297fe436c2fb9fd1ff1d3b",
     "prompts": [
      [
       "plan",
-      "be0aee51e7e7a4a416faea0b2322abb6a30b218ce4d6f2b36bed0334728a1a27"
+      "7b7c3afbe8a1217d0a025c61ee95d4449e063dd476d91171174cd04da57d0530"
      ],
      [
       "narrator",
-      "dc8b2e8c6f0f89426d9cca26f28a4f43ab4a9a681d3e5269ad95e151e1928ffc"
+      "00733c173e4c8fdb84ee206fa6136df6584cbb53acc155e6f28ef4ca2ca0c65d"
      ]
     ]
    },
-   "cause": "N7-GO",
-   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the old bridge“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the old bridge, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände)."
+   "reason": "N10/N10.1. Suche nach signs of a trail down to the water. Keine verborgene Engine-Entdeckung als Voraussetzung. Die frühere PER-Probe mit Wurf 49 entfällt. Geändert sind Prüfung und Zugergebnis. Promptänderungen nach Vertragsständen .289 wie in den bestehenden Regeln. Vergleich der Aufzeichnungen auf b7e4dc9a und d53ae656."
   },
   "quill-244#85": {
    "entry": "17c34992b8ee19eeaa754cd0a5606f05b7d9a61b1aa305867f08e027b87221f4",
@@ -416,18 +415,18 @@
    "reason": "Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Bekannter Fehlerfall: Ausgabe und Welt unverändert, nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft). | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert. Das Objektvokabular des Extraktors (content/deltas.json, Feld same_as und ein Satz in der summary) ändert jeden extract-Prompt; geprüft gegen den AP2-Stand df3c341f mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms normalisiert), nur der extract-Fingerabdruck neu. | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef. | User30 .289 (AP2, 14.12.2026): Fingerabdruck erneuert – das Extraktorvokabular (content/deltas.json delta-2.2-exp-u30: person count für eine sichtbare Gruppe gleichartiger Gegner; EXTRACTOR_VERSION extract-6.2-exp-u30) ändert jeden extract-Prompt. Geprüft gegen den Ausgangsstand a4274641 mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms und Versionsfeld normalisiert), nur der extract-Fingerabdruck neu."
   },
   "vale-242#34": {
-   "entry": "93b3f75847dac596fc37d0675b56d315fe8692a341eae9301f61323b128ff5a3",
+   "entry": "2663ec4c02db86806462a42c63797fd77abfe1484922d2ac2d39829371729324",
    "fields": {
+    "output": "1ecd724ede34d48c8712b3200ab257dff0bf169f4af27924a6494a27ae8a6a83",
     "prompts": [
      [
       "extract",
-      "a526716e621acb55276d1e4b798da265fbfd8b91c53ed68f49e1ba48afc124d1"
+      "f1307278c9bd8ac531eb9797137598bc6b9ff337e6ab6c8e40770f04af71473b"
      ]
     ]
    },
-   "known_error": true,
-   "cause": "P1-HAN-01",
-   "reason": "Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Bekannter Fehlerfall: Ausgabe und Welt unverändert, nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft). | User29-Abschluss (13.12.2026): bewusst nicht erneuert. Der Fall war schon am AP0-Stand e8f4cf8c ein geänderter bekannter Fehlerfall (Ausgabe anders als dieser Eintrag) und bleibt offen; seine Klärung ist nicht Teil des User29-Patches (Fachplan §9.4). Eine Erneuerung in AP4 hätte die bestehende Ausgabeabweichung mit angenommen und wurde zurückgenommen."
+   "reason": "Bekannter historischer Fehler bleibt klassifiziert. Gegen die reproduzierte Gold-Referenz nur U28-03 in der Ausgabe: beide scene.entered ohne Band jetzt explizit MEDIUM. Welthash, Pfad und Verbrauch unverändert. Kein Nachweis einer Behebung des historischen Fehlers. Promptänderungen nach Vertragsständen .289 wie in den bestehenden Regeln. Vergleich der Aufzeichnungen auf b7e4dc9a und d53ae656.",
+   "known_error": true
   },
   "hearth-243#64": {
    "entry": "c5defb161c8452b81ead88b820cc2d02d839fb7502e6054c02fea7476a3a2abf",
@@ -460,19 +459,18 @@
    "reason": "Mechanik-Naturtest 10.12.2026, LOC-01 (M3-M-32051 #6: die Antwort führte Alaric aus der Gildenhalle auf den Wegrand, einen Ort derselben Stadt; die Ortszeile rastete stumm auf die Halle ein, Erzählung und Zustand blieben vier Eingaben getrennt): eine eingerastete Ortszeile zu einem Ort außerhalb des Ortes, an dem er steht, auch in derselben Siedlung, ist ein Überreach-Hinweis (overreach.noted travel, Systemzeile NOT APPLIED, Korrektur für den nächsten Erzählerzug), wie schon für einen Ort einer anderen Siedlung. Hier: Alaric gibt Ossen zwanzig Kupfer (\"I give Ossen twenty copper\"), die Antwort lässt ihn vom Marktplatz in die Alehouse gehen. Einzige Änderung des Falls: das Ereignis overreach.noted; keine Buchung, kein anderer Ort, Gold und Zustand sonst gleich. | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert. Das Objektvokabular des Extraktors (content/deltas.json, Feld same_as und ein Satz in der summary) ändert jeden extract-Prompt; geprüft gegen den AP2-Stand df3c341f mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms normalisiert), nur der extract-Fingerabdruck neu. | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef. | User30 .289 (AP2, 14.12.2026): Fingerabdruck erneuert – das Extraktorvokabular (content/deltas.json delta-2.2-exp-u30: person count für eine sichtbare Gruppe gleichartiger Gegner; EXTRACTOR_VERSION extract-6.2-exp-u30) ändert jeden extract-Prompt. Geprüft gegen den Ausgangsstand a4274641 mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms und Versionsfeld normalisiert), nur der extract-Fingerabdruck neu."
   },
   "rowan-244#76": {
-   "entry": "4c32022f0c0721b8a1d27926d10e259140798e92f2bae68c6bdf7a9c4758d0a4",
+   "entry": "58c0ca4cafef8e095870b437804fd8467f84654b2ddacd6a0ff1d24b1c21d05a",
    "fields": {
     "output": "5cadd598608c436227e8bed36e41b29d27aae8df8b89dbd95bbc3c8ac64da24e",
     "world": "63ea84d679329639f940b72c0aa90d0b8ad88b1be854f3f90c57504a185cbd18",
     "prompts": [
      [
       "extract",
-      "d5de64d82b03a41d2115b161f166965215c19f1c444f08b2a64578cb6b72a705"
+      "9309cf6727c3cd4d4a34a159651f171fdf614d38ec1e1e5bbc04a863d39ca63e"
      ]
     ]
    },
-   "cause": "D3-price",
-   "reason": "Nutzertest D3 (ENT-430, Variante B): Das Gebot des Knochenhändlers „4 gold.“ für einen Knochen trägt die Antwort in den eigenen Worten der Meldung (said „4 gold.“); das Gebot wird angelegt (offer.t76.4, bid, firm), vorher „4 gold is no sum the reply carries (no_action_anchor)“ und PRICE OPEN. Nichts verkauft. Geprüft gegen K18 und den Stand vor D3 (7d7046c7)."
+   "reason": "U28-15. Bone Trader bietet für den vorhandenen Stapel F-Rank Risen Bones Bone 4 Gold. Die eindeutige Verkaufsposition bekommt ein offenes Gebot statt Ablehnung. Keine Zahlung oder Übergabe. Promptänderungen nach Vertragsständen .289 wie in den bestehenden Regeln. Vergleich der Aufzeichnungen auf b7e4dc9a und d53ae656."
   },
   "s-232#118": {
    "entry": "90e07902367b6baeb51d73c46ef9a6345a5d3445bdcb6c75876363a0b8412bb8",
@@ -683,6 +681,278 @@
     ]
    },
    "reason": "User30 .289 (AP3 + AP5 B7, C30-23, 14.12.2026): beim erneuten Lesen des Gildenbretts in derselben Anwesenheit (Bestand seit dem Öffnen unverändert) entfallen die fünf Primer-SHOP-Zeilen (Strike, Bolt, Guard, Ward, Mend je 1 für 80 gold) vor „SYSTEM — GUILD BOARD · Novice · Alderwatch“; die Brettzeilen selbst sind gleich. Das erste Öffnen, die Ankunft und neuer Bestand zeigen sie weiter (Batchgegenproben b17-warrior#11, b17-rogue#29/#219, b17-mage#83, b19-mage#13/#167, b19-warrior#7). Deshalb ändern sich Ausgabe (engine_lines), Welt (state.last.outcome) und der Erzähler-Fingerabdruck; plan-Fingerabdruck aus AP3 (plan_summary sell/offer.accept). Die Angebote selbst bleiben offen und kaufbar; im Audit gegen a4274641 sonst keine Abweichung. Bis .288 per Prompt-Regel angenommen."
+  },
+  "cypress-250#62": {
+   "entry": "0112d72fd00abc21e2810628a4a6b720139697820b7c4424f5ae3d3dec59c3cc",
+   "fields": {
+    "output": "90f7fd63ef607654a81572a2d028287bd0039aaccd2576a1722ba0332587f7e5",
+    "prompts": [
+     [
+      "extract",
+      "e9a9b68c814639493ee69ab0146c701694ac63664219090d6d5a9b93eefc2987"
+     ]
+    ]
+   },
+   "reason": "U28-03. Fehlendes Eintrittsband bei 3 Kreatur(en) ausdrücklich MEDIUM. Die gespeicherte Welt ist identisch. Promptänderungen nach Vertragsständen .289 wie in den bestehenden Regeln. Vergleich der Aufzeichnungen auf b7e4dc9a und d53ae656."
+  },
+  "cypress-250#63": {
+   "entry": "018a211712b15e3f846f7d58cf20503c50700cdc2acc0b439fa4d17ccca86c40",
+   "fields": {
+    "output": "c724048abd6daac471f83ee97a3fd51ad40a3c6dfbf1cde549546c6812e439ce",
+    "world": "80ec8946a5a0c6d855db548c1ba6a70ad5b22410e74fe15d040837190d68cf98",
+    "prompts": [
+     [
+      "plan",
+      "2eca0a26ab9d64a0ccb198bb19de1dd0688cf2cd9f77ee7535ca88de45b0451e"
+     ],
+     [
+      "narrator",
+      "4a315b96681034e9e4d04120fd4eab85f08323405652d3f895a60b501b6281f4"
+     ]
+    ]
+   },
+   "reason": "N10-Initiative und P05. Ossen beginnt mit Initiative 9 vor dem PC (früher beide 7). P05 ergibt LONG für seine Lance. Beide treffen Schildkröte A, jetzt besiegt. Die anderen sprinten. Promptänderungen nach Vertragsständen .289 wie in den bestehenden Regeln. Vergleich der Aufzeichnungen auf b7e4dc9a und d53ae656."
+  },
+  "flint-243#45": {
+   "entry": "a591be3c983c5357f6f4f77d7d85486046bae7da0860498697afdeff1fd731d8",
+   "fields": {
+    "output": "843e3f4c11c3a50a95a5438a4ec339dcc354a52dceca72231fe1c6cb4274fcb5",
+    "world": "052a21921aa21b5792da45755967e164dec39d855d09c5b86a82eb8fbdc347c9",
+    "prompts": [
+     [
+      "plan",
+      "40a50acd679e92bc7e5897bc189e4be25f49a1a0286c3a41dd04e2b90197ed18"
+     ],
+     [
+      "narrator",
+      "afce51ab331276a4ddab77a0da81355c768030bff79a3407e172462aa3ac226d"
+     ]
+    ]
+   },
+   "reason": "N10/N10.1. Suche nach movement deeper inside and where the remaining goblin could take cover. Keine verborgene Engine-Entdeckung als Voraussetzung. Die frühere PER-Probe mit Wurf 89 entfällt. Geändert sind Prüfung und Zugergebnis. Promptänderungen nach Vertragsständen .289 wie in den bestehenden Regeln. Vergleich der Aufzeichnungen auf b7e4dc9a und d53ae656."
+  },
+  "hearth-243#76": {
+   "entry": "a7af34d90135c46b9fd83883d3553f7e632fbcf00c62b1470be9e6f002b01cf2",
+   "fields": {
+    "output": "c9174fa18e90ecfca4184ce066363bf3ee0fb8802c4416d82283ace5ae62494d",
+    "prompts": [
+     [
+      "extract",
+      "8e455fc5ed669467d55ba23cfccf1b2ea4107877379979d9614c2f158b52b146"
+     ]
+    ]
+   },
+   "reason": "U28-03. Fehlendes Eintrittsband bei 1 Kreatur(en) ausdrücklich MEDIUM. Die gespeicherte Welt ist identisch. Promptänderungen nach Vertragsständen .289 wie in den bestehenden Regeln. Vergleich der Aufzeichnungen auf b7e4dc9a und d53ae656."
+  },
+  "heron-250#120": {
+   "entry": "cf7b0b9f29e4a8dd375aab9e2a6df2c2820115491a3304d2bfee65df48495451",
+   "fields": {
+    "output": "65aa2ac2a32ac931d7cb2fff448fb029bde55a888d3bf142e7363833b5d89471",
+    "world": "2bbf4ac3b1c0c1c1e2be6222be1554c4bea18d7f0429b7cae36c7aaf6b1bea55",
+    "prompts": [
+     [
+      "extract",
+      "dd578f7ffbbd4faded85ec431c569773eb83f24e0d4a1464d2897343898faf86"
+     ]
+    ]
+   },
+   "reason": "U28-03 setzt das fehlende Tierband auf MEDIUM. U30 AP2 ordnet die beiden Einwohner von Millbridge (billhook und fork) der gemeldeten Gruppe villager zu. Kein weiterer Kauf oder Kampf. Promptänderungen nach Vertragsständen .289 wie in den bestehenden Regeln. Vergleich der Aufzeichnungen auf b7e4dc9a und d53ae656."
+  },
+  "heron-250#123": {
+   "entry": "c8a83d5eb92fadd0c2a02edaddca44462741815fbe31daf064a0f3e221885362",
+   "fields": {
+    "output": "44848db0a12c10d8b82419309098d0ed92f8e3575ad207c3afccdaf3f57320fa",
+    "world": "d9b3b4aa570f129948582dc094375786e567a5839995d7a9d92e6f775c1a33cc",
+    "prompts": [
+     [
+      "plan",
+      "ca59c78f06222c3bd751fd6980eb45e98b07d458e42834bb9721157f9c5bfaba"
+     ],
+     [
+      "narrator",
+      "3c0393471c272832f15eed19021404cf8561f86d9750abb0c8cde4fc45bf58f7"
+     ]
+    ]
+   },
+   "reason": "N10/N10.1. Suche nach fresh signs of snapping turtle in the hunting ground. Keine verborgene Engine-Entdeckung als Voraussetzung. Die frühere PER-Probe mit Wurf 88 entfällt. Geändert sind Prüfung und Zugergebnis. Promptänderungen nach Vertragsständen .289 wie in den bestehenden Regeln. Vergleich der Aufzeichnungen auf b7e4dc9a und d53ae656."
+  },
+  "martin-251#12": {
+   "entry": "bfbc7024228285abc5a3e6eb32ddaf2a9a6053748611f4d5960630803fb0bd56",
+   "fields": {
+    "output": "ba681c3f37a80e788cf68f772aeaa96392374a15b8d06066ee50b1d672dc4c37",
+    "prompts": [
+     [
+      "extract",
+      "27400b2440d38ade032c670e5d779918b730078b96550a1d94f962fdbea705df"
+     ]
+    ]
+   },
+   "reason": "U28-03. Fehlendes Eintrittsband bei 1 Kreatur(en) ausdrücklich MEDIUM. Die gespeicherte Welt ist identisch. Promptänderungen nach Vertragsständen .289 wie in den bestehenden Regeln. Vergleich der Aufzeichnungen auf b7e4dc9a und d53ae656."
+  },
+  "martin-251#13": {
+   "entry": "ddb2d8a8252efde3aab112e795098929403895ac3e8c7df3eb624b0b901df89c",
+   "fields": {
+    "output": "f42cc8a6ebc369cf1bbab55f7d894f4124c69c14372f8e6c53d2a5b64172aafe",
+    "world": "bea1cffeb29e8b7d1a508eac4c00cc01b47ef41e7d77d443043a50fc73a5533c",
+    "prompts": [
+     [
+      "plan",
+      "dc33d93869bf4c51f5683d0878168b46706db639d33e46fb1772c7a5a34fb7e5"
+     ],
+     [
+      "narrator",
+      "983b150b58e449a0e493314b1523442c8d35a387a13566c573db19e00ea5508b"
+     ]
+    ]
+   },
+   "reason": "N10/N10.1. Suche nach recent boot prints on the muddy bank — whether anyone is using this crossing. Keine verborgene Engine-Entdeckung als Voraussetzung. Die frühere PER-Probe mit Wurf 49 entfällt. Geändert sind Prüfung und Zugergebnis. Promptänderungen nach Vertragsständen .289 wie in den bestehenden Regeln. Vergleich der Aufzeichnungen auf b7e4dc9a und d53ae656."
+  },
+  "moss-242#48": {
+   "entry": "2832b3d0fc7a35dd6a89dd2c78daa27def8b6b404aa4dcece1a9bcccea30eec8",
+   "fields": {
+    "output": "dd3090ad624f32d0f3cae91899db41532cd5fbf1fe95d185a09bfab9a994829e",
+    "prompts": [
+     [
+      "extract",
+      "4c2b4d9a13ccf37b214b6781f0a5e2f27796b889aee30f4b04aa8e8686a34bf6"
+     ]
+    ]
+   },
+   "reason": "U28-03. Fehlendes Eintrittsband bei 1 Kreatur(en) ausdrücklich MEDIUM. Die gespeicherte Welt ist identisch. Promptänderungen nach Vertragsständen .289 wie in den bestehenden Regeln. Vergleich der Aufzeichnungen auf b7e4dc9a und d53ae656."
+  },
+  "moss-242#49": {
+   "entry": "73fe188b95b71bbdbb6317b51b9ffa2183f17c9528996a23db12dafdfd5edf0d",
+   "fields": {
+    "output": "1a0312f6b38fe649f73fb5858c5edb03f6420001c46329d7786a3f87b0b3714a",
+    "world": "d63e620d399772e198a591b6901ededebbc741efb1e0de81544935457bcfbdaf",
+    "prompts": [
+     [
+      "plan",
+      "f3696c2743dd43dfc34b2bdfaaef65c47123815984b87a30b7a5304de92d7ff1"
+     ],
+     [
+      "narrator",
+      "d758f4ed9b756dabec804d45804ff59cef13f6b29fccbf646f3e2078238bf5e7"
+     ]
+    ]
+   },
+   "reason": "N10-Initiative und P05. Ossen steht nach P05 hinter dem PC. Der Warden auf +1 geht erst zum PC, statt direkt Ossen zu treffen. Ossen wirkt Lance statt Ward. Der Kampf endet mit dem besiegten Warden. Promptänderungen nach Vertragsständen .289 wie in den bestehenden Regeln. Vergleich der Aufzeichnungen auf b7e4dc9a und d53ae656."
+  },
+  "moss-242#60": {
+   "entry": "9fb60e1a81266df6c0701cf16f8467d0299da27ef270862f883dfa9266961962",
+   "fields": {
+    "output": "7078bec3b77908b243887dec98b0a9c25e0b0487fd5fd454d6dab36211c678b1",
+    "prompts": [
+     [
+      "extract",
+      "630f8fc6cab35d73dd8d483cecb2ffe4592281c985a9a78d20f0c208085f77c3"
+     ]
+    ]
+   },
+   "reason": "U28-03. Fehlendes Eintrittsband bei 3 Kreatur(en) ausdrücklich MEDIUM. Die gespeicherte Welt ist identisch. Promptänderungen nach Vertragsständen .289 wie in den bestehenden Regeln. Vergleich der Aufzeichnungen auf b7e4dc9a und d53ae656."
+  },
+  "moss-242#67": {
+   "entry": "971fb194f94624b9c3d61aab1400c12eb9a9eaa54ef5df078329ff03079de0d8",
+   "fields": {
+    "output": "719ce330efbf8a6781e0a4f7d4c5f80afc853f68703f16f2c2a29e393fd22f8e",
+    "world": "9dac6a9b47a491ed16563b3d058d399c6d420c046cd6a49aad58755b09e49070",
+    "prompts": [
+     [
+      "plan",
+      "901bd3e2c81546481ef35238e5bb64fea7ad0c6607dded1987f6ba2c2768832e"
+     ],
+     [
+      "narrator",
+      "ec4ed6cdd2025fee6630fc35a906ab5cfaa60bf8a451e7d8dec94147505ad7ad"
+     ]
+    ]
+   },
+   "reason": "N10-Initiative und P05. Ossen 9 statt 7 beginnt vor dem PC und wirkt Lance aus LONG. Beide treffen dasselbe Tier, die übrigen sprinten, statt Ossen nach einem Schritt zu erreichen. Promptänderungen nach Vertragsständen .289 wie in den bestehenden Regeln. Vergleich der Aufzeichnungen auf b7e4dc9a und d53ae656."
+  },
+  "reed-251#19": {
+   "entry": "cb7acb3a59d57fb8f42e027348932f45a2627c25136bb203c020f541980936f8",
+   "fields": {
+    "output": "fecb4fd603a9489b8e395808af9741f45f709987963790f1d178cf1f35ae511f",
+    "world": "1fff166c423e2e7ef4e5fab4cf3d6c6a5f5acc51dede8f89e4dea6925df8d7df",
+    "prompts": [
+     [
+      "plan",
+      "63faf673019fc57b9cb40d53a075ac033d10439b8aa861460f48bc9081010c6c"
+     ],
+     [
+      "narrator",
+      "c6fb844b15771c2cf008ad1702c9746bbdb7e13730e9b09e20f213228538f167"
+     ]
+    ]
+   },
+   "reason": "N10.1. Bedingte Suche nach Tam am alten Übergang nach GO. Kein belegtes verborgenes Ziel für PER, daher in der Ankunftsbedingung keine Würfelprobe. Promptänderungen nach Vertragsständen .289 wie in den bestehenden Regeln. Vergleich der Aufzeichnungen auf b7e4dc9a und d53ae656."
+  },
+  "rook-250#13": {
+   "entry": "7422ef842e3142a68ad4395f5b69df815ad2d20293c7fe56451a2a9fc3da95eb",
+   "fields": {
+    "output": "769c3a1f92478f62424fcddd9350d85d1cf1797d12d9416d17dde0a26b0715d4",
+    "world": "e33077670a9e9f1e76199ac40803e3f2e45d2843220fe3365bfa368b41476f27",
+    "prompts": [
+     [
+      "plan",
+      "1eb0353684f12742cdf8e03f92af889aaba7ee5676bf8b4bbb5c0f461bac847e"
+     ],
+     [
+      "narrator",
+      "ae699ee2f269ad4dff6b711f6eee1cd6ac35dfe26de06479a452b95800b7fc9b"
+     ]
+    ]
+   },
+   "reason": "N10/N10.1. Suche nach recent boot prints on the muddy bank. Keine verborgene Engine-Entdeckung als Voraussetzung. Die frühere PER-Probe mit Wurf 49 entfällt. Geändert sind Prüfung und Zugergebnis. Promptänderungen nach Vertragsständen .289 wie in den bestehenden Regeln. Vergleich der Aufzeichnungen auf b7e4dc9a und d53ae656."
+  },
+  "vale-242#30": {
+   "entry": "2956175566bcc4141e01e28119886a50600e69d765bb4b28c783f576e2156506",
+   "fields": {
+    "output": "c121505dc900d068ff6be66bed97635650927f23fe0053f1738616814c4ec71d",
+    "prompts": [
+     [
+      "extract",
+      "d303be87427b57a1434e09a839b102c520d5b623eb6e1e2c2c522a8a2b435113"
+     ]
+    ]
+   },
+   "reason": "U28-03. Fehlendes Eintrittsband bei 2 Kreatur(en) ausdrücklich MEDIUM. Die gespeicherte Welt ist identisch. Promptänderungen nach Vertragsständen .289 wie in den bestehenden Regeln. Vergleich der Aufzeichnungen auf b7e4dc9a und d53ae656."
+  },
+  "vale-242#31": {
+   "entry": "705aafefb2d85a9c2fa641dc401bd935af110aa6f2f9f4c6b9dc5a0335944422",
+   "fields": {
+    "output": "c036b0df2fce4a1ed0cadf372927060d240ca55848c9bb9563de1b9bf86c47b4",
+    "world": "feaf07539356d7fdd79410437311c85988dc9191b44ba23fd62a00fad6af8619",
+    "prompts": [
+     [
+      "plan",
+      "199f9e8dfd9f688c015b3889ed9878ef57f00b2deeee71e137d21c5efb336d60"
+     ],
+     [
+      "narrator",
+      "024ff1077709561ad38a23432bf29fbd2dcd75f2f985613be3af66a9a9cdabb4"
+     ]
+    ]
+   },
+   "reason": "N10-Initiative und P05. Ossen 8 statt 7, neue Gleichstände und P05-Start. Beide Gegner müssen zum PC gehen, statt Ossen direkt zu erreichen. Beide fallen, umgekehrte Reihenfolge. Promptänderungen nach Vertragsständen .289 wie in den bestehenden Regeln. Vergleich der Aufzeichnungen auf b7e4dc9a und d53ae656."
+  },
+  "vale-242#35": {
+   "entry": "71d9482d1d0b17ad5e4dbb203b20db99534b6aa01b9c7a752e62b78239c0cc46",
+   "fields": {
+    "output": "eec8faf632781a6d0e6b0b3ff239048f59a13796577aade19a8e508633795869",
+    "world": "6db2ae5b427def47014457e920053d64305f648f4177526a3001e2c2ca93aea8",
+    "prompts": [
+     [
+      "plan",
+      "c9c7664f6a0dfaf802e532a48002e6b2089f64ee95b2b5edf894ea290505a639"
+     ],
+     [
+      "narrator",
+      "7b77ba880f5cc314b1a9e2840aab9e78397bd592a01ca2b2efa26587ce513530"
+     ]
+    ]
+   },
+   "reason": "N10-Initiative und P05. Der Hinterhalt des PC bleibt vorn. Die erste Kreatur verliert ihre 54 HP. Die zweite sprintet zum PC. Ossen (8 statt 7) trifft sie aus SHORT statt Ward zu wirken. Promptänderungen nach Vertragsständen .289 wie in den bestehenden Regeln. Vergleich der Aufzeichnungen auf b7e4dc9a und d53ae656."
   }
  }
 }

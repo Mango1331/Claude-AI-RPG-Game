@@ -1,0 +1,22 @@
+Wenn ich wo davor stehe wäre cool ein Tür Symbol button zu machen fürs eintreten. beim dungeon zum Beispiel. oder der trade button bei angeboten. 
+
+auch sind die karten links mit aktueller quest die wir beim Prototyp mochten weg. (korrektur die aktuelle quest ist rechts aber ich will da auch die Buttons haben für abgeben wenn möglich und reise zum ziel und reise zur Gildenhalle)
+
+die bühne sollte über den characteren auch die HP anzeigen bei Gegnern
+
+längere kämpfe haben mini Animationen die wirklich underwhelming sind. ich will für AOE eine große die alle betroffenen trift flame lance ein feuerspeer die skellete sollen swingen. wie schwer ist es Figuren zu machen die sich bewegen können? also nicht gehen für die Bandbreiten und tatsähclich weiter weg stehen je nach breite und dann die arme für schwertschwung und stab heben
+
+und wenn ein Gegner stirbt kommt halt einfach gar keine Animation und das bild verschwindet einfach. es oll alles nacheinander in mehr und schöner und detailierter. das würde gut zeit füllen das es vllt sogar langsamer ist als der Narrator was nur gut ist. man kann dann noch einen animations aus button machen der das spiel schneller macht wenn es technisch einfach ist.
+
+während weltvergleich sollte ich andere menüs vorbereiten können. ub. Level up punkte verteilen und auf verteilen drücken und es wird aber erst dann geschickt wenn es fertig ist. falls das nicht geht zumindest die punkte verteilen lassen und nur den bestätigen knopf sperren. 
+
+manches vom alten HUD unten beim eingabefeld ist unnötig. Charakter / Karte / Inventar / Aufträge / Rasten / Anwesende
+Wege und Ziele sind im Moment noch gut während der Atlas noch nicht ganz ausgereift ist.
+
+Boss hat auch das schwarze Charakterbild das anscheinend alle haben die keine eignen bis jetzt haben also ein füller
+
+Für Animationen gerne verschiedene experimentelle machen. einmal komplett flashy und cool. einmal clean und simple aber mehr als gerade und einma so detailiert wie möglich sprich mit armen die sich bewegen und laufen und schwingendem schwert usw.
+
+extra Animation für Special rewards bei bossfights. schaden und totes Animation usw. da soll das credit Budget rein und in den Atlas.
+
+Handel passt. da kann man bestimmt noch rumspielen aber mir fällt im Moment nicchts ein solange es funktioniert und negativ habe ich auch nichts gerade. man könnte bei fertigen angeboten die Buttons auch direkt wieder da anzeigen statt das man auf den charakter drücken muss aber das ist so klein das ist fast egal. Sogar beim handeln könnte man Animationen hinzumachen da muss es aber nicht flashy sein sondern einfach was fürs gehirn während weltabgleichen

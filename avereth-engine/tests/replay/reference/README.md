@@ -4,12 +4,21 @@ Seit der Repository-Konsolidierung vom 02.12.2026 vergleichen die Replays gegen 
 
 | Datei | Inhalt |
 |---|---|
-| `batch.json.gz` | Ausgaben aller 2.235 Fälle des Batch-Korpus (`tests/replay/corpus`, Batch16–19) am Experimentstand der Architekturtransformation (Korrekturrunde 1, Branch `experiment/287-architecture-simplification`, Produkt `b7e4dc9a`, Gold-Engine, `gold: true`); Feld `previous` nennt die abgelöste Referenz von Paket 5 (`720e7466`) |
+| `batch.json.gz` | Ausgaben aller 2.235 Fälle des Batch-Korpus (`tests/replay/corpus`, Batch16–19) am unten genannten Produktstand (Gold) |
 | `accepted.json` | geprüfte Abweichungen des laufenden Patches gegen `batch.json.gz`: je Fall mit exaktem Fingerabdruck und Begründung, oder begründete Regeln nur für Protokoll-/Diagnoseabweichungen; nach jedem Rebase leer |
 | `modern.json` | volle Einträge (Ausgabe, Welt, Prompt-Fingerabdrücke) der 298 Fälle des Modern-Korpus (`tests/replay/modern`, natürliche OpenRouter-Läufe .232–.251) am selben Commit; die erste Gold-Referenz war `720e7466` |
 | `modern_accepted.json` | geprüfte Änderungen gegen `modern.json`: je Fall mit exaktem Eintrag oder Regel nur für geänderte Prompt-Fingerabdrücke eines Zwecks; nach jedem Rebase leer |
 
-## Herkunft der Referenz der Architekturtransformation (Korrekturrunde 1)
+## Aktueller Stand
+
+### AP0 · reguläre Übernahme · 4.3.0-c.6.6.289 · 14.12.2026
+
+Produkt `d53ae6560809d10810da9ed609369e98f4ad0b34` gegen `b7e4dc9aa6bda76d23182ee8861adeb8329d24c9`. Listen mit Begründungen vor dem Rebase am Commit `2e38a8bd626ff7628bb1faacfbf4842bb7417020`, beide Vergleiche mit vollständigem Gold-Zustand.
+
+- Batch 2.235, davon 704 abweichend, 704 mit exaktem Fingerabdruck und 0 per Regel zugelassen. Kein offener oder veralteter Fall.
+- Modern 298, davon 207 nur über die Promptregel und 49 per Eintrag, geänderte bekannte Fehlerfälle zusätzlich mit Einzelbeleg. Keine offenen oder veralteten Fälle. Die Klassen von vale-242#24 und #34 und die neun unvollständigen Aufzeichnungen bleiben bestehen.
+
+## Herkunft der Referenz der Architekturtransformation (Korrekturrunde 1, abgelöst)
 
 - **Batch:** `node tools/replay/replay.mjs --check tests/replay/reference/batch.json.gz --accepted tests/replay/reference/accepted.json --rebase tests/replay/reference/batch.json.gz --sha b7e4dc9aa6bda76d23182ee8861adeb8329d24c9` am Produktstand `b7e4dc9a` (K1-01 bis K1-09 mit der Nachkorrektur aus K1-10: Rahmen eines Weges, Zugkarte bei bedingtem Weg). Gegen `720e7466`: 2.235 Fälle, 7 abweichend, alle 7 mit exaktem Fingerabdruck, Kategorie und Begründung abgenommen, 0 über eine Regel, 0 offen, 0 veraltet. Alle sieben gehen auf K1-02 (Schlaf und Rast warten auf Kauf oder Ankunft) oder K1-04 (Halt höchstens die Wegdauer) zurück: `b17-rogue#34`, `b17-warrior#63`, `b18-rogue#211`, `b18-rogue#267`, `b18-warrior#385`, `b19-mage#79`, `b19-mage#181`.
 - **Modern:** `node tools/replay/modern.mjs --rebase --sha b7e4dc9aa6bda76d23182ee8861adeb8329d24c9`, voll verglichen gegen die Gold-Referenz `720e7466`: 298 Fälle, 0 offen; 252 über zwei Promptregeln (`plan`/`plan_repair`: Tätigkeitszeile „dusk or sunset = evening“, K1-09; `extract`/`extract_emergency`: halt-Satz „0 when he never set out“, K1-04/K1-09), die bekannten Fehlerfälle `vale-242#24/#34` einzeln. Ausgabe und Welt sind in allen 298 Fällen gleich. Gegenprobe: Mit den Vertragstexten von `e8b14676` (`content/commands.json`, `content/deltas.json`) bleiben 0 Fälle offen; die Promptänderungen haben keine andere Ursache.
@@ -24,7 +33,7 @@ Seit der Repository-Konsolidierung vom 02.12.2026 vergleichen die Replays gegen 
 - **Modern:** `node tools/replay/modern.mjs --rebase --sha 720e746632398adb413a260d5e2518ccc2aea8c3 --gold-reference`. Gegen die Altmünz-Referenz `b4abc8ab` nur nach Pfad verglichen: 298 Fälle, 0 offen, 12 mit exaktem Eintrag (`modern_accepted.json` am Commit `720e7466`). Die volle P-Prüfung aller Fälle gegen A0 und Paket 2 steht in `arch5/modern_reconciliation.json`. Seither vergleicht `replay:modern` voll (Ausgabe, Welt, Prompts).
 - Nach dem Rebase: `replay:check` 2.235 verglichen, 0 abweichend; `replay:modern` 298, 0 offen.
 - Abnahmebericht: `recherche/AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_5.md` auf main.
-- Die Referenz gilt für den Experimentbranch. Die reguläre .287 auf `experiment/211-openrouter-helper-single-runner` vergleicht weiter gegen `b4abc8ab`.
+- Damals galt diese Referenz für den Experimentbranch. Die reguläre .287 auf `experiment/211-openrouter-helper-single-runner` verglich noch gegen `b4abc8ab`.
 
 ## Architekturtransformation Paket 5: Abgleich vor dem Rebase
 

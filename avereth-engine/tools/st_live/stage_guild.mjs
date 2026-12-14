@@ -111,6 +111,38 @@ export function guildTour(file) {
         assert.equal((await status()).extraction, 'applied');
         await saved();
         check.pulseNarratedOnce = true;
+
+        // A new trip, using the installed mock's board listings. The player's
+        // travel record posts them. Disclosure must wait for actual arrival.
+        await open(5);
+        const first = calls.length;
+        await page.fill('#send_textarea', '#go loc.alderwatch.guild_hall');
+        await page.click('#send_but');
+        await page.waitForFunction(() => SillyTavern.getContext().chat.length >= 7, null, { timeout: 35000 });
+        await idle();
+        const arrival = await status();
+        assert.equal(arrival.place, 'loc.alderwatch.guild_hall');
+        assert.equal(arrival.errors, 0);
+        assert.equal(arrival.extraction, 'applied');
+        const boardEvents = await page.evaluate(() => {
+            const c = SillyTavern.getContext().chat;
+            const before = c[5].extra.avereth.events;
+            const after = c[6].extra.avereth.events;
+            return {
+                posted: before.filter(e => e.t === 'board.refreshed').length,
+                premature: before.filter(e => e.t === 'board.shown').length,
+                notices: after.find(e => e.t === 'board.shown')?.d.listings.length,
+                places: after.filter(e => e.t === 'place.updated').length,
+                moved: after.some(e => e.t === 'scene.moved'),
+            };
+        });
+        details.arrival = { ...boardEvents, calls: calls.slice(first).map(c => c.purpose) };
+        assert.deepEqual(boardEvents, { posted: 1, premature: 0, notices: 4, places: 4, moved: true });
+        assert.deepEqual(details.arrival.calls, ['board', 'narrator', 'extract']);
+        await book();
+        await shot('guild-arrival');
+        assert.equal(await page.locator('#avs-book .g-item').count(), boardEvents.notices);
+        check.noticesOnArrival = true;
     };
 }
 

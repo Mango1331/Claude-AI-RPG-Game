@@ -76,9 +76,21 @@ await runPlaytest(async ({page,idle,seed,shot,hold,check,details,status})=>{
         try {
             await click('#avereth-action-send');
             await page.locator('#avs-motion .ac-results [role=status]').waitFor();
+            await page.locator('#avs-motion.ac-playing .ac-arena .ac-health').first().waitFor();
+            assert.equal(await page.locator('#avs-field #avs-pin').isVisible(),false);
+            assert.equal(await page.locator('#avs-body').isVisible(),false);
             details[key+'Receipt']=await page.locator('#avs-motion .ac-results li').allTextContents();
             details[key+'Booked']=await read();
             await shot('g20-'+key+'-live');
+            await page.selectOption('#avs-motion [data-ac-speed]','3');
+            if(key==='wave') {
+                await page.locator('#avs-motion .ac-results[data-phase=attack]').waitFor();
+                await shot('g20-wave-attack');
+            }
+            await click('#avs-motion [data-ac-skip]');
+            await page.locator('#avs-motion .ac-results.ac-done').waitFor();
+            assert.equal(await page.locator('#avs-motion .ac-arena').count(),0);
+            assert.equal(await page.locator('#avs-body').isVisible(),true);
         } finally {hold(null);}
         await idle();
         const s=await read();

@@ -8,7 +8,7 @@ import subprocess
 import sys
 import zipfile
 
-REV = 'd137b9ba15ab4cb0a047ad5541657531bab18a0a'
+REV = 'e056ebac3832e01deed14cee914f9aea30adcc6b'
 REPO = Path(sys.argv[1]).resolve()
 OUTPUT = Path(sys.argv[2]).resolve()
 PREFIX = 'avereth-engine/'
@@ -41,11 +41,11 @@ files['START-HIER.md'] = f"""# Avereth · Bühne .290
 
 Experimentstand [{REV[:8]}](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/{REV}/avereth-engine). Die reguläre Engine trägt dieselbe Versionsnummer.
 
-1. Nutze eine separate ST-Installation 1.19.1 und eine neue Kampagne. Bei beendetem ST nur den Ordner `avereth-engine` nach `SillyTavern/data/<Benutzer>/extensions/` kopieren. Einen alten Ordner vorher außerhalb von ST sichern.
+1. Nutze eine separate ST-Installation 1.19.1 und eine neue Kampagne. Starte eine frische Installation zunächst einmal und beende sie wieder, damit der Datenordner existiert. Bei beendetem ST nur den Ordner `avereth-engine` nach `SillyTavern/data/<Benutzer>/extensions/` kopieren. Einen alten Ordner vorher außerhalb von ST sichern.
 2. ST starten. Unter API-Verbindungen **Chat Completion** auswählen. Aus `Import` zuerst `Avereth World Lore v0.15.json` als Weltinfo, dann `Avereth Narrator V4.json` als Chat-Completion-Preset und `Avereth V4.json` als Charakter importieren. Den Dateinamen der Weltinfo beibehalten.
 3. Das Preset auswählen und die Karte in der Charakterliste öffnen. Mit Umschalt+Klick auf den Globus der Karte prüfen, dass „Primary Lorebook“ auf „Avereth World Lore v0.15“ steht. Eine globale Aktivierung ist dafür unnötig.
 4. Eine neue Einzelkampagne mit aktivierter Avereth-Erweiterung verwendet automatisch V4-C. Wähle nach der Begrüßung „✦ Bühne“ über der Texteingabe. Rechts oben führt „ST“ zurück. Bei „Speichern offen“ den aktuellen Chat prüfen und bei zutreffendem Stand „Abschluss prüfen / fortsetzen“ verwenden. Das löst keine zweite Spielhandlung aus.
-5. Vor dem ersten Senden einschließlich der Klassenwahl eine funktionierende eigene Chat-Completion-Verbindung herstellen. Die Karte enthält die Beschreibung und Begrüßung der isolierten Testinstallation. Das Paket enthält weder Zugangsdaten noch eine Modellverbindung. Bei kostenpflichtigen Modellen können Kosten entstehen.
+5. Vor dem ersten Senden einschließlich der Klassenwahl eine funktionierende eigene Chat-Completion-Verbindung herstellen. Die Karte enthält die Beschreibung und Begrüßung der isolierten Testinstallation. Prüfe, ob die Kontext- und Antwortlänge des Presets zum gewählten Modell passen. Das Paket enthält weder Zugangsdaten noch eine Modellverbindung. Bei kostenpflichtigen Modellen können Kosten entstehen.
 
 [Bedienung, Rückfall, Medien und bekannte Grenzen](avereth-engine/docs/BUEHNE_290.md) · [Prüfbericht](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_UI_EXPERIMENT_ABSCHLUSS.md)
 """.encode()

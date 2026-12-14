@@ -1,6 +1,6 @@
 # Avereth · Arbeitsstand des Bühnenexperiments
 
-**UI-0, 14.12.2026.** [Auftrag](../AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md) auf main `d60b8da3`, [Nutzerentscheidungen](../AVERETH_UI_UX_LABOR_CODEX/USERFEEDBACK_01.md). [Experiment](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/experiment/290-ui-stage) nach Prüfung der Remote-HEADs von `bc4de7331ba1bf06d8bac366860411d689489c7f` angelegt und remote verifiziert. Reguläre Linie bleibt dort. Erster Prüfstand ist die unveränderte .290. Installation und Prüfung des neuen Kandidaten stehen noch aus.
+**Ausgangspunkt UI-0, 14.12.2026.** [Auftrag](../AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md) auf main `d60b8da3`, [Nutzerentscheidungen](../AVERETH_UI_UX_LABOR_CODEX/USERFEEDBACK_01.md). [Experiment](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/experiment/290-ui-stage) nach Prüfung der Remote-HEADs von `bc4de7331ba1bf06d8bac366860411d689489c7f` angelegt und remote verifiziert. Reguläre Linie bleibt dort. Erster Prüfstand ist die unveränderte .290. Installation und Prüfung des neuen Kandidaten stehen noch aus.
 
 | Bereich | Bestand und Zugang im Experiment | Zuständigkeit |
 |---|---|---|
@@ -15,7 +15,7 @@
 
 [94 Abschlussbefunde](../AVERETH_UI_UX_LABOR_CODEX/BEFUNDE.md) bleiben einzeln nachverfolgbar. T0–T3, V0–V4, P0–P1 und P9 betreffen Sicht und Kampf. P2–P18 betreffen daneben Komfort und Nachweise. T4–T9 und V5–V16 begrenzen frühere Aussagen und Vergleichsannahmen. R0–R20 und K0–K26 werden nur insoweit übernommen, wie Kanon und spätere Nutzerwahl sie tragen. Alte Laborergebnisse sind keine Produktabnahme.
 
-**Nächster Schritt.** Spielrahmen und gemeinsamen Entwurf einhängen. Danach Module an denselben Host binden. Prüfstände mit langer Erzählung, vielen Figuren, Furt, Gilde, Handel, Gruppe auf beiden Seiten, Dungeon und 760 px. Kein paralleler Spielstand, kein kostenpflichtiger Anbieter.
+**Geplanter Einstieg bei UI-0.** Spielrahmen und gemeinsamen Entwurf einhängen. Danach Module an denselben Host binden. Prüfstände mit langer Erzählung, vielen Figuren, Furt, Gilde, Handel, Gruppe auf beiden Seiten, Dungeon und 760 px. Kein paralleler Spielstand, kein kostenpflichtiger Anbieter.
 
 ## UI-1 bis UI-6 · Erster zusammenhängender Stand
 
@@ -23,7 +23,7 @@ Auf [dfcc537a](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/dfcc537a1cb9
 
 - Anwesende und verborgene Figuren in vier echten Ansichten geprüft, darunter SVG, Titel und Attribute. Im Teststand erst nach Bekanntwerden sichtbar. Abwesende verwenden lastSeen.
 - Zwei Mal Verstand, einmal Zähigkeit, Abbruch, Doppelklick auf Bestätigung. ST buchte einmal #assign mit drei Punkten und unveränderten HP/MP. Erste Kampfbuchung 72 auf 56 MP vor Ende der verzögerten Erzählung. Der Atlas zeigt das Gästezimmer gemäß älterem Datenbestand direkt unter Alderwatch. Die Unterkunft an der Mitre and Key ist kein Beweis für einen anderen Elternort.
-- **Noch offen** sind der unter 1000 px zusammenbrechende Rahmen des echten Hosts, veraltete Speicheranforderung unter Parallelstart, vollständige Abschlussläufe, Galerie und unabhängige Rollentests. Nach der beobachteten Überlastung auf zwei CPU-Kernen Hosttests zeitlich staffeln.
+- **Bei UI-6 noch offen** sind der unter 1000 px zusammenbrechende Rahmen des echten Hosts, veraltete Speicheranforderung unter Parallelstart, vollständige Abschlussläufe, Galerie und unabhängige Rollentests. Nach der beobachteten Überlastung auf zwei CPU-Kernen Hosttests zeitlich staffeln.
 
 ### Übertragung der 94 Befunde
 
@@ -52,6 +52,10 @@ Die [acht Agentenberichte](AGENTEN.md) dokumentieren Spielstände, Handgriffe, B
 | a13ab5a1 | Freigegebene Zielnamen in der reduzierten Konfliktansicht erhalten. Bei vollständigem Zustand weiterhin Sichtwissen prüfen. |
 | d137b9ba | Die Attributvorschau verlässt die UI-Schicht. Der Befehl liefert der Ansicht nur abgeleitete Werte, Befehl und Restpunkte. 14 Projektions- und Buchtests erfolgreich. |
 
-## UI-9 · Fester Prüfstand
+## UI-9 · Gesamtprüfung und Nachlauf
 
-[Kandidat d137b9ba](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/d137b9ba15ab4cb0a047ad5541657531bab18a0a/avereth-engine) aus 14 veröffentlichten Experimentcommits. [Archivwerkzeug](paket.py) und [Zusatzprobe der Kampfausgänge](ausgaenge.mjs). Gegen das entpackte Archiv 10/10 einschließlich der 198 bytegleichen Laufzeitdateien. Die Nachprüfung der Punkteverteilung in ST ergab 10/10 einschließlich Neuladen. Gesamtprüfung mit der aktiven Referenz, ST-Abnahme, Bildauswahl und abschließende Übergabe laufen an diesem Stand weiter.
+[Kandidat d137b9ba](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/d137b9ba15ab4cb0a047ad5541657531bab18a0a/avereth-engine) aus 14 veröffentlichten Experimentcommits. [Archivwerkzeug](paket.py) und [Zusatzprobe der Kampfausgänge](ausgaenge.mjs). Gegen das entpackte Archiv 10/10 einschließlich der 198 bytegleichen Laufzeitdateien. Die Nachprüfung der Punkteverteilung in ST ergab 10/10 einschließlich Neuladen. Die Gesamtprüfung mit der aktiven Referenz blieb auf diesem Commit. Standardkampagne 78/78, G20 5/5, Medien 15/15 und tatsächlicher Kartenimport 14/14.
+
+**Auslieferung [e056ebac](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/e056ebac3832e01deed14cee914f9aea30adcc6b/avereth-engine).** Der 15. Commit lässt „Neu“ am rechten Rand und blendet „Stopp“ daneben ein. Ein zu schneller Klick wurde vorher vom bestehenden Doppelklickschutz als ungewollte andere Handlung aufgefasst. Die übrigen Änderungen dieses Commits betreffen die Teststeuerung beim Abbruch und einen wechselnden Testmarker an derselben Handelsware. Alle 45 Bühnenprüfungen, fünf zusätzliche Stoppprüfungen, zehn Handels- und Schutztests sowie die zehn Prüfungen des neuen ZIPs sind erfolgreich.
+
+[Galerie](GALERIE.md) · [Prüfmerkmale der Hostläufe](PROBEN.json) · [Stopp-Nachweis](stopp.mjs)

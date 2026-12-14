@@ -1,0 +1,997 @@
+{
+  "description": "Ausgewählte Prüfmerkmale und Messwerte. SillyTavern 1.19.1 in markierten Sandboxes, historische Präfixe und lokale Testantworten. Keine Providerkosten. Getrennte Läufe.",
+  "engine": "4.3.0-c.6.6.290",
+  "planner": "plan-c0.9-p03",
+  "st": "1.19.1 (82b64a4)",
+  "node": "24.22.1",
+  "chromium": "156.0.8078.79",
+  "delivered": {
+    "commit": "e056ebac3832e01deed14cee914f9aea30adcc6b",
+    "stage": {
+      "checks": {
+        "nativeStart": true,
+        "needsTwoSkills": true,
+        "creationPools": true,
+        "creation": true,
+        "nativeControls": true,
+        "keyboard": true,
+        "freePools": true,
+        "free": true,
+        "hudFold": true,
+        "hudRestored": true,
+        "combatKeys": true,
+        "draftOnly": true,
+        "narrationPools": true,
+        "bookedDuringNarration": true,
+        "motionDuringNarration": true,
+        "skip": true,
+        "extractPools": true,
+        "pending": true,
+        "hudPools": true,
+        "singleRoleplayBooking": true,
+        "swipePools": true,
+        "swipe": true,
+        "regeneratePools": true,
+        "regenerate": true,
+        "distinctStop": true,
+        "stopDisconnected": true,
+        "stopPools": true,
+        "stop": true,
+        "editedPools": true,
+        "nativeEdit": true,
+        "reloadPools": true,
+        "reload": true,
+        "returnToST": true,
+        "historical": true,
+        "reader": true,
+        "closedReader": true,
+        "readability": true,
+        "reduced": true,
+        "narrow": true,
+        "book": true,
+        "escape": true,
+        "noStageNodeGrowth": true,
+        "longChatUnchanged": true,
+        "noKeyInBrowser": true,
+        "noUnexpectedBrowserError": true
+      },
+      "states": {
+        "creation": {
+          "n": 5,
+          "mp": 72,
+          "hp": 80,
+          "mode": "story",
+          "events": 7,
+          "revision": "5eb6149a",
+          "turns": 1,
+          "errors": 0,
+          "typed": false,
+          "swipe": 0,
+          "calls": "",
+          "display": {
+            "hp": 80,
+            "mp": 72
+          },
+          "gold": 50
+        },
+        "free": {
+          "n": 7,
+          "mp": 72,
+          "hp": 59,
+          "mode": "combat",
+          "events": 45,
+          "revision": "2cc47247",
+          "turns": 1,
+          "errors": 0,
+          "typed": false,
+          "swipe": 0,
+          "extraction": "applied",
+          "calls": "plan,narrator,extract",
+          "display": {
+            "hp": 59,
+            "mp": 72
+          },
+          "gold": 50
+        },
+        "narration": {
+          "n": 8,
+          "mp": 56,
+          "hp": 45,
+          "mode": "combat",
+          "events": 55,
+          "revision": "d3df4aa0",
+          "turns": 1,
+          "errors": 0,
+          "typed": true,
+          "calls": "narrator",
+          "display": {
+            "hp": 45,
+            "mp": 56
+          },
+          "gold": 50
+        },
+        "extract": {
+          "n": 9,
+          "mp": 56,
+          "hp": 45,
+          "mode": "combat",
+          "events": 55,
+          "revision": "facf73a7",
+          "turns": 1,
+          "errors": 0,
+          "typed": true,
+          "swipe": 0,
+          "extraction": "pending",
+          "calls": "narrator,extract",
+          "display": {
+            "hp": 45,
+            "mp": 56
+          },
+          "gold": 50
+        },
+        "hud": {
+          "n": 9,
+          "mp": 56,
+          "hp": 45,
+          "mode": "combat",
+          "events": 56,
+          "revision": "a536d6a4",
+          "turns": 1,
+          "errors": 0,
+          "typed": true,
+          "swipe": 0,
+          "extraction": "applied",
+          "calls": "narrator,extract",
+          "display": {
+            "hp": 45,
+            "mp": 56
+          },
+          "gold": 50
+        },
+        "swipe": {
+          "n": 9,
+          "mp": 56,
+          "hp": 45,
+          "mode": "combat",
+          "events": 56,
+          "revision": "73e9c1bc",
+          "turns": 1,
+          "errors": 0,
+          "typed": true,
+          "swipe": 1,
+          "extraction": "applied",
+          "calls": "narrator,extract",
+          "display": {
+            "hp": 45,
+            "mp": 56
+          },
+          "gold": 50
+        },
+        "regenerate": {
+          "n": 9,
+          "mp": 56,
+          "hp": 45,
+          "mode": "combat",
+          "events": 56,
+          "revision": "fad16195",
+          "turns": 1,
+          "errors": 0,
+          "typed": true,
+          "swipe": 0,
+          "extraction": "applied",
+          "calls": "narrator,extract",
+          "display": {
+            "hp": 45,
+            "mp": 56
+          },
+          "gold": 50
+        },
+        "stop": {
+          "n": 8,
+          "mp": 56,
+          "hp": 45,
+          "mode": "combat",
+          "events": 55,
+          "revision": "d3df4aa0",
+          "turns": 1,
+          "errors": 0,
+          "typed": true,
+          "calls": "narrator",
+          "display": {
+            "hp": 45,
+            "mp": 56
+          },
+          "gold": 50
+        },
+        "edited": {
+          "n": 8,
+          "mp": 72,
+          "hp": 80,
+          "mode": "story",
+          "events": 28,
+          "revision": "2a88d310",
+          "turns": 1,
+          "errors": 0,
+          "typed": true,
+          "calls": "",
+          "display": {
+            "hp": 80,
+            "mp": 72
+          },
+          "gold": 50
+        },
+        "reload": {
+          "n": 8,
+          "mp": 72,
+          "hp": 80,
+          "mode": "story",
+          "events": 28,
+          "revision": "2a88d310",
+          "turns": 1,
+          "errors": 0,
+          "typed": true,
+          "calls": "",
+          "display": {
+            "hp": 80,
+            "mp": 72
+          },
+          "gold": 50
+        }
+      },
+      "observed": {
+        "stopSeparation": 147,
+        "motion": {
+          "msToObserved": 3124,
+          "text": "Barkscorpion A · HP 24 → 0 · besiegt"
+        },
+        "reader": [
+          {
+            "visible": true,
+            "inert": false,
+            "width": 512,
+            "scrollHeight": 45222,
+            "field": 1088
+          },
+          {
+            "visible": true,
+            "inert": false,
+            "width": 928,
+            "scrollHeight": 30570,
+            "field": 672
+          },
+          {
+            "visible": false,
+            "inert": true,
+            "width": 512,
+            "scrollHeight": 45222,
+            "field": 1600
+          },
+          {
+            "visible": true,
+            "inert": false,
+            "width": 512,
+            "scrollHeight": 45222,
+            "field": 1088
+          }
+        ],
+        "contrast": {
+          "text": "rgb(250, 239, 219)",
+          "background": "rgb(17, 30, 35)",
+          "plainTextRatio": 14.94
+        },
+        "memory": [
+          {
+            "documents": 4,
+            "nodes": 57723,
+            "jsEventListeners": 2874,
+            "bytes": 59508896,
+            "stageNodes": 116
+          },
+          {
+            "documents": 4,
+            "nodes": 57726,
+            "jsEventListeners": 2874,
+            "bytes": 59565636,
+            "stageNodes": 116
+          },
+          {
+            "documents": 4,
+            "nodes": 57726,
+            "jsEventListeners": 2874,
+            "bytes": 59640688,
+            "stageNodes": 116
+          }
+        ],
+        "inventoryMs": [
+          400,
+          152,
+          184,
+          154,
+          128,
+          185,
+          264,
+          132,
+          137,
+          101,
+          170,
+          151
+        ],
+        "historical": {
+          "n": 199,
+          "events": 1742,
+          "mp": 336,
+          "gold": 558
+        },
+        "reenteredAfterReload": false
+      },
+      "pageErrors": [
+        "Clicked stop button "
+      ]
+    },
+    "stop": {
+      "checks": {
+        "signals0": true,
+        "closed0": true,
+        "sameTurn0": true,
+        "noKeyInBrowser": true,
+        "noUnexpectedBrowserError": true
+      },
+      "details": {
+        "trials": [
+          {
+            "delay": 0,
+            "log": [
+              [
+                "avs-again@1565,114",
+                0
+              ],
+              [
+                "avs-stop@1417,114",
+                649
+              ],
+              [
+                "avs-stop",
+                649.2
+              ],
+              [
+                "mes_stop",
+                649.4
+              ],
+              [
+                "stopped",
+                669.1
+              ]
+            ],
+            "clickToDisconnectMs": 218,
+            "finished": false,
+            "messages": 8,
+            "mp": 56,
+            "events": 55,
+            "turns": 1,
+            "errors": 0,
+            "calls": [
+              "narrator"
+            ]
+          }
+        ]
+      },
+      "pageErrors": [
+        "Clicked stop button "
+      ]
+    },
+    "zip": {
+      "bytes": 13137976,
+      "sha256": "2c405cfade2038eca1d927634342f90f780ee6996e471fc7c08859781a06021d",
+      "checks": {
+        "zipFiles": true,
+        "unforced": true,
+        "creation": true,
+        "rest": true,
+        "reader": true,
+        "sameText": true,
+        "focus": true,
+        "noDrift": true,
+        "noKeyInBrowser": true,
+        "noUnexpectedBrowserError": true
+      },
+      "details": {
+        "installed": 198,
+        "rest": {
+          "top": 534.4375,
+          "bottom": 561.375,
+          "parentBottom": 602.5,
+          "text": 602.5,
+          "tools": 405.703125,
+          "active": "SELECT"
+        }
+      }
+    }
+  },
+  "prior": {
+    "commit": "d137b9ba15ab4cb0a047ad5541657531bab18a0a",
+    "campaign_current": {
+      "checks": {
+        "capacityAtMostFour": true,
+        "campaign_current_freshCampaign": true,
+        "campaign_current_arrivalPostsBoardOnce": true,
+        "campaign_current_atGuildHall": true,
+        "campaign_current_k1NameFromHimself": true,
+        "campaign_current_k1NoProxy": true,
+        "campaign_current_narratedTurnThreeCalls": true,
+        "campaign_current_readingWithoutBoardCall": true,
+        "campaign_current_contractTaken": true,
+        "campaign_current_v2OnTheBoard": true,
+        "campaign_current_v2OneBoardCall": true,
+        "campaign_current_v2TakenByBoardCard": true,
+        "campaign_current_v2InContractPane": true,
+        "campaign_current_s14AnswerWithoutIntro": true,
+        "campaign_current_s14IntroHuntOnTheStartBoard": true,
+        "campaign_current_e3cStartCityOnce": true,
+        "campaign_current_k2SixtyIsTalk": true,
+        "campaign_current_k2TurnNote": true,
+        "campaign_current_k2FiftyIsInvitation": true,
+        "campaign_current_gpt02ApprenticeStaysAtHall": true,
+        "campaign_current_arrivedPastThePassingEvent": true,
+        "campaign_current_travelTurnThreeCalls": true,
+        "campaign_current_enteredWithHer": true,
+        "campaign_current_fightOpened": true,
+        "campaign_current_k4LineInPanel": true,
+        "campaign_current_k4TacticInDraft": true,
+        "campaign_current_hudTurnNoPlan": true,
+        "campaign_current_p03Contact": true,
+        "campaign_current_u29P01StepWithoutTarget": true,
+        "campaign_current_s2SprintOffered": true,
+        "campaign_current_s2SprintThroughPanel": true,
+        "campaign_current_s2SprintNoPlannerCall": true,
+        "campaign_current_fightEnded": true,
+        "campaign_current_fightRecorded": true,
+        "campaign_current_playedConsistent": true,
+        "campaign_current_reloadSameState": true,
+        "campaign_current_continuedAfterReload": true,
+        "campaign_current_swipeNewVersion": true,
+        "campaign_current_swipeNoNewPurpose": true,
+        "campaign_current_swipeBackSameState": true,
+        "campaign_current_revisionSavedAndReloaded": true,
+        "campaign_current_compactSwipeReceipt": true,
+        "campaign_current_regenerateNewReply": true,
+        "campaign_current_regenerateNoPlannerCall": true,
+        "campaign_current_regenerateSameState": true,
+        "campaign_current_editTakesTheMessageBack": true,
+        "campaign_current_editedMessagePlayedOnce": true,
+        "campaign_current_editSavedAndReloaded": true,
+        "campaign_current_u29P30RestPanel": true,
+        "campaign_current_u29P16PassiveCommand": true,
+        "campaign_current_u30B4TravelSentence": true,
+        "campaign_current_u30Ap6XpSettingDefault": true,
+        "campaign_current_seedPinned": true,
+        "startStatsFive": true,
+        "campaignV4AtGreeting": true,
+        "plannerOnByDefault": true,
+        "campaignPinnedToC": true,
+        "creationWithoutPlanner": true,
+        "runnerSeparatesVisibleEngine": true,
+        "onePlanPerMessage": true,
+        "extractPerReply": true,
+        "planCallParams": true,
+        "fightPromptInFight": true,
+        "keyAddedBySillyTavern": true,
+        "keyNeverInBrowser": true,
+        "keyNotInChatFile": true,
+        "areaWindowNotFromReply": true,
+        "fightOpened": true,
+        "aliasBooksFlameLance": true,
+        "aliasA0WasBasicAttack": true,
+        "typoAsks": true,
+        "worldUseBooked": true,
+        "swipeReusesPlan": true,
+        "searchNotTaken": true,
+        "bandAreaOnce": true,
+        "proseOnlyRequests": true,
+        "statusLine": true,
+        "noPageErrors": true
+      },
+      "pageErrors": []
+    },
+    "g20": {
+      "checks": {
+        "g20Entry": true,
+        "g20Wave": true,
+        "g20Reload": true,
+        "noKeyInBrowser": true,
+        "noUnexpectedBrowserError": true
+      },
+      "receipts": {
+        "entryReceipt": [
+          "Dole · tritt in den Kampf ein",
+          "Rita · tritt in den Kampf ein",
+          "R2 · Alaric · Flame Lance · Rita · SHORT · −16 MP",
+          "R2 · Rita · HP 115 → 77",
+          "R3 · Goblin Lookout B · +1 → 0 · Bezug Alaric",
+          "R3 · Goblin Lookout B · Schritt",
+          "R3 · Goblin Lookout B · Crude knife · Alaric · ENGAGED",
+          "R3 · Alaric · HP 80 → 68",
+          "R3 · Rita · Ausweichen",
+          "R3 · Goblin Lookout A · −1 → 0 · Bezug Alaric",
+          "R3 · Goblin Lookout A · Schritt",
+          "R3 · Goblin Lookout A · Crude spear · Alaric · ENGAGED",
+          "R3 · Alaric · HP 68 → 57",
+          "R3 · Dole · +1 → 0 · Bezug Goblin Lookout A",
+          "R3 · Dole · Schritt",
+          "R3 · Dole · Weapon Strike · Goblin Lookout A · ENGAGED · −5 STA",
+          "R3 · Goblin Lookout A · HP 6 → 0 · besiegt"
+        ],
+        "waveReceipt": [
+          "R2 · Alaric · 0 → −1 · Bezug Goblin Lookout A",
+          "R2 · Alaric · Schritt",
+          "R2 · Alaric · Arcane Wave · Goblin Lookout A · ENGAGED · −14 MP",
+          "R2 · Goblin Lookout A · HP 6 → 0 · besiegt",
+          "R3 · Goblin Lookout B · +1 → 0 → −1 · Bezug Alaric",
+          "R3 · Goblin Lookout B · Sprint",
+          "R3 · Dole · Weapon Strike · Goblin Lookout B · ENGAGED · −5 STA",
+          "R3 · Goblin Lookout B · HP 22 → 5",
+          "R3 · Hild · +2 → +1 → 0 · Bezug Goblin Lookout B",
+          "R3 · Hild · Sprint"
+        ],
+        "followReceipt": [
+          "R3 · Alaric · Arcane Wave · Goblin Lookout B · ENGAGED · −14 MP",
+          "R3 · Goblin Lookout B · HP 5 → 0 · besiegt",
+          "Sieg · +165 EP"
+        ]
+      },
+      "booked": {
+        "entryBooked": {
+          "round": 3,
+          "mp": 42,
+          "hp": {
+            "pc": 57,
+            "mon.mossback_warrens_c1_l1_e1_1": 0,
+            "mon.mossback_warrens_c1_l1_e1_2": 22,
+            "npc.dole": 63,
+            "npc.visitor": 77
+          },
+          "turns": 1,
+          "errors": 0
+        },
+        "waveBooked": {
+          "round": 3,
+          "mp": 44,
+          "hp": {
+            "pc": 80,
+            "mon.mossback_warrens_c1_l1_e1_1": 0,
+            "mon.mossback_warrens_c1_l1_e1_2": 5,
+            "npc.dole": 63,
+            "npc.hild": 115
+          },
+          "turns": 1,
+          "errors": 0
+        },
+        "followBooked": {
+          "mp": 30,
+          "hp": {},
+          "turns": 1,
+          "errors": 0
+        }
+      }
+    },
+    "media": {
+      "checks": {
+        "noMediaFallback": true,
+        "channels": true,
+        "picture": true,
+        "noBooking": true,
+        "frame760x740": true,
+        "frame1440x900": true,
+        "frame980x770": true,
+        "frame760x820": true,
+        "hotkey": true,
+        "typing": true,
+        "ink": true,
+        "greetingBlocked": true,
+        "greetingRecovered": true,
+        "noKeyInBrowser": true,
+        "noUnexpectedBrowserError": true
+      },
+      "details": {
+        "initial": [
+          {
+            "file": "avereth_music_guild_kings_feast.wav",
+            "vol": 45,
+            "status": "playing"
+          },
+          {
+            "file": "avereth_ambient_interior_indoor_murmur.wav",
+            "vol": 35,
+            "status": "playing"
+          }
+        ],
+        "music": [
+          {
+            "file": "avereth_music_guild_kings_feast.wav",
+            "vol": 46,
+            "status": "playing"
+          },
+          {
+            "file": "avereth_ambient_interior_indoor_murmur.wav",
+            "vol": 35,
+            "status": "playing"
+          }
+        ],
+        "ambient": [
+          {
+            "file": "avereth_music_guild_kings_feast.wav",
+            "vol": 46,
+            "status": "playing"
+          },
+          {
+            "file": "avereth_ambient_interior_indoor_murmur.wav",
+            "vol": 34,
+            "status": "playing"
+          }
+        ],
+        "frame760x740": {
+          "stage": 610,
+          "scene": 398.90625,
+          "input": 702.5,
+          "max": 740,
+          "w": 760,
+          "read": 280,
+          "tools": 687.125,
+          "form": 653.109375
+        },
+        "frame1440x900": {
+          "stage": 770,
+          "scene": 623.203125,
+          "input": 862.5,
+          "max": 900,
+          "w": 1440,
+          "read": 460.796875,
+          "tools": 847.125,
+          "form": 813.109375
+        },
+        "frame980x770": {
+          "stage": 640,
+          "scene": 449.203125,
+          "input": 732.5,
+          "max": 770,
+          "w": 980,
+          "read": 313.59375,
+          "tools": 717.125,
+          "form": 683.109375
+        },
+        "frame760x820": {
+          "stage": 690,
+          "scene": 478.90625,
+          "input": 782.5,
+          "max": 820,
+          "w": 760,
+          "read": 280,
+          "tools": 767.125,
+          "form": 733.109375
+        },
+        "greeting": {
+          "revision": "3a6c244d",
+          "events": 1
+        }
+      }
+    },
+    "attributes": {
+      "checks": {
+        "target": true,
+        "installedCode": true,
+        "previewCorrect": true,
+        "narrowWorks": true,
+        "cancelNoChanges": true,
+        "oneAtomicAssign": true,
+        "persisted": true,
+        "noModel": true,
+        "noKeyInBrowser": true,
+        "noUnexpectedBrowserError": true
+      },
+      "details": {
+        "initial": {
+          "n": 83,
+          "mp": 401,
+          "hp": 224,
+          "mode": "story",
+          "events": 856,
+          "revision": "d6b76c7d",
+          "turns": 1,
+          "errors": 0,
+          "typed": false,
+          "swipe": 0,
+          "extraction": "applied",
+          "gold": 658
+        },
+        "committed": {
+          "n": 85,
+          "mp": 401,
+          "hp": 224,
+          "mode": "story",
+          "events": 858,
+          "revision": "2c510e13",
+          "turns": 0,
+          "errors": 0,
+          "typed": false,
+          "swipe": 0,
+          "gold": 658
+        },
+        "persisted": {
+          "n": 85,
+          "mp": 401,
+          "hp": 224,
+          "mode": "story",
+          "events": 858,
+          "revision": "2c510e13",
+          "turns": 0,
+          "errors": 0,
+          "typed": false,
+          "swipe": 0,
+          "gold": 658
+        }
+      }
+    },
+    "import": {
+      "checks": {
+        "worldCopiedExactly": true,
+        "presetApplied": true,
+        "presetStored": true,
+        "promptOrder": true,
+        "cardExact": true,
+        "primaryReference": true,
+        "newCampaignV4C": true,
+        "primaryShown": true,
+        "relinked": true,
+        "importedLoreLoaded": true,
+        "stage": true,
+        "creation": true,
+        "noKeyInBrowser": true,
+        "noUnexpectedBrowserError": true
+      },
+      "sha256": {
+        "Avereth World Lore v0.15": "4442023ba1ef25b1f0958ffa328679d12f6fb2df5db57317036f5869a7128c5d",
+        "Avereth Narrator V4": "50aac6f63f44215d58bc9ec502aced7c57e5e236e88e044c73f2fdce32cfd1b7",
+        "Avereth V4": "88a2d9757b19a587e2c640814fcf812777a27e43b3c53bea724a19b197c1dffc"
+      },
+      "worldEntries": 75,
+      "afterManualRelink": "Identischer Text nach Normalisierung von CRLF auf LF. 361 Umbrüche im Vertrag und vier in der Begrüßung."
+    }
+  },
+  "development": {
+    "guild": {
+      "checks": {
+        "draftOnly": true,
+        "travel": true,
+        "picked": true,
+        "purchase": true,
+        "accept": true,
+        "turnIn": true,
+        "ledger": true,
+        "noKeyInBrowser": true,
+        "noUnexpectedBrowserError": true
+      },
+      "states": {
+        "start": {
+          "n": 15,
+          "mp": 72,
+          "hp": 80,
+          "mode": "story",
+          "events": 86,
+          "revision": "18aa4dc0",
+          "turns": 1,
+          "errors": 0,
+          "typed": true,
+          "swipe": 0,
+          "extraction": "applied",
+          "gold": 30
+        },
+        "draft": {
+          "n": 15,
+          "mp": 72,
+          "hp": 80,
+          "mode": "story",
+          "events": 86,
+          "revision": "18aa4dc0",
+          "turns": 1,
+          "errors": 0,
+          "typed": true,
+          "swipe": 0,
+          "extraction": "applied",
+          "gold": 30
+        },
+        "travel": {
+          "n": 17,
+          "mp": 72,
+          "hp": 80,
+          "mode": "story",
+          "events": 100,
+          "revision": "499dbde3",
+          "turns": 1,
+          "errors": 0,
+          "typed": true,
+          "swipe": 0,
+          "extraction": "applied",
+          "gold": 30
+        },
+        "inn": {
+          "n": 77,
+          "mp": 60,
+          "hp": 79,
+          "mode": "story",
+          "events": 477,
+          "revision": "8cdbec3c",
+          "turns": 1,
+          "errors": 0,
+          "typed": false,
+          "swipe": 0,
+          "extraction": "applied",
+          "gold": 149
+        },
+        "purchase": {
+          "n": 79,
+          "mp": 60,
+          "hp": 79,
+          "mode": "story",
+          "events": 489,
+          "revision": "d9014baa",
+          "turns": 1,
+          "errors": 0,
+          "typed": true,
+          "swipe": 0,
+          "extraction": "applied",
+          "gold": 141
+        },
+        "board": {
+          "n": 13,
+          "mp": 72,
+          "hp": 80,
+          "mode": "story",
+          "events": 72,
+          "revision": "1d25b72f",
+          "turns": 1,
+          "errors": 0,
+          "typed": false,
+          "swipe": 0,
+          "extraction": "applied",
+          "gold": 30
+        },
+        "accept": {
+          "n": 15,
+          "mp": 72,
+          "hp": 80,
+          "mode": "story",
+          "events": 85,
+          "revision": "600248bd",
+          "turns": 1,
+          "errors": 0,
+          "typed": true,
+          "swipe": 0,
+          "extraction": "applied",
+          "gold": 30
+        },
+        "returned": {
+          "n": 67,
+          "mp": 22,
+          "hp": 81,
+          "mode": "story",
+          "events": 464,
+          "revision": "edb9e84e",
+          "turns": 1,
+          "errors": 0,
+          "typed": false,
+          "swipe": 0,
+          "extraction": "applied",
+          "gold": 44
+        },
+        "turnIn": {
+          "n": 69,
+          "mp": 22,
+          "hp": 81,
+          "mode": "story",
+          "events": 482,
+          "revision": "b606588f",
+          "turns": 1,
+          "errors": 0,
+          "typed": true,
+          "swipe": 0,
+          "extraction": "applied",
+          "gold": 224
+        }
+      }
+    },
+    "critic": {
+      "checks": {
+        "noKeyInBrowser": true,
+        "noUnexpectedBrowserError": true
+      },
+      "states": {
+        "start": {
+          "n": 199,
+          "mp": 336,
+          "hp": 130,
+          "mode": "story",
+          "events": 1742,
+          "revision": "bc03705c",
+          "turns": 1,
+          "errors": 0,
+          "typed": false,
+          "swipe": 0,
+          "extraction": "applied",
+          "gold": 558
+        },
+        "multi": {
+          "n": 199,
+          "mp": 336,
+          "hp": 130,
+          "mode": "story",
+          "events": 1742,
+          "revision": "bc03705c",
+          "turns": 1,
+          "errors": 0,
+          "typed": false,
+          "swipe": 0,
+          "extraction": "applied",
+          "gold": 558
+        },
+        "result": {
+          "n": 201,
+          "mp": 336,
+          "hp": 130,
+          "mode": "story",
+          "events": 1755,
+          "revision": "de3a617c",
+          "turns": 1,
+          "errors": 0,
+          "typed": true,
+          "swipe": 0,
+          "extraction": "applied",
+          "gold": 558
+        },
+        "rested": {
+          "n": 203,
+          "mp": 336,
+          "hp": 130,
+          "mode": "story",
+          "events": 1762,
+          "revision": "390742a8",
+          "turns": 1,
+          "errors": 0,
+          "typed": false,
+          "swipe": 0,
+          "gold": 558
+        }
+      }
+    },
+    "atlas": {
+      "checks": {
+        "current": true,
+        "under": true,
+        "search": true,
+        "fits": true,
+        "noBooking": true,
+        "draft": true,
+        "arrived": true,
+        "known": true,
+        "cross": true,
+        "noKeyInBrowser": true,
+        "noUnexpectedBrowserError": true
+      },
+      "states": {
+        "trip": {
+          "turns": 1,
+          "errors": 0,
+          "typed": true
+        }
+      }
+    },
+    "visibility": {
+      "checks": {
+        "privateAndConcealed": true,
+        "knownOccupation": true,
+        "noNewCalls": true,
+        "noKeyInBrowser": true,
+        "noUnexpectedBrowserError": true
+      },
+      "states": {}
+    }
+  }
+}

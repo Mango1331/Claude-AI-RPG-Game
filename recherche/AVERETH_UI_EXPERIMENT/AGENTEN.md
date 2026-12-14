@@ -1,6 +1,6 @@
 # Spielproben der Agenten
 
-[Arbeitsstand und Aufteilung](START.md) · [Produktstand für die Nachprüfung](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/d137b9ba15ab4cb0a047ad5541657531bab18a0a/avereth-engine) · [Auftrag](../AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md)
+[Arbeitsstand und Aufteilung](START.md) · [Stand der Gesamtprüfung](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/d137b9ba15ab4cb0a047ad5541657531bab18a0a/avereth-engine) · [Auftrag](../AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md)
 
 Acht Codex-Agenten arbeiteten in getrennten Modulen oder als Prüfer. Die folgenden Berichte fassen ihre tatsächlichen Beobachtungen und die Nachproben des Lead zusammen. Sechs Spezialisten begleiteten die Entwicklung. Der Kritiker hatte keinen eigenen Produktbereich. Ein weiterer Prüfer untersuchte gezielt Kampfausgänge. Das sind technische und qualitative Stichproben. Persönliche Spielerurteile und externe Gegenreviews stehen noch aus.
 
@@ -80,6 +80,12 @@ Der zusätzliche Agent prüfte die Ergebniskomponente und die Faltung mit dem .2
 - Flucht gelang mit Wurf 48 bei Chance 70. Neun Wartezüge ab dem gleichen Präfix führten beim letzten Treffer von zwei auf null HP und zum Tod. Eine alternative Folge zweier NPC-Absichten führte zur Kapitulation beider Goblins und zum Sieg mit null EP.
 - Hild trat freiwillig als Helferin bei und sprintete von −1 über 0 nach +1. Die Folgeäste prüften den Rückzug und den Seitenwechsel. Im zweiten Ast fiel Alaric von 95 auf 78 HP.
 - Sechs Bilanzen, 38 animierte Statusmeldungen und elf zusätzlich animierte Miniaturen bei Wegen oder Treffern. Bei abgeschalteter Bewegung blieben sämtliche Zeilen und Überschriften gleich. Für Flucht und Aufgabe gibt es Text und Status ohne erfundenen Weg. Geprüft wurde die Ergebniskomponente ohne komplettes Kampffeld und ohne ST.
+
+## Nachlauf des Lead und Import des Kritikers
+
+Nach der ersten Gesamtprüfung hat der Kritiker die drei unveränderten Importdateien mit ST-Dateifeldern eingelesen. In der Testinstallation wurden Weltinfo und Preset zur Unterscheidung mit Dateinamenszusätzen versehen. Alle 14 Prüfungen bestanden. Nach dem Wechsel zur importierten Weltinfo waren 75 Einträge geladen. Beim manuellen Speichern der Karte änderte ST nur die Zeilenenden. Der Text der Begrüßung und des Vertrags blieb erhalten.
+
+Die beiden Tests zur schnellen Wiederholung betrafen unterschiedliche Ursachen. Im Handelsfall änderte der Test selbst die Markierung eines Knopfs. In der Bühne belegten „Neu“ und der danach sichtbare Stopp denselben Klickbereich. Der Lead hat die Position des Stoppknopfs korrigiert und den tatsächlichen Abbruch der lokalen Verbindung in der [Bühnenprobe am Auslieferungsstand](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/e056ebac3832e01deed14cee914f9aea30adcc6b/avereth-engine/tools/st_live/stage_journey.mjs) gemessen. 45/45, dazu 5/5 in der [gesonderten Abbruchprobe](stopp.mjs). Diese Probe aus dem Produktordner mit den gleichen Umgebungsvariablen für einen markierten Testhost wie bei der Medienprobe starten. [Messwerte](PROBEN.json) und [Galerie](GALERIE.md) trennen Produktstände und Entwicklungsproben.
 
 ## Aussagegrenze
 

@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-14:** 205 Einträge (41 umgesetzt, 72 teilweise, 91 nicht umgesetzt, 1 ungeklärt) · 464 Entscheidungen.
+**Stand 2026-12-14:** 206 Einträge (41 umgesetzt, 72 teilweise, 92 nicht umgesetzt, 1 ungeklärt) · 470 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -191,6 +191,7 @@ Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Ausw
 | [UI-28](ideenregister/REGISTER.md#ui-28) | Dunkler, geringfügig durchscheinender Chathintergrund | nicht umgesetzt | gewünscht · Nutzer (spontanes Feedback User23, 02.12.2026) | Gewünschte dunkle Lesefläche mit nur leicht durchscheinenden Hintergrundfarben abstimmen bzw. vorhandene Theme-Einstellung nutzen.; Lesbarkeit erhalten; bestehende SillyTavern-Themesteuerung zuerst nutzen. |
 | [UI-29](ideenregister/REGISTER.md#ui-29) | Verständliche Meldung bei Bindungsfehlern zwischen HUD-Auswahl und Worten (HUD-B09) | teilweise | beschlossen · Nutzer (Auftrag „Designvereinfachungen, nutzerorientierter OpenRouter-Naturtest und experimentelle Weiterentwicklung“, 10.12.2026; D6) | Übernahme in einen regulären Stand (nicht beschlossen; A0 `851f6278` unverändert); HUD-Grundregeln (UI-30). |
 | [UI-30](ideenregister/REGISTER.md#ui-30) | HUD-Grundregeln nach D6: Nebenaktion plus getippter Angriff, Gesten bei einer HUD-Kapitulation, Einladung und Angriff in einer Nachricht | nicht umgesetzt | zurückgestellt · Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor persönlichem Usertest“, 11.12.2026) | Fragen: (1) HUD-Nebenaktion als Hauptauswahl plus getippter Angriff automatisch kombinieren (D6-Variante V3, nicht umgesetzt)? (2) Gesten bei einer HUD-Kapitulation („I drop my knife“) als Rollenspiel statt Gegenleistung? (3) Einladung und Angriff in einer Nachricht trotz „eine Art je Nachricht“?; Umsetzung bewusst zurückgestellt (Auftrag N9, 11.12.2026): nicht Voraussetzung für den persönlichen Usertest auf N9; Aufnahme erst nach dem Usertest und der Nutzerentscheidung. |
+| [UI-31](ideenregister/REGISTER.md#ui-31) | Bühne als Hauptoberfläche für Avereth in SillyTavern | nicht umgesetzt | beschlossen · Nutzer (14.12.2026) | Regulärer Stand .290 mit bisherigem HUD. Die Bühne wird auf experiment/290-ui-stage erprobt. Übernahme und endgültige Ablösung alter HUDs bleiben offen.; Nachweis der Funktionsabdeckung, unabhängiger Gegenreview und persönlicher Usertest vor der Entscheidung über eine Übernahme. |
 
 ### TECH – Technik und Performance
 
@@ -730,6 +731,12 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-462](ideenregister/REGISTER.md#ent-462) | Temporärer XP-Faktor 1,5 für den persönlichen Test über eine Testeinstellung (Standard 1,0); keine Balanceänderung | festgelegt | Nutzer (Auftrag „Avereth – User30-Korrekturpatch .289 und Vorbereitung der Architekturfreigabe“, 14.12.2026) | gilt |
 | [ENT-463](ideenregister/REGISTER.md#ent-463) | P03 E1 – Eine Positionslinie für Solo, Party und vorübergehende Kampfhilfe | festgelegt | Nutzer (P03, Fachplan §12 und Implementierungsauftrag) | gilt |
 | [ENT-464](ideenregister/REGISTER.md#ent-464) | P03 E2 – Relative Rückzugsgrenze ohne feste Startwand | festgelegt | Nutzer (P03, Fachplan §12 und Implementierungsauftrag) | gilt |
+| [ENT-465](ideenregister/REGISTER.md#ent-465) | Kampf direkt auf der Bühne und alternativ über Liste oder Tastatur | festgelegt | Nutzer (UI-Bedienprobe, Frage 1, Wahl B) | gilt |
+| [ENT-466](ideenregister/REGISTER.md#ent-466) | Feste Lesespalte mit veränderbarer Größe | festgelegt | Nutzer (UI-Bedienprobe, Frage 2, Wahl B) | gilt |
+| [ENT-467](ideenregister/REGISTER.md#ent-467) | Grafische Attributverteilung zusätzlich zu #assign | festgelegt | Nutzer (UI-Bedienprobe, Frage 3, Wahl C) | gilt |
+| [ENT-468](ideenregister/REGISTER.md#ent-468) | Kompakter Grundstatus und situationsabhängige Karten | festgelegt | Nutzer (UI-Bedienprobe, Frage 4, Wahl B) | gilt |
+| [ENT-469](ideenregister/REGISTER.md#ent-469) | Gebuchte Ergebnisse schon während der Narration animieren | festgelegt | Nutzer (UI-Bedienprobe, Frage 5, Wahl A) | gilt |
+| [ENT-470](ideenregister/REGISTER.md#ent-470) | Bestehende Revisionen und Verlaufskontrollen von SillyTavern integrieren | festgelegt | Nutzer (UI-Bedienprobe, Frage 6, Wahl A) | gilt |
 
 ## Historische Quellen
 

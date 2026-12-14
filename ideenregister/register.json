@@ -11102,7 +11102,11 @@
     "ENT-317",
     "ENT-357",
     "ENT-463",
-    "ENT-464"
+    "ENT-464",
+    "UI-31",
+    "ENT-465",
+    "ENT-467",
+    "ENT-468"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -11187,10 +11191,14 @@
     [
      "P03 Umsetzung und Abnahme .290",
      "recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md"
+    ],
+    [
+     "UI-Auftrag §4, feste Nutzerentscheidungen",
+     "recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md#4-feste-nutzerentscheidungen"
     ]
    ],
    "quellen_d": "K05, Q5, 141#88–101, U01–U18",
-   "beobachtung": "Bronze-/Gold-Design und HP/MP/STA-Balken ausdrücklich gelobt; bleiben unverändert. Fable §6/F16/U1: passive kompakte Positionsübersicht statt zweiter Zielauswahl, keine HP-Dopplung; echte Vorposition. Solo nur relative Bänder. Verdecktes altes HUD nicht unnötig erzeugen, historische Darstellung erhalten. Korrekturpaket GPT-279 (eddeb001): ENT-310 umgesetzt. Die Kampflinie ist eine passive Übersicht (Marken und Namen, keine Knöpfe, keine HP); die Auswahl in der Tabelle hebt die Marke hervor. F16 offen. WP4-A im HUD/Befehl konsistent anzeigen; U7 System-TAKE .276 bleibt bewusst strenger, I6 Skillname statt Roh-ID als kleiner Komfortpunkt. .280 (502b4c76): F16 behoben (erste gebuchte Position); U1 behoben (Altpanel nur mit seiner Einstellung erzeugt). GPT-280-05/06: Ziel- vs. Bandwahl im Entwurfslabel und Ausführung auch ohne Minor, Führungsstatus pro gewählter Person statt asked.every; Entwurf nicht für legitime kostenlose Anweisung verlieren und nur nach nachgewiesener Anweisung neu binden. F16/Altpanel-Grundfix bleibt. Kein neues UI-Großpaket."
+   "beobachtung": "Bronze-/Gold-Design und HP/MP/STA-Balken ausdrücklich gelobt; bleiben unverändert. Fable §6/F16/U1: passive kompakte Positionsübersicht statt zweiter Zielauswahl, keine HP-Dopplung; echte Vorposition. Solo nur relative Bänder. Verdecktes altes HUD nicht unnötig erzeugen, historische Darstellung erhalten. Korrekturpaket GPT-279 (eddeb001): ENT-310 umgesetzt. Die Kampflinie ist eine passive Übersicht (Marken und Namen, keine Knöpfe, keine HP); die Auswahl in der Tabelle hebt die Marke hervor. F16 offen. WP4-A im HUD/Befehl konsistent anzeigen; U7 System-TAKE .276 bleibt bewusst strenger, I6 Skillname statt Roh-ID als kleiner Komfortpunkt. .280 (502b4c76): F16 behoben (erste gebuchte Position); U1 behoben (Altpanel nur mit seiner Einstellung erzeugt). GPT-280-05/06: Ziel- vs. Bandwahl im Entwurfslabel und Ausführung auch ohne Minor, Führungsstatus pro gewählter Person statt asked.every; Entwurf nicht für legitime kostenlose Anweisung verlieren und nur nach nachgewiesener Anweisung neu binden. F16/Altpanel-Grundfix bleibt. Kein neues UI-Großpaket. Die Angaben zum bisherigen HUD bleiben Produktgeschichte. Für die Bühne gelten seit 14.12.2026 UI-31 und ENT-465 bis ENT-470."
   },
   {
    "id": "UI-02",
@@ -11421,7 +11429,10 @@
     "ENT-308",
     "ENT-310",
     "ENT-330",
-    "ENT-340"
+    "ENT-340",
+    "UI-31",
+    "ENT-465",
+    "ENT-470"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -11735,7 +11746,9 @@
    "spielerwunsch": "",
    "forschung": "A",
    "codebelege": [],
-   "siehe": [],
+   "siehe": [
+    "ENT-470"
+   ],
    "klassifikation": "",
    "kennungen": [],
    "aliase": [
@@ -11750,10 +11763,14 @@
     [
      "Bericht HIS §4 (IK-A02)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "UI-Auftrag §4, feste Nutzerentscheidungen",
+     "recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md#4-feste-nutzerentscheidungen"
     ]
    ],
    "quellen_d": "A200 §7/§9",
-   "beobachtung": ""
+   "beobachtung": "ENT-470 bewahrt die bestehenden ST-Revisionen. Die ältere Frage zu verschiedenen Erzählweisen bleibt davon getrennt. Ein zusätzliches Rücksprungsystem ist für die Bühne ausgeschlossen."
   },
   {
    "id": "UI-22",
@@ -11872,7 +11889,9 @@
    "spielerwunsch": "",
    "forschung": "A",
    "codebelege": [],
-   "siehe": [],
+   "siehe": [
+    "ENT-465"
+   ],
    "klassifikation": "",
    "kennungen": [
     "RUIEV.F3b",
@@ -11899,10 +11918,14 @@
     [
      "Bericht HIS §4 (IK-A03)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "UI-Auftrag §4, feste Nutzerentscheidungen",
+     "recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md#4-feste-nutzerentscheidungen"
     ]
    ],
    "quellen_d": "UIF, UI01, UI3 §3.4–3.5",
-   "beobachtung": ""
+   "beobachtung": "Die direkte Bedienung über die Bühne nach ENT-465 ist kein Beschluss zum früheren Vorrang-Panel F3 b oder zu weiteren typisierten Aktionen."
   },
   {
    "id": "UI-25",
@@ -12064,7 +12087,8 @@
    "forschung": "A",
    "codebelege": [],
    "siehe": [
-    "UI-06"
+    "UI-06",
+    "UI-31"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -12390,7 +12414,8 @@
     "ENT-392",
     "ENT-393",
     "UI-19",
-    "ENT-399"
+    "ENT-399",
+    "UI-31"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -15764,6 +15789,77 @@
      "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
     ]
    ]
+  },
+  {
+   "id": "UI-31",
+   "domaene": "UI",
+   "titel": "Bühne als Hauptoberfläche für Avereth in SillyTavern",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (14.12.2026)",
+    "hinweis": "Die Gestaltungsrichtung gilt für das UI-Experiment. Über die reguläre Übernahme entscheidet der Nutzer gesondert."
+   },
+   "besitzstand": "",
+   "rest": "Regulärer Stand .290 mit bisherigem HUD. Die Bühne wird auf experiment/290-ui-stage erprobt. Übernahme und endgültige Ablösung alter HUDs bleiben offen.",
+   "beobachtung": "Erster integrierter Experimentstand dfcc537a auf Basis von .290 (bc4de733). Die konkreten Grafiken, Anordnungen und Varianten sind Versuchsergebnisse. Die sechs verbindlichen Antworten aus den persönlichen Bedienproben stehen in ENT-465 bis ENT-470.",
+   "bedingung": "Nachweis der Funktionsabdeckung, unabhängiger Gegenreview und persönlicher Usertest vor der Entscheidung über eine Übernahme.",
+   "leitplanke": "Die Bühne ersetzt die Festlegung auf ausschließlich Layout A aus MP-D1. Ein zweites vollständiges Foliant-Layout entfällt. Manuell geöffnete Bücher und alternative Leseansichten bleiben möglich. ST verwaltet den Verlauf und die Speicherung. Die Umschaltung bleibt reversibel. Alte Nachrichten-HUDs erst nach belegter Abdeckung im Experiment ausblenden und gespeicherte Inhalte erhalten.",
+   "einwaende": [],
+   "spielerwunsch": "Im Atlas Unterorte erst beim übergeordneten Ort aufklappen. Stabile Namen und belegte Ortsfunktionen getrennt zeigen. Im Handel Plus, Minus, alle Einheiten und direkte Wahl bei nur einer Einheit anbieten. Eine unverbindliche Auswahl braucht keine zusätzliche Bestätigung. Verbindliche Aktionen nutzen den vorhandenen Sendepfad. Musik und Atmosphäre bleiben gleichzeitig mit getrennten Lautstärken, Medienzuordnung und manueller Kontrolle nutzbar.",
+   "forschung": "A",
+   "codebelege": [],
+   "siehe": [
+    "ENT-465",
+    "ENT-466",
+    "ENT-467",
+    "ENT-468",
+    "ENT-469",
+    "ENT-470",
+    "ENT-25",
+    "ENT-72",
+    "UI-01",
+    "UI-07",
+    "UI-I1",
+    "UI-I7"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Nutzerentscheidung zur Bühne",
+     "recherche/AVERETH_UI_UX_LABOR_CODEX/USERFEEDBACK_01.md#nutzerentscheidung-zur-designrichtung"
+    ],
+    [
+     "Sechs angenommene Planungsvorgaben",
+     "recherche/AVERETH_UI_UX_LABOR_CODEX/USERFEEDBACK_01.md#weitere-persönliche-bedienproben-und-angenommene-planungsvorgaben"
+    ],
+    [
+     "UI-Auftrag §4, feste Nutzerentscheidungen",
+     "recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md#4-feste-nutzerentscheidungen"
+    ],
+    [
+     "UI-Auftrag §5, Schutzgrenzen",
+     "recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md#5-nicht-verhandelbare-schutzgrenzen"
+    ],
+    [
+     "UI-Auftrag §9, Freigabe und Registerpflege",
+     "recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md#9-dokumentation-und-fortsetzung"
+    ],
+    [
+     "Kanon §9",
+     "02_DESIGN_KANON.md#9-ui-und-technische-komfortprinzipien"
+    ],
+    [
+     "Arbeitsstand des Experiments",
+     "recherche/AVERETH_UI_EXPERIMENT/START.md"
+    ],
+    [
+     "Erster integrierter Experimentstand dfcc537a",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/tree/dfcc537a1cb9d151ea006779618f98636af4d154/avereth-engine"
+    ]
+   ]
   }
  ],
  "entscheidungen": [
@@ -16590,7 +16686,7 @@
    "art": "verworfen",
    "entscheider": "Nutzer",
    "gueltig": "gilt",
-   "grund": "Nutzer wählte jeweils Variante a (D1, F1–F12)",
+   "grund": "Nutzer wählte jeweils Variante a (D1, F1–F12). Seit 14.12.2026 bleibt die Bindung an ausschließlich Layout A aus MP-D1 auf das bisherige HUD begrenzt. Für die neue Oberfläche gelten Bühne und Lesespalte gemäß UI-31 und ENT-466. Das frühere Layout B wird dadurch nicht beschlossen. Die Entscheidungen zu F7, F8 und F9 gelten weiter.",
    "aliase": [
     "INV:V-22",
     "INV:V-26",
@@ -16601,7 +16697,9 @@
    "seit": "",
    "reaktivierung": "",
    "siehe": [
-    "ENT-46"
+    "ENT-46",
+    "UI-31",
+    "ENT-466"
    ],
    "kennungen": [
     "RUI01.layoutB",
@@ -16632,6 +16730,18 @@
     [
      "Bericht HIS §5 (EV-35)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze"
+    ],
+    [
+     "Nutzerentscheidung zur Bühne",
+     "recherche/AVERETH_UI_UX_LABOR_CODEX/USERFEEDBACK_01.md#nutzerentscheidung-zur-designrichtung"
+    ],
+    [
+     "UI-Auftrag §4, feste Nutzerentscheidungen",
+     "recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md#4-feste-nutzerentscheidungen"
+    ],
+    [
+     "Bisheriger UI-Masterplan, D1 und F3–F4",
+     "recherche/AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md"
     ]
    ]
   },
@@ -17028,15 +17138,17 @@
    "art": "ersetzt",
    "entscheider": "Nutzer",
    "gueltig": "gilt",
-   "grund": "User18: separates HUD unnötig; .267 entfernte den Editor (AP8). Die integrierte Verteilfläche im Charakterbereich (E8, .274) war Bestandteil des vom Nutzer am 29.11. beauftragten UI-Masterplans E0–E10 – kein Verstoß gegen eine Nutzerentscheidung. Ob die integrierte Darstellung dauerhaft bleibt, wird nach User21 entschieden. User21-Feedback und bestätigte .277-Zielrichtung vom 30.11.2026: integrierte Verteilfläche entfernen, #assign, Punktestand und Hinweis behalten. Umgesetzt in .277: Verteilfläche entfernt, #assign, Punktestand und Hinweis erhalten.",
+   "grund": "User18: separates HUD unnötig; .267 entfernte den Editor (AP8). Die integrierte Verteilfläche im Charakterbereich (E8, .274) war Bestandteil des vom Nutzer am 29.11. beauftragten UI-Masterplans E0–E10 – kein Verstoß gegen eine Nutzerentscheidung. Ob die integrierte Darstellung dauerhaft bleibt, wird nach User21 entschieden. User21-Feedback und bestätigte .277-Zielrichtung vom 30.11.2026: integrierte Verteilfläche entfernen, #assign, Punktestand und Hinweis behalten. Umgesetzt in .277: Verteilfläche entfernt, #assign, Punktestand und Hinweis erhalten. Am 14.12.2026 hat der Nutzer die integrierte grafische Verteilung für die Bühne ausdrücklich beschlossen (ENT-467). Der Verzicht auf diese Fläche beschreibt weiterhin den regulären Stand .290. Der eigenständige Editor bleibt entfallen.",
    "aliase": [
     "INV:V-38"
    ],
    "seit": ".267 / .274",
-   "reaktivierung": "Erneute Einführung nur nach ausdrücklicher Nutzerentscheidung.",
+   "reaktivierung": "Für einen separaten Editor wäre eine eigene Nutzerentscheidung nötig. Die integrierte Verteilung ist durch ENT-467 gedeckt.",
    "siehe": [
     "UI-01",
-    "ENT-72"
+    "ENT-72",
+    "ENT-467",
+    "ENT-357"
    ],
    "kennungen": [
     "SU18C.assignhud"
@@ -17073,6 +17185,14 @@
     [
      "Abnahme und Installation .277",
      "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "UI-Auftrag §4, feste Nutzerentscheidungen",
+     "recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md#4-feste-nutzerentscheidungen"
+    ],
+    [
+     "Kanon §9",
+     "02_DESIGN_KANON.md#9-ui-und-technische-komfortprinzipien"
     ]
    ]
   },
@@ -17193,19 +17313,25 @@
    "art": "verworfen",
    "entscheider": "Analyse .200 / UI-Entscheidungen",
    "gueltig": "gilt",
-   "grund": "Layout A und Aktionsbereich",
+   "grund": "Layout A und Aktionsbereich. Die Ablehnung der genannten Einzelansätze bleibt bestehen. Für die Bühnenplanung ist die frühere Vorgabe zu Layout A durch UI-31 abgelöst.",
    "aliase": [],
    "seit": "",
    "reaktivierung": "",
    "siehe": [
     "ENT-25",
-    "UI-07"
+    "UI-07",
+    "UI-31",
+    "ENT-470"
    ],
    "kennungen": [],
    "belege": [
     [
      "Bericht HIS §5",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#5-entscheidungsgedächtnis"
+    ],
+    [
+     "UI-Auftrag §4, feste Nutzerentscheidungen",
+     "recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md#4-feste-nutzerentscheidungen"
     ]
    ]
   },
@@ -17879,14 +18005,17 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (User21/.277, 30.11.2026)",
    "gueltig": "gilt",
-   "grund": "E4-C: Redundante alte Charakter- und Party-HUDs standardmäßig ausblenden, gespeicherte historische Zustände nicht löschen. Optionale vollständige Wiederanzeige möglich. Einzigartige Weltinformationen zugänglich halten; vorher tatsächliche Felder vergleichen. Kampf-/Systemmeldungen, Kampfsteuerung, Zugkarte und nötiger Status bleiben. Charakterreiter auf Attribute/Kampfwerte, kompakte aufklappbare Fähigkeiten, Passive/Effekte konzentrieren; Verteilfläche entfernen, freie Punkte und #assign bleiben (ENT-40). Umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend).",
+   "grund": "E4-C: Redundante alte Charakter- und Party-HUDs standardmäßig ausblenden, gespeicherte historische Zustände nicht löschen. Optionale vollständige Wiederanzeige möglich. Einzigartige Weltinformationen zugänglich halten; vorher tatsächliche Felder vergleichen. Kampf-/Systemmeldungen, Kampfsteuerung, Zugkarte und nötiger Status bleiben. Charakterreiter auf Attribute/Kampfwerte, kompakte aufklappbare Fähigkeiten, Passive/Effekte konzentrieren; Verteilfläche entfernen, freie Punkte und #assign bleiben (ENT-40). Umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend). Seit 14.12.2026 ersetzt ENT-467 nur den Verzicht auf die integrierte Attributverteilung für die Bühne. Historische Inhalte, Zugang zum Weltwissen und Rückkehr zum bisherigen HUD bleiben geschützt. Eine endgültige Ablösung erfordert eine eigene Nutzerentscheidung.",
    "aliase": [],
    "seit": "30.11.2026 (User21/.277)",
    "reaktivierung": "",
    "siehe": [
     "UI-01",
     "UI-I6",
-    "ENT-40"
+    "ENT-40",
+    "UI-31",
+    "ENT-467",
+    "ENT-468"
    ],
    "kennungen": [],
    "belege": [
@@ -17901,6 +18030,14 @@
     [
      "Abnahme und Installation .277",
      "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "UI-Auftrag §4, feste Nutzerentscheidungen",
+     "recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md#4-feste-nutzerentscheidungen"
+    ],
+    [
+     "UI-Auftrag §5, Schutzgrenzen",
+     "recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md#5-nicht-verhandelbare-schutzgrenzen"
     ]
    ]
   },
@@ -23247,7 +23384,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (.279-Auftrag K4, U4, 30.11.2026)",
    "gueltig": "gilt",
-   "grund": "User22 R4/R5 und Gegenreview §5/§8: Die Linie aus enc.line.x macht Lage, Stapel und Bewegung sichtbar, ohne zweite Geometrie (alle Bänder aus lineBand). Die Taktikanfrage des Party-Reiters erscheint dort, wo der Spieler handelt; sie ist im Kampf sein Zug, eine entworfene Attacke wird nicht ausgeführt, die Person entscheidet selbst, erst die gebuchte Antwort gilt. „Person schützen“ heißt angreifen, wer die Person trifft, kein Abfangen. Präzisierung 01.12.2026: Die bisherige Darstellungsvariante ist historischer Produktstand; FV6 (ENT-310) ersetzt sie durch eine passive Übersicht als künftige Planungsrichtung. FV2 (ENT-306) unterscheidet vereinbarte Führung von einer neuen Anfrage. Eigener Zug und autonome Entscheidung bleiben für neue Anfragen außerhalb der Führung bestehen. Keine Produktänderung durch diese Festlegung.",
+   "grund": "User22 R4/R5 und Gegenreview §5/§8: Die Linie aus enc.line.x macht Lage, Stapel und Bewegung sichtbar, ohne zweite Geometrie (alle Bänder aus lineBand). Die Taktikanfrage des Party-Reiters erscheint dort, wo der Spieler handelt; sie ist im Kampf sein Zug, eine entworfene Attacke wird nicht ausgeführt, die Person entscheidet selbst, erst die gebuchte Antwort gilt. „Person schützen“ heißt angreifen, wer die Person trifft, kein Abfangen. Präzisierung 01.12.2026: Die bisherige Darstellungsvariante ist historischer Produktstand; FV6 (ENT-310) ersetzt sie durch eine passive Übersicht als künftige Planungsrichtung. FV2 (ENT-306) unterscheidet vereinbarte Führung von einer neuen Anfrage. Eigener Zug und autonome Entscheidung bleiben für neue Anfragen außerhalb der Führung bestehen. Keine Produktänderung durch diese Festlegung. Für die Bühne gilt seit 14.12.2026 die Bedienung nach ENT-465. Die Taktikregeln bleiben davon unberührt.",
    "aliase": [],
    "seit": "30.11.2026 (.279)",
    "reaktivierung": "",
@@ -23255,7 +23392,8 @@
     "UI-01",
     "KAMPF-09",
     "ENT-306",
-    "ENT-310"
+    "ENT-310",
+    "ENT-465"
    ],
    "kennungen": [],
    "belege": [
@@ -23270,6 +23408,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ],
+    [
+     "UI-Auftrag §4, feste Nutzerentscheidungen",
+     "recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md#4-feste-nutzerentscheidungen"
     ]
    ]
   },
@@ -24132,7 +24274,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Fable-Code-Review, 01.12.2026)",
    "gueltig": "gilt",
-   "grund": "FV6: B – Interaktive zweite Kampflinien-Bedienfläche durch kompakte passive Übersicht ersetzen. Keine zusätzlichen Zielbuttons, keine HP-Dopplung; bestehende Auswahl und Datenmodell erhalten, Zielmarkierung dezent. Bewegung nur bei belegter Positionsänderung; schmale Ansichten berücksichtigen. Keine mechanische Änderung der Geometrie, auch nicht im Solokampf. Ersetzt nur den Darstellungsanteil von ENT-275, mit FV2 gesonderter Präzisierung der Taktik. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe durch diesen Dokumentationscommit. Die passive Übersicht gilt für das bestehende HUD. Für die spätere Bühne hat der Nutzer die direkte Wahl und die alternative Liste über denselben Entwurf bestätigt. P03 liefert dafür den Mechanikvertrag.",
+   "grund": "FV6: B – Interaktive zweite Kampflinien-Bedienfläche durch kompakte passive Übersicht ersetzen. Keine zusätzlichen Zielbuttons, keine HP-Dopplung; bestehende Auswahl und Datenmodell erhalten, Zielmarkierung dezent. Bewegung nur bei belegter Positionsänderung; schmale Ansichten berücksichtigen. Keine mechanische Änderung der Geometrie, auch nicht im Solokampf. Ersetzt nur den Darstellungsanteil von ENT-275, mit FV2 gesonderter Präzisierung der Taktik. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe durch diesen Dokumentationscommit. Die passive Übersicht gilt für das bestehende HUD. Für die spätere Bühne hat der Nutzer die direkte Wahl und die alternative Liste über denselben Entwurf bestätigt. P03 liefert dafür den Mechanikvertrag. Seit 14.12.2026 regelt ENT-465 die Bühne ausdrücklich. Das Verbot einer unabhängigen zweiten Bedienung aus MP-F3 bleibt auch dort verbindlich.",
    "aliase": [],
    "seit": "01.12.2026 (Fable-Code-Review)",
    "reaktivierung": "",
@@ -24140,7 +24282,8 @@
     "UI-01",
     "UI-04",
     "ENT-275",
-    "ENT-463"
+    "ENT-463",
+    "ENT-465"
    ],
    "kennungen": [],
    "belege": [
@@ -24151,6 +24294,14 @@
     [
      "Nutzerfeedback zur künftigen Bühne",
      "recherche/AVERETH_UI_UX_LABOR_CODEX/USERFEEDBACK_01.md"
+    ],
+    [
+     "UI-Auftrag §4, feste Nutzerentscheidungen",
+     "recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md#4-feste-nutzerentscheidungen"
+    ],
+    [
+     "Bisheriger UI-Masterplan, D1 und F3–F4",
+     "recherche/AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md"
     ]
    ]
   },
@@ -28692,6 +28843,229 @@
     [
      "P03 Umsetzung und Abnahme .290",
      "recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-465",
+   "titel": "Kampf direkt auf der Bühne und alternativ über Liste oder Tastatur",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (UI-Bedienprobe, Frage 1, Wahl B)",
+   "gueltig": "gilt",
+   "grund": "Figuren und Bühne erlauben die direkte Zielwahl. Liste und Tastatur bedienen denselben Aktionsentwurf mit gemeinsamer Vorschau, Prüfung und Sendung. Eine Eingabe darf höchstens eine Buchung auslösen. Damit entfallen für die Bühne der ausschließliche Bedienort in der letzten Kampfnachricht aus MP-F3 und die Beschränkung auf eine passive Übersicht aus ENT-310. Das Verbot einer zweiten unabhängigen Kampfsteuerung bleibt. Für Positionen, Reichweiten und Wirkungen gilt P03 aus .290.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "14.12.2026 für die neue Bühne",
+   "reaktivierung": "",
+   "siehe": [
+    "UI-31",
+    "ENT-310",
+    "ENT-275",
+    "ENT-463",
+    "ENT-464",
+    "UI-07",
+    "UI-24"
+   ],
+   "belege": [
+    [
+     "Persönliche Bedienprobe 1 · B",
+     "recherche/AVERETH_UI_UX_LABOR_CODEX/USERFEEDBACK_01.md#weitere-persönliche-bedienproben-und-angenommene-planungsvorgaben"
+    ],
+    [
+     "UI-Auftrag §4, feste Nutzerentscheidungen",
+     "recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md#4-feste-nutzerentscheidungen"
+    ],
+    [
+     "Kanon §9",
+     "02_DESIGN_KANON.md#9-ui-und-technische-komfortprinzipien"
+    ],
+    [
+     "Bisheriger UI-Masterplan, D1 und F3–F4",
+     "recherche/AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md"
+    ],
+    [
+     "UI-Auftrag §5, Schutzgrenzen",
+     "recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md#5-nicht-verhandelbare-schutzgrenzen"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-466",
+   "titel": "Feste Lesespalte mit veränderbarer Größe",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (UI-Bedienprobe, Frage 2, Wahl B)",
+   "gueltig": "gilt",
+   "grund": "Die Lesespalte gehört fest zur Bühne. Sie lässt sich vergrößern und einklappen. Freitext bleibt jederzeit erreichbar. Lesbarkeit und Platzbedarf mit echten Narrationslängen prüfen. Das frühere Verbot eines Seitenbereichs aus MP-D1 gilt für die Bühne nicht mehr.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "14.12.2026 für die neue Bühne",
+   "reaktivierung": "",
+   "siehe": [
+    "UI-31",
+    "ENT-25",
+    "UI-02",
+    "UI-07"
+   ],
+   "belege": [
+    [
+     "Persönliche Bedienprobe 2 · B",
+     "recherche/AVERETH_UI_UX_LABOR_CODEX/USERFEEDBACK_01.md#weitere-persönliche-bedienproben-und-angenommene-planungsvorgaben"
+    ],
+    [
+     "UI-Auftrag §4, feste Nutzerentscheidungen",
+     "recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md#4-feste-nutzerentscheidungen"
+    ],
+    [
+     "Kanon §9",
+     "02_DESIGN_KANON.md#9-ui-und-technische-komfortprinzipien"
+    ],
+    [
+     "Bisheriger UI-Masterplan, D1 und F3–F4",
+     "recherche/AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-467",
+   "titel": "Grafische Attributverteilung zusätzlich zu #assign",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (UI-Bedienprobe, Frage 3, Wahl C)",
+   "gueltig": "gilt",
+   "grund": "Der Charakterbogen erhält Plus- und Minus-Tasten, eine Vorschau und eine ausdrückliche Bestätigung. Bis zur Bestätigung bleiben die Änderungen im Entwurf. #assign, freie Punkte und die bestehenden Prüfungen bleiben erhalten. Die grafische Verteilung löst den Verzicht auf eine integrierte Verteilfläche aus ENT-40 und ENT-72 für die Bühne ab. Die Sperre bei laufendem oder unmittelbar bevorstehendem Kampf sowie Progression und Klassenregeln gelten weiter.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "14.12.2026 für die neue Bühne",
+   "reaktivierung": "",
+   "siehe": [
+    "UI-31",
+    "ENT-40",
+    "ENT-72",
+    "ENT-357",
+    "UI-01"
+   ],
+   "belege": [
+    [
+     "Persönliche Bedienprobe 3 · C",
+     "recherche/AVERETH_UI_UX_LABOR_CODEX/USERFEEDBACK_01.md#weitere-persönliche-bedienproben-und-angenommene-planungsvorgaben"
+    ],
+    [
+     "UI-Auftrag §4, feste Nutzerentscheidungen",
+     "recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md#4-feste-nutzerentscheidungen"
+    ],
+    [
+     "Kanon §9",
+     "02_DESIGN_KANON.md#9-ui-und-technische-komfortprinzipien"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-468",
+   "titel": "Kompakter Grundstatus und situationsabhängige Karten",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (UI-Bedienprobe, Frage 4, Wahl B)",
+   "gueltig": "gilt",
+   "grund": "Den Grundstatus dauerhaft kompakt halten. HP, MP und STA der Gruppe bleiben als gut lesbare Zahlen sichtbar. Bei Abwesenheit nur den letzten bekannten Stand mit entsprechendem Hinweis zeigen. Weitere Karten nach Situation einblenden und eine überlaufende dauerhafte Personenliste vermeiden. Auftragskarten bleiben zentral erreichbar, einschließlich Fortschritt, bekannter Gold- und XP-Belohnungen und Abgabe.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "14.12.2026 für die neue Bühne",
+   "reaktivierung": "",
+   "siehe": [
+    "UI-31",
+    "UI-01",
+    "UI-03",
+    "UI-04",
+    "ENT-72"
+   ],
+   "belege": [
+    [
+     "Persönliche Bedienprobe 4 · B",
+     "recherche/AVERETH_UI_UX_LABOR_CODEX/USERFEEDBACK_01.md#weitere-persönliche-bedienproben-und-angenommene-planungsvorgaben"
+    ],
+    [
+     "UI-Auftrag §4, feste Nutzerentscheidungen",
+     "recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md#4-feste-nutzerentscheidungen"
+    ],
+    [
+     "Kanon §9",
+     "02_DESIGN_KANON.md#9-ui-und-technische-komfortprinzipien"
+    ],
+    [
+     "UI-Auftrag §5, Schutzgrenzen",
+     "recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md#5-nicht-verhandelbare-schutzgrenzen"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-469",
+   "titel": "Gebuchte Ergebnisse schon während der Narration animieren",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (UI-Bedienprobe, Frage 5, Wahl A)",
+   "gueltig": "gilt",
+   "grund": "Die Anzeige beginnt sofort nach der Buchung, auch während die Erzählung noch entsteht. Nur bereits gebuchte und dem Spieler bekannte Ergebnisse darstellen. Die Animationen sollen etwas ruhiger als im Labor laufen, überspringbar und reduzierbar sein. Sie dürfen weder Buchung noch nächste Eingabe verzögern.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "14.12.2026 für die neue Bühne",
+   "reaktivierung": "",
+   "siehe": [
+    "UI-31",
+    "UI-02",
+    "UI-03",
+    "ENT-463"
+   ],
+   "belege": [
+    [
+     "Persönliche Bedienprobe 5 · A",
+     "recherche/AVERETH_UI_UX_LABOR_CODEX/USERFEEDBACK_01.md#weitere-persönliche-bedienproben-und-angenommene-planungsvorgaben"
+    ],
+    [
+     "UI-Auftrag §4, feste Nutzerentscheidungen",
+     "recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md#4-feste-nutzerentscheidungen"
+    ],
+    [
+     "Kanon §9",
+     "02_DESIGN_KANON.md#9-ui-und-technische-komfortprinzipien"
+    ],
+    [
+     "UI-Auftrag §5, Schutzgrenzen",
+     "recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md#5-nicht-verhandelbare-schutzgrenzen"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-470",
+   "titel": "Bestehende Revisionen und Verlaufskontrollen von SillyTavern integrieren",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (UI-Bedienprobe, Frage 6, Wahl A)",
+   "gueltig": "gilt",
+   "grund": "Edit, Swipe, Regenerate, Stop und Reload bleiben über die vorhandenen ST-Funktionen nutzbar. Auswahl, Vorschau und Sendung gehören zur selben Revision. Keine parallele Speicherung, keine automatische Folgebuchung und kein zusätzliches Speicherpunkt-, Rücksprung- oder Wiederbelebungssystem. Die Bedeutung bestehender Swipes wird dadurch nicht geändert.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "14.12.2026 für die neue Bühne",
+   "reaktivierung": "",
+   "siehe": [
+    "UI-31",
+    "UI-02",
+    "UI-07",
+    "UI-21",
+    "ENT-46",
+    "TECH-21"
+   ],
+   "belege": [
+    [
+     "Persönliche Bedienprobe 6 · A",
+     "recherche/AVERETH_UI_UX_LABOR_CODEX/USERFEEDBACK_01.md#weitere-persönliche-bedienproben-und-angenommene-planungsvorgaben"
+    ],
+    [
+     "UI-Auftrag §4, feste Nutzerentscheidungen",
+     "recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md#4-feste-nutzerentscheidungen"
+    ],
+    [
+     "Kanon §9",
+     "02_DESIGN_KANON.md#9-ui-und-technische-komfortprinzipien"
+    ],
+    [
+     "UI-Auftrag §5, Schutzgrenzen",
+     "recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md#5-nicht-verhandelbare-schutzgrenzen"
     ]
    ]
   }

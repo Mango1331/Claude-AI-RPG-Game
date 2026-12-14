@@ -26,6 +26,7 @@ import { validateState } from './src/validate.js';
 import { newSeed } from './src/rng.js';
 import { parseSwaps, hash32, ENGINE_VERSION, NARRATOR_CONTRACT_REVISION } from './src/util.js';
 import { migrateSettings, SETTINGS_REV } from './src/settings.js';
+import { testXpFactor } from './src/progression.js';
 import { installDraftActions } from './src/ui_actions.js';
 import { createRequestControl, capacityError } from './src/v4/request_control.js';
 import { createChatPersistence, decodeSave, chatOrigin, originKey } from './src/v4/action_persistence.js';
@@ -44,7 +45,7 @@ import { statusModel } from './src/ui/model/status.js';
 const MODULE = 'avereth';
 const PROMPT_KEY = 'avereth_engine';
 const LORE_KEY = 'avereth_lore_keys';
-const DEFAULTS = { enabled: true, compactHistory: true, turnCards: true, legacyHud: false, sceneBackground: true, backgroundMap: {}, compactOutput: false, budget: 1400, contextPlan: true, contextBudget: 2400, rulesBudget: 800, catalogCaps: true, hintSlot: true, boardVariable: true, recentTurns: 4, depth: 0, showDebug: false, loreSource: 'auto', wordSwaps: 'ledger=register', hud: 'closed', historyTurns: 4, stripTrackers: true, recoverReports: true, runtime: 'v4', planner: true, settingsRev: SETTINGS_REV };
+const DEFAULTS = { enabled: true, compactHistory: true, turnCards: true, legacyHud: false, sceneBackground: true, backgroundMap: {}, compactOutput: false, budget: 1400, contextPlan: true, contextBudget: 2400, rulesBudget: 800, catalogCaps: true, hintSlot: true, boardVariable: true, recentTurns: 4, depth: 0, showDebug: false, loreSource: 'auto', wordSwaps: 'ledger=register', hud: 'closed', historyTurns: 4, stripTrackers: true, recoverReports: true, runtime: 'v4', planner: true, xpMultiplier: 1, settingsRev: SETTINGS_REV };
 const REPORT_WAIT_MS = 60000; // the next turn waits this long at most for a report still being asked for
 const LLM_TIMEOUT_MS = 120000;
 
@@ -264,6 +265,11 @@ function newPlanner() {
     return true;
 }
 
+/** User30 .289 AP6: the test XP factor a campaign started now keeps (1 = normal; src/progression.js testXpFactor). */
+function newXpMultiplier() {
+    return testXpFactor(settings().xpMultiplier);
+}
+
 function engineSettings() {
     const s = settings();
     const recentTurns = s.historyTurns > 0 ? Math.min(s.recentTurns, s.historyTurns) : s.recentTurns;
@@ -424,7 +430,7 @@ globalThis.averethInterceptor = async function (chat, contextSize, abort, type) 
         if (unsupported(c.chat)) { abort(true); setPrompt(''); setLoreKeys([]); renderDebug(); return; }
         if (!hasCampaign(c.chat)) {
             settleGreeting(c);
-            const created = ensureCampaign(c.chat, content, { seed: newSeed(), runtime: newRuntime(), planner: newPlanner() });
+            const created = ensureCampaign(c.chat, content, { seed: newSeed(), runtime: newRuntime(), planner: newPlanner(), xpMultiplier: newXpMultiplier() });
             if (created === 'legacy') {
                 if (legacyWarned !== hostChatKey(c)) toastr.warning('Avereth Engine: this chat was played without the engine. Start a new chat to use it.');
                 legacyWarned = hostChatKey(c);
@@ -668,7 +674,7 @@ async function onMessageReceived(messageId, type) {
         if (!hasCampaign(chat)) settleGreeting(c); // the greeting of a new chat starts the campaign here (hotfix .137)
         const r = processReplyAny(chat, Number(messageId), content, {
             seed: newSeed(), swaps: parseSwaps(settings().wordSwaps), hud: hudMode(settings()), stripTrackers: settings().stripTrackers,
-            recover, runtime: newRuntime(), planner: newPlanner(),
+            recover, runtime: newRuntime(), planner: newPlanner(), xpMultiplier: newXpMultiplier(),
             narrationMs: validSnapshot ? Date.now() - snapshot.t : null,
             narratorContext: validSnapshot ? snapshot.context : null,
             generatedFrom: validSnapshot && type !== 'first_message' ? snapshot.source : null,
@@ -895,6 +901,7 @@ function mountSettings() {
       <div class="avereth-row"><div class="menu_button" id="avereth_media_check" title="vergleicht die von SillyTavern gelisteten Bilder, Musik- und Umgebungsdateien mit dem Medienkatalog">Mediendateien prüfen</div><div class="menu_button" id="avereth_atmo_reset" title="hebt Sperren und Handwahl beider Kanäle auf und versucht übersprungene Dateien erneut">Sperren und Auswahl zurücksetzen</div></div>
       <div class="avereth-status avereth-media-report" id="avereth_media_report"></div>
       <div class="avereth-status" id="avereth_dynamic_audio"></div>
+      <label class="avereth-row" title="Nur für persönliche Tests (User30 .289): jede ab jetzt neu gestartete Kampagne erhält alle regulären XP (Kampf und Aufträge) mal diesem Faktor und behält ihn. Laufende Kampagnen ändern sich nicht. Levelschwellen, Gegner, Gold und Beute bleiben gleich. 1 = normal.">Test: XP-Multiplikator neuer Kampagnen <input type="number" id="avereth_xp_multiplier" min="0.1" max="10" step="0.1"></label>
       <label class="avereth-row"><input type="checkbox" id="avereth_debug_toggle"> Show last engine block</label>
       <div class="avereth-status" id="avereth_status"></div>
       <textarea id="avereth_debug" readonly></textarea>
@@ -938,6 +945,7 @@ function mountSettings() {
     bind('avereth_compact_output', 'compactOutput');
     bind('avereth_hud', 'hud', String);
     bind('avereth_debug_toggle', 'showDebug');
+    bind('avereth_xp_multiplier', 'xpMultiplier', testXpFactor);
     bind('avereth_turncards', 'turnCards');
     bind('avereth_scenebg', 'sceneBackground');
     bind('avereth_legacyhud', 'legacyHud');

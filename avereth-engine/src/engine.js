@@ -20,6 +20,7 @@ import { skillCostAmount, passiveTotals, effectiveStats } from './passives.js';
 import { rankRefusal, itemProfile, starterPiece, wornPiece } from './v4/items.js';
 import { deriveCharacter, fullMana, actionsOf, rankOf } from './derived.js';
 import { selectClass, selectSkills } from './creation.js';
+import { testXpFactor } from './progression.js';
 import { scaleCreature, chooseCreatureLevel, humanSheet } from './npcgen.js';
 import { allyAssets, allyReceiptEvents, checkTerms, describeTerms, negotiators, surrenderAssets } from './v4/surrender.js';
 import { surrenderTransfers, SurrenderTransferError } from './v4/commands.js';
@@ -54,7 +55,7 @@ const TRADE_RE = /\b(?:buy|buys|bought|sell|sells|sold|pay|pays|paid|price|cost|
  * Initial campaign events from content/campaign_start.json and the First Message's location line. runtime 'v4' starts
  * a Runtime V4 campaign (docs/RUNTIME_V4_PLAN.md): the same start, plus the place tree and the start node.
  */
-export function startCampaign(content, { seed = newSeed(), firstMessage = '', runtime = 'v3', planner, ruleset = content.start.ruleset || 1 } = {}) {
+export function startCampaign(content, { seed = newSeed(), firstMessage = '', runtime = 'v3', planner, ruleset = content.start.ruleset || 1, xpMultiplier = 1 } = {}) {
     const st = content.start;
     const m = /Location:\s*[^\n`]*?\boutside\s+([A-Z][\w' -]*?)\s*,\s*([A-Z][\w' -]*)/.exec(String(firstMessage));
     let loc = m ? locationByName(content, m[1].trim()) : null;
@@ -89,6 +90,8 @@ export function startCampaign(content, { seed = newSeed(), firstMessage = '', ru
             // Patch 7.2: a V4 campaign keeps the path it started on (c: the semantic planner, the product path; a: the
             // interpreter of Runtime V4-A), whatever the setting says later (src/v4/runtime.js campaignPath)
             ...(v4 ? { runtime: 'v4', ...(planner === true ? {canonical_npc_refs:true} : {}), ...(typeof planner === 'boolean' ? { path: planner ? 'c' : 'a' } : {}), places: v4.places, at: v4.at } : {}),
+            // User30 .289 AP6: a personal test's XP factor (setting xpMultiplier) for good, like the path; only when not 1
+            ...(testXpFactor(xpMultiplier) !== 1 ? { xp_multiplier: testXpFactor(xpMultiplier) } : {}),
         },
     }];
 }

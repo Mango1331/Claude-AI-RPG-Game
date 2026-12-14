@@ -156,7 +156,9 @@ export function applyEvent(state, e) {
             // runtime: 'v4' for a campaign started under Runtime V4 (its story turns go through the interpreter and the
             // extractor); a campaign without it is a V3 campaign and stays one
             // Patch 9A: ruleset, the rules it plays by (src/content.js rulesetOf); a campaign started before has none: 1
-            state.meta = { started: true, campaign: d.campaign, content_version: d.content_version, runtime: d.runtime || 'v3', ...(d.canonical_npc_refs ? {canonical_npc_refs:true} : {}), ruleset: d.ruleset || 1, ...(d.private_quests === false ? { private_quests: false } : {}) };
+            state.meta = { started: true, campaign: d.campaign, content_version: d.content_version, runtime: d.runtime || 'v3', ...(d.canonical_npc_refs ? {canonical_npc_refs:true} : {}), ruleset: d.ruleset || 1, ...(d.private_quests === false ? { private_quests: false } : {}),
+                // User30 .289 AP6: the test XP factor this campaign was started with (src/progression.js testXpFactor)
+                ...(d.xp_multiplier ? { xp_multiplier: d.xp_multiplier } : {}) };
             state.rng = { seed: d.seed >>> 0, n: 0 };
             state.clock.minute = d.minute;
             state.mode = 'creation';

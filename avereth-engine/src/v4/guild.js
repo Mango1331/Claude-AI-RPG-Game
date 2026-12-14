@@ -1047,7 +1047,7 @@ export function completeContract(s, content, q, emit, { step, c = false, partial
     }
     const paidBefore = v2 ? new Set(Object.values(s.quests).filter((x) => x.id !== q.id && x.status === 'completed').flatMap((x) => x.perf || []).map(perfBase)) : null;
     const fresh = v2 ? (check.perf || []).filter((k) => !paidBefore.has(perfBase(k))) : null;
-    const xp = v2 ? ((check.perf || []).length && !fresh.length ? 0 : check.amounts.xp ?? 0) : q.level ? questXp(q.level, q.qtype || 'standard', content) : 0;
+    const xp = v2 ? ((check.perf || []).length && !fresh.length ? 0 : check.amounts.xp ?? 0) : q.level ? questXp(q.level, q.qtype || 'standard', content, s) : 0;
     const participants = q.party_work ? Object.values(q.party_work).flat().filter(id =>
         s.entities[id]?.sheet && s.entities[id].status !== 'dead') : ['pc'];
     for (const [id, amount] of Object.entries(splitPool(xp,participants))) if (amount)

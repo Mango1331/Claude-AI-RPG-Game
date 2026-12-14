@@ -228,8 +228,9 @@ export function variableListingWhy(s, content, need, v, profile = null) {
 
 // ------------------------------------------------------------------------------------------------ the terms
 /** The amounts of a contract v2, fixed at its publication (Fachplan D §3.4, E-B2 T1): floor, never recomputed. */
-export function settleOf(content, { payout_gold, level, qtype }, partial) {
-    const full = { pay_gold: payout_gold || 0, xp: level ? questXp(level, qtype || 'standard', content) : 0 };
+export function settleOf(content, { payout_gold, level, qtype }, partial, state = null) {
+    // User30 .289 AP6: Quest XP with the campaign's test factor (progression.js testXpFactor), fixed here like the rest
+    const full = { pay_gold: payout_gold || 0, xp: level ? questXp(level, qtype || 'standard', content, state) : 0 };
     return {
         full,
         partial: partial ? { pay_gold: Math.floor((full.pay_gold * PARTIAL_SHARE) / 100), xp: Math.floor((full.xp * PARTIAL_SHARE) / 100) } : null,
@@ -283,7 +284,7 @@ export function bookTerms(s, content, need, v, plan, questId, emit) {
     return {
         terms_v: TERMS_V, family: v.family, anchors, anchor_terms, objectives,
         tiers: { full: [objectives.map((o) => o.id)], partial },
-        settle: settleOf(content, { payout_gold: v.payout_gold, level: plan.level, qtype: plan.qtype }, partial),
+        settle: settleOf(content, { payout_gold: v.payout_gold, level: plan.level, qtype: plan.qtype }, partial, s),
     };
 }
 

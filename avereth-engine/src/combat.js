@@ -71,7 +71,7 @@ function hostileXp(c, state, content, pcRank) {
     const ref = content.rules.xp.strength?.reference;
     const reference = anchor && ref ? scaleCreature({ id: 'xp_reference', name: 'reference', ...ref }, c.fixed.level, c.fixed.type, content) : null;
     const strength = anchor ? strengthOf(c.fixed, scaleCreature(anchor, c.fixed.level, c.fixed.type, content), content, reference) : 1;
-    return defeatXp(c.fixed.level, c.fixed.type, pcRank, content, strength);
+    return defeatXp(c.fixed.level, c.fixed.type, pcRank, content, strength, state); // AP6: the campaign's test factor
 }
 
 /** Opponents are on different sides of the hostile line (future allies/summons stay on Alaric's side). */

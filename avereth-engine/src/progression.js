@@ -4,12 +4,27 @@ import { distributeFreePoints } from './npcgen.js';
 import { rankOf, rankIndex } from './derived.js';
 import { roundHalfUp } from './util.js';
 
+/**
+ * User30 .289 AP6: the temporary XP multiplier of a personal usertest (extension setting xpMultiplier, default 1), as
+ * the start record of a new campaign keeps it (campaign.started xp_multiplier, state.meta): a factor in (0, 10], a
+ * decimal comma allowed ("1,5"); anything else is 1. Not the product balance (content rules.xp.reward_multiplier).
+ */
+export function testXpFactor(value) {
+    const n = typeof value === 'number' ? value : Number(String(value ?? '').trim().replace(',', '.'));
+    return Number.isFinite(n) && n > 0 && n <= 10 && String(value ?? '').trim() !== '' ? n : 1;
+}
+/** An XP amount of the content's formula in a campaign with a test factor: a whole number; without one unchanged. */
+const scaled = (amount, state) => {
+    const f = testXpFactor(state?.meta?.xp_multiplier);
+    return f === 1 ? amount : roundHalfUp(amount * f);
+};
+
 /** Final target XP = round(Level*base_per_level (12) * rank-gap * type) vs the player's Rank at encounter start (Core #25). */
-export function defeatXp(targetLevel, targetType, playerRank, content, strength = 1) {
+export function defeatXp(targetLevel, targetType, playerRank, content, strength = 1, state = null) {
     const x = content.rules.xp;
     const gap = rankIndex(rankOf(targetLevel, content), content) - rankIndex(playerRank, content);
     const key = String(Math.max(-2, Math.min(3, gap)));
-    return roundHalfUp(targetLevel * x.base_per_level * x.rank_gap[key] * x.target_type[targetType || 'normal'] * strength) * (x.reward_multiplier ?? 1);
+    return scaled(roundHalfUp(targetLevel * x.base_per_level * x.rank_gap[key] * x.target_type[targetType || 'normal'] * strength) * (x.reward_multiplier ?? 1), state);
 }
 
 /**
@@ -61,9 +76,9 @@ export function awardXp(sheet, amount, content, reason, who = 'pc') {
     return events;
 }
 
-export function questXp(recLevel, questType, content) {
+export function questXp(recLevel, questType, content, state = null) {
     const x = content.rules.xp;
-    return roundHalfUp(recLevel * x.quest_base_per_level * (x.quest_type[questType] || x.quest_type.standard)) * (x.reward_multiplier ?? 1);
+    return scaled(roundHalfUp(recLevel * x.quest_base_per_level * (x.quest_type[questType] || x.quest_type.standard)) * (x.reward_multiplier ?? 1), state);
 }
 
 export function assignStat(sheet, stat, amount, content) {

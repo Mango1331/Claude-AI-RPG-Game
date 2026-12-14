@@ -277,14 +277,14 @@ export function lastReplyIndex(chat, before) {
  * start record is hidden by a changed greeting text is left alone too ('hidden', B1 review): no second start over it.
  * @returns {'exists'|'created'|'legacy'|'hidden'|'none'}
  */
-export function ensureCampaign(chat, content, { seed, force = false, runtime = 'v3', planner, ruleset } = {}) {
+export function ensureCampaign(chat, content, { seed, force = false, runtime = 'v3', planner, ruleset, xpMultiplier } = {}) {
     if (hasCampaign(chat)) return 'exists';
     if (hasStoredCampaign(chat)) return 'hidden';
     const first = chat[0];
     if (!first || first.is_user) return 'none';
     const played = chat.filter((m) => m.is_user && !m.is_system).length;
     if (played > 1 && !force) return 'legacy';
-    const events = startCampaign(content, { seed, firstMessage: first.mes, runtime, planner, ...(ruleset ? { ruleset } : {}) });
+    const events = startCampaign(content, { seed, firstMessage: first.mes, runtime, planner, ...(ruleset ? { ruleset } : {}), ...(xpMultiplier !== undefined ? { xpMultiplier } : {}) });
     setRec(first, { v: RECORD_VERSION, events, text_hash: hash32(first.mes) });
     return 'created';
 }
@@ -525,13 +525,13 @@ export function applyReportAnswer(chat, id, content, answer, { hash, ms = null, 
  * record says so (recovery 'pending') until the answer is applied.
  * @returns {{changed: boolean, result?: object, recover?: boolean}}
  */
-export function processReply(chat, id, content, { seed, swaps = [], hud = 'closed', stripTrackers = true, recover = false, runtime = 'v3', planner } = {}) {
+export function processReply(chat, id, content, { seed, swaps = [], hud = 'closed', stripTrackers = true, recover = false, runtime = 'v3', planner, xpMultiplier } = {}) {
     const msg = chat[id];
     if (!msg || msg.is_user || msg.is_system) return { changed: false };
     // the greeting of a new chat (SillyTavern sends MESSAGE_RECEIVED for it) starts the campaign, in the runtime set
     // for new campaigns
     if (!hasCampaign(chat)) {
-        return { changed: ensureCampaign(chat, content, { seed, runtime, planner }) === 'created' };
+        return { changed: ensureCampaign(chat, content, { seed, runtime, planner, xpMultiplier }) === 'created' };
     }
     const r = rec(msg);
     if (r && r.text_hash === hash32(msg.mes)) return { changed: false }; // already processed (this exact text)

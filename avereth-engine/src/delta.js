@@ -927,7 +927,7 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
         }
         if (quest.status === 'completed' && cur?.status !== 'completed' && pcXp) {
             if (quest.rec_level && quest.qtype) {
-                const xp = questXp(quest.rec_level, quest.qtype, content);
+                const xp = questXp(quest.rec_level, quest.qtype, content, state);
                 const evs = awardXp(pcXp, xp, content, `Quest XP: ${quest.title} (${quest.rank ? `${quest.rank}, ` : ''}XP basis Level ${quest.rec_level}, ${quest.qtype})`);
                 events.push(...evs);
                 for (const e of evs) pcXp = e.t === 'xp.changed' ? { ...pcXp, xp: e.d.xp } : { ...pcXp, level: e.d.level, xp: e.d.xp_after };

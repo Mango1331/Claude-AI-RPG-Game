@@ -1,0 +1,87 @@
+{
+ "korrekturen": [
+  {
+   "id": "PROG-11",
+   "feld": "status_register",
+   "alt": "Bestehende Etagenprofile behalten ihre Profile.",
+   "neu": "Bestehende Etagen behalten ihre Profile.",
+   "grund": "Der Rest ist nicht wörtlich übernommen. register.json PROG-11.rest endet mit „kein starres Fünf-Kämpfe-Profil. Bestehende Etagen behalten ihre Profile.“ Ein maschineller Abgleich (rest in status_register) schlägt nur bei diesem Eintrag fehl.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "UI-I5",
+   "feld": "phase1_ux",
+   "alt": "[\"UX-70\", \"UX-71\", \"UX-62\"]",
+   "neu": "[\"UX-70\", \"UX-71\"]",
+   "grund": "UX-62 ist laut Phase 1 C.7 der „Attribut-Stepper“ (± je Attribut, #assign, F2). Er deckt keinen Ausrüstungsvergleich ab. F.1 ordnet UI-I5 nur UX-70/UX-71 zu, und die eigene Begründung bestätigt auch nur diese beiden. UX-62 steht zwar in Detailstudie d2 (Charakterbuch), hat aber mit UI-I5 nichts zu tun.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "UI-I8",
+   "feld": "phase1_ux",
+   "alt": "[\"UX-70\", \"UX-25\", \"UX-74\"]",
+   "neu": "[\"UX-70\", \"UX-25\"]",
+   "grund": "UX-74 ist die „Am Boden“-Liste: nach dem Kampf Einzel- und Alles-Aufnehmen per #take (Phase 1 C.8). Mit Suche, Filter oder Sortierung im Gepäck hat das nichts zu tun. Die Begründung rechtfertigt auch nur UX-70 und UX-25.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "UI-I8",
+   "feld": "neues_bedienkonzept",
+   "alt": "- Filterchips: Ausrüstung, Verbrauch, Beute, Werkzeug, Auftrag.",
+   "neu": "- Filterchips nach Engine-Feldern: die Kategorien aus inventoryModel (Ausrüstung, Verbrauchsgüter, Nahrung, Werkzeug und Sonstiges; panes.js:108 CATEGORY), dazu „Auftrag“ aus for_quests und „Beute“ nur als Herkunftsfilter (source.how = loot).",
+   "grund": "Die Chips weichen von der Engine-Einteilung ab. „Nahrung“ ist eine eigene useOf-Kategorie und fehlt. „Beute“ ist keine Nutzungskategorie, sondern eine Herkunft. Erfindet die UI eine eigene Einteilung, entsteht eine zweite Wahrheit. Die Begründung selbst stützt sich auf CATEGORY.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "UI-I8",
+   "feld": "architektur_hinweis",
+   "alt": "Herkunft, Rang und Frische kommen aus den Objektfeldern (Phase 1 A.3: panes.js source.how, fresh_until).",
+   "neu": "Herkunft, Rang und Frische stehen in den Objektfeldern: source {turn, how} (z. B. src/v4/loot.js:198), fresh_until und spoiled (src/v4/items.js:597/601), Rang und Qualität über profileOf. inventoryModel (panes.js:117–150) gibt sie in .289 nicht aus (Rückgabe nur id, name, units, use, quest, compare usw.). Das Modell braucht eine strukturierte Erweiterung; die Ansicht leitet nichts selbst ab.",
+   "grund": "Codestichprobe: panes.js in .289 enthält weder source.how noch fresh_until (grep leer). Der Verweis aus Phase 1 A.3 auf panes.js:127 trifft im Stand .289 nicht mehr zu. Die Kategorie „einfacher_mit_neuer_ui“ hält, setzt aber diese Modellerweiterung voraus.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "UI-I7",
+   "feld": "architektur_hinweis",
+   "alt": "Die Leitplanke gilt unverändert: Kampf ändert nur die Musik, kein Zug wartet auf Medien, keine Modellrequests.",
+   "neu": "Für Musik und Umgebung gilt die Leitplanke unverändert: Kampf ändert nur die Musik, kein Zug wartet auf Medien, keine Modellrequests. Drei Teile des Konzepts gehen über sie hinaus und brauchen eine eigene Nutzerentscheidung: der Effekte-Regler bzw. die UI-Klänge (UX-82) als dritter Kanal, ein Herzschlag-Ambience bei niedrigen HP (UX-04), das im Kampf den Umgebungskanal ändern würde, und eine ortsabhängige Musikabschaltung („Schmiede nur Umgebung“). Die heutige Sperre hält dagegen einen Titel fest (atmosphere_bar.js:35).",
+   "grund": "Die Leitplanke in register.json UI-I7 lautet „Zwei unabhängige Kanäle … Kampf ändert grundsätzlich nur die Musik“. Das Mischpult mit Effekten, UX-82 und UX-04 (beide in phase1_ux) widersprechen dem wörtlich. Außerdem sind UX-82 laut Phase 1 C.9 „UI-Klänge (Blättern, Münzen, Siegel)“ und keine Ereignisklänge. Zur Ortsregel sagt das Spielerwunschfeld: „Konkrete Mischungs-/Ortsregel nicht beschlossen“.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "UI-I6",
+   "feld": "begruendung",
+   "alt": "Die F4-Konfiguration verliert damit ihren Gegenstand.",
+   "neu": "Die F4-Frage verschiebt sich, bleibt aber offen. Historische Weltpanels standardmäßig auf einen Zeitstempel zu verkürzen ist genau die Ausblendung, die F4 bis nach persönlicher Spielerfahrung zurückstellt. Im ST-Overlay bleibt das gespeicherte Markup in den Nachrichten. Das braucht eine Nutzerentscheidung.",
+   "grund": "F4 (Masterplan §3a, „verbindlich“) sagt: „Keine vorzeitige Entfernung; über eine Ausblendoption wird nach persönlicher Spielerfahrung entschieden.“ register.json UI-I6 hat dazu bedingung „nach Spielerfahrung (F4)“ und nutzen „F4 zunächst wie beschlossen beibehalten“. Das Konzept entscheidet diese Frage stillschweigend vorweg.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "PROG-08",
+   "feld": "architektur_hinweis",
+   "alt": "Reiner Leser auf featLines bzw. die Tatenereignisse.",
+   "neu": "Die Ansicht liest nur die strukturierten Laufbahndaten careerOf(s).feats/stats (key, kind, title, context, source, turn, minute, facts) bzw. die career.recorded-Ereignisse. featLines (src/v4/feats.js:123) ist ein englischer Textformatierer für #feats und darf nicht geparst werden. Achtung: feats hält je Art und Kontext nur den besten Eintrag (applyCareerEvent).",
+   "grund": "featLines liefert Zeichenketten samt classQuality-Zeile. Eine grafische Ansicht auf dieser Basis müsste Text parsen. Genau das verbietet dieselbe Analyse bei UI-I5 („Die UI darf die Zeichenkette nicht parsen“). Die strukturierten Daten liegen in s.career (feats.js:84 ff.) bereit.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "PROG-08",
+   "feld": "prototyp_situation",
+   "alt": "Nach einem Solo-Sieg über einen höherstufigen Gegner erscheint eine kurze Zeremonie; das Buch zeigt den Eintrag mit Tag und Ort.",
+   "neu": "Nach einem Kampf, in dem die Engine eine Tat bucht, erscheint eine kurze Zeremonie. Beispiel Giant Slayer: career.recorded nach Sieg mit ≥ 50 % persönlichem Schadensanteil und Stufenabstand ≥ 5 (rules.json class_growth). Das Buch zeigt den Eintrag mit Tag (minute) und Ort (context). Ein Sieg über einen 1–4 Stufen höheren Gegner zählt nur in stronger_defeated und erzeugt keine Tat.",
+   "grund": "fightFeats kennt kein Kriterium „solo“. giant setzt gap ≥ giant_gap = 5 und personal_share 0,5 voraus. „Tatenbuchstufen für Siege über Höherstufige“ steht laut PROG-08.rest noch offen. Wie beschrieben würde die UI eine Tat feiern, die die Engine nicht gebucht hat, also eine zweite Wahrheit.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "PROG-16",
+   "feld": "phase1_ux",
+   "alt": "[\"UX-40\"]",
+   "neu": "[\"UX-40\", \"UX-50\"]",
+   "grund": "Die Begründung nennt ausdrücklich „Atlas und Personenbuch“. Das Personenbuch ist UX-50 (Phase 1 C.6, Arch. „R: F9, nie Haltungswerte“) und passt genau zur Leitplanke „nur Spielerwissen (F9)“.",
+   "schwere": "ergaenzung"
+  }
+ ],
+ "fehlende_ids": [],
+ "bestaetigt_anzahl": 8,
+ "fazit": "Geprüft wurden alle 15 Einträge aus <arbeitsordner>/p2/wf/nach/b2.json (PROG-08–18, UI-I5–I8), keiner fehlt. Acht Einträge sind ohne Korrektur bestätigt: PROG-09, -10, -12, -13, -14, -15, -17, -18.\n\n(a) Abgleich mit register.json: Alle Titel sind exakt übernommen, ebenso Status sowie stand, durch und hinweis der Entscheidung. Eine echte Abweichung gibt es: Im Rest von PROG-11 steht „Etagenprofile“ statt „Etagen“.\n\n(b) Codebelege, Stichproben in .289 (9bef629d):\n- Treffer: feats.js:123 featLines, items.js:211–219 equipmentComparison, items.js:230 offerCard, panes.js:145, hub.js:198 Aufklapper „Vergleich“, src/commands.js:299 (#item), hud.js:383 hudMode, atmosphere.js:192 atmosphereSituation, audio_select.js:11ff. musicCategory, ui/model/growth.js (Lehrer mit teachingCommitment).\n- Abweichung: panes.js enthält in .289 kein source.how und kein fresh_until mehr (betrifft UI-I8).\n\n(c) Phase-1-Zuordnungen: Fehlzuordnungen sind UX-62 bei UI-I5 (Attribut-Stepper) und UX-74 bei UI-I8 („Am Boden“-Liste). UX-82 ist in Phase 1 als UI-Klänge beschrieben, nicht als Ereignisklänge. Bei PROG-16 fehlt UX-50.\n\n(d) Kategorien: Alle sind haltbar. Bei UI-I8 setzt „einfacher_mit_neuer_ui“ eine strukturierte Erweiterung von inventoryModel voraus.\n\n(e) Architekturregeln: Ein harter Verstoß in Form gezeigten verborgenen Wissens oder zusätzlicher Modellaufrufe liegt nicht vor. Es gibt aber vier Spannungen:\n- UI-I7: Effekte-Kanal und Herzschlag-Ambience widersprechen der Leitplanke „zwei Kanäle; Kampf ändert nur die Musik“.\n- PROG-08: Die Zeremonie würde auch bei Siegen erscheinen, für die die Engine keine Tat bucht. Außerdem stützt sich die Ansicht auf den Textformatierer featLines statt auf careerOf.\n- UI-I6: Das Konzept entscheidet die nach F4 zurückgestellte Ausblendung stillschweigend vorweg.\n- UI-I8: Die Filterkategorien sind von der UI erfunden statt aus den Engine-Feldern übernommen."
+}

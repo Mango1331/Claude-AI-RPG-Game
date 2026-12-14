@@ -136,7 +136,7 @@
     // die gleichen Bereiche zweimal (Satz und Zahl) nur einmal markieren
     const uniq = []; [...ranges].sort((a, b) => a.start - b.start).forEach((r) => { const last = uniq.at(-1); if (last && r.start < last.end) last.end = Math.max(last.end, r.end); else uniq.push({ ...r }); });
     $('#narr').innerHTML = `<div class="input-echo">Textstelle · Nachricht ${msgIndex}${title ? ` · ${esc(title)}` : ''}</div><div class="prose">${AV.prose(m.mes, uniq)}</div>
-      <div style="display:flex;gap:8px;align-items:center"><span class="src engine">evidence.ranges der Buchung</span><button class="btn small" id="evback">Zurück zum Handel</button><button class="btn small ghost" id="evclose">Erzählung</button></div>`;
+      <div style="display:flex;gap:8px;align-items:center"><span class="src engine">Textbeleg der Buchung</span><button class="btn small" id="evback">Zurück zum Handel</button><button class="btn small ghost" id="evclose">Erzählung</button></div>`;
     $('#evback').onclick = () => H.draw();
     $('#evclose').onclick = () => AV.drawNarr();
     setTimeout(() => $('#narr mark.ev')?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 50);

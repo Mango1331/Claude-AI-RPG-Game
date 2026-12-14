@@ -1,0 +1,749 @@
+{
+ "cluster": [
+  {
+   "titel": "Bühnenmodus-Automat mit Vorrangtabelle und Enthüllungszeitpunkt",
+   "mitglieder": [
+    "FI 2 Regeln für automatische Bühnenwechsel (entscheidungen-tech-proz)",
+    "FI 27 Bühnenmodus-Automat für die dynamische Hauptbühne (ui-a)",
+    "FI 35 Bühnenmodus-Auflöser mit Vorrangtabelle und Enthüllungszeitpunkt (ui-b)"
+   ],
+   "beschreibung": "Die Hauptbühne wechselt aus dem Fold-Zustand deterministisch zwischen Erzählung, Reise, Dungeon, Kampf und Erstellung. Eine Vorrangtabelle regelt Konflikte. Der Wechsel geschieht erst, wenn die Erzählung den Zustand enthüllt hat.",
+   "neuheit": "neu",
+   "vorhanden_in": "Kein Registereintrag. Phase 1 UX-20 (Modusleiste) deckt nur die Aktionsleiste ab. Vorläufer im Code: hub.js:71/92 tabStates, Reitersperre bei Erstellung. Das Enthüllungsproblem steht im GPT-Review als FP-03.",
+   "wert": "hoch",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Alle Moduseingaben liegen im Fold (Encounter, travel, dungeon, creation). Der Automat ist reine Darstellung, aber er kollidiert mit Masterplan §6.4 („nichts öffnet sich von selbst“) und ENT-71. Er setzt deshalb eine Nutzerentscheidung zu D1 und den Leitregeln voraus. Drei Gruppen haben ihn unabhängig vorgeschlagen, er ist der Kern der Bühnenvision."
+  },
+  {
+   "titel": "Spielerwissens-Ansichtsschicht (playerView) mit Geheimnis-Differenzprobe",
+   "mitglieder": [
+    "FI 1 Gemeinsame Spielerwissens-Ansichtsschicht (entscheidungen-tech-proz)",
+    "FI 37 Spielerwissens-Schnittstelle als Vertrag für Overlay und eigenen Client (ui-b)"
+   ],
+   "beschreibung": "Eine Lesefunktion liefert alles, was die Oberfläche zeigen darf. Ein Test vergleicht diese Ausgabe mit dem verborgenen Zustand. Overlay und eigener Client nutzen denselben Vertrag.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "TECH-14; Masterplan §5.2 und §9 (Geheimnistest); Masterplan E10 PERSON_FIELDS; Phase 1 UX-114; Gegenreview .275 §9.9. src/ui/projection.js:1–12 ist nur ein Cache von foldChat und kein Wissensfilter.",
+   "wert": "mittel",
+   "machbarkeit": "braucht_engine_lesefunktion",
+   "begruendung": "Die Projektion selbst filtert nicht, sondern nur die einzelnen Modelle (z. B. panes.js:104 ohne hidden). Für das Spielgefühl ist der Wert indirekt. Ein gemeinsamer Vertrag ist aber Voraussetzung für Stufe 2 und 3 (Phase 1 D.1) und für die Regel „kein verborgenes Wissen in der UI“."
+  },
+  {
+   "titel": "Zeitpunkttreue Chronik und Stichwort-Links",
+   "mitglieder": [
+    "FI 3 Chronik mit damaligem Wissensstand (entscheidungen-tech-proz)",
+    "FI 38 Zeitpunkttreue Anzeige in Chronik, Verlauf und Stichwort-Links (ui-b)"
+   ],
+   "beschreibung": "Ältere Einträge zeigen, was Alaric zum jeweiligen Zeitpunkt wusste, nicht den heutigen Stand. Stichwort-Links öffnen den damaligen Wissensstand.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "TECH-21 besitzstand: seit .284 F12-1 behalten nur die letzten 20 Antworten ihre Anzeige, ältere werden rekonstruiert. Weitere Bezüge: ENT-259, ENT-265, ENT-320; Phase 1 UX-11 (Stichwort-Links). knowledge.js:807 momentsWith liefert {minute, turn, text} ohne Ort.",
+   "wert": "mittel",
+   "machbarkeit": "braucht_engine_lesefunktion",
+   "begruendung": "Die Rekonstruktion eines Wissensstands je Zug ist über den Fold bis Zug n möglich, braucht aber eine Lesefunktion, die nach Zug schneidet. Ohne sie verraten Links späteres Wissen in alten Nachrichten."
+  },
+  {
+   "titel": "Vollbild-Overlay mit Brückenmodul, Eingabedock und Tastaturhoheit",
+   "mitglieder": [
+    "FI 28 Vollbild-Spielfläche über SillyTavern mit Brückenmodul (ui-a)",
+    "FI 44 Overlay-Brücke mit Durchgriff auf ST-Funktionen und Ereigniskapselung (ui-b)",
+    "FI 7 Eingabedock im Vollbild (entscheidungen-tech-proz)"
+   ],
+   "beschreibung": "Eine eigene Spielfläche liegt über ST. Ein Brückenmodul kapselt Senden, Swipe, Stopp und Ereignisse. Das Eingabedock ersetzt die Bindung an #send_form, und die Tasten gehören im Overlay der Spielfläche.",
+   "neuheit": "schon_in_phase1",
+   "vorhanden_in": "Phase 1 UX-113 (Vollbild-Overlay), Stufe 2 in D.1, OE-1 in E.3; GPT-Review Experiment P1. Code-Bezug: action_composer.js:41 (`area.closest('#send_form')?.prepend(box)`).",
+   "wert": "hoch",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Technisch ist es reiner UI-Code auf vorhandenen Modellen. Es widerspricht aber Masterplan D1 und braucht vorher die Nutzerentscheidung OE-1 nach P1. Die Brücke und das Dock aus FI 44 und FI 7 sind sinnvolle Präzisierungen von UX-113, keine neue Idee."
+  },
+  {
+   "titel": "Inventar der ST-Abhängigkeiten mit Ersatzplan",
+   "mitglieder": [
+    "FI 4 Inventar der ST-Abhängigkeiten mit Ersatzplan (entscheidungen-tech-proz)"
+   ],
+   "beschreibung": "Eine Liste aller genutzten ST-Dienste (Greeting, Makros, WI, setExtensionPrompt, Swipe, Dynamic Audio, #bg1, #send_form) mit dem Ersatz in Stufe 2 und Stufe 3.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "TECH-12; Masterplan §6.1 und §3a F12; Phase 1 F.3 (ST-Fähigkeiten); index.js:16–18, :92–103, :232–241.",
+   "wert": "gering",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Es ist ein Planungsartefakt ohne Spielwirkung. Es ist nützlich als Entscheidungsgrundlage für OE-1 und Stufe 3 und fasst die Wurzel „ST-Hostdienste“ der Einschränkungen zusammen."
+  },
+  {
+   "titel": "Asset- und Figurenkatalog mit Archetyp-Rückfall",
+   "mitglieder": [
+    "FI 6 Einheitlicher Asset-Katalog für Sprites, Porträts, Effekte und Bühnen (entscheidungen-tech-proz)",
+    "FI 20 Figurenkatalog für Kreaturen nach Anker, Bewaffnung und Festlegung (kampf-mon-party)",
+    "FI 30 2D-Figurensatz mit Archetyp-Rückfall (ui-a)",
+    "FI 36 Archetyp-Asset-Manifest mit wissensgebundener Auswahl (ui-b)"
+   ],
+   "beschreibung": "Ein Manifest ordnet Figuren, Porträts und Bühnen über Schlüssel zu. Fehlt ein exaktes Bild, greift ein Archetyp-Rückfall. Die Auswahl darf nur HUD-sichtbare Felder verwenden.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "UI-19 und UI-I7 (media_catalog für Bild und Ton); ENT-389, ENT-391, ENT-393; Phase 1 UX-51 und UX-124.",
+   "wert": "hoch",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Die Schlüssel (Anker, Bewaffnung, Festlegung) stehen in den HUD-Daten. Zwischen FI 20 (Festlegung als Schlüssel) und FI 36 (wissensgebundene Auswahl) besteht eine Spannung: Der Schlüssel darf nichts verraten, was die Erzählung noch nicht enthüllt hat, z. B. ein Bossbild. Assets selbst sind Arbeit außerhalb der Engine."
+  },
+  {
+   "titel": "Choreografie gebuchter Ereignisse (Rundenwiedergabe)",
+   "mitglieder": [
+    "FI 21 Rundenwiedergabe aus gebuchten Records (kampf-mon-party)",
+    "FI 29 Ereignis-Wiedergabe gebuchter Züge (ui-a)",
+    "FI 41 Kampfwiedergabe aus dem Ereignisprotokoll (ui-b)"
+   ],
+   "beschreibung": "Gebuchte Records (Treffer, Proben, Zustandswechsel) werden nach dem Zug als kurze, abschaltbare Bewegungsfolge abgespielt. Es gibt keine eigenen Würfe und kein Theater vor dem Ergebnis.",
+   "neuheit": "neu",
+   "vorhanden_in": "Kein Registertreffer für Animation oder Choreografie. Der Gedanke steht im GPT-Review §6 (Inspiration Choreografie). Phase 1 UX-33 und UX-34 zeigen das Ergebnis nur statisch. Datengrundlage ist das Kampflog in host.js:622–630.",
+   "wert": "hoch",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Die Choreografie liest nur gebuchte Ereignisse und ist damit keine zweite Mechanik. Sie steigert das Spielgefühl stark und wurde dreifach unabhängig vorgeschlagen. Bedingung: Der Text bleibt die Wahrheit, und die Wiedergabe lässt sich überspringen."
+  },
+  {
+   "titel": "Geometrietreue Kampfbühnen-Varianten",
+   "mitglieder": [
+    "FI 19 Geometrietreue Bühnenvarianten: Solo, Party-Linie, vor dem Kampf (kampf-mon-party)"
+   ],
+   "beschreibung": "Die Kampfbühne zeigt Solo, Party-Linie und den Zustand vor dem Kampf jeweils nur mit der Geometrie, die die Engine bucht.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "UI-01 beobachtung; ENT-307, ENT-317, ENT-310; KAMPF-09 beobachtung („enc.line nur bei Party“); Phase 1 UX-30. combat_line.js:47 liefert ohne enc.line null.",
+   "wert": "hoch",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Die Varianten sind ehrlich, weil sie fehlende Geometrie im Solo nicht erfinden. Solange sie passiv bleiben, sind sie mit ENT-310 vereinbar."
+  },
+  {
+   "titel": "Party-Rahmen und Partybuch",
+   "mitglieder": [
+    "FI 22 Party-Rahmen und Partybuch (kampf-mon-party)"
+   ],
+   "beschreibung": "Begleiter erhalten dauerhaft sichtbare Rahmen (Modus, HP, Zustand) und ein Partybuch mit Geschichte und Fortschritt.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "UI-I3; UI-26; Masterplan §6.9 und §6.4 („je Begleiter eine kleine Marke“); Statusleiste hub.js:31 mit Modus folgt/wartet/nicht hier und HP; Phase 1 UX-52 und Vision B.",
+   "wert": "hoch",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Die Statusmarken gibt es schon. Neu wäre die größere Bühnenform. Es darf keinen Prozentregler geben (Kanon .279 K2 „keine Prozentarchitektur“)."
+  },
+  {
+   "titel": "Ehrliche Ziel-Affordanzen",
+   "mitglieder": [
+    "FI 23 Ehrliche Ziel-Affordanzen statt CRPG-Gewohnheit (kampf-mon-party)"
+   ],
+   "beschreibung": "Ziele werden nur angeboten, wo die Engine eine Wahl kennt. Gesperrte Ziele tragen einen Grund, und es gibt keine Klickflächen, die eine Mechanik vortäuschen.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "Masterplan §4 Leitregel 1 (Sperre mit Grund); KAMPF-18, KAMPF-19; ENT-371; Kanon §5 K4.",
+   "wert": "mittel",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Die Idee ist ein Gestaltungsprinzip für eine spätere Bühnen-Kampfsteuerung (F3/OE-2). Heute greift es schon über Leitregel 1."
+  },
+  {
+   "titel": "Beutebilanz mit Herkunftsspur",
+   "mitglieder": [
+    "FI 24 Beutebilanz mit Herkunftsspur (kampf-mon-party)"
+   ],
+   "beschreibung": "Nach dem Kampf zeigt eine Bilanz, was woher kam: Engine-Beute, erzählte Funde, Käufe.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "MON-02, MON-03; UI-03; Phase 1 UX-37 und UX-74. loot.js engineGrantGroups (genutzt in world.js:4745).",
+   "wert": "mittel",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Die Kritik von FI 24 an UX-37 ist berechtigt, weil UX-37 die Engine-Beute nach MON-03 auslässt. Die Daten liegen in den Grant-Gruppen."
+  },
+  {
+   "titel": "Bossauftritt ohne Scheinmechanik",
+   "mitglieder": [
+    "FI 25 Bossauftritt ohne Scheinmechanik (kampf-mon-party)"
+   ],
+   "beschreibung": "Ein Boss erhält einen eigenen Auftritt (Bild, Musik, Titel) erst, wenn er gesehen wurde. Es gibt keine erfundenen Phasen oder Leisten.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "UI-I7 (Bossmusik); MON-04; KAMPF-04; ENT-33; Phase 1 UX-84. Die Bosserkennung läuft über fixed.type mit seen() (atmosphere.js:128, :149).",
+   "wert": "mittel",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Die Erkennung ist bereits wissensgebunden. Der Auftritt ist eine reine Darstellungserweiterung."
+  },
+  {
+   "titel": "Lagebild bei Kampfbeginn",
+   "mitglieder": [
+    "FI 26 Lagebild bei Kampfbeginn aus vorhandener Gefahrenanzeige (kampf-mon-party)"
+   ],
+   "beschreibung": "Zu Kampfbeginn wird die vorhandene Gefahrenanzeige als kompaktes Lagebild gezeigt: Gegner, Linie, Begleiter.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "UI-26; KAMPF-12 (F17); Phase 1 UX-35.",
+   "wert": "mittel",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Es nutzt vorhandene Gefahrendaten ohne neue Mechanik."
+  },
+  {
+   "titel": "Interaktive Szene: bekannte Merkmale als Marken oder Hotspots",
+   "mitglieder": [
+    "FI 34 Interaktive Szene: bekannte Dinge als Marken auf der Bühne (ui-a)",
+    "FI 45 Szenen-Hotspots ohne räumliche Behauptung (ui-b)",
+    "FI 53 Szenen-Hotspots für bekannte Merkmale und Hindernisse (welt-npc-plan)"
+   ],
+   "beschreibung": "Bekannte Merkmale, Personen und Hindernisse erscheinen als anklickbare Marken auf der Szenenbühne. Ein Klick erzeugt eine normale typisierte Handlung. Die Marken stehen ohne erfundene Koordinaten.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "UI-27; UI-24; Masterplan E8 und E10; Phase 1 UX-52, UX-23 und A.3. panes.js:104 presentModel liefert features ohne hidden. anchors.js:180 anchorsHere mit audience player.",
+   "wert": "hoch",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Die Daten sind schon spielergefiltert. FI 45 und FI 53 ergänzen zu Recht, dass die Bühne keine räumliche Lage behaupten darf, solange die Engine keine bucht. Dreifach vorgeschlagen, entspricht der GPT-Inspiration „interaktive Szenenillustration“."
+  },
+  {
+   "titel": "Funde und Wunder / Bemerkenswert hier",
+   "mitglieder": [
+    "FI 51 „Funde und Wunder“ und „Bemerkenswert hier“ (welt-npc-plan)"
+   ],
+   "beschreibung": "Eine eigene Ansicht für entdeckte Besonderheiten und für das, was am aktuellen Ort bemerkenswert ist.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "UI-I2 beobachtung; WELT-24, WELT-30; ENT-156.",
+   "wert": "mittel",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Die Anzeige ist machbar, aber bis zur Welt-Ausbaustufe G-M1 gibt es wenig gebuchte Daten. Der Wert hängt deshalb vom Inhalt ab."
+  },
+  {
+   "titel": "Sitzungsrückkehr „Wo war ich?“",
+   "mitglieder": [
+    "FI 33 Sitzungsrückkehr „Wo war ich?“ (ui-a)"
+   ],
+   "beschreibung": "Beim Laden einer Sitzung zeigt ein Rückblick ohne Modellaufruf Ort, offene Aufträge, letzte Wendepunkte und Begleiter.",
+   "neuheit": "schon_in_phase1",
+   "vorhanden_in": "Phase 1 UX-123 („Was bisher geschah“, ohne LLM), in F.1 auf UI-I2 Abenteuerjournal abgebildet; GPT-Review §6 (Inspiration Wiedereinstieg).",
+   "wert": "mittel",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Die Behauptung von FI 33, UI-I2 betreffe den Wiedereinstieg nicht, übersieht die Zuordnung in Phase 1 F.1. Die Idee ist inhaltlich schon erfasst."
+  },
+  {
+   "titel": "Titel- und Kampagnenbildschirm",
+   "mitglieder": [
+    "FI 5 Titel- und Kampagnenbildschirm (entscheidungen-tech-proz)"
+   ],
+   "beschreibung": "Ein eigener Startbildschirm mit Kampagnenwahl, Fortsetzen und Neubeginn vor der ersten Nachricht.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "UI-18; Masterplan F10 und E11 (Charaktererstellung); Phase 1 UX-06.",
+   "wert": "mittel",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Der Kampagnenstart läuft heute über die ST-Begrüßung mit Makroauflösung (index.js:92–103). Ein echter Titelbildschirm ist erst mit Overlay oder eigenem Client sinnvoll."
+  },
+  {
+   "titel": "Gesehen-Status für Momente und Hinweise",
+   "mitglieder": [
+    "FI 31 Gesehen-Status für Momente und Hinweise als Anzeigeeinstellung (ui-a)"
+   ],
+   "beschreibung": "Neue Momente, Hinweise und Einträge werden lokal als ungesehen markiert. Die Markierung ist nur eine Anzeigeeinstellung und kommt nie in den Prompt.",
+   "neuheit": "neu",
+   "vorhanden_in": "Weder im Register noch in Phase 1 als eigene Idee.",
+   "wert": "mittel",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Die Funktion ist lokal und billig und reduziert die Suchlast in Journal und Personenbuch. Sie berührt keine Mechanik."
+  },
+  {
+   "titel": "Einheitliche Klärungskarte für Engine-Rückfragen",
+   "mitglieder": [
+    "FI 32 Einheitliche Klärungskarte für Engine-Rückfragen (ui-a)"
+   ],
+   "beschreibung": "Rückfragen der Engine (Mehrdeutigkeit, fehlende Wahl, Reparatur) erscheinen als eine einheitliche Karte mit Optionen.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "UI-09 (bedingung: „nur bei wieder belegter Reparaturlast“); UI-25; UI-29; Phase 1 UX-27.",
+   "wert": "mittel",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "FI 32 will UI-09 ersetzen und übergeht dessen Bedingung. Die Vereinheitlichung ist sinnvoll, die Priorität bleibt aber an die belegte Reparaturlast gebunden."
+  },
+  {
+   "titel": "Stabile Atlas-Anordnung (mentale Karte)",
+   "mitglieder": [
+    "FI 39 Stabile Atlas-Anordnung (mentale Karte) (ui-b)"
+   ],
+   "beschreibung": "Bekannte Orte behalten im Atlas eine feste Lage, damit sich eine mentale Karte bilden kann.",
+   "neuheit": "neu",
+   "vorhanden_in": "Kein Registereintrag zur Anordnungsstabilität. Gegenläufige Festlegungen: ENT-416 (großer Atlas erst nach Architekturabnahme) und ENT-424 (keine Atlasarbeit, flache Reisezeiten 15/60).",
+   "wert": "mittel",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Die Funktion ist deterministisch aus Orts-IDs ableitbar. Sie ist durch ENT-416 und ENT-424 aber derzeit zurückgestellt."
+  },
+  {
+   "titel": "Ereignisklänge als dritter Audiokanal",
+   "mitglieder": [
+    "FI 40 Dritter Audiokanal für Ereignisklänge aus gebuchten Ereignissen (ui-b)"
+   ],
+   "beschreibung": "Kurze Klänge für gebuchte Ereignisse wie Treffer, Kauf oder Aufstieg, neben Musik und Ambiente.",
+   "neuheit": "schon_in_phase1",
+   "vorhanden_in": "Phase 1 UX-80 und UX-82; UI-I7 (Zwei-Kanal-Regel); ENT-387 und ENT-392 (Dynamic-Audio-Abgleich).",
+   "wert": "mittel",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Die Ereignisse sind gebucht, es fehlen nur Assets. Der dritte Kanal widerspricht der Zwei-Kanal-Regel in UI-I7 und braucht deshalb eine Nutzerentscheidung."
+  },
+  {
+   "titel": "Regelbuch und Glossar",
+   "mitglieder": [
+    "FI 42 Regelbuch und Glossar aus content/rules.json (ui-b)"
+   ],
+   "beschreibung": "Ein lesbares Regelbuch und Glossar aus vorhandenem Content (content/rules.json, rules_text.json).",
+   "neuheit": "neu",
+   "vorhanden_in": "Die Registersuche nach „Regelbuch“ ergab keinen Treffer. Die Quelldateien content/rules.json und content/rules_text.json existieren in .289.",
+   "wert": "mittel",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Es muss eine Allowlist geben: Chancen, Schwellen und Prozente dürfen nicht angezeigt werden (Kanon .279 K2 „keine Prozentarchitektur“), sonst wird die Engine als Zahlenwerk gespielt."
+  },
+  {
+   "titel": "Lokale Spielernotizen und Lesezeichen",
+   "mitglieder": [
+    "FI 43 Spielernotizen (lokal, nie im Prompt) (ui-b)",
+    "FI 54 Eigene Spielernotizen an Orten und Personen (welt-npc-plan)",
+    "FI 48 Lokales Lesezeichen im Personenbuch (welt-npc-plan)"
+   ],
+   "beschreibung": "Der Spieler kann Orte und Personen lokal mit Notizen versehen und anheften. Das wird nie gebucht und nie an das Modell gesendet.",
+   "neuheit": "neu",
+   "vorhanden_in": "Kein Registertreffer für Notiz oder Lesezeichen. Anders gelagert sind NPC-05 (spielerwunsch User01) und ENT-93. UI-04 beobachtung nennt das „Anheften eines Ziels per Klick“.",
+   "wert": "mittel",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Die Funktion liegt rein lokal in den Extension-Einstellungen, ohne Mechanik und ohne Prompt. Wichtig ist, dass die Notiz klar als Spielernotiz und nicht als Spielwissen erkennbar ist."
+  },
+  {
+   "titel": "Reisebühne mit Etappenband und Haltezustand",
+   "mitglieder": [
+    "FI 46 Reisebühne mit Etappenband und Haltezustand (welt-npc-plan)"
+   ],
+   "beschreibung": "Eine Reise erscheint als Band mit Etappen, aktuellem Stand und Unterbrechung. Fortsetzen ist eine Hauptaktion.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "WELT-02; UI-08; Phase 1 UX-42; travel_options.js:114–120 (kind 'go' oder 'continue', „Mehr“).",
+   "wert": "hoch",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Die Reisedaten und die Fortsetzungsoption gibt es schon. Die Bühne macht den Zustand sichtbar, ohne neue Mechanik."
+  },
+  {
+   "titel": "Torbühne für Living Dungeons",
+   "mitglieder": [
+    "FI 16 Torbühne für Living Dungeons (handel-quest-prog)"
+   ],
+   "beschreibung": "Das Dungeontor wird als dauerhafte Bühne mit Zustand gezeigt statt als einmalige Systemkarte.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "QUEST-11; R2-04. Heute zeigt display.js:345 die Torkarte nur einmal bei der Ankunft.",
+   "wert": "mittel",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Der Torzustand liegt im Fold. Die Bühne behebt die Wurzel „Engine-Ausgabe als Einmalnachricht“ (AE 27)."
+  },
+  {
+   "titel": "Gildenschalter als eigene Bühne",
+   "mitglieder": [
+    "FI 12 Gildenschalter als eigene Bühne (handel-quest-prog)"
+   ],
+   "beschreibung": "Brett, Annahme, Abgabe und Rang erscheinen als zusammenhängender Schalter.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "QUEST-08, QUEST-13; HANDEL-10; UI-24; Phase 1 UX-73 (Gildenbrett) und UX-65.",
+   "wert": "mittel",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Brett und Annahme sind heute machbar (domain.js:505–510 board.shown). Der Abgabeschalter (GIVE-DESK) braucht dagegen erst QUEST-16, das laut ENT-441 nicht umgesetzt ist."
+  },
+  {
+   "titel": "Gildenbeförderung als eigener Moment",
+   "mitglieder": [
+    "FI 17 Gildenbeförderung als eigener Moment (handel-quest-prog)"
+   ],
+   "beschreibung": "Ein Rangaufstieg erhält eine eigene kurze Zeremonie.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "UI-03; QUEST-13; Phase 1 UX-60 (Zeremonie) und UX-65.",
+   "wert": "mittel",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Es ist ein gebuchtes Ereignis und deshalb eine reine Darstellung. Inhaltlich ist es ein Sonderfall von UX-60."
+  },
+  {
+   "titel": "Wissensstempel für Brett, Angebote und Preise",
+   "mitglieder": [
+    "FI 14 Wissensstempel für Brett, Angebote und Preise (handel-quest-prog)"
+   ],
+   "beschreibung": "Brett, Angebote und Preise zeigen, wann und wo Alaric sie zuletzt gesehen hat.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "HANDEL-02; Phase 1 UX-40. Code: domain.js:505–510 board.shown mit q.shown.",
+   "wert": "mittel",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Die Funktion verhindert, dass alte Preise als aktuelles Wissen erscheinen. Die Zeitstempel sind gebucht."
+  },
+  {
+   "titel": "Herkunftsnachweis für Entwicklungsangebote",
+   "mitglieder": [
+    "FI 15 Herkunftsnachweis für Entwicklungsangebote (handel-quest-prog)"
+   ],
+   "beschreibung": "Ein Entwicklungsangebot zeigt, welche Taten es ausgelöst haben.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "PROG-04, PROG-08; Phase 1 UX-60 und UX-63. skill_growth.js führt growth.evidence, und die Angebote werden daraus abgeleitet.",
+   "wert": "mittel",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Die Evidenz liegt in den Engine-Daten. Für die UI fehlt höchstens ein schlanker Lesezugriff. Die Funktion stärkt das Gefühl, dass Taten zählen."
+  },
+  {
+   "titel": "Ansprüche und Quittungen für bezahlte Leistungen",
+   "mitglieder": [
+    "FI 10 Ansprüche und Quittungen für bezahlte Leistungen (handel-quest-prog)"
+   ],
+   "beschreibung": "Bezahlte, noch offene Leistungen wie Zimmer oder Reparatur bleiben als Anspruch sichtbar, mit Quittung.",
+   "neuheit": "neu",
+   "vorhanden_in": "HANDEL-18 (Dienste) beschreibt die Mechanik, aber keine Anspruchsanzeige. Code: domain.js:281ff services, :480 transaction.completed. panes.js:73–84 filtert paymentsModel nach Zug und Ort.",
+   "wert": "mittel",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Die Transaktionen sind gebucht. Heute verfallen die Karten (native_pay.js:53–59). Eine dauerhafte Anzeige ist reine Darstellung."
+  },
+  {
+   "titel": "Kassenbuch mit Ein- und Ausgabenbilanz",
+   "mitglieder": [
+    "FI 11 Kassenbuch mit Ein- und Ausgabenbilanz (handel-quest-prog)"
+   ],
+   "beschreibung": "Eine Liste aller gebuchten Ein- und Ausgaben mit Bilanz.",
+   "neuheit": "neu",
+   "vorhanden_in": "Die Registersuche nach „Kassenbuch“ ergab keinen Treffer. Datengrundlage: transaction.completed (domain.js:480), COIN_KIND (display.js:210).",
+   "wert": "mittel",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Das Kassenbuch liest nur gebuchte Transaktionen. Es ist geringer Aufwand, hat aber auch nur mäßige Wirkung auf das Spielgefühl."
+  },
+  {
+   "titel": "Bindungsanzeige für Auftragsgegenstände",
+   "mitglieder": [
+    "FI 13 Bindungsanzeige für Auftragsgegenstände (handel-quest-prog)"
+   ],
+   "beschreibung": "Gegenstände, die zu einem Auftrag gehören, tragen eine sichtbare Auftragsmarke.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "UI-I8 nutzen („Auftragsbezug“); ENT-366; QUEST-18.",
+   "wert": "mittel",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Der Bezug ist gebucht. Die Anzeige verhindert versehentlichen Verkauf und dient als Gedächtnisstütze."
+  },
+  {
+   "titel": "Offene Bestellungen und Abholungen",
+   "mitglieder": [
+    "FI 18 Offene Bestellungen und Abholungen (handel-quest-prog)"
+   ],
+   "beschreibung": "Bestellte Waren mit Abholtermin und Ort werden angezeigt.",
+   "neuheit": "neu",
+   "vorhanden_in": "Als UI neu. HANDEL-08 und HANDEL-15 berühren den Handel, buchen aber keine Bestellungen mit späterer Abholung.",
+   "wert": "gering",
+   "machbarkeit": "braucht_neue_mechanik",
+   "begruendung": "Ohne gebuchte Bestellungen würde die UI eine Mechanik behaupten, die es nicht gibt. Das verstößt gegen „keine zweite Mechanik“."
+  },
+  {
+   "titel": "Ankunftskarte und Ortsporträt",
+   "mitglieder": [
+    "FI 47 Ankunftskarte und Ortsporträt aus der Siedlungseigenart (welt-npc-plan)"
+   ],
+   "beschreibung": "Bei der Ankunft erscheint eine Karte mit Bild und Eigenart des Ortes.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "WELT-25: settlementCharacter gibt es nur für 5 Siedlungen und nur im Erzählerkontext. Phase 1 UX-45 und UX-46.",
+   "wert": "mittel",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Die Karte darf erst nach der Erzählung erscheinen, damit sie dem Text nicht vorgreift. Bei nur 5 Siedlungen mit Daten ist die Abdeckung dünn."
+  },
+  {
+   "titel": "„Zuletzt gesehen“ für Nicht-Partymitglieder",
+   "mitglieder": [
+    "FI 49 „Zuletzt gesehen“ für Nicht-Partymitglieder aus Alarics Wahrnehmung (welt-npc-plan)"
+   ],
+   "beschreibung": "Das Personenbuch zeigt für bekannte Personen den letzten Ort und die letzte Zeit, an dem Alaric sie wahrgenommen hat.",
+   "neuheit": "schon_im_register",
+   "vorhanden_in": "UI-I3 nutzen („letzter bekannter Aufenthaltsort“). party.js:621 führt lastSeen nur für Partymitglieder; :632–636 gibt rohe Minuten aus; knowledge.js:807 momentsWith liefert Momente ohne Ort.",
+   "wert": "mittel",
+   "machbarkeit": "braucht_engine_lesefunktion",
+   "begruendung": "Die Rohdaten aus Momenten (Zug, Minute) sind vorhanden, der Ort fehlt. Nötig ist eine Lesefunktion, die nur Alarics Wahrnehmung nutzt."
+  },
+  {
+   "titel": "Gehörte Verabredungen als Journal- und Atlasmarke",
+   "mitglieder": [
+    "FI 50 Gehörte Verabredungen als Journal- und Atlasmarke (welt-npc-plan)"
+   ],
+   "beschreibung": "Pläne von NPCs, die Alaric gehört hat, erscheinen als Marke im Journal und Atlas.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "NPC-16 rest („außer Hörweite“ hat keine typisierte Quelle). Plan-Threads mit kind 'plan' und recall_at gibt es (src/v4/world.js:2474–2543).",
+   "wert": "mittel",
+   "machbarkeit": "braucht_neue_mechanik",
+   "begruendung": "Ohne typisierte Hörquelle kann die UI nicht unterscheiden, ob Alaric einen Plan gehört hat. Sonst entsteht verborgenes Wissen in der UI."
+  },
+  {
+   "titel": "Kodex aus gebuchtem Spielerwissen",
+   "mitglieder": [
+    "FI 52 Kodex nur aus gebuchtem Spielerwissen (welt-npc-plan)"
+   ],
+   "beschreibung": "Ein Nachschlagewerk zu Orten, Völkern und Kreaturen, gespeist nur aus gebuchtem Wissen.",
+   "neuheit": "neu",
+   "vorhanden_in": "Keine Registerentsprechung. Verwandt sind Phase 1 A.3 und UX-122 (Gerüchtewand, „nur berichtete Fakten“).",
+   "wert": "mittel",
+   "machbarkeit": "braucht_engine_lesefunktion",
+   "begruendung": "Der Kodex braucht eine Lesefunktion, die Lore-Einträge auf gebuchte Bekanntschaft filtert. Die WI-Lore der Lore Bridge (index.js:16–18) ist Erzählerwissen."
+  },
+  {
+   "titel": "Atlas-Diagnoseansicht",
+   "mitglieder": [
+    "FI 55 Atlas-Diagnoseansicht für Ortsgraph und Ortsdrift (welt-npc-plan)"
+   ],
+   "beschreibung": "Eine Entwickleransicht zeigt Ortsgraph und Ortsdrift.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "UI-23; WELT-13, WELT-32.",
+   "wert": "gering",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Es ist ein Entwicklerwerkzeug. Es darf nur im Diagnosemodus erscheinen, weil es den ganzen Graphen verrät."
+  },
+  {
+   "titel": "Reaktionsoptionen nach einem Weltereignis (PULSE)",
+   "mitglieder": [
+    "FI 56 Reaktionsoptionen nach einem erzählten Weltereignis (welt-npc-plan)"
+   ],
+   "beschreibung": "Nach einem erzählten Weltereignis bietet die UI die Haltungen übergehen, beobachten oder nachgehen an.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "WELT-20 (Hinweise mit Haltung ignore/watch/follow up); Kanon §8 (PULSE-Wahl „übergehen, beobachten, nachgehen“); Phase 1 UX-22.",
+   "wert": "mittel",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Die Haltungen sind gebucht. Wenn die Optionen aber nur nach PULSE-Zügen erscheinen, verraten sie die Mechanik (Metaleck). Sie müssen an erzählte, sichtbare Hinweise gebunden sein."
+  },
+  {
+   "titel": "Wochentag und Lokaltage im Statusband",
+   "mitglieder": [
+    "FI 57 Wochentag und bekannte Lokaltage im Statusband (welt-npc-plan)"
+   ],
+   "beschreibung": "Das Statusband zeigt den Wochentag und bekannte lokale Feiertage.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "ENT-279 (Wochentage), ENT-208; WELT-21. Der Name „Hearthday“ kommt im Engine-Code .289 nicht vor.",
+   "wert": "gering",
+   "machbarkeit": "braucht_engine_lesefunktion",
+   "begruendung": "Der Wochentag ist aus der Uhr ableitbar, braucht aber eine kanonische Lesefunktion, damit UI und Erzähler übereinstimmen. Lokaltage bräuchten eine neue Mechanik."
+  },
+  {
+   "titel": "Landschaftsabhängige Atmosphäre",
+   "mitglieder": [
+    "FI 58 Landschaftsabhängige Atmosphäre (welt-npc-plan)"
+   ],
+   "beschreibung": "Bild, Ton und Farbgebung richten sich nach dem Landschaftstyp.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "UI-19, UI-I7; ENT-390; WELT-28.",
+   "wert": "mittel",
+   "machbarkeit": "braucht_neue_mechanik",
+   "begruendung": "Die Engine bucht keinen Landschaftstyp je Ort. Ohne dieses Feld müsste die UI aus Text raten, und das wäre eine zweite Wahrheit."
+  },
+  {
+   "titel": "Teststrategie für die neue Oberfläche",
+   "mitglieder": [
+    "FI 8 Teststrategie für die neue Oberfläche (entscheidungen-tech-proz)"
+   ],
+   "beschreibung": "Die Tests werden von ST-DOM-Selektoren auf Projektionsverträge und Bildschirm-Snapshots umgestellt.",
+   "neuheit": "teilweise_im_register",
+   "vorhanden_in": "PROZ-02; ENT-396, ENT-426; Masterplan §9.",
+   "wert": "gering",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Die Strategie ist Voraussetzung für Stufe 2 und 3 und löst AE 18. Auf das Spielgefühl wirkt sie nur indirekt."
+  },
+  {
+   "titel": "Leistungsbudget je Bühnenmodus",
+   "mitglieder": [
+    "FI 9 Leistungsbudget je Bühnenmodus (entscheidungen-tech-proz)"
+   ],
+   "beschreibung": "Feste Grenzen für Renderzeit, Assetgröße und Animationsdauer je Modus.",
+   "neuheit": "neu",
+   "vorhanden_in": "Im Register neu. Angelegt in Masterplan §9 und §7 Nr. 4 sowie Phase 1 UX-101.",
+   "wert": "mittel",
+   "machbarkeit": "heute_mit_engine_daten",
+   "begruendung": "Mit Choreografie und Figurenkatalog wird ein Budget nötig, damit die Bühne die Erzählung nicht verzögert."
+  }
+ ],
+ "einschraenkungs_wurzeln": [
+  {
+   "wurzel": "Masterplan D1: nur Layout A (kein Seitenpanel, keine Breitenumschaltung, kein Vollbild)",
+   "quelle": "Masterplan §3 D1, §6.4; ENT-25; Kanon §9; avereth-engine/src/ui/view/hub.js:1–5",
+   "anzahl_meldungen": 4,
+   "betroffen": "AE 1, 37, 53, 68. Betroffen sind Overlay (UX-113), Bühnenmodus, Atlas- und Ortsporträt-Bühne sowie die Spielfläche der Visionen A bis E.",
+   "faellt_weg_bei": "Nutzerentscheidung OE-1 nach Experiment P1 (Overlay, Stufe 2 in Phase 1 D.1) oder beim eigenen Client (Stufe 3). Technisch hindert die Engine nichts.",
+   "verbindlich_bis": "Bis zur ausdrücklichen Nutzerentscheidung über D1 (GPT-Review §2, Phase 1 E.3 OE-1)"
+  },
+  {
+   "wurzel": "Leitregel 2: ein offenes Hauptpanel, 6–8 Hauptaktionen, offen höchstens 46 % Fensterhöhe",
+   "quelle": "Masterplan §4 Leitregel 2, §6.3, §6.4; Gegenreview .275 C11; src/v4/travel_options.js:114–120 („Mehr“)",
+   "anzahl_meldungen": 5,
+   "betroffen": "AE 4, 20, 38, 54, 69. Betroffen sind gleichzeitige Party-, Karten- und Journalansichten sowie große Bühnen.",
+   "faellt_weg_bei": "Der Platzteil (46 %) entfällt mit Overlay oder Client. Die Regel von 6–8 Hauptaktionen ist ein Designgrundsatz, der auch im eigenen Client sinnvoll bleibt. Eine Neufassung braucht eine Nutzerentscheidung.",
+   "verbindlich_bis": "Bis zur Revision der Leitregeln zusammen mit D1"
+  },
+  {
+   "wurzel": "Platz in der ST-Chatspalte (etwa halbe Fensterbreite), Abnahmeziel 760 px",
+   "quelle": "Masterplan §3a F11, §6.3; Gegenreview .275 §3.1, §9.7, C11, C13; Kanon §5 K4 („breit als Linie, schmal als Liste“); Phase 1 A.2 Nr. 1",
+   "anzahl_meldungen": 3,
+   "betroffen": "AE 14, 30, 57. Betroffen sind Umbruch der Reiterzeile, abgeschnittene Karten und die Kampflinie als Liste.",
+   "faellt_weg_bei": "Overlay oder eigener Client. F11 meint die Fensterbreite, nicht die Spaltenbreite. Das Problem ist die ST-Spalte selbst.",
+   "verbindlich_bis": "Solange die UI in der ST-Chatspalte lebt (Stufe 1)"
+  },
+  {
+   "wurzel": "Masterplan F3: Kampfsteuerung nur in der letzten aktiven Kampfnachricht",
+   "quelle": "Masterplan §3a F3, §6.4; avereth-engine/src/ui/view/hub.js:5; UI-24 (F3 b zurückgestellt); Phase 1 B.6 (Konflikt C) und E.3 OE-2",
+   "anzahl_meldungen": 5,
+   "betroffen": "AE 2, 28, 40, 55, 71. Betroffen sind die Kampfbühne mit Steuerung, Ziel-Affordanzen (Cluster „Ehrliche Ziel-Affordanzen“) und der Bühnenwechsel in den Kampf.",
+   "faellt_weg_bei": "Nutzerentscheidung OE-2 nach Experiment P2. Die Steuerung kann an die Bühne wandern, wenn sie dieselbe typisierte Aktion erzeugt (keine parallele Kampfsteuerung, GPT-Review §2 Vision C).",
+   "verbindlich_bis": "Bis zur Nutzerentscheidung über F3"
+  },
+  {
+   "wurzel": "ENT-310 und Kanon K4: Kampflinie passiv, ohne Zielknöpfe und ohne HP-Dopplung",
+   "quelle": "ENT-310 (FV6, ersetzt den Darstellungsanteil von ENT-275); 02_DESIGN_KANON.md §5 K4; avereth-engine/src/hud.js:280–300",
+   "anzahl_meldungen": 3,
+   "betroffen": "AE 3, 29, 41. Betroffen sind klickbare Ziele auf der Linie und eine HP-Anzeige pro Gegner.",
+   "faellt_weg_bei": "Eine neue Nutzerentscheidung, die ENT-310 revidiert. Mechanisch ist keine Änderung nötig, weil die Zielwahl schon über die Aktionswahl läuft.",
+   "verbindlich_bis": "Bis zur Revision von ENT-310"
+  },
+  {
+   "wurzel": "Anzeigen leben als HUD in der Nachricht (.mes_text, DOMPurify, Überschreiben bei Edit, Swipe und Übersetzen)",
+   "quelle": "Phase 1 F.3; Masterplan §6.1, §6.3 („Aktuell und historisch“), §6.5; avereth-engine/src/host.js:622–654",
+   "anzahl_meldungen": 5,
+   "betroffen": "AE 8, 36, 43, 59, 66. Betroffen sind alle Bühnen und Karten, die im Chat-DOM leben müssen: Kampflog über der Antwort, HUD darunter, Neueinsetzen nach jedem Rendern.",
+   "faellt_weg_bei": "Overlay mit eigener Ebene außerhalb von .mes_text (Stufe 2) oder eigener Client",
+   "verbindlich_bis": "Stufe 1 (Layout A im ST-Chat)"
+  },
+  {
+   "wurzel": "Masterplan F4: Alt-HUDs als gespeichertes Markup in den Antworten",
+   "quelle": "Masterplan §3a F4, §5.1, §6.3 („Gespeichertes Altmarkup“); ENT-72; Kanon §9 (.277, .280); TECH-21",
+   "anzahl_meldungen": 3,
+   "betroffen": "AE 9, 42, 56. Betroffen sind Restyle und Ablösung alter Charakter-, Welt- und Partypanels.",
+   "faellt_weg_bei": "Ist schon teilweise entfallen: Seit .280 U1 wird das alte Panel nur noch bei aktiver Einstellung gespeichert, seit .284 F12-1 behalten nur die letzten 20 Antworten ihre Anzeige (TECH-21 besitzstand). Vollständig entfällt es mit der Nutzerentscheidung über F4 oder im eigenen Client.",
+   "verbindlich_bis": "Bis zur Entscheidung über F4. Alte Chats behalten ihr Markup."
+  },
+  {
+   "wurzel": "Selbstverpflichtung Masterplan §6.1: Popup-API, MessageFormatter und Quick Replies werden nicht genutzt",
+   "quelle": "Masterplan §6.1 („Nicht genutzt und nicht geplant“); Phase 1 F.3",
+   "anzahl_meldungen": 4,
+   "betroffen": "AE 6, 52, 67, 75. Betroffen sind große Ansichten, Stichwort-Links in Nachrichten und Schnellantworten.",
+   "faellt_weg_bei": "Durch Revision des Masterplans. Es ist keine Host-Grenze. Im Overlay oder Client ist die Regel gegenstandslos.",
+   "verbindlich_bis": "Bis zur Revision von Masterplan §6.1"
+  },
+  {
+   "wurzel": "ST-Theme-Bindung: Deckkraft 94–96 %, ST-Schrift, Transparenz nur über das ST-Theme",
+   "quelle": "Masterplan §6.3 (Farben), E2 Risiko 6; avereth-engine/style.css:249 (--av-panel .95); UI-28 (entscheidung.hinweis, bedingung)",
+   "anzahl_meldungen": 3,
+   "betroffen": "AE 7, 45, 60. Betroffen sind eigene Typografie, durchscheinende Bühnen und Bildwirkung.",
+   "faellt_weg_bei": "Overlay oder Client mit eigener Gestaltung. Die Lesbarkeitsregel bleibt als Ziel.",
+   "verbindlich_bis": "Stufe 1"
+  },
+  {
+   "wurzel": "Hintergrund als Ebene über ST-#bg1, nur exakte Dateinamen im ST-Hintergrundordner",
+   "quelle": "Masterplan §6.7; avereth-engine/src/ui/view/background_layer.js:1–4, :31–36; src/background.js:22 (jpg, png, webp); Gegenreview .275 C10; UI-19 besitzstand",
+   "anzahl_meldungen": 4,
+   "betroffen": "AE 11, 44, 65, 74. Betroffen sind Szenenbilder, Figurenkatalog (Cluster Asset-Katalog) und Archetyp-Rückfall.",
+   "faellt_weg_bei": "Eigener Asset-Katalog (UI-I7 media_catalog) im Overlay oder Client. Die manuelle Priorität nach Masterplan D6 bleibt als Nutzerregel.",
+   "verbindlich_bis": "Stufe 1"
+  },
+  {
+   "wurzel": "Audio-Platzierung und Abgleich mit ST Dynamic Audio",
+   "quelle": "ENT-387 (O3-A); ENT-392 (GPT-IMM-04); UI-I7 besitzstand",
+   "anzahl_meldungen": 3,
+   "betroffen": "AE 12, 13, 61. Betroffen sind Ereignisklänge (Cluster dritter Audiokanal) und die Lage der Audioleiste.",
+   "faellt_weg_bei": "Im eigenen Client gibt es keinen Konflikt mit Dynamic Audio. Im Overlay ist die Leistenlage neu verhandelbar.",
+   "verbindlich_bis": "Bis zur Revision von ENT-387 und ENT-392 bzw. bis zum Hostwechsel"
+  },
+  {
+   "wurzel": "Tastatur: ST belegt Pfeiltasten (Swipe) und Escape (Stopp) auf Dokumentebene",
+   "quelle": "Masterplan §6.3 (Tastatur: „keine globalen Tastenkürzel, die ST belegen“); Gegenreview .275 §4.2 B5, §7 Nr. 3; Abnahme .276 §6; avereth-engine/src/ui/view/hub.js:316–322; guard.js",
+   "anzahl_meldungen": 3,
+   "betroffen": "AE 5, 46, 58. Betroffen sind Kürzel für Bühnen und Atlas sowie die Tastaturhoheit im Vollbild.",
+   "faellt_weg_bei": "Overlay mit Fokusfalle oder eigener Client. Kürzel, die ST nicht belegt, sind schon heute erlaubt (Phase 1 UX-07 mit ✓ bewertet).",
+   "verbindlich_bis": "Stufe 1, nur für von ST belegte Tasten"
+  },
+  {
+   "wurzel": "ST-Composer und Sendestrecke (#send_form, Generationsstatus, Slash-Sperre)",
+   "quelle": "avereth-engine/src/action_composer.js:41; src/action_status.js; Masterplan §5.5, §6.1; Gegenreview .275 C14",
+   "anzahl_meldungen": 3,
+   "betroffen": "AE 10, 48, 62. Betroffen sind Eingabedock, Phasenanzeige und Stoppen.",
+   "faellt_weg_bei": "Das Overlay löst es nur teilweise, weil das Dock weiter über ST senden muss (Brücke). Vollständig entfällt es erst im eigenen Client.",
+   "verbindlich_bis": "Bis Stufe 3"
+  },
+  {
+   "wurzel": "Revision nur über ST-Swipe und ST-Edit an der letzten Nachricht",
+   "quelle": "recherche/ANALYSE_200 §7; NPC-08 bedingung („bis dahin Swipe/Edit“); PLAN-06 rest; UI-21",
+   "anzahl_meldungen": 2,
+   "betroffen": "AE 47, 73. Betroffen sind „Anders erzählen“, Korrektur von Fakten und die Sitzungsrückkehr nach einem Fehler.",
+   "faellt_weg_bei": "Eine engine-eigene Revisionsfunktion oder ein eigener Client",
+   "verbindlich_bis": "Bis zu einer Entscheidung über engine-eigene Revision"
+  },
+  {
+   "wurzel": "ST-Hostdienste: Begrüßung mit Makros, World Info und setExtensionPrompt, Character Description, Versionspin",
+   "quelle": "02_DESIGN_KANON.md §0; avereth-engine/index.js:16–18, :92–103, :232–241; Masterplan §3a F12, §6.1; PLAN-04 besitzstand",
+   "anzahl_meldungen": 4,
+   "betroffen": "AE 15, 16, 17, 76. Betroffen sind Titelbildschirm (Cluster Titel- und Kampagnenbildschirm), Kampagnenstart, Lore und Erzählervertrag.",
+   "faellt_weg_bei": "Nur ein eigener Client (Stufe 3). Das Overlay ändert daran nichts.",
+   "verbindlich_bis": "Stufe 3. F12 pinnt ST 1.19.1."
+  },
+  {
+   "wurzel": "Ein Zug ist eine ST-Nachricht: HUD-Handlung als Spielersatz, Systemaktionen als eigene Chatnachricht",
+   "quelle": "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md P27; Phase 1 A.2 Nr. 6, C.2 UX-10, F.3; UI-29, UI-30, KAMPF-12; Gegenreview .275 C12",
+   "anzahl_meldungen": 4,
+   "betroffen": "AE 35, 51, 63, 64. Betroffen sind die Darstellung von Spielerhandlungen und 31-px-Systemnachrichten mit Rohbefehl.",
+   "faellt_weg_bei": "Die Darstellung ist im Overlay änderbar. Der Grundsatz „Zug = Nachricht = Record“ ist Engine-Architektur und bleibt auch im Client sinnvoll. Die Mischung aus HUD und Freitext regelt ENT-433 (Mechanik-D6, nicht Masterplan-D6).",
+   "verbindlich_bis": "Architekturentscheidung, hostunabhängig"
+  },
+  {
+   "wurzel": "Genau eine typisierte Auswahl je Nachricht",
+   "quelle": "avereth-engine/src/action_composer.js:645; UI-30 (zurückgestellt)",
+   "anzahl_meldungen": 1,
+   "betroffen": "AE 77. Betroffen sind Mehrfachhandlungen und kombinierte Bühnenaktionen.",
+   "faellt_weg_bei": "Eine Engine-Entscheidung zu UI-30. Das ist hostunabhängig.",
+   "verbindlich_bis": "Bis zur Entscheidung über UI-30"
+  },
+  {
+   "wurzel": "Tests hängen an ST-DOM-Selektoren",
+   "quelle": "Masterplan §6.4 („Keine parallelen Flächen“), E3 Risiko 6",
+   "anzahl_meldungen": 1,
+   "betroffen": "AE 18. Betroffen sind Panel-IDs und jede neue Fläche.",
+   "faellt_weg_bei": "Eine Teststrategie mit Projektionsvertrag (Cluster Teststrategie, FI 8)",
+   "verbindlich_bis": "Stufe 1"
+  },
+  {
+   "wurzel": "ENT-40: integrierte Attribut-Verteilfläche entfernt",
+   "quelle": "ENT-40 (reaktivierung: „Erneute Einführung nur nach ausdrücklicher Nutzerentscheidung“); PATCHENTSCHEIDUNG_277 E4-C (Entdoppelung, zu ENT-72)",
+   "anzahl_meldungen": 2,
+   "betroffen": "AE 19, 25. Betroffen sind der Attribut-Stepper (Phase 1 UX-62) und der Charakterreiter.",
+   "faellt_weg_bei": "Nur durch eine ausdrückliche Nutzerentscheidung. Phase 1 bewertet UX-62 mit ✓, obwohl ENT-40 diese Entscheidung verlangt (berechtigter Einwand aus AE 25).",
+   "verbindlich_bis": "Bis zur Nutzerentscheidung"
+  },
+  {
+   "wurzel": "ENT-71: Reiter schließen sich beim Start erzählter Züge",
+   "quelle": "ENT-71; 02_DESIGN_KANON.md §9 (.277)",
+   "anzahl_meldungen": 1,
+   "betroffen": "AE 39. Betroffen sind dauerhaft offene Bühnen und der Bühnenmodus-Automat.",
+   "faellt_weg_bei": "Overlay mit Bühnenmodus, in dem der Text sichtbar bleibt, oder eine Nutzerentscheidung. Die Regel folgt aus dem Platzmangel in der Spalte.",
+   "verbindlich_bis": "Bis zur Revision von ENT-71"
+  },
+  {
+   "wurzel": "Party und Personen nur als Reiter oder nur für Anwesende",
+   "quelle": "Masterplan §4 Leitregel 2; ENT-72; Kanon §9; PATCHENTSCHEIDUNG_277 K2 und Bericht .277 Zeile 83; avereth-engine/src/ui_party.js:30; party_actions.js:95; src/ui/model/people.js:17–25; knowledge.js:843; party.js:621",
+   "anzahl_meldungen": 5,
+   "betroffen": "AE 31, 32, 33, 34, 70. Betroffen sind Party-Rahmen (Cluster Party-Rahmen und Partybuch), „zuletzt gesehen“, gemeinsame Geschichte Abwesender und der Fortschritt der Begleiter beim Kampfabschluss.",
+   "faellt_weg_bei": "Teils durch Engine-Lesefunktionen (Abwesende, lastSeen für Nicht-Party, Begleiterfortschritt), teils durch mehr Platz (Overlay). AE 31 ist teilweise falsch, weil die Statusleiste Begleitermarken zeigt.",
+   "verbindlich_bis": "Gemischt: Lesefunktionen jederzeit möglich, der Layoutteil hängt an D1."
+  },
+  {
+   "wurzel": "Engine-Ausgabe nur als Einmalnachricht oder Systemkarte (Brett, Tor, Reise, Karte, Tatenbuch)",
+   "quelle": "avereth-engine/src/hud.js:68–83; src/v4/runtime.js:1190–1195; src/display.js:345; src/v4/feats.js:123; src/commands.js:456; src/ui/model/dungeon_map.js; hub.js tabStates",
+   "anzahl_meldungen": 5,
+   "betroffen": "AE 23, 26, 27, 49, 72. Betroffen sind Gildenschalter, Torbühne, Reisebühne und Dungeonkarte.",
+   "faellt_weg_bei": "Ist schon heute UI-seitig lösbar: Brett als Reiter aus board.shown (domain.js:505–510), Torzustand aus dem Fold. Keine Host-Grenze und keine bindende Entscheidung.",
+   "verbindlich_bis": "Keine bindende Festlegung, nur der Umsetzungsstand"
+  },
+  {
+   "wurzel": "Handels- und Zahlungs-UI-Code (Single-Select, Verhandeln verwirft Auswahl, Zweiklick-Karten)",
+   "quelle": "avereth-engine/src/ui_trade.js:83, :142; src/ui/view/hub.js:44–58; src/display.js:247–260; src/ui/model/panes.js:73–84; src/native_pay.js:53–59",
+   "anzahl_meldungen": 3,
+   "betroffen": "AE 21, 22, 24. Betroffen sind Handelsfenster (UX-72), Ansprüche und Quittungen sowie das Kassenbuch.",
+   "faellt_weg_bei": "Eine Codeänderung, hostunabhängig. Mehrfachauswahl braucht eine passende Angebotsform der Engine.",
+   "verbindlich_bis": "Keine bindende Festlegung, nur der Umsetzungsstand"
+  },
+  {
+   "wurzel": "Charaktererstellung als Systempanel im Chat mit gesperrten Reitern",
+   "quelle": "Masterplan §3a F10, E11; UI-18; recherche/AVERETH_UI3_AKTIONSKATALOG.md §3.9; avereth-engine/src/ui/view/hub.js:71, :92",
+   "anzahl_meldungen": 1,
+   "betroffen": "AE 50. Betroffen sind der Titel- und Kampagnenbildschirm und eine Erstellungsbühne.",
+   "faellt_weg_bei": "Umsetzung von E11 und UI-18 (eigener Erstellungsbildschirm, im Overlay leichter). Die Reitersperre bleibt sinnvoll.",
+   "verbindlich_bis": "Bis F10 und E11 umgesetzt sind"
+  }
+ ],
+ "falsche_quellen": [
+  "AE 67 („Große Ansichten nur als ST-Popup“, Quelle Phase 1 C.12 UX-110 und F.3) verkehrt die Quelle: UX-110 ist ein Vorschlag, keine Einschränkung, und Masterplan §6.1 schließt die Popup-API gerade aus.",
+  "AE 26 (Auftragsliste nur als Textpanel per #quests) ist falsch: In .289 gibt es den Reiter „Aufträge“ (src/ui/view/hub.js:16, questsModel). Phase 1 A.2 Nr. 7 nennt #log, #journal, #npc und #feats, aber nicht #quests.",
+  "AE 31 (Partystatus nicht gleichzeitig sichtbar) ist falsch: Die Statusleiste zeigt Begleitermarken mit Modus und HP (src/ui/view/hub.js:31; Masterplan §6.4 „je Begleiter eine kleine Marke“).",
+  "AE 5 und AE 46 überzeichnen die Quelle: Masterplan §6.3 verbietet nur „globale Tastenkürzel, die ST belegen“ (bestätigt in Gegenreview .275 §7 Nr. 3). Phase 1 bewertet UX-07 mit ✓.",
+  "AE 9 ist teilweise veraltet: Seit .280 U1 wird das alte Panel nur noch bei Einstellung gespeichert, seit .284 F12-1 behalten nur die letzten 20 Antworten ihre Anzeige (TECH-21 besitzstand, Kanon §9).",
+  "AE 16: ENT-204 und ENT-302 enthalten die Einschränkung nicht. Nur avereth-engine/index.js:18, :234 und :240 belegen die Lore Bridge. Es ist außerdem keine UI-Einschränkung.",
+  "AE 72: Weder Masterplan §6.7 (Hintergründe, Reichshalt) noch WELT-02 belegen „Reise nur als Statuszeile“. Der Reisereiter hat bereits die Option 'continue' (travel_options.js:114–120), und die Zugkarte zeigt „Reise unterbrochen“ (Masterplan §6.5).",
+  "AE 23 zitiert den Pfad „src/runtime.js:1193“ falsch. Richtig ist avereth-engine/src/v4/runtime.js:1190–1195 (display() mit boardView).",
+  "AE 14 deutet F11 falsch: Masterplan §3a F11 meint 760 px Fensterbreite, nicht die Breite der ST-Spalte (Gegenreview .275 §3.1, §9.7).",
+  "AE 6: Phase 1 F.3 nennt MessageFormatter „seit 1.19.0 im Release“, nicht „stabil“. Die Einordnung als gesicherte Host-Fähigkeit ist überzogen.",
+  "AE 19 und AE 25: E4-C aus PATCHENTSCHEIDUNG_277 gehört zu ENT-72 (Entdoppelung), nicht zu ENT-40. Die Begründung „Charakterreiter zu eng“ steht nicht in der Quelle.",
+  "AE 55: GPT-Review P2 ist ein Experiment, keine Einschränkung. „Keine parallele Kampfsteuerung“ stammt aus GPT-Review §2 (Vision C).",
+  "AE 35 gegen AE 44: „D6“ ist mehrdeutig. Mechanik-D6 ist ENT-433 (HUD und Freitext), Masterplan-D6 sind Hintergründe mit manueller Priorität. Der GPT-Review §2 warnt ausdrücklich vor dieser Verwechslung.",
+  "FI 12 (Gildenschalter) beruft sich auf „ENT-356 sinngemäß“. ENT-356 betrifft Lernziele. Der Auftragsabbruch ist quest.abandon (Masterplan E6, src/commands.js:1685) und läuft auch über den Planer.",
+  "FI 33 behauptet, UI-I2 betreffe den Wiedereinstieg nicht. Phase 1 F.1 ordnet UX-123 („Was bisher geschah“) aber UI-I2 zu.",
+  "FI 32 will UI-09 ersetzen und übergeht dessen bedingung („nur bei wieder belegter Reparaturlast“).",
+  "Gegenbefund mit berechtigtem Einwand: AE 25 bemerkt zu Recht, dass Phase 1 UX-62 (Attribut-Stepper) mit ✓ bewertet, obwohl ENT-40 reaktivierung eine ausdrückliche Nutzerentscheidung verlangt. Ebenso berechtigt ist FI 24: UX-37 lässt die Engine-Beute aus (MON-03, loot.js engineGrantGroups)."
+ ],
+ "fazit": "Die 58 fehlenden Ideen fallen in 43 Cluster. Davon sind 4 schon in Phase 1 enthalten (Overlay UX-113, Sitzungsrückkehr UX-123, Ereignisklänge UX-80/82; „Zuletzt gesehen“ steht als Nutzen bereits in UI-I3). 28 Cluster sind teilweise im Register und 11 sind wirklich neu. Der neue Kern mit dem höchsten Wert für das Spielgefühl ist (1) der Bühnenmodus-Automat mit Vorrangtabelle und Enthüllungszeitpunkt (dreifach vorgeschlagen) und (2) die Choreografie gebuchter Ereignisse (dreifach). Dazu kommen mittlere neue Bausteine: Gesehen-Status, lokale Notizen und Lesezeichen, Kassenbuch, Ansprüche und Quittungen, Regelbuch und Glossar, Kodex, stabile Atlas-Anordnung, Leistungsbudget und als UI die offenen Bestellungen. Wertvoll sind auch die teilweise vorhandenen, aber konkretisierten Bühnen: Asset-Katalog mit Archetyp-Rückfall, interaktive Szene, Party-Rahmen, Reisebühne und geometrietreue Kampfbühne. Die meisten davon sind heute mit Engine-Daten machbar. Lesefunktionen brauchen playerView, die zeitpunkttreue Chronik, „Zuletzt gesehen“ für Nicht-Party, Kodex und Wochentag. Neue Mechanik verlangen nur gehörte Verabredungen (typisierte Hörquelle, NPC-16), Bestellungen und Landschaftsatmosphäre. Diese drei sollten zurückgestellt werden, damit die UI keine zweite Mechanik behauptet. Wissensrisiken sind zu beachten bei Figurenkatalog (Festlegung gegen Enthüllung), PULSE-Reaktionsoptionen (Metaleck), Ankunftskarte (erst nach der Erzählung) und Atlas-Diagnose (nur im Entwicklermodus). Die 77 alten Einschränkungen führen auf 24 Wurzeln zurück, in vier Klassen. (a) Reine Nutzerentscheidungen, hostunabhängig: Masterplan D1, F3, F4, ENT-310, ENT-40, ENT-71 und Leitregel 2. Sie bleiben verbindlich bis zur ausdrücklichen Entscheidung (OE-1 nach P1, OE-2 nach P2, GPT-Review §2). (b) ST-Hostgrenzen, die schon das Overlay aufhebt: Spaltenplatz und 760 px, .mes_text und DOMPurify, Popup-Verzicht, #bg1-Hintergrund, Theme-Deckkraft und der Großteil der Tastatur. (c) ST-Hostdienste, die erst ein eigener Client ablöst: Swipe-Revision, World Info und setExtensionPrompt, Begrüßung und Makros, Character Description, Versionspin 1.19.1, Dynamic Audio und die Sendestrecke. (d) Engine- und Codestände ohne bindende Entscheidung, die sofort UI-seitig lösbar sind: Einmal-Systemkarten (Brett, Tor, Reise), Handels-Single-Select, Verhandeln verwirft Auswahl, verfallende Zahlungskarten, Party-Lesefunktionen; mit eigener Engine-Entscheidung außerdem eine typisierte Auswahl je Nachricht (UI-30). Die Stichprobe ergab 17 fehlerhafte oder schiefe Quellenangaben, am schwersten bei AE 67 (Quelle verkehrt), AE 26 und AE 31 (Funktion existiert bereits) sowie AE 16 und AE 72 (Quelle trägt die Aussage nicht). Für die Planung heißt das: Ein großer Teil der Einschränkungen ist keine Engine-Wahrheit, sondern eine Folge von D1 und dem ST-Host. Der nächste sinnvolle Schritt ist die Nutzerentscheidung zu D1 und F3 auf Basis der Experimente P1 und P2. Unabhängig davon lassen sich die Lesefunktionen (playerView, zeitpunkttreue Chronik, lastSeen für Nicht-Party) und die Klasse (d) schon jetzt angehen."
+}

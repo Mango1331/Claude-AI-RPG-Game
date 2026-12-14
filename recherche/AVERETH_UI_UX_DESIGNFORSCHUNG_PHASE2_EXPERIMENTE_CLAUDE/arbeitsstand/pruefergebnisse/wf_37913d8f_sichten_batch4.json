@@ -1,0 +1,560 @@
+{
+ "entscheidungen": [
+  {
+   "id": "ENT-222",
+   "ui_relevant": "teilweise",
+   "bewertung": "ausserhalb_ui",
+   "bereiche": [
+    "kampfbuehne",
+    "personen"
+   ],
+   "grenze": "Die Oberfläche darf Figuren nicht nach Art, Körperplan oder Rang als feindlich oder verhandelbar kennzeichnen. Feindschaft und Gesprächsaktionen kommen nur aus der Engine.",
+   "begruendung": "Die Entscheidung trennt Sapienz, Art, Rang und tatsächliche Feindschaft. Eine Artkarte allein gibt keine Verhandlung. Der Prototyp nimmt `hostile` und `actions.talk` aus dem Engine-Modell und wählt die Silhouette nur zur Darstellung."
+  },
+  {
+   "id": "ENT-223",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-224",
+   "ui_relevant": "teilweise",
+   "bewertung": "beibehalten",
+   "bereiche": [
+    "buecher",
+    "chronik",
+    "reise_atlas"
+   ],
+   "grenze": "Bücher, Atlas und Chronik dürfen Überlieferungen nicht als wahr oder falsch markieren. Sie dürfen keine einmaligen Funde ankündigen, die nicht verankert sind.",
+   "begruendung": "Falsche und widersprüchliche Überlieferungen sind erlaubt, Wahrheit braucht einen D/G-Anker. Eine Wahrheitsmarke würde das verraten. Bericht 7.4 nennt `claim.truth` in `knowledgeOf` schon als Falle; der Prototyp zeigt keine Gerüchte."
+  },
+  {
+   "id": "ENT-225",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-226",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-227",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-228",
+   "ui_relevant": "teilweise",
+   "bewertung": "beibehalten",
+   "bereiche": [
+    "aufstieg",
+    "buecher"
+   ],
+   "grenze": "Charakterbuch und Aufstieg dürfen keine Freischaltliste je Rang und keinen Fortschrittsbaum zeigen. Sie zeigen nur Angebote, die die Engine gebucht hat.",
+   "begruendung": "Rang öffnet nur Zugang; Erwerb kommt aus belegtem Spiel, legitimer Quelle und Entscheidung. Eine Leiste mit gesperrten Stufen wäre Scheinmechanik. Der Prototyp zeigt nur Angebote aus `growthModel`."
+  },
+  {
+   "id": "ENT-229",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-230",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-231",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-232",
+   "ui_relevant": "teilweise",
+   "bewertung": "ausserhalb_ui",
+   "bereiche": [
+    "eingabe",
+    "rahmen",
+    "dungeon"
+   ],
+   "grenze": "Hotspots und Requisiten bieten nur Welthandlungen an, die die Engine als Option liefert. Nichts wird aus einem Skillnamen oder aus Prosa abgeleitet.",
+   "begruendung": "Nichtkampf-Wirkungen laufen über den `ability_world`-Pfad mit geschlossenen Effektarten. Das Bühnengesetz „Nur was leuchtet, existiert“ (Bericht 4.2) passt dazu. Die Oberfläche zeigt nur an."
+  },
+  {
+   "id": "ENT-233",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-234",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-235",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-236",
+   "ui_relevant": "teilweise",
+   "bewertung": "beibehalten",
+   "bereiche": [
+    "aufstieg",
+    "buecher"
+   ],
+   "grenze": "Die Klassenwahl muss Annehmen, Aufschieben und Generalist-Bleiben anbieten. Sie darf keinen festen Klassenbaum und keine künftigen Klassen vorab zeigen, auch nicht als Kostümvorschau.",
+   "begruendung": "Der Spieler wählt, schiebt auf oder bleibt Generalist; es gibt keinen festen Baum. Der Prototyp bietet „Später entscheiden (ablehnen verschiebt nur)“. Kostümebenen je Klasse dürfen erst nach der Buchung erscheinen."
+  },
+  {
+   "id": "ENT-237",
+   "ui_relevant": "teilweise",
+   "bewertung": "beibehalten",
+   "bereiche": [
+    "chronik",
+    "aufstieg",
+    "buecher"
+   ],
+   "grenze": "Taten dürfen in der Chronik stehen, aber nicht als Klassenfortschritt. Titel erscheinen nur als Weltwahrnehmung, nicht als anlegbares Abzeichen.",
+   "begruendung": "O-B1 ist offen; Taten haben vorerst keine Klassenwirkung. T-D macht Titel zur Weltwahrnehmung. Eine Titel- oder Fortschrittsanzeige würde das vorwegnehmen."
+  },
+  {
+   "id": "ENT-238",
+   "ui_relevant": "teilweise",
+   "bewertung": "ausserhalb_ui",
+   "bereiche": [
+    "kampfbuehne"
+   ],
+   "grenze": "Die Kampfbühne zeigt Gegnerabsichten oder Ankündigungen erst, wenn die Engine sie bucht. Keine Absichtssymbole je Zug aus Vermutung.",
+   "begruendung": "Gegnersignaturen und Ankündigungen sind Kandidaten mit eigenem Auftrag und Kalibrierung. Bericht 4.6 und 7.2 führen „sichtbare Gegnerabsichten“ offen als spätere Mechanik. Das ist kein Konflikt."
+  },
+  {
+   "id": "ENT-239",
+   "ui_relevant": "teilweise",
+   "bewertung": "ausserhalb_ui",
+   "bereiche": [
+    "party",
+    "kampfbuehne"
+   ],
+   "grenze": "Party-Flügel und Kampfbühne zeigen keine Plätze oder Knöpfe für Tiergefährten oder Beschwörungen.",
+   "begruendung": "Beides ist zurückgestellt. Ein Tiergefährte käme später ins bestehende Partysystem. Die Oberfläche zeigt nur gebuchte Gefährten."
+  },
+  {
+   "id": "ENT-240",
+   "ui_relevant": "teilweise",
+   "bewertung": "ausserhalb_ui",
+   "bereiche": [
+    "buecher"
+   ],
+   "grenze": "Das Inventar zeigt Unikate mit festen Merkmalen. Keine Wachstumsleiste und keine Stufe am Gegenstand.",
+   "begruendung": "Unikate haben ein festes Budget nach Herkunft und Rang; Umarbeitung ist eine neue Entstehung. Eine Fortschrittsanzeige am Erbstück wäre Scheinmechanik."
+  },
+  {
+   "id": "ENT-241",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-242",
+   "ui_relevant": "teilweise",
+   "bewertung": "ausserhalb_ui",
+   "bereiche": [
+    "buecher",
+    "aufstieg"
+   ],
+   "grenze": "Das Charakterbuch zeigt nur die Passivplätze der Engine. Keine zusätzlichen, gesperrten oder Domain-Plätze als Vorschau.",
+   "begruendung": "Vier Passive bleiben auch ab B; es gibt keinen Slot- oder Domainpatch. Leere Zusatzplätze würden etwas versprechen, das nicht beschlossen ist."
+  },
+  {
+   "id": "ENT-243",
+   "ui_relevant": "teilweise",
+   "bewertung": "ausserhalb_ui",
+   "bereiche": [
+    "aufstieg",
+    "buecher"
+   ],
+   "grenze": "Die Oberfläche zeigt keine Rangleiter bis S als Ziel und keine Stufengrenze.",
+   "begruendung": "S ist zunächst eine Welt-NPC-Ebene. Es gibt keinen Levelcap und keinen endgültigen Ausschluss. Angezeigt wird nur der gebuchte Rang."
+  },
+  {
+   "id": "ENT-244",
+   "ui_relevant": "teilweise",
+   "bewertung": "beibehalten",
+   "bereiche": [
+    "aufstieg",
+    "buecher"
+   ],
+   "grenze": "Rangprofile dürfen nicht als Freischaltliste oder Checkliste erscheinen. Zugang, Erwerb und Wirkungsgrad bleiben getrennt.",
+   "begruendung": "Rangprofile sind Leitbilder. Eine Liste „mit Rang D freigeschaltet“ würde sie zu festen Listen machen."
+  },
+  {
+   "id": "ENT-245",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-246",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-247",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-248",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-249",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-250",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-251",
+   "ui_relevant": "teilweise",
+   "bewertung": "beibehalten",
+   "bereiche": [
+    "chronik",
+    "buecher",
+    "aufstieg"
+   ],
+   "grenze": "Keine Tatensammelliste, kein Trophäen- oder Erfolgsbuch und keine Klassenboni aus Taten in Chronik oder Charakterbuch.",
+   "begruendung": "Die Entscheidung schließt Tatensammellisten und Rare-Credit aus bloßer Teilnahme ausdrücklich aus. Die Prototyp-Chronik zeigt nur Züge mit Zugkarte, Kampf und Stufe. Das passt."
+  },
+  {
+   "id": "ENT-252",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-253",
+   "ui_relevant": "teilweise",
+   "bewertung": "ausserhalb_ui",
+   "bereiche": [
+    "kampfbuehne",
+    "personen"
+   ],
+   "grenze": "Hochrangige oder monströse Figuren dürfen nicht automatisch als feindlich erscheinen. Die Markierung folgt nur der gebuchten Feindschaft.",
+   "begruendung": "Sapienz, Reichszugehörigkeit, Feindschaft, Rang und Kampfprofil sind getrennt. Der Prototyp färbt Figuren nur nach `hostile` aus dem Engine-Modell."
+  },
+  {
+   "id": "ENT-254",
+   "ui_relevant": "teilweise",
+   "bewertung": "ausserhalb_ui",
+   "bereiche": [
+    "aufstieg",
+    "buecher"
+   ],
+   "grenze": "Keine angezeigte Höchststufe und kein Endrang für Alaric.",
+   "begruendung": "Es gibt keine dauerhafte Spieler-Levelgrenze. „Stufe x von y“ würde eine Grenze erfinden. Der XP-Balken bis zur nächsten Stufe ist unbedenklich."
+  },
+  {
+   "id": "ENT-255",
+   "ui_relevant": "teilweise",
+   "bewertung": "beibehalten",
+   "bereiche": [
+    "aufstieg",
+    "buecher",
+    "kampfbuehne"
+   ],
+   "grenze": "Aufstieg und Charakterbuch zeigen keine feste Freischaltleiter je Rang. Eine spätere Domain-Anzeige darf keine pauschale Rangminderung darstellen.",
+   "begruendung": "Verworfen sind die numerische Rangunterdrückung (core.19) und feste Freischaltleitern. Beides sind typische CRPG-Muster. Wieder möglich nur durch ausdrückliche Nutzerentscheidung."
+  },
+  {
+   "id": "ENT-257",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-258",
+   "ui_relevant": "teilweise",
+   "bewertung": "beibehalten",
+   "bereiche": [
+    "chronik",
+    "erzaehlung",
+    "rahmen"
+   ],
+   "grenze": "Lesespalte, Chronik und Bücher müssen Kampagnen weit über 1.000 Nachrichten tragen. Kein Kampagnenlimit und kein erzwungener Neustart aus Leistungsgründen.",
+   "begruendung": "5.000 Nachrichten sind die technische Zielgröße. Die Prototyp-Chronik faltet schrittweise, braucht aber 520–615 ms. Bericht 6.3 und 7.2 sagen das offen und schlagen einen Zwischenspeicher je Zug vor."
+  },
+  {
+   "id": "ENT-260",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-261",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-263",
+   "ui_relevant": "teilweise",
+   "bewertung": "ausserhalb_ui",
+   "bereiche": [
+    "rahmen",
+    "eingabe"
+   ],
+   "grenze": "Leistungsangaben der neuen Oberfläche trennen Offline-Messung und echte Wartezeit im ST-Host. Die sichere Folgeeingabe wird im Host geprüft.",
+   "begruendung": "Die Entscheidung trennt Offline-CPU und erlebte Hostwartezeit. Bericht 6.5 misst in Chromium ohne ST und sagt das. Der Host-Test ist als Schritt 2 (Sandbox) vorgesehen."
+  },
+  {
+   "id": "ENT-264",
+   "ui_relevant": "teilweise",
+   "bewertung": "beibehalten",
+   "bereiche": [
+    "revision",
+    "eingabe"
+   ],
+   "grenze": "Swipe, Bearbeiten, Revision und ein Vormerken dürfen keinen Revisions- oder Persistenzschutz umgehen. Die Ansicht schreibt nie in `extra.display_text`.",
+   "begruendung": "Alle bestehenden Schutzfälle bleiben erhalten. Bericht 4.5 hält `display_text` aus der Ansicht heraus. E13 (Vormerken) verlangt Neuprüfung gegen `base_revision` und eine fachliche Freigabe."
+  },
+  {
+   "id": "ENT-266",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-267",
+   "ui_relevant": "teilweise",
+   "bewertung": "ausserhalb_ui",
+   "bereiche": [
+    "eingabe",
+    "personen"
+   ],
+   "grenze": "Zielchips und Klickziele senden nur Engine-IDs, die über den Gesamtzustand auflösbar sind. Listen der Oberfläche verstecken keine bekannten Ziele und zeigen keine unbekannten.",
+   "begruendung": "Die Katalogauswahl betrifft den Prompt, schützt aber dieselbe Regel: jede ID bleibt gültige Referenz. „Zeigen statt Tippen“ (Bericht 4.4) baut darauf auf."
+  },
+  {
+   "id": "ENT-268",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-269",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-270",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-271",
+   "ui_relevant": "teilweise",
+   "bewertung": "beibehalten",
+   "bereiche": [
+    "chronik",
+    "erzaehlung"
+   ],
+   "grenze": "Die Oberfläche setzt kein Kampagnenlimit und erzwingt keine Neustarts. Eigene Zwischenspeicher bleiben flüchtig; eine getrennte persistente Ablage braucht eine eigene Architekturentscheidung.",
+   "begruendung": "5.000 Nachrichten sind Zielgröße, kein Limit. Für Chronik und Sitzungsrückkehr heißt das: Daten aus der Projektion, keine zweite Ablage der Oberfläche."
+  },
+  {
+   "id": "ENT-272",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-273",
+   "ui_relevant": "teilweise",
+   "bewertung": "ausserhalb_ui",
+   "bereiche": [
+    "kampfbuehne"
+   ],
+   "grenze": "Die Kampfbühne zeigt keine Aggro- oder Bedrohungswerte, keine Tankrolle und keine Bindungs- oder Abfanglinien, solange die Engine sie nicht bucht.",
+   "begruendung": "Gegner wählen Ziele nach tatsächlicher Reichweite; es gibt keine Aggrotabelle und keinen Pflicht-Tank. Bindung und Abfangen sind eigene Nutzerentscheidungen. Der Prototyp zeigt nur Bänder, Zugfolge und gebuchte Records."
+  },
+  {
+   "id": "ENT-274",
+   "ui_relevant": "teilweise",
+   "bewertung": "beibehalten",
+   "bereiche": [
+    "party",
+    "handel"
+   ],
+   "grenze": "Einladungs- und Partyflächen bieten nur gleichen Anteil, halbe Auszahlung und feste Gebühr an. Keine Prozent- oder Quotenregler.",
+   "begruendung": "Nicht buchbare Anteile wie 60:40 bleiben Gespräch. Ein Prozentregler wäre genau die ausgeschlossene Vergütungsarchitektur. Der Prototyp hat nur „Einladen“ ohne Anteilswahl."
+  },
+  {
+   "id": "ENT-276",
+   "ui_relevant": "teilweise",
+   "bewertung": "beibehalten",
+   "bereiche": [
+    "personen",
+    "erzaehlung",
+    "kampfbuehne",
+    "buecher"
+   ],
+   "grenze": "Namensschilder, Stichwort-Links und die Kopplung Name–Figur zeigen nur Namen, die Alaric aus einer gültigen Quelle kennt. Eine sichtbare Plakette oder ein stiller Kenner lehrt keinen Namen.",
+   "begruendung": "Namenswissen kommt aus einem Quellenmodell. Der Prototyp nutzt `playerLabel` und die Personenkarten der Engine. Für „Name ↔ Figur“ (Bericht 4.4) muss dieselbe Regel gelten, sonst verrät die Kopplung Identitäten."
+  },
+  {
+   "id": "ENT-277",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-278",
+   "ui_relevant": "ja",
+   "bewertung": "beibehalten",
+   "bereiche": [
+    "bild_ton",
+    "gilde_quest",
+    "buecher"
+   ],
+   "grenze": "Zeigt die Oberfläche Gildenwappen oder Plakette, dann genau so: Schwert und Stab hinter rundem Schild, Bronze auf Dunkelgrün; Stahlplakette mit Kerben je Gildenrang und nie mit Machtrang.",
+   "begruendung": "Die Entscheidung legt das Aussehen fest und trennt Gilden- und Machtrang. Für Gilden-Hotspot, Ausweis im Inventar oder Figurenkostüm ist das eine direkte Bildvorgabe."
+  },
+  {
+   "id": "ENT-279",
+   "ui_relevant": "teilweise",
+   "bewertung": "beibehalten",
+   "bereiche": [
+    "rahmen",
+    "handel"
+   ],
+   "grenze": "Das Statusband zeigt den Wochentag nur als Funktion des Spieltags mit den eigenen Namen, sobald die Engine ihn liefert. Keine Öffnungszeiten und kein Pflichtkalender in Handel oder Reise.",
+   "begruendung": "Wochentage sind reine Funktion des Spieltags; Händler schließen nicht automatisch. Engine .289 formatiert noch „Day N, hh:mm“, und der Prototyp zeigt das unverändert."
+  },
+  {
+   "id": "ENT-280",
+   "ui_relevant": "teilweise",
+   "bewertung": "beibehalten",
+   "bereiche": [
+    "reise_atlas"
+   ],
+   "grenze": "Atlas und Ortspfad zeigen Regionen und Elternorte nur, soweit Alaric sie kennt. Auch indirekte Elternpfade verraten nichts Unbekanntes.",
+   "begruendung": "Regionen werden echte Elternorte, Wissensgrenzen gelten auch im indirekten Pfad. Der Prototyp setzt `parent` nur bei bekanntem Elternort (`views.mjs`, atlasView). Das muss auch für den empfohlenen Ortspfad (E12) gelten."
+  },
+  {
+   "id": "ENT-281",
+   "ui_relevant": "teilweise",
+   "bewertung": "ausserhalb_ui",
+   "bereiche": [
+    "reise_atlas"
+   ],
+   "grenze": "Die Reisebühne stellt eine lange Reise nicht als eine Buchung mit Ankunftszeit dar. Mehrere Züge und PULSE-Halte sind normal.",
+   "begruendung": "Die 7-Tage-Kappe bleibt; längere Reisen brauchen mehrere Nachrichten, ohne künstliche Pflichtzüge. Bericht 4.6 und X10 zeigen ehrlich, dass die Ankunft erst mit dem Weltabgleich kommt."
+  },
+  {
+   "id": "ENT-282",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-283",
+   "ui_relevant": "teilweise",
+   "bewertung": "beibehalten",
+   "bereiche": [
+    "reise_atlas",
+    "buecher"
+   ],
+   "grenze": "Eine Region erscheint im Atlas erst, wenn die Engine sie aus einer ersten Etappe ins Freie oder einer legitimen Quelle bucht. Nicht automatisch beim Stadtbesuch.",
+   "begruendung": "Die Bekanntmachung braucht einen Quellenbeleg. Der Prototyp liest `knownPlace` und markiert „nur durch Bericht bekannt“. Das passt."
+  },
+  {
+   "id": "ENT-284",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-285",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-286",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-287",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-288",
+   "ui_relevant": "teilweise",
+   "bewertung": "ausserhalb_ui",
+   "bereiche": [
+    "reise_atlas",
+    "bild_ton"
+   ],
+   "grenze": "Eine Karte zeigt nur die bestätigten Gewässer (Greywater, Alder, Glassmere). Sie erfindet kein kontinentales Gewässernetz.",
+   "begruendung": "Die Namen sind Weltinhalt; das Gewässersystem bleibt offen. Eine gemalte Karte darf darüber nichts festlegen."
+  },
+  {
+   "id": "ENT-289",
+   "ui_relevant": "teilweise",
+   "bewertung": "beibehalten",
+   "bereiche": [
+    "reise_atlas"
+   ],
+   "grenze": "Der Atlas schreibt Geometrie, Lage und offene Ränder der Startregionen nicht fest. Positionen bleiben schematisch oder als Demo gekennzeichnet.",
+   "begruendung": "Regionen und Inhaltskanten sind Grundlage, ihre Geometrie nicht. Bericht X9 und 6.4 kennzeichnen die Lage im Atlas als Demo. 7.2 nennt die gemalte Karte als Weltmodellentscheidung."
+  },
+  {
+   "id": "ENT-290",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-291",
+   "ui_relevant": "teilweise",
+   "bewertung": "beibehalten",
+   "bereiche": [
+    "buecher",
+    "chronik",
+    "reise_atlas"
+   ],
+   "grenze": "Legenden erscheinen als Überlieferung mit Quelle. Keine Wahrheitsmarke und kein Fundhinweis.",
+   "begruendung": "L1/L2 sind zuerst Überlieferung; Wahrheit und Belohnungen brauchen D/G-Anker. Das Notizbuch-Register mit Quellsiegeln (Bericht 4.4) passt, solange kein Siegel Wahrheit bedeutet."
+  },
+  {
+   "id": "ENT-292",
+   "ui_relevant": "teilweise",
+   "bewertung": "ausserhalb_ui",
+   "bereiche": [
+    "reise_atlas"
+   ],
+   "grenze": "Der Atlas zeigt erlebte Reisezeiten mit Rast, Kampf, Umweg oder Dungeon nicht als Wegdauer. Reisezettel sind Tagebuch, kein Wegmaß.",
+   "begruendung": "Organische Wegkanten kommen nur aus eindeutigen direkten Reisen. Bericht 7.5 rät von Distanzen und Ankunftszeiten ab. Der „Reisezettel“ (4.4) darf keine Dauer behaupten."
+  },
+  {
+   "id": "ENT-293",
+   "ui_relevant": "nein",
+   "bewertung": ""
+  },
+  {
+   "id": "ENT-294",
+   "ui_relevant": "teilweise",
+   "bewertung": "ausserhalb_ui",
+   "bereiche": [
+    "reise_atlas"
+   ],
+   "grenze": "Die Oberfläche zeigt die Reise-Pauschale nur als vorläufigen Engine-Wert. Nicht als Distanz, Untergrenze oder Reisedauer.",
+   "begruendung": "Die Untergrenze wird erst mit dem Wegnetz korrigiert. Der Prototyp schreibt „Pauschale 60 min“ mit dem Hinweis „keine Reisedauer, keine Ankunftszeit“. X8 hat die frühere „Untergrenze“ zurückgenommen."
+  }
+ ],
+ "konflikte": [
+  {
+   "id": "ENT-278",
+   "stelle": "Bericht 4.4, Tabelle „Einzelne Ideen, die ich übernehmen würde“, Zeile „Kostüm als Laufbahn“ (bericht_kontext.md Z. 78)",
+   "beschreibung": "Der Bericht übernimmt eine „Rang-Insignie“ an Alarics Figur, die in jeder Szene sichtbar ist. Er sagt nicht, welcher Rang gemeint ist. Der Visionsentwurf V3, aus dem die Idee stammt, meint Insignien für F, E und folgende, also den Machtrang. ENT-278 trennt Gilden- und Machtrang. Das einzige festgelegte Rangabzeichen der Welt, die Plakette, trägt nur Kerben je Gildenrang und nie den Machtrang. Ein sichtbares Weltabzeichen für den Machtrang ist nicht als Abweichung markiert. Zu klären: Insignie nur als Gildenplakette mit Kerben, oder Machtrang nur als Systemanzeige statt als Abzeichen an der Figur. Strenggenommen regelt ENT-278 nur die Plakette, deshalb ist die Schwere gering.",
+   "schwere": "gering",
+   "beleg": "Bericht 4.4: „Kostüm als Laufbahn: Klasse, Rang-Insignie und angelegte Ausrüstung als Ebenen an Alarics Figur, nur aus gebuchter Klasse und `item.equipped`“. Quelle V3 (<arbeitsordner>/arch/lebendige-2d-welt.txt Z. 382 und 385): „Rang-Insignien F, E und folgende.“ / „bekommt Alarics Puppe die Kostümebene der neuen Klasse und die neue Rang-Insignie. Ab dann sieht man das in jeder Szene“. ENT-278: „Kein Machtrang auf der Plakette.“"
+  }
+ ],
+ "fazit": "Stapel 4 hat 68 Entscheidungen: 1 ja (ENT-278), 33 teilweise, 34 nein. Die Nein-Fälle sind reine Mechanik, Prompt-/Kontextarbeit, Messprozesse und Weltinhalt, zum Beispiel E-Kalibrierung, Kontrollschwellen, Domains, Providerroute, Extractor und Namenspools. Keine Entscheidung wird durch die neue Oberfläche gegenstandslos. Keine braucht eine spätere Neufassung. Die UI-relevanten sind beibehalten (17) oder außerhalb der UI (16): Die Oberfläche zeigt dort höchstens an.\n\nDie wichtigsten Grenzen gegen Scheinmechanik: keine Freischaltleiter je Rang, kein Klassenbaum, keine Höchststufe und keine Zusatzplätze (ENT-228/236/242/243/244/254/255). Keine Tatensammellisten, Trophäen oder Titel als Abzeichen (ENT-237/251). Keine Prozentanteile in der Party (ENT-274). Keine Aggro- oder Bedrohungsanzeige, keine Bindungslinien und keine Gegnerabsichten ohne gebuchte Ankündigung (ENT-238/273). Feindschaft nie aus Art oder Rang (ENT-222/253). Namen nur aus dem Quellenmodell, auch bei Stichwort-Links und der Kopplung Name–Figur (ENT-276). Im Atlas: Regionen und Elternpfade nur nach Wissen (ENT-280/283), keine festgelegte Geometrie und kein erfundenes Gewässernetz (ENT-288/289), keine Wegdauer aus erlebten Reisen, Pauschale nicht als Reisedauer, lange Reisen über mehrere Züge (ENT-281/292/294). Legenden ohne Wahrheitsmarke (ENT-224/291). Wochentag nur aus dem Spieltag, kein Kalender und keine Öffnungszeiten (ENT-279). Revisionsschutz vollständig, nie in `display_text` schreiben (ENT-264). Kein Kampagnenlimit, Ziel 5.000 Nachrichten (ENT-258/271). Wappen und Plakette nach Vorgabe, ohne Machtrang (ENT-278).\n\nKonflikte: einer, gering. Bericht 4.4 übernimmt eine „Rang-Insignie“ an Alarics Figur. Laut Quellentwurf V3 ist das der Machtrang (F, E …). ENT-278 trennt Gilden- und Machtrang auf dem einzigen Rangabzeichen der Welt. Die Abweichung ist nicht markiert und sollte geklärt werden. Sonst gibt es keine Konflikte. Der Bericht kennzeichnet offen als spätere Mechanik oder als Weltmodellfrage: sichtbare Gegnerabsichten, gemalte Karte mit Wegen und Reisedauern, Lage der Orte im Atlas als Demo und das langsame Tempo der Chronik. Im Prototyp-Code (`kern.js`, `kampf.js`, `atlas.js`, `aufstieg.js`, `buecher.js`, `figuren.js`, `views.mjs`) habe ich per grep nachgeprüft: Dort finden sich keine Prozentanteile, keine Aggroanzeige, keine Freischaltliste, keine Kalenderlogik, kein Wappen, keine Wahrheitsmarke und kein Elternpfad zu unbekannten Orten. Die Klassenwahl bietet Aufschieben an."
+}

@@ -23,9 +23,10 @@ export function makeViews(E, content) {
         const name = (id) => (id === 'pc' ? (s.entities.pc?.name || 'Alaric') : E.targetLabel(s, id, (x) => E.playerLabel(s, x)));
         const alive = (c) => !c.current.defeated && !c.current.escaped && !c.current.surrendered;
         const pc = enc.combatants.pc;
-        // Spielersicht (FP-01): keine Stufe, kein Rang, kein Körperbau, kein Modell; Verborgene und Gegner in voller Deckung
-        // erscheinen nicht (Regel wie src/v4/fight_help.js). kind ist Spielerwissen (Feld der Personenkarten in people.js).
-        const hiddenFoe = (c) => c.side !== 'ally' && ((s.scene?.concealed || []).includes(c.id) || s.scene?.positions?.[c.id]?.cover === 'full' || c.current.cover === 'full');
+        // Spielersicht (FP-01): keine Stufe, kein Rang, kein Körperbau, kein Modell; Verborgene (scene.concealed) erscheinen nicht
+        // (wie src/v4/fight_help.js). Volle Deckung blendet der Prototyp nicht aus: Die Gegnertabelle des Kampf-HUD zeigt sie
+        // mit „full“ (hud.js 311–317); die Figur trägt den Deckungsvermerk. kind ist Spielerwissen (Feld der Personenkarten).
+        const hiddenFoe = (c) => c.side !== 'ally' && (s.scene?.concealed || []).includes(c.id);
         const figures = Object.values(enc.combatants).filter((c) => c.id !== 'pc' && !hiddenFoe(c)).map((c) => ({
             id: c.id, label: name(c.id), side: c.side, hp: c.current.hp, max: c.fixed.max_hp, band: c.current.band || null,
             cover: c.current.cover && c.current.cover !== 'none' ? c.current.cover : null, out: !alive(c),
@@ -59,6 +60,14 @@ export function makeViews(E, content) {
         return { ok: !!r?.ok, why: r?.ok ? null : (r?.reason || r?.error || r?.why || r?.message || null), targets: r?.preview?.targets || null, preview: r?.preview || null };
     }
 
+    /** Szenenname wie sceneHandle, aber ohne Beruf, den Alaric nicht kennt: sceneHandle (scene_handles.js:37) bildet den Namen
+     *  Unbenannter aus dem ersten Beruf ohne Sichtbarkeitsprüfung (Schlussprüfung). Dann gilt der Spielername (playerLabel). */
+    const roleNamed = (s, id) => {
+        const e = s.entities?.[id], f = safe(() => E.truth(s, id, 'occupation')[0], null);
+        return e?.kind === 'npc' && !(e.known_name ?? e.name) && !!f && !((f.visibility || 'public') === 'public' || s.knowledge?.pc?.[f.id]);
+    };
+    const handle = (s, id) => safe(() => (roleNamed(s, id) ? E.playerLabel(s, id) : E.sceneHandle(s, content, id)), String(id));
+
     /** Handel: offene Angebote hier, mit Bindung, Zitat und Textstelle (evidence) und dem, was das Panel wählbar macht. */
     function tradeView(s) {
         const partners = safe(() => E.tradePartnerOrder(s, E.tradePartners(s)), []);
@@ -66,7 +75,7 @@ export function makeViews(E, content) {
         const ev = (e) => (e?.source_reference ? { message: e.source_reference.message, ranges: e.ranges || [], reason: e.reason || null } : null);
         const offerOut = (o, id) => {
             const rows = safe(() => E.offerRows(s, o));
-            return { id: o.id, seller: id ?? o.seller, sellerLabel: s.entities[o.seller] ? E.sceneHandle(s, content, o.seller) : String(o.seller), bid: !!o.bid, canon: !!o.canon,
+            return { id: o.id, seller: id ?? o.seller, sellerLabel: s.entities[o.seller] ? handle(s, o.seller) : String(o.seller), bid: !!o.bid, canon: !!o.canon,
                 stock: o.stock || null, status: o.status, at: o.at || null, atName: o.at && s.places[o.at] ? E.placeName(s, o.at) : null,
                 price_gold: o.price_gold ?? null, terms: o.terms || null, condition: o.condition || null, evidence: ev(o.evidence), lot: !!rows?.lot,
                 lines: (o.lines || []).map((l) => ({ id: l.id || null, object: l.object || null, what: l.what || l.name || l.object, kind: l.kind || null, service: l.service || null,
@@ -77,7 +86,7 @@ export function makeViews(E, content) {
         const offers = [];
         for (const id of partners) for (const o of safe(() => E.localOffers(s, id), [])) offers.push(offerOut(o, id));
         const remote = safe(() => E.remoteOffers(s), []).map((o) => offerOut(o));
-        return { partners: partners.map((id) => ({ id, label: E.sceneHandle(s, content, id) })), offers, remote };
+        return { partners: partners.map((id) => ({ id, label: handle(s, id) })), offers, remote };
     }
 
     /** Atlas: nur bekannte Orte (knownPlace), Elternbaum. Zeitwert nach arrivalFloor: eine vorläufige Engine-Pauschale (15/60 min) OHNE Distanz – weder Reisedauer noch echte Untergrenze. Rollen nach der strengen hint_slot-Regel (nur öffentlich oder dem Spieler bekannt). */
@@ -95,9 +104,10 @@ export function makeViews(E, content) {
      *  nehmen in .289 den ersten Beruf ohne Sichtbarkeitsprüfung (Prüfbefund zu ENT-144, im aufgezeichneten Material ohne Fall). */
     const knownRole = (s, id) => safe(() => E.truth(s, id, 'occupation').find((f) => (f.visibility || 'public') === 'public' || s.knowledge?.pc?.[f.id])?.o || null, null);
 
-    /** Verborgen oder in voller Deckung: erscheint weder auf der Bühne noch in der Personenspalte noch in der Kampfvorbereitung.
-     *  peopleModel liest in .289 nur scene.present und filtert das nicht (Prüfbefund N-B56-01; atmosphere.js filtert concealed). */
-    const hiddenHere = (s, id) => (s.scene?.concealed || []).includes(id) || s.scene?.positions?.[id]?.cover === 'full';
+    /** Verborgen (scene.concealed): erscheint weder auf der Bühne noch in der Personenspalte, im Personenbuch als „hier“ oder in
+     *  der Kampfvorbereitung. peopleModel/presentModel lesen in .289 scene.present ungefiltert (Prüfbefund N-B56-01;
+     *  atmosphere.js und fight_help.js filtern concealed). Volle Deckung ist keine Verborgenheit (siehe combatView). */
+    const hiddenHere = (s, id) => (s.scene?.concealed || []).includes(id);
 
     /** Personenbuch: wen Alaric kennt (geteilte Geschichte, Momente, Absprachen). Nur Spielerwissen, keine Werte. */
     function peopleBook(s) {
@@ -107,7 +117,7 @@ export function makeViews(E, content) {
             const text = h && !h.error ? safe(() => E.historyText(s, e.id, h, { form: 'player', name: (x) => E.playerLabel(s, x) }), null) : null;
             if (!(Array.isArray(moments) && moments.length) && !(typeof text === 'string' && text)) return null;
             return { id: e.id, label: safe(() => E.playerLabel(s, e.id), e.id), role: knownRole(s, e.id), dead: E.statusOf(s, e.id) === 'dead',
-                present: (s.scene?.present || []).includes(e.id), party: !!(s.party?.members?.[e.id] && s.party.members[e.id].mode !== 'left'),
+                present: (s.scene?.present || []).includes(e.id) && !hiddenHere(s, e.id), party: !!(s.party?.members?.[e.id] && s.party.members[e.id].mode !== 'left'),
                 history: typeof text === 'string' ? text : null,
                 moments: (Array.isArray(moments) ? moments : []).slice(-5).map((m) => ({ when: E.formatClock(m.minute).split(' (')[0], text: m.text })),
                 agreements: safe(() => E.agreementsWith(s, e.id).open.map((t) => t.text), []) };
@@ -135,7 +145,8 @@ export function makeViews(E, content) {
             status: safe(() => E.statusModel(s, content)), sheet: safe(() => E.sheetModel(s, content)), growth: safe(() => E.growthModel(s, content)),
             // wie das HUD (action_composer.js: usable = die use-Optionen aus availableActions), sonst erscheint nie ein Benutzen-Knopf
             inventory: safe(() => E.inventoryModel(s, content, { usable: safe(() => E.availableActions(s, content).actions.filter((a) => a.kind === 'use').map((a) => a.object), []) })), quests: safe(() => E.questsModel(s, content), []), payments: safe(() => E.paymentsModel(s, content), []),
-            present: safe(() => E.presentModel(s, content)), people: safe(() => E.peopleModel(s, content).filter((p) => !hiddenHere(s, p.id)).map((p) => (p.kind === 'npc' ? { ...p, role: knownRole(s, p.id) } : p)), []), travel: safe(() => E.travelOptions(s, content)),
+            // presentModel nur für Boden und Merkmale: seine Personenliste ist ungefiltert (siehe hiddenHere)
+            present: safe(() => { const p = E.presentModel(s, content) || {}; return { ground: p.ground || [], features: p.features || [] }; }), people: safe(() => E.peopleModel(s, content).filter((p) => !hiddenHere(s, p.id)).map((p) => (p.kind === 'npc' ? { ...p, label: roleNamed(s, p.id) ? E.playerLabel(s, p.id) : p.label, role: knownRole(s, p.id) } : p)), []), travel: safe(() => E.travelOptions(s, content)),
             dungeon: safe(() => E.dungeonMapModel(s, content)), combat: combatView(s), trade: tradeView(s), atlas: atlasView(s), board: boardView(chat, end, s),
             rest: safe(() => E.restPlaceLine(s, content)),
             atmosphere: sit && !sit.error ? { ...sit, music: safe(() => E.musicCategory(sit)), ambient: safe(() => E.ambientCategory(sit)) } : sit,
@@ -143,14 +154,15 @@ export function makeViews(E, content) {
         };
     }
 
-    /** Ein gebuchter Kampfzug als abspielbare Folge (outcome.recorded, unverändert übernommen). */
+    /** Ein gebuchter Kampfzug als abspielbare Folge (outcome.recorded). Ohne den Rechenweg (strikes[].steps): Der nennt
+     *  DEF/MDEF/ATK der Gegner, die das Produkt nur über #audit zeigt (Schlussprüfung, Befund zum Kampfverlauf). */
     function outcomeOf(events) {
         const o = (events || []).find((e) => e.t === 'outcome.recorded')?.d?.outcome;
         if (!o || o.kind !== 'combat') return null;
         return { started: o.started || null, next: o.next || null, board: o.board || null, illegal: o.illegal || null,
             records: (o.records || []).map((r) => ({ round: r.round, actor: r.actor, kind: r.kind, target: r.target || null, skill: r.skill || null, skill_name: r.skill_name || null,
                 cost: r.cost || null, area_band: r.area_band || null, raw_text: r.raw_text || null, from: r.from ?? null, to: r.to ?? null, move: r.move || null, after_move: r.after_move || null,
-                strikes: (r.strikes || []).map((x) => ({ target: x.target, final: x.final, hp_before: x.hp_before, hp_after: x.hp_after, defeated: !!x.defeated, absorbed: x.absorbed || 0, miss: !!x.miss, steps: x.steps || [] })),
+                strikes: (r.strikes || []).map((x) => ({ target: x.target, final: x.final, hp_before: x.hp_before, hp_after: x.hp_after, defeated: !!x.defeated, absorbed: x.absorbed || 0, miss: !!x.miss })),
                 note: r.note || null })) };
     }
 

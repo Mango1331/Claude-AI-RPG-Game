@@ -1,0 +1,351 @@
+{
+ "korrekturen": [
+  {
+   "id": "TECH-08",
+   "feld": "titel",
+   "alt": "Alte Einzelbefunde ohne Folgebeleg",
+   "neu": "Alte Einzelbefunde ohne Folgebeleg (Batch28-Objektidentität, K02-Promptregel, Finanz-Audit §11-2/3/5)",
+   "grund": "Der Titel ist gekürzt. register.json TECH-08.titel enthält die Klammer mit den drei Einzelbefunden.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "TECH-08",
+   "feld": "status_register",
+   "alt": "ungeklärt · zur Entscheidung (Nutzer)",
+   "neu": "Status: ungeklärt · Entscheidung: zur Entscheidung (Nutzer) – schließen oder bis zur Reproduktion offen halten · Rest: sollte gegen 10B-Umsetzungen geprüft werden; Prompts seither mehrfach neu gefasst, kein Befund dokumentiert; keine spätere Reproduktion dokumentiert",
+   "grund": "entscheidung.hinweis und rest fehlen. Gefordert ist eine exakte Übernahme von Status, Entscheidung und Rest; b2 bis b4 übernehmen alle drei vollständig.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "TECH-09",
+   "feld": "status_register",
+   "alt": "nicht umgesetzt · gewünscht (Spielerfeedback User07, User12; unverbindlich)",
+   "neu": "Status: nicht umgesetzt · Entscheidung: gewünscht (Nutzer (Spielerfeedback)) – unverbindliches Ziel, keine SLA · Rest: –",
+   "grund": "Das Feld durch lautet im Register „Nutzer (Spielerfeedback)“. „User07, User12“ stammt aus dem Feld spielerwunsch, nicht aus der Entscheidung. Der Hinweis „keine SLA“ fehlt.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "TECH-09",
+   "feld": "begruendung",
+   "alt": "Systemaktionen erreichen null Modellzeit",
+   "neu": "Verwaltungs-Systemaktionen nach F2 (equip, unequip, take, drop, use, passives) erreichen null Modellzeit. #rest behält PULSE- und Zeitregeln und kann bei offenem PULSE-Fenster eine Erzählung auslösen.",
+   "grund": "Belegt in avereth-engine/src/v4/native_actions.js:16 („#rest keeps its PULSE and time rules“) und :152 (kein Rückweg ohne Erzählung, wenn auth.pulse.open). Masterplan §5.3 führt Rast unter den Systemaktionen, §7 schränkt ein: „solange kein PULSE-Fenster aufgeht“. Die pauschale Aussage verspricht der UI eine Sofortigkeit, die nicht immer eintritt.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "TECH-09",
+   "feld": "prototyp_situation",
+   "alt": "gemessen wird die Zeit bis zur nächsten Aktion.",
+   "neu": "Gemessen wird die Zeit bis zur nächsten Aktion. Modellzeiten für den typisierten und den Freitext-Zug kommen aus aufgezeichneten Latenzen (Masterplan §7, User20-Mediane: Planner 6,2 s, Narration 26,6 s, Extraktion 23,5 s) und sind als Simulation gekennzeichnet. Es gibt keine Live-Modellaufrufe.",
+   "grund": "Prototypen spielen eingefrorene Mock-Antworten (Phase 1 E.4). GPT-Review §7 verbietet bezahlte Modellaufrufe ohne gesonderte Freigabe. Eine echte Messung des Freitextzugs bräuchte bezahlte Aufrufe.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "TECH-10",
+   "feld": "begruendung",
+   "alt": "Phase 1 hat Oberflächenmuster anderer Erweiterungen bereits ausgewertet (Mundi, RPG Companion, ScenePulse). Ein Plattformvergleich bringt für die UI-Entscheidung keinen zusätzlichen Erkenntnisgewinn.",
+   "neu": "Phase 1 hat ST-Erweiterungen (F.3: Mundi, RPG Companion, ScenePulse) und KI-RPG-Plattformen als Literaturquellen ausgewertet (F.4: AI Dungeon, AI Roguelite, Hidden Door, Friends & Fables). Ein selbst gespielter Vergleich fand nicht statt. Für die Clientfrage (TECH-12) wäre er optional nützlich, für die Overlay-Entscheidung entbehrlich.",
+   "grund": "Die zitierte Stelle F.3 nennt nur ST-Erweiterungen und keine KI-RPG-Plattformen. Die Plattformen stehen in F.4 und sind dort als Sekundärquellen markiert. „Kein zusätzlicher Erkenntnisgewinn“ ist nicht belegt, solange ein eigener Client erwogen wird.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "TECH-11",
+   "feld": "titel",
+   "alt": "Modell-/Schema-Experimente",
+   "neu": "Modell-/Schema-Experimente: kleineres Modell je Rolle, Ausgabeschema, Antwortlänge/Reasoning, Zusammenlegung von Aufrufen",
+   "grund": "Der Titel ist gekürzt (register.json TECH-11.titel). Gerade die weggelassenen Teile (Antwortlänge, Zusammenlegung von Aufrufen) betreffen die Wartezeit.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "TECH-11",
+   "feld": "status_register",
+   "alt": "nicht umgesetzt · vorgeschlagen (Reviewer, optional A/B)",
+   "neu": "Status: nicht umgesetzt · Entscheidung: vorgeschlagen (Reviewer) – optional A/B; Ein-Aufruf-Variante von Claude nicht empfohlen · Rest: –",
+   "grund": "Der zweite Teil von entscheidung.hinweis fehlt. Diese Einschränkung ist relevant, falls die Wartezeit über weniger Aufrufe verkürzt werden soll.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "TECH-11",
+   "feld": "ui_bezug",
+   "alt": "keiner",
+   "neu": "gering",
+   "grund": "Antwortlänge, Reasoning und Aufrufzahl bestimmen die Modellwartezeit. Die Bewertung von TECH-09 nennt diese ausdrücklich UI-relevant („kann die Wartezeit sinnvoll füllen, aber nicht verkürzen“), und laut Masterplan §7 dominieren die Modellzeiten. Die Kategorie nicht_ui_relevant bleibt vertretbar, „keiner“ ist zu absolut.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "TECH-12",
+   "feld": "phase1_ux",
+   "alt": "[\"UX-113\", \"UX-114\", \"UX-124\", \"UX-125\"]",
+   "neu": "[\"UX-113\", \"UX-114\"]",
+   "grund": "UX-124 (Erkundungsbühne, Arch. E (D1), Abh. Asset) gehört laut Phase 1 D.1 zu Stufe 2 und damit zum Overlay, braucht also keine eigenständige Anwendung. UX-125 (flächiger Kampf, Abh. P03+Mech) ist laut GPT-Review FP-04 eine eigene langfristige Mechanikidee und keine Client-Frage. Nur UX-113 (Overlay als Vorstufe) und UX-114 (clientfähiges Oberflächenmodell) decken TECH-12 ab.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "TECH-12",
+   "feld": "architektur_hinweis",
+   "alt": "Engine (`src/v4`) und `src/ui/model` sind rein und übertragbar.",
+   "neu": "`src/ui/model` und der Großteil von `src/v4` sind DOM-frei. ST-gebunden sind aber auch Teile von `src/v4`: action_persistence.js (ST-Endpunkte /api/chats/get und /api/chats/save, Kartenavatar als Chatidentität), continuation.js (/api/chats/get), revisions.js (ST-Swipe-Modell). Hinzu kommt host.js, das ST-Nachrichten mit extra und swipe_info faltet; runtime.js und ui/model/atmosphere.js importieren es. Ein Client muss dieses Nachrichten- und Swipeformat nachbilden oder ersetzen.",
+   "grund": "Im Worktree .289 belegt: src/v4/action_persistence.js:36/:74/:82, :3–7 (chatOrigin über c.characters und Avatar), src/v4/continuation.js:21, src/v4/revisions.js Kopfkommentar „ST owns messages/swipes“, runtime.js:34 importiert host.js. Die Aussage „rein und übertragbar“ unterschätzt den Umzugsaufwand.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "TECH-12",
+   "feld": "begruendung",
+   "alt": "Mit Vollbildrahmen, Bühne, Sprites und Atlas werden ST-Grenzen real: Inhalte in `.mes_text` werden bei Edit und Swipe überschrieben, beim Chatladen gibt es keine RENDERED-Ereignisse, MovingUI liegt nicht in `getContext`, dazu Dynamic-Audio-Konflikte und ST-Themes (Phase 1 F.3; ENT-392).",
+   "neu": "Mit Vollbildrahmen, Bühne und Atlas wächst der Reibungsaufwand mit ST (Dynamic Audio, ENT-392; Generierung, Swipes und Persistenz bleiben bei ST). Die in F.3 genannten Grenzen haben aber jeweils einen Weg innerhalb von ST: Bedienflächen außerhalb von .mes_text (UX-112), Formatter-Hook oder Neudekoration nach CHAT_CHANGED, MovingUI nicht verwenden (D.3). Das Overlay (UX-113) umgeht sie. Ob ST-Grenzen „real stören“, zeigt erst ein Overlay-Prototyp.",
+   "grund": "Phase 1 F.3 führt die Punkte zusammen mit ihren ST-internen Umgehungen an, nicht als Grund für einen Client. „ST-Themes“ kommt in F.3 nicht vor. Die Begründung erklärt die Bedingung der Zurückstellung damit als erfüllt, ohne Beleg.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "TECH-12",
+   "feld": "alte_einschraenkung",
+   "alt": "„nur wenn ST-Grenzen real stören“",
+   "neu": "„allenfalls, wenn ST-Grenzen real stören“",
+   "grund": "Das Zitat ist falsch wiedergegeben. register.json TECH-12.entscheidung.hinweis lautet „allenfalls, wenn ST-Grenzen real stören“.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "TECH-15",
+   "feld": "status_register",
+   "alt": "teilweise · beschlossen (Nutzer, F2 .273)",
+   "neu": "Status: teilweise · Entscheidung: beschlossen (Nutzer) – F2 .273 · Rest: weitere sichere Fastpaths; reines Board-Lesen als Engine-Panel (Paket A), X-Skip als Versuch",
+   "grund": "Der Rest fehlt, obwohl die Begründung darauf aufbaut.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "TECH-15",
+   "feld": "begruendung",
+   "alt": "Stepper (`#assign`)",
+   "neu": "Stepper (`#assign`) nur nach ausdrücklicher Nutzerentscheidung (ENT-40, Art „ersetzt“: Verteilfläche in .277 entfernt, Reaktivierung „nur nach ausdrücklicher Nutzerentscheidung“; ENT-72)",
+   "grund": "In register.json heißt es zu ENT-40 unter reaktivierung: „Erneute Einführung nur nach ausdrücklicher Nutzerentscheidung.“ ENT-72 legt fest: „Verteilfläche entfernen, freie Punkte und #assign bleiben“. Kanon §9 und src/ui/view/hub.js:214 bestätigen: „the separate distribution area is gone“. Die Bewertung zählt den Stepper als selbstverständliche Systemaktion und übergeht eine bestehende Nutzerentscheidung.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "TECH-15",
+   "feld": "phase1_ux",
+   "alt": "[\"UX-24\", \"UX-62\", \"UX-73\", \"UX-74\"]",
+   "neu": "[\"UX-62\", \"UX-73\", \"UX-74\"]",
+   "grund": "UX-24 (Schnellleiste 1–8: Verbrauchsgüter und Skills, „außerhalb des Kampfes gedimmt“) ist vor allem eine Kampfleiste. Kampfaktionen und Verbrauch im Kampf sind keine modellfreien F2-Systemaktionen; Kanon §9 erlaubt nur „gewöhnliche Heilung und Nahrung außerhalb des Kampfes“. UX-62 steht unter dem ENT-40-Vorbehalt. Bei UX-73 deckt nur das Lesen den Rest ab, denn die Annahme bleibt laut Kanon §9 im Planner-/Enginepfad.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "TECH-15",
+   "feld": "prototyp_situation",
+   "alt": "Ausrüsten, Aufnehmen und Brett lesen ohne Modellaufruf",
+   "neu": "Ausrüsten, Aufnehmen und das Lesen eines heute schon gefüllten Bretts ohne Modellaufruf. Der erste Blick eines späteren Tages braucht im Zugpfad den Board-Generator (Modellaufruf) und bucht die Entnahmen anderer Abenteurer. Das Panel darf das weder auslösen noch vortäuschen.",
+   "grund": "In avereth-engine/src/v4/guild.js:1112–1124 (boardNeed) heißt es: Board-Generator nötig, „on the first look of a later day“. runtime.js:602 ruft generateBoard(llm, …) in prepareGenerationAsync auf, guild.js:2269 regelt die Entnahmen anderer beim ersten Blick. TECH-15.besitzstand nennt „Board-Generator nur bei Bedarf/Tagesboard“. Ohne diese Einschränkung entstünde ein verdeckter Modellaufruf oder eine UI-eigene Wahrheit.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "TECH-16",
+   "feld": "titel",
+   "alt": "Architektur-Restarbeiten: Chatspeicher-Diät, Langzeitlauf > 300 Nachrichten, Katalog-Skalierung, Invarianten-Prüfer",
+   "neu": "Architektur-Restarbeiten: Chatspeicher-Diät, Langzeitlauf > 300 Nachrichten, Katalog-Skalierungstest, Invarianten-Prüfer",
+   "grund": "Ein Wort ist verändert: Im Register steht „Katalog-Skalierungstest“ (register.json TECH-16.titel).",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "TECH-17",
+   "feld": "titel",
+   "alt": "Technik-Beobachtungsfälle (Parser, Inventarverbrauch aus Prosa u. a.)",
+   "neu": "Technik-Beobachtungsfälle: eng gehaltene Parser, Inventarverbrauch aus Prosa, „Stale origin“, Zitatfilter am Dungeoneintritt, ST-Generationstyp loggen, Runner no_result",
+   "grund": "Der Titel ist umformuliert und gekürzt, nicht exakt übernommen (register.json TECH-17.titel).",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "TECH-17",
+   "feld": "status_register",
+   "alt": "nicht umgesetzt · zurückgestellt (nur bei Wiederholung)",
+   "neu": "Status: nicht umgesetzt · Entscheidung: zurückgestellt (Reviewer) – nur bei Wiederholung · Rest: automatische Objektlöschung aus Prosa; faire Sturz-/Todesregeln",
+   "grund": "Es fehlen das Feld durch (Reviewer) und der Rest.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "TECH-18",
+   "feld": "status_register",
+   "alt": "umgesetzt · vorgeschlagen (Reviewer; .281 G-K4)",
+   "neu": "Status: umgesetzt · Entscheidung: vorgeschlagen (Reviewer (Claude, Forschung G, 30.11.2026)) – Forschung G; keine Nutzerentscheidung, keine Implementierungsfreigabe · Rest: –",
+   "grund": "„.281 G-K4“ stammt aus besitzstand, nicht aus der Entscheidung. Der Hinweis „keine Nutzerentscheidung, keine Implementierungsfreigabe“ fehlt.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "TECH-18",
+   "feld": "architektur_hinweis",
+   "alt": "Asset-Zuordnung darf nie `rng.js`-Contentziehungen konsumieren, sonst verschieben sich Replays.",
+   "neu": "Asset-Zuordnung darf nie den zählerbasierten Würfel (`Dice`, `state.rng.n`) benutzen. Für kosmetische Zuordnungen dient die zustandslose gemischte Lesart `mixedIndex(key, n)` aus rng.js mit eigenem Schlüsselpräfix; die UI tut das schon heute. Sie verschiebt keine Replays, darf aber keinen Schlüssel einer Contentziehung wiederverwenden.",
+   "grund": "Im Code .289 sind die mixed*-Funktionen zustandslos und hashbasiert (src/rng.js:30–39). Nur Dice zählt einen Zähler hoch, der über Events in den Zustand gelangt (rng.js:66ff.). Die UI nutzt mixedIndex bereits für Hintergründe und Musik (src/ui/model/background.js:151, audio_select.js:59). Die Regel wäre also gegen den bestehenden Code formuliert und falsch begründet.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "TECH-18",
+   "feld": "kategorie",
+   "alt": "nicht_ui_relevant",
+   "neu": "unveraendert_relevant",
+   "grund": "Die gemischte Lesart aus dem Besitzstand von TECH-18 (G-K4) dient der UI heute schon als kosmetische Zuordnung (background.js, audio_select.js). Für Porträts und Sprites (UX-51) ist sie das gegebene Werkzeug. Der UI-Bezug ist gering, aber direkt.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "TECH-19",
+   "feld": "titel",
+   "alt": "Historischen Domain-Regeltext core.19 kennzeichnen",
+   "neu": "Historischen Domain-Regeltext core.19 im Regelabruf kennzeichnen",
+   "grund": "Ein Titelteil fehlt (register.json TECH-19.titel).",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "TECH-19",
+   "feld": "status_register",
+   "alt": "nicht umgesetzt · beschlossen (Forschung J; spätere Wartung)",
+   "neu": "Status: nicht umgesetzt · Entscheidung: beschlossen (Nutzer (Forschung J, 30.11.2026)) – J-O14 bestätigt; Planungsrichtung, keine Implementierungs- oder D+-Freigabe. · Rest: rules_text core.19 (Core v1.21 #19) liegt im BM25-Index für #system-Fragen (context.js ruleParagraphs) und beschreibt nicht geltende Domainzahlen.",
+   "grund": "Das Feld durch (Nutzer) fehlt. „spätere Wartung“ stammt aus bedingung, nicht aus dem Hinweis. Der Rest fehlt.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "TECH-20",
+   "feld": "status_register",
+   "alt": "teilweise · beschlossen (Forschung F; F-P11 auf .284)",
+   "neu": "Status: teilweise · Entscheidung: beschlossen (Nutzer (Forschung F, 30.11.2026)) – Registerübernahme und bestätigte Planungsrichtung; Paketumfang, Reihenfolge und Implementierung gesondert beauftragen. · Rest: Ein inkrementeller Fingerabdruck je Nachricht, gemeinsamer Dienst für die vier Ganzchat-Pfade, kanonische Berechnung möglichst einmal. Unveränderten Präfix und Änderungen an beliebigen alten Nachrichten, Swipes und Records sicher erkennen.",
+   "grund": "Das Feld durch (Nutzer) fehlt. „F-P11 auf .284“ stammt aus besitzstand und ersetzt den Hinweis. Der Rest fehlt.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "TECH-20",
+   "feld": "begruendung",
+   "alt": "Eine reaktivere Oberfläche mit Hover-Vorschauen, vielen Entwürfen und Bühnenaktionen berechnet häufiger Revisionsstempel (Masterplan §7: Stempel teurer als Fold).",
+   "neu": "Der Revisionsstempel (actionPrefix) wird in .289 einmal je Zustand berechnet und gecacht. Hover, Entwürfe und Bühnenanimationen erhöhen seine Zahl nicht. Kosten je UI-Lesezugriff entstehen durch den Stempelvergleich aller Nachrichten in projection.current (O(n) je Lesen). Teuer bleiben die autoritativen Ganzchat-Pfade, die F1 betrifft. Eine reaktivere UI soll die Projektion lesen und keine eigenen Stempel berechnen.",
+   "grund": "Belegt in avereth-engine/src/ui/projection.js:116–121 („computed once per state“), action_composer.js:26–27 und index.js:1200 (revision: () => projection.revision(...)), projection.js:42–47 (firstChange über alle Nachrichten). Die zitierte Masterplan-Folgerung 2 beschreibt den alten Zustand vor E2.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "TECH-21",
+   "feld": "status_register",
+   "alt": "teilweise · beschlossen (Forschung F; F12-1 auf .284)",
+   "neu": "Status: teilweise · Entscheidung: beschlossen (Nutzer (Forschung F, 30.11.2026)) – Registerübernahme und bestätigte Planungsrichtung; Paketumfang, Reihenfolge und Implementierung gesondert beauftragen. · Rest: F12-2: weniger Klone und Signaturen je Speicherung sowie effizienter Integritätsnachweis bei unverändertem Schutz. K1-Wiederaufnahme, K2-Einzeleffekt und eine etwaige Diagnosekürzung sind gesondert zu beurteilen.",
+   "grund": "Das Feld durch (Nutzer) fehlt. Ein Zitat aus besitzstand ersetzt den Hinweis. Der Rest, also der eigentliche offene Teil, fehlt.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "TECH-21",
+   "feld": "kategorie",
+   "alt": "einfacher_mit_neuer_ui",
+   "neu": "unveraendert_relevant",
+   "grund": "Die kompakte Speicherung mit Rekonstruktion älterer Anzeigen ist seit .284 umgesetzt (besitzstand F12-1; avereth-engine/docs/BUILD_284_SPEICHERFORM.md: letzte 20 Antworten vollständig, ältere rekonstruierbar, −62,8 % Bytes). Offen ist nur F12-2 (Klone, Signaturen, Integritätsnachweis je Speicherung), reine Persistenzarbeit ohne UI-Vereinfachung. Das Chronik-Buch nutzt die vorhandene Rekonstruktion; das rechtfertigt allenfalls die Nebenkategorie gewinnt_bedeutung.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "TECH-21",
+   "feld": "begruendung",
+   "alt": "Fable U1 maß beim Altpanel rund 96 kB in User21. Rendert eine neue Oberfläche Verlauf und Chronik aus dem Zustand (ENT-259/265/320), sinkt die Speicherlast, und das Chronik-Buch nutzt dieselbe Rekonstruktion.",
+   "neu": "Fable U1 (rund 96 kB Altpanel in User21) ist seit .280 behoben: Das Altpanel wird nicht mehr gespeichert. Seit .284 werden ältere Anzeigen kompakt gespeichert und rekonstruiert (F12-1). Eine neue Oberfläche könnte höchstens die 20 vollständig gespeicherten jüngsten Anzeigen einsparen. Das Chronik-Buch kann die vorhandene Rekonstruktion nutzen.",
+   "grund": "In register.json TECH-21.beobachtung steht: „.280 (502b4c76): Fable U1 umgesetzt (Altpanel nicht mehr gespeichert)“. besitzstand meldet F12-1 auf .284. Die Begründung führt einen erledigten Befund als aktuellen Grund an.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "TECH-21",
+   "feld": "architektur_hinweis",
+   "alt": "Rekonstruktion je Zug aus einem Fold-Präfix ergibt automatisch den damaligen Wissensstand. Die UI-Projektion kann Präfixzustände bereits cachen (`turn(chat, i)`).",
+   "neu": "Ein Fold-Präfix liefert den damaligen Weltzustand einschließlich verborgener Wahrheit, also nicht automatisch den Spielerwissensstand. Erst der Spielerwissensfilter, angewandt auf den Präfixzustand, ergibt das damalige Spielerwissen (FP-01). Die Projektion in .289 bietet `before(chat, index)` (faltet ab dem nächsten Stützpunkt, ohne Cache) und `turns(chat, pairs, build)` (cacht nur fertige Änderungsmodelle der gerade angefragten Züge). Sie hält nur zwei Stützpunkte (Kopf, vor dem letzten Spielerzug). Eine Chronik über eine lange Kampagne faltet daher weitgehend von vorn und braucht eigene Stützpunkte oder Modelle.",
+   "grund": "Eine Funktion `turn(chat, i)` gibt es nicht (src/ui/projection.js:174 exportiert current, before, revision, turns, invalidate, verify, stats). Laut :79–80 bleiben nur zwei Checkpoints, laut :162–163 werden nur die angefragten Züge gemerkt. Der Satz „automatisch den damaligen Wissensstand“ widerspricht FP-01 und dem Projektionskopf (projection.js:1–3: Cache von foldChat). Er würde verborgenes Wissen in die Chronik tragen.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "TECH-21",
+   "feld": "phase1_ux",
+   "alt": "[\"UX-15\", \"UX-64\", \"UX-123\"]",
+   "neu": "[\"UX-15\", \"UX-112\"]",
+   "grund": "UX-64 (Laufbahn aus feats) und UX-123 (Rückblick aus Erinnerungen) lesen den aktuellen Zustand und brauchen keine historische Rekonstruktion; Phase 1 F.1 ordnet beide UI-I2 zu. Zur rekonstruierbaren, swipe-folgenden Anzeige passen UX-15 (Kapitel, ältere Züge einklappen) und UX-112 (Bedienflächen außerhalb .mes_text, Zustand aus message.extra folgt Swipes).",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "TECH-22",
+   "feld": "status_register",
+   "alt": "nicht umgesetzt · beschlossen (Forschung F)",
+   "neu": "Status: nicht umgesetzt · Entscheidung: beschlossen (Nutzer (Forschung F, 30.11.2026)) – Registerübernahme und bestätigte Planungsrichtung; Paketumfang, Reihenfolge und Implementierung gesondert beauftragen. · Rest: Räumungs-quest.ready gezielt vermeiden; Zählverträge mit alternative und erzählte Ziele schützen. Nullfelder und situative Vokabulare separat prüfen; keine pauschale Streichung historisch abgelehnter Deltas.",
+   "grund": "Es fehlen das Feld durch (Nutzer), der Hinweis und der Rest.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "TECH-23",
+   "feld": "status_register",
+   "alt": "teilweise · beschlossen (Forschung F; .281 F4a)",
+   "neu": "Status: teilweise · Entscheidung: beschlossen (Nutzer (Forschung F, 30.11.2026)) – Registerübernahme und bestätigte Planungsrichtung; Paketumfang, Reihenfolge und Implementierung gesondert beauftragen. · Rest: Stufe 3 (Langzeit- und Auditwerkzeuge, Generator als modellbasierter Test) und Tatschlüssel; offene Prüfbefunde OPEN_M6 (Kampfschnappschuss gegen Bogen) und M6 allgemein (35 von 861 Löschpunkten ganz, aber ungültig); Band gleich Linie (S6) nicht untersucht.",
+   "grund": "Das Feld durch (Nutzer) fehlt. „.281 F4a“ stammt aus besitzstand und ersetzt den Hinweis. Der Rest fehlt.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "TECH-24",
+   "feld": "status_register",
+   "alt": "teilweise · beschlossen (Forschung F; .281 F5a/F5b)",
+   "neu": "Status: teilweise · Entscheidung: beschlossen (Nutzer (Forschung F, 30.11.2026)) – Registerübernahme und bestätigte Planungsrichtung; Paketumfang, Reihenfolge und Implementierung gesondert beauftragen. · Rest: Host- und Gesamtpromptmessung je Rolle mit World Info, Ausgabe- und Reasoningreserve sowie ein echter 5.000er-Lauf; Providergrenze verifizieren (ENT-343); Entscheidungsbedarf Regelkontingent gegen GEAR MARKET, C-F2-B als Diagnose oder Kappe, PRESENT-Startwert, kompakter Extractor-Markt.",
+   "grund": "Das Feld durch (Nutzer) fehlt. Ein Zitat aus besitzstand ersetzt den Hinweis. Der Rest fehlt.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "TECH-25",
+   "feld": "status_register",
+   "alt": "nicht umgesetzt · beschlossen (Forschung F; nach F1/F12)",
+   "neu": "Status: nicht umgesetzt · Entscheidung: beschlossen (Nutzer (Forschung F, 30.11.2026)) – Registerübernahme und bestätigte Planungsrichtung; Paketumfang, Reihenfolge und Implementierung gesondert beauftragen. · Rest: Autoritativen Pfad aus geprüften, abgeleiteten Stützpunkten fortsetzen; bei Zweifel vollständiger Fold. Keine persistente zweite Wahrheit.",
+   "grund": "Das Feld durch (Nutzer) fehlt. „nach F1/F12“ ist aus bedingung und beobachtung abgeleitet und ersetzt den Hinweis. Der Rest fehlt.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "TECH-26",
+   "feld": "status_register",
+   "alt": "teilweise · vorgeschlagen (Reviewer; nur Experiment .288)",
+   "neu": "Status: teilweise · Entscheidung: vorgeschlagen (Reviewer (Claude, Nutzertest 11.12.2026)) – Produktfehler für eine nächste Runde, ohne neue Grundregel behebbar; kein Implementierungsauftrag. Umgesetzt im User29-Patch (Experiment .288, 13.12.2026), keine Produktübernahme. · Rest: Übernahme in einen regulären Stand (nicht beschlossen); unabhängige Abnahme (GPT-Diffreview) und natürliche Prüfung stehen aus. Vorheriger Rest: Schutz läge im Host-Streaming; nur live prüfbar.",
+   "grund": "Hinweis und Rest sind stark verkürzt. Der Rest „Schutz läge im Host-Streaming“ ist UI-relevant.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "TECH-26",
+   "feld": "begruendung",
+   "alt": "die Abhilfe gehört aber nicht in die Oberfläche.",
+   "neu": "Die Bereinigung gehört in den Host-Pfad. Sie läuft erst nach der Antwort (stripReasoning in src/v4/runtime.js:1272, in .289 vorhanden). Ein Overlay oder Client, der den Stream live zeigt (UX-92, „Text schreibt sich mit Cursor“), wird selbst zur Streaming-Anzeige und muss denselben Filter auf die Anzeige anwenden. Sonst erscheinen Denkreste bis zum Abschluss.",
+   "grund": "Im Register heißt es unter rest „Schutz läge im Host-Streaming; nur live prüfbar“. In .289 wird erst nachträglich bereinigt (runtime.js:1266–1276). Mit Stufe 2 oder 3 liegt die Streaming-Darstellung in der neuen Oberfläche; die Aussage ist dafür zu absolut.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "PROZ-01",
+   "feld": "status_register",
+   "alt": "teilweise · beschlossen (Nutzer; Arbeitsweise)",
+   "neu": "Status: teilweise · Entscheidung: beschlossen (Nutzer) – Arbeitsweise; Metriken nicht als Werkzeug · Rest: „unsichtbare Wände“ je 100 Eingaben, 5-Gramm-/Motivwiederholung, Zeit je Handlung; objektive Metriken (unsichtbare Wände je 100 Eingaben, 5-Gramme) nicht als Werkzeug",
+   "grund": "Die Kürzung lässt die Nutzereinschränkung „Metriken nicht als Werkzeug“ weg, ebenso den Rest. Diese Einschränkung ist für die UI-Abnahme und für PROZ-04 entscheidend.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "PROZ-02",
+   "feld": "status_register",
+   "alt": "umgesetzt · beschlossen (Nutzer; ENT-394–398)",
+   "neu": "Status: umgesetzt · Entscheidung: beschlossen (Nutzer) – seit 30.11. ohne Pflicht zu historischen Kampagnen (ENT-54); seit 02.12. Abnahmestrategie mit Testprofilen, rollierender Replay-Referenz und Standardkampagne (ENT-394–398) · Rest: –",
+   "grund": "Der Hinweisteil zu ENT-54 (keine Pflicht zu historischen Kampagnen) fehlt. Er begrenzt, welche Altsmokes beim Formumzug erhalten bleiben müssen.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "PROZ-03",
+   "feld": "status_register",
+   "alt": "nicht umgesetzt · zurückgestellt (Nutzer; gesonderte Kostenfreigabe)",
+   "neu": "Status: nicht umgesetzt · Entscheidung: zurückgestellt (Nutzer) – gesonderte Kostenfreigabe · Rest: echte Modellprobe der Haltzeilen",
+   "grund": "Der Rest fehlt.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "PROZ-04",
+   "feld": "status_register",
+   "alt": "teilweise · vorgeschlagen (Katalog 141er)",
+   "neu": "Status: teilweise · Entscheidung: vorgeschlagen (Katalog (141er)) · Rest: feste Release-Latenzprüfung, Kennzahl unsichtbare Wände",
+   "grund": "Der Rest fehlt, obwohl die Begründung ihn zitiert.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "PROZ-04",
+   "feld": "begruendung",
+   "alt": "Die offene Kennzahl „unsichtbare Wände je 100 Eingaben“ wäre ein guter Erfolgsmaßstab für eine Oberfläche, die Handlungsmöglichkeiten sichtbar macht (GPT §7: sichtbare Handlungsmöglichkeit).",
+   "neu": "„Sichtbare Handlungsmöglichkeit“ ist laut GPT §7 ein qualitatives Bewertungskriterium im persönlichen Test. Die Kennzahl „unsichtbare Wände je 100 Eingaben“ hat der Nutzer in PROZ-01 ausdrücklich nicht als Werkzeug beschlossen. Sie taugt nicht als Erfolgsmaßstab, sondern höchstens als qualitative Beobachtung.",
+   "grund": "PROZ-01 (beschlossen, Nutzer) setzt entscheidung.hinweis „Metriken nicht als Werkzeug“ und rest „objektive Metriken (unsichtbare Wände je 100 Eingaben, 5-Gramme) nicht als Werkzeug“. PROZ-04 ist nur „vorgeschlagen (Katalog)“, die Bewertung hebt eine Nutzerentscheidung aus. Auch GPT §7 verlangt Messwerte und Urteil getrennt und keine große statistische Testserie.",
+   "schwere": "faktisch_falsch"
+  }
+ ],
+ "fehlende_ids": [],
+ "bestaetigt_anzahl": 2,
+ "fazit": "Alle 23 Einträge sind vorhanden: TECH-08 bis TECH-26 und PROZ-01 bis PROZ-04. Ohne jede Korrektur bestätigt sind nur TECH-13 und TECH-14. Das Hauptproblem liegt in der Bewertung selbst: Sie ist an mehreren tragenden Stellen technisch falsch.\n\n(a) Titel und status_register sind nicht exakt übernommen.\n- Fünf Titel sind gekürzt oder umformuliert: TECH-08, -11, -16, -17 und -19.\n- status_register ist durchgehend verdichtet. Der Rest fehlt überall. Bei TECH-19 bis TECH-25 fehlt bei durch „Nutzer“, und Besitzstands- oder Bedingungstext steht an der Stelle des Hinweises.\n- Bei PROZ-01 fällt die Nutzereinschränkung „Metriken nicht als Werkzeug“ weg. Darauf baut der Fehler in PROZ-04 auf: Die Bewertung empfiehlt die vom Nutzer abgelehnte Kennzahl „unsichtbare Wände je 100 Eingaben“ als Erfolgsmaßstab.\n\n(b) Code- und Dateibelege\n- Korrekt sind die index.js-Zeilen 18, 102, 234, 240, 320 und 1226, projection.js:1–12 sowie die Filterkommentare in people.js und dungeon_map.js.\n- Falsch sind folgende Aussagen:\n  - TECH-21: `turn(chat, i)` gibt es nicht. Die Projektion bietet before() und turns() mit nur zwei Stützpunkten.\n  - TECH-12: „src/v4 ist rein“ stimmt nicht. action_persistence.js und continuation.js rufen ST-Endpunkte /api/chats/* auf.\n  - TECH-20: Der Revisionsstempel wird schon einmal je Zustand gecacht (projection.js, index.js:1200). Hover und Entwürfe erhöhen seine Zahl nicht.\n  - TECH-18: Die UI nutzt rng.js mixedIndex bereits zustandslos für Hintergründe und Musik.\n  - TECH-21: Der 96-kB-Befund ist seit .280 behoben, die Rekonstruktion seit .284 umgesetzt.\n\n(c) phase1_ux\n- TECH-12: UX-124 gehört zu Stufe 2, UX-125 ist laut FP-04 eine Mechanikidee. Beide decken die eigenständige Anwendung nicht ab.\n- TECH-15: UX-24 ist eine Kampfleiste und keine F2-Systemaktion.\n- TECH-21: UX-64 und UX-123 lesen den aktuellen Zustand und brauchen keine Rekonstruktion.\n\n(d) Kategorien\n- TECH-21 „einfacher_mit_neuer_ui“ ist zu optimistisch. Offen ist nur F12-2, reine Persistenzarbeit.\n- TECH-18 „nicht_ui_relevant“ greift zu kurz, weil die UI die G-K4-Lesart schon nutzt.\n\n(e) Architekturregeln\n- TECH-21 behauptet, ein Fold-Präfix ergebe „automatisch den damaligen Wissensstand“. Das widerspricht FP-01 und würde verborgenes Wissen in die Chronik tragen.\n- TECH-15 verspricht „Brett lesen ohne Modellaufruf“, obwohl der erste Blick eines neuen Tages den Board-Generator braucht (guild.js:1113, runtime.js:602).\n- TECH-15 führt den Attribut-Stepper als selbstverständlich, obwohl ENT-40 (Art „ersetzt“) für die Wiedereinführung eine ausdrückliche Nutzerentscheidung verlangt.\n- TECH-09 stellt Systemaktionen pauschal als sofort dar; #rest kann bei offenem PULSE erzählen.\n- TECH-26 lässt außer Acht, dass eine eigene Live-Streaming-Anzeige den Reasoning-Filter selbst anwenden muss.\n\nBelegpfade: <repo>/ideenregister/register.json. Unter <arbeitsordner>/av289/avereth-engine/: src/ui/projection.js, src/v4/action_persistence.js, src/v4/native_actions.js, src/v4/guild.js, src/v4/runtime.js, src/rng.js, src/ui/model/background.js und docs/BUILD_284_SPEICHERFORM.md."
+}

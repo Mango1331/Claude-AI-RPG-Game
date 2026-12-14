@@ -1,0 +1,103 @@
+{
+ "korrekturen": [
+  {
+   "id": "UI-01",
+   "feld": "prototyp_situation",
+   "alt": "Der Spieler klickt den Goblin. Die Skillkarte „Arcane Bolt“ zeigt Reichweite ✓, „Flame Lance“ zeigt ✗.",
+   "neu": "Gegen den Goblin auf MEDIUM erreichen beide Skills ihr Ziel: Arcane Bolt (band MEDIUM) zeigt ✓, Flame Lance (band LONG) ebenfalls ✓. Ein echtes ✗ zeigt in dieser Lage etwa Arcane Burst (band ENGAGED, area caster_engaged) gegen den Goblin. Alternativ steht der Goblin auf LONG; dann zeigt Arcane Bolt ✗ mit dem Engine-Hinweis zu „Näher gehen“ (Schritt reicht oder reicht nicht, approach_only) und Flame Lance ✓.",
+   "grund": "content/classes.json: mage.arcane_bolt range.band MEDIUM, mage.flame_lance range.band LONG. src/combat.js:394–396 rangeReaches: Ein Ziel ist erreichbar, wenn sein Band höchstens das gelistete Band ist; LONG deckt also MEDIUM ab. Die Fixture würde ein ✗ zeigen, das die Engine nicht kennt, also eine UI-eigene Reichweitenwahrheit.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "UI-01",
+   "feld": "architektur_hinweis",
+   "alt": "Die Kampfbühne darf nur enc.line/lineBand, enc.order und gebuchte Strike-Records lesen.",
+   "neu": "Ergänzen: Reichweite ✓/✗ und die Kosten-Vorschau der Skillkarten kommen ausschließlich aus validateActionSelection bzw. dessen preview, einschließlich Annäherung („step closer first“, approach_only), nie aus einem eigenen Bandvergleich der Bühne. Bühnenfiguren zeigen nur, wer nicht in scene.concealed steht und nicht in voller Deckung ist.",
+   "grund": "src/combat.js:612–634 bezieht eine erklärte Annäherung in die Reichweite ein; src/action_composer.js:516–525 (reachHint) nutzt dafür validateActionSelection. Ein eigener Vergleich in der UI wäre eine zweite Reichweitenmechanik. Sichtbarkeit wird in src/v4/scene_handles.js:184 und src/ui/model/atmosphere.js:148 bereits so gefiltert.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "UI-06",
+   "feld": "begruendung",
+   "alt": "Die Reste N13/C13 (H-A16) gehören zu UI-27.",
+   "neu": "Die Reste N13/C13 (H-A16) gehören zu UI-22 (.275/.276-Restpunkte R3 C2–C14, R4 N1–N22).",
+   "grund": "register.json: Der Alias INV:H-A16 gehört zu UI-22, nicht zu UI-27. Der UI-22-Titel umfasst „R3 C2–C14, R4 N1–N22“. UI-27 hat die Aliase INV:H-A... ohne H-A16, und sein rest ist leer.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "UI-07",
+   "feld": "begruendung / alte_einschraenkung",
+   "alt": "P27 (natürlicher Satz in mes; Experiment .288, nicht übernommen) … „Die HUD-Beschriftung wird zur Spielerrede im Chat.“",
+   "neu": "P27 ist in der Referenz .289 aktiv (Zweig experiment/287-architecture-simplification): src/action_text.js, src/action_composer.js:697/755, src/v4/runtime.js:1341. P27 ist nur nicht im regulären Produktstand und nicht unabhängig abgenommen (register UI-07 beobachtung). Für .289 heißt die alte Einschränkung daher: „Ohne eigene Worte wird ein generierter englischer Spielersatz zu mes; Beschriftung und Kosten stehen klein darunter.“ Die rohe Beschriftung als Rede war der Stand vor P27.",
+   "grund": "docs/BUILD_289_USER30_KORREKTURPATCH.md nennt .289 als Experimentstand auf Basis von .288. Der Kopfkommentar von action_text.js beschreibt den natürlichen Satz statt der Beschriftung. Phase 1 A.2 Nr. 6 belegt den Satz „I head for …“ aus User30. OE-4 vergleicht also den bestehenden P27-Stand mit UX-10, nicht einen verworfenen Ansatz.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "UI-08",
+   "feld": "neues_bedienkonzept",
+   "alt": "Dauerwahl als bestehende #rest-Systemaktion: 30 min, 1 h, 2 h, bis Abend, bis Tagesanbruch, bis Morgen.",
+   "neu": "Die bestehende #rest-Systemaktion bietet: 30 min, 1 h, 2 h, bis Tagesanbruch (06:00), bis zum Morgen (08:00) und eine eigene Dauer bis 1440 min. „Bis zum Abend“ gibt es heute nur beim Lernen und Üben. Für die Rast wäre es eine Erweiterung von #rest (Engine-Auftrag) oder Freitext über den Planner (UNTIL evening).",
+   "grund": "src/v4/native_actions.js:139–145 erkennt nur „until dawn|morning“. Die Rast-Optionen stehen in src/action_composer.js:96. „Bis zum Abend“ steht in src/ui/model/growth.js:25–36 (LEARN_DURATIONS, .276 B8). Planner-UNTIL steht in src/v4/commands.js:83. Die Formulierung „#rest … „Bis zum Abend““ im Registerbesitzstand ist für die Rast missverständlich.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "UI-08",
+   "feld": "architektur_hinweis",
+   "alt": "Vorschau „bei voller Dauer: HP/MP/STA“ aus rules.recovery.",
+   "neu": "Die Vorschau braucht eine lesende Vorschaufunktion der Engine mit derselben Formel wie recoveryEvents. Weder darf die UI die Formel nachbauen, noch darf sie recoveryEvents importieren, denn diese Funktion erzeugt Ereignisse. Die Vorschau bleibt bedingt: „bei voller Dauer; PULSE kann unterbrechen“.",
+   "grund": "src/v4/commands.js:465–481 (recoveryEvents: deriveCharacter, Abrundung, Kappung am Maximum, fullMana). Masterplan §5.2, Lesegrenze: Module unter src/ui/ importieren keine Ereigniserzeugung. Ein eigener Nachbau wäre eine zweite Rechnung.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "UI-09",
+   "feld": "architektur_hinweis / neues_bedienkonzept",
+   "alt": "die echten Optionen als Knöpfe aus Engine-Daten … Nur vorhandene Rückfragen der Engine anzeigen … Die Knöpfe nutzen vorhandene Auswahltypen",
+   "neu": "Die Rückfragen der Engine-Handler liefern heute nur Text ({status:'clarify', reason, line}); die Kandidaten-IDs werden nicht herausgegeben. Die Planner-Rückfrage hat zwar options, wird aber als Textpanel ausgegeben. Knöpfe brauchen deshalb eine kleine Engine- bzw. Host-Erweiterung, die strukturierte Kandidaten mitgibt. Die UI darf nicht selbst ableiten, welches Angebot oder welcher Ort gemeint war. Beim Gold-Fall gibt es nur ein freies Feld „Betrag in Gold“, keinen vorbelegten oder umgerechneten Wert.",
+   "grund": "src/v4/commands.js:229 (whichOffer), :880 (which way), :1277 (which journey), :1468 (which place): nur reason/line. src/v4/planner.js:895–899 und 1176–1181: clarifyPanel aus Text. ENT-417 schließt Umrechnung aus: „keine Stückelung, Umrechnung“, „keine stillen Buchungen aus anderen Münzeinheiten“. Ohne strukturierte Daten entstünde eine zweite Deutungslogik in der UI.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "UI-09",
+   "feld": "gpt_status / kategorie",
+   "alt": "gpt_status: bewusst_nicht_verfolgen bei kategorie ersetzen_durch_neues_konzept (mit eigenem Bedienkonzept und Prototyp)",
+   "neu": "Konsistent machen. Variante 1: Die Klärungskarte gilt als Nachfolger von UI-09, dann ist gpt_status neue_studie. Variante 2: Der Eintrag bleibt bewusst_nicht_verfolgen, dann lautet die Kategorie form_ueberholt/ausserhalb_ui und die Klärungskarte steht nur als eigene neue Idee. Für jede „So übernehmen“-Form bleibt die Bedingung „nur bei wieder belegter Reparaturlast“ bindend.",
+   "grund": "register.json UI-09: bedingung „nur bei wieder belegter Reparaturlast“. Phase 1 F.1 ordnet UX-27 UI-09 zu. GPT §5: „Keine künstliche Wiederbelebung erledigter oder abgelehnter Ideen“. „Ersetzen durch neues Konzept“ und „bewusst nicht verfolgen“ widersprechen sich.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "UI-21",
+   "feld": "begruendung / neues_bedienkonzept",
+   "alt": "Welche Knöpfe erscheinen, hängt von der Nutzerentscheidung ab; auch eine Variante „nur anders erzählen“ ist darstellbar.",
+   "neu": "PLAN-06 ergänzen: Es ist beschlossen (Nutzer, Kanon §1 ab .265), status teilweise, und sein rest nennt ausdrücklich „„Anders erzählen“ als eigene Bedienung“ (siehe UI-09, UI-21). „↻ Anders erzählen“ ist damit eine beschlossene Zielrichtung. Zur Entscheidung stehen nur „Letzte Antwort ersetzen“ (wie viel Freiheit bei der Swipe-Auswahl) und der sichtbare Rücksprung.",
+   "grund": "register.json PLAN-06: entscheidung beschlossen, rest „… „Anders erzählen“ als eigene Bedienung“, siehe [UI-09, UI-21]. Analyse .200 §9, letzte Zeile: Nur „das gewünschte Maß an Swipe-Auswahlfreiheit“ bleibt eigene Entscheidung.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "UI-21",
+   "feld": "phase1_ux",
+   "alt": "[\"UX-93\",\"UX-123\"]",
+   "neu": "[\"UX-93\"] (UX-123 gehört zur Sitzungsrückkehr bzw. zu UI-I2)",
+   "grund": "Phase 1 C.13: UX-123 „Was bisher geschah“ ist ein Rückblick beim Laden einer Sitzung und betrifft weder Revision noch Swipe-Semantik. F.1 ordnet UX-123 UI-I2 zu. Die Analyse verwendet UX-123 selbst für die neue Idee „Sitzungsrückkehr“.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "UI-21",
+   "feld": "neues_bedienkonzept",
+   "alt": "Variantenzähler „2/3“ mit Vergleich der gebuchten Weltfolgen je Variante (Ort, Geld, Personen, Wissen aus den Records)",
+   "neu": "Der Vergleich je Swipe läuft nur über das spielerseitige Änderungsmodell (turn_changes.js bzw. dieselbe Projektion je Revision), nie über rohe Weltrecords. Haltung, Glauben und NPC-Fakten erscheinen nicht.",
+   "grund": "Welt- und Extraktionsrecords enthalten unter anderem attitude, believe und facts (src/context.js:1605, STORY_KEYS). F9 und Kanon verbieten Haltungswerte, FP-01 verlangt spielerbezogene Ansichtsmodelle.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "UI-19",
+   "feld": "neues_bedienkonzept",
+   "alt": "Vor dem Bild stehen die Anwesenden als Figuren oder Porträtkarten (aus scene.present mit sceneHandle; Unbenannte als Rolle mit Buchstabe).",
+   "neu": "Figuren aus scene.present ohne die Einträge in scene.concealed (und ohne volle Deckung). Das entspricht atmosphere.js:148 und scene_handles.js:184. Unentdeckte Hinterhaltsgruppen erscheinen nicht auf der Bühne.",
+   "grund": "src/v4/world.js:640–648 setzt eine ungesehene Hinterhaltsgruppe auf scene.concealed, obwohl sie anwesend ist. src/ui/model/people.js:24 filtert heute nur nach present. Eine Bühne auf dieser Basis würde verborgene Gegner zeigen (FP-01, Spielerwissen).",
+   "schwere": "ergaenzung"
+  }
+ ],
+ "fehlende_ids": [],
+ "bestaetigt_anzahl": 4,
+ "fazit": "Die Gruppe ist vollständig. Die Register-IDs bis 21 sind UI-01, -02, -03, -04, -06, -07, -08, -09, -18, -19 und -21; alle elf wurden bewertet. Titel, Status, Entscheidungsstand, durch, Hinweis und rest stimmen bei allen elf wörtlich mit register.json überein.\n\nOhne Korrektur bestätigt sind UI-02, UI-03, UI-04 und UI-18. Ihre Zitate und Codebelege sind korrekt, etwa actionStatusView, turn_changes.js:145, display.js:525, runtime.js:1576, combat.js:1879f., context.js:1341, startClasses/starterPool und campaign_start.json.\n\nEchte Fehler:\n- UI-01: Die Prototyp-Fixture zeigt für Flame Lance gegen ein MEDIUM-Ziel ✗. Flame Lance hat aber Band LONG und erreicht MEDIUM (rangeReaches); der Prototyp würde eine UI-eigene Reichweitenwahrheit vorführen.\n- UI-06: N13/C13 (H-A16) gehören zu UI-22, nicht zu UI-27.\n- UI-08: Die #rest-Systemaktion kennt kein „bis Abend“; das gibt es nur beim Lernen.\n\nFragwürdig:\n- UI-07: P27 ist in der Referenz .289 aktiv; die alte Einschränkung beschreibt den Stand vor P27.\n- UI-09: Die Klärungskarte setzt strukturierte Rückfrage-Optionen voraus, die die Engine heute nicht liefert (nur Textzeilen). gpt_status und Kategorie widersprechen sich.\n- UI-21: UX-123 ist falsch zugeordnet.\n\nArchitektur-Ergänzungen:\n- Reichweite nur aus validateActionSelection.\n- Rastvorschau nicht in der UI nachrechnen (Lesegrenze).\n- Bühnenfiguren ohne scene.concealed.\n- Variantenvergleich nur über das spielerseitige Modell.\n- UI-21 übersieht PLAN-06: Dort ist „Anders erzählen“ als eigene Bedienung bereits beschlossen.\n\nDie Kategorien sind insgesamt nicht zu optimistisch. UI-08 ist ehrlich als außerhalb_ui eingestuft. Die Grenzen zu F3, ENT-310 und ENT-40 sind bei UI-01 korrekt als Nutzerentscheidungen benannt."
+}

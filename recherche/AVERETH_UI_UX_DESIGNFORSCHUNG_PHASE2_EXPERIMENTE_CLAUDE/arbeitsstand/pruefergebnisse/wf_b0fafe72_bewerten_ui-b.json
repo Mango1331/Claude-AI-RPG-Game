@@ -1,0 +1,571 @@
+{
+ "eintraege": [
+  {
+   "id": "UI-22",
+   "titel": ".275/.276-Restpunkte (R3 C2–C14, R4 N1–N22, GPT-01–05, T6, Bildschirmleser/Zoom)",
+   "status_register": "status: nicht umgesetzt | entscheidung: zurückgestellt (durch: Nutzer; Hinweis: „nach Spieltest User21“) | rest: „R3/R4-Befunde, Zwischenfortschritt in Zugkarte, Mengenwahl bei Stapeln, Touch/Screenreader/Zoom“ | bedingung: „Auswertung User21; Forschung A nur zielgerichtet“",
+   "ui_bezug": "mittel",
+   "kategorie": "form_ueberholt",
+   "nebenkategorien": [
+    "ausserhalb_ui",
+    "unveraendert_relevant",
+    "automatisch_erfuellt"
+   ],
+   "begruendung": "Der Eintrag ist ein Sammelbehälter. Er enthält drei Arten von Punkten, die sich bei einer neuen Oberfläche verschieden verhalten.\n\n(1) Mängel genau der heutigen Form, also des Aktionsbereichs in der ST-Spalte:\n- C11: zwei Tab-Zeilen bei 1180 px; der Bereich nimmt geschlossen 21–34 % der Höhe ein.\n- C12: Knöpfe 19–22 px, Sekundärtext 8,5–11,2 px; Systemaktionen erscheinen als 31-px-Überschrift mit Rohbefehl im Chat.\n- C13: Dungeonkarte 702 px breit in 553 px Fläche.\n- N14: Kontrast 2,34:1; Aufklapper schließen sich beim Neuzeichnen.\n- Fable U2–U6 (Registerfeld beobachtung): Zugkarten-Vergleich gegen innerHTML, doppelter Skilltext, Weltpanel doppelt zur Statusleiste, sich überschneidende Einstellungen hud/legacyHud, Folgen beim Rollen.\nDiese Punkte entfallen in einem Rahmen als Einzelkorrekturen und werden zu Gestaltungsanforderungen.\n\n(2) Engine und Host. Diese Punkte bleiben unabhängig von jeder Oberfläche bestehen: C5 (Systemaktionen zählen als Zug), C6 (D9-Randfälle), C8, C14 (Sperre nach ST-Slash-Befehlen), N1–N4, N16, N20, N21, N22.\n\n(3) Komfort, der in einer neuen UI einen natürlichen Ort bekommt:\n- GPT-03: Zwischenfortschritt der Aufträge\n- GPT-04: Mengenwahl\n- GPT-05/N13: Dungeonkarte mit liegen gelassenen Dingen und Ebenenfortschritt\n- C9: Abgabe mit Nettobetrag\n- N7: bekannte Sperren mit Grund\n\nZugänglichkeit: Zoom, Schriftgröße und Tastatur bleiben relevant. Bei einer Vollbildfläche mit festem Layout gewinnen sie an Gewicht. Touch ist laut GPT-Review §1 und F11 kein Ziel.\n\nPhase-1-Zuordnung: F.1 nennt nur UX-101. Das deckt allein den Teil Bildschirmleser/Zoom ab und ist zu schmal. GPT §5 verlangt ausdrücklich, die alten Restpunkte gezielt mit dem heutigen Stand abzugleichen. Status und Bündelung nach ENT-318 bleiben gültig.",
+   "gpt_status": "neue_studie",
+   "phase1_ux": [
+    "UX-101",
+    "UX-07",
+    "UX-13",
+    "UX-47",
+    "UX-70",
+    "UX-74"
+   ],
+   "neues_bedienkonzept": "Die Restpunkte werden zum Abnahmekatalog des neuen Rahmens, statt eine Wartungsliste des alten HUD zu bleiben.\n\n(a) Darstellungsvertrag:\n- Mindestgrößen: Knöpfe ≥ 28 px, Text ≥ 13 px.\n- Kontrast ≥ 4,5:1, auch auf Bühnenbildern.\n- Neuzeichnen nach Schlüssel, sodass geöffnete Details offen bleiben.\n- Keine Rohbefehle in der Erzählung; Systemaktionen erscheinen als ruhige Protokollzeile.\n- Ein Einstellungsbuch „Darstellung“ mit UI-Skalierung (90–150 %), Schriftgröße, „Bewegung reduzieren“ und „hoher Kontrast“.\n\n(b) Interaktionsvertrag, übernommen aus .275/.276:\n- Jede Aktion trägt eine Ikone ihrer Sendeart (sofort, Entwurf ✎, System, Bestätigung).\n- Ein Klick markiert die Zeile sofort als „läuft“.\n- Eine Rückfrage erscheint nie unter dem Zeiger des ersten Klicks (B6/B7).\n- Tastatur wirkt nur im fokussierten Bereich und wird nie an ST weitergereicht (B5).\n\n(c) Komfort am natürlichen Ort:\n- Mengenstepper in jeder Stapelzeile des Inventarbuchs und der Liste „Am Boden“ (Aufheben, Fallenlassen, Geben).\n- Zwischenfortschritt als Fortschrittsband am angehefteten Auftrag im Rahmen und als Zeile in der Ergebniszeile („Wolfsfelle 3/5“).\n- Abgabeknopf mit Netto und Anteil („Abgeben · 165 cp für dich, 165 cp an Mira“).\n- Gesperrte Aktionen grau mit Grund statt ausgeblendet.\n- Dungeonkarte mit bekannten liegen gelassenen Gegenständen und dem Ebenenstand.\n\n(d) Die Engine- und Hostpunkte (C5, C6, C8, C14, N1–N4, N16, N20–N22) wandern in eine eigene technische Liste außerhalb der UI-Planung.",
+   "prototyp_situation": "Ausgangslage: Nach einem Dungeonkampf auf Ebene 1 liegen „Wolfsfell ×7“ und „Rostdolch ×2“ am Boden. Der Auftrag lautet „5 Wolfsfelle“ (markierte Fixture).\n\nAblauf:\n1. Der Spieler öffnet „Am Boden“, stellt den Stepper auf 5 und wählt „Aufheben“.\n2. Die Ergebniszeile zeigt „Auftrag Wolfsplage: 5/5 – abgabebereit“.\n3. Er stellt den Browserzoom auf 125 % und die Schrift auf „groß“. Geprüft wird, dass Rahmen und Bücher nicht überlaufen und nichts abgeschnitten ist.\n4. Er doppelklickt schnell auf „Fallen lassen“. Die Aktion darf nur einmal wirken, und die Rückfrage erscheint nicht unter dem Zeiger.\n5. Er drückt im Inventarbuch die Pfeiltaste. Es darf kein ST-Swipe ausgelöst werden.\n6. Er gibt den Auftrag mit Begleiterin ab. Der Knopf zeigt Netto und Anteil.",
+   "architektur_hinweis": "Vor jeder Übernahme gegen .289 abgleichen. Einiges ist bereits bearbeitet:\n- Mengenfeld bei „Geben“: src/ui/view/hub.js:186 (data-av-give-qty).\n- Angreifen auf Personenkarten nur mit Ziel aus attackTargetHere, nicht gegen eigene Begleiter: src/ui/model/people.js:44–46 (Richtung C3).\n- Zugkarte mit Kommentaren „review B3/C1“ in src/ui/model/turn_changes.js.\nAndere Punkte sind nicht geprüft.\n\nEin Overlay braucht eine eigene Kapselung der Tastaturereignisse vor den Handlern von ST auf Dokumentebene, sonst kehrt B5 zurück. Die Mengenwahl ruft nur die vorhandenen Auswahltypen take/drop/give (Aktionskatalog §5, E7) mit Menge auf und führt keine Stapel zusammen (ENT-366).",
+   "alte_einschraenkung": "C11, C13, N14 und U4/U6 entstehen aus drei Ursachen:\n- der ST-Chatspalte von etwa halber Fensterbreite (Gegenreview .275 §9.7),\n- der Regel „offen höchstens 46 % der Fensterhöhe“ (Masterplan §6.4),\n- dem gespeicherten HUD-Markup unter Antworten (F4).\nC14 entsteht aus dem Ereignisablauf von ST: Ein Slash-Befehl erreicht GENERATION_AFTER_COMMANDS nie. B5 entsteht aus den Pfeiltasten von ST, die auf Dokumentebene als Swipe wirken.",
+   "belege": "- Register UI-22: Felder titel, status, entscheidung, rest, bedingung, beobachtung, siehe ENT-318.\n- recherche/AVERETH_275_FABLE_UNABHAENGIGER_MASTERPLAN_GEGENREVIEW.md §4.3 (C1–C14), §4.4 (N1–N22), §9.7\n- recherche/AVERETH_276_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md §6 (u. a. „Touch, Bildschirmleser und Zoom sind nicht geprüft“)\n- recherche/AVERETH_276_GPT_DIFFREVIEW.md Z. 22–26 (GPT-01–05)\n- recherche/AVERETH_279_FABLE_CODE_REVIEW.md (U2–U6, W10, W13)\n- Phase-1-Bericht F.1 (UI-22 → UX-101)\n- GPT-Review §5\n- avereth-engine/src/ui/view/hub.js:186\n- avereth-engine/src/ui/model/people.js:44–46"
+  },
+  {
+   "id": "UI-23",
+   "titel": "Aktionsverzeichnis als Grundlage für UI-I1–I8; Turn-Inspector / Debug-Ansicht",
+   "status_register": "status: teilweise | entscheidung: vorgeschlagen (durch: Reviewer (Gegenreview .275 §9); Hinweis: leer) | rest: „Architekturvereinfachungen ohne Auftrag“ | besitzstand: „#audit/#log“",
+   "ui_bezug": "stark",
+   "kategorie": "gewinnt_bedeutung",
+   "nebenkategorien": [
+    "ausserhalb_ui"
+   ],
+   "begruendung": "Gegenreview .275 §9.6 stellt fest: Das geplante einheitliche propose() gibt es nicht. Vier Einstiegsfunktionen prüfen fast dasselbe, mit unterschiedlichen Sperrtexten. Für weitere Flächen (UI-I1 bis UI-I8) lohne sich ein Verzeichnis je Aktion (Art, Bestätigung, Sperrgründe).\n\nEine umfassende Spieloberfläche vervielfacht die Einstiege: Aktionsleiste, Schnellleiste, Kontextmenü auf Stichworten, Szenenspalte, Kampfbühne, Reiseplan im Atlas, Handelsfenster, Bücher und Befehlspalette. Ohne gemeinsames Verzeichnis entstünden je Fläche eigene Prüfketten und Sperrtexte. Die „eine Sendetür“, die laut Gegenreview §7 getragen hat, würde ausgehöhlt. Aus einer Architekturvereinfachung wird damit eine Voraussetzung.\n\nDer Turn-Inspector existiert als #audit. Laut src/commands.js:41 zeigt er Würfe, abgelehnte Berichte und Korrekturen des letzten Zugs; seit .281 auch die Integrität des Kampagnenprotokolls (commands.js:406). In einem Rahmen wird er zu einem Protokollbuch. Bei Overlay oder eigenem Client wird er für die Fehlersuche wichtiger, etwa um die Phasen nach FP-03 zu unterscheiden.\n\nPhase-1-Zuordnung: keine (GPT §5: fehlt). Der Rest „Architekturvereinfachungen ohne Auftrag“ bleibt bestehen; es gibt keinen Auftrag.",
+   "gpt_status": "neue_studie",
+   "phase1_ux": [
+    "UX-20",
+    "UX-23",
+    "UX-24",
+    "UX-25",
+    "UX-33",
+    "UX-90",
+    "UX-114"
+   ],
+   "neues_bedienkonzept": "Ein Aktionsverzeichnis ist die einzige Quelle aller Bedienflächen. Je Aktion enthält es:\n- id\n- Sendeart: sofort, Entwurf, System oder Bestätigung\n- zulässige Ziele\n- Sperrgrund, aus den vorhandenen Prüfungen übernommen\n- Vorschau aus festen Regeln\n- Ikone und Tastenkürzel\n\nJede Fläche zeigt nur einen Ausschnitt davon:\n- Aktionsleiste: höchstens 6–8 Einträge je Bühnenmodus.\n- Kontextmenü: Aktionen, deren Ziel die angeklickte Person, der Ort oder das Ding ist.\n- Schnellleiste 1–8: vom Spieler belegte Verweise auf Verzeichniseinträge.\n- Befehlspalette (Strg+K): unscharfe Suche über das ganze Verzeichnis; gesperrte Einträge stehen sichtbar mit Grund da.\n\nDer Turn-Inspector wird zum Buch „Protokoll“. Je Zug zeigt er:\n- die Phasen Eingabe/Planung → gebuchte Mechanik → Erzählung → Weltabgleich → gespeichert,\n- die gebuchten Ereignisse und Ablehnungen im Klartext,\n- Würfe zum Aufklappen.\nDie Inhalte stammen aus #audit, #combat und #log. Ein Entwicklermodus mit Rohdaten ist getrennt, deutlich markiert und im Spiel nie standardmäßig offen.",
+   "prototyp_situation": "Gildenhalle Alderwatch mit zwei aktiven Aufträgen, einer davon abgabebereit (READY).\n\nAblauf:\n1. Der Spieler drückt Strg+K und tippt „abg“.\n2. Die Palette zeigt „Auftrag abgeben: Wolfsplage“ mit Sendeart sofort und den zweiten Auftrag grau mit dem Grund aus der vorhandenen Prüfung.\n3. Ein Rechtsklick auf die Wirtin zeigt aus demselben Verzeichnis „Ansprechen ✎ / Handeln / Geben…“.\n4. Geprüft wird, dass Aktionsleiste, Kontextmenü und Palette identische Sperrtexte zeigen.\n5. Danach öffnet er das Protokollbuch. Der letzte Zug zeigt „Engine ✓ · Erzählung ✓ · Weltabgleich ✓“ und eine gebuchte Ablehnung im Klartext. Mit einem Klick klappt er die Würfe auf.",
+   "architektur_hinweis": "Das Verzeichnis erfindet keine Prüflogik. Es bündelt die vorhandenen Prüfungen:\n- validateActionSelection (src/action_input.js)\n- adminBlocked (src/v4/native_actions.js:51)\n- actionStatusView (src/action_status.js)\nJede Aktion endet in der einen Sendestrecke des Composers.\n\nDas Verzeichnis ist eine reine Funktion (state, content) → Liste und unabhängig von ST, damit es in Overlay und Client wandern kann (UX-114). Nur das Brückenmodul kennt ST. Der Inspector liest Records und schreibt nie. Der Entwicklermodus ist keine Spieleransicht (FP-01).",
+   "alte_einschraenkung": "Die vier Einstiegsfunktionen entstanden durch den schrittweisen Ausbau einzelner Panels im ST-Hub (Gegenreview .275 §7 Nr. 7). Das ist keine harte ST-Grenze, sondern eine Folge des Panelzuschnitts von Layout A.",
+   "belege": "- Register UI-23: titel, status, besitzstand „#audit/#log“, rest, belege.\n- recherche/AVERETH_275_FABLE_UNABHAENGIGER_MASTERPLAN_GEGENREVIEW.md §7 Nr. 7, §9.6\n- avereth-engine/src/commands.js:41 (#audit-Hilfetext), :406\n- Masterplan §5.3 (eine Funktion für alle Panels)\n- GPT-Review §5 (UI-23 fehlt in F.1)\n- Phase-1-Bericht C.3 (UX-20 bis UX-25), C.12 (UX-114)"
+  },
+  {
+   "id": "UI-24",
+   "titel": "Weitere typisierte Aktionen: Kampf als Vorrang-Panel (F3 b), Untersuchen, Suche, Verkauf, Registrierung, Engine-Angebote, Popup-Dialog",
+   "status_register": "status: nicht umgesetzt | entscheidung: zurückgestellt (durch: Nutzer; Hinweis: „F3 b: erst nach M2-Test bzw. bei Bedarf“) | rest: „Katalogvorschläge ohne Umsetzung; „Untersuchen“ erst bei Bedarf“ | leitplanke: „keine Typisierung sozialer Handlungen, keine Spielerwürfe per Knopf“",
+   "ui_bezug": "kern",
+   "kategorie": "ersetzen_durch_neues_konzept",
+   "nebenkategorien": [
+    "gewinnt_bedeutung",
+    "einfacher_mit_neuer_ui"
+   ],
+   "begruendung": "Der Eintrag bündelt drei Teile.\n\n(a) F3 b, Kampf als Vorrang-Panel. In Layout A war das die Frage „Kampfsteuerung in der Nachricht oder im Aktionsbereich?“ (Entscheidungsvorlage F3). In einem Rahmen mit dynamischer Hauptbühne lautet sie anders: Die Kampfbühne ist die einzige Kampfsteuerung, und die Kampfnachricht wird zum Protokoll. Das ist ein anderes Konzept und verlangt eine Neubewertung von F3 (Phase 1 B.3, OE-2, X2; GPT §2: „keine parallele Kampfsteuerung“).\n\n(b) Weitere typisierte Aktionen. Sie bekommen in der neuen UI natürliche Orte:\n- Untersuchen und Suche als Kontextaktion auf Stichwort, Szenenmerkmal oder Hotspot. Sie bleiben Entwurf (Typ C), weil approach und stat eine Deutung der Absicht sind (Aktionskatalog §3.5).\n- Verkauf und Engine-Angebote (Torgebühr, Registrierung, Gildenfibeln) im Handels- bzw. Gildenmodus der Bühne (Aktionskatalog §3.4).\n\n(c) Der Popup-Dialog wird in einer Vollbildfläche durch Buchseiten und Modale des Rahmens ersetzt. Das ST-Popup (UX-110) gilt nur für Stufe A+.\n\nDie Leitplanke bleibt: Freie soziale Handlungen werden nicht typisiert (Aktionskatalog §4), und Spielerwürfe per Knopf bleiben verworfen (ENT-17).\n\nPhase-1-Zuordnung (UX-23, UX-30): Sie passt für Untersuchen und Kampf, ist aber unvollständig. Für Verkauf, Engine-Angebote und Registrierung fehlen UX-72 und UX-73, für den Popup-Dialog UX-110.",
+   "gpt_status": "bereits_enthalten",
+   "phase1_ux": [
+    "UX-23",
+    "UX-30",
+    "UX-31",
+    "UX-37",
+    "UX-72",
+    "UX-73",
+    "UX-110",
+    "UX-20"
+   ],
+   "neues_bedienkonzept": "Kampf: Bucht die Engine einen Kampfbeginn, wechselt die Hauptbühne in den Modus Kampf. Sie zeigt:\n- einen Bandboden ENGAGED/SHORT/MEDIUM/LONG mit Figuren als Archetyp-Silhouetten nach der Spielerbezeichnung,\n- die Initiativleiste,\n- Skillkarten mit ehrlicher Vorschau: Reichweite ✓/✗, Kosten, Rest-MP/STA, Wirkung „erst nach Engine-Buchung“,\n- einen zweiten Slot für Bewegung oder Nebenaktion,\n- „Aktion senden“.\nEin Klick auf eine Figur wählt das Ziel. Eine Figur außer Reichweite zeigt den Grund („MEDIUM – erst näher“). Die Kampfnachricht im Verlauf enthält danach nur das gebuchte Rundenprotokoll ohne Knöpfe: eine Steuerung an einem Ort.\n\nAußerhalb des Kampfes:\n- Kontextmenü auf Personen, Orten und Merkmalen: Untersuchen ✎ und Suchen ✎ als Entwurf mit eindeutiger Feature-ID.\n- Bühnenmodus Handel mit „Verkaufen“ über den vorhandenen Auswahltyp trade.accept.\n- Engine-Angebote (Torgebühr, Registrierung, Fibeln) als bestätigungspflichtige Angebotskarten.\n- Bühnenmodus Gildenbrett mit Registrierung.\n\nDialoge werden zu modalen Buchseiten im Rahmen.",
+   "prototyp_situation": "Fixturewerte sind markiert.\n\nAusgangslage: Dungeon Old Crown, Ebene 1. Wolf A steht ENGAGED, Wolf B MEDIUM, Begleiterin Mira SHORT.\n\nAblauf:\n1. Beim gebuchten Kampfbeginn wechselt die Bühne in den Kampfmodus.\n2. Der Spieler wählt die Skillkarte „Heavy Slash“. Wolf A leuchtet, Wolf B ist gedimmt mit „MEDIUM – außer Reichweite“.\n3. Er wählt „Näher gehen“ im Nebenslot und Ziel Wolf B. Die Vorschau zeigt Kosten aus den Fixturewerten.\n4. Er sendet. Die Nachricht im Chat zeigt nur das Protokoll. Ein zweiter Klick auf eine alte Kampfnachricht bewirkt nichts.\n\nVariante: Am Stadttor erscheint die Torgebühr (offer.gate.*) als Angebotskarte mit „Bezahlen (Bestätigung)“.",
+   "architektur_hinweis": "F3 bleibt bis zur Nutzerentscheidung in Kraft (GPT §2).\n\nDie Kampfbühne nutzt nur die vorhandenen Auswahltypen (phase, attack, skill, move, flee, surrender, sidestep; Aktionskatalog §2) und das Kampflinienmodell (src/ui/model/combat_line.js). Es gibt keine zweite Kampfsimulation, und P03 bleibt getrennt (FP-04).\n\nFür Engine-Angebote ist im Aktionskatalog §3.4 noch „[offen]“, ob tradeDraft Angebote ohne anwesenden Händler zulässt. Das ist vor dem Bau zu klären. „Untersuchen“ ohne Wurf wäre direkt typisierbar, ist aber laut Registerrest „erst bei Bedarf“ vorgesehen.",
+   "alte_einschraenkung": "- F3 und „keine zweite Kampfsteuerung im Aktionsbereich“ bestehen wegen Layout A (Masterplan §3a, §6.4).\n- In .mes_text eingefügte Bedienflächen werden bei Bearbeiten, Swipe und Übersetzen überschrieben (Phase 1 F.3).\n- Der Popup-Dialog war als ST-Popup gedacht.",
+   "belege": "- Register UI-24: titel, entscheidung, rest, leitplanke, belege.\n- recherche/AVERETH_UI3_AKTIONSKATALOG.md §2, §3.4, §3.5, §4\n- recherche/AVERETH_UI_ENTSCHEIDUNGSVORLAGE_OFFENE_FRAGEN.md F3\n- Masterplan §3a F3, §6.4\n- Register ENT-17 (Spielerwürfe per Knopf verworfen)\n- Phase-1-Bericht B.3, E.3 OE-2, F.1 (UI-24 → UX-23, UX-30)\n- GPT-Review §2, §3, FP-04"
+  },
+  {
+   "id": "UI-25",
+   "titel": "Zielknöpfe bei mehrdeutigem Ziel",
+   "status_register": "status: nicht umgesetzt | entscheidung: vorgeschlagen (durch: Reviewer (.262); Hinweis: leer) | rest: „Rückfrage direkt mit Zielknöpfen beantworten, auch vor Kampfbeginn“ | leitplanke: „kein automatischer Angriff auf den „nächsten“ Gegner“",
+   "ui_bezug": "stark",
+   "kategorie": "einfacher_mit_neuer_ui",
+   "nebenkategorien": [
+    "form_ueberholt",
+    "gewinnt_bedeutung"
+   ],
+   "begruendung": "Die Engine liefert die Rückfrage strukturiert:\n- Der Planner erzeugt intent.kind 'ambiguous_target' mit candidates (src/v4/planner.js:1375–1376).\n- Der Record trägt target_question (src/v4/runtime.js:598).\n\nCodebefund am Stand .289 (Registerstatus prüfen): Seit Commit fc686cc0 (28.11.2026, „… actionable target clarification“) gibt es bereits Zielknöpfe in der Antwort-HUD:\n- hud.js:371 targetChoices\n- runtime.js:1161\n- action_composer.js:677–685\nEin Klick legt die alte Eingabe plus „(Target: Bezeichnung, ID.)“ als Text in die Eingabe; nichts wird gesendet. Der Registerstatus „nicht umgesetzt“ wirkt deshalb veraltet oder meint den engeren Teil „direkt beantworten, auch vor Kampfbeginn“. Das muss bei der Auswertung geklärt werden. Das Register wird hier nicht geändert.\n\nDie heutige Form hängt an der ST-Nachricht: Knöpfe in der Antwort und ein wiederverwendeter Spielersatz. Auf einer Bühne mit Figuren ist die Antwort auf die Rückfrage ein Klick auf eine der leuchtenden Kandidatenfiguren. Weil die Bühne immer da ist, gibt es auch vor Kampfbeginn eine Fläche dafür. Die Lücke „noch keine Kampfnachricht“ beschreibt der Kommentar in people.js:44–46.\n\nPhase-1-Zuordnung (UX-23, UX-26): Sie passt nur teilweise. GPT §5 sagt: „UI-25 ist echte mehrdeutige Zielauswahl, nicht lediglich Autocomplete.“ UX-26 (@-Vervollständigung) ist keine Abdeckung.",
+   "gpt_status": "neue_studie",
+   "phase1_ux": [
+    "UX-23",
+    "UX-26",
+    "UX-30",
+    "UX-52"
+   ],
+   "neues_bedienkonzept": "Die Zielrückfrage wird zu einem Zustand der Bühne. Trägt der letzte Record target_question, zeigt die Hauptbühne einen Hinweisstreifen „Welches Ziel? Wähle eine Figur.“ Das gilt im Kampfmodus und im Erzählmodus mit Figurenreihe.\n\n- Nur Kandidaten sind anklickbar. Sie tragen ihre Spielerbezeichnung (sceneHandle, z. B. „Untoter B“); alle anderen sind gedimmt.\n- Der Klick erzeugt eine typisierte Auswahl (attack bzw. skill mit Ziel-ID) als Entwurf mit sichtbarer Sendeart. Der ursprünglich genannte Skill bleibt vorbelegt.\n- Tastatur: Ziffern 1–n wählen den Kandidaten, Esc verwirft.\n- Es gibt keinen Vorschlag „nächster Gegner“ und keine Auswahl nach Zeitablauf.\n\nAußerhalb des Kampfes gilt dasselbe Muster für „Ansprechen“ bei mehreren möglichen Personen. Es nutzt das vorhandene Entwurfsmuster talkDraft „(Target: label, id.)“ aus people.js.",
+   "prototyp_situation": "Ausgangslage: Wildnis bei Thornheart, kurz vor Kampfbeginn. Drei Untote sind in Sicht (A, B, C).\n\nAblauf:\n1. Der Spieler tippt „I strike the nearest undead“. Das ist der A/B-Fall „nächster Untoter“ aus .262 §10.\n2. Die Antwort trägt target_question [A, B].\n3. Die Bühne zeigt drei Figuren: A und B pulsieren, C ist gedimmt.\n4. Er klickt B. Der Entwurf „Heavy Slash → Untoter B“ steht im Eingabebereich, und er sendet.\n\nKontrollen:\n- Nach 30 s ohne Klick passiert nichts.\n- Ein Kandidat, der inzwischen tot oder nicht mehr anwesend ist, ist nicht anklickbar. targetChoices filtert das heute schon (hud.js:372).",
+   "architektur_hinweis": "Die UI liest target_question und berechnet keine eigenen Kandidaten; eine zweite Mechanik entsteht so nicht. Ein Klick erzeugt einen vorhandenen Auswahltyp, und beim Senden läuft validateActionSelection.\n\nVor Kampfbeginn ist zu prüfen, ob „Kampf beginnen“ (people.js attackTargetHere) und target_question dieselbe Kandidatenmenge liefern. Kandidaten sind nur wahrgenommene, anwesende Personen (FP-01).\n\nDie heutige Lösung über Text („(Target: …)“ und erneute Planung) kann im neuen Rahmen durch eine typisierte Auswahl ersetzt werden. Das spart einen Planner-Aufruf.",
+   "alte_einschraenkung": "Zielknöpfe gibt es nur als HUD-Markup in der Antwortnachricht. Der Klick baut den alten Spielersatz in die ST-Eingabe zurück (action_composer.js:682) und bedient nur die letzte Nachricht (chat.length === index + 2). F3 hält die übrige Zielwahl in der letzten Kampfnachricht.",
+   "belege": "- Register UI-25: titel, status, entscheidung, rest, leitplanke, belege (.262 §10, .245).\n- recherche/AVERETH_262_CLAUDE_E_BALANCE_VERTIEFUNG_UND_ENTSCHEIDUNGSVORLAGE.md §10\n- avereth-engine/src/v4/planner.js:1375–1376\n- avereth-engine/src/v4/runtime.js:598, :1161\n- avereth-engine/src/hud.js:371–375\n- avereth-engine/src/action_composer.js:677–685\n- avereth-engine/src/display.js:104\n- avereth-engine/src/ui/model/people.js:44–46\n- git fc686cc0 (28.11.2026)\n- Phase-1-Bericht F.1 (UI-25 → UX-23, UX-26)\n- GPT-Review §5"
+  },
+  {
+   "id": "UI-26",
+   "titel": "E-HUD: Gefahrenzeile, Rangaufstiegshinweis, Begleiterrang",
+   "status_register": "status: teilweise | entscheidung: beschlossen (durch: Nutzer; Hinweis: „.263“) | besitzstand: „.263 Gefahren-/Skill-/Ausrüstungsanzeigen“ | rest: „Hinweis „F-Gegner nur halbe XP“; Rangaufstiegshinweis (halbe XP) und Begleiterrang nicht belegt“",
+   "ui_bezug": "stark",
+   "kategorie": "einfacher_mit_neuer_ui",
+   "nebenkategorien": [
+    "gewinnt_bedeutung"
+   ],
+   "begruendung": "Die Daten für den Rest liegen vor.\n- Halbe XP: content/rules.json xp.rank_gap mit \"-1\": 0.5. Ein Gegner einen Rang unter Alaric gibt halbe XP. Das ist eine feste Regel, die nach der Wahrheitsregel „Quelle oder nichts“ angezeigt werden darf.\n- Rangaufstiegshinweis: Die Meldung „POWER RANK E — …“ existiert (display.js, eingeführt mit fc686cc0), nennt die halbe XP aber nicht.\n- Gefahrenzeile: „Known danger“ steht als Zeile im alten Welt-HUD (src/hud.js:161, Gebietsstufen).\n- Begleiterrang: Er steht im Text von partyView („L… · Rank …“, src/party.js:635; ebenfalls seit fc686cc0). Der Registerteil „Begleiterrang nicht belegt“ ist deshalb mit dem Code abzugleichen.\n\nHeute verteilen sich diese Angaben auf das gespeicherte Welt-HUD (F4) und Partytext. Im Rahmen hat jede einen festen Ort: Partyporträts, Ortskarte im Atlas, Gegnerplakette und Rangzeremonie. Weil der Spieler auf „L15/E“ hinspielt (Phase 1 A.2 Nr. 3), gewinnen der Rang- und der XP-Hinweis an Gewicht.\n\nPhase-1-Zuordnung (UX-05, UX-60): Sie deckt nur den Rangaufstiegshinweis. GPT §5 verlangt, Gefahrenzeile und Begleiterrang gezielt zu prüfen.",
+   "gpt_status": "neue_studie",
+   "phase1_ux": [
+    "UX-05",
+    "UX-60",
+    "UX-66",
+    "UX-35",
+    "UX-41",
+    "UX-42"
+   ],
+   "neues_bedienkonzept": "Drei feste Orte im Rahmen:\n\n(1) Partyporträts in der Charakterspalte tragen Rangsiegel und Stufe („Mira · L12 · F“). Bei Abwesenheit sind sie gedimmt und zeigen „zuletzt gesehen …“ aus lastSeen.\n\n(2) Gefahr: Ortskarte und Reiseplan im Atlas zeigen „Bekannte Gefahr: L18–21“ nur bei einem bekannten Gebiet. Die Quelle ist dieselbe wie bei „Known danger“. Unbekannt heißt: keine Zeile und kein „???“.\n\n(3) XP-Hinweis:\n- An der Gegnerplakette der Kampfbühne erscheint ein kleines Siegel „½ XP“, wenn der sichtbare Rangbuchstabe des Gegners einen Rang unter Alaric liegt. Der Tooltip zeigt die Regel aus rules.json.\n- In der Rangzeremonie E steht die Zeile „Ab jetzt geben F-Gegner halbe XP (Regel)“.\n- Im Charakterbuch gibt es dauerhaft „Regeln deines Rangs“.",
+   "prototyp_situation": "Ausgangslage: Alaric erreicht Rang E. Das ist eine markierte Fixture, weil User30 auf L13/F endete (FP-05).\n\nAblauf:\n1. Die Zeremonie zeigt Siegel E und die Zeile zur halben XP.\n2. Es folgt ein Kampf gegen „Wolf F“. Die Plakette trägt „½ XP“.\n3. Begleiterin Mira steht in der Partyspalte mit „L12 · F“.\n4. Im Atlas zeigt das besuchte Gebiet „Bekannte Gefahr: L18–21“ (Beispiel aus .262 §10). Ein nur gehörtes Gebiet zeigt keine Gefahrenzeile.",
+   "architektur_hinweis": "Die UI zeigt nur den Regelfaktor aus rules.json und rechnet keine XP-Summe nach; eine zweite Berechnung entsteht nicht.\n\nDer Begleiterrang stammt aus sheet bzw. lastSeen.sheet wie in partyView. Für den Rahmen braucht es dafür eine strukturierte Modellfunktion statt des zusammengesetzten Textes.\n\nDie Gefahr kommt nur aus bekannten Gebietsdaten, geprüft mit der Geheimhaltungsprobe nach Masterplan §9: Verborgenes ändern, Anzeige muss gleich bleiben.\n\nDer Rangbuchstabe des Gegners muss für den Spieler schon heute sichtbar sein. Das ist er: Die Nutzertestbelege nennen Ziele wie „Wild Boar F“ (D1–D7-Bericht).",
+   "alte_einschraenkung": "- Die Gefahrenzeile lebt im gespeicherten Welt-HUD unter jeder Antwort (hud.js; F4).\n- Der Begleiterrang steht nur als Text im Party-Panel bzw. bei #party, weil die Statusleiste eine Zeile hat (Masterplan §6.4).",
+   "belege": "- Register UI-26: titel, status, entscheidung, besitzstand, rest, belege.\n- avereth-engine/content/rules.json (xp.rank_gap \"-1\": 0.5)\n- avereth-engine/src/party.js:635\n- avereth-engine/src/hud.js:161\n- git fc686cc0 (display.js POWER RANK E, party.js Rank)\n- recherche/AVERETH_262_CLAUDE_E_BALANCE_VERTIEFUNG_UND_ENTSCHEIDUNGSVORLAGE.md §10\n- recherche/AVERETH_NUTZERTEST_D1_D7_ENTSCHEIDUNGEN.md (D6-Belege mit „Wild Boar F“)\n- Phase-1-Bericht F.1 (UI-26 → UX-05, UX-60)\n- GPT-Review §5, FP-05"
+  },
+  {
+   "id": "UI-27",
+   "titel": "Gröbere Orts- und Dungeonanzeige (Schalter/Nischen als Szenendetail)",
+   "status_register": "status: nicht umgesetzt | entscheidung: zurückgestellt (durch: Reviewer (Analyse .200); Hinweis: „kein Orts-/Dungeonumbau“) | rest: leer",
+   "ui_bezug": "mittel",
+   "kategorie": "ersetzen_durch_neues_konzept",
+   "nebenkategorien": [
+    "ausserhalb_ui"
+   ],
+   "begruendung": "Der HIS-Bericht §4 (IK-A04) führt die Idee als „Gröbere Orts- und Dungeonanzeige (Schalter/Nischen als Szenendetail, Abschnitte zusammenfassen, vereinfachtes Ortsmodell als Reserve)“. Sie ist zurückgestellt mit dem Vermerk „Nur bei Spielbefund“; der Registerhinweis lautet „kein Orts-/Dungeonumbau“.\n\nDer Anzeigeteil lässt sich in einer neuen Oberfläche ohne Modellumbau als semantischer Zoom lösen:\n- Atlas: Welt › Reich › Stadt › Ort.\n- Dungeonkarte: Ebene › Abschnitt › Raum.\n- Schalter und Nischen sind keine Kartenknoten, sondern Szenendetails der Bühne. Nur nicht verborgene Merkmale (featuresAt, Aktionskatalog §3.5) erscheinen unter „Bemerkenswert hier“.\n\nDamit entfällt der Anlass, die Datenebene zu vergröbern, um eine übersichtliche Anzeige zu erhalten. Der Modellteil „vereinfachtes Ortsmodell“ bleibt Engine und liegt außerhalb der UI.\n\nPhase-1-Zuordnung: keine. GPT §5 nennt UI-27 ausdrücklich als fehlend.",
+   "gpt_status": "neue_studie",
+   "phase1_ux": [
+    "UX-40",
+    "UX-43",
+    "UX-44",
+    "UX-47"
+   ],
+   "neues_bedienkonzept": "Semantischer Zoom statt gröberer Datenebene.\n\nAtlas: Die Zoomstufe bestimmt die Körnung.\n- Auf Reichsebene sind Städte Knoten mit Zähler („Alderwatch · 7 bekannte Orte“).\n- Auf Stadtebene erscheinen Bezirke und Gebäude.\n- Auf Ortsebene erscheinen Räume.\n\nDungeonkarte:\n- Die Ebenenansicht fasst die bekannten Abschnitte einer Ebene zu einem Band zusammen („Ebene 1 · 4 Abschnitte bekannt“). Eine Gesamtlänge wird nie genannt (Masterplan §6.8: „Nie die Gesamtlänge einer Ebene“).\n- Ein Klick zoomt auf die Abschnittskette mit Standort, Abstieg und Siegel.\n\nSchalter, Hebel, Nischen und Türen erscheinen nicht als Knoten. Sie stehen in der Szenenspalte unter „Bemerkenswert hier“ mit Kontextaktion (Untersuchen ✎).\n\nBedienung: Mausrad oder +/−; die Zoomstufe wird je Modus lokal gemerkt.",
+   "prototyp_situation": "Ausgangslage: Living Dungeon mit drei bekannten Ebenen. Alaric steht auf Ebene 2 in Abschnitt 5 (gefilterter echter Spielstand bzw. markierte Fixture).\n\nAblauf:\n1. Die Karte öffnet in der Ebenenansicht: drei Bänder, die eigene Ebene ist markiert.\n2. Zoom auf Ebene 2 zeigt die Abschnittskette mit Standort.\n3. In Abschnitt 5 ist ein rostiger Hebel bekannt. Er steht nicht auf der Karte, sondern unter „Bemerkenswert“ in der Szenenspalte mit „Untersuchen ✎“.\n\nZum Vergleich läuft dieselbe Zoombedienung in der Stadt Alderwatch: Reich → Stadt → Marktplatz.\n\nKontrolle: Ein verborgener Abschnitt oder Weg ändert die Anzeige nicht.",
+   "architektur_hinweis": "Es geht nur um Anzeigeaggregation über die vorhandenen Modelle:\n- src/ui/model/dungeon_map.js\n- src/v4/domain.js (parent, childrenOf :658)\n- featuresAt (nur nicht verborgen)\nOrts-IDs und Ortsmodell bleiben unverändert. Die Zoomstufe ist lokaler UI-Zustand. Die Lesegrenze von src/ui (Masterplan §5.2) gilt weiter.",
+   "alte_einschraenkung": "Die Dungeonkarte im 553-px-Panel zwang zu gekürzten Namen und abgeschnittenen Räumen (Gegenreview .275 C13). Mit einer Vollfläche und Zoom entfällt der Platzdruck, der eine gröbere Anzeige nahelegt. Ob IK-A04 ursprünglich auch aus Platzgründen entstand, ist im gelesenen Material nicht belegt.",
+   "belege": "- Register UI-27: titel, status, entscheidung, rest (leer), aliase HIS:IK-A04, belege.\n- recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md §4 (IK-A04)\n- recherche/AVERETH_UI3_AKTIONSKATALOG.md §3.5\n- Masterplan §6.8\n- Gegenreview .275 C13\n- avereth-engine/src/v4/domain.js:658\n- GPT-Review §5 (UI-27 fehlt)"
+  },
+  {
+   "id": "UI-28",
+   "titel": "Dunkler, geringfügig durchscheinender Chathintergrund",
+   "status_register": "status: nicht umgesetzt | entscheidung: gewünscht (durch: Nutzer (spontanes Feedback User23, 02.12.2026); Hinweis: „Konkreter Transparenzwert und Umsetzung offen; zuerst bestehende ST-Theme-Einstellungen prüfen, kein Engine-CSS-Auftrag.“) | rest: „Gewünschte dunkle Lesefläche mit nur leicht durchscheinenden Hintergrundfarben abstimmen bzw. vorhandene Theme-Einstellung nutzen.“ | bedingung: „Lesbarkeit erhalten; bestehende SillyTavern-Themesteuerung zuerst nutzen.“ | leitplanke: „Rein kosmetisch; keine Änderung von Spielzustand oder Modellkontext.“",
+   "ui_bezug": "stark",
+   "kategorie": "automatisch_erfuellt",
+   "nebenkategorien": [
+    "gewinnt_bedeutung"
+   ],
+   "begruendung": "Der Spielerwunsch lautet: „Dunkler Chat, minimal durchsichtig, nur etwas Farbe aus dem neuen Hintergrundbild“.\n\nIn einem Rahmen, in dem das Hintergrundbild die Bühne ist, liegt über dem Bild eine von Avereth gestaltete, dunkle, leicht durchscheinende Erzählfläche. Das ist genau dieses Wunschbild (Phase 1 Vision E, Marke 2; UX-16). Die Einschränkung „zuerst ST-Theme, kein Engine-CSS-Auftrag“ besteht nur, weil heute ST die Chatfläche besitzt.\n\nZugleich gewinnt die Bedingung „Lesbarkeit erhalten“ an Bedeutung. Größere Bühnenbilder, Figuren und Wetterüberlagerungen hinter dem Text verlangen eine echte Kontrastsicherung.\n\nDie Leitplanke „rein kosmetisch“ bleibt vollständig erfüllt.\n\nPhase-1-Zuordnung (UX-16, „direkt umsetzbar“): Sie passt; GPT §3 bestätigt den „dunklen durchscheinenden Chat“.",
+   "gpt_status": "bereits_enthalten",
+   "phase1_ux": [
+    "UX-16",
+    "UX-14",
+    "UX-46"
+   ],
+   "neues_bedienkonzept": "Die Erzählfläche ist „dunkles Glas“ über der Bühne.\n- Grundfarbe aus dem warmdunklen D2-Token, Deckkraft standardmäßig etwa 85–90 %, leichte Unschärfe des Bühnenbilds dahinter. Die Bildfarbe tritt nur als schwacher Farbstich und an den Rändern durch.\n- Im Darstellungsbuch gibt es einen Regler „Durchsicht“ (0–25 %).\n- Kontrastwächter: Fällt der Kontrast zwischen Text und gemittelter Bildhelligkeit hinter der Fläche unter 4,5:1, erhöht die Fläche ihre Deckkraft selbst.\n- Je Bühnenmodus gilt ein eigener Standard: Erzählung durchlässiger, Kampf und Atlas mit fast deckender Textfläche.\n\nIn Stufe A+, also weiter in der ST-Spalte, bleibt der im Register genannte Weg über die ST-Theme-Einstellungen.",
+   "prototyp_situation": "Drei Bühnenbilder nacheinander, jeweils mit demselben Erzähltext von etwa 300 Wörtern:\n1. heller Marktplatz am Mittag,\n2. Taverne am Abend,\n3. Dungeon bei Nacht.\n\nDer Spieler stellt die Durchsicht auf 0, 10 und 20 % und beurteilt Lesbarkeit und Stimmung. Kontrolle: Beim hellen Markt greift der Kontrastwächter sichtbar ein.",
+   "architektur_hinweis": "Die Änderung ist reines CSS bzw. reine Ansicht. Die Einstellung wird lokal je Gerät gespeichert, wie die Audioeinstellungen (localStorage). Es gibt keinen Einfluss auf Prompt oder Zustand.\n\nDie Kontrastmessung läuft im Client über das geladene Bild (Pixelauswertung), ohne Netz. Im Overlay gehört die Fläche Avereth. Das ST-Theme bleibt unberührt; analog zur IMM-Leitplanke werden keine fremden ST-Einstellungen geändert.",
+   "alte_einschraenkung": "Die Hinweise „zuerst bestehende ST-Theme-Einstellungen prüfen, kein Engine-CSS-Auftrag“ und „bestehende SillyTavern-Themesteuerung zuerst nutzen“ gelten nur, solange ST die Chatfläche rendert.",
+   "belege": "- Register UI-28: titel, status, entscheidung, rest, beobachtung, bedingung, leitplanke, spielerwunsch, siehe UI-19/UI-I7.\n- testrun_10b/user-20261202-141141-283/USER_FEEDBACK_REVIEW.md Z. 11\n- Phase-1-Bericht B.5 (Vision E, Marke 2), C.2 (UX-14, UX-16), F.1\n- GPT-Review §3"
+  },
+  {
+   "id": "UI-29",
+   "titel": "Verständliche Meldung bei Bindungsfehlern zwischen HUD-Auswahl und Worten (HUD-B09)",
+   "status_register": "status: teilweise | entscheidung: beschlossen (durch: Nutzer (Auftrag „Designvereinfachungen, nutzerorientierter OpenRouter-Naturtest und experimentelle Weiterentwicklung“, 10.12.2026; D6); Hinweis: „ENT-433 (D6, Variante C); umgesetzt nur im Experimentstand, keine Produktübernahme. Zuvor Reviewer-Vorschlag aus dem Mechanik-Naturtest.“) | rest: „Übernahme in einen regulären Stand (nicht beschlossen; A0 `851f6278` unverändert); HUD-Grundregeln (UI-30).“",
+   "ui_bezug": "mittel",
+   "kategorie": "einfacher_mit_neuer_ui",
+   "nebenkategorien": [
+    "unveraendert_relevant",
+    "ausserhalb_ui"
+   ],
+   "begruendung": "Die Regel nach ENT-433 gilt für jede Oberfläche unverändert: Bei einem echten Widerspruch entscheidet die Engine nicht selbst, und Rollenspieltext neben einer Aktion bleibt erlaubt. Die Meldung erzeugt die Engine (action_input.js hudConflict :647, reconcileHudPlan :686).\n\nDie neue UI ändert die Darstellung an zwei Stellen:\n(1) Vorbeugung. Auswahl und Text stehen im Eingabebereich sichtbar getrennt, und der Textmodus ist dauerhaft sichtbar. Im Modus „Text ist nur Rollenspiel“ gibt es keinen Planner-Aufruf (Masterplan §5.3) und damit keinen Konflikt.\n(2) Die Korrekturwege werden zu Knöpfen statt Lesetext.\n\nLaut Registerbeobachtung wurden im Nutzertest 8 echte Widersprüche richtig abgelehnt, bei 0 Fehlbuchungen. Erklärungslücken führten zu HUD-18 und HUD-19. Eine strukturierte Konfliktkarte mit Auswahl, Zitat und abweichendem Planschritt zielt genau auf diese Lücke.\n\nDer Rest „Übernahme in einen regulären Stand“ ist ein Prozessschritt und liegt außerhalb der UI.\n\nPhase-1-Zuordnung (UX-10): Sie passt nur teilweise. UX-10 ändert, wie die HUD-Handlung im Chat erscheint, nicht die Konfliktmeldung. Besser passen zusätzlich UX-13 (Ergebniszeile mit Folgeentscheidung), UX-21 und UX-27.",
+   "gpt_status": "bereits_enthalten",
+   "phase1_ux": [
+    "UX-10",
+    "UX-13",
+    "UX-21",
+    "UX-27"
+   ],
+   "neues_bedienkonzept": "Wird ein Zug mit hud_conflict abgelehnt, erscheint statt einer Systemzeile im Chat eine Konfliktkarte direkt über der Eingabe. Sie zeigt:\n- links „Gewählt: Zurückweichen“ als Handlungsmarke,\n- rechts „Dein Text: ‚i stab at the glassy body…‘“ als Zitat,\n- in der Mitte den Widerspruch in Spielerbegriffen („zweite Kampfhandlung“),\n- darunter die Korrekturwege aus der Engine-Meldung als Knöpfe: „Nur Auswahl (Text als Rollenspiel)“, „Nur Text (Auswahl entfernen)“, „Aktion + Nebenaktion wählen“.\n\nDie Knöpfe setzen nur Entwurf und Modus und senden nie selbst (D3).\n\nZur Vorbeugung steht die gewählte Aktion als Chip vor dem Textfeld, daneben ein Umschalter „Rollenspiel – ändert nichts / Zusatzhandlung – wird gedeutet“.",
+   "prototyp_situation": "Ausgangslage: Kampf gegen Feral Dog D auf ENGAGED.\n\nAblauf:\n1. Der Spieler wählt auf der Bühne „Zurückweichen“ und tippt „i stab at the glassy body with my dagger“. Das ist der Originalfall P3-R-43002-N8-T1 #29.\n2. Die Ablehnung erscheint als Konfliktkarte.\n3. Er klickt „Nur Text“. Die Auswahl verschwindet, der Text bleibt stehen, und das Senden bleibt sein eigener Schritt.\n\nKontrollfall: Arcane Bolt mit dem Text „easy now, i came all this way“ im Modus Rollenspiel. Es gibt keinen Planner und keine Karte.",
+   "architektur_hinweis": "Die Konfliktdaten werden strukturiert gelesen (code bzw. plan.hud_conflict laut D6-Abschnitt), nicht aus dem Meldungstext geparst. Die Engine bleibt Entscheider; die Karte bietet nur Wege an.\n\nDer Besitzstand gibt es nur im Experimentstand experiment/287-architecture-simplification, und die Übernahme ist nicht beschlossen. Prototypen dürfen also nicht stillschweigend A0 voraussetzen.",
+   "alte_einschraenkung": "Im ST-Chat landen die HUD-Auswahl als generierter Spielersatz in mes und der getippte Text in derselben Nachricht (Phase 1 A.2 Nr. 6). Die Ablehnung erscheint als Systemzeile der Antwort. Ein eigener Eingabebereich in Overlay oder Client kann Auswahl und Text als getrennte, sichtbare Felder führen. Die Bindungsregel selbst bleibt.",
+   "belege": "- Register UI-29: alle Felder, u. a. besitzstand, rest, beobachtung, leitplanke, siehe ENT-426/ENT-433/UI-30.\n- Register ENT-433\n- recherche/AVERETH_NUTZERTEST_D1_D7_ENTSCHEIDUNGEN.md §D6 (Umsetzung, natürliche Belege P3-R-43002-N8-T1 #29, P3-M-43003-N8-T3 #10)\n- avereth-engine/src/action_input.js:647, :686\n- Masterplan §5.3\n- Phase-1-Bericht F.1 (UI-29 → UX-10)"
+  },
+  {
+   "id": "UI-30",
+   "titel": "HUD-Grundregeln nach D6: Nebenaktion plus getippter Angriff, Gesten bei einer HUD-Kapitulation, Einladung und Angriff in einer Nachricht",
+   "status_register": "status: nicht umgesetzt | entscheidung: zurückgestellt (durch: Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor persönlichem Usertest“, 11.12.2026); Hinweis: „ENT-441: nicht Teil der Abschlusskorrektur N9.“) | rest: „Fragen: (1) HUD-Nebenaktion als Hauptauswahl plus getippter Angriff automatisch kombinieren (D6-Variante V3, nicht umgesetzt)? (2) Gesten bei einer HUD-Kapitulation („I drop my knife“) als Rollenspiel statt Gegenleistung? (3) Einladung und Angriff in einer Nachricht trotz „eine Art je Nachricht“?“",
+   "ui_bezug": "mittel",
+   "kategorie": "ausserhalb_ui",
+   "nebenkategorien": [
+    "einfacher_mit_neuer_ui"
+   ],
+   "begruendung": "Alle drei Fragen sind Bindungs- und Spielregeln:\n- (1) wie die Engine eine HUD-Nebenaktion und einen getippten Angriff kombiniert (KAMPF-01: Haupt- und Nebenaktion),\n- (2) ob eine Geste bei der Kapitulation Gegenleistung oder Rollenspiel ist (KAMPF-07),\n- (3) ob „eine Art je Nachricht“ für Einladung plus Angriff durchbrochen wird.\nDie Entscheidung ist ausdrücklich bis nach dem Usertest zurückgestellt (ENT-441, Registerfeld bedingung).\n\nEine neue Oberfläche kann Frage (1) praktisch entschärfen: Die Kampfbühne bietet beide Slots, Nebenaktion und Hauptaktion, per Klick an. Die typisierte Kombination existiert bereits, etwa „Näher gehen → Heavy Slash“ in P3-W-43001-N8 #79. Die Automatik V3 würde dann seltener gebraucht. Die Fragen (2) und (3) bleiben Regelfragen. Die UI darf sie nicht über Knopfkombinationen nebenbei entscheiden.\n\nPhase-1-Zuordnung: keine (GPT §5: fehlt). GPT sieht aber ausdrücklich keinen Bedarf, zurückgestellte Mechaniken deshalb umzusetzen.",
+   "gpt_status": "ausserhalb_ui",
+   "phase1_ux": [
+    "UX-30",
+    "UX-31"
+   ],
+   "neues_bedienkonzept": "Die UI ersetzt die Regelentscheidung nicht, bietet aber einen Zugbaukasten auf der Kampfbühne:\n- Zwei sichtbare Slots: „Bewegung/Nebenaktion“ und „Hauptaktion“.\n- Darunter eine Satzvorschau dessen, was als Auswahl gesendet würde (z. B. „Näher gehen, dann Heavy Slash auf Wolf B“).\n\nBei „Kapitulieren“ trennt die Karte die Gegenleistung (Auswahl: ohne / Angebot) vom Feld „Worte und Gesten“, das im Modus Rollenspiel läuft. Solange UI-30 (2) offen ist, zeigt ein Hinweis, dass Gesten wie „Waffe fallen lassen“ derzeit als Widerspruch gelten können.\n\nFür Einladung plus Angriff bietet die UI keinen kombinierten Knopf.",
+   "prototyp_situation": "Fall 1: Kampf gegen einen Banditen, Alaric hat 20 % HP (Fixture). Der Spieler wählt „Kapitulieren · ohne Gegenleistung“ und schreibt ins Wortfeld „I drop my knife“. Der Prototyp zeigt die Satzvorschau und den Hinweis zur offenen Regel.\n\nFall 2: Statt Nebenaktion im HUD plus getipptem Angriff stellt der Spieler beides per Klick zusammen („Näher gehen“ + „Heavy Slash“). Verglichen wird, wie oft die V3-Frage im Alltag überhaupt noch auftritt.",
+   "architektur_hinweis": "Die UI kombiniert nie selbst Text und Auswahl; eine zweite Mechanik entsteht so nicht. Die Slots erzeugen nur vorhandene Auswahltypen. Über die Regeln entscheidet der Nutzer nach dem Usertest (Registerfeld bedingung). Die Leitplanke nach ENT-433 gilt: Bei echtem Widerspruch entscheidet die Engine nicht selbst.",
+   "alte_einschraenkung": "Dass Auswahl und Freitext gemeinsam in einer ST-Nachricht stehen (generierter Spielersatz in mes, Phase 1 A.2 Nr. 6), begünstigt Mischformen, die Regeln brauchen. „Eine Art je Nachricht“ ist dagegen eine Engine-Regel und keine ST-Grenze.",
+   "belege": "- Register UI-30: titel, status, entscheidung, rest, beobachtung, bedingung, leitplanke, siehe ENT-433/UI-29/KAMPF-07/KAMPF-01/ENT-441.\n- Register ENT-441\n- recherche/AVERETH_NUTZERTEST_D1_D7_ENTSCHEIDUNGEN.md §D6 („Offen beim Nutzer“, P3-W-43001-N8 #79)\n- recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md (über ENT-441)\n- GPT-Review §5"
+  },
+  {
+   "id": "UI-I1",
+   "titel": "Schematische Welt- und Reisekarte",
+   "status_register": "status: nicht umgesetzt | entscheidung: vorgeschlagen (durch: Nutzer (Ideenvorrat 30.11.); Hinweis: „Erweiterungsidee, kein Implementierungsauftrag“) | rest: „Weltkarte bekannter Orte und Verbindungen“ | leitplanke: „keine erfundene Geometrie, keine unbekannten Orte“",
+   "ui_bezug": "kern",
+   "kategorie": "gewinnt_bedeutung",
+   "nebenkategorien": [
+    "einfacher_mit_neuer_ui"
+   ],
+   "begruendung": "Ein Atlas mit Zoomstufen gehört ausdrücklich zum Nutzervorhaben. Das Spielerprofil stützt ihn: Reise- und Ortsfehler beendeten 8 von 19 Tests (Phase 1 A.4). User24 schlug übergeordnete Ziele mit aufklappbaren Unterorten vor, damit bei vielen Wegen mehr Platz bleibt (Registerfeld beobachtung).\n\nDie Daten liegen vor:\n- Ortshierarchie über parent (src/v4/domain.js:8, childrenOf :658)\n- Wissensstand known 'reported'/'visited' mit Tag „gehört“ und „nur durch Bericht bekannt“ (src/v4/travel_options.js:130, :175)\n- Ortsverlauf scene.history (Phase 1 A.3)\n\nHeute gibt es nur eine Liste im Panel. GPT §2 sieht D als großen Atlas und eigenen Modus, nicht als stets sichtbare Hauptansicht.\n\nDie Präzisierungen aus FP-02 gelten:\n- arrivalFloor liefert eine Mindest- bzw. Basiszeit und keine ETA (src/v4/arrival.js:49).\n- Eine Elternbeziehung ist keine Straßenkante.\n- Doppelklick-Autoreise ist kritisch.\n\nPhase-1-Zuordnung (UX-02, UX-40–45): Sie passt.",
+   "gpt_status": "bereits_enthalten",
+   "phase1_ux": [
+    "UX-02",
+    "UX-40",
+    "UX-41",
+    "UX-42",
+    "UX-43",
+    "UX-44",
+    "UX-45"
+   ],
+   "neues_bedienkonzept": "Der Atlas ist ein Bühnenmodus (Taste M) mit vier Zoomstufen: Welt › Reich › Stadt › Ort.\n\nDarstellung:\n- Das Layout wird topologisch aus dem parent-Baum berechnet und trägt den Stempel „Schematisch“.\n- Besuchte Orte sind fest gezeichnet. Nur gehörte Orte sind gestrichelt und nennen ihre Quelle („gehört von Ossen“). Gerüchte ohne Lage stehen am Rand.\n\nOrtskarte beim Anklicken: Art, zuletzt hier, bekannte Personen dort, aktive Aufträge dort, bekannte Gefahr.\n\nReiseplan:\n- „Aufbrechen“ als typisierter go-Zug über dieselbe Zielquelle wie #go (D4).\n- „✎ Als Entwurf“.\n- Die Zeit erscheint nur als „mind. 60 min (Basis)“.\n- Es gibt keine Autoreise per Doppelklick ohne ausdrückliches „Aufbrechen“.\n\nWeitere Bedienung:\n- Suche: Tippen filtert die Orte.\n- Ein Wegpunkt-Pin ist eine rein lokale Markierung und kein Weltzustand.\n- Der Ortspfad im Rahmen (Reich › Stadt › Ort) öffnet den Atlas auf der jeweiligen Stufe.\n- Der Reiseteil der Aktionsleiste zeigt nur übergeordnete Ziele und klappt Unterorte auf (Wunsch User24).",
+   "prototyp_situation": "Ausgangslage: gefilterter echter Spielstand aus User30. Alaric ist in der Gildenhalle von Alderwatch, ein Auftrag führt in den Dungeon Old Crown, und zwei Orte sind nur gehört.\n\nAufgabe: „Erst zum Händler am Markt, dann zum Dungeon.“\n\nAblauf:\n1. Atlas öffnen, Reich → Alderwatch zoomen, „Markt“ suchen, „Aufbrechen“.\n2. Danach Reiseplan zum Dungeon mit Basiszeit und dem allgemeinen Hinweis „Wegereignis möglich“.\n\nGemessen werden: Klicks bis zum richtigen Ziel, Fehlwahlen und ob ein gehörter Ort als sicher erreichbar missverstanden wird.",
+   "architektur_hinweis": "Das Atlasmodell entsteht aus dem Spielerwissen, nicht aus der rohen Projektion (FP-01). Es enthält nur bekannte Orte und keine verborgenen Wege. Die Zielquelle bleibt travel_options.js, gemeinsam mit Klick und #go (Masterplan §5.2, D4).\n\nDas berechnete Layout wird je Kampagne lokal gemerkt, damit neue Orte die alten nicht verschieben; das ist kosmetisch. Für Flächen, die viele alte Stände lesen, braucht es mitlaufende Verzeichnisse statt wiederholter Folds (Gegenreview .275 §9.8).",
+   "alte_einschraenkung": "- Das Reise-HUD liegt im Panel der ST-Spalte, offen höchstens 46 % der Höhe (Masterplan §6.4). User24 berichtet, dass bei vielen Wegen der Platz fehlt.\n- D1 („kein Seitenpanel, keine Breitenumschaltung“) verhindert eine angedockte Karte.",
+   "belege": "- Register UI-I1: titel, status, entscheidung, rest, leitplanke, nutzen, beobachtung, belege (Forschung I 02_KARTENENTWUERFE, User24).\n- testrun_10b/user-20261202-204327-283/USER_FEEDBACK_REVIEW.md Z. 9\n- avereth-engine/src/v4/travel_options.js:130, :175\n- avereth-engine/src/v4/domain.js:8, :658\n- avereth-engine/src/v4/arrival.js:49\n- Phase-1-Bericht A.3, A.4, B.4, C.5, F.1\n- GPT-Review §2, FP-02, P3"
+  },
+  {
+   "id": "UI-I2",
+   "titel": "Erweitertes Abenteuerjournal",
+   "status_register": "status: teilweise | entscheidung: vorgeschlagen (durch: Nutzer (Ideenvorrat 30.11.); Hinweis: „Erweiterungsidee, kein Implementierungsauftrag“) | besitzstand: „#journal, #quests; #journal (Ziele, bekannte Orte, offene/erledigte Fäden), Aufträge-Bereich E6“ | rest: „erweitertes Journal; erweitertes Abenteuerjournal UI-I2 aus vorhandenen Records; Q5 als Ganzes siehe H-A03/H-A05/H-A07“ | leitplanke: „keine zweite Zustandsquelle“",
+   "ui_bezug": "kern",
+   "kategorie": "gewinnt_bedeutung",
+   "nebenkategorien": [
+    "einfacher_mit_neuer_ui"
+   ],
+   "begruendung": "Große Bücher, darunter eine Chronik, gehören zum Nutzervorhaben. Laut Phase 1 A.3 hält die Engine bereits:\n- Erinnerungen mit importance 1–10, Art, Ort und Zeugen,\n- Wendepunkte ab Wichtigkeit 8 (knowledge.js:875),\n- Absichten und Fäden mit Frist (commands.js:456).\nSichtbar ist davon heute nur #journal-Text und ein Auszug im Weltpanel.\n\nGPT §3 trennt die Aufgaben: Chronik, Journal, Personen und Bestiarium sollen nicht mehrfach dieselben Fakten blättern lassen. ENT-156 verbindet Journal, Tatenbuch und Bestiarium zu einer Lebensbilanz ohne Zähler-Pflichtlisten; ENT-77 plant persönliche Vorhaben erst später.\n\nNeu wichtig ist FP-01: Eine Chronik darf späteres Wissen nicht unbemerkt in frühere Einträge zurückschreiben.\n\nPhase-1-Zuordnung (UX-15, UX-64, UX-123, d3): Sie passt.",
+   "gpt_status": "bereits_enthalten",
+   "phase1_ux": [
+    "UX-15",
+    "UX-64",
+    "UX-66",
+    "UX-123",
+    "UX-91"
+   ],
+   "neues_bedienkonzept": "Das Chronikbuch (Taste J) hat drei Register.\n\n(1) Journal: angeheftete Aufträge mit Zielhäkchen, eigene Absichten mit Zitat des Spielers, Fäden mit Fristuhr. thread.plan bleibt verborgen.\n\n(2) Chronik:\n- Tagesleiste von Tag 1 bis n mit Strichen für Wendepunkte.\n- Je Tag Einträge aus den Erinnerungen mit Ort, Zeugen und Uhrzeit.\n- Filter: Kampf, Gespräch, Handel, Entdeckung.\n- Wendepunkte als hervorgehobene Seite.\n\n(3) Tatenbuch und Lebensbilanz: Taten aus feats, Klassen- und Skillverlauf, Gildenrang; keine Pflichtzähler (ENT-156).\n\nNamen erscheinen im damaligen Wissensstand mit Zusatz „(heute bekannt als …)“. Jeder Eintrag verlinkt Ort (Atlas) und Personen (Personenbuch). Beim Laden einer Sitzung kann optional „Was bisher geschah“ als erste Seite erscheinen, ohne Modellaufruf.",
+   "prototyp_situation": "Ausgangslage: gefilterter Spielstand nach rund 9 Spieltagen (User30), ergänzt um eine markierte Fixture mit Wendepunkt.\n\nAblauf: Der Spieler kehrt nach einer Woche Pause zurück und öffnet das Chronikbuch.\n\nAufgaben:\n1. „Welchen Auftrag hattest du angenommen, und wer hat ihn vergeben?“\n2. „Welcher Faden läuft bald ab?“\n\nGemessen wird die Zeit bis zur Antwort ohne Scrollen im Chat.\n\nKontrolle: Ein Eintrag von Tag 3 zeigt „hagerer Mann“ und nur als Zusatz „heute bekannt als Ossen“.",
+   "architektur_hinweis": "Die Daten kommen nur aus Records bzw. der Faltung (Leitplanke „keine zweite Zustandsquelle“).\n\nDer Anzeigename je Eintrag stammt aus dem damaligen Spielerlabel oder steht ausdrücklich als Zusatz da. Bei langen Chats braucht es einen mitlaufenden Index statt eines Folds je Tag (Gegenreview .275 §9.8).\n\nthread.plan und Erzählerpläne werden nie gezeigt (Phase 1 A.3). Die Lebensbilanz bleibt ohne Bonus-XP und ohne neue Ziele (ENT-156).",
+   "alte_einschraenkung": "Heute erscheint das Journal nur als #journal-Text bzw. als drei Zeilen im Weltpanel (Phase 1 A.3, hud.js:212). Ursache sind die Leitregel „ein offenes Hauptpanel“ und die 46-%-Grenze (Masterplan §4, §6.4).",
+   "belege": "- Register UI-I2: titel, status, entscheidung, besitzstand, rest, leitplanke, nutzen, beobachtung, siehe ENT-77/QUEST-12/WELT-24/ENT-156.\n- Register ENT-77, ENT-156\n- Phase-1-Bericht A.3, F.1, F.6 d3\n- GPT-Review §3, FP-01\n- Gegenreview .275 §9.8"
+  },
+  {
+   "id": "UI-I3",
+   "titel": "NPC-Verzeichnis",
+   "status_register": "status: teilweise | entscheidung: vorgeschlagen (durch: Nutzer (Ideenvorrat 30.11.); Hinweis: „Erweiterungsidee, kein Implementierungsauftrag“) | besitzstand: „#npc, Personenkarten mit Spielerwissen“ | rest: „Verzeichnis; Korrektur siehe NPC-08; Übersicht bekannter Personen (Rolle, Erlebnisse, letzter Ort); heute #npc einzeln und Personenkarten F9“ | leitplanke: „nur Spielerwissen (F9)“",
+   "ui_bezug": "kern",
+   "kategorie": "gewinnt_bedeutung",
+   "nebenkategorien": [
+    "einfacher_mit_neuer_ui"
+   ],
+   "begruendung": "Ein Personenbuch ist Teil der „großen Bücher“. Die Daten liegen im Personenmodell bereits vor:\n- sharedHistory mit viewer 'pc'\n- momentsWith\n- agreementsWith\n- Rolle aus truth(…'occupation')\n(src/ui/model/people.js:29–40)\nFür abwesende Begleiter gibt es lastSeen in partyView. Heute gibt es Karten nur für Anwesende.\n\nMit Porträts (UX-51) und Figuren auf der Bühne wächst der Bedarf nach einer durchgehenden Personenidentität: dieselbe Silhouette bzw. dasselbe Porträt auf Bühne, im Buch und am Stichwort.\n\nDie Grenzen bleiben:\n- F9 und ENT-90: nur Alarics Miterlebtes.\n- ENT-94: Ein Korrekturpfad kommt später; kein freies Editieren.\n- Haltungswerte werden nie gezeigt (Phase 1 D.3).\n\nPhase-1-Zuordnung (UX-11, UX-50–53): Sie passt.",
+   "gpt_status": "bereits_enthalten",
+   "phase1_ux": [
+    "UX-11",
+    "UX-50",
+    "UX-51",
+    "UX-52",
+    "UX-53"
+   ],
+   "neues_bedienkonzept": "Personenbuch (Taste P).\n\nLinke Seite, Verzeichnis:\n- Porträt: generisch nach Rolle und fest je NPC-ID; Initialen als Rückfall.\n- Name oder Spielerbezeichnung („Wirt der Grauen Gans – Name unbekannt“).\n- Rolle und „zuletzt gesehen“ lesbar formuliert („Markt, Tag 9 mittags“).\n- Filter: anwesend, Begleiter, Gilde, Händler, alle; dazu eine Suche.\n\nRechte Seite, Personenseite:\n- gemeinsame Geschichte, letzte Momente,\n- offene Absprachen und Schulden,\n- Link auf den Ort im Atlas,\n- Aktionen nur, wenn die Person anwesend ist (Ansprechen ✎, Handeln, Geben…).\n\nEs gibt keine Haltungsbalken. In der Erzählung öffnet ein Stichwort-Link auf einen bekannten Namen die Seite. Auf der Bühne erscheinen Anwesende mit derselben Porträt- bzw. Silhouettenzuordnung.",
+   "prototyp_situation": "Fixturewerte sind markiert.\n\nAblauf: Der Spieler sucht die Schmiedin, bei der er vor drei Tagen etwas vereinbart hat. Er öffnet das Personenbuch und wählt den Filter „Händler“. Der Eintrag lautet „Schmiedin · zuletzt Alderwatch, Schmiede, Tag 6“. Die Seite zeigt die offene Absprache und den Atlas-Link.\n\nKontrollen:\n- Eine Person, deren Namen Alaric nie hörte, erscheint nur mit Bezeichnung.\n- Ihre Haltung und ihre Pläne erscheinen nirgends.\n- Ändert man verborgene Felder im Zustand, bleibt die Anzeige gleich.",
+   "architektur_hinweis": "Wie bei E10 braucht es eine Erlaubnisliste der Felder mit Modelltest (Masterplan E10, Zeile 8) und die Geheimhaltungsprobe. Namen kommen aus sceneHandle bzw. playerLabel.\n\nAbwesende Personen brauchen einen mitlaufenden Index aus Records statt eines Folds je Person.\n\nDie Porträtzuordnung ist lokal und kosmetisch. Das Bild darf keine verborgene Eigenschaft verraten: Es wird nach Spielerbezeichnung und Rolle gewählt, nicht nach interner Art oder verborgenem Fakt.",
+   "alte_einschraenkung": "Personenkarten gibt es nur für Anwesende im Reiter „Anwesende“. Ursache sind ein offenes Panel und die 46-%-Grenze (Masterplan §4, §6.4); eine Übersicht über Abwesende hatte dort keinen Platz.",
+   "belege": "- Register UI-I3: titel, status, entscheidung, besitzstand, rest, leitplanke, nutzen, beobachtung, siehe NPC-08/NPC-14/ENT-90/ENT-94.\n- Register ENT-90, ENT-94\n- avereth-engine/src/ui/model/people.js:29–40\n- avereth-engine/src/party.js:624–635 (partyView, lastSeen)\n- Masterplan E10\n- Phase-1-Bericht A.3, C.6, D.3, F.1\n- GPT-Review §3, FP-01"
+  },
+  {
+   "id": "UI-I4",
+   "titel": "Bestiarium",
+   "status_register": "status: nicht umgesetzt | entscheidung: vorgeschlagen (durch: Nutzer (Ideenvorrat 30.11.); Hinweis: „Erweiterungsidee, kein Implementierungsauftrag“) | rest: „Ansicht aus vorhandenem Wissen“ | leitplanke: „Spieleransicht erworbenen Wissens, keine Arten-Inhaltsdatenbank (ENT-22); nicht mit der verworfenen Bestiarium-Datenbank M-A verwechseln“",
+   "ui_bezug": "stark",
+   "kategorie": "gewinnt_bedeutung",
+   "nebenkategorien": [
+    "ausserhalb_ui"
+   ],
+   "begruendung": "Mit einer Kampfbühne und 2D-Figuren rückt das Bestiarium vom Extra in den Kern:\n- Die Bühne zeigt Archetyp-Silhouetten.\n- Das Bestiarium zeigt, was Alaric über diese Wesen weiß.\n- UX-35 „Was weiß Alaric?“ speist Taktikhinweise aus genau diesem Wissen.\n\nDatenbasis: Jede Kampferinnerung (kind 'combat', importance 7) nennt die Gegner mit Spielerbezeichnung, ihren Ausgang (killed, fled, surrendered, accepted terms, survived), Ort und Zeit sowie einen fightRecord (src/engine.js:1187–1200). Die Stufen gesehen → bekämpft → besiegt sind daraus ohne neue Mechanik ableitbar.\n\nFür „Eigenheiten bekannt“ und Populationsbesonderheiten (Forschung G, G-29) bräuchte es gebuchte Wissensfakten. Das ist Mechanik und liegt außerhalb der UI.\n\nDie Leitplanke nach ENT-22 bleibt: keine Artendatenbank.\n\nPhase-1-Zuordnung (UX-35, UX-121): Sie passt.",
+   "gpt_status": "bereits_enthalten",
+   "phase1_ux": [
+    "UX-121",
+    "UX-35",
+    "UX-36"
+   ],
+   "neues_bedienkonzept": "Das Bestiarium ist ein Buch (Taste B) und zugleich ein Tooltip auf der Bühne.\n\nEinträge stehen je Spielerbezeichnung der Art („Wolf“, „Feral Dog“, „glasiges Wesen“). Jeder Eintrag zeigt:\n- ein Wissenssiegel: gesehen, bekämpft oder besiegt,\n- gesehene Rangbuchstaben und Stufen,\n- die eigene Kampfbilanz: Begegnungen und Ausgang,\n- die Orte der Begegnungen mit Atlas-Link,\n- Wirkungen nur dann, wenn sie gebucht und erlebt wurden.\n\nDie Silhouette ist dieselbe Archetypgrafik wie auf der Kampfbühne. Für Ungesehenes gibt es keinen Eintrag und keine „???“-Plätze.\n\nAuf der Kampfbühne öffnet ein Rechtsklick auf einen Gegner „Was weiß Alaric?“ mit zwei bis drei Zeilen aus dem Eintrag.",
+   "prototyp_situation": "Ausgangslage: Fixture mit drei Wolfskämpfen (alle killed) und einer Begegnung mit einem Ghul, der überlebt hat.\n\nAblauf:\n1. Das Bestiarium zeigt „Wolf · besiegt ×3 · Thornheart-Umland“ und „Ghul · bekämpft · überlebt“.\n2. Im nächsten Wolfskampf öffnet der Spieler „Was weiß Alaric?“. Er sieht nur Bilanz und Orte, keine HP- oder Abwehrwerte, die er nie erfahren hat.\n\nKontrolle: Zwei gleich aussehende Wesen verschiedener interner Art fallen nicht durch getrennte Einträge auf.",
+   "architektur_hinweis": "Abgrenzung zu ENT-22: Einträge entstehen nur aus Records, ohne Inhaltsdatenbank.\n\nGruppiert wird nach Spielerlabel, nicht nach versteckter Art-ID. Sonst entsteht ein Leck: Die Anzahl der Einträge würde verraten, was gleich aussieht, aber verschieden ist.\n\nWissen über Eigenheiten bräuchte einen eigenen Mechanikauftrag, also gebuchte Wissensfakten. Die Ansicht liest Erinnerungen und schreibt nichts.",
+   "alte_einschraenkung": "Es gibt keine spezifische Layout-A-Grenze. Heute ist das Wissen nur über #combat (Encounter-Audit, read-only) bzw. #log erreichbar, weil eine Buchfläche fehlt.",
+   "belege": "- Register UI-I4: titel, status, entscheidung, rest, leitplanke, nutzen, beobachtung, siehe ENT-22/MON-07/ENT-156.\n- Register ENT-22 (grund: „UI-I4 ist eine Spieleransicht erworbenen Wissens, keine Artendatenbank“)\n- avereth-engine/src/engine.js:1187–1200 (fightMemory)\n- avereth-engine/src/commands.js:36 (#combat)\n- Phase-1-Bericht C.4 (UX-35, UX-36), C.13 (UX-121), F.1\n- GPT-Review §3, FP-01"
+  },
+  {
+   "id": "UI-I5",
+   "titel": "Erweiterter Ausrüstungsvergleich",
+   "status_register": "status: teilweise | entscheidung: vorgeschlagen (durch: Nutzer (Ideenvorrat 30.11.); Hinweis: „Erweiterungsidee, kein Implementierungsauftrag“) | besitzstand: „Grundvergleich im Inventar; E7-Vergleichstext“ | rest: „erweiterter Vergleich; erweiterter Vergleich UI-I5“ | leitplanke: „keine zweite Berechnung“",
+   "ui_bezug": "stark",
+   "kategorie": "einfacher_mit_neuer_ui",
+   "nebenkategorien": [
+    "gewinnt_bedeutung"
+   ],
+   "begruendung": "Die Engine berechnet den Vergleich selbst. equipmentComparison (src/v4/items.js:211–219) liefert Rang, Qualität, ATK/MATK/DEF/MDEF „equipped alt, ±Δ → neu“ und die Rangsperre. Genutzt wird die Funktion an mehreren Stellen:\n- im Inventarmodell (panes.js:145), dort als Aufklapper „Vergleich“ (hub.js:198),\n- in den Angebotskarten des Handels (items.js:230),\n- bei #item (commands.js:299).\nDie Leitplanke „keine zweite Berechnung“ ist deshalb gut erfüllbar.\n\nIn einem großen Inventar- und Charakterbuch mit Ausrüstungsfigur (d2; GPT §6 „Ausrüstungspapierpuppe“) wird der Vergleich zum nebeneinanderstehenden Paar beim Überfahren, statt hinter einem Aufklapper zu liegen.\n\nENT-158 bleibt: Bossbeute wird beobachtet; ein vorsorglicher UI-Patch gilt nicht als Motivationsfix.\n\nPhase-1-Zuordnung (UX-70, UX-71): Sie passt.",
+   "gpt_status": "bereits_enthalten",
+   "phase1_ux": [
+    "UX-70",
+    "UX-71",
+    "UX-62"
+   ],
+   "neues_bedienkonzept": "Inventarbuch (Taste I): links die Ausrüstungsfigur mit Slots nach gear.json, rechts das Gepäckraster.\n\nÜberfahren eines Gegenstands öffnet neben dem angelegten Stück eine Vergleichskarte:\n- Rang und Qualität,\n- je Wert eine Zeile alt → neu mit grünem bzw. rotem Δ,\n- Rangsperre rot mit Grund („nutzbar ab Rang E“).\n\nAusrüsten geschieht per Ziehen auf den Slot oder per Klick auf „Ausrüsten“. Das ist eine Systemaktion (F2). Mit einem Gegner in der Nähe ist sie gesperrt und nennt den Grund (adminBlocked).\n\nIm Handelsmodus zeigt die Angebotskarte dieselbe Vergleichskarte, aber nur für Ware mit bekanntem Profil.",
+   "prototyp_situation": "Ausgangslage: Nach einem Bosskampf liegt eine Sonderwaffe im Gepäck (Fixture).\n\nAblauf:\n1. Der Spieler fährt über die Waffe. Die Vergleichskarte zeigt ATK +Δ und die rote Rangsperre.\n2. Danach fährt er über ein Lederwams. Es zeigt DEF +Δ.\n3. Er zieht das Wams auf den Rüstungsslot. Das Ergebnis erscheint als Systemzeile ohne Erzählung.\n\nKontrolle: Mit einem wachen Gegner in der Szene ist das Ziehen gesperrt, und der Grund wird genannt.",
+   "architektur_hinweis": "equipmentComparison liefert heute eine Textzeile. Eine grafische Darstellung braucht eine strukturierte Variante derselben Funktion mit derselben Rechnung, ähnlich dem Vorschlag skillRows() in Fable U3. Die UI darf die Zeichenkette nicht parsen oder nachrechnen.\n\nDrag & Drop ist nur eine alternative Geste für denselben Systembefehl. Händlerware wird nur mit bekanntem Profil verglichen.",
+   "alte_einschraenkung": "Der Vergleich ist ein Aufklapper in einer Listenzeile des Inventar-Reiters. Ursache sind ein offenes Panel und die 46-%-Grenze (Masterplan §4, §6.4).",
+   "belege": "- Register UI-I5: titel, status, entscheidung, besitzstand, rest, leitplanke, nutzen, beobachtung, siehe ENT-158.\n- Register ENT-158\n- avereth-engine/src/v4/items.js:211–219, :230\n- avereth-engine/src/ui/model/panes.js:145\n- avereth-engine/src/ui/view/hub.js:198\n- avereth-engine/src/commands.js:299\n- recherche/AVERETH_279_FABLE_CODE_REVIEW.md U3\n- Phase-1-Bericht C.8, F.1, F.6 d2\n- GPT-Review §6"
+  },
+  {
+   "id": "UI-I6",
+   "titel": "Individuell konfigurierbare HUDs",
+   "status_register": "status: teilweise | entscheidung: vorgeschlagen (durch: Nutzer (Ideenvorrat 30.11.); Hinweis: „Erweiterungsidee, kein Implementierungsauftrag“) | besitzstand: „#audit als Prüfansicht; F4 ältere HUDs eingeklappt/gedämpft“ | rest: „individuell konfigurierbare Anzeige (F4 b/c: ältere HUDs ausblenden, Einstellung immer/nur ältere/nie)“ | bedingung: „nach Spielerfahrung (F4)“",
+   "ui_bezug": "stark",
+   "kategorie": "ersetzen_durch_neues_konzept",
+   "nebenkategorien": [
+    "form_ueberholt"
+   ],
+   "begruendung": "Der Rest ist an das gespeicherte HUD-Markup unter Antworten gebunden: „ältere HUDs ausblenden, Einstellung immer/nur ältere/nie“. Davon ist schon viel erledigt:\n- E4-C (ENT-72) blendet redundante alte Charakter- und Party-HUDs aus.\n- Seit .280 werden sie ohne Einstellung gar nicht mehr erzeugt (Kanon §9).\n- Übrig sind Weltpanel und Kampfpanels; laut Fable U4 wiederholt das Weltpanel die Statusleiste.\n\nIn einem Rahmen zeigt der Rahmen den aktuellen Stand, und der Verlauf zeigt Erzählung und Handlungsmarken. Gespeicherte Alt-HUDs werden zu einer Detailansicht des Verlaufs. Die F4-Konfiguration verliert damit ihren Gegenstand.\n\nAn ihre Stelle treten Dichteprofile (UX-100: Immersion / Abenteuer / Kommandotisch) und einklappbare Rahmenteile. GPT §3 sagt: „Ein paar konsistente Dichtevarianten … keine Pflicht zu vielen Themes“. Phase 1 D.3 rät von frei verschiebbaren Fenstern ab.\n\nPhase-1-Zuordnung (UX-100): Sie passt.",
+   "gpt_status": "bereits_enthalten",
+   "phase1_ux": [
+    "UX-100",
+    "UX-101",
+    "UX-01"
+   ],
+   "neues_bedienkonzept": "Drei Dichteprofile als Schalter im Rahmen:\n- Immersion: Rahmen nur mit Ortspfad, Tageszeit und HP-Band; Seitenspalten eingeklappt; große Bühne; Zahlen nur bei Änderung.\n- Abenteuer (Standard): Charakter- und Szenenspalte sichtbar, Zahlen an den Ressourcen.\n- Kommandotisch: alle Zahlen, Würfe aufgeklappt, Protokollspalte statt Bild.\n\nJe Profil lassen sich die Seitenspalten ein- und ausklappen; die Wahl wird lokal gespeichert. Frei verschiebbare Fenster gibt es nicht.\n\nHistorische HUDs erscheinen im Verlauf nur als einzeiliger Zeitstempel an der Nachricht („Stand Tag 6, 14:20“). Ein Klick öffnet den gespeicherten Stand als Seitenansicht. So bleibt Weltwissen erreichbar (ENT-72).",
+   "prototyp_situation": "Dieselbe Szene (Markt, Handel mit einem Fellhändler) läuft nacheinander in allen drei Profilen. Das entspricht X6 aus Phase 1.\n\nFragen an den Spieler:\n- Welches Profil würdest du im Alltag wählen?\n- Fehlt dir in „Immersion“ etwas?\n- Stört dich in „Kommandotisch“ die Dichte?\n\nZusätzlich klickt er auf einen alten Zeitstempel. Es erscheint das gespeicherte Welt-HUD von damals, ohne den aktuellen Stand zu verdecken.",
+   "architektur_hinweis": "Die Profile sind reine Ansicht über dieselben Modelle; die Einstellungen liegen lokal (wie bei IMM). Gespeichertes HUD-Markup alter Antworten bleibt unverändert (ENT-72: gespeicherte historische Zustände nicht löschen).\n\nBei der Neuordnung der Einstellungen werden auch die überschneidenden Einstellungen hud und legacyHud zusammengeführt (Fable U5; src/hud.js:383 hudMode).",
+   "alte_einschraenkung": "F4 und die Einstellung „Altes Charakter- und Party-HUD in den Antworten zeigen“ gibt es nur, weil der Zustand als Markup in ST-Nachrichten gespeichert und unter jeder Antwort angezeigt wird (Masterplan §5.1, Kanon §9).",
+   "belege": "- Register UI-I6: titel, status, entscheidung, besitzstand, rest, bedingung, nutzen, beobachtung (E4-C), siehe UI-23/ENT-72.\n- Register ENT-72\n- 02_DESIGN_KANON.md §9 (Seit .277/.280)\n- recherche/AVERETH_UI_ENTSCHEIDUNGSVORLAGE_OFFENE_FRAGEN.md F4\n- recherche/AVERETH_279_FABLE_CODE_REVIEW.md U4, U5\n- avereth-engine/src/hud.js:383\n- Phase-1-Bericht C.11 (UX-100), D.3, E.1 X6, F.1\n- GPT-Review §3"
+  },
+  {
+   "id": "UI-I7",
+   "titel": "Optionale Hintergrundmusik und Umgebungsgeräusche",
+   "status_register": "status: umgesetzt | entscheidung: beschlossen (durch: Nutzer (Fachplan IMM, 02.12.2026); Hinweis: „Bestätigte IMM1–IMM12 nach Inhalt, O3-A/O4-B und GPT-IMM-01–05; umgesetzt in Build .283 (technische Abnahme 9fce9429; Restkorrektur GPT-283-R1–R3 e2f1db16, GPT-Restpatchreview mit R6-Korrektur 9c25d4ea, Installationsreferenz 6699fb75; begrenzter GPT-Abschlussreview §7 erledigt; weitere manuelle A1–A12-Fälle offen). Aktualisierung User23: GPT-Abschlussreview §7 bereits abgeschlossen; persönliche Funktion jetzt positiv berichtet, konkrete Mischungswünsche noch offen.“) | rest: leer | leitplanke: „Zwei unabhängige Kanäle, optionale lokal gespeicherte Einstellungen. Kampf ändert grundsätzlich nur die Musik. Kein Spielzug wartet auf Medien, keine Modellrequests oder Prompt-Tokens. Keine fremden ST-Einstellungen ändern, keine Mediendateien in Git.“",
+   "ui_bezug": "stark",
+   "kategorie": "gewinnt_bedeutung",
+   "nebenkategorien": [
+    "form_ueberholt",
+    "einfacher_mit_neuer_ui"
+   ],
+   "begruendung": "Das System ist umgesetzt: zwei Kanäle, Vorrangtabellen in src/ui/model/audio_select.js, die Leiste in src/ui/view/atmosphere_bar.js. Der Nutzer wünscht für die neue Oberfläche ausdrücklich „Musik und Ambiente situativ“, und dieses System ist die Grundlage dafür.\n\nMit Bühnenmodi (Kampf, Atlas, Handel, Rast) wird die Kopplung wichtiger. Dieselbe Situationsableitung atmosphereSituation (src/ui/model/atmosphere.js:192) kann Bühne, Bild und Ton speisen.\n\nDer Spielerwunsch aus User23 lautet: Umgebung oft zu leise, die Schmiede eventuell nur mit Umgebung. Ein Mischpult im Rahmen ist dafür der natürliche Ort.\n\nDie Form „Leiste unter der Statusleiste“ (ENT-387, O3-A) ist an Layout A gebunden und wird im Rahmen ersetzt (form_ueberholt). Medienmeldungen gehören nicht in den Status (Phase 1 A.2 Nr. 9, UX-06). Ein Kanal für Ereignisklänge (UX-82) fehlt bisher.\n\nPhase-1-Zuordnung (UX-06, UX-80, UX-84): Sie passt. UX-82 ist eine sinnvolle Ergänzung.",
+   "gpt_status": "bereits_enthalten",
+   "phase1_ux": [
+    "UX-06",
+    "UX-80",
+    "UX-82",
+    "UX-84",
+    "UX-92",
+    "UX-04"
+   ],
+   "neues_bedienkonzept": "Audio wird Teil des Rahmens.\n- In der Rahmenleiste sitzt ein Klangsymbol: Klick schaltet stumm, das Mausrad regelt die Gesamtlautstärke.\n- Ein langer Klick öffnet das Mischpult: Regler für Musik, Umgebung und Effekte; Sperren, Titelwahl, Automatik, Aus.\n\nBühnenmodus und Audiosituation sind gekoppelt:\n- Kampfbühne → Kampfmusik; Boss nur bei boss.\n- Atlas → Musik der aktuellen Lage, nicht des angeschauten Ziels.\n- Handel → die Ortsmusik bleibt.\n\nDer Wunsch „Schmiede nur Umgebung“ wird zur Spielersperre je Ort, lokal gespeichert. Medienfehler und „Mediendateien prüfen“ stehen nur im Einstellungsbuch, nicht in der Hauptfläche.",
+   "prototyp_situation": "Ablauf:\n1. Markt: Marktmusik und Marktumgebung.\n2. Atlas öffnen: Die Musik bleibt Marktmusik, weil Alaric noch am Markt steht.\n3. „Aufbrechen“ zur Schmiede: Umgebung mit Hammerklang, Musik per Ortssperre aus.\n4. Kampf im Umland: Kampfmusik, die Umgebung bleibt Wald.\n5. Nach dem Kampf setzt die Musik an der Merkstelle wieder ein.\n\nDer Spieler stellt die Umgebung lauter und beurteilt den Mix. Wiedergabe nur mit lokal installierten Medien.",
+   "architektur_hinweis": "Die Leitplanke gilt unverändert: Kampf ändert nur die Musik, kein Zug wartet auf Medien, keine Modellrequests.\n\nDie Atlasansicht darf die Musik nicht nach dem angeschauten Ziel wählen. Lesen ist folgenlos, und der Ton würde sonst Eigenschaften des Ziels verraten.\n\nEreignisklänge kommen nur aus gebuchten, wahrnehmbaren Ereignissen und erst zum Enthüllungszeitpunkt (FP-03).\n\nIm ST-Overlay bleiben der Dynamic-Audio-Abgleich (ENT-392) und das Autoplay-Warten nötig. Im eigenen Client entfällt Dynamic Audio. Die Medieninstallation folgt weiter ENT-393.",
+   "alte_einschraenkung": "- Die Position „eigenständige Leiste als Geschwister unter der Avereth-Statusleiste“ (ENT-387) ist durch Layout A bedingt.\n- Der Abgleich mit SillyTavern Dynamic Audio (ENT-392) ist durch ST bedingt.\n- Medienhinweise erscheinen mitten im Status (Phase 1 A.2 Nr. 9).",
+   "belege": "- Register UI-I7: alle Felder, u. a. besitzstand, leitplanke, spielerwunsch User23, beobachtung, siehe ENT-385/387/388/391/392/393/399/UI-19.\n- Register ENT-387, ENT-392, ENT-393\n- avereth-engine/src/ui/model/audio_select.js:11–25\n- avereth-engine/src/ui/model/atmosphere.js:192\n- avereth-engine/src/ui/view/atmosphere_bar.js\n- Phase-1-Bericht A.2 Nr. 9, C.9, F.1"
+  },
+  {
+   "id": "UI-I8",
+   "titel": "Inventarsuche und Filter",
+   "status_register": "status: nicht umgesetzt | entscheidung: vorgeschlagen (durch: Nutzer (Ideenvorrat 30.11.); Hinweis: „Erweiterungsidee, kein Implementierungsauftrag“) | rest: „Suche/Filter in langen Kampagnen auf Basis von E7“",
+   "ui_bezug": "mittel",
+   "kategorie": "einfacher_mit_neuer_ui",
+   "nebenkategorien": [],
+   "begruendung": "inventoryModel gruppiert das Gepäck bereits nach Kategorie (CATEGORY, src/ui/model/panes.js:147). Suche, Filter und Sortierung fehlen.\n\nB14 bzw. ENT-366 legen fest: zuerst gleichwertige Stapel übersichtlich darstellen und dabei einzelne IDs und tatsächliche Mengen auswählbar halten. Physisch zusammengeführt wird nur bei mechanischer Gleichwertigkeit.\n\nEin großes Inventarbuch hat Platz für Suchfeld, Filterchips und Sortierung. Die Befehlspalette (UX-25) kann Gegenstände auch von außerhalb finden.\n\nGPT FP-06 sagt: Anzeige gruppieren, exakte IDs und Mengen erhalten; keine Änderung von Eigentum, ID oder Preis.\n\nPhase-1-Zuordnung (UX-70): Sie passt; UX-25 ergänzt sie sinnvoll.",
+   "gpt_status": "bereits_enthalten",
+   "phase1_ux": [
+    "UX-70",
+    "UX-25",
+    "UX-74"
+   ],
+   "neues_bedienkonzept": "Kopfzeile des Inventarbuchs:\n- Suchfeld: Tippen filtert sofort nach Namen.\n- Filterchips: Ausrüstung, Verbrauch, Beute, Werkzeug, Auftrag.\n- Sortierung nach Rang, Menge, Herkunft oder „zuletzt erhalten“.\n\nAnzeigestapel: Gleiche Anzeigenamen mit gleichen relevanten Eigenschaften werden als „Wolfsfell ×7“ gezeigt. Aufgeklappt erscheinen die Einzel-IDs mit Herkunft, Frische und Auftragsbindung. Unterschiede in Qualität oder Auftragsbindung trennen den Stapel sichtbar.\n\nDie Mengenwahl beim Handeln, Geben und Fallenlassen sitzt am Stapel. Strg+K findet Gegenstände aus jeder Ansicht.",
+   "prototyp_situation": "Ausgangslage: Spielstand mit rund 40 Gegenständen, als Fixture aus einem langen Archivchat.\n\nAufgabe: 5 auftragsgebundene Wolfsfelle für die Abgabe finden und 3 freie verkaufen.\n\nAblauf:\n1. Der Filter „Auftrag“ zeigt die gebundenen Felle.\n2. Der Stapel „Wolfsfell ×8“ teilt sich sichtbar in „×5 (Auftrag Wolfsplage)“ und „×3“.\n\nKontrollen: Verschiedene IDs werden nicht zusammengelegt, und verkauft werden nur die 3 freien.",
+   "architektur_hinweis": "Gruppiert wird nur in der Ansicht. Exakte IDs und Mengen bleiben Grundlage der Auswahl (ENT-366, FP-06). Herkunft, Rang und Frische kommen aus den Objektfeldern (Phase 1 A.3: panes.js source.how, fresh_until).\n\nSuche und Filter sind lokaler UI-Zustand und lösen keinen Aufruf aus (Masterplan Leitregel 4).",
+   "alte_einschraenkung": "Der Inventar-Reiter teilt sich die 46-%-Fläche mit Tab-Zeile und Entwurf (Masterplan §6.4; Gegenreview .275 C11). Für Suche und Filter war dort kein Platz.",
+   "belege": "- Register UI-I8: titel, status, entscheidung, rest, nutzen, beobachtung (B14), siehe ENT-366.\n- Register ENT-366\n- avereth-engine/src/ui/model/panes.js:117–150\n- Phase-1-Bericht A.3, C.8 (UX-70, UX-74), C.3 (UX-25), F.1\n- GPT-Review §3, FP-06"
+  }
+ ],
+ "fehlende_ideen": [
+  {
+   "titel": "Bühnenmodus-Auflöser mit Vorrangtabelle und Enthüllungszeitpunkt",
+   "beschreibung": "Eine reine Funktion bestimmt aus dem bestätigten Zustand und der Zugphase den Modus der Hauptbühne. Vorrang: Kampf > offenes Handelsangebot > Gildenbrett > Rast > Dungeon > Reise > Erzählung.\n\nSie folgt demselben Muster wie die Audio-Vorrangtabellen (audio_select.js) und nutzt dieselbe Situationsableitung (atmosphereSituation).\n\nEine Wahl von Hand (Atlas, Bücher) überlagert den Modus. Sie weicht nur einem gebuchten Kampfbeginn.\n\nDie Bühne wechselt erst, wenn das auslösende Ereignis für den Spieler wahrnehmbar und enthüllt ist. Einstellbar ist das wie beim Mechanik-Puls: sofort oder nach der Erzählung.",
+   "domaene": "UI",
+   "warum": "Die dynamische Hauptbühne ist der Kern des neuen Vorhabens, und das Register hat dafür keinen Eintrag.\n\nOhne eine deterministische Quelle flackert die Bühne zwischen Modi. Ein vorzeitiger Wechsel in den Kampfmodus würde einen gebuchten, aber noch nicht erzählten Hinterhalt verraten (FP-03; Wahrheitsregel 2 „Gezeigt heißt gewusst“)."
+  },
+  {
+   "titel": "Archetyp-Asset-Manifest mit wissensgebundener Auswahl",
+   "beschreibung": "Ein lokales Manifest für Sprites, Porträts, Bühnenbilder und Ikonen mit Rückfallkette: spezifisch → Archetyp (Wolf, Goblin, Magier, Untoter) → neutrale Silhouette.\n\nGewählt wird ausschließlich nach Spielerbezeichnung und bekannten Merkmalen, nie nach verborgener Art-ID oder geheimen Fakten.\n\nInstallation und Entfernung folgen dem Muster der IMM-Medien: Besitznachweis, keine Dateien in Git (ENT-393).\n\nWas fehlt, fällt ehrlich auf die neutrale Silhouette zurück.",
+   "domaene": "UI",
+   "warum": "2D-Figuren, Porträts und Bühnenbilder sind gewünscht. Ein Sprite, der nach der internen Art gewählt wird, würde Wissen verraten, etwa einen verkleideten Untoten.\n\nGPT §7 nennt das „Verhalten bei fehlenden Assets“ als Prüfkriterium. Das Register kennt nur Hintergründe (UI-19) und Audio (UI-I7)."
+  },
+  {
+   "titel": "Spielerwissens-Schnittstelle als Vertrag für Overlay und eigenen Client",
+   "beschreibung": "Eine einzige gefilterte Ansichtsschicht (playerView) mit einer Erlaubnisliste der Felder je Buch und Bühnenmodus. Alle Ansichten in Overlay und Client lesen nur über sie.\n\nDazu kommt eine automatische Verborgenheits-Differenzprobe über das Archiv: Wird nur verborgener Zustand geändert, muss jede Ausgabe gleich bleiben.\n\nDie Schicht ist von ST unabhängig. Nur ein Brückenmodul kennt ST.",
+   "domaene": "UI",
+   "warum": "FP-01 sagt: Die Projektion ist nicht automatisch Spielerwissen. Jedes neue Buch vergrößert das Leckrisiko.\n\nDer Gegenreview .275 §9.9 nennt die Differenzprobe die wirksamste Prüfung. UX-114 und TECH-12 sind nicht als Wissensvertrag gefasst, und das Register hat keinen Eintrag dafür."
+  },
+  {
+   "titel": "Zeitpunkttreue Anzeige in Chronik, Verlauf und Stichwort-Links",
+   "beschreibung": "Einträge der Chronik und alte Nachrichten zeigen Namen und Bezeichnungen im damaligen Wissensstand. Späteres Wissen erscheint nur als ausdrücklicher Zusatz: „damals: hagerer Mann · heute bekannt als Ossen“.\n\nStichwort-Links in alten Nachrichten verlinken nur, was damals bekannt war, oder tragen diesen Zusatz.",
+   "domaene": "UI",
+   "warum": "FP-01 verlangt ausdrücklich, dass historische Chronik und Links späteres Wissen nicht unbemerkt in frühere Züge zurückschreiben. Betroffen sind UI-I2, UI-I3 und UX-11, aber keiner dieser Einträge regelt den Fall."
+  },
+  {
+   "titel": "Stabile Atlas-Anordnung (mentale Karte)",
+   "beschreibung": "Das topologisch berechnete Layout des Atlas wird je Kampagne lokal gemerkt. Neue Orte werden angefügt, ohne bestehende Knoten zu verschieben; neu berechnet wird nur auf Wunsch.\n\nDas ist rein kosmetisch und kein Weltzustand, analog zur kampagnenspezifischen Hintergrundzuordnung (F7). Der Stempel „Schematisch“ bleibt.",
+   "domaene": "UI",
+   "warum": "Ein berechnetes Layout, das bei jedem entdeckten Ort umspringt, zerstört die Orientierung. Gerade Orientierung ist aber der Hauptnutzen des Atlas gegen Orts- und Reisefehler (8 von 19 Tests, Phase 1 A.4). UI-I1 regelt die Stabilität nicht."
+  },
+  {
+   "titel": "Dritter Audiokanal für Ereignisklänge aus gebuchten Ereignissen",
+   "beschreibung": "Kurze Klänge für Treffer, Münzen, Level-up, Rang, Entdeckung und niedrige HP.\n- Auslöser sind nur gebuchte, wahrnehmbare Ereignisse, abgespielt zum Enthüllungszeitpunkt.\n- Eigener Regler, abschaltbar, lokal installiert.\n- Keine Modellaufrufe.\n- Musik und Umgebung bleiben wie in UI-I7 unberührt.",
+   "domaene": "UI",
+   "warum": "UI-I7 kennt nur Musik und Umgebung. Phase 1 A.2 Nr. 10 nennt fehlenden „Juice“ als Verlust. Kampfbühne und Zeremonien wirken ohne Klang klein. Das Register hat keinen Eintrag; UX-82 ist nicht übernommen."
+  },
+  {
+   "titel": "Kampfwiedergabe aus dem Ereignisprotokoll",
+   "beschreibung": "Die gebuchten Ereignisse einer Runde werden auf der Kampfbühne als Choreografie abgespielt: Verursacher → Ziel, Bandwechsel, Zahl, Wirkung. Wählbar sind sofort, beschleunigt oder übersprungen.\n\n„Runde erneut ansehen“ funktioniert ohne erneute Buchung. Animation und Sofortansicht sind mechanisch gleich, und keine Animation verzögert die Bedienbarkeit (FP-07).",
+   "domaene": "KAMPF",
+   "warum": "GPT §6 schlägt eine Aktions- und Reaktionschoreografie vor, das Register hat keinen Eintrag dazu.\n\nSo wird ein sichtbarer 2D-Kampf möglich, ohne zweite Kampfsimulation, weil nur das gebuchte Protokoll animiert wird. Die Brücke zum vom Nutzer gewünschten animierten 2D-RPG."
+  },
+  {
+   "titel": "Regelbuch und Glossar aus content/rules.json",
+   "beschreibung": "Ein Buch zeigt feste Regeln lesbar an, zum Beispiel:\n- XP-Faktor nach Rangabstand (xp.rank_gap),\n- Basiszeiten für Wege und Rast,\n- Systemaktionen ohne Zeit,\n- Haupt- und Nebenaktion je Zug.\n\nTooltips der Oberfläche verlinken dorthin („Warum ½ XP?“, „Warum nur Basiszeit?“). Die Inhalte stammen nur aus rules.json und festen Texten, ohne Erklärtexte aus Modellaufrufen.",
+   "domaene": "UI",
+   "warum": "UI-26 (halbe XP) und FP-02 (Basiszeit statt ETA) brauchen eine nachvollziehbare Quelle für Erklärungen. Nach der Wahrheitsregel „Quelle oder nichts“ müssen Zahlen begründbar sein. Das Register hat keinen Eintrag dafür."
+  },
+  {
+   "titel": "Spielernotizen (lokal, nie im Prompt)",
+   "beschreibung": "Freitextnotizen des Spielers an Personen-, Orts- und Auftragsseiten sowie ein Notizblatt im Chronikbuch.\n- Lokal je Kampagne gespeichert.\n- Klar als „deine Notiz“ markiert.\n- Nie in Prompt, Records oder Engine.",
+   "domaene": "UI",
+   "warum": "Lange Kampagnen und Pausen (GPT §6 „Sitzungsrückkehr“) verlangen nach eigenen Merkzetteln. Die Notizen sind kein Spielzustand, also keine zweite Zustandsquelle. Sie sind abgegrenzt von ENT-77 (persönliche Vorhaben mit Mechanik). Das Register hat keinen Eintrag."
+  },
+  {
+   "titel": "Overlay-Brücke mit Durchgriff auf ST-Funktionen und Ereigniskapselung",
+   "beschreibung": "Ein Vollbild-Overlay über ST bekommt Rahmenknöpfe für:\n- Stopp,\n- Neu erzählen (Swipe),\n- Letzte Eingabe bearbeiten,\n- Chatwechsel,\n- „ST-Ansicht“ (Overlay ausblenden).\nAlle laufen über ein einziges Brückenmodul.\n\nTastatur- und Zeigerereignisse des Overlays werden gekapselt, damit globale ST-Kürzel nicht ungewollt auslösen.",
+   "domaene": "TECH",
+   "warum": "Stufe 2 (UX-113) braucht Revision und Abbruch innerhalb des Overlays (Verbindung zu UI-21 und UX-93). B5 zeigt, wie Pfeiltasten von ST in fremde Flächen durchschlagen. TECH-12 betrifft nur eine eigenständige Anwendung; zum Overlay hat das Register keinen Eintrag."
+  },
+  {
+   "titel": "Szenen-Hotspots ohne räumliche Behauptung",
+   "beschreibung": "Bekannte Personen, Bodenobjekte und Merkmale erscheinen als Marker in festen, neutralen Zonen der Bühne (Vordergrundleiste, Figurenreihe), nicht an erfundenen Bildpositionen.\n\nEin Klick öffnet Kontextaktionen aus dem Aktionsverzeichnis. Bildstellen ohne Engine-Fakt sind nicht klickbar. Alles, was nicht dargestellt ist, bleibt über Freitext erreichbar.",
+   "domaene": "UI",
+   "warum": "GPT §6 schlägt eine „interaktive Szenenillustration … ohne erfundene räumliche Wahrheit“ vor. Ohne sie bleibt das Bühnenbild reine Kulisse, und ortsgenaue Marker würden Geometrie erfinden (analog F8). Das Register hat keinen Eintrag."
+  }
+ ],
+ "alte_einschraenkungen": [
+  {
+   "einschraenkung": "D1: ausschließlich Layout A, kein Seitenpanel, keine Breitenumschaltung",
+   "quelle": "recherche/AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md §3 (D1); Phase-1-Bericht §2.1, B.6",
+   "betroffen": "UI-I1, UI-I2, UI-I3, UI-I6, UI-24, UI-26 (keine Charakter-, Szenen- oder Kartenspalte möglich)",
+   "faellt_weg_bei": "Nutzerentscheidung zu D1 und Vollbild-Overlay (UX-113) bzw. eigenem Client. Laut GPT-Review §2 bleibt D1 bis zur Entscheidung in Kraft."
+  },
+  {
+   "einschraenkung": "Leitregel „ein offenes Hauptpanel“ und Platzregel „offen höchstens 46 % der Fensterhöhe“",
+   "quelle": "Masterplan §4 Leitregel 2, §6.4; Gegenreview .275 C11",
+   "betroffen": "UI-I1 (Platzmangel im Reise-HUD laut User24), UI-I2, UI-I3, UI-I5, UI-I8, UI-22 (C11)",
+   "faellt_weg_bei": "Bücher als große eigene Ansichten im Rahmen. Die Regel „höchstens 6–8 Hauptaktionen“ bleibt für die Aktionsleiste sinnvoll; „ein Panel“ ist für Bücher neu zu fassen."
+  },
+  {
+   "einschraenkung": "F3: Kampfbedienung nur in der letzten aktiven Kampfnachricht, keine zweite Kampfsteuerung im Aktionsbereich",
+   "quelle": "Masterplan §3a F3, §6.4; Entscheidungsvorlage F3; Phase-1-Bericht D.3",
+   "betroffen": "UI-24 (F3 b), UI-25 (Zielwahl vor Kampfbeginn), UI-30 (Slot-Kombination)",
+   "faellt_weg_bei": "Neubewertung von F3 zugunsten der Kampfbühne als einziger Steuerung, mit der Kampfnachricht als Protokoll (Phase 1 OE-2/X2; GPT-Review P2)"
+  },
+  {
+   "einschraenkung": "F4: Alt-HUDs als gespeichertes Markup unter Antworten, mit Ausblendeinstellung",
+   "quelle": "Masterplan §3a F4, §5.1; 02_DESIGN_KANON.md §9 (.277/.280); Register ENT-72",
+   "betroffen": "UI-I6 (Konfiguration immer/nur ältere/nie), UI-26 (Gefahrenzeile im Weltpanel), UI-22 (Fable U4/U5)",
+   "faellt_weg_bei": "Rahmen mit aktuellem Stand und Verlauf aus Records. Gespeicherte Alt-HUDs bleiben als Detailansicht."
+  },
+  {
+   "einschraenkung": "ST-Chatspalte mit etwa halber Fensterbreite: Tab-Zeile bricht um, Karten werden abgeschnitten",
+   "quelle": "Gegenreview .275 §9.7, C11, C13; Phase-1-Bericht A.2 Nr. 1",
+   "betroffen": "UI-22, UI-27, UI-I1",
+   "faellt_weg_bei": "Vollbild-Overlay oder eigener Client"
+  },
+  {
+   "einschraenkung": "Pfeiltasten von ST wirken auf Dokumentebene als Swipe-Kürzel",
+   "quelle": "Gegenreview .275 §4.2 B5, §7 Nr. 3; Abnahme .276 §6",
+   "betroffen": "UI-22 (Tastatur), UI-23 (Tastenkürzel der Paletten und Leisten), UI-25 (Ziffernwahl)",
+   "faellt_weg_bei": "vollständig im eigenen Client; im Overlay nur mit eigener Ereigniskapselung"
+  },
+  {
+   "einschraenkung": "Bedienflächen in .mes_text werden bei Bearbeiten, Swipe und Übersetzen überschrieben; beim Laden eines Chats kommen keine RENDERED-Ereignisse",
+   "quelle": "Phase-1-Bericht F.3",
+   "betroffen": "UI-24 (Kampfsteuerung in der Nachricht), UI-25 (Zielknöpfe in der Antwort), UI-29 (Konfliktmeldung als Systemzeile)",
+   "faellt_weg_bei": "Overlay mit eigener DOM-Fläche bzw. eigener Client"
+  },
+  {
+   "einschraenkung": "Transparenz des Chats nur über ST-Theme, kein Engine-CSS-Auftrag",
+   "quelle": "Register UI-28 (entscheidung.hinweis, bedingung)",
+   "betroffen": "UI-28",
+   "faellt_weg_bei": "Overlay, in dem die Erzählfläche Avereth gehört"
+  },
+  {
+   "einschraenkung": "Audioleiste als Geschwister unter der Statusleiste und Abgleich mit SillyTavern Dynamic Audio",
+   "quelle": "Register ENT-387 (O3-A), ENT-392 (GPT-IMM-04), UI-I7 besitzstand",
+   "betroffen": "UI-I7",
+   "faellt_weg_bei": "Leistenposition mit dem neuen Rahmen; Dynamic-Audio-Abgleich erst im eigenen Client (im Overlay weiter nötig)"
+  },
+  {
+   "einschraenkung": "Sperre nach Slash-Befehlen: ein Slash-Befehl erreicht GENERATION_AFTER_COMMANDS nie",
+   "quelle": "Gegenreview .275 C14",
+   "betroffen": "UI-22",
+   "faellt_weg_bei": "eigener Client; im Overlay weiter relevant"
+  },
+  {
+   "einschraenkung": "HUD-Handlung erscheint als generierter Spielersatz in mes; Auswahl und Freitext teilen sich eine Nachricht",
+   "quelle": "Phase-1-Bericht A.2 Nr. 6, C.2 UX-10, F.3 (extra.display_text)",
+   "betroffen": "UI-29, UI-30",
+   "faellt_weg_bei": "Die Anzeige fällt mit extra.display_text in ST bzw. getrennten Feldern im eigenen Client weg. Der Promptsatz und die Bindungsregel bleiben."
+  },
+  {
+   "einschraenkung": "Systemaktionen als eigene ST-Chatnachricht mit Rohbefehl und interner ID (31-px-Überschrift)",
+   "quelle": "Gegenreview .275 C12",
+   "betroffen": "UI-22, UI-23",
+   "faellt_weg_bei": "Overlay oder Client, die Systemaktionen als ruhige Protokollzeile rendern. Die Records bleiben."
+  },
+  {
+   "einschraenkung": "Hintergründe nur aus dem ST-Hintergrundordner mit exakten Dateinamen (jpg, png, webp)",
+   "quelle": "Masterplan §6.7; Gegenreview .275 C10; avereth-engine/src/ui/model/background.js:23",
+   "betroffen": "UI-28 (Bühnenbild), Bühne allgemein, UI-22 (C10)",
+   "faellt_weg_bei": "eigener Asset-Ordner mit Besitznachweis analog ENT-393 in Overlay oder Client"
+  },
+  {
+   "einschraenkung": "HTML in Nachrichten läuft durch DOMPurify, mit Klassenpräfix custom- und standardmäßig aktivem „Forbid External Media“",
+   "quelle": "Phase-1-Bericht F.3",
+   "betroffen": "UI-24 (Kampfbühne in der Nachricht), UI-I3 und UI-I4 (Porträts, Silhouetten)",
+   "faellt_weg_bei": "Overlay oder Client mit eigener Darstellung; Assets bleiben lokal"
+  },
+  {
+   "einschraenkung": "Große Ansichten nur als ST-Popup",
+   "quelle": "Phase-1-Bericht C.12 (UX-110), F.3",
+   "betroffen": "UI-24 (Popup-Dialog), alle Bücher (UI-I2, UI-I3, UI-I4, UI-I5, UI-I8)",
+   "faellt_weg_bei": "Overlay mit eigenen Buchansichten"
+  }
+ ],
+ "gruppen_fazit": "Gewertet wurden 17 Einträge: UI-22 bis UI-30 und UI-I1 bis UI-I8.\n\n**Verteilung der Hauptkategorien**\n- gewinnt_bedeutung (6): UI-23, UI-I1, UI-I2, UI-I3, UI-I4, UI-I7\n- einfacher_mit_neuer_ui (5): UI-25, UI-26, UI-29, UI-I5, UI-I8\n- ersetzen_durch_neues_konzept (3): UI-24, UI-27, UI-I6\n- form_ueberholt (1): UI-22\n- automatisch_erfuellt (1): UI-28\n- ausserhalb_ui (1): UI-30\n\n**GPT-Status**\n- bereits_enthalten (11): UI-24, UI-28, UI-29, UI-I1 bis UI-I8\n- neue_studie (5): UI-22, UI-23, UI-25, UI-26, UI-27\n- ausserhalb_ui (1): UI-30\n\n**Prüfung der Phase-1-Zuordnung (F.1)**\nDie Zuordnung passt bei den UI-I-Einträgen und bei UI-28. Bei fünf Einträgen ist sie zu schmal oder schief:\n- UI-22: UX-101 deckt nur die Zugänglichkeit ab.\n- UI-24: Es fehlen UX-72, UX-73 und UX-110.\n- UI-25: UX-26 ist Autocomplete, keine Zielwahl.\n- UI-26: Gefahrenzeile und Begleiterrang fehlen.\n- UI-29: UX-10 betrifft die Anzeige der Handlung, nicht die Konfliktmeldung.\n\n**Codebefunde am Stand .289, die bei der Auswertung zu klären sind**\nDas Register wird hier nicht geändert.\n- Zielknöpfe bei mehrdeutigem Ziel existieren seit fc686cc0 (28.11.2026): hud.js:371 targetChoices, runtime.js:1161, action_composer.js:677–685. Der Status von UI-25 „nicht umgesetzt“ wirkt deshalb veraltet oder meint den engeren Teil „vor Kampfbeginn“.\n- Der Begleiterrang steht in partyView (party.js:635). Der Rest von UI-26 „Begleiterrang nicht belegt“ ist entsprechend abzugleichen.\n\n**Wichtigste Erkenntnis**\nFür viele Einträge hält die Engine die nötigen Daten bereits strukturiert vor:\n- target_question\n- equipmentComparison\n- rules.json xp.rank_gap\n- fightMemory\n- Ortsbaum mit known\n- sharedHistory\n- atmosphereSituation\n\nBei diesen Einträgen ist die Sperre vor allem räumlich. Sie kommt aus dem alten HUD (D1, 46 %, ein Panel, F3, F4, ST-Spalte), nicht aus fehlender Mechanik.\n\n**Was eine umfassende Oberfläche zuerst braucht**\nDrei Fundamente, die das Register nicht oder nur teilweise führt:\n1. das Aktionsverzeichnis (UI-23),\n2. eine Spielerwissens-Schnittstelle mit Verborgenheits-Differenzprobe (FP-01),\n3. einen Bühnenmodus-Auflöser mit Enthüllungszeitpunkt (FP-03).\n\n**Was mechanisch bleibt**\nDie D6-Grundregeln (UI-30), die Engine- und Hostanteile von UI-22 sowie das Ortsmodell aus UI-27 bleiben Mechanik bzw. Prozess. Eine neue UI darf sie nicht nebenbei entscheiden.\n\n**Nötige Entscheidungen vor Produktarbeit**\nD1, F3 und F4 sind neu zu bewerten. Bis dahin können isolierte Prototypen alle Konzepte ohne Bindung an diese Entscheidungen erproben."
+}

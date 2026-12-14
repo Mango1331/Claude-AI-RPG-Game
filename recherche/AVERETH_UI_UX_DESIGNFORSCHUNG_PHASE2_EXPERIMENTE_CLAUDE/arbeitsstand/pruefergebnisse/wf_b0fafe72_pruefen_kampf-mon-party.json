@@ -1,0 +1,169 @@
+{
+ "korrekturen": [
+  {
+   "id": "PARTY-02",
+   "feld": "alte_einschraenkung",
+   "alt": "Einladen gibt es nur im Party-Reiter des Hubs, getrennt von den Personenkarten der Anwesenden. Bei einem offenen Panel fehlt ein Einstieg an der Person.",
+   "neu": "Seit E10 hat jede Personenkarte der Anwesenden einen Knopf „Einladen“ (eine Anfrage, die Person entscheidet). Er erscheint aber nur außerhalb des Kampfes und nur, wenn partyControls eine Einladung anbietet. Sonst fehlt er still und die Karte nennt keinen Grund. Der Party-Reiter nennt globale Sperren („Erzählung läuft.“, „Begegnung zuerst auflösen.“, vorbereitete Eingabe, Hostsperre), aber keinen Grund je Person und keine Erklärung, wann Einladen sinnvoll ist.",
+   "grund": "Code .289: src/ui/model/people.js:22 und :46 (actions.invite = calm && npc && invites.has(id)), src/ui/view/hub.js:143 (button 'Einladen', Titel „eine Anfrage: die Person entscheidet“). Masterplan §6.9: „Von der Karte aus: … Einladen stellt die Anfrage.“ Globale Sperrgründe: src/ui_party.js:34–36 (reason.textContent = why || organisation) mit src/action_composer.js:98–102.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "PARTY-02",
+   "feld": "begruendung",
+   "alt": "Die damals bemängelte Form ist wahrscheinlich durch Designsystem und Party-Pane überholt (Masterplan E2/E10); im Spiel ist das nicht geprüft.",
+   "neu": "Die bemängelte Form ist durch Designsystem und Party-Pane überholt (Masterplan E2/E10), und das ist im Spiel belegt: In User21 (.276) lud der Nutzer drei Personen über die Checkboxen des Party-Panes ein und wünschte sich nur eine waagerechte Anordnung. Offen bleibt der Kern: eine Erklärung, wann und wen man einladen kann, und Sperrgründe je Person.",
+   "grund": "testrun_10b/user-20261130-143042-276/originals/feedback.txt Z. 14 („in der Party anzeige bitte nebeneinander die Checkboxen“); register PARTY-03 besitzstand („User21 .276 M19–20 … im aktuellen Produkt und natürlichen Test belegt“).",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "PARTY-02",
+   "feld": "kategorie",
+   "alt": "einfacher_mit_neuer_ui (nebenkategorien: form_ueberholt)",
+   "neu": "unveraendert_relevant (nebenkategorien: form_ueberholt, einfacher_mit_neuer_ui)",
+   "grund": "Der Einstieg an der Person existiert bereits seit E10. Der offene Kern (Erstkontakt-Erklärung, UX-103, und Sperrgrund je Person nach Leitregel 1) hängt nicht am Rahmen und ist in Layout A genauso umsetzbar. Eine neue Oberfläche erleichtert ihn nur.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "PARTY-01",
+   "feld": "alte_einschraenkung",
+   "alt": "Die Party ist nur ein Reiter im Hub mit der Regel „ein offenes Hauptpanel“ (Masterplan §4 Leitregel 2). Der Kampfabschluss zeigt nur Alarics Fortschritt (.277 K2).",
+   "neu": "Die Partyzeile in den Antworten ist standardmäßig ausgeblendet (ENT-72, .280 U1). Schon heute zeigt die Statusleiste ständig kompakte Partymarken mit Name, HP und dem Titel folgt, wartet oder nicht hier. Abreden, Ansprüche, Taktik, MP/STA, Skills und Ausrüstung stehen nur im Party-Reiter (ein offenes Hauptpanel). Dass der Kampfabschluss nur Alarics Fortschritt zeigt, ist ein ausdrücklicher Spielerwunsch und keine Einschränkung, die eine neue Oberfläche aufheben sollte.",
+   "grund": "src/ui/view/hub.js:31 und :36 (statusHtml, av-party-marks mit p.hp/p.max), src/ui/model/status.js:24 (membersOf). testrun_10b/user-20261130-143042-276/originals/feedback.txt Z. 25 (Skillfortschritt der Partymitglieder nach Kämpfen nicht nötig, „Das selbe für deren Level ups“); PATCHENTSCHEIDUNG_277.md Z. 54 (K2: „Kampfabschluss nur PC-Fortschritt“).",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "PARTY-01",
+   "feld": "architektur_hinweis",
+   "alt": "Einladung und Taktik lösen genau die vorhandene Anfrage aus (party_decision) …",
+   "neu": "Einladung und Taktikanfrage außerhalb einer Abrede lösen genau die vorhandene Anfrage aus (party_decision, im Kampf Alarics Zug). Innerhalb einer angenommenen Abrede mit taktischer Führung gilt eine gewöhnliche Anweisung sofort, ohne Modellaufruf und ohne eigenen Zug (FV2/ENT-306). Die Führungsmarke muss diese beiden Sendearten sichtbar unterscheiden.",
+   "grund": "Kanon §5 („Seit .280 (FV2, ENT-306; F16)“); src/v4/party_actions.js:59 (tacticalLead); register PARTY-01 beobachtung („Anweisung innerhalb vereinbarter Führung ohne Modellaufruf und Zug (FV2)“).",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "PARTY-03",
+   "feld": "begruendung",
+   "alt": "Eine neue Oberfläche muss die Mehrfachauswahl erhalten; mit Porträts geht das leichter. Phase 1 erwähnt es nicht.",
+   "neu": "Zusätzlich: Für die heutige Form gibt es einen Spielerbeleg. User21 nutzte die Checkbox-Gruppe erfolgreich und wünschte, die Checkboxen nebeneinander statt untereinander anzuordnen. Dieser kleine Layoutwunsch ist offen, und eine Porträtauswahl erfüllt ihn von selbst. UX-52 deckt nur den Klick auf ein Porträt ab, keine Mehrfachauswahl.",
+   "grund": "testrun_10b/user-20261130-143042-276/originals/feedback.txt Z. 14; Phase-1 C.6 UX-52 („Klick öffnet Karte und Aktionen“).",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "PARTY-05",
+   "feld": "neues_bedienkonzept",
+   "alt": "Ein Stufenaufstieg erscheint als kleiner Moment am Porträt.",
+   "neu": "Stufenaufstieg und Skillfortschritt der Begleiter bleiben standardmäßig still und sind im Partybuch nachlesbar. Ein sichtbarer Moment am Porträt ist höchstens eine Option und braucht eine Nutzerentscheidung.",
+   "grund": "Der Nutzer hat ausdrücklich gesagt, dass er den Fortschritt und die Level-ups der Begleiter nach Kämpfen nicht sehen muss; „in Zukunft nochmal drüber schauen wenn es um schüler oder gefährten geht“ (testrun_10b/user-20261130-143042-276/originals/feedback.txt Z. 25). Das ist als .277 K2 umgesetzt; register PARTY-06 spielerwunsch zitiert dieselbe Stelle.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "PARTY-05",
+   "feld": "begruendung",
+   "alt": "Mit einem Partybuch werden Stufe, Rang, Werte und Ausrüstung der Begleiter aber dauernd sichtbar. Damit wird UI-26 „Begleiterrang nicht belegt“ zur Darstellungsfrage …",
+   "neu": "partyView zeigt im Party-Reiter schon heute für jeden Begleiter Stufe, Klasse, Rang, HP/MP/STA, XP, Skills mit P-Stufe und PP, Ausrüstung (nur Namen), Gold und Gepäck. Der Begleiterrang (UI-26) wird also bereits angezeigt. Neu im Partybuch wären nur die Buchform sowie Rang und Qualität der getragenen Stücke (E6-01).",
+   "grund": "src/party.js:624–651, besonders :635 („· Rank “ + deriveCharacter(...).rank) und :645 (Skills mit P/PP).",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "PARTY-06",
+   "feld": "alte_einschraenkung",
+   "alt": "Gemeinsame Geschichte steht nur auf den Personenkarten Anwesender (Phase-1 A.3). Abwesende erscheinen nur als „zuletzt gesehen“ im Party-Reiter.",
+   "neu": "In den Bedienflächen steht die gemeinsame Geschichte nur auf den Personenkarten Anwesender. Für Abwesende liefert sie heute nur der Befehl #npc, mit derselben Lesart (sharedHistory aus Alarics Sicht). Abwesende Begleiter erscheinen im Party-Reiter mit rohem „last seen … minute N“.",
+   "grund": "src/commands.js:392 (#npc: historyText(sharedHistory(..., {viewer:'pc'}))); ENT-147 grund („#npc und Personenkarte zeigen die gemeinsame Geschichte aus Alarics Sicht“); src/party.js:633.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "MON-01",
+   "feld": "architektur_hinweis",
+   "alt": "Kein Kreatur-Fernkampf darstellen, solange D2 nicht umgesetzt ist.",
+   "neu": "Fernangriffe genau so darstellen, wie die Engine sie bucht: Spirit („Magical discharge“) und Goblin caster („Hex bolt“) greifen schon heute magisch auf MEDIUM an. Offen ist nur D2, also Fernkampf einer Kreatur aus einer gezeigten Waffe wie einem Bogen. Ein solcher Schuss wird nicht gezeichnet, solange die Engine ihn nicht bucht.",
+   "grund": "content/monsters.json anchors: spirit range MEDIUM, goblin_shaman range MEDIUM (beide magical). src/combat.js:769: eine Waffe benennt nur den Nahkampfangriff von Humanoiden. Register MON-01 rest: „Kreatur-Fernkampf D2 … Fernkampfreichweite bewaffneter Kreaturen“.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "MON-01",
+   "feld": "architektur_hinweis",
+   "alt": "Die Bildwahl ergibt sich deterministisch aus profile.anchor, gezeigter Waffe und fixed.type und bleibt bei Neuladen und Revision stabil.",
+   "neu": "Zusätzlich: profile.anchor ist ein Engine-Profil und kein Spielerwissen. Eine Figur erscheint nur für sichtbare, nicht verborgene Wesen (scene.concealed, dieselbe Regel wie KAMPF-16). Sie darf keine Fähigkeiten verraten, die Szene, Bezeichnung oder Erzählung nicht zeigen. Im Zweifel steht die Grundsilhouette des Körperplans.",
+   "grund": "Phase-1 §2.2 Wahrheitsregel 2 („Gezeigt heißt gewusst“); GPT-Review FP-01 (Projektion ist nicht Spielerwissen, keine Gegnerwerte); register KAMPF-16 besitzstand (scene.concealed-Verbraucher).",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "KAMPF-21",
+   "feld": "gpt_status / begruendung",
+   "alt": "gpt_status: bewusst_nicht_verfolgen; „Die Oberfläche führt deshalb keine zusätzliche Warn- oder Bestätigungsmechanik ein; das wäre die nicht gewählte Option „deutlicher gewarnt“.“",
+   "neu": "gpt_status: ausserhalb_ui. ENT-437 (E3 A) entscheidet nur die Schwierigkeit: keine Absenkung der Gegnerstärke, keine Neubalance. Über Warnungen sagt die Entscheidung nichts. Kanon §5 „Gefahrenanzeige“ verlangt ohnehin, bekannte Gruppen- und Levelrisiken zu zeigen. Eine lesbarere Anzeige bekannter Risiken (Gegnerzahl, Initiative, UX-04) ist daher zulässig. Ausgeschlossen bleiben verborgene Werte, Garantien und blockierende Rückfragen. In der Beobachtung war außerdem ein Tod produktbedingt (SURR-01), und nur ein Fall nennt ausdrücklich eine Warnung.",
+   "grund": "recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md Z. 442 (E3 A: „Bisherige Schwierigkeit beibehalten; keine Absenkung … oder neue Balanceüberarbeitung“); 02_DESIGN_KANON.md §5 Gefahrenanzeige; register KAMPF-21 beobachtung.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "KAMPF-09",
+   "feld": "phase1_ux / belege",
+   "alt": "[\"UX-30\",\"UX-31\",\"UX-34\"]; src/hud.js:336 (Turn order)",
+   "neu": "[\"UX-30\",\"UX-33\"]; src/hud.js:361 (Kampf-HUD „Turn order“) bzw. :206 (Weltpanel)",
+   "grund": "Laut Phase-1 C.4 enthält UX-30 die Initiativ-Leiste und Geisterpositionen; für die Wiedergabe gebuchter Gegnerzüge passt UX-33 (Kampfprotokoll). UX-31 (Reichweite, Kosten, Rest-MP, P-Stufe) und UX-34 (Schadenszahlen, Trefferblitz) decken weder Reihenfolge noch „handelt vor dir“ ab. In .289 enthält hud.js:336 keine Turn-order-Zeile.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "KAMPF-07",
+   "feld": "neues_bedienkonzept",
+   "alt": "Rollenspieltext kommt in ein eigenes Feld „Sagen“.",
+   "neu": "Rollenspieltext bleibt im selben Zug neben der Angebotskarte erlaubt (ENT-433). Ob Gesten wie „I drop my knife“ als Rollenspiel statt als Gegenleistung gelten, ist die offene Frage UI-30 (2). Ein eigenes „Sagen“-Feld mit eigener Deutung käme erst nach dieser Nutzerentscheidung in Frage und bräuchte eine Änderung am Planner.",
+   "grund": "register UI-30 rest Frage (2) und leitplanke (ENT-433); ENT-433 grund („Rollenspieltext neben HUD-Aktionen bleibt erlaubt“). Die Analyse nennt UI-30 selbst als offen, das Feld würde die Antwort aber vorwegnehmen.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "KAMPF-13",
+   "feld": "begruendung / belege",
+   "alt": "Ein historischer Balancekandidat; S4-A/ENT-372 schließt ihn ausdrücklich aus. … src/combat.js:1350",
+   "neu": "Ein historischer Balancekandidat. S4-A/ENT-372 nimmt ihn ausdrücklich nicht in den Korrekturpatch auf („Historische Alternativen sind kein aktueller Auftrag“), verwirft ihn aber nicht dauerhaft. Code .289: src/combat.js:1549–1553 (escapeRoll: −10 je weiterem Halter, Grenzen 15–85).",
+   "grund": "ENT-372 grund; register KAMPF-13 beobachtung („jetzt ausdrücklich nicht im Korrekturpatch umsetzen“). In .289 zeigt combat.js:1350 „if (r.illegal)“ im Kreaturangriff; der Registerbeleg ist veraltet.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "KAMPF-02",
+   "feld": "belege",
+   "alt": "avereth-engine src/combat.js:1348–1351",
+   "neu": "src/combat.js:1551–1556 (escapeRoll), :1559 ff. (actorFlight), :1574 ff. (pcFlee)",
+   "grund": "Im Referenz-Worktree .289 (9bef629d) zeigen die Zeilen 1348–1351 den Kreaturangriff (attackAction/closeIn), keine Flucht. Die Analyse hat den veralteten Registerbeleg ungeprüft übernommen.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "KAMPF-04",
+   "feld": "belege",
+   "alt": "avereth-engine src/combat.js:413",
+   "neu": "src/combat.js:432–434 und :470–474 (Resistenz nur über passiveNow/guard.resist)",
+   "grund": "In .289 ist combat.js:413 ein Kommentarende. Die Resistenzlogik steht bei 432 ff. und 470 ff.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "KAMPF-05",
+   "feld": "belege",
+   "alt": "avereth-engine src/combat.js:75",
+   "neu": "src/combat.js:77 (Kommentar „future allies/summons stay on Alaric's side“)",
+   "grund": "In .289 ist Zeile 75 nur „}“.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "KAMPF-15",
+   "feld": "begruendung",
+   "alt": "Eine zurückgestellte Mechanik, laut Forschung J ohne Zusatzaktion in Domains oder Reaktionen.",
+   "neu": "Eine zurückgestellte Mechanik; laut Forschung J keine Zusatzaktion in Domains oder Reaktionen ohne eigene Entscheidung.",
+   "grund": "register KAMPF-15 beobachtung: „keine Zusatzaktion in Domains oder Reaktionen ohne eigene Entscheidung“. Die Analyse lässt die Bedingung weg und macht aus einem Entscheidungsvorbehalt ein Verbot.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "MON-08",
+   "feld": "status_register (Eintrag abgeschnitten)",
+   "alt": "\"status_register\":\"Status: (abgebrochen; keine Kategorie, Begründung oder Belege)",
+   "neu": "Status: nicht umgesetzt · Entscheidung: beschlossen (durch: Nutzer (Forschung J, 30.11.2026); Hinweis: J-O4, GPT-J-02, GPT-J-10 bestätigt; Planungsrichtung, keine Implementierungs- oder D+-Freigabe.) · Rest: Kreaturen ohne PER nutzen den Vorschlagswert 5 (checks.js); Heimlichkeit gegen Kreaturen gelingt ab D zu 94 %, bei S zu 97,5 % (J01). Vorschlag zur Bewertung: ui_bezug gering, kategorie ausserhalb_ui, gpt_status ausserhalb_ui. Die Oberfläche zeigt nur die gebuchte awareness (Kampf-HUD „Cover / awareness“), nie PER-Werte oder Schleich-Erfolgschancen von Kreaturen.",
+   "grund": "register MON-08 (status, entscheidung, rest, leitplanke „Profil der Art/Population, keine PC-Skalierung“, bedingung „Gesonderte Freigabe …“); src/hud.js:317/360 (awareness-Spalte).",
+   "schwere": "ergaenzung"
+  }
+ ],
+ "fehlende_ids": [
+  "MON-08"
+ ],
+ "bestaetigt_anzahl": 25,
+ "fazit": "Die Gruppe kampf-mon-party umfasst laut ideenregister/register.json 40 Einträge: PARTY-01 bis 08, KAMPF-01, 02 und 04 bis 24 (KAMPF-03 gibt es nicht), MON-01 bis 09. Alle 40 IDs kommen in der Analyse vor. MON-08 ist aber mitten im status_register abgeschnitten und hat keine Bewertung; deshalb steht es unter fehlende_ids, den korrekten Text liefert die Korrektur. Status, Entscheidung (stand, durch, hinweis), Rest und Titel stimmen bei allen vollständigen Einträgen wörtlich; neun komplexe Einträge habe ich programmatisch verglichen. Die Kategorie „automatisch_erfuellt“ kommt nicht vor. Einen schweren Verstoß gegen die Architekturregeln habe ich nicht gefunden: Die Analyse hält Engine-Wahrheit, Spielerwissen und „keine zweite Mechanik“ durchgehend ein.\n\nBestätigt haben sich ihre stärksten Befunde: Phase-1 A.3 ist strenger als ENT-147, und ownConcern filtert nur nach „secret“ (src/knowledge.js:1005), nicht danach, ob Alaric das Anliegen gehört hat. „Kein Autoloot“ in Kanon §9 betrifft nur die Oberfläche, nicht die Engine-Beute (src/v4/loot.js:1). KAMPF-12 und KAMPF-23 hängen an Engine-Texten (src/combat.js:634/665/1735). Die Registerinkonsistenz zwischen PARTY-05 und PARTY-03 besteht tatsächlich.\n\nDie wichtigsten Fehler:\n1. PARTY-02 behauptet, an der Personenkarte fehle ein Einlade-Einstieg. Den gibt es seit E10 (people.js:46, hub.js:143, Masterplan §6.9), und der Party-Reiter nennt globale Sperrgründe bereits. Auch „im Spiel nicht geprüft“ ist widerlegt: User21 hat das Pane benutzt (feedback.txt Z. 14).\n2. PARTY-01 behauptet, die Party sei nur ein Hub-Reiter. Die Statusleiste zeigt aber ständig Partymarken mit HP und Modus (hub.js:31). Außerdem stellt die Analyse den Kampfabschluss ohne Begleiterfortschritt als Einschränkung dar, obwohl es ein ausdrücklicher Nutzerwunsch ist (User21 Z. 25). Damit kollidiert auch die Idee in PARTY-05, Stufenaufstiege am Porträt zu zeigen.\n3. MON-01 verbietet Kreatur-Fernkampf in der Darstellung, obwohl Spirit und Goblin caster schon heute auf MEDIUM magisch angreifen (content/monsters.json). Offen ist nur der Waffenfernkampf D2.\n4. KAMPF-21 liest aus ENT-437 eine Ablehnung von Warnungen heraus, die der Entscheidungstext nicht enthält.\n5. KAMPF-09 ordnet UX-31 und UX-34 zu, obwohl beide weder Initiative noch Gegnerwiedergabe abdecken.\n6. Mehrere Codebelege übernehmen veraltete Registerzeilen ungeprüft: combat.js:1348–1351, :1350, :413 und :75, hud.js:336. Ebenso passen in .289 planner.js:86 (KAMPF-08), commands.js:1285–1286 (MON-06) und population.js:13–58 (MON-07) nicht mehr zu den zitierten Inhalten.\n\nOhne Korrektur bestätigt sind 25 Einträge; 15 brauchen Korrekturen oder Ergänzungen."
+}

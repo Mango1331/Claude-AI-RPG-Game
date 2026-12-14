@@ -1,0 +1,408 @@
+{
+ "thema": "Karten mit Zoomstufen, grafische Charaktererstellung sowie Charakter-, Inventar-, Handels- und Progressionsfenster: Webrecherche und Zuordnung zu Avereth (Engine .289, Vision B als Rahmen)",
+ "erkenntnisse": [
+  {
+   "titel": "Sorcery!: Die Karte ist eine eigene Spielschicht und zugleich das Reiseprotokoll",
+   "inhalt": "Jon Ingold nennt die Karte \"the single best design decision\"; erst sie habe aus dem Spielbuch ein Spiel gemacht. Sie erfüllt fünf Aufgaben: Sie zeigt den Fortschritt, sie macht Verzweigungen ohne Text sichtbar (\"by taking the river, you've avoided the village\"), sie ist die strategische Ebene für Ziel und Risiko, sie dient als Checkpoint, weil man entlang der Route zurückspult, und am Ende ist sie die Bilanz der Reise. Die Figur gleitet zum Ziel, bei der Ankunft beginnt die Erzählung. Ingold nennt auch Fehler: Eine ungewöhnliche Palette und Schriftrollen-Abstraktion \"fought against the functionality and clarity\". Der Wechsel zwischen Karte und Geschichte wirkte bei optionalen Begegnungen hölzern. Besser wäre gewesen, die Karte auch während der Erzählung sichtbar zu lassen.",
+   "quelle": "Game Developer, Postmortem Steve Jackson's Sorcery! [V]",
+   "bedeutung_fuer_avereth": "Der Atlas sollte neben Orten auch Alarics tatsächlich gegangenen Weg als Tintenspur zeigen. Die Ankunftszeitpunkte liegen bereits in place.visited (turn, minute). Das verbindet Fortschritt und Erinnerung. Zurückspulen darf nur vorhandene Revisionen (Swipe, Edit) sichtbar machen; eine neue Rücksetzmechanik entsteht nicht. In Vision B gehört eine kleine Ortskarte dauerhaft in die Szenenspalte, die große Karte öffnet als Buch. Beim Stil gilt: Klarheit vor Pergament-Pathos."
+  },
+  {
+   "titel": "80 Days: Routen sind eine Belohnung aus Gesprächen, nicht Teil eines Menüs",
+   "inhalt": "Die frühe Fassung zeigte fast alle Routen auf dem Globus. Das Ergebnis \"simply wasn't fun\": Der Markt wurde zur Pflicht, die Zielwahl beliebig. Die Lösung war, alle Routen zu sperren. Freigeschaltet werden sie durch Erkunden, durch Gespräche (\"Met a captain? Have a fishing boat.\") und durch gekaufte Fahrpläne. Das dichte Netz in Europa war zuvor ein \"spaghetti-maze\". Eine Routenkarte nennt Fahrzeug, Abfahrt, Kosten und Dauer. Rezensionen loben, dass neues Wissen geplante Routen umwirft.",
+   "quelle": "Game Developer, Postmortem 80 Days [V]; TheSixthAxis [V]; GameSpot-Nutzerreview [S]; PCGamesN [S]",
+   "bedeutung_fuer_avereth": "Avereths Wissensmodell folgt genau diesem Prinzip: place.reported mit by, how (told, map, rumor, written) und den Ortsangaben des Berichts (where). Jeder neu gemeldete Ort ist ein Belohnungsmoment (UX-45) und trägt ein Quellsiegel. Gezeichnet werden nur bekannte Verbindungen; das verhindert auch das Spaghetti-Netz. Eine Reisekarte kann Gruppe, Basiszeit und den Auftrag am Ziel zeigen, aber keine erfundene Abfahrt und keine erfundene Dauer."
+  },
+  {
+   "titel": "Pathfinder Kingmaker: Wer einen Ort kennt, kennt noch nicht den Weg",
+   "inhalt": "Laut Tutorial lernt man Orte durch Gespräche oder findet sie zufällig: \"After learning about a location, you must find the way there yourself.\" Man bewegt sich über Pfeile am Party-Token, unterwegs warten Zufallsbegegnungen. Einen verlassenen Begegnungsort erreicht man nicht wieder. Traglast verlangsamt das Reisen auf der Weltkarte; Foren beschreiben den Nebel im Süden als Sperre bis zum nächsten Kapitel.",
+   "quelle": "Gamer Guides, Kingmaker In-Game-Tutorials [V]; Steam- und GOG-Foren [S]",
+   "bedeutung_fuer_avereth": "Das stützt FP-02 aus dem GPT-Review: Ortsbaum und Elternbeziehung sind keine Straßenkanten. Gemeldete Orte erscheinen als „bekannt, Weg nur nach Hörensagen“. PULSE-Unterwegs-Ereignisse werden keine Kartenknoten, solange die Engine dort keinen Ort gebucht hat. Langsameres Reisen durch Traglast wird nicht übernommen; Traglast ist nach Kanon §10 unerwünscht."
+  },
+  {
+   "titel": "Battle Brothers: Die Weltform ist sichtbar, Details nur im Sichtkreis, Ziele werden mit Worten beschrieben",
+   "inhalt": "Die Welt ist prozedural erzeugt. Ihre Grundform ist sichtbar; Details verdeckt Nebel, außer in Sichtkreisen um Trupp und Siedlungen. Der Radius hängt von Tageszeit und Hügeln ab. Straßen sind laut Ladetipp \"the fastest way … but not always the safest\". Jedes Gelände hat eigene Multiplikatoren für Tempo, Sicht und Nahrung; Häfen dienen als Schnellreise. Spieler wünschen sich eine Reisezeitangabe zu Zielen, die das Spiel offenbar nicht hat. Vertragsorte werden über Himmelsrichtung und Regionsnamen beschrieben. Spieler halten die Himmelsrichtung für verlässlicher; dass Entfernungen nach Luftlinie statt Wegstrecke bemessen sind, verwirrt.",
+   "quelle": "Battle-Brothers-Wiki, Ladetipps [S]; Nexus-Mod „partially explored map“ [S]; Steam-Diskussionen (Suchauszug, Zuordnung einzelner Zitate zum Thread unsicher) [S]",
+   "bedeutung_fuer_avereth": "Übertragbar ist die vage, aber ehrliche Wegbeschreibung. Avereth speichert sie bereits in Worten: lore.json nennt etwa „a moss-grown hill half a day's walk east of Ashbridge“, Berichte tragen reports.where. Sichtkreise und Geländetempo setzen Koordinaten voraus und entfallen. Aus der Luftlinien-Verwirrung folgt: Keine Lage zeichnen, die eine Entfernung nahelegt, wenn die Engine keine Entfernung kennt."
+  },
+  {
+   "titel": "Wildermyth: Gebiete als Kacheln, Nebel weicht kapitelweise",
+   "inhalt": "Die Karte ist ein zufälliges Raster aus Territorien mit Biom und meist einer Siedlung. Meer, Seen und Hochgebirge sind unpassierbar; Brücken und Pässe lassen sich bauen. Zu Beginn jedes Kapitels weicht der Nebel. Befall durch Feinde ist ein Risiko, keine Sperre. Eine Jahreszeit dauert rund 36 Tage; das Reisetempo sinkt mit dem Alter der Helden.",
+   "quelle": "Wildermyth-Wiki, Overland map und Territory [S]; Steamah-Guide zur Zeit [S]",
+   "bedeutung_fuer_avereth": "Für die Reichsebene eine gute Form: Umland, Wildnis und Jagdgebiete als illustrierte Kacheln statt als Punkte. Eine Gefahrenstufe erscheint nur, wenn sie bekannt ist und aus einem vorhandenen Feld stammt (etwa danger: settled am Umland). Kapitelweiser Nebel ist Mechanik und entfällt; Avereths „Nebel“ ist schlicht Nichtwissen. Die Kachelbilder wären vorbereitete Assets je Biom."
+  },
+  {
+   "titel": "Disco Elysium: Die Karte ist ein gekaufter, veralteter Gegenstand",
+   "inhalt": "Die Karte von Martinaise kauft man im Buchladen für 90 Cent. Sie ist \"out-of-date\", zeigt aber die wichtigsten Landmarken und öffnet über das Journal. Den Westteil trennt ein Kanal mit kaputter Schleuse ab; er öffnet sich durch Fortschritt, nicht durch Nebel.",
+   "quelle": "Shacknews [V]; Disco-Elysium-Wiki, Map of Martinaise [S]; Gamepressure [S]",
+   "bedeutung_fuer_avereth": "Avereth bucht schon heute Berichte mit how: 'map' (knownNote: „on a map, <Person>“). Eine gekaufte oder geschenkte Karte kann deshalb im Atlas ein eigenes Blatt mit Herkunft bekommen, etwa „Karte des Kartenmachers, Tag 4“. Das ist diegetisch, ehrlich unzuverlässig und spielerisch ein Kaufanreiz. Es entsteht keine neue Mechanik; angezeigt werden nur gebuchte Berichte."
+  },
+  {
+   "titel": "Pentiment: Die illustrierte Ortskarte dient nur zum Nachschlagen",
+   "inhalt": "Die Karte zeigt Tassing, Außenbezirke und Abtei. Verbindungen erscheinen als Straßen oder als Öffnungen in der Abtei. Sie dient laut Rezension nur der Orientierung; Schnellreise gibt es nicht. Zeitdruck entsteht durch Tätigkeiten wie gemeinsame Mahlzeiten und Gespräche. Ob bloßes Gehen Zeit kostet, ließ sich nicht belegen.",
+   "quelle": "Prima Games (nur Suchauszug, Seitenabruf 403) [S]; Adventure Game Hotspot [S]; Adrian Hon [S]",
+   "bedeutung_fuer_avereth": "Vorbild für die Stadt-Zoomstufe: Bezirke und Häuser als illustrierte Vignetten, Verbindungen nur, wo sie bekannt sind. Anders als bei Pentiment ist die Avereth-Karte zugleich Eingabe. Ein Klick erzeugt den Reiseentwurf derselben Option wie in „Wege & Ziele“ (D4, #go). Aufbrechen bleibt eine ausdrückliche Handlung."
+  },
+  {
+   "titel": "Darkest Dungeon: Räume, Korridorkacheln und eine Fackel als Standort",
+   "inhalt": "Räume sind große graue Quadrate, Korridore haben 1 bis 8 Kacheln. Eine Fackel markiert den Standort. Symbole stehen für Kuriosität, Kampf, Falle, Hindernis, Geheimraum und Eingang. Besuchte Räume tragen eine goldene Kontur, unerkundete bleiben dunkel. Scouting (Basis 25 %) enthüllt nahe Teile. Courtyard-Expeditionen enthüllen die Karte Raum für Raum.",
+   "quelle": "Darkest-Dungeon-Wiki, Dungeon map [V]",
+   "bedeutung_fuer_avereth": "Passt fast 1:1 zu UI-5/F8 für Living Dungeons, die je Ebene eine lineare Abschnittsfolge sind. Übernehmen: Fackel, Kachelkette, Symbole nur für bekannte Features, Markierung von besucht, aktuell und Rückweg. Nicht übernehmen: das Gesamtlayout mit Räumen im Zustand „unbekannt“. Es verrät die Länge der Ebene und verletzt Wahrheitsregel 2. Der Courtyard-Modus (Raum für Raum) ist das richtige Vorbild; dazu passt „zuletzt geräumt Tag n“ (UX-47)."
+  },
+  {
+   "titel": "Sunless Sea: Nicht maßstäblich, aber in sich stimmig",
+   "inhalt": "Die Karte entsteht aus einem Kachel-„Deck“, das bei jedem Spiel nach Platzierungsregeln neu gemischt wird. Der Maßstab \"can't be realistic\". Boote sind realistisch groß und dienen als Bezugspunkt; die Geografie ist stark verkleinert und \"laterally compacted\". Der Maßstab \"has to be internally coherent\". Der Nebel lichtet sich beim Fahren, die Seekarte füllt sich.",
+   "quelle": "Failbetter, Mapping the Sunless Sea [V]; GameSpot-Review [S]",
+   "bedeutung_fuer_avereth": "Das begründet eine illustrierte, nicht maßstäbliche Avereth-Karte: Kohärenz zählt mehr als Genauigkeit. Für die festen Inhaltsorte (acht Siedlungen in fünf Reichen, Dungeons mit where-Text) wäre eine gemalte Kulisse möglich. Sie behauptet aber eine Lage und braucht deshalb eine Weltmodellentscheidung; das GPT-Review spricht hier von „zwei Horizonten“. Dynamische Orte bleiben topologisch."
+  },
+  {
+   "titel": "Topologisch oder geografisch: Adams und die U-Bahn-Pläne",
+   "inhalt": "Adams rät, zuerst zu fragen, was der Betrachter tun will: \"Don't just dump out data because you have it available.\" Symbolische Karten wie der Plan der Londoner U-Bahn zeigen Beziehungen klarer. Gerichtete Graphen aus Kästchen und Linien genügen, wenn nur Verbindungen zählen. Er empfiehlt eine feste Ausrichtung und Landmarken; Farbe koste am Bildschirm nichts. Die Literatur zu Nahverkehrsplänen ergänzt: Geografie verdeckt die Netzstruktur, Mischformen mit Landmarken sind üblich, und Ortskundige tragen ein geografisches Bild im Kopf.",
+   "quelle": "Ernest Adams, Designer's Notebook: Cartographic Cartwheels [V]; Human Transit [S]",
+   "bedeutung_fuer_avereth": "Avereths Daten sind topologisch: Ortsbaum, bekannte Wege, Dungeonabschnitte. Daraus folgt eine Mischform. Das topologische Wissensnetz ist die Wahrheit; darunter liegt höchstens eine Stimmungskulisse ohne Aussagekraft, gestempelt „schematisch, nicht maßstäblich“. Ausrichtung und Positionen bleiben fest, weil das Layout deterministisch aus den IDs entsteht. So bleibt die Orientierung über Sitzungen hinweg erhalten."
+  },
+  {
+   "titel": "Breath of the Wild (Analyse von Stamen): Stufenzoom, Beschriftung je Zoomstufe, Zwischenzustände",
+   "inhalt": "Die Karte zoomt in Stufen statt stufenlos. Kleine Orte werden erst beim Hineinzoomen beschriftet. „Unentdeckt“ hat eine eigene Textur statt eines Nebels. Es gibt einen Zwischenzustand: entdeckt, aber unvollständig (orange), gegenüber abgeschlossen (blau). Spieler setzen bis zu 100 Stempel ohne Text; Pins dienen als einmalige Wegweiser. Kritik: Die Karte aktualisiert sich nicht in Echtzeit.",
+   "quelle": "Stamen, Review der BotW-Karte [V]",
+   "bedeutung_fuer_avereth": "Direkt übertragbar. Die Zoomstufen entsprechen den Ebenen des Ortsbaums (PLACE_KINDS realm, region, wilderness, settlement, district, site, interior, dazu Dungeon und Ebene); jede Ebene hat eigene Beschriftungen. Zustände sind gehört, besucht und erledigt (etwa Ebene geräumt, Auftrag dort abgegeben). Spielerstempel werden lokale Notizen und gelangen nie in Prompt oder Events."
+  },
+  {
+   "titel": "Hollow Knight: Teilkarte vom Kartografen, Eintragen bei Rast",
+   "inhalt": "Teilkarten je Gebiet kauft man beim Kartografen Cornifer; ohne gekaufte Feder lässt sich die Karte nicht aktualisieren. Neues trägt die Figur erst beim Sitzen auf einer Bank ein. Erkundete Bereiche sind farbig mit festen Linien. Eine Schnellkarte erscheint als Overlay, während man weitergeht.",
+   "quelle": "Hollow-Knight-Wiki, Map und Map and Quill [S]",
+   "bedeutung_fuer_avereth": "Die zwei Wissensquellen, gekaufte Karte und eigene Erkundung, entsprechen reported (how: 'map') und visited. Das Eintragen erst bei Rast ist Mechanik und wird nicht übernommen, denn Wissen gilt sofort. Als Darstellung taugt es: Neue Einträge leuchten im nächsten ruhigen Moment kurz auf. Die Schnellkarte entspricht der Minikarte in der Szenenspalte von Vision B."
+  },
+  {
+   "titel": "Baldur's Gate 3: „Who are you?“, feste Reihenfolge, Punktekauf mit Grenzen",
+   "inhalt": "Die Abschnitte heißen Origin, Race, Starting class, Background, Ability scores, Skills und Appearance. Für Attribute gibt es 27 Punkte: Werte von 8 bis 15, ab 14 kostet jeder Punkt doppelt, danach kommen +2 und +1. Die Klasse lässt sich später im Lager gegen Gebühr zurücksetzen; Rasse und eigener Hintergrund bleiben fest. Hintergründe bringen Inspiration-Ziele, und Larian betont die Reaktionen der Welt auf Rasse und Klasse.",
+   "quelle": "bg3.wiki, Character creation [V]; PlayStation Blog (Larian) [V]",
+   "bedeutung_fuer_avereth": "Vorbild für die Form, nicht für den Umfang: ein Reiter-Stepper mit großer Vorschau, der die Endgültigkeit sichtbar macht. Avereth hat zwei Schritte: eine Klasse aus drei, dann genau zwei von sechs Starterskills (creation.js, campaign_start.json). Die Startwerte sind fest (alle 5, je +1 auf die zwei Favored-Attribute), Name und Herkunft ebenso. Bei der Erstellung gibt es deshalb keinen Punktekauf. Das Gefühl des Punktekaufs gehört zum Level-up mit 5 freien Punkten und #assign."
+  },
+  {
+   "titel": "Pathfinder: Wrath of the Righteous: Schwierigkeitsmarken und empfohlener Build",
+   "inhalt": "Die Schritte sind Porträt, Klasse, Rasse, Hintergrund, Attribute (25 Punkte), Skills, Talente und Gottheit. Klassen tragen Schwierigkeitskreise. Es gibt einen automatischen empfohlenen Build. Prestigeklassen sind schon bei der Erstellung zur Planung sichtbar. Attribute steigen danach nur über Gegenstände.",
+   "quelle": "Prima Games [S]; PC Gamer, Review [S]; Steam-Thread zum Punktekauf [S]",
+   "bedeutung_fuer_avereth": "Übernehmen: eine Komplexitätsmarke je Starterskill (das Feld complexity steht in classes.json) und einen Knopf „Vorschlag“. Nicht übernehmen: eine Vorschau künftiger Klassen. Avereths Klassen- und Skill-Evolution wird je Figur aus Taten erzeugt, also wäre jede Zukunftsvorschau erfunden. Stattdessen nur die bekannten Regeln zeigen: P1–P5, Rang E ab Level 15, Entwicklung aus echten Begegnungen."
+  },
+  {
+   "titel": "Disco Elysium: Archetypen statt einer Zahlenwand",
+   "inhalt": "Es gibt vier Attribute mit je sechs Skills. Die drei Archetypen Thinker, Sensitive und Physical helfen Spielern, die sich überfordert fühlen; daneben gibt es einen eigenen Build mit Signature Skill. Die Erstellung ist fast nur funktional, kaum kosmetisch. Die Attribute öffnen oder schließen Dialogoptionen.",
+   "quelle": "PlayStation Blog, What kind of detective to become [V]; Gamepressure [S]",
+   "bedeutung_fuer_avereth": "Avereths drei Klassen eignen sich als Archetypkarten: Krieger (STR/VIT), Magier (INT/WIL), Schurke (AGI/PER). Jede Karte bekommt ein vorbereitetes Bild, einen Satz zur Spielweise und die echten Folgen: Startausrüstung des Kits sowie HP, MP und STA aus deriveCharacter. Die zwei gewählten Starterskills werden als „Handschrift“ der Figur hervorgehoben."
+  },
+  {
+   "titel": "Solasta: drei Wertemethoden, beliebig neu würfeln, Blick auf höhere Stufen",
+   "inhalt": "Angeboten werden Standard Array, Point Buy mit 27 Punkten und 4d6 mit Streichung des niedrigsten Würfels; man darf beliebig oft neu würfeln, ein Knopf „optimize“ verteilt die Würfe passend zur Klasse. Der Klassenbildschirm hat „At Higher Levels“ und eine anpassbare Startausrüstung. Hintergrund und Gesinnung liefern Persönlichkeitsflags für Dialogzeilen. Reihenfolge: Rasse, Klasse, Hintergrund, Werte, Fertigkeiten, Identität.",
+   "quelle": "Solasta Dev Update 14 [V]; PC Invasion [S]",
+   "bedeutung_fuer_avereth": "Die Frage Würfeln gegen Punktekauf stellt sich bei Avereths Erstellung mechanisch nicht, weil die Startwerte fest sind; ein Würfelritual wäre eine zweite Mechanik. Übertragbar sind drei Dinge: ein Knopf „Vorschlag“, der nur die Auswahl vorbelegt; statt „At Higher Levels“ die sicher bekannten Daten eines Skills (Kosten, Reichweite, Regeln der P-Stufen); die Startausrüstung des Kits als Papierpuppe."
+  },
+  {
+   "titel": "Wildermyth, Darkest Dungeon, Kenshi: Figuren aus dem Zufall und Startszenarien",
+   "inhalt": "Wildermyth erzeugt Helden mit Aussehen und zwei Persönlichkeitswörtern, die der Spieler verfeinern kann; frühere Helden kommen in einen Legacy-Pool. Darkest Dungeon kennt keine Erstellung: Rekruten kommen mit der Postkutsche und haben zufällige Macken, mindestens eine positive und eine negative. Kenshi bietet Startszenarien mit unterschiedlicher Härte: Wanderer als kanonischen Standard, Händler, Freedom Seekers und Nobodies in einer zufälligen Stadt.",
+   "quelle": "Wildermyth (PC PowerPlay, AV Club) [S]; Darkest-Dungeon-Wiki, Quirk [S]; Kenshi-Guides und Wiki Main Menu [S]",
+   "bedeutung_fuer_avereth": "Für Alaric nicht übertragbar: Er ist fest gesetzt (Alaric Red, 18, Mensch, Herkunft Erde, geheim). Übertragbar auf Begleiter: eine Rekrutierungskarte, die nur bekannte Züge zeigt (F9). Eine Startwahl wie bei Kenshi entspräche der Startstadt, die heute das {{pick}}-Makro der First Message zieht (Alderwatch, Glassmere oder Ashbridge). Sie zur Wahl zu stellen wäre eine Entscheidung für Host und Kanon; heute lässt sich die gezogene Stadt nur als Karte anzeigen."
+  },
+  {
+   "titel": "Pillars of Eternity: keine schlechten Builds, Warnsterne statt Verbote",
+   "inhalt": "Sawyer: \"We wanted to have no bad builds.\" Jedes Attribut wirkt auf mehrere Werte, und ungewöhnliche Figuren wie der \"perceptive barbarian\" sollen funktionieren. Für Zauberer steht ein Stern neben Might, damit Spieler den Wert nicht aus Gewohnheit vernachlässigen.",
+   "quelle": "PCGamesN-Interview mit Josh Sawyer [V]; GDC Vault „Gods and Dumps“ [S]; GameBanshee [S]",
+   "bedeutung_fuer_avereth": "Für den Attribut-Stepper beim Level-up: Favored-Attribute der Basisklasse markieren (die Daten liegen vor) und je Attribut die abgeleiteten Folgen live zeigen, etwa PER auf Initiative im Experimentstand N10. Keine Wertung als „schlecht“. Während eines Kampfes bleibt die Verteilung gesperrt (Kanon seit .281)."
+  },
+  {
+   "titel": "Dragon Age: Die Herkunft als spielbarer Prolog",
+   "inhalt": "Origins bietet sechs spielbare Ursprünge mit mehrstündigem Prolog; Entscheidungen wirken nach, der Nachname folgt der Herkunft. In Veilguard wählt man Lineage, Klasse mit drei sichtbaren Spezialisierungsrichtungen und eine Fraktion, die Vorgeschichte und Begleiter bestimmt. Klasse und Lineage sind danach fest.",
+   "quelle": "PC Gamer, Great moments: Choosing your origin [S]; Kotaku [S]; Xbox Wire [V]; Game Informer [S]",
+   "bedeutung_fuer_avereth": "Avereths Herkunft ist ein gesetzter Kern: transmigriert, als geheime Tatsache nur Alaric bekannt. Das ergibt einen idealen Prolog: Die Erstellung wird zur System-Sequenz nach dem Erwachen am Straßenrand. Eine Herkunftswahl gibt es ohne Kanonänderung nicht; die Vorgeschichte entsteht im Spiel."
+  },
+  {
+   "titel": "Kernbefund: Avereth hat bereits ein kanonisches „System“",
+   "inhalt": "content/rules_text.json, Abschnitt system.0: \"The System is Alaric's private, neutral, computer-like RPG interface\". Es zeigt private Oberfläche, Abfragen, automatische Hinweise und die Charaktererstellung. NPCs sehen keine System-Panels. Das System antwortet nur aus bekanntem Zustand und gibt sonst \"UNKNOWN or NOT TRACKED\" zurück. Abschnitt system.1: System-Befehle verbrauchen null Story-Zeit und ändern nichts. Die Beschriftungen der Erstellung (\"CHARACTER CREATION — STEP 1/2\") stehen in campaign_start.json.",
+   "quelle": "Avereth-Engine .289: content/rules_text.json (system.0–2), content/campaign_start.json (intern gelesen)",
+   "bedeutung_fuer_avereth": "Statusfenster im Stil von Solo Leveling oder LitRPG sind in Avereth diegetisch legitim: Die Oberfläche ist das System. Damit gibt es eine klare Zweiteilung. System-Fenster sind exakt, neutral und privat (Werte, Skills, Angebote, Meldungen, Erstellung). Weltdokumente wie Atlas, Chronik und Personenbuch zeigen Alarics subjektives Wissen mit Quellen. „Lesen ist folgenlos“ ist bereits System-Regel. Offener Punkt: Ein eigenes visuelles System-Register berührt D2 und wäre als nicht bindende D2-Studie zu prüfen."
+  },
+  {
+   "titel": "Solo Leveling und LitRPG: Statusfenster, Klammermeldungen, Jobwechsel",
+   "inhalt": "Solo Leveling: Arise hat fünf Werte (Strength, Vitality, Agility, Intelligence, Perception), 5 Punkte pro Level und ein Zuteilungsmenü mit Reset gegen Gold. Im Manhwa erzeugt das System eine Jobwechsel-Prüfung und bietet eine verborgene Klasse an, die zu Jinwoos Kampfstil passt; lehnt er ab, fragt es nach. Ein LitRPG-Schreibratgeber empfiehlt Teil-Statusblätter (\"just what's relevant now\"), Werte nur an bedeutsamen Stellen und seltene, emotionale Level-ups. The Wandering Inn setzt [Klammermeldungen], liefert sie im Schlaf und färbt sie nach Bedeutung.",
+   "quelle": "Sportskeeda/Dotesports zu Solo Leveling: Arise [S]; Solo-Leveling-Wiki, Job Change Quest [S]; Beebom [S]; litrpgreads.com [V]; Wandering Inn Wiki, System messages [V]",
+   "bedeutung_fuer_avereth": "Avereths Werte STR, VIT, AGI, INT, PER und WIL entsprechen Solo Leveling plus WIL, und auch die 5 freien Punkte pro Level stimmen überein. Die Klassenentwicklung entspricht dem Jobwechsel, nur ohne Prüfungsdungeon: F→E bei Level 15, zwei bis drei einmalig festgelegte Optionen, die class_growth.js aus Spielstil, Tags, Werten und Taten ableitet, ausdrückliche Annahme, Aufschub erlaubt. Meldungen erscheinen kompakt in Klammerform im Statusband, Vollfenster nur bei Meilensteinen. Tagesaufgaben wie die Daily Quest aus Solo Leveling sind im Kanon unerwünscht."
+  },
+  {
+   "titel": "Level-up-Zeremonien: Feier nach Seltenheit dosieren und nur Gebuchtes zeigen",
+   "inhalt": "Die UX-Literatur rät, nur dort zu feiern, wo der Nutzer echten Fortschritt spürt, die tatsächlichen Gewinne klar zu zeigen und reduzierte Bewegung anzubieten. Häufige Momente sollen leicht ausfallen, seltene groß. Stardew Valley lässt den Beruf erst nach dem Schlafen wählen: auf Stufe 5 zwischen zwei Optionen, auf Stufe 10 abhängig von der ersten Wahl. Ein dokumentierter Fehler zeigt dabei, dass Tagesbilanz und tatsächlich gebuchtes Geld auseinanderliefen. Hades bietet einen aus drei Segen mit Seltenheitsfarbe an.",
+   "quelle": "UX Planet [S]; Brad Woods, Digital Garden [S]; Outlook Respawn [S]; Stardew-Wiki, Professions [S]; Stardew-Forum, Bugreport [S]; Hades-Wiki, Boons [S]",
+   "bedeutung_fuer_avereth": "Drei Stufen. Level-up kommt häufig: ein goldener Lauf über die XP-Leiste und ein Hinweis „+5 Punkte“. P-Stufe und Skill-Evolution sind mittel: je eine Karte. Rang F→E und Klassenwahl sind selten: eine Vollbild-Schwelle mit Lebensbilanz. Die Engine bietet Entwicklungen ohnehin nur in sicheren Zügen an (safe() in class_growth.js), die Zeremonie folgt diesem Takt. Alle Werte stammen aus gebuchten Events und werden nie vorausberechnet; so entsteht der Stardew-Fehler nicht."
+  },
+  {
+   "titel": "Diablo IV, Diablo III, Path of Exile: Vergleich, Dichte, Details auf Abruf",
+   "inhalt": "Diablo IV zeigt mit „Advanced Tooltip Compare“ Gewinne grün und Verluste rot, sonst per Shift. Spieler klagen über zu große Tooltips und zu viele gestapelte Symbole. Diablo III verdichtete Vergleiche auf Leben, Schaden und Schutz. Die Paragon-Bretter in Diablo IV bestehen aus Knoten, Glyphen und Legendärknoten. Path of Exile beschreibt Mods möglichst einzeilig; die erweiterte Beschreibung per Alt ist inzwischen immer an. Den Passivbaum halten auch die Entwickler für Neulinge kaum zugänglich.",
+   "quelle": "Den of Geek [S]; Blizzard-Forum [S]; Diablo-III-Blog 2012 [S]; Maxroll, Paragon Boards [S]; Path-of-Exile-Forum [S]; PoE-Blog 2017 [S]; Mechanikanalyse PoE-Passivbaum [S]",
+   "bedeutung_fuer_avereth": "Für das Inventar: ein Vergleich mit drei verdichteten Kennzahlen (Schaden, Verteidigung, betroffene Ressource) aus Engine-Formeln, der Rest aufklappbar (F6), Details per Alt oder Klick. Keine Paragon- oder Passivbäume: Avereth hat bewusst keine festen Bäume, und eine Zukunftsfläche würde Optionen erfinden."
+  },
+  {
+   "titel": "Kingdom Come: Deliverance II und Witcher 3: Feilschen und Händlergold",
+   "inhalt": "In KCD2 feilscht man über einen Regler mit Gegenangeboten; eine versteckte Geduldsleiste läuft mit, Ruf und Charisma wirken auf das Ergebnis. In Witcher 3 haben Händler begrenztes Gold, und die Preise unterscheiden sich je Händler. Ein Bücher-Reiter wurde im Inventar nachgerüstet.",
+   "quelle": "VideoGamer, Dotesports, Sportskeeda [S]; Gamepressure, GamesBeat [S]",
+   "bedeutung_fuer_avereth": "Regler und Geduldsleiste wären eine zweite Handelsmechanik mit verborgenen NPC-Werten und passen nicht. In Avereth bleibt Verhandeln Erzählung; bindend ist nur das gebuchte Angebot (Endsumme je Los, Abrechnung je Position, „PRICE STANDS“). Die Oberfläche bietet ein Gegenangebot nur als Entwurf an. Händlergold erscheint nur, wenn Alaric es weiß. Reiter nach Art (Waffen, Rüstung, Verbrauch, Auftragsgut, Sonstiges) sind sinnvoll."
+  },
+  {
+   "titel": "Divinity: Original Sin 2: Tausch in zwei Spalten mit Waage",
+   "inhalt": "Das Handelsfenster hat zwei Spalten, „your offer“ und „trader's offer“. Ein Waage-Knopf füllt mit Gold auf; ist der Tausch unausgeglichen, heißt es „insults me“. Ein Stern zeigt Haltung und Rabatt, beim Überfahren erscheint der angepasste Preis.",
+   "quelle": "Fextralife-Wiki, Bartering [S]; Steam-Diskussionen [S]",
+   "bedeutung_fuer_avereth": "Die Zwei-Spalten-Ansicht passt als Anzeige, etwa als Hauptbuch. Links stehen die Positionen des bindenden Angebots mit Ware, Menge und Preis. Rechts steht Alarics Auswahl mit Mengen-Stepper bis zur angebotenen Menge, darunter Summe und Gold danach. Es gibt keinen Waage-Knopf, der Preise erzeugt, und keinen Rabattstern. Haltung zeigt der Kanon nur ab ±20 und nie als Preisfaktor."
+  },
+  {
+   "titel": "Disco Elysium, Thought Cabinet: Slots, Zeit, vorläufig und endgültig",
+   "inhalt": "Gedanken werden in Slots internalisiert; die Restzeit ist sichtbar. Während der Forschung gilt ein vorübergehender Effekt, danach ein dauerhafter. Man kann abbrechen; weitere Slots kosten Skillpunkte. Laut Entwicklern hätte die Funktion das Projekt fast versenkt.",
+   "quelle": "Gamepressure, VGTimes [S]; GameSpot (Seitenabruf 403, nur Suchauszug) [S]",
+   "bedeutung_fuer_avereth": "Vorbild für Avereths Lernziele (höchstens drei, legitime Quelle, Lernzeit, LP, #abandon) und für die Passive-Slots (vier unterhalb von Rang B, Ersatz in einem Schritt). Beides passt in ein „Kabinett“ mit Fortschritt und Quelle. Warnung aus dem Beispiel: die Darstellung einfach halten und keine neuen Regeln einführen."
+  }
+ ],
+ "techniken": [
+  {
+   "name": "Semantischer Zoom über den Ortsbaum (Welt → Reich → Siedlung → Ort → Dungeon/Ebene)",
+   "wie": "Ein reines Lesemodell baut aus state.places und knownPlace() einen Baum nur bekannter Knoten. Jede Zoomstufe ist eine Baumebene mit eigener Beschriftungsdichte (nach dem Stamen-Prinzip). Der Ortspfad (UX-02) dient als Brotkrumen-Steuerung. Das SVG-Layout entsteht deterministisch aus einem stabilen Hash der IDs; Ausrichtung und Positionen bleiben über Sitzungen gleich. Der Stempel „schematisch, nicht maßstäblich“ ist immer sichtbar. Ein Klick auf einen Knoten öffnet dessen Ebene oder den Reiseplan.",
+   "aufwand": "M–L (das Dungeon-SVG aus E9 und travel_options.js sind wiederverwendbar)",
+   "risiko": "Ein topologisches Layout kann als Geografie gelesen werden. Gegenmittel: keine Himmelsrichtungen, keine Entfernungslinien, gleiche Kantenlängen. FP-01: das Modell nicht direkt auf createProjection aufsetzen, sondern auf knownPlace/travel_options, und mit einem Geheimhaltungstest wie in E9 absichern."
+  },
+  {
+   "name": "Wissenszustände mit Quellsiegel",
+   "wie": "Fünf sichtbare Zustände aus known.js. Unknown erscheint gar nicht. Reported ist gestrichelt und trägt ein Siegel für die Quelle (erzählt, Karte, Gerücht, schriftlich) samt Name des Berichtenden und den gespeicherten Ortsworten (reports.where). Visited ist fest gezeichnet und mit Datum versehen. False ist durchgestrichen und liegt im Archiv. „Ältere Hinweise“ verblassen nach HINT_ARCHIVE_DAYS = 7. Zusätzlich gibt es einen Zustand „erledigt“ (Ebene geräumt, Auftrag abgegeben).",
+   "aufwand": "S–M",
+   "risiko": "Gering. Nur knownNote/knownShort und vorhandene Felder lesen. Vorsicht bei UX-11-Links in alten Zügen: später erworbenes Wissen nicht in frühere Kapitel zurückschreiben (FP-01)."
+  },
+  {
+   "name": "Reisedauer als Band, ohne ETA",
+   "wie": "Statt einer Ankunftszeit nennt die Karte eine Kategorie aus arrivalFloor(): „nah (Annäherung)“ mit 0, „innerhalb der Siedlung oder des Gebiets“ mit mindestens 15 Minuten, „Überland“ mit mindestens 1 Stunde. Darunter steht kursiv das Hörensagen mit Quelle, etwa „laut Ossen: zwei Tage in den Weald“. Ein Dämmerungshinweis erscheint nur, wenn schon die Mindestzeit über den Sonnenuntergang reicht („frühestens …“). Eine offene Reise bekommt eine Fortschrittsleiste ohne Prozentangabe, nur mit Etappen.",
+   "aufwand": "S",
+   "risiko": "„Mindestens“ wird als Zusage gelesen. Deshalb das Wort durchgehend verwenden und PULSE-Halte nicht vorhersagen; verborgene Gefahren dürfen nie in Anzeige oder Sortierung einfließen (D10, GPR3)."
+  },
+  {
+   "name": "Karte als Eingabe, ohne Autoreise",
+   "wie": "Ein Klick auf einen erreichbaren Knoten erzeugt den Reiseplan derselben Option wie in „Wege & Ziele“ (D4, gleiche Zielvalidierung, #go). Der Plan bietet zwei Knöpfe: „Aufbrechen“ für den sofortigen Zug und „Als Entwurf“ für den Text in der Eingabe. Kein Doppelklick-Aufbruch (FP-02). Mit Stealth-Schalter nach D11.",
+   "aufwand": "S–M",
+   "risiko": "Zielwechsel bei offenem Entwurf. Die bestehende Entwurfslogik nutzen und keinen zweiten Reiseweg anlegen."
+  },
+  {
+   "name": "Dungeonkarte im Courtyard-Stil",
+   "wie": "Jede Ebene ist ein Band aus Kacheln. Abschnitte und Räume erscheinen nur, wenn roomKnown() sie kennt. Eine Fackel markiert den Standort. Symbole gibt es nur für bekannte und nicht verborgene Features (Tor, Siegel, Sperre, Abstieg). Ein Stummel erscheint nur am eigenen Standort, wo sectionStep einen nächsten Schritt kennt. Der Rückweg zum Ausgang ist hervorgehoben, „zuletzt geräumt Tag n“ steht an der Ebene. Ebenen werden als gestapelte Bänder gezeigt.",
+   "aufwand": "M (Erweiterung von E9: dungeon_map.js, dungeon_map_svg.js)",
+   "risiko": "Die Länge der Ebene könnte durchsickern. Der bestehende Geheimhaltungstest aus E9 (verborgene Daten ändern, Karte bleibt gleich) gilt weiter."
+  },
+  {
+   "name": "Zwei-Schichten-Karte: gemalte Kulisse unter topologischem Netz",
+   "wie": "Unter das Netz kommt eine vorbereitete, illustrierte Kulisse je Reich und je fester Siedlung als Asset, nach dem Muster des Medienpakets (97 Hintergründe, Auswahl nach Engine-Zustand). Die festen Inhaltsorte bekommen hand-autorisierte Ankerpunkte in einem Asset-Manifest. Dynamische Orte erscheinen als Satelliten um ihren Elternknoten statt an einer Position. Die Kulisse ist ohne bekannte Orte entsättigt.",
+   "aufwand": "L plus Assets",
+   "risiko": "Eine gemalte Lage ist eine Weltaussage (Sunless Sea: „internally coherent“). Das braucht eine Weltmodellentscheidung des Nutzers, weil Lage und where-Texte übereinstimmen müssen. Bis dahin nur als Studie."
+  },
+  {
+   "name": "Charaktererstellung als System-Erwachen (E11)",
+   "wie": "Drei Bildschirme. Erstens „Erwachen“: Statusfenster mit festen Werten (alle 5), Name und Alter, ein Hinweis auf die Herkunft nur als Alarics eigenes Wissen. Zweitens drei Archetypkarten: Bild als Asset, Favored-Attribute leuchten +1, HP, MP und STA live aus deriveCharacter, die Ausrüstung des Kits als Papierpuppe. Drittens die sechs Skillkarten der Startpools, genau zwei wählbar, mit Kosten, Reichweite, Tags und complexity. Gesendet werden die gewöhnlichen Erstellungsnachrichten (selectClass/selectSkills); ein Knopf „Vorschlag“ belegt nur die Auswahl vor.",
+   "aufwand": "M",
+   "risiko": "F10/E11 ist optional und braucht einen ausdrücklichen Wunsch. Zwei Nachrichten mit Swipe- und Regenerate-Folgen sind zu prüfen. Keine Daten, die die Engine bei der Erstellung nicht kennt, und keine Zukunftsvorschau von Klassen."
+  },
+  {
+   "name": "Statusfenster im System-Register mit Stepper",
+   "wie": "Ein kompaktes Fenster: Name, Level, Machtrang, Klasse oder Evolution, HP/MP/STA/XP, die sechs Werte mit Basis und Bonus. Freie Punkte verteilt ein Stepper mit Live-Vorschau der abgeleiteten Werte; der entstehende atomare Befehl (#assign …) ist sichtbar. Favored-Attribute sind markiert. Unbekanntes steht als „NICHT ERFASST“ da, mit dem Kanon-Vokabular des Systems. Kontextuell gibt es Teilfenster, etwa nur Ressourcen im Kampf.",
+   "aufwand": "M",
+   "risiko": "Ein kühler Hologramm-Look widerspräche D2; daher zuerst als Studie mit Goldkante auf dunklem Glas. Im Kampf ist das Verteilen gesperrt; die Ablehnung muss erklärt werden (ENT-357)."
+  },
+  {
+   "name": "Aufstiegszeremonie in drei Stufen mit Warteschlange",
+   "wie": "Gebuchte Events (Level, P-Stufe, Angebote, Rang) erzeugen Klammermeldungen im Statusband und Einträge in der Hinweis-Glocke (UX-05). Zeremonien erscheinen erst im nächsten sicheren Moment und nur in der Höhe der Stufe. Sie lassen sich jederzeit überspringen, haben „Später entscheiden“ und respektieren reduzierte Bewegung. Zum Rang gehört eine Lebensbilanz (UX-66).",
+   "aufwand": "M",
+   "risiko": "Keine Pflichtklicks und keine Narratoraufrufe (FP-07). Die Vorschau darf nur aus gebuchten Angeboten und Formeln kommen."
+  },
+  {
+   "name": "Entwicklungsangebote mit Begründung aus Belegen",
+   "wie": "Jede Angebotskarte (Skill-Evolution, Durchbruch, Kombination, Klasse) zeigt den Belegsatz aus growth.evidence.why, etwa „Heavy Slash at P5 … in 3 hard fights“, mit Verweisen auf die Kämpfe in der Chronik. Bei Klassen erscheint die Richtung aus class_growth (offense, arcane …). Der Qualitätsrahmen (normal, rare) ist farbig. Die Optionen bleiben fest; Annahme und Ablehnung sind endgültig und brauchen eine Bestätigung. Bei vollen Passiv-Slots folgt ein eigener Ersatzdialog.",
+   "aufwand": "M",
+   "risiko": "Die Belegtexte sind englisch; sie brauchen eine Übersetzung ohne Modellaufruf (UX-102). Verbrauchte Belege dürfen nicht als erneut nutzbar erscheinen."
+  },
+  {
+   "name": "Laufbahn-Konstellation (nur Vergangenheit)",
+   "wie": "Ein Graph, der ausschließlich Geschehenes zeigt: Starterskills, P-Stufen, Vorgänger-Nachfolger-Ketten der Evolutionen (Nachfolger startet mit 0 PP), Passive mit Qualität, Klassenwechsel, Ränge und Titel aus feats. Keine leeren Zukunftsknoten. Angebote, die gerade offen sind, erscheinen als leuchtender Rand am betreffenden Skill.",
+   "aufwand": "M",
+   "risiko": "Gering. Der Unterschied zu Bäumen wie Paragon oder PoE muss sichtbar bleiben, damit niemand einen festen Baum vermutet."
+  },
+  {
+   "name": "Inventar als Raster mit Anzeigestapeln",
+   "wie": "Gleiche Anzeigenamen werden gruppiert; aufgeklappt erscheinen exakte IDs, Mengen, Herkunft und Auftragsbindung (FP-06). Rang-Badge, Qualitätsfarbe und Frische sind sichtbar. Reiter nach Art mit Filter und Suche. Der Vergleich mit dem Angelegten zeigt drei verdichtete Kennzahlen grün oder rot, Details per Alt. Ausrüsten und Ablegen sind F2-Systemaktionen mit Vorschau. Es gibt keine Traglastanzeige und kein Tetris-Raster.",
+   "aufwand": "M",
+   "risiko": "Gruppen dürfen interne Identitäten nicht zusammenlegen. Ein Vergleich gibt es nur für Werte, die die Engine kennt."
+  },
+  {
+   "name": "Handelsfenster als zweispaltiges Kontor",
+   "wie": "Links stehen die Positionen des bindenden Angebots (offers[].lines mit qty, price_gold, sold), rechts Alarics Auswahl mit Mengen-Steppern bis zur Restmenge, darunter Summe, Gold vorher und nachher. Genannte, aber nicht bindende Preise erscheinen getrennt als „genannt, nicht bindend“ mit „Nachfragen“ als Entwurf. „Annehmen“ nutzt den bestehenden typisierten Aktionspfad, der Preis, Menge, Gegenüber, Ort und Revision neu prüft. „Gegenangebot“ erzeugt nur einen Entwurf.",
+   "aufwand": "M",
+   "risiko": "Mehrdeutige Auswahl: Bei mehreren Positionen ist eine Auswahl Pflicht (Kanon .281). Die Oberfläche hat keine eigene Preis- oder Zustimmungslogik (E8 Nr. 12)."
+  },
+  {
+   "name": "Rast- und Morgenbilanz",
+   "wie": "Nach Schlaf oder Rast erscheint eine Karte aus den Events dieses Zuges: gebuchte Minuten, Erholung je Ressource, Lernfortschritt, Unterbrechung durch PULSE, wartende Zeremonien. Den Takt liefert der natürliche Tageswechsel als Kapitel (UX-15).",
+   "aufwand": "S–M",
+   "risiko": "Gering. Nur gebuchte Werte zeigen; bei einer Unterbrechung nur die tatsächlich vergangenen Minuten."
+  }
+ ],
+ "ideen": [
+  {
+   "titel": "„Das System ist der Rahmen“: diegetische Leitidee für Vision B",
+   "beschreibung": "Die linke Charakterspalte und alle exakten Fenster (Status, Skills, Angebote, Meldungen, Erstellung) sprechen in Avereths kanonischer System-Stimme: privat, neutral, mit „NICHT ERFASST“ für Unbekanntes. Atlas, Chronik und Personenbuch sind dagegen Alarics eigene Aufzeichnungen mit Handschrift-Anmutung und Quellsiegeln. Damit bekommt Vision B eine erzählerische Begründung, warum ein Videospielrahmen in dieser Welt „echt“ ist.",
+   "jetzt_oder_spaeter": "jetzt als Leitkonzept für die Prototypen P1, P2 und P5; das visuelle Register danach als D2-Studie"
+  },
+  {
+   "titel": "Atlas als Reisetagebuch mit Tintenspur",
+   "beschreibung": "Wie bei Sorcery! zeigt der Atlas Alarics tatsächliche Wege mit Tag und Uhrzeit als Spur. Ein kurzer Tintenstrich zeichnet bei jeder neuen Ankunft. Am Ende eines Rangs dient die Spur auch als Lebensbilanz.",
+   "jetzt_oder_spaeter": "jetzt (Prototyp P3, Daten in place.visited)"
+  },
+  {
+   "titel": "Hörensagen-Siegel und Kartenblätter",
+   "beschreibung": "Gemeldete Orte tragen ein Siegel für erzählt, Karte, Gerücht oder schriftlich, dazu den Namen des Berichtenden und den Wortlaut der Lagebeschreibung. Eine gekaufte oder geschenkte Karte erscheint als eigenes Blatt im Atlas („Karte des Kartenmachers, Tag 4“), wie die 90-Cent-Karte in Disco Elysium.",
+   "jetzt_oder_spaeter": "jetzt (Daten in known.js vorhanden)"
+  },
+  {
+   "titel": "Entdeckungsmoment im Stil von 80 Days",
+   "beschreibung": "Ein neuer bekannter Ort oder Weg erscheint mit kurzer Tintenanimation und dem Stempel „gehört“ oder „entdeckt“. Er gilt als Belohnung, nicht als Logzeile. Mit reduzierter Bewegung erscheint er statisch.",
+   "jetzt_oder_spaeter": "jetzt"
+  },
+  {
+   "titel": "Gemalte Reichskulisse mit festen Ankern",
+   "beschreibung": "Für die fünf Reiche und acht festen Siedlungen gibt es eine vorbereitete, nicht maßstäbliche Illustration als Asset. Darauf liegt das topologische Wissensnetz, dynamische Orte erscheinen als Satelliten. Im Sinne von Sunless Sea gilt Kohärenz statt Genauigkeit.",
+   "jetzt_oder_spaeter": "später (braucht eine Weltmodellentscheidung und Assets); eine Bildstudie ist jetzt möglich"
+  },
+  {
+   "titel": "Regionen als Kacheln auf der Reichsebene",
+   "beschreibung": "Umland, Wildnis und Jagdgebiete erscheinen wie in Wildermyth als illustrierte Biomkacheln mit bekannter Gefahrenstufe. Sie verbinden sich mit UX-44 (Regionen statt Jagdspuren).",
+   "jetzt_oder_spaeter": "später (UX-44 braucht Weltdaten); Darstellung mit heutigen Umland-Knoten jetzt"
+  },
+  {
+   "titel": "Fackel und Courtyard-Dungeonkarte",
+   "beschreibung": "Darkest-Dungeon-Optik für Living Dungeons: Kachelband je Ebene, Fackel als Standort, Symbole nur für Bekanntes, Abschnitte erscheinen einer nach dem anderen, „zuletzt geräumt Tag n“.",
+   "jetzt_oder_spaeter": "jetzt (Ausbau von E9)"
+  },
+  {
+   "titel": "Spielerstempel als private Notizen",
+   "beschreibung": "Bis zu 100 Stempel und Pins ohne Spielwirkung, wie in Breath of the Wild. Sie liegen lokal je Chat, gelangen nie in Prompt, Events oder Planner und sind visuell klar als „nur für dich“ gekennzeichnet.",
+   "jetzt_oder_spaeter": "später (nach dem Atlas)"
+  },
+  {
+   "titel": "Erwachen am Straßenrand: grafische Erstellung als System-Sequenz",
+   "beschreibung": "Das Statusfenster öffnet sich mit festen Werten. Es folgen drei Archetypkarten (Krieger, Magier, Schurke) mit Bild, Favored-Leuchten, Kit-Papierpuppe und Live-Werten, danach zwei aus sechs Skillkarten mit Komplexitätsmarke und ein Knopf „Vorschlag“. Gesendet werden die gewöhnlichen Erstellungsnachrichten.",
+   "jetzt_oder_spaeter": "Prototyp jetzt (P5); Produkt nur auf ausdrücklichen Wunsch (F10/E11)"
+  },
+  {
+   "titel": "Klassenwahl als Schwelle",
+   "beschreibung": "Rang F→E bei Level 15 wird zur Vollbild-Szene: Lebensbilanz der F-Zeit, zwei bis drei Klassenkarten mit Richtung, Qualitätsrahmen und „Warum“-Zeile aus den Belegen, dazu „Später entscheiden“. Das entspricht dem Jobwechsel aus Solo Leveling, ohne Prüfungsdungeon.",
+   "jetzt_oder_spaeter": "jetzt (Prototyp P2 mit eigener Fixture für E und Klassenwahl, FP-05)"
+  },
+  {
+   "titel": "„Warum“-Zeile an jedem Entwicklungsangebot",
+   "beschreibung": "Jede Skill- und Klassenkarte nennt den Beleg aus growth.evidence.why und verlinkt die Kämpfe in der Chronik. So wird sichtbar, dass Entwicklung aus Taten entsteht, nicht aus einem Baum.",
+   "jetzt_oder_spaeter": "jetzt (Übersetzung der Belegtexte ohne Modellaufruf nötig)"
+  },
+  {
+   "titel": "Lern-Kabinett",
+   "beschreibung": "Drei Lernziel-Slots mit Quelle, Restzeit und LP, daneben vier Passive-Slots mit Qualität. Aufgeben und Ersetzen laufen über vorhandene Wege (#abandon, Ersatzdialog), in der Art des Thought Cabinet, aber ohne neue Regeln.",
+   "jetzt_oder_spaeter": "jetzt (E8 liefert die Grundlage)"
+  },
+  {
+   "titel": "Kontor-Handelsfenster",
+   "beschreibung": "Zwei Spalten wie bei DOS2: links bindendes Angebot, rechts Auswahl mit Mengen-Steppern. Summe, Gold danach, und getrennt die Zeile „genannt, nicht bindend“. „Gegenangebot“ und „Nachfragen“ entstehen als Entwürfe. Kein Waage-Knopf, kein Rabattstern.",
+   "jetzt_oder_spaeter": "jetzt (Prototyp P4)"
+  },
+  {
+   "titel": "Morgenbilanz nach dem Schlafen",
+   "beschreibung": "Wie der Stardew-Abend, nur ehrlich aus Events: Erholung, Zeit, Lernfortschritt, Unterbrechung, wartende Zeremonien. Der Tageswechsel wird zum Kapitelanfang.",
+   "jetzt_oder_spaeter": "jetzt"
+  },
+  {
+   "titel": "Startszenario statt Zufallsstadt",
+   "beschreibung": "Nach dem Vorbild von Kenshi wird die Startstadt (Alderwatch, Glassmere, Ashbridge) wählbar oder bewusst „vom Schicksal gezogen“. Heute zieht sie das {{pick}}-Makro der First Message.",
+   "jetzt_oder_spaeter": "später (Host- und Kanonentscheidung); heute nur Anzeige der gezogenen Stadt"
+  },
+  {
+   "titel": "Rekrutierungskarte für Begleiter",
+   "beschreibung": "Bevor Alaric jemanden einlädt, zeigt eine Karte nur bekannte Züge, Rolle, Rang, gemeinsame Geschichte und offene Absprachen, in der Art der Postkutsche aus Darkest Dungeon, aber ohne verborgene Werte (F9).",
+   "jetzt_oder_spaeter": "später (auf E10 aufbauend)"
+  }
+ ],
+ "quellen": [
+  "Intern (nur gelesen): avereth-engine .289 – src/v4/known.js, src/v4/arrival.js (arrivalFloor 15/60/0), src/v4/place_book.js, src/v4/travel_options.js (HINT_ARCHIVE_DAYS), src/v4/domain.js (PLACE_KINDS, offers), src/v4/class_growth.js, src/v4/skill_growth.js (evidence.why), src/creation.js, content/campaign_start.json, content/rules_text.json (system.0–2), content/lore.json, content/classes.json, docs/ATMOSPHAERE_MEDIEN.md",
+  "Intern: 02_DESIGN_KANON.md (§5, §8, Handel, §9, §10); recherche/AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md (D1, D2, D4, F2, F8–F11, E8, E9, E11); recherche/AVERETH_UI_UX_DESIGNFORSCHUNG_CLAUDE.md; recherche/AVERETH_UI_UX_DESIGNFORSCHUNG_GPT_REVIEW.md (FP-01, FP-02, FP-05–07)",
+  "[V] https://gamedeveloper.com/business/postmortem-i-steve-jackson-s-sorcery-i-series-by-inkle",
+  "[V] https://gamedeveloper.com/business/postmortem-inkle-s-i-80-days-i-",
+  "[V] https://www.thesixthaxis.com/2015/05/20/80-days-and-the-power-of-exploring-by-word-of-mouth/",
+  "[S] https://www.gamespot.com/80-days/user-reviews/2200-12699209/",
+  "[S] https://www.pcgamesn.com/80-days/80-days-hands-on-an-incredible-journey-across-the-globe",
+  "[V] https://www.gamerguides.com/pathfinder-kingmaker/gameplay-information/in-game-tutorials/tutorials-basics",
+  "[S] https://www.gamerguides.com/pathfinder-kingmaker/guide/gameplay-information",
+  "[S] https://steamcommunity.com/app/640820/discussions/0/5297878338988155447",
+  "[S] https://battlebrothers.fandom.com/wiki/Loading_Screen_Tips",
+  "[S] https://www.nexusmods.com/battlebrothers/mods/980",
+  "[S] https://steamcommunity.com/app/365360/discussions/0/2252307485553221152",
+  "[S] https://wildermyth.com/wiki/World_map",
+  "[S] https://wildermyth.com/wiki/Territory",
+  "[S] https://steamah.com/wildermyth-guide-on-time-mechanic/",
+  "[V] https://shacknews.com/article/114689/where-to-get-a-map-in-disco-elysium",
+  "[S] https://discoelysium.fandom.com/wiki/Map_of_Martinaise",
+  "[S] https://primagames.com/gaming/pentiment-map-navigation-daily-cycle-guide (Abruf 403)",
+  "[S] https://adventuregamehotspot.com/review/311/pentiment",
+  "[S] https://adrianhon.substack.com/p/pentiment",
+  "[V] https://darkestdungeon.wiki.gg/wiki/Dungeon_map",
+  "[S] https://darkestdungeon.wiki.gg/wiki/Roads",
+  "[V] https://www.failbettergames.com/news/mapping-the-sunless-sea-geography-spoilers",
+  "[S] https://Gamespot.com/reviews/sunless-sea-review/1900-6416086/",
+  "[V] https://gamedeveloper.com/design/designer-s-notebook-cartographic-cartwheels",
+  "[S] https://humantransit.org/?p=20951",
+  "[V] https://stamen.com/cartographers-play-video-games-a-review-of-the-map-in-the-legend-of-zelda-breath-of-the-wild/",
+  "[S] https://hollowknight.wiki/w/Map",
+  "[V] https://bg3.wiki/wiki/Character_creation",
+  "[V] https://blog.playstation.com/?p=384175",
+  "[S] https://primagames.com/gaming/pathfinder-wrath-of-the-righteous-character-creation-guide",
+  "[S] https://www.pcgamer.com/pathfinder-wrath-of-the-righteous-review/",
+  "[V] https://blog.playstation.com/?p=347616",
+  "[S] https://www.gamepressure.com/disco-elysium/character-creation/z1e3e4",
+  "[V] https://www.solasta-game.com/news/77-dev-update-14-toss-a-coin-to-your-party",
+  "[S] https://www.pcinvasion.com/solasta-crown-of-the-magister-character-creation-guide/4",
+  "[V] https://www.pcgamesn.com/pillars-of-eternity/obsidian-s-josh-sawyer-talks-choice-and-consequence-in-building-pillars-of-eternity-characters",
+  "[S] https://gdcvault.com/play/1023481/Gods-and-Dumps-Attribute-Tuning",
+  "[S] https://www.gamebanshee.com/kxrpu",
+  "[S] https://www.pcgamer.com/games/rpg/great-moments-in-pc-gaming-choosing-your-origin-in-dragon-age-origins/",
+  "[S] https://kotaku.com/bioware-reveals-six-beginnings-for-dragon-age-origins-5152401",
+  "[V] https://news.xbox.com/en-us/2024/10/28/dragon-age-the-veilguard-building-a-rook-that-truly-feels-like-yours/",
+  "[S] https://gameinformer.com/exclusive/2024/06/13/a-deep-dive-into-dragon-age-the-veilguards-expansive-character-creator",
+  "[S] https://www.pressreader.com/australia/pcpowerplay/20210906/283253101008584",
+  "[S] https://www.avclub.com/wildermyth-rpg",
+  "[S] https://darkestdungeon.wiki.gg/wiki/Quirk",
+  "[S] https://gamerant.com/kenshi-beginner-tips-guide/",
+  "[S] https://kenshi.fandom.com/wiki/Main_Menu",
+  "[S] https://www.denofgeek.com/games/diablo-4-best-hidden-setting-compare-gear",
+  "[S] https://us.forums.blizzard.com/en/d4/t/suggestion-with-picture-item-tooltips-are-big-and-annoying-what-can-be-done-about-it/190622",
+  "[S] https://us.diablo3.com/blog/20120910",
+  "[S] https://maxroll.gg/d4/resources/paragon-boards",
+  "[S] https://www.pathofexile.com/forum/view-thread/3256342",
+  "[S] https://poecurrency.blogspot.com/2017/04/how-path-of-exile-describe-item-mods.html",
+  "[S] https://saschb2b.github.io/game-mechanics/games/path-of-exile/passive-tree",
+  "[S] https://www.videogamer.com/guides/kingdom-come-deliverance-2-haggle-how-to",
+  "[S] https://dotesports.com/kingdom-come/guides/how-to-haggle-for-the-best-prices-in-kingdom-come-deliverance-2",
+  "[S] https://www.gamepressure.com/thewitcher3/merchants/z97882",
+  "[S] https://gamesbeat.com/heres-whats-different-in-the-witcher-3s-upcoming-patch/",
+  "[S] https://stardewvalleywiki.com/Professions",
+  "[S] https://stardewvalleywiki.com/Gold",
+  "[S] https://forums.stardewvalley.net/threads/bug-inconsistency-with-shipping-summary-professions-and-actual-money-earned.5064/latest",
+  "[S] https://divinityoriginalsin2.wiki.fextralife.com/Bartering",
+  "[S] https://steamcommunity.com/app/435150/discussions/0/343786746005927271",
+  "[S] https://www.gamepressure.com/disco-elysium/thought-cabinet/z0e3e3",
+  "[S] https://gamespot.com/articles/how-the-feature-that-almost-sunk-disco-elysium-was/1100-6472676/ (Abruf 403)",
+  "[S] https://beebom.com/solo-leveling-system-explained",
+  "[S] https://solo-leveling.fandom.com/wiki/Job_Change_Quest",
+  "[S] https://sportskeeda.com/esports/solo-leveling-arise-stat-points-guide-where-use-best-investments",
+  "[V] https://litrpgreads.com/blog/litrpg/how-to-write-litrpg-integrating-game-systems-into-your-story-without-losing-readers",
+  "[V] https://wiki.wanderinginn.com/System_messages",
+  "[S] https://uxplanet.org/why-confetti-celebrations-backfire-and-how-to-make-them-work-be838a6e7b8b",
+  "[S] https://garden.bradwoods.io/notes/design/juice",
+  "[S] https://respawn.outlookindia.com/amp/story/gaming/gaming-guides/ui-and-ux-in-games-building-menus-huds-and-feedback-systems",
+  "[S] https://hades.wiki.fextralife.com/Boons"
+ ],
+ "fazit": "Die drei Recherchebereiche führen auf dasselbe Ergebnis: Avereths Daten tragen die gesuchten Oberflächen bereits. Der wichtigste Befund ist intern. Avereth hat ein kanonisches „System“ (rules_text.json, system.0: „Alaric's private, neutral, computer-like RPG interface“; NPCs sehen es nicht; es kostet null Story-Zeit; es antwortet „UNKNOWN or NOT TRACKED“; es führt die Charaktererstellung). Statusfenster im Stil von Solo Leveling und LitRPG sind damit diegetisch legitim. Vision B bekommt so eine erzählerische Begründung. System-Fenster sind exakt, neutral und privat (Werte, Skills, Angebote, Meldungen, Erstellung). Atlas, Chronik und Personenbuch zeigen Alarics subjektives Wissen mit Quellen. Avereths Werte STR, VIT, AGI, INT, PER und WIL decken sich mit Solo Leveling plus WIL, ebenso die 5 freien Punkte pro Level. Die Klassenentwicklung bei F→E (zwei bis drei feste Optionen aus Spielstil und Taten, ausdrückliche Annahme) entspricht dem Jobwechsel.\n\nKarten. Avereths Ortsmodell ist topologisch und wissensbasiert: Ortsbaum mit sieben Ortsarten, die Zustände unknown, reported, visited und false, Berichte mit Quelle und Lageworten. Es entspricht genau den stärksten Vorbildern: 80 Days (Routen als Belohnung aus Gesprächen), Kingmaker („wer den Ort kennt, kennt noch nicht den Weg“), Disco Elysium und Hollow Knight (gekaufte Karte als eigene Wissensquelle), Darkest Dungeon im Courtyard-Modus (Raum für Raum). Empfohlen werden:\n- semantischer Zoom über die Ebenen des Ortsbaums (Welt, Reich, Siedlung, Ort, Dungeon) mit Beschriftung je Stufe nach dem BotW-Prinzip;\n- feste, deterministische Positionen und der Stempel „schematisch“;\n- Quellsiegel und Tintenspur des gegangenen Wegs (Sorcery!);\n- Reisedauer nur als Band („mindestens 15 Minuten / 1 Stunde“) plus Hörensagen mit Quelle, nie als ETA;\n- Aufbrechen nur ausdrücklich.\n\nEine gemalte, nicht maßstäbliche Kulisse nach Sunless Sea ist reizvoll. Weil sie Lage behauptet, braucht sie zuerst eine Weltmodellentscheidung.\n\nCharaktererstellung. Hier sind die Vorbilder (BG3, WotR, Solasta, Pillars) weit umfangreicher als Avereths zwei Schritte: Klasse aus drei, zwei aus sechs Starterskills, feste Startwerte, fester Name und feste Herkunft. Würfeln und Punktekauf entfallen bei der Erstellung mechanisch; ein Würfelritual wäre eine zweite Mechanik. Der Punktekauf gehört zum Level-up-Stepper. Übertragbar sind:\n- die Form: Reiter-Stepper, große Live-Vorschau aus deriveCharacter, Archetypkarten wie bei Disco Elysium, Komplexitätsmarken und ein Knopf „Vorschlag“ wie bei WotR und Solasta;\n- die Herkunft als Prolog wie bei Dragon Age, nämlich das „Erwachen am Straßenrand“ als System-Sequenz;\n- verboten bleibt jede Vorschau künftiger Klassen, denn Evolution wird je Figur aus Taten erzeugt.\n\nDie Erstellung bleibt nach F10/E11 optional, sollte aber als Prototyp den fehlenden Anfang der Laufbahn zeigen.\n\nFenster:\n- **Inventar:** Diablo-Vergleich mit drei verdichteten Kennzahlen, Details per Alt wie bei PoE, Anzeigestapel mit exakten IDs darunter (FP-06).\n- **Handel:** das zweispaltige Kontor nach DOS2, aber ausschließlich mit Positionen bindender Angebote, Mengen-Steppern bis zur Restmenge und Revalidierung auf dem bestehenden Pfad.\n- **Lernen:** Lernziele und Passive als „Kabinett“ nach dem Thought Cabinet.\n- **Laufbahn:** als rückblickende Konstellation statt Paragon- oder PoE-Baum.\n- **Zeremonien:** in drei Stufen nach Seltenheit, im sicheren Takt der Engine, jederzeit überspringbar, nur aus gebuchten Events (die Lehre aus dem Stardew-Fehler); dazu eine „Warum“-Zeile aus growth.evidence.why.\n\nBewusst nicht übernehmen:\n- Feilsch-Regler und Geduldsleiste aus KCD sowie Waage-Knopf und Rabattstern aus DOS2, weil sie eine zweite Mechanik mit verborgenen Werten wären;\n- Tetris-Inventar und Reisetempo nach Traglast (Traglast);\n- Paragon- und Passivbäume, weil sie Zukunft erfinden;\n- Nebel mit „unbekannt“-Platzhaltern, der Länge oder Struktur verrät;\n- exakte ETA und Doppelklick-Autoreise;\n- Tagesaufgaben nach Solo Leveling;\n- Würfeln der Startwerte.\n\nZu klärende Entscheidungen: D1 für Vision B als Gesamtrahmen; D2 für ein eigenes visuelles System-Register (als Studie, Goldkante auf dunklem Glas); F10/E11 für die grafische Erstellung; eine Weltmodellentscheidung für eine gemalte Kulisse mit festen Ankern; Host und Kanon für eine wählbare Startstadt. Alles andere lässt sich mit heutigen Engine-Daten in den Prototypen P2 bis P5 prüfen, ohne zusätzliche Modellaufrufe und ohne generative Bilder. Vorbereitete Assets (Archetypbilder, Biomkacheln, Kulissen) laufen über das vorhandene Medienpaket-Muster."
+}

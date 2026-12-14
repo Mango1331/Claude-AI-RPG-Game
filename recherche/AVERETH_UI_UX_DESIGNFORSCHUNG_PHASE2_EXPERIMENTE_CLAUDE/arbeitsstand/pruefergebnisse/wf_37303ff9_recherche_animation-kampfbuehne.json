@@ -1,0 +1,335 @@
+{
+ "thema": "Animierte 2D-Kampfbühne im Browser ohne Framework und CDN für Avereth: Techniken (CSS, Web Animations API, SVG, Canvas 2D, Spritesheets), Treffer- und Heilungsfeedback, Zielwahl auf Distanzbändern, Initiative-Leiste, prefers-reduced-motion, Referenzspiele, freie Assets und das Abspielmuster „gebuchtes Ergebnis wiedergeben, ohne neu zu buchen“.",
+ "erkenntnisse": [
+  {
+   "titel": "Avereths Animationsvokabular ist klein, vollständig gebucht und kennt keinen Fehlschlag",
+   "inhalt": "Gelesen in .289 (nur Lesen). Jede Kampfaktion steht als Record in enc.log, und encounter.started/encounter.updated tragen d.encounter. Ein Record hat round, actor, kind (attack, skill, move, sprint, flee, hold, sidestep, item, surrender_offer), target und band. Bei Treffern kommen strikes[] hinzu mit target, final, absorbed (Barriere), hp_before, hp_after, defeated, crit, resisted und reduced. Bewegungen stehen in move/after_move {from,to}, Wiederherstellung in restore {resource, amount, before, after}, Wirkungen in effects[] als Text. resolveStrike setzt final = Math.max(1, …): Ein Angriff verfehlt also nie. crit gibt es nur beim echten Hinterhalt (×1,5). Außerdem enthält strikes[].steps die vollständige Rechnung einschließlich DEF und Varianz. Die Engine bietet Trockenläufe ohne Würfel: damagePreview (min/max, Deckung), validateActionSelection/actionBands (preview.targets) und reachesThisTurn. Die Reihenfolge enc.order ist pro Begegnung fest; addCombatant fügt Neue nach Initiative ein. Dazu kommen turn_index und round. combat_line.js liefert cells (Band jeder Linienposition zu Alaric), figures (x, toPc, hp/max, before/beforeBand als Geist, moveOnly), paarweise bands und moved.",
+   "quelle": "<arbeitsordner>/av289/avereth-engine/src/combat.js (resolveStrike Z. 422–496, skillAction Z. 836–850, damagePreview Z. 1017, reachesThisTurn Z. 1263, runCombat Z. 1761), src/ui/model/combat_line.js, src/party_line.js (lineBand), src/action_input.js (actionBands Z. 554), src/engine.js (encounter.updated)",
+   "bedeutung_fuer_avereth": "Die Bühne braucht nur etwa ein Dutzend Cue-Typen: Ausfall/Zauber, Projektil, Einschlag, Barriere absorbiert, resistiert/gemindert, Deckung, besiegt, Hinterhalt-Krit, Heilung/Restore je Ressource, Bandwechsel, Sprint/Flucht, Halten und Kapitulationsangebot. „Verfehlt“- oder „Ausgewichen“-Animationen dürfen nicht erfunden werden, solange die Engine so etwas nicht bucht. Reichweiten-Overlay und Vorschau kommen aus den Trockenläufen, nicht aus eigener Rechnung der Ansicht; das hält auch die Regel von combat_line.js ein („computes no distance of its own“). steps/DEF/Varianz gehören nicht in Animation oder Schadenszahl, solange das HUD sie nicht als Spielerwissen zeigt (FP-01)."
+  },
+  {
+   "titel": "Web Animations API als Rückgrat eines Abspielers ohne Bibliothek",
+   "inhalt": "Element.animate() liefert ein Animation-Objekt. Dessen Promise finished löst sich am Ende auf und wird bei cancel() verworfen. finish() springt ans Ende; bei unendlichen oder pausierten Animationen wirft es InvalidStateError. updatePlaybackRate() ändert das Tempo ohne Ruck. document.getAnimations() bzw. element.getAnimations() liefern alle laufenden Animationen, etwa um sie gemeinsam zu beschleunigen oder zu beenden. MDN rät davon ab, Endzustände dauerhaft per fill zu halten, und empfiehlt commitStyles(); beendete Fill-Animationen entfernt der Browser automatisch. KeyframeEffect.composite 'add'/'accumulate' ist seit September 2022 breit verfügbar (Chrome 84, Firefox 80, Safari 16). Damit lässt sich ein Shake auf eine bestehende Transform addieren. rAF pausiert in Hintergrund-Tabs. Wer nicht mit dem Zeitstempel rechnet, bekommt auf 120/144-Hz-Bildschirmen schnellere Animationen.",
+   "quelle": "MDN Animation.finished, commitStyles, finish(), Using the Web Animations API, KeyframeEffect.composite/caniuse, requestAnimationFrame",
+   "bedeutung_fuer_avereth": "Eine Zeitachse lässt sich als Promise-Kette über Beats bauen. „Überspringen“ ist ein finish() über die eigene Animationsliste (nicht über document.getAnimations(), damit ST-eigene Animationen unberührt bleiben). Das Tempo 1×/2× läuft über updatePlaybackRate; „Sofort“ baut einfach keine Zeitachse. Ein Shake mit composite:'add' stört keine Positions-Transforms. Ist der Tab verdeckt, wird nichts abgespielt, nur der Endzustand gezeichnet."
+  },
+  {
+   "titel": "FLIP: erst den Endzustand rendern, dann rückwärts hineinanimieren",
+   "inhalt": "Bei Paul Lewis' FLIP (First, Last, Invert, Play) misst man die Ausgangslage, setzt den DOM sofort auf die Endlage und spielt eine invertierte Transform auf null zurück. Teure Layout-Eigenschaften werden so zu Transform und Opacity, die der Compositor günstig animiert. Seit Oktober 2025 sind dokumentweite View Transitions (document.startViewTransition) Baseline; Firefox 144 kam als letzter dazu. Sie arbeiten aber über das ganze Dokument mit einer Overlay-Ebene.",
+   "quelle": "aerotwist.com „FLIP your animations“; CSS-Tricks/Creative Bloq zu FLIP; web.dev „Same-document view transitions are now Baseline“, MDN startViewTransition",
+   "bedeutung_fuer_avereth": "Das ist das Kernmuster für „Animation spielt gebuchtes Ergebnis ab“. Der DOM zeigt immer sofort den gefalteten Endzustand: HP aus hp_after, Position aus line.x, Geist aus combat_line. Die Animation ist nur Schminke aus den Vorher-Werten (hp_before, move.from). Bricht sie ab, scheitert oder wird übersprungen, ist der Zustand trotzdem korrekt. View Transitions eignen sich in SillyTavern weniger, weil Overlay und Schnappschuss die ganze Seite betreffen und damit Chat und Eingabe. Pro Figur ist FLIP mit WAAPI sauberer."
+  },
+  {
+   "titel": "Replay ohne Nebenwirkung: Event Sourcing und Engine/UI-Trennung",
+   "inhalt": "Fowler (Event Sourcing): Erzeugen Events beim Wiederabspielen Nachrichten an externe Systeme, geht etwas schief. Er rät, externe Systeme hinter einem Gateway zu kapseln, das während des Replays stumm ist; die Domänenlogik selbst weiß nicht, ob gerade ein Replay läuft. Nystrom (Hauberk): Die Engine ist strikt von der Oberfläche getrennt, rechnet einen Schritt und gibt die Kontrolle an die UI zurück; die UI speist Eingaben nur ein. In Game Programming Patterns steht, dass Bild und Ton weiterlaufen, auch wenn der Spielzustand auf den Zug wartet. Visuelle Zeit und Spielzeit sind also getrennt. Hearthstone-Spieler beschreiben dasselbe Prinzip: Effekte werden sofort berechnet, die Animation läuft in einer Warteschlange hinterher (anekdotisch).",
+   "quelle": "martinfowler.com/eaaDev/EventSourcing.html (External Updates); journal.stuffwithstuff.com „A Turn-Based Game Loop“; gameprogrammingpatterns.com/game-loop.html; mklauber „Separating the UI from the engine“; Hearthstone-Diskussionen",
+   "bedeutung_fuer_avereth": "foldChat ist das Replay, der Animationsabspieler das Gateway. Er animiert nur bei der ersten Wiedergabe neuer Records der aktuellen Nachricht. Bei Laden, foldChat, Swipe, Edit, Regenerate oder Revision zeichnet er nur den Endzustand. Umgekehrt schreibt er nie in extra.avereth, in Chat-Metadaten oder in die Engine. „Schon abgespielt“ ist flüchtiger Sitzungszustand im Speicher oder in sessionStorage, keine Buchung."
+  },
+  {
+   "titel": "Hit-Stop: kurz einfrieren, nach Wucht skalieren, deckeln",
+   "inhalt": "Smash (ssbwiki): Hitlag friert nur Angreifer und Getroffenen ein, Partikel laufen weiter. Die Dauer wächst mit dem Schaden und ist gedeckelt (20 Frames in Melee, 30 ab Brawl). Sakurai beschreibt in seiner Famitsu-Kolumne die Obergrenze ausdrücklich. Das Ziel zittert während des Hitstops waagerecht. Eine Faustregel aus Game-Feel-Artikeln (sekundär): leichte Treffer 2–4 Frames, schwere bzw. Krits 12–20 Frames. Nijmans „Art of Screenshake“ zählt Hit-Pause, Knockback und „Permanence“ (bleibende Spuren) zu den Hebeln.",
+   "quelle": "ssbwiki.com/Hitlag; sourcegaming.info (Sakurai, Famitsu Vol. 490); critpoints.net zu Hitstop; dkliao.itch.io Aufschlüsselung „The Art of Screenshake“",
+   "bedeutung_fuer_avereth": "Ohne Physik ist Hit-Stop ein Halte-Segment in der Ausfall-Keyframe-Liste: zwei gleiche Keyframes um den Einschlag. Die Dauer ergibt sich aus final/max_hp des Ziels, etwa 50 ms bei kleinem Anteil bis höchstens 160 ms bei Besiegt oder Hinterhalt-Krit. Partikel und Zahl laufen dabei weiter. Das kostet keine Assets und gibt sofort Gewicht."
+  },
+  {
+   "titel": "Screen Shake nach dem Trauma-Modell, aber sparsam und abschaltbar",
+   "inhalt": "Eiserloh (GDC 2016, „Juicing Your Cameras With Math“): Ein Trauma-Wert zwischen 0 und 1 steigt bei Treffern und klingt ab. Implementierungen, die sich auf den Vortrag berufen (Bevy, Godot), quadrieren ihn und nehmen Perlin-Rauschen statt Zufall; die Quadrierung ist in den Folien nicht direkt belegt. „Juice it or lose it“ (Jonasson/Purho, GDC Europe 2012) und Nijman zeigen die Wirkung, der Gegenvortrag „Don't Juice It or Lose It“ warnt vor Immersionsverlust. Nuclear Throne gibt einem Pistolenschuss 6 px Kamera-Kick und +4 Shake.",
+   "quelle": "gdcvault.com/play/1023146; bevy.org 2D-Screen-Shake-Beispiel; gamedeveloper.com „Is your game juicy enough“ und „Indies resist the urge to juice it“; gamedeveloper.com Vlambeer-Artikel",
+   "bedeutung_fuer_avereth": "Geschüttelt wird nur der Bühnencontainer, nie die ST-Seite. Höchstens 4–6 px, nur bei hohem Schadensanteil, Besiegt oder Krit. Leichte Treffer bekommen statt Shake ein Zittern der Zielfigur. Shake ist das erste, was im Profil „Ruhig“ entfällt."
+  },
+  {
+   "titel": "prefers-reduced-motion, Blitzgrenzen und Konsolen-Richtlinien",
+   "inhalt": "MDN: Die Einstellung signalisiert, dass Bewegungsanimationen entfernt, reduziert oder ersetzt werden sollen. Skalieren und Schwenken großer Objekte gelten als vestibuläre Auslöser; das MDN-Beispiel ersetzt Pulsieren durch Überblenden. WCAG 2.3.1 (Level A): nichts darf öfter als dreimal pro Sekunde blitzen, außer unter den Flächen- und Rot-Schwellen. WCAG 2.3.3 (AAA) verlangt, nicht wesentliche Animationen aus Interaktionen abschaltbar zu machen (Technik C39). Xbox Accessibility Guideline 117: Kamera-Shake und Bobbing vermeiden oder abschaltbar machen; Halo Infinite hat Regler von 0 bis 100 % für Shake und Vollbildeffekte, Blizzard bietet Keine/Reduziert/Voll, Cult of the Lamb Schalter für Screenshake und Blitze. Der Avereth-Masterplan legt fest: 140 ms Einblenden, reduced motion schaltet ab.",
+   "quelle": "MDN @media/prefers-reduced-motion; w3.org WCAG21 Understanding three-flashes-or-below-threshold und animation-from-interactions; learn.microsoft.com XAG 117; recherche/AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md Z. 274",
+   "bedeutung_fuer_avereth": "Drei Profile: Voll, Ruhig (Standard bei OS-Einstellung reduce) und Aus (Endzustand sofort). Zusätzlich ein eigener Schalter im Spiel, unabhängig vom OS. Weißblitze klein und nur am Ziel, nie vollflächig rot; Zauberketten so takten, dass höchstens 3 Blitze pro Sekunde entstehen. Information steht nie nur in Bewegung: Zahlen, Balken und Textstreifen bleiben auch bei „Aus“."
+  },
+  {
+   "titel": "Canvas-2D-Partikel: wenige, vorgerenderte, additive Partikel mit Leerlauf-Stopp",
+   "inhalt": "MDN-Optimierung: wiederholte Formen einmal auf ein Offscreen-Canvas vorrendern und per drawImage kopieren, ganzzahlige Koordinaten, mehrere geschichtete Canvas statt einem, statische Hintergründe per CSS, shadowBlur vermeiden, mit CSS-Transform skalieren, getContext('2d',{alpha:false}) wo möglich, Aufrufe bündeln. Mit globalCompositeOperation='lighter' addieren sich Überlappungen zu Glühen. Partikeldaten in flachen Float32Arrays (Struct of Arrays) statt in Objekten; fillStyle-Wechsel sind teuer, also nach Farbe gruppieren. Bewegung mit rAF-Zeitstempel, sonst hängt das Tempo vom Bildschirm ab.",
+   "quelle": "MDN „Optimizing canvas“; voidstar „10,000 Particles, No Libraries“; MDN requestAnimationFrame; diverse CodePen-Beispiele zu 'lighter'",
+   "bedeutung_fuer_avereth": "Ein einziges Overlay-Canvas über der Bühne (pointer-events:none), auf devicePixelRatio skaliert. 200–400 Partikel genügen. Der rAF-Loop läuft nur, solange Partikel leben, damit ST im Leerlauf keine CPU verbrennt. Glühpunkte und Funken werden einmal vorgerendert. Zufall nur kosmetisch und mit Seed aus dem Record-Schlüssel, damit „Wiederholen“ gleich aussieht."
+  },
+  {
+   "titel": "Spritesheets: CSS steps() für DOM, drawImage-Ausschnitt für Canvas",
+   "inhalt": "Spritesheet-Animation in CSS verschiebt background-position mit der Timing-Funktion steps(n), Frame für Frame ohne Interpolation. image-rendering: pixelated hält Pixelkunst beim Hochskalieren scharf und wirkt nur bei skalierten Bildern. Im Canvas zeichnet drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh) einzelne Frames aus einem Blatt.",
+   "quelle": "joshwcomeau.com/animation/sprites; Treehouse „CSS sprite sheet animations steps()“; MDN image-rendering; leanrada.com „CSS sprite sheets“",
+   "bedeutung_fuer_avereth": "Freie CC0-Effektblätter (z. B. Feuerball mit 9 Frames, Eisspeer mit 6) laufen direkt als Einschlag- oder Projektileffekt. Für Figuren reicht anfangs ein statisches Token mit wenigen Posen, bewegt durch Transforms. Für Endgoal-Sprites bleibt die Technik dieselbe."
+  },
+  {
+   "titel": "Darkest Dungeon: eindimensionale Reihen, Start- und Zielränge, Posen plus Kamera",
+   "inhalt": "Darkest Dungeon kämpft auf einer Linie mit je vier Rängen. Jede Fertigkeit hat erlaubte Startränge und Zielränge; das Spiel zeigt beides als Punktreihen in der Fertigkeitsanzeige (Spielkenntnis, gestützt durch Wiki und Red-Hook-Patchnotes mit „launch ranks/target ranks“). Kämpfe werden mit markanten Posen und Ton statt voller Animation gezeigt, dazu ein Kamera-Zoom. Eine Steam-Mod entfernt den Zoom für normale Treffer und behält ihn nur bei Krits, der Zoom polarisiert also. Bourassa lobt in DD2 Vorbereitungsanimationen: Der Held zückt das Messer schon bei der Skillwahl und schlägt nach der Zielwahl zu.",
+   "quelle": "darkestdungeon2.wiki.fextralife.com (Skills, Hurlbat, Crush); steamdb Patchnotes DD2; Steam-Workshop „Less Combat Zoom Tweak“; PC Gamer Interview DD2; itch.io-Kommentar zu Posen",
+   "bedeutung_fuer_avereth": "Das ist der engste Verwandte der Avereth-Bänder. Unterschied: Avereths Band ist ein Abstand zu Alaric (lineBand aus line.x) und kein fester Platz; Gegner können auf beiden Seiten stehen. Übertragbar sind Band-Pips auf der Skillkarte (E·S·M·L, gefüllt bis range.band, mit Markierung für extra_band/Annäherung), eine Bereitschaftspose bei der Skillwahl (reine Vorschau, keine Buchung) und ein optionaler Zoom nur bei Besiegt oder Hinterhalt-Krit."
+  },
+  {
+   "titel": "Into the Breach: Klarheit vor Spektakel, telegrafierte Absichten, animierte Tooltips",
+   "inhalt": "Justin Ma: „we would sacrifice cool ideas for the sake of clarity every time“. Jede Gegneraktion wird vorher sichtbar angekündigt, die Reihenfolge ist prüfbar. Die wichtigste UI-Entscheidung waren kleine animierte Tooltips, die die Waffe an der eigenen Einheit vorführen: „a thousand times more effective“ als Text. Die Telegraphie entstand aus dem Ziel, dass jeder Verlust sich wie eigene Schuld anfühlt.",
+   "quelle": "gamedeveloper.com „Into the Breach dev on UI design: sacrifice cool ideas for the sake of clarity every time“; gamedeveloper.com Road to the IGF; Kotaku-/GameSpot-Reviews; GDC 2019 Design Postmortem (Ankündigung)",
+   "bedeutung_fuer_avereth": "Die Vorschau zeigt nur Engine-Trockenläufe (damagePreview min–max, Ziele aus preview.targets) mit dem Hinweis „Wirkung nach Buchung“. Eine kleine Loop-Vorschau des Skilleffekts (vorbereitetes Asset) auf der Skillkarte ist erlaubt und hilft. Gegnerabsichten nur, wenn die Engine eine wahrnehmbare Absicht bucht (UX-32)."
+  },
+  {
+   "titel": "Slay the Spire: Absichtssymbole und Zielpfeil",
+   "inhalt": "Absichtssymbole über Gegnern gelten als zentrale Innovation von Slay the Spire. Mehrfachabsichten stehen in StS2 nebeneinander. Analysen betonen: Ein irreführendes Telegraph-Signal ist schlechter als keins. Die Schadensvorschau beim Überfahren eines Ziels berücksichtigt dessen Zustände. Zur Zielwahl zieht man einen geschwungenen Bezier-Pfeil von der Karte zum Gegner; den Originalcode gibt es nicht öffentlich, aber Nachbauten sind gängig.",
+   "quelle": "sts2.untapped.gg Intent-Guide; saschb2b.github.io „enemy intent telegraph“; itch.io-Kommentar zur Vorschau; Godot-Tutorial zum StS-Zielpfeil (reddit/r/godot); gamedeveloper.com „Curves in games“",
+   "bedeutung_fuer_avereth": "Ein SVG-Bezier-Pfeil von Alaric zum gewählten Ziel, dazu Ziel-Chip mit Namen und Band, macht die Zielwahl eindeutig. Beim Überfahren erscheint die damagePreview-Spanne am Ziel. Absichtssymbole nur aus gebuchten und für Alaric wahrnehmbaren Daten."
+  },
+  {
+   "titel": "Octopath Traveler: Zugleiste mit aktueller und nächster Runde, Punktlicht zu jedem Effekt",
+   "inhalt": "Oben laufen der aktuelle und der nächste Zug. Ein Break nimmt dem Gegner seinen Zug, und Spieler planen Breaks gezielt nach der Leiste. Die Entwickler fanden reine Effekte zu wenig und koppeln jeden Effekt an ein Punktlicht („point light expressions that trigger simultaneously with the effect“). In Teil 2 hat jeder Skill eine eigene Animation.",
+   "quelle": "gamerguides.com/destructoid/twinfinite (Break/Boost, Zugreihenfolge); unrealengine.com Spotlight und Entwicklerinterview Octopath Traveler I/II",
+   "bedeutung_fuer_avereth": "Die Initiative-Leiste zeigt die feste enc.order mit Rundenumbruch „Runde N → N+1“ und dem Cursor turn_index. Ein billiges 2D-Gegenstück zum Punktlicht: radialer Verlauf mit mix-blend-mode: screen auf der Kulisse am Einschlagpunkt, 150–250 ms. Das wirkt stark und braucht kein Asset."
+  },
+  {
+   "titel": "Sea of Stars: Countdown und Locks über Gegnern, aber Timed Hits",
+   "inhalt": "Gegner mit starken Fertigkeiten zeigen einen Countdown in Zügen und Schlösser mit Schadensarten. Brechen schwächt oder unterbricht den Zauber, und der Zähler sinkt mit jedem Zug. Dazu kommen Timed Hits und Timed Blocks: Ein Tastendruck im richtigen Moment verstärkt den Angriff oder mindert den Schaden.",
+   "quelle": "seaofstars.fandom.com/wiki/Combat; nintendolife.com zur Chrono-Trigger-inspirierten Kampfvorschau; twinfinite/gamepur Guides",
+   "bedeutung_fuer_avereth": "Eine Countdown- oder Absichtsanzeige ist ein gutes Muster, aber nur, wenn die Engine so etwas bucht. Timed Hits und QTEs sind ausgeschlossen: Das Eingabe-Timing würde das Ergebnis verändern, das wäre eine zweite Mechanik. Für Avereth muss auch jede Animation, die nach Mitmachen aussieht (Würfel drehen, Klickrhythmus), als Wiedergabe erkennbar sein."
+  },
+  {
+   "titel": "Chained Echoes: Zugleiste links nach rechts, aktive Figur doppelt markiert",
+   "inhalt": "Die Zugreihenfolge läuft von links nach rechts. Die handelnde Figur trägt einen gelben Ring am Sprite, ihr Name steht über dem Aktionsmenü. Zentrales System ist die Overdrive-Leiste (neutral/Overdrive/Overheat), die Aktionen verschieben.",
+   "quelle": "videogames.si.com Chained-Echoes-Tipps; yekbot.com Einsteigerguide; PC-Gamer-Vorstellung",
+   "bedeutung_fuer_avereth": "Die aktive Figur wird in der Leiste und auf der Bühne markiert (Ring am Token plus aria-current), der Name steht über den Skillkarten. Overdrive ist Mechanik und nicht übertragbar."
+  },
+  {
+   "titel": "Banner Saga: abwechselnde Seiten, feste Reihenfolge, teure Handanimation",
+   "inhalt": "Statt Initiative wechseln sich die Seiten ab; die Reihenfolge wird vor dem Kampf gesetzt und bleibt dann fest. Bleibt einer Seite nur eine Einheit, zieht die andere mehrmals hintereinander. Die Zugliste steht unten. Der Stil (Arnie Jorgensen) orientiert sich an Eyvind Earles Dornröschen-Hintergründen. Die Figuren sollen wie alte Frame-für-Frame-Animation wirken; für Treffer- und Todesanimationen spielte das Team Szenen selbst nach.",
+   "quelle": "matchstickeyes.com und gamepressure.com zur Zugreihenfolge; gamingnexus.com, killscreen.com, 80.lv zum Stil",
+   "bedeutung_fuer_avereth": "Gutes Stilvorbild für gemalte, ruhige Kulissen; Avereth hat schon Ortsbilder im Medienkatalog. Handgezeichnete Frame-Animation ist für das Hobby zu teuer und lässt sich durch wenige Posen und Transform-Puppenspiel ersetzen. Die Zugliste unten bzw. oben bestätigt die Leiste als Standard."
+  },
+  {
+   "titel": "Battle Brothers: Initiative, einsehbare Würfe, Bobblehead-Figuren mit wenig Animation",
+   "inhalt": "Battle Brothers ordnet Züge nach Initiative; wer wartet, verliert 25 % Initiative für die nächste Runde. Würfe kann man im Kampflog nachlesen. Die Figuren sind absichtlich karikaturhaft mit großen Köpfen (Bobblehead-Stil) und kontrastieren das grimmige Setting. Ihre Bewegung beschränkt sich im Wesentlichen auf Gleiten, Zucken und Umkippen von Figurenteilen (Spielkenntnis; die Entwicklerblogs belegen den Stil).",
+   "quelle": "battlebrothersgame.com Dev Blog #4 und #5; Steam-Diskussionen zum Kampflog; Battle-Brothers-Wiki",
+   "bedeutung_fuer_avereth": "Belegt, dass ein Token-Puppenspiel ohne Frame-Animation genügt: Ausfall, Rückstoß, Zittern, Kippen bei Besiegt. Das aufklappbare Protokoll (UX-33) zeigt gebuchte Zahlen, aber gefiltert nach Spielerwissen (keine DEF aus steps, wenn das Bestiarium sie nicht kennt)."
+  },
+  {
+   "titel": "Freie Assets und ihre Lizenzen",
+   "inhalt": "Kenney: alle Assets CC0, „Attribution is not required“, auch kommerziell frei; nur das Kenney-Logo nicht separat verwenden. Passende Packs: Particle Pack (80 Partikel- und Lichtsprites), Tiny Dungeon (über 130 Sprites), Roguelike Characters, RPG Audio (50 Klänge), Impact Sounds (CC0 laut Mirrors, auf kenney.nl gegenprüfen). game-icons.net: über 4000 SVG-Symbole unter CC BY 3.0, Namensnennung des Autors (z. B. Lorc, Delapouite) mit Link nötig. OpenGameArt: Lizenz je Asset (CC0, CC-BY 3.0/4.0, CC-BY-SA, OGA-BY 3.0, GPL); OGA-BY ist CC-BY ohne DRM-Klausel und darf zu CC-BY umlizenziert werden; Nennung als „[Asset] by [Autor] licensed [Lizenz]: [URL]“. CC0-Zauber auf OGA: StarsteelGaming (Fireball 9, Icespear 6, Thundersphere 8 Frames), „Pixel art spells“, Mikodrak „2D Spell Effects“ (10 Effekte), ztn „Fire and Spell Animations“. Mit Namensnennung: Clint Bellanger „Freeze Spell“ (CC-BY 3.0), „Spell animation spritesheets“ (CC BY 4.0). Universal LPC Character Generator: CC-BY-SA 3.0 und/oder GPL 3.0 mit CREDITS.csv je Ebene. 0x72 DungeonTileset II: CC0 (Code MIT), hat aber keine Angriffsanimationen. CraftPix-Freebies: eigene Lizenz, privat und kommerziell nutzbar, Weitergabe der Dateien verboten. Bei itch.io legt jeder Ersteller die Lizenz selbst fest.",
+   "quelle": "kenney.nl/support; kenney.nl/assets/particle-pack, roguelike-characters, rpg-audio; kenney-assets.itch.io/tiny-dungeon; game-icons.net/about.html; opengameart.org/content/oga-by-30-faq; OGA-Seiten der Zauberpakete; github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator; 0x72.itch.io/dungeontileset-ii; itch.io-Threads zu CraftPix",
+   "bedeutung_fuer_avereth": "Für den privaten Gebrauch ist alles nutzbar. Trotzdem eine CREDITS-Datei im Erweiterungsordner führen und ein Lizenzfeld je Datei im Medienmanifest, nach dem Muster von tools/media/avereth_media_manifest.json und MEDIA_CATALOG. So bleiben CC-BY-Pflichten und CC-BY-SA-Weitergaberegeln klar, falls je etwas geteilt wird. Alles lokal im Erweiterungsordner, kein CDN. Stil früh festlegen: Kenney/0x72-Pixel und game-icons-Silhouetten mischen sich schlecht mit gemalten Ortsbildern."
+  }
+ ],
+ "techniken": [
+  {
+   "name": "Choreograf als reine Funktion (Records rein, Zeitachse raus)",
+   "wie": "choreograph(records, sicht) → Beats[], jedes Beat → Cues[] mit {at_ms, dauer, art, akteur, ziel, nutzlast}. Eingabe sind nur die neuen enc.log-Records der Nachricht und das spielerseitige Ansichtsmodell (combat_line, Labels, HP-Sichtbarkeit). Beat-Gerüst pro (round, actor): Ansage (Leistencursor und Ring, 150 ms) → Auftakt (Ausfall- oder Zauberpose, 200–300 ms) → Flug (Projektil, Dauer nach record.band: ENGAGED 0 / SHORT 150 / MEDIUM 250 / LONG 350 ms) → Einschlag (Hit-Stop, Flash, Zahl, Shake) → Auflösung (HP-Geisterbalken 300–500 ms, Besiegt-Kippen) → Bewegung (FLIP auf neues Band). Reine Bewegungszüge von Gegnern (combat_line moveOnly) laufen parallel statt nacheinander. Kein Math.random für Timing; Kosmetik-Zufall mit Seed aus dem Record-Schlüssel. In Node ohne DOM testbar.",
+   "aufwand": "M (etwa 300–500 Zeilen JS plus Tests)",
+   "risiko": "Niedrig. Hauptrisiko: unvollständige Abdeckung neuer Record-Arten. Abhilfe ist ein generischer Rückfall-Cue (Textchip aus record.effects plus leichter Puls)."
+  },
+  {
+   "name": "Endzustand zuerst (FLIP) mit Hitbox außen und Visual innen",
+   "wie": "Beim Eintreffen der Buchung wird die Bühne sofort aus dem gefalteten Zustand gerendert (line.x, hp_after, defeated, Geist). Jede Figur hat einen äußeren Knoten mit Klickfläche, data-id und aria-Label an der Endposition und einen inneren Visual-Knoten. Nur der innere bekommt Invert-Transforms (FLIP aus move.from bzw. before) und Treffer-Transforms. HP-Balken stehen auf hp_after; ein Geistsegment von hp_before schrumpft per WAAPI. So stimmen Klickziele auch während der Wiedergabe, und ein Abbruch hinterlässt keinen falschen Zustand.",
+   "aufwand": "S–M",
+   "risiko": "Niedrig. Fallstrick: transformierte Elemente werden an ihrer sichtbaren Lage angeklickt, deshalb strikt nur den inneren Knoten bewegen."
+  },
+  {
+   "name": "Erstwiedergabe-Tor (Played-Key) statt Buchung",
+   "wie": "Schlüssel = chatId + Nachrichten-ID + Swipe-ID + Record-Index + hash32(Record). Animiert wird nur, wenn (a) die Nachricht die aktuelle ist, (b) der Schlüssel in dieser Sitzung noch nicht abgespielt wurde und (c) document.visibilityState 'visible' ist. Gespeichert wird in einer Map im Speicher oder in sessionStorage, nie in extra.avereth oder chatMetadata. foldChat, Laden, Swipe, Edit, Regenerate und Revision rufen nur render(endzustand) auf und brechen eine laufende Wiedergabe mit finish() ab. Eine neue Spieleraktion während der Wiedergabe führt erst finish() aus und gibt dann frei; nichts wartet auf die Animation.",
+   "aufwand": "S",
+   "risiko": "Niedrig. Zu prüfen ist, an welcher Nachricht (Nutzer oder Antwort) die Kampf-Events eines Zugs hängen und wie sich Swipes darauf auswirken; davon hängt die Schlüsselwahl ab."
+  },
+  {
+   "name": "Steuerung: Überspringen, Tempo, Wiederholen",
+   "wie": "Der Abspieler führt eine eigene Liste aller Animation-Objekte. „Überspringen“ ruft finish() auf alle auf, „Sofort“ baut keine Zeitachse, das Tempo 1×/2× läuft über updatePlaybackRate. „Wiederholen“ an der letzten Kampfnachricht ruft choreograph() erneut mit denselben Records auf und setzt danach wieder den Endzustand. Es wird nichts gesendet und nichts gebucht. Klick oder Leertaste auf der Bühne überspringt. Freitext und Eingabe bleiben immer frei (FP-07).",
+   "aufwand": "S",
+   "risiko": "Niedrig. Darauf achten, dass Overlay-Elemente wie Zahlen und Partikel beim Überspringen ebenfalls verschwinden (Canvas leeren, Pools zurücksetzen)."
+  },
+  {
+   "name": "Treffer-Paket: Hit-Stop, Flash, Zittern, Schadenszahl, Geisterbalken, Trauma-Shake",
+   "wie": "Hit-Stop: Halte-Segment in den Ausfall-Keyframes, Dauer = clamp(50 + 300·final/max_hp, 50, 160) ms. Flash: am Ziel-Visual 60–80 ms filter: brightness(2.2) oder ein weißes Overlay mit mix-blend-mode, höchstens 3 pro Sekunde (WCAG 2.3.1). Zittern: ±3 px über 120 ms mit composite:'add'. Schadenszahl als DOM-Text aus einem Pool: Aufpoppen von 0.6 über 1.15 auf 1, 24–36 px Steigen, Ausblenden in 700–900 ms. Größe nach Schadensanteil; mehrere Strikes versetzt gestapelt. Zusatzlabels aus dem Record: „Barriere −n“ (absorbed), „gemindert“ (reduced/Deckung), „resistiert“, „Hinterhalt ×1,5“, „BESIEGT“. Trauma-Shake auf den Bühnencontainer: trauma += 0.25…0.6 bei hohem Anteil oder Besiegt, Versatz = 5 px·trauma²·Rauschen(t), Abklingen etwa 1,5/s.",
+   "aufwand": "M",
+   "risiko": "Mittel. Zu viel Effekt ermüdet über lange Kämpfe; deshalb nach Anteil skalieren und schwache Treffer leise halten. Ein animierter filter kann auf großen Elementen teuer werden, also nur auf das kleine Figuren-Visual legen."
+  },
+  {
+   "name": "Heilung, Restore und Barriere",
+   "wie": "Aus record.restore {resource, before, after}: HP grün, MP blau, STA gelb. Auf dem Canvas 20–40 aufsteigende Lichtpunkte mit negativer Schwerkraft und additiv, dazu ein weicher Radialschein um die Figur. Der Balken bekommt zuerst ein helles Vorschausegment bis after, das dann fest wird. „+n“ steigt sanft, nicht hüpfend, damit es sich von Schaden unterscheidet. Barriere (effects kind barrier): halbtransparenter SVG-Ring oder eine Blase um das Ziel; absorbed lässt sie aufflackern, beim Verbrauch zerspringt sie in Splitter. Avereths Heilung ist Selbstheilung über Skill oder Trank (record.actor = Ziel), daher kein Projektil.",
+   "aufwand": "S–M",
+   "risiko": "Niedrig. Keine Heilung zeigen, die nicht gebucht ist; Wirkungen, die nur im Text stehen (effects[] ohne Strukturfeld), bekommen nur einen Textchip."
+  },
+  {
+   "name": "Partikel-Canvas für Zauber",
+   "wie": "Ein Overlay-Canvas pro Bühne, DPR-skaliert, pointer-events:none. Partikel in Float32Arrays (x, y, vx, vy, Alter, Lebensdauer, Typ), Pool fester Größe (etwa 512), Entfernen per Swap-Remove. Glühpunkte, Funken und Splitter einmal offscreen vorgerendert und mit drawImage gezeichnet, kein shadowBlur. 'lighter' für Feuer, Arkan und Heilung, 'source-over' für Rauch und Splitter. Voreinstellungen nach Skill-ID mit Rückfall nach damage_type (magical/physical) und Flächenform: target_band lässt den Bandboden pulsieren, burst einen Ring am Ziel wachsen, caster_engaged einen Ring um Alaric. Projektil als Sprite auf einer quadratischen Bezierkurve entlang der Linie, Bogenhöhe nach Band. Der rAF-Loop startet bei der ersten Emission und stoppt, sobald keine Partikel mehr leben.",
+   "aufwand": "M",
+   "risiko": "Mittel. Die CPU-Last in ST auf schwachen Geräten ist zu prüfen; Ruhig- und Aus-Profil setzen die Partikelzahl auf 0 bzw. auf einen statischen Schein."
+  },
+  {
+   "name": "Reichweiten-Overlay und Zielwahl auf Bändern",
+   "wie": "Der Bandboden kommt aus combat_line.cells (x → Band zu Alaric), gezeichnet als SVG-Streifen. Gegner dürfen auf beiden Seiten stehen, deshalb wird nach x angeordnet und nicht nach Seite. Bei gewählter Skillkarte färbt sich der Boden in drei Stufen aus Engine-Trockenläufen: „jetzt erreichbar“ (validateActionSelection ok ohne Annäherung), „mit Schritt“ (actionBands mit approach bzw. range.extra_band) und „außer Reichweite“ (gedimmt, mit Grundzeile). Erreichbare Ziele bekommen einen Ring, beim Überfahren erscheint die damagePreview-Spanne min–max. Gewähltes Ziel: aria-pressed, SVG-Bezierpfeil Alaric → Ziel mit laufender stroke-dashoffset-Markierung, Ziel-Chip „Ziel: Wolf 2 · SHORT · 6–9“. Bei Flächenangriffen zeigt areaAim/preview.targets alle Betroffenen markiert. Tastatur: Pfeile wechseln das Ziel, Enter übernimmt in den Entwurf; gesendet wird weiterhin über den normalen Senden-Weg. Auf der Skillkarte vier Band-Pips E·S·M·L im Stil von Darkest Dungeon.",
+   "aufwand": "M",
+   "risiko": "Mittel. Die Gefahr ist eine zweite Wahrheit, falls die Ansicht doch selbst rechnet; deshalb ausschließlich Trockenlauf-Ergebnisse verwenden und gegen F3 (Kampfsteuerung in der Kampfnachricht) abstimmen."
+  },
+  {
+   "name": "Initiative- und Zugleiste",
+   "wie": "Gespeist aus enc.order, enc.turn_index, enc.round und den Kampfteilnehmern: Porträt-Chips von links nach rechts, Alaric mit goldener Kante, aktiver Chip vergrößert mit aria-current=\"true\". Besiegte, Geflohene oder Kapitulierte werden ausgegraut und durchgestrichen, dann per FLIP entfernt; Neuzugänge (addCombatant) gleiten per FLIP an ihren Platz. Ein Trenner „Runde N+1“ zeigt die nächste Runde wie bei Octopath; das ist ehrlich, weil die Reihenfolge fest ist. Während der Wiedergabe springt der Cursor synchron zum Beat des jeweiligen Akteurs. Als role=\"list\" mit Textlabels, damit sie auch ohne Animation lesbar ist.",
+   "aufwand": "S",
+   "risiko": "Niedrig. Prüfen, ob Party-Begleiter und Helfer (helpers) in enc.order auftauchen und wie unbekannte Gegner benannt werden (nur die Labels der Kampfansicht)."
+  },
+  {
+   "name": "Token- und Posen-Figuren mit Spritesheet-Option",
+   "wie": "Jede Figur ist ein Bild mit den Posen idle, auftakt, angriff, getroffen, am Boden. Posen wechseln per CSS-Klasse am Visual; ein Idle-Atmen läuft als CSS-Keyframe (scaleY 1→1.015, 3 s). Spritesheets per steps() sind optional, wo Assets vorhanden sind. Rückfallkette für das Bild: Monster-ID → kinds → generische Kreatur → game-icons-Silhouette (SVG, per currentColor einfärbbar). Vor der ersten Wiedergabe img.decode() für alle benötigten Bilder; fehlt eine Datei, gilt der Rückfall, und die Wiedergabe wartet nie auf ein Asset. Pfade relativ über new URL('./assets/…', import.meta.url).",
+   "aufwand": "S für Token, L für eigene Spritesätze",
+   "risiko": "Niedrig technisch; Stilkonsistenz ist das eigentliche Risiko."
+  },
+  {
+   "name": "Bewegungsprofile Voll, Ruhig und Aus",
+   "wie": "Standard: matchMedia('(prefers-reduced-motion: reduce)') mit change-Listener; ein Spielschalter überschreibt die OS-Einstellung. Ruhig: kein Shake, kein Zoom, kein Ausfall; Hit-Stop wird zum stillen Halten; Zahlen erscheinen am Ort und blenden nur ein und aus; Partikel werden durch einen statischen Schein ersetzt; Bandwechsel als Überblendung Geist → neue Position statt Gleiten; Flash nur als Konturfarbe. Aus: Endzustand sofort, nur der Textstreifen (Mechanik-Puls) und die Balken. Alle Profile behalten Zahlen, Labels und den aria-live-Satz.",
+   "aufwand": "S",
+   "risiko": "Niedrig. Wichtig: das Profil an einer Stelle zentral auswerten (im Choreografen), nicht in jedem Effekt einzeln."
+  },
+  {
+   "name": "Punktlicht-Imitat und bleibende Spuren",
+   "wie": "Beim Einschlag ein absolut positioniertes Div mit radial-gradient und mix-blend-mode: screen über der Kulisse, Opacity 0 → 0.8 → 0 in 200 ms, Farbe nach Effekt. „Permanence“: Kratzer, Brandflecken oder Frostspuren als kleine Decals auf dem Bandboden, aus den Records bis Kampfende neu ableitbar (nicht gespeichert). Beim Neuzeichnen aus der Faltung werden sie deterministisch aus enc.log rekonstruiert.",
+   "aufwand": "S",
+   "risiko": "Niedrig. Decals dürfen nicht wie taktische Geländeobjekte wirken (keine Deckung suggerieren); dezent halten."
+  },
+  {
+   "name": "Textspur und Zugänglichkeit",
+   "wie": "Pro Beat ein Satz in einer aria-live=\"polite\"-Region, gebaut aus dem Record (Akteur-Label, Aktion, Ziel, final/restore, Besiegt), pro Aktion einer und nicht pro Zahl. Der sichtbare Ereignisstreifen (UX-12) bleibt Text. Die Fokusposition ändert sich durch Animation nie. Ein Kampfprotokoll zum Aufklappen (UX-33) zeigt nur spielerseitig erlaubte Felder.",
+   "aufwand": "S",
+   "risiko": "Niedrig."
+  },
+  {
+   "name": "Kampf-Medienkatalog",
+   "wie": "Eingefrorenes JSON-Modul nach dem Muster von MEDIA_CATALOG: figures {monsterId|kind → sprite, posen, anker, skala}, skills {skillId|damage_type|shape → praeset, projektil, einschlag, ton}, Lizenzfeld und Quelle je Datei. Ein Test prüft das Modul gegen Manifest und CREDITS wie e11_atmosphere_catalog. Ausgelöst wird ausschließlich durch Engine-Daten (IDs, kinds, damage_type, Flächenform), nie durch Erzähltext.",
+   "aufwand": "S–M",
+   "risiko": "Niedrig. Der Pflegeaufwand wächst mit neuen Monstern; die generischen Rückfälle fangen das ab."
+  }
+ ],
+ "ideen": [
+  {
+   "titel": "Vertical Slice „Magier gegen Wolfsrudel“ aus echten Records",
+   "beschreibung": "Ein isolierter Prototyp (ohne ST) spielt aufgezeichnete enc.log-Records aus User30-Kämpfen und eine markierte Party-Fixture ab: Feuerpfeil auf MEDIUM, Wolfsbiss auf ENGAGED, Annäherung, Trank, Besiegt. Varianten nebeneinander: CSS-Token, Token plus Canvas-Partikel, Pixel-Sprites (0x72/Kenney). Abnahme: Nach finish() muss der DOM-Schnappschuss der statischen Darstellung desselben Endzustands gleichen (automatisierter Test). Das beantwortet den GPT-Auftrag „CSS/SVG/Canvas gleichwertig prüfen“ und „Sofort-/Animationsvariante mechanisch gleich“.",
+   "jetzt_oder_spaeter": "jetzt (Phase-2-Prototyp, keine Modellaufrufe)"
+  },
+  {
+   "titel": "„Wiederholen“-Knopf an der letzten Kampfnachricht",
+   "beschreibung": "Spielt die gebuchten Records der Nachricht erneut ab, ohne Senden, Buchen oder Schreiben in den Chat. Er ist nur an der jüngsten Kampfnachricht aktiv, wie es die Regel „Knöpfe in älteren Nachrichten sind inaktiv“ verlangt. Gut für Nutzer, die beim Streaming weggeschaut haben.",
+   "jetzt_oder_spaeter": "jetzt"
+  },
+  {
+   "titel": "Bereitschaftspose bei der Skillwahl",
+   "beschreibung": "Wie in DD2: Wählt der Spieler eine Skillkarte, nimmt Alarics Token eine Auftaktpose ein, und der Bandboden zeigt die Reichweite. Beim Abwählen kehrt er zur Ruhepose zurück. Das ist reine Vorschau ohne Buchung und macht die Zielwahl lebendig.",
+   "jetzt_oder_spaeter": "jetzt"
+  },
+  {
+   "titel": "Querschnittsbühne mit Bändern als Bodenstreifen",
+   "beschreibung": "Darkest-Dungeon-Querschnitt mit Ortskulisse aus dem Medienkatalog. Die Linie x = line.lo … line.hi läuft horizontal, Alaric an pcX, die Bänder als weiche Farbstreifen relativ zu Alaric. Gegner auf beiden Seiten sind möglich, deshalb gibt es kein festes „links wir, rechts sie“. Der Geist der Vorposition stammt aus combat_line. Leicht perspektivisch, aber ohne Tiefe, die Flanken oder Deckung behaupten würde (FP-04).",
+   "jetzt_oder_spaeter": "jetzt (als vergrößerte Kampfnachricht F3-konform; als feste Bühne nach Entscheidung OE-2)"
+  },
+  {
+   "titel": "Kamera-Akzent nur bei großen Momenten",
+   "beschreibung": "Ein kurzer Zoom (scale 1.06, 250 ms) und eine Vignette nur bei Besiegt, Hinterhalt-Krit oder dem letzten Gegner. Im Profil Ruhig abgeschaltet. Aus der Darkest-Dungeon-Mod-Erfahrung: kein Zoom bei normalen Treffern.",
+   "jetzt_oder_spaeter": "Prototyp jetzt, Produkt später"
+  },
+  {
+   "titel": "Absichtssymbole aus gebuchten Absichten",
+   "beschreibung": "Ein Symbol über dem Gegner (game-icons.net, CC BY 3.0) nur dann, wenn die Engine eine für Alaric wahrnehmbare Absicht bucht. Zu prüfen ist, ob combat.intent aus delta.js diese Bedingung erfüllt oder nur Extraktor-Wissen ist. Sonst lieber gar kein Symbol als ein irreführendes (Slay-the-Spire-Lehre).",
+   "jetzt_oder_spaeter": "später (Mechanik- und Spielerwissensprüfung nötig, UX-32)"
+  },
+  {
+   "titel": "Kampfabschluss-Zeremonie",
+   "beschreibung": "Nach dem letzten Besiegt-Beat: kurzer Partikelregen, die Kampfabschluss-Karte (UX-37) gleitet ein, XP- und Zeitbalken zählen hoch. Jederzeit überspringbar, keine Pflichtwartezeit (FP-07), „Am Boden ansehen“ statt Autoloot.",
+   "jetzt_oder_spaeter": "jetzt (Prototyp), Produkt mit UX-37"
+  },
+  {
+   "titel": "Klang an Cues koppeln",
+   "beschreibung": "Kenney Impact Sounds und RPG Audio (CC0), an die Cue-Arten gekoppelt: Einschlag nach Schadensanteil, Barriere, Heilung, Besiegt. Lautstärke über die vorhandene IMM-Audiologik, ein Kampf-Übergang existiert bereits (fade_ms combat_in). Kein Ton ohne gebuchten Cue.",
+   "jetzt_oder_spaeter": "später (nach Stilentscheidung, im IMM-Rahmen)"
+  },
+  {
+   "titel": "Stilwahl als A/B-Studie",
+   "beschreibung": "Drei Stile am selben Kampf: (1) gemalte Silhouetten oder game-icons-Tokens passend zu den Ortsbildern, (2) Pixel-Sprites (0x72 CC0, LPC CC-BY-SA), (3) Bobblehead-Tokens à la Battle Brothers. Bewertet werden Lesbarkeit, Asset-Aufwand, Passung zu den vorhandenen Hintergründen und die Brücke zum Endgoal-2D.",
+   "jetzt_oder_spaeter": "jetzt (Designstudie)"
+  },
+  {
+   "titel": "Zeitachsen-Debugansicht",
+   "beschreibung": "Eine einblendbare Liste der Beats und Cues mit Record-Bezug, für Abnahme und Fehlersuche: Welcher Record hat welchen Effekt ausgelöst, was fiel auf einen Rückfall zurück? Hilft auch beim Prüfen, dass nichts Ungebuchtes gezeigt wird.",
+   "jetzt_oder_spaeter": "jetzt (Prototyp-Werkzeug)"
+  },
+  {
+   "titel": "P03-Zukunftsskizze getrennt halten",
+   "beschreibung": "Wenn relative Paarabstände kommen (P03), zeigt die Bühne Paarbänder als Verbindungslinien zwischen Figuren statt eines einzigen Bodens. Bis dahin bleibt es bei Bändern relativ zu Alaric; keine Flanken- oder Deckungsgeometrie erfinden (FP-04, UX-125 bleibt eigene Mechanikidee).",
+   "jetzt_oder_spaeter": "später"
+  }
+ ],
+ "quellen": [
+  "<arbeitsordner>/av289/avereth-engine/src/ui/model/combat_line.js",
+  "<arbeitsordner>/av289/avereth-engine/src/combat.js",
+  "<arbeitsordner>/av289/avereth-engine/src/party_line.js",
+  "<arbeitsordner>/av289/avereth-engine/src/action_input.js",
+  "<arbeitsordner>/av289/avereth-engine/src/ui/model/area_aim.js",
+  "<arbeitsordner>/av289/avereth-engine/src/ui/model/media_catalog.js",
+  "<repo>/recherche/AVERETH_UI_UX_DESIGNFORSCHUNG_CLAUDE.md",
+  "<repo>/recherche/AVERETH_UI_UX_DESIGNFORSCHUNG_GPT_REVIEW.md",
+  "<repo>/recherche/AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md",
+  "<repo>/08_ENDGOAL.md",
+  "https://developer.mozilla.org/en-US/docs/Web/API/Animation/finished",
+  "https://developer.mozilla.org/docs/Web/API/Animation/commitStyles",
+  "https://developer.mozilla.org/en-US/docs/Web/API/Animation/finish",
+  "https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API/Using_the_Web_Animations_API",
+  "https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect/composite",
+  "https://caniuse.com/mdn-api_keyframeeffect_composite",
+  "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame",
+  "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas",
+  "https://voidstar-sh.pages.dev/posts/particle-systems-from-scratch",
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+  "https://www.w3.org/WAI/WCAG21/Understanding/three-flashes-or-below-threshold",
+  "https://w3.org/WAI/WCAG21/Understanding/animation-from-interactions",
+  "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/117",
+  "https://aerotwist.com/blog/flip-your-animations/",
+  "https://web.dev/blog/same-document-view-transitions-are-now-baseline-newly-available",
+  "https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition",
+  "https://www.joshwcomeau.com/animation/sprites/",
+  "https://developer.mozilla.org/En/CSS/Image-rendering",
+  "https://martinfowler.com/eaaDev/EventSourcing.html",
+  "https://journal.stuffwithstuff.com/2014/07/15/a-turn-based-game-loop/",
+  "https://gameprogrammingpatterns.com/game-loop.html",
+  "https://mklauber.github.io/2018/06/08/separating-the-ui-from-the-engine.html",
+  "https://ssbwiki.com/Hitlag",
+  "https://sourcegaming.info/2015/11/11/thoughts-on-hitstop-sakurais-famitsu-column-vol-490-1/",
+  "https://critpoints.net/2017/05/17/hitstophitfreezehitlaghitpausehitshit/",
+  "https://gdcvault.com/play/1023146/Math-for-Game-Programmers-Juicing",
+  "https://bevy.org/examples/camera/2d-screen-shake/",
+  "https://gdcvault.com/play/1016487/contactUs",
+  "https://gamedeveloper.com/design/video-indies-resist-the-urge-to-juice-it-or-lose-it-",
+  "https://gamedeveloper.com/design/vlambeer-co-founder-shares-advice-on-building-better-action-games",
+  "https://dkliao.itch.io/the-art-of-screenshake-recreation/devlog/451576/quick-breakdown-of-all-the-effects",
+  "https://darkestdungeon2.wiki.fextralife.com/Skills",
+  "https://steamdb.info/patchnotes/18662946",
+  "https://pcgamer.com/interview-darkest-dungeon-2s-new-3d-look-monsters-the-narrator-and-its-surprising-aspirational-spirit",
+  "https://www.gamedeveloper.com/design/-i-into-the-breach-i-dev-on-ui-design-sacrifice-cool-ideas-for-the-sake-of-clarity-every-time-",
+  "https://gamedeveloper.com/game-platforms/road-to-the-igf-subset-games-i-into-the-breach-i-",
+  "https://sts2.untapped.gg/guides/how-to-read-enemy-intent",
+  "https://saschb2b.github.io/game-mechanics/concepts/enemy-intent-telegraph",
+  "https://www.gamedeveloper.com/programming/curves-in-games-the-art-of-bezier-curves",
+  "https://www.gamerguides.com/octopath-traveler/guide/the-basics/game-mechanics/battle-system",
+  "https://www.unrealengine.com/spotlights/octopath-traveler-s-hd-2d-art-style-and-story-make-for-a-jrpg-dream-come-true?lang=en-US",
+  "https://www.unrealengine.com/developer-interviews/octopath-traveler-ii-builds-a-bigger-bolder-world-in-its-stunning-hd-2d-style",
+  "https://seaofstars.fandom.com/wiki/Combat",
+  "https://www.nintendolife.com/news/2022/07/sea-of-stars-shares-in-depth-look-at-chrono-trigger-inspired-combat",
+  "https://videogames.si.com/guides/chained-echoes-tips-combat-overdrive-sky-armor",
+  "https://www.matchstickeyes.com/2014/02/02/the-banner-saga-turn-based-tactics-with-a-twist/",
+  "https://gamingnexus.com/News/31863/Disney-vs-The-Banner-Saga-(and-everybody-wins!)",
+  "https://www.killscreen.com/how-banner-sagas-creators-got-igf-nomination-larping-their-frontyard/",
+  "https://battlebrothersgame.com/?p=389",
+  "https://battlebrothersgame.com/?p=414",
+  "https://kenney.nl/support",
+  "https://kenney.nl/assets/particle-pack",
+  "https://kenney.nl/assets/roguelike-characters",
+  "https://kenney.nl/assets/rpg-audio",
+  "https://kenney-assets.itch.io/tiny-dungeon",
+  "https://game-icons.net/about.html",
+  "https://opengameart.org/content/oga-by-30-faq",
+  "https://opengameart.org/content/spell-effects-by-starsteelgaming",
+  "https://opengameart.org/content/pixel-art-spells",
+  "https://opengameart.org/content/2d-spell-effects",
+  "https://opengameart.org/content/fire-and-spell-animations",
+  "https://opengameart.org/content/freeze-spell",
+  "https://opengameart.org/content/spell-animation-spritesheets",
+  "https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator",
+  "https://0x72.itch.io/dungeontileset-ii",
+  "https://itch.io/post/3844037"
+ ],
+ "fazit": "Eine animierte 2D-Kampfbühne ist mit Bordmitteln des Browsers gut machbar: Web Animations API für Sequenzen (finished-Promises, finish() zum Überspringen, updatePlaybackRate für das Tempo, composite:'add' für Shake), CSS für Leerlauf-Schleifen und Spritesheets per steps(), SVG für Bandboden, Reichweiten und den Zielpfeil, ein einziges Canvas-2D-Overlay für Partikel. Keine Bibliothek und kein CDN nötig; Assets liegen lokal im Erweiterungsordner. Für Avereth entscheidend ist das Abspielmuster: (1) Die Bühne rendert sofort den gefalteten Endzustand (FLIP-Prinzip), die Animation ist nur Schminke aus den Vorher-Werten der Records (hp_before, move.from). (2) Ein reiner Choreograf übersetzt neue enc.log-Records in Beats und Cues. (3) Ein Erstwiedergabe-Tor nach Fowlers Gateway-Idee animiert nur neue Records der aktuellen Nachricht. Bei foldChat, Laden, Swipe, Edit oder Revision wird nur der Endzustand gezeichnet, und nichts wird je in den Chat geschrieben. „Wiederholen“ und „Überspringen“ sind damit trivial und mechanisch folgenlos, und die Eingabe wird nie blockiert. Die Engine-Daten reichen für ein reiches, aber ehrliches Vokabular. Jeder Angriff trifft (mindestens 1 Schaden), Krit gibt es nur aus dem Hinterhalt. Barriere, Resistenz, Deckung, Besiegt, Restore je Ressource und Bandwechsel sind gebucht; Verfehlen, Ausweichen, Timed Hits und Flanken dürfen nicht erfunden werden. Reichweiten-Overlay und Vorschau kommen aus den Trockenläufen der Engine (validateActionSelection/actionBands, damagePreview), nicht aus eigener Rechnung der Ansicht. Treffer-Feedback (Hit-Stop als gedeckeltes Halte-Segment, kleiner Flash, Zittern, DOM-Schadenszahl, Geisterbalken, Trauma-Shake nur bei schweren Treffern) und Heilung (aufsteigende Lichtpunkte, Vorschausegment) brauchen fast keine Assets. Für reduzierte Bewegung gibt es drei Profile (Voll, Ruhig, Aus), standardmäßig aus der OS-Einstellung, mit eigenem Spielschalter und unter Einhaltung der Blitzgrenze von WCAG 2.3.1. Information steht nie nur in Bewegung. Von den Referenzspielen eignen sich am besten Darkest Dungeon (eindimensionale Linie, Band-Pips, Posen statt Vollanimation), Into the Breach und Slay the Spire (Klarheit, Telegraphie nur aus gebuchten Daten, Zielpfeil), Octopath und Chained Echoes (Zugleiste mit Rundenumbruch, doppelte Markierung des Aktiven, Punktlicht-Imitat) und Battle Brothers (Token-Puppenspiel genügt). Sea of Stars ist das Gegenbeispiel: Timed Hits wären eine zweite Mechanik. Assets: Kenney (CC0, ohne Namensnennung), OpenGameArt-Zauberblätter (mehrere CC0-Pakete), 0x72 (CC0), game-icons.net (CC BY 3.0, Namensnennung) und LPC (CC-BY-SA/GPL mit CREDITS.csv). Für den privaten Gebrauch ist alles nutzbar; trotzdem gehören eine CREDITS-Datei und ein Lizenzfeld in den Medienkatalog, nach dem Muster von MEDIA_CATALOG. Nächster Schritt: ein isolierter Vertical Slice aus echten Records mit Endzustands-Gleichheitstest, Stil-A/B (Silhouetten, Pixel, Bobblehead) und F3-konformer Einbettung als vergrößerte Kampfnachricht, bis OE-2 entschieden ist."
+}

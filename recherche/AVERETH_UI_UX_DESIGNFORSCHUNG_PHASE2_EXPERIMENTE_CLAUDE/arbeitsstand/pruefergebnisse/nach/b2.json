@@ -1,0 +1,238 @@
+[
+ {
+  "id": "PROG-08",
+  "titel": "Tatenbuch: bedeutsame Taten als Entwicklungsbeleg",
+  "status_register": "Status: teilweise · Entscheidung: beschlossen (Nutzer (Forschung D, 30.11.2026)) – N9-B: bedeutsame Abenteuerleistungen zunächst ohne Klassenwirkung; kein Implementierungsauftrag · Rest: bedeutsame Taten als Entwicklungsbeleg (solo, Erstbezwingung, Stufenabstand); Tatenbuchstufen für Siege über Höherstufige Phase 2: echte bedeutsame Abenteuerleistungen mit stabilen Tatschlüsseln einmal aufzeichnen; nicht jeden Botengang als außergewöhnliche Tat. Keine automatische neue Wirkung auf classQuality(). E-K1 besondere neue Taten zunächst ohne Klassenwirkung. E-K3 später belegte außergewöhnliche individuelle Gruppenleistung (Schutz/Kontrolle/Rettung/Taktik) als mögliche eigene Nachweisart, ohne heutige ≥50%-Schadensregel zu senken. Kein Rare-Credit aus bloßer Teilnahme.",
+  "ui_bezug": "stark",
+  "kategorie": "gewinnt_bedeutung",
+  "nebenkategorien": [
+   "ausserhalb_ui"
+  ],
+  "begruendung": "Heute gibt es das Tatenbuch nur als Textausgabe per #feats (src/v4/feats.js:123 featLines). Mit großen Büchern wird es ein natürliches Kapitel des Chronik- bzw. Charakterbuchs (Laufbahn UX-64, Lebensbilanz UX-66). Leitplanken aus dem Rest: nur echte Taten mit stabilen Schlüsseln, „nicht jeden Botengang“, keine Wirkung auf classQuality anzeigen, wo keine ist. Keine Achievement-Optik mit Sammelanreiz und keine leeren Slots für noch nicht erreichte Taten (verborgenes Wissen über mögliche Taten).",
+  "gpt_status": "bereits_enthalten",
+  "phase1_ux": [
+   "UX-64",
+   "UX-66"
+  ],
+  "neues_bedienkonzept": "Kapitel „Taten“ im Chronikbuch: chronologisch, mit Ort, Gegner und Tag, nur gebuchte Einträge; keine Vorschau künftiger Taten.",
+  "prototyp_situation": "Nach einem Solo-Sieg über einen höherstufigen Gegner erscheint eine kurze Zeremonie; das Buch zeigt den Eintrag mit Tag und Ort.",
+  "alte_einschraenkung": "Nur Textpanel per #feats (Phase 1 A.2).",
+  "architektur_hinweis": "Reiner Leser auf featLines bzw. die Tatenereignisse.",
+  "belege": "register.json PROG-08 (rest); Engine .289 src/v4/feats.js:123; UX-64, UX-66",
+  "gruppe": "handel-quest-prog"
+ },
+ {
+  "id": "PROG-09",
+  "titel": "E-Einstiege je Startstadt (Glassmere, Alderwatch, Ashbridge)",
+  "status_register": "Status: nicht umgesetzt · Entscheidung: zur Entscheidung (Nutzer) – Kanonorte offen · Rest: –",
+  "ui_bezug": "keiner",
+  "kategorie": "nicht_ui_relevant",
+  "begruendung": "Inhalts- und Kanonfrage. Nur mittelbar relevant für eine spätere, optionale Charaktererstellung mit Startstadtwahl (F10, UI-18).",
+  "gpt_status": "ausserhalb_ui",
+  "belege": "register.json PROG-09; Masterplan F10; UI-18",
+  "gruppe": "handel-quest-prog"
+ },
+ {
+  "id": "PROG-10",
+  "titel": "NPC-Wachstum: Statangleichung und Rare+",
+  "status_register": "Status: teilweise · Entscheidung: vorgeschlagen (Roadmap 21.11.) – Rare+-Wachstum offen · Rest: Rare+-Wachstum, NPC-Lernvorhaben, Annahme von Klassen-/Passive-Angeboten; Rare+-Statwachstum: .195 „keine neue Regel“, späterer Wunsch ungeklärt NPC-Signatur-Evolutionen, weitere Lern-/Kauf- und Rare+-Entwicklung gesondert nach C-/E-Daten; keine Stat-/Levelangleichung am PC.",
+  "ui_bezug": "gering",
+  "kategorie": "ausserhalb_ui",
+  "begruendung": "Mechanik. Eine Begleiteransicht im Personenbuch würde Begleiterwachstum zeigen; UI-26 (Begleiterrang) ist nicht belegt. Nur Spielerwissen anzeigen (F9).",
+  "gpt_status": "ausserhalb_ui",
+  "belege": "register.json PROG-10 (rest); UI-26; Masterplan F9",
+  "gruppe": "handel-quest-prog"
+ },
+ {
+  "id": "PROG-11",
+  "titel": "Dungeonetagen für die obere Bandhälfte (F L10–14, E L25–29)",
+  "status_register": "Status: nicht umgesetzt · Entscheidung: beschlossen (Nutzer (Forschung E, 30.11.2026)) – E-D1/E-D2/E-D3; Zielrichtung, keine Implementierungsfreigabe · Rest: Zusätzliche statisch etablierte anspruchsvollere F-/E-Etagen oder Dungeons; M1 als Grundrichtung, optional artgerechtes einzelnes Bossgefolge, kein starres Fünf-Kämpfe-Profil. Bestehende Etagenprofile behalten ihre Profile.",
+  "ui_bezug": "keiner",
+  "kategorie": "nicht_ui_relevant",
+  "begruendung": "Inhalt und Balance.",
+  "gpt_status": "ausserhalb_ui",
+  "belege": "register.json PROG-11",
+  "gruppe": "handel-quest-prog"
+ },
+ {
+  "id": "PROG-12",
+  "titel": "Einkommensdelle am F→E-Übergang (Proven L15–17 unter Novice L12–14)",
+  "status_register": "Status: nicht umgesetzt · Entscheidung: zurückgestellt (Nutzer (Forschung E, 30.11.2026)) – E-W2; Zielrichtung, keine Implementierungsfreigabe · Rest: Richtwertdifferenz beobachten; weder Proven-Lohn jetzt anheben noch Delle endgültig festschreiben. Alternative 300–450 cp bleibt Vorschlag.",
+  "ui_bezug": "keiner",
+  "kategorie": "nicht_ui_relevant",
+  "begruendung": "Wirtschaftsbalance; ein Kassenbuch könnte bei der Beobachtung helfen.",
+  "gpt_status": "ausserhalb_ui",
+  "belege": "register.json PROG-12",
+  "gruppe": "handel-quest-prog"
+ },
+ {
+  "id": "PROG-13",
+  "titel": "D-Waffen- und Preistabelle vor jeder D-Freigabe",
+  "status_register": "Status: nicht umgesetzt · Entscheidung: beschlossen (Nutzer (Forschung E, 30.11.2026)) – E-R2/E-W4; Zielrichtung, keine Implementierungsfreigabe · Rest: Explizite vollständige D-Waffentabelle je Qualität und Familie, D-Preistabelle, Prüfung von Rüstung, Schild, Beuteprofilen, Profilauflösung und Handel. Waffen etwa ×1,4, Wirtschaft etwa ×2,5 als Orientierung.",
+  "ui_bezug": "keiner",
+  "kategorie": "nicht_ui_relevant",
+  "begruendung": "Datentabellen vor einer D-Freigabe.",
+  "gpt_status": "ausserhalb_ui",
+  "belege": "register.json PROG-13",
+  "gruppe": "handel-quest-prog"
+ },
+ {
+  "id": "PROG-14",
+  "titel": "Qualitative Rangschwellen D–S statt linearer Fortschreibung (Modell R2)",
+  "status_register": "Status: nicht umgesetzt · Entscheidung: beschlossen (Nutzer (Forschung E, 30.11.2026)) – E-R1; Zielrichtung, keine Implementierungsfreigabe · Rest: Moderate Zahlen mit qualitativen Unterschieden; D mögliche Vertiefung, C außergewöhnliche Technik/regionale Bedeutung, B Half-Divine und mögliche neue Mechanik, A/S Seltenheit/Weltwirkung als Leitbilder.",
+  "ui_bezug": "gering",
+  "kategorie": "ausserhalb_ui",
+  "begruendung": "Langfristige Mechanik. Leitplanke für das Charakterbuch: keine Rangleiter oder Fortschrittsachse über E hinaus anzeigen, solange D+ zurückgestellt ist.",
+  "gpt_status": "ausserhalb_ui",
+  "belege": "register.json PROG-14; PROG-02",
+  "gruppe": "handel-quest-prog"
+ },
+ {
+  "id": "PROG-15",
+  "titel": "Unikatmerkmal im gemeinsamen Effektvokabular (einzigartige Ausrüstung)",
+  "status_register": "Status: nicht umgesetzt · Entscheidung: beschlossen (Nutzer (Forschung G, 30.11.2026)) – G5-B, G6-B; Zielrichtung, keine Implementierungsfreigabe · Rest: Erste F/E-Einführung: Ein Stück aus außergewöhnlicher Herkunft (Trophäen-Anfertigung, Weltanker, Hort) trägt höchstens ein Merkmal aus dem vorhandenen Effektvokabular (core_stat_bonus nur always, stat_bonus, max_bonus, cost_reduction, resist; Bedingungen wie Passive) mit Budget ordinary bzw. rare; als weitere Quelle in effectSources neben Passiven und Klassenmerkmal unter den gemeinsamen Gesamtgrenzen; nur getragen wirksam. Trophäen-Unikate durch Weltinhalt begrenzt (heute höchstens fünf Erstsieg-Rollen). Höhere Ränge später gesondert entscheiden. Echte Ausrüstungspfade (An-/Ablegen, Tausch, Weitergabe, Kampf, Ressourcen, Caps) prüfen.",
+  "ui_bezug": "gering",
+  "kategorie": "ausserhalb_ui",
+  "begruendung": "Mechanik. Kommt sie, braucht das Inventarraster (UX-70) bzw. der Vergleich (UX-71) eine Herkunftszeile und den Hinweis „nur getragen wirksam“, mit Werten aus der Engine.",
+  "gpt_status": "ausserhalb_ui",
+  "phase1_ux": [
+   "UX-70",
+   "UX-71"
+  ],
+  "belege": "register.json PROG-15 (rest)",
+  "gruppe": "handel-quest-prog"
+ },
+ {
+  "id": "PROG-16",
+  "titel": "Meister und besondere Lehrquellen als Weltanker",
+  "status_register": "Status: nicht umgesetzt · Entscheidung: beschlossen (Nutzer (Forschung G, 30.11.2026)) – G7-B; Zielrichtung, keine Implementierungsfreigabe · Rest: Wenige feste Lehrpersonen mit besonderer Technik (E-Rang oder seltene Disziplin) an festen Orten, mit eigener im Spiel ausgesprochener Bedingung; die Engine prüft nur Belegbares (Tat, P-Stufe, bezeugte Handlung, Lehrzusage) über bestehende Lehrerprüfung. Dazu Lehrstätten (Akademie, Tempel) und Lehrquellen als Fund eines Weltankers. Bedingungen individuell und optional; nicht jeder Meister verlangt Prüfung oder Auftrag.",
+  "ui_bezug": "mittel",
+  "kategorie": "ausserhalb_ui",
+  "nebenkategorien": [
+   "gewinnt_bedeutung"
+  ],
+  "begruendung": "Mechanik und Inhalt. Mit Atlas und Personenbuch gewinnt der Eintrag an Gewicht: Meister und Lehrstätten erscheinen dort nur als Spielerwissen (F9). Die im Spiel ausgesprochene Bedingung erscheint als zitierte Notiz, nicht als Fortschrittsbalken; keine Ruf- oder Lehrerpunktebalken (ENT-09, ENT-20). growth.js führt Lehrer mit Zusage bereits als Datenquelle.",
+  "gpt_status": "ausserhalb_ui",
+  "phase1_ux": [
+   "UX-40"
+  ],
+  "belege": "register.json PROG-16 (rest); Masterplan F9; Engine .289 src/ui/model/growth.js; ENT-09, ENT-20",
+  "gruppe": "handel-quest-prog"
+ },
+ {
+  "id": "PROG-17",
+  "titel": "Rang von Hindernissen, Fundstätten und Proben statt fester Schwierigkeit",
+  "status_register": "Status: nicht umgesetzt · Entscheidung: beschlossen (Nutzer (Forschung J, 30.11.2026)) – J-O3, GPT-J-02 bestätigt; Planungsrichtung, keine Implementierungs- oder D+-Freigabe. · Rest: Merkmale und Proben tragen einen Rang; Schwierigkeit relativ zum Rang. J01: feste very_hard-Proben gelingen ab D zu 84–88 %, bei S zu 93–95 %.",
+  "ui_bezug": "keiner",
+  "kategorie": "nicht_ui_relevant",
+  "begruendung": "Probenmechanik, D+ nicht freigegeben.",
+  "gpt_status": "ausserhalb_ui",
+  "belege": "register.json PROG-17",
+  "gruppe": "handel-quest-prog"
+ },
+ {
+  "id": "PROG-18",
+  "titel": "Domain als angekündigtes Gesetzesfeld ohne numerische Rangunterdrückung (Architektur)",
+  "status_register": "Status: nicht umgesetzt · Entscheidung: beschlossen (Nutzer (Forschung J, 30.11.2026)) – J-O7, J-O8, J-O15, GPT-J-07 bestätigt; Planungsrichtung, keine Implementierungs- oder D+-Freigabe. · Rest: B+, Ankündigung, ein Gesetz aus geschlossener Regelstellenliste, Unterhalt, Kollaps, Zusammenstoß; J05 13/13; J02: core.19-Unterdrückung entwertet niedrigere Ränge.",
+  "ui_bezug": "keiner",
+  "kategorie": "nicht_ui_relevant",
+  "begruendung": "B+-Architektur, weit außerhalb des heutigen UI-Rahmens.",
+  "gpt_status": "ausserhalb_ui",
+  "belege": "register.json PROG-18",
+  "gruppe": "handel-quest-prog"
+ },
+ {
+  "id": "UI-I5",
+  "titel": "Erweiterter Ausrüstungsvergleich",
+  "status_register": "status: teilweise | entscheidung: vorgeschlagen (durch: Nutzer (Ideenvorrat 30.11.); Hinweis: „Erweiterungsidee, kein Implementierungsauftrag“) | besitzstand: „Grundvergleich im Inventar; E7-Vergleichstext“ | rest: „erweiterter Vergleich; erweiterter Vergleich UI-I5“ | leitplanke: „keine zweite Berechnung“",
+  "ui_bezug": "stark",
+  "kategorie": "einfacher_mit_neuer_ui",
+  "nebenkategorien": [
+   "gewinnt_bedeutung"
+  ],
+  "begruendung": "Die Engine berechnet den Vergleich selbst. equipmentComparison (src/v4/items.js:211–219) liefert Rang, Qualität, ATK/MATK/DEF/MDEF „equipped alt, ±Δ → neu“ und die Rangsperre. Genutzt wird die Funktion an mehreren Stellen:\n- im Inventarmodell (panes.js:145), dort als Aufklapper „Vergleich“ (hub.js:198),\n- in den Angebotskarten des Handels (items.js:230),\n- bei #item (commands.js:299).\nDie Leitplanke „keine zweite Berechnung“ ist deshalb gut erfüllbar.\n\nIn einem großen Inventar- und Charakterbuch mit Ausrüstungsfigur (d2; GPT §6 „Ausrüstungspapierpuppe“) wird der Vergleich zum nebeneinanderstehenden Paar beim Überfahren, statt hinter einem Aufklapper zu liegen.\n\nENT-158 bleibt: Bossbeute wird beobachtet; ein vorsorglicher UI-Patch gilt nicht als Motivationsfix.\n\nPhase-1-Zuordnung (UX-70, UX-71): Sie passt.",
+  "gpt_status": "bereits_enthalten",
+  "phase1_ux": [
+   "UX-70",
+   "UX-71",
+   "UX-62"
+  ],
+  "neues_bedienkonzept": "Inventarbuch (Taste I): links die Ausrüstungsfigur mit Slots nach gear.json, rechts das Gepäckraster.\n\nÜberfahren eines Gegenstands öffnet neben dem angelegten Stück eine Vergleichskarte:\n- Rang und Qualität,\n- je Wert eine Zeile alt → neu mit grünem bzw. rotem Δ,\n- Rangsperre rot mit Grund („nutzbar ab Rang E“).\n\nAusrüsten geschieht per Ziehen auf den Slot oder per Klick auf „Ausrüsten“. Das ist eine Systemaktion (F2). Mit einem Gegner in der Nähe ist sie gesperrt und nennt den Grund (adminBlocked).\n\nIm Handelsmodus zeigt die Angebotskarte dieselbe Vergleichskarte, aber nur für Ware mit bekanntem Profil.",
+  "prototyp_situation": "Ausgangslage: Nach einem Bosskampf liegt eine Sonderwaffe im Gepäck (Fixture).\n\nAblauf:\n1. Der Spieler fährt über die Waffe. Die Vergleichskarte zeigt ATK +Δ und die rote Rangsperre.\n2. Danach fährt er über ein Lederwams. Es zeigt DEF +Δ.\n3. Er zieht das Wams auf den Rüstungsslot. Das Ergebnis erscheint als Systemzeile ohne Erzählung.\n\nKontrolle: Mit einem wachen Gegner in der Szene ist das Ziehen gesperrt, und der Grund wird genannt.",
+  "architektur_hinweis": "equipmentComparison liefert heute eine Textzeile. Eine grafische Darstellung braucht eine strukturierte Variante derselben Funktion mit derselben Rechnung, ähnlich dem Vorschlag skillRows() in Fable U3. Die UI darf die Zeichenkette nicht parsen oder nachrechnen.\n\nDrag & Drop ist nur eine alternative Geste für denselben Systembefehl. Händlerware wird nur mit bekanntem Profil verglichen.",
+  "alte_einschraenkung": "Der Vergleich ist ein Aufklapper in einer Listenzeile des Inventar-Reiters. Ursache sind ein offenes Panel und die 46-%-Grenze (Masterplan §4, §6.4).",
+  "belege": "- Register UI-I5: titel, status, entscheidung, besitzstand, rest, leitplanke, nutzen, beobachtung, siehe ENT-158.\n- Register ENT-158\n- avereth-engine/src/v4/items.js:211–219, :230\n- avereth-engine/src/ui/model/panes.js:145\n- avereth-engine/src/ui/view/hub.js:198\n- avereth-engine/src/commands.js:299\n- recherche/AVERETH_279_FABLE_CODE_REVIEW.md U3\n- Phase-1-Bericht C.8, F.1, F.6 d2\n- GPT-Review §6",
+  "gruppe": "ui-b"
+ },
+ {
+  "id": "UI-I6",
+  "titel": "Individuell konfigurierbare HUDs",
+  "status_register": "status: teilweise | entscheidung: vorgeschlagen (durch: Nutzer (Ideenvorrat 30.11.); Hinweis: „Erweiterungsidee, kein Implementierungsauftrag“) | besitzstand: „#audit als Prüfansicht; F4 ältere HUDs eingeklappt/gedämpft“ | rest: „individuell konfigurierbare Anzeige (F4 b/c: ältere HUDs ausblenden, Einstellung immer/nur ältere/nie)“ | bedingung: „nach Spielerfahrung (F4)“",
+  "ui_bezug": "stark",
+  "kategorie": "ersetzen_durch_neues_konzept",
+  "nebenkategorien": [
+   "form_ueberholt"
+  ],
+  "begruendung": "Der Rest ist an das gespeicherte HUD-Markup unter Antworten gebunden: „ältere HUDs ausblenden, Einstellung immer/nur ältere/nie“. Davon ist schon viel erledigt:\n- E4-C (ENT-72) blendet redundante alte Charakter- und Party-HUDs aus.\n- Seit .280 werden sie ohne Einstellung gar nicht mehr erzeugt (Kanon §9).\n- Übrig sind Weltpanel und Kampfpanels; laut Fable U4 wiederholt das Weltpanel die Statusleiste.\n\nIn einem Rahmen zeigt der Rahmen den aktuellen Stand, und der Verlauf zeigt Erzählung und Handlungsmarken. Gespeicherte Alt-HUDs werden zu einer Detailansicht des Verlaufs. Die F4-Konfiguration verliert damit ihren Gegenstand.\n\nAn ihre Stelle treten Dichteprofile (UX-100: Immersion / Abenteuer / Kommandotisch) und einklappbare Rahmenteile. GPT §3 sagt: „Ein paar konsistente Dichtevarianten … keine Pflicht zu vielen Themes“. Phase 1 D.3 rät von frei verschiebbaren Fenstern ab.\n\nPhase-1-Zuordnung (UX-100): Sie passt.",
+  "gpt_status": "bereits_enthalten",
+  "phase1_ux": [
+   "UX-100",
+   "UX-101",
+   "UX-01"
+  ],
+  "neues_bedienkonzept": "Drei Dichteprofile als Schalter im Rahmen:\n- Immersion: Rahmen nur mit Ortspfad, Tageszeit und HP-Band; Seitenspalten eingeklappt; große Bühne; Zahlen nur bei Änderung.\n- Abenteuer (Standard): Charakter- und Szenenspalte sichtbar, Zahlen an den Ressourcen.\n- Kommandotisch: alle Zahlen, Würfe aufgeklappt, Protokollspalte statt Bild.\n\nJe Profil lassen sich die Seitenspalten ein- und ausklappen; die Wahl wird lokal gespeichert. Frei verschiebbare Fenster gibt es nicht.\n\nHistorische HUDs erscheinen im Verlauf nur als einzeiliger Zeitstempel an der Nachricht („Stand Tag 6, 14:20“). Ein Klick öffnet den gespeicherten Stand als Seitenansicht. So bleibt Weltwissen erreichbar (ENT-72).",
+  "prototyp_situation": "Dieselbe Szene (Markt, Handel mit einem Fellhändler) läuft nacheinander in allen drei Profilen. Das entspricht X6 aus Phase 1.\n\nFragen an den Spieler:\n- Welches Profil würdest du im Alltag wählen?\n- Fehlt dir in „Immersion“ etwas?\n- Stört dich in „Kommandotisch“ die Dichte?\n\nZusätzlich klickt er auf einen alten Zeitstempel. Es erscheint das gespeicherte Welt-HUD von damals, ohne den aktuellen Stand zu verdecken.",
+  "architektur_hinweis": "Die Profile sind reine Ansicht über dieselben Modelle; die Einstellungen liegen lokal (wie bei IMM). Gespeichertes HUD-Markup alter Antworten bleibt unverändert (ENT-72: gespeicherte historische Zustände nicht löschen).\n\nBei der Neuordnung der Einstellungen werden auch die überschneidenden Einstellungen hud und legacyHud zusammengeführt (Fable U5; src/hud.js:383 hudMode).",
+  "alte_einschraenkung": "F4 und die Einstellung „Altes Charakter- und Party-HUD in den Antworten zeigen“ gibt es nur, weil der Zustand als Markup in ST-Nachrichten gespeichert und unter jeder Antwort angezeigt wird (Masterplan §5.1, Kanon §9).",
+  "belege": "- Register UI-I6: titel, status, entscheidung, besitzstand, rest, bedingung, nutzen, beobachtung (E4-C), siehe UI-23/ENT-72.\n- Register ENT-72\n- 02_DESIGN_KANON.md §9 (Seit .277/.280)\n- recherche/AVERETH_UI_ENTSCHEIDUNGSVORLAGE_OFFENE_FRAGEN.md F4\n- recherche/AVERETH_279_FABLE_CODE_REVIEW.md U4, U5\n- avereth-engine/src/hud.js:383\n- Phase-1-Bericht C.11 (UX-100), D.3, E.1 X6, F.1\n- GPT-Review §3",
+  "gruppe": "ui-b"
+ },
+ {
+  "id": "UI-I7",
+  "titel": "Optionale Hintergrundmusik und Umgebungsgeräusche",
+  "status_register": "status: umgesetzt | entscheidung: beschlossen (durch: Nutzer (Fachplan IMM, 02.12.2026); Hinweis: „Bestätigte IMM1–IMM12 nach Inhalt, O3-A/O4-B und GPT-IMM-01–05; umgesetzt in Build .283 (technische Abnahme 9fce9429; Restkorrektur GPT-283-R1–R3 e2f1db16, GPT-Restpatchreview mit R6-Korrektur 9c25d4ea, Installationsreferenz 6699fb75; begrenzter GPT-Abschlussreview §7 erledigt; weitere manuelle A1–A12-Fälle offen). Aktualisierung User23: GPT-Abschlussreview §7 bereits abgeschlossen; persönliche Funktion jetzt positiv berichtet, konkrete Mischungswünsche noch offen.“) | rest: leer | leitplanke: „Zwei unabhängige Kanäle, optionale lokal gespeicherte Einstellungen. Kampf ändert grundsätzlich nur die Musik. Kein Spielzug wartet auf Medien, keine Modellrequests oder Prompt-Tokens. Keine fremden ST-Einstellungen ändern, keine Mediendateien in Git.“",
+  "ui_bezug": "stark",
+  "kategorie": "gewinnt_bedeutung",
+  "nebenkategorien": [
+   "form_ueberholt",
+   "einfacher_mit_neuer_ui"
+  ],
+  "begruendung": "Das System ist umgesetzt: zwei Kanäle, Vorrangtabellen in src/ui/model/audio_select.js, die Leiste in src/ui/view/atmosphere_bar.js. Der Nutzer wünscht für die neue Oberfläche ausdrücklich „Musik und Ambiente situativ“, und dieses System ist die Grundlage dafür.\n\nMit Bühnenmodi (Kampf, Atlas, Handel, Rast) wird die Kopplung wichtiger. Dieselbe Situationsableitung atmosphereSituation (src/ui/model/atmosphere.js:192) kann Bühne, Bild und Ton speisen.\n\nDer Spielerwunsch aus User23 lautet: Umgebung oft zu leise, die Schmiede eventuell nur mit Umgebung. Ein Mischpult im Rahmen ist dafür der natürliche Ort.\n\nDie Form „Leiste unter der Statusleiste“ (ENT-387, O3-A) ist an Layout A gebunden und wird im Rahmen ersetzt (form_ueberholt). Medienmeldungen gehören nicht in den Status (Phase 1 A.2 Nr. 9, UX-06). Ein Kanal für Ereignisklänge (UX-82) fehlt bisher.\n\nPhase-1-Zuordnung (UX-06, UX-80, UX-84): Sie passt. UX-82 ist eine sinnvolle Ergänzung.",
+  "gpt_status": "bereits_enthalten",
+  "phase1_ux": [
+   "UX-06",
+   "UX-80",
+   "UX-82",
+   "UX-84",
+   "UX-92",
+   "UX-04"
+  ],
+  "neues_bedienkonzept": "Audio wird Teil des Rahmens.\n- In der Rahmenleiste sitzt ein Klangsymbol: Klick schaltet stumm, das Mausrad regelt die Gesamtlautstärke.\n- Ein langer Klick öffnet das Mischpult: Regler für Musik, Umgebung und Effekte; Sperren, Titelwahl, Automatik, Aus.\n\nBühnenmodus und Audiosituation sind gekoppelt:\n- Kampfbühne → Kampfmusik; Boss nur bei boss.\n- Atlas → Musik der aktuellen Lage, nicht des angeschauten Ziels.\n- Handel → die Ortsmusik bleibt.\n\nDer Wunsch „Schmiede nur Umgebung“ wird zur Spielersperre je Ort, lokal gespeichert. Medienfehler und „Mediendateien prüfen“ stehen nur im Einstellungsbuch, nicht in der Hauptfläche.",
+  "prototyp_situation": "Ablauf:\n1. Markt: Marktmusik und Marktumgebung.\n2. Atlas öffnen: Die Musik bleibt Marktmusik, weil Alaric noch am Markt steht.\n3. „Aufbrechen“ zur Schmiede: Umgebung mit Hammerklang, Musik per Ortssperre aus.\n4. Kampf im Umland: Kampfmusik, die Umgebung bleibt Wald.\n5. Nach dem Kampf setzt die Musik an der Merkstelle wieder ein.\n\nDer Spieler stellt die Umgebung lauter und beurteilt den Mix. Wiedergabe nur mit lokal installierten Medien.",
+  "architektur_hinweis": "Die Leitplanke gilt unverändert: Kampf ändert nur die Musik, kein Zug wartet auf Medien, keine Modellrequests.\n\nDie Atlasansicht darf die Musik nicht nach dem angeschauten Ziel wählen. Lesen ist folgenlos, und der Ton würde sonst Eigenschaften des Ziels verraten.\n\nEreignisklänge kommen nur aus gebuchten, wahrnehmbaren Ereignissen und erst zum Enthüllungszeitpunkt (FP-03).\n\nIm ST-Overlay bleiben der Dynamic-Audio-Abgleich (ENT-392) und das Autoplay-Warten nötig. Im eigenen Client entfällt Dynamic Audio. Die Medieninstallation folgt weiter ENT-393.",
+  "alte_einschraenkung": "- Die Position „eigenständige Leiste als Geschwister unter der Avereth-Statusleiste“ (ENT-387) ist durch Layout A bedingt.\n- Der Abgleich mit SillyTavern Dynamic Audio (ENT-392) ist durch ST bedingt.\n- Medienhinweise erscheinen mitten im Status (Phase 1 A.2 Nr. 9).",
+  "belege": "- Register UI-I7: alle Felder, u. a. besitzstand, leitplanke, spielerwunsch User23, beobachtung, siehe ENT-385/387/388/391/392/393/399/UI-19.\n- Register ENT-387, ENT-392, ENT-393\n- avereth-engine/src/ui/model/audio_select.js:11–25\n- avereth-engine/src/ui/model/atmosphere.js:192\n- avereth-engine/src/ui/view/atmosphere_bar.js\n- Phase-1-Bericht A.2 Nr. 9, C.9, F.1",
+  "gruppe": "ui-b"
+ },
+ {
+  "id": "UI-I8",
+  "titel": "Inventarsuche und Filter",
+  "status_register": "status: nicht umgesetzt | entscheidung: vorgeschlagen (durch: Nutzer (Ideenvorrat 30.11.); Hinweis: „Erweiterungsidee, kein Implementierungsauftrag“) | rest: „Suche/Filter in langen Kampagnen auf Basis von E7“",
+  "ui_bezug": "mittel",
+  "kategorie": "einfacher_mit_neuer_ui",
+  "nebenkategorien": [],
+  "begruendung": "inventoryModel gruppiert das Gepäck bereits nach Kategorie (CATEGORY, src/ui/model/panes.js:147). Suche, Filter und Sortierung fehlen.\n\nB14 bzw. ENT-366 legen fest: zuerst gleichwertige Stapel übersichtlich darstellen und dabei einzelne IDs und tatsächliche Mengen auswählbar halten. Physisch zusammengeführt wird nur bei mechanischer Gleichwertigkeit.\n\nEin großes Inventarbuch hat Platz für Suchfeld, Filterchips und Sortierung. Die Befehlspalette (UX-25) kann Gegenstände auch von außerhalb finden.\n\nGPT FP-06 sagt: Anzeige gruppieren, exakte IDs und Mengen erhalten; keine Änderung von Eigentum, ID oder Preis.\n\nPhase-1-Zuordnung (UX-70): Sie passt; UX-25 ergänzt sie sinnvoll.",
+  "gpt_status": "bereits_enthalten",
+  "phase1_ux": [
+   "UX-70",
+   "UX-25",
+   "UX-74"
+  ],
+  "neues_bedienkonzept": "Kopfzeile des Inventarbuchs:\n- Suchfeld: Tippen filtert sofort nach Namen.\n- Filterchips: Ausrüstung, Verbrauch, Beute, Werkzeug, Auftrag.\n- Sortierung nach Rang, Menge, Herkunft oder „zuletzt erhalten“.\n\nAnzeigestapel: Gleiche Anzeigenamen mit gleichen relevanten Eigenschaften werden als „Wolfsfell ×7“ gezeigt. Aufgeklappt erscheinen die Einzel-IDs mit Herkunft, Frische und Auftragsbindung. Unterschiede in Qualität oder Auftragsbindung trennen den Stapel sichtbar.\n\nDie Mengenwahl beim Handeln, Geben und Fallenlassen sitzt am Stapel. Strg+K findet Gegenstände aus jeder Ansicht.",
+  "prototyp_situation": "Ausgangslage: Spielstand mit rund 40 Gegenständen, als Fixture aus einem langen Archivchat.\n\nAufgabe: 5 auftragsgebundene Wolfsfelle für die Abgabe finden und 3 freie verkaufen.\n\nAblauf:\n1. Der Filter „Auftrag“ zeigt die gebundenen Felle.\n2. Der Stapel „Wolfsfell ×8“ teilt sich sichtbar in „×5 (Auftrag Wolfsplage)“ und „×3“.\n\nKontrollen: Verschiedene IDs werden nicht zusammengelegt, und verkauft werden nur die 3 freien.",
+  "architektur_hinweis": "Gruppiert wird nur in der Ansicht. Exakte IDs und Mengen bleiben Grundlage der Auswahl (ENT-366, FP-06). Herkunft, Rang und Frische kommen aus den Objektfeldern (Phase 1 A.3: panes.js source.how, fresh_until).\n\nSuche und Filter sind lokaler UI-Zustand und lösen keinen Aufruf aus (Masterplan Leitregel 4).",
+  "alte_einschraenkung": "Der Inventar-Reiter teilt sich die 46-%-Fläche mit Tab-Zeile und Entwurf (Masterplan §6.4; Gegenreview .275 C11). Für Suche und Filter war dort kein Platz.",
+  "belege": "- Register UI-I8: titel, status, entscheidung, rest, nutzen, beobachtung (B14), siehe ENT-366.\n- Register ENT-366\n- avereth-engine/src/ui/model/panes.js:117–150\n- Phase-1-Bericht A.3, C.8 (UX-70, UX-74), C.3 (UX-25), F.1\n- GPT-Review §3, FP-06",
+  "gruppe": "ui-b"
+ }
+]

@@ -1,0 +1,141 @@
+{
+ "korrekturen": [
+  {
+   "id": "ENT-452",
+   "feld": "titel",
+   "alt": "Passive-Annahme per Enginebefehl und HUD-Knopf (nicht umgesetzt)",
+   "neu": "Passive-Annahme per Enginebefehl und HUD-Knopf (im Experimentstand .288 umgesetzt und in der Referenz .289 enthalten, nicht in die reguläre Linie übernommen)",
+   "grund": "Das Feld seit sagt ausdrücklich: „Implementierungsauftrag 13.12.2026: im Experimentstand .288 umgesetzt, nicht übernommen“. Der Satz „Umsetzungsstand: nicht umgesetzt“ im grund ist veraltet. Im Code .289 vorhanden: src/v4/native_actions.js:18 (`passives` in ADMIN) und :21–39 (`#passives accept/decline`); der HUD-Knopf steht in src/action_composer.js:313–315.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "ENT-40",
+   "feld": "begruendung",
+   "alt": "User18 und User21 empfanden die Fläche im engen Charakterreiter als unnötig (ENT-72).",
+   "neu": "User18 fand den separaten Attributpunkte-Editor unnötig (.267 entfernt). Die integrierte Verteilfläche entstand erst mit E8 (.274) und wurde nach User21-Feedback in .277 entfernt; #assign, Punktestand und Hinweis blieben (ENT-40, ENT-72).",
+   "grund": "Laut grund von ENT-40 betraf User18 das separate HUD bzw. den Editor (AP8, .267). Die Fläche im Charakterreiter gab es erst ab .274 und konnte von User18 nicht beurteilt werden.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "MP-D1",
+   "feld": "begruendung",
+   "alt": "Die sind seit ENT-72 (.277) ausgeblendet und werden seit .280 nicht mehr erzeugt. Damit entfällt der Hauptgrund gegen B.",
+   "neu": "Seit ENT-72 (.277) ist nur das alte Charakterpanel samt Partyzeile standardmäßig ausgeblendet; seit .280 wird es ohne Einstellung nicht mehr erzeugt. Weltpanel, Kampfpanels und Systemzeilen stehen weiter in den Antworten (Kanon §9). Der Doppelungseinwand gegen B ist schwächer, aber nicht erledigt. Die übrigen Gründe für A aus UI-01 §4 bleiben Prüfpunkte für P1: A funktioniert auf jeder Breite, B erst ab 1240 px, und A verdrängt die Narration nicht dauerhaft.",
+   "grund": "Kanon §9 („Seit .277“): „Nichts Gespeichertes ändert sich; Weltpanel, Kampfpanels und Systemzeilen bleiben.“ Die Aussage „Nachrichten-HUDs werden nicht mehr erzeugt“ ist zu weit gefasst. UI-01 §4 nennt neben der Doppelung weitere Gründe.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "MP-6.3-RAUM",
+   "feld": "bewertung",
+   "alt": "durch_neue_ui_gegenstandslos",
+   "neu": "beibehalten_im_neuen_rahmen (gilt für den kompakten A+-Rückfallmodus)",
+   "grund": "Die Analyse behält A+ selbst als Rückfallmodus für schmale Fenster (Alternativen bei MP-D1 und MP-F11). Für genau diesen Modus gelten die Regeln zu 46 % Höhe und zu Symbol-Tabs unter 760 px (Masterplan §6.3, §6.4). Die Bewertung „gegenstandslos“ widerspricht dieser Annahme.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "MP-F4",
+   "feld": "bewertung",
+   "alt": "durch_neue_ui_gegenstandslos",
+   "neu": "beibehalten_im_neuen_rahmen (Rest: Weltpanel in den Antworten)",
+   "grund": "Die Begründung räumt selbst ein, dass das Weltpanel offen bleibt. Kanon §9: „Weltpanel, Kampfpanels und Systemzeilen bleiben“. ENT-72 verlangt vor dem Ausblenden einen Feldvergleich. Vorlage F4 nennt Weltzeilen ohne eigenes Panel (Gefahr, Population, Wetter, Hinweise, Spuren, Journal). Bis der Rahmen diese Felder zeigt, regelt F4 den Rest weiter.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "ENT-296",
+   "feld": "begruendung",
+   "alt": "Gilt direkt für Zoomstufen im Atlas (Reich › Region › Stadt › Ort): Elternpfade dürfen keine unbekannten Namen offenlegen.",
+   "neu": "Gilt für die Zoomstufen im Atlas: Elternpfade dürfen keine unbekannten Namen offenlegen. Maßgeblich ist das beschlossene, noch nicht umgesetzte flache Ortsmodell (ENT-411; Architekturfachplan §12.5.1). Es kennt das Gerüst (Reich; Gebiet oder Siedlung mit dem Reich als Elternteil), dauerhafte Orte mit genau einem Elternteil und Dungeonabschnitte. Siedlungen liegen nicht in Gebieten, Stadtteile gibt es nicht, Szenen haben keine ID (ENT-410). Zoomstufen deshalb Reich › Gebiet/Siedlung › Ort (› Dungeonetage).",
+   "grund": "Laut AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md §12.5.1 gibt es „keine weitere Schachtelung“; das Elternteil einer Siedlung ist „Reich oder nichts“. Eine vierstufige Hierarchie Reich › Region › Stadt würde eine Geometrie unterstellen, die das Modell nicht führt.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "ENT-275",
+   "feld": "begruendung",
+   "alt": "Es bleiben: eine Linienberechnung (`lineBand`) als einzige Quelle der Bühnenanordnung, …",
+   "neu": "Es bleiben: `lineBand` als einzige Quelle der Anordnung in Kämpfen mit Linie (enc.line, also Party- und Helferkämpfe), die Taktikanfrage dort, wo der Spieler handelt, und die autonome Entscheidung der Person. Im Solokampf gibt es keine Linie, combatLine() liefert null. Dort hat jeder Gegner nur ein Band zu Alaric (combat.js:370–372), und eine Bühne darf nur relative Bänder zeigen (ENT-307). Die Vereinheitlichung (P03) ist zurückgestellt (ENT-455).",
+   "grund": "src/ui/model/combat_line.js:47 liefert ohne enc.line null. Laut ENT-455 ist enc.line zugleich der Schalter für die Gruppenlogik, und P03 bleibt zurückgestellt. Eine Kampfbühne, die im Solokampf eine Linie zeichnet, würde Positionen vortäuschen.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "MP-6.1",
+   "feld": "begruendung",
+   "alt": "Popup (`large`/`transparent`) und MessageFormatter-Hooks gelten in ST 1.19 dagegen als stabil (Phase 1 F.3).",
+   "neu": "Popup (`large`/`wide`/`transparent`) führt Phase 1 F.3 als stabil. MessageFormatter-Hooks stehen dort nur als „seit 1.19.0 im Release“. Sie laufen synchron bei jedem Rendern und müssen billig sein. UI-01 §9 lehnte einen Wechsel „auf Verdacht“ ab.",
+   "grund": "In der Tabelle F.3 ist nur Popup als „stabil“ markiert. UI-01 §9 nennt MessageFormatter ausdrücklich als „nicht benötigt“.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "MP-6.3-DECKUNG",
+   "feld": "begruendung",
+   "alt": "Der Nutzer wünscht ausdrücklich einen dunklen, leicht durchscheinenden Chat (UI-28, gewünscht).",
+   "neu": "UI-28 (gewünscht) betrifft den ST-Chathintergrund. Laut Register sollen zuerst die ST-Theme-Einstellungen genutzt werden, „kein Engine-CSS-Auftrag“, Bedingung „Lesbarkeit erhalten“. Für Avereth-Flächen in der ST-Spalte gilt 94–96 % weiter. Erst eine eigene Erzählfläche im Rahmen macht UI-28 zu einer Frage der Rahmengestaltung.",
+   "grund": "UI-28 (entscheidung.hinweis, bedingung) und die 94–96-%-Regel des Masterplans §6.3 betreffen verschiedene Flächen. Die Ableitung vermischt beide.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "K10-A",
+   "feld": "begruendung",
+   "alt": "Auto-Weiter, Autoreise per Doppelklick ohne Entwurf und Autoloot bleiben ausgeschlossen (Phase 1 D.3).",
+   "neu": "Autoloot, automatisches Annehmen, Auto-Weiter und Pflicht-„Weiter“ schließt Phase 1 D.3 aus. Eine Doppelklick-Autoreise nennt D.3 nicht. FP-02 verlangt nur, sie als optionale Variante kritisch zu prüfen: Aufbrechen ist eine ausdrückliche Handlung, und Reisen sind laut Aktionskatalog bzw. Vorlage F5 ein Entwurf.",
+   "grund": "Die Quelle wird überdehnt: Im GPT-Review FP-02 steht „Doppelklick-Autoreise als optionale Variante kritisch prüfen“, nicht „ausgeschlossen“.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "MP-F8",
+   "feld": "begruendung",
+   "alt": "Ein großer Weltatlas als Weltmodell folgt erst nach der Architekturabnahme (ENT-416).",
+   "neu": "Über einen großen Atlas bzw. Namensindex wird erst nach der Architekturabnahme gesondert entschieden (ENT-416). Laut Endgoal entstehen keine neuen Geografieregeln allein für die Vision. Die Hierarchie im Atlas folgt dem flachen Ortsmodell (ENT-410, ENT-411).",
+   "grund": "ENT-416 schreibt „erst nach Architekturabnahme gesondert entscheiden“; das ist keine Zusage. 08_ENDGOAL.md („Möglicher Weg dorthin“) schließt vorsorgliche Geografieregeln aus.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "MP-F3",
+   "feld": "belege",
+   "alt": "… recherche/AVERETH_UI_UX_DESIGNFORSCHUNG_GPT_REVIEW.md §2 (Vision C), §1",
+   "neu": "… zusätzlich register UI-24 (F3 b „Kampf als Vorrang-Panel“, zurückgestellt: „erst nach M2-Test bzw. bei Bedarf“), ENT-455 (P03 zurückgestellt, ENT-307 bleibt), ENT-306 (taktische Führung mit eigener Kampfhandlung; HUD-Pfad gesondert zu beauftragen)",
+   "grund": "UI-24 ist der Registerort der Variante b, die die Analyse als Grundlage der Kampfbühne nennt. ENT-455 und ENT-306 begrenzen bzw. formen die Kampfbühne unmittelbar.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "TECH-03",
+   "feld": "status_register",
+   "alt": "nicht umgesetzt · zurückgestellt (Roadmap)",
+   "neu": "nicht umgesetzt · zurückgestellt (Roadmap; nach Nutzungskarte; seit 30.11. neu abzuwägen)",
+   "grund": "Laut entscheidung.hinweis in register.json ist der Rückbau „seit 30.11. neu abzuwägen“. Das stützt die Nebenkategorie „einfacher_mit_neuer_ui“. Auch der Titel ist gekürzt; vollständig lautet er „Altpfad-Rückbau (Ruleset 1, V3/V4-A, Pfad A, Privatquest-Reste) und Entflechtung world.js“.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "TECH-06",
+   "feld": "status_register/begruendung",
+   "alt": "vorgeschlagen (Reviewer; nur kontrollierter Versuch) · „Ohne Extraktion laufen legitim nur die F2-Systemaktionen (Kanon §9).“",
+   "neu": "vorgeschlagen (Reviewer; nur kontrollierter Versuch mit Nutzerzustimmung) · Ohne Erzählung und Extraktion laufen Systemaktionen und #-Systembefehle: F2-Verwaltung, #assign, #rest ohne PULSE-Fenster, #abandon, im Experiment #passives. Für erzählte Züge gibt es keinen Extractor-Skip (TECH-22 leitplanke).",
+   "grund": "Der Registerhinweis lautet „mit Nutzerzustimmung“. Laut Vorlage F2, ENT-356 und ENT-452 gibt es weitere modellfreie Systembefehle neben den F2-Aktionen.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "ENT-16",
+   "feld": "begruendung",
+   "alt": "Ein Klick im Atlas ist Reiseentwurf mit normaler Zeit und PULSE (D4, §6.8), keine Schnellreise.",
+   "neu": "Ein Klick im Atlas ist ein Reiseentwurf nach den normalen Reiseregeln der Engine, keine Schnellreise. Ausnahme nach bestehender Regel: Der kombinierte Rückweg aus einem Living Dungeon öffnet kein PULSE-Fenster (F1, M5, `dungeon_leg`).",
+   "grund": "Masterplan §5.7 M5 und Vorlage F1: Der kombinierte Rückweg hat nach bestehender Regel kein PULSE-Fenster. Ein Atlas macht diesen Weg noch bequemer.",
+   "schwere": "ergaenzung"
+  }
+ ],
+ "fehlende_ids": [
+  "ENT-306",
+  "ENT-356",
+  "ENT-360",
+  "ENT-428",
+  "ENT-455",
+  "ENT-410",
+  "ENT-411",
+  "ENT-77",
+  "ENT-94",
+  "ENT-339",
+  "ENT-441",
+  "MP-GPR1",
+  "MP-GPR2"
+ ],
+ "bestaetigt_anzahl": 102,
+ "fazit": "Die Analyse ist überwiegend solide. Ich habe 117 vollständig sichtbare Einträge geprüft (110 Entscheidungen bzw. Kanon- und Masterplanregeln sowie TECH-01 bis TECH-07); 102 halten der Prüfung stand. Titel, Status und Codebelege stimmen weitgehend. Geprüft habe ich hub.js:1/5/72, panes.js:115, action_composer.js:41, projection.js:1–12 und background_layer.js:1/33 im Worktree 9bef629d. Die phase1_ux-Zuordnungen von TECH-01 (UX-12, UX-90, UX-91, UX-92) und TECH-05 (UX-10) decken in Abschnitt C das Behauptete ab. Den Konflikt UX-126 gegen ENT-17 (TTS) erkennt die Analyse richtig; UI-I7 bestätigt ihn mit der Bedingung „TTS bleibt verworfen“.\n\nEchte Fehler:\n- ENT-452 ist entgegen dem Titel im Experiment .288 umgesetzt und im .289-Code vorhanden (Befehl und HUD-Knopf).\n- ENT-40 schreibt User18 die Kritik an einer Fläche zu, die es zu User18 noch nicht gab.\n\nZu optimistisch oder ungenau:\n- MP-D1 überdehnt die HUD-Abschaltung: Weltpanel und Kampfpanels bleiben in den Antworten.\n- MP-6.3-RAUM und MP-F4 sind als gegenstandslos eingestuft, obwohl die Analyse selbst A+ als Rückfallmodus behält und das Weltpanel offen ist.\n- ENT-296 und MP-F8 übersehen das beschlossene flache Ortsmodell (ENT-410/411). Ein Atlas „Reich › Region › Stadt › Ort“ widerspricht ihm.\n- ENT-275 übersieht, dass lineBand nur in Kämpfen mit Linie existiert; im Solokampf liefert combatLine() null, P03 ist zurückgestellt (ENT-455). Für eine 2D-Kampfbühne ist das zentral.\n- Weitere Punkte: MessageFormatter ist nicht als „stabil“ belegt (MP-6.1), UI-28 betrifft eine andere Fläche als die Deckungsregel (MP-6.3-DECKUNG), und K10-A überdehnt FP-02 zur Doppelklick-Autoreise.\n\nVerletzungen der Architekturregeln (Spielerwissen, Engine-Wahrheit, keine zweite Mechanik) fand ich in den Empfehlungen nicht. Es fehlen UI-relevante Entscheidungen wie ENT-306, ENT-356, ENT-360, ENT-428, ENT-455 und ENT-410/411 sowie GPR1/GPR2 zur Vollständigkeit von §3a.\n\nWichtig: Die übergebene JSON bricht mitten in TECH-08 ab. TECH-08 bis TECH-26 und PROZ-01 bis PROZ-04 konnte ich deshalb nicht prüfen. Darunter sind die für Overlay und eigenen Client zentralen Einträge TECH-12, TECH-15 und TECH-21. Ich habe sie nicht als fehlend gemeldet; sie sollten gesondert nachgeprüft werden."
+}

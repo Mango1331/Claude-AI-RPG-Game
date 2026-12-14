@@ -1,6 +1,6 @@
 # Avereth – UI-/UX-Designforschung II: Vertiefung, Neubewertung und experimentelle Prototypen (Claude)
 
-**Stand:** 14.12.2026 · **Art:** Forschungsbericht mit bedienbaren Prototypen · **Status:** **Nicht freigegebene Forschungs- und Designergebnisse.** Nichts hier ist beschlossen. Der Bericht legt kein Zieldesign fest. Kanon, UI-Masterplan, Register und frühere Layoutentscheidungen gelten unverändert, bis du anders entscheidest.
+**Stand:** 14.12.2026 · **Art:** Forschungsbericht mit bedienbaren Prototypen · **Status:** **ZWISCHENSTAND – auf Wunsch vor dem Abschluss gesichert.** Die letzte Prüfrunde (94 Befunde, Kapitel 9.6) ist erst zum Teil eingearbeitet; wo ein Befund dort einer Aussage hier widerspricht, gilt der Befund. Fortsetzung: [`ARBEITSSTAND_FORTSETZUNG.md`](AVERETH_UI_UX_DESIGNFORSCHUNG_PHASE2_EXPERIMENTE_CLAUDE/ARBEITSSTAND_FORTSETZUNG.md). **Nicht freigegebene Forschungs- und Designergebnisse.** Nichts hier ist beschlossen. Der Bericht legt kein Zieldesign fest. Kanon, UI-Masterplan, Register und frühere Layoutentscheidungen gelten unverändert, bis du anders entscheidest.
 
 **Produktreferenz:** Entwicklungszweig `experiment/287-architecture-simplification` auf Commit `9bef629d` (Engine .289). Gelesen wurde in einem schreibgeschützten Arbeitsbaum; der Zweig selbst blieb unberührt. Die Prototypen bündeln diese unveränderte Engine.
 
@@ -14,6 +14,7 @@
 - `werkzeuge/` – Ansichtsmodelle und Bauskript, mit denen die Prototypen aus der Engine neu erzeugt werden können.
 - `REGISTER_NEUBEWERTUNG.md` mit `register_details/` und `daten/` – die vollständige Neubewertung des Ideenregisters und der historischen Entscheidungen (Kapitel 2). **Nicht angewendet.**
 - `PRUEFPROTOKOLL_GPT_PUNKTE.md` und `QUELLEN.md` – Prüfprotokolle und Quellen (Kapitel 9).
+- `ARBEITSSTAND_FORTSETZUNG.md` und `arbeitsstand/` – offener Stand, alle Befunde der Schlussprüfung und die Bausteine des Berichts zum Weiterarbeiten.
 
 ---
 
@@ -33,6 +34,8 @@
 ---
 
 ## 0. Kurzfassung
+
+> **Zwischenstand.** Der Bericht ist vollständig gegliedert und geschrieben, die Prototypen laufen. Eine abschließende Prüfung über alle Kapitel hat 94 Befunde ergeben. Die Prototyp-Befunde mit Wissenslecks sind behoben, die meisten Textbefunde noch nicht eingearbeitet (Kapitel 9.6, Liste in `ARBEITSSTAND_FORTSETZUNG.md`). Einige Aussagen unten sind daher zu absolut oder in Zahlen ungenau. Die Kernaussagen, Empfehlungen und offenen Entscheidungen bleiben davon unberührt.
 
 **Was du bekommst.** Zu diesem Bericht gehören bedienbare Prototypen, die du im Browser öffnest: `AVERETH_UI_UX_DESIGNFORSCHUNG_PHASE2_EXPERIMENTE_CLAUDE/prototypen/index.html`. Sie laufen auf der echten Engine .289 und auf echten Zügen aus User30, ohne Modellaufruf, ohne Server und ohne Installation. Du kannst eine Kampfbühne bedienen, handeln, rasten, aufbrechen, aufsteigen, einen Charakter erstellen und in Büchern blättern. Jede Anzeige ist markiert: Engine, Prototypzug, Fixture oder Demo.
 
@@ -58,7 +61,7 @@ Im eigenen Prototyp habe ich außerdem Wissenslecks gefunden und behoben. Das is
 4. Die Zugphasen gehören sichtbar in den Rahmen, sonst wirkt jede verspätete Buchung wie ein Fehler.
 5. Als Nächstes: eine zweite isolierte Prototyprunde mit echten Zeiten und einem Stiltest der Figuren, dann ein Rahmen-Experiment in der ST-Sandbox.
 
-**Gefunden, nicht behoben.** Das heutige HUD zeigt unter „Visible · not in the fight yet“ auch verdeckte Gegner (`hud.js` 326–334). Die Rollenregel ist in vier Dateien uneinheitlich. Beides betrifft Spielerwissen und ist klein (Kapitel 7.4).
+**Gefunden, nicht behoben.** Das heutige HUD zeigt unter „Visible · not in the fight yet“ auch verdeckte Gegner (`hud.js` 326–334). Die Personenkarten (`peopleModel`) filtern verborgene Personen ebenfalls nicht. Die Rollenregel ist in vier Dateien uneinheitlich. Alle drei betreffen Spielerwissen und sind klein; die letzten beiden kamen in User30 nicht vor (Kapitel 7.4).
 
 **Deine Entscheidungen (Kapitel 8).** Die wichtigsten sind E1 (Spielrahmen statt nur Layout A) und E2 (Kampfbühne als Kampfsteuerung). Am besten beantwortest du sie, nachdem du die Prototypen ausprobiert hast.
 
@@ -1106,14 +1109,24 @@ Das vollständige Verzeichnis steht in [`QUELLEN.md`](AVERETH_UI_UX_DESIGNFORSCH
 
 | Prüfung | Werkzeug | Ergebnis |
 |---|---|---|
-| 18 bedienbare Abläufe (Kampf, Fläche, Tod, Boss, Handel, Markt, Aufstieg, Klassenwahl, Rasten, Atlas, Dungeonkarte, Bücher, Auftrag, Varianten, 760 px, Erstellung) | `klickpruefung.cjs` | alle bestanden, 0 Konsolenfehler |
-| Ladezeit, Faltung, Bücher | Messskript (Chromium) | bedienbar nach 205–229 ms; Faltung 8–35 ms; Bücher ~260 ms; Chronik 520–615 ms |
+| 19 bedienbare Abläufe (Kampfbeginn, Haupt- plus Nebenaktion, Fläche, Tod, Boss, Handel, Markt, Aufstieg, Klassenwahl, zwei Rasten, zwei Atlasreisen, Dungeonkarte, Bücher, Auftrag, Varianten, 760 px, Erstellung) | `klickpruefung.cjs` | 19 ohne Absturz und ohne Konsolenfehler, auch nach der letzten Korrekturrunde; harte Erwartungen nur in 3 Abläufen (Nebenaktion, Boss, zweite Atlasreise), die übrigen protokollieren ihre Werte |
+| Ladezeit, Faltung, Bücher | Messskript (Chromium) | bedienbar nach 205–229 ms; Faltung 8–35 ms; Chronik 520–615 ms. Die „~260 ms“ für die übrigen Bücher waren ein Messartefakt (fester Wartewert); laut Schlussprüfung öffnen sie in wenigen Millisekunden, die Chronik in rund 300 ms. Neue Messung offen. |
 | Lecksuche: interne Kennungen im sichtbaren Text | Durchlauf aller Szenen und Bücher | keine Roh-IDs sichtbar (nach Korrektur im Inventar, X22) |
-| Lecksuche: verborgene Gegner, Stufen, Ränge | Prüfung des Kampf-Ansichtsmodells | verdeckte Gegner und solche in voller Deckung gefiltert; Stufe, Rang, Körper und Modell entfernt (X22) |
+| Lecksuche: verborgene Gegner, Stufen, Ränge | Prüfung des Kampf-Ansichtsmodells | Verborgene (`scene.concealed`) gefiltert, volle Deckung wird wie im Produkt gezeigt; Stufe, Rang, Körper und Modell entfernt (X22). Der Rechenweg im Kampfverlauf nannte bis zur Schlussprüfung DEF/MDEF/ATK der Gegner und ist entfernt. |
 | Rollenregel | Abgleich mit `hint_slot.js` | nur öffentliche oder Alaric bekannte Berufe |
-| Modellaufrufe | Zähler im Ersatz-Modellzugang | 0 |
-| Schreibzugriffe | Prototyp hat keinen Speicherpfad | nichts wird gespeichert; Neuladen setzt zurück |
-| Bilder | Renderlauf (deviceScaleFactor 2) | 29 Aufnahmen, 0 Fehler, nach allen Korrekturen neu erstellt (zuletzt nach der Tiefenstaffelung im Band, X5) |
+| Modellaufrufe | Zähler im Ersatz-Modellzugang | ausgeführt: 0. Angefordert wird ein Modell z. B. beim Einladen (party_decision); der Ersatzzugang lehnt ab und meldet es. Nicht automatisch ausgelesen. |
+| Schreibzugriffe | Prototyp hat keinen Speicherpfad | kein Spielstand wird gespeichert; nur die Designeinstellungen (Layout, Erzählform) liegen im localStorage des Browsers |
+| Bilder | Renderlauf (deviceScaleFactor 2) | 29 Aufnahmen, 0 Fehler. **Teils aus früheren Ständen:** 00, 13–17 und 28 stammen aus älteren Läufen (Bild 14 zeigt noch das alte Banner), und keines zeigt die Korrekturen der Schlussprüfung. Neuaufnahme offen. |
 | Bericht und Register | adversarialer Prüf-Workflow | siehe Kapitel 2.7 und 9.6 |
 
-@@PRUEFUNG_BERICHT@@
+### 9.6 Schlussprüfung des Berichts (Zwischenstand)
+
+Nach dem Zusammensetzen haben fünf unabhängige Prüfagenten den ganzen Bericht samt Begleitmaterial gegen Engine .289, User30, Register, Kanon und die Prototypen gelesen. Sie hatten fünf Blickwinkel: Technik und Fakten, Visionen, Prototypen, Register und Konsistenz. Sie haben **94 Befunde** gemeldet. Die meisten sind kleine Ungenauigkeiten: falsche Zählungen, doppelt belegte Abkürzungen wie „E1“, zu absolute Formulierungen. Einige wiegen schwerer:
+
+- **Ein echtes Leck im Prototyp:** Der aufklappbare Rechenweg im Kampfverlauf zeigte DEF, MDEF und ATK der Gegner, die das Produkt nur über `#audit` zeigt. **Behoben**, der Kampfverlauf zeigt jetzt nur Schaden, TP und Wortlaut.
+- **Weitere Lecks im Produkt, über 7.4 hinaus:** `sceneHandle` (scene_handles.js:37/54) bildet den Namen Unbenannter aus dem ersten Beruf ohne Sichtbarkeitsprüfung. `personLabel` (catalog.js:49) setzt im Handelsentwurf sogar den echten Namen ein, den Alaric nicht kennt. Dazu zeigen „Present“ im World-Panel und die Kopfzahlen des HUD (hud.js 164, 190–201, 397) verborgene Personen. Alles ist im Code möglich, aber in den drei Aufzeichnungen nicht beobachtet.
+- **Volle Deckung ist kein Wissensleck:** Die Gegnertabelle des Produkts zeigt sie. Nur `scene.concealed` ist verborgen. Der Prototyp folgt dem jetzt. Ob Figuren in voller Deckung zu sehen sein sollen, bleibt eine offene Gestaltungsfrage.
+- **Überzeichnete Aussagen:** Ein Rahmen um `#sheld` ist nicht erprobt, sondern nach Quelltextlektüre „mittel aufwendig, mechanisch risikoarm, im Layout mittleres Risiko“. Einige Zeilen in 4.6 tragen „gebaut“, obwohl nur Teile gebaut sind. Die Partylinie ist im Prototyp nicht gezeichnet, Fixture-Daten dafür gibt es aber.
+- **Spannungen mit verbindlichen Festlegungen, die 2.6 nicht mitzählt:** E19 gegen Leitregel 3, E21 gegen ENT-72/MP-F4, E22 gegen MP-D2, E23 gegen ENT-385, Bühnenregie gegen Masterplan §6.4/ENT-71. Außerdem die „Akt-Karte“ gegen ENT-02, die „Haltungsseite“ gegen NPC-15/ENT-25, gezählte „Momente“ gegen ENT-09 und die fehlende Frage zu UI-21 (Revisionssemantik).
+
+**Stand bei Abbruch:** 5 Befunde sind im Prototyp behoben, 5 teilweise. Alle übrigen sind offen und noch **nicht** in den Text eingearbeitet. Die vollständige Liste mit dem Korrekturvorschlag und Stand je Befund steht in [`ARBEITSSTAND_FORTSETZUNG.md`](AVERETH_UI_UX_DESIGNFORSCHUNG_PHASE2_EXPERIMENTE_CLAUDE/ARBEITSSTAND_FORTSETZUNG.md). Bis zur Einarbeitung gilt: **Wo ein Befund dort einer Aussage dieses Berichts widerspricht, hat der Befund Vorrang.** Die Bilder stammen teils aus früheren Ständen. Bild 14 zeigt zum Beispiel noch das alte Banner, und keines zeigt die Korrekturen aus dieser letzten Runde.

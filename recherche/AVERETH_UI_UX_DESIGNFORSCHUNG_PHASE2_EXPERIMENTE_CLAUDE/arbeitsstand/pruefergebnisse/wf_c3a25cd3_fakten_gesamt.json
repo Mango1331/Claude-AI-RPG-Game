@@ -1,0 +1,320 @@
+{
+ "pruefungen": [
+  {
+   "behauptung": "User30 hat 99 Spielerzüge (Datengrundlage der Zählungen)",
+   "vision": "4 (Schauplätze), auch 1–3 und Jury",
+   "urteil": "bestaetigt",
+   "richtig": "99 is_user-Nachrichten in 199 Nachrichten, davon 91 mit turn.begun. Das ist aber nur Zwischenstand 03 (M0–198), nicht der ganze User30. Der abgeschlossene Lauf geht bis M0–264, mit 132 Eingaben und 121 Turns.",
+   "beleg": "chats.js meta.quellen.user30 = snapshot_03; testrun_10b/user-20261213-083903-288/README.md und snapshot_03/manifest.json (user_inputs 99, turns_begun 91); CLAUDE_ABSCHLUSSREVIEW.md §1"
+  },
+  {
+   "behauptung": "31 Ankünfte, alle im Antwort-Record gebucht",
+   "vision": "4",
+   "urteil": "bestaetigt",
+   "richtig": "31 Antwortnachrichten mit scene.moved (34 Events), 0 im Spielerzug",
+   "beleg": "Eigene Zählung über messageEvents (src/host.js .289) in <arbeitsordner>/fakt/count1.mjs: scene.moved {user:0, reply:31, events:34}"
+  },
+  {
+   "behauptung": "Davon 18 Weltwechsel und 13 lokale Wechsel (1,8 bzw. 1,3 je 10 Züge)",
+   "vision": "4",
+   "urteil": "bestaetigt",
+   "richtig": "Mit count.mjs nachvollziehbar (18 + 13 = 31). Die Aufteilung ist aber eine Heuristik des Skripts (Weltschlüssel aus Siedlung/Dungeon/frame) und keine Engine-Kategorie. Countryside → Köhlerhütte oder → Mühle zählt dort zum Beispiel als Weltwechsel.",
+   "beleg": "<arbeitsordner>/modus_analyse/count.mjs nur lesend ausgeführt: T:welt-wechsel 18, T:lokal 13"
+  },
+  {
+   "behauptung": "Laut Code ist world.js „the one writer of his position“, deshalb kommen alle Ankünfte im Antwort-Record",
+   "vision": "4",
+   "urteil": "teilweise",
+   "richtig": "Das Zitat steht in world.js:4408, gilt aber nur für „every arrival of this reply“. Gekoppelte Wege bucht commands.js (bookCoupledWay) schon im Spielerzug, mit Ankunft und Reisezeit (Kommentar in arrival.js). In User30 kam das 0-mal vor.",
+   "beleg": "src/v4/world.js:4408; src/v4/commands.js:649–666; src/v4/arrival.js Kopfkommentar"
+  },
+  {
+   "behauptung": "13 Kämpfe, alle im Spielerzug gebucht; 10 beginnen und enden im selben Zug; 3 echte Gefechte",
+   "vision": "4",
+   "urteil": "bestaetigt",
+   "richtig": "encounter.started und encounter.ended je 13-mal, alle in Spielernachrichten. Einzugkämpfe: M17, 89, 113, 123, 127, 145, 149, 153, 157, 181. Mehrzugkämpfe: M41→45, 79→81, 93→95.",
+   "beleg": "count1.mjs: Kämpfe 13, gleiche Nachricht 10"
+  },
+  {
+   "behauptung": "Level-ups in 9 Spielerzügen, keiner im Antwort-Record",
+   "vision": "4",
+   "urteil": "bestaetigt",
+   "richtig": "9 Spielernachrichten mit 10 level.up-Events (M45 enthält zwei, Stufe 3 und 4), 0 in Antworten",
+   "beleg": "count1.mjs: level.up {user:9, reply:0, events:10}"
+  },
+  {
+   "behauptung": "3 Rasten in User30",
+   "vision": "4",
+   "urteil": "bestaetigt",
+   "richtig": "M33 #rest 120, M65 #rest until dawn (790 min), M169 #rest until dawn (688 min). Alle drei sind Systembefehle mit [SYSTEM // REST]-Panel, ohne Erzählung.",
+   "beleg": "time.advanced why:rest nur in M33, 65, 169; Panels in M34, 66, 170"
+  },
+  {
+   "behauptung": "5 von 7 Nachrichten mit neuem Angebot sind Antwort-Records",
+   "vision": "4",
+   "urteil": "bestaetigt",
+   "richtig": "Spielerzug: M7 und M11. Antwort: M58, 60, 164, 192, 196. Zusammen 8 offer.created-Events.",
+   "beleg": "count1.mjs/count2.mjs: offer.created {user:2, reply:5}"
+  },
+  {
+   "behauptung": "Szenario: „Gefecht über zwei Züge (41–45)“",
+   "vision": "4",
+   "urteil": "teilweise",
+   "richtig": "Der Kampf läuft über 3 Spielerzüge (M41 started, M43 updated, M45 ended). Nach M41 und nach M43 ist er noch aktiv.",
+   "beleg": "probe10.mjs: encounter aktiv nach 41U, 42R, 43U, 44R"
+  },
+  {
+   "behauptung": "Szenario: Handel bei Hart & Hide (188–190)",
+   "vision": "4",
+   "urteil": "teilweise",
+   "richtig": "M188 ist die Ankunft am Markt und M190 die Ankunft bei Hart & Hide. Der Handel selbst läuft in M191–197: Gebot mit 11 Stapeln, Angebote in M192 und M196, Verkauf in M197 nicht gebucht.",
+   "beleg": "count2.mjs; snapshot_03/REVIEW.md Z.14–16"
+  },
+  {
+   "behauptung": "Drohung über pending_combat als Zustand des Modus",
+   "vision": "4 (auch 1: Kampf bei pending_combat)",
+   "urteil": "teilweise",
+   "richtig": "Das Feld gibt es, combatSituation liest es. In User30 Zwischenstand 03 war pending_combat aber nach keiner einzigen Nachricht gesetzt. Am geplanten Szenario lässt sich die Drohung also nicht zeigen.",
+   "beleg": "probe10.mjs: alle 199 Stände gefaltet, pending_combat leer"
+  },
+  {
+   "behauptung": "Extraktor bzw. Weltabgleich im Median etwa 23–23,5 s; Personen erscheinen „rund 23 s“ nach ihrer Erwähnung",
+   "vision": "1, 2, 4",
+   "urteil": "teilweise",
+   "richtig": "Die 23,5 s stammen aus User20 (Masterplan §7). User23 (.283) misst 20,5 s Median (Mittel 24,1 s). In User30 Zwischenstand 03 (extraction.ms im Chat): Median 15,2 s, Mittel 17,6 s, max 51,6 s. Bei den 31 Ankünften Median 17,1 s (6,6–38,9 s).",
+   "beleg": "recherche/AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md:370; recherche/AVERETH_283_PERFORMANCE_VERTIEFUNG_CLAUDE.md §3.1/3.2; snapshot_03/originals/chat.jsonl extra.avereth.extraction.ms"
+  },
+  {
+   "behauptung": "Text kommt gestreamt mit 6,6–18,3 Tokens/s (300–840 Wörter/min)",
+   "vision": "1, 2, 4 (und Recherche)",
+   "urteil": "teilweise",
+   "richtig": "Der Wert stammt aus dem .283-Bericht (User23, Featherless) und ist Anbieterdurchsatz bei nicht gestreamten Requests (stream:false in 48/48). Einen sichtbaren Stream gab es nicht. User30 lief auf einer anderen Route (GLM-5.3-Flash), ebenfalls ohne Stream.",
+   "beleg": "AVERETH_283_PERFORMANCE_VERTIEFUNG_CLAUDE.md:131, :144, :550"
+  },
+  {
+   "behauptung": "Vorlauf bis zum ersten Token 4–6 s",
+   "vision": "1, 2, 4 (Kern aller „Bühne spielt den Vorlauf“-Ideen)",
+   "urteil": "falsch",
+   "richtig": "Das ist nur eine Hypothese (H) des .283-Berichts (P4, Messlücke M-3 offen). Gemessen ist etwas anderes: In User30 laufen alle 208 Requests mit stream:false (130+15+63). Der erste sichtbare Text ist deshalb die fertige Erzählung, im Median 26,7 s nach dem Senden (n=86, Narration 26,8 s; Abschlussreview 28 s). Die 4–6 s setzen voraus, dass der Nutzer Streaming einschaltet (ENT-256: „beschlossen, im Profil nicht aktiv“).",
+   "beleg": "AVERETH_283_PERFORMANCE_VERTIEFUNG_CLAUDE.md:58, :705, :1079; st_log_01/02/03 grep 'stream: false'; Berechnung aus send_date und gen_finished in snapshot_03 chat.jsonl"
+  },
+  {
+   "behauptung": "Ankünfte erscheinen im Median etwa 47 s nach dem Senden",
+   "vision": "4",
+   "urteil": "bestaetigt",
+   "richtig": "Ursprünglich als Summe zweier Mediane aus verschiedenen Tests hergeleitet (23 s + 23,5 s). Am User30 nachgerechnet stimmt es ungefähr: Senden → gen_finished + extraction.ms bei den 31 Ankünften, Median 48,6 s (34–115 s), ohne Speicherzeit.",
+   "beleg": "wf_37303ff9_recherche_erzaehlung-praesentation.json („Weltabgleich nach etwa 47 s“); eigene Rechnung über snapshot_03 chat.jsonl"
+  },
+  {
+   "behauptung": "Bei lokalen Wechseln steht 20–45 s die alte Kulisse, obwohl die Prosa längst da ist",
+   "vision": "4",
+   "urteil": "teilweise",
+   "richtig": "Ohne Stream erscheint die Prosa erst nach im Median 27 s. Zwischen sichtbarer Prosa und gebuchter Ankunft liegen dann im Median 17,1 s (6,6–38,9 s). Vom Senden bis zur Ankunft sind es im Median 48,6 s.",
+   "beleg": "Extraktionszeiten der 31 Ankunftsantworten in snapshot_03 chat.jsonl"
+  },
+  {
+   "behauptung": "Medienpaket: 97 Hintergründe",
+   "vision": "1, 3, 4",
+   "urteil": "bestaetigt",
+   "richtig": "95 Tageszeit-Stämme in 49 Familien plus 2 pack_extra (avereth_wilderness, _night) ergibt 97. Das Manifest hat 123 Dateien (97/15/11).",
+   "beleg": "src/ui/model/media_catalog.js; tests/ui/e11_atmosphere_catalog.test.js:15–39; tools/media/avereth_media_manifest.json"
+  },
+  {
+   "behauptung": "85 verschiedene Bilddateien",
+   "vision": "Aufgabe/Recherche",
+   "urteil": "bestaetigt",
+   "richtig": "Es gibt 6 byte-gleiche Paare: interior_01=guest_room_01, interior_02=bookshop_01, road_01=forest_03, road_03=mountain_01, street_01=market_02 und wilderness=forest_01. Mal Tag und Nacht sind das 12 Doppel, also 85. Laut Code ist das eine kosmetische Annahme ohne Hash-Nachweis.",
+   "beleg": "media_catalog.js families.motif; e11_atmosphere_catalog.test.js:55–61; eigenes Skript <arbeitsordner>/fakt/media.mjs (85 Motiv-Varianten)"
+  },
+  {
+   "behauptung": "15 Musikstücke, 11 Umgebungsklänge; genannte Titel, Pools, fade_ms combat_in 2000, weather_max_age_min 720, „rund 50 Bildfamilien“",
+   "vision": "1, 2, 3, 4",
+   "urteil": "bestaetigt",
+   "richtig": "15 Musik- und 11 Ambient-Titel. Alle genannten Titel kommen wörtlich vor (King's Feast, Market Day, Rising Moon, Great Labyrinth, Sunset Plains, Exploration, Battle Theme A, Medieval Battle, Minstrel Dance, Old Tower Inn, Bard's Tale, Town Theme RPG; Fire Crackles, Crickets, Bavarian Forest, River & Wind, Dark Cavern usw.). Es sind 49 Familien. Einen Pool „tavern“ gibt es nicht, nur „inn“ mit dem Label „Taverne“.",
+   "beleg": "media_catalog.js tracks/music_pools/ambient_pools/fade_ms"
+  },
+  {
+   "behauptung": "Andere Siedlungen zeigen ein festes allgemeines Motiv; andere Dungeons ein festes Innenmotiv",
+   "vision": "4",
+   "urteil": "teilweise",
+   "richtig": "Für Dungeons stimmt es (Familie stabil je Wurzel). Für Siedlungen nicht: Generische Pools, auch die erzählte Siedlung (village ∪ town), rotieren je bestätigter Ankunft. Fest sind nur Alderwatch, Ashbridge, Glassmere, die bekannten Hauptstädte (stable_places) und Dungeons.",
+   "beleg": "src/ui/model/background.js:1–13, pickBackground/rotationCounts"
+  },
+  {
+   "behauptung": "atmosphereSituation/placeClass liefern frame (gate/dungeon/street/inside/road/wild), fn, combat inkl. Boss, camp, rain, dayPart",
+   "vision": "1, 4",
+   "urteil": "bestaetigt",
+   "richtig": "Stimmt. fn kann guild_hall, guest_room, bookshop, smith, inn, market, apothecary, arcane, general, temple, library, cottage sein. Zusätzlich gibt es innRoom und part (dayPart).",
+   "beleg": "src/ui/model/atmosphere.js:90–125, 192–202"
+  },
+  {
+   "behauptung": "Diese Funktionen sind laut Code geprüft darauf, nichts Verborgenes zu lesen",
+   "vision": "4 (und 1 nutzt sie trotz eigener Regel „encounter.fixed außer HP nie lesen“)",
+   "urteil": "teilweise",
+   "richtig": "Der Kommentar verspricht das nur eng: kein offener Dungeon-Slot, kein verborgenes Merkmal. Der Test e11_atmosphere_purity prüft Reinheit und Importgrenze, aber keine Invarianz gegenüber verborgenen Daten. combatSituation liest combatants[].fixed.type==='boss' und bei pending_combat das profile.type. innkeeperHere liest die Wahrheits-occupation. Für Musik ist das so gewollt; als Modusweiche oder Boss-Titelkarte braucht es eine eigene Prüfung.",
+   "beleg": "atmosphere.js:1–6, 62–72, 128, 143–167; tests/ui/e11_atmosphere_purity.test.js"
+  },
+  {
+   "behauptung": "combatSituation existiert und unterscheidet Kampf/Boss, auch diesen Zug",
+   "vision": "1, 4",
+   "urteil": "bestaetigt",
+   "richtig": "s.encounter → fight/boss; pending_combat → fight (wird nicht als eigene Drohung markiert); im Zug begonnen oder beendet → thisTurn. Nicht im Bundle-Export E enthalten.",
+   "beleg": "atmosphere.js:143–167"
+  },
+  {
+   "behauptung": "createSceneHistory: bestätigte Ankünfte mit Schlüssel, budgetiert, revisionsfest",
+   "vision": "1, 4",
+   "urteil": "bestaetigt",
+   "richtig": "Liefert arrivals {index, key `${i}:${k}`, cls}, mit budgetMs und {pending:true} beim Zeitsplitting und Neuaufbau ab der ersten geänderten Nachricht. Nicht im Bundle-Export E enthalten.",
+   "beleg": "atmosphere.js:213–273"
+  },
+  {
+   "behauptung": "presentModel.ground mit Aufheben nach F2",
+   "vision": "1",
+   "urteil": "bestaetigt",
+   "richtig": "ground listet freie Bodenobjekte mit take, nur wenn die Lage ruhig ist, nicht verkauft wird und kein Grund dagegen spricht (#take)",
+   "beleg": "src/ui/model/panes.js:90–105"
+  },
+  {
+   "behauptung": "contractSettlement liefert die Auszahlungsvorschau/ok für den Tresen",
+   "vision": "1",
+   "urteil": "bestaetigt",
+   "richtig": "Reine Funktion mit Rückgabe {ok, mode, tier, amounts {pay_gold, xp}, consume}, aber nur für Verträge v2. Für v1 gilt contractReady. questsModel nutzt schon beide.",
+   "beleg": "src/v4/guild.js:900, 973–990; src/ui/model/panes.js:37–41"
+  },
+  {
+   "behauptung": "restPlaceLine mit Zeilen wie „Unter einem Dach: Hier rastet es sich ruhig.“ / „Unter freiem Himmel: Eine Rast kann gestört werden.“ / „Geschützter Lagerplatz: …“ / „Im Dungeon: …“",
+   "vision": "1, 2, 3, 4",
+   "urteil": "bestaetigt",
+   "richtig": "Alle Zeilen stehen wörtlich im Code, qualitativ und ohne Chance",
+   "beleg": "src/ui/model/rest.js:7–27"
+  },
+  {
+   "behauptung": "sharedHistory/momentsWith als Spielerwissen für Feuer-Erinnerungen und Merkzettel; Wendepunkte ab Wichtigkeit 8",
+   "vision": "1, 2, 3, 4",
+   "urteil": "bestaetigt",
+   "richtig": "Beide existieren. Achtung: sharedHistory hat standardmäßig viewer=id (Sicht der Person). Alarics Sicht braucht {viewer:'pc'}, wie in peopleModel. Wendepunkte: importance ≥ 8, keine Kampferinnerung.",
+   "beleg": "src/knowledge.js:807, 843, 875; src/ui/model/people.js:31–33"
+  },
+  {
+   "behauptung": "pulseClaimPause bucht die Unterbrechung (after_min) schon im Spielerzug; Rast ist Systemaktion ohne Modellaufruf, solange kein Fenster aufgeht",
+   "vision": "4",
+   "urteil": "bestaetigt",
+   "richtig": "Liefert cut {after_min, of_min, at_end, cause, minute, watch}, entschieden vor time.advanced. #rest läuft mit panelUnlessOpen und wird nur bei offenem Fenster erzählt.",
+   "beleg": "src/v4/pulse.js:213–276; src/v4/native_actions.js:139–160"
+  },
+  {
+   "behauptung": "bookCoupledWay: gekoppelte Ankunft („hingehen und kaufen“) im Spielerzug",
+   "vision": "4",
+   "urteil": "bestaetigt",
+   "richtig": "Interne Funktion (nicht exportiert). Sie bucht Ankunft und Reisezeit, wenn spätere Schritte (pay, buy, sell, offer.accept, take, give, quest.*, board.read, guild.*) den Ort brauchen. In User30 kam das 0-mal vor.",
+   "beleg": "src/v4/commands.js:637–666"
+  },
+  {
+   "behauptung": "auth.gos liefert den Aufbruch in Phase 2",
+   "vision": "4",
+   "urteil": "bestaetigt",
+   "richtig": "In outcome.recorded von 30 Spielerzügen steht auth.gos mit to, mode, relation und gegebenenfalls halt:'road'. Die Ankunft selbst ist dort nicht enthalten.",
+   "beleg": "probe8.js über chats.js; commands.js openGos/ctx.auth.gos"
+  },
+  {
+   "behauptung": "place.visited liefert „zuletzt hier: Tag 6“ bzw. Erstbesuch/Wiederbesuch (mit place.known und scene.history)",
+   "vision": "4 (auch 1: Tintenspur aus place.visited)",
+   "urteil": "falsch",
+   "richtig": "place.visited ist {turn, minute} des ersten Besuchs und wird nie aktualisiert. Gesetzt wird es nur für vorher gemeldete Orte und Dungeonabschnitte: In User30 haben 8 von 44 Orten das Feld, Gildenhalle, Mitre and Key und Alderwatch keines. scene.history ist nur ein Ring der letzten 16 Herkunftsorte ohne Zeit. Ein „zuletzt hier“-Datum braucht eine eigene Ableitung, etwa aus createSceneHistory-Ankünften plus Uhr.",
+   "beleg": "src/v4/world.js:4443; src/v4/known.js:96–101; src/state.js:245; probe6.js/probe7.js"
+  },
+  {
+   "behauptung": "Rast ist ein erzählter Zug mit PULSE- und Zeitregeln, keine Systemaktion",
+   "vision": "1",
+   "urteil": "falsch",
+   "richtig": "Die HUD-Rast sendet #rest, eine Systemaktion: Panel ohne Erzählung und ohne Modellaufruf, erzählt nur bei offenem PULSE-Fenster. Alle 3 User30-Rasten liefen so. Nur eine frei getippte Rast ist ein erzählter Zug.",
+   "beleg": "src/action_composer.js:92–96; native_actions.js:139–160; User30 M33/65/169"
+  },
+  {
+   "behauptung": "Rastdauern: 1 h, 2 h, 4 h, Bis zum Abend, Schlafen (V2) bzw. 30 min, 1 h, 2 h, 4 h, bis zum Morgen 06:00/08:00 (V4)",
+   "vision": "2, 4",
+   "urteil": "falsch",
+   "richtig": "Die Liste in V2 sind die Lerndauern (LEARN_DURATIONS). Die Rast-Presets sind: 30 Minuten, 1 Stunde, 2 Stunden, Bis Tagesanbruch (06:00), Bis zum Morgen (08:00) und Eigene Dauer (bis 1440 min). V4 liegt nah dran, nur ein 4-h-Preset gibt es nicht.",
+   "beleg": "src/action_composer.js:96; src/ui/model/growth.js:25; rules.time.until dawn 360 / morning 480"
+  },
+  {
+   "behauptung": "Bei Reisezügen läuft im Vorlauf (Phase 2) die Tintenspur zur gebuchten Ankunft, der Sonnenbogen läuft zur gebuchten Uhrzeit; Bühnenwechsel bei scene.moved in Phase 2",
+   "vision": "1 (Kartentisch, Bühnenregie), 2 (Wandeldekoration), 3 (Wegstück-Gang, „bei typisierter Reise schon vor dem ersten Token“)",
+   "urteil": "falsch",
+   "richtig": "Bei offenen Reisen bucht der Spielerzug nur die Erlaubnis (auth.gos) und gegebenenfalls den PULSE-Halt. Ankunft (31/31) und Reisezeit (32/32 time.advanced why:travel) stehen in User30 ausnahmslos im Antwort-Record, also in Phase 5, auch bei HUD-Reisen. Nur bookCoupledWay bucht früher (0 Fälle). V4 und Jury X10 beschreiben das richtig.",
+   "beleg": "probe8.js/probe9.js: time.advanced im Spielerzug nur rest×3 und „asking around“; Antworten travel 32"
+  },
+  {
+   "behauptung": "Wache erholt sich bei der Rast nicht",
+   "vision": "4 (auch 1–3 sinngemäß)",
+   "urteil": "bestaetigt",
+   "richtig": "Beim Rasten erholen sich nur Gefährten ohne watch. Das UI-Label sagt „kostet die Erholung der Rast“.",
+   "beleg": "src/v4/commands.js:1977; src/v4/party_actions.js:19; pulse.js watchersOf"
+  },
+  {
+   "behauptung": "Kreatur-Silhouetten über profile.anchor (19 Archetypen) bzw. body_plan; Rückfall über Körperbau (Zweibeiner, Vierbeiner, Flieger, Schwarm, Schleim)",
+   "vision": "2, 3 (1: „Ungeziefer, Humanoid“)",
+   "urteil": "teilweise",
+   "richtig": "Die 19 Anker gibt es (rat … goblin_shaman). body_plan ist aber nur der Anzeigename des Ankers (npcgen.js:41), Körperbau-Kategorien gibt es in der Engine nicht, ebenso keinen Anker „Humanoid“. Außerdem hat Jury X22 im gebauten Prototyp Körperbau und Modell der Gegner gerade als Wissensleck aus der Figurenwahl entfernt.",
+   "beleg": "content/monsters.json anchors (19); src/npcgen.js:41; jury_prototypbefunde.md X22"
+  },
+  {
+   "behauptung": "Bühnenplatz bzw. Silhouette nach Beruf aus truth occupation bzw. der im HUD gezeigten occupation",
+   "vision": "3, 2",
+   "urteil": "teilweise",
+   "richtig": "peopleModel.role liest tatsächlich truth(occupation). Jury X22 hat genau diese laxe Regel im Personenbuch als Leck durch die strenge hint_slot-Regel ersetzt. Die Visionen übernehmen also die als unzureichend erkannte Quelle.",
+   "beleg": "src/ui/model/people.js:37; jury_prototypbefunde.md X22"
+  },
+  {
+   "behauptung": "quotesIn (Sprecherlesung) ist heute intern",
+   "vision": "2",
+   "urteil": "bestaetigt",
+   "richtig": "Wird nicht exportiert. Sprecher werden per Tag vor oder nach dem Zitat, per Fortsetzung oder Einzelnennung erkannt.",
+   "beleg": "src/knowledge.js:440–450"
+  },
+  {
+   "behauptung": "rules_text system.0 „Alaric's private, neutral, computer-like RPG interface“; system.12 „CHARACTER CREATION — STEP 1/2“; Ruleset 2 mit drei Startklassen, 2 aus 6 Starterskills; Mage INT/WIL",
+   "vision": "1, 2, 3, 4",
+   "urteil": "bestaetigt",
+   "richtig": "Alles wörtlich bzw. so in content vorhanden",
+   "beleg": "content/rules_text.json system.0/system.12; content/campaign_start.json rulesets.2 starter_aoe_pools, choose_skills 2; content/classes.json"
+  },
+  {
+   "behauptung": "Ortsbaum mit sieben Ortsarten; Reisezeit nah 15 min, sonst Pauschale 60 min; Tags gehört/besucht/Auftrag/Ziel/Dungeon/Gilde",
+   "vision": "1, 3, 4",
+   "urteil": "bestaetigt",
+   "richtig": "PLACE_KINDS hat 7 Einträge. engine_clock 15/60 (laut Quelle „provisional“). Die Tags stimmen, „besucht“ wird aus scene.history abgeleitet (16er-Ring).",
+   "beleg": "src/v4/domain.js:30; content/rules.json time.engine_clock; src/v4/arrival.js:49–60; src/v4/travel_options.js:130–135"
+  },
+  {
+   "behauptung": "Jeder Angriff trifft mit mindestens 1 Schaden; enc.log hat hp_before/hp_after, absorbed, crit/ambush, cover, defeated, move",
+   "vision": "1, 2, 3, 4",
+   "urteil": "bestaetigt",
+   "richtig": "final = Math.max(1, …), keine Fehlschlagmechanik. Die strikes-Felder sind in User30 vorhanden.",
+   "beleg": "src/combat.js:476; probe12.js (strikes: final absorbed hp_before hp_after defeated crit cover; log: move)"
+  },
+  {
+   "behauptung": "Jury: User30 endete auf Stufe 13, Rang F (Prototyp-Kachel „Endstand bis Nachricht 199“)",
+   "vision": "Jury-Prototypbefunde",
+   "urteil": "teilweise",
+   "richtig": "Für den ganzen Lauf M0–264 stimmt das (L13, F/Novice). Der Prototyp-Spielstand bis M199 steht aber auf Stufe 11, Rang F, 558 Gold, Tag 3 09:15.",
+   "beleg": "CLAUDE_ABSCHLUSSREVIEW.md Endstand; statusModel über chats.js (probe4.js)"
+  },
+  {
+   "behauptung": "Spieler macht rund 60 % seiner Züge über das HUD",
+   "vision": "1, 3, 4",
+   "urteil": "bestaetigt",
+   "richtig": "Phase 1: 81/134. Ganzer User30: 74 HUD, 45 Freitext und 13 #-Befehle von 132 Eingaben, also 56 %.",
+   "beleg": "recherche/AVERETH_UI_UX_DESIGNFORSCHUNG_CLAUDE.md:34, :214; CLAUDE_ABSCHLUSSREVIEW.md"
+  },
+  {
+   "behauptung": "Das Bundle läuft in Node per require(...) mit window.AverethEngine.E",
+   "vision": "Aufgabenstellung",
+   "urteil": "teilweise",
+   "richtig": "Ein schlichtes require stellt AverethEngine nicht bereit (var im Modulscope). Mit vm.runInThisContext läuft es. boot() liefert E (59 Funktionen) und content. messageEvents fehlt in E, gezählt habe ich deshalb über src/host.js .289.",
+   "beleg": "<arbeitsordner>/fakt/load.js, probe2.js"
+  }
+ ],
+ "fazit": "Kurz gesagt: Alle Zählwerte aus User30 stimmen. Die Zeiten zum Streaming und einige Funktionsbehauptungen nicht.\n\n**Zahlen (a), Medien (c), Funktionen (d).** Die Zählungen aus Vision 4 lassen sich mit der Engine .289 genau nachzählen. Sie gelten aber nur für Zwischenstand 03 von User30 (M0–198, 99 Eingaben, Stufe 11). Der ganze Lauf geht bis M0–264, mit 132 Eingaben und Stufe 13. Das Medienpaket stimmt ebenfalls: 97 Bilder, davon 85 verschieden, 15 Musikstücke, 11 Umgebungsklänge. Alle genannten Engine-Funktionen gibt es und sie tun im Kern, was behauptet wird.\n\n**Zeiten (b).**\n- **Vorlauf 4–6 s:** Der Wert ist nur eine Hypothese aus dem .283-Bericht und wurde nie gemessen. Im Profil des Nutzers ist Streaming aus: In User30 haben alle 208 Requests stream:false. Der erste Text kommt deshalb erst mit der fertigen Erzählung, im Median nach rund 27 s. Alle Ideen nach dem Muster „die Bühne füllt den Vorlauf bis zum ersten Token“ hängen davon ab, dass der Nutzer Streaming einschaltet.\n- **6,6–18,3 Tokens/s:** Das ist der Durchsatz des Anbieters in User23, gemessen ohne Stream, nicht ein sichtbares Streamtempo.\n- **Weltabgleich 23,5 s:** Der Wert stammt aus User20. Für User30 gilt Median 15,2 s, bei Ankünften 17,1 s.\n- **Ankunft etwa 47 s nach dem Senden:** Das trifft am User30 zu, ich komme auf 48,6 s Median.\n\n**Echte Fehler.**\n1. **place.visited:** Das Feld enthält nur den ersten Besuch und fehlt an den meisten Orten, zum Beispiel an der Gildenhalle. Ein „zuletzt hier: Tag 6“ lässt sich daraus nicht ableiten.\n2. **Reisen in Phase 2:** Visionen 1–3 lassen Tintenspur, Sonnenbogen bzw. Wanderband schon vor dem ersten Token zur gebuchten Ankunft laufen. In User30 stehen aber Ankunft (31/31) und Reisezeit (32/32) ausnahmslos erst im Antwort-Record. Vision 4 und Jury X10 beschreiben das richtig.\n3. **Rast:** Vision 1 nennt die Rast einen erzählten Zug. Tatsächlich ist sie die Systemaktion #rest, ein Panel ohne Erzählung, solange sich kein PULSE-Fenster öffnet.\n4. **Rastdauern:** Die Liste in Vision 2 sind die Lerndauern. Für die Rast gibt es 30 min, 1 h, 2 h, 06:00, 08:00 und eine eigene Dauer.\n5. **„Nichts Verborgenes“:** atmosphereSituation verspricht das nur eng und wird nur auf Reinheit getestet. combatSituation liest den Boss-Typ aus encounter.fixed. Das widerspricht der eigenen Whitelist von Vision 1.\n\n**Widerspruch zu den gebauten Prototypen.** Visionen 2 und 3 wählen Figuren über Anker, body_plan und truth occupation. Genau diese Quellen hat Jury X22 im gebauten Prototyp als Wissensleck entfernt. Körperbau-Kategorien wie Zweibeiner oder Vierbeiner gibt es in der Engine nicht.\n\nMeine Skripte liegen in <arbeitsordner>/fakt/ (load.js, count1.mjs, count2.mjs, media.mjs und probe*.js/mjs). Das Bundle läuft in Node nur über vm.runInThisContext, ein schlichtes require reicht nicht."
+}

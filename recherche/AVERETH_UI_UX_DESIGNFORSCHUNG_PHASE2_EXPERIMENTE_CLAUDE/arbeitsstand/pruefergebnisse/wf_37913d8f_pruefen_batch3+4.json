@@ -1,0 +1,150 @@
+{
+ "fehlende_ids": [],
+ "korrekturen": [
+  {
+   "id": "ENT-169",
+   "feld": "begruendung",
+   "alt": "Der Prototyp zeigt den Wert wie das Produkt-HUD, beschriftet ihn aber nur als „Stufe“ (buecher.js:112); „Auftragsstufe“ wäre eindeutiger.",
+   "neu": "Die Questreferenz ist die untere Grenze der Bossspanne, ausdrücklich ohne Spoiler konkreter Gegnerwerte. Der Prototyp beschriftet den Wert am Brett als „Auftragsstufe“ (buecher.js:115). Die gezogene Bossstufe und Gegnerwerte zeigt er nicht.",
+   "grund": "Die Aussage beschreibt einen alten Stand. Commit 12b84da6 (07:48) hat die Beschriftung geändert. Zeile 112 zeigt heute nur den Rang-Tag der eigenen Aufträge.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "ENT-219",
+   "feld": "begruendung",
+   "alt": "Das „Zum Ziel“ aus questsModel nutzt diesen Filter nicht und sollte geprüft werden.",
+   "neu": "Weltgerüst, Spielerwissen und Erreichbarkeit sind getrennt. Geografische Daten dürfen keine unbekannten Ziele offenbaren. Der Prototyp-Atlas filtert nach knownPlace und blendet unbekannte Eltern aus (views.mjs atlasView). Die Zielknöpfe im linken Flügel (kern.js:194) und im Auftragsbuch (buecher.js:110–113) erscheinen nur für bekannte Orte oder angebotene Wege.",
+   "grund": "Der Filter existiert seit Commit 12b84da6. Die Begründung und der zweite Prüfhinweis im Fazit von Stapel 3 sind damit erledigt.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "ENT-208",
+   "feld": "begruendung",
+   "alt": "Eigene Wochentagsnamen kommen mit WELT-21; konkrete Namen sind noch offen. Heute liefert die Engine nur „Day n“ (formatClock).",
+   "neu": "Eigene Wochentagsnamen kommen mit WELT-21. Die Namen sind seit ENT-279 festgelegt (Hearthday bis Restday). Offen sind nur die Kalenderparameter. Engine .289 liefert nur „Day n“ (formatClock). Die Oberfläche zeigt Wochentage erst, wenn die Engine sie liefert.",
+   "grund": "ENT-279 (01.12.2026, im selben Prüflauf in Stapel 4) hat die Namen festgelegt. „konkrete Namen sind noch offen“ stimmt nicht mehr.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "ENT-238",
+   "feld": "grenze",
+   "alt": "Die Kampfbühne zeigt Gegnerabsichten oder Ankündigungen erst, wenn die Engine sie bucht. Keine Absichtssymbole je Zug aus Vermutung.",
+   "neu": "Die Kampfbühne zeigt nur Ankündigungen starker Angriffe, die die Engine bucht (KAMPF-04). Absichtssymbole in jedem Zug gibt es nicht, auch nicht aus Engine-Daten (ENT-19, verworfen).",
+   "grund": "Der Zusatz „aus Vermutung“ lässt Absichten je Zug offen, wenn die Engine sie liefert. ENT-19 hat „Gegner-Intent jeden Zug“ verworfen. ENT-238 lässt Signaturen und Ankündigungen nur als Kandidaten mit eigenem Auftrag zu.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "ENT-238",
+   "feld": "begruendung",
+   "alt": "Bericht 4.6 und 7.2 führen „sichtbare Gegnerabsichten“ offen als spätere Mechanik. Das ist kein Konflikt.",
+   "neu": "Gegnersignaturen und Ankündigungen sind Kandidaten mit eigenem Auftrag und Kalibrierung. ENT-19 (verworfen) schließt Absichten in jedem Zug aus. bericht_kontext 4.6 und 7.2 nennen „sichtbare Gegnerabsichten“ ohne diese Grenze und ohne ENT-19. Der aktuelle Bericht (Stand 07:48, Z. 605 und 852) beschränkt das auf KAMPF-04 und nennt ENT-19.",
+   "grund": "Die Sichtung hat ENT-19 übersehen. Ohne Einschränkung ist „sichtbare Gegnerabsichten“ genau das verworfene Muster „Absichtssymbol je Zug“.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "ENT-273",
+   "feld": "grenze",
+   "alt": "Die Kampfbühne zeigt keine Aggro- oder Bedrohungswerte, keine Tankrolle und keine Bindungs- oder Abfanglinien, solange die Engine sie nicht bucht.",
+   "neu": "Die Kampfbühne zeigt keine Aggro- oder Bedrohungswerte und keine Tankrolle. Bindungs- oder Abfanglinien zeigt sie erst, wenn die Engine sie nach einer eigenen Nutzerentscheidung bucht.",
+   "grund": "Aggrotabelle und Pflicht-Tank sind ausgeschlossen, nicht nur aufgeschoben. Offen sind nur Bindung und Abfangen (U2/U3, ENT-369/370). Der Nachsatz galt fälschlich für alle vier Elemente.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "ENT-278",
+   "feld": "grenze",
+   "alt": "Zeigt die Oberfläche Gildenwappen oder Plakette, dann genau so: Schwert und Stab hinter rundem Schild, Bronze auf Dunkelgrün; Stahlplakette mit Kerben je Gildenrang und nie mit Machtrang.",
+   "neu": "Zeigt die Oberfläche Gildenwappen oder Plakette, dann genau so: Schwert und Stab gekreuzt hinter rundem Schild, Bronze auf Dunkelgrün. Die dunkle Stahlplakette trägt Name, Halle, Registernummer und Kerben je Gildenrang über Novice, nie den Machtrang. Kein anderes Gildensymbol, auch nicht als Platzhalter.",
+   "grund": "Die Grenze lässt „gekreuzt“, den Plakettentext und „Kerben erst über Novice“ weg. Der Prototyp nutzt ein anderes Gildensymbol (⚜, atlas.js:79).",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "ENT-206",
+   "feld": "ui_relevant",
+   "alt": "nein",
+   "neu": "teilweise; bewertung: ausserhalb_ui; bereiche: bild_ton, personen; grenze: Figurensätze und Bühnenbilder führen keine klassischen Fantasyvölker (Elfen, Zwerge) als Standardfiguren ein. Fremde erscheinen als Menschen anderer Reiche; sapiente Monster nur, wo die Engine sie bucht.",
+   "grund": "Die Entscheidung begrenzt den Figurenvorrat einer 2D-Bühne. Fertige CC0-Spritesätze (Bericht 7.3, Stil-A/B mit Pixel-Sprites) bringen solche Völker oft mit. Der Prototyp hat keine.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "ENT-211",
+   "feld": "ui_relevant",
+   "alt": "nein",
+   "neu": "teilweise; bewertung: ausserhalb_ui; bereiche: kampfbuehne, personen; grenze: Kobold-Figuren werden nicht nach Art als feindlich oder loyal markiert. Die Markierung folgt nur der gebuchten Feindschaft.",
+   "grund": "Dieselbe Regel (kein Automatismus für Loyalität oder Feindschaft aus Art) ist bei ENT-222 und ENT-253 als teilweise eingestuft. Die Einstufung sollte einheitlich sein.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "ENT-223",
+   "feld": "ui_relevant",
+   "alt": "nein",
+   "neu": "teilweise; bewertung: ausserhalb_ui; bereiche: gilde_quest, buecher, dungeon; grenze: Auftragsbuch, Atlas und Dungeonkarte zeigen keinen Hinweiszähler („2/3 Hinweise“) und keine Pflichtliste von Suchhandlungen.",
+   "grund": "Die Entscheidung schließt drei verpflichtende Hinweise aus. Ein Hinweiszähler ist ein typisches CRPG-Muster und würde die Heuristik zur sichtbaren Pflicht machen.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "ENT-158",
+   "feld": "bewertung",
+   "alt": "beibehalten_im_neuen_rahmen",
+   "neu": "beibehalten",
+   "grund": "Die Regel (natürlich beobachten, kein vorsorglicher UI-/Beutepatch) ändert ihre Form mit der Oberfläche nicht. Dass eine neue Oberfläche die Beobachtungslage ändert, gehört in die Begründung, nicht in die Bewertung.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "ENT-161",
+   "feld": "begruendung",
+   "alt": "Verworfen sind Dürreschutz, Neu-Würfeln, Echtzeit-Events mit Countdowns und Belohnungsmultiplikatoren; Reaktivierung nur durch ausdrückliche Nutzerentscheidung.",
+   "neu": "Verworfen sind Dürreschutz, Neu-Würfeln, Echtzeit-Events mit Countdowns und Belohnungsmultiplikatoren. Die Ablehnung ist eine Reviewerempfehlung (Claude), keine Nutzerentscheidung; der Nutzer bestätigte nur G1-B und G10-B. Sie bleibt trotzdem verbindlich, bis der Nutzer anders entscheidet.",
+   "grund": "Der Status als Reviewerempfehlung steht ausdrücklich im Register und fehlt in der Begründung.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "ENT-255",
+   "feld": "begruendung",
+   "alt": "Verworfen sind die numerische Rangunterdrückung (core.19) und feste Freischaltleitern. Beides sind typische CRPG-Muster. Wieder möglich nur durch ausdrückliche Nutzerentscheidung.",
+   "neu": "Verworfen sind die numerische Rangunterdrückung (core.19) und feste Freischaltleitern. Beides sind typische CRPG-Muster. Die Ablehnung ist eine Reviewerempfehlung; der Nutzer bestätigte die Gegenrichtung (J-O1-A, J-O7-A). Sie bleibt verbindlich, bis der Nutzer anders entscheidet.",
+   "grund": "Das Register kennzeichnet den Eintrag als Reviewerempfehlung. Die Begründung sollte das sagen.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "ENT-258",
+   "feld": "begruendung",
+   "alt": "Die Prototyp-Chronik faltet schrittweise, braucht aber 520–615 ms. Bericht 6.3 und 7.2 sagen das offen und schlagen einen Zwischenspeicher je Zug vor.",
+   "neu": "Die Prototyp-Chronik faltet schrittweise und braucht bei 199 Nachrichten 520–615 ms. Bei 5.000 Nachrichten wäre sie ohne Zwischenspeicher um ein Vielfaches langsamer. Bericht 6.3 und 7.2 sagen das offen und schlagen einen Zwischenspeicher je Zug vor. Er muss flüchtig bleiben (ENT-271).",
+   "grund": "Die Messung gilt nur für 199 Nachrichten. Die Zielgröße der Entscheidung ist 5.000.",
+   "schwere": "ergaenzung"
+  }
+ ],
+ "konflikt_urteile": [
+  {
+   "id": "K-B3-01",
+   "stelle": "bericht_kontext.md 7.2, Zeile „Atlas als Wissensbuch mit Quellsiegeln“, Spalte „Braucht neue Mechanik oder eine Weltmodellentscheidung“",
+   "urteil": "widerlegt",
+   "begruendung": "Die Stelle schlägt keine festen Reisedauern vor. Sie steht in der Spalte für offene Mechanik- oder Weltmodellfragen. 7.5 lehnt „Distanzen und Ankunftszeiten“ auf dem Atlas selbst ab. ENT-199 und ENT-220 legen nur die Richtung fest (Wegstufen statt Kilometer, keine universellen Reisezeiten). Die Geometrie bleibt offen (ENT-289), und Wegstufen sind in .289 nicht gebaut. Eine gemalte Karte braucht also wirklich noch eine Entscheidung. Nur das Wort „Reisedauern“ ist ungenau; richtig wäre „Wegstufen“. Der aktuelle Bericht (Stand 07:48, Z. 858) schreibt das bereits so.",
+   "beleg": "bericht_kontext 7.2: „Regionalgeografie für eine gemalte Karte mit Wegen und Reisedauern“; 7.5: „Den Atlas als Dauerfläche oder mit Distanzen und Ankunftszeiten. Die Engine kennt weder Koordinaten noch Reisedauern“. Aktueller Bericht Z. 858: „Wege nach Wegstufe statt Kilometer (ENT-199), keine festen Reisedauern auf der Karte (ENT-220)“."
+  },
+  {
+   "id": "ENT-278",
+   "stelle": "bericht_kontext.md 4.4, Tabelle „Einzelne Ideen, die ich übernehmen würde“, Zeile „Kostüm als Laufbahn“",
+   "urteil": "unklar",
+   "begruendung": "ENT-278 regelt nur die Plakette: kein Machtrang darauf. Ein Abzeichen an der Figur ist nicht die Plakette. Der Bericht sagt nicht, welcher Rang gemeint ist. Die Quelle V3 meint den Machtrang („Rang-Insignien F, E und folgende“, geprüft in lebendige-2d-welt.txt Z. 382 und 385). Das widerspräche dem Sinn von ENT-278 und ENT-187, ist aber nicht ausdrücklich ausgeschlossen. Der aktuelle Bericht hat die Frage geklärt: Rangzeichen nur als Gildenplakette, der Machtrang bleibt Systemanzeige.",
+   "beleg": "bericht_kontext 4.4: „Kostüm als Laufbahn: Klasse, Rang-Insignie und angelegte Ausrüstung als Ebenen an Alarics Figur“. Aktueller Bericht Z. 577: „Als Rangzeichen nur die Gildenplakette mit Kerben je Gildenrang; der Machtrang (F, E …) bleibt eine Systemanzeige und wird kein Abzeichen an der Figur (ENT-278)“."
+  }
+ ],
+ "neue_konflikte": [
+  {
+   "id": "ENT-238",
+   "stelle": "bericht_kontext.md 4.6, Tabelle, Zeile „Kampf“, Spalte „später mit Mechanik“; 7.2, Zeile „Kampfbühne Solo … und Party“, Spalte „Braucht neue Mechanik“",
+   "beschreibung": "Beide Stellen nennen „sichtbare Gegnerabsichten“ ohne Einschränkung als spätere Mechanik der Kampfbühne. ENT-19 hat „Gegner-Intent jeden Zug“ verworfen. Erlaubt sind nur Ankündigungen starker Angriffe (KAMPF-04). ENT-238 lässt Signaturen und Ankündigungen nur als Kandidaten mit eigenem Auftrag zu. Der Bericht nennt ENT-19 dort nicht und markiert keine Abweichung. Im aktuellen Bericht (Stand 07:48) ist das behoben.",
+   "schwere": "gering",
+   "beleg": "bericht_kontext 4.6: „Paarabstände im Solokampf (P03), sichtbare Gegnerabsichten, Formationen“; 7.2: „Paarabstände im Solokampf (P03), sichtbare Gegnerabsichten“. Register ENT-19 (verworfen): „Gegner-Intent jeden Zug als Großumbau – nur starke Angriffe ankündigen (KAMPF-04)“. Aktueller Bericht Z. 605/852: „Absichtssymbole in jedem Zug sind verworfen (ENT-19)“."
+  },
+  {
+   "id": "ENT-278",
+   "stelle": "Prototyp js/atlas.js:79 (Symbol für Gildenhallen) und js/figuren.js:95 (Kulisse „gilde“)",
+   "beschreibung": "Der Atlas kennzeichnet Gildenhallen mit einer Lilie (⚜). Die Kulisse der Gildenhalle zeigt ein rotes und ein blaues Banner. ENT-278 legt das einzige Gildensymbol fest: Schwert und Stab gekreuzt hinter rundem Schild, Bronze auf Dunkelgrün. Die Kulisse ist als „Bühnenbild: Platzhalter“ markiert. Das Atlas-Symbol ist nicht markiert, und die Legende erklärt es nicht. Die Sichtung meldete „kein Wappen“ und hat das übersehen. Ein Platzhalter in Wappenform setzt sich leicht fest.",
+   "schwere": "gering",
+   "beleg": "atlas.js:79: const icon = p.dungeon ? '☠' : p.guild ? '⚜' : …; figuren.js:95: <path … fill=\"#6b1f1a\" …/><path … fill=\"#2a4a6b\" …/> (zwei Banner in der Gildenhalle). ENT-278: „Schwert und Stab gekreuzt hinter rundem Schild, Bronze auf Dunkelgrün“."
+  }
+ ],
+ "fazit": "Die Sichtung ist insgesamt gut. Sie ist vollständig: Beide Stapel haben je 68 IDs, es fehlt keine. Die fehlenden Nummern (156, 207, 256, 259, 262, 265, 275) sind schon bewertet. Beide verworfenen Einträge (ENT-161, ENT-255) sind richtig als UI-relevant erkannt. Bei den meisten Grenzen sind die Scheinmechanik-Fallen klar benannt.\n\nWichtigste Korrekturen:\n- Veraltete Code-Aussagen. ENT-169 („nur ‚Stufe‘“) und ENT-219 („Zum Ziel ohne Filter“) beschreiben einen alten Stand. Commit 12b84da6 (07:48) hat beides behoben: buecher.js:115 zeigt „Auftragsstufe“, und kern.js:194 sowie buecher.js:110–113 filtern nach bekannten Orten. Die zwei Prüfhinweise im Fazit von Stapel 3 sind damit erledigt.\n- ENT-208 sagt, die Wochentagsnamen seien offen. ENT-279 hat sie aber festgelegt.\n- ENT-238: ENT-19 (verworfen, keine Absicht in jedem Zug) fehlt. Die Grenze „aus Vermutung“ ist zu schwach. Das Urteil „kein Konflikt“ hält gegen bericht_kontext nicht.\n- ENT-273: Aggro und Pflicht-Tank sind ausgeschlossen, nicht nur aufgeschoben.\n- ENT-278: Der Grenze fehlen „gekreuzt“, der Plakettentext und „Kerben erst über Novice“.\n- Einstufung: ENT-206 (keine klassischen Fantasyvölker), ENT-211 (wie ENT-222/253) und ENT-223 (kein Hinweiszähler) sollten „teilweise“ sein. Bei ENT-158 passt „beibehalten“ besser.\n- Das Fazit von Stapel 4 zählt 17 Mal „beibehalten“. Richtig sind 18 (plus 16 außerhalb_ui ergibt 34).\n\nKonflikte:\n- K-B3-01 ist widerlegt. Der Bericht schlägt keine festen Reisedauern vor, sondern nennt eine offene Weltmodellfrage, und 7.5 lehnt Dauern ab.\n- Den Rang-Insignie-Konflikt (ENT-278) werte ich als unklar. ENT-278 regelt nur die Plakette, die Quelle V3 meint aber den Machtrang.\n- Neu: bericht_kontext nennt „sichtbare Gegnerabsichten“ ohne Grenze (ENT-19/ENT-238).\n- Neu: Der Prototyp nutzt ⚜ und rot-blaue Banner als Gildensymbolik (ENT-278).\n\nIm Prototyp fand ich per grep sonst nichts zu den Stapeln 3 und 4: keine Prozent- oder Siegchancen, keine Absichtssymbole, keine Countdowns, keine Ruf- oder Beziehungswerte, keine Trophäen. Preise kommen nur aus gebuchten Angeboten. Der Mengenzähler im Handel ist die Restmenge aus offerRows, kein simulierter Lagerbestand. „stock“ ist nur das Gildenetikett „manuals“. Der Text der Reise-Pauschale ist korrekt. Nur der Code-Kommentar in atlas.js:4 sagt noch „Untergrenze“.\n\nHinweise außerhalb der Stapel:\n- bericht_kontext.md (07:20) ist älter als der Bericht (07:48). Dort sind die ENT-278-Insignie, die Reisedauern in 7.2, ENT-19 und E20/ENT-24 schon nachgezogen.\n- Prototyp und Werkzeuge ändern sich während der Prüfung: views.mjs, kampf.js, handel.js und das Engine-Bündel um 08:01–08:02, noch nicht committet. So kommt die strenge Rollenregel jetzt auch in die Szenenliste.\n- Der Knopf „Einladen“ (kern.js:203) hat keinen Handler. Die Aussage zu ENT-274 stimmt, der Knopf ist aber wirkungslos."
+}

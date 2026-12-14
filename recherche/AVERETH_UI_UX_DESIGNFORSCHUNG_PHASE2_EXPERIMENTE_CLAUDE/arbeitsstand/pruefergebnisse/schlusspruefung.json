@@ -1,0 +1,885 @@
+[
+ {
+  "key": "technik",
+  "v": {
+   "befunde": [
+    {
+     "stelle": "Kap. 0 „Gefunden, nicht behoben“ (Satz „Die Rollenregel ist in vier Dateien uneinheitlich.“); Kap. 1.2 Tabelle, Zeile FP-01 (Satz „…die Rollenregel ist uneinheitlich (people.js, panes.js, hud.js lesen occupation ungefiltert…“); Kap. 7.4 Punkt „Uneinheitliche Rollenregel“",
+     "zitat": "Die Rollenregel ist in vier Dateien uneinheitlich. / `people.js`, `panes.js` und `hud.js` lesen den Beruf ungefiltert; nur `hint_slot.js` beachtet „öffentlich oder bekannt“ (FP-01).",
+     "problem": "Die Zeilenangaben stimmen (people.js:37, panes.js:94, hud.js:193 ungefiltert, hint_slot.js:234 streng). Die Aufzählung ist aber deutlich zu kurz, und dadurch fehlt gerade der sichtbarste Pfad. sceneHandle (src/v4/scene_handles.js:37 in baseOf, außerdem :54) bildet das Label unbenannter NPCs ungefiltert aus truth(occupation)[0]. Dieses Label stehen im HUD, als `label` in peopleModel und presentModel, in der Kampftabelle und in views.mjs des Prototyps. Dazu kommt personLabel (src/v4/catalog.js:49, Aufruf ohne perspective), das tradeDraft (trade_input.js:81) für den Handelstext verwendet. Es liest den Beruf ebenfalls ungefiltert und gibt mit perspective=false sogar `e.name` aus, also auch einen Namen, den Alaric nicht kennt. ui_trade.js:106 zeigt diesen Text an, action_composer.js:228–232 schreibt ihn ins Eingabefeld. Weitere ungefilterte Stellen sind atmosphere.js:69 (innkeeperHere, steuert Bild und Musik) und context.js:1547 (dritte Regel: nur „public“). Nachgestellt habe ich das mit der Prototyp-Engine 289 auf User30, Stand nach Nachricht 194: Händlerin mit name=„Mara Voss“, known_name='' und geheimem Beruf. tradeDraft liefert „I ask Mara Voss, fence for the thieves guild, …“, sceneHandle liefert „Fence For The Thieves Guild“, nur playerLabel bleibt bei „the monster-parts buyer“. Das betrifft auch den Prototyp-Nachtrag in 5.2 („views.mjs setzt jetzt für alle Personen die strenge Regel“): Die Labels kommen dort weiter aus sceneHandle (views.mjs:69, 80).",
+     "korrektur": "Ersetzen durch: „Die Rollenregel ist uneinheitlich: Ungefiltert lesen den Beruf people.js:37, panes.js:94, hud.js:193, außerdem sceneHandle (scene_handles.js:37/54), dessen Label in HUD, Personenkarten und Kampftabelle steht, sowie personLabel (catalog.js:49) im Handelstext von tradeDraft, der zusätzlich den echten Namen zeigt, auch wenn Alaric ihn nicht kennt. Streng ist nur hint_slot.js:234 (öffentlich oder bekannt); context.js:1547 nimmt nur ‚öffentlich‘. Möglich, in den Aufzeichnungen nicht beobachtet.“ In 7.4 den Namensbefund aus personLabel als eigenen Punkt aufnehmen.",
+     "beleg": "src/v4/scene_handles.js:37 `const role = truth(state, id, 'occupation')[0]?.o || e.role || null;`; src/v4/catalog.js:49–52 (`[perspective ? knownLabel(e) : e.name, role, look]`); src/trade_input.js:81 `const who = personLabel(s, content, party);`; src/ui_trade.js:106 `output.textContent = … result.label`; src/ui/model/atmosphere.js:69; src/context.js:1547; Nachstellung mit prototypen/engine/avereth_engine_289.js (E.tradeDraft, E.sceneHandle, E.playerLabel), Skript <arbeitsordner>/pruef_technik/leak.cjs",
+     "schwere": "faktisch_falsch"
+    },
+    {
+     "stelle": "Kap. 0 „Gefunden, nicht behoben“ (Satz „Das heutige HUD zeigt unter „Visible · not in the fight yet“ auch verdeckte Gegner…“); Kap. 3.4 „Zwei Lecks…“, Punkt 2; Kap. 7.4 die ersten beiden Punkte („Leck im heutigen HUD“, „Dasselbe Leck in peopleModel“)",
+     "zitat": "Leck im heutigen HUD: In `hud.js` (Zeilen 326–334) erscheint unter „Visible · not in the fight yet“ auch, wer verdeckt ist oder in voller Deckung steht.",
+     "problem": "Für die Zeilen 326–334 stimmt der Befund: Gefiltert wird nur nach pc, Entität, Kampfteilnahme, Tod und Band, während fight_help.js:18 scene.concealed ausschließt. Derselbe Fehler steckt aber an weiteren Stellen, und die meisten davon wirken häufiger. Die Zeile „Present“ im World-Panel (hud.js:190–201) listet ganz scene.present ohne concealed-Filter, mit Beruf, Band und Aufmerksamkeit. Die Kopfzeile „N present“ (hud.js:397) und „Known population · visible N“ (hud.js:164) zählen Verborgene mit. Das World-Panel erscheint außerhalb von Kämpfen standardmäßig (hudMode „+world“, hud.js:382; style.css:526–529 blendet nur das alte Charakterpanel aus). In 7.4 fehlt außerdem panes.js presentModel (Zeile 90–98, genutzt in hub.js:75 und :437), das genauso ungefiltert liest wie peopleModel. „Verdeckte Gegner“ in der Kurzfassung ist ungenau: Die Zeilen zeigen alle Anwesenden, die nicht im Kampf sind, auch Unbeteiligte.",
+     "korrektur": "Kurzfassung: „Das heutige HUD zeigt verborgene Personen: im World-Panel unter ‚Present‘ und in dessen Kopfzahl (hud.js 164, 190–201, 397) sowie im Kampf unter ‚Visible · not in the fight yet‘ (hud.js 326–334).“ In 7.4 „peopleModel und presentModel (people.js:24, panes.js:91)“ schreiben.",
+     "beleg": "src/hud.js:164, 190, 201, 326–329, 397; src/hud.js:382–404 (renderHud, World-Panel ohne Kampf); style.css:524–529 („The World panel, combat panels and system messages stay“); src/ui/model/panes.js:90–98; src/ui/view/hub.js:75, 437; src/v4/fight_help.js:18; src/v4/world.js:638–648 (ungesehene Ankunft landet in scene.concealed)",
+     "schwere": "irrefuehrend"
+    },
+    {
+     "stelle": "Kap. 3.4 „Zwei Lecks…“, Punkt 2 (Satzteil „…nicht nach `scene.concealed` und voller Deckung – anders als `fight_help.js`“); Kap. 7.4 erster Punkt („…oder in voller Deckung steht“)",
+     "zitat": "filtern die Zeilen „Visible · not in the fight yet“ (`hud.js` 326–334) nur nach Band und Tod, nicht nach `scene.concealed` und voller Deckung – anders als `fight_help.js`.",
+     "problem": "Dass volle Deckung als Wissensleck gilt, steht im Widerspruch zum Rest desselben Kampf-HUD. Die Haupttabelle der Gegner (hud.js:311–317) zeigt feindliche Kampfteilnehmer in voller Deckung ungefiltert, mit HP und „full“ in der Spalte „Cover / awareness“. Das Produkt behandelt volle Deckung dort also als Zustand, den der Spieler sehen darf. fight_help.js:18 (conflictFoes) filtert volle Deckung, weil dort niemand bekämpft werden kann („the hostile tactical field he could fight“), nicht wegen der Sichtbarkeit. Der Vergleich trägt nur für scene.concealed. Der Prototyp blendet Gegner in voller Deckung auch in der laufenden Kampfbühne aus (views.mjs:28) und weicht damit vom Produkt ab.",
+     "korrektur": "Den Leckbefund auf scene.concealed beschränken. Volle Deckung als offene Gestaltungsfrage formulieren: „Ob Personen in voller Deckung (keine Sichtlinie, combat.js:594) angezeigt werden dürfen, ist im Produkt uneinheitlich: die Gegnertabelle zeigt sie, conflictFoes und display.js:277 zählen sie nicht als sichtbar.“",
+     "beleg": "src/hud.js:311–317 (foes ohne cover- und concealed-Filter, Zelle mit `x.current.cover`); src/v4/fight_help.js:15–18; src/combat.js:594 („behind full cover (no line of sight)“); src/display.js:277–279; Begleitordner werkzeuge/views.mjs:28",
+     "schwere": "irrefuehrend"
+    },
+    {
+     "stelle": "Kap. 1.2 Tabelle, Zeile FP-03, Spalte „Was die Prüfung ergänzt“ (Satz „Erst danach (Extraktor): Personen, Fakten, Angebote, Ankünfte.“)",
+     "zitat": "Vor der Erzählung fest: Würfe, PULSE, Münzen und Waren bei Annahme, Verträge, Aktivitätszeit. Erst danach (Extraktor): Personen, Fakten, Angebote, Ankünfte.",
+     "problem": "Die Aufteilung stimmt so nicht und widerspricht dem eigenen Prüfprotokoll. Ankünfte gekoppelter Reisen werden vor der Erzählung gebucht, samt scene.moved, scene.entered und Reisezeit. Ebenso Jagdfunde (entity.created, scene.entered) und einige Engine-Angebote. Das Protokoll sagt ausdrücklich, dass offer.created, scene.entered, entity.created und fact.asserted in beiden Phasen vorkommen. Für die Phasenleiste und die Bühne ist das wichtig, denn eine gekoppelte Ankunft darf sofort gezeigt werden.",
+     "korrektur": "„Vor der Erzählung fest: Würfe, PULSE, Münzen und Waren bei Annahme, Verträge, Aktivitätszeit, gekoppelte Reisen samt Ankunft, Jagdfunde, einige Engine-Angebote. Erst danach (Extraktor): Personen und Fakten aus der Erzählung, Erzählangebote, Ankünfte offener Reisen. Angebote, Personen und Ankünfte kommen also in beiden Phasen vor.“",
+     "beleg": "src/v4/commands.js:648–660 (bookCoupledWay: „the arrival of a coupled way, booked before the story“); Begleitordner PRUEFPROTOKOLL_GPT_PUNKTE.md:182–183 und :199",
+     "schwere": "widerspruch"
+    },
+    {
+     "stelle": "Kap. 1.3 Zeile „§2 E/A+ als Vergleich…“ (Satz „Die Recherche zeigt, dass ein Rahmen um das echte ST-Chatfenster (`#sheld`) technisch mittel aufwendig und risikoarm ist.“); Kap. 3.4 „Vollbild in ST“, zweiter und dritter Punkt",
+     "zitat": "Ein **Rahmen um das echte `#sheld`** ist mittel aufwendig und risikoarm",
+     "problem": "Das ist eine Übertreibung. Die Rohdaten der Recherche bewerten das Risiko nur für die Mechanik als gering, für das Layout aber als mittel: MovingUI-Inline-Stile, --sheldWidth aus power_user, CSS künftiger ST-Versionen, Überdeckung durch die Oberleiste. Erprobt ist der Rahmen nicht. Der Bericht selbst schlägt erst ein „Rahmen-Experiment in der ST-Sandbox“ vor (Kap. 0, Punkt 5). Trotzdem stützt 1.3 darauf den Rückzug der Phase-1-Empfehlung A+. Die Warnung „#sheld nie mit display:none“ ist außerdem unvollständig: #mes_stop liegt in #form_sheld, einem Kindelement von #sheld. Auch #form_sheld darf also nicht versteckt werden, und gerade das liegt nahe, wenn ein Rahmen das Eingabefeld umsetzen will.",
+     "korrektur": "„Nach Quelltextlesung, nicht erprobt: ein Rahmen um das echte #sheld ist mittel aufwendig, mechanisch risikoarm, im Layout mittleres Risiko (MovingUI, --sheldWidth, künftige ST-CSS, Oberleiste). Weder #sheld noch #form_sheld dürfen per display:none versteckt werden.“ In 1.3 „Die Recherche zeigt“ durch „Die Recherche lässt erwarten“ ersetzen und auf das ausstehende Sandbox-Experiment verweisen.",
+     "beleg": "<arbeitsordner>/p2/wf/wf_37303ff9_recherche_lokal-medien-st-vollbild.json, Feld „risiko“ („Gering für die Mechanik. Mittel für das Layout: MovingUI-Inline-Stile, --sheldWidth aus power_user, …; Nie display:none auf #sheld oder #form_sheld“); SillyTavern public/index.html:8080–8117 (#sheld › #form_sheld › #send_form › #mes_stop); public/style.css:772–786",
+     "schwere": "irrefuehrend"
+    },
+    {
+     "stelle": "Kap. 3.3 „Karte.“, dritter Punkt (Satz „Die Daten dafür liegen aber nicht fertig vor: `place.visited` … fehlt an den meisten Orten (in User30 an 36 von 44, auch an der Gildenhalle).“)",
+     "zitat": "`place.visited` hält nur den ersten Besuch fest und fehlt an den meisten Orten (in User30 an 36 von 44, auch an der Gildenhalle).",
+     "problem": "Die Zahl 36 von 44 stimmt (44 Orte, 8 mit visited), führt für die Aussage über das Reiseprotokoll aber in die Irre. 25 der 44 Orte sind Alaric unbekannt (known: 'unknown'), dort ist ein fehlendes visited selbstverständlich. Aussagekräftig ist die Zahl der Orte, an denen Alaric wirklich stand: 17. Davon fehlt visited an 9, darunter Gildenhalle, Gasthaus „Mitre and Key“, Zimmer, Marktviertel und Hart & Hide. Die Kernaussage hält, die Zahl übertreibt sie.",
+     "korrektur": "„… fehlt an gut der Hälfte der Orte, an denen Alaric tatsächlich war (in User30 an 9 von 17, darunter Gildenhalle, Gasthaus und Markt).“",
+     "beleg": "Faltung von prototypen/engine/chats.js (user30) mit der Prototyp-Engine 289: 44 Orte, known='unknown' an 25, visited an 8; scene.at über alle 199 Stände: 17 Orte, 8 mit visited (Skripte <arbeitsordner>/pruef_technik/fold.cjs und visited.cjs)",
+     "schwere": "irrefuehrend"
+    },
+    {
+     "stelle": "Kap. 3.4 „Medienbestand“ (Sätze „Zwölf Bildpaare sind byte-gleich; es gibt also 85 verschiedene Motive (Markt und Straße sind dasselbe Bild). Gilde, Markt, Gasthaus und Dungeon sind gut abgedeckt.“)",
+     "zitat": "Zwölf Bildpaare sind byte-gleich; es gibt also 85 verschiedene Motive (Markt und Straße sind dasselbe Bild).",
+     "problem": "Die Zählungen stimmen: 123 Dateien, 825.607.056 Byte = 787 MiB, 97 Hintergründe, 15 Musik, 11 Ambient, 12 Paare, 85 verschiedene Bytegrößen. „Byte-gleich“ ist aber nicht belegt. Das Manifest enthält nur Bytezahlen („Medieninhalte und SHA256 der Medien nicht geprüft“), und media_catalog.js:14 nennt die Motive ausdrücklich „byte-equal images (§5.7, not hash-verified)“. „Markt und Straße sind dasselbe Bild“ verallgemeinert zu stark: Nur die Familie market_02 (avereth_market) und street_01 (avereth_street) teilen ein Motiv. market_01, street_02 und street_03 sind eigene Bilder. „Gilde … gut abgedeckt“ passt nicht zu genau einer Familie (guild_hall: [\"guild_hall_01\"]).",
+     "korrektur": "„Zwölf Bildpaare haben laut Manifest dieselbe Bytezahl (nicht per Hash geprüft); vermutlich gibt es also 85 verschiedene Motive (eine von zwei Markt- und eine von drei Straßenfamilien sind dasselbe Bild). Markt, Gasthaus und Dungeon haben mehrere Motive, die Gilde nur eines.“",
+     "beleg": "tools/media/avereth_media_manifest.json (source.note; Auszählung der files nach kind und bytes); src/ui/model/media_catalog.js:14, 47–48, 57–59, 77, 81, 86",
+     "schwere": "irrefuehrend"
+    },
+    {
+     "stelle": "Kap. 7.4 Punkt „Uneinheitliche Rollenregel“ (Satz „In den 14 Aufzeichnungen weicht an keiner Nachricht die laxe von der strengen Regel ab…“), gleichlautend im Nachtrag in Kap. 5.2",
+     "zitat": "In den 14 Aufzeichnungen weicht an keiner Nachricht die laxe von der strengen Regel ab; auch das ist also möglich, aber nicht beobachtet.",
+     "problem": "Es gibt keine 14 Aufzeichnungen, sondern drei: user30, die Fixture s09_party und die Fixture s10_charakter, daraus 14 Spielstände. Außerdem ist der Befund ohne Aussagekraft: In keiner der drei Aufzeichnungen gibt es einen occupation-Fakt mit visibility 'secret'. Die beiden Regeln könnten also gar nicht voneinander abweichen.",
+     "korrektur": "„In den drei Aufzeichnungen (User30 und zwei Engine-Fixtures, 14 Spielstände) gibt es keinen geheimen Beruf; die beiden Regeln können dort also nicht abweichen. Das Leck ist möglich, aber durch das Material weder bestätigt noch ausgeschlossen.“",
+     "beleg": "Begleitordner prototypen/js/kern.js:19–32 (14 Stände aus src: user30, party, charakter); prototypen/engine/chats.js (Schlüssel meta, user30, party, charakter); Prüfung aller Fakten nach dem Falten: 0 geheime occupation-Fakten in allen drei Chats (Skript <arbeitsordner>/pruef_technik/conc.cjs)",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "Kap. 3.2, zweiter Absatz („SillyTavern-Smooth-Streaming verzögert die Pipeline…“, Satz „Laut Quelltext (`sse-stream.js`) wartet es 20 ms je Zeichen, 500 ms nach Satzende.“)",
+     "zitat": "Laut Quelltext (`sse-stream.js`) wartet es 20 ms je Zeichen, 500 ms nach Satzende. Bei etwa 1.300 Zeichen ergibt das mindestens rund 37 s Anzeigedauer",
+     "problem": "Die Werte sind richtig, aber unvollständig. Sie gelten nur bei der Standardgeschwindigkeit 50 (getDelay: (100 − smooth_streaming_speed) · 0,4 ms). Es fehlen die 250 ms nach Komma und Zeilenumbruch und die Bedingung, dass nur verzögert wird, solange das Fenster den Fokus hat (document.hasFocus()). Mit den beiden genannten Werten lassen sich die 37 s nicht nachrechnen: 1.300 × 20 ms ergibt 26 s. Mit der echten Interpunktion der User30-Erzählungen kommen auf 1.300 Zeichen 35–46 s heraus (Median 38 s). Der Wert ist also plausibel, „mindestens“ gilt aber nur für typische Prosa bei Fensterfokus und Standardgeschwindigkeit.",
+     "korrektur": "„Laut Quelltext (sse-stream.js, getDelay) wartet es bei Standardgeschwindigkeit 50 und nur bei Fensterfokus 20 ms je Zeichen, 250 ms nach Komma oder Zeilenumbruch und 500 ms nach . ! ?. Bei typischer Prosa von 1.300 Zeichen ergibt das rund 35–45 s Anzeigedauer …“",
+     "beleg": "SillyTavern public/scripts/sse-stream.js:88–106 (getDelay), :364 (`hasFocus && await delay(getDelay(lastStr))`); public/scripts/power-user.js:137 (smooth_streaming_speed: 50); Nachrechnung über 87 User30-Antworten mit mehr als 300 Zeichen (Skript <arbeitsordner>/pruef_technik/smooth.cjs)",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "Kap. 3.2, erster Absatz (Satz „Würdest du Streaming einschalten, käme der Text ungefähr im Lesetempo…“)",
+     "zitat": "Würdest du Streaming einschalten, käme der Text ungefähr im Lesetempo: Stilles Lesen liegt bei etwa 240–260 Wörtern pro Minute …, der Anbieter lieferte in User23 umgerechnet 5–14 Wörter pro Sekunde",
+     "problem": "Das widerspricht den eigenen Zahlen im selben Satz. 5–14 Wörter je Sekunde sind 300–840 Wörter je Minute, also das 1,2- bis 3,4-Fache des genannten Lesetempos. Die Rohdaten der Recherche sagen genau das („mit dem 1,2- bis 3,4-Fachen des Lesetempos“). „Ungefähr im Lesetempo“ verwischt den Grund, warum Bremsen nichts bringt.",
+     "korrektur": "„… käme der Text etwas bis deutlich schneller als im Lesetempo (300–840 statt 240–260 Wörter pro Minute, Anbieterdurchsatz aus User23, ohne Stream gemessen). Bremsen brächte also nichts …“",
+     "beleg": "<arbeitsordner>/p2/wf/wf_37303ff9_recherche_erzaehlung-praesentation.json (Fazit: „Bei 6,6 bis 18,3 Tokens/s kommt der Text mit dem 1,2- bis 3,4-Fachen des Lesetempos an“)",
+     "schwere": "klein"
+    }
+   ],
+   "geprueft": [
+    "hud.js 326–334: Der Filter für „Visible · not in the fight yet“ prüft nur pc, Entität, Kampfteilnahme, Tod (statusOf) und Band, nicht scene.concealed. fight_help.js:18 und display.js:277 filtern concealed. Für concealed bestätigt (Grenzen siehe Befunde 2 und 3).",
+    "Rollenregel: people.js:37, panes.js:94 und hud.js:193 lesen truth(occupation)[0] ungefiltert, hint_slot.js:234 nur öffentlich oder knowledge.pc. Alle vier Zeilenangaben stimmen exakt (Unvollständigkeit siehe Befund 1).",
+    "arrivalFloor (src/v4/arrival.js:49–60): 0 bei scene.approaching, 15 lokal (gleiche Siedlung bzw. gleiches Gebiet oder gleicher Dungeon), sonst 60. Werte in content/rules.json:570–574 mit „Prototype C only … Provisional values, no balance“. PULSE-Halt (world.js:1739–1749): share = Math.floor(floor/2), keine Ankunft. Halt aus dem Bericht höchstens bis zur Pauschale (wayCap). Bestätigt, auch „keine Mindestzeit“.",
+    "„Nur eine HUD-Auswahl je Nachricht“: action_composer.js hält genau einen Entwurf je Schlüssel (drafts.set(key(), …)), weitere Auswahlen werden abgelehnt („Eine andere Aktion ist bereits gewählt. Erst senden oder entfernen.“, Z. 167 und 259). tradeDraft gilt immer nur für ein Angebot. Bestätigt.",
+    "„Senden gesperrt, Tippen nie“: actionStatusView liefert nur Text und blocked („Text bleibt als Entwurf erhalten“). Gesperrt wird über das Abfangen von Senden und Enter (action_composer.js:687). Die Engine setzt #send_textarea nie auf disabled oder readonly, und ST 1.19.1 (deactivateSendButtons) tut es auch nicht. Bestätigt.",
+    "Smooth Streaming (sse-stream.js getDelay): 20 ms je Zeichen und 500 ms nach . ! ? bei Standardgeschwindigkeit 50 bestätigt. Die 37 s sind mit echter Interpunktion plausibel (Ergänzungen siehe Befund 9). Die Kette Transport → MESSAGE_RECEIVED → isFinished → Weltabgleich (index.js:639–653) ist bestätigt.",
+    "Medienzahlen laut tools/media/avereth_media_manifest.json: 123 Dateien, 825.607.056 Byte = 787,4 MiB, 97 Hintergründe, 15 Musik, 11 Ambient, 12 Paare gleicher Bytezahl, 85 verschiedene Bytegrößen. Bestätigt (Vorbehalt „byte-gleich“ siehe Befund 7).",
+    "background.js: neunstufige Kette laut Kopfkommentar Z. 4–11, rein und deterministisch. Bestätigt.",
+    "#mes_stop: index.js:575 (narratorRecovery busy = !!#mes_stop.offsetParent), narrator_recovery.js:61/67. ST bricht mit Escape nur bei sichtbarem #mes_stop ab (script.js:12342, RossAscends-mods.js:1179). #mes_stop liegt innerhalb von #sheld (index.html:8080–8117). Bestätigt.",
+    "MessageFormatter: public/scripts/message-formatter.js (Stufen beforeRegex, afterRegex, afterMarkdown, vor DOMPurify), über getContext().messageFormatter (st-context.js:246). Wirkt nur in der Anzeige. Bestätigt.",
+    "FP-01: knowledgeOf gibt claim.truth als Feld 'true' aus (knowledge.js:176–191). rng liegt im gefalteten Zustand. s.places enthält in User30 25 unbekannte Orte. Bestätigt.",
+    "FP-04: rund 80 Stellen mit enc.line (86 Zeilen gezählt). Bestätigt.",
+    "FP-05: rank_power Novice=F, Proven=E, Veteran=D (rules.json:555). Bestätigt.",
+    "FP-07: Masterplan Zeile 488 „Eingabefeld immer bedienbar“. Bestätigt.",
+    "FP-08: people275 und line279 sind Modi in tools/st_live/isolated.mjs. Seit der Konsolidierung vom 02.12.2026 ist campaign_current der Standard. Bestätigt.",
+    "3.1: Kampf-Records mit hp_before, hp_after, absorbed, crit, defeated sowie cost.before/after (combat.js:491–494, 695–697). Keine Records für Fehlschlag oder Ausweichen. combatSituation liest encounter.started und ended aus den Zug-Events. hud10_target.test.js prüft einen und zwei Gegner. Bestätigt; der Record-Typ 'cover' fehlt in der Aufzählung, ist aber unerheblich.",
+    "3.3: rules_text.json enthält den Eintrag system.0 mit „private, neutral, computer-like RPG interface“ und „UNKNOWN or NOT TRACKED“; system.1 sagt „consumes ZERO story time“. free_points_per_level ist 5. Bestätigt.",
+    "3.4: Die Kampfauswahl hängt an der letzten Kampfnachricht. activePanel = panels.at(-1), ältere Panels sind deaktiviert (action_composer.js:372–376). Bestätigt.",
+    "3.2: Weltabgleich in User30 mit Median 15,2 s bei n = 86, aus extraction.ms in chats.js nachgerechnet. Bestätigt.",
+    "3.4 Leck 1 (Prototyp-Export combatView) ist als Prototyp gekennzeichnet. Die Kennzeichnung Demo gegenüber Engine ist in den geprüften Kapiteln eingehalten.",
+    "7.4: User30, Nachricht 197–198: Annahme „39 gold“ erzählt, ohne Kauf- oder Verkaufsereignis gebucht. Bestätigt. #assign: turnChanges kennt nur „Stufe erreicht · freie Punkte“ und nichts für die Verteilung. Plausibel bestätigt.",
+    "7.4: „In User30 nur Alaric selbst je verborgen“ über alle 199 Stände geprüft, außerdem nie volle Deckung. Bestätigt."
+   ],
+   "fazit": "Die Prüfung von Kapitel 1.2–1.4, 3 und 7.4 findet keinen erfundenen Fakt und keine falsche Dateistelle. Diese Kernaussagen halten der Gegenprüfung stand:\n\n- **HUD-Leck:** `hud.js` 326–334 ist richtig angegeben (zu Deckung und Umfang siehe unten).\n- **Rollenregel:** `people.js`:37, `panes.js`:94 und `hud.js`:193 lesen den Beruf ungefiltert, `hint_slot.js`:234 nur öffentlich oder bekannt. Alle vier Zeilen stimmen exakt.\n- **arrivalFloor:** 15, 60 und 0 Minuten stimmen. Ein PULSE-Halt bucht die halbe Pauschale (`Math.floor(floor/2)`), und Alaric kommt nicht an.\n- **Eine HUD-Auswahl je Nachricht** und **Senden gesperrt, Tippen nie** stimmen.\n- **`#sheld` und `#mes_stop`** sowie der **MessageFormatter-Hook** stimmen.\n- **Smooth Streaming:** 20 ms je Zeichen und 500 ms nach Satzende gelten bei der Standardgeschwindigkeit 50.\n- **Medienzahlen:** 123 Dateien, 787 MiB, 97 Hintergründe, 15 Musikstücke, 11 Ambient-Spuren und 85 Motive stimmen nach dem Manifest.\n\nDie Schwächen liegen vor allem darin, dass Befunde unvollständig sind und dadurch milder wirken, als sie sind:\n\n1. **Rollenregel (schwerster Befund):** Sie ist nicht in vier Dateien uneinheitlich, sondern weiter verbreitet. Am sichtbarsten ist `sceneHandle`: Es baut das Label unbenannter NPCs ungefiltert aus dem Beruf. Dazu kommt `personLabel` im Handelstext, das sogar den echten Namen zeigt, den Alaric nicht kennt. Mit der Prototyp-Engine habe ich das nachgestellt: Der Handelstext lautet dann „I ask Mara Voss, fence for the thieves guild…“.\n2. **Leck bei verborgenen Personen:** Es betrifft auch das World-Panel außerhalb von Kämpfen (Zeile „Present“, die Kopfzahl und die Bevölkerungszählung) sowie `presentModel`.\n3. **Volle Deckung:** Sie als Leck zu werten, widerspricht der Haupttabelle desselben Kampf-HUD, die Gegner in voller Deckung zeigt. Eindeutig ist das Leck nur für `scene.concealed`.\n4. **Bewertungen und Zahlen, die überzeichnen:**\n   - Die FP-03-Aufteilung widerspricht dem eigenen Prüfprotokoll.\n   - Die Bewertung „risikoarm“ für den `#sheld`-Rahmen lässt das mittlere Layoutrisiko aus den Rohdaten weg und ist nicht erprobt.\n   - Die Angabe „36 von 44“ bei `place.visited` zählt Orte mit, die Alaric gar nicht kennt. Richtig wären 9 von 17 Orten, an denen er war.\n   - „Byte-gleich“ und „Markt und Straße sind dasselbe Bild“ sind nicht belegt beziehungsweise zu stark verallgemeinert.\n   - „14 Aufzeichnungen“ sind in Wahrheit drei Aufzeichnungen mit 14 Spielständen.\n5. **Kleinere Ungenauigkeiten:** Bei Smooth Streaming fehlen Parameter (250 ms nach Komma und Zeilenumbruch, nur bei Fensterfokus), und „ungefähr im Lesetempo“ widerspricht den eigenen Zahlen.\n\nIch empfehle, Kurzfassung, 3.4 und 7.4 um die zusätzlichen Leckstellen zu ergänzen und die übrigen Formulierungen wie angegeben zu korrigieren. Die Nachrechnungsskripte liegen in <arbeitsordner>/pruef_technik/. Dateien in Projekt und Engine habe ich nicht geändert."
+  }
+ },
+ {
+  "key": "visionen",
+  "v": {
+   "befunde": [
+    {
+     "stelle": "4.4, Abschnitt „Verworfen“, Satzanfang „Bühnenplätze nach Beruf ohne Kennzeichnung (V3)“ (Zeile 636)",
+     "zitat": "Ein Händler links vom Brunnen wird als Lage gelesen. Wenn überhaupt, dann mit festen Vorlagen und dem Stempel „Bühnenkonvention“.",
+     "problem": "Die Regel „keine Lage aus Bühnenkonvention“ wird hier wieder aufgeweicht. In 4.3 (Zeile 521) steht dieselbe Idee unter „Einstimmig verworfen“. Alle drei Jury-JSONs verwerfen sie, und die Spieler-Jury warnt ausdrücklich, dass Plätze auch trotz Stempel als Lage gelesen werden. Schon die Visionen selbst sagen „Stempel hilft nur begrenzt“ (V2) und sprechen von einem „Restrisiko“ (V3). Der Bericht widerspricht sich damit selbst.",
+     "korrektur": "Den Satz „Wenn überhaupt …“ streichen und ersetzen durch: „Verworfen, auch mit Stempel: Figuren stehen auf neutralen, stabilen Plätzen; räumlich wahr sind nur Banntiefe und die 7-Punkt-Linie.“",
+     "beleg": "wf_c3a25cd3_jury_spieler.json, jury_architektur.json, jury_art.json (verwerfen/warnungen); Bericht 4.3, Zeile 521; prototypen/js/kern.js:265 „Alle anderen stehen auf neutralen Plätzen ohne Lagebehauptung.“",
+     "schwere": "compliance"
+    },
+    {
+     "stelle": "4.2, V3-Absatz, Satzanfang „2. Bühnenplätze sind Rollen, keine Koordinaten.“ (Zeile 490), zusammen mit 4.4, Satzanfang „Wahrheitsregeln (aus V3, im Prototyp erprobt)“ (Zeile 606)",
+     "zitat": "V3 „Theatrum“ formuliert drei Bühnengesetze, die ich für jede Variante übernehmen würde: … 2. Bühnenplätze sind Rollen, keine Koordinaten. … Wahrheitsregeln (aus V3, im Prototyp erprobt): die drei Bühnengesetze aus 4.2 … Dazu kommt aus V3 das Regiebuch (cueSheet)",
+     "problem": "In V3 heißt Gesetz 2, dass Plätze nach Beruf vergeben werden: Die stage_templates haben „Regeln Beruf → Platz“ (wer am Tresen steht, steht dort als Schreiber). Genau das hat die Jury einstimmig verworfen (4.3). Der Bericht übernimmt das Gesetz trotzdem „für jede Variante“. Außerdem sagt die Überschrift „im Prototyp erprobt“. Der Prototyp verwendet aber neutrale Plätze und kein Rollen-Platz-System, und ein Regiebuch (cueSheet) mit Whitelist und Never-Liste gibt es in prototypen/js und werkzeuge nicht. Die Überschrift gibt also nicht gebaute Teile als erprobt aus.",
+     "korrektur": "Gesetz 2 neu fassen: „Bühnenplätze sind neutral und stabil (z. B. aus einem Hash der ID) und behaupten keine Lage; räumlich wahr sind nur Banntiefe und im Partykampf die 7-Punkt-Linie.“ Die Überschrift ändern zu „Wahrheitsregeln (aus V3; Gesetze 1 und 3 im Prototyp eingehalten, Regiebuch nicht gebaut)“.",
+     "beleg": "wf_37303ff9_vision_lebendige-2d-welt.json (stage_templates, Beruf → Platz); kern.js:265; grep nach cuesheet/regiebuch/never in prototypen/js und prototypen/werkzeuge: kein Treffer",
+     "schwere": "compliance"
+    },
+    {
+     "stelle": "4.4 Regie, Satzanfang „Eine Bühnenregie als reine, getestete Funktion“ (Zeile 601)",
+     "zitat": "Projektion + letzter Zug + Zugphase + Blickfokus → Modus.",
+     "problem": "Die Regie nimmt die Projektion als Eingabe. Nach FP-01 ist die Projektion aber nur ein Faltungs-Cache und keine spoilerfreie Quelle. Laut Faktenprüfung (Punkt 22) liest combatSituation den Bosstyp aus verdeckten Daten und pending_combat. Eine Regie, die auf der Projektion arbeitet, könnte zum Beispiel über Ritualstärke oder Kampfbühne verdeckte Gegner, Bosse oder Weichen verraten.",
+     "korrektur": "Ändern zu: „Spielersicht-Modelle (Status, Kampf gefiltert, Ort, Reise) + letzter Zug + Zugphase + Blickfokus → Modus“. Ergänzen: ein Invarianztest (verdeckte Daten ändern, der Modus bleibt gleich) und kein Boss- oder Weichensignal ohne Wissensprüfung.",
+     "beleg": "wf_c3a25cd3_fakten_gesamt.json Punkt 22 (combatSituation/Boss aus verdeckten Daten); GPT-Review FP-01; Bericht 4.4, Zeile 606 fordert selbst „Spielersicht-Modell mit Whitelist“",
+     "schwere": "compliance"
+    },
+    {
+     "stelle": "4.6, Zeile „Kampf“, Spalte Bedienung/heute möglich (Zeile 653)",
+     "zitat": "Figur anklicken = Ziel; … **ja, gebaut für den Solokampf**",
+     "problem": "„Figur anklicken = Ziel“ wird ohne Vorbehalt als heute möglich und gebaut geführt. ENT-310 legt aber fest: „Keine zusätzlichen Zielbuttons“. Der Bericht behandelt das an anderer Stelle selbst als offene Frage (E2/F3). Die Zeile „Aufstieg“ kennzeichnet ihren Konflikt mit ENT-40, die Kampfzeile ihren Konflikt mit ENT-310 dagegen nicht.",
+     "korrektur": "In der Kampfzeile ergänzen: „Zielwahl per Klick berührt ENT-310 (keine zusätzlichen Zielbuttons), siehe E2“.",
+     "beleg": "ideenregister/register.json ENT-310; Bericht Kapitel 8, E2; 4.6, Zeile 660 als Vergleich (ENT-40 gekennzeichnet)",
+     "schwere": "compliance"
+    },
+    {
+     "stelle": "4.6, Zeile „Kampf“, Spalte heute möglich, Satzanfang „Die Partylinie liefert die Engine heute schon“ (Zeile 653)",
+     "zitat": "gezeichnet ist sie im Prototyp noch nicht, es gibt keine Aufzeichnung mit Partykampf",
+     "problem": "Diese Aussage ist falsch und widerspricht dem Bericht selbst. In 6.4 steht „Party- und Rang-E-Szenen: Fixture aus den Engine-Testdaten“. Die im Prototyp gebündelten Fixtures enthalten 6 Partykämpfe mit enc.line: s09_party M31 (Sera und ein drahtiger Abenteurer) sowie s10_charakter M53, 57, 63, 69 und 75 (Ossen). Nur in der User30-Aufzeichnung gibt es keinen Partykampf.",
+     "korrektur": "Ändern zu: „In User30 gibt es keinen Partykampf. Die gebündelten Fixtures enthalten Partykämpfe mit `enc.line`, aber keine offene Szene mitten im Partykampf; die Linie ist im Prototyp nicht gezeichnet.“",
+     "beleg": "prototypen/js/chats.js (Fixtures s09_party, s10_charakter; per Skript gezählt: 6 Kämpfe mit line); Bericht 6.4, Zeile „Party- und Rang-E-Szenen“",
+     "schwere": "widerspruch"
+    },
+    {
+     "stelle": "4.6, Spalte „heute möglich“, Zeilen Reise (658), Aufstieg (660), Handel (656), Rast (657)",
+     "zitat": "Reise … Schwellenzustand: alte Kulisse unscharf, Weg-Banner … Reisezettel am Ziel … **ja, gebaut** (Bilder 11–12, 14) / Aufstieg: Zeremonie in drei Stufen (Lauf am XP-Ring → …) … **ja, gebaut** (Bilder 15, 16) / Handel: Kontor … Bündel nach IDs, gesiegelte Angebote, Kreidetafel … **ja, gebaut** / Rast: Gefährten im Halbkreis … **ja, gebaut** (Bild 17 …)",
+     "problem": "„ja, gebaut“ gilt nur für Teile, nicht für die Bühne, die in den Zeilen beschrieben ist. Demo und Zielbild werden nicht getrennt. Reise: Im Code gibt es weder Schwellenzustand noch Unschärfe, Weg-Banner oder Reisezettel. atlas.js zeigt nur einen Hinweis („Ankunft … im Prototyp offen“), und Bild 14 zeigt Hinweis plus Phasenleiste. Aufstieg: Bild 15 zeigt ein einzelnes Zeremoniefenster, ohne XP-Ring und ohne drei Stufen. Handel: Mengen und Bindungsmarken (bindend/nicht bindend) sind gebaut, Kreidetafel, Siegel und Bündel nach IDs nicht. Rast: Es gibt Presets und Nachtfall, aber keine Gefährten, und eine freie Dauer ist nicht gebaut.",
+     "korrektur": "Die Spalte in „gebaut (Prototyp)“ und „Zielbild“ teilen oder je Zeile präzisieren. Beispiel Reise: „teilweise: Atlas, Reisekarte, Aufbrechen und Phasenleiste gebaut; Schwellenzustand, Weg-Banner und Reisezettel nicht“. Aufstieg, Handel und Rast entsprechend.",
+     "beleg": "prototypen/js/atlas.js (A.go: Hinweis, keine Unschärfe oder Banner), js/aufstieg.js (ein Panel, Presets 30/60/120/Morgengrauen/Morgen), js/handel.js (keine Kreide/Siegel); grep nach Schwelle|Weg-Banner|Reisezettel|kreide|siegel|xp-ring|Halbkreis: kein Treffer; Bilder 14, 15, 17",
+     "schwere": "irrefuehrend"
+    },
+    {
+     "stelle": "4.4 Regie, Satzanfang „Schwellenzustand und Ankunft als Freigabe (V4)“ (Zeile 603); ebenso E18 (Zeile 1012)",
+     "zitat": "Titelkarte nur beim Erstbesuch, sonst ein Ortschip.",
+     "problem": "Für Erstbesuch gegenüber Wiederbesuch wird keine Datenquelle genannt. Faktenpunkt 32 hat die Annahme, place.visited/known/scene.history lieferten das, als falsch markiert: visited wird nur für gemeldete Orte gesetzt (8 von 44 Orten, die Gildenhalle nicht). Zeile 574 übernimmt nur den Teil „zuletzt hier“. Ein Leser schließt daraus, dass Erstbesuch sicher ableitbar sei.",
+     "korrektur": "Ergänzen: „Erstbesuch ist heute nicht direkt ablesbar (`visited` fehlt an den meisten Orten); er braucht eine eigene Ableitung aus gebuchten Ankünften, z. B. aus der Szenenhistorie, mit Test.“",
+     "beleg": "wf_c3a25cd3_fakten_gesamt.json Punkt 32 (falsch); Engine .289 known.js (visitEvents), world.js ~4443",
+     "schwere": "irrefuehrend"
+    },
+    {
+     "stelle": "Kapitel 0 Kurzfassung, Absatz „Visionen (Kapitel 4)“, Satzanfang „Die Erzählung wird zur Stimme“ (Zeile 43)",
+     "zitat": "Man liest die Prosa, weil sie das Spiel lebendig macht, nicht um herauszufinden, was passiert ist.",
+     "problem": "Die Aussage ist zu absolut. 4.5 nennt selbst Ausnahmen: Was erst der Weltabgleich bucht (Ankunft, neue Personen und Angebote), ist erst danach sichtbar. Ergebnisse von Suche, Jagd und Spurenlesen stehen nach ENT-446/443 nur in der Prosa. Ohne Einschränkung klingt das Ziel wie ein heutiger Zustand.",
+     "korrektur": "Ändern zu: „… meist nicht, um herauszufinden, was passiert ist; Ausnahme bleiben Ergebnisse, die nur erzählt werden (Suche, Spuren), und alles, was erst der Weltabgleich bucht.“",
+     "beleg": "Bericht 4.5 (Zeile 644 „Was erst der Weltabgleich bucht … zeigt die Bühne erst danach“); register.json ENT-446, ENT-443",
+     "schwere": "irrefuehrend"
+    },
+    {
+     "stelle": "4.4 Rahmen, Satzanfang „Mitte: Bühne und Lesespalte als festes Paar.“ (Zeile 595)",
+     "zitat": "Die Lesespalte ist der Fixstern: gleiche Position, gleiche Breite (60–75 Zeichen), gleicher Satz. Erprobt ist im Prototyp die Anordnung Bühne links, Lesespalte rechts in voller Höhe (X19).",
+     "problem": "Gleich bleibende Breite gilt im Prototyp nicht. Im Kampfmodus wird die Spalte von min(560px,54%) auf min(400px,38%) verengt. Erprobt ist nur die Anordnung. Das Fixstern-Versprechen „gleiche Breite“ hat der Prototyp nicht eingehalten.",
+     "korrektur": "Ergänzen: „Der Prototyp verengt die Spalte im Kampf (proto.css:173); konstante Breite ist Zielregel und noch nicht erprobt.“",
+     "beleg": "prototypen/css/proto.css:165 und :173",
+     "schwere": "irrefuehrend"
+    },
+    {
+     "stelle": "4.4 Rahmen, Satzanfang „Atmende Flügel (V1)“ (Zeile 597), und Tabelle „Bausteine“, Zeile „Kostüm als Laufbahn“ (Zeile 625)",
+     "zitat": "(beide Jury-Rollen) … – von beiden Jury-Rollen unter die besten Bausteine gewählt",
+     "problem": "Die Jury hat drei Rollen (Spieler, Architektur, Kunst). Alle drei Jury-JSONs führen das Kostüm unter beste_bausteine, und alle drei beschränken das Einklappen der Flügel auf den Kampf. „beide“ untertreibt das und widerspricht der Einleitung von 4.3 („Worin sich alle drei Rollen einig sind“).",
+     "korrektur": "„beide Jury-Rollen“ an beiden Stellen durch „alle drei Jury-Rollen“ ersetzen.",
+     "beleg": "wf_c3a25cd3_jury_spieler.json, jury_architektur.json, jury_art.json (beste_bausteine, kombination)",
+     "schwere": "widerspruch"
+    },
+    {
+     "stelle": "4.3, „Worin sich alle drei Rollen einig sind“, Punkte zu V3 und V2 (Zeilen 517–518)",
+     "zitat": "Von dort kommen „Nur was leuchtet, existiert“, der Listen-Zwilling, das Regiebuch mit Never-Liste und Alarics Kostüm … Ebenso der „billige Effekt“: Papiertheater-Fall, Zielchips per Klick.",
+     "problem": "Einigkeit ist hier überzeichnet. Die Kunst-Jury nennt weder Regiebuch/cueSheet noch Zielchips. Den Papiertheater-Fall nennt nur die Spieler-Jury, die Kunst-Jury erwähnt einen „Papierfall“ nur als Prototyp-Idee, und die Architektur-Jury nennt ihn nicht.",
+     "korrektur": "Einzelne Bausteine nach Rollen zuordnen, z. B. „Regiebuch: Architektur und Spieler; Papiertheater-Fall: Spieler-Jury“, oder unter „Einzelvoten“ statt „einig“ führen.",
+     "beleg": "wf_c3a25cd3_jury_art.json und jury_architektur.json (beste_bausteine, naechste_prototypen)",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "4.2, Tabelle, Spalte V1, Zeilen „Stärkste Idee“ und „Größte Schwäche“ (Zeilen 480–481)",
+     "zitat": "Flügel klappen im Kampf zu Leisten … Bühne hinkt der Prosa nach (User30: Median 17 s, 7–39 s)",
+     "problem": "V1 lässt die Flügel „in Kampf und Reise“ einklappen. Die Tabelle stellt V1 schon in der Fassung der Synthese dar (nur Kampf). Die 17 s (7–39 s) sind außerdem der Wert für die Extraktion von Ankünften, V1 meint aber Personen und Angebote. Der Gesamtmedian der Extraktion liegt bei 15,2 s (max. 51,6 s).",
+     "korrektur": "„Flügel klappen in Kampf und Reise zu Leisten (Synthese: nur Kampf)“. Bei der Zahl die Messgröße nennen: „Weltabgleich bei Ankünften Median 17 s; gesamt rund 15 s, bis 52 s“.",
+     "beleg": "wf_37303ff9_vision_hybrid-rahmen-buehne.json; wf_c3a25cd3_fakten_gesamt.json (Extraktionszeiten)",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "4.2, Tabelle V2 „Wo lebt die Erzählung?“ (Zeile 479) und V2-Absatz, Satzanfang „Geblättert wird darum nach Absätzen“ (Zeile 486)",
+     "zitat": "im Leseband über der Rampe … 4 Seiten bei 300 Wörtern, Mit eingeschaltetem Streaming füllte sich der Stapel schneller … Das ist das beste Argument für einen Kino-Modus",
+     "problem": "In V2 bildet die Oberkante des Lesebands die Rampe, das Band liegt also unter der Rampe bzw. vor der Bühne. Dazu ist der Satz an der Kommastelle gebrochen („Wörtern, Mit“), und unklar ist, worauf sich „Das“ bezieht.",
+     "korrektur": "„im Leseband an der Rampe (unterhalb der Bühne)“. Satz trennen: „… 4 Seiten bei 300 Wörtern. Mit eingeschaltetem Streaming …“. „Das“ ersetzen durch „Dass ohne Streaming der ganze Text auf einmal vorliegt, …“.",
+     "beleg": "wf_37303ff9_vision_erzaehlbuehne-vn.json (Layout Leseband/Rampe)",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "4.5, Satzanfang „Die Bühne spielt die Wartezeit, die Prosa erzählt das Wie.“ (Zeile 644)",
+     "zitat": "weil Streaming in deinem Profil aus ist (ENT-256). Diese Zeit füllt die Choreografie der Ergebnisse …: Treffer, Kauf, Rast, Aufbruch.",
+     "problem": "Eine HUD-Rast ist ein Systemfenster ohne Erzählung und ohne Modellaufruf. Dort gibt es keine 27 s Wartezeit, die zu füllen wäre (Faktenpunkte 7, 29, 33; der Bericht sagt in 4.6 selbst, dass Rast kein einheitlicher Zugtyp ist). ENT-256 ist außerdem nicht der Grund, dass Streaming aus ist: ENT-256 legt das Einschalten als Planungsrichtung fest. Ohne diesen Hinweis wirkt die Quellenangabe verdreht.",
+     "korrektur": "„Rast“ nur für den erzählten Rast-Zug nennen, z. B. „… Aufbruch und eine erzählte Rast“. Die Quelle umformulieren: „Streaming ist in deinem Profil aus; ENT-256 sieht das Einschalten vor.“",
+     "beleg": "wf_c3a25cd3_fakten_gesamt.json Punkte 7/29/33; Engine native_actions.js 148–161; register.json ENT-256",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "4.6, Zeile „Reise“, Spalte „später mit Mechanik“ (Zeile 658)",
+     "zitat": "keine festen Reisedauern (ENT-220), keine Entfernungsklassen (ENT-424, verworfen)",
+     "problem": "ENT-220 sagt „keine universellen Reisezeiten“. Feste Routenzeiten und die pauschalen 15/60 min bleiben nach ENT-424 bestehen. ENT-424 selbst ist festgelegt, nicht verworfen. Verworfen wurde nur die Claude-Empfehlung B (Entfernungsklassen).",
+     "korrektur": "„keine universellen Reisezeiten (ENT-220); Pauschale 15/60 min und feste Routenzeiten bleiben, keine neuen Entfernungsklassen (ENT-424, festgelegt)“.",
+     "beleg": "ideenregister/register.json ENT-220, ENT-424",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "4.3, Satzanfang „Faktenprüfung. Ein vierter Agent hat 45 …“ (Zeile 560), ebenso Kapitel 0 („45 Angaben der Entwürfe“)",
+     "zitat": "45 Zahlen- und Funktionsangaben aus den vier Entwürfen nachgeprüft",
+     "problem": "3 der 45 Punkte stammen nicht aus den Visionen: #18 (Aufgabe/Recherche), #43 (Prototyp-Befunde der Jury) und #45 (Aufgabenstellung). Außerdem nennt Faktenpunkt 34 auch für V4 ein nicht vorhandenes 4-h-Rast-Preset, 4.3 nennt nur V2.",
+     "korrektur": "„45 Angaben, 42 davon aus den vier Entwürfen“ oder „45 Angaben aus Entwürfen, Jury und Aufgabenstellung“. Beim 4-h-Preset „V2 und V4“ nennen.",
+     "beleg": "wf_c3a25cd3_fakten_gesamt.json, pruefungen #18, #34, #43, #45",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "4.5, Satzanfang „Die Erzählung wird zur Navigationsfläche.“ (Zeile 645)",
+     "zitat": "Namen, Orte und Gegenstände aus Spielerwissen werden zu Stichwort-Links (ST-MessageFormatter).",
+     "problem": "Der Masterplan §6.1 führt MessageFormatter als „Nicht genutzt und nicht geplant“. Der Bericht behandelt das erst in E9, ohne Verweis an dieser Stelle. So liest es sich wie ein vorhandener Weg.",
+     "korrektur": "Ergänzen: „(heute laut Masterplan §6.1 nicht genutzt und nicht geplant; Entscheidung E9)“.",
+     "beleg": "recherche/ UI-Masterplan, Zeile 241; Bericht Kapitel 8, E9",
+     "schwere": "klein"
+    }
+   ],
+   "geprueft": [
+    "Jury-Tabelle 4.3: alle Einzelwerte und Mittelwerte stimmen mit den drei Jury-JSONs überein (V1 Summe 25,17; V2 15,67; V3 22,83; V4 22,33), Fettungen korrekt",
+    "Hinweis zur früheren Jury-Runde (nur V1/V2 wegen abgeschnittener Eingabe) durch wf_37303ff9_jury_gesamt.json bestätigt",
+    "Faktenprüfung: 27 bestätigt / 13 teilweise / 5 falsch stimmt mit wf_c3a25cd3_fakten_gesamt.json überein",
+    "Als falsch markierte Zahlen werden nicht mehr als Tatsache geführt: „4–6 s“ ist in 4.3 als falsch gekennzeichnet; „ersten Token“ und „23,5“ stehen in Kapitel 4 nicht als Fakt",
+    "V4-Zählungen per eigenem Skript an chats.js nachgezählt: 31 Ankünfte und 32 Reisezeiten im Antwort-Record, 13 Kämpfe, davon 10 im selben Zug (Mehrzug: M41→45, 79→81, 93→95), 9 Aufstiege, 3 Rasten, 5 von 7 Angeboten",
+    "Medienzahlen 97/85/15/11, Median 27 s bis zur Erzählung, 15 s/17 s Extraktion, 49 s (E20), 10 von 13 (E25)",
+    "Phasenaussage: Ankunft bucht der Weltabgleich (world.js bookArrival), nur bookCoupledWay im Spielerzug (commands.js:649), korrekt dargestellt; kein ETA aus arrivalFloor behauptet",
+    "runtime.js Zeilen 1021, 1216, 1243, 1685–1690 verwalten extra.display_text (bestätigt); extra.avereth_action_input existiert (action_input.js)",
+    "native_actions.js 148–161: #rest mit panelUnlessOpen (Systemfenster oder erzählter Zug) bestätigt",
+    "combatLine-Export und views.mjs:52 (line) bestätigt; Target-Muster in people.js bestätigt",
+    "X5-Korrektur (Bild 02: LONG-Skelett jetzt klein und höher; Bild 04 Staffelung in kampf.js) bestätigt",
+    "Kanon §10 (keine Pflicht-Continues) und Hysterese ohne Pflichtklick in 4.4 vereinbar",
+    "Kostüm-Baustein auf ENT-278 (Gildenplakette, kein Machtrang-Abzeichen) korrekt beschränkt",
+    "Aufstiegszeile kennzeichnet den Konflikt mit ENT-40 korrekt",
+    "Prototyp-Code (kern.js, kampf.js, atlas.js, aufstieg.js, handel.js, erstellung.js, proto.css) und Bilder 01–17 gegen Tabelle 4.6 abgeglichen",
+    "Keine zweite Mechanik in der Synthese eingeführt; P03 korrekt als zurückgestellt (ENT-307/ENT-455) geführt"
+   ],
+   "fazit": "Die Zahlen in Kapitel 4 und der Kurzfassung sind belastbar. Jury-Tabelle, Faktenbilanz, die V4-Zählungen und die Engine-Zeilenverweise ließen sich alle nachprüfen. Die Schwächen liegen in der Synthese und in der Kennzeichnung von Gebautem gegenüber Zielbild. (1) Die Synthese öffnet der einstimmig verworfenen Bühnenkonvention eine Hintertür (Zeile 636). Sie übernimmt außerdem V3-Gesetz 2, das in V3 Beruf → Platz bedeutet, „für jede Variante“ und nennt es zusammen mit dem nicht gebauten Regiebuch „im Prototyp erprobt“. (2) Die Bühnenregie nimmt die Projektion als Eingabe (FP-01), statt Spielersicht-Modelle mit Invarianztest. (3) Die Spalte „heute möglich“ in 4.6 meldet für Reise, Aufstieg, Handel und Rast „ja, gebaut“, obwohl Schwellenzustand, Weg-Banner, Reisezettel, XP-Ring-Zeremonie, Kreide/Siegel und Gefährten im Prototyp fehlen. Die Aussage „keine Aufzeichnung mit Partykampf“ widerspricht 6.4 und den gebündelten Fixtures. (4) „Titelkarte nur beim Erstbesuch“ nennt keine Datenquelle, obwohl die Faktenprüfung visited dafür als ungeeignet eingestuft hat. Dazu kommen kleinere Ungenauigkeiten: „beide“ statt drei Jury-Rollen, ENT-424 falsch als „verworfen“ etikettiert, Rast in der 27-s-Choreografie, ENT-256 als vermeintlicher Grund für Streaming aus. Keine Zahl, die die Faktenprüfung als falsch markiert hat, steht noch als Tatsache im Text."
+  }
+ },
+ {
+  "key": "prototypen",
+  "v": {
+   "befunde": [
+    {
+     "stelle": "6.4 Tabelle, Zeilen „Kampf: Gegner, HP, Bänder …“ und „Kampfverlauf, Schaden, Sieg, Tod“; 9.5 Zeile „Lecksuche: verborgene Gegner, Stufen, Ränge“; 6.2 Bildunterschrift 05",
+     "zitat": "„Engine: `availableActions`, `validateActionSelection`, Kampfzustand gefiltert“ / „Stufe, Rang, Körper und Modell entfernt (X22)“ / „**05** Nach dem Zug: Kampfverlauf mit Rechenweg“",
+     "problem": "Der Kampfverlauf des Prototyps zeigt verdeckte Gegnerwerte. `views.mjs` gibt in `outcomeOf` `strikes[].steps` ungefiltert weiter (Zeile 153: `steps: x.steps || []`), und `kampf.js` Zeile 204 rendert sie als aufklappbaren „Rechenweg“. Die Schritte enthalten die Verteidigungs- und Angriffswerte der Gegner, nachgeprüft am Spielstand Runde 2 bzw. Gallery Warden: „MDEF 1: max(52.125-1,…)“, „Crude spear Raw = ATK 16“, „DEF 3“. Im Produkt zeigt `display.js` `recordLines` (Zeile 549ff.) nur Schaden und HP vorher→nachher. Die Schritte erscheinen dort nur über den ausdrücklichen Befehl `#audit` (`commands.js` Zeile 430). Damit verletzt der Prototyp genau die Spielersicht (FP-01), die 6.4 und 9.5 als gefiltert ausgeben. Die Lecksuche hat nur `combatView` geprüft, nicht `outcomeOf`.",
+     "korrektur": "In `outcomeOf` die `steps` entfernen oder auf Alarics eigene Werte beschränken (wie im Produkt nur Schaden und HP). Alternativ den Rechenweg ausdrücklich als Audit-Ansicht außerhalb der Spielersicht kennzeichnen. In 6.4 und 9.5 ergänzen: „Rechenweg (Gegner-DEF/MDEF/ATK) war bis zur Korrektur sichtbar“. Bildunterschrift 05 anpassen.",
+     "beleg": "werkzeuge/views.mjs:152–153; prototypen/js/kampf.js:204; Engine .289 src/display.js:549 („only Alaric's resources are shown; NPC costs stay in #combat / #audit“); src/commands.js:430 (`audit()` gibt `s.steps.join(' → ')` aus). Node-Lauf am Bundle: Strike-Schritte enthalten MDEF, DEF und ATK der Gegner.",
+     "schwere": "compliance"
+    },
+    {
+     "stelle": "5.2 X22, Spiegelpunkt „Nach der dritten Gegenprüfung:“",
+     "zitat": "„→ `views.mjs` filtert jetzt überall `scene.concealed` und volle Deckung, auch in der Zugleiste.“",
+     "problem": "Nicht überall. `peopleBook` in `views.mjs` setzt `present: (s.scene?.present||[]).includes(e.id)` ohne den `hiddenHere`-Filter, und `buecher.js` zeigt daraus den Marker „hier“ im Personenbuch. Eine bekannte, aber verborgene Person (concealed oder in voller Deckung) würde dort als anwesend markiert. `hiddenHere` wird nur in `situation.people` angewendet. Auch `situation.present` (`presentModel`) bleibt ungefiltert. Die UI liest daraus aktuell nur Boden und Merkmale, die Aussage „überall“ stimmt aber nicht.",
+     "korrektur": "Den `hiddenHere`-Filter auch in `peopleBook.present` anwenden und `situation.present` auf Boden und Merkmale beschränken. Oder den Satz einschränken: „filtert in Bühne, Personenspalte, Kampfvorbereitung und Zugleiste; das Personenbuch markiert ‚hier‘ noch ungefiltert“.",
+     "beleg": "werkzeuge/views.mjs (`peopleBook`: `present` aus `scene.present`, kein `hiddenHere`); prototypen/js/buecher.js (Tag „hier“ aus `p.present`).",
+     "schwere": "compliance"
+    },
+    {
+     "stelle": "5.2 X18; 6.5 „Bücher:“; 9.5 Zeile „Ladezeit, Faltung, Bücher“; 7.2 Tabelle Zeile „Chronik je Zug mit damaligem Wissen“",
+     "zitat": "„Charakter, Inventar, Chronik, Personen, Aufträge öffnen in je rund 260 ms (Bilder 18–22). Die Chronik braucht 520–615 ms …“ / „Bücher: rund 260 ms; Chronik 520–615 ms.“ / „Zwischenspeicher je Zug (heute 520–615 ms)“",
+     "problem": "Die Messwerte sind ein Artefakt des Messskripts. `klickpruefung.cjs` misst `const t0 = Date.now(); await p.keyboard.press(key); await p.waitForTimeout(250); r[k] = Date.now() - t0;`. In jedem Wert stecken also 250 ms feste Wartezeit. Eigene Messung in Chromium bis zur sichtbaren Buchanzeige ohne festes Warten: Charakter 2 ms, Inventar 2 ms, Personen 10 ms, Aufträge 1 ms, Chronik rund 307 ms. Die Klickprüfung selbst lieferte 264/261/547/260/256 ms, also Wartezeit plus echte Dauer. Die Aussage „Chronik zu langsam“ trifft zu, aber die Größenordnungen sind falsch.",
+     "korrektur": "„Charakter, Inventar, Personen und Aufträge öffnen in unter 15 ms, die Chronik in rund 300 ms, weil sie jeden Zug einzeln faltet.“ 6.5, 9.5 und 7.2 entsprechend anpassen. Im Messskript bis zum Erscheinen des Buch-Selektors messen (`waitForSelector`), nicht mit festem `waitForTimeout(250)`.",
+     "beleg": "werkzeuge/klickpruefung.cjs, Test „buecher“ (Zeitmessung inkl. `waitForTimeout(250)`); eigener Playwright-Lauf: 2/2/10/1/307 ms.",
+     "schwere": "faktisch_falsch"
+    },
+    {
+     "stelle": "9.5 Tabelle, erste Zeile",
+     "zitat": "„18 bedienbare Abläufe (Kampf, Fläche, Tod, Boss, Handel, Markt, Aufstieg, Klassenwahl, Rasten, Atlas, Dungeonkarte, Bücher, Auftrag, Varianten, 760 px, Erstellung)“",
+     "problem": "Widerspricht 6.5 („19 Abläufe in Playwright (Kampfbeginn, Haupt- plus Nebenaktion, …)“) und 9.1 („19 Abläufe“). `klickpruefung.cjs` enthält 19 Tests: kampfstart, neben, flaeche, tod, boss, handel, markt, aufstieg, eklasse, rast, rast2, atlas, atlas2, dungeonkarte, buecher, auftrag, varianten, schmal, erstellung. Der eigene Lauf ergab 19 ✓.",
+     "korrektur": "„19 bedienbare Abläufe (Kampfbeginn, Haupt- plus Nebenaktion, Fläche, Tod, Boss, Handel, Markt, Aufstieg, Klassenwahl, zwei Rasten, zwei Atlasreisen, Dungeonkarte, Bücher, Auftrag, Varianten, 760 px, Erstellung)“.",
+     "beleg": "werkzeuge/klickpruefung.cjs (19 Testblöcke); Lauf `node klickpruefung.cjs`: 19 ✓, ERRORS 0.",
+     "schwere": "widerspruch"
+    },
+    {
+     "stelle": "5.2 X5, Satz „Dieselbe Regel gilt jetzt auf der Ortsbühne:“; 9.5 Zeile „Bilder“",
+     "zitat": "„Dieselbe Regel gilt jetzt auf der Ortsbühne: Ein Gegner mit gebuchtem Band steht dort nach diesem Band in der Tiefe.“ / „… nach allen Korrekturen neu erstellt (zuletzt nach der Tiefenstaffelung im Band, X5)“",
+     "problem": "Die Ortsbühne setzt die Regel der Kampfbühne (vordere und hintere Reihe, hintere kleiner, Namensschild oben) nicht um. `kern.js` setzt `x = 34 + dep*17 + (i%2)*4`, `y = 14 + dep*6`, also gleiches y für das ganze Band und nur zwei x-Positionen. Die Figuren i und i+2 im selben Band stehen deckungsgleich übereinander. Außerdem werden nicht nur Gegner, sondern auch Gefährten nach Band gestellt. Nachgemessen in der Party-Fixture (Hybrid): Dann Weaver 24,45 %/20 % = Bandit C 24,45 %/20 %, Sera 26,06 %/20 % = Bandit B. Bild 23 zeigt genau diese überlappenden Namensschilder („D… Bandit C …r Bandit B“), und der Rasten-Hotspot liegt über den Figuren.",
+     "korrektur": "Auf der Ortsbühne dieselbe Staffelung wie in `kampf.js` `positions()` verwenden (vordere/hintere Reihe je Band) und Gefährten getrennt stellen. Bis dahin in X5 schreiben: „Auf der Ortsbühne steht ein Gegner mit Band nach diesem Band in der Tiefe; Gleichstand ist dort noch nicht aufgelöst (Bild 23).“",
+     "beleg": "prototypen/js/kern.js (Platzierung Ortsbühne); Playwright-Messung der Figurpositionen in der Party-Szene; bilder/23_variante_vn_untertitel.jpg.",
+     "schwere": "widerspruch"
+    },
+    {
+     "stelle": "5.2 X22, Spiegelpunkt „Ebenfalls nach der Gegenprüfung:“ (Gildenzeichen); 9.5 Zeile „Bilder“",
+     "zitat": "„Atlas, Legende und Kulisse zeigen jetzt eine vereinfachte Form genau dieses Zeichens.“ / „29 Aufnahmen, 0 Fehler, nach allen Korrekturen neu erstellt“",
+     "problem": "Bild 14 (Gildenhalle mit Reise-Zugphasen) zeigt noch das alte rote Banner ohne Gildenzeichen. Bild 01 derselben Halle zeigt das grüne Banner mit Schild-Emblem. Die Datei 14 stammt von 06:58, `figuren.js` (Gildenzeichen) wurde um 08:08 geändert. Auch die Bilder 13, 16 und 28 stammen von 06:58. Nicht alle Aufnahmen wurden also nach allen Korrekturen neu erstellt.",
+     "korrektur": "Bild 14 (und vorsorglich 13, 16, 28) mit dem aktuellen Stand neu rendern. Oder 9.5 einschränken: „Bilder 13, 14, 16, 28 stammen aus einem früheren Lauf; Bild 14 zeigt noch das alte Banner.“",
+     "beleg": "Ausschnitte bilder/14_zug_phasen_reise.jpg (rotes Banner) gegenüber bilder/01_szene_gildenhalle.jpg (grünes Banner mit Emblem); Dateizeiten Bilder 06:58, figuren.js 08:08.",
+     "schwere": "widerspruch"
+    },
+    {
+     "stelle": "6.5 „Modellaufrufe:“; 9.2 Absatz „Was ein Prototypzug tut:“; 9.5 Zeile „Modellaufrufe“",
+     "zitat": "„Modellaufrufe: 0. Der Prototyp ersetzt den Modellzugang durch eine Funktion, die jeden Aufruf ablehnt und protokolliert.“ / „… die jeden Aufruf ablehnt und zählt (Ergebnis: 0 Aufrufe)“ / „Zähler im Ersatz-Modellzugang | 0“",
+     "problem": "Die 0 gilt nur für die geprüften Abläufe. Die Personenkarte bietet „Einladen“ an (`#party invite <id>`). Dabei verlangt die Engine einen Modellaufruf: `V.runCommand('#party invite …')` liefert `models: ['party_decision']`, bucht nichts, und der Prototyp meldet „Dieser Zug bräuchte ein Modell (party_decision)“. Der Zähler steht danach auf 1. Ausgeführt wird kein Aufruf, aber „Zähler 0“ ist kein Prüfergebnis, und keine der 19 Klickprüfungen liest den Zähler aus.",
+     "korrektur": "„Ausgeführte Modellaufrufe: 0. Angefordert wird ein Modell z. B. beim Einladen (party_decision); der Ersatzzugang lehnt ab und meldet es.“ Den Zähler in der Klickprüfung tatsächlich auslesen oder die Zeile in 9.5 als ‚nicht automatisch geprüft‘ kennzeichnen.",
+     "beleg": "prototypen/js/kern.js (Einladen sendet `#party invite`); werkzeuge/views.mjs (`llm` schiebt `purpose` in `models` und wirft); Playwright-Lauf in der Party-Fixture: models ['party_decision'], Toast.",
+     "schwere": "irrefuehrend"
+    },
+    {
+     "stelle": "5.2 X10, erster Satz und „Nachtrag nach der Registersichtung“",
+     "zitat": "„Klick auf ein Ziel, „Aufbrechen“, optional „ungesehen bleiben“.“ / „Jetzt gilt der Haken wie im Produkt nur für den einen Aufbruch.“",
+     "problem": "Das Produkt beschriftet den Haken nicht so. `action_composer.js` (.289) zeigt „Leise gehen“ bzw. über `stealthOf` je nach Reichweite „Leise ankommen“ (scope destination) oder „Leise gehen“ (scope action), und zwar nur bei kind 'go' mit `d.stealth`. „Ungesehen bleiben“ verspricht ein Ergebnis (unentdeckt), das die Engine nicht zusagt. Gebucht wird nur ein Schleichversuch. Die Einmaligkeit des Hakens (`A.go` setzt `A.stealth = false`) stimmt mit dem Produkt überein, die Beschriftung nicht.",
+     "korrektur": "Den Haken mit dem Engine-Label aus `stealthOf` beschriften („Leise gehen“/„Leise ankommen“). In X10 schreiben: „optional ‚Leise gehen‘ (im Produkt je nach Reichweite ‚Leise ankommen‘)“.",
+     "beleg": "Engine .289 src/action_composer.js (Stealth-Checkbox, `stealthOf`); prototypen/js/atlas.js:142ff. (Label „ungesehen bleiben“).",
+     "schwere": "irrefuehrend"
+    },
+    {
+     "stelle": "5.2 X8, Satz „Jetzt steht dort „Reise · Pauschale 60 min“ …“; 6.2 Bild 11; 6.4 Zeile „Wege, Ziele, Atlas-Ortswissen, Dungeonkarte“",
+     "zitat": "„Jetzt steht dort „Reise · Pauschale 60 min“ mit dem Hinweis, dass es keine Distanz und keine Ankunftszeit ist.“",
+     "problem": "Der Hinweis steht nur im Infokasten. Auf der Karte trägt jeder bekannte Ort ohne Hinweis die Unterzeile „nah“ oder „Reise“ (`atlas.js` Zeile 83: `p.base_min <= 15 ? 'nah' : 'Reise'`, sichtbar in Bild 11). Das ist eine Ableitung der Oberfläche aus `arrivalFloor`, kein Engine-Label, und liest sich als Entfernungsangabe vor jedem Aufbruch. 6.4 führt sie als Engine-Wissen.",
+     "korrektur": "Die Unterzeile an den Knoten entfernen oder neutral beschriften („Pauschale 15 min · gleiche Siedlung/Gebiet“). In 6.4 eine Zeile ergänzen: „Einstufung nah/Reise | UI-Ableitung aus `arrivalFloor` (≤ 15 min), keine Distanz“.",
+     "beleg": "prototypen/js/atlas.js:83 und 131; werkzeuge/views.mjs (`base_min: arrivalFloor(...)`); bilder/11_atlas_reich_ziel.jpg (Knoten mit „nah“).",
+     "schwere": "irrefuehrend"
+    },
+    {
+     "stelle": "6.4 Tabelle „Was echt ist und was Demo“",
+     "zitat": "„Kampfverlauf, Schaden, Sieg, Tod | Engine: `outcome.recorded`“ / „Erzählung und Weltabgleich bei gleicher Wahl | Aufzeichnung User30“",
+     "problem": "Mehreres, was die Tabelle (stillschweigend) der Engine zuordnet, leitet die Oberfläche selbst ab. (1) „SIEG“ gegenüber „KAMPF VORBEI“: `kampf.js` Zeile 346 setzt `won = records.some(r => r.strikes.some(t => t.defeated))`. Jeder Besiegte im letzten Zug zählt, auch ein gefallener Gefährte bei anschließender Flucht oder Einigung. Das Kampfende-Ergebnis der Engine (`defeated`, `pc_escaped`, `reason`) wird nicht gelesen. (2) Staffelung der Figuren im Band, Choreografiewege und Hotspot-Lage sind Inszenierung. (3) „nah/Reise“ im Atlas (siehe oben). (4) Die Wiedergabe bei gleicher Wahl gilt auch für die beiden Fixtures, nicht nur für User30.",
+     "korrektur": "Zeilen ergänzen: „Sieg-/Kampf-vorbei-Banner | UI-Ableitung (ein Besiegter im letzten Zug)“ oder es auf das Kampfende-Ergebnis der Engine umstellen. „Figurenstaffelung, Bewegungswege, Hotspot-Lage | Demo“. Die Zeile „gleiche Wahl“ zu „Aufzeichnung (User30 bzw. Fixture)“ ändern.",
+     "beleg": "prototypen/js/kampf.js:337–351; prototypen/js/kern.js (`sameAsRecorded`/`followRecording`, SCENES party/eklasse); Engine src/display.js `endLines` (defeated/escaped/reason).",
+     "schwere": "irrefuehrend"
+    },
+    {
+     "stelle": "6.5 „Automatische Klickprüfung:“; 9.5 erste Zeile, Spalte Ergebnis",
+     "zitat": "„Alle bestanden, 0 Konsolenfehler.“ / „alle bestanden, 0 Konsolenfehler“",
+     "problem": "Nur 3 der 19 Tests (neben, boss, atlas2) werfen bei Abweichung einen Fehler. Die übrigen 16 protokollieren nur Werte und „bestehen“ immer, solange kein Skriptfehler auftritt. Die Werte stimmen im eigenen Lauf zwar (z. B. rast 790 min, HP 23→100; handel Gold 178; eklasse class.evolved), „bestanden“ bedeutet aber für die meisten Abläufe nur „ohne Absturz durchgelaufen“.",
+     "korrektur": "„19 Abläufe ohne Absturz und ohne Konsolenfehler; 3 davon mit harten Prüfungen (Nebenaktion, Boss, zweite Atlasreise), die übrigen protokollieren ihre Werte zur Sichtprüfung.“ Besser: für jeden Ablauf eine Erwartung einbauen.",
+     "beleg": "werkzeuge/klickpruefung.cjs (`throw` nur in neben, boss, atlas2).",
+     "schwere": "irrefuehrend"
+    },
+    {
+     "stelle": "9.5 Zeile „Lecksuche: interne Kennungen im sichtbaren Text“",
+     "zitat": "„keine Roh-IDs sichtbar (nach Korrektur im Inventar, X22)“",
+     "problem": "Zwei Ausnahmen sind sichtbar. (1) „Ansprechen“ schreibt den Entwurf „I speak to … (Target: label, id.)“ mit roher ID ins Eingabefeld (`kern.js` Zeile 221). Das ist produktgleich (`people.js` Zeile 54) und dort für den Planer gewollt, aber sichtbarer Text. (2) Der Textbeleg-Chip zeigt den internen Feldnamen „evidence.ranges der Buchung“ (`handel.js` Zeile 139, in Bild 10 als „EVIDENCE.RANGES DER BUCHUNG“ zu sehen).",
+     "korrektur": "„keine Roh-IDs in Bühne, Büchern und Handel; Ausnahme: der Ansprechen-Entwurf enthält wie im Produkt ‚(Target: label, id.)‘.“ Den Chip in „Textbeleg der Buchung“ umbenennen.",
+     "beleg": "prototypen/js/kern.js:221; Engine src/ui/model/people.js:52–60; prototypen/js/handel.js:139; bilder/10_handel_markt_textbeleg.jpg.",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "6.5 „Faltung:“; 5.2 X1 Satz „Bis zur Bedienbarkeit vergehen …“; 9.5 Zeile „Ladezeit, Faltung, Bücher“",
+     "zitat": "„Faltung: 8–35 ms je Spielstand (13 bis 199 Nachrichten).“ / „die Faltung eines Spielstands mit 199 Nachrichten dauert 20–35 ms“",
+     "problem": "Die eigenen Aufnahmen zeigen andere Werte: 3 ms bei 13 Nachrichten (Bild 01/14), 7 ms bei 59 und 37 ms bei 193 Nachrichten (Bild 10). Außerdem misst `AV.foldMs` die Faltung zusammen mit `V.situation`, also nicht die Faltung allein. Das Messskript, auf das 9.5 verweist, liegt nicht im Begleitordner.",
+     "korrektur": "„Faltung samt Lagemodell: etwa 3–40 ms je Spielstand (13 bis 199 Nachrichten), schwankend je Lauf.“ Das Messskript beilegen oder auf `klickpruefung.cjs` und die Statusanzeige als Quelle verweisen.",
+     "beleg": "prototypen/js/kern.js (`AV.foldMs` umfasst foldChat und `V.situation`); Anzeigen in bilder/01, bilder/10; werkzeuge/ enthält kein Messskript.",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "9.5 Zeile „Schreibzugriffe“; 6.1 Satz „Alles läuft lokal, ohne Modellaufruf, ohne Speichern:“",
+     "zitat": "„Prototyp hat keinen Speicherpfad | nichts wird gespeichert; Neuladen setzt zurück“",
+     "problem": "Spielstände werden tatsächlich nicht gespeichert. Die Designschalter schreibt `kern.js` aber per `localStorage.setItem('avereth-proto-settings', …)` dauerhaft weg, und Neuladen setzt sie nicht zurück.",
+     "korrektur": "„Kein Spielstand wird gespeichert; nur die Designeinstellungen (Layout, Erzählform) liegen im localStorage des Browsers.“",
+     "beleg": "prototypen/js/kern.js (`localStorage.setItem('avereth-proto-settings', …)`); grep über prototypen/: einziger Speicherzugriff.",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "6.2 Bildunterschrift 05; 5.2 X12 Satz „Im Gasthaus: nur das Zimmer, Menge 1 →“",
+     "zitat": "„**05** Nach dem Zug: Kampfverlauf mit Rechenweg“ / „… for 15 gold in total.“ → Münzen −15 (Bild 09)“",
+     "problem": "In Bild 05 ist kein Rechenweg zu sehen, der Kampfverlauf ist abgeschnitten (der eingeklappte „▸ Rechenweg“ erscheint erst in Bild 08). Bild 09 zeigt den Stand vor dem Kauf (Gold 193). Die Abbuchung −15 ist dort nicht zu sehen. Die Klickprüfung bestätigt den Kauf (Gold 178), aber nicht das Bild.",
+     "korrektur": "Bildunterschrift 05: „Nach dem Zug: Kampfverlauf“. X12: „→ Münzen −15 (Klickprüfung; Bild 09 zeigt die Mengenwahl vor dem Kauf)“. Oder Bild 09 nach dem Kauf neu aufnehmen.",
+     "beleg": "bilder/05_kampf_zugergebnis.jpg, bilder/08_kampf_gefallen.jpg, bilder/09_handel_gasthaus_menge.jpg (Gold 193); Klickprüfung handel: Gold 178.",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "5.2 X20",
+     "zitat": "„Mit Reitern für Charakter, Szene und Seite funktioniert der Rahmen, aber die Bühne wird eng (Bild 27).“",
+     "problem": "Bild 27 zeigt nur zwei Reiter („Held“, „Szene“), keinen dritten für die Seite. Zudem überdeckt dort der Rasten-Hotspot den Innkeeper.",
+     "korrektur": "„Mit zwei Reitern (Held, Szene) funktioniert der Rahmen, aber die Bühne wird eng; Hotspots überlagern Figuren (Bild 27).“",
+     "beleg": "bilder/27_*.jpg (1520×1640).",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "9.1 Zeile `bilder/`; 9.5 Zeile „Bilder“",
+     "zitat": "„29 Aufnahmen aus den Prototypen (1920 px)“ / „Renderlauf (deviceScaleFactor 2)“",
+     "problem": "28 Aufnahmen sind 1920×1080, Bild 27 (760-px-Ansicht) ist 1520×1640. Das Render- und Messskript, auf das 9.5 verweist, liegt nicht im Begleitordner (werkzeuge/ enthält nur build_prototyp.mjs, engine_entry.template.mjs, klickpruefung.cjs, views.mjs), sodass die Aufnahmen nicht nachgebaut werden können.",
+     "korrektur": "„29 Aufnahmen (1920 px breit, Bild 27 als 760-px-Ansicht 1520 px)“. Das Renderskript beilegen oder in 9.5 schreiben, dass es nicht beiliegt.",
+     "beleg": "Bildmaße aller 29 Dateien; Verzeichnisliste werkzeuge/.",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "9.5 Zeile „Bericht und Register“ und Berichtsende (Zeile 1119)",
+     "zitat": "„siehe Kapitel 2.7 und 9.6“ / „@@PRUEFUNG_BERICHT@@“",
+     "problem": "Ein Kapitel 9.6 gibt es nicht, der Bericht endet mit 9.5. In der letzten Zeile steht ein nicht ersetzter Platzhalter.",
+     "korrektur": "Das Prüfprotokoll des Berichts als 9.6 einfügen (es ersetzt den Platzhalter) oder den Verweis auf „Kapitel 2.7“ kürzen und den Platzhalter löschen.",
+     "beleg": "Überschriftenliste: letzte Überschrift „### 9.5 Prüfprotokoll der Prototypen“ (Zeile 1105); Zeile 1119 `@@PRUEFUNG_BERICHT@@`.",
+     "schwere": "faktisch_falsch"
+    },
+    {
+     "stelle": "6.1 Tabelle, Spalte „Herkunft (Chat bis Nachricht)“, gegenüber 9.2 Spiegelpunkt „User30:“",
+     "zitat": "„Endstand | User30, bis Nachricht 199“ / „Hart & Hide I/II | User30, bis Nachricht 193 bzw. 197“ gegenüber „Nachrichten 0–198 … bis Nachricht 198“",
+     "problem": "6.1 nennt exklusive Endindizes aus `SCENES` (Nachricht 199 gibt es nicht, der Chat endet bei Index 198). 9.2 und 3.x zählen inklusiv. Bei Hart & Hide II ist das inhaltlich relevant: Der Spielstand endet vor Nachricht 197, also genau vor der in X13 besprochenen Eingabe „deal … accept 39 gold“.",
+     "korrektur": "Spalte umbenennen in „Chat, erste n Nachrichten“ oder inklusiv angeben: „bis einschließlich Nachricht 12 / 40 / … / 192 bzw. 196 / 198“.",
+     "beleg": "prototypen/js/kern.js SCENES (Endindex exklusiv: 13, 41, 43, 47, 59, 65, 89, 95, 107, 193, 197, null); chats.js user30 mit 199 Nachrichten (0–198).",
+     "schwere": "klein"
+    }
+   ],
+   "geprueft": [
+    "Klickprüfung ausgeführt (NODE_PATH=$(npm root -g) node klickpruefung.cjs): 19/19 ✓, 0 Konsolenfehler; Werte je Ablauf mit den Behauptungen in X5–X18 abgeglichen (neben: sidestep + Basic Attack; boss: Stufe 7; handel: Gold 178; markt: ‚the bid does not bind‘; aufstieg: MP +32, MDEF +1; eklasse: class.evolved/decision.closed; rast: 790 min, HP 23→100; atlas2: turn.begun … outcome.recorded, Ort unverändert, Stealth danach false)",
+    "Code der Klickprüfung gelesen: Anzahl der Tests (19), Assertions (nur neben, boss, atlas2), Zeitmessung der Bücher (inkl. waitForTimeout(250)), Viewport 1600×900",
+    "Neu gebuchte Züge über das Engine-Bundle in Node (nicht nur Wiedergabe der Aufzeichnung): Runde 2 Ausweichen/Fliehen/Zurückweichen/Vorrücken → Tod; #rest until dawn → 790 min, HP 23→100; Flame Lance auf den Gallery Warden → Stufe 7 und gleiche Beute; #assign → leere turnChanges; calm im Kampf false; Erstellung: 3 Klassen × 6 Startskills, Wahl 2, Name fest",
+    "Handel: Gasthaus-Position l3 (bedingt) von tradeDraft abgelehnt; Fibel ‚Gesamtpreis 80 gold übersteigt dein Guthaben.‘; Markt 193: 37 Gold (bid, unverifiziert), 197: 42 Gold (conditional); Nachricht 197 ‚deal … 39 gold‘ abgelehnt, Chronik ‚Verkauf nicht erfolgt‘ (X13 bestätigt)",
+    "User30-Daten: 199 Nachrichten (0–198), 99 Spielerzüge, Stufe 11 Rang F; gemischtsprachige Stellen 21/25/85/87/91; 14 Szenen in SCENES; Fixtures party (41) und charakter (83)",
+    "Compliance Netz: grep über prototypen/ (js, html, css, Engine-Bundle) auf fetch, XHR, WebSocket, externe URLs → nur SVG-xmlns; Playwright-Lauf ohne Nicht-file-Requests",
+    "Compliance Modell: Ersatz-llm in views.mjs (protokolliert und wirft); Einladen fordert party_decision an",
+    "Compliance Speicher: einziger Speicherzugriff localStorage 'avereth-proto-settings' (Designschalter), keine Spielstände",
+    "Compliance Wissen in views.mjs: combatView (hiddenFoe-Filter, keine Stufe/Rang/Körper/Modell), knownRole (strenge Regel), knownPlace im Atlas, hiddenHere nur in situation.people, peopleBook.present ungefiltert, outcomeOf gibt strikes.steps mit Gegnerwerten weiter; kein claim.truth und kein rng-Seed in den Ansichtsmodellen gefunden",
+    "Produktvergleich Engine .289 (Commit 9bef629d): display.js recordLines (keine steps, NPC-Kosten nur #combat/#audit), commands.js audit(); action_composer.js Rastauswahl (30/60/120/Tagesanbruch/Morgen + Eigene Dauer 1–1440; Prototyp bietet die fünf Voreinstellungen ohne Eigene Dauer, wie im Bericht angegeben), Stealth-Checkbox ‚Leise gehen‘/‚Leise ankommen‘ über stealthOf; people.js ‚(Target: label, id.)‘; v4/arrival.js arrivalFloor 15/60/0 und Halt mit halber Pauschale (FP-02 bestätigt)",
+    "Reiseanzeige vor dem Weltabgleich: Atlas behauptet keine Ankunft und keine Reisezeit (Toast ‚Ankunft … bucht erst der Weltabgleich‘, Ort unverändert, Infokasten ‚keine Reisedauer, keine Ankunftszeit‘); einzige distanzartige Aussage ist die Knoten-Unterzeile nah/Reise",
+    "Playwright-Eigenmessungen: bootMs 53–112 ms, performance.now bei Bedienbarkeit 183–258 ms (deckt ‚rund 200–230 ms‘ grob); echte Buchöffnung 2/2/10/1/307 ms; Figurpositionen der Ortsbühne in der Party-Fixture (Hybrid und VN)",
+    "Bildprüfung: alle 29 Dateien gezählt und vermessen (28 × 1920×1080, Bild 27 1520×1640); Bilder 01–11, 13–21, 23–28 gegen die Bildunterschriften in 6.2 und die Verweise in Kapitel 5 gesehen; Ausschnitt Bild 14 gegenüber Bild 01 (Banner); Dateizeiten der Bilder gegen die Änderungszeiten der JS-Dateien",
+    "Kampf-UI: Banner ohne Pflichtklick (pointer-events:none, verschwindet nach 9 s), Klammerhinweise als zweite Zeile, Fluchttaste bevorzugt den Schlüssel 'flee', Nebenaktionen als kind 'phase' – wie in X7/X22 beschrieben",
+    "Anhang 9.1 gegen den Inhalt des Begleitordners (Dateien vorhanden; Render- und Messskript fehlen), 9.2 (Bauprüfung der gekürzten Chats in build_prototyp.mjs), 9.5 Zeile für Zeile"
+   ],
+   "fazit": "Die Experimentaussagen in Kapitel 5 halten fachlich weitgehend. Fast jede Buchungsbehauptung ließ sich mit frisch gebuchten Engine-Zügen bestätigen, nicht nur über die Wiedergabe der Aufzeichnung: Tod in Runde 2, Bosssieg mit Stufe 7, 790 min Rast, MP +32/MDEF +1, Ablehnungen im Handel, Klassenwahl, Atlas-Aufbruch ohne Ortswechsel und der Widerspruch in Nachricht 197. Netzzugriffe, ausgeführte Modellaufrufe und gespeicherte Spielstände gibt es nicht. Ernst sind drei Punkte. Erstens ein Spielersicht-Leck im Prototyp selbst: Der aufklappbare „Rechenweg“ zeigt DEF, MDEF und ATK der Gegner, die das Produkt nur über #audit herausgibt. 6.4 und 9.5 erklären den Kampfzustand trotzdem für gefiltert. Zweitens filtert das Personenbuch „hier“ entgegen X22 nicht nach concealed. Drittens sind die Buchzeiten (260 ms, Chronik 520–615 ms) ein Messartefakt: Jeder Wert enthält 250 ms feste Wartezeit. Dazu kommen innere Widersprüche: 18 gegenüber 19 Abläufen, die angeblich gelöste Tiefenstaffelung auf der Ortsbühne (Figuren stehen deckungsgleich, Bild 23) und Bild 14 mit dem alten Banner trotz „nach allen Korrekturen neu erstellt“. Weniger schwer: Die Tabelle „echt gegen Demo“ ordnet UI-Ableitungen (Sieg-Banner, nah/Reise, Figurenstaffelung) stillschweigend der Engine zu, der Stealth-Haken weicht von der Produktbeschriftung ab, „Modellaufrufe 0“ ist nicht gemessen, und es gibt einen offenen Verweis auf 9.6 samt Platzhalter am Berichtsende. Rastvoreinstellungen, Einmal-Stealth und der Verzicht auf Ankunfts-, Reisezeit- und Distanzangaben vor dem Weltabgleich entsprechen dem Produkt. Ausnahme ist die Knoten-Unterzeile „nah/Reise“."
+  }
+ },
+ {
+  "key": "register",
+  "v": {
+   "befunde": [
+    {
+     "stelle": "Kapitel 2.8, Absatz 1, Satz „Deshalb haben sechs Sichtungsagenten die übrigen 405 in Stapeln von 67 bis 68 gelesen.“",
+     "zitat": "Deshalb haben sechs Sichtungsagenten die übrigen 405 in Stapeln von 67 bis 68 gelesen.",
+     "problem": "Die Stapelgröße stimmt nicht. Die Sichtungsdateien enthalten fünf Stapel mit je 68 Entscheidungen und einen mit 65 (5 × 68 + 65 = 405). Einen Stapel mit 67 gibt es nicht.",
+     "korrektur": "„… in sechs Stapeln (fünfmal 68, einmal 65) gelesen.“",
+     "beleg": "daten/register_neubewertung.json, Sichtungsteil: Stapelgrößen 68, 68, 68, 68, 68, 65; ebenso die Rohdateien wf_37913d8f_sichten_batch1…6.json.",
+     "schwere": "faktisch_falsch"
+    },
+    {
+     "stelle": "Kapitel 2.8, Absatz „Konflikte mit Bericht und Prototyp.“, Satz „Zwei davon haben die Prüfer widerlegt …“ und „Die übrigen 21 sind behoben …“",
+     "zitat": "Zwei davon haben die Prüfer widerlegt: K-B3-01 (…); ENT-446 (…). … Die übrigen 21 sind behoben, im Bericht oder im Prototyp (ENT-19, ENT-24, …, N-B56-05).",
+     "problem": "Die Zählung widerspricht der eigenen Tabelle 9.1 in REGISTER_NEUBEWERTUNG.md. Dort steht bei sechs Konflikten das Prüferurteil „widerlegt“ (ENT-39, K-B3-01, K-B5-01, K-B5-02, ENT-455, ENT-446) und bei ENT-278 „unklar“. Vier dieser „widerlegt“-Urteile bedeuten nur, dass die Stelle zum Prüfzeitpunkt schon behoben war. Der Text vermischt also „widerlegt“ und „behoben“. Außerdem nennt die Klammer nur 20 IDs für „21“ Konflikte, weil ENT-278 zweimal gemeldet wurde (Sichtung und Prüfer). Das sagt der Text nicht.",
+     "korrektur": "Nach Prüferurteil aufschlüsseln: „23 Meldungen (12 aus der Sichtung, 11 von den Prüfern), 20 verschiedene Stellen. Davon widerlegt: K-B3-01 und ENT-446. Vier weitere (ENT-39, K-B5-01, K-B5-02, ENT-455) hat der Prüfer als schon behoben bestätigt. Bei ENT-278 war das Urteil unklar, die Stelle ist inzwischen geändert. Die übrigen sind behoben.“ Den Hinweis auf die doppelte ENT-278-Meldung ergänzen.",
+     "beleg": "REGISTER_NEUBEWERTUNG.md §9.1 (Prüferurteile); daten/register_neubewertung.json: 23 Konflikte (12 Sichtung, 11 Prüfer); wf_37913d8f_pruefen_batch*.json: Konfliktverdikte 3+2+7, neue Konflikte 4+2+5.",
+     "schwere": "widerspruch"
+    },
+    {
+     "stelle": "Kapitel 2.8, Liste „Im Prototyp:“, Satzanfang „ein Schleichhaken, der nach dem Aufbruch gesetzt blieb (ENT-39)“, und die Behoben-Liste mit N-B56-03",
+     "zitat": "Die übrigen 21 sind behoben, im Bericht oder im Prototyp (… ENT-39 … N-B56-03 …)",
+     "problem": "Zwei der als behoben gemeldeten Stellen sind nur teilweise behoben. (1) ENT-39: A.open (prototypen/js/atlas.js:12–19) setzt A.stealth nicht zurück. Ein Szenario: Ort wählen, „ungesehen bleiben“ anhaken, Atlas schließen ohne aufzubrechen, mit M wieder öffnen und in „Wege von hier“ einen Weg anklicken. Die Zeilen dort zeigen kein Häkchen (Zeile 139: Checkbox nur bei big), rufen aber A.go(o, A.stealth) auf (Zeile 135). Der Aufbruch läuft also verdeckt, ohne dass der Spieler es sieht. klickpruefung.cjs prüft nur das Zurücksetzen nach dem Aufbruch. (2) N-B56-03: Die Seitenleiste zeigt das volle Label. Die Hotbar (prototypen/js/kampf.js:214) zeigt bei Flucht-artigen Aktionen weiter nur label.split(' (')[0] oder ein festes „Flucht“ bzw. „Ausweichen“. Die Pflichthinweise der Engine in Klammern, etwa beim Return Stone (ENT-345), stehen nur noch im Tooltip.",
+     "korrektur": "Im Bericht „weitgehend behoben“ schreiben und die Restpfade nennen. Im Prototyp A.stealth = false in A.open setzen und den Hinweistext auch in der Hotbar sichtbar zeigen, etwa als zweite Zeile oder Kürzel mit sichtbarem Hinweis. In klickpruefung.cjs den Fall Schließen und Wiederöffnen ergänzen.",
+     "beleg": "prototypen/js/atlas.js:12–19, 94, 112–113, 135–136, 139, 144–146; prototypen/js/kampf.js:214; werkzeuge/klickpruefung.cjs:160–164; REGISTER_NEUBEWERTUNG.md Z. 1275 (N-B56-03).",
+     "schwere": "irrefuehrend"
+    },
+    {
+     "stelle": "Kapitel 2.8, letzter Absatz „Hinweis zur Registerpflege.“",
+     "zitat": "Bei ENT-450 und ENT-451 steht im Register „nicht umgesetzt“. `rules.json` in .289 enthält aber schon die User29-Werte … Der Status ist vermutlich veraltet.",
+     "problem": "Der Status ist nicht veraltet. Das Register vermerkt bei ENT-450/451 ausdrücklich „im Experimentstand .288 umgesetzt, nicht übernommen“. .289 ist der Experimentzweig experiment/287-architecture-simplification (9bef629d), kein Produktstand. Dass dort die Werte stehen (rules.json recovery: sta 50, travel_sta_pct 10, treatment_pct 30; Quelle „Prototype C only … Provisional values“), bestätigt den Registereintrag. Der Bericht legt eine Registerpflege nahe, wo keine nötig ist, und verwischt Experiment und Produkt.",
+     "korrektur": "„Bei ENT-450 und ENT-451 steht ‚nicht umgesetzt‘, mit dem Vermerk ‚im Experimentstand .288 umgesetzt, nicht übernommen‘. Das passt: Die Werte stehen nur im Experimentzweig .289 (Prototype C, vorläufige Werte), nicht im Produkt.“",
+     "beleg": "ideenregister/register.json ENT-450/ENT-451 (Feld seit/Umsetzungsstand); avereth-engine .289 content/rules.json „recovery“ mit src „Prototype C only … Provisional values, no balance“.",
+     "schwere": "irrefuehrend"
+    },
+    {
+     "stelle": "Kapitel 2.3, Absatz „Registerstände, die nicht mehr stimmen.“ mit den Beispielen UI-25, UI-26 und PARTY-02",
+     "zitat": "Die Prüfung hat mehrere Einträge gefunden, deren Status im Register hinter dem Code zurückliegt. Beispiele: - UI-25 … (`ambiguous_target`). - UI-26: Die Daten für den Rest der Gefahrenzeile liegen vor. - PARTY-02: Die Personenkarte hat seit E10 einen Knopf „Einladen“.",
+     "problem": "Keines der drei Beispiele belegt einen veralteten Status. PARTY-02: Der Prüfvermerk ergänzt nur die Einschränkung (Einladen nur außerhalb des Kampfes und nur bei partyControls-Angebot). Der Kern des Eintrags bleibt offen, die eigene Bewertung führt PARTY-02 als „unverändert relevant“. UI-25: Die eigene Bewertung sagt, das müsse noch geklärt werden. ambiguous_target ist eine Planner-Rückgabe, keine Zielknopf-Oberfläche. Ein Beleg wären eher targetChoices (hud.js:371), und auch die decken nur den Kampf ab. UI-26: Der Registerrest nennt Rangaufstieg, Begleiterrang und „F-Gegner halbe XP“. Eine „Gefahrenzeile“ kommt im Rest nicht vor, und laut Prüfvermerk fehlt dafür noch eine Studie. Die Überschrift behauptet also mehr, als die Belege tragen.",
+     "korrektur": "Überschrift ändern in „Einträge, deren Text der Code teilweise überholt hat“. Je Beispiel genau sagen, was überholt ist: PARTY-02 Teilaspekt Einladeknopf; UI-25 Kandidatenliste im Planner vorhanden, Oberfläche offen; UI-26 Begleiterrang in partyView vorhanden. Den Satz zur Gefahrenzeile streichen oder als neue Studie kennzeichnen.",
+     "beleg": "REGISTER_NEUBEWERTUNG.md §7 Prüfvermerke zu PARTY-02 (alte_einschraenkung) und UI-26 (phase1_ux: „Für Gefahrenzeile und Begleiterrang … als neue Studie zu führen“); register.json UI-26 rest; daten/register_neubewertung.json Kategorie PARTY-02 = unveraendert_relevant.",
+     "schwere": "irrefuehrend"
+    },
+    {
+     "stelle": "Kapitel 2.5, Satz „Klasse (d) ließe sich sofort angehen, ohne eine deiner Entscheidungen zu berühren.“ und Tabellenzeile (d)",
+     "zitat": "Klasse (d) ließe sich sofort angehen, ohne eine deiner Entscheidungen zu berühren.",
+     "problem": "Mindestens drei Wurzeln aus Klasse (d) hängen an Nutzerentscheidungen. (1) „verfallende Zahlungskarten“ ist HANDEL-17. Der Nutzer hat das in ENT-441 ausdrücklich zurückgestellt („Zahlungsformulierungen und Kartenverfall (HANDEL-17)“). (2) „Party und Personen nur als Reiter“: Laut der eigenen Wurzeltabelle (REGISTER_NEUBEWERTUNG.md §6) ist das „gemischt“, der Layoutteil hängt an D1. (3) „Erstellung als Systempanel“ ist dort an „bis F10 und E11 umgesetzt sind“ gebunden.",
+     "korrektur": "„Klasse (d) braucht keine Engine-Entscheidung. Teile davon berühren aber deine Planung: Kartenverfall (HANDEL-17) hast du in ENT-441 zurückgestellt, die Reiterform der Party hängt an D1, die Erstellung an F10/E11.“ Oder diese drei Wurzeln in Klasse (a) verschieben.",
+     "beleg": "register.json ENT-441 grund („Bewusst zurückgestellt: … Zahlungsformulierungen und Kartenverfall (HANDEL-17)“); REGISTER_NEUBEWERTUNG.md §6 Wurzeltabelle (Party/Personen nur als Reiter: „Gemischt … Layoutteil hängt an D1“; Erstellung: „Bis F10 und E11 umgesetzt sind“).",
+     "schwere": "widerspruch"
+    },
+    {
+     "stelle": "Kapitel 2.4, Ergänzungen des Kritikagenten, Satzanfang „Haltungsseite als datierte Zitatspur“",
+     "zitat": "**Haltungsseite als datierte Zitatspur** statt Beziehungsbalken (NPC-15, ENT-09, ENT-145).",
+     "problem": "Die Idee steht ohne Grenzvermerk und widerspricht verbindlichen Festlegungen. Die Leitplanke von NPC-15 lautet „Qualitative Notiz nie im Spieler-HUD“. ENT-25 (verworfen, Nutzer) schließt F9 b/c aus, also Anker und Haltung auf Personenkarten. Die Entscheidungsvorlage beschreibt F9c als „Haltung oder Beziehung … Beziehungssystem, das der Kanon ausschließt“. Die eigene Bewertung von NPC-15 sagt, eine Haltungs- oder Sympathieanzeige werde bewusst nicht verfolgt. Eine eigene „Haltungsseite“ ist genau diese Anzeige, nur in anderer Form.",
+     "korrektur": "Streichen oder klar als ausgeschlossen kennzeichnen: „Verträgt sich nicht mit NPC-15 (Leitplanke) und ENT-25 (F9c). Zulässig wäre höchstens eine Zitatspur gehörter Aussagen ohne Überschrift ‚Haltung‘ und ohne Verdichtung, und nur nach eigener Nutzerentscheidung.“ Eine passende E-Frage in Kapitel 8 ergänzen.",
+     "beleg": "register.json NPC-15 leitplanke; register.json ENT-25 (Layout B, F7c, F8b, F9 b/c); AVERETH_UI_ENTSCHEIDUNGSVORLAGE_OFFENE_FRAGEN.md F9 Option c; daten/register_neubewertung.json NPC-15 Bewertung.",
+     "schwere": "compliance"
+    },
+    {
+     "stelle": "Kapitel 4.4, Tabelle der Bausteine, Zeile „Billiger Effekt mit Wirkung: … Akt-Karte beim Tageswechsel“",
+     "zitat": "Billiger Effekt mit Wirkung: Besiegte klappen wie im Papiertheater um, Akt-Karte beim Tageswechsel",
+     "problem": "„Akt-Karte“ verträgt sich nicht mit der Grenze, die der Bericht selbst in 2.8 aus ENT-02 ableitet: „Hauptquest-Leiste, Kapitel- und Aktfolge …“ darf eine neue Oberfläche nicht zeigen. Die Prüfkorrektur zu ENT-02 verlangt ausdrücklich „nur Tag und Zeit, keine Akt-/Kapitelnummer“. In 4.4 fehlt dieser Grenzvermerk.",
+     "korrektur": "„Tageskarte beim Tageswechsel (nur Tag, Zeit und Ort, keine Akt- oder Kapitelnummer; ENT-02)“.",
+     "beleg": "Bericht Kapitel 2.8, Tabelle „Was eine neue Oberfläche nicht zeigen darf“, Zeile ENT-02/ENT-06; register.json ENT-02 (verworfen: „Geskriptete Kampagne, Pflicht-Hauptquest …“); Prüfkorrektur zu ENT-02 in wf_37913d8f_pruefen_batch*.json.",
+     "schwere": "compliance"
+    },
+    {
+     "stelle": "Kapitel 2.6, Satz „Neun Entscheidungen würde ich dir zur Neufassung vorlegen …“ im Vergleich zu Kapitel 8 (E13, E19, E21, E23)",
+     "zitat": "Neun Entscheidungen würde ich dir zur Neufassung vorlegen, **wenn** du dich für einen Spielrahmen entscheidest.",
+     "problem": "Kapitel 8 empfiehlt Änderungen an weiteren verbindlichen Festlegungen, die nicht unter den neun stehen. E19 empfiehlt einen rechten Flügel, der „bewusst doppelt zur Bühne“ ist, gegen Leitregel 3 („nichts doppelt“). 2.6 führt MP-L3 als „gilt sinngemäß“ mit „ein Ort je Fakt“. E21 empfiehlt, „auch das Weltpanel“ auszublenden, gegen ENT-72 (Nutzer: „Einzigartige Weltinformationen zugänglich halten“) und MP-F4, das 2.6 ausdrücklich unter „gilt sinngemäß“ zurückgestuft hat. E23 berührt ENT-385, E13 die Sperrregel. Wer nur 2.6 liest, unterschätzt, wie viele Festlegungen der Bericht ändern will.",
+     "korrektur": "In 2.6 einen Satz ergänzen: „Zusätzlich berühren die Empfehlungen zu E13, E19, E21 und E23 die Festlegungen Sperrregel, Leitregel 3, ENT-72/MP-F4 und ENT-385. Sie stehen nicht in dieser Tabelle, weil sie Detailfragen sind.“ Oder die Tabelle auf 13 Zeilen erweitern.",
+     "beleg": "Bericht Kapitel 8 Zeilen E13, E19 („bewusst doppelt zur Bühne“, Bindung „Leitregel ‚nichts doppelt‘“), E21 (Bindung „F4 und ENT-72“), E23 (ENT-385); register.json ENT-72 grund; Masterplan Leitregel 3.",
+     "schwere": "widerspruch"
+    },
+    {
+     "stelle": "Kapitel 2.7, Aufzählungspunkt „13 weitere Entscheidungen hat der Prüfer als UI-relevant genannt, die hier nicht einzeln bewertet sind …“",
+     "zitat": "**13 weitere Entscheidungen** hat der Prüfer als UI-relevant genannt, die hier nicht einzeln bewertet sind, darunter ENT-306, ENT-428, ENT-94 sowie MP-GPR1 und MP-GPR2.",
+     "problem": "Der Punkt ist durch 2.8 überholt. Elf der 13 genannten sind ENT-Entscheidungen und wurden in der Sichtung der 405 bewertet. Unbewertet bleiben nur MP-GPR1 und MP-GPR2. Das sind Masterplan-Grundsätze, die weder unter den 110 noch unter den 405 stehen. 2.8 erwähnt diese Lücke nicht. Die Aussage stellt die Prüfqualität falsch dar, in diesem Fall zu schlecht, und lässt den echten Rest unerwähnt.",
+     "korrektur": "„13 weitere Entscheidungen hat der Prüfer als UI-relevant genannt. Elf davon sind inzwischen in der Sichtung (2.8) bewertet. Offen bleiben MP-GPR1 und MP-GPR2.“",
+     "beleg": "REGISTER_NEUBEWERTUNG.md Z. 923 (Liste der 13); daten/register_neubewertung.json Sichtungsteil (enthält die elf ENT-IDs); Masterplan Z. 61–116 (GPR1–5).",
+     "schwere": "widerspruch"
+    },
+    {
+     "stelle": "Kapitel 8 (offene Entscheidungen) gegenüber Kapitel 4.4 „Revisionssprache …“ und Kapitel 2.4 „Todesbühne mit Rücksprung“",
+     "zitat": "**Todesbühne mit Rücksprung.** Sie bietet „letzten Zug anders erzählen“ oder den Abschluss der Kampagne.",
+     "problem": "Eine offene Entscheidung fehlt. UI-21 (Welt-Swipe-Semantik) steht im Register auf „zur Entscheidung“ durch den Nutzer. Der Bericht setzt die Antwort trotzdem voraus: Revisionssprache in 4.4 („Würfe bleiben, Erzählung und Weltabgleich neu“ gegen „Ab hier neu spielen“), Todesbühne in 2.4. Kapitel 8 hat keine Frage dazu. Dazu kommt ein Sachproblem: „letzten Zug anders erzählen“ behält die gebuchten Ereignisse, einschließlich des Todes. Als Ausweg aus dem Tod passt das nicht zu ENT-12.",
+     "korrektur": "Eine E-Frage ergänzen: „Welche Revisionssemantik gilt (UI-21): ‚letzte Antwort ersetzen‘, ‚anders erzählen‘ oder sichtbarer Rücksprung, und was davon bietet die Todesbühne an?“ Die Todesbühne bis dahin auf „Abschluss der Kampagne oder Revision nach deiner Entscheidung zu UI-21“ zurücknehmen.",
+     "beleg": "register.json UI-21: entscheidung.stand „zur Entscheidung“, durch „Nutzer“; Bericht Kapitel 8 (E1–E25) ohne UI-21-Frage; register.json ENT-12.",
+     "schwere": "irrefuehrend"
+    },
+    {
+     "stelle": "Kapitel 4.4, Spiegelstrich „Eine Bühnenregie als reine, getestete Funktion …“, Schlusssatz „Erstellung und Kampf erzwingen ihre Bühne …“, sowie Kapitel 8 E1",
+     "zitat": "Erstellung und Kampf erzwingen ihre Bühne, alles andere darf der Spieler anheften.",
+     "problem": "In 2.4 vermerkt der Bericht, dass der Bühnenautomat mit Masterplan §6.4 („nichts öffnet sich von selbst“) und ENT-71 kollidiert und E1 voraussetzt. In 4.4 fehlt dieser Vermerk, und E1 nennt in der Bindungsspalte nur D1/ENT-25. Wer E1 mit c) oder d) beantwortet, stimmt damit nicht erkennbar einer Aufhebung von §6.4 und ENT-71 zu. §6.4 ist auch nicht unter den bewerteten Entscheidungen, ENT-71 steht dort als „gilt sinngemäß“.",
+     "korrektur": "In E1 die Bindungsspalte um „Masterplan §6.4 (nichts öffnet sich von selbst), ENT-71“ ergänzen oder eine eigene Frage stellen. In 4.4 den Satz ergänzen: „setzt eine Neufassung von §6.4 und ENT-71 voraus (E1)“.",
+     "beleg": "Bericht Kapitel 2.4, Zeile „Bühnenmodus-Automat“ (Z. 217); Kapitel 8 E1 (Z. 993); Masterplan §6.4; register.json ENT-71 (festgelegt, gilt).",
+     "schwere": "irrefuehrend"
+    },
+    {
+     "stelle": "Kapitel 2.3, Satz „Das sind Kandidaten für eine Registerpflege, unabhängig von jeder neuen Oberfläche.“ gegenüber Kapitel 8 E14",
+     "zitat": "Das sind Kandidaten für eine Registerpflege, unabhängig von jeder neuen Oberfläche.",
+     "problem": "Das widerspricht E14 („Erst nach E1 und E2. Vorher würde sie Entscheidungen vorwegnehmen.“). Kapitel 8 hat außerdem keine Frage nach einer reinen Status- und Textpflege, die 2.3 und 2.7 nahelegen: veraltete Codebelege, die ⚠-Einträge, erneutes Lesen von TECH/PROZ von Hand, PLAN-06 und PROG-15/17/18. Eine offene Entscheidung fehlt also.",
+     "korrektur": "E14 in zwei Teile trennen: E14a „Reine Registerpflege (Status, Codebelege, ⚠-Einträge, TECH/PROZ von Hand) jetzt?“, unabhängig von E1/E2. E14b „Übernahme der Kategorien und fehlenden Ideen“ erst nach E1/E2.",
+     "beleg": "Bericht Z. 188 und Z. 1025 (E14); Kapitel 2.7 („Für eine Registerpflege sollte sie trotzdem noch einmal von Hand gelesen werden“).",
+     "schwere": "widerspruch"
+    },
+    {
+     "stelle": "Kapitel 4.4, Tabellenzeile „Rastplatz als Gedächtnisort: gemeinsame Momente glimmen als Funken“",
+     "zitat": "Rastplatz als Gedächtnisort: gemeinsame Momente glimmen als Funken",
+     "problem": "Die Grenze aus ENT-09 fehlt. Gezählte Momente oder Funken dürfen nicht zu einem sichtbaren Nähewert werden. Der Prototyp zeigt im Personenbuch bereits „N Momente“ (prototypen/js/buecher.js:102), also eine Zählung je Person. Mehr Funken sehen dann aus wie mehr Zuneigung.",
+     "korrektur": "Ergänzen: „Funken sind ungezählt und nicht pro Person summiert; keine Anzeige ‚N Momente‘ (ENT-09).“ Im Prototyp die Zählung durch eine ungezählte Liste ersetzen.",
+     "beleg": "register.json ENT-09 (verworfen: „Beziehungs-/Sympathiepunkte …“); Bericht 2.8 Grenzzeile „Beziehungs-, Sympathie- oder Loyalitätswerte, Herzen …“ (ENT-09, ENT-20, ENT-32); prototypen/js/buecher.js:102.",
+     "schwere": "compliance"
+    },
+    {
+     "stelle": "Kapitel 2.3, Satz „Gehörte Verabredungen (NPC-16) dürfen nur aus der Fadenansicht kommen …“ gegenüber Kapitel 2.4 „Gehörte Verabredungen von NPCs. Sie brauchen eine typisierte Hörquelle, die es nicht gibt.“ und 2.8 (ENT-56)",
+     "zitat": "**Gehörte Verabredungen von NPCs.** Sie brauchen eine typisierte Hörquelle, die es nicht gibt.",
+     "problem": "Der Bericht ist hier uneinheitlich. 2.3 stellt gehörte Verabredungen als heute aus #journal ableitbar dar, 2.8 als „erlaubt“. 2.4 sagt, die Mechanik dafür fehle.",
+     "korrektur": "Einheitlich formulieren: „Gehörte Verabredungen sind erlaubt (ENT-56), brauchen aber eine typisierte Hörquelle, die es heute nicht gibt. Bis dahin nur, was die Fadenansicht in #journal schon zeigt.“",
+     "beleg": "Bericht Z. 195, Z. 258, Z. 366.",
+     "schwere": "widerspruch"
+    },
+    {
+     "stelle": "Kapitel 2.3, Absatz „Was an Bedeutung gewinnt.“, Satz „Zehn WELT-Einträge zählen dazu …“",
+     "zitat": "Zehn WELT-Einträge zählen dazu, darunter Gerüchte (WELT-05) …",
+     "problem": "In der Kategorie gewinnt_bedeutung stehen elf WELT-Einträge, nicht zehn.",
+     "korrektur": "„Elf WELT-Einträge zählen dazu …“",
+     "beleg": "daten/register_neubewertung.json, Kategorie gewinnt_bedeutung (41 Einträge), davon 11 mit Präfix WELT-.",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "Kapitel 2.2, Tabellenzeile „automatisch erfüllt“",
+     "zitat": "Die Bewertungsagenten hatten zwei Einträge so eingestuft (UI-28 und HANDEL-02), dazu NPC-08 als Nebenkategorie. Die Prüfung hat alle drei zurückgestuft",
+     "problem": "Auch UI-22 trug automatisch_erfuellt als Nebenkategorie. Die Prüfkorrektur hat sie durch [\"ausserhalb_ui\",\"unveraendert_relevant\",\"einfacher_mit_neuer_ui\"] ersetzt. Es waren also vier Einträge, nicht drei.",
+     "korrektur": "„… dazu NPC-08 und UI-22 als Nebenkategorie. Die Prüfung hat alle vier zurückgestuft.“",
+     "beleg": "Rohdaten wf_b0fafe72 Bewertung UI-22 (nebenkategorien mit automatisch_erfuellt); REGISTER_NEUBEWERTUNG.md §7 Prüfvermerk ui-b UI-22 nebenkategorien.",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "Kapitel 9.5, Tabellenzeile „Bericht und Register“ und Zeile danach",
+     "zitat": "| Bericht und Register | adversarialer Prüf-Workflow | siehe Kapitel 2.7 und 9.6 |  …  @@PRUEFUNG_BERICHT@@",
+     "problem": "Einen Abschnitt 9.6 gibt es nicht, und der Platzhalter „@@PRUEFUNG_BERICHT@@“ steht unersetzt im Bericht. Damit fehlt genau der Nachweis, dass der Bericht selbst geprüft wurde. Das betrifft die Darstellung der Prüfqualität. Die Korrekturen nach der dritten Prüfrunde (Konflikte in 2.8) hat außerdem niemand unabhängig nachgeprüft. Der Bericht sagt das nicht.",
+     "korrektur": "Abschnitt 9.6 mit dem Prüfergebnis einfügen oder Verweis und Platzhalter entfernen. In 2.8 ergänzen: „Die Behebungen nach der Prüfung sind nicht erneut unabhängig geprüft.“",
+     "beleg": "Bericht Z. 1117 und Z. 1119; keine Überschrift „9.6“ im Bericht.",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "REGISTER_NEUBEWERTUNG.md §6, Wurzeltabelle, Zeile „Masterplan D1: nur Layout A (kein Seitenpanel, keine Breitenumschaltung, kein Vollbild)“",
+     "zitat": "**Masterplan D1: nur Layout A (kein Seitenpanel, keine Breitenumschaltung, kein Vollbild)**",
+     "problem": "„kein Vollbild“ steht nicht in Masterplan D1. D1 verbietet Seitenpanel und Breitenumschaltung, ein Vollbildverbot kommt dort nicht vor. Das verschärft eine Nutzerentscheidung über ihren Wortlaut hinaus und beeinflusst, wie E1 (Spielrahmen) wahrgenommen wird.",
+     "korrektur": "„kein Vollbild“ streichen oder als Folgerung kennzeichnen: „(Vollbild ist in D1 nicht genannt, folgt aber aus ‚nur Layout A‘)“.",
+     "beleg": "AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md Z. 43–60 (D1); REGISTER_NEUBEWERTUNG.md Z. 610.",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "Kapitel 2.1, Punkt 4 „Einarbeitung.“, Satz „Registerstatus und Titel stammen wörtlich aus register.json.“ in Verbindung mit REGISTER_NEUBEWERTUNG.md §4",
+     "zitat": "Registerstatus und Titel stammen wörtlich aus `register.json`.",
+     "problem": "Für die 205 Einträge stimmt das, geprüft wurden alle Titel, Status und Reste. In §4 der REGISTER_NEUBEWERTUNG.md sind aber 13 der 57 ENT-Titel umschrieben statt zitiert, etwa ENT-329, ENT-320, ENT-452 mit dem Zusatz „(nicht umgesetzt)“ und ENT-459. Wer den Satz auf die ganze Datei bezieht, wird getäuscht.",
+     "korrektur": "„Titel und Status der 205 Einträge stammen wörtlich aus register.json. Die Titel der historischen Entscheidungen in §4 sind teils gekürzt.“ Oder die 13 Titel wörtlich setzen.",
+     "beleg": "register.json ENT-Titel im Vergleich zu REGISTER_NEUBEWERTUNG.md §4 (13 Abweichungen, z. B. ENT-329, ENT-320, ENT-452, ENT-459).",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "Kapitel 2.6, Satz „Eine Entscheidung würde mit einer neuen Oberfläche gegenstandslos: MP-D7 … Sie ist mit E1 (.271) erledigt.“",
+     "zitat": "Sie ist mit E1 (.271) erledigt.",
+     "problem": "„E1“ bezeichnet hier die Masterplan-Etappe E1 (.271). Im selben Kapitel und in Kapitel 8 ist „E1“ die offene Frage nach dem Spielrahmen. Der Leser kann annehmen, MP-D7 sei durch die noch offene Frage E1 erledigt.",
+     "korrektur": "„Sie ist mit der Masterplan-Etappe E1 (.271) erledigt.“",
+     "beleg": "Bericht Z. 312 und Z. 993; Masterplan, Etappen E1 ff.",
+     "schwere": "klein"
+    }
+   ],
+   "geprueft": [
+    "Kategorienzahlen 41/22/7/1/11/88/35 und historische Bewertungen 61/36/9/3/1 gegen daten/register_neubewertung.json und REGISTER_NEUBEWERTUNG.md §1: stimmen",
+    "Prüfumfang 174 Korrekturen (121 eingearbeitet / 53 Vermerk) und Schweren 52/73/49: stimmen; 14 ⚠-Einträge, davon 12 TECH/PROZ: stimmt",
+    "Kürzung der ersten Prüfstufe (60.000 Zeichen, 45 Einträge zunächst ungeprüft, Nachprüfung in drei Stapeln) und MON-08 offen dargestellt: ehrlich (Bericht Z. 140, 322; REGISTER_NEUBEWERTUNG.md §7)",
+    "Sichtung 2.8: 405 Entscheidungen = 363/33/5/3/1 nach Art; 35 ja / 194 teilweise / 176 nein; 122/86/21; 31 UI-relevante verworfene oder ausgeschlossene: stimmen. Abweichende Rohwerte 36/187/182 sind durch Prüferkorrekturen erklärt. Stapelgrößen und Konfliktzählung sind fehlerhaft (siehe Befunde)",
+    "Rohdateien wf_37913d8f_sichten_batch1–6 und wf_37913d8f_pruefen_batch1–3: 42 Korrekturen (je 14), Konfliktverdikte 3+2+7, neue Konflikte 4+2+5, 23 Konflikte insgesamt",
+    "Konfliktbehebungen im Prototyp: ENT-455 (Bandversatz ±7,5, kampf.js:124–126), ENT-446 (kern.js:392), ENT-278 (Gildensymbol), N-B56-01/ENT-144 (views.mjs filtert Verborgene, strenge Rollenregel) behoben; ENT-39 und N-B56-03 nur teilweise",
+    "Alle 205 Einträge (Titel, Status, Rest) wörtlich gegen ideenregister/register.json, darüber hinaus 15 Stichproben im Detail: stimmen",
+    "Alle 229 Zeilen der Tabelle 9.2 (Art und Titel) gegen register.json: stimmen",
+    "Wortlaut D1, F3, F4, D7, §6.1 (UI-0), §6.3 (94–96 %, Tasten, Raum), §6.4 (nichts öffnet sich von selbst, 46 %), Leitregeln und GPR im Masterplan; K9-G im Kanon; ENT-25, ENT-40 (ersetzt, nur durch Nutzerentscheidung rückholbar), ENT-310, ENT-71, ENT-72, ENT-441, ENT-450/451, UI-21, NPC-15 im Register: Zitate in 2.5/2.6/Kapitel 8 korrekt, außer „kein Vollbild“ in §6",
+    "Fehlende Ideen 11/28/3/1 = 43, 77 Einschränkungen, 24 Wurzeln, 13 Kritikerideen, 9 zur Neufassung vorgeschlagene Entscheidungen, E1–E25 vollständig in Kapitel 8",
+    "Ursprüngliche Einstufung MP-D7/MP-F4/MP-6.3-RAUM als gegenstandslos und automatisch_erfuellt bei UI-28/HANDEL-02 in den Rohdaten wf_b0fafe72 bestätigt; zusätzlich UI-22 mit dieser Nebenkategorie",
+    "Prüfung, ob Registeränderung, Entscheidung oder Umsetzungsfreigabe suggeriert wird: register.json in git unverändert, Arbeitsbaum sauber; Bericht sagt mehrfach „bleibt verbindlich“, „Register bleibt unverändert“, E14 als offene Frage. Kein Verstoß gefunden",
+    "Zehn Grenzen aus verworfenen Entscheidungen gegen Bericht und Prototyp (ENT-43, ENT-19, ENT-28, ENT-09/20/32, ENT-05/29, ENT-01, ENT-23/36/42, ENT-41, ENT-02/06, ENT-12, ENT-388): keine Prozentwerte, Countdowns, Beziehungswerte, Sammelzahlknöpfe oder Händlerlager im Prototyp, kein Lagerfeuer ohne Merkmal (proto.css:321). Verstöße oder fehlende Grenzvermerke bei Akt-Karte (ENT-02), Haltungsseite (NPC-15/ENT-25) und Funken/„N Momente“ (ENT-09)",
+    "Codebelege der Engine .289 (hud.js:371 targetChoices, hub.js:143 Einladen, people.js:22/46, party.js:635, rules.json recovery) auf Existenz geprüft",
+    "Offene Entscheidungen, die der Bericht voraussetzt: UI-21, §6.4/ENT-71 im Bezug zu E1, Leitregel 3/ENT-72 (E19/E21), reine Registerpflege, MP-GPR1/2"
+   ],
+   "fazit": "Die Zahlen in Kapitel 2 und in REGISTER_NEUBEWERTUNG.md sind weitgehend belastbar. Kategorien, historische Bewertungen, Prüfumfang, ⚠-Markierungen und Sichtungsergebnis stimmen mit daten/register_neubewertung.json und den Rohdateien überein, ebenso alle Titel, Status und Reste der 205 Einträge. Das Register ist unverändert. Der Bericht stellt nichts als entschieden oder freigegeben dar. Die Kürzung der ersten Prüfstufe legt er offen. Schwächen liegen an vier Stellen. (1) Einzelne Zahlen und Zustände sind zu glatt dargestellt: Stapel „67 bis 68“ statt 5 × 68 + 65; „zwei widerlegt, 21 behoben“ statt der sechs „widerlegt“ und einem „unklar“ aus der eigenen Tabelle 9.1; ENT-39 und N-B56-03 sind nur teilweise behoben; ENT-450/451 heißen „vermutlich veraltet“, obwohl der Registerstatus zum Experimentzweig passt; die Beispiele unter „Registerstände, die nicht mehr stimmen“ tragen die Überschrift nicht. (2) Einige Ideen in 2.4 und 4.4 überschreiten verworfene Grenzen ohne Vermerk: Akt-Karte (ENT-02), Haltungsseite (NPC-15, ENT-25/F9c), Funken mit „N Momente“ (ENT-09). (3) Klasse (d) „ohne eine deiner Entscheidungen“ übersieht ENT-441/HANDEL-17 und die D1- und F10-Abhängigkeiten. Die „neun“ Neufassungen in 2.6 verschweigen weitere Eingriffe aus E19 und E21 (Leitregel 3, ENT-72/F4). (4) In Kapitel 8 fehlen offene Entscheidungen, die der Bericht voraussetzt: UI-21 (Swipe- und Revisionssemantik, Todesbühne), §6.4 und ENT-71 in E1, eine von E1/E2 unabhängige Registerpflege sowie MP-GPR1/2. Außerdem stehen in 9.5 ein offener Platzhalter und ein Verweis auf einen fehlenden Abschnitt 9.6. Keiner dieser Befunde verändert die Gesamtaussage der Neubewertung. Die Korrekturen sind aber nötig, damit der Bericht den Prüfstand und die Grenzen zwischen Demo, Experimentzweig und Produkt richtig wiedergibt."
+  }
+ },
+ {
+  "key": "konsistenz",
+  "v": {
+   "befunde": [
+    {
+     "stelle": "9.5 Prüfprotokoll der Prototypen, letzte Tabellenzeile „Bericht und Register …“ und letzte Zeile des Berichts (Z. 1117–1119)",
+     "zitat": "| Bericht und Register | adversarialer Prüf-Workflow | siehe Kapitel 2.7 und 9.6 | … @@PRUEFUNG_BERICHT@@",
+     "problem": "Ein Kapitel 9.6 gibt es nicht, die Überschriften enden bei 9.5. Am Ende des Berichts steht außerdem ein Platzhalter, der nie ersetzt wurde. Der Verweis führt ins Leere, und das angekündigte Prüfprotokoll des Berichts fehlt.",
+     "korrektur": "Abschnitt „9.6 Prüfprotokoll des Berichts“ mit dem Ergebnis der Berichtsprüfung einfügen und den Platzhalter dadurch ersetzen. Alternativ den Verweis auf „siehe Kapitel 2.7“ kürzen und die Zeile „@@PRUEFUNG_BERICHT@@“ löschen.",
+     "beleg": "grep '^#{1,4} ' auf den Bericht findet als letzte Überschrift „### 9.5 Prüfprotokoll der Prototypen“ (Z. 1105). Zeile 1119 lautet wörtlich „@@PRUEFUNG_BERICHT@@“.",
+     "schwere": "faktisch_falsch"
+    },
+    {
+     "stelle": "9.5, Tabellenzeile „Bilder“ (Z. 1116)",
+     "zitat": "29 Aufnahmen, 0 Fehler, nach allen Korrekturen neu erstellt (zuletzt nach der Tiefenstaffelung im Band, X5)",
+     "problem": "Nur 17 Aufnahmen stammen aus dem letzten Renderlauf: 02–08 und 18–27. Die Bilder 00, 01, 09–17 und 28 sind älter als die letzten Änderungen an kampf.js, proto.css, views.mjs und dem Engine-Bündel. Bild 14 zeigt das auch sichtbar: In der Gildenhalle hängt noch das rote Banner. X22 meldet genau dieses Banner als ersetzt („Atlas, Legende und Kulisse zeigen jetzt eine vereinfachte Form genau dieses Zeichens“). Bild 01 zeigt schon das grüne Banner mit Gildenzeichen.",
+     "korrektur": "Bild 14 und die anderen älteren Aufnahmen mit dem Endstand neu aufnehmen. Oder den Satz ehrlich fassen: „17 Aufnahmen nach der letzten Korrektur neu erstellt; 00, 01, 09–17 und 28 stammen aus früheren Ständen (Bild 14 zeigt noch die alte Bannerkulisse).“",
+     "beleg": "Dateizeiten in bilder/: 13, 14, 16 und 28 um 06:58, 15 um 07:09, 17 um 07:35, 00 um 07:44, 09 und 10 um 08:03, 01, 11 und 12 um 08:10. Code: kampf.js 08:13:05, proto.css 08:13:13, views.mjs 08:13:41, avereth_engine_289.js 08:13:48. Die Bilder 02–08 und 18–27 tragen 08:17. Ein Sichtvergleich von 14_zug_phasen_reise.jpg (rotes Banner) mit 01_szene_gildenhalle.jpg (grünes Banner mit Emblem) bestätigt den Unterschied.",
+     "schwere": "faktisch_falsch"
+    },
+    {
+     "stelle": "2.3 „Was an Bedeutung gewinnt“ (Z. 181)",
+     "zitat": "Zehn WELT-Einträge zählen dazu, darunter Gerüchte (WELT-05), Ortskenntnis (WELT-23) …",
+     "problem": "Die Zahl ist falsch. Die eigene maschinenlesbare Neubewertung zählt elf WELT-Einträge in der Kategorie „gewinnt an Bedeutung“.",
+     "korrektur": "„Elf WELT-Einträge zählen dazu …“",
+     "beleg": "daten/register_neubewertung.json, Feld kategorie = 'gewinnt_bedeutung': WELT-02, -05, -13, -17, -21, -23, -24, -25, -28, -29, -32 (11 Einträge).",
+     "schwere": "faktisch_falsch"
+    },
+    {
+     "stelle": "4.4 Grundgerüst, Punkt „Atmende Flügel“ (Z. 597), und Tabelle „Einzelne Ideen“, Zeile „Kostüm als Laufbahn“ (Z. 625)",
+     "zitat": "„… lohnt sich nur im Gefecht (beide Jury-Rollen).“ / „… von beiden Jury-Rollen unter die besten Bausteine gewählt“",
+     "problem": "Laut 4.3 hat die Jury drei Rollen. Das Kostüm haben alle drei (Spieler, Architektur, Kunst) unter ihre besten Bausteine gewählt. Bei den atmenden Flügeln äußern sich nur Spieler und Kunst, und die Kunst-Rolle verwirft die atmenden Flügel mit sechs Bühnenhöhen sogar ganz. Das Wort „beide“ passt zur ersten Jury mit nur zwei Rollen. Diese Jury erklärt 4.3 ausdrücklich für nicht verwendet.",
+     "korrektur": "Beim Kostüm: „von allen drei Jury-Rollen unter die besten Bausteine gewählt“. Bei den Flügeln: „(Spieler- und Kunst-Rolle; die Kunst-Rolle lehnt atmende Flügel mit sechs Bühnenhöhen ganz ab)“.",
+     "beleg": "Workflow-Rohdaten wf_c3a25cd3_jury_spieler/_architektur/_art.json, jeweils beste_bausteine mit einem Kostüm-Baustein aus V3. In jury_art.json steht unter verwerfen „Sechs modusabhängige Bühnenhöhen mit atmenden Flügeln“. wf_37303ff9_jury_gesamt.json enthält nur die Rollen SPIELER und ARCHITEKTURWÄCHTER.",
+     "schwere": "faktisch_falsch"
+    },
+    {
+     "stelle": "9.5, erste Tabellenzeile (Z. 1109), im Vergleich mit 6.5 (Z. 868) und 9.1 (Z. 1048)",
+     "zitat": "18 bedienbare Abläufe (Kampf, Fläche, Tod, Boss, Handel, Markt, Aufstieg, Klassenwahl, Rasten, Atlas, Dungeonkarte, Bücher, Auftrag, Varianten, 760 px, Erstellung)",
+     "problem": "6.5 und 9.1 nennen 19 Abläufe, 9.5 nennt 18. Dieselbe Zahl hat im Bericht also zwei Werte. Die Liste in 9.5 fasst außerdem Rasten und Atlas zusammen und lässt die Nebenaktion weg.",
+     "korrektur": "„19 bedienbare Abläufe (Kampfbeginn, Haupt- plus Nebenaktion, Fläche, Tod, Boss, Handel, Markt, Aufstieg, Klassenwahl, zwei Rasten, zwei Atlasreisen, Dungeonkarte, Bücher, Auftrag, Varianten, 760 px, Erstellung)“",
+     "beleg": "werkzeuge/klickpruefung.cjs definiert 19 Abläufe: T.kampfstart, neben, flaeche, tod, boss, handel, markt, aufstieg, eklasse, rast, rast2, atlas, atlas2, dungeonkarte, buecher, auftrag, varianten, schmal, erstellung.",
+     "schwere": "widerspruch"
+    },
+    {
+     "stelle": "2.8, Absatz „Konflikte mit Bericht und Prototyp“ (Z. 368)",
+     "zitat": "Zwei davon haben die Prüfer widerlegt: K-B3-01 …; ENT-446 … Die übrigen 21 sind behoben, im Bericht oder im Prototyp (ENT-19, ENT-24, … N-B56-05).",
+     "problem": "Die Klammer nennt nur 20 Kennungen, nicht 21. ENT-278 ist in REGISTER_NEUBEWERTUNG.md 9.1 zweimal gemeldet (einmal für den Bericht, einmal für den Prototyp), steht hier aber nur einmal. Außerdem trägt die Begleittabelle bei sechs Stellen das Prüferurteil „widerlegt“: ENT-39, K-B3-01, K-B5-01, K-B5-02, ENT-455 und ENT-446. Bei vier davon lautet es so, weil der Fehler beim Prüfen schon behoben war. Wer beide Dokumente vergleicht, findet die „zwei“ nicht wieder.",
+     "korrektur": "„… Die übrigen 21 sind behoben (…, ENT-278 zweifach: Bericht und Prototyp, …). Bei ENT-39, K-B5-01, K-B5-02 und ENT-455 lautet das Prüferurteil ‚widerlegt‘, weil meine Korrektur beim Prüfen schon eingebaut war.“",
+     "beleg": "REGISTER_NEUBEWERTUNG.md, Z. 1253–1277: 23 Tabellenzeilen, ENT-278 doppelt. Spalte „Urteil des Prüfers“ mit sechsmal „widerlegt“.",
+     "schwere": "widerspruch"
+    },
+    {
+     "stelle": "2.6, erster Satz (Z. 301) und Absatz zu „gilt sinngemäß“ (Z. 314–316); Kurzfassung „Register“ (Z. 41); im Vergleich mit 8.2, E19, E21, E22 und E23",
+     "zitat": "„Neun Entscheidungen würde ich dir zur Neufassung vorlegen …“ / „… wie viel aus dem bisherigen Ausbau mitwandert: das Bronze-Designsystem (D2) …“",
+     "problem": "Kapitel 8 empfiehlt auch bei Festlegungen eine Änderung, die 2.6 als „bleibt verbindlich / gilt sinngemäß“ führt. E21 will mit dem Rahmen auch das Weltpanel ausblenden, F4/ENT-72 sagen aber „Weltpanel bleibt“. E22 will eine zweite Stilebene neben D2, während 2.6 D2 als „wandert mit“ nennt. E19 empfiehlt eine bewusst doppelte Liste gegen die Leitregel „nichts doppelt“. E23 stellt ENT-385 in Frage. Die Bühnenregie der Synthese kollidiert laut 2.4 mit ENT-71 und §6.4. Die Liste der neun ist deshalb unvollständig, und die Kurzfassung unterschlägt diese Fälle.",
+     "korrektur": "In 2.6 ergänzen: „Zusätzlich berühren die nach der Jury hinzugekommenen Fragen E19, E21, E22 und E23 sowie die Bühnenregie bestehende Festlegungen (Leitregel ‚nichts doppelt‘, MP-F4/ENT-72, MP-D2, ENT-385, ENT-71). Sie sind in den neun nicht mitgezählt.“ Den Satz zu D2 entsprechend relativieren und in der Kurzfassung „… dazu weitere Einzelfragen in Kapitel 8.2“ ergänzen.",
+     "beleg": "daten/register_neubewertung.json, entscheidungen: MP-D2, MP-F4, ENT-71, ENT-72 und ENT-385 tragen bewertung = 'beibehalten_im_neuen_rahmen'. Nur MP-D1, MP-F3, MP-6.1, MP-6.3-TASTEN, MP-6.3-DECKUNG, K9-G, ENT-25, ENT-40 und ENT-310 tragen 'spaeter_aenderung_empfehlen'.",
+     "schwere": "widerspruch"
+    },
+    {
+     "stelle": "2.5, Tabelle, Klasse (b) (Z. 279)",
+     "zitat": "Platz in der Chatspalte (760 px)",
+     "problem": "760 px ist laut Masterplan F11 die Fensterbreite, also das Abnahmeziel, und nicht die Breite der Chatspalte. Genau diese Fehldeutung hat der Prüfagent bei AE 14 als falsch zitiert markiert, und der Bericht übernimmt sie wieder. Auch X20 und Bild 27 testen ein 760 px breites Fenster.",
+     "korrektur": "„Platz in der Chatspalte (etwa die halbe Fensterbreite; Abnahmeziel 760 px Fensterbreite)“",
+     "beleg": "REGISTER_NEUBEWERTUNG.md Abschnitt 6, Wurzel „Platz in der ST-Chatspalte (etwa halbe Fensterbreite), Abnahmeziel 760 px“. Unter falsch zitierten Quellen: „AE 14 deutet F11 falsch: Masterplan §3a F11 meint 760 px Fensterbreite, nicht die Breite der ST-Spalte“.",
+     "schwere": "widerspruch"
+    },
+    {
+     "stelle": "0 Kurzfassung, „Experimente (Kapitel 5)“ (Z. 45–50)",
+     "zitat": "22 Experimente, davon vier gescheitert und eines nur eingeschränkt brauchbar: … Das Visual-Novel-Leseband zerhackt die Prosa. – 760 px Breite reichen nur als Rückfall.",
+     "problem": "Laut 5.1 sind X2, X3, X8 und X9 gescheitert, X20 ist eingeschränkt brauchbar. Die fünf Punkte nennen X2 (den vorberechneten Entscheidungsbaum) nicht und führen dafür X19 auf, das in 5.1 „gemischt“ heißt. Ein Leser hält X19 deshalb für gescheitert.",
+     "korrektur": "Einen Punkt „Ein vorberechneter Entscheidungsbaum explodiert schon nach zwei Kampfrunden (X2)“ ergänzen. X19 getrennt aufführen: „Gemischt: Das Visual-Novel-Leseband (X19) taugt nur als Kino-Modus.“",
+     "beleg": "5.1, Tabelle: X2 „gescheitert, durch X1 ersetzt“, X19 „gemischt“, X20 „eingeschränkt brauchbar“.",
+     "schwere": "widerspruch"
+    },
+    {
+     "stelle": "3.2, erster Absatz (Z. 410); 9.4, Zeile „Lesetempo“ (Z. 1091); 4.2, Absatz zu V2 (Z. 486)",
+     "zitat": "„Würdest du Streaming einschalten, käme der Text ungefähr im Lesetempo: Stilles Lesen liegt bei etwa 240–260 Wörtern pro Minute …, der Anbieter lieferte in User23 umgerechnet 5–14 Wörter pro Sekunde“ / 9.4: „Stream kommt schon fast im Lesetempo“",
+     "problem": "5–14 Wörter pro Sekunde sind 300–840 Wörter pro Minute, also das 1,2- bis 3,5-Fache des genannten Lesetempos. 4.2 sagt selbst, der Stapel fülle sich „schneller, als man liest“. „Ungefähr“ oder „fast im Lesetempo“ widerspricht den eigenen Zahlen. Der Schluss „Bremsen brächte nichts“ stimmt, aber weil der Text schneller kommt als gelesen wird.",
+     "korrektur": "3.2: „käme der Text schneller, als man liest: … 5–14 Wörter pro Sekunde, also etwa 300–840 Wörter pro Minute. Bremsen brächte also nichts.“ 9.4: „Stream ist schneller als das Lesetempo; Bremsen bringt nichts.“",
+     "beleg": "Rechnung 5 × 60 = 300 und 14 × 60 = 840 Wörter pro Minute gegen 240–260 Wörter pro Minute. 4.2, V2-Absatz: „füllte sich der Stapel schneller, als man liest“.",
+     "schwere": "widerspruch"
+    },
+    {
+     "stelle": "README.md (Z. 11 und 13) und prototypen/index.html (Kachel „Spielfläche“, Legende „Was ist echt, was ist Demo?“)",
+     "zitat": "README: „14 echte Spielstände“ / „gestrichelt = Prototypzug (nicht gebucht)“. index.html: „Hauptprototyp. 14 echte Spielstände“ / „Eine andere Wahl bucht die Engine ebenfalls echt“ / Zeile „aufgezeichnet · User30“ mit grüner Engine-Marke",
+     "problem": "Die Kennzeichnung ist uneinheitlich. Zwei der 14 Spielstände sind Fixtures (Engine-Testdaten), die Bericht und Oberfläche sonst ausdrücklich von echten User30-Zügen trennen. Das README nennt Prototypzüge „nicht gebucht“, index.html und X4 sagen dagegen, dass die Engine sie echt bucht; sie werden nur nicht gespeichert, und Erzählung und Weltabgleich bleiben offen. Die aufgezeichnete Erzählung trägt die grüne Marke, die das README als „Engine (echt berechnet)“ erklärt, obwohl sie eine Modellausgabe aus der Aufzeichnung ist.",
+     "korrektur": "„14 Spielstände (12 aus User30, 2 Fixtures)“. „gestrichelt = Prototypzug (von der Engine im Browser gebucht, aber nicht gespeichert; Erzählung und Weltabgleich offen)“. Die Zeile „aufgezeichnet · User30“ bekommt eine eigene Marke oder den Zusatz „Erzählung und Weltabgleich aus der Aufzeichnung, nicht von der Engine berechnet“.",
+     "beleg": "prototypen/js/kern.js, SCENES: party und eklasse mit fixture: true. index.html, Zeile Prototypzug: „Eine andere Wahl bucht die Engine ebenfalls echt“. README Z. 13. Bericht X4: „bucht die Engine echt neu“.",
+     "schwere": "compliance"
+    },
+    {
+     "stelle": "prototypen/index.html, Legende, Zeile „Engine“",
+     "zitat": "Werte, Personen, Orte, Angebote, Ziele, Wege und Ausgänge rechnet die unveränderte Engine .289 im Browser (Faltung des aufgezeichneten Chats, Ansichtsmodelle, Prüfung jeder Wahl).",
+     "problem": "Personen, Rollen und sichtbare Gegner laufen zusätzlich durch das prototyp-eigene Spielersicht-Modell werkzeuge/views.mjs. Es filtert strenger als das heutige Produkt: strenge Rollenregel, verborgene Personen und volle Deckung ausgeblendet. Genau diese Lücken nennt 7.4 im Produkt. Die grüne Marke „Engine“ legt nahe, das heutige Produkt zeige dasselbe. Der Bericht trennt das in 6.4 sauber, die Startseite nicht.",
+     "korrektur": "Ergänzen: „Personen, Rollen und sichtbare Gegner filtert zusätzlich ein eigenes Spielersicht-Modell des Prototyps (werkzeuge/views.mjs). Es ist strenger als das heutige Produkt.“",
+     "beleg": "Bericht 6.4: „Engine-Daten über ein eigenes Spielersicht-Modell (werkzeuge/views.mjs) …“. X22: „views.mjs setzt jetzt für alle Personen die strenge Regel …“. 7.4: Lecks in peopleModel und hud.js.",
+     "schwere": "compliance"
+    },
+    {
+     "stelle": "0 Kurzfassung, „Empfehlungen“ Punkt 1 (Z. 55); 2.2, Tabelle (Z. 151–152); 7.3 Schritt 3, Punkt 3 (Z. 951)",
+     "zitat": "„1. Zielbild ist das Proszenium, ohne Umweg über A+.“ / „Die Funktion bleibt, die heutige Form fällt weg“ / „Er wird zum Abnahmekatalog des neuen Rahmens“ / „3. Kampfbühne als einzige Kampfsteuerung;“",
+     "problem": "Die Statuszeile sagt: „Der Bericht legt kein Zieldesign fest.“ Diese Sätze stehen aber im Indikativ, als seien der neue Rahmen und E2 b schon beschlossen. Dabei empfiehlt E1 selbst erst ein Sandbox-Experiment, und E2 ist offen.",
+     "korrektur": "„1. Empfohlenes Zielbild: das Proszenium …“; „die heutige Form fiele weg“; „Er würde zum Abnahmekatalog eines neuen Rahmens“; „3. Kampfbühne (als einzige Kampfsteuerung, falls du bei E2 Option b wählst)“.",
+     "beleg": "Bericht Z. 3 (Status), 8.1 E1 (Empfehlung c, erst Sandbox) und E2 (offene Optionen a–c).",
+     "schwere": "compliance"
+    },
+    {
+     "stelle": "2.3 „Registerstände, die nicht mehr stimmen“, PARTY-02 (Z. 186); 2.6 (Z. 312)",
+     "zitat": "„Die Personenkarte hat seit E10 einen Knopf ‚Einladen‘.“ / „Sie ist mit E1 (.271) erledigt.“",
+     "problem": "Hier sind die Masterplan-Etappen E1 und E10 gemeint. Der Bericht nummeriert aber auch deine offenen Fragen mit E1–E25 (E1 = Spielrahmen, E10 = Spannung oder Sofortinfo, E11 = Namenswahl, während Masterplan-E11 die Charaktererstellung ist). „Mit E1 erledigt“ liest sich deshalb wie „mit deiner Entscheidung E1 erledigt“ und damit wie eine vorweggenommene Entscheidung.",
+     "korrektur": "„seit Masterplan-Etappe E10 (.275)“ und „mit Masterplan-Etappe E1 (.271) erledigt“. Besser wäre, die Fragen in Kapitel 8 eindeutig zu benennen, etwa „Frage 1 … Frage 25“ oder „OE-1 …“.",
+     "beleg": "Masterplan Z. 40: „| E10 | UI-6: NPC- und Partyfläche | M5 |“. Z. 55: „| D7 | Erstes Produktpaket … | E1 |“. REGISTER_NEUBEWERTUNG §6: „Umsetzung von E11 und UI-18“.",
+     "schwere": "irrefuehrend"
+    },
+    {
+     "stelle": "3.2 „Untertitel taugen nicht für Prosa“ (Z. 414); 5.2 X19, Tabelle; 6.3, Zeile „Erzählung als Untertitel“; 4.3 und 4.4 (X19 bestätigt das Leseband)",
+     "zitat": "Mein Prototyp hat die Untertitel-Variante trotzdem gebaut (Bild 23) – und bestätigt das Ergebnis",
+     "problem": "Gebaut wurden keine Untertitel nach Norm (2 Zeilen mit 38–42 Zeichen, rund 22 Einblendungen bei 300 Wörtern). Die Variante blättert Absatz für Absatz, eine Seite je Absatz. Das ist das Leseband aus V2. Die Rechnung mit 22 Untertiteln ist also nicht am Prototyp bestätigt, und der Schaltername „Untertitel“ meint etwas anderes als der Begriff in 3.2.",
+     "korrektur": "Die Variante „Absatzseiten (Leseband)“ nennen. In 3.2 schreiben: „Mein Prototyp hat die mildere Form gebaut, Blättern nach Absätzen (Bild 23). Auch sie zerhackt die Erzählung. Echte Untertitel nach Norm sind nur gerechnet, nicht gebaut.“",
+     "beleg": "prototypen/js/kern.js Z. 320–325, AV.vnPaginate: eine <p> je Seite, Anzeige „i / n“. Z. 377: ['untertitel', 'Untertitel'].",
+     "schwere": "irrefuehrend"
+    },
+    {
+     "stelle": "5.2 X22, vierter Punkt (Z. 759); 7.4 „Uneinheitliche Rollenregel“ (Z. 966); ebenso REGISTER_NEUBEWERTUNG.md 9.1, Zeile ENT-144",
+     "zitat": "In allen 14 Aufzeichnungen gibt es an keiner Nachricht einen Unterschied zwischen beiden Regeln",
+     "problem": "Es gibt nur drei aufgezeichnete Verläufe: User30, die Party-Fixture und die Charakter-Fixture. Die 14 sind Spielstände, also Ausschnitte daraus. Die Formulierung lässt die Belegbasis rund fünfmal größer erscheinen, als sie ist.",
+     "korrektur": "„In den drei Aufzeichnungen (User30 und zwei Fixtures, aus denen die 14 Spielstände geschnitten sind) …“",
+     "beleg": "prototypen/engine/chats.js: user30 mit 199 Nachrichten, party mit 41, charakter mit 83. kern.js SCENES nutzt src user30, party oder charakter mit end-Schnitt. Bericht 9.1: „die aufgezeichneten Spielverläufe (User30 sowie zwei Engine-Testfixtures)“.",
+     "schwere": "irrefuehrend"
+    },
+    {
+     "stelle": "3.4, „Vollbild in ST“, zweiter Punkt (Z. 453); 7.1 Punkt 2 (Z. 895); 1.3, Zeile §2 E/A+ (Z. 104)",
+     "zitat": "Ein Rahmen um das echte #sheld ist mittel aufwendig und risikoarm",
+     "problem": "In SillyTavern wurde nichts gebaut (6.6: „Einbau in SillyTavern: bewusst nicht“). Das Urteil beruht auf Quelltextlektüre. 3.4 nennt selbst ein ernstes Risiko, stille Doppelgenerierung, und 7.3 Schritt 2 soll das erst prüfen. Als feststehende Eigenschaft formuliert, ist es eine Übertreibung, auf die sich die Empfehlung „kein Umweg über A+“ stützt.",
+     "korrektur": "„… erscheint nach Lektüre des ST-Quelltexts mittel aufwendig und risikoarm. Erprobt ist das noch nicht (Schritt 2 in 7.3).“ In 7.1 und 1.3 entsprechend.",
+     "beleg": "Bericht 6.6 und 7.3 Schritt 2. 3.4, dritter Punkt (Doppelgenerierung bei display:none).",
+     "schwere": "irrefuehrend"
+    },
+    {
+     "stelle": "4.4 „Zwei Register“ (Z. 608) und 8.2 E22 (Z. 1016)",
+     "zitat": "Zwei Register (alle vier Entwürfe): das System (Glas und Gold …) … / Ein zweites Register (kühles System-Glas) neben Bronze und Gold?",
+     "problem": "„Register“ bezeichnet im ganzen Bericht das Ideenregister (Kapitel 2, E14, „Das Register ist unverändert“). Hier ist eine Stilebene gemeint. Für Laien klingt „ein zweites Register“ nach einer zweiten Registerdatei.",
+     "korrektur": "„Zwei Stilebenen“ bzw. „Eine zweite Stilebene (kühles System-Glas) neben Bronze und Gold?“",
+     "beleg": "Bericht Kapitel 2, 2.8, E14 (Register = ideenregister/register.json) gegen 4.4 und E22.",
+     "schwere": "irrefuehrend"
+    },
+    {
+     "stelle": "2.8, erster Absatz (Z. 330)",
+     "zitat": "die übrigen 405 in Stapeln von 67 bis 68 gelesen",
+     "problem": "Die Stapelgrößen sind falsch angegeben.",
+     "korrektur": "„in sechs Stapeln (fünfmal 68, einmal 65) gelesen“",
+     "beleg": "daten/register_neubewertung.json, sichtung_uebrige_entscheidungen.eintraege, Feld _batch: 68, 68, 68, 68, 68, 65.",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "6.1, Tabelle, Zeile „Endstand“ (Z. 790), im Vergleich mit 9.2 (Z. 1062), 4.3 (Z. 562) und index.html (Fixture-Zeile)",
+     "zitat": "„| Endstand | User30, bis Nachricht 199 |“ gegen „der Prototyp-Ausschnitt bis Nachricht 198 steht auf Stufe 11“",
+     "problem": "6.1 zählt „bis“ exklusiv (Endstand = Nachrichten 0–198), 4.3, 9.2 und index.html zählen inklusiv. Derselbe Stand hat damit zwei Nummern. Ebenso heißt „Hart & Hide II bis Nachricht 197“ in Wahrheit Nachrichten 0–196; Nachricht 197 ist der Spielerzug aus X13.",
+     "korrektur": "Den Spaltenkopf in 6.1 „Chat bis vor Nachricht“ nennen oder die Werte inklusiv angeben (Endstand „Nachrichten 0–198“, Gildenhalle „0–12“ usw.).",
+     "beleg": "prototypen/js/kern.js Z. 17: „Szenen (Indizes im aufgezeichneten Chat, Ende exklusiv)“. chats.js: user30 hat 199 Nachrichten, Nachricht 197 ist die Spielereingabe „deal … accept 39 gold“.",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "4.2, Tabelle, Zeile „Größte Schwäche“, Spalte V1 (Z. 482)",
+     "zitat": "Bühne hinkt der Prosa nach (User30: Median 17 s, 7–39 s)",
+     "problem": "3.2 und 4.3 nennen für den Weltabgleich in User30 einen Median von 15 s. Die 17 s (6,6–38,9 s) gelten nur für die 31 Ankünfte. Ohne Zusatz stehen zwei Werte für dieselbe Größe.",
+     "korrektur": "„Bühne hinkt der Prosa nach (User30: Weltabgleich im Median 15 s, bei Ankünften 17 s, 7–39 s)“",
+     "beleg": "daten/faktenpruefung_visionen.json: „Median 15,2 s … Bei den 31 Ankünften Median 17,1 s (6,6–38,9 s)“.",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "0 Kurzfassung, „Gefunden, nicht behoben“ (Z. 61), im Vergleich mit 3.4 Punkt 2 (Z. 459)",
+     "zitat": "Das heutige HUD zeigt unter „Visible · not in the fight yet“ auch verdeckte Gegner (hud.js 326–334).",
+     "problem": "3.4 nennt das nur ein mögliches Leck. Beobachtet wurde es nicht, denn in User30 war laut 7.4 nur Alaric selbst je verborgen. Die Kurzfassung behauptet ein beobachtetes Verhalten. In 3.4 steht zudem „ein möglicher Wissensleck“ statt „ein mögliches Wissensleck“.",
+     "korrektur": "„Das heutige HUD kann … auch verdeckte Gegner zeigen (im Code möglich, in User30 nicht aufgetreten).“ In 3.4: „ein mögliches Wissensleck“.",
+     "beleg": "Bericht 3.4: „Das ist ein möglicher Wissensleck im Produkt.“ 7.4: „In User30 kam das nicht vor (nur Alaric selbst war je verborgen)“.",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "1.1 Gesamturteil (Z. 71) und Kurzfassung „GPT-Review“ (Z. 39)",
+     "zitat": "An drei Stellen ist das Review sogar noch zu milde oder ungenau; die Präzisierungen stehen in 1.2.",
+     "problem": "In 1.2 sind nur zwei Stellen markiert: FP-02 („GPT noch zu milde“) und FP-05 („Goldrichtung umgekehrt“). Welche Stelle die dritte ist, bleibt offen.",
+     "korrektur": "Die dritte Stelle in der Urteilsspalte von 1.2 markieren (vermutlich FP-01 mit den zusätzlichen Lecks oder §5b) oder „an zwei Stellen“ schreiben.",
+     "beleg": "Bericht 1.2, Spalte „Urteil“: Hervorhebungen nur bei FP-02 und FP-05.",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "5.1, Zeile X19 (Z. 695), im Vergleich mit der Tabelle in X19 und mit 4.1",
+     "zitat": "X19 | Fünf Präsentationsvarianten im Vergleich",
+     "problem": "Die Tabelle in X19 zeigt sechs Varianten, darunter „Erzählung aus“. 4.1 spricht von vier Gegenentwürfen.",
+     "korrektur": "„Sechs Präsentationsvarianten“ schreiben oder „Erzählung aus“ ausdrücklich als zusätzliche Einstellung neben fünf Varianten kennzeichnen.",
+     "beleg": "Bericht 5.2, X19-Tabelle: Hybrid, Untertitel, Modusbildschirme, A+, Buch, Erzählung aus.",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "Durchgehend: Kurzfassung (Z. 37, 41, 57), 1.2 FP-01, 3.1, 3.4, X1, 6.4, index.html",
+     "zitat": "„Jede Anzeige ist markiert: Engine, Prototypzug, Fixture oder Demo.“ / „adversarial geprüft“ / „Spielersicht-Modelle mit Whitelist und Tests“ / „Fold-Cache“ / „Faltung des Chats“ / „#mes_stop.offsetParent“",
+     "problem": "Für einen Laien ohne Programmierkenntnisse bleiben zentrale Begriffe unerklärt: Faltung/falten (der Spielstand wird aus allen Chatnachrichten neu berechnet), Fixture (erst in 9.2 erklärt), Weltabgleich (nur als „Extraktor“), Record, Whitelist und Invarianztest, adversarial, Hysterese, Composer/Auswahl-API, Smoke. Die technische Leitplanke in 3.4, auf der E1 ruht, ist nur mit HTML-Kenntnissen verständlich.",
+     "korrektur": "Nach der Kurzfassung ein kurzes Glossar „Begriffe in einem Satz“ einfügen: Engine, Faltung, Buchung, Weltabgleich, Fixture, Demo, Prototypzug, Record, Whitelist, adversarial geprüft, ST-Sandbox, Composer. In 3.4 ergänzen: „Das Chatfenster von SillyTavern darf nie ganz unsichtbar gemacht werden. Sonst erkennt die Erweiterung nicht, dass gerade erzählt wird, und es kann doppelt erzählt werden.“",
+     "beleg": "Volltextsuche: „Faltung“ und „Fixture“ erscheinen ab Z. 37 bzw. Z. 87; eine Erklärung von „Fixture“ steht erst in 9.2 (Z. 1063), für „Faltung“ nirgends.",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "2.4, Einleitung (Z. 200–202); 2.5, Einleitung (Z. 272–274); 4.2, Absatz zu V2 (Z. 486)",
+     "zitat": "„Zusammengefasst sind es diese Themen:“ und direkt danach „Ein Prüfagent hat die 58 Meldungen …“; „Sie gehen auf wenige Wurzeln zurück:“ und danach „Ein Prüfagent hat die 77 Meldungen …“; „4 Seiten bei 300 Wörtern, Mit eingeschaltetem Streaming …“",
+     "problem": "Zweimal kündigt ein Doppelpunkt eine Liste an, dann folgt eine zweite Einleitung, offenbar ein Überbleibsel einer Überarbeitung. In V2 bricht der Satz nach dem Komma mit Großschreibung ab.",
+     "korrektur": "Den jeweils ersten Einleitungssatz streichen. „4 Seiten bei 300 Wörtern. Mit eingeschaltetem Streaming …“",
+     "beleg": "Bericht Z. 200–202, 272–274, 486.",
+     "schwere": "klein"
+    },
+    {
+     "stelle": "Begleitmaterial REGISTER_NEUBEWERTUNG.md, Abschnitt 9.1 (auf den Bericht 2.8 verweist)",
+     "zitat": "„Bericht 4.4 (bericht_kontext.md Z. 59) und 6.4 (Z. 289)“; „geprüft in lebendige-2d-welt.txt Z. 382 und 385“; „Im aktuellen Bericht (Stand 07:48) ist das behoben“; „Repo-Bericht Z. 86“",
+     "problem": "bericht_kontext.md und lebendige-2d-welt.txt sind Zwischendateien des Workflows und liegen nicht im Repository. Ihre Zeilennummern und der Zeitstempel verweisen auf nichts, was ein Leser finden kann.",
+     "korrektur": "Durch Kapitelangaben des Berichts ersetzen (z. B. „Bericht 4.4, Tabelle ‚Einzelne Ideen‘“) bzw. durch „Visionsentwurf V3“. „Stand 07:48“ und „Repo-Bericht Z. …“ streichen.",
+     "beleg": "grep in REGISTER_NEUBEWERTUNG.md: Z. 1259, 1262, 1267, 1269–1271, 1276. Im Repository gibt es keine Datei bericht_kontext.md oder lebendige-2d-welt.txt.",
+     "schwere": "klein"
+    }
+   ],
+   "geprueft": [
+    "Alle relativen Links im Bericht (Phase-1-Bericht, GPT-Review, Begleitordner, REGISTER_NEUBEWERTUNG.md, PRUEFPROTOKOLL_GPT_PUNKTE.md, QUELLEN.md, 22 eingebundene Bilder) per Dateisystem: alle lösen auf",
+    "Inhaltsverzeichnis-Anker gegen die Überschriften 0–9: stimmen (auch der Doppelbindestrich bei Kapitel 5)",
+    "README.md: Link zum Hauptbericht löst auf; Befehle und Variablennamen passen zu build_prototyp.mjs",
+    "prototypen/index.html, spielflaeche.html, charaktererstellung.html: alle lokalen src/href-Ziele vorhanden",
+    "Nummerierung X1–X22 (5.1 und 5.2), alle X-Querverweise im Text, Bildnummern 00–28 und Bildbezüge (Bild 03 zeigt die Nebenaktionszeile, Bild 14 gegen Bild 01 verglichen)",
+    "E1–E25 vollständig vorhanden; alle E-Querverweise im Text passen inhaltlich (Reihenfolge in 8.2/8.3 springt, ist aber vollständig)",
+    "Zahlenabgleich: 205 Einträge (41+22+7+1+0+11+88+35), 110 Entscheidungen (61+36+9+1+3), 405 Sichtung (35+194+176; 122+21+86; 363+33+5+3+1), 174 Korrekturen (121+53; 52+73+49), 14 ⚠-Markierungen (12 TECH/PROZ), 24 Wurzeln, 43 Themen (11+28+3+1), 13 Kritiker-Ideen, 11 neue Konflikte, 42 Sichtungskorrekturen, Jury-Mittelwerte und Summen (25,2 / 15,7 / 22,8 / 22,3), Faktenprüfung 27+13+5=45, Medien 97+15+11=123 und 85 Motive, 29 Bilder, 199 Nachrichten / 99 Spielerzüge, Bündelgrößen 1,8 MB / 2,0 MB, rund 270 Quellen",
+    "Register: 20 UI- und 8 UI-I-Einträge, UI-05/UI-20 stillgelegt, 462 Entscheidungen",
+    "Suche nach /tmp, /root, /home, E-Mail-Adressen, Modell-IDs (claude-…, GPT-n, Opus/Sonnet/Haiku mit Version) und Platzhaltern in Bericht und Begleitordner (auch im Engine-Bündel und in chats.js): nur „@@PRUEFUNG_BERICHT@@“ gefunden; GPT-xxx im Begleitmaterial sind Register-Kennungen, keine Modellnamen",
+    "Vorwegnahmen von Entscheidungen (Status-Zeile gegen Kurzfassung, 2.2, 7.3)",
+    "Kennzeichnung Engine/Prototypzug/Fixture/Demo in Bericht 6.4, README und index.html",
+    "Abgleich mit Workflow-Rohdaten (Jury-Rollen, Faktenprüfung 15/17 s, Sichtungsstapel) und mit REGISTER_NEUBEWERTUNG §6/§9.1",
+    "Laienverständlichkeit der Kurzfassung und der Kernaussagen für E1/E2"
+   ],
+   "fazit": "Formal trägt der Bericht in weiten Teilen. Alle Links und Bildpfade lösen auf, die Anker stimmen, und X1–X22 und E1–E25 sind vollständig. Es gibt keine internen Pfade, E-Mail-Adressen oder Modell-IDs, und fast alle Summen gehen auf. Vor einer Freigabe muss aber Folgendes behoben werden. (1) Am Ende stehen ein unersetzter Platzhalter „@@PRUEFUNG_BERICHT@@“ und ein Verweis auf ein nicht existierendes Kapitel 9.6. (2) Mehrere Zahlen sind falsch oder widersprechen sich: 18 gegen 19 Klickabläufe, zehn statt elf WELT-Einträge, 21 behobene Konflikte bei 20 genannten Kennungen, Stapel 67–68, 17 gegen 15 s, „ungefähr im Lesetempo“ trotz 300–840 Wörtern pro Minute, „14 Aufzeichnungen“ statt drei. (3) Der Satz „29 Aufnahmen … nach allen Korrekturen neu erstellt“ stimmt nicht: Bild 14 zeigt noch die ersetzte Bannerkulisse. (4) Die Kurzfassung stellt die gescheiterten Experimente falsch dar (X2 fehlt, X19 als gescheitert). (5) Die „neun Entscheidungen zur Neufassung“ unterschlagen E19, E21, E22 und E23, und 2.5 wiederholt die schon vom Prüfer markierte Fehldeutung „Chatspalte 760 px“. (6) E1/E10 werden doppelt belegt (Masterplan-Etappen gegen offene Fragen). (7) Einzelne Sätze nehmen Entscheidungen im Indikativ vorweg („Zielbild ist das Proszenium“, „fällt weg“), „risikoarm“ ist unerprobt. (8) README und Startseite kennzeichnen Fixtures als „echte Spielstände“, nennen Prototypzüge widersprüchlich „nicht gebucht“ und führen die prototyp-eigene Filterung als „Engine“. Für Laien fehlt ein kurzes Glossar der Kernbegriffe (Faltung, Fixture, Weltabgleich, Whitelist, adversarial)."
+  }
+ }
+]

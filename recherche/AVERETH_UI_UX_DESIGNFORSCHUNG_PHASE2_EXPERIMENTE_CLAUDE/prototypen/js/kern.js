@@ -258,16 +258,31 @@
     $('#lane').innerHTML = '';
     // Figuren der Szene (Spielerwissen: peopleModel)
     const ppl = (v.people || []).filter((p) => !p.dead).slice(0, 6);
-    const n = ppl.length;
+    // Wer ein gebuchtes Distanzband hat (Gegner in Sicht), steht nach diesem Band in der Tiefe: weiter weg = weiter rechts, höher,
+    // kleiner. Gleichstand im selben Band wird wie auf der Kampfbühne (kampf.js positions) in vordere/hintere Reihe gestaffelt.
+    // Gefährten stehen getrennt bei Alaric. Alle anderen stehen auf neutralen Plätzen ohne Lagebehauptung; sind Gegner mit Band
+    // in Sicht, rücken sie in eine hintere, kleinere Reihe, damit sie nicht wie ein Band gelesen werden.
+    const DEP = { ENGAGED: 0, SHORT: 1, MEDIUM: 2, LONG: 3 };
+    const party = ppl.filter((p) => p.party).map((p) => p.id);
+    const neutral = ppl.filter((p) => !p.party && DEP[p.band] == null).map((p) => p.id);
+    const banded = {};
+    ppl.forEach((p) => { if (!p.party && DEP[p.band] != null) (banded[DEP[p.band]] ||= []).push(p.id); });
+    const anyBand = Object.keys(banded).length > 0;
+    const spot = (p) => {
+      const d = DEP[p.band];
+      if (p.party) { const k = party.indexOf(p.id); return { x: 20 + k * 7, y: 12 + (k % 2) * 4, ds: 1, back: false }; }
+      if (d != null) {
+        const list = banded[d], j = list.indexOf(p.id), row = j % 2, col = Math.floor(j / 2), cols = Math.ceil(list.length / 2);
+        const dx = (col - (cols - 1) / 2) * 6 + (list.length > 1 ? (row ? 1.5 : -1.5) : 0);
+        return { x: 36 + d * 17 + dx, y: 14 + d * 6 + row * 12, ds: (1 - d * 0.15) * (row ? 0.85 : 1), back: row === 1 };
+      }
+      const k = neutral.indexOf(p.id), m = Math.max(neutral.length, 1);
+      return anyBand ? { x: 36 + (k + .5) * (58 / m), y: 36 + (k % 2) * 3, ds: 0.7, back: true } : { x: 36 + (k + .5) * (58 / m), y: 14 + (k % 2) * 4, ds: 1, back: false };
+    };
     $('#figures').innerHTML = `<button class="fig pc idle" style="left:${AV.ax(12)}%"><span class="fig-svg">${AvFig.FIG.mage()}</span><span class="plate">${esc(v.status?.name || 'Alaric')}</span></button>` +
-      ppl.map((p, i) => {
-        // Wer ein gebuchtes Distanzband hat (Gegner in Sicht), steht nach diesem Band in der Tiefe: weiter weg = weiter rechts, höher, kleiner.
-        // Alle anderen stehen auf neutralen Plätzen ohne Lagebehauptung.
-        const dep = { ENGAGED: 0, SHORT: 1, MEDIUM: 2, LONG: 3 }[p.band];
-        const x = dep != null ? 34 + dep * 17 + (i % 2) * 4 : p.party ? 22 + i * 9 : 36 + (i + .5) * (58 / Math.max(n, 1));
-        const y = dep != null ? 14 + dep * 6 : 14 + (i % 2) * 4;
-        const ds = dep != null ? 1 - dep * 0.15 : 1;
-        return `<button class="fig idle ${p.hostile ? 'hostile' : p.party ? 'ally' : ''}" data-fig="${esc(p.id)}" style="left:${AV.ax(x)}%;bottom:${y}%;--ds:${ds}">${AvFig.figureFor(p)}<span class="plate">${esc(p.label)}</span></button>`;
+      ppl.map((p) => {
+        const q = spot(p);
+        return `<button class="fig idle ${q.back ? 'back' : ''} ${p.hostile ? 'hostile' : p.party ? 'ally' : ''}" data-fig="${esc(p.id)}" style="left:${AV.ax(q.x)}%;bottom:${q.y}%;--ds:${q.ds}">${AvFig.figureFor(p)}<span class="plate">${esc(p.label)}</span></button>`;
       }).join('');
     $$('#figures [data-fig]').forEach((b) => b.onclick = () => { const el = $(`.person[data-person="${CSS.escape(b.dataset.fig)}"]`); if (el) { el.classList.add('open'); el.scrollIntoView({ block: 'nearest' }); } });
     // Hotspots aus Engine-Daten

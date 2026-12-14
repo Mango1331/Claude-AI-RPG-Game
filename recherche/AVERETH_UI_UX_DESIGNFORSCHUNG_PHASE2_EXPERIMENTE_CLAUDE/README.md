@@ -3,6 +3,8 @@
 Hauptbericht: [`../AVERETH_UI_UX_DESIGNFORSCHUNG_PHASE2_EXPERIMENTE_CLAUDE.md`](../AVERETH_UI_UX_DESIGNFORSCHUNG_PHASE2_EXPERIMENTE_CLAUDE.md)
 
 > Forschungsmaterial, **nicht freigegeben**. Nichts hier ändert Produkt, Kanon, Register oder frühere Entscheidungen.
+>
+> **Zwischenstand:** Die letzte Prüfrunde ist erst zum Teil eingearbeitet. Offene Punkte und Fortsetzung: [`ARBEITSSTAND_FORTSETZUNG.md`](ARBEITSSTAND_FORTSETZUNG.md); Bausteine des Berichts und Rohbefunde in `arbeitsstand/`.
 
 ## Prototypen ausprobieren
 

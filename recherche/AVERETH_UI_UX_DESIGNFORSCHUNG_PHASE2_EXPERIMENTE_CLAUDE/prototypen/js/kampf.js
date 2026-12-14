@@ -142,9 +142,9 @@
     $('#figures').innerHTML = `<button class="fig pc idle" data-cf="pc" style="left:${AV.ax(X.pc)}%;bottom:14%"><div class="fhp"><i style="width:${pct(d.pc.hp, d.pc.max_hp)}%"></i></div><span class="fig-svg">${pcSvg}</span><span class="plate">${esc(AV.view.status?.name || 'Alaric')}</span></button>` +
       d.figures.map((f) => {
         const ok = valid(f);
-        const cls = ['fig', 'idle', pos[f.id].back ? 'back' : '', f.side === 'hostile' ? 'hostile' : 'ally', f.out ? 'out' : '', ok === true ? 'targetable' : ok === false ? 'invalid' : '', K.sel?.target === f.id ? 'chosen' : '', area.has(f.id) ? 'inarea' : ''].join(' ');
+        const cls = ['fig', 'idle', pos[f.id].back ? 'back' : '', f.side === 'hostile' ? 'hostile' : 'ally', f.out ? 'out' : '', f.cover === 'full' ? 'covered' : '', ok === true ? 'targetable' : ok === false ? 'invalid' : '', K.sel?.target === f.id ? 'chosen' : '', area.has(f.id) ? 'inarea' : ''].join(' ');
         const hp = f.hp != null ? `<div class="fhp" title="${f.hp}/${f.max} TP"><i style="width:${pct(f.hp, f.max)}%"></i></div>` : '<div class="fhp" title="TP erst im Kampf sichtbar" style="opacity:.25"></div>';
-        return `<button class="${cls}" data-cf="${esc(f.id)}" style="left:${pos[f.id].x}%;bottom:${pos[f.id].y}%" title="${esc(f.label)}${f.hp != null ? ` · ${f.hp}/${f.max} TP` : ''}">${hp}${AvFig.figureFor(f)}<span class="plate">${esc(f.label)}${f.state ? ` · ${esc(f.state)}` : ''}</span>${pos[f.id].first ? `<span class="fband">${esc(BAND_DE[f.band] || f.band || '')}</span>` : ''}</button>`;
+        return `<button class="${cls}" data-cf="${esc(f.id)}" style="left:${pos[f.id].x}%;bottom:${pos[f.id].y}%" title="${esc(f.label)}${f.hp != null ? ` · ${f.hp}/${f.max} TP` : ''}">${hp}${AvFig.figureFor(f)}<span class="plate">${esc(f.label)}${f.state ? ` · ${esc(f.state)}` : ''}${f.cover === 'full' && !f.out ? ' · volle Deckung' : ''}</span>${pos[f.id].first ? `<span class="fband">${esc(BAND_DE[f.band] || f.band || '')}</span>` : ''}</button>`;
       }).join('');
     $$('#figures [data-cf]').forEach((b) => {
       b.onclick = () => (b.dataset.cf === 'pc' ? null : K.pickTarget(b.dataset.cf));
@@ -199,9 +199,9 @@
       const who = esc(label(r.actor));
       const what = r.skill_name ? esc(r.skill_name) : ({ sprint: 'sprintet', move: 'bewegt sich', sidestep: 'weicht aus', flee: 'versucht zu fliehen' }[r.kind] || esc(r.kind));
       const hits = r.strikes.map((t) => `${esc(label(t.target))}: ${t.miss ? 'verfehlt' : `<b class="${t.target === 'pc' ? 'bad' : 'gold'}">${t.final}</b> (${t.hp_before}→${t.hp_after})${t.defeated ? ' · <b>besiegt</b>' : ''}`}`).join('; ');
-      const steps = r.strikes.flatMap((t) => t.steps).concat(r.raw_text ? [r.raw_text] : []);
+      // Kein Rechenweg: Er nennt DEF/MDEF/ATK der Gegner, die das Produkt nur über #audit zeigt (Schlussprüfung).
       lines.push(`<div class="ev ${r.actor === 'pc' ? 'pc' : 'foe'}" data-ev="${i}"><b>${who}</b> · ${what}${r.cost ? ` <span class="faint">(${r.cost.amount} ${r.cost.resource.toUpperCase()})</span>` : ''}${hits ? ` → ${hits}` : ''}${r.note ? ` <span class="faint">${esc(r.note)}</span>` : ''}
-        ${steps.length ? `<details><summary>Rechenweg</summary>${steps.map(esc).join('<br>')}</details>` : ''}</div>`);
+        ${r.raw_text ? `<details><summary>Wortlaut</summary>${esc(r.raw_text)}</details>` : ''}</div>`);
     });
     if (o.next) lines.push(`<div class="ev"><span class="faint">Als Nächstes:</span> ${esc(o.next)}</div>`);
     return lines.join('');
@@ -211,7 +211,8 @@
     const items = d.skills.slice(0, 6).map((k, i) => `<button class="hk ${K.sel?.skill === k.id ? 'on' : ''} ${k.short ? 'short' : ''}" data-hks="${esc(k.id)}" title="${esc(k.name)}"><span class="n">${i + 1}</span><span class="ic">${k.area ? '✺' : k.cost ? '✦' : '⚔'}</span>${esc(k.name)}${k.cost ? `<span class="cost">${k.cost.amount}</span>` : ''}</button>`);
     const side = d.actions.find((a) => a.kind === 'sidestep'), flee = d.actions.find((a) => a.key === 'flee') || d.actions.find((a) => a.kind === 'flee');
     if (side) items.push(`<button class="hk" data-hka="${esc(side.key)}" title="${esc(side.label)}"><span class="n">${items.length + 1}</span><span class="ic">↺</span>Ausweichen</button>`);
-    if (flee && items.length < 8) items.push(`<button class="hk" data-hka="${esc(flee.key)}" title="${esc(flee.label)}"><span class="n">${items.length + 1}</span><span class="ic">⇠</span>${flee.key === 'flee' ? 'Flucht' : esc(flee.label.split(' (')[0])}</button>`);
+    // Ohne Einzelflucht steht hier der Gruppenrückzug; sein Klammerhinweis bleibt sichtbar (Schlussprüfung zu N-B56-03).
+    if (flee && items.length < 8) items.push(`<button class="hk ${flee.key === 'flee' ? '' : 'wide'}" data-hka="${esc(flee.key)}" title="${esc(flee.label)}"><span class="n">${items.length + 1}</span><span class="ic">⇠</span>${flee.key === 'flee' ? 'Flucht' : lab(flee.label)}</button>`);
     return items.join('');
   };
   K.bindHotbar = function () {
@@ -343,12 +344,19 @@
       return;
     }
     if (AV.state.mode === 'combat' || AV.ui.mode !== 'kampf') return;
-    const won = (AV.last?.outcome?.records || []).some((r) => r.strikes.some((t) => t.defeated));
+    // Bilanz der Engine (encounter.ended, src/combat.js endEncounterEvents). „Sieg“ ist Wortwahl des Prototyps: Alaric steht,
+    // ist nicht geflohen, nichts wurde ausgehandelt, mindestens ein Gegner besiegt und keiner entkommen. Sonst neutral.
+    const sum = (AV.last?.events || []).find((e) => e.t === 'encounter.ended')?.d?.summary || null;
+    const esc2 = (sum?.escaped || []).filter((id) => id !== 'pc');
+    const head = !sum ? 'KAMPF VORBEI' : sum.pc_escaped ? 'ENTKOMMEN' : sum.reason === 'negotiated' ? 'BEIGELEGT'
+      : (sum.defeated || []).length && !esc2.length && sum.reason !== 'withdrawal' ? 'SIEG' : 'KAMPF VORBEI';
+    const names = (ids) => ids.map((id) => esc(label(id))).join(', ');
+    const bilanz = sum ? [(sum.defeated || []).length ? `besiegt: ${names(sum.defeated)}` : null, esc2.length ? `entkommen: ${names(esc2)}` : null].filter(Boolean).join(' · ') : '';
     const chips = AV.turnChips(AV.last?.turn);
     // Kein Pflichtklick (Kanon §10, Prüfbefund zu ENT-29): Die Szene kehrt sofort zurück und ist bedienbar. Das Ergebnis
     // bleibt als Banner, das keine Klicks abfängt und nach einigen Sekunden oder beim nächsten Neuzeichnen verschwindet.
     K.leave();
-    const v = h(`<div class="victory soft"><div class="big">${won ? 'SIEG' : 'KAMPF VORBEI'}</div><div class="turncard" style="justify-content:center;border:0;margin:8px 0">${chips}</div>
+    const v = h(`<div class="victory soft"><div class="big">${head}</div>${bilanz ? `<div class="dim" style="font-size:12px">${bilanz}</div>` : ''}<div class="turncard" style="justify-content:center;border:0;margin:8px 0">${chips}</div>
       <div class="chips" style="justify-content:center">${(AV.view.growth?.free || 0) > 0 ? '<button class="btn primary" id="vlevel">✦ Aufstieg verteilen</button>' : ''}<button class="btn small" id="vgo" title="Banner ausblenden">×</button></div></div>`);
     // nur über der Bühnenfläche, nicht über der Lesespalte
     const ar = AV.area(); v.style.left = `${(ar.x0 + ar.x1) / 2}%`; v.style.maxWidth = `${Math.max(30, ar.x1 - ar.x0 - 4)}%`;

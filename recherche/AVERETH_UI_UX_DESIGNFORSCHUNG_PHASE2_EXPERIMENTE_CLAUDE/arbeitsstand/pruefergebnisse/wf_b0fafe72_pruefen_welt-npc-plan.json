@@ -1,0 +1,138 @@
+{
+ "korrekturen": [
+  {
+   "id": "NPC-02",
+   "feld": "begruendung / neues_bedienkonzept",
+   "alt": "„Zugleich wird die Mehrdeutigkeitsrückfrage einfacher: Kandidaten erscheinen als Karten mit Porträt … statt als Textrückfrage (berührt UI-25)“ sowie „Bei Namensvettern wählt der Spieler aus einer Kandidatenauswahl.“",
+   "neu": "Streichen. Die „Rückfrage mit allen Kandidaten“ aus NPC-02 besitzstand (.282 K5) ist keine Frage an den Spieler. Sie ist eine Ablehnung der Extraktormeldung: Es gibt weder Zusammenlegung noch eine neue Person, und die Diagnose steht in #audit. Eine Spielerwahl der Identität wäre ein neuer Identitätsweg und keine UI-Aufgabe. UI-25 betrifft nur die vorhandenen CLARIFY-Fragen zu Spielerbefehlen, etwa zu Ort, Angebot, Auftrag oder Ware.",
+   "grund": "src/v4/identity.js:103–150 (resolvePersonRef → {ambiguous}); src/v4/world.js:3618–3623 („an open identity is refused (no merge, no new person); its diagnosis is #audit's“, reject 'identity_ambiguous'); src/v4/rejection_visibility.js:36 (identity_ambiguous: 'detail'). Spielerseitige CLARIFY-Zeilen gibt es nur in src/v4/commands.js (z. B. :880, :1468, :2127, :2732), nicht für Namensvettern. Der Vorschlag widerspricht dem eigenen architektur_hinweis („die UI trifft keine Identitätsentscheidung“) und ENT-432/ENT-333.",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "WELT-17",
+   "feld": "begruendung / neues_bedienkonzept",
+   "alt": "„Bis dahin darf die UI nur zeigen, was aus festen Regeln folgt …: den Rahmen (Reise, Wildnis, Straße) und die Tageszeit …“; Beispiel „Wildnis bei Nacht: unterwegs kann mehr geschehen“",
+   "neu": "Für einen Reiseabschnitt kennt die Engine nur den Rahmen 'travel'. Wildnis oder Straße als Rahmen einer Route gibt es nicht. Die Art „danger“ hängt außerdem von Populationen des Gebiets ab, also von Weltbestand. Eine qualitative Routen- oder Gefahrenzeile im Reiseplan wäre deshalb eine UI-eigene Routenbewertung, und die ist nach WELT-17 nicht beschlossen. Zulässig bleibt nur das allgemeine „Wegereignis möglich“ (UX-42) ohne Vergleich nach Tageszeit oder Gebiet. Eine Rahmenzeile käme erst mit einer Engine-Funktion analog restPlaceLine/pauseSafety.",
+   "grund": "src/v4/pulse.js frameOf (:481ff.: exposure.type === 'travel' → frame = 'travel'); kindOf (danger halbiert ohne populationsOf/encounter_levels = Weltbestand); content/rules.json pulse.additive.note „No route rating“; WELT-17 Entscheidung „vorgeschlagen“ und Hinweis „in .269 ausdrücklich nicht umgesetzt“. Der Vorschlag widerspricht dem eigenen WELT-01-Hinweis „Keine UI-eigene Chancen- oder Gefahrenanzeige“ und src/ui/model/rest.js:1–3 („never a chance“).",
+   "schwere": "faktisch_falsch"
+  },
+  {
+   "id": "WELT-28",
+   "feld": "begruendung / neues_bedienkonzept / prototyp_situation",
+   "alt": "„nur eine Mindestzeit (arrivalFloor 15/60 min)“, „Reisedauer ist nur als Untergrenze zulässig“, „die Grundzeit als ‚mindestens‘“; „Der Phase-2-Atlas weist die Grundzeit ausdrücklich als Untergrenze … aus“",
+   "neu": "arrivalFloor ist in .289 eine Pauschale ohne Distanz und keine Untergrenze. Ein GO bucht genau diesen Wert, und ein nicht beendeter Weg bucht höchstens ihn. Die Anzeige sollte lauten: „Pauschale (ohne Entfernung) – keine Reisedauer, keine Ankunftszeit“. Dieselbe Formulierung nutzt der Phase-2-Atlas in seinem eigenen UI-Text. Der Kopfkommentar von atlas.js („eine Untergrenze“) widerspricht diesem UI-Text und views.mjs.",
+   "grund": "src/v4/commands.js:656–660 (booked_min = floor); src/v4/world.js:1702–1706 („at most the way's authorized duration – its flat time … (arrivalFloor)“); src/v4/arrival.js:45–48 („the flat travel time“); Phase-2 werkzeuge/views.mjs:82 („weder Reisedauer noch echte Untergrenze“); prototypen/js/atlas.js:130 („Pauschale … keine Reisedauer, keine Ankunftszeit. Ein Halt unterwegs bucht weniger“) gegenüber atlas.js:4.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "WELT-28",
+   "feld": "phase1_ux",
+   "alt": "[\"UX-40\",\"UX-41\",\"UX-42\",\"UX-44\"]; „UX-44 … beschreibt genau diesen Eintrag“",
+   "neu": "[\"UX-40\",\"UX-42\",\"UX-44\"]. UX-41 streichen. UX-44 deckt nur die Gruppierung von Jagdgründen als Regionen ab, nicht Wegnetz und Wegstufen W0–W5. Also „teilweise“ statt „genau“.",
+   "grund": "Die Analyse sagt selbst „UX-41 … passt deshalb nicht“, führt UX-41 aber in phase1_ux. UX-41 verspricht „Dauer aus rules.json und Ankunftszeit“, und das verwirft GPT-Review FP-02. Phase-1 C.5: UX-44 „Jagdgründe als benannte Regionen gruppiert“ (Abh. Mech), keine Wege.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "WELT-02",
+   "feld": "kategorie / phase1_ux / begruendung",
+   "alt": "kategorie \"ausserhalb_ui\" (neben: gewinnt_bedeutung) bei ui_bezug \"stark\"; phase1_ux [\"UX-42\",\"UX-41\",\"UX-46\"]; „Die offenen Punkte betreffen genau diese Anzeige (GPT-Gegenreview 1 B.2 …)“",
+   "neu": "Hauptkategorie \"gewinnt_bedeutung\", nebenkategorie \"ausserhalb_ui\", passend zu ui_bezug stark, gpt_status neue_studie und dem eigenen Bedienkonzept. phase1_ux nur [\"UX-42\"] (teilweise). UX-41 beschreibt eine Ankunftszeit vor dem Aufbruch und ist nach FP-02 unzulässig. UX-46 ist eine Ortsvignette ohne Reisezustand. Die offenen Punkte nach B.2 (chronologische Haltegrenze, bestätigter Etappenbeginn) sind Engine-Semantik, keine Anzeige: „werden in einer Reiseanzeige sichtbar“ statt „betreffen genau diese Anzeige“.",
+   "grund": "Die Analyse sagt selbst, Phase 1 decke „mit UX-42 nur den Plan vor dem Aufbruch ab, nicht den laufenden Zustand“. Phase-1 C.5 UX-41/UX-46; GPT-Review FP-02; WELT-02 beobachtung (B.2 „chronologische Haltegrenze, bestätigter Etappenbeginn“ für den Korrekturpatch).",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "WELT-11",
+   "feld": "kategorie / neues_bedienkonzept / architektur_hinweis",
+   "alt": "kategorie \"einfacher_mit_neuer_ui\"; „Wache (Person), Unterstand (Zelt …)“ als Auswahl; „Die Rastoption ist nur Eingabe in den bestehenden Befehls- bzw. Planner-Pfad (activity.watch/shelter)“",
+   "neu": "Die Kategorie steht unter Vorbehalt. Einen typisierten Weg für Wache oder Unterstand gibt es nicht: #rest nimmt nur eine Dauer an. watch und shelter sind ausschließlich Planner-Felder. Die Wache eines Begleiters ist eine Taktikanfrage, über die party_decision entscheidet, also ein Modellaufruf mit NPC-Autonomie. Kanon §8 bindet das Zelt an „in seinen Worten“. Eine Auswahl im Lagerbildschirm braucht daher eine Engine-Erweiterung von #rest und eine Kanonprüfung analog M8. Bis dahin legt sie nur einen Entwurf ✎ für den Planner an, und der Gewinn gegenüber Freitext ist gering.",
+   "grund": "src/commands.js:39 („#rest <minutes> … until dawn“); src/v4/planner.js:127 (8b: watch/shelter als Felder von rest/sleep/wait); src/v4/party_actions.js:19 (Taktik 'watch'); Masterplan §6.9 („Einladung und Taktik sind Anfragen; die Entscheidung trifft … party_decision“); 02_DESIGN_KANON.md §8 („ein eigenes Zelt nur, wenn er es in seinen Worten aufschlägt“); Masterplan §5.7 M8.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "WELT-20",
+   "feld": "begruendung / phase1_ux",
+   "alt": "„Diese drei [übergehen, beobachten, nachgehen] könnten als Buchoptionen (UX-22) bzw. Entwürfe ✎ erscheinen, aber erst nach der Erzählung“; phase1_ux [\"UX-22\"]",
+   "neu": "Keine PULSE-spezifischen Optionen in der UI. Wann sie erscheinen sollen, ließe sich nur aus dem offenen Fenster bestimmen (pulse.rolled/auth.pulse, laut Kanon Diagnose). Die Optionen würden dann verraten, dass ein Engine-Ereignis vorlag und welche Haltung es dem Erzähler anbot. Das gilt auch dann, wenn der Erzähler das Ereignis nur atmosphärisch erzählt. Die Wahl bleibt Freitext oder allgemeine Buchoptionen ohne PULSE-Bezug. phase1_ux leer.",
+   "grund": "02_DESIGN_KANON.md §8: das Fenster „nennt … die Wahl, es zu übergehen, zu beobachten oder ihm nachzugehen“ (an den Erzähler); „Diagnose: Das Fenster vermerkt … in pulse.rolled und auth.pulse“. Der Vorschlag widerspricht den eigenen Hinweisen zu WELT-06/WELT-19 („auth.hint und pulse.rolled … nie in der Spielerfläche“); GPT-Review FP-01.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "NPC-08",
+   "feld": "kategorie / nebenkategorien",
+   "alt": "kategorie \"einfacher_mit_neuer_ui\", nebenkategorien [\"automatisch_erfuellt\"]; „Ein Personenbuch … erfüllt sie für alle Bekannten praktisch automatisch“",
+   "neu": "kategorie \"gewinnt_bedeutung\", ohne \"automatisch_erfuellt\". Die Einsehbarkeit ist schon Besitzstand: #npc-Infopanel, auch für Abwesende, und Personenkarten. Offen ist nur die protokollierte Korrektur, und die braucht einen neuen Engine-Ereignistyp samt gesonderter Fachplanung. Die UI liefert dafür nur den Ort des Einspruchs.",
+   "grund": "NPC-08 besitzstand („#npc-Infopanel, Personenkarten mit Spielerwissen (UI-I3 nur lesend)“), rest (protokollierte Korrektur, Unterscheidung falsche Buchung/strittige Deutung/Verpflichtung) und bedingung („Spätere gesonderte Fachplanung …; bis dahin Swipe/Edit“); ENT-94; Masterplan §4 (UI erzeugt keine Ereignisse).",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "NPC-05",
+   "feld": "kategorie",
+   "alt": "\"ersetzen_durch_neues_konzept\"",
+   "neu": "\"gewinnt_bedeutung\" (neue Studie: lokales Lesezeichen als Merkhilfe). Der Registereintrag (#npc pin für Kontextpriorität) und ENT-93 bleiben unverändert und zurückgestellt. Ergänzung: Lesezeichen außerhalb des Spielstands müssen gegen die aktive Revision gefiltert werden. Eine Person, die Alaric nach Swipe oder Revision nicht mehr kennt, darf in „Angeheftet“ nicht erscheinen.",
+   "grund": "Die Begründung sagt selbst „Das ist kein #npc pin im Sinn des Registers. Die Engine-Priorität bleibt nach C7-A zurückgestellt“. „Ersetzen“ widerspricht dem und würde ENT-93 („#npc pin erst nach natürlichem Bedarfsbeleg erneut entscheiden“) ohne Nutzerentscheidung überholen. GPT-Review FP-01 (Revision).",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "WELT-09",
+   "feld": "begruendung",
+   "alt": "„Der Fehlerfall aus User24 M61/M62 (der gewählte Ausgang aus dem Bad geht verloren) wird seltener, weil der Spieler das Ziel anklickt statt es zu umschreiben.“",
+   "neu": "Streichen oder abschwächen. Bei M61/M62 suchte der Spieler einen unbekannten Händler. Der Erzähler betrat einen nur gemeldeten Laden, die Ortsprüfung verwarf den Eintritt, und die Faltung behielt das Bad. Das ist ein Engine- bzw. Faltungsfehler. Ein Klick auf bekannte Ziele berührt ihn nicht, zumal die Suche nach Unbekanntem laut Analyse Freitext bleibt.",
+   "grund": "WELT-09 beobachtung (User24 M61/M62: „Erzähler betritt den nur gemeldeten Laden, die Ortsprüfung verwirft den Eintritt und der Fold behält das Bad … Der belegte Fehler ist der im Bad verbliebene Spielstand“); ENT-400.",
+   "schwere": "fragwuerdig"
+  },
+  {
+   "id": "WELT-24",
+   "feld": "phase1_ux / architektur_hinweis",
+   "alt": "phase1_ux [\"UX-122\",\"UX-64\",\"UX-74\"]; „Ausschließlich audience 'player'.“",
+   "neu": "phase1_ux nur [\"UX-122\"]. UX-64 (Laufbahn aus feats) und UX-74 (Bodenliste nach Kampf) decken keine Anker ab, und die Analyse sagt selbst, eine eigene Kennung fehle. Zusatz: anchorsHere liefert auch für 'player' nur Anker in der Elternkette eines Ortes. Für das Kapitel „Funde und Wunder“ und für Atlasmarken an anderen Orten braucht es eine engine-seitige Spielerliste. Die UI darf anchorsOf (engine-Sicht mit reserved/ungebundenen Ankern) nicht selbst filtern, sonst entsteht eine zweite Sichtbarkeitslogik.",
+   "grund": "src/v4/anchors.js:170–199 (anchorsHere: `if (!up.has(a.place)) continue`; Publikumsregeln); Phase-1 C.7 UX-64, C.8 UX-74; Phase-1 A.3 („Bemerkenswert hier“ ohne UX-Kennung); GPT-Review FP-01.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "WELT-25",
+   "feld": "architektur_hinweis",
+   "alt": "„Lesen nur über settlementCharacter (src/v4/settlement.js:280), den einzigen Lesepunkt. … trades sind nur Beschreibung, nie Angebot.“",
+   "neu": "Zusätzlich gehört ein Feldfilter dazu. settlementCharacter gibt den ganzen Datensatz zurück, also auch purpose, institutions, site, pressures und on_adventurers (Erzählersaat). Die UI zeigt nur specialty, landmark und custom, wie die Kanon-Vorstellung der Startstadt „ohne Zweck/Druck“. pressures erscheinen nie.",
+   "grund": "content/lore.json locations[].character (Felder purpose, specialty, landmark, custom, trades, institutions, site, pressures, on_adventurers); src/v4/settlement.js (pressures: „seeds of what often presses there, never its current state“); 02_DESIGN_KANON.md §8 Siedlungseigenart (E3-C: „Spezialität, Wahrzeichen, Brauch … ohne Zweck/Druck“); Phase-1 A.3 („nur gefilterte Teile“).",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "WELT-05",
+   "feld": "architektur_hinweis",
+   "alt": "Stempel „unbestätigt“ bzw. „widerlegt“ (known: false)",
+   "neu": "„Widerlegt“ nur aus Alarics eigenem Wissen: bei Orten known:false über place.updated, sonst ein späteres Wissensereignis von pc. Nie aus claim.truth, denn die Engine setzt diesen Wert aus der Weltwahrheit ('false', wenn eine funktionale Tatsache widerspricht). Er wäre verborgenes Wissen.",
+   "grund": "src/delta.js:656–662 (claim.created mit truth 'false'/'unknown' aus current world truth; Spielerhaltung nur 'suspects'/'believes'); src/v4/known.js:38–39 (known:false nur, wenn die Geschichte den Bericht widerlegt); GPT-Review FP-01.",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "WELT-29",
+   "feld": "neues_bedienkonzept / architektur_hinweis",
+   "alt": "„Plakette im Charakterbuch mit Kerben aus dem Engine-Gildenrang“ (Begründung: „Name, Halle, Registernummer und Kerben“)",
+   "neu": "Eine Registernummer führt die Engine nicht. Die UI erfindet keine, und das Feld entfällt, bis die Engine es führt. Die Plakette erscheint erst nach gebuchter Registrierung: obj.guild_plate bzw. guild.membership mit registered_name, rank, since und branch.",
+   "grund": "src/v4/domain.js:457 (guild.membership ohne Nummer); src/v4/guild.js:28 PLATE_ID; src/v4/commands.js:2654; ENT-278 (Planungsrichtung, keine Produktimplementierung); 02_DESIGN_KANON.md §10/D.3 (keine erfundenen Fakten in der Wahrheitsfläche).",
+   "schwere": "ergaenzung"
+  },
+  {
+   "id": "NPC-12",
+   "feld": "begruendung",
+   "alt": "„Für das Personenbuch übernimmt die UI dieselbe Auswahlidee: persönliche und außergewöhnliche Momente einzeln, Routine verdichtet.“",
+   "neu": "Nur mit engine-geführter Einordnung (importance/kind der Erinnerungen, sharedHistory). Eine UI-eigene Einteilung in Routine und persönlich wäre eine zweite Deutung vor der Engine, denn das Verdichten von Routinen ist laut NPC-12-Rest nicht gebaut.",
+   "grund": "NPC-12 status „nicht umgesetzt“, rest („Routinen deterministisch verdichten …“), leitplanke; Masterplan §4 (Zuständigkeiten).",
+   "schwere": "ergaenzung"
+  }
+ ],
+ "fehlende_ids": [
+  "NPC-15",
+  "NPC-16",
+  "NPC-17",
+  "PLAN-01",
+  "PLAN-02",
+  "PLAN-03",
+  "PLAN-04",
+  "PLAN-05",
+  "PLAN-06",
+  "PLAN-07"
+ ],
+ "bestaetigt_anzahl": 30,
+ "fazit": "Ich habe die Analyse gegen register.json, den Phase-1-Bericht, das GPT-Review, den Masterplan, den Kanon und den .289-Code geprüft. Titel, status_register und Entscheidungen samt Entscheider und Rest stimmen bei allen 44 sichtbaren Einträgen wörtlich mit register.json überein.\n\nFehlende IDs: Das übergebene JSON bricht mitten in NPC-14 ab (belege endet mit „r“). NPC-15, NPC-16, NPC-17 und PLAN-01 bis PLAN-07 fehlen deshalb im Ergebnis bzw. ließen sich nicht prüfen. NPC-14 habe ich nur teilweise geprüft.\n\nEchte Fehler:\n- NPC-02: Die Analyse deutet die „Rückfrage mit allen Kandidaten“ als Spielerfrage und schlägt eine Kandidatenwahl durch den Spieler vor. Tatsächlich lehnt die Engine die Extraktormeldung ab (identity_ambiguous, world.js:3623). Der Vorschlag wäre also eine neue Identitätsmechanik.\n- WELT-17: Der vorgeschlagene Rahmen „Wildnis bei Nacht“ existiert für Reiseabschnitte nicht (frameOf: immer 'travel'). Eine vergleichende Gefahrenzeile wäre eine UI-eigene Routenbewertung. Das widerspricht „No route rating“ und dem eigenen WELT-01-Hinweis.\n- WELT-28: arrivalFloor wird als „mindestens“ bezeichnet. In .289 ist er eine Pauschale, die gebucht bzw. als Kappe genutzt wird, keine Untergrenze.\n\nZu optimistische oder widersprüchliche Kategorien:\n- WELT-11 („einfacher“): Es gibt keinen typisierten Weg für Wache oder Zelt. Die Wache eines Begleiters läuft über party_decision, und das Zelt bindet Kanon §8 an „in seinen Worten“.\n- NPC-08 („automatisch_erfuellt“): Der offene Rest braucht ein neues Engine-Ereignis und eine Fachplanung.\n- NPC-05 („ersetzen“): Das widerspricht der eigenen Begründung und ENT-93.\n- WELT-02: Hauptkategorie ausserhalb_ui trotz ui_bezug „stark“.\n\nPhase-1-Zuordnungen:\n- UX-41 steht trotz FP-02 und gegen die eigene Aussage bei WELT-02 und WELT-28 in phase1_ux.\n- UX-64 und UX-74 decken WELT-24 nicht ab.\n- UX-44 ist nur teilweise passend.\n\nArchitekturrisiken:\n- WELT-20: PULSE-Optionen würden die Diagnose pulse.rolled bzw. auth.pulse verraten.\n- WELT-09: Die M61/M62-Behauptung ist nicht haltbar.\n\nErgänzungen zu Lesegrenzen:\n- WELT-25: Für settlementCharacter ist ein Feldfilter nötig, pressures erscheinen nie.\n- WELT-05: Kein „widerlegt“ aus claim.truth.\n- WELT-24: Es fehlt eine Spielerliste der Anker in der Engine.\n- WELT-29: Die Engine führt keine Registernummer.\n- NPC-12: Keine UI-eigene Verdichtung.\n\nBestätigt ohne Korrektur sind 30 Einträge: WELT-01, 03, 04, 06, 07, 08, 10, 12, 13, 14, 15, 16, 18, 19, 21, 22, 23, 26, 27, 30, 31, 32 sowie NPC-03, 04, 06, 07, 10, 11, 13 und, soweit sichtbar, NPC-14.\n\nWichtige Belege:\n<repo>/ideenregister/register.json\n<arbeitsordner>/av289/avereth-engine/src/v4/world.js\n<arbeitsordner>/av289/avereth-engine/src/v4/pulse.js\n<arbeitsordner>/av289/avereth-engine/src/v4/commands.js\n<arbeitsordner>/av289/avereth-engine/src/v4/anchors.js\n<repo>/recherche/AVERETH_UI_UX_DESIGNFORSCHUNG_PHASE2_EXPERIMENTE_CLAUDE/werkzeuge/views.mjs"
+}

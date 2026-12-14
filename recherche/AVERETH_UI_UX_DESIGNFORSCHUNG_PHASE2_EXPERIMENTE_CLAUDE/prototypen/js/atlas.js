@@ -15,6 +15,7 @@
     A.sel = option ? v.travel.options.find((o) => o.key === option)?.to : place || null;
     if (A.sel && typeof A.sel !== 'string') A.sel = null;
     A.vb = null;
+    A.stealth = false; // ein Haken aus einem früheren Öffnen gilt nie still weiter (Schlussprüfung zu ENT-39)
     A.draw();
   };
   A.goOption = function (key) { const o = AV.view.travel.options.find((x) => x.key === key); if (o) A.go(o); };
@@ -80,7 +81,7 @@
       const icon = p.dungeon ? '☠' : p.guild ? '' : p.kind === 'settlement' ? '⌂' : p.kind === 'realm' ? '♛' : '';
       return `<g class="${cls}${reach.has(p.id) ? ' reach' : ''}" data-place="${esc(p.id)}" transform="translate(${q.x} ${q.y})"><circle class="base" r="${r}"/>${icon ? `<text text-anchor="middle" y="5" style="font-size:${r}px;stroke-width:0">${icon}</text>` : ''}${p.guild ? AvFig.guildMark(r * 0.8) : ''}
         ${quests.has(p.id) ? `<text x="${r + 2}" y="${-r + 4}" style="fill:#f0d79e;font-size:16px;stroke-width:3">★</text>` : ''}${p.here ? `<circle r="${r + 7}" fill="none" stroke="#f0d79e" stroke-width="1.5" opacity=".7"><animate attributeName="r" values="${r + 4};${r + 12};${r + 4}" dur="2.4s" repeatCount="indefinite"/></circle>` : ''}
-        <text text-anchor="middle" y="${r + 16}">${esc(short(p.name, p.kind === 'site' || p.kind === 'wilderness' ? 26 : 34))}</text>${p.base_min ? `<text class="sub" text-anchor="middle" y="${r + 29}">${p.base_min <= 15 ? 'nah' : 'Reise'}</text>` : ''}</g>`;
+        <text text-anchor="middle" y="${r + 16}">${esc(short(p.name, p.kind === 'site' || p.kind === 'wilderness' ? 26 : 34))}</text></g>`;
     }).join('');
     svg.innerHTML = `<defs><radialGradient id="paper" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#3a2f22"/><stop offset="1" stop-color="#15110c"/></radialGradient></defs><rect width="1600" height="1000" fill="url(#paper)"/>${edges}${ways}${nodes}`;
     // Ort-Zoom: auf die Siedlung des aktuellen Orts
@@ -128,7 +129,7 @@
       const q = (v.quests || []).filter((x) => x.target === A.sel);
       box.innerHTML = p ? `<div class="h">${esc(KIND[p.kind] || p.kind || 'Ort')}${p.dungeon ? ' · Dungeon' : ''}</div><div style="font:600 15px var(--prose)">${esc(p.name)}</div>
         <div class="chips" style="margin:6px 0">${p.here ? '<span class="tag gold">hier</span>' : ''}${p.visited ? '<span class="tag green">besucht</span>' : ''}${p.known === 'reported' ? '<span class="tag dash">nur durch Bericht bekannt</span>' : ''}${p.guild ? '<span class="tag">Gilde</span>' : ''}</div>
-        ${p.base_min ? `<div class="row"><span>${p.base_min <= 15 ? 'nah' : 'Reise'}</span><b class="num">Pauschale ${p.base_min} min</b></div><div class="faint" style="font-size:11px">Vorläufige Engine-Pauschale (arrivalFloor) ohne Distanz – keine Reisedauer, keine Ankunftszeit. Ein Halt unterwegs bucht weniger und Alaric kommt nicht an; Ereignisse und Erzählung können verlängern.</div>` : ''}
+        ${p.base_min ? `<div class="row"><span>Grundzeit</span><b class="num">Pauschale ${p.base_min} min</b></div><div class="faint" style="font-size:11px">Vorläufige Engine-Pauschale (arrivalFloor) ohne Distanz – keine Reisedauer, keine Ankunftszeit. Ein Halt unterwegs bucht weniger und Alaric kommt nicht an; Ereignisse und Erzählung können verlängern.</div>` : ''}
         ${q.map((x) => `<div class="card" style="margin-top:6px"><span class="gold">★</span> ${esc(x.title)} <span class="faint">${esc((x.goal || '').slice(0, 80))}</span></div>`).join('')}
         <div style="margin-top:8px">${mine.length ? mine.map((o) => wayBtn(o, true)).join('') : '<span class="faint" style="font-size:12px">Kein direkter Weg von hier angeboten.</span>'}</div>` : '';
     }
@@ -136,10 +137,10 @@
     $$('[data-st]', box).forEach((c) => c.onchange = () => { A.stealth = c.checked; });
   };
   const wayBtn = (o, big) => `<div class="way" style="align-items:center"><span>${esc(o.label)}${o.sub ? ` <span class="faint" style="font-size:11px">${esc(o.sub)}</span>` : ''}</span>
-    <span>${(o.tags || []).map((t) => `<span class="tag ${t === 'Auftrag' ? 'gold' : t === 'Dungeon' ? 'red' : t === 'gehört' ? 'dash' : ''}">${esc(t)}</span>`).join(' ')} <button class="btn small ${big ? 'primary' : ''}" data-way="${esc(o.key)}" ${o.disabled ? 'disabled' : ''}>Aufbrechen</button></span></div>${big ? `<label style="font-size:11.5px" class="dim"><input type="checkbox" data-st="1" ${A.stealth ? 'checked' : ''}> ungesehen bleiben</label>` : ''}`;
+    <span>${(o.tags || []).map((t) => `<span class="tag ${t === 'Auftrag' ? 'gold' : t === 'Dungeon' ? 'red' : t === 'gehört' ? 'dash' : ''}">${esc(t)}</span>`).join(' ')} <button class="btn small ${big ? 'primary' : ''}" data-way="${esc(o.key)}" ${o.disabled ? 'disabled' : ''}>Aufbrechen</button></span></div>${big ? `<label style="font-size:11.5px" class="dim"><input type="checkbox" data-st="1" ${A.stealth ? 'checked' : ''}> ${o.scope === 'destination' ? 'Leise ankommen' : 'Leise gehen'}</label>` : ''}`;
 
   /** Aufbruch über den echten HUD-Pfad: dieselbe Wahl, die das Reisefeld sendet. */
-  // „ungesehen bleiben“ gilt nur für diesen einen Aufbruch, wie im Produkt am gewählten Reiseschritt (action_composer.js).
+  // „Leise gehen“/„Leise ankommen“ (Beschriftung wie stealthOf in travel_options.js) gilt nur für diesen einen Aufbruch, wie im Produkt am gewählten Reiseschritt (action_composer.js).
   // Danach wird der Haken zurückgesetzt; Hotspots und Layout A+ brechen nie heimlich auf. Kein Dauerschleichen (ENT-39).
   A.go = async function (o, stealth = false) {
     if (!o) return;

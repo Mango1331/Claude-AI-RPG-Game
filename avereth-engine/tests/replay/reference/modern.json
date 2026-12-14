@@ -1,7 +1,7 @@
 {
  "format": "avereth-modern-reference-1",
- "sha": "d53ae6560809d10810da9ed609369e98f4ad0b34",
- "engine": "4.3.0-c.6.6.289",
+ "sha": "70ccd880f0540d31bc3fb5afec30905bd0d2bec3",
+ "engine": "4.3.0-c.6.6.290",
  "gold": true,
  "classes": {
   "reed-251#22": "fachlich_bestätigt",
@@ -9,10 +9,10 @@
   "vale-242#34": "bekannter_fehler_akzeptiert"
  },
  "previous": {
-  "sha": "b7e4dc9aa6bda76d23182ee8861adeb8329d24c9",
-  "engine": "4.3.0-c.6.6.287",
-  "accepted_by_rule": 207,
-  "accepted_by_case": 49
+  "sha": "d53ae6560809d10810da9ed609369e98f4ad0b34",
+  "engine": "4.3.0-c.6.6.289",
+  "accepted_by_rule": 105,
+  "accepted_by_case": 8
  },
  "notes": {
   "origin": "Erste Gold-Referenz der Architekturtransformation (Paket 5; Experimentbranch experiment/287-architecture-simplification, Produkt 720e7466, 09.12.2026): volle Einträge (Ausgabe, Welt, Prompt-Fingerabdrücke) aller 298 Fälle mit Gold-Engine und JSON-Lines-Extractor; die alten Extractorantworten laufen über tools/extract_adapter.mjs (ADAPTED MOCK, Originale unverändert). Gegen die Altmünz-Referenz b4abc8ab nur nach Pfad verglichen (--gold-reference): 0 offen, 12 mit exaktem Eintrag (modern_accepted.json am Commit 720e7466). Die volle P-Prüfung aller 298 Fälle gegen A0 (851f6278) und Paket 2 (ca87eeba) steht in arch5/modern_reconciliation.json: 29 Fälle mit anderem P-Ergebnis, alle einzeln begründet, 4 mit geänderten Buchungen; erweiterte P-Größen 15 Fälle erklärt, offener Befund ak-235#71. Die Herkunft der abgelösten Referenz .287 steht am Commit 720e7466 unter notes.origin.",
@@ -334,7 +334,7 @@
    "prompts": [
     [
      "plan",
-     "f3f4c83d6bb1cc4e51339239cb091aa05a20dd51d8003856884b7c8302ce6cb0"
+     "15ad152efa8485ee1365c61c04ca486a5b77521ec80eed0df3da70d905f75bc1"
     ],
     [
      "narrator",
@@ -363,7 +363,7 @@
    "prompts": [
     [
      "plan",
-     "b3f1c0ab82ae58dc6410960294983e4e50a6e26674daa00c8ed3de9c98500879"
+     "3896e05377f8123c30f492837360b7376e756d5cc53ea2ecead168863700fa90"
     ],
     [
      "narrator",
@@ -392,7 +392,7 @@
    "prompts": [
     [
      "plan",
-     "4805caf89fa4c345fa8fe628287140c65eab01d2d7416199220bfbfa50383acb"
+     "36a638c5ddc8aa47de5758920341ab7c2ebb404876d25efd4a3c008f0d9cd58b"
     ],
     [
      "party_decision",
@@ -423,7 +423,7 @@
    "prompts": [
     [
      "plan",
-     "d6803704bfad6029be07f81043bda27018f6a4b4a31fcc13a518debad8691497"
+     "8487628f32b3cbc322833d24c23efcb8624e3890b6a4c71b55af25ab7d2b60fc"
     ]
    ],
    "unused": 0,
@@ -435,7 +435,7 @@
    "prompts": [
     [
      "plan",
-     "75c99281a46278ce86b430c9a51a67e1cdb486bef9a3ac107fc0d2ec787a6f90"
+     "185960b912f7074dd5192d4f8c59c7a4ac39a3ad27675a9d5423956a4ed2a688"
     ],
     [
      "narrator",
@@ -468,7 +468,7 @@
    "prompts": [
     [
      "plan",
-     "3475b8d51beaad96c260adde470deb6ddab077b68d008a18933c40e623ec9161"
+     "614dbec17fd3db486f9a25295e2ecf72db0c07a8c9e9fd19b7064f8163aa1725"
     ],
     [
      "narrator",
@@ -497,7 +497,7 @@
    "prompts": [
     [
      "plan",
-     "4345831b126e15b1c9634be3f29b4cc3c5c1edb35edc6c5598e9a729ec71ca61"
+     "897748ea140eac01ecb623212813af4b9c9814f98f24c26ff7185e6fa81730bd"
     ],
     [
      "narrator",
@@ -526,7 +526,7 @@
    "prompts": [
     [
      "plan",
-     "e4e0cbe5a62bc18f1168d6a26fa16d0222f0308b079438e6de868426eb2ad144"
+     "8dcabd64f604a913d2b489d26f4626bcacd666bb2dd657addfa7914183439157"
     ],
     [
      "narrator",
@@ -555,7 +555,7 @@
    "prompts": [
     [
      "plan",
-     "c250497113a558c7c40b03e66ff098565f18b6534a0d9447a340448c36c0a6fe"
+     "3d43332623d809af76732d549a65e784db7b001c2c13d97b09b48cde0e2bc369"
     ],
     [
      "narrator",
@@ -584,11 +584,11 @@
    "prompts": [
     [
      "plan",
-     "04c598832265efc9b3aacd3aab21f6153fe00c7eeea9acf203044e6d1e28e377"
+     "c41a7959dd1a9fc2dc44f09860d2d1774e5617976fcb590841b1b5ab8028f374"
     ],
     [
      "plan_repair",
-     "dbe114a56875c0d1178e9f78d4c4668fddff951022ecfe7ec03da7e163b3b2be"
+     "90ea9183aeaee61f2a91692f34a94b1c03892cce246cf32ca64cc6e9a6ff4a09"
     ]
    ],
    "unused": 0,
@@ -619,7 +619,7 @@
    "prompts": [
     [
      "plan",
-     "7680d5f7d9cacc9ec213907c8b8d5424404d38f918f520598ff86414cdd51d6e"
+     "ecc8c779e597242e88479ec8fb735e87d8c8fdaaf07cbfc206b618b930536435"
     ],
     [
      "narrator",
@@ -655,7 +655,7 @@
    "prompts": [
     [
      "plan",
-     "f8c6c20cd94a8e2516a49463b2186e121d22a3bc6cc5bfbf6df7f76403fb02ce"
+     "0eee22145f906129f884dd146cb04957e50d55ed65af190f285c55d146342b3e"
     ],
     [
      "narrator",
@@ -684,7 +684,7 @@
    "prompts": [
     [
      "plan",
-     "82b1e52ee959fa7593d182df3fd3a4906eb5d883c47e7bce5589d8d18309df66"
+     "d05f489f4910163e84d353a22cd2334b4ab14cdcab36b4e0cd7900e13a6869df"
     ],
     [
      "narrator",
@@ -733,7 +733,7 @@
    "prompts": [
     [
      "plan",
-     "f46e7619ed61f096ed0a7f7e42e2bca6bd1343f76223cbe9074f8a581722d35b"
+     "06efc948edd6e163131b983219ade70241a2753c9e405ef9ca6f9288db63f847"
     ],
     [
      "narrator",
@@ -776,7 +776,7 @@
    "prompts": [
     [
      "plan",
-     "859c1132df601d2e1f327ce9e6c7feeca96aacc3fa88ed6ca5c7c5d7da25e731"
+     "1568d1158348ba34866d80b6ae7645efd9ed60dfd023638eae573ec3d85a5fa4"
     ],
     [
      "narrator",
@@ -805,7 +805,7 @@
    "prompts": [
     [
      "plan",
-     "42f720305dcd7d0860d3fc7601ed92c5de1ccfc2ab24c2b9c034ea0df073bff3"
+     "ce37b23bef170adaeb3a399b9989094f657d1c6fbae8471f47c240a52bfc0c14"
     ],
     [
      "narrator",
@@ -829,12 +829,12 @@
    "adapted": 1
   },
   "cypress-250#63": {
-   "output": "c724048abd6daac471f83ee97a3fd51ad40a3c6dfbf1cde549546c6812e439ce",
-   "world": "80ec8946a5a0c6d855db548c1ba6a70ad5b22410e74fe15d040837190d68cf98",
+   "output": "43f690caa549a40dfaf546c4b8b0067a19382c87efb9bed6d4a31d99bdd9f977",
+   "world": "88f48df0518ed13f9ba7dd4d40fc937bf104ddf062700497ad6dd813923c9a7c",
    "prompts": [
     [
      "plan",
-     "2eca0a26ab9d64a0ccb198bb19de1dd0688cf2cd9f77ee7535ca88de45b0451e"
+     "7a0bf71804b91e1e40af7651091e747271aba75fdce44c50362d89b6e450ce4b"
     ],
     [
      "narrator",
@@ -858,12 +858,12 @@
    "adapted": 1
   },
   "cypress-250#65": {
-   "output": "548b4c43b4d105ec44487b9a265e2f58a033a3c0cb04c2fe30900a95e50ec927",
-   "world": "109d3e1d8405c324f5354e29188d3936c9ded2dc06f8278f1a7a1d866772366a",
+   "output": "f0dca2c184cd965d6744de17fb64da9b4d571cd41af9310bfcb8a3b8eaac874e",
+   "world": "154f71892071d352fa61101d1281b45b994fb4b20ae72b8a34c1c657ddfab448",
    "prompts": [
     [
      "plan",
-     "5549f9b4a9dfe67f6636b1ecfb6172b75d322f631a965dd68cacbe3f650c74ee"
+     "7971e18b0b306ece7b9641e77c66008da75123085afff657cabb54917b649fd7"
     ],
     [
      "narrator",
@@ -892,7 +892,7 @@
    "prompts": [
     [
      "plan",
-     "e4972e1dc1f9cbda3d61facca09379ca97819edecdf6ad06577a7bdc6324cb35"
+     "260280d82c0da2f32de680ef1f7ba906acff4df238a4f22cb7b1685548b841f1"
     ],
     [
      "narrator",
@@ -925,7 +925,7 @@
    "prompts": [
     [
      "plan",
-     "ea3d5eae0b49922cc680709713d0a766b902a0314938f1b1d091f77a28850193"
+     "8aac1f789138afe7cbe41f5288b57563c12c4c490d7be72a92cc9ad05e584714"
     ],
     [
      "narrator",
@@ -1024,7 +1024,7 @@
    "prompts": [
     [
      "plan",
-     "9cabec7fd54985fe302fb915041ee01d7a43aa0111a0cdb763708598db27f844"
+     "b1895a674d26fa2a39cc601b52f67e3a0d567b1eba91eeeffc18d70eac2cc665"
     ],
     [
      "party_decision",
@@ -1054,7 +1054,7 @@
    "prompts": [
     [
      "plan",
-     "71e72227581994223c5e81bb28a14d30dcaebe94ae4863653084da9b3a7e7aa2"
+     "2613eebb17d97e6bbd4fa46c08e5369bd1dcdda8398adcd338b6d61012478c3f"
     ],
     [
      "narrator",
@@ -1083,7 +1083,7 @@
    "prompts": [
     [
      "plan",
-     "6470245a3de9796cedb10a540abaae5d122a21828cce7b7be7eb1f097ee7cb69"
+     "a6d11a4f26835612ed5010c0e725d8e56dbae03782419665a1ce0f7f5147de4e"
     ],
     [
      "narrator",
@@ -1112,7 +1112,7 @@
    "prompts": [
     [
      "plan",
-     "40a50acd679e92bc7e5897bc189e4be25f49a1a0286c3a41dd04e2b90197ed18"
+     "6e716dd1dbcc8a3588674675fbb9bc5c7ec639a1c1b999b60b1b25319a73d8f5"
     ],
     [
      "narrator",
@@ -1141,11 +1141,11 @@
    "prompts": [
     [
      "plan",
-     "f2b1b083dc82c89a87278ecfc7d719d7028647ca586b74928c4d3a2ce506be69"
+     "c79ad158f37e1efdd9a17d9f242f7d8358261a8856e83d712c5a9bf5712c3870"
     ],
     [
      "plan_repair",
-     "a9602ba9b5bab7a4d4995953bfeb14614075c3758d670dc7a9ffc4c99dfea3a7"
+     "e11348b7e826d6121ea871350aedf10e37293b6878407e87cd9a696a728a1137"
     ],
     [
      "party_decision",
@@ -1174,7 +1174,7 @@
    "prompts": [
     [
      "plan",
-     "9f379f87e24b8bbf3b3c56bc2c29f2a1699198f3735e7163e83701bb38cd4c80"
+     "a533aa85f40179b0e182595365aa26ae25abdeb2a7fb709794e68b6ebdf95715"
     ],
     [
      "narrator",
@@ -1203,7 +1203,7 @@
    "prompts": [
     [
      "plan",
-     "8826b3845510e7c01aa3a511c6eda8dd9155bc13666deff3771762fe393ffc73"
+     "e8cd4578cd42eab78a16f57440e1febb90d97a24d09d29a05db151f027a76d59"
     ],
     [
      "narrator",
@@ -1232,7 +1232,7 @@
    "prompts": [
     [
      "plan",
-     "5092108bcc541add3c6ed5eef469955e64959f2c425416bdcfa83ac1a59162a7"
+     "01bebfa9060b6275d9d543c4dba953ab9deec48d7a14ae25400b47e172be104b"
     ],
     [
      "narrator",
@@ -1261,7 +1261,7 @@
    "prompts": [
     [
      "plan",
-     "ce4cb3617a498d1c9536a1d742d9ef4fe899dec6de798db12a196034b04c36a6"
+     "520df95525d123d69d4a96b9757af5c1c81eaabc6919731a004297064edbf8b8"
     ],
     [
      "narrator",
@@ -1290,7 +1290,7 @@
    "prompts": [
     [
      "plan",
-     "1c4e4ed259c5a5c421f91c03a6cbf7a19654832961c7316080f71d4d464053c8"
+     "47bdc934b88e2f0987967f31c0f5de98da87bf676184b48d71e3696ccc23e40c"
     ],
     [
      "narrator",
@@ -1326,7 +1326,7 @@
    "prompts": [
     [
      "plan",
-     "f0925d39c3fe0b9c43cb55c9b7775bbfa8551da733f7a5067d3ed3872631d2d7"
+     "578d3cd815666035999762af38f430b31fdd829f1dd9280f26364e6f03faa250"
     ],
     [
      "narrator",
@@ -1355,7 +1355,7 @@
    "prompts": [
     [
      "plan",
-     "94c817e1b223d9328be72aaa1d12d634598682a84e05461a67d9d0ab10e1565c"
+     "0021808863ecdf85f1be0f32819fec063d7ed0f34fb3dfd029b6a81b44cec2fe"
     ],
     [
      "narrator",
@@ -1384,11 +1384,11 @@
    "prompts": [
     [
      "plan",
-     "2945e8896798a3ecb52be9176986469ba1d82aba62f7cba618c7765f46dcc10c"
+     "732b7e6b274174d9add1575304a88d7975b029f3fdf80c81b9257c364a1f6bc6"
     ],
     [
      "plan_repair",
-     "2a9b83c3108fc33f8f14b711601fc0ea6d343144f9c534ff64169794ae4077f7"
+     "553e9838b0582ff7d74b75e306c6b096f4352352cc1c094e62f438c92af42bed"
     ]
    ],
    "unused": 0,
@@ -1400,7 +1400,7 @@
    "prompts": [
     [
      "plan",
-     "d4c3edb0b58ae00c9915fc3a26ffc596ef6400f64c543fae698d2a7d6a254f7b"
+     "9ec765846d32751bf6e4455586004eb3ff9b5c505812b540715d4a05d1327e7c"
     ],
     [
      "narrator",
@@ -1436,7 +1436,7 @@
    "prompts": [
     [
      "plan",
-     "f99d529b7a7e6ba8777edac314d3898496e5085dbe2e22b9afca55b173573c15"
+     "1df9bb986ff6820b2d095ea2c5bdc5a5e33884e7b79992f786ba06994c5d3246"
     ]
    ],
    "unused": 0,
@@ -1455,7 +1455,7 @@
    "prompts": [
     [
      "plan",
-     "d61e85cf479fb9b6a99ba3168c6a5451be5dc383375b6f3c2fddf4158e681b70"
+     "a8d1d5641f5c2fb7f1c73c87dfc142110eb47b8d7f37def12457a841ab0f6132"
     ],
     [
      "narrator",
@@ -1484,7 +1484,7 @@
    "prompts": [
     [
      "plan",
-     "5944005cfc3a374d2f33079b7ab225166ad8945c5031d18c796a43e5a3747abb"
+     "b2a7d1a3d424087b766a733cd60c39aa17d4cde788ebe88a2a66d46ab24867d8"
     ],
     [
      "narrator",
@@ -1513,7 +1513,7 @@
    "prompts": [
     [
      "plan",
-     "2cc47de838be538bf2ea9bdfdff275ad72f99ead2eff0a2ffa48c73fc3240503"
+     "742e94015944ea41212364fbc9fa4d68bb7d9a7590708efcbff603ac0a4cd804"
     ],
     [
      "narrator",
@@ -1542,11 +1542,11 @@
    "prompts": [
     [
      "plan",
-     "7680d5f7d9cacc9ec213907c8b8d5424404d38f918f520598ff86414cdd51d6e"
+     "ecc8c779e597242e88479ec8fb735e87d8c8fdaaf07cbfc206b618b930536435"
     ],
     [
      "plan_repair",
-     "f378b80266a875773040ffc27e2c00a7d13a07eac1c45bda2b5895b2d94682bd"
+     "7f138a4544fa61de0dbe8e6c4caacab8666c9b661055564649b51b766384975b"
     ],
     [
      "narrator",
@@ -1582,7 +1582,7 @@
    "prompts": [
     [
      "plan",
-     "a90729c7081e6a2915fe72cf35fb7654f36d2994560088a901e370d66a7660f7"
+     "1c30662ee4f0294ebd8d1d09975c590c01ab217c1e829704d9a7c88170f63c69"
     ],
     [
      "narrator",
@@ -1611,7 +1611,7 @@
    "prompts": [
     [
      "plan",
-     "e1ba22350782b16574780af77f84ec7915259e170ada732c61f96f5d0f9d6b40"
+     "6db4b0d9e7dc664d99a558e729d04ebffd0b48c17a5646c865a900666ec78287"
     ],
     [
      "narrator",
@@ -1640,7 +1640,7 @@
    "prompts": [
     [
      "plan",
-     "2b362bef6aac959d1ada95555bb7f80f69b3a59780a12396a235dade58d761f3"
+     "3e911c7ddbf3e967b8232ffe7d4179d7f89f7a6218522f1ec1b19fec5e954d41"
     ],
     [
      "narrator",
@@ -1683,7 +1683,7 @@
    "prompts": [
     [
      "plan",
-     "ae77c607670f92f10e9ee5f57130c1a55f846826dac064a84b9d4151d7808784"
+     "714050b5b69890a2dd73dba5b30274bce18bd654ecc089c113581f76422a5c11"
     ],
     [
      "narrator",
@@ -1712,7 +1712,7 @@
    "prompts": [
     [
      "plan",
-     "edad9bf233228c0f29b2d0820f6387c256eb15c83e6a8a27e808c9529a95c2a5"
+     "b1b2e1f054d9c01c9fb3d1fbd4a44f5d58d2e1a7a149d889b75c433f19f4372e"
     ],
     [
      "board",
@@ -1745,7 +1745,7 @@
    "prompts": [
     [
      "plan",
-     "49305c3cb09414ce65e5e1be23ebb6cee79724961ca925de0e0fa26584685133"
+     "cbf268bd7e3ff1d7630ffb67a08ee09feea4b3166549bd6bf55729fdb2c40ce6"
     ],
     [
      "narrator",
@@ -1774,7 +1774,7 @@
    "prompts": [
     [
      "plan",
-     "c43aa72b4a66ce98620b43b7d5054cf73525b3ef8f9b8bc7e6d3ea7f5ce331ec"
+     "fe659316ebb88ac8a2a4c1ae1634d0669aacda611f1b99dfc05298218a1654f7"
     ],
     [
      "narrator",
@@ -1798,16 +1798,16 @@
    "adapted": 1
   },
   "heron-250#121": {
-   "output": "c4787f9558d9a7a24bd3f9a2248f5f79941d267fdae605db6d8bba12ce0259e9",
-   "world": "d54dc4235bbb0338c3577b9b355092e34016106ab1f327a4854a748bdfc7070a",
+   "output": "af81b2514bb90fa38529214f1bd81a6de8995c6cbd3fcdcf289d7a8106da3025",
+   "world": "4e5cff4cba32d3e887a017336af10f88c492988c4f680e4c6616ac6b77f667ad",
    "prompts": [
     [
      "plan",
-     "488ce9daf467b6983d05d6992fd295f4a446dc13c8ceb43761758da66d36de08"
+     "0a1ad45f0e60bc758dcba3a7f6b3a63a3383e51ef0714e1022fc589a024e5f28"
     ],
     [
      "narrator",
-     "83a0e5160661b796bd82c80411eef8bea9dc4f445aaca2ba1d4850b947e608c3"
+     "2ba1902a511eea9a918e914f83c8ce7dfeb21051d9c83b40856a96c1f720e12d"
     ]
    ],
    "unused": 0,
@@ -1832,7 +1832,7 @@
    "prompts": [
     [
      "plan",
-     "ca59c78f06222c3bd751fd6980eb45e98b07d458e42834bb9721157f9c5bfaba"
+     "ff437dcdfc1818960049224c82e9956c72c9556d977b0f7ecdf7f4a847fd8c4b"
     ],
     [
      "narrator",
@@ -1861,7 +1861,7 @@
    "prompts": [
     [
      "plan",
-     "ec2c2fcb295936c0288b29519b2d4e3c0a45bed8b7f73ccd3f9dc0667e1c1eaf"
+     "1317973c7af4f71d98e9943d563e1e4302c31876de0857b43d451b0963e757fd"
     ],
     [
      "narrator",
@@ -1890,7 +1890,7 @@
    "prompts": [
     [
      "plan",
-     "7680d5f7d9cacc9ec213907c8b8d5424404d38f918f520598ff86414cdd51d6e"
+     "ecc8c779e597242e88479ec8fb735e87d8c8fdaaf07cbfc206b618b930536435"
     ],
     [
      "narrator",
@@ -1926,7 +1926,7 @@
    "prompts": [
     [
      "plan",
-     "6cabd3f44fea5a41a9c8c8bdde0de30c21f74357c05164030ff23ccc4b57a1ce"
+     "d593b6cc642c5a546182cf0759ae936f99795404d1ec5453bf4b75ce1d5aff4e"
     ],
     [
      "narrator",
@@ -1955,7 +1955,7 @@
    "prompts": [
     [
      "plan",
-     "e95f1ad793f6cb9986a4239555100858a0ce841241a5d9e714bd5df0acca7a52"
+     "788ab381989e70ca63395536c299e88f499e141a8e31b7b9c0c39c6b8bd90afc"
     ],
     [
      "narrator",
@@ -2004,7 +2004,7 @@
    "prompts": [
     [
      "plan",
-     "6c73a639155aec9ee059727ce10511d542f118e56eb95353a0634d1d0de04f75"
+     "082c414061b1a8324765a0a68003fa8e5c978297d334abf4f305b34d243089bb"
     ],
     [
      "narrator",
@@ -2047,7 +2047,7 @@
    "prompts": [
     [
      "plan",
-     "3b9ce667c12641f53d0e3ff8ce1b7ca5a9d9c5f45051736b80598796aa89be28"
+     "dee39b7717a3dad025b265c0d14bdbd9bce2e354e17865a2fe17eef5856f9999"
     ],
     [
      "narrator",
@@ -2076,7 +2076,7 @@
    "prompts": [
     [
      "plan",
-     "f1b94d3728f557b24d2dc4fd9bf54e246d9db40077bc6526b27e8ae406865be9"
+     "bd244cf92f876867a37fd90c99d36bb9c2b8d164e917a565379e30046b302ba3"
     ],
     [
      "narrator",
@@ -2105,7 +2105,7 @@
    "prompts": [
     [
      "plan",
-     "9c6e8892ea502de1dea2a40062e9c4c4cf86b47113dd9ff595151e8ccf810784"
+     "0f79698eb010eb37f82f77e9456f539192556dbae129a0e83f23e7da25bd18c9"
     ],
     [
      "narrator",
@@ -2134,7 +2134,7 @@
    "prompts": [
     [
      "plan",
-     "71156dd7990010497372e9b43800d6db7b81640bd87571d659eeada24600d800"
+     "026e4a9e527dd794fa0dfd01c51445e197af9eae3532909b889b43004f48c5a5"
     ],
     [
      "narrator",
@@ -2163,7 +2163,7 @@
    "prompts": [
     [
      "plan",
-     "7680d5f7d9cacc9ec213907c8b8d5424404d38f918f520598ff86414cdd51d6e"
+     "ecc8c779e597242e88479ec8fb735e87d8c8fdaaf07cbfc206b618b930536435"
     ],
     [
      "narrator",
@@ -2344,7 +2344,7 @@
    "prompts": [
     [
      "plan",
-     "8e8ca7708d782de6ddfa5c35f2ab90f325f7330499cf5b1916d54346b96b9d09"
+     "6968c2ada1ad0f96903c70678873d869cadb271695ffb9579eb7fbaa8be55b60"
     ],
     [
      "narrator",
@@ -2368,12 +2368,12 @@
    "adapted": 1
   },
   "moss-242#49": {
-   "output": "1a0312f6b38fe649f73fb5858c5edb03f6420001c46329d7786a3f87b0b3714a",
-   "world": "d63e620d399772e198a591b6901ededebbc741efb1e0de81544935457bcfbdaf",
+   "output": "80ca34eab4b0d301be7e5b5008c31f8ded51b9ee9641e2ea57b4f676e5f12c97",
+   "world": "09194de25fa2b2c8b5ab8f9096815685129dda81e40ff7e2e531e3f4a7a4d5f7",
    "prompts": [
     [
      "plan",
-     "f3696c2743dd43dfc34b2bdfaaef65c47123815984b87a30b7a5304de92d7ff1"
+     "2bc9813bfcca0e0060cbb351c70f78fa10886258763a62e8ddb64c505a1fc1c3"
     ],
     [
      "narrator",
@@ -2402,7 +2402,7 @@
    "prompts": [
     [
      "plan",
-     "c97f1a488bdc624ff55de7d1605ce5a42cc9b421380133111028120f3012246c"
+     "73aa91dff422051c94594554fbb56782d363558dc230985ed125c6d303fba2e5"
     ],
     [
      "narrator",
@@ -2431,7 +2431,7 @@
    "prompts": [
     [
      "plan",
-     "e28dbd667f2e69a7a5bcd1150a42e764e8bf1a352245f2b438732b26f43eaa7f"
+     "5d1fb876bfd54fe823d864f3412468a22619a8b91d878f89c1290539dba83ce1"
     ],
     [
      "narrator",
@@ -2460,7 +2460,7 @@
    "prompts": [
     [
      "plan",
-     "c3a0bcafbe7c49b9224ab81f94cc289e93b9ddfed896ecbe5d2bec523321a54d"
+     "cf14ad72fe0a72334c6a231733eab3d9a1a5da1d5d6493d55ffb2f11a7b59379"
     ],
     [
      "narrator",
@@ -2496,11 +2496,11 @@
    "prompts": [
     [
      "plan",
-     "3cec5eedcddc0e4ebb3b5bf24ea26945c49bbaf7e383355466fb664b009141fd"
+     "8b0e116bbb48a4319954e0b46a161ca4bd92185d7e21b48debc71dd48020c85c"
     ],
     [
      "plan_repair",
-     "d13d916c43651c988288d50851337ba32e2c4f6de31583d5db5f85a3e4c9fa1c"
+     "318aa47fe6a3e4ed02b9c03ebc206e9d81a5052a8e1a39b5455a79db0d82263b"
     ],
     [
      "narrator",
@@ -2529,7 +2529,7 @@
    "prompts": [
     [
      "plan",
-     "901bd3e2c81546481ef35238e5bb64fea7ad0c6607dded1987f6ba2c2768832e"
+     "ebf64f6f9998d5dbbc64d3bb167d6f0ba8edead454df33405fe6f97fac196992"
     ]
    ],
    "unused": 0,
@@ -2541,7 +2541,7 @@
    "prompts": [
     [
      "plan",
-     "901bd3e2c81546481ef35238e5bb64fea7ad0c6607dded1987f6ba2c2768832e"
+     "ebf64f6f9998d5dbbc64d3bb167d6f0ba8edead454df33405fe6f97fac196992"
     ]
    ],
    "unused": 0,
@@ -2553,19 +2553,19 @@
    "prompts": [
     [
      "plan",
-     "901bd3e2c81546481ef35238e5bb64fea7ad0c6607dded1987f6ba2c2768832e"
+     "ebf64f6f9998d5dbbc64d3bb167d6f0ba8edead454df33405fe6f97fac196992"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "moss-242#67": {
-   "output": "719ce330efbf8a6781e0a4f7d4c5f80afc853f68703f16f2c2a29e393fd22f8e",
-   "world": "9dac6a9b47a491ed16563b3d058d399c6d420c046cd6a49aad58755b09e49070",
+   "output": "f603cde1e076db8f895d4c3969b6aa4d7bd7ec530307b18f34a667814a74ff45",
+   "world": "65f9999d89ac788f5c8c23a0946f7bc98190609e7bc810083503b190393ea154",
    "prompts": [
     [
      "plan",
-     "901bd3e2c81546481ef35238e5bb64fea7ad0c6607dded1987f6ba2c2768832e"
+     "ebf64f6f9998d5dbbc64d3bb167d6f0ba8edead454df33405fe6f97fac196992"
     ],
     [
      "narrator",
@@ -2594,7 +2594,7 @@
    "prompts": [
     [
      "plan",
-     "ec5bd8d6a565323a0fff2f91fe892fe1763443e0ee33e2ad4ec5037879272983"
+     "b4d49277c76c70496a2481d08054738b541148a0e3c4ae29afdb651a6e3335db"
     ],
     [
      "narrator",
@@ -2623,7 +2623,7 @@
    "prompts": [
     [
      "plan",
-     "bdf90e602fcd3fd4d5f4794ffe3ca1be7559a2e03de4e9894c80194cc9a9c289"
+     "d3673670d2052f243953489476be05ff7f9b99842024edca3dc21aceea68423f"
     ],
     [
      "narrator",
@@ -2652,7 +2652,7 @@
    "prompts": [
     [
      "plan",
-     "3399a5faa7a3b4d7a503e31ab7fd8833c8edb3d2cb4aa169dac1a4a8e639a503"
+     "689a5a1e0901454eec0f03f1034da8ed6f603c83f2e7a1fe40973dfda0efe096"
     ],
     [
      "narrator",
@@ -2681,7 +2681,7 @@
    "prompts": [
     [
      "plan",
-     "dba49619c931462cdb883686ad2d4ca66ce8e99a7b44f3cd42b40ff8b594f8da"
+     "1bd5e0e9b7bcad0bf080cbeb98a0cd1101882b2a4119ad4747ce468111f656dd"
     ],
     [
      "narrator",
@@ -2710,7 +2710,7 @@
    "prompts": [
     [
      "plan",
-     "7e41d3f12c46166150a16a6c68a997b94e023833c8ff0bd8f36130f7f913bc27"
+     "975afa41f499a4fb67db9dfbe99090d7a9202143ce974bf27f5ee951d4d4727e"
     ],
     [
      "narrator",
@@ -2739,7 +2739,7 @@
    "prompts": [
     [
      "plan",
-     "9aa9942ab927bba291db83b7d67aea3e67e49dfb0fb1b98faca35534d2182ef3"
+     "9646301e867b340ce22e90cc08cbffd1c49ab964e6594128ef195cb2915bcdff"
     ],
     [
      "narrator",
@@ -2768,7 +2768,7 @@
    "prompts": [
     [
      "plan",
-     "2ad8848c8e126f923059c20e8feaee9be6aaaf8b34354a6fade656f5d007a763"
+     "ce1d912c2e31d0d2fe4cf2156d3a12e0b911491d0487c06bc434eb262e909f61"
     ],
     [
      "narrator",
@@ -2831,7 +2831,7 @@
    "prompts": [
     [
      "plan",
-     "9ad4d3385bdd4bd513b9b69f2251155572999403fd2ce14ecf080b1e67461526"
+     "ee911dd4d7593cdcc243d0a6314d64b221018deb10f36a4c7e1ab49053f47d86"
     ],
     [
      "narrator",
@@ -2880,7 +2880,7 @@
    "prompts": [
     [
      "plan",
-     "d956e12c0b2b080a3eb6f70ca97519433305538a3d44bf9219bef8802204f0a2"
+     "8d0a1ebb63fb58e159ed56d6cfcedb539e14d213249d0a5e7b6ab339f812122d"
     ],
     [
      "narrator",
@@ -2936,7 +2936,7 @@
    "prompts": [
     [
      "plan",
-     "b973a499768d2986ac5ad9bd828574a6675c1c3c56e6106b70df91da826e7a84"
+     "b207b3f12500e909861dad2db7f05ebc1b4eb94477482bbfb363f326b053dc65"
     ],
     [
      "narrator",
@@ -3216,11 +3216,11 @@
    "prompts": [
     [
      "plan",
-     "2945e8896798a3ecb52be9176986469ba1d82aba62f7cba618c7765f46dcc10c"
+     "732b7e6b274174d9add1575304a88d7975b029f3fdf80c81b9257c364a1f6bc6"
     ],
     [
      "plan_repair",
-     "0eee50e6880bfb226b8603aa25ea04cd3a1c504de7fe51b7555c38fc2dde64c5"
+     "5428737c0e02474109fa3af9adf23b2ef60468b1483292b54fc8cb612d84ab31"
     ],
     [
      "narrator",
@@ -3263,7 +3263,7 @@
    "prompts": [
     [
      "plan",
-     "a7f0d9096101a5382ef78a9f4f78cf5a9b4ea689cd2d4980228e5ac7d4b0c5f2"
+     "98d31022d732efa764712f52b6f5e5102813137f5689f7bf38b334235910ae9c"
     ],
     [
      "narrator",
@@ -3292,7 +3292,7 @@
    "prompts": [
     [
      "plan",
-     "88ac58094d27f78e23904c844d2eb4892f26963c1ce8cf75894b95a69c99cf06"
+     "025564360377813d93b69e821b2d105d986e1273d7879884ee3333df74425360"
     ],
     [
      "narrator",
@@ -3328,11 +3328,11 @@
    "prompts": [
     [
      "plan",
-     "cfc890a99e5b76945fdddeeefaa9deed07d3c1020d5d10f86d74d54d61f52fd7"
+     "82b30b621581a53d924e1dbfe2f75809abbabeb986af8b4e27ffb3213892ae89"
     ],
     [
      "plan_repair",
-     "8d33fd5c288815a3ef9a70eba918c94ec976dcd080a5f471a9b79bbbe3754f68"
+     "15bad5a913e1dc361587c010faaf36364ae4716f47b3896529436aa1c0522615"
     ],
     [
      "narrator",
@@ -3361,7 +3361,7 @@
    "prompts": [
     [
      "plan",
-     "b9f520c4c13f667ae71f65d51054a7d459efebd2646ad3abb65f59829aff7b89"
+     "084a2977f21225c5be7bf95603a390cf6c9b4dcc9667238da8147b19d8077fd7"
     ],
     [
      "narrator",
@@ -3390,7 +3390,7 @@
    "prompts": [
     [
      "plan",
-     "37a756cff1b10c36adc0fe749082c2c75c0cc59c6bf48594e2fb0c0932be0246"
+     "91e997914bf87e357e52159e4759df65325cd4b1d31bcd8c3feb5a552bd80f41"
     ],
     [
      "narrator",
@@ -3419,7 +3419,7 @@
    "prompts": [
     [
      "plan",
-     "ae58d103631bc32a075a7e385f2155d5b8ab20d84c009c1387a30ab82042bf53"
+     "61ba715d419b17050614fac811c52d4b175acd341c37f3b177f5dcb95773215b"
     ],
     [
      "narrator",
@@ -3448,7 +3448,7 @@
    "prompts": [
     [
      "plan",
-     "d1353e66358ebfc6e4e1f1662592b0c620087726e6b714c9535daef246f9088b"
+     "ffdebf4563baaa0775f122050e46f5fc868c222b51a43331ad0a96be866ac782"
     ],
     [
      "narrator",
@@ -3477,11 +3477,11 @@
    "prompts": [
     [
      "plan",
-     "2c9fbe0e08d5f32da3f5f31c79342082a56c2a587c643f6d30530682e3906021"
+     "381863354dbe8227c93332a0149abbd12ec0fb9a78a583dd4b87a683f4df3e37"
     ],
     [
      "plan_repair",
-     "c93fd26b4a09c77c6fac0a8e7d5b777faa016a5b422c3bc20f61bf633dbacabb"
+     "a6d82d1fa685f88c41d5c4461464e024868890279b30ad9ec9c5b5e736fd7bac"
     ]
    ],
    "unused": 0,
@@ -3493,7 +3493,7 @@
    "prompts": [
     [
      "plan",
-     "483a10349804867403e965ad85822f3dbd0400e5ea374c67adae7aacdc4d68d5"
+     "3b0bd971a0934e125657ce118a5236dd86c2ae9f6b319fd594c0f0a91c54e458"
     ],
     [
      "narrator",
@@ -3536,7 +3536,7 @@
    "prompts": [
     [
      "plan",
-     "9e841311d400e52e88749ca415f57f422f63588dc1f306a4c4d2083a6f283a0e"
+     "862ebc4aaeb99001d5bda054a5e39184bb31f33efb0b70dbf26a41103865b78f"
     ],
     [
      "narrator",
@@ -3565,7 +3565,7 @@
    "prompts": [
     [
      "plan",
-     "003303f29f9bb7183fb0de882438c0de90c0a6daa467c8a410b6e3750fafa690"
+     "67eeca0ab7eeb99bf620a2d2e56825db048a8a49722df335af5b9593120e26b8"
     ],
     [
      "narrator",
@@ -3594,7 +3594,7 @@
    "prompts": [
     [
      "plan",
-     "93320374d439b019f12688d29a1377c86951485262b382d3068728fc6beb9caa"
+     "a0b50c0631caeeeedb5f409d061c3e993e0666ad90bdafb303eacd8740c4914a"
     ],
     [
      "narrator",
@@ -3623,7 +3623,7 @@
    "prompts": [
     [
      "plan",
-     "52a61d40af4d445fa392de332ffd6c9c0af67790f3400c5cead8eee700d665f6"
+     "0fe2d321be94b12b95332fe0a0edafde61a61b501a74e59745f1d5159d0d10a5"
     ],
     [
      "narrator",
@@ -3652,7 +3652,7 @@
    "prompts": [
     [
      "plan",
-     "67670e6e715b4ebd296a5d957a881d12c48fc7609005dd9de7eb0092b984df48"
+     "dec99cc7ebc3cf091080f10d5d7b80b03e947ffae8f0b5b79b9bb310fc72f7ed"
     ],
     [
      "narrator",
@@ -3681,7 +3681,7 @@
    "prompts": [
     [
      "plan",
-     "9767ccbc43d2ac72db38c9f879dddaed440a340f8e5df62f45f26fccd1783d98"
+     "6d25fa6ffcbbb5a253a5a36b62fde71177e21afedcf3de2d1f43e4a4c49f8ea1"
     ],
     [
      "board",
@@ -3716,7 +3716,7 @@
    "prompts": [
     [
      "plan",
-     "be9d36a2146f43a433af4897db656e257d05a0b73cb0574d918d09830b8823d1"
+     "7c9b45739d4f8edd27d44e5adcfa22669f878f7a192ded553e7dfdec93c5cd48"
     ],
     [
      "board",
@@ -3751,7 +3751,7 @@
    "prompts": [
     [
      "plan",
-     "3edf0367892000dad4848c5b0d9df70f7bda07e922893a8db9a1b5772cfa9358"
+     "65f94dff115f0bea4e3b2fe57d361f295ce75bd226043f27cb558b3c0b6b08a1"
     ],
     [
      "board",
@@ -3793,7 +3793,7 @@
    "prompts": [
     [
      "plan",
-     "32e726fd135201bb84c7cd5be11fe09b4b72d736f6e9605b53f0e930ec5c3429"
+     "2a27efe4836a6e55dad3deff9dd37e84b7f3367a341ff9c87164960562920eec"
     ],
     [
      "board",
@@ -3835,7 +3835,7 @@
    "prompts": [
     [
      "plan",
-     "4ad94620886ebe83dc9f2974f0b121bc45f666b94a2c39b364a331b972f202de"
+     "7e46881f22fb518329da259c001aca7ef3f79e6d5a392997cad1fe4952c2fb65"
     ],
     [
      "board",
@@ -3880,7 +3880,7 @@
    "prompts": [
     [
      "plan",
-     "6470245a3de9796cedb10a540abaae5d122a21828cce7b7be7eb1f097ee7cb69"
+     "a6d11a4f26835612ed5010c0e725d8e56dbae03782419665a1ce0f7f5147de4e"
     ],
     [
      "narrator",
@@ -3923,7 +3923,7 @@
    "prompts": [
     [
      "plan",
-     "9cabec7fd54985fe302fb915041ee01d7a43aa0111a0cdb763708598db27f844"
+     "b1895a674d26fa2a39cc601b52f67e3a0d567b1eba91eeeffc18d70eac2cc665"
     ],
     [
      "party_decision",
@@ -3946,7 +3946,7 @@
    "prompts": [
     [
      "plan",
-     "6d5b204d65797e07d796b98b7005aaff5f190fb21464a58c9ccad4588ae98871"
+     "883af2352cd98174645f5493130581f26272d30325d791fd312745e4368c1357"
     ],
     [
      "narrator",
@@ -3975,7 +3975,7 @@
    "prompts": [
     [
      "plan",
-     "bbd5322aff16f6294dd99a4e28b544f67f217f7562ec1b2cf004d48e5a68389a"
+     "296ee2fd6a5585c92cefcee74bc1d6087339e25920725d04d40eb86796de0655"
     ],
     [
      "narrator",
@@ -4004,7 +4004,7 @@
    "prompts": [
     [
      "plan",
-     "3a25218e0ef1694e968b10c00d3d72bf5bacbfb3331d123b9077e3c0722ecd89"
+     "d40fc5b66b3397b00c473926baa180fd77989160c90c8ea2233a1939fee216e8"
     ],
     [
      "narrator",
@@ -4040,7 +4040,7 @@
    "prompts": [
     [
      "plan",
-     "9352fac5e3e9acf4e897e303b0f75f34da76116ba01bb3f6f105225d65375bc0"
+     "991d434128b6067b21ae575b9e7d11782c95338b7b70e0c643cd14cc56a90d70"
     ],
     [
      "narrator",
@@ -4069,7 +4069,7 @@
    "prompts": [
     [
      "plan",
-     "fa289513eb293b23ac37a0a69e49ebe5470fef275e98930ed1b0bda9cad4a522"
+     "ebe0ba204dcd99c4c192ce70d6b7a1b4af5cc5d52a38992f3ea573622d223811"
     ],
     [
      "narrator",
@@ -4093,12 +4093,12 @@
    "adapted": 1
   },
   "vale-242#31": {
-   "output": "c036b0df2fce4a1ed0cadf372927060d240ca55848c9bb9563de1b9bf86c47b4",
-   "world": "feaf07539356d7fdd79410437311c85988dc9191b44ba23fd62a00fad6af8619",
+   "output": "ed2121709b75eaac4570891bc6c4e8955bac88608dd317c5fdc28a4b54bcc388",
+   "world": "45ce4b1c12ae5cddd40caef7bda40c9bc63d899f8c738e1cd6621b50ddbd833f",
    "prompts": [
     [
      "plan",
-     "199f9e8dfd9f688c015b3889ed9878ef57f00b2deeee71e137d21c5efb336d60"
+     "9b21093b99227c0cea84dfd23c30907fb576246a11eafa66af125bac54e16e14"
     ],
     [
      "narrator",
@@ -4127,7 +4127,7 @@
    "prompts": [
     [
      "plan",
-     "c879daa0ebdfb9d641aa0c64906f250d41d3097619241c7af9fa01a4da6574a4"
+     "88e988ea819a0af526336cf0ab7d51f32902dc62b091e1451b9d28c41715653e"
     ],
     [
      "narrator",
@@ -4151,12 +4151,12 @@
    "adapted": 1
   },
   "vale-242#35": {
-   "output": "eec8faf632781a6d0e6b0b3ff239048f59a13796577aade19a8e508633795869",
-   "world": "6db2ae5b427def47014457e920053d64305f648f4177526a3001e2c2ca93aea8",
+   "output": "a7386e94266ce10ef9f88a1076419ecb5982a3c3e35296ea4639594b88bc0d1e",
+   "world": "1b63cdd58aed983eddf62e50f04fc4384a4fac92f581163c63a696934506ffd8",
    "prompts": [
     [
      "plan",
-     "c9c7664f6a0dfaf802e532a48002e6b2089f64ee95b2b5edf894ea290505a639"
+     "7d3f0c3fefa00e29200e5e7498cce20347721aa72eee59aabddf850fc3b030b1"
     ],
     [
      "narrator",
@@ -4185,7 +4185,7 @@
    "prompts": [
     [
      "plan",
-     "6088898fe4759d1cde1dda975ffd774f8f10a464138465aca6f799d80304756d"
+     "bb0a83425cd51c9b05fd50d8104a129b1a0329f65bb9bdf002cd334f0e14a192"
     ],
     [
      "narrator",
@@ -4214,7 +4214,7 @@
    "prompts": [
     [
      "plan",
-     "642cc84016e4a4675c60553e8d6d3534227f941b89a22a47361aef6eaab6ac76"
+     "12e9036e2804fb5436c631985c2c3e2ef4f5f633c050cddf0661e185bb7d68e8"
     ],
     [
      "narrator",
@@ -4263,7 +4263,7 @@
    "prompts": [
     [
      "plan",
-     "aef68eaa0383cede7597cef904ef18ff877d7c0a6fd7c5c767cc9f027b867c7b"
+     "6138473b56f8f49bc3d7fc22935cfceebbde0215aa40dbfe6381d3d16e9ba8b3"
     ],
     [
      "narrator",
@@ -4357,12 +4357,12 @@
    "adapted": 1
   },
   "y-234#39": {
-   "output": "a7521a18ef8e767ce8bd7912eeb129395daac8d682ff602435bea67d1cd482e3",
-   "world": "8cba467d820546adcacc603324f2ceb6ba3fafca80aaa6ea16a905959a0a69a5",
+   "output": "adf6d836bc954c510c5c8a33365da19947a362ca447532c410f2a173798932df",
+   "world": "808db48dc4dcc37a4b19b5b0267e0d918ad40ae2b93b1c3d7c75d7e253476c84",
    "prompts": [
     [
      "plan",
-     "eade3953cfc7bf28feac8b2ca3ffcc43744fd5f6b3dc7f1a1ff7196e8b96c2bf"
+     "048e15d04ae85e6d1d397a1e8676588dc6d88818f026640a31832feb40c85756"
     ],
     [
      "narrator",
@@ -4391,7 +4391,7 @@
    "prompts": [
     [
      "plan",
-     "c9cdceb3ab8ece9804eed82b7bd438b622523163273c6cdafc929718a170bf3f"
+     "2c87a96a23bd4b0986706b9aa32120f4d18adb95e8082221c1d85a5bfbb29638"
     ],
     [
      "narrator",

@@ -60,7 +60,7 @@ async function open(browser, scene) {
     });
     await page.goto('http://avereth.test/page.html');
     await page.waitForFunction(() => window.__ready === true);
-    const state = foldChat(structuredClone(scene.chat)).state;
+    const state = scene.state ?? foldChat(structuredClone(scene.chat)).state;
     await page.evaluate(([chat, s]) => window.__install(chat, s), [scene.chat, state]);
     const click = async (sel) => { await page.locator(sel).first().click(); };
     const chip = async () => (await page.locator('#avereth-action-chip > span[role="status"]').textContent()) || '';
@@ -154,5 +154,35 @@ test('HUD-01 protected: "Zurückweichen" with an attack is not combined; a mark 
         assert.equal(await t.page.evaluate(() => window.__sent), 1);
         assert.deepEqual(t.errors, []);
         await t.page.close();
+    } finally { await browser.close(); }
+});
+
+test('P03 G19/G20: two flanks in the current HUD, direction or separate focus before a Wave', { skip }, async () => {
+    const { projectBands } = await import('../../src/party_line.js');
+    const chat = gunzipSync(fs.readFileSync(new URL('../v4/fixtures/user22_277.jsonl.gz', import.meta.url)))
+        .toString().trim().split('\n').slice(1, 28).map(row => JSON.parse(row));
+    const state = structuredClone(foldChat(chat).state);
+    const [a, b] = [1, 2].map(n => 'mon.mossback_warrens_c1_l1_e1_' + n);
+    Object.assign(state.encounter.line.x, {pc: 0, [a]: -1, [b]: 1});
+    projectBands(state.encounter);
+    const browser = await pw.chromium.launch();
+    try {
+        const t = await open(browser, {chat, state});
+        await t.click('[data-avereth-action="move:closer"]');
+        assert.equal(await t.draft(), null);
+        assert.match(await t.chip(), /Richtung wählen/);
+        assert.ok(await t.page.locator('#avereth-way').isVisible());
+        await t.page.selectOption('#avereth-way', 'left');
+        const alone = (await t.draft()).selection;
+        assert.deepEqual([alone.kind, alone.dir, alone.direction, alone.target], ['move', 'closer', 'left', null]);
+        await t.click('[data-avereth-action="skill:mage.arcane_wave"]');
+        await t.click('[data-avereth-aim="' + b + '"]');
+        const first = (await t.draft()).selection.steps;
+        assert.deepEqual([first[0].target, first[0].direction, first[1].target, first[1].band], [null, 'left', b, 'MEDIUM']);
+        await t.page.selectOption('#avereth-move-target', a);
+        const named = (await t.draft()).selection.steps;
+        assert.deepEqual([named[0].target, named[0].direction, named[1].target, named[1].band], [a, undefined, b, 'MEDIUM']);
+        assert.equal(await t.page.evaluate(() => window.__sent), 0);
+        assert.deepEqual(t.errors, []);
     } finally { await browser.close(); }
 });

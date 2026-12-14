@@ -35,11 +35,11 @@ test('reference: the corpus holds every recorded engine call; the reference name
     assert.deepEqual(runs.map((r) => r.source.label).sort(), Object.keys(reference.runs).sort());
     assert.equal(reference.format, 'avereth-replay-baseline-1');
     // The audited transitions and the original gold reconciliation are documented in reference/README.md.
-    assert.equal(reference.sha, 'd53ae6560809d10810da9ed609369e98f4ad0b34');
-    assert.equal(reference.engine, '4.3.0-c.6.6.289');
+    assert.equal(reference.sha, '70ccd880f0540d31bc3fb5afec30905bd0d2bec3');
+    assert.equal(reference.engine, '4.3.0-c.6.6.290');
     assert.equal(reference.gold, true, 'outputs of the gold engine');
     assert.deepEqual(reference.ignored, IGNORED);
-    assert.deepEqual(reference.previous, { sha: 'b7e4dc9aa6bda76d23182ee8861adeb8329d24c9', engine: '4.3.0-c.6.6.287', differing: 704, accepted: 704, by_rule: 0 });
+    assert.deepEqual(reference.previous, { sha: 'd53ae6560809d10810da9ed609369e98f4ad0b34', engine: '4.3.0-c.6.6.289', differing: 162, accepted: 162, by_rule: 0 });
     assert.equal(Object.values(reference.runs).reduce((n, r) => n + Object.keys(r.cases).length, 0), 2235);
     // the accepted list belongs to this reference and starts empty after each rebase
     assert.equal(ACCEPTED.reference_sha, reference.sha);
@@ -176,10 +176,10 @@ test('rules: a reasoned rule accepts only protocol and diagnostic differences, n
 test('modern: the reference names its product commit, the incomplete physical paths and the cases not reviewed one by one', () => {
     assert.equal(MODERN.format, 'avereth-modern-reference-1');
     // The audited transitions and the original gold reconciliation are documented in reference/README.md.
-    assert.equal(MODERN.sha, 'd53ae6560809d10810da9ed609369e98f4ad0b34');
-    assert.equal(MODERN.engine, '4.3.0-c.6.6.289');
+    assert.equal(MODERN.sha, '70ccd880f0540d31bc3fb5afec30905bd0d2bec3');
+    assert.equal(MODERN.engine, '4.3.0-c.6.6.290');
     assert.equal(MODERN.gold, true);
-    assert.deepEqual(MODERN.previous, { sha: 'b7e4dc9aa6bda76d23182ee8861adeb8329d24c9', engine: '4.3.0-c.6.6.287', accepted_by_rule: 207, accepted_by_case: 49 });
+    assert.deepEqual(MODERN.previous, { sha: 'd53ae6560809d10810da9ed609369e98f4ad0b34', engine: '4.3.0-c.6.6.289', accepted_by_rule: 105, accepted_by_case: 8 });
     assert.equal(Object.keys(MODERN.cases).length, 298);
     // .287 GPT-287-01: five sage-248 turns in the hall on a new day ask the day's board, the corpus (.248) has no answer for it;
     // Arch-P4 (§13.7.4): aa-234#43 and quill-244#86 need no recorded repair call any more – their paths are whole

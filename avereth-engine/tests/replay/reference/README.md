@@ -11,6 +11,13 @@ Seit der Repository-Konsolidierung vom 02.12.2026 vergleichen die Replays gegen 
 
 ## Aktueller Stand
 
+### P03 · Kampfgeometrie · 4.3.0-c.6.6.290 · 14.12.2026
+
+Produkt `70ccd880f0540d31bc3fb5afec30905bd0d2bec3` gegen `d53ae6560809d10810da9ed609369e98f4ad0b34`. Listen mit Begründungen vor dem Rebase am Commit `70ccd880f0540d31bc3fb5afec30905bd0d2bec3`, beide Vergleiche mit vollständigem Gold-Zustand.
+
+- Batch 2.235, davon 162 abweichend, 162 mit exaktem Fingerabdruck und 0 per Regel zugelassen. Kein offener oder veralteter Fall.
+- Modern 298, davon 105 nur über die Promptregel und 8 per Eintrag. Keiner der bekannten Fehlerfälle änderte sich. Keine offenen oder veralteten Fälle. Die Klassen von vale-242#24 und #34 und die neun unvollständigen Aufzeichnungen bleiben bestehen.
+
 ### AP0 · reguläre Übernahme · 4.3.0-c.6.6.289 · 14.12.2026
 
 Produkt `d53ae6560809d10810da9ed609369e98f4ad0b34` gegen `b7e4dc9aa6bda76d23182ee8861adeb8329d24c9`. Listen mit Begründungen vor dem Rebase am Commit `2e38a8bd626ff7628bb1faacfbf4842bb7417020`, beide Vergleiche mit vollständigem Gold-Zustand.

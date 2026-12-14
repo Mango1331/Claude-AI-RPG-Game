@@ -1,6 +1,6 @@
 # Tests der Avereth Engine: Profile und Abnahmeumfang
 
-Stand: Repository-Konsolidierung 02.12.2026, Build 4.3.0-c.6.6.282; Atmosphäre-Modus und IMM-Tests seit Build .283; Dateizahlen auf dem Experimentbranch `experiment/287-architecture-simplification` Stand Mechanikrunde Paket 6 (10.12.2026), aktive Replay-Referenz `b7e4dc9a` mit der begründeten Abweichungsliste `tests/replay/reference/accepted.json` (reguläre .287: `b4abc8ab`). Verbindliche Regeln dazu, welche Prüfung zu welcher Änderung gehört, stehen in der Arbeitsweise auf `main` (`01_ARBEITSWEISE_GPT_CODEX.md`, Abschnitt „Abnahmestrategie“). Diese Datei beschreibt die Befehle.
+Historische Zählbasis der Übersicht: Repository-Konsolidierung 02.12.2026, Build 4.3.0-c.6.6.282; Atmosphäre-Modus und IMM-Tests seit Build .283; Dateizahlen auf dem Experimentbranch `experiment/287-architecture-simplification` Stand Mechanikrunde Paket 6 (10.12.2026), aktive Replay-Referenz `b7e4dc9a` mit der begründeten Abweichungsliste `tests/replay/reference/accepted.json` (reguläre .287: `b4abc8ab`). Verbindliche Regeln dazu, welche Prüfung zu welcher Änderung gehört, stehen in der Arbeitsweise auf `main` (`01_ARBEITSWEISE_GPT_CODEX.md`, Abschnitt „Abnahmestrategie“). Diese Datei beschreibt die Befehle.
 
 ## Profile
 
@@ -23,7 +23,7 @@ Jede Testdatei gehört genau einer Klasse an: `core`, `ui`, `replay`, `host`, `t
 
 ## Replay
 
-- Aktive Referenz: `tests/replay/reference/`. Auf dem Experimentbranch ist es seit Paket 5 der Stand `720e7466` (erste Gold-Referenz der Architekturtransformation, Batch und Modern); die reguläre .287 behält `b4abc8ab` (Produkt .287 mit den GPT-Restkorrekturen; zuvor .287, `0f3ef322`); Herkunft, Einordnung der Abweichungen (`state:mechanical`, `state:narrative`, `diagnostic`, `protocol`, `structure`), Regeln und `--rebase`: [README](../tests/replay/reference/README.md).
+- **Aktive Goldreferenz** in `tests/replay/reference/` ab P03, `4.3.0-c.6.6.290`. Produkt `70ccd880` auf `experiment/211-openrouter-helper-single-runner`, davor AP0 `d53ae656` und `b7e4dc9a`. [Referenzkette und Regeln](../tests/replay/reference/README.md). Die Einzelbelege vor dem Rebase sind am jeweiligen Produkt- oder Prüfcommit erhalten.
 - `npm run replay:check` vergleicht den Batch-Korpus (2.235 Fälle, rund 75 s); `npm run replay:modern` den Modern-Korpus (298 Fälle, rund 15 s).
 - Nach einem Patch mit beabsichtigten Änderungen schreibt `--rebase` am Abschlussstand die nächste Referenz. Das geht nur, wenn nichts offen oder veraltet ist. Danach beginnt die Abnahmeliste leer; es entsteht keine Kette.
 - Die historische Vollprüfung gegen .126 mit allen Abnahmelisten bleibt am Commit `920d1d7b` verfügbar (Befehl in der README) und ist keine reguläre Pflicht.

@@ -648,6 +648,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (!seen) emit({ t: 'scene.concealed', d: { ids: [...new Set([...(s.scene.concealed || []), ...ids])] } });
     };
     const namedHere = new Set(); // Patch 4: the creatures an entry of this answer named (new, returning or named again)
+    const huntSingles = new Set(); // GPT-U30-02: the members of a hunt's group find a line of one of this answer named
     const cap = s.encounter ? content.rules.time.combat_cap_min : auth.timeCap ?? content.rules.time.default_cap_min;
     // Prototype C (auth.c): the minutes the engine already booked for this turn's activities count as used; the
     // extractor's time for the same span is not booked again (its minutes cover the booked ones first)
@@ -977,23 +978,58 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // User30 .289 (A2, C30-08): the groups of people who face him that this reply brought (their members not yet told
     // apart on a line of their own), and the group itself: those already facing him here count among the number told (the
     // leader of this reply, the group named again) unless more of them come (more true); only the rest are new
+    // GPT-U30-03 (GPT-Codereview .289: the poachers' line counted the three toll-men of the same reply among its four, and
+    // all of them became one group): two group lines of one reply of different kinds are two groups – neither counts the
+    // other's members; a line of one of them, with several groups not yet told apart, is one of the group of its kind,
+    // else no one the engine can tell apart (group_unclear, nobody new); those who come to join them (more) join the
+    // group of their kind when several face him; and at the reply's end each group faces him as its own group (a fight
+    // with one is not a fight with the other). One group line, a group named again and the leader stay as before
     const foeGroups = [];
-    const groupMember = () => {
-        for (const x of foeGroups) { const id = x.ids.find((y) => !x.used.has(y)); if (id) { x.used.add(id); return id; } }
-        return null;
+    const foeKind = (x) => normText(singularPerson(String(x || ''))).split(/\s+/).filter(Boolean).at(-1) || null;
+    const workKind = (id) => foeKind(truth(s, id, 'occupation')[0]?.o || s.entities[id]?.descriptors?.[0]);
+    const UNTOLD = Symbol('untold');
+    const groupMember = (d) => {
+        const open = foeGroups.filter((x) => x.ids.some((y) => !x.used.has(y)));
+        const kind = open.length > 1 ? open.filter((x) => x.kind && x.kind === foeKind(d.role)) : open;
+        if (open.length > 1 && kind.length !== 1) return UNTOLD;
+        const x = kind[0];
+        if (!x) return null;
+        const id = x.ids.find((y) => !x.used.has(y));
+        x.used.add(id);
+        return id;
     };
     // the living members of a group of people here (two or more of them) whose work is the line's ("toll-man")
     const groupMatesHere = (d) => {
-        const head = (x) => normText(singularPerson(String(x || ''))).split(/\s+/).filter(Boolean).at(-1) || null;
-        const want = head(d.role);
+        const want = foeKind(d.role);
         if (!want) return [];
         const living = s.scene.present.filter((id) => s.entities[id]?.kind === 'npc' && s.entities[id].group && statusOf(s, id) !== 'dead');
         const sized = living.filter((id) => living.filter((x) => s.entities[x].group === s.entities[id].group).length > 1);
-        return sized.filter((id) => head(truth(s, id, 'occupation')[0]?.o || s.entities[id].descriptors?.[0]) === want);
+        return sized.filter((id) => workKind(id) === want);
+    };
+    /** those facing him here, by the group they face him in: a group line of this reply, a group of before, or alone */
+    const facingGroups = () => {
+        const threats = s.scene.present.filter((id) => id !== 'pc' && s.entities[id]?.kind === 'npc' && statusOf(s, id) !== 'dead'
+            && (s.scene.threats || []).includes(id) && !s.party?.members?.[id] && !following(s).some((m) => m.who === id));
+        const out = new Map();
+        for (const id of threats) {
+            const line = foeGroups.findIndex((x) => x.all.includes(id));
+            const g = s.entities[id].group;
+            const key = line >= 0 ? `line:${line}` : g && threats.filter((x) => s.entities[x].group === g).length > 1 ? `group:${g}` : 'alone';
+            out.set(key, [...(out.get(key) || []), id]);
+        }
+        return out;
     };
     const foeGroup = (d, told) => {
-        const facing = s.scene.present.filter((id) => id !== 'pc' && s.entities[id]?.kind === 'npc' && statusOf(s, id) !== 'dead'
-            && (s.scene.threats || []).includes(id) && !s.party?.members?.[id] && !following(s).some((m) => m.who === id));
+        const want = foeKind(d.role);
+        const here = facingGroups();
+        const ofKind = (ids) => !!want && ids.some((id) => workKind(id) === want || foeGroups.some((x) => x.kind === want && x.all.includes(id)));
+        const clusters = [...here].filter(([k]) => k !== 'alone');
+        // those facing him count among the number told as before (the leader of this reply, the group named again),
+        // except the members of another group line of this reply (another kind); those who come to join them (more)
+        // join the one group here, or with several the group of their kind (none of their kind: a group of their own)
+        const facing = d.more === true
+            ? (clusters.length <= 1 ? [...here.values()].flat() : clusters.filter(([, ids]) => ofKind(ids)).flatMap(([, ids]) => ids))
+            : [...here].filter(([k]) => !k.startsWith('line:') || foeGroups[Number(k.slice(5))].kind === want).flatMap(([, ids]) => ids);
         const n = d.more === true ? told : Math.max(0, told - facing.length);
         const made = n ? newEntity({ ...d, name: null, role: singularPerson(d.role || '') || null, desc: (d.desc || []).map(oneOfGroup), count: n, relevant: true }, 'npc') : [];
         const ids = [...(d.more === true ? [] : facing), ...made];
@@ -1002,21 +1038,34 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (d.name) refs.set(normText(d.name), ids[0]);
         groups.set(normText(d.ref), ids);
         // (those who come to join them – more – join their group)
-        foeGroups.push({ ref: normText(d.ref), ids: made, all: [...new Set([...facing, ...made])], used: new Set() });
+        foeGroups.push({ ref: normText(d.ref), kind: want, ids: made, all: [...new Set([...facing, ...made])], used: new Set() });
     };
     // ... and at the reply's end the adversaries it brought (a group's, each one on a line of its own) and those already
     // facing him that a group of it counted face him as one group: a fight with one of them is a fight with all of them
-    // (group_combat.js groupJoiners); never one who is no threat, a creature or a member of his party
+    // (group_combat.js groupJoiners); never one who is no threat, a creature or a member of his party. GPT-U30-03: each
+    // group line of the reply its own group; the others it brought join the one group line (as before), or with several
+    // the group of their kind, else they face him together as a group of their own
     const foesTogether = () => {
-        const foes = [...new Set([...foeGroups.flatMap((x) => x.all), ...[...bornHere].filter((id) => s.entities[id]?.kind === 'npc' && (s.scene.threats || []).includes(id))])]
-            .filter((id) => s.entities[id]?.kind === 'npc' && s.scene.present.includes(id) && statusOf(s, id) !== 'dead' && !s.party?.members?.[id]);
-        if (foes.length < 2) return;
+        const living = (id) => s.entities[id]?.kind === 'npc' && s.scene.present.includes(id) && statusOf(s, id) !== 'dead' && !s.party?.members?.[id];
+        const loose = [...bornHere].filter((id) => s.entities[id]?.kind === 'npc' && (s.scene.threats || []).includes(id) && !foeGroups.some((x) => x.all.includes(id)));
+        const sets = foeGroups.length <= 1 ? [{ ref: foeGroups[0]?.ref, made: foeGroups[0]?.ids || [], ids: [...(foeGroups[0]?.all || []), ...loose] }]
+            : foeGroups.map((x) => ({ ref: x.ref, made: x.ids, ids: [...x.all, ...loose.filter((id) => x.kind && workKind(id) === x.kind)] }));
+        if (foeGroups.length > 1) {
+            const rest = loose.filter((id) => !sets.some((x) => x.ids.includes(id)));
+            if (rest.length) sets.push({ ref: null, made: [], ids: rest });
+        }
         const taken = new Set(Object.values(s.entities).map((e) => e.group).filter(Boolean));
-        const base = foeGroups[0]?.ref || normText(s.entities[foes[0]].descriptors?.[0] || 'adversaries');
-        let group = foes.filter((id) => !bornHere.has(id)).map((id) => s.entities[id].group).find(Boolean)
-            || foeGroups.flatMap((x) => x.ids).map((id) => s.entities[id]?.group).find(Boolean) || null;
-        if (!group) { group = base; for (let n = 2; taken.has(group); n++) group = `${base} ${n}`; }
-        for (const id of foes) if (s.entities[id].group !== group) emit({ t: 'entity.updated', d: { id, set: { group } } });
+        const done = new Set();
+        for (const set of sets) {
+            const foes = [...new Set(set.ids)].filter((id) => living(id) && !done.has(id));
+            if (foes.length < 2) continue;
+            const base = set.ref || normText(s.entities[foes[0]].descriptors?.[0] || 'adversaries');
+            let group = foes.filter((id) => !bornHere.has(id)).map((id) => s.entities[id].group).find(Boolean)
+                || set.made.map((id) => s.entities[id]?.group).find(Boolean) || null;
+            if (!group) { group = base; for (let n = 2; taken.has(group); n++) group = `${base} ${n}`; }
+            taken.add(group);
+            for (const id of foes) { done.add(id); if (s.entities[id].group !== group) emit({ t: 'entity.updated', d: { id, set: { group } } }); }
+        }
     };
     const newEntity = (d, kind, { slot = null, sightAt = null } = {}) => {
         // Patch 8 (src/v4/living.js): a creature of an encounter the engine placed ahead is that encounter, its slot of
@@ -1922,7 +1971,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     ? (Number.isInteger(d.count) && d.count > 1 ? Math.min(12, d.count) : collectivePerson(d.role, d.desc, d.name) ? groupSize(d.role, d.desc, d.name) : null) : null;
                 if (told) { foeGroup(d, told); break; }
                 // (one of such a group this reply brought, told on its own line: that one of them, not one more)
-                const member = cPath && rulesetOf(s) >= 2 && d.present !== false && d.threat === true && !d.name && d.more !== true ? groupMember() : null;
+                const member = cPath && rulesetOf(s) >= 2 && d.present !== false && d.threat === true && !d.name && d.more !== true ? groupMember(d) : null;
+                if (member === UNTOLD) {
+                    reject(d, 'group_unclear', `${d.role || d.ref}: one of the ${foeGroups.length} groups facing him; the reply does not say of which (their kind)`);
+                    break;
+                }
                 if (member) {
                     refs.set(normText(d.ref), member);
                     if (d.role && normText(d.role) !== normText(truth(s, member, 'occupation')[0]?.o || '')) occupation(member, d.role);
@@ -2077,9 +2130,21 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const many = d.count;
                 if (animal && found.includes(animal.id) && d.present !== false && Number.isInteger(many) && many >= 1 && many <= found.length && !d.more
                     && (d.ref === animal.id || (sameSpecies(memberSpecies(content, d.species || ''), animal.species || '') && !(s.entities[referred] && !found.includes(referred))))) {
-                    refs.set(normText(d.ref), found[0]);
-                    if (many > 1) groups.set(normText(d.ref), found.slice(0, many));
-                    for (const id of found.slice(0, many)) namedHere.add(id);
+                    // GPT-U30-02 (GPT-Codereview .289: a line per goblin bound each line to the first of them – two never placed,
+                    // and the line by the third's id moved the first): each line of the reply names its own of them. A line by
+                    // the id of one of them is that one, wherever it stands; a line of one is the first of them that no line of
+                    // one and no line by its id names; a line of several takes those not yet named first. A line of one when
+                    // every one of them is named already is none the engine can tell apart: nobody, and nobody new beside them
+                    const own = found.includes(referred) ? referred : null;
+                    const byId = new Set(steps.map(({ d: x }) => x).filter((x) => x?.type === 'creature.new').flatMap((x) => [x.ref, x.id]).filter((x) => found.includes(x)));
+                    const open = found.filter((id) => id !== own && !huntSingles.has(id) && !byId.has(id));
+                    const rest = found.filter((id) => id !== own && !open.includes(id));
+                    const pick = (own ? [own, ...open, ...rest] : many === 1 ? open : [...open, ...rest.filter((id) => !huntSingles.has(id)), ...rest.filter((id) => huntSingles.has(id))]).slice(0, many);
+                    if (!pick.length) { reject(d, 'group_unclear', `every one of the ${found.length} found here is named by a line of its own already`); break; }
+                    refs.set(normText(d.ref), pick[0]);
+                    if (many > 1) groups.set(normText(d.ref), pick);
+                    else huntSingles.add(pick[0]);
+                    for (const id of pick) namedHere.add(id);
                     break;
                 }
                 const interior = trueDungeonOf(s,s.scene.at);
@@ -5386,13 +5451,16 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     /**
      * User30 .289 A3: his goods a buyer here has before her as this reply begins – the lines of her bids here open then
      * and his sale steps to her this turn – as far as he still holds them (object → {object, what, qty}), or null.
+     * GPT-U30-01 (GPT-Codereview): an earlier bid of hers belongs to the lot only where it is for goods of this price
+     * (the same lot priced anew, C30-A3 M196); a bid of hers for other goods is a package of its own and stays one, as
+     * a sale step of an earlier turn does.
      */
-    function lotOnTable(buyer) {
+    function lotOnTable(buyer, named) {
         const made = new Set(events.filter((e) => e.t === 'offer.created').map((e) => e.d.offer.id));
         const closed = new Set(events.filter((e) => e.t === 'offer.closed').map((e) => e.d.id));
         const bids = Object.values(s.offers || {}).filter((o) => o.bid && o.seller === buyer && o.at === s.scene.at && !made.has(o.id)
-            && (o.status === 'open' || closed.has(o.id)));
-        const steps = (s.decisions || []).filter((x) => x.kind === 'sale' && x.seller === buyer && x.at === s.scene.at && typeof x.object === 'string');
+            && (o.status === 'open' || closed.has(o.id)) && (o.lines || []).some((l) => named.some((n) => n.object === tradeObject(s, content, l.object)?.id)));
+        const steps = (s.decisions || []).filter((x) => x.kind === 'sale' && x.seller === buyer && x.at === s.scene.at && x.turn === s.turn && typeof x.object === 'string');
         const lot = new Map();
         for (const x of [...bids.flatMap((o) => o.lines || []), ...steps]) {
             const o = tradeObject(s, content, x.object);
@@ -5457,7 +5525,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // the counter): a price for the whole lot that names no goods of its own is for all his goods the buyer has before
         // her (lotOnTable), never silently for part of them. Only where the lines are part of that lot; anything else
         // stays as the report names it
-        const table = WHOLE_LOT_SAID.test(`${d.said ?? ''} ${d.pricing?.quote ?? ''}`) && !namesGoods(`${d.said ?? ''} ${d.pricing?.quote ?? ''}`) ? lotOnTable(buyer) : null;
+        const table = WHOLE_LOT_SAID.test(`${d.said ?? ''} ${d.pricing?.quote ?? ''}`) && !namesGoods(`${d.said ?? ''} ${d.pricing?.quote ?? ''}`) ? lotOnTable(buyer, lines) : null;
         if (table && lines.every((l) => (table.get(l.object)?.qty ?? 0) >= l.qty)
             && (table.size > lines.length || lines.some((l) => table.get(l.object).qty > l.qty))) {
             emit({ t: 'note', d: { kind: 'bid.lot.completed', seq: d.seq ?? 0, buyer, named: lines.map((l) => `${l.object}×${l.qty}`), lot: [...table.values()].map((x) => `${x.object}×${x.qty}`) } });

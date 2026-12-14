@@ -61,7 +61,7 @@ import { jobAction, jobOf } from './private_jobs.js';
 import { acceptPassive, declinePassive } from './passive_growth.js';
 import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './skill_growth.js';
 import { classOffer, classSelection, acceptClass } from './class_growth.js';
-import { PRICE_QUESTION, paidWorkLine, claimFor, claimText, heldTreatmentFor, redeemTreatment, treatmentText, askedAnew, wantedUnits, leadingCount, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose, offerAvailability, purchaseQuantityLimit, namesParty, heldUnits } from './trade.js';
+import { PRICE_QUESTION, paidWorkLine, claimFor, claimText, heldTreatmentFor, redeemTreatment, treatmentText, askedAnew, wantedUnits, leadingCount, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidPart, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose, offerAvailability, purchaseQuantityLimit, namesParty, heldUnits } from './trade.js';
 import { sceneStep, sceneSprint, sceneHandle } from './scene_handles.js';
 import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved, huntPrey, huntedBefore } from './pulse.js';
 import { hintFinish } from './hint_slot.js';
@@ -787,7 +787,23 @@ function acceptBid(s, content, c, ctx, emit, o) {
     // a bid priced only for the whole lot is accepted whole unless he holds part of it back in words ("only the
     // fangs", "but I keep the sacs"): the line ids a planner copies along are no choice of his (live: lines ["l1"])
     const priced = (o.lines || []).every((l) => Number.isInteger(l.price_gold));
-    const sale = bidSale(s, o, priced || PART_ONLY.test(c.quote || '') ? c.lines : null, c.hudTrade?.rows);
+    let ids = (priced || PART_ONLY.test(c.quote || '')) && Array.isArray(c.lines) && c.lines.length ? c.lines : null;
+    // User30 .289 GPT-U30-01 ("Deal, but I keep the bones" to one price for the fangs, pelts and bones sold the bones with
+    // them, wherever no positions came along): what his words keep back is never sold, the goods after "only" are his
+    // choice, and fewer units than a line holds ("only five of the fangs", or the step's number for its one line) are a
+    // part of the lot. A part of a lot priced only whole is a question for the buyer (bidSale), never a sale of all of it
+    let positions = null;
+    if (!c.hudTrade) {
+        const words = bidPart(c.quote || '', o.lines || []);
+        if (words.kept.length) ids = (ids ? o.lines.filter((l) => ids.includes(l.id)) : o.lines).filter((l) => !words.kept.includes(l)).map((l) => l.id);
+        else if (!ids && words.only.length && words.only.length < o.lines.length) ids = words.only.map((l) => l.id);
+        if (ids && !ids.length) return { status: 'refused', reason: 'nothing to sell', line: `NOT SOLD — his words keep back all of ${bidText(o.lines)}; nothing is sold under ${who(s, o.seller)}'s bid. Nothing changes hands.` };
+        const sold = ids ? o.lines.filter((l) => ids.includes(l.id)) : o.lines;
+        if (sold.length === 1 && Number.isInteger(c.qty) && c.qty > 0 && c.qty < (sold[0].qty ?? 1) && !words.units.has(sold[0].id)) words.units.set(sold[0].id, c.qty);
+        if (sold.length && sold.length === (ids || sold.map((l) => l.id)).length && sold.some((l) => words.units.has(l.id)))
+            positions = sold.map((l) => ({ id: l.id, units: words.units.get(l.id) ?? l.qty }));
+    }
+    const sale = bidSale(s, o, positions ? null : ids, c.hudTrade?.rows ?? positions);
     if (sale.error) {
         if (sale.stale) emit({ t: 'offer.closed', d: { id: o.id, status: 'expired' } });
         return { status: 'refused', reason: sale.stale ? 'no longer held' : 'part of a lot', line: `NOT SOLD — ${sale.error}. Nothing changes hands; the buyer may name a new price.` };
@@ -2494,7 +2510,8 @@ const HANDLERS = {
         if (!o && !c.inquiry && noThingOfHis(s, content, c)) {
             const t = consentTarget(s, content, c, env(ctx).text);
             if (t?.several) return whichOffer(s, t.several);
-            if (t) return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: t.offer.id, lines: null, qty: null }, ctx, emit);
+            // GPT-U30-01: the number his step names stays his (acceptBid reads it with his words)
+            if (t) return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: t.offer.id, lines: null, qty: Number.isInteger(c.qty) ? c.qty : null }, ctx, emit);
         }
         if (!o || o.holder?.entity !== 'pc') return { status: 'refused', reason: 'he does not hold it', line: `CANNOT SELL — he does not hold ${o ? o.name : 'that'}.` };
         if (c.to && !present(s, c.to)) return { status: 'refused', reason: 'nobody to sell to', line: `CANNOT SELL — ${who(s, c.to)} is not here.` };
@@ -2529,7 +2546,11 @@ const HANDLERS = {
         if (!c.hudTrade && c.offer !== REGISTRATION_OFFER && !s.offers?.[c.offer]) {
             const t = consentTarget(s, content, c, env(ctx).text);
             if (t?.several) return whichOffer(s, t.several);
-            if (t) c = { ...c, offer: t.offer.id, lines: t.lines };
+            // GPT-U30-01: the positions his step chose stay his choice; the assignment adds only what the step left open. Of a
+            // bid priced only whole they are his choice as acceptBid reads them (his words hold part back), not ids copied along
+            const own = (o) => Array.isArray(c.lines) && c.lines.length && (!o.bid || PART_ONLY.test(c.quote || '')
+                || (o.lines || []).every((l) => Number.isInteger(l.price_gold)));
+            if (t) c = { ...c, offer: t.offer.id, lines: own(t.offer) ? c.lines : t.lines };
         }
         const o = s.offers[c.offer];
         if (!o || o.status !== 'open') {

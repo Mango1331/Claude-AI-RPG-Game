@@ -1255,5 +1255,55 @@ export function bidSale(s, offer, lineIds = null, positions = null) {
     return { lines, gold };
 }
 
+/**
+ * User30 .289 GPT-U30-01 (GPT-Codereview: "Deal, but I keep the bones" to one price for the fangs, pelts and bones sold
+ * the bones with them): what his own words take of a buyer's lot. A good is named by the last word of its name ("bones"
+ * names every line of bones). Kept back: the lines a clause of his names after "keep", "hold back", "except", "but not",
+ * "apart from", "without", "leave out", or before "stay(s) with me". Chosen: the lines named after "only" or "just". A
+ * count right before goods of a line ("five of the fangs") that is fewer than its units is that many units; in a
+ * kept-back clause it is the units he keeps. Only what his words name: words that name no goods of the lot change nothing.
+ * @returns {{kept: object[], only: object[], units: Map<string, number>}}
+ */
+const KEEP_BACK = /\b(?:keep(?:s|ing)?|kept|hold(?:s|ing)?\s+back|except(?:ing)?|but\s+not|apart\s+from|without|leav(?:e|es|ing)\s+out)\b/;
+const STAYS_WITH_ME = /\b(?:stays?|staying|remains?)\s+with\s+(?:me|him|alaric)\b/;
+const PRICE_WORD = /^(?:gold|golds|silver|silvers|copper|coppers|coin|coins|cp|sp|gp|crown|crowns|piece|pieces)$/;
+export function bidPart(quote, lines = []) {
+    const head = (what) => flat(what).split(' ').at(-1)?.replace(/s$/, '');
+    const named = (text) => { const words = new Set(flat(text).split(' ').map((w) => w.replace(/s$/, ''))); return lines.filter((l) => words.has(head(l.what))); };
+    const kept = new Set(), only = new Set(), units = new Map();
+    // a count is the whole run of number words ("twenty-seven" is 27, never "seven"), read right before goods of a line
+    const counts = (text, keeping) => {
+        const words = flat(text).split(' ');
+        const numeric = (w) => !/^(?:a|an|and)$/.test(w) && numberRuns(w).length === 1;
+        for (let i = 0; i < words.length; i++) {
+            if (!numeric(words[i]) || (i > 0 && numeric(words[i - 1]))) continue;
+            let end = i + 1;
+            while (end < words.length && numeric(words[end])) end++;
+            const n = numberRuns(words.slice(i, end).join(' '));
+            if (n.length !== 1 || !(n[0] > 0)) continue;
+            for (const next of words.slice(end, end + 5)) {
+                if (PRICE_WORD.test(next) || numeric(next)) break;
+                const l = lines.find((x) => head(x.what) === next.replace(/s$/, ''));
+                if (!l) continue;
+                const sold = keeping ? (l.qty ?? 1) - n[0] : n[0];
+                if (sold > 0 && sold < (l.qty ?? 1)) units.set(l.id, sold);
+                break;
+            }
+        }
+    };
+    for (const clause of String(quote || '').split(/[.;!?]+/)) {
+        const t = flat(clause);
+        const k = t.search(KEEP_BACK);
+        const stay = t.match(STAYS_WITH_ME);
+        const [take, keep] = k >= 0 ? [t.slice(0, k), t.slice(k)] : stay ? ['', t.slice(0, stay.index)] : [t, ''];
+        counts(take, false);
+        counts(keep, true);
+        for (const l of named(keep)) if (!units.has(l.id)) kept.add(l);
+        const o = take.match(/\b(?:only|just)\b(.*)$/);
+        if (o) named(o[1]).forEach((l) => only.add(l));
+    }
+    return { kept: [...kept], only: [...only].filter((l) => !kept.has(l)), units };
+}
+
 /** "F-Rank Mudwyrm Skin ×2, F-Rank Mudwyrm Fang ×2": the things of a bid. */
 export const bidText = (lines) => lines.map((l) => `${l.what} ×${l.qty}`).join(', ');

@@ -37,7 +37,8 @@ P03 (relativer Kampf), TECH-02 und die HUD-Neugestaltung bleiben zurückgestellt
 | `56033f5e` | AP6 | Test-XP-Faktor neuer Kampagnen (Standard 1) |
 | `8166f07d` | Abschluss | Version .289, Replay-Annahmen, ST-Haken |
 | `1b63eedf` | Abschluss | B3-Folgen in zwei Replay-Tests (`mechnt_combat`, `naturtest_combat`) |
-| folgend | Abschluss | Revisionstest der Gruppenjagd, Dokumentation |
+| `1d47e23a` | Abschluss | Revisionstest der Gruppenjagd, Dokumentation |
+| folgend | Restkorrekturen | GPT-U30-01 Handelszustimmung, GPT-U30-02 Einzelreferenzen der Gruppenjagd, GPT-U30-03 getrennte menschliche Gruppen (unabhängiger GPT-Codereview) |
 
 ## Was sich im Spiel ändert
 
@@ -134,6 +135,61 @@ Isolierte ST-Haken in `campaign_current`:
 - **In der Abnahme gefunden und behoben:**
   - b16-rogue-sale#63: Ein Kampf behält die Bezeichnungen, die er vergeben hat (Regressionstest in AP5).
   - „Risen Bones“: Die Inhaltsart ist unveränderlich.
+
+## Restkorrekturen nach dem GPT-Codereview (GPT-U30-01 bis -03)
+
+Der unabhängige GPT-Codereview hat AP1–AP6 angenommen und drei gezielte Restbefunde benannt. Alle drei waren reproduzierbar und sind korrigiert. AP1, AP5 und AP6 sind unverändert; die Engineversion bleibt `4.3.0-c.6.6.289`; Prompts, Extractor- und Deltavertrag sind unverändert.
+
+**GPT-U30-01 · Handelszustimmung** (`src/v4/commands.js`, `src/v4/trade.js`, `src/v4/world.js`)
+- **Befund:** „Deal, but I keep the bones“ auf ein Gesamtgebot für Felle, Fänge und Knochen verkaufte die Knochen mit, auf 4 von 5 Wegen. Betroffen waren drei Wege:
+  - Zustimmung ohne Angebot;
+  - Zustimmung ohne Angebot mit gewählten Positionen;
+  - Verkauf ohne Ware.
+
+  Dazu kam der schon vor .289 bestehende Weg „Angebot genannt, keine Positionen“. „Only five of the fangs“ verkaufte auf allen drei Wegen alle zehn. Eine gewählte Position eines Verkaufsangebots ging ohne Angebots-ID verloren; die Engine fragte dann nach.
+- **Ursachen:**
+  - `consentTarget` ersetzte die Positionen des Schritts durch die Zuordnung, der `sell`-Weg setzte Positionen und Zahl auf null.
+  - `acceptBid` las Zurückbehaltenes und kleinere Mengen nur mit mitgelieferten Zeilen.
+  - `lotOnTable` nahm jedes ältere offene Gebot des Käufers hier und Verkaufsschritte früherer Züge in „the whole lot“ auf.
+- **Korrektur:**
+  - Die Zuordnung behält Positionen und Zahl des Schritts. Bei einem nur im Ganzen bepreisten Gebot gilt dieselbe Regel wie in `acceptBid`: Seine Worte halten einen Teil zurück, mitkopierte IDs zählen nicht.
+  - Neues `bidPart` liest aus seinen Worten Zurückbehaltenes (keep, except, but not, apart from, without, leave out, stay with me), „only/just“ und Stückzahlen vor einer Ware. Eine Zahlwortfolge gilt als eine Zahl: „twenty-seven“ ist 27.
+  - `acceptBid` verkauft nie Zurückbehaltenes. Ein Teil eines nur im Ganzen bepreisten Loses ergibt „NOT SOLD“ mit Hinweis auf einen neuen Preis des Käufers. Behält er alles zurück, wird nichts verkauft.
+  - `lotOnTable` ergänzt nur mit älteren Geboten für Waren dieses Preises (dasselbe Los neu bepreist, C30-A3 M196 bleibt) und mit Verkaufsschritten dieses Zugs.
+- **Unverändert:** „Deal.“ verkauft ein Gesamtlos einmal. Eine mitkopierte Zeilen-ID ist keine Wahl. Zwischen zwei Alternativen wählt der Preis. Ohne Wahl unter mehreren Positionen fragt die Engine nach.
+
+**GPT-U30-02 · Einzelreferenzen der Gruppenjagd** (`src/v4/world.js`, Zweig `creature.new` des Suchfunds)
+- **Befund:** Jede Kreaturenzeile der Antwort zur engineerzeugten Dreiergruppe wurde an `found[0]` gebunden, auch eine Zeile mit der konkreten ID des dritten Goblins. Zwei Goblins blieben ohne Position, und Aufmerksamkeit landete beim falschen Individuum.
+- **Korrektur:**
+  - Eine Zeile mit der ID eines Gruppenmitglieds ist dieses Mitglied, egal an welcher Stelle sie steht; sie wird vorab reserviert.
+  - Eine Einzelzeile nimmt das erste noch von keiner Einzelzeile benannte Mitglied.
+  - Eine Zeile für mehrere nimmt zuerst die noch nicht benannten.
+  - Sind alle schon einzeln benannt, benennt eine weitere Einzelzeile niemanden (`group_unclear`). Es entsteht kein neues Tier und es gibt keine Doppelmaterialisierung.
+
+**GPT-U30-03 · Getrennte menschliche Gruppen** (`src/v4/world.js` `foeGroup`, `groupMember`, `foesTogether`)
+- **Befund:** Drei Toll-Men und vier Poachers einer Antwort ergaben 4 Personen statt 7. Die Poachers-Zeile zählte die eben erzeugten Toll-Men mit, und alle bildeten eine Gruppe.
+- **Korrektur:**
+  - Gruppenzeilen einer Antwort mit verschiedener Art zählen einander nicht mit.
+  - Eine Einzelzeile wird bei mehreren noch nicht unterschiedenen Gruppen der Gruppe ihrer Art zugeordnet, sonst `group_unclear` (niemand neu).
+  - Eine Verstärkung (`more`) schließt sich bei mehreren Gruppen der Gruppe ihrer Art an.
+  - Am Ende der Antwort ist jede Gruppenzeile eine eigene Gruppe: Ein Kampf mit der einen ist kein Kampf mit der anderen.
+- **Unverändert:** eine Gruppenzeile, der Anführer, eine erneut genannte Gruppe sowie Verstärkungen bei einer Gruppe (C30-08, AP2-Tests).
+
+**Tests** (rot am Stand `1d47e23a`, grün danach)
+
+| Datei | Tests | rot vorher |
+|---|---|---|
+| `tests/v4/user30_gpt_rest_trade.test.js` | 6 | 4 (die Gegenprobe ist auf beiden Ständen grün; der Einheitstest gilt dem neuen `bidPart`, das es vorher nicht gab) |
+| `tests/v4/user30_gpt_rest_world.test.js` | 6 | 6 |
+
+- **Gezielte Regression:** Handel, Jagd/Kreaturen und Personen/Gruppen, 184 Dateien, **2123/2123**.
+- **`npm run test:release`:** **4893/4893** Tests in 537 Dateien.
+  - Anlass war ein in der Prüfung gefundener Fehler: Der neue Helfer `kindOf` verdeckte zunächst den gleichnamigen Import in `applyWorld` und brach `soughtHere` (5 rote Tests in `patch_prebatch99` und `r285_planner_contract`). Er heißt jetzt `foeKind`.
+- **Replay:**
+  - Batch: 704/447/**257** mit denselben IDs und Detailzeilen wie an `1d47e23a`; die Restkorrekturen ändern 0 von 2235 Fällen.
+  - Ein Zwischenstand hatte b17-rogue#163 neu geöffnet: „the twenty-seven plates“ las nur „seven“. Behoben, als Einheitstest gesichert.
+  - Modern: Ausgabe zeilengleich, Audit 0 von 298 Fällen verschieden.
+- **SillyTavern:** nicht erneut. Die Änderungen betreffen weder HUD noch Host; der HUD-Handelsweg (`hudTrade`) ist unverändert.
 
 ## Grenzen
 

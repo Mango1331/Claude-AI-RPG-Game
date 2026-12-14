@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Avereth · Zwei Späher am Pass</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f7ecd5;--dim:#bfbab1;--gold:#f2c578;--line:#494136;--water:#9cdedb;--red:#ffab99}
+body{margin:0;background:radial-gradient(ellipse at 29% 0,#24302f,transparent 58%),#101518;color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{width:min(1210px,96%);margin:2.5vh auto}
+h1,h2,p{margin:0}h1,h2{font:normal clamp(27px,3vw,39px)/1.2 Georgia,serif}h2{font-size:25px}
+header,.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{margin-bottom:18px}small,.hint,details{color:var(--dim);font-size:14px}
+.kicker{color:var(--gold);font-size:12px;letter-spacing:.16em;font-weight:650;text-transform:uppercase}
+button,summary{font:inherit;cursor:pointer}button{border:1px solid #736248;color:var(--ink);background:#222425;padding:9px 13px;border-radius:6px;min-height:44px}
+button:disabled{opacity:.55;cursor:default}button:hover{background:#383632}button:focus-visible,summary:focus-visible{outline:3px solid white;outline-offset:3px}
+button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:#3e3426}
+button.primary{color:#241b0e;background:var(--gold);border-color:transparent;font-weight:bold}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:16px}
+.panel,aside,.stats>section{border:1px solid var(--line);border-radius:11px;background:#191e20;overflow:hidden}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.stats>section{padding:10px 14px}
+.meter{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:15px;margin-top:3px;font-variant-numeric:tabular-nums}
+.meter span:nth-child(1){color:#ffb6a2}.meter span:nth-child(2){color:#abceff}.meter span:nth-child(3){color:#b4dca8}
+.tools{padding:12px 16px}.actions{display:flex;gap:6px;flex-wrap:wrap}
+#field{background:linear-gradient(180deg,#13191bc9,#172e32c9 80%,#16191b),repeating-radial-gradient(ellipse at 50% 140%,#33352e 0 42px,#494335 43px 45px);border-block:1px solid var(--line)}
+.lane{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));min-height:306px}
+.cell{text-align:center;border-right:1px solid #dfcd9426;display:flex;flex-direction:column;gap:6px;padding:8px 6px}
+.cell:last-child{border:0}.cell strong{font:17px Georgia,serif;color:#ccc}
+.cell small{font-size:12px}.reach{border-top:3px solid var(--water);background:#61d9d508}.reach small{color:var(--water)}
+.mark{background:linear-gradient(#4aa3a82b,#31686f48);box-shadow:inset 0 0 20px #73d5dd27}
+.stack{display:flex;flex-direction:column;gap:6px;margin:auto 0}
+.person{display:block;width:100%;border:1px solid #736248;border-radius:6px;padding:7px 3px;text-align:center;background:#302822;font-size:15px}
+.person span{display:block;font-size:13px;font-variant-numeric:tabular-nums}
+.foe{color:var(--red);background:#352422;border-color:#945c52}.ally{color:#a7e8d5;background:#162d28;border-color:#427369}.me{color:var(--gold)}
+.person.lit{border:2px solid var(--water);background:#1c3e41;color:white}.person.dead{background:#262827;color:#c5bab1;border:1px dashed #81736c}
+.list{display:grid;padding:10px;gap:5px}.list .person{display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:center;min-height:50px}
+.legend{padding:10px 16px;color:var(--water);font-size:14px}
+aside{padding:17px}aside section{padding-top:14px;margin-top:14px;border-top:1px solid var(--line)}
+aside strong{display:block;margin-bottom:8px}aside .actions button{flex-grow:1;font-size:15px;padding-inline:8px}
+.summary{background:#11292c;border-radius:6px;padding:12px;margin:12px 0;color:#d9ffff}
+#play{width:100%}#order{font-size:15px}#order b{color:var(--gold)}.hint{margin-top:7px}
+.log{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}.log b{color:var(--gold)}
+details{margin-top:14px}details p{max-width:90ch;margin:7px 0}
+[hidden]{display:none!important}
+@media(max-width:1050px){.wrap{grid-template-columns:1fr}.lane{min-height:270px}.stats>section{padding:9px}aside{padding:14px}}
+@media(max-width:710px){.stats{grid-template-columns:1fr;gap:4px}.stats>section{padding:5px 10px}.meter{font-size:14px}.lane{min-width:615px}#field{overflow:auto}.tools{padding:10px}.person{font-size:14px}.list .person{grid-template-columns:1fr 1fr}.list .person span:last-child{grid-column:span 2}}
+</style>
+<main>
+<header><div><div class="kicker">Avereth &nbsp; / &nbsp; P03 &nbsp; · &nbsp; Gruppenprobe</div><h1>Zwei Späher am Pass</h1></div><div><div class="kicker" id="phase"></div><p id="order"></p></div></header>
+<div id="stats" class="stats"></div>
+<div class="wrap">
+<div>
+<section class="panel">
+<div class="tools"><div><h2 id="heading"></h2><p class="hint" id="guide"></p></div>
+<div class="actions"><button id="stage">Bühne</button><button id="list">Liste</button></div></div>
+<div id="field"></div>
+<div class="legend" id="legend"></div>
+</section>
+<details><summary>Herkunft und Grenzen der Probe</summary>
+<p>Ein Zug mit zwölf geprüften Auswahlen mit Engine .289 (d53ae656). Grundlage ist ein abgewandelter laufender Kampf aus dem User22-Test vor Nachricht 27. Die beiden Späher stehen hier auf entgegengesetzten Seiten. Dole steht bei A, Hild hilft vorübergehend. Ihre Teilnahme und die Aufstellung sind Testdaten.</p>
+<p>Die Engine hat alle Ergebnisse vorab berechnet. Die Probe liest diese Ausschnitte lokal. Sie speichert nichts. In dieser Runde ist Alaric bereits am Zug. Ziel und festes Band führen daher bei gleicher Referenz zum selben Ergebnis. Ein Initiativewechsel vor Alarics Zug ist im Fachplan erklärt.</p>
+<p>Die Plätze sind feste Markierungen für diesen Ausschnitt. Die Zahl bei einer Figur ist ihre Lage relativ zu Alaric. Die obere Reihe zeigt die Initiative, keine räumliche Reihenfolge. Die Werte nach dem Zug stammen aus dem letzten Kampfschnappschuss vor einer möglichen Abrechnung.</p></details>
+</div>
+<aside>
+<div id="controls">
+<div class="kicker">Aktionsentwurf</div><h2>Arcane Wave</h2><p class="hint">Bis MEDIUM · 14 MP · ein ganzes Band</p>
+<section><strong>1 &nbsp; Vor dem Zauber</strong><div class="actions"><button id="stay">Stehen</button><button id="left">← zu A</button><button id="right">zu B →</button></div></section>
+<section><strong>2 &nbsp; Fläche wählen</strong>
+<p class="hint">Wähle einen Späher auf der Bühne oder in der Liste, um ihm zu folgen. Oder lege das Band nach dem Schritt fest.</p>
+<div id="bands" class="actions" style="margin-top:10px"></div>
+</section>
+<div class="summary" id="summary" role="status"></div>
+<button class="primary" id="play">Zug abspielen</button>
+<p class="hint">Ein vorab berechneter Zug. Kein Zugriff auf deinen Spielstand.</p>
+</div>
+<div id="results" hidden><div class="kicker">Gebuchte Aktionen</div><h2 id="outcome"></h2><div id="log"></div><button class="primary" id="reset" style="margin-top:14px">Zurück zum Entwurf</button></div>
+</aside>
+</div>
+</main>
+<script id="daten" type="application/json">{"round":2,"order":["B","D","H","A","P"],"before":{"P":{"x":0,"rel":0,"band":"ENGAGED","values":[[80,80],[58,72],[100,100]],"dead":false},"A":{"x":-1,"rel":-1,"band":"SHORT","values":[[6,54]],"dead":false},"B":{"x":1,"rel":1,"band":"SHORT","values":[[22,63]],"dead":false},"D":{"x":-1,"rel":-1,"band":"SHORT","values":[[63,100],[60,60],[90,100]],"dead":false},"H":{"x":2,"rel":2,"band":"MEDIUM","values":[[115,115],[60,60],[100,100]],"dead":false}},"projections":{"-":{"actors":{"P":{"x":0,"rel":0,"band":"ENGAGED","values":[[80,80],[58,72],[100,100]],"dead":false},"A":{"x":-1,"rel":-1,"band":"SHORT","values":[[6,54]],"dead":false},"B":{"x":1,"rel":1,"band":"SHORT","values":[[22,63]],"dead":false},"D":{"x":-1,"rel":-1,"band":"SHORT","values":[[63,100],[60,60],[90,100]],"dead":false},"H":{"x":2,"rel":2,"band":"MEDIUM","values":[[115,115],[60,60],[100,100]],"dead":false}},"cells":["MEDIUM","SHORT","ENGAGED","SHORT","MEDIUM"],"inReach":[true,true,true,true,true]},"A":{"actors":{"P":{"x":-1,"rel":0,"band":"ENGAGED","values":[[80,80],[58,72],[100,100]],"dead":false},"A":{"x":-1,"rel":0,"band":"ENGAGED","values":[[6,54]],"dead":false},"B":{"x":1,"rel":2,"band":"MEDIUM","values":[[22,63]],"dead":false},"D":{"x":-1,"rel":0,"band":"ENGAGED","values":[[63,100],[60,60],[90,100]],"dead":false},"H":{"x":2,"rel":3,"band":"LONG","values":[[115,115],[60,60],[100,100]],"dead":false}},"cells":["SHORT","ENGAGED","SHORT","MEDIUM","LONG"],"inReach":[true,true,true,true,false]},"B":{"actors":{"P":{"x":1,"rel":0,"band":"ENGAGED","values":[[80,80],[58,72],[100,100]],"dead":false},"A":{"x":-1,"rel":-2,"band":"MEDIUM","values":[[6,54]],"dead":false},"B":{"x":1,"rel":0,"band":"ENGAGED","values":[[22,63]],"dead":false},"D":{"x":-1,"rel":-2,"band":"MEDIUM","values":[[63,100],[60,60],[90,100]],"dead":false},"H":{"x":2,"rel":1,"band":"SHORT","values":[[115,115],[60,60],[100,100]],"dead":false}},"cells":["LONG","MEDIUM","SHORT","ENGAGED","SHORT"],"inReach":[false,true,true,true,true]}},"cases":{"-A":{"band":"SHORT","targets":["A","B"],"cost":14,"log":[{"round":2,"who":"P","kind":"attack","skill":"Arcane Wave","cost":14,"resource":"mp","hits":[["A",6,0],["B",22,0]]}],"after":{"P":{"x":0,"rel":0,"band":"ENGAGED","values":[[80,80],[44,72],[100,100]],"dead":false},"A":{"x":-1,"rel":-1,"band":"SHORT","values":[[0,54]],"dead":true},"B":{"x":1,"rel":1,"band":"SHORT","values":[[0,63]],"dead":true},"D":{"x":-1,"rel":-1,"band":"SHORT","values":[[63,100],[60,60],[90,100]],"dead":false},"H":{"x":2,"rel":2,"band":"MEDIUM","values":[[115,115],[60,60],[100,100]],"dead":false}},"xp":165},"-B":{"band":"SHORT","targets":["A","B"],"cost":14,"log":[{"round":2,"who":"P","kind":"attack","skill":"Arcane Wave","cost":14,"resource":"mp","hits":[["A",6,0],["B",22,0]]}],"after":{"P":{"x":0,"rel":0,"band":"ENGAGED","values":[[80,80],[44,72],[100,100]],"dead":false},"A":{"x":-1,"rel":-1,"band":"SHORT","values":[[0,54]],"dead":true},"B":{"x":1,"rel":1,"band":"SHORT","values":[[0,63]],"dead":true},"D":{"x":-1,"rel":-1,"band":"SHORT","values":[[63,100],[60,60],[90,100]],"dead":false},"H":{"x":2,"rel":2,"band":"MEDIUM","values":[[115,115],[60,60],[100,100]],"dead":false}},"xp":165},"AA":{"band":"ENGAGED","targets":["A"],"cost":14,"log":[{"round":2,"who":"P","kind":"move","from":0,"to":-1},{"round":2,"who":"P","kind":"attack","skill":"Arcane Wave","cost":14,"resource":"mp","hits":[["A",6,0]]},{"round":3,"who":"B","kind":"sprint","from":1,"to":-1},{"round":3,"who":"D","kind":"attack","skill":"Weapon Strike","cost":5,"resource":"sta","hits":[["B",22,5]]},{"round":3,"who":"H","kind":"sprint","from":2,"to":0}],"after":{"P":{"x":-1,"rel":0,"band":"ENGAGED","values":[[80,80],[44,72],[100,100]],"dead":false},"A":{"x":-1,"rel":0,"band":"ENGAGED","values":[[0,54]],"dead":true},"B":{"x":-1,"rel":0,"band":"ENGAGED","values":[[5,63]],"dead":false},"D":{"x":-1,"rel":0,"band":"ENGAGED","values":[[63,100],[60,60],[85,100]],"dead":false},"H":{"x":0,"rel":1,"band":"SHORT","values":[[115,115],[60,60],[100,100]],"dead":false}},"next":"pc"},"AB":{"band":"MEDIUM","targets":["B"],"cost":14,"log":[{"round":2,"who":"P","kind":"move","from":0,"to":-1},{"round":2,"who":"P","kind":"attack","skill":"Arcane Wave","cost":14,"resource":"mp","hits":[["B",22,0]]},{"round":3,"who":"D","kind":"attack","skill":"Weapon Strike","cost":5,"resource":"sta","hits":[["A",6,0]]}],"after":{"P":{"x":-1,"rel":0,"band":"ENGAGED","values":[[80,80],[44,72],[100,100]],"dead":false},"A":{"x":-1,"rel":0,"band":"ENGAGED","values":[[0,54]],"dead":true},"B":{"x":1,"rel":2,"band":"MEDIUM","values":[[0,63]],"dead":true},"D":{"x":-1,"rel":0,"band":"ENGAGED","values":[[63,100],[60,60],[85,100]],"dead":false},"H":{"x":2,"rel":3,"band":"LONG","values":[[115,115],[60,60],[100,100]],"dead":false}},"xp":165},"BA":{"band":"MEDIUM","targets":["A"],"cost":14,"log":[{"round":2,"who":"P","kind":"move","from":0,"to":1},{"round":2,"who":"P","kind":"attack","skill":"Arcane Wave","cost":14,"resource":"mp","hits":[["A",6,0]]},{"round":3,"who":"B","kind":"attack","skill":"Crude knife","hits":[["P",80,68]]},{"round":3,"who":"D","kind":"sprint","from":-1,"to":1},{"round":3,"who":"H","kind":"move","from":2,"to":1},{"round":3,"who":"H","kind":"attack","skill":"Quick Slash","cost":5,"resource":"sta","hits":[["B",22,0]]}],"after":{"P":{"x":1,"rel":0,"band":"ENGAGED","values":[[68,80],[44,72],[100,100]],"dead":false},"A":{"x":-1,"rel":-2,"band":"MEDIUM","values":[[0,54]],"dead":true},"B":{"x":1,"rel":0,"band":"ENGAGED","values":[[0,63]],"dead":true},"D":{"x":1,"rel":0,"band":"ENGAGED","values":[[63,100],[60,60],[90,100]],"dead":false},"H":{"x":1,"rel":0,"band":"ENGAGED","values":[[115,115],[60,60],[95,100]],"dead":false}},"xp":165},"BB":{"band":"ENGAGED","targets":["B"],"cost":14,"log":[{"round":2,"who":"P","kind":"move","from":0,"to":1},{"round":2,"who":"P","kind":"attack","skill":"Arcane Wave","cost":14,"resource":"mp","hits":[["B",22,0]]},{"round":3,"who":"D","kind":"attack","skill":"Weapon Strike","cost":5,"resource":"sta","hits":[["A",6,0]]}],"after":{"P":{"x":1,"rel":0,"band":"ENGAGED","values":[[80,80],[44,72],[100,100]],"dead":false},"A":{"x":-1,"rel":-2,"band":"MEDIUM","values":[[0,54]],"dead":true},"B":{"x":1,"rel":0,"band":"ENGAGED","values":[[0,63]],"dead":true},"D":{"x":-1,"rel":-2,"band":"MEDIUM","values":[[63,100],[60,60],[85,100]],"dead":false},"H":{"x":2,"rel":1,"band":"SHORT","values":[[115,115],[60,60],[100,100]],"dead":false}},"xp":165}}}</script>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const data=JSON.parse(by('daten').textContent);
+const names={P:'Alaric',D:'Dole',H:'Hild',A:'Späher A',B:'Späher B'};
+const roles={P:'Spieler',D:'Gefährte',H:'Helferin'};
+const pos=n=>n>0?'+'+n:n<0?'−'+Math.abs(n):'0';
+const options=['A','B'];
+let draft={move:'-',aim:'target',target:'A'}, played=false, list=matchMedia('(max-width:710px)').matches;
+const content=(id,text)=>by(id).textContent=text;
+function press(id,state){by(id).setAttribute('aria-pressed',String(state))}
+function draw(){
+    const {move,aim,target}=draft;
+    const turn=data.cases[move+target], projection=data.projections[move];
+    const actors=played?turn.after:projection.actors;
+    const pending=!played && move!=='-';
+    const open=aim==='open';
+    const chosen=aim==='target'?'Anker '+names[target]:'Festes Band bei '+target;
+    content('phase',played?'Nach dem Zug':'Runde '+data.round+' · Alaric am Zug');
+    by('order').innerHTML=played?(turn.next?'Runde 3 · Alaric am Zug':'Begegnung beendet'):data.order.map(k=>k==='P'?'<b>Alaric</b>':names[k]).join(' › ');
+    content('heading',played?'Letzte Positionen':pending?'Vorschau nach dem Schritt':'Aktuelle Positionen');
+    content('guide',played?'Die Aktionsfolge zeigt alle gebuchten Bewegungen.':pending?'Alaric von 0 nach '+pos(actors.P.x)+' · Noch nichts gebucht.':'Beide Späher stehen auf SHORT. Wähle einen als Anker.');
+    press('list',list);press('stage',!list);
+    by('stats').innerHTML=['P','D','H'].map(k=>'<section><div class="row"><b>'+names[k]+'</b><small>'+roles[k]+'</small></div><div class="meter">'+actors[k].values.map(([v,max],i)=>'<span>'+['HP','MP','STA'][i]+' '+v+'/'+max+'</span>').join('')+'</div></section>').join('');
+    function token(k){
+        const c=actors[k], foe=options.includes(k), lit=!played&&!open&&turn.targets.includes(k), button=foe&&!played;
+        const aimText=button&&!open&&k===target?(aim==='target'?'Anker':'Referenz'):lit?'in Fläche':'';
+        const line=c.dead?'gefallen':k==='P'?'Standort':pos(c.rel)+' · '+c.band;
+        const cls='person '+(foe?'foe':k==='P'?'me':'ally')+(lit?' lit':'')+(c.dead?' dead':'');
+        const label='<b>'+names[k]+'</b><span>'+line+'</span><span>'+(foe?c.values[0][0]+' HP':'')+(aimText?' · '+aimText:'')+'</span>';
+        return button?'<button class="'+cls+'" data-actor="'+k+'" aria-pressed="'+(k===target&&aim==='target')+'">'+label+'</button>':'<div class="'+cls+'">'+label+'</div>';
+    }
+    const ids=['A','D','P','B','H'];
+    const field=by('field');
+    field.innerHTML=list?'<div class="list">'+ids.map(token).join('')+'</div>':
+        '<div class="lane">'+[-2,-1,0,1,2].map((x,i)=>{
+            const cell=projection.cells[i];
+            const style=played?'':(projection.inReach[i]?' reach':'')+(!open&&cell===turn.band?' mark':'');
+            return '<div class="cell'+style+'"><strong>Platz '+pos(x)+'</strong><small>'+cell+'</small><div class="stack">'+ids.filter(k=>actors[k].x===x).map(token).join('')+'</div></div>';
+        }).join('')+'</div>';
+    content('legend',played?'Zahlen relativ zu Alaric · Gefallene stehen am letzten Platz.':(list?'':'Türkise Kante = in Reichweite · ')+'Heller Rahmen = voraussichtlich betroffen · Abstand ab Alaric');
+    by('controls').hidden=played;by('results').hidden=!played;
+    if(played){
+        content('outcome',turn.next?'Kampf läuft weiter':'Sieg · Alaric +'+turn.xp+' XP');
+        by('log').innerHTML=turn.log.map(e=>{
+            const what=e.kind==='attack'?e.skill+(e.cost?' · −'+e.cost+' '+e.resource.toUpperCase():''):(e.kind==='sprint'?'Sprint':'Schritt')+' '+pos(e.from)+' → '+pos(e.to);
+            return '<div class="log"><b>R'+e.round+' · '+names[e.who]+'</b> '+what+(e.hits||[]).map(([k,before,after])=>'<br>'+names[k]+' '+before+' → '+after+' HP').join('')+'</div>';
+        }).join('');
+        return;
+    }
+    press('stay',move==='-');press('left',move==='A');press('right',move==='B');
+    const seen=new Set();
+    by('bands').innerHTML=options.map(k=>{
+        const band=data.cases[move+k].band;
+        if(seen.has(band))return '';
+        seen.add(band);
+        return '<button data-band="'+k+'" aria-pressed="'+(aim==='band'&&target===k)+'">'+band+' · '+k+'</button>';
+    }).join('');
+    by('play').disabled=open;
+    if(open){content('summary','Der Schritt ändert die verfügbaren Bänder. Bitte Band oder Anker neu wählen.');return}
+    by('summary').innerHTML='<b>'+chosen+' · '+turn.band+'</b><br>Fläche → '+turn.targets.map(k=>names[k]).join(', ')+'<br><small>'+(aim==='target'?'Die Welle folgt dem gewählten Späher.':'Verlässt die Referenz das Band, entfällt der Angriff.')+'</small>';
+}
+function change(move){
+    if(move!==draft.move && draft.aim==='band'){
+        draft.aim='open';
+    }
+    draft={...draft,move};draw();
+}
+by('stay').onclick=()=>change('-');by('left').onclick=()=>change('A');by('right').onclick=()=>change('B');
+by('stage').onclick=()=>{list=false;draw()};by('list').onclick=()=>{list=true;draw()};
+function choose(aim,target,attr){
+    draft={...draft,aim,target};draw();
+    document.querySelector('[data-'+attr+'="'+target+'"]').focus({preventScroll:true});
+}
+by('field').onclick=e=>{const btn=e.target.closest('[data-actor]');if(btn&&!played)choose('target',btn.dataset.actor,'actor')};
+by('bands').onclick=e=>{const btn=e.target.closest('[data-band]');if(btn)choose('band',btn.dataset.band,'band')};
+by('play').onclick=()=>{played=true;draw();by('reset').focus()};
+by('reset').onclick=()=>{played=false;draw();by('play').focus()};
+draw();
+</script>
+</html>

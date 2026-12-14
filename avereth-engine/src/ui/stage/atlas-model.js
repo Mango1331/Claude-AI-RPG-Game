@@ -1,0 +1,83 @@
+// UI-3. One projection for all the plates, search and journal. No roads or distances
+// inferred from layout, no mutation and no history reconstructed from narrator prose.
+import { knownPlace } from '../../v4/place_book.js';
+import { travelOptions } from '../../v4/travel_options.js';
+import { dungeonMapModel } from '../model/dungeon_map.js';
+import { placeClass } from '../model/atmosphere.js';
+import { questsModel } from '../model/panes.js';
+
+const kinds = { realm: 'Reich', settlement: 'Siedlung', region: 'Region', district: 'Viertel',
+    wilderness: 'Wildnis', site: 'Ort', interior: 'Innenraum' };
+const settlements = { city: 'Stadt', capital: 'Hauptstadt', seat: 'Herrschersitz', town: 'Kleinstadt', village: 'Dorf', hamlet: 'Weiler' };
+const trades = { smith: 'Schmiede', inn: 'Gasthaus', market: 'Markt', apothecary: 'Apotheke',
+    arcane: 'Magiehandel', general: 'Gemischtwaren', library: 'Bibliothek', temple: 'Tempel',
+    guest_room: 'Gästezimmer', cottage: 'Hütte', bookshop: 'Buchhandlung', guild_hall: 'Gildenhalle' };
+
+function description(p, view, content) {
+    if (p.dungeon?.real) return ['Dungeon', 'gate'];
+    if (p.kind === 'realm') return ['Reich', 'realm'];
+    if (p.kind === 'settlement') return [settlements[p.sub] || 'Siedlung', 'city'];
+    if (p.umland_of) return ['Umland', 'forest'];
+    if (p.tags?.includes('guild_hall')) return [trades.guild_hall, 'guild'];
+    // Look only at the place itself. Private professions, presence, a temporary
+    // scene description and a night's lodging must not turn a building into a room.
+    const fn = placeClass(view, content, p.id)?.fn;
+    if (fn && fn !== 'guild_hall' && trades[fn]) return [trades[fn], fn === 'market' ? 'stall' : 'house'];
+    if (view.booked === p.id) return ['Unterkunft', 'house'];
+    return [kinds[p.kind] || 'Ort', ['wilderness', 'region'].includes(p.kind) ? 'forest' : p.kind === 'district' ? 'city' : 'stone'];
+}
+
+export function atlasModel(s, content) {
+    const { blocked, options } = travelOptions(s, content);
+    const known = Object.values(s.places || {}).filter(p => knownPlace(s, p.id));
+    const places = Object.fromEntries(known.map(p => [p.id, p]));
+    const view = { places, scene: {}, entities: {}, booked: s.lodging?.at };
+    const recent = [...(s.scene.history || []), s.scene.at].filter(id => Object.hasOwn(places, id));
+    const chart = dungeonMapModel(s, content);
+    const rooms = new Map(chart?.nodes.filter(n => Object.hasOwn(places, n.id)).map(n => [n.id, n]));
+    const dungeon = chart && rooms.has(chart.id) && rooms.has(chart.here) ? {
+        id: chart.id,
+        edges: chart.edges.filter(e => rooms.has(e.from) && rooms.has(e.to)),
+        back: chart.back.filter(id => rooms.has(id)),
+        stubs: chart.stubs,
+    } : null;
+    const entries = new Map();
+    for (const p of known) {
+        const node = rooms.get(p.id);
+        const [type, art] = node && !node.gate ? ['Raum', 'chamber'] : description(p, view, content);
+        // Keep a recorded locative clause in the notes, off the map label.
+        const [caption, where] = p.name.split(/,\s+(?=(?:an?|half|one|two|three|\d+)\b.*\b(?:hour|mile|day|minute)s?\b)/i, 2);
+        const [name, subtitle] = caption.split(/\s+—\s+(?=(?:buyer|seller|trader|merchant|dealer)\b)/i, 2);
+        const here = p.id === s.scene.at;
+        const hints = [where, ...(p.reports || []).map(r => r.where)].filter(t => typeof t === 'string' && t.trim());
+        entries.set(p.id, {
+            id: p.id, name, type: subtitle || type, art: subtitle ? 'stall' : art, here, hints: [...new Set(hints)],
+            parent: p.parent !== p.id && Object.hasOwn(places, p.parent) ? p.parent : null,
+            children: [], quests: [], travel: [],
+            visited: p.visited === true || recent.includes(p.id) || p.known === 'visited' || !!node?.visited, reported: p.known === 'reported',
+            room: node && { gate: node.gate, level: node.level, section: node.section, notes: node.notes, danger: node.danger },
+        });
+    }
+    const roots = [];
+    for (const p of entries.values()) (entries.get(p.parent)?.children || roots).push(p.id);
+    for (const q of questsModel(s, content).filter(q => q.status === 'active' && (!s.quests[q.id].taker || s.quests[q.id].taker === 'pc'))) {
+        for (const [id, label] of [[q.target, 'Auftragsziel'], [q.hall, 'Abgabe']])
+            entries.get(id)?.quests.push({ id: q.id, title: q.title, label });
+    }
+    const ongoing = [];
+    for (const { key, kind, to, label, sub, disabled } of options) {
+        const choice = { key, label, sub: /^Ziel: /.test(sub) ? '' : sub, disabled };
+        if (kind === 'continue') ongoing.push(choice);
+        else if (typeof to === 'string') entries.get(to)?.travel.push(choice);
+    }
+    return { entries, roots, dungeon, blocked, ongoing, recent, here: entries.has(s.scene.at) ? s.scene.at : null };
+}
+
+export function ancestry(model, id) {
+    const path = [];
+    while (model.entries.has(id) && !path.includes(id)) {
+        path.unshift(id);
+        id = model.entries.get(id).parent;
+    }
+    return path;
+}

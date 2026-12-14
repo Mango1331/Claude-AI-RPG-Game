@@ -1,0 +1,256 @@
+import { boardHere, paymentsModel, questsModel } from '../model/panes.js';
+import { contracts, membership, listedToday, placeName, today, hallOf } from '../../v4/domain.js';
+import { knownPlace } from '../../v4/place_book.js';
+import { goalText, proofText, huntRegion } from '../../v4/guild.js';
+import { travelById } from '../../v4/travel_options.js';
+import { validateActionSelection } from '../../action_input.js';
+import { messageEvents } from '../../host.js';
+import { el, line, gold, button, signet, heading, wallet, blank, choiceButtons } from './guild-widgets.js';
+import { mountTrade } from './guild-trade.js';
+
+const submitted = q => q.status === 'completed';
+const posted = q => q.status === 'listed';
+const partial = q => q.partial?.reached && q.partial.impossible;
+const payable = q => q.ready || partial(q);
+const price = q => q.turnIn?.pay ?? (partial(q) ? q.partial.pay : q.reward);
+
+function status(q) {
+    if (submitted(q)) return 'Abgerechnet';
+    if (posted(q)) return 'Aushang';
+    if (q.ready) return 'Abgabebereit';
+    if (partial(q)) return 'Teilstufe abgeben';
+    return q.status === 'offered' ? 'Angeboten' : 'Aktiv';
+}
+
+// A shown notice is its own source. Neither an unshown board nor a map anchor
+// grants knowledge of a destination. Avoid recomputing the panel for the pin.
+function active(s, content) {
+    return questsModel(s, content)
+        .filter(q => !s.quests[q.id].taker || s.quests[q.id].taker === 'pc')
+        .sort((a, b) => Number(!!payable(b)) - Number(!!payable(a)) || Number(a.status === 'offered') - Number(b.status === 'offered'));
+}
+
+function notices(s) {
+    const hall = hallOf(s, s.scene?.at);
+    return contracts(s).filter(q => q.shown && listedToday(s, q) && (!hall || q.source?.board === hall))
+        .map(q => ({ id: q.id, title: q.title, rank: q.rank, status: q.status, reward: q.payout_gold, guild: true }));
+}
+
+function knownTerms(s, q) {
+    const region = q.hunt?.area && huntRegion(s, q.hunt.area);
+    return [region, q.clear?.dungeon].every(id => !id || knownPlace(s, id));
+}
+
+// Recorded results only. The pool on a notice does not predict the player's XP.
+function ledger(s, chat) {
+    const rows = new Map(contracts(s).filter(q => submitted(q) && q.taker === 'pc')
+        .map(q => [q.id, { id: q.id, title: q.title, rank: q.rank, status: q.status, guild: true }]));
+    if (rows.size) for (const msg of chat || []) {
+        for (const { t, d } of messageEvents(msg)) {
+            const row = rows.get(d?.quest);
+            if (!row) continue;
+            if (t === 'transaction.completed' && d.to === 'pc' && d.from === 'guild' && Number.isSafeInteger(d.gold)) {
+                row.reward = (row.reward ?? 0) + d.gold;
+            }
+            if (t === 'xp.changed' && d.id === 'pc' && Number.isSafeInteger(d.amount)) {
+                row.xp = (row.xp ?? 0) + d.amount;
+            }
+        }
+    }
+    return [...rows.values()].reverse();
+}
+
+function progress(s, q) {
+    if (q.goals?.length) return q.goals.filter(x => x.done).length + '/' + q.goals.length + ' Ziele';
+    if (q.ready) return 'Zur Gildenhalle';
+    if (q.goal && knownTerms(s, s.quests[q.id])) return q.goal.split(' · ')[0];
+    return null;
+}
+
+export function questPin(container, api) {
+    const s = api.state;
+    const list = active(s, api.content);
+    const q = list[0] ?? notices(s)[0];
+    const pin = button(null, () => api.open('quests', q?.id), 'avs-questpin');
+    const text = el('span', 'g-pin-text');
+    pin.append(signet(q && payable(q) ? 'complete' : 'charter'), text);
+    if (q) {
+        const state = status(q);
+        if (payable(q)) pin.classList.add('g-ready');
+        text.append(el('small', '', line(state, gold(price(q)))), el('strong', '', q.title));
+        const xp = q.turnIn?.ok && validateActionSelection({ id: 'preview', kind: 'quest.turn_in', quest: q.id }, s, api.content).preview?.xp;
+        const note = q.turnIn?.ok ? line('Jetzt abgeben', Number.isSafeInteger(xp) && xp + ' XP') : progress(s, q);
+        if (note || list.length > 1) text.append(el('span', '', line(list.length > 1 && list.length + ' Aufträge', note)));
+    } else {
+        text.append(el('small', '', 'Gildenbuch'), el('strong', '', boardHere(s) ? 'Zum Gildenbrett' : 'Keine offenen Aufträge'));
+    }
+    container.replaceChildren(pin);
+}
+
+function typed(api, selection, label) {
+    return event => {
+        if (event.detail <= 1 && !api.blocked) api.typed(selection, label, { immediate: true });
+    };
+}
+
+function destinations(api, q, page) {
+    const { state: s, content } = api;
+    const routes = [[q.hall, 'Zur Halle'], [q.target, 'Zum Ziel']];
+    for (const [id, label] of routes) {
+        if (!id || !knownPlace(s, id)) continue;
+        const row = el('div', 'g-way');
+        const travel = id === q.target && payable(q) ? null : travelById(s, content, id);
+        row.append(el('span', '', line(id === s.scene?.at && 'Hier', placeName(s, id))),
+            button('Im Atlas', () => api.open('atlas', id)));
+        if (travel) row.append(button(label, e => { if (e.detail <= 1) api.go(travel.key); }, 'g-go', api.blocked));
+        page.append(row);
+    }
+}
+
+function abandon(api, q) {
+    const zone = el('div', 'g-abandon');
+    const ask = button('Aufgeben …', () => {
+        const hint = q.abandon.guild
+            ? (q.abandon.desk ? 'Der Schein geht an die Gilde zurück.' : 'Den Schein behältst du bis zur Rückgabe in einer Halle.')
+            : '';
+        const no = button('Abbrechen', () => { zone.replaceChildren(ask); ask.focus(); });
+        const yes = button('Ja, aufgeben', typed(api, { kind: 'quest.abandon', quest: q.id }, 'Aufgeben: ' + q.title), 'g-danger');
+        zone.replaceChildren(el('span', '', 'Ohne Belohnung aufgeben? ' + hint), no, yes);
+        no.focus();
+    }, '', api.blocked);
+    zone.append(ask);
+    return zone;
+}
+
+function termLines(s, content, q, page) {
+    const raw = s.quests[q.id];
+    const safe = knownTerms(s, raw);
+    if (q.guild && (raw.task || raw.desired_end_state)) page.append(el('p', 'g-task', raw.task || raw.desired_end_state));
+    if (q.goals?.length) {
+        const list = el('ul', 'g-goals');
+        for (const goal of q.goals) {
+            const kind = goal.done ? 'g-good' : goal.impossible ? 'g-bad' : '';
+            const state = goal.done ? 'Erfüllt' : goal.impossible ? 'Unerfüllbar' : 'Offen';
+            const row = el('li', kind);
+            row.append(el('strong', '', state), el('span', '', goal.text));
+            list.append(row);
+        }
+        page.append(list);
+    } else if (safe) {
+        const goal = posted(q) ? goalText(s, content, raw, { board: true, danger: true }).replace(/^ — /, '').trim().replace(/^\(\d+\) · /, '') : q.goal;
+        if (goal) page.append(el('p', 'g-objective', goal));
+    }
+    if (q.partial) {
+        const t = q.partial;
+        const rule = !t.reached ? 'Noch offen' : t.impossible ? 'Vollziel unerfüllbar. Bei Abgabe wird die Teilstufe abgerechnet.'
+            : 'Erreicht. Für die Teilabrechnung ausdrücklich im Gespräch darum bitten.';
+        page.append(el('p', 'g-highlight', line('Teilstufe', t.name, gold(t.pay), rule)));
+    }
+    // Objective text comes from the disclosed contract. Internal readiness
+    // reasons can name a different physical object or its whereabouts.
+    if (q.readyText && safe && !q.goals && (!q.ready || !raw.clear)) {
+        page.append(el('p', q.ready ? 'g-good' : 'g-note', q.readyText));
+    }
+    if (raw.proof?.length && q.guild) page.append(el('div', 'g-label', 'Nachweis'), el('p', '', proofText(raw)));
+}
+
+function contract(api, q, page) {
+    const { state: s, content } = api;
+    const raw = s.quests[q.id];
+    const sheet = el('div', 'g-sheet');
+    const head = el('div', 'g-head');
+    const tag = submitted(q) || payable(q) ? 'complete' : 'charter';
+    const branch = raw.source?.board;
+    const place = posted(q) && knownPlace(s, branch) && placeName(s, branch);
+    const level = Number.isSafeInteger(raw.level) && q.guild && 'Stufe ' + raw.level;
+    head.append(signet(tag), heading(q.title, line(status(q), q.rank, level, place)));
+    const facts = el('div', 'g-facts');
+    if (price(q) != null) facts.append(el('strong', '', gold(price(q))));
+    if (Number.isSafeInteger(q.xp)) facts.append(el('strong', 'g-good', q.xp + ' XP'));
+    else if (!submitted(q) && q.guild && !q.turnIn?.ok) facts.append(el('span', '', 'XP bei Abrechnung'));
+    sheet.append(head, facts);
+    const foot = el('div', 'g-actions');
+    const actions = el('div', 'g-steps');
+    if (submitted(q)) {
+        sheet.append(el('p', '', facts.childNodes.length ? 'Gebuchte Belohnung laut Gildenabrechnung.' : 'Keine Buchungsdetails in dieser Chronik.'));
+    } else {
+        termLines(s, content, q, sheet);
+        destinations(api, q, sheet);
+        if (posted(q) || q.turnIn) {
+            const selection = { kind: posted(q) ? 'quest.accept' : 'quest.turn_in', quest: q.id };
+            const probe = validateActionSelection({ id: 'preview', ...selection }, s, content);
+            const verb = posted(q) ? 'Annehmen' : 'Abgeben';
+            if (!probe.ok) {
+                const why = q.turnIn?.reason || refusal(s, probe.reason);
+                foot.append(el('span', 'g-note', why));
+                if (probe.reason === 'not a Guild member' && paymentsModel(s, content).some(p => p.route === 'registration')) {
+                    actions.append(button('Zur Registrierung', () => api.open('trade', 'payments')));
+                }
+            } else if (Number.isSafeInteger(probe.preview?.net) && probe.preview.net !== price(q)) {
+                foot.append(el('span', 'g-note', 'Dein Anteil · ' + gold(probe.preview.net)));
+            }
+            if (Number.isSafeInteger(probe.preview?.xp)) facts.append(el('span', 'g-good', 'Bei Abgabe · ' + probe.preview.xp + ' XP für dich'));
+            const label = posted(q) ? verb : line(verb, gold(price(q)));
+            actions.append(button(label, typed(api, selection, verb + ': ' + q.title), 'g-primary', api.blocked || !probe.ok));
+        }
+        if (q.abandon) actions.prepend(abandon(api, q));
+    }
+    if (actions.childNodes.length) foot.append(actions);
+    page.replaceChildren(sheet);
+    if (foot.childNodes.length) page.append(foot);
+}
+
+function refusal(s, reason) {
+    if (s.encounter || s.pending_combat?.length) return 'Während eines Kampfes gesperrt.';
+    if (!boardHere(s)) return 'Den Auftrag am Gildenbrett vor Ort annehmen.';
+    if (reason === 'not a Guild member') return 'Vor der Annahme bei der Gilde registrieren.';
+    if (reason === 'rank too high') return 'Dein Gildenrang reicht dafür noch nicht.';
+    if (reason?.includes('already holds')) return 'Du hast bereits einen Auftrag mit demselben Ziel.';
+    if (reason?.includes('withdraws the notice')) return 'Das Ziel ist nicht mehr erreichbar. Die Gilde zieht den Aushang zurück.';
+    return reason;
+}
+
+function quests(root, api) {
+    const { state: s, content, focus } = api;
+    const tabs = [
+        ['Im Auftrag', active(s, content), 'Keine laufenden Aufträge', 'Gelesene Aushänge findest du unter „Brett“.'],
+        ['Brett', notices(s), 'Keine gelesenen Aushänge für heute', boardHere(s) ? 'Lies das Brett hier in der Halle.' : 'Lies das Gildenbrett in einer Gildenhalle.'],
+        ['Archiv', ledger(s, api.chat), 'Noch keine Abrechnung', 'Nach der Abgabe findest du hier deine Gildenaufträge mit gebuchten Belohnungen.'],
+    ];
+    const bar = el('div', 'g-toolbar');
+    const notes = el('div', 'g-choices');
+    const page = el('div', 'g-page');
+    root.append(bar, notes, page);
+    const selected = tabs.findIndex(([, rows]) => rows.some(x => x.id === focus));
+    const show = (ix, current) => {
+        for (const [i, node] of controls.entries()) node.setAttribute('aria-pressed', String(i === ix));
+        const [, rows, title, hint] = tabs[ix];
+        const q = rows.find(row => row.id === current) ?? rows[0];
+        notes.replaceChildren();
+        const head = el('div', 'g-shelf');
+        const rank = membership(s)?.rank;
+        head.append(el('span', 'g-label', line(rank ? 'Rang ' + rank : 'Ohne Gildenrang', 'Tag ' + today(s))));
+        if (boardHere(s)) head.append(button('Gildenbrett lesen', typed(api, { kind: 'board.read' }, 'Gildenbrett lesen'), 'g-go', api.blocked));
+        notes.append(head);
+        if (!q) {
+            page.replaceChildren(blank(title, hint));
+            return;
+        }
+        const list = el('div', 'g-list');
+        notes.append(list);
+        choiceButtons(list, rows.map(row => [row.id, row.title, line(posted(row) ? row.rank : status(row), gold(price(row)),
+            submitted(row) ? Number.isSafeInteger(row.xp) && row.xp + ' XP' : !payable(row) && row.goals?.length && progress(s, row))]),
+            q.id, id => contract(api, rows.find(row => row.id === id), page));
+        contract(api, q, page);
+    };
+    const controls = tabs.map(([name, rows], i) => button(name + ' · ' + rows.length, () => show(i)));
+    bar.append(...controls, wallet(api));
+    show(selected >= 0 ? selected : tabs[0][1].length ? 0 : 1, focus);
+}
+
+export function mountGuild(container, api) {
+    const root = el('div', 'avs-guild');
+    container.replaceChildren(root);
+    if (api.book === 'trade') mountTrade(root, api);
+    else quests(root, api);
+}

@@ -1,0 +1,225 @@
+// The two books in real Chromium. Fold historical fixtures. Spy only at the
+// stage/composer boundary, and validate selections against the actual engine.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { gunzipSync } from 'node:zlib';
+import { fileURLToPath } from 'node:url';
+import { foldChat, messageEvents } from '../../src/host.js';
+import { validateActionSelection } from '../../src/action_input.js';
+import { loadProductContent } from '../helpers.js';
+import { loadPlaywright } from '../../tools/st_live/live/driver.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const read = file => JSON.parse(gunzipSync(fs.readFileSync(new URL(file, import.meta.url))));
+const { s01_stadt: city, s08_handel: town } = read('./fixtures/scenarios.json.gz').scenarios;
+const inn = read('../v4/fixtures/user29_287.json.gz');
+const content = await loadProductContent();
+const qid = 'quest.clear_mossback_warrens_level_1';
+let pw;
+try { pw = loadPlaywright(); } catch { /* optional browser */ }
+const executablePath = process.env.AVERETH_CHROMIUM_EXECUTABLE || undefined;
+const skip = pw ? false : 'Playwright not available';
+
+const pageHtml = `<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="/src/ui/stage/guild.css">
+<style>
+@font-face { font-family: Alegreya; src:url('/src/ui/stage/fonts/alegreya-latin-400-normal.woff2'); }
+@font-face { font-family: Inter; src:url('/src/ui/stage/fonts/inter-latin-400-normal.woff2'); }
+body { background:#151c1d; margin:0; --avs-gold:#e8c180; --avs-ink:#fff5da; --avs-dim:#bdbaaa;
+ --avs-panel:#192326; --avs-serif:Alegreya,serif; font:16px Inter,sans-serif; }
+#book { width:100vw; height:100vh } #pin { width:270px; }
+</style><main id="book"></main><aside id="pin"></aside>
+<script type="module">
+import { mountGuild, questPin } from '/src/ui/stage/guild.js';
+import { loadContentPack } from '/src/content.js';
+const content = await loadContentPack(name => fetch('/content/' + name).then(r => r.json()));
+window.render = data => {
+    window.stamp = 'a';
+    const calls = window.calls = [];
+    const trade = { revision: () => window.stamp, live: () => data.state,
+        submit(...args) { calls.push(['submit', ...args]); return true; },
+        draftText(label) { calls.push(['draft', label]); return true; } };
+    const api = { ...data, trade, content };
+    for (const verb of ['action', 'notify', 'open', 'close', 'go', 'typed']) api[verb] = (...args) => { calls.push([verb, ...args]); return true; };
+    const before = JSON.stringify(data.state);
+    questPin(document.querySelector('#pin'), api);
+    mountGuild(document.querySelector('#book'), api);
+    if (JSON.stringify(data.state) !== before) throw new Error('mutation on open');
+};
+</script>`;
+
+function folded(file, n) {
+    const chat = structuredClone(file.chat.slice(0, n));
+    const { state, errors } = foldChat(chat);
+    assert.deepEqual(errors, []);
+    return { chat, state };
+}
+
+async function setup(browser) {
+    const page = await browser.newPage({ viewport: { width: 740, height: 520 } });
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await page.route('**/*', route => {
+        const { origin, pathname } = new URL(route.request().url());
+        if (origin !== 'http://avereth.test') return route.abort();
+        if (pathname === '/') return route.fulfill({ contentType: 'text/html', body: pageHtml });
+        const file = path.join(root, pathname);
+        if (!file.startsWith(root + path.sep) || !fs.existsSync(file)) return route.fulfill({ status: 404, body: '' });
+        return route.fulfill({ path: file });
+    });
+    await page.goto('http://avereth.test/');
+    await page.waitForFunction(() => !!window.render);
+    const render = async (data, book, focus) => {
+        await page.evaluate(args => window.render(args), { ...data, book, focus });
+        const overflow = await page.locator('.avs-guild, .g-sheet, .g-actions, .g-list').evaluateAll(nodes =>
+            nodes.filter(n => n.scrollWidth > n.clientWidth + 1).map(n => n.className));
+        assert.deepEqual(overflow, []);
+        assert.deepEqual(errors, []);
+    };
+    return { page, render, click: name => page.getByRole('button', { name }).click(),
+        calls: () => page.evaluate(() => window.calls), errors };
+}
+
+test('Guild preview · XP on a private copy equals the recorded personal share at settlement', () => {
+    const { state } = folded(city, 67);
+    const before = structuredClone(state);
+    const action = { id: 'check', kind: 'quest.turn_in', quest: qid };
+    const result = validateActionSelection(action, state, content);
+    const booked = city.chat.slice(67, 69).flatMap(messageEvents)
+        .filter(e => e.t === 'xp.changed' && e.d.id === 'pc' && e.d.quest === qid);
+    assert.equal(result.preview.xp, 900);
+    assert.equal(result.preview.xp, booked.reduce((n, e) => n + e.d.amount, 0));
+    assert.deepEqual(state, before);
+    assert.equal(validateActionSelection(action, folded(city, 15).state, content).preview, undefined);
+});
+
+test('Stage guild · shown notices, acceptance, goal, travel, give up, settlement and personal ledger', { skip }, async () => {
+    const browser = await pw.chromium.launch({ executablePath });
+    try {
+        const { page, render, click, calls, errors } = await setup(browser);
+        const first = folded(city, 13);
+        await render(first, 'quests', qid);
+        assert.doesNotMatch(await page.locator('.g-facts').innerText(), /\d+ XP/);
+        await click('Annehmen');
+        assert.deepEqual((await calls())[0][1], { kind: 'quest.accept', quest: qid });
+        await click('Gildenbrett lesen');
+        assert.equal((await calls())[1][1].kind, 'board.read');
+        const hidden = structuredClone(first);
+        delete hidden.state.quests[qid].shown;
+        await render(hidden, 'quests', qid);
+        const dom = await page.locator('body').innerHTML();
+        hidden.state.quests[qid].title = 'HIDDEN';
+        hidden.state.quests[qid].payout_gold = 91919;
+        await render(hidden, 'quests', qid);
+        assert.equal(await page.locator('body').innerHTML(), dom);
+        assert.doesNotMatch(dom, /Clear Mossback Warrens Level 1/);
+
+        await render(folded(city, 15), 'quests');
+        assert.match(await page.locator('#pin').innerText(), /Mossback/);
+        await click('Im Atlas');
+        assert.deepEqual((await calls())[0], ['open', 'atlas', 'loc.mossback_warrens']);
+        await click('Aufgeben …');
+        await click('Abbrechen');
+        assert.equal((await calls()).length, 1);
+        await click('Aufgeben …');
+        await click('Ja, aufgeben');
+        assert.deepEqual((await calls())[1][1], { kind: 'quest.abandon', quest: qid });
+        const active = folded(city, 15);
+        active.state.places['loc.mossback_warrens'].known = 'unknown';
+        active.state.places['loc.mossback_warrens'].name = 'SECRET';
+        await render(active, 'quests');
+        assert.doesNotMatch(await page.locator('#book').innerHTML(), /SECRET|Im Atlas|Zum Ziel/);
+
+        const ready = folded(city, 67);
+        await render(ready, 'quests');
+        assert.match(await page.locator('.g-facts').innerText(), /Bei Abgabe · 900 XP für dich/);
+        assert.match(await page.locator('#pin').innerText(), /Jetzt abgeben · 900 XP/);
+        await click('Abgeben · 180 Gold');
+        const [, action, , options] = (await calls())[0];
+        assert.equal(action.kind, 'quest.turn_in');
+        assert.equal(validateActionSelection({ id: 'check', ...action }, ready.state, content).ok, true);
+        assert.equal(options.immediate, true);
+        await page.setViewportSize({ width: 1250, height: 730 });
+        await render(folded(city, 69), 'quests', qid);
+        assert.match(await page.locator('.g-facts').innerText(), /180 Gold\s*900 XP/);
+        assert.deepEqual(await calls(), []);
+        assert.deepEqual(errors, []);
+    } finally { await browser.close(); }
+});
+
+test('Stage trade · direct purchase, negotiation, stale revision, nonbinding and remote offers', { skip }, async () => {
+    const browser = await pw.chromium.launch({ executablePath });
+    try {
+        const { page, render, click, calls, errors } = await setup(browser);
+        const room = folded(inn, 77);
+        await render(room, 'trade');
+        assert.equal(await page.locator('select').inputValue(), 'npc.broken_spear_innkeeper');
+        assert.match(await page.locator('.g-item[aria-pressed=true]').innerText(), /room for the night/);
+        await click('Hinzufügen');
+        assert.deepEqual(await calls(), []);
+        await click('Kaufen · 8 Gold');
+        const [[verb, result, stamp, companion], end] = await calls();
+        assert.equal(verb, 'submit');
+        assert.equal(result.selection.offer, 'offer.t76.4');
+        assert.equal(result.selection.total_gold, 8);
+        assert.equal(validateActionSelection({ id: 'check', ...result.selection }, room.state, content).ok, true);
+        assert.equal(stamp, 'a');
+        assert.equal(companion, false);
+        assert.deepEqual(end, ['close']);
+        await render(room, 'trade');
+        await click('Hinzufügen');
+        await page.evaluate(() => { window.stamp = 'b'; });
+        await click('Kaufen · 8 Gold');
+        assert.deepEqual((await calls()).map(([k]) => k), ['notify']);
+        await click('dinner');
+        assert.match(await page.locator('.g-ware').innerText(), /Nur Auskunft/);
+        assert.equal(await page.locator('.g-primary').count(), 0);
+        await render(room, 'trade');
+        await click('Verhandeln');
+        assert.equal((await calls())[0][1].selection.kind, 'trade.ask');
+        await render(folded(inn, 81), 'trade');
+        await click('Anderswo');
+        assert.match(await page.locator('.g-page').innerText(), /6 Gold/);
+        assert.equal(await page.locator('.g-quantity,.g-primary').count(), 0);
+        assert.deepEqual(await calls(), []);
+        assert.deepEqual(errors, []);
+    } finally { await browser.close(); }
+});
+
+test('Stage trade · finite stock, unrestricted guild manuals, native prices, typed amounts and all', { skip }, async () => {
+    const browser = await pw.chromium.launch({ executablePath });
+    try {
+        const { page, render, click, calls, errors } = await setup(browser);
+        await render(folded(town, 12), 'trade');
+        await click('Mehr · Primer of Strike');
+        assert.match(await page.locator('output').innerText(), /übersteigt/);
+        assert.equal(await page.locator('.g-primary').isDisabled(), true);
+        assert.doesNotMatch(await page.locator('.g-ware').first().innerText(), /9007199|Alle/);
+        assert.deepEqual(await calls(), []);
+
+        // Counterfactual test only. Use the same price and quantity functions as a real stall.
+        const stall = folded(town, 23);
+        const offer = stall.state.offers['offer.t22.3'];
+        offer.lines[0].qty = 8;
+        offer.lines[0].price_gold = 16;
+        await render(stall, 'trade');
+        await click('Mehr ·');
+        await click('Mehr ·');
+        await click('Weniger ·');
+        const field = page.getByRole('spinbutton');
+        assert.equal(await field.inputValue(), '1');
+        await click('Alle 8');
+        assert.equal(await field.inputValue(), '8');
+        await field.fill('12');
+        assert.equal(await page.locator('.g-primary').isDisabled(), true);
+        await field.fill('3');
+        assert.deepEqual(await calls(), []);
+        await click('Kaufen · 6 Gold');
+        const selection = (await calls())[0][1].selection;
+        assert.equal(selection.rows[0].units, 3);
+        assert.equal(validateActionSelection({ id: 'check', ...selection }, stall.state, content).ok, true);
+        assert.deepEqual(errors, []);
+    } finally { await browser.close(); }
+});

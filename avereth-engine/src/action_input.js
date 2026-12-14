@@ -250,7 +250,10 @@ export const SELECTION_TYPES = {
             const r = previewCommand(state, content, { type: 'quest.turn_in', quest: q.id });
             if (r.status !== 'resolved') return refusal(r.reason || 'Die Gilde nimmt den Auftrag so nicht an.');
             const paid = r.events.filter((e) => e.t === 'coin.changed' && e.d.id === 'pc').reduce((n, e) => n + (e.d.delta || 0), 0);
-            return { ok: true, mapped: { route: 'v4', commands: [{ seq: 1, type: 'quest.turn_in', quest: q.id }] }, preview: { label: q.title, pay: isV2(q) ? ready.amounts.pay_gold ?? 0 : q.payout_gold, net: paid } };
+            // Only the share this settlement would actually book for the player.
+            const xp = r.events.filter(e => e.t === 'xp.changed' && e.d.id === 'pc' && e.d.quest === q.id)
+                .reduce((n, e) => n + e.d.amount, 0);
+            return { ok: true, mapped: { route: 'v4', commands: [{ seq: 1, type: 'quest.turn_in', quest: q.id }] }, preview: { label: q.title, pay: isV2(q) ? ready.amounts.pay_gold ?? 0 : q.payout_gold, net: paid, xp } };
         },
         bound(s) { return [{ seq: 1, type: 'quest.turn_in', quest: s.quest }]; },
     },

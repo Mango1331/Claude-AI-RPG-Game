@@ -218,6 +218,8 @@
     padding:5px 13px;color:#fff4dc;z-index:7;
 }
 .avs-combat .ac-controls :is(select,button) {pointer-events:auto;background:#0a161cdb;font-size:13px;min-height:31px}
+.avs-combat .ac-controls .ac-queue {font-size:13px;color:#c5e1ed;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avs-combat .ac-controls .ac-queue:empty {display:none}
 .avs-combat .ac-controls .ac-round {
     margin-right:auto;font:600 clamp(17px,3cqw,26px)/1 var(--avs-serif,Georgia,serif);
     color:var(--ac-accent);letter-spacing:.03em;text-shadow:0 2px 6px #000;
@@ -301,8 +303,9 @@
     .avs-combat .ac-health:after {height:3px}
 }
 @container arena (width < 620px) {
+    .avs-combat .ac-controls .ac-queue {display:none}
     .avs-combat .ac-vitals {font-size:12px;padding:3px}
     .avs-combat .ac-location {font-size:11px;padding:0 2px}
     .avs-combat .ac-health {letter-spacing:-.02em;white-space:normal}
-    .avs-combat .ac-number {font-size:38px}
+    .avs-combat .ac-number {font-size:clamp(23px,7cqw,38px)}
 }

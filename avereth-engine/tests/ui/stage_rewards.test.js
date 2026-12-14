@@ -48,6 +48,18 @@ test('Identical drops share one count on the plate and stay separate in inventor
     assert.equal(m.items[1].count, 1);
 });
 
+test('A small guild notice mentions the document only when it was actually received', () => {
+    const r = receipt('s01_stadt', 13);
+    const m = rewardModel(r, content);
+    const html = rewardsHtml(m);
+    assert.ok(html.includes('avr-brief'));
+    assert.ok(html.includes('Auftrag angenommen'));
+    assert.ok(html.includes('Clear Mossback Warrens Level 1'));
+    assert.ok(html.includes('Gildenschein im Gepäck'));
+    const events = r.events.filter(e => e.t !== 'object.created');
+    assert.equal(rewardModel({ ...r, events }, content).slip, false);
+});
+
 test('Special quality, guide value and effects are read from the acquired gear', () => {
     const r = receipt('s01_stadt', 51);
     const m = rewardModel(r, content);

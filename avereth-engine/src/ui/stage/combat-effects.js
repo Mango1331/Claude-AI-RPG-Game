@@ -65,7 +65,7 @@ function burst(c,x,y,r,p,color,n) {
 function lance(c,from,to,t,power) {
     const dx=to.x-from.x,dy=to.y-from.y,len=Math.hypot(dx,dy);
     const flight=clamp((t-.53)/.47),tip=flight*len;
-    const L=Math.min(305,Math.max(142,len*.90))*power;
+    const L=Math.min(305,Math.max(100,len*1.04),len*1.15+30)*power;
     c.save();
     c.translate(from.x,from.y);
     c.rotate(Math.atan2(dy,dx));
@@ -146,7 +146,7 @@ export function paintBattle(c,beat,elapsed,from,target,variant) {
     const fire=beat.e.skill==='mage.flame_lance';
     const color=fire?'#ff8b29':magic?'#65d8ff':'#ffe19f';
     const p=elapsed/contact;
-    const hand=from.crystal || {x:from.x+from.facing*from.height*.20,y:from.y-from.height*.09};
+    const hand=from.crystal || {x:from.x+from.facing*from.height*.26,y:from.y-from.height*.16};
     const r=Math.min(115,from.height*.42)*power;
     c.save();
     c.globalCompositeOperation='lighter';

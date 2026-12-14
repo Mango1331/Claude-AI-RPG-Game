@@ -72,6 +72,13 @@ export function rewardModel({ before, after, events = [] }, content) {
     const offers = events.some(e => e.t === 'decision.opened' && ['class','skill','passive'].includes(e.d.decision?.kind));
     const quest = events.find(e => e.t === 'quest.status' && e.d.to === 'completed')?.d.id;
     const completed = quest && after.quests[quest] && questVisible(after, after.quests[quest]) ? after.quests[quest].title : null;
+    const taken = events.find(e => e.t === 'quest.status' && e.d.to === 'active' && e.d.taker === 'pc')?.d.id;
+    const job = taken && after.quests[taken];
+    const accepted = job?.status === 'active' && questVisible(after, job) ? job.title : null;
+    const slip = !!accepted && events.some(e => {
+        const o = e.t === 'object.created' && after.objects[e.d.object.id];
+        return o && !o.hidden && o.holder?.entity === 'pc' && o.source?.how === 'guild' && o.for_quests?.includes(taken);
+    });
     const floor = events.find(e => e.t === 'dungeon.cleared' && e.d.credit === 'pc')?.d;
     const dungeon = floor && knownPlace(after, floor.id) ? { name: placeName(after, floor.id), floor: floor.floor } : null;
     const end = events.find(e => e.t === 'encounter.ended')?.d.summary;
@@ -81,9 +88,9 @@ export function rewardModel({ before, after, events = [] }, content) {
         before.objects?.[e.d.id]?.holder?.entity === 'pc' && visibleToPc(after, e.d.to.entity));
     const loot = events.some(e => e.t === 'object.created' && e.d.object?.holder?.entity === 'pc' &&
         !e.d.object.hidden && ['special_reward', 'loot'].includes(e.d.object.source?.how));
-    if (!victory && !levels.length && !completed && !dungeon && !xp && !gold && !guild && !learned.length && !offers && !transfer && !loot) return null;
+    if (!victory && !levels.length && !completed && !accepted && !dungeon && !xp && !gold && !guild && !learned.length && !offers && !transfer && !loot) return null;
     const items = end || gold || loot || completed ? gainedItems(before, after, events, content) : [];
     const special = items.find(o => o.special && o.effects) || items.find(o => o.special);
-    return { xp, gold, items, special, victory, dungeon, completed, learned, guild, rank, offers, transfer,
+    return { xp, gold, items, special, victory, dungeon, completed, accepted, slip, learned, guild, rank, offers, transfer,
         levels, prior: old.level, free: sh.free_points || 0 };
 }

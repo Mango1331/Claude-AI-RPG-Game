@@ -27,7 +27,7 @@ export function playResult(overlay,api) {
     root.dataset.battle=variant;
     root.innerHTML=`<details><summary>Zugbilanz</summary><ol></ol></details>
         <div class="ac-cinema"><div class="ac-controls">
-          <span class="ac-round"></span>
+          <span class="ac-round"></span><span class="ac-queue"></span>
           <select aria-label="Kampftempo" data-ac-speed><option value="1">1 ×</option><option value="2">2 ×</option><option value="3">3 ×</option></select>
           <button type="button" data-ac-skip>Überspringen</button>
         </div><div class="ac-report"><span role="status"></span><span class="ac-beats"></span></div></div>`;
@@ -37,6 +37,7 @@ export function playResult(overlay,api) {
     const speed=root.querySelector('[data-ac-speed]'),skip=root.querySelector('[data-ac-skip]');
     speed.value=String([1,2,3].includes(api.pace)?api.pace:1);
     const markers=root.querySelector('.ac-beats');
+    const queue=root.querySelector('.ac-queue');
     for(const entry of entries) {
         const li=document.createElement('li');
         li.textContent=(entry.round!=null?'R'+entry.round+' · ':'')+entry.text;
@@ -93,6 +94,10 @@ export function playResult(overlay,api) {
         root.dataset.pose=b.pose;
         round.textContent=b.e.round!=null?'Runde '+b.e.round:b.e.kind==='end'?'Ergebnis':'Begegnung';
         report.textContent=caption(b,result);
+        if(variant==='clear') {
+            const names=score.slice(index).filter(u=>u.e.actor && !u.enter.length).map(u=>result.cast.find(f=>f.id===u.e.actor)?.label);
+            queue.textContent=names.filter((name,i)=>name && names[i-1]!==name).slice(0,3).join('  ·  ');
+        }
         markers.children[index].classList.add('ac-logged');
         scene.begin(b,clock);
     }

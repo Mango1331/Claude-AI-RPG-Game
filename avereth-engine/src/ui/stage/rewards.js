@@ -29,6 +29,7 @@ function heading(m) {
     if (m.guild) return 'Gildenrang';
     if (m.dungeon) return 'Ebene geschafft';
     if (m.completed) return 'Auftrag erfüllt';
+    if (m.accepted) return 'Auftrag angenommen';
     if (m.victory) return 'Sieg';
     if (m.offers) return 'Entwicklung verfügbar';
     if (m.gold) return m.gold < 0 ? 'Bezahlt' : 'Erhalten';
@@ -77,7 +78,7 @@ export function rewardsHtml(m, animated = true) {
             `<strong style="--reveal:${Math.min(idx, 5) * 350 + 310}ms">→ ${esc(lv)}</strong>`).join('')}</div>` : '';
     const main = m.special;
     const itemText = ordinaryLoot(m.items);
-    const icon = !rich && (m.gold ? 'coins' : m.offers ? 'book' : 'chest');
+    const icon = !rich && (m.gold ? 'coins' : m.offers || m.accepted ? 'book' : 'chest');
     const special = main ? [main, ...m.items.filter(o => o.special && o !== main)].map(o =>
         `<div class="avr-gem"><strong>${esc(lootLine(o))}</strong><span>${esc(details(o))}</span></div>`).join('') : '';
     return `<article class="avr-toast ${rich ? 'avr-festival' : 'avr-brief'}${main ? ' avr-rare' : ''}${animated ? ' avr-animate' : ''}">
@@ -87,6 +88,7 @@ export function rewardsHtml(m, animated = true) {
             <div role="status" aria-atomic="true">
                 ${subtitle ? `<div class="avr-cap">${esc(subtitle)}</div>` : ''}
                 <div class="avr-head">${esc(title)}</div>
+                ${m.accepted ? `<div class="avr-itemline">${esc(m.accepted)}</div>${m.slip ? '<small>Gildenschein im Gepäck</small>' : ''}` : ''}
                 ${special}
                 ${rewards.length ? `<div class="avr-learned">${esc(join(rewards))}</div>` : ''}
                 <div class="avr-numbers">${levels}

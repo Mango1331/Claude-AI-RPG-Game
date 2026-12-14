@@ -4,7 +4,7 @@ Wegweiser zu Berichten, nicht zweite Statusdatei. Aktuelle Arbeiten und Freigabe
 
 ## Aktuelle Entwicklungsgrundlage
 
-- **UI-Experiment:** [Masterauftrag UI-0–UI-9](AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md) – integrierte Bühne, kreativer Atlas, Agentenentwicklung und echte Browser-Spieltests; separater Produktbranch ab `bc4de733`. Keine weitere allgemeine Vorab-Forschung.
+- **UI-Experiment .290** · [Abschluss und Installationsanleitung](AVERETH_UI_EXPERIMENT_ABSCHLUSS.md) · [Galerie](AVERETH_UI_EXPERIMENT/GALERIE.md) · [Agentenproben](AVERETH_UI_EXPERIMENT/AGENTEN.md) · [Fortschritt und Abdeckung](AVERETH_UI_EXPERIMENT/START.md) · [Masterauftrag UI-0 bis UI-9](AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md).
 
 
 - P03 · [Fachplan, Gegenreview und Nutzerentscheidungen](AVERETH_P03_KAMPFGEOMETRIE_FACHPLAN.md) · [Umsetzung, Restkorrekturen, GPT-GO und Schnittstelle .290](AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md).

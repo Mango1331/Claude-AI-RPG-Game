@@ -2,7 +2,7 @@
 
 **Aktueller Einstieg:** [Projektstand und nächste Entscheidung](03_AKTUELLER_PROJEKTSTAND.md). Die [Startnachricht für einen neuen GPT-Chat](#einstieg-eines-neuen-gpt-chats) steht unten zum Kopieren bereit. Den tatsächlichen Arbeitsstand immer anhand der Remote-HEADs bestätigen.
 
-**Aktuelle Phase:** Architekturstandard .289 übernommen und technisch konsolidiert; P03 .290 mit Restkorrekturen auf `bc4de733` nach GPT-GO abgeschlossen. [UI-Experiment-Masterauftrag](recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md) mit Bühne, Atlas und Agententests als nächster Arbeitsschritt. [Projektstand](03_AKTUELLER_PROJEKTSTAND.md) · [Nutzerfeedback](recherche/AVERETH_UI_UX_LABOR_CODEX/USERFEEDBACK_01.md). Reguläre Übernahme der neuen UI und persönliche Spielabnahme stehen aus; keine Beta-Freigabe.
+**Aktuelle Phase · Spielprobe der Bühne.** Der reguläre Stand .290 bleibt nach dem P03-GO auf `bc4de733`. Die neue Oberfläche liegt auf dem separaten Experimentbranch. [Installation und Abnahmebericht](recherche/AVERETH_UI_EXPERIMENT_ABSCHLUSS.md) · [Galerie](recherche/AVERETH_UI_EXPERIMENT/GALERIE.md) · [Projektstand](03_AKTUELLER_PROJEKTSTAND.md) · [Nutzerfeedback](recherche/AVERETH_UI_UX_LABOR_CODEX/USERFEEDBACK_01.md). Persönliche Abnahme, unabhängige UI-Gegenreviews und reguläre Übernahme stehen aus.
 
 | Zweck | Maßgebliche Quelle |
 |---|---|

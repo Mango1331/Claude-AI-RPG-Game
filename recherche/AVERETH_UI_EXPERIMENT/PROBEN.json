@@ -993,5 +993,71 @@
       },
       "states": {}
     }
-  }
+  },
+  "release": {
+    "commit": "d137b9ba15ab4cb0a047ad5541657531bab18a0a",
+    "command": "npm run test:release",
+    "exit": 1,
+    "files": 544,
+    "summary": {
+      "tests": 4956,
+      "pass": 4954,
+      "fail": 2,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "failed": [
+      "✖ U28 T68 (mixed lot): add, Alles and a count ask Harsk for a bid on exactly those goods; the stock limit stays (4794.294663ms)",
+      "✖ H1 M58 bath offer (services only): since Arch P1D both services are chosen in the panel like goods; opening and choosing book nothing (7.620291ms)"
+    ],
+    "batch": "baseline 70ccd880f0540d31bc3fb5afec30905bd0d2bec3 (4.3.0-c.6.6.290): 2235 cases compared, 1 differing, 1 of them accepted with their exact output, 0 by a protocol rule, 0 not accepted {}, 0 accepted but equal",
+    "modern": "reference 70ccd880f0540d31bc3fb5afec30905bd0d2bec3 (4.3.0-c.6.6.290): 298 cases, 0 open {}, 0 accepted by a prompt rule, 0 accepted with their exact entry, 0 accepted but equal, known-error cases changed []",
+    "modernIncompletePaths": 9,
+    "modernUnusedFollowups": 37
+  },
+  "targeted": [
+    {
+      "commit": "e056ebac3832e01deed14cee914f9aea30adcc6b",
+      "passed": [
+        "✔ B6: the second click of a double-click never confirms the row its first click opened (1.999998ms)",
+        "✔ B6: a quick second click at the same place counts as part of the double-click even when the browser does not (0.243679ms)",
+        "✔ B7: a double-click on a tab opens its pane; nothing in the pane is hit by the second click (0.397152ms)",
+        "✔ Quick repeated clicks on the same control still act (no extra dialog, no lost step) (0.289458ms)",
+        "✔ controlKey: the identity of a control across redraws (3.370374ms)",
+        "✔ B5: the keys the area handles go no further; Escape and other keys reach SillyTavern (35.927046ms)",
+        "✔ B7 (D3): dismissing a companion and disbanding the party ask again in the same row; only \"Ja, …\" sends (52.098584ms)",
+        "✔ U28 (before T68 at Harsk): a single piece has one add button, a stack its quantity (at most his stock) and \"Alles\" (8807.411259ms)",
+        "✔ U28 T68 (mixed lot): add, Alles and a count ask Harsk for a bid on exactly those goods; the stock limit stays (10499.381992ms)",
+        "✔ U28: with long names in a narrow window every control stands in its own good's row (6462.204129ms)"
+      ]
+    },
+    {
+      "commit": "849b30f367297a0b6ea47db3ee2218261eaf3e85",
+      "passed": [
+        "✔ Guild preview · XP on a private copy equals the recorded personal share at settlement (70.691627ms)",
+        "✔ Stage guild · shown notices, acceptance, goal, travel, give up, settlement and personal ledger (6634.049866ms)",
+        "✔ Stage trade · direct purchase, negotiation, stale revision, nonbinding and remote offers (6867.670529ms)",
+        "✔ Stage trade · finite stock, unrestricted guild manuals, native prices, typed amounts and all (3996.748552ms)",
+        "✔ A private job, authentic name and template are not a handle, tooltip, trading priority or question (149.153336ms)",
+        "✔ Concealed bystanders do not appear in party, trade, give, target, HUD or change lists (25.190744ms)",
+        "✔ A cached combat label cannot revive an unknown occupation or a concealed fighter (27.407031ms)",
+        "✔ An absent companion supplies only recorded pools, never the present offsite condition (43.163753ms)",
+        "✔ Secret weather, unseen work, concealed bosses and inaccessible objects do not drive presentation (13.74982ms)",
+        "✔ Trade preselection uses only offers the current panel can show (8.984016ms)",
+        "✔ Open payment cards hide a concealed seller while a Guild registration names the Guild (11.050768ms)",
+        "✔ D6 · a public combat-only view keeps its labels, concealed or missing actors stay unnamed (0.290336ms)",
+        "✔ P08/P13 User29 #77: the binding room is the default and first; the dinner offer is last, marked as information; the seller is the innkeeper (5484.200472ms)",
+        "✔ P09 User29 #81: the offers heard elsewhere are listed as information (the 6-gold room at the rooming house); buying one from here stays refused (4870.102672ms)",
+        "✔ R1 M61/M62 as played: one local way out and its search; he ends inside the physiker's shop with the merchant, 132 gold, his loot unchanged (1374.582156ms)",
+        "✔ R2 exterior variant: an arrival out in the town or on a street is kept; the shop seen from outside books no interior; a standpoint alone keeps none in the bath (896.982321ms)",
+        "✔ R3 GO to the own town plus the same search: the search is done in that turn; inside and outside ends; one call, one roll, the time once (535.366133ms)",
+        "✔ R3 counter-checks: an explicit stay and a limit hold; a fixed shop is the diagnosis of the end the story gives (.286); a trade that is closed keeps him out in the town (478.57785ms)",
+        "✔ H1 M58 bath offer (services only): since Arch P1D both services are chosen in the panel like goods; opening and choosing book nothing (11.390552ms)",
+        "✔ H1 M52 primers: no quantity asks for one, one primer is \"Kaufen · 80 gold\" (4.588879ms)",
+        "✔ H1 M59 purchase in the chat: the archived planner answers and the M60 extraction debit the 8 cp exactly once (205.829718ms)",
+        "✔ H2 a mixed offer keeps its goods rows and gives a service its own reason; a lot bid is taken whole without fields (16.257248ms)"
+      ]
+    }
+  ]
 }

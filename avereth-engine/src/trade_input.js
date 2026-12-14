@@ -19,17 +19,17 @@ export function tradePartners(s) {
 
 /**
  * E2 (UI masterplan §6.3, Aktionskatalog §3.4): the order of the trade panel's partner list (its first is preselected):
- * someone with an open offer, then someone who trades (planner.js traderHere), then the others, his companions last.
+ * someone with an open local offer, then someone who trades (planner.js traderHere), then the others, his companions last.
  * Display only: who may trade and at what price stays the handlers'.
  */
 export function tradePartnerOrder(s, ids = tradePartners(s)) {
     const rank = (id) => {
         if (s.party?.members?.[id] && s.party.members[id].mode !== 'left') return 3;
-        if (Object.values(s.offers || {}).some(o => o.status === 'open' && o.seller === id)) return 0;
+        if (localOffers(s, id).length) return 0;
         // The planner may know the seller's undisclosed profession and full name. Neither may affect order.
         const e = s.entities[id];
         const shown = { name: knownLabel(e), role: knownRole(s, id), descriptors: [lookOf(e) || ''] };
-        return traderHere({ ...s, facts: {}, entities: { [id]: shown } }, id) ? 1 : 2;
+        return traderHere({ ...s, facts: {}, offers: {}, entities: { [id]: shown } }, id) ? 1 : 2;
     };
     return ids.filter(id => visibleToPc(s, id)).map((id, i) => ({ id, i, r: rank(id) })).sort((a, b) => a.r - b.r || a.i - b.i).map(x => x.id);
 }

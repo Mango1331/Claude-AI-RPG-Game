@@ -1,0 +1,43 @@
+<!-- Decorative woodcut for both books. It never describes a place or a route. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 208" fill="none" stroke="#cfac76" stroke-linejoin="round">
+ <defs>
+  <g id="fir" fill="#121d20" stroke-width="1.2">
+   <path d="M0 0 6 21 3 19 10 34 6 32 13 46 7 43 18 61 10 58 22 77 2 70V84H-2V70L-19 76-10 58-17 61-6 44-12 46-5 32-10 34-3 19-6 21Z"/>
+   <path d="M0 20V73M0 29l4 4m-4 8-7 6m7 4 9 9M-2 60l-9 10"/>
+  </g>
+  <g id="tower" stroke-width="1.3">
+   <path fill="#101a22" d="M-13 33 0-7 13 33l-4 5v55H-9V38Z"/>
+   <path d="M0-7V-19l12 3-12 4M-13 33h26m-22 5H9m-18 25H9M0 0l6 33M0 44v9m-4 21v6m8-6v6" />
+  </g>
+  <path id="spire" fill="#141d20" d="M-7 26 0 0 7 26H5V59H-5V26ZM-7 26H7M0 32v7"/>
+ </defs>
+ <g opacity=".65">
+  <circle cx="613" cy="93" r="52"/>
+  <circle cx="613" cy="93" r="57" stroke-dasharray="1 4"/>
+  <path d="M552 93h122M613 30v124m-7-103h14m-7-32V8m45 44 14-14m-112 9 9 9M540 94h-18M670 91h28" />
+  <path d="M0 173 121 130 158 142 246 101 308 137 354 114 408 142 497 100 534 121 574 103 645 130 715 87 760 113M170 143l73-37 18 30-22-12-7 8-5-3-19 13M468 123l29-21 2 11 13 9M692 107l24-17-1 16 21 15"/>
+  <path d="M358 102q7-4 13 3 0-7 10-10m-75-16q6-4 9 0 3-7 11-7m190-17q9-2 17 6 2-10 14-14"/>
+ </g>
+ <path fill="#112028" d="M0 148q65-7 152 25l55-11 60 17 118-29 54 7 39-12 30 9 37-19 58 6 78-22 40 22 39-8v75H0Z"/>
+ <g>
+  <use href="#spire" x="504" y="106"/><use href="#spire" x="533" y="86"/>
+  <use href="#tower" x="566" y="73"/><use href="#tower" x="603" y="39"/>
+  <use href="#spire" x="647" y="69"/><use href="#spire" x="666" y="90"/>
+  <path fill="#121d20" d="M512 171v-38l26-15 17 7v-17l35-22 23 14 14-1 29 24v44Z"/>
+  <path d="M514 133h48l28-47v79m-35-57h44m10-9 17 27h29M521 139v7m9-7v7m9-7v7m33-14v6m9-6v6m19-8v8m5-21v6"/>
+  <use href="#tower" x="559" y="101"/><use href="#tower" x="620" y="88"/>
+ </g>
+ <path fill="#161f22" d="M0 177 52 153 97 164 161 173 260 195 370 176 435 179 466 161 510 155 580 137 605 143 668 129 730 153 760 130v78H0Z"/>
+ <path d="M254 202 380 184 337 195 432 185M515 164l95-17-62 19 35-5-71 21m68-7-34 11 44-5m30-30 52-17-31 13 26-2"/>
+ <use href="#fir" transform="translate(95 126) scale(.8)"/>
+ <use href="#fir" transform="translate(73 91) scale(1.16)"/>
+ <use href="#fir" transform="translate(33 60) scale(1.7)"/>
+ <use href="#fir" transform="translate(7 109) scale(1.2)"/>
+ <use href="#fir" transform="translate(150 145) scale(.6)"/>
+ <use href="#fir" transform="translate(128 150) scale(.55)"/>
+ <use href="#fir" transform="translate(434 136) scale(.68)"/>
+ <use href="#fir" transform="translate(469 125) scale(.9)"/>
+ <use href="#fir" transform="translate(660 132) scale(.9)"/>
+ <use href="#fir" transform="translate(700 74) scale(1.58)"/>
+ <use href="#fir" transform="translate(737 34) scale(2.2)"/>
+</svg>

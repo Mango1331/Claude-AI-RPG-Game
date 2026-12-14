@@ -12,6 +12,7 @@ import { sideOf } from '../../v4/scene_handles.js';
 import { statusOf } from '../../knowledge.js';
 import { featuresAt } from '../../v4/features.js';
 import { carriedObjects, heldUnits, wareOnSale } from '../../v4/trade.js';
+import { visibleToPc } from '../../party_line.js';
 import { openCard } from '../../v4/native_pay.js';
 import { useOf, profileOf, equipmentComparison, restoreOf } from '../../v4/items.js';
 import { validateActionSelection, stoneAloneText } from '../../action_input.js';
@@ -75,10 +76,10 @@ export function paymentsModel(s, content) {
     const coin = s.entities?.pc?.sheet?.gold ?? 0;
     // Mechanikrunde N9 B (ENT-425): the purchase, sale and receipt cards in the same row (route: what the row says; a
     // sale or receipt brings coin, so it is never short of it)
-    return (s.decisions || []).filter((d) => openCard(d) && d.turn === s.turn && d.at === s.scene?.at)
+    return (s.decisions || []).filter((d) => openCard(d) && d.turn === s.turn && d.at === s.scene?.at && visibleToPc(s, d.seller))
         .map((d) => {
             const incoming = d.route === 'sale' || d.route === 'receipt';
-            return { id: d.id, route: d.route, amount: d.amount_gold, amountText: formatGold(d.amount_gold), payee: knownSeller(s, content, d.seller),
+            return { id: d.id, route: d.route, amount: d.amount_gold, amountText: formatGold(d.amount_gold), payee: d.route === 'registration' && d.seller === 'guild' ? 'Gilde' : knownSeller(s, content, d.seller),
                 what: d.what && d.what !== 'a payment' ? String(d.what).slice(0, 80) : null, enough: incoming || coin >= d.amount_gold,
                 afterText: formatGold(incoming ? coin + d.amount_gold : Math.max(0, coin - d.amount_gold)) };
         });

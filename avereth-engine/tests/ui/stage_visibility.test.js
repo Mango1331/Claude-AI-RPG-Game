@@ -8,7 +8,7 @@ import { loadProductContent } from '../helpers.js';
 import { rainHere, innkeeperHere, combatSituation } from '../../src/ui/model/atmosphere.js';
 import { knownHandle, knownRole, visibleHere, visiblePeople } from '../../src/ui/model/visibility.js';
 import { peopleModel } from '../../src/ui/model/people.js';
-import { inventoryModel, presentModel } from '../../src/ui/model/panes.js';
+import { inventoryModel, paymentsModel, presentModel } from '../../src/ui/model/panes.js';
 import { statusModel } from '../../src/ui/model/status.js';
 import { partyControls, tacticOptions } from '../../src/ui/model/party_visible.js';
 import { turnChanges } from '../../src/ui/model/turn_changes.js';
@@ -136,4 +136,33 @@ test('Secret weather, unseen work, concealed bosses and inaccessible objects do 
     assert.equal(combatSituation(s).kind, 'fight');
     s.scene.concealed = [];
     assert.equal(combatSituation(s).kind, 'boss');
+});
+
+test('Trade preselection uses only offers the current panel can show', () => {
+    const s = market();
+    s.places[s.scene.at].name = 'Moor';
+    const guest = visitor(s), first = 'npc.first';
+    s.entities[first] = { ...guest, id:first, descriptors:['green tunic'] };
+    s.scene.present.push(first);
+    const order = () => tradePartnerOrder(s, [first,id]);
+    s.offers = {};
+    assert.deepEqual(order(), [first,id]);
+    s.offers.probe = { id:'probe', status:'open', seller:id, at:s.scene.at, gate:s.scene.at };
+    assert.deepEqual(order(), [first,id], 'gates do not appear in the trading panel');
+    delete s.offers.probe.gate;
+    s.offers.probe.at = 'loc.unknown';
+    assert.deepEqual(order(), [first,id], 'the offer belongs to another place');
+    s.offers.probe.at = s.scene.at;
+    assert.deepEqual(order(), [id,first], 'a visible open offer has priority');
+});
+
+test('Open payment cards hide a concealed seller while a Guild registration names the Guild', () => {
+    const s = market();
+    visitor(s).known_name = 'Tess';
+    const card = { kind:'payment', route:'free', turn:s.turn, at:s.scene.at, amount_gold:5, state:'needs_confirmation' };
+    s.decisions = [{ ...card, id:'payment', seller:id }, { ...card, id:'registration', seller:'guild', route:'registration' }];
+    const payees = () => paymentsModel(s, content).map(d => d.payee);
+    assert.deepEqual(payees(), ['Tess','Gilde']);
+    s.scene.concealed = [id];
+    assert.deepEqual(payees(), ['Gilde']);
 });

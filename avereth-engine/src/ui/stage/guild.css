@@ -101,6 +101,11 @@
         radial-gradient(ellipse at 82% 0%, rgba(205,154,91,.12), transparent 68%),
         repeating-linear-gradient(130deg, transparent, transparent 4px, rgba(179,135,86,.024) 4px, rgba(179,135,86,.024) 5px);
 }
+.avs-guild .g-sheet, .avs-guild .g-blank { position: relative; isolation: isolate; }
+.avs-guild .g-sheet::before, .avs-guild .g-blank::before {
+    content: ''; pointer-events: none; position: absolute; inset: 0; z-index: -1;
+    background: url('./guild-etching.svg') center bottom / 100% auto no-repeat; opacity: .21;
+}
 .avs-guild .g-sheet { padding: clamp(16px,2.4vw,36px) clamp(18px,3.8vw,60px); flex: 1; }
 .avs-guild .g-head { gap: 1.25em; margin-bottom: 1.5em; }
 .avs-guild .g-head .g-heading { min-width: 0; }

@@ -125,6 +125,7 @@ function abandon(api, q) {
 function termLines(s, content, q, page) {
     const raw = s.quests[q.id];
     const safe = knownTerms(s, raw);
+    const clearReason = raw.clear && !q.ready && q.readyText;
     if (q.guild && (raw.task || raw.desired_end_state)) page.append(el('p', 'g-task', raw.task || raw.desired_end_state));
     if (q.goals?.length) {
         const list = el('ul', 'g-goals');
@@ -137,7 +138,9 @@ function termLines(s, content, q, page) {
         }
         page.append(list);
     } else if (safe) {
-        const goal = posted(q) ? goalText(s, content, raw, { board: true, danger: true }).replace(/^ — /, '').trim().replace(/^\(\d+\) · /, '') : q.goal;
+        const goal = posted(q) ? goalText(s, content, raw, { board: true, danger: true })
+            .replace(/^ — /, '').trim().replace(/^\(\d+\) · /, '')
+            : clearReason ? clearReason.replace(/^NOT READY FOR TURN-IN: /, '') : q.goal;
         if (goal) page.append(el('p', 'g-objective', goal));
     }
     if (q.partial) {
@@ -148,9 +151,10 @@ function termLines(s, content, q, page) {
     }
     // Objective text comes from the disclosed contract. Internal readiness
     // reasons can name a different physical object or its whereabouts.
-    if (q.readyText && safe && !q.goals && (!q.ready || !raw.clear)) {
+    if (q.readyText && safe && !q.goals && !raw.clear) {
         page.append(el('p', q.ready ? 'g-good' : 'g-note', q.readyText));
     }
+    if (posted(q) && raw.client) page.append(el('div', 'g-label', 'Auftraggeber'), el('p', '', raw.client));
     if (raw.proof?.length && q.guild) page.append(el('div', 'g-label', 'Nachweis'), el('p', '', proofText(raw)));
 }
 

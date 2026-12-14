@@ -19,7 +19,8 @@ const content = await loadProductContent();
 const qid = 'quest.clear_mossback_warrens_level_1';
 let pw;
 try { pw = loadPlaywright(); } catch { /* optional browser */ }
-const executablePath = process.env.AVERETH_CHROMIUM_EXECUTABLE || undefined;
+const executablePath = process.env.AVERETH_CHROMIUM_EXECUTABLE
+    || (pw && !fs.existsSync(pw.chromium.executablePath()) && fs.existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined);
 const skip = pw ? false : 'Playwright not available';
 
 const pageHtml = `<!doctype html><meta charset="utf-8">
@@ -154,6 +155,15 @@ test('Stage trade · direct purchase, negotiation, stale revision, nonbinding an
     try {
         const { page, render, click, calls, errors } = await setup(browser);
         const room = folded(inn, 77);
+        const hidden = structuredClone(room);
+        hidden.state.scene.concealed = ['npc.broken_spear_innkeeper'];
+        await render(hidden, 'trade');
+        const dom = await page.locator('#book').innerHTML();
+        hidden.state.entities['npc.broken_spear_innkeeper'].name = 'SECRET';
+        hidden.state.offers['offer.t76.4'].lines[0].what = 'PRIVATE';
+        await render(hidden, 'trade');
+        assert.equal(await page.locator('#book').innerHTML(), dom);
+        assert.doesNotMatch(dom, /Innkeeper|room for the night/);
         await render(room, 'trade');
         assert.equal(await page.locator('select').inputValue(), 'npc.broken_spear_innkeeper');
         assert.match(await page.locator('.g-item[aria-pressed=true]').innerText(), /room for the night/);
@@ -179,6 +189,14 @@ test('Stage trade · direct purchase, negotiation, stale revision, nonbinding an
         await render(room, 'trade');
         await click('Verhandeln');
         assert.equal((await calls())[0][1].selection.kind, 'trade.ask');
+        await render(room, 'trade');
+        await click('Eigene Waren');
+        await click('Hinzufügen · Small Pouch');
+        await page.locator('.g-primary').click();
+        const sale = (await calls())[0][1].selection;
+        assert.equal(sale.kind, 'trade.ask');
+        assert.equal(sale.rows[0].units, 1);
+        assert.equal(validateActionSelection({ id: 'check', ...sale }, room.state, content).ok, true);
         await render(folded(inn, 81), 'trade');
         await click('Anderswo');
         assert.match(await page.locator('.g-page').innerText(), /6 Gold/);

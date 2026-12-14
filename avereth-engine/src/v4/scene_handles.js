@@ -218,10 +218,12 @@ export function sceneSprint(state, { dir = null, target = null } = {}) {
  */
 // At impact a step changes the caster's position. A scene-only walk still uses sceneStep.
 // The opening reference is active on the provisional line. Spectators supply positions, never directions.
-export function impactLine(state, {move,moveTarget,direction,anchor}={}) {
+export function impactLine(state, {move,moveTarget,direction,anchor,openingFoes=[]}={}) {
     const current=state.encounter;
     if(current && !current.line) return null;
     const combatants={pc:{side:'pc',current:{}},...current?.combatants};
+    // Before an automatic anchor is known, only eligible opponents can supply a side.
+    if(!current) for(const id of openingFoes) combatants[id]={side:'hostile',current:{}};
     if(anchor && !combatants[anchor]) combatants[anchor]={side:'hostile',current:{}};
     const line=current?.line || startLine(state,{combatants},[]);
     if(!move) return line;
@@ -360,17 +362,24 @@ export function skillAreaTarget(actor, other, explicit = []) {
 
 /** A missing band choice is redundant only when the visible, reachable opposing field has ONE band.
  * Preview the already declared step; never choose movement, a neutral target or another explicit target. */
-export function uniqueAreaAim(state, skill, { move = null, moveTarget = null } = {}) {
+export function uniqueAreaAim(state, skill, { move = null, moveTarget = null, direction } = {}) {
     const reach = BANDS.indexOf(skill?.range?.band);
     if (reach < 0 || !skill?.effects?.some(e => e.kind === 'area' && e.shape === 'target_band')) return null;
-    if (moveTarget && !attackTargetHere(state, moveTarget)) return null;
-    const stepped = new Map(approachedBy(state, { move: move === 'closer' ? move : null, moveTarget }).map(x => [x.id, x.to]));
-    const candidates = [...new Set([...(state.scene?.present || []), ...Object.keys(state.encounter?.combatants || {})])].filter(id => {
+    if (moveTarget && !state.encounter?.line && !attackTargetHere(state, moveTarget)) return null;
+    const foes = [...new Set([...(state.scene?.present || []), ...Object.keys(state.encounter?.combatants || {})])].filter(id => {
         const c = state.encounter?.combatants?.[id];
         return attackTargetHere(state, id) && sideOf(state, id) === 'hostile' && !c?.current.surrendered
+            && BANDS.includes(bandOf(state, id))
             && !(state.scene.concealed || []).includes(id) && (c?.current.cover || state.scene.positions?.[id]?.cover) !== 'full';
-    }).map(id => {
-        let band = stepped.get(id) || bandOf(state, id);
+    });
+    const project = move && (!state.encounter || !!state.encounter.line);
+    const line = project && impactLine(state, {move, moveTarget, direction, openingFoes:foes});
+    if (project && !line) return null;
+    // Keep the band-only projection for historical encounters without coordinates.
+    const stepped = move && !line ? new Map(approachedBy(state, {move, moveTarget}).map(x => [x.id, x.to])) : null;
+    const candidates = foes.map(id => {
+        if (line && Number.isFinite(line.x[id])) return {id, band:lineBand(line,'pc',id)};
+        let band = stepped?.get(id) || bandOf(state, id);
         if (!state.encounter?.line && state.encounter?.combatants?.[id] && move === 'closer' && (!moveTarget || moveTarget === id)) band = BANDS[Math.max(0, BANDS.indexOf(band) - 1)];
         return { id, band };
     }).filter(x => BANDS.indexOf(x.band) >= 0 && BANDS.indexOf(x.band) <= reach);

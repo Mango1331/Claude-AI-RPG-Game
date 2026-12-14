@@ -256,3 +256,44 @@ test('P03 GPT-P03-02: MEDIUM cannot reach from four in one step, a nearby ally i
     assert.equal(distance(e,'pc',A),'LONG');
     assert.equal(moveAction(ctx(s),A,'away',id).to,7);
 });
+
+function autoWave(s, direction, {target=null, first=false, dir='closer'}={}) {
+    const context=withContentSkills(planContext(s,content,buildCatalog(s,content)),content,s);
+    const commands=[{type:'move',dir,target,direction,quote:'I move '+direction},
+        {type:'use_skill',skill:wave.skill,target:null,quote:'I cast Arcane Wave'}];
+    if(first) commands.reverse();
+    commands.forEach((c,i)=>c.seq=i+1);
+    const text=commands.map(c=>c.quote).join('. ');
+    const parsed=parsePlan(JSON.stringify({commands}),content.commandVocab,context,text);
+    assert.ok(parsed.commands,JSON.stringify(parsed.errors));
+    return mapPlan(parsed.commands,context,content,text,s,{orderedTurn:true}).intent;
+}
+test('REST-01: an earlier step splits SHORT, a later one cannot alter the chosen band',()=>{
+    for(const direction of ['left','right']) {
+        const s=field();
+        for(const id of [A,B]) s.encounter.combatants[id].current.hp=100; // keep the trailing step live
+        const before=structuredClone(s);
+        assert.equal(autoWave(s,direction).kind,'no_target');
+        assert.equal(autoWave(s,direction,{dir:'away'}).kind,'no_target');
+        const act=autoWave(s,direction,{first:true});
+        assert.equal(act.target_how,'unique area band');
+        assert.deepEqual(s,before);
+        const mine=turn(s,act).outcome.records.filter(r=>r.actor==='pc');
+        assert.deepEqual(mine.map(r=>r.kind),['attack','move']);
+        assert.deepEqual(mine[0].strikes.map(k=>k.target).sort(),[A,B]);
+    }
+});
+test('REST-01: only the step makes SHORT unique, movement focus is not the anchor',()=>{
+    for(const [x,direction] of [[2,'right'],[-2,'left']]) {
+        const s=field(0,x);
+        assert.equal(autoWave(s,direction,{first:true}).kind,'no_target');
+        const act=autoWave(s,direction,{target:B});
+        assert.equal(act.target_how,'unique area band');
+        const [step,attack]=act.phase;
+        assert.deepEqual([step.direction,step.target,attack.target,attack.move],[direction,B,A,null]);
+        const mine=turn(s,act).outcome.records.filter(r=>r.actor==='pc');
+        assert.deepEqual(mine.map(r=>r.kind),['move','attack']);
+        assert.deepEqual([mine[0].from,mine[0].to,mine[1].area_band],[0,x/2,'SHORT']);
+        assert.deepEqual(mine[1].strikes.map(k=>k.target).sort(),[A,B]);
+    }
+});

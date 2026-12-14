@@ -1048,7 +1048,7 @@ function stepWord(c, ctx, content, state) {
     return { seq: c.seq, type: 'move', dir: 'closer', target: typeof c.target === 'string' ? c.target : null, sprint: null, quote: c.quote, ...(c.needs != null ? { needs: c.needs } : {}) };
 }
 
-export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], orderedTurn = false } = {}) {
+export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], orderedTurn = false, priorStep = null } = {}) {
     if (ctx.fight && commands?.some(c=>c.type==='party')) {
         const party=commands.filter(c=>c.type==='party');
         if (party.some(c=>c.act!=='coordinate') || commands.some(c=>party.some(p=>c.needs===p.seq)))
@@ -1144,7 +1144,10 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
                 if (command.type==='move') phase.push({kind:'move',dir:command.dir,target:command.target,...command.direction?{direction:command.direction}:{}});
                 else if (command.type==='sidestep') phase.push({kind:'sidestep'});
                 else {
-                    const single=mapPlan([command],ctx,content,message,state,{hudSeqs});
+                    // Only project a preceding step for aim. The phase owns the actual move.
+                    const first=phase[0];
+                    const step=first?.kind==='move' || (first?.kind==='skill' && skillOf(content,first.skill,state)?.effects?.some(e=>e.kind==='reposition'));
+                    const single=mapPlan([command],ctx,content,message,state,{hudSeqs,priorStep:step ? first : null});
                     if (single.route==='panel' || ['no_target','ambiguous_target','unknown_skill'].includes(single.intent?.kind)) return single;
                     if (single.route!=='v3' || !['attack','skill','item','ability_world'].includes(single.intent?.kind))
                         return clarify('Choose a legal skill, item and target for the combined turn.');
@@ -1353,7 +1356,9 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
     if (!def.attack) return base(asAction(null, 'none'));
     const hostiles = ctx.opponents.map((o) => o.id);
     if (area(def) && def.effects.some(e => e.shape === 'target_band')) {
-        const aim = state && uniqueAreaAim(state, def, { move: dir, moveTarget: move?.target || null });
+        // In the compact form a retreat follows the attack.
+        const step = priorStep || (dir === 'closer' ? move : null);
+        const aim = state && uniqueAreaAim(state, def, { move: step?.dir, moveTarget: step?.target, direction: step?.direction });
         return base(aim ? asAction(aim, 'unique area band') : { kind: 'no_target', skill, ref: 'name a target in the band this area skill should strike' });
     }
     if (area(def)) {

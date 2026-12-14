@@ -15,6 +15,30 @@ Bühne ist klar bevorzugt; die große Buchfläche des Foliant-Layouts gefällt d
 - **Hohe Priorität: Auftragskarten / Questübersicht.** Die Auftragskarten gehören nach persönlicher Testerfahrung zu den am häufigsten genutzten Klickzielen, insbesondere wegen Gold, XP und Fortschritt. Das aktuelle Spiel dreht sich weitgehend um die Gilde; mehr Vielfalt ist erst für spätere Entwicklungsetappen vorgesehen. Die bestehende gute Erreichbarkeit darf beim UI-Umbau und beim Reduzieren dauerhaft sichtbarer Informationen nicht verloren gehen.
 - Weitere Ideen werden beim Ausprobieren gesammelt. Dies ist ein erster schneller Blick, keine vertiefte Analyse. Für vertiefte Tests können später auch KI-Agenten eingebunden werden.
 
+## Weitere persönliche Bedienproben und angenommene Planungsvorgaben
+
+Der Nutzer hat die Empfehlungen zu allen sechs GPT-Entscheidungsfragen ausdrücklich angenommen (14.12.2026). Die zuvor offene Wahl der Kampfsteuerung ist damit für den Fachplan geklärt.
+
+| Nr. | Wahl | Planungsvorgabe |
+|---|---|---|
+| 1 | B | Direkte Kampfsteuerung auf der Bühne, Liste als alternativer Bedienzugang zum selben Aktionsentwurf und Sendepfad. Keine zwei unabhängigen Kampfsteuerungen. |
+| 2 | B | Feste Lesespalte, bei Bedarf vergrößerbar und einklappbar. Verständlichkeit und Platzbedarf später mit echter Narration prüfen. |
+| 3 | C | Grafische Attributverteilung mit Vorschau und Bestätigung zusätzlich zu `#assign`. |
+| 4 | B | Kompakter dauerhafter Grundstatus; übrige Karten situationsabhängig. |
+| 5 | A | Bereits gebuchte Ergebnisse sofort mit Animation darstellen, während die Narration entsteht; keine ungebuchten Ereignisse vorwegnehmen. |
+| 6 | A | Bestehende ST-Funktionen für Revision, Edit, Swipe und Regenerate beibehalten und besser integrieren; kein zusätzliches Speicherpunkt-/Rücksprungsystem. |
+
+Weitere Nutzerbefunde:
+
+- Kampfsteuerung gefällt und ist verständlich.
+- Handel: Mengen- und Warenwahl wirkt gegenüber dem bisherigen HUD teilweise wie ein Rückschritt. Bequeme Funktionen zum Hinzufügen aller Einheiten beziehungsweise direktem Hinzufügen bei genau einer verfügbaren Einheit sollen nicht verloren gehen. Mengenwahl mit gut sichtbarem Plus- und Minus-Button statt kleiner Pfeile im Zahlenfeld; keine zusätzliche Bestätigung für die reine Auswahl erfinden. Die abschließende verbindliche Handelsaktion bleibt getrennt.
+- Charakterentwicklung gefällt; auch dort Plus/Minus statt Zahlenfeld-Pfeilen bevorzugt.
+- Lesespalte derzeit in Ordnung; endgültige Beurteilung anhand echter Narration.
+- Party: HP, MP und STA dauerhaft sichtbar; Balken dürfen kompakter als beim Spielercharakter sein, Zahlen müssen gut lesbar bleiben. Bei abwesenden Gefährten nur letzter bekannter Stand nach geltendem Kanon.
+- Klassenentwicklung ist von der Darstellung her in Ordnung; keine Freigabe zur Änderung der zugrunde liegenden Klassenmechanik.
+
+Die sechs angenommenen Vorgaben sind Nutzerentscheidungen für den neuen UI-Fachplan, keine Produktimplementierungsfreigabe. Der Fachplan muss betroffene Altentscheidungen ausdrücklich neu fassen (insbesondere MP-D1 / ENT-25 Layout, MP-F3 / ENT-310 Kampfbedienung und ENT-40 Attributverteilung), verbleibende Regeln erhalten und die Registerpflege über die kanonische JSON-Datei mit regenerierten Ansichten vorsehen. Keine stillschweigende pauschale Ablösung alter HUDs oder Übernahme aller Labor-Details.
+
 ## GPT-Einordnung (Vorschläge, nicht zusätzliche Nutzerentscheidungen)
 
 - Audio und Informationsdichte früh im UI-Fachplan berücksichtigen; Audio-Schnittstelle an vorhandener ST-Medienlogik ausrichten. Lautstärke für Musik/Ambient getrennt, Anzeigen/Bedienung kompakt.

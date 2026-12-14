@@ -145,7 +145,9 @@ export function stageSlots(cast,score) {
         base.set(x,size);
         size+=peak.get(x);
     }
-    const step=Math.min(.40,.81/Math.max(1,size-1));
+    // Keep melee clusters compact even when no other position is occupied.
+    const limit=cells.length===1 && size>2 ? .23 : .40;
+    const step=Math.min(limit,.81/Math.max(1,size-1));
     const at=p=>.5+(base.get(p.x)+p.slot-(size-1)/2)*step;
     return {initial,trips,at,step,span:Math.max(0,size-1)};
 }

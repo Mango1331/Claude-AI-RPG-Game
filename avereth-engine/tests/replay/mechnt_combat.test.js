@@ -28,7 +28,11 @@ const strike = { kind: 'attack', skill: CLEAVE, target: SOW, target_how: 'planne
 const phased = { ...strike, phase: [step, strike] };
 // the planner lowers a step with an attack on one unaware of him to the concealed approach (src/v4/planner.js mapPlan)
 const concealed = { ...strike, move: 'closer', move_target: SOW };
-const AREA_T1 = /^Wild Boar E was at MEDIUM; his step brings him to SHORT; Cleave reaches ENGAGED at most \(1 more band to close/;
+// User30 .289 (B3, C30-06): letters count the foes in play (living, here or in the fight; scene_handles.inPlay), no longer the
+// dead of earlier fights elsewhere: before #141 three wild boars are dead elsewhere, one lives elsewhere (boar_bedded_windfall),
+// so the sow the original board called "Wild Boar E" is "Wild Boar B"; a fight keeps the label it gives at its start. Ids and
+// species stay; the batch case b19-warrior#141 is accepted under U30-B3-LETTERS.
+const AREA_T1 = /^Wild Boar B was at MEDIUM; his step brings him to SHORT; Cleave reaches ENGAGED at most \(1 more band to close/;
 
 test('MECH-02 b19-warrior#141 (original): his charge with Cleave opens the fight on his step; the sow closes in by Initiative and his Cleave is made (a989a370: not_executed)', async () => {
     const id = 'b19-warrior#141';
@@ -65,7 +69,7 @@ test('MECH-02 before a fight: an unaware sow — his step is a scene step (MEDIU
 
 test('MECH-02 the area refusal for reach is told in T1 words: where the foe stands, the reach, and that no step was declared (a989a370: "needs a valid target ENGAGED with Alaric after the declared movement")', () => {
     const plain = playerTurn(before141(), content, 'x', { intent: strike, c: true });
-    assert.match(plain.outcome.illegal, /^Wild Boar E is at MEDIUM; Cleave reaches ENGAGED at most and no movement was declared with it \(step closer first\)$/);
+    assert.match(plain.outcome.illegal, /^Wild Boar B is at MEDIUM; Cleave reaches ENGAGED at most and no movement was declared with it \(step closer first\)$/);
 });
 
 test('MECH-02 protections before a fight (as at a989a370): no declared step stays refused and nothing moves; out of stamina the whole turn is refused; the Cleave before the step is refused whole', () => {
@@ -95,8 +99,8 @@ test('MECH-02 in a fight: his step is his Turn\'s move, the Cleave still out of 
     s.encounter.current = 'pc';
     const r = playerTurn(s, content, 'x', { intent: phased, c: true });
     const mine = r.outcome.records.filter((x) => x.actor === 'pc');
-    assert.deepEqual(mine.map((x) => [x.kind, x.change]), [['move', 'Wild Boar E LONG -> MEDIUM']], JSON.stringify(r.outcome).slice(0, 400));
-    assert.match(mine[0].attack_not_made, /^Wild Boar E is at LONG; his declared approach brings him to MEDIUM; Cleave reaches ENGAGED at most \(2 more bands to close/);
+    assert.deepEqual(mine.map((x) => [x.kind, x.change]), [['move', 'Wild Boar B LONG -> MEDIUM']], JSON.stringify(r.outcome).slice(0, 400));
+    assert.match(mine[0].attack_not_made, /^Wild Boar B is at LONG; his declared approach brings him to MEDIUM; Cleave reaches ENGAGED at most \(2 more bands to close/);
     assert.equal(r.state.entities.pc.sheet.sta, s.entities.pc.sheet.sta);
     assert.ok(r.outcome.records.some((x) => x.actor === SOW), 'the sow acts after him');
     // from SHORT the declared step brings her ENGAGED: the Cleave is made (unchanged)

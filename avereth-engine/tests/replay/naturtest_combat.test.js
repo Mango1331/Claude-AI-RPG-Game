@@ -37,7 +37,9 @@ const step = { kind: 'move', dir: 'closer', target: DOG };
 const strike = { kind: 'attack', skill: BASIC, target: DOG, target_how: 'planner', move: null, move_target: null };
 const phased = { ...strike, phase: [step, strike] };
 const concealed = { ...strike, move: 'closer', move_target: DOG };
-const T1 = /^Feral Dogs E was at MEDIUM; his step brings him to SHORT; Basic Attack reaches ENGAGED at most \(1 more band to close: another step closer or a sprint first\)$/;
+// User30 .289 (B3, C30-06): one foe is named in the singular (util.oneOfKind); the original's "Feral Dogs E" is "Feral Dog E"
+// (its letter is unchanged). Ids and species stay; the batch cases are accepted under U30-B3-LETTERS.
+const T1 = /^Feral Dog E was at MEDIUM; his step brings him to SHORT; Basic Attack reaches ENGAGED at most \(1 more band to close: another step closer or a sprint first\)$/;
 
 test('W-49 #34 (original): no repair, his step is kept; the dog sees him come, the fight opens in Initiative order and his attack is made', async () => {
     const r = await replayTurn(E, 'W-49', 34, { reply: false });
@@ -71,10 +73,10 @@ test('N5 B before a fight: an unaware dog — his step is made (MEDIUM → SHORT
     // the narrator and the player see the step made and the attack not made
     const ctx = turnContext(r.state, content, { v4: true }).text || '';
     assert.match(ctx, /declared step closer is MADE: he comes from MEDIUM to SHORT/);
-    assert.match(ctx, /declared attack is NOT made: Feral Dogs E was at MEDIUM/);
+    assert.match(ctx, /declared attack is NOT made: Feral Dog E was at MEDIUM/);
     const panel = turnPanel(r.state, content);
     assert.match(panel, /APPROACH — .*MEDIUM → SHORT/);
-    assert.match(panel, /ATTACK NOT MADE — Feral Dogs E was at MEDIUM/);
+    assert.match(panel, /ATTACK NOT MADE — Feral Dog E was at MEDIUM/);
     // the next step brings it into reach: the concealed approach strikes as before (Ambush rules unchanged)
     const next = playerTurn(r.state, content, 'x', { intent: concealed, c: true });
     assert.ok(next.outcome.records.some((x) => x.actor === 'pc' && x.kind === 'attack'), 'from SHORT the step and the strike reach');
@@ -103,7 +105,7 @@ test('N5 B protections: a sprint stays a sprint; an attack before the step, an i
     assert.equal(reversed.state.scene.positions[DOG], undefined, 'nothing moved');
     const plain = playerTurn(s, content, 'x', { intent: strike, c: true });
     assert.equal(plain.outcome.approach, undefined, 'no declared step: nothing moves (no automatic approach)');
-    assert.match(plain.outcome.illegal, /Feral Dogs E is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it \(step closer first\)/);
+    assert.match(plain.outcome.illegal, /Feral Dog E is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it \(step closer first\)/);
 });
 
 test('N5 B in a fight: his step is his Turn\'s move, the attack still out of reach is not made and costs nothing; the fight goes on', () => {
@@ -113,12 +115,12 @@ test('N5 B in a fight: his step is his Turn\'s move, the attack still out of rea
     s.encounter.order = ['pc', DOG];
     const r = playerTurn(s, content, 'x', { intent: phased, c: true });
     const mine = r.outcome.records.filter((x) => x.actor === 'pc');
-    assert.deepEqual(mine.map((x) => [x.kind, x.change]), [['move', 'Feral Dogs E LONG -> MEDIUM']]);
-    assert.match(mine[0].attack_not_made, /^Feral Dogs E is at LONG; his declared approach brings him to MEDIUM; Basic Attack reaches ENGAGED at most \(2 more bands to close/);
+    assert.deepEqual(mine.map((x) => [x.kind, x.change]), [['move', 'Feral Dog E LONG -> MEDIUM']]);
+    assert.match(mine[0].attack_not_made, /^Feral Dog E is at LONG; his declared approach brings him to MEDIUM; Basic Attack reaches ENGAGED at most \(2 more bands to close/);
     assert.equal(r.state.entities.pc.sheet.sta, s.entities.pc.sheet.sta);
     assert.ok(r.outcome.records.some((x) => x.actor === DOG), 'the dog acts after him');
     assert.match(r.outcome.next, /Round 2/);
-    assert.match(turnPanel(r.state, content), /ATTACK NOT MADE — Feral Dogs E is at LONG/);
+    assert.match(turnPanel(r.state, content), /ATTACK NOT MADE — Feral Dog E is at LONG/);
     // a skill refusal of another kind (no stamina) stays whole: nothing moves
     const tired = structuredClone(s);
     tired.entities.pc.sheet.sta = 0; tired.encounter.combatants.pc.current.sta = 0;

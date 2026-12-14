@@ -76,7 +76,8 @@
     if (!a) return;
     // die Wahl genau so, wie availableActions sie anbietet (Objekt, Richtung …), ohne die Anzeigefelder
     const { key: _k, label: _l, needsTarget: _n, optionalTarget: _o, area: _a, anyArea: _y, ...rest } = a;
-    K.sel = { ...rest, ...(a.kind === 'flee' && (AV.view.status?.party || []).length ? { together: true } : {}) };
+    // Flucht und gemeinsamer Rückzug sind zwei Engine-Aktionen (flee / flee:group); die Bühne übernimmt genau die gewählte (ENT-372).
+    K.sel = { ...rest };
     AV.render();
   };
   const selection = () => {

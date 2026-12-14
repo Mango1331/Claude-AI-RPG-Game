@@ -11,6 +11,7 @@
     const g = AV.view.growth || {};
     U.add = {};
     if (!g.free && !(g.offers || []).length) { AV.toast('Gerade gibt es nichts zu verteilen oder zu wählen.'); return; }
+    if (g.calm === false) { AV.toast('Im Kampf wird nicht verteilt. Freie Punkte und Entwicklungen gibt es nach dem Kampf.'); return; }
     U.draw();
   };
   const derived = (add) => {

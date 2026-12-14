@@ -182,7 +182,8 @@
     const s = v.status || {}, g = v.growth || {};
     const q = (v.quests || []).find((x) => x.status === 'active');
     const party = (s.party || []).map((m) => `<div class="person party"><div class="tok">${AvFig.FIG.companion()}</div><div><div class="nm">${esc(m.label)} <span class="tag green">${esc(m.mode === 'follow' ? 'folgt' : m.mode)}</span></div>${m.here && m.max ? bar('hp', 'HP', m.hp, m.max) : '<div class="meta">nicht hier</div>'}</div></div>`).join('');
-    const free = g.free ? `<button class="btn small" data-open="aufstieg">✦ ${g.free} freie Punkte</button>` : '';
+    // Verteilen nur in ruhiger Lage (growthModel.calm), nie im Kampf (ENT-356, ENT-357)
+    const free = g.free ? (g.calm === false ? `<button class="btn small" disabled title="Freie Punkte werden nach dem Kampf verteilt.">✦ ${g.free} freie Punkte · nach dem Kampf</button>` : `<button class="btn small" data-open="aufstieg">✦ ${g.free} freie Punkte</button>`) : '';
     const offers = (g.offers || []).length ? `<button class="btn small on" data-open="aufstieg">✦ ${(g.offers || []).length} Entwicklung${(g.offers || []).length > 1 ? 'en' : ''} wählbar</button>` : '';
     return `<div class="pane"><div class="hero"><div class="medal">${AvFig.FIG.mage()}</div><div><div class="name">${esc(s.name)}</div><div class="sub">Stufe ${s.level} · ${esc(s.cls)} · Rang ${esc(s.power)}</div><div class="sub">Gilde: ${esc(s.guild || '—')}</div></div></div>
       <div class="bars">${bar('hp', 'HP', s.hp?.v, s.hp?.max)}${bar('mp', 'MP', s.mp?.v, s.mp?.max)}${bar('sta', 'STA', s.sta?.v, s.sta?.max)}${bar('xp', 'XP', s.xp?.v, s.xp?.max)}</div>

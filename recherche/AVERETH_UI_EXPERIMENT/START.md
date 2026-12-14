@@ -16,3 +16,25 @@
 [94 Abschlussbefunde](../AVERETH_UI_UX_LABOR_CODEX/BEFUNDE.md) bleiben einzeln nachverfolgbar. T0–T3, V0–V4, P0–P1 und P9 betreffen Sicht und Kampf. P2–P18 betreffen daneben Komfort und Nachweise. T4–T9 und V5–V16 begrenzen frühere Aussagen und Vergleichsannahmen. R0–R20 und K0–K26 werden nur insoweit übernommen, wie Kanon und spätere Nutzerwahl sie tragen. Alte Laborergebnisse sind keine Produktabnahme.
 
 **Nächster Schritt.** Spielrahmen und gemeinsamen Entwurf einhängen. Danach Module an denselben Host binden. Prüfstände mit langer Erzählung, vielen Figuren, Furt, Gilde, Handel, Gruppe auf beiden Seiten, Dungeon und 760 px. Kein paralleler Spielstand, kein kostenpflichtiger Anbieter.
+
+## UI-1 bis UI-6 · Erster zusammenhängender Stand
+
+Auf [dfcc537a](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/dfcc537a1cb9d151ea006779618f98636af4d154/avereth-engine) liegen Entwurfszugang 98189aba, Wissensgrenzen bee9535c, Rahmen 2378e767, Kampf de8757f7, Atlas e3504c30, Bücher e8e786ee und Gilde dfcc537a. Alle sieben Zwischenstände auf dem Remote geprüft. Erste echte ST-Sitzungen mit Code aus diesen Etappen bei noch laufender Arbeit, keine Abschlussmessung an der SHA.
+
+- Anwesende und verborgene Figuren in vier echten Ansichten geprüft, darunter SVG, Titel und Attribute. Im Teststand erst nach Bekanntwerden sichtbar. Abwesende verwenden lastSeen.
+- Zwei Mal Verstand, einmal Zähigkeit, Abbruch, Doppelklick auf Bestätigung. ST buchte einmal #assign mit drei Punkten und unveränderten HP/MP. Erste Kampfbuchung 72 auf 56 MP vor Ende der verzögerten Erzählung. Der Atlas zeigt das Gästezimmer gemäß älterem Datenbestand direkt unter Alderwatch. Die Unterkunft an der Mitre and Key ist kein Beweis für einen anderen Elternort.
+- **Noch offen** sind der unter 1000 px zusammenbrechende Rahmen des echten Hosts, veraltete Speicheranforderung unter Parallelstart, vollständige Abschlussläufe, Galerie und unabhängige Rollentests. Nach der beobachteten Überlastung auf zwei CPU-Kernen Hosttests zeitlich staffeln.
+
+### Übertragung der 94 Befunde
+
+Die Nummern verweisen auf die [Einzelnachweise und ihren historischen Status](../AVERETH_UI_UX_LABOR_CODEX/BEFUNDE.md). Jede Nummer hat hier einen Verwendungszweck. Die damaligen Korrekturen am Forschungsbericht sind keine heutigen Tests.
+
+| Nummern | Verwendung in .290 |
+|---|---|
+| T0–T2, V2, P0–P1, P11, K11, K21 | Sichtprojektionen, Wahrnehmung vor Präsenz, sichtbare Bezeichner in Entwurf und Buch, DOM-Gegenproben |
+| T3, V0–V1, V3–V4, P4, P9, K12 | P03, Handlungsentwurf, Gegenprobe für Eintritt und Gruppe. Gebuchte Änderungen während der Erzählung. |
+| T4, V5, V8, V11–V12, V16, P13, P15, R8, R10–R11, R18, K6–K7, K14, K16, K24 | Eingebetteter Rahmen, echte Lesespalte und Revision, Werkzeuge, Rückweg und Medien |
+| T5, V6–V7, V13–V14, P7–P8, R2, R7, R14–R15, K2, K26 | Ankunft aus Verlauf, Unterorte, bekannte Fakten, Pauschalen und leise Reise, echte Rast im Reiter |
+| T6, V9–V10, V15, K3, K17, K23 | Lokale Motive und zwei Zeichenstile, Vergleich in ST. Keine Stimmenzählung für ästhetische Fragen. |
+| T7–T9, P2–P3, P5–P6, P10, P12, P14, P16–P18, K0–K1, K4, K8–K10, K15, K19–K20, K22, K25 | Vergleichs- und Messgrenzen, Originalstände exklusiv geschnitten, Mocks und Agentenproben getrennt dokumentieren. Keine Latenzableitung aus Wörtern. |
+| R0–R1, R3–R6, R9, R12–R13, R16–R17, R19–R20, K5, K13, K18 | Register- und Quellenkorrekturen behalten. Keine neue Kosten-, Gesinnungs- oder Weltsimulation. |

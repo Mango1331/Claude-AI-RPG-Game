@@ -251,7 +251,13 @@ test('H1 M58 bath offer (services only): since Arch P1D both services are chosen
     assert.deepEqual([tub.ok, tub.selection?.total_gold, tub.selection?.terms?.[0]?.service], [true, 8, o.lines[0].service]);
     const ask = tradeDraft(s, content, { kind: 'trade.ask', party, offer, rows: [] });
     assert.equal(ask.ok, true);
-    assert.match(ask.label, /^I ask bathhouse worker.* for better terms on private tub with hot water, clean linen and a private room at the back, common pool wash, no door\. I have not accepted the deal\.$/);
+    // UI-9 uses the same public role handle as the offer, without a catalog description.
+    // The full proposal must ask about both services, without accepting either or exposing a private name.
+    const expected = 'I ask Bathhouse Worker for better terms on private tub with hot water, clean linen and a private room at the back, common pool wash, no door. I have not accepted the deal.';
+    assert.equal(ask.label, expected);
+    const masked = structuredClone(s);
+    Object.assign(masked.entities[party], { name: 'PrivateTestName', known_name: '' });
+    assert.equal(tradeDraft(masked, content, { kind: 'trade.ask', party, offer, rows: [] }).label, expected);
     assert.deepEqual(s, before, 'opening and choosing book nothing');
 });
 

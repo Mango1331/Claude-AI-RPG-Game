@@ -1,0 +1,29 @@
+Atlas die Maps auf 100% sind am ruckeln wie ein Erdbeben. auf 80 Prozent größe klappt alles aber es speichert die Größen Einstellung nicht weswegen man immer wieder auf 80 runter muss. und gpt revie hat recht Atlas ist ein guter begin aber da kann man noch einiges rausholen und rumexperimentieren. 
+
+Wenn ich in der Gildenszene als Beispiel auf den clerk clicke will ich das mir die Buttons für handel ansprechen usw angezeigt werden und ein button mit mehr... der dann das Character menü öffnet. wenn ich auf was anderes klicke müssen die Buttons wieder weg damit es nicht überfüllt auf der Bühne
+
+Meine Character Zusammenfassung links am Rand könnte noch das equipte gear und dessen Effekte anzeigen.
+
+Die Charactere laden bevor der Narrator fertig ist damit ist das Geschlecht falsch. oder es wird hier noch nicht beachtet weiß ich nicht. aber der alte mann ist nicht der clerk den der Narrator als She beschreibt.
+
+Frage ist auch ob man die Registrierung einfach über einen Button macht der 20 Gold abbucht mich registriert und beim clerk meinen namen mit Registrierung speichert. also noch mehr videospielmäßig
+
+Der Aufträge Tab sollte sobald man in der halle ist alle anzeigen dann spart man sich die message mit i look at the board usw. die sind ja beim betreten generiert die quests. Questanzeige in der Narrator erzählbox ist auch unnötig nun da es doppelt ist
+
+Questauswahl könnte das selbe sein wie registreirung ohne Narrator aufruf und einer standart antwort es sei den PULSE aktiviert dann normal. wie bei rast theoretisch. weil aus Erfahrung ist solange keine 3. Person irgendwas erzählt das was der Clerk sagt es das was schon offensichtlich ist. 
+
+Narrator message sollte auch nicht einfach die Menüs die ich offen habe schließen sondern einfach in der box erscheinen und ich kann dann selber rausklicken wenn ich will
+
+Sheperd ist nun eine frau obwohl Narrator "he" sagt
+
+Hund hat kein Bild ist ein random schwarzes filler bild in form eines hundekopfes.
+
+Anwesenheit ist immer noch wonky mit der freien reisearchitektur. da müssen wir noch schauen.
+
+Null Animationen im kampf ist verschwendetes potential. da hatte der protoyp von claude mehr im kampf. auch stirbt der Wolf zu schnell. die Animation gerne ergänzen dann ein wenig langsamer und auch die Zugbilanz besser und langsamer durchlaufen lassen. das sind lückenfüller bis der Narrator fertig ist.
+
+Die Atlas Navigation nach der quest wenn man ausserhalb der Stadt ist ist noch nicht intuitiv. mit den unterorten und wo man was findet usw. da ist noch einiges rauszuholen and Schönheit coolen Features und besserer Darstellung
+
+Quest abgeben könnte auch wieder ohne Narrator passieren.
+
+auch hatte ich vom Prototypen das Level up besser in erinerrung. wieder eine kleine Animation und dann das menü mit den Statpunkte verteiler. allgemein viele kleine Animationen könnten as schon sehr viel lebendiger auf der Bühne machen. vor allem kampf animationen

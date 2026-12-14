@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<link rel="icon" href="data:,">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avereth – Designprototypen Phase 2</title>
+<link rel="stylesheet" href="css/proto.css">
+<style>
+  html, body { overflow: auto; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 22px 60px; }
+  h1 { font: 600 30px var(--head); color: var(--gold-hi); letter-spacing: .1em; margin: 0 0 4px; }
+  h2 { font: 600 16px var(--head); color: var(--gold); letter-spacing: .1em; text-transform: uppercase; margin: 26px 0 10px; }
+  p, li { color: var(--ink-dim); line-height: 1.55; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  a.tile { display: block; text-decoration: none; color: var(--ink); border: 1px solid var(--line-strong); border-radius: 12px; padding: 12px 14px; background: linear-gradient(180deg, rgba(60,46,32,.5), rgba(18,14,10,.9)); }
+  a.tile:hover { border-color: var(--gold-hi); box-shadow: 0 0 16px rgba(240,215,158,.2); }
+  a.tile b { font: 600 15px var(--prose); color: var(--gold-hi); } a.tile small { display: block; color: var(--ink-faint); margin-top: 3px; }
+  a.big { grid-column: span 2; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; } td, th { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  kbd { font: 600 11px var(--num); border: 1px solid var(--line-strong); border-radius: 3px; padding: 1px 5px; color: var(--ink-dim); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Avereth · Designprototypen</h1>
+  <p>UI-/UX-Designforschung Phase 2 (Claude, Dezember 2026). Bedienbare Prototypen auf der <b>echten Engine .289</b>. Per Doppelklick öffnen, ohne Server, ohne Installation, ohne Modellaufruf. Getestet mit Chromium. Firefox und Edge sollten ebenso funktionieren.</p>
+  <p>Bericht: <code>../../AVERETH_UI_UX_DESIGNFORSCHUNG_PHASE2_EXPERIMENTE_CLAUDE.md</code> · Werkzeuge zum Neubauen: <code>../werkzeuge/</code></p>
+
+  <h2>Spielen</h2>
+  <div class="tiles">
+    <a class="tile big" href="spielflaeche.html?szene=gilde"><b>Spielfläche – Abenteurer-Rahmen + lebendige Bühne</b><small>Hauptprototyp. 14 echte Spielstände, Kampf, Handel, Atlas, Bücher, Rast, Aufstieg. Im Designschalter (⚙) auf Erzählbühne, Modusbildschirme oder Layout A+ umschaltbar.</small></a>
+    <a class="tile" href="charaktererstellung.html"><b>Charaktererstellung</b><small>Klasse und zwei Startfähigkeiten. Werte live aus dem Erstellungsablauf der Engine.</small></a>
+  </div>
+
+  <h2>Direkt zu einer Szene</h2>
+  <div class="tiles" id="scenes"></div>
+
+  <h2>Was ist echt, was ist Demo?</h2>
+  <table>
+    <tr><th>Kennzeichen</th><th>Bedeutung</th></tr>
+    <tr><td><span class="src engine">Engine</span></td><td>Werte, Personen, Orte, Angebote, Ziele, Wege und Ausgänge rechnet die unveränderte Engine .289 im Browser (Faltung des aufgezeichneten Chats, Ansichtsmodelle, Prüfung jeder Wahl). Aktionen laufen über den echten HUD-Pfad (<code>prepareGenerationAsync</code> mit <code>avereth_action_input</code>) und buchen deterministisch – genau wie im Spiel, nur in einer Kopie im Browser-Tab.</td></tr>
+    <tr><td><span class="src engine">aufgezeichnet · User30</span></td><td>Wählst du dasselbe wie der Spieler damals, folgt der Prototyp der Aufzeichnung: echte Erzählung, echter Weltabgleich.</td></tr>
+    <tr><td><span class="src unbooked">Prototypzug</span></td><td>Eine andere Wahl bucht die Engine ebenfalls echt (Kampfausgang, Kauf, Rast, Aufstieg …). Die <b>Erzählung</b> und der nachträgliche <b>Weltabgleich</b> bräuchten ein Modell – sie bleiben offen und sind in der Phasenleiste so markiert. Nichts wird gespeichert.</td></tr>
+    <tr><td><span class="src demo">Demo</span></td><td>Gemalte Bühnenbilder, Silhouetten (Papiertheater), Effekte und die Lage der Orte im Atlas sind Platzhalter. Mit „Eigene Medien“ (⚙) lassen sich die eigenen Avereth-Hintergründe und Musik laden – die Auswahl trifft dann die Medienlogik der Engine.</td></tr>
+    <tr><td><span class="src fixture">Fixture</span></td><td>Party- und Rang-E-Szenen stammen aus den Engine-Testdaten. In User30 gab es keine Gefährten und keine Klassenwahl; der ganze Lauf endete auf Stufe 13, Rang F (der Ausschnitt hier bis Nachricht 198: Stufe 11).</td></tr>
+  </table>
+
+  <h2>Bewusste Abweichungen von geltenden Entscheidungen</h2>
+  <p>Diese Prototypen probieren Dinge aus, die heute im Produkt anders entschieden sind. Jede Abweichung gilt nur hier und ist eine Frage an dich, keine Festlegung.</p>
+  <table>
+    <tr><th>Im Prototyp</th><th>Geltende Entscheidung</th></tr>
+    <tr><td>Vollflächiger Rahmen mit Bühne, Seitenspalten und Büchern</td><td>D1: ausschließlich Layout A (ENT-25)</td></tr>
+    <tr><td>Kampfsteuerung auf der Bühne: Ziel per Klick auf die Figur</td><td>F3: Kampfbedienung in der letzten Kampfnachricht; ENT-310: passive Positionsübersicht ohne zusätzliche Zielknöpfe</td></tr>
+    <tr><td>Attribut-Verteilfläche mit Live-Vorschau beim Aufstieg</td><td>ENT-40: integrierte Verteilfläche nach User21 entfernt, nur <code>#assign</code></td></tr>
+    <tr><td>Globale Tasten 1–8, C I J P Q M</td><td>Masterplan §6.3: keine globalen Tastenkürzel, die ST belegt</td></tr>
+  </table>
+
+  <h2>Bedienung</h2>
+  <ul>
+    <li><kbd>1</kbd>–<kbd>8</kbd> Aktionsleiste · <kbd>Enter</kbd> ausführen/senden · <kbd>Esc</kbd> schließen/abwählen</li>
+    <li><kbd>C</kbd> Charakter · <kbd>I</kbd> Inventar · <kbd>J</kbd> Chronik · <kbd>P</kbd> Personen · <kbd>Q</kbd> Aufträge · <kbd>M</kbd> Atlas</li>
+    <li>Kampf: Fähigkeit wählen → gültige Ziele leuchten (Engine-Prüfung) → Ziel anklicken → Ausführen. Flächenzauber: Figur oder Band im Kampfstrich wählen, die getroffenen Ziele zeigt die Engine vorab. Doppelklick auf ein Ziel führt sofort aus.</li>
+    <li>Handel: Menge je Position eintragen, die Engine rechnet Gesamtpreis und Bindung; „Wo steht das?“ springt zur Textstelle in der Erzählung.</li>
+    <li>Freitext ist immer möglich. Im Prototyp lässt sich nur die aufgezeichnete Eingabe senden (⟳), weil Freitext im Spiel an den Planer geht.</li>
+  </ul>
+</div>
+<script>
+  const S = [
+    ['gilde', 'Gildenhalle Alderwatch', 'Brett, Annehmen, Personen'], ['goblins_sicht', 'Goblins in Sicht', 'Kampf beginnen'], ['goblins_r2', 'Kampf, Runde 2', 'Flächenzauber, Lebensgefahr'],
+    ['aufstieg', 'Stufe 4', 'Punkte verteilen'], ['gasthaus', 'Gasthaus', 'Zimmer und Bad kaufen'], ['zimmer', 'Gastzimmer', 'Rast bis Tagesanbruch'],
+    ['katakombe', 'Catacombs Teil 3', 'Dungeonkarte, Kampf'], ['waechter', 'Gallery Warden', 'Bosskampf'], ['aufbruch', 'Aufbruch', 'Atlas und Reise'],
+    ['markt', 'Hart & Hide', 'Gebot, das nicht bindet'], ['markt2', 'Hart & Hide II', 'Gebot unter Bedingung'], ['ende', 'Endstand', 'Bücher, Chronik'],
+    ['party', 'Mit Gefährten', 'Fixture'], ['eklasse', 'Rang E: Klassenwahl', 'Fixture'],
+  ];
+  document.getElementById('scenes').innerHTML = S.map(([k, t, s]) => `<a class="tile" href="spielflaeche.html?szene=${k}"><b>${t}</b><small>${s}</small></a>`).join('');
+</script>
+</body>
+</html>

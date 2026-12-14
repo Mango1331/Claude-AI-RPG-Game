@@ -4,6 +4,7 @@ Wegweiser zu Berichten, nicht zweite Statusdatei. Aktuelle Arbeiten und Freigabe
 
 ## Aktuelle Entwicklungsgrundlage
 
+- **Spielbühne II .290** · [Abschluss und Paket](AVERETH_UI_EXPERIMENT_II/README.md) · [Filmvergleich und Atlas](AVERETH_UI_EXPERIMENT_II/GALERIE.md) · [User32-Gegenprüfung](../testrun_10b/user-20261214-180151-290/CODEX_GEGENREVIEW.md)
 - **UI-Experiment .290** · [Abschluss und Installationsanleitung](AVERETH_UI_EXPERIMENT_ABSCHLUSS.md) · [Galerie](AVERETH_UI_EXPERIMENT/GALERIE.md) · [Agentenproben](AVERETH_UI_EXPERIMENT/AGENTEN.md) · [Fortschritt und Abdeckung](AVERETH_UI_EXPERIMENT/START.md) · [Masterauftrag UI-0 bis UI-9](AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md).
 
 

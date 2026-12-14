@@ -1,0 +1,443 @@
+{
+  "original_sha256": "845ec09d9a8af5982289f5e2f9a12f6bbe74b714f66c262d8e46ac84c7badee5",
+  "hinweis": "Zeiten unter history stammen aus dem früheren Run. Sprungmarken und battleMs sind Millisekunden der Browseraufnahme. duration ist die Filmlänge in Sekunden.",
+  "aufnahmen": {
+    "M19-actor": {
+      "stand": "0d26d813",
+      "revision": "6a3e99e4",
+      "events": 164,
+      "history": {
+        "narrationMs": 17420,
+        "extractMs": 7097
+      },
+      "battleMs": 7034,
+      "cues": {
+        "move": 1677,
+        "spell": 3733,
+        "hit": 4197,
+        "fall": 4816,
+        "reward": 8785
+      },
+      "sourceFrames": 218,
+      "videoFrames": 252,
+      "rendered": "actor",
+      "visibleHits": [
+        0
+      ],
+      "levels": [],
+      "xp": "+90 XP",
+      "gift": "",
+      "gold": false,
+      "sha256": "4e8b86b9dce31eedefa53c63cacf8c297b2540f092759f7c9cbf046babdee5c9",
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "24/1",
+      "duration": "10.500000",
+      "nb_frames": "252"
+    },
+    "M37-actor": {
+      "stand": "0d26d813",
+      "revision": "bc6cb3a2",
+      "events": 341,
+      "history": {
+        "narrationMs": 30332,
+        "extractMs": 30951
+      },
+      "battleMs": 4459,
+      "cues": {
+        "spell": 1171,
+        "hit": 1625,
+        "fall": 2293,
+        "reward": 6212
+      },
+      "sourceFrames": 247,
+      "videoFrames": 190,
+      "rendered": "actor",
+      "visibleHits": [
+        0
+      ],
+      "levels": [
+        3,
+        4
+      ],
+      "xp": "+630 XP",
+      "gift": "",
+      "gold": false,
+      "sha256": "9915f8fe689b69c72909a56596635ab3556f6c987e4eb68f65ae85a76ab5bd9c",
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "24/1",
+      "duration": "7.916667",
+      "nb_frames": "190"
+    },
+    "M55-actor": {
+      "stand": "0d26d813",
+      "revision": "173524d6",
+      "events": 468,
+      "history": {
+        "narrationMs": 33576,
+        "extractMs": 12117
+      },
+      "battleMs": 7463,
+      "cues": {
+        "move": 1582,
+        "spell": 3666,
+        "hit": 4129,
+        "counter": 6528
+      },
+      "sourceFrames": 215,
+      "videoFrames": 192,
+      "rendered": "actor",
+      "visibleHits": [
+        58
+      ],
+      "levels": [],
+      "xp": "",
+      "gift": "",
+      "gold": false,
+      "sha256": "8d68d41a2226fab100ef9e29daa7ea9cb0102c1b17d896d306cdc813c6eab61b",
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "24/1",
+      "duration": "8.000000",
+      "nb_frames": "192"
+    },
+    "M57-actor": {
+      "stand": "0d26d813",
+      "revision": "35816093",
+      "events": 491,
+      "history": {
+        "narrationMs": 59421,
+        "extractMs": 29569
+      },
+      "battleMs": 4376,
+      "cues": {
+        "spell": 1075,
+        "hit": 1522,
+        "fall": 2166,
+        "reward": 6127
+      },
+      "sourceFrames": 261,
+      "videoFrames": 188,
+      "rendered": "actor",
+      "visibleHits": [
+        0
+      ],
+      "levels": [
+        5,
+        6
+      ],
+      "xp": "+945 XP",
+      "gift": "fine F-Rank stafffine · Rang F · MATK +14 · Richtwert 140 Gold",
+      "gold": false,
+      "sha256": "d208730646bb781bbfd5afab0fbc665a697dbeea0d5a71fe9397251431298a77",
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "24/1",
+      "duration": "7.833333",
+      "nb_frames": "188"
+    },
+    "M61-actor": {
+      "stand": "0d26d813",
+      "revision": "9be6ec39",
+      "events": 528,
+      "history": {
+        "narrationMs": 22358,
+        "extractMs": 18952
+      },
+      "battleMs": 0,
+      "cues": {
+        "reward": 1757
+      },
+      "sourceFrames": 99,
+      "videoFrames": 82,
+      "rendered": null,
+      "visibleHits": [],
+      "levels": [
+        7,
+        8
+      ],
+      "xp": "+1125 XP",
+      "gift": "",
+      "gold": true,
+      "sha256": "d4cb1e31f65b3ad5be7d5d61e4569014dac7970fe516ec796591680f298a0d4f",
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "24/1",
+      "duration": "3.416667",
+      "nb_frames": "82"
+    },
+    "M19-flash": {
+      "stand": "4b246b8f",
+      "revision": "6a3e99e4",
+      "events": 164,
+      "history": {
+        "narrationMs": 17420,
+        "extractMs": 7097
+      },
+      "battleMs": 6956,
+      "cues": {
+        "move": 1575,
+        "spell": 3671,
+        "hit": 4131,
+        "fall": 4771,
+        "reward": 8708
+      },
+      "sourceFrames": 254,
+      "videoFrames": 249,
+      "rendered": "flash",
+      "visibleHits": [
+        0
+      ],
+      "levels": [],
+      "xp": "+90 XP",
+      "gift": "",
+      "gold": false,
+      "sha256": "693fc12606fa3765987cbd02802741e120140e9553ef539a43e94e9743d88181",
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "24/1",
+      "duration": "10.375000",
+      "nb_frames": "249"
+    },
+    "M19-clear": {
+      "stand": "4b246b8f",
+      "revision": "6a3e99e4",
+      "events": 164,
+      "history": {
+        "narrationMs": 17420,
+        "extractMs": 7097
+      },
+      "battleMs": 7205,
+      "cues": {
+        "move": 1558,
+        "spell": 3868,
+        "hit": 4324,
+        "fall": 4968,
+        "reward": 8957
+      },
+      "sourceFrames": 251,
+      "videoFrames": 256,
+      "rendered": "clear",
+      "visibleHits": [
+        0
+      ],
+      "levels": [],
+      "xp": "+90 XP",
+      "gift": "",
+      "gold": false,
+      "sha256": "585ac8bff08c25a770ee8b50435f6a60b511d1fab630224b0af97a78cf451d1f",
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "24/1",
+      "duration": "10.666667",
+      "nb_frames": "256"
+    },
+    "M33-flash": {
+      "stand": "4b246b8f",
+      "revision": "fdd1be9c",
+      "events": 305,
+      "history": {
+        "narrationMs": 26290,
+        "extractMs": 12548
+      },
+      "battleMs": 11130,
+      "cues": {
+        "move": 1661,
+        "counter": 2863,
+        "spell": 4979,
+        "hit": 5456,
+        "fall": 6022
+      },
+      "sourceFrames": 318,
+      "videoFrames": 280,
+      "rendered": "flash",
+      "visibleHits": [
+        6,
+        0
+      ],
+      "levels": [],
+      "xp": "",
+      "gift": "",
+      "gold": false,
+      "sha256": "86e08d34f75dc28ce312a08e2fcc25868da86b99d0dd64ffb1c799d5e741b396",
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "24/1",
+      "duration": "11.666667",
+      "nb_frames": "280"
+    },
+    "M33-clear": {
+      "stand": "4b246b8f",
+      "revision": "fdd1be9c",
+      "events": 305,
+      "history": {
+        "narrationMs": 26290,
+        "extractMs": 12548
+      },
+      "battleMs": 11168,
+      "cues": {
+        "move": 1677,
+        "counter": 2930,
+        "spell": 4962,
+        "hit": 5425,
+        "fall": 6129
+      },
+      "sourceFrames": 381,
+      "videoFrames": 282,
+      "rendered": "clear",
+      "visibleHits": [
+        6,
+        0
+      ],
+      "levels": [],
+      "xp": "",
+      "gift": "",
+      "gold": false,
+      "sha256": "10928481e6fa9ade1adfd5f61fd3feb25443b9edbcfa030e0189c2a916c61fd2",
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "24/1",
+      "duration": "11.750000",
+      "nb_frames": "282"
+    },
+    "M33-actor": {
+      "stand": "4b246b8f",
+      "revision": "fdd1be9c",
+      "events": 305,
+      "history": {
+        "narrationMs": 26290,
+        "extractMs": 12548
+      },
+      "battleMs": 11506,
+      "cues": {
+        "move": 1757,
+        "counter": 2924,
+        "spell": 5140,
+        "hit": 5600,
+        "fall": 6339
+      },
+      "sourceFrames": 213,
+      "videoFrames": 289,
+      "rendered": "actor",
+      "visibleHits": [
+        6,
+        0
+      ],
+      "levels": [],
+      "xp": "",
+      "gift": "",
+      "gold": false,
+      "sha256": "fec55a44e9a2f179625260d6a2d7bec01e870ff31e2cb3e4feb0037e9a08efab",
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "24/1",
+      "duration": "12.041667",
+      "nb_frames": "289"
+    },
+    "M35-clear": {
+      "stand": "4b246b8f",
+      "revision": "c5ced71e",
+      "events": 317,
+      "history": {
+        "narrationMs": 25820,
+        "extractMs": 30959
+      },
+      "battleMs": 5128,
+      "cues": {
+        "spell": 1285,
+        "hit": 1745,
+        "fall": 2538,
+        "counter": 4170
+      },
+      "sourceFrames": 111,
+      "videoFrames": 136,
+      "rendered": "clear",
+      "visibleHits": [
+        0,
+        19
+      ],
+      "levels": [],
+      "xp": "",
+      "gift": "",
+      "gold": false,
+      "sha256": "a47475f9af6bd6551385b773f139e87577502158113f244b6b15617728c51a2d",
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "24/1",
+      "duration": "5.666667",
+      "nb_frames": "136"
+    },
+    "M35-actor": {
+      "stand": "4b246b8f",
+      "revision": "c5ced71e",
+      "events": 317,
+      "history": {
+        "narrationMs": 25820,
+        "extractMs": 30959
+      },
+      "battleMs": 4784,
+      "cues": {
+        "spell": 1168,
+        "hit": 1621,
+        "fall": 2275,
+        "counter": 3951
+      },
+      "sourceFrames": 94,
+      "videoFrames": 128,
+      "rendered": "actor",
+      "visibleHits": [
+        0,
+        19
+      ],
+      "levels": [],
+      "xp": "",
+      "gift": "",
+      "gold": false,
+      "sha256": "53fabf5d3c66898b1f16fe869e97d858ea1cc68f7d50d0072aa174e997be3017",
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "24/1",
+      "duration": "5.333333",
+      "nb_frames": "128"
+    },
+    "figuren": {
+      "stand": "7eac5cd2",
+      "sha256": "77a57abf84a6422b1a80992e838f1ef08309e6a64d04a12151799991c784a2fb",
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 534,
+      "avg_frame_rate": "24/1",
+      "duration": "6.166667",
+      "nb_frames": "148",
+      "side_data_list": [
+        {}
+      ]
+    }
+  }
+}

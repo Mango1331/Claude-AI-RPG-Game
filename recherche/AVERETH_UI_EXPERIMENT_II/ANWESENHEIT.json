@@ -1,0 +1,51 @@
+[
+  {
+    "gone": false,
+    "visiblePair": [
+      "npc.shepherdwestpastures",
+      "mon.creshepherddog"
+    ],
+    "line": {
+      "pc": 0,
+      "mon.creshepherddog": 2,
+      "mon.cregraywolflone": 0
+    },
+    "witnesses": [
+      "pc",
+      "npc.shepherdwestpastures",
+      "mon.creshepherddog"
+    ],
+    "knowledge": [
+      "pc",
+      "npc.shepherdwestpastures",
+      "mon.creshepherddog"
+    ],
+    "wary": [
+      "npc.shepherdwestpastures",
+      "mon.creshepherddog"
+    ],
+    "damage": 39,
+    "mp": 56,
+    "xp": 90,
+    "ready": "Cull the Lone Gray Wolf"
+  },
+  {
+    "gone": true,
+    "visiblePair": [],
+    "line": {
+      "pc": 0,
+      "mon.cregraywolflone": 0
+    },
+    "witnesses": [
+      "pc"
+    ],
+    "knowledge": [
+      "pc"
+    ],
+    "wary": [],
+    "damage": 39,
+    "mp": 56,
+    "xp": 90,
+    "ready": "Cull the Lone Gray Wolf"
+  }
+]

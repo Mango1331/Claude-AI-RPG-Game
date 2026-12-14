@@ -1,0 +1,23 @@
+Avereth · Spielprobe II · Dezember 2026
+
+Die ZIP vollständig entpacken und index.html mit einem aktuellen Browser öffnen.
+Alle Bilder und Filme liegen im selben Verzeichnisbaum. Die Ansicht braucht
+keine Internetverbindung, keine Anmeldung und keine laufende ST-Installation.
+
+Empfohlener Ablauf
+
+1. „Der Wolf auf der Weide“ starten und mit „Zauber“ anhalten.
+   Zwischen Spektakel, Klar und Figuren wechseln.
+2. „Die erste Welle“ wählen und unter „Bilder vergleichen“ den Treffer prüfen.
+   Dann „Im Nahkampf“ öffnen und die beiden Zielgruppen vergleichen.
+3. „Der Gallery Warden“ und „Der feine Stab“ nacheinander ansehen.
+4. „Atlas“ und „Spielwelt“ führen zu Aufnahmen des ganzen ST-Fensters.
+
+Bei gesperrter Datei-Ansicht lassen sich die Filme aus dem Ordner filme direkt
+abspielen. Alternativ im entpackten Verzeichnis mit Python 3 einen rein lokalen
+Webserver starten und im Browser http://127.0.0.1:8800/ aufrufen.
+    python3 -m http.server 8800 --bind 127.0.0.1
+Mit Strg+C beenden.
+
+GALERIE.md ordnet die Aufnahmen zu. Die Aufnahmen sind stumm.
+Die ZIP zur Installation in SillyTavern heißt Avereth-UI-290-II.zip.

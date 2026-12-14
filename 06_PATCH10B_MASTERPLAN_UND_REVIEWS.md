@@ -4,6 +4,7 @@ Wegweiser zu abgeschlossenen Etappen; aktueller Stand ausschließlich in [03](03
 
 | Etappe | Maßgebliche Quelle |
 |---|---|
+| 14.12.2026 · Spielbühne II .290 auf getrenntem Experimentbranch, persönliche Probe der ersten Runde ausgewertet | [Bericht und Installation](recherche/AVERETH_UI_EXPERIMENT_II/README.md) · [Filme](recherche/AVERETH_UI_EXPERIMENT_II/GALERIE.md) · [User32](testrun_10b/user-20261214-180151-290/CODEX_GEGENREVIEW.md) |
 | 14.12.2026 · P03 .290, einheitliche Kampfgeometrie, REST-01–03 geschlossen, GPT-GO auf `bc4de733` | [Umsetzung und Abnahme](recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md) |
 | 14.12.2026 · .289 auf ausdrückliche Nutzerentscheidung in reguläre Linie übernommen (Fast-Forward `851f6278` → `d53ae656`), technische Konsolidierung in AP0 `fdfc745a` | [Branchstrategie](05_BRANCH_HISTORIE_UND_ARCHIVBEWERTUNG.md) · [Projektstand](03_AKTUELLER_PROJEKTSTAND.md) |
 | 14.12.2026 · P03-Fachplan und Nutzerentscheidungen abgeschlossen | [Fachplan und Gegenreview](recherche/AVERETH_P03_KAMPFGEOMETRIE_FACHPLAN.md) |

@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-14:** 206 Einträge (41 umgesetzt, 72 teilweise, 92 nicht umgesetzt, 1 ungeklärt) · 470 Entscheidungen.
+**Stand 2026-12-14:** 206 Einträge (41 umgesetzt, 72 teilweise, 92 nicht umgesetzt, 1 ungeklärt) · 472 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -737,6 +737,8 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-468](ideenregister/REGISTER.md#ent-468) | Kompakter Grundstatus und situationsabhängige Karten | festgelegt | Nutzer (UI-Bedienprobe, Frage 4, Wahl B) | gilt |
 | [ENT-469](ideenregister/REGISTER.md#ent-469) | Gebuchte Ergebnisse schon während der Narration animieren | festgelegt | Nutzer (UI-Bedienprobe, Frage 5, Wahl A) | gilt |
 | [ENT-470](ideenregister/REGISTER.md#ent-470) | Bestehende Revisionen und Verlaufskontrollen von SillyTavern integrieren | festgelegt | Nutzer (UI-Bedienprobe, Frage 6, Wahl A) | gilt |
+| [ENT-471](ideenregister/REGISTER.md#ent-471) | Ausdrücklich gewählte Gildenroutine direkt auf der Bühne buchen | festgelegt | Nutzer (Auftrag Bühnenrunde II, §10) | gilt |
+| [ENT-472](ideenregister/REGISTER.md#ent-472) | Redundante Reiter und alte Doppelanzeigen in der Bühne reduzieren | festgelegt | Nutzer (Auftrag Bühnenrunde II, §11) | gilt |
 
 ## Historische Quellen
 

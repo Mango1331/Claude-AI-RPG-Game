@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avereth · Spielprobe II</title>
+<style>
+:root { color-scheme:dark; --paper:#f8eed8; --gold:#efcd8d; --quiet:#b2c3c0; --line:#334746; --lamp:#a8e7d6; --book:#111e21 }
+* {box-sizing:border-box}
+body {margin:0 auto; max-width:1550px; padding:0 clamp(16px,4vw,70px) 25px; color:var(--paper); background:radial-gradient(ellipse at 68% 0%, #142e31 0,transparent 58%),#0a1216; font:16px/1.5 system-ui,sans-serif}
+h1,h2,.name {font-family:Georgia,"Times New Roman",serif; font-weight:normal; margin:0}
+a,button {color:var(--gold); text-underline-offset:4px}
+button,.button {font:inherit; font-size:14px; cursor:pointer; padding:9px 14px; background:var(--book); border:1px solid var(--line); border-radius:4px; text-decoration:none; transition:background .15s,color .15s}
+a:focus-visible,button:focus-visible,video:focus-visible {outline:3px solid var(--lamp); outline-offset:3px}
+button[aria-pressed=true] {border-color:#e7c384; background:#f0d7a4; color:#15201f}
+button:hover,.button:hover {background:#334a48;color:white}
+header,footer,.row,.brand,nav,#tools {display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+header,footer,.row {justify-content:space-between}
+header {border-bottom:1px solid #736347; min-height:82px; padding:12px 0}
+.brand {color:var(--gold); letter-spacing:.2em; font:23px Georgia,serif}
+.brand small {font:11px system-ui,sans-serif; text-transform:uppercase; color:var(--quiet); letter-spacing:.18em; border-left:1px solid #746347; padding:4px 16px}
+nav {gap:5px}
+nav button {background:none;border-color:transparent;color:var(--quiet)}
+nav button[aria-pressed=true] {color:var(--gold); background:#263533; border-color:#465853}
+.row {margin:22px 0 17px}
+h1 {font-size:clamp(25px,2.4vw,42px);line-height:1.13}
+#kicker,aside h2,.cue,footer {font:600 11px/1.35 system-ui,sans-serif; text-transform:uppercase; letter-spacing:.16em;color:var(--lamp)}
+#kicker {margin-bottom:5px}
+#tools,#marks {gap:6px;display:flex;flex-wrap:wrap;align-items:center}
+#tools b {margin-right:7px;opacity:.72}
+main {display:grid;grid-template-columns:minmax(0,1fr) clamp(230px,21vw,306px);gap:clamp(18px,2vw,38px)}
+#screen {position:relative;display:grid;place-items:center; aspect-ratio:16/9; background:#060b0e;box-shadow:0 12px 44px #0005;outline:1px solid #8b744b; outline-offset:3px;margin:4px}
+#screen>* {position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#screen a {display:grid;place-items:center}
+#screen img {position:absolute;width:100%;height:100%;object-fit:contain}
+#marks {margin-top:22px}
+#marks button, #marks a {color:var(--quiet); padding:7px 10px; font-size:13px}
+#marks a {margin-left:auto}
+#marks button:hover {color:white}
+#marks .compare {color:var(--lamp); border-color:#527973}
+dialog {margin:auto; max-width:min(97vw,1980px); max-height:95vh; border:1px solid #8b744b; padding:clamp(16px,2vw,28px); background:#0d191e; color:var(--paper)}
+dialog::backdrop {background:#01090eeb}
+dialog .row {margin-top:0}
+dialog h2 {font-size:clamp(21px,2.2vw,32px)}
+dialog p {color:var(--quiet);font-size:14px;margin:10px 0 0}
+#phases {display:flex;flex-wrap:wrap;gap:5px}
+#strip {display:flex; gap:18px}
+#strip figure {flex:1;margin:0}
+#strip figcaption {color:var(--gold);padding:16px 0 10px;font-size:14px}
+#strip img {display:block;width:100%;border:1px solid var(--line)}
+#strip a {display:block}
+@media (max-width:1040px){#strip{display:block}#strip img{max-width:720px}dialog{max-width:95vw}}
+.cue {font-size:10px;margin-right:6px}
+#description {max-width:84ch; font-size:16px; margin:15px 0 8px; color:#efe7d6}
+#notes {font-size:14px;color:var(--quiet); margin:0 0 14px}
+aside h2 {border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:5px}
+#list {max-height:clamp(520px,48vw,845px);overflow-y:auto;scrollbar-color:#506663 transparent;scrollbar-width:thin}
+#list button {display:flex; text-align:left; align-items:center; gap:12px; width:100%; background:transparent; color:var(--paper); border:0; border-bottom:1px solid var(--line); border-radius:0; padding:10px 6px}
+#list button[aria-pressed=true] {background:linear-gradient(90deg,#2c4341,transparent);color:var(--gold);box-shadow:inset 2px 0 var(--gold)}
+#list button:hover {background:#213335}
+#list button:focus-visible {outline-offset:-3px}
+#list img {width:34%;aspect-ratio:1.65;object-fit:cover; background:#0b1417}
+.name {display:block; font-size:clamp(16px,1.22vw,21px);line-height:1.17}
+#list small {font-size:10px;color:var(--quiet);letter-spacing:.1em; text-transform:uppercase;display:block;margin-bottom:4px}
+footer {padding:19px 0;border-top:1px solid var(--line);margin-top:20px; color:var(--quiet);font-size:10px;font-weight:400}
+footer a {text-transform:none; font-size:13px;letter-spacing:normal}
+[hidden]{display:none!important}
+@media (max-width:950px){
+ main {display:flex;flex-direction:column;gap:12px}
+ #list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));max-height:none;column-gap:5px}
+ .brand small {display:none}header {min-height:64px}nav button {font-size:13px;padding:8px}
+ .row {margin-top:17px}
+}
+@media (max-width:540px){
+ nav {width:100%;justify-content:space-between}#list {grid-template-columns:1fr 1fr}
+ #list button {align-items:start;gap:8px;flex-direction:column;padding:10px}
+ #list img {width:100%;aspect-ratio:16/9}
+ #tools button {padding:8px;font-size:13px}
+ #marks a {margin-left:0}#description {font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg aria-hidden="true" width="38" height="47" viewBox="0 0 44 54" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M22 1 43 27 22 53 1 27Z M10 34 22 12 34 34 22 28Z M22 12v16m0 4v11m-5-7 5 7 5-7"/><path d="m22 14-7 15 7-4Z" fill="currentColor"/><circle cx="7" cy="27" r="1.2"/><circle cx="37" cy="27" r="1.2"/></svg>AVERETH <small>Spielprobe II</small></div>
+ <nav id="categories" aria-label="Kapitel"></nav>
+</header>
+<div class="row"><div aria-live="polite"><div id="kicker"></div><h1></h1></div><div id="tools" role="group" aria-label="Varianten"></div></div>
+<main>
+ <section aria-label="Aufnahme">
+ <div id="screen"></div>
+ <div id="marks" role="group" aria-label="Filmstellen und Datei"></div>
+ <p id="description"></p><p id="notes"></p>
+ </section>
+ <aside><h2 id="chapter"></h2><div id="list"></div></aside>
+</main>
+<dialog id="compare" aria-labelledby="compareTitle">
+ <div class="row"><h2 id="compareTitle"></h2><button id="dismiss" type="button" autofocus>Schließen ×</button></div>
+ <div id="phases" role="group" aria-label="Zeitpunkt im Zug"></div>
+ <div id="strip"></div>
+ <p>Standbilder derselben Kampfphase aus den einzelnen Aufnahmen. Ein Klick öffnet das Originalbild.</p>
+</dialog>
+<footer><span>UI-Experiment · .290 &nbsp; / &nbsp; 14. Dezember 2026</span><a href="GALERIE.md">Bild- und Filmverzeichnis</a></footer>
+<noscript>Zum Vergleichen bitte JavaScript einschalten. Die Filme liegen im Ordner „filme“, die Aufnahmen in „bilder“.</noscript>
+<script src="proben.js"></script>
+</body></html>

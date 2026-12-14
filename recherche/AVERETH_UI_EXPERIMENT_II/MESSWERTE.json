@@ -1,0 +1,630 @@
+{
+  "Bühnenprobe": {
+    "creation": {
+      "n": 5,
+      "mode": "story",
+      "mp": 72,
+      "hp": 80,
+      "gold": 50,
+      "typed": false,
+      "events": 7,
+      "turns": 1,
+      "revision": "02af110b",
+      "swipe": 0,
+      "calls": "",
+      "errors": 0
+    },
+    "free": {
+      "n": 7,
+      "mode": "combat",
+      "mp": 72,
+      "hp": 56,
+      "gold": 50,
+      "typed": false,
+      "events": 45,
+      "turns": 1,
+      "revision": "da98b456",
+      "swipe": 0,
+      "extraction": "applied",
+      "calls": "plan,narrator,extract",
+      "errors": 0
+    },
+    "narration": {
+      "n": 8,
+      "mode": "combat",
+      "mp": 56,
+      "hp": 40,
+      "gold": 50,
+      "typed": true,
+      "events": 55,
+      "turns": 1,
+      "revision": "45fe65c2",
+      "calls": "narrator",
+      "errors": 0
+    },
+    "extract": {
+      "n": 9,
+      "mode": "combat",
+      "mp": 56,
+      "hp": 40,
+      "gold": 50,
+      "typed": true,
+      "events": 55,
+      "turns": 1,
+      "revision": "45ba8b6d",
+      "swipe": 0,
+      "extraction": "pending",
+      "calls": "narrator,extract",
+      "errors": 0
+    },
+    "hud": {
+      "n": 9,
+      "mode": "combat",
+      "mp": 56,
+      "hp": 40,
+      "gold": 50,
+      "typed": true,
+      "events": 56,
+      "turns": 1,
+      "revision": "e5b5dc02",
+      "swipe": 0,
+      "extraction": "applied",
+      "calls": "narrator,extract",
+      "errors": 0
+    },
+    "swipe": {
+      "n": 9,
+      "mode": "combat",
+      "mp": 56,
+      "hp": 40,
+      "gold": 50,
+      "typed": true,
+      "events": 56,
+      "turns": 1,
+      "revision": "df07338e",
+      "swipe": 1,
+      "extraction": "applied",
+      "calls": "narrator,extract",
+      "errors": 0
+    },
+    "regenerate": {
+      "n": 9,
+      "mode": "combat",
+      "mp": 56,
+      "hp": 40,
+      "gold": 50,
+      "typed": true,
+      "events": 56,
+      "turns": 1,
+      "revision": "cee22983",
+      "swipe": 0,
+      "extraction": "applied",
+      "calls": "narrator,extract",
+      "errors": 0
+    },
+    "stop": {
+      "n": 8,
+      "mode": "combat",
+      "mp": 56,
+      "hp": 40,
+      "gold": 50,
+      "typed": true,
+      "events": 55,
+      "turns": 1,
+      "revision": "45fe65c2",
+      "calls": "narrator",
+      "errors": 0
+    },
+    "edited": {
+      "n": 8,
+      "mode": "story",
+      "mp": 72,
+      "hp": 80,
+      "gold": 50,
+      "typed": true,
+      "events": 28,
+      "turns": 1,
+      "revision": "bab0bb83",
+      "calls": "",
+      "errors": 0
+    },
+    "reload": {
+      "n": 8,
+      "mode": "story",
+      "mp": 72,
+      "hp": 80,
+      "gold": 50,
+      "typed": true,
+      "events": 28,
+      "turns": 1,
+      "revision": "bab0bb83",
+      "calls": "",
+      "errors": 0
+    }
+  },
+  "Darstellung": {
+    "motion": {
+      "msToObserved": 6891,
+      "text": "Alaric · Flame Lance · Barkscorpion A · ENGAGED · −16 MP"
+    },
+    "reader": [
+      {
+        "visible": true,
+        "inert": false,
+        "width": 512,
+        "scrollHeight": 45222,
+        "field": 1088
+      },
+      {
+        "visible": true,
+        "inert": false,
+        "width": 928,
+        "scrollHeight": 30570,
+        "field": 672
+      },
+      {
+        "visible": false,
+        "inert": true,
+        "width": 512,
+        "scrollHeight": 45222,
+        "field": 1600
+      },
+      {
+        "visible": true,
+        "inert": false,
+        "width": 512,
+        "scrollHeight": 45222,
+        "field": 1088
+      }
+    ],
+    "contrast": {
+      "text": "rgb(250, 239, 219)",
+      "background": "rgb(17, 30, 35)",
+      "plainTextRatio": 14.94
+    },
+    "historical": {
+      "n": 199,
+      "events": 1742,
+      "mp": 336,
+      "gold": 558
+    },
+    "memory": [
+      {
+        "documents": 4,
+        "nodes": 57761,
+        "jsEventListeners": 2882,
+        "bytes": 60140716,
+        "stageNodes": 136
+      },
+      {
+        "documents": 4,
+        "nodes": 57758,
+        "jsEventListeners": 2882,
+        "bytes": 60087312,
+        "stageNodes": 136
+      },
+      {
+        "documents": 4,
+        "nodes": 57758,
+        "jsEventListeners": 2882,
+        "bytes": 60152032,
+        "stageNodes": 136
+      }
+    ]
+  },
+  "Anreise": {
+    "board": {
+      "posted": 1,
+      "before": 0,
+      "seen": 4,
+      "places": 4,
+      "events": [
+        "scene.moved",
+        "time.advanced",
+        "memory.recorded",
+        "pulse.outcome",
+        "board.shown",
+        "place.updated",
+        "place.updated",
+        "place.updated",
+        "place.updated",
+        "extract.applied"
+      ],
+      "pin": "AUSHANG · 40 GOLD\nSlay the Quarry Track giant rat"
+    }
+  },
+  "Gilde": {
+    "registration": {
+      "errors": 0,
+      "gold": 30,
+      "level": 1,
+      "clerk": true,
+      "plate": "pc",
+      "rank": "Novice",
+      "visible": 0,
+      "kind": "guild.register",
+      "pulse": false,
+      "booked": 1,
+      "changes": 1,
+      "receipt": "[SYSTEM // GILDE]\nRegistriert · -20 Gold · Gildenrang Novice · Power Rank F · Guild Plate",
+      "panel": true,
+      "calls": []
+    },
+    "read": {
+      "errors": 0,
+      "gold": 30,
+      "level": 1,
+      "clerk": true,
+      "plate": "pc",
+      "rank": "Novice",
+      "visible": 4,
+      "kind": "board.read",
+      "booked": 1,
+      "changes": 0,
+      "receipt": "[SYSTEM // GILDE]\nGildenbrett · Novice · 4 Aushänge im Gildenbuch",
+      "panel": true,
+      "calls": []
+    },
+    "accept": {
+      "errors": 0,
+      "gold": 30,
+      "level": 1,
+      "clerk": true,
+      "plate": "pc",
+      "rank": "Novice",
+      "visible": 3,
+      "kind": "quest.accept",
+      "pulse": false,
+      "booked": 1,
+      "changes": 0,
+      "receipt": "[SYSTEM // GILDE]\nAngenommen · Cull the Lone Gray Wolf",
+      "panel": true,
+      "calls": []
+    },
+    "settle23": {
+      "errors": 0,
+      "gold": 75,
+      "level": 2,
+      "clerk": true,
+      "plate": "pc",
+      "rank": "Novice",
+      "visible": 3,
+      "kind": "quest.turn_in",
+      "pulse": false,
+      "booked": 1,
+      "changes": 1,
+      "slip": "COMPLETED — paid out by the Guild",
+      "receipt": "[SYSTEM // GILDE]\nAbgegeben · Cull the Lone Gray Wolf · 45 Gold · 173 XP · Stufe 2",
+      "panel": true,
+      "calls": []
+    },
+    "settle61": {
+      "errors": 0,
+      "gold": 235,
+      "level": 8,
+      "clerk": true,
+      "plate": "pc",
+      "rank": "Novice",
+      "visible": 2,
+      "kind": "quest.turn_in",
+      "pulse": false,
+      "booked": 1,
+      "changes": 1,
+      "slip": "COMPLETED — paid out by the Guild",
+      "receipt": "[SYSTEM // GILDE]\nAbgegeben · Clear the Old Crown Catacombs, Level 1 · 160 Gold · 1125 XP · Stufe 8",
+      "panel": true,
+      "calls": []
+    },
+    "openPulse": {
+      "errors": 0,
+      "gold": 30,
+      "level": 1,
+      "clerk": true,
+      "plate": "pc",
+      "rank": "Novice",
+      "visible": 0,
+      "kind": "guild.register",
+      "pulse": true,
+      "booked": 1,
+      "changes": 1,
+      "calls": [
+        "narrator",
+        "extract"
+      ]
+    }
+  },
+  "Atlas": {
+    "trip": {
+      "place": "loc.alderwatch.guild_hall",
+      "typed": true,
+      "turns": 1,
+      "errors": 0
+    }
+  },
+  "Personen": {
+    "6": {
+      "revision": "4840950b",
+      "events": 35
+    },
+    "14": {
+      "revision": "31dfaf3a",
+      "events": 96
+    },
+    "18": {
+      "revision": "031710f1",
+      "events": 145
+    },
+    "30": {
+      "revision": "c0292bf5",
+      "events": 246
+    },
+    "38": {
+      "revision": "9aa50553",
+      "events": 344
+    },
+    "54": {
+      "revision": "9e6729d1",
+      "events": 463
+    },
+    "58": {
+      "revision": "6bbe1c87",
+      "events": 499
+    },
+    "66": {
+      "revision": "4e445652",
+      "events": 575
+    }
+  },
+  "G20": {
+    "entryReceipt": [
+      "Dole · tritt in den Kampf ein",
+      "Rita · tritt in den Kampf ein",
+      "R2 · Alaric · Flame Lance · Rita · SHORT · −16 MP",
+      "R2 · Rita · 38 Schaden · HP 115 → 77",
+      "R3 · Goblin Lookout B · +1 → 0 · Bezug Alaric",
+      "R3 · Goblin Lookout B · Schritt",
+      "R3 · Goblin Lookout B · Crude knife · Alaric · ENGAGED",
+      "R3 · Alaric · 12 Schaden · HP 80 → 68",
+      "R3 · Rita · Ausweichen",
+      "R3 · Goblin Lookout A · −1 → 0 · Bezug Alaric",
+      "R3 · Goblin Lookout A · Schritt",
+      "R3 · Goblin Lookout A · Crude spear · Alaric · ENGAGED",
+      "R3 · Alaric · 11 Schaden · HP 68 → 57",
+      "R3 · Dole · +1 → 0 · Bezug Goblin Lookout A",
+      "R3 · Dole · Schritt",
+      "R3 · Dole · Weapon Strike · Goblin Lookout A · ENGAGED · −5 STA",
+      "R3 · Goblin Lookout A · 18 Schaden · HP 6 → 0 · tot"
+    ],
+    "waveReceipt": [
+      "R2 · Alaric · 0 → −1 · Bezug Goblin Lookout A",
+      "R2 · Alaric · Schritt",
+      "R2 · Alaric · Arcane Wave · Goblin Lookout A · ENGAGED · −14 MP",
+      "R2 · Goblin Lookout A · 25 Schaden · HP 6 → 0 · tot",
+      "R3 · Goblin Lookout B · +1 → 0 → −1 · Bezug Alaric",
+      "R3 · Goblin Lookout B · Sprint",
+      "R3 · Dole · Weapon Strike · Goblin Lookout B · ENGAGED · −5 STA",
+      "R3 · Goblin Lookout B · 17 Schaden · HP 22 → 5",
+      "R3 · Hild · +2 → +1 → 0 · Bezug Goblin Lookout B",
+      "R3 · Hild · Sprint"
+    ],
+    "followReceipt": [
+      "R3 · Alaric · Arcane Wave · Goblin Lookout B · ENGAGED · −14 MP",
+      "R3 · Goblin Lookout B · 26 Schaden · HP 5 → 0 · tot",
+      "Sieg · +165 EP"
+    ]
+  },
+  "Punktverteilung": {
+    "start": {
+      "n": 57,
+      "mode": "combat",
+      "mp": 108,
+      "hp": 54,
+      "gold": 75,
+      "typed": true,
+      "events": 471,
+      "turns": 1,
+      "revision": "68cd0793",
+      "swipe": 0,
+      "extraction": "applied",
+      "errors": 0
+    },
+    "plate": "× SIEG · OLD CROWN CATACOMBS · EBENE 1 GESCHAFFT Besondere Beute fine F-Rank staff fine · Rang F · MATK +14 · Wert 140 Gold Stufe 4 → 5 → 6 +945 XP Return Stone · F-Rank Armoured Skeleton Bone 10 Punkte verteilen ›",
+    "before": {
+      "free_points": 10,
+      "stats": {
+        "STR": 5,
+        "VIT": 6,
+        "AGI": 9,
+        "INT": 15,
+        "PER": 5,
+        "WIL": 7
+      },
+      "hp": 54,
+      "mp": 92,
+      "sta": 100,
+      "level": 6,
+      "errors": []
+    },
+    "initial": {
+      "n": 59,
+      "mode": "story",
+      "mp": 92,
+      "hp": 54,
+      "gold": 75,
+      "typed": true,
+      "events": 491,
+      "turns": 1,
+      "revision": "93a945c4",
+      "swipe": 0,
+      "extraction": "pending",
+      "errors": 0
+    },
+    "busy": "VORSCHAU · ALARIC 7 von 10 frei VIT +1 · INT +2 Max. HP 110 → 115 Max. MP 148 → 164 Max. STA 100 Initiative 11 ATK 0 MATK 10 DEF 3 MDEF 4 Die Verteilung ist dauerhaft. Aktuelle HP, MP und STA werden nicht aufgefüllt. Verteilung prüfen Zurücksetzen",
+    "ready": "VORSCHAU · ALARIC 7 von 10 frei VIT +1 · INT +2 Max. HP 110 → 115 Max. MP 148 → 164 Max. STA 100 Initiative 11 ATK 0 MATK 10 DEF 3 MDEF 4 Die Verteilung ist dauerhaft. Aktuelle HP, MP und STA werden nicht aufgefüllt. Verteilung prüfen Zurücksetzen",
+    "post": {
+      "n": 59,
+      "mode": "story",
+      "mp": 92,
+      "hp": 54,
+      "gold": 75,
+      "typed": true,
+      "events": 493,
+      "turns": 1,
+      "revision": "0bea9dc0",
+      "swipe": 0,
+      "extraction": "applied",
+      "errors": 0
+    },
+    "after": {
+      "free_points": 7,
+      "stats": {
+        "STR": 5,
+        "VIT": 7,
+        "AGI": 9,
+        "INT": 17,
+        "PER": 5,
+        "WIL": 7
+      },
+      "hp": 54,
+      "mp": 92,
+      "sta": 100,
+      "level": 6,
+      "errors": []
+    },
+    "committed": {
+      "n": 61,
+      "mode": "story",
+      "mp": 92,
+      "hp": 54,
+      "gold": 75,
+      "typed": false,
+      "events": 495,
+      "turns": 0,
+      "revision": "d47870a7",
+      "swipe": 0,
+      "errors": 0
+    },
+    "reloaded": {
+      "free_points": 7,
+      "stats": {
+        "STR": 5,
+        "VIT": 7,
+        "AGI": 9,
+        "INT": 17,
+        "PER": 5,
+        "WIL": 7
+      },
+      "hp": 54,
+      "mp": 92,
+      "sta": 100,
+      "level": 6,
+      "errors": []
+    },
+    "persisted": {
+      "n": 61,
+      "mode": "story",
+      "mp": 92,
+      "hp": 54,
+      "gold": 75,
+      "typed": false,
+      "events": 495,
+      "turns": 0,
+      "revision": "d47870a7",
+      "swipe": 0,
+      "errors": 0
+    }
+  },
+  "Medien": {
+    "initial": [
+      {
+        "file": "avereth_music_guild_kings_feast.wav",
+        "vol": 45,
+        "status": "playing"
+      },
+      {
+        "file": "avereth_ambient_interior_indoor_murmur.wav",
+        "vol": 35,
+        "status": "playing"
+      }
+    ],
+    "music": [
+      {
+        "file": "avereth_music_guild_kings_feast.wav",
+        "vol": 46,
+        "status": "playing"
+      },
+      {
+        "file": "avereth_ambient_interior_indoor_murmur.wav",
+        "vol": 35,
+        "status": "playing"
+      }
+    ],
+    "ambient": [
+      {
+        "file": "avereth_music_guild_kings_feast.wav",
+        "vol": 46,
+        "status": "playing"
+      },
+      {
+        "file": "avereth_ambient_interior_indoor_murmur.wav",
+        "vol": 34,
+        "status": "playing"
+      }
+    ],
+    "frame760x740": {
+      "stage": 610,
+      "scene": 392.296875,
+      "input": 702.5,
+      "max": 740,
+      "w": 760,
+      "read": 280,
+      "tools": 687.125,
+      "form": 653.109375
+    },
+    "frame1440x900": {
+      "stage": 770,
+      "scene": 623.203125,
+      "input": 862.5,
+      "max": 900,
+      "w": 1440,
+      "read": 460.796875,
+      "tools": 847.125,
+      "form": 813.109375
+    },
+    "frame980x770": {
+      "stage": 640,
+      "scene": 422.296875,
+      "input": 732.5,
+      "max": 770,
+      "w": 980,
+      "read": 313.59375,
+      "tools": 717.125,
+      "form": 683.109375
+    },
+    "frame760x820": {
+      "stage": 690,
+      "scene": 472.296875,
+      "input": 782.5,
+      "max": 820,
+      "w": 760,
+      "read": 280,
+      "tools": 767.125,
+      "form": 733.109375
+    },
+    "greeting": {
+      "revision": "3bf1ebf9",
+      "events": 1
+    }
+  },
+  "Paket": {
+    "installed": 223,
+    "rest": {
+      "top": 514.4375,
+      "bottom": 541.375,
+      "parentBottom": 602.5,
+      "text": 602.5,
+      "tools": 414.859375,
+      "active": "SELECT"
+    }
+  }
+}

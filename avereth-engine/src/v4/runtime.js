@@ -10,6 +10,7 @@ import { plannedNegotiation, actionInputOf, actionInputHash, actionPrefix, valid
 import { boardRepairGuidance, boardSlotRepair, parseBoardSlot, parseInitialBoard, introOnly } from './guild.js';
 import { hasPartyTerms, ordinaryEqualSplit } from '../party.js';
 import { partyControl } from './party_actions.js';
+import { guildRoutine, localGuildPanel, readArrivalBoard } from './guild_routine.js';
 import { nativeAction } from './native_actions.js';
 import { localApproach } from './travel_continuation.js';
 import { worldVocab } from './extract.js';
@@ -561,7 +562,7 @@ async function nativePartyControl(before,content,input,ask,isCurrent) {
     return {events,party_calls:calls,command:{panels:['[SYSTEM // PARTY]\n'+lines.join('\n')],llm:null}};
 }
 
-async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},inputHash,llm,previous,plan,interp,irRec,typed=false,isCurrent=()=>true,hintSlot=true,boardVariable=true,boardPrior=null}) {
+async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},inputHash,llm,previous,plan,interp,irRec,typed=false,isCurrent=()=>true,hintSlot=true,boardVariable=true,boardPrior=null,routine=null}) {
     const msg=chat[u],pl={ms:interp?.ms || 0,repaired:interp?.repaired};
     // Arch-Paket 4 (§13.6): the end of the last reply, as the planner read it (unlisted.js: the guard against invented targets)
     const lastReply = lastReplyIndex(chat, u);
@@ -602,7 +603,7 @@ async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},i
     const board = need ? await generateBoard(llm, before, content, need, boardPrior) : null;
     // .281 Etappe 10 (Fachplan B 2F): the hint slot's switch (settings.hintSlot, on unless false; the caller's)
     const sequence = storySequence(before, content, msg.mes, {
-        invitations:true, msg: u, commands: m.commands, dropped: guarded.dropped.filter((x) => !MECH_TYPES.includes(x.command?.type)), board, c: true, hintSlot, recent,
+        invitations:true, panelUnlessOpen:!!routine, msg: u, commands: m.commands, dropped: guarded.dropped.filter((x) => !MECH_TYPES.includes(x.command?.type)), board, c: true, hintSlot, recent,
         interp: { travel_frame:plan?.travel_frame, version: PLANNER_VERSION, ms: pl.ms, source: pl.repaired ? 'json_repaired' : 'json', failed: false, error: null },
     });
     const calls = [];
@@ -619,13 +620,14 @@ async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},i
     const t = step.value;
     // .287 (QUEST-06): the day's board of the hall his way leads to is up before the story tells his arrival; GPT-287-01:
     // where that day was not certain, before the story goes on in the hall he reached (arrivalBoard)
-    const arrival = !board && !t.command && t.state ? arrivalBoard(t.state, content, t.outcome, { variable: boardVariable }) : null;
+    const arrival = !routine && !board && !t.command && t.state ? arrivalBoard(t.state, content, t.outcome, { variable: boardVariable }) : null;
     const posted = arrival ? await generateBoard(llm, t.state, content, arrival, boardPrior) : null;
     if (!isCurrent()) return actionRefused(inputHash,'Die Eingabe wurde geändert.');
     if (posted) postArrival(t, content, posted);
     const pureBoardFailure = board?.failed && m.commands.length === 1 && m.commands[0].type === 'board.read'
         && t.outcome?.resolutions?.[0]?.reason === 'generator_failed';
     const growth = await withGrowth(t, content, llm, previous);
+    if (routine) t.command ||= localGuildPanel(routine, t, growth, content);
     if (pureBoardFailure) t.command = {
         panels:['[SYSTEM // QUESTBOARD]\nThe board could not be confirmed. You can read it again now.'],
         llm:null,
@@ -1038,8 +1040,14 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             r=actionRefused(inputHash,'Die Verhandlung zuerst beantworten oder abbrechen.');commit();
             return {action:'not_executed',dirty:true,index:u,notice:r.action_error};
         }
+        const isC = campaignPath(chat, settings.legacyPlanner ?? settings.planner) === 'c';
+        const routine = isC && guildRoutine(actionInput, before, content);
         if(actionInput){
             const valid=validateActionSelection(actionInput.selection,before,content);
+            if (actionInput.selection?.kind === 'guild.register' && !routine) {
+                r=actionRefused(inputHash,'Bitte die Registrierung am Gildenschalter ausdrücklich bestätigen.');commit();
+                return {action:'not_executed',dirty:true,index:u,notice:r.action_error};
+            }
             const reason=actionInput.text!==msg.mes?'Text und gespeicherte HUD-Eingabe unterscheiden sich; Eingaberevision ausdrücklich korrigieren':control?'Systemeingaben werden nicht mit einer HUD-Aktion kombiniert':actionInput.base_revision!==actionPrefix(chat,u)?'Die Welt hat sich seit der Auswahl geändert':!['hud_roleplay','hud_free'].includes(actionInput.mode)?'Unbekannter Eingabemodus':!valid.ok?valid.reason:null;
             if (actionInput.selection?.kind === 'trade.accept' && actionInput.mode !== 'hud_roleplay') {
                 r=actionRefused(inputHash,'Preis und Menge ausdrücklich bestätigen oder den freien Handelsentwurf verwenden.');commit();
@@ -1047,7 +1055,6 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             }
             if(reason){r=actionRefused(inputHash,reason);commit();return {action:'not_executed',dirty:true,index:u,notice:reason};}
         }
-        const isC = campaignPath(chat, settings.legacyPlanner ?? settings.planner) === 'c';
         // .287 A4 (V2): the board an earlier resolution of this message generated (an edit keeps its record): generateBoard
         // reads its answers again where the request is the same
         const boardPrior = r?.route === 'v4' && r.board?.answers?.length && !r.board.failed ? r.board : null;
@@ -1079,7 +1086,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             r = {v:RECORD_V4,input_hash:inputHash,route:'v4',ir:irRecord(ir),events:native.events,command:native.command,...(native.party_call?{party_call:native.party_call}:{}),...(native.party_calls?{party_calls:native.party_calls}:{})};
         } else if(actionInput?.mode==='hud_roleplay') {
             const m=validateActionSelection(actionInput.selection,before,content).mapped;
-            r=await executeMappedTurn(chat,content,{u,before,m,inputHash,llm,previous:null,boardPrior,typed:true,hintSlot:settings.hintSlot !== false,boardVariable:settings.boardVariable !== false,
+            r=await executeMappedTurn(chat,content,{u,before,m,inputHash,llm,previous:null,boardPrior,typed:true,isCurrent:current,routine,hintSlot:settings.hintSlot !== false,boardVariable:settings.boardVariable !== false,
                 irRec:{v:IR_VERSION,route:m.route,reason:'hud',links:[],acts:[{...actionInput.selection,source:'hud'}]}});
         } else
         if (isC && !control) {
@@ -1402,7 +1409,7 @@ function emergencyMessages(req, reply) {
  * meanwhile (swipe, edit), a later turn or a broken fold discards the answer.
  * @returns {{changed: boolean, applied?: boolean, failed?: string, incomplete?: boolean, late?: boolean}}
  */
-export async function runExtraction(chat, id, content, llm, { hud = 'closed', compactOutput = false, isCurrent = () => true, commit = null, catalogCaps = true } = {}) {
+export async function runExtraction(chat, id, content, llm, { hud = 'closed', compactOutput = false, isCurrent = () => true, commit = null, catalogCaps = true, readGuildOnArrival = false } = {}) {
     if (!isCurrent()) return { changed: false, cancelled: true };
     // .127: a broken record stops here, before any provider request; the pending record stays untouched (a plain
     // result, no exception: the host's failure path would book extract.failed)
@@ -1476,7 +1483,7 @@ export async function runExtraction(chat, id, content, llm, { hud = 'closed', co
     const hard = calls.some(x => x.error && (x.unclassified || ['unknown','remote_unknown','cancelled','aborted'].includes(x.error_kind) || (x.error_kind === 'provider' && (x.provider_retryable === false || (x.provider_retryable !== true && x.status < 500 && ![408,429].includes(x.status))))));
     // Host serialization must call this synchronously after its final save/ownership check.
     // An await between that check and mutation would reopen the native-snapshot race.
-    const apply = () => current() ? applyExtraction(chat, id, content, got.parsed || null, { hash: req.hash, ms, emergency, recovery, error: got.parsed ? null : got.error, invalid: got.dropped || [], hud, calls, errorKind:hard ? 'provider' : 'model' }) : stale();
+    const apply = () => current() ? applyExtraction(chat, id, content, got.parsed || null, { hash: req.hash, readGuildOnArrival, ms, emergency, recovery, error: got.parsed ? null : got.error, invalid: got.dropped || [], hud, calls, errorKind:hard ? 'provider' : 'model' }) : stale();
     return commit ? commit(apply) : apply();
 }
 
@@ -1545,7 +1552,7 @@ function failedExtraction(chat, id, content, state, r, { hash, ms, error, hud, c
     return { changed: true, applied: false, failed: why, incomplete: true };
 }
 
-export function applyExtraction(chat, id, content, parsed, { hash, ms = null, repaired = false, recovery = null, error = null, invalid = [], hud = 'closed', calls = [], errorKind = 'model', emergency = false } = {}) {
+export function applyExtraction(chat, id, content, parsed, { hash, ms = null, repaired = false, recovery = null, error = null, invalid = [], hud = 'closed', calls = [], errorKind = 'model', emergency = false, readGuildOnArrival = false } = {}) {
     const msg = chat[id];
     const r = rec(msg);
     if (!activeMessage(msg) || !r || r.extraction?.status !== 'pending' || r.text_hash !== hash || hash32(msg.mes) !== hash) return { changed: false };
@@ -1580,6 +1587,7 @@ export function applyExtraction(chat, id, content, parsed, { hash, ms = null, re
         return {changed:true,applied:true};
     }
     const res = replyWorld(chat, id, content, state, parsed.value, { ms, repaired, invalid: parsed.rejected, moves: parsed.moves || null });
+    if (readGuildOnArrival) readArrivalBoard(state, res, content);
     const corrections = [...res.corrections];
     // Nutzertest Phase 1 (N1-G-41001-T1 #8/#12, N1-B-41003 #24): a way he took asks no answer line (below); the line for the
     // next narrator named it as "not done" although its arrival was booked. Only the steps that owe an answer are named

@@ -248,15 +248,19 @@ export function installActionComposer({context,state,content,enabled,settings,bl
      * "Text ist nur Rollenspiel" by default; `immediate` sends it at once when the input is empty (as "Annehmen"),
      * otherwise it waits as a draft for his text.
      */
-    function proposeTyped(selection,label,{immediate=false}={}){
+    function proposeTyped(selection,label,{immediate=false,guildRoutine=false}={}){
         const field=textarea(),d=draft();
         const why=blocked() || (generating && 'Erzählung läuft.') || ((field.disabled || field.readOnly) && 'Das Eingabefeld ist gesperrt.')
             || (/^\s*[#/]/.test(field.value) && 'Systembefehl im Eingabefeld: zuerst senden oder leeren.')
             || (d && 'Eine andere Aktion ist bereits gewählt. Erst senden oder entfernen.') || null;
         if(why){tell(why);return false;}
+        const local = guildRoutine && immediate && !field.value.trim();
+        if(selection.kind==='guild.register' && !local){
+            tell('Für die Registrierung zuerst die Eingabe senden oder leeren.');return false;
+        }
         const sel={id:uid(),...selection},check=validateActionSelection(sel,state(),content());
         if(!check.ok){tell(check.reason);return false;}
-        drafts.set(key(),{selection:sel,label,mode:selection.kind==='quest.accept'?(settings().actionTextMode || 'hud_free'):'hud_roleplay',base_revision:stampNow(),pane:selection.kind!=='quest.accept'});
+        drafts.set(key(),{selection:sel,label,...(local?{guildRoutine:true}:{}),mode:selection.kind==='quest.accept'?(settings().actionTextMode || 'hud_free'):'hud_roleplay',base_revision:stampNow(),pane:selection.kind!=='quest.accept'});
         refresh();
         if(immediate && !field.value.trim())document.getElementById('send_but')?.click();
         return true;
@@ -810,7 +814,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const c=context(),text=textarea().value;
         const input={v:1,id:uid(),revision:1,origin:{...origin(),campaign:c.chat[0]?.extra?.avereth?.events?.find(e=>e.t==='campaign.started')?.d?.seed},base_revision:d.base_revision,
             encounter:state().encounter?.id || null,mode:capture.generatedLabel===text?'hud_roleplay':d.mode,selection:structuredClone(d.selection),text,label:d.label,
-            ...(capture.generatedLabel===text && text!==d.label?{generated:true}:{})};
+            ...(capture.generatedLabel===text && text!==d.label?{generated:true,...(d.guildRoutine?{guildRoutine:true}:{})}:{})};
         c.chatMetadata.pending_action_input={index:c.chat.length,input,expectedText:text};capture.reserved=true;
     }
     async function bind(index){

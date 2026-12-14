@@ -371,7 +371,7 @@ const worldJobs = createWorldJobs({
     },
     run: async (chat, id, { isCurrent, signal }) => {
         if (campaignSupport(chat)) return { changed: false, unsupported: true };
-        const result = await runExtraction(chat, id, content, (req) => v4Llm({ ...req, signal }), { hud: hudMode(settings()), compactOutput: settings().compactOutput === true, catalogCaps: settings().catalogCaps !== false, isCurrent, commit:apply=>afterHostSaves(isCurrent,apply) });
+        const result = await runExtraction(chat, id, content, (req) => v4Llm({ ...req, signal }), { hud: hudMode(settings()), compactOutput: settings().compactOutput === true, catalogCaps: settings().catalogCaps !== false, readGuildOnArrival:globalThis.document?.body?.classList?.contains?.('avs-active'), isCurrent, commit:apply=>afterHostSaves(isCurrent,apply) });
         if (result?.foldBlocked && isCurrent()) { showFoldBlock(result.foldBlocked); renderDebug(); }
         return result;
     },
@@ -528,6 +528,7 @@ globalThis.averethInterceptor = async function (chat, contextSize, abort, type) 
             // the command line is UI, not story: hide it from future prompts (like /hide) and answer as a System panel
             c.chat[r.index].is_system = true;
             document.querySelector(`#chat .mes[mesid="${r.index}"]`)?.setAttribute('is_system', 'true');
+            if(!type || type==='normal')stage?.book(c.chat,r.index);
             postPanel(r.panels.join('\n\n'),r.hud);
             await saveAtOrigin(c);
             // UI masterplan §5.5: a system action redraws the composer and the status too (the projection sees the panel)

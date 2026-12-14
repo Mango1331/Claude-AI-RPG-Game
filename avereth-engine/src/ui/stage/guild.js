@@ -1,9 +1,10 @@
 import { boardHere, paymentsModel, questsModel } from '../model/panes.js';
 import { contracts, membership, listedToday, placeName, today, hallOf } from '../../v4/domain.js';
 import { knownPlace } from '../../v4/place_book.js';
-import { goalText, proofText, huntRegion } from '../../v4/guild.js';
+import { goalText, proofText, huntRegion, feeOf } from '../../v4/guild.js';
 import { travelById } from '../../v4/travel_options.js';
-import { validateActionSelection } from '../../action_input.js';
+import { validateActionSelection, registrationClerks } from '../../action_input.js';
+import { knownHandle } from '../model/visibility.js';
 import { messageEvents } from '../../host.js';
 import { el, line, gold, button, signet, heading, wallet, blank, choiceButtons } from './guild-widgets.js';
 import { mountTrade } from './guild-trade.js';
@@ -67,6 +68,57 @@ function progress(s, q) {
     return null;
 }
 
+function routine(api, kind, selection, label, title) {
+    return { kind, label, title, disabled: !!api.blocked,
+        run: () => !api.blocked && api.typed(selection, label, { immediate: true, guildRoutine: true }) };
+}
+
+export function registration(api, id = null) {
+    const { state: s, content } = api;
+    if (!boardHere(s) || membership(s)) return null;
+    const clerks = registrationClerks(s, content);
+    // More than one eligible clerk: let the player choose one on the stage.
+    const clerk = id || (clerks.length === 1 ? clerks[0] : null);
+    if (!clerk || !clerks.includes(clerk)) return null;
+    const selection = { kind: 'guild.register', clerk, fee: feeOf(content) };
+    const check = validateActionSelection({ id: 'preview', ...selection }, s, content);
+    const title = 'Namen an ' + knownHandle(s, content, clerk) + ' weitergeben und Gebühr zahlen.';
+    const action = routine(api, 'register', selection, 'Registrieren – ' + gold(selection.fee), title);
+    return check.ok ? action : { ...action, disabled: true, title: check.reason, run: () => false };
+}
+
+export function guildActions(api, q = active(api.state, api.content)[0]) {
+    const { state: s, content } = api;
+    const actions = [];
+    if (!s.encounter && !s.pending_combat?.length && q) {
+        if (q.turnIn?.ok) {
+            const sel = { kind: 'quest.turn_in', quest: q.id };
+            const probe = validateActionSelection({ id: 'preview', ...sel }, s, content);
+            if (probe.ok) actions.push(routine(api, 'turn_in', sel, 'Abgeben', line(q.title, gold(probe.preview.net), probe.preview.xp + ' XP')));
+        }
+        const target = payable(q) ? q.hall : q.target;
+        if (target && knownPlace(s, target)) {
+            const title = placeName(s, target);
+            const way = travelById(s, content, target);
+            if (way) actions.push({ kind: 'travel', label: payable(q) ? 'Zur Halle' : 'Zum Ziel',
+                title, disabled: !!api.blocked, run: () => !api.blocked && api.go(way.key) });
+            actions.push({ kind: 'atlas', label: 'Atlas', title: 'Im Atlas anzeigen · ' + title,
+                disabled: false, run: () => api.open('atlas', target) });
+        }
+    }
+    const register = registration(api);
+    if (register) actions.push(register);
+    if (boardHere(s) && !notices(s).length) actions.push(routine(api, 'board', { kind: 'board.read' }, 'Brett lesen', 'Aushänge für heute lesen'));
+    return actions;
+}
+
+function shortcut(action, cls) {
+    const node = button(action.label, e => { if (e.detail <= 1) action.run(); }, cls, action.disabled);
+    node.title = action.title;
+    node.dataset.avsGuild = action.kind;
+    return node;
+}
+
 export function questPin(container, api) {
     const s = api.state;
     const list = active(s, api.content);
@@ -84,12 +136,16 @@ export function questPin(container, api) {
     } else {
         text.append(el('small', '', 'Gildenbuch'), el('strong', '', boardHere(s) ? 'Zum Gildenbrett' : 'Keine offenen Aufträge'));
     }
-    container.replaceChildren(pin);
+    const shortcuts = guildActions(api, list[0] || null).filter(x => x.kind !== 'register' && (!q || x.kind !== 'board'));
+    if (!shortcuts.length) return container.replaceChildren(pin);
+    const tools = el('div', 'g-pin-tools');
+    for (const action of shortcuts) tools.append(shortcut(action, 'g-quick'));
+    container.replaceChildren(pin, tools);
 }
 
 function typed(api, selection, label) {
     return event => {
-        if (event.detail <= 1 && !api.blocked) api.typed(selection, label, { immediate: true });
+        if (event.detail <= 1 && !api.blocked) api.typed(selection, label, { immediate: true, guildRoutine: selection.kind !== 'quest.abandon' });
     };
 }
 
@@ -215,7 +271,8 @@ function refusal(s, reason) {
 }
 
 function quests(root, api) {
-    const { state: s, content, focus } = api;
+    const { state: s, content, memory = {} } = api;
+    const focus = memory.quest ?? api.focus;
     const tabs = [
         ['Im Auftrag', active(s, content), 'Keine laufenden Aufträge', 'Gelesene Aushänge findest du unter „Brett“.'],
         ['Brett', notices(s), 'Keine gelesenen Aushänge für heute', boardHere(s) ? 'Lies das Brett hier in der Halle.' : 'Lies das Gildenbrett in einer Gildenhalle.'],
@@ -230,10 +287,16 @@ function quests(root, api) {
         for (const [i, node] of controls.entries()) node.setAttribute('aria-pressed', String(i === ix));
         const [, rows, title, hint] = tabs[ix];
         const q = rows.find(row => row.id === current) ?? rows[0];
+        memory.tab = ix;
+        memory.quest = q?.id;
         notes.replaceChildren();
         const head = el('div', 'g-shelf');
         const rank = membership(s)?.rank;
         head.append(el('span', 'g-label', line(rank ? 'Rang ' + rank : 'Ohne Gildenrang', 'Tag ' + today(s))));
+        const register = registration(api);
+        if (register) {
+            head.append(shortcut(register, 'g-primary'), el('span', 'g-note', register.title));
+        }
         if (boardHere(s)) head.append(button('Gildenbrett lesen', typed(api, { kind: 'board.read' }, 'Gildenbrett lesen'), 'g-go', api.blocked));
         notes.append(head);
         if (!q) {
@@ -244,12 +307,12 @@ function quests(root, api) {
         notes.append(list);
         choiceButtons(list, rows.map(row => [row.id, row.title, line(posted(row) ? row.rank : status(row), gold(price(row)),
             submitted(row) ? Number.isSafeInteger(row.xp) && row.xp + ' XP' : !payable(row) && row.goals?.length && progress(s, row))]),
-            q.id, id => contract(api, rows.find(row => row.id === id), page));
+            q.id, id => { memory.quest = id; contract(api, rows.find(row => row.id === id), page); });
         contract(api, q, page);
     };
     const controls = tabs.map(([name, rows], i) => button(name + ' · ' + rows.length, () => show(i)));
     bar.append(...controls, wallet(api));
-    show(selected >= 0 ? selected : tabs[0][1].length ? 0 : 1, focus);
+    show(selected >= 0 ? selected : memory.tab ?? (tabs[0][1].length ? 0 : 1), focus);
 }
 
 export function mountGuild(container, api) {

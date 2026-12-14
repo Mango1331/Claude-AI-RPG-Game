@@ -5,7 +5,7 @@
 // the label and its costs are shown small beneath (action_composer.js displayInput), and the machine context the label
 // carried (the bid's "The goods stay mine until I accept.") goes to the models in the HUD mode line, never as his words.
 // A kind without a template keeps its label (as before).
-import { actionLabel } from './action_input.js';
+import { actionLabel, registrationCommand } from './action_input.js';
 import { skillOf } from './content.js';
 import { knownHandle } from './ui/model/visibility.js';
 import { tradeDraft } from './trade_input.js';
@@ -77,6 +77,7 @@ function sentence(selection, state, content) {
             case 'quest.accept': return `I take on the contract: ${clean(state.quests?.[s.quest]?.title) || 'this one'}.`;
             case 'quest.turn_in': return `I hand in the contract: ${clean(state.quests?.[s.quest]?.title) || 'this one'}.`;
             case 'quest.abandon': return `I give up the contract: ${clean(state.quests?.[s.quest]?.title) || 'this one'}.`;
+            case 'guild.register': return registrationCommand(s).quote;
             case 'board.read': return 'I read the notices on the board.';
             // User30 .289 (B4, C30-10): what the chosen way is, as the travel options say it (never the card's German
             // label); a way no longer open: the place it led to

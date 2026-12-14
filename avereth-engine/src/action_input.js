@@ -7,7 +7,7 @@ import { hash32, clone, BANDS } from './util.js';
 import { actionsOf, deriveCharacter } from './derived.js';
 import { rulesetOf, skillOf, itemEffectOf } from './content.js';
 import { reachOnly, attackAction, skillAction, itemAction, orderedPhase, combatSlot, initEncounter, joinHelper, addCombatant, alive, sprintAction, moveAction } from './combat.js';
-import { knownHandle } from './ui/model/visibility.js';
+import { knownHandle, knownRole, visibleHere } from './ui/model/visibility.js';
 import { attackTargetHere, tacticalHere, sideOf, sceneStep, sceneSprint, aimedSide, quarryOf } from './v4/scene_handles.js';
 import { tradeObject, heldUnits } from './v4/trade.js';
 import { statusOf } from './knowledge.js';
@@ -22,8 +22,8 @@ import { applyEvent } from './state.js';
 import { isGroupCreature } from './delta.js';
 import { tradeDraft, tradeCommands, boundTradeCommand } from './trade_input.js';
 import { previewQuestAcceptance, previewCommand } from './v4/commands.js';
-import { hallOf } from './v4/domain.js';
-import { contractReady, contractSettlement } from './v4/guild.js';
+import { hallOf, membership } from './v4/domain.js';
+import { contractReady, contractSettlement, deskStaff, DESK_ROLE, feeOf } from './v4/guild.js';
 import { isV2 } from './v4/contract_terms.js';
 import { travelChoice, travelCommands, stealthOf } from './v4/travel_options.js';
 import { placeName } from './v4/domain.js';
@@ -204,7 +204,38 @@ function validatePhase(selection,state,content) {
  * in a mixed turn, and whether the host keeps its details (host-guided: the planner only places it in its plan, the host
  * puts its own checked command back). The older combat, trade and contract types stay in their proven code below.
  */
+// The clerk must be both authorized by the world and recognizable to the player.
+// A private occupation or a hidden person cannot enable a desk shortcut.
+export function registrationClerks(state, content) {
+    if (!hallOf(state, state.scene.at) || membership(state) || rulesetOf(state) < 2) return [];
+    return deskStaff(state).filter(id => visibleHere(state, id)
+        && [knownRole(state, id), knownHandle(state, content, id)].some(label => DESK_ROLE.test(label)));
+}
+
+export function registrationCommand({ clerk, fee }) {
+    return { seq: 1, type: 'pay', for: 'Guild registration', to: clerk, hudClerk: clerk,
+        amount_gold: fee, money: { quote: fee + ' gold', gold: fee },
+        quote: 'I pay the clerk ' + fee + ' gold for Guild registration and give my name.' };
+}
+
 export const SELECTION_TYPES = {
+    'guild.register': {
+        fields: ['clerk', 'fee'],
+        check(s, state, content) {
+            const why = storyBlocked(state) || (membership(state) && 'Du bist schon registriert.')
+                || (s.fee !== feeOf(content) && 'Die Gebühr hat sich geändert.')
+                || (!registrationClerks(state, content).includes(s.clerk) && 'Kein zuständiger Gildenschalter in Sicht.')
+                || (state.entities.pc.sheet.gold < s.fee && 'Du hast zu wenig Gold für die Registrierung.');
+            if (why) return refusal(why);
+            const command = registrationCommand(s);
+            const r = previewCommand(state, content, command);
+            if (r.status !== 'resolved' || !r.events.some(e => e.t === 'guild.registered')
+                || !r.events.some(e => e.t === 'coin.changed' && e.d.id === 'pc' && e.d.delta === -s.fee))
+                return refusal('Die Gilde kann die Registrierung jetzt nicht abschließen.');
+            return { ok: true, mapped: { route: 'v4', commands: [command] }, preview: { fee: s.fee } };
+        },
+        bound(s) { return [registrationCommand(s)]; },
+    },
     go: {
         fields: ['move', 'to', 'gate', 'enter', 'stealth', 'label'],
         hostGuided: true,

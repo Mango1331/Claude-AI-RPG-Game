@@ -2649,7 +2649,7 @@ const HANDLERS = {
         if (o.gate) emit({ t: 'dungeon.pass', d: { id: o.gate, pass: { turn: s.turn, gold: price } } });
         let power = null;
         if (reg) {
-            power = registerEvents(s, content, emit).power;
+            power = registerEvents(s, content, emit, c.hudClerk).power;
             ctx.booked.registration = true;
             ctx.booked.grants.push('Guild plate');
         }

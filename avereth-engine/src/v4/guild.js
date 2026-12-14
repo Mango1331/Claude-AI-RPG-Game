@@ -97,10 +97,11 @@ export function openRegistration(s, content, emit, at = s.scene.at) {
 }
 
 /** Alaric is registered: Novice, the crystal reads his Power Rank, he receives his plate (one document object). */
-export function registerEvents(s, content, emit) {
+export function registerEvents(s, content, emit, clerk = null) {
+    const staff = deskStaff(s).filter(id => !clerk || id === clerk);
     const hall = hallOf(s, s.scene.at);
     const power = rankOf(s.entities.pc.sheet.level, content);
-    const registeredName = deskStaff(s).some(id => knows(s, id, PC_FULL_NAME_FACT)) ? s.facts[PC_FULL_NAME_FACT].o : s.entities.pc.name;
+    const registeredName = staff.some(id => knows(s, id, PC_FULL_NAME_FACT)) ? s.facts[PC_FULL_NAME_FACT].o : s.entities.pc.name;
     emit({ t: 'guild.registered', d: { registered_name: registeredName, rank: 'Novice', branch: settlementOf(s, hall), power_rank: power } });
     if (!s.objects[PLATE_ID]) {
         emit({ t: 'object.created', d: { object: { id: PLATE_ID, name: 'Guild plate', kind: 'document', stack: false, qty: 1, unit: null, holder: { entity: 'pc' }, marks: [{ text: 'Novice stamp', by: 'guild', turn: s.turn }], for_quests: [], source: { turn: s.turn, how: 'guild' } } } });
@@ -108,16 +109,16 @@ export function registerEvents(s, content, emit) {
     recordFact(s, emit, { p: 'guild_rank', o: 'Novice' });
     // the desk writes his name into the register: whoever registers him knows it (live run 28.09.2026: "My name is
     // Alaric Red" at the counter, a dozing bowman made two listeners, and the clerk "did NOT know his name")
-    for (const who of deskStaff(s)) {
+    for (const who of staff) {
         if (!knows(s, who, PC_NAME_FACT)) emit({ t: 'knowledge.gained', d: { who, about: PC_NAME_FACT, stance: 'knows', source: 'told:pc', turn: s.turn, minute: s.clock.minute } });
     }
     return { power };
 }
 
-const DESK_ROLE = /\b(?:clerk|registrar|receptionist|desk)\b/i;
+export const DESK_ROLE = /\b(?:clerk|registrar|receptionist|desk)\b/i;
 
 /** The people at the Guild's desk: present, noticing him, a clerk, registrar or receptionist by occupation or label. */
-function deskStaff(s) {
+export function deskStaff(s) {
     return perceivers(s).filter((id) => {
         const e = s.entities[id];
         if (id === 'pc' || e?.kind !== 'npc' || s.scene.awareness[id] === 'unaware') return false;

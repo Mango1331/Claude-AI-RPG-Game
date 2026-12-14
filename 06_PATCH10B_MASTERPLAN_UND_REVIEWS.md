@@ -4,7 +4,8 @@ Wegweiser zu abgeschlossenen Etappen; aktueller Stand ausschließlich in [03](03
 
 | Etappe | Maßgebliche Quelle |
 |---|---|
-| 14.12.2026 · .289 auf ausdrückliche Nutzerentscheidung in reguläre Linie übernommen (Fast-Forward `851f6278` → `d53ae656`); technische Abschlussabnahme offen | [Branchstrategie](05_BRANCH_HISTORIE_UND_ARCHIVBEWERTUNG.md) · [Projektstand](03_AKTUELLER_PROJEKTSTAND.md) |
+| 14.12.2026 · P03 .290, einheitliche Kampfgeometrie | [Umsetzung und Abnahme](recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md) |
+| 14.12.2026 · .289 auf ausdrückliche Nutzerentscheidung in reguläre Linie übernommen (Fast-Forward `851f6278` → `d53ae656`), technische Konsolidierung in AP0 `fdfc745a` | [Branchstrategie](05_BRANCH_HISTORIE_UND_ARCHIVBEWERTUNG.md) · [Projektstand](03_AKTUELLER_PROJEKTSTAND.md) |
 | 14.12.2026 · P03-Fachplan und Nutzerentscheidungen abgeschlossen | [Fachplan und Gegenreview](recherche/AVERETH_P03_KAMPFGEOMETRIE_FACHPLAN.md) |
 | 14.12.2026 · UI-Designforschung abgeschlossen, Bühne und sechs Planungsvorgaben gewählt | [Codex-Labor](recherche/AVERETH_UI_UX_LABOR_CODEX/README.md) · [GPT-Review](recherche/AVERETH_UI_UX_LABOR_CODEX/GPT_REVIEW.md) · [Nutzerfeedback](recherche/AVERETH_UI_UX_LABOR_CODEX/USERFEEDBACK_01.md) |
 | 14.12.2026 · User31-Mini-Patch .289 abgeschlossen und freigegeben (`d53ae656`) | [Claude-Umsetzung](testrun_10b/user-20261214-061727-289/MINIPATCH_UMSETZUNG_UND_ABNAHME.md) · [GPT-Abschlussreview](testrun_10b/user-20261214-061727-289/GPT_MINIPATCH_REVIEW.md); technische Abschlussabnahme ausstehend |

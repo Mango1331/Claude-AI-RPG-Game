@@ -4,16 +4,16 @@ Wegweiser zu Berichten, nicht zweite Statusdatei. Aktuelle Arbeiten und Freigabe
 
 ## Aktuelle Fachplanungsgrundlagen
 
-- P03: [früherer Fachplan §4](AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#4-p03--entscheidung-zum-einheitlichen-relativen-bandsystem), jetzt eigenständige Planung nach Nutzerauftrag; [Projektstand](../03_AKTUELLER_PROJEKTSTAND.md).
+- P03 · [Fachplan, Gegenreview und Nutzerentscheidungen](AVERETH_P03_KAMPFGEOMETRIE_FACHPLAN.md) · [Umsetzung, Abnahme und Schnittstelle .290](AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md).
 - UI: [abgeschlossenes Codex-Labor](AVERETH_UI_UX_LABOR_CODEX/README.md) · [GPT-Gegenreview](AVERETH_UI_UX_LABOR_CODEX/GPT_REVIEW.md) · [verbindliche Planungsvorgaben und persönliches Feedback](AVERETH_UI_UX_LABOR_CODEX/USERFEEDBACK_01.md). Claude Phase I/II sind Vorstufen, keine laufenden Aufträge.
-- Produktbasis: [User31-Mini-Patch](../testrun_10b/user-20261214-061727-289/MINIPATCH_UMSETZUNG_UND_ABNAHME.md) · [GPT-GO](../testrun_10b/user-20261214-061727-289/GPT_MINIPATCH_REVIEW.md).
+- Übernommene .289 · [User31-Mini-Patch](../testrun_10b/user-20261214-061727-289/MINIPATCH_UMSETZUNG_UND_ABNAHME.md) · [GPT-GO](../testrun_10b/user-20261214-061727-289/GPT_MINIPATCH_REVIEW.md).
 
 ## Abgeschlossene Architekturarbeiten und letzte Teststände
 
 | Etappe | Quellen |
 |---|---|
 | User30-Korrekturpatch .289 (Experiment), 14.12.2026 | [Umsetzung und interne technische Abnahme, Restkorrekturen nach GPT-Codereview (§13), Vorbereitung des nächsten Tests](AVERETH_USER30_KORREKTURPATCH_289_UMSETZUNG_UND_ABNAHME.md) · [User30-Originale und Reviews](../testrun_10b/user-20261213-083903-288/README.md) |
-| User29-Verbesserungspatch .288 (Experiment), 13.12.2026 | [Umsetzung, interne Abnahme, GPT-Review und Restkorrekturen](AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md) · [Fachplan P01–P35 (P03 damals zurückgestellt, jetzt separate Fachplanung)](AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md) · [User29-Originale und Reviews](../testrun_10b/user-20261212-092111-287/README.md) |
+| User29-Verbesserungspatch .288 (Experiment), 13.12.2026 | [Umsetzung, interne Abnahme, GPT-Review und Restkorrekturen](AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md) · [Fachplan P01–P35 (P03 damals zurückgestellt, separat mit .290 umgesetzt)](AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md) · [User29-Originale und Reviews](../testrun_10b/user-20261212-092111-287/README.md) |
 | User28, N10.1, 12.12.2026 | [Originale und GPT-/Claude-Reviews](../testrun_10b/user-20261212-025145-287/README.md) |
 | N10/N10.1, Suche und PER | [Umsetzung und gezielte Abnahme](AVERETH_N10_JAGDSUCHE_UND_PER.md) |
 | N9, Abschlusskorrektur | [Bericht](AVERETH_N9_ABSCHLUSSKORREKTUR.md) |

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "stand": "2026-12-11",
+  "stand": "2026-12-14",
   "produkt": "cd5a9536642524b8cb8e47140aae1e6258445928",
   "ursprung": "Zusammenführung der drei H-Berichte (INV, REG, HIS) am 30.11.2026",
   "hinweis": "Einzige gepflegte Quelle für Ideen, Umsetzungs- und Entscheidungsstand. Keine Implementierungsfreigabe. Historische Codebelege behalten ihre ursprüngliche Basis (Feld produkt); aktueller Produktstand in 03_AKTUELLER_PROJEKTSTAND.md."
@@ -6137,7 +6137,7 @@
     "durch": "Nutzer",
     "hinweis": "designbeschlossen, .208"
    },
-   "besitzstand": ".208 Engine, .209 kompakte Auswahl",
+   "besitzstand": ".208 Engine, .209 kompakte Auswahl. P03 (.290) – Gemeinsame Schritt- und Reichweitenprüfung in Vorschau und Ausführung, inklusive Skill-Zusatzweg und Reihenfolge.",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
@@ -6149,7 +6149,9 @@
     "ENT-306",
     "ENT-308",
     "ENT-370",
-    "ENT-381"
+    "ENT-381",
+    "ENT-463",
+    "ENT-464"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -6191,6 +6193,10 @@
     [
      "Bestätigte Nutzerentscheidungen E1–E3 und GPT-282-01–04 (01.12.2026)",
      "recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md#bestaetigte-nutzerentscheidungen-282"
+    ],
+    [
+     "P03 Umsetzung und Abnahme .290",
+     "recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md"
     ]
    ],
    "quellen_d": "K1, .192-D, U06/U11",
@@ -6206,7 +6212,7 @@
     "durch": "Nutzer",
     "hinweis": "Mechanik seit .154; C1–C3 nur Optionen"
    },
-   "besitzstand": "pcFlee/escapeRoll/chase; pcFlee/escapeRoll/chase im Kampf",
+   "besitzstand": "pcFlee/escapeRoll/chase; pcFlee/escapeRoll/chase im Kampf. P03 (.290) – Paarweise Abstände und Rückzugsgrenze. Solo-Flucht, Gruppenflucht und Verfolgung bleiben eigenständig.",
    "rest": "natürliche End-to-End-Abnahme (C0), Optionen C1–C3; natürliche End-to-End-Abnahme; Fluchtwerte/Gruppenmalus",
    "bedingung": "Befund in User21; nur bei reproduzierter Lücke",
    "leitplanke": "kein neues Chase-Minispiel",
@@ -6217,7 +6223,8 @@
     "src/combat.js:1348–1351"
    ],
    "siehe": [
-    "ENT-372"
+    "ENT-372",
+    "ENT-464"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -6251,6 +6258,10 @@
     [
      "Nutzerentscheidungen S1–S15 (GR1)",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
+    ],
+    [
+     "P03 Umsetzung und Abnahme .290",
+     "recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md"
     ]
    ],
    "quellen_d": "Q4-Teil, Chase-Plan Z1–Z14",
@@ -6431,7 +6442,7 @@
     "durch": "Kanon",
     "hinweis": "Kanon §9: erst bei konkretem Bedarf"
    },
-   "besitzstand": "Band-AoE, eindeutiges Band .157, extra_band",
+   "besitzstand": "Band-AoE, eindeutiges Band .157, extra_band. P03 (.290) – Nahfläche und Band auf der gemeinsamen Linie am Wirkungszeitpunkt. Richtungssektoren und neue Formen bleiben offen.",
    "rest": "einzelne Mehrband-Skills",
    "bedingung": "konkreter Spielbedarf",
    "leitplanke": "Band-AoE nicht neu bauen",
@@ -6445,7 +6456,8 @@
     "ENT-246",
     "ENT-307",
     "ENT-308",
-    "ENT-317"
+    "ENT-317",
+    "ENT-463"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -6491,6 +6503,10 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "P03 Umsetzung und Abnahme .290",
+     "recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md"
     ]
    ],
    "quellen_d": "K7, U01 Z4/Z14, U05B",
@@ -6875,7 +6891,7 @@
     "durch": "Fachplan .192",
     "hinweis": "Variante A durch .208 entschärft"
    },
-   "besitzstand": "Bandschritt als Nebenaktion (.208)",
+   "besitzstand": "Bandschritt als Nebenaktion (.208). P03 (.290) – Bewegungsziel, bewusste Zielfreiheit, Richtung und Angriff getrennt. Relative Rückzugsgrenze, ENT-421 und einzelne Ambush-Eröffnung.",
    "rest": "Entscheidungskarte „reicht nicht“ (A), Teilbewegung (B), Konter/Lauer (C), Ambush-Kombination; Varianten A/B ohne Umsetzungsnachweis; Konter/Lauer in keinem Build",
    "bedingung": "HUD-/Freitextblockaden im Spiel",
    "leitplanke": "keine stille Teilbuchung der Bewegung",
@@ -6888,7 +6904,9 @@
     "ENT-229",
     "ENT-238",
     "ENT-307",
-    "ENT-317"
+    "ENT-317",
+    "ENT-463",
+    "ENT-464"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -6944,6 +6962,10 @@
     [
      "User29-Verbesserungspatch, Umsetzung und interne Abnahme (P01/P02/P04, Experiment .288, nicht übernommen)",
      "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
+    ],
+    [
+     "P03 Umsetzung und Abnahme .290",
+     "recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md"
     ]
    ],
    "quellen_d": ".192-A/B/C, Main/Minor-Plan Z. 174",
@@ -11064,7 +11086,7 @@
     "durch": "Nutzer (User21/.277, 30.11.2026)",
     "hinweis": "User21 UI-01b/04/05/09/10, E4-C; umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend); .279 K4 umgesetzt (technisch abgenommen; GPT-Diffreview ausstehend)"
    },
-   "besitzstand": "9A-HUD, Action-HUD .201–.209, .263-Skillanzeige. .277 (K2): Ortsarten, kompakte Dungeonziele mit Details, Charakterreiter ohne Doppelungen mit aufklappbaren Skills, Verteilfläche entfernt (#assign bleibt), Kampfabschluss nur PC-Fortschritt, alte Charakter-/Party-HUDs standardmäßig ausgeblendet (Einstellung zum Wiedereinblenden). .279 (K4, U4): Kampflinie im Kampf-HUD (breit Linie mit Bändern, Stapeln und Bewegung seit seiner letzten Aktion, schmal Liste; Markierung von Ziel und Reichweite), alle Bänder aus lineBand; „Taktik anfragen“ im Aktionsentwurf.",
+   "besitzstand": "9A-HUD, Action-HUD .201–.209, .263-Skillanzeige. .277 (K2): Ortsarten, kompakte Dungeonziele mit Details, Charakterreiter ohne Doppelungen mit aufklappbaren Skills, Verteilfläche entfernt (#assign bleibt), Kampfabschluss nur PC-Fortschritt, alte Charakter-/Party-HUDs standardmäßig ausgeblendet (Einstellung zum Wiedereinblenden). .279 (K4, U4): Kampflinie im Kampf-HUD (breit Linie mit Bändern, Stapeln und Bewegung seit seiner letzten Aktion, schmal Liste; Markierung von Ziel und Reichweite), alle Bänder aus lineBand; „Taktik anfragen“ im Aktionsentwurf. P03 (.290) – Bestehendes HUD mit Bewegungsbezug, Richtung und Bandwahl. Kampfansicht, Vorschau und gebuchte Abläufe für die künftige Bühne vorbereitet.",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
@@ -11078,7 +11100,9 @@
     "ENT-275",
     "ENT-310",
     "ENT-317",
-    "ENT-357"
+    "ENT-357",
+    "ENT-463",
+    "ENT-464"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -11159,6 +11183,10 @@
     [
      "Unabhängiger GPT-Diffreview .280 und Restabgleich",
      "recherche/AVERETH_280_GPT_DIFFREVIEW.md"
+    ],
+    [
+     "P03 Umsetzung und Abnahme .290",
+     "recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md"
     ]
    ],
    "quellen_d": "K05, Q5, 141#88–101, U01–U18",
@@ -24005,11 +24033,11 @@
    "titel": "Gemeinsame Kampfgeometrie erst nach Klärung der Bewegungsregeln",
    "art": "festgelegt",
    "entscheider": "Nutzer (Fable-Code-Review, 01.12.2026)",
-   "gueltig": "gilt",
-   "grund": "FV3: C – Solo- und Gruppenkampfgeometrie später vereinheitlichen, erst nach fachlicher Klärung der Bewegung und Grenzen. Keine sofortige Übertragung der Partyliniengrenzen auf Solokämpfe, kein neuer Sprint, Bindung oder Abfangen. Eine passive Solo-Übersicht darf schon vorher relative Bänder zeigen, ohne unbekannte paarweise Positionen vorzutäuschen. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe durch diesen Dokumentationscommit. Präzisierung 01.12.2026: S2-C erlaubt einen allgemeinen Sprint in der bestehenden Geometrie; die größere Geometrievereinheitlichung bleibt zurückgestellt. S3-A lässt Bindung/Abfangen/Gelegenheitsangriffe vorerst aus.",
+   "gueltig": "historisch",
+   "grund": "FV3: C – Solo- und Gruppenkampfgeometrie später vereinheitlichen, erst nach fachlicher Klärung der Bewegung und Grenzen. Keine sofortige Übertragung der Partyliniengrenzen auf Solokämpfe, kein neuer Sprint, Bindung oder Abfangen. Eine passive Solo-Übersicht darf schon vorher relative Bänder zeigen, ohne unbekannte paarweise Positionen vorzutäuschen. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe durch diesen Dokumentationscommit. Präzisierung 01.12.2026: S2-C erlaubt einen allgemeinen Sprint in der bestehenden Geometrie; die größere Geometrievereinheitlichung bleibt zurückgestellt. S3-A lässt Bindung/Abfangen/Gelegenheitsangriffe vorerst aus. Am 14.12.2026 hat der Nutzer P03 als eigenen Auftrag freigegeben. Die Zurückstellung ist durch ENT-463 und ENT-464 erledigt. Die damalige Abgrenzung des User29-Pakets und S3 bleiben erhalten.",
    "aliase": [],
    "seit": "01.12.2026 (Fable-Code-Review)",
-   "reaktivierung": "",
+   "reaktivierung": "Geometrie und Rückzugsgrenze in .290 entschieden und umgesetzt. Keine Freigabe für Bindung oder Abfangen.",
    "siehe": [
     "KAMPF-06",
     "KAMPF-09",
@@ -24020,7 +24048,9 @@
     "ENT-370",
     "ENT-371",
     "ENT-381",
-    "ENT-382"
+    "ENT-382",
+    "ENT-463",
+    "ENT-464"
    ],
    "kennungen": [],
    "belege": [
@@ -24031,6 +24061,10 @@
     [
      "Bestätigte Nutzerentscheidung S1–S15 (GR1, 01.12.2026)",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
+    ],
+    [
+     "Fachplan P03 mit Gegenreview und Nutzerentscheidungen in §12",
+     "recherche/AVERETH_P03_KAMPFGEOMETRIE_FACHPLAN.md"
     ]
    ]
   },
@@ -24098,20 +24132,25 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Fable-Code-Review, 01.12.2026)",
    "gueltig": "gilt",
-   "grund": "FV6: B – Interaktive zweite Kampflinien-Bedienfläche durch kompakte passive Übersicht ersetzen. Keine zusätzlichen Zielbuttons, keine HP-Dopplung; bestehende Auswahl und Datenmodell erhalten, Zielmarkierung dezent. Bewegung nur bei belegter Positionsänderung; schmale Ansichten berücksichtigen. Keine mechanische Änderung der Geometrie, auch nicht im Solokampf. Ersetzt nur den Darstellungsanteil von ENT-275, mit FV2 gesonderter Präzisierung der Taktik. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe durch diesen Dokumentationscommit.",
+   "grund": "FV6: B – Interaktive zweite Kampflinien-Bedienfläche durch kompakte passive Übersicht ersetzen. Keine zusätzlichen Zielbuttons, keine HP-Dopplung; bestehende Auswahl und Datenmodell erhalten, Zielmarkierung dezent. Bewegung nur bei belegter Positionsänderung; schmale Ansichten berücksichtigen. Keine mechanische Änderung der Geometrie, auch nicht im Solokampf. Ersetzt nur den Darstellungsanteil von ENT-275, mit FV2 gesonderter Präzisierung der Taktik. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe durch diesen Dokumentationscommit. Die passive Übersicht gilt für das bestehende HUD. Für die spätere Bühne hat der Nutzer die direkte Wahl und die alternative Liste über denselben Entwurf bestätigt. P03 liefert dafür den Mechanikvertrag.",
    "aliase": [],
    "seit": "01.12.2026 (Fable-Code-Review)",
    "reaktivierung": "",
    "siehe": [
     "UI-01",
     "UI-04",
-    "ENT-275"
+    "ENT-275",
+    "ENT-463"
    ],
    "kennungen": [],
    "belege": [
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ],
+    [
+     "Nutzerfeedback zur künftigen Bühne",
+     "recherche/AVERETH_UI_UX_LABOR_CODEX/USERFEEDBACK_01.md"
     ]
    ]
   },
@@ -28354,16 +28393,18 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Auftrag „Avereth – Fachplan großer User29-Verbesserungspatch“, 12.12.2026); Beurteilung von P03 durch den Fachplan nach den vom Nutzer festgelegten Kriterien",
    "gueltig": "gilt",
-   "grund": "Der Nutzer wählte P01–P35 für den Fachplan des nächsten großen Patches und ließ P03 nach einer offenen Prüfung aufnehmen, falls der Mehraufwand gegenüber P01/P02/P04–P06 gering oder mittel ist, sonst zurückstellen. Befund des Fachplans: Die Linie selbst ist übertragbar, aber enc.line ist im Produkt zugleich der Schalter für Gruppenlogik (rund 80 Prüfstellen in 14 Dateien); eine Messung in einer Wegwerfkopie mit Linie in jedem Kampf ändert 202 von 2.235 Batch-Fällen (162 mechanisch, 28 Spielerzüge beginnen nicht), und die Übertragung ändert Kampfregeln jedes Solokampfs und den Kampfprompt. Hoher Aufwand mit erheblichem Regressionsrisiko: P03 bleibt zurückgestellt, ENT-307 bleibt in Kraft; geplant werden 34 Punkte. P06 nutzt die bestehende Party-Linie nur für Kämpfe mit Helfer und trennt dort Helferstatus und Gruppenteilnahme. Implementierungsfreigabe bleibt beim Nutzer.",
+   "grund": "Der Nutzer wählte P01–P35 für den Fachplan des nächsten großen Patches und ließ P03 nach einer offenen Prüfung aufnehmen, falls der Mehraufwand gegenüber P01/P02/P04–P06 gering oder mittel ist, sonst zurückstellen. Befund des Fachplans: Die Linie selbst ist übertragbar, aber enc.line ist im Produkt zugleich der Schalter für Gruppenlogik (rund 80 Prüfstellen in 14 Dateien); eine Messung in einer Wegwerfkopie mit Linie in jedem Kampf ändert 202 von 2.235 Batch-Fällen (162 mechanisch, 28 Spielerzüge beginnen nicht), und die Übertragung ändert Kampfregeln jedes Solokampfs und den Kampfprompt. Hoher Aufwand mit erheblichem Regressionsrisiko: P03 bleibt zurückgestellt, ENT-307 bleibt in Kraft; geplant werden 34 Punkte. P06 nutzt die bestehende Party-Linie nur für Kämpfe mit Helfer und trennt dort Helferstatus und Gruppenteilnahme. Implementierungsfreigabe bleibt beim Nutzer. Am 14.12.2026 hat der Nutzer P03 als eigenen Auftrag freigegeben. Die Zurückstellung ist durch ENT-463 und ENT-464 erledigt. Die damalige Abgrenzung des User29-Pakets und S3 bleiben erhalten.",
    "aliase": [],
    "kennungen": [],
    "seit": "12.12.2026 (Nutzerentscheidung im Fachplanauftrag User29; Implementierungsauftrag 13.12.2026: 34 Punkte im Experimentstand .288 umgesetzt, nicht übernommen; P03 weiter zurückgestellt)",
-   "reaktivierung": "P03 nur mit ausdrücklichem Nutzerbeschluss, sinnvoll nach einem Spieltest mit P01/P02/P04–P06, als eigener Patch mit vollständiger Trennung von Geometrie und Gruppenlogik, festgelegten Solo-Flucht- und Randregeln und eigener Replay-Abnahme.",
+   "reaktivierung": "Geometrie und Rückzugsgrenze in .290 entschieden und umgesetzt. Keine Freigabe für Bindung oder Abfangen.",
    "siehe": [
     "ENT-307",
     "ENT-310",
     "ENT-448",
-    "ENT-449"
+    "ENT-449",
+    "ENT-463",
+    "ENT-464"
    ],
    "belege": [
     [
@@ -28373,6 +28414,10 @@
     [
      "Abdeckungsmatrix P01–P35",
      "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#11-abdeckungsmatrix-p01p35"
+    ],
+    [
+     "Fachplan P03 mit Gegenreview und Nutzerentscheidungen in §12",
+     "recherche/AVERETH_P03_KAMPFGEOMETRIE_FACHPLAN.md"
     ]
    ]
   },
@@ -28584,6 +28629,69 @@
     [
      "User30-Korrekturpatch .289, Umsetzung und interne Abnahme",
      "recherche/AVERETH_USER30_KORREKTURPATCH_289_UMSETZUNG_UND_ABNAHME.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-463",
+   "titel": "P03 E1 – Eine Positionslinie für Solo, Party und vorübergehende Kampfhilfe",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (P03, Fachplan §12 und Implementierungsauftrag)",
+   "gueltig": "gilt",
+   "grund": "Ein Platz je Beteiligtem, beliebig viele Figuren je Platz. Jede Bewegung ändert die tatsächlichen Paarabstände. Ziel der Bewegung, gewählte Seite und Angriffsziel sind getrennt. Einzelangriffe bleiben einzeln. Flächen prüfen die zulässigen Betroffenen am Wirkungszeitpunkt. Position allein begründet weder Gruppenzugehörigkeit noch Vergütung, Beute oder XP. Keine neuen Flächenformen oder Balancewerte.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "14.12.2026, umgesetzt ab .290",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-307",
+    "ENT-455",
+    "ENT-464",
+    "ENT-310",
+    "KAMPF-01",
+    "KAMPF-06",
+    "KAMPF-12",
+    "UI-01"
+   ],
+   "belege": [
+    [
+     "Fachplan P03 mit Gegenreview und Nutzerentscheidungen in §12",
+     "recherche/AVERETH_P03_KAMPFGEOMETRIE_FACHPLAN.md"
+    ],
+    [
+     "P03 Umsetzung und Abnahme .290",
+     "recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-464",
+   "titel": "P03 E2 – Relative Rückzugsgrenze ohne feste Startwand",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (P03, Fachplan §12 und Implementierungsauftrag)",
+   "gueltig": "gilt",
+   "grund": "Gewöhnliches Zurückweichen vergrößert den Abstand zu einer zulässigen Referenz mit zuvor weniger als drei Schritten. Jeder der beiden Kampfsprintschritte muss in derselben Richtung zulässig sein. Weitere Paare dürfen mehr als drei Schritte auseinanderliegen. LONG bleibt das oberste Band. Flucht und Verfolgung folgen ihren eigenen Regeln.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "14.12.2026, umgesetzt ab .290",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-463",
+    "ENT-307",
+    "ENT-455",
+    "ENT-370",
+    "ENT-372",
+    "KAMPF-02",
+    "KAMPF-12"
+   ],
+   "belege": [
+    [
+     "Fachplan P03 mit Gegenreview und Nutzerentscheidungen in §12",
+     "recherche/AVERETH_P03_KAMPFGEOMETRIE_FACHPLAN.md"
+    ],
+    [
+     "P03 Umsetzung und Abnahme .290",
+     "recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md"
     ]
    ]
   }

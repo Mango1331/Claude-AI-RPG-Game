@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-11:** 205 Einträge (41 umgesetzt, 72 teilweise, 91 nicht umgesetzt, 1 ungeklärt) · 462 Entscheidungen.
+**Stand 2026-12-14:** 205 Einträge (41 umgesetzt, 72 teilweise, 91 nicht umgesetzt, 1 ungeklärt) · 464 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -572,7 +572,7 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-304](ideenregister/REGISTER.md#ent-304) | Risikoangemessene Contentabnahme | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
 | [ENT-305](ideenregister/REGISTER.md#ent-305) | Erworbene Questvergütung unabhängig vom Austritt erhalten | festgelegt | Nutzer (Fable-Code-Review, 01.12.2026) | gilt |
 | [ENT-306](ideenregister/REGISTER.md#ent-306) | Vereinbarte taktische Führung mit eigener Kampfhandlung kombinierbar | festgelegt | Nutzer (Fable-Code-Review, 01.12.2026) | gilt |
-| [ENT-307](ideenregister/REGISTER.md#ent-307) | Gemeinsame Kampfgeometrie erst nach Klärung der Bewegungsregeln | festgelegt | Nutzer (Fable-Code-Review, 01.12.2026) | gilt |
+| [ENT-307](ideenregister/REGISTER.md#ent-307) | Gemeinsame Kampfgeometrie erst nach Klärung der Bewegungsregeln | festgelegt | Nutzer (Fable-Code-Review, 01.12.2026) | historisch |
 | [ENT-308](ideenregister/REGISTER.md#ent-308) | Flächenangriff: Gegnerziel und räumliches Band unterscheiden | festgelegt | Nutzer (Fable-Code-Review, 01.12.2026) | gilt |
 | [ENT-309](ideenregister/REGISTER.md#ent-309) | Typisierte Bedeutung und belegte Autorität statt wachsender Wortlisten | festgelegt | Nutzer (Fable-Code-Review, 01.12.2026) | gilt |
 | [ENT-310](ideenregister/REGISTER.md#ent-310) | Kompakte passive Kampfpositionsübersicht | festgelegt | Nutzer (Fable-Code-Review, 01.12.2026) | gilt |
@@ -728,6 +728,8 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-460](ideenregister/REGISTER.md#ent-460) | Keine XP-Senkung und kein allgemeiner Rebalance; stattdessen mehr natürlich vorkommende stärkere Gegner | festgelegt | Nutzer (Auftrag „Avereth – User30-Korrekturpatch .289 und Vorbereitung der Architekturfreigabe“, 14.12.2026) | gilt |
 | [ENT-461](ideenregister/REGISTER.md#ent-461) | Nächster persönlicher Usertest: eine neue Kampagne auf dem korrigierten Build .289 | festgelegt | Nutzer (Auftrag „Avereth – User30-Korrekturpatch .289 und Vorbereitung der Architekturfreigabe“, 14.12.2026) | gilt |
 | [ENT-462](ideenregister/REGISTER.md#ent-462) | Temporärer XP-Faktor 1,5 für den persönlichen Test über eine Testeinstellung (Standard 1,0); keine Balanceänderung | festgelegt | Nutzer (Auftrag „Avereth – User30-Korrekturpatch .289 und Vorbereitung der Architekturfreigabe“, 14.12.2026) | gilt |
+| [ENT-463](ideenregister/REGISTER.md#ent-463) | P03 E1 – Eine Positionslinie für Solo, Party und vorübergehende Kampfhilfe | festgelegt | Nutzer (P03, Fachplan §12 und Implementierungsauftrag) | gilt |
+| [ENT-464](ideenregister/REGISTER.md#ent-464) | P03 E2 – Relative Rückzugsgrenze ohne feste Startwand | festgelegt | Nutzer (P03, Fachplan §12 und Implementierungsauftrag) | gilt |
 
 ## Historische Quellen
 

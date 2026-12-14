@@ -12,6 +12,7 @@ export function syncSpectator(enc, id, band, left=false) {
     const line=enc?.line;
     if (!line || id==='pc' || enc.combatants[id]) return;
     if (left) { delete line.x[id]; return; }
+    if (!bands.includes(band)) return;
     if (Number.isFinite(line.x[id]) && (!band || lineBand(line,'pc',id)===band)) return;
     line.x[id]=line.x.pc+(line.x[id]<line.x.pc?-1:1)*bandSteps(band);
 }
@@ -21,8 +22,13 @@ export function startLine(s,enc,members) {
     const line = {x:{pc:0}};
     const ids = [...new Set([...s.scene.present,...Object.keys(enc.combatants)])].filter(id=>id!=='pc');
     const member = id => members.find(m=>m.who===id);
-    // everyone else on the far side at the band the scene gives them (as before)
-    for (const id of ids) if (!member(id) && (enc.combatants[id] || ['npc','creature'].includes(s.entities?.[id]?.kind))) line.x[id] = bandSteps(s.scene.positions[id]?.band);
+    // A combatant without a band starts at MEDIUM. Bystanders need a known position:
+    // neither an unlocated person nor an old body acquires a range by standing in scene.present.
+    for(const id of ids) {
+        const entity=s.entities?.[id], band=s.scene.positions[id]?.band;
+        const placed=['npc','creature'].includes(entity?.kind) && !['dead','expired'].includes(entity.status) && bands.includes(band);
+        if(!member(id) && (enc.combatants[id] || placed)) line.x[id]=bandSteps(band);
+    }
     const foes = ids.filter(id=>visibleToPc(s,id) && !member(id) && enc.combatants[id]?.side==='hostile').map(id=>line.x[id]);
     for (const id of ids) if (member(id)) line.x[id] = memberX(0, s.scene.positions[id]?.band, member(id).formation, foes);
     return line;

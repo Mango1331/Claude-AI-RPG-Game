@@ -130,7 +130,7 @@ export function lowerActionSelection(selection,state,content) {
  */
 function firstUp(state,enc) {
     const pc=enc?.combatants?.pc;
-    if(state.encounter || !pc)return {};
+    if(state.encounter || !pc || enc.ambush)return {};
     const ahead=Object.values(enc.combatants).filter(c=>c.id!=='pc' && visibleToPc(state,c.id) && c.side==='hostile' && (c.fixed?.init ?? 0)>=(pc.fixed?.init ?? 0)).map(c=>c.id);
     return ahead.length?{ahead}:{};
 }

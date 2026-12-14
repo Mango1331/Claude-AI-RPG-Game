@@ -233,6 +233,7 @@ export function areaCaught(state, { move = null, moveTarget = null, direction, a
     if(anchor || state.encounter?.line) {
         const line=impactLine(state,{move,moveTarget,direction,anchor});
         if(line) {
+            if(target && !Number.isFinite(line.x[target])) return [];
             const wanted=target ? lineBand(line,'pc',target) : band;
             return (state.scene?.present || []).filter(id=>id!=='pc' && !state.encounter?.combatants?.[id] &&
                 state.entities?.[id]?.status!=='dead' && Number.isFinite(line.x[id]) &&

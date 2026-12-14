@@ -283,8 +283,8 @@ async function inFight(h) {
     const { page, base, calls, idle, purposesSince, setReplies, checks, notes } = h;
     // S2: the draft offers both sprints on the line; "Sprint weg" is his whole turn of two steps, no planner call
     const offered = await page.evaluate(() => [...document.querySelectorAll('[data-avereth-action^="sprint:"]')].map((b) => ({ key: b.dataset.averethAction, label: b.textContent.trim() })));
-    const before = await page.evaluate(async (base) => { const { foldChat } = await import(base + 'src/host.js'); const e = foldChat(SillyTavern.getContext().chat).state.encounter; return e?.line ? { pc: e.line.x.pc, lo: e.line.lo } : null; }, base);
-    // User29 P01 (Fachplan §9.3 item 2): a step closer needs no target; the draft is ready to send without one, taken back unsent
+    const before = await page.evaluate(async (base) => { const { foldChat } = await import(base + 'src/host.js'); const e = foldChat(SillyTavern.getContext().chat).state.encounter; return e?.line ? { pc: e.line.x.pc, contacts: e.order.filter(id=>e.combatants[id].side==='hostile' && e.line.x[id]===e.line.x.pc) } : null; }, base);
+    // P03: already in contact. Refuse a zero step, then check an actual targetless step without sending it.
     const n0 = calls.length, step = page.locator('[data-avereth-action="move:closer"]').first();
     let stepDraft = null;
     if (await step.count()) {
@@ -292,6 +292,13 @@ async function inFight(h) {
         await page.waitForTimeout(200);
         stepDraft = await page.evaluate(() => ({ ready: !document.querySelector('#avereth-action-send-row')?.hidden && !document.querySelector('#avereth-action-send')?.disabled,
             chip: document.querySelector('#avereth-action-chip [role=status]')?.textContent.replace(/\s+/g, ' ').trim() || '' }));
+        checks.p03Contact=!!before?.contacts.length && !stepDraft.ready && stepDraft.chip.includes('Already ENGAGED');
+        notes.contact=stepDraft;
+        await page.locator('#avereth-action-clear').click();
+        await page.locator('[data-avereth-action="move:away"]').first().click();
+        await page.waitForTimeout(200);
+        stepDraft=await page.evaluate(()=>({ready:!document.querySelector('#avereth-action-send-row').hidden && !document.querySelector('#avereth-action-send').disabled,
+            chip:document.querySelector('#avereth-action-chip [role=status]').textContent.trim()}));
         await page.locator('#avereth-action-clear').click();
         await page.waitForTimeout(150);
     }
@@ -310,12 +317,12 @@ async function inFight(h) {
         const f = foldChat(c.chat), u = c.chat.findLast((m) => m.is_user);
         const enc = messageEvents(u).filter((e) => /^encounter\.(started|updated|ended)$/.test(e.t)).map((e) => e.d.encounter || e.d).filter((e) => e.log).at(-1); // the last with its log (the fight may end in this turn)
         const mine = (enc?.log || []).filter((r) => r.actor === 'pc').at(-1) || null;
-        return { mine: mine && { kind: mine.kind, dir: mine.dir, from: mine.from, to: mine.to, strikes: (mine.strikes || []).length }, errors: (f.errors || []).length, failures: (f.failures || []).length,
+        return { mine: mine && { kind: mine.kind, dir: mine.dir, from: mine.from, via: mine.via, to: mine.to, strikes: (mine.strikes || []).length }, errors: (f.errors || []).length, failures: (f.failures || []).length,
             pc: f.state.encounter?.line?.x?.pc ?? null, verify: globalThis.averethProjection?.verify?.() ?? null, mes: u?.mes || null };
     }, base);
     notes.sprint = { offered, before, after, calls: purposesSince(n) };
     checks.s2SprintOffered = ['sprint:closer', 'sprint:away'].every((k) => offered.some((o) => o.key === k));
-    checks.s2SprintThroughPanel = after.mine?.kind === 'sprint' && after.mine.dir === 'away' && Math.abs(after.mine.to - after.mine.from) === 2 && after.mine.strikes === 0
+    checks.s2SprintThroughPanel = after.mine?.kind === 'sprint' && after.mine.dir === 'away' && Math.abs(after.mine.to - after.mine.from) === 2 && 2*after.mine.via===after.mine.from+after.mine.to && after.mine.strikes === 0
         && after.errors === 0 && after.failures === 0 && after.verify === true;
     checks.s2SprintNoPlannerCall = !notes.sprint.calls.includes('plan') && notes.sprint.calls.includes('narrator') && notes.sprint.calls.includes('extract');
 }

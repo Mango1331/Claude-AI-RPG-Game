@@ -586,7 +586,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         if(check.preview?.steps?.length)label+=' · '+check.preview.steps.map(x=>`${actionLabel(state(),content(),x.id)} ${x.from} → ${x.to}`).join(', ');
         if(selection.kind==='phase') {
             const m=minorChoices().find(o=>o.key===minor.value);
-            const second=m.label+(m.dir==='closer' && !main.target?' → '+actionLabel(state(),content(),choice.target):'');
+            const step=selection.steps[choice.minorFirst?0:1];
+            const second=m.label+(step.target?' · '+actionLabel(state(),content(),step.target):step.direction==='left'?' ←':step.direction==='right'?' →':'');
             if (check.preview.band && main.band && check.preview.band!==main.band) label+=' · Angriffsband '+check.preview.band;
             label=choice.minorFirst?second+' → '+label:label+' → '+second;
             if(check.preview.costs.length) label+=' · '+check.preview.costs.map(c=>c.amount+' '+c.resource.toUpperCase()).join(' + ');

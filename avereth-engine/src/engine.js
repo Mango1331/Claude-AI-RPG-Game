@@ -2,7 +2,6 @@ import { sharedFight, hasPartner } from './combat_roles.js';
 import { defeatTally } from './v4/guild.js';
 import { recordWork } from './party_rewards.js';
 import { following, membersOf, partyDecision } from './party.js';
-import { reachOnly } from './combat.js';
 import { canFight, lineBand } from './party_line.js';
 // Engine facade — the whole API a host (SillyTavern extension, tests, CLI) needs:
 //
@@ -26,7 +25,7 @@ import { testXpFactor } from './progression.js';
 import { scaleCreature, chooseCreatureLevel, humanSheet } from './npcgen.js';
 import { allyAssets, allyReceiptEvents, checkTerms, describeTerms, negotiators, surrenderAssets } from './v4/surrender.js';
 import { surrenderTransfers, SurrenderTransferError } from './v4/commands.js';
-import { characterCombatant, initEncounter, addCombatant, runCombat, endEncounterEvents, terminal, joinHelper, helperTurns, helperStandsDown } from './combat.js';
+import { reachOnly, characterCombatant, initEncounter, addCombatant, runCombat, endEncounterEvents, terminal, joinHelper, helperTurns, helperStandsDown } from './combat.js';
 import { joinableHelpers } from './v4/fight_help.js';
 import { parseIntent } from './intent.js';
 import { runCommands, creationPanel } from './commands.js';
@@ -843,10 +842,16 @@ function combatTurn(s, content, dice, emit, { trigger = null, pcAction: declared
     if (thrown) usedUp(s, content, emit, thrown);
     // Even a two-step pass can end at the same band on the opposite side.
     if (enc.line) for (const id of s.scene.present) {
-        if (enc.combatants[id] || !Object.hasOwn(enc.line.x,id)) continue;
+        if (enc.combatants[id] || !Object.hasOwn(enc.line.x,id) || ['dead','expired'].includes(s.entities[id]?.status)) continue;
         const band=lineBand(enc.line,'pc',id), known=s.scene.positions[id];
         if (known?.band!==band && (known?.band || res.records.some(r=>r.actor==='pc' && (r.move || r.from!==undefined))))
             emit({t:'scene.position',d:{id,band,cover:known?.cover || 'none'}});
+    }
+    // Historical replay inputs without a line retain their own scene-step projection.
+    if(c && !enc.line) for(const r of res.records) {
+        if(r.actor!=='pc' || r.kind!=='move')continue;
+        for(const x of approachedBy(s,{move:r.dir,moveTarget:r.focus??null}))
+            emit({t:'scene.position',d:{id:x.id,band:x.to,cover:s.scene.positions[x.id]?.cover||'none'}});
     }
     if (enc.log.length > 20) enc.log = enc.log.slice(-20);
     // the Turns resolved when the reply opened the fight come first for the narrator; the panel showed them already

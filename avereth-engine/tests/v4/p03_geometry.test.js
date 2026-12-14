@@ -164,3 +164,60 @@ test('P03 G19: planner side, fixed reference and rejected contradictions',()=>{
     assert.ok(parse().errors.length);
     assert.equal(check(s,{id:'m',kind:'move',target:A,dir:'closer',direction:'right'}).ok,false);
 });
+import {applyEvent} from '../../src/state.js';
+import {npcTemplate} from '../../src/content.js';
+import {humanSheet} from '../../src/npcgen.js';
+import {joinHelper} from '../../src/combat.js';
+function withHild(s,band='SHORT') {
+    const id='npc.hild';
+    const sheet=humanSheet(npcTemplate(content,2,'guard'),{class:'warrior'},content);
+    for(const ev of [
+        {t:'entity.created',d:{entity:{id,kind:'npc',name:'Hild',status:'alive',location:s.scene.location,at:s.scene.at,template:'guard',sheet}}},
+        {t:'scene.entered',d:{id,band,cover:'none'}},
+        {t:'scene.awareness',d:{id,level:'aware'}},
+        {t:'helper.agreement',d:{who:id,phase:'accepted',via:'agreement',at:s.scene.at,turn:s.turn,quote:'Hild, help me!'}}
+    ]) applyEvent(s,ev);
+    return s;
+}
+test('P03 G13/G14: an agreement and an actual melee intervention name the same foe',()=>{
+    for(const deed of [true,false]){
+        const s=withHild(at(u29,97));
+        const e=initEncounter(s,content,null,{actor:'pc',target:A},[{id:A,side:'hostile'}],'trial',
+            {c:true,preview:true,helpers:[{id:'npc.hild',foe:A,via:'stance',deed}]});
+        assert.equal(e.line.x['npc.hild'],deed?1:-1);
+        assert.equal(e.participation['npc.hild'],undefined);
+    }
+});
+test('P03 G18/G20: Dole and Hild, a left-hand Wave, round 3 after reload, undo the entry',()=>{
+    const base=field(),s=withHild(structuredClone(base),'MEDIUM');
+    const e=s.encounter;
+    joinHelper(e,s,content,{id:'npc.hild',via:'agreement'},{c:true});
+    e.line.x['npc.dole']=-1;
+    projectBands(e);
+    const sel={id:'p',kind:'phase',steps:[
+        {id:'m',kind:'move',dir:'closer',target:A},
+        {...wave,target:A,band:'ENGAGED',aim:'band'}]};
+    const v=check(s,sel);
+    assert.deepEqual(v.preview.targets,[A]);
+    const r=turn(s,v.mapped.intent), after=r.state.encounter;
+    assert.equal(after.round,3);
+    assert.equal(after.current,'pc');
+    assert.equal(after.combatants[B].current.hp,5);
+    assert.ok(r.outcome.records.some(x=>x.kind==='sprint' && x.actor==='npc.hild'));
+    const loaded=JSON.parse(JSON.stringify(s));
+    for(const ev of JSON.parse(JSON.stringify(r.events)))applyEvent(loaded,ev);
+    assert.deepEqual(loaded,r.state);
+    const next={kind:'attack',target:B,skill:wave.skill};
+    assert.deepEqual(turn(loaded,next).state,turn(r.state,next).state);
+    assert.ok(!base.encounter.helpers && !base.entities['npc.hild']);
+});
+test('P03 G10/G13: an old body and an unlocated spectator do not gain scene positions',()=>{
+    const s=at(u29,97);
+    s.entities[B].status='dead';
+    const id='npc.unknown';
+    s.scene.present.push(id);
+    s.entities[id]={id,kind:'npc',status:'alive'};
+    const e=initEncounter(s,content,null,{actor:'pc',target:A},[{id:A,side:'hostile'}],'trial',{c:true,preview:true});
+    assert.ok(!(id in e.line.x) && !(B in e.line.x));
+    assert.deepEqual(e.line.x[A],1);
+});

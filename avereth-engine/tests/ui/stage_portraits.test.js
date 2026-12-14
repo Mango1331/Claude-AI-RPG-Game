@@ -22,6 +22,7 @@ test('Only public, identity-bound episodes affect desk art. Active history is re
     const frame=()=>motifIndex(portrait(s,chat,clerk));
     Object.assign(s.entities[id], {name:'ZZWoman',known_name:'',role:'merchant',sheet:{gender:'male'}});
     assert.equal(frame(),18);
+    assert.equal(motifIndex(portrait(s,[narration('The clerk set down her pen and looked his way.',true)],clerk)),16);
     chat.push(narration('The clerk brings her ledger. She points.'));
     assert.equal(frame(),16);
     chat.push(narration('A clerk lifts his head. He speaks.'));

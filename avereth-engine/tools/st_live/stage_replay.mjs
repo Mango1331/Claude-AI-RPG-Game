@@ -120,7 +120,8 @@ async function prepare(n) {
                 const levels=Array.from(reward.querySelectorAll('.avr-route strong'),el=>Number(el.textContent.match(/\d+/)[0]));
                 const gift=reward.querySelector('.avr-gem')?.textContent || '';
                 const gold=reward.querySelector('.avr-numbers')?.innerText.includes('+160 Gold') || false;
-                return {start,end:Date.now(),cues,phases,battleMs,visibleHits,xp,levels,gift,gold};
+                const rendered=overlay.querySelector('.ac-results')?.dataset.battle;
+                return {start,end:Date.now(),cues,phases,battleMs,rendered,visibleHits,xp,levels,gift,gold};
             } finally {probe.disconnect();}
         }
     };
@@ -161,7 +162,10 @@ export function replay(file,numbers=Object.keys(cases).map(Number),modes=['flash
                         const [before,after,xp]=cases[n];
                         assert.equal(capture.xp,xp?'+'+xp+' XP':'');
                         assert.deepEqual(capture.levels,Array.from({length:after[2]-before[2]},(_,i)=>before[2]+1+i));
-                        if(n!==61)assert.ok(capture.cues.spell && capture.cues.hit,'Missing visible spell or hit phase');
+                        if(n!==61){
+                            assert.equal(capture.rendered,mode);
+                            assert.ok(capture.cues.spell && capture.cues.hit,'Missing visible spell or hit phase');
+                        }
                         assert.deepEqual(capture.visibleHits,targets[1].map(([,value])=>value),'Rendered HP at impact');
                         if(n===57)assert.match(capture.gift,/fine F-Rank staff.*MATK \+14.*140 Gold/);
                         if(n===61) {
@@ -173,9 +177,15 @@ export function replay(file,numbers=Object.keys(cases).map(Number),modes=['flash
                             await page.locator('.avs-sheet').screenshot({path:path.join(out,'M61-preview.jpg'),quality:92});
                             await page.keyboard.press('Escape');
                         }
+                    } catch(error) {
+                        // Keep comparing independent variants even on a visual
+                        // regression. The failed check still fails runPlaytest.
+                        if(!details[key] || !(error instanceof assert.AssertionError))throw error;
+                        details[key].failure=error.message;
+                        console.error(key,error.message);
                     } finally {await scene.evaluate(v=>v.dispose());}
                     const post=await status();
-                    check[key]=pre.revision===post.revision && pre.events===post.events && !post.errors;
+                    check[key]=!details[key].failure && pre.revision===post.revision && pre.events===post.events && !post.errors;
                 }
                 await scene.dispose();
             }
@@ -184,5 +194,5 @@ export function replay(file,numbers=Object.keys(cases).map(Number),modes=['flash
     };
 }
 
-if(import.meta.url===pathToFileURL(process.argv[1]).href)
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href)
     await runPlaytest(replay(process.argv[2],process.argv[3]?.split(',').map(Number),process.argv[4]?.split(',')));

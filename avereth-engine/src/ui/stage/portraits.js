@@ -26,6 +26,8 @@ function deskCostume(chat, id, first) {
                 episode.about?.length === 1 && episode.about[0] === id;
         })) continue;
         const text = story(m);
+        const possessive = /\b(?:the |a )(?:guild )?(?:clerk|registrar)\s+(?:set down|put down|picked up|raised|lifted|lowered|nodded|bowed|shook|dipped|closed|opened)\s+(her|his)\s+(?:head|hand|ledger|book|quill|pen|eyes|voice)\b/i.exec(text);
+        if (possessive) return /^her$/i.test(possessive[1]) ? 'woman' : 'man';
         const sentence = /\b(?:the |a )(?:guild )?(?:clerk|registrar)\b([^.!?]{0,160})[.!?]\s*(she|he)\b/i.exec(text);
         if (!sentence) continue;
         const [,subject,pronoun] = sentence;

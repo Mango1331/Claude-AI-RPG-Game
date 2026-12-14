@@ -192,3 +192,22 @@ body.avs-active #avereth-statusbar:not(:has(.av-payments)){display:none}
     right:calc(var(--avs-read) + 10px);left:10px;box-shadow:0 12px 50px #000b
   }
 }
+
+.avs-troupe button[aria-expanded=true]>span{filter:drop-shadow(0 0 12px #f4c76799)}
+.avs-troupe button[aria-expanded=true]>strong{background:#533c22;border-color:#f1ce7c}
+.avs-interact{
+ position:absolute;z-index:2;display:grid;min-width:min(204px,96%);max-width:96%;max-height:calc(100% - 12px);
+ overflow:auto;padding:6px;border:1px solid #d5bb78;border-radius:8px;
+ background:linear-gradient(125deg,#20353a,#0d181ef7);box-shadow:0 12px 35px #000b,inset 0 0 0 3px #122126;
+}
+.avs-interact strong{font:600 16px AvDisplay,serif;text-align:center;padding:5px 8px 8px;color:#ffdea3;overflow-wrap:anywhere}
+.avs-interact button,.avs-doors button{display:flex;align-items:center;text-align:left;gap:8px}
+.avs-interact button{background:transparent;border-radius:0;border:0;border-top:1px solid #8e81504d;min-height:36px}
+.avs-interact svg,.avs-doors svg{flex:none;color:#ecc983}
+.avs-doors{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin:6px}
+.avs-doors button{max-width:min(290px,100%);background:linear-gradient(140deg,#382c20f5,#201d17ed);border-color:#b29458;color:#ffdf9a}
+.avs-doors small{display:block;color:#ede0c9;font:12px/1.3 AvText,sans-serif}
+.avs-doors button span,.avs-doors small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+@container field (max-width:760px){.avs-doors{gap:4px;margin:2px}.avs-doors button{padding:4px 7px;font-size:12px}.avs-doors small{max-width:195px}}
+/* Options and Close should never share an accidental double click. */
+.avs-sheet[data-book=options]{top:calc(var(--avs-y) + 4px)}

@@ -39,6 +39,28 @@ const only = process.argv[2] ? process.argv[2].split(',') : null;
     await p.waitForTimeout(400); await S('t_kampf_nach');
     return { targets, prev: prev.replace(/\n+/g, ' | ').slice(0, 300), mode: await ev(() => AV.state.mode), recorded: await ev(() => AV.last.recorded), phases: await ev(() => AV.last.phases), recs: await ev(() => AV.last.outcome?.records.length), hp: await ev(() => AV.view.status.hp) };
   };
+  // Haupt- und Nebenaktion in einem Zug (Kanon §5): Angriff plus Ausweichen bzw. Schritt, Engine prüft die Phase
+  T.neben = async () => {
+    await open('goblins_r2');
+    await p.keyboard.press('1'); await p.waitForTimeout(150);
+    await p.click('#figures [data-cf="mon.cregoblin_band_ford_1"]'); await p.waitForTimeout(150);
+    const choices = await ev(() => AV.Kampf.minorChoices().map((a) => a.key));
+    const res = {};
+    for (const key of choices) {
+      await ev((k) => AV.Kampf.pickMinor(k), key);
+      res[key] = await ev(() => ({ ok: AV.Kampf.check()?.ok, why: AV.Kampf.check()?.why, text: AV.Kampf.text() }));
+    }
+    const side = choices.find((k) => k.startsWith('sidestep')) || choices[0];
+    await ev((k) => AV.Kampf.pickMinor(k), side); await p.click('#kfirst'); await p.waitForTimeout(100);
+    const first = await ev(() => ({ ok: AV.Kampf.check()?.ok, text: AV.Kampf.text() }));
+    await S('t_neben');
+    if (!choices.length || !Object.values(res).some((r) => r.ok)) throw new Error('keine gültige Nebenaktion: ' + JSON.stringify(res));
+    await p.click('#kexec');
+    await p.waitForFunction(() => !AV.Kampf.playing, null, { timeout: 30000 }); await p.waitForTimeout(300);
+    const recs = await ev(() => (AV.last.outcome?.records || []).filter((r) => r.actor === 'pc').map((r) => r.kind + (r.skill_name ? ':' + r.skill_name : '')));
+    if (!recs.some((k) => k.startsWith('sidestep') || k.startsWith('move'))) throw new Error('Nebenaktion nicht gebucht: ' + recs.join(','));
+    return { choices, res, first, recs, recorded: await ev(() => AV.last.recorded) };
+  };
   T.flaeche = async () => {
     await open('goblins_r2');
     await p.keyboard.press('3'); await p.waitForTimeout(150);
@@ -63,7 +85,10 @@ const only = process.argv[2] ? process.argv[2].split(',') : null;
     await p.dblclick('#figures [data-cf="mon.old_crown_catacombs_c1_l1_e3"]');
     await p.waitForFunction(() => !AV.Kampf.playing, null, { timeout: 30000 }); await p.waitForTimeout(500);
     await S('t_boss_nach');
-    return { recorded: await ev(() => AV.last.recorded), mode: await ev(() => AV.state.mode), banner: await ev(() => document.querySelector('.victory')?.innerText.replace(/\n/g, ' ').slice(0, 160)) };
+    // Kein Pflichtklick nach dem Sieg (Kanon §10): Szene sofort zurück, das Banner fängt keine Klicks ab
+    const uiMode = await ev(() => AV.ui.mode), blocks = await ev(() => getComputedStyle(document.querySelector('.victory')).pointerEvents !== 'none');
+    if (uiMode !== 'szene' || blocks) throw new Error(`Siegkarte verlangt einen Klick (Modus ${uiMode}, blockiert ${blocks})`);
+    return { recorded: await ev(() => AV.last.recorded), mode: await ev(() => AV.state.mode), uiMode, banner: await ev(() => document.querySelector('.victory')?.innerText.replace(/\n/g, ' ').slice(0, 160)) };
   };
   T.handel = async () => {
     await open('gasthaus');

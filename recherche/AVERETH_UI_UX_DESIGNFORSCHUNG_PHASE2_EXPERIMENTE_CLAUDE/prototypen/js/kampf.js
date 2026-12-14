@@ -41,8 +41,8 @@
     AV.setMode('kampf');
     if (target) AV.toast('Kampfvorbereitung: Wähle eine Fähigkeit (1–3) und dann das Ziel. Erst „Ausführen“ bucht den Zug.');
   };
-  K.clear = function () { if (K.sel) { K.sel = null; AV.render(); } };
-  K.leave = function () { K.sel = null; K.pre = false; AV.setMode('szene'); };
+  K.clear = function () { if (K.sel) { K.sel = null; K.minor = null; AV.render(); } };
+  K.leave = function () { K.sel = null; K.minor = null; K.pre = false; AV.setMode('szene'); };
 
   // ------------------------------------------------------------------ Auswahl
   K.pickSkill = function (id) {
@@ -77,19 +77,35 @@
     // die Wahl genau so, wie availableActions sie anbietet (Objekt, Richtung …), ohne die Anzeigefelder
     const { key: _k, label: _l, needsTarget: _n, optionalTarget: _o, area: _a, anyArea: _y, ...rest } = a;
     // Flucht und gemeinsamer Rückzug sind zwei Engine-Aktionen (flee / flee:group); die Bühne übernimmt genau die gewählte (ENT-372).
-    K.sel = { ...rest };
+    K.sel = { ...rest }; K.minor = null;
     AV.render();
   };
+  // Haupt- und Nebenaktion in einem Zug (Kanon §5, HUD: action_composer.js compose). Neben einer Hauptaktion (Angriff) darf
+  // Alaric einen Schritt oder ein Ausweichen setzen, davor oder danach. Die Engine prüft das Paar als eine Phase.
+  // Nicht gebaut: Nebenaktions-Fähigkeiten (Reposition-Skills) und die eigene Schrittrichtung neben einem Flächenangriff.
+  const MINOR = ['sidestep', 'move'];
+  K.minorChoices = function (d = K.data()) { return K.sel?.kind === 'attack' ? d.actions.filter((a) => MINOR.includes(a.kind)) : []; };
+  K.pickMinor = function (key) {
+    if (K.playing) return;
+    K.minor = key ? { key, first: !!K.minor?.first } : null;
+    AV.render();
+  };
+  K.minorFirst = function () { if (K.minor) { K.minor.first = !K.minor.first; AV.render(); } };
   const selection = () => {
     if (!K.sel) return null;
     const { area, ...s } = K.sel;
     if (s.kind === 'attack' && !area) { delete s.band; delete s.aim; }
-    return s;
+    const m = K.minor && K.minorChoices().find((a) => a.key === K.minor.key);
+    if (!m || s.kind !== 'attack') return s;
+    const step = { kind: m.kind, id: 'neben', ...(m.kind === 'move' ? { dir: m.dir || 'away', target: m.dir === 'closer' ? (area ? null : s.target || null) : null } : {}) };
+    const main = { ...s, id: 'haupt' };
+    return { kind: 'phase', steps: K.minor.first ? [step, main] : [main, step] };
   };
+  const mainOf = (s) => (s?.kind === 'phase' ? s.steps.find((x) => !MINOR.includes(x.kind)) : s);
   K.check = function () {
     const s = selection();
     if (!s) return null;
-    if (s.kind === 'attack' && !s.target) return { ok: false, why: 'Ziel fehlt' };
+    if (mainOf(s).kind === 'attack' && !mainOf(s).target) return { ok: false, why: 'Ziel fehlt' };
     return AV.boot.V.checkSelection(AV.state, s);
   };
   K.text = function () { const s = selection(); try { return s ? AV.boot.E.naturalText(s, AV.state, AV.boot.content) : ''; } catch { return ''; } };
@@ -99,11 +115,14 @@
     const byBand = {};
     figs.forEach((f) => (byBand[f.band || 'MEDIUM'] ||= []).push(f));
     const pos = {};
-    // Gleichstand im selben Band: in die Tiefe staffeln (vordere/hintere Reihe), nicht entlang der Distanzachse.
-    // Die x-Achse bleibt Distanz; die hintere Reihe steht höher, kleiner und trägt ihr Namensschild oben (Jury-Befund zu Bild 04).
+    // Gleichstand im selben Band: in die Tiefe staffeln (vordere/hintere Reihe). Die hintere Reihe steht höher, kleiner und
+    // trägt ihr Namensschild oben (Jury-Befund zu Bild 04). Seitlich rücken die Figuren nur so weit auseinander, dass sie
+    // innerhalb ihrer Bandzelle bleiben (±7,5 von 20 Punkten): Im Solokampf kennt die Engine keine Lage innerhalb eines
+    // Bands und keine Paarabstände (ENT-307, ENT-455). Die x-Achse bleibt reine Bandanzeige.
     for (const [band, list] of Object.entries(byBand)) list.forEach((f, i) => {
       const row = i % 2, col = Math.floor(i / 2), cols = Math.ceil(list.length / 2);
-      const dx = (col - (cols - 1) / 2) * 11 + (row ? 5.5 : 0);
+      const step = Math.min(11, 7.5 / ((cols - 1) / 2 + 0.25));
+      const dx = (col - (cols - 1) / 2) * step + (list.length > 1 ? (row ? step / 4 : -step / 4) : 0);
       pos[f.id] = { x: AV.ax((X[band] ?? 70) + dx), y: 12 + row * 14, back: row === 1, first: i === 0 };
     });
     return pos;
@@ -139,7 +158,7 @@
       `<div class="cell ${reach.has(b) ? 'reach' : ''} ${K.sel?.aim === 'band' && K.sel.band === b ? 'pcx' : ''}" data-band="${b}" style="${K.sel?.area && reach.has(b) ? 'cursor:pointer' : ''}">${BAND_DE[b]}${K.sel?.area && reach.has(b) ? ' · Fläche hier' : ''}</div>`).join('');
     $$('#lane [data-band]').forEach((c) => c.onclick = () => K.pickBand(c.dataset.band));
     $('#combatbar').innerHTML = d.pre ? `<span class="h">Kampfvorbereitung</span><span class="faint" style="font-size:11px">Initiative erst nach dem ersten Zug</span><button class="btn small" id="kleave">Zurück zur Szene</button>`
-      : `<span class="h">Runde ${d.round}</span><div class="init">${d.order.map((o) => `<span class="ini ${o.current ? 'cur' : ''} ${o.id !== 'pc' ? 'hostile' : ''}">${esc(o.label)}</span>`).join('›')}</div>`;
+      : `<span class="h">Runde ${d.round}</span><div class="init">${d.order.map((o) => `<span class="ini ${o.current ? 'cur' : ''} ${d.figures.find((f) => f.id === o.id)?.side === 'hostile' ? 'hostile' : ''}">${esc(o.label)}</span>`).join('›')}</div>`;
     $('#kleave') && ($('#kleave').onclick = K.leave);
   };
   const pct = (v, m) => (m ? Math.max(0, Math.min(100, (v / m) * 100)) : 0);
@@ -156,6 +175,9 @@
           ${K.sel.target ? ` → ${esc(label(K.sel.target))}` : ''}${K.sel.aim === 'band' ? ` (Band ${esc(BAND_DE[K.sel.band])})` : ''}</div>
         ${chk ? (chk.ok ? `<div class="good" style="font-size:12px">✓ Engine: zulässig${chk.preview?.cost ? ` · ${chk.preview.cost} ${(d.skills.find((k) => k.id === K.sel.skill)?.cost?.resource || 'mp').toUpperCase()}` : ''}${chk.targets?.length ? ` · trifft ${chk.targets.map(label).map(esc).join(', ')}` : ''}${chk.preview?.moved ? ` · bewegt ${chk.preview.moved} Band` : ''}</div>`
           : `<div class="why">✗ ${esc(chk.why || 'nicht zulässig')}</div>`) : ''}
+        ${K.minorChoices(d).length ? `<div class="chips minor" style="margin:4px 0;align-items:center"><span class="faint" style="font-size:11px">Nebenaktion</span>
+          <button class="btn small ${!K.minor ? 'on' : ''}" data-minor="">keine</button>${K.minorChoices(d).map((a) => `<button class="btn small ${K.minor?.key === a.key ? 'on' : ''}" data-minor="${esc(a.key)}" title="${esc(a.label)}">${esc(a.label.split(' (')[0])}</button>`).join('')}
+          ${K.minor ? `<button class="btn small" id="kfirst" title="Reihenfolge im Zug">${K.minor.first ? 'zuerst ↺' : 'danach ↻'}</button>` : ''}</div>` : ''}
         <div class="said" style="font-size:12.5px;margin:4px 0">„${esc(K.text())}“</div>
         <div class="chips"><button class="btn primary small" id="kexec" ${chk?.ok ? '' : 'disabled'}>Ausführen <span class="kbd">Enter</span></button><button class="btn small" id="kdraft">✎ als Text</button><button class="btn small ghost" id="kcancel">Abbrechen <span class="kbd">Esc</span></button></div>`;
     return `<div class="pane"><div class="h">${d.pre ? 'Kampf beginnen' : `Runde ${d.round}`} <span class="src engine">Engine</span></div>
@@ -196,6 +218,8 @@
     $('#kexec') && ($('#kexec').onclick = K.execute);
     $('#kdraft') && ($('#kdraft').onclick = () => AV.draft(K.text()));
     $('#kcancel') && ($('#kcancel').onclick = K.clear);
+    $$('[data-minor]').forEach((b) => b.onclick = () => K.pickMinor(b.dataset.minor));
+    $('#kfirst') && ($('#kfirst').onclick = K.minorFirst);
     $('#kreplay') && ($('#kreplay').onclick = () => K.replay());
   };
   AV.hooks.mode.push(() => { if (AV.ui.mode === 'kampf') K.bindHotbar(); });
@@ -210,7 +234,7 @@
     K.playing = true;
     const wasDead = !!AV.view.status?.dead;
     const r = await AV.act({ selection: sel, text, label: text });
-    K.sel = null;
+    K.sel = null; K.minor = null;
     if (!r?.booked && !AV.last?.outcome) { K.playing = false; K.snap = null; AV.render(); return; }
     await K.play(AV.last.outcome);
     K.playing = false; K.snap = null; K.pre = false;
@@ -317,10 +341,18 @@
     if (AV.state.mode === 'combat' || AV.ui.mode !== 'kampf') return;
     const won = (AV.last?.outcome?.records || []).some((r) => r.strikes.some((t) => t.defeated));
     const chips = AV.turnChips(AV.last?.turn);
-    const v = h(`<div class="victory"><div class="big">${won ? 'SIEG' : 'KAMPF VORBEI'}</div><div class="turncard" style="justify-content:center;border:0;margin:8px 0">${chips}</div>
-      <div class="chips" style="justify-content:center">${(AV.view.growth?.free || 0) > 0 ? '<button class="btn primary" id="vlevel">✦ Aufstieg verteilen</button>' : ''}<button class="btn" id="vgo">Weiter</button></div></div>`);
+    // Kein Pflichtklick (Kanon §10, Prüfbefund zu ENT-29): Die Szene kehrt sofort zurück und ist bedienbar. Das Ergebnis
+    // bleibt als Banner, das keine Klicks abfängt und nach einigen Sekunden oder beim nächsten Neuzeichnen verschwindet.
+    K.leave();
+    const v = h(`<div class="victory soft"><div class="big">${won ? 'SIEG' : 'KAMPF VORBEI'}</div><div class="turncard" style="justify-content:center;border:0;margin:8px 0">${chips}</div>
+      <div class="chips" style="justify-content:center">${(AV.view.growth?.free || 0) > 0 ? '<button class="btn primary" id="vlevel">✦ Aufstieg verteilen</button>' : ''}<button class="btn small" id="vgo" title="Banner ausblenden">×</button></div></div>`);
+    // nur über der Bühnenfläche, nicht über der Lesespalte
+    const ar = AV.area(); v.style.left = `${(ar.x0 + ar.x1) / 2}%`; v.style.maxWidth = `${Math.max(30, ar.x1 - ar.x0 - 4)}%`;
     $('#stage').append(v);
-    $('#vgo').onclick = () => { v.remove(); K.leave(); };
-    $('#vlevel') && ($('#vlevel').onclick = () => { v.remove(); K.leave(); AV.Aufstieg?.open(); });
+    clearTimeout(K.vt);
+    const bye = () => { clearTimeout(K.vt); v.remove(); };
+    K.vt = setTimeout(bye, 9000);
+    $('#vgo').onclick = bye;
+    $('#vlevel') && ($('#vlevel').onclick = () => { bye(); AV.Aufstieg?.open(); });
   };
 })();

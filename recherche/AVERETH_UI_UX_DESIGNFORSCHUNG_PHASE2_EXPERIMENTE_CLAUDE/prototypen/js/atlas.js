@@ -1,7 +1,7 @@
 // Avereth Phase-2-Prototyp: Atlas mit Zoomstufen (Reich → Ort → Dungeon).
 // Gezeigt wird nur, was der Spieler kennt (knownPlace), nach Elternbaum. Die Engine hat keine Koordinaten. Die Lage
 // auf der Karte ist deshalb eine Darstellung (Demo), die Nachbarschaft dagegen echt. Wege und Ziele kommen aus travelOptions.
-// Grundzeit: arrivalFloor, eine Untergrenze und KEINE Reisedauer (GPT FP-02). Aufbrechen bucht nur den Aufbruch. Die
+// Grundzeit: arrivalFloor, eine vorläufige Pauschale ohne Distanz und KEINE Reisedauer (GPT FP-02). Aufbrechen bucht nur den Aufbruch. Die
 // Ankunft bucht erst der Weltabgleich nach der Erzählung (FP-03).
 (function () {
   const { $, $$, esc, h } = AV;
@@ -49,7 +49,7 @@
       <svg class="map" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet"></svg>
       <div class="info pane"></div>
       <details class="legend pane" style="font-size:11.5px"><summary class="h" style="cursor:pointer">Legende ▸</summary>
-        <div>◉ hier · ● besucht · ◌ nur durch Bericht bekannt · <span class="bad">●</span> Dungeon · <span class="gold">★</span> Auftragsziel</div>
+        <div>◉ hier · ● besucht · ◌ nur durch Bericht bekannt · <span class="bad">●</span> Dungeon · <span class="gold">★</span> Auftragsziel · <svg viewBox="-13 -13 26 26" width="14" height="14" style="vertical-align:-2px">${AvFig.guildMark(12)}</svg> Gildenhalle (Gildenzeichen nach ENT-278, vereinfacht)</div>
         <div class="faint" style="margin-top:4px">Anordnung: Darstellung (die Engine kennt keine Koordinaten). Nachbarschaft, Wissen und Wege: Engine.</div>
         <span class="src demo">Lage: Demo</span> <span class="src engine">Orte, Wissen, Wege: Engine</span></details></div>`);
     AV.overlay(el).style.background = 'none';
@@ -76,8 +76,9 @@
       const q = pos[p.id]; if (!q) return '';
       const r = p.kind === 'realm' ? 26 : p.kind === 'settlement' || p.kind === 'region' ? 18 : 11;
       const cls = ['node', p.here ? 'here' : '', p.known === 'reported' && !p.visited ? 'reported' : '', p.dungeon ? 'dungeon' : '', A.sel === p.id ? 'sel' : ''].join(' ');
-      const icon = p.dungeon ? '☠' : p.guild ? '⚜' : p.kind === 'settlement' ? '⌂' : p.kind === 'realm' ? '♛' : '';
-      return `<g class="${cls}${reach.has(p.id) ? ' reach' : ''}" data-place="${esc(p.id)}" transform="translate(${q.x} ${q.y})"><circle class="base" r="${r}"/>${icon ? `<text text-anchor="middle" y="5" style="font-size:${r}px;stroke-width:0">${icon}</text>` : ''}
+      // Gildenhalle: das festgelegte Gildenzeichen (ENT-278: Schwert und Stab gekreuzt hinter rundem Schild, Bronze auf Dunkelgrün)
+      const icon = p.dungeon ? '☠' : p.guild ? '' : p.kind === 'settlement' ? '⌂' : p.kind === 'realm' ? '♛' : '';
+      return `<g class="${cls}${reach.has(p.id) ? ' reach' : ''}" data-place="${esc(p.id)}" transform="translate(${q.x} ${q.y})"><circle class="base" r="${r}"/>${icon ? `<text text-anchor="middle" y="5" style="font-size:${r}px;stroke-width:0">${icon}</text>` : ''}${p.guild ? AvFig.guildMark(r * 0.8) : ''}
         ${quests.has(p.id) ? `<text x="${r + 2}" y="${-r + 4}" style="fill:#f0d79e;font-size:16px;stroke-width:3">★</text>` : ''}${p.here ? `<circle r="${r + 7}" fill="none" stroke="#f0d79e" stroke-width="1.5" opacity=".7"><animate attributeName="r" values="${r + 4};${r + 12};${r + 4}" dur="2.4s" repeatCount="indefinite"/></circle>` : ''}
         <text text-anchor="middle" y="${r + 16}">${esc(short(p.name, p.kind === 'site' || p.kind === 'wilderness' ? 26 : 34))}</text>${p.base_min ? `<text class="sub" text-anchor="middle" y="${r + 29}">${p.base_min <= 15 ? 'nah' : 'Reise'}</text>` : ''}</g>`;
     }).join('');

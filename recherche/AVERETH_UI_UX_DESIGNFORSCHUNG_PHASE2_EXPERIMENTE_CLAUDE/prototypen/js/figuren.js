@@ -81,6 +81,13 @@
       ${part === 'night' ? '<rect width="1600" height="900" fill="#050816" opacity=".35"/>' : part === 'evening' ? '<rect width="1600" height="900" fill="#5a2a10" opacity=".12"/>' : ''}</svg>`;
   };
   const lamp = (x, y, r = 90) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#lamp)"><animate attributeName="opacity" values=".85;1;.8;.95;.85" dur="2.7s" repeatCount="indefinite"/></circle><circle cx="${x}" cy="${y}" r="7" fill="#ffe2a8"/>`;
+  // Das Gildenzeichen, wie ENT-278 es festlegt: Schwert und Stab gekreuzt hinter rundem Schild, Bronze auf Dunkelgrün.
+  // Vereinfachte Platzhalterform; Radius s, Mittelpunkt im Ursprung.
+  const guildMark = (s = 12) => { const k = s / 12, B = '#b0844f', G = '#1f3b2c';
+    return `<g class="guildmark" style="stroke-width:0"><circle r="${12 * k}" fill="${G}" stroke="${B}" stroke-width="${1.4 * k}"/>
+      <path d="M${-8 * k} ${8 * k}L${8 * k} ${-8 * k}" stroke="${B}" stroke-width="${1.8 * k}" stroke-linecap="round"/><path d="M${6 * k} ${-9 * k}l${3 * k} ${3 * k}M${6.5 * k} ${-4.5 * k}l${-2 * k} ${-2 * k}" stroke="${B}" stroke-width="${1.6 * k}"/>
+      <path d="M${8 * k} ${8 * k}L${-8 * k} ${-8 * k}" stroke="${B}" stroke-width="${1.6 * k}" stroke-linecap="round"/><circle cx="${-8.5 * k}" cy="${-8.5 * k}" r="${1.8 * k}" fill="${B}"/>
+      <circle r="${5 * k}" fill="${G}" stroke="${B}" stroke-width="${1.6 * k}"/><circle r="${1.4 * k}" fill="${B}"/></g>`; };
   const arches = (n, y, h, fill = '#120d09') => Array.from({ length: n }, (_, i) => { const w = 1600 / n, x = i * w; return `<path d="M${x + 18} ${y + h} V${y + 70} Q${x + w / 2} ${y - 40} ${x + w - 18} ${y + 70} V${y + h} Z" fill="${fill}" stroke="#4a3826" stroke-width="3"/>`; }).join('');
   const hills = (y, c, amp = 60, seed = 1) => { let d = `M0 900 V${y}`; for (let x = 0; x <= 1600; x += 100) d += ` Q${x + 50} ${y - amp * Math.sin((x + seed * 37) / 180)} ${x + 100} ${y}`; return `<path d="${d} V900 Z" fill="${c}"/>`; };
   const tree = (x, y, s = 1, c = '#0f0c09') => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-6 0 V-90 H6 V0 Z" fill="${c}"/><circle cx="0" cy="-120" r="60" fill="${c}"/><circle cx="-38" cy="-92" r="40" fill="${c}"/><circle cx="40" cy="-96" r="42" fill="${c}"/></g>`;
@@ -92,7 +99,8 @@
       ${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${1085 + (i % 3) * 100}" y="${272 + Math.floor(i / 3) * 110}" width="80" height="92" fill="#d8c9a6" opacity="${.55 + (i % 2) * .2}" transform="rotate(${(i % 3 - 1) * 3} ${1125 + (i % 3) * 100} ${318 + Math.floor(i / 3) * 110})"/>`).join('')}
       <rect x="80" y="520" width="520" height="70" fill="#2a1d12" stroke="#6b4a2b" stroke-width="5"/><rect x="60" y="590" width="560" height="160" fill="#1c140d"/>
       <path d="M260 120 v80 M520 120 v80 M800 120 v80" stroke="#4a3826" stroke-width="4"/>
-      <path d="M700 60 l40 0 l-6 230 l-14 20 l-14 -20z" fill="#6b1f1a" opacity=".85"/><path d="M880 60 l40 0 l-6 230 l-14 20 l-14 -20z" fill="#2a4a6b" opacity=".8"/>
+      <path d="M700 60 l40 0 l-6 230 l-14 20 l-14 -20z" fill="#1f3b2c" opacity=".9"/><path d="M880 60 l40 0 l-6 230 l-14 20 l-14 -20z" fill="#1f3b2c" opacity=".9"/>
+      <g transform="translate(720 150)">${guildMark(16)}</g><g transform="translate(900 150)">${guildMark(16)}</g>
       ${lamp(260, 230)}${lamp(520, 230)}${lamp(800, 230)}${lamp(1240, 190, 70)}
       <rect y="700" width="1600" height="200" fill="url(#floor)"/>`, p),
     gasthaus: (p) => wrap(`<rect width="1600" height="900" fill="url(#wall)"/>
@@ -152,5 +160,5 @@
   }
   function backdrop(key, part = 'day') { return (BACK[key] || BACK.umland)(part); }
 
-  window.AvFig = { FIG, figureFor, backdrop, backdropKey, BACKDROPS: Object.keys(BACK) };
+  window.AvFig = { FIG, figureFor, backdrop, backdropKey, guildMark, BACKDROPS: Object.keys(BACK) };
 })();

@@ -55,7 +55,9 @@
       const qty = o.lot ? `<span class="num">${l.qty ?? 1}</span>` : max > 0 && l.terms === 'firm'
         ? `<span class="qty"><input type="number" min="0" max="${Math.min(max, 99)}" step="1" value="${esc(sel)}" data-q="${esc(key)}" data-offer="${esc(o.id)}" aria-label="Menge ${esc(l.what)}"><span class="faint">${max > 99 ? '' : `/ ${max}`}</span></span>`
         : '<span class="faint">im Gespräch</span>';
-      return `<tr><td>${esc(l.what)}${l.object ? `<div class="faint num" style="font-size:10px">${esc(l.object)}</div>` : ''}${l.rank ? ` <span class="tag">${esc(l.rank)}</span>` : ''}</td><td>${qty}</td>
+      // Objekt-ID nur im Tooltip (X22); sichtbar nur, wenn zwei Zeilen gleich heißen und sonst nicht unterscheidbar wären
+      const twin = l.object && o.lines.some((x) => x !== l && x.what === l.what);
+      return `<tr><td title="${esc(l.object || '')}">${esc(l.what)}${twin ? `<div class="faint num" style="font-size:10px">${esc(l.object)}</div>` : ''}${l.rank ? ` <span class="tag">${esc(l.rank)}</span>` : ''}</td><td>${qty}</td>
         <td class="num">${l.price_gold != null ? `${l.price_gold} gold` : o.lot ? '—' : '?'}</td><td>${termsTag(l.terms)}${l.condition ? `<div class="why">${esc(l.condition)}</div>` : ''}</td>
         <td>${l.evidence ? `<button class="btn small" data-where="${esc(o.id)}|${esc(l.id)}" title="${esc(l.said || '')}">Wo steht das?</button>` : ''}</td></tr>`;
     }).join('');
@@ -104,7 +106,7 @@
     const inv = AV.view.inventory || {};
     const items = (inv.groups || []).flatMap((g) => g.items.filter((i) => !i.quest).map((i) => ({ ...i, group: g.label })));
     const box = $('#sellbox');
-    box.innerHTML = `<div class="card" style="max-height:260px;overflow:auto">${items.map((i) => `<div class="row" style="font-size:12px"><span>${esc(i.name)}<div class="faint num" style="font-size:9.5px">${esc(i.id)}</div></span>
+    box.innerHTML = `<div class="card" style="max-height:260px;overflow:auto">${items.map((i) => `<div class="row" style="font-size:12px"><span title="${esc(i.id)}">${esc(i.name)}${items.some((x) => x !== i && x.name === i.name) ? `<div class="faint num" style="font-size:9.5px">${esc(i.id)}</div>` : ''}</span>
       <span class="qty"><input type="number" min="0" max="${i.units}" value="${esc(H.sell[i.id] || '')}" data-sell="${esc(i.id)}"><span class="faint">/ ${i.units}</span></span></div>`).join('') || '<span class="faint">Nichts zu verkaufen.</span>'}</div>
       <div id="sellsum" style="font-size:12px;margin:4px 0"></div><button class="btn small primary" id="sellask" disabled>Gebot erfragen</button>`;
     const upd = () => {

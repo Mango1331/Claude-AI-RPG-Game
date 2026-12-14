@@ -200,7 +200,7 @@
       const cls = p.hostile ? 'hostile' : p.party ? 'party' : '';
       const meta = [p.role, p.band, p.awareness && p.awareness !== 'unknown' ? (p.awareness === 'aware' ? 'bemerkt Alaric' : p.awareness) : null, p.dead ? 'tot' : null].filter(Boolean).join(' · ');
       const acts = [p.actions?.talk && `<button class="btn small" data-talk="${esc(p.id)}">✎ Ansprechen</button>`, p.actions?.trade && `<button class="btn small" data-trade="${esc(p.id)}">⚖ Handel</button>`,
-        p.actions?.attack && `<button class="btn small" data-attack="${esc(p.id)}">⚔ Angreifen…</button>`, p.actions?.invite && `<button class="btn small" data-invite="${esc(p.id)}">Einladen</button>`].filter(Boolean).join('');
+        p.actions?.attack && `<button class="btn small" data-attack="${esc(p.id)}">⚔ Angreifen…</button>`, p.actions?.invite && `<button class="btn small" data-invite="${esc(p.id)}" title="eine Anfrage: die Person entscheidet">Einladen</button>`].filter(Boolean).join('');
       const hist = p.history ? `<div class="meta" style="grid-column:1/-1">${esc(p.history)}</div>` : '';
       return `<div class="person ${cls}" data-person="${esc(p.id)}"><div class="tok">${AvFig.figureFor({ ...p, kind: p.kind })}</div><div><div class="nm">${esc(p.label)}</div><div class="meta">${esc(meta)}</div></div><div class="acts">${acts || '<span class="faint">nur Freitext</span>'}</div>${hist}</div>`;
     }).join('') || '<div class="faint">Niemand sonst hier.</div>';
@@ -221,6 +221,8 @@
     $$('[data-talk]').forEach((b) => b.onclick = () => { const p = AV.view.people.find((x) => x.id === b.dataset.talk); AV.draft(`I speak to ${p.label}. (Target: ${p.label}, ${p.id}.)`); });
     $$('[data-trade]').forEach((b) => b.onclick = () => AV.Handel?.open(b.dataset.trade));
     $$('[data-attack]').forEach((b) => b.onclick = () => AV.Kampf?.prepareStart(b.dataset.attack));
+    // wie das Produkt (action_composer.js: invite → #party invite <id>): eine Anfrage, die Person entscheidet
+    $$('[data-invite]').forEach((b) => b.onclick = async () => { const c = `#party invite ${b.dataset.invite}`; await AV.act({ command: c, text: c }); });
     $$('[data-go]').forEach((b) => b.onclick = () => AV.Atlas?.open({ option: b.dataset.go }));
     $$('[data-book]').forEach((b) => b.onclick = () => AV.openBook(b.dataset.book));
     $$('[data-open="aufstieg"]').forEach((b) => b.onclick = () => AV.Aufstieg?.open());
@@ -387,7 +389,7 @@
     const grp = (k, t, note = '') => `<div class="grp"><div class="h">${t}</div>${note ? `<p>${note}</p>` : ''}<div class="opts">${OPTS[k].map(([v, l]) => `<button class="btn small ${AV.settings[k] === v ? 'on' : ''}" data-set="${k}" data-val="${v}">${l}</button>`).join('')}</div></div>`;
     return `<div class="h" style="font-size:13px;margin-bottom:8px">Designschalter</div>
       ${grp('layout', 'Gesamtaufbau', 'Gleiche Engine-Daten, verschiedene Oberflächen – zum direkten Vergleich.')}
-      ${grp('narr', 'Erzählung')}${grp('bg', 'Hintergrund')}${grp('anim', 'Animation', '„sofort“ zeigt jedes Ergebnis ohne Choreografie (keine Wartezeit).')}${grp('density', 'Dichte')}
+      ${grp('narr', 'Erzählung', '„nur Zugkarte“ verliert Such-, Jagd- und Fährtenergebnisse: Sie stehen nur in der Prosa (ENT-446).')}${grp('bg', 'Hintergrund')}${grp('anim', 'Animation', '„sofort“ zeigt jedes Ergebnis ohne Choreografie (keine Wartezeit).')}${grp('density', 'Dichte')}
       <div class="grp"><div class="h">Eigene Medien</div><p>Wähle den Ordner mit deinen Avereth-Hintergründen und/oder Musik (SillyTavern: backgrounds/, assets/bgm/, assets/ambient/). Die Dateien bleiben lokal; welches Bild und welcher Titel passt, entscheidet die Medienlogik der Engine (chooseBackground, audioChoice).</p>
         <div class="opts"><label class="btn small">Ordner wählen…<input type="file" id="mediadir" webkitdirectory multiple hidden></label><button class="btn small" id="audiotoggle">${AV.media.on ? '♪ Ton an' : '♪ Ton aus'}</button></div><p id="mediainfo" class="faint">${AV.media.bg.size} Bilder · ${AV.media.music.size} Musik · ${AV.media.ambient.size} Ambiente geladen</p></div>
       <div class="grp"><div class="h">Messwerte</div><p>Engine-Start ${AV.bootMs ?? '–'} ms · letzte Faltung ${AV.foldMs} ms · Engine ${esc(AV.boot.version)}</p></div>`;

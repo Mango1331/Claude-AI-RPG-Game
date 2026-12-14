@@ -90,6 +90,10 @@ export function makeViews(E, content) {
             base_min: id === at ? 0 : safe(() => E.arrivalFloor(s, content, at, id), null) }; }) };
     }
 
+    /** Beruf nach der strengen Regel von hint_slot.js: nur öffentlich oder Alaric bekannt. peopleModel, panes.js und hud.js
+     *  nehmen in .289 den ersten Beruf ohne Sichtbarkeitsprüfung (Prüfbefund zu ENT-144, im aufgezeichneten Material ohne Fall). */
+    const knownRole = (s, id) => safe(() => E.truth(s, id, 'occupation').find((f) => (f.visibility || 'public') === 'public' || s.knowledge?.pc?.[f.id])?.o || null, null);
+
     /** Personenbuch: wen Alaric kennt (geteilte Geschichte, Momente, Absprachen). Nur Spielerwissen, keine Werte. */
     function peopleBook(s) {
         return Object.values(s.entities || {}).filter((e) => e.kind === 'npc').map((e) => {
@@ -97,7 +101,7 @@ export function makeViews(E, content) {
             const h = safe(() => E.sharedHistory(s, e.id, { viewer: 'pc' }), null);
             const text = h && !h.error ? safe(() => E.historyText(s, e.id, h, { form: 'player', name: (x) => E.playerLabel(s, x) }), null) : null;
             if (!(Array.isArray(moments) && moments.length) && !(typeof text === 'string' && text)) return null;
-            return { id: e.id, label: safe(() => E.playerLabel(s, e.id), e.id), role: safe(() => E.truth(s, e.id, 'occupation').find((f) => (f.visibility || 'public') === 'public' || s.knowledge?.pc?.[f.id])?.o || null, null), dead: E.statusOf(s, e.id) === 'dead',
+            return { id: e.id, label: safe(() => E.playerLabel(s, e.id), e.id), role: knownRole(s, e.id), dead: E.statusOf(s, e.id) === 'dead',
                 present: (s.scene?.present || []).includes(e.id), party: !!(s.party?.members?.[e.id] && s.party.members[e.id].mode !== 'left'),
                 history: typeof text === 'string' ? text : null,
                 moments: (Array.isArray(moments) ? moments : []).slice(-5).map((m) => ({ when: E.formatClock(m.minute).split(' (')[0], text: m.text })),
@@ -125,7 +129,7 @@ export function makeViews(E, content) {
         return {
             status: safe(() => E.statusModel(s, content)), sheet: safe(() => E.sheetModel(s, content)), growth: safe(() => E.growthModel(s, content)),
             inventory: safe(() => E.inventoryModel(s, content)), quests: safe(() => E.questsModel(s, content), []), payments: safe(() => E.paymentsModel(s, content), []),
-            present: safe(() => E.presentModel(s, content)), people: safe(() => E.peopleModel(s, content), []), travel: safe(() => E.travelOptions(s, content)),
+            present: safe(() => E.presentModel(s, content)), people: safe(() => E.peopleModel(s, content).map((p) => (p.kind === 'npc' ? { ...p, role: knownRole(s, p.id) } : p)), []), travel: safe(() => E.travelOptions(s, content)),
             dungeon: safe(() => E.dungeonMapModel(s, content)), combat: combatView(s), trade: tradeView(s), atlas: atlasView(s), board: boardView(chat, end, s),
             rest: safe(() => E.restPlaceLine(s, content)),
             atmosphere: sit && !sit.error ? { ...sit, music: safe(() => E.musicCategory(sit)), ambient: safe(() => E.ambientCategory(sit)) } : sit,

@@ -1,3 +1,8 @@
+@import url("./src/ui/stage/frame.css");
+@import url("./src/ui/stage/atlas.css");
+@import url("./src/ui/stage/combat.css");
+@import url("./src/ui/stage/books.css");
+@import url("./src/ui/stage/guild.css");
 .avereth-settings .avereth-row { display: flex; gap: 0.5em; align-items: center; margin: 0.25em 0; }
 .avereth-settings input[type="number"] { width: 6em; }
 .avereth-settings textarea { width: 100%; min-height: 12em; font-family: monospace; font-size: 0.8em; }

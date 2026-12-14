@@ -32,6 +32,7 @@ import { createRequestControl, capacityError } from './src/v4/request_control.js
 import { createChatPersistence, decodeSave, chatOrigin, originKey } from './src/v4/action_persistence.js';
 import { installActionComposer } from './src/action_composer.js';
 import { hudMode } from './src/hud.js';
+import { installStage } from './src/ui/stage/frame.js';
 import { createProjection } from './src/ui/projection.js';
 import { decorateTurnCards } from './src/ui/view/turncard.js';
 import { applySceneBackground, backgroundFiles, sceneBackgroundState } from './src/ui/view/background_layer.js';
@@ -108,7 +109,7 @@ let narrationStart = null; // Patch 8.2: {chatId, user, t}: when the engine bloc
 let narratorRequest = null;
 let generationRequest = 0; // an older async interceptor must never publish into a newer request or chat
 let actionStatus = 'Bereit';
-let actionComposer = null;
+let actionComposer = null, stage = null;
 const modernHost = () => !!ctx().eventTypes?.MESSAGE_SENT && !!ctx().chatMetadata;
 function setActionStatus(text) {
     actionStatus=text;
@@ -385,6 +386,7 @@ const worldJobs = createWorldJobs({
         const c = ctx();
         try { rerender(c, id); } catch (error) { console.error('[Avereth] display failed',error); }
         if (!isCurrent()) return;
+        if(rec(c.chat[id])?.reply_view?.opened)stage?.book(c.chat,id);
         // review of .275: the world reading booked the reply: its turn card and the scene background follow at once (before
         // the save, so a failed save still shows what was booked)
         scheduleTurnCards?.(); scheduleBackground(false);
@@ -537,6 +539,7 @@ globalThis.averethInterceptor = async function (chat, contextSize, abort, type) 
         setPrompt(r.context.text);
         setActionStatus('Erzählung läuft');
         const user = lastPlayerIndex(c.chat);
+        if(!type || type==='normal')stage?.book(c.chat,user);
         narrationStart = { chatId: hostChatKey(c), user, source: type === 'continue' ? null : generationSource(c.chat, user), t: Date.now(), inputHash: hash32(c.chat[lastPlayerIndex(c.chat)]?.mes || ''), context: r.context.diagnostics, epoch: generationRequest, chat: c.chat };
         // prompt-only: retired tracker blocks out of the history, and only the last exchanges (the saved chat is untouched)
         lastProjection = projectPromptHistory(chat, { keepTurns: Number(s.historyTurns) || 0, currentInput:c.chat[lastPlayerIndex(c.chat)] });
@@ -766,6 +769,7 @@ async function onNativeEditRendered(messageId) {
 }
 
 async function onMessageEdited(messageId) {
+    stage?.reset();
     projection.invalidate(Number.isInteger(Number(messageId)) ? Number(messageId) : 'all');
     generationRequest++;
     narratorRecovery.invalidate();
@@ -1078,7 +1082,7 @@ function runBackground(chatChanged) {
     if (history?.pending) { clearTimeout(backgroundTimer); backgroundTimer = setTimeout(() => runBackground(changed), 0); }
     if (!keep) applySceneBackground({ state: head ? head.state : null, content, enabled: on && settings().sceneBackground !== false,
         locked: !!c.chatMetadata?.custom_background, manual: settings().backgroundMap || {}, campaign: campaignSeed(c.chat),
-        headers: c.getRequestHeaders(), chatChanged: changed, history, broken: !!head?.failures?.length }).catch((err) => console.warn('[Avereth] background', err));
+        headers: c.getRequestHeaders(), chatChanged: changed, history, broken: !!head?.failures?.length }).then(()=>stage?.schedule()).catch((err) => console.warn('[Avereth] background', err));
     // the music and the ambient sound of the same situation; never from a state that does not fold whole
     try {
         if (head && !keep && !head.failures?.length) lastSituation = atmosphereSituation(head.state, content, { chat: c.chat });
@@ -1141,6 +1145,7 @@ function runBackground(chatChanged) {
     // the engine block before every generation (normal, swipe, regenerate, continue)
     c.eventSource.on(ev.CHAT_CHANGED, () => {
         projection.invalidate('all');
+        stage?.reset();
         sceneHistory.reset();
         if (settings().enabled && content && campaignRuntime(ctx().chat) === 'v4') refreshRevisionDisplay(ctx().chat);
         restoreVisible();
@@ -1154,6 +1159,7 @@ function runBackground(chatChanged) {
         resumeReport();
     });
     for (const t of [ev.MESSAGE_DELETED, ev.MESSAGE_SWIPED]) c.eventSource.on(t, async id => {
+        stage?.reset();
         projection.invalidate(Number.isInteger(Number(id)) ? Number(id) : 'all');
         generationRequest++;
         narrationStart = null;
@@ -1200,6 +1206,8 @@ function runBackground(chatChanged) {
         actionComposer=installActionComposer({context:ctx,state:()=>projection.current(ctx().chat).state,revision:()=>projection.revision(ctx().chat),content:()=>content,
             enabled:()=>settings().enabled && hasCampaign(ctx().chat) && campaignRuntime(ctx().chat)==='v4' && campaignPath(ctx().chat)==='c' && !campaignSupport(ctx().chat),settings,
             blocked:actionBlocked,save:saveAtOrigin,retry:resumeActionCompletion,status:()=>actionView()});
+        stage=installStage({context:ctx,composer:actionComposer,projection,content:()=>content,record:rec,
+            enabled:()=>settings().enabled && hasCampaign(ctx().chat) && campaignRuntime(ctx().chat)==='v4' && campaignPath(ctx().chat)==='c' && !campaignSupport(ctx().chat)});
         c.eventSource.on(ev.CHAT_CHANGED,()=>actionComposer?.resume());
         actionComposer?.resume();
         // E4 (UI masterplan §6.5): turn cards under the last answers, from the projection; display only, after every render

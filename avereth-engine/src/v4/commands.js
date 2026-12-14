@@ -31,7 +31,7 @@ import { privateQuestsOf, questVisible } from '../content.js';
 // reply may change because of a command (auth), what the extractor must answer (expectedKeys) and what waits for the
 // reply (conditionals) go into the turn's outcome; the world applier (src/v4/world.js) reads them from there.
 import { transferCargo, bookDelivery, cargoProvenance } from './delivery.js';
-import { formatGold, goldEvidence, numbersIn } from '../economy.js';
+import { formatGold, goldEvidence, numbersIn, numberRuns } from '../economy.js';
 import { payArgument, playerPrice, namedRecipient, orderPaidNow, agreesToAmount } from './finance_evidence.js';
 import { spendsStatPoints, assignHint } from '../commands.js';
 import { resolveCheck } from '../checks.js';
@@ -61,7 +61,7 @@ import { jobAction, jobOf } from './private_jobs.js';
 import { acceptPassive, declinePassive } from './passive_growth.js';
 import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './skill_growth.js';
 import { classOffer, classSelection, acceptClass } from './class_growth.js';
-import { PRICE_QUESTION, paidWorkLine, claimFor, claimText, heldTreatmentFor, redeemTreatment, treatmentText, askedAnew, wantedUnits, leadingCount, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose, offerAvailability, purchaseQuantityLimit } from './trade.js';
+import { PRICE_QUESTION, paidWorkLine, claimFor, claimText, heldTreatmentFor, redeemTreatment, treatmentText, askedAnew, wantedUnits, leadingCount, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose, offerAvailability, purchaseQuantityLimit, namesParty, heldUnits } from './trade.js';
 import { sceneStep, sceneSprint, sceneHandle } from './scene_handles.js';
 import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved, huntPrey, huntedBefore } from './pulse.js';
 import { hintFinish } from './hint_slot.js';
@@ -199,6 +199,40 @@ function tradeTarget(s, content, c, ordered = []) {
     if (covered || (!c.qty && WHOLE_LOT.test(c.quote || ''))) return { offer: bid, lines: null };
     if (Number.isInteger(line.price_gold) && (!c.qty || c.qty === line.qty)) return { offer: bid, lines: [line.id] };
     return null;
+}
+/**
+ * User30 .289 A3 (C30-A3 M193 "37 gold … deal" failed in the planner, M197 "deal … accept 39 gold to sell it all" was
+ * "CANNOT SELL — he does not hold that"; GPT-Gegenreview A3): his consent that names no listed offer (an acceptance with
+ * no or an unknown offer id, a sale of the lot that names no thing of his) is assigned by the engine: the open offers and
+ * bids here of the counterparts present – the one his step or words name – of the side his step takes (a sale: bids),
+ * and of those the one whose total is the price his own words name. One: that one. Several: a question that names them.
+ * None: no assignment, the step's own answer stands. The price only picks among offers: the step is his consent, and
+ * ownership, units, price, coin and the single booking are checked by the same booking as ever.
+ * @returns {{offer: object, lines: string[]|null} | {several: object[]} | null}
+ */
+const offerTotal = (o) => (o.bid ? (Number.isInteger(o.price_gold) && !(o.settled || []).length ? o.price_gold : null)
+    : (o.lines || []).length && o.lines.every((l) => Number.isInteger(l.price_gold)) ? o.lines.reduce((n, l) => n + l.price_gold, 0) : null);
+function consentTarget(s, content, c, text) {
+    const sale = c.type === 'sell';
+    const price = [c.agreed_gold, c.min_gold].find(Number.isInteger) ?? null;
+    const named = price !== null && numberRuns(String(text || c.quote || '')).includes(price) ? price : null;
+    const options = Object.values(s.offers || {}).filter((o) => o.status === 'open' && !o.canon && !o.gate && o.at === s.scene.at && present(s, o.seller)
+        && (!sale || o.bid) && (!sale || !c.to || o.seller === c.to)
+        && (!c.party_words || namesParty(c.party_words, personLabel(s, content, o.seller)))
+        && (!o.bid || (o.lines || []).every((l) => heldUnits(s, l.object) >= (l.qty ?? 1))));
+    const fits = named === null ? options : options.filter((o) => offerTotal(o) === named);
+    if (fits.length > 1) return { several: fits };
+    if (!fits.length) return null;
+    const o = fits[0];
+    return { offer: o, lines: o.bid ? null : named !== null || o.lines.length === 1 ? o.lines.map((l) => l.id) : null };
+}
+const whichOffer = (s, list) => ({ status: 'clarify', reason: 'which offer?', line: `CLARIFY — which does he accept: ${list.map((o) => `${who(s, o.seller)}'s ${o.bid ? 'bid' : 'offer'}${Number.isInteger(offerTotal(o)) ? ` of ${formatGold(offerTotal(o))}` : ''} for ${o.bid ? bidText(o.lines) : o.lines.map((l) => unitsText(l.what, l.qty ?? 1)).join(', ')}`).join('; or ')}? Nothing changes hands.` });
+/** User30 .289 A3: the thing of a sale step that names no thing of his – none, or words that name no goods he holds */
+function noThingOfHis(s, content, c) {
+    if (c.object == null) return true;
+    if (typeof c.object?.new !== 'string') return false;
+    const words = new Set(normText(c.object.new).replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).map((w) => w.replace(/s$/, '')));
+    return !heldBy(s, 'pc').some((o) => { const h = normText(o.name).replace(/[^a-z0-9 ]+/g, ' ').trim().split(/\s+/).at(-1)?.replace(/s$/, ''); return !!h && words.has(h); });
 }
 const unitAsk = (verb, what, quote) => ({ status: 'clarify', reason: 'limit per unit', line: `NOT ${verb} — "${String(quote).slice(0, 60)}" is a price per unit, not his total for ${what}: name the total limit, or accept the other side's offer once it names its total. Nothing changed hands.` });
 /**
@@ -2440,6 +2474,12 @@ const HANDLERS = {
     },
     sell(s, content, c, ctx, emit) {
         const o = objectOf(s, content, c.object);
+        // User30 .289 A3 (M197): a sale of the lot that names no thing of his is his consent to the one bid here it means
+        if (!o && !c.inquiry && noThingOfHis(s, content, c)) {
+            const t = consentTarget(s, content, c, env(ctx).text);
+            if (t?.several) return whichOffer(s, t.several);
+            if (t) return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: t.offer.id, lines: null, qty: null }, ctx, emit);
+        }
         if (!o || o.holder?.entity !== 'pc') return { status: 'refused', reason: 'he does not hold it', line: `CANNOT SELL — he does not hold ${o ? o.name : 'that'}.` };
         if (c.to && !present(s, c.to)) return { status: 'refused', reason: 'nobody to sell to', line: `CANNOT SELL — ${who(s, c.to)} is not here.` };
         // Prototype C (4.3.0-c.6.6.5): what a buyer here has bid for is sold by accepting that bid ("i accept and sell all
@@ -2469,6 +2509,12 @@ const HANDLERS = {
         };
     },
     'offer.accept'(s, content, c, ctx, emit) {
+        // User30 .289 A3 (M193): his acceptance with no or an unknown offer id is assigned by the engine (consentTarget)
+        if (!c.hudTrade && c.offer !== REGISTRATION_OFFER && !s.offers?.[c.offer]) {
+            const t = consentTarget(s, content, c, env(ctx).text);
+            if (t?.several) return whichOffer(s, t.several);
+            if (t) c = { ...c, offer: t.offer.id, lines: t.lines };
+        }
         const o = s.offers[c.offer];
         if (!o || o.status !== 'open') {
             // .281 GR1 (ENT-354): only positions this message's sale actually booked went "with the lot above"

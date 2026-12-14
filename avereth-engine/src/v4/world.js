@@ -54,7 +54,7 @@ import { bindAnchorEvents, anchorName } from './anchors.js';
 import { heldEvents, taggedThing, searchFailedNow } from './recovery.js';
 import { isV2 } from './contract_terms.js';
 import { paidWorkLine, paidServices, claimText, askedAnew, keyWords, sameWords, tradeObject, pickLines, linePrice, claimsGiven, tradeContradictions, bookPurchase, bookSale, saleUnits, unitsText, offerAdvice, purchaseLines, samePurchaseRequest, saleOfferLines, offerAvailability, rateUnits, displayedWare, wareOnSale, shortfallText, bidAnchor, closeLines } from './trade.js';
-import { commercialAnchor, findQuote, priceEvidence, reportedPrice, openConditionNear, moneyLiteral, clauseOf } from './finance_evidence.js';
+import { commercialAnchor, findQuote, priceEvidence, reportedPrice, openConditionNear, moneyLiteral, clauseOf, lotDelimitation } from './finance_evidence.js';
 import { reportPlace, boardPlaceEvents, knownByName } from './known.js'; // Arch-P3/4 fix (§13.4.3): knownByName for a find's name
 import { setIntentEvents, endIntentEvents } from './intents.js';
 import { featureNamed, featureEvent, applySpring, featuresAt, placeState } from './features.js';
@@ -107,6 +107,9 @@ const HELD_BEFORE = new Set(['walk stopped', 'rest interrupted', 'arrival pendin
 // puts him still short of it (on the road toward it, in sight of it, before its gate)
 const TOWN_EDGE = /\b(?:gates?|gatehouse|gateway|walls?|queue|streets?|square|market\w*|toll\s*house|inside\s+(?:the\s+)?(?:town|city))\b/;
 const SHORT_OF_TOWN = /\b(?:before|short\s+of|toward|towards|approach\w*|(?:road|way|path|track)\s+(?:to|toward|towards)|sight\s+of|not|never|miles?|leagues?|hours?|away\s+from|outside\s+(?:the\s+)?(?:walls|town|city))\b/;
+// User30 .289 A3 (C30-A3): words of a price for all of the goods before the buyer ("the whole lot", "all of it",
+// "everything") – never with an exception after them ("everything but the bones"); a bare "the lot" can be one ware's lot
+const WHOLE_LOT_SAID = /\b(?:(?:the\s+)?(?:whole|entire)\s+(?:lot|pile|spread|batch|haul|load|thing)|all\s+of\s+(?:it|this|that)|every\s?thing)\b(?!\s*,?\s*(?:but|except|save|bar|apart|other\s+than|without|minus|less|short\s+of)\b)/i;
 /** Fachplan Reise/Ort/Szene L10: the class of an arrival's refusal by its rule (and the engine's own reason text). */
 export function endClass(rule, why = '') {
     if (rule === 'combat') return 'combat';
@@ -5359,6 +5362,30 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     }
 
     /**
+     * User30 .289 A3: his goods a buyer here has before her as this reply begins – the lines of her bids here open then
+     * and his sale steps to her this turn – as far as he still holds them (object → {object, what, qty}), or null.
+     */
+    function lotOnTable(buyer) {
+        const made = new Set(events.filter((e) => e.t === 'offer.created').map((e) => e.d.offer.id));
+        const closed = new Set(events.filter((e) => e.t === 'offer.closed').map((e) => e.d.id));
+        const bids = Object.values(s.offers || {}).filter((o) => o.bid && o.seller === buyer && o.at === s.scene.at && !made.has(o.id)
+            && (o.status === 'open' || closed.has(o.id)));
+        const steps = (s.decisions || []).filter((x) => x.kind === 'sale' && x.seller === buyer && x.at === s.scene.at && typeof x.object === 'string');
+        const lot = new Map();
+        for (const x of [...bids.flatMap((o) => o.lines || []), ...steps]) {
+            const o = tradeObject(s, content, x.object);
+            if (!o || o.holder?.entity !== 'pc') continue;
+            const qty = Math.min(o.qty ?? 1, Math.max(lot.get(o.id)?.qty || 0, x.qty ?? 1));
+            lot.set(o.id, { object: o.id, what: o.name, qty });
+        }
+        return lot.size ? lot : null;
+    }
+    /** User30 .289 A3: do these words name any goods he holds (then "the whole lot of pelts" is the pelts, not all of it)? */
+    function namesGoods(text) {
+        const words = new Set(normText(text).replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).map((w) => w.replace(/s$/, '')));
+        return heldBy(s, 'pc').some((o) => { const h = keyWords(o.name).at(-1)?.replace(/s$/, ''); return !!h && words.has(h); });
+    }
+    /**
      * Prototype C (4.3.0-c.6.6.5): someone names what they would pay Alaric for things he holds (live 15.10.2026: "eight
      * silver for the lot" became an offer to SELL him his own parts). The bid names his things by id and the units of
      * each, and one price for all of them; nothing changes hands until his own acceptance (commands.js offer.accept).
@@ -5404,6 +5431,23 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             else lines.push({ id: `l${lines.length + 1}`, what: o.name, kind: 'goods', service: null, object: o.id, qty, price_gold: null });
         }
         if (!lines.length || !Number.isInteger(d.price_gold)) { reject(d, 'offer', 'a bid names his things and one price'); return; }
+        // User30 .289 A3 (C30-A3 M196: "leave the whole lot with me and I'll go to thirty-nine" came with 9 of the 11 goods on
+        // the counter): a price for the whole lot that names no goods of its own is for all his goods the buyer has before
+        // her (lotOnTable), never silently for part of them. Only where the lines are part of that lot; anything else
+        // stays as the report names it
+        const table = WHOLE_LOT_SAID.test(`${d.said ?? ''} ${d.pricing?.quote ?? ''}`) && !namesGoods(`${d.said ?? ''} ${d.pricing?.quote ?? ''}`) ? lotOnTable(buyer) : null;
+        if (table && lines.every((l) => (table.get(l.object)?.qty ?? 0) >= l.qty)
+            && (table.size > lines.length || lines.some((l) => table.get(l.object).qty > l.qty))) {
+            emit({ t: 'note', d: { kind: 'bid.lot.completed', seq: d.seq ?? 0, buyer, named: lines.map((l) => `${l.object}×${l.qty}`), lot: [...table.values()].map((x) => `${x.object}×${x.qty}`) } });
+            lines.splice(0, lines.length, ...[...table.values()].map((x, i) => ({ id: `l${i + 1}`, what: x.what, kind: 'goods', service: null, object: x.object, qty: x.qty, price_gold: null })));
+        }
+        // User30 .289 A3 (C30-A3 M196: condition "the skeleton bones and dust stay with Alaric" on the price for the pelts,
+        // fangs, hides and tusks): which of his goods are no part of the lot is the lot's scope, no open condition
+        if (typeof d.condition === 'string' && d.condition.trim() && lotDelimitation(d.condition,
+            heldBy(s, 'pc').filter((o) => !lines.some((l) => l.object === o.id)).map((o) => o.name), lines.map((l) => l.what))) {
+            emit({ t: 'note', d: { kind: 'bid.condition.delimits', seq: d.seq ?? 0, buyer, condition: d.condition.slice(0, 160) } });
+            d = { ...d, condition: null, phase: d.phase === 'conditional' ? 'firm' : d.phase };
+        }
         // Build .138: stacks of the same goods share the unit rate; each line keeps its own object and units
         const names = lines.map(l => l.what);
         const saidAt = bidAnchor(prose, d, s, content, { buyer, goods: names });
@@ -5421,8 +5465,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             return;
         }
         if (t.price !== d.price_gold) emit({ t: 'note', d: { kind: 'amount.corrected', seq: d.seq ?? 0, type: 'bid', reported_gold: d.price_gold, said: String(d.said ?? '').slice(0, 60), gold: t.price } });
-        // A changed binding price replaces the entire overlapping lot, never an unrelated bid.
-        if (t.terms !== 'unverified') for (const old of openOffers(s).filter(x => x.bid && x.seller === buyer
+        // A changed binding price replaces the entire overlapping lot, never an unrelated bid. User30 .289 A3 (C30-A3 M196:
+        // "the whole lot at thirty-nine, or the flesh side at forty-two" closed the first at once): the bids of one reply
+        // are alternatives that stand together; only a later reply replaces them
+        const madeNow = new Set(events.filter((e) => e.t === 'offer.created').map((e) => e.d.offer.id));
+        if (t.terms !== 'unverified') for (const old of openOffers(s).filter(x => x.bid && x.seller === buyer && !madeNow.has(x.id)
             && x.lines.some(l => lines.some(n => n.object === l.object)))) emit({ t: 'offer.closed', d: { id: old.id, status: 'expired' } });
         const id = `offer.t${tag}.${Object.keys(s.offers).length + 1}`;
         emit({ t: 'offer.created', d: { offer: { id, seller: buyer, bid: true, at: s.scene.at, status: 'open', canon: false, turn: s.turn, price_gold: t.price, lines,

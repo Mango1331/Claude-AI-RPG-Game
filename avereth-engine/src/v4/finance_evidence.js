@@ -437,10 +437,14 @@ export function reportedPrice(source, reported, { within = null, said = null, un
 // (a told past is no condition: "she said when he caught her eye", "once he had paid")
 const PAST = String.raw`(?:[a-z]+ed|was|were|had|did|caught|saw|came|went|took|gave|said|paid|made|got|left|found|told|knew|brought|sold|bought|held|kept|set|put|ran|sat|stood|began|spoke|met|heard|felt|lay|led|meant|rose|fell|threw|wore|won|wrote|drew|grew|struck|swung|broke|chose|drove|ate|drank|hung|shook|spent|sent|built|lost|thought|caught)`;
 const SUBJECT = String.raw`(?:the|he|she|they|it|i|we|my|his|her|our|their)`;
-const OPEN_CONDITION = new RegExp(String.raw`\b(?:unless|pending|provided(?:\s+that)?|providing|assuming|subject\s+to|as\s+soon\s+as|depending\s+on|(?:once|after)\s+(?:${SUBJECT}|you)\b(?!\s+(?:[a-z'-]+\s+)?${PAST}\b)|when\s+${SUBJECT}\b(?!\s+(?:[a-z'-]+\s+)?${PAST}\b)|only\s+(?:if|for|when|once)\b|approv(?:e|es|al|ing)\b)\b`, 'i');
+// User30 .289 A3 (C30-A3 M192 "I'd not go higher even if you sit here till the bells ring noon"; GPT-Gegenreview A3): a
+// concessive "even if / even when / even once / even after / no matter if" says the price holds whatever happens, and a
+// comparing "as if" compares: neither is a condition of the price (a language rule of the connector, never of one phrase)
+const CONCESSIVE = String.raw`(?<!\b(?:even|as|no\s+matter)\s+)`;
+const OPEN_CONDITION = new RegExp(String.raw`\b(?:unless|pending|provided(?:\s+that)?|providing|assuming|subject\s+to|as\s+soon\s+as|depending\s+on|${CONCESSIVE}(?:once|after)\s+(?:${SUBJECT}|you)\b(?!\s+(?:[a-z'-]+\s+)?${PAST}\b)|${CONCESSIVE}when\s+${SUBJECT}\b(?!\s+(?:[a-z'-]+\s+)?${PAST}\b)|only\s+(?:if|for|when|once)\b|approv(?:e|es|al|ing)\b)\b`, 'i');
 // User29 P07 (GPT-FP03): "if you pay now / up front / in advance / today" is met by the purchase itself, no reservation
 // of the offer; only these words, alone in their condition ("if you pay the toll first", "… now and the master agrees" stay)
-const CONDITIONAL_IF = /\bif\b(?!\s+anyone\s+(?:wants?|chooses?|prefers?)\b|\s+you(?:\s+(?:want|like|choose|prefer|accept|would\s+rather)|['’]d\s+rather|['’]re\s+(?:wanting|leaving|selling|eating|up\s+for))\b|\s+you\s+pay\s+(?:now|up\s?front|in\s+advance|today)\b(?!\s+(?:and|or|but)\b))/i;
+const CONDITIONAL_IF = /(?<!\b(?:even|as|no\s+matter)\s+)\bif\b(?!\s+anyone\s+(?:wants?|chooses?|prefers?)\b|\s+you(?:\s+(?:want|like|choose|prefer|accept|would\s+rather)|['’]d\s+rather|['’]re\s+(?:wanting|leaving|selling|eating|up\s+for))\b|\s+you\s+pay\s+(?:now|up\s?front|in\s+advance|today)\b(?!\s+(?:and|or|but)\b))/i;
 const PRICE_TIMING = /^(?:\s+for\s+[^,;"”]+?)?\s+(?:tomorrow|the next day)\s*[,"”]?\s*$/i;
 const TRADE_RETURN = /^(?:tomorrow,?\s+)?(?:you (?:must|have to|need to)\s+)?(?:bring\s+(.+?)(?=\s+(?:back|again|tomorrow)\b)|(?:come back|return)(?:\s+(?:tomorrow|later))?\s+with\s+([^"”]+))/i;
 function tradeReturn(text, goods) {
@@ -508,6 +512,25 @@ export function openConditionNear(source, start, end, within = null) {
     }
     return follow.match(/\b(?:must|has to|have to|needs? to)\b.*\b(?:first|approve|check|inspect)\b/i)?.[0]
         ?? (qualifier?.index === 0 ? qualifier[0] : null);
+}
+
+/**
+ * User30 .289 A3 (C30-A3 M196 condition "the skeleton bones and dust stay with Alaric"; GPT-Gegenreview A3): words that
+ * only say which of his goods are no part of a lot – they stay with him, are kept, left out, excepted – delimit the
+ * lot; they are no open condition of its price. It is a delimitation only when the words name goods of his outside the
+ * lot (outside: their names), none of the lot's own (inside) that is not also one outside, and nothing still to happen
+ * (an open-condition word, an "if", a time or a step first): "the pelts stay with you until you bring the fangs" stays
+ * a condition.
+ */
+const KEEPS = /\b(?:stays?|staying|remains?|remaining|keeps?|keeping|kept|(?:goes|go|going)\s+back|back\s+(?:in|into|with|to)\b|not\s+(?:part\s+of|included|in\s+(?:it|the\s+(?:deal|lot|bargain|price)))|excluded|excluding|except(?:ing)?|apart\s+from|other\s+than|save\s+for|without|leav(?:e|es|ing)\s+out|left\s+out|elsewhere|somewhere\s+else)\b/i;
+const STILL_TO_HAPPEN = /\b(?:first|tomorrow|tonight|later|until|till|before|after|by\s+(?:dawn|noon|dusk|nightfall|morning|evening)|once|when|must|has\s+to|have\s+to|needs?\s+to)\b/i;
+export function lotDelimitation(text, outside = [], inside = []) {
+    const t = String(text ?? '');
+    if (!t.trim() || !KEEPS.test(t) || OPEN_CONDITION.test(t) || CONDITIONAL_IF.test(t) || STILL_TO_HAPPEN.test(t)) return false;
+    const head = (name) => flatten(name).replace(/s$/, '').split(' ').at(-1);
+    const outer = new Set(outside.map(head));
+    if (!outside.some((name) => goodsMentioned(t, [name]))) return false;
+    return !inside.some((name) => !outer.has(head(name)) && goodsMentioned(t, [name]));
 }
 
 // --------------------------------------------------------------------------------------------------- outgoing coin

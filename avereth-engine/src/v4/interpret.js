@@ -394,9 +394,14 @@ export function narrowConsent(commands, firstAnswer, message = '', catalog = nul
         const one = (xs) => xs.find((b) => b.seq === c.seq) || (xs.length === 1 ? xs[0] : null);
         // the same words of his read as another step that hands his coin over (no step of this type in the first answer)
         const cross = OUTGOING.has(c.type) ? before.filter((b) => b.type !== c.type && OUTGOING.has(b.type) && !used.has(b) && overlap(b, c)) : [];
+        // User30 .289 A3 (M193 "37 gold … deal": an acceptance of no listed offer, repaired as a sale of the lot to the buyer):
+        // his acceptance of a buyer's bid (or of no listed offer) and his sale are the same consent read two ways, for
+        // the same words of his; an acceptance of an offer that sells to him never is
+        const sale = (x) => x.type === 'sell' || (x.type === 'offer.accept' && !(catalog?.offers || []).some((o) => o?.id === x.offer && !o.bid));
+        const crossSale = sale(c) ? before.filter((b) => b.type !== c.type && sale(b) && !used.has(b) && overlap(b, c)) : [];
         const was = one(sameThing.filter((b) => byWords.includes(b))) || one(sameThing) || one(byWords)
             || kind.find((b) => b.seq === c.seq) || (kind.length === 1 && commands.filter((x) => x?.type === c.type).length === 1 ? kind[0] : null)
-            || (cross.length === 1 ? cross[0] : null);
+            || (cross.length === 1 ? cross[0] : null) || (crossSale.length === 1 ? crossSale[0] : null);
         if (was) used.add(was);
         const out = { ...c };
         // GPT-P2-01: a recipient condition the first answer read from his words stays (a repair may add his own, never drop it)

@@ -120,6 +120,11 @@ export function wordsChoose(quote, offer, selected) {
 export const PRICE_QUESTION = 'a price or availability question does not accept an offer';
 
 /** Explicit consent constraints, shared by the planner repair and the command handler. No inferred new party. */
+/** User30 .289 A3: do his words for the counterparty name this party (its label; "innkeep" names the innkeeper)? */
+export function namesParty(named, party) {
+    const words = String(named ?? '').replace(/^the\s+/i, '');
+    return !!words.trim() && (contains(party, words) || contains(party, `${words}er`));
+}
 export function acceptanceWhy(c, offer, party, units = null, { side = null } = {}) {
     // Build .142 (§6.2, I4): his consent never makes the other side's open or unconfirmed price binding
     const terms = tradeTermsWhy(offer, c.lines);
@@ -1195,6 +1200,11 @@ export function bookSale(s, emit, { items = null, ref, units, buyer, gold, what,
     emit({ t: 'coin.changed', d: { id: 'pc', value: s.entities.pc.sheet.gold + gold, delta: gold, why: `sold ${what}` } });
     if (purse !== null && gold > 0) emit({ t: 'coin.changed', d: { id: buyer, value: purse - gold, delta: -gold, why: `bought ${what}` } });
     emit({ t: 'transaction.completed', d: { to: 'pc', from: buyer, gold, for: what, at: s.scene.at, ...(offer ? { offer: offer.id } : {}) } });
+    // User30 .289 A3 (GPT-Gegenreview A3): what he sold is no longer his to sell. Every other open bid, of anyone, for
+    // goods he no longer holds in its units is gone with this sale (the alternatives of the same counter included); a bid
+    // for what he still holds stays. Nothing is booked twice: a bid's sale checks his goods again in any case (bidSale)
+    for (const other of Object.values(s.offers || {}).filter((o) => o.status === 'open' && o.bid && o.id !== offer?.id
+        && (o.lines || []).some((l) => heldUnits(s, l.object) < (l.qty ?? 1)))) emit({ t: 'offer.closed', d: { id: other.id, status: 'expired' } });
     for (const [a,amount] of splits) if (amount) {
         const serial = Object.values(s.party.claims).filter(r=>r.agreement===a.id && r.source.startsWith('sale/')).length + 1;
         const source='sale/'+serial+'/'+s.credits.at(-1).id+'/'+lot.map(it=>it.ref+'×'+it.units).join('+');

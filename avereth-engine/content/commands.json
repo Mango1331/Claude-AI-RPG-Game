@@ -352,9 +352,11 @@
     {
       "type": "sell",
       "summary": "Alaric offers something he holds for sale; qty: how many units, when he names a number; min_gold when he names a lowest price (for all of it). price_evidence: when he names min_gold in his words, {\"basis\": \"total\" (the money is the price of all of it), \"quote\": his exact words for that money}; null when he names no price, and null when he names only a price per unit for several units (a wish, no limit: the engine never multiplies it).",
+      "plan_summary": "Alaric offers something he holds for sale; qty: how many units, when he names a number; min_gold when he names a lowest price (for all of it). price_evidence: when he names min_gold in his words, {\"basis\": \"total\" (the money is the price of all of it), \"quote\": his exact words for that money}; null when he names no price, and null when he names only a price per unit for several units (a wish, no limit: the engine never multiplies it). object: null when he sells a buyer's whole lot without naming a thing.",
       "args": {
         "object": {
-          "ref": "object"
+          "ref": "object",
+          "nullable": true
         },
         "qty": {
           "type": "integer",
@@ -385,6 +387,7 @@
     {
       "type": "offer.accept",
       "summary": "Alaric accepts an open offer or bid from the catalog (\"Deal.\", \"I'll take the room\", \"all three\", \"I accept and sell them to her\"). An OFFER sells to him (he pays); a BID buys his things (he is paid). lines: the line ids he takes: of an OFFER the ids of the positions he chooses, every id when he takes all of them (\"all three\", \"both\"); null for a whole BID, and null when his words choose no position of an OFFER of several (a bare \"Deal.\" to a price list: the engine asks which, it never buys the whole list). qty: how many units he takes when he names a number of one line (\"three of the flasks\"); null for the line as offered. party_words: the explicitly named counterparty copied exactly from the PLAYER MESSAGE, else null; agreed_gold: an explicit agreed TOTAL in gold, else null. Never accept a different party or price. A discount request, appraisal or counteroffer is not acceptance of the old price; clarify or leave the negotiation to the story. price_evidence: when he names agreed_gold in his words, {\"basis\": \"total\" (the money is the price of all of it), \"quote\": his exact words for that money}; null when he names no price, and null when he names only a price per unit for several units (a wish, no limit: the engine never multiplies it).",
+      "plan_summary": "Alaric accepts an open offer or bid from the catalog (\"Deal.\", \"I'll take the room\", \"all three\", \"I accept and sell them to her\"). An OFFER sells to him (he pays); a BID buys his things (he is paid). lines: the line ids he takes: of an OFFER the ids of the positions he chooses, every id when he takes all of them (\"all three\", \"both\"); null for a whole BID, and null when his words choose no position of an OFFER of several (a bare \"Deal.\" to a price list: the engine asks which, it never buys the whole list). qty: how many units he takes when he names a number of one line (\"three of the flasks\"); null for the line as offered. party_words: the explicitly named counterparty copied exactly from the PLAYER MESSAGE, else null; agreed_gold: an explicit agreed TOTAL in gold, else null. Never accept a different party or price. A discount request, appraisal or counteroffer is not acceptance of the old price; clarify or leave the negotiation to the story. price_evidence: when he names agreed_gold in his words, {\"basis\": \"total\" (the money is the price of all of it), \"quote\": his exact words for that money}; null when he names no price, and null when he names only a price per unit for several units (a wish, no limit: the engine never multiplies it). offer: null when his acceptance names no listed one (the engine finds it by party and total).",
       "args": {
         "party_words": {
           "type": "string",
@@ -396,7 +399,8 @@
           "nullable": true
         },
         "offer": {
-          "ref": "offer"
+          "ref": "offer",
+          "nullable": true
         },
         "lines": {
           "array": "string",

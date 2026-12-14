@@ -313,9 +313,12 @@ test('N9 B: every card route lapses with a change of place (arrival.js), as the 
 // User29 P07/P10 (Fachplan §6 P07/P10, decisions of the User29 Verbesserungspatch; GPT-FP03, §15 W1) is the next one: a
 // condition binds its own clause (ownStatement, "if you pay now" met by the purchase) and a bare number of a price speech
 // takes its coin from the same speaker's passage before (passageCoin). Frozen again at that state
+// User30 .289 A3 (user decision of the User30 Korrekturpatch: trade simplified in full, incl. the GPT precisions; C30-A3)
+// is the next one: a concessive or comparing "even if / even when / no matter if / as if" is no open condition
+// (CONCESSIVE), and words that only say which of his goods stay out of a lot delimit it (lotDelimitation). Frozen again
 test('N9 B: the finance reader is frozen (src/v4/finance_evidence.js unchanged; a change needs a decision of its own)', () => {
     const text = fs.readFileSync(path.join(root, 'src/v4/finance_evidence.js'), 'utf8').replace(/\r\n/g, '\n');
-    assert.equal(crypto.createHash('sha256').update(text).digest('hex'), '8655578b34a01615b47e44a8b6f953b183d222e55db10a39a6fa966794e57b74');
+    assert.equal(crypto.createHash('sha256').update(text).digest('hex'), '2e58dc21abeb1bcfab082c9a6c450cff84890f13719ae3155fea058a32aaa95a');
 });
 
 test('N9 B batch b16-rogue-sale #80: sale cards of a reply that then takes him elsewhere lapse in it and are told as lapsed, never offered for #pay', async () => {

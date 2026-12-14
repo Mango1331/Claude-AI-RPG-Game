@@ -469,7 +469,11 @@ export function planContext(state, content, catalog) {
     // GELD-02: the counterparty of a Guild offer: the Guild or a person at its desk (guild.js guildSide)
     const guildSides = Object.values(state.offers || {}).some((o) => o.canon && o.status === 'open') ? guildSide(state) : null;
     const sides = Object.fromEntries(Object.values(state.offers || {}).filter((o) => o.canon && o.status === 'open').map((o) => [o.id, guildSides]));
-    return { absentIds, sides, journeyTarget: state.scene.approaching, negotiationStage:state.encounter?.negotiation?.stage, negotiationText:fight ? negotiationPlanText(state,content) : '', presentIds:state.scene.present, bidUnits, tradeChecks: rulesetOf(state) >= 2, ruleset: rulesetOf(state), privateQuests: privateQuestsOf(state), fight, skills, known, basic, weapon, opponents, facts, route: route.slice(-12), catalog, cls: sheet.class || null, learning, techniques, disciplines: disciplineTags(content), aspects: skillAspects(content), jobs, ...c05 };
+    // User30 .289 A3: the open offers and bids of the people here, binding or not (an acceptance or a sale of the lot that
+    // names none of them is assigned by the engine: commands.js consentTarget)
+    const here = Object.values(state.offers || {}).filter((o) => o.status === 'open' && !o.canon && !o.gate && o.at === state.scene.at && state.scene.present.includes(o.seller));
+    const openTrade = { any: here.length > 0, bid: here.some((o) => o.bid) };
+    return { openTrade, absentIds, sides, journeyTarget: state.scene.approaching, negotiationStage:state.encounter?.negotiation?.stage, negotiationText:fight ? negotiationPlanText(state,content) : '', presentIds:state.scene.present, bidUnits, tradeChecks: rulesetOf(state) >= 2, ruleset: rulesetOf(state), privateQuests: privateQuestsOf(state), fight, skills, known, basic, weapon, opponents, facts, route: route.slice(-12), catalog, cls: sheet.class || null, learning, techniques, disciplines: disciplineTags(content), aspects: skillAspects(content), jobs, ...c05 };
 }
 
 /**
@@ -808,6 +812,11 @@ export function parsePlan(answer, vocab, ctx, message) {
                 errors.push(`${at}: ${slip} is the contract slip (an object), not the contract${(ctx.catalog.quests || []).some((q) => q.id === qid) ? `; the contract is ${qid}` : ''}`);
             }
             if (typeof c.quote === 'string' && !inMessage(message, c.quote)) errors.push(`${at}: quote "${c.quote.slice(0, 60)}" is not in the message (copy his exact words)`);
+            // User30 .289 A3 (C30-A3 M193): an acceptance that names no offer (null), or a sale that names no thing (null), is
+            // the engine's to assign (commands.js consentTarget) only where an offer or a buyer's bid is open here; anywhere
+            // else it is a slip of the form and repaired as before (batch b18-rogue#343: the repair found his plates)
+            if (!bad.length && type === 'offer.accept' && c.offer == null && !ctx.openTrade?.any) errors.push(`${at}: offer: the id of an open offer or bid in the catalog`);
+            if (!bad.length && type === 'sell' && c.object == null && !ctx.openTrade?.bid) errors.push(`${at}: object: the id of the thing he sells (null only for a buyer's whole lot of an open bid here)`);
             if (type === 'offer.accept' && ctx.tradeChecks && !bad.length) {
                 const offer = (ctx.catalog.offers || []).find(o => o.id === c.offer);
                 if (c.party_words && !inMessage(message, c.party_words)) {

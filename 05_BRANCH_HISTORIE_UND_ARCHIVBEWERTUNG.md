@@ -7,23 +7,23 @@
 | Branch | Zweck |
 |---|---|
 | **`main`** | Dokumentation, Projektverwaltung, Originalarchiv (Testläufe, Forschung, Reviews) |
-| **`experiment/211-openrouter-helper-single-runner`** | reguläre fortlaufende Entwicklungs- und Testlinie (A0); derzeit nicht der Architekturarbeitsbranch |
+| **`experiment/211-openrouter-helper-single-runner`** | reguläre fortlaufende Entwicklungs- und Testlinie (A0), seit 14.12.2026 wieder aktiver Produktbranch .289 |
 | **`experiment/211-scene-continuity`** | eingefrorene historische Referenz [`c2ddc780`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/c2ddc780d4c57b219f9cd7a1d134efceca7e459d); nicht bewegen |
 
 ## Weitere vorhandene Referenzbranches
 
-Der Architekturbranch enthält den freigegebenen .289-Mini-Patch. Er bleibt bis zur technischen Konsolidierung und ausdrücklichen regulären Übernahme der maßgebliche Produktarbeitsstand. P03/UI-Planung liest eine feste Referenz und schreibt nur Forschungs-/Planungsdokumentation auf main. Die früheren Reise-/Vergleichsexperimente sind beendet; ihre Originale und Commitreferenzen bleiben erhalten.
+**Übernahme 14.12.2026:** Auf ausdrückliche Nutzerentscheidung wurde die reguläre Linie per Fast-Forward von `851f6278268222d7be73aa454c069f900884486c` auf `d53ae6560809d10810da9ed609369e98f4ad0b34` aktualisiert (148 Commits voraus, 0 dahinter); Remote-HEAD verifiziert. Kein Force-Push, keine Historienumschreibung. Der alte Stand bleibt als Vorfahr erhalten. Der Architekturbranch bleibt auf demselben Abschlusscommit als Referenz. Technische Abschlussabnahme und Rebase der Replay-Referenzen bleiben separat offen. P03 wird auf der regulären Linie weiterentwickelt. Die früheren Reise-/Vergleichsexperimente sind beendet; ihre Originale und Commitreferenzen bleiben erhalten.
 
 | Branch | Rolle |
 |---|---|
-| `experiment/287-architecture-simplification` | aktiver experimenteller Entwicklungs-/Testbranch; Folgekorrekturen hier, keine automatische Übernahme in A0 |
+| `experiment/287-architecture-simplification` | abgeschlossene Architektur-Referenz `d53ae656`; in A0 übernommen, nicht parallel weiterentwickeln |
 | `experiment/285c-open-arrival` | historischer C-Pilot `a22d03a5`; nicht weiterentwickeln |
 | `experiment/abc2-reise` | ABC2/OPT, letzter Experimentcommit `337acff1`; nicht als Produktdownload verwenden |
 | `experiment/287-codex-step-bound-world-effects` | B3 `e4215721`, abgeschlossener Vergleich, nicht weiterentwickeln ohne Auftrag |
 | `experiment/287-codex-ab-control-optimisation` | K0–K3, Abschluss K3 `ac67d8aa`, technisch geprüft, keine Gesamtübernahme. [Bericht](recherche/AVERETH_CODEX_REGULAERE_ARCHITEKTUR_KONSOLIDIERUNG.md) |
 | `claude/ecstatic-tesla-y7f14h` | vorhandener Claude-Arbeits-/Dokumentationsbranch, beim Abgleich auf `383a19d4` (damaliger main); kein Produktbranch |
 
-Diese Dokumentationspflege löscht, bewegt oder erzeugt keine weiteren Branches oder Tags. Künftige Löschungen ausschließlich nach gesondertem Auftrag, geprüfter Sicherung und SHA-gebundener Löschung.
+Abgesehen von der ausdrücklich beauftragten Fast-Forward-Übernahme wurden keine weiteren Branches oder Tags bewegt, erzeugt oder gelöscht. Künftige Löschungen ausschließlich nach gesondertem Auftrag, geprüfter Sicherung und SHA-gebundener Löschung.
 
 ## Archivierte Branches (Inventur und Abschluss 02.12.2026)
 

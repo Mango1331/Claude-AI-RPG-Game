@@ -65,11 +65,12 @@ async function open(browser, { width = 1280, names = {} } = {}) {
     const state = foldChat(structuredClone(CHAT)).state;
     for (const [id, name] of Object.entries(names)) state.objects[id].name = name; // a long name, as the HUD may meet one
     await page.evaluate(([chat, s]) => window.__install(chat, s), [CHAT, state]);
-    let n = 0;
+    // markHud removes its last marker. Reuse the same marker for each click so the test itself
+    // does not change the data attributes used by controlKey to identify a repeated click.
+    const mark = 'u28';
     // a HUD step as the live runner performs it (driver.mjs act): its own mark on the newest visible control of the key
     const use = async (raw) => {
         const at = raw.indexOf('='), key = at > 0 ? raw.slice(0, at) : raw, value = at > 0 ? raw.slice(at + 1) : null;
-        const mark = `t${++n}`;
         const m = await page.evaluate(markHud, [key, mark]);
         if (!m) return 'no such control on the screen';
         if (m.closed) return 'closed';

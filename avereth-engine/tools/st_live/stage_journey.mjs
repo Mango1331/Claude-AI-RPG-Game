@@ -145,9 +145,19 @@ export async function journey({page, idle, fixture, status, shot, hold, calls, t
     start = calls.length;
     hold('narrator');
     try {
+        const again = await page.locator('#avs-again').boundingBox();
         await click('#avs-again');
         await waitForCall(start,'narrator');
-        await click('#avs-stop');
+        const cancel = page.locator('#avs-stop');
+        await cancel.waitFor();
+        const pos = await cancel.boundingBox();
+        // The second click must be outside the 12 px protection radius even on a fast ST.
+        details.stopSeparation = Math.round(Math.abs((again.x+again.width/2)-(pos.x+pos.width/2)));
+        check.distinctStop = details.stopSeparation > 12;
+        await cancel.click();
+        // Keep the mock pending until the native abort reaches it.
+        for (let i=0; i<200 && calls[start].finished==null; i++) await page.waitForTimeout(25);
+        check.stopDisconnected = calls[start].finished === false;
     } finally { hold(null); }
     await idle();
     const stop = await record('stop',start);

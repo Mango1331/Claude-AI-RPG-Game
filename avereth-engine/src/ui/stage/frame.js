@@ -28,7 +28,7 @@ export function installStage({context,composer,enabled,projection,content,record
         <div id="avs-body"><aside id="avs-pools"></aside><div id="avs-scene"></div></div>
         <div id="avs-motion"></div>
       </div>
-      <div id="avs-reader"><button id="avs-read"></button><button id="avs-hud" title="Kampfdetails in den Nachrichten ein- oder ausblenden" aria-pressed="true">HUD</button><button id="avs-again" title="Letzte Antwort in SillyTavern neu generieren">↻ Neu</button><button id="avs-stop">■ Stopp</button></div>
+      <div id="avs-reader"><button id="avs-read"></button><button id="avs-hud" title="Kampfdetails in den Nachrichten ein- oder ausblenden" aria-pressed="true">HUD</button><button id="avs-stop">■ Stopp</button><button id="avs-again" title="Letzte Antwort in SillyTavern neu generieren">↻ Neu</button></div>
       <div id="avs-dock"><button id="avs-tools" aria-expanded="false">Werkzeuge</button></div>
       <div id="avs-note" role="status" hidden></div>
       <div class="avs-sheet" role="dialog" aria-labelledby="avs-caption" hidden><div class="avs-title"><strong id="avs-caption"></strong>
@@ -160,6 +160,8 @@ export function installStage({context,composer,enabled,projection,content,record
         const m=statusModel(state,content()),api=apiFor(state,m),d=composer.stageState();
         root.dataset.motion=motion;
         by('avs-again').disabled=d.busy || !!d.draft;
+        // Keep Neu at the right edge. Stopp appears beside it so a fast, deliberate
+        // stop is never a different control under the previous click (guardArea).
         by('avs-stop').hidden=!d.generating;
         if(page && page.blocked!==d.busy && page.key!=='options')open(page.key,page.focus);
         backdrop(state);

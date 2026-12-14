@@ -78,6 +78,8 @@
     background:#10191c; border-top:1px solid var(--hair);
 }
 .avs-atlas .at-legend span:first-child { color:#8ddfc9; }
+.avs-atlas .at-illustration+.at-title { margin:15px 0 4px; }
+.avs-atlas .at-title+.at-heading { margin-top:0; }
 .avs-atlas .at-heading+.at-note { margin-top:6px; }
 .avs-atlas .at-legend span:nth-child(2) { color:var(--gold); }
 .avs-atlas .at-port {
@@ -140,7 +142,7 @@
 .avs-atlas .at-pin .at-label {
     font: bold 18px/1.2 var(--type); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
 }
-.avs-atlas .at-kind { padding-block:2px; font: 600 12px/1.3 system-ui,sans-serif; }
+.avs-atlas .at-kind { padding-block:2px; font: 600 13px/1.3 system-ui,sans-serif; }
 .avs-atlas .at-pin[aria-pressed=true] .at-label {
     color:var(--cut); background:var(--pigment); text-shadow:none;
     clip-path:polygon(0 0,100% 0,calc(100% - 5px) 50%,100% 100%,0 100%,5px 50%);

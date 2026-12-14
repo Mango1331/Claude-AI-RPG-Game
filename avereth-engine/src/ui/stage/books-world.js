@@ -4,28 +4,50 @@ import { partyControls, tacticOptions } from '../model/party_visible.js';
 import { tacticalLead } from '../../v4/party_actions.js';
 import { partyView } from '../../party.js';
 import { carriedObjects } from '../../v4/trade.js';
-import { restoreOf, profileOf, gearText, sourceText } from '../../v4/items.js';
+import { restoreOf, restoreEffect, profileOf, gearText, sourceText, rankRefusal } from '../../v4/items.js';
 import { itemOf } from '../../derived.js';
 import { pools } from './books-hero.js';
 import { when } from './books-model.js';
 
-function packItem({ ui, model, s, c, act, ask, action, title, note, select, button, render }, item) {
+// Inventory emblems illustrate categories, never an inferred rarity or recipe.
+const marks = {
+    equipment: 'M8 3Q12 10 16 3L22 7 19 12 17 10 18 21H6L7 10 5 12 2 7Z M7 16Q12 18 17 16 M12 8V13',
+    food: 'M3 17Q2 14 6 9L11 5Q17 0 21 7 23 10 20 14L15 19Q7 24 3 17Z M8 8 11 12 M12 5 15 9 M5 12 8 16',
+    consumable: 'M8 3H16L14 8Q20 11 20 16 20 22 12 22 4 22 4 16 4 11 10 8Z M8 8H16 M8 12Q12 14 16 12 M8 15V17',
+    restore: 'M8 2H16V5H8Z M10 5V9A7 7 0 1 0 14 9V5 M9 15H15M12 12V18',
+    tool: 'M4 20 14 10Q12 2 20 3L17 6 18 9 21 10Q20 14 16 13L7 22Z M4 3 8 4 7 6 12 11 10 13 5 8 3 9Z',
+    quest: 'M5 8Q2 8 2 5T5 2H18Q21 2 21 5V18H9Q9 21 6 21L18 21Q21 21 21 18 M6 21Q3 21 4 18L6 5 M10 7H17 M10 11H16',
+};
+function itemHeader(heading, kind) {
+    return `<div class="bb-person"><div class="bb-emblem"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="${marks[kind] || marks.consumable}"/></svg></div>
+        <div>${heading}</div></div>`;
+}
+
+function packItem({ ui, model, s, c, pc, act, ask, action, title, note, select, button, render }, item) {
     const bag = model.inventory;
     const o = model.objects.get(item.id);
     const fx = restoreOf(c, o);
     const p = o && profileOf(c, o);
+    const gear = p || (o?.template && c.items.get(o.template));
+    const sh = s.entities.pc.sheet;
+    const restore = fx && bag.calm && restoreEffect(c, fx, { level: sh.level, current: sh,
+        max: { hp: pc.hp.max, mp: pc.mp.max, sta: pc.sta.max } });
+    const requirement = item.equippable && rankRefusal(c, sh.level, gear);
     const receiver = () => bag.people[ui.receiver];
-    const give = () => ask(`${ui.qty} × ${item.name} an ${receiver().label} geben? Die Übergabe wird sofort gesendet.`,
+    const give = () => ask(`${ui.qty} × ${item.name} an ${receiver().label} geben? Ohne Begleittext wird die Übergabe sofort gesendet.`,
         'Jetzt übergeben', () => action('give', item.id, receiver().id, item.units > 1 ? ui.qty : null));
     const drop = () => ask(item.name + ' fallen lassen?' + (item.quest ? ' Dieses Stück gehört zu einem Auftrag.' : ''),
         'Fallen lassen', () => action('drop', item.id));
     const qty = (text, n, key) => button(text, () => { ui.qty = n; render(key); }, { key, disabled: n < 1 || n > item.units });
-    return title(item.group + (item.quest ? ' · Auftrag' : ''), item.name + ' × ' + item.units) +
-        note(fx ? '+' + fx.amount + ' ' + fx.resource.toUpperCase() : p ? gearText(p) || sourceText(p) : '') +
+    const kind = fx ? 'restore' : item.quest ? 'quest' : item.use;
+    return itemHeader(title(item.group + (item.quest ? ' · Auftrag' : ''), item.name + ' × ' + item.units), kind) +
+        (restore ? note(restore.refused || 'Vorschau · ' + restore.resource.toUpperCase() + ' ' + restore.before + ' → ' + restore.after + ' / ' + restore.max) : '') +
+        note(!restore && fx ? '+' + fx.amount + ' ' + fx.resource.toUpperCase() : p ? gearText(p) || sourceText(p) : '') +
         (item.compare ? '<h4>Vergleich mit der Ausrüstung</h4>' + note(item.compare) : '') + note(item.hint) +
-        `<div class="bb-row">${item.equippable ? act('Ausrüsten', () => action('equip', item.id), 'bb-highlight') : ''}
+        `<div class="bb-row">${item.equippable ? act('Ausrüsten', () => action('equip', item.id), 'bb-highlight', !!requirement) : ''}
         ${item.useAs ? act(item.useAs === 'turn' ? 'Als Zug vorbereiten' : 'Jetzt benutzen', () =>
-            action(item.useAs === 'turn' ? 'useTurn' : 'useNow', item.id), 'bb-highlight') : ''}
+            action(item.useAs === 'turn' ? 'useTurn' : 'useNow', item.id), 'bb-highlight', !!restore?.refused) : ''}
         ${item.drop ? act('Fallen lassen …', drop, 'bb-warn') : ''}</div>` +
         (item.give && receiver() ? '<h4>Übergeben</h4>' +
             select('Empfänger', bag.people.map(r => r.label), ui.receiver, i => { ui.receiver = i; }) +
@@ -48,7 +70,7 @@ export function packBook(ctx) {
     if (ui.tab === 'worn') return nav + browse(bag.worn, x => x.name, x => x.slot, x => {
         const gear = itemOf(s.entities.pc.sheet.equipment[x.slot], c);
         const stats = ['atk', 'matk', 'def', 'mdef'].filter(k => gear?.[k]).map(k => k.toUpperCase() + ' ' + gear[k]);
-        return title(x.slot, x.name) + note([gear?.rank, ...stats].filter(Boolean).join(' · ')) +
+        return itemHeader(title(x.slot, x.name), 'equipment') + note([gear?.rank, ...stats].filter(Boolean).join(' · ')) +
             (x.unequip ? act('Ablegen', () => action('unequip', x.slot)) : note('Ablegen ist in Gefahr gesperrt.'));
     }, { heading, empty: 'Keine Ausrüstung angelegt.' });
     return nav + browse(model.items, x => x.name, x => x.group + ' · × ' + x.units, x => packItem(ctx, x),
@@ -61,8 +83,12 @@ function notes(rows) {
 export function peopleBook(ctx) {
     const { model, ui, entries, act, action, button, api, seal, title, note, tabs, browse } = ctx;
     const local = model.people.filter(p => !p.remembered);
-    const nav = tabs([['here', 'Vor Ort · ' + local.length], ['known', 'Alle bekannten Personen']]);
-    const status = p => [p.remembered ? 'Erinnerung' : p.dead ? 'Verstorben' : p.hostile ? 'Feindlich' : p.party ? 'Party' : 'Vor Ort', p.role].filter(Boolean).join(' · ');
+    const nav = tabs([['here', 'Vor Ort · ' + local.length], ['known', 'Bekannt & erinnert']]);
+    const normalized = text => String(text || '').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+    const status = p => {
+        const presence = p.remembered ? 'Erinnerung' : p.dead ? 'Verstorben' : p.hostile ? 'Feindlich' : p.party ? 'Party' : 'Vor Ort';
+        return !p.role || normalized(p.label) === normalized(p.role) ? presence : presence + ' · ' + p.role;
+    };
     return nav + browse(ui.tab === 'here' ? local : model.people, p => p.label, status, p => {
         const a = p.actions, id = p.id;
         const awareness = ({ aware: 'Aufmerksam', unaware: 'Ahnungslos', suspicious: 'Misstrauisch' })[p.awareness];
@@ -144,7 +170,7 @@ export function chronicleBook({ model, entries, tabs, ui, title, browse }) {
     const nav = tabs([['story', 'Erzählungen'], ['knowledge', 'Wissen']]);
     const excerpt = text => text.length > 78 ? text.slice(0, 76).trimEnd() + '…' : text;
     if (ui.tab === 'knowledge') return nav + browse(entries, x => excerpt(x.text), x => x.stance + ' · ' + x.when,
-        x => title('Aufzeichnung', x.stance) + notes([x]), { terms: x => x.text, empty: 'Keine Einträge im Wissensbuch.' });
+        x => title(x.stance, x.when || 'Aufzeichnung') + '<p>' + esc(x.text) + '</p>', { terms: x => x.text, empty: 'Keine Einträge im Wissensbuch.' });
     return nav + browse(model.pages, x => 'Eintrag ' + x.number, x => excerpt(x.text),
         x => title('Chronik', 'Eintrag ' + x.number) + `<div class="bb-story">${esc(x.text)}</div>`,
         { terms: x => x.text, empty: 'Noch keine abgeschlossenen Erzählungen.' });

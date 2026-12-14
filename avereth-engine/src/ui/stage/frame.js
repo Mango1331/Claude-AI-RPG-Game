@@ -3,6 +3,7 @@ import { placeClass } from '../model/atmosphere.js';
 import { sceneBackgroundState } from '../view/background_layer.js';
 import { guardArea } from '../view/guard.js';
 import { art,landscape } from './figures.js';
+import { placeCaption } from './atlas-model.js';
 import { nav,titles,pools,tableau,creation } from './surface.js';
 
 const by=id=>document.getElementById(id);
@@ -33,7 +34,7 @@ export function installStage({context,composer,enabled,projection,content,record
       <div class="avs-sheet" role="dialog" aria-labelledby="avs-caption" hidden><div class="avs-title"><strong id="avs-caption"></strong>
       <button id="avs-back" aria-label="Buch schließen">Zurück ×</button></div><div id="avs-book"></div></div>`;
     body.append(root);
-    const sheet=root.querySelector('.avs-sheet'),scene=by('avs-scene'),field=by('avs-field'),book=by('avs-book');
+    const sheet=root.querySelector('.avs-sheet'),scene=by('avs-scene'),book=by('avs-book');
     let active=false,reading=0,motion=matchMedia('(prefers-reduced-motion: reduce)').matches?'reduced':'full',style='paint';
     let page=null,origin=null,rev=null,frame=0,last='',returnTo=null,toast=0,pending=null,cleanup,clearScene,clearFx,prep=false;
     const modules={};
@@ -88,7 +89,12 @@ export function installStage({context,composer,enabled,projection,content,record
     }
     function open(key,focus){
         if(!active || !titles[key])return;
-        if(key==='fight'){close();prep=!prep;schedule();return;}
+        if(key==='fight'){
+            close();
+            if(projection.current(context().chat).state.encounter)scene.querySelector('[data-avs-list]')?.focus({preventScroll:true});
+            else {prep=!prep;schedule();}
+            return;
+        }
         const state=projection.current(context().chat).state;
         if(origin!==context().chat || rev!==projection.revision(origin)){schedule();return;}
         const api=apiFor(state,statusModel(state,content()));
@@ -104,6 +110,17 @@ export function installStage({context,composer,enabled,projection,content,record
         }catch(e){console.warn('[Avereth] Buch',e);book.textContent='Dieses Buch konnte nicht geladen werden. Die bisherigen Reiter bleiben unter Werkzeuge erreichbar.';}
     }
     function stopFx(){if(typeof clearFx==='function')clearFx();clearFx=null;by('avs-motion').replaceChildren();}
+    function heading(state,m){
+        const header=by('avs-place');
+        if(!m || m.creation){header.textContent='Dein Abenteuer';return;}
+        const current=state.places?.[state.scene?.at]?.name;
+        const {name,subtitle}=placeCaption(current);
+        const trail=m.place.split(' · ');
+        const detail=document.createElement('small');
+        detail.textContent=[subtitle,...trail.slice(0,-1),m.clock.replace(/^Day /,'Tag ')].filter(Boolean).join(' · ');
+        header.replaceChildren(document.createTextNode(name || trail.at(-1)),detail);
+        header.title=m.place;
+    }
     function backdrop(state){
         const el=by('avs-land'),bg=sceneBackgroundState();
         const pic=bg.on && bg.shown?.place===state.scene?.at ? bg.shown.url : null;
@@ -111,7 +128,8 @@ export function installStage({context,composer,enabled,projection,content,record
         const i=landscape(cls,state.places?.[state.scene?.at]?.name);
         el.dataset.scene=pic?'local':String(i);el.title=pic?'ST-Medium':'Illustrative Ersatzkulisse';
         el.style.backgroundImage=pic?'url('+JSON.stringify(pic)+')':'';
-        el.style.backgroundPosition=pic?'center':(i%2?'99.7%':'0.3%')+' '+(i%4>1?'99.7%':'0.3%');
+        const center=n=>n?'max(151.5cqw,151.5cqh)':'max(50.5cqw,50.5cqh)';
+        el.style.backgroundPosition=pic?'center':'calc(50cqw - '+center(i%2)+') calc(50cqh - '+center(i%4>1)+')';
     }
     function render(){
         const ok=enabled() && !!content();entry.hidden=!ok || active;
@@ -134,7 +152,9 @@ export function installStage({context,composer,enabled,projection,content,record
         if(signature!==last){
             last=signature;
             root.classList.toggle('avs-fighting',fight);
-            by('avs-place').textContent=m && !m.creation?[m.place,m.clock.replace(/^Day /,'Tag ')].filter(Boolean).join('   ·   '):'Dein Abenteuer';
+            by('avs-hud').hidden=!by('chat').querySelector('[class*="avereth-combat-hud"]');
+            root.querySelector('nav [data-avs-open="fight"]').setAttribute('aria-pressed',String(fight));
+            heading(state,m);
             const pin=by('avs-pin');pin.replaceChildren();
             if(m && !m.creation)modules.guild?.questPin(pin,api);
             const meters=by('avs-pools'),markup=pools(m);
@@ -195,7 +215,21 @@ export function installStage({context,composer,enabled,projection,content,record
     by('avs-stop').onclick=()=>by('mes_stop')?.click();
     by('avs-again').onclick=e=>{if(e.detail<=1 && !composer.stageState().busy && !composer.selected())by('option_regenerate')?.click();};
     root.addEventListener('click',e=>{const key=e.target.closest('[data-avs-open]')?.dataset.avsOpen;if(key)open(key);});
-    document.addEventListener('keydown',e=>{if(active && page && e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close();}},true);
+    document.addEventListener('keydown',e=>{
+        if(!active || e.isComposing)return;
+        if(page && e.key==='Escape'){
+            e.preventDefault();e.stopImmediatePropagation();
+            const confirm=book.querySelector('.bb-shade');
+            if(confirm)confirm.querySelector('button')?.click();
+            else close();
+        }
+    },true);
+    root.addEventListener('keydown',e=>{
+        if(page || e.ctrlKey || e.metaKey || e.altKey || e.repeat || !/^[1-9]$/.test(e.key)
+            || e.target.closest('input,textarea,select,[contenteditable=true]'))return;
+        const skill=scene.querySelector('[data-avs-skill="'+e.key+'"]');
+        if(skill){e.preventDefault();e.stopPropagation();skill.click();}
+    });
     composer.onStageUpdate(schedule);schedule();
     return {schedule,reset(){pending=null;stopFx();close();last='';schedule();},book(chat,index){
         if(!active || origin!==chat || index<0)return;

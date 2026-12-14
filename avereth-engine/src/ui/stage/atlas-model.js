@@ -27,6 +27,14 @@ function description(p, view, content) {
     return [kinds[p.kind] || 'Ort', ['wilderness', 'region'].includes(p.kind) ? 'forest' : p.kind === 'district' ? 'city' : 'stone'];
 }
 
+// Use the confirmed place name only. An explicit trading role and a recorded
+// locative clause may be typeset separately without changing the saved name.
+export function placeCaption(raw) {
+    const [caption, where] = String(raw ?? '').split(/,\s+(?=(?:an?|half|one|two|three|\d+)\b.*\b(?:hour|mile|day|minute)s?\b)/i, 2);
+    const [name, subtitle] = caption.split(/\s+—\s+(?=(?:buyer|seller|trader|merchant|dealer)\b)/i, 2);
+    return { name, subtitle, where };
+}
+
 export function atlasModel(s, content) {
     const { blocked, options } = travelOptions(s, content);
     const known = Object.values(s.places || {}).filter(p => knownPlace(s, p.id));
@@ -45,9 +53,7 @@ export function atlasModel(s, content) {
     for (const p of known) {
         const node = rooms.get(p.id);
         const [type, art] = node && !node.gate ? ['Raum', 'chamber'] : description(p, view, content);
-        // Keep a recorded locative clause in the notes, off the map label.
-        const [caption, where] = p.name.split(/,\s+(?=(?:an?|half|one|two|three|\d+)\b.*\b(?:hour|mile|day|minute)s?\b)/i, 2);
-        const [name, subtitle] = caption.split(/\s+—\s+(?=(?:buyer|seller|trader|merchant|dealer)\b)/i, 2);
+        const { name, subtitle, where } = placeCaption(p.name);
         const here = p.id === s.scene.at;
         const hints = [where, ...(p.reports || []).map(r => r.where)].filter(t => typeof t === 'string' && t.trim());
         entries.set(p.id, {

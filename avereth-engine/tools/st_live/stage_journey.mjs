@@ -193,15 +193,22 @@ async function longChat({page,fixture,shot,check,details,status,click,open,leave
     check.historical = prior.n === 199 && prior.events === 1742 && prior.gold === 558 && !prior.errors;
     await open();
     await shot('market');
-    const width = async () => Math.round((await page.locator('#chat').boundingBox())?.width || 0);
-    const widths = [await width()];
+    const measure = () => page.locator('#chat').evaluate(el => ({
+        visible:el.checkVisibility({visibilityProperty:true,checkVisibilityCSS:true}), inert:el.inert,
+        width:Math.round(el.getBoundingClientRect().width), scrollHeight:el.scrollHeight,
+        field:Math.round(document.querySelector('#avs-field').getBoundingClientRect().width)
+    }));
+    const reader = [await measure()];
     for (const label of ['wide','closed','normal']) {
         await click('#avs-read');
         await shot('reading-'+label);
-        widths.push(await width());
+        reader.push(await measure());
     }
-    details.readerWidths = widths;
-    check.reader = widths[1] > widths[0] && widths[2] < widths[0] && widths[3] === widths[0];
+    details.reader = reader;
+    const [normal,wide,closed,restored] = reader;
+    check.reader = normal.visible && wide.visible && wide.width > normal.width && !closed.visible && closed.inert &&
+        closed.field > normal.field && restored.visible && !restored.inert && restored.width === normal.width;
+    check.closedReader = closed.scrollHeight <= Math.max(normal.scrollHeight,restored.scrollHeight)*1.1;
     await page.emulateMedia({colorScheme:'light',reducedMotion:'reduce'});
     details.contrast = await page.evaluate(() => {
         const rgb = color => color.match(/[0-9.]+/g).slice(0,3).map(Number);

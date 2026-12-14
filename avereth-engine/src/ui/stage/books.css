@@ -132,3 +132,10 @@
     .avs-books :is(.bb-attrs,.bb-values,.bb-step) { column-gap: .5em; }
     .avs-books .bb-attrs { grid-template-columns: 1fr; }
 }
+.avs-books .bb-emblem {
+    display: grid; place-items: center; flex: none; width: clamp(58px, 8cqw, 88px); aspect-ratio: 1;
+    color: var(--avs-gold); border: 1px solid #bc9e6d; border-radius: 12%;
+    background: radial-gradient(ellipse at 42% 34%, #64553c, #292a29 75%);
+    outline: 1px solid var(--bb-line); outline-offset: -5px;
+}
+.avs-books .bb-emblem svg { width: 65%; }

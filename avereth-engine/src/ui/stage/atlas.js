@@ -190,7 +190,7 @@ export function mountAtlas(container, api) {
     function highlight() {
         for (const [id,pin] of pins) {
             pin.setAttribute('aria-pressed',String(selected === id));
-            const sequence = recent.map((r,i) => below(get(id), r) ? i+1 : 0).filter(Boolean);
+            const sequence = recent.map((r,i) => (inVault() ? id === r : below(get(id), r)) ? i+1 : 0).filter(Boolean);
             const note = pin.querySelector('.at-number');
             note.textContent = tab === 'Verlauf' ? sequence.join(' · ') : '';
         }
@@ -209,6 +209,9 @@ export function mountAtlas(container, api) {
         diagram = layout(cards,w,h,edition);
         root.dataset.plate = edition;
         fit = Math.max(.8,Math.min(w/diagram.width, h/diagram.height, 1));
+        // When the drawing was shrunk to fit one axis, also use the extra
+        // space in the other axis. Preserve the same minimum room spacing.
+        if (fit < 1) diagram = layout(cards,w/fit,h/fit,edition);
         if (!cache.has(edition)) {
             const background = block('at-relief');
             background.innerHTML = plate(edition);
@@ -292,7 +295,7 @@ export function mountAtlas(container, api) {
         picture.dataset.motif = landscape({ frame, fn: p.art === 'guild' ? 'guild_hall' : null }, p.name);
         picture.setAttribute('aria-hidden','true');
         pane.append(picture);
-        pane.append(block('at-heading',`${kind(p)}   ·   ${who(p)}`),block('at-title',p.name));
+        pane.append(block('at-title',p.name),block('at-heading',`${kind(p)}   ·   ${who(p)}`));
         if (canOpen(p)) pane.append(button('at-open', p.id === dungeon?.id ? 'Dungeonkarte öffnen ›' : 'Unterorte öffnen ›', () => enter(p.id)));
         if (p.room?.danger) pane.append(block('at-alert',`Zurückgelassene Gegner · ${p.room.danger}`));
         for (const q of p.quests) quest(q);
@@ -306,7 +309,7 @@ export function mountAtlas(container, api) {
         for (const hint of p.hints) pane.append(block('at-note',hint));
         for (const note of p.room?.notes || []) pane.append(block('at-note',note.name));
         if (inVault()) ways(p);
-        else if (p.id === scope || canOpen(p)) {
+        else if (p.id === scope) {
             if (p.children.length) pane.append(block('at-heading','Unterorte'));
             for (const id of p.children) pane.append(item(id, get(id).here ? '◆' : '◇',get(id).type));
         }
@@ -327,12 +330,13 @@ export function mountAtlas(container, api) {
         pane.append(block('at-meta','Ziel wählen, dann den Reisebefehl übernehmen.'));
         const branch = (into,id) => {
             const p = get(id);
-            if (p.travel.length) into.append(item(id, p.travel.every(o => o.disabled) ? '×' : '›', p.type));
             const children = p.children.filter(k => destinations.has(k));
-            if (!children.length) return;
+            const destination = item(id, p.travel.every(o => o.disabled) ? '×' : '›', p.type);
+            if (!children.length) return into.append(destination);
             const wrap = element('details','at-route');
             wrap.append(element('summary','',p.name));
             wrap.open = below(p,here);
+            if (p.travel.length) wrap.append(destination);
             for (const child of children) branch(wrap,child);
             into.append(wrap);
         };

@@ -70,6 +70,8 @@ const ST = process.env.AVERETH_ST_DIR;
 // the smokes write into data/default-user and delete test chats: only in a marked Avereth sandbox, never a personal
 // SillyTavern (tools/st_live/sandbox.mjs; npm run smoke:st:isolated makes and runs one)
 assertSandbox(ST);
+// Explicit isolated stage mode shares this exact setup, card, mock and teardown, but runs its own focused journey.
+const stage = process.env.AVERETH_SMOKE_STAGE === '1' || import.meta.url.endsWith('?stage') ? await import('./stage_smoke.mjs') : null;
 const ENGINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
 const USER = path.join(ST, 'data/default-user');
 const lorebookProbe = { n: 0, lines: process.env.AVERETH_LOREBOOK_PROBE ? JSON.parse(fs.readFileSync(process.env.AVERETH_LOREBOOK_PROBE, 'utf8')) : [] };
@@ -244,6 +246,7 @@ const mock = http.createServer(async (req, res) => {
         res.writeHead(200, { 'content-type': 'application/json' });
         res.end(JSON.stringify({ error: { message: 'An unexpected error has occurred.', type: 'server_error', code: 'internal_server_error' } })); return;
     }
+    if (stage) text = await stage.mockReply(physical, text, res);
     if (await scriptedNarratorResponse(res, purpose, j, text, TURNS[0].answer)) return;
     if(users.includes('REQUEST_CONTROL_DELAY'))delay=700;
     // hub272 (review of .275): a narration that takes a moment, to press Escape while it runs
@@ -272,7 +275,8 @@ const st = spawn(process.execPath, ['server.js', '--port', String(PORTS.st), '--
 let stOut = '';
 st.stdout.on('data', (d) => { stOut += d; });
 st.stderr.on('data', (d) => { stOut += d; });
-for (let i = 0; i < 120 && !/listening on/.test(stOut); i++) await sleep(500);
+// Several independent stage sandboxes can compile ST’s frontend at the same time.
+for (let i = 0; i < (stage ? 360 : 120) && !/listening on/.test(stOut); i++) await sleep(500);
 // review of .275: drive only the SillyTavern this run started; another one on the port would be reconfigured and saved
 if (!/listening on/.test(stOut) || st.exitCode !== null) {
     console.error(`The SillyTavern of this sandbox did not start on port ${PORTS.st}; nothing is driven.\n${stOut.slice(-1500)}`);
@@ -296,7 +300,7 @@ page.on('response', async (r) => {
     try { if (/\/api\//.test(r.url()) && (await r.text()).includes(DUMMY_KEY)) keyInBrowser.push(`response ${r.url()}`); } catch { /* bodies of redirects and aborted requests */ }
 });
 let result = null;
-try {
+scenario: try {
     await page.goto(`http://127.0.0.1:${PORTS.st}/`, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('dialog[open]', { timeout: 15000 }).catch(() => {});
     await page.evaluate(() => {
@@ -399,6 +403,10 @@ try {
         if (!r.ok) throw new Error(`Runner send failed: ${r.problem} (pending saves: ${driver.pendingSaves.size})`);
     }
 
+    if (stage) {
+        result = await stage.play({ page, send, idle, calls, pageErrors, keyInBrowser, greeting, turns: TURNS, hud: actionHudTurns[0], out: HERE });
+        break scenario;
+    }
     await send('Mage');
     await send('Flame Lance + Arcane Wave');
     const afterCreation = calls.filter((c) => c.purpose === 'plan').length;
@@ -765,6 +773,8 @@ try {
 }
 
 // ------------------------------------------------------------------------------------------------ checks
+if (stage) stage.finish(HERE, result);
+else {
 const chatDir = path.join(USER, 'chats', CARD);
 const chatText = fs.existsSync(chatDir) ? fs.readdirSync(chatDir).map((f) => fs.readFileSync(path.join(chatDir, f), 'utf8')).join('\n') : '';
 const { toggle, greeting, afterCreation, steps, status } = result;
@@ -889,3 +899,4 @@ console.log(JSON.stringify(checks, null, 1));
 console.log(JSON.stringify({ calls: calls.map((c) => `${c.purpose}${c.purpose === 'narrator' ? '' : ` t=${c.temperature}`}`), status, keyInBrowser, pageErrors: pageErrors.slice(0, 5) }, null, 1));
 console.log(Object.values(checks).every(Boolean) ? 'LIVE SILLYTAVERN SMOKE C: OK' : 'LIVE SILLYTAVERN SMOKE C: FAILED');
 process.exit(Object.values(checks).every(Boolean) ? 0 : 1);
+}

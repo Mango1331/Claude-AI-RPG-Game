@@ -5,10 +5,10 @@ import { gunzipSync } from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { foldChat } from '../../src/host.js';
 import { hash32 } from '../../src/util.js';
-import { runCommands } from '../../src/commands.js';
+import { pointPreview, runCommands } from '../../src/commands.js';
 import { applyEvent } from '../../src/state.js';
 import { deriveCharacter } from '../../src/derived.js';
-import { pointPreview, storyPages, journal, personIndex } from '../../src/ui/stage/books-model.js';
+import { storyPages, journal, personIndex } from '../../src/ui/stage/books-model.js';
 
 const content = await loadProductContent();
 const SC = JSON.parse(gunzipSync(fs.readFileSync(new URL('./fixtures/scenarios.json.gz', import.meta.url)))).scenarios;

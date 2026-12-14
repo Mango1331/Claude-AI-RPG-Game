@@ -1,28 +1,11 @@
-// Display projections for the stage books. The command handler and the event reducer
-// also drive the points preview. Neither the projection nor its events are persisted.
-import { runCommands } from '../../commands.js';
-import { applyEvent } from '../../state.js';
-import { deriveCharacter } from '../../derived.js';
-import { clone, formatClock, hash32 } from '../../util.js';
+// Read-only projections for the stage books.
+import { formatClock, hash32 } from '../../util.js';
 import { rec } from '../../host.js';
 import { knowledgeOf, propText, memoriesOf, momentsWith } from '../../knowledge.js';
 import { knownPlace } from '../../v4/place_book.js';
 import { placeName } from '../../v4/domain.js';
 import { knownHandle, knownRole } from '../model/visibility.js';
 import { peopleModel } from '../model/people.js';
-
-export function pointPreview(s, content, picks) {
-    const pairs = content.rules.stats.filter(k => Number.isSafeInteger(picks[k]) && picks[k] > 0);
-    const command = '#assign ' + pairs.map(k => k + ' ' + picks[k]).join(' ');
-    const before = deriveCharacter(s.entities.pc.sheet, content);
-    const current = { before, after: before, command: null, left: s.entities.pc.sheet.free_points || 0 };
-    if (!pairs.length || s.encounter || s.pending_combat?.length || s.entities.pc.status === 'dead') return current;
-    const { events } = runCommands(s, content, command);
-    if (events.length !== pairs.length || events.some(e => e.t !== 'stat.assigned')) return current;
-    const copy = clone(s);
-    for (const e of events) applyEvent(copy, e);
-    return { before, after: deriveCharacter(copy.entities.pc.sheet, content), command, left: copy.entities.pc.sheet.free_points };
-}
 
 // Read the active answer only. No swipes, player commands, extracted data, HUD,
 // hidden context, system answers, unplayed messages or stale narrative records.

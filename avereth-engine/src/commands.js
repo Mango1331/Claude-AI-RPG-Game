@@ -486,6 +486,21 @@ function journal(state, content) {
     return L.join('\n');
 }
 
+// Read-only #assign projection. Only the derived values, free count and proposed
+// command leave this module. The UI never applies events or receives the scratch state.
+export function pointPreview(s, content, picks) {
+    const pairs = content.rules.stats.filter(k => Number.isSafeInteger(picks[k]) && picks[k] > 0);
+    const command = '#assign ' + pairs.map(k => k + ' ' + picks[k]).join(' ');
+    const before = deriveCharacter(s.entities.pc.sheet, content);
+    const current = { before, after: before, command: null, left: s.entities.pc.sheet.free_points || 0 };
+    if (!pairs.length || inFight(s) || s.entities.pc.status === 'dead') return current;
+    const { events } = runCommands(s, content, command);
+    if (events.length !== pairs.length || events.some(e => e.t !== 'stat.assigned')) return current;
+    const copy = clone(s);
+    for (const e of events) applyEvent(copy, e);
+    return { before, after: deriveCharacter(copy.entities.pc.sheet, content), command, left: copy.entities.pc.sheet.free_points };
+}
+
 /**
  * Run a '#' command line.
  * @returns {{panels: string[], events: object[], llm: null | {kind: 'system', question: string}}}

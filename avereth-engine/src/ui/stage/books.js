@@ -2,7 +2,8 @@ import { esc } from '../view/components.js';
 import { statusModel } from '../model/status.js';
 import { growthModel } from '../model/growth.js';
 import { sheetModel, inventoryModel, presentModel } from '../model/panes.js';
-import { pointPreview, journal, storyPages, personIndex } from './books-model.js';
+import { pointPreview } from '../../commands.js';
+import { journal, storyPages, personIndex } from './books-model.js';
 import { heroBook } from './books-hero.js';
 import { packBook, peopleBook, partyBook, chronicleBook } from './books-world.js';
 

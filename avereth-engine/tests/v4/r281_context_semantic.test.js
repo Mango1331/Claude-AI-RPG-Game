@@ -145,7 +145,7 @@ const LAGEN = [
         ['P', 'the search, rolled', 'SEARCH CHECK (PER 7 vs 6)'], ['S', 'the population it hunts', 'fen adder, body-plan serpent, individual levels 4-7'], ['S', 'the adder here', 'Fen Adder A [mon.addernear_bank]']] },
     { id: 'rast_lager', art: 'Rast', run: turn('b17-mage', 109), situations: ['possession'], facts: [
         ['P', 'the sleep, booked', 'SLEEPS until morning'], ['P', 'what came back', 'HP 110→125/125'], ['P', 'the time after it', 'Day 3, 08:00'],
-        ['P', 'the contract count', '2 of 5 fen adder'], ['S', 'the adder that saw him', 'Fen Adder G [mon.monbigadder]']] },
+        ['P', 'the contract count', '2 of 5 fen adder'], ['S', 'the adder that saw him', 'Fen Adder A [mon.monbigadder]']] }, // ADAPTED .289 B3: letters of those in play (was "Fen Adder G")
     { id: 'dungeon_begleiter', art: 'Dungeon', run: turn('user21', 25), situations: ['dungeon', 'possession'], facts: [
         ['P', 'the room', 'he is in Glimmerdeep Grotto › part 1 of level 1'], ['P', 'the ways', 'WAYS FROM HERE'], ['P', 'the level\'s instance', 'LEVEL 1 (the engine\'s, cycle 1)'],
         ['P', 'the threats of the level', '3 glass beetle (foes): all 3 defeated'], ['P', 'a companion', 'Doran [npc.doran]'], ['P', 'a companion', 'Tam [npc.tam]'],

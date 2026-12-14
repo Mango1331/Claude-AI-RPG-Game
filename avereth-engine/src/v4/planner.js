@@ -24,7 +24,7 @@ import { formatGold } from '../economy.js';
 import { spendsStatPoints, assignHint } from '../commands.js';
 import { mentionedSkills } from '../intent.js';
 import { activeHostiles } from '../combat.js';
-import { attackTargetHere, sceneHandle, tacticalHere, areaCaught, sceneStep, burstAim, sideOf, uniqueAreaAim } from './scene_handles.js';
+import { attackTargetHere, sceneHandle, inPlay, tacticalHere, areaCaught, sceneStep, burstAim, sideOf, uniqueAreaAim } from './scene_handles.js';
 import { routePlaces } from './catalog.js';
 import { itemEffectOf, rulesetOf, skillOf } from '../content.js';
 import { actionsOf, weaponAttackOf, weaponAttackNamed } from '../derived.js';
@@ -1391,7 +1391,8 @@ function namedPeer(state, content, target, quote) {
     const names = (h) => new RegExp(`(?:^|[^\\p{L}\\p{N}])${flat(h[0]).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=$|[^\\p{L}\\p{N}])`, 'u').test(flat(q))
         || (h[2] !== 'I' && new RegExp(`(?:^|[^A-Za-z'])${h[2]}(?=\\s*(?:$|[.,;:!?]|\\s(?:and|then|with|again|before|after|first|now)\\b))`).test(q.trim()));
     if (names(mine)) return null;
-    const peers = Object.values(state.entities).filter((e) => e.id !== target && (e.kind === 'creature' || e.kind === 'npc'))
+    // User30 .289 (B3): a letter names one of those in play (scene_handles.js inPlay), never one dead elsewhere long ago
+    const peers = Object.values(state.entities).filter((e) => e.id !== target && (e.kind === 'creature' || e.kind === 'npc') && inPlay(state, e))
         .map((e) => [e, split(sceneHandle(state, content, e.id, { c: true }))]).filter(([, h]) => h && flat(h[1]) === flat(mine[1]) && names(h));
     if (peers.length !== 1) return null;
     const [e, h] = peers[0];

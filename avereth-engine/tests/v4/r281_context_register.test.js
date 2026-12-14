@@ -361,7 +361,10 @@ const LEGACY = {
     'b16-rogue-sale#7@1400': 'edcf5e86d123cc71', 'b16-rogue-sale#7@600': '6cbd44fe609d8978', 'b16-rogue-sale#9@1400': '4bf8b31bb38c76d8', 'b16-rogue-sale#9@600': 'ee7ed7a4e198cd54',
     'b16-rogue-sale#35@1400': 'f14c7835462a5a38', 'b16-rogue-sale#35@600': '2691e26d29d1a00e', 'b16-rogue-sale#71@1400': '7ada9b5f72b8d000', 'b16-rogue-sale#71@600': '4352fce9577e3d68',
     'b17-mage#33@1400': 'c3bb88d57739295a', 'b17-mage#33@600': '663fd895bc54f1bf', 'b17-mage#87@1400': '4c215ee2a636da4c', 'b17-mage#87@600': '4502a26de40c0c35',
-    'b17-mage#109@1400': '97e69dc67f43cc66', 'b17-mage#109@600': '35cee413d407ad0f', 'b17-rogue#19@1400': '0cb8c447d08f6961', 'b17-rogue#19@600': '5393771a597fb919',
+    // ADAPTED User30 .289 (B3, C30-06): b17-mage#109 shows the adder lying here as "Fen Adder A" (until bee563c9 "Fen Adder
+    // G": six adders dead elsewhere held the letters A–F); that handle is the only difference of the text at both budgets
+    // (until here 97e69dc67f43cc66 / 35cee413d407ad0f)
+    'b17-mage#109@1400': '277ed8750842bd35', 'b17-mage#109@600': 'e7e5ed9119f4c5ec', 'b17-rogue#19@1400': '0cb8c447d08f6961', 'b17-rogue#19@600': '5393771a597fb919',
     'user21#25@1400': '003745880c264b71', 'user21#25@600': 'cb2d11922f0f0fe8', 'user21#49@1400': '6bd9e719d61b7fac', 'user21#49@600': 'db5a35318f6cda55',
     'user21#57@1400': 'a2c1fa2bbc277a08', 'user21#57@600': '95112b21cc1fdad5',
 };

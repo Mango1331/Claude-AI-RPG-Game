@@ -40,7 +40,9 @@ test('E3 C1: a person named at the first contact gets no anchor in that same pre
     const s = tamFirst();
     assert.equal(s.scene.since[TAM], 3);
     const r = reply(s, [fact(TAM, 'manner', 'dry and teasing with newcomers')], u2[8].mes, 8);
-    assert.deepEqual([asserted(r).length, rules(r)], [0, ['anchor_first_contact']]);
+    // ADAPTED User30 .289 (B5, C30-11): his "Hello yeah my Name is Alaric Red" (u2[7]) is his introduction now (a short
+    // opener before it), and the reply books his name for Tam (a fact of Alaric's); no fact of Tam's, as before
+    assert.deepEqual([asserted(r).filter((f) => f.s !== 'pc').length, rules(r)], [0, ['anchor_first_contact']]);
     assert.ok(!/manner:/.test(header(r.state, TAM, 'Tam')), 'the card has no anchor');
     const n = reply(s, [{ scene: null, seq: 1, type: 'person.new', ref: 'porter', name: null, role: 'porter', desc: ['broad porter with a rope over his shoulder'], armed: null, present: true, relevant: true, threat: false, at: s.scene.at, band: 'SHORT', distinct_from: null },
         fact('porter', 'voice', 'slow, gravelly, every word weighed')], 'A broad porter with a rope over his shoulder spoke slowly, every word weighed.', 8);

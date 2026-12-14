@@ -299,9 +299,13 @@ export function pcSaysName(s, input, nameValue, { naming = false, present = null
         if (!match) return false;
         const lead = normText(clause.slice(0, match.index)).replace(/^["'\s]+|["',:\s]+$/g, '');
         if (speechTo(lead, false)) return true;
+        // User30 .289 (B5, C30-11): a short word of his own before a plain introduction ("Just call me Alaric", "You can
+        // call me Alaric", "Please, call me Alaric") is his introduction as well – never negated, never a thought, never
+        // a third person's line (any other lead stays none)
         const spoken = index % 2 === 0 && (match[1]
             ? lead.split(/,\s*/).every((w) => !w || names.has(w) || LOOSE_LEAD.test(w)) && !negated(clause)
-            : lead.split(/,\s*/).every((w) => !w || names.has(w) || /^(?:hello|hi|hey)$/.test(w)));
+            : lead.split(/,\s*/).every((w) => !w || names.has(w) || /^(?:hello|hi|hey)$/.test(w))
+                || (lead.split(/,\s*/).every((w) => !w || names.has(w) || INTRO_LEAD.test(w)) && !negated(clause)));
         if (spoken) speechTo(normText(clause.slice(match.index + match[0].length)).replace(/^["',:\s]+|["',:\s]+$/g, ''), true);
         return spoken;
     }));
@@ -312,6 +316,10 @@ export function pcSaysName(s, input, nameValue, { naming = false, present = null
 // greeting or opening, nothing that makes it someone else's line ("he says it's Alaric", "don't tell him it's Alaric")
 const LOOSE_OPENER = "(?:first(?: of| off)?|well|so|right|alright|aye|yes|yeah|sure|fine|look|listen|oh|ah|ok|okay|and|hello|hi|hey|greetings|good (?:morning|day|evening))";
 const LOOSE_LEAD = new RegExp(`^(?:${LOOSE_OPENER}(?:[,\\s]+${LOOSE_OPENER}){0,2})?$`);
+// User30 .289 (B5): the short words before a plain introduction ("just", "simply", "please", "you can/may"), with the
+// openers above; at most three of them
+const INTRO_OPENER = `(?:just|simply|please|you can|you may|you could|then|now|${LOOSE_OPENER.slice(3, -1)})`;
+const INTRO_LEAD = new RegExp(`^(?:${INTRO_OPENER}(?:[,\\s]+${INTRO_OPENER}){0,2})?$`);
 
 // a call to the whole company ("everyone", "all of you", "to them"; engine.js until .280)
 const GROUP_RE = /\b(?:everyone|everybody|all of you|you all|the (?:group|room|crowd|table|company)|(?:to|at|toward|towards) them)\b/i;

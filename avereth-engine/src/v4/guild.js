@@ -6,7 +6,7 @@
 import { rulesetOf as deliveryRuleset, speciesAnchor, speciesMatches } from '../content.js';
 import { deliveryStatus, confirmsOnly, nonphysicalDelivery, deliveryWhere, genericRecipient } from './delivery.js';
 import { nearDungeons, dungeonText, rankText, guildRecord, trueDungeonOf } from './dungeon.js';
-import { clearOf, clearDone, clearTarget, clearReference, cullPopulation, slotNameOf, floorAt, sinceTaken } from './living.js';
+import { clearOf, clearDone, clearTarget, clearReference, cullPopulation, slotNameOf, floorAt, sinceTaken, livingOf, renewText } from './living.js';
 import { O, S, I, E, A, N, validate } from './schema.js';
 import { extractJsonObject } from './json.js';
 import { setFactEvents, perceivers, knows, truth, currentFacts, entityLabel, PC_FULL_NAME_FACT, PC_NAME_FACT } from '../knowledge.js';
@@ -537,7 +537,12 @@ export function goalText(s, content, q, { board = false, danger = false } = {}) 
     const clear = clearOf(s, q);
     if (clear) {
         const name = s.places[clear.dungeon]?.name || clear.dungeon;
-        if (board || q.status !== 'active') return ` — Clear ${name}, level ${clear.floor}${q.status === 'listed' && activeClearConflict(s, q) ? ' — ALREADY ACTIVE under another contract; cannot take a second one' : ''}`;
+        // User30 .289 (B6, C30-17): a level cleared this cycle says so where the contract is offered, with the Dungeon's
+        // renewal (living.js renewText): taken now, only his clear after that renewal fulfils it
+        const x = livingOf(s, clear.dungeon);
+        const done = x && q.status === 'listed' ? x.run.floors[clear.floor]?.cleared : null;
+        const cycle = done ? ` · level ${clear.floor} already cleared this cycle (${done.credit === 'pc' ? 'by him' : 'by others'}); the Dungeon ${renewText(s, x)}: only his clear after the renewal fulfils it` : '';
+        if (board || q.status !== 'active') return ` — Clear ${name}, level ${clear.floor}${cycle}${q.status === 'listed' && activeClearConflict(s, q) ? ' — ALREADY ACTIVE under another contract; cannot take a second one' : ''}`;
         return ` — Clear ${name}, level ${clear.floor}: ${clearDone(s, q).text}`;
     }
     const kills = (q.objectives || []).filter((o) => o.verb === 'DEFEAT' && Number.isInteger(o.qty) && o.qty > 0);
@@ -549,7 +554,10 @@ export function goalText(s, content, q, { board = false, danger = false } = {}) 
     // T7 (Mechanikrunde): what the count of a world hunt takes, and why its latest ends of the family did not count
     const tally = defeatTally(s, content, q);
     const not = tally.flatMap((t) => t.not || []).slice(0, 2);
-    return ` — ${tally.map((t) => `${t.done}/${t.qty} defeated`).join(', ')}${huntRuleText(s, q) ? ` · ${huntRuleText(s, q)}` : ''}${not.length ? ` · not counted: ${not.join('; ')}` : ''}${risk}`;
+    // User30 .289 (B1, C30-04): a hunt the engine counts is READY by that count, the desk's own check (contractReady),
+    // whether or not the story said so; derived here, never a second state of the contract
+    const ready = q.count_rule && contractReady(s, content, q, { c: true }).mode === 'engine_count' ? ' · READY for turn-in' : '';
+    return ` — ${tally.map((t) => `${t.done}/${t.qty} defeated`).join(', ')}${huntRuleText(s, q) ? ` · ${huntRuleText(s, q)}` : ''}${not.length ? ` · not counted: ${not.join('; ')}` : ''}${risk}${ready}`;
 }
 
 /**
@@ -605,6 +613,8 @@ export function statusCorrection(q) {
     return `"${q.title}" is ${state} (the engine's state; the story does not change it).`;
 }
 
+/** "2 of 2 boars": the engine's count of a hunt, without what it did not count (B1: the READY line and notice). */
+export const engineCountText = (s, content, q) => tallyText(defeatTally(s, content, q).map(({ not, ...t }) => t));
 /** The DEFEAT objectives whose number the engine's count has not reached yet. */
 export const countShort = (s, content, q) => defeatTally(s, content, q).filter((t) => t.done < t.qty);
 
@@ -644,7 +654,8 @@ export function readyText(s, content, q, { c = false } = {}) {
         return `NOT READY FOR TURN-IN: ${Object.values(g.objectives).filter((x) => !x.met).map((x) => x.why).join('; ')}`;
     }
     const r = contractReady(s, content, q, { c });
-    if (r.ok) return `READY FOR TURN-IN: ${r.mode === 'dungeon_clear' ? 'he cleared the level' : r.mode === 'story_outcome' ? q.ready_note || 'desired outcome achieved' : r.mode === 'goods' ? `the goods are in his hands (${goodsText(q)})` : `the listed proof is in hand (${proofText(q)})`}`;
+    // User30 .289 (B1, C30-04): a hunt the engine counts is ready by its count, not by a proof it never lists
+    if (r.ok) return `READY FOR TURN-IN: ${r.mode === 'dungeon_clear' ? 'he cleared the level' : r.mode === 'engine_count' ? `the engine's count is met (${engineCountText(s, content, q)})` : r.mode === 'story_outcome' ? q.ready_note || 'desired outcome achieved' : r.mode === 'goods' ? `the goods are in his hands (${goodsText(q)})` : `the listed proof is in hand (${proofText(q)})`}`;
     // Prototype C (4.3.0-c.6): the story's readiness that the goods do not bear out (not in his hands, not handed over)
     if (c && ((q.ready && (r.mode === 'goods_missing' || r.mode === 'not_delivered')) || r.mode === 'not_cleared')) return `NOT READY FOR TURN-IN: ${r.reason}`;
     return q.ready ? NOT_READY_COUNT : null;

@@ -219,3 +219,30 @@ export function uniq(list) {
 export function joinList(list, empty = 'none') {
     return list && list.length ? list.join(', ') : empty;
 }
+
+// User30 .289 (B3, C30-06): one of a kind as a display names it ("boars" → "boar", "grey wolves" → "grey wolf"): the head
+// noun (its last word) in the singular; words with no plural form of their own stay. Display only: ids, species and
+// matching keep their words.
+const ONE_IRREGULAR = { mice: 'mouse', lice: 'louse', geese: 'goose', oxen: 'ox', teeth: 'tooth', feet: 'foot', children: 'child', people: 'person', dice: 'die', women: 'woman' };
+// "bones": the content's kind "risen bones" (lore.json, Old Crown Catacombs) is one creature ("Risen Bones A")
+const ONE_SAME = new Set(['deer', 'sheep', 'fish', 'swine', 'moose', 'bison', 'elk', 'salmon', 'trout', 'cattle', 'vermin', 'species', 'series', 'cyclops', 'aurochs', 'kin', 'undead', 'dead', 'bones']);
+export function oneOfKind(text) {
+    const words = String(text ?? '').split(/(\s+)/);
+    const i = words.length - 1;
+    const w = words[i];
+    const low = w.toLowerCase();
+    if (low.length <= 3 || ONE_SAME.has(low) || !/^[a-z-]+$/i.test(w)) return text;
+    const keep = (one) => (w[0] === w[0].toUpperCase() ? one[0].toUpperCase() + one.slice(1) : one);
+    let one = ONE_IRREGULAR[low] || null;
+    if (!one && /men$/.test(low) && !/(?:amen|omen|imen|ymen)$/.test(low)) one = low.replace(/men$/, 'man');
+    else if (!one && /(?:us|is|ss|ous)$/.test(low)) return text;
+    else if (!one && /[^aeiou]ies$/.test(low)) one = low.replace(/ies$/, 'y');
+    else if (!one && /ieves$/.test(low)) one = low.replace(/ves$/, 'f');
+    else if (!one && /[lr]ves$/.test(low)) one = low.replace(/ves$/, 'f');
+    else if (!one && /(?:kni|wi|li)ves$/.test(low)) one = low.replace(/ves$/, 'fe');
+    else if (!one && /(?:ss|sh|ch|x|z)es$/.test(low)) one = low.replace(/es$/, '');
+    else if (!one && /s$/.test(low)) one = low.replace(/s$/, '');
+    if (!one) return text;
+    words[i] = keep(one);
+    return words.join('');
+}

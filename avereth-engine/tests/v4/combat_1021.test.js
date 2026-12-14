@@ -15,6 +15,7 @@ import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 import { combatTruth } from '../../src/v4/combat_truth.js';
 import { lootEvents } from '../../src/v4/loot.js';
 import { Chat4 } from './harness.js';
+import { sceneHandle } from '../../src/v4/scene_handles.js';
 
 const content = await loadContent();
 const fx = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/v4/live_1021b.json'), 'utf8'));
@@ -69,17 +70,21 @@ test('combat 21.10: no temperament on the planner path: the skeleton Alaric stri
     assert.ok(!mine.some((x) => /skittish/.test(x.why || '')));
 });
 
+// ADAPTED User30 .289 (B3, C30-06): the letters count the skeletons in play – the two of this room (C alive, D dead
+// here); the two killed in earlier rooms no longer hold A and B. The live run's "D" and "C" are B and A on this build;
+// the same message by the letters it shows now (was fx.messages[45] "*i Basic Attack D*" and "Restless Skeleton D")
 test('combat 21.10: "*i Basic Attack D*" with D dead attacks no one: not C in its place; nothing spent, no XP', async () => {
     const g = live(45);
     assert.equal(g.state().entities[D].status, 'dead');
-    const r = await say(g, fx.messages[45].mes, { type: 'use_skill', skill: 'mage.basic_attack', target: C, quote: 'i Basic Attack D' });
+    assert.deepEqual([C, D].map((id) => sceneHandle(g.state(), content, id, { c: true })), ['Restless Skeleton A', 'Restless Skeleton B']);
+    const r = await say(g, '*i Basic Attack B*', { type: 'use_skill', skill: 'mage.basic_attack', target: C, quote: 'i Basic Attack B' });
     assert.ok(!r.events.some((e) => e.t === 'encounter.started'), 'no fight opened on C');
     assert.equal(xpOf([r]), 0);
     assert.equal(r.plan.mapped.kind, 'no_target');
-    assert.match((r.command?.panels || []).join(' '), /Restless Skeleton D is already dead; no one else is attacked in its place/);
+    assert.match((r.command?.panels || []).join(' '), /Restless Skeleton B is already dead; no one else is attacked in its place/);
     // naming C itself still attacks C
     const h = live(45);
-    const rc = await say(h, '*i Basic Attack C*', { type: 'use_skill', skill: 'mage.basic_attack', target: C, quote: 'i Basic Attack C' });
+    const rc = await say(h, '*i Basic Attack A*', { type: 'use_skill', skill: 'mage.basic_attack', target: C, quote: 'i Basic Attack A' });
     assert.ok(rc.events.some((e) => e.t === 'encounter.started'));
 });
 

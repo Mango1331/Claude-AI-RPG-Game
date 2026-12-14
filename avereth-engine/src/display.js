@@ -18,7 +18,7 @@ import { sceneHandle, tacticalHere, sideOf, sellerHandle } from './v4/scene_hand
 import { livingOf, gateCard, floorAt, entryGroup } from './v4/living.js';
 import { masteryChange } from './proficiency_display.js';
 import { skillOf } from './content.js';
-import { promotion, SLIP_READY, slipId } from './v4/guild.js';
+import { promotion, SLIP_READY, slipId, engineCountText } from './v4/guild.js';
 import { isV2 } from './v4/contract_terms.js';
 import { offerCard } from './v4/items.js';
 import { hintPanelLines } from './v4/reply_hints.js';
@@ -195,11 +195,14 @@ function changeLines(before, after, content, events) {
     // User23 R1 (QUEST-01/08): a contract v2 is ready by its goal, and its Guild seal shows that state (guild.js slipMarks:
     // READY, OPEN AGAIN, READY again): READY is told where the seal turns READY, with the story's words where it gave them;
     // never the story's word alone (world.js), a fulfilment without it as well
+    // User30 .289 (B1, C30-04): a hunt the engine counts as well, its seal READY by the count; where the story's
+    // quest.ready told it above already, not a second time
     for (const e of events.filter((x) => x.t === 'object.marked' && x.d?.by === 'guild' && x.d.mark === SLIP_READY)) {
-        const q = Object.values(after.quests || {}).find((x) => isV2(x) && x.kind === 'guild_contract' && x.status === 'active' && slipId(x) === e.d.id);
+        const q = Object.values(after.quests || {}).find((x) => (isV2(x) || x.count_rule) && x.kind === 'guild_contract' && x.status === 'active' && slipId(x) === e.d.id);
         if (!q) continue;
         const note = events.findLast((x) => x.t === 'quest.ready' && x.d?.id === q.id)?.d?.note;
-        out.push(sys(`QUEST READY FOR TURN-IN — ${q.title} · ${note || 'its goal is met (the engine\'s check)'}`));
+        if (!isV2(q) && events.some((x) => x.t === 'quest.ready' && x.d?.id === q.id)) continue;
+        out.push(sys(`QUEST READY FOR TURN-IN — ${q.title} · ${isV2(q) ? note || 'its goal is met (the engine\'s check)' : `the engine's count is met (${engineCountText(after, content, q)})`}`));
     }
     return out;
 }
@@ -352,9 +355,15 @@ export function worldPanel(state, content, reply = {}) {
         }
     }
     const market = reply.state || state;
-    if (!market.encounter && (!reply.events?.length || reply.events.some(e => ['offer.created', 'scene.moved', 'scene.entered', 'scene.left'].includes(e.t)))) {
+    // User30 .289 (B7, C30-23): the open offers here on his arrival (or a reply without events, as before); otherwise
+    // only what this reply opened and the wares of one who came into the scene now, not every standing stock again
+    const evs = reply.events || [];
+    const arrived = !evs.length || evs.some((e) => e.t === 'scene.moved');
+    const opened = new Set(evs.filter((e) => e.t === 'offer.created').map((e) => e.d?.offer?.id));
+    const came = new Set(evs.filter((e) => e.t === 'scene.entered').map((e) => e.d?.id));
+    if (!market.encounter && (arrived || opened.size || came.size)) {
         for (const offer of Object.values(market.offers || {}).filter(o => o.status === 'open' && !o.bid && !o.gate
-            && !offerAvailability(market, o)).slice(-6)) {
+            && !offerAvailability(market, o) && (arrived || opened.has(o.id) || came.has(o.seller))).slice(-6)) {
             lines.push(...offerCard(market, content, offer, { seller: sellerHandle(market, content, offer.seller) }).map(sys));
         }
     }

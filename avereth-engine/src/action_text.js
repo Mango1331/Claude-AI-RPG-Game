@@ -9,6 +9,8 @@ import { actionLabel } from './action_input.js';
 import { skillOf } from './content.js';
 import { sceneHandle } from './v4/scene_handles.js';
 import { tradeDraft } from './trade_input.js';
+import { travelChoice } from './v4/travel_options.js';
+import { placeName } from './v4/domain.js';
 
 const clean = (t) => String(t ?? '').replace(/[`<>]/g, '').replace(/\s+/g, ' ').trim();
 const units = (n, name) => (n > 1 ? `${n} × ${clean(name)}` : clean(name));
@@ -75,7 +77,14 @@ function sentence(selection, state, content) {
             case 'quest.turn_in': return `I hand in the contract: ${clean(state.quests?.[s.quest]?.title) || 'this one'}.`;
             case 'quest.abandon': return `I give up the contract: ${clean(state.quests?.[s.quest]?.title) || 'this one'}.`;
             case 'board.read': return 'I read the notices on the board.';
-            case 'go': return s.label ? `I head for ${clean(s.label)}${s.stealth ? ', keeping out of sight' : ''}.` : null;
+            // User30 .289 (B4, C30-10): what the chosen way is, as the travel options say it (never the card's German
+            // label); a way no longer open: the place it led to
+            case 'go': {
+                const o = travelChoice(state, content, { kind: s.move === 'continue' ? 'continue' : 'go', to: s.to ?? null, gate: !!s.gate, enter: !!s.enter });
+                const name = typeof s.to === 'string' && state.places?.[s.to] ? placeName(state, s.to) : null;
+                const said = o?.say || (name ? `head for ${/^\p{Ll}/u.test(name) && !/^(?:the|a|an)\s/i.test(name) ? `the ${name}` : name}` : null);
+                return said ? `I ${clean(said)}${s.stealth ? ', keeping out of sight' : ''}.` : null;
+            }
             case 'give': {
                 const o = state.objects?.[s.object];
                 return o && s.to ? `I hand ${units(s.qty ?? 1, o.name)} to ${who(s.to)}.` : null;

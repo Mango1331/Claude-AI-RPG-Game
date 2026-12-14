@@ -143,6 +143,8 @@ export function travelOptions(s, content) {
         const d = dungeonOf(s, id);
         return !d || d === id || (d === sit.complex && roomKnown(s, id));
     };
+    // User30 .289 (B4, C30-10): what he does, in his own words (say), for the HUD's sentence; the label stays the card's
+    const the = (id) => { const n = placeName(s, id); return /^\p{Ll}/u.test(n) && !/^(?:the|a|an|his|her|their)\s/i.test(n) ? `the ${n}` : n; };
     const push = (o) => {
         if (seen.has(o.key)) return null;
         seen.add(o.key);
@@ -175,35 +177,35 @@ export function travelOptions(s, content) {
         // D11: the handler's own distinction of a step (its time cap, commands.js go): within this Dungeon or this
         // settlement "leise gehen" (scope action), a journey to another place "leise ankommen" (scope destination)
         const local = !gate && ((!!sit.complex && dungeonOf(s, id) === sit.complex) || sameSettlement(s, id, at));
-        return push({ key, kind: 'go', to: id, label: placeName(s, id), sub, ...(detail ? { detail } : {}), tags: tagsOf(id), group, scope: local ? 'action' : 'destination',
-            ...(gate ? { gate: true, label: `Zum Tor: ${placeName(s, id)}` } : {}), ...extra, ...(extra.gate === false ? { gate: undefined } : {}) });
+        return push({ key, kind: 'go', to: id, label: placeName(s, id), say: `head for ${the(id)}`, sub, ...(detail ? { detail } : {}), tags: tagsOf(id), group, scope: local ? 'action' : 'destination',
+            ...(gate ? { gate: true, label: `Zum Tor: ${placeName(s, id)}`, say: `head for the gate of ${the(id)}` } : {}), ...extra, ...(extra.gate === false ? { gate: undefined } : {}) });
     };
 
     // Unterwegs: a stored journey to continue; the goal he left for a detour and the way back to it (not in a Dungeon)
     const ready = journeyReady(s, { c: true });
-    if (ready && sit.kind !== 'inside') push({ key: `continue:${ready.id}`, kind: 'continue', to: null, label: `Weiter: ${ready.label}`, sub: ready.companion ? 'mit Begleitung des Auftrags' : 'laufende Reise', tags: ['Reise'], group: 'underway', rank: -3, scope: 'destination' });
+    if (ready && sit.kind !== 'inside') push({ key: `continue:${ready.id}`, kind: 'continue', to: null, label: `Weiter: ${ready.label}`, say: 'continue on my way', sub: ready.companion ? 'mit Begleitung des Auftrags' : 'laufende Reise', tags: ['Reise'], group: 'underway', rank: -3, scope: 'destination' });
     const goal = s.scene?.approaching;
     if (sit.kind !== 'inside' && goal && s.places[goal]) {
         if (!approachingHere(s) && s.scene.approaching_at && s.scene.approaching_at !== at)
-            add('underway', s.scene.approaching_at, { label: `Zurück zum Weg: ${placeName(s, s.scene.approaching_at)}`, sub: 'Rückkehr vom Abstecher', rank: -2 });
-        add('underway', goal, { label: `Weiter nach ${placeName(s, goal)}`, sub: 'Ziel der Reise', rank: -1 });
+            add('underway', s.scene.approaching_at, { label: `Zurück zum Weg: ${placeName(s, s.scene.approaching_at)}`, say: `head back to ${the(s.scene.approaching_at)}`, sub: 'Rückkehr vom Abstecher', rank: -2 });
+        add('underway', goal, { label: `Weiter nach ${placeName(s, goal)}`, say: `travel on to ${the(goal)}`, sub: 'Ziel der Reise', rank: -1 });
     }
     if (sit.kind === 'out') for (const i of Object.values(s.intents || {})) if ((i.status === 'active' || i.status === 'paused') && s.places[i.place])
-        add('underway', i.place, { label: `Weiter nach ${placeName(s, i.place)}`, sub: `Ziel: ${i.goal}` });
+        add('underway', i.place, { label: `Weiter nach ${placeName(s, i.place)}`, say: `travel on to ${the(i.place)}`, sub: `Ziel: ${i.goal}` });
 
     if (sit.kind === 'inside') {
         // Wege von hier: the ways he knows from this room; "Zum Ausgang"; the next part or the way down as the section
         // rules know them (never a pre-made id, never the length of a level)
         for (const e of exitsFrom(view, at)) {
             const label = e.out ? `Hinaus: ${placeName(s, e.to)}` : `${e.name ? `${e.name} → ` : ''}${placeName(s, e.to)}`;
-            add('exits', e.to, { label, sub: e.link.both ? '' : 'Einbahnweg', gate: false, ...(e.blocker ? { disabled: `versperrt: ${e.blocker.name}` } : {}) });
+            add('exits', e.to, { label, ...(e.out ? { say: `head out to ${the(e.to)}` } : {}), sub: e.link.both ? '' : 'Einbahnweg', gate: false, ...(e.blocker ? { disabled: `versperrt: ${e.blocker.name}` } : {}) });
         }
         const out = sit.root || sit.complex;
         const toGate = wayReason(view, content, at, out);
-        add('exits', out, { label: `Zum Ausgang: ${placeName(s, out)}`, sub: 'über die bekannten Wege', gate: false, rank: -1, ...(toGate ? { disabled: toGate } : {}) });
+        add('exits', out, { label: `Zum Ausgang: ${placeName(s, out)}`, say: `make my way out of ${the(out)}`, sub: 'über die bekannten Wege', gate: false, rank: -1, ...(toGate ? { disabled: toGate } : {}) });
         if (sit.root && livingOf(s, sit.root)) for (const [word, label] of [['on', 'Weiter (unerkundet)'], ['down', 'Hinab (unerkundet)']]) {
             const st = sectionStep(s, word);
-            if (st?.preview && !seen.has('go:new:on')) push({ key: `go:new:${word}`, kind: 'go', to: { new: word }, label: `${label}: ${st.preview.name}`, sub: 'die Abschnittsregel des Dungeons entscheidet', tags: ['Dungeon'], group: 'exits', scope: 'action' });
+            if (st?.preview && !seen.has('go:new:on')) push({ key: `go:new:${word}`, kind: 'go', to: { new: word }, label: `${label}: ${st.preview.name}`, say: word === 'down' ? `take the way down, unexplored, to ${st.preview.name}` : `press on into the unexplored ${st.preview.name}`, sub: 'die Abschnittsregel des Dungeons entscheidet', tags: ['Dungeon'], group: 'exits', scope: 'action' });
             else if (word === 'down' && st?.refuse && /sealed/i.test(st.refuse)) push({ key: 'go:new:down', kind: 'go', to: { new: 'down' }, label: 'Hinab', sub: '', tags: ['Dungeon'], group: 'exits', scope: 'action', disabled: 'versiegelt, bis der Wächter dieser Ebene fällt' });
         }
         // D10: out of the Dungeon and on in one step, only to destinations of the four sources (UI-1 §3.2), never a
@@ -220,7 +222,7 @@ export function travelOptions(s, content) {
             let n = 0;
             for (const id of far) {
                 if (!id || dungeonOf(s, id) === sit.complex) continue;
-                const o = add('out', id, { label: `Hinaus und weiter: ${placeName(s, id)}`, sub: `durch ${placeName(s, out)} hinaus`, gate: false, scope: 'destination', ...(toGate ? { disabled: toGate } : {}) });
+                const o = add('out', id, { label: `Hinaus und weiter: ${placeName(s, id)}`, say: `leave ${the(out)} and head on to ${the(id)}`, sub: `durch ${placeName(s, out)} hinaus`, gate: false, scope: 'destination', ...(toGate ? { disabled: toGate } : {}) });
                 if (o && ++n > OUT_SHOWN) o.more = true;
             }
         }
@@ -228,7 +230,7 @@ export function travelOptions(s, content) {
     if (sit.kind === 'gate') {
         // standing at the gate: going in is its own deliberate choice through the existing gate check (fee, seals)
         const terms = gateTerms(s, content, at);
-        push({ key: `go:${at}:enter`, kind: 'go', to: at, enter: true, label: `Eintreten: ${placeName(s, at)}`, sub: terms.sub, tags: ['Dungeon'], group: 'exits', rank: -1, scope: 'action', ...(terms.disabled ? { disabled: terms.disabled } : {}) });
+        push({ key: `go:${at}:enter`, kind: 'go', to: at, enter: true, label: `Eintreten: ${placeName(s, at)}`, say: `enter ${the(at)}`, sub: terms.sub, tags: ['Dungeon'], group: 'exits', rank: -1, scope: 'action', ...(terms.disabled ? { disabled: terms.disabled } : {}) });
         const outside = s.places[at]?.parent;
         if (outside && s.places[outside]?.kind !== 'realm') add('here', outside);
     }

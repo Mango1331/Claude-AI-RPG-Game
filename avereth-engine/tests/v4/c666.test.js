@@ -96,7 +96,8 @@ test('c.6.6.6 presence + AoE (tests 1, 3, 4): in the den, "I walk in front of th
     assert.equal(g.state().entities.pc.sheet.mp, mp, 'nothing spent');
     // Mechanik-Naturtest (GPT-MECH-02): the area's reach refusal in T1 words (was "Arcane Burst needs a valid target
     // ENGAGED with Alaric after the declared movement"); refused, nothing spent, no fight as before
-    assert.match(outcomeOf(g).illegal, /^Feral Hound Pups A is at SHORT; Arcane Burst reaches ENGAGED at most and no movement was declared with it \(step closer first\)$/);
+    // ADAPTED User30 .289 (B3, C30-06): one pup in the singular (was "Feral Hound Pups A")
+    assert.match(outcomeOf(g).illegal, /^Feral Hound Pup A is at SHORT; Arcane Burst reaches ENGAGED at most and no movement was declared with it \(step closer first\)$/);
     // with the step he said he takes
     const h = live(117);
     await say(h, fx.messages[117].mes, { type: 'go', to: { new: 'into the dark toward the pups' }, quote: 'i walk into the dark looking for the pups' });

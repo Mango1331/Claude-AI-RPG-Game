@@ -114,13 +114,16 @@ function measure(x) {
                 return q ? `- ${q.id} ${m[2]}` : line;
             }).join('\n');
             section = 'relevant';
-        } else if (block.startsWith('ACTIVE QUEST') && block.includes(', not a condition')) {
+        } else if (block.startsWith('ACTIVE QUEST') && (block.includes(', not a condition') || block.includes(COUNT_READY))) {
             // Mechanik-Naturtest MECH-01 (guild.js huntTermsText): an active world hunt's quest memory states its count rule
             // as its desired outcome, the notice's beast and place only as where they were seen, in place of the notice's
             // outcome and its remembered work; back to the captured line, every other line as it was
             historical = block.split('\n').map(line => {
                 const q = Object.values(x.state.quests).find(q => line.startsWith(`- ${q.title} | desired outcome: `) && huntTermsText(x.state, q));
-                return q ? line.replace(` | desired outcome: ${huntTermsText(x.state, q)}`, ` | desired outcome: ${q.desired_end_state || objectiveText(q)} | remembered work: ${objectiveText(q)}`) : line;
+                // ADAPTED User30 .289 (B1, C30-04): a hunt the engine counts READY says so by its count, back to the captured
+                // words of a contract without a listed proof
+                const ready = line.replace(/READY FOR TURN-IN: the engine's count is met \([^)]*\)/, 'READY FOR TURN-IN: the listed proof is in hand (no fixed verification listed)');
+                return q ? ready.replace(` | desired outcome: ${huntTermsText(x.state, q)}`, ` | desired outcome: ${q.desired_end_state || objectiveText(q)} | remembered work: ${objectiveText(q)}`) : ready;
             }).join('\n');
             section = 'quests';
         } else if (block.split('\n').includes('PLAYER ACTIONS (resolved choices in order; routine details here allowed, no extra decisions or mechanics):')) {
@@ -153,6 +156,7 @@ function measure(x) {
 // Captured from the merged .199 commit before changing product code. Not replay originals or updated expectations.
 // .199's empty presence section sometimes left one leading newline on the next block.
 const normalizedHash = new Map();
+const COUNT_READY = "READY FOR TURN-IN: the engine's count is met";
 const digest = s => createHash('sha256').update(s).digest('hex');
 // ADAPTED (Arch-P3, area model): the world_area block (AREA LEVELS, OUTDOOR DANGER) of a scene in a carried-over hunting
 // ground is left out too (SOCIAL)

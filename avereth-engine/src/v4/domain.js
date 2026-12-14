@@ -22,7 +22,7 @@
 //   features   id -> an obstacle or hazard of a place (Patch 6, src/v4/features.js)
 //   links      id -> a way between two rooms of a dungeon (Patch 7, src/v4/dungeon.js)
 //   anchors    id -> an anchor of the world or of a Guild contract, made with the first one (.281 Etappe 12, src/v4/anchors.js)
-import { clone, normText, hash32 } from '../util.js';
+import { clone, normText, hash32, oneOfKind } from '../util.js';
 import { NUMBER_WORDS } from '../economy.js';
 import { applyLivingEvent, clearTarget } from './living.js';
 import { applyAnchorEvent } from './anchors.js';
@@ -814,6 +814,16 @@ export function memberSpecies(content, species) {
     while (end > 1 && collective(w[end - 1])) end--;
     if (end < w.length && end > 1 && /^war$/i.test(w[end - 1])) end--;
     return end < w.length ? w.slice(lead && end > 1 ? lead : 0, end).join(' ') : species;
+}
+
+/**
+ * User30 .289 (B3, C30-06): the kind of one creature as the player reads it ("boars" → "boar", the "boar sounder" of an
+ * older record → "boar"): its member species, singular. Display only; species, ids and matching stay as they are.
+ */
+export function kindShown(content, species) {
+    const text = String(species ?? '').trim();
+    if (!text) return text;
+    return oneOfKind(content?.monsters ? memberSpecies(content, text) : text);
 }
 
 /** User30 .289 (C30-12/19): words of a search that seeks stronger prey than the ordinary ones of its kind. */

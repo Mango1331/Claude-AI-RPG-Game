@@ -2854,7 +2854,9 @@ const HANDLERS = {
         if (!ahead && envx.c) {
             openGuildManuals(s, content, emit, hall);
             const stock = Object.values(s.offers).find(o => o.stock === 'manuals' && o.status === 'open' && o.at === hall);
-            if (stock) ctx.engineLines.push(...offerCard(s, content, stock));
+            // User30 .289 (B7, C30-23): the primers are shown when this reading opens their stock; a stock open since
+            // before was shown then, or on his arrival at the hall (display.js), not again at every reading
+            if (stock && stock.turn === s.turn) ctx.engineLines.push(...offerCard(s, content, stock));
         }
         // Prototype C (4.3.0-c.6): Alaric's five offers are his slice of the Guild's work: other adventurers have their
         // own and take none of his; the board turns over with the day instead (below)

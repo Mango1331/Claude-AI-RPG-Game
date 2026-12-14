@@ -34,7 +34,7 @@ import { buildContext } from './context.js';
 import { targetQuestion } from './display.js';
 import { goldFromWords } from './economy.js';
 import { clone, hash32, normText, uniq, hasTrackerBlocks, stripTrackerBlocks, roundHalfUp, ENGINE_VERSION, bandIndex, bandName } from './util.js';
-import { seedPlaces, lineage, encounterArea, namesYoung } from './v4/domain.js';
+import { seedPlaces, lineage, encounterArea, namesYoung, kindShown } from './v4/domain.js';
 import { habitatOf, populationOf, populationFor } from './v4/population.js';
 import { rankAt, dungeonOf, trueDungeonOf } from './v4/dungeon.js';
 import { syncEvents, levelSpan, livingOf } from './v4/living.js';
@@ -670,7 +670,8 @@ export function creatureGear(s, content, e, anchor) {
     const spec = content.monsters?.loot?.anchors?.[anchor.id];
     const options = spec?.loadout?.options;
     if (!spec?.humanoid || !Array.isArray(options) || !options.length) return null;
-    const species = speciesName(e, anchor);
+    // User30 .289 (B3, C30-06): the weapon is named after one of the kind ("Crude Goblin Spear", never "Goblins")
+    const species = speciesName({ species: kindShown(content, e.species) || null }, anchor);
     const armed = typeof e.armed === 'string' ? e.armed.trim() : '';
     const family = armed ? weaponFamily(content, armed) : null;
     if (family === 'unarmed') return { weapon: null, source: 'stated' };

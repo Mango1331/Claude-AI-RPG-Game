@@ -29,7 +29,7 @@ import { dungeonOf, trueDungeonOf, dungeonText, exitsFrom, exitText } from './v4
 import { groundAccess } from './v4/features.js';
 import { hallOf, settlementOf, lineage, placeTrail } from './v4/domain.js';
 import { hudRows as livingRows, floorAt } from './v4/living.js';
-import { goalText, huntHereText } from './v4/guild.js';
+import { goalText, huntHereText, contractReady } from './v4/guild.js';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const attr = s => esc(s).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -73,7 +73,7 @@ export function renderBoardCards(state, content, board) {
     return `<section class="avereth-board" data-board-lines="${quests.length + 1}" aria-label="Official Guild board"><h4>Guild board · ${esc(board.rank)}</h4>${quests.map(q => {
         const duplicate = quests.some(other => other.id !== q.id && normText(other.title) === normText(q.title));
         const details = [q.task || q.desired_end_state, q.client ? `Client: ${q.client}` : '', duplicate ? `Contract: ${q.id}` : ''].filter(Boolean);
-        return `<article class="avereth-board-card"><header><strong>${esc(q.title)}</strong><button type="button" data-avereth-quest="${attr(q.id)}">Annehmen</button></header><div class="avereth-board-meta">${esc(q.rank || board.rank)} · quest level ${esc(q.level)} · reward: ${esc(formatGold(q.payout_gold || 0))}</div><p>${esc(goalText(state, content, q, { board: true, danger: true }).replace(/^ — /, ''))}${q.clear && state.dungeons?.[q.clear.dungeon]?.run.floors[q.clear.floor]?.cleared ? ' · Level already cleared this cycle; a new contract needs a new qualifying clear after renewal (see Dungeon cycle).' : ''}</p>${details.length ? `<details><summary>Contract details</summary><div>${details.map(esc).join('<br>')}</div></details>` : ''}</article>`;
+        return `<article class="avereth-board-card"><header><strong>${esc(q.title)}</strong><button type="button" data-avereth-quest="${attr(q.id)}">Annehmen</button></header><div class="avereth-board-meta">${esc(q.rank || board.rank)} · quest level ${esc(q.level)} · reward: ${esc(formatGold(q.payout_gold || 0))}</div><p>${esc(goalText(state, content, q, { board: true, danger: true }).replace(/^ — /, ''))}</p>${details.length ? `<details><summary>Contract details</summary><div>${details.map(esc).join('<br>')}</div></details>` : ''}</article>`;
     }).join('')}</section>`;
 }
 
@@ -127,7 +127,7 @@ export function characterRows(state, content, {showFreePoints=false} = {}) {
     const equip = Object.values(s.equipment || {}).map((r) => (typeof r === 'string' ? content.items.get(r)?.name || r : r.name));
     const inv = Object.entries(s.inventory || {}).map(([k, q]) => `${itemLabel(state, content, k)}${q > 1 ? ` ×${q}` : ''}`);
     const quests = Object.values(state.quests).filter(q => questVisible(state, q)).filter((q) => q.status === 'active' || q.status === 'offered')
-        .map((q) => `${q.title} (${[q.status, q.rank, q.giver ? playerLabel(state, q.giver) : null, q.reward ? `reward ${q.reward}` : null].filter(Boolean).join(' · ')})`);
+        .map((q) => `${q.title} (${[q.status, q.status === 'active' && q.count_rule && contractReady(state, content, q, { c: true }).mode === 'engine_count' ? 'READY for turn-in' : null, q.rank, q.giver ? playerLabel(state, q.giver) : null, q.reward ? `reward ${q.reward}` : null].filter(Boolean).join(' · ')})`);
     // Patch 10A.3: keep the expanded sheet scannable as a campaign accumulates gear and contracts.
     const brief = (items, limit, command) => `${list(items.slice(0, limit))}${items.length > limit ? ` · +${items.length - limit} more (${command})` : ''}`;
     const fx = state.encounter?.combatants?.pc?.current?.effects || [];

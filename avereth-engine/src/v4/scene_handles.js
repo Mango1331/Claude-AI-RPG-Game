@@ -4,9 +4,15 @@ import { lineBand,projectedStep,canFight } from '../party_line.js';
 // A/B/C handle across scene changes and when another peer leaves; named actors use the name the story established.
 import { truth, lookOf } from '../knowledge.js';
 import { normText } from '../util.js';
+import { kindShown } from './domain.js';
 import { STANCE } from '../policy.js';
 
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+/**
+ * User30 .289 (B3, C30-06): one whose letter counts – alive (also gone from here), here (the dead lying in this scene too)
+ * or in the current fight; the dead of earlier fights elsewhere are no longer in play. A handle names one of those in play.
+ */
+export const inPlay = (state, e) => !!e && (!['dead', 'expired'].includes(e.status) || !!state.scene?.present?.includes(e.id) || !!state.encounter?.combatants?.[e.id]);
 /** A strike needs a living local actor, or a still active combatant of the current encounter. */
 export function attackTargetHere(state, id) {
     const e = state.entities?.[id], c = state.encounter?.combatants?.[id];
@@ -25,7 +31,8 @@ function baseOf(state, content, id) {
     if (known) return { base: titleCase(known), named: true, kind: e.kind };
     if (e.kind === 'creature') {
         const anchor = content?.anchors?.get(e.anchor || e.profile?.anchor);
-        return { base: titleCase(e.species || anchor?.name || lookOf(e) || 'creature'), named: false, kind: e.kind };
+        // User30 .289 (B3, C30-06): one creature in the singular ("Boar A", never "Boars A"); its species stays as it is
+        return { base: titleCase(kindShown(content, e.species) || anchor?.name || lookOf(e) || 'creature'), named: false, kind: e.kind };
     }
     const role = truth(state, id, 'occupation')[0]?.o || e.role || null;
     return { base: titleCase(role || lookOf(e) || e.descriptors?.[0] || 'stranger'), named: false, kind: e.kind };
@@ -48,8 +55,21 @@ export function sceneHandle(state, content, id, { c = null } = {}) {
         return mark ? `${info.base} (${titleCase(mark)})` : info.base;
     }
     if (info.named) return info.base;
+    // User30 .289 (B3, C30-06): the letters count those in play – alive (also gone from here: one that left keeps his
+    // letter), here (the dead lying in this scene too) or in the current fight; the dead of earlier fights elsewhere no
+    // longer hold one ("Goblin K" at the fourth fight of a day). One out of play himself keeps his letter among all.
+    // (Prototype C only: planner-off A keeps its handles byte-for-byte)
+    const cPath = c === null ? (state.last?.outcome?.c === true || state.last?.outcome?.auth?.c === true) : !!c;
+    // A fight keeps the labels it gave (src/combat.js assignLabels: the board, its target list and his "Basic Attack C"
+    // name them so) even where the letters of those in play moved since (one gone out of play, a fight begun on an
+    // older build); the others are lettered around them (replay b16-rogue-sale #63: "Otterhound C" was the dead one)
+    const fight = cPath ? state.encounter?.combatants : null;
+    if (fight?.[id]?.label) return fight[id].label;
+    const own = state.entities[id];
+    const playing = cPath && (!own || inPlay(state, own));
     const peers = Object.values(state.entities || {}).filter((e) => {
         if (!e || e.id === 'pc' || (e.kind !== 'npc' && e.kind !== 'creature')) return false;
+        if (playing && !inPlay(state, e)) return false;
         const x = baseOf(state, content, e.id);
         return !x.named && normText(x.base) === normText(info.base);
     }).sort((a, b) => {
@@ -59,10 +79,22 @@ export function sceneHandle(state, content, id, { c = null } = {}) {
     // Prototype C: anonymous NPC roles only need a suffix when two people actually share the same player-facing role.
     // "Bandit Leader A · Crossbow Bandit A · Young Bandit A" conveyed three false groups in the 05.10 live run.
     // Planner-off A keeps its old always-lettered anonymous handles byte-for-byte; creatures keep A/B in both paths.
-    const cPath = c === null ? (state.last?.outcome?.c === true || state.last?.outcome?.auth?.c === true) : !!c;
     if (cPath && info.kind === 'npc' && peers.length === 1) return info.base;
+    const letter = (k) => `${info.base} ${LETTERS[k] || k + 1}`;
+    if (fight) {
+        // in a fight: the next letter no combatant holds (where the fight's labels are the letters of those in play,
+        // this is exactly the place among them)
+        const taken = new Set(Object.values(fight).map((x) => x.label).filter(Boolean));
+        let k = 0;
+        for (const e of peers) {
+            if (fight[e.id]?.label) continue;
+            while (taken.has(letter(k))) k += 1;
+            if (e.id === id) return letter(k);
+            k += 1;
+        }
+    }
     const idx = Math.max(0, peers.findIndex((e) => e.id === id));
-    return `${info.base} ${LETTERS[idx] || idx + 1}`;
+    return letter(idx);
 }
 
 /**

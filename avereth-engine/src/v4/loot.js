@@ -11,6 +11,7 @@
 // - never: a foe that fled, surrendered or survived, a fight Alaric fled or died in, a foe already looted, equipping
 import { splitPool } from '../progression.js';
 import { hash32, slug, normText } from '../util.js';
+import { kindShown } from './domain.js';
 import { gearProfile } from './items.js';
 import { specialReward } from './special_rewards.js';
 
@@ -112,6 +113,9 @@ export function lootEvents(s, content, enc) {
             const level = prof.level || 1;
             const spec = table.anchors?.[anchorId];
             const species = speciesName(e, anchor);
+            // User30 .289 (B3, C30-06): the material is named after one of the kind ("F-Rank Boar Hide", "Crude Goblin
+            // Spear"); its stack id and species keep the recorded words (a stack held from before keeps its id)
+            const one = titled(kindShown(content, species));
             const materials = Array.isArray(spec) ? spec : spec?.materials || [];
             // 4.3.0-c.6.6.5: a special organ only from a creature whose own kind or description shows it. Build .184
             // (Monster A1, plan §3.1 Nr. 7, K1): its anchor's attack is no evidence of this creature (arthropod "Bite/Sting"
@@ -121,7 +125,7 @@ export function lootEvents(s, content, enc) {
             for (const m of materials) {
                 if (m.unless && new RegExp(`\\b(?:${m.unless})\\b`, 'i').test(traits)) continue;
                 if (m.only_if && !new RegExp(`\\b(?:${m.only_if})\\b`, 'i').test(traits)) continue;
-                const name = `${rank}-Rank ${m.name.replace('{species}', species)}`;
+                const name = `${rank}-Rank ${m.name.replace('{species}', one)}`;
                 add(`${slug(species)}.${slug(m.key)}`, { name, rank, level, material: m.key, species, anchor: anchorId, value_gold: valueOf(m.value_gold, rank, factor) }, draw(`${seed}|${m.key}`, m.qty));
             }
             if (spec && !Array.isArray(spec) && spec.humanoid) {
@@ -137,7 +141,7 @@ export function lootEvents(s, content, enc) {
                     else if (w) lines.push(`${w.item} — broken, nothing worth taking`);
                 } else for (const g of spec.gear || []) {
                     if (!chance(`${seed}|gear|${g.name}`, g.chance ?? 1)) continue;
-                    const name = g.name.replace('{species}', species);
+                    const name = g.name.replace('{species}', one);
                     items.push(...[piece(content, name, { name, slot: g.slot, atk: g.atk || 0, def: g.def || 0 }, c.id)].filter(Boolean));
                 }
             }

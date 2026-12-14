@@ -4,6 +4,7 @@ Wegweiser zu abgeschlossenen Etappen; aktueller Stand ausschließlich in [03](03
 
 | Etappe | Maßgebliche Quelle |
 |---|---|
+| 14.12.2026 · User31 .289, persönliche Architektur-Spielabnahme und ausdrückliche Nutzerfreigabe des neuen Standards; technische Übernahme ausstehend | [Review und Freigabe](testrun_10b/user-20261214-061727-289/snapshot_02/REVIEW.md#7-ausdrückliche-nutzerfreigabe--14122026) · [Projektstand](03_AKTUELLER_PROJEKTSTAND.md) |
 | 14.12.2026 · User30 beendet und dreifach reviewt; User30-Korrekturpatch .289 im Experiment (ENT-456–462), intern technisch geprüft, GPT-Codereview angenommen mit Restkorrekturen GPT-U30-01–03 (`9bef629d`), nicht übernommen | [Runordner](testrun_10b/user-20261213-083903-288/README.md) · [Abschlussreview](testrun_10b/user-20261213-083903-288/ABSCHLUSSREVIEW.md) · [Umsetzung und Abnahme .289](recherche/AVERETH_USER30_KORREKTURPATCH_289_UMSETZUNG_UND_ABNAHME.md) |
 | 13.12.2026 · User29-Verbesserungspatch .288 (ENT-448–455) | [Umsetzung, Abnahme und GPT-Review](recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md) · [Fachplan](recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md) |
 | 12.12.2026 · User28, Zwischenreviews 01/02 und Originalarchiv abgeschlossen (Run nicht abgeschlossen) | [Runordner](testrun_10b/user-20261212-025145-287/README.md); aktuelle Korrekturen nur in [03](03_AKTUELLER_PROJEKTSTAND.md) |

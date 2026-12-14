@@ -152,7 +152,10 @@ export async function hudMatrixSmoke({ page, idle, calls, out, getDriver, setDri
             await page.waitForFunction(() => { const m = SillyTavern.getContext().chat.at(-1); return (m.swipe_id ?? 0) === 1 && m.extra?.avereth?.extraction?.status === 'applied'; }, null, { timeout: 60000 }).catch(() => {});
             await idle();
             const swiped = await chatNow();
-            notes.swipe = { purposes: since(n), swipe: swiped.at(-1).swipe_id, mech: mechOf(swiped) };
+            notes.swipe = { purposes: since(n), swipe: swiped.at(-1).swipe_id, mech: mechOf(swiped),
+                priorSwipe: loaded.at(-1).swipe_id ?? 0, priorCount: loaded.at(-1).swipes?.length ?? 0,
+                count: swiped.at(-1).swipes?.length ?? 0, newReply: swiped.at(-1).mes?.includes(replies.narrator),
+                sameBooking: JSON.stringify(rec(swiped[u])?.events || []) === record };
             checks.swipeNotPlannedAgain = JSON.stringify(since(n)) === JSON.stringify(['narrator', 'extract']) && JSON.stringify(rec(swiped[u])?.events || []) === record
                 && same(mechOf(swiped), base);
             await page.locator('#chat .last_mes .swipe_left').click();

@@ -1,7 +1,7 @@
 // .279 (K4): the combat line and "Taktik anfragen" in the action draft in SillyTavern 1.19.1 (isolated sandbox, mock
 // provider), on the real User22 fight with the Palisade Chief (tests/v4/fixtures/user22_277.jsonl.gz: to M42, then his
 // HUD action of M43 played by this build):
-//  - K3 live: the turn of M43 played by this build: round 2 the Chief strikes Dole beside him;
+//  - K3 live: the turn of M43 played by this build: after P05, the Chief closes one step and strikes Alaric in round 2;
 //  - K4.1 / GPT-279-06: the line in the active combat panel, a passive overview (markers and names on a thin track, no
 //    buttons, no HP), wide and narrow without sideways scrolling; the host's sanitizer keeps its classes (custom-) and
 //    data; choosing a target with the table's own button highlights its marker and name in the line and writes the band
@@ -89,18 +89,26 @@ export async function line279Smoke({ page, idle, calls, out, onReload }) {
         const played = await playM43();
         const seeded = await snap(), c0 = calls.length;
         notes.played = { purposes: played, records: seeded.outcome?.records };
-        // K3 live: round 2 the Chief strikes Dole beside him (the original walked after the mage)
+        // User22 M43 without a formation, also replayed at d53ae656. Since User29 P05
+        // Dole starts at -1, the Chief at +2. After the sprint to 0 and Alaric's
+        // step back the Chief reaches him in round 2 and attacks in the same turn.
         const fight = await page.evaluate(async (base) => { const { foldChat } = await import(base + 'src/host.js'); const e = foldChat(SillyTavern.getContext().chat).state.encounter;
-            return e && { x: e.line.x, r2: e.log.filter((r) => r.round === 2 && r.actor === 'mon.mossback_warrens_c1_l1_e3').map((r) => ({ kind: r.kind, targets: (r.strikes || []).map((k) => k.target) })) }; }, base);
+            const own = e?.log.filter(r => r.actor === 'mon.mossback_warrens_c1_l1_e3') || [];
+            return e && { x: e.line.x, sprint: own.find(r => r.round === 1 && r.kind === 'sprint'),
+                r2: own.filter(r => r.round === 2).map(r => ({ kind:r.kind, from:r.from, to:r.to, targets:(r.strikes || []).map(k => k.target) })) };
+        }, base);
         notes.fight = fight;
         checks.playedLive = played.join('/') === 'narrator/extract' && seeded.length === 45 && seeded.errors === 0;
-        checks.reachLive = !!fight && fight.r2.some((r) => r.targets.includes(DOLE)) && !fight.r2.some((r) => r.kind === 'move');
+        checks.reachLive = !!fight && fight.sprint?.from === 2 && fight.sprint.via === 1 && fight.sprint.to === 0
+            && fight.r2.length === 2 && fight.r2[0].kind === 'move' && fight.r2[0].from === 0 && fight.r2[0].to === -1
+            && fight.r2[1].kind === 'attack' && fight.r2[1].targets.join('|') === 'pc'
+            && [CHIEF, DOLE, 'pc'].every(id => fight.x[id] === -1);
         let v = await look();
         notes.seeded = v;
         // K4.1 / GPT-279-06: the line, its seven points, a marker and a name for Alaric, Dole and the Chief (the two
-        // stacked on one point), a faint ring where they stood before; no button and no HP in it
-        checks.lineRendered = v.cells === 7 && v.markers === 3 && v.ghosts >= 1 && v.names.join('|') === 'Alaric|Dole|Palisade Chief'
-            && v.bands?.[DOLE]?.[CHIEF] === 'ENGAGED' && v.bands?.pc?.[DOLE] === v.bands?.pc?.[CHIEF];
+        // companions and their opponent stacked on one point), a faint ring where they stood before; no button and no HP in it
+        checks.lineRendered = v.cells === 7 && v.markers === 3 && v.ghosts >= 1 && v.names.join('|') === 'Alaric|Palisade Chief|Dole'
+            && v.bands?.[DOLE]?.[CHIEF] === 'ENGAGED' && v.bands?.pc?.[DOLE] === 'ENGAGED' && v.bands?.pc?.[CHIEF] === 'ENGAGED';
         checks.linePassive = v.lineButtons === 0 && !v.lineHp;
         checks.sanitizedKept = /(^|\s)(custom-)?avereth-line(\s|$)/.test(v.classes || '');
         checks.wideShowsLine = v.trackShown && v.tableShown && !v.sideways;

@@ -12,7 +12,7 @@
 
 ## Weitere vorhandene Referenzbranches
 
-Der ausdrücklich beauftragte Architekturbranch ist derzeit aktiv. Die früheren Reise-/Vergleichsexperimente sind beendet; ihre Originale und Commitreferenzen bleiben erhalten.
+Der Architekturbranch enthält den freigegebenen .289-Mini-Patch. Er bleibt bis zur technischen Konsolidierung und ausdrücklichen regulären Übernahme der maßgebliche Produktarbeitsstand. P03/UI-Planung liest eine feste Referenz und schreibt nur Forschungs-/Planungsdokumentation auf main. Die früheren Reise-/Vergleichsexperimente sind beendet; ihre Originale und Commitreferenzen bleiben erhalten.
 
 | Branch | Rolle |
 |---|---|

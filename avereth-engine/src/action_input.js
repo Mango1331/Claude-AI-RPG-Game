@@ -134,6 +134,10 @@ function firstUp(state,enc) {
     const ahead=Object.values(enc.combatants).filter(c=>c.id!=='pc' && visibleToPc(state,c.id) && c.side==='hostile' && (c.fixed?.init ?? 0)>=(pc.fixed?.init ?? 0)).map(c=>c.id);
     return ahead.length?{ahead}:{};
 }
+// The legal path is the ordinary step checked by reachOnly, even for an extra-band skill.
+function approachPreview(partial,state,enc) {
+    return {approach_only:true,attack_not_made:partial.illegal,move:partial.move,costs:[],...firstUp(state,enc)};
+}
 function validatePhase(selection,state,content) {
     if (!selection.id || typeof selection.id !== 'string' || Object.keys(selection).some(k => !['id','kind','steps'].includes(k)) ||
         !Array.isArray(selection.steps) || selection.steps.length !== 2 ||
@@ -157,7 +161,7 @@ function validatePhase(selection,state,content) {
         if (checked.ok) return {...checked,preview:{...checked.preview,costs:checked.preview.cost && resource?[{amount:checked.preview.cost,resource}]:[]}};
         const partial=enc && reachOnly({enc,state,content,c:true},second,first);
         if(!partial || partial.refuse) return partial?.refuse ? refusal(partial.refuse) : checked;
-        return {ok:true,mapped:lowerActionSelection(single,state,content),preview:{approach_only:true,attack_not_made:partial.illegal,costs:[]}};
+        return {ok:true,mapped:lowerActionSelection(single,state,content),preview:approachPreview(partial,state,enc)};
     }
     if (!state.encounter && enc?.ambush) return refusal('Hinterhalt: Der erste Zug erlaubt eine einzelne Eröffnungsaktion. Wähle nur den Angriff.');
     if (!enc || !state.encounter && !target) return refusal('Eine Kombination braucht einen regulären Kampfzug oder offenen Erstschlag');
@@ -176,7 +180,7 @@ function validatePhase(selection,state,content) {
     if(checked.illegal) {
         const partial=phase[1]?.kind==='attack' && reachOnly({enc,content,state:projected,c:true},phase[1],phase[0]);
         if(!partial || partial.refuse) return refusal(partial?.refuse || checked.illegal);
-        return {ok:true,mapped:{route:'v3',intent:{...phase[1],phase}},preview:{approach_only:true,attack_not_made:partial.illegal,costs:[],...firstUp(state,enc)}};
+        return {ok:true,mapped:{route:'v3',intent:{...phase[1],phase}},preview:approachPreview(partial,state,enc)};
     }
     const lead = phase.find(a => a.kind === 'attack') || phase.find(a => combatSlot(a,content,state) === 'major') || phase[0];
     const attack = checked.records.find(r => r.kind === 'attack');
@@ -187,7 +191,7 @@ function validatePhase(selection,state,content) {
         if(selection.steps[aimed].band!==attack?.area_band) return refusal('Das gewählte Flächenband hat sich geändert. Erneut wählen.');
         if(selection.steps[aimed].aim!=='target') phase[aimed].expected_band=attack.area_band;
     }
-    return {ok:true,mapped:{route:'v3',intent:{...lead,phase}},preview:{targets:attack?.targets.filter(id=>visibleToPc(state,id)), band:attack?.area_band, area_band:attack?.area_band, paths:checked.records.flatMap((r,i)=>{
+    return {ok:true,mapped:{route:'v3',intent:{...lead,phase}},preview:{targets:attack?.targets.filter(id=>visibleToPc(state,id)), band:attack?.area_band??attack?.band, area_band:attack?.area_band, paths:checked.records.flatMap((r,i)=>{
         const m=r.move||r;
         return Number.isFinite(m.from)?[{from:m.from,to:m.to,...m.via!=null?{via:m.via}:{},when:i>checked.records.indexOf(attack) && attack?'after':'before'}]:[];
     }), costs:checked.records.filter(r=>r.cost).map(r=>r.cost),...firstUp(state,enc)}};
@@ -515,7 +519,7 @@ export function validateActionSelection(selection,state,content,{ordered = false
     if(preview.range && s.approach) {
         const partial=reachOnly({enc,state,content,c:true},mapped.intent,{kind:'move',dir:'closer',target:mapped.intent.move_target,...way(s)});
         if(partial?.refuse) return refusal(partial.refuse);
-        if(partial) return {ok:true,mapped,preview:{approach_only:true,attack_not_made:partial.illegal,costs:[],...firstUp(state,enc)}};
+        if(partial) return {ok:true,mapped,preview:approachPreview(partial,state,enc)};
     }
     return preview.illegal ? refusal(preview.illegal) : {ok:true,mapped,preview:s.kind==='attack' ? {...preview,...firstUp(state,enc)} : preview};
 }

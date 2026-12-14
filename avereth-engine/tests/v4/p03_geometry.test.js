@@ -386,3 +386,101 @@ test('REST-02: moving first checks the fixed band on the copy, with no paid step
     assert.equal(accepted.outcome.records[1]?.area_band,'MEDIUM');
     assert.ok(accepted.outcome.records[1].strikes.some(k=>k.target===stray));
 });
+
+const projected=(s,selection)=>preview(s,'r1',content,{base_revision:'r1',encounter:s.encounter?.id,selection});
+const leftStep={id:'m',kind:'move',dir:'closer',target:A,direction:'left'};
+const sequence=(...steps)=>({id:'combo',kind:'phase',steps});
+test('REST-03A: both approach-only forms show exactly the paid path and no attack costs',()=>{
+    for(const dir of [-1,1]) {
+        const s=field(4*dir,-dir), attack={...wave,target:A};
+        const step={...leftStep,direction:dir===1?'right':'left'};
+        const before=structuredClone(s);
+        for(const sel of [{...attack,approach:true,direction:step.direction},sequence(step,attack)]) {
+            const p=projected(s,sel);
+            assert.equal(p.status,'approach_only',p.reason);
+            const r=turn(s,check(s,sel).mapped.intent);
+            const [move]=r.outcome.records;
+            assert.ok(move.attack_not_made);
+            assert.deepEqual(p.paths.map(m=>[m.from,m.to,m.when]),[[move.from,move.to,'before']]);
+            assert.deepEqual([p.impact.x,p.impact.targets,p.costs],[dir,[],[]]);
+            assert.deepEqual(s,before);
+        }
+        noMana(s);
+        assert.equal(projected(s,sequence(step,attack)).status,'refused');
+    }
+});
+test('REST-03A: an unseen approach before combat also gives the allowed step',()=>{
+    const s=field();
+    s.encounter=null;
+    s.scene.awareness[A]='unaware';
+    s.scene.positions[A].band='LONG';
+    s.entities.pc.sheet.skills['warrior.basic_attack']={prof:1,pp:0};
+    const sel=sequence({id:'m',kind:'move',dir:'closer',target:A},{id:'a',kind:'attack',skill:'warrior.basic_attack',target:A});
+    const p=projected(s,sel);
+    assert.equal(p.status,'approach_only',p.reason);
+    assert.deepEqual(p.paths.map(m=>[m.from,m.to]),[[0,1]]);
+});
+test('REST-03B: the single strike band in a phase belongs to the impact position',()=>{
+    for(const first of [true,false]) {
+        const s=field(),attack={...lance,target:B,id:'a'};
+        for(const id of [A,B]) s.encounter.combatants[id].current.hp=100;
+        const sel=first ? sequence(attack,leftStep) : sequence(leftStep,attack);
+        const p=projected(s,sel);
+        assert.equal(p.status,'legal',p.reason);
+        const r=turn(s,check(s,sel).mapped.intent);
+        const hit=r.outcome.records.find(a=>a.actor==='pc' && a.kind==='attack');
+        assert.equal(hit.band,first?'SHORT':'MEDIUM');
+        assert.deepEqual([p.impact.x,p.impact.band],[first?0:-1,hit.band]);
+        const shown=resultView(r.state,'r2',r).timeline.find(a=>a.actor==='pc' && a.kind==='attack');
+        assert.deepEqual([shown.band,shown.cost],[hit.band,hit.cost]);
+    }
+});
+test('REST-03C: immediate and alerted group entries bracket the records, once each',()=>{
+    const s=spectator(field(),stray,{group:'pack'});
+    spectator(s,mate,{group:'pack',band:'LONG'});
+    s.scene.concealed.push('pc');
+    const r=turn(s,wave);
+    assert.deepEqual(r.outcome.started.joined,[stray,mate]);
+    const view=resultView(r.state,'r2',r);
+    const log=view.timeline;
+    assert.deepEqual(log.filter(x=>x.kind==='enter').map(x=>x.actor),[stray,mate]);
+    assert.equal(log[0].actor,stray);
+    assert.ok(log.findIndex(x=>x.kind==='attack' && x.actor==='pc')>0);
+    assert.deepEqual([log.at(-1).kind,log.at(-1).actor],['enter',mate]);
+    assert.deepEqual(resultView(r.state,'r2',JSON.parse(JSON.stringify(r))),view);
+    r.state.scene.concealed.push(mate);
+    assert.ok(!resultView(r.state,'r2',r).timeline.some(x=>x.actor===mate));
+});
+import {itemProfile} from '../../src/v4/items.js';
+test('REST-03D: HP and mana receipts show the effective restoration even when capped',()=>{
+    for(const [name,resource] of [['minor healing potion','hp'],['minor mana potion','mp']]) {
+        const s=field(),pc=s.encounter.combatants.pc;
+        const object={id:'obj.potion',kind:'item',name,qty:1,use:'consumable',holder:{entity:'pc'},marks:[],for_quests:[],
+            profile:itemProfile(content,{name,kind:'item'})};
+        applyEvent(s,{t:'object.created',d:{object}});
+        pc.current[resource]=s.entities.pc.sheet[resource]=pc.fixed['max_'+resource]-3;
+        const r=turn(s,{kind:'item',item:object.id});
+        const receipt=r.outcome.records[0];
+        assert.deepEqual([receipt.restore.resource,receipt.restore.amount],[resource,3]);
+        const shown=resultView(r.state,'r2',r).timeline.find(a=>a.kind==='item');
+        assert.deepEqual(shown.restore,receipt.restore);
+        assert.equal(shown.item,object.id);
+        assert.notEqual(shown.restore,receipt.restore);
+    }
+});
+
+test('REST-03C: a real opening shows the initial opponents before the strike and the alarm after it',()=>{
+    const s=field();
+    s.encounter=null;
+    s.scene.concealed=['pc'];
+    s.scene.awareness[A]=s.scene.awareness[B]='unaware';
+    Object.assign(s.entities[A].profile,{hp:300,max_hp:300});
+    const r=turn(s,{...lance,target:A});
+    assert.ok(r.outcome.started.ambush);
+    assert.deepEqual(r.outcome.started.joined,[B]);
+    const log=resultView(r.state,'r2',r).timeline;
+    const strike=log.findIndex(e=>e.kind==='attack' && e.opening);
+    assert.ok(log.slice(0,strike).some(e=>e.kind==='enter' && e.actor===A));
+    assert.deepEqual(log.filter(e=>e.actor===B).map(e=>e.kind),['enter']);
+    assert.equal(log.at(-1).actor,B);
+});

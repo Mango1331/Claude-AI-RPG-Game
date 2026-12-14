@@ -836,7 +836,7 @@ function combatTurn(s, content, dice, emit, { trigger = null, pcAction: declared
         materialise(s, content, dice, emit, id);
         addCombatant(enc, s, content, id, 'hostile', null, { c });
     }
-    if (late.length) started = { ...(started || {}), reason: `${[started?.reason, `${late.map(named).join(', ')} ${late.length > 1 ? 'join' : 'joins'} the fight, alerted by it`].filter(Boolean).join('; ')}`, order: enc.order.map(named).join(' > '), joined: [...(started?.joined || []), ...late] };
+    if (late.length) started = { ...(started || {}), reason: `${[started?.reason, `${late.map(named).join(', ')} ${late.length > 1 ? 'join' : 'joins'} the fight, alerted by it`].filter(Boolean).join('; ')}`, order: enc.order.map(named).join(' > '), joined: [...(started?.joined || []), ...late], joined_after: late };
     // Hotfix c.6.6.18: the offensive item his resolved attack used is used up, once; a refused one stays his
     const thrown = res.illegal ? null : res.records.find((r) => r.actor === 'pc' && r.item);
     if (thrown) usedUp(s, content, emit, thrown);

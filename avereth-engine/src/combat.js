@@ -1732,7 +1732,7 @@ export function orderedPhase(ctx, phase, {preview = false,actor='pc'} = {}) {
             if(check.illegal) return check;
             if(check.move && enc.line) placeActor(enc,actor,check.move.to);
             const resource=resolveSkill(ctx.content,act.skill,ctx.state)?.cost?.resource;
-            r={kind:'attack',actor,target:act.target,targets:check.targets,area_band:check.area_band,move:check.move};
+            r={kind:'attack',actor,target:act.target,targets:check.targets,band:check.band,area_band:check.area_band,move:check.move};
             if(check.cost && resource) {
                 enc.combatants[actor].current[resource]-=check.cost;
                 r.cost={amount:check.cost,resource};
@@ -1809,7 +1809,7 @@ export function reachOnly(ctx,attack,step) {
         placeActor(near,'pc',path.to);
         const permitted=resolveAttack({...ctx,enc:near},'pc',attack.target,attack.skill,
             {...options,move:null,checkExceptRange:true});
-        return permitted.illegal ? {refuse:permitted.illegal} : check;
+        return permitted.illegal ? {refuse:permitted.illegal} : {...check,move:{...path,focus:step.target??null}};
     } else {
         if(check.range.from===check.range.to) return null;
         near.combatants[attack.target].current.band=check.range.need;

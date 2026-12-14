@@ -61,7 +61,7 @@ export function preview(state,revision,content,draft) {
     const options=strike?availableActions(state,content).targets.flatMap(t=>{
         const {band,...base}=strike;
         const check=validateActionSelection(cast({...base,target:t.id}),state,content);
-        return check.ok?[{id:t.id,band:check.preview.area_band??null,targets:check.preview.targets||[],approachOnly:!!check.preview.approach_only}]:[];
+        return check.ok?[{id:t.id,band:check.preview.area_band??check.preview.band??null,targets:check.preview.targets||[],approachOnly:!!check.preview.approach_only}]:[];
     }):[];
     if(strike && !strike.target) return {status:'choose',bands,options};
     const v=validateActionSelection(sel,state,content);
@@ -90,8 +90,12 @@ export function resultView(state,revision,{events=[],opened=null,previousRevisio
     function add(kind,data) {
         timeline.push({key:JSON.stringify([revision,encounter,timeline.length]),kind,...data});
     }
-    const joined=opened?.ids || outcome.started?.joined || (outcome.started && !outcome.started.previewed?outcome.board?.order?.map(x=>x.id):[]);
-    for(const id of (joined||[]).filter(seen)) add('enter',{actor:id});
+    // joined remains the complete list. Only the engine knows which entries followed the turn.
+    const late=new Set(outcome.started?.joined_after || []);
+    const opening=outcome.started && !outcome.started.previewed &&
+        (!outcome.started.joined || events.some(e=>e.t==='encounter.started'));
+    const joined=opened?.ids || (opening ? outcome.board?.order?.map(x=>x.id) : outcome.started?.joined);
+    for(const id of joined || []) if(!late.has(id) && seen(id)) add('enter',{actor:id});
     for(const r of (outcome.records||[]).slice(outcome.shown||0)) {
         if(!seen(r.actor))continue;
         const actor={actor:r.actor,round:r.round,slot:r.phase_slot??null};
@@ -102,11 +106,13 @@ export function resultView(state,revision,{events=[],opened=null,previousRevisio
         };
         walk(r.move || r,'before');
         add(r.kind,{...actor,target:seen(r.target)?r.target??null:null,skill:r.skill??null,band:r.area_band??r.band??null,
-            cost:r.cost??null,ammo:r.ammo??null,escaped:!!r.escaped,opening:!!r.opening});
+            cost:r.cost??null,ammo:r.ammo??null,restore:r.restore??null,item:r.item??null,used_up:r.used_up??null,
+            escaped:!!r.escaped,opening:!!r.opening});
         for(const hit of r.strikes||[]) if(seen(hit.target)) add('hit',{...actor,target:hit.target,before:hit.hp_before,after:hit.hp_after,defeated:!!hit.defeated});
         walk(r.displacement,'chase');
         walk(r.after_move,'after');
     }
+    for(const id of late) if(seen(id)) add('enter',{actor:id});
     if(outcome.not_started && outcome.approach && seen(outcome.approach.target)) {
         const {target,from,to}=outcome.approach;
         add('approach',{actor:'pc',target,from,to});

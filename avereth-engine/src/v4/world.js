@@ -45,7 +45,7 @@ import { findIndividual, quarryTrail, reportedQuarry } from './quarry.js';
 import { hintUsed } from './hint_slot.js';
 import {
     PLACE_PARENTS, HALL_NAME, belongsAt, lineage, guildDestination, hallOf, hallOfSettlement, settlementOf, sameSettlement, placeName, contracts, heldBy, openOffers, membership, isLooseCoin, today, namesKind, SERVICE_ROLE, collectivePerson, groupSize, singularPerson, oneOfGroup,
-    progressKey, sameKinds, kindOf, realmOf, encounterArea, sameSpecies, umlandOf,
+    progressKey, sameKinds, kindOf, realmOf, encounterArea, sameSpecies, umlandOf, memberSpecies, youngInGroup,
 } from './domain.js';
 import { takeOver, isArea, habitatOf } from './population.js'; // Arch-P3/4 fix (§13.4.3): isArea for a halt out in his area; T5: the area of a halt
 import { completeContract, settlementSplit, contractReady, contractSettlement, reportEvents, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, openRegistration, countShort, tallyText, isHunt, statusCorrection, slipMarks, listingsGone, impossibleEvents } from './guild.js';
@@ -1030,9 +1030,20 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // stage young only when stated; a member of a population there by its species takes the population's species and
         // body plan. The report names no population, and nothing of this refuses a creature
         let takeover = null;
+        // User30 .289 (A4, C30-03): one of a group the story names by its collective word is of the kind ("boar sounder":
+        // boars of the orchard's population, never four "boar sounders" of none); the group keeps its ref
+        let kin = false;
         if (kind === 'creature') {
+            if (cPath && rulesetOf(s) >= 2) {
+                const one = memberSpecies(content, d.species);
+                if (one !== d.species) d = { ...d, species: one };
+            }
             const named = d.present === false && d.scene != null && d.scene !== 'here' ? placeKey(s, d.scene, content) : null;
-            takeover = takeOver(s, d.present === false ? (s.places[named] ? named : null) : s.scene.at, d, cPath && rulesetOf(s) >= 2 ? content : null);
+            // User30 .289 (B2, C30-05): others of the kind of one he met here who are out of sight now (the survivors of the
+            // band that fled into the scrub) belong to this area as it does: its population, where they may be found again
+            kin = cPath && rulesetOf(s) >= 2 && d.present === false && !named && Object.values(s.entities).some((e) => e.kind === 'creature'
+                && s.scene.present.includes(e.id) && (e.anchor || e.profile?.anchor) === d.anchor && sameSpecies(e.species || '', d.species || ''));
+            takeover = takeOver(s, d.present === false ? (s.places[named] ? named : kin ? s.scene.at : null) : s.scene.at, d, cPath && rulesetOf(s) >= 2 ? content : null);
             // a separately established exceptional adult (individual_rank) is of no population: its own Rank's level below
             if (d.individual_rank && d.count === 1 && takeover.life_stage === 'adult' && cPath && rulesetOf(s) >= 2) takeover = { ...takeover, population: null };
             const anchor = takeover.population ? content.anchors.get(takeover.population.anchor)
@@ -1274,8 +1285,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 emit({t:'entity.updated', d:{id, set:{level}}});
             }
         }
-        if (takeover) for (const id of created) emit({ t: 'entity.updated', d: { id, set: { habitat: takeover.habitat, ...(ruled ? { life_stage: takeover.life_stage } : {}),
-            ...(takeover.population?.by === 'family' ? { population: takeover.population.key } : {}) } } });
+        // User30 .289 (C30-25): a group the story shows of mixed ages (two young pigs and two grown sows) is booked by its ages,
+        // read from the group's own description (domain.js youngInGroup); its young never take the grown ones' window or count
+        const young = ruled && takeover?.life_stage === 'adult' && created.length === count ? youngInGroup(content, d.desc, count) : null;
+        const stageOf = (k) => (young && (young.first ? k < young.n : k >= count - young.n) ? 'young' : takeover.life_stage);
+        if (takeover) created.forEach((id, k) => emit({ t: 'entity.updated', d: { id, set: { habitat: takeover.habitat, ...(ruled ? { life_stage: stageOf(k) } : {}),
+            ...(takeover.population?.by === 'family' ? { population: takeover.population.key } : {}) } } }));
+        // B2 (C30-05): those out of sight of a kind met here were left here (Patch 5's nearby: met again as they were)
+        if (kin && takeover?.habitat) for (const id of created) emit({ t: 'entity.updated', d: { id, set: { left: { at: s.scene.at, minute: s.clock.minute, turn: s.turn, leg: false } } } });
         // the members of a group keep its name (the ref the story gave them), so a later "the quarry pack" means them; one
         // that joins those already here joins their group (review of c.6.6.12: the fifth wolf under the ref "wolves" is
         // of the quarry pack); a group of others never takes the name of a group already here
@@ -2054,10 +2071,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const quarry = (outcome.search_checks || []).find((c) => c.result?.kind === 'contact' && c.at === s.scene.at);
                 const animal = quarry && s.entities[quarry.result.ref];
                 const referred = idOf(d.ref);
-                if (animal && s.scene.present.includes(animal.id) && d.present !== false && d.count === 1 && !d.more
-                    && (d.ref === animal.id || (sameSpecies(d.species || '', animal.species || '') && !(s.entities[referred] && referred !== animal.id)))) {
-                    refs.set(normText(d.ref), animal.id);
-                    namedHere.add(animal.id);
+                // User30 .289 (B2): the group it came upon is named by the reply's report of as many of them (or fewer): those,
+                // never new ones beside them; a report of more stays the question it was (no multiplication of the find)
+                const found = quarry ? (quarry.result.ids || [quarry.result.ref]).filter((id) => s.scene.present.includes(id) && statusOf(s, id) !== 'dead') : [];
+                const many = d.count;
+                if (animal && found.includes(animal.id) && d.present !== false && Number.isInteger(many) && many >= 1 && many <= found.length && !d.more
+                    && (d.ref === animal.id || (sameSpecies(memberSpecies(content, d.species || ''), animal.species || '') && !(s.entities[referred] && !found.includes(referred))))) {
+                    refs.set(normText(d.ref), found[0]);
+                    if (many > 1) groups.set(normText(d.ref), found.slice(0, many));
+                    for (const id of found.slice(0, many)) namedHere.add(id);
                     break;
                 }
                 const interior = trueDungeonOf(s,s.scene.at);

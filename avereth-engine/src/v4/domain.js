@@ -760,6 +760,8 @@ function kindWordsOf(content) {
             same: new Map((k.same || []).flatMap((set) => set.map((w) => [stem(w), stem(set[0])]))),
             young: new Set((k.young || []).map(stem)),
             individual: new Set((k.individual || []).map(stem)),
+            // User30 .289 (A4, C30-03): the words for a group of one kind (a sounder, a pack, a band)
+            collective: new Set((k.collective || []).map(stem)),
         });
     }
     return kindWords.get(content);
@@ -779,9 +781,78 @@ export function familyOf(content, species) {
     const k = kindWordsOf(content);
     const list = kindOf(species || '', { species: true }).list;
     let i = list.length - 1;
-    while (i > 0 && (k.young.has(list[i]) || k.individual.has(list[i]))) i--;
+    // User30 .289 (A4, C30-03): past a collective word too ("boar sounder", "goblin band": a boar, a goblin; until .289 the
+    // family "sounder" was of no population and its four killed boars counted 0 of 2)
+    const last = i;
+    while (i > 0 && (k.young.has(list[i]) || k.individual.has(list[i]) || k.collective.has(list[i]))) i--;
+    if (i < last && i > 0 && list[i] === 'war' && k.collective.has(list[i + 1])) i--;
     const head = list[i] || null;
     return head ? k.same.get(head) || head : null;
+}
+
+/**
+ * User30 .289 (A4, C30-03): the species of one member of a group the story names by a collective word (content
+ * monsters.json kind_words.collective): "boar sounder" is a boar, "a sounder of boars" boars, "the goblin band" a goblin;
+ * any other name stays as it is ("pack mule", "boars"), and so does a collective word alone. Its population and count are
+ * then its kind's (population.js populationFor); the group stays the group (its ref).
+ */
+export function memberSpecies(content, species) {
+    const k = kindWordsOf(content);
+    const text = String(species ?? '').trim();
+    if (!k.collective.size || !text) return species;
+    const w = text.split(/\s+/);
+    const collective = (x) => k.collective.has(stem(String(x).toLowerCase().replace(/[^a-z-]+/g, '')));
+    // "a sounder of boars", "the pack of grey wolves"
+    const lead = /^(?:a|an|the)$/i.test(w[0]) ? 1 : 0;
+    if (w.length > lead + 2 && collective(w[lead]) && /^of$/i.test(w[lead + 1])) {
+        const rest = w.slice(lead + 2);
+        if (/^the$/i.test(rest[0]) && rest.length > 1) rest.shift();
+        return rest.join(' ');
+    }
+    // "boar sounder", "goblin war band": past every trailing collective word (and the "war" of a war band)
+    let end = w.length;
+    while (end > 1 && collective(w[end - 1])) end--;
+    if (end < w.length && end > 1 && /^war$/i.test(w[end - 1])) end--;
+    return end < w.length ? w.slice(lead && end > 1 ? lead : 0, end).join(' ') : species;
+}
+
+/** User30 .289 (C30-12/19): words of a search that seeks stronger prey than the ordinary ones of its kind. */
+export const STRONGER = /\b(?:strong(?:er|est)|bigg(?:er|est)|larg(?:er|est)|tough(?:er|est)|fierc(?:er|est)|heavi(?:er|est)|(?:more|most)\s+dangerous|meaner|meanest)\b/i;
+const PREY = /\b(?:something|someone|prey|game|beasts?|creatures?|animals?|monsters?|quarry|foes?|enemies|enemy|opponents?|ones?|thing)\b/i;
+/**
+ * User30 .289 (C30-12/19): his search seeks stronger prey without naming a kind ("something stronger", "bigger game",
+ * "the toughest beast out here"): the engine reads it as a hunt of the strongest of his land (pulse.js searchSought).
+ */
+export const seeksStronger = (focus) => STRONGER.test(normText(focus || '')) && PREY.test(normText(focus || ''));
+
+// User30 .289 (C30-25): the words a group's description counts its young by (content kind_words.young and these)
+const YOUNG_EXTRA = new Set(['young', 'half-grown', 'immature', 'juvenile', 'yearling']);
+const YOUNG_NUMBER = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, pair: 2, couple: 2, both: 2, twin: 2, twins: 2 };
+/**
+ * User30 .289 (C30-25, GPT-Gegenreview A4): how many of a group of count the extractor's description of it shows young,
+ * a number right before them ("two young pigs, a lean sow …", "a big sow with three piglets", "two half-grown young"),
+ * and whether they come first in it. Only the group's description is read, never a name; no number, more than the group
+ * or the whole group: null (the line's own life stage stands). Returns {n, first} or null.
+ */
+export function youngInGroup(content, desc, count) {
+    if (!(count > 1)) return null;
+    const k = kindWordsOf(content);
+    const clauses = (desc || []).join(', ').toLowerCase().split(/[,;]|\band\b|\bwith\b/).map((x) => x.replace(/[^a-z0-9\s-]+/g, ' ').trim()).filter(Boolean);
+    let n = 0, first = null;
+    clauses.forEach((c, at) => {
+        const w = c.split(/\s+/);
+        for (let i = 0; i < w.length; i++) {
+            const num = /^\d{1,2}$/.test(w[i]) ? Number(w[i]) : YOUNG_NUMBER[w[i]];
+            // "a pair of", "a couple of": the pair's number
+            if (!num || (num === 1 && /^an?$/.test(w[i]) && YOUNG_NUMBER[w[i + 1]] > 1)) continue;
+            const of = w.slice(i + 1, i + 4).findIndex((y) => YOUNG_EXTRA.has(y) || k.young.has(stem(y)));
+            if (of < 0) continue;
+            n += num;
+            if (first === null) first = at === 0;
+            break;
+        }
+    });
+    return n > 0 && n < count ? { n, first: !!first } : null;
 }
 /**
  * N1 B (ENT-418): two creatures of one family: the same head noun (familyOf) and, where both are known, the same body

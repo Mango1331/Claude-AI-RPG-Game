@@ -56,7 +56,9 @@ test('N10-01 an ordinary hunt search rolls nothing, even where every check would
         { plan: [{ purpose: 'plan', content: plan(search('ditch serpents', 'i search the verge for ditch serpents')) }], extract: [EXTRACT(report(10))] }));
     const line = actions(t);
     assert.doesNotMatch(line, /SEARCH CHECK|PER \d+ vs|FAILURE/);
-    assert.match(line, /HUNT — an ordinary hunt, no roll → SUCCESS — he finds ditch serpent here: show the animal itself, or fresh, clear tracks or signs that lead straight to it/);
+    // User30 .289 (C30-12/19; user decision: shorter routine hunts): the successful hunt reaches the animal (or its group) in
+    // this telling; the tracks that lead him there are part of it, never its end (until .289 "or fresh, clear tracks")
+    assert.match(line, /HUNT — an ordinary hunt, no roll → SUCCESS — he finds ditch serpent here: show the animal itself \(or its group, as such animals live here\) in sight and in reach; the tracks or signs that lead him to it are part of this telling, never its end/);
     const [c] = checks(t);
     assert.deepEqual([c.hunt, c.stat, c.roll, c.success, c.search], [true, null, null, true, true], 'one search record, no roll');
     assert.match(outcome(t).auth?.pulse ? JSON.stringify(outcome(t).auth.pulse.sought || []) : JSON.stringify(rec(t.chat[t.u]).events.filter((e) => e.t === 'outcome.recorded').map((e) => e.d.outcome.auth?.pulse?.sought)), /ditch serpent/, 'he seeks the population');

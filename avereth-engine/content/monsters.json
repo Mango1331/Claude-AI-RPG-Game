@@ -469,7 +469,9 @@
       ["goblin", "gob"]
     ],
     "young": ["pup", "puppy", "puppies", "cub", "whelp", "kit", "kitten", "foal", "calf", "calves", "fawn", "chick", "hatchling", "fledgling", "nestling", "larva", "larvae", "grub", "piglet", "lamb", "eaglet", "owlet", "spiderling", "brood", "litter", "spawn", "egg", "baby", "babies", "infant", "juvenile", "yearling"],
-    "individual": ["adult", "male", "female", "sow"]
+    "individual": ["adult", "male", "female", "sow"],
+    "_collective_doc": "User30 .289 (A4, C30-03): collective: the words for a group of one kind ('a boar sounder', 'a pack of wolves', 'the goblin band'). They name the group, never the kind: a creature's species drops them (src/v4/domain.js memberSpecies: 'boar sounder' is a boar, 'sounder of boars' boars) and its family skips them (familyOf), so its population and its count are its kind's. Until .289 'boar sounder' was the family 'sounder', of no population: four boars counted 0 of 2.",
+    "collective": ["sounder", "pack", "herd", "flock", "troop", "swarm", "band", "warband", "horde", "colony", "pride", "gaggle", "school", "shoal", "drove", "clan", "gang", "mob", "tribe", "murder"]
   },
   "scaling": {
     "hp": {
@@ -527,7 +529,10 @@
     "hp_atk_pct": 20,
     "def_mdef": 1,
     "init": 2,
-    "rule": "only when established body condition/size reasonably supports it; fix once"
+    "rule": "only when established body condition/size reasonably supports it; fix once",
+    "_hunt_doc": "User30 .289 (C30-12/19; user decision: more naturally occurring stronger foes, no XP or general rebalance): an animal the engine itself finds for a hunt (src/v4/quarry.js findIndividual) is now and then a bigger individual of its kind, this variation, fixed with it and shown to the narrator; hunt_pct of them as a rule, sought_pct when his search seeks stronger prey. Never by Alaric's level, never guaranteed; its level stays in its population's window.",
+    "hunt_pct": 10,
+    "sought_pct": 35
   },
   "elite": {
     "hp": 1.75,
@@ -1230,6 +1235,19 @@
         30
       ]
     }
+  },
+  "hunt_groups": {
+    "_doc": "User30 .289 (B2, C30-05; user decision: a natural single and group hunt): how many of its population a successful hunt comes upon together, by body plan, as such animals live ([fewest, most]; a body plan not listed: one). Rolled once per find from the campaign seed (smaller groups are commoner), never by the contract's remaining number or Alaric's level. Those that fled him before are found again first (src/v4/quarry.js).",
+    "rat": [1, 4],
+    "wolf": [1, 4],
+    "boar": [1, 4],
+    "deer": [1, 3],
+    "horse": [1, 3],
+    "goblin": [1, 4],
+    "arthropod": [1, 3],
+    "raptor": [1, 2],
+    "aquatic": [1, 2],
+    "armored_beast": [1, 2]
   },
   "outdoor": {
     "F": {

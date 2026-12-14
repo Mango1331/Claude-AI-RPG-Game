@@ -1197,10 +1197,26 @@ function useInPlace(s, content, o) {
  * as a concrete find (the animal or clear tracks straight to it); a hunt that goes on reaches the animal itself. With a
  * quarry held for his arrival, the engine sets the result there (world.js). Never a forced attack, never a defeat.
  */
+/**
+ * User30 .289 (B2, C30-05, C30-12/19): the narrator's line for the animals a hunt came upon – one, or its group (each by
+ * its handle and id, how many together), those that fled him before named so, a bigger individual of its kind named so.
+ */
+function contactLine(s, content, quarry, found) {
+    const ids = found.ids?.length ? found.ids : [found.ref];
+    const one = (id) => `${sceneHandle(s, content, id)} (${id})${s.entities[id]?.variation === 'strong' ? ', a big one, clearly bigger and stronger than ordinary ones of its kind' : ''}`;
+    const again = found.again ? (ids.length > 1 ? `, the ${quarry.species} that fled him before, as they were` : `, the one that fled him before, as it was`) : '';
+    if (ids.length === 1) return `SUCCESS — the quarry is in sight here: ${one(ids[0])}, a ${quarry.species}${again}. Its position is fixed; tell where and how he comes upon it; what he does next is his choice`;
+    return `SUCCESS — the quarry is in sight here, a group of ${ids.length} ${quarry.species} together${again}: ${ids.map(one).join('; ')}. These are all of them, no more and no fewer; their positions are fixed; tell where and how he comes upon them; what he does next is his choice`;
+}
+
 function huntLine(s, content, focus, place, goesOn, held) {
     const prey = huntPrey(s, content, focus, place) || 'what he hunts';
     if (goesOn) return `SUCCESS — his hunt for ${prey} goes on and reaches its quarry now: show the animal itself (or its group) in sight and in reach, a concrete situation he can act on, never another track, sound or teaser; whether it notices him, flees or turns on him follows from the world; what he does next is his choice`;
-    return `SUCCESS — he finds ${prey} here${held ? ' once he is there' : ''}: show the animal itself, or fresh, clear tracks or signs that lead straight to it (following them brings him to it without another search); a concrete find, never an interchangeable hint; what he does next is his choice`;
+    // User30 .289 (C30-12/19: five messages to find one weak wolf): a successful hunt reaches the animal (or the group it
+    // lives in) in this telling; the tracks that lead him there are part of it, never its end. A search for stronger prey
+    // that named no kind seeks the strongest of his land (pulse.js searchSought)
+    const strongest = searchSought(s, content, focus, place).some((x) => x.strongest) ? ', the strongest prey this land holds' : '';
+    return `SUCCESS — he finds ${prey}${strongest} here${held ? ' once he is there' : ''}: show the animal itself (or its group, as such animals live here) in sight and in reach; the tracks or signs that lead him to it are part of this telling, never its end; a concrete situation he can act on, never an interchangeable hint; what he does next is his choice`;
 }
 
 /**
@@ -2038,7 +2054,7 @@ const HANDLERS = {
                 ? `SUCCESS — he finds ${way.name || 'a hidden way'} (${way.id}), leading to ${placeName(s, otherEnd(way, place))}: tell plainly where it is and where it leads as far as he can see; he knows it now (going through it is his own decision)`
                 : found
                 ? `SUCCESS — he finds ${found.name} (${found.id}, a ${found.kind}${found.trigger ? ` that springs on ${found.trigger}` : ''}): tell plainly what it is and where; he knows it now`
-                : resultHere?.kind === 'contact' ? `SUCCESS — the quarry is in sight here: ${sceneHandle(s, content, resultHere.ref)} (${resultHere.ref}), a ${quarry.species}. Its position is fixed; tell where and how he comes upon it; what he does next is his choice`
+                : resultHere?.kind === 'contact' ? contactLine(s, content, quarry, resultHere)
                 : resultHere ? `SUCCESS — he finds a fresh trail of the ${quarry.species} (${resultHere.ref}) leading on from here: tell plainly what he finds and where it leads; following it brings him to the animal, without another search (following it is his own decision)`
                 : hunting ? huntLine(s, content, focus, place, huntOn || huntedBefore(s, content, place, focus), !!quarry && !stationary)
                 // Patch 8.4.1 (live 22.10.2026 05:43, turn 16): in a Living Dungeon a found foe would be the story's, not

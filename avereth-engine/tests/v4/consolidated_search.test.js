@@ -90,7 +90,12 @@ test('the first search needs local evidence beyond a contract: an absent animal,
     assert.ok(dead);
     msg.extra.avereth.events.push({t:'entity.status',d:{id:dead.id,status:'alive'}},{t:'scene.left',d:{id:dead.id}});
     const t=await trySearch('the ditch serpent','I search out the ditch serpent',clock,source);
-    assert.deepEqual(targets(saved(t.chat)),[]);
+    // ADAPTED (User30 .289 B2, C30-05; user decision: those of a population that got away are found again, as they were):
+    // the living member outside this visit is the one his hunt comes upon – the same individual, never a new participant
+    // (until .289 no animal at all). No new one is made while it lives
+    const s=saved(t.chat);
+    assert.deepEqual(targets(s),[dead.id]);
+    assert.equal(Object.keys(s.entities).length,Object.keys(before.entities).length,'nobody new');
 });
 
 test('a later search has no right at the departure: the same winning destination die only materialises its animal after arrival',async()=>{

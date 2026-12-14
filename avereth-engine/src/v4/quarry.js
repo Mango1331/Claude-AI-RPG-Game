@@ -3,10 +3,10 @@
 // it, or nothing. The narrator tells where and how; the extractor is not needed for it. A contract alone finds nothing:
 // the search roll owns the action (commands.js), an arrival the reply admitted resolves a search held for it (world.js).
 import { materialise } from '../engine.js';
-import { normText, slug } from '../util.js';
+import { hash32, normText, slug } from '../util.js';
 import { truth } from '../knowledge.js';
 import { newThreadId, threadCurrent } from '../threads.js';
-import { kindOf } from './domain.js';
+import { kindOf, STRONGER } from './domain.js';
 import { trueDungeonOf } from './dungeon.js';
 import { defeatTally } from './guild.js';
 import { placeSide } from './movement.js';
@@ -82,7 +82,9 @@ export function chosenQuarry(s, content, c, ctx, at) {
         if (namesAnimal && !aimed && !followOn) continue;
         const subject = kindOf(String(c.what || '').split(/\bof\b/i)[0]).head;
         matches.push({ population: pop.key, area, species: pop.species, anchor: pop.anchor, age: q.age, hunt: hunts[0].id,
-            goal: aimed || goesOn ? 'individual' : 'evidence', ...(!aimed && !goesOn && subject ? { subject } : {}) });
+            goal: aimed || goesOn ? 'individual' : 'evidence', ...(!aimed && !goesOn && subject ? { subject } : {}),
+            // User30 .289 (C30-12/19): his search seeks stronger prey ("the biggest boar", "a stronger one")
+            ...(STRONGER.test(`${quote} ${normText(c.what || '')}`) ? { stronger: true } : {}) });
     }
     return matches.length === 1 ? matches[0] : null;
 }
@@ -92,27 +94,74 @@ export function localQuarry(s, content, q) {
     return outdoor(s, content, s.scene.at) && habitatOf(s, s.scene.at) === q.area;
 }
 
+/** A whole number in [lo, hi] from the campaign seed and a key, never from the dice (a find shifts no later roll). */
+const keyed = (s, key, lo, hi) => lo + (parseInt(hash32(`${s.rng?.seed}|${key}`), 16) % (hi - lo + 1));
+/** A share in [0, 1) from the campaign seed and a key. */
+const share = (s, key) => parseInt(hash32(`${s.rng?.seed}|${key}`), 16) / 0x100000000;
+
 /**
- * The animal his successful search came upon: the one live member of the population present here, else a new one of the
- * contract's life stage (engine-made, habitat = the area, its values materialised now). Never an unseen twin of one met
- * elsewhere. Returns {kind: 'contact', ref} or null.
+ * User30 .289 (B2, C30-05; user decision: a natural single and group hunt): how many of its population a hunt comes upon
+ * together, as its kind lives (content monsters.json hunt_groups by body plan; one where none is given), rolled from the
+ * campaign seed with smaller groups the commoner ([1, 4]: one about half the time, four about one time in eight). Never
+ * the contract's remaining number, never his level.
+ */
+export function huntGroupSize(s, content, q, key) {
+    const [lo, hi] = content.monsters?.hunt_groups?.[q.anchor] || [1, 1];
+    if (!(hi > lo)) return Math.max(1, lo || 1);
+    const r = share(s, `${key}|group`);
+    return Math.min(hi, lo + Math.floor(r * r * (hi - lo + 1)));
+}
+
+/**
+ * The animals his successful search came upon (User30 .289 B2: one, or the group it lives in): the live members of the
+ * population present here; else those of it that got away from him before, found again as they were (the group last seen,
+ * C30-05: never new ones while they live); else a new find of the contract's life stage, as many as its kind goes about
+ * together (huntGroupSize), each with its own id (the first the id of a single find), habitat = the area, its values
+ * materialised now – now and then a bigger individual of its kind (Content #7 variation, content variation.hunt_pct, more
+ * often when he seeks stronger prey, sought_pct; one sought so also comes from the upper part of the window). Never by his
+ * level. Returns {kind: 'contact', ref, ids, again?} or null.
  */
 export function findIndividual(s, content, q, dice, emit) {
     if (q.goal !== 'individual' || !localQuarry(s, content, q) || s.encounter || s.scene.threats?.length
         || s.scene.approaching || s.pending_combat?.length) return null;
     const pop = populationByKey(s, q.population);
     if (!pop) return null;
-    const live = Object.values(s.entities).filter((e) => member(s, e, q) && e.status !== 'dead');
-    if (live.length) return live.length === 1 && s.scene.present.includes(live[0].id) ? { kind: 'contact', ref: live[0].id } : null;
-    const id = `mon.${slug(pop.species)}.hunt.${s.turn}`;
-    if (s.entities[id]) return null;
-    emit({ t: 'entity.created', d: { entity: { id, kind: 'creature', name: null, species: pop.species, anchor: pop.anchor,
-        descriptors: [], traits: '', status: 'alive', location: s.scene.location, at: s.scene.at, met_at: s.scene.at,
-        habitat: q.area, life_stage: q.age, card: {}, created: { turn: s.turn, minute: s.clock.minute },
-        source: { kind: 'engine', why: 'hunt' } } } });
-    emit({ t: 'scene.entered', d: { id, band: 'MEDIUM' } });
-    materialise(s, content, dice, emit, id);
-    return { kind: 'contact', ref: id };
+    const live = Object.values(s.entities).filter((e) => member(s, e, q) && e.status !== 'dead' && !e.expired && !e.surrendered_to && !s.party?.members?.[e.id]);
+    const here = live.filter((e) => s.scene.present.includes(e.id)).map((e) => e.id);
+    if (here.length) return { kind: 'contact', ref: here[0], ids: here };
+    if (live.length) {
+        // the group he last saw of them (where it got away, else when it was met), all of its members that live
+        const seen = (e) => e.left?.turn ?? e.fled?.turn ?? e.created?.turn ?? 0;
+        const last = live.reduce((a, e) => (seen(e) > seen(a) ? e : a));
+        const ids = live.filter((e) => (last.group ? e.group === last.group : e.id === last.id)).map((e) => e.id);
+        for (const id of ids) {
+            emit({ t: 'scene.entered', d: { id, band: 'MEDIUM' } });
+            if (!s.entities[id].profile) materialise(s, content, dice, emit, id);
+        }
+        return { kind: 'contact', ref: ids[0], ids, again: true };
+    }
+    const first = `mon.${slug(pop.species)}.hunt.${s.turn}`;
+    if (s.entities[first]) return null;
+    const size = huntGroupSize(s, content, q, `${q.population}|${s.turn}`);
+    const v = content.monsters?.variation || {};
+    const pct = (q.stronger ? v.sought_pct : v.hunt_pct) ?? 0;
+    const ids = Array.from({ length: size }, (_, k) => (k ? `${first}_${k + 1}` : first)).filter((id) => !s.entities[id]);
+    const group = ids.length > 1 ? `hunt ${normText(pop.species)} ${s.turn}` : null;
+    const window = Array.isArray(pop.levels) && pop.levels.length === 2 ? pop.levels : null;
+    for (const id of ids) {
+        const strong = share(s, `${id}|strong`) * 100 < pct;
+        // seeking stronger prey: the better of two draws of its window (never above it), fixed with it
+        const level = q.stronger && window && q.age !== 'young'
+            ? Math.max(keyed(s, `${id}|level|a`, window[0], window[1]), keyed(s, `${id}|level|b`, window[0], window[1])) : null;
+        emit({ t: 'entity.created', d: { entity: { id, kind: 'creature', name: null, species: pop.species, anchor: pop.anchor,
+            descriptors: [], traits: '', status: 'alive', location: s.scene.location, at: s.scene.at, met_at: s.scene.at,
+            habitat: q.area, life_stage: q.age, card: {}, created: { turn: s.turn, minute: s.clock.minute },
+            ...(group ? { group } : {}), ...(strong ? { variation: 'strong' } : {}), ...(level ? { level } : {}),
+            source: { kind: 'engine', why: 'hunt' } } } });
+        emit({ t: 'scene.entered', d: { id, band: 'MEDIUM' } });
+        materialise(s, content, dice, emit, id);
+    }
+    return { kind: 'contact', ref: ids[0], ids };
 }
 
 /** What the reply admitted at the visit (its scene.entered and thread.set events): the one animal, else a sign of it. */
@@ -120,7 +169,8 @@ export function reportedQuarry(s, content, q, events) {
     if (!localQuarry(s, content, q)) return null;
     const animals = events.filter((e) => e.t === 'scene.entered').map((e) => s.entities[e.d.id])
         .filter((e) => e && member(s, e, q) && e.status !== 'dead' && s.scene.present.includes(e.id));
-    if (q.goal === 'individual' && animals.length === 1) return { kind: 'contact', ref: animals[0].id };
+    // User30 .289 (B2): the animals it showed there, one or its group
+    if (q.goal === 'individual' && animals.length) return { kind: 'contact', ref: animals[0].id, ids: animals.map((e) => e.id) };
     const sign = events.filter((e) => e.t === 'thread.set').map((e) => s.threads?.[e.d.thread.id]).find((t) =>
         t?.kind === 'sign' && t.status === 'open' && t.at === s.scene.at
         && focusNames(content, t.text, q.species, content.anchors.get(q.anchor))

@@ -29,7 +29,7 @@
 // of a town before the gate, its fee and the Dungeon's reservation; on the way out of a Dungeon after the traps of its
 // way. A halt stops every later step of the message ('road halted'); nothing is booked and taken back.
 import { hash32, normText, formatClock } from '../util.js';
-import { lineage, placeName, settlementOf, namesKind, sameKinds, kindOf as kindWords, PULSE_REGION, lodgedAt } from './domain.js';
+import { lineage, placeName, settlementOf, namesKind, sameKinds, kindOf as kindWords, PULSE_REGION, lodgedAt, seeksStronger } from './domain.js';
 import { rulesetOf } from '../content.js';
 import { dayPart, townExposure, headNoun, settlementSize } from './settlement.js';
 import { trueDungeonOf } from './dungeon.js';
@@ -380,6 +380,14 @@ export function searchSought(s, content, focus, at = s.scene.at) {
     for (const q of Object.values(s.quests || {})) {
         if (q.status !== 'active' || (q.taker || 'pc') !== 'pc' || q.hunt) continue;
         if ((q.objectives || []).some((o) => KILL.has(o.verb) && o.what && focusNames(content, focus, o.what))) out.push({ contract: q.id });
+    }
+    // User30 .289 (C30-12/19): a search for stronger prey that names no kind ("something stronger") seeks the strongest
+    // population of his land (the highest window; two alike: both), never anything fitted to his level
+    if (!out.length && seeksStronger(focus)) {
+        const pops = populationsOf(s, habitatOf(s, at)).filter((p) => Array.isArray(p.levels));
+        const top = (p) => p.levels[1] * 100 + p.levels[0];
+        const best = Math.max(...pops.map(top));
+        for (const p of pops) if (top(p) === best) out.push({ population: p.key, strongest: true });
     }
     return out;
 }

@@ -101,7 +101,7 @@ function basketDraft(s, content, party, rows, who) {
     for (const [offer,positions] of groups) {
         const d = tradeDraft(s,content,{kind:'trade.accept',party,offer,rows:positions});
         if (!d.ok) return d;
-        if (!d.routine) return fail('Sonderangebote bitte einzeln besprechen.');
+        if (!d.routine || d.selection.terms.some(t=>t.gold == null)) return fail('Sonderangebote bitte einzeln besprechen.');
         if (d.issued) issues.push(d.issued);
         basket.push(d.selection);
     }

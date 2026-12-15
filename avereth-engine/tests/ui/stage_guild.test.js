@@ -172,6 +172,17 @@ test('Stage trade · direct purchase, negotiation, stale revision, nonbinding an
     try {
         const { page, render, click, calls, errors } = await setup(browser);
         const room = folded(inn, 77);
+        const buyer=shopChat(content,'hide buyer');
+        const scene=folded({chat:buyer},buyer.length);
+        const whole={id:'offer.bag',at:scene.state.scene.at,seller:'npc.counter',bid:true,status:'open',terms:'firm',price_gold:18,
+            lines:['fang','pelt'].map(id=>({id,object:'obj.test.'+id,what:'Wolf '+id,kind:'goods',qty:1,price_gold:null}))};
+        scene.state.offers[whole.id]=whole;
+        await render(scene,'trade');
+        assert.match(await page.locator('.g-highlight').first().innerText(),/Paketgebot/);
+        await click('Verkaufen · 18 Gold');
+        const saleResult=(await calls())[0][1];
+        assert.equal(saleResult.direct,true);
+        assert.equal(saleResult.selection.rows.length,2);
         const openRoom = async () => {
             await render(room, 'trade');
             assert.match(await page.locator('.ct-detail').innerText(),/Rast separat/);

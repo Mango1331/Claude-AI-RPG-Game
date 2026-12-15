@@ -24,13 +24,24 @@ export function shopKind(s, party, content) {
         ['loot', /\b(monster (?:loot|parts?|material|trophy)|trophy|hide|loot|material|pelt|monsterbeute)[ -]?(?:buyer|merchant|trader|dealer|aufkäufer)\b|\b(aufkäufer|furrier|tanner)\b/i],
         ['goods', /\b(general (?:goods )?(?:merchant|trader|storekeeper)|provisioner|outfitter|gemischtwarenhändler)\b/i],
     ].filter(([, pattern]) => pattern.test(role));
-    if (matches.length) return matches.length === 1 ? matches[0][0] : null;
+    if (matches.length && matches[0][0] !== 'goods') return matches.length === 1 ? matches[0][0] : null;
     // A public job plus an existing trade descriptor. Never infer the proprietor from presence alone.
-    if (!/\b(merchant|vendor|buyer|dealer|shopkeeper|trader|owner|proprietor|storekeeper|händler|inhaber)\b/i.test(role)) return null;
+    if (!matches.length && !/\b(merchant|vendor|buyer|dealer|shopkeeper|trader|owner|proprietor|storekeeper|händler|inhaber)\b/i.test(role)) return null;
     const place = s.places[s.scene.at];
     const unique = kinds => [...new Set(kinds.filter(Boolean))];
     const keys = unique([...tagged(place),place?.sub].map(k=>trades[k]));
     if (keys.length) return keys.length === 1 ? keys[0] : null;
+    // A general trader can name a specialty in the premises. A sign alone is
+    // ambiguous. Require a stated trade in materials, or several concrete wares.
+    const material = content?.rules.settlements?.trades?.find(t=>t.key === 'monster_parts');
+    if (material) {
+        const words = new RegExp('\\b(?:' + material.words + '|furs?)\\b','gi');
+        for (const text of [role, place?.name || '']) {
+            const parts = new Set((text.toLowerCase().match(words) || []).filter(w=>!/^(?:parts?|monster)$/.test(w)));
+            if (parts.size >= 2 || (parts.size && /\b(?:dealing in|trades? in|buys?|buyer of)\b/i.test(text))) return 'loot';
+        }
+    }
+    if (matches.length) return 'goods';
     for (const text of [role, place?.name]) {
         const found = unique((content?.rules.settlements?.trades || [])
             .filter(t=>new RegExp('\\b(?:' + t.words + ')\\b','i').test(text)).map(t=>trades[t.key]));
@@ -66,8 +77,12 @@ function routineService(s, content, seller, l) {
 export function ordinaryOffer(s, content, o) {
     if (!available(s, o.seller) || o.gate || o.canon || o.condition || o.status !== 'open'
         || (o.terms ?? 'firm') !== 'firm' || !o.lines?.length) return false;
+    // An indivisible named bid is accepted only as a whole in the original
+    // offer view. It must not be assigned invented unit prices at the counter.
+    const lot = o.bid && o.terms === 'firm' && positive(o.price_gold) && !o.settled?.length
+        && o.lines.every(l=>l.price_gold == null);
     return o.lines.every(l => {
-        if (!firm(l)) return false;
+        if (lot ? (!positive(l.qty) || l.condition || l.creative || (l.terms ?? 'firm') !== 'firm') : !firm(l)) return false;
         if (l.kind === 'service') return !o.bid && routineService(s,content,o.seller,l);
         if (l.kind !== 'goods') return false;
         if (o.bid) {
@@ -77,7 +92,7 @@ export function ordinaryOffer(s, content, o) {
         }
         if (l.object) return false;
         return l.profile ? standard(content,l.profile) : supply(content,l.what) || useOf(content,{name:l.what,kind:'item'}) === 'food';
-    }) && (!o.bid || o.price_gold === o.lines.reduce((n, l) => n + l.price_gold, 0));
+    }) && (!o.bid || lot || o.price_gold === o.lines.reduce((n, l) => n + l.price_gold, 0));
 }
 
 function resale(s, content, kind, obj) {
@@ -130,7 +145,7 @@ export function counterQuotes(s, content, party, offers, stock) {
     const history = Object.values(s.offers).filter(o=>o.seller === party && o.at === at && !o.bid);
     const quotes = replenish(s,content,history,common,key);
     const venue = tagged(place).length || trades[place?.sub] || ['shop','market','workshop','store','stall'].includes(place?.kind)
-        || /\b(shop|workshop|forge|smithy|armou?ry|apothecary|alchemy|store|market|marketplace|stall|bazaar|emporium|outfitter|trading post|exchange|laden|markt|stand|apotheke|kontor|schmiede)\b/i.test(place?.name || '');
+        || /\b(shop|workshop|forge|smithy|armou?ry|apothecary|alchemy|store|market|marketplace|stall|bazaar|emporium|outfitter|trading post|exchange|trader|merchant|vendor|laden|markt|stand|apotheke|kontor|schmiede)\b/i.test(place?.name || '');
     if (!kind || !venue) return quotes.filter(o=>ordinaryOffer(s,content,o));
     const specialist = ['smith','armor','arcane'].includes(kind);
     // A real price list takes priority. Keep the existing daily specialist keys.

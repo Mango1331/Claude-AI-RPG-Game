@@ -177,7 +177,7 @@ function shopPage(api, stamp, page, party, source) {
         // Never submit a changed price or terms, even if a stale DOM is retained.
         if (JSON.stringify(result) !== JSON.stringify(ask ? preview(s, true) : shown)) return stale();
         const ok = how === 'free' ? trade.draftText(result.label)
-            : trade.submit(result, stamp, !ask && !!offer && companion.checked);
+            : trade.submit(result.routine ? {...result,direct:true} : result, stamp, !ask && !!offer && companion.checked);
         if (ok) api.close();
     }
     if (offer) {

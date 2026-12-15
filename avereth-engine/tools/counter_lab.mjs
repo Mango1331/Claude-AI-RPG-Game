@@ -19,7 +19,9 @@ const shops = [
     return {chat,label};
 });
 const stage='src/ui/stage/';
-const css=readFileSync(stage+'guild.css','utf8').replace(/url\("\.\/(scenery\/[-a-z]+\.webp)"\)/g,
+const css=readFileSync(stage+'guild.css','utf8')
+    .replace('./guild-etching.svg','data:image/svg+xml;base64,'+readFileSync(stage+'guild-etching.svg').toString('base64'))
+    .replace(/url\("\.\/(scenery\/[-a-z]+\.webp)"\)/g,
     (_,p)=>'url(data:image/webp;base64,'+readFileSync(stage+p).toString('base64')+')');
 const data=JSON.stringify({content,shops},(_,v)=>v instanceof Map?{mapEntries:[...v]}:v).replaceAll('<','\\u003c');
 writeFileSync(process.argv[2] || '/tmp/Handel.html',`<!doctype html><html lang="de"><meta charset="utf-8">

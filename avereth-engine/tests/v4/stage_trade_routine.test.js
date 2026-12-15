@@ -401,3 +401,29 @@ test('Counter II · re-generation and prior reply swipe restore exactly one comb
     assert.equal(coin(fold(loaded)),116);
     assert.equal(bookings(rec(loaded.at(-1)).events),3);
 });
+
+test('Counter II · organic traders disclose the specialty at the place. Whole firm bids keep their own price',async()=>{
+    for (const [kind,name] of [['interior',"general trader dealing in furs, tallow and beasts' parts"],
+        ['site',"broad low shop with a smith's sign and a painted tusk-and-pelt board"]]) {
+        const chat=shopChat(content,'trader');
+        const events=rec(chat.at(-1)).events;
+        const place=events.find(e=>e.d?.place?.id==='loc.ashbridge.test').d.place;
+        Object.assign(place,{kind,name});
+        const s=fold(chat);
+        const initial=offers(s);
+        assert.equal(initial.length,1);
+        assert.equal(initial[0].bid,true);
+        const lines=initial[0].lines.slice(0,2).map(l=>({...l,qty:1,price_gold:null}));
+        const offer={id:'offer.story.lot',at:s.scene.at,seller:party,bid:true,status:'open',terms:'firm',price_gold:18,lines};
+        events.push({t:'offer.created',d:{offer}});
+        assert.equal(order(fold(chat),offer,[{id:lines[0].id,units:1}]).ok,false);
+        const a=input(chat,[1,1]);
+        assert.equal(a.selection.total_gold,18);
+        const {state,events:booked,result}=await run(reload(chat),a);
+        assert.equal(result.action,'panels');
+        assert.equal(bookings(booked),1);
+        assert.equal(coin(state),398);
+        offer.terms='conditional';
+        assert.deepEqual(offers(fold(chat)),[]);
+    }
+});

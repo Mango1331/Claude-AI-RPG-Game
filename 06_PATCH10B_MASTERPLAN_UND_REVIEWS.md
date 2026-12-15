@@ -4,6 +4,7 @@ Wegweiser zu abgeschlossenen Etappen; aktueller Stand ausschließlich in [03](03
 
 | Etappe | Maßgebliche Quelle |
 |---|---|
+| 15.12.2026 · Handelsversuch 291 | [Am Tresen · Abschlussbericht, ST-Paket, Film und Offline-Probe](recherche/AVERETH_HANDEL_291/README.md) · d1d0c64d auf eigener Experimentlinie, Abnahme offen. |
 | 15.12.2026 · Heldenatelier und persönliche Chronik | [Konsolidierter Forschungsprototyp und acht Beispielstände](recherche/AVERETH_WERKSTATT_CHARAKTER/SAGA.md) · [Drei ursprüngliche Entwürfe](recherche/AVERETH_WERKSTATT_CHARAKTER/README.md) |
 | 15.12.2026 · Abschluss der ersten UI-Phase auf dem Experimentbranch .290 | [IV Plus · 9e570721, Prüfnachweise und Paket](recherche/AVERETH_UI_EXPERIMENT_IV/ABSCHLUSS.md) · [Persönliche Auswahl](recherche/AVERETH_UI_EXPERIMENT_IV/USERFEEDBACK_ABNAHME.md) · [94 Proben](recherche/AVERETH_UI_EXPERIMENT_IV/GALERIE.md) |
 | 15.12.2026 · Spielbühne IV Plus .290, Gelenke, Klassenaktionen und kombinierbare Effekte | [Bericht und Installation](recherche/AVERETH_UI_EXPERIMENT_IV/README.md) · [Eigene Figur](recherche/AVERETH_UI_EXPERIMENT_IV/FIGUREN.md) · [Prüfstand und Filme](recherche/AVERETH_UI_EXPERIMENT_IV/GALERIE.md) · [Rezepte](recherche/AVERETH_UI_EXPERIMENT_IV/BAUKASTEN.md) |

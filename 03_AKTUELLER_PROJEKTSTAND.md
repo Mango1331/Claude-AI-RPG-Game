@@ -29,7 +29,7 @@ Gleiche Versionsnummer bedeutet nicht gleicher Commit. Lokaler Installations-SHA
 | **Weltkarte Ebene 3** | [Phase 3B zur Sichtung](recherche/AVERETH_WELTERWEITERUNG_PHASE_3B/README.md) · [Desktop-Kartentisch](recherche/AVERETH_WELTERWEITERUNG_PHASE_3B/Kartentisch.html) mit 33 Zeichnungen einschließlich [Ashbridge](recherche/AVERETH_WELTERWEITERUNG_PHASE_3/README.md). [Vorbereitungstiefen](recherche/AVERETH_WELTERWEITERUNG_PHASE_3B/06_INDEX.md) für alle sieben Gebiete. Heimkehr, Fährten, Erinnerungen und Reiseentwurf als Beispiele. Lokale Dungeonziele auf Ebene 3/4 möglich. Keine Produktintegration. |
 | **Quests** | [Nutzer-GPT-Diskussion](recherche/DISKUSSION_USER_GPT_WELTERWEITERUNG_QUESTS_WELTKARTE_20261215.md): freieres Brett, räumbarer Dungeon, weiterer Kampfauftrag, Einstieg unter L5, größere Levelvarianz, echte Abenteuer. Forschung mit Claude vorgesehen, kein fertiger Fachplan oder Produktauftrag. |
 | **Charakterwerkstatt** | [Gesamtprototyp mit Chronik](recherche/AVERETH_WERKSTATT_CHARAKTER/SAGA.md) zur persönlichen Sichtung. Gemeinsame Bühne, Sternensaal und Reisebuch mit sieben bisherigen Beispielen und einer synthetischen Langzeitprobe. [Drei frühe Entwürfe](recherche/AVERETH_WERKSTATT_CHARAKTER/README.md) erhalten. Keine Produktübernahme. |
-| **Handelsvereinfachung** | [Nutzer-GPT-Feedback](recherche/DISKUSSION_USER_GPT_HANDELSVEREINFACHUNG_20261215.md) · HANDEL-19 / ENT-481. Standardhandel lokal wie Gildenroutine, Sonderhandel narrativ, PULSE bleibt. Codex erst nach Abnahme des Charakter-/Fähigkeitenbuchs, während auf Claude für Quests gewartet wird. Kein aktueller Produktauftrag. |
+| **Handelsvereinfachung** | [Nutzer-GPT-Feedback](recherche/DISKUSSION_USER_GPT_HANDELSVEREINFACHUNG_20261215.md) · HANDEL-19 / ENT-481. [Handelsprobe 291 · d1d0c64d](recherche/AVERETH_HANDEL_291/README.md) mit Tresen, Anprobe, Rückverkauf und lokaler Quittung bei ruhigem PULSE. Experimentbranch auf IV Plus, GPT-Review und persönliche Probe offen. Preisannahmen und Übernahme ausstehend. |
 | **Laufende Pflege** | Kleine UI-/Mechanikverbesserungen nach Bedarf; keine weitere allgemeine UI-Großrunde. Cleave/Frisuren später, Arcane-Wave-Name offen, IMM-Medienprüfung offen. |
 
 **Atlas:** ENT-478: Ebene 1/2 vollständig vorgegeben; Ebene 3/4 hybrid und dauerhaft gemerkt. Eine Karte gleichzeitig, Ansichtswechsel ohne Reise. Spielerwissen, Weltbestand, Weltgedächtnis und Erreichbarkeit getrennt. [Fachquelle](recherche/AVERETH_WELTERWEITERUNG_PHASE_1/03_ATLAS.md).
@@ -42,7 +42,7 @@ Gleiche Versionsnummer bedeutet nicht gleicher Commit. Lokaler Installations-SHA
 
 ## Nächste Schritte
 
-Persönliche IV-Plus-Spielprobe nach eigener Entscheidung; reguläre Übernahme erst nach ausdrücklicher Freigabe. Parallel die Weltforschung fortführen, das konsolidierte Heldenatelier persönlich sichten und die Questforschung gesondert starten. Nach Abnahme des Charakter-/Fähigkeitenbuchs den vorbereiteten Codex-Auftrag zum Handel gesondert starten. Keine automatische Produktänderung.
+Persönliche IV-Plus-Spielprobe nach eigener Entscheidung; reguläre Übernahme erst nach ausdrücklicher Freigabe. Parallel die Weltforschung fortführen, das konsolidierte Heldenatelier persönlich sichten und die Questforschung gesondert starten. Die gesondert beauftragte Handelsprobe im GPT-Review und persönlich prüfen. Keine automatische Produktänderung.
 
 <a id="maßgebliche-quellen"></a>
 

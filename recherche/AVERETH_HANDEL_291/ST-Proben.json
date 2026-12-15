@@ -1,0 +1,54 @@
+{
+  "checks": {
+    "staffmaker": true,
+    "buyback": true,
+    "hide buyer": true,
+    "alchemist": true,
+    "freeDraft": true,
+    "noKeyInBrowser": true,
+    "noUnexpectedBrowserError": true
+  },
+  "details": {
+    "staffmaker": {
+      "errors": 0,
+      "gold": 240,
+      "transactions": 1,
+      "direct": true,
+      "pulse": false,
+      "panel": "[SYSTEM // HANDEL]\nGekauft · 1 × fine F-Rank staff\n−140 Gold · Beutel 240 Gold",
+      "requests": [],
+      "reopened": true
+    },
+    "buyback": {
+      "errors": 0,
+      "gold": 310,
+      "transactions": 1,
+      "direct": true,
+      "pulse": false,
+      "panel": "[SYSTEM // HANDEL]\nVerkauft · 1 × fine F-Rank staff\n+70 Gold · Beutel 310 Gold",
+      "requests": []
+    },
+    "hide buyer": {
+      "errors": 0,
+      "gold": 655,
+      "transactions": 1,
+      "direct": true,
+      "pulse": false,
+      "panel": "[SYSTEM // HANDEL]\nVerkauft · 120 × Wolf Fang · 5 × Wolf Pelt\n+275 Gold · Beutel 655 Gold",
+      "requests": [],
+      "reopened": true
+    },
+    "alchemist": {
+      "errors": 0,
+      "gold": 296,
+      "transactions": 1,
+      "direct": true,
+      "pulse": false,
+      "panel": "[SYSTEM // HANDEL]\nGekauft · 1 × Healing Potion · 3 × Mana Potion\n−84 Gold · Beutel 296 Gold",
+      "requests": [],
+      "reopened": true
+    }
+  },
+  "pageErrors": [],
+  "calls": []
+}

@@ -1955,15 +1955,15 @@
 
 ### HANDEL-19 · Gewöhnlichen Handel als lokale Bühnenroutine buchen; Sonderhandel bleibt narrativ
 
-- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (Nutzer-GPT-Feedback zur Handelsvereinfachung, 15.12.2026) (Zielrichtung für späteren Codex-Auftrag angenommen, keine Produktimplementierungsfreigabe; ENT-481.) · **Forschung:** E
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (Nutzer-GPT-Feedback zur Handelsvereinfachung, 15.12.2026) (ENT-481. Separater Nutzerauftrag zum Experiment vom 15.12.2026. Keine Freigabe für Übernahme oder Preisbalance.) · **Forschung:** E
 - **Besitzstand:** Vorhandene Engine-Kauf-/Verkaufsbuchungen, Handels-HUD, Mengen- und Geldschutz; direkte Gildenroutine als Vorbild in der neuen Bühne (ENT-471).
-- **Offener Rest:** Bekanntes Standardsortiment, belastbare lokale Preisgrundlage, direkte ausdrückliche Kauf-/Verkaufsentscheidung samt Menge und sichtbare Quittung mit vorhandener Buchungsgrenze; erzählerische Händlerbesonderheiten, Feilschen, Freitext und PULSE erhalten. Standarddienste nur als spätere Prüfidee.
-- **Beobachtung:** Qualitatives GPT-Feedback aus den Naturtestarchiven vom 11.12. und dem UI-Stand 52a197ec; keine neue Messung.
-- **Bedingung:** Erst nach persönlicher Abnahme des Charakter- und Fähigkeitenbuchs durch gesonderten Codex-Auftrag, als Zwischen-/Parallelaufgabe zur vorgesehenen Claude-Questforschung.
+- **Offener Rest:** GPT-Review und persönliche Probe. Ankaufskurs, Testsortimente, Wiederauffüllung und Umfang des Direktwegs entscheiden. Standarddienste nur geprüft.
+- **Beobachtung:** Qualitatives GPT-Feedback aus den Naturtestarchiven vom 11.12. und dem UI-Stand 52a197ec; keine neue Messung. Handelsprobe 291 vom 15.12.2026 auf separatem Branch. Experiment 291 setzt direkte Warenkörbe, F-Ausrüstungsangebote, Anprobe, Tränke, Rückverkauf und gewöhnliche F-Beute mit Eventlog und PULSE um. Keine Produktübernahme.
+- **Bedingung:** Gesonderter Auftrag zur isolierten Handelsprobe liegt vor. Abnahme des Heldenateliers und Produktfreigabe bleiben eigenständige Entscheidungen.
 - **Leitplanke:** Keine Wirtschaftssimulation, keine zweite Geld-/Inventarverwaltung; bestehende Preis- und Buchungsschutzregeln, PULSE, Eventlog und Revisionen erhalten. Konkrete Preis- und Dienstleistungsdetails offen.
 - **Spielerwunsch:** Routinehandel wie direkte Gildenroutine vereinfachen, narrative Besonderheiten bewahren.
 - **Siehe:** [HANDEL-01](#handel-01), [HANDEL-02](#handel-02), [HANDEL-03](#handel-03), [HANDEL-05](#handel-05), [HANDEL-06](#handel-06), [HANDEL-09](#handel-09), [HANDEL-14](#handel-14), [HANDEL-18](#handel-18), [ENT-417](#ent-417), [ENT-429](#ent-429), [ENT-430](#ent-430), [ENT-439](#ent-439), [ENT-471](#ent-471), [ENT-481](#ent-481)
-- **Belege:** [Nutzer-GPT-Feedback und späterer Auftragsrahmen](../recherche/DISKUSSION_USER_GPT_HANDELSVEREINFACHUNG_20261215.md) · [Direkte Gildenroutine](../recherche/AVERETH_UI_EXPERIMENT_II/README.md) · [Bühnenhandel IV](../recherche/AVERETH_UI_EXPERIMENT_IV/REISE_UND_HANDEL.md)
+- **Belege:** [Nutzer-GPT-Feedback und späterer Auftragsrahmen](../recherche/DISKUSSION_USER_GPT_HANDELSVEREINFACHUNG_20261215.md) · [Direkte Gildenroutine](../recherche/AVERETH_UI_EXPERIMENT_II/README.md) · [Bühnenhandel IV](../recherche/AVERETH_UI_EXPERIMENT_IV/REISE_UND_HANDEL.md) · [Handel 291 · Experiment und Gegenproben](../recherche/AVERETH_HANDEL_291/README.md)
 
 ## PLAN – Planner, Validierung und Spielerhoheit
 

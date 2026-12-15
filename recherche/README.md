@@ -47,7 +47,8 @@ Nur teilweise umgesetzte bzw. zurückgestellte Pakete; kein automatischer Auftra
 | B · Welt/PULSE | [Fachplan B](AVERETH_FACHPLAN_B_WELT_UND_PULSE.md) |
 | C · NPC/Beziehungen | [Fachplan C](AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md) |
 | User-GPT-Diskussion · nächste Welterweiterung (15.12.2026, unverbindlich) | [UI-Phase 1, parallele Arbeit, Questvielfalt, Dungeonzyklen, F-Einstieg und Weltkarte](DISKUSSION_USER_GPT_WELTERWEITERUNG_QUESTS_WELTKARTE_20261215.md) |
-| User-GPT-Feedback · Handelsvereinfachung (15.12.2026, späterer Codex-Auftrag) | [Routinehandel, besondere Händler, offene Preis- und Dienstleistungsfragen](DISKUSSION_USER_GPT_HANDELSVEREINFACHUNG_20261215.md) |
+| Am Tresen · Handelsversuch 291 (15.12.2026) | [Bericht und ST-Paket](AVERETH_HANDEL_291/README.md) · [Offline-Probe](AVERETH_HANDEL_291/Avereth-Handel.html) · [Film](AVERETH_HANDEL_291/Handelsprobe.mp4) |
+| User-GPT-Feedback · Handelsvereinfachung (15.12.2026, Grundlage der Probe) | [Routinehandel, besondere Händler, offene Preis- und Dienstleistungsfragen](DISKUSSION_USER_GPT_HANDELSVEREINFACHUNG_20261215.md) |
 | D · Abenteuer | [Fachplan D](AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md) |
 | E · Progression/Wirtschaft | [E-Fachentscheidungen](AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md) · [Fachplan E](AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md) · [V2-Kalibrierung](AVERETH_277_FACHPLAN_E_SIMULATOR_V2_KALIBRIERUNG.md) |
 | F · Performance | [Fachplan F](AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md) |

@@ -15,7 +15,7 @@ const sets={
     forest:'wolf',quarry:'ogre',road:'goblin',warrens:'goblin',sanctum:'skeleton',crypt:'skeleton'
 };
 
-export function duel(content,id,{definition,weapon,action,reply,engaged,bystander,scene='warrens',hero}={}) {
+export function duel(content,id,{definition,weapon,armor,offhand,action,reply,engaged,bystander,scene='warrens',hero}={}) {
     const cls=hero || (definition ? definition.tags.includes('Precision')?'rogue':'mage' : id.split('.')[0]);
     const g=new Game(content);
     g.input(cls);
@@ -31,7 +31,9 @@ export function duel(content,id,{definition,weapon,action,reply,engaged,bystande
         assert.deepEqual(l.errors,[]);
         book(l.events);
     }
-    if (weapon) book([{t:'item.equipped',d:{id:'pc',slot:'weapon',item:weapon}}]);
+    for(const [slot,item] of Object.entries({weapon,armor,offhand})){
+        if(item!==undefined)book([{t:'item.equipped',d:{id:'pc',slot,item}}]);
+    }
     if (weapon==='starter_shortbow') book([{t:'item.changed',d:{id:'pc',item:'standard_arrow',qty:1}}]);
     const skill=skillOf(content,id,g.state);
     const band=reply || engaged ? 'ENGAGED' : action ? 'MEDIUM' : skill.range?.extra_band ? 'SHORT' : skill.range?.band || 'SHORT';

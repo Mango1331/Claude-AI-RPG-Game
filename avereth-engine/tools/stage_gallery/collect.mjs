@@ -13,7 +13,7 @@ import {sceneryFor} from '../../src/ui/stage/scenery.js';
 import {combatResult} from '../../src/ui/stage/combat-timeline.js';
 import {counterSamples} from './counters.mjs';
 import {duel,duels} from './duels.mjs';
-import {fitting} from './looks.mjs';
+import {fitting,gearTrials} from './looks.mjs';
 
 function history(path,hash) {
     const bytes=readFileSync(path);
@@ -91,6 +91,7 @@ export async function collect(one,two){
     picture(sc.s08_handel.chat,23,'Handel','Proviant kaufen','Labor s08');
     cases.push(...counterSamples(cases.find(e=>e.counter?.sale)));
     cases.push({group:'Aktionen',name:'Warten auf die Erzählung',scene:'inn',ambient:true,source:'Regieprobe · Phasenwechsel'});
+    cases.push(...gearTrials(c,cases));
     for(const e of cases){
         // No temporary revision key is needed in a local replay.
         if(e.result){

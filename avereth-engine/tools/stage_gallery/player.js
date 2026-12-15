@@ -15,7 +15,7 @@ const sound=createStageSfx({
 });
 const nav=document.querySelector('nav'), choose=by('choose'), action=by('play');
 const hero={kind:'pc',id:'pc',role:'mage',label:'Alaric',weapon:'staff'};
-const sequence=['Mage','Warrior','Rogue','Figuren','Waffen','Aktionen','Kämpfe','Reisen','Handel','Funde','Baukasten'];
+const sequence=['Mage','Warrior','Rogue','Figuren','Ausrüstung','Waffen','Aktionen','Kämpfe','Reisen','Handel','Funde','Baukasten'];
 const samples=sequence.flatMap(group=>gallery.filter(e=>e.group===group));
 let current=samples.findIndex(e=>e.name==='Flame Lance'),epoch=0;
 const release=[];
@@ -93,7 +93,7 @@ function reset(){
 function rest(root,lib,sample,done=false){
     const body=root.getElementById('avs-body');
     body.replaceChildren();
-    const figures=sample.result?.cast || [sample.plate?.hero || hero];
+    const figures=sample.result?.cast || [sample.plate?.hero || sample.hero || hero];
     const fallen=new Set(done?sample.result?.timeline.filter(e=>e.defeated===true || e.escaped===true).map(e=>e.target || e.actor):[]);
     for(const f of figures){
         if(fallen.has(f.id))continue;
@@ -126,9 +126,9 @@ function run(root,lib,sample,design,token){
     const host=root.getElementById('avs-transit'),rewards=root.getElementById('avs-rewards');
     const audible=root===document;
     const speed=Number(pace.value);
-    const api={look:sample.look,battle:'actor',motion:'full',pace:speed,carry:design?.carry,hero,
+    const api={look:sample.look,battle:'actor',motion:'full',pace:speed,carry:design?.carry,hero:sample.hero || hero,
         sfx:audible?sound.scope():()=>{},silence:()=>{if(audible)sound.stop();},
-        phase:'Erzählung läuft',state:{entities:{pc:{sheet:{class:'mage'}}}},
+        phase:'Erzählung läuft',state:{entities:{pc:{sheet:{class:sample.hero?.archetype || 'mage'}}}},
         onReward:m=>{const code=rewardCue(m);if(audible && code)sound.play(code);},
         onDone:()=>{if(audible && token===epoch){pause.disabled=true;by('info').textContent='Die Probe ist beendet.';}}};
     function reward(){

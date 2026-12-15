@@ -51,8 +51,6 @@
     position:absolute; inset:18% 0 15%; display:grid; place-items:center;
     background:radial-gradient(ellipse at 50% 70%,#1d1011bc,transparent 67%);
 }
-#avs-field:has(.avi-stall) #avs-rewards .avr-brief { --avr-gap:min(13cqh,95px); padding-block:12px; }
-#avs-field:has(.avi-stall) #avs-rewards .avr-art { width:42px; }
 .avi-stall + .avi-ink { top:15px; right:1%; left:auto; transform:none; max-width:24%; }
 .avi-counter {
     --sign:1; position:relative; width:min(73cqw,78cqh,740px); aspect-ratio:1.75;
@@ -112,11 +110,7 @@
 }
 @container field (max-width:960px) {
     .avi-ink,.avi-stall + .avi-ink { top:auto; bottom:5%; max-width:94%; left:50%; right:auto; transform:translateX(-50%); }
-    #avs-field:has(.avi-stall) #avs-rewards .avr-brief { --avr-gap:min(23cqh,151px); }
     .avi-stall { top:23%; }
-}
-@container field (max-height:490px) or (max-width:650px) {
-    #avs-field:has(.avi-stall) #avs-rewards .avr-brief { --avr-gap:3cqh; }
 }
 @container field (max-height:490px) or (max-width:520px) {
     .avi-caption span { display:none; }

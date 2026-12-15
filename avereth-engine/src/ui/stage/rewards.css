@@ -124,6 +124,9 @@
 #avs-rewards .avr-brief::before { box-shadow: 0 8px 30px #010712b0; }
 #avs-rewards .avr-brief .avr-main { max-height: calc(100cqh - var(--avr-gap) - 48px); }
 #avs-rewards .avr-brief > .avr-art { width: 53px; }
+/* The close target stays in place after the trade counter fades away. */
+#avs-rewards .avr-brief:has(> .avr-coins) { --avr-gap: min(13cqh,95px); padding-block: 12px; }
+#avs-rewards .avr-brief > .avr-coins { width: 42px; }
 #avs-rewards .avr-brief .avr-head { font-size: clamp(20px,4cqw,26px); margin: 0; }
 #avs-rewards .avr-brief .avr-learned { margin: 2px 0; }
 #avs-rewards .avr-brief .avr-numbers { margin: 0; }
@@ -240,6 +243,12 @@
 }
 @container field (min-width: 961px) {
     #avs-rewards .avr-festival { margin-inline-start: clamp(0px, 1230px - 100cqw, 100cqw - 720px); }
+}
+@container field (max-width: 960px) {
+    #avs-rewards .avr-brief:has(> .avr-coins) { --avr-gap: min(23cqh,151px); }
+}
+@container field (max-height: 490px) or (max-width: 650px) {
+    #avs-rewards .avr-brief:has(> .avr-coins) { --avr-gap: 3cqh; }
 }
 @container field (max-width: 560px) {
     #avs-rewards .avr-festival { width: calc(100% - 20px); padding: 19px 50px 19px 14px; --avr-sigil: 112px; }

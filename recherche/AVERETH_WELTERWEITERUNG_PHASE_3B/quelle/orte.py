@@ -174,3 +174,88 @@ eintrag('thornheart','fang','Thornheart','Wo Äste einander tragen',th,'',
 """,
  'Die Schweren sprechen in den Boden, die Flieger schlagen den Takt in hohle Zweige. Erst wenn die Stimmen im verflochtenen Wuchs zugleich ankommen, ist ein Ratsspruch zu hören. Heute antwortet der gedeckte leere Platz mit einer Stimme aus der Zukunft. Die eine Linie möchte ihr folgen. Die andere hält sie für die Lockstimme eines hungrigen Waldwesens.',
  'Ein Gast darf beim Aufbruch einen geschnittenen Dorn als Friedenszeichen mitnehmen. Wer zurückkommt, erkennt die Gastgeber am Rhythmus, auch wenn sie inzwischen auf anderen Ästen schlafen. Vielleicht lässt sich bei ihnen lernen, einen Geistboten auf einem Blatt zu tragen. Manche wollen die Kunst nur gegen einen Gefallen weitergeben. Andere würden sie gerade deshalb öffentlich zeigen.')
+
+eintrag('rookfair','vale','Rookfair','Was der Boden verrät',
+ '245,440 363,324 1202,315 1290,526 1134,610 428,580/366,693 938,665 1076,825 774,908 414,861','',[],
+ '-50,883 386,642 768,511 1188,480 1550,236/972,-30 937,351 768,511 725,749 754,1140/386,642 302,450 372,365 937,351 1188,365 1188,480 1099,615 386,642/386,642 424,803 725,749 954,763 1099,615',
+ '451 484 LONG FAIR/1041 454 EAST PENS/632 896 WINTER ROW/192 885 >Crownheart/1325 257 >Oath Stair/838 129 >Red Sieve',
+ """
+594 424 arena|The Warm Ring|Hufprobe auf warmem Stein
+1073 533 tent|Red Awnings|Gäste vom Oath Stair
+878 409 market|The Rook Stand|Pferde und Handschlag
+607 812 inn|Winter Tables|Küche der Dauergäste
+328 499 ward|Foal Ward|Pflege der ausgesetzten Tiere
+895 706 forge|Hoof Fire|Eisen und Wechselbeschlag
+441 743 homes|Empty Saddles|Alte Reiter und ihre Schüler
+""",
+ 'Nach drei Markttagen verschwindet eine ganze Zeltstadt. Ein Pferd bleibt mitten im Ring stehen. Sobald jemand aufsitzt, ist für Ross und Reiter wieder Hochbetrieb. Wem gehört das Tier auf der anderen Seite der Messe?',
+ 'Im Winter bleiben die Altmeister. Eine davon bringt selbst einem Reiter mit nur einer freien Hand bei, wie er und sein Pferd im Dunkeln zueinander finden.')
+eintrag('palm','ash','Open Palm','Fünf Tische für einen Handschlag',
+ groves([(438,370,142,123),(764,250,134,115),(1117,336,158,123),(821,620,358,146),(645,900,165,83)]),'',[],
+ '-50,773 373,670 734,633 1197,581 1590,400/846,-30 764,250 734,633 645,900 598,1140/119,180 438,370 734,633 1117,336 1224,89/236,1021 373,670 438,370/1117,336 1197,581 1306,942',
+ '412 293 COLD TABLE/761 161 HIGH TABLE/1105 417 GLASS TABLE/927 727 LOW TABLE/644 986 SUPPER TABLE/150 662 >Oath Stair/1382 496 >Deep Grate/985 98 >Second Bowl/463 1045 >Charpine',
+ """
+456 382 oath|Cold Table|Platten für fremde Sohlen
+775 284 stone|High Table|Tausch unter Flügeln
+1135 339 vent|Glass Table|Hitzeleser und Glasformer
+828 624 stone|Low Table|Maße für kleine Körper
+631 906 vent|Last Supper|Kochstein auf Wanderschaft
+1084 639 vent|Mixed Hearth|Wärme gegen Geschichten
+496 659 stone|The Unclaimed|Freie Terrasse im Winter
+""",
+ 'Fünf Terrassen für Gäste verschiedener Größe. Auf der kältesten landen täglich fertige Glasvögel, die als glühende Tropfen vom höchsten Tisch gestartet sind. Der heutige trägt innen eine zusammengefaltete Landkarte. Ein Käufer bietet eine Jahresration für das Öffnen, ein anderer denselben Preis für den unversehrten Vogel.',
+ 'Wer mit einem Former übt, erkennt an der Farbe einer Glasprobe, wann sie ein Geräusch einfängt. Beim nächsten Wintermarkt könnte eine vertraute Stimme aus der eigenen ersten Probe sprechen.')
+eintrag('cord','fang','Cordmarket','Ein Markt, der schwingen darf',
+ groves([(248,601,125,155),(477,324,121,99),(755,675,222,128),(1094,280,159,147),(1286,785,121,98),(357,898,120,82)]),'',[],
+ '-30,957 357,898 755,675 1094,280 1520,96/248,601 477,324 1094,280 1286,785 755,675 248,601/248,601 357,898/477,324 755,675/1094,280 1003,-30',
+ '459 436 GREEN LOOM/965 214 THE KNOTS/775 802 SUN COIL/169 1010 >Suncourt/1226 111 >Pine Saddle/902 60 >Blue Taste',
+ """
+277 646 tree|The Long Pull|Platz der Seilpfleger
+478 332 root|Green Loom|Fasern für den Tausch
+770 650 crown|Sun Coil|Körbe mit Sonnenbohnen
+1046 338 tree|The Knots|Boten und Kletterlehrer
+1205 268 pod|Shed Skin|Spuren der Wipfelschlangen
+1299 804 root|Soft Landing|Flechtenpolster im Windwurf
+380 905 tree|Wild Gate|Offener Wildwechsel
+595 649 pod|The Hammocks|Schlafplätze über dem Pfad
+""",
+ 'Jeder trägt beim Handeln ein Stück des Markts. Wenn schwere Körbe über die Seile laufen, müssen die Kletterer den Takt wechseln. Ein unerwarteter Gegenzug könnte eine Wipfelschlange verraten. Oder eine ganze Gruppe kleinerer Wesen, die auf der Unterseite mitbietet.',
+ 'Die Seilpfleger lehren Lasten am Klang zu unterscheiden. Im Mastenwald einer fernen Stadt wäre das Gehör nützlich. Hier wird es persönlich, wenn der Takt einer vermissten Freundin zurückkehrt.')
+eintrag('wick','nord','Wick Sound','Harz aus der langen Nacht',
+ '152,438 478,261 826,283 1036,477 1279,545 1342,708 889,740 654,547 308,655/520,760 823,803 822,943 474,904','',[],
+ '-60,368 238,456 521,362 752,416 941,559 1231,656/754,416 734,635 682,856 597,1150/238,456 344,575 616,471 752,416/344,575 517,871 682,856/734,635 941,559 1034,674 1231,656/521,362 616,471 734,635',
+ '413 367 WIND SIDE/940 494 WARM SIDE/656 924 SOUTH HEARTH/193 311 >Skyhook/815 1054 >Candle Copse',
+ """
+361 522 inn|Snow Coat|Geteilte Ofenbank
+592 384 hall|The Wick Hall|Harz in gewickelter Wolle
+838 537 tower|Long Twilight|Wetterläufer und Läutwerk
+1012 608 kiln|The Dark Pans|Lichtproben in der Nacht
+1227 661 homes|Fox Row|Fenster am warmen Hang
+638 835 tent|Rope Camp|Expeditionen nach Süden
+727 476 ward|Soft Paw|Pflege der Schneefüchse
+""",
+ 'Am warmen Hang der Candle Bight gibt es in tiefster Nacht Licht ganz ohne Docht. Heute leuchtet eine Reihe winziger Pfotenabdrücke bis zum Ofen der Herberge. Jemand muss den neugierigen Fuchs finden, bevor er ins warme Stroh schlüpft.',
+ 'Ein Wanderer kann hier ein nachtleuchtendes Reparaturharz erstehen. Ein Wintergast lernt, wie man es bei Tag geruchlich prüft. Das könnte auf dem Eis eines Tages wertvoller sein als eine weitere Lampe.')
+eintrag('fleece','sued','Fleeceport','Vor dem letzten Wagen zur See',
+ '224,387 450,169 1029,251 1341,517 1152,618 421,578 175,606/468,604 885,658 846,876 556,791','',[],
+ '297,-30 413,293 682,404 751,603 728,867 947,1180/-40,624 382,493 682,404 1044,432 1279,535 1480,775/224,387 413,293 932,303 1044,432 941,612 751,603 382,493 224,387/520,406 604,678 728,867/932,303 1279,535',
+ '435 235 RAIN YARD/1022 550 DRY ROW/605 752 CART END/393 111 >White Smoke/1054 1048 >zur Küste',
+ """
+361 424 vats|Rain Yard|Regenwäsche der Wolle
+737 344 market|Bale Turn|Prüfung der Ballenmarken
+962 390 hall|Wind Shed|Speicher unter Segeltuch
+1191 509 inn|The White Sail|Anteile an Bergungsfahrten
+583 539 tent|Land Crews|Fracht und freie Plätze
+784 748 toll|Last Wagon|Übergabe an die Küstenfahrer
+1156 782 vats|Salt Roses|Kleine Verdunstungsbecken
+354 869 homes|White Flakes|Hütten der Salzleser
+""",
+ 'Die Stadt verdient ihr Geld auf See, doch die Wolle beginnt ihre letzte Etappe auf dem Wagen. Eine Ballenmarke nennt eine längst überflutete Weide. Im White Sail sucht eine Schafhirtin Leute für einen Tauchgang nach der silbernen Herdenleite. Sie glaubt, dass ein einziger Glockenschlag die Herde vom Meeresboden holen wird.',
+ 'Auf einem Bergungszug kann man sein Glück mit versunkenem Gut versuchen. Wer ein zweites Mal kommt, hat vielleicht bereits Freunde unter den Fuhrleuten. Deren Geschichten ändern den Wert eines Fundes. Ein schlichtes Stück Holz könnte Teil des letzten Boots einer Familie sein.')
+for id,line1,line2 in [
+ ('rookfair','„Noch ein Schritt. Jetzt hör','auf den linken Huf.“'),
+ ('palm','„Schönes Glas. Wessen','Stimme hast du gekauft?“'),
+ ('cord','„Die Bohnen steigen.','Lehn dich zurück.“'),
+ ('wick','„Schnee auf dem Dach,','ein Sommer unter der Bank.“'),
+ ('fleece','„Die See beginnt hier','mit dem ersten Regen.“')]:
+    ORTE[id]['quote']=line1,line2

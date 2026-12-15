@@ -12,3 +12,4 @@ def gruppe(datei,titel,ids):
 if __name__=='__main__':
     gruppe('02_START','Die anderen Startstädte',['glassmere','alderwatch'])
     gruppe('03_SITZE','Fünf Formen von Herrschaft',['crownheart','asterhall','blackgate','cinder','thornheart'])
+    gruppe('04_MAERKTE','Fünf Städte für die Wiederkehr',['rookfair','palm','cord','wick','fleece'])

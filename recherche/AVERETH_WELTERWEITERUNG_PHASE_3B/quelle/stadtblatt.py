@@ -85,10 +85,11 @@ def make(id,plan=False):
             if wet((x,y),-40):a+=tr(x,y,vessel(),r.uniform(.45,.99),r.randint(-65,75))
     b.layer('Ufer und Strömung',a)
     a='';wood=[]
-    for j in range(80 if k!='fang' else 165):
+    for j in range({'fang':165,'sued':21}.get(k,80)):
         cx,cy=r.randint(0,1500),r.randint(0,1100)
         for i in range(36):
             x,y=r.gauss(cx,53),r.gauss(cy,48);p=x,y
+            if k=='sued' and y>666:continue
             if (built(p) and (k!='fang' or r.random()<.54)) or wet(p,9) or street(p,24) or wall(p,13) or not clear(p,17):continue
             t=tree(r,k);s=r.uniform(.48,1.31)*(1.8 if k=='fang' else .65 if k=='ash' else 1)
             wood.append((y,x,s,t))

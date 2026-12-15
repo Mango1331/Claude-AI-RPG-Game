@@ -1,0 +1,39 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {partsFor,composeParts,slots} from '../../src/ui/stage/combat-parts.js';
+import {recipeFor,motionOf} from '../../src/ui/stage/combat-recipes.js';
+
+test('An authored focus, head and wake are three independent layers',()=>{
+    const r=recipeFor({kind:'attack',skill:'mage.flame_lance'});
+    const base=structuredClone(r.parts);
+    assert.deepEqual([base.sigil,base.core,base.trail],['seal','lance','flame']);
+    for(const [key,allowed] of Object.entries(slots)){
+        if(base[key]==='off')continue;
+        for(const id of [...allowed,'off']){
+            const changed=composeParts(r.parts,{[key]:id});
+            assert.deepEqual(changed,{...base,[key]:id});
+        }
+    }
+    assert.deepEqual(r.parts,base);
+    assert.deepEqual(composeParts(base,{wave:'rift',blade:'shard',core:'constructor'}),base);
+    const justTrail=composeParts(base,{trail:'smoke'},'trail');
+    assert.deepEqual(Object.entries(justTrail).filter(([,v])=>v!=='off'),[['trail','smoke']]);
+    assert.equal(composeParts(base,{},'path').core,'spark');
+});
+test('Stable material choices use public structured aspects and leave each charge and target untouched',()=>{
+    const c={attack:{damage_type:'magical'},aspects:['Ice']};
+    const ice=recipeFor({kind:'attack',motion:motionOf(c)});
+    const name=recipeFor({kind:'attack',motion:motionOf({...c,name:'Flame',description:'fire'})});
+    assert.deepEqual(ice,name);
+    assert.deepEqual([ice.parts.core,ice.parts.trail,ice.parts.path],['shard','frost','straight']);
+    const area=recipeFor({kind:'attack',motion:motionOf({...c,effects:[{kind:'area'}]})});
+    assert.equal(area.parts.wave,'wall');
+    assert.equal(area.parts.core,'off');
+    assert.equal(ice.impact,null);
+    assert.equal(partsFor('wave','arcane').wave,'pressure');
+    assert.equal(partsFor('fan').blade,'blade');
+    assert.equal(partsFor('cut').steel,'quill');
+    assert.equal(partsFor('cleave').steel,'prism');
+    assert.equal(partsFor('ward','lightning').barrier,'lens');
+    assert.ok(Object.values(partsFor('idle')).every(v=>v==='off'));
+});

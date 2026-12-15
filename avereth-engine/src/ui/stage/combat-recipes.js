@@ -1,3 +1,4 @@
+import {partsFor} from './combat-parts.js';
 // Display vocabulary only. Times in milliseconds on the scene clock. The
 // third interval leaves space for recovery, hit reaction and reading the HP.
 // No range check, target selection, action cost or random roll lives here.
@@ -139,7 +140,7 @@ export function recipeFor(e,actor,hits=[],strike=0,count=1) {
     const duration = contact + recovery;
     return {id:e.skill || 'action.'+e.kind,source,pose:fx,fx,element,scale,projectile,area:areas.has(fx),
         windup,contact,duration,peak:(projectile ? windup : contact)/duration,
-        sound:base.sound,charge,impact,strike,count};
+        parts:partsFor(fx,element,scale),sound:base.sound,charge,impact,strike,count};
 }
 
 export function phaseAt(b,t) {

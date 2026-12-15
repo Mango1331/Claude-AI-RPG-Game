@@ -4,8 +4,7 @@ import { partyControls, tacticOptions } from '../model/party_visible.js';
 import { tacticalLead } from '../../v4/party_actions.js';
 import { partyView } from '../../party.js';
 import { carriedObjects } from '../../v4/trade.js';
-import { restoreOf, restoreEffect, profileOf, gearText, sourceText, rankRefusal } from '../../v4/items.js';
-import { itemOf } from '../../derived.js';
+import { restoreOf, restoreEffect, profileOf, gearText, sourceText } from '../../v4/items.js';
 import { pools } from './books-hero.js';
 import { when } from './books-model.js';
 
@@ -29,11 +28,9 @@ function packItem({ ui, model, s, c, pc, act, ask, action, title, note, select, 
     const o = model.objects.get(item.id);
     const fx = restoreOf(c, o);
     const p = o && profileOf(c, o);
-    const gear = p || (o?.template && c.items.get(o.template));
     const sh = s.entities.pc.sheet;
     const restore = fx && bag.calm && restoreEffect(c, fx, { level: sh.level, current: sh,
         max: { hp: pc.hp.max, mp: pc.mp.max, sta: pc.sta.max } });
-    const requirement = item.equippable && rankRefusal(c, sh.level, gear);
     const recipient = select('Empfänger', 'receiver', bag.people);
     const receiver = recipient.current;
     const give = () => ask(`${ui.qty} × ${item.name} an ${receiver().label} geben? Ohne Begleittext wird die Übergabe sofort gesendet.`,
@@ -46,8 +43,7 @@ function packItem({ ui, model, s, c, pc, act, ask, action, title, note, select, 
         (restore ? note(restore.refused || 'Vorschau · ' + restore.resource.toUpperCase() + ' ' + restore.before + ' → ' + restore.after + ' / ' + restore.max) : '') +
         note(!restore && fx ? '+' + fx.amount + ' ' + fx.resource.toUpperCase() : p ? gearText(p) || sourceText(p) : '') +
         (item.compare ? '<h4>Vergleich mit der Ausrüstung</h4>' + note(item.compare) : '') + note(item.hint) +
-        `<div class="bb-row">${item.equippable ? act('Ausrüsten', () => action('equip', item.id), 'bb-highlight', !!requirement) : ''}
-        ${item.useAs ? act(item.useAs === 'turn' ? 'Als Zug vorbereiten' : 'Jetzt benutzen', () =>
+        `<div class="bb-row">${item.useAs ? act(item.useAs === 'turn' ? 'Als Zug vorbereiten' : 'Jetzt benutzen', () =>
             action(item.useAs === 'turn' ? 'useTurn' : 'useNow', item.id), 'bb-highlight', !!restore?.refused) : ''}
         ${item.drop ? act('Fallen lassen …', drop, 'bb-warn') : ''}</div>` +
         (item.give && bag.people.length ? '<h4>Übergeben</h4>' +
@@ -56,26 +52,18 @@ function packItem({ ui, model, s, c, pc, act, ask, action, title, note, select, 
                 qty('+', ui.qty + 1, 'more') + qty('Alle', item.units, 'all') : ''}${act('Geben …', give, '', !receiver())}</div>` : '') +
         note(!bag.calm ? 'Im Kampf sind Gegenstände über die Kampfaktionen verfügbar.' : bag.foes ? 'In Gefahr ist die Ausrüstung gesperrt.' : '');
 }
-export function packBook(ctx) {
-    const { pc, model, s, c, ui, button, api, act, action, title, note, tabs, browse } = ctx;
+export function itemActions(ctx) {
+    const { model, s, c, api, ui, title, note, act, action, browse, button, pc } = ctx;
+    if (api.book === 'item') {
+        model.objects ??= new Map(carriedObjects(s,c).map(o=>[o.id,o]));
+        return `<div class="bb-scroll">${packItem(ctx,api.item)}</div>`;
+    }
     const bag = model.inventory;
-    model.objects ??= new Map(carriedObjects(s, c).map(o => [o.id, o]));
-    model.items ??= bag.groups.flatMap(g => g.items.map(i => ({ ...i, group: g.label })));
-    const nav = tabs([['bag', 'Gepäck · ' + bag.count], ['worn', 'Angelegt · ' + bag.worn.length],
-        ['ground', 'Vor Ort · ' + model.present.ground.length]]);
     const heading = `<div class="bb-eyebrow">◈ ${esc(pc.coin)}</div>`;
-    if (ui.tab === 'ground') return nav + browse(model.present.ground, x => x.name, x => x.sale ? 'Verkaufsware' : '× ' + x.qty,
+    return browse(model.present.ground, x => x.name, x => x.sale ? 'Verkaufsware' : '× ' + x.qty,
         x => title('Vor Ort', x.name) + note(x.why || (x.sale ? 'Verkaufsware' : !bag.calm ? 'Aufnehmen ist nach dem Kampf möglich.' : '')) +
             (x.take ? act('Aufnehmen', () => action('take', x.id), 'bb-highlight') : ''),
         { heading: heading + button('Umgebung ansehen', () => api.hub('present')), empty: 'Nichts zum Aufnehmen in Sicht.' });
-    if (ui.tab === 'worn') return nav + browse(bag.worn, x => x.name, x => x.slot, x => {
-        const gear = itemOf(s.entities.pc.sheet.equipment[x.slot], c);
-        const stats = ['atk', 'matk', 'def', 'mdef'].filter(k => gear?.[k]).map(k => k.toUpperCase() + ' ' + gear[k]);
-        return itemHeader(title(x.slot, x.name), 'equipment') + note([gear?.rank, ...stats].filter(Boolean).join(' · ')) +
-            (x.unequip ? act('Ablegen', () => action('unequip', x.slot)) : note('Ablegen ist in Gefahr gesperrt.'));
-    }, { heading, empty: 'Keine Ausrüstung angelegt.' });
-    return nav + browse(model.items, x => x.name, x => x.group + ' · × ' + x.units, x => packItem(ctx, x),
-        { heading, terms: x => x.name + ' ' + x.group, empty: 'Das Gepäck ist leer.' });
 }
 
 function notes(rows) {

@@ -207,6 +207,6 @@ test('Equipped gear and direct links to three chapters reflect the current hero'
         assert.ok(html.includes(g.name));
         assert.ok(html.includes(g.effects));
     }
-    for (const key of ['worn', 'points', 'offers']) assert.ok(html.includes('data-avs-focus="' + key + '"'));
+    for (const key of ['weapon', 'armor', 'points', 'offers']) assert.ok(html.includes('data-avs-focus="' + key + '"'));
     assert.doesNotMatch(html, /E-Rank Skill Stone|E-Rank Ossuary Lord Trophy/);
 });

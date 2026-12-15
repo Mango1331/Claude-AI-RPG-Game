@@ -13,7 +13,7 @@ import { placeCaption } from './atlas-model.js';
 import { nav,titles,pools,tableau,creation } from './surface.js';
 
 const by=id=>document.getElementById(id);
-const sections=['atlas','quests','character','inventory','people','trade','chronicle','fight'];
+const sections=['atlas','quests','inventory','spellbook','people','trade','chronicle','fight'];
 const loaders={voyage:()=>import('./voyage.js'),interlude:()=>import('./interlude.js'),rewards:()=>import('./rewards.js'),atlas:()=>import('./atlas.js'),guild:()=>import('./guild.js'),combat:()=>import('./combat.js'),books:()=>import('./books.js')};
 
 // A reversible layout around the host's actual editor, message list and action composer.
@@ -95,7 +95,7 @@ export function installStage({context,composer,enabled,projection,content,record
         const role=state.entities?.pc?.sheet?.class || state.creation?.class || model?.cls;
         const look=closet.read(role);
         const api={state,content:content(),chat,revision,blocked,motion,battle,pace,notify,open,close,composer,update:schedule,hub,action,
-            look,lookFor:closet.read,
+            look,lookFor:closet.read,profile:tracked,historyEnd:projection.current(chat).failures?.[0]?.index,
             begin:(text,cls,dress)=>request(()=>closet.submit(cls,dress,()=>composer.sendSystem(text))),
             art:f=>f.kind==='pc' ? rig(portrait(state,chat,{...f,role,look,stowed:true},content())) : art(portrait(state,chat,f,content())),
             registration:id=>modules.guild?.registration?.(api,id),
@@ -368,6 +368,7 @@ export function installStage({context,composer,enabled,projection,content,record
         if(!active || e.isComposing)return;
         if(page && e.key==='Escape'){
             e.preventDefault();e.stopImmediatePropagation();
+            if(cleanup?.escape?.())return;
             const confirm=book.querySelector('.bb-shade');
             if(confirm)confirm.querySelector('button')?.click();
             else close();

@@ -1,4 +1,5 @@
-import { normText } from '../util.js';
+import { previewOnCopy } from './commands.js';
+import { normText, hash32 } from '../util.js';
 import { carriedObjects, tradeObject, heldUnits } from './trade.js';
 import { playerTurnV4 } from './turn.js';
 import { groundAccess } from './features.js';
@@ -15,7 +16,7 @@ import { passiveOffers } from './passive_growth.js';
  * person's consent or a story (a hand-over, a keeper's thing, a shut container, a tool, a stone) is refused here and
  * stays a typed turn or free text. #rest keeps its PULSE and time rules.
  */
-const ADMIN = new Set(['equip', 'unequip', 'take', 'drop', 'use', 'passives']);
+const ADMIN = new Set(['outfit', 'equip', 'unequip', 'take', 'drop', 'use', 'passives']);
 
 /**
  * User29 P16 (E5): "#passives accept <offer> [replace <Passive>]" and "#passives decline <offer>" answer an offered
@@ -78,7 +79,7 @@ export function takeBlocked(state, o) {
 
 /** Direct controls reuse the story action handler and its ordinary event log. */
 export function nativeAction(state, content, text, msg, { hintSlot = true } = {}) {
-    const input = /^#(equip|unequip|take|drop|use|rest|passives)\b([^#]*)$/i.exec(text.trim());
+    const input = /^#(outfit|equip|unequip|take|drop|use|rest|passives)\b([^#]*)$/i.exec(text.trim());
     if (!input) return null;
     const name = input[1].toLowerCase();
     const arg = input[2].trim();
@@ -95,6 +96,7 @@ export function nativeAction(state, content, text, msg, { hintSlot = true } = {}
     // .276 (review C4): with a foe at hand the world answers: a turn of the story or the fight's controls instead
     if (ADMIN.has(name) && name !== 'passives' && adminBlocked(state))
         return panel('Not with foes at hand: this is a turn of the story (or of the fight\'s controls). Nothing was done.');
+    if (name === 'outfit') return outfitAction(state,content,arg,panel);
     let action;
     if (name === 'passives') {
         if (answer.refuse) return panel(answer.refuse);
@@ -160,4 +162,53 @@ export function nativeAction(state, content, text, msg, { hintSlot = true } = {}
         turn.command = panel(lines.join('\n')).command;
     }
     return turn;
+}
+
+// One command, one private fold and one receipt. Candidate IDs must already be
+// in the bag before any returns, so a change can never fund a later change.
+export function previewOutfit(state, content, changes, expected) {
+    const fail = reason => ({ok:false, events:[], reason});
+    if (state.mode !== 'story' || state.encounter || state.pending_combat?.length ||
+        state.entities.pc?.status === 'dead' || adminBlocked(state)) return fail('Ausrüstung ist gerade gesperrt.');
+    if (!Array.isArray(changes) || !changes.length || changes.length > 4) return fail('Ungültiger Plan.');
+    const sheet = state.entities.pc.sheet;
+    const bag = new Map(carriedObjects(state, content).map(o => [o.id,o]));
+    const slots = new Set(), ids = new Set(), steps = [];
+    for (const pair of changes) {
+        if (!Array.isArray(pair) || pair.length !== 2) return fail('Ungültiger Eintrag.');
+        const [slot,id] = pair;
+        if (!['weapon','offhand','armor','clothing'].includes(slot) || slots.has(slot)) return fail('Ungültiger Platz.');
+        slots.add(slot);
+        if (id === null) {
+            const ref = sheet.equipment[slot];
+            if (!ref) return fail('Dieser Platz ist leer.');
+            steps.push({type:'unequip',slot,object:'item.'+(typeof ref === 'string' ? ref : ref.object || ref.id)});
+        } else {
+            if (typeof id !== 'string' || !bag.has(id) || ids.has(id) || !heldUnits(state,id)) return fail('Stück nicht verfügbar.');
+            ids.add(id);
+            steps.push({type:'equip',slot,object:id});
+        }
+    }
+    const guard = hash32(JSON.stringify([state.turn,sheet.equipment,sheet.level,changes,
+        [...ids].map(id => [bag.get(id),heldUnits(state,id)])]));
+    if (expected !== undefined && expected !== guard) return fail('Bestand geändert. Bitte neu öffnen.');
+    const copy = structuredClone(state), events = [], lines = [];
+    for (const step of steps) {
+        const result = previewOnCopy(copy,content,step);
+        const worn = result.events.filter(e => e.t === 'item.equipped');
+        if (result.status !== 'resolved' || worn.length !== 1 || worn[0].d.slot !== step.slot)
+            return fail(result.line || 'Wechsel nicht möglich.');
+        events.push(...result.events);
+        lines.push(result.line);
+    }
+    return {ok:true, state:copy, events, lines, command:'#outfit '+encodeURIComponent(JSON.stringify([guard,changes]))};
+}
+
+function outfitAction(state,content,arg,panel) {
+    let order;
+    try { order = JSON.parse(decodeURIComponent(arg)); } catch { /* malformed input */ }
+    if (!Array.isArray(order) || order.length !== 2 || typeof order[0] !== 'string') return panel('Ungültiger Ausrüstungsplan.');
+    const result = previewOutfit(state,content,order[1],order[0]);
+    if (!result.ok) return panel(result.reason);
+    return {...panel(result.lines.join('\n')),events:result.events,state:result.state};
 }

@@ -1,0 +1,87 @@
+import {messageEvents} from '../../../host.js';
+import {skillOf} from '../../../content.js';
+import {hash32} from '../../../util.js';
+
+const illustration = {class:'temple',skill:'crystal-hall',growth:'mountain',guild:'guild',quest:'city',relic:'forest',place:'crypt-gate'};
+const token = (...parts) => hash32(JSON.stringify(parts));
+
+// Only the valid prefix of the active swipe contributes. A message number is a
+// citation, never an identity. The same object keeps its acquisition anchor
+// through equipping, dropping, returning and selling. Templates are stack IDs.
+export function history({chat,content:c,state:s,historyEnd=chat.length}) {
+    const rows=[], progress=[], objects=new Map(), seen=new Map(), sales=new Set();
+    const skillName = key => skillOf(c,key,s)?.name;
+    let turn=0, seed;
+    for(let i=0;i<historyEnd;i++){
+        const events=messageEvents(chat[i]);
+        if(!events.length)continue;
+        const text=hash32(chat[i].mes);
+        for(const [index,{t,d}] of events.entries()){
+            if(t==='campaign.started')seed=d.seed;
+            if(t==='turn.begun')turn=d.turn;
+            const personal=d.id==='pc';
+            if(personal && t.startsWith('skill.'))progress.push({t,d,n:i+1});
+            const anchor=()=>{
+                const origin=token(seed,turn,text,t,d);
+                const ordinal=seen.get(origin)||0;
+                seen.set(origin,ordinal+1);
+                return 'e'+origin+'-'+ordinal;
+            };
+            function add(cat,title,desc,more={}){
+                if(title)rows.push({id:anchor(),turn,n:i+1,source:t,cat,title,desc,main:cat!=='relic',...more});
+            }
+            if(t==='creation.class_selected')add('class',c.classes?.get?.(d.class)?.name || d.class,'Klassenwahl');
+            if(t==='creation.completed')for(const skill of d.skills||[])add('skill',skillName(skill),'Startfähigkeit',{skill,main:false});
+            if(personal && t==='class.evolved')add('class',d.profile?.name,d.profile?.description);
+            if(personal && t==='level.up')add('growth','Stufe '+d.level,d.rank?'Machtrang '+d.rank:'Stufenaufstieg',{main:false});
+            if(t==='guild.registered'||t==='guild.promoted')add('guild',d.rank,t==='guild.registered'?'Gildenbeitritt':'Gildenaufstieg'+(d.from?' · '+d.from+' → '+d.rank:''));
+            if(personal && t==='skill.learned')add('skill',skillName(d.skill),d.why||'Erlernt',{skill:d.skill});
+            if(personal && t==='skill.evolved')add('skill',d.name,d.from_name+' → '+d.name,{skill:d.to,from:d.from_name});
+            if(personal && t==='passive.gained')add('skill',s.passive_defs?.[d.passive]?.name,'Passive Fähigkeit erhalten');
+            if(t==='quest.status' && (d.taker==='pc'||s.quests?.[d.id]?.taker==='pc')){
+                const desc={active:'Auftrag angenommen',completed:'Auftrag abgeschlossen',failed:'Auftrag gescheitert',turned_in:'Auftrag abgegeben'}[d.to];
+                if(desc)add('quest',s.quests[d.id]?.title,desc,{main:d.to!=='active'});
+            }
+            if(t==='dungeon.cleared' && d.credit==='pc')add('place',s.places?.[d.id]?.name||s.dungeons?.[d.id]?.name,'Ebene '+d.floor+' gemeistert');
+            const obj=t==='object.created'?d.object:null;
+            if(obj || (t==='object.moved' && d.to?.entity==='pc')){
+                const id=obj?.id||d.split||d.id;
+                const o=obj||s.objects[id];
+                if(!o || objects.has(id) || obj && obj.holder?.entity!=='pc')continue;
+                const item='o'+token(id,anchor());
+                objects.set(id,item);
+                const special=o.source?.how==='special_reward';
+                add('relic',o.name,special?'Sonderbeute':o.source?.how==='bought'?'Gekauft':'Erhalten',
+                    {item,art:special?'prize':'pack',main:special});
+            }
+            if(t==='object.moved' && !d.split && d.to?.entity!=='pc'){
+                const sale=events.slice(index+1).find(e=>e.t==='transaction.completed');
+                if(sale?.d.to==='pc' && (sale.d.from??null)===(d.to?.entity??null))sales.add(d.id);
+            }
+        }
+    }
+    const identity=id=>objects.get(id)||'i'+token(seed,id);
+    const sold=new Set([...sales].map(identity));
+    return {rows,identity,progress,sold,seed};
+}
+
+export function chapters({rows,sold},items) {
+    const held=new Set(items.map(x=>x.anchor));
+    const book=[];
+    for(const entry of rows){
+        if(entry.item && !held.has(entry.item))entry.past=sold.has(entry.item)?'Verkauft':'Nicht mehr im Besitz';
+        let chapter=book.at(-1);
+        if(!chapter || (chapter.rows.length>=12 && entry.turn!==chapter.rows.at(-1).turn)){
+            chapter={rows:[]};book.push(chapter);
+        }
+        chapter.rows.push(entry);
+    }
+    if(!book.length)return [{title:'Werdegang',scene:'study',lead:'Noch keine belegten Wegmarken.',rows:[]}];
+    for(const chapter of book){
+        const focus=chapter.rows.findLast(e=>e.main)||chapter.rows[0];
+        chapter.title=focus.title;
+        chapter.lead=focus.desc;
+        chapter.scene=illustration[focus.cat];
+    }
+    return book;
+}

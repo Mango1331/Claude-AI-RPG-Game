@@ -1,15 +1,17 @@
 import { esc } from '../view/components.js';
 import { statusModel } from '../model/status.js';
 import { growthModel } from '../model/growth.js';
-import { sheetModel, inventoryModel, presentModel } from '../model/panes.js';
-import { pointPreview } from '../../commands.js';
+import { inventoryModel, presentModel } from '../model/panes.js';
+import { mountAtelier } from './atelier/app.js';
 import { journal, storyPages, personIndex } from './books-model.js';
-import { heroBook } from './books-hero.js';
-import { packBook, peopleBook, partyBook, chronicleBook } from './books-world.js';
+import { offers, learning } from './books-hero.js';
+import { itemActions, peopleBook, partyBook, chronicleBook } from './books-world.js';
 
 // Preserve reading position and unsubmitted inputs only. Each revision has its
 // own handlers, fresh engine projections and guards. Never restore a confirmation.
 export function mountBook(container, api) {
+    if (['character','inventory','spellbook','growth'].includes(api.book) && api.state.entities?.pc?.sheet && api.state.mode!=='creation')
+        return mountAtelier(container,api,showPage);
     let page = showPage(container, api);
     const cleanup = () => { page?.destroy(); page = null; };
     cleanup.update = next => {
@@ -42,21 +44,11 @@ function showPage(container, api, saved) {
     const locked = api.blocked || pc.dead;
     const entries = ['people', 'chronicle'].includes(book) ? journal(s, c) : [];
     const model = {};
-    if (['character', 'growth'].includes(book)) {
-        model.growth = growthModel(s, c);
-        model.sheet = sheetModel(s, c);
-        const skills = Object.keys(s.entities.pc.sheet.skills || {});
-        model.sheet.skills.forEach((row, i) => { row.id = skills[i]; });
-        ui.tab ||= api.focus === 'points' ? 'stats' : api.focus === 'offers' ? 'offers' :
-            book === 'growth' ? (model.growth.offers.length && !model.growth.free ? 'offers' : 'stats') : 'hero';
-        // Never reincorporate already spent points (e.g. #assign entered in ST).
-        if (saved && model.growth.free < saved.free && model.growth.stats.some(r => saved.stats[r.key] !== r.value)) ui.picks = {};
-    }
-    if (book === 'inventory') {
-        model.inventory = inventoryModel(s, c);
-        model.present = presentModel(s, c);
-        if (api.focus === 'worn') ui.tab ||= 'worn';
-        if (api.focus !== 'worn') ui.receiver ??= api.focus;
+    if (['offers','learning'].includes(book)) model.growth = growthModel(s,c);
+    if (['item','ground'].includes(book)) {
+        model.inventory = inventoryModel(s,c);
+        if(book==='ground')model.present = presentModel(s,c);
+        ui.receiver = api.focus;
     }
     if (book === 'people') {
         model.people = personIndex(s, c, entries);
@@ -159,12 +151,12 @@ function showPage(container, api, saved) {
                 needle ? 'Keine Treffer.' : empty));
     }
     const ctx = { api, s, c, pc, model, entries, ui, button, act, ask, action, command, select, on,
-        tabs, split, browse, note, title, seal, render, preview: () => pointPreview(s, c, ui.picks) };
+        tabs, split, browse, note, title, seal, render };
     function render(key, reset = false) {
         if (closed || answer) return;
         const scroll = reset ? [] : saved?.scroll || [...root.querySelectorAll(scrollables)].map(e => e.scrollTop);
         handlers = [];
-        const draw = ({ character: heroBook, growth: heroBook, inventory: packBook, people: peopleBook,
+        const draw = ({ offers, learning, item: itemActions, ground: itemActions, people: peopleBook,
             party: partyBook, chronicle: chronicleBook })[book];
         root.innerHTML = `<div class="bb-body">${locked ? note(pc.dead ? 'Die Reise ist zu Ende.' : 'Abgleich läuft. Du kannst bereits auswählen und später bestätigen.') : ''}${draw(ctx)}</div>`;
         root.querySelectorAll(scrollables).forEach((el, i) => { el.scrollTop = scroll[i] || 0; });

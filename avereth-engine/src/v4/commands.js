@@ -3058,7 +3058,12 @@ export function previewQuestAcceptance(state, content, quest) {
  * the events it would book, for a preview in the UI. Nothing of the state, the dice or the record changes.
  */
 export function previewCommand(state, content, command) {
-    const s = structuredClone(state), ctx = newTurnContext(content), events = [];
+    return previewOnCopy(structuredClone(state), content, command);
+}
+
+// Caller owns a disposable copy. Consecutive steps see the earlier events.
+export function previewOnCopy(s, content, command) {
+    const ctx = newTurnContext(content), events = [];
     // the context commandSequence gives a planner-path handler (no PULSE window, no dice: a preview rolls nothing)
     ctx.auth.c = true;
     ctx.engineLines = [];

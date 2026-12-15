@@ -171,9 +171,9 @@ export function replay(file,numbers=Object.keys(cases).map(Number),modes=['flash
                         if(n===61) {
                             assert.ok(capture.gold);
                             await page.click('#avs-rewards .avr-cta');
-                            await page.locator('#avs-book .bb-step button:enabled').first().click();
-                            const points=page.locator('#avs-book progress[aria-label="Verteilte Punkte"]');
-                            assert.equal(await points.getAttribute('value'),'1');
+                            await page.locator('#lab [data-a^="inc:"]:enabled').first().click();
+                            const points=page.locator('#lab .attr.active');
+                            assert.equal(await points.count(),1);
                             await page.locator('.avs-sheet').screenshot({path:path.join(out,'M61-preview.jpg'),quality:92});
                             await page.keyboard.press('Escape');
                         }

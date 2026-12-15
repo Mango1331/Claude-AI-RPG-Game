@@ -31,7 +31,7 @@ export function gearSummary(s, content) {
         if (!eq[slot] || (typeof eq[slot] === 'string' && !content.items.has(eq[slot]))) return [];
         const gear = itemOf(eq[slot], content);
         if (!gear.name || gear.hidden) return [];
-        return [{ name: gear.name, icon: emblem(gear, { ...gear, slot }), effects: values(gear) }];
+        return [{ slot, name: gear.name, icon: emblem(gear, { ...gear, slot }), effects: values(gear) }];
     });
 }
 

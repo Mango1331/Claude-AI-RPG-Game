@@ -93,6 +93,7 @@ const glyphs={
  steps:'M2 20h6v-5h6v-5h6V4M3 11l7-7m-6 0h6v6',
  talk:'M2 5q0-2 2-2h16q2 0 2 2v10q0 2-2 2h-9l-6 5v-5H4q-2 0-2-2zM7 8h10M7 12h6',
  atlas:'M12 2l9 5v10l-9 5-9-5V7z M9 15l2-5 5-2-2 5z',
+ spellbook:'M12 6Q7 2 2 4v15q5-2 10 1 5-3 10-1V4q-5-2-10 2v14M6 9h2m8 0h2M6 13h2m8 0h2',
  character:'M12 2l8 3v7q0 6-8 10-8-4-8-10V5z M12 7l3 5-3 5-3-5z',
  inventory:'M5 8h14l2 12H3z M9 8V5q3-5 6 0v3M5 12h14M11 12v3h2v-3',
  quests:'M5 3h14q4 1 2 5h-4M7 3q-3 0-3 4v10h13V6q0-3 2-3M4 17q-3 5 1 5h12q4 0 3-5h-3M8 8h5M8 12h4',

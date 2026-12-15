@@ -1,0 +1,120 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import {loadProductContent} from '../helpers.js';
+import {foldChat,messageEvents,rec} from '../../src/host.js';
+import {nativeAction,previewOutfit} from '../../src/v4/native_actions.js';
+import {prepareGenerationAsync} from '../../src/v4/runtime.js';
+import {deriveCharacter} from '../../src/derived.js';
+import {applyEvent} from '../../src/state.js';
+import {atelierModel} from '../../src/ui/stage/atelier/model.js';
+import {history,chapters} from '../../src/ui/stage/atelier/history.js';
+import {hash32} from '../../src/util.js';
+
+const content=await loadProductContent();
+const scenarios=JSON.parse(gunzipSync(fs.readFileSync(new URL('./fixtures/scenarios.json.gz',import.meta.url)))).scenarios;
+const chat=scenarios.s10_charakter.chat;
+const read=(messages=chat)=>({chat:messages,state:foldChat(messages).state,profile:'mage',content});
+const staff='item.starter_arcane_staff_r2';
+
+test('Atelier · one receipt for two slots, identical preview and replay, no planner, pulse or charge',async()=>{
+    const api=read(),original=structuredClone(api.state);
+    const m=atelierModel(api),candidate=m.pack.find(x=>x.id===staff);
+    const single=m.project({weapon:candidate.anchor});
+    const both=m.project({weapon:candidate.anchor,armor:null});
+    assert.notEqual(single.values.def,both.values.def);
+    assert.notEqual(m.values.matk,both.values.matk);
+    assert.deepEqual(api.state,original);
+    const own={is_user:true,mes:both.command,extra:{}};
+    const messages=[...chat,own];
+    let calls=0;
+    const result=await prepareGenerationAsync(messages,content,{type:'normal',settings:{},llm:()=>{calls++;throw Error('unexpected')}});
+    assert.equal(result.action,'panels');
+    assert.equal(calls,0);
+    const events=messageEvents(own);
+    assert.deepEqual(events.filter(e=>e.t==='item.equipped').map(e=>e.d.slot),['weapon','armor']);
+    assert.ok(events.every(e=>['item.equipped','object.moved','item.changed'].includes(e.t)));
+    const after=foldChat(JSON.parse(JSON.stringify(messages)));
+    assert.deepEqual(after.errors,[]);
+    const sheet=after.state.entities.pc.sheet;
+    assert.deepEqual(sheet,both.sheet);
+    assert.deepEqual(deriveCharacter(sheet,content),both.values);
+    assert.deepEqual(atelierModel({...api,state:after.state,chat:messages}).avatar,both.figure);
+    assert.deepEqual(nativeAction(after.state,content,own.mes,1).events,[]);
+    assert.equal(after.state.turn,original.turn);
+    assert.deepEqual(after.state.clock,original.clock);
+});
+
+test('Atelier · a forbidden second step never releases the first one',()=>{
+    const {state}=read(), original=structuredClone(state);
+    for(const bad of [['clothing',staff],['armor',null],['offhand',null],['weapon','obj.guild_plate'],['weapon','missing'],['__proto__',null]]){
+        const result=previewOutfit(state,content,[['armor',null],bad]);
+        assert.equal(result.ok,false);
+        assert.deepEqual(result.events,[]);
+    }
+    const change=previewOutfit(state,content,[['weapon',staff]]);
+    assert.ok(change.ok);
+    assert.deepEqual(state,original);
+    const current=structuredClone(state);
+    for(const e of change.events)applyEvent(current,e);
+    assert.deepEqual(current,change.state);
+    state.pending_combat=['monster'];
+    assert.deepEqual(nativeAction(state,content,change.command,0).events,[]);
+    assert.deepEqual(nativeAction(original,content,'#outfit %00',0).events,[]);
+    const fight=read(scenarios.s07_kampf.chat);
+    assert.equal(previewOutfit(fight.state,content,[['weapon',null]]).ok,false);
+});
+
+test('Atelier · actual evolution, proficiency, guild membership and passive effects are projected, never queued offers',()=>{
+    const before=atelierModel(read(chat.slice(0,83)));
+    assert.ok(before.offers.length);
+    assert.ok(!before.book.flatMap(b=>b.rows).some(e=>e.from));
+    const api=read(),sh=api.state.entities.pc.sheet;
+    sh.passives={p:{name:'Wache',scope:'always',effects:[{kind:'stat_bonus',stat:'def',value:2}]}};
+    const m=atelierModel(api);
+    assert.equal(m.pc.guild,'Proven');
+    const evolved=m.skills.find(x=>x.was==='Flame Lance');
+    assert.equal(evolved.prof,5);
+    assert.equal(evolved.name,'Ascendant Flame Lance');
+    assert.ok(m.book.flatMap(b=>b.rows).some(e=>e.skill===evolved.id&&e.from===evolved.was));
+    assert.equal(m.passives.length,1);
+    assert.deepEqual(m.project({armor:null}).sheet.passives,sh.passives);
+});
+
+test('Atelier · anchors survive save, reorder of unrelated messages and sale, never leak onto a replaced object',()=>{
+    const api=read(),m=atelierModel(api);
+    const item=m.pack.find(x=>x.name.includes('Trophy'));
+    const copy=JSON.parse(JSON.stringify(chat));
+    copy.unshift({mes:'Unrelated system text',is_system:true});
+    const row=copy.find(r=>messageEvents(r).some(e=>e.d?.object?.id===item.id));
+    const active=()=>history({...api,chat:copy});
+    const key=()=>active().identity(item.id);
+    assert.equal(key(),item.anchor);
+    const original=structuredClone(row);
+    row.avereth_unplayed=true;
+    assert.notEqual(key(),item.anchor);
+    delete row.avereth_unplayed;
+    row.mes='Replacement';
+    rec(row).text_hash=hash32(row.mes);
+    assert.notEqual(key(),item.anchor);
+    Object.assign(row,original);
+    assert.equal(key(),item.anchor);
+    copy.push({is_user:true,mes:'sale',extra:{avereth:{events:[
+        {t:'object.moved',d:{id:item.id,to:{entity:'npc.buyer'}}},
+        {t:'transaction.completed',d:{to:'pc',from:'npc.buyer',gold:12}}]}}});
+    const past=chapters(active(),[]).flatMap(b=>b.rows).find(x=>x.item===item.anchor);
+    assert.equal(past.past,'Verkauft');
+    assert.notEqual(atelierModel({...api,profile:'other'}).campaign,m.campaign);
+    assert.ok(!history({...api,historyEnd:3}).rows.some(e=>e.item===item.anchor));
+});
+
+test('Atelier · every bundled campaign can open the same reader with its own possessions and known skills',()=>{
+    for(const {chat:messages} of Object.values(scenarios)){
+        const api=read(messages),m=atelierModel(api);
+        assert.equal(m.skills.length,Object.keys(api.state.entities.pc.sheet.skills).length);
+        const items=[...m.pack,...m.worn];
+        assert.equal(new Set(items.map(x=>x.anchor)).size,items.length);
+        for(const x of m.pack.filter(x=>x.on))assert.ok(m.project({[x.slot]:x.anchor}).command);
+    }
+});

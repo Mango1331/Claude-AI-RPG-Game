@@ -16,25 +16,25 @@
 }
 #avs-pools .avr-badges b { color: #ffea98; font-size: 14px; }
 #avs-pools .avr-badges button:hover { border-color: #ffe4a8; background-color: #5c4324; }
-#avs-pools > button.avr-kit { display: grid; gap: 5px; border-top: 1px solid #d5ad6738; padding: 7px 10px 9px; }
-#avs-pools .avr-kit > span { display: flex; align-items: center; gap: 8px; min-width: 0; }
-#avs-pools .avr-kit > span > span { min-width: 0; }
-#avs-pools .avr-kit span span span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#avs-pools > .avr-kit { display: grid; gap: 5px; border-top: 1px solid #d5ad6738; padding: 7px 10px 9px; }
+#avs-pools .avr-kit > button { display: flex; align-items: center; gap: 8px; min-width: 0; }
+#avs-pools .avr-kit > button > span { min-width: 0; }
+#avs-pools .avr-kit button span span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #avs-pools .avr-kit .avr-art { width: 26px; }
 #avs-pools .avr-kit b { display: block; color: #a4d8d6; font-size: 11px; line-height: 1.5; letter-spacing: .025em; }
 
 @container field (max-width: 960px) {
     #avs-pools .avr-badges { flex-direction: column; padding: 0; gap: 2px; }
     #avs-pools .avr-badges button { min-height: 25px; padding: 1px 5px; }
-    #avs-pools > button.avr-kit { width: 168px; gap: 1px; border: 0; padding: 2px 4px; }
+    #avs-pools > .avr-kit { width: 168px; gap: 1px; border: 0; padding: 2px 4px; }
     #avs-pools .avr-kit .avr-art { width: 21px; }
-    #avs-pools .avr-kit > span { gap: 4px; font-size: 11px; }
+    #avs-pools .avr-kit > button { gap: 4px; font-size: 11px; }
     #avs-pools .avr-kit b { font-size: 10px; }
 }
 @container field (max-width: 740px) {
-    #avs-pools > button.avr-kit { width: 100%; grid-template-columns: repeat(2,minmax(0,1fr)); order: 2; }
-    #avs-pools:has(.avs-companion) > button.avr-kit { width: auto; margin-inline-start: auto; }
-    #avs-pools:has(.avs-companion) .avr-kit > span > span { display: none; }
+    #avs-pools > .avr-kit { width: 100%; grid-template-columns: repeat(2,minmax(0,1fr)); order: 2; }
+    #avs-pools:has(.avs-companion) > .avr-kit { width: auto; margin-inline-start: auto; }
+    #avs-pools:has(.avs-companion) .avr-kit > button > span { display: none; }
     #avs-pools .avs-companion { min-width: min(174px,45%); }
 }
 
@@ -265,3 +265,5 @@
     #avs-rewards .avr-cta { padding: 4px 9px; margin-top: 6px; }
     #avs-rewards .avr-gem { margin: 3px 0; }
 }
+
+#avs-pools .avr-kit > button { padding: 2px; text-align:left; justify-content:flex-start; }

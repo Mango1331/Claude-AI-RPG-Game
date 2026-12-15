@@ -75,9 +75,9 @@ await runPlaytest(async ({page,idle,seed,status,shot,send,check,calls})=>{
     await load([{t:'class.evolved',d:{id:'pc',profile,evidence:[]}}]);
     await snapshot(pc,'mage','sword','heavy');
     assert.match(await page.innerText('.avs-troupe'),/Leybound Savant/i);
-    await shot('savant');await page.click('nav [data-avs-open=character]');
-    await snapshot('.bb-profile','mage','sword','heavy');
-    assert.match(await page.innerText('.bb-profile'),/Leybound Savant/i);
+    await shot('savant');await page.click('#avs-pools .avs-char');
+    await snapshot('#lab .stage','mage','sword','heavy');
+    assert.match(await page.innerText('#lab .stage'),/Leybound Savant/i);
     await shot('profile');await page.keyboard.press('Escape');
     check.profile=true;
 

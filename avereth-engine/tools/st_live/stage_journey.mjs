@@ -258,7 +258,7 @@ async function longChat({page,fixture,shot,check,details,status,click,open,leave
     }));
     await click(inventory);
     await page.locator('.avs-sheet').waitFor();
-    check.book = (await page.locator('#avs-book').innerText()).length > 100;
+    check.book = (await page.locator('#lab').innerText()).length > 100;
     await shot('inventory');
     await page.keyboard.press('Escape');
     check.escape = !await page.locator('.avs-sheet').isVisible();
@@ -278,7 +278,7 @@ async function longChat({page,fixture,shot,check,details,status,click,open,leave
         await click(inventory);
         await page.locator('.avs-sheet').waitFor();
         details.inventoryMs.push(Math.round(performance.now()-begin));
-        await click('#avs-back');
+        await click('#lab [data-a=exit]');
         await page.locator('.avs-sheet').waitFor({state:'hidden'});
         if (i%6 === 0) details.memory.push(await sample());
     }

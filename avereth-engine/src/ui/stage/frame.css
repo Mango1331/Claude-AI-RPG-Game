@@ -265,3 +265,9 @@ body.avs-selection:has(#avs-stage.avs-fighting) #avereth-action-choices,body:not
 #avs-stage .avs-eye[data-awareness=suspicious]{color:#ffd17a}
 #avs-stage .avs-eye[data-awareness=unaware]{color:#94e4d5}
 .avs-troupe .avs-eye,.avs-interact .avs-eye{margin-top:3px}
+
+/* The atelier has its own book header and return control. */
+body.avs-active #avs-stage .avs-sheet:is([data-book=character],[data-book=growth],[data-book=inventory],[data-book=spellbook]){
+    inset: calc(var(--avs-top) + 2px) 1vw max(8px,env(safe-area-inset-bottom)); z-index:12;
+}
+.avs-sheet:is([data-book=character],[data-book=growth],[data-book=inventory],[data-book=spellbook]):has(#avs-book > div) > :not(#avs-book){display:none}

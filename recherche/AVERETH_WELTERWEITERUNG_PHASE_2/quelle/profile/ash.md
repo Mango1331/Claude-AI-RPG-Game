@@ -1,0 +1,16 @@
+In Second Bowl steht vor jedem Gasthaus eine zweite, unglasierte Schale. Das Essen darin gehört der Person, die als Nächste ohne Vorräte über den Grat kommt. In einem armen Jahr kann ein voller Tisch vor einer leeren Küche stehen. Den Löffel zu nehmen ist ein öffentliches Bekenntnis. Man braucht heute Hilfe und könnte sie morgen jemand anderem gewähren.
+
+## Land und Herrschaft
+
+Im erloschenen, zum Tal hin offenen Krater von Cinder Throne gedeihen Gärten. Der Oathwater zieht durch die warme Senke zum Black Lens. Das Wasser unterhalb treibt Schleifräder an der Steilküste. Im Gegensatz dazu tragen die westlichen Vorberge den Greywater nach Duskreach. Die Handelsleute am Oath Stair können Valedorn direkt erreichen, lange bevor eine Karawane von den Häfen zum Hof zurückkehrt.
+
+Der Alte Ring beansprucht die ältesten Quellen. Die Schwefeleide binden mehrere voneinander unabhängige Familien einschließlich kundiger Koboldgemeinschaften. Für Gäste gilt in den Märkten der Schutz des Gastgebers. Die Glastäler gewähren stattdessen häufig Kredit gegen einen Anteil am nächsten Brand. Der Emberback umfasst als Gebirgsbogen auch die weiter nördlichen Kegel. Auf dem Landesblatt trägt sein südöstlicher Hauptkamm den Namen.
+
+## Spielräume
+
+- **F–E** · Eine kalte Schale ist morgens warm. Eine verlegte Leitung zu den Schneegärten wäre wertvoller als der Lohn für die Suche nach dem vermeintlichen Essensdieb.
+- **D–C** · In Nine Furnaces geraten drei Erbengemeinschaften aneinander. Wer einen verlorenen Zugang öffnet, kann eingeschlossene Arbeiter retten und zugleich die unterste Werkstatt ihrer Wärme berauben.
+- **B–A** · Das Archiv in The Unfired Oath enthält weiche Tonzeugen. Man kann den wahren Quelleneid brennen oder den Ton für die Reparatur eines geborstenen Wasserbeckens hergeben.
+- **S** · Die Ringe des Emberback beginnen versetzt zu atmen. Während die Ratsgärten erkalten, steigt am Greywater Dampf auf. Nur die alten Wintergäste jenseits der Grenze erinnern sich an eine frühere Öffnung des Wind Lung.
+
+**Anschluss an Ebene 3** · Der offene Kraterrand und die Ratsgärten prägen Cinder Throne. Ein Gasttisch kann im Spiel ein bestimmtes Gesicht bekommen. Seine Gastgeber sprechen für sich.

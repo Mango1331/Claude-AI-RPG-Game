@@ -68,6 +68,25 @@ def district_cells(country,regions):
         shape=country.Intersection(cell)
         grouped[i]=grouped[i].Union(shape) if i in grouped else shape
     cells=[grouped[i] for i in range(len(regions))]
+    # Am gezackten Festlandrand kann ein Einschnitt einen kleinen Rest der
+    # Nachbarlandschaft abtrennen. Solche Stücke der längsten Landnaht zuordnen.
+    cores=[];fragments=[]
+    for i,cell in enumerate(cells):
+        for piece in parts(cell):
+            if piece.Contains(point(regions[i][0])):
+                cores.append(piece.Clone())
+            else:
+                fragments.append(piece.Clone())
+        assert len(cores)==i+1
+    while fragments:
+        def seam(i,j):
+            edge=cores[i].Boundary().Intersection(fragments[j].Boundary())
+            return sum(segment.Length() for segment in parts(edge,'LINESTRING'))
+        length,i,j=max((seam(i,j),i,j) for i in range(len(cores)) for j in range(len(fragments)))
+        assert length>0
+        cores[i]=cores[i].Union(fragments.pop(j))
+    cells=cores
+    assert all(c.IsValid() and c.GetGeometryName()=='POLYGON' for c in cells)
     total=cells[0].Clone()
     for c in cells[1:]:total=total.Union(c)
     assert total.SymDifference(country).GetArea()<.001

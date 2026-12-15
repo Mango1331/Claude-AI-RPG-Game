@@ -1,4 +1,5 @@
-import { tradePartnerOrder, localOffers, remoteOffers, choosableOffer, offerRows, saleStock, tradeDraft } from '../../trade_input.js';
+import { mountCounter } from './counter.js';
+import { counterOffers, tradePartnerOrder, localOffers, remoteOffers, choosableOffer, offerRows, saleStock, tradeDraft } from '../../trade_input.js';
 import { heldUnits, linePrice } from '../../v4/trade.js';
 import { offerCard } from '../../v4/items.js';
 import { placeName } from '../../v4/domain.js';
@@ -245,14 +246,19 @@ export function mountTrade(root, api) {
     bar.append(wallet(api));
     notes.append(list);
     root.append(bar, notes, page);
+    const paths = el('select', 'ct-paths');
+    paths.setAttribute('aria-label','Handelswege');
     function show() {
         const party = select.value;
         const offers = party ? localOffers(s, party) : [];
         const open = offers.filter(o => choosableOffer(s, o));
         const latest = open.reduce((a, o) => (!a || (o.turn ?? 0) >= (a.turn ?? 0) ? o : a), null);
         const pay = api.focus === 'payments' && cards.length;
-        const fallback = pay ? 'cards' : latest || offers.find(o => o.bid) || (party ? 'inventory' : cards.length ? 'cards' : 'far');
+        const counters = party ? counterOffers(s, content, party).filter(o => offerRows(s,o).rows.some(r => r.max > 0)) : [];
+        const priority = latest && !counters.includes(latest) ? latest : null;
+        const fallback = pay ? 'cards' : priority || (counters.length ? 'counter' : null) || latest || offers.find(o => o.bid) || (party ? 'inventory' : cards.length ? 'cards' : 'far');
         const choices = [];
+        if (counters.length) choices.push(['counter', 'Am Tresen', 'Ansehen und handeln']);
         for (const o of [...open, ...offers.filter(o => !open.includes(o))]) {
             const what = o.lines.map(l => l.what).join(', ');
             const category = o.bid ? 'Gebot' : 'Angebot';
@@ -268,13 +274,29 @@ export function mountTrade(root, api) {
         function pick(source) {
             memory.party = party;
             memory.choice = key(source);
-            if (source === 'far' && far.length) elsewhere(api, page, far);
+            root.classList.toggle('ct-active',source === 'counter');
+            paths.remove();
+            if (source === 'counter') {
+                bar.insertBefore(paths,bar.lastChild);
+                paths.replaceChildren();
+                choices.forEach(([,label],i) => paths.add(new Option(label,String(i))));
+                const change = next => {
+                    choiceButtonsAgain(next);
+                    pick(next);
+                };
+                paths.onchange = () => change(choices[+paths.value][0]);
+                mountCounter(api,stamp,page,party,counters,change);
+            }
+            else if (source === 'far' && far.length) elsewhere(api, page, far);
             else if (source === 'cards') payments(api, page, cards);
             else if (party) shopPage(api, stamp, page, party, source);
             else page.replaceChildren(blank('Kein Handel vor Ort', 'Sobald jemand zum Handeln da ist, kannst du hier Waren anbieten und Preise erfragen.'));
         }
-        list.replaceChildren();
-        choiceButtons(list, choices, current, pick);
+        function choiceButtonsAgain(active) {
+            list.replaceChildren();
+            choiceButtons(list, choices, active, pick);
+        }
+        choiceButtonsAgain(current);
         pick(current);
     }
     select.addEventListener('change', show);

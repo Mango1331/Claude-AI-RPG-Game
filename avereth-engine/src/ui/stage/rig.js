@@ -30,7 +30,7 @@ export function rigType({archetype,role,kind,label,species}={}) {
 
 export function rig(f) {
     const type=rigType(f),weapon=equipment(type,f.weapon);
-    const paint=f.kind==='pc'?paintLook(type,f.look):null;
+    const paint=f.kind==='pc'||f.kind==='shopkeeper'?paintLook(type,f.look):null;
     if(paint){
         const initial={warrior:'heavy',rogue:'light',mage:'robe'}[type];
         paint.armorForm=['heavy','light','robe','cloth'].includes(f.armor)?f.armor:initial;

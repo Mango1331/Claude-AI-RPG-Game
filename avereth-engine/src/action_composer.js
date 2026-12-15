@@ -223,6 +223,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             const text = [result.label, extra].filter(Boolean).join('\n');
             const selection = {...result.selection, id:uid()};
             drafts.set(key(), {selection, label:result.label, expectedText:text, base_revision:stampNow(),
+                ...(result.direct && !extra ? {tradeRoutine:true} : {}),
                 mode:!extra || companion ? 'hud_roleplay' : 'hud_free'});
             field.value = text;
             field.dispatchEvent(new Event('input',{bubbles:true}));
@@ -814,6 +815,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const c=context(),text=textarea().value;
         const input={v:1,id:uid(),revision:1,origin:{...origin(),campaign:c.chat[0]?.extra?.avereth?.events?.find(e=>e.t==='campaign.started')?.d?.seed},base_revision:d.base_revision,
             encounter:state().encounter?.id || null,mode:capture.generatedLabel===text?'hud_roleplay':d.mode,selection:structuredClone(d.selection),text,label:d.label,
+            ...(d.tradeRoutine && text===d.label && text===d.expectedText ? {tradeRoutine:true} : {}),
             ...(capture.generatedLabel===text && text!==d.label?{generated:true,...(d.guildRoutine?{guildRoutine:true}:{})}:{})};
         c.chatMetadata.pending_action_input={index:c.chat.length,input,expectedText:text};capture.reserved=true;
     }

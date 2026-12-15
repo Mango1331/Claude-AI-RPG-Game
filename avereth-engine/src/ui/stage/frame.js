@@ -158,7 +158,7 @@ export function installStage({context,composer,enabled,projection,content,record
             book.textContent='Dieses Buch konnte nicht geladen werden. Die klassische ST-Ansicht bleibt erreichbar.';
         }
     }
-    function open(key,focus){
+    function open(key,focus,lastTrade){
         if(!active || !titles[key])return;
         if(key==='fight'){
             close();
@@ -170,7 +170,7 @@ export function installStage({context,composer,enabled,projection,content,record
         if(origin!==context().chat || rev!==projection.revision(origin)){schedule();return;}
         const api=apiFor(state,statusModel(state,content()));
         const restore=returnTo || document.activeElement;
-        close();returnTo=restore;page={key,focus,memory:{}};sheet.dataset.book=key;
+        close();returnTo=restore;page={key,focus,memory:lastTrade ? {lastTrade} : {}};sheet.dataset.book=key;
         sheet.hidden=false;by('avs-caption').textContent=titles[key];by('avs-back').focus({preventScroll:true});
         if(key==='options'){options();return;}
         mountPage(api);
@@ -269,6 +269,14 @@ export function installStage({context,composer,enabled,projection,content,record
                     if(!active || fxMessage!==receipt.message || chat[receipt.index]!==fxMessage || origin!==chat)return;
                     clearRewards=modules.rewards?.playRewards(by('avs-rewards'),view);
                 };
+                // A quiet purchase may continue at the same stall immediately. Never reopen on
+                // narration, replay, an intervening input, or over a different book.
+                const order=receipt.selection;
+                if(!page && !receipt.narrated && order?.kind==='trade.accept' && record(receipt.message)?.action_input?.tradeRoutine
+                    && record(receipt.message)?.command?.panels?.[0]?.startsWith('[SYSTEM // HANDEL]')
+                    && order.at===state.scene.at && modules.guild?.mountGuild) {
+                    open('trade',order.party,order);
+                }
                 if(receipt.combat)clearFx=modules.combat.playResult(by('avs-motion'),{...view,onBattleEnd});
                 else onBattleEnd();
             }

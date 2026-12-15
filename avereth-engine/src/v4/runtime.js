@@ -10,6 +10,8 @@ import { plannedNegotiation, actionInputOf, actionInputHash, actionPrefix, valid
 import { boardRepairGuidance, boardSlotRepair, parseBoardSlot, parseInitialBoard, introOnly } from './guild.js';
 import { hasPartyTerms, ordinaryEqualSplit } from '../party.js';
 import { partyControl } from './party_actions.js';
+import { tradeDraft } from '../trade_input.js';
+import { localTradePanel } from './counter.js';
 import { guildRoutine, localGuildPanel, readArrivalBoard } from './guild_routine.js';
 import { nativeAction } from './native_actions.js';
 import { localApproach } from './travel_continuation.js';
@@ -627,7 +629,7 @@ async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},i
     const pureBoardFailure = board?.failed && m.commands.length === 1 && m.commands[0].type === 'board.read'
         && t.outcome?.resolutions?.[0]?.reason === 'generator_failed';
     const growth = await withGrowth(t, content, llm, previous);
-    if (routine) t.command ||= localGuildPanel(routine, t, growth, content);
+    if (routine) t.command ||= routine.kind === 'trade.accept' ? localTradePanel(routine, t, growth) : localGuildPanel(routine, t, growth, content);
     if (pureBoardFailure) t.command = {
         panels:['[SYSTEM // QUESTBOARD]\nThe board could not be confirmed. You can read it again now.'],
         llm:null,
@@ -1041,9 +1043,18 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             return {action:'not_executed',dirty:true,index:u,notice:r.action_error};
         }
         const isC = campaignPath(chat, settings.legacyPlanner ?? settings.planner) === 'c';
-        const routine = isC && guildRoutine(actionInput, before, content);
+        let routine = isC && guildRoutine(actionInput, before, content);
         if(actionInput){
             const valid=validateActionSelection(actionInput.selection,before,content);
+            if (actionInput.selection?.kind === 'trade.accept' && valid.ok) {
+                const trade = tradeDraft(before, content, actionInput.selection);
+                if (isC && actionInput.tradeRoutine === true && trade.routine && trade.label === actionInput.text) {
+                    routine = actionInput.selection;
+                } else if (trade.issued || actionInput.tradeRoutine) {
+                    r=actionRefused(inputHash,'Bitte Waren und Preis am Tresen erneut bestätigen.');commit();
+                    return {action:'not_executed',dirty:true,index:u,notice:r.action_error};
+                }
+            }
             if (actionInput.selection?.kind === 'guild.register' && !routine) {
                 r=actionRefused(inputHash,'Bitte die Registrierung am Gildenschalter ausdrücklich bestätigen.');commit();
                 return {action:'not_executed',dirty:true,index:u,notice:r.action_error};

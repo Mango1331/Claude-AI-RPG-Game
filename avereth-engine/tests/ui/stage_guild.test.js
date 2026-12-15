@@ -8,6 +8,7 @@ import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { foldChat, messageEvents } from '../../src/host.js';
 import { validateActionSelection } from '../../src/action_input.js';
+import { shopChat } from '../v4/counter_fixture.js';
 import { loadProductContent } from '../helpers.js';
 import { loadPlaywright } from '../../tools/st_live/live/driver.mjs';
 
@@ -325,4 +326,61 @@ test('Stage Guild · trade remembers an open draft only under the same terms, no
         assert.equal(await page.locator('.g-primary').innerText(), 'Kaufen · 6 Gold');
         assert.deepEqual(await calls(), []);
     } finally { await browser.close(); }
+});
+
+test('Stage counter · fittings, filters, quantity, speech, stale stamp and real cart at four sizes', {skip}, async()=>{
+    const browser = await pw.chromium.launch({executablePath});
+    try {
+        const {page,render,calls,errors}=await setup(browser);
+        page.setDefaultTimeout(5000);
+        const shop=async(role,gold=380)=>{
+            const chat=shopChat(content,role,gold);
+            await render({...folded({chat},chat.length),motion:'full'},'trade');
+        };
+        for (const [width,height] of [[1440,900],[980,640],[740,520],[360,740]]) {
+            await page.setViewportSize({width,height});
+            await shop('staffmaker');
+            await page.locator('.ct-focus button').click();
+            assert.match(await page.locator('.ct-detail').innerText(),/Flame Lance/);
+            assert.equal(await page.locator('.ct-stage svg.avs-rig').count(),2);
+            assert.equal(await page.locator('.ct-hero').getAttribute('data-grade'),'fine');
+            await page.locator('.ct-tools button').first().click();
+            assert.equal(await page.locator('.ct-card').count(),2);
+            await page.locator('.ct-tools input').fill('superior');
+            assert.equal(await page.locator('.ct-card').count(),1);
+            assert.deepEqual(await calls(),[]);
+            await page.locator('.ct-nav button').last().click();
+            assert.equal((await calls())[0][0],'draft');
+            assert.match((await calls())[0][1],/superior/);
+            await shop('alchemist',10);
+            await page.locator('.ct-qty button:last-child').first().click();
+            assert.equal(await page.locator('.ct-foot .g-primary').isDisabled(),true);
+            assert.match(await page.locator('.ct-tip').innerText(),/110 Gold/);
+            await shop('hide buyer');
+            await page.locator('.ct-tools button').last().click();
+            await page.locator('.ct-qty input').first().fill('121');
+            assert.match(await page.locator('.ct-tip').innerText(),/zwischen 0 und 120/);
+            assert.equal(await page.locator('.ct-foot .g-primary').isDisabled(),true);
+            await page.locator('.ct-qty input').first().fill('120');
+            await page.locator('.ct-qty input').nth(1).fill('5');
+            const overflow=await page.locator('.ct-main,.ct-scroll,.ct-tools,.ct-nav,.ct-card,.ct-foot').evaluateAll(nodes=>
+                nodes.filter(n=>n.scrollWidth>n.clientWidth+1).map(n=>n.className));
+            assert.deepEqual(overflow,[]);
+            const send=page.locator('.ct-foot .g-primary');
+            assert.match(await send.innerText(),/275 Gold/);
+            const same=shopChat(content,'hide buyer');
+            await render({...folded({chat:same},same.length),remount:true},'trade');
+            assert.match(await send.innerText(),/275 Gold/);
+            await page.evaluate(()=>{window.stamp='b';});
+            await send.click();
+            assert.deepEqual((await calls()).map(([k])=>k),['notify']);
+            await page.evaluate(()=>{window.stamp='a';});
+            await send.click({clickCount:2});
+            const actions=(await calls()).filter(([k])=>k==='submit');
+            assert.equal(actions.length,1);
+            assert.equal(actions[0][1].direct,true);
+            assert.equal(actions[0][1].selection.total_gold,275);
+        }
+        assert.deepEqual(errors,[]);
+    } finally {await browser.close();}
 });

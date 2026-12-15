@@ -2542,6 +2542,19 @@ const HANDLERS = {
         };
     },
     'offer.accept'(s, content, c, ctx, emit) {
+        // Projected stock becomes a real offer only together with a successful booking.
+        // Resolve on a private fold first, using the normal consent, ownership and price checks.
+        if (c.hudTrade && !s.offers[c.offer] && c.offer === c.hudTrade.offer) {
+            const draft = tradeDraft(s, content, c.hudTrade);
+            if (draft.issued) {
+                const copy = structuredClone(s), staged = [];
+                const record = e => { applyEvent(copy, e); staged.push(e); };
+                record({ t:'offer.created', d:{ offer:draft.issued } });
+                const result = HANDLERS['offer.accept'](copy, content, c, ctx, record);
+                if (result.status === 'resolved' && staged.some(e => e.t === 'transaction.completed')) staged.forEach(emit);
+                return result;
+            }
+        }
         // User30 .289 A3 (M193): his acceptance with no or an unknown offer id is assigned by the engine (consentTarget)
         if (!c.hudTrade && c.offer !== REGISTRATION_OFFER && !s.offers?.[c.offer]) {
             const t = consentTarget(s, content, c, env(ctx).text);

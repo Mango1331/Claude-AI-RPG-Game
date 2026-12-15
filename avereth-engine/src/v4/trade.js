@@ -909,7 +909,11 @@ export function bookPurchase(s, emit, { offer, picks, gold, objectId, content = 
             if (traits.use === 'equipment') traits.use = 'tool';
         }
         const id = freeObjectId(s, objectId(p.line.what));
-        emit({ t: 'object.created', d: { object: { id, name: p.line.what, ...(p.line.appearance ? {appearance:p.line.appearance} : {}), kind: 'item', stack: p.units > 1, qty: p.units, unit: null, ...traits, holder: { entity: 'pc' }, marks: [], for_quests: [], source: { turn: s.turn, how: 'bought', from: offer.seller } } } });
+        // Record only a witnessed, divisible unit price on newly minted counter
+        // goods. No guessed resale value for inherited objects or negotiated lots.
+        const paid = consent?.hudTrade && ['counter','f_gear'].includes(offer.stock) && p.gold % p.units === 0
+            ? { offer:offer.id, paid_each:p.gold / p.units } : {};
+        emit({ t: 'object.created', d: { object: { id, name: p.line.what, ...(p.line.appearance ? {appearance:p.line.appearance} : {}), kind: 'item', stack: p.units > 1, qty: p.units, unit: null, ...traits, holder: { entity: 'pc' }, marks: [], for_quests: [], source: { turn: s.turn, how: 'bought', from: offer.seller, ...paid } } } });
     }
     const treated = [], held = [], ids = new Set();
     for (const p of picks.filter((x) => x.line.kind === 'service' && x.line.service !== 'guild_registration')) {

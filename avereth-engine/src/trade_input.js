@@ -1,4 +1,5 @@
 // A HUD choice is a request against the folded state. It owns no stock, prices or transactions.
+import { counterQuotes, ordinaryOffer } from './v4/counter.js';
 import { personLabel } from './v4/catalog.js';
 import { knownLabel, lookOf, truth } from './knowledge.js';
 import { visibleToPc } from './party_line.js';
@@ -73,9 +74,15 @@ export function localOffers(s, party) {
 
 export function saleStock(s, content) {
     const sheet = s.entities.pc.sheet;
-    const worn = new Set(Object.values(sheet.equipment || {}).map(v => typeof v === 'string' ? v : v?.id));
+    const worn = new Set(Object.values(sheet.equipment || {}).map(v => typeof v === 'string' ? v : v?.object ?? v?.id));
     return carriedObjects(s, content).filter(o => o && heldUnits(s, o.id) > 0
         && !worn.has(o.id) && o.id !== PLATE_ID && !o.for_quests?.length);
+}
+
+export function counterOffers(s, content, party) {
+    if (!tradePartners(s).includes(party)) return [];
+    const offers = localOffers(s, party);
+    return [...offers.filter(o => ordinaryOffer(s, o)), ...counterQuotes(s, content, party, offers, saleStock(s, content))];
 }
 
 const fail = reason => ({ok:false, reason});
@@ -89,7 +96,10 @@ export function tradeDraft(s, content, {kind, party, offer = null, rows = []}) {
     const e = s.entities[party], role = truth(s, party, 'occupation')[0]?.o;
     const described = knownLabel(e) && knownLabel(e) === e.name && (role ? role === knownRole(s, party) : !e.role && (!e.template || e.template === 'commoner'));
     const who = described ? personLabel(s, content, party) : knownSeller(s, content, party);
-    const o = offer && localOffers(s, party).find(o => o.id === offer);
+    const live = offer && localOffers(s, party).find(o => o.id === offer);
+    const quote = !live && kind === 'trade.accept' && typeof offer === 'string' && (offer.startsWith('offer.counter.') || offer.startsWith('offer.gear.'))
+        ? counterOffers(s, content, party).find(o => o.id === offer) : null;
+    const o = live || quote;
     if (offer && !o) return fail('Dieses Angebot ist hier nicht mehr offen.');
     if (!Array.isArray(rows) || rows.some(p => !p || typeof p.id !== 'string' || !Number.isSafeInteger(p.units) || p.units < 1)
         || new Set(rows.map(p => p.id)).size !== rows.length) return fail('Ungültige Position oder Menge.');
@@ -142,7 +152,12 @@ export function tradeDraft(s, content, {kind, party, offer = null, rows = []}) {
     selection.total_gold = picked.gold;
     selection.terms = details;
     const label = (o.bid ? 'I sell ' : 'I buy ') + describe(details) + (o.bid ? ' to ' : ' from ') + who + ' for ' + picked.gold + ' gold in total.';
-    return {ok:true, selection, label};
+    if (!ordinaryOffer(s, o)) return {ok:true, selection, label};
+    if (!quote) return {ok:true, selection, label, routine:true};
+    // A projected bid covers exactly the confirmed basket. Nothing else stays open.
+    const lines = quote.bid ? picked.lines.map((l,i) => ({...l, price_gold:details[i].gold})) : quote.lines;
+    const issued = {...quote, lines, turn:s.turn, ...(quote.bid ? {price_gold:picked.gold} : {})};
+    return {ok:true, selection, label, routine:true, issued};
 }
 
 export function tradeCommands(choice) {

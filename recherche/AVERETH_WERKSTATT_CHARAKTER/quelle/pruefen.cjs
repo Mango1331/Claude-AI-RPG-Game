@@ -88,6 +88,13 @@ const {createHash}=require('node:crypto');
     await click('rise');assert.match(await txt('dialog'),/22/);await escape();
     await click('time:m83');assert.equal(await page.locator('.decision').count(),2);
     check('Fund, Aufstieg, offene und angenommene Klasse, Archivwechsel ohne Übernahme');
+    await set('state','u61');await click('tab:2');await click('item:4');await click('check');
+    assert.match(await txt('dialog'),/10 → 0/);
+    assert.equal(await page.locator('dialog .impact').count(),3);await escape();
+    await click('tab:1');await click('skill:2');assert.equal(await page.locator('.mark.multi').count(),1);
+    await click('trace');assert.match(await txt('dialog'),/Nur das gewählte Band/);await escape();
+    await click('skill:0');assert.equal(await page.locator('.mark.multi').count(),0);
+    check('Häuptlingsaxt, Folgen für drei Künste und Gruppenmarke der Welle');
     for(const d of data){
         await set('state',d.id);await click('tab:0');await rig(d.avatar);
         await click('tab:2');

@@ -618,3 +618,24 @@ dialog:has(.starBody){width:min(907px,96%);background:linear-gradient(100deg,#02
 dialog .impact{overflow-wrap:anywhere}
 dialog .links{grid-template-columns:1fr}
 .mirror .avs-rig{max-width:100%}
+
+/* Keep the loadout comparison open in the field while scanning a long list. */
+@media(min-width:1180px){
+    .field.panel2 .leaf{padding:14px 18px;gap:10px}
+    .field .inspect .cardTop>.art{--size:38px!important}
+    .field .inspect h3{font-size:20px}
+    .field .deltas>div{flex-direction:row;gap:6px;padding:6px 2px}
+    .field .inspect .swapline{margin:6px 0}
+    .field .inspect .actions,.field .inspect .deltas{margin-top:5px}
+    .field .items.list .item{padding:3px 6px}
+    .field .items.list .art{--size:26px!important}
+}
+.mark.multi{background:#0d183273}
+.mark.multi:after,.mark.multi:before{
+    content:"";position:absolute;left:50%;width:18px;height:18px;border:2px solid #ffe7b0;border-radius:50%;
+    transform:translateX(-50%);box-shadow:0 0 15px #ffd37672,inset 0 0 10px #ffd37683
+}
+.mark.multi:before{bottom:calc(100% + 6px)}
+.mark.multi:after{top:calc(100% + 6px)}
+.mark.multi i{position:absolute;inset:-34px -9px;border-radius:55%;border:1px dashed #ffdaa278;pointer-events:none}
+@media(max-width:735px){.mark.multi{padding:5px}.mark.multi svg{width:26px;height:26px}}

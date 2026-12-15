@@ -100,13 +100,14 @@ function stage(){
     const {pc,avatar,label}=state;
     const figure=preview?.figure||avatar;
     const spell=tab===1;
+    const multi=spell&&known.range?.area;
     const practice=spell&&known.attack,melee=practice&&known.range?.band==='ENGAGED';
     return `<aside class="stage">
     <div class="vista ${spell?'demo':''} ${melee?'near':''} ${practice?'aim':''}">
         <div class="back"></div>${halo()}<div class="orbit"></div>
         <div class="motes">${Array.from({length:22},(_,i)=>`<i style="left:${(i*67+11)%100}%;top:${(i*37+7)%96}%;animation-delay:-${i*.39}s"></i>`).join('')}</div>
         <div class="actor">${rig(figure)}</div>
-        <span class="mark">${practice?icon('star',36):''}</span><canvas aria-hidden="true"></canvas>
+        <span class="mark ${multi?'multi':''}" aria-hidden="true">${multi?'<i></i>':''}${practice?icon('star',36):''}</span><canvas aria-hidden="true"></canvas>
         <div class="identity">${sig(`${label}　·　Stufe ${pc.level}`)}
         <h1>${pc.name}</h1>
         <div class="class">${escape(pc.cls)}</div><div class="ranks"><span>Macht ${pc.power}</span>${icon('star',11)}<span>Gilde ${pc.guild||'–'}</span></div></div>
@@ -146,10 +147,12 @@ function effectLine(s){
     const w=power(s,state.values,state.effective);
     if(s.attack){
         const aim=s.range?.area==='target_band'?'Gegner im gewählten Band':s.range?.area?'Gegner in Kontakt':'Ein Ziel';
-        return `${aim} · ${s.attack.damage_type==='magical'?'magisch':'physisch'}${s.strikes>1?' · '+s.strikes+' Treffer':''}${s.range?.extra_band?' · schließt ein weiteres Band auf':''}.`;
+        return `${aim} · ${s.attack.damage_type==='magical'?'magisch':'physisch'}${s.strikes>1?' · '+s.strikes+' Treffer':''}${s.range?.extra_band?' · ein zusätzliches Band Bewegung möglich, endet in Kontakt':''}.`;
     }
     if(w!=null)return 'Barriere mit '+de(w)+' HP bis zum nächsten eigenen Zug oder bis sie bricht.';
     if(s.name==='Blink')return 'Um bis zu ein Band an eine sichtbare freie Stelle versetzen.';
+    const guard=s.effects?.find(e=>e.kind==='incoming_damage_reduction');
+    if(guard)return 'Eingehender Schaden bis zum nächsten eigenen Zug −'+de(guard.pct)+' %.';
     return escape(s.effect_text);
 }
 function valuesGrid(now){
@@ -168,7 +171,7 @@ function character(){
     }).join('');
     const tags=Object.values(thin.passives||{});
     const upgrades=thin.evolution?`<div class="feature">${badge({name:'Arcane Ward'},38)}
-        <span>${escape(thin.evolution.name)}<small>Klassenmerkmal · MATK +8 · Arkane MP-Kosten −8 %</small></span></div>`:'';
+        <span>${escape(thin.evolution.name)}<small>Klassenmerkmal · ${thin.evolution.id==='class.e.arcane'?'MATK +8 · Arkane MP-Kosten −8 %':escape(thin.evolution.description)}</small></span></div>`:'';
     return `<div class="growth">${heading('Eigenschaften',pc.freePoints?`<span class="pill" aria-live="polite">${icon('xp',14)} ${left} / ${pc.freePoints} frei</span>`:'')}
         <div class="attrs">${rows}</div>
         ${pc.freePoints?`<div class="row assign">${action('clearPoints',icon('reset',15)+' Zurück','link',disable(!spent()))}<small>${spent()?'Entwurf · keine Auffüllung':'Mit + einen Punkt erproben'}</small>${action('assign','Entwurf prüfen '+icon('arrow',15),'gold',disable(!spent()))}</div>`:''}</div>
@@ -202,6 +205,7 @@ function skillDetail(s,full=false){
         ${s.was?`<div class="lineage">${escape(s.was)}　→　${escape(s.name)}</div>`:''}
         ${full?`<hr>${s.attack?`<h4>Rohkraft je Treffer</h4><p>${escape(rawPowerText(s,state.effective,state.values))}</p>
           <small>Vor Übungsfaktor, Abwehr und weiteren Kampfeinflüssen.</small>`:''}
+          ${s.range?.area?'<p>Die Ringe stehen für eine Gruppe. '+(s.range.area==='target_band'?'Nur das gewählte Band zählt, nach der Bewegung.':'Die Betroffenen müssen in Kontakt mit der Figur sein.')+' Unbeteiligte bleiben verschont.</p>':''}
           <p>${escape(s.tags.join(' · '))}${s.aspects?.length?' · '+escape(s.aspects.join(' · ')):''}</p>
           <p>${s.cost?.amount?'Grundkosten '+s.cost.amount+' '+s.cost.resource.toUpperCase()+' · effektiv '+price(s)+'. ':''}
           ${s.prof>1?'P'+s.prof+' · Kostenfaktor −'+de((1-prof.cost)*100)+' % · '+(s.attack?'Kraft +'+powerUp:'Effektfaktor +'+Math.round((prof.effect-1)*100))+' %.':''}</p>
@@ -230,7 +234,7 @@ function skills(){
     ${!visibleSkills().length?'<small>Letzte Auswahl vor der Suche</small>':''}
     ${skillDetail(known,design===1&&!pin)}
     <div class="row actions skillActions">${action('trace','Wirkung & Verlauf '+icon('arrow',15),'link')}
-      ${action('pin',icon('swap')+(pin?'Lösen':'Vergleichen'),'outline',pressed(!!pin))}</div>
+      ${design!==1?action('pin',icon('swap')+(pin?'Lösen':'Vergleichen'),'outline',pressed(!!pin)):''}</div>
     ${pin?(pin===known?'<p class="guide">Zweite Kunst aus der Liste wählen.</p>':`<div class="versus">${sig('Gemerkte Kunst')}${skillDetail(pin)}</div>`):''}
     </div>`;
 }

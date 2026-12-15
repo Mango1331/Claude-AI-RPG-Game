@@ -1,3 +1,4 @@
+import {activeWard,glint} from './combat-aegis.js';
 // The tactical stage is a second input surface for the installed composer. No send
 // handler, target fallback, saved choice or combat simulation lives in this module.
 import {combatView,combatSkillInfo,preview} from '../model/combat_view.js';
@@ -189,6 +190,7 @@ export function renderCombat(container,api) {
     const prior=camera(container);
     container.replaceChildren(root);
     classes.forEach((s,i)=>root.querySelector(s)?.scrollTo(...offsets[i]));
+    if(activeWard(state))glint(root.querySelector('[data-avs-figure="pc"]'),api.motion);
     breathe(root,api);
     bridge(root,prior,api);
     if(focused) {

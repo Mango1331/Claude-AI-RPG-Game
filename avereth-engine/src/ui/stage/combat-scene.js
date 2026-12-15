@@ -1,3 +1,4 @@
+import {glint} from './combat-aegis.js';
 import {weaponAnchors,closeup} from './combat-contact.js';
 import {playRig,rigStart} from './rig.js';
 import {battleArt} from './combat-art.js';
@@ -165,6 +166,7 @@ export function createScene(host,api,result,score,variant) {
                 const pool=from.pools[change?.resource];
                 if(pool && Number.isFinite(change.after))pool.value=change.after;
             }
+            if(e.shimmer && from.hero)glint(from.face,api.motion);
             from.refresh();
         }
         for(const h of b.hits) {
@@ -244,9 +246,11 @@ export function createScene(host,api,result,score,variant) {
             const offset=reduced?0:a.facing*(lunge-knock)+(focus?.dx || 0);
             a.point={id:a.f.id,x:x+offset,y:feet-a.height*scale*.50+(focus?.dy || 0),feet,height:a.height,facing:a.facing};
             if(a.type==='mage' && !a.jointed)a.point.crystal={x:x+a.facing*a.height*.224,y:feet-a.height*.84};
-            a.node.style.transform=a.hud.style.transform=`translate3d(${x}px,${feet}px,0)`;
-            a.body.style.transform=`translate(${offset}px,${reduced?0:-bob+(focus?.dy || 0)}px)`;
+            const track=focus?.track || 0;
+            a.node.style.transform=a.hud.style.transform=`translate3d(${x+track}px,${feet}px,0)`;
+            a.body.style.transform=`translate(${offset-track}px,${reduced?0:-bob+(focus?.dy || 0)}px)`;
             a.node.style.zIndex=String(a===from?5:hit?4:a.defeated?1:2);
+            a.hud.style.opacity=String(focus?.opacity ?? 1);
             if(!a.jointed && !reduced && a.defeated) {
                 a.body.style.transform+=` rotate(${-a.facing*81*ease(fallProgress)}deg)`;
             }

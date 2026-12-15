@@ -358,3 +358,9 @@
 .ac-working{color:#e2ebe4;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:auto}
 .ac-working:empty{display:none}
 @container arena (width < 490px){.ac-working{display:none}}
+
+/* The actor carries this light only while its own public shield is confirmed. */
+@media (prefers-reduced-motion:no-preference) {
+    .avs-rig[data-aegis=moving] feFlood { animation:ac-aegis 2.45s ease-in-out infinite alternate }
+}
+@keyframes ac-aegis {from {flood-opacity:.10}to {flood-opacity:.29}}

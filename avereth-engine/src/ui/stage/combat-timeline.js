@@ -1,3 +1,4 @@
+import {survivingWard} from './combat-aegis.js';
 // A score is a view of already committed records. Keep its timebase independent
 // of recording, the ST reply, the active draft and the browser's frame rate.
 import {motionOf,recipeFor} from './combat-recipes.js';
@@ -63,6 +64,8 @@ export function combatResult(api) {
         const motion=motionOf(skill);
         return {...e,text:describe(e,name,item),...(motion ? {motion} : {})};
     });
+    const ward=survivingWard({...result,timeline},after);
+    if(ward)ward.shimmer=true;
     return {...result,cast,timeline};
 }
 

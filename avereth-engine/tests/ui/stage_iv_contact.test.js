@@ -4,14 +4,14 @@ import {weaponAnchors,closeup} from '../../src/ui/stage/combat-contact.js';
 
 test('Grip, point and release follow the live SVG matrix and stage origin',()=>{
     const rig={dataset:{weapon:'sword'},querySelector:selector=>selector.includes('arrow')?
-        {getScreenCTM:()=>({e:37,f:44})}:{getScreenCTM:()=>({a:0,b:1,c:-2,d:0,e:113,f:87})}};
+        {getScreenCTM:()=>({e:37,f:44,a:-2,b:.5})}:{getScreenCTM:()=>({a:0,b:1,c:-2,d:0,e:113,f:87})}};
     const face={querySelector:()=>rig};
     const box={x:13,y:7};
     const sword=weaponAnchors(face)(box);
     assert.deepEqual(sword.grip,{x:100,y:80});
     assert.deepEqual(sword.tip,{x:276,y:80});
     rig.dataset.weapon='bow';
-    assert.deepEqual(weaponAnchors(face)(box).launch,{x:24,y:37});
+    assert.deepEqual(weaponAnchors(face)(box).launch,{x:24,y:37,endX:-146,endY:79.5});
     assert.equal(weaponAnchors({querySelector:()=>null})(box),null);
 });
 

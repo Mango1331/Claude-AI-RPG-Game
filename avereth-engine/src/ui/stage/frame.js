@@ -276,7 +276,15 @@ export function installStage({context,composer,enabled,projection,content,record
     function safeRender(){frame=0;try{render();}catch(e){console.warn('[Avereth] Bühne',e);if(active)setActive(false);}}
     function schedule(){if(!frame)frame=requestAnimationFrame(safeRender);}
     function size(){
-        if(active)body.style.setProperty('--avs-foot',Math.ceil(by('form_sheld').getBoundingClientRect().height)+'px');
+        if(!active)return;
+        const height=Math.ceil(by('form_sheld').getBoundingClientRect().height)+'px';
+        if(height===body.style.getPropertyValue('--avs-foot'))return;
+        // The composer can grow *after* action selection, even after a
+        // new set of figures has already started its camera transition.
+        const area=by('avs-motion').querySelector('.ac-cinema') || scene;
+        const prior=camera(area);
+        body.style.setProperty('--avs-foot',height);
+        bridge(area,prior,{motion,pace},465);
     }
     const observer=new ResizeObserver(size);
     function jump(){

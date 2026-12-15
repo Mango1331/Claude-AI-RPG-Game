@@ -16,7 +16,8 @@ export function weaponAnchors(face) {
         const tipMatrix=blade?.getScreenCTM() || m;
         const tip={x:grip.x+x*tipMatrix.a+y*tipMatrix.c,y:grip.y+x*tipMatrix.b+y*tipMatrix.d};
         const arrow=nock?.getScreenCTM();
-        return {tip,grip,launch:arrow ? {x:arrow.e-box.x,y:arrow.f-box.y}:grip};
+        return {tip,grip,launch:arrow ? {x:arrow.e-box.x,y:arrow.f-box.y,
+            endX:arrow.e+85*arrow.a-box.x,endY:arrow.f+85*arrow.b-box.y}:grip};
     };
 }
 
@@ -24,15 +25,22 @@ export function weaponAnchors(face) {
 // Pull the active pair into the foreground. Their markers and coordinates
 // stay put. Anyone between them is still there but behind this contact.
 export function closeup(b,t,from,targets,shift) {
-    if(!from || from.type!=='skeleton' || from.f.weapon || b.recipe.fx!=='strike' ||
-        b.e.band!=='ENGAGED' || targets.length!==1 || targets[0].place.x!==from.place.x)return null;
+    if(!from || b.e.band!=='ENGAGED' || targets.length!==1 || targets[0].place.x!==from.place.x)return null;
+    const {fx}=b.recipe;
+    const bare=from.type==='skeleton' && !from.f.weapon && fx==='strike';
+    if(!bare && !['slash','quick','cut','razor','guarded','heavy','charge','thrust','lunge'].includes(fx))return null;
+    const gap=bare?.48:from.f.weapon==='spear'?1.04:fx==='lunge'?.89:from.f.weapon==='knife'?.67:.83;
     const target=targets[0],x=shift(from),y=shift(target);
     const u=Math.max(0,Math.min(1,t<b.contact ? t/b.contact : 1-(t-b.contact)/Math.min(795,b.duration-b.contact)));
     const amount=u*u*(3-2*u);
-    const delta=Math.sign(y-x)*Math.max(0,Math.abs(y-x)-from.height*.48)*amount;
+    const delta=Math.sign(y-x)*Math.max(0,Math.abs(y-x)-from.height*gap)*amount;
+    // Long empty stretches of the same slot (e.g. after two defeats)
+    // close symmetrically. A small remainder belongs to the actual reach.
+    const reach=Math.sign(delta)*Math.min(Math.abs(delta),from.height*(bare?.26:fx==='lunge'?.38:.22)*amount);
+    const focus=(delta-reach)/2;
     return a=>{
-        if(a===from)return {dx:delta*.78,dy:amount*a.height*.038,opacity:1};
-        if(a===target)return {dx:-delta*.22,dy:0,opacity:1};
+        if(a===from)return {dx:focus+reach,track:focus,dy:amount*a.height*(bare?.038:0),opacity:1};
+        if(a===target)return {dx:-focus,track:-focus,dy:0,opacity:1};
         if((shift(a)-x)*(shift(a)-y)<0)return {dx:0,dy:-a.height*.15*amount,opacity:1-.73*amount};
         return null;
     };

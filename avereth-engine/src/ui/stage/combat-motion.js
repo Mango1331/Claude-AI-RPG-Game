@@ -22,12 +22,13 @@ export function playResult(overlay,api) {
 }
 
 // Also used by the offline gallery on already projected, visible receipts.
-export function playSequence(overlay,api,result){
+export function playSequence(overlay,api,result,arrange){
     const entries=result?.timeline;
     let cancelled=false,done=false,frame=0;
     const complete=()=>queueMicrotask(()=>{if(!cancelled)api.onBattleEnd?.();});
     if(!entries?.length){complete();return ()=>{cancelled=true;};}
     const score=battleScore(result);
+    arrange?.(score);
     const variant=['flash','clear','actor'].includes(api.battle)?api.battle:'actor';
     const root=document.createElement('div');
     root.className='avs-combat ac-results';

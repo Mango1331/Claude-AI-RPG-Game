@@ -12353,7 +12353,8 @@
     "ENT-77",
     "QUEST-12",
     "WELT-24",
-    "ENT-156"
+    "ENT-156",
+    "WELT-33"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -12401,11 +12402,15 @@
     [
      "Heldenatelier · Konsolidierung und Chronik",
      "recherche/AVERETH_WERKSTATT_CHARAKTER/SAGA.md"
+    ],
+    [
+     "Phase 3B · Heimkehr und Werdegang",
+     "recherche/AVERETH_WELTERWEITERUNG_PHASE_3B/01_HEIMKEHR.md"
     ]
    ],
    "nutzen": "Erlebte Ereignisse, offene Handlungsstränge, Zusagen und Ziele leichter wiederfinden; aus den bestehenden Records ableiten, keine zweite Zustandsquelle.",
    "quellen_d": "K11",
-   "beobachtung": "Forschung G: Journal als Lebensbilanz: Taten, gefundene Anker, Lehrer, Unikate (G-29), ohne Zähler. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Der Werdegang verbindet belegte Aufstiege, Lernereignisse und Klassenwahl mit Figur, Technik oder Fund. Die Trophäe führt zurück zum Gegenstand. Heldenatelier · Chronikprobe vom 15.12.2026 ohne Produktänderung. Der interaktive Werdegang verbindet bebilderte Kapitel, Höhepunkte, Klassenweg und persönliche Sterne mit dem aktiven Verlauf. Eine synthetische Saga verdichtet 2.000 Züge auf 40 Stationen. Verkaufte Stücke können in dieser Probe Erinnerungen ohne Besitz bleiben."
+   "beobachtung": "Forschung G: Journal als Lebensbilanz: Taten, gefundene Anker, Lehrer, Unikate (G-29), ohne Zähler. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Der Werdegang verbindet belegte Aufstiege, Lernereignisse und Klassenwahl mit Figur, Technik oder Fund. Die Trophäe führt zurück zum Gegenstand. Heldenatelier · Chronikprobe vom 15.12.2026 ohne Produktänderung. Der interaktive Werdegang verbindet bebilderte Kapitel, Höhepunkte, Klassenweg und persönliche Sterne mit dem aktiven Verlauf. Eine synthetische Saga verdichtet 2.000 Züge auf 40 Stationen. Verkaufte Stücke können in dieser Probe Erinnerungen ohne Besitz bleiben. Phase 3B erprobt freiwillige Erinnerungen am bekannten, für das Ereignis belegten Ort. Bei einem geänderten Verlauf zählt die aktive Fassung. Der Kartentisch verwendet erfundene Beispiele."
   },
   {
    "id": "UI-I3",
@@ -16351,8 +16356,8 @@
     "hinweis": "ENT-478 bestimmt die Ebenen, ENT-479 die Geografie. ENT-480 bestätigt beide Kontinentansichten. Der spätere Ansichtswechsel und die Ausstattung der Städte sind noch nicht im Produkt umgesetzt. ENT-482 nimmt die sieben Kartenpaare der Ebene 2 an. ENT-483 ergänzt die Leitlinien für den Atlas und lokale Abenteuer."
    },
    "besitzstand": "",
-   "rest": "Angenommene Geografie später im Spiel abbilden. Für den Atlas Zoom im Blatt und ausblendbare Legende vorsehen. Stadt- und Umlandgestaltung an Ashbridge erproben, Spielangebot gesondert klären.",
-   "beobachtung": "Der hierarchische Atlas der dritten Bühne zeigt bereits bekannte Orte. Häuser und Landformen darin sind Illustrationen.",
+   "rest": "Angenommene Geografie später im Spiel abbilden. Für den Atlas Zoom im Blatt und ausblendbare Legende vorsehen. Stadt- und Gebietsblätter aus Phase 3B gemeinsam sichten. Umfang und tatsächliches Spielangebot gesondert klären.",
+   "beobachtung": "Der hierarchische Atlas der dritten Bühne zeigt bereits bekannte Orte. Häuser und Landformen darin sind Illustrationen. Die Forschung 3B vergleicht Vorbereitungstiefen in sieben Gebieten, eine Rückkehr nach Jahren, erworbene Fährten und eine freiwillige Textvorlage für bekannte Ziele. Kein Reiseauslöser und keine Übernahme ins Produkt.",
    "bedingung": "",
    "leitplanke": "Keine neuen Ziele oder Handelsangebote allein aus einer Kartenzeichnung ableiten.",
    "einwaende": [],
@@ -16369,7 +16374,8 @@
     "ENT-479",
     "ENT-480",
     "ENT-482",
-    "ENT-483"
+    "ENT-483",
+    "UI-I2"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -16402,6 +16408,18 @@
     [
      "Welterweiterung Phase 2 · Abnahme und Ergänzungen",
      "recherche/AVERETH_WELTERWEITERUNG_PHASE_2/README.md"
+    ],
+    [
+     "Ebene 3 · Ashbridge und Umland",
+     "recherche/AVERETH_WELTERWEITERUNG_PHASE_3/README.md"
+    ],
+    [
+     "Phase 3B · Verteilung der Entwürfe",
+     "recherche/AVERETH_WELTERWEITERUNG_PHASE_3B/06_INDEX.md"
+    ],
+    [
+     "Phase 3B · Heimkehr und Werdegang",
+     "recherche/AVERETH_WELTERWEITERUNG_PHASE_3B/01_HEIMKEHR.md"
     ]
    ]
   },

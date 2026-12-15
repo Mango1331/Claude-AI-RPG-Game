@@ -1,5 +1,7 @@
 // A score is a view of already committed records. Keep its timebase independent
 // of recording, the ST reply, the active draft and the browser's frame rate.
+import {motionOf,recipeFor} from './combat-recipes.js';
+import {skillOf} from '../../content.js';
 import {resultView} from '../model/combat_view.js';
 import {knownHandle} from '../model/visibility.js';
 import {bandRank} from '../model/combat_line.js';
@@ -24,8 +26,9 @@ function describe(e,name,item) {
     if(e.kind==='hit') {
         const hp=Number.isFinite(e.before) && Number.isFinite(e.after)?' · HP '+e.before+' → '+e.after:'';
         const amount=Number.isFinite(e.damage)?' · '+e.damage+' Schaden':'';
+        const critical=e.critical?' · Kritisch':'';
         const barrier=e.absorbed?' · '+e.absorbed+' absorbiert':'';
-        return name(e.target)+amount+barrier+hp+(e.dead?' · tot':e.defeated?' · besiegt':'');
+        return name(e.target)+amount+critical+barrier+hp+(e.dead?' · tot':e.defeated?' · besiegt':'');
     }
     const label=e.escaped?'entkommen':e.skillName || (e.item && item(e.item)) || actionNames[e.kind] || 'Aktion';
     return prefix+[label,e.target && name(e.target),e.band,
@@ -52,47 +55,63 @@ export function combatResult(api) {
         return portrait(state,api.chat || [],{...f,label:name(f.id),kind:pc?'pc':actor?.kind==='creature'?'monster':'npc',
             role:pc?actor?.sheet?.class:null},api.content);
     });
-    return {...result,cast,timeline:result.timeline.map(e=>({...e,text:describe(e,name,item)}))};
+    const timeline=result.timeline.map(e=>{
+        // An observed action may use a catalogue definition. Only Alaric's
+        // executed technique may consult his own campaign definitions.
+        const skill=e.skill && !e.item && api.content?.skills && ['attack','skill'].includes(e.kind)
+            ? skillOf(api.content,e.skill,e.actor==='pc' ? before || state : null) : null;
+        const motion=motionOf(skill);
+        return {...e,text:describe(e,name,item),...(motion ? {motion} : {})};
+    });
+    return {...result,cast,timeline};
 }
 
 // The engine's strikes for one cast share an impact instant. A nominal aim
 // alone is never a hit. Alerted late arrivals stay where the receipt put them.
 export function battleScore(result) {
     const {timeline}=result,score=[];
+    const actors=new Map((result.cast || []).map(f=>[f.id,f]));
+    function emit(e,hits=[],enter=[],strike=0,count=1) {
+        const recipe=recipeFor(e,actors.get(e.actor),hits,strike,count);
+        const {contact,duration}=recipe;
+        // Keep the original coarse poses available to the fallback renderer.
+        let pose='guard';
+        if (e.kind==='path') pose=e.via!=null || recipe.pose==='run' ? 'run' : 'walk';
+        if (e.kind==='end') pose=recipe.pose;
+        if (e.kind==='attack') pose=recipe.fx==='wave' ? 'wave' :
+            ['spark','bolt','flame'].includes(recipe.fx) ? 'cast' : 'attack';
+        score.push({e,enter,hits,pose,recipe,duration,contact});
+    }
     for(let i=0;i<timeline.length;i++) {
         const e=timeline[i],hits=[],enter=[];
-        let pose='guard',duration=1130,contact=570;
         if(e.kind==='enter') {
             enter.push(e);
             while(timeline[i+1]?.kind==='enter')enter.push(timeline[++i]);
-            duration=1070;
-        }else if(e.kind==='path') {
+        } else if(e.kind==='path') {
             const next=timeline[i+1];
-            if(next?.actor===e.actor && ['sprint','move'].includes(next.kind))i++;
-            pose=e.via!=null?'run':'walk';
-            duration=e.via!=null?1450:940;
-        }else if(e.kind==='end') {
-            pose=summary(e)==='Sieg'?'victory':'idle';
-            duration=1350;
-        }else if(e.kind==='attack') {
+            // A movement skill emits a path AND its skill record. Treat them
+            // as one action, keeping the booked resource change at contact.
+            // Never merge an independent step, pursuit or post-attack retreat.
+            if(next?.actor===e.actor && e.when!=='chase' && e.when!=='after' &&
+                (e.step===next.kind || e.step===undefined && ['sprint','move'].includes(next.kind)) &&
+                ['sprint','move','skill','flee'].includes(next.kind)) {
+                i++;
+                const text=next.skillName ? [next.text,e.text].filter(Boolean).join(' · ') : e.text;
+                emit({...next,...e,text});
+                continue;
+            }
+        } else if(e.kind==='attack') {
             while(timeline[i+1]?.kind==='hit' && timeline[i+1].actor===e.actor)hits.push(timeline[++i]);
-            pose=e.skill==='mage.arcane_wave'?'wave':e.skill?.startsWith('mage.')?'cast':'attack';
-            contact=pose==='wave'?1250:pose==='cast'?1170:595;
-            // Multi-hit skills book successive HP values for one victim. An
-            // area spell instead hits distinct victims together. Never replay
-            // costs or fill omitted strikes after the victim has fallen.
             if(hits.length>1 && hits.every(h=>h.target===hits[0].target)) {
                 for(const [index,hit] of hits.entries()) {
                     const event=index?{...e,cost:null,ammo:null,restore:null,
                         text:(e.skillName || 'Angriff')+' · Treffer '+(index+1)+'/'+hits.length}:e;
-                    score.push({e:event,enter,hits:[hit],pose,contact,
-                        duration:contact+(hit.defeated?1780:index===hits.length-1?1050:565)});
+                    emit(event,[hit],[],index,hits.length);
                 }
                 continue;
             }
-            duration=contact+(hits.some(h=>h.defeated)?1780:1050);
         }
-        score.push({e,enter,hits,pose,duration,contact});
+        emit(e,hits,enter);
     }
     return score;
 }

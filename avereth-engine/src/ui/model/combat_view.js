@@ -139,6 +139,7 @@ export function resultView(state,revision,{events=[],opened=null,previousRevisio
         const walk=(path,when)=>{
             if(!Number.isFinite(path?.from) || !Number.isFinite(path.to) || !seen(path.actor))return;
             add('path',{...actor,actor:path.actor||r.actor,from:path.from,to:path.to,via:path.via??null,when,
+                step:path===r ? r.kind : null,
                 focus:seen(path.focus)?path.focus??null:null});
         };
         walk(r.move || r,'before');
@@ -146,7 +147,7 @@ export function resultView(state,revision,{events=[],opened=null,previousRevisio
             cost:r.cost??null,ammo:r.ammo??null,restore:r.restore??null,item:r.item??null,used_up:r.used_up??null,
             escaped:!!r.escaped,opening:!!r.opening});
         for(const hit of r.strikes||[]) if(seen(hit.target)) add('hit',{...actor,target:hit.target,before:hit.hp_before,after:hit.hp_after,
-            damage:hit.final??null,absorbed:hit.absorbed??0,defeated:!!hit.defeated,dead:!!hit.defeated && deaths.has(hit.target)});
+            damage:hit.final??null,absorbed:hit.absorbed??0,critical:hit.crit?.ambush===true,defeated:!!hit.defeated,dead:!!hit.defeated && deaths.has(hit.target)});
         walk(r.displacement,'chase');
         walk(r.after_move,'after');
     }

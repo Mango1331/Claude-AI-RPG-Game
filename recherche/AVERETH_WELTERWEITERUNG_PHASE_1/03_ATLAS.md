@@ -44,3 +44,15 @@ Die [angenommene Architektur, besonders §§13.3 und 14](../AVERETH_ARCHITEKTUR_
 | ENT-197/205 und unbestimmte Ränder | ENT-479 legt die Unabhängigkeit beider Randgebiete fest. Die örtliche Ausgestaltung bleibt offen. |
 
 **Konsequenz für das jetzige Bild.** Ein Kontinent, ein gemeinsamer Küstenverlauf, eindeutige Länderflächen, fünf feste Bezugspunkte, durchlaufende Gewässer. Nur öffentliche Inhalte sind gezeichnet. Die Schichten der SVG dienen der Bildbearbeitung. Sie sind keine weiteren Atlasblätter und enthalten keine ausgeblendeten Spielorte. Das Spiel darf später lokal frei erzählen, auch wo der Kontinent vollständig gezeichnet ist.
+
+## Zukunftsidee: Reise-Navigation und animierte Minimap (15.12.2026)
+
+Nutzer-GPT-Diskussion, ausdrücklich zurückgestellt bis nach der Atlas-Abnahme und Anbindung an die bestehende Reisearchitektur. Kein Bestandteil des laufenden Atlas-Auftrags.
+
+- Wegplaner: ein bekanntes Ziel im Atlas auswählen und eine mögliche Route über bekannte Wege anzeigen.
+- Ungefähre Reise- und Restreisezeit anhand der später verfügbaren Reisegrundlagen (Entfernung, Fortbewegungsart, Gelände und bekannte Bedingungen); keine garantierte Ankunftszeit.
+- Während der Reiseanimation eine kleine Navigationskarte in einer Ecke der Spielbühne anzeigen, ähnlich einem Auto-Navigationssystem: Route, aktuelle Position, Ziel und geschätzte Restzeit. Der Positionsmarker bewegt sich entsprechend dem tatsächlich belegten Reisefortschritt.
+- Begegnungen, Kämpfe, Rast und Umwege können die Animation unterbrechen und die Schätzung verändern. Bekannte Eskorten- und Lieferquest-Routen können hervorgehoben werden.
+- Langfristig können bekannte Auswirkungen regionaler oder globaler Welt-PULSE-Ereignisse (z. B. Gefahren, gesperrte Wege, Kriege; WELT-34) in die Orientierung einfließen.
+
+Die Engine bleibt maßgeblich für tatsächliche Reise, Zeit und Ankunft. Die Animation erzeugt keinen eigenen Fortschritt. Keine erfundenen exakten Positionen oder Reisezeiten, keine Pflichtzwischenstopps, keine neue Zugangsvalidierung und keine zusätzlichen Modellaufrufe allein für die Anzeige. Der bestehende geografische Maßstab ist noch keine mechanische Reisezeitgrundlage. Technische Ausgestaltung und etwaige neue Reisemechanik bedürfen einer späteren Entscheidung.

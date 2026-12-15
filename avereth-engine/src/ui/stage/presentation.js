@@ -1,0 +1,66 @@
+// The only entry points are a real player turn, its committed input and the
+// host's world-job callback. Reading a chat or restoring a tab starts no film.
+export function presentation(host, modules, sound) {
+    let owner=null, ctrl=null;
+    function cancel(){
+        const previous=ctrl;
+        owner=ctrl=null;
+        try{previous?.cancel();}finally{host.replaceChildren();}
+    }
+    function start(chat,index){
+        cancel();
+        if(index<0 || !chat[index]?.is_user)return;
+        owner={chat,index,message:chat[index]};
+    }
+    function current(chat){
+        return owner && chat===owner.chat && chat[owner.index]===owner.message &&
+            !chat.slice(owner.index+1).some(row=>row.is_user);
+    }
+    function commit(receipt){
+        if(!current(receipt.chat) || receipt.index!==owner.index)return;
+        if(!receipt.narrated){cancel();return;}
+        owner.receipt=receipt;
+    }
+    function end(chat,index,row){
+        if(!current(chat) || index<=owner.index || !owner.receipt)return;
+        if(row?.extraction?.status!=='applied'){cancel();return;}
+        owner.reply={index,message:chat[index],events:row.events || []};
+    }
+    function draw(api,phase){
+        if(!owner)return;
+        const {chat,state}=api;
+        const {reply,receipt}=owner;
+        if(!current(chat) || reply && chat[reply.index]!==reply.message || api.motion==='off')return cancel();
+        if(owner.done)return;
+        if(reply){
+            if(!ctrl)return cancel();
+            owner.done=true;
+            ctrl.finish({...api,events:reply.events});
+            return;
+        }
+        // Losing the host job before a verified answer must not turn a walk
+        // into an arrival. Ordinary reads and old records cannot resume it.
+        if(!phase)return cancel();
+        const {voyage,interlude}=modules;
+        if(!interlude || !voyage)return;
+        if(!ctrl || owner.played!==receipt){
+            ctrl?.cancel();ctrl=null;host.replaceChildren();
+            const lock=owner;
+            const onDone=()=>{if(owner===lock)cancel();};
+            const before=receipt?.before || state;
+            const view={...api,phase,before,selection:receipt?.selection,
+                events:receipt?.events || [],sfx:sound.scope(),onDone};
+            const plan=receipt && voyage.voyagePlan({...view,state:before},view.selection);
+            const el=host.ownerDocument.createElement('div');
+            el.className='avs-passage';el.dataset.travel=String(!!plan);
+            host.append(el);
+            owner.played=receipt;
+            ctrl=plan?voyage.playVoyage(el,{...view,state:before,plan}):
+                interlude.playInterlude(el,{...view,state:receipt?.after || state});
+        }else if(owner.phase!==phase)ctrl.update(phase);
+        if(owner)owner.phase=phase;
+    }
+    return {start,cancel,commit,end,update(api,phase){
+        try{draw(api,phase);}catch(e){cancel();console.warn('[Avereth] Zwischenszene',e);}
+    }};
+}

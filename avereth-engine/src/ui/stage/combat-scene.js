@@ -14,6 +14,7 @@ function add(host,tag,cls,text) {
 }
 function actor(host,f,api,variant) {
     const node=add(host,'div','ac-unit');
+    node.dataset.continuity=f.id;
     node.dataset.team=f.id==='pc'?'pc':f.side==='hostile'?'enemy':'ally';
     // Keep numbers, HP and names above even the brightest part of a hit.
     const hud=add(host,'div','ac-heads');
@@ -27,18 +28,18 @@ function actor(host,f,api,variant) {
     face.innerHTML=html;
     if(foot)face.style.translate='0 '+(100*foot)+'%';
     face.setAttribute('aria-hidden','true');
-    const grip=jointed && type==='mage' && face.querySelector('[data-joint=hand]');
+    const grip=jointed && face.querySelector('[data-joint=crystal]');
     const floor=add(node,'span','ac-mark');
     const number=add(hud,'span','ac-number');
     const badge=add(hud,'span','ac-location');
     const hero=f.id==='pc';
     let animations=[],began=0;
     function stop(){for(const a of animations)a.cancel();animations=[];}
-    function play(move,t,duration) {
+    function play(move,t,duration,recipe) {
         stop();
         if(!jointed || api.motion!=='full')return;
         began=t;
-        animations=playRig(face,move,duration);
+        animations=playRig(face,move,duration,recipe);
         // All animation systems, including joints and canvas effects, sample the same
         // clock. A speed change midway through a spell must not move its impact.
         for(const a of animations)a.pause();
@@ -85,15 +86,17 @@ export function createScene(host,api,result,score,variant) {
         canvas.height=Math.round(height*ratio);
         context?.setTransform(ratio,0,0,ratio,0,0);
         const row=width*slots.step;
-        // A 3-person melee on a short stage can fill the width almost exactly.
-        // Reserve half a nameplate at either edge as the camera follows the cast.
-        const labelWidth=Math.max(54,Math.min(186,(width-8)/(slots.span+1)-6,row-7));
-        zoom=slots.span?Math.min(1,(width-labelWidth-10)/(slots.span*row)):1;
+        // Reserve room for tails, capes and the lifted crystal. At close
+        // range the staff must have a clear flight path in front of it.
+        const margin=actors.length===2?Math.min(width*.205,Math.max(108,height*.42)):
+            Math.min(width*.127,Math.max(66,height*.31));
+        zoom=slots.span?Math.min(1,(width-2*margin)/(slots.span*row)):1;
         const space=row*zoom;
-        const maxHeight=Math.max(50,Math.min(height*.58,(height*.84-82)/1.15,432));
-        const normal=Math.min(maxHeight,Math.max(65,space*1.25));
+        const labelWidth=Math.max(54,Math.min(186,space-6,margin*2-6));
+        const maxHeight=Math.max(50,Math.min(height*.545,(height*.84-82)/1.15,432));
+        const normal=Math.min(maxHeight,Math.max(65,actors.length===2?width*.32:space*1.52));
         for(const a of actors) {
-            a.height=Math.min(maxHeight,normal*(a.type==='warden'?1.14:a.type==='wolf'?1.02:1));
+            a.height=Math.min(maxHeight,normal*(['warden','queen','chief','lord','shaman'].includes(a.type)?1.17:a.type==='wolf'?.95:1));
             a.node.style.setProperty('--ac-unit',a.height+'px');
             a.hud.style.setProperty('--ac-unit',a.height+'px');
             a.hud.style.setProperty('--ac-name',labelWidth+'px');
@@ -122,10 +125,10 @@ export function createScene(host,api,result,score,variant) {
         const foe=a.f.side==='hostile'?pc:actors.find(b=>b.f.side==='hostile' && b.arrived);
         face(a,foe?world(foe)-world(a):a.facing);
     }
-    let from,targets,path,impact=false,fall=false,step=0,crystal=null;
+    let from,targets,path,release=false,impact=false,fall=false,step=0,crystal=null;
     function begin(b,clock) {
         const {e,pose}=b;
-        impact=false;fall=false;step=0;crystal=null;
+        impact=false;release=false;fall=false;step=0;crystal=null;
         from=units.get(e.actor);
         path=slots.trips.get(b);
         targets=b.hits.map(h=>units.get(h.target)).filter(Boolean);
@@ -140,13 +143,11 @@ export function createScene(host,api,result,score,variant) {
             const a=units.get(entry.actor);
             if(a){a.arrived=true;a.node.hidden=a.hud.hidden=false;}
         }
-        const sound=pose==='wave'?'wave':pose==='cast'?'cast':pose==='attack'?'strike':
-            pose==='run'?'sprint':pose==='walk'?'step':null;
-        if(sound)api.sfx?.(sound,{gain:.72});
+        if(b.recipe.charge)api.sfx?.(b.recipe.charge,{gain:.64});
         if(from) {
             if(path)face(from,slots.at(path.at(-1))-slots.at(path[0]));
             else if(targets[0])face(from,world(targets[0])-world(from));
-            if(!from.defeated)from.play(pose,clock,e.kind==='attack'?pose==='attack'?1100:b.contact:b.duration);
+            if(!from.defeated)from.play(b.recipe.pose,clock,b.duration,b.recipe);
             if(e.kind==='turn_hostile')from.node.dataset.team=from.hud.dataset.team='enemy';
         }
         if(e.kind==='end' && pc && !pc.defeated)pc.play(pose,clock,b.duration);
@@ -154,7 +155,7 @@ export function createScene(host,api,result,score,variant) {
     }
     function strike(b,clock) {
         impact=true;
-        if(b.hits.length)api.sfx?.(b.hits.some(h=>h.absorbed)?'absorb':'hit');
+        if(b.recipe.impact)api.sfx?.(b.recipe.impact);
         const {e}=b;
         if(from) {
             for(const change of [e.cost,e.restore]) {
@@ -172,11 +173,13 @@ export function createScene(host,api,result,score,variant) {
             a.number.textContent=value==null?'':value===0?'0':'−'+value;
             if(h.absorbed)add(a.number,'small','ac-block',h.absorbed+' absorbiert');
             if(a.pools.hp && Number.isFinite(h.after))a.pools.hp.value=h.after;
-            a.refresh();a.play('hit',clock,620);
+            a.refresh();a.play(h.absorbed && !lost?'block':h.critical?'stagger':'hit',clock,h.defeated?640:875);
+            if(h.critical)add(a.number,'small','ac-block','Kritisch');
         }
     }
     function down(b,clock) {
         fall=true;
+        if(b.hits.some(h=>h.defeated))api.sfx?.('fall',{gain:.55});
         for(const h of b.hits) {
             const a=units.get(h.target);
             if(!a || !h.defeated)continue;
@@ -184,17 +187,23 @@ export function createScene(host,api,result,score,variant) {
             a.node.classList.add('ac-fallen');
             a.hud.classList.add('ac-fallen');
             a.badge.textContent=h.dead?'Tot':'Besiegt';
-            a.play('death',clock,1010);
+            a.play('death',clock,1410);
         }
     }
     function draw(b,t,clock) {
         const progress=clamp(t/b.duration);
         const {e}=b;
         const contact=b.contact;
+        if(!release && t>=b.recipe.windup){
+            if(b.recipe.sound)api.sfx?.(b.recipe.sound,{gain:.78,pan:from?world(from)-.5:0});
+            release=true;
+        }
         if(!impact && t>=contact)strike(b,clock);
         if(impact && !fall && t>=contact+430)down(b,clock);
         if(path && from) {
-            const n=clamp((progress-.03)/.90)*(path.length-1);
+            const cycle=b.recipe.pose==='blink'?Number(t>=b.recipe.windup+.5*(contact-b.recipe.windup)):
+                b.recipe.pose==='dodge'?ease(clamp((t-b.recipe.windup*.5)/contact)):clamp((progress-.03)/.90);
+            const n=cycle*(path.length-1);
             const i=Math.min(Math.floor(n),path.length-2);
             const frac=path.length>2?n-i:ease(n-i);
             from.x=blend(world(from,path[i]),world(from,path[i+1]),reduced?Math.round(frac):frac);
@@ -207,7 +216,13 @@ export function createScene(host,api,result,score,variant) {
         // Pan the ground together with the whole cast. Relative distances and
         // left/right orientation are preserved through every waypoint.
         const camera=xs.length ? .5-(Math.min(...xs)+Math.max(...xs))*.5 : 0;
-        const shift=a=>(a.x+camera)*width;
+        // Compress empty distance for two opponents. They share the same
+        // camera throughout the approach, including a mage casting in melee.
+        const spread=shown.length===2?Math.abs(xs[0]-xs[1]):0;
+        const closest=slots.step*zoom;
+        const near=spread && spread>=closest && closest<.395 && slots.span>1 ?
+            blend(.395,closest*slots.span,clamp((spread/closest-1)/(slots.span-1))) : spread;
+        const shift=a=>(.5+(a.x+camera-.5)*(spread?near/spread:1))*width;
         stage.style.setProperty('--ac-pan',camera*width+'px');
         for(const a of shown) {
             const scale=a.type==='wolf' ? .7 : 1;
@@ -215,13 +230,13 @@ export function createScene(host,api,result,score,variant) {
             const x=shift(a);
             const p=clamp((t-contact)/510);
             const hit=impact && targets.includes(a);
-            const fallProgress=a.defeated?(hit?clamp((t-contact-430)/1010):1):0;
-            const strikePose=a===from && e.kind==='attack' && b.pose==='attack';
-            const lunge=strikePose && targets.length?Math.min(width*.064,Math.abs(shift(targets[0])-x)*.28)*Math.sin(Math.PI*clamp(t/(contact*1.86))):0;
+            const fallProgress=a.defeated?(hit?clamp((t-contact-430)/1410):1):0;
+            const strikePose=a===from && e.kind==='attack' && !b.recipe.projectile;
+            const lunge=strikePose && targets.length?Math.min(width*(b.recipe.pose==='lunge'?.11:.056),Math.abs(shift(targets[0])-x)*.28)*Math.sin(Math.PI*clamp(t/(contact*1.86))):0;
             const knock=hit?Math.sin(p*Math.PI)*a.height*.079:0;
             const bob=path && a===from && !a.jointed?Math.abs(Math.sin(progress*(path.length>2?6:3)*Math.PI))*a.height*.036:0;
             const offset=reduced?0:a.facing*(lunge-knock);
-            a.point={x:x+offset,y:feet-a.height*scale*.50,feet,height:a.height,facing:a.facing};
+            a.point={id:a.f.id,x:x+offset,y:feet-a.height*scale*.50,feet,height:a.height,facing:a.facing};
             if(a.type==='mage' && !a.jointed)a.point.crystal={x:x+a.facing*a.height*.224,y:feet-a.height*.84};
             a.node.style.transform=a.hud.style.transform=`translate3d(${x}px,${feet}px,0)`;
             a.body.style.transform=`translate(${offset}px,${reduced?0:-bob}px)`;
@@ -230,7 +245,9 @@ export function createScene(host,api,result,score,variant) {
                 a.body.style.transform+=` rotate(${-a.facing*81*ease(fallProgress)}deg)`;
             }
             a.body.style.opacity=String(1-.66*fallProgress);
-            if(e.kind==='enter' && b.enter.some(en=>en.actor===a.f.id))a.node.style.opacity=a.hud.style.opacity=String(reduced?1:clamp(progress*3));
+            if(path && a===from && b.recipe.pose==='blink' && !reduced)
+                a.body.style.opacity=String(1-clamp(Math.sin(Math.PI*clamp((t-b.recipe.windup)/(contact-b.recipe.windup)))*1.6));
+            if(e.kind==='enter' && !api.framing?.has(a.f.id) && b.enter.some(en=>en.actor===a.f.id))a.node.style.opacity=a.hud.style.opacity=String(reduced?1:clamp(progress*3));
             if(e.escaped && a===from)a.node.style.opacity=a.hud.style.opacity=String(reduced?0:1-clamp((progress-.4)*2));
             if(hit && !reduced) {
                 const life=clamp((t-contact)/1380);
@@ -242,20 +259,31 @@ export function createScene(host,api,result,score,variant) {
         }
         if(!reduced && context) {
             context.clearRect(0,0,width,height);
-            // In the mage rig the crystal is 77 local units above the grip.
-            // Follow it throughout wind-up. Once launched the spell flies free.
-            if(from?.grip && e.kind==='attack' && b.pose!=='attack' && t<contact) {
-                if(!crystal || t<contact*.55) {
+            // Follow the moving focus until launch. Keep the point in local
+            // stage coordinates after the hand starts to lower.
+            if(from?.grip && b.recipe.projectile) {
+                if(!crystal || t<b.recipe.windup || !crystal.fixed) {
+                    const fixed=t>=b.recipe.windup;
+                    // Sample the exact release pose even on a slow frame or at 3×.
+                    if(fixed)from.sync(clock-t+b.recipe.windup);
                     const matrix=from.grip.getScreenCTM();
-                    if(matrix) {
-                        const tip=new DOMPoint(0,-77).matrixTransform(matrix);
+                    if(matrix){
                         const box=stage.getBoundingClientRect();
-                        crystal={x:tip.x-box.x,y:tip.y-box.y};
+                        crystal={x:matrix.e-box.x,y:matrix.f-box.y,fixed};
                     }
+                    if(fixed)from.sync(clock);
                 }
                 from.point.crystal=crystal;
             }
-            paintBattle(context,b,t,from?.point,targets.map(a=>a.point).filter(Boolean),variant);
+            if(from && !from.grip && (e.kind==='attack' || e.kind==='skill')){
+                const hand=from.face.querySelector('[data-joint=hand]')?.getScreenCTM();
+                if(hand){
+                    const box=stage.getBoundingClientRect();
+                    const len={sword:88,knife:51,axe:73,spear:104,club:63}[from.f.weapon] || 0;
+                    from.point.tip={x:hand.e-len*hand.c-box.x,y:hand.f-len*hand.d-box.y};
+                }
+            }
+            paintBattle(context,b,t,from?.point,targets.map(a=>a.point).filter(Boolean),variant,shown.filter(a=>!a.defeated || targets.includes(a)).map(a=>a.point));
         }
     }
     return {begin,draw,remove:()=>{observer.disconnect();for(const a of actors)a.stop();stage.remove();}};

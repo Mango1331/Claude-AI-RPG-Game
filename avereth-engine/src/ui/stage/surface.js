@@ -1,3 +1,6 @@
+import { battleArt } from './combat-art.js';
+import { portrait } from './portraits.js';
+import { breathe } from './continuity.js';
 import { esc } from '../view/components.js';
 import { peopleModel } from '../model/people.js';
 import { bindPeople, localActions } from './encounters.js';
@@ -30,13 +33,20 @@ export function tableau(host,api,m){
     const s=api.state;
     const people=peopleModel(s,api.content).filter(p=>!p.dead && s.entities[p.id].status!=='expired')
         .sort((a,b)=>Number(b.hostile)-Number(a.hostile));
+    function standing(a){
+        const f=portrait(s,api.chat,a,api.content);
+        const {html,jointed}=battleArt(f);
+        const face=jointed && a.kind!=='pc'?' data-flip':'';
+        return `<span data-continuity="${esc(a.id)}"${face}>${html}</span>`;
+    }
     const actors=[{id:'pc',label:m.name,kind:'pc',role:m.cls},...people.slice(0,4)];
-    host.innerHTML=`<div class="avs-troupe">${actors.map((a,i)=>`<button data-actor="${i}" ${!i && m.dead?'class="avs-fallen"':''}><span>${api.art(a)}</span><strong>${esc(a.label)}${a.role && String(a.label).toLowerCase()!==String(a.role).toLowerCase()?`<small>${esc(a.role)}</small>`:''}</strong></button>`).join('')}</div>
+    host.innerHTML=`<div class="avs-troupe">${actors.map((a,i)=>`<button data-actor="${i}" ${!i && m.dead?'class="avs-fallen"':''}>${standing(a)}<strong>${esc(a.label)}${a.role && String(a.label).toLowerCase()!==String(a.role).toLowerCase()?`<small>${esc(a.role)}</small>`:''}</strong></button>`).join('')}</div>
         <div class="avs-interact" role="group" hidden></div><div class="avs-doors"></div>
         <div class="avs-context">${m.dead?'<strong>Gefallen · Verlauf in ST prüfen</strong>':''}
         ${people.length?`<button data-avs-open="people">Anwesend · ${people.length}</button>`:''}
         <button data-avs-open="party">Gruppe</button><button data-avs-open="growth">Entwicklung</button>
         <button data-avs-rest>Rasten</button></div>`;
+    breathe(host,api);
     if(!m.dead)localActions(host,api,people);
     host.querySelector('[data-avs-rest]').onclick=()=>api.hub('rest');
     return bindPeople(host,api,people);

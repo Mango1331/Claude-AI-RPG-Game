@@ -2,6 +2,8 @@
 @import url("./src/ui/stage/scenery.css");
 @import url("./src/ui/stage/atlas.css");
 @import url("./src/ui/stage/combat.css");
+@import url("./src/ui/stage/voyage.css");
+@import url("./src/ui/stage/interlude.css");
 @import url("./src/ui/stage/books.css");
 @import url("./src/ui/stage/rewards.css");
 @import url("./src/ui/stage/guild.css");

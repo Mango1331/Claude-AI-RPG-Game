@@ -3,6 +3,7 @@
 import {combatView,combatSkillInfo,preview} from '../model/combat_view.js';
 import {skillOf} from '../../content.js';
 import {bandRank} from '../model/combat_line.js';
+import {bridge,breathe,camera} from './continuity.js';
 import {battleArt} from './combat-art.js';
 import {portrait} from './portraits.js';
 export {playResult,combatResult} from './combat-motion.js';
@@ -124,9 +125,9 @@ function field(v,panel,api,cs,a,p) {
         const design=portrait(api.state,api.chat || [],art,api.content);
         const {html:illustration,basis}=battleArt(design,api,list?'clear':api.battle);
         const reference=role==='hostile'?active.find(x=>x.id==='pc'):active.find(x=>x.role==='hostile');
-        const left=f.x!=null && reference?.x!=null && reference.x!==f.x?f.x>reference.x:role==='hostile';
+        const left=f.x!=null && reference?.x!=null && reference.x!==f.x?f.x>reference.x:role==='hostile' || art.kind==='monster';
         const flip=!list && (left?-1:1)!==basis;
-        const attrs=`data-avs-figure="${esc(id)}" data-role="${role}"${affected?' data-impact':''}${chosen?' data-chosen':''}${move?' data-step':''}`;
+        const attrs=`data-avs-figure="${esc(id)}" data-continuity="${esc(id)}" data-role="${role}"${affected?' data-impact':''}${chosen?' data-chosen':''}${move?' data-step':''}`;
         return button(attrs,`<span class="ac-art" aria-hidden="true"${flip?' data-flip':''}>${illustration}</span><span class="ac-caption"><b>${esc(label)}</b>
             <small>${esc(tag)}</small>${list || !v.line || f.x==null?`<small>${esc(place)}</small>`:''}${health(f.pools?.hp)}
             ${flag?`<strong>${flag}</strong>`:''}</span>`,selectable?panel.move?move:chosen:null,!selectable || api.blocked || cs.busy);
@@ -185,8 +186,11 @@ export function renderCombat(container,api) {
     const classes=['.ac-board','.ac-order','.ac-aim','.ac-tabs','.ac-actions'];
     const offsets=classes.map(s=>container.querySelector(s)).map(e=>[e?.scrollLeft || 0,e?.scrollTop || 0]);
     const focused=container.contains(document.activeElement)?document.activeElement:null;
+    const prior=camera(container);
     container.replaceChildren(root);
     classes.forEach((s,i)=>root.querySelector(s)?.scrollTo(...offsets[i]));
+    breathe(root,api);
+    bridge(root,prior,api);
     if(focused) {
         const attr=focused.getAttributeNames().find(k=>k.startsWith('data-avs-'));
         const next=attr && [...root.querySelectorAll('['+attr+']')].find(e=>e.getAttribute(attr)===focused.getAttribute(attr));

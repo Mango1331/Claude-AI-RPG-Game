@@ -213,3 +213,9 @@ body.avs-selection:has(#avs-stage.avs-fighting) #avereth-action-choices,body:not
 #avs-mix input{max-width:170px;accent-color:var(--avs-gold);margin:0}
 #avs-mix output{min-width:42px}
 #avs-mix button[aria-pressed=true]{background:#85482d}
+#avs-transit{position:absolute;inset:52px 0 0;isolation:isolate;z-index:2;pointer-events:none;overflow:hidden}
+.avs-passage{position:absolute;inset:0}
+.avs-troupe button>span[data-flip]{scale:-1 1}
+.avs-troupe .avs-rig{height:100%;width:auto;max-width:100%;aspect-ratio:4/5;overflow:visible}
+#avs-scene:has(.avs-combat){overflow:visible}
+#avs-field:has(.avi-stall) #avs-scene{visibility:hidden}

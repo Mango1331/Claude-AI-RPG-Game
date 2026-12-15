@@ -314,3 +314,47 @@
     .avs-combat .ac-health {letter-spacing:-.02em;white-space:normal}
     .avs-combat .ac-number {font-size:clamp(23px,7cqw,38px)}
 }
+
+/* Each participant needs a real floor and headroom while changing stance.
+   The target area itself is the sizing reference, even if a draft adds rows. */
+#avs-scene .avs-combat .ac-board:not(:has(.ac-roster)) {
+    container:company / size; flex:1 1 0; min-height:158px; position:relative;
+}
+#avs-scene .ac-board .ac-field {
+    height:100%; min-height:0; width:var(--ac-width); margin-inline:auto;
+    grid-template-columns:repeat(var(--ac-cells),minmax(96px,1fr));grid-template-rows:minmax(0,1fr)
+}
+#avs-scene .ac-board .ac-lane{grid-column:var(--ac-start) / span var(--ac-span);min-height:0}
+#avs-scene .ac-field .ac-lane .ac-stack {
+    flex-direction:row;flex-wrap:nowrap;align-items:end;gap:3px;min-height:0;padding:1px 0 3px
+}
+#avs-scene .ac-field .ac-lane .ac-stack [data-avs-figure]{
+    display:flex;flex-direction:column;justify-content:end;align-items:center;padding:1px;
+    flex:1 1 0;max-width:275px;min-width:0;height:100%;gap:3px;
+    background:radial-gradient(ellipse at 50% 80%,#09121380,transparent 71%)
+}
+#avs-scene .ac-field .ac-lane .ac-stack .ac-art {
+    display:flex;width:100%;height:auto;flex:1 1 0;min-height:40px;align-items:end;justify-content:center;
+}
+#avs-scene .ac-field .ac-lane .ac-stack .ac-art svg {
+    display:block;height:100%;width:auto;max-height:300px;max-width:100%;flex:none;object-fit:contain;object-position:bottom;
+}
+#avs-scene .ac-field .ac-stack .ac-caption{
+    min-width:min(100%,108px);max-width:100%;padding:4px 6px;gap:1px;line-height:1.16;flex:none
+}
+#avs-scene .ac-field .ac-stack .ac-caption :is(small,strong):empty{display:none}
+#avs-scene .ac-field .ac-stack .ac-caption b{overflow-wrap:anywhere}
+@container company (height < 266px) {
+    #avs-scene .ac-field .ac-stack .ac-caption {padding:2px;gap:1px}
+    #avs-scene .ac-field .ac-stack .ac-caption :is(b,small,strong) {font-size:12px}
+    #avs-scene .ac-field .ac-stack .ac-pool{padding-top:0;font-size:12px}
+}
+.avs-combat .ac-art svg.avs-rig{overflow:visible}
+#avs-motion.ac-playing .ac-controls, #avs-motion.ac-playing .ac-report{animation:ac-reveal .44s ease-out}
+@keyframes ac-reveal{from{opacity:0;translate:0 6px}}
+#avs-stage:not([data-motion="full"]) #avs-motion .ac-cinema>*{animation:none}
+#avs-scene .ac-field .ac-stack .ac-caption{column-gap:5px}
+#avs-field:has(#avs-motion.ac-playing) .avi-ink{display:none}
+.ac-working{color:#e2ebe4;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:auto}
+.ac-working:empty{display:none}
+@container arena (width < 490px){.ac-working{display:none}}

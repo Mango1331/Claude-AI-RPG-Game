@@ -1,3 +1,5 @@
+import {presentation} from './presentation.js';
+import {camera,bridge} from './continuity.js';
 import { statusModel } from '../model/status.js';
 import { setScenery } from './scenery.js';
 import { stageSfx,rewardCue } from './sfx.js';
@@ -10,11 +12,11 @@ import { nav,titles,pools,tableau,creation } from './surface.js';
 
 const by=id=>document.getElementById(id);
 const sections=['atlas','quests','character','inventory','people','trade','chronicle','fight'];
-const loaders={rewards:()=>import('./rewards.js'),atlas:()=>import('./atlas.js'),guild:()=>import('./guild.js'),combat:()=>import('./combat.js'),books:()=>import('./books.js')};
+const loaders={voyage:()=>import('./voyage.js'),interlude:()=>import('./interlude.js'),rewards:()=>import('./rewards.js'),atlas:()=>import('./atlas.js'),guild:()=>import('./guild.js'),combat:()=>import('./combat.js'),books:()=>import('./books.js')};
 
 // A reversible layout around the host's actual editor, message list and action composer.
 // Only display preferences persist locally. The selected action stays in the composer.
-export function installStage({context,composer,enabled,projection,content,record,profile}) {
+export function installStage({context,composer,enabled,projection,content,record,profile,phase}) {
     if(!composer || by('avs-stage'))return;
     const body=document.body, entry=document.createElement('button');
     entry.id='avs-enter';entry.type='button';entry.textContent='✦ Bühne';entry.hidden=true;
@@ -28,7 +30,7 @@ export function installStage({context,composer,enabled,projection,content,record
       <div id="avs-field"><div id="avs-land"></div>
         <div class="avs-ribbon"><button data-avs-open="atlas" id="avs-place"></button><div id="avs-pin"></div></div>
         <div id="avs-body"><aside id="avs-pools"></aside><div id="avs-scene"></div></div>
-        <div id="avs-motion"></div><div id="avs-rewards"></div>
+        <div id="avs-transit"></div><div id="avs-motion"></div><div id="avs-rewards"></div>
       </div>
       <div id="avs-reader"><button id="avs-read"></button><button id="avs-hud" title="Historische Kampf-, Charakter- und Brettanzeigen ein- oder ausblenden" aria-pressed="true">HUD</button><button id="avs-stop">■ Stopp</button><button id="avs-again" title="Letzte Antwort in SillyTavern neu generieren">↻ Neu</button></div>
       <div id="avs-dock"><button id="avs-tools" aria-expanded="false">Werkzeuge</button></div>
@@ -52,6 +54,8 @@ export function installStage({context,composer,enabled,projection,content,record
     const copies='[class*="avereth-combat-hud"], [class*="avereth-board"], [class*="avereth-party"], [class*="avereth-skill-detail"]';
     let page=null,origin=null,rev=null,frame=0,last='',returnTo=null,toast=0,pending=null,cleanup,clearScene,clearFx,prep=false;
     const modules={};
+    const waits=presentation(by('avs-transit'),modules,stageSfx);
+    let framing=null;
     let fxMessage=null,fxIndex=-1,fxPlace=null,fxVisibility='';
     function notify(t){const note=by('avs-note');note.textContent=t;note.hidden=false;clearTimeout(toast);toast=setTimeout(()=>note.hidden=true,4400);}
     guardArea([root],{tell:notify});
@@ -99,7 +103,7 @@ export function installStage({context,composer,enabled,projection,content,record
     }
     function options(){
         book.innerHTML=`<div class="avs-settings"><h2>Darstellung</h2>
-          <label>Kampfregie <select id="avs-battle"><option value="actor">Figuren · Gelenkanimationen</option><option value="flash">Spektakel · Große Effekte</option><option value="clear">Klar · Ruhige Abfolge</option></select></label>
+          <label>Kampfregie <select id="avs-battle"><option value="actor">Figuren · Choreografie</option><option value="flash">Spektakel · Licht und Bewegung</option><option value="clear">Klar · Ruhige Abfolge</option></select></label>
           <label>Tempo <select id="avs-pace"><option value="1">1 ×</option><option value="2">2 ×</option><option value="3">3 ×</option></select></label>
           <label>Bewegung <select id="avs-tempo"><option value="full">Animiert</option><option value="reduced">Reduziert</option><option value="off">Ohne Bewegung</option></select></label>
           <label>Kulissen <select id="avs-scenery"><option value="pack">Avereth III</option><option value="local">Eigene ST-Bilder bevorzugen</option><option value="fit">Eigene ST-Bilder ganz zeigen</option></select></label>
@@ -165,7 +169,7 @@ export function installStage({context,composer,enabled,projection,content,record
         mountPage(api);
     }
     function stopFx(){
-        stageSfx.stop();
+        waits.cancel();stageSfx.stop();
         fxMessage=null;fxIndex=-1;fxPlace=null;fxVisibility='';
         if(typeof clearFx==='function')clearFx();
         if(typeof clearRewards==='function')clearRewards();
@@ -194,14 +198,19 @@ export function installStage({context,composer,enabled,projection,content,record
         if(!ok && active){setActive(false);return;}
         if(!active)return;
         const chat=context().chat,revision=projection.revision(chat),state=projection.current(chat).state;
+        const d=composer.stageState();
         const changed=origin!==chat || rev!==revision;
+        const previous=origin===chat?camera(scene):null;
         if(changed){
             if(fxMessage && (chat[fxIndex]!==fxMessage || state.scene?.at!==fxPlace ||
                 JSON.stringify(state.scene?.concealed || [])!==fxVisibility || chat.slice(fxIndex+1).some(row=>row.is_user)))stopFx();
             if(origin!==chat){close();stopFx();pending=null;tools(false);jump();by('avs-note').hidden=true;}
-            prep=false;origin=chat;rev=revision;last='';
+            // While the host resolves a submitted opening move, keep the same
+            // stage until its receipt takes over, including through draft removal.
+            if(origin!==chat || !d.busy || pending)prep=false;
+            origin=chat;rev=revision;last='';
         }
-        const m=statusModel(state,content()),api=apiFor(state,m),d=composer.stageState();
+        const m=statusModel(state,content()),api=apiFor(state,m);
         root.dataset.motion=motion;
         by('avs-again').disabled=d.busy || !!d.draft;
         // Keep Neu at the right edge. Stopp appears beside it so a fast, deliberate
@@ -215,7 +224,9 @@ export function installStage({context,composer,enabled,projection,content,record
         body.classList.toggle('avs-selection',!!modules.combat);
         const fight=!!state.encounter || prep;
         const signature=JSON.stringify([d.choice,d.minor,d.direction,d.draft?.selection,d.busy,prep,motion,source,battle,pace,Object.keys(modules)]);
-        if(signature!==last){
+        const hold=d.busy && !pending && !fxMessage && scene.querySelector('.avs-combat') && fight;
+        scene.inert=!!hold;
+        if(!hold && signature!==last){
             last=signature;
             root.classList.toggle('avs-fighting',fight);
             by('avs-hud').hidden=!by('chat').querySelector(copies);
@@ -233,16 +244,20 @@ export function installStage({context,composer,enabled,projection,content,record
             else if(fight && modules.combat){
                 clearScene=modules.combat.renderCombat(scene,api);
                 if(prev)scene.querySelector('[data-avs-skill="'+CSS.escape(prev)+'"]')?.focus({preventScroll:true});
-            }else if(m)clearScene=tableau(scene,api,m);
+            }else if(m){
+                clearScene=tableau(scene,api,m);
+                if(!pending?.combat)bridge(scene,previous,api);
+            }
         }
         if(pending && modules.combat && Object.hasOwn(modules,'rewards')){
             const receipt=pending;pending=null;
             if(receipt.chat===chat && receipt.message===chat[receipt.index] && !chat.slice(receipt.index+1).some(row=>row.is_user)){
-                stopFx();
+                if(fxMessage)stopFx();
                 fxMessage=receipt.message;fxIndex=receipt.index;fxPlace=state.scene?.at;
                 fxVisibility=JSON.stringify(state.scene?.concealed || []);
-                const view={...api,receipt,before:receipt.before,sfx:stageSfx.scope(),silence:()=>stageSfx.stop(),
+                const view={...api,receipt,before:receipt.before,framing:framing||previous,sfx:stageSfx.scope(),silence:()=>stageSfx.stop(),
                     onReward:m=>{const name=rewardCue(m);if(name)stageSfx.play(name);}};
+                framing=null;
                 const onBattleEnd=()=>{
                     if(!active || fxMessage!==receipt.message || chat[receipt.index]!==fxMessage || origin!==chat)return;
                     clearRewards=modules.rewards?.playRewards(by('avs-rewards'),view);
@@ -251,6 +266,12 @@ export function installStage({context,composer,enabled,projection,content,record
                 else onBattleEnd();
             }
         }
+        const transition=by('avs-transit');
+        transition.style.top=by('avs-body').offsetTop+'px';
+        const progress=phase(d.generating);
+        waits.update(api,progress);
+        const running=by('avs-motion').querySelector('.ac-working');
+        if(running && running.textContent!==(progress || ''))running.textContent=progress || '';
     }
     function safeRender(){frame=0;try{render();}catch(e){console.warn('[Avereth] Bühne',e);if(active)setActive(false);}}
     function schedule(){if(!frame)frame=requestAnimationFrame(safeRender);}
@@ -336,18 +357,36 @@ export function installStage({context,composer,enabled,projection,content,record
         if(skill){e.preventDefault();e.stopPropagation();skill.click();}
     });
     composer.onStageUpdate(schedule);schedule();
-    return {schedule,reset(){pending=null;stopFx();close();last='';schedule();},book(chat,index){
+    return {schedule,
+    start(chat,index){
+        if(!active || origin!==chat)return;
+        stopFx();pending=null;framing=null;
+        waits.start(chat,index);schedule();
+    },
+    settle(chat,index){
+        if(!active || origin!==chat)return;
+        waits.end(chat,index,record(chat[index]));schedule();
+    },
+    reset(){pending=framing=null;prep=false;stopFx();close();last='';schedule();},
+    book(chat,index,narrated=false){
         if(!active || origin!==chat || index<0)return;
         try{
             const r=record(chat[index]);
             const events=r?.events || [],opened=r?.reply_view?.opened;
             const combat=!!opened || events.some(e=>e.t==='outcome.recorded' && e.d?.outcome?.kind==='combat');
-            if(!combat && !events.some(e=>['xp.changed','level.up','dungeon.cleared','quest.status','coin.changed',
+            const display=combat || events.some(e=>['xp.changed','level.up','dungeon.cleared','quest.status','coin.changed',
                 'guild.registered','guild.promoted','encounter.ended','skill.learned','skill.evolved','class.evolved','passive.gained','object.moved',
-                'object.created','decision.opened'].includes(e.t)))return;
+                'object.created','decision.opened'].includes(e.t));
+            if(!display && !narrated){waits.cancel();return;}
             const before=projection.before(chat,index),after=projection.before(chat,index+1);
             if(before.failures?.length || after.failures?.length)return;
-            pending={chat,index,message:chat[index],events,opened,combat,previousRevision:rev,before:before.state,after:after.state};
+            const receipt={chat,index,message:chat[index],events,opened,combat,previousRevision:rev,
+                selection:r?.action_input?.selection,narrated,before:before.state,after:after.state};
+            if(chat[index].is_user)waits.commit(receipt);
+            if(display){
+                if(combat)framing=camera(scene);
+                pending=receipt;
+            }
             schedule();
         }catch(e){console.warn('[Avereth] Ergebnis',e);}
     }};

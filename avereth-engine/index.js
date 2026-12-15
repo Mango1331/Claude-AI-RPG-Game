@@ -386,6 +386,7 @@ const worldJobs = createWorldJobs({
         const c = ctx();
         try { rerender(c, id); } catch (error) { console.error('[Avereth] display failed',error); }
         if (!isCurrent()) return;
+        stage?.settle(c.chat,id);
         if(rec(c.chat[id])?.reply_view?.opened)stage?.book(c.chat,id);
         // review of .275: the world reading booked the reply: its turn card and the scene background follow at once (before
         // the save, so a failed save still shows what was booked)
@@ -477,6 +478,7 @@ globalThis.averethInterceptor = async function (chat, contextSize, abort, type) 
             await verifySavedChat(c, end, isCurrent);
             if (persistenceBlocked === blocked) persistenceBlocked = null;
         }
+        if(!type || type==='normal')stage?.start(c.chat,lastPlayerIndex(c.chat));
         setActionStatus('Aktion wird aufgelöst');
         const r = await prepareGenerationAsync(c.chat, content, { type, settings: engineSettings(), llm: v4Llm, waited, isCurrent });
         // ST's abort callback is local to this interceptor invocation, not the shared generation AbortController.
@@ -540,7 +542,7 @@ globalThis.averethInterceptor = async function (chat, contextSize, abort, type) 
         setPrompt(r.context.text);
         setActionStatus('Erzählung läuft');
         const user = lastPlayerIndex(c.chat);
-        if(!type || type==='normal')stage?.book(c.chat,user);
+        if(!type || type==='normal')stage?.book(c.chat,user,true);
         narrationStart = { chatId: hostChatKey(c), user, source: type === 'continue' ? null : generationSource(c.chat, user), t: Date.now(), inputHash: hash32(c.chat[lastPlayerIndex(c.chat)]?.mes || ''), context: r.context.diagnostics, epoch: generationRequest, chat: c.chat };
         // prompt-only: retired tracker blocks out of the history, and only the last exchanges (the saved chat is untouched)
         lastProjection = projectPromptHistory(chat, { keepTurns: Number(s.historyTurns) || 0, currentInput:c.chat[lastPlayerIndex(c.chat)] });
@@ -1220,7 +1222,15 @@ function runBackground(chatChanged) {
         actionComposer=installActionComposer({context:ctx,state:()=>projection.current(ctx().chat).state,revision:()=>projection.revision(ctx().chat),content:()=>content,
             enabled:()=>settings().enabled && hasCampaign(ctx().chat) && campaignRuntime(ctx().chat)==='v4' && campaignPath(ctx().chat)==='c' && !campaignSupport(ctx().chat),settings,
             blocked:actionBlocked,save:saveAtOrigin,retry:resumeActionCompletion,status:()=>actionView()});
-        stage=installStage({context:ctx,profile:()=>hash32(JSON.stringify([hostChatKey(ctx()),campaignSeed(ctx().chat)])).toString(36),composer:actionComposer,projection,content:()=>content,record:rec,
+        stage=installStage({context:ctx,
+            phase:generating=>{
+                if(worldJobs.currentJob())return 'Weltabgleich läuft';
+                if(!generating)return null;
+                if(worldOpen())return 'Weltabgleich steht aus';
+                if(narrationStart)return 'Erzählung läuft';
+                return actionStatus==='Aktion wird aufgelöst'?actionStatus:'Zug wird vorbereitet';
+            },
+            profile:()=>hash32(JSON.stringify([hostChatKey(ctx()),campaignSeed(ctx().chat)])).toString(36),composer:actionComposer,projection,content:()=>content,record:rec,
             enabled:()=>settings().enabled && hasCampaign(ctx().chat) && campaignRuntime(ctx().chat)==='v4' && campaignPath(ctx().chat)==='c' && !campaignSupport(ctx().chat)});
         c.eventSource.on(ev.CHAT_CHANGED,()=>actionComposer?.resume());
         actionComposer?.resume();

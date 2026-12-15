@@ -1,4 +1,6 @@
 import {battleScore,combatResult} from './combat-timeline.js';
+import {bridge,camera} from './continuity.js';
+import {phaseAt} from './combat-recipes.js';
 import {createScene} from './combat-scene.js';
 export {combatResult};
 
@@ -8,7 +10,7 @@ function caption(b,result) {
         if(ids.includes('pc'))return 'Kampfbeginn';
         return b.enter.length===1?b.enter[0].text:result.cast.filter(f=>ids.includes(f.id)).map(f=>f.label).join(' · ')+' treten ein';
     }
-    if(b.e.kind==='path')return (b.pose==='run'?'Sprint':'Schritt')+' · '+b.e.text;
+    if(b.e.kind==='path' && !b.e.skillName)return (b.pose==='run'?'Sprint':'Schritt')+' · '+b.e.text;
     return b.e.text;
 }
 
@@ -16,7 +18,12 @@ function caption(b,result) {
  * On cancellation (revision, chat swap, leaving the stage) discard rather than
  * complete. A voluntary skip and motion off still hand off to the reward view. */
 export function playResult(overlay,api) {
-    const result=combatResult(api),entries=result?.timeline;
+    return playSequence(overlay,api,combatResult(api));
+}
+
+// Also used by the offline gallery on already projected, visible receipts.
+export function playSequence(overlay,api,result){
+    const entries=result?.timeline;
     let cancelled=false,done=false,frame=0;
     const complete=()=>queueMicrotask(()=>{if(!cancelled)api.onBattleEnd?.();});
     if(!entries?.length){complete();return ()=>{cancelled=true;};}
@@ -27,7 +34,7 @@ export function playResult(overlay,api) {
     root.dataset.battle=variant;
     root.innerHTML=`<details><summary>Zugbilanz</summary><ol></ol></details>
         <div class="ac-cinema"><div class="ac-controls">
-          <span class="ac-round"></span><span class="ac-queue"></span>
+          <span class="ac-round"></span><span class="ac-working"></span><span class="ac-queue"></span>
           <select aria-label="Kampftempo" data-ac-speed><option value="1">1 ×</option><option value="2">2 ×</option><option value="3">3 ×</option></select>
           <button type="button" data-ac-skip>Überspringen</button>
         </div><div class="ac-report"><span role="status"></span><span class="ac-beats"></span></div></div>`;
@@ -66,7 +73,9 @@ export function playResult(overlay,api) {
     }
     function finish() {
         if(done || cancelled)return;
+        const prior=camera(cinema);
         done=true;stop();cinema.remove();
+        if(body)bridge(body,prior,api,660);
         const end=entries.find(e=>e.kind==='end');
         head.textContent='Zugbilanz'+(end?' · '+end.text:'');
         root.classList.add('ac-done');
@@ -93,6 +102,7 @@ export function playResult(overlay,api) {
         const b=score[index];
         root.dataset.phase=b.e.kind;
         root.dataset.pose=b.pose;
+        root.dataset.gesture=b.recipe.pose;
         round.textContent=b.e.round!=null?'Runde '+b.e.round:b.e.kind==='end'?'Ergebnis':'Begegnung';
         report.textContent=caption(b,result);
         if(variant==='clear') {
@@ -112,7 +122,7 @@ export function playResult(overlay,api) {
         elapsed=Math.min(duration,elapsed+delta);
         clock+=delta;
         const t=elapsed/duration*b.duration;
-        const fx=t<b.contact*.45?'windup':t<b.contact?'flight':t<b.contact+430?'impact':'fall';
+        const fx=phaseAt(b,t);
         if(root.dataset.fx!==fx)root.dataset.fx=fx;
         scene.draw(b,t,clock);
         if(elapsed>=duration) {
@@ -132,6 +142,11 @@ export function playResult(overlay,api) {
         scene=createScene(cinema,api,result,score,variant);
         begin();
         advance(performance.now());
+        bridge(cinema,api.framing,api,640);
+        if(api.motion==='full' && api.framing?.size) {
+            for(const node of cinema.querySelectorAll('.ac-mark,.ac-heads'))
+                node.animate([{opacity:0},{opacity:0,offset:.55},{opacity:1}],{duration:705/Math.sqrt(api.pace || 1)});
+        }
     } catch(error) {
         // Preserve the plain-text receipt on browsers missing a graphics feature.
         console.warn('[Avereth] Kampfanimation',error);

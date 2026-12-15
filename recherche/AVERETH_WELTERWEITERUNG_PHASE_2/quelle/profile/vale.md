@@ -13,4 +13,9 @@ Alderwatch steht an der Einmündung des Pipwater. Östlich beginnen die Obstgär
 - **B–A** · Unter der Sunken Mint lagert der Gegenstempel für längst beglichene Zölle. Seine Veröffentlichung rettet die Schuldner und bedroht die Kornkredite der nächsten Aussaat.
 - **S** · Fallen beide Fluten zusammen, erwacht der Reed Palace unter den schwimmenden Gärten. Ein alter Vertrag verspricht dem Strom sein früheres Bett bis ins Delta. Wer kann für beide Ufer sprechen?
 
+## Expeditionen und Ungeheuer
+
+- **Die Ritter unter dem Pflug** · In den Barrow Downs brechen sieben steinerne Pferde aus einem Grabhügel. Wer ein herrenloses Tier bis Sonnenuntergang im Sattel hält, erreicht eine verlassene Höhenburg. Dort übt ein Ritterorden seit Jahrhunderten die Rettung einer einzigen Person. Heute trägt die Strohpuppe das Gesicht eines vermissten Kindes.
+- **Der Ritt im Sturm** · Hoch über den Crown Steps ziehen Greife die zerbrochenen Zinnen der Burg durch ein Gewitter. Für eine große Expedition gilt es, die fliegenden Burghöfe zu erreichen und den letzten Ritter aus einem endlosen Sturz zu holen.
+
 **Anschluss an Ebene 3** · Alderwatch bietet Mühlen und östliche Obstgärten als spätere feste Bezugspunkte. Eine Mostschenke kann vor Ort entstehen. Ihre Geschichte verändert weder den Lauf des Alder noch die Lage von Pippin.

@@ -17,6 +17,11 @@ In den Spring Hills nördlich der Stadt liegt Glimmerdeep Grotto am Quellaustrit
 - **B–A** · Die Ruine Fallen Meridian zeigt in der Dämmerung auf einen anderen Norden. Die Sternwarte will neu vermessen, während mehrere Gemeinden ihre alten Uferrechte verlieren könnten.
 - **S** · Eines Morgens liegt über jedem See dieselbe gespiegelte Stadt. Auf einer der Fähren kommt jemand an, der ihren Untergang bezeugen kann. Die Quellgemeinden müssen entscheiden, ob sie den Seen wieder getrennte Horizonte geben.
 
+## Expeditionen und Ungeheuer
+
+- **Splitterbrut** · In der Singing Seam verfolgt ein kopfloses Bergungskonstrukt den Klang verschütteter Arbeiter. Jeder Hammerschlag vervielfacht sich im Kristall. Eine Schleiferin kann die Echos trennen, wenn jemand ihren zerbrechlichen Spiegel durch die Höhle trägt.
+- **Das aufrechte Meer** · Hinter Mirror Stair steht eine Wand aus lebendem Wasser. Ein Elementar schwimmt darin wie ein Wal. In seinem Inneren leuchtet das vermisste Observatorium noch immer. Ein Tauchgang durch die wandernde Wand könnte die Beobachter heimbringen.
+
 **Anschluss an Ebene 3** · Für Glassmere bleiben Ufer und Schleifbetrieb feste Anker. Ein einzelner Gutachter oder ein Schuppen am Bootssteg kann aus einer Begegnung hervorgehen. Ein zweiter akademischer Außenort braucht eine redaktionelle Entscheidung.
 
 ## Landschaften und Orte

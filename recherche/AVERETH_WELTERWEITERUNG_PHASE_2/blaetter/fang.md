@@ -17,6 +17,11 @@ Im Rainwood bleiben die Höhen nass und die Windbrüche ausgesprochen hell. Sonn
 - **B–A** · Bei Leaf Graves treiben Stecklinge zweier verfeindeter Linien aus derselben Wurzel. Die einen sehen eine gemeinsame Erbschaft, die anderen eine absichtlich gefälschte Abstammung.
 - **S** · Die ältesten Bäume beginnen in der Stimme derer zu sprechen, die unter ihnen ein Versprechen abgegeben haben. Am Empty Seat widerspricht eine verstorbene Sprecherin dem ganzen Rat. Wer darf bezeugen, ob der Wald erinnert oder selbst verhandelt?
 
+## Expeditionen und Ungeheuer
+
+- **Der läutende Rücken** · Mitten im Rainwood hebt sich ein überwucherter Tempel auf den Panzerplatten einer gewaltigen Schildkröte. In den Glockennischen haben Nebelkatzen Junge. Wer die Tiere umsiedelt, muss während der Wanderung von Turm zu Turm klettern.
+- **Unter den Wurzeln** · Am Grund von Doe Mirror stehen die Luftgärten einer versunkenen Kultur. Die letzte gläserne Kuppel bricht. Die Expedition könnte die schlafenden Bewohner wecken oder mit ihnen in einem einzigen riesigen Samenkorn an die Oberfläche steigen.
+
 **Anschluss an Ebene 3** · Der Hochgrund von Thornheart und die Zugänge der Linien lassen sich später fest anlegen. Ein Gastlager kann unter einem bekannten Baum hinzukommen, ohne zum neuen Dorf zu werden.
 
 ## Landschaften und Orte

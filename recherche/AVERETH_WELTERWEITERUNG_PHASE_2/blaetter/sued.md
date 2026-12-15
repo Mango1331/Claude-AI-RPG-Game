@@ -17,6 +17,11 @@ Fleeceport handelt Wolle und Salz über See. In Letterhaven bezahlt man für tro
 - **B–A** · Im Lost Post liegt eine Einladung zur Übernahme des Deltazolls mit echten Unterschriften. Die eingeladenen Kronbeamten sind seit Jahrzehnten tot. Eine Kaufmannsfamilie will ihr Erbe antreten.
 - **S** · Im Salt Mirror erscheint bei Ebbe ein zweites Delta mit vertauschten Flutzeiten. Für eine Nacht könnten die Dörfer die beiden Hochwasser dorthin ableiten. Aus dem Spiegel ertönt das Antwortlied ihrer eigenen Scherer.
 
+## Expeditionen und Ungeheuer
+
+- **Piraten im Rigg** · Zwischen den Fleece Isles stehen drei Wracks aufrecht im Watt. Knarrende Taue verbinden die Masten. Eine Piratencrew flüchtet darüber vor einer Riesenkrabbe, die jedes Schiff wie ein Schneckenhaus ausprobiert.
+- **Die unterste Flut** · Hinter Thirteenth Gate führt eine überflutete Treppe in einen Saal mit eigener Gezeitenfolge. An seiner Decke hängt ein Schiff mit gesetzten Segeln. Um seine eingeschlossene Mannschaft zu befreien, könnte man es durch die Luftblasen eines schlafenden Riffwesens zurück zur Oberfläche steuern.
+
 **Anschluss an Ebene 3** · Twin Sills könnte später den Zugang zu den beiden Fluttoren zeigen. Welcher Haushalt dort die Nachtwache versorgt, darf die Kampagne bestimmen. Der Verlauf der Mündungen bleibt erhalten.
 
 ## Landschaften und Orte

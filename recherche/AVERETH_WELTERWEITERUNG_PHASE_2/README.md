@@ -1,8 +1,8 @@
 # Avereth · Landeskarten und freie Randgebiete
 
-**Phase 2 · Autorenentwurf zur Entscheidung** · [Alle 14 Ansichten nebeneinander vergleichen](GALERIE.md) · [Quellen und Verbindlichkeit](01_GRUNDLAGEN.md) · [Gestaltung, Übergänge und Prüfung](02_WERKSTATT.md)
+**Phase 2 · Sieben Kartenpaare angenommen** · [Alle 14 Ansichten nebeneinander vergleichen](GALERIE.md) · [Quellen und Verbindlichkeit](01_GRUNDLAGEN.md) · [Gestaltung, Übergänge und Prüfung](02_WERKSTATT.md)
 
-Die [geografische](../AVERETH_WELTERWEITERUNG_PHASE_1/Avereth.png) und die [politische Kontinentkarte](../AVERETH_WELTERWEITERUNG_PHASE_1/Grenzstudie.png) sind beide angenommen. [ENT-480](../../ideenregister/REGISTER.md#ent-480) hält ihren dauerhaften Erhalt und den späteren Ansichtswechsel fest. Die sieben folgenden Kartenpaare führen diese Idee auf Ebene 2 fort. Ihre neuen Inhalte sind Vorschläge. Der Forschungsordner enthält keine Produktintegration.
+Die [geografische](../AVERETH_WELTERWEITERUNG_PHASE_1/Avereth.png) und die [politische Kontinentkarte](../AVERETH_WELTERWEITERUNG_PHASE_1/Grenzstudie.png) sind beide angenommen. [ENT-480](../../ideenregister/REGISTER.md#ent-480) hält ihren dauerhaften Erhalt und den späteren Ansichtswechsel fest. Die sieben folgenden Kartenpaare führen diese Idee auf Ebene 2 fort. Die geografische Grundlage ist angenommen. Abenteuer, Ereignisse und der konkrete Spielbetrieb bleiben Gestaltungsvorschläge. Der Forschungsordner enthält keine Produktintegration.
 
 ## Die sieben Blätter
 
@@ -22,14 +22,12 @@ Der Gebietsname öffnet das Profil mit Ortsverzeichnis, Lebensräumen, Wegen, Na
 
 **98 Landschaften** decken die gesamte Festlandfläche ab. Die sieben Verzeichnisse enthalten 5 Sitze, 37 weitere Städte, 65 Dörfer, 39 einzeln benannte Wälder und 30 weitere Flurnamen. Dazu kommen 33 Dungeonziele, 26 Ruinen, 69 benannte Wege und 16 gemeinsame Grenzübergänge. Auch die 161 vorgelagerten Inselkonturen gehören jeweils zu einer von 13 benannten Gruppen.
 
-## Entscheidungsvorlage
+## Abschluss durch den Nutzer · 15.12.2026
 
-| Gegenstand | Empfehlung | Was eine Alternative ändern würde |
-|---|---|---|
-| 1 · Dichte und Namen | Die sieben Blätter mit ihren Ortslagen und vollständigen Landschaftsnamen als redaktionelle Grundlage übernehmen. Einheiten wie Waxwood südlich von Crownheart erhalten auch innerhalb großer Landschaften feste Namen. | Ein feineres Netz aus weiteren Dörfern wäre in den Honeyfields und um Star Basin besonders plausibel. Das erhöht die Belegdichte, verkleinert aber die lesbaren Zwischenräume. Solche Ergänzungen vor Freigabe gezielt setzen. |
-| 2 · Politik | Auf Ebene 2 den Wechsel zwischen Geografie und Politik übernehmen. Die politische Farbe zeigt, wer vor Ort am meisten zu sagen hat. Besonders im Court und in den Randgebieten sind mehrere Rechte nebeneinander möglich. | Exakte Verwaltungsgrenzen könnten für Valedorn passen. Sie würden in der Wildnis staatliche Kontrolle suggerieren, die es dort gar nicht gibt. |
-| 3 · Reichweite des Fantastischen | Den Alltag aus Arbeit, Brauch und Landschaft entwickeln. Die außergewöhnlichsten Geschichten wie das zweite Delta als offene Möglichkeiten für hohe Ränge erhalten. | In einer zurückhaltenderen Fassung bleibt das Spiegelbild eine Lotsenlegende. Dann tragen Wasserrechte und umstrittene Zeugenaussagen auch den großen Konflikt. |
+**[ENT-482](../../ideenregister/REGISTER.md#ent-482)** · Dichte, Landschaften und Ortsnamen aller sieben Blätter sind übernommen. Die Siedlungen werden nicht systematisch verdichtet. Geografische und politische Ansicht bleiben dauerhaft erhalten. Die Einflussfarben beschreiben lokale Verhältnisse. Aus ihnen folgen weder zusätzliche Spielmechaniken noch Reisebeschränkungen.
 
-**Empfohlenes Vorgehen** · Erst die drei Entscheidungen und gewünschte Namenskorrekturen festhalten. Danach die angenommenen Orte mit den bestehenden Weltankern abgleichen. Für einen späteren Entwurf der Ebene 3 eignet sich Ashbridge besonders gut, weil hier Stadt, Wildnis und mehrere nahe Dungeonziele zusammentreffen. Die persönliche grafische Bewertung bleibt beim Nutzer.
+Das GPT-Review benennt eine Schieflage der ersten Spielideen. Zu viele Konflikte drehen sich um Handel, Besitz, Wasserrechte und widersprüchliche Zeugnisse. Diese Ansätze bleiben erhalten. Alle sieben Profile erhalten daneben eigene Expeditionen, fantastische Kreaturen und alte Wunder. Außergewöhnliche Abenteuer für hohe Ränge sind ausdrücklich erwünscht. Welche Geschichte in einer Kampagne wahr wird, bleibt offen.
 
-Die hier sichtbaren Geheimnisse gehören zur Autorenfassung. [ENT-478/479](../AVERETH_WELTERWEITERUNG_PHASE_1/03_ATLAS.md) und ENT-409/410 gelten unverändert. Kein Bild legt Reisezeit, zusätzliche Reisezüge oder neues Wissen für Alaric fest.
+**[ENT-483](../../ideenregister/REGISTER.md#ent-483)** · Die 33 vorbereiteten Dungeonziele bilden den festen Bestand dieser Landesblätter. Lokal dürfen auf Ebene 3 und 4 weitere entstehen. Sie bleiben im bestehenden Weltgedächtnis ihrer Kampagne und verändern keine Landeskarte. Ein neuer Zugang ist keine automatische Freigabe von Beute, Kampf oder Rang. Für die spätere Atlas-UI sind eine ein- und ausblendbare Legende und Vergrößerung innerhalb eines Blatts vorgesehen. Zoomen, Ansicht wechseln oder eine Legende lesen deckt keine Geheimnisse auf und löst keine Bewegung aus.
+
+Als erstes Beispiel für Ebene 3 dienen ausschließlich Ashbridge und sein Umland. ENT-478/479 sowie ENT-409/410 gelten weiter. Die Abnahme erteilt keine Freigabe für eine Produktimplementierung.

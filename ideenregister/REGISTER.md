@@ -462,13 +462,13 @@
 
 ### WELT-33 · Vorgezeichneter Kontinent Avereth mit Reichen, festen Vierteln und vertrauten Geschäften
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** gewünscht – Nutzer (User33, Feedback Z49 und Auftrag III A6) (ENT-478 bestimmt die Ebenen, ENT-479 die Geografie. ENT-480 bestätigt beide Kontinentansichten. Der spätere Ansichtswechsel und die Ausstattung der Städte sind noch nicht im Produkt umgesetzt.) · **Forschung:** I
-- **Offener Rest:** Die beschlossene Geografie später im Spiel abbilden, weitere geografische Details, wiederkehrende Stadtbestandteile und ihr tatsächliches Spielangebot ausarbeiten.
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** gewünscht – Nutzer (User33, Feedback Z49 und Auftrag III A6) (ENT-478 bestimmt die Ebenen, ENT-479 die Geografie. ENT-480 bestätigt beide Kontinentansichten. Der spätere Ansichtswechsel und die Ausstattung der Städte sind noch nicht im Produkt umgesetzt. ENT-482 nimmt die sieben Kartenpaare der Ebene 2 an. ENT-483 ergänzt die Leitlinien für den Atlas und lokale Abenteuer.) · **Forschung:** I
+- **Offener Rest:** Angenommene Geografie später im Spiel abbilden. Für den Atlas Zoom im Blatt und ausblendbare Legende vorsehen. Stadt- und Umlandgestaltung an Ashbridge erproben, Spielangebot gesondert klären.
 - **Beobachtung:** Der hierarchische Atlas der dritten Bühne zeigt bereits bekannte Orte. Häuser und Landformen darin sind Illustrationen.
 - **Leitplanke:** Keine neuen Ziele oder Handelsangebote allein aus einer Kartenzeichnung ableiten.
 - **Spielerwunsch:** Abgegrenzte Reiche auf einer festen Kontinentkarte. In Städten etwa Marktviertel, Aufkäufer für Monsterbeute, Schmiede und Alchemist mit Tränken, um wiederholte Freitextsuche zu verringern.
-- **Siehe:** [WELT-13](#welt-13), [WELT-29](#welt-29), [WELT-32](#welt-32), [UI-I1](#ui-i1), [UI-31](#ui-31), [ENT-478](#ent-478), [ENT-479](#ent-479), [ENT-480](#ent-480)
-- **Belege:** [User33 · Feedback und Originalquellen](../testrun_10b/user-20261215-024428-290/MANIFEST.md) · [User33 · Auswertung U33-01 bis U33-16](../testrun_10b/user-20261215-024428-290/REVIEW.md) · [Bühne III · Umsetzung und Abnahme](../recherche/AVERETH_UI_EXPERIMENT_III/README.md) · [Welterweiterung Phase 1 · Nutzerentscheidung zum Atlas](../recherche/AVERETH_WELTERWEITERUNG_PHASE_1/03_ATLAS.md) · [Phase 1 · geografischer Entwurf und Autorenkarte](../recherche/AVERETH_WELTERWEITERUNG_PHASE_1/Avereth.svg) · [Kontinentabschluss und angenommene Ergänzungen](../recherche/AVERETH_WELTERWEITERUNG_PHASE_1/README.md)
+- **Siehe:** [WELT-13](#welt-13), [WELT-29](#welt-29), [WELT-32](#welt-32), [UI-I1](#ui-i1), [UI-31](#ui-31), [ENT-478](#ent-478), [ENT-479](#ent-479), [ENT-480](#ent-480), [ENT-482](#ent-482), [ENT-483](#ent-483)
+- **Belege:** [User33 · Feedback und Originalquellen](../testrun_10b/user-20261215-024428-290/MANIFEST.md) · [User33 · Auswertung U33-01 bis U33-16](../testrun_10b/user-20261215-024428-290/REVIEW.md) · [Bühne III · Umsetzung und Abnahme](../recherche/AVERETH_UI_EXPERIMENT_III/README.md) · [Welterweiterung Phase 1 · Nutzerentscheidung zum Atlas](../recherche/AVERETH_WELTERWEITERUNG_PHASE_1/03_ATLAS.md) · [Phase 1 · geografischer Entwurf und Autorenkarte](../recherche/AVERETH_WELTERWEITERUNG_PHASE_1/Avereth.svg) · [Kontinentabschluss und angenommene Ergänzungen](../recherche/AVERETH_WELTERWEITERUNG_PHASE_1/README.md) · [Welterweiterung Phase 2 · Abnahme und Ergänzungen](../recherche/AVERETH_WELTERWEITERUNG_PHASE_2/README.md)
 
 ## NPC – NPC-Gedächtnis und Beziehungen
 
@@ -7207,3 +7207,21 @@
 - **Inhalt/Grund:** Die Designrichtung Routinehandel über die bestehende Engine, besondere Handelsgespräche weiter narrativ, wurde für die weitere Planung angenommen. Erst das Charakter- und Fähigkeitenbuch abnehmen, dann den gesonderten Codex-Auftrag als Zwischen-/Parallelaufgabe zur vorgesehenen Claude-Questforschung starten. Keine automatische Produktänderung; konkrete Preise, Sortimentsregeln und mögliche direkte Dienstleistungen sind noch zu prüfen.
 - **Siehe:** [HANDEL-19](#handel-19), [ENT-471](#ent-471), [ENT-417](#ent-417), [ENT-429](#ent-429), [ENT-430](#ent-430), [ENT-439](#ent-439)
 - **Belege:** [Nutzerentscheidung und Feedback](../recherche/DISKUSSION_USER_GPT_HANDELSVEREINFACHUNG_20261215.md)
+
+<a name="ent-482"></a>
+
+### ENT-482 · Sieben Kartenpaare angenommen und Fantasy-Abenteuer erweitern
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Auftrag Welterweiterung Phase 3 mit GPT-Review) · **Gültigkeit:** gilt · **Seit:** 15.12.2026
+- **Inhalt/Grund:** Die Dichte, Landschaften und Ortsnamen der fünf Reiche und beider unabhängigen Randgebiete sind übernommen. Keine systematische Nachverdichtung. Geografische und politische Ansichten bleiben dauerhaft erhalten. Politischer Einfluss schafft keine zusätzlichen Mechaniken oder Reisebeschränkungen. Neben den bisherigen Ideen sind klassische Fantasy-Abenteuer und außergewöhnliche Herausforderungen für hohe Ränge ausdrücklich erwünscht. Keine Freigabe einzelner Questverläufe.
+- **Siehe:** [WELT-33](#welt-33), [ENT-478](#ent-478), [ENT-480](#ent-480)
+- **Belege:** [Welterweiterung Phase 2 · Abnahme und Ergänzungen](../recherche/AVERETH_WELTERWEITERUNG_PHASE_2/README.md)
+
+<a name="ent-483"></a>
+
+### ENT-483 · Lokale Dungeonziele, Kartenzoom und ausblendbare Legende
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Auftrag Welterweiterung Phase 3 mit GPT-Review) · **Gültigkeit:** gilt · **Seit:** 15.12.2026
+- **Inhalt/Grund:** Die 33 vorbereiteten Dungeonziele begrenzen den Bestand nicht. Auf Ebene 3 und 4 dürfen weitere lokale Dungeonziele organisch entstehen und im vorhandenen Weltgedächtnis bleiben. Ebene 1 und 2 bleiben redaktionell fest. Später Legende ein- und ausblenden und im Blatt vergrößern. Kartenansicht, Wissen, Kampagnenzustand und Reise bleiben getrennt. Keine neuen Reisezüge oder Bewegungseinschränkungen, keine parallele Ortsverwaltung. Ashbridge und Umland dienen als Gestaltungsprobe. Keine Produktfreigabe.
+- **Siehe:** [WELT-33](#welt-33), [ENT-478](#ent-478), [ENT-480](#ent-480), [ENT-482](#ent-482), [ENT-409](#ent-409), [ENT-410](#ent-410)
+- **Belege:** [Welterweiterung Phase 2 · Abnahme und Ergänzungen](../recherche/AVERETH_WELTERWEITERUNG_PHASE_2/README.md)

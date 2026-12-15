@@ -13,4 +13,9 @@ Der Harp Lake entwässert nach Norden. Südlich der Wasserscheide erreicht diese
 - **B–A** · Die Lichter von Day Lantern locken Schiffe an die falsche Küste. Löscht man sie, verlieren die Winterboote zugleich ihren einzigen sicheren Heimweg im Nebel.
 - **S** · Unter The Ninth Note öffnet sich ein zweiter Resonanzraum. Jeder Ton versetzt die Wasserscheide ein Stück. Die Gemeinden am Harp Lake können ihre Häuser retten, wenn sie das Schmelzwasser in Valedorns Aussaat schicken.
 
+## Expeditionen und Ungeheuer
+
+- **Die Festung im Schneefall** · Oberhalb von Frozen Fold wird eine Eisfestung für die Dauer eines Sturms sichtbar. Die vermisste Seilschaft hat ihre Spur an der Unterseite der Treppe eingeritzt. Im nächsten Saal fällt der Schnee nach oben.
+- **Der Berg, der lauscht** · Ein legendärer Widder durchquert die Gipfel des Rimewall in drei Schritten. Auf einem Horn flackert seit Tagen ein Notfeuer. Wer sich beim Abstieg auf seinen Rücken abseilen lässt, entdeckt eine zweite Expedition aus einem längst vergangenen Sommer.
+
 **Anschluss an Ebene 3** · Ein späteres Gebietsblatt des Harp Lake kann Ufer, Abfluss und feste Ruinen aufnehmen. Eine bei Frost belegte Hütte darf im Weltgedächtnis bleiben. Ihr Bewohner kann im Sommer an der Küste arbeiten.

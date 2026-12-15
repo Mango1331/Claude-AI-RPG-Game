@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-15:** 208 Einträge (41 umgesetzt, 73 teilweise, 93 nicht umgesetzt, 1 ungeklärt) · 481 Entscheidungen.
+**Stand 2026-12-15:** 208 Einträge (41 umgesetzt, 73 teilweise, 93 nicht umgesetzt, 1 ungeklärt) · 483 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -37,7 +37,7 @@ Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Ausw
 | [WELT-30](ideenregister/REGISTER.md#welt-30) | Legendeninhalte als Überlieferungen vor dem Legendenanker | teilweise | beschlossen · Nutzer (Forschung I, 30.11.2026) | L0 und L3 mit I-P6; L4–L6 in Reserve; Weltwahrheit erst über G-L2/D3-Anker; Überreste als Weltanker (G-M1).; Überlieferung zuerst L0–L3; tatsächliche Weltwahrheiten und einmalige Funde erst über D/G-Anker. |
 | [WELT-31](ideenregister/REGISTER.md#welt-31) | Gesehene, nicht bekämpfte Anwesende fehlen nach Rückzug und Rückkehr (RETURN-01) | teilweise | beschlossen · Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor persönlichem Usertest“, 11.12.2026) | Natürliche Bewährung steht aus (persönlicher Usertest). |
 | [WELT-32](ideenregister/REGISTER.md#welt-32) | Ortskontinuität: bekannte Orte, Zimmer und Höfe entstehen als neue Orte (Ortsdrift) | teilweise | beschlossen · Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor persönlichem Usertest“, 11.12.2026) | Elternwahl erzählter Orte (P3-M-43003-N8 #25 Steinbruchweg als Stadtort, N4-M-42009 #15 Heilerhütte unter dem Mühlhof) und die Wiederverwendungsquote (N8 11/20) nicht neu gemessen; harmlose Abweichungen hinnehmbar (ENT-432, ENT-409). |
-| [WELT-33](ideenregister/REGISTER.md#welt-33) | Vorgezeichneter Kontinent Avereth mit Reichen, festen Vierteln und vertrauten Geschäften | nicht umgesetzt | gewünscht · Nutzer (User33, Feedback Z49 und Auftrag III A6) | Die beschlossene Geografie später im Spiel abbilden, weitere geografische Details, wiederkehrende Stadtbestandteile und ihr tatsächliches Spielangebot ausarbeiten. |
+| [WELT-33](ideenregister/REGISTER.md#welt-33) | Vorgezeichneter Kontinent Avereth mit Reichen, festen Vierteln und vertrauten Geschäften | nicht umgesetzt | gewünscht · Nutzer (User33, Feedback Z49 und Auftrag III A6) | Angenommene Geografie später im Spiel abbilden. Für den Atlas Zoom im Blatt und ausblendbare Legende vorsehen. Stadt- und Umlandgestaltung an Ashbridge erproben, Spielangebot gesondert klären. |
 
 ### NPC – NPC-Gedächtnis und Beziehungen
 
@@ -750,6 +750,8 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-479](ideenregister/REGISTER.md#ent-479) | Kontinent Avereth und zwei unabhängige Randgebiete | festgelegt | Nutzer (Mini-Abschlussauftrag Kontinententwurf) | gilt |
 | [ENT-480](ideenregister/REGISTER.md#ent-480) | Beide Kontinentansichten dauerhaft erhalten und später umschaltbar machen | festgelegt | Nutzer (Abschlussentscheidung zum Kontinent im Auftrag Welterweiterung Phase 2) | gilt |
 | [ENT-481](ideenregister/REGISTER.md#ent-481) | Handelsvereinfachung als nachgelagerter Codex-Auftrag | festgelegt | Nutzer (Nutzer-GPT-Diskussion vom 15.12.2026) | gilt |
+| [ENT-482](ideenregister/REGISTER.md#ent-482) | Sieben Kartenpaare angenommen und Fantasy-Abenteuer erweitern | festgelegt | Nutzer (Auftrag Welterweiterung Phase 3 mit GPT-Review) | gilt |
+| [ENT-483](ideenregister/REGISTER.md#ent-483) | Lokale Dungeonziele, Kartenzoom und ausblendbare Legende | festgelegt | Nutzer (Auftrag Welterweiterung Phase 3 mit GPT-Review) | gilt |
 
 ## Historische Quellen
 

@@ -16332,10 +16332,10 @@
    "entscheidung": {
     "stand": "gewünscht",
     "durch": "Nutzer (User33, Feedback Z49 und Auftrag III A6)",
-    "hinweis": "ENT-478 bestimmt die Ebenen, ENT-479 die Geografie. ENT-480 bestätigt beide Kontinentansichten. Der spätere Ansichtswechsel und die Ausstattung der Städte sind noch nicht im Produkt umgesetzt."
+    "hinweis": "ENT-478 bestimmt die Ebenen, ENT-479 die Geografie. ENT-480 bestätigt beide Kontinentansichten. Der spätere Ansichtswechsel und die Ausstattung der Städte sind noch nicht im Produkt umgesetzt. ENT-482 nimmt die sieben Kartenpaare der Ebene 2 an. ENT-483 ergänzt die Leitlinien für den Atlas und lokale Abenteuer."
    },
    "besitzstand": "",
-   "rest": "Die beschlossene Geografie später im Spiel abbilden, weitere geografische Details, wiederkehrende Stadtbestandteile und ihr tatsächliches Spielangebot ausarbeiten.",
+   "rest": "Angenommene Geografie später im Spiel abbilden. Für den Atlas Zoom im Blatt und ausblendbare Legende vorsehen. Stadt- und Umlandgestaltung an Ashbridge erproben, Spielangebot gesondert klären.",
    "beobachtung": "Der hierarchische Atlas der dritten Bühne zeigt bereits bekannte Orte. Häuser und Landformen darin sind Illustrationen.",
    "bedingung": "",
    "leitplanke": "Keine neuen Ziele oder Handelsangebote allein aus einer Kartenzeichnung ableiten.",
@@ -16351,7 +16351,9 @@
     "UI-31",
     "ENT-478",
     "ENT-479",
-    "ENT-480"
+    "ENT-480",
+    "ENT-482",
+    "ENT-483"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -16380,6 +16382,10 @@
     [
      "Kontinentabschluss und angenommene Ergänzungen",
      "recherche/AVERETH_WELTERWEITERUNG_PHASE_1/README.md"
+    ],
+    [
+     "Welterweiterung Phase 2 · Abnahme und Ergänzungen",
+     "recherche/AVERETH_WELTERWEITERUNG_PHASE_2/README.md"
     ]
    ]
   }
@@ -29994,6 +30000,55 @@
     [
      "Nutzerentscheidung und Feedback",
      "recherche/DISKUSSION_USER_GPT_HANDELSVEREINFACHUNG_20261215.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-482",
+   "titel": "Sieben Kartenpaare angenommen und Fantasy-Abenteuer erweitern",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag Welterweiterung Phase 3 mit GPT-Review)",
+   "gueltig": "gilt",
+   "grund": "Die Dichte, Landschaften und Ortsnamen der fünf Reiche und beider unabhängigen Randgebiete sind übernommen. Keine systematische Nachverdichtung. Geografische und politische Ansichten bleiben dauerhaft erhalten. Politischer Einfluss schafft keine zusätzlichen Mechaniken oder Reisebeschränkungen. Neben den bisherigen Ideen sind klassische Fantasy-Abenteuer und außergewöhnliche Herausforderungen für hohe Ränge ausdrücklich erwünscht. Keine Freigabe einzelner Questverläufe.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "15.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-33",
+    "ENT-478",
+    "ENT-480"
+   ],
+   "belege": [
+    [
+     "Welterweiterung Phase 2 · Abnahme und Ergänzungen",
+     "recherche/AVERETH_WELTERWEITERUNG_PHASE_2/README.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-483",
+   "titel": "Lokale Dungeonziele, Kartenzoom und ausblendbare Legende",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag Welterweiterung Phase 3 mit GPT-Review)",
+   "gueltig": "gilt",
+   "grund": "Die 33 vorbereiteten Dungeonziele begrenzen den Bestand nicht. Auf Ebene 3 und 4 dürfen weitere lokale Dungeonziele organisch entstehen und im vorhandenen Weltgedächtnis bleiben. Ebene 1 und 2 bleiben redaktionell fest. Später Legende ein- und ausblenden und im Blatt vergrößern. Kartenansicht, Wissen, Kampagnenzustand und Reise bleiben getrennt. Keine neuen Reisezüge oder Bewegungseinschränkungen, keine parallele Ortsverwaltung. Ashbridge und Umland dienen als Gestaltungsprobe. Keine Produktfreigabe.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "15.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-33",
+    "ENT-478",
+    "ENT-480",
+    "ENT-482",
+    "ENT-409",
+    "ENT-410"
+   ],
+   "belege": [
+    [
+     "Welterweiterung Phase 2 · Abnahme und Ergänzungen",
+     "recherche/AVERETH_WELTERWEITERUNG_PHASE_2/README.md"
     ]
    ]
   }

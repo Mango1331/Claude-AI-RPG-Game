@@ -17,6 +17,11 @@ Der alte Steinbruchpfad führt rund 15 km ostwärts zu Mossback Warrens und dahi
 - **B–A** · Wer in The Sunk Mill übernachtet, zählt im Schlaf Namen auf. Das Jagdbuch bestätigt sie alle, doch die dazugehörigen Hinterbliebenen bekommen seit Jahren kein Holz. Wer beweist den Betrug, ohne den einzigen Winterfonds zu vernichten?
 - **S** · Die alten Hörner antworten von der leeren Küste. Eine aus Erinnerungen gebildete Grenzwacht verlangt die Rückkehr aller, die je einen Diensteid geleistet haben. Ihr Anspruch reicht über Blue Cinder hinaus.
 
+## Expeditionen und Ungeheuer
+
+- **Das Geweih an der falschen Fährte** · Im Thornfell tragen die Wölfe Stücke eines Geweihs aus dem Wald. Ein Moosriese fängt mit seinen verzweigten Hörnern Rufe auf und lockt Jagdtrupps mit den Stimmen ihrer Kameraden an. Seine stummen Trittspuren führen zu einem Überlebenden.
+- **Horn Keep erwacht** · Wenn der Wind durch die vergessene Festung pfeift, laufen Schattenhunde über die Zinnen hinaus aufs Meer. Man kann dem Rudel bei Ebbe bis zum schlafenden Herrn der Meute folgen. Bei Flut bleibt nur der Rückweg durch die überhängende Felswand.
+
 **Anschluss an Ebene 3** · Steinbrücke, Gerberufer und östlicher Abgang von Ashbridge bleiben feste Orientierung. Ein einzelner Hinterhof der Gerber darf organisch entstehen. Die Deutung einer alten Brückensage bleibt offen.
 
 ## Landschaften und Orte

@@ -17,6 +17,11 @@ Der Alte Ring beansprucht die ältesten Quellen. Die Schwefeleide binden mehrere
 - **B–A** · Das Archiv in The Unfired Oath enthält weiche Tonzeugen. Man kann den wahren Quelleneid brennen oder den Ton für die Reparatur eines geborstenen Wasserbeckens hergeben.
 - **S** · Die Ringe des Emberback beginnen versetzt zu atmen. Während die Ratsgärten erkalten, steigt am Greywater Dampf auf. Nur die alten Wintergäste jenseits der Grenze erinnern sich an eine frühere Öffnung des Wind Lung.
 
+## Expeditionen und Ungeheuer
+
+- **Die wandernde Esse** · In Nine Furnaces fährt die älteste Schmiede auf einer glühenden Steinplatte von Schacht zu Schacht. Ein vermisster Lehrling hat ihren Rhythmus erlernt und schickt bei jeder Vorbeifahrt eine winzige geschmiedete Blume hinauf.
+- **Die Haut des Berges** · Glass Molt ist mit durchscheinenden Drachenschuppen ausgekleidet. Unter der letzten rollt sich ein uralter Drache aus seinem Winterbett. Er bittet die Expedition um Hilfe beim Häuten, während die abgeworfene Hülle bereits selbst zu atmen beginnt.
+
 **Anschluss an Ebene 3** · Der offene Kraterrand und die Ratsgärten prägen Cinder Throne. Ein Gasttisch kann im Spiel ein bestimmtes Gesicht bekommen. Seine Gastgeber sprechen für sich.
 
 ## Landschaften und Orte

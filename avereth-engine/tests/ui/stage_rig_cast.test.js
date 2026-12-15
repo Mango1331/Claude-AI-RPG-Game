@@ -64,3 +64,22 @@ test('Walking loops join without a rest stop. Bosses keep their own bodies durin
         for(const pose of ['attack','hit','guard','death'])take(f,pose);
     }
 });
+
+test('Staff charge never crosses the caster’s head or leaves the top of the figure',()=>{
+    for(const action of ['spark','bolt','flame','wave','ward','focus','blink','victory']){
+        const moves=take({kind:'pc',role:'Mage',weapon:'staff'},action,{peak:.39});
+        for(const [i] of moves.root.frames.entries()){
+            const values=name=>(moves[name]?.frames[i].transform || 'rotate(0deg)').match(/-?[.\d]+/g).map(Number);
+            const [rootX,rootY]=values('root');
+            let x=rootX,y=rootY,angle=values('chest')[0];
+            // Recompose transforms along the actual 160 × 200 drawing's grip chain.
+            for(const [joint,dx,dy] of [['arm',-14,-42],['elbow',0,28],['hand',0,28],['',0,-77]]){
+                const a=angle*Math.PI/180;
+                x+=dx*Math.cos(a)-dy*Math.sin(a);
+                y+=dx*Math.sin(a)+dy*Math.cos(a);
+                if(joint)angle+=values(joint)[0];
+            }
+            assert.ok(x-rootX>60 && y>25,action+' frame '+i);
+        }
+    }
+});

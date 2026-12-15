@@ -42,7 +42,7 @@ export function rest(type,weapon) {
     if(beastFloor[type])return {at:0,root:0,x:80,y:beastFloor[type],head:0,body:0};
     const lean=leanByType[type]||0;
     const [x,y,a]=({
-        bow:[96,94,-18],staff:[112,106,9],focus:[112,101,15],spear:[114,103,30],
+        bow:[96,94,-18],staff:[115,109,42],focus:[115,108,44],spear:[114,103,30],
         sword:[104,97,37],knife:[107,103,51],club:[112,95,37],axe:[112,98,31]
     })[weapon]||[102,114,-30];
     const off=weapon==='bow'?[140,80]:!weapon?[139,72]:type==='mage'?[135,86]:[127,105];

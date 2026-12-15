@@ -16360,8 +16360,8 @@
     "hinweis": "ENT-478 bestimmt die Ebenen, ENT-479 die Geografie. ENT-480 bestätigt beide Kontinentansichten. Der spätere Ansichtswechsel und die Ausstattung der Städte sind noch nicht im Produkt umgesetzt. ENT-482 nimmt die sieben Kartenpaare der Ebene 2 an. ENT-483 ergänzt die Leitlinien für den Atlas und lokale Abenteuer."
    },
    "besitzstand": "",
-   "rest": "Angenommene Geografie später im Spiel abbilden. Für den Atlas Zoom im Blatt und ausblendbare Legende vorsehen. Stadt- und Gebietsblätter aus Phase 3B gemeinsam sichten. Umfang und tatsächliches Spielangebot gesondert klären.",
-   "beobachtung": "Der hierarchische Atlas der dritten Bühne zeigt bereits bekannte Orte. Häuser und Landformen darin sind Illustrationen. Die Forschung 3B vergleicht Vorbereitungstiefen in sieben Gebieten, eine Rückkehr nach Jahren, erworbene Fährten und eine freiwillige Textvorlage für bekannte Ziele. Kein Reiseauslöser und keine Übernahme ins Produkt.",
+   "rest": "Angenommene Geografie später im Spiel abbilden. Für den Atlas Zoom im Blatt und ausblendbare Legende vorsehen. Stadt- und Gebietsblätter aus Phase 3B und 3C gemeinsam sichten. Umfang und tatsächliches Spielangebot gesondert klären.",
+   "beobachtung": "Der hierarchische Atlas der dritten Bühne zeigt bereits bekannte Orte. Häuser und Landformen darin sind Illustrationen. Die Forschung 3B vergleicht Vorbereitungstiefen in sieben Gebieten, eine Rückkehr nach Jahren, erworbene Fährten und eine freiwillige Textvorlage für bekannte Ziele. Kein Reiseauslöser und keine Übernahme ins Produkt. Die Studie 3C ergänzt den Kartentisch um 94 regional angepasste Grundrisse, feste Anlaufstellen für alle 107 Siedlungen und sieben Übersichten der Wildnis. Mehrere Dienste können eine Adresse teilen. Die genaue Ausgestaltung ist offen.",
    "bedingung": "",
    "leitplanke": "Keine neuen Ziele oder Handelsangebote allein aus einer Kartenzeichnung ableiten.",
    "einwaende": [],
@@ -16379,7 +16379,8 @@
     "ENT-480",
     "ENT-482",
     "ENT-483",
-    "UI-I2"
+    "UI-I2",
+    "ENT-484"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -16424,6 +16425,10 @@
     [
      "Phase 3B · Heimkehr und Werdegang",
      "recherche/AVERETH_WELTERWEITERUNG_PHASE_3B/01_HEIMKEHR.md"
+    ],
+    [
+     "Welterweiterung Phase 3C · Ortsbücher und Erkundungsübersichten",
+     "recherche/AVERETH_WELTERWEITERUNG_PHASE_3C/README.md"
     ]
    ]
   },
@@ -30124,6 +30129,32 @@
     [
      "Welterweiterung Phase 2 · Abnahme und Ergänzungen",
      "recherche/AVERETH_WELTERWEITERUNG_PHASE_2/README.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-484",
+   "titel": "Wildnis auf Ebene 3, übliche Gefahr und regionale Stadtvorlagen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag Welterweiterung Phase 3C und Ergänzung zur Wiederverwendung)",
+   "gueltig": "gilt",
+   "grund": "Städte dürfen mehr feste Anlaufstellen haben. Für kleine und mittlere Siedlungen sind wiederverwendbare, kulturell passende Vorlagen erwünscht. In der Wildnis bleiben lokale Ergänzungen organisch möglich, zunächst ohne feste Obergrenze. Wachstum und Wiederbesuche später beobachten. Übliche Gefahr beschreibt eine Erwartung ohne feste Ranggrenzen, Anpassung an die Spielerentwicklung oder Zugangsschranken. Spielerwissen und tatsächliche Lage bleiben getrennt. Keine neuen Reiseetappen. Die konkreten Karten, Teilungen und Einrichtungen sind Forschungsvorschläge. Keine Produktfreigabe.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "15.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-33",
+    "ENT-478",
+    "ENT-482",
+    "ENT-483",
+    "ENT-409",
+    "ENT-410"
+   ],
+   "belege": [
+    [
+     "Welterweiterung Phase 3C · Ortsbücher und Erkundungsübersichten",
+     "recherche/AVERETH_WELTERWEITERUNG_PHASE_3C/README.md"
     ]
    ]
   }

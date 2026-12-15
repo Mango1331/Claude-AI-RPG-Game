@@ -1,3 +1,4 @@
+import {designs} from './regional_dungeons.js';
 import { recordWork, vestQuest } from '../party_rewards.js';
 import { following } from '../party.js';
 // Patch 8 (Living Dungeons, docs/PATCH8_LIVING_DUNGEONS.md): what makes a true Dungeon (src/v4/dungeon.js, its
@@ -161,6 +162,14 @@ function floorRun(floor, n, cycle, key, root) {
     // the ref names the encounter by its place in the level, never by a plural word (V3 reads "…_ghouls" as one creature
     // standing for a group: src/delta.js isGroupCreature)
     const slots = floor.slots.map((sl, i) => {
+        if (sl.formations) {
+            // Frozen for this instance. Never re-draw on a return, swipe or deferred floor.
+            const offset=roll(`${key}|${n}|${sl.id}|formation`);
+            const roster=sl.formations[(offset+cycle-1)%sl.formations.length];
+            const levels=roster.map((_,j)=>between(`${k}|${sl.id}|lv|${j}`,floor.spans[j===0?sl.role:'minion']));
+            return {id:sl.id,role:sl.role,name:sl.name||null,species:roster[0].species,anchor:roster[0].anchor,
+                count:roster.length,type:null,levels,roster,ref:`${base}_c${cycle}_l${n}_e${i+1}`,entities:[],at:null,taken:null};
+        }
         const species = Array.isArray(sl.species) ? pick(`${k}|${sl.id}|species`, sl.species) : sl.species;
         const count = sl.role === 'minion' ? between(`${k}|${sl.id}|count`, sl.count || [1, 2]) : 1;
         const span = floor.spans[sl.role] || floor.spans.minion;
@@ -187,7 +196,7 @@ export function trackPace(x, n) {
 export function establishEvents(s, content, root) {
     const p = s.places?.[root];
     if (!p?.dungeon?.real || livingOf(s, root)) return [];
-    const spec = content.dungeons?.get(root)?.living || {};
+    const spec = content.dungeons?.get(root)?.living || designs[p.atlas] || {};
     const L = content.rules.living;
     const key = `${s.rng?.seed ?? 0}|${root}`;
     const c = p.dungeon;
@@ -413,7 +422,15 @@ export function wanderSlot(s, root, floor) {
 /** The companies inside on this level now (PULSE package B: a meeting in the Dungeon is one of them). */
 export const companiesHere = (s, root, floor) => (s.dungeons?.[root] ? companiesOn(s, s.dungeons[root], floor) : []);
 /** How the story names a slot's encounter (DUNGEON AHEAD, PULSE). */
-export const slotSay = (sl) => `${sl.count > 1 ? `${sl.count} ${sl.species}${/s$/.test(sl.species) ? '' : 's'}` : sl.name ? `${titled(sl.name)} (${sl.species})` : `a ${sl.species}`}`;
+function mixedText(sl) {
+    const groups=new Map();
+    for(const [i,m] of sl.roster.entries()){
+        const label=(i===0 && sl.name ? titled(sl.name)+' · ' : '')+m.species+(m.range?' (ranged)':m.band==='MEDIUM'?' (behind)':'');
+        groups.set(label,(groups.get(label)||0)+1);
+    }
+    return [...groups].map(([label,n])=>n+' × '+label).join(', ');
+}
+export const slotSay = (sl) => sl.roster ? mixedText(sl) : `${sl.count > 1 ? `${sl.count} ${sl.species}${/s$/.test(sl.species) ? '' : 's'}` : sl.name ? `${titled(sl.name)} (${sl.species})` : `a ${sl.species}`}`;
 
 /** Once seen, the current cycle's individuals replace its design-time head count. */
 export function encounterRoster(s, slot, only = null) {
@@ -524,7 +541,7 @@ export function slotForNew(s, content, d, arrivedAt, prose = '') {
     const ahead = x.ahead?.turn === s.turn && x.ahead.cycle === x.cycle ? [x.ahead, ...(x.ahead.next ? [x.ahead.next] : [])] : [];
     for (const a of ahead.filter((a) => a.floor === floor)) {
         const sl = free.find((sl) => sl.id === a.slot);
-        if (sl && (normText(d.ref) === normText(sl.ref) || (d.anchor === sl.anchor && d.more !== true))) return hit(sl);
+        if (sl && (normText(d.ref) === normText(sl.ref) || ((d.anchor === sl.anchor || sl.roster?.some(m=>m.anchor===d.anchor)) && d.more !== true))) return hit(sl);
     }
     // An explicitly visible creative foe may fill one unambiguous compatible slot, including a later guard.
     // Occupied slots (even elsewhere), other floors/cycles, and larger/smaller groups are never repurposed.
@@ -562,8 +579,10 @@ export function slotEntityEvents(s, content, hit, ids, at) {
     // until .280 they got the calendar's new cycle)
     const own = instanceOf(x, floor);
     const ev = ids.map((id, i) => ({ t: 'entity.updated', d: { id, set: {
-        level: slot.levels[i] ?? slot.levels[0], type, slot: { dungeon: root, cycle: own.cycle, floor, id: slot.id, role: slot.role, instance: own.instance },
-        ...(slot.name && ids.length === 1 ? { name: titled(slot.name.replace(/^the /i, '')), known_name: null } : {}),
+        level: slot.levels[i] ?? slot.levels[0], type:slot.roster && i ? 'normal' : type,
+        slot: { dungeon: root, cycle: own.cycle, floor, id: slot.id, role: slot.roster && i ? 'minion' : slot.role, instance: own.instance },
+        ...(slot.roster?.[i]?.range ? {volley:slot.roster[i].range} : {}),
+        ...(slot.name && (ids.length === 1 || (slot.roster && !i)) ? { name: titled(slot.name.replace(/^the /i, '')), known_name: null } : {}),
     } } }));
     ev.push({ t: 'dungeon.slot', d: { id: root, ...own, floor, slot: slot.id, set: { entities: ids, at, ...(at ? { met_turn: s.turn } : {}), ...(hit.story_ref && /^[a-z]+\.[a-z0-9_]+$/i.test(hit.story_ref) && hit.story_ref !== slot.ref ? { story_ref: hit.story_ref } : {}) } } });
     return ev;
@@ -1087,14 +1106,19 @@ export function cullPopulation(s, content, root, counts, { levels = null } = {})
         if (levels?.length && !levels.includes(Number(k))) continue;
         // .281 (ENT-348): with the level's instance (its own draw), for keys that name the encounter
         const own = { floor: Number(k), cycle: f.cycle ?? calendar, instance: f.instance ?? instanceId(k, f.cycle ?? calendar) };
-        for (const sl of f.slots) if (counts(sl, own)) n += sl.count || 1;
+        for (const sl of f.slots) {
+            if (sl.roster) sl.roster.forEach((member,i)=>{
+                if (counts({...sl,...member,count:1,role:i?'minion':sl.role,name:i?null:sl.name},own)) n++;
+            });
+            else if (counts(sl, own)) n += sl.count || 1;
+        }
     }
     return n;
 }
 /** The name of the encounter a Living Dungeon's creature belongs to (its slot's spec), or null. */
 export function slotNameOf(s, e) {
     const sl = e?.slot && s.dungeons?.[e.slot.dungeon]?.floors?.[e.slot.floor]?.slots?.find((y) => y.id === e.slot.id);
-    return sl?.name || null;
+    return sl?.formations && sl.role!==e.slot.role ? null : sl?.name || null;
 }
 
 // ------------------------------------------------------------------------------------------------ Guild contracts
@@ -1232,7 +1256,7 @@ function slotState(s, sl) {
     return up ? `${up} of ${n} alive${down ? `; ${down}` : ''}` : `all ${n} defeated (${down})`;
 }
 /** A slot's encounter by its name, or its kind and how many of them (met: the individuals the engine made). */
-const slotName = (sl) => (sl.name ? titled(sl.name) : `${sl.entities.length || sl.count} ${sl.species}`);
+const slotName = (sl) => sl.roster ? slotSay(sl) : (sl.name ? titled(sl.name) : `${sl.entities.length || sl.count} ${sl.species}`);
 /** What he knows of a level (the HUD, the planner): met encounters, cleared or not; nothing he has not seen. */
 export function floorText(s, x, n, { all = false } = {}) {
     const f = x.run.floors[n];
@@ -1363,7 +1387,7 @@ export function catalogLines(s, { extractor = false } = {}) {
         const slot = thresholdSlot(s);
         if (!slot) return [];
         if (slot.entities.length) return ['Previously seen across this threshold: '+encounterRoster(s,slot)+'. Reuse these identities.'];
-        return ['If individually visible across the threshold: {"type":"creature","ref":"'+slot.ref+'","anchor":"'+slot.anchor+'","count":'+slot.count+',"here":true,"across":"<what shows them>","desc":[one short description per individual]}, then a position line for their distance. This reserved ref is never an independent remote group. Sounds alone are clues.'];
+        return [(slot.roster ? slotSay(slot)+'. One line for the entire formation. ' : '')+'If individually visible across the threshold: {"type":"creature","ref":"'+slot.ref+'","anchor":"'+slot.anchor+'","count":'+slot.count+',"here":true,"across":"<what shows them>","desc":[one short description per individual]}, then a position line for their distance. This reserved ref is never an independent remote group. Sounds alone are clues.'];
     }
     const mine = Math.max(1, floorAt(s, s.scene.at));
     const L = [floorText(s, x, mine)];
@@ -1378,7 +1402,7 @@ export function catalogLines(s, { extractor = false } = {}) {
             const sl = x.run.floors[a.floor]?.slots.find((y) => y.id === a.slot);
             // PULSE package B: a wandering minion comes to him where he is, it is not met where he arrives
             if (sl?.entities.length && encounterRoster(s, sl)) { listed.add(sl.ref); L.push('ENGINE ENCOUNTER '+sl.ref+': '+encounterRoster(s,sl)+'. Use existing IDs; no new group.'); }
-            else if (sl && !slotMet(sl) && !resolved(s, sl)) L.push(`ENGINE ENCOUNTER (level ${a.floor}): when the reply shows ${sl.name ? titled(sl.name) : `the ${sl.species}${sl.count > 1 ? 's' : ''}`} ${a.wander ? 'coming to him here' : 'where he arrives'}, report {"type":"creature","ref":"${sl.ref}","species":"${sl.species}","anchor":"${sl.anchor}","count":${sl.count}}`);
+            else if (sl && !slotMet(sl) && !resolved(s, sl)) L.push(`ENGINE ENCOUNTER (level ${a.floor}): when the reply shows ${sl.roster ? slotSay(sl)+' (one line for the whole formation)' : sl.name ? titled(sl.name) : `the ${sl.species}${sl.count > 1 ? 's' : ''}`} ${a.wander ? 'coming to him here' : 'where he arrives'}, report {"type":"creature","ref":"${sl.ref}","species":"${sl.species}","anchor":"${sl.anchor}","count":${sl.count}}`);
         }
     }
     // .281 (ENT-346, DQ-B1/V5): a met encounter that is not resolved, whose individuals stand here (apart from him: where

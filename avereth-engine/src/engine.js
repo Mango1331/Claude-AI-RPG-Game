@@ -512,6 +512,9 @@ export function materialise(s, content, dice, emit, id) {
         const level = e.level || (band ? dice.int(band[0], band[1], 'creature level') : lo && hi ? dice.int(lo.min, hi.max, 'creature level') : chooseCreatureLevel(area, content, dice));
         const profile = scaleCreature(anchor, level, e.type || 'normal', content, e.variation || null);
         // Monster A2 (.186): a humanoid's weapon, fixed with its profile; a melee weapon names its attack (values unchanged)
+        // Only individually authored quill beetles use this formation role.
+        if (e.slot && e.volley==='MEDIUM' && anchor.id==='arthropod')
+            profile.attack={...profile.attack,name:'Quill shower',range:e.volley};
         const gear = creatureGear(s, content, e, anchor);
         if (gear) {
             profile.gear = gear;

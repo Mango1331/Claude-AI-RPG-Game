@@ -548,7 +548,7 @@ test('patch 5 (21, 22): an escort goes the whole way: Brother Aldric is with him
         assert.ok(s.scene.present.includes('npc.aldric'));
         await say(g, '*we go on to Thornwick*', { type: 'journey.continue', quote: 'we go on to Thornwick' });
         const to = Object.values(s.places).find((p) => /thornwick/i.test(p.name) && p.kind !== 'interior');
-        const arrival = await g.reply('By evening they reach Thornwick.', { expected: {}, deltas: [{ seq: 1, type: 'arrive', at: to ? to.id : { new: { name: 'Thornwick', kind: 'site', parent: 'realm.duskreach' } }, forced_by: null, with: null }] });
+        const arrival = await g.reply('By evening they reach Thornwick.', { expected: {}, deltas: [{ seq: 1, type: 'arrive', at: to ? to.id : { new: { name: 'Thornwick', kind: 'settlement', parent: 'realm.duskreach' } }, forced_by: null, with: null }] });
         s = g.state();
         assert.match(s.places[s.scene.at].name, /Thornwick/, JSON.stringify(arrival.record.extraction));
         assert.ok(s.scene.present.includes('npc.aldric'), 'he arrives with him');

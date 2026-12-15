@@ -63,7 +63,7 @@ import { freeObjectId, itemTraits, itemProfile, priceAudit, gearRetailPrice, gea
 import { groupMembers, groupWords as groupWordsOf, resolveRef, resolvePersonRef } from './identity.js';
 import { combatTruth, stripFalseDeaths } from './combat_truth.js';
 import { anchorFor, speciesAnchor, templateFor, npcTemplate, rulesetOf } from '../content.js';
-import { sealRefusal, gateCheck, gateState, entryGroup, gateOfferId, entryLine, aheadEvents, clearDone, livingOf, floorAt, slotMet, resolved, nextSlot, thresholdSlot, witnessedOccupants, slotForNew, resolvedSlotNamed, slotEntityEvents, establishEvents, syncEvents, insideOf, instanceOf } from './living.js';
+import { sealRefusal, gateCheck, gateState, entryGroup, gateOfferId, entryLine, aheadEvents, clearDone, livingOf, floorAt, slotMet, resolved, nextSlot, thresholdSlot, witnessedOccupants, slotForNew, resolvedSlotNamed, slotEntityEvents, slotSay, establishEvents, syncEvents, insideOf, instanceOf } from './living.js';
 import { jobOf, paymentJob, recordJobWork } from './private_jobs.js';
 // the one narration check a P path reads (a paid treatment of a party member, case recover)
 import { threadById, planWindow } from '../threads.js';
@@ -219,6 +219,7 @@ export function roleReading(text) {
     return 'occupation';
 }
 
+import {dungeonAddress} from './regional_dungeons.js';
 import {matchAddress, fixedAddress, parentOf} from './geography.js';
 
 // ------------------------------------------------------------------------------------------------ places
@@ -259,7 +260,13 @@ function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false } =
         }
     } else if (c && ['region','district','settlement','realm'].includes(n.kind)) {
         const existing=placeIdentity(s,ref,null,{c,reported});
-        return existing ? {id:existing} : {error:'use an established address or a local site'};
+        if (existing) return {id:existing};
+        // Imported contracts can already bind a destination by title before
+        // its first physical visit (Mill Ford, Thornwick). Respect that prior commitment.
+        const word=' '+normText(n.name)+' ';
+        const committed=n.kind==='settlement' && Object.values(s.quests||{}).some(q=>
+            (' '+normText(q.title)+' ').includes(word) || q.objectives?.some(o=>normText(o.where)===normText(n.name)));
+        if (!committed) return {error:'use an established address or a local site'};
     }
     // .286 (OPT G1, place_refs.js localKind): open country hung in a place of a settlement is an open site there
     const kind0 = address ? address.kind : localKind(s, n.kind, pid, c);
@@ -293,7 +300,7 @@ function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false } =
     for (let k = 2; s.places[id]; k++) id = `${pid.startsWith('loc.') ? pid : 'loc'}.${slug(n.name)}_${k}`;
     const p = s.places[pid];
     emit({ t: 'place.created', d: { place: { id, name: String(n.name).slice(0, 80), kind: n.kind, parent: pid, realm: p?.realm ?? null, tags: [], by: 'reply',
-        ...(address ? {atlas:address.id,...(address.kind==='settlement' ? {sub:address.type} : {})} : {}),
+        ...(address ? {atlas:address.id,...dungeonAddress(address.id),...(address.kind==='settlement' ? {sub:address.type} : {})} : {}),
         created: { turn: s.turn, minute: s.clock.minute }, ...(reported ? { known: 'reported', reports: [] } : {}), ...(dun && Number.isInteger(n.level) ? { level: n.level } : {}) } } });
     return { id };
 }
@@ -1249,7 +1256,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 return [];
             }
         }
-        if (hit) d = { ...d, ref: hit.slot.ref, species: hit.slot.species, anchor: hit.slot.anchor, count: hit.slot.count, stronger: null, more: true };
+        if (hit) d = { ...d, ref: hit.slot.ref, species: hit.slot.species, anchor: hit.slot.anchor, count: hit.slot.count, stronger: null, more: true, ...(hit.slot.roster ? {armed:null,threat:true,life_stage:"adult"} : {}) };
         // A large group of skittish animals (their body-plan's temperament: a flock, a herd, a flight of birds) that nobody
         // set on Alaric is the scene's background, one fact, not a dozen combat profiles (live 30.09.2026: twelve penned
         // sheep). A pack of aggressive, defensive or cautious creatures stays individual, whatever its size, and so do
@@ -1259,7 +1266,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // 4.3.0-c.6.6.24: on the planner path a background group is one the reply shows as no foe (threat: false), not one
         // of a "skittish" body plan
         const background = cPath ? d.threat === false : anchor?.temperament === 'skittish';
-        if (background && d.count > 4 && !hunted(d, anchor) && !s.encounter && !hostileRefs.has(normText(d.ref))) {
+        if (!hit && background && d.count > 4 && !hunted(d, anchor) && !s.encounter && !hostileRefs.has(normText(d.ref))) {
             setFactEvents(s, { s: s.scene.at, p: 'background_fauna', o: `${d.count} ${d.species}`, source: { kind: 'narration', msg }, importance: 0.3 }).forEach(emit);
             return [];
         }
@@ -1292,7 +1299,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const before = new Set(Object.keys(s.entities));
         const entries = [];
         // (User30 .289 A2: a group of people who face him – foeGroup – is as many persons as it counts)
-        const count = kind === 'creature' || (kind === 'npc' && d.count > 1) ? Math.max(1, Math.min(12, d.count || 1)) : 1;
+        const count = hit ? hit.slot.count : kind === 'creature' || (kind === 'npc' && d.count > 1) ? Math.max(1, Math.min(12, d.count || 1)) : 1;
         // Patch 4 (live 18.10.2026: the quarry wolves, named again as a group of four, would have been four more): the
         // creatures of this kind already here are the ones the reply names again, the same individuals with their HP,
         // places and letters; only those beyond them are new. One that joins a running fight (hostile in this reply)
@@ -1365,9 +1372,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             // of beetle L, and taken for it): a ref the engine numbers for a newcomer names no creature that exists at all
             const numbered = own.length > 0 || count > 1;
             for (let n = count + 1; kind === 'creature' && n < count + 64 && (entries.some((x) => normText(x.ref) === normText(ref)) || (numbered ? takenRef(ref) : absentRef(ref))); n++) ref = `${d.ref} ${n}`;
+            const member=hit?.slot.roster?.[i-1];
             entries.push(kind === 'npc'
                 ? { ref, kind: 'npc', name: d.name || undefined, anonymous: !d.name, desc: [...(d.role ? [d.role] : []), ...(d.desc || [])], traits: (d.desc || []).join(', '), band: d.band || undefined, ...(d.newcomer ? { newcomer: true } : {}) }
-                : { ref, present: d.present !== false, kind: 'creature', name: undefined, species: d.species, anchor: d.anchor, desc: sightAt ? [d.desc[i-1]] : spread && d.desc?.length === count ? [d.desc[i - 1]] : d.desc || [], band: bandOf(i) || unplaced });
+                : { ref, present: d.present !== false, kind: 'creature', name: undefined, species: member?.species || d.species, anchor: member?.anchor || d.anchor, desc: sightAt ? [d.desc[i-1]] : member ? [member.species] : spread && d.desc?.length === count ? [d.desc[i - 1]] : d.desc || [], band: member?.band || bandOf(i) || unplaced });
         }
         const joins = kind === 'creature' && d.present !== false && s.encounter && hostileRefs.has(normText(d.ref));
         if (joins) grant('envelope.fight'); // introduced by this reply: an ambush or a reinforcement is the world's move
@@ -3098,7 +3106,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             const reserved = !!sl.entities.length;
             const ids = newEntity({ seq: 0, type: 'creature.new', ref: sl.ref, species: sl.species, anchor: sl.anchor, desc: [], count: sl.count, present: true, band: 'MEDIUM', more: true }, 'creature', { slot: { root: x.id, floor: a.floor, slot: sl, existing: reserved } });
             if (ids.length && reserved) corrections.push('ENGINE ENCOUNTER — here: '+ids.map(id=>s.entities[id].name).join(', '));
-            else if (ids.length) corrections.push(`ENGINE ENCOUNTER — ${sl.name ? sl.name : `${sl.count} ${sl.species}${sl.count > 1 ? 's' : ''}`} ${sl.count > 1 ? 'are' : 'is'} here in ${placeName(s, freshPart)} (the engine placed ${sl.count > 1 ? 'them' : 'it'} for this part of level ${a.floor}): the next reply shows ${sl.count > 1 ? 'them' : 'it'} at once.`);
+            else if (ids.length) corrections.push(`ENGINE ENCOUNTER — ${sl.roster ? slotSay(sl) : sl.name ? sl.name : `${sl.count} ${sl.species}${sl.count > 1 ? 's' : ''}`} ${sl.count > 1 ? 'are' : 'is'} here in ${placeName(s, freshPart)} (the engine placed ${sl.count > 1 ? 'them' : 'it'} for this part of level ${a.floor}): the next reply shows ${sl.count > 1 ? 'them' : 'it'} at once.`);
         }
     }
 

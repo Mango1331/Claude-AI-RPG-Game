@@ -120,3 +120,60 @@ test('World | named quarry and destination survive a crowded area, no unknown de
     x.places[t.id].known='unknown';
     assert.doesNotMatch(context(),/scree adder|crystal beetle/);
 });
+import {designs} from '../../src/v4/regional_dungeons.js';
+import {establishEvents,cullPopulation,slotSay,syncEvents} from '../../src/v4/living.js';
+import {dungeonText} from '../../src/v4/dungeon.js';
+import {walk,delve,inject,hero,fightAll,living} from './patch8_lib.js';
+import {foldChat} from '../../src/host.js';
+
+test('World | every additional Dungeon is discoverable, lazy, classified privately and redraws only on reset',()=>{
+    for (const id of Object.keys(designs)) {
+        const [s,p]=report(base,atlasPlaces.get(id).name);
+        assert.equal(p.atlas,id);
+        assert.ok(!s.dungeons?.[p.id]);
+        assert.equal(dungeonText(s,p.id),null);
+        for (const e of establishEvents(s,c,p.id)) applyEvent(s,e);
+        const x=s.dungeons[p.id], first=x.run.floors[1].slots[0];
+        assert.equal(establishEvents(s,c,p.id).length,0);
+        const members=Object.values(x.run.floors).flatMap(f=>f.slots.flatMap(sl=>sl.roster));
+        for (const m of members) assert.ok(c.anchors.has(m.anchor));
+        for (const kind of new Set(members.map(m=>m.anchor))) assert.equal(
+            cullPopulation(s,c,p.id,sl=>sl.anchor===kind),members.filter(m=>m.anchor===kind).length);
+        s.clock.minute=x.cycle_start+x.reset_min+1;
+        syncEvents(s,c,e=>applyEvent(s,e));
+        assert.equal(s.dungeons[p.id].cycle,2);
+        assert.notDeepEqual(s.dungeons[p.id].run.floors[1].slots[0].roster,first.roster,id);
+    }
+});
+test('World | Scarp Hold through the host, mixed encounter, player targets, saved roles, clear',async()=>{
+    const game=await campaign(c);
+    const [,place]=report(base,'Scarp Hold');
+    const root=place.id;
+    inject(game,[{t:'place.created',d:{place}}]);
+    hero(game);
+    await walk(game,root,{text:'*I go to Scarp Hold*',prose:'A signal cord hangs over a stair.'});
+    assert.equal(game.state().scene.at,root);
+    const first=living(game,root).run.floors[1].slots[0];
+    assert.match(slotSay(first),/ranged/);
+    await delve(game,'Outer relay',{root});
+    const snapshot=structuredClone(game.chat);
+    const state=game.state();
+    const seen=living(game,root).run.floors[1].slots[0];
+    assert.equal(seen.entities.length,3);
+    const foes=seen.entities.map(id=>state.entities[id]);
+    assert.deepEqual(foes.map(e=>e.species),first.roster.map(m=>m.species));
+    assert.deepEqual(foes.map(e=>e.profile.attack.range),first.roster.map(m=>m.range||'ENGAGED'));
+    assert.equal(new Set(foes.map(e=>e.id)).size,3);
+    for(let i=0;i<8;i++){
+        await fightAll(game);
+        if(living(game,root).run.floors[1].cleared) break;
+        await delve(game,'Signal gallery '+i,{root});
+    }
+    const floor=living(game,root).run.floors[1];
+    assert.ok(floor.cleared);
+    const group=floor.slots.flatMap(sl=>sl.entities.map(id=>game.state().entities[id]));
+    assert.equal(group.filter(e=>e.slot.role==='boss').length,1);
+    assert.equal(group.filter(e=>e.slot.role==='guard').length,1);
+    assert.equal(group.filter(e=>e.anchor==='goblin_shaman').at(-1).profile.attack.range,'MEDIUM');
+    assert.deepEqual(foldChat(snapshot).state.dungeons[root].run.floors[1].slots[0],seen);
+});

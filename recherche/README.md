@@ -4,6 +4,7 @@ Wegweiser zu Berichten, nicht zweite Statusdatei. Aktuelle Arbeiten und Freigabe
 
 ## Aktuelle Entwicklungsgrundlage
 
+- **Questforschung · Gildenbrett und Gildenaufträge auf .295 (15.12.2026, nicht freigegeben)** · [Bericht und Entscheidungsvorlage](AVERETH_QUESTFORSCHUNG/README.md) · [Entscheidungen](AVERETH_QUESTFORSCHUNG/06_EMPFEHLUNG_UND_ENTSCHEIDUNGEN.md) · [Vereinfachung](AVERETH_QUESTFORSCHUNG/07_VEREINFACHUNG.md) · [Schlankes Brett](AVERETH_QUESTFORSCHUNG/Schlankes-Brett.html) · [Ausbau-Prototyp .292](AVERETH_QUESTFORSCHUNG/Gildenbrett.html)
 - **Lebendige Welt .295 auf A0** · [Bericht und Abnahme](AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Installation](AVERETH_LEBENDIGE_WELT/INSTALLATION.md) · [98 Landschaften](AVERETH_LEBENDIGE_WELT/07_JAGDGRUENDE.md) · [33 Dungeonziele](AVERETH_LEBENDIGE_WELT/08_DUNGEONS.md)
 - **Feinschliff I .294 auf A0** · [Abschlussbericht, direkte Vergleiche und ST-Paket](AVERETH_FEINSCHLIFF_I/README.md) · [Bestandsprüfung und offene Fragen](AVERETH_FEINSCHLIFF_I/BESTAND.md)
 - **Lebendige Welt · Forschung auf .293** · [Bericht und Entscheidungsvorlage](AVERETH_LEBENDIGE_WELT/README.md) · [Acht Jagdgründe](AVERETH_LEBENDIGE_WELT/Jagdgruende.html)

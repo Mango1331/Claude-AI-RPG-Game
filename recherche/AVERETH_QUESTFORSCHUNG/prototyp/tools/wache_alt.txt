@@ -1,0 +1,21 @@
+function wache(s, q, k, reisen, ab) {
+  const h = k.halten, schutz = h.schuetzling && s.wesen[h.schuetzling]
+  const ankuenfte = ab == null ? [] : [...(standortBei(s, ab) === k.ort ? [{ pos: ab, minute: minuteBei(s, ab) }] : []),
+    ...reisen.filter(x => x.nach === k.ort && x.pos > ab)]
+  for (const a of ankuenfte) {
+    if (h.ab != null ? a.minute > h.ab : a.minute >= h.bis) break       // zu spät auf den Posten gekommen
+    const weg = reisen.find(x => x.pos > a.pos)                          // jede spätere Engine-Reise verlässt den Posten
+    const frist = s.log.find(x => x.t === 'zeit' && x.minute >= h.bis && x.pos > a.pos)
+    if (weg && (!frist || weg.pos < frist.pos)) {
+      if (h.ab != null && weg.minute < h.ab) continue                    // vor Wachbeginn gegangen: kein Bruch
+      return { erfuellt: false, unmoeglich: true, warum: 'Posten vor Ablauf verlassen' }
+    }
+    const fiel = schutz?.tot?.pos
+    if (fiel != null && (!frist || fiel < frist.pos)) return { erfuellt: false, unmoeglich: true, warum: `${schutz.name} ist gefallen` }
+    return frist ? { erfuellt: true, at: frist.pos, perf: `wache:${q.id}` } : { erfuellt: false, warum: 'die Wache läuft' }
+  }
+  if (h.ab != null && s.minute > h.ab) return { erfuellt: false, unmoeglich: true, warum: 'nicht rechtzeitig auf dem Posten' }
+  if (s.minute >= h.bis) return { erfuellt: false, unmoeglich: true, warum: 'das Zeitfenster hat sich geschlossen' }
+  if (schutz && !schutz.lebt) return { erfuellt: false, unmoeglich: true, warum: `${schutz.name} ist gefallen` }
+  return { erfuellt: false, warum: `noch nicht erreicht: ${k.name ?? k.ort}` }
+}

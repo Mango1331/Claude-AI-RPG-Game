@@ -1,0 +1,14 @@
+function wache(s, q, k, reisen, ab) {
+  // Posten = Kette von Engine-Pausen (Ereignis `wache {bis}`, wie die Produktpause rest/sleep/wait) am Ort, lückenlos von höchstens
+  // halten.ab bis mindestens halten.bis, ohne Engine-Reise dazwischen; Getragenes/Gefolge wird an jeder Pause gebucht.
+  const h = k.halten, schutz = h.schuetzling && s.wesen[h.schuetzling]
+  const passt = x => x.t === 'wache' && x.ort === k.ort && (!k.traegt || x.traegt.includes(k.traegt)) && (!k.mit || x.mit.includes(k.mit))
+  for (const start of s.log.filter(x => passt(x) && x.von <= (h.ab ?? h.bis - 1))) {
+    let ende = start
+    for (const x of s.log.filter(y => y.pos > start.pos)) { if (x.t === 'reise' && !x.erzaehlt) break; if (passt(x) && x.von === ende.bis) ende = x }
+    if (ende.bis >= h.bis && ab != null && ende.pos >= ab && !(schutz?.tot && schutz.tot.pos <= ende.pos)) return { erfuellt: true, at: ende.pos, perf: `wache:${q.id}` }
+  }
+  if (h.ab != null ? s.minute > h.ab : s.minute >= h.bis) return { erfuellt: false, unmoeglich: true, warum: 'das Zeitfenster hat sich geschlossen' }
+  if (schutz && !schutz.lebt) return { erfuellt: false, unmoeglich: true, warum: `${schutz.name} ist gefallen` }
+  return { erfuellt: false, warum: `noch nicht erreicht: ${k.name ?? k.ort}` }
+}

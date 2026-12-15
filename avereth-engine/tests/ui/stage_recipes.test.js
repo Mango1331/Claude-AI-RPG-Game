@@ -150,3 +150,33 @@ test('B4/B5 | gallery exposes only projected scenes, including actual ammo, move
     assert.equal(hit.hits[0].before,hit.hits[0].after);
     assert.equal(hit.recipe.impact,'absorb');
 });
+
+test('B5 | only exact, observed catalogue discharges identify natural magic',()=>{
+    for (const [id,fx] of [['goblin_shaman','bolt'],['spirit','spark']]) {
+        const {attack,damage_type}=content.anchors.get(id);
+        assert.equal(damage_type,'magical');
+        const action={kind:'attack',skillName:attack};
+        assert.equal(recipeFor(action,{kind:'monster'}).fx,fx);
+        assert.equal(recipeFor({...action,skill:'dyn.unknown'},{kind:'monster'}).fx,'strike');
+        assert.equal(recipeFor({...action,item:'a'},{kind:'monster'}).fx,'strike');
+        assert.equal(recipeFor(action,{kind:'npc'}).fx,'strike');
+    }
+});
+
+test('B5 | contact, recovery and ambush use the observed band and individual strike',()=>{
+    const attack={kind:'attack',skill:'mage.flame_lance',opening:true};
+    const shot=(band,h)=>recipeFor({...attack,band},null,[h]);
+    const near=shot('ENGAGED',{}),far=shot('LONG',{}),kill=shot('LONG',{critical:true,defeated:true});
+    assert.equal(near.windup,far.windup);
+    assert.ok(near.contact<far.contact);
+    assert.equal(far.impact,'burn');
+    assert.equal(kill.impact,'critical');
+    assert.equal(kill.contact,far.contact);
+    assert.ok(kill.duration>far.duration);
+    const {api,record}=fixture('mage.flame_lance');
+    record.strikes[0].crit={ambush:true,multiplier:1.5};
+    const [b]=battleScore(combatResult(api));
+    assert.equal(b.recipe.impact,'critical');
+    assert.ok(b.hits[0].critical);
+    assert.equal(b.hits[0].crit,undefined);
+});

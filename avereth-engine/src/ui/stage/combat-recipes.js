@@ -54,12 +54,13 @@ const areas = new Set(['wave','cleave','fan']);
 // An allowlisted projection of the public, executed skill. No free text
 // (including its flavour), stat, formula, unspent strike or origin is copied.
 export function motionOf(skill) {
-    if (!skill) return null;
-    const kinds = new Set((skill.effects || []).map(x=>x.kind));
-    const element = (skill.aspects || []).map(a=>String(a).toLowerCase()).find(a=>aspects.has(a));
+    if (!skill || (skill.effects && !Array.isArray(skill.effects))) return null;
+    const kinds = new Set((skill.effects || []).map(x=>x?.kind));
+    const element = Array.isArray(skill.aspects) && skill.aspects.map(a=>String(a).toLowerCase()).find(a=>aspects.has(a));
     const magical = skill.attack?.damage_type==='magical';
     const area = kinds.has('area');
-    const precise = skill.tags?.includes('Precision');
+    const tags = Array.isArray(skill.tags) ? skill.tags : [];
+    const precise = tags.includes('Precision');
     let shape;
     if (skill.attack) {
         if (magical) shape = area ? 'wave' : 'bolt';
@@ -71,7 +72,7 @@ export function motionOf(skill) {
             else if (precise) shape = 'thrust';
             else shape = 'strike';
         }
-    } else if (kinds.has('reposition')) shape = skill.tags?.includes('Arcane') ? 'blink' : 'dodge';
+    } else if (kinds.has('reposition')) shape = tags.includes('Arcane') ? 'blink' : 'dodge';
     else if (kinds.has('barrier')) shape = 'ward';
     else if (kinds.has('incoming_damage_reduction') || kinds.has('damage_reduction_next')) shape = 'deflect';
     else if (kinds.has('temp_def') || kinds.has('temp_mdef')) shape = 'guard';
@@ -103,6 +104,12 @@ function design(e,actor) {
             return [physical(actor?.weapon,base),'fixed'];
         return [base,'fixed'];
     }
+    // The two catalogue discharges have no Skill ID. Match only their
+    // exact public receipt labels, never a hidden profile or narration.
+    if (e.kind==='attack' && actor?.kind==='monster' && !e.skill && !e.item) {
+        if (e.skillName==='Hex bolt') return ['bolt','fixed'];
+        if (e.skillName==='Magical discharge') return ['spark','fixed'];
+    }
     const form = e.motion?.shape;
     if (form && Object.hasOwn(timing,form)) return [form,'composed'];
     if (e.kind==='path') return ['walk','fallback'];
@@ -120,11 +127,11 @@ export function recipeFor(e,actor,hits=[],strike=0,count=1) {
     const scale = Math.min(1.35,base.scale*(composed?.scale || 1));
     const critical = hits.some(h=>h.critical);
     const impact = !hits.length ? null : hits.some(h=>h.absorbed>0) ? 'absorb' : critical ? 'critical' :
-        fx==='flame' ? 'burn' : ['heavy','cleave','charge'].includes(fx) ? 'impact' : 'hit';
+        element==='fire' ? 'burn' : ['heavy','cleave','charge'].includes(fx) ? 'impact' : 'hit';
     const charge = magic.has(fx) && base.windup>=900 && !strike ? 'cast' : null;
     // A follow-up springs from the preceding strike. Farther launches take
     // longer to cross the stage, independently of how many targets were hit.
-    const extra = projectile ? ({SHORT:90,MEDIUM:210,LONG:360}[e.band] || 0) : 0;
+    const extra = projectile ? e.band==='SHORT'?90:e.band==='MEDIUM'?210:e.band==='LONG'?360:0 : 0;
     const windup = strike ? Math.round(base.windup*.55) : base.windup;
     const contact = windup + base.contact-base.windup + extra;
     const recovery = hits.some(h=>h.defeated) ? Math.max(2560,base.release+750) :

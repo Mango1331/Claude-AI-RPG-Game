@@ -2,11 +2,12 @@ import { tau, clamp, ease, noise, glow, paint, polygon, gem, star, scatter } fro
 
 // Impact, lingering light and free particles share an anchor and a clock,
 // not a simulation. The caller has already checked the target and absorption.
-function flare(c, { radius:r, critical, colors, p }) {
+function flare(c, { radius:r, critical, colors, p, floor }) {
     const [shade, light, edge] = colors;
     const hot = 1 - ease(p*3.25);
     glow(c,0,0,r*2.48,shade,.56*(1-p));
     glow(c,0,0,r*1.06,light,.85*hot);
+    glow(c,0,floor,r*1.79,light,.64*(1-p)**2,.21);
     if (hot > 0) star(c,0,0,hot*r*(critical ? 1.31 : .75),edge,critical ? -.62 : .34);
 }
 
@@ -68,7 +69,15 @@ function vortex(c, { radius:r, colors, p }) {
 }
 
 function ring(c, { radius:r, colors, p, floor, magic, critical, fx }) {
-    if (!magic && !critical && fx !== 'heavy') return;
+    if (!magic && !critical && fx !== 'heavy') {
+        // A short, faint ripple for the lighter physical contacts.
+        const power = .61*(1-ease(p*1.71));
+        c.beginPath();
+        c.ellipse(0,floor,r*(.27+p*.8),r*(.083+p*.16),0,0,tau);
+        paint(c,colors[1],2.2,power);
+        paint(c,colors[2],.91,power);
+        return;
+    }
     c.beginPath();
     c.ellipse(0,floor,r*(.42+p),r*(.13+p*.17),0,0,tau);
     paint(c,colors[1],3.3,.61*(1-p));
@@ -142,9 +151,12 @@ function sparks(c, { radius:r, colors, critical, detail, magic, p }) {
 }
 
 function cinders(c, data) {
-    sparks(c,data);
     const { radius:r, colors, detail, p } = data;
+    c.save();
+    c.globalAlpha *= 1-ease(p);
     scatter(c,0,r*.24,r*1.21,p,colors,26*detail,true);
+    c.restore();
+    sparks(c,data);
 }
 
 function shards(c, { radius:r, colors, detail, p }) {
@@ -183,7 +195,7 @@ export function impact(c, { age, colors, detail, magic, fx, parts }, actor, hit)
     c.save();
     c.translate(actor.x,actor.y);
     if (Object.hasOwn(impacts,parts.impact)) {
-        glow(c,0,floor,radius*1.79,colors[1],.64*(1-p)**2,.21);
+        if (parts.impact !== 'flare') glow(c,0,floor,radius*1.79,colors[1],.64*(1-p)**2,.21);
         impacts[parts.impact](c,data);
     }
     if (Object.hasOwn(echoes,parts.echo)) echoes[parts.echo](c,data);

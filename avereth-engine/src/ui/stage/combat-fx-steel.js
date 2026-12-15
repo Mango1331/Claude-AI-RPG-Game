@@ -28,7 +28,7 @@ function point(c,{source,targets,variant,colors,fx,flight,age,r}){
     if(long){
         for(let i=0;i<2;++i){
             const x=-width*(.36+i*.32);
-            const h=r*(spring?.54:low?.27:.4)*(i?.92:.68)*p;
+            const h=Math.min(r,length*.84)*(spring?.54:low?.27:.4)*(i?.92:.68)*p;
             c.beginPath();c.ellipse(x,0,h*.36,h,low?.47:spring?-.44:-.18,-1.62,1.64);
             paint(c,light,r*.05,.37);paint(c,edge,1.35,.86);
         }
@@ -41,6 +41,32 @@ function point(c,{source,targets,variant,colors,fx,flight,age,r}){
         c.quadraticCurveTo(-width*.49,0,0,0);paint(c,light,1.9,.87);
     }
     c.restore();
+    // Carry the accent behind the coat when the actual gap is too small
+    // for a pressure ring. The board and the footprint never move here.
+    if(long){
+        c.save();
+        c.translate(source.x,source.feet);
+        c.scale(source.facing || 1,1);
+        c.globalAlpha*=ease(flight*1.6)*(1-ease(age/.21));
+        const trail=c.createLinearGradient(-r*1.84,0,0,0);
+        trail.addColorStop(0,light+'00');trail.addColorStop(.68,light+'bd');trail.addColorStop(1,edge);
+        for(let i=0;i<3;i++){
+            const start=-r*(1.16+i*.35)*p;
+            const y=-r*(.78+i*.18);
+            c.beginPath();
+            if(spring){
+                c.moveTo(start,-r*.15);
+                c.quadraticCurveTo(-r*.51,y*1.56,0,y*1.1);
+            }else if(low){
+                c.moveTo(start,-r*(.18+i*.06));
+                c.quadraticCurveTo(-r*.76,r*(.24+i*.04),r*.12,-r*.12);
+            }else{
+                c.moveTo(start,y*.73);c.quadraticCurveTo(-r*.76,y*.77,-r*.13,y);
+            }
+            paint(c,trail,1.3+i*.42,.74);
+        }
+        c.restore();
+    }
 }
 
 // An unarmed figure leaves a little pocket of displaced air. Keep it
@@ -121,9 +147,13 @@ export function steel(c,d){
 function dodge(c,r,colors,progress,variant){
     const p=ease(progress),[,light,edge]=colors;
     const duck=variant==='duck',bound=variant==='bound';
+    const drift=ease((progress-.21)*1.8);
+    c.globalAlpha*=ease(progress*4)*(1-ease((progress-.53)*3.1));
     for(let i=0;i<3;i++){
         const y=-r*(duck?.37:bound?.25:.84+i*.29);
-        const x=-r*(bound?.12:.49);
+        const x=-r*(bound?.12:.49)+r*(drift-.52)*(bound?.65:1.04);
+        const stroke=c.createLinearGradient(x-r*.43,0,x+r*1.38,0);
+        stroke.addColorStop(0,light+'00');stroke.addColorStop(.43,edge);stroke.addColorStop(1,light+'00');
         c.beginPath();
         if(duck)c.ellipse(0,y,r*(.41+p*.58+i*.06),r*(.09+i*.055),-.18,Math.PI*p,tau*.96);
         else if(bound){
@@ -133,7 +163,7 @@ function dodge(c,r,colors,progress,variant){
             c.moveTo(x-r*.44,y+r*.16);
             c.bezierCurveTo(x,y-r*.25,x+r*.82,y+r*.26,x+r*1.12,y-r*.13);
         }
-        paint(c,light,3,.43);paint(c,edge,1.2,.65);
+        paint(c,stroke,4,.28);paint(c,stroke,1.45,.78);
     }
 }
 

@@ -1,3 +1,4 @@
+import {weaponAnchors,closeup} from './combat-contact.js';
 import {playRig,rigStart} from './rig.js';
 import {battleArt} from './combat-art.js';
 import {paintBattle} from './combat-effects.js';
@@ -57,7 +58,7 @@ function actor(host,f,api,variant) {
         resources.textContent=['mp','sta'].filter(k=>pools[k]).map(k=>k.toUpperCase()+' '+pools[k].value+'/'+pools[k].max).join('  ·  ');
     }
     refresh();
-    return {f,node,hud,face,body,floor,hp,number,badge,pools,refresh,play,sync,stop,hero,type,jointed,grip,basis,
+    return {f,node,hud,face,body,floor,hp,number,badge,pools,refresh,play,sync,stop,hero,type,jointed,grip,basis,anchors:weaponAnchors(face),
         facing:f.side==='hostile'?-1:1,defeated:false};
 }
 
@@ -126,10 +127,11 @@ export function createScene(host,api,result,score,variant) {
         const foe=a.f.side==='hostile'?pc:actors.find(b=>b.f.side==='hostile' && b.arrived);
         face(a,foe?world(foe)-world(a):a.facing);
     }
-    let from,targets,path,release=false,impact=false,fall=false,step=0,crystal=null;
+    let launch,trace,from,targets,path,release=false,impact=false,fall=false,step=0,crystal=null;
     function begin(b,clock) {
         const {e,pose}=b;
         impact=false;release=false;fall=false;step=0;crystal=null;
+        launch=null;trace=[];
         from=units.get(e.actor);
         path=slots.trips.get(b);
         targets=b.hits.map(h=>units.get(h.target)).filter(Boolean);
@@ -174,7 +176,8 @@ export function createScene(host,api,result,score,variant) {
             a.number.textContent=value==null?'':value===0?'0':'−'+value;
             if(h.absorbed)add(a.number,'small','ac-block',h.absorbed+' absorbiert');
             if(a.pools.hp && Number.isFinite(h.after))a.pools.hp.value=h.after;
-            a.refresh();a.play(h.absorbed && !lost?'block':h.critical?'stagger':'hit',clock,h.defeated?640:875);
+            a.refresh();a.play(h.absorbed && !lost?'block':h.critical?'stagger':'hit',clock,h.defeated?640:875,
+                from?.type==='skeleton' && !from.f.weapon && b.recipe.fx==='strike' ? {variant:b.recipe.variant || 'rake'}:undefined);
             if(h.critical)add(a.number,'small','ac-block','Kritisch');
         }
     }
@@ -224,6 +227,7 @@ export function createScene(host,api,result,score,variant) {
         const near=spread && spread>=closest && closest<.395 && slots.span>1 ?
             blend(.395,closest*slots.span,clamp((spread/closest-1)/(slots.span-1))) : spread;
         const shift=a=>(.5+(a.x+camera-.5)*(spread?near/spread:1))*width;
+        const pair=!reduced && closeup(b,t,from,targets,shift);
         stage.style.setProperty('--ac-pan',camera*width+'px');
         for(const a of shown) {
             const scale=a.type==='wolf' ? .7 : 1;
@@ -233,19 +237,20 @@ export function createScene(host,api,result,score,variant) {
             const hit=impact && targets.includes(a);
             const fallProgress=a.defeated?(hit?clamp((t-contact-430)/1410):1):0;
             const strikePose=a===from && e.kind==='attack' && !b.recipe.projectile;
-            const lunge=strikePose && targets.length?Math.min(width*(b.recipe.pose==='lunge'?.11:.056),Math.abs(shift(targets[0])-x)*.28)*Math.sin(Math.PI*clamp(t/(contact*1.86))):0;
+            const focus=pair && pair(a);
+            const lunge=!pair && strikePose && targets.length?Math.min(width*(b.recipe.pose==='lunge'?.11:.056),Math.abs(shift(targets[0])-x)*.28)*Math.sin(Math.PI*clamp(t/(contact*1.86))):0;
             const knock=hit?Math.sin(p*Math.PI)*a.height*.079:0;
             const bob=path && a===from && !a.jointed?Math.abs(Math.sin(progress*(path.length>2?6:3)*Math.PI))*a.height*.036:0;
-            const offset=reduced?0:a.facing*(lunge-knock);
-            a.point={id:a.f.id,x:x+offset,y:feet-a.height*scale*.50,feet,height:a.height,facing:a.facing};
+            const offset=reduced?0:a.facing*(lunge-knock)+(focus?.dx || 0);
+            a.point={id:a.f.id,x:x+offset,y:feet-a.height*scale*.50+(focus?.dy || 0),feet,height:a.height,facing:a.facing};
             if(a.type==='mage' && !a.jointed)a.point.crystal={x:x+a.facing*a.height*.224,y:feet-a.height*.84};
             a.node.style.transform=a.hud.style.transform=`translate3d(${x}px,${feet}px,0)`;
-            a.body.style.transform=`translate(${offset}px,${reduced?0:-bob}px)`;
+            a.body.style.transform=`translate(${offset}px,${reduced?0:-bob+(focus?.dy || 0)}px)`;
             a.node.style.zIndex=String(a===from?5:hit?4:a.defeated?1:2);
             if(!a.jointed && !reduced && a.defeated) {
                 a.body.style.transform+=` rotate(${-a.facing*81*ease(fallProgress)}deg)`;
             }
-            a.body.style.opacity=String(1-.66*fallProgress);
+            a.body.style.opacity=String((1-.66*fallProgress)*(focus?.opacity ?? 1));
             if(path && a===from && b.recipe.pose==='blink' && !reduced)
                 a.body.style.opacity=String(1-clamp(Math.sin(Math.PI*clamp((t-b.recipe.windup)/(contact-b.recipe.windup)))*1.6));
             if(e.kind==='enter' && !api.framing?.has(a.f.id) && b.enter.some(en=>en.actor===a.f.id))a.node.style.opacity=a.hud.style.opacity=String(reduced?1:clamp(progress*3));
@@ -277,11 +282,21 @@ export function createScene(host,api,result,score,variant) {
                 from.point.crystal=crystal;
             }
             if(from && !from.grip && (e.kind==='attack' || e.kind==='skill')){
-                const hand=from.face.querySelector('[data-joint=hand]')?.getScreenCTM();
-                if(hand){
-                    const box=stage.getBoundingClientRect();
-                    const len={sword:88,knife:51,axe:73,spear:104,club:63}[from.f.weapon] || 0;
-                    from.point.tip={x:hand.e-len*hand.c-box.x,y:hand.f-len*hand.d-box.y};
+                const box=stage.getBoundingClientRect();
+                const {windup,projectile}=b.recipe;
+                if(projectile && !launch && t>=windup) {
+                    from.sync(clock-t+windup);
+                    launch=from.anchors(box)?.launch;
+                    from.sync(clock);
+                }
+                const current=from.anchors(box);
+                if(current){
+                    const {tip,grip}=current;
+                    if(!projectile && t>=windup && t<=contact+120){
+                        trace.push({tip,grip});
+                        if(trace.length>8)trace.shift();
+                    }
+                    Object.assign(from.point,{tip,grip,launch:launch || current.launch,trace});
                 }
             }
             paintBattle(context,b,t,from?.point,targets.map(a=>a.point).filter(Boolean),variant,shown.filter(a=>!a.defeated || targets.includes(a)).map(a=>a.point));

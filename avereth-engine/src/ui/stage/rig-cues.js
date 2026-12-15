@@ -1,4 +1,4 @@
-import { posture as pose, platform } from './rig-form.js';
+import { posture as pose } from './rig-form.js';
 
 // Local gestures only. The caller places the entire figure and owns release,
 // impact and recovery. Each gesture here has its accent at .5, retimed in
@@ -59,20 +59,8 @@ export function spell(action) {
     }
 }
 
-function looseArrow() {
-    // At full draw the near fist follows the nock. The strand is a separate
-    // pivot, so only it snaps back when the release hand moves to the cheek.
-    const draw=(at,x,hx,y,fx,bend,arrow=1)=>({
-        ...pose(at,x,109,-3,hx,y,-15,[fx,y],-3,9,platform,0),bowstring:bend,arrow
-    });
-    return [draw(.12,81,110,86,136,.25),draw(.24,80,97,68,146,.57),
-        draw(.4,78,70,63,145,.93),draw(.47,77,65,63,145,1),
-        draw(.5,77,61,63,145,.02,0),draw(.56,76,50,63,145,.08,0),draw(.69,78,69,75,140,.01,0)];
-}
-
 export function strike(action) {
     switch(action){
-        case 'bow':return looseArrow();
         case 'heavy':return [
             pose(.15,73,117,3,96,105,34,[122,85],8,-8),
             pose(.32,69,113,-14,59,46,-46,[106,55],-13,4),
@@ -119,7 +107,7 @@ export function strike(action) {
                 pose(.73,89,112,4,122,r?48:76,14,[127,102],-10,15)];
         }
         case 'thrust':case 'lunge':{
-            const long=action==='lunge', reach=long?[48,180,22,146,187,0]:platform;
+            const long=action==='lunge', reach=long?[48,180,22,146,187,0]:undefined;
             return [
                 pose(.2,74,116,4,92,93,68,[131,78],-5,8),
                 pose(.38,69,long?125:117,-8,56,94,91,[124,64],-5,-7),

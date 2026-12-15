@@ -107,6 +107,8 @@ function framesOf(name,samples,loop,action) {
             const a=round(angle(i,t));
             const scale=landing?'fold':name==='body'&&p.stretch?'stretch':null;
             let transform=(root?position+' ':'')+`rotate(${a}deg)`;
+            if(name==='drawSleeve')transform=`scaleY(${angle(i,t).toFixed(4)})`;
+            if(name==='drawReach')transform=`translateY(${a}px)`;
             if(name==='weaponScale')transform=`scaleY(${Math.min(1.2,Math.max(.1,a))})`;
             if(width)transform+=` scaleX(${Math.min(1.2,Math.max(.65,width(i,t))).toFixed(4)})`;
             if(scale) {

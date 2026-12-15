@@ -1,6 +1,8 @@
 import { rest, limb } from './rig-form.js';
 import { steps, collapse, gestures } from './rig-step.js';
 import { strike, spell } from './rig-cues.js';
+import { bowDraw } from './rig-bow.js';
+import { evade, boneSwipe, boneRecoil } from './rig-evade.js';
 import { wolf, other } from './rig-animals.js';
 
 const walking=action=>['walk','run','sneak'].includes(action);
@@ -30,9 +32,14 @@ function twoLegs(type,action,weapon,recipe) {
     if(action==='rest')return [start];
     if(action==='idle')return breathing(start,type);
     if(action==='death')return [start,...collapse(weapon)];
-    if(walking(action))return steps(type,action,weapon,start,recipe.loop);
+    if(walking(action))return steps(type,action,weapon,start,recipe.loop,recipe.variant);
     if(action==='attack'||action==='strike')action=basic(weapon);
-    const moves=spell(action)||strike(action)||gestures(action,weapon);
+    const variant=recipe.variant;
+    if(action==='bow')return [start,...bowDraw(variant),{...start,at:1}];
+    const bone=['skeleton','bones','gravekeeper'].includes(type)&&action==='fist'&&!weapon;
+    const evadeAs=action==='dodge'?'duck':action==='sidestep'||action==='evade'?'sway':'';
+    const moves=bone ? boneSwipe(variant) : evadeAs ? evade(variant||evadeAs,weapon) :
+        (action==='hit' && boneRecoil(variant,weapon)) || spell(action)||strike(action)||gestures(action,weapon);
     if(!moves)return breathing(start,type);
     // A larger body transfers more weight into the same local stroke.
     const weight=['chief','brute','ogre','warden'].includes(type)?1.28:1;
@@ -55,7 +62,7 @@ function twoLegs(type,action,weapon,recipe) {
 }
 
 export function poses(type,action,weapon,recipe={}) {
-    const samples=type==='wolf'?wolf(action,recipe.loop):
+    const samples=type==='wolf'?wolf(action,recipe.loop,recipe.variant):
         ['beetle','queen','slime','wisp'].includes(type)?other(type,action,recipe.loop):
         twoLegs(type,action,weapon,recipe);
     // Only the performing actor is retimed. A hit or fall belongs to its

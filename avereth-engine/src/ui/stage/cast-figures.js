@@ -1,4 +1,4 @@
-import { propLayer } from './rig-arms.js';
+import { propLayer, sleeve } from './rig-arms.js';
 import { night, sun, bone, brass, gold, steel, fill, ink, pen, dot, stud, group, place, shard, jade, ruby, frost, propArt } from './cast-palette.js';
 import { goblinFace, deadFace } from './cast-masks.js';
 
@@ -108,7 +108,7 @@ export function bipeds(j,type,weapon) {
         const shield=bare?'':plate||boss?pauldron(plate||c,boss):
             pen('#754331','M-9 5 10 8 M-8 12 9 15',4)+pen('#c89261','M-8 5 9 8 M-7 12 8 15');
         return j(far?'farShoulder':'shoulder',far?15:-14,-42,
-            j(far?'farArm':'arm',0,0,segment(skin,28,stout)+shield+lower));
+            j(far?'farArm':'arm',0,0,sleeve(segment(skin,28,stout),shield,lower,weapon==='bow'&&!far)));
     }
     function leg(far) {
         const [d,m,h]=plate||skin||['#694c47',bone,sun];

@@ -1,6 +1,6 @@
 // Original artwork for Avereth. All paths are in the local coordinates of a joint.
 // No unique SVG identifiers, dynamic URLs, external styles or game text in markup.
-import { jointTransform, propLayer } from './rig-arms.js';
+import { jointTransform, propLayer, sleeve } from './rig-arms.js';
 import { propArt } from './cast-palette.js';
 import { castBody } from './cast-art.js';
 const line='#12141d', black='#191923', shine='#fff3c6', gold='#d6943d', light='#ffdb82', brass='#92512e',
@@ -143,7 +143,10 @@ function arm(j,type,c,plate,far,weapon) {
     const prop=(weapon==='bow')!==far?'':weapon==='staff'?staff:weapon==='sword'?blade(-88,steel[2]):
         weapon==='knife'?blade(-51,steel[2]):propArt(weapon);
     const fill=plate?plate[2]:mage?'#dd9267':hide;
-    const hand=j(far?'farHand':'hand',0,28,propLayer(prop,weapon)+mitten(fill,!prop && ((mage&&weapon!=='bow')||!weapon)));
+    const draw=weapon==='bow'&&!far;
+    const fingers=draw?place(1,1,group(ink(fill,'M-3 -5 5 -6 8 -4 5 0 8 2 6 5 0 5Z')+
+        pen(line,1.3,'M0 -1 5 0M0 2 6 3'),'data-joint="fingers"')):'';
+    const hand=j(far?'farHand':'hand',0,28,propLayer(prop,weapon)+mitten(fill,!prop&&!draw&&(mage||!weapon))+fingers);
     const lower=j(far?'farElbow':'elbow',0,28,
         ink(leather,'M-9 0Q0 -13 9 0L5 27H-6Z')+cuff(plate||iron,27)+hand);
     const upper=ink(c[0],'M-11 -3 9 0 9 22 5 30 -9 27Z')+
@@ -151,7 +154,7 @@ function arm(j,type,c,plate,far,weapon) {
     const shoulder=plate?pauldron(plate,false):ink(c[1],'M-13 12Q-15 -9 -3 -10L8 -8 12 11 0 18Z')+
         path(c[2],'M-10 4Q-7 -11 7 -5L8 4 0 10Z')+pen(gold,2,'M-12 9 0 14 11 8')+star(0,3);
     return j(far?'farShoulder':'shoulder',far?15:-14,-42,
-        j(far?'farArm':'arm',0,0,upper+shoulder+lower));
+        j(far?'farArm':'arm',0,0,sleeve(upper,shoulder,lower,draw)));
 }
 function leg(j,plate,far) {
     const c=plate||[dark,leather,hide,'#cd8959'];

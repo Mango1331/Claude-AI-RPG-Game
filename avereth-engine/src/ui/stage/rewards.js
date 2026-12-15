@@ -26,6 +26,7 @@ function heading(m) {
     if (m.levels.length > 1) return 'Mehrfachaufstieg';
     if (m.levels.length) return 'Stufenaufstieg';
     if (m.learned.length) return m.learned[0][0];
+    if (m.registered) return 'Bei der Gilde registriert';
     if (m.guild) return 'Gildenrang';
     if (m.dungeon) return 'Ebene geschafft';
     if (m.completed) return 'Auftrag erfüllt';
@@ -33,6 +34,7 @@ function heading(m) {
     if (m.victory) return 'Sieg';
     if (m.offers) return 'Entwicklung verfügbar';
     if (m.gold) return m.gold < 0 ? 'Bezahlt' : 'Erhalten';
+    if (m.received) return 'Erhalten';
     if (m.transfer) return 'Übergeben';
     return m.items.length ? 'Beute' : 'Erfahrung';
 }
@@ -63,12 +65,12 @@ function medallion(m, animated) {
 }
 
 export function rewardsHtml(m, animated = true) {
-    const rich = !!(m.levels.length || m.rank || m.dungeon || m.special || m.learned.length || m.guild);
+    const rich = !!(m.victory || m.levels.length || m.rank || m.dungeon || m.special || m.learned.length || (m.guild && !m.registered));
     const title = heading(m);
     const prompt = m.levels.length && m.free ? 'points' : m.offers ? 'offers' : '';
     const subtitle = join([m.victory && title !== 'Sieg' && 'Sieg',
         m.dungeon && m.dungeon.name + (m.dungeon.floor ? ' · Ebene ' + m.dungeon.floor + ' geschafft' : ''),
-        m.completed && 'Auftrag erfüllt · ' + m.completed]);
+        m.completed && (title === 'Auftrag erfüllt' ? m.completed : 'Auftrag erfüllt · ' + m.completed)]);
     const rewards = [
         m.rank && 'Rang ' + m.rank, m.guild && 'Gilde · ' + m.guild,
         ...m.learned.map(([type, name]) => title === type ? name : type + ' · ' + name),
@@ -78,11 +80,11 @@ export function rewardsHtml(m, animated = true) {
             `<strong style="--reveal:${Math.min(idx, 5) * 350 + 310}ms">→ ${esc(lv)}</strong>`).join('')}</div>` : '';
     const main = m.special;
     const itemText = ordinaryLoot(m.items);
-    const icon = !rich && (m.gold ? 'coins' : m.offers || m.accepted ? 'book' : 'chest');
+    const icon = !rich && (m.registered || m.accepted || m.offers ? 'book' : m.gold ? 'coins' : 'chest');
     const special = main ? [main, ...m.items.filter(o => o.special && o !== main)].map(o =>
         `<div class="avr-gem"><strong>${esc(lootLine(o))}</strong><span>${esc(details(o))}</span></div>`).join('') : '';
     return `<article class="avr-toast ${rich ? 'avr-festival' : 'avr-brief'}${main ? ' avr-rare' : ''}${animated ? ' avr-animate' : ''}">
-        <button type="button" class="avr-close" aria-label="Belohnung ausblenden">×</button>
+        <button type="button" class="avr-close" aria-label="Meldung schließen">×</button>
         ${rich ? medallion(m, animated) : sprite(icon)}
         <div class="avr-main">
             <div role="status" aria-atomic="true">
@@ -108,17 +110,12 @@ export function playRewards(host, api) {
     const animated = api.motion === 'full';
     host.innerHTML = rewardsHtml(m, animated);
     const plate = host.firstElementChild;
-    let timer;
-    function finish() { clearTimeout(timer); plate.remove(); }
-    const show = () => {
-        clearTimeout(timer);
-        timer = setTimeout(finish, plate.classList.contains('avr-festival') ? 9200 : 5100);
-    };
+    // Keep both sizes until dismissed or invalidated. An older frame's cleanup
+    // must target only its own plate, even if a new receipt has taken its place.
+    const finish = () => plate.remove();
     plate.querySelector('.avr-close').onclick = finish;
     // The frame opens the selected book through the ordinary delegated click.
     plate.querySelector('.avr-cta')?.addEventListener('click', () => queueMicrotask(finish));
-    plate.addEventListener('focusin', () => clearTimeout(timer));
-    plate.addEventListener('focusout', show);
-    show();
+    api.onReward?.(m);
     return finish;
 }

@@ -5,7 +5,8 @@ import { gunzipSync } from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { foldChat } from '../../src/host.js';
 import { rewardModel, gearSummary } from '../../src/ui/stage/rewards-model.js';
-import { rewardsHtml } from '../../src/ui/stage/rewards.js';
+import { rewardsHtml, playRewards } from '../../src/ui/stage/rewards.js';
+import { applyEvent } from '../../src/state.js';
 import { statusModel } from '../../src/ui/model/status.js';
 import { pools } from '../../src/ui/stage/surface.js';
 
@@ -58,6 +59,63 @@ test('A small guild notice mentions the document only when it was actually recei
     assert.ok(html.includes('Gildenschein im Gepäck'));
     const events = r.events.filter(e => e.t !== 'object.created');
     assert.equal(rewardModel({ ...r, events }, content).slip, false);
+});
+
+test('Registration and shopping are compact. Even a victory without level gains earns the seal.', () => {
+    const join = rewardModel(receipt('s01_stadt', 9), content);
+    assert.ok(join.registered);
+    assert.match(rewardsHtml(join), /avr-brief[\s\S]*registriert[\s\S]*Novice[\s\S]*−20 Gold/);
+    assert.match(rewardsHtml(rewardModel(receipt('s08_handel', 23), content)), /avr-brief[\s\S]*−2 Gold[\s\S]*trail ration/);
+    const win = rewardModel(receipt('s01_stadt', 91), content);
+    assert.deepEqual(win.levels, []);
+    assert.match(rewardsHtml(win), /avr-festival[\s\S]*Sieg[\s\S]*\+255 XP/);
+});
+
+test('A handover uses the visible change of holder, including part of a stack', () => {
+    const { after: before } = receipt('s01_stadt', 91);
+    const item = Object.values(before.objects).find(o => o.name.includes('Wolf Fang') && o.qty > 1);
+    const npc = 'npc.recipient';
+    const hand = { t: 'object.moved', d: { id: item.id, qty: 1, split: 'obj.part', to: { entity: npc } } };
+    const after = structuredClone(before);
+    applyEvent(after, hand);
+    const outgoing = rewardModel({ before, after, events: [hand] }, content);
+    assert.match(rewardsHtml(outgoing), /avr-brief[\s\S]*Übergeben/);
+    const back = { t: 'object.moved', d: { id: 'obj.part', to: { entity: 'pc' } } };
+    const final = structuredClone(after);
+    applyEvent(final, back);
+    const received = rewardModel({ before: after, after: final, events: [back] }, content);
+    assert.match(rewardsHtml(received), /avr-brief[\s\S]*Erhalten[\s\S]*Wolf Fang/);
+    assert.equal(received.items[0].count, 1);
+    final.objects['obj.part'].hidden = true;
+    assert.equal(rewardModel({ before: after, after: final, events: [back] }, content), null);
+    after.scene.concealed = [npc];
+    assert.equal(rewardModel({ before, after, events: [hand] }, content), null);
+});
+
+test('Both plates wait for dismissal. Disposing an older receipt cannot remove a new one.', t => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const host = {
+        set innerHTML(html) {
+            const close = {};
+            const plate = this.firstElementChild = {
+                close, querySelector: sel => sel === '.avr-close' ? close : null,
+                classList: { contains: cls => html.includes(cls) }, addEventListener() {},
+                remove: () => { if (host.firstElementChild === plate) host.firstElementChild = null; },
+            };
+        },
+    };
+    const presented = [];
+    const show = i => playRewards(host, { receipt: receipt('s01_stadt', i), content, onReward: m => presented.push(m.gold) });
+    const cleanup = show(9);
+    t.mock.timers.tick(60_000);
+    assert.ok(host.firstElementChild);
+    show(91);
+    cleanup();
+    t.mock.timers.tick(60_000);
+    assert.ok(host.firstElementChild);
+    host.firstElementChild.close.onclick();
+    assert.equal(host.firstElementChild, null);
+    assert.deepEqual(presented, [-20, 0]);
 });
 
 test('Special quality, guide value and effects are read from the acquired gear', () => {

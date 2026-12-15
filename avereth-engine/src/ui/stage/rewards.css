@@ -41,14 +41,14 @@
 /* Portrait seal and banner occupy only the stage field, never the reader or editor.
    The plate catches clicks over obscured controls. Its surroundings remain live. */
 #avs-rewards {
-    position: absolute; inset: 0; z-index: 4; display: grid; place-items: center;
+    position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; grid-template-columns: minmax(0, 1fr);
     pointer-events: none; overflow: clip; isolation: isolate;
 }
 #avs-rewards .avr-toast {
     --avr-foil: #f9d999; --avr-dust: #ebb34f; --avr-glint: #fff1bd;
     --avr-sigil: clamp(148px, min(25cqw,38cqh), 224px);
     display: flex; position: relative; align-items: center; gap: clamp(10px,2cqw,32px);
-    width: min(680px, calc(100% - 44px)); padding: clamp(18px,3cqh,32px) clamp(22px,3cqw,38px);
+    width: min(680px, calc(100% - 44px)); padding: clamp(18px,3cqh,32px) 52px clamp(18px,3cqh,32px) clamp(22px,3cqw,38px);
     isolation: isolate; color: #fff5dc; font: 15px/1.4 AvText, sans-serif;
     text-align: left; text-shadow: 0 2px 3px #020913; overflow-wrap: anywhere; pointer-events: auto;
 }
@@ -58,7 +58,7 @@
     background: radial-gradient(ellipse at 18% 72%,#11637177,transparent 58%),
         linear-gradient(118deg,#071524f7,#0b1c2df7 46%,#162535fa 100%);
     border-radius: 2px 20px; box-shadow: inset 0 0 0 4px #0f1721, inset 0 0 0 5px #caab6d70,
-        0 22px 60px #010712c9, 0 0 0 80vmax #0313253b;
+        0 22px 60px #010712c9;
 }
 #avs-rewards .avr-toast::after {
     content: ''; position: absolute; top: -1px; height: 2px; left: 10%; right: 10%;
@@ -67,7 +67,7 @@
 }
 #avs-rewards .avr-main { min-width: 0; flex: 1; max-height: calc(100cqh - 82px); overflow: auto; }
 #avs-rewards .avr-cap {
-    max-width: calc(100% - 28px); font-weight: 600; color: var(--avr-glint); letter-spacing: .12em;
+    font-weight: 600; color: var(--avr-glint); letter-spacing: .12em;
     text-transform: uppercase; font-size: clamp(11px,1.35cqw,13px);
 }
 #avs-rewards .avr-head {
@@ -87,8 +87,8 @@
 #avs-rewards .avr-route strong { color: #fff0bf; }
 #avs-rewards .avr-itemline { color: #dbd3bc; font-size: 14px; }
 #avs-rewards .avr-close {
-    position: absolute; top: 9px; right: 9px; width: 32px; height: 32px; border-radius: 50%;
-    padding: 0; border-color: #d7bb7f66; font-size: 21px; line-height: 1;
+    position: absolute; z-index: 1; top: 9px; right: 9px; width: 36px; height: 36px; border-radius: 50%;
+    padding: 0; color: #ffe4a8; border-color: #d7bb7faa; font-size: 24px; line-height: 1;
 }
 #avs-rewards .avr-cta {
     background: linear-gradient(140deg,#ffe6af,#d6ab63); color: #231b13; text-shadow: none;
@@ -117,12 +117,15 @@
     text-shadow: 0 2px 7px #37230b, 0 0 14px #ffd27677;
 }
 #avs-rewards .avr-brief {
-    align-self: start; width: fit-content; max-width: min(590px,92%); margin-top: min(22cqh,130px);
+    --avr-gap: min(22cqh,130px);
+    align-self: start; width: fit-content; max-width: min(540px,92%); margin-top: var(--avr-gap);
     gap: 16px; padding: 18px 56px 18px 25px;
 }
 #avs-rewards .avr-brief::before { box-shadow: 0 8px 30px #010712b0; }
+#avs-rewards .avr-brief .avr-main { max-height: calc(100cqh - var(--avr-gap) - 48px); }
 #avs-rewards .avr-brief > .avr-art { width: 53px; }
-#avs-rewards .avr-brief .avr-head { font-size: 26px; margin: 0; }
+#avs-rewards .avr-brief .avr-head { font-size: clamp(20px,4cqw,26px); margin: 0; }
+#avs-rewards .avr-brief .avr-learned { margin: 2px 0; }
 #avs-rewards .avr-brief .avr-numbers { margin: 0; }
 #avs-rewards .avr-sparks { position: absolute; inset: 50%; }
 #avs-rewards .avr-sparks i {
@@ -153,17 +156,17 @@
     #avs-rewards .avr-festival { margin-inline-start: clamp(0px, 1230px - 100cqw, 100cqw - 720px); }
 }
 @container field (max-width: 560px) {
-    #avs-rewards .avr-festival { width: calc(100% - 20px); padding: 19px 14px; --avr-sigil: 112px; }
+    #avs-rewards .avr-festival { width: calc(100% - 20px); padding: 19px 50px 19px 14px; --avr-sigil: 112px; }
     #avs-rewards .avr-main { font-size: 13px; }
     #avs-rewards .avr-numbers { font-size: 15px; gap: 5px 9px; }
     #avs-rewards .avr-itemline { font-size: 12px; }
-    #avs-rewards .avr-brief { padding: 14px 42px 14px 14px; }
+    #avs-rewards .avr-brief { padding: 14px 50px 14px 14px; }
 }
 @container field (max-width: 384px) or (max-height: 344px) {
     #avs-rewards .avr-crest, #avs-rewards .avr-brief > .avr-art { display: none; }
-    #avs-rewards .avr-toast { padding: 11px 16px; }
-    #avs-rewards .avr-head { font-size: 20px; max-width: calc(100% - 28px); }
-    #avs-rewards .avr-brief { margin-top: 8px; }
+    #avs-rewards .avr-toast { padding: 11px 48px 11px 16px; }
+    #avs-rewards .avr-head { font-size: 20px; }
+    #avs-rewards .avr-brief { --avr-gap: 8px; }
     #avs-rewards .avr-cta { padding: 4px 9px; margin-top: 6px; }
     #avs-rewards .avr-gem { margin: 3px 0; }
 }

@@ -4,7 +4,7 @@ import { itemOf, rankOf } from '../../derived.js';
 import { skillOf, questVisible } from '../../content.js';
 import { guildRankOf } from '../../hud.js';
 import { knownPlace } from '../../v4/place_book.js';
-import { placeName } from '../../v4/domain.js';
+import { membership, placeName } from '../../v4/domain.js';
 import { carriedObjects, heldUnits } from '../../v4/trade.js';
 import { visibleToPc } from '../../party_line.js';
 
@@ -59,6 +59,7 @@ export function rewardModel({ before, after, events = [] }, content) {
     const levels = player.filter(e => e.t === 'level.up').map(e => e.d.level);
     const rank = levels.length && rankOf(sh.level, content) !== rankOf(old.level, content) ? rankOf(sh.level, content) : null;
     const guild = guildRankOf(after) !== guildRankOf(before) ? guildRankOf(after) : null;
+    const registered = !membership(before) && !!membership(after) && events.some(e => e.t === 'guild.registered');
     const learned = [];
     for (const { t, d } of player) {
         if (t === 'class.evolved' && sh.evolution?.name) learned.push(['Klassenentwicklung', sh.evolution.name]);
@@ -84,13 +85,23 @@ export function rewardModel({ before, after, events = [] }, content) {
     const end = events.find(e => e.t === 'encounter.ended')?.d.summary;
     const victory = !!end && !end.pc_dead && !end.pc_escaped && end.reason !== 'negotiated' &&
         !end.escaped?.some(id => visibleToPc(after, id)) && !!end.defeated?.some(id => visibleToPc(after, id));
-    const transfer = events.some(e => e.t === 'object.moved' && e.d.to?.entity && e.d.to.entity !== 'pc' &&
-        before.objects?.[e.d.id]?.holder?.entity === 'pc' && visibleToPc(after, e.d.to.entity));
+    // A handover can move only part of a stack into a new object. Don't turn
+    // a drop on the ground, concealed holder or reverted move into a receipt.
+    let transfer = false, received = false;
+    for (const { t, d } of events) {
+        if (t !== 'object.moved') continue;
+        const from = before.objects?.[d.id], to = after.objects?.[d.split || d.id];
+        const giver = from?.holder?.entity, taker = to?.holder?.entity;
+        if (!giver || !taker || giver === taker || taker !== d.to?.entity || from.hidden || to.hidden) continue;
+        if (giver === 'pc' && visibleToPc(after, taker)) transfer = true;
+        if (taker === 'pc' && visibleToPc(before, giver)) received = true;
+    }
     const loot = events.some(e => e.t === 'object.created' && e.d.object?.holder?.entity === 'pc' &&
         !e.d.object.hidden && ['special_reward', 'loot'].includes(e.d.object.source?.how));
-    if (!victory && !levels.length && !completed && !accepted && !dungeon && !xp && !gold && !guild && !learned.length && !offers && !transfer && !loot) return null;
-    const items = end || gold || loot || completed ? gainedItems(before, after, events, content) : [];
+    if (!victory && !levels.length && !completed && !accepted && !dungeon && !xp && !gold && !guild &&
+        !registered && !learned.length && !offers && !transfer && !received && !loot) return null;
+    const items = end || gold || loot || completed || received || registered ? gainedItems(before, after, events, content) : [];
     const special = items.find(o => o.special && o.effects) || items.find(o => o.special);
-    return { xp, gold, items, special, victory, dungeon, completed, accepted, slip, learned, guild, rank, offers, transfer,
+    return { xp, gold, items, special, victory, dungeon, completed, accepted, slip, learned, guild, registered, rank, offers, transfer, received,
         levels, prior: old.level, free: sh.free_points || 0 };
 }

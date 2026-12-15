@@ -33,10 +33,10 @@ export function rig(f) {
 }
 
 const round=v=>Math.round(v*100)/100;
-function rotations(samples,name) {
+function rotations(samples,name,chain=[]) {
     let prior;
     return samples.map(p=>{
-        let a=p[name];
+        let a=chain.reduce((sum,key)=>sum+p[key],p[name]);
         if(prior!=null)a+=360*Math.round((prior-a)/360);
         prior=a;
         return a;
@@ -61,30 +61,59 @@ function curve(samples,values,loop) {
     };
 }
 
+// A blade, staff or empty hand has a single orientation in the illustration.
+// Interpolating three parent angles and an independent wrist angle can turn
+// the prop a full revolution as the hand crosses the shoulder. Instead solve
+// the wrist against the sampled orientation of the entire chain.
+function rotation(name,samples,loop) {
+    let chain=[];
+    if(samples[0].shoulder) {
+        if(name==='hand')chain=['chest','arm','elbow'];
+        if(name==='farHand')chain=['chest','farArm','farElbow'];
+    }
+    const total=curve(samples,rotations(samples,name,chain),loop);
+    const parents=chain.map(k=>curve(samples,rotations(samples,k),loop));
+    if(!parents.length)return total;
+    return (i,t)=>parents.reduce((a,f)=>a-f(i,t),total(i,t));
+}
+
 function framesOf(name,samples,loop,action) {
-    const angle=curve(samples,rotations(samples,name),loop);
-    const root=name==='root',landing=(name==='cape'||name==='skirt')&&action==='death';
-    const x=root&&curve(samples,samples.map(p=>p.x),loop);
-    const y=root&&curve(samples,samples.map(p=>p.y),loop);
+    const shoulder=name==='shoulder'||name==='farShoulder',root=name==='root';
+    const landing=(name==='cape'||name==='skirt')&&action==='death';
+    const values=get=>curve(samples,samples.map(get),loop);
+    const angle=!shoulder&&rotation(name,samples,loop);
+    const x=(root||shoulder)&&values(p=>root?p.x:p[name][0]);
+    const y=(root||shoulder)&&values(p=>root?p.y:p[name][1]);
+    const width=name==='chest'&&values(p=>p.chestScale??1);
+    const string=name==='bowstring'||name==='arrow';
+    const pull=string&&values(p=>p.bowstring);
     const frames=[];
     for(const [i,p] of samples.entries()){
         const next=samples[i+1];
-        const count=next?Math.max(2,Math.ceil((next.at-p.at)*24)):1;
+        const count=next?Math.max(2,Math.ceil((next.at-p.at)*32)):1;
         for(let k=0;k<count;k++){
             const t=k/count,offset=t?p.at+t*(next.at-p.at):p.at;
+            const position=(root||shoulder)?`translate(${round(x(i,t))}px,${round(y(i,t))}px)`:'';
+            if(shoulder){
+                frames.push({offset,transform:position});
+                continue;
+            }
+            if(string) {
+                const draw=Math.max(.02,pull(i,t));
+                if(name==='arrow')frames.push({offset,transform:`translateX(${round(-8-72*draw)}px)`,opacity:p.arrow});
+                else frames.push({offset,transform:`scaleX(${draw.toFixed(5)})`});
+                continue;
+            }
             const a=round(angle(i,t));
-            const position=root?`translate(${round(x(i,t))}px,${round(y(i,t))}px) `:'';
             const scale=landing?'fold':name==='body'&&p.stretch?'stretch':null;
-            let transform=position+`rotate(${a}deg)`;
+            let transform=(root?position+' ':'')+`rotate(${a}deg)`;
+            if(name==='weaponScale')transform=`scaleY(${Math.min(1.2,Math.max(.1,a))})`;
+            if(width)transform+=` scaleX(${Math.min(1.2,Math.max(.65,width(i,t))).toFixed(4)})`;
             if(scale) {
                 const from=p[scale]||[1,1],to=next?.[scale]||[1,1];
                 transform+=' scale('+from.map((v,k)=>round(v+(to[k]-v)*t)).join(',')+')';
             }
-            if(name==='bowstring')transform=`scaleX(${Math.max(.02,a)})`;
-            if(name==='arrow') {
-                const draw=p.bowstring+(next?next.bowstring-p.bowstring:0)*t;
-                frames.push({offset,transform:`translateX(${round(-72*draw)}px)`,opacity:p.arrow});
-            } else frames.push({offset,transform});
+            frames.push({offset,transform});
         }
     }
     return frames;

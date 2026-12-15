@@ -1,5 +1,6 @@
 // Original artwork for Avereth. All paths are in the local coordinates of a joint.
 // No unique SVG identifiers, dynamic URLs, external styles or game text in markup.
+import { jointTransform, propLayer } from './rig-arms.js';
 import { propArt } from './cast-palette.js';
 import { castBody } from './cast-art.js';
 const line='#12141d', black='#191923', shine='#fff3c6', gold='#d6943d', light='#ffdb82', brass='#92512e',
@@ -12,7 +13,7 @@ const dot=(color,x,y,r)=>`<circle fill="${color}" cx="${x}" cy="${y}" r="${r}"/>
 const group=(children,attr='')=>`<g ${attr}>${children}</g>`;
 const place=(x,y,children)=>group(children,`transform="translate(${x} ${y})"`);
 function hinge(p) {
-    return (joint,x,y,art)=>place(x,y,group(art,`data-joint="${joint}" transform="${joint==='root'?`translate(${p.x} ${p.y}) `:''}rotate(${p[joint]||0})"`));
+    return (joint,x,y,art)=>place(x,y,group(art,`data-joint="${joint}" transform="${jointTransform(p,joint)}"`));
 }
 const rivet=(x,y)=>place(x,y,dot(brass,0,0,3)+dot(light,0,-.8,2)+dot(shine,-.5,-1,1));
 const star=(x,y)=>place(x,y,path(shine,'M0 -5 1 -1 4 0 1 1 0 5 -1 1 -4 0 -1 -1Z'));
@@ -142,14 +143,15 @@ function arm(j,type,c,plate,far,weapon) {
     const prop=(weapon==='bow')!==far?'':weapon==='staff'?staff:weapon==='sword'?blade(-88,steel[2]):
         weapon==='knife'?blade(-51,steel[2]):propArt(weapon);
     const fill=plate?plate[2]:mage?'#dd9267':hide;
-    const hand=j(far?'farHand':'hand',0,28,prop+mitten(fill,!prop && (mage||!weapon)));
+    const hand=j(far?'farHand':'hand',0,28,propLayer(prop,weapon)+mitten(fill,!prop && ((mage&&weapon!=='bow')||!weapon)));
     const lower=j(far?'farElbow':'elbow',0,28,
         ink(leather,'M-9 0Q0 -13 9 0L5 27H-6Z')+cuff(plate||iron,27)+hand);
     const upper=ink(c[0],'M-11 -3 9 0 9 22 5 30 -9 27Z')+
         path(c[1],'M-8 9 8 7 8 19 -4 24Z')+path(c[2],'M-6 12 9 7 6 14 -1 19Z');
     const shoulder=plate?pauldron(plate,false):ink(c[1],'M-13 12Q-15 -9 -3 -10L8 -8 12 11 0 18Z')+
         path(c[2],'M-10 4Q-7 -11 7 -5L8 4 0 10Z')+pen(gold,2,'M-12 9 0 14 11 8')+star(0,3);
-    return j(far?'farArm':'arm',far?15:-14,-42,upper+lower+shoulder);
+    return j(far?'farShoulder':'shoulder',far?15:-14,-42,
+        j(far?'farArm':'arm',0,0,upper+shoulder+lower));
 }
 function leg(j,plate,far) {
     const c=plate||[dark,leather,hide,'#cd8959'];

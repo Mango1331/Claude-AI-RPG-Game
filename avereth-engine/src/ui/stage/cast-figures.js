@@ -1,3 +1,4 @@
+import { propLayer } from './rig-arms.js';
 import { night, sun, bone, brass, gold, steel, fill, ink, pen, dot, stud, group, place, shard, jade, ruby, frost, propArt } from './cast-palette.js';
 import { goblinFace, deadFace } from './cast-masks.js';
 
@@ -100,13 +101,14 @@ export function bipeds(j,type,weapon) {
         group(boss?'scale(1)':type==='scout'?'scale(1 .31)':'scale(.84 .58)',mantle(c,boss))));
     function arm(far) {
         const prop=(!far)!==(weapon==='bow')?propArt(weapon):'';
-        const hand=j(far?'farHand':'hand',0,28,hands(skin,prop,undead));
+        const hand=j(far?'farHand':'hand',0,28,hands(skin,propLayer(prop,weapon),undead));
         const armGuard=plate||boss||skin&&!undead;
         const lower=j(far?'farElbow':'elbow',0,28,segment(skin,28,stout)+
             (armGuard?bracer(plate||umber,true):'')+hand);
         const shield=bare?'':plate||boss?pauldron(plate||c,boss):
             pen('#754331','M-9 5 10 8 M-8 12 9 15',4)+pen('#c89261','M-8 5 9 8 M-7 12 8 15');
-        return j(far?'farArm':'arm',far?15:-14,-42,segment(skin,28,stout)+lower+shield);
+        return j(far?'farShoulder':'shoulder',far?15:-14,-42,
+            j(far?'farArm':'arm',0,0,segment(skin,28,stout)+shield+lower));
     }
     function leg(far) {
         const [d,m,h]=plate||skin||['#694c47',bone,sun];

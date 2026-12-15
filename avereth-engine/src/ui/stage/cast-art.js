@@ -1,3 +1,4 @@
+import { jointTransform } from './rig-arms.js';
 import { group, place } from './cast-palette.js';
 import { bipeds } from './cast-figures.js';
 import { grotto } from './cast-grotto.js';
@@ -15,7 +16,7 @@ export const castPose=rest;
 export function castBody(type,weapon,p=castPose(type,weapon)) {
     const [sx,sy]=sizes[type]||[1,1];
     const j=(name,x,y,art)=>place(x,y,
-        `<g data-joint="${name}" transform="${name==='root'?`translate(${p.x} ${p.y}) `:''}rotate(${p[name]||0})">${art}</g>`);
+        `<g data-joint="${name}" transform="${jointTransform(p,name)}">${art}</g>`);
     const body=grotto(j,type)||bipeds(j,type,weapon);
     return group(`translate(80 196) scale(${sx} ${sy}) translate(-80 -196)`,j('root',0,0,body));
 }

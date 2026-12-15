@@ -1,4 +1,4 @@
-import {playRig} from './rig.js';
+import {playRig,rigStart} from './rig.js';
 import {battleArt} from './combat-art.js';
 import {paintBattle} from './combat-effects.js';
 import {stageSlots} from './combat-timeline.js';
@@ -36,10 +36,11 @@ function actor(host,f,api,variant) {
     let animations=[],began=0;
     function stop(){for(const a of animations)a.cancel();animations=[];}
     function play(move,t,duration,recipe) {
+        const start=rigStart(animations);
         stop();
         if(!jointed || api.motion!=='full')return;
         began=t;
-        animations=playRig(face,move,duration,recipe);
+        animations=playRig(face,move,duration,recipe,start);
         // All animation systems, including joints and canvas effects, sample the same
         // clock. A speed change midway through a spell must not move its impact.
         for(const a of animations)a.pause();

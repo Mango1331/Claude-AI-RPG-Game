@@ -90,7 +90,39 @@ function framesOf(name,samples,loop,action) {
     return frames;
 }
 
-export function playRig(el,action,duration=1000,recipe={}) {
+// Keep each local track only for as long as its WAAPI animation exists.
+// Sampling our own linear segments avoids repeated layout and style flushes
+// while an entire group changes gestures. The time belongs to the stage.
+const tracks=new WeakMap();
+function currentTransform(frames,at) {
+    const next=frames.findIndex(k=>k.offset>=at);
+    if(next<0)return frames.at(-1).transform;
+    if(!next)return frames[0].transform;
+    const a=frames[next-1],b=frames[next];
+    const fraction=(at-a.offset)/(b.offset-a.offset);
+    const numbers=/-?[.\d]+/g,values=b.transform.match(numbers).map(Number);
+    let i=0;
+    return a.transform.replace(numbers,v=>String(+v+(values[i++]-v)*fraction));
+}
+
+export function rigStart(animations=[]) {
+    const transforms=new Map();
+    let phase=0,recoil=false;
+    for(const animation of animations) {
+        const track=tracks.get(animation),now=animation.currentTime;
+        if(!track || now==null)continue;
+        const {node,frames,options,action}=track;
+        const time=now/options.duration+(options.iterationStart||0);
+        const loop=options.iterations===Infinity;
+        if(time<0 || !loop && time>=1)continue;
+        if(loop)phase=time%1;
+        if(action==='hit'||action==='stagger')recoil=true;
+        transforms.set(node,currentTransform(frames,loop?phase:time));
+    }
+    return {transforms,phase,recoil};
+}
+
+export function playRig(el,action,duration=1000,recipe={},start) {
     const svg=el?.matches('.avs-rig')?el:el?.querySelector('.avs-rig');
     if(!svg||!Number.isFinite(duration)||duration<=0)return [];
     recipe=recipe||{};
@@ -101,6 +133,7 @@ export function playRig(el,action,duration=1000,recipe={}) {
     const loop=action==='idle'||!!recipe.loop&&['walk','run','sneak'].includes(action);
     const samples=poses(type,action,weapon,recipe);
     const options={duration,iterations:loop?Infinity:1,fill:action==='death'?'forwards':'none'};
+    if(loop&&start?.phase)options.iterationStart=start.phase;
     const animations=[];
     for(const node of svg.querySelectorAll('[data-joint]')) {
         const name=node.dataset.joint;
@@ -112,9 +145,21 @@ export function playRig(el,action,duration=1000,recipe={}) {
             continue;
         }
         if(samples[0][name]==null)continue;
-        const frames=framesOf(name,samples,loop,action);
+        let frames=framesOf(name,samples,loop,action);
+        const initial=!loop && start?.transforms?.get(node);
+        if(initial) {
+            // Enter the next gesture from the actual in-flight pose (e.g. a
+            // stagger interrupted by collapse), leaving its accent untouched.
+            // A hit already recoiled. Go straight into buckling knees
+            // rather than playing a second recoil on a fatal blow.
+            const blend=action==='death'&&start.recoil?samples[2].at:
+                Math.min(115/duration,.10,(recipe.peak || .5)*.5);
+            frames=[{...frames[0],transform:initial},...frames.filter(f=>f.offset>=blend)];
+        }
         if(frames.every(k=>k.transform===frames[0].transform&&k.opacity===frames[0].opacity))continue;
-        animations.push(node.animate(frames,options));
+        const animation=node.animate(frames,options);
+        tracks.set(animation,{node,frames,options,action});
+        animations.push(animation);
     }
     return animations;
 }

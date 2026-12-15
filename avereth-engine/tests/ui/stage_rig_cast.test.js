@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {rig,rigType,playRig} from '../../src/ui/stage/rig.js';
+import {rig,rigType,playRig,rigStart} from '../../src/ui/stage/rig.js';
 
 const publicActor=(species,weapon)=>({kind:'monster',label:'Old Foe',species,weapon});
 function take(f,action,recipe={}) {
@@ -82,4 +82,23 @@ test('Staff charge never crosses the caster’s head or leaves the top of the fi
             assert.ok(x-rootX>60 && y>25,action+' frame '+i);
         }
     }
+});
+
+test('Interrupted recoil carries into collapse only for the same live joints',()=>{
+    const actor={dataset:{rig:'chief',weapon:'axe'},matches:()=>true};
+    const joint=()=>({dataset:{joint:'root'},animate:(frames,options)=>({frames,options,currentTime:430})});
+    const node=joint();
+    actor.querySelectorAll=()=>[node];
+    const hit=playRig(actor,'stagger',640);
+    const start=rigStart(hit);
+    const fall=playRig(actor,'death',1410,null,start)[0].frames;
+    assert.equal(fall[0].transform,start.transforms.get(node));
+    assert.ok(fall[1].offset>=.2,'no second recoil');
+    actor.querySelectorAll=()=>[joint()];
+    const fresh=playRig(actor,'death',1410,null,start)[0].frames;
+    assert.notEqual(fall[0].transform,fresh[0].transform);
+    hit[0].currentTime=641;
+    assert.equal(rigStart(hit).transforms.size,0);
+    const idle=playRig(actor,'idle',1000);
+    assert.equal(rigStart(idle).phase,.43);
 });

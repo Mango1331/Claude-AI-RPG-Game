@@ -56,7 +56,7 @@ test('Body IV | bow, nock and fingers meet throughout both draws and separate on
             const [dx,dy]=far.nock.map((v,k)=>v-near.hand[k]);
             mismatch=Math.max(mismatch,Math.hypot(dx,dy));
             const [arrow,opacity]=sample(t,'arrow');
-            assert.ok(Math.abs(arrow+8+72*sample(t,'bowstring')[0])<.01);
+            assert.ok(Math.abs(arrow+72*sample(t,'bowstring')[0])<.01);
             assert.ok(opacity>.99);
         }
         assert.ok(mismatch<1.6,variant+' nock drift '+mismatch);

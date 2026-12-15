@@ -364,3 +364,8 @@
     .avs-rig[data-aegis=moving] feFlood { animation:ac-aegis 2.45s ease-in-out infinite alternate }
 }
 @keyframes ac-aegis {from {flood-opacity:.10}to {flood-opacity:.29}}
+/* A result actor crosses the narrower board edge for a fraction of a
+   second. Only a fitted board qualifies. The host still clips the stage. */
+#avs-scene :is(.avs-combat,.ac-board):has(.av-crossing) {overflow:visible}
+#avs-scene .ac-board:has(.av-crossing) {z-index:2}
+#avs-scene .ac-art:has(.av-crossing) {position:relative;z-index:3;pointer-events:none}

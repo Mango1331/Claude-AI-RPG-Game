@@ -100,7 +100,8 @@ function framesOf(name,samples,loop,action) {
             }
             if(string) {
                 const draw=Math.max(.02,pull(i,t));
-                if(name==='arrow')frames.push({offset,transform:`translateX(${round(-8-72*draw)}px)`,opacity:p.arrow});
+                // Arrow and strand share the same translated bow-tip group.
+                if(name==='arrow')frames.push({offset,transform:`translateX(${round(-72*draw)}px)`,opacity:p.arrow});
                 else frames.push({offset,transform:`scaleX(${draw.toFixed(5)})`});
                 continue;
             }

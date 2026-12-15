@@ -1,0 +1,275 @@
+[
+  {
+    "file": "filme/M15.mp4",
+    "sha256": "983856da8a3525cd202ac2e82c42137de4dbfcaf570e51305ce3eecf2c608357",
+    "poster": "bilder/M15.jpg",
+    "image_sha256": "d992c88ea47944acec3d86180558f2882dea474f96542605c9f5f1b002f496f9",
+    "duration": 22.833333,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 796,
+        "r_frame_rate": "24/1"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "peak": -10.7,
+    "first": 8.433,
+    "delay_ms": 9,
+    "cues": [
+      "encounter",
+      "cast",
+      "flame",
+      "critical",
+      "fall",
+      "victory"
+    ],
+    "frames": 729,
+    "start": "tableau",
+    "end": "tableau"
+  },
+  {
+    "file": "filme/M29.mp4",
+    "sha256": "075d5653489b18ab4d55a31ddf03430768bac2465f0fa8ceb2e401fa173399c7",
+    "poster": "bilder/M29.jpg",
+    "image_sha256": "5ca9d4e037726064d6267e8b1766fa5e5f77a0c24cd9fffda95bca412ce9a37f",
+    "duration": 30.833333,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 796,
+        "r_frame_rate": "24/1"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "peak": -10.3,
+    "first": 11.303,
+    "delay_ms": 17,
+    "cues": [
+      "encounter",
+      "cast",
+      "wave",
+      "hit",
+      "sprint",
+      "sprint",
+      "sprint"
+    ],
+    "frames": 692,
+    "start": "tableau",
+    "end": "aim",
+    "crossing": true
+  },
+  {
+    "file": "filme/M43.mp4",
+    "sha256": "1fd10f542eae63f5b4d2ad1ae87d45778df3d713b478922bc66f976bb1f47d21",
+    "poster": "bilder/M43.jpg",
+    "image_sha256": "a6d5a8a2cb6bd844149d3aeffac2e2f1096601462ad3c0cfad9ea9d7f60301da",
+    "duration": 34.833333,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 796,
+        "r_frame_rate": "24/1"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "peak": -9.4,
+    "first": 11.999,
+    "delay_ms": 6,
+    "cues": [
+      "encounter",
+      "cast",
+      "wave",
+      "hit",
+      "step",
+      "thrust",
+      "hit",
+      "step",
+      "slash",
+      "hit",
+      "step",
+      "slash",
+      "hit"
+    ],
+    "frames": 697,
+    "start": "tableau",
+    "end": "aim",
+    "crossing": true
+  },
+  {
+    "file": "filme/M45.mp4",
+    "sha256": "20720f6652334c5fb85fca7c2890561405459d8fad3919d29276cda6352675b7",
+    "poster": "bilder/M45.jpg",
+    "image_sha256": "b57f65388bfdbc8e3e4d7f5fa40ac14912842473a4e0f7b4938aac3abc62d89e",
+    "duration": 19.666667,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 796,
+        "r_frame_rate": "24/1"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "peak": -10.0,
+    "first": 7.625,
+    "delay_ms": 21,
+    "cues": [
+      "cast",
+      "wave",
+      "hit",
+      "fall",
+      "thrust",
+      "hit"
+    ],
+    "frames": 514,
+    "start": "aim",
+    "end": "aim",
+    "crossing": true
+  },
+  {
+    "file": "filme/M47.mp4",
+    "sha256": "254a1ae3bc8b59ad2f29d5551e6c6c1c71059aa7f886e77f369c3b83d5d15131",
+    "poster": "bilder/M47.jpg",
+    "image_sha256": "ec6d92643cb27eaa2b88b6491d90e24f122e0e44105a81d8ee835f3e1cdfc912",
+    "duration": 21.666667,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 796,
+        "r_frame_rate": "24/1"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "peak": -10.1,
+    "first": 9.3,
+    "delay_ms": 8,
+    "cues": [
+      "bolt",
+      "hit",
+      "fall",
+      "level"
+    ],
+    "frames": 653,
+    "start": "aim",
+    "end": "tableau"
+  },
+  {
+    "file": "filme/Gelenke.mp4",
+    "sha256": "14e175b253a9e40298ac7533427ba6147901f8c95f57f64511312cec6b8bc18b",
+    "poster": "bilder/Gelenke.jpg",
+    "image_sha256": "1ab5b94c235dca74fd860f86efe3569b6710b9846c8932bcc0073c8c74c858f8",
+    "duration": 9.0,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 828,
+        "r_frame_rate": "20/1",
+        "side_data_list": [
+          {}
+        ]
+      }
+    ]
+  },
+  {
+    "file": "filme/Welle.mp4",
+    "sha256": "e7d11324bfa3ec131154ac08b7d367c5bb6314aeb27092d86c1f19ec15a4d885",
+    "poster": "bilder/Welle.jpg",
+    "image_sha256": "1562609bed6bd251cf53ea9f5d70942b2c1b8378f31fcb9afbe263dbd8271931",
+    "duration": 5.083333,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1536,
+        "height": 944,
+        "r_frame_rate": "24/1",
+        "side_data_list": [
+          {}
+        ]
+      }
+    ]
+  },
+  {
+    "file": "filme/Stahl.mp4",
+    "sha256": "a6d0328a335b357f959bf915d85086bf69fa3fed87c580ee219963a1ffe9fa37",
+    "poster": "bilder/Stahl.jpg",
+    "image_sha256": "10cc0ea54cd088edfa8e19edeca89664632adfde5080d0477972d7d9b831e6dc",
+    "duration": 14.7,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1632,
+        "height": 480,
+        "r_frame_rate": "20/1",
+        "side_data_list": [
+          {}
+        ]
+      }
+    ]
+  },
+  {
+    "file": "filme/Skelett-III.mp4",
+    "sha256": "a58821432545bca26cdc49b71a546dd82d78191e2bcf665acfcdb552ffe9e63c",
+    "poster": "bilder/Skelett-III.jpg",
+    "image_sha256": "a9c7c57afe4c04366de0dafc650a77cd3c464f7d06a5695730321ae08c21f591",
+    "duration": 19.566667,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1496,
+        "height": 880,
+        "r_frame_rate": "30/1"
+      }
+    ]
+  },
+  {
+    "file": "filme/Skelett-IV.mp4",
+    "sha256": "859ccdc9027f2cbec699fdb4bd776ae585c748e8ec87d0bfc747e8e24f607b60",
+    "poster": "bilder/Skelett-IV.jpg",
+    "image_sha256": "47e1aaefe70f6bfd08eeea31c2d58270226b6c5b2be5e66106cfcca0da1b4914",
+    "duration": 21.4,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1496,
+        "height": 880,
+        "r_frame_rate": "30/1"
+      }
+    ]
+  }
+]

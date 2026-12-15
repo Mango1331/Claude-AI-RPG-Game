@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avereth · Filmarchiv der Spielbühne IV</title>
+<style>
+@font-face{font-family:Chronik;src:url(pruefstand/fonts/cinzel-latin-600-normal.woff2)}
+@font-face{font-family:Lesen;src:url(pruefstand/fonts/inter-latin-400-normal.woff2)}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#edc581;--ink:#f6ebd6;--rule:#957a4b70}
+body{margin:0;background:#08151d;color:var(--ink);font:15px/1.5 Lesen,system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,#07121acf,#07121af8 78%),url(pruefstand/scenery/guild-night.webp) center/cover}
+main{width:min(1540px,96%);margin:0 auto 2rem}header,section>div,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid var(--rule);margin-bottom:20px}
+header strong{font:600 1.7rem Chronik,serif;letter-spacing:.135em;color:var(--gold)}
+header span{color:#c6d6d5;font-size:13px;letter-spacing:.05em}
+a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
+header a{margin-left:auto;border:1px solid #deb87a88;background:#30261699;padding:.6em 1em;color:#ffdd9b}
+article{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,26vw,435px);gap:clamp(16px,2vw,32px)}
+video{width:100%;aspect-ratio:1280/796;display:block;background:#020b10;border:1px solid var(--rule);max-height:68vh}
+h1,h2{font-family:Chronik,Georgia,serif;font-weight:600;line-height:1.28;margin:.25em 0}
+h1{font-size:clamp(1.45rem,2.1vw,2.15rem)}h2{font-size:1.1rem;color:var(--gold);margin:.9em 0 .45em}
+section>div{margin-top:16px;font-size:13px;color:var(--gold)}
+#origin{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+#duration,footer{color:#b6cac7}#direct{margin-left:auto}
+p{margin:.5em 0;max-width:79ch;color:#d0dfdc}
+nav{max-height:calc(100vh - 136px);overflow-y:auto;padding-right:10px;scrollbar-color:#887550 #08151d}
+nav h2:first-child{margin-top:0}
+nav a{display:flex;gap:12px;padding:8px;align-items:center;border:1px solid transparent;color:#f5ead8;line-height:1.4}
+nav a+ a{border-top-color:#54707845}nav a:hover,nav a[aria-current]{background:#263b42;border:1px solid #d6aa6377;text-decoration:none}
+nav a[aria-current]{box-shadow:inset 3px 0 var(--gold);color:var(--gold)}
+img{width:30%;aspect-ratio:1.61;object-fit:cover}small{display:block;color:#a6c1c3;font-size:12px;margin-top:3px}
+footer{padding-top:12px;margin-top:22px;border-top:1px solid var(--rule);font-size:13px}
+:focus-visible{outline:2px solid #ffdc80;outline-offset:-2px}
+@media(max-width:850px){article{display:block}nav{margin-top:15px;max-height:none;overflow:visible;padding:0}nav a{font-size:16px}nav img{width:min(31%,145px)}header{gap:8px;font-size:14px}header strong{font-size:1.3rem}header span{display:none}video{max-height:60vh}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>Avereth</strong><span>Spielbühne IV　/　10 Filme</span><a href="pruefstand/index.html">78 Szenen selbst abspielen　↗</a></header>
+<article>
+<section>
+<video id="film" controls playsinline preload="none" src="filme/M15.mp4" poster="bilder/M15.jpg" aria-label="Gewählte Aufnahme"></video>
+<div><span id="origin"></span><span id="duration"></span><a id="direct" href="filme/M15.mp4">MP4 öffnen ↗</a></div>
+<h1 aria-live="polite">Flame Lance</h1>
+<p id="note">Diese Seite funktioniert mit lokalem JavaScript. Alle Filme liegen im Ordner „filme“.</p>
+<a id="compare"></a>
+</section>
+<nav aria-label="Filmauswahl"></nav>
+</article>
+<footer>Die fünf ST-Aufnahmen beginnen jeweils im zugehörigen Spielstand. Die ursprünglichen Antworten werden lokal eingespielt. Die fünf weiteren Filme zeigen gezielte Studien ohne Ton. Vergleiche die Varianten und stelle deine eigenen Kombinationen im Prüfstand zusammen.</footer>
+</main>
+<script src="filme.js"></script>
+</body></html>

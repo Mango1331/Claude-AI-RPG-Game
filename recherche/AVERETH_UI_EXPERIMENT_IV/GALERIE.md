@@ -2,6 +2,8 @@
 
 Öffne nach dem Entpacken [index.html](index.html) für die Filme oder [pruefstand/index.html](pruefstand/index.html) für die interaktive Galerie. Der ganze Ordner bleibt zusammen. Ein aktueller Browser mit JavaScript genügt. Die Dateien enthalten ihre eigenen Schriftarten, Bühnenbilder und Effektklänge. Die Galerie verwendet keinen Spielstand und keine Modellverbindung.
 
+![A und B im Baukasten mit Eissplitter und ursprünglicher Lanze](bilder/Atelier.jpg)
+
 ## In fünf Minuten vergleichen
 
 1. **Mage → Flame Lance** ist die Startszene. Wähle **III neben IV**, um dieselbe Handlung gleichzeitig zu sehen. Bei Kämpfen helfen **Pause**, **Weiter** und **½ ×**. Das angezeigte Tempo oben regelt beide Bühnen. Der Ton folgt IV. Die alte Seite nutzt den Renderer und die Stile aus dem ausgelieferten Stand III. Beide Seiten bekommen dieselbe Auswahl sichtbarer Buchungen.

@@ -1,6 +1,9 @@
 # Avereth · Am Tresen
 
-**Handelsversuch 291 · Reviewrunde vom 15.12.2026**
+**Auf A0 übernommen · 4.3.0-c.6.6.291** · [Entscheidung, Abnahme und Update](UEBERNAHME.md) · [Aktuelles ST-Paket `c1ab5d84`](Avereth-291-ST.zip)
+
+## Archiv der Reviewrunde vom 15.12.2026
+
 Bei Fenn zwei Rüstungen in den Korb legen, einmal bestätigen und den Restbeutel prüfen. In der Lernstube einen Skill Stone und Unterricht zusammen bezahlen. Im Reisebedarf alle Pfeile mitnehmen und einen Tag später nach dem Nachschub sehen.
 
 [Interaktiver Prüfstand](Avereth-Handel.html) · [Film, 31 Sekunden](Handelsprobe.mp4) · [Testpaket für SillyTavern](Avereth-Handel-291-ST.zip) · [Prüfbericht und Preisvergleich](PRUEFBERICHT.md) · [Quellstand 0c17b4f7](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/0c17b4f766ffc5d3c6088d71f807ee9d72190d1a/avereth-engine)
@@ -25,7 +28,7 @@ Falls der Browser lokale Dateien einschränkt, die HTML-Datei in einen eigenen O
 
 ![Ausrüstungsankauf mit einem Fundstück und Gegnerbeute](bilder/Fundstuecke.jpg)
 
-## Spielprobe mit SillyTavern
+## Historische Spielprobe mit SillyTavern auf `0c17b4f7`
 
 1. ST schließen und den bisherigen Ordner `avereth-engine` sichern. Den Ordner aus dem ZIP im Erweiterungsverzeichnis einsetzen. Nur eine Avereth-Kopie aktivieren.
 2. Bestehende IV-Plus-Importe gelten weiter. Bei frischer Einrichtung Weltinfo, Chat-Completion-Preset und Charakterkarte aus `Import` übernehmen und die Weltinfo-Verknüpfung prüfen.
@@ -39,4 +42,4 @@ Falls der Browser lokale Dateien einschränkt, die HTML-Datei in einen eigenen O
 
 Der Film zeigt Anprobe, Doppelkauf, Ankauf von Fundstücken, Monsterteile, Nachschub und Lernstube. Die [Dokumentation der ersten Runde mit der früheren Preisregel](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/baae812b/recherche/AVERETH_HANDEL_291) bleibt im Verlauf erhalten.
 
-Der Versuch läuft auf `experiment/291-trade-stage`. Die nächste Entscheidung folgt nach erneutem GPT-Review und persönlicher Spielprobe. Preisbalance und Übernahme in die reguläre Version sind offen.
+`experiment/291-trade-stage` bleibt als geprüfte Referenz erhalten. Die fünf Fragen für spätere Spielproben stehen im [Übernahmebericht](UEBERNAHME.md).

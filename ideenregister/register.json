@@ -16105,17 +16105,17 @@
    "id": "HANDEL-19",
    "domaene": "HANDEL",
    "titel": "Gewöhnlichen Handel als lokale Bühnenroutine buchen; Sonderhandel bleibt narrativ",
-   "status": "teilweise",
+   "status": "umgesetzt",
    "entscheidung": {
     "stand": "beschlossen",
-    "durch": "Nutzer (Nutzer-GPT-Feedback zur Handelsvereinfachung, 15.12.2026)",
-    "hinweis": "ENT-481. Separater Nutzerauftrag zum Experiment vom 15.12.2026. Keine Freigabe für Übernahme oder Preisbalance."
+    "durch": "Nutzer (Freigabe nach positivem GPT-Review, 15.12.2026)",
+    "hinweis": "ENT-481 und ENT-486. Handelsstand 0c17b4f7 auf A0 übernommen."
    },
-   "besitzstand": "Vorhandene Engine-Kauf-/Verkaufsbuchungen, Handels-HUD, Mengen- und Geldschutz; direkte Gildenroutine als Vorbild in der neuen Bühne (ENT-471).",
-   "rest": "Erneutes GPT-Review und persönliche Probe. Ankauf mit 75 Prozent für Monsterteile und 50 Prozent für übrige Waren, Ladenbestände und Nachschub prüfen. Preisbalance und reguläre Übernahme bleiben offen.",
-   "beobachtung": "Qualitatives GPT-Feedback aus den Naturtestarchiven vom 11.12. und dem UI-Stand 52a197ec; keine neue Messung. Handelsprobe 291 vom 15.12.2026 auf separatem Branch. Experiment 291 setzt direkte Warenkörbe, F-Ausrüstungsangebote, Anprobe, Tränke, Rückverkauf und gewöhnliche F-Beute mit Eventlog und PULSE um. Keine Produktübernahme. Reviewrunde 291 auf 0c17b4f7. Handel F bis S, mehrere Angebote in einem Zug, Ankauf von Fundstücken, 24 Spielstunden bis zur Nachlieferung ausverkaufter Standardlose sowie eindeutig bezifferte Dienste im Versuch.",
-   "bedingung": "Gesonderter Auftrag zur isolierten Handelsprobe liegt vor. Abnahme des Heldenateliers und Produktfreigabe bleiben eigenständige Entscheidungen.",
-   "leitplanke": "Keine Wirtschaftssimulation, keine zweite Geld-/Inventarverwaltung; bestehende Preis- und Buchungsschutzregeln, PULSE, Eventlog und Revisionen erhalten. Konkrete Preis- und Dienstleistungsdetails offen.",
+   "besitzstand": "Build 4.3.0-c.6.6.291 auf A0 (c1ab5d84) mit gemeinsamen Warenkörben, Anprobe, Fundstückankauf, rangübergreifenden Preisen, Nachlieferung ausverkaufter Standardlose und bezifferten Diensten. Engine, Ereignisprotokoll, PULSE und Revisionen bleiben maßgeblich.",
+   "rest": "",
+   "beobachtung": "Qualitatives GPT-Feedback aus den Naturtestarchiven vom 11.12. und dem UI-Stand 52a197ec; keine neue Messung. Handelsprobe 291 vom 15.12.2026 auf separatem Branch. Experiment 291 setzt direkte Warenkörbe, F-Ausrüstungsangebote, Anprobe, Tränke, Rückverkauf und gewöhnliche F-Beute mit Eventlog und PULSE um. Reviewrunde 291 auf 0c17b4f7. Handel F bis S, mehrere Angebote in einem Zug, Ankauf von Fundstücken, 24 Spielstunden bis zur Nachlieferung ausverkaufter Standardlose sowie eindeutig bezifferte Dienste im Versuch. Später im Spiel beobachten, wie viel gewöhnliche Gegnerwaffen einbringen, wie sich höhere Ränge langfristig finanzieren, ob Teilbestände reichen, wie zuverlässig Händler bei frei erzählten Besuchen erkannt werden und wie direkte Geschäfte mit narrativen Ereignissen zusammenspielen.",
+   "bedingung": "Die fünf Beobachtungspunkte sind keine Voraussetzungen für die Übernahme.",
+   "leitplanke": "Bestehende Geld- und Besitzverwaltung, keine separate Wirtschaftssimulation. Automatischer Ankauf zu 75 Prozent für Monsterressourcen und 50 Prozent für Ausrüstung und gewöhnliche Handelswaren. Sonderabreden bleiben narrativ.",
    "einwaende": [],
    "spielerwunsch": "Routinehandel wie direkte Gildenroutine vereinfachen, narrative Besonderheiten bewahren.",
    "forschung": "E",
@@ -16134,7 +16134,8 @@
     "ENT-430",
     "ENT-439",
     "ENT-471",
-    "ENT-481"
+    "ENT-481",
+    "ENT-486"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -16159,6 +16160,10 @@
     [
      "Handel 291 · Review, Preisgrundlagen und Gegenproben",
      "recherche/AVERETH_HANDEL_291/PRUEFBERICHT.md"
+    ],
+    [
+     "Übernahme des Handels auf A0 · .291",
+     "recherche/AVERETH_HANDEL_291/UEBERNAHME.md"
     ]
    ]
   },
@@ -30072,7 +30077,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Nutzer-GPT-Diskussion vom 15.12.2026)",
    "gueltig": "gilt",
-   "grund": "Die Designrichtung Routinehandel über die bestehende Engine, besondere Handelsgespräche weiter narrativ, wurde für die weitere Planung angenommen. Erst das Charakter- und Fähigkeitenbuch abnehmen, dann den gesonderten Codex-Auftrag als Zwischen-/Parallelaufgabe zur vorgesehenen Claude-Questforschung starten. Keine automatische Produktänderung; konkrete Preise, Sortimentsregeln und mögliche direkte Dienstleistungen sind noch zu prüfen.",
+   "grund": "Die Designrichtung Routinehandel über die bestehende Engine, besondere Handelsgespräche weiter narrativ, wurde für die weitere Planung angenommen. Erst das Charakter- und Fähigkeitenbuch abnehmen, dann den gesonderten Codex-Auftrag als Zwischen-/Parallelaufgabe zur vorgesehenen Claude-Questforschung starten. Keine automatische Produktänderung; konkrete Preise, Sortimentsregeln und mögliche direkte Dienstleistungen waren zu diesem Zeitpunkt noch zu prüfen. Die spätere Freigabe steht in ENT-486.",
    "aliase": [],
    "kennungen": [],
    "seit": "15.12.2026",
@@ -30083,7 +30088,8 @@
     "ENT-417",
     "ENT-429",
     "ENT-430",
-    "ENT-439"
+    "ENT-439",
+    "ENT-486"
    ],
    "belege": [
     [
@@ -30192,6 +30198,28 @@
     [
      "Vierstufiger Gesamtatlas · Prüfpfade und Beispielstände",
      "recherche/AVERETH_ATLAS/README.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-486",
+   "titel": "Handel 291 einschließlich Spielbühne auf der regulären Entwicklungslinie A0",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Übernahmeauftrag nach positivem GPT-Review)",
+   "gueltig": "gilt",
+   "grund": "Den geprüften Stand 0c17b4f7 vollständig übernehmen. Beim Ankauf gelten 75 Prozent für Monsterressourcen und 50 Prozent für Ausrüstung und gewöhnliche Handelswaren. Preise bleiben dynamisch über die Ränge hinweg. Vollständig ausverkaufte Standardlose können nach 24 Spielstunden nachgeliefert werden. Die fünf Beobachtungspunkte in HANDEL-19 bleiben späteren Usertests vorbehalten.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "15.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "HANDEL-19",
+    "ENT-481"
+   ],
+   "belege": [
+    [
+     "Übernahme des Handels auf A0 · .291",
+     "recherche/AVERETH_HANDEL_291/UEBERNAHME.md"
     ]
    ]
   }

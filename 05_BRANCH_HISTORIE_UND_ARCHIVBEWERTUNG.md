@@ -14,6 +14,8 @@
 
 Nutzerentscheidung: Codex legt für die umfangreiche kreative UI-Implementierung `experiment/290-ui-stage` ab `bc4de7331ba1bf06d8bac366860411d689489c7f` an; siehe [Masterauftrag](recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md). Die reguläre .290-Linie bleibt währenddessen unverändert. Kein automatischer Merge, keine parallelen Claude-Produktänderungen. Anlage durch Codex vorgesehen; diese Dokumentationspflege erzeugt den Branch nicht. Vor Übernahme unabhängiger Review und persönliche Test-/Übernahmeentscheidung.
 
+**Übernahme am 15.12.2026.** Nach positivem GPT-Review und ausdrücklicher Nutzerfreigabe wurde `experiment/291-trade-stage` (`0c17b4f7`) einschließlich `experiment/290-ui-stage` (`52a197ec`) auf A0 übernommen. Beide Experimentstände bleiben als Referenz erhalten. [Stand .291 · `c1ab5d84`](recherche/AVERETH_HANDEL_291/UEBERNAHME.md)
+
 ## Weitere vorhandene Referenzbranches
 
 **Übernahme 14.12.2026:** Auf ausdrückliche Nutzerentscheidung wurde die reguläre Linie per Fast-Forward von `851f6278268222d7be73aa454c069f900884486c` auf `d53ae6560809d10810da9ed609369e98f4ad0b34` aktualisiert (148 Commits voraus, 0 dahinter); Remote-HEAD verifiziert. Kein Force-Push, keine Historienumschreibung. Der alte Stand bleibt als Vorfahr erhalten. Der Architekturbranch bleibt auf demselben Abschlusscommit als Referenz. Die technische Konsolidierung der .289 ist mit AP0 abgeschlossen. [P03 und seine Replay-Abnahme](recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md) liegen auf der regulären Linie. Die früheren Reise-/Vergleichsexperimente sind beendet; ihre Originale und Commitreferenzen bleiben erhalten.

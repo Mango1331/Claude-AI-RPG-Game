@@ -10,7 +10,7 @@ Der alte Steinbruchpfad führt rund 15 km ostwärts zu Mossback Warrens und dahi
 
 - **F–E** · An Crooked Bell hängt ein Stück Witwenleder. Findet die Eigentümerin oder klärt am Brückenzoll, weshalb niemand es zurückfordert.
 - **D–C** · Wölfe und Luchse meiden die Howling Cleft abwechselnd. Wer die Herden umlenkt, stößt auf Zeugen aus Scarp Hold. Unter den Goblins gibt es Erpresste, Nutznießer und Leute, die das Fort verlassen wollen.
-- **B–A** · Die Sunk Mill zählt im Schlaf Namen auf. Das Jagdbuch bestätigt sie alle, doch die dazugehörigen Hinterbliebenen bekommen seit Jahren kein Holz. Wer beweist den Betrug, ohne den einzigen Winterfonds zu vernichten?
+- **B–A** · Wer in The Sunk Mill übernachtet, zählt im Schlaf Namen auf. Das Jagdbuch bestätigt sie alle, doch die dazugehörigen Hinterbliebenen bekommen seit Jahren kein Holz. Wer beweist den Betrug, ohne den einzigen Winterfonds zu vernichten?
 - **S** · Die alten Hörner antworten von der leeren Küste. Eine aus Erinnerungen gebildete Grenzwacht verlangt die Rückkehr aller, die je einen Diensteid geleistet haben. Ihr Anspruch reicht über Blue Cinder hinaus.
 
 **Anschluss an Ebene 3** · Steinbrücke, Gerberufer und östlicher Abgang von Ashbridge bleiben feste Orientierung. Ein einzelner Hinterhof der Gerber darf organisch entstehen. Die Deutung einer alten Brückensage bleibt offen.

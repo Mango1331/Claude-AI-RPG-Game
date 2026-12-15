@@ -8,7 +8,7 @@ In Twinboats lernt jedes Kind die Namen des anderen Ufers zuerst. Kommt Nebel au
 
 Die eisfreien Buchten kaufen im Sommer Rohwolle und tauschen dafür Öl, Harz und Sehnen. Am Nail Head zählt die Nachbarschaft am Fjord. Für die Weiden hinter dem Grat gilt, wer die Herden hinaufgebracht hat. Die Kämme um Rimewall und Milk Glacier besitzen keine dauerhafte Vertretung. Die Marktflecken Sounding und Wick Sound haben beide städtisches Gewicht. Keiner verwaltet die ganze Küste.
 
-Das Harp Lake genannte Becken entwässert nach Norden. Südlich der Wasserscheide erreicht dieselbe Schneeschmelze unter anderem den Crownwash. Vom Westen kommen die Geweihschnitzer über High Antler und die Linsenschleifer über Glass Pass. Hinter Hissing Gate beginnt der warme Stein. So erklären sich die langen Pfade zwischen wenigen Siedlungen.
+Der Harp Lake entwässert nach Norden. Südlich der Wasserscheide erreicht dieselbe Schneeschmelze unter anderem den Crownwash. Vom Westen kommen die Geweihschnitzer über High Antler und die Linsenschleifer über Glass Pass. Hinter Hissing Gate beginnt der warme Stein. So erklären sich die langen Pfade zwischen wenigen Siedlungen.
 
 ## Spielräume
 

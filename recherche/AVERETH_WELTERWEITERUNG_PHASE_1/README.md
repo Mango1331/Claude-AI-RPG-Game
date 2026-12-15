@@ -42,6 +42,6 @@ Weitere Details wie neue Landschaftsnamen und örtliche Bräuche bleiben Vorschl
 
 ## Ausblick
 
-Für spätere Landes- und Gebietskarten stehen die gemeinsamen Bezugspunkte fest. Der Folgeauftrag umfasst die sieben Blätter der Ebene 2. Die technische Integration bleibt gesondert.
+Die [sieben Land- und Gebietskarten der Ebene 2](../AVERETH_WELTERWEITERUNG_PHASE_2/README.md) übernehmen diese gemeinsamen Bezugspunkte. Die technische Integration bleibt gesondert.
 
 [Zurück zum Forschungsindex](../README.md)

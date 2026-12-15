@@ -10,7 +10,7 @@ In den Spring Hills nördlich der Stadt liegt Glimmerdeep Grotto am Quellaustrit
 
 - **F–E** · Verschiedene Kunden reklamieren dieselbe Linse. Ein Vergleich der Spiegelbilder am Lens Strand zeigt, dass sie zu unterschiedlichen Tageszeiten recht haben.
 - **D–C** · Im Stollen Singing Seam wandern mineralische Schleime vor Felsottern in den Trinkwasserzulauf. Eine Umleitung gefährdet die einzige junge Kristallader der Pächter.
-- **B–A** · Das Fallen Meridian zeigt in der Dämmerung auf einen anderen Norden. Die Sternwarte will neu vermessen, während mehrere Gemeinden ihre alten Uferrechte verlieren könnten.
+- **B–A** · Die Ruine Fallen Meridian zeigt in der Dämmerung auf einen anderen Norden. Die Sternwarte will neu vermessen, während mehrere Gemeinden ihre alten Uferrechte verlieren könnten.
 - **S** · Eines Morgens liegt über jedem See dieselbe gespiegelte Stadt. Auf einer der Fähren kommt jemand an, der ihren Untergang bezeugen kann. Die Quellgemeinden müssen entscheiden, ob sie den Seen wieder getrennte Horizonte geben.
 
 **Anschluss an Ebene 3** · Für Glassmere bleiben Ufer und Schleifbetrieb feste Anker. Ein einzelner Gutachter oder ein Schuppen am Bootssteg kann aus einer Begegnung hervorgehen. Ein zweiter akademischer Außenort braucht eine redaktionelle Entscheidung.

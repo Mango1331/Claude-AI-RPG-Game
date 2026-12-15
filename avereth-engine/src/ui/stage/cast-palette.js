@@ -30,13 +30,17 @@ export function propArt(type) {
         case 'staff':case 'focus':return haft(56,type==='focus'?24:75)+
             ink(brass,'M-5 -44 -5 -53 -14 -68 -10 -79 -8 -66 1 -58 10 -68 9 -80 16 -68 5 -51 4 -44Z')+
             pen(gold,'M-11 -69 -5 -57 0 -55 10 -60 14 -69M-5 -49H5')+
-            dot('#a3ffe928',0,-73,20)+shard(type==='focus'?jade:frost,0,-64,0,.68)+glint(-5,-78);
+            place(0,-73,'<g data-joint="crystal">'+dot('#a3ffe928',0,0,20)+
+                shard(type==='focus'?jade:frost,0,9,0,.68)+glint(-5,-5)+'</g>');
         case 'knife':case 'sword':return haft(14)+group(type==='knife'?'scale(.85 .51)':'scale(1)',
             ink(steel,'M-6 -17V-73L4 -87 7 -71 6 -17Z')+fill(sun,'M3 -84 5 -73 4 -20 -1 -20Z')+
             pen('#49435b','M-2 -69 -2 -25'))+ink(brass,'M-14 -17 -5 -13 12 -17 10 -10 -11 -9Z')+
             pen(gold,'M-11 -15 -5 -12 10 -15')+stud(0,-12);
         case 'bow':return ink('#964931','M-8 -55Q15 -30 6 0Q15 30 -8 55Q4 36 0 0Q4 -36 -8 -55Z')+
-            pen(gold,'M-6 -50Q6 -29 4 -14 M-6 50Q6 29 4 14')+pen(sun,'M-8 -53 -11 0 -8 53',1.2);
+            pen(gold,'M-6 -50Q6 -29 4 -14 M-6 50Q6 29 4 14')+place(-8,0,'<g data-joint="bowstring" transform="scale(.02 1)">'+
+                '<path d="M0 -53 -72 0 0 53" fill="none" stroke="#fff5cb" stroke-width="1.2" vector-effect="non-scaling-stroke"/></g>'+
+                '<g data-joint="arrow" opacity="0">'+pen(gold,'M0 0H82',2)+
+                fill(sun,'M76 -4 88 0 76 4Z M0 0 -5 -4 6 -4 12 0 6 4 -5 4Z')+'</g>');
         default:return '';
     }
 }

@@ -1,0 +1,99 @@
+# Bestehende Landschaft | von Nord nach Süd. Kürzel für Habitat, übliche Gefahr, Eigenname. Optional weitere Familie nach /.
+Alder Head|h3 Crownless Horns|r3 Flint Scree|p2 White Antlers|b2 Bellwether Run|u2 Thawfold
+Bell Fells|p3 Ringer Pines|b3 White Toll|u1 Morning Fold|p3 Needle Choir
+Crown Steps|h4 Kingless Heights|h4 Icefeather|u2 Snow Tables|r3 Falcon’s Elbow|r4 Copper Wind
+Abbey Chase|w2 Abbots’ Shade|a1 Candle Lea|b2 Tithe Bends|w2 Wickwood|e2 Quiet Chase
+Honeyfields|a1 Clovermeet|a1 Wandering Hives|b2 Queensbank|e1 Sweet Briars
+Vell Scar|r3 Split Gold|u2 Yellowgrass|r4 Serpent’s Brow|b2 Washer’s Flats|u2 Garnet Rise|r3 Hollow Vein
+Charter Banks|b1 Stamp Reach|w2 Timber Mile|a1 Ploughwake|b2 Golden Mouth
+Westmoor|m3 Pale Wicks|b2 Birch Rush|m3 Sunken Veils|e1 Plank Meadows|w2 Sisters’ Brake
+Alder Vale|w3 Copper Leaves|e2 Pippin Banks|b2 Bell Vale|w3 Boar Mantle
+Crownmeet|b1 Petitioner’s Bank|a1 Three Banners|b2 Silt Tongue|w2 Wax Shade
+Harrier Heath|u1 Roan Fairlands|u2 Mare’s Leap|e2 Feather Brake|b2 Wingwater|u3 The High Gallop
+Barrow Downs|r3 Sunless Downs|b2 Badger Banks|r2 White Cuts|u2 Sleeping Lords|e3 Grave Briar
+Barley Reach|a1 Golden Wake|w2 Hopshade|b2 Swan Elbow|a1 Malt Beds|b2 Brewers’ Flood
+Reedmere|l3 Raft Mirror|m3 Whisper Canes|l2 Matwater|m3 Blue Veil|u2 Heron Flags
+Last Shires|a1 Tithe End|u1 Gauge Fields|e2 Colt Brake|b2 Crown’s Tail|m2 Piergrass
+Quillpine|p3 Inkblack Ridge|b2 Feather Current|p2 Argent Needles
+Lens Steps|r3 Blind Facets|b2 Sandlight|r3 Shard Shelf|b2 Twin Gleam
+Last Snows|h4 Bleak Halo|h3 Coldcell Banks|r3 Broken Dial|b3 Snowmelt Cut|h4 Thirteenth Shadow
+Mirror Weald|l2 Still Reflection|p3 Cloudfall|b2 Shining Run|w2 Mastward
+Spring Hills|b2 Spill Meadows|r3 High Prism|r3 The Waterglass|l3 Singing Banks
+Glassmere Lakelands|l2 Ferryman’s Blue|o3 The Deep Lens|e1 Lantern Edge|l2 Last Glimmer
+Slatefold|r3 Broken Leaves|b2 Writer’s Bank|r3 Crow Tables|u2 Grey Margin
+Blue Loom|w3 Silken Arch|b1 Dyers’ Stretch|w2 Spindle Wood|w3 Indigo Crown
+Star Basin|w2 Evening Pens|b1 Readers’ Bend|e2 Meridian Fields|a1 Silver Balance
+Seal Heath|u2 Message Hill|e3 Glass Fox Rise|u3 Empty Seal|u2 Twilight Downs
+Shuttle Bank|b2 Loom Bends|e1 Bobbin Rise|u2 Thimble Down|b3 Swift Threads
+Cress Pools|m3 Red Claws|b1 Warm Greens|m3 Steam Rushes|b2 Twin Gardens|m4 The Outer Shell
+Cloth Fields|e1 Bleachers’ Edge|a1 Flaxsea|a2 Partridge Row|u1 Linen Downs
+Needle Coast|r3 Yew Faces|r3 White Fold|c4 Stormspines|c2 Pilots’ Chalk|c4 Sunken Horizon
+Ink Marsh|m3 Midnight Stand|b2 Black Current|m3 The Snake Quills|m2 Ink Boil
+Wain Hills|r3 Kiln Banks|e1 Wheelgrass|w3 The Stag Roads
+Thornfell|u2 Gorse Crown|p4 The Quiet Teeth|b3 Tumbled Grey|r4 Wolf Steam
+Watchpine Rise|p2 Beacon Stand|b3 The Cold Cuts|r3 Boar Brow|p3 Pitchshadow
+Ashbridge March|b2 Miller’s Run|r3 Scarp Steps|a1 Plover Reach|r3 Mossback Rise
+Copper Sedge|m3 Rust Reeds|m3 Sickle Pools|m4 Blind Bells|e2 Red Hurdles
+Blackstep|r4 Black Teeth|u3 Empty Signal|b3 The Divides|r2 Hewn Hills
+Horn Cape|u2 Salt Fleece|b2 Crofters’ Run|c4 Shearwind|r3 Horn Bluff
+Gate Vale|a1 The Long Musters|b2 Spearwater|m3 East Watch Flats
+Madderwood|w3 Red Rind|e2 Dyer Shade|b3 Two Dark Waters
+Hearth Bog|m3 Turf Beds|m3 Cold Hearth|e1 Shelter Fringe|m3 Candle Slough
+Widow Fir|b3 Peatbank|p4 Last Pitch|p2 Empty Coats|m3 Moth Fringe
+Long Fen|l3 Raft Shallows|m4 Jawgrass|l3 Eel Tongue|m2 Crossed Reeds|m3 White Eggs
+Drowned Heel|m3 Millwake|c3 The Outer Heel|m4 Sinking Stars|b3 The Eel Runs|c2 Net Sands
+Cold Chimneys|h4 Frozen Smoke|v3 Fox Vapours|u2 Early Greens|v2 Warm Blanket|h3 Frostbristles
+Guest Heights|r2 Bowl Shelves|r4 Vulture Walk|r3 Pale Talons|u2 Pilgrim Rise|r3 White Back|u3 The Last Climb
+Yellow Thread|v4 Long Exhale|v3 Tarnish Run|b3 Golden Breath|p3 Black Needles|v2 Quiet Springs
+Bleached Horns|u2 Spinners’ Goats|r4 Stripped Crown|v3 Moth Lamps|v3 White Filaments|v4 Sharp Current
+Ochre Shore|v3 Ochre Veins|c4 Ray Cliffs|c4 Red Sails|b2 Painted Banks|c3 The Drowned Paint
+Oath Steps|r3 Elder Boards|u3 Tusk Heath|u1 Barefoot Tables|u2 The Open Fold|r3 Witness Edge
+High Slag|v4 Silver Coals|r4 Black Knuckles|v3 Ghost Runnels|b3 Oath Banks|v4 Furnace Roots
+Open Caldera|r3 Dark Polish|b2 The Council Bend|v2 The Guest Lip|b2 Swifts’ Passage
+Lens Basin|v3 Scratch Plains|r4 Obsidian Break|v4 Molten Skin|l3 Gate Shallows|l4 Needle Pool
+Shard Coast|b3 Shard Chutes|c4 Armour Surf|c3 Basalt Bights|r2 The Wheel Faces
+Grey Head|p2 Guest Smoke|b3 Grey Spring|p3 The Goat Runs|v4 Cold Kilns|p3 Soot Boughs
+Clay Choir|e2 Green Char|u2 Written Earth|u3 Croaking Hill|w2 Lime Shade|r3 Choir Shelf|u2 Potter’s Breath
+Emberback|b2 Smoke Landing|v4 Red Hiss|e2 Thorn Underfoot|v4 Burnished Hide|v3 Singing Treads
+Copper Strand|u3 Cloth Dunes|e1 The Drying Fold|s3 Rust Spray|s3 Fleeting Salt
+Cinder Hook|b2 Net Elbow|r4 Echo Steps|u3 Jackal Crest|u3 Windhook|r3 Ashen Cut
+Antler Shelf|p3 Velvet Stand|b3 Hart Fordlands|p4 The Long Tufts|e2 Shed Crown
+Hart Stair|r3 Stag Faces|u3 The Running Backs|w2 First Sip|w3 The Thirsting Herd
+Rook Crags|w3 Rook Yews|c3 The High Eaves|r4 Featherstone|b3 Raven Rill
+Rainwood|w4 Cloud Fur|w3 High Canopies|b3 Fog Runnels|w2 The Woven Rains
+Root Ladder|p4 Wolf Stairs|b3 The Hanging Bends|p3 Climbing Shade|w2 Weightless Boughs
+Wing Coast|c3 Wind Broods|b3 Black Flight|r4 Upturned Spires|c4 The Seal Ledges
+Still Chase|w2 Quiet Fingers|w4 Night Root|w3 The Silent Sow
+Thorn Crown|w2 The Listening Wood|b3 Rootbound|w2 Shade of Guests
+Sunbreak|e2 The Bean Rains|b2 Bright Current|a2 White Tracks|e1 Sunward Clearings
+Pelt Sound|b3 Skinwash|p3 Salt Needles|e2 The Dry Wind|c4 Bear Sound
+Doe Mirror|l3 The Silver Nursery|m2 Chiming Reeds|l3 Floating Fur|w3 Hazel Foot
+Pale Boughs|w3 Winter Apples|w2 Elder Shoots|w4 Falling Names|e3 Silver Flight
+Cub Wood|b3 Shingle Runs|w4 Long Sleep|w2 Honey Tongue
+Sleepers Cape|r2 Cradle Shelf|c4 The Otter Bluffs
+Antler Reach|p3 The Last Needles|p4 Northern Pads|u2 Salt Licks
+Nail Head|r3 Bent Nails|c2 Timber Tides|u3 Petrel Heights
+Whale Roads|i4 Bear Tracks|c2 Warm Sound|i4 Bone Cliffs
+Wool Skyline|h4 Wool Clouds|h3 String Ridges|u2 High Fleece|h4 Snow Posts
+Split Fjord|i4 Diver’s End|b3 Bright Waters|p3 Black Fins|b2 Kinshore
+White Furnace|v4 Ashen Thaw|h4 Frost Burrows|h3 Cinder Firn|h4 The Cold Ribs
+Harp Shore|b3 Tusk Pools|m2 Bowstrings|l3 The Silent Harp|l4 Blue Resonance
+Rimewall|h4 Branching Ice|h4 The Deep Chord|h4 White Wing|r4 Fallen Snowline
+Narwhal Crown|i4 Sunlit Horns|b3 Starwater|b3 Milkflow
+Candle Bight|p3 Foxfire Stand|p2 Summer Needles|p3 Candle Melt
+Milk Glacier|h3 The Fence Posts|h4 Pale Meadows|h4 Wormglass|h4 Milk Teeth
+Drift Horn|i3 Hanging Masts|c4 The Gale Teeth|r3 Woolly Cradle
+Steam Neck|u2 Warm Moss|u3 Shaggy Back
+Wool Gate|u3 Old Folds|u2 Fox Pastures|a1 Fleece Fields
+Hurdle Sky|u2 Grey Gallop|e1 Shade Pastures|b3 The Brine Runs
+Fair Rise|u1 High Banners|b2 Harrier Bank|e2 Wind Shadow
+Lime Sails|c3 Long Chalk|r3 White Draft|u2 Kiln Grass
+Brine Beds|w2 Salt Oaks|m2 Green Brine|m3 Skin of Salt|m3 Pale Hoppers
+Saltgrass Downs|b2 Two Tails|a1 Windward Hay|u3 The Velvet Chase
+Free Measures|b2 Silty Spans|a1 Seed Mile|a1 The Weighfields
+Fork Marsh|b3 Split Flood|m3 Shell Shade|m2 Sill Pools|m3 Dancing Mud
+East Fans|m2 White Fans|m4 The Buried Mouth|c3 Pincer Coast
+Fleece Beach|b2 Rinsewater|s2 Bale Sands
+White Heel|m3 Bitter Run|s3 Glowing Wash|s2 Sun Pans
+Sandlark Cape|u2 The Lost Calls|b1 Letter Banks|e2 Bent Crowns
+Oyster Hook|s4 The Singing Reef|s3 Seed Flats

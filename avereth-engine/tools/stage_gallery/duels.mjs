@@ -1,0 +1,104 @@
+// Test and gallery only. Fresh synthetic encounters with the actual starter
+// selection, ordered combat phase and receipts. No playback-only attacks.
+import assert from 'node:assert/strict';
+import {Game} from '../../tests/helpers.js';
+import {demoDefinitions} from '../../tests/ui/stage_recipes_fixtures.js';
+import {skillOf,startClasses,starterPool} from '../../src/content.js';
+import {defineSkill,learnSkill} from '../../src/skills.js';
+import {applyEvent} from '../../src/state.js';
+import {scaleCreature} from '../../src/npcgen.js';
+import {Dice} from '../../src/rng.js';
+import {initEncounter,orderedPhase,attackAction} from '../../src/combat.js';
+import {combatResult} from '../../src/ui/stage/combat-timeline.js';
+
+const sets={
+    forest:'wolf',quarry:'ogre',road:'goblin',warrens:'goblin',sanctum:'skeleton',crypt:'skeleton'
+};
+
+export function duel(content,id,{definition,weapon,action,reply,scene='warrens',hero}={}) {
+    const cls=hero || (definition ? definition.tags.includes('Precision')?'rogue':'mage' : id.split('.')[0]);
+    const g=new Game(content);
+    g.input(cls);
+    const pool=starterPool(content,cls,g.state);
+    const choice=pool.includes(id)?[id,pool.find(k=>k!==id)]:pool.slice(0,2);
+    g.input(choice.map(k=>skillOf(content,k).name).join(' + '));
+    const book=events=>events.forEach(e=>applyEvent(g.state,e));
+    if (definition) {
+        const d=defineSkill(g.state,content,definition);
+        assert.deepEqual(d.errors,[]);
+        book(d.events);
+        const l=learnSkill(g.state,content,'pc',id);
+        assert.deepEqual(l.errors,[]);
+        book(l.events);
+    }
+    if (weapon) book([{t:'item.equipped',d:{id:'pc',slot:'weapon',item:weapon}}]);
+    if (weapon==='starter_shortbow') book([{t:'item.changed',d:{id:'pc',item:'standard_arrow',qty:1}}]);
+    const skill=skillOf(content,id,g.state);
+    const band=reply ? 'ENGAGED' : action ? 'MEDIUM' : skill.range?.extra_band ? 'SHORT' : skill.range?.band || 'SHORT';
+    const ids=skill?.effects?.some(e=>e.kind==='area') ? ['mon.a','mon.b'] : ['mon.a'];
+    const anchor=sets[scene];
+    for(const who of ids) {
+        const profile=scaleCreature(content.anchors.get(anchor),2,'normal',content);
+        book([
+            {t:'entity.created',d:{entity:{id:who,kind:'creature',name:null,descriptors:[anchor],anchor,
+                species:anchor,status:'alive',location:g.state.scene.location,profile}}},
+            {t:'scene.entered',d:{id:who,band,cover:'none'}},
+            {t:'scene.awareness',d:{id:who,level:'aware'}}
+        ]);
+    }
+    const dice=new Dice(20261215);
+    const target=ids[0];
+    const enc=initEncounter(g.state,content,dice,{actor:'pc',target},
+        ids.map(id=>({id,side:'hostile'})),'enc.stage',{c:true});
+    const before={...g.state,encounter:structuredClone(enc)};
+    const ctx={content,enc,state:g.state,dice,c:true};
+    const reposition=skill?.effects?.some(e=>e.kind==='reposition');
+    const act=action ? action.kind==='sidestep' ? action : {...action,target} :
+        skill.attack ? {kind:'attack',skill:id,target} : reposition ?
+            {kind:'skill',skill:id,target,dir:'closer'} : {kind:'skill',skill:id};
+    const phase=orderedPhase(ctx,[act]);
+    assert.equal(phase.illegal,undefined,id+' '+phase.illegal);
+    const {records}=phase;
+    if(reply) {
+        const response=attackAction(ctx,target,'pc');
+        assert.equal(response.illegal,undefined);
+        records.push(response);
+    }
+    const events=[{t:'encounter.updated',d:{encounter:enc}},
+        {t:'outcome.recorded',d:{outcome:{kind:'combat',records}}}];
+    const api={content,revision:1,state:{...g.state,encounter:enc},receipt:{events,before}};
+    const original=structuredClone(events);
+    const result=combatResult(api);
+    assert.deepEqual(events,original);
+    return {api,record:records[0],skill,result};
+}
+
+// Only these four projected properties cross into the gallery.
+export function duels(content) {
+    const out=[];
+    const add=(group,scene,id,options={},name)=>{
+        const {result,skill}=duel(content,id,{...options,scene});
+        out.push({group,name:name || skill.name,scene,result});
+    };
+    const ruleset=content.start.ruleset;
+    for(const c of startClasses(content,ruleset)) {
+        const scenes={
+            warrior:['road','quarry','warrens','crypt','forest','quarry','road'],
+            mage:['road','warrens','sanctum','forest','crypt','quarry','sanctum'],
+            rogue:['warrens','road','quarry','forest','warrens','crypt','road']
+        }[c.id];
+        const skills=[c.basic_attack,...starterPool(content,c.id,{meta:{ruleset}})];
+        skills.forEach((id,i)=>add(c.name,scenes[i],id));
+    }
+    add('Waffen','forest','weapon.bow_shot',{hero:'rogue',weapon:'starter_shortbow'});
+    for (const [family,name,caption,scene] of [
+        ['heavy_melee','Iron Axe','Axt','quarry'],['melee','Ash Spear','Speer','road']
+    ]) add('Waffen',scene,'weapon.strike',{hero:'mage',weapon:{slot:'weapon',family,name}},'Weapon Strike · '+caption);
+    for(const [kind,name,hero,scene] of [
+        ['move','Schritt','warrior','road'],['sprint','Sprint','rogue','warrens'],['sidestep','Ausweichen','mage','sanctum']
+    ]) add('Aktionen',scene,null,{hero,action:{kind,dir:'closer'}},name);
+    add('Aktionen','crypt','mage.arcane_ward',{reply:true},'Barriere absorbiert');
+    demoDefinitions.forEach((definition,i)=>
+        add('Baukasten',['forest','warrens','road','sanctum'][i],definition.id,{definition}));
+    return out;
+}

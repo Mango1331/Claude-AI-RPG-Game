@@ -6,6 +6,7 @@
   "private": true,
   "scripts": {
     "test": "node tools/test_profile.mjs current",
+    "campaign": "node tools/st_live/live/campaign.mjs",
     "test:quick": "node tools/test_profile.mjs quick --",
     "test:core": "node tools/test_profile.mjs core",
     "test:ui": "node tools/test_profile.mjs ui",

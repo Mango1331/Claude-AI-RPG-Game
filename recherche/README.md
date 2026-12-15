@@ -5,6 +5,7 @@ Wegweiser zu Berichten, nicht zweite Statusdatei. Aktuelle Arbeiten und Freigabe
 ## Aktuelle Entwicklungsgrundlage
 
 - **Heldenatelier · Chronik** · [Konsolidierung, Proberunde und Prüfergebnisse](AVERETH_WERKSTATT_CHARAKTER/SAGA.md) · [Gesamtprototyp](AVERETH_WERKSTATT_CHARAKTER/Heldenatelier.html) · [Erste Vergleichsstudie](AVERETH_WERKSTATT_CHARAKTER/README.md)
+- **Welterweiterung IIIB · Stadt- und Gebietskarten** · [Entscheidungsvorlage](AVERETH_WELTERWEITERUNG_PHASE_3B/README.md) · [Kartentisch](AVERETH_WELTERWEITERUNG_PHASE_3B/Kartentisch.html) · [Ortsübersicht](AVERETH_WELTERWEITERUNG_PHASE_3B/06_INDEX.md) · [Werkstatt](AVERETH_WELTERWEITERUNG_PHASE_3B/08_WERKSTATT.md)
 - **Welterweiterung III · Ashbridge** · [Entscheidungsvorlage](AVERETH_WELTERWEITERUNG_PHASE_3/README.md) · [Kartentisch](AVERETH_WELTERWEITERUNG_PHASE_3/Kartentisch.html) · [Stadtgalerie](AVERETH_WELTERWEITERUNG_PHASE_3/STADT.md) · [Umlandgalerie](AVERETH_WELTERWEITERUNG_PHASE_3/UMLAND.md)
 - **Welterweiterung II · Landeskarten** · [Abnahme und Gebietsprofile](AVERETH_WELTERWEITERUNG_PHASE_2/README.md) · [Sieben Kartenpaare](AVERETH_WELTERWEITERUNG_PHASE_2/GALERIE.md) · [Bearbeitbare Quellen und Prüfung](AVERETH_WELTERWEITERUNG_PHASE_2/02_WERKSTATT.md)
 - **Welterweiterung I · Avereth** · [Kontinentabschluss und Beschlüsse ENT-479](AVERETH_WELTERWEITERUNG_PHASE_1/README.md) · [Reliefkarte](AVERETH_WELTERWEITERUNG_PHASE_1/Uebersicht.png) · [SVG](AVERETH_WELTERWEITERUNG_PHASE_1/Avereth.svg) · [Atlasentscheidung ENT-478](AVERETH_WELTERWEITERUNG_PHASE_1/03_ATLAS.md)

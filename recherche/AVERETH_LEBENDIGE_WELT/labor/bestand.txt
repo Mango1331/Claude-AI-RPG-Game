@@ -1,0 +1,130 @@
+{
+  world: 1,
+  realm: 7,
+  scene: 98,
+  wild: 392,
+  D: 33,
+  R: 26,
+  F: 39,
+  H: 30,
+  site: 53,
+  city: 42,
+  ward: 132,
+  service: 578,
+  village: 65
+} { '1': 38, '2': 129, '3': 158, '4': 67 } 29
+{
+  palace: 1,
+  hall: 52,
+  temple: 4,
+  pier: 2,
+  market: 28,
+  keep: 6,
+  guild: 12,
+  forge: 18,
+  chapel: 8,
+  arena: 6,
+  homes: 37,
+  inn: 46,
+  bei: 46,
+  ward: 38,
+  wheel: 4,
+  vats: 42,
+  toll: 6,
+  tower: 12,
+  tent: 31,
+  kiln: 9,
+  academy: 6,
+  dome: 7,
+  jewel: 8,
+  root: 9,
+  gate: 1,
+  beam: 1,
+  jetty: 1,
+  throne: 1,
+  oath: 13,
+  stone: 43,
+  vent: 23,
+  crown: 4,
+  tree: 30,
+  pod: 23
+}
+u | Zeichen ohne / mit Engine-Lore | WI Anzahl / Schätzung | Ort | Projektion | Handel | Lore-Schlüssel
+5 6678 8712 6 1403 loc.ashbridge.verge dusk-04 - Duskreach/Ashbridge/public roadside verge outside Ashbridge
+11 10257 11929 8 1523 loc.ashbridge.guild_hall town.stadt_bild.at3 - Duskreach/Ashbridge/Adventurers' Guild hall
+13 7922 9594 6 1059 loc.ashbridge.umland.the_old_quarry_track_east_of_ashbridge local-1 - Duskreach/the old quarry track east of Ashbridge
+25 11192 12864 8 1580 loc.ashbridge.guild_hall town.stadt_bild.at3 - Duskreach/Ashbridge/Adventurers' Guild hall
+27 9637 10941 4 822 loc.mossback_warrens dusk.mossback-warrens - Duskreach/Mossback Warrens
+29 11369 11369 4 758 loc.mossback_warrens.l1_s1 dusk.mossback-warrens - Duskreach/part 1 of level 1
+39 9543 10850 3 614 loc.mossback_warrens.l1_s1 dusk.mossback-warrens - Duskreach/part 1 of level 1
+55 11558 12865 4 758 loc.mossback_warrens.l1_s3 dusk.mossback-warrens - Duskreach/part 3 of level 1
+63 14195 16189 6 1228 loc.mossback_warrens.l1_s4 dusk.mossback-warrens - Duskreach/part 4 of level 1
+69 12201 13870 8 1672 loc.ashbridge.guild_hall town.stadt_bild.at3 - Duskreach/Ashbridge/Adventurers' Guild hall
+71 10856 12210 6 995 loc.ashbridge.the_market_district town.stadt_bild.2 - Duskreach/Ashbridge/the market district
+77 10089 11396 4 739 loc.ashbridge.broad_low_shop_with_a_smiths_sign_and_a_painted_tusk_and_pelt_board local-4 loot Duskreach/Ashbridge/broad low shop with a smith's sign and a painted tusk-and-pelt board
+79 12155 13609 5 883 loc.ashbridge.smithy_with_a_crossed_hammer_and_tongs_sign local-6 smith Duskreach/Ashbridge/smithy with a crossed hammer and tongs sign
+81 9700 11647 6 1094 loc.ashbridge.smithy_with_a_crossed_hammer_and_tongs_sign local-6 smith Duskreach/Ashbridge/smithy with a crossed hammer and tongs sign
+Zeitprobe ab u5, ohne Betreten. Spalten je Dungeon: Zyklus, Platzbesetzung nach Art × Zahl @ Level, davon fremd übernommen.
+0 loc.mossback_warrens 1 goblin scout×3@5/4/2, goblin warrior×3@3/2/5, goblin chief×1@7, goblin warrior×3@18/17/16, goblin shaman×1@21
+0 loc.mossback_warrens 0
+0 loc.glimmerdeep_grotto 1 crystal beetle×2@2/1, quartz ooze×1@5, crystal beetle queen×1@8
+0 loc.glimmerdeep_grotto 0
+0 loc.old_crown_catacombs 1 risen bones×2@5/1, restless skeleton×2@4/3, armoured skeleton×1@8, ghast×1@15, ghoul lord×1@23
+0 loc.old_crown_catacombs 0
+1 loc.mossback_warrens 0
+1 loc.glimmerdeep_grotto 0
+1 loc.old_crown_catacombs 1
+2 loc.mossback_warrens 1
+2 loc.glimmerdeep_grotto 1
+2 loc.old_crown_catacombs 2
+3 loc.mossback_warrens 2 goblin lookout×2@5/1, goblin spearman×2@1/2, goblin chief×1@6, goblin brute×2@18/19, goblin shaman×1@22
+3 loc.mossback_warrens 0
+3 loc.glimmerdeep_grotto 2 glass beetle×2@3/4, mineral slime×2@5/4, crystal beetle queen×1@9
+3 loc.glimmerdeep_grotto 0
+3 loc.old_crown_catacombs 2 restless skeleton×3@5/4/3, skeletal gravekeeper×1@3, armoured skeleton×1@7, ghoul×2@17/16, ghoul lord×1@20
+3 loc.old_crown_catacombs 0
+4 loc.mossback_warrens 0
+4 loc.glimmerdeep_grotto 1
+4 loc.old_crown_catacombs 0
+5 loc.mossback_warrens 1
+5 loc.glimmerdeep_grotto 2
+5 loc.old_crown_catacombs 0
+6 loc.mossback_warrens 3 goblin scout×3@4/3/2, goblin warrior×3@3/2/1, goblin chief×1@5, goblin warrior×3@18/17/15, goblin shaman×1@23
+6 loc.mossback_warrens 0
+6 loc.glimmerdeep_grotto 3 crystal beetle×4@1/5/3/2, quartz ooze×1@2, crystal beetle queen×1@8
+6 loc.glimmerdeep_grotto 0
+6 loc.old_crown_catacombs 3 risen bones×2@5/1, restless skeleton×2@5/4, armoured skeleton×1@8, ghast×1@16, ghoul lord×1@20
+6 loc.old_crown_catacombs 0
+7 loc.mossback_warrens 0
+7 loc.glimmerdeep_grotto 0
+7 loc.old_crown_catacombs 1
+8 loc.mossback_warrens 2
+8 loc.glimmerdeep_grotto 0
+8 loc.old_crown_catacombs 1
+9 loc.mossback_warrens 4 goblin lookout×2@4/5, goblin spearman×2@1/2, goblin chief×1@7, goblin brute×2@17/18, goblin shaman×1@23
+9 loc.mossback_warrens 0
+9 loc.glimmerdeep_grotto 4 glass beetle×2@5/1, mineral slime×2@2/1, crystal beetle queen×1@9
+9 loc.glimmerdeep_grotto 0
+9 loc.old_crown_catacombs 4 restless skeleton×3@3/2/5, skeletal gravekeeper×1@2, armoured skeleton×1@8, ghoul×2@16/15, ghoul lord×1@24
+9 loc.old_crown_catacombs 0
+10 loc.mossback_warrens 1
+10 loc.glimmerdeep_grotto 1
+10 loc.old_crown_catacombs 0
+11 loc.mossback_warrens 1
+11 loc.glimmerdeep_grotto 2
+11 loc.old_crown_catacombs 1
+12 loc.mossback_warrens 5 goblin scout×3@2/1/4, goblin warrior×3@5/4/2, goblin chief×1@6, goblin warrior×3@16/15/19, goblin shaman×1@23
+12 loc.mossback_warrens 0
+12 loc.glimmerdeep_grotto 5 crystal beetle×3@2/1/5, quartz ooze×1@2, crystal beetle queen×1@6
+12 loc.glimmerdeep_grotto 0
+12 loc.old_crown_catacombs 5 risen bones×2@1/2, restless skeleton×2@1/5, armoured skeleton×1@4, ghast×1@18, ghoul lord×1@24
+12 loc.old_crown_catacombs 0
+Ereignisse {
+  'dungeon.established': 3,
+  'dungeon.booked': 36,
+  'dungeon.party': 69,
+  'dungeon.slot': 25,
+  'dungeon.reset': 12,
+  'dungeon.cleared': 4
+}
+Räumungen { others: 4 }

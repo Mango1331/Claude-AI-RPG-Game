@@ -1,0 +1,15 @@
+n,skill,ziele,labels,initiative,optionen,baender,vorschau,trefferziele,gegner_records,zeitleiste,regieschritte,start_kampfzeichen,kontext_vor,kontext_danach,ms_rezepte,hp,xp_pro_gegner
+1,mage.arcane_wave,1,1,2,1,1,1,1,2,7,4,501,3071,4540,11570,133,200
+1,mage.arcane_bolt,1,1,2,1,0,1,1,2,7,4,501,3071,4552,10270,133,200
+2,mage.arcane_wave,2,2,3,2,1,2,2,4,13,7,641,3337,5196,18280,112,200
+2,mage.arcane_bolt,2,2,3,2,0,1,1,4,12,7,641,3337,5142,16980,112,200
+3,mage.arcane_wave,3,3,4,3,1,3,3,6,19,10,761,3567,5781,24990,89,200
+3,mage.arcane_bolt,3,3,4,3,0,1,1,6,17,10,761,3567,5671,23690,90,200
+4,mage.arcane_wave,4,4,5,4,1,4,4,8,25,13,881,3797,6371,31700,65,200
+4,mage.arcane_bolt,4,4,5,4,0,1,1,8,22,13,881,3797,6207,30400,67,200
+5,mage.arcane_wave,5,5,6,5,1,5,5,10,31,16,1001,4027,6977,38410,46,200
+5,mage.arcane_bolt,5,5,6,5,0,1,1,10,27,16,1001,4027,6749,37110,46,200
+6,mage.arcane_wave,6,6,7,6,1,6,6,12,37,19,1121,4257,6833,45120,25,200
+6,mage.arcane_bolt,6,6,7,6,0,1,1,12,32,19,1121,4257,7285,43820,24,200
+8,mage.arcane_wave,8,8,9,8,1,8,8,15,48,25,1361,4717,8537,58400,0,200
+8,mage.arcane_bolt,8,8,9,8,0,1,1,15,41,25,1361,4717,8148,57100,0,200

@@ -120,7 +120,7 @@ function project([id,title,label,s,messages]){
         const cost=skillCostAmount(c,skill,t.prof,passiveTotals(sh,c).cost,true);
         const example=test && (!baseSkills[key]||JSON.stringify(baseSkills[key])!==JSON.stringify(t));
         const motion=motionOf(skill);
-        return {...pick(skill,['id','name','rank','category','basic','complexity','effect_text','strikes','attack','tags','range','cost','dynamic','aspects','target']),
+        return {...pick(skill,['id','name','rank','category','effects','basic','complexity','effect_text','strikes','attack','tags','range','cost','dynamic','aspects','target']),
             origin:skill.origin?.kind,was:previous?.name,prof:t.prof,pp:t.pp,need,paid:cost,history:example?[]:history,motion,example};
     });
     function preview(cmd){

@@ -2,7 +2,7 @@
 
 **Aktueller Einstieg:** [Projektstand und nächste Entscheidung](03_AKTUELLER_PROJEKTSTAND.md). Die [Startnachricht für einen neuen GPT-Chat](#einstieg-eines-neuen-gpt-chats) steht unten zum Kopieren bereit. Den tatsächlichen Arbeitsstand immer anhand der Remote-HEADs bestätigen.
 
-**Aktuelle Phase · Spielbühne II vor dem unabhängigen GPT-Review.** Die reguläre .290 bleibt bei `bc4de733`. [Abschluss und Installation](recherche/AVERETH_UI_EXPERIMENT_II/README.md) · [Filmvergleich und Bilder](recherche/AVERETH_UI_EXPERIMENT_II/GALERIE.md) · [Gegenprüfung User32](testrun_10b/user-20261214-180151-290/CODEX_GEGENREVIEW.md)
+**Spielbühne III · 15.12.2026.** Die reguläre .290 bleibt bei `bc4de733`. [Installation und Abnahme](recherche/AVERETH_UI_EXPERIMENT_III/README.md) · [18 Filme und 72 Proben](recherche/AVERETH_UI_EXPERIMENT_III/GALERIE.md) · [Gegenprüfung User33](testrun_10b/user-20261215-024428-290/CODEX_GEGENREVIEW.md)
 
 | Zweck | Maßgebliche Quelle |
 |---|---|

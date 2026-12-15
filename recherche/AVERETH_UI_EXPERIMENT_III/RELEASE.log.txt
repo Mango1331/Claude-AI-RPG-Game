@@ -1,0 +1,42 @@
+npm run test:release
+c1bc9d5c4f45a560f46513f87049e2ffd14f9c7e
+
+ℹ tests 5045
+ℹ suites 0
+ℹ pass 5045
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 942466.623469
+
+baseline 70ccd880f0540d31bc3fb5afec30905bd0d2bec3 (4.3.0-c.6.6.290): 2235 cases compared, 1 differing, 1 of them accepted with their exact output, 0 by a protocol rule, 0 not accepted {}, 0 accepted but equal
+reference 70ccd880f0540d31bc3fb5afec30905bd0d2bec3 (4.3.0-c.6.6.290): 298 cases, 0 open {}, 0 accepted by a prompt rule, 0 accepted with their exact entry, 0 accepted but equal, known-error cases changed []
+Cases 298 incomplete physical paths [
+  'ai-235#15',
+  'ember-241#15',
+  'rook-250#7',
+  'rook-250#15',
+  'sage-248#97',
+  'sage-248#99',
+  'sage-248#101',
+  'sage-248#105',
+  'sage-248#109'
+] unused recorded follow-ups 37
+[test:release] 562 Testdateien + 2 Korpusvergleiche · 1060.2 s · OK
+[test:release] Hostintegration zusätzlich und gezielt: npm run smoke:st:isolated
+
+node --test tests/ui/stage_voyage.test.js tests/ui/stage_presentation.test.js
+b27ca6c688d962d7d7fad643cbfb4ee66149d534
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3652.51242
+
+node tools/st_live/isolated.mjs --mode stage,campaign_current
+b27ca6c688d962d7d7fad643cbfb4ee66149d534
+[st-isolated] ST SMOKE ISOLATED: OK (stage 47/47, campaign_current 78/78)

@@ -3531,7 +3531,8 @@
    "siehe": [
     "WELT-21",
     "ENT-64",
-    "WELT-25"
+    "WELT-25",
+    "WELT-33"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -3571,10 +3572,14 @@
     [
      "Forschung I, Beleg 03",
      "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/03_SIEDLUNGSBAUKASTEN.md"
+    ],
+    [
+     "User33 · Auswertung U33-01 bis U33-16",
+     "testrun_10b/user-20261215-024428-290/REVIEW.md"
     ]
    ],
    "quellen_d": "DOR, CRAFT #4",
-   "beobachtung": "Forschung G: Siedlungseigenart als WELT-25 vorgeschlagen (wirkt beim ersten Besuch). Forschung I: Siedlungsbaukasten mit zehn Siedlungsarten, zwölf Gesellschaftsformen und größenabhängigem Viertel-Rahmen ohne feste Viertelzahl."
+   "beobachtung": "Forschung G: Siedlungseigenart als WELT-25 vorgeschlagen (wirkt beim ersten Besuch). Forschung I: Siedlungsbaukasten mit zehn Siedlungsarten, zwölf Gesellschaftsformen und größenabhängigem Viertel-Rahmen ohne feste Viertelzahl. Bühne III (.290, b27ca6c6) · U33-16. Feste häufig benötigte Viertel und Geschäfte bleiben ein gesonderter Wunsch."
   },
   {
    "id": "WELT-14",
@@ -4401,7 +4406,8 @@
     "ENT-323",
     "ENT-333",
     "ENT-378",
-    "UI-31"
+    "UI-31",
+    "ENT-471"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -4507,10 +4513,18 @@
     [
      "User32 · Gegenprüfung von Originalen und Ereignissen",
      "testrun_10b/user-20261214-180151-290/CODEX_GEGENREVIEW.md"
+    ],
+    [
+     "User33 · Gegenprüfung",
+     "testrun_10b/user-20261215-024428-290/CODEX_GEGENREVIEW.md"
+    ],
+    [
+     "Bühne III · Umsetzung und Abnahme",
+     "recherche/AVERETH_UI_EXPERIMENT_III/README.md"
     ]
    ],
    "quellen_d": "W3-Kern, K09, U16, U79",
-   "beobachtung": "User21: Doran kennt plausibel Red, keine Namensbuchung; Disband löscht nichts. GPT korrigiert memoryText()-Verbraucher mit; keine neutrale Verdeckung der Identitätszeile. C setzt korrektes Namensetikett und Quelle aus R2-02 voraus. Kein konkurrierender Namenspatch. Extractor-Namensregel (Quelle, „from“ beim Lesen) in User22 natürlich beobachten. User22 M8/M10/M12/M24/M52 mit den Originalantworten nachgespielt. Nachspiel-Artefakt M12 (zweite Person neben dem namenlosen Schreiber) ist eine Folge der älteren Antwort. Fable F8–F10, V2, W1/W4–W6 und GPT-279-02–04: Gedanken/Negation/Farbwort als Namensquelle, Nachname in Erinnerungen, Sprecher-/Leserfehler. Gemeinsame Evidenz und perspektivische Darstellung, keine weitere separate Wortliste. R6 Namensvetter beobachten. Korrekturpaket GPT-279 (eddeb001): GPT-279-02–04 behoben. Ein Dokument trägt nur, was sein Datensatz nennt, und muss als geschehen gelesen erzählt sein, auch im allgemeinen Lernpfad. Zitate gehören dem Sprecher ihres Begleitsatzes. Die gemeldete Aussage selbst muss vor dem Abschied liegen. F8–F11 offen. Fachplan F: 2/2 Kurznamen-Rückkehrproben erzeugen Doppelperson; voller Name kann Rückkehr blockieren. F-P5-A mit legitimer Identitätsbindung, gleichnamige neue Personen und distinct_from erhalten; Namenswissen getrennt. .280 (502b4c76): F8–F11 und die GPT-Gegenproben behoben: eine Selbstvorstellung (pcSaysName) für Engine und Lernpfad, eine Liste der Namensprädikate, Leser und Sprecher aus dem eigenen Satzteil bzw. Begleitsatz mit Sprechverb, Aussage vor Abschied im Sinn (thread.said), voller Name als ein Platzhalter. V2 (übersehene Quellen) bleibt Beobachtung. GPT-280-03: .280 pcSaysName gemeinsam, konkrete Empfängerentscheidung noch verschieden (Engine discloseName berücksichtigt told/Vokativ, Lernpfad nur spoken + Anwesenheit). Eindeutige leise Anrede, legitimes Mithören, schriftliche Quelle und Verbergung gezielt prüfen; kein pauschales Empfänger-/Wortlistenverbot. .281 (Etappen 4/9, Gegenreview 1): GPT-280-03/04 behoben (eine Empfängerfunktion pcNameRecipients für Engine und Lernpfad; ein wörtliches said bindet Sprecher und Zeit, nicht den Inhalt); Personenauflösung vor den Kappen (identity.js resolvePersonRef): Kurzname nur mit Beleg, Nachname allein bindet nicht, Mehrdeutigkeit ohne neue Person, distinct_from erhalten, kein Namenswissen aus der Auflösung (ENT-323/333). Belegbegriff als Entscheidungsbedarf; GPT-Gegenreview 1 B.3 für den Korrekturpatch nach .281. E1-B/ENT-378 ist entschieden; Auflösung mit mehreren konkret ausgeschlossenen Namensvettern ist .282-Rest, keine erneute Grundsatzfrage. Fortschreibung 13.12.2026: P17/P20 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand. UI-Experiment II (.290, 4b246b8f) · Schäfer und Hund auf der Anhöhe in M18. Zwei zusätzliche Abgangsmeldungen ändern in der Gegenprobe die Zeugenschaft, der Kampf bleibt identisch. Hörkontakt und räumlich entfernte Sicht sind getrennt zu beobachten. Keine pauschale Änderung der Wahrnehmung."
+   "beobachtung": "User21: Doran kennt plausibel Red, keine Namensbuchung; Disband löscht nichts. GPT korrigiert memoryText()-Verbraucher mit; keine neutrale Verdeckung der Identitätszeile. C setzt korrektes Namensetikett und Quelle aus R2-02 voraus. Kein konkurrierender Namenspatch. Extractor-Namensregel (Quelle, „from“ beim Lesen) in User22 natürlich beobachten. User22 M8/M10/M12/M24/M52 mit den Originalantworten nachgespielt. Nachspiel-Artefakt M12 (zweite Person neben dem namenlosen Schreiber) ist eine Folge der älteren Antwort. Fable F8–F10, V2, W1/W4–W6 und GPT-279-02–04: Gedanken/Negation/Farbwort als Namensquelle, Nachname in Erinnerungen, Sprecher-/Leserfehler. Gemeinsame Evidenz und perspektivische Darstellung, keine weitere separate Wortliste. R6 Namensvetter beobachten. Korrekturpaket GPT-279 (eddeb001): GPT-279-02–04 behoben. Ein Dokument trägt nur, was sein Datensatz nennt, und muss als geschehen gelesen erzählt sein, auch im allgemeinen Lernpfad. Zitate gehören dem Sprecher ihres Begleitsatzes. Die gemeldete Aussage selbst muss vor dem Abschied liegen. F8–F11 offen. Fachplan F: 2/2 Kurznamen-Rückkehrproben erzeugen Doppelperson; voller Name kann Rückkehr blockieren. F-P5-A mit legitimer Identitätsbindung, gleichnamige neue Personen und distinct_from erhalten; Namenswissen getrennt. .280 (502b4c76): F8–F11 und die GPT-Gegenproben behoben: eine Selbstvorstellung (pcSaysName) für Engine und Lernpfad, eine Liste der Namensprädikate, Leser und Sprecher aus dem eigenen Satzteil bzw. Begleitsatz mit Sprechverb, Aussage vor Abschied im Sinn (thread.said), voller Name als ein Platzhalter. V2 (übersehene Quellen) bleibt Beobachtung. GPT-280-03: .280 pcSaysName gemeinsam, konkrete Empfängerentscheidung noch verschieden (Engine discloseName berücksichtigt told/Vokativ, Lernpfad nur spoken + Anwesenheit). Eindeutige leise Anrede, legitimes Mithören, schriftliche Quelle und Verbergung gezielt prüfen; kein pauschales Empfänger-/Wortlistenverbot. .281 (Etappen 4/9, Gegenreview 1): GPT-280-03/04 behoben (eine Empfängerfunktion pcNameRecipients für Engine und Lernpfad; ein wörtliches said bindet Sprecher und Zeit, nicht den Inhalt); Personenauflösung vor den Kappen (identity.js resolvePersonRef): Kurzname nur mit Beleg, Nachname allein bindet nicht, Mehrdeutigkeit ohne neue Person, distinct_from erhalten, kein Namenswissen aus der Auflösung (ENT-323/333). Belegbegriff als Entscheidungsbedarf; GPT-Gegenreview 1 B.3 für den Korrekturpatch nach .281. E1-B/ENT-378 ist entschieden; Auflösung mit mehreren konkret ausgeschlossenen Namensvettern ist .282-Rest, keine erneute Grundsatzfrage. Fortschreibung 13.12.2026: P17/P20 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand. UI-Experiment II (.290, 4b246b8f) · Schäfer und Hund auf der Anhöhe in M18. Zwei zusätzliche Abgangsmeldungen ändern in der Gegenprobe die Zeugenschaft, der Kampf bleibt identisch. Hörkontakt und räumlich entfernte Sicht sind getrennt zu beobachten. Keine pauschale Änderung der Wahrnehmung. Bühne III (.290, b27ca6c6) · U33-01. In der abgeschnittenen Kurzkarte des anwesenden Gildenpersonals erhält die laufende selbst bezeugte Annahme nach einer früheren gemeinsamen Abgabe Vorrang. Keine neue Wissensbuchung."
   },
   {
    "id": "NPC-03",
@@ -11117,7 +11131,8 @@
     "ENT-465",
     "ENT-467",
     "ENT-468",
-    "ENT-472"
+    "ENT-472",
+    "ENT-473"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -11210,10 +11225,14 @@
     [
      "Runde II · Bericht und Abnahme",
      "recherche/AVERETH_UI_EXPERIMENT_II/README.md"
+    ],
+    [
+     "Bühne III · Umsetzung und Abnahme",
+     "recherche/AVERETH_UI_EXPERIMENT_III/README.md"
     ]
    ],
    "quellen_d": "K05, Q5, 141#88–101, U01–U18",
-   "beobachtung": "Bronze-/Gold-Design und HP/MP/STA-Balken ausdrücklich gelobt; bleiben unverändert. Fable §6/F16/U1: passive kompakte Positionsübersicht statt zweiter Zielauswahl, keine HP-Dopplung; echte Vorposition. Solo nur relative Bänder. Verdecktes altes HUD nicht unnötig erzeugen, historische Darstellung erhalten. Korrekturpaket GPT-279 (eddeb001): ENT-310 umgesetzt. Die Kampflinie ist eine passive Übersicht (Marken und Namen, keine Knöpfe, keine HP); die Auswahl in der Tabelle hebt die Marke hervor. F16 offen. WP4-A im HUD/Befehl konsistent anzeigen; U7 System-TAKE .276 bleibt bewusst strenger, I6 Skillname statt Roh-ID als kleiner Komfortpunkt. .280 (502b4c76): F16 behoben (erste gebuchte Position); U1 behoben (Altpanel nur mit seiner Einstellung erzeugt). GPT-280-05/06: Ziel- vs. Bandwahl im Entwurfslabel und Ausführung auch ohne Minor, Führungsstatus pro gewählter Person statt asked.every; Entwurf nicht für legitime kostenlose Anweisung verlieren und nur nach nachgewiesener Anweisung neu binden. F16/Altpanel-Grundfix bleibt. Kein neues UI-Großpaket. Die Angaben zum bisherigen HUD bleiben Produktgeschichte. Für die Bühne gelten seit 14.12.2026 UI-31 und ENT-465 bis ENT-470. UI-Experiment II (.290, 4b246b8f) · Redundante HUDs und Reiter sind reversibel eingeklappt. Wege und Ziele, Ausrüstung und Fortschritt bleiben erreichbar."
+   "beobachtung": "Bronze-/Gold-Design und HP/MP/STA-Balken ausdrücklich gelobt; bleiben unverändert. Fable §6/F16/U1: passive kompakte Positionsübersicht statt zweiter Zielauswahl, keine HP-Dopplung; echte Vorposition. Solo nur relative Bänder. Verdecktes altes HUD nicht unnötig erzeugen, historische Darstellung erhalten. Korrekturpaket GPT-279 (eddeb001): ENT-310 umgesetzt. Die Kampflinie ist eine passive Übersicht (Marken und Namen, keine Knöpfe, keine HP); die Auswahl in der Tabelle hebt die Marke hervor. F16 offen. WP4-A im HUD/Befehl konsistent anzeigen; U7 System-TAKE .276 bleibt bewusst strenger, I6 Skillname statt Roh-ID als kleiner Komfortpunkt. .280 (502b4c76): F16 behoben (erste gebuchte Position); U1 behoben (Altpanel nur mit seiner Einstellung erzeugt). GPT-280-05/06: Ziel- vs. Bandwahl im Entwurfslabel und Ausführung auch ohne Minor, Führungsstatus pro gewählter Person statt asked.every; Entwurf nicht für legitime kostenlose Anweisung verlieren und nur nach nachgewiesener Anweisung neu binden. F16/Altpanel-Grundfix bleibt. Kein neues UI-Großpaket. Die Angaben zum bisherigen HUD bleiben Produktgeschichte. Für die Bühne gelten seit 14.12.2026 UI-31 und ENT-465 bis ENT-470. UI-Experiment II (.290, 4b246b8f) · Redundante HUDs und Reiter sind reversibel eingeklappt. Wege und Ziele, Ausrüstung und Fortschritt bleiben erreichbar. Bühne III (.290, b27ca6c6) · U33-10/12. Doppelte Ziel- und Angriffswahl im Bühnenmodus entfernt. Außerhalb der Halle bleibt die Karte ohne aktiven Auftrag verborgen."
   },
   {
    "id": "UI-02",
@@ -11235,7 +11254,8 @@
    "codebelege": [],
    "siehe": [
     "UI-31",
-    "ENT-470"
+    "ENT-470",
+    "ENT-475"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -11257,10 +11277,18 @@
     [
      "Runde II · Bericht und Abnahme",
      "recherche/AVERETH_UI_EXPERIMENT_II/README.md"
+    ],
+    [
+     "Bühne III · Umsetzung und Abnahme",
+     "recherche/AVERETH_UI_EXPERIMENT_III/README.md"
+    ],
+    [
+     "Bühne III · Aufnahmen und Varianten",
+     "recherche/AVERETH_UI_EXPERIMENT_III/GALERIE.md"
     ]
    ],
    "quellen_d": ".200-Zielbild §4, U05C Z9, U17 Z1",
-   "beobachtung": "Ehrlichkeit der Anzeige in User21 beobachten UI-Experiment II (.290, 4b246b8f) · Offene Bücher, Suche und gültige Entwürfe überstehen den gewöhnlichen Weltabgleich. Punkte sind vorab einstellbar. Die endgültige Bestätigung wartet auf die aktuelle Revision."
+   "beobachtung": "Ehrlichkeit der Anzeige in User21 beobachten UI-Experiment II (.290, 4b246b8f) · Offene Bücher, Suche und gültige Entwürfe überstehen den gewöhnlichen Weltabgleich. Punkte sind vorab einstellbar. Die endgültige Bestätigung wartet auf die aktuelle Revision. Bühne III (.290, b27ca6c6) · U33-02/13. Feder und tatsächliche Phase bei allgemeiner Verarbeitung. Wiederherstellung der gewählten Ansicht je Kampagne ohne erneute Aufführung früherer Buchungen."
   },
   {
    "id": "UI-03",
@@ -11281,7 +11309,8 @@
    "forschung": "A",
    "codebelege": [],
    "siehe": [
-    "UI-31"
+    "UI-31",
+    "ENT-474"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -11320,10 +11349,18 @@
     [
      "Spielproben und 13 Filme",
      "recherche/AVERETH_UI_EXPERIMENT_II/GALERIE.md"
+    ],
+    [
+     "Bühne III · Umsetzung und Abnahme",
+     "recherche/AVERETH_UI_EXPERIMENT_III/README.md"
+    ],
+    [
+     "Bühne III · Aufnahmen und Varianten",
+     "recherche/AVERETH_UI_EXPERIMENT_III/GALERIE.md"
     ]
    ],
    "quellen_d": "K04",
-   "beobachtung": "UI-Experiment II (.290, 4b246b8f) · Gebuchte Spezialbeute, gemeinsame Aufstiege und Entwicklung werden nach den Kampfphasen inszeniert. Gewöhnliche Transfers erscheinen kurz."
+   "beobachtung": "UI-Experiment II (.290, 4b246b8f) · Gebuchte Spezialbeute, gemeinsame Aufstiege und Entwicklung werden nach den Kampfphasen inszeniert. Gewöhnliche Transfers erscheinen kurz. Bühne III (.290, b27ca6c6) · U33-09. Kleine und große schließbare Anzeigen mit besonderem Siegel bei Elite, Boss, Entwicklung und Beute. Richtwert und Auszahlung getrennt."
   },
   {
    "id": "UI-04",
@@ -11390,7 +11427,8 @@
    "siehe": [
     "UI-I1",
     "ENT-25",
-    "UI-31"
+    "UI-31",
+    "ENT-473"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -11436,10 +11474,14 @@
     [
      "Runde II · Bericht und Abnahme",
      "recherche/AVERETH_UI_EXPERIMENT_II/README.md"
+    ],
+    [
+     "Bühne III · Aufnahmen und Varianten",
+     "recherche/AVERETH_UI_EXPERIMENT_III/GALERIE.md"
     ]
    ],
    "quellen_d": "Q5",
-   "beobachtung": "UI-Experiment II (.290, 4b246b8f) · Die aktive Karte zeichnet belegte Korridore und den Rückweg. Der Archivplan zeigt bekannte Räume ohne Fernsteuerung."
+   "beobachtung": "UI-Experiment II (.290, 4b246b8f) · Die aktive Karte zeichnet belegte Korridore und den Rückweg. Der Archivplan zeigt bekannte Räume ohne Fernsteuerung. Bühne III (.290, b27ca6c6) · U33-15. Im Ortsbaum vom bekannten Dungeon zur Gildenhalle springen. Bestätigte Reise bleibt eine eigene Handlung."
   },
   {
    "id": "UI-07",
@@ -11470,7 +11512,8 @@
     "UI-31",
     "ENT-465",
     "ENT-470",
-    "ENT-471"
+    "ENT-471",
+    "ENT-473"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -11549,10 +11592,14 @@
     [
      "Experiment .290 · 4b246b8f",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/tree/4b246b8f56f40eab91c59db5bffcbcd6674bc0f7/avereth-engine"
+    ],
+    [
+     "Bühne III · Umsetzung und Abnahme",
+     "recherche/AVERETH_UI_EXPERIMENT_III/README.md"
     ]
    ],
    "quellen_d": "K20, .200-Zielbild §1",
-   "beobachtung": "Fable F15/F17, V3, §6.2: Taktik-UI von englischem Narratorinhalt trennen, im Entwurf nur Kampf; Initiativevorschau und explizite Zielsemantik, Führung vs neue Anfrage. UI-Modell erhalten. Fachplan F F0: randomUUID ohne Fallback bei nicht sicherem LAN-Kontext; geeignete ID-Erzeugung und ehrliche Einschränkung tabübergreifender Locks. Keine zusätzliche Produktfreigabe. .280 (502b4c76): F15, F17 und V3 behoben: Taktikanfrage im Entwurf nur im Kampf, „Anweisen“ bei vereinbarter Führung mit behaltenem Entwurf, englische Erzählerzeile. .281: Entwurfsetikett „Ziel“/„Band“ und Taktikanfrage je gewähltem Begleiter (Etappe 4), Knopf „Aufgeben…“ für Lernziele (Etappe 7), Zielzeilen und Teilabrechnung bei unmöglichem Vollziel im HUD (Etappe 12, Gegenreview 2 Nr. 6); Composer und HUD-Klickpfade ohne DOM-Test. Fortschreibung 13.12.2026: P27 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand. UI-Experiment II (.290, 4b246b8f) · Figuren, Orte und Auftragskarte bieten passende Handlungen. Direkte Gildenwahl mit lokalem Beleg und Rückfall zur Narration bei PULSE oder einer fälligen Weltreaktion."
+   "beobachtung": "Fable F15/F17, V3, §6.2: Taktik-UI von englischem Narratorinhalt trennen, im Entwurf nur Kampf; Initiativevorschau und explizite Zielsemantik, Führung vs neue Anfrage. UI-Modell erhalten. Fachplan F F0: randomUUID ohne Fallback bei nicht sicherem LAN-Kontext; geeignete ID-Erzeugung und ehrliche Einschränkung tabübergreifender Locks. Keine zusätzliche Produktfreigabe. .280 (502b4c76): F15, F17 und V3 behoben: Taktikanfrage im Entwurf nur im Kampf, „Anweisen“ bei vereinbarter Führung mit behaltenem Entwurf, englische Erzählerzeile. .281: Entwurfsetikett „Ziel“/„Band“ und Taktikanfrage je gewähltem Begleiter (Etappe 4), Knopf „Aufgeben…“ für Lernziele (Etappe 7), Zielzeilen und Teilabrechnung bei unmöglichem Vollziel im HUD (Etappe 12, Gegenreview 2 Nr. 6); Composer und HUD-Klickpfade ohne DOM-Test. Fortschreibung 13.12.2026: P27 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand. UI-Experiment II (.290, 4b246b8f) · Figuren, Orte und Auftragskarte bieten passende Handlungen. Direkte Gildenwahl mit lokalem Beleg und Rückfall zur Narration bei PULSE oder einer fälligen Weltreaktion. Bühne III (.290, b27ca6c6) · U33-10/11. Schleichen vor der Reise oder im Entwurf. Geprüfte Verteilung mit einem ausdrücklichen Klick. Direkte Gildenwahl beibehalten."
   },
   {
    "id": "UI-08",
@@ -11738,7 +11785,8 @@
     "ENT-390",
     "ENT-393",
     "UI-I7",
-    "ENT-399"
+    "ENT-399",
+    "UI-31"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -11769,10 +11817,18 @@
     [
      "User23: erste persönliche IMM-Erfahrung",
      "testrun_10b/user-20261202-141141-283/USER_FEEDBACK_REVIEW.md"
+    ],
+    [
+     "Bühne III · Umsetzung und Abnahme",
+     "recherche/AVERETH_UI_EXPERIMENT_III/README.md"
+    ],
+    [
+     "Bühne III · Aufnahmen und Varianten",
+     "recherche/AVERETH_UI_EXPERIMENT_III/GALERIE.md"
     ]
    ],
    "quellen_d": "ST-UI-Analyse",
-   "beobachtung": "Technisch abgenommen nach Fachplan §11.0 (T1–T11, test:ui 262/262, Medien-Smoke 50/50, replay:check 2235/2235 und replay:modern 298/298 ohne Abweichung). Offen: manuelle Prüfung A1–A12 mit echten Medien; Install-AverethMedia.ps1 selbst nicht ausgeführt (Node-Kern geprüft). Gasthausbefund (placeTrade erkennt „innkeeper“ wegen der Wortgrenze nicht) in der Restkorrektur rein kosmetisch behoben (ENT-399); ohne belegten Wirt bleibt ein Gasthaus ohne Gasthauswort Innenraum. GPT-Diffreview: Architektur-GO; GPT-283-R4/R5 in der Restkorrektur behoben (Rot/Grün, gezielte Tests 73/73, Medien-Smoke 50/50); GPT-Restpatchreview: R1–R5 und K3 bestätigt; R7 in 9c25d4ea korrigiert (GPT-Gegenprobe am Stand 30186455 rot, danach grün; Installertests 14/14); begrenzter unabhängiger GPT-Abschlussreview §7 abgeschlossen (eigene gezielte Tests 37/37, neue Regressionen am alten Code 4/4 rot, beide eigenen Gegenproben grün). Medieninhalte, Lizenzen und SHA256 der Medien nicht geprüft; große Medien bleiben lokal außerhalb der Engine, nicht in Git. User23 berichtet funktionierende Bilder und Musik. Kein vollständiger Dateizählungs-, Revisions- oder Medieninhaltstest übermittelt; restliche manuelle Prüffälle weiter offen."
+   "beobachtung": "Technisch abgenommen nach Fachplan §11.0 (T1–T11, test:ui 262/262, Medien-Smoke 50/50, replay:check 2235/2235 und replay:modern 298/298 ohne Abweichung). Offen: manuelle Prüfung A1–A12 mit echten Medien; Install-AverethMedia.ps1 selbst nicht ausgeführt (Node-Kern geprüft). Gasthausbefund (placeTrade erkennt „innkeeper“ wegen der Wortgrenze nicht) in der Restkorrektur rein kosmetisch behoben (ENT-399); ohne belegten Wirt bleibt ein Gasthaus ohne Gasthauswort Innenraum. GPT-Diffreview: Architektur-GO; GPT-283-R4/R5 in der Restkorrektur behoben (Rot/Grün, gezielte Tests 73/73, Medien-Smoke 50/50); GPT-Restpatchreview: R1–R5 und K3 bestätigt; R7 in 9c25d4ea korrigiert (GPT-Gegenprobe am Stand 30186455 rot, danach grün; Installertests 14/14); begrenzter unabhängiger GPT-Abschlussreview §7 abgeschlossen (eigene gezielte Tests 37/37, neue Regressionen am alten Code 4/4 rot, beide eigenen Gegenproben grün). Medieninhalte, Lizenzen und SHA256 der Medien nicht geprüft; große Medien bleiben lokal außerhalb der Engine, nicht in Git. User23 berichtet funktionierende Bilder und Musik. Kein vollständiger Dateizählungs-, Revisions- oder Medieninhaltstest übermittelt; restliche manuelle Prüffälle weiter offen. Bühne III (.290, b27ca6c6) · U33-14. 34 lokale Einzelmotive mit scharfem Größenlimit sowie zwei Modi für eigene ST-Bilder."
   },
   {
    "id": "UI-21",
@@ -11938,7 +11994,8 @@
    "siehe": [
     "ENT-465",
     "UI-31",
-    "ENT-469"
+    "ENT-469",
+    "ENT-475"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -11974,10 +12031,18 @@
     [
      "Spielproben und 13 Filme",
      "recherche/AVERETH_UI_EXPERIMENT_II/GALERIE.md"
+    ],
+    [
+     "Bühne III · Aufnahmen und Varianten",
+     "recherche/AVERETH_UI_EXPERIMENT_III/GALERIE.md"
+    ],
+    [
+     "Bühne III · Starter und Baukasten",
+     "recherche/AVERETH_UI_EXPERIMENT_III/ANIMATIONEN.md"
     ]
    ],
    "quellen_d": "UIF, UI01, UI3 §3.4–3.5",
-   "beobachtung": "Die direkte Bedienung über die Bühne nach ENT-465 ist kein Beschluss zum früheren Vorrang-Panel F3 b oder zu weiteren typisierten Aktionen. UI-Experiment II (.290, 4b246b8f) · Der bestehende Kampfentwurf bleibt gemeinsam. Die Regie zeigt Wege, Angriff, Treffer und Fall auf der Positionslinie auch bei sofortigem Ende."
+   "beobachtung": "Die direkte Bedienung über die Bühne nach ENT-465 ist kein Beschluss zum früheren Vorrang-Panel F3 b oder zu weiteren typisierten Aktionen. UI-Experiment II (.290, 4b246b8f) · Der bestehende Kampfentwurf bleibt gemeinsam. Die Regie zeigt Wege, Angriff, Treffer und Fall auf der Positionslinie auch bei sofortigem Ende. Bühne III (.290, b27ca6c6) · U33-03 bis 06. Gleiche Figuren bei Wahl und Kampf, eine Wellenfront, längeres 1× und ergänzende Rezepte aus den sichtbaren Ergebnissen."
   },
   {
    "id": "UI-25",
@@ -12140,7 +12205,9 @@
    "codebelege": [],
    "siehe": [
     "UI-06",
-    "UI-31"
+    "UI-31",
+    "ENT-473",
+    "WELT-33"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -12170,10 +12237,22 @@
     [
      "Spielproben und 13 Filme",
      "recherche/AVERETH_UI_EXPERIMENT_II/GALERIE.md"
+    ],
+    [
+     "User33 · Auswertung U33-01 bis U33-16",
+     "testrun_10b/user-20261215-024428-290/REVIEW.md"
+    ],
+    [
+     "Bühne III · Umsetzung und Abnahme",
+     "recherche/AVERETH_UI_EXPERIMENT_III/README.md"
+    ],
+    [
+     "Bühne III · Aufnahmen und Varianten",
+     "recherche/AVERETH_UI_EXPERIMENT_III/GALERIE.md"
     ]
    ],
    "nutzen": "Bekannte Siedlungen, Orte und tatsächlich bekannte Verbindungen außerhalb von Dungeons; bessere Orientierung und Reiseentwürfe, keine erfundene Geometrie oder Offenlegung unbekannter Orte.",
-   "beobachtung": "Forschung I: schematische Kartenentwürfe als Autorenartefakt; im Spiel nur Projektion aus Spielerwissen. User24 (.283): Vorschlag des Spielers, im Reise-HUD zuerst übergeordnete Ziele zu zeigen und von dort wie im Dungeon eine Ortsansicht mit den jeweils bekannten Unterorten zu öffnen. Ziel ist mehr Platz bei vielen bekannten Wegen. Keine Umsetzungsentscheidung. UI-Experiment II (.290, 4b246b8f) · Welt, Reich, Umland, Stadt und Dungeon mit drei Darstellungen, stabilen Ankern beim Anhängen und gemessenem Zoomfix. Die Verknüpfung der vorherigen Station verändert keine Ortseltern."
+   "beobachtung": "Forschung I: schematische Kartenentwürfe als Autorenartefakt; im Spiel nur Projektion aus Spielerwissen. User24 (.283): Vorschlag des Spielers, im Reise-HUD zuerst übergeordnete Ziele zu zeigen und von dort wie im Dungeon eine Ortsansicht mit den jeweils bekannten Unterorten zu öffnen. Ziel ist mehr Platz bei vielen bekannten Wegen. Keine Umsetzungsentscheidung. UI-Experiment II (.290, 4b246b8f) · Welt, Reich, Umland, Stadt und Dungeon mit drei Darstellungen, stabilen Ankern beim Anhängen und gemessenem Zoomfix. Die Verknüpfung der vorherigen Station verändert keine Ortseltern. Bühne III (.290, b27ca6c6) · U33-15/16. Klarere Spielkarte und direkte Hierarchie stehen im Versuch bereit. Die feste Geografie bleibt offen."
   },
   {
    "id": "UI-I2",
@@ -12300,11 +12379,15 @@
     [
      "Runde II · Bericht und Abnahme",
      "recherche/AVERETH_UI_EXPERIMENT_II/README.md"
+    ],
+    [
+     "Bühne III · Aufnahmen und Varianten",
+     "recherche/AVERETH_UI_EXPERIMENT_III/GALERIE.md"
     ]
    ],
    "nutzen": "Übersicht bereits kennengelernter Personen, bekannte Rollen, gemeinsame Erlebnisse und letzter bekannter Aufenthaltsort; keine verborgene Haltung oder internen Persönlichkeitsdaten.",
    "quellen_d": "U18_04 Z11",
-   "beobachtung": "C4 gemeinsame bekannte Geschichte auch in #npc/Personenkarte; kein Vollregister privater NPC-Gedanken. Verzeichnis darüber hinaus weiterhin Ideenvorrat. UI-Experiment II (.290, 4b246b8f) · Ein Figurenklick führt über kontextabhängige Handlungen zum Personenbuch. Bilder berücksichtigen sichtbare Rollen und gesicherte Hinweise."
+   "beobachtung": "C4 gemeinsame bekannte Geschichte auch in #npc/Personenkarte; kein Vollregister privater NPC-Gedanken. Verzeichnis darüber hinaus weiterhin Ideenvorrat. UI-Experiment II (.290, 4b246b8f) · Ein Figurenklick führt über kontextabhängige Handlungen zum Personenbuch. Bilder berücksichtigen sichtbare Rollen und gesicherte Hinweise. Bühne III (.290, b27ca6c6) · U33-04/07. Sichtbare Spezies vor Rollenwort, fünf besondere Profile, belegte Waffen und zivile Varianten. Separate Schattenrisse entfallen."
   },
   {
    "id": "UI-I4",
@@ -12427,7 +12510,8 @@
    "codebelege": [],
    "siehe": [
     "UI-23",
-    "ENT-72"
+    "ENT-72",
+    "ENT-473"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -12453,10 +12537,14 @@
     [
      "Nutzerentscheidung und GPT-Präzisierung E4",
      "testrun_10b/user-20261130-143042-276/PATCHENTSCHEIDUNG_277.md#e4"
+    ],
+    [
+     "Bühne III · Umsetzung und Abnahme",
+     "recherche/AVERETH_UI_EXPERIMENT_III/README.md"
     ]
    ],
    "nutzen": "Anzeigeumfang, historische HUDs und Informationsdichte nach Spielerpräferenz anpassen; F4 zunächst wie beschlossen beibehalten.",
-   "beobachtung": "E4-C: gezielte Standard-Ausblendung redundanter alter HUDs beschlossen; vollständige individuelle HUD-Konfiguration darüber hinaus bleibt Ideenvorrat."
+   "beobachtung": "E4-C: gezielte Standard-Ausblendung redundanter alter HUDs beschlossen; vollständige individuelle HUD-Konfiguration darüber hinaus bleibt Ideenvorrat. Bühne III (.290, b27ca6c6) · U33-10/13. Bühnenwahl lokal je Kampagne. Klassische Anzeige weiterhin erreichbar."
   },
   {
    "id": "UI-I7",
@@ -12485,7 +12573,8 @@
     "ENT-393",
     "UI-19",
     "ENT-399",
-    "UI-31"
+    "UI-31",
+    "ENT-474"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -12522,10 +12611,14 @@
     [
      "User23: persönliche Atmosphäre und Klangwünsche",
      "testrun_10b/user-20261202-141141-283/USER_FEEDBACK_REVIEW.md"
+    ],
+    [
+     "Bühne III · Umsetzung und Abnahme",
+     "recherche/AVERETH_UI_EXPERIMENT_III/README.md"
     ]
    ],
    "nutzen": "Atmosphärische, abschaltbare lokale Audiowiedergabe, ggf. nach bestätigter Szene oder Kampf; getrennt vom bereits implementierten Hintergrundbildsystem.",
-   "beobachtung": "Technisch abgenommen (T5–T9, Medien-Smoke im echten SillyTavern 1.19.1 mit Kleinstdateien 50/50: Kampf und Rückkehr, Dynamic Audio Pause nach 157–311 ms und Wiederaufnahme nach 775–942 ms, Aus ohne geladenes Element). Headless-Chromium blockierte Autoplay nicht; Wartezustand nur mit Attrappen geprüft (A7 offen). Klang, Laufzeiten, Lautheit, Schleifen und Lizenzen nicht geprüft; keine absolute Nullüberlappung mit Dynamic Audio behauptet. GPT-Diffreview: Architektur-GO; GPT-283-R1–R3 in der Restkorrektur behoben (Rot/Grün je Befund, T7 unverändert grün, Medien-Smoke am Produktstand e2f1db16 50/50: Dynamic Audio Pause nach 318 ms, Wiederaufnahme nach 308 ms); echte Medienwiedergabe nicht ausgeführt; GPT-Restpatchreview: R1–R3 bestätigt; R6 (Anzeige, Sperre und Weiterwahl nach automatischem Titelwechsel) in 9c25d4ea korrigiert (GPT-Gegenprobe am Stand 30186455 rot, danach grün; drei Rot-/Grün-Fälle; T7/R283 grün); Bedienung von Hand (A8) bleibt offen; begrenzter unabhängiger GPT-Abschlussreview §7 abgeschlossen (eigene gezielte Tests 37/37, neue Regressionen am alten Code 4/4 rot, beide eigenen Gegenproben grün). User23: Bild/Musik funktionieren laut Spieler; echte Wiedergabe damit erstmals persönlich berichtet. Keine Mediendateien oder Lautheitsmessung vorhanden. Auswahlprobe Siedlung→Gilde, keine zwei Reisen; tatsächliche Titelabfolge unbekannt. Keine pauschale A1–A12-Abnahme."
+   "beobachtung": "Technisch abgenommen (T5–T9, Medien-Smoke im echten SillyTavern 1.19.1 mit Kleinstdateien 50/50: Kampf und Rückkehr, Dynamic Audio Pause nach 157–311 ms und Wiederaufnahme nach 775–942 ms, Aus ohne geladenes Element). Headless-Chromium blockierte Autoplay nicht; Wartezustand nur mit Attrappen geprüft (A7 offen). Klang, Laufzeiten, Lautheit, Schleifen und Lizenzen nicht geprüft; keine absolute Nullüberlappung mit Dynamic Audio behauptet. GPT-Diffreview: Architektur-GO; GPT-283-R1–R3 in der Restkorrektur behoben (Rot/Grün je Befund, T7 unverändert grün, Medien-Smoke am Produktstand e2f1db16 50/50: Dynamic Audio Pause nach 318 ms, Wiederaufnahme nach 308 ms); echte Medienwiedergabe nicht ausgeführt; GPT-Restpatchreview: R1–R3 bestätigt; R6 (Anzeige, Sperre und Weiterwahl nach automatischem Titelwechsel) in 9c25d4ea korrigiert (GPT-Gegenprobe am Stand 30186455 rot, danach grün; drei Rot-/Grün-Fälle; T7/R283 grün); Bedienung von Hand (A8) bleibt offen; begrenzter unabhängiger GPT-Abschlussreview §7 abgeschlossen (eigene gezielte Tests 37/37, neue Regressionen am alten Code 4/4 rot, beide eigenen Gegenproben grün). User23: Bild/Musik funktionieren laut Spieler; echte Wiedergabe damit erstmals persönlich berichtet. Keine Mediendateien oder Lautheitsmessung vorhanden. Auswahlprobe Siedlung→Gilde, keine zwei Reisen; tatsächliche Titelabfolge unbekannt. Keine pauschale A1–A12-Abnahme. Bühne III (.290, b27ca6c6) · U33-08. 46 eigene lokale Effekte und unabhängige Lautstärke samt Stummschaltung. Einsätze folgen der aktuellen Darstellung."
   },
   {
    "id": "UI-I8",
@@ -14729,7 +14822,7 @@
    },
    "besitzstand": "Nur Experimentstand `experiment/287-architecture-simplification`, nicht im regulären Stand A0 `851f6278` (D1 `f15fd527`, REG-01 in N3 `a8fe547c`, empfohlener Stand N8 `b7dc9559`): Zahlung der bekannten Gildengebühr ohne Frage, Zweifel, Ablehnung, Bedingung oder Aufschub meldet direkt an (`feeConsent`); Frage oder unklare Zusage öffnet die Registrierungskarte (`#pay <id>`, bei offener Karte auch eigene Zahlworte); eine verworfene erzählte Gebühr öffnet das Kanonangebot zum Kanonpreis.",
    "rest": "Übernahme in einen regulären Stand (nicht beschlossen; A0 `851f6278` unverändert).",
-   "beobachtung": "Mechanik-Naturtest: Nennt der Schreiber die Gebühr nur in der Erzählung, zahlen „Here's twenty gold“ und „Yes … twenty gold“ nicht; das kanonische Gebührenangebot entsteht erst mit `guild.register`. Auf dem Endstand K17/K18 kosteten 3 von 5 Gildenanmeldungen 1–4 Zusatzeingaben (M4-E-31025-T1 #5, M4-G-31027 #6/#7, M4-A-31029 #7); vorher B-05 (M3-R-32049-T1 #4) und M1-A-31001 #8. „I pay the twenty gold“ wirkt sofort. Fortschreibung 11.12.2026: Durch ENT-428 (D1) entschieden und im Experimentstand umgesetzt. Nutzertest: angemeldet in 10 von 11 (Phase 1), 12 von 12 (Phase 2) und 9 von 9 Läufen auf N8, je genau einmal 20 Gold, 0 Fehlbuchungen. Der Erzähler schiebt gelegentlich einen Schritt vor die Zahlung, die Karte verfällt (N3-M-42007 #4–#7, HANDEL-17). Der frühere Berichtsvorschlag (Gebührenkarte) ist damit erledigt. UI-Experiment II (.290, 4b246b8f) · Direkte Registrierung über den zuständigen Clerk mit Gebühr und Rufname. Die vorhandene freie Unterhaltung bleibt möglich.",
+   "beobachtung": "Mechanik-Naturtest: Nennt der Schreiber die Gebühr nur in der Erzählung, zahlen „Here's twenty gold“ und „Yes … twenty gold“ nicht; das kanonische Gebührenangebot entsteht erst mit `guild.register`. Auf dem Endstand K17/K18 kosteten 3 von 5 Gildenanmeldungen 1–4 Zusatzeingaben (M4-E-31025-T1 #5, M4-G-31027 #6/#7, M4-A-31029 #7); vorher B-05 (M3-R-32049-T1 #4) und M1-A-31001 #8. „I pay the twenty gold“ wirkt sofort. Fortschreibung 11.12.2026: Durch ENT-428 (D1) entschieden und im Experimentstand umgesetzt. Nutzertest: angemeldet in 10 von 11 (Phase 1), 12 von 12 (Phase 2) und 9 von 9 Läufen auf N8, je genau einmal 20 Gold, 0 Fehlbuchungen. Der Erzähler schiebt gelegentlich einen Schritt vor die Zahlung, die Karte verfällt (N3-M-42007 #4–#7, HANDEL-17). Der frühere Berichtsvorschlag (Gebührenkarte) ist damit erledigt. UI-Experiment II (.290, 4b246b8f) · Direkte Registrierung über den zuständigen Clerk mit Gebühr und Rufname. Die vorhandene freie Unterhaltung bleibt möglich. Bühne III (.290, b27ca6c6) · M73 bleibt Anfrage. M75 zeigt die gebuchte Übergabe und 49 Gold. Die Theke setzt sichtbare Parteien und eindeutige Ware voraus.",
    "bedingung": "",
    "leitplanke": "Der eingefrorene Finanzleser bleibt ohne Nutzerentscheidung unverändert; keine zweite Lesart in `commands.js`, keine Wortliste.",
    "einwaende": [],
@@ -14741,7 +14834,8 @@
     "UI-24",
     "ENT-428",
     "HANDEL-17",
-    "ENT-471"
+    "ENT-471",
+    "ENT-475"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -14770,6 +14864,10 @@
     [
      "Runde II · Bericht und Abnahme",
      "recherche/AVERETH_UI_EXPERIMENT_II/README.md"
+    ],
+    [
+     "Bühne III · Aufnahmen und Varianten",
+     "recherche/AVERETH_UI_EXPERIMENT_III/GALERIE.md"
     ]
    ]
   },
@@ -14993,7 +15091,7 @@
    },
    "besitzstand": "Nur Experimentstand `experiment/287-architecture-simplification`, nicht im regulären Stand A0 `851f6278` (empfohlener Stand N9 `62ab7868`): N9-03 `52a13458`: Ein bekannter Ort in der Engine-Schreibweise „Name, Siedlung“ (N4-M-42009 #4: zweite Gildenhalle) und der Teil vor dem Komma eines bekannten Ortsnamens – auch des eigenen Standorts (N4-M-42009 #10: neuer Ort im Mühlhof) – sind dieser Ort (`place_book.js` resolvePlaceRef). Wahrzeichen, generische Köpfe, andere Siedlung und „außerhalb von“ bleiben neue Orte.",
    "rest": "Elternwahl erzählter Orte (P3-M-43003-N8 #25 Steinbruchweg als Stadtort, N4-M-42009 #15 Heilerhütte unter dem Mühlhof) und die Wiederverwendungsquote (N8 11/20) nicht neu gemessen; harmlose Abweichungen hinnehmbar (ENT-432, ENT-409).",
-   "beobachtung": "Nutzertest 11.12.2026: Rückkehr zu einem bekannten Ort mit derselben Identität auf N8 nur 11 von 20 (Personen 115 von 118). Beispiele: N4-M-42009 #15/#18 Heilerhütte „in Alderwatch“ unter dem Mühlhof, #77 Schankraum als neuer Stadtort statt des Gasthauses; N2-M-42003 #13/#23 und N2-R-42002 #60/#63 nahe Orte auf Reichsebene (+60 min); N6-R-42010-T1 Ortsdrift ohne Schritt, gebucht am wirklichen Ort. Klasse 2; die Reibung nimmt mit der Kampagnenlänge zu. UI-Experiment II (.290, 4b246b8f) · M64 ordnet Geschäft und Markt trotz gemeldetem Elternbezug der Stadt zu. Die vorige Station erleichtert die Rückkehr, eine Änderung der Ortsidentität bleibt offen.",
+   "beobachtung": "Nutzertest 11.12.2026: Rückkehr zu einem bekannten Ort mit derselben Identität auf N8 nur 11 von 20 (Personen 115 von 118). Beispiele: N4-M-42009 #15/#18 Heilerhütte „in Alderwatch“ unter dem Mühlhof, #77 Schankraum als neuer Stadtort statt des Gasthauses; N2-M-42003 #13/#23 und N2-R-42002 #60/#63 nahe Orte auf Reichsebene (+60 min); N6-R-42010-T1 Ortsdrift ohne Schritt, gebucht am wirklichen Ort. Klasse 2; die Reibung nimmt mit der Kampagnenlänge zu. UI-Experiment II (.290, 4b246b8f) · M64 ordnet Geschäft und Markt trotz gemeldetem Elternbezug der Stadt zu. Die vorige Station erleichtert die Rückkehr, eine Änderung der Ortsidentität bleibt offen. Bühne III (.290, b27ca6c6) · Der Ortsbaum bildet den bekannten Stand ab. Das Problem der Zuordnung von Geschäften zu Markt und Stadt aus User32 und User33 bleibt offen.",
    "bedingung": "",
    "leitplanke": "Keine neue Identitätsarchitektur (ENT-432), keine Mikrogeografie (ENT-409); harmlose Ungenauigkeiten sind hinnehmbar.",
    "einwaende": [],
@@ -15006,7 +15104,8 @@
     "ENT-409",
     "WELT-09",
     "ENT-441",
-    "UI-I1"
+    "UI-I1",
+    "WELT-33"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -15031,6 +15130,14 @@
     [
      "User32 · Gegenprüfung von Originalen und Ereignissen",
      "testrun_10b/user-20261214-180151-290/CODEX_GEGENREVIEW.md"
+    ],
+    [
+     "User33 · Gegenprüfung",
+     "testrun_10b/user-20261215-024428-290/CODEX_GEGENREVIEW.md"
+    ],
+    [
+     "User33 · Auswertung U33-01 bis U33-16",
+     "testrun_10b/user-20261215-024428-290/REVIEW.md"
     ]
    ]
   },
@@ -15882,11 +15989,11 @@
    },
    "besitzstand": "",
    "rest": "Regulärer Stand .290 mit bisherigem HUD. Die Bühne wird auf experiment/290-ui-stage erprobt. Übernahme und endgültige Ablösung alter HUDs bleiben offen.",
-   "beobachtung": "Erster integrierter Experimentstand dfcc537a auf Basis von .290 (bc4de733). Die konkreten Grafiken, Anordnungen und Varianten sind Versuchsergebnisse. Die sechs verbindlichen Antworten aus den persönlichen Bedienproben stehen in ENT-465 bis ENT-470. User32 erprobte die erste Bühne. Runde II auf 4b246b8f ergänzt drei Kampfvarianten, Atlas, Figuren, Ausrüstung, Beute und unverbindliche Entwürfe. ENT-471 und ENT-472 ergänzen die Nutzerentscheidungen. Das Experiment liegt außerhalb der regulären Linie. Unabhängige Gegenprüfung und weitere persönliche Spielprobe stehen aus.",
+   "beobachtung": "Erster integrierter Experimentstand dfcc537a auf Basis von .290 (bc4de733). Die konkreten Grafiken, Anordnungen und Varianten sind Versuchsergebnisse. Die sechs verbindlichen Antworten aus den persönlichen Bedienproben stehen in ENT-465 bis ENT-470. User32 erprobte die erste Bühne. Runde II auf 4b246b8f ergänzt drei Kampfvarianten, Atlas, Figuren, Ausrüstung, Beute und unverbindliche Entwürfe. ENT-471 und ENT-472 ergänzen die Nutzerentscheidungen. Das Experiment liegt außerhalb der regulären Linie. Die persönliche Spielprobe von Runde II liegt als User33 vor. Bühne III (.290, b27ca6c6) · User33 wurde an 654 Ereignissen gegengeprüft. Runde III verbindet 34 Kulissen, neue Figuren, 46 Effekte, einen gemeinsamen Übergang, alle 21 Startaktionen und eine lokale Galerie. Die drei Entscheidungen dieser Runde gelten für den Versuch. Die reguläre Übernahme bleibt offen.",
    "bedingung": "Nachweis der Funktionsabdeckung, unabhängiger Gegenreview und persönlicher Usertest vor der Entscheidung über eine Übernahme.",
    "leitplanke": "Die Bühne ersetzt die Festlegung auf ausschließlich Layout A aus MP-D1. Ein zweites vollständiges Foliant-Layout entfällt. Manuell geöffnete Bücher und alternative Leseansichten bleiben möglich. ST verwaltet den Verlauf und die Speicherung. Die Umschaltung bleibt reversibel. Alte Nachrichten-HUDs erst nach belegter Abdeckung im Experiment ausblenden und gespeicherte Inhalte erhalten.",
    "einwaende": [],
-   "spielerwunsch": "Im Atlas Unterorte erst beim übergeordneten Ort aufklappen. Stabile Namen und belegte Ortsfunktionen getrennt zeigen. Im Handel Plus, Minus, alle Einheiten und direkte Wahl bei nur einer Einheit anbieten. Eine unverbindliche Auswahl braucht keine zusätzliche Bestätigung. Verbindliche Aktionen nutzen den vorhandenen Sendepfad. Musik und Atmosphäre bleiben gleichzeitig mit getrennten Lautstärken, Medienzuordnung und manueller Kontrolle nutzbar. Nach User32 sollen Kampffiguren wirklich laufen und reagieren, Treffer und Tod auch im Einzugkampf sichtbar sein. Gewünscht sind unterscheidbare Kartenebenen mit speicherbarem Zoom, situationsbezogene Handlungen, passende Motive, sichtbare Ausrüstung, inszenierte Aufstiege und Spezialfunde sowie offene Bücher und Punktevorschau beim Abgleich.",
+   "spielerwunsch": "Im Atlas Unterorte erst beim übergeordneten Ort aufklappen. Stabile Namen und belegte Ortsfunktionen getrennt zeigen. Im Handel Plus, Minus, alle Einheiten und direkte Wahl bei nur einer Einheit anbieten. Eine unverbindliche Auswahl braucht keine zusätzliche Bestätigung. Verbindliche Aktionen nutzen den vorhandenen Sendepfad. Musik und Atmosphäre bleiben gleichzeitig mit getrennten Lautstärken, Medienzuordnung und manueller Kontrolle nutzbar. Nach User32 sollen Kampffiguren wirklich laufen und reagieren, Treffer und Tod auch im Einzugkampf sichtbar sein. Gewünscht sind unterscheidbare Kartenebenen mit speicherbarem Zoom, situationsbezogene Handlungen, passende Motive, sichtbare Ausrüstung, inszenierte Aufstiege und Spezialfunde sowie offene Bücher und Punktevorschau beim Abgleich. User33 wünscht sich dieselben Figuren von der Auswahl bis zum Ausgang, eigene Bewegungen und Zauber, eine langsamere Darstellung, sichtbare Wege während der Modellverarbeitung und vorbereitete Geräusche. Weitere Wünsche betreffen komfortable Bedienung, scharfe Kulissen und einen klar lesbaren Atlas.",
    "forschung": "A",
    "codebelege": [],
    "siehe": [
@@ -15903,7 +16010,11 @@
     "UI-I1",
     "UI-I7",
     "ENT-471",
-    "ENT-472"
+    "ENT-472",
+    "ENT-473",
+    "ENT-474",
+    "ENT-475",
+    "WELT-33"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -15964,6 +16075,78 @@
     [
      "Experiment .290 · 4b246b8f",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/tree/4b246b8f56f40eab91c59db5bffcbcd6674bc0f7/avereth-engine"
+    ],
+    [
+     "User33 · Feedback und Originalquellen",
+     "testrun_10b/user-20261215-024428-290/MANIFEST.md"
+    ],
+    [
+     "User33 · Auswertung U33-01 bis U33-16",
+     "testrun_10b/user-20261215-024428-290/REVIEW.md"
+    ],
+    [
+     "User33 · Gegenprüfung",
+     "testrun_10b/user-20261215-024428-290/CODEX_GEGENREVIEW.md"
+    ],
+    [
+     "Bühne III · Umsetzung und Abnahme",
+     "recherche/AVERETH_UI_EXPERIMENT_III/README.md"
+    ],
+    [
+     "Bühne III · Aufnahmen und Varianten",
+     "recherche/AVERETH_UI_EXPERIMENT_III/GALERIE.md"
+    ],
+    [
+     "Bühne III · Starter und Baukasten",
+     "recherche/AVERETH_UI_EXPERIMENT_III/ANIMATIONEN.md"
+    ],
+    [
+     "Experiment .290 · b27ca6c6",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/tree/b27ca6c688d962d7d7fad643cbfb4ee66149d534/avereth-engine"
+    ]
+   ]
+  },
+  {
+   "id": "WELT-33",
+   "domaene": "WELT",
+   "titel": "Vorgezeichneter Kontinent Avereth mit Reichen, festen Vierteln und vertrauten Geschäften",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "gewünscht",
+    "durch": "Nutzer (User33, Feedback Z49 und Auftrag III A6)",
+    "hinweis": "Eigener späterer Inhaltsauftrag. Die Zustimmung zur Bühnenrunde gilt nur für die bestehende Oberfläche."
+   },
+   "besitzstand": "",
+   "rest": "Festgelegte Geografie, wiederkehrende Stadtbestandteile und ihr tatsächliches Spielangebot.",
+   "beobachtung": "Der hierarchische Atlas der dritten Bühne zeigt bereits bekannte Orte. Häuser und Landformen darin sind Illustrationen.",
+   "bedingung": "",
+   "leitplanke": "Keine neuen Ziele oder Handelsangebote allein aus einer Kartenzeichnung ableiten.",
+   "einwaende": [],
+   "spielerwunsch": "Abgegrenzte Reiche auf einer festen Kontinentkarte. In Städten etwa Marktviertel, Aufkäufer für Monsterbeute, Schmiede und Alchemist mit Tränken, um wiederholte Freitextsuche zu verringern.",
+   "forschung": "I",
+   "codebelege": [],
+   "siehe": [
+    "WELT-13",
+    "WELT-29",
+    "WELT-32",
+    "UI-I1",
+    "UI-31"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "User33 · Feedback und Originalquellen",
+     "testrun_10b/user-20261215-024428-290/MANIFEST.md"
+    ],
+    [
+     "User33 · Auswertung U33-01 bis U33-16",
+     "testrun_10b/user-20261215-024428-290/REVIEW.md"
+    ],
+    [
+     "Bühne III · Umsetzung und Abnahme",
+     "recherche/AVERETH_UI_EXPERIMENT_III/README.md"
     ]
    ]
   }
@@ -29219,7 +29402,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Auftrag Bühnenrunde II, §11)",
    "gueltig": "gilt",
-   "grund": "Charakter, Karte, Inventar, Aufträge, Rasten und Anwesende sollen die Lesespalte und Eingabe in der Bühne nicht doppelt belegen. Wege und Ziele bleibt vorläufig verfügbar. Einzigartige Informationen, historische Inhalte und die Rückkehr zur klassischen ST-Ansicht bleiben erhalten. Die Änderung betrifft die Anzeige im Bühnenmodus.",
+   "grund": "Charakter, Karte, Inventar, Aufträge, Rasten und Anwesende sollen die Lesespalte und Eingabe in der Bühne nicht doppelt belegen. In Runde II blieb Wege und Ziele vorläufig verfügbar. ENT-473 regelt ab Runde III den vollständigen Ersatz in der Bühne. Einzigartige Informationen, historische Inhalte und die Rückkehr zur klassischen ST-Ansicht bleiben erhalten. Die Änderung betrifft die Anzeige im Bühnenmodus.",
    "aliase": [],
    "kennungen": [],
    "seit": "14.12.2026 für das Bühnenexperiment",
@@ -29230,7 +29413,8 @@
     "UI-02",
     "ENT-72",
     "ENT-466",
-    "ENT-468"
+    "ENT-468",
+    "ENT-473"
    ],
    "belege": [
     [
@@ -29244,6 +29428,139 @@
     [
      "Experiment .290 · 4b246b8f",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/tree/4b246b8f56f40eab91c59db5bffcbcd6674bc0f7/avereth-engine"
+    ],
+    [
+     "Kanon §9",
+     "02_DESIGN_KANON.md#9-ui-und-technische-komfortprinzipien"
+    ],
+    [
+     "Bühne III · Umsetzung und Abnahme",
+     "recherche/AVERETH_UI_EXPERIMENT_III/README.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-473",
+   "titel": "Direkte Bühnenwege einschließlich Schleichen und eine ausdrückliche Punkteverteilung",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag Bühnenrunde III, A5–A6)",
+   "gueltig": "gilt",
+   "grund": "Nach vollständigem Ersatz einschließlich Eintritt, Weitergehen, Zielreise, Rückweg und Ausgang darf der Reiter Wege und Ziele im Bühnenmodus entfallen. Dort keine doppelte alte Angriffs- und Zielwahl. Der Atlas wechselt die Ansicht ohne Reise. Die gültige Punktevorschau wird mit einem einzigen ausdrücklichen Verteilen übernommen. Die klassische ST-Eingabe und die Prüfungen bleiben.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "15.12.2026 für das Bühnenexperiment",
+   "reaktivierung": "",
+   "siehe": [
+    "UI-31",
+    "UI-01",
+    "UI-07",
+    "UI-I1",
+    "UI-24",
+    "ENT-465",
+    "ENT-467",
+    "ENT-472"
+   ],
+   "belege": [
+    [
+     "User33 · Feedback und Originalquellen",
+     "testrun_10b/user-20261215-024428-290/MANIFEST.md"
+    ],
+    [
+     "User33 · Auswertung U33-01 bis U33-16",
+     "testrun_10b/user-20261215-024428-290/REVIEW.md"
+    ],
+    [
+     "Bühne III · Umsetzung und Abnahme",
+     "recherche/AVERETH_UI_EXPERIMENT_III/README.md"
+    ],
+    [
+     "Experiment .290 · b27ca6c6",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/tree/b27ca6c688d962d7d7fad643cbfb4ee66149d534/avereth-engine"
+    ],
+    [
+     "Kanon §9",
+     "02_DESIGN_KANON.md#9-ui-und-technische-komfortprinzipien"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-474",
+   "titel": "Lokaler Effektkanal und lesbare Quittungen bis zur Ablösung",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag Bühnenrunde III, A3–A4)",
+   "gueltig": "gilt",
+   "grund": "Eigener Lautstärke- und Stummschalter für vorbereitete lokale Geräusche neben Musik und Umgebung. Töne an den aktuellen visuellen oder gebuchten Anlass binden. Keine Wiederholung alter Ereignisse beim Laden. Kleine Routinequittungen, größere Anzeigen für Sieg, Entwicklung und besondere Beute. Wichtige Anzeigen bleiben lesbar bis zum Schließen oder zur sinnvollen Ablösung.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "15.12.2026 für das Bühnenexperiment",
+   "reaktivierung": "",
+   "siehe": [
+    "UI-31",
+    "UI-I7",
+    "UI-03",
+    "ENT-468",
+    "ENT-469",
+    "ENT-470"
+   ],
+   "belege": [
+    [
+     "User33 · Feedback und Originalquellen",
+     "testrun_10b/user-20261215-024428-290/MANIFEST.md"
+    ],
+    [
+     "User33 · Auswertung U33-01 bis U33-16",
+     "testrun_10b/user-20261215-024428-290/REVIEW.md"
+    ],
+    [
+     "Bühne III · Umsetzung und Abnahme",
+     "recherche/AVERETH_UI_EXPERIMENT_III/README.md"
+    ],
+    [
+     "Experiment .290 · b27ca6c6",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/tree/b27ca6c688d962d7d7fad643cbfb4ee66149d534/avereth-engine"
+    ],
+    [
+     "Kanon §9",
+     "02_DESIGN_KANON.md#9-ui-und-technische-komfortprinzipien"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-475",
+   "titel": "Durchgehende animierte Bühne während laufender Züge",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag Bühnenrunde III, B2, B4–B5, B7–B12 und §3)",
+   "gueltig": "gilt",
+   "grund": "Bewegte Figuren und ein ruhigeres Standardtempo, individuell erkennbare feste Starttechniken, deterministische Bausteine für weitere Fähigkeiten und eine sichere Ersatzdarstellung. Reise und Wartephase dürfen zur tatsächlich laufenden Eingabe beginnen. Erst die Buchung erlaubt Ankunft, Treffer, Übergabe oder Belohnung. Ohne zusätzliche Spielwirkung, Provideranfrage oder Mindestwartezeit. Überspringen und Abschalten bleiben möglich. Revisionen beenden veraltete Folgen samt Ton.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "15.12.2026 für das Bühnenexperiment",
+   "reaktivierung": "",
+   "siehe": [
+    "UI-31",
+    "UI-02",
+    "UI-24",
+    "UI-I7",
+    "ENT-469",
+    "ENT-470",
+    "ENT-474"
+   ],
+   "belege": [
+    [
+     "User33 · Feedback und Originalquellen",
+     "testrun_10b/user-20261215-024428-290/MANIFEST.md"
+    ],
+    [
+     "User33 · Auswertung U33-01 bis U33-16",
+     "testrun_10b/user-20261215-024428-290/REVIEW.md"
+    ],
+    [
+     "Bühne III · Umsetzung und Abnahme",
+     "recherche/AVERETH_UI_EXPERIMENT_III/README.md"
+    ],
+    [
+     "Experiment .290 · b27ca6c6",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/tree/b27ca6c688d962d7d7fad643cbfb4ee66149d534/avereth-engine"
     ],
     [
      "Kanon §9",

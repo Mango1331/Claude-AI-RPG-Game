@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-14:** 206 Einträge (41 umgesetzt, 72 teilweise, 92 nicht umgesetzt, 1 ungeklärt) · 472 Entscheidungen.
+**Stand 2026-12-14:** 207 Einträge (41 umgesetzt, 72 teilweise, 93 nicht umgesetzt, 1 ungeklärt) · 475 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -37,6 +37,7 @@ Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Ausw
 | [WELT-30](ideenregister/REGISTER.md#welt-30) | Legendeninhalte als Überlieferungen vor dem Legendenanker | teilweise | beschlossen · Nutzer (Forschung I, 30.11.2026) | L0 und L3 mit I-P6; L4–L6 in Reserve; Weltwahrheit erst über G-L2/D3-Anker; Überreste als Weltanker (G-M1).; Überlieferung zuerst L0–L3; tatsächliche Weltwahrheiten und einmalige Funde erst über D/G-Anker. |
 | [WELT-31](ideenregister/REGISTER.md#welt-31) | Gesehene, nicht bekämpfte Anwesende fehlen nach Rückzug und Rückkehr (RETURN-01) | teilweise | beschlossen · Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor persönlichem Usertest“, 11.12.2026) | Natürliche Bewährung steht aus (persönlicher Usertest). |
 | [WELT-32](ideenregister/REGISTER.md#welt-32) | Ortskontinuität: bekannte Orte, Zimmer und Höfe entstehen als neue Orte (Ortsdrift) | teilweise | beschlossen · Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor persönlichem Usertest“, 11.12.2026) | Elternwahl erzählter Orte (P3-M-43003-N8 #25 Steinbruchweg als Stadtort, N4-M-42009 #15 Heilerhütte unter dem Mühlhof) und die Wiederverwendungsquote (N8 11/20) nicht neu gemessen; harmlose Abweichungen hinnehmbar (ENT-432, ENT-409). |
+| [WELT-33](ideenregister/REGISTER.md#welt-33) | Vorgezeichneter Kontinent Avereth mit Reichen, festen Vierteln und vertrauten Geschäften | nicht umgesetzt | gewünscht · Nutzer (User33, Feedback Z49 und Auftrag III A6) | Festgelegte Geografie, wiederkehrende Stadtbestandteile und ihr tatsächliches Spielangebot. |
 
 ### NPC – NPC-Gedächtnis und Beziehungen
 
@@ -739,6 +740,9 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-470](ideenregister/REGISTER.md#ent-470) | Bestehende Revisionen und Verlaufskontrollen von SillyTavern integrieren | festgelegt | Nutzer (UI-Bedienprobe, Frage 6, Wahl A) | gilt |
 | [ENT-471](ideenregister/REGISTER.md#ent-471) | Ausdrücklich gewählte Gildenroutine direkt auf der Bühne buchen | festgelegt | Nutzer (Auftrag Bühnenrunde II, §10) | gilt |
 | [ENT-472](ideenregister/REGISTER.md#ent-472) | Redundante Reiter und alte Doppelanzeigen in der Bühne reduzieren | festgelegt | Nutzer (Auftrag Bühnenrunde II, §11) | gilt |
+| [ENT-473](ideenregister/REGISTER.md#ent-473) | Direkte Bühnenwege einschließlich Schleichen und eine ausdrückliche Punkteverteilung | festgelegt | Nutzer (Auftrag Bühnenrunde III, A5–A6) | gilt |
+| [ENT-474](ideenregister/REGISTER.md#ent-474) | Lokaler Effektkanal und lesbare Quittungen bis zur Ablösung | festgelegt | Nutzer (Auftrag Bühnenrunde III, A3–A4) | gilt |
+| [ENT-475](ideenregister/REGISTER.md#ent-475) | Durchgehende animierte Bühne während laufender Züge | festgelegt | Nutzer (Auftrag Bühnenrunde III, B2, B4–B5, B7–B12 und §3) | gilt |
 
 ## Historische Quellen
 

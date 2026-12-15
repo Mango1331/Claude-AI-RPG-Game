@@ -1,5 +1,6 @@
 // Separate from the release tests. Run against an already assembled offline
 // gallery with no real requests, saves, extension host or provider.
+import {options} from '../../src/ui/stage/look.js';
 import {loadPlaywright} from '../st_live/live/driver.mjs';
 import {resolve,sep} from 'node:path';
 import assert from 'node:assert/strict';
@@ -47,7 +48,7 @@ try{
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.setViewportSize({width:1440,height:910});
     const opts=await page.locator('#choose option').evaluateAll(o=>o.map(x=>x.value));
-    for(const group of opts){
+    for(const group of [...opts].sort((a,b)=>Number(b==='Figuren')-Number(a==='Figuren'))){
         await select('choose',group);
         const menu=page.locator('nav button');
         for(let i=0;i<await menu.count();i++){
@@ -59,6 +60,17 @@ try{
                 const started=root=>['motion','transit','rewards'].some(c=>root.getElementById('avs-'+c).childElementCount>0);
                 return started(document) && started(document.querySelector('#copy').shadowRoot);
             },null,{timeout:15000});
+            if(group==='Figuren'){
+                const costume=await page.evaluate(n=>gallery.find(s=>s.group==='Figuren'&&s.name===n).look,name);
+                const colors=Object.entries(costume).filter(([field])=>field!=='hair')
+                    .map(([field,id])=>options[field].find(v=>v.id===id).color);
+                for(const scene of ['#avs-body [data-continuity=pc]',
+                    '#avs-motion [data-continuity=pc],.avv-hero,.avi-client']){
+                    const model=page.locator(scene.split(',').map(s=>'#live '+s+' .avs-rig').join(',')).first();
+                    const svg=await model.evaluate(el=>el.outerHTML,undefined,{timeout:4000});
+                    for(const color of colors)assert.ok(svg.includes(color),[name,scene,color].join(' '));
+                }
+            }
             if(group==='Funde')await page.waitForTimeout(650);
             else await page.waitForFunction(()=>document.querySelector('#info').textContent.includes('beendet'),null,{timeout:80000});
             if(name==='Barriere absorbiert')assert.equal(await page.locator('#live [data-aegis]').count(),1);
@@ -67,7 +79,7 @@ try{
             assert.deepEqual(errors,[]);
         }
     }
-    assert.equal(scenes.length,78);
+    assert.equal(scenes.length,86);
 }finally{
     await browser.close();
     console.log(JSON.stringify({scenes,errors},null,2));

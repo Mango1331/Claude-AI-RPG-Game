@@ -13,6 +13,7 @@ import {sceneryFor} from '../../src/ui/stage/scenery.js';
 import {combatResult} from '../../src/ui/stage/combat-timeline.js';
 import {counterSamples} from './counters.mjs';
 import {duel,duels} from './duels.mjs';
+import {fitting} from './looks.mjs';
 
 function history(path,hash) {
     const bytes=readFileSync(path);
@@ -98,5 +99,6 @@ export async function collect(one,two){
         }
         e.source ??= e.group==='Baukasten'?'Testfähigkeit · Engineprobe':'Engineprobe · Ruleset 2';
     }
+    cases.push(...fitting(cases));
     return cases;
 }

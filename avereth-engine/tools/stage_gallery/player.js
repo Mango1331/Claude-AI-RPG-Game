@@ -15,7 +15,7 @@ const sound=createStageSfx({
 });
 const nav=document.querySelector('nav'), choose=by('choose'), action=by('play');
 const hero={kind:'pc',id:'pc',role:'mage',label:'Alaric',weapon:'staff'};
-const sequence=['Mage','Warrior','Rogue','Waffen','Aktionen','Kämpfe','Reisen','Handel','Funde','Baukasten'];
+const sequence=['Mage','Warrior','Rogue','Figuren','Waffen','Aktionen','Kämpfe','Reisen','Handel','Funde','Baukasten'];
 const samples=sequence.flatMap(group=>gallery.filter(e=>e.group===group));
 let current=samples.findIndex(e=>e.name==='Flame Lance'),epoch=0;
 const release=[];
@@ -99,7 +99,7 @@ function rest(root,lib,sample,done=false){
         if(fallen.has(f.id))continue;
         const el=document.createElement('div'),label=document.createElement('span');
         el.className='still';el.dataset.continuity=f.id;
-        const {html,basis}=lib.battleArt(f);
+        const {html,basis}=lib.battleArt(f,{look:sample.look});
         el.innerHTML=html;
         if(done && f.id==="pc" && sample.result?.timeline.some(e=>e.shimmer))lib.glint?.(el,"full");
         const face=f.side==='hostile'?-1:1;
@@ -126,7 +126,7 @@ function run(root,lib,sample,design,token){
     const host=root.getElementById('avs-transit'),rewards=root.getElementById('avs-rewards');
     const audible=root===document;
     const speed=Number(pace.value);
-    const api={battle:'actor',motion:'full',pace:speed,carry:design?.carry,hero,
+    const api={look:sample.look,battle:'actor',motion:'full',pace:speed,carry:design?.carry,hero,
         sfx:audible?sound.scope():()=>{},silence:()=>{if(audible)sound.stop();},
         phase:'Erzählung läuft',state:{entities:{pc:{sheet:{class:'mage'}}}},
         onReward:m=>{const code=rewardCue(m);if(audible && code)sound.play(code);},
@@ -203,4 +203,5 @@ pace.onchange=()=>{if(!pause.disabled)sync();else play();};
 by('prev').onclick=()=>select(current-1);
 by('next').onclick=()=>select(current+1);
 action.onclick=play;
+if(location.hash==='#figuren')current=samples.findIndex(e=>e.group==='Figuren');
 select(current,false);

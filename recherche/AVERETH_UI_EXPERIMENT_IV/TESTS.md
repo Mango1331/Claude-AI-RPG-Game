@@ -1,5 +1,9 @@
 # Abnahme der Animationsvertiefung IV
 
+## Technischer Abschluss IV Plus · 9e570721
+
+Die [neue Abnahme](ABSCHLUSS.md) gilt für die Fassung nach der persönlichen Sichtprobe. Sie enthält eigene Ergebnisse für die Standardanimationen, Ausrüstung, Klassenentwicklung und Wahrnehmung sowie den Pakettest. Die folgenden Protokolle bleiben als Vergleich für die jeweiligen Vorgänger erhalten.
+
 ## Nachtrag zur Klassenwahl in IV Plus
 
 Nach dem Abschluss der Bewegungsrunde wurde P34-09 auf [217958ba](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/217958baa9307ab966ab46e06bf1a64d30eba4bc/avereth-engine) geprüft. Das Installationspaket liest diesen Stand. Der [abschließende Galerie-Commit](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/5a562c0925ca7b43bfbe7464f47bab5a0fa7f00a) verschiebt nur den Sprungpunkt für die Figurengruppe an den Seitenanfang. Die 14 gegenüber der ersten IV-Fassung geänderten oder neuen Produktdateien liegen alle unter `src/ui/stage`. Für die optische Ergänzung folgten gezielte UI- und Browserprüfungen. Der weiter unten berichtete Gesamtlauf betrifft die erste Fassung von IV.

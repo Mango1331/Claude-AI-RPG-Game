@@ -1,5 +1,7 @@
 # Aus welchen Teilen eine Fähigkeit besteht
 
+Die Bilder zeigen Studien aus Runde IV. Die [aktuellen Standards](GALERIE.md) kannst du direkt im Prüfstand mit den anderen Varianten vergleichen.
+
 [Prüfstand öffnen](pruefstand/index.html) · [37 magische Einzelproben](bilder/Bauteile.jpg) · [Fünf Projektilrezepte](bilder/Projektilvergleich.jpg) · [Wellen im Film](filme/Welle.mp4)
 
 In **Mage → Flame Lance** zuerst **A merken** wählen. Dann auf **Eissplitter** klicken und unten im Baukasten das **Zeichen** wieder auf **Zauberkreis** setzen. Links bleibt die Flammenlanze erhalten. Rechts tragen beide Zauber dasselbe Zeichen, aber die Spitze, ihre Bahn, die Spur und der Einschlag unterscheiden sich. Mit **Solo** lässt sich zum Beispiel der Schweif allein betrachten, mit **Alle Teile** kehrt die Kombination zurück. Die Anzeigen und HP folgen weiterhin der aufgezeichneten Handlung. Der Ton gehört zur rechten Ansicht. Mit **Originalrezept** wird die Zusammenstellung zurückgesetzt.

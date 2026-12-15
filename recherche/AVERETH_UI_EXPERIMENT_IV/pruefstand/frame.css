@@ -258,3 +258,10 @@ body.avs-selection:has(#avs-stage.avs-fighting) #avereth-action-choices,body:not
   .av-mirror{height:clamp(150px,32cqh,220px)}
   .av-classes strong{font-size:13px}
 }
+
+#avs-stage .avs-eye{display:flex;align-items:center;justify-content:center;gap:4px;color:#d6d5dc;font:12px/1.26 AvText,sans-serif;letter-spacing:normal;text-align:center;white-space:normal}
+#avs-stage .avs-eye svg{width:18px;height:16px;flex:none}
+#avs-stage .avs-eye[data-awareness=aware]{color:#ffb397}
+#avs-stage .avs-eye[data-awareness=suspicious]{color:#ffd17a}
+#avs-stage .avs-eye[data-awareness=unaware]{color:#94e4d5}
+.avs-troupe .avs-eye,.avs-interact .avs-eye{margin-top:3px}

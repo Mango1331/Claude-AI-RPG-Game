@@ -4,6 +4,7 @@ Wegweiser zu abgeschlossenen Etappen; aktueller Stand ausschließlich in [03](03
 
 | Etappe | Maßgebliche Quelle |
 |---|---|
+| 15.12.2026 · Abschluss der ersten UI-Phase auf dem Experimentbranch .290 | [IV Plus · 9e570721, Prüfnachweise und Paket](recherche/AVERETH_UI_EXPERIMENT_IV/ABSCHLUSS.md) · [Persönliche Auswahl](recherche/AVERETH_UI_EXPERIMENT_IV/USERFEEDBACK_ABNAHME.md) · [94 Proben](recherche/AVERETH_UI_EXPERIMENT_IV/GALERIE.md) |
 | 15.12.2026 · Spielbühne IV Plus .290, Gelenke, Klassenaktionen und kombinierbare Effekte | [Bericht und Installation](recherche/AVERETH_UI_EXPERIMENT_IV/README.md) · [Eigene Figur](recherche/AVERETH_UI_EXPERIMENT_IV/FIGUREN.md) · [Prüfstand und Filme](recherche/AVERETH_UI_EXPERIMENT_IV/GALERIE.md) · [Rezepte](recherche/AVERETH_UI_EXPERIMENT_IV/BAUKASTEN.md) |
 | 15.12.2026 · Spielbühne III .290 auf getrenntem Experimentbranch, Medien und Komfort, durchgehende Animationen | [Abnahme](recherche/AVERETH_UI_EXPERIMENT_III/README.md) · [72 Proben und 18 Filme](recherche/AVERETH_UI_EXPERIMENT_III/GALERIE.md) · [User33](testrun_10b/user-20261215-024428-290/CODEX_GEGENREVIEW.md) |
 | 14.12.2026 · Spielbühne II .290 auf getrenntem Experimentbranch, persönliche Probe der ersten Runde ausgewertet | [Bericht und Installation](recherche/AVERETH_UI_EXPERIMENT_II/README.md) · [Filme](recherche/AVERETH_UI_EXPERIMENT_II/GALERIE.md) · [User32](testrun_10b/user-20261214-180151-290/CODEX_GEGENREVIEW.md) |

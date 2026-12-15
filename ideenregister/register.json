@@ -11742,7 +11742,7 @@
     "hinweis": "Nach F10 zunächst zurückgestellt. P34-09 beauftragt die kleine Auswahl im Bühnenexperiment. Eine allgemeine Übernahme bleibt offen."
    },
    "besitzstand": "",
-   "rest": "Die reguläre .290 behält die bisherige Charaktererstellung. Für die Auswahl in der Bühne steht die persönliche Sichtprobe aus.",
+   "rest": "Die Auswahl wurde im Experiment persönlich gesichtet. Freigabe der Abschlussfassung und Übernahme in die reguläre .290 bleiben offen.",
    "bedingung": "Die vorgefertigte Figur sofort übernehmen können. Nur die üblichen Erstellungsnachrichten senden.",
    "leitplanke": "Rein kosmetisch, kampagnenbezogen und ohne zusätzliche Modellanfragen. Keine Änderung der Spielwerte oder nachträgliche Migration.",
    "einwaende": [],
@@ -11751,7 +11751,8 @@
    "codebelege": [],
    "siehe": [
     "UI-31",
-    "ENT-476"
+    "ENT-476",
+    "ENT-477"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -11781,10 +11782,22 @@
     [
      "Experiment .290 · 217958ba",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/tree/217958baa9307ab966ab46e06bf1a64d30eba4bc/avereth-engine"
+    ],
+    [
+     "Persönliche Sichtprobe und Auswahl",
+     "recherche/AVERETH_UI_EXPERIMENT_IV/USERFEEDBACK_ABNAHME.md"
+    ],
+    [
+     "IV Plus · Abschlussbericht",
+     "recherche/AVERETH_UI_EXPERIMENT_IV/ABSCHLUSS.md"
+    ],
+    [
+     "Experiment .290 · 9e570721",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/tree/9e570721aabceacf93bc7629e9032a10c7e60193/avereth-engine"
     ]
    ],
    "quellen_d": "UI-Masterplan",
-   "beobachtung": "IV Plus (.290, 217958ba) · Fünf Frisuren, vorgegebene Farben für Haare, Augen, Stoff und Metall und eine bewegte Nahansicht. Die bestätigte Wahl bleibt im ST-Chatkopf. Zwei Warrior-Chats nach Löschen des lokalen Zwischenspeichers getrennt wiederhergestellt."
+   "beobachtung": "IV Plus (.290, 217958ba) · Fünf Frisuren, vorgegebene Farben für Haare, Augen, Stoff und Metall und eine bewegte Nahansicht. Die bestätigte Wahl bleibt im ST-Chatkopf. Zwei Warrior-Chats nach Löschen des lokalen Zwischenspeichers getrennt wiederhergestellt. IV Plus (9e570721) · Grundklasse und eigene Farben bleiben bei frei benannter Entwicklung erhalten. Schablonen folgen der getragenen Ausrüstung. Die Sichtprobe stellt einzelne Frisuren für spätere Pflege zurück."
   },
   {
    "id": "UI-19",
@@ -12022,7 +12035,8 @@
     "ENT-465",
     "UI-31",
     "ENT-469",
-    "ENT-475"
+    "ENT-475",
+    "ENT-477"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -12078,10 +12092,22 @@
     [
      "Bühne IV · Bewegung und Anschlüsse",
      "recherche/AVERETH_UI_EXPERIMENT_IV/BEWEGUNG.md"
+    ],
+    [
+     "Persönliche Sichtprobe und Auswahl",
+     "recherche/AVERETH_UI_EXPERIMENT_IV/USERFEEDBACK_ABNAHME.md"
+    ],
+    [
+     "IV Plus · Abschlussbericht",
+     "recherche/AVERETH_UI_EXPERIMENT_IV/ABSCHLUSS.md"
+    ],
+    [
+     "Experiment .290 · 9e570721",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/tree/9e570721aabceacf93bc7629e9032a10c7e60193/avereth-engine"
     ]
    ],
    "quellen_d": "UIF, UI01, UI3 §3.4–3.5",
-   "beobachtung": "Die direkte Bedienung über die Bühne nach ENT-465 ist kein Beschluss zum früheren Vorrang-Panel F3 b oder zu weiteren typisierten Aktionen. UI-Experiment II (.290, 4b246b8f) · Der bestehende Kampfentwurf bleibt gemeinsam. Die Regie zeigt Wege, Angriff, Treffer und Fall auf der Positionslinie auch bei sofortigem Ende. Bühne III (.290, b27ca6c6) · U33-03 bis 06. Gleiche Figuren bei Wahl und Kampf, eine Wellenfront, längeres 1× und ergänzende Rezepte aus den sichtbaren Ergebnissen. Bühne IV (.290, b5a52d87) · P34-02, 03 und 08. Cleave zeichnet einen gemeinsamen Schwung. Arcane Wave und die geworfenen Klingen übernehmen die gebuchten Ziele. Ausfallschritt mit und ohne Annäherung. Auswahl und Ergebnis zeigen dieselben Figuren."
+   "beobachtung": "Die direkte Bedienung über die Bühne nach ENT-465 ist kein Beschluss zum früheren Vorrang-Panel F3 b oder zu weiteren typisierten Aktionen. UI-Experiment II (.290, 4b246b8f) · Der bestehende Kampfentwurf bleibt gemeinsam. Die Regie zeigt Wege, Angriff, Treffer und Fall auf der Positionslinie auch bei sofortigem Ende. Bühne III (.290, b27ca6c6) · U33-03 bis 06. Gleiche Figuren bei Wahl und Kampf, eine Wellenfront, längeres 1× und ergänzende Rezepte aus den sichtbaren Ergebnissen. Bühne IV (.290, b5a52d87) · P34-02, 03 und 08. Cleave zeichnet einen gemeinsamen Schwung. Arcane Wave und die geworfenen Klingen übernehmen die gebuchten Ziele. Ausfallschritt mit und ohne Annäherung. Auswahl und Ergebnis zeigen dieselben Figuren. IV Plus (9e570721) · Auswahl und Szene zeigen den bekannten Wahrnehmungsstand sichtbarer Gegner. Long Lunge nutzt nur eine tatsächlich gebuchte Annäherung."
   },
   {
    "id": "UI-25",
@@ -15251,7 +15277,7 @@
    },
    "besitzstand": "",
    "rest": "Frage: Wann ergibt ein gelungenes Schleichen einen Überfall?",
-   "beobachtung": "Nutzertest 11.12.2026: gelungenes Schleichen ohne Überfall, weil der Extraktor das Ziel als aufmerksam („aware“) bucht (N2-R-42002 #14/#48, N3-R-42005 #18–#20; Klasse 2, nicht geändert). Geltende Regel des Kanonentwurfs: kein Hinterhalt ohne gebuchte Unaufmerksamkeit.",
+   "beobachtung": "Nutzertest 11.12.2026: gelungenes Schleichen ohne Überfall, weil der Extraktor das Ziel als aufmerksam („aware“) bucht (N2-R-42002 #14/#48, N3-R-42005 #18–#20; Klasse 2, nicht geändert). Geltende Regel des Kanonentwurfs: kein Hinterhalt ohne gebuchte Unaufmerksamkeit. IV Plus (9e570721) · Anzeige vor der Aktion in Szene und Zielwahl. Fehlende Angaben bleiben unbekannt. Nur der gebuchte Hinterhalt bekommt einen Trefferhinweis. Die Regel bleibt unverändert.",
    "bedingung": "Umsetzung bewusst zurückgestellt (Auftrag N9, 11.12.2026): nicht Voraussetzung für den persönlichen Usertest auf N9; Aufnahme erst nach dem Usertest und der Nutzerentscheidung.",
    "leitplanke": "",
    "einwaende": [],
@@ -15263,7 +15289,8 @@
     "KAMPF-12",
     "KAMPF-16",
     "KAMPF-09",
-    "ENT-441"
+    "ENT-441",
+    "ENT-477"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -15284,6 +15311,18 @@
     [
      "N9 Abschlusskorrektur",
      "recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md"
+    ],
+    [
+     "Persönliche Sichtprobe und Auswahl",
+     "recherche/AVERETH_UI_EXPERIMENT_IV/USERFEEDBACK_ABNAHME.md"
+    ],
+    [
+     "IV Plus · Abschlussbericht",
+     "recherche/AVERETH_UI_EXPERIMENT_IV/ABSCHLUSS.md"
+    ],
+    [
+     "Experiment .290 · 9e570721",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/tree/9e570721aabceacf93bc7629e9032a10c7e60193/avereth-engine"
     ]
    ]
   },
@@ -16040,7 +16079,7 @@
    },
    "besitzstand": "",
    "rest": "Regulärer Stand .290 mit bisherigem HUD. Die Bühne wird auf experiment/290-ui-stage erprobt. Übernahme und endgültige Ablösung alter HUDs bleiben offen.",
-   "beobachtung": "Erster integrierter Experimentstand dfcc537a auf Basis von .290 (bc4de733). Die konkreten Grafiken, Anordnungen und Varianten sind Versuchsergebnisse. Die sechs verbindlichen Antworten aus den persönlichen Bedienproben stehen in ENT-465 bis ENT-470. User32 erprobte die erste Bühne. Runde II auf 4b246b8f ergänzt drei Kampfvarianten, Atlas, Figuren, Ausrüstung, Beute und unverbindliche Entwürfe. ENT-471 und ENT-472 ergänzen die Nutzerentscheidungen. Das Experiment liegt außerhalb der regulären Linie. Die persönliche Spielprobe von Runde II liegt als User33 vor. Bühne III (.290, b27ca6c6) · User33 wurde an 654 Ereignissen gegengeprüft. Runde III verbindet 34 Kulissen, neue Figuren, 46 Effekte, einen gemeinsamen Übergang, alle 21 Startaktionen und eine lokale Galerie. Die drei Entscheidungen dieser Runde gelten für den Versuch. Die reguläre Übernahme bleibt offen. Bühne IV (.290, b5a52d87) · P34-01 bis 08 anhand der Aufnahmen nachgeprüft. Gemeinsame Hand- und Schulterführung, sichtbare Nahkontakte, je drei Warrior- und Rogue-Bewegungen, drei Wellen, 43 Formen im lokalen Baukasten. Durchgehende Zielwahl und Rückkehr in ST, Schimmer bei bestätigtem Eigenschutz, unterscheidbare Reise- und Handelsfolgen. Die Auswahl der gestalterischen Varianten bleibt vorläufig. IV Plus (217958ba) · P34-09 nach Abschluss von IV. Die drei Klassen behalten ihre Optik in der Szene, beim Zielen, im Kampf, auf Reisen und am Ladentisch. Acht Kostümproben im Atelier.",
+   "beobachtung": "Erster integrierter Experimentstand dfcc537a auf Basis von .290 (bc4de733). Die konkreten Grafiken, Anordnungen und Varianten sind Versuchsergebnisse. Die sechs verbindlichen Antworten aus den persönlichen Bedienproben stehen in ENT-465 bis ENT-470. User32 erprobte die erste Bühne. Runde II auf 4b246b8f ergänzt drei Kampfvarianten, Atlas, Figuren, Ausrüstung, Beute und unverbindliche Entwürfe. ENT-471 und ENT-472 ergänzen die Nutzerentscheidungen. Das Experiment liegt außerhalb der regulären Linie. Die persönliche Spielprobe von Runde II liegt als User33 vor. Bühne III (.290, b27ca6c6) · User33 wurde an 654 Ereignissen gegengeprüft. Runde III verbindet 34 Kulissen, neue Figuren, 46 Effekte, einen gemeinsamen Übergang, alle 21 Startaktionen und eine lokale Galerie. Die drei Entscheidungen dieser Runde gelten für den Versuch. Die reguläre Übernahme bleibt offen. Bühne IV (.290, b5a52d87) · P34-01 bis 08 anhand der Aufnahmen nachgeprüft. Gemeinsame Hand- und Schulterführung, sichtbare Nahkontakte, je drei Warrior- und Rogue-Bewegungen, drei Wellen, 43 Formen im lokalen Baukasten. Durchgehende Zielwahl und Rückkehr in ST, Schimmer bei bestätigtem Eigenschutz, unterscheidbare Reise- und Handelsfolgen. Die Auswahl der gestalterischen Varianten bleibt vorläufig. IV Plus (217958ba) · P34-09 nach Abschluss von IV. Die drei Klassen behalten ihre Optik in der Szene, beim Zielen, im Kampf, auf Reisen und am Ladentisch. Acht Kostümproben im Atelier. IV Plus (9e570721) · Persönliche Standards pro Fähigkeit. Die Galerie hat 94 Proben mit weiterhin wählbaren Alternativen. Ausrüstungsformen, Wahrnehmung und Figurenkontinuität ergänzt. Gegenprüfung und persönliche Freigabe offen.",
    "bedingung": "Nachweis der Funktionsabdeckung, unabhängiger Gegenreview und persönlicher Usertest vor der Entscheidung über eine Übernahme.",
    "leitplanke": "Die Bühne ersetzt die Festlegung auf ausschließlich Layout A aus MP-D1. Ein zweites vollständiges Foliant-Layout entfällt. Manuell geöffnete Bücher und alternative Leseansichten bleiben möglich. ST verwaltet den Verlauf und die Speicherung. Die Umschaltung bleibt reversibel. Alte Nachrichten-HUDs erst nach belegter Abdeckung im Experiment ausblenden und gespeicherte Inhalte erhalten.",
    "einwaende": [],
@@ -16066,7 +16105,8 @@
     "ENT-474",
     "ENT-475",
     "WELT-33",
-    "ENT-476"
+    "ENT-476",
+    "ENT-477"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -16195,6 +16235,18 @@
     [
      "Experiment .290 · 217958ba",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/tree/217958baa9307ab966ab46e06bf1a64d30eba4bc/avereth-engine"
+    ],
+    [
+     "Persönliche Sichtprobe und Auswahl",
+     "recherche/AVERETH_UI_EXPERIMENT_IV/USERFEEDBACK_ABNAHME.md"
+    ],
+    [
+     "IV Plus · Abschlussbericht",
+     "recherche/AVERETH_UI_EXPERIMENT_IV/ABSCHLUSS.md"
+    ],
+    [
+     "Experiment .290 · 9e570721",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/tree/9e570721aabceacf93bc7629e9032a10c7e60193/avereth-engine"
     ]
    ]
   },
@@ -29704,6 +29756,40 @@
     [
      "Experiment .290 · 217958ba",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/tree/217958baa9307ab966ab46e06bf1a64d30eba4bc/avereth-engine"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-477",
+   "titel": "Standardanimationen und Abschluss der ersten UI-Phase",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (persönliche Sichtprobe und Abschlussauftrag IV Plus)",
+   "gueltig": "gilt",
+   "grund": "Arcane Wave mit Bodenentladung, Cleave mit fallendem Bogen, Deflect mit Anheben, Razor Cut quer vor der Brust, Piercing Thrust tief angesetzt. Long Lunge mit gebuchter Annäherung als Sprungausfall, sonst weiter Ausfall. Allgemeines Ausweichen als Abtauchen. Sonst jeweils erste IV-Variante. Alle Alternativen und blauen Barriereschimmer erhalten. Bestehende Regeln, persönliche Optik und sichtbare Zustandsgrenzen bewahren. Nach der technischen Gegenprüfung entscheidet der Nutzer über die Freigabe. Weitere UI-Pflege nach Bedarf. Arcane Eruption bleibt eine Namensidee.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "15.12.2026 für das Bühnenexperiment",
+   "reaktivierung": "",
+   "siehe": [
+    "UI-31",
+    "UI-18",
+    "UI-24",
+    "KAMPF-22",
+    "ENT-475",
+    "ENT-476"
+   ],
+   "belege": [
+    [
+     "Persönliche Sichtprobe und Auswahl",
+     "recherche/AVERETH_UI_EXPERIMENT_IV/USERFEEDBACK_ABNAHME.md"
+    ],
+    [
+     "IV Plus · Abschlussbericht",
+     "recherche/AVERETH_UI_EXPERIMENT_IV/ABSCHLUSS.md"
+    ],
+    [
+     "Experiment .290 · 9e570721",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/tree/9e570721aabceacf93bc7629e9032a10c7e60193/avereth-engine"
     ]
    ]
   }

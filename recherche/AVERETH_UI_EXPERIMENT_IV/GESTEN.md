@@ -1,5 +1,7 @@
 # Avereth IV · Gesten im Vergleich
 
+Die Bilder zeigen Studien aus Runde IV. Die [aktuellen Standards](GALERIE.md) kannst du direkt im Prüfstand mit den anderen Varianten vergleichen.
+
 Die [Tafel zum Ausfallschritt](gesten/lunge.jpg) zeigt den größten Unterschied. In III stand der Rogue beim Stich fast so hoch wie beim normalen Angriff. In IV sinkt er zuerst tief auf das hintere Bein. Die vordere Fußspitze hebt sich, der hintere Fuß drückt den Körper vor, das vordere Bein fängt ihn ab. Erst dann zieht der Rogue die Hand zurück und richtet sich wieder auf.
 
 ![Long Lunge im Vergleich mit den drei neuen Bewegungsabläufen](gesten/lunge.jpg)

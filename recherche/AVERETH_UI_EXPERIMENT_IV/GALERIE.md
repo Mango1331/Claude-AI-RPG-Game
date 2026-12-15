@@ -4,6 +4,35 @@
 
 ![A und B im Baukasten mit Eissplitter und ursprünglicher Lanze](bilder/Atelier.jpg)
 
+## Persönliche Standards im Abschlussstand
+
+Bei jeder neuen Szenenwahl ist die gewählte Variante aktiv. Für einen direkten Vergleich drückst du **A merken** und wechselst zum Beispiel bei Arcane Wave auf **Druckfront**. Links siehst du die Bodenentladung, rechts die Alternative. Die elf bisherigen Filme und die älteren Bildtafeln dokumentieren die Entwicklung vor der Auswahl.
+
+| Gruppe | Szene | Beim Öffnen aktiv |
+|---|---|---|
+| Mage | Arcane Wave, auch „zwei Bänder“ | Bodenentladung |
+| Warrior | Cleave | Fallender Bogen |
+| Warrior | Deflect | Anheben |
+| Rogue | Razor Cut | Quer vor der Brust |
+| Rogue | Piercing Thrust | Tief angesetzt |
+| Rogue | Long Lunge | Sprungausfall nach der gebuchten Annäherung |
+| Rogue | Long Lunge · bereits nah | Weiter Ausfall am bestehenden Standort |
+| Aktionen | Ausweichen | Abtauchen |
+
+Für alle anderen Fähigkeiten gilt die erste IV-Variante. Die Knöpfe bleiben in der gewohnten Reihenfolge. Die persönliche Auswahl betrifft die jeweilige Fähigkeit. Auch die blauen Lichtspuren der Barriere sind unter **Aktionen → Barriere absorbiert** zu sehen.
+
+![Links die gewählte Bodenentladung, rechts die Druckfront am selben Zielband](bilder/Abnahme/Varianten.jpg)
+
+## Ausrüstung
+
+Die acht neuen Proben zeigen den Warrior mit Dolch und Schild, mit leeren Händen und mit Stab sowie den Rogue mit Bogen und mit der frei benannten Keule. Vergleiche dann **Savant · Schwert**, **Savant · Reise** und **Savant · Handel**. Bei gleicher Kleidung und Frisur wechselt die Haltung. Am Ladentisch bleiben die Hände frei. Die Beispiele stammen aus Testzuständen. Die Gegenstände kannst du in der eigentlichen Kampagne wechseln.
+
+![Robe, leichte und schwere Rüstung, leere Rüstungsplätze und Schild bei den drei Grundklassen](bilder/Ausruestung.jpg)
+
+Auch in der isolierten ST-Probe blieb der entwickelte Mage mit Schwert, Schild und grüner Rüstung wiedererkennbar. Die folgenden Bilder stammen aus drei getrennten Spielständen mit demselben eingespielten Testprofil.
+
+[Reise](bilder/Abnahme/during11.jpg) · [Kampf](bilder/Abnahme/during15.jpg) · [Nach dem Kampf und Reload](bilder/Abnahme/reload15.jpg) · [Handel](bilder/Abnahme/during75.jpg)
+
 ## Figuren
 
 Wähle die Gruppe **Figuren** oder öffne den [Direkteinstieg](pruefstand/index.html#figuren). „III neben IV“ stellt dem Warrior im Helm die neue Figur mit offenem Gesicht gegenüber. Die letzten drei Szenen zeigen den Mage in Elfenbein auf dem Kampffeld, beim Reisen und beim Verkauf. Die III-Seite behält die frühere Darstellung. Die [Auswahl in ST](FIGUREN.md) und der [Film](filme/Figuren.mp4) zeigen, wie du die Farben festlegst.
@@ -29,7 +58,7 @@ Der Knopf **Baukasten** öffnet die Schichten eines Geschosses. Bei anderen pass
 
 ## Die Quellen auseinanderhalten
 
-Die 86 Szenen sind wiederholbare Darstellungsproben. User33 und User32 bezeichnen projizierte Züge aus den archivierten Spielen. Labor s05, s08 und s10 sind vorhandene Szenarien. „Engineprobe“ bezeichnet neu aufgelöste Aktionen unter den gültigen Regeln. Die zusätzlichen Betragsproben sind rein grafisch. „Letzte Reserven“ ist der Titel der Aufnahme User33 M45. Nach der Welle stehen Alaric noch 48 MP zur Verfügung. Der Gegenangriff senkt seine HP von 31 auf 11 von 110.
+Die 94 Szenen sind wiederholbare Darstellungsproben. User33 und User32 bezeichnen projizierte Züge aus den archivierten Spielen. Labor s05, s08 und s10 sind vorhandene Szenarien. „Engineprobe“ bezeichnet neu aufgelöste Aktionen unter den gültigen Regeln. Die zusätzlichen Betragsproben sind rein grafisch. „Letzte Reserven“ ist der Titel der Aufnahme User33 M45. Nach der Welle stehen Alaric noch 48 MP zur Verfügung. Der Gegenangriff senkt seine HP von 31 auf 11 von 110.
 
 Die fünf durchgehenden Kampffilme im [Archiv](index.html) zeigen SillyTavern mit der ursprünglichen Antwort aus der jeweiligen Spielaufzeichnung. Kurze Vergleichsfilme sind separat bezeichnet. Im interaktiven Prüfstand sind Wartephasen verkürzt. Die Abstände zwischen Tastenwahl, Erzählung und Weltabgleich eines echten Modellanbieters lassen sich daran nicht messen.
 

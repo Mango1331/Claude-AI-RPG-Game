@@ -165,7 +165,7 @@ function project([id,title,label,s,messages]){
     return {id,title,label,pc,avatar,attributes,skills,pack,worn,thin,offers,log,values:combat(sh),effective:effectiveStats(sh,c),
         training:learning.skills.map(x=>x.id),slots:passiveSlots(c)};
 }
-export const data={rules:pick(c.rules,['derived','passive_design','stats','proficiency']),
+export const data={rules:{...pick(c.rules,['derived','passive_design','stats']),proficiency:{levels:c.rules.proficiency.levels}},
     ranks:{bands:c.rules.ranks.bands.slice(0,2)},states:rows.map(project)};
 const stress=data.states.find(a=>a.id==='labor');
 assert.equal(stress.pack.filter(i=>i.sample&&i.on).length,80);

@@ -591,3 +591,30 @@ dialog:has(.starBody){width:min(907px,96%);background:linear-gradient(100deg,#02
     .axis{font-size:9px}
     .aster .art{--size:30px!important}
 }
+.score{color:var(--mint);white-space:nowrap;font-size:11px}
+.list .score{padding-right:7px}
+.tiles .item:has(.score){flex-wrap:wrap}
+.tiles .itemName{flex:1}
+.tiles .score{flex-basis:100%}
+.attrName,.itemName,.impact span{min-width:0;overflow-wrap:anywhere}
+.attr .step,.attr strong{flex-shrink:0}
+@media(min-width:736px) and (max-width:999px){
+    .field .attr>svg{display:none}
+    .field .attr{font-size:12px}
+    .attrs .attrName{font:12px Inter}
+    .attrs .step{width:26px}
+}
+@media(max-width:735px){
+    .journal .stage .skillItem{font:12px Inter}
+    .grid .score{font-size:10px}
+    .journal .stage .library .find{padding-inline:3px}
+}
+@media(max-width:385px){
+    .filters.minor select{font-size:10px}
+    .slots{gap:7px}
+    .values span{font-size:10px}
+    .journal .stage .skillItem{font-size:11px}
+}
+dialog .impact{overflow-wrap:anywhere}
+dialog .links{grid-template-columns:1fr}
+.mirror .avs-rig{max-width:100%}

@@ -169,7 +169,7 @@ function character(){
     const tags=Object.values(thin.passives||{});
     const upgrades=thin.evolution?`<div class="feature">${badge({name:'Arcane Ward'},38)}
         <span>${escape(thin.evolution.name)}<small>Klassenmerkmal · MATK +8 · Arkane MP-Kosten −8 %</small></span></div>`:'';
-    return `<div class="growth">${heading('Eigenschaften',pc.freePoints?`<span class="pill">${icon('xp',14)} ${left} / ${pc.freePoints} frei</span>`:'')}
+    return `<div class="growth">${heading('Eigenschaften',pc.freePoints?`<span class="pill" aria-live="polite">${icon('xp',14)} ${left} / ${pc.freePoints} frei</span>`:'')}
         <div class="attrs">${rows}</div>
         ${pc.freePoints?`<div class="row assign">${action('clearPoints',icon('reset',15)+' Zurück','link',disable(!spent()))}<small>${spent()?'Entwurf · keine Auffüllung':'Mit + einen Punkt erproben'}</small>${action('assign','Entwurf prüfen '+icon('arrow',15),'gold',disable(!spent()))}</div>`:''}</div>
         <div class="battle">${heading('Kampfwerte',action('zodiac',icon('star',15)+' Sternbild','link')+action('value:matk','Herkunft '+icon('help',15),'link'))}
@@ -191,7 +191,7 @@ const trail=s=>`<div class="trail">${[1,2,3,4,5].map(i=>`<span class="${i<=s.pro
 function skillDetail(s,full=false){
     const val=power(s,state.values,state.effective);
     const prof=rules.proficiency.levels[s.prof];
-    const powerUp=Math.round((prof.power-1)*100),costDown=Math.round((1-prof.cost)*100);
+    const powerUp=Math.round((prof.power-1)*100);
     return `<section class="skillDetail">
         <div class="cardTop">${badge(s,full?64:50)}
         <div>${sig(`${s.example?'Test · ':''}${origin(s)} · ${s.rank} · C${s.complexity||1}`)}
@@ -210,9 +210,12 @@ function skillDetail(s,full=false){
           <p>${state.training.includes(s.id)?'Im Spiel als Trainingsziel verfügbar. ':''}PP hängen vom qualifizierenden Einsatz ab. P5 allein verspricht keine Evolution.</p>`:''}
         </section>`;
 }
-function library(){
-    const available=state.skills.filter(s=>(!skillKind||group(s)===skillKind||skillKind==='Organisch'&&s.dynamic)&&
+function visibleSkills(){
+    return state.skills.filter(s=>(!skillKind||group(s)===skillKind||skillKind==='Organisch'&&s.dynamic)&&
         [s.name,origin(s),...s.tags,...s.aspects||[]].join(' ').toLowerCase().includes(skillSearch.toLowerCase()));
+    }
+function library(){
+    const available=visibleSkills();
     const menu=available.map(s=>action('skill:'+state.skills.indexOf(s),`${badge(s,42)}<span>${escape(s.name)}<small>${price(s)} · P${s.prof}${s.example?' · Test':''}</small></span>`,
         'skillItem',pressed(s===known))).join('');
     return `<div class="library">${heading('Künste',action('zodiac',icon('star',15)+' Sternbild','outline'))}
@@ -224,6 +227,7 @@ function library(){
 function skills(){
     return `${design!==1?library():''}<div class="examine">
     ${design===1?heading('Studienblatt',action('pin',icon('swap')+(pin?'Lösen':'Vergleichen'),'outline',pressed(!!pin))):''}
+    ${!visibleSkills().length?'<small>Letzte Auswahl vor der Suche</small>':''}
     ${skillDetail(known,design===1&&!pin)}
     <div class="row actions skillActions">${action('trace','Wirkung & Verlauf '+icon('arrow',15),'link')}
       ${action('pin',icon('swap')+(pin?'Lösen':'Vergleichen'),'outline',pressed(!!pin))}</div>
@@ -248,8 +252,9 @@ function matches(){
     return set;
 }
 const itemInfo=x=>[slotText[x.slot]||x.category,grade(x)].filter(Boolean).join(' · ');
+const resultLabel=x=>x.on&&['atk','matk'].includes(sort)?sort.toUpperCase()+' '+x.on.values[sort]:'';
 function inspectItem(){
-    if(!pick)return '<div class="empty">Kein Gegenstand ausgewählt.</div>';
+    if(!pick)return `<div class="empty">${slot&&!state.worn.some(w=>w.slot===slot)?slotText[slot]+' · Platz leer.':'Kein Gegenstand ausgewählt.'}</div>`;
     const worn=state.worn.includes(pick),other=state.worn.find(w=>w.slot===pick.slot);
     const change=worn?pick.off:pick.on;
     const desc=`<div class="cardTop">${part(pick,52)}<div>${sig((worn?'Getragen · ':'')+itemInfo(pick))}
@@ -261,7 +266,7 @@ function inspectItem(){
     return `<div class="inspect">
         ${desc}
         <p class="swapline">${tagline?tagline+'　·　':''}${worn?'Ablegeprobe':other?'Ersetzt '+escape(other.name):'Freier Platz'}</p>
-        <div class="deltas">${['atk','matk','def','mdef'].map(k=>`<div class="${before[k]!==after[k]?'different':''}"><small>${vals[k]}</small>
+        <div class="deltas" aria-live="polite">${['atk','matk','def','mdef'].map(k=>`<div class="${before[k]!==after[k]?'different':''}"><small>${vals[k]}</small>
             <b>${before[k]} → ${after[k]}</b>${delta(before[k],after[k])}</div>`).join('')}</div>
         <div class="row actions">${action('wear',icon('swap',16)+(asWorn?(worn?'Ohne zeigen':'Anprobe'):'Original'),'outline',pressed(!asWorn))}
         ${action('check',worn?'Ablegen prüfen':'Wechsel prüfen','gold')}</div>
@@ -290,13 +295,14 @@ function bag(){
         <div class="items scroll ${mode}" data-scroll="items">
         ${items.map(x=>action('item:'+state.pack.indexOf(x),`${part(x,mode==='list'?32:45)}
           <span class="itemName">${escape(x.name)}<small>${itemInfo(x)}</small></span>
+          ${resultLabel(x)?'<b class="score">'+resultLabel(x)+'</b>':''}
           ${x.units>1?'<b class="qty">×'+x.units+'</b>':''}<small class="grade">${x.rank||''}</small>`,'item',
           hint(x.name+' · '+itemInfo(x)+' · '+x.units)+' '+pressed(pick===x))).join('')||empty('bagReset')}</div>
         </div><div class="inspection">${inspectItem()}</div>`;
 }
 function journal(){
     const choices=state.offers.map(x=>{
-        if(x.kind==='class')return `<div class="decision">${sig('Eine Klasse wählen oder vertagen')}
+        if(x.kind==='class')return `<div class="decision">${sig('Angebot · eine Klasse oder Aufschub')}
             ${x.options.map(o=>`<p>${escape(o.text)}</p>`).join('')}</div>`;
         return `<div class="decision">${sig('Evolution angeboten')}<p>${escape(x.name)} · ${escape(x.text)}</p></div>`;
     }).join('');
@@ -401,7 +407,7 @@ function booksHelp(){
     modal('Drei Blicke auf Alaric',`<p>Wechsle oben den Entwurf. Spielstand, freie Eingabe, Auswahl und Punkteentwurf bleiben beim Blättern bestehen. Ein neuer Stand setzt die Probe zurück.</p>
     <p><b>Sternensaal</b> · Am Körper auf die Rüstung klicken. Ein anderes Stück anprobieren und beide Silhouetten vergleichen.</p>
     <p><b>Reisebuch</b> · Der Werdegang verbindet frühere Ereignisse mit den heutigen Techniken. Unter „Vor der Wahl“ liegen zwei echte Angebote vor.</p>
-    <p><b>Feldlager</b> · Die Leiste unter der Bühne startet eine Technik mit einem Klick. Die Lichtmarke ist ein Übungsziel. Reichweite und tatsächliche Regeln stehen bei der Karte.</p>
+    <p><b>Feldlager</b> · Die Leiste unter der Bühne startet eine Technik mit einem Klick oder den Tasten 1–9 außerhalb des Textfelds. Die Lichtmarke ist ein Übungsziel. Reichweite und tatsächliche Regeln stehen bei der Karte.</p>
     <p>Die Silberfrisur ist eine Kostümprobe. „Volles Gepäck“ ergänzt Mastery um erfundene Beispiele. User33 und Mastery sind zwei getrennte Aufzeichnungen. M zählt Nachrichten ab dem ersten Eintrag nach dem Chatkopf.</p>
     <p>Alles bleibt in diesem Fenster. Keine Speicherung, keine Modellverbindung und keine Bestätigung von Spielzügen. Die Berechnung zeigt die Auswirkungen von Attributen oder eines einzelnen Kleidungswechsels getrennt. Escape schließt die Detailansicht.</p>
     ${action('close','Weiter','gold')}`,'Designstudie · offline');
@@ -423,7 +429,13 @@ function click(e){
         case 'help':return booksHelp();
         case 'design':design=+v;bagView='';keep=false;break;
         case 'tab':tab=+v;keep=false;break;
-        case 'motion':paused=!paused;pause(paused);break;
+        case 'motion':{
+            paused=!paused; pause(paused); $lab.classList.toggle('paused',paused);
+            button.innerHTML=icon(paused?'play':'pause');
+            button.title=paused?'Animation einschalten':'Animation anhalten';
+            button.setAttribute('aria-label',button.title);
+            return;
+        }
         case 'play':paused=false;break;
         case 'reset':load(state.id);tab=0;bagView='';break;
         case 'time':load(v);keep=false;break;
@@ -470,7 +482,7 @@ $lab.addEventListener('change',e=>{
     const f=e.target.dataset.select,v=e.target.value;
     if(!f)return;
     if(f==='state'){load(v);draw(false);return}
-    if(f==='kind')skillKind=v;
+    if(f==='kind'){skillKind=v;known=visibleSkills()[0]||known}
     if(f==='category'){category=v;slot=source=''}
     if(f==='slot')slot=v;
     if(f==='rank')rank=v;
@@ -485,7 +497,7 @@ $lab.addEventListener('input',e=>{
     if(e.target.id==='draft'){draft=e.target.value;return}
     if(e.isComposing||!e.target.dataset.search)return;
     if(e.target.dataset.search==='bag'){query=e.target.value;pickFromFilter()}
-    else skillSearch=e.target.value;
+    else {skillSearch=e.target.value;known=visibleSkills()[0]||known}
     draw(true);$('.scroll')?.scrollTo(0,0);
 });
 window.addEventListener('pagehide',stop);

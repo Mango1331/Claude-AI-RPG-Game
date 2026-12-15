@@ -1,0 +1,19 @@
+{
+  "sha256": "e864d15e5e4422a69ff6808f8d4183e8533722a98d25e681e48d51278c0adf9e",
+  "browser": "156.0.8078.79",
+  "examples": 7,
+  "forms": 109,
+  "layouts": 98,
+  "skills": 32,
+  "checks": [
+    "Punkte, Herkunft, Passive, Sternbild, Vergleich und Beleg",
+    "Rüstung ablegen, Anprobe, Rückkehr, Suche, Rang, Qualität, Sortierung und freier Text",
+    "Fund, Aufstieg, offene und angenommene Klasse, Archivwechsel ohne Übernahme",
+    "Alle Start- und Archivfiguren, Anlege- und Ablegeproben, Aufruf aller Techniken",
+    "Tasten im Feldlager, Textfokus, Bewegung und Pause",
+    "Reduzierte Bewegung beim Start",
+    "Keine fremden Anfragen, Browserfehler oder horizontalen Überläufe der geprüften Bereiche"
+  ],
+  "errors": [],
+  "external": []
+}

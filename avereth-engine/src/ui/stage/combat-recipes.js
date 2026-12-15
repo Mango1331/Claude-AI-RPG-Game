@@ -87,6 +87,8 @@ function physical(weapon, fallback) {
         case 'spear': return 'thrust';
         case 'knife': return 'cut';
         case 'sword': return 'slash';
+        case 'staff': return 'thrust';
+        case 'focus': return 'heavy';
         case 'unarmed': return 'fist';
         default: return fallback;
     }
@@ -102,7 +104,7 @@ function design(e,actor) {
     if (Object.hasOwn(fixed,e.skill)) {
         const base = fixed[e.skill];
         if (['weapon.strike','warrior.basic_attack','rogue.basic_attack'].includes(e.skill))
-            return [physical(actor?.weapon,base),'fixed'];
+            return [actor?.kind==='pc' && actor.weapon===''?'fist':physical(actor?.weapon,base),'fixed'];
         return [base,'fixed'];
     }
     // The two catalogue discharges have no Skill ID. Match only their

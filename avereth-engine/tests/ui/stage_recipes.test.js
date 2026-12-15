@@ -71,7 +71,7 @@ test('B4 | every active class action has its own gesture, clock and real receipt
 });
 
 test('B4 | all ruleset weapon attacks and visible prop variations resolve explicitly',()=>{
-    const families={bow:'bow',melee:'slash',heavy_melee:'heavy',precision:'cut',focus:'strike'};
+    const families={bow:'bow',melee:'slash',heavy_melee:'heavy',precision:'cut',focus:'thrust'};
     const props={bow:'bow',melee:'sword',heavy_melee:'axe',precision:'knife',focus:'staff'};
     for (const [family,fx] of Object.entries(families)) {
         const equipment={weapon:{slot:'weapon',family}};

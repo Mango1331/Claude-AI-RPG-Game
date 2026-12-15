@@ -97,7 +97,7 @@ export function installStage({context,composer,enabled,projection,content,record
         const api={state,content:content(),chat,revision,blocked,motion,battle,pace,notify,open,close,composer,update:schedule,hub,action,
             look,lookFor:closet.read,
             begin:(text,cls,dress)=>request(()=>closet.submit(cls,dress,()=>composer.sendSystem(text))),
-            art:f=>f.kind==='pc' ? rig({...f,role,look,weapon:''}) : art(portrait(state,chat,f,content())),
+            art:f=>f.kind==='pc' ? rig(portrait(state,chat,{...f,role,look,stowed:true},content())) : art(portrait(state,chat,f,content())),
             registration:id=>modules.guild?.registration?.(api,id),
             command:text=>request(()=>composer.sendSystem(text)),
             go:(key,quiet=scene.querySelector('.avs-doors .avs-sneak input')?.checked ?? !!composer.selected()?.selection?.stealth)=>action('travelKey',key,quiet),

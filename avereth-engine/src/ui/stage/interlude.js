@@ -1,4 +1,5 @@
 import { esc } from '../view/components.js';
+import { portrait } from './portraits.js';
 import { art } from './figures.js';
 import { rig, playRig } from './rig.js';
 import { tradeScene } from './interlude-model.js';
@@ -29,7 +30,8 @@ export function wares(goods) {
 
 function stall(scene, api) {
     const { sale, shop, change, goods } = scene;
-    const figure = rig({ kind:'pc', look:api.look, role:api.state?.entities?.pc?.sheet?.class || api.hero?.role, weapon:'' });
+    const client={...api.hero,id:'pc',kind:'pc',look:api.look,stowed:true};
+    const figure=rig(portrait(api.state || {},api.chat,client,api.content));
     return `<div class="avi-stall ${sale ? 'avi-sale' : 'avi-buy'}" aria-hidden="true">
         <div class="avi-counter">
             <div class="avi-client">${figure}</div>

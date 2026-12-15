@@ -1,4 +1,4 @@
-import { weaponOf } from '../../derived.js';
+import { itemOf, weaponOf } from '../../derived.js';
 import { hash32 } from '../../util.js';
 import { visibleHere, knownRole } from '../model/visibility.js';
 
@@ -43,21 +43,56 @@ function deskCostume(chat, id, first) {
 // descriptive prose (which can cover several creatures at once) are projected.
 export function propType(name) {
     const words=String(name || '').replace(/_/g,' ');
-    return /\b(?:dagger|knife|dirk|messer|dolch)\b/i.test(words)?'knife':
-        /\b(?:spear|pike|lance|speer|javelin)\b/i.test(words)?'spear':
+    return /\b(?:dagger|knife|dirk|stiletto|messer|dolch|kurzdolch)\b/i.test(words)?'knife':
+        /\b(?:spear|pike|lance|speer|javelin|pitchfork|lanze|hellebarde)\b/i.test(words)?'spear':
         /\b(?:(?:battle|war|wood|hand|great)?axe?|hatchet|axt)\b/i.test(words)?'axe':
-        /\b(?:club|mace|\w*hammer|cudgel|keule)\b/i.test(words)?'club':
-        /\b(?:(?:long|short)?bow|bogen)\b/i.test(words)?'bow':
-        /\b(?:\w*sword|blade|sabre|saber|rapier|schwert)\b/i.test(words)?'sword':
-        /\b(?:\w*staff|wand|rod|stab)\b/i.test(words)?'staff':
+        /\b(?:club|mace|maul|flail|streitkolben|\w*hammer|cudgel|keule)\b/i.test(words)?'club':
+        /\b(?:(?:long|short)?bow|(?:kurz|lang|jagd)?bogen)\b/i.test(words)?'bow':
+        /\b(?:\w*sword|blade|sabre|saber|rapier|machete|(?:lang|kurz)?schwert)\b/i.test(words)?'sword':
+        /\b(?:\w*staff|wand|rod|(?:zauber|wander)?stab)\b/i.test(words)?'staff':
         /\b(?:focus|fetish|orb)\b/i.test(words)?'focus':'';
+}
+
+// The class and equipment remain on the sheet after evolution. A public
+// display name can refine a known family, never replace it with another.
+function weaponForm(w){
+    if(!w)return '';
+    const named=propType(w.name);
+    switch(w.family ?? w.profile?.family){
+        case 'unarmed':return '';
+        case 'bow':return 'bow';
+        case 'precision':return named==='sword'?'sword':'knife';
+        case 'heavy_melee':return named==='axe'?'axe':'club';
+        case 'melee':return ['knife','axe','spear','club','sword'].includes(named)?named:'sword';
+        case 'focus':return named==='staff'?'staff':'focus';
+        default:return named || propType(w.family);
+    }
+}
+function armorForm(piece){
+    if(!piece)return 'cloth';
+    const base=piece.family || piece.profile?.base || piece.base;
+    const words=String(piece.name || '').replace(/_/g,' ');
+    if(base==='heavy_armor')return 'heavy';
+    if(/\b(?:robes?|gewand|kutte|talar)\b/i.test(words))return 'robe';
+    if(base==='light_armor')return 'light';
+    return /\b(?:heavy|plate|chainmail|hauberk|brigandine|cuirass|breastplate|scale mail|kettenhemd|plattenrüstung)\b/i.test(words)?'heavy':'light';
+}
+function costumeOf(sheet,content){
+    const worn=sheet.equipment || {};
+    const armor=itemOf(worn.armor,content);
+    const shield=[worn.offhand,worn.shield].some(ref=>{
+        const item=itemOf(ref,content);
+        return item && (item.family==='shield' || item.slot==='shield' || item.profile?.base==='shield' ||
+            item.base==='shield' || (!item.family && /\b(shield|buckler|schild)\b/i.test(item.name)));
+    });
+    return {archetype:sheet.class,weapon:weaponForm(weaponOf(sheet,content)),armor:armorForm(armor),shield};
 }
 
 export function portrait(s, chat, f, content) {
     const e = s.entities?.[f.id];
-    if (f.id === 'pc' && content?.items) {
-        const held = weaponOf(e?.sheet,content);
-        return {...f, weapon:propType(held?.name) || propType(held?.family)};
+    if (f.id === 'pc' && e?.sheet) {
+        const extra=content?.items ? costumeOf(e.sheet,content) : {archetype:e.sheet.class};
+        return {...f,...extra};
     }
     if (!e || f.kind === 'pc' || !visibleHere(s, f.id)) return f;
     const role = knownRole(s, f.id);

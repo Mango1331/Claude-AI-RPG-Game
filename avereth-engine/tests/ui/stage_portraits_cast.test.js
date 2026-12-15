@@ -78,7 +78,7 @@ test('Hero equipment accepts actual catalogue and inline items without disclosin
     const frame=()=>portrait({entities:{pc:{sheet:{equipment}}}},[],actor,{items});
     assert.equal(frame().weapon,'staff');
     equipment.weapon={slot:'weapon',name:'Longbow of ZZ'};
-    assert.deepEqual(frame(),{...actor,weapon:'bow'});
+    assert.deepEqual(frame(),{...actor,archetype:undefined,weapon:'bow',armor:'cloth',shield:false});
     equipment.weapon=null;
     assert.equal(frame().weapon,'');
 });

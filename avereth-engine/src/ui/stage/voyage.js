@@ -53,7 +53,7 @@ export function playVoyage(host,api) {
     const dungeon=['corridor','gate','exit','stairs'].includes(plan.mode);
     const gate=['entry','leave','gate','exit'].includes(plan.mode) || plan.indoors;
     const role=api.state?.entities?.pc?.sheet?.class;
-    const actor=portrait(api.state,api.chat,{id:'pc',kind:'pc',role},api.content);
+    const actor=portrait(api.state,api.chat,{...api.hero,id:'pc',kind:'pc',role:role || api.hero?.role},api.content);
     root.className='avv-journey';
     root.dataset.mode=plan.mode;
     root.dataset.motion=motion || 'full';

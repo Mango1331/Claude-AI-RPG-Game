@@ -31,7 +31,13 @@ export function rigType({archetype,role,kind,label,species}={}) {
 export function rig(f) {
     const type=rigType(f),weapon=equipment(type,f.weapon);
     const paint=f.kind==='pc'?paintLook(type,f.look):null;
-    return drawActor(type,poses(type,'rest',weapon)[0],weapon,creatures.has(type),paint);
+    if(paint){
+        const initial={warrior:'heavy',rogue:'light',mage:'robe'}[type];
+        paint.armorForm=['heavy','light','robe','cloth'].includes(f.armor)?f.armor:initial;
+        paint.stowed=f.stowed===true;
+        if(f.shield===true)paint.shield=paint.stowed || ['bow','spear','staff','focus'].includes(weapon)?'back':'hand';
+    }
+    return drawActor(type,poses(type,'rest',paint?.stowed?'':weapon)[0],weapon,creatures.has(type),paint);
 }
 
 const round=v=>Math.round(v*100)/100;
@@ -164,7 +170,7 @@ export function playRig(el,action,duration=1000,recipe={},start) {
     if(action==='fall')action='death';
     if((action==='attack'||action==='run')&&recipe.pose)action=recipe.pose;
     if(action==='rest')return [];
-    const type=svg.dataset.rig,weapon=equipment(type,svg.dataset.weapon);
+    const type=svg.dataset.rig,weapon=svg.dataset.stowed?'':equipment(type,svg.dataset.weapon);
     const loop=action==='idle'||!!recipe.loop&&['walk','run','sneak'].includes(action);
     const samples=poses(type,action,weapon,recipe);
     const options={duration,iterations:loop?Infinity:1,fill:action==='death'?'forwards':'none'};

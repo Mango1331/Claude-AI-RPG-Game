@@ -1,4 +1,5 @@
 // Stage campaign CLI. Only the explicit live mode can read an API key.
+import {paths,fixture,checkPath} from './campaign_paths.mjs';
 import fs from 'node:fs';
 import {randomUUID} from 'node:crypto';
 import {engine} from './campaign_engine.mjs';
@@ -6,13 +7,13 @@ import {burrowTurn} from '../burrow.mjs';
 import {desktop} from './desktop.mjs';
 import {startStub} from './stub_provider.mjs';
 import {toJsonLines} from '../../extract_adapter.mjs';
-import {players,playerRequest,observe,perform,composerIds} from './stage_player.mjs';
+import {players,playerRequest,observe,perform,withComposerIds,validateNavigation,openBook} from './stage_player.mjs';
 import {Tape,gateway,hash,limits} from './campaign_calls.mjs';
 import {commit,versions,delta,project,fold,compare,append,read,audit} from './campaign_trace.mjs';
 
 const script=['Mage','Mage wählen','Flame Lance','Arcane Wave','Auswahl senden',
     {text:'I look toward the city.'},'Letzte Antwort in SillyTavern neu generieren',
-    {text:'#item'},'Atlas','Ortsbuch & Reisen','Buch schließen','Inventar','Zur Spielbühne','Aufträge'];
+    {text:'#item'},'Atlas','Ortsbuch & Reisen',{button:'Buch schließen',thenOpen:'Inventar'},'Zur Spielbühne','Aufträge'];
 const burrow=burrowTurn((command)=>({commands:[{seq:1,...command}]}));
 const battle=[...script.slice(0,5),{text:burrow.player},'Kampf','Flame Lance','Barkscorpion A','Aktion senden'];
 async function rehearsal(moves) {
@@ -21,6 +22,16 @@ async function rehearsal(moves) {
         if (role==='player') {
             const screen=JSON.parse(messages.at(-1).content).screen;
             const next=moves[move++];
+            if (next.button) {
+                const {button, near, ...fields}=next;
+                const matches=screen.controls.filter(x=>!x.disabled && x.label.split('\n')[0]===button &&
+                    (!near || x.near?.includes(near)));
+                if (matches.length!==1) {
+                    console.error('missing or ambiguous rehearsal control',button);
+                    throw Error('rehearsal control');
+                }
+                return JSON.stringify({key:matches[0].key,...fields});
+            }
             if (typeof next==='object') return JSON.stringify(next);
             const c=screen.controls.find(x=>!x.disabled && x.label.split('\n')[0]===next)
                 || screen.controls.find(x=>!x.disabled && x.label.includes(next));
@@ -29,6 +40,13 @@ async function rehearsal(moves) {
                 throw Error('missing rehearsal control '+next);
             }
             return JSON.stringify({key:c.key});
+        }
+        if (moves===paths.party && role==='narrator') return 'Alaric and Sera reach the streets of Alderwatch.';
+        if (moves===paths.payout && role==='narrator') return 'Alaric reaches the Guild hall in Alderwatch.';
+        if (moves===paths.atelier || moves===paths.study) {
+            if (role==='narrator' && moves===paths.study) return 'Alaric spends an hour studying the Primer of Ward.';
+            if (role==='narrator') return 'Alaric spends an hour practicing Arcane Wave.';
+            if (role==='extract') return JSON.stringify({type:'answer',step:'1',minutes:60,done:true});
         }
         if (moves===battle) {
             if (role==='plan') return JSON.stringify(burrow.plan);
@@ -105,7 +123,7 @@ async function play(d,browser,ctx) {
         {mode:0o600,flag:'wx',flush:true});
     if (output) append(output,head,key,seen);
     let previous=hash(head);
-    const memory=[];
+    const memory=[], issued=new Set();
     for (let i=0;i<ctx.count;i++) {
         const stepId=id+'/'+(i+1), expected=recording?.steps[i];
         ctx.step=i+1;
@@ -118,8 +136,7 @@ async function play(d,browser,ctx) {
         if (ctx.verbose) console.error('step',i+1);
         tape.begin(stepId,expected?.calls);
         const snapshot=await observe(d.page);
-        const ids=await composerIds(d.page,expected?.actionIds);
-        let decision,action;
+        let decision,action,actionIds;
         try {
             const reply=await tape.answer(playerRequest(person,snapshot.view,memory.slice(-6)),'player');
             try { decision=JSON.parse(reply.text); } catch { throw Error('invalid player decision'); }
@@ -130,26 +147,46 @@ async function play(d,browser,ctx) {
             compare('campaign identity',identity,await d.identity());
             compare('stale revision',chat,project(await d.chat()));
             if (ctx.stop) throw Error('interrupted before action');
-            action=decision.stop ? {kind:'stop'} : await perform(d.page,snapshot,decision);
+            validateNavigation(snapshot.view,decision);
+            actionIds=await withComposerIds(d.page,expected?.actionIds,async()=>{
+                action=decision.stop ? {kind:'stop'} : await perform(d.page,snapshot,decision);
+                await settled(d,tape);
+                if (decision.thenOpen) {
+                    compare('navigation identity',identity,await d.identity());
+                    compare('navigation revision',chat,await saved(d));
+                    if (ctx.stop || tape.calls.length!==1) throw Error('interrupted book switch');
+                    action.next=await openBook(d.page,decision.thenOpen);
+                    await settled(d,tape);
+                }
+            });
         } finally { await snapshot.handle.dispose(); }
-        await settled(d,tape);
         compare('campaign identity',identity,await d.identity());
-        const actionIds=await ids.evaluate(finish=>finish());
-        await ids.dispose();
         const after=await saved(d);
         const patch=delta(chat,after);
         const inputs=patch.tail.flatMap((m,n)=>m.is_user?[patch.from+n]:[]);
+        for (const id of actionIds) {
+            if (issued.has(id)) throw Error('repeated composer UUID');
+            issued.add(id);
+        }
+        for (const index of inputs) {
+            const input=after[index].extra.avereth_action_input;
+            if (input && index>=chat.length && !actionIds.includes(input.id))
+                throw Error('untracked typed input');
+        }
         if (action.kind==='text' && (inputs.length!==1 || after[inputs[0]].mes!==action.text)) throw Error('unconfirmed text input');
         const result=await observe(d.page);
         const view=result.view;
         await result.handle.dispose();
         const calls=tape.end();
+        if (action.next && (calls.length!==1 || actionIds.length || hash(chat)!==hash(after)))
+            throw Error('non-local book switch');
         const step={type:'step',id:stepId,previous,decision,action,actionIds,inputs,local:calls.length===1,
             calls,patch,revision:hash(after),state:fold(after),saved:true,
             visible:{panel:view.panel,latest:view.chat.at(-1),composer:view.composer,dialog:view.dialog}};
         if (campaign.demo && decision.text==='#item' && !/SYSTEM \/\/ BAG[\s\S]*50 gold/.test(view.chat.at(-1)))
             throw Error('missing visible bag and balance');
-        if (campaign.demo && action.label==='Aktion senden') verifyAttack(step);
+        if (campaign.demo && !campaign.path && action.label==='Aktion senden') verifyAttack(step);
+        if (campaign.path) checkPath(campaign.path,i,step,chat,after);
         if (expected) for (const k of Object.keys(step)) compare(stepId+' '+k,expected[k],step[k]);
         if (expected?.newBudget) step.newBudget=expected.newBudget;
         if (ctx.resume && i===recording.steps.length) step.newBudget=tape.config;
@@ -159,7 +196,7 @@ async function play(d,browser,ctx) {
         }
         chat=after;
         previous=hash(step);
-        memory.push({move:action.label || action.text,note:String(decision.note||'').slice(0,320)});
+        memory.push({move:action.next?.label || action.label || action.text,note:String(decision.note||'').slice(0,320)});
         if (decision.stop) {
             if (i+1<(recording?.steps.length||0)) throw Error('decisions after stop');
             break;
@@ -179,8 +216,8 @@ async function run() {
     const [mode,file,configFile,...rest]=process.argv.slice(2);
     const key=['live','resume'].includes(mode) && process.env.OPENROUTER_API_KEY;
     delete process.env.OPENROUTER_API_KEY; // also keep it out of sandbox child processes
-    if (!['demo','battle','replay','verify','engine','live','resume'].includes(mode) || !file || rest.length ||
-        (['live','resume'].includes(mode)!==!!configFile)) throw Error('usage: campaign demo|battle|replay|verify|engine FILE or live|resume NEW_FILE CONFIG');
+    if (![...Object.keys(paths),'demo','battle','replay','verify','engine','live','resume'].includes(mode) || !file || rest.length ||
+        (['live','resume'].includes(mode)!==!!configFile)) throw Error('usage: campaign study|trade|atelier|party|guild|payout|demo|battle|replay|verify|engine FILE or live|resume NEW_FILE CONFIG');
     const resume=mode==='resume',paid=resume || mode==='live';
     const cfg=paid ? JSON.parse(fs.readFileSync(configFile,'utf8')) : {};
     const recording=resume ? read(cfg.prefix) : ['replay','verify','engine'].includes(mode) ? read(file) : null;
@@ -197,8 +234,16 @@ async function run() {
     if (resume && (campaign.demo || campaign.person!==cfg.person || campaign.seed!==cfg.seed || campaign.city!==cfg.city ||
         fs.existsSync(cfg.prefix+'.pending') || cfg.steps<=recording.steps.length || recording.steps.at(-1)?.decision.stop))
         throw Error('prefix not eligible for continuation');
-    const moves=mode==='battle'?battle:script;
-    const stub=['demo','battle'].includes(mode)?await rehearsal(moves):null;
+    if (Object.hasOwn(paths,mode)) campaign.path=mode;
+    if (campaign.path && (!campaign.demo || !Object.hasOwn(paths,campaign.path))) throw Error('invalid rehearsal');
+    const opening=campaign.path ? await fixture(campaign.path) : null;
+    if (opening && !recording) {
+        campaign.seed=opening[0].extra.avereth.events.find(e=>e.t==='campaign.started').d.seed;
+        campaign.city=['trade','study'].includes(campaign.path)?'Ashbridge':'Alderwatch';
+    }
+    const moves=campaign.path?paths[campaign.path]:mode==='battle'?battle:script;
+    const rehearsing=Object.hasOwn(paths,mode) || ['demo','battle'].includes(mode);
+    const stub=rehearsing ? await rehearsal(moves) : null;
     const tape=new Tape({stub,config:paid?limits(cfg):null,liveKey:resume?null:key,
         beforeDispatch:pending=>fs.writeFileSync(output+'.pending',JSON.stringify({pending,totals:tape.totals}),{mode:0o600,flush:true})});
     const ctx={tape,key,campaign,recording,output,resume,verbose:process.env.AVERETH_VERBOSE==='1',
@@ -210,7 +255,7 @@ async function run() {
     let api;
     try {
         api=await gateway(tape);
-        await desktop(api.url,campaign,(driver,browser)=>play(driver,browser,ctx));
+        await desktop(api.url,campaign,(driver,browser)=>play(driver,browser,ctx),opening);
 
         return output ? audit(read(output)) : report;
     } catch (e) {

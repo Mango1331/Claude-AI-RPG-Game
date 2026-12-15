@@ -24,7 +24,7 @@ function profile(url) {
     };
 }
 
-export async function desktop(url, campaign, play) {
+export async function desktop(url, campaign, play, fixture) {
     if (!/^http:\/\/127\.0\.0\.1:\d+\/[a-f0-9-]+\/v1$/.test(url)) throw Error('local gateway required');
     const {st,root} = assertSandbox(process.env.AVERETH_ST_DIR);
     const git = (...args) => execFileSync('git',args,{cwd:st, encoding:'utf8'}).trim();
@@ -44,7 +44,7 @@ export async function desktop(url, campaign, play) {
         if (!conn.connected || conn.source !== 'custom' || conn.stream) throw Error('unexpected provider connection');
         await driver.openCard(setup.card,{chatName:'Avereth '+campaign.id});
         const content = await loadContentPack(async name=>JSON.parse(fs.readFileSync(path.join(ENGINE,'content',name),'utf8')));
-        await driver.installFixture(pairedOpening(await driver.chat(),content,campaign.seed,campaign.city));
+        await driver.installFixture(fixture || pairedOpening(await driver.chat(),content,campaign.seed,campaign.city));
         if ((await driver.identity()).route[2] !== url) throw Error('incorrect sandbox route');
         return await play(driver,br.version);
     } finally {

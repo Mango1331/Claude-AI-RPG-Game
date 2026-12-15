@@ -1,7 +1,7 @@
-import {rig,playRig} from './rig.js';
+import {rig,playRig,rigStart} from './rig.js';
 import {portrait} from './portraits.js';
 import {paintTrail} from './voyage-art.js';
-import {voyageResult} from './voyage-plan.js';
+import {voyageResult,pulseStop} from './voyage-plan.js';
 import {compass,doors} from './voyage-door.js';
 export {voyagePlan,voyageResult} from './voyage-plan.js';
 
@@ -141,7 +141,21 @@ export function playVoyage(host,api) {
         if(reduced){done();return;}
         const fade=(el,start,dur)=>el.animate([{opacity:1},{opacity:0}],
             {delay:start/pace,duration:dur/pace,fill:'forwards',easing:'ease-in-out'});
-        if(gate && success){
+        if(pulseStop(plan,after,result)){
+            // Come to a standstill from the current stride. Nothing in this
+            // signal predicts a particular danger, meeting or follow-up.
+            const start=rigStart(joints);
+            for(const a of joints)a.cancel();
+            joints=playRig(hero,'nod',1380/pace,{},start);
+            root.classList.add('avv-stop');
+            root.style.setProperty('--avv-beat',1000/pace+'ms');
+            caption.textContent='PULSE';
+            target.textContent='Reise unterbrochen';
+            status.textContent=result.location;
+            sfx?.('encounter',{gain:.56,key:'pulse-stop'});
+            fade(root,1860,580);
+            later(2440,done);
+        }else if(gate && success){
             const panels=root.querySelectorAll('.avv-door > div');
             for(const [i,panel] of panels.entries()){
                 const sign=i===0?-1:1;

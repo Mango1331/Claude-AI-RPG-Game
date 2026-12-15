@@ -46,8 +46,14 @@ export function voyagePlan(api,selection) {
     const to=typeof o.to==='string' ? placeClass(s,content,o.to) : null;
     const mode=route(o,from,to,s);
     const descent=o.to?.new==='down' || s.places[o.to]?.level>s.places[from.place]?.level;
+    // Older road rolls (e.g. s05) predate the halt flag. Retain only whether
+    // the same travel step actually set off towards this declared place.
+    const roll=events.findLast(e=>e.t==='pulse.rolled')?.d;
+    const legacyLeg=roll?.v===1 && roll.exposure==='travel' && typeof o.to==='string' &&
+        events.some(e=>e.t==='intent.set' && e.d.intent?.status==='active' && e.d.intent.place===o.to);
     return {
         mode, from:from.place, root:from.dungeon?.root,
+        legacyLeg, otherExposure:!!roll?.exposure && roll.exposure!=='travel',
         to:typeof o.to==='string'?o.to:null, destination:o.label || '',
         indoors:to?.frame==='inside', gate:!!o.gate,
         quiet:!!selection?.stealth || c?.manner?.kind==='stealth', descent,
@@ -61,8 +67,17 @@ export function voyageResult(plan,{state,events=[]}={}) {
     const at=state?.scene?.at;
     const moved=!!at && at!==plan.from && events.some(e=>e.t==='scene.moved' && e.d?.at===at);
     const pulse=events.findLast(e=>e.t==='pulse.outcome')?.d;
-    const halt=pulse?.halt===true || events.some(e=>e.t==='pulse.rolled' && e.d?.halt===true);
+    const halt=(pulse || events.findLast(e=>e.t==='pulse.rolled')?.d)?.halt===true;
     const reached=plan.mode==='gate' ? state?.places?.[at]?.parent===plan.root : !plan.to || at===plan.to;
-    const status=halt || (moved && !reached) ? 'halt' : moved ? 'moved' : 'still';
+    const arrived=moved && reached && (plan.to || plan.mode==='gate');
+    const status=!arrived && (halt || (moved && !reached)) ? 'halt' : moved ? 'moved' : 'still';
     return {status,pulse:!!pulse?.open,location:state?.places?.[at]?.name || ''};
+}
+
+// An open event may simply pass by. A different endpoint can also be the
+// result of a trap. Only the confirmed outcome can trigger the PULSE signal.
+export function pulseStop(plan,after,result=voyageResult(plan,after)) {
+    if(result.status!=='halt' || !result.pulse || plan.otherExposure)return false;
+    const outcome=after.events.findLast(e=>e.t==='pulse.outcome').d;
+    return outcome.halt===true || (outcome.halt==null && !!plan.legacyLeg);
 }

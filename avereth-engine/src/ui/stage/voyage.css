@@ -73,3 +73,39 @@
     .avv-journey footer {bottom:2cqh}
     .avv-journey .avv-skip {padding:4px 8px}
 }
+
+/* The compass opens a weathered red pennant above the halted traveller. */
+.avv-stop header {
+    top:20cqh; max-width:98%; box-sizing:border-box;
+    background:linear-gradient(90deg,transparent,#3b1320ee 9%,#6a2224f7 38%,#301424f7 90%,transparent);
+    padding:1.75cqh 8cqw;
+    animation:avv-stop calc(.68 * var(--avv-beat)) cubic-bezier(.16,.76,.4,1) both;
+}
+.avv-stop header strong { font-size:clamp(17px,3.8cqw,38px); }
+.avv-stop header small { color:#ffd887; letter-spacing:.37em; }
+.avv-stop .avv-compass {
+    position:relative; height:min(13cqw,14cqh);
+    animation:avv-needle calc(1.34 * var(--avv-beat)) ease-in-out both;
+}
+.avv-stop .avv-hero::before,.avv-stop .avv-hero::after {
+    content:''; position:absolute; width:100%; height:24%; bottom:-10%;
+    border:2px solid #fff4bb; border-radius:50%;
+    box-shadow:0 0 14px #f6a238,inset 0 0 12px #fb7435;
+    animation:avv-wave calc(1.21 * var(--avv-beat)) ease-out both;
+}
+.avv-stop .avv-hero::after { animation-delay:calc(.26 * var(--avv-beat)); }
+@keyframes avv-stop {
+    from { opacity:0; transform:translateY(-28%); clip-path:inset(0 50%); }
+    55% { opacity:1; transform:translateY(4%); clip-path:inset(0); }
+}
+@keyframes avv-needle {
+    from { transform:rotate(-60deg); }
+    31% { transform:rotate(21deg); filter:drop-shadow(0 0 10px #fcb350); }
+    47% { transform:rotate(-9deg); }
+    66% { transform:rotate(3deg); }
+}
+@keyframes avv-wave {
+    from { opacity:0; transform:scale(.3); }
+    23% { opacity:1; }
+    to { opacity:0; transform:scale(2.4); }
+}

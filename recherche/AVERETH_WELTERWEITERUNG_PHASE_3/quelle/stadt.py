@@ -287,8 +287,10 @@ def make(mode):
         if b.author and tag=='extra':continue
         if early and tag!='start':continue
         if mode=='spaet' and n in ('6','7','11','12','13','14','15','16'):continue
+        orig=n
+        if not b.author and tag!='extra':n=str(len(entries)+1)
         entries.append((n,name,detail,k))
-        X,Y=x,b.y(y)-(0 if b.plan or n in ('1','4','15','16','C','A','B') else 21)
+        X,Y=x,b.y(y)-(0 if b.plan or orig in ('1','4','15','16','C','A','B') else 21)
         if n=='1':
             a+=wire([(X,Y-10),(X,Y-41)],INK,4)+wire([(X,Y-10),(X,Y-41)],LIGHT,2)
             Y-=47

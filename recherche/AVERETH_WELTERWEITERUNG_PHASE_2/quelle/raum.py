@@ -57,7 +57,7 @@ def district_cells(country,regions):
             normal=np.array([-diff[1],diff[0]])/length
             def bulge(t):
                 x,y=p+diff*t
-                return min(1,length*t/20,length*(1-t)/20)*(2.6*math.sin(.141*x+.11*y)+1.55*math.sin(.31*y-.38*x)+.7*math.sin(1.13*x+1.23*y))
+                return min(1,length*t/20,length*(1-t)/20,max(0,y/50))*(2.6*math.sin(.141*x+.11*y)+1.55*math.sin(.31*y-.38*x)+.7*math.sin(1.13*x+1.23*y))
             edges[a,b]=[p+t*diff+bulge(t)*normal for t in np.linspace(0,1,2+int(min(length,1500)/2.3))]
         return edges[a,b]
     for j,(i,p) in enumerate(seeds):

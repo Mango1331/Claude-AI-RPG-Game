@@ -1,0 +1,48 @@
+489 311 pine 2|Antler Reach|Rentiere und Luchse|Die letzten Hirten vor dem Wald teilen Salz für die Herden. Im leeren Trog stehen im Mai schon die Winterzeichen.
+547 278 hill 1|Nail Head|Sturmvögel|Schiffszimmerer ziehen Nägel aus Treibholz. Einer nach dem anderen trägt den Namen desselben längst zerbrochenen Boots.
+631 222 cliff 3|Whale Roads|Robben und Eisbären|Die Küste bleibt am warmen Strom offen. Wale ziehen neuerdings mit Narben von einem unbekannten Riff vorbei.
+657 291 snow 2|Wool Skyline|Schneeziegen|Jedes Jahr werden Leinen zwischen den Schneestangen gespannt. Die Herden finden ohne sie einen älteren Weg.
+755 186 cliff 1|Split Fjord|Eistaucher|Die beiden Fjordufer tauschen Pflegekinder aus. Bei der Heimkehr erkennt eines seine Bucht unter dem Eis wieder.
+757 259 snow 4|White Furnace|Frostwürmer|Schwarzer Staub auf dem Firn verrät warme Löcher. In den jüngsten liegen frische Blumengebinde.
+866 170 fen 1|Harp Shore|Moorschneehühner|Sehnenmacher hören an den Eisrissen die richtige Spannung. Das letzte tiefe Summen lässt keine Saite heil.
+903 236 snow 4|Rimewall|Eisgreife|Die Rücken tragen Schmelzwasser in mehrere Länder. Schwalbenschwänze aus blauem Eis markieren eine wandernde Wasserscheide.
+935 126 cliff 1|Narwhal Crown|Narwale|Fjordboote vermieten sich an Sternkundige. Bei Tag sieht man dieselben Lichter tief im Wasser.
+1014 161 pine 3|Candle Bight|Schneefüchse|An einem warmen Hang wächst das kostbarste Harz der Küste. Von selbst brennt es nur in tiefster Nacht.
+1042 227 snow 4|Milk Glacier|Eiswürmer|Helle Schmelze trägt den Geruch von Weiden. Im neuen Gletschertor sitzen uralte Zaunpfähle.
+1155 203 cliff 3|Drift Horn|Klippenadler|Treibgut wird für seine Finder in den Wind gehängt. Am Strand bleibt jedes zehnte Stück liegen.
+1150 261 heath 2|Steam Neck|Wollnashörner|Über warmen Quellen wachsen Flechten in Ringen. Die Gäste aus dem Dominion fragen nur nach der kältesten Stelle.
+@Orte
+486 314 V|Tine
+556 281 V|Nail Bay
+640 212 C|Sounding
+657 281 V|High Wool
+760 185 V|Twinboats
+784 247 V|Grey Hole
+861 169 V|Gutstring
+931 140 V|Skyhook
+1009 160 C|Wick Sound
+1065 214 V|Fence End
+1165 189 V|Windrack
+1139 251 V|Lichen Ring
+598 235 D|Nail Crypt
+727 238 D|Ash Below
+879 232 D|The Ninth Note
+1029 229 D|Frozen Fold
+806 168 R|Beacon Cradle
+965 109 R|Day Lantern
+1180 175 R|Tenth Mast
+514 318 F|The Last Pines
+694 209 F|Whale Fir
+821 217 H|Blue Scar
+939 227 H|Forked Ice
+996 185 F|Candle Copse
+1108 226 H|Woolly Shelf
+714 278 H|Cold Line
+@Wege
+T Sommerwolle|High Antler|Tine|Nail Bay|High Wool|Glass Pass
+T Walstraße|Nail Bay|Sounding|High Wool|Grey Hole|841,252|Snowbell
+W Fjordhang|Sounding|694,208|Twinboats|Grey Hole
+W Saitenpfad|Twinboats|Gutstring|Skyhook|977,152|Wick Sound
+W Schneegrat|Snowbell|900,231|983,238|Fence End
+W Harzsteig|Wick Sound|1004,198|Fence End|1100,223|Windrack
+W Dampfweg|Windrack|1134,222|Lichen Ring|1140,266|Hissing Gate

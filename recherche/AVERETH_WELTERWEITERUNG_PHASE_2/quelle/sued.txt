@@ -1,0 +1,54 @@
+621 914 hill 1|Wool Gate|Schafstelzen und Füchse|Hier wechselt Wolle gegen feines Garn. Die Scherer singen für jede Herde eine Strophe, die auch als Quittung gilt.
+717 870 plain 1|Hurdle Sky|Wildpferde|Die Pferde bekommen ihre Schattenplätze zugelost. Das beste Los liegt unter einem entwurzelten Baum.
+822 864 heath 2|Fair Rise|Kornweihen|Der Markt steht oberhalb der Flutmarke. Das Recht auf einen Stand wird an die nächste Familie weitergereicht.
+604 988 cliff 4|Lime Sails|Klippenmöwen|Die Kalköfen brennen mit Strandgras. Ihre weißen Rauchfahnen geben den Salzschiffen die Höhe der Küste an.
+693 947 fen 4|Brine Beds|Salzkröten|Sole fließt durch Schilffilter. Plötzlich wächst ein süßer Saum aus Kresse zwischen den Becken.
+766 964 plain 1|Saltgrass Downs|Steppenkatzen|Die Herden folgen einem schmalen Band frischer Halme. Es führt sie mitten durch eine bestellte Ackerflur.
+854 928 plain 2|Free Measures|Scheunenotter|Die Speicher leihen einander Platz für schlechtes Korn. Aus einer verlorenen Ernte wird heimlich Saatgut.
+919 924 fen 3|Fork Marsh|Schlammgeister|Zwei Dörfer öffnen abwechselnd ihre Fluttore. Ungewöhnlich früh bringt das Wasser Erlenholz und Eis zugleich.
+966 967 fen 3|East Fans|Riesenkrabben|Aus Muschelschalen werden Dämme. Bohrende Krabben folgen einer verschütteten Mündung landeinwärts.
+623 1042 sand 4|Fleece Beach|Strandläufer|Wolle wird vor dem Verschiffen im Regen gespült. Eine Ballenmarke deutet auf eine Weide unter Wasser.
+692 1070 sand 4|White Heel|Glasquallen|Die Salzgärten verteilen Sonne und Wind in flachen Kammern. Nach der Tagundnachtgleiche wirft eine Kammer Schatten.
+815 1024 hill 2|Sandlark Cape|Singlerchen|Fährleute lagern Briefe in trockenen Kalkhöhlen. Die ältesten warten seit zwei Generationen auf ein Schiff.
+1039 1031 sand 3|Oyster Hook|Riffschlangen|Die Bänke werden nach der ersten Ernte wieder besät. Fremde Taucher bringen verschlossene Austern mit eingeritzten Namen zurück.
+@Orte
+617 929 V|Shear Song
+700 885 V|Shade Lot
+821 864 C|Highfair
+599 973 V|White Smoke
+699 948 V|Saltcress
+763 968 C|Grasswake
+849 927 C|Measure End
+903 927 V|Twin Sills
+965 965 V|Shellbank
+618 1049 C|Fleeceport
+686 1082 V|White Room
+804 1021 C|Letterhaven
+1041 1039 V|Seedboat
+637 1003 D|Foam Kilns
+740 910 D|The Grass Below
+837 983 D|Lost Post
+942 955 D|Thirteenth Gate
+689 1112 D|Salt Mirror
+654 920 R|Old Shears
+781 864 R|Shade Court
+867 962 R|Last Toll
+1025 1008 R|Drowned Choir
+686 907 F|Shepherd Oaks
+833 903 F|Grainshade
+775 1019 F|Wind Bent
+954 927 F|Shell Willow
+738 1018 H|Foal Sands
+604 943 H|Grass Ovens
+879 899 H|Alder Drift
+999 991 H|Crab Ribs
+@Wege
+T Wollmarkt|Wool Steps|Shear Song|Shade Lot|Highfair|884,888|Low Sill
+T Speicherweg|Highfair|Measure End|Twin Sills|Shellbank|Sedge Gate
+T Salzzug|Fleeceport|White Smoke|Shear Song|Saltcress|Grasswake|Measure End
+T Postweg|Grasswake|Letterhaven
+W Pferdepfad|Shade Lot|Saltcress
+W Deichkrone|Low Sill|Twin Sills
+W Muschelweg|Shellbank|1002,997|Seedboat
+W Sonnenpfad|Saltcress|685,1023|705,1050|White Room
+W Kalkhöhen|Letterhaven|756,1057|White Room

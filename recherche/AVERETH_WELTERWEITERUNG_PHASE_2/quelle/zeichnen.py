@@ -163,7 +163,7 @@ class Sheet:
         labels=[];water='';roads=''
         for id,way in RIVERS.items():
             cut=way.Intersection(self.land)
-            if cut.Length()<.01:continue
+            if not any(g.Length()>=.01 for g in parts(cut,'LINESTRING')):continue
             w=GEOM['rivers'][id][0]*.44+.4
             d=patha(way.GetPoints())
             water+=draw(d,'none','#145676',w+.42)+draw(d,'none','#429dab',w*.61)

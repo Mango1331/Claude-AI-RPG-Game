@@ -12262,14 +12262,14 @@
    "id": "UI-I1",
    "domaene": "UI",
    "titel": "Schematische Welt- und Reisekarte",
-   "status": "nicht umgesetzt",
+   "status": "umgesetzt",
    "entscheidung": {
-    "stand": "vorgeschlagen",
-    "durch": "Nutzer (Ideenvorrat 30.11.)",
-    "hinweis": "Erweiterungsidee, kein Implementierungsauftrag"
+    "stand": "beschlossen",
+    "durch": "Nutzer (15.12.2026)",
+    "hinweis": "ENT-486 und ENT-488 bestätigen die Übernahme der Bühne mit Handel und die Integration des Gesamtatlas auf A0."
    },
-   "besitzstand": "",
-   "rest": "Weltkarte bekannter Orte und Verbindungen",
+   "besitzstand": "Bekannte Orte, Verbindungen und beobachtete Wege im Ortsbuch. Auf A0 ab .292 zusätzlich geografischer Atlas mit Kartenpfad, Filter, Standort, Auftragsmarkern und bekannten Eskortenstrecken.",
+   "rest": "",
    "bedingung": "",
    "leitplanke": "keine erfundene Geometrie, keine unbekannten Orte",
    "einwaende": [],
@@ -12280,7 +12280,8 @@
     "UI-06",
     "UI-31",
     "ENT-473",
-    "WELT-33"
+    "WELT-33",
+    "ENT-488"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -12326,10 +12327,14 @@
     [
      "Bühne IV · Reise und Handel",
      "recherche/AVERETH_UI_EXPERIMENT_IV/REISE_UND_HANDEL.md"
+    ],
+    [
+     "Gesamtatlas auf A0 · .292",
+     "recherche/AVERETH_ATLAS/UEBERNAHME.md"
     ]
    ],
    "nutzen": "Bekannte Siedlungen, Orte und tatsächlich bekannte Verbindungen außerhalb von Dungeons; bessere Orientierung und Reiseentwürfe, keine erfundene Geometrie oder Offenlegung unbekannter Orte.",
-   "beobachtung": "Forschung I: schematische Kartenentwürfe als Autorenartefakt; im Spiel nur Projektion aus Spielerwissen. User24 (.283): Vorschlag des Spielers, im Reise-HUD zuerst übergeordnete Ziele zu zeigen und von dort wie im Dungeon eine Ortsansicht mit den jeweils bekannten Unterorten zu öffnen. Ziel ist mehr Platz bei vielen bekannten Wegen. Keine Umsetzungsentscheidung. UI-Experiment II (.290, 4b246b8f) · Welt, Reich, Umland, Stadt und Dungeon mit drei Darstellungen, stabilen Ankern beim Anhängen und gemessenem Zoomfix. Die Verknüpfung der vorherigen Station verändert keine Ortseltern. Bühne III (.290, b27ca6c6) · U33-15/16. Klarere Spielkarte und direkte Hierarchie stehen im Versuch bereit. Die feste Geografie bleibt offen. Bühne IV (.290, b5a52d87) · P34-04. PULSE-Band bei bestätigtem Zwischenhalt. Ankunft nach offenem Ereignis hat Vorrang."
+   "beobachtung": "Forschung I: schematische Kartenentwürfe als Autorenartefakt; im Spiel nur Projektion aus Spielerwissen. User24 (.283): Vorschlag des Spielers, im Reise-HUD zuerst übergeordnete Ziele zu zeigen und von dort wie im Dungeon eine Ortsansicht mit den jeweils bekannten Unterorten zu öffnen. Ziel ist mehr Platz bei vielen bekannten Wegen. Keine Umsetzungsentscheidung. UI-Experiment II (.290, 4b246b8f) · Welt, Reich, Umland, Stadt und Dungeon mit drei Darstellungen, stabilen Ankern beim Anhängen und gemessenem Zoomfix. Die Verknüpfung der vorherigen Station verändert keine Ortseltern. Bühne III (.290, b27ca6c6) · U33-15/16. Klarere Spielkarte und direkte Hierarchie stehen im Versuch bereit. Die feste Geografie bleibt offen. Bühne IV (.290, b5a52d87) · P34-04. PULSE-Band bei bestätigtem Zwischenhalt. Ankunft nach offenem Ereignis hat Vorrang. Die Freigabe umfasst Orientierung und die vorhandene Reiseoberfläche. Ein eigener Wegplaner bleibt zurückgestellt."
   },
   {
    "id": "UI-I2",
@@ -16176,15 +16181,15 @@
    "id": "UI-31",
    "domaene": "UI",
    "titel": "Bühne als Hauptoberfläche für Avereth in SillyTavern",
-   "status": "nicht umgesetzt",
+   "status": "teilweise",
    "entscheidung": {
     "stand": "beschlossen",
-    "durch": "Nutzer (14.12.2026)",
-    "hinweis": "Die Gestaltungsrichtung gilt für das UI-Experiment. Über die reguläre Übernahme entscheidet der Nutzer gesondert."
+    "durch": "Nutzer (15.12.2026)",
+    "hinweis": "ENT-486 und ENT-488 bestätigen die Übernahme der Bühne mit Handel und die Integration des Gesamtatlas auf A0."
    },
-   "besitzstand": "",
-   "rest": "Regulärer Stand .290 mit bisherigem HUD. Die Bühne wird auf experiment/290-ui-stage erprobt. Übernahme und endgültige Ablösung alter HUDs bleiben offen.",
-   "beobachtung": "Erster integrierter Experimentstand dfcc537a auf Basis von .290 (bc4de733). Die konkreten Grafiken, Anordnungen und Varianten sind Versuchsergebnisse. Die sechs verbindlichen Antworten aus den persönlichen Bedienproben stehen in ENT-465 bis ENT-470. User32 erprobte die erste Bühne. Runde II auf 4b246b8f ergänzt drei Kampfvarianten, Atlas, Figuren, Ausrüstung, Beute und unverbindliche Entwürfe. ENT-471 und ENT-472 ergänzen die Nutzerentscheidungen. Das Experiment liegt außerhalb der regulären Linie. Die persönliche Spielprobe von Runde II liegt als User33 vor. Bühne III (.290, b27ca6c6) · User33 wurde an 654 Ereignissen gegengeprüft. Runde III verbindet 34 Kulissen, neue Figuren, 46 Effekte, einen gemeinsamen Übergang, alle 21 Startaktionen und eine lokale Galerie. Die drei Entscheidungen dieser Runde gelten für den Versuch. Die reguläre Übernahme bleibt offen. Bühne IV (.290, b5a52d87) · P34-01 bis 08 anhand der Aufnahmen nachgeprüft. Gemeinsame Hand- und Schulterführung, sichtbare Nahkontakte, je drei Warrior- und Rogue-Bewegungen, drei Wellen, 43 Formen im lokalen Baukasten. Durchgehende Zielwahl und Rückkehr in ST, Schimmer bei bestätigtem Eigenschutz, unterscheidbare Reise- und Handelsfolgen. Die Auswahl der gestalterischen Varianten bleibt vorläufig. IV Plus (217958ba) · P34-09 nach Abschluss von IV. Die drei Klassen behalten ihre Optik in der Szene, beim Zielen, im Kampf, auf Reisen und am Ladentisch. Acht Kostümproben im Atelier. IV Plus (9e570721) · Persönliche Standards pro Fähigkeit. Die Galerie hat 94 Proben mit weiterhin wählbaren Alternativen. Ausrüstungsformen, Wahrnehmung und Figurenkontinuität ergänzt. Gegenprüfung und persönliche Freigabe offen. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Drei interaktive Ansichten mit der persönlichen IV-Plus-Figur. Codex empfiehlt eine gemeinsame Charakteransicht mit Anprobe, einer Buchseite für Details und Zugriff auf Künste von der Bühne. Heldenatelier · Chronikprobe vom 15.12.2026 ohne Produktänderung. Persönliche Sichtung der konsolidierten Oberfläche mit Bühne, Sternensaal für Charakter und Gepäck sowie Reisebuch für Künste und Chronik ausstehend.",
+   "besitzstand": "Spielbühne IV Plus mit Handel ab .291 auf A0 (ENT-486), ergänzt um den Gesamtatlas ab .292 (ENT-488).",
+   "rest": "Endgültige Ablösung früherer HUDs bleibt offen.",
+   "beobachtung": "Erster integrierter Experimentstand dfcc537a auf Basis von .290 (bc4de733). Die konkreten Grafiken, Anordnungen und Varianten sind Versuchsergebnisse. Die sechs verbindlichen Antworten aus den persönlichen Bedienproben stehen in ENT-465 bis ENT-470. User32 erprobte die erste Bühne. Runde II auf 4b246b8f ergänzt drei Kampfvarianten, Atlas, Figuren, Ausrüstung, Beute und unverbindliche Entwürfe. ENT-471 und ENT-472 ergänzen die Nutzerentscheidungen. Das Experiment liegt außerhalb der regulären Linie. Die persönliche Spielprobe von Runde II liegt als User33 vor. Bühne III (.290, b27ca6c6) · User33 wurde an 654 Ereignissen gegengeprüft. Runde III verbindet 34 Kulissen, neue Figuren, 46 Effekte, einen gemeinsamen Übergang, alle 21 Startaktionen und eine lokale Galerie. Die drei Entscheidungen dieser Runde gelten für den Versuch. Die reguläre Übernahme bleibt offen. Bühne IV (.290, b5a52d87) · P34-01 bis 08 anhand der Aufnahmen nachgeprüft. Gemeinsame Hand- und Schulterführung, sichtbare Nahkontakte, je drei Warrior- und Rogue-Bewegungen, drei Wellen, 43 Formen im lokalen Baukasten. Durchgehende Zielwahl und Rückkehr in ST, Schimmer bei bestätigtem Eigenschutz, unterscheidbare Reise- und Handelsfolgen. Die Auswahl der gestalterischen Varianten bleibt vorläufig. IV Plus (217958ba) · P34-09 nach Abschluss von IV. Die drei Klassen behalten ihre Optik in der Szene, beim Zielen, im Kampf, auf Reisen und am Ladentisch. Acht Kostümproben im Atelier. IV Plus (9e570721) · Persönliche Standards pro Fähigkeit. Die Galerie hat 94 Proben mit weiterhin wählbaren Alternativen. Ausrüstungsformen, Wahrnehmung und Figurenkontinuität ergänzt. Gegenprüfung und persönliche Freigabe offen. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Drei interaktive Ansichten mit der persönlichen IV-Plus-Figur. Codex empfiehlt eine gemeinsame Charakteransicht mit Anprobe, einer Buchseite für Details und Zugriff auf Künste von der Bühne. Heldenatelier · Chronikprobe vom 15.12.2026 ohne Produktänderung. Persönliche Sichtung der konsolidierten Oberfläche mit Bühne, Sternensaal für Charakter und Gepäck sowie Reisebuch für Künste und Chronik ausstehend. Übernahme der Bühne mit Handel auf A0 am 15.12.2026 bestätigt.",
    "bedingung": "Nachweis der Funktionsabdeckung, unabhängiger Gegenreview und persönlicher Usertest vor der Entscheidung über eine Übernahme.",
    "leitplanke": "Die Bühne ersetzt die Festlegung auf ausschließlich Layout A aus MP-D1. Ein zweites vollständiges Foliant-Layout entfällt. Manuell geöffnete Bücher und alternative Leseansichten bleiben möglich. ST verwaltet den Verlauf und die Speicherung. Die Umschaltung bleibt reversibel. Alte Nachrichten-HUDs erst nach belegter Abdeckung im Experiment ausblenden und gespeicherte Inhalte erhalten.",
    "einwaende": [],
@@ -16211,7 +16216,8 @@
     "ENT-475",
     "WELT-33",
     "ENT-476",
-    "ENT-477"
+    "ENT-477",
+    "ENT-488"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -16360,6 +16366,14 @@
     [
      "Heldenatelier · Konsolidierung und Chronik",
      "recherche/AVERETH_WERKSTATT_CHARAKTER/SAGA.md"
+    ],
+    [
+     "Gesamtatlas auf A0 · .292",
+     "recherche/AVERETH_ATLAS/UEBERNAHME.md"
+    ],
+    [
+     "Handel und Spielbühne IV Plus auf A0",
+     "recherche/AVERETH_HANDEL_291/UEBERNAHME.md"
     ]
    ]
   },
@@ -16367,15 +16381,15 @@
    "id": "WELT-33",
    "domaene": "WELT",
    "titel": "Vorgezeichneter Kontinent Avereth mit Reichen, festen Vierteln und vertrauten Geschäften",
-   "status": "nicht umgesetzt",
+   "status": "teilweise",
    "entscheidung": {
-    "stand": "gewünscht",
-    "durch": "Nutzer (User33, Feedback Z49 und Auftrag III A6)",
-    "hinweis": "ENT-478 bestimmt die Ebenen, ENT-479 die Geografie. ENT-480 bestätigt beide Kontinentansichten. Der spätere Ansichtswechsel und die Ausstattung der Städte sind noch nicht im Produkt umgesetzt. ENT-482 nimmt die sieben Kartenpaare der Ebene 2 an. ENT-483 ergänzt die Leitlinien für den Atlas und lokale Abenteuer."
+    "stand": "beschlossen",
+    "durch": "Nutzer (15.12.2026)",
+    "hinweis": "ENT-486 und ENT-488 bestätigen die Übernahme der Bühne mit Handel und die Integration des Gesamtatlas auf A0."
    },
-   "besitzstand": "",
-   "rest": "Gesamtatlas persönlich sichten. Technische Anbindung erst nach optischer und funktionaler Abnahme gesondert beauftragen. Umfang und tatsächliches Spielangebot gesondert klären.",
-   "beobachtung": "Der hierarchische Atlas der dritten Bühne zeigt bereits bekannte Orte. Häuser und Landformen darin sind Illustrationen. Die Forschung 3B vergleicht Vorbereitungstiefen in sieben Gebieten, eine Rückkehr nach Jahren, erworbene Fährten und eine freiwillige Textvorlage für bekannte Ziele. Kein Reiseauslöser und keine Übernahme ins Produkt. Die Studie 3C ergänzt den Kartentisch um 94 regional angepasste Grundrisse, feste Anlaufstellen für alle 107 Siedlungen und sieben Übersichten der Wildnis. Mehrere Dienste können eine Adresse teilen. Die genaue Ausgestaltung ist offen. Der eigenständige Kartentisch verbindet vier Ebenen und demonstriert die Standort- und Auftragsanzeige mit Beispielen.",
+   "besitzstand": "Gesamtatlas .292 mit beiden Ansichten, sieben Landesblättern, 98 Landschaften, 392 Teilgebieten, 107 Siedlungen, 132 Vierteln und 578 vorbereiteten Anlaufstellen. Sichtbare Adressen, Entdeckungen, Standort und Ziele hängen von der jeweiligen Kampagne ab.",
+   "rest": "Die Karte allein erschließt keine Geschäfte. Die tatsächliche spielerische Ausstattung der vorbereiteten Adressen und die Verringerung wiederholter Suchen bleiben gesondert zu prüfen.",
+   "beobachtung": "Der hierarchische Atlas der dritten Bühne zeigt bereits bekannte Orte. Häuser und Landformen darin sind Illustrationen. Die Forschung 3B vergleicht Vorbereitungstiefen in sieben Gebieten, eine Rückkehr nach Jahren, erworbene Fährten und eine freiwillige Textvorlage für bekannte Ziele. Kein Reiseauslöser und keine Übernahme ins Produkt. Die Studie 3C ergänzt den Kartentisch um 94 regional angepasste Grundrisse, feste Anlaufstellen für alle 107 Siedlungen und sieben Übersichten der Wildnis. Mehrere Dienste können eine Adresse teilen. Die genaue Ausgestaltung ist offen. Der eigenständige Kartentisch verbindet vier Ebenen und demonstriert die Standort- und Auftragsanzeige mit Beispielen. Der Kartentisch bleibt als historische Entwurfsprobe erhalten. Im Produkt ohne Beispielstände. Beobachten, wie viele lokale Adressen sich eindeutig zuordnen lassen und wie flüssig große Karten in der persönlichen ST-Installation laufen.",
    "bedingung": "",
    "leitplanke": "Keine neuen Ziele oder Handelsangebote allein aus einer Kartenzeichnung ableiten.",
    "einwaende": [],
@@ -16395,7 +16409,8 @@
     "ENT-483",
     "UI-I2",
     "ENT-484",
-    "ENT-485"
+    "ENT-485",
+    "ENT-488"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -16448,6 +16463,10 @@
     [
      "Vierstufiger Gesamtatlas · Prüfpfade und Beispielstände",
      "recherche/AVERETH_ATLAS/README.md"
+    ],
+    [
+     "Gesamtatlas auf A0 · .292",
+     "recherche/AVERETH_ATLAS/UEBERNAHME.md"
     ]
    ]
   },
@@ -30247,6 +30266,34 @@
     [
      "Heldenatelier · Freigabe der Gestaltung und gemeinsame Anprobe",
      "recherche/AVERETH_WERKSTATT_CHARAKTER/SAGA.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-488",
+   "titel": "Freigabe und Produktübernahme des vierstufigen Gesamtatlas auf A0",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (nach GPT-Review und persönlicher Sichtung)",
+   "gueltig": "gilt",
+   "grund": "Gesamtatlas auf Basis von f3719fc5 mit der Weltgestaltung 1 bis 3C in die reguläre Bühne integrieren. Tatsächlicher Kampagnenstand und Spielerwissen ersetzen sämtliche Beispiele. Nur bekannte Auftragsziele und vereinbarte Eskortenstrecken zeigen. Kartennavigation bleibt frei von Spielzügen, Reisen und Modellaufrufen. Weitere grafische Verbesserungen gezielt in kleinen Paketen. Wegplaner, Reisezeitschätzung, animierte Reise-Minimap, dynamische Grenzen und Welt-PULSE-Erweiterungen bleiben zurückgestellt.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "15.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-33",
+    "UI-I1",
+    "UI-31",
+    "ENT-409",
+    "ENT-410",
+    "ENT-478",
+    "ENT-485",
+    "ENT-486"
+   ],
+   "belege": [
+    [
+     "Gesamtatlas auf A0 · .292",
+     "recherche/AVERETH_ATLAS/UEBERNAHME.md"
     ]
    ]
   }

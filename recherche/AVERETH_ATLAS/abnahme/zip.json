@@ -1,0 +1,102 @@
+{
+  "checks": {
+    "lazy": true,
+    "onlyWorld": true,
+    "overview": true,
+    "unvisited": true,
+    "discovery": true,
+    "drag": true,
+    "wheel": true,
+    "guild": true,
+    "hunt": true,
+    "filter": true,
+    "journal": true,
+    "reuse": true,
+    "closed": true,
+    "readOnly": true,
+    "reload17": true,
+    "reload41": true,
+    "dungeonTarget": true,
+    "reload71": true,
+    "reload83": true,
+    "organic": true,
+    "reload11": true,
+    "earlier": true,
+    "reload3": true,
+    "beforeReport": true,
+    "alderwatch": true,
+    "noGeneration": true,
+    "noKeyInBrowser": true,
+    "noUnexpectedBrowserError": true
+  },
+  "details": {
+    "ms": {
+      "first": 1058,
+      "political": 284,
+      "geoWarm": 63,
+      "land": 215,
+      "landPol": 351,
+      "landGeo": 82,
+      "frames": {
+        "median": 50,
+        "p95": 83,
+        "max": 333
+      },
+      "city": 315,
+      "district": 67,
+      "reopen": [
+        131,
+        189,
+        240,
+        96,
+        148,
+        168,
+        124,
+        99,
+        115,
+        149
+      ]
+    },
+    "before": {
+      "heapMiB": 47.35,
+      "nodes": 40667,
+      "jsEventListeners": 2778
+    },
+    "firstAssets": [
+      "view.js",
+      "layout.js",
+      "icons.js",
+      "projection.js",
+      "world.json",
+      "vale.json",
+      "cael.json",
+      "dusk.json",
+      "ash.json",
+      "fang.json",
+      "nord.json",
+      "sued.json",
+      "world-geo.webp"
+    ],
+    "warm": {
+      "heapMiB": 49.43,
+      "nodes": 40607,
+      "jsEventListeners": 2761
+    },
+    "after": {
+      "heapMiB": 49.64,
+      "nodes": 40607,
+      "jsEventListeners": 2761
+    },
+    "reuse": [
+      "world-geo.webp",
+      "world-pol.webp",
+      "dusk-geo.webp",
+      "dusk-pol.webp",
+      "town.stadt_bild.webp",
+      "dusk-04.webp",
+      "world-geo.webp"
+    ]
+  },
+  "pageErrors": [],
+  "calls": []
+}

@@ -4,6 +4,7 @@ Wegweiser zu abgeschlossenen Etappen; aktueller Stand ausschließlich in [03](03
 
 | Etappe | Maßgebliche Quelle |
 |---|---|
+| 15.12.2026 · Gesamtatlas .292 auf A0 · ENT-488 | [Produktintegration, ST-Proben und Performance](recherche/AVERETH_ATLAS/UEBERNAHME.md) · `2d6d393d` auf `c1ab5d84` |
 | 15.12.2026 · Handel .291 auf A0 · ENT-486 | [Übernahme, Abnahme und Beobachtungspunkte](recherche/AVERETH_HANDEL_291/UEBERNAHME.md) · `c1ab5d84` einschließlich Spielbühne IV Plus |
 | 15.12.2026 · Handelsversuch 291 | [Am Tresen · Reviewrunde, ST-Paket und elf Testgeschäfte](recherche/AVERETH_HANDEL_291/README.md) · 0c17b4f7 auf der Experimentlinie. [Preisgrundlagen und Entscheidungen](recherche/AVERETH_HANDEL_291/PRUEFBERICHT.md). |
 | 15.12.2026 · Heldenatelier und persönliche Chronik | [Gemeinsame Anprobe · ENT-487](recherche/AVERETH_WERKSTATT_CHARAKTER/SAGA.md#anprobe) · [Konsolidierter Forschungsprototyp und acht Beispielstände](recherche/AVERETH_WERKSTATT_CHARAKTER/SAGA.md) · [Drei ursprüngliche Entwürfe](recherche/AVERETH_WERKSTATT_CHARAKTER/README.md) |

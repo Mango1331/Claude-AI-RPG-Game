@@ -1,6 +1,10 @@
 # Avereth · Der Atlas
 
-**Vier Kartenebenen zur persönlichen Abnahme** · [**Kartentisch herunterladen**](Kartentisch.html) · [Gestaltung, Quellen und Prüfung](WERKSTATT.md)
+**Im Produkt ab .292** · [Freigabe, Bedienung und Abnahme](UEBERNAHME.md) · [ST-Update herunterladen](Avereth-292-ST.zip)
+
+## Frühere Entwurfsprobe
+
+[**Kartentisch herunterladen**](Kartentisch.html) · [Gestaltung, Quellen und Prüfung](WERKSTATT.md)
 
 Auf GitHub über „Download raw file“ speichern und die HTML-Datei lokal in einem aktuellen Desktopbrowser öffnen. Sie funktioniert allein und offline. Alle Stände, Aufträge und Standortwechsel sind Beispiele. Die Betrachtung löst weder eine Reise noch einen Spielzug aus.
 
@@ -38,6 +42,6 @@ Als Beispielstand oben rechts **Markttag** wählen. Die türkis umrandete Markie
 - **Filter** schaltet Aufträge mitsamt Route, Einrichtungen, Entdeckungen und zusätzliche Beschriftungen. Standort und eingeblendete Auftragsziele bleiben auch bei reduziertem Ortsbestand auffindbar. Die fest gezeichneten Namen der Kontinentkarte bleiben stehen.
 - **Autorenblick** legt vorbereitete Abenteuerziele und die übliche Gefahr offen. Zurück in den Spielbeispielen verschwindet dieses Zusatzwissen. Ein graues Gebiet ist unbekannt. Die fünf Beispielstände sind Ansichtsproben. Sie lesen und speichern keine echte Kampagne.
 
-**Empfehlung.** Die vierstufige Navigation als Grundlage für die persönliche Sichtung verwenden. Besonders interessant sind die Lesbarkeit der Landesblätter, die Abgrenzung der Viertel und die Unterscheidbarkeit von Suchgebiet und genau bekanntem Ziel. Die technische Anbindung bleibt bis nach der persönlichen Abnahme offen.
+Die Sichtung ist abgeschlossen. Die folgenden Quellen dokumentieren die Entwicklung der Karten. Die fünf Beispielstände sind ausschließlich Teil des Kartentischs.
 
 [Kontinent](../AVERETH_WELTERWEITERUNG_PHASE_1/README.md) · [Landespaare](../AVERETH_WELTERWEITERUNG_PHASE_2/GALERIE.md) · [Ashbridge](../AVERETH_WELTERWEITERUNG_PHASE_3/README.md) · [Frühere Studien](../AVERETH_WELTERWEITERUNG_PHASE_3B/README.md) · [Orts- und Landschaftsbücher 3C](../AVERETH_WELTERWEITERUNG_PHASE_3C/README.md) · [Bearbeitbare Quellen](quelle/)

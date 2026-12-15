@@ -1,0 +1,542 @@
+pfad,gruppe,bytes,sha256_16,empfehlung,namensfund_in_dateien,beispiele
+p0_out/s0/decision.json,P0 und Eval,2227,c166093acd21c359,Original und Verbraucher erhalten,6,tests/p0/p0_backends.test.js|tests/p0/p0_spikes.test.js|tools/p0/lib/util.mjs
+p0_out/s0/results.json,P0 und Eval,168609,6ad24c5c5812e3bb,Original und Verbraucher erhalten,12,tests/p0/p0_lib.test.js|tests/p0/p0_spikes.test.js|tests/unit/narrator_ab.test.js
+p0_out/s0/summary.md,P0 und Eval,6765,db0fc829fe3e7463,Original und Verbraucher erhalten,10,tests/p0/p0_lib.test.js|tests/p0/p0_spikes.test.js|tests/unit/narrator_ab.test.js
+p0_out/s0_plain_keep/decision.json,P0 und Eval,923,9fffd19515b01c03,Original und Verbraucher erhalten,6,tests/p0/p0_backends.test.js|tests/p0/p0_spikes.test.js|tools/p0/lib/util.mjs
+p0_out/s0_plain_keep/results.json,P0 und Eval,41242,ad7eea787995ed85,Original und Verbraucher erhalten,12,tests/p0/p0_lib.test.js|tests/p0/p0_spikes.test.js|tests/unit/narrator_ab.test.js
+p0_out/s0_plain_keep/summary.md,P0 und Eval,2317,6ee12d703d705906,Original und Verbraucher erhalten,10,tests/p0/p0_lib.test.js|tests/p0/p0_spikes.test.js|tests/unit/narrator_ab.test.js
+p0_out/s1/results.json,P0 und Eval,319860,61eb68bc99fe876d,Original und Verbraucher erhalten,12,tests/p0/p0_lib.test.js|tests/p0/p0_spikes.test.js|tests/unit/narrator_ab.test.js
+p0_out/s1/summary.md,P0 und Eval,7014,e1377ed98b758a5b,Original und Verbraucher erhalten,10,tests/p0/p0_lib.test.js|tests/p0/p0_spikes.test.js|tests/unit/narrator_ab.test.js
+p0_out/s1_sample/results.json,P0 und Eval,99740,49c8f247282feefb,Original und Verbraucher erhalten,12,tests/p0/p0_lib.test.js|tests/p0/p0_spikes.test.js|tests/unit/narrator_ab.test.js
+p0_out/s1_sample/summary.md,P0 und Eval,3881,678723efe7c5091b,Original und Verbraucher erhalten,10,tests/p0/p0_lib.test.js|tests/p0/p0_spikes.test.js|tests/unit/narrator_ab.test.js
+p0_out/s2/a.json,P0 und Eval,76289,c8d9ccfb0d3c9ec6,Original und Verbraucher erhalten,13,tests/live_runner/live_runner.test.js|tests/p0/p0_lib.test.js|tests/p0/p0_spikes.test.js
+p0_out/s2/b.json,P0 und Eval,212734,b6a979d5cc5a5e12,Original und Verbraucher erhalten,21,tests/live_runner/live_runner.test.js|tests/live_runner/patch842_runner.test.js|tests/p0/p0_spikes.test.js
+p0_out/s2/decision.json,P0 und Eval,758,bc177999967c720f,Original und Verbraucher erhalten,6,tests/p0/p0_backends.test.js|tests/p0/p0_spikes.test.js|tools/p0/lib/util.mjs
+p0_out/s2/summary.md,P0 und Eval,5951,a6ef8cc3c5b6efc9,Original und Verbraucher erhalten,10,tests/p0/p0_lib.test.js|tests/p0/p0_spikes.test.js|tests/unit/narrator_ab.test.js
+p0_out/s2_format_smoke/a.json,P0 und Eval,14744,1761708dc7d65f6a,Original und Verbraucher erhalten,13,tests/live_runner/live_runner.test.js|tests/p0/p0_lib.test.js|tests/p0/p0_spikes.test.js
+p0_out/s2_format_smoke/b.json,P0 und Eval,44087,d9da09fb8f61360b,Original und Verbraucher erhalten,21,tests/live_runner/live_runner.test.js|tests/live_runner/patch842_runner.test.js|tests/p0/p0_spikes.test.js
+p0_out/s2_format_smoke/decision.json,P0 und Eval,751,7a55b16f556eded3,Original und Verbraucher erhalten,6,tests/p0/p0_backends.test.js|tests/p0/p0_spikes.test.js|tools/p0/lib/util.mjs
+p0_out/s2_format_smoke/summary.md,P0 und Eval,3369,3d70e7f05cf8ab63,Original und Verbraucher erhalten,10,tests/p0/p0_lib.test.js|tests/p0/p0_spikes.test.js|tests/unit/narrator_ab.test.js
+p0_out/s2_sample/a.json,P0 und Eval,14330,3435c4340f314dee,Original und Verbraucher erhalten,13,tests/live_runner/live_runner.test.js|tests/p0/p0_lib.test.js|tests/p0/p0_spikes.test.js
+p0_out/s2_sample/b.json,P0 und Eval,91127,d62c9d027e9ee613,Original und Verbraucher erhalten,21,tests/live_runner/live_runner.test.js|tests/live_runner/patch842_runner.test.js|tests/p0/p0_spikes.test.js
+p0_out/s2_sample/decision.json,P0 und Eval,753,f56ef66506006d17,Original und Verbraucher erhalten,6,tests/p0/p0_backends.test.js|tests/p0/p0_spikes.test.js|tools/p0/lib/util.mjs
+p0_out/s2_sample/summary.md,P0 und Eval,6217,2758efe0fa7e0469,Original und Verbraucher erhalten,10,tests/p0/p0_lib.test.js|tests/p0/p0_spikes.test.js|tests/unit/narrator_ab.test.js
+p0_out/s3/results.json,P0 und Eval,45432,87343be105d4a1f2,Original und Verbraucher erhalten,12,tests/p0/p0_lib.test.js|tests/p0/p0_spikes.test.js|tests/unit/narrator_ab.test.js
+p0_out/s3/summary.md,P0 und Eval,8946,a2bb4e16fba04f4d,Original und Verbraucher erhalten,10,tests/p0/p0_lib.test.js|tests/p0/p0_spikes.test.js|tests/unit/narrator_ab.test.js
+tests/corpus/target/README.md,Zielkorpus,5044,a157eafc60a6f5ce,Original und Verbraucher erhalten,4,tests/replay/replay.test.js|tools/replay/modern.mjs|tools/replay/replay.mjs
+tests/corpus/target/a0_baseline.json,Zielkorpus,234666,72b1075dea222baa,Original und Verbraucher erhalten,0,
+tests/corpus/target/assessment_arch5.json,Zielkorpus,71924,8b6e9e0a981f1067,Original und Verbraucher erhalten,0,
+tests/corpus/target/cases.json,Zielkorpus,23247,c8afb09c6265a81c,Original und Verbraucher erhalten,6,tests/v4/arch2_p2_corpus_return.test.js|tests/v4/arch5_gpt_p34.test.js|tests/v4/k1_korrektur.test.js
+tests/corpus/target/klassifikation.json,Zielkorpus,94128,d18883151f161688,Original und Verbraucher erhalten,1,tests/v4/arch4_failsoft.test.js
+tests/corpus/target/originals/A0-19014.json.gz,Zielkorpus,177180,8cfa86b8fcbe0ef3,Original und Verbraucher erhalten,0,
+tests/corpus/target/originals/A0-24041.json.gz,Zielkorpus,56025,e67aff53c9360106,Original und Verbraucher erhalten,0,
+tests/corpus/target/originals/A0-24042.json.gz,Zielkorpus,267219,0938363f9abf04eb,Original und Verbraucher erhalten,1,tests/v4/k1_questobjekt.test.js
+tests/corpus/target/originals/A0-24046.json.gz,Zielkorpus,212658,c2ae4f0b54051908,Original und Verbraucher erhalten,0,
+tests/corpus/target/originals/A0-24049.json.gz,Zielkorpus,246141,cbcd51e2d401722a,Original und Verbraucher erhalten,0,
+tests/corpus/target/originals/K0-24042.json.gz,Zielkorpus,27713,dc40afc5d7755240,Original und Verbraucher erhalten,2,tests/v4/arch2_gpt_p1.test.js|tests/v4/arch3_gpt_p2.test.js
+tests/corpus/target/originals/K1-24046.json.gz,Zielkorpus,149869,dc84005dbfd26525,Original und Verbraucher erhalten,0,
+tests/corpus/target/originals/K2-24049.json.gz,Zielkorpus,236143,bccb674aaf515ad3,Original und Verbraucher erhalten,0,
+tests/corpus/target/originals/K3-24041b.json.gz,Zielkorpus,253420,9856f8eeab612111,Original und Verbraucher erhalten,0,
+tests/corpus/target/originals/K3-24042.json.gz,Zielkorpus,96368,1c3d10435ac000ef,Original und Verbraucher erhalten,0,
+tests/corpus/target/originals/K3-24042b.json.gz,Zielkorpus,230860,6c89db7e41212c2b,Original und Verbraucher erhalten,0,
+tests/corpus/target/originals/K3-24049b.json.gz,Zielkorpus,19392,213a0820b2470c17,Original und Verbraucher erhalten,0,
+tests/eval/commands.jsonl,P0 und Eval,57336,2b036e5fbecd79b1,Original und Verbraucher erhalten,4,tests/unit/v4_agency.test.js|tests/v4/gen35_ir.test.js|tools/p0/lib/score.mjs
+tests/eval/commands_holdout.jsonl,P0 und Eval,19465,d44d1315de9c9d3b,Original und Verbraucher erhalten,3,tests/unit/v4_agency.test.js|tests/v4/gen35_ir.test.js|tools/p0/s1_interpreter.mjs
+tests/eval/commands_holdout2.jsonl,P0 und Eval,15172,427c2ae5a4bbca4b,Original und Verbraucher erhalten,3,tests/unit/v4_agency.test.js|tests/v4/gen35_ir.test.js|tools/p0/s1_interpreter.mjs
+tests/eval/deltas.jsonl,P0 und Eval,123590,6d15e5a51baee70a,Original und Verbraucher erhalten,5,tests/unit/v4_firewall.test.js|tests/v4/golden_v12.test.js|tools/browser_smoke.mjs
+tests/eval/s2_requests.json,P0 und Eval,442723,47806675684c9aae,Original und Verbraucher erhalten,1,tools/p0/s2_deltas.mjs
+tests/eval/scenes.json,P0 und Eval,27110,ac17fca32607b1ae,Original und Verbraucher erhalten,1,tools/p0/lib/interpreter.mjs
+tests/helpers.js,Testhelfer,6517,f42a213f1647a7da,"erhalten, gemeinsame Nutzung prüfen",514,tests/helpers/movement_chain.js|tests/live_runner/fix150_final_integrity.test.js|tests/live_runner/npc_pulse_cards.test.js
+tests/helpers/area_model.js,Testhelfer,6765,9d1a4200c57040ab,"erhalten, gemeinsame Nutzung prüfen",59,tests/live_runner/fix150_final_integrity.test.js|tests/replay/area_k_chain.test.js|tests/replay/chain.test.js
+tests/helpers/movement_chain.js,Testhelfer,16278,4fb10cf1681b26dd,"erhalten, gemeinsame Nutzung prüfen",15,tests/replay/movement_chain.test.js|tests/replay/r286_continuity.test.js|tests/replay/r286_inventory.test.js
+tests/legacy_world.json,Spieldaten und Fixtures,2105,a57d82f4e61d3f86,"erhalten, gemeinsame Nutzung prüfen",4,tests/helpers.js|tests/unit/context.test.js|tests/unit/lorebook.test.js
+tests/live_runner/fixtures/hud08_m3_w_32041_t1_t62.json.gz,Spieldaten und Fixtures,181733,afa4cd836f2a3497,"erhalten, gemeinsame Nutzung prüfen",1,tests/live_runner/hud08_words_send.test.js
+tests/live_runner/fixtures/hud09_m3_r_32049_t1_t5.json.gz,Spieldaten und Fixtures,17237,035d4c8d298d8f45,"erhalten, gemeinsame Nutzung prüfen",2,tests/live_runner/hud09_board.test.js|tests/live_runner/hud13_ground.test.js
+tests/p0/mock_openai.mjs,Testhelfer,3408,959a9ef29fa7fe5c,"erhalten, gemeinsame Nutzung prüfen",1,tests/p0/p0_backends.test.js
+tests/replay/corpus/b16-rogue-sale.json.gz,Aufzeichnung und Begleitdaten,74548,17b49c56e4fb1527,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/corpus/b17-mage.json.gz,Aufzeichnung und Begleitdaten,181217,0d0e68fecc4b7bc2,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/corpus/b17-rogue.json.gz,Aufzeichnung und Begleitdaten,244252,c04c3f520d897ea3,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/corpus/b17-warrior.json.gz,Aufzeichnung und Begleitdaten,297146,69f0d76e0b120f29,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/corpus/b18-mage.json.gz,Aufzeichnung und Begleitdaten,43250,9d35012bd160b46c,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/corpus/b18-rogue.json.gz,Aufzeichnung und Begleitdaten,321610,a5559e547892db89,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/corpus/b18-warrior.json.gz,Aufzeichnung und Begleitdaten,299734,d49ac22606d3caf1,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/corpus/b19-mage.json.gz,Aufzeichnung und Begleitdaten,151352,36128cf864d69bdd,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/corpus/b19-rogue.json.gz,Aufzeichnung und Begleitdaten,62656,aba47be10f9271d1,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/corpus/b19-warrior.json.gz,Aufzeichnung und Begleitdaten,324652,ee393066f9f0ea2d,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/r277_names.test.js
+tests/replay/corpus191/r191.json.gz,Aufzeichnung und Begleitdaten,58084,9cbe2668b4757bdc,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/corpus191/w191.json.gz,Aufzeichnung und Begleitdaten,139732,21c70aa601cd7f6a,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/fixtures/mechnt/M1-A-31001.json.gz,Aufzeichnung und Begleitdaten,39356,e5870ed6ff8ab7d6,"erhalten, gemeinsame Nutzung prüfen",2,tests/replay/mechnt_extract.test.js|tests/replay/mechnt_trade.test.js
+tests/replay/fixtures/mechnt/M1-C-31006.json.gz,Aufzeichnung und Begleitdaten,38052,5428467e682b0a8f,"erhalten, gemeinsame Nutzung prüfen",2,tests/replay/mechnt_trade.test.js|tests/replay/mechnt_waytime.test.js
+tests/replay/fixtures/mechnt/M1-D-31009-T2.json.gz,Aufzeichnung und Begleitdaten,29216,9de8520c97ca4575,"erhalten, gemeinsame Nutzung prüfen",2,tests/replay/mechnt_creature.test.js|tests/replay/mechnt_extract.test.js
+tests/replay/fixtures/mechnt/M1-E-31008.json.gz,Aufzeichnung und Begleitdaten,30008,bf36599d41cc10eb,"erhalten, gemeinsame Nutzung prüfen",2,tests/replay/mechnt_charge.test.js|tests/replay/mechnt_waytime.test.js
+tests/replay/fixtures/mechnt/M1-F-31010-T1.json.gz,Aufzeichnung und Begleitdaten,32345,772ceabb01a48254,"erhalten, gemeinsame Nutzung prüfen",2,tests/replay/mechnt_extract.test.js|tests/replay/mechnt_offer.test.js
+tests/replay/fixtures/mechnt/M1-G-31012.json.gz,Aufzeichnung und Begleitdaten,59879,ddf6b00ba518bca3,"erhalten, gemeinsame Nutzung prüfen",2,tests/replay/mechnt_extract.test.js|tests/replay/mechnt_trade.test.js
+tests/replay/fixtures/mechnt/M3-M-32045.json.gz,Aufzeichnung und Begleitdaten,203382,55d833334a7adaf7,"erhalten, gemeinsame Nutzung prüfen",3,tests/replay/mechnt_abandon.test.js|tests/replay/mechnt_extract.test.js|tests/replay/mechnt_trade.test.js
+tests/replay/fixtures/mechnt/M3-M-32051.json.gz,Aufzeichnung und Begleitdaten,192035,29f6c64a0b63dc4c,"erhalten, gemeinsame Nutzung prüfen",1,tests/replay/mechnt_trade.test.js
+tests/replay/fixtures/mechnt/M3-M-32059-T1.json.gz,Aufzeichnung und Begleitdaten,211358,f5bfc8a2ec5ba4f9,"erhalten, gemeinsame Nutzung prüfen",1,tests/replay/mechnt_board.test.js
+tests/replay/fixtures/mechnt/M3-M-32059.json.gz,Aufzeichnung und Begleitdaten,104143,6e7ca39bba170a2d,"erhalten, gemeinsame Nutzung prüfen",1,tests/replay/mechnt_price.test.js
+tests/replay/fixtures/mechnt/M3-R-32049-T1.json.gz,Aufzeichnung und Begleitdaten,84793,b7c5ba5335482453,"erhalten, gemeinsame Nutzung prüfen",1,tests/replay/mechnt_extract.test.js
+tests/replay/fixtures/mechnt/M3-R-32049.json.gz,Aufzeichnung und Begleitdaten,76539,aecd6d6c2e4a6cb2,"erhalten, gemeinsame Nutzung prüfen",1,tests/replay/mechnt_hud.test.js
+tests/replay/fixtures/mechnt/M3-R-32053.json.gz,Aufzeichnung und Begleitdaten,157431,1261ea5ec449dea4,"erhalten, gemeinsame Nutzung prüfen",1,tests/replay/mechnt_meal.test.js
+tests/replay/fixtures/mechnt/M3-R-32061.json.gz,Aufzeichnung und Begleitdaten,120114,2199f8cc5cd9de91,"erhalten, gemeinsame Nutzung prüfen",1,tests/replay/mechnt_party.test.js
+tests/replay/fixtures/mechnt/M3-W-32041.json.gz,Aufzeichnung und Begleitdaten,86328,c999f97dfbb1e5b6,"erhalten, gemeinsame Nutzung prüfen",4,tests/replay/mechnt_band.test.js|tests/replay/mechnt_extract.test.js|tests/replay/mechnt_hud.test.js
+tests/replay/fixtures/mechnt/M3-W-32057.json.gz,Aufzeichnung und Begleitdaten,173226,ad0d80300460e5e0,"erhalten, gemeinsame Nutzung prüfen",2,tests/replay/mechnt_buy.test.js|tests/replay/mechnt_party.test.js
+tests/replay/fixtures/mechnt/M3-W-32063.json.gz,Aufzeichnung und Begleitdaten,191839,e658e05187f01e9b,"erhalten, gemeinsame Nutzung prüfen",1,tests/replay/nutzertest_d6_hud.test.js
+tests/replay/fixtures/mechnt/M4-A-31002.json.gz,Aufzeichnung und Begleitdaten,40787,cc1784906182f2fb,"erhalten, gemeinsame Nutzung prüfen",1,tests/replay/mechnt_pair.test.js
+tests/replay/fixtures/mechnt/M4-E-31008.json.gz,Aufzeichnung und Begleitdaten,46134,a26517be418f96f3,"erhalten, gemeinsame Nutzung prüfen",1,tests/replay/nutzertest_d6_hud.test.js
+tests/replay/fixtures/mechnt/M4-F-31010.json.gz,Aufzeichnung und Begleitdaten,29928,c33fcaa412d25533,"erhalten, gemeinsame Nutzung prüfen",1,tests/replay/mechnt_buy.test.js
+tests/replay/fixtures/mechnt/M4-F-31013.json.gz,Aufzeichnung und Begleitdaten,23944,cb45a11c2331488a,"erhalten, gemeinsame Nutzung prüfen",1,tests/replay/mechnt_price2.test.js
+tests/replay/fixtures/mechnt/M4-G-31015-T1.json.gz,Aufzeichnung und Begleitdaten,45205,c2f862ffaf07a7ff,"erhalten, gemeinsame Nutzung prüfen",1,tests/replay/nutzertest_d6_hud.test.js
+tests/replay/fixtures/nutzertest/N1-G-41001-T1.json.gz,Aufzeichnung und Begleitdaten,36235,20566deb3ab61a57,"erhalten, gemeinsame Nutzung prüfen",1,tests/replay/nutzertest_desk.test.js
+tests/replay/fixtures/nutzertest/N1-G-41004-T1.json.gz,Aufzeichnung und Begleitdaten,37627,459256e78acc555f,"erhalten, gemeinsame Nutzung prüfen",1,tests/replay/nutzertest_d4_take.test.js
+tests/replay/fixtures/nutzertest/N1-GX-41001-T2.json.gz,Aufzeichnung und Begleitdaten,41023,2ee010cec9f31b47,"erhalten, gemeinsame Nutzung prüfen",2,tests/replay/nutzertest_habitat.test.js|tests/replay/nutzertest_n9_places.test.js
+tests/replay/fixtures/nutzertest/N1-T-41004.json.gz,Aufzeichnung und Begleitdaten,44852,29e7eec310efdc1d,"erhalten, gemeinsame Nutzung prüfen",1,tests/replay/nutzertest_price_notice.test.js
+tests/replay/fixtures/nutzertest/N1-TX-41004-T1.json.gz,Aufzeichnung und Begleitdaten,48899,20caffbe4467ee6a,"erhalten, gemeinsame Nutzung prüfen",1,tests/replay/nutzertest_question_card.test.js
+tests/replay/fixtures/nutzertest/N2-M-42003.json.gz,Aufzeichnung und Begleitdaten,183551,8bb3cf5ba92f4c50,"erhalten, gemeinsame Nutzung prüfen",4,tests/replay/nutzertest_dungeon_gate.test.js|tests/replay/nutzertest_kill_kind.test.js|tests/replay/nutzertest_take_bought.test.js
+tests/replay/fixtures/nutzertest/N2-R-42002.json.gz,Aufzeichnung und Begleitdaten,175462,78175b53d174fdf9,"erhalten, gemeinsame Nutzung prüfen",1,tests/replay/nutzertest_hud_text.test.js
+tests/replay/fixtures/nutzertest/N2-W-42001-T1.json.gz,Aufzeichnung und Begleitdaten,176658,815393441f1072a9,"erhalten, gemeinsame Nutzung prüfen",2,tests/replay/nutzertest_desk_way.test.js|tests/replay/nutzertest_passives_command.test.js
+tests/replay/fixtures/nutzertest/N2-W-42001.json.gz,Aufzeichnung und Begleitdaten,83543,e2a5fd845dc59ce7,"erhalten, gemeinsame Nutzung prüfen",2,tests/replay/nutzertest_clarify_slots.test.js|tests/replay/nutzertest_reg_card.test.js
+tests/replay/fixtures/nutzertest/N3-M-42007.json.gz,Aufzeichnung und Begleitdaten,34503,5051fbf124cde90c,"erhalten, gemeinsame Nutzung prüfen",1,tests/replay/nutzertest_full_cover.test.js
+tests/replay/fixtures/nutzertest/N3-W-42004.json.gz,Aufzeichnung und Begleitdaten,179698,0a212e701d890dd7,"erhalten, gemeinsame Nutzung prüfen",2,tests/replay/nutzertest_conflict_words.test.js|tests/replay/nutzertest_left_behind.test.js
+tests/replay/fixtures/nutzertest/N4-M-42009.json.gz,Aufzeichnung und Begleitdaten,185107,ff138c38964eeb8c,"erhalten, gemeinsame Nutzung prüfen",2,tests/replay/nutzertest_mill_road.test.js|tests/replay/nutzertest_n9_places.test.js
+tests/replay/fixtures/nutzertest/N4-R-42008.json.gz,Aufzeichnung und Begleitdaten,74732,4853e6e4e3ca1f63,"erhalten, gemeinsame Nutzung prüfen",1,tests/replay/nutzertest_desk_here.test.js
+tests/replay/fixtures/nutzertest/N6-R-42008.json.gz,Aufzeichnung und Begleitdaten,122675,4aa149156492b06a,"erhalten, gemeinsame Nutzung prüfen",2,tests/replay/nutzertest_board_expired.test.js|tests/replay/nutzertest_cobbler.test.js
+tests/replay/fixtures/nutzertest/P3-R-43002-N8-T1.json.gz,Aufzeichnung und Begleitdaten,141608,9f81f2f241cb21da,"erhalten, gemeinsame Nutzung prüfen",1,tests/replay/nutzertest_n9_return.test.js
+tests/replay/fixtures/nutzertest/P3-W-43001-N8.json.gz,Aufzeichnung und Begleitdaten,187940,74504095f70b4c6e,"erhalten, gemeinsame Nutzung prüfen",2,tests/replay/nutzertest_n9_approach.test.js|tools/st_live/hud_matrix_cases.mjs
+tests/replay/fixtures/nutzertest/P3-W-43001.json.gz,Aufzeichnung und Begleitdaten,53998,16319ed8e9b1878e,"erhalten, gemeinsame Nutzung prüfen",1,tests/replay/nutzertest_ford_toll.test.js
+tests/replay/g23/originals.json.gz,Aufzeichnung und Begleitdaten,300229,21d90157386a95b4,"erhalten, gemeinsame Nutzung prüfen",16,tests/replay/g23_270.test.js|tests/replay/movement_chain.test.js|tests/replay/r286_open_authority.test.js
+tests/replay/location/README.md,Aufzeichnung und Begleitdaten,924,6ad6be42e748e371,"erhalten, gemeinsame Nutzung prüfen",4,tests/replay/replay.test.js|tools/replay/modern.mjs|tools/replay/replay.mjs
+tests/replay/location/user16.json.gz,Aufzeichnung und Begleitdaten,57739,ebd5766097ca9744,"erhalten, gemeinsame Nutzung prüfen",1,tools/replay/user16_scene.mjs
+tests/replay/location/user17.json.gz,Aufzeichnung und Begleitdaten,38354,6546ea06ad13ab16,"erhalten, gemeinsame Nutzung prüfen",3,tests/replay/location264.test.js|tests/replay/movement_chain.test.js|tests/replay/r286_open_authority.test.js
+tests/replay/modern/messages.json.gz,Aufzeichnung und Begleitdaten,488427,3fde2537d97f691b,"erhalten, gemeinsame Nutzung prüfen",1,tools/replay/build_modern.py
+tests/replay/modern/openrouter-20261127-aa-234.json.gz,Aufzeichnung und Begleitdaten,43490,3100498dade7e113,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-ai-235.json.gz,Aufzeichnung und Begleitdaten,25057,9b13555b1aeee008,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-aj-235.json.gz,Aufzeichnung und Begleitdaten,45258,6b5503006b0a4327,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-ak-235.json.gz,Aufzeichnung und Begleitdaten,67995,a7e76fa87f41c8ac,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-ash-244.json.gz,Aufzeichnung und Begleitdaten,942,92069243755b44aa,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-birch-247.json.gz,Aufzeichnung und Begleitdaten,110727,7328dda855466982,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-cypress-250.json.gz,Aufzeichnung und Begleitdaten,136295,db6a80df7d9ffe96,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-elm-250.json.gz,Aufzeichnung und Begleitdaten,70191,e5580f1c377f70c5,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-ember-241.json.gz,Aufzeichnung und Begleitdaten,1179,858df29ac149303b,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-fern-250.json.gz,Aufzeichnung und Begleitdaten,24347,0edcdac63968baf8,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-flint-243.json.gz,Aufzeichnung und Begleitdaten,45564,c6e4d99ef58c7e7e,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-hazel-248.json.gz,Aufzeichnung und Begleitdaten,113408,4a0145674d499f93,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-hearth-243.json.gz,Aufzeichnung und Begleitdaten,253561,790ef8f5245968b7,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-heron-250.json.gz,Aufzeichnung und Begleitdaten,161415,913bdf6467a9634e,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-juniper-249.json.gz,Aufzeichnung und Begleitdaten,110404,2254f9ae792a3dad,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-kestrel-250.json.gz,Aufzeichnung und Begleitdaten,268,162084bcc83abb42,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-lantern-244.json.gz,Aufzeichnung und Begleitdaten,90048,55baf0323280d833,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-linden-246.json.gz,Aufzeichnung und Begleitdaten,27116,4976f0e15103b0e7,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-martin-251.json.gz,Aufzeichnung und Begleitdaten,105756,fc86da41135363d1,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-moss-242.json.gz,Aufzeichnung und Begleitdaten,248260,6c797b79e72d3267,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-oriole-251.json.gz,Aufzeichnung und Begleitdaten,118710,2ceec84624b9fead,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-pine-250.json.gz,Aufzeichnung und Begleitdaten,926,a9ba78b75c38a578,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-quill-244.json.gz,Aufzeichnung und Begleitdaten,91475,cccebe9ae60e3a7f,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-reed-251.json.gz,Aufzeichnung und Begleitdaten,65862,7c834fec15f2fbf8,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-rook-250.json.gz,Aufzeichnung und Begleitdaten,101006,537d755c716e9263,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-rowan-244.json.gz,Aufzeichnung und Begleitdaten,203750,bc512bc0b9079f4d,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-s-232.json.gz,Aufzeichnung und Begleitdaten,73374,50259f1a67f7e4c0,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-sage-248.json.gz,Aufzeichnung und Begleitdaten,157881,758b533cf7339437,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-slate-242.json.gz,Aufzeichnung und Begleitdaten,24531,4e80d444e3372316,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-swift-250.json.gz,Aufzeichnung und Begleitdaten,268,a0b02b64f67f386f,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-vale-242.json.gz,Aufzeichnung und Begleitdaten,263485,cf372862a06f6c78,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-willow-247.json.gz,Aufzeichnung und Begleitdaten,69992,e1b58f09737f1f02,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/openrouter-20261127-y-234.json.gz,Aufzeichnung und Begleitdaten,44548,865e19d0b03caf48,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/modern/sources.json,Aufzeichnung und Begleitdaten,20665,01b8d276447c43d3,"erhalten, gemeinsame Nutzung prüfen",3,tests/v4/r281_invariants.test.js|tools/replay/build_modern.py|tools/replay/modern.mjs
+tests/replay/movement/user25_284.jsonl.gz,Aufzeichnung und Begleitdaten,38763,4c80e8f1ba53e77a,"erhalten, gemeinsame Nutzung prüfen",3,tests/replay/movement_chain.test.js|tests/replay/r286_open_authority.test.js|tests/v4/r285_planner_contract.test.js
+tests/replay/naturtest/K13-R.json.gz,Aufzeichnung und Begleitdaten,189571,3afb6915987e388c,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/naturtest/K13-W.json.gz,Aufzeichnung und Begleitdaten,195645,e02d05baf8110580,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/naturtest/K14-M.json.gz,Aufzeichnung und Begleitdaten,67795,8e6484db7e831288,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/naturtest/K14-R.json.gz,Aufzeichnung und Begleitdaten,129329,c8bd3e5d99df38ac,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/naturtest/M-51-T1.json.gz,Aufzeichnung und Begleitdaten,221914,cb1fa20049d1b971,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/naturtest/M-59.json.gz,Aufzeichnung und Begleitdaten,192253,420c08ac8c930d50,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/naturtest/R-46.json.gz,Aufzeichnung und Begleitdaten,161359,c06b0dcdbcff09be,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/naturtest/R-53-T1.json.gz,Aufzeichnung und Begleitdaten,211047,9ae1be24cfc96230,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/naturtest/W-41.json.gz,Aufzeichnung und Begleitdaten,66281,56361b7c387d1039,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/naturtest/W-49.json.gz,Aufzeichnung und Begleitdaten,106020,87106069fd35b038,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/naturtest/W-57-T1.json.gz,Aufzeichnung und Begleitdaten,189132,526b09cf3f720bb8,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/naturtest/X-D-31103.json.gz,Aufzeichnung und Begleitdaten,56071,8578611adf135e4d,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/replay/reference/README.md,Goldvergleich,18323,54ff900595b3cc2c,Original und Verbraucher erhalten,4,tests/replay/replay.test.js|tools/replay/modern.mjs|tools/replay/replay.mjs
+tests/replay/reference/accepted.json,Goldvergleich,2891,3451a80bc2607aec,Original und Verbraucher erhalten,6,tests/replay/fold_integrity.test.js|tools/replay/arch5_reconcile.mjs|tools/replay/modern.mjs
+tests/replay/reference/arch5/area_k_chain.json,Arch5-Prüfbeleg,19894,38bce4dab59c3749,Original und Verbraucher erhalten,2,tests/replay/area_k_chain.test.js|tools/replay/area_k_chain.mjs
+tests/replay/reference/arch5/ext_probe.json,Arch5-Prüfbeleg,36694,ba210a501b36211e,Original und Verbraucher erhalten,0,
+tests/replay/reference/arch5/k1_accepted.json,Arch5-Prüfbeleg,7349,ef7bc2ad9ac1f250,Original und Verbraucher erhalten,0,
+tests/replay/reference/arch5/modern_reconciliation.json,Arch5-Prüfbeleg,37984,5aa0cd07cef176da,Original und Verbraucher erhalten,0,
+tests/replay/reference/arch5/notes_annexB.json,Arch5-Prüfbeleg,36504,c0dda8180b98d381,Original und Verbraucher erhalten,2,tests/replay/area_k_chain.test.js|tools/replay/area_k_chain.mjs
+tests/replay/reference/arch5/notes_ext.json,Arch5-Prüfbeleg,13228,230a42d6b31be51d,Original und Verbraucher erhalten,0,
+tests/replay/reference/arch5/notes_p34.json,Arch5-Prüfbeleg,3874,e14aaf1c21bb5efc,Original und Verbraucher erhalten,0,
+tests/replay/reference/arch5/notes_p5.json,Arch5-Prüfbeleg,14745,1c5117db6abf67ac,Original und Verbraucher erhalten,0,
+tests/replay/reference/arch5/reconciliation.json.gz,Arch5-Prüfbeleg,184394,99bc7f1fb6578477,Original und Verbraucher erhalten,1,tools/replay/arch5_reconcile.mjs
+tests/replay/reference/arch5/replay_class_reconciliation.json,Arch5-Prüfbeleg,100995,bf8a643ce8af2411,Original und Verbraucher erhalten,2,tests/replay/g23_270.test.js|tests/replay/movement_chain.test.js
+tests/replay/reference/batch.json.gz,Goldvergleich,946889,fbaf840d7d6e75b5,Original und Verbraucher erhalten,4,tools/replay/arch5_reconcile.mjs|tools/replay/replay.mjs|tools/test_profile.mjs
+tests/replay/reference/modern.json,Goldvergleich,123198,97e7160dd4fa3900,Original und Verbraucher erhalten,2,tests/replay/replay.test.js|tools/replay/modern.mjs
+tests/replay/reference/modern_accepted.json,Goldvergleich,133,a0db65441945c1a7,Original und Verbraucher erhalten,1,tools/replay/modern.mjs
+tests/replay/user18/original.json.gz,Aufzeichnung und Begleitdaten,46656,c354e1ed83c56261,"erhalten, gemeinsame Nutzung prüfen",3,tests/replay/user18_266.test.js|tests/replay/user19_269.test.js|tools/st_live/party217_smoke.mjs
+tests/replay/user19/original.json.gz,Aufzeichnung und Begleitdaten,40452,585f421721e0c6e9,"erhalten, gemeinsame Nutzung prüfen",3,tests/replay/user18_266.test.js|tests/replay/user19_269.test.js|tools/st_live/party217_smoke.mjs
+tests/testrun_v1/fixture.json,Historische Fixtures,16447,fcfb5b6c099d9192,Original und Verbraucher erhalten,17,tests/scenarios/runtime_v3.test.js|tests/testrun_v1/regression.test.js|tests/testrun_v10/live.test.js
+tests/testrun_v10/fixture.json,Historische Fixtures,35971,206eecb87f089d78,Original und Verbraucher erhalten,17,tests/scenarios/runtime_v3.test.js|tests/testrun_v1/regression.test.js|tests/testrun_v10/live.test.js
+tests/testrun_v11/fixture.json,Historische Fixtures,82725,5c14ba2d0ecfd5fc,Original und Verbraucher erhalten,17,tests/scenarios/runtime_v3.test.js|tests/testrun_v1/regression.test.js|tests/testrun_v10/live.test.js
+tests/testrun_v12/fixture.json,Historische Fixtures,27424,158785142883f0aa,Original und Verbraucher erhalten,17,tests/scenarios/runtime_v3.test.js|tests/testrun_v1/regression.test.js|tests/testrun_v10/live.test.js
+tests/testrun_v12/gold_v4.json,Historische Fixtures,24279,8bc791da07d767d4,Original und Verbraucher erhalten,20,tests/v4/arch4_failsoft.test.js|tests/v4/arch5_gpt_p34.test.js|tests/v4/clusters.test.js
+tests/testrun_v2/fixture.json,Historische Fixtures,56824,eafef4ba3fdde71a,Original und Verbraucher erhalten,17,tests/scenarios/runtime_v3.test.js|tests/testrun_v1/regression.test.js|tests/testrun_v10/live.test.js
+tests/testrun_v3/fixture.json,Historische Fixtures,74548,7e4e57f303fba88e,Original und Verbraucher erhalten,17,tests/scenarios/runtime_v3.test.js|tests/testrun_v1/regression.test.js|tests/testrun_v10/live.test.js
+tests/testrun_v4/fixture.json,Historische Fixtures,91514,7083600d0abb0a9d,Original und Verbraucher erhalten,17,tests/scenarios/runtime_v3.test.js|tests/testrun_v1/regression.test.js|tests/testrun_v10/live.test.js
+tests/testrun_v5/fixture.json,Historische Fixtures,21381,aa2954bbb307de6c,Original und Verbraucher erhalten,17,tests/scenarios/runtime_v3.test.js|tests/testrun_v1/regression.test.js|tests/testrun_v10/live.test.js
+tests/testrun_v5/fixture_run2.json,Historische Fixtures,13580,d9a544626ca7fee7,Original und Verbraucher erhalten,2,tests/testrun_v5/run2.test.js|tests/unit/run_report.test.js
+tests/testrun_v6/fixture.json,Historische Fixtures,29189,67234f90da667421,Original und Verbraucher erhalten,17,tests/scenarios/runtime_v3.test.js|tests/testrun_v1/regression.test.js|tests/testrun_v10/live.test.js
+tests/testrun_v7/fixture.json,Historische Fixtures,60918,3d9d1bf28028e610,Original und Verbraucher erhalten,17,tests/scenarios/runtime_v3.test.js|tests/testrun_v1/regression.test.js|tests/testrun_v10/live.test.js
+tests/testrun_v8/fixture.json,Historische Fixtures,23321,4dfeafc1e8c27d6a,Original und Verbraucher erhalten,17,tests/scenarios/runtime_v3.test.js|tests/testrun_v1/regression.test.js|tests/testrun_v10/live.test.js
+tests/testrun_v9/fixture.json,Historische Fixtures,29812,0d9ef99c9f475c81,Original und Verbraucher erhalten,17,tests/scenarios/runtime_v3.test.js|tests/testrun_v1/regression.test.js|tests/testrun_v10/live.test.js
+tests/ui/atmosphere_rig.js,Testhelfer,4981,69ab7c328473ff4c,"erhalten, gemeinsame Nutzung prüfen",2,tests/ui/e11_atmosphere_audio_engine.test.js|tests/ui/e11_atmosphere_r283.test.js
+tests/ui/fixtures/hud01_m1_e_31008_t11.json.gz,Spieldaten und Fixtures,26849,1773a6c4a8a91090,"erhalten, gemeinsame Nutzung prüfen",1,tests/ui/hud01_approach.test.js
+tests/ui/fixtures/hud01_m1_g_31015_t16.json.gz,Spieldaten und Fixtures,36919,91a98e0224944b92,"erhalten, gemeinsame Nutzung prüfen",1,tests/ui/hud01_approach.test.js
+tests/ui/fixtures/hud07_m3_r_32049_t39.json.gz,Spieldaten und Fixtures,107763,5100da0d959db76f,"erhalten, gemeinsame Nutzung prüfen",1,tests/ui/hud07_rest.test.js
+tests/ui/fixtures/hud10_m3_w_32047_t11.json.gz,Spieldaten und Fixtures,29001,cba900a0c9474e1f,"erhalten, gemeinsame Nutzung prüfen",1,tests/ui/hud10_target.test.js
+tests/ui/fixtures/hud10_m3_w_32047_t20.json.gz,Spieldaten und Fixtures,48737,0d419316fcee100a,"erhalten, gemeinsame Nutzung prüfen",2,tests/live_runner/hud08_words_send.test.js|tests/ui/hud10_target.test.js
+tests/ui/fixtures/hud10_m3_w_32047_t22.json.gz,Spieldaten und Fixtures,53394,3ff3438ef18489d6,"erhalten, gemeinsame Nutzung prüfen",1,tests/ui/hud10_target.test.js
+tests/ui/fixtures/hud10_m3_w_32055_t19.json.gz,Spieldaten und Fixtures,45323,aa2f74b0b45da148,"erhalten, gemeinsame Nutzung prüfen",1,tests/ui/hud10_target.test.js
+tests/ui/fixtures/scenarios.json.gz,Spieldaten und Fixtures,751154,aface275803d1db8,"erhalten, gemeinsame Nutzung prüfen",43,tests/ui/e10_party_pane.test.js|tests/ui/e10_people.test.js|tests/ui/e11_atmosphere_audio_select.test.js
+tests/ui/stage_recipes_fixtures.js,Testhelfer,1760,559e205aab22b174,"erhalten, gemeinsame Nutzung prüfen",2,tests/ui/stage_recipes.test.js|tools/stage_gallery/duels.mjs
+tests/v4/adapted/answer.js,Testhelfer,4651,294a29ff8d7944f2,"erhalten, gemeinsame Nutzung prüfen",10,tests/v4/adapted/turn.js|tests/v4/adapted/world.js|tests/v4/claim_state252.test.js
+tests/v4/adapted/extract.js,Testhelfer,697,94c7f8c066bffa42,"erhalten, gemeinsame Nutzung prüfen",81,tests/replay/g23_270.test.js|tests/replay/location264.test.js|tests/replay/mechnt_extract.test.js
+tests/v4/adapted/runtime.js,Testhelfer,1279,416ee3b0cfb617cd,"erhalten, gemeinsame Nutzung prüfen",217,tests/helpers/movement_chain.js|tests/live_runner/c6651_runner.test.js|tests/live_runner/npc_pulse_cards.test.js
+tests/v4/adapted/turn.js,Testhelfer,695,a26def4444aace36,"erhalten, gemeinsame Nutzung prüfen",69,tests/replay/movement_chain.test.js|tests/v4/arch2_p2_corpus_return.test.js|tests/v4/arch5_gpt_p34.test.js
+tests/v4/adapted/world.js,Testhelfer,695,62d90720702bbffc,"erhalten, gemeinsame Nutzung prüfen",166,tests/helpers.js|tests/replay/location264.test.js|tests/replay/mechnt_meal.test.js
+tests/v4/batch191_lib.js,Testhelfer,5509,5bb4ced33dc6778a,"erhalten, gemeinsame Nutzung prüfen",5,tests/v4/action_input.test.js|tests/v4/batch191_fixes.test.js|tests/v4/npc_e3_compact.test.js
+tests/v4/chain_lib.js,Testhelfer,9892,3e9f800878ca5a01,"erhalten, gemeinsame Nutzung prüfen",7,tests/replay/mechnt_travel.test.js|tests/replay/naturtest_travel.test.js|tests/v4/arch5_gegenproben.test.js
+tests/v4/claim_state252.json.gz,Spieldaten und Fixtures,19513,97a39d722ba71b2c,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/claim_state252.test.js
+tests/v4/counter_fixture.js,Testhelfer,4388,1708cfc67b1445ab,"erhalten, gemeinsame Nutzung prüfen",5,tests/ui/stage_guild.test.js|tests/v4/stage_trade_routine.test.js|tools/counter_lab.mjs
+tests/v4/finance_legacy.js,Testhelfer,1867,5b1a9432e870dbdf,"erhalten, gemeinsame Nutzung prüfen",23,tests/v4/d133_gear.test.js|tests/v4/d134_review.test.js|tests/v4/fix138_finance.test.js
+tests/v4/fixtures/10b2_original_deliveries.json,Spieldaten und Fixtures,54978,5bc0f38b9a5b1761,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch10b2.test.js
+tests/v4/fixtures/10b2b_run4_deliveries.json,Spieldaten und Fixtures,204600,3c4e0ab9d6c1acc1,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch10b2b.test.js
+tests/v4/fixtures/batch10_followup.json,Spieldaten und Fixtures,247619,63bb4bd7b722616d,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch_batch10_followup.test.js
+tests/v4/fixtures/batch13_branch117.json,Spieldaten und Fixtures,108618,781218d62264fed1,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch_generative_guild117.test.js
+tests/v4/fixtures/batch14_integrity119.json,Spieldaten und Fixtures,746868,2f62ff5da5170915,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch_batch14_integrity119.test.js
+tests/v4/fixtures/batch15_guild120.json,Spieldaten und Fixtures,803490,7d72c6bec85b18ab,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch_guild120.test.js
+tests/v4/fixtures/batch16_false_refusals.json,Spieldaten und Fixtures,467024,af5a885ff4ef19b0,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch_batch16_false_refusals.test.js
+tests/v4/fixtures/batch186_mage_grotto.json.gz,Spieldaten und Fixtures,87199,2d15e678ce90463a,"erhalten, gemeinsame Nutzung prüfen",3,tests/v4/location190_movement.test.js|tests/v4/location190_place_book.test.js|tests/v4/r281_travel_leg.test.js
+tests/v4/fixtures/batch186_warrior_drift.json.gz,Spieldaten und Fixtures,132202,19f92e30de31bf02,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/fix187_way_back.test.js
+tests/v4/fixtures/batch188_rogue_tannery.json.gz,Spieldaten und Fixtures,114047,35a618acefb66bf9,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/location190_place_book.test.js
+tests/v4/fixtures/batch18_turtles.json,Spieldaten und Fixtures,841614,ed0dd1d08be8a0ca,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/v4/fixtures/batch19_boar_variants.json,Spieldaten und Fixtures,588758,d515603e13a057d5,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/v4/fixtures/batch1_extractor_answers.json,Spieldaten und Fixtures,5267,fe087fce138d9cb1,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch_batch101_recovery.test.js
+tests/v4/fixtures/batch20_finance138.json.gz,Spieldaten und Fixtures,197027,4c8dfd179ff03159,"erhalten, gemeinsame Nutzung prüfen",18,tests/v4/arch1_offers.test.js|tests/v4/arch2_gpt_p1.test.js|tests/v4/arch3_gpt_p2.test.js
+tests/v4/fixtures/batch20_finance142.json.gz,Spieldaten und Fixtures,195488,41f693a25da39f42,"erhalten, gemeinsame Nutzung prüfen",2,tests/v4/fix142_finance.test.js|tests/v4/fix143_finance.test.js
+tests/v4/fixtures/batch21_integration146.json.gz,Spieldaten und Fixtures,328565,f186f45232ba05c7,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/fix146_batch21_integration.test.js
+tests/v4/fixtures/batch22_design148.json.gz,Spieldaten und Fixtures,28303,189560e0185ce519,"erhalten, gemeinsame Nutzung prüfen",2,tests/v4/design148_combat.test.js|tests/v4/fix157_ui_qol.test.js
+tests/v4/fixtures/batch22_fix147.json.gz,Spieldaten und Fixtures,21830,9ba86cc769b8a455,"erhalten, gemeinsame Nutzung prüfen",3,tests/live_runner/fix147_save_recovery.test.js|tests/v4/fix147_selection.test.js|tests/v4/kr2_naturtest.test.js
+tests/v4/fixtures/batch22_growth149.json.gz,Spieldaten und Fixtures,733309,2cd673effa4ac2d1,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/design149_growth.test.js
+tests/v4/fixtures/batch23_fix150.json,Spieldaten und Fixtures,397435,84c30b3ce2435b4e,"erhalten, gemeinsame Nutzung prüfen",2,tests/live_runner/fix150_final_integrity.test.js|tests/v4/fix150_batch23.test.js
+tests/v4/fixtures/batch25_payment_arrival.json,Spieldaten und Fixtures,435942,b3c7ef81b5087348,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/fix152_payment_arrival.test.js
+tests/v4/fixtures/batch26_gear_alias.json.gz,Spieldaten und Fixtures,303901,e447442b7132db57,"erhalten, gemeinsame Nutzung prüfen",2,tests/v4/fix153_gear_identity.test.js|tests/v4/r281_use_ammo.test.js
+tests/v4/fixtures/batch27_repair.json.gz,Spieldaten und Fixtures,167438,e7ec456fe87a78ed,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/fix154_repair_diagnostics.test.js
+tests/v4/fixtures/batch2_trade_people.json,Spieldaten und Fixtures,314899,c832ed4cbcab1057,"erhalten, gemeinsame Nutzung prüfen",8,tests/v4/patch_batch2_review.test.js|tests/v4/patch_batch2_trade_people.test.js|tests/v4/patch_failsoft.test.js
+tests/v4/fixtures/batch3_guild_purchase.json,Spieldaten und Fixtures,405560,b168c9eb752b98d7,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch_batch3_guild_purchase.test.js
+tests/v4/fixtures/batch4_place_repair.json,Spieldaten und Fixtures,5435,f56eda57224df226,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch_failsoft_part2.test.js
+tests/v4/fixtures/batch4_sale_scope.json,Spieldaten und Fixtures,13670,9ebc2e449e5b2358,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch_failsoft_part2.test.js
+tests/v4/fixtures/batch5_npc_presence.json,Spieldaten und Fixtures,3749,93dcd9de87aa1658,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch_protect110.test.js
+tests/v4/fixtures/batch6_guild_start.json,Spieldaten und Fixtures,74680,bec515fdf8a9613e,"erhalten, gemeinsame Nutzung prüfen",2,tests/v4/fix180_registration_planner.test.js|tests/v4/patch_guild_start111.test.js
+tests/v4/fixtures/batch7_payment_stairs.json,Spieldaten und Fixtures,338177,dd4f39550be8fafb,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch_payment_floor113.test.js
+tests/v4/fixtures/continuity210_creature_b7.json.gz,Spieldaten und Fixtures,11577,da3e62de0c8744a4,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/continuity210_travel_creatures.test.js
+tests/v4/fixtures/continuity210_name_a13.json.gz,Spieldaten und Fixtures,10974,7bad32b6252a3b07,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/continuity210_npc_identity.test.js
+tests/v4/fixtures/continuity210_objects.json.gz,Spieldaten und Fixtures,28955,e6b8077d6297511b,"erhalten, gemeinsame Nutzung prüfen",2,tests/v4/continuity210_objects.test.js|tests/v4/continuity211_objects.test.js
+tests/v4/fixtures/continuity210_travel_prefixes.json.gz,Spieldaten und Fixtures,82729,8385f718ad4ee332,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/continuity210_travel.test.js
+tests/v4/fixtures/continuity211_absent_birta_b17.json.gz,Spieldaten und Fixtures,14129,dd35556bfeadc59c,"erhalten, gemeinsame Nutzung prüfen",3,tests/v4/continuity211_absent_recall.test.js|tests/v4/r281_context_people.test.js|tests/v4/r281_context_semantic.test.js
+tests/v4/fixtures/continuity211_bread.json.gz,Spieldaten und Fixtures,12040,b6a76bb2f193c90e,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/continuity211_objects.test.js
+tests/v4/fixtures/continuity211_broth.json.gz,Spieldaten und Fixtures,9144,33830109939f41c4,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/continuity211_objects.test.js
+tests/v4/fixtures/continuity211_lia_b2.json.gz,Spieldaten und Fixtures,8760,68fb71b697136bf2,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/continuity211_npc.test.js
+tests/v4/fixtures/continuity211_travel.json.gz,Spieldaten und Fixtures,53273,9317db8891f89ff6,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/continuity211_travel.test.js
+tests/v4/fixtures/continuity211_wren_arrival.json.gz,Spieldaten und Fixtures,15378,72e836400be51737,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/continuity211_scene_order.test.js
+tests/v4/fixtures/greeting_macros_b1259.txt,Spieldaten und Fixtures,1764,9302eb6bc6e5e8b8,"erhalten, gemeinsame Nutzung prüfen",2,tests/v4/hotfix137_greeting_macros.test.js|tools/st_live/run_greeting.mjs
+tests/v4/fixtures/manual154_stealth.json.gz,Spieldaten und Fixtures,24017,d01ad549359ecdbd,"erhalten, gemeinsame Nutzung prüfen",3,tests/v4/fix155_sneak_movement.test.js|tests/v4/fix156_stealth_manner.test.js|tools/st_live/stealth_smoke.mjs
+tests/v4/fixtures/npc209_reference_prefix.json.gz,Spieldaten und Fixtures,22714,6ab89b36e37a2ef6,"erhalten, gemeinsame Nutzung prüfen",2,tests/v4/continuity211_npc.test.js|tests/v4/npc209_reference_recall.test.js
+tests/v4/fixtures/npc_e3_compact199.json.gz,Spieldaten und Fixtures,14798,57604715d1b3a3ec,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/npc_e3_compact.test.js
+tests/v4/fixtures/or282_originals.json.gz,Spieldaten und Fixtures,303141,36ab73c092df99bc,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/r282_or282.test.js
+tests/v4/fixtures/pilot01_npc_pulse.json.gz,Spieldaten und Fixtures,183142,319165ec7298c5a6,"erhalten, gemeinsame Nutzung prüfen",3,tests/v4/pilot01_lib.js|tools/st_live/host_cost_smoke.mjs|tools/st_live/pilot01_smoke.mjs
+tests/v4/fixtures/run10_private_cart.json,Spieldaten und Fixtures,8810,7ecff01b2925130d,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch10b_private_jobs.test.js
+tests/v4/fixtures/run10_satchel.json,Spieldaten und Fixtures,5960,5b36ae04f3ea81e2,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch10b_board_delivery.test.js
+tests/v4/fixtures/run12_boards.json,Spieldaten und Fixtures,7192,2b2dae6767e4941b,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch_run12.test.js
+tests/v4/fixtures/run12_e146.json,Spieldaten und Fixtures,224007,6d07d6b379fad33c,"erhalten, gemeinsame Nutzung prüfen",3,tests/v4/patch_run12.test.js|tests/v4/patch_run12_review.test.js|tests/v4/patch_run12_world.test.js
+tests/v4/fixtures/run12_world_tail.json,Spieldaten und Fixtures,235585,761f9f821586c76b,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch_run12_world.test.js
+tests/v4/fixtures/run13_boards.json,Spieldaten und Fixtures,202328,fbc8710ee04c085b,"erhalten, gemeinsame Nutzung prüfen",8,tests/v4/patch_batch101_guild.test.js|tests/v4/patch_f_progression.test.js|tests/v4/patch_run13_board.test.js
+tests/v4/fixtures/run13_people.json,Spieldaten und Fixtures,499250,4a2bcc1c8797aa86,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch_run13_people.test.js
+tests/v4/fixtures/run14_world.json,Spieldaten und Fixtures,187194,9bcd3a73bce73983,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch_run14_world.test.js
+tests/v4/fixtures/run15_gear.json,Spieldaten und Fixtures,267352,3c92bc9ef592f5cb,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch_run15_gear.test.js
+tests/v4/fixtures/run15_trade.json,Spieldaten und Fixtures,536080,b16c1176ed23f2d7,"erhalten, gemeinsame Nutzung prüfen",3,tests/v4/patch_run15_gear.test.js|tests/v4/patch_run15_trade.test.js|tests/v4/patch_run15_trade_review.test.js
+tests/v4/fixtures/run16.json,Spieldaten und Fixtures,323570,25f3e3d7311aac1a,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch_run16.test.js
+tests/v4/fixtures/run17.json,Spieldaten und Fixtures,323034,7f21c61eea0575c2,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch_run17.test.js
+tests/v4/fixtures/run18_entry.json,Spieldaten und Fixtures,306249,483d9c79024b6fc5,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch_run18_entry.test.js
+tests/v4/fixtures/run19.json,Spieldaten und Fixtures,594708,70d3447803798332,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch_run19.test.js
+tests/v4/fixtures/run1_attack_truth.json,Spieldaten und Fixtures,10855,8415577a49a6f959,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch10b3a.test.js
+tests/v4/fixtures/run20_technical.json,Spieldaten und Fixtures,591108,ec4a888e3c4a28af,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch_run20_technical.test.js
+tests/v4/fixtures/run21_habitat_catalog.json,Spieldaten und Fixtures,253295,fba0c64c000bc595,"erhalten, gemeinsame Nutzung prüfen",2,tests/v4/patch_prebatch99.test.js|tests/v4/patch_run21_habitat_catalog.test.js
+tests/v4/fixtures/run22_prebatch.json,Spieldaten und Fixtures,878827,deddec507ef8edd3,"erhalten, gemeinsame Nutzung prüfen",5,tests/v4/fix181_pulse_road_stop.test.js|tests/v4/patch_batch101_trade.test.js|tests/v4/patch_batch101_world.test.js
+tests/v4/fixtures/run7_delivery.json,Spieldaten und Fixtures,7173,e863ddcbc543e702,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch10b3b.test.js
+tests/v4/fixtures/run8_creative_warden.json,Spieldaten und Fixtures,26227,accdc75b12666592,"erhalten, gemeinsame Nutzung prüfen",2,tests/v4/patch10b3a.test.js|tests/v4/patch10b3a_review.test.js
+tests/v4/fixtures/run8_take_attempt.json,Spieldaten und Fixtures,774,e5bd0bef039582be,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/planner_take_attempt.test.js
+tests/v4/fixtures/user01_e2b172.json.gz,Spieldaten und Fixtures,55427,625e2b4d74403fd5,"erhalten, gemeinsame Nutzung prüfen",5,tests/v4/fix183_e3_v1.test.js|tests/v4/fix185_r1_creature_authority.test.js|tests/v4/npc_e2b.test.js
+tests/v4/fixtures/user01_stealth.json.gz,Spieldaten und Fixtures,94906,8f44662165aea387,"erhalten, gemeinsame Nutzung prüfen",4,tests/v4/fix156_stealth_manner.test.js|tests/v4/fix157_ui_qol.test.js|tools/st_live/stealth_smoke.mjs
+tests/v4/fixtures/user02_157.jsonl.gz,Spieldaten und Fixtures,99962,3590f5700cc522c1,"erhalten, gemeinsame Nutzung prüfen",10,tests/v4/bench_extract_revision.test.js|tests/v4/fix158_continuity.test.js|tests/v4/fix161_user_qol.test.js
+tests/v4/fixtures/user03_board158.json.gz,Spieldaten und Fixtures,14323,0630bb86fac6d770,"erhalten, gemeinsame Nutzung prüfen",2,tests/v4/fix159_board.test.js|tools/st_live/board159_smoke.mjs
+tests/v4/fixtures/user04_qol159.json.gz,Spieldaten und Fixtures,65072,5ebf6e19f145814d,"erhalten, gemeinsame Nutzung prüfen",15,tests/v4/bossloot193.test.js|tests/v4/fix160_user04_qol.test.js|tests/v4/fix161_user_qol.test.js
+tests/v4/fixtures/user05_202.json.gz,Spieldaten und Fixtures,219565,b8bc9b16d5e1e071,"erhalten, gemeinsame Nutzung prüfen",2,tests/v4/user05_qol.test.js|tools/st_live/user05_smoke.mjs
+tests/v4/fixtures/user08_205_entry_board.json.gz,Spieldaten und Fixtures,20772,85d6949d47732c2e,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/user08_entry_board.test.js
+tests/v4/fixtures/user08_205_trade.json.gz,Spieldaten und Fixtures,51641,794868dff3702da2,"erhalten, gemeinsame Nutzung prüfen",4,tests/v4/r281_gr2_catalog.test.js|tests/v4/r283_user24.test.js|tests/v4/trade_hud_207.test.js
+tests/v4/fixtures/user09_207.json.gz,Spieldaten und Fixtures,32957,29b6d23b15e710d0,"erhalten, gemeinsame Nutzung prüfen",1,tools/st_live/board159_smoke.mjs
+tests/v4/fixtures/user10_207.json.gz,Spieldaten und Fixtures,35993,b333c806e0ca558f,"erhalten, gemeinsame Nutzung prüfen",3,tests/v4/r282_review.test.js|tests/v4/user10_phase208.test.js|tools/st_live/board159_smoke.mjs
+tests/v4/fixtures/user12_bandit_states.json.gz,Spieldaten und Fixtures,31369,a17855121d3156c6,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/user12_combat.test.js
+tests/v4/fixtures/user12_bids.json.gz,Spieldaten und Fixtures,60266,e6573d64b229d62d,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/user12_trade.test.js
+tests/v4/fixtures/user12_edit_swipe.json.gz,Spieldaten und Fixtures,87444,c76e69928e74cc4a,"erhalten, gemeinsame Nutzung prüfen",0,
+tests/v4/fixtures/user12_initial_board.json.gz,Spieldaten und Fixtures,13447,86cc99bcba90c6a6,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/user12_board.test.js
+tests/v4/fixtures/user12_travel.json.gz,Spieldaten und Fixtures,29924,875f766dd19add7a,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/user12_travel.test.js
+tests/v4/fixtures/user20_270.json.gz,Spieldaten und Fixtures,95396,ad3ef28a874c81c7,"erhalten, gemeinsame Nutzung prüfen",16,tests/replay/movement_chain.test.js|tests/ui/e11_atmosphere_purity.test.js|tests/ui/e3_hub.test.js
+tests/v4/fixtures/user21_276.jsonl.gz,Spieldaten und Fixtures,76298,bd944d4b9657c312,"erhalten, gemeinsame Nutzung prüfen",12,tests/ui/e11_atmosphere_audio_select.test.js|tests/ui/e11_atmosphere_purity.test.js|tests/ui/r277_ui.test.js
+tests/v4/fixtures/user21_276_full.jsonl.gz,Spieldaten und Fixtures,113747,ee94883dec676dc0,"erhalten, gemeinsame Nutzung prüfen",17,tests/ui/r277_moments.test.js|tests/v4/arch2_p2_people.test.js|tests/v4/c278_npc.test.js
+tests/v4/fixtures/user22_277.jsonl.gz,Spieldaten und Fixtures,108035,48fb34d292a08b8d,"erhalten, gemeinsame Nutzung prüfen",29,tests/replay/movement_chain.test.js|tests/replay/r286_continuity.test.js|tests/replay/r286_inventory.test.js
+tests/v4/fixtures/user22_277_extractor_answers.json,Spieldaten und Fixtures,24403,2778beb00b55693d,"erhalten, gemeinsame Nutzung prüfen",2,tests/v4/k279_names.test.js|tests/v4/k279_party.test.js
+tests/v4/fixtures/user23_originals.json.gz,Spieldaten und Fixtures,14499,614a67cf16a6d86f,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/r283_user23.test.js
+tests/v4/fixtures/user24_283_board_answers.json,Spieldaten und Fixtures,11521,dfb89ce388c808e7,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/r287_board.test.js
+tests/v4/fixtures/user24_originals.json.gz,Spieldaten und Fixtures,93206,6fb33651d514b1dd,"erhalten, gemeinsame Nutzung prüfen",6,tests/replay/movement_chain.test.js|tests/replay/r286_open_authority.test.js|tests/v4/history_storage.test.js
+tests/v4/fixtures/user26_286_originals.json.gz,Spieldaten und Fixtures,44537,91b70b2da4b168a8,"erhalten, gemeinsame Nutzung prüfen",8,tests/v4/consolidated_search.test.js|tests/v4/k1_search_results.test.js|tests/v4/n10_1_search.test.js
+tests/v4/fixtures/user28_287_trade.json.gz,Spieldaten und Fixtures,128587,726df43722cf4510,"erhalten, gemeinsame Nutzung prüfen",7,tests/ui/u28_area_anchor.test.js|tests/ui/u28_trade_qty.test.js|tests/v4/u28_active_scene.test.js
+tests/v4/fixtures/user29_287.json.gz,Spieldaten und Fixtures,125122,83c45669ca17787b,"erhalten, gemeinsame Nutzung prüfen",17,tests/ui/stage_guild.test.js|tests/ui/u29_trade_hud.test.js|tests/v4/user29_ap1_helpers.test.js
+tests/v4/fixtures/user29_board_day1.json,Spieldaten und Fixtures,3818,b5b6d224ab50f541,"erhalten, gemeinsame Nutzung prüfen",2,tests/v4/stage_guild_routine.test.js|tests/v4/user29_ap6_board.test.js
+tests/v4/fixtures/user30_288.json.gz,Spieldaten und Fixtures,210334,6b432df0cac9185c,"erhalten, gemeinsame Nutzung prüfen",15,tests/ui/stage_atlas.test.js|tests/ui/stage_atlas_round2.test.js|tests/ui/stage_atlas_round3.test.js
+tests/v4/fixtures/user_qol161.json.gz,Spieldaten und Fixtures,123595,aef6e44cd078baa7,"erhalten, gemeinsame Nutzung prüfen",3,tests/v4/fix161_user_qol.test.js|tests/v4/user10_phase208.test.js|tools/st_live/ui161_smoke.mjs
+tests/v4/harness.js,Testhelfer,10442,2b528513b178316a,"erhalten, gemeinsame Nutzung prüfen",105,tests/live_runner/patch841_runner.test.js|tests/live_runner/patch842_runner.test.js|tests/v4/action_input.test.js
+tests/v4/host_lib.js,Testhelfer,2348,947c7f604cd42315,"erhalten, gemeinsame Nutzung prüfen",3,tests/v4/b1_current_rules.test.js|tests/v4/b1_start_record.test.js|tests/v4/hotfix137_greeting_macros.test.js
+tests/v4/live_0928.json,Spieldaten und Fixtures,20678,cd2ee27fa7876048,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/live_0928.test.js
+tests/v4/live_0930.json,Spieldaten und Fixtures,86783,0a37806213669e6d,"erhalten, gemeinsame Nutzung prüfen",7,tests/v4/gen35_envelope.test.js|tests/v4/gen35_ir.test.js|tests/v4/gen35_ownership.test.js
+tests/v4/live_0930b.json,Spieldaten und Fixtures,59977,c23322850c2800a3,"erhalten, gemeinsame Nutzung prüfen",7,tests/v4/gen35_envelope.test.js|tests/v4/gen35_ir.test.js|tests/v4/gen35_ownership.test.js
+tests/v4/live_0930c.json,Spieldaten und Fixtures,44869,cec6faf23a5e78fa,"erhalten, gemeinsame Nutzung prüfen",10,tests/v4/fixes_4_1_5.test.js|tests/v4/fixes_4_2_1.test.js|tests/v4/gen35_envelope.test.js
+tests/v4/live_1003.json,Spieldaten und Fixtures,8541,db603629b98d9112,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/planner_c2.test.js
+tests/v4/live_1003b.json,Spieldaten und Fixtures,96310,0441a58a9bea1cdf,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/planner_c4.test.js
+tests/v4/live_1004.json,Spieldaten und Fixtures,115856,7d00b5144ad7c7a8,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/planner_c5.test.js
+tests/v4/live_1004b.json,Spieldaten und Fixtures,130869,4d943b03f91a4060,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/planner_c6.test.js
+tests/v4/live_1007.json,Spieldaten und Fixtures,178466,a6130b8253ffdc36,"erhalten, gemeinsame Nutzung prüfen",5,tests/v4/c66.test.js|tests/v4/c662.test.js|tests/v4/c663.test.js
+tests/v4/live_1010.json,Spieldaten und Fixtures,59863,d1487ad02b462f8d,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/c662.test.js
+tests/v4/live_1015.json,Spieldaten und Fixtures,299361,9e4a158dd9be1abd,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/c664.test.js
+tests/v4/live_1016.json,Spieldaten und Fixtures,468256,7cb201ce84835e58,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/c665.test.js
+tests/v4/live_1018.json,Spieldaten und Fixtures,664411,38c5549a73d2df79,"erhalten, gemeinsame Nutzung prüfen",2,tests/v4/c666.test.js|tests/v4/c667.test.js
+tests/v4/live_1018_weald.json,Spieldaten und Fixtures,310874,de012447a3e5bafd,"erhalten, gemeinsame Nutzung prüfen",6,tests/v4/patch2.test.js|tests/v4/patch3.test.js|tests/v4/patch4.test.js
+tests/v4/live_1020.json,Spieldaten und Fixtures,217864,867f35cbd1d5486b,"erhalten, gemeinsame Nutzung prüfen",6,tests/v4/action_input.test.js|tests/v4/hotfix_scroll.test.js|tests/v4/patch71.test.js
+tests/v4/live_1020b.json,Spieldaten und Fixtures,88936,266d53ed3194e6f9,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/hotfix_721.test.js
+tests/v4/live_1021.json,Spieldaten und Fixtures,57191,fb6b15ac73b23b8f,"erhalten, gemeinsame Nutzung prüfen",3,tests/v4/board_1021.test.js|tests/v4/patch9c2a.test.js|tests/v4/patch9c2b.test.js
+tests/v4/live_1021b.json,Spieldaten und Fixtures,266522,cf471857e21e5a5b,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/combat_1021.test.js
+tests/v4/live_1021c.json,Spieldaten und Fixtures,303329,b69a795f89363d2e,"erhalten, gemeinsame Nutzung prüfen",2,tests/v4/patch8.test.js|tests/v4/patch9a.test.js
+tests/v4/live_1021d.json,Spieldaten und Fixtures,161551,bb5097c5d4d090a2,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch81.test.js
+tests/v4/live_1021e.json,Spieldaten und Fixtures,256679,601e6208393d5370,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch82.test.js
+tests/v4/live_1022a.json,Spieldaten und Fixtures,90079,0c4363596d5935f0,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/patch83.test.js
+tests/v4/live_1022b.json,Spieldaten und Fixtures,189911,e1b73f00f6c89eb3,"erhalten, gemeinsame Nutzung prüfen",4,tests/live_runner/live_runner.test.js|tests/live_runner/patch842_runner.test.js|tests/v4/c278_npc.test.js
+tests/v4/live_1022c.json,Spieldaten und Fixtures,291859,c440e8aec5c4366a,"erhalten, gemeinsame Nutzung prüfen",4,tests/live_runner/patch841_runner.test.js|tests/live_runner/patch842_runner.test.js|tests/v4/n10_hunt_search.test.js
+tests/v4/live_1022d.json,Spieldaten und Fixtures,401123,c0af67fee5790e41,"erhalten, gemeinsame Nutzung prüfen",3,tests/live_runner/patch842_runner.test.js|tests/v4/fix180_registration_planner.test.js|tests/v4/patch842.test.js
+tests/v4/live_1022e.json,Spieldaten und Fixtures,344509,aad9dc395b9ca629,"erhalten, gemeinsame Nutzung prüfen",4,tests/live_runner/patch843_runner.test.js|tests/live_runner/patch9a_runner.test.js|tests/v4/patch843.test.js
+tests/v4/live_1023b.json,Spieldaten und Fixtures,204800,d48c6c2a1af4294b,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/live_1023_fix.test.js
+tests/v4/live_1023c.json,Spieldaten und Fixtures,200479,24ab5ed1c6807615,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/live_1023c_fix.test.js
+tests/v4/npc_e3_compact_lib.js,Testhelfer,8089,3d9138d52c760c4f,"erhalten, gemeinsame Nutzung prüfen",1,tests/v4/npc_e3_compact.test.js
+tests/v4/patch8_lib.js,Testhelfer,11423,a53ccffe2bb7b0cf,"erhalten, gemeinsame Nutzung prüfen",199,tests/live_runner/npc_pulse_cards.test.js|tests/live_runner/npc_pulse_runner.test.js|tests/live_runner/open_current_test.test.js
+tests/v4/patch9d_fixtures.js,Testhelfer,3198,4ecaa3a383e10f91,"erhalten, gemeinsame Nutzung prüfen",5,tests/live_runner/patch9d_runner.test.js|tests/v4/patch9d.test.js|tests/v4/patch9d_live_fix.test.js
+tests/v4/pay_card.js,Testhelfer,989,c3545cb5caf32eb2,"erhalten, gemeinsame Nutzung prüfen",10,tests/replay/naturtest_chains.test.js|tests/replay/naturtest_finance.test.js|tests/v4/fix142_finance.test.js
+tests/v4/pilot01_lib.js,Testhelfer,5264,67e69d7f19f110d3,"erhalten, gemeinsame Nutzung prüfen",10,tests/v4/pilot01_k1_dungeon_entry.test.js|tests/v4/pilot01_k2_purchase_object.test.js|tests/v4/pilot01_k3_gear_context.test.js
+tests/v4/replay_lib.js,Testhelfer,6029,eb3db709b84d6fee,"erhalten, gemeinsame Nutzung prüfen",8,tests/v4/gen35_envelope.test.js|tests/v4/gen35_ir.test.js|tests/v4/gen35_scope.test.js
+tests/v4/wire_d.js,Testhelfer,547,ca03aeaf3ad54037,"erhalten, gemeinsame Nutzung prüfen",3,tests/v4/patch123_pp_prices.test.js|tests/v4/patch_run15_gear.test.js|tests/v4/patch_run15_trade_review.test.js
+tools/atlas/README.md,atlas,2595,7d8ba96822e4b527,"gezielt, kein pauschaler Start",4,tests/replay/replay.test.js|tools/replay/modern.mjs|tools/replay/replay.mjs
+tools/atlas/bake.py,atlas,4357,fd6c402bb2f065d3,"gezielt, kein pauschaler Start",0,
+tools/bench_extract.mjs,Werkzeug einzeln,21841,9dc4a16bece559fa,"gezielt, kein pauschaler Start",2,tests/v4/bench_extract_revision.test.js|tests/v4/patch82.test.js
+tools/browser_smoke.mjs,Werkzeug einzeln,24470,71a1179ca6cf759e,modernisieren,1,package.json
+tools/c_flag_off_diff.mjs,Werkzeug einzeln,5053,26cdc333002c0b91,"gezielt, kein pauschaler Start",2,tests/v4/planner_c2.test.js|tests/v4/planner_c4.test.js
+tools/context_measure.mjs,Werkzeug einzeln,14174,80e566c2b5175026,"gezielt, kein pauschaler Start",1,tests/v4/c278_npc.test.js
+tools/corpus/context_metrics.mjs,corpus,3823,67314e57715e2b68,"gezielt, kein pauschaler Start",3,tests/replay/context_metrics.test.js|tools/corpus/run.mjs|tools/replay/context_chain.mjs
+tools/corpus/import_originals.py,corpus,2766,b46e56193a5dca79,"gezielt, kein pauschaler Start",0,
+tools/corpus/run.mjs,corpus,22698,7f6c3519e2e0d790,"gezielt, kein pauschaler Start",13,tests/replay/context_metrics.test.js|tests/unit/st_sandbox.test.js|tests/v4/arch2_p2_corpus_return.test.js
+tools/counter_lab.mjs,Werkzeug einzeln,4132,d01b6262d0ece83a,"gezielt, kein pauschaler Start",0,
+tools/counter_player.js,Werkzeug einzeln,3463,ddeb277fb6edb5b6,"gezielt, kein pauschaler Start",1,tools/counter_lab.mjs
+tools/extract_adapter.mjs,Werkzeug einzeln,13129,8539741db92623d9,"gezielt, kein pauschaler Start",213,tests/helpers/movement_chain.js|tests/replay/fold_integrity.test.js|tests/replay/g23_270.test.js
+tools/gold/convert.mjs,gold,29129,696d2dad91a33c1a,"gezielt, kein pauschaler Start",23,tests/replay/location264.test.js|tests/replay/user18_266.test.js|tests/unit/v4_agency.test.js
+tools/gold/legacy_economy.mjs,gold,22248,266fc9ebd28a9430,"gezielt, kein pauschaler Start",1,tools/gold/convert.mjs
+tools/location_report.mjs,Werkzeug einzeln,13902,88fe740b113dce4b,"gezielt, kein pauschaler Start",1,tests/unit/location_report.test.js
+tools/lorebook_audit.mjs,Werkzeug einzeln,4695,a4f35285f94ab441,"gezielt, kein pauschaler Start",1,tests/unit/lorebook.test.js
+tools/lorebook_corpus_audit.mjs,Werkzeug einzeln,8500,88669e4e83aedd1b,"gezielt, kein pauschaler Start",0,
+tools/lorebook_st_check.mjs,Werkzeug einzeln,4889,83cdb042774aebe0,"gezielt, kein pauschaler Start",1,tools/st_live/run_c.mjs
+tools/media/Install-AverethMedia.ps1,media,3077,12f2c1343630023b,"gezielt, kein pauschaler Start",2,tests/ui/e11_atmosphere_install.test.js|tools/media/install_media.mjs
+tools/media/avereth_media_manifest.json,media,12844,5b056196ee8b2467,"gezielt, kein pauschaler Start",8,tests/ui/atmosphere_rig.js|tests/ui/e11_atmosphere_audio_select.test.js|tests/ui/e11_atmosphere_background.test.js
+tools/media/build_sfx.py,media,11839,28c9cc7d362e1a9a,"gezielt, kein pauschaler Start",0,
+tools/media/install_media.mjs,media,32149,40837256a57ae858,"gezielt, kein pauschaler Start",1,tests/ui/e11_atmosphere_install.test.js
+tools/model_budget_report.mjs,Werkzeug einzeln,3867,65cd6f7d0a7e2b84,"gezielt, kein pauschaler Start",1,tests/v4/fix187_planner_ran_out.test.js
+tools/names/check_npc_names.mjs,names,5027,4d82fcc15a92b993,"gezielt, kein pauschaler Start",1,tests/v4/user29_ap4_new_names.test.js
+tools/narrator_ab.mjs,Werkzeug einzeln,32300,84fa27d9fa477a01,"gezielt, kein pauschaler Start",1,tests/unit/narrator_ab.test.js
+tools/p0/check.mjs,p0,3530,2c926aebd21565c9,"separat, Zugang vor Start prüfen",2,tools/lorebook_st_check.mjs|tools/st_live/run_c.mjs
+tools/p0/draft/commands.json,p0,9726,990f647855f82223,"separat, Zugang vor Start prüfen",15,tests/replay/naturtest_travel.test.js|tests/unit/v4_agency.test.js|tests/v4/coverage.test.js
+tools/p0/draft/deltas.json,p0,7667,3ced1056039d323a,"separat, Zugang vor Start prüfen",19,tests/unit/v4_extract.test.js|tests/unit/v4_firewall.test.js|tests/v4/coverage.test.js
+tools/p0/lib/deltas.mjs,p0,19526,8b2e4c37837a39b7,"separat, Zugang vor Start prüfen",6,tests/p0/p0_lib.test.js|tests/p0/p0_spikes.test.js|tools/p0/report.mjs
+tools/p0/lib/interpreter.mjs,p0,7561,68036031cee39642,"separat, Zugang vor Start prüfen",6,tests/p0/p0_lib.test.js|tests/p0/p0_spikes.test.js|tests/unit/v4_agency.test.js
+tools/p0/lib/provider.mjs,p0,15640,5e5d9b87b63a7727,"separat, Zugang vor Start prüfen",12,tests/live_runner/patch841_runner.test.js|tests/p0/p0_backends.test.js|tests/p0/p0_lib.test.js
+tools/p0/lib/schema.mjs,p0,3587,9de120e55e37f2f4,"separat, Zugang vor Start prüfen",7,tests/p0/p0_backends.test.js|tests/p0/p0_lib.test.js|tests/p0/p0_spikes.test.js
+tools/p0/lib/score.mjs,p0,7685,f4997c1c2203ed9a,"separat, Zugang vor Start prüfen",6,tests/p0/p0_lib.test.js|tests/p0/p0_spikes.test.js|tests/unit/v4_agency.test.js
+tools/p0/lib/structured.mjs,p0,7056,b8853edd8ca14016,"separat, Zugang vor Start prüfen",7,tests/p0/p0_backends.test.js|tests/p0/p0_lib.test.js|tests/p0/p0_spikes.test.js
+tools/p0/lib/util.mjs,p0,6885,25e71c2f73a2dccd,"separat, Zugang vor Start prüfen",13,tests/p0/p0_lib.test.js|tests/p0/p0_spikes.test.js|tools/p0/check.mjs
+tools/p0/report.mjs,p0,2957,bbf52390118d117a,"separat, Zugang vor Start prüfen",23,tests/live_runner/live_runner.test.js|tests/live_runner/patch841_runner.test.js|tests/live_runner/patch842_runner.test.js
+tools/p0/rescore.mjs,p0,17543,3ffd65b8e2ed2835,"separat, Zugang vor Start prüfen",2,tests/p0/p0_lib.test.js|tests/unit/v4_firewall.test.js
+tools/p0/s0_cases.mjs,p0,27608,afae459b40a7dc93,"separat, Zugang vor Start prüfen",3,tests/p0/p0_backends.test.js|tests/p0/p0_spikes.test.js|tools/p0/s0_structured.mjs
+tools/p0/s0_structured.mjs,p0,26947,64342d5d105b4adc,"separat, Zugang vor Start prüfen",3,tests/p0/p0_backends.test.js|tests/p0/p0_spikes.test.js|tools/p0/report.mjs
+tools/p0/s1_interpreter.mjs,p0,24084,b83839fccaa370cd,"separat, Zugang vor Start prüfen",4,tests/p0/p0_lib.test.js|tests/p0/p0_spikes.test.js|tools/p0/report.mjs
+tools/p0/s2_deltas.mjs,p0,45493,cfc419cabef7f1cf,"separat, Zugang vor Start prüfen",5,tests/p0/p0_lib.test.js|tests/p0/p0_spikes.test.js|tools/p0/lib/deltas.mjs
+tools/p0/s3_prototype.mjs,p0,52063,15b123f6a2d29d52,"separat, Zugang vor Start prüfen",2,tests/p0/p0_spikes.test.js|tools/p0/report.mjs
+tools/replay/arch5_probe.mjs,Wiedergabe und Adapter,9681,985fbeac8d8240fe,"gezielt, kein pauschaler Start",0,
+tools/replay/arch5_reconcile.mjs,Wiedergabe und Adapter,28910,26ae644e2baa9964,"gezielt, kein pauschaler Start",1,tools/replay/arch5_probe.mjs
+tools/replay/area_k_chain.mjs,Wiedergabe und Adapter,11391,6c55d0049f01fe1d,"gezielt, kein pauschaler Start",1,tests/replay/area_k_chain.test.js
+tools/replay/build_corpus.mjs,Wiedergabe und Adapter,4684,fefe4dd51f60b5eb,"gezielt, kein pauschaler Start",2,tests/v4/batch191_lib.js|tools/replay/replay.mjs
+tools/replay/build_modern.py,Wiedergabe und Adapter,7254,fb942bb825c64107,"gezielt, kein pauschaler Start",1,tools/replay/build_naturtest.mjs
+tools/replay/build_naturtest.mjs,Wiedergabe und Adapter,7872,365d59c9141ca520,"gezielt, kein pauschaler Start",3,tests/replay/mechnt_hud.test.js|tests/replay/naturtest_hunt.test.js|tools/replay/naturtest.mjs
+tools/replay/context_chain.mjs,Wiedergabe und Adapter,13386,b0515e60921d1738,"gezielt, kein pauschaler Start",3,tests/replay/context_metrics.test.js|tools/corpus/context_metrics.mjs|tools/corpus/run.mjs
+tools/replay/contract_board_slot.mjs,Wiedergabe und Adapter,570,353acaa3eb0671f6,"gezielt, kein pauschaler Start",5,tests/v4/batch191_fixes.test.js|tests/v4/batch191_lib.js|tests/v4/pulse_npc_arrival.test.js
+tools/replay/contract_c.mjs,Wiedergabe und Adapter,4406,cd43eea33b892d56,"gezielt, kein pauschaler Start",12,tests/v4/harness.js|tests/v4/location190_movement.test.js|tests/v4/patch_batch10_followup.test.js
+tools/replay/contract_d.mjs,Wiedergabe und Adapter,1002,7816e4dcee448377,"gezielt, kein pauschaler Start",3,tests/v4/arch5_gpt_p34.test.js|tests/v4/wire_d.js|tools/replay/contract_c.mjs
+tools/replay/contract_f.mjs,Wiedergabe und Adapter,13920,ac43006f12b0c344,"gezielt, kein pauschaler Start",11,tests/v4/campaign_current.test.js|tests/v4/finance_legacy.js|tests/v4/fix138_finance.test.js
+tools/replay/mechanical_invariants.mjs,Wiedergabe und Adapter,21046,28f1775d03c3b34a,"gezielt, kein pauschaler Start",26,tests/replay/mechanical262.test.js|tests/v4/campaign_current.test.js|tests/v4/d4_recovery.test.js
+tools/replay/modern.mjs,Wiedergabe und Adapter,13099,2a0c77ede6af64a0,"gezielt, kein pauschaler Start",5,tools/replay/context_chain.mjs|tools/replay/mechanical_invariants.mjs|tools/replay/modern_rules.mjs
+tools/replay/modern_rules.mjs,Wiedergabe und Adapter,944,5c52712c0d1703a5,"gezielt, kein pauschaler Start",2,tests/replay/replay.test.js|tools/replay/modern.mjs
+tools/replay/naturtest.mjs,Wiedergabe und Adapter,9352,421d1e3a133740b6,"gezielt, kein pauschaler Start",57,tests/replay/mechnt_abandon.test.js|tests/replay/mechnt_band.test.js|tests/replay/mechnt_board.test.js
+tools/replay/naturtest_chains.mjs,Wiedergabe und Adapter,5148,c144c12d83047548,"gezielt, kein pauschaler Start",2,tests/replay/naturtest_chains.test.js|tools/replay/naturtest_travel_eval.mjs
+tools/replay/naturtest_travel_eval.mjs,Wiedergabe und Adapter,14910,6fe2c219d63d95b7,"gezielt, kein pauschaler Start",0,
+tools/replay/replay.mjs,Wiedergabe und Adapter,33542,4860edd9d35fad48,"gezielt, kein pauschaler Start",120,tests/replay/area_k_chain.test.js|tests/replay/chain.test.js|tests/replay/fold_integrity.test.js
+tools/replay/user16_scene.mjs,Wiedergabe und Adapter,27601,cb3b5fcf26a05b51,"gezielt, kein pauschaler Start",2,tests/replay/location264.test.js|tools/st_live/user16_scene_smoke.mjs
+tools/run_report.mjs,Werkzeug einzeln,21002,765858cb02d80f94,"gezielt, kein pauschaler Start",7,tests/unit/narrator_ab.test.js|tests/unit/run_report.test.js|tests/v4/patch82.test.js
+tools/sim/README.md,sim,4304,b942d8f086c9e104,"gezielt, kein pauschaler Start",4,tests/replay/replay.test.js|tools/replay/modern.mjs|tools/replay/replay.mjs
+tools/sim/balance/engine.mjs,sim,8153,54b3f65f3cbe173f,"gezielt, kein pauschaler Start",2,tools/sim/balance/followup.mjs|tools/sim/balance/run.mjs
+tools/sim/balance/followup.mjs,sim,2648,86c3b981dfce5bcb,"gezielt, kein pauschaler Start",0,
+tools/sim/balance/run.mjs,sim,7010,0bac97096cb32abd,"gezielt, kein pauschaler Start",13,tests/replay/context_metrics.test.js|tests/unit/st_sandbox.test.js|tests/v4/arch2_p2_corpus_return.test.js
+tools/sim/baseline.json,sim,88276,865fadc61e7c19de,"gezielt, kein pauschaler Start",3,tests/sim/combat.test.js|tools/location_report.mjs|tools/sim/combat.mjs
+tools/sim/combat.mjs,sim,10474,eb32a547f700476e,"gezielt, kein pauschaler Start",8,tests/sim/combat.test.js|tests/v4/balance198.test.js|tests/v4/organic_rank263.test.js
+tools/sim/package.py,sim,876,126031003da66e66,"gezielt, kein pauschaler Start",0,
+tools/st_live/action_host_smoke.mjs,"ST, Sandbox und Mock",4442,5c4a69c2a098c063,"gezielt, kein pauschaler Start",1,tools/st_live/run_c.mjs
+tools/st_live/action_hud_smoke.mjs,"ST, Sandbox und Mock",16832,51367bb5c8692a80,"gezielt, kein pauschaler Start",1,tools/st_live/run_c.mjs
+tools/st_live/action_review_smoke.mjs,"ST, Sandbox und Mock",7730,04ec3ef8aedb764f,"gezielt, kein pauschaler Start",1,tools/st_live/run_c.mjs
+tools/st_live/atmosphere_smoke.mjs,"ST, Sandbox und Mock",17079,1d3e4ce4bfa43e7e,"gezielt, kein pauschaler Start",3,tools/st_live/isolated.mjs|tools/st_live/run_c.mjs|tools/st_live/stage_media.mjs
+tools/st_live/bg272_smoke.mjs,"ST, Sandbox und Mock",13907,dd8410a37dcdcbda,"gezielt, kein pauschaler Start",4,tools/st_live/atmosphere_smoke.mjs|tools/st_live/isolated.mjs|tools/st_live/run_c.mjs
+tools/st_live/board159_smoke.mjs,"ST, Sandbox und Mock",13875,2ba5dfbdffd0085b,"gezielt, kein pauschaler Start",1,tools/st_live/run_c.mjs
+tools/st_live/bossloot193_smoke.mjs,"ST, Sandbox und Mock",3007,f9ea1e7421d4f103,"gezielt, kein pauschaler Start",1,tools/st_live/run_c.mjs
+tools/st_live/campaign277_board.json,"ST, Sandbox und Mock",2557,f983d1c9098c59c2,"gezielt, kein pauschaler Start",4,tools/st_live/campaign277_smoke.mjs|tools/st_live/campaign278_smoke.mjs|tools/st_live/campaign_base_smoke.mjs
+tools/st_live/campaign277_smoke.mjs,"ST, Sandbox und Mock",22339,f733b237a304b1d3,"gezielt, kein pauschaler Start",2,tools/st_live/isolated.mjs|tools/st_live/run_c.mjs
+tools/st_live/campaign278_smoke.mjs,"ST, Sandbox und Mock",22608,4e24bf9a71cdc87c,"gezielt, kein pauschaler Start",2,tools/st_live/isolated.mjs|tools/st_live/run_c.mjs
+tools/st_live/campaign_base_smoke.mjs,"ST, Sandbox und Mock",26173,fdb1051e0b5d08ac,"gezielt, kein pauschaler Start",2,tools/st_live/campaign_current_smoke.mjs|tools/st_live/run_c.mjs
+tools/st_live/campaign_current_smoke.mjs,"ST, Sandbox und Mock",30757,d3c0486230939b3b,"gezielt, kein pauschaler Start",3,tools/st_live/campaign_base_smoke.mjs|tools/st_live/isolated.mjs|tools/st_live/run_c.mjs
+tools/st_live/continuity_smoke.mjs,"ST, Sandbox und Mock",4344,ff362ddbadd80856,"gezielt, kein pauschaler Start",1,tools/st_live/run_c.mjs
+tools/st_live/finance_smoke.mjs,"ST, Sandbox und Mock",9391,5d724ce8c3a745c6,"gezielt, kein pauschaler Start",1,tools/st_live/run_c.mjs
+tools/st_live/fix276_smoke.mjs,"ST, Sandbox und Mock",30494,62c8e5e0b6a87fa9,"gezielt, kein pauschaler Start",3,tests/ui/r276_input.test.js|tools/st_live/isolated.mjs|tools/st_live/run_c.mjs
+tools/st_live/growth274_smoke.mjs,"ST, Sandbox und Mock",11996,ff3fd29d1737cea1,"gezielt, kein pauschaler Start",2,tools/st_live/isolated.mjs|tools/st_live/run_c.mjs
+tools/st_live/host_contract_smoke.mjs,"ST, Sandbox und Mock",12251,7a98e62b72663c12,"gezielt, kein pauschaler Start",2,tools/st_live/isolated.mjs|tools/st_live/run_c.mjs
+tools/st_live/host_cost_smoke.mjs,"ST, Sandbox und Mock",4448,af7f346d0165022f,"gezielt, kein pauschaler Start",1,tools/st_live/run_c.mjs
+tools/st_live/hub272_smoke.mjs,"ST, Sandbox und Mock",13638,86e38bd0148931d3,"gezielt, kein pauschaler Start",2,tools/st_live/isolated.mjs|tools/st_live/run_c.mjs
+tools/st_live/hub_helpers.mjs,"ST, Sandbox und Mock",1371,ae1285f575515317,"gezielt, kein pauschaler Start",12,tools/st_live/campaign277_smoke.mjs|tools/st_live/campaign278_smoke.mjs|tools/st_live/campaign_base_smoke.mjs
+tools/st_live/hud_matrix_cases.mjs,"ST, Sandbox und Mock",18217,10d8e609d43718ec,"gezielt, kein pauschaler Start",4,tests/replay/naturtest_hud_matrix.test.js|tests/replay/nutzertest_n9_approach.test.js|tools/st_live/hud_matrix_smoke.mjs
+tools/st_live/hud_matrix_smoke.mjs,"ST, Sandbox und Mock",19431,d0813b19dc11a4ce,"gezielt, kein pauschaler Start",5,tests/live_runner/hud_runner.test.js|tests/replay/naturtest_hud_matrix.test.js|tools/st_live/hud_matrix_cases.mjs
+tools/st_live/isolated.mjs,"ST, Sandbox und Mock",23384,eeeaf6a2b175f352,modernisieren,6,tests/unit/st_sandbox.test.js|tests/unit/test_profiles.test.js|tools/st_live/atmosphere_smoke.mjs
+tools/st_live/line279_smoke.mjs,"ST, Sandbox und Mock",19619,ee0efa77de12fbfc,"gezielt, kein pauschaler Start",3,tests/v4/k279_line.test.js|tools/st_live/isolated.mjs|tools/st_live/run_c.mjs
+tools/st_live/live.config.example.json,"ST, Sandbox und Mock",496,83d44c5ae167b169,"gezielt, kein pauschaler Start",1,tools/st_live/live/run_live.mjs
+tools/st_live/live.openrouter.example.json,"ST, Sandbox und Mock",469,5028702acf3f8b3d,"gezielt, kein pauschaler Start",0,
+tools/st_live/live/batch.mjs,"Naturtest, Profile und Auswertung",14895,cba922c4e68f0fe5,"separat, Zugang vor Start prüfen",7,tests/live_runner/batch_runner.test.js|tests/live_runner/npc_pulse_failure.test.js|tests/live_runner/npc_pulse_runner.test.js
+tools/st_live/live/calls.mjs,"Naturtest, Profile und Auswertung",6595,04ca059a3dd3127d,"separat, Zugang vor Start prüfen",9,tests/live_runner/c6651_runner.test.js|tests/live_runner/live_runner.test.js|tests/live_runner/patch841_runner.test.js
+tools/st_live/live/class_fixture.mjs,"Naturtest, Profile und Auswertung",2293,d0b0ac8da88a6055,"separat, Zugang vor Start prüfen",3,tests/live_runner/patch9d_live_fix.test.js|tests/live_runner/patch9d_runner.test.js|tools/st_live/live/run_live.mjs
+tools/st_live/live/driver.mjs,"Naturtest, Profile und Auswertung",49412,61e9c36b115633c5,"separat, Zugang vor Start prüfen",39,tests/live_runner/fix147_save_recovery.test.js|tests/live_runner/hud08_words_send.test.js|tests/live_runner/hud09_board.test.js
+tools/st_live/live/evaluator.mjs,"Naturtest, Profile und Auswertung",57926,0cbe8b2e34bff2ca,"separat, Zugang vor Start prüfen",24,tests/live_runner/fix150_final_integrity.test.js|tests/live_runner/live_runner.test.js|tests/live_runner/open_current_test.test.js
+tools/st_live/live/export.mjs,"Naturtest, Profile und Auswertung",3040,1ef4f1a8641675a9,"separat, Zugang vor Start prüfen",4,tests/live_runner/live_runner.test.js|tools/st_live/live/batch.mjs|tools/st_live/live/npc_pulse.mjs
+tools/st_live/live/guide.mjs,"Naturtest, Profile und Auswertung",5766,7ff627cd3c045f2b,"separat, Zugang vor Start prüfen",20,tests/live_runner/batch_runner.test.js|tests/live_runner/fix151_class_reminder.test.js|tests/live_runner/gear_preparation123.test.js
+tools/st_live/live/guides/current_test.json,"Naturtest, Profile und Auswertung",3380,10998a0a7afbe2e5,"separat, Zugang vor Start prüfen",0,
+tools/st_live/live/guides/guild_dungeon_loop.json,"Naturtest, Profile und Auswertung",4968,8c2f56dc96c54fe8,"separat, Zugang vor Start prüfen",0,
+tools/st_live/live/guides/natural_helper_progression.json,"Naturtest, Profile und Auswertung",4512,1dbb9049b2d1b20f,"separat, Zugang vor Start prüfen",0,
+tools/st_live/live/guides/npc_pulse_test.json,"Naturtest, Profile und Auswertung",4554,5033162d1d1f19e4,"separat, Zugang vor Start prüfen",6,tests/live_runner/npc_pulse_runner.test.js|tools/st_live/live/batch.mjs|tools/st_live/live/guide.mjs
+tools/st_live/live/guides/patch9d_fixture.json,"Naturtest, Profile und Auswertung",3346,d31352af43dd9e3c,"separat, Zugang vor Start prüfen",0,
+tools/st_live/live/guides/patch_8_4.json,"Naturtest, Profile und Auswertung",3123,5fd2a4114b59161c,"separat, Zugang vor Start prüfen",0,
+tools/st_live/live/guides/patch_8_dungeon_full.json,"Naturtest, Profile und Auswertung",3698,23e9bb10194da8dc,"separat, Zugang vor Start prüfen",0,
+tools/st_live/live/guides_naturtest/nt_a_tavern.json,"Naturtest, Profile und Auswertung",1500,2a950e1cc5fe996e,"separat, Zugang vor Start prüfen",0,
+tools/st_live/live/guides_naturtest/nt_b_town.json,"Naturtest, Profile und Auswertung",1380,b43eedbc53cc56fd,"separat, Zugang vor Start prüfen",0,
+tools/st_live/live/guides_naturtest/nt_c_travel.json,"Naturtest, Profile und Auswertung",1392,927e590d21931b72,"separat, Zugang vor Start prüfen",0,
+tools/st_live/live/guides_naturtest/nt_d_hunt.json,"Naturtest, Profile und Auswertung",1270,7c972bddfef32ab9,"separat, Zugang vor Start prüfen",0,
+tools/st_live/live/guides_naturtest/nt_e_dungeon.json,"Naturtest, Profile und Auswertung",1219,b4ab675c654eeec0,"separat, Zugang vor Start prüfen",0,
+tools/st_live/live/guides_naturtest/nt_f_trade.json,"Naturtest, Profile und Auswertung",1284,674b8d4f1cbaf149,"separat, Zugang vor Start prüfen",0,
+tools/st_live/live/guides_naturtest/nt_g_object.json,"Naturtest, Profile und Auswertung",1226,a82c59df772e6a9a,"separat, Zugang vor Start prüfen",0,
+tools/st_live/live/guides_naturtest/nt_h_encounter.json,"Naturtest, Profile und Auswertung",1239,5f3513b84ede683a,"separat, Zugang vor Start prüfen",0,
+tools/st_live/live/guides_naturtest/nt_p2_mage.json,"Naturtest, Profile und Auswertung",1541,efb348b1d21ae923,"separat, Zugang vor Start prüfen",0,
+tools/st_live/live/guides_naturtest/nt_p2_rogue.json,"Naturtest, Profile und Auswertung",1542,29e6b72c21a219d8,"separat, Zugang vor Start prüfen",0,
+tools/st_live/live/guides_naturtest/nt_p2_warrior.json,"Naturtest, Profile und Auswertung",1538,a665b270395d474a,"separat, Zugang vor Start prüfen",0,
+tools/st_live/live/hud.mjs,"Naturtest, Profile und Auswertung",11314,4499e9ff95cdebcf,"separat, Zugang vor Start prüfen",13,tests/live_runner/hud09_board.test.js|tests/live_runner/hud12_fold.test.js|tests/live_runner/hud13_ground.test.js
+tools/st_live/live/import_profile.mjs,"Naturtest, Profile und Auswertung",23987,43f94dfb286b73a0,"separat, Zugang vor Start prüfen",11,tests/live_runner/live_runner.test.js|tests/live_runner/openrouter_single.test.js|tests/live_runner/preflight.test.js
+tools/st_live/live/lib.mjs,"Naturtest, Profile und Auswertung",6086,f6849c09867063f7,"separat, Zugang vor Start prüfen",14,tests/live_runner/live_runner.test.js|tests/live_runner/preflight.test.js|tests/live_runner/server_start.test.js
+tools/st_live/live/npc_pulse.mjs,"Naturtest, Profile und Auswertung",38762,9db03e035a475a86,"separat, Zugang vor Start prüfen",7,tests/live_runner/npc_pulse_cards.test.js|tests/live_runner/npc_pulse_failure.test.js|tests/live_runner/npc_pulse_runner.test.js
+tools/st_live/live/openrouter.mjs,"Naturtest, Profile und Auswertung",2841,2ce869a722254790,"separat, Zugang vor Start prüfen",3,tests/live_runner/openrouter_single.test.js|tests/live_runner/preflight.test.js|tools/st_live/live/run_live.mjs
+tools/st_live/live/player_profiles/user_v1.json,"Naturtest, Profile und Auswertung",7755,c1b6c671cbaf398f,"separat, Zugang vor Start prüfen",1,tests/live_runner/player_profile.test.js
+tools/st_live/live/player_profiles/user_v2.json,"Naturtest, Profile und Auswertung",8428,f5d9bcafa58c90d6,"separat, Zugang vor Start prüfen",0,
+tools/st_live/live/player_profiles/user_v3.json,"Naturtest, Profile und Auswertung",9540,9927621c447ec2e6,"separat, Zugang vor Start prüfen",0,
+tools/st_live/live/players.mjs,"Naturtest, Profile und Auswertung",38968,932cf9a2379c8aac,"separat, Zugang vor Start prüfen",19,tests/live_runner/batch_runner.test.js|tests/live_runner/fix151_class_reminder.test.js|tests/live_runner/gear_preparation123.test.js
+tools/st_live/live/preflight.mjs,"Naturtest, Profile und Auswertung",7321,aa67b0a8293d5468,"separat, Zugang vor Start prüfen",2,tests/live_runner/preflight.test.js|tools/st_live/live/run_live.mjs
+tools/st_live/live/profile.mjs,"Naturtest, Profile und Auswertung",9603,7dc3a8b36b99d0c5,"separat, Zugang vor Start prüfen",19,tests/live_runner/live_runner.test.js|tests/live_runner/openrouter_single.test.js|tests/live_runner/patch841_runner.test.js
+tools/st_live/live/report.mjs,"Naturtest, Profile und Auswertung",23710,498d45be228eddc2,"separat, Zugang vor Start prüfen",24,tests/live_runner/live_runner.test.js|tests/live_runner/patch841_runner.test.js|tests/live_runner/patch842_runner.test.js
+tools/st_live/live/run_live.mjs,"Naturtest, Profile und Auswertung",60345,e6b01d43b6a2b6ce,"separat, Zugang vor Start prüfen",20,tests/live_runner/batch_runner.test.js|tests/live_runner/hud08_words_send.test.js|tests/live_runner/hud_runner.test.js
+tools/st_live/live/scenarios.mjs,"Naturtest, Profile und Auswertung",7170,489709aea57f04a2,"separat, Zugang vor Start prüfen",9,tests/live_runner/batch_runner.test.js|tests/live_runner/gear_preparation123.test.js|tests/live_runner/npc_pulse_failure.test.js
+tools/st_live/live/selftest.mjs,"Naturtest, Profile und Auswertung",23691,716c169c9e48a76a,"separat, Zugang vor Start prüfen",4,tests/live_runner/live_runner.test.js|tests/live_runner/patch841_runner.test.js|tools/st_live/live/stub_provider.mjs
+tools/st_live/live/server.mjs,"Naturtest, Profile und Auswertung",5100,08db1b8a665240d0,"separat, Zugang vor Start prüfen",4,tests/live_runner/server_start.test.js|tools/st_live/live/calls.mjs|tools/st_live/live/profile.mjs
+tools/st_live/live/stub_provider.mjs,"Naturtest, Profile und Auswertung",5683,b4da2105ef17d749,"separat, Zugang vor Start prüfen",4,tests/live_runner/patch841_runner.test.js|tools/st_live/live/report.mjs|tools/st_live/live/run_live.mjs
+tools/st_live/narrator_streaming_smoke.mjs,"ST, Sandbox und Mock",24222,6dc833b5c118ee76,"gezielt, kein pauschaler Start",1,tools/st_live/run_c.mjs
+tools/st_live/native_world_save_smoke.mjs,"ST, Sandbox und Mock",3253,b66b3e7c88e096d2,"gezielt, kein pauschaler Start",1,tools/st_live/run_c.mjs
+tools/st_live/npc169_smoke.mjs,"ST, Sandbox und Mock",10656,7aa8a1b3c1721d4f,"gezielt, kein pauschaler Start",2,tools/st_live/isolated.mjs|tools/st_live/run_c.mjs
+tools/st_live/npc172_smoke.mjs,"ST, Sandbox und Mock",14269,ef2acb0502062742,"gezielt, kein pauschaler Start",2,tools/st_live/isolated.mjs|tools/st_live/run_c.mjs
+tools/st_live/ops273_smoke.mjs,"ST, Sandbox und Mock",22245,b66c543aa465f504,"gezielt, kein pauschaler Start",2,tools/st_live/isolated.mjs|tools/st_live/run_c.mjs
+tools/st_live/party217_smoke.mjs,"ST, Sandbox und Mock",23420,5f6a1ce7404db68a,"gezielt, kein pauschaler Start",1,tools/st_live/run_c.mjs
+tools/st_live/people275_smoke.mjs,"ST, Sandbox und Mock",10919,f47d40bb5401e538,"gezielt, kein pauschaler Start",2,tools/st_live/isolated.mjs|tools/st_live/run_c.mjs
+tools/st_live/pilot01_smoke.mjs,"ST, Sandbox und Mock",18976,63eac17defbf911b,"gezielt, kein pauschaler Start",1,tools/st_live/run_c.mjs
+tools/st_live/prefix_tokens.py,"ST, Sandbox und Mock",1372,f9646a606a51703f,"gezielt, kein pauschaler Start",1,tools/st_live/prompt_prefix_smoke.mjs
+tools/st_live/prompt_prefix_smoke.mjs,"ST, Sandbox und Mock",4803,b80a52c84c266217,"gezielt, kein pauschaler Start",1,tools/st_live/run_c.mjs
+tools/st_live/pulse162_smoke.mjs,"ST, Sandbox und Mock",8564,3464f7a3ebc84c56,"gezielt, kein pauschaler Start",1,tools/st_live/run_c.mjs
+tools/st_live/pulse164_smoke.mjs,"ST, Sandbox und Mock",12333,d1347538eb0c1847,"gezielt, kein pauschaler Start",1,tools/st_live/run_c.mjs
+tools/st_live/pulse167_smoke.mjs,"ST, Sandbox und Mock",11434,ae1c5acd7241f42a,"gezielt, kein pauschaler Start",1,tools/st_live/run_c.mjs
+tools/st_live/qol160_smoke.mjs,"ST, Sandbox und Mock",5698,471c09fa5134bec1,"gezielt, kein pauschaler Start",1,tools/st_live/run_c.mjs
+tools/st_live/reread_smoke.mjs,"ST, Sandbox und Mock",5220,e1db86be88315e59,"gezielt, kein pauschaler Start",2,tools/st_live/isolated.mjs|tools/st_live/run_c.mjs
+tools/st_live/run.mjs,"ST, Sandbox und Mock",33919,360e3d7922d49799,"separat, Zugang vor Start prüfen",13,tests/replay/context_metrics.test.js|tests/unit/st_sandbox.test.js|tests/v4/arch2_p2_corpus_return.test.js
+tools/st_live/run_c.mjs,"ST, Sandbox und Mock",73786,431de8bab590ec10,"separat, Zugang vor Start prüfen",16,tests/unit/st_sandbox.test.js|tools/lorebook_st_check.mjs|tools/st_live/campaign278_smoke.mjs
+tools/st_live/run_greeting.mjs,"ST, Sandbox und Mock",18109,3c1eb04c2e15679c,"separat, Zugang vor Start prüfen",2,tests/unit/st_sandbox.test.js|tests/v4/hotfix137_greeting_macros.test.js
+tools/st_live/run_v4.mjs,"ST, Sandbox und Mock",25643,f197b6d6c39bd7c3,"separat, Zugang vor Start prüfen",4,tests/unit/st_sandbox.test.js|tools/st_live/run_c.mjs|tools/st_live/setup.mjs
+tools/st_live/safe_input_timing.mjs,"ST, Sandbox und Mock",1585,0faf29303c6d6b49,"gezielt, kein pauschaler Start",3,tools/st_live/board159_smoke.mjs|tools/st_live/trade_hud_smoke.mjs|tools/st_live/user07_camp_smoke.mjs
+tools/st_live/sandbox.mjs,"ST, Sandbox und Mock",10919,d19b0d7fcb9322f8,"gezielt, kein pauschaler Start",10,tests/unit/st_sandbox.test.js|tools/st_live/isolated.mjs|tools/st_live/narrator_streaming_smoke.mjs
+tools/st_live/setup.mjs,"ST, Sandbox und Mock",4857,1526c8a7944ee12e,"separat, Zugang vor Start prüfen",4,tests/unit/st_sandbox.test.js|tools/lorebook_audit.mjs|tools/st_live/run.mjs
+tools/st_live/stage_atelier.mjs,Bühnenprobe,6908,4f47cc1a586ba9df,"gezielt, kein pauschaler Start",0,
+tools/st_live/stage_atlas.mjs,Bühnenprobe,9954,f044343182e60b39,"gezielt, kein pauschaler Start",0,
+tools/st_live/stage_combat.mjs,Bühnenprobe,8137,a0971ff44e219f90,"gezielt, kein pauschaler Start",1,tools/st_live/stage_replay.mjs
+tools/st_live/stage_counter.mjs,Bühnenprobe,5062,9162bce74779bc6e,"gezielt, kein pauschaler Start",0,
+tools/st_live/stage_film.mjs,Bühnenprobe,12358,0b0566173e9f1e3c,"gezielt, kein pauschaler Start",0,
+tools/st_live/stage_film_capture.mjs,Bühnenprobe,4678,f743a737be76ed9f,"gezielt, kein pauschaler Start",1,tools/st_live/stage_film.mjs
+tools/st_live/stage_film_sound.mjs,Bühnenprobe,4204,999d6a22d8fdf164,"gezielt, kein pauschaler Start",1,tools/st_live/stage_film.mjs
+tools/st_live/stage_final.mjs,Bühnenprobe,5961,30c6fb61e5e75a87,"gezielt, kein pauschaler Start",0,
+tools/st_live/stage_guild.mjs,Bühnenprobe,7633,989f8cde64507b3a,"gezielt, kein pauschaler Start",0,
+tools/st_live/stage_journey.mjs,Bühnenprobe,16067,2b576ecb6a765425,"gezielt, kein pauschaler Start",1,tools/st_live/stage_smoke.mjs
+tools/st_live/stage_media.mjs,Bühnenprobe,7552,469ba679c9bac4d5,"gezielt, kein pauschaler Start",0,
+tools/st_live/stage_presence.mjs,Bühnenprobe,5690,c3c82104951264ed,"gezielt, kein pauschaler Start",0,
+tools/st_live/stage_replay.mjs,Bühnenprobe,11901,36a9ea74fc501789,"gezielt, kein pauschaler Start",4,tools/st_live/stage_atlas.mjs|tools/st_live/stage_guild.mjs|tools/st_live/stage_presence.mjs
+tools/st_live/stage_replay_capture.mjs,Bühnenprobe,3258,25ed9eff3547ca9f,"gezielt, kein pauschaler Start",1,tools/st_live/stage_replay.mjs
+tools/st_live/stage_smoke.mjs,Bühnenprobe,6777,8d60a74180cb7c90,"gezielt, kein pauschaler Start",11,tools/st_live/run_c.mjs|tools/st_live/stage_atlas.mjs|tools/st_live/stage_combat.mjs
+tools/st_live/stage_visits.mjs,Bühnenprobe,5395,fe6e5a33ff20d7b8,"gezielt, kein pauschaler Start",0,
+tools/st_live/stage_world.mjs,Bühnenprobe,8344,41bb9e239519e01b,"gezielt, kein pauschaler Start",0,
+tools/st_live/stealth_smoke.mjs,"ST, Sandbox und Mock",6482,8216718cd63ddf62,"gezielt, kein pauschaler Start",1,tools/st_live/run_c.mjs
+tools/st_live/trade_hud_smoke.mjs,"ST, Sandbox und Mock",17896,a45ad092857e6de3,"gezielt, kein pauschaler Start",1,tools/st_live/run_c.mjs
+tools/st_live/travel271_smoke.mjs,"ST, Sandbox und Mock",13365,2e6eb0db9280dafb,"gezielt, kein pauschaler Start",2,tools/st_live/isolated.mjs|tools/st_live/run_c.mjs
+tools/st_live/ui161_smoke.mjs,"ST, Sandbox und Mock",13159,e1db51fc535b0691,"gezielt, kein pauschaler Start",1,tools/st_live/run_c.mjs
+tools/st_live/ui_smoke.mjs,"ST, Sandbox und Mock",4860,3d9f75ffc91e04e4,"gezielt, kein pauschaler Start",1,tools/st_live/run_c.mjs
+tools/st_live/user05_smoke.mjs,"ST, Sandbox und Mock",16900,391bed317f41a4f1,"gezielt, kein pauschaler Start",1,tools/st_live/run_c.mjs
+tools/st_live/user07_camp_smoke.mjs,"ST, Sandbox und Mock",4693,7e0784fe56829d37,"gezielt, kein pauschaler Start",1,tools/st_live/run_c.mjs
+tools/st_live/user16_scene_smoke.mjs,"ST, Sandbox und Mock",3952,6e5ac879cc6d0528,"gezielt, kein pauschaler Start",1,tools/st_live/run_c.mjs
+tools/st_live/world_sheets.mjs,"ST, Sandbox und Mock",4747,c9cb241a98751a5e,"gezielt, kein pauschaler Start",0,
+tools/stage_gallery/README.md,stage_gallery,2743,c6f5cad2ebe3041a,"gezielt, kein pauschaler Start",4,tests/replay/replay.test.js|tools/replay/modern.mjs|tools/replay/replay.mjs
+tools/stage_gallery/build.mjs,stage_gallery,1764,1aa3746bc608378a,"gezielt, kein pauschaler Start",0,
+tools/stage_gallery/collect.mjs,stage_gallery,6467,437dacf545090ef7,"gezielt, kein pauschaler Start",1,tools/stage_gallery/build.mjs
+tools/stage_gallery/counters.mjs,stage_gallery,666,511ea6169e2591d7,"gezielt, kein pauschaler Start",2,tests/ui/stage_iv_counter.test.js|tools/stage_gallery/collect.mjs
+tools/stage_gallery/duels.mjs,stage_gallery,5679,691f4e6d286b2f79,"gezielt, kein pauschaler Start",9,tests/ui/stage_final_awareness.test.js|tests/ui/stage_final_costume.test.js|tests/ui/stage_final_takes.test.js
+tools/stage_gallery/gallery.css,stage_gallery,6952,82b4053d51d640ec,"gezielt, kein pauschaler Start",1,tools/stage_gallery/build.mjs
+tools/stage_gallery/index.html,stage_gallery,2699,6baf583bfa2b7432,"gezielt, kein pauschaler Start",2,tools/stage_gallery/build.mjs|tools/stage_gallery/verify.mjs
+tools/stage_gallery/looks.mjs,stage_gallery,3629,33fa2b7cdd650be2,"gezielt, kein pauschaler Start",1,tools/stage_gallery/collect.mjs
+tools/stage_gallery/player.js,stage_gallery,10238,496303c7bbf3fe94,"gezielt, kein pauschaler Start",5,tools/counter_lab.mjs|tools/st_live/live/players.mjs|tools/st_live/live/run_live.mjs
+tools/stage_gallery/reference.mjs,stage_gallery,1551,93ef44766231516c,"gezielt, kein pauschaler Start",1,tools/stage_gallery/build.mjs
+tools/stage_gallery/verify.mjs,stage_gallery,6289,586cb21f38ed85bf,"gezielt, kein pauschaler Start",0,
+tools/stage_gallery/workshop.js,stage_gallery,7689,120e63d239523137,"gezielt, kein pauschaler Start",1,tools/stage_gallery/player.js
+tools/test_profile.mjs,Werkzeug einzeln,6013,34d68d0d2b5d8e05,modernisieren,3,tests/ui/atmosphere_rig.js|tests/unit/test_profiles.test.js|package.json
+tools/v4_diff.mjs,Werkzeug einzeln,11173,7917c1a168aecb74,"gezielt, kein pauschaler Start",1,tests/v4/replay_lib.js
+tools/wi_sim.mjs,Werkzeug einzeln,15236,2b34923b116e14bc,"gezielt, kein pauschaler Start",5,tests/unit/lorebook.test.js|tests/v4/board_1021.test.js|tools/lorebook_audit.mjs

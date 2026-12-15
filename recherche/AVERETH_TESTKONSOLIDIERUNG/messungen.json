@@ -1,0 +1,426 @@
+{
+  "stand": "c6940e92d779ca91fb9ed93b2af1813688634d8e",
+  "phasen": [
+    {
+      "phase": "core",
+      "exit": 0,
+      "wall_s": 194.168,
+      "cpu_s": 617.174
+    },
+    {
+      "phase": "ui",
+      "exit": 1,
+      "wall_s": 51.627,
+      "cpu_s": 111.922
+    },
+    {
+      "phase": "replay",
+      "exit": 0,
+      "wall_s": 59.035,
+      "cpu_s": 158.651
+    },
+    {
+      "phase": "host",
+      "exit": 0,
+      "wall_s": 5.859,
+      "cpu_s": 6.656
+    },
+    {
+      "phase": "tools",
+      "exit": 1,
+      "wall_s": 12.657,
+      "cpu_s": 34.731
+    },
+    {
+      "phase": "legacy",
+      "exit": 1,
+      "wall_s": 2.138,
+      "cpu_s": 7.167
+    },
+    {
+      "phase": "batch",
+      "exit": 0,
+      "wall_s": 156.492,
+      "cpu_s": 175.203
+    },
+    {
+      "phase": "modern",
+      "exit": 0,
+      "wall_s": 43.953,
+      "cpu_s": 39.812
+    },
+    {
+      "phase": "uiretry",
+      "exit": 0,
+      "wall_s": 53.137,
+      "cpu_s": 66.934
+    },
+    {
+      "phase": "toolsretry",
+      "exit": 0,
+      "wall_s": 62.697,
+      "cpu_s": 32.939
+    },
+    {
+      "phase": "legacyretry",
+      "exit": 1,
+      "wall_s": 0.403,
+      "cpu_s": 0.5
+    },
+    {
+      "phase": "sim",
+      "exit": 0,
+      "wall_s": 0.358,
+      "cpu_s": 0.412
+    },
+    {
+      "phase": "browser",
+      "exit": 1,
+      "wall_s": 11.095,
+      "cpu_s": 3.852
+    },
+    {
+      "phase": "audit",
+      "exit": 0,
+      "wall_s": 23.99,
+      "cpu_s": 29.693
+    },
+    {
+      "phase": "M13",
+      "exit": 1,
+      "wall_s": 1.823,
+      "cpu_s": 3.263
+    },
+    {
+      "phase": "M14",
+      "exit": 1,
+      "wall_s": 1.807,
+      "cpu_s": 4.251
+    },
+    {
+      "phase": "M1",
+      "exit": 1,
+      "wall_s": 6.388,
+      "cpu_s": 13.997
+    },
+    {
+      "phase": "M2",
+      "exit": 1,
+      "wall_s": 2.383,
+      "cpu_s": 4.901
+    },
+    {
+      "phase": "M3",
+      "exit": 1,
+      "wall_s": 9.062,
+      "cpu_s": 22.239
+    },
+    {
+      "phase": "M4",
+      "exit": 1,
+      "wall_s": 5.635,
+      "cpu_s": 13.02
+    },
+    {
+      "phase": "M5",
+      "exit": 1,
+      "wall_s": 2.055,
+      "cpu_s": 3.002
+    },
+    {
+      "phase": "M6",
+      "exit": 0,
+      "wall_s": 2.107,
+      "cpu_s": 3.171
+    },
+    {
+      "phase": "M7",
+      "exit": 1,
+      "wall_s": 3.956,
+      "cpu_s": 4.865
+    },
+    {
+      "phase": "M8",
+      "exit": 1,
+      "wall_s": 3.109,
+      "cpu_s": 6.311
+    },
+    {
+      "phase": "M9",
+      "exit": 1,
+      "wall_s": 5.242,
+      "cpu_s": 13.549
+    },
+    {
+      "phase": "M10",
+      "exit": 1,
+      "wall_s": 9.513,
+      "cpu_s": 23.26
+    },
+    {
+      "phase": "M11",
+      "exit": 1,
+      "wall_s": 2.523,
+      "cpu_s": 4.736
+    },
+    {
+      "phase": "M12",
+      "exit": 0,
+      "wall_s": 7.372,
+      "cpu_s": 14.182
+    },
+    {
+      "phase": "uiok",
+      "exit": 0,
+      "wall_s": 75.563,
+      "cpu_s": 180.245
+    },
+    {
+      "phase": "toolsok",
+      "exit": 0,
+      "wall_s": 62.021,
+      "cpu_s": 67.406
+    },
+    {
+      "phase": "schutz",
+      "exit": 0,
+      "wall_s": 9.142,
+      "cpu_s": 32.113
+    },
+    {
+      "phase": "wiederholung",
+      "exit": 0,
+      "wall_s": 16.372,
+      "cpu_s": 21.103
+    },
+    {
+      "phase": "handel",
+      "exit": 0,
+      "wall_s": 22.686,
+      "cpu_s": 31.86
+    },
+    {
+      "phase": "parallel1",
+      "exit": 0,
+      "wall_s": 19.713,
+      "cpu_s": 26.554
+    },
+    {
+      "phase": "parallel4",
+      "exit": 0,
+      "wall_s": 9.711,
+      "cpu_s": 30.71
+    },
+    {
+      "phase": "target",
+      "exit": 0,
+      "wall_s": 9.583,
+      "cpu_s": 14.345
+    },
+    {
+      "phase": "targetareas",
+      "exit": 0,
+      "wall_s": 12.085,
+      "cpu_s": 17.523
+    },
+    {
+      "phase": "M15modern",
+      "exit": 0,
+      "wall_s": 28.362,
+      "cpu_s": 35.188
+    },
+    {
+      "phase": "M15unit",
+      "exit": 1,
+      "wall_s": 2.014,
+      "cpu_s": 4.288
+    },
+    {
+      "phase": "M1e",
+      "exit": 1,
+      "wall_s": 5.958,
+      "cpu_s": 11.828
+    },
+    {
+      "phase": "M9e",
+      "exit": 1,
+      "wall_s": 4.426,
+      "cpu_s": 10.429
+    },
+    {
+      "phase": "M12e",
+      "exit": 0,
+      "wall_s": 11.437,
+      "cpu_s": 23.591
+    },
+    {
+      "phase": "chains",
+      "exit": 0,
+      "wall_s": 75.464,
+      "cpu_s": 105.023
+    },
+    {
+      "phase": "M16",
+      "exit": 1,
+      "wall_s": 10.24,
+      "cpu_s": 27.538
+    },
+    {
+      "phase": "M17",
+      "exit": 1,
+      "wall_s": 8.534,
+      "cpu_s": 21.93
+    },
+    {
+      "phase": "M18",
+      "exit": 1,
+      "wall_s": 8.719,
+      "cpu_s": 18.6
+    }
+  ],
+  "auswahl": {
+    "schutz": [
+      "v4/action_persistence",
+      "v4/stage_trade_routine",
+      "ui/stage_atelier",
+      "ui/stage_atlas",
+      "v4/r281_dungeon_lifecycle",
+      "v4/n10_per",
+      "replay/chain",
+      "v4/arch4_failsoft",
+      "v4/stage_guild_routine",
+      "replay/area_k_chain",
+      "v4/mech_hunt",
+      "v4/p03_geometry",
+      "v4/campaign_current"
+    ],
+    "wiederholung": [
+      "replay/replay"
+    ],
+    "handel": [
+      "ui/stage_atelier",
+      "v4/stage_trade_routine",
+      "ui/stage_guild",
+      "v4/user30_gpt_rest_trade"
+    ],
+    "pilot": [
+      "v4/action_persistence",
+      "v4/stage_trade_routine",
+      "ui/stage_atelier",
+      "ui/stage_atlas",
+      "v4/r281_dungeon_lifecycle",
+      "v4/n10_per",
+      "replay/chain",
+      "v4/arch4_failsoft",
+      "v4/stage_guild_routine",
+      "replay/area_k_chain",
+      "v4/mech_hunt",
+      "v4/p03_geometry",
+      "v4/campaign_current",
+      "v4/native_actions_212",
+      "v4/pulse_a"
+    ]
+  },
+  "pilot_messwerte": "pilot.csv",
+  "st_isoliert": [
+    {
+      "mode": "campaign_current",
+      "exit": 1,
+      "checks": 78,
+      "failed": [
+        "noPageErrors"
+      ],
+      "seconds": 189
+    },
+    {
+      "mode": "stage",
+      "exit": 0,
+      "checks": 51,
+      "failed": [],
+      "seconds": 144
+    },
+    {
+      "mode": "campaign_current",
+      "exit": 0,
+      "checks": 78,
+      "failed": [],
+      "seconds": 167
+    }
+  ],
+  "nachprobe294": {
+    "sha": "3c8da461065d90bd7e0ddae98e71af212a1d96ba",
+    "dateien": 6,
+    "tests": 31,
+    "rot": 0,
+    "skip": 0,
+    "node_ms": 79339.403983
+  },
+  "nachprobe295": {
+    "sha": "c7958ede8960a07794b1c5d13a6504baf937d4d3",
+    "auswahl": "nachprobe295.csv",
+    "phasen": [
+      {
+        "phase": "stand295",
+        "exit": 0,
+        "wall_s": 43.557,
+        "cpu_s": 106.382,
+        "tests": 335,
+        "passed": 335,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "phase": "modern295",
+        "exit": 0,
+        "wall_s": 27.071,
+        "cpu_s": 33.848
+      },
+      {
+        "phase": "normal295M6",
+        "exit": 0,
+        "wall_s": 3.239,
+        "cpu_s": 7.619,
+        "tests": 40,
+        "passed": 40,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "phase": "mut295M6",
+        "exit": 0,
+        "wall_s": 2.911,
+        "cpu_s": 6.629,
+        "tests": 40,
+        "passed": 40,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "phase": "normal295M12",
+        "exit": 0,
+        "wall_s": 14.349,
+        "cpu_s": 41.278,
+        "tests": 197,
+        "passed": 197,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "phase": "mut295M12",
+        "exit": 0,
+        "wall_s": 14.542,
+        "cpu_s": 42.07,
+        "tests": 197,
+        "passed": 197,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "phase": "batch295",
+        "exit": 0,
+        "wall_s": 145.373,
+        "cpu_s": 160.103
+      }
+    ]
+  }
+}

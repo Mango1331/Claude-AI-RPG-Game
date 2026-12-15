@@ -1,0 +1,52 @@
+pfad,lauf,nachrichten,is_user,antwortgruppen,namensfund_in_replaytests,kette_zuege,abweichender_pfad_nr,id_uebertragungen
+tests/replay/fixtures/mechnt/M1-A-31001.json.gz,M1-A-31001,35,17,29,mechnt_extract|mechnt_place|mechnt_price|mechnt_trade,,,
+tests/replay/fixtures/mechnt/M1-C-31006.json.gz,M1-C-31006,35,17,27,mechnt_trade|mechnt_waytime,,,
+tests/replay/fixtures/mechnt/M1-D-31009-T2.json.gz,M1-D-31009-T2,21,10,15,mechnt_creature|mechnt_extract,,,
+tests/replay/fixtures/mechnt/M1-E-31008.json.gz,M1-E-31008,21,10,16,mechnt_charge|mechnt_waytime,,,
+tests/replay/fixtures/mechnt/M1-F-31010-T1.json.gz,M1-F-31010-T1,35,17,29,mechnt_extract|mechnt_offer,,,
+tests/replay/fixtures/mechnt/M1-G-31012.json.gz,M1-G-31012,45,22,40,mechnt_extract|mechnt_trade,,,
+tests/replay/fixtures/mechnt/M3-M-32045.json.gz,M3-M-32045,161,80,149,mechnt_abandon|mechnt_extract|mechnt_place|mechnt_trade,,,
+tests/replay/fixtures/mechnt/M3-M-32051.json.gz,M3-M-32051,165,82,151,mechnt_place|mechnt_trade,,,
+tests/replay/fixtures/mechnt/M3-M-32059-T1.json.gz,M3-M-32059-T1,165,82,145,mechnt_board,,,
+tests/replay/fixtures/mechnt/M3-M-32059.json.gz,M3-M-32059,85,42,70,mechnt_board|mechnt_price,,,
+tests/replay/fixtures/mechnt/M3-R-32049-T1.json.gz,M3-R-32049-T1,77,38,63,mechnt_extract|mechnt_price,,,
+tests/replay/fixtures/mechnt/M3-R-32049.json.gz,M3-R-32049,69,34,58,mechnt_extract|mechnt_hud|mechnt_price,,,
+tests/replay/fixtures/mechnt/M3-R-32053.json.gz,M3-R-32053,127,63,112,mechnt_meal,,,
+tests/replay/fixtures/mechnt/M3-R-32061.json.gz,M3-R-32061,89,44,80,mechnt_party,,,
+tests/replay/fixtures/mechnt/M3-W-32041.json.gz,M3-W-32041,85,42,70,mechnt_band|mechnt_extract|mechnt_hud|mechnt_place|mechnt_trade,,,
+tests/replay/fixtures/mechnt/M3-W-32057.json.gz,M3-W-32057,165,82,146,mechnt_buy|mechnt_party,,,
+tests/replay/fixtures/mechnt/M3-W-32063.json.gz,M3-W-32063,165,82,146,nutzertest_d6_hud,,,
+tests/replay/fixtures/mechnt/M4-A-31002.json.gz,M4-A-31002,31,15,26,mechnt_pair,,,
+tests/replay/fixtures/mechnt/M4-E-31008.json.gz,M4-E-31008,37,18,30,nutzertest_d6_hud,,,
+tests/replay/fixtures/mechnt/M4-F-31010.json.gz,M4-F-31010,33,16,26,mechnt_buy,,,
+tests/replay/fixtures/mechnt/M4-F-31013.json.gz,M4-F-31013,35,17,25,mechnt_price2,,,
+tests/replay/fixtures/mechnt/M4-G-31015-T1.json.gz,M4-G-31015-T1,41,20,32,nutzertest_d6_hud,,,
+tests/replay/fixtures/nutzertest/N1-G-41001-T1.json.gz,N1-G-41001-T1,29,14,24,nutzertest_desk,,,
+tests/replay/fixtures/nutzertest/N1-G-41004-T1.json.gz,N1-G-41004-T1,29,14,24,nutzertest_d4_take,,,
+tests/replay/fixtures/nutzertest/N1-GX-41001-T2.json.gz,N1-GX-41001-T2,29,14,24,nutzertest_habitat|nutzertest_n9_places,,,
+tests/replay/fixtures/nutzertest/N1-T-41004.json.gz,N1-T-41004,37,18,32,nutzertest_price_notice,,,
+tests/replay/fixtures/nutzertest/N1-TX-41004-T1.json.gz,N1-TX-41004-T1,37,18,31,nutzertest_question_card,,,
+tests/replay/fixtures/nutzertest/N2-M-42003.json.gz,N2-M-42003,165,82,151,nutzertest_dungeon_gate|nutzertest_kill_kind|nutzertest_take_bought|nutzertest_young_title,,,
+tests/replay/fixtures/nutzertest/N2-R-42002.json.gz,N2-R-42002,165,82,139,mechnt_hud|nutzertest_hud_text,,,
+tests/replay/fixtures/nutzertest/N2-W-42001-T1.json.gz,N2-W-42001-T1,165,82,130,nutzertest_desk_way|nutzertest_passives_command,,,
+tests/replay/fixtures/nutzertest/N2-W-42001.json.gz,N2-W-42001,77,38,63,nutzertest_clarify_slots|nutzertest_desk_way|nutzertest_passives_command|nutzertest_reg_card,,,
+tests/replay/fixtures/nutzertest/N3-M-42007.json.gz,N3-M-42007,29,14,22,nutzertest_full_cover,,,
+tests/replay/fixtures/nutzertest/N3-W-42004.json.gz,N3-W-42004,165,82,131,nutzertest_conflict_words|nutzertest_left_behind,,,
+tests/replay/fixtures/nutzertest/N4-M-42009.json.gz,N4-M-42009,165,82,140,nutzertest_mill_road|nutzertest_n9_places,,,
+tests/replay/fixtures/nutzertest/N4-R-42008.json.gz,N4-R-42008,63,31,55,nutzertest_board_expired|nutzertest_desk_here,,,
+tests/replay/fixtures/nutzertest/N6-R-42008.json.gz,N6-R-42008,117,58,92,nutzertest_board_expired|nutzertest_cobbler,,,
+tests/replay/fixtures/nutzertest/P3-R-43002-N8-T1.json.gz,P3-R-43002-N8-T1,136,68,115,nutzertest_n9_return,,,
+tests/replay/fixtures/nutzertest/P3-W-43001-N8.json.gz,P3-W-43001-N8,165,82,141,nutzertest_n9_approach,,,
+tests/replay/fixtures/nutzertest/P3-W-43001.json.gz,P3-W-43001,51,25,34,nutzertest_ford_toll|nutzertest_n9_approach,,,
+tests/replay/naturtest/K13-R.json.gz,K13-R,165,82,152,mechnt_finance|mechnt_hunt|mechnt_travel|naturtest_chains|naturtest_hunt|naturtest_possession|naturtest_travel,82,18 19 35 36 37 39 40 41 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82,10
+tests/replay/naturtest/K13-W.json.gz,K13-W,156,78,145,mechnt_hunt|naturtest_combat|naturtest_hunt|naturtest_travel,78,3 22 28 78,0
+tests/replay/naturtest/K14-M.json.gz,K14-M,61,30,51,naturtest_hunt|naturtest_travel,30,3 6 7 10 27,2
+tests/replay/naturtest/K14-R.json.gz,K14-R,141,70,115,mechnt_travel|naturtest_combat|naturtest_finance,70,3 10 11 12 14 15 16 18 25 26 27 28 31 32 33 34 38 41 45 46 48 49 50 51 52 53 54 57 59 60 65,3
+tests/replay/naturtest/M-51-T1.json.gz,M-51-T1,165,82,154,mechnt_finance|mechnt_travel|naturtest_hunt|naturtest_travel,82,22 34 36 55 59 62 64 65 67 79 81 82,12
+tests/replay/naturtest/M-59.json.gz,M-59,165,82,152,mechnt_finance|mechnt_travel|naturtest_chains|naturtest_finance|naturtest_hunt,82,3 16 33 50 65,8
+tests/replay/naturtest/R-46.json.gz,R-46,141,70,130,mechnt_travel|naturtest_combat|naturtest_hunt,70,3 6 7 9 10 28 38 45 49 50 52 66 67 68 69 70,1
+tests/replay/naturtest/R-53-T1.json.gz,R-53-T1,165,82,155,mechnt_hunt|naturtest_chains|naturtest_travel,82,12 13 21 35 54 68 74 79,7
+tests/replay/naturtest/W-41.json.gz,W-41,59,29,53,mechnt_hunt|mechnt_travel|naturtest_travel,29,6 8 9 10 11 13 14 15 17 18 25 27,0
+tests/replay/naturtest/W-49.json.gz,W-49,96,48,85,mechnt_combat|mechnt_travel|naturtest_chains|naturtest_combat|naturtest_travel,48,9 10 12 13 26 27 28 30 31 35 36 37 38 48,0
+tests/replay/naturtest/W-57-T1.json.gz,W-57-T1,161,80,144,mechnt_finance|mechnt_travel|naturtest_chains|naturtest_hunt|naturtest_possession|naturtest_travel,80,37 47 49 50 57 68 69 72 73,15
+tests/replay/naturtest/X-D-31103.json.gz,X-D-31103,45,22,36,mechnt_hunt|naturtest_hunt,22,3 11 13,0

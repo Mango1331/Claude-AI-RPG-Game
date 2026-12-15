@@ -1,0 +1,38 @@
+pfad,delta,familie,pilot,bytes,zeilen,tests,rot,skip,datei_ms,massnahme,erster_test
+tests/replay/area_k_chain.test.js,unverändert,R3,1,5265,69,4,0,0,30.5,behalten,"K1-07: the expectations cover exactly the K cases of Annex B, and every [K+A] mark is a pair of the expectations"
+tests/replay/chain.test.js,unverändert,R1,1,5467,88,4,0,0,418.6,behalten,"chain: creation, Guild, contract, fight, level-up, payout, sale and purchase in story order"
+tests/ui/e7_inventory.test.js,geändert,U6,0,21593,299,12,0,0,1835.7,UI-Nachprobe,"E7 F2/GPR5: #take of a free ground object books the planned take; no PULSE, no time, no model call"
+tests/ui/living_world_context.test.js,neu,U1,0,2430,45,2,0,0,658.3,behalten,Current rank and historical companion memory use the same active branch as the atelier
+tests/ui/stage_atelier.test.js,unverändert,U1,1,6449,120,5,0,0,555.0,behalten,"Atelier · one receipt for two slots, identical preview and replay, no planner, pulse or charge"
+tests/ui/stage_atlas.test.js,unverändert,U1,1,5182,94,5,0,0,414.8,behalten,"Atlas | User30 · a recorded parent outranks proximity, a booking or the current scene text"
+tests/ui/stage_guild.test.js,geändert,U1,0,24672,435,7,0,0,40426.4,UI-Nachprobe,Guild preview · XP on a private copy equals the recorded personal share at settlement
+tests/ui/stage_look_panel.test.js,geändert,U3,0,4399,82,1,0,0,6261.9,UI-Nachprobe,"Look | preview, focus, defaults and class drafts stay local until the existing confirm"
+tests/ui/stage_look_rig.test.js,geändert,U3,0,4315,87,4,0,0,366.1,UI-Nachprobe,Look | old PCs get class defaults with an open profile and a visible eye
+tests/ui/stage_polish.test.js,neu,U1,0,7376,134,2,0,0,10530.9,behalten,"Dungeon · only self-dropped, uncovered stacks in known visited rooms"
+tests/ui/stage_scenery.test.js,geändert,U3,0,9854,178,5,0,0,5291.9,UI-Nachprobe,Stage III | all mapped plates ship as full-size WebP files
+tests/v4/action_persistence.test.js,unverändert,H2,1,6163,91,12,0,0,70.8,behalten,"target-bound save reads back HUD identity, all swipe data and foreign metadata"
+tests/v4/arch4_failsoft.test.js,unverändert,M2,1,24556,389,17,0,0,824.6,behalten,Arch-P4: an answer with one good and one broken line applies the good line; the broken one is dropped and the takeover is marked incomplete
+tests/v4/arch4_lines.test.js,geändert,M2,0,7555,117,8,0,0,23.9,Versionsprüfung zentralisieren,"Arch-P4 lines: the contract version and line types (no envelope, no arrive, no person.new/enter/leave)"
+tests/v4/arch4_unlisted.test.js,geändert,M2,0,24348,291,17,0,0,2007.2,Versionsprüfung zentralisieren,"P4-R contract: the planner field, its fields and the words it is checked by; the experimental contract names it"
+tests/v4/campaign_current.test.js,geändert,H1,1,26262,302,1,0,0,1754.9,Versionsprüfung zentralisieren,".282 campaign (Gesamtabnahme): start city, start board with its introductory hunt, a solo fight with sprints, anchor ownership, a partial settlement with swipe and regenerate, a merchant's standing price with an edit, save and load; only the expected model calls"
+tests/v4/fix144_finance.test.js,geändert,F2,0,18839,245,13,0,0,721.8,Versionsprüfung zentralisieren,".144 S1 Q5: confirming words plus a direct pay with another purpose, either order: nothing from words, one card, one #pay, one debit"
+tests/v4/fix183_e3_v1.test.js,geändert,M3,0,11708,139,8,0,0,803.2,Versionsprüfung zentralisieren,.183 E3-V-1 contract: the fact description names the 80-character limit and who a trait is kept for; the extractor's system prompt carries it (.182: no limit named)
+tests/v4/fixes_4_1_5.test.js,geändert,S2,0,20954,225,8,0,0,1756.4,Versionsprüfung zentralisieren,"taking the ""Gnaw Hide Boars"" contract is no stealth: a name masked, and a stealth word counts only as his verb"
+tests/v4/living_world.test.js,neu,Q1,0,10690,196,8,0,0,1816.3,behalten,"World | plate identity, scope, supported families and approved windows"
+tests/v4/mech_hunt.test.js,unverändert,Q1,1,11145,169,9,0,0,149.0,behalten,N1 B family: head noun with same-kind words and body plan; the counter-probes stay apart
+tests/v4/n10_per.test.js,unverändert,C2,1,12774,173,10,0,0,89.5,behalten,"N10-02 the three starting classes keep their Initiative (AGI = PER at the start): Warrior 7, Mage 7, Rogue 9"
+tests/v4/native_actions_212.test.js,unverändert,F1,1,4333,75,4,0,0,256.9,behalten,native rest books the existing pause once with zero model calls when PULSE is closed
+tests/v4/p03_geometry.test.js,unverändert,C1,1,25858,486,27,0,0,915.4,behalten,"P03 G02/G16/G17: coordinates alone never grant group actions, participation or group flight"
+tests/v4/patch5.test.js,geändert,W4,0,63608,821,29,0,0,6184.6,Orts- und Vertragsprüfung trennen,"patch 5 (1): a known destination is its own id; ""back to the city"" is Ashbridge again, not a new city; a place known by report is a goal, not a visit"
+tests/v4/planner_c.test.js,geändert,M1,0,33665,469,17,0,0,4244.3,Versionsprüfung zentralisieren,"planner off: A unchanged, no planner call; planner on: one call per free-text message, none for a # command"
+tests/v4/pulse_a.test.js,unverändert,W2,1,33503,470,23,0,0,1431.6,behalten,"PULSE A3: V3 streak p = min(60, 1.75 base, base (1 + 0.15 misses)): rises per miss, capped relative and absolute"
+tests/v4/r281_dungeon_lifecycle.test.js,unverändert,Q1,1,24187,323,4,0,0,6945.5,behalten,"ENT-350 B4: the clear he makes under his contract is its credit: READY, the turn-in and the payout read it after more than 24 later clears; paid once; a swipe keeps it, a refold without the clear has none"
+tests/v4/r281_share_watch.test.js,geändert,W2,0,18796,218,5,0,0,310.5,Versionsprüfung zentralisieren,"GPT-280-07/W3: a share the engine cannot book beside odds, a chance or a time of day, or behind a first match that is no share, is found; the chance or the time alone is none"
+tests/v4/r281_use_ammo.test.js,geändert,C1,0,21570,251,5,0,0,4027.6,Versionsprüfung zentralisieren,"TAKE_USE_BINDUNG (B1, B15, S2, B13): the USE of what his own TAKE got him is the one use handler, bound to that step, its object and its units"
+tests/v4/r282_k5.test.js,geändert,W3,0,20009,222,9,0,0,836.4,Versionsprüfung zentralisieren,NAMENSVETTERN (E9-01/02): two Dole Merrow alike stay one open question until the booking; one of them here is that one
+tests/v4/r282_k9.test.js,geändert,C2,0,14895,191,7,0,0,1070.5,Versionsprüfung zentralisieren,"S2 party line (User22 M44): Alaric sprints two steps away from the Chief, his whole turn; at the edge the whole sprint is refused and nothing moves"
+tests/v4/r285_planner_contract.test.js,geändert,M1,0,51517,481,9,0,0,2320.0,Orts- und Vertragsprüfung trennen,"P1 the prompt: one relation rule where travel_frame stood; the go lists relation, mark, after, guide, alone and no longer within; 7b no longer ties {scene} to an approach; V4-A keeps its prompt"
+tests/v4/stage_guild_routine.test.js,unverändert,F1,1,7841,136,5,0,0,1139.4,behalten,"Stage Guild · a clerk takes the one canon fee and learns his name, no planner, narration or extraction"
+tests/v4/stage_trade_routine.test.js,unverändert,F1,1,24026,429,21,0,0,1612.6,behalten,Counter · a single paid basket survives reload. Rest and stock persist across repeats
+tests/v4/user29_ap4_new_names.test.js,geändert,W2,0,5723,82,4,0,0,119.2,Versionsprüfung zentralisieren,"P18 pool: sizes, no duplicates, no canon, lore, fiction or offensive names (check script)"
+tests/v4/user30_ap2_foe_groups.test.js,geändert,W2,0,8787,112,4,0,0,2824.3,Versionsprüfung zentralisieren,"C30-08 (M256): ""six armed toll-men"" and their leader are six persons of the scene – individual ids and handles, each a threat; no fight begun; one attacked, all six fight"

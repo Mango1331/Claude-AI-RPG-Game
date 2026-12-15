@@ -1,0 +1,17 @@
+sha	ref
+9a05f034eb5f075d53cc3dd13127c4a4590684b4	refs/heads/claude/compassionate-darwin-6ci55w
+09fb3013696b53896d889c82ad0ddb1751863885	refs/heads/claude/determined-meitner-s6kjf2
+383a19d464f20c25dd07a2bf338735b6b9607f98	refs/heads/claude/ecstatic-tesla-y7f14h
+2bc93b88ad30c95783a852a588fc757fddfa80d4	refs/heads/claude/friendly-pascal-gg1t5s
+0aeeef068a72bd5c00fad06ce88e87391d789d23	refs/heads/claude/magical-sagan-egyxtx
+3abbe2ad94c8adcbcf5e0669c8e77082c2df0f54	refs/heads/claude/nice-wozniak-rkr18m
+c6940e92d779ca91fb9ed93b2af1813688634d8e	refs/heads/experiment/211-openrouter-helper-single-runner
+c2ddc780d4c57b219f9cd7a1d134efceca7e459d	refs/heads/experiment/211-scene-continuity
+a22d03a589cf9ac0a06a8536d4e8c8cdcb30bef6	refs/heads/experiment/285c-open-arrival
+d53ae6560809d10810da9ed609369e98f4ad0b34	refs/heads/experiment/287-architecture-simplification
+ac67d8aa3677483713edea3df1743ed9fc51f615	refs/heads/experiment/287-codex-ab-control-optimisation
+e4215721b0c457828044623c79dde3a5bed3a8cc	refs/heads/experiment/287-codex-step-bound-world-effects
+52a197ec1e58612e0ff33ba2f5db356296ed1939	refs/heads/experiment/290-ui-stage
+0c17b4f766ffc5d3c6088d71f807ee9d72190d1a	refs/heads/experiment/291-trade-stage
+337acff1e907799acb4b30d8de3d136192b6114d	refs/heads/experiment/abc2-reise
+fbdb2063f6e4c2acd9ef51b15248d23b386942bc	refs/heads/main

@@ -1,0 +1,44 @@
+korpus,lauf,faelle,elternlauf,geerbt,events,geld_transaktion,objekt_item,quest_status,kampf,level_xp,dungeon,pulse,bewegung,muster,einmalige_muster,exklusive_eventtypen,exklusive_typen_nr,kernkandidaten_nr,arch5_differenzen_nr,luecken_nr,ungenutzte_antworten,auch_in_quickruns,zielkampagne,vorschlag,batch_player,batch_reply,batch_player_failed,batch_reply_failed,batch_reply_adapted,modern_beobachtungsstand,modern_295_einzelbelege
+Batch,b16-rogue-sale,76,,,556,2,9,2,9,5,0,15,12,58,22,,,78,,,0,76,C,kritische Ausschnitte + Deep,41,35,0,0,35,,
+Batch,b17-mage,196,,,1684,7,24,7,22,15,0,56,46,134,77,,,199 211,,,0,0,B,kritische Ausschnitte + Deep,106,90,0,0,90,,
+Batch,b17-rogue,262,,,2180,8,42,9,31,22,36,61,45,182,114,dungeon.ahead dungeon.booked dungeon.cleared dungeon.established dungeon.part dungeon.party dungeon.slot link.set quest.ready,140 175 176 177 178 188 191 192 193 194 195 196 199 200 213 214 218 221 222 228 230 232 236 240 244 246 250 254 258 262 266 268 270 271 272 276 280,,,,0,0,A C,kritische Ausschnitte + Deep,140,122,0,0,122,,
+Batch,b17-warrior,309,,,2561,11,37,10,30,17,0,82,56,205,133,passive.defined passive.gained,57,69 71 73 75,,,0,0,A,kritische Ausschnitte + Deep,168,141,3,0,141,,
+Batch,b18-mage,39,,,320,1,4,2,6,2,0,10,6,35,16,,,,,,0,39,B E,"Deep, Ersetzung prüfen",22,17,0,1,17,,
+Batch,b18-rogue,381,,,2602,6,39,2,45,16,0,85,50,237,141,claim.created,14,,,,0,0,D,kritische Ausschnitte + Deep,200,181,4,1,181,,
+Batch,b18-warrior,373,,,2598,9,38,7,61,15,0,71,50,216,128,,,213 293 303,,,0,0,A,kritische Ausschnitte + Deep,200,173,0,0,173,,
+Batch,b19-mage,168,,,1254,10,21,3,12,7,0,52,30,116,58,growth.opened growth.progress growth.session,175,13 14 20 38 175,,,0,168,B,kritische Ausschnitte + Deep,94,74,0,0,74,,
+Batch,b19-rogue,61,,,507,3,7,2,7,1,0,16,10,53,24,,,,,,0,61,C E,"Deep, Ersetzung prüfen",32,29,0,0,29,,
+Batch,b19-warrior,370,,,2700,15,34,5,45,17,0,90,68,227,132,skill.defined skill.learned,151,93 112 113 141,,,0,0,A C,kritische Ausschnitte + Deep,200,170,0,0,170,,
+Modern,aa-234,4,y-234,42,36,0,0,0,0,0,4,2,2,4,3,,,,43,,0,0,E,kritische Ausschnitte + Deep,,,,,,4,4
+Modern,ai-235,3,user-20261126-010332-215,15,10,0,0,0,0,0,0,1,0,2,1,,,,,15,1,0,D,kritische Ausschnitte + Deep,,,,,,3,3
+Modern,aj-235,4,ai-235,19,20,0,0,0,0,0,1,4,0,4,1,,,,,,0,0,D,"Deep, Ersetzung prüfen",,,,,,4,4
+Modern,ak-235,7,n-231,70,42,0,0,0,0,0,3,6,2,6,3,,,71,71,,0,0,D,kritische Ausschnitte + Deep,,,,,,7,7
+Modern,ash-244,2,ai-235,15,1,0,0,0,0,0,0,0,0,2,0,,,,,,0,0,D,"Deep, Ersetzung prüfen",,,,,,2,0
+Modern,birch-247,11,hearth-243,77,70,1,0,0,0,0,3,10,2,10,4,,,,77 84,,1,0,E,kritische Ausschnitte + Deep,,,,,,11,9
+Modern,cypress-250,14,moss-242,55,169,0,2,1,3,1,4,7,3,13,8,,,69 70,69 70,,1,0,A D,kritische Ausschnitte + Deep,,,,,,14,12
+Modern,elm-250,6,juniper-249,81,36,0,1,0,0,0,2,5,2,5,3,,,,82,,1,0,E,kritische Ausschnitte + Deep,,,,,,6,5
+Modern,ember-241,2,ai-235,15,0,0,0,0,0,0,0,0,0,1,0,,,,,15,0,0,D,kritische Ausschnitte + Deep,,,,,,2,1
+Modern,fern-250,2,pine-250,23,10,0,0,0,0,0,0,2,0,2,1,,,,,,0,0,E,"Deep, Ersetzung prüfen",,,,,,2,2
+Modern,flint-243,4,y-234,43,34,0,0,0,0,0,3,1,1,4,2,,,,,,1,0,E,"Deep, Ersetzung prüfen",,,,,,4,4
+Modern,hazel-248,10,ai-235,15,83,0,0,0,0,0,2,9,4,9,6,,,,,,4,0,D,"Deep, Ersetzung prüfen",,,,,,10,10
+Modern,hearth-243,29,moss-242,53,259,3,1,2,0,2,6,20,5,24,15,,,57,54 57 72 74 76 77 78,,4,0,A E,kritische Ausschnitte + Deep,,,,,,29,24
+Modern,heron-250,15,sage-248,111,155,0,2,2,1,1,3,7,1,15,10,quest.created,115,115 121,115,,1,0,A B,kritische Ausschnitte + Deep,,,,,,15,14
+Modern,juniper-249,11,hearth-243,77,70,1,0,0,0,0,3,10,2,10,4,,,,77 84,,2,0,E,kritische Ausschnitte + Deep,,,,,,11,9
+Modern,kestrel-250,2,ai-235,1,4,0,0,0,0,0,0,0,0,1,0,,,,,,0,0,E,"Deep, Ersetzung prüfen",,,,,,0,0
+Modern,lantern-244,8,hearth-243,79,64,0,1,0,0,0,3,8,2,7,5,,,81,80 81 82 84 86,,3,0,E,kritische Ausschnitte + Deep,,,,,,8,8
+Modern,linden-246,2,hearth-243,77,16,1,0,0,0,0,0,2,0,2,1,,,,77,,1,0,E,kritische Ausschnitte + Deep,,,,,,2,2
+Modern,martin-251,10,rook-250,7,98,0,0,0,0,0,0,10,3,9,6,,,11,10 11,,0,0,C E,kritische Ausschnitte + Deep,,,,,,10,10
+Modern,moss-242,27,vale-242,45,301,2,5,3,7,5,8,6,4,23,17,combat.intent dungeon.cleared growth.noted quest.ready,49 51 52 76,49 51 52 53 61 63 65 76,53,,1,0,A D,kritische Ausschnitte + Deep,,,,,,27,25
+Modern,oriole-251,12,cypress-250,71,72,0,1,0,0,0,1,9,1,8,4,item.changed item.equipped object.consumed,81,,74,,1,0,B C,kritische Ausschnitte + Deep,,,,,,12,9
+Modern,pine-250,0,hazel-248,21,0,0,0,0,0,0,0,0,0,0,0,,,,,,0,0,E,Präfix erhalten,,,,,,0,0
+Modern,quill-244,9,rowan-244,83,45,0,0,0,0,0,2,5,1,6,3,growth.opened,91,,86,,0,0,B,kritische Ausschnitte + Deep,,,,,,9,6
+Modern,reed-251,6,martin-251,17,39,0,0,0,0,0,0,6,1,5,3,,,22,,,1,0,C E,kritische Ausschnitte + Deep,,,,,,6,6
+Modern,rook-250,11,swift-250,5,83,0,1,0,0,0,0,10,1,9,5,creation.completed,5,8,8,7 15,1,0,C,kritische Ausschnitte + Deep,,,,,,10,10
+Modern,rowan-244,22,hearth-243,61,151,3,1,0,0,0,6,17,6,18,13,,,73,73 80 82,,6,0,B C,kritische Ausschnitte + Deep,,,,,,22,19
+Modern,s-232,8,user-20261126-085419-218,109,58,1,1,0,0,0,3,6,2,7,4,,,109 111 113,113 116,,1,0,C,kritische Ausschnitte + Deep,,,,,,8,6
+Modern,sage-248,16,quill-244,93,104,0,0,0,0,0,7,12,0,13,9,board.failed growth.closed skill.defined skill.learned,97 99 101 105 109,,,97 99 101 105 109,0,0,B,kritische Ausschnitte + Deep,,,,,,16,14
+Modern,slate-242,2,y-234,43,18,0,0,0,0,0,2,1,1,2,1,,,,44,,0,0,E,kritische Ausschnitte + Deep,,,,,,2,2
+Modern,swift-250,2,ai-235,1,5,0,0,0,0,0,0,0,0,2,1,creation.class_selected,1,,,,0,0,C,kritische Ausschnitte + Deep,,,,,,0,0
+Modern,vale-242,27,ai-235,15,283,0,3,0,4,2,9,11,6,23,15,feature.set,30,24 34,22 24 28,,4,0,A D,kritische Ausschnitte + Deep,,,,,,27,24
+Modern,willow-247,6,hearth-243,79,40,0,0,0,0,0,3,5,2,5,3,,,,,,2,0,E,"Deep, Ersetzung prüfen",,,,,,6,5
+Modern,y-234,4,user-20261126-233937-220,39,24,1,0,0,1,1,0,1,0,4,3,,,,,,0,0,E,"Deep, Ersetzung prüfen",,,,,,4,4

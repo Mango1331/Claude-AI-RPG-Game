@@ -1,0 +1,268 @@
+/* One header, a shared stage, and a reading spread. */
+#lab header{display:flex;min-height:74px;padding:0 2.4%;gap:16px;flex-wrap:nowrap;height:auto}
+#lab header nav{all:unset;display:flex;align-items:stretch;justify-content:center;align-self:stretch}
+#lab header nav button{all:unset;display:flex;box-sizing:border-box;cursor:pointer;align-items:center;justify-content:center;gap:7px;position:relative;color:#ccdad5;padding:0 clamp(10px,1.35vw,25px);font:clamp(13px,1.09vw,17px) var(--display);border-bottom:2px solid transparent}
+#lab header nav button[aria-pressed=true]{color:#ffdc94;border-color:var(--gold);background:linear-gradient(transparent,#f1c57f17)}
+#lab header nav button:hover,#lab header nav button:focus-visible{color:var(--mint);background:var(--accent)}
+#lab header nav button:focus-visible{outline:2px solid var(--mint);outline-offset:-3px}
+#lab header nav em{background:#e8c278;color:#341a10;line-height:18px;text-align:center;width:18px;height:18px}
+#lab .choose select{width:218px}
+#lab .shell{grid-template-areas:'pages' 'feet';padding-top:clamp(12px,2.4vh,24px)}
+#lab .folio{grid-area:pages;--height:clamp(590px,calc(100svh - 173px),842px);border-top:1px solid var(--line)}
+#lab.journal .folio{border-top:5px solid #502f1e}
+#lab footer{padding-top:19px}
+#lab .leaf{height:var(--height)}
+.starTabs,.sections{display:flex;align-items:stretch;margin-bottom:12px;gap:6px}
+.starTabs button{flex:1}
+.familyAxis{width:27%;font-size:clamp(10px,1.3vw,13px)}
+dialog:has(.lineSky){width:min(700px,94%);background:linear-gradient(45deg,#0b1720fa,#031a28bc),var(--crystal-hall) center/cover}
+.ancestry{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:26px auto;text-align:center}
+.ancestry>*,.noEvolution{display:flex;flex-direction:column;align-items:center;gap:10px;font:22px var(--reading)}
+.ancestry button{color:var(--gold);padding:10px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
+.noEvolution{padding:26px 0}
+.math{margin:12px 0;padding:10px;background:var(--wash);border-block:1px solid var(--line)}
+.math summary{font-weight:bold;cursor:pointer;color:var(--gold);font-size:13px}
+.impact b.weaker{color:#ff8885}
+.impact b.stronger{color:var(--mint)}
+.kindLine{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:0 0 5px}
+.rankSeal,.qualitySeal{display:inline-flex;align-items:center;gap:4px;padding:2px 6px}
+.rankSeal{font-weight:bold;border:1px solid #c5a15e99;color:#ffd691;background:#3c311b85}
+.qualitySeal{border-radius:20px;color:#a6e8df;background:#173d3e}
+.journal .stage .library{flex-basis:clamp(220px,32vh,361px)}
+.journal .skillDetail{font-size:15px}
+.journal .skillDetail p{font:18px/1.26 var(--reading)}
+.journal .cardTop h3{font-size:clamp(23px,2.1vw,31px)}
+.journal .pill{color:var(--mint)}
+.saveMark{border:1px solid var(--line);border-radius:50%;height:34px;width:34px;flex-shrink:0;color:var(--gold)}
+.saveMark[aria-pressed=true]{background:#196359;color:#fff4bd;border-color:#084e4a}
+.saveMark[aria-pressed=true] svg{fill:#fff0ac}
+.saveMark.wideMark{border-radius:4px;width:auto;padding-inline:12px;height:38px}
+.inspect .saveMark{margin-left:auto}
+dialog .kindLine{margin-block:14px}
+.sagaStage{align-items:stretch;gap:13px;overflow:hidden}
+.folioTitle,.flip,.byline,.entryHeading{display:flex;align-items:center;justify-content:center;gap:12px}
+.folioTitle{font:19px var(--display);letter-spacing:1.6px;color:#533322}
+.folioTitle svg{color:#ac7238}
+.folioTitle:before,.folioTitle:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#96622e)}
+.folioTitle:after{rotate:180deg}
+.landscape{position:relative;isolation:isolate;overflow:hidden;min-height:265px;flex:1;border:3px double #f2cf87;outline:1px solid #935826;outline-offset:2px;box-shadow:0 4px 12px #73420666;border-radius:48% 48% 3px 3px/25% 25% 2px 2px}
+.landArt,.landscape:after{position:absolute;inset:0;pointer-events:none}
+.landArt{background:var(--image) center/cover;z-index:-1}
+.landscape:after{content:'';box-shadow:inset 0 0 34px #2b180f92;z-index:1;background:linear-gradient(transparent 46%,#17140c30 65%,#0d1620e8 99%)}
+#lab .landscape .actor{left:10%;width:58%;height:68%;bottom:16%;filter:drop-shadow(3px 6px 6px #160b09a6)}
+.seal{position:absolute;right:13%;top:0;padding:39px 8px 22px;background:linear-gradient(90deg,#4b1517,#a24639,#601e23);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);color:#f9dd94;border-inline:3px double #e6b95d}
+.caption{position:absolute;bottom:6%;inset-inline:4%;z-index:2;text-align:center;color:#ffdd9e;text-shadow:0 2px 4px #160e09}
+.caption div{font:600 11px Inter;letter-spacing:2px;text-transform:uppercase}
+#lab .caption h1{font:clamp(24px,2.25vw,37px)/1.07 var(--display);color:#fff3d6;letter-spacing:.3px;margin:8px 0 0}
+.leadText{font:italic 20px/1.25 var(--reading);color:#57351c;margin:2px auto 0;text-align:center;width:94%;text-wrap:balance}
+.flip{justify-content:space-between;font:16px var(--display);letter-spacing:1px;color:#69441d}
+.flip button{padding:6px 14px;border:1px solid var(--line);background:#8c552014;border-radius:3px}
+.flip .prior svg{rotate:180deg}
+.thumbs{display:flex;justify-content:center;gap:7px;min-width:0}
+.leaflet{flex:1;max-width:96px;height:56px;color:white;font:16px var(--display);border:1px solid #985f2b;position:relative;background:linear-gradient(#351b0b38,#160b05a6),var(--image) center/cover;border-radius:3px}
+.leaflet span{color:white;text-shadow:0 2px 4px black}
+.leaflet[aria-pressed=true],.leaflet:not(:disabled):hover{background:linear-gradient(#ffffff09,#1d130386),var(--image) center/cover;box-shadow:0 0 0 2px #f4dda9,0 0 0 4px #2b7061}
+.byline{margin:2px 0 0;font-size:12px;color:#6b482a;flex-wrap:wrap;gap:6px}
+.byline button{padding:3px 7px;border:1px solid var(--line);border-radius:3px}
+.journal .sagaPage{justify-content:start;gap:15px;padding:28px 5% 24px 6%}
+.sections{gap:0;border-bottom:1px solid var(--line);margin:0}
+.sections button{font:18px var(--reading);flex:1;padding:8px;color:#6f4a2d;white-space:nowrap;gap:4px}
+.sections button[aria-pressed=true]{color:#174c42;border-bottom:2px solid #1d5b50;background:linear-gradient(transparent,#308c7224);font-weight:bold}
+.sections b{font:11px Inter}
+.sagaPage .filters{margin:0}
+.sagaPage .find,.sagaPage .filters select{background:#c59f5830}
+.sagaPage .find input{background:none}
+.entryHeading{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px;gap:6px}
+.entryHeading h2{color:#5d3116;letter-spacing:.5px}
+.sagaScroll{min-height:0;overflow-y:auto;flex:1;padding:1px 5px 8px 2px}
+.pathLine{position:relative;display:grid;gap:9px}
+.pathLine:before{content:'';position:absolute;left:34px;inset-block:21px;width:1px;background:#a77c43}
+.memory{display:flex;align-items:center;position:relative;gap:6px;padding-right:8px}
+.memory.major{background:linear-gradient(110deg,#ddc18d,#e6ce9eaa 84%,#ddba7970);border:1px solid #bc9159;box-shadow:inset 0 0 0 3px #f7eaca80;border-radius:5px}
+.inspectMemory{flex:1;justify-content:flex-start;padding:12px 4px 12px 13px;text-align:left;gap:17px}
+.inspectMemory:not(:disabled):hover{color:#0a433e}
+.medal{box-sizing:border-box;display:grid;place-items:center;flex:0 0 43px;height:43px;background:#efd9ad;color:#79522b;border-radius:50%;border:1px solid #a47738;box-shadow:inset 0 0 0 3px #fffae45e}
+.major .medal,.classLine .medal{background:#184540;border-color:#184540;color:#f9d697;outline:1px solid #ac712f;outline-offset:2px}
+.medal .art{border-radius:50%}
+.entryCopy{display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
+.entryCopy strong{color:#442718;font:21px/1.04 var(--reading)}
+.major .entryCopy strong{font-size:24px;color:#193e32}
+.entryCopy small{color:#885224;font:600 10px Inter;letter-spacing:1.3px;text-transform:uppercase}
+.entryCopy>span{font:16px/1.21 var(--reading);color:#674226}
+.classLine .memory{margin-bottom:10px}
+.storage{display:block;margin-bottom:12px}
+.tileGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.tileGrid .empty{color:var(--muted);padding:12px;font-family:var(--reading);font-size:18px}
+.tile{border:1px solid var(--line);padding:0;background:#c895421a}
+.tile .inspectMemory{flex-direction:column;align-items:stretch;padding:0;height:100%;gap:5px}
+.tile .entryCopy{padding:8px 10px 12px}
+.tile .saveMark{position:absolute;top:7px;right:7px}
+.tile .saveMark[aria-pressed=false]{background:#152c32c9;color:#ffdf99}
+.tileArt,.storyArt{height:90px;display:grid;place-items:center;color:#ffe4ad;background:linear-gradient(#05132120,#00191cb3),var(--image) center/cover;overflow:hidden}
+.tileArt>svg,.storyArt>svg{width:34px;height:34px;filter:drop-shadow(0 2px 3px black)}
+.sagaScroll h3{margin:19px 0 10px}
+.storyArt{height:163px;border:1px solid var(--line)}
+.storyArt .art{--size:78px!important}
+.storyArt>svg{height:72px;width:72px}
+.gone{color:var(--gold)}
+.offers{background:#16574c;border:1px solid #bd9142;color:#fff0ce;border-radius:4px;font-size:14px;padding:10px}
+.offers:not(:disabled):hover{background:#0d473e;color:#ffe2a3}
+#lab.field .folio{grid-template-columns:minmax(0,1fr);border:0}
+#lab.field .stage{height:var(--height)}
+#lab.field .vista{margin:0;min-height:0}
+#lab.field .actor{left:27%;width:46%;height:72%;bottom:6%}
+#lab.field .orbit{left:35%;width:30%;bottom:9%}
+#lab.field .pools{top:122px}
+#lab.field .identity h1{font-size:32px}
+.quick{position:absolute;top:20%;right:2%;width:25%;display:grid;gap:10px}
+.quick button{background:linear-gradient(105deg,#071820ef,#05101dd4);padding:16px;justify-content:start;text-align:left;border-left:2px solid var(--gold);color:var(--gold);gap:14px;font:17px var(--display)}
+.quick small{display:block;font:13px Inter;margin-top:3px}
+.quick button:hover{border-color:var(--mint);background:#123339}
+#lab.field .belt{margin-top:5px}
+#lab.field .belt button:hover{color:var(--gold)}
+@media(prefers-reduced-motion:no-preference){
+ .landArt{animation:unfold .55s both}
+ @keyframes unfold{from{opacity:.6}to{opacity:1}}
+}
+
+@media(min-width:1181px) and (max-width:1310px){
+ #lab header nav button{padding-inline:11px}
+ #lab header{padding:0 1.4%;gap:8px}
+}
+@media(max-width:1180px){
+ #lab header{flex-wrap:wrap;gap:4px;padding:8px 12px 0}
+ #lab header nav{order:3;flex:0 0 100%;height:45px}
+ #lab header nav button{padding-inline:12px;flex:auto}
+ #lab header .logo{font-size:19px}
+ #lab .folio{--height:clamp(600px,calc(100svh - 192px),830px)}
+ #lab .sagaStage{gap:10px;padding:20px 6%}
+ #lab .sagaPage{gap:10px;padding:22px 5% 22px 6%}
+ .leadText{font-size:18px}
+ .folioTitle{font-size:16px;letter-spacing:1px;gap:6px}
+ .sections button{font-size:16px;padding:6px 4px}
+ .thumbs{gap:6px}
+ .leaflet{height:46px;padding:0;min-width:0;font:14px var(--display)}
+ #lab.field .identity,#lab.field .pools{width:30%;top:0;padding:12px 8px}
+ #lab.field .pools{top:125px}
+ #lab.field .actor{left:28%;width:44%;height:59%;bottom:13%}
+ #lab.field .orbit{bottom:14%}
+ .quick{top:10%;width:26%}
+ .quick button{font-size:15px;gap:9px;padding:12px}
+ .quick small{font-size:12px}
+}
+@media(min-width:736px) and (max-width:910px){
+ .journal.panel3 .folio{grid-template-columns:42% 58%}
+ .sections{display:grid;grid-template-columns:1fr 1fr}
+ .folioTitle svg{display:none}
+ .folioTitle{font-size:14px}
+ .thumbs{display:grid;grid-template-columns:repeat(4,1fr)}
+ .leaflet{height:36px}
+ .byline{font-size:10px}
+ .byline button{font-size:10px}
+ .flip{font-size:13px}
+ #lab .caption h1{font-size:20px}
+ .caption div{font-size:10px;letter-spacing:1px}
+ .entryCopy strong,.major .entryCopy strong{font-size:19px}
+ .entryCopy>span{font-size:15px}
+ .quick button svg{width:20px}
+ .quick button{font-size:13px}
+ #lab.field .identity,#lab.field .pools{width:32%}
+ #lab.field .pools>div{grid-template-columns:14px 28px auto 68px;gap:3px}
+ #lab.field .pools b{font-size:11px}
+ #lab.field .actor{height:56%;bottom:12%}
+ #lab.field .orbit{bottom:12%}
+ .journal.panel1 .stage .filters{flex-wrap:wrap}
+ .journal.panel1 .stage .filters select{max-width:none;width:100%}
+}
+@media(max-width:735px){
+ #lab header{padding:7px 8px 0;gap:4px;position:sticky;top:0;z-index:8}
+ #lab header .logo{font-size:15px}
+ #lab header .logo div{font-size:14px}
+ #lab header .logo small{letter-spacing:.7px}
+ #lab .choose select{width:min(46vw,230px);font-size:12px}
+ #lab header nav{height:51px;gap:0;align-items:stretch}
+ #lab header nav button{padding:4px 1px;flex:1;flex-direction:column;gap:3px;font:11px Inter}
+ #lab header nav button svg{width:18px;height:18px}
+ #lab header nav em{top:0;right:3px;height:16px;width:16px}
+ #lab .shell{padding-top:7px}
+ #lab .leaf{height:auto}
+ #lab .sagaStage{padding:18px 20px;gap:9px;overflow:visible}
+ #lab .sagaPage{padding:20px 18px;gap:13px}
+ .sagaStage,.sagaPage,.inspectMemory,.item{scroll-margin-block-start:104px}
+ .landscape{min-height:0;flex:none;height:clamp(220px,70vw,338px)}
+ .seal{padding:24px 6px 12px}
+ .seal svg{width:21px}
+ .caption div{font-size:10px;letter-spacing:1px}
+ #lab .caption h1{font-size:22px}
+ .leadText{font-size:17px}
+ .flip{font-size:14px}
+ .byline{font-size:11px}
+ .leaflet{height:40px}
+ .sagaScroll{max-height:none;overflow:visible;flex:auto;padding-right:0}
+ .sagaPage .filters select{max-width:43%;font-size:12px}
+ .sagaPage .find{padding:0 5px}
+ .sagaPage .find input{font-size:12px}
+ .sections button{font-size:16px}
+ .entryCopy strong,.major .entryCopy strong{font-size:19px}
+ .entryCopy>span{font-size:16px}
+ .entryCopy small{letter-spacing:.6px}
+ .tileGrid{gap:7px}
+ .tile .entryCopy strong{font-size:17px}
+ .tile .entryCopy{padding-inline:8px}
+ .tile .saveMark{right:4px;top:4px}
+ .tileArt{height:86px;padding-top:22px}
+ .inspectMemory{padding-left:6px;gap:10px}
+ .pathLine:before{left:24px}
+ .medal{height:36px;flex-basis:36px}
+ .medal .art{--size:34px!important}
+ .memory{gap:1px;padding-right:3px}
+ .tile{padding-right:0}
+ .starTabs{gap:4px}
+ .starTabs button{padding-inline:4px}
+ .familyAxis{width:30%}
+ .ancestry>*,.ancestry button{gap:4px;padding:2px;font:16px var(--reading)}
+ .ancestry .art{--size:42px!important}
+ .ancestry small{font-size:10px}
+ .ancestry{gap:3px}
+ #lab.field .stage{height:auto;min-height:570px}
+ #lab.field .vista{height:460px;flex:none}
+ #lab.field .identity{width:55%;top:2%;left:0;padding:5px 8px;height:auto}
+ #lab.field .identity h1{font-size:26px}
+ #lab.field .actor{left:18%;width:73%;height:55%;bottom:25%}
+ #lab.field .orbit{bottom:26%;width:45%;left:33%}
+ #lab.field .pools{position:static;width:100%;margin-bottom:5px;background:#06131ceb}
+ #lab.field .belt{justify-content:start;max-width:100%;width:100%;margin:1px auto;padding:5px 2px}
+ .quick{inset:auto 0 2%;width:100%;grid-template-columns:1fr 1fr;gap:4px}
+ .quick button{font-size:13px;gap:6px;padding:10px 6px;background:#071821e8}
+ .quick svg{width:18px;height:18px}
+ .quick small{display:none}
+ .sagaPage .entryHeading h2{font-size:18px}
+ #lab .journal .stage .library,.journal.panel1 .stage .library{flex:auto}
+ .kindLine{font-size:11px;gap:4px}
+ .rankSeal,.qualitySeal{padding:2px 4px}
+}
+@media(max-width:505px){
+ .sections{display:grid;grid-template-columns:1fr 1fr}
+ .sections button{padding-block:7px}
+}
+@media(max-width:385px){
+ #lab header nav button{font-size:10px}
+ #lab header .logo div{font-size:12px}
+ #lab header .logo small{font-size:7px}
+ #lab .choose select{font-size:11px;width:46vw}
+ .thumbs{gap:5px}
+ .leaflet{font:12px var(--display)}
+ .folioTitle{font-size:14px}
+ .byline button{font-size:11px}
+ .tileGrid{grid-template-columns:1fr}
+ .tileArt{padding-top:0}
+ .sagaPage .filters{flex-wrap:wrap}
+ .sagaPage .find{min-width:100%}
+ .sagaPage .filters select{max-width:82%;flex:auto}
+ .sagaPage .find input{font-size:13px}
+ .inspect .cardTop>.art{--size:36px!important}
+ .entryCopy>span{font-size:15px}
+ .starTabs .outline{font-size:11px}
+ .entryHeading h2{letter-spacing:0}
+ .flip button{padding-inline:8px}
+}

@@ -28,7 +28,7 @@ Gleiche Versionsnummer bedeutet nicht gleicher Commit. Lokaler Installations-SHA
 | **Weltkarte Ebene 2** | [Phase 2 angenommen · ENT-482/483](recherche/AVERETH_WELTERWEITERUNG_PHASE_2/README.md) · [Sieben Kartenpaare](recherche/AVERETH_WELTERWEITERUNG_PHASE_2/GALERIE.md) mit 98 benannten Landschaften, Orts- und Wegverzeichnissen. Beide Ansichten bleiben erhalten. Keine Produktintegration. |
 | **Weltkarte Ebene 3** | In Gestaltung · ausschließlich Ashbridge und Umland. Lokale Dungeonziele dürfen auf Ebene 3/4 organisch entstehen. |
 | **Quests** | [Nutzer-GPT-Diskussion](recherche/DISKUSSION_USER_GPT_WELTERWEITERUNG_QUESTS_WELTKARTE_20261215.md): freieres Brett, räumbarer Dungeon, weiterer Kampfauftrag, Einstieg unter L5, größere Levelvarianz, echte Abenteuer. Forschung mit Claude vorgesehen, kein fertiger Fachplan oder Produktauftrag. |
-| **Charakterwerkstatt** | [Heldenatelier](recherche/AVERETH_WERKSTATT_CHARAKTER/README.md) als Designstudie abgeschlossen. Drei interaktive Entwürfe für Charakter, Künste, Werdegang und Gepäck mit sieben Beispielständen. [Vergleich und offene Auswahl](recherche/AVERETH_WERKSTATT_CHARAKTER/AUSWERTUNG.md). Keine Produktübernahme. |
+| **Charakterwerkstatt** | [Gesamtprototyp mit Chronik](recherche/AVERETH_WERKSTATT_CHARAKTER/SAGA.md) zur persönlichen Sichtung. Gemeinsame Bühne, Sternensaal und Reisebuch mit sieben bisherigen Beispielen und einer synthetischen Langzeitprobe. [Drei frühe Entwürfe](recherche/AVERETH_WERKSTATT_CHARAKTER/README.md) erhalten. Keine Produktübernahme. |
 | **Handelsvereinfachung** | [Nutzer-GPT-Feedback](recherche/DISKUSSION_USER_GPT_HANDELSVEREINFACHUNG_20261215.md) · HANDEL-19 / ENT-481. Standardhandel lokal wie Gildenroutine, Sonderhandel narrativ, PULSE bleibt. Codex erst nach Abnahme des Charakter-/Fähigkeitenbuchs, während auf Claude für Quests gewartet wird. Kein aktueller Produktauftrag. |
 | **Laufende Pflege** | Kleine UI-/Mechanikverbesserungen nach Bedarf; keine weitere allgemeine UI-Großrunde. Cleave/Frisuren später, Arcane-Wave-Name offen, IMM-Medienprüfung offen. |
 
@@ -42,7 +42,7 @@ Gleiche Versionsnummer bedeutet nicht gleicher Commit. Lokaler Installations-SHA
 
 ## Nächste Schritte
 
-Persönliche IV-Plus-Spielprobe nach eigener Entscheidung; reguläre Übernahme erst nach ausdrücklicher Freigabe. Parallel die Weltforschung fortführen, die Charakterentwürfe persönlich vergleichen und die Questforschung gesondert starten. Nach Abnahme des Charakter-/Fähigkeitenbuchs den vorbereiteten Codex-Auftrag zum Handel gesondert starten. Keine automatische Produktänderung.
+Persönliche IV-Plus-Spielprobe nach eigener Entscheidung; reguläre Übernahme erst nach ausdrücklicher Freigabe. Parallel die Weltforschung fortführen, das konsolidierte Heldenatelier persönlich sichten und die Questforschung gesondert starten. Nach Abnahme des Charakter-/Fähigkeitenbuchs den vorbereiteten Codex-Auftrag zum Handel gesondert starten. Keine automatische Produktänderung.
 
 <a id="maßgebliche-quellen"></a>
 

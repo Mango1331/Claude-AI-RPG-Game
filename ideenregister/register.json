@@ -8073,10 +8073,14 @@
     [
      "Heldenatelier · interaktive Designforschung",
      "recherche/AVERETH_WERKSTATT_CHARAKTER/README.md"
+    ],
+    [
+     "Heldenatelier · Konsolidierung und Chronik",
+     "recherche/AVERETH_WERKSTATT_CHARAKTER/SAGA.md"
     ]
    ],
    "quellen_d": "K14, K15, S-B",
-   "beobachtung": "LP-/Lernraten nur falls Lernen unpraktisch Meisterschaft langsamer als Level; P5 bei 18 PP/Kampf und 50/75/100 PP je Stufe mindestens 12/17/23 qualifizierte Kämpfe pro Skill. User21-Fortsetzung zwei weitere PC-Beförderungen (Basic Attack P2/22 PP, Flame Lance P2/15 PP), zuvor User15. Keine natürliche Evolution, kein natürlicher E-Beleg. E-K2 PP unverändert beobachten; E-K1/K3 neue Klassenwirkung nicht jetzt. B1/B9–B12: konkrete bedingte Gegenstandsverwendung, tatsächliche Trainingsabschnitte, eindeutig gemeintes Fortsetzen, gleichwertige legitime Quelle und ausdrückliche Aufgabe (WP3-B); Attribute nur außerhalb Kampf (WP4-A). Lernen vor E4/E6, keine automatische neue Klassenwirkung oder LP-Verwertung. .281 (Etappe 7 e2de7f9d): B9–B12 behoben: Trainingsabschnitte für die Spielweise, Fortsetzung des einen offenen Ziels bzw. Rückfrage ohne Zeitverbrauch, gleichwertige Quelle (growth.bound), #abandon mit HUD-Knopf, Attributverteilung nicht im Kampf. Entscheidungsbedarf: Aufgabe im Freitext, Training ohne Lernbezug, Lehrerersatz, #abandon im Kampf, mehrere gleichwertige Handbücher. GPT-Gegenreview 1 B.7 für den Korrekturpatch nach .281. S12-A/S15-A in ENT-356 entscheiden #abandon auch im Kampf und nur über HUD/Systembefehl, nicht Freitext. Lehrerersatz, Training ohne Lernbezug und mehrere Handbücher getrennt betrachten. Fortschreibung 13.12.2026: P16 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Das Sternbild verknüpft erlernte Künste über gemeinsame Attribute. Die Ein-Punkt-Probe und der Wechsel zwischen zwei Archivständen machen Skalierung und offene Entscheidungen sichtbar. Keine vorgegebenen Lernpfade."
+   "beobachtung": "LP-/Lernraten nur falls Lernen unpraktisch Meisterschaft langsamer als Level; P5 bei 18 PP/Kampf und 50/75/100 PP je Stufe mindestens 12/17/23 qualifizierte Kämpfe pro Skill. User21-Fortsetzung zwei weitere PC-Beförderungen (Basic Attack P2/22 PP, Flame Lance P2/15 PP), zuvor User15. Keine natürliche Evolution, kein natürlicher E-Beleg. E-K2 PP unverändert beobachten; E-K1/K3 neue Klassenwirkung nicht jetzt. B1/B9–B12: konkrete bedingte Gegenstandsverwendung, tatsächliche Trainingsabschnitte, eindeutig gemeintes Fortsetzen, gleichwertige legitime Quelle und ausdrückliche Aufgabe (WP3-B); Attribute nur außerhalb Kampf (WP4-A). Lernen vor E4/E6, keine automatische neue Klassenwirkung oder LP-Verwertung. .281 (Etappe 7 e2de7f9d): B9–B12 behoben: Trainingsabschnitte für die Spielweise, Fortsetzung des einen offenen Ziels bzw. Rückfrage ohne Zeitverbrauch, gleichwertige Quelle (growth.bound), #abandon mit HUD-Knopf, Attributverteilung nicht im Kampf. Entscheidungsbedarf: Aufgabe im Freitext, Training ohne Lernbezug, Lehrerersatz, #abandon im Kampf, mehrere gleichwertige Handbücher. GPT-Gegenreview 1 B.7 für den Korrekturpatch nach .281. S12-A/S15-A in ENT-356 entscheiden #abandon auch im Kampf und nur über HUD/Systembefehl, nicht Freitext. Lehrerersatz, Training ohne Lernbezug und mehrere Handbücher getrennt betrachten. Fortschreibung 13.12.2026: P16 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Das Sternbild verknüpft erlernte Künste über gemeinsame Attribute. Die Ein-Punkt-Probe und der Wechsel zwischen zwei Archivständen machen Skalierung und offene Entscheidungen sichtbar. Keine vorgegebenen Lernpfade. Heldenatelier · Chronikprobe vom 15.12.2026 ohne Produktänderung. Das Sternbild zeigt direkt verwendete Attribute, Fähigkeitsfamilien und nur vollzogene Evolutionen. Die Klassengeschichte des zusätzlichen Langzeitbeispiels ist fiktiv."
   },
   {
    "id": "PROG-05",
@@ -12393,11 +12397,15 @@
     [
      "Heldenatelier · interaktive Designforschung",
      "recherche/AVERETH_WERKSTATT_CHARAKTER/README.md"
+    ],
+    [
+     "Heldenatelier · Konsolidierung und Chronik",
+     "recherche/AVERETH_WERKSTATT_CHARAKTER/SAGA.md"
     ]
    ],
    "nutzen": "Erlebte Ereignisse, offene Handlungsstränge, Zusagen und Ziele leichter wiederfinden; aus den bestehenden Records ableiten, keine zweite Zustandsquelle.",
    "quellen_d": "K11",
-   "beobachtung": "Forschung G: Journal als Lebensbilanz: Taten, gefundene Anker, Lehrer, Unikate (G-29), ohne Zähler. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Der Werdegang verbindet belegte Aufstiege, Lernereignisse und Klassenwahl mit Figur, Technik oder Fund. Die Trophäe führt zurück zum Gegenstand."
+   "beobachtung": "Forschung G: Journal als Lebensbilanz: Taten, gefundene Anker, Lehrer, Unikate (G-29), ohne Zähler. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Der Werdegang verbindet belegte Aufstiege, Lernereignisse und Klassenwahl mit Figur, Technik oder Fund. Die Trophäe führt zurück zum Gegenstand. Heldenatelier · Chronikprobe vom 15.12.2026 ohne Produktänderung. Der interaktive Werdegang verbindet bebilderte Kapitel, Höhepunkte, Klassenweg und persönliche Sterne mit dem aktiven Verlauf. Eine synthetische Saga verdichtet 2.000 Züge auf 40 Stationen. Verkaufte Stücke können in dieser Probe Erinnerungen ohne Besitz bleiben."
   },
   {
    "id": "UI-I3",
@@ -12566,10 +12574,14 @@
     [
      "Heldenatelier · interaktive Designforschung",
      "recherche/AVERETH_WERKSTATT_CHARAKTER/README.md"
+    ],
+    [
+     "Heldenatelier · Konsolidierung und Chronik",
+     "recherche/AVERETH_WERKSTATT_CHARAKTER/SAGA.md"
     ]
    ],
    "nutzen": "Verständlicher Vergleich von getragenen und verfügbaren Gegenständen, vorhandenen Werten und relevanten Auswirkungen; keine zweite Berechnung der Spielmechanik.",
-   "beobachtung": "Forschung G: Beobachtung: Bossloot-Sonderwaffen wurden in User15/18/21 nicht angelegt; in User22 beobachten (G11). UI-Experiment II (.290, 4b246b8f) · Angelegte Waffe und Rüstung samt wichtigen Effekten sind direkt im Status sichtbar. Beutestücke erscheinen getrennt von der aktiven Ausrüstung. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Am Fund die getragene Figur und eine Anprobe nebeneinanderstellen. Bei der Häuptlingsaxt aus User33 werden Änderungen an ATK, MATK und der Rohkraft der erlernten Künste sichtbar."
+   "beobachtung": "Forschung G: Beobachtung: Bossloot-Sonderwaffen wurden in User15/18/21 nicht angelegt; in User22 beobachten (G11). UI-Experiment II (.290, 4b246b8f) · Angelegte Waffe und Rüstung samt wichtigen Effekten sind direkt im Status sichtbar. Beutestücke erscheinen getrennt von der aktiven Ausrüstung. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Am Fund die getragene Figur und eine Anprobe nebeneinanderstellen. Bei der Häuptlingsaxt aus User33 werden Änderungen an ATK, MATK und der Rohkraft der erlernten Künste sichtbar. Heldenatelier · Chronikprobe vom 15.12.2026 ohne Produktänderung. Der integrierte Vergleich trennt Rang und Qualität und kennzeichnet Verluste bei eigenen Techniken rot. Fund und Ausrüstung lassen sich im Schatzbuch markieren."
   },
   {
    "id": "UI-I6",
@@ -16149,7 +16161,7 @@
    },
    "besitzstand": "",
    "rest": "Regulärer Stand .290 mit bisherigem HUD. Die Bühne wird auf experiment/290-ui-stage erprobt. Übernahme und endgültige Ablösung alter HUDs bleiben offen.",
-   "beobachtung": "Erster integrierter Experimentstand dfcc537a auf Basis von .290 (bc4de733). Die konkreten Grafiken, Anordnungen und Varianten sind Versuchsergebnisse. Die sechs verbindlichen Antworten aus den persönlichen Bedienproben stehen in ENT-465 bis ENT-470. User32 erprobte die erste Bühne. Runde II auf 4b246b8f ergänzt drei Kampfvarianten, Atlas, Figuren, Ausrüstung, Beute und unverbindliche Entwürfe. ENT-471 und ENT-472 ergänzen die Nutzerentscheidungen. Das Experiment liegt außerhalb der regulären Linie. Die persönliche Spielprobe von Runde II liegt als User33 vor. Bühne III (.290, b27ca6c6) · User33 wurde an 654 Ereignissen gegengeprüft. Runde III verbindet 34 Kulissen, neue Figuren, 46 Effekte, einen gemeinsamen Übergang, alle 21 Startaktionen und eine lokale Galerie. Die drei Entscheidungen dieser Runde gelten für den Versuch. Die reguläre Übernahme bleibt offen. Bühne IV (.290, b5a52d87) · P34-01 bis 08 anhand der Aufnahmen nachgeprüft. Gemeinsame Hand- und Schulterführung, sichtbare Nahkontakte, je drei Warrior- und Rogue-Bewegungen, drei Wellen, 43 Formen im lokalen Baukasten. Durchgehende Zielwahl und Rückkehr in ST, Schimmer bei bestätigtem Eigenschutz, unterscheidbare Reise- und Handelsfolgen. Die Auswahl der gestalterischen Varianten bleibt vorläufig. IV Plus (217958ba) · P34-09 nach Abschluss von IV. Die drei Klassen behalten ihre Optik in der Szene, beim Zielen, im Kampf, auf Reisen und am Ladentisch. Acht Kostümproben im Atelier. IV Plus (9e570721) · Persönliche Standards pro Fähigkeit. Die Galerie hat 94 Proben mit weiterhin wählbaren Alternativen. Ausrüstungsformen, Wahrnehmung und Figurenkontinuität ergänzt. Gegenprüfung und persönliche Freigabe offen. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Drei interaktive Ansichten mit der persönlichen IV-Plus-Figur. Codex empfiehlt eine gemeinsame Charakteransicht mit Anprobe, einer Buchseite für Details und Zugriff auf Künste von der Bühne.",
+   "beobachtung": "Erster integrierter Experimentstand dfcc537a auf Basis von .290 (bc4de733). Die konkreten Grafiken, Anordnungen und Varianten sind Versuchsergebnisse. Die sechs verbindlichen Antworten aus den persönlichen Bedienproben stehen in ENT-465 bis ENT-470. User32 erprobte die erste Bühne. Runde II auf 4b246b8f ergänzt drei Kampfvarianten, Atlas, Figuren, Ausrüstung, Beute und unverbindliche Entwürfe. ENT-471 und ENT-472 ergänzen die Nutzerentscheidungen. Das Experiment liegt außerhalb der regulären Linie. Die persönliche Spielprobe von Runde II liegt als User33 vor. Bühne III (.290, b27ca6c6) · User33 wurde an 654 Ereignissen gegengeprüft. Runde III verbindet 34 Kulissen, neue Figuren, 46 Effekte, einen gemeinsamen Übergang, alle 21 Startaktionen und eine lokale Galerie. Die drei Entscheidungen dieser Runde gelten für den Versuch. Die reguläre Übernahme bleibt offen. Bühne IV (.290, b5a52d87) · P34-01 bis 08 anhand der Aufnahmen nachgeprüft. Gemeinsame Hand- und Schulterführung, sichtbare Nahkontakte, je drei Warrior- und Rogue-Bewegungen, drei Wellen, 43 Formen im lokalen Baukasten. Durchgehende Zielwahl und Rückkehr in ST, Schimmer bei bestätigtem Eigenschutz, unterscheidbare Reise- und Handelsfolgen. Die Auswahl der gestalterischen Varianten bleibt vorläufig. IV Plus (217958ba) · P34-09 nach Abschluss von IV. Die drei Klassen behalten ihre Optik in der Szene, beim Zielen, im Kampf, auf Reisen und am Ladentisch. Acht Kostümproben im Atelier. IV Plus (9e570721) · Persönliche Standards pro Fähigkeit. Die Galerie hat 94 Proben mit weiterhin wählbaren Alternativen. Ausrüstungsformen, Wahrnehmung und Figurenkontinuität ergänzt. Gegenprüfung und persönliche Freigabe offen. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Drei interaktive Ansichten mit der persönlichen IV-Plus-Figur. Codex empfiehlt eine gemeinsame Charakteransicht mit Anprobe, einer Buchseite für Details und Zugriff auf Künste von der Bühne. Heldenatelier · Chronikprobe vom 15.12.2026 ohne Produktänderung. Persönliche Sichtung der konsolidierten Oberfläche mit Bühne, Sternensaal für Charakter und Gepäck sowie Reisebuch für Künste und Chronik ausstehend.",
    "bedingung": "Nachweis der Funktionsabdeckung, unabhängiger Gegenreview und persönlicher Usertest vor der Entscheidung über eine Übernahme.",
    "leitplanke": "Die Bühne ersetzt die Festlegung auf ausschließlich Layout A aus MP-D1. Ein zweites vollständiges Foliant-Layout entfällt. Manuell geöffnete Bücher und alternative Leseansichten bleiben möglich. ST verwaltet den Verlauf und die Speicherung. Die Umschaltung bleibt reversibel. Alte Nachrichten-HUDs erst nach belegter Abdeckung im Experiment ausblenden und gespeicherte Inhalte erhalten.",
    "einwaende": [],
@@ -16321,6 +16333,10 @@
     [
      "Heldenatelier · interaktive Designforschung",
      "recherche/AVERETH_WERKSTATT_CHARAKTER/README.md"
+    ],
+    [
+     "Heldenatelier · Konsolidierung und Chronik",
+     "recherche/AVERETH_WERKSTATT_CHARAKTER/SAGA.md"
     ]
    ]
   },

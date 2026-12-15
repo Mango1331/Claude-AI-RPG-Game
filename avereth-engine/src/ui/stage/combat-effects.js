@@ -1,8 +1,12 @@
 // Display-only projection. A beat owns a single release, while each recorded
 // and visible strike owns its own contact. Never use a nominal aim as a hit.
 import { recipeFor } from './combat-recipes.js';
-import { clamp, ease, noise, glow, paint, gem, star, scatter, spare, ink } from './combat-fx-light.js';
-import { charge, wave, projectile, barrier, blink, embers } from './combat-fx-magic.js';
+import { partsFor } from './combat-parts.js';
+import { impact } from './combat-fx-impact.js';
+import { projectile } from './combat-fx-projectiles.js';
+import { wave } from './combat-fx-waves.js';
+import { clamp, ease, glow, spare, ink } from './combat-fx-light.js';
+import { charge, barrier, blink } from './combat-fx-magic.js';
 import { defend, steel, footwork } from './combat-fx-steel.js';
 
 const spells = new Set(['spark','bolt','flame','wave']);
@@ -41,43 +45,12 @@ function feather(c, w, h) {
     c.restore();
 }
 
-function impact(c, { age, colors, detail, element, magic, fx }, actor, hit) {
-    const p = clamp(age / (magic ? 1.17 : .79));
-    if (age < 0 || p === 1) return;
-    const { x, y, height, feet } = actor;
-    const blocked = hit.absorbed > 0;
-    const critical = !!hit.critical;
-    const fire = element === 'fire' || fx === 'flame';
-    const radius = Math.min(height*.49, 158) * (critical ? 1.22 : 1);
-    const [shade, light, edge] = colors;
-    if (blocked) {
-        barrier(c, actor, ink('arcane'), 1-ease(p*1.25), age, false, true);
-        if (hit.before === hit.after) return;
-    }
-    const hot = 1 - ease(p*3.25);
-    glow(c, x, y, radius*2.48, shade, .56*(1-p));
-    glow(c, x, y, radius*1.06, light, .85*hot);
-    glow(c, x, feet, radius*1.79, light, .64*(1-p)**2, .21);
-    if (hot > 0) star(c, x, y, hot*radius*(critical ? 1.31 : .75), edge, critical ? -.62 : .34);
-    if (magic || critical || fx === 'heavy') {
-        c.beginPath();
-        c.ellipse(x, feet, radius*(.42+p), radius*(.13+p*.17), 0, 0, Math.PI*2);
-        paint(c, light, 3.3, .61*(1-p));
-        paint(c, edge, 1, 1-p);
-    }
-    if (fire) embers(c, x, y+radius*.24, radius, p, colors, detail);
-    if (element === 'ice') {
-        for (let i=0; i<10; ++i) {
-            gem(c, x+radius*(noise(i)*2-1), y-radius*(p+noise(i+2)-.5), 4, radius*.18, edge, (1-p)*.76);
-        }
-    }
-    scatter(c, x, y, radius*(critical ? 1.85 : 1.39), p, colors, (critical ? 55 : 31)*detail, magic);
-}
-
 export function paintBattle(c, beat, elapsed, source, target, variant, actors = []) {
     if (!source || elapsed < 0 || elapsed >= beat.duration) return;
     const { e, hits = [], contact, duration } = beat;
-    const { fx, element, windup, strike = 0, scale = 1 } = beat.recipe || recipeFor(e, source, hits);
+    const recipe = beat.recipe || recipeFor(e, source, hits);
+    const { fx, element, windup, strike = 0, scale = 1 } = recipe;
+    const parts = recipe.parts || partsFor(fx, element, scale);
     const magic = spells.has(fx);
     const ward = fx === 'ward' || fx === 'focus';
     const attack = e.kind === 'attack';
@@ -98,11 +71,11 @@ export function paintBattle(c, beat, elapsed, source, target, variant, actors = 
     const progress = elapsed / duration;
     const hand = source.crystal || { x: source.x + (source.facing || 1)*source.height*.26, y: source.y - source.height*.16 };
     const quick = ['quick','cut','razor','guarded','thrust','lunge','fan','dodge','deflect','bow'].includes(fx);
-    const colors = ink(fx === 'flame' ? 'fire' : element, magic || ward || fx === 'blink' ? 'arcane' : quick ? 'steel' : 'gold');
+    const colors = ink(element, magic || ward || fx === 'blink' ? 'arcane' : quick ? 'steel' : 'gold');
     const r = Math.min(127, Math.max(29, source.height*.44)) * scale;
     const detail = variant === 'clear' ? .48 : 1;
     const data = { source, targets, hand, colors, r, wind, flight, age, progress, time: elapsed*.001,
-        magic, element, fx, strike, detail };
+        magic, element, fx, strike, detail, parts, variant: recipe.variant };
     c.save();
     c.lineCap = c.lineJoin = 'round';
     c.globalAlpha *= (variant === 'clear' ? .72 : 1) * ease((duration-elapsed)/220);
@@ -110,13 +83,13 @@ export function paintBattle(c, beat, elapsed, source, target, variant, actors = 
     const w = lit && (c.canvas.clientWidth || c.canvas.width);
     const h = lit && (c.canvas.clientHeight || c.canvas.height);
     if (magic || ward) {
-        ambient(c, data, w, h);
+        if (parts.charge !== 'off') ambient(c, data, w, h);
         charge(c, data);
-        if (ward) {
+        if (ward && parts.barrier !== 'off') {
             const power = ease((wind*.28+flight*.72))*(1-ease(age/1.49));
-            barrier(c, source, colors, power, data.time, fx === 'focus');
-        } else if (fx === 'wave') wave(c, data);
-        else projectile(c, data);
+            barrier(c, source, colors, power, data.time, parts.barrier === 'lens');
+        } else if (parts.wave !== 'off') wave(c, data);
+        else if (!ward) projectile(c, data);
     } else if (fx === 'blink') blink(c, data);
     else if (defense.has(fx)) defend(c, data);
     else if (movement.has(fx)) footwork(c, data);
@@ -124,7 +97,15 @@ export function paintBattle(c, beat, elapsed, source, target, variant, actors = 
         steel(c, data);
         if (fx === 'charge' && age < .24) footwork(c, data);
     }
-    for (const [i,actor] of targets.entries()) impact(c, data, actor, contacts[i]);
+    if (age >= 0) for (const [i,actor] of targets.entries()) {
+        const hit = contacts[i];
+        if (hit.absorbed > 0) {
+            const power = 1-ease(age*1.25/(magic ? 1.17 : .79));
+            barrier(c, actor, ink('arcane'), power, age, false, true);
+            if (hit.before === hit.after) continue;
+        }
+        impact(c, data, actor, hit);
+    }
     if (actors.length) spare(c, actors, source, targets);
     if (lit) feather(c, w, h);
     c.restore();

@@ -19,7 +19,7 @@ import { TERMS_V } from '../../src/v4/contract_terms.js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const content = await loadProductContent();
 
-test('import order: every module of src and src/v4 loads first on its own (until .282 anchors.js: "Cannot access SITE before initialization")', () => {
+test('import order: three cycle-sensitive entry points load first and all top-level modules load together (until .282 anchors.js: "Cannot access SITE before initialization")', () => {
     const files = [...fs.readdirSync(path.join(ROOT, 'src')).filter((f) => f.endsWith('.js')).map((f) => `src/${f}`),
         ...fs.readdirSync(path.join(ROOT, 'src/v4')).filter((f) => f.endsWith('.js')).map((f) => `src/v4/${f}`)];
     const script = `const fs=${JSON.stringify(files)};const bad=[];for(const f of fs){try{await import(${JSON.stringify(ROOT + '/')}+f)}catch(e){bad.push(f+': '+e.message)}}console.log(JSON.stringify(bad))`;
@@ -29,7 +29,8 @@ test('import order: every module of src and src/v4 loads first on its own (until
         assert.equal(r.status, 0, `${f}: ${r.stderr.split('\n').find((l) => /Error/.test(l)) || r.stderr}`);
     }
     const all = spawnSync(process.execPath, ['--input-type=module', '-e', script], { encoding: 'utf8' });
-    assert.deepEqual(JSON.parse(all.stdout.trim() || '[]'), []);
+    assert.equal(all.status, 0, all.error?.message || all.signal || all.stderr);
+    assert.deepEqual(JSON.parse(all.stdout), []);
 });
 
 test('deltas.json (delta-1.21): the delta-1.20 note names the reference a resolution needs; quest.close never fails a contract v2', () => {

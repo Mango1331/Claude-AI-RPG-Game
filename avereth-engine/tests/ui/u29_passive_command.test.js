@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadPlaywright } from '../../tools/st_live/live/driver.mjs';
+import { testBrowser, skip } from '../helpers/browser.js';
 import { scanHud } from '../../tools/st_live/live/hud.mjs';
 import { campaign, say, inject } from '../v4/patch8_lib.js';
 import { loadProductContent } from '../helpers.js';
@@ -15,9 +15,6 @@ import { engineEvidence, passiveOffers } from '../../src/v4/passive_growth.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const content = await loadProductContent();
-let pw = null;
-try { pw = loadPlaywright(); } catch { pw = null; }
-const skip = pw ? false : 'Playwright/Chromium not available';
 
 const PAGE = `<!DOCTYPE html><html><body><div id="chat"></div><form id="send_form"><textarea id="send_textarea"></textarea>
 <div id="send_but" role="button">send</div></form><script type="module">
@@ -70,7 +67,7 @@ for (const [answer, yes, sent] of [['accept', 'Ja, annehmen', (id) => `#passives
     test(`P16 HUD: "${answer}" of an offered Passive, confirmed, sends exactly "${sent('<offer>')}"`, { skip }, async () => {
         const { chat, state, offer } = await offeredChat();
         assert.ok(offer, 'a Passive is offered');
-        const browser = await pw.chromium.launch();
+        const browser = await testBrowser();
         try {
             const t = await open(browser, chat, state);
             const tabs = (await t.page.evaluate(scanHud)).map((a) => a.key);

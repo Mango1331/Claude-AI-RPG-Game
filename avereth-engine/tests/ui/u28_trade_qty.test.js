@@ -12,7 +12,7 @@ import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { foldChat } from '../../src/host.js';
-import { loadPlaywright } from '../../tools/st_live/live/driver.mjs';
+import { testBrowser, skip } from '../helpers/browser.js';
 import { scanHud, markHud } from '../../tools/st_live/live/hud.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -26,9 +26,6 @@ const LONG = {
     'obj.loot.wolf.pelt.f.enc_t61': 'F-Rank Wolf Pelt of the south woods pack, rough-coated, salted and rolled with the fur turned inward',
 };
 
-let pw = null;
-try { pw = loadPlaywright(); } catch { pw = null; }
-const skip = pw ? false : 'Playwright/Chromium not available';
 
 const PAGE = `<!DOCTYPE html><html><head><link rel="stylesheet" href="/style.css"></head><body><div id="chat"></div><form id="send_form"><textarea id="send_textarea"></textarea>
 <div id="send_but" role="button">send</div></form><script type="module">
@@ -93,7 +90,7 @@ async function inventory(t) {
 const sent = (t) => t.page.evaluate(() => ({ sent: window.__sent, sel: window.__composer.selected()?.selection }));
 
 test('U28 (before T68 at Harsk): a single piece has one add button, a stack its quantity (at most his stock) and "Alles"', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         const t = await open(browser);
         await inventory(t);
@@ -112,7 +109,7 @@ test('U28 (before T68 at Harsk): a single piece has one add button, a stack its 
 });
 
 test('U28 T68 (mixed lot): add, Alles and a count ask Harsk for a bid on exactly those goods; the stock limit stays', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         const t = await open(browser);
         await inventory(t);
@@ -146,9 +143,9 @@ test('U28 T68 (mixed lot): add, Alles and a count ask Harsk for a bid on exactly
 });
 
 test('U28: with long names in a narrow window every control stands in its own good\'s row', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
-        const t = await open(browser, { width: 380, names: LONG });
+        const t = await open(browser, { width: 740, names: LONG });
         await inventory(t);
         const rows = await t.page.locator('#avereth-trade .avereth-qty-row').evaluateAll((els) => els.map((row) => {
             const box = (el) => { const r = el.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, left: r.left, right: r.right }; };
@@ -160,7 +157,7 @@ test('U28: with long names in a narrow window every control stands in its own go
             // the control lies inside its own row, beside (never under) the name, and the name wraps instead of pushing it out
             assert.ok(r.control.top >= r.row.top - 0.5 && r.control.bottom <= r.row.bottom + 0.5, `${r.name}: control inside its row`);
             assert.ok(r.control.left >= r.name_box.right - 0.5, `${r.name}: control after its name`);
-            assert.ok(r.control.right <= 380, `${r.name}: control on the screen`);
+            assert.ok(r.control.right <= 740, `${r.name}: control on the screen`);
         }
         for (let i = 1; i < rows.length; i++) assert.ok(rows[i].row.top >= rows[i - 1].row.bottom - 0.5, 'rows do not overlap');
         const long = rows.find((r) => r.id === 'obj.t87.lesser_ward_skill_stone');

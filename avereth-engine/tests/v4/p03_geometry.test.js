@@ -280,7 +280,9 @@ test('REST-01: an earlier step splits SHORT, a later one cannot alter the chosen
         assert.deepEqual(s,before);
         const mine=turn(s,act).outcome.records.filter(r=>r.actor==='pc');
         assert.deepEqual(mine.map(r=>r.kind),['attack','move']);
-        assert.deepEqual(mine[0].strikes.map(k=>k.target).sort(),[A,B]);
+        assert.deepEqual(mine[0].strikes.map(k => [k.target, k.hp_before, k.final, k.hp_after]).sort(),
+            [[A,100,25,75],[B,100,22,78]]);
+        assert.deepEqual(mine[0].cost, {resource:'mp', amount:14, before:58, after:44});
     }
 });
 test('REST-01: only the step makes SHORT unique, movement focus is not the anchor',()=>{

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { loadPlaywright } from '../../tools/st_live/live/driver.mjs';
+import { testBrowser, skip } from '../helpers/browser.js';
 import { slots } from '../../src/ui/stage/combat-parts.js';
 import { flightAt } from '../../src/ui/stage/combat-fx-projectiles.js';
 import { waveFront } from '../../src/ui/stage/combat-fx-waves.js';
@@ -43,15 +43,12 @@ test('All four flight paths keep both anchors and point along their velocity', (
     }
 });
 
-const pw = loadPlaywright();
-const executablePath = [process.env.AVERETH_CHROMIUM_EXECUTABLE,pw?.chromium.executablePath(),'/usr/bin/chromium']
-    .find(file => file && fs.existsSync(file));
 const root = new URL('../../',import.meta.url);
 
 test('Browser | single magical layers each draw distinct ink, off leaves no projectile or stray light', {
-    skip: !pw || !executablePath ? 'Playwright/Chromium unavailable' : false,
+    skip,
 }, async t => {
-    const browser = await pw.chromium.launch({executablePath});
+    const browser = await testBrowser();
     t.after(() => browser.close());
     const page = await browser.newPage();
     await page.route('**/*',r => {

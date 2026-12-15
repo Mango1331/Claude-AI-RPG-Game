@@ -5,11 +5,9 @@
 // (a look), nothing is sent. Runner only (driver.mjs); the page and the product are unchanged.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Driver, loadPlaywright } from '../../tools/st_live/live/driver.mjs';
+import { Driver } from '../../tools/st_live/live/driver.mjs';
+import { testBrowser, skip } from '../helpers/browser.js';
 
-let pw;
-try { pw = loadPlaywright(); } catch { pw = null; }
-const skip = pw ? false : 'Playwright/Chromium not available';
 
 const PAGE = `<div id="avereth-action-composer">
 <details id="avereth-combat-start" open><summary>Kampf beginnen</summary>
@@ -30,7 +28,7 @@ async function open(browser) {
 }
 
 test('HUD-14 N2-W-42001 #39: "minor=closer" is no value of the list: a look with the values, nothing chosen or sent, the run goes on', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         const t = await open(browser);
         const r = await t.driver.act({ message: '', hud: ['action:skill:warrior.heavy_slash', 'minor=closer'] });
@@ -48,7 +46,7 @@ test('HUD-14 N2-W-42001 #39: "minor=closer" is no value of the list: a look with
 });
 
 test('HUD-14 guard: a listed value is chosen with a real selection, as before', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         const t = await open(browser);
         const r = await t.driver.act({ message: '', hud: ['minor=move:closer', 'action:skill:warrior.heavy_slash'] });

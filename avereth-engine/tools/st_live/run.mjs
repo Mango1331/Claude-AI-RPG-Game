@@ -9,6 +9,7 @@
 // Usage: AVERETH_ST_DIR=/path/to/SillyTavern node tools/st_live/run.mjs   (after setup.mjs; Playwright + Chromium)
 // AVERETH_ST_PRESET="Avereth Narrator" plays the same run with that Chat Completion preset instead of Default, as a
 // player selects it (its own streaming setting included), and checks its payload (docs/NARRATOR_AB.md).
+import { chromiumPath } from './live/driver.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -105,7 +106,7 @@ st.stdout.on('data', (d) => { stOut += d; });
 st.stderr.on('data', (d) => { stOut += d; });
 for (let i = 0; i < 120 && !/listening on/.test(stOut); i++) await new Promise((r) => setTimeout(r, 500));
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({executablePath:chromiumPath(chromium)});
 const page = await browser.newPage();
 const pageErrors = [];
 page.on('pageerror', (e) => pageErrors.push(`${e.message} ${String(e.stack || '').split('\n').slice(1, 4).join(' ')}`));

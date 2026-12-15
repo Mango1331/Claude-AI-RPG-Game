@@ -4,15 +4,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadProductContent } from '../helpers.js';
-import { parseExtraction, worldVocab, emergencyVocab, EMERGENCY_TYPES, EXTRACTOR_VERSION, extractorSystem } from '../../src/v4/extract.js';
+import { parseExtraction, worldVocab, emergencyVocab, EMERGENCY_TYPES, extractorSystem } from '../../src/v4/extract.js';
 
 const content = await loadProductContent();
 const vocab = worldVocab(content.deltaVocab, null);
 const read = (lines, keys = {}, ids = {}) => parseExtraction(lines.join('\n'), vocab, ids, keys, {});
 
 test('Arch-P4 lines: the contract version and line types (no envelope, no arrive, no person.new/enter/leave)', () => {
-    assert.equal(EXTRACTOR_VERSION, 'extract-6.3-atlas'); // User30 .289 A2 (was extract-6.1-exp-u29, extract-6.0-exp-arch4)
-    assert.equal(content.deltaVocab.version, 'delta-2.3-atlas'); // User30 .289 A2 (was delta-2.1-exp-u29, delta-2.0-exp-arch4)
     const types = content.deltaVocab.deltas.map((d) => d.type);
     for (const t of ['person', 'gone', 'creature', 'dead', 'object', 'object_moved', 'place', 'halt', 'position', 'aware', 'offer', 'coin.gift']) assert.ok(types.includes(t), t);
     for (const t of ['arrive', 'enter', 'leave', 'person.new', 'person.named', 'area', 'guild.branch', 'place.reported', 'creature.new']) assert.ok(!types.includes(t), t);

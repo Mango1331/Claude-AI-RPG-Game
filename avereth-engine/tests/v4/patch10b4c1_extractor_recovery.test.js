@@ -89,16 +89,9 @@ test('Arch-P4: two empty completions get no 6000-token attempt: two calls, then 
     assert.deepEqual(calls.map(x => x.maxTokens), [4000, 4000]);
     assert.equal(record.extraction.llm[0].finish, 'length');
     assert.equal(record.extraction.llm[1].finish, 'length');
+    assert.equal(record.events.some(e => e.t === 'extract.applied'), false);
     assert.equal(record.events.filter(e => e.t === 'extract.failed').length, 1);
     assert.equal(calls[1].messages.some(m => m.role === 'assistant'), false, 'the emergency retry repeats no earlier answer');
-});
-
-test('Arch-P4: three empty completions stop after the second call', async () => {
-    const { record, result, calls } = await scripted([EMPTY, EMPTY, EMPTY, VALID]);
-    assert.equal(calls.length, 2);
-    assert.equal(record.extraction.status, 'failed');
-    assert.equal(result.applied, false);
-    assert.equal(record.events.some(e => e.t === 'extract.applied'), false);
 });
 
 test('Arch-P4: nonempty invalid JSON gets the one emergency retry, no repair round', async () => {

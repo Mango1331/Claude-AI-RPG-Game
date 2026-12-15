@@ -23,7 +23,8 @@ import { fileURLToPath } from 'node:url';
 import { foldChat } from '../../src/host.js';
 import { renderHud } from '../../src/hud.js';
 import { loadContentPack } from '../../src/content.js';
-import { Driver, loadPlaywright } from '../../tools/st_live/live/driver.mjs';
+import { Driver } from '../../tools/st_live/live/driver.mjs';
+import { testBrowser, skip } from '../helpers/browser.js';
 import { playTurn } from '../../tools/st_live/live/run_live.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -32,9 +33,6 @@ const WORDS = 'I strike with Heavy Slash while the boar stands bleeding.';
 const SPIDERS = JSON.parse(gunzipSync(fs.readFileSync(new URL('../ui/fixtures/hud10_m3_w_32047_t20.json.gz', import.meta.url))));
 const SPIDER_WORDS = 'I strike at the spider with Heavy Slash.';
 
-let pw = null;
-try { pw = loadPlaywright(); } catch { pw = null; }
-const skip = pw ? false : 'Playwright/Chromium not available';
 
 const PAGE = `<!DOCTYPE html><html><body><div id="chat"></div><form id="send_form"><textarea id="send_textarea"></textarea>
 <div id="send_but" role="button" style="display:inline-block;width:40px;height:20px">send</div><div id="mes_stop" style="display:none"></div></form>
@@ -107,7 +105,7 @@ async function open(browser, CHAT = BOAR) {
 }
 
 test('HUD-08/HUD-10 (M3-W-32041-T1 turn 62): since K9 his first decision, Heavy Slash marked and sent, plays the turn against the one foe', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         const t = await open(browser);
         assert.ok(t.state.encounter, 'in the fight with the boar');
@@ -124,7 +122,7 @@ test('HUD-08/HUD-10 (M3-W-32041-T1 turn 62): since K9 his first decision, Heavy 
 });
 
 test('HUD-08 (M3-W-32047-T1 turn 20, two spiders): his words alone after a mark without its target are refused in the page and kept; the run sees a look, no message enters the chat', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         const t = await open(browser, SPIDERS);
         assert.ok(t.state.encounter, 'in the fight with the spiders');
@@ -154,7 +152,7 @@ test('HUD-08 (M3-W-32047-T1 turn 20, two spiders): his words alone after a mark 
 });
 
 test('HUD-08 cause: jQuery\'s trigger runs SillyTavern\'s send before the page\'s checks (the message enters, the engine aborts the generation); with the HUD off the plain send stays', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         const t = await open(browser, SPIDERS);
         const n = await t.len();

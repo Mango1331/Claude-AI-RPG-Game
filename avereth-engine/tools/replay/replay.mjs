@@ -448,6 +448,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const result = await replayCorpus(root, corpus);
     console.log(`engine ${result.engine} at ${root} · ${((Date.now() - t0) / 1000).toFixed(1)} s`);
     console.log(summary(result));
+    // A private, single-run result for the comparison tests. Never read a previous run.
+    if (opt('--result')) fs.writeFileSync(opt('--result'), JSON.stringify(result), {flag: 'wx'});
     const write = opt('--write-baseline');
     if (write) {
         const sha = opt('--sha');

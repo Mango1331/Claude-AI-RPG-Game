@@ -17,16 +17,13 @@ import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { foldChat } from '../../src/host.js';
-import { loadPlaywright } from '../../tools/st_live/live/driver.mjs';
+import { testBrowser, skip } from '../helpers/browser.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const fixture = (name) => JSON.parse(gunzipSync(fs.readFileSync(new URL(`./fixtures/${name}`, import.meta.url))));
 const ROGUE = { chat: fixture('hud01_m1_g_31015_t16.json.gz'), foe: 'mon.wolftallow', attack: 'skill:rogue.basic_attack' };
 const WARRIOR = { chat: fixture('hud01_m1_e_31008_t11.json.gz'), foe: 'mon.mossback_warrens_c1_l1_e1_1', attack: 'skill:warrior.basic_attack' };
 
-let pw = null;
-try { pw = loadPlaywright(); } catch { pw = null; }
-const skip = pw ? false : 'Playwright/Chromium not available';
 
 const PAGE = `<!DOCTYPE html><html><body><div id="chat"></div><form id="send_form"><textarea id="send_textarea"></textarea>
 <div id="send_but" role="button">send</div></form><script type="module">
@@ -72,7 +69,7 @@ async function open(browser, scene) {
 const shape = (sel) => sel?.kind === 'phase' ? sel.steps.map((x) => `${x.kind}${x.dir ? ':' + x.dir : ''}${x.skill ? ':' + x.skill : ''}`) : [sel?.kind];
 
 test('HUD-01: both melee classes start a fight from the HUD with "Näher gehen" and an attack, in either order', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         for (const [who, scene] of [['Rogue', ROGUE], ['Warrior', WARRIOR]]) {
             // step first, then the attack (M1-E-31008 turn 11): until af18150d the attack replaced the step
@@ -114,7 +111,7 @@ test('HUD-01: both melee classes start a fight from the HUD with "Näher gehen" 
 });
 
 test('HUD-01: a step closer as side action goes before the attack; the order stays his to turn', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         const t = await open(browser, ROGUE);
         await t.openFight();
@@ -133,7 +130,7 @@ test('HUD-01: a step closer as side action goes before the attack; the order sta
 });
 
 test('HUD-01 protected: "Zurückweichen" with an attack is not combined; a mark stops the send and names "Entfernen"', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         const t = await open(browser, WARRIOR);
         await t.openFight();
@@ -165,7 +162,7 @@ test('P03 G19/G20: two flanks in the current HUD, direction or separate focus be
     const [a, b] = [1, 2].map(n => 'mon.mossback_warrens_c1_l1_e1_' + n);
     Object.assign(state.encounter.line.x, {pc: 0, [a]: -1, [b]: 1});
     projectBands(state.encounter);
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         const t = await open(browser, {chat, state});
         await t.click('[data-avereth-action="move:closer"]');

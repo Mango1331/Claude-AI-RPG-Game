@@ -51,7 +51,7 @@ for (const fx of RUNS) {
 }
 const messages = [...new Set([...RUNS.flatMap((fx) => fx.turns.filter((t) => t.player !== undefined).map((t) => t.player)), ...gold.turns.map((t) => t.player), ...corpus])];
 
-test('the links reproduce the 4.1.5 masking exactly: every recorded state against every recorded and corpus message', () => {
+test('the links reproduce the 4.1.5 masking exactly: every third recorded state against each recorded and corpus message', () => {
     assert.ok(states.length >= 50 && messages.length >= 300, `${states.length} states, ${messages.length} messages`);
     let n = 0;
     for (const s of states.filter((_, i) => i % 3 === 0)) {

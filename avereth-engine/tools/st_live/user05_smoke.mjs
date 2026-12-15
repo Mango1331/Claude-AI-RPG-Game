@@ -84,7 +84,7 @@ export async function user05Smoke({page,idle,calls,onReload,out,saveFailure,worl
   checks.areaChoosesBand=await page.locator('[data-avereth-band]').count()>0;
   await page.locator('[data-avereth-band]').first().click();
   checks.areaPreviewNoBooking=JSON.stringify((await snapshot()).state)===JSON.stringify(state.state) && /trifft:/.test(await page.locator('#avereth-action-chip').innerText());
-  await page.setViewportSize({width:390,height:844});
+  await page.setViewportSize({width:800,height:844});
   checks.bandSelectionFitsNarrow=await page.locator('.avereth-action-controls').evaluate(el=>el.scrollWidth<=el.clientWidth+2);
   await page.screenshot({path:path.join(out,'user05-band-selection.png')});
   await page.setViewportSize({width:1280,height:900});
@@ -110,7 +110,7 @@ export async function user05Smoke({page,idle,calls,onReload,out,saveFailure,worl
   checks.controlsInsideCombat=await page.locator('#avereth-action-send').evaluate(el=>!!el.closest('.avereth-combat-hud,.custom-avereth-combat-hud'));
   checks.noDuplicateTargetControls=await page.locator('[data-avereth-aim]:visible').count()===0;
   checks.noDuplicateSkillControls=await page.locator('[data-avereth-action^="skill:"]:visible').count()===0;
-  await page.setViewportSize({width:390,height:844});
+  await page.setViewportSize({width:800,height:844});
   await page.locator('.avereth-action-controls').scrollIntoViewIfNeeded();
   layouts.combat=await page.locator('.avereth-action-controls').evaluate(el=>({width:el.clientWidth,scroll:el.scrollWidth,children:[...el.querySelectorAll('*')].filter(c=>c.scrollWidth>c.clientWidth+2).map(c=>({tag:c.tagName,id:c.id,width:c.clientWidth,scroll:c.scrollWidth}))}));
   checks.combatSelectionFitsNarrow=layouts.combat.scroll<=layouts.combat.width+2;

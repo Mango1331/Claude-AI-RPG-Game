@@ -14,6 +14,7 @@
     "test:release": "node tools/test_profile.mjs release",
     "test:tools": "node tools/test_profile.mjs tools",
     "test:legacy": "node tools/test_profile.mjs legacy",
+    "test:deep": "node tools/test_profile.mjs deep",
     "test:all": "node tools/test_profile.mjs all",
     "replay:check": "node tools/replay/replay.mjs --check tests/replay/reference/batch.json.gz --accepted tests/replay/reference/accepted.json",
     "smoke:browser": "node tools/browser_smoke.mjs",

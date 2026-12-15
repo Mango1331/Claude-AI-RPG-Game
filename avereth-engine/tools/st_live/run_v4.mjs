@@ -11,6 +11,7 @@
 // ("smoke-not-a-real-key") written to this SillyTavern's secrets file before it starts, like its settings UI stores one,
 // and removed afterwards. It judges no prose (scripted mock).
 // Usage: AVERETH_ST_DIR=/path/to/SillyTavern node tools/st_live/run_v4.mjs   (SillyTavern started once before; Playwright)
+import { chromiumPath } from './live/driver.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -153,7 +154,7 @@ st.stdout.on('data', (d) => { stOut += d; });
 st.stderr.on('data', (d) => { stOut += d; });
 for (let i = 0; i < 120 && !/listening on/.test(stOut); i++) await sleep(500);
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({executablePath:chromiumPath(chromium)});
 const page = await browser.newPage();
 const pageErrors = [];
 const keyInBrowser = [];

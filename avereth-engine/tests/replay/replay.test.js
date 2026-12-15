@@ -25,7 +25,14 @@ const MODERN = JSON.parse(fs.readFileSync(new URL('./reference/modern.json', imp
 const QUICK = ['b16-rogue-sale', 'b18-mage', 'b19-mage', 'b19-rogue'];
 const SUB = { ...reference, runs: Object.fromEntries(QUICK.map((l) => [l, reference.runs[l]])) };
 let quick = null; // the four quick runs, replayed once for this file
-const quickRuns = async () => (quick ||= await replayCorpus(undefined, undefined, { labels: QUICK }));
+async function quickRuns() {
+    if (quick) return quick;
+    const file = process.env.AVERETH_BATCH_RESULT;
+    if (!file) return quick = await replayCorpus(undefined, undefined, { labels: QUICK });
+    const full = JSON.parse(fs.readFileSync(file, 'utf8'));
+    assert.deepEqual(Object.keys(full.runs).sort(), Object.keys(reference.runs).sort());
+    return quick = { ...full, runs: Object.fromEntries(QUICK.map(label => [label, full.runs[label]])) };
+}
 let engine = null;
 const E = async () => (engine ||= await engineAt());
 const runsByLabel = () => Object.fromEntries(loadCorpus().filter((r) => QUICK.includes(r.source.label)).map((r) => [r.source.label, r]));

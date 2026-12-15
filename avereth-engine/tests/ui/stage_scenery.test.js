@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
-import { loadPlaywright } from '../../tools/st_live/live/driver.mjs';
+import { testBrowser, skip } from '../helpers/browser.js';
 import { loadProductContent } from '../helpers.js';
 import { foldChat } from '../../src/host.js';
 import { sceneryFor } from '../../src/ui/stage/scenery.js';
@@ -99,14 +99,11 @@ test('Stage III | gate, passage and great hall stay distinct, concealed or absen
     }
 });
 
-const pw = loadPlaywright();
-const executablePath = [process.env.AVERETH_CHROMIUM_EXECUTABLE,pw?.chromium.executablePath(),'/usr/bin/chromium']
-    .find(file => file && fs.existsSync(file));
 const root = new URL('../../',import.meta.url);
 test('Stage III | browser caps detail to native size, honours personal images and falls back on a missing plate',{
-    skip: !pw || !executablePath ? 'Playwright/Chromium unavailable' : false,
+    skip,
 },async t=>{
-    const browser = await pw.chromium.launch({executablePath});
+    const browser = await testBrowser();
     t.after(()=>browser.close());
     const page = await browser.newPage();
     const html = '<!doctype html><link rel="stylesheet" href="/src/ui/stage/frame.css">'+

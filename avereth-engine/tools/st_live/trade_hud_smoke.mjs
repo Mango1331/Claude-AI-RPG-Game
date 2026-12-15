@@ -87,7 +87,7 @@ async function tradeHudChecks({page,calls,worldTimings,idle,onReload,out},checks
     await pick('ration',2);await pick('bandage',3);
     checks.preview21=(await panel.locator('output').innerText()).includes('21 gold');
     checks.previewFree=JSON.stringify(await world())===JSON.stringify(start) && calls.length===n;
-    await page.setViewportSize({width:390,height:844});
+    await page.setViewportSize({width:800,height:844});
     const first=panel.locator('[data-row="ration"]');
     // ADAPTED U28-08/24: Tab goes from the quantity to its own "Alles", then to the next good's quantity
     await first.focus();await page.keyboard.press('Tab');

@@ -46,6 +46,23 @@ test('Atelier · one receipt for two slots, identical preview and replay, no pla
     assert.deepEqual(after.state.clock,original.clock);
 });
 
+test('M6 · a confirmation belongs to the turn that produced the preview', () => {
+    const {state} = read();
+    const changes = [['weapon', staff]];
+    const plan = previewOutfit(state, content, changes);
+    assert.ok(plan.ok && plan.events.length);
+    const later = structuredClone(state);
+    later.turn++;
+    const before = structuredClone(later);
+    const refused = nativeAction(later, content, plan.command, 1);
+    assert.deepEqual(refused.events, []);
+    assert.match(refused.command.panels.join(' '), /Bestand geändert/);
+    assert.deepEqual(later, before);
+    const fresh = previewOutfit(later, content, changes);
+    assert.ok(fresh.ok);
+    assert.deepEqual(nativeAction(later, content, fresh.command, 1).events, fresh.events);
+});
+
 test('Atelier · a forbidden second step never releases the first one',()=>{
     const {state}=read(), original=structuredClone(state);
     for(const bad of [['clothing',staff],['armor',null],['offhand',null],['weapon','obj.guild_plate'],['weapon','missing'],['__proto__',null]]){

@@ -1,3 +1,4 @@
+import { chromiumPath } from './live/driver.mjs';
 import { partySmoke, partyResponse } from './party217_smoke.mjs';
 import { hostContractStart, hostContractFinish } from './host_contract_smoke.mjs';
 import { travelSmoke, travelResponse, TRAVEL271_FORCE } from './travel271_smoke.mjs';
@@ -284,7 +285,7 @@ if (!/listening on/.test(stOut) || st.exitCode !== null) {
     process.exit(1);
 }
 
-const browser = await chromium.launch({executablePath:process.env.AVERETH_CHROMIUM_EXECUTABLE || undefined});
+const browser = await chromium.launch({executablePath:chromiumPath(chromium)});
 const page = await browser.newPage();
 const pageErrors = [];
 const injectedSaveErrors = [];

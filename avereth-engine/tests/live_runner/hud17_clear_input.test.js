@@ -6,11 +6,9 @@
 // without words leaves the input empty. Runner only (driver.mjs); the page and the product are unchanged.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Driver, loadPlaywright } from '../../tools/st_live/live/driver.mjs';
+import { Driver } from '../../tools/st_live/live/driver.mjs';
+import { testBrowser, skip } from '../helpers/browser.js';
 
-let pw;
-try { pw = loadPlaywright(); } catch { pw = null; }
-const skip = pw ? false : 'Playwright/Chromium not available';
 
 // the product's rule (src/action_composer.js updateRest): "Rast beginnen" is closed while the input holds text
 const PAGE = `<textarea id="send_textarea"></textarea><button id="send_but" onclick="window.__clicked.push('send:' + document.getElementById('send_textarea').value)">Send</button>
@@ -37,7 +35,7 @@ async function open(browser) {
 }
 
 test('HUD-17 N3-R-42005 #30: words with "rest-start" are a look (closed); his next look without words clears the input and rests', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         const t = await open(browser);
         const r1 = await t.driver.act({ message: '*i eat and rest a couple hours by the fire*', hud: ['rest-start'] });
@@ -53,7 +51,7 @@ test('HUD-17 N3-R-42005 #30: words with "rest-start" are a look (closed); his ne
 });
 
 test('HUD-17 guard: his words still go into the input; a draft control writes into an emptied input as before', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         const t = await open(browser);
         await t.page.fill('#send_textarea', 'old words');

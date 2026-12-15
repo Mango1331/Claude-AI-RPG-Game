@@ -2,16 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { loadPlaywright } from '../../tools/st_live/live/driver.mjs';
+import { testBrowser, skip } from '../helpers/browser.js';
 
-const pw=loadPlaywright();
-const executablePath=[process.env.AVERETH_CHROMIUM_EXECUTABLE,pw?.chromium.executablePath(),'/usr/bin/chromium']
-    .find(file=>file&&fs.existsSync(file));
 
 test('Body IV | the arrow nock lies on the painted string in both directions', {
-    skip: !pw||!executablePath ? 'Playwright/Chromium unavailable' : false
+    skip
 },async t=>{
-    const browser=await pw.chromium.launch({executablePath});
+    const browser=await testBrowser();
     t.after(()=>browser.close());
     const page=await browser.newPage();
     await page.route('**/*',route=>{

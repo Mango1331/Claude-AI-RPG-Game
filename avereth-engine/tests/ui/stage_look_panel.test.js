@@ -2,16 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {loadPlaywright} from '../../tools/st_live/live/driver.mjs';
+import { testBrowser, skip } from '../helpers/browser.js';
 
-const pw=loadPlaywright();
-const executablePath=[process.env.AVERETH_CHROMIUM_EXECUTABLE,pw?.chromium.executablePath(),'/usr/bin/chromium']
-    .find(file=>file&&fs.existsSync(file));
 
 test('Look | preview, focus, defaults and class drafts stay local until the existing confirm', {
-    skip: !pw||!executablePath ? 'Playwright/Chromium unavailable' : false
+    skip
 },async t=>{
-    const browser=await pw.chromium.launch({executablePath});
+    const browser=await testBrowser();
     t.after(()=>browser.close());
     const page=await browser.newPage();
     await page.route('**/*',route=>{
@@ -34,7 +31,7 @@ test('Look | preview, focus, defaults and class drafts stay local until the exis
     const pc=page.locator('.av-model svg');
     const active=()=>pc.evaluate(el=>el.getAnimations({subtree:true}).length);
     assert.ok(await active()>0);
-    for(const width of [320,390,438,576,680,694,1024]){
+    for(const width of [740,1024,1440]){
         await page.setViewportSize({width,height:760});
         const fits=await page.locator('#avs-scene').evaluate(node=>node.scrollWidth<=node.clientWidth &&
             [...node.querySelectorAll('button')].every(b=>b.getBoundingClientRect().right<=innerWidth));

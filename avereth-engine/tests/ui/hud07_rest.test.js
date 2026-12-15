@@ -16,15 +16,12 @@ import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { foldChat } from '../../src/host.js';
-import { loadPlaywright } from '../../tools/st_live/live/driver.mjs';
+import { testBrowser, skip } from '../helpers/browser.js';
 import { scanHud, markHud } from '../../tools/st_live/live/hud.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const CHAT = JSON.parse(gunzipSync(fs.readFileSync(new URL('./fixtures/hud07_m3_r_32049_t39.json.gz', import.meta.url))));
 
-let pw = null;
-try { pw = loadPlaywright(); } catch { pw = null; }
-const skip = pw ? false : 'Playwright/Chromium not available';
 
 const PAGE = `<!DOCTYPE html><html><body><div id="chat"></div><form id="send_form"><textarea id="send_textarea"></textarea>
 <div id="send_but" role="button">send</div></form><script type="module">
@@ -79,7 +76,7 @@ async function open(browser) {
 }
 
 test('HUD-07 (M3-R-32049-T1 turn 39): the rest pane\'s duration, minutes and start are controls of the runner; "until dawn" sends #rest until dawn', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         const t = await open(browser);
         assert.equal(t.state.encounter ?? null, null, 'no fight in the soup-house');
@@ -109,7 +106,7 @@ test('HUD-07 (M3-R-32049-T1 turn 39): the rest pane\'s duration, minutes and sta
 });
 
 test('HUD-07: the start keeps its reasons: closed with words in the input (no rest past them) and with minutes out of range', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         const t = await open(browser);
         await t.use('tab-rest');
@@ -133,7 +130,7 @@ test('HUD-07: the start keeps its reasons: closed with words in the input (no re
 });
 
 test('HUD-07 trade (M3-R-32049-T1 turn 39): the trade tab\'s partner, offer, quantity, buy and haggle are controls of the runner; buying past his purse stays closed and says why', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         const t = await open(browser);
         assert.equal(t.state.entities.pc.sheet.gold, 0, 'his purse is empty');

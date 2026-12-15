@@ -313,7 +313,7 @@ test('X3, X4: a turn-in in the reedbeds without going to a hall is refused; a re
     assert.ok(last.rep.record.events.some((x) => x.t === 'cmd.expired'));
 });
 
-test('X5: an answer without an expected key is incomplete, not invalid; the repair asks for it, and what stays open is not done', async () => {
+test('X5: an answer without an expected key is incomplete, not invalid; no repair, and what stays open is not done', async () => {
     const t7 = T('t7');
     const p = parseExtraction(JSON.stringify(gold.variants.reply18_missing_expected), content.deltaVocab, { places: ['loc.redmarch', 'loc.redmarch.guild_hall'], quests: [], objects: [] }, t7.expected_keys);
     assert.equal(p.valid, true);
@@ -359,7 +359,7 @@ test('X6: when the Board generator fails there is no listing; the narrator is to
     assert.ok(g.chat.some((m) => m.extra?.avereth?.events?.some((e) => e.t === 'board.failed')), 'the failed generation is on record');
 });
 
-test('END: day 1, 18:45, 70 cp, configured Quest XP, at the Marsh Bell under Redmarch; Miller\'s Run active with its proof still open', () => {
+test('END: day 1, 18:45, 70 gold, configured Quest XP, at the Marsh Bell under Redmarch; Miller\'s Run active with its proof still open', () => {
     const s = main.state();
     const e = excerpt(s);
     assert.equal(e.clock, gold.end_state.clock);

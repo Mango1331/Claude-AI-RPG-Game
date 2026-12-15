@@ -29,12 +29,12 @@ function stack(ctx, units, verb, submit, style) {
     const {act,button}=ctx;
     if(!Number.isSafeInteger(units) || units<=1)return act(verb,()=>submit(),style);
     const max=Math.min(units,9999);
-    const field=b=>b.closest('.bb-stack').querySelector('input');
+    const field=b=>b.closest('.bb-quantity').querySelector('input');
     const adjust=(label,step,description)=>button(label,b=>{
         const input=field(b);
         input.value=step?Math.min(max,Math.max(1,(input.valueAsNumber||0)+step)):max;
     },{label:description});
-    return `<div class="bb-stack bb-row" role="group" aria-label="Stückzahl">
+    return `<div class="bb-quantity bb-row" role="group" aria-label="Stückzahl">
         ${adjust('−',-1,'Ein Stück weniger')}
         <input aria-label="Menge" type="number" inputmode="numeric" min="1" max="${max}" required step="1" value="1">
         ${adjust('+',1,'Ein Stück mehr')}

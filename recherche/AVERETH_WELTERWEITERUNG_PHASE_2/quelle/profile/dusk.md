@@ -6,6 +6,12 @@ Auf den schmalen trockenen Rücken begegnen sich Jagdhäuser und Wagenzüge. Die
 
 Der alte Steinbruchpfad führt rund 15 km ostwärts zu Mossback Warrens und dahinter zu Scarp Hold. Der nördlichere Hirtensteig erreicht Howling Cleft im Thornfell. Die trockene Hauptverbindung nach Blackgate führt etwa 117 km Luftlinie südöstlich. Der Greywater kommt aus dem Dominion und mündet an der Westseite der Halbinsel. Moth Lake entwässert separat über den Eelwater.
 
+## Warum hierher reisen?
+
+Eine Jagd in Duskreach kann schon am Rand der Stadt anfangen. Beim Sortieren der Häute lässt eine Lehrjägerin die Gäste mit geschlossenen Augen ertasten, welches Tier zuletzt im kalten Fluss lag. Draußen am Greywater entscheidet dieselbe Beobachtung, ob sich die Verfolgung über den Steinbruchpfad lohnt oder ob man am Ufer nach einer vermissten Treiberin sucht.
+
+**Grund zur Rückkehr** · Die ungewöhnliche Haut heimbringen und bei der Verarbeitung dabeibleiben. Ein wasserdichter Beutel als Erinnerung, eine neue Bekanntschaft im Jagdhaus oder ein gemeinsam gerettetes Tier ergeben drei sehr verschiedene Jagdgeschichten. Die drei nahen Dungeonziele machen Ashbridge zu einem besonders ergiebigen Ausgangspunkt.
+
 ## Spielräume
 
 - **F–E** · An Crooked Bell hängt ein Stück Witwenleder. Findet die Eigentümerin oder klärt am Brückenzoll, weshalb niemand es zurückfordert.

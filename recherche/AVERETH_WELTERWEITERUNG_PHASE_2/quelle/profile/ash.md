@@ -6,6 +6,14 @@ Im erloschenen, zum Tal hin offenen Krater von Cinder Throne gedeihen Gärten. D
 
 Der Alte Ring beansprucht die ältesten Quellen. Die Schwefeleide binden mehrere voneinander unabhängige Familien einschließlich kundiger Koboldgemeinschaften. Für Gäste gilt in den Märkten der Schutz des Gastgebers. Die Glastäler gewähren stattdessen häufig Kredit gegen einen Anteil am nächsten Brand. Der Emberback umfasst als Gebirgsbogen auch die weiter nördlichen Kegel. Auf dem Landesblatt trägt sein südöstlicher Hauptkamm den Namen.
 
+## Warum hierher reisen?
+
+Wer bei Kilnvoice übernachtet, spürt, wie der Boden vor Morgengrauen langsam wärmer wird. Eine koboldische Meisterin arbeitet am kühlsten Ende derselben Basalthalle, in der eine alte Schuppenlinie auf den heißen Stufen schläft. Ihre Werkbänke hängen in Schächten auf halber Höhe. Große Gäste sprechen von oben durch Schalltrichter. Wer sich klein genug macht, entdeckt an der Unterseite der Stege eine zweite, viel feinere Fassade.
+
+**Ein Besuch bei der Meisterin** · Sie sucht jemanden, der ein Stück schillernder Schlacke aus einer bereits erkalteten Schmiede holt. Die älteren Drachen halten die Abkühlung für eine kurze Pause. Ihre Werkstattgemeinschaft hat in dieser Zeit drei Generationen begraben. Manche Angehörige wollen die Esse neu entfachen, andere nutzen die kalten Räume als Brutgärten für Schwefelmotten. Das seltenste Werkstück ist eine Glasschale, die die Farbe aufgenommener Wärme bewahrt. Eine Feuerkundige kann an ihr Geduld und die Dosierung eines Zaubers üben.
+
+**Grund zur Rückkehr** · Der persönliche Eid eines langlebigen Schutzherrn kann über viele Glieder einer Familie reichen. Beim zweiten Besuch könnte die bisherige Botin als eigenständige Meisterin einen alten Auftrag ablehnen und selbst Schutz anbieten. Kobolde verfolgen eigene Ziele. Drachenlinien, andere Schuppenwesen und Gäste teilen weder Temperaturbedürfnisse noch Lebensentwürfe.
+
 ## Spielräume
 
 - **F–E** · Eine kalte Schale ist morgens warm. Eine verlegte Leitung zu den Schneegärten wäre wertvoller als der Lohn für die Suche nach dem vermeintlichen Essensdieb.

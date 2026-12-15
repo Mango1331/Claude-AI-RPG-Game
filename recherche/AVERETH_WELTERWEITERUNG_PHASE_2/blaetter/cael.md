@@ -10,6 +10,12 @@ Die nördlichen Seen liegen auf verschiedenen Stufen. Das Wasser aus Fir Mirror 
 
 In den Spring Hills nördlich der Stadt liegt Glimmerdeep Grotto am Quellaustritt. Das klare Wasser am Eingang macht Besucher schon von oben sichtbar. Die benachbarte Singing Seam erlaubt einen zweiten Blick auf denselben Rohstoff. Kristallkäfer brauchen tatsächlich wachsenden Kristall. Eine Schleiferei voller Abfall ernährt keine Kolonie.
 
+## Warum hierher reisen?
+
+In Glassmere kann man einer Schleiferin einen Kristall aus der Singing Seam anvertrauen. Sie möchte einmal das Licht einer Zauberwirkung von der Seite sehen. Wer ihr eine zweite Perspektive verschafft, erkennt im Schliff eine winzige Folge von Gesten, die das bloße Auge übersieht. Das ist ein Anlass für ein Unterrichtsgespräch, eine Vorführung oder die Suche nach der Person, deren Hand im Stein erscheint.
+
+**Grund zur Rückkehr** · Das erste, misslungene Prisma mitbringen. Bei einer öffentlichen Nacht der offenen Dächer werfen die Lehrlinge gerade mit den Ausschussstücken die schönsten Trugbilder auf die Segel des Sees.
+
 ## Spielräume
 
 - **F–E** · Verschiedene Kunden reklamieren dieselbe Linse. Ein Vergleich der Spiegelbilder am Lens Strand zeigt, dass sie zu unterschiedlichen Tageszeiten recht haben.

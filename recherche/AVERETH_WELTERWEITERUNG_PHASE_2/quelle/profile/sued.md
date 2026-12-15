@@ -6,6 +6,12 @@ Die westlichen Strandwälle schützen Solebecken. Auf den höheren Saltgrass Dow
 
 Fleeceport handelt Wolle und Salz über See. In Letterhaven bezahlt man für trockenen Lagerplatz und Zustellung. Die Muschelbänke von Seedboat brauchen das Süßwasser aus den Marschen. Ein hoher Deich kann die nächste Ernte retten und die folgende vernichten. Am Sedge Gate trifft dieser Streit auf die Interessen der Moorhöfe von Duskreach.
 
+## Warum hierher reisen?
+
+Am Fleece Beach verkaufen Kinder einzelne Seiten eines durchnässten Logbuchs. Die beste Schatzkarte ist die Seite mit den Fettflecken. Sie zeigt, wo der Koch seine Pfanne abstellte, wenn das Schiff bei Niedrigwasser auf einem der Riffe saß. Man kann ein Boot anheuern, sich mit einer Piratin auf die Suche machen oder am Strand nach demselben gesprenkelten Muschelkalk suchen.
+
+**Grund zur Rückkehr** · Mit der geborgenen Schiffsglocke zum Auslaufen einladen. Der Klang lockt zwischen den Fleece Isles eine Prozession aus wandernden Wracks an. Ein ganzer Abend auf dem ruhigen Weideweg kann der bessere Auftakt sein als ein weiteres Seegefecht. Diese Küstengeschichte setzt keine allgemeine Seereisemechanik voraus.
+
 ## Spielräume
 
 - **F–E** · Ein Ballen hat genau die falsche Farbe für seine Strophe. Ein zweiter Sänger in Highfair kennt die Quittung. Bringt man beide zusammen, kommt eine heimliche Spende an eine verarmte Herde ans Licht.

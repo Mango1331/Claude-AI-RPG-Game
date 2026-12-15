@@ -31,3 +31,9 @@ Das GPT-Review benennt eine Schieflage der ersten Spielideen. Zu viele Konflikte
 **[ENT-483](../../ideenregister/REGISTER.md#ent-483)** · Die 33 vorbereiteten Dungeonziele bilden den festen Bestand dieser Landesblätter. Lokal dürfen auf Ebene 3 und 4 weitere entstehen. Sie bleiben im bestehenden Weltgedächtnis ihrer Kampagne und verändern keine Landeskarte. Ein neuer Zugang ist keine automatische Freigabe von Beute, Kampf oder Rang. Für die spätere Atlas-UI sind eine ein- und ausblendbare Legende und Vergrößerung innerhalb eines Blatts vorgesehen. Zoomen, Ansicht wechseln oder eine Legende lesen deckt keine Geheimnisse auf und löst keine Bewegung aus.
 
 Als erstes Beispiel für Ebene 3 dienen ausschließlich Ashbridge und sein Umland. ENT-478/479 sowie ENT-409/410 gelten weiter. Die Abnahme erteilt keine Freigabe für eine Produktimplementierung.
+
+### Zweites GPT-Review · gestalterische Auswertung
+
+In allen sieben Profilen steht unter „Warum hierher reisen?“ ein Anlass für den ersten Besuch und einer für die Rückkehr. Diese Ergänzungen sind Vorschläge. Eine Fähigkeit braucht weder einen bestimmten Geburtsort noch den Besuch einer einzigen Schule. Ein Erinnerungsstück ist keine Zusage eines Gegenstands oder Bonus im Spiel.
+
+Übernommen wurden der Wechsel zwischen Jagd, Handwerk, Unterricht, Rettung, Schatzsuche und Expedition sowie eine eigenständigere Alltagswelt in den beiden Monsterreichen. Angepasst wurde die Idee einer ungleichen Dichte. Die angenommenen Ortslagen bleiben fest. Die Häufung bei Ashbridge, ein ruhiger Weg im Weideland und ein einzelnes großes Ziel im Eis sollen sich verschieden spielen. Die annähernd ähnliche Zahl gezeichneter Dungeonzeichen je Blatt bleibt daher bestehen. Gleichförmige Belohnungslisten, Pflichtreisen und ein vollständiger Bauplan für alle 107 Siedlungen würden den Spielraum verkleinern. Die Detailgrade werden nur an Ashbridge verglichen.

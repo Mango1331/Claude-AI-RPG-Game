@@ -6,6 +6,12 @@ Der Kronhof sitzt zwischen Alder und Crownwash. Er kontrolliert die Waagen am Zu
 
 Alderwatch steht an der Einmündung des Pipwater. Östlich beginnen die Obstgärten, westlich die Kapellenhöhe mit den Old Crown Catacombs, rund 10 km Luftlinie entfernt. Bellwater Crypt liegt weiter flussab. Zwischen der Startstadt und Crownheart liegen rund 94 km Luftlinie. Die freie Erzählung darf beide Reisen unterschiedlich gewichten.
 
+## Warum hierher reisen?
+
+Wer in den Barrow Downs mit einer zerbeulten Turnierglocke in Chalkhill ankommt, kann den freien Übungstag eines Wanderordens erwischen. Die Alten stellen den Rückzug einer geschlagenen Reiterschar mit Kreidefiguren auf der Wiese nach. Diesmal führt der jüngste Gast. Gelingt es, alle Verwundeten heimzubringen, erzählt eine Veteranin, wo der verschollene Feldaltar stand. Wer lieber mit den Pferden arbeitet, lernt am nächsten Morgen, warum die älteste Stute jede Senke umgeht.
+
+**Grund zur Rückkehr** · Später selbst den Tag ausrichten, eine Rivalin im Schaukampf wiedersehen oder den gefundenen Altar beim Gedenken zeigen. Im Waxwood kann man derweil einfach Honigbrot kaufen und im Schatten essen.
+
 ## Spielräume
 
 - **F–E** · Eine Müllerin sucht die Siegel ihrer abgetriebenen Fässer. Zwei tauchen am falschen Fluss auf. Wer den Fährkindern vertraut, findet die Umladestelle im Waxwood.

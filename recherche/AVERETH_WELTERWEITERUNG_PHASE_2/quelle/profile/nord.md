@@ -6,6 +6,12 @@ Die eisfreien Buchten kaufen im Sommer Rohwolle und tauschen dafür Öl, Harz un
 
 Der Harp Lake entwässert nach Norden. Südlich der Wasserscheide erreicht dieselbe Schneeschmelze unter anderem den Crownwash. Vom Westen kommen die Geweihschnitzer über High Antler und die Linsenschleifer über Glass Pass. Hinter Hissing Gate beginnt der warme Stein. So erklären sich die langen Pfade zwischen wenigen Siedlungen.
 
+## Warum hierher reisen?
+
+Am Harp Lake kann man ein Stück einer einstürzenden Eiswand mit dem Auge bis zum Meeresarm verfolgen. Oben auf dem Eis steckt ein bronzener Schlitten mit einem aufgespannten Sternensegel. Eine Expedition möchte den Schlitten bergen, eine andere mit ihm fahren. Für den Anfang fehlt beiden nur jemand, der am Ufer nachts die Signallampe betreut.
+
+**Grund zur Rückkehr** · Die erste eigene Seilschaft durch dieselbe weiße Leere führen. Wer die große Bestie vom Sommer kennt, erkennt den ungeheuren Rücken im Schneefeld rechtzeitig. Zwischen zwei spektakulären Funden darf tagelang nur das Knarren der Kufen zu hören sein.
+
 ## Spielräume
 
 - **F–E** · Der Bote aus Nail Bay sucht die fehlende Strophe des Kinderlieds. Im Tausch für eine neue Zeile verrät eine Bootsbauerin, wo der Winter die Stege hingetragen hat.

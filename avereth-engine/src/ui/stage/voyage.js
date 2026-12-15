@@ -59,7 +59,7 @@ export function playVoyage(host,api) {
     root.dataset.motion=motion || 'full';
     root.dataset.kind=pan?'pan':'trail';
     root.innerHTML='<div class="avv-world"><canvas aria-hidden="true"></canvas>'+
-        '<div class="avv-hero" aria-hidden="true">'+rig(actor)+'</div></div>'+
+        '<div class="avv-hero" aria-hidden="true">'+rig({...actor,look:api.look})+'</div></div>'+
         (gate ? doors(dungeon) : '')+
         '<header>'+compass()+'<div><small></small><strong></strong></div></header>'+
         '<footer><span role="status"></span><button type="button" class="avv-skip">Überspringen</button></footer>';

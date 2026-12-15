@@ -1,3 +1,4 @@
+import { chooseHero } from './look-panel.js';
 import { battleArt } from './combat-art.js';
 import { portrait } from './portraits.js';
 import { breathe } from './continuity.js';
@@ -35,7 +36,7 @@ export function tableau(host,api,m){
         .sort((a,b)=>Number(b.hostile)-Number(a.hostile));
     function standing(a){
         const f=portrait(s,api.chat,a,api.content);
-        const {html,jointed}=battleArt(f);
+        const {html,jointed}=battleArt(f,api);
         const face=jointed && a.kind!=='pc'?' data-flip':'';
         return `<span data-continuity="${esc(a.id)}"${face}>${html}</span>`;
     }
@@ -53,24 +54,23 @@ export function tableau(host,api,m){
 }
 export function creation(host,api){
     const {state:s,content:c}=api;
-    const first=s.creation?.step===1;
-    const choices=first?startClasses(c,rulesetOf(s)):starterPool(c,s.creation.class,s).map(id=>skillOf(c,id,s));
-    const max=first?1:c.start.creation.choose_skills;
+    if(s.creation?.step===1)return chooseHero(host,api,startClasses(c,rulesetOf(s)),a=>
+        [skillOf(c,a.basic_attack,s)?.name,...(Array.isArray(a.favored)?a.favored:[])].filter(Boolean).join(' · '));
+    const choices=starterPool(c,s.creation.class,s).map(id=>skillOf(c,id,s));
+    const max=c.start.creation.choose_skills;
     const selected=new Set();
     function detail(a) {
-        if(first)return [skillOf(c,a.basic_attack,s)?.name,...(Array.isArray(a.favored)?a.favored:[])].filter(Boolean).join(' · ');
         return [a.cost?.amount!=null?a.cost.amount+' '+a.cost.resource.toUpperCase():null,a.range?.band,
             a.type_text || a.category,a.range?.area?'Fläche':null].filter(Boolean).join(' · ');
     }
-    host.innerHTML=`<div class="avs-create"><h2>${first?'Wähle deine Klasse':'Wähle '+max+' Fähigkeiten'}</h2>
-      <div>${choices.map((a,i)=>`<button data-start="${i}" aria-pressed="false">${first?`<span>${api.art({label:a.name})}</span>`:''}<strong>${esc(a.name)}</strong>
+    host.innerHTML=`<div class="avs-create"><h2>Wähle ${max} Fähigkeiten</h2>
+      <div>${choices.map((a,i)=>`<button data-start="${i}" aria-pressed="false"><strong>${esc(a.name)}</strong>
       <small>${esc(detail(a))}</small></button>`).join('')}</div>
       <button disabled type="button" data-begin>Auswahl senden</button></div>`;
     const submit=host.querySelector('[data-begin]');
     const buttons=host.querySelectorAll('[data-start]');
     buttons.forEach((b,i)=>b.onclick=()=>{
         if(selected.has(i))selected.delete(i);
-        else if(first){selected.clear();selected.add(i);}
         else if(selected.size<max)selected.add(i);
         else api.notify('Löse zuerst eine der markierten Fähigkeiten.');
         buttons.forEach((e,j)=>e.setAttribute('aria-pressed',String(selected.has(j))));

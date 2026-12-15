@@ -1,3 +1,5 @@
+import {wardrobe} from './look-store.js';
+import {rig} from './rig.js';
 import {presentation} from './presentation.js';
 import {camera,bridge} from './continuity.js';
 import { statusModel } from '../model/status.js';
@@ -89,8 +91,13 @@ export function installStage({context,composer,enabled,projection,content,record
             if(key==='attackTarget'){if(!valid() || blocked || composer.stageState().busy)return false;close();prep=true;composer.actions.attackTarget(...args);schedule();return true;}
             return request(()=>composer.actions[key]?.(...args));
         };
+        const closet=wardrobe(context(),tracked);
+        const role=state.entities?.pc?.sheet?.class || state.creation?.class || model?.cls;
+        const look=closet.read(role);
         const api={state,content:content(),chat,revision,blocked,motion,battle,pace,notify,open,close,composer,update:schedule,hub,action,
-            art:f=>art(portrait(state,chat,f.kind==='pc'?{...f,label:model?.cls || f.label}:f,content())),
+            look,lookFor:closet.read,
+            begin:(text,cls,dress)=>request(()=>closet.submit(cls,dress,()=>composer.sendSystem(text))),
+            art:f=>f.kind==='pc' ? rig({...f,role,look,weapon:''}) : art(portrait(state,chat,f,content())),
             registration:id=>modules.guild?.registration?.(api,id),
             command:text=>request(()=>composer.sendSystem(text)),
             go:(key,quiet=scene.querySelector('.avs-doors .avs-sneak input')?.checked ?? !!composer.selected()?.selection?.stealth)=>action('travelKey',key,quiet),
@@ -240,7 +247,7 @@ export function installStage({context,composer,enabled,projection,content,record
             const prev=scene.querySelector(':focus')?.getAttribute('data-avs-skill');
             if(typeof clearScene==='function')clearScene();clearScene=null;
             if(!fight || !modules.combat)scene.replaceChildren();
-            if(state.mode==='creation')creation(scene,api);
+            if(state.mode==='creation')clearScene=creation(scene,api);
             else if(fight && modules.combat){
                 clearScene=modules.combat.renderCombat(scene,api);
                 if(prev)scene.querySelector('[data-avs-skill="'+CSS.escape(prev)+'"]')?.focus({preventScroll:true});

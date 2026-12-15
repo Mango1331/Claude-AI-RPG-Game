@@ -29,7 +29,7 @@ export function wares(goods) {
 
 function stall(scene, api) {
     const { sale, shop, change, goods } = scene;
-    const figure = rig({ kind:'pc', role:api.state?.entities?.pc?.sheet?.class || api.hero?.role, weapon:'' });
+    const figure = rig({ kind:'pc', look:api.look, role:api.state?.entities?.pc?.sheet?.class || api.hero?.role, weapon:'' });
     return `<div class="avi-stall ${sale ? 'avi-sale' : 'avi-buy'}" aria-hidden="true">
         <div class="avi-counter">
             <div class="avi-client">${figure}</div>

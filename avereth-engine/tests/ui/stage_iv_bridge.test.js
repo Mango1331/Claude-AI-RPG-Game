@@ -23,7 +23,7 @@ test('Return to selection fits a short list of defeats and respects a scrolled o
         <div class="ac-field" style="--ac-width:60%;--ac-cells:1">
         <div data-continuity="pc"><svg width="100" height="100"><rect width="100" height="100"/></svg></div>
         </div><div class="ac-past">Goblin A · Goblin B</div></div></div></div>`});
-        if(!/^\/(combat\.css|(rig|cast|continuity)[a-z-]*\.js)$/.test(file))return route.abort();
+        if(!/^\/(combat\.css|(rig|look|cast|continuity)[a-z-]*\.js)$/.test(file))return route.abort();
         return route.fulfill({path:fileURLToPath(new URL('../../src/ui/stage'+file,import.meta.url))});
     });
     await page.goto('http://avereth.test/');

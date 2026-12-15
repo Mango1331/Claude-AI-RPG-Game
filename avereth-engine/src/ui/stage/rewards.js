@@ -142,7 +142,8 @@ export function playRewards(host, api) {
 export function playPlate(host, api, m) {
     if (!m) return;
     const animated = api.motion === 'full' && !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    host.innerHTML = rewardsHtml(m, animated, api.pace);
+    const view = api.look && m.hero ? {...m,hero:{...m.hero,look:api.look}} : m;
+    host.innerHTML = rewardsHtml(view, animated, api.pace);
     const plate = host.firstElementChild;
     const actor = animated && plate.querySelector('.avr-champion');
     const animations = actor ? playRig(actor, m.victory ? 'victory' : m.learned.length ? 'inspect' : 'nod',

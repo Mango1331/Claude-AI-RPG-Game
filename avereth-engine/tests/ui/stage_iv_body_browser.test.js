@@ -18,7 +18,7 @@ test('Body IV | the arrow nock lies on the painted string in both directions', {
         const file=new URL(route.request().url()).pathname;
         if(file==='/')return route.fulfill({contentType:'text/html',body:
             '<!doctype html><div style="width:160px;height:200px"></div>'});
-        if(!/^\/(rig|cast)[a-z-]*\.js$/.test(file))return route.abort();
+        if(!/^\/(rig|look|cast)[a-z-]*\.js$/.test(file))return route.abort();
         return route.fulfill({path:fileURLToPath(new URL('../../src/ui/stage'+file,import.meta.url))});
     });
     await page.goto('http://avereth.test/');

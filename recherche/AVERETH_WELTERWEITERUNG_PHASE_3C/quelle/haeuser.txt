@@ -1,0 +1,102 @@
+# Ort | Form und Bausteine im Uhrzeigersinn | Wahrzeichen | Verwendung | seine Gestalt
+# Valedorn
+Goatbell|L tv|High Chimes|Glockenstuhl der Hirten|tower
+Greenchime|H ph|Bearer Hall|Ruhehaus der Glockenträger|hall
+Snowcount|H mxhfbt|Eagle Court|Falkner der Höhenhäuser|keep
+High Perch|L x|Hood Room|Pflege der Jungadler|homes
+Abbotshorn|P tphmab|Tallow Cloister|Wachszieher der Abtei|temple
+Combmarket|P btamh|Honey Round|Flugkalender der Imker|market
+Red Sieve|L bx|Flour Gold|Waschproben am Brunnen|vats
+Charterford|H mfxtbg|Stamp Yard|Stempel der Flößer|toll
+Birchplank|L ht|Plank Trust|Stiftung der Stegbauer|chapel
+Pippin|H vbt|Three Pips|Presse und Fassausgabe|vats
+Matwick|P mbvxt|Reed Loft|Mattenweber und Segeltuch|hall
+Chalkhill|H vp|The White Hand|Kreideschnitt und Bildhauerei|hall
+Maltrow|P bmfvth|First Rake|Mälzerei mit Probierstube|kiln
+Raft End|L sv|Dry Lashings|Flechtwerk der Flößer|hall
+Last Gauge|L st|King’s Measure|Pegelbriefe und Auskunft|toll
+Coltfield|H xf|First Saddle|Jungpferde und Führleinen|arena
+# Caelreth
+Nib End|H bv|Living Quill|Schnitt der Schreibzweige|homes
+Sandprism|P klamxt|Seven Fires|Glasöfen und Lichtproben|kiln
+Icecell|L ah|Summer Snow|Kühlkeller für Arznei|hall
+Mast End|L vs|Seed Debt|Setzlinge der Mastbauer|root
+Spillwell|H tva|Blue Rod|Quellhöhe und Schürfbriefe|tower
+Upper Ferry|L ts|Still Oar|Fährleute und Fahrgemeinschaft|hall
+Roofmarket|P mklfbt|Roof of Names|Schiefertafeln der Lehrlinge|academy
+Loomhaven|P gmxbtkh|Sky Looms|Färberseile über den Höfen|tower
+Weighton|H vs|Star Weights|Eichung mit Himmelsmetall|dome
+Sealpost|H t|Day Mirrors|Zeichenschule für Boten|dome
+Bobbin|L xv|Thread Drop|Radbau und Garnspulen|wheel
+Wintercress|H matlhb|Hot Greens|Warme Gärten und Saatgut|ward
+Flaxen|L bv|Sun Frames|Bleiche und Wollprobe|vats
+Chalkport|H mxtbsg|The White Angle|Lotsenschule der Felsnadeln|dome
+Inkwick|H av|Black Thumb|Tintenproben am Kessel|kiln
+# Duskreach
+Waywain|H xtmbfg|Axle Keep|Gespanne und Radwechsel|wheel
+Pinefold|L x|Blue Resin|Harzküche und Signalholz|kiln
+Gorse|H tv|Quiet Shoulder|Spurenkunde der Jagdhäuser|hall
+Sickle|L bv|Two Cuts|Torf und Raseneisen|hall
+Redhurdle|H bfmtxa|The Iron Bed|Sortierhof für Moorerz|forge
+Dyewick|L bav|Oak Red|Gerbproben aus Eichenrinde|vats
+Hospice End|H hv|Roof of Peat|Gästehaus der Bürgen|homes
+Cairnwall|H gfxtbh|Stone Share|Pachtgericht der Steinbrüche|keep
+East Croft|L v|Salt Flock|Schur und Wolltausch|homes
+Spearbeck|P bgmfxth|Long Rein|Remonten und Hufpflege|arena
+Lodge End|H tx|Widows’ Pine|Holzanteile der Familien|hall
+Reedcross|L tvb|Mooring House|Treff der Hausbootfamilien|hall
+Wicklowe|H vbs|Eel Clock|Gezeitenfenster der Fischer|tower
+Netter|L x|Fathom Mesh|Netzknoten und Aalsiebe|homes
+# Ashen Scale Dominion
+Snowpot|L vt|Steam Leaves|Kohlbetten auf warmem Fels|vent
+Second Bowl|P hmxtv|Next Meal|Gastschalen für Nachzügler|oath
+Threadwell|H hv|Sleeping Thread|Ruhezeiten der Dampfrisse|vent
+Goat Loom|L bx|White Braid|Haarseile für heiße Hänge|stone
+Ochre Quay|H msbtfx|Day Pigments|Lotsen und Farbsignale|oath
+Deep Grate|L fv|Lower Breath|Geteilte Ofenschächte|vent
+Black Mirror|P fkmbtl|Night Polish|Spiegelschliff der Glasformer|jewel
+Wheelport|L xbsmft|The Rim Wheel|Schleifrad der Klippen|wheel
+Charpine|H bv|Ash Cedar|Kohlenmaß der Brunnenhüter|stone
+Kilnvoice|P ht|Spoken Clay|Tonarchiv der Eidschreiber|oath
+Red Landing|H fxbtm|The Red Shelf|Schürfproben und Glasmessung|vent
+Stairfoot|L xt|Step Carriers|Lastentausch am Aufstieg|stone
+Copperhaven|P mxtbfs|Copper Racks|Farbproben im Wind|stone
+Netcross|H bv|Windward Knots|Taunetze für Felsrücken|stone
+# Verdant Fang Court
+Antler Rest|L vt|Velvet Ring|Lesen der Geweihjahre|root
+Blue Taste|P hlmta|Seven Tongues|Wasserprobe der Quellhüter|crown
+Crowlip|H xb|Feather Thatch|Reinigung der Dachfedern|pod
+Barkrain|L xv|Rain Mantles|Rindenmäntel zum Trocknen|tree
+Wingpost|L t|First Flight|Freie Äste für Jungflieger|pod
+Palm Sign|H vh|Silent Hands|Zeichenlehrer am Dämmerast|tree
+Suncourt|P mvhtal|Day Basket|Keimkammer der Sonnenbohnen|crown
+Peltwater|L mbxsth|Offshore Wind|Salzer und Hautspanner|tree
+Little Reed|L vt|The High Weir|Fischpflege auf Pfählen|pod
+Pale Nursery|H ph|White Cuttings|Gedenken im jungen Holz|root
+Honeyshare|P vm|Before Storm|Teilung der Wintervorräte|tree
+Cradle End|L h|Drift Cradles|Geflochtene Wiegen|pod
+# Rimewall Wilds
+Tine|L v|Salt Antlers|Salztausch der Hirten|tent
+Nail Bay|H fx|Second Nail|Werkhof für Treibholz|hall
+Sounding|P bsxthm|Whale Lantern|Ölhandel und Eisauskunft|tower
+High Wool|L tv|White Lines|Leinen der Schneeführer|tower
+Twinboats|H tv|Foster Hearth|Gastfamilien beider Ufer|homes
+Grey Hole|L h|Coal Frost|Wärmeplatz im Firn|kiln
+Gutstring|H tx|The Long Pitch|Lehre der Sehnenmacher|hall
+Skyhook|P ts|Starlight Hire|Fjordführer der Sternkundigen|tent
+Fence End|L vh|Milk Fence|Heuprobe und Herdenpflege|homes
+Windrack|L b|The Tall Frame|Wiederfinden von Treibgut|tower
+Lichen Ring|H av|Woolly Rest|Flechten und Wundwickel|tent
+# Saltgrass Downs
+Shear Song|P bv|The First Lock|Schurplatz mit Wechselgesang|tent
+Shade Lot|H tv|Noon Stakes|Losplatz für Schattenweiden|tent
+Highfair|P mbtxhf|High Hoof|Auktion der trittsicheren Tiere|arena
+White Smoke|L xv|Grass Flames|Kalköfen für die Deiche|kiln
+Saltcress|H va|Rush Filter|Kresse und klare Sole|vats
+Grasswake|H vxbtm|Green Trail|Treff der Herdenführer|tent
+Measure End|P sbmxt|Open Grain|Vorratshilfe bei Nässe|hall
+Twin Sills|H svt|The Paired Bells|Zeichen der Schleusenleute|tower
+Shellbank|L bvh|White Ribs|Muschelkalk und Deichpflege|kiln
+White Room|H vx|Sun Walls|Sole in flachen Kammern|vats
+Letterhaven|H mtsxbh|The Dry Post|Briefboten am Sandlark|toll
+Seedboat|L v|First Shell|Setzmuscheln für die Bänke|homes

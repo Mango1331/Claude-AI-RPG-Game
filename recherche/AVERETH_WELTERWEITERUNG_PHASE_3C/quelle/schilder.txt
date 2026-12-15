@@ -1,0 +1,30 @@
+# Ladenschilder der mittleren Städte in der Reihenfolge des Ortsblatts. Ein Stern übernimmt den Gildennamen.
+Snowcount|The Mews|Falcon’s Glove|Warm Hands|The High Nail|Spare Feather|Snow & Rye
+Abbotshorn|Sleepy Abbot|Honey Chapel|Soft Bell|Cloister Green|Wax & Willow|Taper End
+Combmarket|The Wax Weight|Third Swarm|Sweet Sting|The Singing Row|White Apron
+Charterford|Float Yard|Rivet & Ring|Wading Boots|Sternpost|Bark Money|*
+Matwick|Reed Walk|The Silver Gill|Green Creel|Soft Step|Seven Oars
+Maltrow|Barley Weight|Foam Square|The Malt Nail|Brown Loaf|Empty Mug|Morning Cure
+Sandprism|Glass Wand|House of Rainbows|Fine Pour|The Pale Arcade|Smoke Glass|Blue Furnace
+Roofmarket|Chalk Roofs|The First Mark|Slate School|Blue Tong|Broken Tablet|The Chalk Swan
+Loomhaven|*|Garnet Walk|Silk & Hide|The Last Spool|Dyer’s Bed|Light Thread|The Gentle Knot
+Wintercress|Hot Tables|Green Jar|Summer in Snow|Steam School|The Dry Leaf|Root Measure
+Chalkport|Signal Row|Coil & Hook|Seventh Needle|Salt Bids|Under Canvas|*
+Waywain|Leather Loop|Missing Wheel|Yoke Green|Rag & Bone|The Spare Pin|*
+Redhurdle|Rust Penny|The Red Pin|Peat Rows|The Resting Ram|Red Straps|Sedge Still
+Spearbeck|Hide Weight|*|The Stirrup|Bright Hoof|Long Leather|The Open Stall|Saddle Balm
+Cairnwall|*|Wall Iron|Grey Rivet|The Lost Sheep|By the Pound|The White Sling
+Second Bowl|The Cool Lip|The Third Serving|Wide Measure|Hearth Below|The Warm Crumb
+Ochre Quay|The Signal Floor|Hollows|Deep Pigment|Last Colour|Ember Arms|Red Soles
+Black Mirror|The Crooked Flame|Twin Faces|The Dark Ring|Starlit Dust|Noon Shadow|Warm Breath
+Wheelport|The Long Wrap|Glass Weight|Wheel Hollows|Turning Floor|The Red Circle|Wind Shelf
+Red Landing|The Bright Tooth|Hot Leather|Red Dust|The Sloping Bed|Copper Steps
+Copperhaven|Flutter Court|The Warm Seam|Folded Wings|Pale Scraps|Fourth Heat|Under the Red
+Blue Taste|Still Throat|River Voices|Singing Roots|The Dry Bough|Green Tongue
+Suncourt|Warm Canopy|First Bean|Light Claw|Leaning Nest|The Seed Milk|Half Shadow
+Peltwater|Bitter Wind|Salted Hide|The Close Wrap|The High Bins|Tide Nest|Soft Belly
+Sounding|Jawbone|Oil Dark|The White Coil|Sleeping Whale|Warm Cloth|The Ice Fair
+Highfair|Weather Flags|Grass Money|The Wide Hat|Fine Stirrup|Thistle Hands|Cloud Iron
+Grasswake|Long Loaf|Sewn Shade|Green Weight|The Last Herd|Horse Rows
+Measure End|The Empty Bin|Fair Share|Tall Bushels|Wicker Pack|The Dry Sack
+Letterhaven|The Long Quay|Late Letter|Dead Seal|The Waxed Satchel|River Salvage|Reed Hands

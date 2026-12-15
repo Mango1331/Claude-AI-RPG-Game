@@ -1,0 +1,7875 @@
+{
+ "Crownheart": {
+  "name": "Crownheart",
+  "land": "vale",
+  "art": "Herrschaftssitz",
+  "lage": [
+   957.0,
+   630.0
+  ],
+  "landschaft": "Crownmeet",
+  "biom": "plain",
+  "umfeld": "An zwei verschiedenfarbigen Schlammlinien lesen die Fährleute, welcher Kai zuerst geräumt werden muss.",
+  "wege": [
+   {
+    "ziel": "Alderwatch",
+    "weg": "Kronstraße",
+    "art": "T",
+    "winkel": -153.09
+   },
+   {
+    "ziel": "Raft End",
+    "weg": "Kronstraße",
+    "art": "T",
+    "winkel": 35.34
+   },
+   {
+    "ziel": "Charterford",
+    "weg": "Glockenweg",
+    "art": "T",
+    "winkel": -79.41
+   },
+   {
+    "ziel": "Rookfair",
+    "weg": "Eidmarktstraße",
+    "art": "T",
+    "winkel": -23.03
+   },
+   {
+    "ziel": "Maltrow",
+    "weg": "Flussdamm",
+    "art": "T",
+    "winkel": 95.12
+   }
+  ],
+  "form": "A",
+  "karte": "crownheart",
+  "vorlage": "Eigenes Blatt",
+  "anker": [
+   [
+    "1",
+    "The Crown Court",
+    "Hof über der Flussgabel",
+    "palace",
+    "Bestand 3/3B"
+   ],
+   [
+    "2",
+    "Petition Steps",
+    "Vorlesung am Restday",
+    "hall",
+    "Bestand 3/3B"
+   ],
+   [
+    "3",
+    "Three Bells",
+    "Tempel über dem Stromhafen",
+    "temple",
+    "Bestand 3/3B"
+   ],
+   [
+    "4",
+    "First Quay",
+    "Gewichte beider Flüsse",
+    "pier",
+    "Bestand 3/3B"
+   ],
+   [
+    "5",
+    "Salt Yard",
+    "Salz aus den Downs",
+    "market",
+    "Bestand 3/3B"
+   ],
+   [
+    "6",
+    "The Nine Courts",
+    "Höfe der alten Häuser",
+    "keep",
+    "Bestand 3/3B"
+   ],
+   [
+    "7",
+    "Great Guild Hall",
+    "Schlichter und Gastmeister",
+    "guild",
+    "Bestand 3/3B"
+   ],
+   [
+    "8",
+    "White Houses",
+    "Hospize der Heilerorden",
+    "temple",
+    "Bestand 3/3B"
+   ],
+   [
+    "9",
+    "Royal Mint",
+    "Prägung unter Aufsicht",
+    "forge",
+    "Bestand 3/3B"
+   ],
+   [
+    "10",
+    "House of Measures",
+    "Gewichte und Pegelbriefe",
+    "hall",
+    "Bestand 3/3B"
+   ],
+   [
+    "11",
+    "First Vigil",
+    "Gelübde der Ritter",
+    "chapel",
+    "Bestand 3/3B"
+   ],
+   [
+    "12",
+    "Red Lists",
+    "Festplatz der Lanzenreiter",
+    "arena",
+    "Bestand 3/3B"
+   ],
+   [
+    "13",
+    "Wren Ward",
+    "Gästestuben der Heiler",
+    "homes",
+    "Bestand 3/3B"
+   ],
+   [
+    "14",
+    "Two Silts",
+    "Flößer und Boten",
+    "inn",
+    "Bestand 3/3B"
+   ],
+   [
+    "5",
+    "River Scale",
+    "Ankauf für die Flößerhöfe",
+    "bei",
+    "Ankauf"
+   ],
+   [
+    "8",
+    "First Light",
+    "Apotheke der Heilerorden",
+    "bei",
+    "Alchemie"
+   ],
+   [
+    "12",
+    "Pennon Iron",
+    "Schmiede der Turnierreiter",
+    "bei",
+    "Schmiede"
+   ],
+   [
+    "12",
+    "Red Lining",
+    "Rüstung und Anpassung",
+    "bei",
+    "Ausrüstung"
+   ],
+   [
+    "7",
+    "Pages’ Yard",
+    "Übungshof für Knappen",
+    "bei",
+    "Lehre"
+   ]
+  ]
+ },
+ "Alderwatch": {
+  "name": "Alderwatch",
+  "land": "vale",
+  "art": "Stadt",
+  "lage": [
+   890.0,
+   596.0
+  ],
+  "landschaft": "Alder Vale",
+  "biom": "wood",
+  "umfeld": "Obstgärten und Erlen versorgen Alderwatch mit Most und Fassholz.",
+  "wege": [
+   {
+    "ziel": "Pippin",
+    "weg": "Kronstraße",
+    "art": "T",
+    "winkel": -148.13
+   },
+   {
+    "ziel": "Crownheart",
+    "weg": "Kronstraße",
+    "art": "T",
+    "winkel": 26.91
+   },
+   {
+    "ziel": "Old Crown Catacombs",
+    "weg": "Kapellenritt",
+    "art": "W",
+    "winkel": 180.0
+   },
+   {
+    "ziel": "Bellwater Crypt",
+    "weg": "Glockenfurt",
+    "art": "W",
+    "winkel": 18.43
+   }
+  ],
+  "form": "A",
+  "karte": "alderwatch",
+  "vorlage": "Eigenes Blatt",
+  "anker": [
+   [
+    "1",
+    "Old Watch",
+    "Blick zur alten Kapelle",
+    "keep",
+    "Bestand 3/3B"
+   ],
+   [
+    "2",
+    "Grey Lodge",
+    "Nachtbuch der Tempelwache",
+    "ward",
+    "Bestand 3/3B"
+   ],
+   [
+    "3",
+    "Dusk Bell",
+    "Graue Brüder am Westtor",
+    "chapel",
+    "Bestand 3/3B"
+   ],
+   [
+    "4",
+    "Apple Ring",
+    "Mostproben am Brunnen",
+    "market",
+    "Bestand 3/3B"
+   ],
+   [
+    "5",
+    "Adventurers’ Guild",
+    "Aufträge am Mühlenarm",
+    "guild",
+    "Bestand 3/3B"
+   ],
+   [
+    "6",
+    "The Seven Wheels",
+    "Sägewerk und Kornmühle",
+    "wheel",
+    "Bestand 3/3B"
+   ],
+   [
+    "7",
+    "Black Peel",
+    "Erlenrinde und Leder",
+    "vats",
+    "Bestand 3/3B"
+   ],
+   [
+    "8",
+    "Hoop House",
+    "Fassbinder und Schreiner",
+    "hall",
+    "Bestand 3/3B"
+   ],
+   [
+    "9",
+    "Crown Road Office",
+    "Briefe und Straßenberichte",
+    "toll",
+    "Bestand 3/3B"
+   ],
+   [
+    "10",
+    "Foxglove",
+    "Apotheke am Oberwasser",
+    "ward",
+    "Bestand 3/3B"
+   ],
+   [
+    "11",
+    "Red Nails",
+    "Werkhof für Beschläge",
+    "forge",
+    "Bestand 3/3B"
+   ],
+   [
+    "12",
+    "Pip & Pint",
+    "Betten über dem Mostkeller",
+    "inn",
+    "Bestand 3/3B"
+   ],
+   [
+    "13",
+    "Sparrow Yard",
+    "Mietstuben der Säger",
+    "homes",
+    "Bestand 3/3B"
+   ],
+   [
+    "14",
+    "Orchard Gate",
+    "Tor zu den Krongärten",
+    "tower",
+    "Bestand 3/3B"
+   ],
+   [
+    "4",
+    "Pear Weight",
+    "Ankauf von Harz und Fellen",
+    "bei",
+    "Ankauf"
+   ],
+   [
+    "7",
+    "Bark & Brass",
+    "Lederrüstung und Rucksäcke",
+    "bei",
+    "Ausrüstung"
+   ],
+   [
+    "3",
+    "Evening Hand",
+    "Heilkundige am Westtor",
+    "bei",
+    "Heilung"
+   ]
+  ]
+ },
+ "Goatbell": {
+  "name": "Goatbell",
+  "land": "vale",
+  "art": "Dorf",
+  "lage": [
+   833.0,
+   365.0
+  ],
+  "landschaft": "Alder Head",
+  "biom": "hill",
+  "umfeld": "Die Höhenhäuser teilen Schneewasser nach der Schattenlänge einer Zinne.",
+  "wege": [
+   {
+    "ziel": "Abbotshorn",
+    "weg": "Pilgerweg",
+    "art": "W",
+    "winkel": 93.37
+   },
+   {
+    "ziel": "Greenchime",
+    "weg": "Pilgerweg",
+    "art": "W",
+    "winkel": -10.97
+   }
+  ],
+  "form": "L",
+  "karte": "goatbell",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "High Chimes",
+    "Glockenstuhl der Hirten",
+    "tower",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Gold Rest",
+    "Schenke und Kammern",
+    "inn",
+    "Unterkunft"
+   ],
+   [
+    "3",
+    "Amber Basket",
+    "Vorräte für den Aufbruch",
+    "homes",
+    "Versorgung"
+   ]
+  ]
+ },
+ "Greenchime": {
+  "name": "Greenchime",
+  "land": "vale",
+  "art": "Dorf",
+  "lage": [
+   931.0,
+   346.0
+  ],
+  "landschaft": "Bell Fells",
+  "biom": "pine",
+  "umfeld": "Die Träger der Passglocken genießen freies Geleit.",
+  "wege": [
+   {
+    "ziel": "Snowbell",
+    "weg": "Glockenweg",
+    "art": "T",
+    "winkel": -124.47
+   },
+   {
+    "ziel": "Combmarket",
+    "weg": "Glockenweg",
+    "art": "T",
+    "winkel": 86.01
+   },
+   {
+    "ziel": "Goatbell",
+    "weg": "Pilgerweg",
+    "art": "W",
+    "winkel": 169.03
+   },
+   {
+    "ziel": "Snowcount",
+    "weg": "Pilgerweg",
+    "art": "W",
+    "winkel": -12.2
+   }
+  ],
+  "form": "H",
+  "karte": "greenchime",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Bearer Hall",
+    "Ruhehaus der Glockenträger",
+    "hall",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Green Vigil",
+    "Andacht und Gedenken",
+    "chapel",
+    "Kult"
+   ],
+   [
+    "3",
+    "Apple Hands",
+    "Heilkundige und Pflege",
+    "ward",
+    "Heilung"
+   ]
+  ]
+ },
+ "Snowcount": {
+  "name": "Snowcount",
+  "land": "vale",
+  "art": "Stadt",
+  "lage": [
+   1042.0,
+   322.0
+  ],
+  "landschaft": "Crown Steps",
+  "biom": "hill",
+  "umfeld": "Hier setzen die alten Häuser ihre Adler aus.",
+  "wege": [
+   {
+    "ziel": "Greenchime",
+    "weg": "Pilgerweg",
+    "art": "W",
+    "winkel": 167.8
+   },
+   {
+    "ziel": "High Perch",
+    "weg": "Pilgerweg",
+    "art": "W",
+    "winkel": 52.85
+   }
+  ],
+  "form": "H",
+  "karte": "snowcount",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Eagle Court",
+    "Falkner der Höhenhäuser",
+    "keep",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "The Mews",
+    "Vieh, Tuch und Vorräte",
+    "market",
+    "Markt"
+   ],
+   [
+    "3",
+    "Falcon’s Glove",
+    "Lederzeug und Reitbedarf",
+    "hall",
+    "Ausrüstung"
+   ],
+   [
+    "4",
+    "Warm Hands",
+    "Heilkundige und Pflege",
+    "ward",
+    "Heilung"
+   ],
+   [
+    "5",
+    "The High Nail",
+    "Schmiede und Beschläge",
+    "forge",
+    "Schmiede"
+   ],
+   [
+    "6",
+    "Spare Feather",
+    "Ankauf von Häuten und Wachs",
+    "vats",
+    "Ankauf"
+   ],
+   [
+    "7",
+    "Snow & Rye",
+    "Schenke und Kammern",
+    "inn",
+    "Unterkunft"
+   ]
+  ]
+ },
+ "High Perch": {
+  "name": "High Perch",
+  "land": "vale",
+  "art": "Dorf",
+  "lage": [
+   1092.0,
+   388.0
+  ],
+  "landschaft": "Crown Steps",
+  "biom": "hill",
+  "umfeld": "Hier setzen die alten Häuser ihre Adler aus.",
+  "wege": [
+   {
+    "ziel": "Snowcount",
+    "weg": "Pilgerweg",
+    "art": "W",
+    "winkel": -127.15
+   },
+   {
+    "ziel": "Red Sieve",
+    "weg": "Sandweg",
+    "art": "W",
+    "winkel": 75.82
+   }
+  ],
+  "form": "L",
+  "karte": "high-perch",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "Hood Room",
+    "Pflege der Jungadler",
+    "homes",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Thorn Strap",
+    "Lederzeug und Reitbedarf",
+    "hall",
+    "Ausrüstung"
+   ]
+  ]
+ },
+ "Abbotshorn": {
+  "name": "Abbotshorn",
+  "land": "vale",
+  "art": "Stadt",
+  "lage": [
+   827.0,
+   467.0
+  ],
+  "landschaft": "Abbey Chase",
+  "biom": "wood",
+  "umfeld": "Tempelbauern liefern Wachs.",
+  "wege": [
+   {
+    "ziel": "Pippin",
+    "weg": "Pilgerweg",
+    "art": "W",
+    "winkel": 76.22
+   },
+   {
+    "ziel": "Goatbell",
+    "weg": "Pilgerweg",
+    "art": "W",
+    "winkel": -86.63
+   },
+   {
+    "ziel": "Combmarket",
+    "weg": "Wachsweg",
+    "art": "W",
+    "winkel": -17.65
+   }
+  ],
+  "form": "P",
+  "karte": "abbotshorn",
+  "vorlage": "Platzring",
+  "anker": [
+   [
+    "1",
+    "Tallow Cloister",
+    "Wachszieher der Abtei",
+    "temple",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Sleepy Abbot",
+    "Schenke und Kammern",
+    "inn",
+    "Unterkunft"
+   ],
+   [
+    "3",
+    "Honey Chapel",
+    "Andacht und Gedenken",
+    "chapel",
+    "Kult"
+   ],
+   [
+    "4",
+    "Soft Bell",
+    "Heilkundige und Pflege",
+    "ward",
+    "Heilung"
+   ],
+   [
+    "5",
+    "Cloister Green",
+    "Vieh, Tuch und Vorräte",
+    "market",
+    "Markt"
+   ],
+   [
+    "6",
+    "Wax & Willow",
+    "Alchemie und Salben",
+    "ward",
+    "Alchemie"
+   ],
+   [
+    "7",
+    "Taper End",
+    "Ankauf von Häuten und Wachs",
+    "vats",
+    "Ankauf"
+   ]
+  ]
+ },
+ "Combmarket": {
+  "name": "Combmarket",
+  "land": "vale",
+  "art": "Stadt",
+  "lage": [
+   937.0,
+   432.0
+  ],
+  "landschaft": "Honeyfields",
+  "biom": "plain",
+  "umfeld": "Wandervölker von Imkern folgen der Blüte bis zum ersten Hochwasser.",
+  "wege": [
+   {
+    "ziel": "Greenchime",
+    "weg": "Glockenweg",
+    "art": "T",
+    "winkel": -93.99
+   },
+   {
+    "ziel": "Charterford",
+    "weg": "Glockenweg",
+    "art": "T",
+    "winkel": 66.27
+   },
+   {
+    "ziel": "Abbotshorn",
+    "weg": "Wachsweg",
+    "art": "W",
+    "winkel": 162.35
+   }
+  ],
+  "form": "P",
+  "karte": "combmarket",
+  "vorlage": "Platzring",
+  "anker": [
+   [
+    "1",
+    "Honey Round",
+    "Flugkalender der Imker",
+    "market",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "The Wax Weight",
+    "Ankauf von Häuten und Wachs",
+    "vats",
+    "Ankauf"
+   ],
+   [
+    "3",
+    "Third Swarm",
+    "Schenke und Kammern",
+    "inn",
+    "Unterkunft"
+   ],
+   [
+    "4",
+    "Sweet Sting",
+    "Alchemie und Salben",
+    "ward",
+    "Alchemie"
+   ],
+   [
+    "5",
+    "The Singing Row",
+    "Vieh, Tuch und Vorräte",
+    "market",
+    "Markt"
+   ],
+   [
+    "6",
+    "White Apron",
+    "Heilkundige und Pflege",
+    "ward",
+    "Heilung"
+   ]
+  ]
+ },
+ "Red Sieve": {
+  "name": "Red Sieve",
+  "land": "vale",
+  "art": "Dorf",
+  "lage": [
+   1115.0,
+   479.0
+  ],
+  "landschaft": "Vell Scar",
+  "biom": "hill",
+  "umfeld": "Die Goldwäscher bezahlen den Winterweizen mit Flusssand.",
+  "wege": [
+   {
+    "ziel": "High Perch",
+    "weg": "Sandweg",
+    "art": "W",
+    "winkel": -104.18
+   },
+   {
+    "ziel": "Rookfair",
+    "weg": "Sandweg",
+    "art": "W",
+    "winkel": 110.81
+   }
+  ],
+  "form": "L",
+  "karte": "red-sieve",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "Flour Gold",
+    "Waschproben am Brunnen",
+    "vats",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Crown Scale",
+    "Ankauf von Häuten und Wachs",
+    "vats",
+    "Ankauf"
+   ],
+   [
+    "3",
+    "Oak Strap",
+    "Lederzeug und Reitbedarf",
+    "hall",
+    "Ausrüstung"
+   ]
+  ]
+ },
+ "Charterford": {
+  "name": "Charterford",
+  "land": "vale",
+  "art": "Stadt",
+  "lage": [
+   977.0,
+   523.0
+  ],
+  "landschaft": "Charter Banks",
+  "biom": "plain",
+  "umfeld": "Die Stromstädte stempeln Holz vor dem Zusammenfluss.",
+  "wege": [
+   {
+    "ziel": "Combmarket",
+    "weg": "Glockenweg",
+    "art": "T",
+    "winkel": -113.73
+   },
+   {
+    "ziel": "Crownheart",
+    "weg": "Glockenweg",
+    "art": "T",
+    "winkel": 100.59
+   }
+  ],
+  "form": "H",
+  "karte": "charterford",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Stamp Yard",
+    "Stempel der Flößer",
+    "toll",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Float Yard",
+    "Vieh, Tuch und Vorräte",
+    "market",
+    "Markt"
+   ],
+   [
+    "3",
+    "Rivet & Ring",
+    "Schmiede und Beschläge",
+    "forge",
+    "Schmiede"
+   ],
+   [
+    "4",
+    "Wading Boots",
+    "Lederzeug und Reitbedarf",
+    "hall",
+    "Ausrüstung"
+   ],
+   [
+    "5",
+    "Sternpost",
+    "Schenke und Kammern",
+    "inn",
+    "Unterkunft"
+   ],
+   [
+    "6",
+    "Bark Money",
+    "Ankauf von Häuten und Wachs",
+    "vats",
+    "Ankauf"
+   ],
+   [
+    "7",
+    "Adventurers’ Guild",
+    "Halle der Abenteurergilde",
+    "guild",
+    "Gilde"
+   ]
+  ]
+ },
+ "Birchplank": {
+  "name": "Birchplank",
+  "land": "vale",
+  "art": "Dorf",
+  "lage": [
+   799.0,
+   597.0
+  ],
+  "landschaft": "Westmoor",
+  "biom": "fen",
+  "umfeld": "Die Kapellenhöfe erhalten Birkenstege aus einer Stiftung.",
+  "wege": [
+   {
+    "ziel": "Pippin",
+    "weg": "Pilgerweg",
+    "art": "W",
+    "winkel": -23.96
+   },
+   {
+    "ziel": "Chalkhill",
+    "weg": "Moortritt",
+    "art": "W",
+    "winkel": 92.28
+   }
+  ],
+  "form": "L",
+  "karte": "birchplank",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "Plank Trust",
+    "Stiftung der Stegbauer",
+    "chapel",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Red Hands",
+    "Heilkundige und Pflege",
+    "ward",
+    "Heilung"
+   ],
+   [
+    "3",
+    "Low Rest",
+    "Schenke und Kammern",
+    "inn",
+    "Unterkunft"
+   ]
+  ]
+ },
+ "Pippin": {
+  "name": "Pippin",
+  "land": "vale",
+  "art": "Dorf",
+  "lage": [
+   853.0,
+   573.0
+  ],
+  "landschaft": "Alder Vale",
+  "biom": "wood",
+  "umfeld": "Obstgärten und Erlen versorgen Alderwatch mit Most und Fassholz.",
+  "wege": [
+   {
+    "ziel": "Slate Gate",
+    "weg": "Kronstraße",
+    "art": "T",
+    "winkel": -150.95
+   },
+   {
+    "ziel": "Alderwatch",
+    "weg": "Kronstraße",
+    "art": "T",
+    "winkel": 31.87
+   },
+   {
+    "ziel": "Birchplank",
+    "weg": "Pilgerweg",
+    "art": "W",
+    "winkel": 156.04
+   },
+   {
+    "ziel": "Abbotshorn",
+    "weg": "Pilgerweg",
+    "art": "W",
+    "winkel": -103.78
+   }
+  ],
+  "form": "H",
+  "karte": "pippin",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Three Pips",
+    "Presse und Fassausgabe",
+    "vats",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Green Basket",
+    "Vorräte für den Aufbruch",
+    "homes",
+    "Versorgung"
+   ],
+   [
+    "3",
+    "Grey Scale",
+    "Ankauf von Häuten und Wachs",
+    "vats",
+    "Ankauf"
+   ],
+   [
+    "4",
+    "Red Rest",
+    "Schenke und Kammern",
+    "inn",
+    "Unterkunft"
+   ]
+  ]
+ },
+ "Rookfair": {
+  "name": "Rookfair",
+  "land": "vale",
+  "art": "Stadt",
+  "lage": [
+   1077.0,
+   579.0
+  ],
+  "landschaft": "Harrier Heath",
+  "biom": "heath",
+  "umfeld": "Die Pferdemärkte prüfen den Huf auf warmem Stein.",
+  "wege": [
+   {
+    "ziel": "Crownheart",
+    "weg": "Eidmarktstraße",
+    "art": "T",
+    "winkel": 156.97
+   },
+   {
+    "ziel": "Oath Stair",
+    "weg": "Eidmarktstraße",
+    "art": "T",
+    "winkel": -33.33
+   },
+   {
+    "ziel": "Red Sieve",
+    "weg": "Sandweg",
+    "art": "W",
+    "winkel": -69.19
+   }
+  ],
+  "form": "A",
+  "karte": "rookfair",
+  "vorlage": "Eigenes Blatt",
+  "anker": [
+   [
+    "1",
+    "The Warm Ring",
+    "Hufprobe auf warmem Stein",
+    "arena",
+    "Bestand 3/3B"
+   ],
+   [
+    "2",
+    "Red Awnings",
+    "Gäste vom Oath Stair",
+    "tent",
+    "Bestand 3/3B"
+   ],
+   [
+    "3",
+    "The Rook Stand",
+    "Pferde und Handschlag",
+    "market",
+    "Bestand 3/3B"
+   ],
+   [
+    "4",
+    "Winter Tables",
+    "Küche der Dauergäste",
+    "inn",
+    "Bestand 3/3B"
+   ],
+   [
+    "5",
+    "Foal Ward",
+    "Pflege der ausgesetzten Tiere",
+    "ward",
+    "Bestand 3/3B"
+   ],
+   [
+    "6",
+    "Hoof Fire",
+    "Eisen und Wechselbeschlag",
+    "forge",
+    "Bestand 3/3B"
+   ],
+   [
+    "7",
+    "Empty Saddles",
+    "Alte Reiter und ihre Schüler",
+    "homes",
+    "Bestand 3/3B"
+   ],
+   [
+    "3",
+    "Saddle Cloth",
+    "Reiseausrüstung und Sättel",
+    "bei",
+    "Ausrüstung"
+   ],
+   [
+    "4",
+    "Winter Hide",
+    "Häute und Decken im Ankauf",
+    "bei",
+    "Ankauf"
+   ],
+   [
+    "5",
+    "Field Mint",
+    "Salben und Tierpflege",
+    "bei",
+    "Alchemie"
+   ]
+  ]
+ },
+ "Raft End": {
+  "name": "Raft End",
+  "land": "vale",
+  "art": "Dorf",
+  "lage": [
+   1012.0,
+   669.0
+  ],
+  "landschaft": "Reedmere",
+  "biom": "fen",
+  "umfeld": "Schilfmatten und Fische gehen an den Hof.",
+  "wege": [
+   {
+    "ziel": "Crownheart",
+    "weg": "Kronstraße",
+    "art": "T",
+    "winkel": -144.66
+   },
+   {
+    "ziel": "Matwick",
+    "weg": "Kronstraße",
+    "art": "T",
+    "winkel": 143.88
+   }
+  ],
+  "form": "L",
+  "karte": "raft-end",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "Dry Lashings",
+    "Flechtwerk der Flößer",
+    "hall",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Black Store",
+    "Lagerung und Fracht",
+    "hall",
+    "Lager"
+   ],
+   [
+    "3",
+    "Grey Basket",
+    "Vorräte für den Aufbruch",
+    "homes",
+    "Versorgung"
+   ]
+  ]
+ },
+ "Matwick": {
+  "name": "Matwick",
+  "land": "vale",
+  "art": "Stadt",
+  "lage": [
+   984.0,
+   721.0
+  ],
+  "landschaft": "Reedmere",
+  "biom": "fen",
+  "umfeld": "Schilfmatten und Fische gehen an den Hof.",
+  "wege": [
+   {
+    "ziel": "Raft End",
+    "weg": "Kronstraße",
+    "art": "T",
+    "winkel": -109.8
+   },
+   {
+    "ziel": "Coltfield",
+    "weg": "Kronstraße",
+    "art": "T",
+    "winkel": 67.14
+   }
+  ],
+  "form": "P",
+  "karte": "matwick",
+  "vorlage": "Platzring",
+  "anker": [
+   [
+    "1",
+    "Reed Loft",
+    "Mattenweber und Segeltuch",
+    "hall",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Reed Walk",
+    "Vieh, Tuch und Vorräte",
+    "market",
+    "Markt"
+   ],
+   [
+    "3",
+    "The Silver Gill",
+    "Ankauf von Häuten und Wachs",
+    "vats",
+    "Ankauf"
+   ],
+   [
+    "4",
+    "Green Creel",
+    "Vorräte für den Aufbruch",
+    "homes",
+    "Versorgung"
+   ],
+   [
+    "5",
+    "Soft Step",
+    "Lederzeug und Reitbedarf",
+    "hall",
+    "Ausrüstung"
+   ],
+   [
+    "6",
+    "Seven Oars",
+    "Schenke und Kammern",
+    "inn",
+    "Unterkunft"
+   ]
+  ]
+ },
+ "Chalkhill": {
+  "name": "Chalkhill",
+  "land": "vale",
+  "art": "Dorf",
+  "lage": [
+   793.0,
+   748.0
+  ],
+  "landschaft": "Barrow Downs",
+  "biom": "hill",
+  "umfeld": "Kreidegruben öffnen Blickachsen zwischen den Grabhügeln.",
+  "wege": [
+   {
+    "ziel": "Weavers Gap",
+    "weg": "Kornweg",
+    "art": "T",
+    "winkel": -163.11
+   },
+   {
+    "ziel": "Maltrow",
+    "weg": "Kornweg",
+    "art": "T",
+    "winkel": 14.35
+   },
+   {
+    "ziel": "Birchplank",
+    "weg": "Moortritt",
+    "art": "W",
+    "winkel": -87.72
+   }
+  ],
+  "form": "H",
+  "karte": "chalkhill",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "The White Hand",
+    "Kreideschnitt und Bildhauerei",
+    "hall",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Wren Basket",
+    "Vorräte für den Aufbruch",
+    "homes",
+    "Versorgung"
+   ],
+   [
+    "3",
+    "Gold Vigil",
+    "Andacht und Gedenken",
+    "chapel",
+    "Kult"
+   ]
+  ]
+ },
+ "Maltrow": {
+  "name": "Maltrow",
+  "land": "vale",
+  "art": "Stadt",
+  "lage": [
+   879.0,
+   770.0
+  ],
+  "landschaft": "Barley Reach",
+  "biom": "plain",
+  "umfeld": "Gerste treibt die Mälzereien an.",
+  "wege": [
+   {
+    "ziel": "Chalkhill",
+    "weg": "Kornweg",
+    "art": "T",
+    "winkel": -165.65
+   },
+   {
+    "ziel": "Last Gauge",
+    "weg": "Kornweg",
+    "art": "T",
+    "winkel": 47.78
+   },
+   {
+    "ziel": "Crownheart",
+    "weg": "Flussdamm",
+    "art": "T",
+    "winkel": -45.4
+   }
+  ],
+  "form": "P",
+  "karte": "maltrow",
+  "vorlage": "Platzring",
+  "anker": [
+   [
+    "1",
+    "First Rake",
+    "Mälzerei mit Probierstube",
+    "kiln",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Barley Weight",
+    "Ankauf von Häuten und Wachs",
+    "vats",
+    "Ankauf"
+   ],
+   [
+    "3",
+    "Foam Square",
+    "Vieh, Tuch und Vorräte",
+    "market",
+    "Markt"
+   ],
+   [
+    "4",
+    "The Malt Nail",
+    "Schmiede und Beschläge",
+    "forge",
+    "Schmiede"
+   ],
+   [
+    "5",
+    "Brown Loaf",
+    "Vorräte für den Aufbruch",
+    "homes",
+    "Versorgung"
+   ],
+   [
+    "6",
+    "Empty Mug",
+    "Schenke und Kammern",
+    "inn",
+    "Unterkunft"
+   ],
+   [
+    "7",
+    "Morning Cure",
+    "Heilkundige und Pflege",
+    "ward",
+    "Heilung"
+   ]
+  ]
+ },
+ "Last Gauge": {
+  "name": "Last Gauge",
+  "land": "vale",
+  "art": "Dorf",
+  "lage": [
+   928.0,
+   824.0
+  ],
+  "landschaft": "Last Shires",
+  "biom": "plain",
+  "umfeld": "Der letzte Kronpegel bestimmt die Höhe der Zölle.",
+  "wege": [
+   {
+    "ziel": "Maltrow",
+    "weg": "Kornweg",
+    "art": "T",
+    "winkel": -132.22
+   },
+   {
+    "ziel": "Low Sill",
+    "weg": "Kornweg",
+    "art": "T",
+    "winkel": 116.57
+   },
+   {
+    "ziel": "Coltfield",
+    "weg": "Weidepfad",
+    "art": "W",
+    "winkel": -12.4
+   }
+  ],
+  "form": "L",
+  "karte": "last-gauge",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "King’s Measure",
+    "Pegelbriefe und Auskunft",
+    "toll",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Grey Store",
+    "Lagerung und Fracht",
+    "hall",
+    "Lager"
+   ],
+   [
+    "3",
+    "Green Rest",
+    "Schenke und Kammern",
+    "inn",
+    "Unterkunft"
+   ]
+  ]
+ },
+ "Coltfield": {
+  "name": "Coltfield",
+  "land": "vale",
+  "art": "Dorf",
+  "lage": [
+   1019.0,
+   804.0
+  ],
+  "landschaft": "Last Shires",
+  "biom": "plain",
+  "umfeld": "Der letzte Kronpegel bestimmt die Höhe der Zölle.",
+  "wege": [
+   {
+    "ziel": "Matwick",
+    "weg": "Kronstraße",
+    "art": "T",
+    "winkel": -112.86
+   },
+   {
+    "ziel": "Drovers Rest",
+    "weg": "Kronstraße",
+    "art": "T",
+    "winkel": -40.84
+   },
+   {
+    "ziel": "Last Gauge",
+    "weg": "Weidepfad",
+    "art": "W",
+    "winkel": 167.6
+   },
+   {
+    "ziel": "Lantern Ridge",
+    "weg": "Weidepfad",
+    "art": "W",
+    "winkel": 67.89
+   }
+  ],
+  "form": "H",
+  "karte": "coltfield",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "First Saddle",
+    "Jungpferde und Führleinen",
+    "arena",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Old Strap",
+    "Lederzeug und Reitbedarf",
+    "hall",
+    "Ausrüstung"
+   ],
+   [
+    "3",
+    "Apple Anvil",
+    "Schmiede und Beschläge",
+    "forge",
+    "Schmiede"
+   ]
+  ]
+ },
+ "Asterhall": {
+  "name": "Asterhall",
+  "land": "cael",
+  "art": "Herrschaftssitz",
+  "lage": [
+   639.0,
+   604.0
+  ],
+  "landschaft": "Star Basin",
+  "biom": "plain",
+  "umfeld": "Messhöfe gleichen Gewichte mit den Sternwarten ab.",
+  "wege": [
+   {
+    "ziel": "Glassmere",
+    "weg": "Siegelstraße",
+    "art": "T",
+    "winkel": -86.71
+   },
+   {
+    "ziel": "Sealpost",
+    "weg": "Siegelstraße",
+    "art": "T",
+    "winkel": 38.75
+   },
+   {
+    "ziel": "Loomhaven",
+    "weg": "Spiegelweg",
+    "art": "T",
+    "winkel": -178.95
+   },
+   {
+    "ziel": "Weighton",
+    "weg": "Südmarkt",
+    "art": "T",
+    "winkel": 99.9
+   }
+  ],
+  "form": "A",
+  "karte": "asterhall",
+  "vorlage": "Eigenes Blatt",
+  "anker": [
+   [
+    "1",
+    "Star Hall",
+    "Kolleg unter dem Sterndach",
+    "academy",
+    "Bestand 3/3B"
+   ],
+   [
+    "2",
+    "The First Door",
+    "Erste Schriften am Tor",
+    "hall",
+    "Bestand 3/3B"
+   ],
+   [
+    "3",
+    "Council of Seals",
+    "Rat der Siegel",
+    "dome",
+    "Bestand 3/3B"
+   ],
+   [
+    "4",
+    "Great Archives",
+    "Rollen und Lesegärten",
+    "temple",
+    "Bestand 3/3B"
+   ],
+   [
+    "5",
+    "Skill-Stone Exchange",
+    "Prüftische für Steine",
+    "jewel",
+    "Bestand 3/3B"
+   ],
+   [
+    "6",
+    "Adventurers’ Guild",
+    "Suche nach Lehrstücken",
+    "guild",
+    "Bestand 3/3B"
+   ],
+   [
+    "7",
+    "Two Houses",
+    "Alte Magierfamilien",
+    "dome",
+    "Bestand 3/3B"
+   ],
+   [
+    "8",
+    "Noon Needle",
+    "Öffentliche Eichung",
+    "jewel",
+    "Bestand 3/3B"
+   ],
+   [
+    "9",
+    "Loose Leaf",
+    "Diskussionen bei Nacht",
+    "inn",
+    "Bestand 3/3B"
+   ],
+   [
+    "10",
+    "Paper Fold",
+    "Kammern der Kopisten",
+    "homes",
+    "Bestand 3/3B"
+   ],
+   [
+    "11",
+    "Ink Garden",
+    "Farben und Raritäten",
+    "market",
+    "Bestand 3/3B"
+   ],
+   [
+    "12",
+    "Quiet Room",
+    "Erholung nach Zaubern",
+    "ward",
+    "Bestand 3/3B"
+   ],
+   [
+    "13",
+    "Weights Court",
+    "Gewichte der Sternwarten",
+    "hall",
+    "Bestand 3/3B"
+   ],
+   [
+    "4",
+    "Blue Margin",
+    "Stäbe und Schreibkristalle",
+    "bei",
+    "Magie"
+   ],
+   [
+    "11",
+    "The Still Ink",
+    "Alchemie für den Feldversuch",
+    "bei",
+    "Alchemie"
+   ],
+   [
+    "9",
+    "Old Folio",
+    "Ankauf seltener Schriften",
+    "bei",
+    "Ankauf"
+   ],
+   [
+    "13",
+    "Brass Corner",
+    "Schmiede für Präzisionsarbeit",
+    "bei",
+    "Schmiede"
+   ],
+   [
+    "10",
+    "The Hide Leaf",
+    "Lederschutz für Reisende",
+    "bei",
+    "Ausrüstung"
+   ]
+  ]
+ },
+ "Glassmere": {
+  "name": "Glassmere",
+  "land": "cael",
+  "art": "Stadt",
+  "lage": [
+   644.0,
+   517.0
+  ],
+  "landschaft": "Glassmere Lakelands",
+  "biom": "plain",
+  "umfeld": "Schleifer richten Werkbänke auf die Morgenlinie aus.",
+  "wege": [
+   {
+    "ziel": "Roofmarket",
+    "weg": "Siegelstraße",
+    "art": "T",
+    "winkel": 16.06
+   },
+   {
+    "ziel": "Asterhall",
+    "weg": "Siegelstraße",
+    "art": "T",
+    "winkel": 93.29
+   },
+   {
+    "ziel": "Glimmerdeep Grotto",
+    "weg": "Passweg",
+    "art": "W",
+    "winkel": -90.0
+   }
+  ],
+  "form": "A",
+  "karte": "glassmere",
+  "vorlage": "Eigenes Blatt",
+  "anker": [
+   [
+    "1",
+    "The Great Eye",
+    "Kuppel über dem Steilufer",
+    "dome",
+    "Bestand 3/3B"
+   ],
+   [
+    "2",
+    "Blue Academy",
+    "Hof der offenen Vorlesung",
+    "academy",
+    "Bestand 3/3B"
+   ],
+   [
+    "3",
+    "East Light",
+    "Schleiferhallen am See",
+    "jewel",
+    "Bestand 3/3B"
+   ],
+   [
+    "4",
+    "Lantern Steps",
+    "Boote für die Ertrunkenen",
+    "pier",
+    "Bestand 3/3B"
+   ],
+   [
+    "5",
+    "Adventurers’ Guild",
+    "Anfragen aus den Hügeln",
+    "guild",
+    "Bestand 3/3B"
+   ],
+   [
+    "6",
+    "Seven Colours",
+    "Kristallmarkt am Brunnen",
+    "market",
+    "Bestand 3/3B"
+   ],
+   [
+    "7",
+    "Tin Star",
+    "Schmiede und feine Fassungen",
+    "forge",
+    "Bestand 3/3B"
+   ],
+   [
+    "8",
+    "Clear Jar",
+    "Apotheke und Augensalben",
+    "ward",
+    "Bestand 3/3B"
+   ],
+   [
+    "9",
+    "Soft Blue",
+    "Sämischleder und Poliertuch",
+    "vats",
+    "Bestand 3/3B"
+   ],
+   [
+    "10",
+    "Double Shadow",
+    "Hof der arkanen Künste",
+    "dome",
+    "Bestand 3/3B"
+   ],
+   [
+    "11",
+    "North Window",
+    "Herberge für Schürfer",
+    "inn",
+    "Bestand 3/3B"
+   ],
+   [
+    "12",
+    "Reed Court",
+    "Zimmer am Schilfdach",
+    "homes",
+    "Bestand 3/3B"
+   ],
+   [
+    "13",
+    "Split Gate",
+    "Wasserwache über dem Zulauf",
+    "tower",
+    "Bestand 3/3B"
+   ],
+   [
+    "3",
+    "Even Edge",
+    "Ankauf von Rohkristall",
+    "bei",
+    "Ankauf"
+   ],
+   [
+    "6",
+    "The Felt Strap",
+    "Schutzkleidung der Schleifer",
+    "bei",
+    "Ausrüstung"
+   ],
+   [
+    "10",
+    "Three Rings",
+    "Stäbe und Fassungen",
+    "bei",
+    "Magie"
+   ]
+  ]
+ },
+ "Nib End": {
+  "name": "Nib End",
+  "land": "cael",
+  "art": "Dorf",
+  "lage": [
+   550.0,
+   401.0
+  ],
+  "landschaft": "Quillpine",
+  "biom": "pine",
+  "umfeld": "Die Waldverträge zählen schreibfähige Zweige als Ernte.",
+  "wege": [
+   {
+    "ziel": "Sandprism",
+    "weg": "Federweg",
+    "art": "W",
+    "winkel": -13.67
+   },
+   {
+    "ziel": "Pine Saddle",
+    "weg": "Federweg",
+    "art": "W",
+    "winkel": 151.93
+   },
+   {
+    "ziel": "Upper Ferry",
+    "weg": "Fährsteig",
+    "art": "W",
+    "winkel": 58.74
+   }
+  ],
+  "form": "H",
+  "karte": "nib-end",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Living Quill",
+    "Schnitt der Schreibzweige",
+    "homes",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Pale Scale",
+    "Ankauf von Fasern und Erz",
+    "vats",
+    "Ankauf"
+   ],
+   [
+    "3",
+    "Pale Basket",
+    "Vorräte für den Aufbruch",
+    "homes",
+    "Versorgung"
+   ]
+  ]
+ },
+ "Sandprism": {
+  "name": "Sandprism",
+  "land": "cael",
+  "art": "Stadt",
+  "lage": [
+   624.0,
+   383.0
+  ],
+  "landschaft": "Lens Steps",
+  "biom": "cliff",
+  "umfeld": "Glasbläser waschen hoch oben reinen Sand.",
+  "wege": [
+   {
+    "ziel": "Glass Pass",
+    "weg": "Passweg",
+    "art": "W",
+    "winkel": -99.13
+   },
+   {
+    "ziel": "Icecell",
+    "weg": "Passweg",
+    "art": "W",
+    "winkel": -18.43
+   },
+   {
+    "ziel": "Nib End",
+    "weg": "Federweg",
+    "art": "W",
+    "winkel": 166.33
+   }
+  ],
+  "form": "P",
+  "karte": "sandprism",
+  "vorlage": "Platzring",
+  "anker": [
+   [
+    "1",
+    "Seven Fires",
+    "Glasöfen und Lichtproben",
+    "kiln",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Glass Wand",
+    "Kristalle und Stabkunst",
+    "jewel",
+    "Magie"
+   ],
+   [
+    "3",
+    "House of Rainbows",
+    "Offene Lehrstube",
+    "academy",
+    "Lehre"
+   ],
+   [
+    "4",
+    "Fine Pour",
+    "Alchemie und Salben",
+    "ward",
+    "Alchemie"
+   ],
+   [
+    "5",
+    "The Pale Arcade",
+    "Markt für Waren der Region",
+    "market",
+    "Markt"
+   ],
+   [
+    "6",
+    "Smoke Glass",
+    "Reisemäntel und Fassungen",
+    "hall",
+    "Ausrüstung"
+   ],
+   [
+    "7",
+    "Blue Furnace",
+    "Herberge mit Leseraum",
+    "inn",
+    "Unterkunft"
+   ]
+  ]
+ },
+ "Icecell": {
+  "name": "Icecell",
+  "land": "cael",
+  "art": "Dorf",
+  "lage": [
+   711.0,
+   354.0
+  ],
+  "landschaft": "Last Snows",
+  "biom": "snow",
+  "umfeld": "Schneegruben halten Heilmittel kühl.",
+  "wege": [
+   {
+    "ziel": "Sandprism",
+    "weg": "Passweg",
+    "art": "W",
+    "winkel": 161.57
+   },
+   {
+    "ziel": "Spillwell",
+    "weg": "Passweg",
+    "art": "W",
+    "winkel": 121.07
+   }
+  ],
+  "form": "L",
+  "karte": "icecell",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "Summer Snow",
+    "Kühlkeller für Arznei",
+    "hall",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Blue Vial",
+    "Alchemie und Salben",
+    "ward",
+    "Alchemie"
+   ],
+   [
+    "3",
+    "Bright Hands",
+    "Heilkundige und Pflege",
+    "ward",
+    "Heilung"
+   ]
+  ]
+ },
+ "Mast End": {
+  "name": "Mast End",
+  "land": "cael",
+  "art": "Dorf",
+  "lage": [
+   497.0,
+   497.0
+  ],
+  "landschaft": "Mirror Weald",
+  "biom": "wood",
+  "umfeld": "Wer einen Bootsmast schlägt, schuldet dem Wald ein Jahr Fährdienst.",
+  "wege": [
+   {
+    "ziel": "Pine Saddle",
+    "weg": "Spiegelweg",
+    "art": "T",
+    "winkel": -149.42
+   },
+   {
+    "ziel": "Loomhaven",
+    "weg": "Spiegelweg",
+    "art": "T",
+    "winkel": 72.96
+   },
+   {
+    "ziel": "Loomhaven",
+    "weg": "Klippenweg",
+    "art": "W",
+    "winkel": 72.55
+   }
+  ],
+  "form": "L",
+  "karte": "mast-end",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "Seed Debt",
+    "Setzlinge der Mastbauer",
+    "root",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Deep Basket",
+    "Vorräte für den Aufbruch",
+    "homes",
+    "Versorgung"
+   ],
+   [
+    "3",
+    "Last Store",
+    "Lagerung und Fracht",
+    "hall",
+    "Lager"
+   ]
+  ]
+ },
+ "Upper Ferry": {
+  "name": "Upper Ferry",
+  "land": "cael",
+  "art": "Dorf",
+  "lage": [
+   576.0,
+   472.0
+  ],
+  "landschaft": "Glassmere Lakelands",
+  "biom": "plain",
+  "umfeld": "Schleifer richten Werkbänke auf die Morgenlinie aus.",
+  "wege": [
+   {
+    "ziel": "Nib End",
+    "weg": "Fährsteig",
+    "art": "W",
+    "winkel": -101.82
+   },
+   {
+    "ziel": "Spillwell",
+    "weg": "Fährsteig",
+    "art": "W",
+    "winkel": -24.44
+   }
+  ],
+  "form": "L",
+  "karte": "upper-ferry",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "Still Oar",
+    "Fährleute und Fahrgemeinschaft",
+    "hall",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Mirror Rest",
+    "Herberge mit Leseraum",
+    "inn",
+    "Unterkunft"
+   ],
+   [
+    "3",
+    "Star Store",
+    "Lagerung und Fracht",
+    "hall",
+    "Lager"
+   ]
+  ]
+ },
+ "Spillwell": {
+  "name": "Spillwell",
+  "land": "cael",
+  "art": "Dorf",
+  "lage": [
+   664.0,
+   432.0
+  ],
+  "landschaft": "Spring Hills",
+  "biom": "hill",
+  "umfeld": "Die Akademie vergibt Schürftage nach Quellhöhe.",
+  "wege": [
+   {
+    "ziel": "Icecell",
+    "weg": "Passweg",
+    "art": "W",
+    "winkel": -58.93
+   },
+   {
+    "ziel": "Glimmerdeep Grotto",
+    "weg": "Passweg",
+    "art": "W",
+    "winkel": 131.19
+   },
+   {
+    "ziel": "Upper Ferry",
+    "weg": "Fährsteig",
+    "art": "W",
+    "winkel": 155.56
+   }
+  ],
+  "form": "H",
+  "karte": "spillwell",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Blue Rod",
+    "Quellhöhe und Schürfbriefe",
+    "tower",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Deep Rest",
+    "Herberge mit Leseraum",
+    "inn",
+    "Unterkunft"
+   ],
+   [
+    "3",
+    "Ink Basket",
+    "Vorräte für den Aufbruch",
+    "homes",
+    "Versorgung"
+   ],
+   [
+    "4",
+    "Star Vial",
+    "Alchemie und Salben",
+    "ward",
+    "Alchemie"
+   ]
+  ]
+ },
+ "Roofmarket": {
+  "name": "Roofmarket",
+  "land": "cael",
+  "art": "Stadt",
+  "lage": [
+   710.0,
+   536.0
+  ],
+  "landschaft": "Slatefold",
+  "biom": "cliff",
+  "umfeld": "Schiefertafeln sind hier billiger als Papier.",
+  "wege": [
+   {
+    "ziel": "Slate Gate",
+    "weg": "Siegelstraße",
+    "art": "T",
+    "winkel": -21.45
+   },
+   {
+    "ziel": "Glassmere",
+    "weg": "Siegelstraße",
+    "art": "T",
+    "winkel": -163.94
+   },
+   {
+    "ziel": "Sealpost",
+    "weg": "Tafelpfad",
+    "art": "W",
+    "winkel": 87.78
+   }
+  ],
+  "form": "P",
+  "karte": "roofmarket",
+  "vorlage": "Platzring",
+  "anker": [
+   [
+    "1",
+    "Roof of Names",
+    "Schiefertafeln der Lehrlinge",
+    "academy",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Chalk Roofs",
+    "Markt für Waren der Region",
+    "market",
+    "Markt"
+   ],
+   [
+    "3",
+    "The First Mark",
+    "Kristalle und Stabkunst",
+    "jewel",
+    "Magie"
+   ],
+   [
+    "4",
+    "Slate School",
+    "Offene Lehrstube",
+    "academy",
+    "Lehre"
+   ],
+   [
+    "5",
+    "Blue Tong",
+    "Schmiede und Beschläge",
+    "forge",
+    "Schmiede"
+   ],
+   [
+    "6",
+    "Broken Tablet",
+    "Ankauf von Fasern und Erz",
+    "vats",
+    "Ankauf"
+   ],
+   [
+    "7",
+    "The Chalk Swan",
+    "Herberge mit Leseraum",
+    "inn",
+    "Unterkunft"
+   ]
+  ]
+ },
+ "Loomhaven": {
+  "name": "Loomhaven",
+  "land": "cael",
+  "art": "Stadt",
+  "lage": [
+   530.0,
+   602.0
+  ],
+  "landschaft": "Blue Loom",
+  "biom": "wood",
+  "umfeld": "Die Färber trocknen ihre Garne über den Baumwipfeln.",
+  "wege": [
+   {
+    "ziel": "Mast End",
+    "weg": "Spiegelweg",
+    "art": "T",
+    "winkel": -108.03
+   },
+   {
+    "ziel": "Asterhall",
+    "weg": "Spiegelweg",
+    "art": "T",
+    "winkel": 1.05
+   },
+   {
+    "ziel": "Mast End",
+    "weg": "Klippenweg",
+    "art": "W",
+    "winkel": -107.45
+   },
+   {
+    "ziel": "Bobbin",
+    "weg": "Klippenweg",
+    "art": "W",
+    "winkel": 103.61
+   }
+  ],
+  "form": "P",
+  "karte": "loomhaven",
+  "vorlage": "Platzring",
+  "anker": [
+   [
+    "1",
+    "Sky Looms",
+    "Färberseile über den Höfen",
+    "tower",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Adventurers’ Guild",
+    "Halle der Abenteurergilde",
+    "guild",
+    "Gilde"
+   ],
+   [
+    "3",
+    "Garnet Walk",
+    "Markt für Waren der Region",
+    "market",
+    "Markt"
+   ],
+   [
+    "4",
+    "Silk & Hide",
+    "Reisemäntel und Fassungen",
+    "hall",
+    "Ausrüstung"
+   ],
+   [
+    "5",
+    "The Last Spool",
+    "Ankauf von Fasern und Erz",
+    "vats",
+    "Ankauf"
+   ],
+   [
+    "6",
+    "Dyer’s Bed",
+    "Herberge mit Leseraum",
+    "inn",
+    "Unterkunft"
+   ],
+   [
+    "7",
+    "Light Thread",
+    "Kristalle und Stabkunst",
+    "jewel",
+    "Magie"
+   ],
+   [
+    "8",
+    "The Gentle Knot",
+    "Heilkundige und Pflege",
+    "ward",
+    "Heilung"
+   ]
+  ]
+ },
+ "Weighton": {
+  "name": "Weighton",
+  "land": "cael",
+  "art": "Dorf",
+  "lage": [
+   628.0,
+   667.0
+  ],
+  "landschaft": "Star Basin",
+  "biom": "plain",
+  "umfeld": "Messhöfe gleichen Gewichte mit den Sternwarten ab.",
+  "wege": [
+   {
+    "ziel": "Asterhall",
+    "weg": "Südmarkt",
+    "art": "T",
+    "winkel": -80.1
+   },
+   {
+    "ziel": "Wintercress",
+    "weg": "Südmarkt",
+    "art": "T",
+    "winkel": 111.25
+   }
+  ],
+  "form": "H",
+  "karte": "weighton",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Star Weights",
+    "Eichung mit Himmelsmetall",
+    "dome",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Star Basket",
+    "Vorräte für den Aufbruch",
+    "homes",
+    "Versorgung"
+   ],
+   [
+    "3",
+    "Blue Store",
+    "Lagerung und Fracht",
+    "hall",
+    "Lager"
+   ]
+  ]
+ },
+ "Sealpost": {
+  "name": "Sealpost",
+  "land": "cael",
+  "art": "Dorf",
+  "lage": [
+   715.0,
+   665.0
+  ],
+  "landschaft": "Seal Heath",
+  "biom": "heath",
+  "umfeld": "Wegzeichner spiegeln Sonnenlicht zwischen Hügeln.",
+  "wege": [
+   {
+    "ziel": "Asterhall",
+    "weg": "Siegelstraße",
+    "art": "T",
+    "winkel": -141.25
+   },
+   {
+    "ziel": "Weavers Gap",
+    "weg": "Siegelstraße",
+    "art": "T",
+    "winkel": 71.57
+   },
+   {
+    "ziel": "Roofmarket",
+    "weg": "Tafelpfad",
+    "art": "W",
+    "winkel": -92.22
+   },
+   {
+    "ziel": "Flaxen",
+    "weg": "Tafelpfad",
+    "art": "W",
+    "winkel": 101.67
+   }
+  ],
+  "form": "H",
+  "karte": "sealpost",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Day Mirrors",
+    "Zeichenschule für Boten",
+    "dome",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Glass Rest",
+    "Herberge mit Leseraum",
+    "inn",
+    "Unterkunft"
+   ]
+  ]
+ },
+ "Bobbin": {
+  "name": "Bobbin",
+  "land": "cael",
+  "art": "Dorf",
+  "lage": [
+   507.0,
+   697.0
+  ],
+  "landschaft": "Shuttle Bank",
+  "biom": "hill",
+  "umfeld": "Spinnereien mieten Fallhöhe für ihre Wasserräder.",
+  "wege": [
+   {
+    "ziel": "White Bark",
+    "weg": "Tuchstraße",
+    "art": "T",
+    "winkel": -140.39
+   },
+   {
+    "ziel": "Wintercress",
+    "weg": "Tuchstraße",
+    "art": "T",
+    "winkel": 13.5
+   },
+   {
+    "ziel": "Loomhaven",
+    "weg": "Klippenweg",
+    "art": "W",
+    "winkel": -76.39
+   },
+   {
+    "ziel": "Chalkport",
+    "weg": "Klippenweg",
+    "art": "W",
+    "winkel": 94.4
+   }
+  ],
+  "form": "L",
+  "karte": "bobbin",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "Thread Drop",
+    "Radbau und Garnspulen",
+    "wheel",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Ink Strap",
+    "Reisemäntel und Fassungen",
+    "hall",
+    "Ausrüstung"
+   ],
+   [
+    "3",
+    "Crystal Basket",
+    "Vorräte für den Aufbruch",
+    "homes",
+    "Versorgung"
+   ]
+  ]
+ },
+ "Wintercress": {
+  "name": "Wintercress",
+  "land": "cael",
+  "art": "Stadt",
+  "lage": [
+   607.0,
+   721.0
+  ],
+  "landschaft": "Cress Pools",
+  "biom": "fen",
+  "umfeld": "Warme Quellen speisen winterliche Kressebeete.",
+  "wege": [
+   {
+    "ziel": "Bobbin",
+    "weg": "Tuchstraße",
+    "art": "T",
+    "winkel": -166.5
+   },
+   {
+    "ziel": "Flaxen",
+    "weg": "Tuchstraße",
+    "art": "T",
+    "winkel": 38.07
+   },
+   {
+    "ziel": "Weighton",
+    "weg": "Südmarkt",
+    "art": "T",
+    "winkel": -68.75
+   },
+   {
+    "ziel": "Inkwick",
+    "weg": "Südmarkt",
+    "art": "T",
+    "winkel": 104.34
+   }
+  ],
+  "form": "H",
+  "karte": "wintercress",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Hot Greens",
+    "Warme Gärten und Saatgut",
+    "ward",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Hot Tables",
+    "Markt für Waren der Region",
+    "market",
+    "Markt"
+   ],
+   [
+    "3",
+    "Green Jar",
+    "Alchemie und Salben",
+    "ward",
+    "Alchemie"
+   ],
+   [
+    "4",
+    "Summer in Snow",
+    "Herberge mit Leseraum",
+    "inn",
+    "Unterkunft"
+   ],
+   [
+    "5",
+    "Steam School",
+    "Offene Lehrstube",
+    "academy",
+    "Lehre"
+   ],
+   [
+    "6",
+    "The Dry Leaf",
+    "Heilkundige und Pflege",
+    "ward",
+    "Heilung"
+   ],
+   [
+    "7",
+    "Root Measure",
+    "Ankauf von Fasern und Erz",
+    "vats",
+    "Ankauf"
+   ]
+  ]
+ },
+ "Flaxen": {
+  "name": "Flaxen",
+  "land": "cael",
+  "art": "Dorf",
+  "lage": [
+   690.0,
+   786.0
+  ],
+  "landschaft": "Cloth Fields",
+  "biom": "plain",
+  "umfeld": "Flachs und Schafe ernähren die Weber.",
+  "wege": [
+   {
+    "ziel": "Wintercress",
+    "weg": "Tuchstraße",
+    "art": "T",
+    "winkel": -141.93
+   },
+   {
+    "ziel": "Wool Steps",
+    "weg": "Tuchstraße",
+    "art": "T",
+    "winkel": 166.5
+   },
+   {
+    "ziel": "Sealpost",
+    "weg": "Tafelpfad",
+    "art": "W",
+    "winkel": -78.33
+   }
+  ],
+  "form": "L",
+  "karte": "flaxen",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "Sun Frames",
+    "Bleiche und Wollprobe",
+    "vats",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Mirror Scale",
+    "Ankauf von Fasern und Erz",
+    "vats",
+    "Ankauf"
+   ],
+   [
+    "3",
+    "Narrow Basket",
+    "Vorräte für den Aufbruch",
+    "homes",
+    "Versorgung"
+   ]
+  ]
+ },
+ "Chalkport": {
+  "name": "Chalkport",
+  "land": "cael",
+  "art": "Stadt",
+  "lage": [
+   498.0,
+   814.0
+  ],
+  "landschaft": "Needle Coast",
+  "biom": "cliff",
+  "umfeld": "Schiffe peilen die weißen Felsnadeln an.",
+  "wege": [
+   {
+    "ziel": "Bobbin",
+    "weg": "Klippenweg",
+    "art": "W",
+    "winkel": -85.6
+   },
+   {
+    "ziel": "Inkwick",
+    "weg": "Klippenweg",
+    "art": "W",
+    "winkel": 28.07
+   }
+  ],
+  "form": "H",
+  "karte": "chalkport",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "The White Angle",
+    "Lotsenschule der Felsnadeln",
+    "dome",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Signal Row",
+    "Markt für Waren der Region",
+    "market",
+    "Markt"
+   ],
+   [
+    "3",
+    "Coil & Hook",
+    "Reisemäntel und Fassungen",
+    "hall",
+    "Ausrüstung"
+   ],
+   [
+    "4",
+    "Seventh Needle",
+    "Herberge mit Leseraum",
+    "inn",
+    "Unterkunft"
+   ],
+   [
+    "5",
+    "Salt Bids",
+    "Ankauf von Fasern und Erz",
+    "vats",
+    "Ankauf"
+   ],
+   [
+    "6",
+    "Under Canvas",
+    "Lagerung und Fracht",
+    "hall",
+    "Lager"
+   ],
+   [
+    "7",
+    "Adventurers’ Guild",
+    "Halle der Abenteurergilde",
+    "guild",
+    "Gilde"
+   ]
+  ]
+ },
+ "Inkwick": {
+  "name": "Inkwick",
+  "land": "cael",
+  "art": "Dorf",
+  "lage": [
+   573.0,
+   854.0
+  ],
+  "landschaft": "Ink Marsh",
+  "biom": "fen",
+  "umfeld": "Die Tintenkocher besitzen das Recht am schwarzen Schlamm.",
+  "wege": [
+   {
+    "ziel": "Wintercress",
+    "weg": "Südmarkt",
+    "art": "T",
+    "winkel": -75.66
+   },
+   {
+    "ziel": "Wool Steps",
+    "weg": "Südmarkt",
+    "art": "T",
+    "winkel": 21.3
+   },
+   {
+    "ziel": "Chalkport",
+    "weg": "Klippenweg",
+    "art": "W",
+    "winkel": -151.93
+   }
+  ],
+  "form": "H",
+  "karte": "inkwick",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Black Thumb",
+    "Tintenproben am Kessel",
+    "kiln",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Dawn Vial",
+    "Alchemie und Salben",
+    "ward",
+    "Alchemie"
+   ],
+   [
+    "3",
+    "Blue Basket",
+    "Vorräte für den Aufbruch",
+    "homes",
+    "Versorgung"
+   ]
+  ]
+ },
+ "Blackgate": {
+  "name": "Blackgate",
+  "land": "dusk",
+  "art": "Herrschaftssitz",
+  "lage": [
+   1252.0,
+   899.0
+  ],
+  "landschaft": "Gate Vale",
+  "biom": "plain",
+  "umfeld": "Vertragsgericht und Rüstkammern kaufen gehärtete Häute.",
+  "wege": [
+   {
+    "ziel": "Ashbridge",
+    "weg": "Königsstraße",
+    "art": "T",
+    "winkel": -146.31
+   },
+   {
+    "ziel": "Cairnwall",
+    "weg": "Königsstraße",
+    "art": "T",
+    "winkel": -22.38
+   },
+   {
+    "ziel": "Spearbeck",
+    "weg": "Jägersteg",
+    "art": "W",
+    "winkel": 135.73
+   }
+  ],
+  "form": "A",
+  "karte": "blackgate",
+  "vorlage": "Eigenes Blatt",
+  "anker": [
+   [
+    "1",
+    "Black Gate",
+    "Schwarzeisen am Ostwall",
+    "gate",
+    "Bestand 3/3B"
+   ],
+   [
+    "2",
+    "War Council",
+    "Fenster nach Osten",
+    "keep",
+    "Bestand 3/3B"
+   ],
+   [
+    "3",
+    "East Watch",
+    "Blick zu den Höhenfeuern",
+    "tower",
+    "Bestand 3/3B"
+   ],
+   [
+    "4",
+    "The Armouries",
+    "Ausgabe und Rücknahme",
+    "forge",
+    "Bestand 3/3B"
+   ],
+   [
+    "5",
+    "Contract Court",
+    "Vertragsgericht am Platz",
+    "hall",
+    "Bestand 3/3B"
+   ],
+   [
+    "6",
+    "Adventurers’ Guild",
+    "Die zweite Garnison",
+    "guild",
+    "Bestand 3/3B"
+   ],
+   [
+    "7",
+    "The Measure",
+    "Vorführung der Jagdhunde",
+    "arena",
+    "Bestand 3/3B"
+   ],
+   [
+    "8",
+    "Hard Hides",
+    "Nasse Häute und Salz",
+    "vats",
+    "Bestand 3/3B"
+   ],
+   [
+    "9",
+    "Last Share",
+    "Teilung der Jagdbeute",
+    "market",
+    "Bestand 3/3B"
+   ],
+   [
+    "10",
+    "Clean Hands",
+    "Versorgung der Verwundeten",
+    "ward",
+    "Bestand 3/3B"
+   ],
+   [
+    "11",
+    "Returned Coin",
+    "Zimmer über dem Zahlhaus",
+    "inn",
+    "Bestand 3/3B"
+   ],
+   [
+    "12",
+    "Quiet Square",
+    "Höfe der Versehrten",
+    "homes",
+    "Bestand 3/3B"
+   ],
+   [
+    "13",
+    "Lost Company",
+    "Namen vermisster Trupps",
+    "chapel",
+    "Bestand 3/3B"
+   ],
+   [
+    "4",
+    "Iron Bell",
+    "Stadtschmiede",
+    "bei",
+    "Schmiede"
+   ],
+   [
+    "4",
+    "Gate Leather",
+    "Ausrüstung und Feldzeug",
+    "bei",
+    "Ausrüstung"
+   ],
+   [
+    "10",
+    "White Mortar",
+    "Feldapotheke",
+    "bei",
+    "Alchemie"
+   ],
+   [
+    "9",
+    "First Weigh",
+    "Ankauf von Monsterteilen",
+    "bei",
+    "Ankauf"
+   ]
+  ]
+ },
+ "Ashbridge": {
+  "name": "Ashbridge",
+  "land": "dusk",
+  "art": "Stadt",
+  "lage": [
+   1174.0,
+   847.0
+  ],
+  "landschaft": "Ashbridge March",
+  "biom": "plain",
+  "umfeld": "Brückenzoll, Gerber und Knochenleim ernähren die Stadt.",
+  "wege": [
+   {
+    "ziel": "Waywain",
+    "weg": "Königsstraße",
+    "art": "T",
+    "winkel": -121.28
+   },
+   {
+    "ziel": "Blackgate",
+    "weg": "Königsstraße",
+    "art": "T",
+    "winkel": 33.69
+   },
+   {
+    "ziel": "Redhurdle",
+    "weg": "Eisenweg",
+    "art": "T",
+    "winkel": 165.5
+   },
+   {
+    "ziel": "Dyewick",
+    "weg": "Färberweg",
+    "art": "T",
+    "winkel": 117.26
+   },
+   {
+    "ziel": "Mossback Warrens",
+    "weg": "Alter Steinbruchpfad",
+    "art": "W",
+    "winkel": 0.0
+   },
+   {
+    "ziel": "Howling Cleft",
+    "weg": "Hirtensteig",
+    "art": "W",
+    "winkel": -45.0
+   }
+  ],
+  "form": "A",
+  "karte": "stadt_bild",
+  "vorlage": "Eigenes Blatt",
+  "anker": [
+   [
+    "1",
+    "Ash Bridge",
+    "Steinbogen & schwarzer Balken",
+    "beam",
+    "Bestand 3/3B"
+   ],
+   [
+    "2",
+    "Crown Toll",
+    "Kronzoll am Brückenkopf",
+    "toll",
+    "Bestand 3/3B"
+   ],
+   [
+    "3",
+    "Adventurers’ Guild",
+    "Halle & Buch von Mossback",
+    "guild",
+    "Bestand 3/3B"
+   ],
+   [
+    "4",
+    "Bell Market",
+    "Brot, Vieh & Mittagsglocke",
+    "market",
+    "Bestand 3/3B"
+   ],
+   [
+    "5",
+    "Copper Kettle",
+    "Schankraum & warme Betten",
+    "inn",
+    "Bestand 3/3B"
+   ],
+   [
+    "6",
+    "Nine Names",
+    "Gedenkhain am Wachthof",
+    "chapel",
+    "Bestand 3/3B"
+   ],
+   [
+    "7",
+    "White Ward",
+    "Siechenhaus & Kräuterhof",
+    "ward",
+    "Bestand 3/3B"
+   ],
+   [
+    "8",
+    "Horn Exchange",
+    "Ankauf von Jagdgut",
+    "hall",
+    "Bestand 3/3B"
+   ],
+   [
+    "9",
+    "Flint & Bell",
+    "Schmiedehof am Osttor",
+    "forge",
+    "Bestand 3/3B"
+   ],
+   [
+    "10",
+    "Hide Yards",
+    "Gerberhöfe am Unterwasser",
+    "vats",
+    "Bestand 3/3B"
+   ],
+   [
+    "11",
+    "Bone Pots",
+    "Leimsiederei & Trockenhöfe",
+    "kiln",
+    "Bestand 3/3B"
+   ],
+   [
+    "12",
+    "Spindle Court",
+    "Waschhaus & Mietstuben",
+    "homes",
+    "Bestand 3/3B"
+   ],
+   [
+    "13",
+    "Last Lamp",
+    "Herberge vor dem Abmarsch",
+    "inn",
+    "Bestand 3/3B"
+   ],
+   [
+    "14",
+    "The High Keep",
+    "Garnison & Feuerwache",
+    "keep",
+    "Bestand 3/3B"
+   ],
+   [
+    "16",
+    "Rush Stairs",
+    "Steg unter den Weiden",
+    "jetty",
+    "Bestand 3/3B"
+   ],
+   [
+    "4",
+    "Bread Cross",
+    "Brot und Reisebedarf",
+    "bei",
+    "Markt"
+   ],
+   [
+    "7",
+    "Blue Bottle",
+    "Alchemie und Wickel",
+    "bei",
+    "Alchemie"
+   ],
+   [
+    "8",
+    "The Dry Scale",
+    "Ankauf von Jagdgut",
+    "bei",
+    "Ankauf"
+   ],
+   [
+    "9",
+    "East Fitting",
+    "Ausrüstung und Riemen",
+    "bei",
+    "Ausrüstung"
+   ],
+   [
+    "13",
+    "False Tracks",
+    "Schule der Fährtenleser",
+    "bei",
+    "Lehre"
+   ]
+  ]
+ },
+ "Waywain": {
+  "name": "Waywain",
+  "land": "dusk",
+  "art": "Stadt",
+  "lage": [
+   1126.0,
+   768.0
+  ],
+  "landschaft": "Wain Hills",
+  "biom": "wood",
+  "umfeld": "Die Fuhrleute stauen Holz im Trockenen.",
+  "wege": [
+   {
+    "ziel": "Drovers Rest",
+    "weg": "Königsstraße",
+    "art": "T",
+    "winkel": -162.65
+   },
+   {
+    "ziel": "Ashbridge",
+    "weg": "Königsstraße",
+    "art": "T",
+    "winkel": 58.72
+   },
+   {
+    "ziel": "Gorse",
+    "weg": "Wildpfad",
+    "art": "W",
+    "winkel": -41.25
+   }
+  ],
+  "form": "H",
+  "karte": "waywain",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Axle Keep",
+    "Gespanne und Radwechsel",
+    "wheel",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Leather Loop",
+    "Rüstung und Tragriemen",
+    "hall",
+    "Ausrüstung"
+   ],
+   [
+    "3",
+    "Missing Wheel",
+    "Schankhaus der Träger",
+    "inn",
+    "Unterkunft"
+   ],
+   [
+    "4",
+    "Yoke Green",
+    "Markt für Waren der Region",
+    "market",
+    "Markt"
+   ],
+   [
+    "5",
+    "Rag & Bone",
+    "Ankauf von Jagdgut",
+    "vats",
+    "Ankauf"
+   ],
+   [
+    "6",
+    "The Spare Pin",
+    "Schmiede und Beschläge",
+    "forge",
+    "Schmiede"
+   ],
+   [
+    "7",
+    "Adventurers’ Guild",
+    "Halle der Abenteurergilde",
+    "guild",
+    "Gilde"
+   ]
+  ]
+ },
+ "Pinefold": {
+  "name": "Pinefold",
+  "land": "dusk",
+  "art": "Dorf",
+  "lage": [
+   1272.0,
+   754.0
+  ],
+  "landschaft": "Watchpine Rise",
+  "biom": "pine",
+  "umfeld": "Harz und Signalholz gehen an die Ostforts.",
+  "wege": [
+   {
+    "ziel": "Gorse",
+    "weg": "Wachkamm",
+    "art": "W",
+    "winkel": -152.04
+   },
+   {
+    "ziel": "Blue Cinder",
+    "weg": "Wachkamm",
+    "art": "W",
+    "winkel": 16.84
+   },
+   {
+    "ziel": "Cairnwall",
+    "weg": "Fortstraße",
+    "art": "W",
+    "winkel": 59.42
+   }
+  ],
+  "form": "L",
+  "karte": "pinefold",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "Blue Resin",
+    "Harzküche und Signalholz",
+    "kiln",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Coal Strap",
+    "Rüstung und Tragriemen",
+    "hall",
+    "Ausrüstung"
+   ]
+  ]
+ },
+ "Gorse": {
+  "name": "Gorse",
+  "land": "dusk",
+  "art": "Dorf",
+  "lage": [
+   1191.0,
+   711.0
+  ],
+  "landschaft": "Thornfell",
+  "biom": "pine",
+  "umfeld": "Die Jagdhäuser lassen eine Kammlinie für die Luchse frei.",
+  "wege": [
+   {
+    "ziel": "North Weir",
+    "weg": "Wachkamm",
+    "art": "W",
+    "winkel": -44.26
+   },
+   {
+    "ziel": "Pinefold",
+    "weg": "Wachkamm",
+    "art": "W",
+    "winkel": 27.96
+   },
+   {
+    "ziel": "Waywain",
+    "weg": "Wildpfad",
+    "art": "W",
+    "winkel": 138.75
+   }
+  ],
+  "form": "H",
+  "karte": "gorse",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Quiet Shoulder",
+    "Spurenkunde der Jagdhäuser",
+    "hall",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Timber Rest",
+    "Schankhaus der Träger",
+    "inn",
+    "Unterkunft"
+   ],
+   [
+    "3",
+    "Moss Basket",
+    "Salz und Trockenfleisch",
+    "homes",
+    "Versorgung"
+   ]
+  ]
+ },
+ "Sickle": {
+  "name": "Sickle",
+  "land": "dusk",
+  "art": "Dorf",
+  "lage": [
+   1094.0,
+   836.0
+  ],
+  "landschaft": "Copper Sedge",
+  "biom": "fen",
+  "umfeld": "Raseneisen und Torf werden abwechselnd gestochen.",
+  "wege": [
+   {
+    "ziel": "Redhurdle",
+    "weg": "Torfdamm",
+    "art": "W",
+    "winkel": 131.28
+   }
+  ],
+  "form": "L",
+  "karte": "sickle",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "Two Cuts",
+    "Torf und Raseneisen",
+    "hall",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Stag Scale",
+    "Ankauf von Jagdgut",
+    "vats",
+    "Ankauf"
+   ],
+   [
+    "3",
+    "Iron Basket",
+    "Salz und Trockenfleisch",
+    "homes",
+    "Versorgung"
+   ]
+  ]
+ },
+ "Redhurdle": {
+  "name": "Redhurdle",
+  "land": "dusk",
+  "art": "Stadt",
+  "lage": [
+   1058.0,
+   877.0
+  ],
+  "landschaft": "Copper Sedge",
+  "biom": "fen",
+  "umfeld": "Raseneisen und Torf werden abwechselnd gestochen.",
+  "wege": [
+   {
+    "ziel": "Lantern Ridge",
+    "weg": "Eisenweg",
+    "art": "T",
+    "winkel": -145.3
+   },
+   {
+    "ziel": "Ashbridge",
+    "weg": "Eisenweg",
+    "art": "T",
+    "winkel": -14.5
+   },
+   {
+    "ziel": "Sickle",
+    "weg": "Torfdamm",
+    "art": "W",
+    "winkel": -48.72
+   },
+   {
+    "ziel": "Hospice End",
+    "weg": "Torfdamm",
+    "art": "W",
+    "winkel": 74.58
+   }
+  ],
+  "form": "H",
+  "karte": "redhurdle",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "The Iron Bed",
+    "Sortierhof für Moorerz",
+    "forge",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Rust Penny",
+    "Ankauf von Jagdgut",
+    "vats",
+    "Ankauf"
+   ],
+   [
+    "3",
+    "The Red Pin",
+    "Schmiede und Beschläge",
+    "forge",
+    "Schmiede"
+   ],
+   [
+    "4",
+    "Peat Rows",
+    "Markt für Waren der Region",
+    "market",
+    "Markt"
+   ],
+   [
+    "5",
+    "The Resting Ram",
+    "Schankhaus der Träger",
+    "inn",
+    "Unterkunft"
+   ],
+   [
+    "6",
+    "Red Straps",
+    "Rüstung und Tragriemen",
+    "hall",
+    "Ausrüstung"
+   ],
+   [
+    "7",
+    "Sedge Still",
+    "Alchemie und Salben",
+    "ward",
+    "Alchemie"
+   ]
+  ]
+ },
+ "Dyewick": {
+  "name": "Dyewick",
+  "land": "dusk",
+  "art": "Dorf",
+  "lage": [
+   1140.0,
+   913.0
+  ],
+  "landschaft": "Madderwood",
+  "biom": "wood",
+  "umfeld": "Färber und Jagdhäuser streiten um Eichenrinde.",
+  "wege": [
+   {
+    "ziel": "Hospice End",
+    "weg": "Färberweg",
+    "art": "T",
+    "winkel": 138.67
+   },
+   {
+    "ziel": "Ashbridge",
+    "weg": "Färberweg",
+    "art": "T",
+    "winkel": -62.74
+   },
+   {
+    "ziel": "Spearbeck",
+    "weg": "Jägersteg",
+    "art": "W",
+    "winkel": 19.15
+   }
+  ],
+  "form": "L",
+  "karte": "dyewick",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "Oak Red",
+    "Gerbproben aus Eichenrinde",
+    "vats",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Iron Scale",
+    "Ankauf von Jagdgut",
+    "vats",
+    "Ankauf"
+   ],
+   [
+    "3",
+    "Stout Vial",
+    "Alchemie und Salben",
+    "ward",
+    "Alchemie"
+   ],
+   [
+    "4",
+    "Nine Basket",
+    "Salz und Trockenfleisch",
+    "homes",
+    "Versorgung"
+   ]
+  ]
+ },
+ "Hospice End": {
+  "name": "Hospice End",
+  "land": "dusk",
+  "art": "Dorf",
+  "lage": [
+   1082.0,
+   964.0
+  ],
+  "landschaft": "Hearth Bog",
+  "biom": "fen",
+  "umfeld": "Höfe mit Torfdächern bürgen füreinander.",
+  "wege": [
+   {
+    "ziel": "Sedge Gate",
+    "weg": "Färberweg",
+    "art": "T",
+    "winkel": 168.26
+   },
+   {
+    "ziel": "Dyewick",
+    "weg": "Färberweg",
+    "art": "T",
+    "winkel": -41.33
+   },
+   {
+    "ziel": "Redhurdle",
+    "weg": "Torfdamm",
+    "art": "W",
+    "winkel": -105.42
+   }
+  ],
+  "form": "H",
+  "karte": "hospice-end",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Roof of Peat",
+    "Gästehaus der Bürgen",
+    "homes",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Nine Hands",
+    "Heilkundige und Pflege",
+    "ward",
+    "Heilung"
+   ],
+   [
+    "3",
+    "Grey Basket",
+    "Salz und Trockenfleisch",
+    "homes",
+    "Versorgung"
+   ]
+  ]
+ },
+ "Spearbeck": {
+  "name": "Spearbeck",
+  "land": "dusk",
+  "art": "Stadt",
+  "lage": [
+   1212.0,
+   938.0
+  ],
+  "landschaft": "Gate Vale",
+  "biom": "plain",
+  "umfeld": "Vertragsgericht und Rüstkammern kaufen gehärtete Häute.",
+  "wege": [
+   {
+    "ziel": "Blackgate",
+    "weg": "Jägersteg",
+    "art": "W",
+    "winkel": -44.27
+   },
+   {
+    "ziel": "Dyewick",
+    "weg": "Jägersteg",
+    "art": "W",
+    "winkel": -160.85
+   },
+   {
+    "ziel": "Reedcross",
+    "weg": "Binsenweg",
+    "art": "W",
+    "winkel": 90.0
+   }
+  ],
+  "form": "P",
+  "karte": "spearbeck",
+  "vorlage": "Platzring",
+  "anker": [
+   [
+    "1",
+    "Long Rein",
+    "Remonten und Hufpflege",
+    "arena",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Hide Weight",
+    "Ankauf von Jagdgut",
+    "vats",
+    "Ankauf"
+   ],
+   [
+    "3",
+    "Adventurers’ Guild",
+    "Halle der Abenteurergilde",
+    "guild",
+    "Gilde"
+   ],
+   [
+    "4",
+    "The Stirrup",
+    "Markt für Waren der Region",
+    "market",
+    "Markt"
+   ],
+   [
+    "5",
+    "Bright Hoof",
+    "Schmiede und Beschläge",
+    "forge",
+    "Schmiede"
+   ],
+   [
+    "6",
+    "Long Leather",
+    "Rüstung und Tragriemen",
+    "hall",
+    "Ausrüstung"
+   ],
+   [
+    "7",
+    "The Open Stall",
+    "Schankhaus der Träger",
+    "inn",
+    "Unterkunft"
+   ],
+   [
+    "8",
+    "Saddle Balm",
+    "Heilkundige und Pflege",
+    "ward",
+    "Heilung"
+   ]
+  ]
+ },
+ "Cairnwall": {
+  "name": "Cairnwall",
+  "land": "dusk",
+  "art": "Stadt",
+  "lage": [
+   1337.0,
+   864.0
+  ],
+  "landschaft": "Blackstep",
+  "biom": "hill",
+  "umfeld": "Die Forts pachten ihre Steinbrüche von Hirten.",
+  "wege": [
+   {
+    "ziel": "Blackgate",
+    "weg": "Königsstraße",
+    "art": "T",
+    "winkel": 157.62
+   },
+   {
+    "ziel": "Blue Cinder",
+    "weg": "Königsstraße",
+    "art": "T",
+    "winkel": -82.79
+   },
+   {
+    "ziel": "Pinefold",
+    "weg": "Fortstraße",
+    "art": "W",
+    "winkel": -120.58
+   },
+   {
+    "ziel": "East Croft",
+    "weg": "Fortstraße",
+    "art": "W",
+    "winkel": -17.57
+   },
+   {
+    "ziel": "Lodge End",
+    "weg": "Tannweg",
+    "art": "W",
+    "winkel": 90.0
+   }
+  ],
+  "form": "H",
+  "karte": "cairnwall",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Stone Share",
+    "Pachtgericht der Steinbrüche",
+    "keep",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Adventurers’ Guild",
+    "Halle der Abenteurergilde",
+    "guild",
+    "Gilde"
+   ],
+   [
+    "3",
+    "Wall Iron",
+    "Schmiede und Beschläge",
+    "forge",
+    "Schmiede"
+   ],
+   [
+    "4",
+    "Grey Rivet",
+    "Rüstung und Tragriemen",
+    "hall",
+    "Ausrüstung"
+   ],
+   [
+    "5",
+    "The Lost Sheep",
+    "Schankhaus der Träger",
+    "inn",
+    "Unterkunft"
+   ],
+   [
+    "6",
+    "By the Pound",
+    "Ankauf von Jagdgut",
+    "vats",
+    "Ankauf"
+   ],
+   [
+    "7",
+    "The White Sling",
+    "Heilkundige und Pflege",
+    "ward",
+    "Heilung"
+   ]
+  ]
+ },
+ "East Croft": {
+  "name": "East Croft",
+  "land": "dusk",
+  "art": "Dorf",
+  "lage": [
+   1397.0,
+   845.0
+  ],
+  "landschaft": "Horn Cape",
+  "biom": "hill",
+  "umfeld": "Schaftriften und Salzgras säumen die Höhen.",
+  "wege": [
+   {
+    "ziel": "Cairnwall",
+    "weg": "Fortstraße",
+    "art": "W",
+    "winkel": 162.43
+   }
+  ],
+  "form": "L",
+  "karte": "east-croft",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "Salt Flock",
+    "Schur und Wolltausch",
+    "homes",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Rope Basket",
+    "Salz und Trockenfleisch",
+    "homes",
+    "Versorgung"
+   ]
+  ]
+ },
+ "Lodge End": {
+  "name": "Lodge End",
+  "land": "dusk",
+  "art": "Dorf",
+  "lage": [
+   1337.0,
+   928.0
+  ],
+  "landschaft": "Widow Fir",
+  "biom": "pine",
+  "umfeld": "Die Erlöse aus den Tannen gehen an Hinterbliebene.",
+  "wege": [
+   {
+    "ziel": "Cairnwall",
+    "weg": "Tannweg",
+    "art": "W",
+    "winkel": -90.0
+   },
+   {
+    "ziel": "Wicklowe",
+    "weg": "Tannweg",
+    "art": "W",
+    "winkel": 106.8
+   }
+  ],
+  "form": "H",
+  "karte": "lodge-end",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Widows’ Pine",
+    "Holzanteile der Familien",
+    "hall",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Rope Rest",
+    "Schankhaus der Träger",
+    "inn",
+    "Unterkunft"
+   ],
+   [
+    "3",
+    "Red Strap",
+    "Rüstung und Tragriemen",
+    "hall",
+    "Ausrüstung"
+   ]
+  ]
+ },
+ "Reedcross": {
+  "name": "Reedcross",
+  "land": "dusk",
+  "art": "Dorf",
+  "lage": [
+   1212.0,
+   1009.0
+  ],
+  "landschaft": "Long Fen",
+  "biom": "fen",
+  "umfeld": "Schilfflößer meiden die hellen Inseln im Moor.",
+  "wege": [
+   {
+    "ziel": "Spearbeck",
+    "weg": "Binsenweg",
+    "art": "W",
+    "winkel": -90.0
+   },
+   {
+    "ziel": "Wicklowe",
+    "weg": "Binsenweg",
+    "art": "W",
+    "winkel": 15.05
+   }
+  ],
+  "form": "L",
+  "karte": "reedcross",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "Mooring House",
+    "Treff der Hausbootfamilien",
+    "hall",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Moss Rest",
+    "Schankhaus der Träger",
+    "inn",
+    "Unterkunft"
+   ],
+   [
+    "3",
+    "Mist Basket",
+    "Salz und Trockenfleisch",
+    "homes",
+    "Versorgung"
+   ],
+   [
+    "4",
+    "Timber Scale",
+    "Ankauf von Jagdgut",
+    "vats",
+    "Ankauf"
+   ]
+  ]
+ },
+ "Wicklowe": {
+  "name": "Wicklowe",
+  "land": "dusk",
+  "art": "Dorf",
+  "lage": [
+   1305.0,
+   1034.0
+  ],
+  "landschaft": "Drowned Heel",
+  "biom": "fen",
+  "umfeld": "Eelwater-Fischer setzen Wehre nur für eine Tide.",
+  "wege": [
+   {
+    "ziel": "Lodge End",
+    "weg": "Tannweg",
+    "art": "W",
+    "winkel": -73.2
+   },
+   {
+    "ziel": "Netter",
+    "weg": "Tannweg",
+    "art": "W",
+    "winkel": 114.06
+   },
+   {
+    "ziel": "Reedcross",
+    "weg": "Binsenweg",
+    "art": "W",
+    "winkel": -164.95
+   }
+  ],
+  "form": "H",
+  "karte": "wicklowe",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Eel Clock",
+    "Gezeitenfenster der Fischer",
+    "tower",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Green Basket",
+    "Salz und Trockenfleisch",
+    "homes",
+    "Versorgung"
+   ],
+   [
+    "3",
+    "Nine Scale",
+    "Ankauf von Jagdgut",
+    "vats",
+    "Ankauf"
+   ],
+   [
+    "4",
+    "Nine Store",
+    "Lagerung und Fracht",
+    "hall",
+    "Lager"
+   ]
+  ]
+ },
+ "Netter": {
+  "name": "Netter",
+  "land": "dusk",
+  "art": "Dorf",
+  "lage": [
+   1280.0,
+   1090.0
+  ],
+  "landschaft": "Drowned Heel",
+  "biom": "fen",
+  "umfeld": "Eelwater-Fischer setzen Wehre nur für eine Tide.",
+  "wege": [
+   {
+    "ziel": "Wicklowe",
+    "weg": "Tannweg",
+    "art": "W",
+    "winkel": -65.94
+   }
+  ],
+  "form": "L",
+  "karte": "netter",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "Fathom Mesh",
+    "Netzknoten und Aalsiebe",
+    "homes",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Worn Strap",
+    "Rüstung und Tragriemen",
+    "hall",
+    "Ausrüstung"
+   ]
+  ]
+ },
+ "Cinder Throne": {
+  "name": "Cinder Throne",
+  "land": "ash",
+  "art": "Herrschaftssitz",
+  "lage": [
+   1372.0,
+   532.0
+  ],
+  "landschaft": "Open Caldera",
+  "biom": "hill",
+  "umfeld": "Der alte Kraterrand schützt die Ratsgärten vor Wind.",
+  "wege": [
+   {
+    "ziel": "Deep Grate",
+    "weg": "Gaststraße",
+    "art": "T",
+    "winkel": -137.12
+   },
+   {
+    "ziel": "Black Mirror",
+    "weg": "Gaststraße",
+    "art": "T",
+    "winkel": -35.42
+   },
+   {
+    "ziel": "Kilnvoice",
+    "weg": "Rote Treppe",
+    "art": "T",
+    "winkel": 124.8
+   },
+   {
+    "ziel": "Wheelport",
+    "weg": "Spiegelstraße",
+    "art": "T",
+    "winkel": 57.03
+   }
+  ],
+  "form": "A",
+  "karte": "cinder",
+  "vorlage": "Eigenes Blatt",
+  "anker": [
+   [
+    "1",
+    "The Cut Throne",
+    "Ratshalle im Kraterhang",
+    "throne",
+    "Bestand 3/3B"
+   ],
+   [
+    "2",
+    "Guest Stone",
+    "Eid auf warmem Stein",
+    "oath",
+    "Bestand 3/3B"
+   ],
+   [
+    "3",
+    "Wide Sky",
+    "Rastgrat der Drachen",
+    "stone",
+    "Bestand 3/3B"
+   ],
+   [
+    "4",
+    "Low Tables",
+    "Kobolde handeln im Warmen",
+    "vent",
+    "Bestand 3/3B"
+   ],
+   [
+    "5",
+    "Under Scales",
+    "Nischen für kleine Gäste",
+    "stone",
+    "Bestand 3/3B"
+   ],
+   [
+    "6",
+    "Singing Vents",
+    "Meister der heißen Luft",
+    "vent",
+    "Bestand 3/3B"
+   ],
+   [
+    "7",
+    "The Stone Molt",
+    "Kalte Häutungsplätze",
+    "stone",
+    "Bestand 3/3B"
+   ],
+   [
+    "8",
+    "Keepers’ Ledge",
+    "Hüter der Schwüre",
+    "oath",
+    "Bestand 3/3B"
+   ],
+   [
+    "9",
+    "Cinder Roost",
+    "Schwarzsegler im Hang",
+    "stone",
+    "Bestand 3/3B"
+   ],
+   [
+    "10",
+    "Cradle Stone",
+    "Gelege und Wärmepaten",
+    "vent",
+    "Bestand 3/3B"
+   ],
+   [
+    "11",
+    "Soft Metal",
+    "Glühproben der Former",
+    "vent",
+    "Bestand 3/3B"
+   ],
+   [
+    "12",
+    "The Open Lip",
+    "Freier Grund der Bittsteller",
+    "stone",
+    "Bestand 3/3B"
+   ],
+   [
+    "4",
+    "Heat Measure",
+    "Erzproben im Tausch",
+    "bei",
+    "Ankauf"
+   ],
+   [
+    "5",
+    "Warm Hollow",
+    "Ruhenischen für Gäste",
+    "bei",
+    "Unterkunft"
+   ],
+   [
+    "10",
+    "Shade Wing",
+    "Kühlung und Gelegepflege",
+    "bei",
+    "Heilung"
+   ]
+  ]
+ },
+ "Snowpot": {
+  "name": "Snowpot",
+  "land": "ash",
+  "art": "Dorf",
+  "lage": [
+   1366.0,
+   253.0
+  ],
+  "landschaft": "Cold Chimneys",
+  "biom": "snow",
+  "umfeld": "Dampf taut mitten im Schnee schmale Kohlbeete auf.",
+  "wege": [
+   {
+    "ziel": "Threadwell",
+    "weg": "Schneegarten",
+    "art": "W",
+    "winkel": 89.05
+   }
+  ],
+  "form": "L",
+  "karte": "snowpot",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "Steam Leaves",
+    "Kohlbetten auf warmem Fels",
+    "vent",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Upper Basket",
+    "Geteilte Kochplatten",
+    "vent",
+    "Versorgung"
+   ],
+   [
+    "3",
+    "Amber Rest",
+    "Gastmulden an der Glut",
+    "stone",
+    "Unterkunft"
+   ]
+  ]
+ },
+ "Second Bowl": {
+  "name": "Second Bowl",
+  "land": "ash",
+  "art": "Stadt",
+  "lage": [
+   1262.0,
+   367.0
+  ],
+  "landschaft": "Guest Heights",
+  "biom": "cliff",
+  "umfeld": "Händler hinterlegen eine Mahlzeit für unbekannte Nachfolger.",
+  "wege": [
+   {
+    "ziel": "Hissing Gate",
+    "weg": "Tafelweg",
+    "art": "T",
+    "winkel": -166.24
+   },
+   {
+    "ziel": "Open Palm",
+    "weg": "Tafelweg",
+    "art": "T",
+    "winkel": 110.41
+   },
+   {
+    "ziel": "Threadwell",
+    "weg": "Schwefelpfad",
+    "art": "W",
+    "winkel": 9.22
+   }
+  ],
+  "form": "P",
+  "karte": "second-bowl",
+  "vorlage": "Platzring",
+  "anker": [
+   [
+    "1",
+    "Next Meal",
+    "Gastschalen für Nachzügler",
+    "oath",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "The Cool Lip",
+    "Kühlung und Panzerpflege",
+    "stone",
+    "Heilung"
+   ],
+   [
+    "3",
+    "The Third Serving",
+    "Tauschterrassen",
+    "oath",
+    "Markt"
+   ],
+   [
+    "4",
+    "Wide Measure",
+    "Größenanpassung und Gurte",
+    "stone",
+    "Ausrüstung"
+   ],
+   [
+    "5",
+    "Hearth Below",
+    "Gastmulden an der Glut",
+    "stone",
+    "Unterkunft"
+   ],
+   [
+    "6",
+    "The Warm Crumb",
+    "Geteilte Kochplatten",
+    "vent",
+    "Versorgung"
+   ]
+  ]
+ },
+ "Threadwell": {
+  "name": "Threadwell",
+  "land": "ash",
+  "art": "Dorf",
+  "lage": [
+   1379.0,
+   386.0
+  ],
+  "landschaft": "Yellow Thread",
+  "biom": "lava",
+  "umfeld": "Koboldfamilien kennen für jede Dampfader eine Ruhezeit.",
+  "wege": [
+   {
+    "ziel": "Second Bowl",
+    "weg": "Schwefelpfad",
+    "art": "W",
+    "winkel": -170.78
+   },
+   {
+    "ziel": "Goat Loom",
+    "weg": "Schwefelpfad",
+    "art": "W",
+    "winkel": -22.67
+   },
+   {
+    "ziel": "Snowpot",
+    "weg": "Schneegarten",
+    "art": "W",
+    "winkel": -99.33
+   },
+   {
+    "ziel": "Deep Grate",
+    "weg": "Ofenpfad",
+    "art": "W",
+    "winkel": 123.83
+   }
+  ],
+  "form": "H",
+  "karte": "threadwell",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Sleeping Thread",
+    "Ruhezeiten der Dampfrisse",
+    "vent",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Cold Hands",
+    "Kühlung und Panzerpflege",
+    "stone",
+    "Heilung"
+   ],
+   [
+    "3",
+    "Coil Basket",
+    "Geteilte Kochplatten",
+    "vent",
+    "Versorgung"
+   ]
+  ]
+ },
+ "Goat Loom": {
+  "name": "Goat Loom",
+  "land": "ash",
+  "art": "Dorf",
+  "lage": [
+   1458.0,
+   353.0
+  ],
+  "landschaft": "Bleached Horns",
+  "biom": "lava",
+  "umfeld": "Weiße Ziegen liefern säurefestes Haar für Tragseile.",
+  "wege": [
+   {
+    "ziel": "Threadwell",
+    "weg": "Schwefelpfad",
+    "art": "W",
+    "winkel": 157.33
+   },
+   {
+    "ziel": "Ochre Quay",
+    "weg": "Schwefelpfad",
+    "art": "W",
+    "winkel": 53.86
+   }
+  ],
+  "form": "L",
+  "karte": "goat-loom",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "White Braid",
+    "Haarseile für heiße Hänge",
+    "stone",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "First Scale",
+    "Tausch von Erz und Häuten",
+    "stone",
+    "Ankauf"
+   ],
+   [
+    "3",
+    "Cinder Strap",
+    "Größenanpassung und Gurte",
+    "stone",
+    "Ausrüstung"
+   ]
+  ]
+ },
+ "Ochre Quay": {
+  "name": "Ochre Quay",
+  "land": "ash",
+  "art": "Stadt",
+  "lage": [
+   1523.0,
+   442.0
+  ],
+  "landschaft": "Ochre Shore",
+  "biom": "cliff",
+  "umfeld": "Lotsen wechseln bemalte Seezeichen nach dem Licht.",
+  "wege": [
+   {
+    "ziel": "Black Mirror",
+    "weg": "Gaststraße",
+    "art": "T",
+    "winkel": 151.31
+   },
+   {
+    "ziel": "Goat Loom",
+    "weg": "Schwefelpfad",
+    "art": "W",
+    "winkel": -126.14
+   }
+  ],
+  "form": "H",
+  "karte": "ochre-quay",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Day Pigments",
+    "Lotsen und Farbsignale",
+    "oath",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "The Signal Floor",
+    "Tauschterrassen",
+    "oath",
+    "Markt"
+   ],
+   [
+    "3",
+    "Hollows",
+    "Frachtschächte",
+    "stone",
+    "Lager"
+   ],
+   [
+    "4",
+    "Deep Pigment",
+    "Tausch von Erz und Häuten",
+    "stone",
+    "Ankauf"
+   ],
+   [
+    "5",
+    "Last Colour",
+    "Gastmulden an der Glut",
+    "stone",
+    "Unterkunft"
+   ],
+   [
+    "6",
+    "Ember Arms",
+    "Glutformer und Reparatur",
+    "vent",
+    "Schmiede"
+   ],
+   [
+    "7",
+    "Red Soles",
+    "Größenanpassung und Gurte",
+    "stone",
+    "Ausrüstung"
+   ]
+  ]
+ },
+ "Open Palm": {
+  "name": "Open Palm",
+  "land": "ash",
+  "art": "Stadt",
+  "lage": [
+   1214.0,
+   496.0
+  ],
+  "landschaft": "Oath Steps",
+  "biom": "hill",
+  "umfeld": "Die letzten flachen Terrassen gehören den Gastmärkten.",
+  "wege": [
+   {
+    "ziel": "Oath Stair",
+    "weg": "Gaststraße",
+    "art": "T",
+    "winkel": 151.33
+   },
+   {
+    "ziel": "Deep Grate",
+    "weg": "Gaststraße",
+    "art": "T",
+    "winkel": -8.91
+   },
+   {
+    "ziel": "Second Bowl",
+    "weg": "Tafelweg",
+    "art": "T",
+    "winkel": -69.59
+   },
+   {
+    "ziel": "Charpine",
+    "weg": "Tafelweg",
+    "art": "T",
+    "winkel": 91.61
+   }
+  ],
+  "form": "A",
+  "karte": "palm",
+  "vorlage": "Eigenes Blatt",
+  "anker": [
+   [
+    "1",
+    "Cold Table",
+    "Platten für fremde Sohlen",
+    "oath",
+    "Bestand 3/3B"
+   ],
+   [
+    "2",
+    "High Table",
+    "Tausch unter Flügeln",
+    "stone",
+    "Bestand 3/3B"
+   ],
+   [
+    "3",
+    "Glass Table",
+    "Hitzeleser und Glasformer",
+    "vent",
+    "Bestand 3/3B"
+   ],
+   [
+    "4",
+    "Low Table",
+    "Maße für kleine Körper",
+    "stone",
+    "Bestand 3/3B"
+   ],
+   [
+    "5",
+    "Last Supper",
+    "Kochstein auf Wanderschaft",
+    "vent",
+    "Bestand 3/3B"
+   ],
+   [
+    "6",
+    "Mixed Hearth",
+    "Wärme gegen Geschichten",
+    "vent",
+    "Bestand 3/3B"
+   ],
+   [
+    "7",
+    "The Unclaimed",
+    "Freie Terrasse im Winter",
+    "stone",
+    "Bestand 3/3B"
+   ],
+   [
+    "1",
+    "Cool Sole",
+    "Anpassung von Wärmesohlen",
+    "bei",
+    "Ausrüstung"
+   ],
+   [
+    "4",
+    "Fingerweight",
+    "Tausch von Glasklein",
+    "bei",
+    "Ankauf"
+   ],
+   [
+    "6",
+    "Last Coal",
+    "Wärmenischen über der Glut",
+    "bei",
+    "Unterkunft"
+   ]
+  ]
+ },
+ "Deep Grate": {
+  "name": "Deep Grate",
+  "land": "ash",
+  "art": "Dorf",
+  "lage": [
+   1316.0,
+   480.0
+  ],
+  "landschaft": "High Slag",
+  "biom": "lava",
+  "umfeld": "Übereinanderliegende Ofenschächte haben eigene Erben.",
+  "wege": [
+   {
+    "ziel": "Open Palm",
+    "weg": "Gaststraße",
+    "art": "T",
+    "winkel": 171.09
+   },
+   {
+    "ziel": "Cinder Throne",
+    "weg": "Gaststraße",
+    "art": "T",
+    "winkel": 42.88
+   },
+   {
+    "ziel": "Threadwell",
+    "weg": "Ofenpfad",
+    "art": "W",
+    "winkel": -56.17
+   }
+  ],
+  "form": "L",
+  "karte": "deep-grate",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "Lower Breath",
+    "Geteilte Ofenschächte",
+    "vent",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Red Anvil",
+    "Glutformer und Reparatur",
+    "vent",
+    "Schmiede"
+   ],
+   [
+    "3",
+    "Split Basket",
+    "Geteilte Kochplatten",
+    "vent",
+    "Versorgung"
+   ]
+  ]
+ },
+ "Black Mirror": {
+  "name": "Black Mirror",
+  "land": "ash",
+  "art": "Stadt",
+  "lage": [
+   1417.0,
+   500.0
+  ],
+  "landschaft": "Open Caldera",
+  "biom": "hill",
+  "umfeld": "Der alte Kraterrand schützt die Ratsgärten vor Wind.",
+  "wege": [
+   {
+    "ziel": "Cinder Throne",
+    "weg": "Gaststraße",
+    "art": "T",
+    "winkel": 144.58
+   },
+   {
+    "ziel": "Ochre Quay",
+    "weg": "Gaststraße",
+    "art": "T",
+    "winkel": -28.69
+   }
+  ],
+  "form": "P",
+  "karte": "black-mirror",
+  "vorlage": "Platzring",
+  "anker": [
+   [
+    "1",
+    "Night Polish",
+    "Spiegelschliff der Glasformer",
+    "jewel",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "The Crooked Flame",
+    "Glutformer und Reparatur",
+    "vent",
+    "Schmiede"
+   ],
+   [
+    "3",
+    "Twin Faces",
+    "Glas und Hitzekunst",
+    "jewel",
+    "Magie"
+   ],
+   [
+    "4",
+    "The Dark Ring",
+    "Tauschterrassen",
+    "oath",
+    "Markt"
+   ],
+   [
+    "5",
+    "Starlit Dust",
+    "Tausch von Erz und Häuten",
+    "stone",
+    "Ankauf"
+   ],
+   [
+    "6",
+    "Noon Shadow",
+    "Gastmulden an der Glut",
+    "stone",
+    "Unterkunft"
+   ],
+   [
+    "7",
+    "Warm Breath",
+    "Schule der Luftströme",
+    "oath",
+    "Lehre"
+   ]
+  ]
+ },
+ "Wheelport": {
+  "name": "Wheelport",
+  "land": "ash",
+  "art": "Stadt",
+  "lage": [
+   1514.0,
+   602.0
+  ],
+  "landschaft": "Shard Coast",
+  "biom": "cliff",
+  "umfeld": "Das Wasser treibt Schleifräder direkt über den Klippen.",
+  "wege": [
+   {
+    "ziel": "Cinder Throne",
+    "weg": "Spiegelstraße",
+    "art": "T",
+    "winkel": 177.56
+   },
+   {
+    "ziel": "Copperhaven",
+    "weg": "Glasweg",
+    "art": "W",
+    "winkel": 107.02
+   }
+  ],
+  "form": "L",
+  "karte": "wheelport",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "The Rim Wheel",
+    "Schleifrad der Klippen",
+    "wheel",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "The Long Wrap",
+    "Größenanpassung und Gurte",
+    "stone",
+    "Ausrüstung"
+   ],
+   [
+    "3",
+    "Glass Weight",
+    "Tausch von Erz und Häuten",
+    "stone",
+    "Ankauf"
+   ],
+   [
+    "4",
+    "Wheel Hollows",
+    "Frachtschächte",
+    "stone",
+    "Lager"
+   ],
+   [
+    "5",
+    "Turning Floor",
+    "Tauschterrassen",
+    "oath",
+    "Markt"
+   ],
+   [
+    "6",
+    "The Red Circle",
+    "Glutformer und Reparatur",
+    "vent",
+    "Schmiede"
+   ],
+   [
+    "7",
+    "Wind Shelf",
+    "Gastmulden an der Glut",
+    "stone",
+    "Unterkunft"
+   ]
+  ]
+ },
+ "Charpine": {
+  "name": "Charpine",
+  "land": "ash",
+  "art": "Dorf",
+  "lage": [
+   1211.0,
+   603.0
+  ],
+  "landschaft": "Grey Head",
+  "biom": "pine",
+  "umfeld": "Köhler teilen den Tannenwald mit den Brunnenhütern.",
+  "wege": [
+   {
+    "ziel": "Open Palm",
+    "weg": "Tafelweg",
+    "art": "T",
+    "winkel": -88.39
+   },
+   {
+    "ziel": "North Weir",
+    "weg": "Tafelweg",
+    "art": "T",
+    "winkel": 74.81
+   },
+   {
+    "ziel": "Kilnvoice",
+    "weg": "Kohlentrieb",
+    "art": "W",
+    "winkel": 6.04
+   }
+  ],
+  "form": "H",
+  "karte": "charpine",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Ash Cedar",
+    "Kohlenmaß der Brunnenhüter",
+    "stone",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Low Scale",
+    "Tausch von Erz und Häuten",
+    "stone",
+    "Ankauf"
+   ],
+   [
+    "3",
+    "Low Basket",
+    "Geteilte Kochplatten",
+    "vent",
+    "Versorgung"
+   ]
+  ]
+ },
+ "Kilnvoice": {
+  "name": "Kilnvoice",
+  "land": "ash",
+  "art": "Dorf",
+  "lage": [
+   1315.0,
+   614.0
+  ],
+  "landschaft": "Clay Choir",
+  "biom": "heath",
+  "umfeld": "Schreiber brennen Eide in Lehm.",
+  "wege": [
+   {
+    "ziel": "Cinder Throne",
+    "weg": "Rote Treppe",
+    "art": "T",
+    "winkel": -55.2
+   },
+   {
+    "ziel": "Red Landing",
+    "weg": "Rote Treppe",
+    "art": "T",
+    "winkel": 17.94
+   },
+   {
+    "ziel": "Charpine",
+    "weg": "Kohlentrieb",
+    "art": "W",
+    "winkel": -173.96
+   }
+  ],
+  "form": "P",
+  "karte": "kilnvoice",
+  "vorlage": "Platzring",
+  "anker": [
+   [
+    "1",
+    "Spoken Clay",
+    "Tonarchiv der Eidschreiber",
+    "oath",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Cinder Hands",
+    "Kühlung und Panzerpflege",
+    "stone",
+    "Heilung"
+   ],
+   [
+    "3",
+    "Deep Rest",
+    "Gastmulden an der Glut",
+    "stone",
+    "Unterkunft"
+   ]
+  ]
+ },
+ "Red Landing": {
+  "name": "Red Landing",
+  "land": "ash",
+  "art": "Stadt",
+  "lage": [
+   1420.0,
+   648.0
+  ],
+  "landschaft": "Emberback",
+  "biom": "lava",
+  "umfeld": "Sinter bildet Stufen über alten Schürfrechten.",
+  "wege": [
+   {
+    "ziel": "Kilnvoice",
+    "weg": "Rote Treppe",
+    "art": "T",
+    "winkel": -162.06
+   },
+   {
+    "ziel": "Stairfoot",
+    "weg": "Rote Treppe",
+    "art": "T",
+    "winkel": 52.99
+   }
+  ],
+  "form": "H",
+  "karte": "red-landing",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "The Red Shelf",
+    "Schürfproben und Glasmessung",
+    "vent",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "The Bright Tooth",
+    "Glutformer und Reparatur",
+    "vent",
+    "Schmiede"
+   ],
+   [
+    "3",
+    "Hot Leather",
+    "Größenanpassung und Gurte",
+    "stone",
+    "Ausrüstung"
+   ],
+   [
+    "4",
+    "Red Dust",
+    "Tausch von Erz und Häuten",
+    "stone",
+    "Ankauf"
+   ],
+   [
+    "5",
+    "The Sloping Bed",
+    "Gastmulden an der Glut",
+    "stone",
+    "Unterkunft"
+   ],
+   [
+    "6",
+    "Copper Steps",
+    "Tauschterrassen",
+    "oath",
+    "Markt"
+   ]
+  ]
+ },
+ "Stairfoot": {
+  "name": "Stairfoot",
+  "land": "ash",
+  "art": "Dorf",
+  "lage": [
+   1469.0,
+   713.0
+  ],
+  "landschaft": "Emberback",
+  "biom": "lava",
+  "umfeld": "Sinter bildet Stufen über alten Schürfrechten.",
+  "wege": [
+   {
+    "ziel": "Red Landing",
+    "weg": "Rote Treppe",
+    "art": "T",
+    "winkel": -127.01
+   },
+   {
+    "ziel": "Netcross",
+    "weg": "Rote Treppe",
+    "art": "T",
+    "winkel": 75.3
+   },
+   {
+    "ziel": "Blue Cinder",
+    "weg": "Kupferweg",
+    "art": "T",
+    "winkel": 166.1
+   },
+   {
+    "ziel": "Copperhaven",
+    "weg": "Kupferweg",
+    "art": "T",
+    "winkel": 1.4
+   }
+  ],
+  "form": "L",
+  "karte": "stairfoot",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "Step Carriers",
+    "Lastentausch am Aufstieg",
+    "stone",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Low Strap",
+    "Größenanpassung und Gurte",
+    "stone",
+    "Ausrüstung"
+   ],
+   [
+    "3",
+    "Orange Rest",
+    "Gastmulden an der Glut",
+    "stone",
+    "Unterkunft"
+   ]
+  ]
+ },
+ "Copperhaven": {
+  "name": "Copperhaven",
+  "land": "ash",
+  "art": "Stadt",
+  "lage": [
+   1551.0,
+   715.0
+  ],
+  "landschaft": "Copper Strand",
+  "biom": "sand",
+  "umfeld": "Kupferrote Tücher trocknen im Seewind.",
+  "wege": [
+   {
+    "ziel": "Stairfoot",
+    "weg": "Kupferweg",
+    "art": "T",
+    "winkel": -178.6
+   },
+   {
+    "ziel": "Wheelport",
+    "weg": "Glasweg",
+    "art": "W",
+    "winkel": -129.09
+   },
+   {
+    "ziel": "Netcross",
+    "weg": "Glasweg",
+    "art": "W",
+    "winkel": 138.21
+   }
+  ],
+  "form": "P",
+  "karte": "copperhaven",
+  "vorlage": "Platzring",
+  "anker": [
+   [
+    "1",
+    "Copper Racks",
+    "Farbproben im Wind",
+    "stone",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Flutter Court",
+    "Tauschterrassen",
+    "oath",
+    "Markt"
+   ],
+   [
+    "3",
+    "The Warm Seam",
+    "Größenanpassung und Gurte",
+    "stone",
+    "Ausrüstung"
+   ],
+   [
+    "4",
+    "Folded Wings",
+    "Gastmulden an der Glut",
+    "stone",
+    "Unterkunft"
+   ],
+   [
+    "5",
+    "Pale Scraps",
+    "Tausch von Erz und Häuten",
+    "stone",
+    "Ankauf"
+   ],
+   [
+    "6",
+    "Fourth Heat",
+    "Glutformer und Reparatur",
+    "vent",
+    "Schmiede"
+   ],
+   [
+    "7",
+    "Under the Red",
+    "Frachtschächte",
+    "stone",
+    "Lager"
+   ]
+  ]
+ },
+ "Netcross": {
+  "name": "Netcross",
+  "land": "ash",
+  "art": "Dorf",
+  "lage": [
+   1485.0,
+   774.0
+  ],
+  "landschaft": "Cinder Hook",
+  "biom": "hill",
+  "umfeld": "Auf dem windigen Haken tauschen Küstenleute Netze gegen Filz.",
+  "wege": [
+   {
+    "ziel": "Stairfoot",
+    "weg": "Rote Treppe",
+    "art": "T",
+    "winkel": -104.7
+   },
+   {
+    "ziel": "Copperhaven",
+    "weg": "Glasweg",
+    "art": "W",
+    "winkel": -41.79
+   }
+  ],
+  "form": "H",
+  "karte": "netcross",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Windward Knots",
+    "Taunetze für Felsrücken",
+    "stone",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Coil Scale",
+    "Tausch von Erz und Häuten",
+    "stone",
+    "Ankauf"
+   ],
+   [
+    "3",
+    "Flint Basket",
+    "Geteilte Kochplatten",
+    "vent",
+    "Versorgung"
+   ]
+  ]
+ },
+ "Thornheart": {
+  "name": "Thornheart",
+  "land": "fang",
+  "art": "Herrschaftssitz",
+  "lage": [
+   315.0,
+   620.0
+  ],
+  "landschaft": "Thorn Crown",
+  "biom": "wood",
+  "umfeld": "Die Haushalte des Hochgrunds tragen abwechselnd die Kosten fremder Gäste.",
+  "wege": [
+   {
+    "ziel": "Suncourt",
+    "weg": "Rindenstraße",
+    "art": "T",
+    "winkel": -6.58
+   },
+   {
+    "ziel": "Peltwater",
+    "weg": "Salzpfad",
+    "art": "T",
+    "winkel": 139.82
+   },
+   {
+    "ziel": "Palm Sign",
+    "weg": "Regenpfad",
+    "art": "W",
+    "winkel": -125.63
+   }
+  ],
+  "form": "A",
+  "karte": "thornheart",
+  "vorlage": "Eigenes Blatt",
+  "anker": [
+   [
+    "1",
+    "Thorn Crown",
+    "Verflochtene Ratssitze",
+    "crown",
+    "Bestand 3/3B"
+   ],
+   [
+    "2",
+    "Empty Bowl",
+    "Der versorgte leere Platz",
+    "tree",
+    "Bestand 3/3B"
+   ],
+   [
+    "3",
+    "Wind Ear",
+    "Ankunft der Geistboten",
+    "tree",
+    "Bestand 3/3B"
+   ],
+   [
+    "4",
+    "Hollow Drums",
+    "Hören durch Rinde",
+    "pod",
+    "Bestand 3/3B"
+   ],
+   [
+    "5",
+    "Moss Tongue",
+    "Wortführer der Uferlinien",
+    "tree",
+    "Bestand 3/3B"
+   ],
+   [
+    "6",
+    "Night Larder",
+    "Futter bei Mondaufgang",
+    "root",
+    "Bestand 3/3B"
+   ],
+   [
+    "7",
+    "Sun Bower",
+    "Lehre der Blattwandler",
+    "tree",
+    "Bestand 3/3B"
+   ],
+   [
+    "8",
+    "The Soft Claw",
+    "Heilnester in der Sonne",
+    "pod",
+    "Bestand 3/3B"
+   ],
+   [
+    "9",
+    "High Sleep",
+    "Gastast für Schläfer",
+    "tree",
+    "Bestand 3/3B"
+   ],
+   [
+    "10",
+    "The Last Thorn",
+    "Dorn als Friedenszeichen",
+    "root",
+    "Bestand 3/3B"
+   ],
+   [
+    "11",
+    "Long Roots",
+    "Rast der schweren Linien",
+    "pod",
+    "Bestand 3/3B"
+   ],
+   [
+    "12",
+    "Drinking Step",
+    "Ufer für viele Körper",
+    "root",
+    "Bestand 3/3B"
+   ],
+   [
+    "3",
+    "Echo Leaf",
+    "Stimmenlehre für Gäste",
+    "bei",
+    "Lehre"
+   ],
+   [
+    "6",
+    "Shared Bowl",
+    "Geteilte Nahrung",
+    "bei",
+    "Versorgung"
+   ],
+   [
+    "11",
+    "Bark Folds",
+    "Tragegurte nach Körperform",
+    "bei",
+    "Ausrüstung"
+   ]
+  ]
+ },
+ "Antler Rest": {
+  "name": "Antler Rest",
+  "land": "fang",
+  "art": "Dorf",
+  "lage": [
+   374.0,
+   376.0
+  ],
+  "landschaft": "Antler Shelf",
+  "biom": "pine",
+  "umfeld": "Die Geweihschnitzer verlesen den Winter an den Abwurfstangen.",
+  "wege": [
+   {
+    "ziel": "High Antler",
+    "weg": "Geweihsteig",
+    "art": "W",
+    "winkel": -33.05
+   },
+   {
+    "ziel": "Blue Taste",
+    "weg": "Geweihsteig",
+    "art": "W",
+    "winkel": 24.73
+   },
+   {
+    "ziel": "Barkrain",
+    "weg": "Regenpfad",
+    "art": "W",
+    "winkel": 110.11
+   }
+  ],
+  "form": "L",
+  "karte": "antler-rest",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "Velvet Ring",
+    "Lesen der Geweihjahre",
+    "root",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Moss Basket",
+    "Geteilte Ernte",
+    "pod",
+    "Versorgung"
+   ],
+   [
+    "3",
+    "Wind Rest",
+    "Gastnester und Schlafäste",
+    "tree",
+    "Unterkunft"
+   ]
+  ]
+ },
+ "Blue Taste": {
+  "name": "Blue Taste",
+  "land": "fang",
+  "art": "Stadt",
+  "lage": [
+   450.0,
+   411.0
+  ],
+  "landschaft": "Hart Stair",
+  "biom": "hill",
+  "umfeld": "Die Quellhüter laden Verwandte zum Wasserkosten ein.",
+  "wege": [
+   {
+    "ziel": "Antler Rest",
+    "weg": "Geweihsteig",
+    "art": "W",
+    "winkel": -155.27
+   },
+   {
+    "ziel": "Pine Saddle",
+    "weg": "Geweihsteig",
+    "art": "W",
+    "winkel": 107.24
+   },
+   {
+    "ziel": "Cordmarket",
+    "weg": "Quellstufen",
+    "art": "W",
+    "winkel": 108.59
+   }
+  ],
+  "form": "P",
+  "karte": "blue-taste",
+  "vorlage": "Platzring",
+  "anker": [
+   [
+    "1",
+    "Seven Tongues",
+    "Wasserprobe der Quellhüter",
+    "crown",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Still Throat",
+    "Pflegenester der Linien",
+    "tree",
+    "Heilung"
+   ],
+   [
+    "3",
+    "River Voices",
+    "Lehre der Wurzelstimmen",
+    "tree",
+    "Lehre"
+   ],
+   [
+    "4",
+    "Singing Roots",
+    "Tausch auf Trageästen",
+    "tree",
+    "Markt"
+   ],
+   [
+    "5",
+    "The Dry Bough",
+    "Gastnester und Schlafäste",
+    "tree",
+    "Unterkunft"
+   ],
+   [
+    "6",
+    "Green Tongue",
+    "Pflanzensäfte und Salben",
+    "pod",
+    "Alchemie"
+   ]
+  ]
+ },
+ "Crowlip": {
+  "name": "Crowlip",
+  "land": "fang",
+  "art": "Dorf",
+  "lage": [
+   247.0,
+   471.0
+  ],
+  "landschaft": "Rook Crags",
+  "biom": "cliff",
+  "umfeld": "Dachdecker zahlen für gewaschene Federn.",
+  "wege": [
+   {
+    "ziel": "Barkrain",
+    "weg": "Federpfad",
+    "art": "W",
+    "winkel": 11.18
+   },
+   {
+    "ziel": "Wingpost",
+    "weg": "Federpfad",
+    "art": "W",
+    "winkel": 134.22
+   }
+  ],
+  "form": "H",
+  "karte": "crowlip",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Feather Thatch",
+    "Reinigung der Dachfedern",
+    "pod",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Green Strap",
+    "Seile und Rindenzeug",
+    "pod",
+    "Ausrüstung"
+   ],
+   [
+    "3",
+    "Sun Scale",
+    "Tausch von Fellen und Harz",
+    "pod",
+    "Ankauf"
+   ]
+  ]
+ },
+ "Barkrain": {
+  "name": "Barkrain",
+  "land": "fang",
+  "art": "Dorf",
+  "lage": [
+   333.0,
+   488.0
+  ],
+  "landschaft": "Rainwood",
+  "biom": "wood",
+  "umfeld": "Regenfänger weben Umhänge aus Rindenfasern.",
+  "wege": [
+   {
+    "ziel": "Antler Rest",
+    "weg": "Regenpfad",
+    "art": "W",
+    "winkel": -69.89
+   },
+   {
+    "ziel": "Palm Sign",
+    "weg": "Regenpfad",
+    "art": "W",
+    "winkel": 130.27
+   },
+   {
+    "ziel": "Crowlip",
+    "weg": "Federpfad",
+    "art": "W",
+    "winkel": -168.82
+   }
+  ],
+  "form": "L",
+  "karte": "barkrain",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "Rain Mantles",
+    "Rindenmäntel zum Trocknen",
+    "tree",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Rain Strap",
+    "Seile und Rindenzeug",
+    "pod",
+    "Ausrüstung"
+   ],
+   [
+    "3",
+    "Dawn Basket",
+    "Geteilte Ernte",
+    "pod",
+    "Versorgung"
+   ]
+  ]
+ },
+ "Cordmarket": {
+  "name": "Cordmarket",
+  "land": "fang",
+  "art": "Stadt",
+  "lage": [
+   412.0,
+   524.0
+  ],
+  "landschaft": "Root Ladder",
+  "biom": "pine",
+  "umfeld": "Seilpfleger lassen zwischen den Wurzeln Wildwechsel frei.",
+  "wege": [
+   {
+    "ziel": "Pine Saddle",
+    "weg": "Rindenstraße",
+    "art": "T",
+    "winkel": -32.41
+   },
+   {
+    "ziel": "Suncourt",
+    "weg": "Rindenstraße",
+    "art": "T",
+    "winkel": 102.32
+   },
+   {
+    "ziel": "Blue Taste",
+    "weg": "Quellstufen",
+    "art": "W",
+    "winkel": -71.41
+   }
+  ],
+  "form": "A",
+  "karte": "cord",
+  "vorlage": "Eigenes Blatt",
+  "anker": [
+   [
+    "1",
+    "The Long Pull",
+    "Platz der Seilpfleger",
+    "tree",
+    "Bestand 3/3B"
+   ],
+   [
+    "2",
+    "Green Loom",
+    "Fasern für den Tausch",
+    "root",
+    "Bestand 3/3B"
+   ],
+   [
+    "3",
+    "Sun Coil",
+    "Körbe mit Sonnenbohnen",
+    "crown",
+    "Bestand 3/3B"
+   ],
+   [
+    "4",
+    "The Knots",
+    "Boten und Kletterlehrer",
+    "tree",
+    "Bestand 3/3B"
+   ],
+   [
+    "5",
+    "Shed Skin",
+    "Spuren der Wipfelschlangen",
+    "pod",
+    "Bestand 3/3B"
+   ],
+   [
+    "6",
+    "Soft Landing",
+    "Flechtenpolster im Windwurf",
+    "root",
+    "Bestand 3/3B"
+   ],
+   [
+    "7",
+    "Wild Gate",
+    "Offener Wildwechsel",
+    "tree",
+    "Bestand 3/3B"
+   ],
+   [
+    "8",
+    "The Hammocks",
+    "Schlafplätze über dem Pfad",
+    "pod",
+    "Bestand 3/3B"
+   ],
+   [
+    "2",
+    "Palm Grip",
+    "Gurte und Lastennetze",
+    "bei",
+    "Ausrüstung"
+   ],
+   [
+    "3",
+    "Seed Twist",
+    "Bohnen und Reisevorrat",
+    "bei",
+    "Versorgung"
+   ],
+   [
+    "6",
+    "Leaf Bind",
+    "Verbandflechten und Ruhe",
+    "bei",
+    "Heilung"
+   ]
+  ]
+ },
+ "Wingpost": {
+  "name": "Wingpost",
+  "land": "fang",
+  "art": "Dorf",
+  "lage": [
+   175.0,
+   545.0
+  ],
+  "landschaft": "Wing Coast",
+  "biom": "cliff",
+  "umfeld": "Der Klippenrat lässt Brutwände unberührt.",
+  "wege": [
+   {
+    "ziel": "Crowlip",
+    "weg": "Federpfad",
+    "art": "W",
+    "winkel": -45.78
+   },
+   {
+    "ziel": "Palm Sign",
+    "weg": "Federpfad",
+    "art": "W",
+    "winkel": 8.79
+   }
+  ],
+  "form": "L",
+  "karte": "wingpost",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "First Flight",
+    "Freie Äste für Jungflieger",
+    "pod",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Night Rest",
+    "Gastnester und Schlafäste",
+    "tree",
+    "Unterkunft"
+   ]
+  ]
+ },
+ "Palm Sign": {
+  "name": "Palm Sign",
+  "land": "fang",
+  "art": "Dorf",
+  "lage": [
+   272.0,
+   560.0
+  ],
+  "landschaft": "Still Chase",
+  "biom": "wood",
+  "umfeld": "In der Dämmerung wird nur mit Händen gesprochen.",
+  "wege": [
+   {
+    "ziel": "Barkrain",
+    "weg": "Regenpfad",
+    "art": "W",
+    "winkel": -49.73
+   },
+   {
+    "ziel": "Thornheart",
+    "weg": "Regenpfad",
+    "art": "W",
+    "winkel": 54.37
+   },
+   {
+    "ziel": "Wingpost",
+    "weg": "Federpfad",
+    "art": "W",
+    "winkel": -171.21
+   }
+  ],
+  "form": "H",
+  "karte": "palm-sign",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Silent Hands",
+    "Zeichenlehrer am Dämmerast",
+    "tree",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Wind Basket",
+    "Geteilte Ernte",
+    "pod",
+    "Versorgung"
+   ],
+   [
+    "3",
+    "Dawn Hands",
+    "Pflegenester der Linien",
+    "tree",
+    "Heilung"
+   ]
+  ]
+ },
+ "Suncourt": {
+  "name": "Suncourt",
+  "land": "fang",
+  "art": "Stadt",
+  "lage": [
+   393.0,
+   611.0
+  ],
+  "landschaft": "Sunbreak",
+  "biom": "plain",
+  "umfeld": "Auf Windwurfflächen gedeihen gelbe Bohnen und Kräuter.",
+  "wege": [
+   {
+    "ziel": "Cordmarket",
+    "weg": "Rindenstraße",
+    "art": "T",
+    "winkel": -77.68
+   },
+   {
+    "ziel": "Thornheart",
+    "weg": "Rindenstraße",
+    "art": "T",
+    "winkel": 173.42
+   },
+   {
+    "ziel": "White Bark",
+    "weg": "Fellweg",
+    "art": "T",
+    "winkel": 34.16
+   },
+   {
+    "ziel": "Little Reed",
+    "weg": "Fellweg",
+    "art": "T",
+    "winkel": 112.69
+   }
+  ],
+  "form": "P",
+  "karte": "suncourt",
+  "vorlage": "Platzring",
+  "anker": [
+   [
+    "1",
+    "Day Basket",
+    "Keimkammer der Sonnenbohnen",
+    "crown",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Warm Canopy",
+    "Tausch auf Trageästen",
+    "tree",
+    "Markt"
+   ],
+   [
+    "3",
+    "First Bean",
+    "Geteilte Ernte",
+    "pod",
+    "Versorgung"
+   ],
+   [
+    "4",
+    "Light Claw",
+    "Pflegenester der Linien",
+    "tree",
+    "Heilung"
+   ],
+   [
+    "5",
+    "Leaning Nest",
+    "Gastnester und Schlafäste",
+    "tree",
+    "Unterkunft"
+   ],
+   [
+    "6",
+    "The Seed Milk",
+    "Pflanzensäfte und Salben",
+    "pod",
+    "Alchemie"
+   ],
+   [
+    "7",
+    "Half Shadow",
+    "Lehre der Wurzelstimmen",
+    "tree",
+    "Lehre"
+   ]
+  ]
+ },
+ "Peltwater": {
+  "name": "Peltwater",
+  "land": "fang",
+  "art": "Stadt",
+  "lage": [
+   248.0,
+   691.0
+  ],
+  "landschaft": "Pelt Sound",
+  "biom": "pine",
+  "umfeld": "Salzer und Gerber handeln nur bei ablandigem Wind.",
+  "wege": [
+   {
+    "ziel": "Honeyshare",
+    "weg": "Fellweg",
+    "art": "T",
+    "winkel": 86.28
+   },
+   {
+    "ziel": "Thornheart",
+    "weg": "Salzpfad",
+    "art": "T",
+    "winkel": -56.31
+   }
+  ],
+  "form": "L",
+  "karte": "peltwater",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "Offshore Wind",
+    "Salzer und Hautspanner",
+    "tree",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Bitter Wind",
+    "Tausch auf Trageästen",
+    "tree",
+    "Markt"
+   ],
+   [
+    "3",
+    "Salted Hide",
+    "Tausch von Fellen und Harz",
+    "pod",
+    "Ankauf"
+   ],
+   [
+    "4",
+    "The Close Wrap",
+    "Seile und Rindenzeug",
+    "pod",
+    "Ausrüstung"
+   ],
+   [
+    "5",
+    "The High Bins",
+    "Trockenkörbe im Geäst",
+    "pod",
+    "Lager"
+   ],
+   [
+    "6",
+    "Tide Nest",
+    "Gastnester und Schlafäste",
+    "tree",
+    "Unterkunft"
+   ],
+   [
+    "7",
+    "Soft Belly",
+    "Pflegenester der Linien",
+    "tree",
+    "Heilung"
+   ]
+  ]
+ },
+ "Little Reed": {
+  "name": "Little Reed",
+  "land": "fang",
+  "art": "Dorf",
+  "lage": [
+   343.0,
+   708.0
+  ],
+  "landschaft": "Doe Mirror",
+  "biom": "fen",
+  "umfeld": "Die Spiegelbucht ist eine Kinderstube für Fische.",
+  "wege": [
+   {
+    "ziel": "Suncourt",
+    "weg": "Fellweg",
+    "art": "T",
+    "winkel": -57.26
+   },
+   {
+    "ziel": "Honeyshare",
+    "weg": "Fellweg",
+    "art": "T",
+    "winkel": 79.0
+   },
+   {
+    "ziel": "Pale Nursery",
+    "weg": "Hainweg",
+    "art": "W",
+    "winkel": 17.45
+   }
+  ],
+  "form": "L",
+  "karte": "little-reed",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "The High Weir",
+    "Fischpflege auf Pfählen",
+    "pod",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Night Basket",
+    "Geteilte Ernte",
+    "pod",
+    "Versorgung"
+   ],
+   [
+    "3",
+    "Long Rest",
+    "Gastnester und Schlafäste",
+    "tree",
+    "Unterkunft"
+   ]
+  ]
+ },
+ "Pale Nursery": {
+  "name": "Pale Nursery",
+  "land": "fang",
+  "art": "Dorf",
+  "lage": [
+   413.0,
+   730.0
+  ],
+  "landschaft": "Pale Boughs",
+  "biom": "wood",
+  "umfeld": "Die südlichen Linien nehmen ihre Verstorbenen als Stecklinge mit.",
+  "wege": [
+   {
+    "ziel": "Little Reed",
+    "weg": "Hainweg",
+    "art": "W",
+    "winkel": -162.55
+   },
+   {
+    "ziel": "White Bark",
+    "weg": "Hainweg",
+    "art": "W",
+    "winkel": -66.04
+   }
+  ],
+  "form": "H",
+  "karte": "pale-nursery",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "White Cuttings",
+    "Gedenken im jungen Holz",
+    "root",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Dawn Vigil",
+    "Wurzeln der Ahnen",
+    "root",
+    "Kult"
+   ],
+   [
+    "3",
+    "Reed Hands",
+    "Pflegenester der Linien",
+    "tree",
+    "Heilung"
+   ]
+  ]
+ },
+ "Honeyshare": {
+  "name": "Honeyshare",
+  "land": "fang",
+  "art": "Dorf",
+  "lage": [
+   253.0,
+   768.0
+  ],
+  "landschaft": "Cub Wood",
+  "biom": "wood",
+  "umfeld": "Honig und Nüsse werden vor dem ersten Herbststurm geteilt.",
+  "wege": [
+   {
+    "ziel": "Little Reed",
+    "weg": "Fellweg",
+    "art": "T",
+    "winkel": -13.9
+   },
+   {
+    "ziel": "Peltwater",
+    "weg": "Fellweg",
+    "art": "T",
+    "winkel": -93.72
+   },
+   {
+    "ziel": "Cradle End",
+    "weg": "Wiegensteig",
+    "art": "W",
+    "winkel": 118.97
+   }
+  ],
+  "form": "P",
+  "karte": "honeyshare",
+  "vorlage": "Platzring",
+  "anker": [
+   [
+    "1",
+    "Before Storm",
+    "Teilung der Wintervorräte",
+    "tree",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "High Basket",
+    "Geteilte Ernte",
+    "pod",
+    "Versorgung"
+   ],
+   [
+    "3",
+    "Thorn Market",
+    "Tausch auf Trageästen",
+    "tree",
+    "Markt"
+   ]
+  ]
+ },
+ "Cradle End": {
+  "name": "Cradle End",
+  "land": "fang",
+  "art": "Dorf",
+  "lage": [
+   222.0,
+   824.0
+  ],
+  "landschaft": "Sleepers Cape",
+  "biom": "cliff",
+  "umfeld": "Die Küste liefert weiches Treibholz für Wiegen.",
+  "wege": [
+   {
+    "ziel": "Honeyshare",
+    "weg": "Wiegensteig",
+    "art": "W",
+    "winkel": -61.03
+   }
+  ],
+  "form": "L",
+  "karte": "cradle-end",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "Drift Cradles",
+    "Geflochtene Wiegen",
+    "pod",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Honey Hands",
+    "Pflegenester der Linien",
+    "tree",
+    "Heilung"
+   ]
+  ]
+ },
+ "Tine": {
+  "name": "Tine",
+  "land": "nord",
+  "art": "Dorf",
+  "lage": [
+   486.0,
+   314.0
+  ],
+  "landschaft": "Antler Reach",
+  "biom": "pine",
+  "umfeld": "Die letzten Hirten vor dem Wald teilen Salz für die Herden.",
+  "wege": [
+   {
+    "ziel": "High Antler",
+    "weg": "Sommerwolle",
+    "art": "T",
+    "winkel": 164.58
+   },
+   {
+    "ziel": "Nail Bay",
+    "weg": "Sommerwolle",
+    "art": "T",
+    "winkel": -25.24
+   }
+  ],
+  "form": "L",
+  "karte": "tine",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "Salt Antlers",
+    "Salztausch der Hirten",
+    "tent",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Grey Basket",
+    "Talg und Trockenfisch",
+    "tent",
+    "Versorgung"
+   ]
+  ]
+ },
+ "Nail Bay": {
+  "name": "Nail Bay",
+  "land": "nord",
+  "art": "Dorf",
+  "lage": [
+   556.0,
+   281.0
+  ],
+  "landschaft": "Nail Head",
+  "biom": "hill",
+  "umfeld": "Schiffszimmerer ziehen Nägel aus Treibholz.",
+  "wege": [
+   {
+    "ziel": "Tine",
+    "weg": "Sommerwolle",
+    "art": "T",
+    "winkel": 154.76
+   },
+   {
+    "ziel": "High Wool",
+    "weg": "Sommerwolle",
+    "art": "T",
+    "winkel": 0.0
+   },
+   {
+    "ziel": "Sounding",
+    "weg": "Walstraße",
+    "art": "T",
+    "winkel": -39.4
+   }
+  ],
+  "form": "H",
+  "karte": "nail-bay",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Second Nail",
+    "Werkhof für Treibholz",
+    "hall",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Wolf Anvil",
+    "Schmiede und Beschläge",
+    "forge",
+    "Schmiede"
+   ],
+   [
+    "3",
+    "Last Strap",
+    "Seile und Kälteschutz",
+    "hall",
+    "Ausrüstung"
+   ]
+  ]
+ },
+ "Sounding": {
+  "name": "Sounding",
+  "land": "nord",
+  "art": "Stadt",
+  "lage": [
+   640.0,
+   212.0
+  ],
+  "landschaft": "Whale Roads",
+  "biom": "cliff",
+  "umfeld": "Die Küste bleibt am warmen Strom offen.",
+  "wege": [
+   {
+    "ziel": "Nail Bay",
+    "weg": "Walstraße",
+    "art": "T",
+    "winkel": 140.6
+   },
+   {
+    "ziel": "High Wool",
+    "weg": "Walstraße",
+    "art": "T",
+    "winkel": 76.16
+   },
+   {
+    "ziel": "Twinboats",
+    "weg": "Fjordhang",
+    "art": "W",
+    "winkel": -4.24
+   }
+  ],
+  "form": "P",
+  "karte": "sounding",
+  "vorlage": "Platzring",
+  "anker": [
+   [
+    "1",
+    "Whale Lantern",
+    "Ölhandel und Eisauskunft",
+    "tower",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Jawbone",
+    "Ankauf von Talg und Harz",
+    "vats",
+    "Ankauf"
+   ],
+   [
+    "3",
+    "Oil Dark",
+    "Lagerung und Fracht",
+    "tent",
+    "Lager"
+   ],
+   [
+    "4",
+    "The White Coil",
+    "Seile und Kälteschutz",
+    "hall",
+    "Ausrüstung"
+   ],
+   [
+    "5",
+    "Sleeping Whale",
+    "Geteilte Ofenbank",
+    "inn",
+    "Unterkunft"
+   ],
+   [
+    "6",
+    "Warm Cloth",
+    "Heilkundige und Pflege",
+    "ward",
+    "Heilung"
+   ],
+   [
+    "7",
+    "The Ice Fair",
+    "Markt für Waren der Region",
+    "market",
+    "Markt"
+   ]
+  ]
+ },
+ "High Wool": {
+  "name": "High Wool",
+  "land": "nord",
+  "art": "Dorf",
+  "lage": [
+   657.0,
+   281.0
+  ],
+  "landschaft": "Wool Skyline",
+  "biom": "snow",
+  "umfeld": "Jedes Jahr werden Leinen zwischen den Schneestangen gespannt.",
+  "wege": [
+   {
+    "ziel": "Nail Bay",
+    "weg": "Sommerwolle",
+    "art": "T",
+    "winkel": 180.0
+   },
+   {
+    "ziel": "Glass Pass",
+    "weg": "Sommerwolle",
+    "art": "T",
+    "winkel": 132.4
+   },
+   {
+    "ziel": "Sounding",
+    "weg": "Walstraße",
+    "art": "T",
+    "winkel": -103.84
+   },
+   {
+    "ziel": "Grey Hole",
+    "weg": "Walstraße",
+    "art": "T",
+    "winkel": -14.99
+   }
+  ],
+  "form": "L",
+  "karte": "high-wool",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "White Lines",
+    "Leinen der Schneeführer",
+    "tower",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Fur Rest",
+    "Geteilte Ofenbank",
+    "inn",
+    "Unterkunft"
+   ],
+   [
+    "3",
+    "Fur Basket",
+    "Talg und Trockenfisch",
+    "tent",
+    "Versorgung"
+   ]
+  ]
+ },
+ "Twinboats": {
+  "name": "Twinboats",
+  "land": "nord",
+  "art": "Dorf",
+  "lage": [
+   760.0,
+   185.0
+  ],
+  "landschaft": "Split Fjord",
+  "biom": "cliff",
+  "umfeld": "Die beiden Fjordufer tauschen Pflegekinder aus.",
+  "wege": [
+   {
+    "ziel": "Sounding",
+    "weg": "Fjordhang",
+    "art": "W",
+    "winkel": 160.79
+   },
+   {
+    "ziel": "Grey Hole",
+    "weg": "Fjordhang",
+    "art": "W",
+    "winkel": 68.84
+   },
+   {
+    "ziel": "Gutstring",
+    "weg": "Saitenpfad",
+    "art": "W",
+    "winkel": -9.0
+   }
+  ],
+  "form": "H",
+  "karte": "twinboats",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Foster Hearth",
+    "Gastfamilien beider Ufer",
+    "homes",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Dark Rest",
+    "Geteilte Ofenbank",
+    "inn",
+    "Unterkunft"
+   ],
+   [
+    "3",
+    "Ice Basket",
+    "Talg und Trockenfisch",
+    "tent",
+    "Versorgung"
+   ]
+  ]
+ },
+ "Grey Hole": {
+  "name": "Grey Hole",
+  "land": "nord",
+  "art": "Dorf",
+  "lage": [
+   784.0,
+   247.0
+  ],
+  "landschaft": "White Furnace",
+  "biom": "snow",
+  "umfeld": "Schwarzer Staub auf dem Firn verrät warme Löcher.",
+  "wege": [
+   {
+    "ziel": "High Wool",
+    "weg": "Walstraße",
+    "art": "T",
+    "winkel": 165.01
+   },
+   {
+    "ziel": "Snowbell",
+    "weg": "Walstraße",
+    "art": "T",
+    "winkel": 5.01
+   },
+   {
+    "ziel": "Twinboats",
+    "weg": "Fjordhang",
+    "art": "W",
+    "winkel": -111.16
+   }
+  ],
+  "form": "L",
+  "karte": "grey-hole",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "Coal Frost",
+    "Wärmeplatz im Firn",
+    "kiln",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Warm Hands",
+    "Heilkundige und Pflege",
+    "ward",
+    "Heilung"
+   ]
+  ]
+ },
+ "Gutstring": {
+  "name": "Gutstring",
+  "land": "nord",
+  "art": "Dorf",
+  "lage": [
+   861.0,
+   169.0
+  ],
+  "landschaft": "Harp Shore",
+  "biom": "fen",
+  "umfeld": "Sehnenmacher hören an den Eisrissen die richtige Spannung.",
+  "wege": [
+   {
+    "ziel": "Twinboats",
+    "weg": "Saitenpfad",
+    "art": "W",
+    "winkel": 171.0
+   },
+   {
+    "ziel": "Skyhook",
+    "weg": "Saitenpfad",
+    "art": "W",
+    "winkel": -22.5
+   }
+  ],
+  "form": "H",
+  "karte": "gutstring",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "The Long Pitch",
+    "Lehre der Sehnenmacher",
+    "hall",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Whale Rest",
+    "Geteilte Ofenbank",
+    "inn",
+    "Unterkunft"
+   ],
+   [
+    "3",
+    "Whale Strap",
+    "Seile und Kälteschutz",
+    "hall",
+    "Ausrüstung"
+   ]
+  ]
+ },
+ "Skyhook": {
+  "name": "Skyhook",
+  "land": "nord",
+  "art": "Dorf",
+  "lage": [
+   931.0,
+   140.0
+  ],
+  "landschaft": "Narwhal Crown",
+  "biom": "cliff",
+  "umfeld": "Fjordboote vermieten sich an Sternkundige.",
+  "wege": [
+   {
+    "ziel": "Gutstring",
+    "weg": "Saitenpfad",
+    "art": "W",
+    "winkel": 157.5
+   },
+   {
+    "ziel": "Wick Sound",
+    "weg": "Saitenpfad",
+    "art": "W",
+    "winkel": 14.62
+   }
+  ],
+  "form": "P",
+  "karte": "skyhook",
+  "vorlage": "Platzring",
+  "anker": [
+   [
+    "1",
+    "Starlight Hire",
+    "Fjordführer der Sternkundigen",
+    "tent",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Pine Rest",
+    "Geteilte Ofenbank",
+    "inn",
+    "Unterkunft"
+   ],
+   [
+    "3",
+    "Pine Store",
+    "Lagerung und Fracht",
+    "tent",
+    "Lager"
+   ]
+  ]
+ },
+ "Wick Sound": {
+  "name": "Wick Sound",
+  "land": "nord",
+  "art": "Stadt",
+  "lage": [
+   1009.0,
+   160.0
+  ],
+  "landschaft": "Candle Bight",
+  "biom": "pine",
+  "umfeld": "An einem warmen Hang wächst das kostbarste Harz der Küste.",
+  "wege": [
+   {
+    "ziel": "Skyhook",
+    "weg": "Saitenpfad",
+    "art": "W",
+    "winkel": -165.96
+   },
+   {
+    "ziel": "Fence End",
+    "weg": "Harzsteig",
+    "art": "W",
+    "winkel": 97.5
+   }
+  ],
+  "form": "A",
+  "karte": "wick",
+  "vorlage": "Eigenes Blatt",
+  "anker": [
+   [
+    "1",
+    "Snow Coat",
+    "Geteilte Ofenbank",
+    "inn",
+    "Bestand 3/3B"
+   ],
+   [
+    "2",
+    "The Wick Hall",
+    "Harz in gewickelter Wolle",
+    "hall",
+    "Bestand 3/3B"
+   ],
+   [
+    "3",
+    "Long Twilight",
+    "Wetterläufer und Läutwerk",
+    "tower",
+    "Bestand 3/3B"
+   ],
+   [
+    "4",
+    "The Dark Pans",
+    "Lichtproben in der Nacht",
+    "kiln",
+    "Bestand 3/3B"
+   ],
+   [
+    "5",
+    "Fox Row",
+    "Fenster am warmen Hang",
+    "homes",
+    "Bestand 3/3B"
+   ],
+   [
+    "6",
+    "Rope Camp",
+    "Expeditionen nach Süden",
+    "tent",
+    "Bestand 3/3B"
+   ],
+   [
+    "7",
+    "Soft Paw",
+    "Pflege der Schneefüchse",
+    "ward",
+    "Bestand 3/3B"
+   ],
+   [
+    "2",
+    "Snow Weight",
+    "Ankauf von Winterharz",
+    "bei",
+    "Ankauf"
+   ],
+   [
+    "6",
+    "Grey Rope",
+    "Kälteschutz und Seile",
+    "bei",
+    "Ausrüstung"
+   ],
+   [
+    "4",
+    "Still Snow",
+    "Alchemie mit Harzen",
+    "bei",
+    "Alchemie"
+   ]
+  ]
+ },
+ "Fence End": {
+  "name": "Fence End",
+  "land": "nord",
+  "art": "Dorf",
+  "lage": [
+   1065.0,
+   214.0
+  ],
+  "landschaft": "Milk Glacier",
+  "biom": "snow",
+  "umfeld": "Helle Schmelze trägt den Geruch von Weiden.",
+  "wege": [
+   {
+    "ziel": "Snowbell",
+    "weg": "Schneegrat",
+    "art": "W",
+    "winkel": 163.69
+   },
+   {
+    "ziel": "Wick Sound",
+    "weg": "Harzsteig",
+    "art": "W",
+    "winkel": -165.3
+   },
+   {
+    "ziel": "Windrack",
+    "weg": "Harzsteig",
+    "art": "W",
+    "winkel": 14.42
+   }
+  ],
+  "form": "L",
+  "karte": "fence-end",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "Milk Fence",
+    "Heuprobe und Herdenpflege",
+    "homes",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Still Basket",
+    "Talg und Trockenfisch",
+    "tent",
+    "Versorgung"
+   ],
+   [
+    "3",
+    "First Hands",
+    "Heilkundige und Pflege",
+    "ward",
+    "Heilung"
+   ]
+  ]
+ },
+ "Windrack": {
+  "name": "Windrack",
+  "land": "nord",
+  "art": "Dorf",
+  "lage": [
+   1165.0,
+   189.0
+  ],
+  "landschaft": "Drift Horn",
+  "biom": "cliff",
+  "umfeld": "Treibgut wird für seine Finder in den Wind gehängt.",
+  "wege": [
+   {
+    "ziel": "Fence End",
+    "weg": "Harzsteig",
+    "art": "W",
+    "winkel": 152.39
+   },
+   {
+    "ziel": "Lichen Ring",
+    "weg": "Dampfweg",
+    "art": "W",
+    "winkel": 133.21
+   }
+  ],
+  "form": "L",
+  "karte": "windrack",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "The Tall Frame",
+    "Wiederfinden von Treibgut",
+    "tower",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Whale Scale",
+    "Ankauf von Talg und Harz",
+    "vats",
+    "Ankauf"
+   ]
+  ]
+ },
+ "Lichen Ring": {
+  "name": "Lichen Ring",
+  "land": "nord",
+  "art": "Dorf",
+  "lage": [
+   1139.0,
+   251.0
+  ],
+  "landschaft": "Steam Neck",
+  "biom": "heath",
+  "umfeld": "Über warmen Quellen wachsen Flechten in Ringen.",
+  "wege": [
+   {
+    "ziel": "Windrack",
+    "weg": "Dampfweg",
+    "art": "W",
+    "winkel": -99.78
+   },
+   {
+    "ziel": "Hissing Gate",
+    "weg": "Dampfweg",
+    "art": "W",
+    "winkel": 86.19
+   }
+  ],
+  "form": "H",
+  "karte": "lichen-ring",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Woolly Rest",
+    "Flechten und Wundwickel",
+    "tent",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Pale Vial",
+    "Alchemie und Salben",
+    "ward",
+    "Alchemie"
+   ],
+   [
+    "3",
+    "Cold Basket",
+    "Talg und Trockenfisch",
+    "tent",
+    "Versorgung"
+   ]
+  ]
+ },
+ "Shear Song": {
+  "name": "Shear Song",
+  "land": "sued",
+  "art": "Dorf",
+  "lage": [
+   617.0,
+   929.0
+  ],
+  "landschaft": "Wool Gate",
+  "biom": "hill",
+  "umfeld": "Hier wechselt Wolle gegen feines Garn.",
+  "wege": [
+   {
+    "ziel": "Wool Steps",
+    "weg": "Wollmarkt",
+    "art": "T",
+    "winkel": -73.91
+   },
+   {
+    "ziel": "Shade Lot",
+    "weg": "Wollmarkt",
+    "art": "T",
+    "winkel": -27.93
+   },
+   {
+    "ziel": "White Smoke",
+    "weg": "Salzzug",
+    "art": "T",
+    "winkel": 112.25
+   },
+   {
+    "ziel": "Saltcress",
+    "weg": "Salzzug",
+    "art": "T",
+    "winkel": 13.05
+   }
+  ],
+  "form": "P",
+  "karte": "shear-song",
+  "vorlage": "Platzring",
+  "anker": [
+   [
+    "1",
+    "The First Lock",
+    "Schurplatz mit Wechselgesang",
+    "tent",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Fair Scale",
+    "Ankauf von Fasern und Salz",
+    "vats",
+    "Ankauf"
+   ],
+   [
+    "3",
+    "Salt Basket",
+    "Vorräte für den Aufbruch",
+    "tent",
+    "Versorgung"
+   ]
+  ]
+ },
+ "Shade Lot": {
+  "name": "Shade Lot",
+  "land": "sued",
+  "art": "Dorf",
+  "lage": [
+   700.0,
+   885.0
+  ],
+  "landschaft": "Hurdle Sky",
+  "biom": "plain",
+  "umfeld": "Die Pferde bekommen ihre Schattenplätze zugelost.",
+  "wege": [
+   {
+    "ziel": "Shear Song",
+    "weg": "Wollmarkt",
+    "art": "T",
+    "winkel": 152.07
+   },
+   {
+    "ziel": "Highfair",
+    "weg": "Wollmarkt",
+    "art": "T",
+    "winkel": -9.85
+   },
+   {
+    "ziel": "Saltcress",
+    "weg": "Pferdepfad",
+    "art": "W",
+    "winkel": 90.91
+   }
+  ],
+  "form": "H",
+  "karte": "shade-lot",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Noon Stakes",
+    "Losplatz für Schattenweiden",
+    "tent",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Foam Rest",
+    "Herberge der Fuhrleute",
+    "inn",
+    "Unterkunft"
+   ],
+   [
+    "3",
+    "Fleece Basket",
+    "Vorräte für den Aufbruch",
+    "tent",
+    "Versorgung"
+   ]
+  ]
+ },
+ "Highfair": {
+  "name": "Highfair",
+  "land": "sued",
+  "art": "Stadt",
+  "lage": [
+   821.0,
+   864.0
+  ],
+  "landschaft": "Fair Rise",
+  "biom": "heath",
+  "umfeld": "Der Markt steht oberhalb der Flutmarke.",
+  "wege": [
+   {
+    "ziel": "Shade Lot",
+    "weg": "Wollmarkt",
+    "art": "T",
+    "winkel": 170.15
+   },
+   {
+    "ziel": "Low Sill",
+    "weg": "Wollmarkt",
+    "art": "T",
+    "winkel": 20.85
+   },
+   {
+    "ziel": "Measure End",
+    "weg": "Speicherweg",
+    "art": "T",
+    "winkel": 66.04
+   }
+  ],
+  "form": "P",
+  "karte": "highfair",
+  "vorlage": "Platzring",
+  "anker": [
+   [
+    "1",
+    "High Hoof",
+    "Auktion der trittsicheren Tiere",
+    "arena",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Weather Flags",
+    "Markt für Waren der Region",
+    "market",
+    "Markt"
+   ],
+   [
+    "3",
+    "Grass Money",
+    "Ankauf von Fasern und Salz",
+    "vats",
+    "Ankauf"
+   ],
+   [
+    "4",
+    "The Wide Hat",
+    "Herberge der Fuhrleute",
+    "inn",
+    "Unterkunft"
+   ],
+   [
+    "5",
+    "Fine Stirrup",
+    "Regenzeug und Lastnetze",
+    "tent",
+    "Ausrüstung"
+   ],
+   [
+    "6",
+    "Thistle Hands",
+    "Heilkundige und Pflege",
+    "ward",
+    "Heilung"
+   ],
+   [
+    "7",
+    "Cloud Iron",
+    "Schmiede und Beschläge",
+    "forge",
+    "Schmiede"
+   ]
+  ]
+ },
+ "White Smoke": {
+  "name": "White Smoke",
+  "land": "sued",
+  "art": "Dorf",
+  "lage": [
+   599.0,
+   973.0
+  ],
+  "landschaft": "Lime Sails",
+  "biom": "cliff",
+  "umfeld": "Die Kalköfen brennen mit Strandgras.",
+  "wege": [
+   {
+    "ziel": "Fleeceport",
+    "weg": "Salzzug",
+    "art": "T",
+    "winkel": 75.96
+   },
+   {
+    "ziel": "Shear Song",
+    "weg": "Salzzug",
+    "art": "T",
+    "winkel": -67.75
+   }
+  ],
+  "form": "L",
+  "karte": "white-smoke",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "Grass Flames",
+    "Kalköfen für die Deiche",
+    "kiln",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Fair Strap",
+    "Regenzeug und Lastnetze",
+    "tent",
+    "Ausrüstung"
+   ],
+   [
+    "3",
+    "Dry Basket",
+    "Vorräte für den Aufbruch",
+    "tent",
+    "Versorgung"
+   ]
+  ]
+ },
+ "Saltcress": {
+  "name": "Saltcress",
+  "land": "sued",
+  "art": "Dorf",
+  "lage": [
+   699.0,
+   948.0
+  ],
+  "landschaft": "Brine Beds",
+  "biom": "fen",
+  "umfeld": "Sole fließt durch Schilffilter.",
+  "wege": [
+   {
+    "ziel": "Shear Song",
+    "weg": "Salzzug",
+    "art": "T",
+    "winkel": -166.95
+   },
+   {
+    "ziel": "Grasswake",
+    "weg": "Salzzug",
+    "art": "T",
+    "winkel": 17.35
+   },
+   {
+    "ziel": "Shade Lot",
+    "weg": "Pferdepfad",
+    "art": "W",
+    "winkel": -89.09
+   },
+   {
+    "ziel": "White Room",
+    "weg": "Sonnenpfad",
+    "art": "W",
+    "winkel": 100.57
+   }
+  ],
+  "form": "H",
+  "karte": "saltcress",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Rush Filter",
+    "Kresse und klare Sole",
+    "vats",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Sand Basket",
+    "Vorräte für den Aufbruch",
+    "tent",
+    "Versorgung"
+   ],
+   [
+    "3",
+    "Salt Vial",
+    "Alchemie und Salben",
+    "ward",
+    "Alchemie"
+   ]
+  ]
+ },
+ "Grasswake": {
+  "name": "Grasswake",
+  "land": "sued",
+  "art": "Stadt",
+  "lage": [
+   763.0,
+   968.0
+  ],
+  "landschaft": "Saltgrass Downs",
+  "biom": "plain",
+  "umfeld": "Die Herden folgen einem schmalen Band frischer Halme.",
+  "wege": [
+   {
+    "ziel": "Saltcress",
+    "weg": "Salzzug",
+    "art": "T",
+    "winkel": -162.65
+   },
+   {
+    "ziel": "Measure End",
+    "weg": "Salzzug",
+    "art": "T",
+    "winkel": -25.49
+   },
+   {
+    "ziel": "Letterhaven",
+    "weg": "Postweg",
+    "art": "T",
+    "winkel": 52.28
+   }
+  ],
+  "form": "H",
+  "karte": "grasswake",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Green Trail",
+    "Treff der Herdenführer",
+    "tent",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Long Loaf",
+    "Vorräte für den Aufbruch",
+    "tent",
+    "Versorgung"
+   ],
+   [
+    "3",
+    "Sewn Shade",
+    "Regenzeug und Lastnetze",
+    "tent",
+    "Ausrüstung"
+   ],
+   [
+    "4",
+    "Green Weight",
+    "Ankauf von Fasern und Salz",
+    "vats",
+    "Ankauf"
+   ],
+   [
+    "5",
+    "The Last Herd",
+    "Herberge der Fuhrleute",
+    "inn",
+    "Unterkunft"
+   ],
+   [
+    "6",
+    "Horse Rows",
+    "Markt für Waren der Region",
+    "market",
+    "Markt"
+   ]
+  ]
+ },
+ "Measure End": {
+  "name": "Measure End",
+  "land": "sued",
+  "art": "Stadt",
+  "lage": [
+   849.0,
+   927.0
+  ],
+  "landschaft": "Free Measures",
+  "biom": "plain",
+  "umfeld": "Die Speicher leihen einander Platz für schlechtes Korn.",
+  "wege": [
+   {
+    "ziel": "Highfair",
+    "weg": "Speicherweg",
+    "art": "T",
+    "winkel": -113.96
+   },
+   {
+    "ziel": "Twin Sills",
+    "weg": "Speicherweg",
+    "art": "T",
+    "winkel": 0.0
+   },
+   {
+    "ziel": "Grasswake",
+    "weg": "Salzzug",
+    "art": "T",
+    "winkel": 154.51
+   }
+  ],
+  "form": "P",
+  "karte": "measure-end",
+  "vorlage": "Platzring",
+  "anker": [
+   [
+    "1",
+    "Open Grain",
+    "Vorratshilfe bei Nässe",
+    "hall",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "The Empty Bin",
+    "Trockene Lagerplätze",
+    "hall",
+    "Lager"
+   ],
+   [
+    "3",
+    "Fair Share",
+    "Ankauf von Fasern und Salz",
+    "vats",
+    "Ankauf"
+   ],
+   [
+    "4",
+    "Tall Bushels",
+    "Markt für Waren der Region",
+    "market",
+    "Markt"
+   ],
+   [
+    "5",
+    "Wicker Pack",
+    "Regenzeug und Lastnetze",
+    "tent",
+    "Ausrüstung"
+   ],
+   [
+    "6",
+    "The Dry Sack",
+    "Herberge der Fuhrleute",
+    "inn",
+    "Unterkunft"
+   ]
+  ]
+ },
+ "Twin Sills": {
+  "name": "Twin Sills",
+  "land": "sued",
+  "art": "Dorf",
+  "lage": [
+   903.0,
+   927.0
+  ],
+  "landschaft": "Fork Marsh",
+  "biom": "fen",
+  "umfeld": "Zwei Dörfer öffnen abwechselnd ihre Fluttore.",
+  "wege": [
+   {
+    "ziel": "Measure End",
+    "weg": "Speicherweg",
+    "art": "T",
+    "winkel": 180.0
+   },
+   {
+    "ziel": "Shellbank",
+    "weg": "Speicherweg",
+    "art": "T",
+    "winkel": 31.5
+   },
+   {
+    "ziel": "Low Sill",
+    "weg": "Deichkrone",
+    "art": "W",
+    "winkel": -87.09
+   }
+  ],
+  "form": "H",
+  "karte": "twin-sills",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "The Paired Bells",
+    "Zeichen der Schleusenleute",
+    "tower",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Salt Store",
+    "Trockene Lagerplätze",
+    "hall",
+    "Lager"
+   ],
+   [
+    "3",
+    "Long Basket",
+    "Vorräte für den Aufbruch",
+    "tent",
+    "Versorgung"
+   ],
+   [
+    "4",
+    "Wool Rest",
+    "Herberge der Fuhrleute",
+    "inn",
+    "Unterkunft"
+   ]
+  ]
+ },
+ "Shellbank": {
+  "name": "Shellbank",
+  "land": "sued",
+  "art": "Dorf",
+  "lage": [
+   965.0,
+   965.0
+  ],
+  "landschaft": "East Fans",
+  "biom": "fen",
+  "umfeld": "Aus Muschelschalen werden Dämme.",
+  "wege": [
+   {
+    "ziel": "Twin Sills",
+    "weg": "Speicherweg",
+    "art": "T",
+    "winkel": -148.5
+   },
+   {
+    "ziel": "Sedge Gate",
+    "weg": "Speicherweg",
+    "art": "T",
+    "winkel": 20.56
+   },
+   {
+    "ziel": "Seedboat",
+    "weg": "Muschelweg",
+    "art": "W",
+    "winkel": 40.86
+   }
+  ],
+  "form": "L",
+  "karte": "shellbank",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "White Ribs",
+    "Muschelkalk und Deichpflege",
+    "kiln",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Dry Scale",
+    "Ankauf von Fasern und Salz",
+    "vats",
+    "Ankauf"
+   ],
+   [
+    "3",
+    "Shell Basket",
+    "Vorräte für den Aufbruch",
+    "tent",
+    "Versorgung"
+   ],
+   [
+    "4",
+    "Dry Hands",
+    "Heilkundige und Pflege",
+    "ward",
+    "Heilung"
+   ]
+  ]
+ },
+ "Fleeceport": {
+  "name": "Fleeceport",
+  "land": "sued",
+  "art": "Stadt",
+  "lage": [
+   618.0,
+   1049.0
+  ],
+  "landschaft": "Fleece Beach",
+  "biom": "sand",
+  "umfeld": "Wolle wird vor dem Verschiffen im Regen gespült.",
+  "wege": [
+   {
+    "ziel": "White Smoke",
+    "weg": "Salzzug",
+    "art": "T",
+    "winkel": -104.04
+   }
+  ],
+  "form": "A",
+  "karte": "fleece",
+  "vorlage": "Eigenes Blatt",
+  "anker": [
+   [
+    "1",
+    "Rain Yard",
+    "Regenwäsche der Wolle",
+    "vats",
+    "Bestand 3/3B"
+   ],
+   [
+    "2",
+    "Bale Turn",
+    "Prüfung der Ballenmarken",
+    "market",
+    "Bestand 3/3B"
+   ],
+   [
+    "3",
+    "Wind Shed",
+    "Speicher unter Segeltuch",
+    "hall",
+    "Bestand 3/3B"
+   ],
+   [
+    "4",
+    "The White Sail",
+    "Anteile an Bergungsfahrten",
+    "inn",
+    "Bestand 3/3B"
+   ],
+   [
+    "5",
+    "Land Crews",
+    "Fracht und freie Plätze",
+    "tent",
+    "Bestand 3/3B"
+   ],
+   [
+    "6",
+    "Last Wagon",
+    "Übergabe an die Küstenfahrer",
+    "toll",
+    "Bestand 3/3B"
+   ],
+   [
+    "7",
+    "Salt Roses",
+    "Kleine Verdunstungsbecken",
+    "vats",
+    "Bestand 3/3B"
+   ],
+   [
+    "8",
+    "White Flakes",
+    "Hütten der Salzleser",
+    "homes",
+    "Bestand 3/3B"
+   ],
+   [
+    "2",
+    "The Last Bale",
+    "Ankauf von Wolle und Fellen",
+    "bei",
+    "Ankauf"
+   ],
+   [
+    "5",
+    "Canvas Back",
+    "Taschen und Regenmäntel",
+    "bei",
+    "Ausrüstung"
+   ],
+   [
+    "7",
+    "Bitter Rose",
+    "Salzsalben und Tinkturen",
+    "bei",
+    "Alchemie"
+   ]
+  ]
+ },
+ "White Room": {
+  "name": "White Room",
+  "land": "sued",
+  "art": "Dorf",
+  "lage": [
+   686.0,
+   1082.0
+  ],
+  "landschaft": "White Heel",
+  "biom": "sand",
+  "umfeld": "Die Salzgärten verteilen Sonne und Wind in flachen Kammern.",
+  "wege": [
+   {
+    "ziel": "Saltcress",
+    "weg": "Sonnenpfad",
+    "art": "W",
+    "winkel": -59.3
+   },
+   {
+    "ziel": "Letterhaven",
+    "weg": "Kalkhöhen",
+    "art": "W",
+    "winkel": -19.65
+   }
+  ],
+  "form": "H",
+  "karte": "white-room",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "Sun Walls",
+    "Sole in flachen Kammern",
+    "vats",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Sea Basket",
+    "Vorräte für den Aufbruch",
+    "tent",
+    "Versorgung"
+   ],
+   [
+    "3",
+    "Dry Strap",
+    "Regenzeug und Lastnetze",
+    "tent",
+    "Ausrüstung"
+   ]
+  ]
+ },
+ "Letterhaven": {
+  "name": "Letterhaven",
+  "land": "sued",
+  "art": "Stadt",
+  "lage": [
+   804.0,
+   1021.0
+  ],
+  "landschaft": "Sandlark Cape",
+  "biom": "hill",
+  "umfeld": "Fährleute lagern Briefe in trockenen Kalkhöhlen.",
+  "wege": [
+   {
+    "ziel": "Grasswake",
+    "weg": "Postweg",
+    "art": "T",
+    "winkel": -127.72
+   },
+   {
+    "ziel": "White Room",
+    "weg": "Kalkhöhen",
+    "art": "W",
+    "winkel": 143.13
+   }
+  ],
+  "form": "H",
+  "karte": "letterhaven",
+  "vorlage": "Geteilter Hof",
+  "anker": [
+   [
+    "1",
+    "The Dry Post",
+    "Briefboten am Sandlark",
+    "toll",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "The Long Quay",
+    "Markt für Waren der Region",
+    "market",
+    "Markt"
+   ],
+   [
+    "3",
+    "Late Letter",
+    "Herberge der Fuhrleute",
+    "inn",
+    "Unterkunft"
+   ],
+   [
+    "4",
+    "Dead Seal",
+    "Trockene Lagerplätze",
+    "hall",
+    "Lager"
+   ],
+   [
+    "5",
+    "The Waxed Satchel",
+    "Regenzeug und Lastnetze",
+    "tent",
+    "Ausrüstung"
+   ],
+   [
+    "6",
+    "River Salvage",
+    "Ankauf von Fasern und Salz",
+    "vats",
+    "Ankauf"
+   ],
+   [
+    "7",
+    "Reed Hands",
+    "Heilkundige und Pflege",
+    "ward",
+    "Heilung"
+   ]
+  ]
+ },
+ "Seedboat": {
+  "name": "Seedboat",
+  "land": "sued",
+  "art": "Dorf",
+  "lage": [
+   1041.0,
+   1039.0
+  ],
+  "landschaft": "Oyster Hook",
+  "biom": "sand",
+  "umfeld": "Die Bänke werden nach der ersten Ernte wieder besät.",
+  "wege": [
+   {
+    "ziel": "Shellbank",
+    "weg": "Muschelweg",
+    "art": "W",
+    "winkel": -132.88
+   }
+  ],
+  "form": "L",
+  "karte": "seedboat",
+  "vorlage": "Längszeile",
+  "anker": [
+   [
+    "1",
+    "First Shell",
+    "Setzmuscheln für die Bänke",
+    "homes",
+    "Ortsprofil"
+   ],
+   [
+    "2",
+    "Golden Basket",
+    "Vorräte für den Aufbruch",
+    "tent",
+    "Versorgung"
+   ]
+  ]
+ }
+}

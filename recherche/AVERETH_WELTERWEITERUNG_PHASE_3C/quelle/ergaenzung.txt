@@ -1,0 +1,14 @@
+# Bestehendes Autorenblatt | Bildnummer, Dienst, Name, Beschreibung. Feste Adresse im selben Bauverband.
+Ashbridge|4m Bread Cross / Brot und Reisebedarf|7a Blue Bottle / Alchemie und Wickel|8b The Dry Scale / Ankauf von Jagdgut|9x East Fitting / Ausrüstung und Riemen|13l False Tracks / Schule der Fährtenleser
+Glassmere|3b Even Edge / Ankauf von Rohkristall|6x The Felt Strap / Schutzkleidung der Schleifer|10k Three Rings / Stäbe und Fassungen
+Alderwatch|4b Pear Weight / Ankauf von Harz und Fellen|7x Bark & Brass / Lederrüstung und Rucksäcke|3h Evening Hand / Heilkundige am Westtor
+Crownheart|5b River Scale / Ankauf für die Flößerhöfe|8a First Light / Apotheke der Heilerorden|12f Pennon Iron / Schmiede der Turnierreiter|12x Red Lining / Rüstung und Anpassung|7l Pages’ Yard / Übungshof für Knappen
+Asterhall|4k Blue Margin / Stäbe und Schreibkristalle|11a The Still Ink / Alchemie für den Feldversuch|9b Old Folio / Ankauf seltener Schriften|13f Brass Corner / Schmiede für Präzisionsarbeit|10x The Hide Leaf / Lederschutz für Reisende
+Blackgate|4f Iron Bell / Stadtschmiede|4x Gate Leather / Ausrüstung und Feldzeug|10a White Mortar / Feldapotheke|9b First Weigh / Ankauf von Monsterteilen
+Cinder Throne|4b Heat Measure / Erzproben im Tausch|5t Warm Hollow / Ruhenischen für Gäste|10h Shade Wing / Kühlung und Gelegepflege
+Thornheart|3l Echo Leaf / Stimmenlehre für Gäste|6v Shared Bowl / Geteilte Nahrung|11x Bark Folds / Tragegurte nach Körperform
+Rookfair|3x Saddle Cloth / Reiseausrüstung und Sättel|4b Winter Hide / Häute und Decken im Ankauf|5a Field Mint / Salben und Tierpflege
+Open Palm|1x Cool Sole / Anpassung von Wärmesohlen|4b Fingerweight / Tausch von Glasklein|6t Last Coal / Wärmenischen über der Glut
+Cordmarket|2x Palm Grip / Gurte und Lastennetze|3v Seed Twist / Bohnen und Reisevorrat|6h Leaf Bind / Verbandflechten und Ruhe
+Wick Sound|2b Snow Weight / Ankauf von Winterharz|6x Grey Rope / Kälteschutz und Seile|4a Still Snow / Alchemie mit Harzen
+Fleeceport|2b The Last Bale / Ankauf von Wolle und Fellen|5x Canvas Back / Taschen und Regenmäntel|7a Bitter Rose / Salzsalben und Tinkturen

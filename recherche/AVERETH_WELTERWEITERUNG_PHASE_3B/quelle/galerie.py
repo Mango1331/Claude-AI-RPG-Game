@@ -11,3 +11,4 @@ def gruppe(datei,titel,ids):
     (BASE/(datei+'.md')).write_text('\n\n'.join(pages)+'\n')
 if __name__=='__main__':
     gruppe('02_START','Die anderen Startstädte',['glassmere','alderwatch'])
+    gruppe('03_SITZE','Fünf Formen von Herrschaft',['crownheart','asterhall','blackgate','cinder','thornheart'])

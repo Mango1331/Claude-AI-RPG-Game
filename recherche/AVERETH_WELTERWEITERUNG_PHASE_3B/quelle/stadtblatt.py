@@ -68,6 +68,12 @@ def make(id,plan=False):
         a+=poly(L,('#f4e3ba' if plan else {'ash':'#ad6a48','fang':'#818040','nord':'#b8bbae','cael':'#cabe9d'}.get(k,'#cea770')),'#473820',1.5,fade(.8))
     b.layer('Hang, Flur und Baugrund',a)
     a=''
+    if k=='fang':
+        for w,L in water:
+            for j in range(3):
+                new=[L[0]]
+                for P,Q in zip(L,L[1:]):new.extend([at(P,Q,.2),at(P,Q,.8)])
+                L[:]=new+[L[-1]]
     for extra,c in [(14,'#5e4930'),(10,'#edd399'),(4,'#224659'),(0,'url(#water)')]:
         for w,L in water:a+=wire(L,c,w+extra) if w else poly(L,c,c,extra)
     for _ in range(4200):
@@ -152,9 +158,12 @@ def make(id,plan=False):
     a='';e=[];pins=''
     for i,(x,y,m,name,detail) in enumerate(marks,1):
         art=symbol(m,plan);assert art,m
-        a+=tr(x,y,art)
+        a+=tr(x,y,art,1,180 if m=='pier' and id=='crownheart' else 0)
         e.append((str(i),name,detail,kind(m)))
         pins+=badge(x+(-36 if not plan else 0),y+(10 if not plan else 0),str(i),kind(m),17)
+    if k=='ash':
+        for x,y,z in ([(475,181,1),(569,202,.49),(390,134,.61),(1072,887,.45)] if id=='cinder' else [(1183,355,.5)]):
+            a+=tr(x,y,path('M0 0Q-32 -52 -94 -41Q-63 -20 -74 -7Q-44 -16 -47 5Q-36 -1 -26 18L-3 9Q-19 33 11 50Q-12 21 6 13L37 19Q30 2 50 6Q42 -8 78 -5Q60 -30 105 -37Q42 -46 9 -3L5 -25 0 -29Z','#312130',GOLD,1)+path('M-6 2Q-22 -26 -73 -34L-25 -5 -44 -9Z M12 2L79 -31 36 -19Z','#b96334'),z,-19)
     b.layer('Charakterbauten',a)
     a=rose(102,131)
     for x,y,s in data['labels']:

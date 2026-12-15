@@ -29,6 +29,8 @@ def basalt():
         a+=path(f'M{x-14} 0v-{h}l13 6v{h}Z','#876663','#332430',1.4)+path(f'M{x-1} 6v-{h}l16 -6v{h}Z','#332b39','#211c22',1.4)
         a+=poly([(x-14,-h),(x,-h-6),(x+15,-h),(x-1,6-h)],'#bf8d6a',INK,1.6)
         a+=wire([(x+3,1),(x+3,8-h)],'#ff9147',1.5)
+    a+=path('M-14 3V-10Q-9 -18 -5 -6V7Z','#241e27','#efac61',1)
+    a+=path('M-22 -20L11 -14 5 -8 -27 -14Z','#b84e2a',GOLD,1)+path('M-26 -13V3M4 -7V5','none',INK,2)
     return a
 def kiln():
     a=oval(2,0,43,17,'url(#shade)')

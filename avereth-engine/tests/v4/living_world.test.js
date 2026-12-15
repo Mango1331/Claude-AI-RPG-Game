@@ -41,6 +41,11 @@ test('World | plate identity, scope, supported families and approved windows',()
     for(const row of atlasPlaces.values()) {
         const pin=stock.db[row.id];
         assert.deepEqual([row.name,row.type,row.up],[pin.n,pin.t,pin.up]);
+        if(row.type!=='realm') {
+            const parent=atlasPlaces.get(row.up);
+            const scoped={places:{from:{atlas:parent.id,realm:parent.realm}}};
+            assert.equal(matchAddress(scoped,{name:row.name,kind:row.kind},'from'),row,row.id);
+        }
         if(row.type==='scene') lands++;
         else if(row.type==='wild') wilds++;
         else continue;
@@ -67,6 +72,16 @@ test('World | real line contract, local places, fixed margins and no invented to
     assert.equal(t.realm,'margin.north');
     assert.equal(s3.places[t.parent].name,'Rimewall Wilds');
     assert.ok(!Object.values(apply(s3,{type:'place',name:'New Realm Town',kind:'settlement',known:'told'}).state.places).some(p=>p.name==='New Realm Town'));
+});
+test('World | the district and its eponymous landmark have distinct identities',()=>{
+    const [s,town]=report(base,'Open Palm','settlement');
+    const [x,ward]=report(s,'Cold Table','district',{parent:town.id});
+    assert.equal(ward.atlas,'town.palm.0');
+    const [y]=report(x,'Cold Table','site',{parent:ward.id});
+    const [z]=report(y,'Cold Table','site',{parent:town.id});
+    const both=Object.values(z.places).filter(p=>p.name==='Cold Table');
+    assert.deepEqual(both.map(p=>p.atlas).sort(),['town.palm.0','town.palm.at1']);
+    assert.equal(new Set(both.map(p=>p.id)).size,2);
 });
 test('World | terrain is public, risk is not. Projecting another revision never pollutes the shared plates',()=>{
     const draw=s=>projectAtlas(s,c,stock).db['dusk-02d']?.sub;

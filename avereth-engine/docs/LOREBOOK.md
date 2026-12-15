@@ -1,6 +1,6 @@
 # Welt-Lore als SillyTavern-Lorebook (v0.15)
 
-**Aktuell:** `lorebook/Avereth_World_Lore_v0.15.json` (75 Einträge, Kandidat seit Build-Basis .286). Was v0.15 ändert, steht unter [Änderungen v0.14 → v0.15](#änderungen-v014--v015-weltlore-build-basis-286). v0.14 bleibt über ihre Git-Referenz erhalten (`git show bcfd7a58:avereth-engine/lorebook/Avereth_World_Lore_v0.14.json`). Die Abschnitte bis v0.14 sind Entstehungsgeschichte.
+**Aktuell:** `lorebook/Avereth_World_Lore_v0.15.json` (75 Einträge, Atlasfassung ab .295). Was v0.15 ändert, steht unter [Änderungen v0.14 → v0.15](#änderungen-v014--v015-weltlore-build-basis-286). v0.14 bleibt über ihre Git-Referenz erhalten (`git show bcfd7a58:avereth-engine/lorebook/Avereth_World_Lore_v0.14.json`). Die Abschnitte bis v0.14 sind Entstehungsgeschichte.
 
 **Ausgangspunkt:** ChatGPTs Architekturvorschlag v0.10b (66 World-Info-Einträge und ein Handoff mit 7 Architekturfragen). Er wurde als externe Review behandelt und gegen drei Quellen geprüft:
 - den Engine-Code;
@@ -9,7 +9,7 @@
 
 **Ergebnis:** Die vorgeschlagene Aufteilung ist besser als der bisherige Stand und ist umgesetzt. Das Lorebook selbst hatte messbare Trigger-Fehler; sie sind in **v0.11** behoben (`lorebook/Avereth_World_Lore_v0.11.json`).
 
-## Atlasfassung .294
+## Atlasfassung .295
 
 Die bestehende Dateizuordnung v0.15 bleibt erhalten. Die Einträge 0, 1, 2, 29, 36 und 47–49 beschreiben die feste Welt und ihre Bewohner. Konkrete Ziele, Populationen und gebuchte Gegner stammen aus dem Spielstand und dem begrenzten Ortskontext. Die aktualisierte Datei ersetzt die bisherige Character Lore. Nur eine Fassung aktivieren.
 
@@ -17,8 +17,8 @@ Die bestehende Dateizuordnung v0.15 bleibt erhalten. Die Einträge 0, 1, 2, 29, 
 
 | Ebene | besitzt |
 |---|---|
-| **Engine** (`content/`, `src/`) | Mechanik, Zustand, Würfe, NPC-Wissen, Quests, Coin, XP. Dazu der **strukturelle Welt-Index** in `lore.json`: Orte und Realms mit ID, Name, Art und Realm-Zuordnung. Ihn braucht der Code: Startort, Reisen, Namensauflösung, Header, Validierung. |
-| **Lorebook** (Character Lore der Erzähler-Karte) | beschreibende Welt: Grundlagen, Realms, Städte, Gesellschaft, Rang-Systeme der Gilde. Dazu Generierungsgerüste für Quests, Siedlungen, NPCs, Monster, Dungeons und Klassen-Evolutionen. Es ist **Erzählerwissen**, kein NPC-Wissen. |
+| **Engine** (`content/`, `src/`) | Mechanik, Zustand, Würfe, NPC-Wissen, Quests, Coin, XP. Die Startdaten in `lore.json` und das feste Atlasverzeichnis `src/v4/geography_data.js` liefern Namen und Zuordnungen für die Ortsauflösung. Ereignisse halten fest, welche Orte in der Kampagne bekannt oder besucht sind. |
+| **Lorebook** (Character Lore der Erzähler-Karte) | beschreibende Welt: Grundlagen, Realms, Städte, Gesellschaft, Rang-Systeme der Gilde. Dazu Anregungen für Quests, örtlichen Alltag, NPCs, Monster, Dungeons und Klassen-Evolutionen. Es ist **Erzählerwissen**, kein NPC-Wissen. |
 | **Erzähler** | konkrete Prosa und lokale Erfindung innerhalb dieser Grenzen |
 
 Der Erzählervertrag und der Engine-Block gehen dem Lorebook vor. Eintrag „CORE — Canon“ sagt das in jedem Zug.

@@ -234,15 +234,15 @@ function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false, le
     if (hall?.id || hall?.error) return hall;
     const parent = n.parent === null || n.parent === undefined ? { id: s.scene.at } : resolvePlace(s, n.parent, emit, depth + 1, { c, reported, legacyMap, oldQuest });
     if (parent.error) return parent;
+    const address = c && !legacyMap && !dungeonOf(s,parent.id) && matchAddress(s,n,parent.id);
     // .190 (place book): a place he knows, under its own name or a closer one, is that place wherever the reply hangs it
     // ("the Tannery Rows behind the Ashbridge tanneries" under Ashbridge is the visited site in the realm, .188 Rogue
     // #76/#82); two of them are a question. Rooms keep their own parent (two cellars of two houses are two rooms)
-    if (c && ['site', 'settlement', 'wilderness'].includes(n.kind)) {
+    if (c && address?.type!=='service' && ['site', 'settlement', 'wilderness'].includes(n.kind)) {
         const known = resolvePlaceRef(s, { new: { name: n.name, kind: n.kind } }, { from: parent.id });
         if (known.ambiguous) return { error: `more than one known place "${String(n.name).slice(0, 60)}": ${known.ambiguous.join(', ')}; name it by its id` };
     }
     let pid = parent.id;
-    const address = c && !legacyMap && !dungeonOf(s,pid) && matchAddress(s,n,pid);
     if (address) {
         const ids = Object.values(s.places).filter(p => fixedAddress(s,p.id) === address);
         if (ids.length === 1) return {id:ids[0].id};
@@ -302,7 +302,9 @@ function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false, le
         if (room) return { id: room.id };
     }
     const same = placeIdentity(s, { new: { ...n, parent: pid } }, null, { c, reported });
-    if (same) return { id: same };
+    // Do not merge an addressed ward with its namesake service, or two
+    // identically named landmarks in different parts of the same landscape.
+    if (same && (!address || !s.places[same]?.atlas || s.places[same].atlas===address.id)) return { id: same };
     let id = `${pid.startsWith('loc.') ? pid : 'loc'}.${slug(n.name) || 'place'}`;
     for (let k = 2; s.places[id]; k++) id = `${pid.startsWith('loc.') ? pid : 'loc'}.${slug(n.name)}_${k}`;
     const p = s.places[pid];

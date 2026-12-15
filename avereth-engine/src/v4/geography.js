@@ -51,7 +51,10 @@ export function matchAddress(s,n,parent) {
         return r.kind===n.kind || n.kind==='site' || (r.type==='scene' && n.kind==='wilderness');
     });
     const local=hits.filter(r=>r.realm===s.places[parent]?.realm);
-    return only(local.length ? local : hits);
+    const scoped=local.length ? local : hits;
+    // Some wards are named after their landmark. Preserve both identities.
+    const typed=scoped.filter(r=>r.kind===n.kind);
+    return only(typed.length ? typed : scoped);
 }
 export const riskWords = [null,'low','guarded','dangerous','severe'];
 export const riskLabels = [null,'gering','erhöht','hoch','sehr hoch'];

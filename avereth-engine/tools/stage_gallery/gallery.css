@@ -52,3 +52,61 @@ h1{font:600 clamp(21px,2.1vw,39px)/1.15 AvDisplay,serif;margin:3px 0 0;text-wrap
     #avs-body{gap:4px;padding-inline:3%}
     .still span{font-size:12px;padding:3px}
 }
+.mast{height:64px}
+main{padding-top:18px}
+button{color:#ebd5ac;background:#192a30;border:1px solid var(--border);border-radius:4px;padding:7px 11px;font:inherit;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+button:not(:disabled):hover{background:#324345}
+button:focus-visible,select:focus-visible{outline:2px solid #87edcb;outline-offset:1px}
+button[aria-pressed=true]{background:#433925;border-color:#e2bf7a;color:#ffe9b8}
+#lab{color:#97edd3;border-color:#4b8676;margin-left:auto}
+.mast label:first-of-type{margin-left:0}
+.compare,.toolbar,.transport,#takes{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.toolbar{margin-left:auto}
+.compare{margin:12px 0;font-size:14px}
+.compare select{padding-block:7px}
+#screens.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#screens{--height:clamp(335px,calc(100dvh - 368px),730px)}
+#screens.split{--height:clamp(342px,29vw,610px)}
+.overline{font-size:13px;font-weight:600;letter-spacing:.045em;color:#9be0ca;margin:0 0 6px;min-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#caption{color:#dec196}
+#avs-stage{height:var(--height);margin:0 0 11px;box-shadow:0 5px 16px #02050840}
+#avs-stage [data-ac-speed]{display:none}
+#workshop{margin:16px 0 34px;border-top:1px solid #70654a;padding:15px 0}
+#workshop h2{flex:1;font:600 19px AvDisplay,serif;color:#ffda91;margin:0}
+#guide{font-size:14px;margin:6px 0 16px;color:#c5c6b7}
+#parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(181px,1fr));gap:16px}
+#parts>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px}
+#parts label{font-size:13px;color:#f5d399;grid-column:1/-1}
+#parts select{min-width:0;width:100%;padding:7px;font-size:14px}
+#parts button{font-size:13px;padding:5px}
+#parts button[aria-pressed=true]{border-color:#a1e2c6;background:#17413c;color:#beffdf}
+#parts>div:not(:has(button)) select{grid-column:1/-1}
+@media(max-width:1030px){
+  #screens.split{grid-template-columns:minmax(0,1fr);gap:0;--height:315px}
+  .compare{font-size:13px}
+}
+@media(max-width:780px){
+  .mast{height:auto;min-height:51px;gap:8px;flex-wrap:wrap;padding:6px 12px}
+  .mast button,.mast select,.compare button,.compare select{padding:5px 7px}
+  #screens{--height:clamp(320px,calc(100dvh - 360px),570px)}
+  .transport{gap:4px;justify-content:end;font-size:13px;flex-shrink:0}
+  .desk{gap:6px}
+  #workshop .desk{font-size:13px;flex-wrap:wrap}
+  #workshop button{padding:6px}
+  #parts{grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px}
+  .toolbar{margin-left:0}
+}
+
+@media(min-width:1040px){
+  .lab-open #screens{--height:clamp(332px,40dvh,580px)}
+  .lab-open #play{box-shadow:0 0 15px #f4cf7622}
+  .lab-open aside{position:sticky;top:10px}
+}
+@media(max-width:430px){
+  .mast{padding-inline:9px;gap:6px}
+  .mast div:first-child{font-size:16px;letter-spacing:1.2px}
+  .mast label{gap:2px}
+  .mast label:first-of-type{font-size:0}
+  .mast select{font-size:13px}
+}

@@ -2,11 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {poses} from '../../src/ui/stage/rig-motion.js';
 import {gestureVariants} from '../../src/ui/stage/rig-martial.js';
-import {battleScore,stageSlots} from '../../src/ui/stage/combat-timeline.js';
-import {duels} from '../../tools/stage_gallery/duels.mjs';
+import {battleScore,stageSlots,combatResult} from '../../src/ui/stage/combat-timeline.js';
+import {duel,duels} from '../../tools/stage_gallery/duels.mjs';
 import {loadProductContent} from '../helpers.js';
+import {placeActor} from '../../src/party_line.js';
+import {orderedPhase} from '../../src/combat.js';
+import {Dice} from '../../src/rng.js';
 
-const examples=duels(await loadProductContent());
+const content=await loadProductContent();
+const examples=duels(content);
 const moves=(action,variant,peak=.5)=>{
     const rogue=['cut','razor','thrust','lunge','fan','guarded','dodge'].includes(action);
     const mage=action==='hit'||action==='sidestep';
@@ -65,7 +69,7 @@ test('IV | 14 class actions, sidestep and unarmed skeleton have distinct full-bo
 });
 
 test('IV | Long Lunge plants a longer stance and straightens the arm, with or without a booked step',()=>{
-    const lunge=examples.find(e=>e.name==='Long Lunge').result;
+    const {api,record,result:lunge}=duel(content,'rogue.long_lunge');
     const thrust=moves('thrust').find(f=>f.at===.5);
     for(const variant of Object.keys(gestureVariants.lunge)){
         const samples=moves('lunge',variant);
@@ -77,11 +81,23 @@ test('IV | Long Lunge plants a longer stance and straightens the arm, with or wi
         assert.ok(Math.abs(foot(peak,true).y-187)<.01);
         assert.ok(samples.some(f=>f.at<.4 && f.y>=140 && f.x<62));
     }
-    const here={...lunge,timeline:lunge.timeline.filter(e=>e.kind!=='path')};
+    // Repeat the same legal action from ENGAGED. Build the fixture before
+    // resolution so the engine decides whether this attack includes a path.
+    const {target,skill}=record,before=api.receipt.before;
+    placeActor(before.encounter,'pc',before.encounter.line.x[target]);
+    const enc=structuredClone(before.encounter);
+    const ctx={state:before,content,enc,c:true,dice:Dice.from(before)};
+    const {records,illegal}=orderedPhase(ctx,[{kind:'attack',target,skill}]);
+    assert.equal(illegal,undefined);
+    assert.ok(!records[0].move);
+    const events=[{t:'encounter.updated',d:{encounter:enc}},
+        {t:'outcome.recorded',d:{outcome:{kind:'combat',records}}}];
+    const here=combatResult({content,revision:1,state:{...before,encounter:enc},receipt:{events,before}});
     const a=battleScore(lunge),b=battleScore(here);
     assert.equal(stageSlots(lunge.cast,a).trips.size,1);
     assert.equal(stageSlots(here.cast,b).trips.size,0);
-    assert.deepEqual(a.at(-1).hits,b[0].hits);
+    assert.deepEqual(a.at(-1).hits.map(h=>h.target),[target]);
+    assert.deepEqual(b[0].hits.map(h=>h.target),[target]);
     assert.deepEqual(a.at(-1).recipe,b[0].recipe);
     assert.equal(b.length,1);
 });

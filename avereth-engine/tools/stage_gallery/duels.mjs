@@ -15,7 +15,7 @@ const sets={
     forest:'wolf',quarry:'ogre',road:'goblin',warrens:'goblin',sanctum:'skeleton',crypt:'skeleton'
 };
 
-export function duel(content,id,{definition,weapon,action,reply,scene='warrens',hero}={}) {
+export function duel(content,id,{definition,weapon,action,reply,engaged,bystander,scene='warrens',hero}={}) {
     const cls=hero || (definition ? definition.tags.includes('Precision')?'rogue':'mage' : id.split('.')[0]);
     const g=new Game(content);
     g.input(cls);
@@ -34,15 +34,16 @@ export function duel(content,id,{definition,weapon,action,reply,scene='warrens',
     if (weapon) book([{t:'item.equipped',d:{id:'pc',slot:'weapon',item:weapon}}]);
     if (weapon==='starter_shortbow') book([{t:'item.changed',d:{id:'pc',item:'standard_arrow',qty:1}}]);
     const skill=skillOf(content,id,g.state);
-    const band=reply ? 'ENGAGED' : action ? 'MEDIUM' : skill.range?.extra_band ? 'SHORT' : skill.range?.band || 'SHORT';
+    const band=reply || engaged ? 'ENGAGED' : action ? 'MEDIUM' : skill.range?.extra_band ? 'SHORT' : skill.range?.band || 'SHORT';
     const ids=skill?.effects?.some(e=>e.kind==='area') ? ['mon.a','mon.b'] : ['mon.a'];
+    if(bystander)ids.push('mon.c');
     const anchor=sets[scene];
     for(const who of ids) {
         const profile=scaleCreature(content.anchors.get(anchor),2,'normal',content);
         book([
             {t:'entity.created',d:{entity:{id:who,kind:'creature',name:null,descriptors:[anchor],anchor,
                 species:anchor,status:'alive',location:g.state.scene.location,profile}}},
-            {t:'scene.entered',d:{id:who,band,cover:'none'}},
+            {t:'scene.entered',d:{id:who,band:who==='mon.c'?'SHORT':band,cover:'none'}},
             {t:'scene.awareness',d:{id:who,level:'aware'}}
         ]);
     }

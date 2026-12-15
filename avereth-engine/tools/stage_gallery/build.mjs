@@ -4,6 +4,7 @@ import {mkdirSync,cpSync,writeFileSync,readFileSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
+import {reference} from './reference.mjs';
 import {collect} from './collect.mjs';
 
 const [dest,newer,older,exe='esbuild']=process.argv.slice(2);
@@ -21,4 +22,5 @@ const wav=readFileSync(join(stage,'sfx.wav')).toString('base64');
 writeFileSync(join(dest,'samples.js'),'const gallery='+data+';\nconst audioBank="data:audio/wav;base64,'+wav+'";\n');
 execFileSync(exe,[join(home,'player.js'),'--bundle','--format=iife','--target=es2022','--define:import.meta.url=document.baseURI',
     '--outfile='+join(dest,'player.js'),'--minify','--charset=utf8','--legal-comments=none'],{stdio:'inherit'});
+reference(home,dest,exe);
 console.log(gallery.length+' Spielszenen');

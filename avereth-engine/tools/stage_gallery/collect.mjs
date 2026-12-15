@@ -11,7 +11,8 @@ import {tradeScene} from '../../src/ui/stage/interlude-model.js';
 import {voyagePlan} from '../../src/ui/stage/voyage-plan.js';
 import {sceneryFor} from '../../src/ui/stage/scenery.js';
 import {combatResult} from '../../src/ui/stage/combat-timeline.js';
-import {duels} from './duels.mjs';
+import {counterSamples} from './counters.mjs';
+import {duel,duels} from './duels.mjs';
 
 function history(path,hash) {
     const bytes=readFileSync(path);
@@ -24,6 +25,13 @@ export async function collect(one,two){
     const old=history(two,'845ec09d9a8af5982289f5e2f9a12f6bbe74b714f66c262d8e46ac84c7badee5');
     const sc=JSON.parse(gunzipSync(readFileSync(new URL('../../tests/ui/fixtures/scenarios.json.gz',import.meta.url)))).scenarios;
     const cases=duels(c);
+    const close=duel(c,'rogue.long_lunge',{engaged:true,scene:'forest'}).result;
+    assert.ok(!close.timeline.some(e=>e.kind==='path'));
+    cases.push({group:'Rogue',name:'Long Lunge · bereits nah',scene:'forest',result:close});
+    const mixed=duel(c,'mage.arcane_wave',{bystander:true,scene:'road'}).result;
+    assert.equal(mixed.cast.length,4);
+    assert.deepEqual(mixed.timeline.filter(e=>e.kind==='hit').map(e=>e.target).sort(),['mon.a','mon.b']);
+    cases.push({group:'Mage',name:'Arcane Wave · zwei Bänder',scene:'road',result:mixed});
     const fold=(chat,n)=>{
         const projection=foldChat(chat,n);
         assert.equal(projection.errors.length,0);
@@ -80,6 +88,7 @@ export async function collect(one,two){
     picture(u,75,'Handel','Verkauf · 49 Gold','User33');
     picture(u,81,'Handel','Verkauf · 5 Gold','User33');
     picture(sc.s08_handel.chat,23,'Handel','Proviant kaufen','Labor s08');
+    cases.push(...counterSamples(cases.find(e=>e.counter?.sale)));
     cases.push({group:'Aktionen',name:'Warten auf die Erzählung',scene:'inn',ambient:true,source:'Regieprobe · Phasenwechsel'});
     for(const e of cases){
         // No temporary revision key is needed in a local replay.

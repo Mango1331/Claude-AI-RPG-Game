@@ -1,32 +1,32 @@
-# Tests der Avereth Engine: Profile und Abnahmeumfang
+# Tests der Avereth Engine
 
-Historische Zählbasis der Übersicht: Repository-Konsolidierung 02.12.2026, Build 4.3.0-c.6.6.282; Atmosphäre-Modus und IMM-Tests seit Build .283; Dateizahlen auf dem Experimentbranch `experiment/287-architecture-simplification` Stand Mechanikrunde Paket 6 (10.12.2026), aktive Replay-Referenz `b7e4dc9a` mit der begründeten Abweichungsliste `tests/replay/reference/accepted.json` (reguläre .287: `b4abc8ab`). Verbindliche Regeln dazu, welche Prüfung zu welcher Änderung gehört, stehen in der Arbeitsweise auf `main` (`01_ARBEITSWEISE_GPT_CODEX.md`, Abschnitt „Abnahmestrategie“). Diese Datei beschreibt die Befehle.
+## Auswahl bis zur ausdrücklichen Beta-Entscheidung
 
-## Profile
+Desktop mit normalem und geteiltem Fenster ist das Ziel. Kleine Spiel- und Animationsflächen bleiben relevant. Es gibt keine Smartphone-, Tablet- oder Touch-Pflicht. Nach Produktwechsel beginnt eine neue Kampagne. Alte Speicherformate und Migrationen sind keine Pflicht. Innerhalb derselben Version bleiben Save/Reload, Fold, Edit, Swipe, Regenerate, Kampagnentrennung und lange Verläufe verbindlich.
 
-Jede Testdatei gehört genau einer Klasse an: `core`, `ui`, `replay`, `host`, `tools` oder `legacy`. Die Zuordnung steht in `tools/test_profile.mjs`; `tests/unit/test_profiles.test.js` prüft sie. Ein Profil fasst Klassen zusammen und führt jede Datei genau einmal aus, in einem einzigen `node --test`-Aufruf.
+| Befehl | Umfang und Einsatz |
+|---|---|
+| `npm run test:quick` | Fester Entwicklungssatz mit 20 Dateien für Kernregeln, Kontinuität, lebendige Welt, Bühne und Verträge. Keine Abnahme. |
+| `npm run test:quick -- tests/v4/pulse_a.test.js stage_atelier` | Eigene Auswahl anstelle des Satzes. Vollständige Testpfade treffen genau eine Datei, sonst gilt eine Teilzeichenfolge. Mehrere Treffer werden vereinigt. Jeder Filter muss treffen. |
+| `npm run test:core` oder `npm run test:ui` | Gezielte Mechanik oder Darstellung. Auch mit Filtern. |
+| `npm test` | Core, UI und Replay-Tests zusammen, ohne Vollvergleich. |
+| `npm run test:host` | Sandbox-Schutz. Für echte Hostintegration zusätzlich gezielt `npm run smoke:st:isolated`. |
+| `npm run test:replay` | Beide Korpora und Replay-Tests für Eingriffe in Modellverträge und Verarbeitung. |
+| `npm run test:tools` oder `npm run test:legacy` | Geänderte Testwerkzeuge bzw. V3-Pfade. |
+| `npm run test:release` | Core, UI, Replay, Host-Schutz und beide Korpora. Abschließender Produktnachweis mit separatem isoliertem ST-Smoke. |
+| `npm run test:deep` | Release plus Tools und Legacy in einem Lauf. `test:all` bleibt die Vereinigung aller Node-Dateien ohne beide Vollvergleiche. |
 
-| Befehl | Inhalt | Dateien | Zweck |
-|---|---|---|---|
-| `npm run test:quick -- <Filter> …` | Dateien aus core, ui, replay und host, deren Pfad einen Filter enthält | nach Filter | gezielte Tests der geänderten Funktion, Rot/Grün |
-| `npm test` | core + ui + replay | 443 | aktueller Produktbestand, ohne Korpusvergleiche, Werkzeuge und Legacy |
-| `npm run test:core` | mechanische Produktregressionen, Node-Hostkampagnen | 386 | Mechanik, Zustand, Fold, Save, Revision |
-| `npm run test:ui` | HUD, Darstellung, Bedienung, Projektionen | 36 | kosmetische und UI-Änderungen |
-| `npm run test:replay` | Replay-Tests, dann Batch- und Modern-Korpus gegen die aktive Referenz | 21 + 2 Vergleiche | Modellvertrag, Fold, Extraktion, Planner |
-| `npm run test:host` | Sandbox-Schutztests | 1 | danach gezielt `npm run smoke:st:isolated` |
-| `npm run test:release` | core + ui + replay + host, danach beide Korpusvergleiche | 444 + 2 Vergleiche | vollständige aktuelle Abnahme am Abschlussstand |
-| `npm run test:tools` | Live-Runner, Simulator, P0-Werkzeuge, Berichts- und Benchmarkwerkzeuge | 38 | nur bei Änderungen an diesen Werkzeugen |
-| `npm run test:legacy` | historische V3-Testrun-Fixtures (Testruns 1–11, Runtime V3) | 12 | nur bei Änderungen am V3-Hostpfad (`src/host.js` `prepareGeneration`/`processReply`, `src/engine.js`, `src/intent.js`, `src/commands.js`) |
-| `npm run test:all` | alle Klassen | 494 | nur bei konkretem Bedarf |
+Am gleichen unveränderten Stand genügt das größte benötigte Profil. Keine zusätzliche Ausführung seiner Teilmengen. Der echte Host sowie gezielte Browser-, Medien- oder Langzeitprüfungen außerhalb der Profile benötigen einen eigenen Nachweis, soweit betroffen. Auf geänderten Ständen den betroffenen Umfang neu prüfen. Historische Vergleiche bleiben bis zum geprüften Ersatz Bestandteil der Schlussabnahme.
 
-`npm run test:… -- --list` zeigt die Dateien eines Profils, ohne sie auszuführen. Der Ausgangsstand vor der Konsolidierung: `npm test` führte alle 437 Dateien mit 4.301 Einzeltests in rund 95 s Wandzeit aus (4 Kerne). Korpusvergleiche und Hostläufe kamen jeweils als eigene, oft wiederholte Läufe hinzu.
+`npm run test:release -- --list` zeigt den dynamisch gefundenen Bestand. `npm run --silent test:release -- --json` liefert einen kompakten Bericht mit Git-Stand, lokaler Änderung, Version, Dauer, Referenz, Zählern und Fehlern. Node 24 ist der geprüfte Stand. `failed`, `aborted` und `incomplete` liefern Fehlerstatus, auch bei Skip, TODO, fehlendem Prozessstatus, unvollständiger Datei- oder Korpusmeldung. Details bei Bedarf mit `node --test tests/…test.js`. Browser verwenden einen expliziten `AVERETH_CHROMIUM_EXECUTABLE`, sonst Playwright oder ein erkanntes System-Chromium. Ein falscher expliziter Pfad bleibt sichtbar.
+
+Die Klassen ermittelt `tools/test_profile.mjs` mit wenigen Ausnahmen aus Verzeichnissen. `tests/unit/test_profiles.test.js` prüft Vollständigkeit und Eindeutigkeit. Der Batch-Vollvergleich liefert sein frisches Ergebnis im selben Lauf auch für die vier Teilkampagnen. Kein Cache über Läufe hinweg. Ohne Vollvergleich werden sie selbst berechnet.
 
 ## Replay
 
-- **Aktive Goldreferenz** in `tests/replay/reference/` ab P03, `4.3.0-c.6.6.290`. Produkt `70ccd880` auf `experiment/211-openrouter-helper-single-runner`, davor AP0 `d53ae656` und `b7e4dc9a`. [Referenzkette und Regeln](../tests/replay/reference/README.md). Die Einzelbelege vor dem Rebase sind am jeweiligen Produkt- oder Prüfcommit erhalten.
-- `npm run replay:check` vergleicht den Batch-Korpus (2.235 Fälle, rund 75 s); `npm run replay:modern` den Modern-Korpus (298 Fälle, rund 15 s).
-- Nach einem Patch mit beabsichtigten Änderungen schreibt `--rebase` am Abschlussstand die nächste Referenz. Das geht nur, wenn nichts offen oder veraltet ist. Danach beginnt die Abnahmeliste leer; es entsteht keine Kette.
-- Die historische Vollprüfung gegen .126 mit allen Abnahmelisten bleibt am Commit `920d1d7b` verfügbar (Befehl in der README) und ist keine reguläre Pflicht.
+Aktive [Goldreferenz](../tests/replay/reference/README.md) für Batch und Modern ist .292 bei `2d6d393d`, geprüft gegen den im Bericht genannten Produktstand und die separat geprüften Abweichungen. Die beiden direkten Befehle `npm run replay:check` und `npm run replay:modern` sind in Replay, Release und Deep enthalten. Änderungen der Referenz brauchen eine eigene Prüfung und Freigabe. Die Archivprüfung gegen .126 ist bei `920d1d7b` verfügbar.
+
+Der [Bühnenspieler](KAMPAGNEN.md) erzeugt lokale Arbeitsaufnahmen. Weder diese Aufnahmen noch seine isolierten Probeläufe erteilen eine Freigabe.
 
 ## Hostintegration
 

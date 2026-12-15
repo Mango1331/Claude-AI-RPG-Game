@@ -29,3 +29,32 @@
     background:linear-gradient(#5c73b7,#84add6 55%,#6e85b2)
 }
 #avs-land[data-light="evening"]::after {background:linear-gradient(#e79ba3,#ffc98b 49%,#bea3c6)}
+
+/* Two small fields of light in the wings. No per-frame script or new assets. */
+.avs-motes { display:none }
+@media (prefers-reduced-motion:no-preference) {
+    #avs-stage[data-motion="full"] #avs-land .avs-motes {
+        display:block;position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;
+        color:#efed86;
+    }
+    #avs-land:is([data-scene="crystal-hall"],[data-scene="sanctum"]) .avs-motes { color:#8df2ff }
+    #avs-land:is([data-scene="smith"],[data-scene="market-evening"]) .avs-motes { color:#ffb063 }
+    #avs-land .avs-motes::before,#avs-land .avs-motes::after {
+        content:"";position:absolute;left:2%;top:24%;width:26%;height:43%;
+        background:
+            radial-gradient(circle at 23% 60%,#fff 1px,currentColor 1.5px,transparent 5px),
+            radial-gradient(circle at 76% 88%,currentColor 1.2px,transparent 3px),
+            radial-gradient(circle at 54% 37%,currentColor 1px,transparent 2.5px),
+            radial-gradient(circle at 42% 73%,#fffc 1px,transparent 2px),
+            radial-gradient(circle at 83% 19%,currentColor .8px,transparent 2px);
+        animation:avs-glimmer 7.3s ease-in-out infinite;
+    }
+    #avs-land .avs-motes::after { left:71%;top:17%;animation-duration:9.1s;animation-delay:-4s;scale:-1 1 }
+}
+@keyframes avs-glimmer {
+    0% { opacity:0;transform:translate(0,20px) }
+    30% { opacity:.63;transform:translate(9px,5px) }
+    54% { opacity:.27;transform:translate(4px,-3px) }
+    72% { opacity:.79;transform:translate(-5px,-12px) }
+    100% { opacity:0;transform:translate(0,-26px) }
+}

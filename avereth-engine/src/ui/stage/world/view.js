@@ -1,3 +1,4 @@
+import { atlasMarks } from '../atlas-marks.js';
 import { layout } from './layout.js';
 import { icon, emblem } from './icons.js';
 import { indexSheets, projectAtlas } from './projection.js';
@@ -47,9 +48,18 @@ function picture(key) {
     return promise;
 }
 
+// Start the default plate alongside the place indexes on a cold open.
+// A focused jump or a remembered page may need a different picture.
+export function prepare(api) {
+    if(!api.placeId && !atlasMarks(api).camera()?.page)picture('world-geo').catch(()=>{});
+    return loadSheets();
+}
+
 export function show(host, api, index, journal) {
  const model = projectAtlas(api.state, api.content, index)
  const {db,at,jobs,targets,chain,project,isMap,visited,children:byParent} = model
+ const marks=atlasMarks(api,model.entries)
+ const favorites=marks.list()
  const root=host.attachShadow({mode:'open'})
  root.innerHTML=layout
  const known=id=>!!db[id]
@@ -173,6 +183,7 @@ function zoom(f,x,y){
  if(!view||board.classList.contains('busy'))return
  const before=z
  z=Math.min(6,Math.max(1,z*f))
+ if(z===before)return
  if(x!==undefined){
   cx+=(x-view.W/2)*(1-before/z)/view.factor
   cy+=(y-view.H/2)*(1-before/z)/view.factor
@@ -329,6 +340,10 @@ function list(){
    const a=db[selected]
    text+=`<div class="detail"><small>${esc(label(selected))}${selected===now?' · Hier bist du':''}</small><h3>${esc(a.n)}</h3><p>${esc(a.sub||'Bekanntes Ziel auf der Karte.')}</p>${(qmap[selected]||[]).map(q=>'<em>'+esc(jobs[q].n)+'</em>').join('')}<div class="pair"><button id="dismiss">Schließen</button></div></div>`
  }
+ if(favorites.length){
+   text+='<small>Favoriten · Ortsbuch</small>'+favorites.map((p,i)=>
+     `<button class="row" data-favorite="${i}"><span class="badge">★</span><span class="name">${esc(p.name)}<em>${esc(model.entries.get(p.parent)?.name||p.type)}</em></span>${icon('next')}</button>`).join('')
+ }
  const order=['Reiche','Freie Randgebiete','Städte und Sitze','Teilgebiete','Viertel','Anlaufstellen','Entdeckungen','Siedlungen','Abenteuerziele','Landschaften','Dörfer']
  for(const id of ids){
    const t=db[id].t
@@ -432,6 +447,7 @@ root.addEventListener('click',e=>{
  if(!e.target.closest('#display'))menu(false)
  const b=e.target.closest('button')
  if(!b||board.contains(b))return
+ if(b.dataset.favorite!==undefined)journal(favorites[+b.dataset.favorite].id)
  if(b.dataset.id)change(b.dataset.id)
  if(b.dataset.track)track(b.dataset.track,true)
  if(b.dataset.toggle)track(b.dataset.toggle,false)
@@ -441,6 +457,15 @@ root.addEventListener('click',e=>{
 })
 root.addEventListener('keydown',e=>{
  if(el('guide').open||e.target.matches('select,input')||e.ctrlKey||e.altKey||e.metaKey)return
+ if(e.target===board && view && z>1 && !board.classList.contains('busy')){
+   const dir={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key]
+   if(dir){
+     e.preventDefault()
+     cx+=dir[0]*view.W*.18/view.factor
+     cy+=dir[1]*view.H*.18/view.factor
+     repaint()
+   }
+ }
  if(e.key.toLowerCase()==='l')el('expand').click()
  if(e.key==='0')zoom(1/z)
  if(e.key==='+'||e.key==='-')zoom(e.key==='+'?4/3:.75)
@@ -456,9 +481,10 @@ el('book').onpointermove=e=>hot(e.target.closest('[data-id]')?.dataset.id)
 el('book').onpointerleave=()=>hot(null)
 board.onpointerleave=()=>{hot(null);el('tip').hidden=true}
 board.onwheel=e=>{
+ if(e.ctrlKey||e.metaKey)return
  e.preventDefault()
  const b=board.getBoundingClientRect()
- wheel+=e.deltaY
+ wheel+=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?b.height:1)
  if(!scroll)scroll=requestAnimationFrame(()=>{
     scroll=0;zoom(Math.exp(-wheel*.0019),e.clientX-b.left,e.clientY-b.top);wheel=0
  })
@@ -500,8 +526,19 @@ board.addEventListener('click',e=>{if(e.detail===0){const id=e.target.closest('[
 const resize=new ResizeObserver(repaint)
 resize.observe(board)
 const focus=model.links.get(api.placeId)
-change(db[focus]?focus:api.placeId===model.here&&at?at:'world')
+const saved=marks.camera()
+const restore=!api.placeId && saved?.here===model.here &&
+   typeof saved?.page==='string' && isMap(saved.page) &&
+   (db[saved.page].t!=='realm'||visited.has(saved.page)) &&
+   [saved.z,saved.cx,saved.cy].every(Number.isFinite) && saved.z>=1 && saved.z<=6
+if(restore){
+ page=saved.page
+ if(saved.mode==='pol'&&['realm','world'].includes(db[page].t))mode='pol'
+ z=saved.z;cx=saved.cx;cy=saved.cy
+ change(page)
+}else change(db[focus]?focus:api.placeId===model.here&&at?at:'world')
 return ()=>{
+ if(board.dataset.ready===page)marks.store({page,mode,z,cx,cy,here:model.here})
  ++token
  resize.disconnect()
  cancelAnimationFrame(painting)

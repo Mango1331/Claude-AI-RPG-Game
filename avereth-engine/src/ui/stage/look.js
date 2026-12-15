@@ -1,6 +1,6 @@
 // Display choices only. Swatches and drawing pigments come from the same
 // fixed palette. A campaign stores the five short ids, never CSS or markup.
-const hair={swept:'Windzerzaust',short:'Kurz',curls:'Locken',tied:'Hoher Zopf',braid:'Flechtzopf'};
+const hair={swept:'Windzerzaust',short:'Kurz',curls:'Locken',tied:'Hoher Zopf',braid:'Flechtzopf',waves:'Wellen',bun:'Haarknoten'};
 const dyes={
     // Name, shadow, base, reflected light, brightest edge.
     hairColor:{

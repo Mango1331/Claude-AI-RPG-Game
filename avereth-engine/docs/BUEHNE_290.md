@@ -1,25 +1,37 @@
-# Avereth · Spielbühne IV Plus mit Heldenatelier, Handel und lebendiger Welt .294 für SillyTavern 1.19.1
+# Avereth · Spielbühne IV Plus mit Heldenatelier, Handel und lebendiger Welt .295 für SillyTavern 1.19.1
 
-Engine `4.3.0-c.6.6.294` auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner`. Enthält das Heldenatelier .293 und die Verträge der lebendigen Welt.
+Engine `4.3.0-c.6.6.295` auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner`. Enthält das Heldenatelier .293 und die Verträge der lebendigen Welt.
 
 ## Ordner austauschen
 
-ST schließen. Bisherige Erweiterung, Chats, Charakterkarte und persönliche Medien sichern. Die bisherige Erweiterung außerhalb der Extensions ablegen. Den vollständigen Ordner `avereth-engine` aus dem Paket einsetzen. Nur die eigenen Medien zurückkopieren. ST starten und mit Strg+F5 neu laden. Die Verwaltung muss `4.3.0-c.6.6.294` zeigen.
+ST schließen. Bisherige Erweiterung, Chats, Charakterkarte und persönliche Medien sichern. Die bisherige Erweiterung außerhalb der Extensions ablegen. Den vollständigen Ordner `avereth-engine` aus dem Paket einsetzen. Nur die eigenen Medien zurückkopieren. ST starten und mit Strg+F5 neu laden. Die Verwaltung muss `4.3.0-c.6.6.295` zeigen.
 
 Für bestehende Chats in der **vorhandenen** Charakterkarte die Description vollständig durch `content/narrator/Avereth_Narrator_Contract_v4.txt` ersetzen. Begrüßung und Chatzuordnung beibehalten. Das aktualisierte World Info aus dem Importordner einmal als Character Lore zuordnen und das aktualisierte V4-Preset importieren und aktivieren. Vorversionen deaktivieren. Kein Neustart der Kampagne erforderlich. Für neue Installationen enthält der Importordner auch die komplette Karte.
+
+## Neu in .295
+
+Der Planer verwendet die festen Atlasadressen. Die Gefahrenangabe einer Wildnis erscheint nach einem Besuch oder einem belastbaren Bericht. Jagdgruppen und zehn weitere F/E-Dungeons nutzen örtliche Arten.
+
+## Neu in .294
+
+- Die Klassenwahl zeigt sieben Frisuren als Miniaturen. Alle bisherigen Kennungen und Farben bleiben gültig. Cleave zeichnet einen breiteren fallenden Bogen. Dezente Lichtpartikel erscheinen nur mit voller Bewegung in sechs passenden Avereth-Kulissen.
+- Ein Stern am Ortsnamen merkt ein bekanntes Ziel. Im Ortsbaum und auf der Weltkarte unter „Orte“ öffnet ein Favorit den aktuellen Ortsbucheintrag. Favoriten und Kartenansicht bleiben lokal in diesem Browser je Kampagne. Ein aktiv besuchter Dungeon zeigt selbst zurückgelassene Stücke in bekannten Räumen und wie viele der bekannten Räume einer Ebene du besucht hast.
+- Im Gepäck unter „Details & Aktionen“ und „Vor Ort“ bestimmst du die Menge beim Fallenlassen und Aufheben. Die Anprobe bleibt bis zur gemeinsamen Bestätigung unverbindlich.
+- Am Tresen öffnet „Warenkorb ansehen“ alle gewählten Positionen mit Stückpreisen und Zwischensummen. „Zurück zum Angebot“ stellt die Suche wieder her. Ein Wechsel zwischen Kauf und Verkauf beginnt einen neuen Korb.
+- Nach dem Tod führen Chronik und „Zum ST-Chat“ zum Verlauf. Ein Spielstand wird dabei weder geändert noch zurückgesetzt.
 
 ## Neu einrichten
 
 1. Verwende für die Probe eine getrennte ST-Installation und eine **neue Kampagne**. Beende ST vor dem Kopieren. Bewahre einen bisherigen Erweiterungsordner separat außerhalb des Extensions-Verzeichnisses auf.
 2. Kopiere den vollständigen Ordner `avereth-engine` nach `SillyTavern/data/<Benutzer>/extensions/avereth-engine/`. Direkt darin müssen `manifest.json` und `index.js` liegen. Entferne keine persönlichen Daten. Mische keine Dateien zweier Builds.
-3. Starte ST neu. Importiere `lorebook/Avereth_World_Lore_v0.15.json` und wähle es als Character Lore der Avereth-Karte. Verwende als Description den unveränderten Inhalt von `content/narrator/Avereth_Narrator_Contract_v4.txt` (Vertragsrevision .288) und als Chat-Completion-Preset `presets/Avereth Narrator V4.json`. Das Installationspaket enthält zusätzlich eine vorbereitete ST-Karte im Format Character Card V2. Prüfe nach dem Import die Lore-Zuordnung.
+3. Starte ST neu. Importiere `lorebook/Avereth_World_Lore_v0.15.json` und wähle es als Character Lore der Avereth-Karte. Verwende als Description den unveränderten Inhalt von `content/narrator/Avereth_Narrator_Contract_v4.txt` (Vertragsrevision .295) und als Chat-Completion-Preset `presets/Avereth Narrator V4.json`. Das Installationspaket enthält zusätzlich eine vorbereitete ST-Karte im Format Character Card V2. Prüfe nach dem Import die Lore-Zuordnung.
 4. Verwende eine Einzelkampagne mit aktivierter Avereth-Erweiterung, V4 und Planer C. Sobald die Begrüßung gespeichert ist, erscheint **✦ Bühne** über dem echten Eingabefeld. Bei „Speichern offen“ den Chat prüfen und bei zutreffendem Stand die vorhandene Schaltfläche „Abschluss prüfen / fortsetzen“ verwenden. Es gibt keinen automatischen zweiten Versuch.
 5. Die Oberfläche braucht keine zusätzlichen Webdienste. Für erzählte Spielzüge gilt die bisherige ST-Modellkonfiguration einschließlich möglicher Kosten. Die Entwicklertests verwenden ausschließlich lokale Testantworten. Eine funktionierende Erzählverbindung wird vom Paket weder eingerichtet noch mitgeliefert.
 
 ## Erste Spielrunde
 
 - Wähle eine Klasse und sende die Auswahl. Wähle anschließend die geforderte Anzahl Fähigkeiten. Die Alternativen und Beschreibungen bleiben auch im Chat.
-- **Atlas** öffnet den Kontinent. Wähle eine Fläche oder einen Eintrag im Seitenbuch. Erstbesuche öffnen Landesblätter. Der Kartenpfad führt zurück. Geografisch und Politisch wechseln die Ansicht. Ziehen verschiebt die Karte, das Mausrad zoomt, 0 passt das Blatt ein. „Mein Standort“ zeigt den tiefsten bekannten Ausschnitt. Türkis markiert Alaric, Gold bekannte Auftragsziele. Orte ohne genaue Lage stehen am Blattrand. Im Reiter „Aufträge“ lassen sich einzelne Ziele hervorheben.
+- **Atlas** öffnet zunächst den Kontinent. Beim erneuten Öffnen am selben Ort kehrt der Atlas zum zuletzt betrachteten Blatt und Ausschnitt zurück. Mit den Pfeiltasten lässt sich eine vergrößerte Karte bei Kartenfokus verschieben. Wähle eine Fläche oder einen Eintrag im Seitenbuch. Erstbesuche öffnen Landesblätter. Der Kartenpfad führt zurück. Geografisch und Politisch wechseln die Ansicht. Ziehen verschiebt die Karte, das Mausrad zoomt, 0 passt das Blatt ein. „Mein Standort“ zeigt den tiefsten bekannten Ausschnitt. Türkis markiert Alaric, Gold bekannte Auftragsziele. Orte ohne genaue Lage stehen am Blattrand. Im Reiter „Aufträge“ lassen sich einzelne Ziele hervorheben.
 - **Ortsbuch & Reisen** öffnet die bekannte Ortsansicht mit Suche, Wegen, Gilde, Kunststilen und Dungeonplänen. Über „Weltatlas“ geht es zurück. Erst das Absenden einer Reiseaktion beginnt eine Reise. Kartenblätter und Maßstäbe ändern die Bewegung nicht.
 - **Figuren** öffnen die verfügbaren Handlungen. „Mehr …“ führt zum Personenbuch. Ein Klick daneben schließt die Auswahl. „Ansprechen“ bereitet eine Eingabe vor. „Einladen“ schickt eine Einladung ab. Angebote führen zum Handel. Warenwahl, Menge und „Alle“ sind unverbindlich. Prüfe vor dem Abschluss Preis und Begleittextmodus.
 - **Handel** öffnet bei passenden Geschäften den animierten Tresen. Eine Anprobe verändert die Ausrüstung nicht. Wähle Waren derselben Person und Handelsrichtung, prüfe Preis und Restbeutel und bestätige den Korb einmal. Verbindliche Paketgebote bleiben in der Einzelansicht unteilbar. **Gespräch** bereitet Freitext vor. Bei ruhigem PULSE schließt die Engine eindeutige Routinegeschäfte lokal ab. Unterricht, Unterkunft oder Verpflegung zu bezahlen löst weder Lernen noch Rast oder Verzehr aus. Eine eindeutige Sofortbehandlung kann direkt heilen.

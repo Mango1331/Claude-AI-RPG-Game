@@ -95,6 +95,7 @@ export function installStage({context,composer,enabled,projection,content,record
         const role=state.entities?.pc?.sheet?.class || state.creation?.class || model?.cls;
         const look=closet.read(role);
         const api={state,content:content(),chat,revision,blocked,motion,battle,pace,notify,open,close,composer,update:schedule,hub,action,
+            returnToChat:()=>{if(valid())setActive(false);},
             look,lookFor:closet.read,profile:tracked,historyEnd:projection.current(chat).failures?.[0]?.index,
             begin:(text,cls,dress)=>request(()=>closet.submit(cls,dress,()=>composer.sendSystem(text))),
             art:f=>f.kind==='pc' ? rig(portrait(state,chat,{...f,role,look,stowed:true},content())) : art(portrait(state,chat,f,content())),
@@ -229,13 +230,14 @@ export function installStage({context,composer,enabled,projection,content,record
             body.classList.add('avs-routes');composer.refresh();
         }
         body.classList.toggle('avs-selection',!!modules.combat);
-        const fight=!!state.encounter || prep;
+        const fight=!m?.dead && (!!state.encounter || prep);
         const signature=JSON.stringify([d.choice,d.minor,d.direction,d.draft?.selection,d.busy,prep,motion,source,battle,pace,Object.keys(modules)]);
         const hold=d.busy && !pending && !fxMessage && scene.querySelector('.avs-combat') && fight;
         scene.inert=!!hold;
         if(!hold && signature!==last){
             last=signature;
             root.classList.toggle('avs-fighting',fight);
+            root.querySelector('nav [data-avs-open="fight"]').disabled=!!m?.dead;
             by('avs-hud').hidden=!by('chat').querySelector(copies);
             root.querySelector('nav [data-avs-open="fight"]').setAttribute('aria-pressed',String(fight));
             heading(state,m);

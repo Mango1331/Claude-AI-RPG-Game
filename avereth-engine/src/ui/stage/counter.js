@@ -61,21 +61,31 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
     face(vendor, costume(kind, portrait(s,api.chat,{id:party,kind:'npc',label:who},content)),api);
     const detail = el('div','ct-detail'), shelf = el('div','ct-shelf'), scroll = el('div','ct-scroll');
     const nav = el('div','ct-nav'), tools = el('div','ct-tools'), goods = el('div','ct-goods');
-    const foot = el('div','ct-foot g-steps'), tally = el('div','ct-tally'), money = el('div','ct-money');
+    const foot = el('div','ct-foot g-steps'), tally = button('',()=>{
+        review=!review;
+        draw();
+        tools.scrollIntoView({block:'nearest'});
+    },'ct-tally'), money = el('div','ct-money');
     const tip = el('div','ct-tip');
     tip.setAttribute('role','status');
     let sale = !!all[0]?.offer.bid, chosen, affordable = false, compact = false, locked = false;
-    const cart = new Map(), controls = new Map();
+    let review=false;
+    const cart = new Map(), controls = new Map(), invalid = new Map();
     const signature = JSON.stringify([stamp, party, offers, all.map(r=>r.max)]);
     const remembered = api.memory?.basket;
     if (remembered?.signature === signature) {
         sale = remembered.sale;
         compact = remembered.compact;
+        affordable = remembered.affordable;
+        review = remembered.review;
+        chosen = all[remembered.chosen];
+        for(const [index,value] of remembered.invalid) invalid.set(all[index],value);
         for (const [index,n] of remembered.rows) cart.set(all[index],n);
     }
     const search = el('input');
+    if(remembered?.signature===signature) search.value=remembered.search;
     search.type = 'search';
-    search.placeholder = 'Ware suchen …';
+    search.placeholder = 'Ware, Rang, Qualität …';
     search.setAttribute('aria-label','Ware suchen');
     search.addEventListener('input', draw);
     const filter = button('Bezahlbar',() => { affordable = !affordable; draw(); });
@@ -86,8 +96,11 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
         if (trade.draftText(chosen ? 'I ask ' + who + ' about ' + chosen.line.what + '.' : 'I talk to ' + who + '.')) api.close();
     });
     function switchSide(next) {
+        if(next===sale)return;
         if (!all.some(r => !!r.offer.bid === next)) return pick(next ? 'inventory' : 'catalog');
         sale = next;
+        review=false;
+        invalid.clear();
         chosen = null;
         affordable = false;
         search.value = '';
@@ -98,9 +111,9 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
     if (!all.some(r => r.offer.bid)) sell.textContent = 'Gebot erfragen';
     if (!all.some(r => !r.offer.bid)) buy.textContent = 'Sortiment erfragen';
     nav.append(buy,sell,talk);
-    const reset = button('Leeren',() => { cart.clear(); update(); });
+    const reset = button('Leeren',() => { cart.clear(); invalid.clear(); review=false; draw(); });
     const send = button('', e => {
-        if (locked || e.detail > 1 || api.blocked) return;
+        if (locked || invalid.size || e.detail > 1 || api.blocked) return;
         if (stamp !== trade.revision()) return api.notify('Die Szene hat sich geändert. Handel erneut öffnen.');
         const result = order(trade.live());
         if (!result?.ok || !result.routine || JSON.stringify(result.selection) !== JSON.stringify(order(s)?.selection))
@@ -126,21 +139,32 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
         return tradeDraft(state,content,{kind:'trade.accept',party,offer:multi ? null : first.offer.id,rows});
     }
     function update() {
-        if (api.memory) api.memory.basket = {signature,sale,compact,rows:[...cart].map(([r,n])=>[all.indexOf(r),n])};
+        if (api.memory) api.memory.basket = {signature,sale,compact,review,affordable,search:search.value,
+            chosen:all.indexOf(chosen),invalid:[...invalid].map(([r,v])=>[all.indexOf(r),v]),rows:[...cart].map(([r,n])=>[all.indexOf(r),n])};
         for (const [r, paint] of controls) paint(cart.get(r) || 0);
         const draft = order(s);
         const total = [...cart].reduce((n,[r,q]) => n + r.price*q, 0);
         const after = gold + (sale ? total : -total);
-        tally.textContent = cart.size ? [...cart].map(([r,n]) => n + ' × ' + r.line.what).join(' · ') : 'Warenkorb leer';
+        const count=new Set([...cart.keys(),...invalid.keys()]).size;
+        tally.disabled=!count;
+        tally.setAttribute('aria-pressed',String(review));
+        tally.textContent=review?'‹ Zurück zum Angebot':count?'Warenkorb ansehen · '+count:'Warenkorb leer';
+        tally.title=[...cart].map(([r,n])=>n+' × '+r.line.what).join(' · ');
         money.textContent = gold + ' Gold  →  ' + after + ' Gold';
         money.classList.toggle('ct-down',after < 0);
         tip.textContent = after < 0 ? 'Es fehlen ' + (-after) + ' Gold.' : draft?.reason || '';
         send.disabled = !!api.blocked || !draft?.ok || !draft.routine || locked;
-        reset.disabled = !cart.size;
+        reset.disabled = !count;
+        if(invalid.size){
+            const r=invalid.keys().next().value;
+            tip.textContent = r.line.what + ' · Ganze Menge zwischen 0 und ' + r.max + ' wählen.';
+            send.disabled=true;
+        }
         send.textContent = (sale ? 'Verkaufen' : 'Kaufen') + (total ? ' · ' + total + ' Gold' : '');
     }
     function inspect(r, wear = false) {
         chosen = r;
+        if(api.memory?.basket?.signature===signature)api.memory.basket.chosen=all.indexOf(r);
         const l = r?.line, p = l?.profile;
         const fit = l && !sale && fitting(s,content,l);
         const tried = !!(fit?.preview && wear);
@@ -185,14 +209,20 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
     function draw() {
         buy.setAttribute('aria-pressed',String(!sale));
         sell.setAttribute('aria-pressed',String(sale));
-        filter.hidden = sale;
+        filter.hidden = sale || review;
+        search.hidden=review;
         filter.setAttribute('aria-pressed',String(affordable));
         layout.textContent = compact ? 'Regal' : 'Liste';
         goods.classList.toggle('ct-list',compact);
         goods.replaceChildren();
         controls.clear();
-        const matches = all.filter(r => !!r.offer.bid === sale && (!affordable || r.price <= gold)
-            && r.line.what.toLowerCase().includes(search.value.trim().toLowerCase()));
+        const needle=search.value.trim().toLocaleLowerCase('de');
+        const matches = all.filter(r => {
+            if(review)return cart.has(r)||invalid.has(r);
+            if(!!r.offer.bid!==sale || (affordable && r.price>gold))return false;
+            const p=r.line.profile || s.objects[r.line.object]?.profile || {};
+            return line(r.line.what,p.rank && 'Rang '+p.rank,grade[p.quality]).toLocaleLowerCase('de').includes(needle);
+        });
         for (const r of matches) {
             const {line:l, max, price} = r;
             const card = el('div','ct-card');
@@ -203,18 +233,24 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
             const p = l.profile || s.objects[l.object]?.profile || s.objects[l.object] || {};
             card.dataset.grade = p.quality || '';
             desc.append(el('strong','',l.what),el('small','',line(p.rank && 'Rang '+p.rank,grade[p.quality],max+' verfügbar')));
-            view.append(symbol,desc,el('b',price > gold && !sale ? 'ct-down' : '',price + ' G'));
+            const cost=el('b',price > gold && !sale ? 'ct-down' : '',price + ' G');
+            view.append(symbol,desc,cost);
             const qty = el('div','ct-qty');
             function set(n) {
                 if (!Number.isSafeInteger(n) || n < 0 || n > max) {
-                    cart.delete(r);
+                    invalid.set(r,input.value);
                     update();
-                    tip.textContent = l.what + ' · Ganze Menge zwischen 0 und ' + max + ' wählen.';
-                    send.disabled = true;
                     return;
                 }
+                invalid.delete(r);
                 if (n) cart.set(r,n);
                 else cart.delete(r);
+                if(review && !n){
+                    if(!cart.size && !invalid.size)review=false;
+                    draw();
+                    (review?tally:search).focus({preventScroll:true});
+                    return;
+                }
                 if (r !== chosen) inspect(r);
                 update();
             }
@@ -226,7 +262,7 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
             input.setAttribute('aria-label','Menge ' + l.what);
             input.addEventListener('input',() => {
                 const empty = !input.value;
-                set(input.validity.badInput ? NaN : +input.value);
+                set(input.validity.badInput || (empty && review) ? NaN : +input.value);
                 if (empty) input.value = '';
             });
             input.addEventListener('blur',() => updateInput());
@@ -236,10 +272,14 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
             plus.setAttribute('aria-label','Mehr ' + l.what);
             if (max > 1) qty.append(minus,input,plus);
             qty.append(take);
-            const updateInput = () => { input.value = cart.get(r) || 0; };
+            const updateInput = () => {
+                input.setAttribute('aria-invalid',String(invalid.has(r)));
+                if(input!==document.activeElement || !invalid.has(r))input.value = invalid.get(r) ?? cart.get(r) ?? 0;
+            };
             controls.set(r,n => {
                 view.setAttribute('aria-pressed',String(chosen === r));
                 card.classList.toggle('ct-picked',n > 0);
+                if(review)cost.textContent=invalid.has(r)?'–':n+' × '+price+' = '+(n*price)+' G';
                 updateInput();
                 minus.disabled = !n;
                 plus.disabled = n === max;
@@ -250,7 +290,7 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
             goods.append(card);
         }
         if (!matches.length) goods.append(el('p','','Keine passenden Waren.'));
-        if (!matches.includes(chosen)) inspect(matches[0]);
+        if (!matches.includes(chosen) || !detail.childElementCount) inspect(matches.includes(chosen)?chosen:matches[0]);
         update();
     }
     draw();

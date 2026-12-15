@@ -1,5 +1,7 @@
 import {esc} from '../view/components.js';
-import {options, normalizeLook} from './look.js';
+import {heroHead} from './rig-face.js';
+import {place} from './cast-palette.js';
+import {options, normalizeLook, paintLook} from './look.js';
 import {rig, playRig} from './rig.js';
 
 const labels={hair:'Frisur',hairColor:'Haarfarbe',eyes:'Augenfarbe',cloth:'Kleidung',armor:'Rüstung'};
@@ -35,18 +37,25 @@ export function chooseHero(host,api,choices,detail) {
     const mirror=find('.av-mirror'),model=find('.av-model'),reset=find('[data-default]'),begin=find('[data-begin]');
     const tabs=host.querySelectorAll('[data-start]'),picks=host.querySelectorAll('[data-look]');
     const stop=()=>tracks.forEach(track=>track.cancel());
+    let previewKey;
     function paint(){
         const {id:role,name}=choices[index],look=drafts[index];
         const editable=supported.includes(role);
         find('.av-swatches').hidden=reset.hidden=!editable;
         mirror.disabled=!editable;
         tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+        const key=JSON.stringify([role,look.hairColor,look.cloth,look.eyes,look.armor]);
         for(const b of picks){
             const {look:field,value}=b.dataset;
             const on=look[field]===value;
             b.setAttribute('aria-pressed',String(on));
-            if(on)find('[data-label="'+field+'"]').textContent=field==='hair'?'':b.title;
+            if(on)find('[data-label="'+field+'"]').textContent=b.title;
+            if(field==='hair' && editable && previewKey!==key){
+                const head=heroHead(role,(_,x,y,art)=>place(x,y,art),paintLook(role,{...look,hair:value}));
+                b.innerHTML=`<svg aria-hidden="true" viewBox="-58 -53 90 72" stroke-linecap="round" stroke-linejoin="round">${head}</svg>`;
+            }
         }
+        previewKey=key;
         begin.textContent=name+' wählen';
         const elapsed=tracks[0]?.currentTime || 0;
         stop();

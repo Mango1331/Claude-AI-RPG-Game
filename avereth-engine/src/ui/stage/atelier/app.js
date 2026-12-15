@@ -336,7 +336,11 @@ function draw(keep=false){
     const active=root.activeElement,wasText=active?.dataset?.search,pos=active?.selectionStart;
     const y=host.scrollTop;
     $lab.className=['sky','journal','sky','journal','field'][tab]+' panel'+tab+(paused?' paused':'');
-    $lab.innerHTML=bar()+`<div class="shell"><div class="folio">
+    // Searching, sorting and inspecting items only changes the right leaf.
+    // Keep the live stage, its current motion and the header intact.
+    const bagOnly=keep && tab===2 && $lab.querySelector('.folio .leaf') && $lab.querySelector('[data-scroll="items"]');
+    if(bagOnly)$lab.querySelector('.folio .leaf').innerHTML=bag();
+    else $lab.innerHTML=bar()+`<div class="shell"><div class="folio">
         ${spread()}</div></div>`;
     if(keep)for(const e of root.querySelectorAll('[data-scroll]'))e.scrollTop=scroll[e.dataset.scroll]||0;
     if(wasText){
@@ -346,6 +350,7 @@ function draw(keep=false){
         e?.focus({preventScroll:true});
     }
     host.scrollTop=keep?y:0;
+    if(bagOnly)return;
     for(const a of reading)a.cancel();
     reading=[];
     if(tab===3){

@@ -139,3 +139,8 @@
     outline: 1px solid var(--bb-line); outline-offset: -5px;
 }
 .avs-books .bb-emblem svg { width: 65%; }
+
+.bb-body .bb-quantity { flex-wrap:wrap; gap:5px; padding-block:5px }
+.bb-body .bb-quantity input { width:5em; padding:6px; border:1px solid #907a51; background:#0f1b22; color:#ffe0a6; font:inherit; text-align:center }
+.bb-body .bb-quantity input:invalid { border-color:#ff9677 }
+.bb-body .bb-quantity button { min-width:34px; min-height:34px }

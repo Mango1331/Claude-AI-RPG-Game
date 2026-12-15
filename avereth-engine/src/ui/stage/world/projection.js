@@ -218,6 +218,6 @@ export function projectAtlas(state, content, index) {
         add(links.get(q.target), 'Auftragsziel');
     }
     const current = links.get(here) || currentLand;
-    return {db, children, jobs, links, reverse, chain, isMap, targets, project, visited,
+    return {db, entries, children, jobs, links, reverse, chain, isMap, targets, project, visited,
         at:db[current] ? current : null, coarse:!!here && !links.has(here), here, location:entries.get(here)?.name};
 }

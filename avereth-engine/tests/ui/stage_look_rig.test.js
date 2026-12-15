@@ -26,8 +26,8 @@ test('Look | old PCs get class defaults with an open profile and a visible eye',
     }
 });
 
-test('Look | all swatches and five distinct silhouettes are painted on each class',()=>{
-    assert.equal(options.hair.length,5);
+test('Look | all swatches and seven distinct silhouettes are painted on each class',()=>{
+    assert.deepEqual(options.hair.map(h=>h.id),['swept','short','curls','tied','braid','waves','bun']);
     for(const role of roles)for(const [field,items] of Object.entries(options)) {
         const variants=items.map(({id,color})=>{
             const look={[field]:id};

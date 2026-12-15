@@ -87,7 +87,7 @@
     background:#10191c; border-top:1px solid var(--hair);
 }
 .avs-atlas .at-legend span:first-child { color:#8ddfc9; }
-.avs-atlas .at-illustration+.at-title { margin:15px 0 4px; }
+.avs-atlas .at-illustration+.at-favorite+.at-title { margin:15px 0 4px; }
 .avs-atlas .at-title+.at-heading { margin-top:0; }
 .avs-atlas .at-heading+.at-note { margin-top:6px; }
 .avs-atlas .at-legend span:nth-child(2) { color:var(--gold); }
@@ -367,3 +367,7 @@
 
 .avs-sheet[data-book=atlas]:has(.avs-world){bottom:2vh;top:calc(var(--avs-y) + 4px)}
 #avs-book .avs-world{height:100%;color:#fde8b9}
+
+.avs-atlas button.at-favorite { float:right;margin-top:8px;min-width:36px;min-height:36px;font:24px/1 Georgia,serif;color:#f8d987;border:1px solid var(--hair);border-radius:50%;margin-left:6px }
+.avs-atlas button.at-favorite[aria-pressed=true]{background:#68462170}
+.avs-atlas .at-pack{position:absolute;bottom:1px;left:-9px;color:#c1fff4;border:1px solid #6abfb6;background:#12373e;border-radius:4px;padding:1px 3px;font:14px/1 sans-serif}

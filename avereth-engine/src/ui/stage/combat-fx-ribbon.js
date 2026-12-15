@@ -45,7 +45,7 @@ function projected(d){
     let curve;
     if(wide) {
         if(v==='rising')curve=[0,.29,.88,1.01,.91,-.44,-.91];
-        else if(v==='falling')curve=[.05,-.86,.94,-1.34,.79,.53,.74];
+        else if(v==='falling')curve=[0,-.82,.38,-.88,.8,-.25,.78];
         else curve=[0,-.32,.44,1.08,.94,.46,-.47];
     }else if(v==='level' || (fx==='quick' && v!=='rising')){
         curve=v==='level'?[0,-.17,.23,.26,.81,.24,-.12]:[0,.13,.5,-.51,.79,-.08,.24];
@@ -71,8 +71,18 @@ function projected(d){
     const thick=wide ? v==='rising'?1.14:v==='falling'?-1.06:1 : side;
     const path=(u,layer=0)=>{
         const x=cubic(flanked?x0:0,x1,x2,1,u);
-        const h=cubic(flanked?h0:(tip.y-y)/r,h1,h2,h3,u);
+        // Keep the crest of the falling arc above the group as the
+        // wrist drops. Only the short wake follows the recovering blade.
+        const falling=wide && v==='falling';
+        const start=flanked?h0:(tip.y-y)/r;
+        const crest=falling?Math.min(h0,start):start;
+        const h=cubic(crest,h1,h2,h3,u)+(start-crest)*(1-u)**5;
         const edge=depth*Math.sin(Math.PI*u)*layer*thick;
+        if(falling){
+            // Offset across the stroke, so its width survives the turn.
+            const slope=.16+u*1.08;
+            return local(x-edge*slope*r/span,h+edge);
+        }
         return local(x+edge*.32,h+edge);
     };
     return {path,grip,tip};
@@ -143,11 +153,19 @@ export function sweep(c,d){
     const {path,grip,tip}=projected(d);
     const tail=ease(age/duration);
     const progress=.89*flight**1.88+.11*ease(age/.15);
-    const lo=tail*.79;
+    const lo=wide && variant==='falling' ? ease(age/.14)*.25+tail*.54 : tail*.79;
     c.save();
     c.globalAlpha*=ease(flight*1.63)*(1-tail);
     echo(c,d,1-ease(age/.12));
-    if(wide || fx==='heavy')shell(c,grip,path,progress,colors);
+    if(wide && variant==='falling'){
+        // A single fan opens from the prop and clears with the trailing edge.
+        if(age<.18){
+            c.save();
+            c.globalAlpha*=1-ease(age/.18);
+            shell(c,tip,path,progress,colors);
+            c.restore();
+        }
+    }else if(wide || fx==='heavy')shell(c,grip,path,progress,colors);
     brush(c,path,lo,progress,style,colors,r);
     if(fx==='razor' && variant==='cross'){
         const s=Math.min(1,progress*.79);

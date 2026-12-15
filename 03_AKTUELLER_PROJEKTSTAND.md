@@ -1,6 +1,6 @@
 # Avereth Engine – aktueller Projektstand
 
-**15.12.2026 · Spielbühne III zur Gegenprüfung.** Auf der regulären .290 gilt das [P03-GO](recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md) für `bc4de733`. Der [Bühnenkandidat](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/b27ca6c688d962d7d7fad643cbfb4ee66149d534/avereth-engine) enthält Medien und Komfort aus A sowie die durchgehenden Animationen aus B. [Abschluss und Installation](recherche/AVERETH_UI_EXPERIMENT_III/README.md) · [Aufnahmen und Prüfstand](recherche/AVERETH_UI_EXPERIMENT_III/GALERIE.md)
+**15.12.2026 · Spielbühne IV zur persönlichen Sichtprobe.** Auf der regulären .290 gilt das [P03-GO](recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md) für `bc4de733`. Das [Bühnenexperiment](recherche/AVERETH_UI_EXPERIMENT_IV/README.md) vertieft die Bewegungen und zerlegt die Effekte in kombinierbare Bestandteile. Die bisherige [Sichtprobe III](recherche/AVERETH_UI_EXPERIMENT_III/USERFEEDBACK_PRUEFSTAND/REVIEW.md) ist ausgewertet. P34-09 folgt als separate kleine Ergänzung nach Abschluss der Animationen.
 
 ## Verifizierte Referenzen
 
@@ -11,7 +11,7 @@
 | Letzter persönlicher Run | [User33](testrun_10b/user-20261215-024428-290/REVIEW.md), Bühne II .290, Paket `4b246b8f`. Der lokale Installations-SHA ist im Export nicht belegt. |
 | Persönliche Spielreferenz User28 | N10.1 [`d257bf64`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/d257bf642af6812064497b2cbf1585dc66d96ca5); tatsächlicher lokaler Installations-SHA nicht belegt |
 | Reguläre Entwicklungslinie (A0), feste Produktbasis | `experiment/211-openrouter-helper-single-runner`, HEAD [`bc4de733`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/bc4de7331ba1bf06d8bac366860411d689489c7f), P03-Restfixe und GPT-GO. Während des UI-Experiments unverändert lassen. |
-| UI-Experiment | `experiment/290-ui-stage` ab `bc4de733`. [Runde I](recherche/AVERETH_UI_EXPERIMENT_ABSCHLUSS.md), [Runde II](recherche/AVERETH_UI_EXPERIMENT_II/README.md), [Paket III `b27ca6c6`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/b27ca6c688d962d7d7fad643cbfb4ee66149d534/avereth-engine). Branch getrennt, keine reguläre Übernahme. |
+| UI-Experiment | `experiment/290-ui-stage` ab `bc4de733`. [Runde I](recherche/AVERETH_UI_EXPERIMENT_ABSCHLUSS.md), [Runde II](recherche/AVERETH_UI_EXPERIMENT_II/README.md), [Paket III `b27ca6c6`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/b27ca6c688d962d7d7fad643cbfb4ee66149d534/avereth-engine). [Paket IV `b5a52d87`](recherche/AVERETH_UI_EXPERIMENT_IV/README.md#installation) bleibt auf dem getrennten Branch. Keine reguläre Übernahme. |
 | Aktive Produktversion | Engine `4.3.0-c.6.6.290`, Planner `plan-c0.9-p03`. Unverändert sind Erzählerkarte `4.3.0-c.6.6.288`, Extractor `extract-6.2-exp-u30`, Deltas `delta-2.2-exp-u30` und Brett `board-5.9` |
 | Historische .287-Verträge | Planner `plan-c0.6`, Extractor `extract-5.33`, Brettgenerator `board-5.8`, Erzählerkarte `4.3.0-c.6.6.282` (historischer Abnahmestand, [Bericht](recherche/AVERETH_287_USER26_KORREKTUREN_ABNAHME.md)) |
 | Replay | 2.235 Batch- und 298 Modern-Fälle. Goldreferenzen von `b7e4dc9a` über `d53ae656` (AP0) auf `70ccd880` (P03) fortgeschrieben. Auf 70ccd880 keine offenen oder veralteten Abweichungen laut Abschlussbericht. REST-Stand bc4de733: neun gezielte Replays, acht identisch, b18-warrior#293 als einzelner Protokollfingerabdruck akzeptiert, kein Rebase. Bekannte Altfehler und unvollständige Aufzeichnungen bleiben ausgewiesen. [Belege](recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md) |
@@ -40,8 +40,8 @@ Die späteren Entscheidungen sind im [Register](ideenregister/REGISTER.md) maßg
 
 ## Nächste Schritte
 
-1. **Unabhängiger GPT-Review der dritten Runde.** [Produktstand und Prüfgrenzen](recherche/AVERETH_UI_EXPERIMENT_III/README.md) mit [User33](testrun_10b/user-20261215-024428-290/CODEX_GEGENREVIEW.md) und den [gefilmten Übergängen](recherche/AVERETH_UI_EXPERIMENT_III/GALERIE.md) abgleichen.
-2. **Persönliche Spielprobe.** Beim [dritten Paket](recherche/AVERETH_UI_EXPERIMENT_III/README.md#installation) insbesondere Tempo, Tonmischung, große Gruppen, längere Reise und Bedienung der Lesespalte mit den eigenen Medien beurteilen.
+1. **Bewegungsvarianten beurteilen.** [Szenen](recherche/AVERETH_UI_EXPERIMENT_IV/GALERIE.md), [Gesten](recherche/AVERETH_UI_EXPERIMENT_IV/GESTEN.md) und [Komponenten](recherche/AVERETH_UI_EXPERIMENT_IV/BAUKASTEN.md) mit III vergleichen.
+2. **Persönliche Spielprobe.** Beim [vierten Paket](recherche/AVERETH_UI_EXPERIMENT_IV/README.md#installation) insbesondere Greifen und Laufen, die Nahkontakte, den Wellenverlauf, Gruppen und die Rückkehr zur Folgewahl mit den eigenen Medien beurteilen.
 3. **Nutzerentscheidung.** Erst nach ausdrücklicher Freigabe über reguläre Übernahme und Ablösung alter Nachrichten-HUDs verfügen. Keine automatische Übernahme, keine Beta-Freigabe.
 
 ## Abgeschlossene Etappen seit .283

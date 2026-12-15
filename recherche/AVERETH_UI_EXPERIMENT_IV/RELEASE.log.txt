@@ -1,0 +1,33 @@
+npm run test:release
+b5a52d87316c0f0bd1255970e20e7a58e59b8ead
+Auszug · Exit 1
+[T10] {"messages":5041,"arrivals":2480,"projection_fold_ms":368.8,"reconstruction_ms":29541.5,"reconstruction_slices":110,"reconstruction_slice_max_ms":338.1,"refresh_median_ms":0.088,"refresh_max_ms":9.77,"refresh_with_projection_read_median_ms":1.317,"append_median_ms":6.76,"append_projection_fold_median_ms":6.77,"revision_median_ms":12.44}
+✖ T10 a long chat (5,000 messages): refresh < 5 ms; appended answer, revision and reconstruction measured apart (37918.514139ms)
+ℹ tests 5077
+ℹ pass 5076
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ duration_ms 1157908.065488
+✖ T10 a long chat (5,000 messages): refresh < 5 ms; appended answer, revision and reconstruction measured apart (37918.514139ms)
+baseline 70ccd880f0540d31bc3fb5afec30905bd0d2bec3 (4.3.0-c.6.6.290): 2235 cases compared, 1 differing, 1 of them accepted with their exact output, 0 by a protocol rule, 0 not accepted {}, 0 accepted but equal
+reference 70ccd880f0540d31bc3fb5afec30905bd0d2bec3 (4.3.0-c.6.6.290): 298 cases, 0 open {}, 0 accepted by a prompt rule, 0 accepted with their exact entry, 0 accepted but equal, known-error cases changed []
+[test:release] 573 Testdateien + 2 Korpusvergleiche · 1273.3 s · FEHLER
+[test:release] Hostintegration zusätzlich und gezielt: npm run smoke:st:isolated
+
+node --test tests/ui/e11_atmosphere_perf.test.js
+b5a52d87316c0f0bd1255970e20e7a58e59b8ead
+[T10] {"messages":5041,"arrivals":2480,"projection_fold_ms":60.2,"reconstruction_ms":3325,"reconstruction_slices":76,"reconstruction_slice_max_ms":59.4,"refresh_median_ms":0.093,"refresh_max_ms":25.117,"refresh_with_projection_read_median_ms":1.716,"append_median_ms":4.43,"append_projection_fold_median_ms":4.51,"revision_median_ms":12.9}
+✔ T10 a long chat (5,000 messages): refresh < 5 ms; appended answer, revision and reconstruction measured apart (7680.876328ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8036.923089
+
+node tools/st_live/isolated.mjs --mode stage,campaign_current
+b5a52d87316c0f0bd1255970e20e7a58e59b8ead
+[st-isolated] ST SMOKE ISOLATED: OK (stage 47/47, campaign_current 78/78)

@@ -9,10 +9,40 @@ import { pointPreview, runCommands } from '../../src/commands.js';
 import { applyEvent } from '../../src/state.js';
 import { deriveCharacter } from '../../src/derived.js';
 import { storyPages, journal, personIndex } from '../../src/ui/stage/books-model.js';
+import { heroBook } from '../../src/ui/stage/books-hero.js';
+import { growthModel } from '../../src/ui/model/growth.js';
 
 const content = await loadProductContent();
 const SC = JSON.parse(gunzipSync(fs.readFileSync(new URL('./fixtures/scenarios.json.gz', import.meta.url)))).scenarios;
 const mage = () => foldChat(SC.s10_charakter.chat, 83).state;
+
+test('One explicit allocation click submits the preview, including a partial distribution', () => {
+    const s = mage(), picks = {}, calls = [];
+    let submit;
+    const render = () => heroBook({
+        s, c: content, pc: { name: 'Alaric' }, model: { growth: growthModel(s, content) },
+        ui: { tab: 'stats', picks }, preview: () => pointPreview(s, content, picks),
+        act: (label, run, style, disabled) => { submit = { run, disabled }; return label; },
+        command: text => calls.push(text), ask: () => assert.fail('Unexpected second confirmation'),
+        tabs: () => '', button: () => '', title: (_, title) => title, note: text => text, split: (_, right) => right,
+    });
+    render();
+    assert.ok(submit.disabled);
+    picks.VIT = 1;
+    picks.INT = 2;
+    const html = render();
+    assert.match(html, /7 von 10 frei/);
+    assert.match(html, /VIT \+1 · INT \+2/);
+    assert.match(html, /Punkte verteilen/);
+    assert.doesNotMatch(html, /Verteilung prüfen/);
+    assert.deepEqual(calls, []);
+    assert.ok(!submit.disabled);
+    submit.run();
+    assert.deepEqual(calls, ['#assign VIT 1 INT 2']);
+    s.entities.pc.sheet.free_points = 2;
+    assert.match(render(), /Zu viele Punkte/);
+    assert.ok(submit.disabled);
+});
 
 test('Attribute preview: one command, identical derived values, no state writes', () => {
     const s = mage(), copy = structuredClone(s);

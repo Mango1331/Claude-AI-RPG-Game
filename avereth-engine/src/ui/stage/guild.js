@@ -121,7 +121,9 @@ function shortcut(action, cls) {
 
 export function questPin(container, api) {
     const s = api.state;
-    const list = active(s, api.content);
+    // Offers and previously read notices remain in the book while travelling.
+    const list = active(s, api.content).filter(q => q.status === 'active');
+    if (!list.length && !boardHere(s)) return container.replaceChildren();
     const q = list[0] ?? notices(s)[0];
     const pin = button(null, () => api.open('quests', q?.id), 'avs-questpin');
     const text = el('span', 'g-pin-text');
@@ -134,7 +136,7 @@ export function questPin(container, api) {
         const note = q.turnIn?.ok ? line('Jetzt abgeben', Number.isSafeInteger(xp) && xp + ' XP') : progress(s, q);
         if (note || list.length > 1) text.append(el('span', '', line(list.length > 1 && list.length + ' Aufträge', note)));
     } else {
-        text.append(el('small', '', 'Gildenbuch'), el('strong', '', boardHere(s) ? 'Zum Gildenbrett' : 'Keine offenen Aufträge'));
+        text.append(el('small', '', 'Gildenbuch'), el('strong', '', 'Zum Gildenbrett'));
     }
     const shortcuts = guildActions(api, list[0] || null).filter(x => x.kind !== 'register' && (!q || x.kind !== 'board'));
     if (!shortcuts.length) return container.replaceChildren(pin);

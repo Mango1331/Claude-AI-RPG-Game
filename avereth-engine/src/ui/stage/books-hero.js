@@ -51,7 +51,7 @@ function overview({ pc, model, s, c, ui, button, seal, title, note, render, spli
         ${effects && effects !== '—' ? `<h4>Aktive Effekte</h4><p>${esc(effects)}</p>` : ''}`);
 }
 
-function allocation({ model: { growth: g }, api, pc, ui, render, title, note, button, act, ask, command, split, preview }) {
+function allocation({ model: { growth: g }, pc, ui, render, title, note, button, act, command, split, preview }) {
     const p = preview(), spent = g.free - p.left;
     const active = g.calm && !pc.dead;
     const planned = g.stats.reduce((total, row) => total + (ui.picks[row.key] || 0), 0);
@@ -72,16 +72,14 @@ function allocation({ model: { growth: g }, api, pc, ui, render, title, note, bu
             ${step(-1)}<strong>${r.value + n}</strong>${step(1)}</div>`;
     }).join('');
     const summary = g.stats.filter(r => ui.picks[r.key]).map(r => r.key + ' +' + ui.picks[r.key]).join(' · ');
-    const submit = () => ask(summary + ' endgültig verteilen? ' + p.left + ' Punkte bleiben frei.',
-        'Verteilung bestätigen', () => command(p.command));
     return split(`${title('Attributpunkte', 'Punkte verteilen')}${stats}`,
         `<div aria-live="polite">${title('Vorschau · ' + pc.name, excess ? 'Zu viele Punkte ausgewählt' : p.left + ' von ' + g.free + ' frei')}
         <progress aria-label="Verteilte Punkte" max="${g.free || 1}" value="${spent}"></progress>${note(summary)}
         ${derived(p.before, p.after)}</div>
         ${note(excess ? 'Die verfügbaren Punkte haben sich geändert. Bitte entferne Punkte aus der Auswahl.' : !g.calm ? 'Während einer Begegnung ist die Verteilung gesperrt.' : !g.free ? 'Gerade sind keine Punkte frei.' :
             'Die Verteilung ist dauerhaft. Aktuelle HP, MP und STA werden nicht aufgefüllt.')}
-        <div class="bb-row">${act('Verteilung prüfen', submit, 'bb-highlight', !p.command)}
-        ${button('Zurücksetzen', () => { ui.picks = {}; render('tab-stats'); }, { disabled: !spent })}</div>`, 'bb-wide');
+        <div class="bb-row">${act('Punkte verteilen', () => command(p.command), 'bb-highlight', !active || excess || !p.command)}
+        ${button('Zurücksetzen', () => { ui.picks = {}; render('tab-stats'); }, { disabled: !planned })}</div>`, 'bb-wide');
 }
 
 function offers({ model: { growth: g }, s, c, act, action, ask, note, select, title, browse }) {

@@ -1,0 +1,62 @@
+# x y Gelände Rechtsraum | Name | Lebensraum | örtliche Nutzung und Reibung
+1123 763 wood 1|Wain Hills|Rotwild und Wölfe|Die Fuhrleute stauen Holz im Trockenen. Der erste Regen trennt die Gespanne von ihren Vorräten.
+1197 731 pine 2|Thornfell|Wölfe und Luchse|Die Jagdhäuser lassen eine Kammlinie für die Luchse frei. Der neue Schaftrieb liegt quer dazu.
+1284 750 pine 3|Watchpine Rise|Keiler und Bären|Harz und Signalholz gehen an die Ostforts. Wer den falschen Hang schlägt, legt die Wachfeuer im Nebel frei.
+1174 852 plain 1|Ashbridge March|Flusshechte und Keiler|Brückenzoll, Gerber und Knochenleim ernähren die Stadt. Stromabwärts häufen sich kranke Fische.
+1078 848 fen 4|Copper Sedge|Sumpfnattern|Raseneisen und Torf werden abwechselnd gestochen. Das Wasser im jüngsten Schnitt schmeckt süß.
+1316 838 hill 3|Blackstep|Felsvipern|Die Forts pachten ihre Steinbrüche von Hirten. Ein altes Weiderecht gilt auch im Alarmfall.
+1411 862 hill 3|Horn Cape|Klippenvögel|Schaftriften und Salzgras säumen die Höhen. Bei Ostwind trägt der Fels Hörner zum falschen Fort.
+1242 908 plain 3|Gate Vale|Hirsche und Wölfe|Vertragsgericht und Rüstkammern kaufen gehärtete Häute. Die verbliebenen Weiden gehören den Garnisonspferden.
+1116 933 wood 2|Madderwood|Keiler und Waldgeister|Färber und Jagdhäuser streiten um Eichenrinde. Die Witwenanteile werden in Winterholz gezahlt.
+1050 966 fen 4|Hearth Bog|Irrlichter und Otter|Höfe mit Torfdächern bürgen füreinander. Wer das Gastrecht verliert, findet vor dem Winter kein Dach.
+1339 919 pine 2|Widow Fir|Rudelwölfe|Die Erlöse aus den Tannen gehen an Hinterbliebene. Ein Waldbrand macht zwei Listen von Anspruchstellern sichtbar.
+1222 985 fen 4|Long Fen|Schnappschildkröten|Schilfflößer meiden die hellen Inseln im Moor. Auf ihnen liegen die Gelege, die den Mückenwuchs bremsen.
+1301 1065 fen 4|Drowned Heel|Wasserschlangen|Eelwater-Fischer setzen Wehre nur für eine Tide. Bei Springflut geraten die Torfkähne in die Reusen.
+@Orte
+1252 899 K|Blackgate
+1174 847 C|Ashbridge
+1126 768 C|Waywain
+1272 754 V|Pinefold
+1191 711 V|Gorse
+1094 836 V|Sickle
+1058 877 C|Redhurdle
+1140 913 V|Dyewick
+1082 964 V|Hospice End
+1212 938 C|Spearbeck
+1337 864 C|Cairnwall
+1397 845 V|East Croft
+1337 928 V|Lodge End
+1212 1009 V|Reedcross
+1305 1034 V|Wicklowe
+1280 1090 V|Netter
+1186 847 D|Mossback Warrens
+1200 844 D|Scarp Hold
+1194 827 D|Howling Cleft
+1298 996 D|The Sunk Mill
+1145 731 R|White Kilns
+1104 889 R|Crooked Bell
+1384 884 R|Horn Keep
+1297 814 R|Hollow Beacon
+1228 740 F|Hush Pines
+1135 799 F|Wain Covert
+1087 805 H|Copper Cut
+1203 874 H|Quarry Hills
+1086 930 F|Madder Oaks
+1367 904 F|Pitch Grove
+1188 959 H|Snappers Reach
+1267 1052 H|Lantern Mire
+1321 787 H|Black Tors
+1252 783 F|Resin Stand
+@Wege
+T Königsstraße|Drovers Rest|Waywain|Ashbridge|Blackgate|Cairnwall|Blue Cinder
+T Eisenweg|Lantern Ridge|Redhurdle|Ashbridge
+T Färberweg|Sedge Gate|Hospice End|Dyewick|Ashbridge
+W Wachkamm|North Weir|Gorse|Pinefold|Blue Cinder
+W Wildpfad|Gorse|Waywain
+W Fortstraße|Pinefold|Cairnwall|East Croft
+W Torfdamm|Sickle|Redhurdle|Hospice End
+W Alter Steinbruchpfad|Ashbridge|Mossback Warrens|Scarp Hold
+W Hirtensteig|Ashbridge|Howling Cleft
+W Jägersteg|Blackgate|Spearbeck|Dyewick
+W Tannweg|Cairnwall|Lodge End|Wicklowe|Netter
+W Binsenweg|Spearbeck|Reedcross|Wicklowe

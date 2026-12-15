@@ -470,6 +470,19 @@
 - **Siehe:** [WELT-13](#welt-13), [WELT-29](#welt-29), [WELT-32](#welt-32), [UI-I1](#ui-i1), [UI-31](#ui-31), [ENT-478](#ent-478), [ENT-479](#ent-479), [ENT-480](#ent-480), [ENT-482](#ent-482), [ENT-483](#ent-483)
 - **Belege:** [User33 · Feedback und Originalquellen](../testrun_10b/user-20261215-024428-290/MANIFEST.md) · [User33 · Auswertung U33-01 bis U33-16](../testrun_10b/user-20261215-024428-290/REVIEW.md) · [Bühne III · Umsetzung und Abnahme](../recherche/AVERETH_UI_EXPERIMENT_III/README.md) · [Welterweiterung Phase 1 · Nutzerentscheidung zum Atlas](../recherche/AVERETH_WELTERWEITERUNG_PHASE_1/03_ATLAS.md) · [Phase 1 · geografischer Entwurf und Autorenkarte](../recherche/AVERETH_WELTERWEITERUNG_PHASE_1/Avereth.svg) · [Kontinentabschluss und angenommene Ergänzungen](../recherche/AVERETH_WELTERWEITERUNG_PHASE_1/README.md) · [Welterweiterung Phase 2 · Abnahme und Ergänzungen](../recherche/AVERETH_WELTERWEITERUNG_PHASE_2/README.md)
 
+<a name="welt-34"></a>
+
+### WELT-34 · Langfristiger Welt-PULSE: dynamische Herrschaft, Kriege und Gerüchte
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Nutzer (Diskussion 15.12.2026) (Als Zukunftsidee festhalten; keine Umsetzung oder Aufhebung bisheriger Beschlüsse.) · **Forschung:** B
+- **Offener Rest:** Seltene, ereignisbasierte politische Entwicklungen durch die Engine: gewichteter Zufall und bisheriger Weltzustand bestimmen Spannungen, Bündnisse, Kriege, Besetzung, Frieden, Herrscherwechsel und Aufstände. Feste Geografie bleibt erhalten; politische Kontrolle und gegebenenfalls anerkannte Grenzen ändern sich kampagnenspezifisch. Spieler erfährt davon organisch durch Gerüchte, überhörte Gespräche, Reisende, Bekanntmachungen und sichtbare Folgen.
+- **Beobachtung:** Die 98 Landschaften der Ebene 2 bieten mögliche territoriale Einheiten; keine technische Machbarkeitsprüfung erfolgt.
+- **Bedingung:** Langfristig nach stabiler Grundengine und gesonderter Nutzerentscheidung; ENT-66 bleibt bis dahin gültig.
+- **Leitplanke:** Keine permanente Vollsimulation, keine laufenden Agenten, keine zusätzlichen Modellaufrufe als Voraussetzung, keine zweite Zustandsbank. Weltwahrheit, NPC-Wissen und Spielerwissen trennen; Atlas erst nach glaubwürdiger Kenntnis aktualisieren. Keine Pflichtquest.
+- **Spielerwunsch:** Die Welt verändert sich unabhängig vom Spieler; politische Entwicklungen werden durch Menschen und Gerüchte in Städten erlebt, etwa ein überhörtes Gespräch zweier Abenteurer über einen bevorstehenden Krieg.
+- **Siehe:** [WELT-33](#welt-33), [ENT-08](#ent-08), [ENT-66](#ent-66), [ENT-478](#ent-478), [ENT-482](#ent-482)
+- **Belege:** [Nutzer-GPT-Diskussion vom 15.12.2026](../recherche/DISKUSSION_USER_GPT_WELTPULSE_POLITIK_20261215.md)
+
 ## NPC – NPC-Gedächtnis und Beziehungen
 
 <a name="npc-02"></a>

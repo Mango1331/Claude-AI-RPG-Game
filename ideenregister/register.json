@@ -16388,6 +16388,43 @@
      "recherche/AVERETH_WELTERWEITERUNG_PHASE_2/README.md"
     ]
    ]
+  },
+  {
+   "id": "WELT-34",
+   "domaene": "WELT",
+   "titel": "Langfristiger Welt-PULSE: dynamische Herrschaft, Kriege und Gerüchte",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "zurückgestellt",
+    "durch": "Nutzer (Diskussion 15.12.2026)",
+    "hinweis": "Als Zukunftsidee festhalten; keine Umsetzung oder Aufhebung bisheriger Beschlüsse."
+   },
+   "besitzstand": "",
+   "rest": "Seltene, ereignisbasierte politische Entwicklungen durch die Engine: gewichteter Zufall und bisheriger Weltzustand bestimmen Spannungen, Bündnisse, Kriege, Besetzung, Frieden, Herrscherwechsel und Aufstände. Feste Geografie bleibt erhalten; politische Kontrolle und gegebenenfalls anerkannte Grenzen ändern sich kampagnenspezifisch. Spieler erfährt davon organisch durch Gerüchte, überhörte Gespräche, Reisende, Bekanntmachungen und sichtbare Folgen.",
+   "beobachtung": "Die 98 Landschaften der Ebene 2 bieten mögliche territoriale Einheiten; keine technische Machbarkeitsprüfung erfolgt.",
+   "bedingung": "Langfristig nach stabiler Grundengine und gesonderter Nutzerentscheidung; ENT-66 bleibt bis dahin gültig.",
+   "leitplanke": "Keine permanente Vollsimulation, keine laufenden Agenten, keine zusätzlichen Modellaufrufe als Voraussetzung, keine zweite Zustandsbank. Weltwahrheit, NPC-Wissen und Spielerwissen trennen; Atlas erst nach glaubwürdiger Kenntnis aktualisieren. Keine Pflichtquest.",
+   "einwaende": [],
+   "spielerwunsch": "Die Welt verändert sich unabhängig vom Spieler; politische Entwicklungen werden durch Menschen und Gerüchte in Städten erlebt, etwa ein überhörtes Gespräch zweier Abenteurer über einen bevorstehenden Krieg.",
+   "forschung": "B",
+   "codebelege": [],
+   "siehe": [
+    "WELT-33",
+    "ENT-08",
+    "ENT-66",
+    "ENT-478",
+    "ENT-482"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Nutzer-GPT-Diskussion vom 15.12.2026",
+     "recherche/DISKUSSION_USER_GPT_WELTPULSE_POLITIK_20261215.md"
+    ]
+   ],
+   "quellen_d": ""
   }
  ],
  "entscheidungen": [

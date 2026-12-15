@@ -10,12 +10,15 @@ export function bladeFlights({source,targets,r,flight,age,variant,detail}) {
     const sorted=[...targets].sort((a,b)=>a.x-b.x);
     function blade(to,dx,dy,lift,p,length,alpha,lane=0){
         if(p<=0 || alpha<=0)return;
-        const axis=f=>({
-            x:start.x+dx*f,
-            y:start.y+dy*f-Math.sin(Math.PI*f)*lift+lane*Math.sin(Math.PI*f*2),
-        });
+        // Leave the nameplates clear even with an overhead release.
+        const ceiling=Math.min(start.y,source.y-r*1.08);
+        const axis=f=>{
+            const y=start.y+dy*f-Math.sin(Math.PI*f)*lift+lane*Math.sin(Math.PI*f*2);
+            const clearance=ease(f*6)*ease((1-f)*6);
+            return {x:start.x+dx*f,y:y+Math.max(0,ceiling-y)*.85*clearance};
+        };
         const {x,y}=axis(p);
-        const vy=dy-Math.cos(Math.PI*p)*Math.PI*lift+lane*2*Math.PI*Math.cos(Math.PI*p*2);
+        const vy=(axis(p+.001).y-axis(p-.001).y)*500;
         out.push({x,y,to,length,alpha,angle:Math.atan2(vy,dx),
             back:axis(Math.max(0,p-.29)),mid:axis(Math.max(0,p-.15))});
     }
@@ -26,7 +29,7 @@ export function bladeFlights({source,targets,r,flight,age,variant,detail}) {
         if(!row.length)continue;
         const far=dir===1 ? row.at(-1) : row[0];
         const distance=Math.abs(far.x-start.x);
-        const radius=Math.min(r*1.35,Math.max(r*.57,distance*.36));
+        const radius=Math.min(r*1.13,Math.max(r*.69,distance*.36));
         // A peacock fan, a rising succession of hooks or a hanging crown.
         for(let i=0;i<n;++i){
             const u=2*(i+.5)/n-1;
@@ -34,13 +37,13 @@ export function bladeFlights({source,targets,r,flight,age,variant,detail}) {
             const delay=rising ? (u+1)*.172 : high ? odd*.15 : .04*span+odd*.076;
             const p=clamp((flight-delay)/(1-delay));
             const opacity=ease(p*5)*(1-ease((flight-.65)/.28));
-            const reach=high ? .74+.31*u : rising ? .77+.23*u : 1-.27*span*span-odd*.124;
+            const reach=high ? .69+.33*u : rising ? .77+.23*u : 1-.27*span*span-odd*.124;
             const dy=far.y-start.y;
             const dx=dir*distance*reach;
-            const lift=high ? radius*(1.12-.46*span**2-.35*odd) :
+            const lift=high ? radius*(.99-.43*span**2-.42*odd) :
                 rising ? radius*(.48-u*.64) : radius*(.14-.8*u);
             const y=high ? dy : dy+radius*u*.63;
-            blade(null,dx,y,lift,p,r*(odd?.53:.65),opacity*(odd?.84:1),rising ? radius*.28 : 0);
+            blade(null,dx,y,lift,p,r*(odd?.53:.65),opacity*(odd?.84:1),rising ? radius*.19 : 0);
         }
     }
     for(const [i,t] of sorted.entries()){

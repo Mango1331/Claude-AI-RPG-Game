@@ -1,4 +1,4 @@
-import { mix, clamp, ease, noise, glow, paint, polygon, star } from './combat-fx-light.js';
+import { mix, ease, noise, glow, paint, polygon, star } from './combat-fx-light.js';
 
 // A measured wake stays on the prop. The larger gesture is a perspective
 // stroke projected across the visible contact group, not another attack.
@@ -34,19 +34,19 @@ function projected(d){
     // The local axis follows the actor. A flanked cleave includes both ends
     // of the group even if some projected targets fall behind the grip.
     const end=limit+r*reach;
-    const begin=Math.min(wide?0:near-r*.44,near-r*.33,(tip.x-grip.x)*dir*.77);
-    const span=Math.max(.56*r,end-begin);
+    const flanked=wide && near<0;
+    const begin=flanked ? near-r*.33 : (tip.x-grip.x)*dir;
+    const span=Math.max(.38*r,end-begin);
     const local=(u,h)=>[grip.x+dir*(begin+span*u),y+r*h];
-    const start=clamp(.5+(tip.y-y)/r*.41)*2-1;
     const side=v==='rising' || v==='low' || (!v && fx==='razor') || (!v && strike%2) ? -1 : 1;
     // Each tuple describes two cubic control points and a follow-through.
     // The horizontal sweep bows towards the foreground. An upswing curls
     // from below and the descending shell folds towards its lower lip.
     let curve;
     if(wide) {
-        if(v==='rising')curve=[0,.29,.88,1.27,.91,-.44,-.91];
+        if(v==='rising')curve=[0,.29,.88,1.01,.91,-.44,-.91];
         else if(v==='falling')curve=[.05,-.86,.94,-1.34,.79,.53,.74];
-        else curve=[0,-.32,.53,1.4,.95,.62,-.42];
+        else curve=[0,-.32,.44,1.08,.94,.46,-.47];
     }else if(v==='level' || (fx==='quick' && v!=='rising')){
         curve=v==='level'?[0,-.17,.23,.26,.81,.24,-.12]:[0,.13,.5,-.51,.79,-.08,.24];
     }else if(heavy){
@@ -68,10 +68,10 @@ function projected(d){
     }
     const [x0,h0,x1,h1,x2,h2,h3]=curve;
     const depth=wide?.41:heavy?.33:fx==='razor'?.18:swift?.108:.22;
-    const thick=wide ? v==='rising'?1.14:v==='falling'?-.86:1 : side;
+    const thick=wide ? v==='rising'?1.14:v==='falling'?-1.06:1 : side;
     const path=(u,layer=0)=>{
-        const x=cubic(x0,x1,x2,1,u);
-        const h=cubic(mix(h0,start,.33),h1,h2,h3,u);
+        const x=cubic(flanked?x0:0,x1,x2,1,u);
+        const h=cubic(flanked?h0:(tip.y-y)/r,h1,h2,h3,u);
         const edge=depth*Math.sin(Math.PI*u)*layer*thick;
         return local(x+edge*.32,h+edge);
     };
@@ -89,7 +89,9 @@ function shell(c,from,path,p,colors){
     c.closePath();paint(c,shading);
 }
 
-function brush(c,path,lo,hi,kind,colors,r){
+function brush(c,curve,lo,hi,kind,colors,r){
+    // Sharpen the moving leading edge as well as the dissolving tail.
+    const path=(u,h=0)=>curve(u,h*ease((hi-u)*9)*ease((u-lo)*10));
     const [shade,light,edge]=colors;
     const start=path(lo),end=path(hi);
     const gradient=c.createLinearGradient(...start,...end);
@@ -140,7 +142,7 @@ export function sweep(c,d){
     if(style==='off' || age>=duration || flight<=0)return;
     const {path,grip,tip}=projected(d);
     const tail=ease(age/duration);
-    const progress=.84*flight**1.56+.16*ease(age/.15);
+    const progress=.89*flight**1.88+.11*ease(age/.15);
     const lo=tail*.79;
     c.save();
     c.globalAlpha*=ease(flight*1.63)*(1-tail);

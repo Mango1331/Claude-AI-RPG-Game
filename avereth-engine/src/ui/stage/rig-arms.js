@@ -40,8 +40,17 @@ export const jointTransform=(p,key)=>{
 
 // Keep the palm over the handle. Only the visible length of a turning
 // blade changes when the stroke passes through the plane of the screen.
-export const propLayer=(prop,weapon)=>!prop||weapon==='bow'?prop:
-    '<g data-joint="weaponScale">'+prop+'</g>';
+export function propLayer(prop,weapon) {
+    if(!prop||weapon==='bow')return prop;
+    // The far arm is painted behind the chest and shaft. Show curled
+    // fingertips in front of the wood only while the hands share the prop.
+    const spacing=weapon==='spear'?34:weapon==='staff'||weapon==='focus'?26:0;
+    const glove=spacing?`<g transform="translate(0 -${spacing})"><g data-joint="brace" transform="scale(0)">
+        <path d="M-5 -5L3 -6 6 -4 5 5 -4 6 -7 2Z" fill="#9d6044" stroke="#1b1721" stroke-width="1.7"/>
+        <path d="M-3 -3L4 -4M-5 0L5 -1M-4 3L4 2" stroke="#f1b66f" fill="none" stroke-width="1.4"/>
+    </g></g>`:'';
+    return '<g data-joint="weaponScale">'+prop+glove+'</g>';
+}
 
 // The drawing arm passes in front of its shoulder when the archer turns.
 // Shorten only the sleeve. The elbow translates with its lower edge.

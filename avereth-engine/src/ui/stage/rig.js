@@ -107,6 +107,7 @@ function framesOf(name,samples,loop,action) {
             const a=round(angle(i,t));
             const scale=landing?'fold':name==='body'&&p.stretch?'stretch':null;
             let transform=(root?position+' ':'')+`rotate(${a}deg)`;
+            if(name==='brace')transform=`scale(${a})`;
             if(name==='drawSleeve')transform=`scaleY(${angle(i,t).toFixed(4)})`;
             if(name==='drawReach')transform=`translateY(${a}px)`;
             if(name==='weaponScale')transform=`scaleY(${Math.min(1.2,Math.max(.1,a))})`;
@@ -187,7 +188,7 @@ export function playRig(el,action,duration=1000,recipe={},start) {
                 Math.min(115/duration,.10,(recipe.peak || .5)*.5);
             frames=[{...frames[0],transform:initial},...frames.filter(f=>f.offset>=blend)];
         }
-        if(frames.every(k=>k.transform===frames[0].transform&&k.opacity===frames[0].opacity))continue;
+        if(!(name==='brace'&&samples[0].brace)&&frames.every(k=>k.transform===frames[0].transform&&k.opacity===frames[0].opacity))continue;
         const animation=node.animate(frames,options);
         tracks.set(animation,{node,frames,options,action});
         animations.push(animation);

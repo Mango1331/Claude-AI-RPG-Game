@@ -1,4 +1,4 @@
-import { tau, mix, clamp, ease, noise, glow, paint, polygon, star, gem } from './combat-fx-light.js';
+import { tau, mix, ease, noise, glow, paint, polygon, star, gem } from './combat-fx-light.js';
 import { fan, arrow } from './combat-fx-blades.js';
 import { sweep } from './combat-fx-ribbon.js';
 export { bladeFlights } from './combat-fx-blades.js';
@@ -14,7 +14,7 @@ function point(c,{source,targets,variant,colors,fx,flight,age,r}){
     const dy=y-start.y;
     const length=Math.hypot(dx,dy);
     const wide=long?.105:.071;
-    const width=Math.min(length*p+r*.24,r*(long?2.45:1.75));
+    const width=length*p+r*.15;
     c.save();
     c.globalAlpha*=ease(flight*1.77)*(1-ease(age/.22));
     c.translate(mix(start.x,to.x,p),mix(start.y,y,p));

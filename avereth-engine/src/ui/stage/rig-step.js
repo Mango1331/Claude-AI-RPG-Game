@@ -1,4 +1,5 @@
-import { posture, pole, stride } from './rig-form.js';
+import { posture, stride } from './rig-form.js';
+import { carry, settle } from './rig-carry.js';
 
 // Heel strike → planted sole → toe off → trailing heel → lifted knee.
 // Each row is a point in one leg's cycle (ankle x/y relative to its hip,
@@ -11,7 +12,7 @@ const walks={
     sneak:[[16,-2,-4],[13,0,0],[7,0,0],[1,0,0],[-4,0,0],[-9,0,0],
         [-14,0,0],[-18,-4,12],[-13,-11,23],[-1,-13,15],[9,-11,7],[15,-7,4]]
 };
-export function steps(type,action,weapon,start,loop) {
+export function steps(type,action,weapon,start,loop,variant) {
     const run=action==='run',low=action==='sneak',small=type==='scout'||type==='goblin';
     const frames=walks[action],n=frames.length;
     const cycles=loop?1:run?2:1, total=cycles*n;
@@ -21,20 +22,17 @@ export function steps(type,action,weapon,start,loop) {
     };
     return Array.from({length:total+1},(_,i)=>{
         if(!loop && (i===0||i===total))return {...start,at:i/total};
-        const t=i%n/n,d=stride(t+.25),bounce=stride(2*t-.09),sway=stride(t+.21);
+        const t=i%n/n,bounce=stride(2*t-.09);
         const lean=(low?26:run?20:9)+(small?5:0)+3*bounce;
         const x=80,y=(low?125:run?109:109)+(low?2:run?7:4)*bounce;
         const feet=[...leg(70,i),...leg(89,i+n/2)];
-        const h=low?117:run?91:110;
-        const angle=weapon==='staff'?34:weapon==='spear'?55:weapon==='knife'?76:weapon?48:-27;
-        const near=pole(weapon)?[119+8*sway,h+5*d,angle+7*d]:
-            [89+(run?36:24)*sway,h-15*sway,angle+(run?12:19)*d];
-        const far=weapon==='bow'?[139-6*d,82+5*sway]:[117-(run?29:18)*sway,h+17*sway];
-        const p=posture(i/total,x,y,lean,...near,far,low?1:3,
-            (low?9:run?31:14)+(run?7:4)*stride(2*t+.06),feet,weapon==='bow'?18:-12);
+        const p=posture(i/total,x,y,lean,110,y,0,[125,y],low?1:3,
+            (low?9:run?31:14)+(run?7:4)*stride(2*t+.06),feet);
+        carry(p,weapon,action,t,variant);
         p.scarf+=8*stride(t-.2);
         p.plume+=11*stride(t+.1);
         p.jaw=run?4+3*bounce:0;
+        if(!loop)settle(p,start,Math.min(1,Math.min(i,total-i)/3));
         return p;
     });
 }

@@ -16085,6 +16085,59 @@
    ]
   },
   {
+   "id": "HANDEL-19",
+   "domaene": "HANDEL",
+   "titel": "Gewöhnlichen Handel als lokale Bühnenroutine buchen; Sonderhandel bleibt narrativ",
+   "status": "teilweise",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Nutzer-GPT-Feedback zur Handelsvereinfachung, 15.12.2026)",
+    "hinweis": "Zielrichtung für späteren Codex-Auftrag angenommen, keine Produktimplementierungsfreigabe; ENT-481."
+   },
+   "besitzstand": "Vorhandene Engine-Kauf-/Verkaufsbuchungen, Handels-HUD, Mengen- und Geldschutz; direkte Gildenroutine als Vorbild in der neuen Bühne (ENT-471).",
+   "rest": "Bekanntes Standardsortiment, belastbare lokale Preisgrundlage, direkte ausdrückliche Kauf-/Verkaufsentscheidung samt Menge und sichtbare Quittung mit vorhandener Buchungsgrenze; erzählerische Händlerbesonderheiten, Feilschen, Freitext und PULSE erhalten. Standarddienste nur als spätere Prüfidee.",
+   "beobachtung": "Qualitatives GPT-Feedback aus den Naturtestarchiven vom 11.12. und dem UI-Stand 52a197ec; keine neue Messung.",
+   "bedingung": "Erst nach persönlicher Abnahme des Charakter- und Fähigkeitenbuchs durch gesonderten Codex-Auftrag, als Zwischen-/Parallelaufgabe zur vorgesehenen Claude-Questforschung.",
+   "leitplanke": "Keine Wirtschaftssimulation, keine zweite Geld-/Inventarverwaltung; bestehende Preis- und Buchungsschutzregeln, PULSE, Eventlog und Revisionen erhalten. Konkrete Preis- und Dienstleistungsdetails offen.",
+   "einwaende": [],
+   "spielerwunsch": "Routinehandel wie direkte Gildenroutine vereinfachen, narrative Besonderheiten bewahren.",
+   "forschung": "E",
+   "codebelege": [],
+   "siehe": [
+    "HANDEL-01",
+    "HANDEL-02",
+    "HANDEL-03",
+    "HANDEL-05",
+    "HANDEL-06",
+    "HANDEL-09",
+    "HANDEL-14",
+    "HANDEL-18",
+    "ENT-417",
+    "ENT-429",
+    "ENT-430",
+    "ENT-439",
+    "ENT-471",
+    "ENT-481"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Nutzer-GPT-Feedback und späterer Auftragsrahmen",
+     "recherche/DISKUSSION_USER_GPT_HANDELSVEREINFACHUNG_20261215.md"
+    ],
+    [
+     "Direkte Gildenroutine",
+     "recherche/AVERETH_UI_EXPERIMENT_II/README.md"
+    ],
+    [
+     "Bühnenhandel IV",
+     "recherche/AVERETH_UI_EXPERIMENT_IV/REISE_UND_HANDEL.md"
+    ]
+   ]
+  },
+  {
    "id": "UI-31",
    "domaene": "UI",
    "titel": "Bühne als Hauptoberfläche für Avereth in SillyTavern",
@@ -29915,6 +29968,32 @@
     [
      "Abschluss der Kontinentkarte",
      "recherche/AVERETH_WELTERWEITERUNG_PHASE_1/README.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-481",
+   "titel": "Handelsvereinfachung als nachgelagerter Codex-Auftrag",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Nutzer-GPT-Diskussion vom 15.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Die Designrichtung Routinehandel über die bestehende Engine, besondere Handelsgespräche weiter narrativ, wurde für die weitere Planung angenommen. Erst das Charakter- und Fähigkeitenbuch abnehmen, dann den gesonderten Codex-Auftrag als Zwischen-/Parallelaufgabe zur vorgesehenen Claude-Questforschung starten. Keine automatische Produktänderung; konkrete Preise, Sortimentsregeln und mögliche direkte Dienstleistungen sind noch zu prüfen.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "15.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "HANDEL-19",
+    "ENT-471",
+    "ENT-417",
+    "ENT-429",
+    "ENT-430",
+    "ENT-439"
+   ],
+   "belege": [
+    [
+     "Nutzerentscheidung und Feedback",
+     "recherche/DISKUSSION_USER_GPT_HANDELSVEREINFACHUNG_20261215.md"
     ]
    ]
   }

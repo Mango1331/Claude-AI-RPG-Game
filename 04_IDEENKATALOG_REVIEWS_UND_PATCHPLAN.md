@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-15:** 207 Einträge (41 umgesetzt, 72 teilweise, 93 nicht umgesetzt, 1 ungeklärt) · 480 Entscheidungen.
+**Stand 2026-12-15:** 208 Einträge (41 umgesetzt, 73 teilweise, 93 nicht umgesetzt, 1 ungeklärt) · 481 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -162,6 +162,7 @@ Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Ausw
 | [HANDEL-16](ideenregister/REGISTER.md#handel-16) | Handelsbuchung: Lohn neben einem Verkauf (WAGE-01) und Annahme eines schon bezahlten Angebots (OFFER-PAID) | nicht umgesetzt | zurückgestellt · Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor persönlichem Usertest“, 11.12.2026) | WAGE-01: `coinRefusal` vergleicht die Beträge nicht. OFFER-PAID: `offer.accept` ohne Prüfung „schon bezahlt“.; Umsetzung bewusst zurückgestellt (Auftrag N9, 11.12.2026): nicht Voraussetzung für den persönlichen Usertest auf N9; Aufnahme erst nach dem Usertest und der Nutzerentscheidung. |
 | [HANDEL-17](ideenregister/REGISTER.md#handel-17) | Verfall von Zahlungs- und Quittungskarten bei Bestätigung mit Worten | nicht umgesetzt | zurückgestellt · Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor persönlichem Usertest“, 11.12.2026) | Karten verfallen, wenn der Spieler mit Worten statt über die Karte bestätigt; die Quittungskarte zeigt keinen Betrag.; Umsetzung bewusst zurückgestellt (Auftrag N9, 11.12.2026): nicht Voraussetzung für den persönlichen Usertest auf N9; Aufnahme erst nach dem Usertest und der Nutzerentscheidung. |
 | [HANDEL-18](ideenregister/REGISTER.md#handel-18) | Deterministische bezahlte Heilung (einmalig 30 % MaxHP je Leistung) | teilweise | beschlossen · Nutzer (Auftrag „Avereth – Fachplan großer User29-Verbesserungspatch“, 12.12.2026) – E3 = B, ENT-450 | Übernahme in einen regulären Stand (nicht beschlossen); unabhängige Abnahme (GPT-Diffreview) und natürliche Prüfung stehen aus. Vorheriger Rest: Heute heilt eine bezahlte Behandlung nur, wenn der Extraktor eine recover-Zeile meldet (User29 Zug 65: 0 HP). Geplant: Engine-Buchung bei Erfüllung der Leistung, gebunden an die Leistungsreferenz, genau einmal.; Übernahme nur nach unabhängiger Abnahme und ausdrücklicher Nutzerentscheidung. |
+| [HANDEL-19](ideenregister/REGISTER.md#handel-19) | Gewöhnlichen Handel als lokale Bühnenroutine buchen; Sonderhandel bleibt narrativ | teilweise | beschlossen · Nutzer (Nutzer-GPT-Feedback zur Handelsvereinfachung, 15.12.2026) | Bekanntes Standardsortiment, belastbare lokale Preisgrundlage, direkte ausdrückliche Kauf-/Verkaufsentscheidung samt Menge und sichtbare Quittung mit vorhandener Buchungsgrenze; erzählerische Händlerbesonderheiten, Feilschen, Freitext und PULSE erhalten. Standarddienste nur als spätere Prüfidee.; Erst nach persönlicher Abnahme des Charakter- und Fähigkeitenbuchs durch gesonderten Codex-Auftrag, als Zwischen-/Parallelaufgabe zur vorgesehenen Claude-Questforschung. |
 
 ### PLAN – Planner, Validierung und Spielerhoheit
 
@@ -748,6 +749,7 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-478](ideenregister/REGISTER.md#ent-478) | Atlas mit festen Kontinent- und Landeskarten und hybriden Ortskarten | festgelegt | Nutzer (Welterweiterung Phase 1, ergänzende Atlasentscheidung) | gilt |
 | [ENT-479](ideenregister/REGISTER.md#ent-479) | Kontinent Avereth und zwei unabhängige Randgebiete | festgelegt | Nutzer (Mini-Abschlussauftrag Kontinententwurf) | gilt |
 | [ENT-480](ideenregister/REGISTER.md#ent-480) | Beide Kontinentansichten dauerhaft erhalten und später umschaltbar machen | festgelegt | Nutzer (Abschlussentscheidung zum Kontinent im Auftrag Welterweiterung Phase 2) | gilt |
+| [ENT-481](ideenregister/REGISTER.md#ent-481) | Handelsvereinfachung als nachgelagerter Codex-Auftrag | festgelegt | Nutzer (Nutzer-GPT-Diskussion vom 15.12.2026) | gilt |
 
 ## Historische Quellen
 

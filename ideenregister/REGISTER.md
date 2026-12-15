@@ -1938,6 +1938,20 @@
 - **Siehe:** [ENT-450](#ent-450), [ENT-417](#ent-417)
 - **Belege:** [User29-Verbesserungspatch, Fachplan](../recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten) · [User29, Runordner mit Reviews](../testrun_10b/user-20261212-092111-287/README.md) · [User29-Verbesserungspatch, Umsetzung und interne Abnahme (P11, Experiment .288, nicht übernommen)](../recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md)
 
+<a name="handel-19"></a>
+
+### HANDEL-19 · Gewöhnlichen Handel als lokale Bühnenroutine buchen; Sonderhandel bleibt narrativ
+
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (Nutzer-GPT-Feedback zur Handelsvereinfachung, 15.12.2026) (Zielrichtung für späteren Codex-Auftrag angenommen, keine Produktimplementierungsfreigabe; ENT-481.) · **Forschung:** E
+- **Besitzstand:** Vorhandene Engine-Kauf-/Verkaufsbuchungen, Handels-HUD, Mengen- und Geldschutz; direkte Gildenroutine als Vorbild in der neuen Bühne (ENT-471).
+- **Offener Rest:** Bekanntes Standardsortiment, belastbare lokale Preisgrundlage, direkte ausdrückliche Kauf-/Verkaufsentscheidung samt Menge und sichtbare Quittung mit vorhandener Buchungsgrenze; erzählerische Händlerbesonderheiten, Feilschen, Freitext und PULSE erhalten. Standarddienste nur als spätere Prüfidee.
+- **Beobachtung:** Qualitatives GPT-Feedback aus den Naturtestarchiven vom 11.12. und dem UI-Stand 52a197ec; keine neue Messung.
+- **Bedingung:** Erst nach persönlicher Abnahme des Charakter- und Fähigkeitenbuchs durch gesonderten Codex-Auftrag, als Zwischen-/Parallelaufgabe zur vorgesehenen Claude-Questforschung.
+- **Leitplanke:** Keine Wirtschaftssimulation, keine zweite Geld-/Inventarverwaltung; bestehende Preis- und Buchungsschutzregeln, PULSE, Eventlog und Revisionen erhalten. Konkrete Preis- und Dienstleistungsdetails offen.
+- **Spielerwunsch:** Routinehandel wie direkte Gildenroutine vereinfachen, narrative Besonderheiten bewahren.
+- **Siehe:** [HANDEL-01](#handel-01), [HANDEL-02](#handel-02), [HANDEL-03](#handel-03), [HANDEL-05](#handel-05), [HANDEL-06](#handel-06), [HANDEL-09](#handel-09), [HANDEL-14](#handel-14), [HANDEL-18](#handel-18), [ENT-417](#ent-417), [ENT-429](#ent-429), [ENT-430](#ent-430), [ENT-439](#ent-439), [ENT-471](#ent-471), [ENT-481](#ent-481)
+- **Belege:** [Nutzer-GPT-Feedback und späterer Auftragsrahmen](../recherche/DISKUSSION_USER_GPT_HANDELSVEREINFACHUNG_20261215.md) · [Direkte Gildenroutine](../recherche/AVERETH_UI_EXPERIMENT_II/README.md) · [Bühnenhandel IV](../recherche/AVERETH_UI_EXPERIMENT_IV/REISE_UND_HANDEL.md)
+
 ## PLAN – Planner, Validierung und Spielerhoheit
 
 <a name="plan-01"></a>
@@ -7184,3 +7198,12 @@
 - **Inhalt/Grund:** Die geografische Ansicht mit Gelände und Gewässern und die politische Ansicht mit Grenzen, Zugehörigkeit und politischen Orten sind beide angenommen. Beide Fassungen bleiben dauerhaft erhalten. Der spätere Atlas soll wie bei bestehenden Ansichtswechseln zwischen ihnen wechseln können. Das ändert weder Ebene noch Spielerwissen oder Reise. Ebene 2 wird kampagnenübergreifend mit benannten Landschaften flächendeckend vorgegeben. Keine Integration und keine Freigabe neuer Landesinhalte durch diesen Beschluss.
 - **Siehe:** [WELT-33](#welt-33), [ENT-478](#ent-478), [ENT-479](#ent-479), [ENT-473](#ent-473)
 - **Belege:** [Abschluss der Kontinentkarte](../recherche/AVERETH_WELTERWEITERUNG_PHASE_1/README.md)
+
+<a name="ent-481"></a>
+
+### ENT-481 · Handelsvereinfachung als nachgelagerter Codex-Auftrag
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Nutzer-GPT-Diskussion vom 15.12.2026) · **Gültigkeit:** gilt · **Seit:** 15.12.2026
+- **Inhalt/Grund:** Die Designrichtung Routinehandel über die bestehende Engine, besondere Handelsgespräche weiter narrativ, wurde für die weitere Planung angenommen. Erst das Charakter- und Fähigkeitenbuch abnehmen, dann den gesonderten Codex-Auftrag als Zwischen-/Parallelaufgabe zur vorgesehenen Claude-Questforschung starten. Keine automatische Produktänderung; konkrete Preise, Sortimentsregeln und mögliche direkte Dienstleistungen sind noch zu prüfen.
+- **Siehe:** [HANDEL-19](#handel-19), [ENT-471](#ent-471), [ENT-417](#ent-417), [ENT-429](#ent-429), [ENT-430](#ent-430), [ENT-439](#ent-439)
+- **Belege:** [Nutzerentscheidung und Feedback](../recherche/DISKUSSION_USER_GPT_HANDELSVEREINFACHUNG_20261215.md)

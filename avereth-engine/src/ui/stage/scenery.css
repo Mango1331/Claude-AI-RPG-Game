@@ -34,7 +34,7 @@
 .avs-motes { display:none }
 @media (prefers-reduced-motion:no-preference) {
     #avs-stage[data-motion="full"] #avs-land .avs-motes {
-        display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden;
+        display:block;position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;
         color:#efed86;
     }
     #avs-land:is([data-scene="crystal-hall"],[data-scene="sanctum"]) .avs-motes { color:#8df2ff }

@@ -151,6 +151,7 @@ test('Stage III | browser caps detail to native size, honours personal images an
     assert.deepEqual(await measure('fit',210,400),['local',210,70]);
     assert.deepEqual(await measure('local',210,400),['local',210,93]);
     assert.equal(await page.locator('.avs-motes').count(),0);
+    await measure('local',900,600);
     await page.evaluate(()=>window.hall());
     await page.waitForSelector('.avs-motes',{state:'attached'});
     const motes = motion=>page.evaluate(motion=>{
@@ -160,7 +161,14 @@ test('Stage III | browser caps detail to native size, honours personal images an
     },motion);
     await page.emulateMedia({reducedMotion:'no-preference'});
     assert.deepEqual(await motes('full'),['block',2]);
+    // A running animation could still be obscured by the opaque ::after plate.
+    await page.locator('.avs-motes').evaluate(el=>el.getAnimations({subtree:true}).forEach(a=>{
+        a.pause();
+        a.currentTime=2250;
+    }));
+    const lit=await page.locator('#avs-land').screenshot();
     for (const setting of ['reduced','off']) assert.deepEqual(await motes(setting),['none',0]);
+    assert.ok(!lit.equals(await page.locator('#avs-land').screenshot()),'lights visible above the artwork');
     await page.emulateMedia({reducedMotion:'reduce'});
     assert.deepEqual(await motes('full'),['none',0]);
     await page.evaluate(()=>window.draw('local',true));

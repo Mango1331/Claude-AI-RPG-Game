@@ -1,5 +1,6 @@
 // Original artwork for Avereth. All paths are in the local coordinates of a joint.
 // No unique SVG identifiers, dynamic URLs, external styles or game text in markup.
+import { heroHead, foldedHood } from './rig-face.js';
 import { jointTransform, propLayer, sleeve } from './rig-arms.js';
 import { propArt } from './cast-palette.js';
 import { castBody } from './cast-art.js';
@@ -138,7 +139,7 @@ function cuff(c,length) {
         path(c[2],'M-6 -23 6 -22 5 -5 0 -3Z')+path(c[3],'M0 -24 6 -22 3 -8Z')+
         pen(gold,2,'M-8 -21 0 -18 8 -22M-6 -5 0 -3 6 -5'));
 }
-function arm(j,type,c,plate,far,weapon) {
+function arm(j,type,c,plate,far,weapon,trim) {
     const mage=type==='mage';
     const prop=(weapon==='bow')!==far?'':weapon==='staff'?staff:weapon==='sword'?blade(-88,steel[2]):
         weapon==='knife'?blade(-51,steel[2]):propArt(weapon);
@@ -150,13 +151,15 @@ function arm(j,type,c,plate,far,weapon) {
         mitten(fill,!prop&&(mage||!weapon));
     const hand=j(far?'farHand':'hand',0,28,propLayer(prop,weapon)+palm);
     const lower=j(far?'farElbow':'elbow',0,28,
-        ink(leather,'M-9 0Q0 -13 9 0L5 27H-6Z')+cuff(plate||iron,27)+hand);
+        ink(leather,'M-9 0Q0 -13 9 0L5 27H-6Z')+cuff(trim||plate||iron,27)+hand);
     const upper=ink(c[0],'M-11 -3 9 0 9 22 5 30 -9 27Z')+
         path(c[1],'M-8 9 8 7 8 19 -4 24Z')+path(c[2],'M-6 12 9 7 6 14 -1 19Z');
     const shoulder=plate?pauldron(plate,false):ink(c[1],'M-13 12Q-15 -9 -3 -10L8 -8 12 11 0 18Z')+
         path(c[2],'M-10 4Q-7 -11 7 -5L8 4 0 10Z')+pen(gold,2,'M-12 9 0 14 11 8')+star(0,3);
+    const rim=trim&&!plate?ink(trim[1],'M-12 0Q-4 -13 8 -7L12 0 7 -3 -4 -3Z')+
+        path(trim[2],'M-10 -1Q-5 -11 7 -6L9 -4 0 -6Z')+pen(trim[3],1.3,'M-5 -5 3 -7'):'';
     return j(far?'farShoulder':'shoulder',far?15:-14,-42,
-        j(far?'farArm':'arm',0,0,sleeve(upper,shoulder,lower,draw)));
+        j(far?'farArm':'arm',0,0,sleeve(upper,shoulder+rim,lower,draw)));
 }
 function leg(j,plate,far) {
     const c=plate||[dark,leather,hide,'#cd8959'];
@@ -173,11 +176,12 @@ function leg(j,plate,far) {
     return j(far?'farHip':'hip',far?9:-10,0,(ink(dark,'M-13 0 -7 -10 14 -5 8 42 -8 42Z')+path(leather,'M1 5 11 4 6 36 2 38 -3 23Z')+
         pen(hide,2,'M-8 24 7 29 M-4 30 6 32'))+lower);
 }
-function person(type,j,weapon) {
+function person(type,j,weapon,look) {
     const mage=type==='mage',warrior=type==='warrior',rogue=type==='rogue';
-    const c=mage?blue:type==='ranger'?green:warrior||rogue?red:smoke;
-    const plate=warrior?steel:null;
-    const head=mage?mageHead(j):warrior?helm(j):hood(c);
+    const c=look?.cloth||(mage?blue:type==='ranger'?green:warrior||rogue?red:smoke);
+    const plate=warrior?look?.armor||steel:null;
+    const head=look?heroHead(type,j,look):mage?mageHead(j):warrior?helm(j):hood(c);
+    const neck=look&&rogue?foldedHood(c,look.armor):collar(c,plate);
     // Cloth and plume follow through after the shoulder has settled.
     const scarf=j('scarf',-10,-49,
         ink(c[0],'M9 -2Q-8 -8 -19 2T-56 12L-48 18 -59 22Q-33 27 -13 11L4 5Z')+
@@ -187,8 +191,8 @@ function person(type,j,weapon) {
     return j('body',0,0,
         j('cape',-11,-48,group(cloak(c,rogue),rogue?'transform="scale(.95 .6)"':''))+scarf)+
         leg(j,plate,true)+leg(j,plate,false)+
-        j('chest',0,0,arm(j,type,c,plate,true,weapon)+j('skirt',0,0,tunic(type,c,plate))+
-            chest(c,plate)+belt+j('head',4,-51,head)+collar(c,plate)+arm(j,type,c,plate,false,weapon));
+        j('chest',0,0,arm(j,type,c,plate,true,weapon,look?.armor)+j('skirt',0,0,tunic(type,c,plate))+
+            chest(c,plate)+belt+j('head',4,-51,head)+neck+arm(j,type,c,plate,false,weapon,look?.armor));
 }
 const fur='#778398',pelt='#acb5c3',snow='#ebe7d7',shadow='#46516a';
 function paw(j,front,far) {
@@ -237,9 +241,9 @@ function mist(j) {
         path(smoke[2],'M-23 46Q-42 9 -11 -38L-14 -21 23 -56 8 -20 28 4 0 42 5 27Z'))+
         j('head',0,-9,gem(0,0)+pen(light,1.6,'M-20 0 0 -24 20 0 0 24Z')+star(0,0)));
 }
-export function drawActor(type,p,weapon,creature) {
+export function drawActor(type,p,weapon,creature,look) {
     const j=hinge(p);
     const art=creature?castBody(type,weapon,p):j('root',0,0,
-        type==='wolf'?wolf(j):type==='unknown'?mist(j):person(type,j,weapon));
+        type==='wolf'?wolf(j):type==='unknown'?mist(j):person(type,j,weapon,look));
     return `<svg class="avs-rig" data-rig="${type}" data-weapon="${weapon}" aria-hidden="true" focusable="false" width="100%" height="100%" viewBox="0 0 160 200" style="overflow:visible;pointer-events:none" stroke-linecap="round" stroke-linejoin="round">${art}</svg>`;
 }

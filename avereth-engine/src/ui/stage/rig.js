@@ -1,5 +1,6 @@
 // Display-only projection. No scene positions, actor ids, hidden profiles,
 // combat decisions or replacement timers are needed to draw a pose.
+import { paintLook } from './look.js';
 import { drawActor } from './rig-drawing.js';
 import { poses } from './rig-motion.js';
 import { creatureIndex, castType } from './cast-types.js';
@@ -29,7 +30,8 @@ export function rigType({archetype,role,kind,label,species}={}) {
 
 export function rig(f) {
     const type=rigType(f),weapon=equipment(type,f.weapon);
-    return drawActor(type,poses(type,'rest',weapon)[0],weapon,creatures.has(type));
+    const paint=f.kind==='pc'?paintLook(type,f.look):null;
+    return drawActor(type,poses(type,'rest',weapon)[0],weapon,creatures.has(type),paint);
 }
 
 const round=v=>Math.round(v*100)/100;
@@ -173,7 +175,7 @@ export function playRig(el,action,duration=1000,recipe={},start) {
         if(!node.animate)continue;
         if(name==='eyes') {
             if(action==='death')animations.push(node.animate([{opacity:1},{opacity:1,offset:.46},{opacity:0,offset:.8},{opacity:0}],options));
-            if(action==='idle'&&['mage','wolf','rogue'].includes(type))animations.push(node.animate(
+            if(action==='idle'&&['mage','wolf','rogue','warrior'].includes(type))animations.push(node.animate(
                 [{opacity:1},{opacity:1,offset:.66},{opacity:0,offset:.68},{opacity:1,offset:.706},{opacity:1}],options));
             continue;
         }

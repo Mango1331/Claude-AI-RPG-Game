@@ -1,8 +1,32 @@
-# Heldenatelier · Die Chronik
+# Heldenatelier · Ausrüstung und Chronik
 
 **[Gesamtprototyp öffnen oder herunterladen](Heldenatelier.html)** · [Erste Designstudie und drei Entwürfe](README.md) · [Daten der ersten Studie](BESTAND.md)
 
-15. Dezember 2026 · Konsolidierung zur persönlichen Sichtung. Der bisherige Vergleichsprüfstand [Avereth.html](Avereth.html) bleibt als eigener Forschungsstand erhalten. **Heldenatelier.html** enthält die neue, in sich geschlossene Fassung. Auf GitHub die Datei über *Download raw file* speichern und im Browser öffnen. Die Auswahl oben rechts wechselt den Beispielstand.
+15. Dezember 2026 · Gezielte Anpassung nach persönlicher Sichtung. Der bisherige Vergleichsprüfstand [Avereth.html](Avereth.html) bleibt als eigener Forschungsstand erhalten. **Heldenatelier.html** enthält die neue, in sich geschlossene Fassung. Auf GitHub die Datei über *Download raw file* speichern und im Browser öffnen. Die Auswahl oben rechts wechselt den Beispielstand.
+
+<a id="anprobe"></a>
+
+## Ausrüstung gemeinsam anprobieren
+
+**[Die aktuelle HTML-Datei herunterladen](Heldenatelier.html)** und im Browser öffnen. Die persönliche Sichtung bestätigt die Gestaltung des Heldenateliers. [ENT-487](../../ideenregister/REGISTER.md#ent-487) hält die gezielte Überarbeitung des Wechsels fest. Vor einer Produktübernahme steht die kurze Sichtung dieser Fassung aus.
+
+![Mira mit drei geplanten Änderungen, passenden Schilden und der Gesamtwirkung](saga/ansichten/Montur.jpg)
+
+### Ein Rundgang mit Mira
+
+1. **Inventar → Ausrüstung** öffnet die getragenen Stücke. Die vier Plätze an der Figur führen direkt zur jeweiligen Auswahl. Über **Anprobieren** auf einer Inventarkarte beginnt die Vorschau bereits mit diesem Stück.
+2. **Waffe → Nachtglas**, dann **Rüstung → Plattenpanzer der Wacht** und **Nebenhand → Mondschild** wählen. Jeweils die E-Ausführung ohne Ortszusatz verwenden. Links stehen Getragenes und Vorschau zusammen, in der Mitte nur passende Stücke. Die Suche findet auch Rang und Qualität. Ein weiterer Klick auf ein anderes Stück ersetzt nur den Plan für diesen Platz.
+3. **Gesamtwirkung** prüfen. MATK steigt von 28 auf 39, DEF von 8 auf 26 und MDEF von 13 auf 20. Sechs Angriffe gewinnen Rohkraft. Bei Arcane Wave sind es 93,5 → 104,5 vor Kampfeinflüssen. Die drei dauerhaften passiven Effekte gelten in beiden Rechnungen und lassen sich aufklappen. [Auf dem Smartphone](saga/ansichten/AnprobeSchmal.jpg) springt **Wirkung ↓** zur Bilanz und **Plätze ↑** zurück.
+4. Über den Rückpfeil an der Rüstung nur diesen Wechsel zurücknehmen. Mit Stab und Schild bleiben MATK 39, DEF 14 und MDEF 18. Den Panzer erneut wählen und **Änderungen übernehmen** drücken. Nun zeigen auch Charakterbogen, Fähigkeiten, Bühne und Buch den neuen Stand. Die beiden ersetzten Stücke liegen im Gepäck.
+5. Die Nebenhand erneut öffnen, **Ablegen** wählen und die Vorschau mit **Esc** schließen. Das Schild bleibt getragen. Dieselbe Auswahl mit **Änderungen übernehmen** bestätigen, um den Platz tatsächlich zu leeren.
+
+**Verwerfen**, das Schließkreuz, ein Klick außerhalb und Esc verwerfen den gesamten offenen Plan. Navigation zu anderen Ansichten setzt das Schließen des Fensters voraus. Bestätigte Ausrüstung bleibt beim Blättern und beim Wechsel zwischen Beispielen erhalten. Ein Neuladen der HTML-Datei stellt die Ausgangsstände wieder her. Die persönlichen Sterne werden separat gespeichert. Punkteentwürfe fließen nicht in die Anprobe ein.
+
+### Technische Grenze
+
+[Platzwahl und Vergleich](saga/anprobe.js) verwenden einen [gemeinsamen Entwurf](saga/montur.mjs). Jede Stelle verweist auf genau ein verfügbares Exemplar oder bleibt frei. Die Vorlage enthält die durch die Engine geprüften Einzelwechsel der acht Beispiele. Der Entwurf setzt das komplette geplante Ausrüstungsprofil ein und berechnet den Bogen mit `deriveCharacter` und `effectiveStats` neu. Bekannte Angriffe und Barrieren verwenden `rawPower` und `effectValue`. Die in diesen Beispielen vorhandenen passiven Merkmale sind dauerhaft. Die Anprobe erfindet keine zusätzlichen Ausrüstungseffekte.
+
+Beim Bestätigen werden Bestand, Platz und Zulässigkeit des gesamten Plans erneut geprüft. Erst danach ersetzt der fertige neue Beispielstand den bisherigen. Die Vorschau erzeugt keine Spielereignisse. Auch die lokale Bestätigung hat keine Verbindung zu SillyTavern. Für eine spätere Übernahme muss die Engine die gesamte Auswahl am dann gültigen Kampagnenstand prüfen und gemeinsam oder gar nicht buchen. Eine Folge separat gesendeter Einzelbefehle erfüllt das nicht.
 
 ## Mit der letzten Überfahrt beginnen
 
@@ -18,7 +42,7 @@ Mira steht wieder an dem Fluss, an dem sie auf Machtrang F aufgebrochen ist. Die
 2. **Den Verlauf ändern.** Im achten Kapitel die Sterne bei Linn und der letzten Überfahrt setzen. Unter den Kapitelbildern *Fassung A* öffnen und zu B wechseln. Das Floß ersetzt die letzte Überfahrt. Linn behält ihren Stern. Bei der Rückkehr zur ersten Fassung kommt die verworfene Markierung nicht wieder.
 3. **Den eigenen Weg sehen.** In *Klassenweg* führt Miras Spur von Mage über Funkenleserin und Spiegelhüterin zur Gezeitenweberin. Eine Station öffnen und zum Kapitel springen. *Höhepunkte* zeigt vierzehn ausgewählte Erfolge aus allen acht Kapiteln.
 4. **Eine wirkliche Wahl nachvollziehen.** Auf *Vor der Wahl* wechseln. Die zwei offenen Entscheidungen im Buch lesen. Über *Charakter → Sternbild → Evolutionen* prüfen, was zu diesem Zeitpunkt schon geschehen ist. Im Archivstand *Neue Klasse* dieselbe Seite öffnen und zur Bewegung der weiterentwickelten Flammenlanze springen.
-5. **Ein Fundstück anprobieren.** Unter *Nach dem Sieg → Inventar* die Häuptlingsaxt auswählen. *Wechsel prüfen* zeigt Original, Anprobe und die roten Rückgänge bei drei Angriffen. Auf der *Bühne* öffnen die Ziffern 1–9 außerhalb der Texteingabe die jeweiligen Fähigkeiten. Das Öffnen einer Kunst verbraucht nichts.
+5. **Ein Fundstück anprobieren.** Unter *Nach dem Sieg → Inventar* die Häuptlingsaxt auswählen. *Anprobieren* zeigt Original, Vorschau und die roten Rückgänge bei drei Angriffen. Auf der *Bühne* öffnen die Ziffern 1–9 außerhalb der Texteingabe die jeweiligen Fähigkeiten. Das Öffnen einer Kunst verbraucht nichts.
 
 Ein Klick auf den Stern löst die Markierung wieder. *Entwurf verwerfen* verwirft den freien Text und die Punkteplanung. Die persönlichen Sterne bleiben. Beim Standwechsel werden freie Eingabe, Anprobe und Punkte zurückgesetzt. Esc schließt das Detailfenster. Der Prüfstand sendet nichts an das Spiel.
 
@@ -29,7 +53,7 @@ Ein Klick auf den Stern löst die Markierung wieder. *Entwurf verwerfen* verwirf
 | [Bühne](saga/ansichten/Buehne.jpg) | Die Szene bleibt offen. Ein Gürtel führt direkt zur gewünschten Übung, daneben stehen vier kurze Wege zur Planung. Die freie Eingabe hat Vorrang vor den Tasten. |
 | [Charakter](saga/ansichten/Punkte.jpg) | Figur, Plätze und die unmittelbaren Folgen des Punkteentwurfs stehen im Sternensaal zusammen. Ein Klick auf einen Kampfwert schlüsselt seine Herkunft auf. |
 | [Inventar](saga/ansichten/Inventar.jpg) | Raster, Karten und [Liste](saga/ansichten/Liste.jpg) teilen Auswahl, Suche und Anprobe. Das goldene Wappen bezeichnet den Rang. Der türkisfarbene Stein steht für die Qualität. In der Karte stehen beide Bezeichnungen ausgeschrieben. Unbekannte Werte bleiben offen. |
-| [Wechsel prüfen](saga/ansichten/Vergleich.jpg) | Getragenes und Anprobe stehen nebeneinander. Sinkende Werte in den eigenen Angriffen oder Barrieren sind rot. Beide Zahlen und der Richtungspfeil bleiben sichtbar. Die Rohkraft ist ein Wert vor Abwehr und weiteren Kampfeinflüssen. |
+| [Anprobe](saga/ansichten/Vergleich.jpg) | Getragenes und Anprobe stehen nebeneinander. Sinkende Werte in den eigenen Angriffen oder Barrieren sind rot. Beide Zahlen und der Richtungspfeil bleiben sichtbar. Die Rohkraft ist ein Wert vor Abwehr und weiteren Kampfeinflüssen. |
 | [Fähigkeiten](saga/ansichten/Kunst.jpg) | Im Reisebuch bleibt die laufende Übung neben der Beschreibung sichtbar. Kosten, Reichweite, Wirkung, PP, Proficiency und Herkunft stehen offen. Die Formel erscheint auf Wunsch. *Vergleichen* hält die erste Kunst beim Wechsel fest. |
 | [Werdegang](saga/ansichten/Ashbridge.jpg) | Links stehen das Kapitelbild mit der heutigen persönlichen Figur, ein kurzer Text und die Kapitelübersicht. Rechts lassen sich die Aufzeichnungen durchsuchen und nach Thema filtern. [Auf schmalen Geräten](saga/ansichten/Schmal.jpg) folgen die Seiten aufeinander. |
 
@@ -80,7 +104,7 @@ Bei einer späteren Freigabe zuerst die Eindeutigkeit von Objekt und Ereignis, d
 
 [Prüfergebnis](saga/PRUEFUNG.json) · [Testlauf und Bildaufnahmen](saga/pruefen.cjs) · [Sternbild](saga/sterne.js) · [Gesamtansicht](saga/app.js)
 
-Die 116 Layoutprüfungen umfassen zwölf Breiten zwischen 320 und 1.440 Pixeln mit jeweils vier Chronikseiten und vier weiteren Ansichten, zwölf Dialogprüfungen und acht zusätzliche Listen- und Kartenprüfungen. Der Lauf kontrolliert horizontale Überläufe mit einer Toleranz von zwei Pixeln und die Höhe der illustrierten Seite. 192 Anlege- und Ablegeproben prüfen die erwartete Figur. 44 Aufrufe öffnen die Techniken über alle acht Beispiele, einschließlich Wiederholungen. Dazu kommen Textfokus, Pause, reduzierte Bewegung, gespeicherte und zurückgenommene Sterne, gesperrter Speicher, fremde Anfragen und Browserfehler. Die Messung belegt weder sämtliche möglichen Inhalte noch eine persönliche Spielabnahme.
+Die 137 Layoutprüfungen umfassen zwölf Breiten zwischen 320 und 1.440 Pixeln mit jeweils vier Chronikseiten, vier weiteren Ansichten und zwei Anproben sowie neun Sternbildprüfungen und acht zusätzliche Listen- und Kartenprüfungen. Der Lauf kontrolliert horizontale Überläufe mit einer Toleranz von zwei Pixeln und die Höhe der illustrierten Seite. 192 Anlege- und Ablegeproben prüfen beide Figuren und die Werte. Die [Datenprüfung der Anprobe](saga/montur-pruefen.mjs) vergleicht außerdem jeden Einzelwechsel und Rückwechsel mit den ursprünglichen Engine-Proben. Sie prüft vier Plätze zusammen sowie acht Ablehnungen ohne Teilübernahme. 44 Aufrufe öffnen die Techniken über alle acht Beispiele, einschließlich Wiederholungen. Dazu kommen Textfokus, Pause, reduzierte Bewegung, gespeicherte und zurückgenommene Sterne, gesperrter Speicher, fremde Anfragen und Browserfehler. Die Messung belegt weder sämtliche möglichen Inhalte noch eine persönliche Spielabnahme.
 
 Die lokale Chromium-Richtlinie der Testumgebung blockiert `file://`. Geprüft wurde die unveränderte HTML-Datei über einen kurzlebigen Server auf 127.0.0.1. Die Seite selbst hat keine externen Abhängigkeiten. Falls der eigene Browser lokale HTML-Dateien sperrt, lässt sich im Ordner der Datei mit `python3 -m http.server 8765 --bind 127.0.0.1` ein lokaler Server starten. Die Seite liegt dann unter `http://127.0.0.1:8765/Heldenatelier.html`.
 
@@ -88,5 +112,5 @@ Zum Nachbau im Forschungsordner gelten dieselben Voraussetzungen wie im [Verglei
 
 ```sh
 node saga/build.mjs "$UI_REPO/avereth-engine" ../../testrun_10b/user-20261215-024428-290/*.jsonl "$(node -p "require.resolve('esbuild')")"
-node saga/pruefen.cjs --bilder
+node saga/pruefen.cjs --ausruestung
 ```

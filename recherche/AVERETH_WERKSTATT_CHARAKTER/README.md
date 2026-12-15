@@ -1,6 +1,6 @@
 # Avereth · Heldenatelier
 
-> **Neue Fassung zur persönlichen Sichtung** · [Heldenatelier mit Chronik herunterladen](Heldenatelier.html) · [Miras Saga, Rundgang und Prüfungen](SAGA.md)
+> **Zur Abschlusssichtung** · [Heldenatelier mit gemeinsamer Anprobe herunterladen](Heldenatelier.html) · [Ausrüstungswechsel ausprobieren](SAGA.md#anprobe) · [Chronik und Prüfungen](SAGA.md)
 >
 > Die folgende erste Designstudie bleibt mit ihren drei getrennten Entwürfen erhalten.
 

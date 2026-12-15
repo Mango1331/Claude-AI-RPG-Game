@@ -4,7 +4,7 @@ Wegweiser zu Berichten, nicht zweite Statusdatei. Aktuelle Arbeiten und Freigabe
 
 ## Aktuelle Entwicklungsgrundlage
 
-- **Heldenatelier · Chronik** · [Konsolidierung, Proberunde und Prüfergebnisse](AVERETH_WERKSTATT_CHARAKTER/SAGA.md) · [Gesamtprototyp](AVERETH_WERKSTATT_CHARAKTER/Heldenatelier.html) · [Erste Vergleichsstudie](AVERETH_WERKSTATT_CHARAKTER/README.md)
+- **Heldenatelier · Ausrüstung und Chronik** · [Gemeinsame Anprobe zur Abschlusssichtung](AVERETH_WERKSTATT_CHARAKTER/SAGA.md#anprobe) · [Proberunde und Prüfergebnisse](AVERETH_WERKSTATT_CHARAKTER/SAGA.md) · [Gesamtprototyp](AVERETH_WERKSTATT_CHARAKTER/Heldenatelier.html) · [Erste Vergleichsstudie](AVERETH_WERKSTATT_CHARAKTER/README.md)
 - **Avereth · Vierstufiger Gesamtatlas** · [Desktop-Kartentisch](AVERETH_ATLAS/Kartentisch.html) · [Persönliche Prüfpfade](AVERETH_ATLAS/README.md) · [Kartenbaukasten und Nachweise](AVERETH_ATLAS/WERKSTATT.md)
 - **Welterweiterung IIIC · Städte und Wildnis** · [Übersicht](AVERETH_WELTERWEITERUNG_PHASE_3C/README.md) · [Kartentisch](AVERETH_WELTERWEITERUNG_PHASE_3C/Kartentisch.html) · [107 Siedlungen](AVERETH_WELTERWEITERUNG_PHASE_3C/GALERIE.md) · [Entscheidungsvorlage](AVERETH_WELTERWEITERUNG_PHASE_3C/01_ENTWURF.md) · [Werkstatt](AVERETH_WELTERWEITERUNG_PHASE_3C/02_WERKSTATT.md)
 - **Welterweiterung IIIB · Stadt- und Gebietskarten** · [Entscheidungsvorlage](AVERETH_WELTERWEITERUNG_PHASE_3B/README.md) · [Kartentisch](AVERETH_WELTERWEITERUNG_PHASE_3B/Kartentisch.html) · [Ortsübersicht](AVERETH_WELTERWEITERUNG_PHASE_3B/06_INDEX.md) · [Werkstatt](AVERETH_WELTERWEITERUNG_PHASE_3B/08_WERKSTATT.md)

@@ -30,6 +30,7 @@ export function scribe({action,escape,hint,pressed,select,search,modal,rig,badge
         cache.set(vault(),list);
         try{localStorage.setItem(vault(),JSON.stringify(list))}catch{disk=false}
     };
+    const locationOf=e=>state.worn.some(w=>w.anchor===e.item)?'Aktuell getragen':'Im Gepäck';
     function rebuild(){
         events=state.book.flatMap((c,ch)=>c.rows.map(e=>({...e,ch})));
         const known=new Set(events.map(key));
@@ -84,7 +85,7 @@ export function scribe({action,escape,hint,pressed,select,search,modal,rig,badge
     function entry(e){
         const id=key(e);
         const stamp=page===2?(e===events.filter(x=>x.cat==='class').at(-1)?'Heute':e===events[0]?'Ursprung':'Entwicklung'):kinds[e.cat][0];
-        const note=page===3?(e.past||e.obj?.source||(e.item?'Im Gepäck':kinds[e.cat][0])):e.desc;
+        const note=page===3?(e.past||e.obj?.source||(e.item?locationOf(e):kinds[e.cat][0])):e.desc;
         return `<div class="memory ${e.main?'major':''}">
         ${action('entry:'+id,`<span class="medal">${em(e)}</span><span class="entryCopy">
         <small>${label(e)} · ${stamp}${(page===1||query||cat)&&e.ch!=null?' · '+roman[e.ch]:''}</small>
@@ -95,7 +96,7 @@ export function scribe({action,escape,hint,pressed,select,search,modal,rig,badge
         return `<div class="memory tile">
             ${action('entry:'+key(e),`<span class="tileArt" style="--image:var(--${scene(e)})">${em(e)}</span>
                <span class="entryCopy"><small>${label(e)} · ${kinds[e.cat][0]}</small><strong>${escape(e.title)}</strong>
-               ${page===3?'<span>'+escape(e.past||e.obj&&e.desc||(e.item?'Im Gepäck':'Persönlich markiert'))+'</span>':''}</span>`,'inspectMemory')}
+               ${page===3?'<span>'+escape(e.past||e.obj&&e.desc||(e.item?locationOf(e):'Persönlich markiert'))+'</span>':''}</span>`,'inspectMemory')}
             ${mark(key(e))}</div>`;
     }
     function right(){
@@ -168,6 +169,11 @@ export function scribe({action,escape,hint,pressed,select,search,modal,rig,badge
         return 'redraw';
     }
     return {init,left,right,command,mark,details,
+        equipment:({pack,worn,avatar})=>{
+            // Keep the selected chapter and the current narrative variant.
+            state={...state,pack,worn,avatar};
+            rebuild();
+        },
         filter:(f,v)=>{if(f==='theme')cat=v;else query=v},
         title:()=>state.book[chapter].title,
         locate:v=>{const el=document.querySelector('[data-a="entry:'+v+'"]');el?.scrollIntoView({block:'nearest'});el?.focus({preventScroll:true})}

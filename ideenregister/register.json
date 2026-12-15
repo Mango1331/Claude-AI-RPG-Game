@@ -12532,21 +12532,22 @@
    "titel": "Erweiterter Ausrüstungsvergleich",
    "status": "teilweise",
    "entscheidung": {
-    "stand": "vorgeschlagen",
-    "durch": "Nutzer (Ideenvorrat 30.11.)",
-    "hinweis": "Erweiterungsidee, kein Implementierungsauftrag"
+    "stand": "beschlossen",
+    "durch": "Nutzer (persönliche Sichtung des Heldenateliers, 15.12.2026)",
+    "hinweis": "ENT-487. Der Auftrag gilt für den interaktiven Prototyp. Die Produktübernahme wartet auf die kurze Abschlusssichtung."
    },
    "besitzstand": "Grundvergleich im Inventar; E7-Vergleichstext",
-   "rest": "erweiterter Vergleich; erweiterter Vergleich UI-I5",
+   "rest": "Gemeinsame Anprobe im Prototyp umgesetzt. Vor einer späteren Produktintegration muss die Engine die gesamte Auswahl am dann gültigen Bestand prüfen und gemeinsam oder gar nicht buchen.",
    "bedingung": "",
-   "leitplanke": "keine zweite Berechnung",
+   "leitplanke": "Die vorhandenen Formeln verwenden. Keine Spielbuchungen durch die Vorschau, keine Teilbuchungen und keine automatische Übernahme beim Verlassen.",
    "einwaende": [],
-   "spielerwunsch": "",
+   "spielerwunsch": "Mehrere Plätze zusammen planen, die gesamte Wirkung sehen und einzelne Änderungen zurücknehmen. Änderungen übernehmen ist die einzige Bestätigung. Beim Schließen ohne Bestätigung verfällt der Entwurf.",
    "forschung": "A/G",
    "codebelege": [],
    "siehe": [
     "ENT-158",
-    "UI-31"
+    "UI-31",
+    "ENT-487"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -12583,10 +12584,14 @@
     [
      "Heldenatelier · Konsolidierung und Chronik",
      "recherche/AVERETH_WERKSTATT_CHARAKTER/SAGA.md"
+    ],
+    [
+     "Heldenatelier · Freigabe der Gestaltung und gemeinsame Anprobe",
+     "recherche/AVERETH_WERKSTATT_CHARAKTER/SAGA.md"
     ]
    ],
    "nutzen": "Verständlicher Vergleich von getragenen und verfügbaren Gegenständen, vorhandenen Werten und relevanten Auswirkungen; keine zweite Berechnung der Spielmechanik.",
-   "beobachtung": "Forschung G: Beobachtung: Bossloot-Sonderwaffen wurden in User15/18/21 nicht angelegt; in User22 beobachten (G11). UI-Experiment II (.290, 4b246b8f) · Angelegte Waffe und Rüstung samt wichtigen Effekten sind direkt im Status sichtbar. Beutestücke erscheinen getrennt von der aktiven Ausrüstung. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Am Fund die getragene Figur und eine Anprobe nebeneinanderstellen. Bei der Häuptlingsaxt aus User33 werden Änderungen an ATK, MATK und der Rohkraft der erlernten Künste sichtbar. Heldenatelier · Chronikprobe vom 15.12.2026 ohne Produktänderung. Der integrierte Vergleich trennt Rang und Qualität und kennzeichnet Verluste bei eigenen Techniken rot. Fund und Ausrüstung lassen sich im Schatzbuch markieren."
+   "beobachtung": "Forschung G: Beobachtung: Bossloot-Sonderwaffen wurden in User15/18/21 nicht angelegt; in User22 beobachten (G11). UI-Experiment II (.290, 4b246b8f) · Angelegte Waffe und Rüstung samt wichtigen Effekten sind direkt im Status sichtbar. Beutestücke erscheinen getrennt von der aktiven Ausrüstung. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Am Fund die getragene Figur und eine Anprobe nebeneinanderstellen. Bei der Häuptlingsaxt aus User33 werden Änderungen an ATK, MATK und der Rohkraft der erlernten Künste sichtbar. Heldenatelier · Chronikprobe vom 15.12.2026 ohne Produktänderung. Der integrierte Vergleich trennt Rang und Qualität und kennzeichnet Verluste bei eigenen Techniken rot. Fund und Ausrüstung lassen sich im Schatzbuch markieren. Die persönliche Sichtung bestätigt die Grundgestaltung. Anprobe mit Einzelrücknahme, Gesamtauswirkung und gemeinsamer Bestätigung im jeweiligen Beispiel. Keine Produktänderung."
   },
   {
    "id": "UI-I6",
@@ -30220,6 +30225,28 @@
     [
      "Übernahme des Handels auf A0 · .291",
      "recherche/AVERETH_HANDEL_291/UEBERNAHME.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-487",
+   "titel": "Heldenatelier beibehalten und Ausrüstungswechsel als gemeinsame Vorschau abschließen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (abschließendes Feedback zum Heldenatelier)",
+   "gueltig": "gilt",
+   "grund": "Charakteransicht, Fähigkeiten, Ausrüstung und Werdegang gefallen. Der Wechsel soll weniger gleichzeitig zeigen und die getragenen und geplanten Stücke, passende Alternativen sowie die Gesamtwirkung mit passiven Effekten und bekannten Fähigkeiten zusammenführen. Erst „Änderungen übernehmen“ bestätigt alles. Eine einzelne Änderung ist rücknehmbar. Beim Verlassen verfällt der offene Plan. Vor einer Produktübernahme folgt eine kurze Sichtung.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "15.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "UI-I5",
+    "UI-31"
+   ],
+   "belege": [
+    [
+     "Heldenatelier · Freigabe der Gestaltung und gemeinsame Anprobe",
+     "recherche/AVERETH_WERKSTATT_CHARAKTER/SAGA.md"
     ]
    ]
   }

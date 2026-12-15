@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-15:** 209 Einträge (42 umgesetzt, 72 teilweise, 94 nicht umgesetzt, 1 ungeklärt) · 486 Entscheidungen.
+**Stand 2026-12-15:** 209 Einträge (42 umgesetzt, 72 teilweise, 94 nicht umgesetzt, 1 ungeklärt) · 487 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -756,6 +756,7 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-484](ideenregister/REGISTER.md#ent-484) | Wildnis auf Ebene 3, übliche Gefahr und regionale Stadtvorlagen | festgelegt | Nutzer (Auftrag Welterweiterung Phase 3C und Ergänzung zur Wiederverwendung) | gilt |
 | [ENT-485](ideenregister/REGISTER.md#ent-485) | Atlas mit vier Ebenen, Mein Standort und bekannten Auftragszielen | festgelegt | Nutzer (Auftrag Atlas · Überarbeitung 3C und Abschluss der vier Kartenebenen) | gilt |
 | [ENT-486](ideenregister/REGISTER.md#ent-486) | Handel 291 einschließlich Spielbühne auf der regulären Entwicklungslinie A0 | festgelegt | Nutzer (Übernahmeauftrag nach positivem GPT-Review) | gilt |
+| [ENT-487](ideenregister/REGISTER.md#ent-487) | Heldenatelier beibehalten und Ausrüstungswechsel als gemeinsame Vorschau abschließen | festgelegt | Nutzer (abschließendes Feedback zum Heldenatelier) | gilt |
 
 ## Historische Quellen
 

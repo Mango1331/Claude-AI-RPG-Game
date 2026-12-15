@@ -17,7 +17,8 @@ fs.writeFileSync('Heldenatelier.html',`<!doctype html>
 <title>Avereth · Heldenatelier</title><style>${font}
 :root{${scenes}}
 ${fs.readFileSync('quelle/stil.css','utf8')}
-${fs.readFileSync('saga/stil.css','utf8')}</style></head>
+${fs.readFileSync('saga/stil.css','utf8')}
+${fs.readFileSync('saga/anprobe.css','utf8')}</style></head>
 <body><main id="lab"></main><dialog id="detail"></dialog><div role="status" id="status"></div>
 <script id="data" type="application/json">${safe}</script><script>${code}</script>
 <!-- ${licenses} -->

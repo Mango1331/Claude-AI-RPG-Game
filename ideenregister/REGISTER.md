@@ -2346,16 +2346,17 @@
 
 ### UI-I5 · Erweiterter Ausrüstungsvergleich
 
-- **Umsetzung:** teilweise · **Entscheidung:** vorgeschlagen – Nutzer (Ideenvorrat 30.11.) (Erweiterungsidee, kein Implementierungsauftrag) · **Forschung:** A/G
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (persönliche Sichtung des Heldenateliers, 15.12.2026) (ENT-487. Der Auftrag gilt für den interaktiven Prototyp. Die Produktübernahme wartet auf die kurze Abschlusssichtung.) · **Forschung:** A/G
 - **Möglicher Nutzen / Leitplanke (wortgleich):** Verständlicher Vergleich von getragenen und verfügbaren Gegenständen, vorhandenen Werten und relevanten Auswirkungen; keine zweite Berechnung der Spielmechanik.
 - **Besitzstand:** Grundvergleich im Inventar; E7-Vergleichstext
-- **Offener Rest:** erweiterter Vergleich; erweiterter Vergleich UI-I5
-- **Beobachtung:** Forschung G: Beobachtung: Bossloot-Sonderwaffen wurden in User15/18/21 nicht angelegt; in User22 beobachten (G11). UI-Experiment II (.290, 4b246b8f) · Angelegte Waffe und Rüstung samt wichtigen Effekten sind direkt im Status sichtbar. Beutestücke erscheinen getrennt von der aktiven Ausrüstung. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Am Fund die getragene Figur und eine Anprobe nebeneinanderstellen. Bei der Häuptlingsaxt aus User33 werden Änderungen an ATK, MATK und der Rohkraft der erlernten Künste sichtbar. Heldenatelier · Chronikprobe vom 15.12.2026 ohne Produktänderung. Der integrierte Vergleich trennt Rang und Qualität und kennzeichnet Verluste bei eigenen Techniken rot. Fund und Ausrüstung lassen sich im Schatzbuch markieren.
-- **Leitplanke:** keine zweite Berechnung
+- **Offener Rest:** Gemeinsame Anprobe im Prototyp umgesetzt. Vor einer späteren Produktintegration muss die Engine die gesamte Auswahl am dann gültigen Bestand prüfen und gemeinsam oder gar nicht buchen.
+- **Beobachtung:** Forschung G: Beobachtung: Bossloot-Sonderwaffen wurden in User15/18/21 nicht angelegt; in User22 beobachten (G11). UI-Experiment II (.290, 4b246b8f) · Angelegte Waffe und Rüstung samt wichtigen Effekten sind direkt im Status sichtbar. Beutestücke erscheinen getrennt von der aktiven Ausrüstung. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Am Fund die getragene Figur und eine Anprobe nebeneinanderstellen. Bei der Häuptlingsaxt aus User33 werden Änderungen an ATK, MATK und der Rohkraft der erlernten Künste sichtbar. Heldenatelier · Chronikprobe vom 15.12.2026 ohne Produktänderung. Der integrierte Vergleich trennt Rang und Qualität und kennzeichnet Verluste bei eigenen Techniken rot. Fund und Ausrüstung lassen sich im Schatzbuch markieren. Die persönliche Sichtung bestätigt die Grundgestaltung. Anprobe mit Einzelrücknahme, Gesamtauswirkung und gemeinsamer Bestätigung im jeweiligen Beispiel. Keine Produktänderung.
+- **Leitplanke:** Die vorhandenen Formeln verwenden. Keine Spielbuchungen durch die Vorschau, keine Teilbuchungen und keine automatische Übernahme beim Verlassen.
+- **Spielerwunsch:** Mehrere Plätze zusammen planen, die gesamte Wirkung sehen und einzelne Änderungen zurücknehmen. Änderungen übernehmen ist die einzige Bestätigung. Beim Schließen ohne Bestätigung verfällt der Entwurf.
 - **Aliase:** `INV:H-A10`
 - **Historische Kennungen:** `UI-I5`
-- **Siehe:** [ENT-158](#ent-158), [UI-31](#ui-31)
-- **Belege:** [04 UI-Ideenvorrat (vor Umstellung)](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/b60b07c/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026) · [E-HUD .262](../recherche/AVERETH_262_CLAUDE_E_BALANCE_VERTIEFUNG_UND_ENTSCHEIDUNGSVORLAGE.md) · [Forschung G (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md) · [Bestätigte Forschung-G-Entscheidung](../recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g11) · [Runde II · Bericht und Abnahme](../recherche/AVERETH_UI_EXPERIMENT_II/README.md) · [Heldenatelier · interaktive Designforschung](../recherche/AVERETH_WERKSTATT_CHARAKTER/README.md) · [Heldenatelier · Konsolidierung und Chronik](../recherche/AVERETH_WERKSTATT_CHARAKTER/SAGA.md)
+- **Siehe:** [ENT-158](#ent-158), [UI-31](#ui-31), [ENT-487](#ent-487)
+- **Belege:** [04 UI-Ideenvorrat (vor Umstellung)](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/b60b07c/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026) · [E-HUD .262](../recherche/AVERETH_262_CLAUDE_E_BALANCE_VERTIEFUNG_UND_ENTSCHEIDUNGSVORLAGE.md) · [Forschung G (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md) · [Bestätigte Forschung-G-Entscheidung](../recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g11) · [Runde II · Bericht und Abnahme](../recherche/AVERETH_UI_EXPERIMENT_II/README.md) · [Heldenatelier · interaktive Designforschung](../recherche/AVERETH_WERKSTATT_CHARAKTER/README.md) · [Heldenatelier · Konsolidierung und Chronik](../recherche/AVERETH_WERKSTATT_CHARAKTER/SAGA.md) · [Heldenatelier · Freigabe der Gestaltung und gemeinsame Anprobe](../recherche/AVERETH_WERKSTATT_CHARAKTER/SAGA.md)
 
 <a name="ui-i6"></a>
 
@@ -7264,3 +7265,12 @@
 - **Inhalt/Grund:** Den geprüften Stand 0c17b4f7 vollständig übernehmen. Beim Ankauf gelten 75 Prozent für Monsterressourcen und 50 Prozent für Ausrüstung und gewöhnliche Handelswaren. Preise bleiben dynamisch über die Ränge hinweg. Vollständig ausverkaufte Standardlose können nach 24 Spielstunden nachgeliefert werden. Die fünf Beobachtungspunkte in HANDEL-19 bleiben späteren Usertests vorbehalten.
 - **Siehe:** [HANDEL-19](#handel-19), [ENT-481](#ent-481)
 - **Belege:** [Übernahme des Handels auf A0 · .291](../recherche/AVERETH_HANDEL_291/UEBERNAHME.md)
+
+<a name="ent-487"></a>
+
+### ENT-487 · Heldenatelier beibehalten und Ausrüstungswechsel als gemeinsame Vorschau abschließen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (abschließendes Feedback zum Heldenatelier) · **Gültigkeit:** gilt · **Seit:** 15.12.2026
+- **Inhalt/Grund:** Charakteransicht, Fähigkeiten, Ausrüstung und Werdegang gefallen. Der Wechsel soll weniger gleichzeitig zeigen und die getragenen und geplanten Stücke, passende Alternativen sowie die Gesamtwirkung mit passiven Effekten und bekannten Fähigkeiten zusammenführen. Erst „Änderungen übernehmen“ bestätigt alles. Eine einzelne Änderung ist rücknehmbar. Beim Verlassen verfällt der offene Plan. Vor einer Produktübernahme folgt eine kurze Sichtung.
+- **Siehe:** [UI-I5](#ui-i5), [UI-31](#ui-31)
+- **Belege:** [Heldenatelier · Freigabe der Gestaltung und gemeinsame Anprobe](../recherche/AVERETH_WERKSTATT_CHARAKTER/SAGA.md)

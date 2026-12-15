@@ -67,3 +67,8 @@ for(const kind of ['edit','swipe','regenerate']){
     assert.ok(routes(v).some(e=>e.n===46));
     console.log(kind,'M46 erhalten, M84/M86 verworfen');
 }
+
+const {checkFittings}=await import('./montur-pruefen.mjs');
+const {deriveCharacter}=await import(root+'/src/derived.js');
+const {effectiveStats}=await import(root+'/src/passives.js');
+checkFittings(data.states,sheet=>({values:deriveCharacter(sheet,c),effective:effectiveStats(sheet,c)}));

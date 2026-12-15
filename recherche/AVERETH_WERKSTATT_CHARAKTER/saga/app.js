@@ -1,3 +1,4 @@
+import {atelier} from './anprobe.js';
 import {rig,playRig} from 'engine/ui/stage/rig.js';
 import {deriveCharacter,rawPower,rawPowerText} from 'engine/derived.js';
 import {effectValue} from 'engine/skills.js';
@@ -48,8 +49,23 @@ const grade=x=>[x?.rank?'Rang '+x.rank:null,x?.quality?quality(x):null].filter(B
 const part=(x,n=46)=>art(thing(x,state.avatar),n);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const book=scribe({action,escape,hint,pressed,select,search,modal,rig,badge,part});
+const outfit=atelier({dialog,current:()=>state,part,grade,power,badge,vals,slotText,escape,action,hint,pressed,disable,de,delta,search,
+    calculate:sheet=>({values:deriveCharacter(sheet,content),effective:effectiveStats(sheet,content)}),
+    publish(next,count){
+        states[states.indexOf(state)]=next;
+        state=next;
+        book.equipment(next);
+        pick=matches().find(x=>x.anchor===pick?.anchor)||matches()[0];
+        draw(true);
+        const status=$('#status');
+        status.textContent=count===1?'Änderung übernommen':count+' Änderungen übernommen';
+        clearTimeout(notice);
+        notice=setTimeout(()=>status.textContent='',2600);
+    }
+});
+let notice;
 let reading=[],tab=3,state,paused=reduce,draft='',slot='',sort='',category='',rank='',qualityPick='',query='',
-    bagView='',source='',skillKind='',skillSearch='',known,pin,preview,plan={},pick,asWorn=false;
+    bagView='',source='',skillKind='',skillSearch='',known,pin,plan={},pick;
 function resetBag(){
     category=rank=qualityPick=query=slot=source='';
 }
@@ -59,7 +75,6 @@ function load(id){
     plan={};resetBag();draft='';sort=skillKind=skillSearch='';
     pin=null;known=state.skills.find(s=>s.id==='mage.arcane_wave')||state.skills[1];
     pick=state.pack.find(i=>i.sample)||state.pack.findLast(i=>i.on)||state.pack[0];
-    asWorn=false;
 }
 const spent=()=>Object.values(plan).reduce((a,b)=>a+b,0);
 function trial(picks=plan){
@@ -87,9 +102,8 @@ function pools(){
 }
 function slots(){
     return `<div class="slots">${Object.entries(slotText).map(([k,t])=>{
-        const w=state.worn.find(w=>w.slot===k);
-        const item=preview&&pick?.slot===k?(pick.on?pick:null):w;
-        return action('slot:'+k,(item?part(item):icon('shield',26))+`<small>${t}</small>`,'socket',hint(t+' · '+(item?.name||'Leer'))+' '+pressed(preview&&k===pick?.slot));
+        const item=state.worn.find(w=>w.slot===k);
+        return action('slot:'+k,(item?part(item):icon('shield',26))+`<small>${t}</small>`,'socket',hint(t+' · '+(item?.name||'Leer')));
     }).join('')}</div>`;
 }
 function halo(){
@@ -101,7 +115,7 @@ function halo(){
 }
 function stage(){
     const {pc,avatar,label}=state;
-    const figure=preview?.figure||avatar;
+    const figure=avatar;
     const spell=tab===1;
     const multi=spell&&known.range?.area;
     const practice=spell&&known.attack,melee=practice&&known.range?.band==='ENGAGED';
@@ -116,8 +130,7 @@ function stage(){
         <div class="class">${escape(pc.cls)}</div><div class="ranks"><span>Macht ${pc.power}</span>${icon('star',11)}<span>Gilde ${pc.guild||'–'}</span></div></div>
         ${spell?'':tab===4?shortcuts():slots()}
         <div class="stageLabel">${spell?action('play',icon('reset',16)+' Übungsbild · '+escape(known.name),'playback'):
-        preview?action('wear',icon('swap',16)+' Anprobe · Original zeigen','playback glow'):
-        tab===2&&pick?.on?action('wear','Anprobe zeigen','playback'):''}</div>
+        tab===2?action('outfit',icon('swap',17)+' Ausrüstung','playback glow'):''}</div>
     </div>
     ${spell?library():pools()}
     ${tab===4?`<div class="belt">${state.skills.map((s,i)=>action('skill:'+i,badge(s,39)+(i<9?'<small>'+(i+1)+'</small>':''),'',hint(s.name)+' '+pressed(known===s&&tab===1))).join('')}</div>`:''}</aside>`;
@@ -271,13 +284,13 @@ function inspectItem(){
     if(!change)return `<div class="inspect">${desc}<p>${[tagline,pick.units+' im Gepäck'].filter(Boolean).join(' · ')}</p>
         ${pick.source==='Sonderbeute'?action('loot','Fund ansehen '+icon('star'),'outline'):''}</div>`;
     const before=state.values,after=change.values;
+    const differences=Object.keys(vals).filter(k=>before[k]!==after[k])
+        .map(k=>`<span>${vals[k]} ${delta(before[k],after[k])}</span>`).join('');
     return `<div class="inspect">
         ${desc}
-        <p class="swapline">${tagline?tagline+'　·　':''}${worn?'Ablegeprobe':other?'Ersetzt '+escape(other.name):'Freier Platz'}</p>
-        <div class="deltas" aria-live="polite">${['atk','matk','def','mdef'].map(k=>`<div class="${before[k]!==after[k]?'different':''}"><small>${vals[k]}</small>
-            <b>${before[k]} → ${after[k]}</b>${delta(before[k],after[k])}</div>`).join('')}</div>
-        <div class="row actions">${action('wear',icon('swap',16)+(asWorn?(worn?'Ohne zeigen':'Anprobe'):'Original'),'outline',pressed(!asWorn))}
-        ${action('check',worn?'Ablegen prüfen':'Wechsel prüfen','gold')}</div>
+        <p class="swapline">${tagline?tagline+' · ':''}${other?'Getragen · '+escape(other.name):'Freier Platz'}</p>
+        <div class="candidate"><div>${differences||'Gleiche Werte'}</div>
+        ${action('check',icon('swap',16)+' Anprobieren','gold')}</div>
         </div>`;
 }
 function bag(){
@@ -305,7 +318,7 @@ function bag(){
           <span class="itemName">${escape(x.name)}<small>${mode==='list'&&x.slot?'<span class="kindLine">'+slotText[x.slot]+seals(x)+'</span>':itemInfo(x)}</small></span>
           ${resultLabel(x)?'<b class="score">'+resultLabel(x)+'</b>':''}
           ${x.units>1?'<b class="qty">×'+x.units+'</b>':''}${x.rank?'<small class="grade">'+icon('crest',11)+escape(x.rank)+'</small>':''}
-          ${mode==='grid'&&x.quality?'<small class="gemGrade" '+hint('Qualität · '+quality(x))+'>'+icon('INT',12)+'<span>'+quality(x)+'</span></small>':''}`,'item',
+          ${mode==='grid'&&x.quality?'<small class="gemGrade" '+hint('Qualität · '+quality(x))+'>'+icon('INT',12)+'</small>':''}`,'item',
           hint(x.name+' · '+itemInfo(x)+' · '+x.units)+' '+pressed(pick===x))).join('')||empty('bagReset')}</div>
         </div><div class="inspection">${inspectItem()}</div>`;
 }
@@ -327,8 +340,6 @@ function draw(keep=false){
     const scroll=Object.fromEntries([...document.querySelectorAll('[data-scroll]')].map(e=>[e.dataset.scroll,e.scrollTop]));
     const active=document.activeElement,wasText=active?.dataset?.search,pos=active?.selectionStart;
     const y=window.scrollY;
-    const change=tab===2&&(pick?.on||pick?.off);
-    preview=change&&!asWorn?change:null;
     $lab.className=['sky','journal','sky','journal','field'][tab]+' panel'+tab+(paused?' paused':'');
     $lab.innerHTML=bar()+`<div class="shell"><div class="folio">
         ${spread()}</div><footer><div class="stamp">${icon('star',16)}Probestand · keine Buchung</div>
@@ -348,7 +359,7 @@ function draw(keep=false){
         stop();
         reading=playRig($('.actor'),'idle',3400);
         if(paused)for(const a of reading)a.pause();
-    }else animate(preview?.figure||state.avatar,tab===1?known:null,paused);
+    }else animate(state.avatar,tab===1?known:null,paused);
 }
 function modal(title,html,top='Heldenatelier'){
     dialog.innerHTML=`<div class="modalBody">${action('close',icon('close',20),'close',hint('Schließen'))}
@@ -377,17 +388,6 @@ function showLoot(x){
     modal(escape(x.name),`<div class="honour">${part(x,88)}<div>${x.source||'Fund'} ${x.turn?'· Zug '+x.turn:''}</div></div>
     <p>${itemInfo(x)} · ${x.units} im Gepäck</p>${action('find:'+state.pack.indexOf(x),'Im Inventar ansehen '+icon('arrow'),'gold')}`,'Erinnerung an den Fund');
 }
-function check(){
-    const change=pick.off||pick.on;
-    const next=change.values;
-    modal(escape(pick.name),`<div class="mirror"><div>${rig(state.avatar)}<small>Getragen</small></div>
-      <div>${rig(change.figure)}<small>${pick.on?'Anprobe':'Ohne dieses Stück'}</small></div></div>
-      <p class="kindLine">${seals(pick)}${pick.source||'Bestand'}</p>
-      ${Object.keys(vals).filter(k=>next[k]!==state.values[k]).map(k=>pair(vals[k],state.values[k]+' → '+next[k]+delta(state.values[k],next[k]))).join('')||'<p>Die angezeigten Werte bleiben gleich.</p>'}
-      ${influence(next)}
-      <p>Diese Probe endet vor dem Senden. Ein Klick auf eine Kunst öffnet wieder den getragenen Zustand.</p>
-      ${action('close','Zurück zur Auswahl','gold')}`,pick.on?'Ausrüsten prüfen':'Ablegen prüfen');
-}
 function showSky(axis,mode='stats',family){
     const req=axis||scales(known)[0];
     const branch=state.attributes.find(a=>a.key===req&&state.skills.some(s=>scales(s).includes(a.key)))||
@@ -400,11 +400,11 @@ function booksHelp(){
     <p><b>Werdegang</b> · Blättere durch die Bilder unter dem Kapitel. Die Suche erfasst alle Kapitel. M bezeichnet die Nachricht im Archiv. Mira und die beiden Startproben sind erfunden. „Volles Gepäck“ ergänzt Mastery um Testdaten. Die Optik ist eine Kostümprobe.</p>
     <p><b>Miras Saga</b> · Merke dir die letzte Überfahrt. Unter den Kapitelbildern kannst du mit „Fassung A“ den letzten Zug ersetzen. Beim Verwerfen einer Wegmarke wird auch ihr Stern gelöscht.</p>
     <p><b>Bühne</b> · Ziffern 1–9 öffnen die Künste in der Leiste. Die Lichtmarke und die Ringe zeigen eine Übung. Esc schließt Fenster.</p>
-    <p><b>Anprobe</b> · Wähle einen Platz und vergleiche die Silhouetten. Attributentwurf und Anprobe beginnen beide mit dem getragenen Zustand. Es gibt keine Buchung oder Modellverbindung.</p>
+    <p><b>Anprobe</b> · Öffne im Inventar „Ausrüstung“ oder wähle einen Platz an der Figur. Plane mehrere Wechsel und bestätige mit „Änderungen übernehmen“. Schließen verwirft den Plan. Bestätigte Stücke bleiben bis zum Neuladen im jeweiligen Beispiel. Der Punkteentwurf ist unabhängig. Keine Spielbuchung.</p>
     ${action('close','Weiter','gold')}`,'Designstudie · offline');
 }
 function pickFromFilter(){
-    pick=matches()[0];asWorn=false;
+    pick=matches()[0];
 }
 function click(e){
     const button=e.target.closest('button[data-a]');
@@ -443,7 +443,7 @@ function click(e){
             return;
         }
         case 'play':paused=false;break;
-        case 'reset':draft='';plan={};resetBag();bagView=skillKind=skillSearch=sort='';pin=null;pickFromFilter();asWorn=true;keep=false;break;
+        case 'reset':draft='';plan={};resetBag();bagView=skillKind=skillSearch=sort='';pin=null;pickFromFilter();keep=false;break;
         case 'time':load(v);keep=false;break;
         case 'value':return showSources(v);
         case 'inc':if(state.pc.freePoints>spent())plan[v]=(plan[v]||0)+1;break;
@@ -452,9 +452,8 @@ function click(e){
         case 'assign':return modal('Punkteentwurf',Object.entries(plan).filter(([,n])=>n).map(([k,n])=>pair(k,'+'+n)).join('')+
             `<hr>${pair('Verbleibend',state.pc.freePoints-spent())}${valuesGrid(trial().now)}
             <p>Im Spiel wäre die bestätigte Verteilung dauerhaft. Der Entwurf hier ändert den Stand nicht.</p>${action('close','Weiter planen','gold')}`,'Vorschau');
-        case 'slot':
-            resetBag();slot=v;tab=2;category='Ausrüstung';
-            pick=state.worn.find(w=>w.slot===v)||matches()[0];asWorn=true;keep=false;break;
+        case 'slot':return outfit.start(v);
+        case 'outfit':return outfit.start();
         case 'passive':{
             const p=Object.values(state.thin.passives)[+v];
             return modal(p.name,`<div class="honour">${art(['wave','flame','spark'][+v],88)}</div>
@@ -467,13 +466,12 @@ function click(e){
         }
         case 'skillReset':skillKind=skillSearch='';break;
         case 'pin':pin=pin?null:known;break;
-        case 'check':return check();
+        case 'check':return outfit.start(pick.slot,pick);
         case 'layout':bagView=v;keep=false;break;
-        case 'item':pick=state.pack[+v];asWorn=false;break;
-        case 'find':resetBag();category=state.pack[+v].category;tab=2;pick=state.pack[+v];asWorn=true;keep=false;break;
-        case 'wear':asWorn=!asWorn;break;
+        case 'item':pick=state.pack[+v];break;
+        case 'find':resetBag();category=state.pack[+v].category;tab=2;pick=state.pack[+v];keep=false;break;
         case 'bagReset':resetBag();sort='';pickFromFilter();keep=false;break;
-                case 'loot':return showLoot(pick);
+        case 'loot':return showLoot(pick);
     }
     draw(keep);
 }

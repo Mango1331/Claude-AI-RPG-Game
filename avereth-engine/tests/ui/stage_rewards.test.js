@@ -42,6 +42,8 @@ test('Two actual level gains and a floor boss appear in a single non-mutating re
     assert.match(html, /Boss bezwungen/);
     assert.match(html, /avr-champion/);
     assert.match(html, /avr-banner/);
+    assert.match(html, /avr-corona/);
+    assert.match(html, /avr-stone/);
     assert.match(rewardsHtml(m, true, 2), /--avr-step:500ms/);
     assert.doesNotMatch(rewardsHtml(m, false), /avr-animate/);
     assert.deepEqual(r, initial);
@@ -68,6 +70,8 @@ test('Identical drops share one count on the plate and stay separate in inventor
     assert.equal(m.items.length, 2);
     assert.equal(m.items[0].count, 1);
     assert.equal(m.items[1].count, 1);
+    assert.match(html, /avr-count[\s\S]*>2<\/b>[\s\S]*>3<\/b>/);
+    assert.doesNotMatch(rewardsHtml(m, false), />2<\/b>/);
 });
 
 test('A small guild notice mentions the document only when it was actually received', () => {

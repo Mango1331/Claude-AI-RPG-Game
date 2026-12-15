@@ -56,7 +56,7 @@
 #avs-rewards .avr-toast::before {
     content: ''; position: absolute; z-index: -1; inset: 0; border: 1px solid #ddbd77;
     background: radial-gradient(ellipse at 18% 72%,#11637177,transparent 58%),
-        linear-gradient(118deg,#071524f7,#0b1c2df7 46%,#162535fa 100%);
+        linear-gradient(118deg,#071524,#0b1c2d 46%,#162535 100%);
     border-radius: 2px 20px; box-shadow: inset 0 0 0 4px #0f1721, inset 0 0 0 5px #caab6d70,
         0 22px 60px #010712c9;
 }
@@ -147,17 +147,28 @@
     font:600 clamp(10px,1.3cqw,14px)/1.1 AvText,sans-serif;
 }
 #avs-rewards .avr-award b { display:block; font:600 calc(var(--avr-sigil) * .16)/1 AvDisplay,serif; color:#fff5cb; }
-#avs-rewards .avr-award .avr-art { width:82%; }
+#avs-rewards .avr-award .avr-art, #avs-rewards .avr-trophy { width:82%; }
+#avs-rewards .avr-count { display:grid; overflow:hidden; padding:2% 5%; }
+#avs-rewards .avr-count b { grid-area:1/1; }
+#avs-rewards .avr-crest .avr-corona {
+    position:absolute; inset:6%; border-radius:50%; opacity:0;
+    border:2px solid #fff2bd; box-shadow:inset 0 0 22px #ffae46,0 0 38px #f57949;
+}
+@container field (min-width:385px) and (min-height:345px) {
+    /* The only hero on the field steps into the seal. Avoid a second pair
+       of boots sticking out below it. The nav and character sheet remain live. */
+    #avs-field:has(.avr-champion) .avs-troupe > button:only-child { visibility:hidden; }
+}
 #avs-rewards [data-honor=study] { --avr-glint:#cab5f9; --avr-dust:#b090ff; }
 #avs-rewards [data-honor=level] { --avr-glint:#abffed; --avr-dust:#58e5cf; }
 #avs-rewards [data-honor=elite] { --avr-foil:#ffdc94; --avr-glint:#b4f2ff; --avr-dust:#73e0f9; }
 #avs-rewards [data-honor=boss] { --avr-foil:#ffe496; --avr-glint:#fff4af; --avr-dust:#ff9445; }
 #avs-rewards [data-honor=boss]::before {
-    background:radial-gradient(ellipse at 18% 72%,#a3501a7d,transparent 58%),linear-gradient(110deg,#3b0f26fa,#170d20fa 65%,#281b38fa);
+    background:radial-gradient(ellipse at 18% 72%,#a3501a7d,transparent 58%),linear-gradient(110deg,#3b0f26,#170d20 65%,#281b38);
     box-shadow:inset 0 0 0 5px #271324,inset 0 0 0 6px #c29662,0 0 30px #eca64d5c,0 18px 37px #010412c9;
 }
 #avs-rewards .avr-banner {
-    position:absolute; z-index:-1; top:-11%; left:4%; height:127%; width:30%;
+    position:absolute; z-index:-1; top:-6%; left:4%; height:114%; width:30%;
     clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);
     background:linear-gradient(90deg,#d2ac61 3%,#612344 5% 11%,#f3d37e 11% 13%,#9f3c54 14%,#551328 79%,#f3d37e 80% 82%,#611e32 83% 97%,#dfb86e 98%);
     transform-origin:50% 0; rotate:7deg;
@@ -167,8 +178,19 @@
 #avs-rewards .avr-route strong { display:inline-block; }
 @media (prefers-reduced-motion: no-preference) {
     #avs-rewards .avr-animate { animation: avr-rise calc(.68 * var(--avr-step)) cubic-bezier(.16,.76,.19,1) both; }
-    #avs-rewards .avr-animate .avr-award { animation:avr-mint calc(1.2 * var(--avr-step)) calc(.78 * var(--avr-step)) both; }
-    #avs-rewards .avr-animate .avr-hero { animation:avr-rise calc(.6 * var(--avr-step)) both; }
+    #avs-rewards .avr-animate .avr-award { animation:avr-mint calc(1.08 * var(--avr-step)) calc(.52 * var(--avr-step)) both; }
+    #avs-rewards .avr-animate .avr-award:has(.avr-count) {
+        animation:avr-rise calc(.6 * var(--avr-step)) calc(.24 * var(--avr-step)) both;
+    }
+    #avs-rewards .avr-animate .avr-count b:not(:last-child) {
+        animation:avr-next calc(.56 * var(--avr-step)) calc((.75 + var(--at)) * var(--avr-step)) both;
+    }
+    #avs-rewards .avr-animate .avr-count b:last-child {
+        animation:avr-final calc(.7 * var(--avr-step)) calc((.75 + var(--at)) * var(--avr-step)) both;
+    }
+    #avs-rewards .avr-animate .avr-corona { animation:avr-halo calc(1.7 * var(--avr-step)) calc(.8 * var(--avr-step)) ease-out both; }
+    #avs-rewards .avr-animate .avr-corona.avr-echo { animation-delay:calc(1.26 * var(--avr-step)); }
+    #avs-rewards .avr-animate .avr-trophy { animation:avr-treasure calc(2.7 * var(--avr-step)) calc(.9 * var(--avr-step)) both; }
     #avs-rewards .avr-animate .avr-banner { animation:avr-unroll calc(1.1 * var(--avr-step)) calc(.38 * var(--avr-step)) both; }
     #avs-rewards .avr-brief.avr-animate > .avr-coins { animation:avr-mint calc(.91 * var(--avr-step)) both; }
     #avs-rewards .avr-animate .avr-dial { transform-origin: center; animation: avr-spin 24s linear infinite; }
@@ -179,20 +201,38 @@
     #avs-rewards .avr-animate .avr-gem { animation: avr-glint calc(1.45 * var(--avr-step)) calc(.6 * var(--avr-step)) both; }
     #avs-rewards .avr-animate .avr-route strong { animation: avr-climb calc(.77 * var(--avr-step)) calc(var(--reveal) * var(--avr-step)) both; }
 }
+@keyframes avr-next {
+    0% { opacity:0; transform:translateY(60%); }
+    30%,74% { opacity:1; transform:none; }
+    100% { opacity:0; transform:translateY(-65%); }
+}
+@keyframes avr-final {
+    0% { opacity:0; transform:translateY(60%); }
+    42% { opacity:1; transform:scale(1.13); color:white; text-shadow:0 0 14px var(--avr-glint); }
+}
+@keyframes avr-halo {
+    0% { transform:scale(.6); }
+    20% { opacity:.9; }
+    100% { transform:scale(1.68); }
+}
+@keyframes avr-treasure {
+    0%,65% { filter:drop-shadow(0 0 6px #ffc65994); }
+    32% { transform:translateY(-6%) scale(1.09); filter:brightness(1.55) drop-shadow(0 0 10px #ffe387); }
+}
 @keyframes avr-mint {
     0% { opacity:0; transform:translateY(-28px) rotateY(180deg) scale(.5); }
     60% { transform:translateY(3px) rotateY(0deg) scale(1.2); filter:brightness(1.7); }
 }
 @keyframes avr-unroll { from { transform:scaleY(0); } 72% { transform:scaleY(1.04); } }
 @keyframes avr-climb {
-    0% { opacity:.32; transform:translateY(3px); }
+    0% { opacity:.64; transform:translateY(3px); }
     45% { opacity:1; color:#fff; transform:translateY(-4px) scale(1.18); text-shadow:0 2px 8px var(--avr-dust); }
 }
 @keyframes avr-rise { from { opacity: 0; transform: translateY(28px); } }
 @keyframes avr-spin { to { transform: rotate(360deg); } }
 @keyframes avr-seal { from { transform: scale(.7); opacity: 0; } }
 @keyframes avr-prize { from { opacity: 0; transform: scale(.35) rotate(-54deg); } 75% { filter: drop-shadow(0 0 8px #fff3bd); } }
-@keyframes avr-glint { 0% { opacity: .2; } 45% { text-shadow: 0 0 16px var(--avr-dust); color: white; } }
+@keyframes avr-glint { 0% { opacity: .63; } 45% { text-shadow: 0 0 16px var(--avr-dust); color: white; } }
 @keyframes avr-spark {
     0% { opacity: 0; transform: scale(.25); }
     23% { opacity: 1; }

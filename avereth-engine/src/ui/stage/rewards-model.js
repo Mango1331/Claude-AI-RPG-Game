@@ -11,7 +11,7 @@ import { portrait } from './portraits.js';
 
 const gearSlots = ['weapon', 'armor', 'shield', 'offhand'];
 function emblem(o, p = o.profile || o) {
-    if (o.return_stone) return 'stone';
+    if (o.return_stone || /\bskill stone\b/i.test(o.name)) return 'stone';
     if (p.family === 'focus' || /staff|wand|focus/i.test(o.name)) return 'staff';
     if (p.slot === 'shield' || p.slot === 'offhand') return 'shield';
     if (p.slot === 'armor') return 'armor';

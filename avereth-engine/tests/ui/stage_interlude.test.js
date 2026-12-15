@@ -26,10 +26,37 @@ test('Counter shows the actual purchase only. Registration, services, stale bids
     assert.equal(tradeScene({ ...api, events:[] }), null);
     assert.equal(tradeScene({ ...api, events:api.events.filter(e=>e.t!=='coin.changed') }), null);
     assert.equal(tradeScene({ ...api, selection:{ offer:'unknown' } }),null);
+    const extra = api.events.find(e=>e.t==='transaction.completed');
+    assert.equal(tradeScene({ ...api, events:[...api.events,extra] }),null);
     assert.equal(tradeScene(purchase('s01_stadt',9)),null);
     assert.equal(tradeScene(purchase('s01_stadt',73)),null);
     api.state.scene.concealed = [m.shop.id];
     assert.equal(tradeScene(api),null);
+});
+
+test('A fast completion ends the counter without a late sound or another player action', t => {
+    t.mock.timers.enable({ apis:['setTimeout'] });
+    const api = purchase(), cues = [];
+    let done = 0;
+    const host = { ownerDocument:{ createElement:()=>({
+        style:{ setProperty(){} }, classList:{ add(){} },
+        querySelector:s=>s==='.avi-client'?null:{},
+        remove(){ this.parentNode=null; },
+    }) }, replaceChildren(node){ node.parentNode=this; } };
+    const show = () => playInterlude(host, { ...api, motion:'full', sfx:key=>cues.push(key), onDone:()=>done++ });
+    const first = show();
+    assert.ok(first.trade);
+    t.mock.timers.tick(1250);
+    first.finish();
+    t.mock.timers.tick(2000);
+    assert.deepEqual(cues,[]);
+    assert.equal(done,1);
+    const next = show();
+    t.mock.timers.tick(1370);
+    assert.deepEqual(cues,['trade']);
+    next.cancel();
+    t.mock.timers.tick(4500);
+    assert.equal(done,1);
 });
 
 test('Sale uses transferred units, not the size or bid on the original stack', () => {

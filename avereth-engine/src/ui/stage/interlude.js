@@ -78,6 +78,7 @@ export function playCounter(el, api, scene) {
     function finish() {
         if (closing || disposed) return;
         closing = true;
+        timers.forEach(clearTimeout);
         node.classList.add('avi-going');
         later(animated ? 260 : 0, () => { cancel(); api.onDone?.(); });
     }

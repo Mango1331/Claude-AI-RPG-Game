@@ -54,19 +54,40 @@ function engraving() {
         <path fill="#604128" d="M100 1l7 14 14-7-8 16H87L79 8l14 7z"/><path fill="#ffefbd" d="M100 7l4 9-4 5-4-5z"/>
     </svg>`;
 }
+function emblem(m, icon, animated) {
+    // Let each legitimately gained level cross the centre of the seal. The
+    // separate text route stays available at every frame and without motion.
+    if (m.levels.length && !m.special) {
+        const run = animated ? m.levels.slice(-8) : m.levels.slice(-1);
+        const numbers = run.map((n, i) => `<b style="--at:${i * .56}">${esc(n)}</b>`).join('');
+        return `<span>Stufe<span class="avr-count">${numbers}</span></span>`;
+    }
+    if (/\btrophy\b/i.test(m.special?.name)) {
+        return `<svg class="avr-trophy" viewBox="0 0 100 100" stroke="#573018" stroke-width="2">
+            <path fill="none" stroke="#d7a353" stroke-width="6" d="M25 25H8Q9 55 38 55M75 25H92Q91 55 62 55"/>
+            <path fill="#edb64a" d="M42 54H58L55 72L70 79V86H30V79L45 72Z"/>
+            <path fill="#dda14f" d="M23 18H77Q73 59 50 62Q27 59 23 18"/>
+            <path fill="#865026" stroke="none" d="M57 23H71Q69 52 50 57Q59 44 57 23"/>
+            <path fill="#fff1a7" stroke="none" d="M29 22H37L40 50Q32 46 29 22"/>
+            <path fill="#fff1a7" d="M20 14H80V22H20Z M26 80H74V88H26Z"/>
+            <path fill="#51ecff" d="M50 28L58 38 50 51 42 38Z"/>
+        </svg>`;
+    }
+    return sprite(icon);
+}
 function medallion(m, animated) {
-    const level = m.levels.at(-1);
     const icon = m.special?.icon || (m.learned.length ? 'book' : m.items.length ? 'chest' : 'shield');
     const lights = animated ? Array.from({ length: m.boss ? 50 : m.elite ? 34 : 18 }, (_, i) => {
         const a = i * 2.4, r = 65 + i % 7 * 12;
         return `<i style="--dx:${Math.round(r * Math.cos(a))}px;--dy:${Math.round(r * Math.sin(a))}px;--delay:${(i % 5) * 60}ms"></i>`;
     }).join('') : '';
     const cameo = m.victory || m.learned.length || m.levels.length;
-    const award = level && !m.special ? `<span>Stufe<b>${esc(level)}</b></span>` : sprite(icon);
+    const award = emblem(m, icon, animated);
     const flying = m.boss || m.elite || m.dungeon;
     return `<div class="avr-crest${cameo ? ' avr-cameo' : ''}" aria-hidden="true">
         ${flying ? '<i class="avr-banner"></i><i class="avr-banner avr-opposite"></i>' : ''}
         <div class="avr-rays"></div><div class="avr-orb">${cameo ? '' : award}</div>
+        ${m.boss ? '<div class="avr-corona"></div><div class="avr-corona avr-echo"></div>' : ''}
         ${engraving()}<div class="avr-sparks">${lights}</div>
         ${cameo ? `<div class="avr-champion">${rig(m.hero)}</div><div class="avr-award">${award}</div>` : ''}
         </div>`;
@@ -85,7 +106,7 @@ export function rewardsHtml(m, animated = true, pace = 1) {
     ].filter(Boolean);
     const levels = m.levels.length ? `<div class="avr-route">
         <span>Stufe ${esc(m.prior)}</span>${m.levels.map((lv, idx) =>
-            `<strong style="--reveal:${Math.min(idx, 7) * .46 + .65}">→ ${esc(lv)}</strong>`).join('')}</div>` : '';
+            `<strong style="--reveal:${Math.max(0, idx - Math.max(0, m.levels.length - 8)) * .56 + .75}">→ ${esc(lv)}</strong>`).join('')}</div>` : '';
     const main = m.special;
     const itemText = ordinaryLoot(m.items);
     const icon = !rich && (m.registered || m.accepted || m.offers ? 'book' : m.gold ? 'coins' : 'chest');

@@ -8,11 +8,12 @@ export function tradeScene({ state, before, content, events, selection, chat = [
     if (!before?.entities?.pc?.sheet || !state?.entities?.pc?.sheet || !events?.length ||
         state.entities.pc.status === 'dead' || before.scene?.at !== state.scene?.at) return null;
     const receipts = events.filter(e => e.t === 'transaction.completed' && e.d.offer &&
-        (e.d.seller || e.d.to === 'pc' && e.d.from) && (!selection?.offer || e.d.offer === selection.offer));
+        (e.d.seller || e.d.to === 'pc' && e.d.from));
     if (receipts.length !== 1) return null;
     const { seller, from, gold, offer } = receipts[0].d;
     const shop = seller || from, sale = !seller;
-    if (!shop || shop === 'guild' || selection?.party && shop !== selection.party ||
+    if (!shop || shop === 'guild' || (selection?.party && shop !== selection.party) ||
+        (selection?.offer && offer !== selection.offer) ||
         !visibleHere(state, shop) || !visibleHere(before, shop) || state.entities[shop].kind !== 'npc' ||
         !Number.isSafeInteger(gold) || gold < 0) return null;
     const change = sale ? gold : -gold;
@@ -23,9 +24,11 @@ export function tradeScene({ state, before, content, events, selection, chat = [
         if (t === 'object.moved') {
             const prior = before.objects?.[d.id], moved = state.objects?.[d.split || d.id];
             if (!prior || !moved || prior.hidden || moved.hidden || moved.holder?.entity !== d.to?.entity) continue;
-            if (sale ? prior.holder?.entity !== 'pc' || d.to?.entity !== shop : d.to?.entity !== 'pc') continue;
+            if (sale ? prior.holder?.entity !== 'pc' || d.to?.entity !== shop :
+                d.to?.entity !== 'pc' || prior.holder?.entity && prior.holder.entity !== shop) continue;
             o = moved;
-            units = heldUnits(sale ? before : state, sale ? d.id : o.id) - heldUnits(sale ? state : before, sale ? d.id : o.id);
+            units = sale ? heldUnits(before, d.id) - heldUnits(state, d.id) : heldUnits(state, o.id) - heldUnits(before, o.id);
+            if (d.qty && units !== d.qty) continue;
         } else if (t === 'object.created' && !sale) {
             o = state.objects?.[d.object?.id];
             if (!o || o.source?.how !== 'bought' || o.source.from !== shop || o.holder?.entity !== 'pc') continue;

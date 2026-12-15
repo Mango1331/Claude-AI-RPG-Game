@@ -16,6 +16,7 @@ const synthetic = await loadContentPack(async filename => {
     if (filename === 'monsters.json') data.outdoor.E = {windows:[[22,23]], danger:'Synthetic test terrain.'};
     if (filename === 'rules.json') {
         data.guild.outdoor_boards.Proven = {introduction:'synthetic intro', open:'test board', payout:'test payout', legacy:'test legacy', legacy_required_levels:[]};
+        data.ranks.order.push('SS');
         data.composer.entry_complexity = 2;
         data.passive_design.rank = 'E';
     }
@@ -56,7 +57,10 @@ test('market, crafted skills and passive bounds use separate parameters', () => 
     assert.equal(gearRetailPrice(synthetic,staff),123);
     assert.equal(gearOfferProfile(current,offer).rank,'F');
     assert.match(gearMarketText(synthetic,true),/Regular E retail/);
-    assert.match(extractorSystem(synthetic.deltaVocab),/Regular F\/E gear offers/);
+    // The trade vocabulary follows supported item ranks, independent of the
+    // preferred shelf rank, outdoor windows and any incomplete price tables.
+    assert.match(extractorSystem(current.deltaVocab),/Regular F\/E\/D\/C\/B\/A\/S gear offers/);
+    assert.match(extractorSystem(synthetic.deltaVocab),/Regular F\/E\/D\/C\/B\/A\/S\/SS gear offers/);
     const input = {fn:'bolt',tags:null,origin:{kind:'engine'}};
     const s = {entities:{pc:{sheet:{skills:{}}}}, skill_defs:{}};
     const result = composeSkill(s,synthetic,input);

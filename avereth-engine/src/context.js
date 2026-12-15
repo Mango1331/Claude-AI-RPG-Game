@@ -20,7 +20,7 @@ import { passiveOffers } from './v4/passive_growth.js';
 import { skillOffers } from './v4/skill_growth.js';
 import { className, classText, classOffer } from './v4/class_growth.js';
 import {
-    knowledgeOf, memoriesOf, memoryText, entityLabel, anyLabel, propText, perspectiveLabel, currentFacts, statusOf, pcIdentityFor, truth, lookOf, companionsHere,
+    currentGuildRank, knowledgeOf, memoriesOf, memoryText, entityLabel, anyLabel, propText, perspectiveLabel, currentFacts, statusOf, pcIdentityFor, truth, lookOf, companionsHere,
     isMeaningful, PC_FULL_NAME_FACT, PC_NAME_FACT, PC_LOOK_FACT, PC_SURNAME_FACT, npcContinuity, FUNCTIONAL,
     sharedHistory, historyText, salience, personalMoment, normPredicate, mentioned, PARTY_WORDS, knownLabel, selectPeople, witnessed, regardText,
     plansAt, planWhen, regardOf, ownConcern,
@@ -143,7 +143,7 @@ export function pcLine(state, content, { combat = !!state.encounter, items = tru
     // Patch 9A review: a campaign of the three-class rules says so after his class (the lorebook's class entries tell
     // the two rulesets apart by it); a legacy campaign's line is as it was
     const cls = `${s.class ? className(s, content) : 'no Class yet'}${rulesetOf(state) >= 2 ? ' (three-class rules)' : ''}`;
-    const guild = truth(state, 'pc', 'guild_rank')[0]?.o;
+    const guild = currentGuildRank(state);
     const skillList = Object.entries(s.skills).map(([id, v]) => `${skillOf(content, id, state)?.name || id} P${v.prof}`);
     const weapon = weaponAttackOf(s, content, rulesetOf(state)); // Patch 9A: his weapon's own attack, no learned Skill
     if (weapon) skillList.push(`${weapon.skill.name} (attack of his ${weapon.weapon.name}, no learned Skill)`);
@@ -199,10 +199,11 @@ const newestFirst = (a, b) => (b.updated?.turn ?? 0) - (a.updated?.turn ?? 0) ||
  * memory is newer than its settlement (D4: it stays settled and leaves the card then, it never reopens). resolved: all
  * settled ones (an older memory of their promise is marked as settled since).
  */
+const pastParty = (state,t) => (t.who || []).some(id=>id !== 'pc' && state.entities[id]?.status==='dead');
 export function agreementsWith(state, id) {
     const mine = Object.values(state.threads || {}).filter((t) => ['promise', 'debt'].includes(t.kind) && (t.who || []).includes('pc') && (t.who || []).includes(id));
     if (!mine.length) return { open: [], settled: null, resolved: [] };
-    const open = mine.filter((t) => t.status === 'open').sort(newestFirst).slice(0, 2);
+    const open = mine.filter((t) => t.status === 'open' && !pastParty(state,t)).sort(newestFirst).slice(0, 2);
     const resolved = mine.filter((t) => t.status === 'resolved').sort(newestFirst);
     const lastMoment = sharedMoments(state, id).at(-1);
     const settled = resolved[0] && !((lastMoment?.turn ?? -1) > (resolved[0].updated?.turn ?? -1)) ? resolved[0] : null;
@@ -595,11 +596,11 @@ function outcomeBlock(state, content, outcome, opts = {}) {
     const notYet = (outcome?.learn_failed || []).filter((f) => f.source === 'practice' && f.notice).map((f) => `NO PASSIVE YET — his training of ${f.technique} is complete, but ${f.errors.join('; ')}; nothing is offered, nothing about him changes.`);
     // 9C completion (src/v4/skill_growth.js): a Skill development the engine offers him now, and one it booked
     const skillOffered = (outcome?.skill_offers || []).map((o) => `POSSIBLE SKILL — the engine offers Alaric a development, NOT his yet: ${o.text}${o.replaces ? ` It would replace ${o.replaces}.` : ''} (${o.why}). He alone accepts or declines it in a later message; tell at most a sense that his way of fighting could change, no new power, and never that he accepted it or used it.`);
-    const skillBooked = (outcome?.booked?.skills || []).map((g) => (g.replaced
+    const skillBooked = (outcome?.booked?.skills || []).filter(g=>!(g.replaced && block?.includes('EVOLVED — '+g.replaced+' becomes '))).map((g) => (g.replaced
         ? `EVOLVED SKILL — booked by the engine in this turn: ${g.replaced} has become ${g.text} ${g.replaced} is his no longer. Show the change in a sentence or two; its numbers are the engine's. No other new Skill or change.`
         : `NEW SKILL — booked by the engine in this turn: ${g.text} Show it coming to him in a sentence or two; its numbers are the engine's. No other new Skill or change.`));
     const classOffered = (outcome?.class_offers || []).map((o) => `POSSIBLE CLASS — ${o.text}. One of the alternative class options, NOT his yet. He alone chooses in a later message.`);
-    const classBooked = (outcome?.booked?.classes || []).map((o) => `CLASS EVOLVED — booked by the engine: ${o.text}. Exactly this class and its one trait are his; the class itself grants no additional Skill, Passive or Domain.`);
+    const classBooked = (outcome?.booked?.classes || []).filter(o=>!block?.includes('CLASS EVOLVED — '+o.text)).map((o) => `CLASS EVOLVED — booked by the engine: ${o.text}. Exactly this class and its one trait are his; the class itself grants no additional Skill, Passive or Domain.`);
     return [outcome?.party_answer, block, ...classOffered, ...classBooked, ...notes, ...learned, ...inert, ...offers, ...gained, ...notYet, ...skillOffered, ...skillBooked].filter(Boolean).join('\n');
 }
 
@@ -743,7 +744,7 @@ function retrievalItems(state, content, pinnedIds, recentTurns) {
         const parties = (t.who || []).filter((x) => x !== 'pc');
         // .281 Etappe 11 (C-2, ENT-91): a plan is what its people said they intend, with its time; never their presence. One
         // whose time is over is history, and nothing follows from it
-        const head = t.kind === 'plan' ? `Said intention (plan; ${planWhen(t)}; not presence)` : `Open thread (${t.kind})`;
+        const head = pastParty(state,t) ? 'Historical obligation (deceased party, no present arrangement or automatic transfer)' : t.kind === 'plan' ? `Said intention (plan; ${planWhen(t)}; not presence)` : `Open thread (${t.kind})`;
         if (threadCurrent(state, t)) items.push({ kind: 'thread', text: t.text, entities: parties, location: place, turn: t.updated?.turn ?? 0, importance: 0.7, label: `${head}: ${t.text}${t.report && t.text!==t.report.text ? `; later ${t.report.kind === 'update' ? 'wording (the matter as first asked stands)' : `report (${t.report.by ? sceneHandle(state,content,t.report.by) : 'hearsay'})`}: ${t.report.text}` : ''}` });
         else items.push({ kind: 'thread', text: `${t.text} ${t.resolution || ''}`, entities: parties, location: null, turn: t.updated?.turn ?? 0, importance: 0.2, label: t.status === 'resolved' ? `Resolved thread (${t.kind}): ${t.text} — ${t.resolution || 'settled'}` : t.kind === 'plan' ? `Past intention (plan; its time is over, nothing follows from it): ${t.text}` : `Earlier sign (${t.kind}, no longer current): ${t.text}` });
     }
@@ -821,7 +822,7 @@ function privateRecall(state, outcome, allowance) {
             if (!currentAgreement) continue;
         }
         const text = occasion && t.kind === 'promise' && t.player_words ? t.text+' His words: “'+t.player_words+'”' : t.text;
-        const label = t.kind === 'request' ? 'Original request' : t.kind;
+        const label = pastParty(state,t) ? 'Historical (party deceased)' : t.kind === 'request' ? 'Original request' : t.kind;
         let score = 3;
         if (t.kind === 'request') score = partyHere && !occasion ? 7 : 4;
         else if (t.kind === 'promise' && t.status === 'open') score = 6;
@@ -1299,7 +1300,7 @@ export function buildContext(state, content, opts = {}) {
 
     // hard facts about the current place, present people and anything named this turn are always shown (binding)
     const scan = normText(queryText);
-    const hardHere = currentFacts(state, (f) => f.hard && f.visibility !== 'secret').filter((f) => f.s === sceneNode || f.s === state.scene.location
+    const hardHere = currentFacts(state, (f) => f.hard && f.visibility !== 'secret' && !(f.s==='pc' && f.p==='guild_rank')).filter((f) => f.s === sceneNode || f.s === state.scene.location
         || state.scene.present.includes(f.s) || mentioned(anyLabel(state, content, f.s), scan));
     const pinned = hardHere.slice(-6);
     if (hardHere.length > pinned.length) lost.push({ source: 'facts', reason: 'cap', cap: 6, dropped: hardHere.slice(0, -6).map((f) => f.id) });
@@ -1395,6 +1396,15 @@ export function buildContext(state, content, opts = {}) {
     const dungeonQuestion = /\b(?:dungeons?|deeper|lower|floors?|levels?|guardians?|seals?)\b/i.test(input);
     const accessRoot = dun || (namedDungeons.length === 1 ? namedDungeons[0] : !namedDungeons.length && dungeonQuestion && near.length === 1 ? near[0] : null);
     const access = v4 && accessRoot ? guardianAccessLines(state, accessRoot, { floor: dun ? Math.max(1, livingFloorAt(state, state.scene.at)) : null }) : [];
+    // The last fight may be outside the actual chat window even when its turn is recent.
+    // Only recall a witnessed death in response to an explicit question about that person.
+    if (v4 && !state.encounter && /\b(die[ds]?|killed|death|fell|starb|gestorben|tod|gefallen|getötet)\b/i.test(input || '')) {
+        const lost = new Set(Object.values(state.entities).filter(e=>e.kind==='npc' && e.status==='dead'
+            && e.name && mentioned(nameOf(state,e.id),normText(input))).map(e=>e.id));
+        const m = state.memories.findLast(m=>m.kind==='combat' && m.turn > state.turn-(opts.recentTurns??4)
+            && m.witnesses?.includes('pc') && m.who?.some(id=>lost.has(id)));
+        if (m) add('witnessed_fight','WITNESSED FIGHT (history, not proof of the final blow): '+memoryText(state,m,null),1);
+    }
     // relevant memories / facts / quests / threads
     const rel = retrieveRelevant(state, content, { input, lastReply, budget, pinnedIds: new Set(pinned.map((f) => f.id)), recentTurns: opts.recentTurns ?? DEFAULT_RECENT_TURNS, weights: opts.weights });
     const relHead = 'RELEVANT (retrieved from the campaign record):', relLines = rel.items.map((s) => `- ${s.item.label}`);

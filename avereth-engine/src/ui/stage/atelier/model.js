@@ -22,7 +22,6 @@ export function atelierModel(api) {
     const {state:s,content:c,chat,look}=api;
     const sh=s.entities.pc.sheet;
     const pc=statusModel(s,c);
-    pc.guild=s.guild?.membership?.rank??pc.guild;
     const growth=growthModel(s,c);
     const bag=inventoryModel(s,c);
     const log=history(api);

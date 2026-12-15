@@ -330,6 +330,25 @@ function lastStoryEnd(chat, p) {
 }
 
 /** The engine block for player message u: the state after that message, the reply before it, the host's settings. */
+function outfitChange(chat, u, p, state, content) {
+    if (state.encounter || rec(chat[u])?.command || state.meta?.runtime !== 'v4') return [];
+    while (p >= 0 && rec(chat[p])?.system_answer) p=lastReplyIndex(chat,p);
+    const changes=new Set();
+    for (let i=p+1;i<u;i++) {
+        const m=chat[i];
+        if (!m.is_user || !rec(m)?.command) continue;
+        for (const {t,d} of messageEvents(m)) if (t==='item.equipped' && d.id==='pc') changes.add(d.slot);
+    }
+    if (!changes.size) return [];
+    for (const {t,d} of messageEvents(chat[u])) if (t==='item.equipped' && d.id==='pc') changes.delete(d.slot);
+    const before=foldChat(chat,p+1).state.entities?.pc?.sheet?.equipment;
+    if (!before) return [];
+    const now=state.entities.pc.sheet.equipment;
+    const label=x=>String(typeof x==='string' ? content.items.get(x)?.name || x : x?.name || 'empty').slice(0,66);
+    const lines=[...changes].filter(k=>label(before[k])!==label(now[k])).map(k=>k+' → '+label(now[k]));
+    return lines.length ? ['OUTFIT CHANGE since last scene (already equipped, mention only if relevant): '+lines.join(', ')] : [];
+}
+
 export function turnBlock(chat, u, content, settings = {}) {
     const r = rec(chat[u]);
     const { state, errors, failures } = foldChat(chat, u + 1);
@@ -346,7 +365,7 @@ export function turnBlock(chat, u, content, settings = {}) {
     const context = turnContext(state, content, {
         input: r?.own_phase_refused ? '' : chat[u].mes,
         hudSpeech: !!r?.action_input,
-        corrections: [...(r?.action_input ? [`INPUT MODE: ${r.action_input.mode === 'hud_roleplay' ? 'HUD + ROLEPLAY. The booked HUD action is his complete mechanical choice; accompanying PLAYER MESSAGE is speech/roleplay, never a second action or an order granting allies extra turns.' : 'HUD + FREE ACTIONS. Use only the engine-resolved combined plan; honor every not-taken action.'}${hudSelectionLine(r.action_input)}`] : []), ...notExecuted, ...paidCards, ...restCut, ...(prev && !prev.system_answer ? (state.meta?.runtime === 'v4' ? pCorrections(prev) : prev.corrections || []) : [])],
+        corrections: [...(r?.action_input ? [`INPUT MODE: ${r.action_input.mode === 'hud_roleplay' ? 'HUD + ROLEPLAY. The booked HUD action is his complete mechanical choice; accompanying PLAYER MESSAGE is speech/roleplay, never a second action or an order granting allies extra turns.' : 'HUD + FREE ACTIONS. Use only the engine-resolved combined plan; honor every not-taken action.'}${hudSelectionLine(r.action_input)}`] : []), ...notExecuted, ...outfitChange(chat,u,p,state,content), ...paidCards, ...restCut, ...(prev && !prev.system_answer ? (state.meta?.runtime === 'v4' ? pCorrections(prev) : prev.corrections || []) : [])],
         // Fachplan Reise/Ort/Szene §4.9 (E1, AK3): the turn end of the last story reply, for WHERE and its bridge
         // (src/v4/turn_end.js); a System answer asked in between (about that very line) does not take it away
         lastEnd: lastStoryEnd(chat, p),

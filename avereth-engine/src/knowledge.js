@@ -128,6 +128,10 @@ export function currentFacts(state, filter = () => true) {
 }
 
 /** Current value(s) of a predicate for a subject (world truth). */
+export function currentGuildRank(state) {
+    return state.guild?.membership?.rank ?? truth(state, 'pc', 'guild_rank')[0]?.o ?? null;
+}
+
 export function truth(state, s, p) {
     return currentFacts(state, (f) => f.s === s && f.p === p);
 }

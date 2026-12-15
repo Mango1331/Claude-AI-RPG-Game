@@ -96,9 +96,8 @@ function condition(hp, max) {
 }
 
 /** Guild Rank as the Guild established it (fact pc guild_rank), or null for a non-member. */
-export function guildRankOf(state) {
-    return truth(state, 'pc', 'guild_rank')[0]?.o || null;
-}
+import { currentGuildRank } from './knowledge.js';
+export const guildRankOf = currentGuildRank;
 
 /** Alaric's sheet as rows [label, value] (tests read these; the HTML is only their layout). */
 export function characterRows(state, content, {showFreePoints=false} = {}) {

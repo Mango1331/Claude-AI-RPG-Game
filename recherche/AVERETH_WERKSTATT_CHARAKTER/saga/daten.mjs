@@ -44,7 +44,7 @@ for(const v of data.states){
 }
 assert.equal(routes(mira).length,40);
 assert.equal(routes(mira).filter(e=>e.item).length,3);
-assert.ok(!mira.pack.some(x=>x.name.includes('krumme')));
+assert.ok(!mira.pack.some(x=>x.name.includes('Weidenstab')));
 assert.ok(routes(data.states[1]).some(e=>e.title==='Palisade Chief fällt'));
 assert.ok(!routes(data.states[0]).some(e=>e.turn>data.states[0].turn));
 assert.ok(!routes(data.states[2]).some(e=>e.from));

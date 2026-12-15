@@ -1,5 +1,9 @@
 # Avereth · Heldenatelier
 
+> **Neue Fassung zur persönlichen Sichtung** · [Heldenatelier mit Chronik herunterladen](Heldenatelier.html) · [Miras Saga, Rundgang und Prüfungen](SAGA.md)
+>
+> Die folgende erste Designstudie bleibt mit ihren drei getrennten Entwürfen erhalten.
+
 **Drei Entwürfe für dieselbe Figur** · 15. Dezember 2026 · Designforschung auf Basis der Spielbühne IV Plus
 
 [Avereth.html herunterladen](Avereth.html) · [Rundgang ansehen](Rundgang.mp4) · [Entwürfe und Empfehlung](AUSWERTUNG.md) · [Produktbestand und Quellen](BESTAND.md) · [Prüfprotokoll](PRUEFUNG.json)

@@ -9,7 +9,7 @@ const count=v=>v.toLocaleString('de-DE');
 
 export function scribe({action,escape,hint,pressed,select,search,modal,rig,badge,part}){
     let state,chapter,page,cat,query,marks,ids,events,extra,disk,variant;
-    const indexOf=e=>events.indexOf(e);
+    let later=[];
     const vault=()=>'avereth.saga.v1.'+state.campaign;
     const read=()=>{
         disk=true;
@@ -19,11 +19,14 @@ export function scribe({action,escape,hint,pressed,select,search,modal,rig,badge
                 if(Array.isArray(values))cache.set(vault(),values);
             }catch{disk=false}
         }
-        marks=new Set((cache.get(vault())||[]).filter(k=>ids.has(k)));
+        const saved=cache.get(vault())||[];
+        // The two shorter archive samples are a window into the same, still valid history.
+        later=['u5','m83'].includes(state.id)?saved.filter(k=>!ids.has(k)):[];
+        marks=new Set(saved.filter(k=>ids.has(k)));
         save();
     };
     const save=()=>{
-        const list=[...marks];
+        const list=[...later,...marks];
         cache.set(vault(),list);
         try{localStorage.setItem(vault(),JSON.stringify(list))}catch{disk=false}
     };
@@ -38,7 +41,8 @@ export function scribe({action,escape,hint,pressed,select,search,modal,rig,badge
         read();
     }
     function init(s){
-        state=s;chapter=s.book.length-1;page=0;cat=query='';
+        state=s.other?{...s,book:structuredClone(s.book)}:s;
+        chapter=s.book.length-1;page=0;cat=query='';
         variant=false;
         rebuild();
     }
@@ -48,7 +52,13 @@ export function scribe({action,escape,hint,pressed,select,search,modal,rig,badge
         const on=marks.has(k),name=on?'Aus Erinnerungen entfernen':'Als Erinnerung markieren';
         return action('keep:'+k,icon('star',18)+(full?(on?'Gemerkt':'Merken'):''),'saveMark'+(full?' wideMark':''),hint(name)+' '+pressed(on));
     }
-    const em=e=>e.skill?badge(state.skills.find(s=>s.id===e.skill),42):e.art?art(e.art,42):e.obj?part(e.obj,42):icon(kinds[e.cat][1],22);
+    const insignia=e=>{
+        const faces={Mage:['spark',222],Warrior:['shield',25],Rogue:['knife',167],Funkenleserin:['flame',16],
+            Spiegelhüterin:['gem',282],Gezeitenweberin:['wave',173],"Spellweaver's Insight":['ward',44]};
+        const [kind,tint]=faces[e.title]||['spark',210];
+        return art(kind,42,tint);
+    };
+    const em=e=>e.cat==='class'?insignia(e):e.skill?badge(state.skills.find(s=>s.id===e.skill),42):e.art?art(e.art,42):e.obj?part(e.obj,42):icon(kinds[e.cat][1],22);
     const scene=e=>e.scene||state.book[e.ch??chapter].scene;
     function left(){
         const c=state.book[chapter],start=c.rows[0].turn,other=state.book[chapter+1];
@@ -60,7 +70,7 @@ export function scribe({action,escape,hint,pressed,select,search,modal,rig,badge
             <div class="folioTitle">${icon('star',15)} ${escape(hero)} · Werdegang ${icon('star',15)}</div>
             <div class="landscape" style="--image:var(--${c.scene})">
                 <div class="landArt"></div>
-                <div class="actor">${rig(state.avatar)}</div>
+                <div class="actor" title="Heutige Figur als Buchillustration">${rig(state.avatar)}</div>
                 <span class="seal">${icon('crest',30)}</span>
                 <div class="caption"><div>Kapitel ${roman[chapter]}　·　${from}</div><h1>${escape(c.title)}</h1></div>
             </div>
@@ -73,7 +83,7 @@ export function scribe({action,escape,hint,pressed,select,search,modal,rig,badge
     }
     function entry(e){
         const id=key(e);
-        const stamp=page===2?'Station '+(events.filter(x=>x.cat==='class').indexOf(e)+1):kinds[e.cat][0];
+        const stamp=page===2?(e===events.filter(x=>x.cat==='class').at(-1)?'Heute':e===events[0]?'Ursprung':'Entwicklung'):kinds[e.cat][0];
         const note=page===3?(e.past||e.obj?.source||(e.item?'Im Gepäck':kinds[e.cat][0])):e.desc;
         return `<div class="memory ${e.main?'major':''}">
         ${action('entry:'+id,`<span class="medal">${em(e)}</span><span class="entryCopy">
@@ -127,6 +137,7 @@ export function scribe({action,escape,hint,pressed,select,search,modal,rig,badge
         const source=e.n?'Archiv · '+e.source+(e.memory?' · auch im Weltgedächtnis belegt':''):e.obj?'Bestand · '+state.label:state.other?'Erfundene Episode · Langzeitprobe':'Technische Startprobe';
         modal(escape(e.title),`<div class="storyArt" style="--image:var(--${scene(e)})">${em(e)}</div>
           <p>${escape(e.desc)}</p>
+          ${e.cat==='class'&&e.n&&e.source==='class.evolved'?'<p>'+escape(state.thin.evolution.description)+'</p>':''}
           ${e.past?'<p class="gone">'+escape(e.past)+' · Nur noch eine Erinnerung. Kein Gegenstand im Inventar.</p>':''}
           <small>${escape(source)}</small>
           <div class="row wrap">${mark(id,true)}${route}${history}</div>`,state.label+' · '+when(e));

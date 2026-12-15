@@ -1,0 +1,20 @@
+{
+  "sha256": "8ff4bef7e6af16c73f3fc799c7fba12f56b95b3960f4f445d76023b4f9d77c46",
+  "browser": "156.0.8078.79",
+  "examples": 8,
+  "forms": 192,
+  "skills": 44,
+  "layouts": 116,
+  "checks": [
+    "Zwölf Fenstergrößen, fünf Bereiche, vier Chronikseiten und zwölf Dialogproben",
+    "Kapitel, Klassenweg, Themen, Suche, Erinnerungen, Wegwechsel, Verkauf, Wiederladen und getrennte Kampagnen",
+    "Ein späterer Stern bleibt beim Lesen einer früheren Archivaufnahme unsichtbar und auf der späteren Seite erhalten",
+    "Rote Verluste der Axt, Ablegen, Punkte, Herkunft, Angebote und erst nach der Wahl die Evolution",
+    "Tasten außerhalb des Freitexts, Pause, Vergleich, Sternbild, Filter und Passiv",
+    "Anlegen und Ablegen sowie Bewegungskarten in allen acht Beispielen",
+    "Reduzierte Bewegung beim Start",
+    "Gesperrter lokaler Speicher fällt auf Markierungen im geöffneten Fenster zurück"
+  ],
+  "errors": [],
+  "external": []
+}

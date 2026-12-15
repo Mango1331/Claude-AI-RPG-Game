@@ -302,9 +302,10 @@ function bag(){
         <div class="listTitle"><span>${items.length} / ${state.pack.length} Positionen</span><small>${slot?slotText[slot]:source||'Im Gepäck'}</small></div>
         <div class="items scroll ${mode}" data-scroll="items">
         ${items.map(x=>action('item:'+state.pack.indexOf(x),`${part(x,mode==='list'?32:45)}
-          <span class="itemName">${escape(x.name)}<small>${itemInfo(x)}</small></span>
+          <span class="itemName">${escape(x.name)}<small>${mode==='list'&&x.slot?'<span class="kindLine">'+slotText[x.slot]+seals(x)+'</span>':itemInfo(x)}</small></span>
           ${resultLabel(x)?'<b class="score">'+resultLabel(x)+'</b>':''}
-          ${x.units>1?'<b class="qty">×'+x.units+'</b>':''}<small class="grade">${x.rank||''}</small>`,'item',
+          ${x.units>1?'<b class="qty">×'+x.units+'</b>':''}${x.rank?'<small class="grade">'+icon('crest',11)+escape(x.rank)+'</small>':''}
+          ${mode==='grid'&&x.quality?'<small class="gemGrade" '+hint('Qualität · '+quality(x))+'>'+icon('INT',12)+'<span>'+quality(x)+'</span></small>':''}`,'item',
           hint(x.name+' · '+itemInfo(x)+' · '+x.units)+' '+pressed(pick===x))).join('')||empty('bagReset')}</div>
         </div><div class="inspection">${inspectItem()}</div>`;
 }
@@ -434,7 +435,8 @@ function click(e){
         case 'motion':{
             paused=!paused;
             if(tab===3)for(const a of reading)paused?a.pause():a.play();
-            else pause(paused); $lab.classList.toggle('paused',paused);
+            else pause(paused);
+            $lab.classList.toggle('paused',paused);
             button.innerHTML=icon(paused?'play':'pause');
             button.title=paused?'Animation einschalten':'Animation anhalten';
             button.setAttribute('aria-label',button.title);
@@ -464,7 +466,6 @@ function click(e){
             if(from!==1||fromDialog){skillKind=skillSearch='';keep=false}break;
         }
         case 'skillReset':skillKind=skillSearch='';break;
-        case 'trace':return modal('Kunst im Detail',skillDetail(known,true),'Erlernte Technik');
         case 'pin':pin=pin?null:known;break;
         case 'check':return check();
         case 'layout':bagView=v;keep=false;break;

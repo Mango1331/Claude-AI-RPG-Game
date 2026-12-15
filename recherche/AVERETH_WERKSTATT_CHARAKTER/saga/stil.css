@@ -266,3 +266,26 @@ dialog .kindLine{margin-block:14px}
  .entryHeading h2{letter-spacing:0}
  .flip button{padding-inline:8px}
 }
+
+.grid .grade,.grid .gemGrade{display:inline-flex;align-items:center;gap:2px;line-height:1;font-weight:bold}
+.grid .gemGrade{position:absolute;top:3px;left:4px;color:#a6e8df;border:1px solid #37746e;background:#102d32;border-radius:50%;padding:2px}
+.list .kindLine{justify-content:end;margin:2px 0;font-size:11px;gap:6px}
+.list .itemName{display:grid;grid-template-columns:1fr minmax(46%,auto)}
+.list .itemName>small{min-width:0}
+.list .qualitySeal,.list .rankSeal{padding:2px 4px;line-height:1.2}
+@media(max-width:1110px){
+ .list .itemName{display:flex;align-items:start;gap:4px;flex-direction:column}
+ .list .kindLine{justify-content:start}
+}
+@media(max-width:450px){
+ .list .item{flex-wrap:wrap}
+ .list .itemName{min-width:48%}
+ .list .kindLine{gap:4px}
+ .list .itemName small{text-align:left}
+}
+dialog:has(.storyArt){background:linear-gradient(115deg,#102c2f,#0a171e);box-shadow:0 12px 40px #030306c7}
+dialog:has(.storyArt) p{color:#ebe2cd;font:21px/1.26 var(--reading)}
+dialog:has(.storyArt) .gone{font:15px Inter;color:var(--gold)}
+dialog:has(.storyArt) .storyArt{height:180px}
+.gemGrade span{position:absolute;background:#102d32;border:1px solid #37746e;border-radius:4px;padding:4px 5px;left:-2px;top:-2px;display:none}
+.item:focus-visible .gemGrade span,.item:hover .gemGrade span{display:inline;z-index:1}

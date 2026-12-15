@@ -47,6 +47,7 @@ const historical=process.argv.includes('--inhalt');
         if(issues.length){report.errors.push([tag,issues]);console.log(tag,JSON.stringify(issues))}
         report.layouts++;
     }
+    if(shots)fs.mkdirSync('saga/ansichten',{recursive:true});
     if(!historical){
         for(const [w,h] of [[320,720],[360,800],[390,844],[520,780],[735,811],[736,900],[820,900],[960,768],[1024,768],[1181,768],[1366,768],[1440,920]]){
             await vp(w,h);
@@ -127,6 +128,11 @@ const historical=process.argv.includes('--inhalt');
         assert.equal(await page.locator('.ancestry').count(),0);await close();
         await click('tab:3');await click('offers');await click('time:m89');
         assert.equal(await page.locator('.offers').count(),0);
+        const evolution=data[3].book.at(-1).rows[0].id;
+        await click('keep:'+evolution);
+        await set('state','m83');await click('page:3');assert.doesNotMatch(await txt('.sagaPage'),/Ascendant Flame Lance/);
+        await set('state','m89');await click('page:3');assert.match(await txt('.tileGrid'),/Ascendant Flame Lance/);
+        check('Ein späterer Stern bleibt beim Lesen einer früheren Archivaufnahme unsichtbar und auf der späteren Seite erhalten');
         await click('tab:0');await click('zodiac');await click('sky:line');
         assert.equal(await page.locator('.ancestry').count(),1);await capture('Evolution');
         await page.locator('dialog .ancestry button').click();
@@ -136,7 +142,7 @@ const historical=process.argv.includes('--inhalt');
         check('Rote Verluste der Axt, Ablegen, Punkte, Herkunft, Angebote und erst nach der Wahl die Evolution');
         await set('state','mira');await click('tab:4');await capture('Buehne');
         await page.locator('#draft').focus();await page.keyboard.type('3');
-        assert.ok(await page.isVisible('.quick'));await page.locator('nav button').first().focus();
+        assert.ok(await page.isVisible('.quick'));await page.fill('#draft','');await page.locator('nav button').first().focus();
         await page.keyboard.press('2');assert.match(await txt('.skillDetail'),/Arcane Wave/);
         await page.waitForFunction(()=>document.querySelector('.actor').getAnimations({subtree:true})[0]?.currentTime>=1500);
         await click('motion');await capture('Kunst');
@@ -145,11 +151,17 @@ const historical=process.argv.includes('--inhalt');
         await click('pin');await click('zodiac');await click('axis:WIL');assert.equal(await page.locator('.bound').count(),3);
         await capture('Attribute');await click('sky:family');await click('family:Schutz');
         await capture('Familien');assert.ok(await page.locator('.bound').count()>=3);await close();
-        await click('tab:2');await capture('Inventar');await click('layout:list');
+        await click('tab:2');await page.fill('[data-search=bag]','Weidenstab');
+        assert.equal(await page.locator('.item').count(),0);
+        await click('bagReset');await click('item:0');await capture('Inventar');await click('layout:list');await capture('Liste');
+        for(const [w,h] of [[320,720],[736,900],[1181,768],[1440,920]]){
+            await vp(w,h);await bounds(w+' Liste');await click('layout:tiles');
+            await bounds(w+' Karten');await click('layout:list');
+        }
         await page.fill('[data-search=bag]','Plattenpanzer');await set('rank','E');await set('quality','superior');
         assert.equal(await page.locator('.item').count(),1);
-        await set('sort','atk');assert.equal(await page.locator('.rankSeal').count(),1);
-        assert.equal(await page.locator('.qualitySeal').count(),1);
+        await set('sort','atk');assert.equal(await page.locator('.inspect .rankSeal').count(),1);
+        assert.equal(await page.locator('.inspect .qualitySeal').count(),1);
         await click('wear');await rig(long.avatar);
         await click('tab:0');await click('passive:1');assert.match(await txt('dialog'),/Magieabwehr/);await close();
         check('Tasten außerhalb des Freitexts, Pause, Vergleich, Sternbild, Filter und Passiv');
@@ -175,6 +187,11 @@ const historical=process.argv.includes('--inhalt');
         await page.emulateMedia({reducedMotion:'reduce'});await page.reload();await page.waitForSelector('.avs-rig');
         assert.ok(await page.evaluate(()=>document.querySelector('.actor').getAnimations({subtree:true}).every(a=>a.playState==='paused')));
         check('Reduzierte Bewegung beim Start');
+        await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new Error('disabled')}}));
+        await page.reload();await click('keep:'+linn.id);await click('page:3');
+        assert.match(await txt('.storage'),/Fenster/);
+        assert.equal(await page.locator('.tileGrid').first().locator('.tile').count(),1);
+        check('Gesperrter lokaler Speicher fällt auf Markierungen im geöffneten Fenster zurück');
     }
     assert.deepEqual(report.external,[]);assert.deepEqual(report.errors,[]);
     if(!viewportOnly&&!historical)fs.writeFileSync('saga/PRUEFUNG.json',JSON.stringify(report,null,2)+'\n');

@@ -10,6 +10,8 @@ export function longStory(base,other=false) {
     const look={hair:'tied',hairColor:'copper',eyes:'green',cloth:'pine',armor:'gold'};
     for(const f of [view.avatar,...view.worn.map(w=>w.off?.figure),...view.pack.map(w=>w.on?.figure)])if(f)f.look=look;
     view.pack=view.pack.filter(o=>o.sample);
+    // Keep similarly named workshop staves distinct from Mira's sold keepsake in searches.
+    for(const obj of view.pack)if(obj.name.startsWith('Weidenstab'))obj.name=obj.name.replace('Weidenstab','Haselstab');
     for(const s of view.skills){s.history=[];s.example=true}
     const byName=name=>view.skills.find(x=>x.name===name).id;
     const heirloom=name=>view.pack.find(x=>x.name===name).anchor;

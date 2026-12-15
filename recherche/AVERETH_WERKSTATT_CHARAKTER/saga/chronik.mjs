@@ -78,7 +78,12 @@ export function readArchive(view,chat,tools) {
                     rank=d.rank;
                 }
                 if(!events.slice(i+1).some(e=>e.t===t&&e.d.id==='pc')&&[2,5,10,20,view.pc.level].includes(d.level))
-                    add('growth','Stufe '+d.level,'Alaric erreicht Stufe '+d.level+'. Die Punkte stehen im aktuellen Charakterbogen.');
+                {
+                    const gain=events.filter(e=>e.t===t&&e.d.id==='pc').length;
+                    const desc=gain>1?'Von Stufe '+(d.level-gain)+' auf '+d.level+' in einem Zug.':
+                        d.level===2?'Der erste Aufstieg nach dem Start.':'Ein weiterer Schritt auf Machtrang '+d.rank+'.';
+                    add('growth','Stufe '+d.level,desc);
+                }
             }
             if(t==='skill.learned'){
                 const sk=skillFor(d.skill);

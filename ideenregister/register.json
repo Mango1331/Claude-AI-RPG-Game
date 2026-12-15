@@ -3156,10 +3156,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
      "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ],
+    [
+     "Lebendige Welt · Forschung auf .293",
+     "recherche/AVERETH_LEBENDIGE_WELT/README.md"
     ]
    ],
    "quellen_d": "K3, MON C1–C4",
-   "beobachtung": "Forschung G: sapiente Monstergesellschaften als Begegnung (G-41) mittelfristig Narratorführung; Populationsbesonderheit als MON-07 vorgeschlagen. Forschung I: Lücke am .277-Code bestätigt (envelope.js sapient = kind !== 'creature'; surrender.js nur npc). Sapienzstufen S0–S5 als Lore, M-S1/M-S2 entsprechen C1/C4 der Monsteranalyse; zuerst Narratorführung, dann kleines Enginepaket bei natürlichem Bedarf (I-M1). Fachplan I §9/Beleg 08: konkrete Pfadmatrix für spätere Sapienz, Verhandlung, Wissen und Handel; kein sofortiger Umbau, Tat-/Zuständigkeitsprüfung gemäß ENT-212."
+   "beobachtung": "Forschung G: sapiente Monstergesellschaften als Begegnung (G-41) mittelfristig Narratorführung; Populationsbesonderheit als MON-07 vorgeschlagen. Forschung I: Lücke am .277-Code bestätigt (envelope.js sapient = kind !== 'creature'; surrender.js nur npc). Sapienzstufen S0–S5 als Lore, M-S1/M-S2 entsprechen C1/C4 der Monsteranalyse; zuerst Narratorführung, dann kleines Enginepaket bei natürlichem Bedarf (I-M1). Fachplan I §9/Beleg 08: konkrete Pfadmatrix für spätere Sapienz, Verhandlung, Wissen und Handel; kein sofortiger Umbau, Tat-/Zuständigkeitsprüfung gemäß ENT-212. Forschung Lebendige Welt (.293, keine neue Freigabe). Bei 392 Teilgebieten Habitatprofil und aktive Population getrennt prüfen. Eine erste Population kann bereits die PULSE-Gewichtung ändern."
   },
   {
    "id": "WELT-09",
@@ -4700,10 +4704,14 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Lebendige Welt · Forschung auf .293",
+     "recherche/AVERETH_LEBENDIGE_WELT/README.md"
     ]
    ],
    "quellen_d": "W2-Rest, E4 (NPC), „NPC-Favoriten“, Entwurf 27.10., NKA §5.9",
-   "beobachtung": "User21: trotz warmer gemeinsamer Erlebnisse kein Einstellungsevent; kein .277-Auftrag, Forschung C. Forschung C: Ursache User21 = Extraktionsdesign + Kampfhebel-Repräsentation + Auswahl, keine defekte Speicherung."
+   "beobachtung": "User21: trotz warmer gemeinsamer Erlebnisse kein Einstellungsevent; kein .277-Auftrag, Forschung C. Forschung C: Ursache User21 = Extraktionsdesign + Kampfhebel-Repräsentation + Auswahl, keine defekte Speicherung. Forschung Lebendige Welt (.293, keine neue Freigabe). Tod und alte Erlebnisse Ossens im .293-Korpus abrufbar. Alte offene Fäden und jüngstes Verlaufsfenster bei Rückfragen prüfen. Persönliche Chronik bleibt Anzeige."
   },
   {
    "id": "NPC-05",
@@ -7612,7 +7620,7 @@
    },
    "besitzstand": "",
    "rest": "Eine etablierte Population trägt mit kleiner fester Chance (Seed + Population) ein außergewöhnliches Individuum mit Elite-Profil und einem sichtbaren Merkmal; Zeichen vorab erkennbar (Spuren, Schäden, Gerücht). Später ein seltener höherrangiger Irrläufer (E in F-Gebiet) nach gleicher Regel. Möglicher späterer Einzelzielvertrag (DEFEAT_ONE, Fachplan D). Höherrangige Irrläufer sind noch nicht für die erste Stufe freigegeben; gesondert ausgestalten, mit erkennbarer Gefahr und Ausweich-/Rückzugsmöglichkeiten.",
-   "beobachtung": "G01: außerhalb von Dungeons 40 normale Kreaturenprofile, 0 Elite, 0 Boss. Forschung I: regionale Kandidaten für Populationsbesonderheiten je Beispielregion (Beleg 05 §7). Forschung J: Populationsbesonderheiten als Träger von Signaturen und Wahrnehmungsprofil Fortschreibung 14.12.2026: Teilschritt (kein Elite-Profil, kein Merkmal): natürlich stärkere Einzeltiere im Populationsfenster, gezielte Suche nach Stärkerem (ENT-460); Gruppenjagd und Wiederfinden Geflohener (ENT-458) im Experimentstand .289 (`experiment/287-architecture-simplification`, Produkt `8166f07d`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand.",
+   "beobachtung": "G01: außerhalb von Dungeons 40 normale Kreaturenprofile, 0 Elite, 0 Boss. Forschung I: regionale Kandidaten für Populationsbesonderheiten je Beispielregion (Beleg 05 §7). Forschung J: Populationsbesonderheiten als Träger von Signaturen und Wahrnehmungsprofil Fortschreibung 14.12.2026: Teilschritt (kein Elite-Profil, kein Merkmal): natürlich stärkere Einzeltiere im Populationsfenster, gezielte Suche nach Stärkerem (ENT-460); Gruppenjagd und Wiederfinden Geflohener (ENT-458) im Experimentstand .289 (`experiment/287-architecture-simplification`, Produkt `8166f07d`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand. Forschung Lebendige Welt (.293, keine neue Freigabe). Im Produkt .293 sind Gruppenjagd und stärkere Einzeltiere nachweisbar. Seltene regionale Ausprägungen zunächst innerhalb bestehender Fenster testen.",
    "bedingung": "Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend. nach Weltanker v1 oder gemeinsam damit.",
    "leitplanke": "Kein Nemesis, kein Wachstum über bloße Zeit (ENT-22, ENT-65), keine PC-Skalierung (ENT-05); Elite nur als feste Festlegung, nie aus Prosa (Designation Lock); Kampf nach normalen Regeln; Bossloot-Elitestufe unverändert.",
    "einwaende": [],
@@ -7667,6 +7675,10 @@
     [
      "User30-Korrekturpatch .289, Umsetzung und interne Abnahme (Experiment .289, nicht übernommen)",
      "recherche/AVERETH_USER30_KORREKTURPATCH_289_UMSETZUNG_UND_ABNAHME.md"
+    ],
+    [
+     "Lebendige Welt · Forschung auf .293",
+     "recherche/AVERETH_LEBENDIGE_WELT/README.md"
     ]
    ],
    "quellen_d": ""
@@ -9352,10 +9364,14 @@
     [
      "User24: Etageninstanz, NPC-Vorarbeit und Spielgefühl",
      "testrun_10b/user-20261202-204327-283/USER_FEEDBACK_REVIEW.md"
+    ],
+    [
+     "Lebendige Welt · Forschung auf .293",
+     "recherche/AVERETH_LEBENDIGE_WELT/README.md"
     ]
    ],
    "quellen_d": "Q9, 141#14–28",
-   "beobachtung": "User21-Nutzerziel: starker F-Rank soll solo mit Rast/Verbrauchsmitteln bewältigen, geeignete Gruppe aus 3–4 vergleichsweise leicht; mehr über Abschnitte verteilte Begegnungen als mögliche Richtung. Fünfergruppe im natürlichen Run bewältigte sechs Gegner in drei Kämpfen ohne Rast. Kein Balancebeschluss für .277. SIM M1 zeigt zusätzliche Abnutzung, aber auch zusätzliche XP/Beute. Hohe Gruppenräumquote ist keine Unverwundbarkeit. Empfohlenes oberes Profil mit einem Gefolgsmann nicht direkt getestet; Rogue-Ambush und K4 beeinflussen Kalibrierung. Forschung G: Gründungsmerkmal je Dungeon zuerst, neue Dungeons aus Weltankern, Zyklusmerkmal später (G04: kein natürlicher Reset im persönlichen Korpus; fest je Seed+Dungeon+Zyklus, nicht farmbar). Vor neuen Dungeonprofilen E2/G-M6/I-P7 vorhandene Lebenszyklusfehler B1–B3/B5 und R8 abnehmen; Wanderbegegnungen behalten ihren tatsächlich gebuchten Ort. .281 (Etappe 3): Lebenszyklusfehler B1–B3/B5 und R8 behoben (technisch geprüft, keine natürliche Bewährung); E2, G-M6 und I-P7 weiter zurückgestellt. User24 (.283): In Glimmerdeep F1 belegten die Grey Pennants im ersten Zyklus das Käferpaar vor Eintritt. Für den Mage blieben zwei Kämpfe mit vier Aktionen. Wiederholtes Spielerfeedback zu Leere und geringer Anforderung; keine Balanceentscheidung."
+   "beobachtung": "User21-Nutzerziel: starker F-Rank soll solo mit Rast/Verbrauchsmitteln bewältigen, geeignete Gruppe aus 3–4 vergleichsweise leicht; mehr über Abschnitte verteilte Begegnungen als mögliche Richtung. Fünfergruppe im natürlichen Run bewältigte sechs Gegner in drei Kämpfen ohne Rast. Kein Balancebeschluss für .277. SIM M1 zeigt zusätzliche Abnutzung, aber auch zusätzliche XP/Beute. Hohe Gruppenräumquote ist keine Unverwundbarkeit. Empfohlenes oberes Profil mit einem Gefolgsmann nicht direkt getestet; Rogue-Ambush und K4 beeinflussen Kalibrierung. Forschung G: Gründungsmerkmal je Dungeon zuerst, neue Dungeons aus Weltankern, Zyklusmerkmal später (G04: kein natürlicher Reset im persönlichen Korpus; fest je Seed+Dungeon+Zyklus, nicht farmbar). Vor neuen Dungeonprofilen E2/G-M6/I-P7 vorhandene Lebenszyklusfehler B1–B3/B5 und R8 abnehmen; Wanderbegegnungen behalten ihren tatsächlich gebuchten Ort. .281 (Etappe 3): Lebenszyklusfehler B1–B3/B5 und R8 behoben (technisch geprüft, keine natürliche Bewährung); E2, G-M6 und I-P7 weiter zurückgestellt. User24 (.283): In Glimmerdeep F1 belegten die Grey Pennants im ersten Zyklus das Käferpaar vor Eintritt. Für den Mage blieben zwei Kämpfe mit vier Aktionen. Wiederholtes Spielerfeedback zu Leere und geringer Anforderung; keine Balanceentscheidung. Forschung Lebendige Welt (.293, keine neue Freigabe). 9.840 Laborkämpfe auf .293 sprechen für gemischte Plätze vor pauschal größeren Gruppen. Instanz, Fremdräumung und Überlebende erhalten."
   },
   {
    "id": "QUEST-05",
@@ -13160,10 +13176,14 @@
     [
      "User23: neue natürliche Zeit-/Requestbasis",
      "testrun_10b/user-20261202-141141-283/PERFORMANCE.md"
+    ],
+    [
+     "Lebendige Welt · Forschung auf .293",
+     "recherche/AVERETH_LEBENDIGE_WELT/README.md"
     ]
    ],
    "quellen_d": "T7, AIR §4.4, Arch. 126 Z. 171",
-   "beobachtung": "Forschung I I-P0: konkrete Promptbeispiele wiederholen sich als Weltinhalt; GPT-I-09 bestätigt gezielte Neutralisierung ohne Vertragsverlust, eigener Produktauftrag. GPT-I-08: Kontextkosten gegen F prüfen. Forschung F: gemessene Katalog- und Kontextverdrängung; F5 situationsabhängiges Budget, feste Anweisungen separat; .278/.279 nachmessen. Fachplan I: tatsächliches Reed-Flats-Board-Echo, Lieferbeispiele derzeit unerreichbar; I-P0 neutralisiert gezielt. Lore Bridge und branch_register als technische Beobachtung für spätere Kontextpflege. Fachplan F: flexibles Enginebudget getrennt vom Providerfenster; Qualität und Relevanz vor pauschaler Tokenkürzung, World Info und Gesamtprompt messen. GEAR MARKET situationsbezogen; F5 konkretisiert Umsetzung. .281: F5a/F5b umgesetzt (TECH-24); I-P0 neutralisiert die Promptbeispiele ohne Vertragsverlust (Etappe 12). User23: 19 narrative Antworten mit Komponentensumme Mittel 57,73 s, Median 49,09 s, Maximum 197,27 s, 7/19 über 60 s. Maximalzug: zweimal Brett 112,78 s plus Narrator 72,57 s; Extraktorspitze 77,50 s. 48 physische Requests; Engine_ms berichtet 2–25 ms. Eigene Offlineauswertung, keine Browser-TTFT- oder Providerursachenmessung."
+   "beobachtung": "Forschung I I-P0: konkrete Promptbeispiele wiederholen sich als Weltinhalt; GPT-I-09 bestätigt gezielte Neutralisierung ohne Vertragsverlust, eigener Produktauftrag. GPT-I-08: Kontextkosten gegen F prüfen. Forschung F: gemessene Katalog- und Kontextverdrängung; F5 situationsabhängiges Budget, feste Anweisungen separat; .278/.279 nachmessen. Fachplan I: tatsächliches Reed-Flats-Board-Echo, Lieferbeispiele derzeit unerreichbar; I-P0 neutralisiert gezielt. Lore Bridge und branch_register als technische Beobachtung für spätere Kontextpflege. Fachplan F: flexibles Enginebudget getrennt vom Providerfenster; Qualität und Relevanz vor pauschaler Tokenkürzung, World Info und Gesamtprompt messen. GEAR MARKET situationsbezogen; F5 konkretisiert Umsetzung. .281: F5a/F5b umgesetzt (TECH-24); I-P0 neutralisiert die Promptbeispiele ohne Vertragsverlust (Etappe 12). User23: 19 narrative Antworten mit Komponentensumme Mittel 57,73 s, Median 49,09 s, Maximum 197,27 s, 7/19 über 60 s. Maximalzug: zweimal Brett 112,78 s plus Narrator 72,57 s; Extraktorspitze 77,50 s. 48 physische Requests; Engine_ms berichtet 2–25 ms. Eigene Offlineauswertung, keine Browser-TTFT- oder Providerursachenmessung. Forschung Lebendige Welt (.293, keine neue Freigabe). U33 an 14 Eingabegrenzen geprüft. Regionale Angaben situationsabhängig, doppelte Entwicklungsbestätigungen zuerst vergleichen."
   },
   {
    "id": "TECH-06",
@@ -16143,7 +16163,7 @@
    },
    "besitzstand": "Build 4.3.0-c.6.6.291 auf A0 (c1ab5d84) mit gemeinsamen Warenkörben, Anprobe, Fundstückankauf, rangübergreifenden Preisen, Nachlieferung ausverkaufter Standardlose und bezifferten Diensten. Engine, Ereignisprotokoll, PULSE und Revisionen bleiben maßgeblich.",
    "rest": "",
-   "beobachtung": "Qualitatives GPT-Feedback aus den Naturtestarchiven vom 11.12. und dem UI-Stand 52a197ec; keine neue Messung. Handelsprobe 291 vom 15.12.2026 auf separatem Branch. Experiment 291 setzt direkte Warenkörbe, F-Ausrüstungsangebote, Anprobe, Tränke, Rückverkauf und gewöhnliche F-Beute mit Eventlog und PULSE um. Reviewrunde 291 auf 0c17b4f7. Handel F bis S, mehrere Angebote in einem Zug, Ankauf von Fundstücken, 24 Spielstunden bis zur Nachlieferung ausverkaufter Standardlose sowie eindeutig bezifferte Dienste im Versuch. Später im Spiel beobachten, wie viel gewöhnliche Gegnerwaffen einbringen, wie sich höhere Ränge langfristig finanzieren, ob Teilbestände reichen, wie zuverlässig Händler bei frei erzählten Besuchen erkannt werden und wie direkte Geschäfte mit narrativen Ereignissen zusammenspielen.",
+   "beobachtung": "Qualitatives GPT-Feedback aus den Naturtestarchiven vom 11.12. und dem UI-Stand 52a197ec; keine neue Messung. Handelsprobe 291 vom 15.12.2026 auf separatem Branch. Experiment 291 setzt direkte Warenkörbe, F-Ausrüstungsangebote, Anprobe, Tränke, Rückverkauf und gewöhnliche F-Beute mit Eventlog und PULSE um. Reviewrunde 291 auf 0c17b4f7. Handel F bis S, mehrere Angebote in einem Zug, Ankauf von Fundstücken, 24 Spielstunden bis zur Nachlieferung ausverkaufter Standardlose sowie eindeutig bezifferte Dienste im Versuch. Später im Spiel beobachten, wie viel gewöhnliche Gegnerwaffen einbringen, wie sich höhere Ränge langfristig finanzieren, ob Teilbestände reichen, wie zuverlässig Händler bei frei erzählten Besuchen erkannt werden und wie direkte Geschäfte mit narrativen Ereignissen zusammenspielen. Forschung Lebendige Welt (.293, keine neue Freigabe). Flint & Bell als möglicher Pilot für belegte Ortsbindung und bestehende Handelsrollen. Anlaufstelle allein erzeugt weder Händler noch Angebot.",
    "bedingung": "Die fünf Beobachtungspunkte sind keine Voraussetzungen für die Übernahme.",
    "leitplanke": "Bestehende Geld- und Besitzverwaltung, keine separate Wirtschaftssimulation. Automatischer Ankauf zu 75 Prozent für Monsterressourcen und 50 Prozent für Ausrüstung und gewöhnliche Handelswaren. Sonderabreden bleiben narrativ.",
    "einwaende": [],
@@ -16194,6 +16214,10 @@
     [
      "Übernahme des Handels auf A0 · .291",
      "recherche/AVERETH_HANDEL_291/UEBERNAHME.md"
+    ],
+    [
+     "Lebendige Welt · Forschung auf .293",
+     "recherche/AVERETH_LEBENDIGE_WELT/README.md"
     ]
    ]
   },
@@ -16209,7 +16233,7 @@
    },
    "besitzstand": "Spielbühne IV Plus mit Handel ab .291 auf A0 (ENT-486), ergänzt um den Gesamtatlas ab .292 (ENT-488). Charakterkarte, Inventar, Spellbook und Ausrüstungsplätze führen ins gemeinsame Heldenatelier.",
    "rest": "Endgültige Ablösung früherer HUDs bleibt offen.",
-   "beobachtung": "Erster integrierter Experimentstand dfcc537a auf Basis von .290 (bc4de733). Die konkreten Grafiken, Anordnungen und Varianten sind Versuchsergebnisse. Die sechs verbindlichen Antworten aus den persönlichen Bedienproben stehen in ENT-465 bis ENT-470. User32 erprobte die erste Bühne. Runde II auf 4b246b8f ergänzt drei Kampfvarianten, Atlas, Figuren, Ausrüstung, Beute und unverbindliche Entwürfe. ENT-471 und ENT-472 ergänzen die Nutzerentscheidungen. Das Experiment liegt außerhalb der regulären Linie. Die persönliche Spielprobe von Runde II liegt als User33 vor. Bühne III (.290, b27ca6c6) · User33 wurde an 654 Ereignissen gegengeprüft. Runde III verbindet 34 Kulissen, neue Figuren, 46 Effekte, einen gemeinsamen Übergang, alle 21 Startaktionen und eine lokale Galerie. Die drei Entscheidungen dieser Runde gelten für den Versuch. Die reguläre Übernahme bleibt offen. Bühne IV (.290, b5a52d87) · P34-01 bis 08 anhand der Aufnahmen nachgeprüft. Gemeinsame Hand- und Schulterführung, sichtbare Nahkontakte, je drei Warrior- und Rogue-Bewegungen, drei Wellen, 43 Formen im lokalen Baukasten. Durchgehende Zielwahl und Rückkehr in ST, Schimmer bei bestätigtem Eigenschutz, unterscheidbare Reise- und Handelsfolgen. Die Auswahl der gestalterischen Varianten bleibt vorläufig. IV Plus (217958ba) · P34-09 nach Abschluss von IV. Die drei Klassen behalten ihre Optik in der Szene, beim Zielen, im Kampf, auf Reisen und am Ladentisch. Acht Kostümproben im Atelier. IV Plus (9e570721) · Persönliche Standards pro Fähigkeit. Die Galerie hat 94 Proben mit weiterhin wählbaren Alternativen. Ausrüstungsformen, Wahrnehmung und Figurenkontinuität ergänzt. Gegenprüfung und persönliche Freigabe offen. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Drei interaktive Ansichten mit der persönlichen IV-Plus-Figur. Codex empfiehlt eine gemeinsame Charakteransicht mit Anprobe, einer Buchseite für Details und Zugriff auf Künste von der Bühne. Heldenatelier · Chronikprobe vom 15.12.2026 ohne Produktänderung. Persönliche Sichtung der konsolidierten Oberfläche mit Bühne, Sternensaal für Charakter und Gepäck sowie Reisebuch für Künste und Chronik ausstehend. Übernahme der Bühne mit Handel auf A0 am 15.12.2026 bestätigt. Übernahme .293 auf A0 am 15.12.2026 · Charakterkarte, Inventar, Spellbook und Ausrüstungsplätze führen ins gemeinsame Heldenatelier.",
+   "beobachtung": "Erster integrierter Experimentstand dfcc537a auf Basis von .290 (bc4de733). Die konkreten Grafiken, Anordnungen und Varianten sind Versuchsergebnisse. Die sechs verbindlichen Antworten aus den persönlichen Bedienproben stehen in ENT-465 bis ENT-470. User32 erprobte die erste Bühne. Runde II auf 4b246b8f ergänzt drei Kampfvarianten, Atlas, Figuren, Ausrüstung, Beute und unverbindliche Entwürfe. ENT-471 und ENT-472 ergänzen die Nutzerentscheidungen. Das Experiment liegt außerhalb der regulären Linie. Die persönliche Spielprobe von Runde II liegt als User33 vor. Bühne III (.290, b27ca6c6) · User33 wurde an 654 Ereignissen gegengeprüft. Runde III verbindet 34 Kulissen, neue Figuren, 46 Effekte, einen gemeinsamen Übergang, alle 21 Startaktionen und eine lokale Galerie. Die drei Entscheidungen dieser Runde gelten für den Versuch. Die reguläre Übernahme bleibt offen. Bühne IV (.290, b5a52d87) · P34-01 bis 08 anhand der Aufnahmen nachgeprüft. Gemeinsame Hand- und Schulterführung, sichtbare Nahkontakte, je drei Warrior- und Rogue-Bewegungen, drei Wellen, 43 Formen im lokalen Baukasten. Durchgehende Zielwahl und Rückkehr in ST, Schimmer bei bestätigtem Eigenschutz, unterscheidbare Reise- und Handelsfolgen. Die Auswahl der gestalterischen Varianten bleibt vorläufig. IV Plus (217958ba) · P34-09 nach Abschluss von IV. Die drei Klassen behalten ihre Optik in der Szene, beim Zielen, im Kampf, auf Reisen und am Ladentisch. Acht Kostümproben im Atelier. IV Plus (9e570721) · Persönliche Standards pro Fähigkeit. Die Galerie hat 94 Proben mit weiterhin wählbaren Alternativen. Ausrüstungsformen, Wahrnehmung und Figurenkontinuität ergänzt. Gegenprüfung und persönliche Freigabe offen. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Drei interaktive Ansichten mit der persönlichen IV-Plus-Figur. Codex empfiehlt eine gemeinsame Charakteransicht mit Anprobe, einer Buchseite für Details und Zugriff auf Künste von der Bühne. Heldenatelier · Chronikprobe vom 15.12.2026 ohne Produktänderung. Persönliche Sichtung der konsolidierten Oberfläche mit Bühne, Sternensaal für Charakter und Gepäck sowie Reisebuch für Künste und Chronik ausstehend. Übernahme der Bühne mit Handel auf A0 am 15.12.2026 bestätigt. Übernahme .293 auf A0 am 15.12.2026 · Charakterkarte, Inventar, Spellbook und Ausrüstungsplätze führen ins gemeinsame Heldenatelier. Forschung Lebendige Welt (.293, keine neue Freigabe). Im .293-Prüfkorpus nennt das Atelier Proven, die Engine-Zeile für den Narrator Novice. Gemeinsamen Leser prüfen. Die Bühnenprobe mit acht sichtbaren Zielen ergibt 58,4 s Rezeptdauer bei 1× in einem Eröffnungszug.",
    "bedingung": "Nachweis der Funktionsabdeckung, unabhängiger Gegenreview und persönlicher Usertest vor der Entscheidung über eine Übernahme.",
    "leitplanke": "Die Bühne ersetzt die Festlegung auf ausschließlich Layout A aus MP-D1. Ein zweites vollständiges Foliant-Layout entfällt. Manuell geöffnete Bücher und alternative Leseansichten bleiben möglich. ST verwaltet den Verlauf und die Speicherung. Die Umschaltung bleibt reversibel. Alte Nachrichten-HUDs erst nach belegter Abdeckung im Experiment ausblenden und gespeicherte Inhalte erhalten.",
    "einwaende": [],
@@ -16399,6 +16423,10 @@
     [
      "Produktintegration des Heldenateliers auf A0 · .293",
      "recherche/AVERETH_WERKSTATT_CHARAKTER/UEBERNAHME.md"
+    ],
+    [
+     "Lebendige Welt · Forschung auf .293",
+     "recherche/AVERETH_LEBENDIGE_WELT/README.md"
     ]
    ]
   },
@@ -16414,7 +16442,7 @@
    },
    "besitzstand": "Gesamtatlas .292 mit beiden Ansichten, sieben Landesblättern, 98 Landschaften, 392 Teilgebieten, 107 Siedlungen, 132 Vierteln und 578 vorbereiteten Anlaufstellen. Sichtbare Adressen, Entdeckungen, Standort und Ziele hängen von der jeweiligen Kampagne ab.",
    "rest": "Die Karte allein erschließt keine Geschäfte. Die tatsächliche spielerische Ausstattung der vorbereiteten Adressen und die Verringerung wiederholter Suchen bleiben gesondert zu prüfen.",
-   "beobachtung": "Der hierarchische Atlas der dritten Bühne zeigt bereits bekannte Orte. Häuser und Landformen darin sind Illustrationen. Die Forschung 3B vergleicht Vorbereitungstiefen in sieben Gebieten, eine Rückkehr nach Jahren, erworbene Fährten und eine freiwillige Textvorlage für bekannte Ziele. Kein Reiseauslöser und keine Übernahme ins Produkt. Die Studie 3C ergänzt den Kartentisch um 94 regional angepasste Grundrisse, feste Anlaufstellen für alle 107 Siedlungen und sieben Übersichten der Wildnis. Mehrere Dienste können eine Adresse teilen. Die genaue Ausgestaltung ist offen. Der eigenständige Kartentisch verbindet vier Ebenen und demonstriert die Standort- und Auftragsanzeige mit Beispielen. Der Kartentisch bleibt als historische Entwurfsprobe erhalten. Im Produkt ohne Beispielstände. Beobachten, wie viele lokale Adressen sich eindeutig zuordnen lassen und wie flüssig große Karten in der persönlichen ST-Installation laufen.",
+   "beobachtung": "Der hierarchische Atlas der dritten Bühne zeigt bereits bekannte Orte. Häuser und Landformen darin sind Illustrationen. Die Forschung 3B vergleicht Vorbereitungstiefen in sieben Gebieten, eine Rückkehr nach Jahren, erworbene Fährten und eine freiwillige Textvorlage für bekannte Ziele. Kein Reiseauslöser und keine Übernahme ins Produkt. Die Studie 3C ergänzt den Kartentisch um 94 regional angepasste Grundrisse, feste Anlaufstellen für alle 107 Siedlungen und sieben Übersichten der Wildnis. Mehrere Dienste können eine Adresse teilen. Die genaue Ausgestaltung ist offen. Der eigenständige Kartentisch verbindet vier Ebenen und demonstriert die Standort- und Auftragsanzeige mit Beispielen. Der Kartentisch bleibt als historische Entwurfsprobe erhalten. Im Produkt ohne Beispielstände. Beobachten, wie viele lokale Adressen sich eindeutig zuordnen lassen und wie flüssig große Karten in der persönlichen ST-Installation laufen. Forschung Lebendige Welt (.293, keine neue Freigabe). Alle 392 Teilgebiete stimmen in ID, Name, Habitat und Typ überein. 578 vorbereitete Anlaufstellen sind keine automatisch aktiven Geschäfte.",
    "bedingung": "",
    "leitplanke": "Keine neuen Ziele oder Handelsangebote allein aus einer Kartenzeichnung ableiten.",
    "einwaende": [],
@@ -16492,6 +16520,10 @@
     [
      "Gesamtatlas auf A0 · .292",
      "recherche/AVERETH_ATLAS/UEBERNAHME.md"
+    ],
+    [
+     "Lebendige Welt · Forschung auf .293",
+     "recherche/AVERETH_LEBENDIGE_WELT/README.md"
     ]
    ]
   },

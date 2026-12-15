@@ -10,7 +10,7 @@ Maßstab ist der [Produktbaum .293](https://github.com/Mango1331/Claude-AI-RPG-G
 |---|---|---|
 | Kontinent, fünf Mächte und zwei Randgebiete | Sieben feste Kartenbezüge. Öffentliche Übersicht, besuchsabhängige Landesblätter. Bühnenort, Ortswissen und bereisbare Ziele kommen aus der Kampagne. | Kein Vollverzeichnis im Erzählzug. Die beiden Randgebiete bleiben eigene Blätter ohne neuen Großmachtstatus. |
 | 98 Landschaften, 392 Teilgebiete | Alle 392 nach ID, Namen, Habitattext und Typ im Produkt wiedergefunden. Geometrie, Gewässer und Wege sind kartografisch nutzbar. | `tools/atlas/bake.py` entfernt u. a. `life`, `risk` und `visibility`. `familie` kommt schon bei `binden.py` nicht als solches mit. Die Gefahr ist keine Kampftabelle. |
-| 42 Städte, 65 Dörfer, 132 Viertel | `content/lore.json` enthält acht benannte Ortsdatensätze, drei Startstädte und fünf Herrschaftsorte. `seedPlaces` und tatsächliche Spielereignisse liefern den Ortsbestand. Ausgewählte Siedlungen haben bereits Charakter, Ankunftsvarianten und Alltag nach Größe und Zeit. | Ein gezeichneter Stadtplan liefert weder Bewohner noch Erreichbarkeit. Ohne festen Abgleich kann der Erzähler weitere Siedlungen oder widersprüchliche Viertel vorschlagen. |
+| 42 Städte, 65 Dörfer, 132 Viertel | `content/lore.json` enthält acht benannte Ortsdatensätze, drei Startstädte und fünf Herrschaftsorte. `seedPlaces` und tatsächliche Spielereignisse liefern den Ortsbestand. Ashbridge, Alderwatch, Glassmere, Asterhall und Blackgate haben bereits feste Eigenarten. Alltag nach Größe und Zeit sowie Ankunftsvarianten ergänzen den Ort. | Ein gezeichneter Stadtplan liefert weder Bewohner noch Erreichbarkeit. Ohne festen Abgleich kann der Erzähler weitere Siedlungen oder widersprüchliche Viertel vorschlagen. |
 | 578 vorbereitete Anlaufstellen, 53 weitere `site`-Punkte | Teils Institution, Richtungszeichen, Wohnraum oder Schauplatz. 18 Schmiede-, 46 Gasthaus-, 28 Markt- und 12 Gildensymbole. | Symbol und Kurzbeschreibung reichen für einen Ortshinweis, die realen Betriebsbedingungen fehlen. Kein automatischer Warenbestand. |
 | 33 D-, 26 R-, 30 H- und 39 F-Ziele | Drei ausgearbeitete Dungeonwurzeln in `lore.json`. Weitere echte Dungeons können aus gespielten Gegebenheiten etabliert werden. | Aus 33 Kartenzielen folgen weder 33 aktive Dungeons noch 30 sofort betretbare Restziele. Gleichnamigkeit, Rechtsstatus, Einlass, Tiefe und vorhandene Historie einzeln prüfen. |
 | Organische Orte, Ziele und Reise | `atlas-model.js` und `world/projection.js` lesen den aktiven Stand. Eindeutige Namen im Elternbereich, Gildenrolle, Kartenbezug der Dungeonwurzel, sonst lokale Ergänzung oder gröbere Zuordnung. Bekannte Eskortenstrecke verlangt belegten Weg und bekannte Stationen. | Projektionsschlüssel wie `local-6` sind flüchtig. Sie dürfen nie den persistenten Ort identifizieren. Eine größere Landschaft ist kein Beweis für Aufenthalt in ihrem gefährlichsten Viertel. |
@@ -38,7 +38,7 @@ Maßstab ist der [Produktbaum .293](https://github.com/Mango1331/Claude-AI-RPG-G
 2. Vier Fragen getrennt beantworten. **Existiert es?** aus Redaktion und bestätigtem Bestand. **Was gilt gerade?** aus Fold, Personen, Populationen und Instanzen. **Wer weiß was?** aus öffentlicher Übersicht, tatsächlicher Entdeckung, Zeugen und Gerüchten. **Was kann Alaric jetzt tun?** aus Reise-, Interaktions- und Angebotsprüfung. Ein Schild auf der Karte beantwortet nur die ersten Fragen teilweise.
 3. Erste und zweite Ebene bleiben fest. Ein neues „Dorf hinter dem Berg“ zuerst im festen Bestand auflösen, sonst als unbestätigte Aussage behandeln. Lokaler Hof im bestehenden Gebiet, benannter Jagdplatz, Werkstatt und Person können auf 3/4 organisch entstehen. Ein alter organischer Steinbruchweg bleibt erhalten. Keine neue Stadt, kein neuer Atlasbezirk und keine Reise allein durch einen Extractor-Treffer.
 4. Bei Annäherung nur wahrnehmbare Umgebung oder ausdrücklich bekanntes Ziel liefern. Beim tatsächlichen Eintritt die Ortsstimme aktualisieren. Bei `go after`, verweigerter Bewegung, Wegwahl, Halt oder Fremdführung bleibt der Unterschied zwischen Absicht und Ankunft bestehen. Keine Durchquerungspflicht aller Blätter. Ein neu etablierter Ort braucht weder separaten Kartenspeicher noch nachträgliche Migration alter Events.
-5. Lesereihenfolge bei konkurrierenden Aussagen ist aktuelle Buchung und lebende Identität, belegte Kampagnengeschichte, redaktioneller Rahmen, dann freie lokale Farbe. Bei Konflikten mit Kanon oder Schutzregeln keine automatische Neudeutung. Beispiel einer bezeugten Zerstörung einer Werkstatt bei festem Grundriss ist die Ruine an derselben Adresse.
+5. Lesereihenfolge bei konkurrierenden Aussagen ist aktuelle Buchung und lebende Identität, belegte Kampagnengeschichte, redaktioneller Rahmen, dann freie lokale Farbe. Bei Konflikten mit Kanon oder Schutzregeln keine automatische Neudeutung. Wurde eine Werkstatt nachweislich zerstört, bleibt ihre Ruine an derselben Adresse.
 
 ## 3 · Der Schmied am Osttor
 
@@ -69,11 +69,13 @@ Regionale Färbung zuerst an bestehende Warenfamilien binden. Gerber in Ashbridg
 | Direkt danach `#assign` | Zwei `stat.assigned`, INT 46 → 48, VIT 25 → 26, maximale HP 285 → 290, maximale MP 472 → 488. | Zahlen stehen im Folgeblock. Eine dramatische Verwandlung aus drei verteilten Punkten wäre unbegründet. |
 | Ruhige Szene und gezielte Nachfrage | „I wait.“ ohne vollständige Skillliste. Bei „I examine Ascendant Flame Lance.“ erscheinen Namen und P-Stufen einschließlich P5. | `pcLine` schaltet bei Erschaffung, Kampf, Kampfergebnis oder Benennung um. Kein fortlaufendes PP- oder Trainingsprotokoll. Passiva werden mit ihrer Wirkung gelesen, ein Waffenangriff separat vom erlernten Skill. |
 
+**Proficiency im menschlichen Archiv.** Als separate Gegenprobe erschienen alle fünf PC-Zuwächse von U33 in den vier zugehörigen Kampfabschlussblöcken (Index 15, 33, 47, 59). Der Block 47 enthält sowohl Arcane Wave +18 PP als auch Basic Attack +18 PP. Der Text bittet ausdrücklich um höchstens beiläufige Erwähnung. Alle blieben auf P1. Die [letzten vier Zeilen des Protokolls](labor/bestand.txt) zeigen Buchung und übermittelten Ausschnitt.
+
 Beide neuen Bestätigungen liefen über `prepareGenerationAsync` als lokale Panels ohne Modell, Zug oder Zeitfortschritt. Die Probe belegt das Falten, Entfernen der beiden jüngsten Befehle und die erneute Kontextbildung bei neutralem Folgeinput. Sie simuliert keine neue Antwort in ST. Insbesondere wäre es falsch, aus dem erzeugbaren Kontext eines Panels auf eine tatsächlich gesendete Nachricht zu schließen. Eine PC-Proficiency-Beförderung außerhalb der gemessenen Skillentwicklung wurde nicht eigens ausgelöst.
 
 **Konkrete Abweichung, zuerst bearbeiten.** Derselbe Zustand zeigt im Atelier `Proven` und im Engine-Text `Guild Novice`. `guild.promoted` steht auf Nachrichtenindex 26. `atelierModel` nimmt `s.guild.membership.rank` bevorzugt, `pcLine` liest `truth(state,'pc','guild_rank')[0]`. Später einen gemeinsamen Leser mit Mitgliedschaft vor älterem Fakt und Rückfall für Altstände verwenden. Auch weitere aktuelle Faktenzeilen auf konkurrierenden Rang prüfen. Historisch korrektes „damals Novice“ und Kenntnis eines abwesenden NPC bleiben unangetastet. Regression vor und nach Beförderung, Rücknahme, Save/Reload und ohne Mitgliedschaft. Das ist ein Befund zur Anzeige und zum Narrator, keine Änderung der Questentwicklung.
 
-**Was überhaupt noch fehlt.** Bei bestätigtem Wechsel im Panel kennt der nächste Erzähler den Endzustand, aber nicht verlässlich die Bedeutung des Wechsels. Wenn der Spieler beim ersten Erzählen daran anknüpft oder ein sichtbar relevantes Stück wechselt, aus den bereits gebuchten PC-Ereignissen seit der letzten tatsächlichen Storyantwort höchstens eine kurze Zeile ableiten. A → B → A ergibt nichts. Ablehnung, Vorschau, gescheiterte Transaktion, verlorener Swipe, Gegenstände eines Begleiters und reine PP-Zuwächse sind ausgeschlossen. Die vorhandene Bestätigung im selben Zug hat Vorrang. Ein bestätigter Wechsel berechtigt keinen Fremden, Klasse oder Zahlen zu erkennen. Beispiel für den privaten Engine-Hinweis beim Blick auf den Stab:
+**Was überhaupt noch fehlt.** Bei bestätigtem Wechsel im Panel kennt der nächste Erzähler den Endzustand, aber nicht verlässlich die Bedeutung des Wechsels. Wenn der Spieler beim ersten Erzählen daran anknüpft oder ein sichtbar relevantes Stück wechselt, aus den bereits gebuchten PC-Ereignissen seit der letzten tatsächlichen Storyantwort höchstens eine kurze Zeile ableiten. A → B → A ergibt nichts. Ablehnung, Vorschau, gescheiterte Transaktion, verlorener Swipe, Gegenstände eines Begleiters und reine PP-Zuwächse sind ausgeschlossen. Die vorhandene Bestätigung im selben Zug hat Vorrang. Ein bestätigter Wechsel berechtigt keinen Fremden, Klasse oder Zahlen zu erkennen. So könnte der private Engine-Hinweis beim Blick auf den Stab lauten.
 
 > Since the last scene Alaric put away the ashwood staff and now carries his starter staff equipped. His robes are off. No new purchase.
 
@@ -96,3 +98,25 @@ Reproduktion aus diesem Ordner mit Node 24.22.1 wie in [Teil 1](01_KAMPF_UND_DUN
 ```sh
 node labor/atelier.mjs "$P" | diff -u labor/atelier.txt -
 ```
+
+### Zusätzliche Lastprobe zum Abruf
+
+[Messprogramm](labor/abruf.mjs) · [Messwerte](labor/abruf.csv). Die erste Schwellenprobe hält den Erinnerungsbestand konstant. In dieser zweiten Probe bleibt der synthetische Zugabstand konstant und der Bestand wächst. Auf einer Kopie wurden alte Alltagsäußerungen mit einem Preisbezug oder konkurrierende Nennungen von Ossens Schild ergänzt. Die Inhalte sind ausdrücklich keine gespielte Kampagne. Frage jeweils „How did Ossen die?“. Sechs Warmläufe, danach 30 Messungen je Fall mit Node 24.22.1, kein Browser, kein Fold im Messintervall, kein Promptversand. Gemessen wurde der vollständige `turnContext` auf dem vorbereiteten Zustand. Die Bytegröße erfasst nur das zusätzlich serialisierte Erinnerungsfeld.
+
+| Zusätzliche Episoden | Zusatzbytes | Engine-Zeichen | Median | p95 |
+|---|---:|---:|---:|---:|
+| 0 | 0 | 9.349 | 3,45 ms | 4,69 ms |
+| 100 Alltag | 30.580 | 9.349 | 4,93 ms | 7,27 ms |
+| 1.000 Alltag | 307.780 | 9.349 | 14,47 ms | 34,59 ms |
+| 1.000 mit Ossen | 317.780 | 9.347 | 13,66 ms | 69,64 ms |
+| 3.000 Alltag | 926.776 | 10.388 | 34,17 ms | 41,32 ms |
+
+In allen fünf Fällen blieben Status und wichtige Kampferinnerung im Text. Das begrenzte Textbudget schützt vor großen Zuwächsen im Prompt. Die lokale Arbeit steigt trotzdem. Die höheren Perzentile schwanken mit der Umgebung. Aus diesem Versuch folgt weder eine harte Leistungsgrenze noch eine Aussage über echte Jahre Spielzeit. Später gegen gewachsene Chatarchive mit mehr Personen, vielen Orten, abgeschlossenem Handel und langen Kämpfen messen. Kosten für Fold, Retrieval, World Info und tatsächliche Ausgabe getrennt erfassen.
+
+**Konsequenz.** Regionale Konstanten außerhalb der Ereignisfolge einmal laden. Nur das aufgelöste Profil und tatsächlich veränderte Individuen benötigen Arbeit im Zug. Keine zusätzliche Chronikdurchsuchung. Erst bei messbarem Bedarf einen verwerfbaren Index für Orte und Beteiligte des bereits gefalteten Zustands nutzen. Bei geänderter Revision, geänderter Kampagne, neuem Inhaltsstand oder gewechselter Perspektive darf kein alter Treffer übernommen werden. Vergleich mit dem vollständigen Abruf auch bei Edit, Swipe, Neugenerierung und Rückkehr in einen anderen Chat.
+
+```sh
+node labor/abruf.mjs "$P"
+```
+
+Die letzten beiden Spalten sind Messwerte und werden bei einer Wiederholung abweichen.

@@ -70,3 +70,12 @@ for(let day=0;day<=12;day++){
 }
 console.log('Ereignisse',count(events.map(e=>e.t)));
 console.log('Räumungen',count(events.filter(e=>e.t==='dungeon.cleared').map(e=>e.d.credit)));
+// Separate Prüfung der Proficiency am Kampfende, außerhalb der 14 Ortsmessungen.
+const {messageEvents}=await mod('src/host.js');
+for(const [u,m] of chat.entries()){
+ const gains=messageEvents(m).filter(e=>e.t==='skill.progress'&&e.d.id==='pc');
+ if(!gains.length)continue;
+ const r=turnBlock(chat,u,c,{engineLore:false,contextBudget:2400,budget:1400,rulesBudget:800,recentTurns:4,contextPlan:true});
+ assert(!r.errors.length&&!r.failures.length);
+ console.log('PP',u,gains.map(e=>e.d.name+' '+e.d.from.pp+'→'+e.d.to.pp).join(', '),r.context.text.match(/Skill Proficiency[^\n]*/)?.[0]||'–');
+}

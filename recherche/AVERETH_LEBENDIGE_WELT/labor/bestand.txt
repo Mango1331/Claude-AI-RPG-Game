@@ -128,3 +128,7 @@ Ereignisse {
   'dungeon.cleared': 4
 }
 Räumungen { others: 4 }
+PP 15 Flame Lance 0→18 Skill Proficiency (the engine's, from how he fought; mention it at most in passing): Flame Lance +18 PP.
+PP 33 Arcane Wave 0→18 Skill Proficiency (the engine's, from how he fought; mention it at most in passing): Arcane Wave +18 PP.
+PP 47 Arcane Wave 18→36, Basic Attack 0→18 Skill Proficiency (the engine's, from how he fought; mention it at most in passing): Arcane Wave +18 PP, Basic Attack +18 PP.
+PP 59 Flame Lance 18→36 Skill Proficiency (the engine's, from how he fought; mention it at most in passing): Flame Lance +18 PP.

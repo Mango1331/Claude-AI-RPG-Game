@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avereth · Acht Jagdgründe</title>
+<style>
+*{box-sizing:border-box}
+body{background:#102320;color:#f5efdd;margin:0;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:32px}
+header,.over,.row{display:flex;align-items:center;gap:15px;justify-content:space-between}
+header{border-bottom:1px solid #46625b;padding-bottom:19px}
+small,.over{font-size:.77rem;letter-spacing:.11em;text-transform:uppercase;font-weight:bold;color:#d9bd7d}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal 2.45rem Georgia,serif}
+h2{font-size:2rem;margin:.25em 0}
+h3{font-size:1.04rem;margin-bottom:12px}
+a{color:inherit}
+.controls,.grid{display:grid;gap:20px;grid-template-columns:repeat(3,1fr);margin:22px 0}
+label{color:#c6d6c9;font-size:.95rem}
+select,input{font:inherit;width:100%;margin-top:7px;accent-color:#e4be72}
+select{background:#1d3832;padding:10px;color:#fff4d8;border:1px solid #65827a;border-radius:4px}
+.grid{grid-template-columns:1fr 1.15fr}
+article{border-radius:8px;padding:24px;background:#1a332e}
+article:first-child{background:#eee5c9;color:#23372e;border-top:4px solid #d5ab60}
+article:first-child .over{color:#795729}
+p{margin:10px 0}
+.line{border-top:1px solid #b2b59b;margin:18px 0;padding-top:16px}
+.b{background:#35514a;height:9px;border-radius:8px;margin:5px 0 15px;overflow:hidden}
+.b i{display:block;height:100%;background:#79c7ba}
+.b.alt i{background:#e8bc73}
+b{font-variant-numeric:tabular-nums}
+.sub{font-size:.9rem;color:#bfd2c5}
+hr{border:0;border-bottom:1px solid #49635a;margin:22px 0}
+footer{color:#bdcdc5;font-size:.85rem}
+output{color:#ffe3af}
+@media(max-width:820px){.controls,.grid{grid-template-columns:1fr}main{padding:18px}header{flex-wrap:wrap}}
+</style>
+<main>
+<header><div><small>Avereth · Feldstudien</small><h1>Acht Jagdgründe</h1></div><small>Forschung · .293 · Offline</small></header>
+<div class="controls">
+<label>Gebiet<select id="land"></select></label>
+<label>Tageszeit<select id="phase"><option value="day">Tag</option><option value="evening">Abend</option><option value="night">Nacht</option></select></label>
+<label>Geschlossene Fenster in Folge · <output id="streak">0</output><input type="range" min="0" max="10" value="0" id="misses"></label>
+</div>
+<div class="grid">
+<article><div id="gebiet"></div>
+<label style="color:#344f42">Szenenentwurf<select id="mood"><option value="quiet">Alltag</option><option value="trace">Spur</option><option value="choice">Entscheidung</option></select></label>
+<p id="scene"></p></article>
+<article><h3>Gefahr je 100 geeigneten Wildniszügen</h3><div id="pulse"></div>
+<hr><h3>Falls eine feindliche Kreaturengruppe passt</h3>
+<div id="groups"></div></article>
+</div>
+<footer>Die zwei Balken zur Gefahr vergleichen denselben Ausgangszustand mit belegtem Vorkommen, ohne Wiederholungsabschläge. Das Fenster ist kein Kampfbefehl. Die drei Besetzungen sind Entwürfe. Ihre Größen stammen aus 10.000 Stichproben je Kandidat mit der Jagdfunktion der Engine. Die Auswahl ändert keinen Spielstand. Quellen und Verfahren stehen im Forschungsbericht.</footer>
+</main>
+<script>
+const data=/*DATEN*/;
+const el=id=>document.getElementById(id);
+const fmt=(x,n=1)=>x.toLocaleString('de-DE',{minimumFractionDigits:n,maximumFractionDigits:n});
+const bar=(label,value,scale=100,alt=false)=>`<div class="row"><span>${label}</span><b>${fmt(value,2)} %</b></div><div class="b ${alt?'alt':''}"><i style="width:${100*value/scale}%"></i></div>`;
+data.rows.forEach((r,i)=>el('land').add(new Option(r.name+' · '+r.region,i)));
+el('land').value='1';
+function update(){
+ const row=data.rows[+el('land').value],w=data.windows[el('phase').value],m=+el('misses').value;
+ const p=w.p[m],a=p*w.weights.danger/100,b=a+p*[0,-10,-4,4,10][row.risk]/100;
+ el('streak').value=m;
+ el('gebiet').innerHTML=`<div class="over"><span>${row.region}</span><span>Gefahr ${row.risk} / 4</span></div>
+ <h2>${row.name}</h2><p>${row.habitat}<br>${row.animals}</p><p>Die Autorenkarte nennt als mögliche Familie <b>${row.family}</b>.</p>
+ <div class="line"><h3>Was lebt hier?</h3>${row.candidates.map(c=>`<p class="row"><span>${c.kind}</span><b>L${c.lo}${c.hi===c.lo?'':'–'+c.hi}</b></p>`).join('')}</div>`;
+ el('scene').textContent=row[el('mood').value];
+ el('pulse').innerHTML=bar('A · Gleiches Gefahrgewicht',a,15)+bar('B · Regional verschoben',b,15,true)+
+ `<p class="sub">In beiden Fällen öffnen sich rechnerisch ${p} von 100 Fenstern. Darunter sind ${w.weights.danger} % bzw. ${fmt(b*100/p,0)} % Gefahr. Skala bis 15 % aller geeigneten Züge.</p>`;
+ el('groups').innerHTML=row.candidates.map((c,i)=>bar(c.kind,c.share,100,i===2)).join('')+
+ `<div class="row"><span>Individuen im Mittel</span><b>${fmt(row.mean,2)}</b></div><div class="row"><span>Mindestens drei</span><b>${fmt(row.large,2)} %</b></div><p class="sub">Gold markiert die seltene Begegnung, unabhängig von der Anzahl ihrer Mitglieder.</p>`;
+}
+document.querySelectorAll('select,input').forEach(e=>e.addEventListener('input',update));
+update();
+</script>
+</html>

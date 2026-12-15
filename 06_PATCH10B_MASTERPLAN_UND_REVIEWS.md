@@ -4,6 +4,7 @@ Wegweiser zu abgeschlossenen Etappen; aktueller Stand ausschließlich in [03](03
 
 | Etappe | Maßgebliche Quelle |
 |---|---|
+| 15.12.2026 · Forschung Lebendige Welt auf .293 | [Weltwissen, Populationen und Begegnungen](recherche/AVERETH_LEBENDIGE_WELT/README.md) · [Kampf und Spielbühne](recherche/AVERETH_LEBENDIGE_WELT/01_KAMPF_UND_DUNGEONS.md) |
 | 15.12.2026 · Heldenatelier .293 auf A0 · ENT-489 | [Produktintegration und ST-Paket](recherche/AVERETH_WERKSTATT_CHARAKTER/UEBERNAHME.md) · [Replay-Prüfung](recherche/AVERETH_WERKSTATT_CHARAKTER/REPLAY_293.md) · `c6940e92` auf `2d6d393d` |
 | 15.12.2026 · Gesamtatlas .292 auf A0 · ENT-488 | [Produktintegration, ST-Proben und Performance](recherche/AVERETH_ATLAS/UEBERNAHME.md) · `2d6d393d` auf `c1ab5d84` |
 | 15.12.2026 · Handel .291 auf A0 · ENT-486 | [Übernahme, Abnahme und Beobachtungspunkte](recherche/AVERETH_HANDEL_291/UEBERNAHME.md) · `c1ab5d84` einschließlich Spielbühne IV Plus |

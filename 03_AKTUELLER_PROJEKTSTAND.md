@@ -24,6 +24,7 @@ Gleiche Versionsnummer bedeutet nicht gleicher Commit. Lokaler Installations-SHA
 
 | Thema | Stand / nächster Schritt |
 |---|---|
+| **Lebendige Welt** | [Forschungsbericht und Prüfstand](recherche/AVERETH_LEBENDIGE_WELT/README.md) zu .293. Atlas, Bevölkerung, Dungeons und Erzählkontext. Gildenrang im Prüfkorpus weicht zwischen Atelier und Narrator ab. Keine Produktänderung. |
 | **Spielbühne IV Plus** | [Abschlussbericht](recherche/AVERETH_UI_EXPERIMENT_IV/ABSCHLUSS.md) · Nach positivem GPT-Review als Grundlage von Handel .291 auf A0 übernommen. Lokale Installation unbekannt. |
 | **Weltkarte Ebene 1** | [Phase 1](recherche/AVERETH_WELTERWEITERUNG_PHASE_1/README.md) abgeschlossen, ENT-478/479. Fünf Reiche und zwei unabhängige Randgebiete; Crownheart am Zusammenfluss, Valedorn Binnenland, keine sechste Großmacht, ca. 1.940 × 1.340 km nur gestalterisch. [ENT-480](ideenregister/REGISTER.md#ent-480) · Beide Kontinentansichten angenommen, dauerhaft erhalten und umschaltbar. |
 | **Weltkarte Ebene 2** | [Phase 2 angenommen · ENT-482/483](recherche/AVERETH_WELTERWEITERUNG_PHASE_2/README.md) · [Sieben Kartenpaare](recherche/AVERETH_WELTERWEITERUNG_PHASE_2/GALERIE.md) mit 98 benannten Landschaften, Orts- und Wegverzeichnissen. Beide Ansichten bleiben erhalten. |

@@ -65,20 +65,23 @@ export function wave(c, { hand, targets, source, r, flight, age, time, colors, d
         c.save();
         c.translate(x,y);
         c.rotate(Math.atan2(dy,dx));
-        const trail = c.createLinearGradient(-length,0,0,0);
+        const trail = c.createLinearGradient(-length,0,h*.52,0);
         trail.addColorStop(0, shade+'00');
         trail.addColorStop(.26, shade+'39');
-        trail.addColorStop(1, light+'ed');
+        trail.addColorStop(.64, light+'8c');
+        trail.addColorStop(1, edge+'00');
         const height = r * build;
         for (let i=0; i<10*detail; ++i) {
             const z = i/(10*detail)-.42;
             const y = z*height*1.94;
             const sway = height*Math.sin(time*5+i*.35)*.83;
             c.beginPath();
+            const knot = h*(.42+.18*Math.cos(i*.75+time*5));
             c.moveTo(-length,y*.46);
-            c.bezierCurveTo(-length*.7,sway,-length*.38,y-sway,0,y);
-            paint(c, trail, height*.31, .56);
-            paint(c, trail, 1.6);
+            c.bezierCurveTo(-length*.7,sway,-length*.38,y-sway,knot,y);
+            c.bezierCurveTo(-length*.36,y-sway+height*.48,-length*.63,sway-height*.28,-length,y*.46);
+            paint(c, trail, 0, .61);
+            paint(c, trail, 1.24);
         }
         c.restore();
     }
@@ -123,7 +126,7 @@ export function wave(c, { hand, targets, source, r, flight, age, time, colors, d
         paint(c, i%3 ? light : edge, 0, .37*Math.sin(p*Math.PI));
     }
     front(0, 0);
-    paint(c, light, .27*h, .36);
+    paint(c, light, .21*h, .29);
     paint(c, light, .094*h, .7);
     paint(c, edge, .035*h);
     paint(c, '#f4ffff', 1.6);

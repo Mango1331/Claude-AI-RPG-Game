@@ -9,11 +9,9 @@ const spells = new Set(['spark','bolt','flame','wave']);
 const defense = new Set(['guard','deflect']);
 const movement = new Set(['run','walk','dodge','sidestep']);
 
-function ambient(c, { hand, r, wind, age, colors, source }) {
+function ambient(c, { hand, r, wind, age, colors, source }, w, h) {
     const power = ease(wind)* (1 - ease(age/.61));
     if (power <= 0) return;
-    const w = c.canvas.clientWidth || c.canvas.width;
-    const h = c.canvas.clientHeight || c.canvas.height;
     const dusk = c.createRadialGradient(hand.x, hand.y, 0, hand.x, hand.y, r*5.5);
     dusk.addColorStop(0, colors[0]+'00');
     dusk.addColorStop(.68, '#090b2929');
@@ -23,6 +21,23 @@ function ambient(c, { hand, r, wind, age, colors, source }) {
     c.fillStyle = dusk;
     c.fillRect(0,0,w,h);
     glow(c, source.x, source.feet, r*2.7, colors[0], .33, .24);
+    c.restore();
+}
+
+// This canvas ends above the action log and below the round banner. Let the
+// scene light roll off inside its edge, including on short desktop stages.
+function feather(c, w, h) {
+    c.save();
+    c.globalCompositeOperation = 'destination-out';
+    c.globalAlpha = 1;
+    const edge = Math.min(42, h*.14);
+    for (const [a,b] of [[0,edge], [h,h-edge]]) {
+        const g = c.createLinearGradient(0,a,0,b);
+        g.addColorStop(0, '#000');
+        g.addColorStop(1, '#0000');
+        c.fillStyle = g;
+        c.fillRect(0,a,w,b-a);
+    }
     c.restore();
 }
 
@@ -91,8 +106,11 @@ export function paintBattle(c, beat, elapsed, source, target, variant, actors = 
     c.save();
     c.lineCap = c.lineJoin = 'round';
     c.globalAlpha *= (variant === 'clear' ? .72 : 1) * ease((duration-elapsed)/220);
+    const lit = (magic || ward) && age < 1.55;
+    const w = lit && (c.canvas.clientWidth || c.canvas.width);
+    const h = lit && (c.canvas.clientHeight || c.canvas.height);
     if (magic || ward) {
-        ambient(c, data);
+        ambient(c, data, w, h);
         charge(c, data);
         if (ward) {
             const power = ease((wind*.28+flight*.72))*(1-ease(age/1.49));
@@ -108,5 +126,6 @@ export function paintBattle(c, beat, elapsed, source, target, variant, actors = 
     }
     for (const [i,actor] of targets.entries()) impact(c, data, actor, contacts[i]);
     if (actors.length) spare(c, actors, source, targets);
+    if (lit) feather(c, w, h);
     c.restore();
 }

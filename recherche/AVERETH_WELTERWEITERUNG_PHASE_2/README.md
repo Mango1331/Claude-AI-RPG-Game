@@ -30,7 +30,7 @@ Das GPT-Review benennt eine Schieflage der ersten Spielideen. Zu viele Konflikte
 
 **[ENT-483](../../ideenregister/REGISTER.md#ent-483)** · Die 33 vorbereiteten Dungeonziele bilden den festen Bestand dieser Landesblätter. Lokal dürfen auf Ebene 3 und 4 weitere entstehen. Sie bleiben im bestehenden Weltgedächtnis ihrer Kampagne und verändern keine Landeskarte. Ein neuer Zugang ist keine automatische Freigabe von Beute, Kampf oder Rang. Für die spätere Atlas-UI sind eine ein- und ausblendbare Legende und Vergrößerung innerhalb eines Blatts vorgesehen. Zoomen, Ansicht wechseln oder eine Legende lesen deckt keine Geheimnisse auf und löst keine Bewegung aus.
 
-Als erstes Beispiel für Ebene 3 dienen ausschließlich Ashbridge und sein Umland. ENT-478/479 sowie ENT-409/410 gelten weiter. Die Abnahme erteilt keine Freigabe für eine Produktimplementierung.
+Als erstes Beispiel für Ebene 3 dienen ausschließlich [Ashbridge und sein Umland](../AVERETH_WELTERWEITERUNG_PHASE_3/README.md). ENT-478/479 sowie ENT-409/410 gelten weiter. Die Abnahme erteilt keine Freigabe für eine Produktimplementierung.
 
 ### Zweites GPT-Review · gestalterische Auswertung
 

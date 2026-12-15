@@ -50,6 +50,16 @@ const clips = [
     "sound": true
   },
   {
+    "id": "Figuren",
+    "group": "Klassenwahl in ST",
+    "title": "Vom Entwurf zum ersten Auftritt",
+    "source": "IV Plus · Warrior",
+    "note": "Die Nahansicht zeigt die Augenfarbe. Nach der Klassenwahl folgen Heavy Slash und Guard. Die Figur betritt die Startszene mit derselben Frisur und denselben Farben.",
+    "other": null,
+    "seconds": 17.71,
+    "sound": false
+  },
+  {
     "id": "Gelenke",
     "group": "Bewegungsstudien",
     "title": "Hände, Waffen und Gang",

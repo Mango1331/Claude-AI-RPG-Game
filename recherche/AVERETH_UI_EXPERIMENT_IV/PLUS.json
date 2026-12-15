@@ -1,0 +1,826 @@
+{
+  "stand": "217958baa9307ab966ab46e06bf1a64d30eba4bc",
+  "buehnentests": {
+    "bestanden": 149,
+    "fehlgeschlagen": 0,
+    "ausgelassen": 0
+  },
+  "stage": {
+    "nativeStart": true,
+    "needsTwoSkills": true,
+    "creationPools": true,
+    "creation": true,
+    "nativeControls": true,
+    "keyboard": true,
+    "freePools": true,
+    "free": true,
+    "hudDefault": true,
+    "hudFold": true,
+    "hudRestored": true,
+    "combatKeys": true,
+    "draftOnly": true,
+    "narrationPools": true,
+    "bookedDuringNarration": true,
+    "motionDuringNarration": true,
+    "skip": true,
+    "extractPools": true,
+    "pending": true,
+    "hudPools": true,
+    "singleRoleplayBooking": true,
+    "swipePools": true,
+    "swipe": true,
+    "regeneratePools": true,
+    "regenerate": true,
+    "distinctStop": true,
+    "stopDisconnected": true,
+    "stopPools": true,
+    "stop": true,
+    "editedPools": true,
+    "nativeEdit": true,
+    "restoredOnReload": true,
+    "reloadPools": true,
+    "reload": true,
+    "returnToST": true,
+    "historical": true,
+    "reader": true,
+    "closedReader": true,
+    "readability": true,
+    "reduced": true,
+    "narrow": true,
+    "book": true,
+    "escape": true,
+    "noStageNodeGrowth": true,
+    "longChatUnchanged": true,
+    "noKeyInBrowser": true,
+    "noUnexpectedBrowserError": true
+  },
+  "Paket": {
+    "zipFiles": true,
+    "unforced": true,
+    "creation": true,
+    "rest": true,
+    "reader": true,
+    "sameText": true,
+    "focus": true,
+    "noDrift": true,
+    "noKeyInBrowser": true,
+    "noUnexpectedBrowserError": true
+  },
+  "Klassenwahl": {
+    "uncommitted1": true,
+    "local1": true,
+    "book1": true,
+    "header1": true,
+    "preview1": true,
+    "created1": true,
+    "chatReload": true,
+    "reloadNoCalls": true,
+    "uncommitted2": true,
+    "local2": true,
+    "book2": true,
+    "header2": true,
+    "preview2": true,
+    "created2": true,
+    "isolated": true,
+    "sameCalls": true,
+    "backA": true,
+    "backB": true,
+    "localRemoved": true,
+    "cleanBeforeOpen": true,
+    "pageReload": true,
+    "afterReloadB": true,
+    "restoreNoCalls": true,
+    "noKeyInBrowser": true,
+    "noUnexpectedBrowserError": true
+  },
+  "Anfragen bei der Klassenwahl und Wiederherstellung": 0,
+  "Kampagne 1": {
+    "klasse": "warrior",
+    "optik": {
+      "hair": "curls",
+      "hairColor": "blond",
+      "eyes": "green",
+      "cloth": "plum",
+      "armor": "bronze"
+    },
+    "hp": 85,
+    "mp": 60,
+    "gold": 50
+  },
+  "Kampagne 2": {
+    "klasse": "warrior",
+    "optik": {
+      "hair": "short",
+      "hairColor": "chestnut",
+      "eyes": "amber",
+      "cloth": "crimson",
+      "armor": "steel"
+    },
+    "hp": 85,
+    "mp": 60,
+    "gold": 50
+  },
+  "Galerie": {
+    "scenes": [
+      {
+        "group": "Figuren",
+        "name": "Warrior · Pflaume",
+        "takes": [
+          "Breiter Halbkreis",
+          "Aufsteigender Bogen",
+          "Fallender Bogen"
+        ]
+      },
+      {
+        "group": "Figuren",
+        "name": "Warrior · Waldgold",
+        "takes": [
+          "Fester Stand",
+          "Hohe Deckung",
+          "Im Knien"
+        ]
+      },
+      {
+        "group": "Figuren",
+        "name": "Rogue · Glut",
+        "takes": [
+          "Abtauchen",
+          "Zurücklehnen",
+          "Federsprung"
+        ]
+      },
+      {
+        "group": "Figuren",
+        "name": "Rogue · Mitternacht",
+        "takes": [
+          "Breiter Wurf",
+          "Von unten",
+          "Überkopf"
+        ]
+      },
+      {
+        "group": "Figuren",
+        "name": "Mage · Kupfer",
+        "takes": []
+      },
+      {
+        "group": "Figuren",
+        "name": "Mage · Elfenbein",
+        "takes": [
+          "Original",
+          "Feuerkugel",
+          "Eissplitter",
+          "Blitz",
+          "Schatten"
+        ]
+      },
+      {
+        "group": "Figuren",
+        "name": "Elfenbein · Reise",
+        "takes": [
+          "Bereit",
+          "Tief getragen"
+        ]
+      },
+      {
+        "group": "Figuren",
+        "name": "Elfenbein · Handel",
+        "takes": []
+      },
+      {
+        "group": "Mage",
+        "name": "Basic Attack",
+        "takes": [
+          "Original",
+          "Feuerkugel",
+          "Eissplitter",
+          "Blitz",
+          "Schatten"
+        ]
+      },
+      {
+        "group": "Mage",
+        "name": "Arcane Bolt",
+        "takes": [
+          "Original",
+          "Feuerkugel",
+          "Eissplitter",
+          "Blitz",
+          "Schatten"
+        ]
+      },
+      {
+        "group": "Mage",
+        "name": "Arcane Ward",
+        "takes": []
+      },
+      {
+        "group": "Mage",
+        "name": "Flame Lance",
+        "takes": [
+          "Original",
+          "Feuerkugel",
+          "Eissplitter",
+          "Blitz",
+          "Schatten"
+        ]
+      },
+      {
+        "group": "Mage",
+        "name": "Arcane Wave",
+        "takes": [
+          "Druckfront",
+          "Energiewand",
+          "Bodenentladung"
+        ]
+      },
+      {
+        "group": "Mage",
+        "name": "Blink",
+        "takes": []
+      },
+      {
+        "group": "Mage",
+        "name": "Focused Ward",
+        "takes": []
+      },
+      {
+        "group": "Mage",
+        "name": "Arcane Wave · zwei Bänder",
+        "takes": [
+          "Druckfront",
+          "Energiewand",
+          "Bodenentladung"
+        ]
+      },
+      {
+        "group": "Warrior",
+        "name": "Basic Attack",
+        "takes": [
+          "Diagonaler Hieb",
+          "Querschlag",
+          "Von unten"
+        ]
+      },
+      {
+        "group": "Warrior",
+        "name": "Heavy Slash",
+        "takes": [
+          "Überkopf",
+          "Über die Schulter",
+          "Tiefer Schwung"
+        ]
+      },
+      {
+        "group": "Warrior",
+        "name": "Guard",
+        "takes": [
+          "Fester Stand",
+          "Hohe Deckung",
+          "Im Knien"
+        ]
+      },
+      {
+        "group": "Warrior",
+        "name": "Cleave",
+        "takes": [
+          "Breiter Halbkreis",
+          "Aufsteigender Bogen",
+          "Fallender Bogen"
+        ]
+      },
+      {
+        "group": "Warrior",
+        "name": "Quick Slash",
+        "takes": [
+          "Kurzer Hieb",
+          "Aus der Hüfte",
+          "Rückhand"
+        ]
+      },
+      {
+        "group": "Warrior",
+        "name": "Charge",
+        "takes": [
+          "Schulter voran",
+          "Hoch angesetzt",
+          "Tiefer Antritt"
+        ]
+      },
+      {
+        "group": "Warrior",
+        "name": "Deflect",
+        "takes": [
+          "Abdrehen",
+          "Anheben",
+          "Nach unten"
+        ]
+      },
+      {
+        "group": "Rogue",
+        "name": "Basic Attack",
+        "takes": [
+          "Kurzer Schnitt",
+          "Rückhand",
+          "Geduckt"
+        ]
+      },
+      {
+        "group": "Rogue",
+        "name": "Razor Cut",
+        "takes": [
+          "Aufwärts",
+          "Von oben",
+          "Quer vor der Brust"
+        ]
+      },
+      {
+        "group": "Rogue",
+        "name": "Piercing Thrust",
+        "takes": [
+          "Gerader Stich",
+          "Überhand",
+          "Tief angesetzt"
+        ]
+      },
+      {
+        "group": "Rogue",
+        "name": "Long Lunge",
+        "takes": [
+          "Weiter Ausfall",
+          "Sprungausfall",
+          "Bis zum Boden"
+        ]
+      },
+      {
+        "group": "Rogue",
+        "name": "Evasive Step",
+        "takes": [
+          "Abtauchen",
+          "Zurücklehnen",
+          "Federsprung"
+        ]
+      },
+      {
+        "group": "Rogue",
+        "name": "Fan of Blades",
+        "takes": [
+          "Breiter Wurf",
+          "Von unten",
+          "Überkopf"
+        ]
+      },
+      {
+        "group": "Rogue",
+        "name": "Guarded Cut",
+        "takes": [
+          "Zurück in Deckung",
+          "Geduckte Deckung",
+          "Hohe Deckung"
+        ]
+      },
+      {
+        "group": "Rogue",
+        "name": "Long Lunge · bereits nah",
+        "takes": [
+          "Weiter Ausfall",
+          "Sprungausfall",
+          "Bis zum Boden"
+        ]
+      },
+      {
+        "group": "Waffen",
+        "name": "Bow Shot",
+        "takes": [
+          "Ruhiger Stand",
+          "Hoher Zug"
+        ]
+      },
+      {
+        "group": "Waffen",
+        "name": "Weapon Strike · Axt",
+        "takes": [
+          "Überkopf",
+          "Über die Schulter",
+          "Tiefer Schwung"
+        ]
+      },
+      {
+        "group": "Waffen",
+        "name": "Weapon Strike · Speer",
+        "takes": [
+          "Gerader Stich",
+          "Überhand",
+          "Tief angesetzt"
+        ]
+      },
+      {
+        "group": "Aktionen",
+        "name": "Schritt",
+        "takes": [
+          "Bereit",
+          "Tief getragen"
+        ]
+      },
+      {
+        "group": "Aktionen",
+        "name": "Sprint",
+        "takes": [
+          "Bereit",
+          "Tief getragen"
+        ]
+      },
+      {
+        "group": "Aktionen",
+        "name": "Ausweichen",
+        "takes": [
+          "Zurücklehnen",
+          "Abtauchen",
+          "Federsprung"
+        ]
+      },
+      {
+        "group": "Aktionen",
+        "name": "Barriere absorbiert",
+        "takes": [
+          "Seitlicher Prankenhieb",
+          "Von oben",
+          "Beide Hände"
+        ]
+      },
+      {
+        "group": "Aktionen",
+        "name": "Warten auf die Erzählung",
+        "takes": []
+      },
+      {
+        "group": "Kämpfe",
+        "name": "Hinterhalt am Steinbruch",
+        "takes": [
+          "Original",
+          "Feuerkugel",
+          "Eissplitter",
+          "Blitz",
+          "Schatten"
+        ]
+      },
+      {
+        "group": "Kämpfe",
+        "name": "Drei Scouts",
+        "takes": [
+          "Druckfront",
+          "Energiewand",
+          "Bodenentladung"
+        ]
+      },
+      {
+        "group": "Kämpfe",
+        "name": "Welle im Nahkampf",
+        "takes": [
+          "Druckfront",
+          "Energiewand",
+          "Bodenentladung"
+        ]
+      },
+      {
+        "group": "Kämpfe",
+        "name": "Sieg über die Scouts",
+        "takes": [
+          "Druckfront",
+          "Energiewand",
+          "Bodenentladung"
+        ]
+      },
+      {
+        "group": "Kämpfe",
+        "name": "Warriors rücken vor",
+        "takes": [
+          "Druckfront",
+          "Energiewand",
+          "Bodenentladung"
+        ]
+      },
+      {
+        "group": "Kämpfe",
+        "name": "Letzte Reserven",
+        "takes": [
+          "Druckfront",
+          "Energiewand",
+          "Bodenentladung"
+        ]
+      },
+      {
+        "group": "Kämpfe",
+        "name": "Basisangriff zum Sieg",
+        "takes": [
+          "Original",
+          "Feuerkugel",
+          "Eissplitter",
+          "Blitz",
+          "Schatten"
+        ]
+      },
+      {
+        "group": "Kämpfe",
+        "name": "Palisade Chief",
+        "takes": [
+          "Original",
+          "Feuerkugel",
+          "Eissplitter",
+          "Blitz",
+          "Schatten"
+        ]
+      },
+      {
+        "group": "Kämpfe",
+        "name": "Elitesieg im Palisadenraum",
+        "takes": [
+          "Original",
+          "Feuerkugel",
+          "Eissplitter",
+          "Blitz",
+          "Schatten"
+        ]
+      },
+      {
+        "group": "Kämpfe",
+        "name": "Wolf auf der Weide",
+        "takes": [
+          "Trab",
+          "Sprünge"
+        ]
+      },
+      {
+        "group": "Kämpfe",
+        "name": "Skelette im kurzen Band",
+        "takes": [
+          "Seitlicher Prankenhieb",
+          "Von oben",
+          "Beide Hände"
+        ]
+      },
+      {
+        "group": "Kämpfe",
+        "name": "Wechsel ins Nahband",
+        "takes": [
+          "Seitlicher Prankenhieb",
+          "Von oben",
+          "Beide Hände"
+        ]
+      },
+      {
+        "group": "Kämpfe",
+        "name": "Die letzten Knochen",
+        "takes": [
+          "Original",
+          "Feuerkugel",
+          "Eissplitter",
+          "Blitz",
+          "Schatten"
+        ]
+      },
+      {
+        "group": "Kämpfe",
+        "name": "Gallery Warden",
+        "takes": [
+          "Original",
+          "Feuerkugel",
+          "Eissplitter",
+          "Blitz",
+          "Schatten"
+        ]
+      },
+      {
+        "group": "Kämpfe",
+        "name": "Sieg in der Krypta",
+        "takes": [
+          "Original",
+          "Feuerkugel",
+          "Eissplitter",
+          "Blitz",
+          "Schatten"
+        ]
+      },
+      {
+        "group": "Kämpfe",
+        "name": "Ossuary Lord · Boss",
+        "takes": [
+          "Original",
+          "Feuerkugel",
+          "Eissplitter",
+          "Blitz",
+          "Schatten"
+        ]
+      },
+      {
+        "group": "Reisen",
+        "name": "Zur Jagd",
+        "takes": [
+          "Bereit",
+          "Tief getragen"
+        ]
+      },
+      {
+        "group": "Reisen",
+        "name": "Heimweg mit PULSE",
+        "takes": [
+          "Bereit",
+          "Tief getragen"
+        ]
+      },
+      {
+        "group": "Reisen",
+        "name": "Zum Dungeontor",
+        "takes": [
+          "Bereit",
+          "Tief getragen"
+        ]
+      },
+      {
+        "group": "Reisen",
+        "name": "Hinter die Palisaden",
+        "takes": [
+          "Bereit",
+          "Tief getragen"
+        ]
+      },
+      {
+        "group": "Reisen",
+        "name": "Durch die Gänge",
+        "takes": [
+          "Bereit",
+          "Tief getragen"
+        ]
+      },
+      {
+        "group": "Reisen",
+        "name": "Tiefer im Bau",
+        "takes": [
+          "Bereit",
+          "Tief getragen"
+        ]
+      },
+      {
+        "group": "Reisen",
+        "name": "Schleichen",
+        "takes": [
+          "Bereit",
+          "Tief getragen"
+        ]
+      },
+      {
+        "group": "Reisen",
+        "name": "Vom Dungeon zur Halle",
+        "takes": [
+          "Bereit",
+          "Tief getragen"
+        ]
+      },
+      {
+        "group": "Reisen",
+        "name": "Hinaus zum Markt",
+        "takes": [
+          "Bereit",
+          "Tief getragen"
+        ]
+      },
+      {
+        "group": "Reisen",
+        "name": "In den Laden",
+        "takes": [
+          "Bereit",
+          "Tief getragen"
+        ]
+      },
+      {
+        "group": "Reisen",
+        "name": "PULSE · Zwischenhalt",
+        "takes": [
+          "Bereit",
+          "Tief getragen"
+        ]
+      },
+      {
+        "group": "Reisen",
+        "name": "Alternative Kamerafahrt",
+        "takes": [
+          "Bereit",
+          "Tief getragen"
+        ]
+      },
+      {
+        "group": "Reisen",
+        "name": "Treppe abwärts",
+        "takes": [
+          "Bereit",
+          "Tief getragen"
+        ]
+      },
+      {
+        "group": "Handel",
+        "name": "Verkauf · 49 Gold",
+        "takes": []
+      },
+      {
+        "group": "Handel",
+        "name": "Verkauf · 5 Gold",
+        "takes": []
+      },
+      {
+        "group": "Handel",
+        "name": "Proviant kaufen",
+        "takes": []
+      },
+      {
+        "group": "Handel",
+        "name": "Labor · Kleingeld · 5 Gold",
+        "takes": []
+      },
+      {
+        "group": "Handel",
+        "name": "Labor · Ein Stapel · 25 Gold",
+        "takes": []
+      },
+      {
+        "group": "Handel",
+        "name": "Labor · Mehrere Stapel · 75 Gold",
+        "takes": []
+      },
+      {
+        "group": "Handel",
+        "name": "Labor · Goldberg · 125 Gold",
+        "takes": []
+      },
+      {
+        "group": "Funde",
+        "name": "Registrierung",
+        "takes": []
+      },
+      {
+        "group": "Funde",
+        "name": "Ein Auftrag",
+        "takes": []
+      },
+      {
+        "group": "Funde",
+        "name": "Jagdbeute",
+        "takes": []
+      },
+      {
+        "group": "Funde",
+        "name": "Drei Stufen",
+        "takes": []
+      },
+      {
+        "group": "Funde",
+        "name": "Trophäe und Axt",
+        "takes": []
+      },
+      {
+        "group": "Funde",
+        "name": "Abgabe und Aufstieg",
+        "takes": []
+      },
+      {
+        "group": "Funde",
+        "name": "Bossbelohnung",
+        "takes": []
+      },
+      {
+        "group": "Baukasten",
+        "name": "Ember Seed",
+        "takes": [
+          "Original",
+          "Feuerkugel",
+          "Eissplitter",
+          "Blitz",
+          "Schatten"
+        ]
+      },
+      {
+        "group": "Baukasten",
+        "name": "Frost Arc",
+        "takes": [
+          "Druckfront",
+          "Energiewand",
+          "Bodenentladung"
+        ]
+      },
+      {
+        "group": "Baukasten",
+        "name": "Twin Needles",
+        "takes": [
+          "Gerader Stich",
+          "Überhand",
+          "Tief angesetzt"
+        ]
+      },
+      {
+        "group": "Baukasten",
+        "name": "Storm Shell",
+        "takes": []
+      }
+    ],
+    "errors": []
+  }
+}

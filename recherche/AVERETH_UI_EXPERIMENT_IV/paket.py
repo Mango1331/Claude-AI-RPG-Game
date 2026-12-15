@@ -9,6 +9,9 @@ import sys
 import zipfile
 
 REV = 'b5a52d87316c0f0bd1255970e20e7a58e59b8ead'
+if len(sys.argv)>3:
+    assert sys.argv[3:]==['--plus']
+    REV = '217958baa9307ab966ab46e06bf1a64d30eba4bc'
 REPO = Path(sys.argv[1]).resolve()
 OUTPUT = Path(sys.argv[2]).resolve()
 PREFIX = 'avereth-engine/'
@@ -59,6 +62,14 @@ Die Erweiterung enthält die 34 Kulissen, zusätzliche Darstellungen und die lok
 
 [Bühne III](avereth-engine/docs/BUEHNE_III_A.md) · [Kulissen](avereth-engine/docs/KULISSEN_III.md) · [Prüfbericht](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_UI_EXPERIMENT_IV/README.md)
 """.encode()
+if len(sys.argv)>3:
+    files['START-HIER.md'] = files['START-HIER.md'].replace('## Wenn eine frühere'.encode(), """## IV Plus · Die eigene Figur
+
+Öffne in einer neuen Kampagne vor der Klassenwahl die Bühne. Wähle Warrior, Mage oder Rogue. Die Klasse bringt ein fertiges Aussehen mit. Frisur, Haarfarbe, Augen, Kleidung und Metall lassen sich direkt ändern. Ein Klick auf die Figur zeigt das Gesicht groß, der nächste die ganze Figur. „Vorgabe“ stellt die Farben und Frisur der markierten Klasse wieder her.
+
+Bestätige die Klasse und wähle wie gewohnt zwei Fähigkeiten. Erst die bestätigte Wahl reist mit dem Chat. Bestehende Kampagnen ohne gespeicherte Wahl zeigen die jeweilige Vorgabe. Ein laufendes Spiel braucht keine Umstellung. Die Farben haben keine Wirkung auf Werte oder Kosten. Die bisherige Karte von IV bleibt ebenfalls verwendbar.
+
+## Wenn eine frühere""".encode())
 assert sum(k.startswith(PREFIX+'src/ui/stage/scenery/') and k.endswith('.webp') for k in files)==34
 assert hashlib.sha256(files[PREFIX+'src/ui/stage/sfx.wav']).hexdigest()=='3e6d3769e951b0f24504ee3e98127cf7bf82002cabe89382bf54594eae597ecc'
 files['SHA256SUMS.txt'] = ''.join(hashlib.sha256(files[k]).hexdigest()+'  '+k+'\n' for k in sorted(files)).encode()

@@ -4,6 +4,12 @@
 
 ![A und B im Baukasten mit Eissplitter und ursprünglicher Lanze](bilder/Atelier.jpg)
 
+## Figuren
+
+Wähle die Gruppe **Figuren** oder öffne den [Direkteinstieg](pruefstand/index.html#figuren). „III neben IV“ stellt dem Warrior im Helm die neue Figur mit offenem Gesicht gegenüber. Die letzten drei Szenen zeigen den Mage in Elfenbein auf dem Kampffeld, beim Reisen und beim Verkauf. Die III-Seite behält die frühere Darstellung. Die [Auswahl in ST](FIGUREN.md) und der [Film](filme/Figuren.mp4) zeigen, wie du die Farben festlegst.
+
+![Warrior mit und ohne offenen Gesichtsausschnitt bei Cleave](bilder/Klassenvergleich.jpg)
+
 ## In fünf Minuten vergleichen
 
 1. **Mage → Flame Lance** ist die Startszene. Wähle **III neben IV**, um dieselbe Handlung gleichzeitig zu sehen. Bei Kämpfen helfen **Pause**, **Weiter** und **½ ×**. Das angezeigte Tempo oben regelt beide Bühnen. Der Ton folgt IV. Die alte Seite nutzt den Renderer und die Stile aus dem ausgelieferten Stand III. Beide Seiten bekommen dieselbe Auswahl sichtbarer Buchungen.
@@ -23,8 +29,8 @@ Der Knopf **Baukasten** öffnet die Schichten eines Geschosses. Bei anderen pass
 
 ## Die Quellen auseinanderhalten
 
-Die 78 Szenen sind wiederholbare Darstellungsproben. User33 und User32 bezeichnen projizierte Züge aus den archivierten Spielen. Labor s05, s08 und s10 sind vorhandene Szenarien. „Engineprobe“ bezeichnet neu aufgelöste Aktionen unter den gültigen Regeln. Die zusätzlichen Betragsproben sind rein grafisch. „Letzte Reserven“ ist der Titel der Aufnahme User33 M45. Nach der Welle stehen Alaric noch 48 MP zur Verfügung. Der Gegenangriff senkt seine HP von 31 auf 11 von 110.
+Die 86 Szenen sind wiederholbare Darstellungsproben. User33 und User32 bezeichnen projizierte Züge aus den archivierten Spielen. Labor s05, s08 und s10 sind vorhandene Szenarien. „Engineprobe“ bezeichnet neu aufgelöste Aktionen unter den gültigen Regeln. Die zusätzlichen Betragsproben sind rein grafisch. „Letzte Reserven“ ist der Titel der Aufnahme User33 M45. Nach der Welle stehen Alaric noch 48 MP zur Verfügung. Der Gegenangriff senkt seine HP von 31 auf 11 von 110.
 
-Die durchgehenden Filme im [Archiv](index.html) zeigen SillyTavern mit der ursprünglichen Antwort aus der jeweiligen Spielaufzeichnung. Kurze Vergleichsfilme sind separat bezeichnet. Im interaktiven Prüfstand sind Wartephasen verkürzt. Die Abstände zwischen Tastenwahl, Erzählung und Weltabgleich eines echten Modellanbieters lassen sich daran nicht messen.
+Die fünf durchgehenden Kampffilme im [Archiv](index.html) zeigen SillyTavern mit der ursprünglichen Antwort aus der jeweiligen Spielaufzeichnung. Kurze Vergleichsfilme sind separat bezeichnet. Im interaktiven Prüfstand sind Wartephasen verkürzt. Die Abstände zwischen Tastenwahl, Erzählung und Weltabgleich eines echten Modellanbieters lassen sich daran nicht messen.
 
 Auf schmalen Bildschirmen stehen die beiden Bühnen untereinander. Für den Vergleich mehrerer Gegner empfiehlt sich ein breites Fenster. Falls der Browser lokale Dateien sperrt, kann der entpackte Ordner auch über einen ausschließlich lokalen Webserver geöffnet werden.

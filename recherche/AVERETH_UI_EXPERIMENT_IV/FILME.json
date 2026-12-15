@@ -184,6 +184,22 @@
     "end": "tableau"
   },
   {
+    "file": "filme/Figuren.mp4",
+    "sha256": "b01993e0b139558433fc80ac5f77f9b3c378061d83c8dbc90935bb7083142c8c",
+    "poster": "bilder/Figuren.jpg",
+    "image_sha256": "01677ae3278f9f96c0205c18313221165133168d45a8281a47fa9a04e8643ffc",
+    "duration": 17.708333,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1440,
+        "height": 896,
+        "r_frame_rate": "24/1"
+      }
+    ]
+  },
+  {
     "file": "filme/Gelenke.mp4",
     "sha256": "14e175b253a9e40298ac7533427ba6147901f8c95f57f64511312cec6b8bc18b",
     "poster": "bilder/Gelenke.jpg",

@@ -11737,19 +11737,22 @@
    "titel": "E11 grafische Charaktererstellung",
    "status": "nicht umgesetzt",
    "entscheidung": {
-    "stand": "zurückgestellt",
-    "durch": "Nutzer",
-    "hinweis": "F10: optional, nicht beauftragt"
+    "stand": "beschlossen",
+    "durch": "Nutzer (15.12.2026)",
+    "hinweis": "Nach F10 zunächst zurückgestellt. P34-09 beauftragt die kleine Auswahl im Bühnenexperiment. Eine allgemeine Übernahme bleibt offen."
    },
    "besitzstand": "",
-   "rest": "Auswahlkarten senden die gewöhnliche Erstellungsnachricht",
-   "bedingung": "optional, unbeauftragt",
-   "leitplanke": "",
+   "rest": "Die reguläre .290 behält die bisherige Charaktererstellung. Für die Auswahl in der Bühne steht die persönliche Sichtprobe aus.",
+   "bedingung": "Die vorgefertigte Figur sofort übernehmen können. Nur die üblichen Erstellungsnachrichten senden.",
+   "leitplanke": "Rein kosmetisch, kampagnenbezogen und ohne zusätzliche Modellanfragen. Keine Änderung der Spielwerte oder nachträgliche Migration.",
    "einwaende": [],
-   "spielerwunsch": "",
+   "spielerwunsch": "Kompakte optionale Gestaltung mit offenem Warrior-Gesicht, Frisuren und vier Farbpaletten bei der Klassenwahl.",
    "forschung": "A",
    "codebelege": [],
-   "siehe": [],
+   "siehe": [
+    "UI-31",
+    "ENT-476"
+   ],
    "klassifikation": "",
    "kennungen": [
     "ROAD.E11"
@@ -11766,10 +11769,22 @@
     [
      "Bericht D §3 (UI-18)",
      "recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#35-bedienung"
+    ],
+    [
+     "P34-09 · Nachtrag zur Sichtprobe",
+     "recherche/AVERETH_UI_EXPERIMENT_III/USERFEEDBACK_PRUEFSTAND/REVIEW.md"
+    ],
+    [
+     "IV Plus · Auswahl und Wiederherstellung",
+     "recherche/AVERETH_UI_EXPERIMENT_IV/FIGUREN.md"
+    ],
+    [
+     "Experiment .290 · 217958ba",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/tree/217958baa9307ab966ab46e06bf1a64d30eba4bc/avereth-engine"
     ]
    ],
    "quellen_d": "UI-Masterplan",
-   "beobachtung": ""
+   "beobachtung": "IV Plus (.290, 217958ba) · Fünf Frisuren, vorgegebene Farben für Haare, Augen, Stoff und Metall und eine bewegte Nahansicht. Die bestätigte Wahl bleibt im ST-Chatkopf. Zwei Warrior-Chats nach Löschen des lokalen Zwischenspeichers getrennt wiederhergestellt."
   },
   {
    "id": "UI-19",
@@ -16025,7 +16040,7 @@
    },
    "besitzstand": "",
    "rest": "Regulärer Stand .290 mit bisherigem HUD. Die Bühne wird auf experiment/290-ui-stage erprobt. Übernahme und endgültige Ablösung alter HUDs bleiben offen.",
-   "beobachtung": "Erster integrierter Experimentstand dfcc537a auf Basis von .290 (bc4de733). Die konkreten Grafiken, Anordnungen und Varianten sind Versuchsergebnisse. Die sechs verbindlichen Antworten aus den persönlichen Bedienproben stehen in ENT-465 bis ENT-470. User32 erprobte die erste Bühne. Runde II auf 4b246b8f ergänzt drei Kampfvarianten, Atlas, Figuren, Ausrüstung, Beute und unverbindliche Entwürfe. ENT-471 und ENT-472 ergänzen die Nutzerentscheidungen. Das Experiment liegt außerhalb der regulären Linie. Die persönliche Spielprobe von Runde II liegt als User33 vor. Bühne III (.290, b27ca6c6) · User33 wurde an 654 Ereignissen gegengeprüft. Runde III verbindet 34 Kulissen, neue Figuren, 46 Effekte, einen gemeinsamen Übergang, alle 21 Startaktionen und eine lokale Galerie. Die drei Entscheidungen dieser Runde gelten für den Versuch. Die reguläre Übernahme bleibt offen. Bühne IV (.290, b5a52d87) · P34-01 bis 08 anhand der Aufnahmen nachgeprüft. Gemeinsame Hand- und Schulterführung, sichtbare Nahkontakte, je drei Warrior- und Rogue-Bewegungen, drei Wellen, 43 Formen im lokalen Baukasten. Durchgehende Zielwahl und Rückkehr in ST, Schimmer bei bestätigtem Eigenschutz, unterscheidbare Reise- und Handelsfolgen. Die Auswahl der gestalterischen Varianten bleibt vorläufig.",
+   "beobachtung": "Erster integrierter Experimentstand dfcc537a auf Basis von .290 (bc4de733). Die konkreten Grafiken, Anordnungen und Varianten sind Versuchsergebnisse. Die sechs verbindlichen Antworten aus den persönlichen Bedienproben stehen in ENT-465 bis ENT-470. User32 erprobte die erste Bühne. Runde II auf 4b246b8f ergänzt drei Kampfvarianten, Atlas, Figuren, Ausrüstung, Beute und unverbindliche Entwürfe. ENT-471 und ENT-472 ergänzen die Nutzerentscheidungen. Das Experiment liegt außerhalb der regulären Linie. Die persönliche Spielprobe von Runde II liegt als User33 vor. Bühne III (.290, b27ca6c6) · User33 wurde an 654 Ereignissen gegengeprüft. Runde III verbindet 34 Kulissen, neue Figuren, 46 Effekte, einen gemeinsamen Übergang, alle 21 Startaktionen und eine lokale Galerie. Die drei Entscheidungen dieser Runde gelten für den Versuch. Die reguläre Übernahme bleibt offen. Bühne IV (.290, b5a52d87) · P34-01 bis 08 anhand der Aufnahmen nachgeprüft. Gemeinsame Hand- und Schulterführung, sichtbare Nahkontakte, je drei Warrior- und Rogue-Bewegungen, drei Wellen, 43 Formen im lokalen Baukasten. Durchgehende Zielwahl und Rückkehr in ST, Schimmer bei bestätigtem Eigenschutz, unterscheidbare Reise- und Handelsfolgen. Die Auswahl der gestalterischen Varianten bleibt vorläufig. IV Plus (217958ba) · P34-09 nach Abschluss von IV. Die drei Klassen behalten ihre Optik in der Szene, beim Zielen, im Kampf, auf Reisen und am Ladentisch. Acht Kostümproben im Atelier.",
    "bedingung": "Nachweis der Funktionsabdeckung, unabhängiger Gegenreview und persönlicher Usertest vor der Entscheidung über eine Übernahme.",
    "leitplanke": "Die Bühne ersetzt die Festlegung auf ausschließlich Layout A aus MP-D1. Ein zweites vollständiges Foliant-Layout entfällt. Manuell geöffnete Bücher und alternative Leseansichten bleiben möglich. ST verwaltet den Verlauf und die Speicherung. Die Umschaltung bleibt reversibel. Alte Nachrichten-HUDs erst nach belegter Abdeckung im Experiment ausblenden und gespeicherte Inhalte erhalten.",
    "einwaende": [],
@@ -16050,7 +16065,8 @@
     "ENT-473",
     "ENT-474",
     "ENT-475",
-    "WELT-33"
+    "WELT-33",
+    "ENT-476"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -16167,6 +16183,18 @@
     [
      "Experiment .290 · b5a52d87",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/tree/b5a52d87316c0f0bd1255970e20e7a58e59b8ead/avereth-engine"
+    ],
+    [
+     "P34-09 · Nachtrag zur Sichtprobe",
+     "recherche/AVERETH_UI_EXPERIMENT_III/USERFEEDBACK_PRUEFSTAND/REVIEW.md"
+    ],
+    [
+     "IV Plus · Auswahl und Wiederherstellung",
+     "recherche/AVERETH_UI_EXPERIMENT_IV/FIGUREN.md"
+    ],
+    [
+     "Experiment .290 · 217958ba",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/tree/217958baa9307ab966ab46e06bf1a64d30eba4bc/avereth-engine"
     ]
    ]
   },
@@ -29645,6 +29673,37 @@
     [
      "Experiment .290 · b5a52d87",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/tree/b5a52d87316c0f0bd1255970e20e7a58e59b8ead/avereth-engine"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-476",
+   "titel": "Kleine kosmetische Klassenwahl im Bühnenexperiment",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Ergänzung zu Runde IV, P34-09)",
+   "gueltig": "gilt",
+   "grund": "Warrior startet mit sichtbarem Gesicht. Warrior, Mage und Rogue erhalten vier bis fünf vorbereitete Frisuren und die Wahl von Haar-, Augen-, Kleidungs- und Rüstungsfarbe. Vorschau sofort aktualisieren und die bestätigte Gestalt je Kampagne in allen Ansichten erhalten. Eine Vorgabe ermöglicht den schnellen Start. Keine spielmechanische Wirkung, keine zusätzlichen Modellaufrufe und kein umfangreicher Editor.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "15.12.2026 für das Bühnenexperiment",
+   "reaktivierung": "",
+   "siehe": [
+    "UI-18",
+    "UI-31",
+    "ENT-475"
+   ],
+   "belege": [
+    [
+     "P34-09 · Nachtrag zur Sichtprobe",
+     "recherche/AVERETH_UI_EXPERIMENT_III/USERFEEDBACK_PRUEFSTAND/REVIEW.md"
+    ],
+    [
+     "IV Plus · Auswahl und Wiederherstellung",
+     "recherche/AVERETH_UI_EXPERIMENT_IV/FIGUREN.md"
+    ],
+    [
+     "Experiment .290 · 217958ba",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/tree/217958baa9307ab966ab46e06bf1a64d30eba4bc/avereth-engine"
     ]
    ]
   }

@@ -6,7 +6,7 @@ import zipfile
 
 root = Path(__file__).resolve().parent
 output = Path(sys.argv[1]).resolve()
-files = ['index.html', 'filme.js', 'FILME.json', 'GALERIE.md', 'BAUKASTEN.md', 'GESTEN.md', 'BEWEGUNG.md', 'REISE_UND_HANDEL.md']
+files = ['index.html', 'filme.js', 'FILME.json', 'GALERIE.md', 'FIGUREN.md', 'BAUKASTEN.md', 'GESTEN.md', 'BEWEGUNG.md', 'REISE_UND_HANDEL.md']
 for directory in ['pruefstand', 'bilder', 'gesten', 'filme']:
     files.extend(f.relative_to(root).as_posix() for f in (root/directory).rglob('*')
                  if f.is_file() and not f.name.startswith('.'))

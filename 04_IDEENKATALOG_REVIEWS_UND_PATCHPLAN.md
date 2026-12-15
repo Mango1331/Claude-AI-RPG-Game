@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-14:** 207 Einträge (41 umgesetzt, 72 teilweise, 93 nicht umgesetzt, 1 ungeklärt) · 475 Entscheidungen.
+**Stand 2026-12-14:** 207 Einträge (41 umgesetzt, 72 teilweise, 93 nicht umgesetzt, 1 ungeklärt) · 476 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -181,7 +181,7 @@ Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Ausw
 | [UI-03](ideenregister/REGISTER.md#ui-03) | Ereignis- und Systemkarten (Zugkarte, Quest bereit, Clear, Level-up, Tod) | teilweise | beschlossen · Nutzer | eigene Todeskarte CHARACTER DEAD; eigene Karte mit Swipe-Hinweis nicht belegt (ungeprüft im Spiel) |
 | [UI-08](ideenregister/REGISTER.md#ui-08) | Rast, Warten und Reise als Systemweg | teilweise | beschlossen · Nutzer | allgemeiner #wait, modellfreier Rückweg, Rast am Reisehalt; kein #wait-Befehl, keine modellfreie Schnellreise, Rast am Reisehalt ungeklärt |
 | [UI-09](ideenregister/REGISTER.md#ui-09) | Vorschlagskarte „So übernehmen / Bearbeiten / Verwerfen“ statt Repairrunden; nachträgliches Ortswahlfeld | nicht umgesetzt | vorgeschlagen · Reviewer (Analyse .200) | Auswahlkarte nur bei echtem Konflikt; seit .200 nicht weiterverfolgt, Reparaturlast durch Claim+State .252 gesenkt; nur bei wieder belegter Reparaturlast |
-| [UI-18](ideenregister/REGISTER.md#ui-18) | E11 grafische Charaktererstellung | nicht umgesetzt | zurückgestellt · Nutzer | Auswahlkarten senden die gewöhnliche Erstellungsnachricht; optional, unbeauftragt |
+| [UI-18](ideenregister/REGISTER.md#ui-18) | E11 grafische Charaktererstellung | nicht umgesetzt | beschlossen · Nutzer (15.12.2026) | Die reguläre .290 behält die bisherige Charaktererstellung. Für die Auswahl in der Bühne steht die persönliche Sichtprobe aus.; Die vorgefertigte Figur sofort übernehmen können. Nur die üblichen Erstellungsnachrichten senden. |
 | [UI-21](ideenregister/REGISTER.md#ui-21) | Welt-Swipe-Semantik: „letzte Antwort ersetzen“ vs. „anders erzählen“, sichtbarer Rücksprung | nicht umgesetzt | zur Entscheidung · Nutzer | – |
 | [UI-22](ideenregister/REGISTER.md#ui-22) | .275/.276-Restpunkte (R3 C2–C14, R4 N1–N22, GPT-01–05, T6, Bildschirmleser/Zoom) | nicht umgesetzt | zurückgestellt · Nutzer | R3/R4-Befunde, Zwischenfortschritt in Zugkarte, Mengenwahl bei Stapeln, Touch/Screenreader/Zoom; Auswertung User21; Forschung A nur zielgerichtet |
 | [UI-23](ideenregister/REGISTER.md#ui-23) | Aktionsverzeichnis als Grundlage für UI-I1–I8; Turn-Inspector / Debug-Ansicht | teilweise | vorgeschlagen · Reviewer (Gegenreview .275 §9) | Architekturvereinfachungen ohne Auftrag |
@@ -743,6 +743,7 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-473](ideenregister/REGISTER.md#ent-473) | Direkte Bühnenwege einschließlich Schleichen und eine ausdrückliche Punkteverteilung | festgelegt | Nutzer (Auftrag Bühnenrunde III, A5–A6) | gilt |
 | [ENT-474](ideenregister/REGISTER.md#ent-474) | Lokaler Effektkanal und lesbare Quittungen bis zur Ablösung | festgelegt | Nutzer (Auftrag Bühnenrunde III, A3–A4) | gilt |
 | [ENT-475](ideenregister/REGISTER.md#ent-475) | Durchgehende animierte Bühne während laufender Züge | festgelegt | Nutzer (Auftrag Bühnenrunde III, B2, B4–B5, B7–B12 und §3) | gilt |
+| [ENT-476](ideenregister/REGISTER.md#ent-476) | Kleine kosmetische Klassenwahl im Bühnenexperiment | festgelegt | Nutzer (Ergänzung zu Runde IV, P34-09) | gilt |
 
 ## Historische Quellen
 

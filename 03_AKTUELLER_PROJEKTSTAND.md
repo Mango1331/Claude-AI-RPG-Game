@@ -1,6 +1,6 @@
 # Avereth Engine – aktueller Projektstand
 
-**15.12.2026 · Spielbühne IV zur persönlichen Sichtprobe.** Auf der regulären .290 gilt das [P03-GO](recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md) für `bc4de733`. Das [Bühnenexperiment](recherche/AVERETH_UI_EXPERIMENT_IV/README.md) vertieft die Bewegungen und zerlegt die Effekte in kombinierbare Bestandteile. Die bisherige [Sichtprobe III](recherche/AVERETH_UI_EXPERIMENT_III/USERFEEDBACK_PRUEFSTAND/REVIEW.md) ist ausgewertet. P34-09 folgt als separate kleine Ergänzung nach Abschluss der Animationen.
+**15.12.2026 · Spielbühne IV Plus zur persönlichen Sichtprobe.** Auf der regulären .290 gilt das [P03-GO](recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md) für `bc4de733`. Das [Bühnenexperiment](recherche/AVERETH_UI_EXPERIMENT_IV/README.md) vertieft die Bewegungen und zerlegt die Effekte in kombinierbare Bestandteile. Die bisherige [Sichtprobe III](recherche/AVERETH_UI_EXPERIMENT_III/USERFEEDBACK_PRUEFSTAND/REVIEW.md) ist ausgewertet. Nach Abschluss der Animationen ergänzt [IV Plus · P34-09](recherche/AVERETH_UI_EXPERIMENT_IV/FIGUREN.md) die sichtbare Klassenwahl. Das [Paket](recherche/AVERETH_UI_EXPERIMENT_IV/pakete/Avereth-UI-290-IV-Plus.zip) enthält den Stand `217958ba`. Die Bühne bleibt ein Experiment.
 
 ## Verifizierte Referenzen
 

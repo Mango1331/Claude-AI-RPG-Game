@@ -1,5 +1,23 @@
 # Abnahme der Animationsvertiefung IV
 
+## Nachtrag zur Klassenwahl in IV Plus
+
+Nach dem Abschluss der Bewegungsrunde wurde P34-09 auf [217958ba](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/217958baa9307ab966ab46e06bf1a64d30eba4bc/avereth-engine) geprüft. Das Installationspaket liest diesen Stand. Der [abschließende Galerie-Commit](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/5a562c0925ca7b43bfbe7464f47bab5a0fa7f00a) verschiebt nur den Sprungpunkt für die Figurengruppe an den Seitenanfang. Die 14 gegenüber der ersten IV-Fassung geänderten oder neuen Produktdateien liegen alle unter `src/ui/stage`. Für die optische Ergänzung folgten gezielte UI- und Browserprüfungen. Der weiter unten berichtete Gesamtlauf betrifft die erste Fassung von IV.
+
+| Nachweis | Ergebnis |
+|---|---|
+| `node --test --test-concurrency=1 tests/ui/stage*.test.js` | 149 von 149, keine Auslassung. Darunter alle Schablonen und Paletten, Klassenvorgaben, Rücknahme abgelehnter Eingaben, getrennte Entwürfe, Bewegung, Fokus, reduzierte Darstellung und sieben Breiten von 320 bis 1024 Pixeln. Nach dem ersten Befund bei 320 Pixeln erhielt die Klassenwahl eigene Seitenränder. |
+| `node tools/st_live/isolated.mjs --mode stage` | 47 von 47 in SillyTavern 1.19.1. Die bewusst ausgelöste Stoppmeldung erschien erwartungsgemäß. |
+| [Installationspaket](pakete/Avereth-UI-290-IV-Plus.zip) | 344 Dateien einschließlich Prüfsummenliste. 10 von 10 Kontrollen am entpackten Paket mit Mage, mitgelieferter Karte und unveränderten Regeln. Die 343 SHA-256-Werte stimmten vor und nach beiden Paketproben. |
+| [Erstellung und Wiederherstellung](FIGUREN.md) | 23 von 23 im unabhängigen Durchgang. 25 von 25 nochmals mit der ausgelieferten Fassung und zwei Porträtprüfungen. Zwei Chats derselben Karte, lokale Kostümeinträge entfernt, Seite neu geladen und beide Chats in ST wieder geöffnet. Keine Modell- oder Testtreiberaufrufe für die Erstellung und Wiederherstellung. |
+| [Atelier](pruefstand/index.html#figuren) | Alle 86 Szenen in einem Lauf mit beiden Renderern, keine Ressourcen- oder Skriptfehler. Für alle acht neuen Proben die vier Farbpigmente in der Ausgangsszene und im laufenden Übergang geprüft. Beim abschließenden Direkteinstieg außerdem Cleave, Marktweg und Verkauf im Browser betrachtet. |
+| [Archiv](index.html) | Alle elf Filme in Chromium aus dem Menü bis zur sichtbaren Wiedergabe gestartet. Skelettvergleich, Wechsel in den Prüfstand und A/B mit Eissplitter bestanden. Das Plus-Archiv enthält 126 Dateien. SHA-256 `7b6850ad788f1427bc605bc6cc22f447b414aa87a61678f59a3296c9c678a5cb`. |
+| Ideenregister | Schreiben und Prüflauf erfolgreich, 207 Einträge und 476 Entscheidungen. [UI-18](../../ideenregister/REGISTER.md#ui-18) und [ENT-476](../../ideenregister/REGISTER.md#ent-476) trennen den Auftrag für die Bühne vom regulären Entwicklungsstand. |
+
+[Einzelergebnisse für IV Plus](PLUS.json) · [Filmdateien und Prüfsummen](FILME.json)
+
+## Erste Fassung der Animationsvertiefung
+
 Der geprüfte Produktstand ist [b5a52d87](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/b5a52d87316c0f0bd1255970e20e7a58e59b8ead/avereth-engine). Die 44 geänderten oder neuen Dateien unter `src` liegen sämtlich in `ui/stage`. Die weiteren Änderungen betreffen Tests und Werkzeuge. Für die Abnahme wurden die Regulärlinie, die alte Galerie III und die Spielarchive nur gelesen. Für die Wiedergabe in SillyTavern wurden getrennte markierte Testinstallationen mit lokalen Antworttreibern verwendet.
 
 ## Nachweise
@@ -45,12 +63,13 @@ Für das Archiv in `main` kennzeichnet `pruefstand/.gitattributes` die drei gene
 
 ```sh
 python3 -I paket.py /pfad/zum/experimentcheckout /tmp/Avereth-UI-290-IV.zip
-python3 -I spielproben.py /tmp/Avereth-IV-Spielproben.zip
+python3 -I paket.py /pfad/zum/experimentcheckout /tmp/Avereth-UI-290-IV-Plus.zip --plus
+python3 -I spielproben.py /tmp/Avereth-IV-Plus-Spielproben.zip
 ```
 
 Die Installations-ZIP liest den festgeschriebenen Commit über Git. Das Film- und Galeriepaket enthält die Vergleichsbilder, die statische Galerie und die lokalen Filme. Die verwendeten Schriften und ihre Lizenzen liegen in `pruefstand/fonts`. Zu den übernommenen Kulissen und dem selbst synthetisierten Ton siehe [Herkunft der Medien](../AVERETH_UI_EXPERIMENT_III/README.md#herkunft-und-wiederherstellung).
 
-## Film- und Archivprüfung
+## Film- und Archivprüfung der ersten Fassung
 
 Die ausgewählten vollständigen Aufnahmen für M15 und M45 stammen aus der Wiederholung mit gleichmäßigerer Wiedergabe. Bei der Auswahl wurden ganze Durchläufe verglichen. Der längste gemessene Abstand zweier Quellbilder im gebuchten Abschnitt betrug in diesen beiden Filmen 317 bzw. 250 ms. Die AAC-Spitzen aller fünf Filme liegen zwischen −10,7 und −9,4 dB. Die erste hörbare Stelle liegt 6 bis 21 ms nach dem jeweils ersten Tonimpuls. In den Rückwegen zur nächsten Wahl bei M29, M43 und M45 wurde die zeitweise Freigabe der Feldkante und die Rückkehr zum scrollbaren Zustand aufgezeichnet. Der M45-Magier beginnt den Rückweg bei x 198 vor der linken Feldgrenze bei x 263.
 

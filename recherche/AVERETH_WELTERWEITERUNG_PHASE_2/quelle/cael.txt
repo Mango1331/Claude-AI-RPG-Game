@@ -1,0 +1,64 @@
+544 390 pine 4|Quillpine|Eulen und Luchse|Die Waldverträge zählen schreibfähige Zweige als Ernte. Der Tintenhandel verbietet einen zweiten Schnitt.
+637 373 cliff 1|Lens Steps|Steinadler|Glasbläser waschen hoch oben reinen Sand. Die ersten trüben Tropfen genügen für einen Streik der Quellwachen.
+720 368 snow 1|Last Snows|Eisböcke|Schneegruben halten Heilmittel kühl. Unter einem Deckel liegt ein Stück Eis mit Sommerblüten.
+510 465 wood 4|Mirror Weald|Hirschkühe und Luchse|Wer einen Bootsmast schlägt, schuldet dem Wald ein Jahr Fährdienst. Die belasteten Familien wechseln ans andere Ufer.
+654 477 hill 2|Spring Hills|Felsottern und Schleime|Die Akademie vergibt Schürftage nach Quellhöhe. Ein unlizenzierter Stollen trifft die Ader der Stadt.
+604 535 plain 2|Glassmere Lakelands|Kristallkäfer am Erz|Schleifer richten Werkbänke auf die Morgenlinie aus. Ein Wanderboot bietet tadellose Linsen ohne Schleifspuren.
+711 555 cliff 3|Slatefold|Bergkrähen|Schiefertafeln sind hier billiger als Papier. Die ältesten Verträge stecken als Schindeln auf den Dächern.
+519 598 wood 4|Blue Loom|Seidenspinner|Die Färber trocknen ihre Garne über den Baumwipfeln. Nachtfalter folgen dem Blau bis in die Speicher.
+634 608 plain 3|Star Basin|Biber und Reiher|Messhöfe gleichen Gewichte mit den Sternwarten ab. Zwei Richtmaße tragen ein echtes Siegel.
+715 682 heath 3|Seal Heath|Glasfüchse|Wegzeichner spiegeln Sonnenlicht zwischen Hügeln. Auffällig oft weisen die Blitze auf ein aufgegebenes Tal.
+509 708 hill 4|Shuttle Bank|Felsziegen|Spinnereien mieten Fallhöhe für ihre Wasserräder. Flussabwärts fehlen die geschuldeten Ruhetage.
+612 727 fen 1|Cress Pools|Riesenkrebse|Warme Quellen speisen winterliche Kressebeete. Zum ersten Mal schließt eine Eisdecke die Ernte ein.
+691 793 plain 3|Cloth Fields|Kornhühner|Flachs und Schafe ernähren die Weber. Alte Grenzsäume erscheinen in frisch gewebtem Tuch.
+500 824 cliff 1|Needle Coast|Sturmvögel|Schiffe peilen die weißen Felsnadeln an. Der weiche Kalk lässt ihre Zahl von Winter zu Winter schwanken.
+588 846 fen 1|Ink Marsh|Wasserschlangen|Die Tintenkocher besitzen das Recht am schwarzen Schlamm. Ein Flutarm trägt ihn über die Grenze.
+@Orte
+639 604 K|Asterhall
+644 517 C|Glassmere
+550 401 V|Nib End
+624 383 C|Sandprism
+711 354 V|Icecell
+497 497 V|Mast End
+576 472 V|Upper Ferry
+664 432 V|Spillwell
+710 536 C|Roofmarket
+530 602 C|Loomhaven
+628 667 V|Weighton
+715 665 V|Sealpost
+507 697 V|Bobbin
+607 721 C|Wintercress
+690 786 V|Flaxen
+498 814 C|Chalkport
+573 854 V|Inkwick
+644 507 D|Glimmerdeep Grotto
+654 493 D|Singing Seam
+533 439 D|Mirror Stair
+603 761 D|Crayfish Vault
+526 828 D|The Tilted Light
+732 404 R|Snow Dial
+584 614 R|Fallen Meridian
+683 718 R|Empty Hall
+489 565 R|Weavers Arch
+536 376 F|Inkneedles
+590 435 F|Silver Staves
+511 521 F|Mastwood
+678 599 F|Starshade
+552 647 F|Blue Canopy
+471 767 F|Chalk Yews
+667 757 F|Bleach Holt
+701 491 H|Singing Lip
+557 788 H|Fullers Drop
+597 811 H|Black Reeds
+608 568 H|Lens Strand
+@Wege
+T Siegelstraße|Slate Gate|Roofmarket|Glassmere|Asterhall|Sealpost|Weavers Gap
+T Spiegelweg|Pine Saddle|Mast End|516,559|Loomhaven|Asterhall
+T Tuchstraße|White Bark|Bobbin|Wintercress|Flaxen|615,804|Wool Steps
+T Südmarkt|Asterhall|Weighton|Wintercress|Inkwick|Wool Steps
+W Passweg|Glass Pass|Sandprism|Icecell|Spillwell|636,464|Glimmerdeep Grotto|Glassmere
+W Bruchpfad|Glimmerdeep Grotto|Singing Seam
+W Federweg|Sandprism|Nib End|490,433|Pine Saddle
+W Fährsteig|Nib End|567,429|Upper Ferry|Spillwell
+W Klippenweg|Mast End|Loomhaven|Bobbin|Chalkport|Inkwick
+W Tafelpfad|Roofmarket|Sealpost|Flaxen

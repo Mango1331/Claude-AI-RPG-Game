@@ -1,0 +1,67 @@
+838 340 hill 3|Alder Head|Steinböcke und Adler|Die Höhenhäuser teilen Schneewasser nach der Schattenlänge einer Zinne. Ein Erdrutsch hat die Zinne versetzt.
+949 325 pine 3|Bell Fells|Schneewölfe|Die Träger der Passglocken genießen freies Geleit. Eine Glocke kehrt ohne Träger zurück.
+1077 338 hill 3|Crown Steps|Greife und Gämsen|Hier setzen die alten Häuser ihre Adler aus. Im letzten Horst liegen gesiegelte Botschaften aus dem Osten.
+815 460 wood 2|Abbey Chase|Hirsche und Eber|Tempelbauern liefern Wachs. Die Bäume tragen den gleichen Brand wie das verschwundene Holz für die Flotte.
+956 415 plain 1|Honeyfields|Feldfüchse und Bienen|Wandervölker von Imkern folgen der Blüte bis zum ersten Hochwasser. Ein Haus pfändet die leeren Körbe.
+1090 463 hill 3|Vell Scar|Felsvipern|Die Goldwäscher bezahlen den Winterweizen mit Flusssand. Dessen roter Anteil verrät eine neue Schürfstelle.
+974 533 plain 4|Charter Banks|Fischotter|Die Stromstädte stempeln Holz vor dem Zusammenfluss. Doppelmarken lassen einen abgewiesenen Anspruch wiederaufleben.
+810 606 fen 2|Westmoor|Moorlichter und Keiler|Die Kapellenhöfe erhalten Birkenstege aus einer Stiftung. Der tiefste Abschnitt taucht seit Jahren in keiner Rechnung auf.
+888 590 wood 2|Alder Vale|Laubwölfe und Schleime|Obstgärten und Erlen versorgen Alderwatch mit Most und Fassholz. Der alte Kapellenzehnt wird zweimal eingefordert.
+961 638 plain 1|Crownmeet|Graureiher und Hechte|An zwei verschiedenfarbigen Schlammlinien lesen die Fährleute, welcher Kai zuerst geräumt werden muss.
+1094 599 heath 1|Harrier Heath|Weihen und Wildpferde|Die Pferdemärkte prüfen den Huf auf warmem Stein. Im Frühjahr kaufen auch Gäste aus dem Dominion.
+800 750 hill 3|Barrow Downs|Dachse und Grabhüter|Kreidegruben öffnen Blickachsen zwischen den Grabhügeln. Pflügen bleibt auf den Rücken umstritten.
+909 757 plain 4|Barley Reach|Feldgeister|Gerste treibt die Mälzereien an. Die Speicher geben vor der zweiten Flut Saatgut auf Handschlag aus.
+1040 704 fen 4|Reedmere|Rohrschlangen|Schilfmatten und Fische gehen an den Hof. Die schwimmenden Gärten verdecken ein zweites Uferrecht.
+983 830 plain 1|Last Shires|Kraniche und Otter|Der letzte Kronpegel bestimmt die Höhe der Zölle. Die freien Speicher darunter erkennen nur ihren eigenen Pegel an.
+@Orte
+957 630 K|Crownheart
+890 596 C|Alderwatch
+833 365 V|Goatbell
+931 346 V|Greenchime
+1042 322 C|Snowcount
+1092 388 V|High Perch
+827 467 C|Abbotshorn
+937 432 C|Combmarket
+1115 479 V|Red Sieve
+977 523 C|Charterford
+799 597 V|Birchplank
+853 573 V|Pippin
+1077 579 C|Rookfair
+1012 669 V|Raft End
+984 721 C|Matwick
+793 748 V|Chalkhill
+879 770 C|Maltrow
+928 824 V|Last Gauge
+1019 804 V|Coltfield
+882 596 D|Old Crown Catacombs
+902 600 D|Bellwater Crypt
+1052 370 D|The Molten Choir
+782 709 D|Blind Ledger
+1075 683 D|Reed Palace
+865 433 R|Tithe Arch
+1064 519 R|Sunken Mint
+987 855 R|Nine Piers
+944 678 F|Waxwood
+871 558 F|Cider Holt
+823 641 F|Nunbirch
+1048 616 F|Hawk Cover
+964 362 F|Chime Fir
+872 734 F|Malt Copse
+814 513 F|Candle Oaks
+1090 305 H|White Mantle
+912 802 H|Beer Flats
+1120 559 H|Foal Bank
+1027 773 F|Green Pennon
+@Wege
+T Kronstraße|Slate Gate|799,543|Pippin|Alderwatch|Crownheart|Raft End|975,696|Matwick|Coltfield|Drovers Rest
+T Glockenweg|Snowbell|Greenchime|Combmarket|Charterford|Crownheart
+T Eidmarktstraße|Crownheart|Rookfair|Oath Stair
+T Kornweg|Weavers Gap|Chalkhill|Maltrow|Last Gauge|Low Sill
+T Flussdamm|Crownheart|951,697|Maltrow
+W Pilgerweg|Birchplank|Pippin|Abbotshorn|Goatbell|Greenchime|Snowcount|High Perch
+W Sandweg|High Perch|Red Sieve|Rookfair
+W Wachsweg|Abbotshorn|Combmarket
+W Moortritt|Birchplank|Chalkhill
+W Kapellenritt|Alderwatch|Old Crown Catacombs
+W Glockenfurt|Alderwatch|Bellwater Crypt
+W Weidepfad|Last Gauge|Coltfield|Lantern Ridge

@@ -63,6 +63,11 @@ class Sheet:
         self.id,self.title,self.sub,self.accent,self.rule=BLATT[k]
         self.reg,self.cells,self.sites,self.routes=load(k)
         self.land=LAND[k];x,X,y,Y=self.land.GetEnvelope()
+        for rock in SRC['rocks'].get('d').split('Z'):
+            if not rock:continue
+            pts=xy(rock)
+            if min(INSEL,key=lambda u:distance(pts[0],u))[3]!=k:continue
+            for i,j in pts:x,X,y,Y=min(x,i),max(X,i),min(y,j),max(Y,j)
         self.s={'ash':3.3,'vale':3.6,'dusk':3.75,'cael':3.55,'fang':3.5,'sued':3.8,'nord':3.25}[k]
         self.mw=int((X-x)*self.s)+280
         self.mh=max(int((Y-y)*self.s)+252,1550,len(self.reg)*67+680)

@@ -43,7 +43,7 @@ def passes():
         yield name,vertex
 GATES=dict(passes())
 # Zusätzliche Leitpunkte für lang gezogene Landschaften, u.a. Quellhügel und die schmale Heide nordöstlich von Ashbridge.
-FINGER={'Thornfell':[(1196,813)],'Spring Hills':[(646,505)],'Ashbridge March':[(1202,849)]}
+FINGER={'Glassmere Lakelands':[(642,521)],'Thornfell':[(1196,813)],'Spring Hills':[(646,505)],'Ashbridge March':[(1202,849)]}
 
 def district_cells(country,regions):
     # Geteilte Kanten werden nur einmal gewellt. Alle Flächen werden am identischen Küstenpfad geschnitten.
@@ -116,7 +116,7 @@ def check(key):
         way=line(positions(chain,sites))
         if way.Difference(LAND[key]).Length()>.01:print('Außen',n,round(way.Difference(LAND[key]).Length(),1))
         for name,lake in LAKES.items():
-            if way.Intersection(lake).Length()>.01:print('See',n,name,round(way.Intersection(lake).Length(),1))
+            if sum(g.Length() for g in parts(way.Intersection(lake),'LINESTRING'))>.01:print('See',n,name,round(way.Intersection(lake).Length(),1))
     for n,(p,k) in sites.items():
         if k in 'DK' or n in ('Glassmere','Ashbridge','Alderwatch'):
             print(n,next(reg[i][3] for i,c in enumerate(cells) if c.Intersects(point(p))))

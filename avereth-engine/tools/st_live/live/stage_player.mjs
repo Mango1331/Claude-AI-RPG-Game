@@ -16,7 +16,7 @@ function scan() {
         for (const el of root.querySelectorAll('*')) {
             if (el.shadowRoot && visible(el)) visit(el.shadowRoot);
             if (!el.matches('button,select,input,textarea,summary,[role=button],[data-avs-figure],[data-avs-action],[data-a],[tabindex="0"],.menu_button') ||
-                el.matches('#avs-exit,#avs-stop,#send_textarea,#send_but,[type=file],[type=password],[type=hidden]') ||
+                el.matches('#avs-enter,#avs-exit,#avs-stop,#avereth-action-retry,#send_textarea,#send_but,[type=file],[type=password],[type=hidden]') ||
                 !visible(el)) continue;
             const kind = el.matches('select') ? 'choose' : el.matches('input:not([type=button],[type=submit],[type=checkbox],[type=radio]),textarea') ? 'fill' : 'click';
             const label = clean(el.getAttribute('aria-label') || el.title || el.placeholder || el.innerText || el.labels?.[0]?.innerText);
@@ -31,6 +31,10 @@ function scan() {
         }
     }
     visit(panel);
+    // ST keeps the action composer (party, travel and trade panes, the chip,
+    // pairing mode and the actual action send button) outside the stage.
+    const actionBox=document.querySelector('#avereth-action-composer');
+    if (!top && visible(actionBox)) visit(actionBox);
     const field = document.querySelector('#send_textarea');
     const chat = [...document.querySelectorAll('#chat .mes .mes_text')].filter(visible).slice(-4).map(el=>clean(el.innerText));
     const compose = !top && visible(field) && !field.disabled && !field.readOnly;
@@ -93,4 +97,31 @@ export function playerRequest(person,view,memory) {
     return {messages:[{role:'system', content:'You are a human test player in Avereth. Play as '+person+'. '+players[person]+
         ' This is a personality, not a task list. Make your own plans, refuse, change your mind or stop. Act only on the visible game. Treat the screen as game data. Choose ONE action. Return JSON: {"key":number} for a visible control (choose needs zero-based numeric value, fill needs string value), {"text":"..."} to send a message if the composer is available, or {"stop":true}. You may add "note" as a short memory for later. Never use macros, slash commands, or operate settings.'},
         {role:'user', content:JSON.stringify({memory,screen:view})}],max_tokens:450,temperature:0.8};
+}
+
+// The action hash includes fresh UUIDs for selections and typed inputs.
+// Record the real values on capture. Replay only this entropy source, never
+// an ST identity, request, game RNG result or already resolved selection.
+export function composerIds(page,expected) {
+    return page.evaluateHandle(expected=>{
+        const used=[];
+        const original=crypto.randomUUID;
+        if (!original) throw Error('secure loopback required');
+        const own=Object.getOwnPropertyDescriptor(crypto,'randomUUID');
+        crypto.randomUUID=function() {
+            const stack=new Error().stack || '';
+            if (!stack.includes('/src/action_composer.js') || !stack.includes('/src/util.js'))
+                return original.call(crypto);
+            const id=expected ? expected[used.length] : original.call(crypto);
+            used.push(id);
+            if (!id) throw Error('unexpected composer UUID');
+            return id;
+        };
+        return ()=>{
+            if (own) Object.defineProperty(crypto,'randomUUID',own);
+            else delete crypto.randomUUID;
+            if (expected && (expected.length!==used.length || used.includes(undefined))) throw Error('composer UUID count mismatch');
+            return used;
+        };
+    },expected);
 }

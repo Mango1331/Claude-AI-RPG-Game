@@ -2,31 +2,59 @@
 import fs from 'node:fs';
 import {randomUUID} from 'node:crypto';
 import {engine} from './campaign_engine.mjs';
+import {burrowTurn} from '../burrow.mjs';
 import {desktop} from './desktop.mjs';
 import {startStub} from './stub_provider.mjs';
 import {toJsonLines} from '../../extract_adapter.mjs';
-import {players,playerRequest,observe,perform} from './stage_player.mjs';
+import {players,playerRequest,observe,perform,composerIds} from './stage_player.mjs';
 import {Tape,gateway,hash,limits} from './campaign_calls.mjs';
 import {commit,versions,delta,project,fold,compare,append,read,audit} from './campaign_trace.mjs';
 
 const script=['Mage','Mage wählen','Flame Lance','Arcane Wave','Auswahl senden',
     {text:'I look toward the city.'},'Letzte Antwort in SillyTavern neu generieren',
     {text:'#item'},'Atlas','Ortsbuch & Reisen','Buch schließen','Inventar','Zur Spielbühne','Aufträge'];
-async function rehearsal() {
+const burrow=burrowTurn((command)=>({commands:[{seq:1,...command}]}));
+const battle=[...script.slice(0,5),{text:burrow.player},'Kampf','Flame Lance','Barkscorpion A','Aktion senden'];
+async function rehearsal(moves) {
     let move=0, narration=0;
     return startStub({respond:({role,messages,fallback})=>{
         if (role==='player') {
             const screen=JSON.parse(messages.at(-1).content).screen;
-            const next=script[move++];
+            const next=moves[move++];
             if (typeof next==='object') return JSON.stringify(next);
-            const c=screen.controls.find(x=>x.label.split('\n')[0]===next);
-            if (!c) throw Error('missing rehearsal control '+next);
+            const c=screen.controls.find(x=>!x.disabled && x.label.split('\n')[0]===next)
+                || screen.controls.find(x=>!x.disabled && x.label.includes(next));
+            if (!c) {
+                console.error('unavailable rehearsal control',next,screen.controls.map(x=>x.label.split('\n')[0]));
+                throw Error('missing rehearsal control '+next);
+            }
             return JSON.stringify({key:c.key});
+        }
+        if (moves===battle) {
+            if (role==='plan') return JSON.stringify(burrow.plan);
+            // The normal street PULSE does not authorize an ambush. The player
+            // chooses to engage visible creatures in the combat preparation.
+            if (role==='narrator') return ++narration===1 ? burrow.reply.replace('and rush at him, pincers raised','and pause') : 'The flame hits Barkscorpion A.';
+            if (role==='extract' && narration===1) return toJsonLines({scene:'here',...burrow.answer,deltas:burrow.answer.deltas.filter(d=>d.type!=='hostile')});
         }
         if (role==='narrator') return ++narration===1 ? 'A light shines on the road ahead.' : 'A breeze touches the grass beside the road.';
         if (role==='extract') return toJsonLines({scene:'here',expected:{},deltas:[]});
         return fallback;
     }});
+}
+
+// The deterministic battle rehearsal checks an actual receipt, independently
+// of the player. Natural campaigns have no required moves or outcomes.
+function verifyAttack({inputs,patch}) {
+    const message=patch.tail[inputs[0]-patch.from];
+    const selection=message?.extra?.avereth_action_input?.selection;
+    const records=message?.extra?.avereth?.events.flatMap(e=>e.d?.outcome?.records || []) || [];
+    const moves=records.filter(r=>r.actor==='pc');
+    const move=moves[0], hit=move?.strikes?.[0];
+    if (inputs.length!==1 || moves.length!==1 || selection?.skill!=='mage.flame_lance' ||
+        selection.target!=='mon.barkscorpion_1' || move.skill!==selection.skill || hit?.target!==selection.target ||
+        hit.hp_before<=0 || hit.hp_after!==0 || move.cost?.resource!=='mp' || move.cost.before-move.cost.after!==16)
+        throw Error('incorrect typed attack, result or cost');
 }
 
 async function settled(d,tape) {
@@ -87,6 +115,7 @@ async function play(d,browser,ctx) {
         if (ctx.verbose) console.error('step',i+1);
         tape.begin(stepId,expected?.calls);
         const snapshot=await observe(d.page);
+        const ids=await composerIds(d.page,expected?.actionIds);
         let decision,action;
         try {
             const reply=await tape.answer(playerRequest(person,snapshot.view,memory.slice(-6)),'player');
@@ -102,6 +131,8 @@ async function play(d,browser,ctx) {
         } finally { await snapshot.handle.dispose(); }
         await settled(d,tape);
         compare('campaign identity',identity,await d.identity());
+        const actionIds=await ids.evaluate(finish=>finish());
+        await ids.dispose();
         const after=await saved(d);
         const patch=delta(chat,after);
         const inputs=patch.tail.flatMap((m,n)=>m.is_user?[patch.from+n]:[]);
@@ -110,9 +141,12 @@ async function play(d,browser,ctx) {
         const view=result.view;
         await result.handle.dispose();
         const calls=tape.end();
-        const step={type:'step',id:stepId,previous,decision,action,inputs,local:calls.length===1,
+        const step={type:'step',id:stepId,previous,decision,action,actionIds,inputs,local:calls.length===1,
             calls,patch,revision:hash(after),state:fold(after),saved:true,
             visible:{panel:view.panel,latest:view.chat.at(-1),composer:view.composer,dialog:view.dialog}};
+        if (campaign.demo && decision.text==='#item' && !/SYSTEM \/\/ BAG[\s\S]*50 gold/.test(view.chat.at(-1)))
+            throw Error('missing visible bag and balance');
+        if (campaign.demo && action.label==='Aktion senden') verifyAttack(step);
         if (expected) for (const k of Object.keys(step)) compare(stepId+' '+k,expected[k],step[k]);
         if (expected?.newBudget) step.newBudget=expected.newBudget;
         if (ctx.resume && i===recording.steps.length) step.newBudget=tape.config;
@@ -142,8 +176,8 @@ async function run() {
     const [mode,file,configFile,...rest]=process.argv.slice(2);
     const key=['live','resume'].includes(mode) && process.env.OPENROUTER_API_KEY;
     delete process.env.OPENROUTER_API_KEY; // also keep it out of sandbox child processes
-    if (!['demo','replay','verify','engine','live','resume'].includes(mode) || !file || rest.length ||
-        (['live','resume'].includes(mode)!==!!configFile)) throw Error('usage: campaign demo|replay|verify|engine FILE or live|resume NEW_FILE CONFIG');
+    if (!['demo','battle','replay','verify','engine','live','resume'].includes(mode) || !file || rest.length ||
+        (['live','resume'].includes(mode)!==!!configFile)) throw Error('usage: campaign demo|battle|replay|verify|engine FILE or live|resume NEW_FILE CONFIG');
     const resume=mode==='resume',paid=resume || mode==='live';
     const cfg=paid ? JSON.parse(fs.readFileSync(configFile,'utf8')) : {};
     const recording=resume ? read(cfg.prefix) : ['replay','verify','engine'].includes(mode) ? read(file) : null;
@@ -156,15 +190,16 @@ async function run() {
         !Object.hasOwn(players,cfg.person) || !['Glassmere','Ashbridge','Alderwatch'].includes(cfg.city) ||
         !Number.isInteger(cfg.seed) || cfg.seed<0 || cfg.seed>0xffffffff)) throw Error('unapproved or incomplete configuration');
 
-    const campaign=recording?.head.campaign || {id:randomUUID(),person:cfg.person||'Ivo',seed:cfg.seed??1234,city:cfg.city||'Glassmere',demo:!paid};
+    const campaign=recording?.head.campaign || {id:randomUUID(),person:cfg.person||'Ivo',seed:cfg.seed??1234,city:cfg.city||(mode==='battle'?'Alderwatch':'Glassmere'),demo:!paid};
     if (resume && (campaign.demo || campaign.person!==cfg.person || campaign.seed!==cfg.seed || campaign.city!==cfg.city ||
         fs.existsSync(cfg.prefix+'.pending') || cfg.steps<=recording.steps.length || recording.steps.at(-1)?.decision.stop))
         throw Error('prefix not eligible for continuation');
-    const stub=mode==='demo'?await rehearsal():null;
+    const moves=mode==='battle'?battle:script;
+    const stub=['demo','battle'].includes(mode)?await rehearsal(moves):null;
     const tape=new Tape({stub,config:paid?limits(cfg):null,liveKey:resume?null:key,
         beforeDispatch:pending=>fs.writeFileSync(output+'.pending',JSON.stringify({pending,totals:tape.totals}),{mode:0o600,flush:true})});
     const ctx={tape,key,campaign,recording,output,resume,verbose:process.env.AVERETH_VERBOSE==='1',
-        count:paid?cfg.steps:recording?.steps.length??script.length};
+        count:paid?cfg.steps:recording?.steps.length??moves.length};
     // Stop at a boundary. A result still in flight remains reserved.
     const stop=()=>{ctx.stop=true; tape.fault=Error('interrupted');};
     process.once('SIGINT',stop);

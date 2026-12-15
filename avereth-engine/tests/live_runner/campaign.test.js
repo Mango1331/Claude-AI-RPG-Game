@@ -77,6 +77,17 @@ test('Desktop player respects shadow sheets, disabled and stale choices and reje
         assert.equal(await page.locator('select').inputValue(),'2');
         assert.equal(await page.locator('input').inputValue(),'4');
         await page.locator('[role=dialog]').evaluate(el=>el.hidden=true);
+        // The real action composer is outside #avs-stage, even during combat.
+        await page.evaluate(()=>{
+            document.body.insertAdjacentHTML('beforeend','<section id="avereth-action-composer"><button id="avereth-action-send">Aktion senden</button></section>');
+            const button=document.querySelector('#avereth-action-send');
+            button.onclick=()=>button.textContent='Sent once';
+        });
+        const draft=await observe(page);
+        const confirm=draft.view.controls.find(c=>c.label==='Aktion senden');
+        await perform(page,draft,{key:confirm.key});
+        await assert.rejects(perform(page,draft,{key:confirm.key}),/stale/);
+        assert.equal(await page.locator('#avereth-action-send').innerText(),'Sent once');
         for (const text of ['/send','{{macro}}']) await assert.rejects(perform(page,await observe(page),{text}),/invalid/);
     } finally { await browser.close(); }
 });

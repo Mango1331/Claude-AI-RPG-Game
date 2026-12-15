@@ -3,6 +3,7 @@
 // extension. No battle, evolution decision or purchase is requested here.
 import assert from 'node:assert/strict';
 import {loadProductContent} from '../../tests/helpers.js';
+import {classDefErrors} from '../../src/v4/class_growth.js';
 import {duel} from '../stage_gallery/duels.mjs';
 import {runPlaytest} from './stage_smoke.mjs';
 
@@ -67,7 +68,11 @@ await runPlaytest(async ({page,idle,seed,status,shot,send,check,calls})=>{
         }
     }
     await equip('starter_heavy_armor');
-    await load([{t:'class.evolved',d:{id:'pc',profile:{rank:'E',id:'class.probe',name:'Leybound Savant',quality:'normal'},evidence:[]}}]);
+    const profile={rank:'E',id:'class.e.arcane',name:'Leybound Savant',quality:'normal',direction:'arcane',
+        description:'An E-rank specialist in arcane magic.',
+        trait:{scope:'always',condition:null,effects:[{kind:'stat_bonus',stat:'MATK',value:8}]}};
+    assert.deepEqual(classDefErrors(profile,c),[]);
+    await load([{t:'class.evolved',d:{id:'pc',profile,evidence:[]}}]);
     await snapshot(pc,'mage','sword','heavy');
     assert.match(await page.innerText('.avs-troupe'),/Leybound Savant/i);
     await shot('savant');await page.click('nav [data-avs-open=character]');

@@ -101,17 +101,23 @@ export function playVoyage(host,api) {
                     {gain:quiet ? .18 : .26,pan:foot%2?-.18:.08});
         }
         if(!reduced)walked+=dt*1000*stride[mode]/duration[mode];
+        paint();
+        if(!reduced)frame=requestAnimationFrame(tick);
+    }
+    function paint(){
         const fraction=pan ? .50 : .405+.052*Math.sin(elapsed*.50);
         hero.style.left=fraction*100+'%';
         const w=root.clientWidth,h=root.clientHeight;
         if(w && h)draw(elapsed,w,h,fraction,walked);
-        if(!reduced)frame=requestAnimationFrame(tick);
     }
     function still(){
         if(!running || finishing)return;
         cancelAnimationFrame(frame);
         frame=requestAnimationFrame(tick);
     }
+    // Compositing may start before the first animation callback on a busy host.
+    // Place the traveller on a painted road before fading the layer in.
+    paint();
     if(reduced){
         observer=new ResizeObserver(still);
         observer.observe(root);

@@ -107,7 +107,7 @@ test('Voyage | browser loops, phase, confirmed crossing, voluntary skip and disp
     await page.goto('http://avereth.test/');
     const s=state('s01_stadt');
     const plan=prepare(s,draft('loc.ashbridge.guild_hall'));
-    await page.evaluate(async ({plan,state})=>{
+    const initial=await page.evaluate(async ({plan,state})=>{
         const {playVoyage}=await import('/src/ui/stage/voyage.js');
         window.cues=[]; window.count=0;
         window.play=(motion='full')=>{
@@ -117,7 +117,11 @@ test('Voyage | browser loops, phase, confirmed crossing, voluntary skip and disp
         window.finish=()=>window.ctrl.finish({state:{scene:{at:plan.to},places:{[plan.to]:{name:'Gilde'}}},
             events:[{t:'scene.moved',d:{at:plan.to}}]});
         window.play();
+        // Inspect synchronously, before the first requestAnimationFrame.
+        const g=document.querySelector('.avv-world canvas').getContext('2d');
+        return [document.querySelector('.avv-hero').style.left,g.getImageData(0,0,1,1).data[3]];
     },{plan,state:s});
+    assert.deepEqual(initial,['40.5%',255]);
     await page.waitForSelector('.avv-hero[data-gait="walk"]');
     await page.evaluate(()=>window.ctrl.update('Weltabgleich'));
     assert.equal(await page.innerText('[role="status"]'),'Weltabgleich');

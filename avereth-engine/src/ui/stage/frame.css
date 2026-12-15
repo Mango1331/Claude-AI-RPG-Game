@@ -221,7 +221,7 @@ body.avs-selection:has(#avs-stage.avs-fighting) #avereth-action-choices,body:not
 #avs-field:has(.avi-stall) #avs-scene{visibility:hidden}
 
 /* A single class choice with an optional costume and an animated mirror. */
-#avs-stage .av-look{width:min(720px,98%);flex:none;padding:12px 16px;box-shadow:0 12px 36px #0007;background:linear-gradient(115deg,#182830f7,#0b161df7);border:1px solid #bb955d;border-radius:8px}
+#avs-stage .av-look{width:min(720px,98%);margin-inline:auto;flex:none;padding:12px 16px;box-shadow:0 12px 36px #0007;background:linear-gradient(115deg,#182830f7,#0b161df7);border:1px solid #bb955d;border-radius:8px}
 #avs-stage .av-look h2{margin:0 0 9px;font-size:clamp(17px,3.8cqh,24px)}
 .av-classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(98px,30%),1fr));gap:7px}
 #avs-stage .av-classes [data-start]{width:auto;gap:2px;min-width:0;padding:6px 3px;border-width:2px}

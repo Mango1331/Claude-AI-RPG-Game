@@ -1,4 +1,4 @@
-# Ort | Form und Bausteine im Uhrzeigersinn | Wahrzeichen | Verwendung | seine Gestalt
+# Ort | Form und Bausteine in Bildreihenfolge | Wahrzeichen | Verwendung | seine Gestalt
 # Valedorn
 Goatbell|L tv|High Chimes|Glockenstuhl der Hirten|tower
 Greenchime|H ph|Bearer Hall|Ruhehaus der Glockenträger|hall

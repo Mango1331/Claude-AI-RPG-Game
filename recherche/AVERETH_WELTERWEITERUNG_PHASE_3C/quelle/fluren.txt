@@ -1,4 +1,4 @@
-# Bestehende Landschaft | von Nord nach Süd. Kürzel für Habitat, übliche Gefahr, Eigenname. Optional weitere Familie nach /.
+# Bestehende Landschaft | von Nord nach Süd. Kürzel für Habitat, übliche Gefahr, Eigenname.
 Alder Head|h3 Crownless Horns|r3 Flint Scree|p2 White Antlers|b2 Bellwether Run|u2 Thawfold
 Bell Fells|p3 Ringer Pines|b3 White Toll|u1 Morning Fold|p3 Needle Choir
 Crown Steps|h4 Kingless Heights|h4 Icefeather|u2 Snow Tables|r3 Falcon’s Elbow|r4 Copper Wind

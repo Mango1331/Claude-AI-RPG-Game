@@ -1,5 +1,5 @@
 #!/bin/bash
-# Inkscape 1.2 und ImageMagick 6. Ohne Namen werden alle örtlichen Blätter gesetzt.
+# Inkscape 1.4 und ImageMagick 6. Ohne Namen werden alle örtlichen Blätter gesetzt.
 set -eu
 cd "$(dirname "$0")/.."
 work=$(mktemp -d)

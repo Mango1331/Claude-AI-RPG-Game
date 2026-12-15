@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avereth · Kartentisch III C</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#e4be7a;--blue:#8ebdb6;--line:#3a5252}
+body{margin:0;background:#0b1c22;color:#f6e8cd;font:15px/1.35 system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column}
+header,nav,footer,.group{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+header{padding:10px 24px;gap:18px;border-bottom:1px solid var(--line);background:linear-gradient(100deg,#152f36,#10242b)}
+.brand{font-family:Georgia,serif;font-size:30px;letter-spacing:1px;margin-right:8px;color:#ffe9bc}
+small{display:block;color:var(--gold);font:600 10px/1.1 system-ui;letter-spacing:3.3px}
+nav{padding:10px 24px;border-bottom:1px solid var(--line);justify-content:space-between}
+select,textarea,button,a{color:#c5dcd5;cursor:pointer;font:500 14px/1.25 system-ui;background:#172e32;border:1px solid #375356;padding:8px 13px;border-radius:4px;text-decoration:none}
+button[aria-pressed=true]{color:#102528;background:var(--gold);border-color:#f1d398}
+button:focus-visible,button:hover,a:hover{border-color:var(--gold);color:var(--gold);background:#193339}
+#legend{margin-left:auto}
+#desc{color:var(--blue)}
+main{display:flex;flex:1;min-height:0;gap:14px;padding:12px 20px;align-items:stretch;justify-content:center;position:relative;background:radial-gradient(ellipse at center,#1d3740,#071318)}
+#map{display:flex;flex:1;overflow:hidden;touch-action:none;cursor:grab;user-select:none;position:relative}
+#map:active{cursor:grabbing}
+#map svg{width:100%;height:100%;position:absolute}
+aside{width:clamp(238px,21vw,334px);overflow:auto;background:#122831;border:1px solid #a0885a}
+aside img{display:block;width:100%;height:auto}
+footer{justify-content:space-between;padding:9px 24px;border-top:1px solid var(--line);font-size:13px}
+#ratio{min-width:76px;color:#f3d9aa}
+#note{font-size:14px;color:#cad7c7}
+.loading{opacity:.55}
+@media(max-width:850px){
+header,nav,footer{padding:6px 9px;gap:6px}
+.brand{font-size:21px;letter-spacing:.1px}small{font-size:8px;letter-spacing:2px}
+select,textarea,button,a{padding:7px 8px;font-size:12px}
+#note{font-size:12px}
+main{padding:5px}aside{width:min(310px,88%);position:absolute;inset:5px 5px 5px auto;box-shadow:-15px 0 24px #0006}
+#desc{display:none}
+}
+[hidden]{display:none!important}
+#map svg>g:last-of-type{pointer-events:none}
+#map [data-target],#map [data-star]{cursor:pointer;pointer-events:all}
+#map [data-target]:hover>ellipse,#map [data-target].sel>ellipse{stroke:#fff5a6;stroke-width:4}
+#travel{padding:7px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#162c30}
+#memory{color:var(--gold);flex-basis:100%}
+textarea{background:#0b1c22;resize:vertical;flex:1;cursor:text;min-width:170px;color:#fff4ce}
+dialog{background:#10252c;color:#f6e8cd;border:1px solid #dcb572;width:min(510px,94vw);line-height:1.55;border-radius:6px;padding:24px}
+dialog::backdrop{background:#030e14bb}h2,h3{font-family:Georgia,serif;color:#f1ce85}
+#shelf{max-width:45vw;color:#ffe9bc;font-size:16px}
+#travel select{max-width:90vw}
+#demo{font-size:12px;color:#c8dbcc}
+@media(max-width:850px){#travel{padding:4px 8px;gap:4px}#legend{margin-left:0}#shelf{max-width:52vw;font-size:13px}#travel textarea{font-size:13px;padding:5px}#memory{font-size:12px}.brand{display:none}#collections{gap:4px}header{justify-content:space-between}#pages{gap:3px}#pages button{font-size:11px;padding:6px}}
+#map svg.zone *{pointer-events:none}
+#map svg.zone [data-zone]{pointer-events:all;cursor:pointer}
+#map svg.zone [data-zone]:hover{fill-opacity:.38}
+#map svg.zone [data-zone].sel{fill:#fff6a1;fill-opacity:.38;stroke:#0a1f2c;stroke-width:2;stroke-dasharray:none}
+#map svg.zone [data-mark].sel rect{fill:#f4cd83;stroke:#1d2b33}
+#map svg.zone [data-mark].sel text{fill:#142934}
+#map svg.zone [data-mark].report rect{stroke:#6df9e4;stroke-width:4}
+#terrain{padding:16px;font-size:14px}
+#terrain h2,#terrain p{margin:8px 0}
+#terrain select{width:100%;margin-bottom:8px;padding:8px}
+#terrain small{margin-top:17px;letter-spacing:1.6px}
+#terrain button{font-size:13px;padding:6px 9px}
+#stats{line-height:1.45}
+#terrain .group{gap:4px}
+#stripes{display:grid;grid-template-columns:1fr 1.4fr;gap:4px;font-size:12px}
+#stripes b{padding:6px;color:white;border:1px solid #fff4}
+#directory{width:680px}
+#directory table{border-collapse:collapse;width:100%;margin-bottom:20px}
+#directory td{padding:8px 6px;border-bottom:1px solid var(--line);font-size:14px}
+#directory td:first-child{color:var(--gold);white-space:nowrap}
+#directory strong{color:var(--blue)}
+#directory button{margin:2px}
+#plan{color:var(--gold)}
+h2{font-size:24px;line-height:1.16}
+#desc{font-size:12px}
+</style>
+<header><div class="brand"><small>KARTENTISCH · EBENE III C</small>Avereth</div><div class="group" id="collections"><button id="prev" aria-label="Voriger Ort">‹</button><select id="shelf" aria-label="Ort oder Gebiet"></select><button id="next" aria-label="Nächster Ort">›</button></div><button id="ledger" hidden>Ortsbuch</button><button id="plan" hidden>Gebiet ansehen</button><button id="story" hidden>Ortsgeschichte</button><button id="legend" aria-controls="key">Legende</button></header>
+<nav><div class="group" id="pages"></div><div class="group"><button id="less" aria-label="Verkleinern">−</button><button id="ratio" title="Ganze Karte zeigen">100 %</button><button id="more" aria-label="Vergrößern">+</button><a id="download" download>SVG ↓</a></div></nav>
+<div id="travel" hidden>
+<button id="mem" aria-pressed="false">✦ Erinnerungen</button>
+<select id="dest" aria-label="Bekanntes Ziel"></select>
+<textarea id="draft" rows="1" autocomplete="off" placeholder="Reiseabsicht formulieren …" aria-label="Textentwurf"></textarea>
+<button id="cancel">Verwerfen</button><span id="demo">Nur Text · kein Spielzug</span>
+<div id="memory" hidden aria-live="polite"></div></div>
+<dialog id="tale"><form method="dialog"><button style="float:right">Zurück</button></form><h2></h2><p></p><h3>Bei der Rückkehr</h3><section></section></dialog>
+<dialog id="directory"><form method="dialog"><button style="float:right">Zurück</button></form>
+<small>ORTSBUCH · AUTORENENTWURF</small><section></section></dialog>
+<main><div id="map" aria-label="Kartenzeichnung" tabindex="0"></div><aside id="key"><img alt="Legende des ausgewählten Blatts"><section id="terrain" hidden>
+<select id="field" aria-label="Teilgebiet"></select>
+<div class="group"><button id="backward" aria-label="Voriges Teilgebiet">‹</button><button id="forward" aria-label="Nächstes Teilgebiet">›</button><button id="detail">Ausschnitt</button><button id="full">Gesamt</button></div>
+<div id="stats" aria-live="polite"></div>
+<div id="stripes" hidden><b style="background:#25665e">1 · ruhig</b><b style="background:#966c16">2 · erhöht</b><b style="background:#af4728">3 · gefährlich</b><b style="background:#6a264a">4 · sehr gefährlich</b></div>
+</section></aside></main>
+<footer><span id="note" aria-live="polite"></span><span id="desc">Mausrad zum Zoomen · Ziehen zum Verschieben · L für Legende</span></footer>
+<script>
+const data=__ARCHIV__
+const books=__BOOKS__
+const groups=__OPTIONS__
+const stories=__STORIES__
+const zones=__ZONES__
+const towns=__TOWNS__
+const el=id=>document.getElementById(id)
+const map=el('map'),key=el('key'),down=el('download')
+let group=Object.values(groups)[0][0],index=0,stamp=0,scale=1,cx=785,cy=693,svg,uri,legURI
+function controls(id,labels,on,fn){
+ const bar=el(id);bar.replaceChildren()
+ labels.forEach((s,i)=>{const a=document.createElement('button');a.textContent=s;a.setAttribute('aria-pressed',String(i===on));a.onclick=()=>fn(i);bar.append(a)})
+}
+function position(){
+ if(!svg||!map.clientHeight||!map.clientWidth)return
+ const width=map.clientWidth,height=map.clientHeight
+ const pixels=Math.min(width/1510,height/1110)*scale
+ const w=Math.min(1510,width/pixels),h=Math.min(1110,height/pixels)
+ svg.style.width=w*pixels+'px'
+ svg.style.height=h*pixels+'px'
+ svg.style.left=(width-w*pixels)/2+'px'
+ svg.style.top=(height-h*pixels)/2+'px'
+ svg.style.overflow='hidden'
+ cx=Math.max(30+w/2,Math.min(cx,1540-w/2));cy=Math.max(138+h/2,Math.min(cy,1248-h/2))
+ svg.setAttribute('viewBox',[cx-w/2,cy-h/2,w,h].join(' '))
+ el('ratio').textContent=Math.round(100*scale)+' %'
+}
+function zoom(f,p){
+ const old=scale;scale=Math.max(1,Math.min(6,scale*f))
+ if(p){cx=p.x+(cx-p.x)*old/scale;cy=p.y+(cy-p.y)*old/scale}
+ position()
+}
+function legend(show){key.hidden=!show;el('legend').setAttribute('aria-pressed',String(show))}
+const shelf=el('shelf')
+for(const [realm,places] of Object.entries(groups)){
+ const head=document.createElement('optgroup');head.label=realm
+ for(const n of places)head.append(new Option(n,n))
+ shelf.append(head)
+}
+function move(step){
+ shelf.selectedIndex=(shelf.selectedIndex+step+shelf.options.length)%shelf.options.length
+ group=shelf.value;index=0;show(true)
+}
+shelf.onchange=()=>move(0)
+el('prev').onclick=()=>move(-1)
+el('next').onclick=()=>move(1)
+el('story').onclick=()=>{
+ const panel=el('tale')
+ panel.querySelector('h2').textContent=group
+ panel.querySelector('p').textContent=stories[group][0]
+ panel.querySelector('section').textContent=stories[group][1]
+ panel.showModal()
+}
+async function unpack(key){
+ const compressed=Uint8Array.from(atob(data[key]),c=>c.charCodeAt(0))
+ return new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+}
+const paper=unpack('grain')
+const memos={
+ '3':'In der Halle stand zum ersten Mal mein Name neben den Namen der anderen.',
+ '5':'Hier bot mir meine spätere Gefährtin die trockene Hälfte ihrer Bank an.',
+ 'F':'In Neras Hof gelang mir der erste blaue Saum, der den Wasserstand behält.'
+}
+let startTap,anchors={}
+function clearText(){el('draft').value='';el('dest').value='';for(const mark of Object.values(anchors))mark.classList.remove('sel')}
+function intent(key){
+ clearText()
+ if(!key||!anchors[key])return
+ anchors[key].classList.add('sel')
+ el('dest').value=key
+ const name=el('dest').selectedOptions[0].dataset.name
+ el('draft').value='Ich möchte „'+name+'“ aufsuchen.'
+}
+function remember(id){
+ el('memory').textContent=id?el('dest').querySelector('[value="'+id+'"]').dataset.name+' · '+memos[id]:'Wähle einen Stern für die Erinnerung an diesem Ort.'
+}
+function stars(on){
+ el('mem').setAttribute('aria-pressed',String(on))
+ el('memory').hidden=!on
+ for(const star of map.querySelectorAll('[data-star]'))star.setAttribute('display',on?'inline':'none')
+ if(on)remember()
+}
+el('mem').onclick=()=>stars(el('mem').getAttribute('aria-pressed')!=='true')
+el('dest').onchange=()=>intent(el('dest').value)
+el('cancel').onclick=clearText
+function trial(id){
+ anchors={};startTap=null
+ el('travel').hidden=!['heimkehr','feldbuch'].includes(id)
+ el('mem').hidden=id!=='heimkehr'
+ const select=el('dest')
+ select.replaceChildren(new Option('Bekanntes Ziel wählen …',''))
+ clearText();stars(false)
+ if(el('travel').hidden)return
+ const nums=/^(?:[1-9]|1[0-6]|[A-F])$/
+ const layers=[...svg.children].filter(e=>e.localName==='g')
+ const legend=layers.at(-2)
+ const targets=layers.find(l=>[...l.querySelectorAll('text')].some(t=>nums.test(t.textContent)))
+ for(const node of targets.querySelectorAll('text')){
+   const num=node.textContent
+   if(nums.test(num))anchors[num]=node.parentElement
+ }
+ for(const node of legend.querySelectorAll('text')){
+   const num=node.textContent,mark=anchors[num]
+   if(!mark||!nums.test(num))continue
+   const name=node.parentElement.nextElementSibling.textContent
+   const opt=new Option(num+' · '+name,num)
+   opt.dataset.name=name;select.append(opt)
+   mark.dataset.target=num
+   if(id!=='heimkehr'||!memos[num])continue
+   const star=document.createElementNS(svg.namespaceURI,'g')
+   star.dataset.star=num
+   star.setAttribute('tabindex','0')
+   star.setAttribute('role','button')
+   star.setAttribute('aria-label','Erinnerung · '+name)
+   star.onkeydown=e=>{
+     if(e.key==='Enter'||e.key===' '){e.preventDefault();remember(num)}
+   }
+   star.setAttribute('transform',mark.getAttribute('transform')+' translate(26 -30)')
+   star.setAttribute('display','none')
+   star.innerHTML='<circle r="18" fill="#162435" stroke="#fff1b7" stroke-width="2"/><path d="M0 -15L4 -5 14 -5 6 2 9 13 0 7 -9 13 -6 2 -14 -5 -4 -5Z" fill="#ffce53"/>'
+   mark.parentElement.append(star)
+ }
+}
+map.addEventListener('pointerdown',e=>{
+ const dot=e.target.closest('[data-target],[data-star],[data-zone]')
+ startTap=dot&&e.isPrimary?{x:e.clientX,y:e.clientY,dot}:null
+})
+map.addEventListener('pointermove',e=>{if(startTap&&Math.hypot(e.clientX-startTap.x,e.clientY-startTap.y)>6)startTap=null})
+map.addEventListener('pointerup',e=>{
+ if(startTap&&e.isPrimary){
+   const {star,target,zone}=startTap.dot.dataset
+   if(zone){legend(true);selectZone(zone)}
+   else if(star)remember(star)
+   else intent(target)
+ }
+ startTap=null
+})
+// CUSTOM
+async function show(reset){
+ const token=++stamp,book=books[group],[id,label,note]=book[index]
+ el('story').hidden=!stories[group]
+ el('ledger').hidden=el('plan').hidden=true
+ el('terrain').hidden=key.firstElementChild.hidden=true
+ map.replaceChildren()
+ el('travel').hidden=true
+ el('note').textContent='Blatt wird aufgelegt …'
+ controls('pages',book.map(a=>a[1]),index,i=>{index=i;show(false)})
+ map.classList.add('loading')
+ const korn=await paper
+ const content=(await unpack(id)).replace('__KORN__',()=>korn)
+ if(token!==stamp)return
+ for(const x of [uri,legURI])if(x)URL.revokeObjectURL(x)
+ const url=s=>URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}))
+ down.href=uri=url(content);down.download=id+'.svg'
+ key.firstElementChild.src=legURI=url(content.replace('width="3232" height="2112" viewBox="0 0 2020 1320"','width="900" height="2570" viewBox="1546 18 450 1285"'))
+ const node=new DOMParser().parseFromString(content,'image/svg+xml').documentElement
+ svg=document.importNode(node,true)
+ map.replaceChildren(svg)
+ trial(id)
+ prepare(id,reset)
+ key.scrollTop=0
+ map.classList.remove('loading')
+ el('note').textContent=note
+ if(reset){scale=1;cx=785;cy=693}
+ position()
+}
+function point(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())}
+map.onwheel=e=>{e.preventDefault();if(svg)zoom(Math.exp(-e.deltaY*.0018),point(e))}
+const pointers=new Map()
+map.onpointerdown=e=>{map.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e)}
+map.onpointerup=map.onpointercancel=map.onlostpointercapture=e=>pointers.delete(e.pointerId)
+map.onpointermove=e=>{
+ const prev=pointers.get(e.pointerId)
+ if(!prev||!svg)return
+ if(pointers.size===1){const a=point(prev),b=point(e);cx+=a.x-b.x;cy+=a.y-b.y;position()}
+ if(pointers.size===2){
+  const q=Array.from(pointers.values()).find(o=>o.pointerId!==e.pointerId)
+  const dist=p=>Math.max(3,Math.hypot(q.clientX-p.clientX,q.clientY-p.clientY))
+  zoom(dist(e)/dist(prev),point(q))
+ }
+ pointers.set(e.pointerId,e)
+}
+el('less').onclick=()=>zoom(.75)
+el('more').onclick=()=>zoom(4/3)
+el('ratio').onclick=()=>zoom(.1)
+el('legend').onclick=()=>legend(key.hidden)
+document.onkeydown=e=>{
+ if(e.target.matches("input,textarea,select")||el("tale").open||el("directory").open||e.ctrlKey||e.altKey||e.metaKey)return
+ if(e.key.toLowerCase()==='l')legend(key.hidden)
+ if(e.key==='Escape')zoom(.1)
+ if(e.key==='+'||e.key==='-')zoom(e.key==='+'?1.33:.75)
+ if(['ArrowRight','ArrowLeft'].includes(e.key)){const n=books[group].length;index=(index+n+(e.key==='ArrowRight'?1:-1))%n;show(false)}
+}
+new ResizeObserver(position).observe(map)
+legend(innerWidth>850)
+show(true).catch(()=>{el('note').textContent='Bitte mit einem aktuellen Browser öffnen oder die PNG-Galerie verwenden.'})
+</script>
+</html>

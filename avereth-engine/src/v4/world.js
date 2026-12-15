@@ -219,6 +219,8 @@ export function roleReading(text) {
     return 'occupation';
 }
 
+import {matchAddress, fixedAddress, parentOf} from './geography.js';
+
 // ------------------------------------------------------------------------------------------------ places
 /** Resolve a place ref; {new: {name, kind, parent}} creates it (the same name under the same parent is the same place). */
 function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false } = {}) {
@@ -239,8 +241,28 @@ function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false } =
         if (known.ambiguous) return { error: `more than one known place "${String(n.name).slice(0, 60)}": ${known.ambiguous.join(', ')}; name it by its id` };
     }
     let pid = parent.id;
+    const address = c && !dungeonOf(s,pid) && matchAddress(s,n,pid);
+    if (address) {
+        const ids = Object.values(s.places).filter(p => fixedAddress(s,p.id) === address);
+        if (ids.length === 1) return {id:ids[0].id};
+        if (ids.length) return {error:'ambiguous address, use the known id'};
+        n = {...n,kind:address.kind,name:address.name};
+        if (parentOf(address,'settlement') && address.kind!=='settlement') pid=settlementOf(s,pid);
+        else {
+            // New saves and old saves can both name either independent margin directly.
+            const realm=parentOf(address,'realm');
+            if (!s.places[realm.detail] && realm.detail.startsWith('margin.'))
+                emit({t:'place.created',d:{place:{id:realm.detail,name:realm.name,kind:'realm',parent:null,realm:realm.detail,tags:[],by:'content'}}});
+            const area=Object.values(s.places).find(p=>p.atlas===address.up && !['unknown','false'].includes(p.known));
+            pid=area?.id || realm.detail;
+            if (!s.places[pid]) return {error:'unknown realm'};
+        }
+    } else if (c && ['region','district','settlement','realm'].includes(n.kind)) {
+        const existing=placeIdentity(s,ref,null,{c,reported});
+        return existing ? {id:existing} : {error:'use an established address or a local site'};
+    }
     // .286 (OPT G1, place_refs.js localKind): open country hung in a place of a settlement is an open site there
-    const kind0 = localKind(s, n.kind, pid, c);
+    const kind0 = address ? address.kind : localKind(s, n.kind, pid, c);
     if (kind0 !== n.kind) n = { ...n, kind: kind0 };
     // Arch-Paket 2 (§13.3.3): a room, cellar or chamber outside a Dungeon is the place that holds it, told by the story
     if (narratedInside(s, n.kind, pid, c)) return { id: placeHolder(s, pid) };
@@ -251,7 +273,7 @@ function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false } =
     // the town lies in the realm or region, not in the site). Prototype C (4.3.0-c.6): the wild has insides too, a den,
     // a cave, a chamber (live 04.10.2026 16:35: "Boar den chamber" refused in the Root-Hollow)
     // (4.3.0-c.6.6) and a site out in the open (a waystation on the road, a ford) lies in the realm itself
-    pid = placeParent(s, n.kind, pid, c, !inDungeon);
+    if (!address) pid = placeParent(s, n.kind, pid, c, !inDungeon);
     if (!pid) return { error: `a ${n.kind} cannot lie in ${placeName(s, parent.id)}` };
     // Patch 7: a room of a dungeon lies in the dungeon, not in the room he stood in when the story named it, and is
     // known there by its name (and level): the same name in another dungeon is another room; two rooms of that name
@@ -270,7 +292,9 @@ function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false } =
     let id = `${pid.startsWith('loc.') ? pid : 'loc'}.${slug(n.name) || 'place'}`;
     for (let k = 2; s.places[id]; k++) id = `${pid.startsWith('loc.') ? pid : 'loc'}.${slug(n.name)}_${k}`;
     const p = s.places[pid];
-    emit({ t: 'place.created', d: { place: { id, name: String(n.name).slice(0, 80), kind: n.kind, parent: pid, realm: p?.realm ?? null, tags: [], by: 'reply', created: { turn: s.turn, minute: s.clock.minute }, ...(reported ? { known: 'reported', reports: [] } : {}), ...(dun && Number.isInteger(n.level) ? { level: n.level } : {}) } } });
+    emit({ t: 'place.created', d: { place: { id, name: String(n.name).slice(0, 80), kind: n.kind, parent: pid, realm: p?.realm ?? null, tags: [], by: 'reply',
+        ...(address ? {atlas:address.id,...(address.kind==='settlement' ? {sub:address.type} : {})} : {}),
+        created: { turn: s.turn, minute: s.clock.minute }, ...(reported ? { known: 'reported', reports: [] } : {}), ...(dun && Number.isInteger(n.level) ? { level: n.level } : {}) } } });
     return { id };
 }
 

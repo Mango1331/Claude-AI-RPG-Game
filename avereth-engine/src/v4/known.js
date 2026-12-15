@@ -34,7 +34,7 @@ export function reportPlace(s, d, emit, { by = null, place }) {
     if (r.error) return r;
     const p = s.places[r.id];
     if (!p || p.kind === 'realm') return { error: 'a realm is no reported place' };
-    const report = { by, how: d.how || 'told', where: d.where ? String(d.where).slice(0, 160) : null, turn: s.turn, minute: s.clock.minute };
+    const report = { by, ...(d.danger ? {danger:d.danger} : {}), how: d.how || 'told', where: d.where ? String(d.where).slice(0, 160) : null, turn: s.turn, minute: s.clock.minute };
     if (d.false === true) {
         if (p.known === KNOWN.reported) emit({ t: 'place.updated', d: { id: r.id, set: { known: KNOWN.false }, report: { ...report, how: 'disproved' } } });
         return { id: r.id };
@@ -97,6 +97,7 @@ export function visitEvents(s, id) {
     // Arch-Paket 2 (§13.3.4): arriving in a settlement, he knows its Umland, the country around it
     const u = umlandOf(s, settlementOf(s, id));
     const up = [...reportedUp(s, id), ...(u && s.places[u].known === KNOWN.unknown ? [u] : [])];
+    if (s.places[id]?.atlas && !s.places[id].known) up.push(id);
     return up.map((p) => ({ t: 'place.updated', d: { id: p, set: { known: KNOWN.visited, visited: { turn: s.turn, minute: s.clock.minute } } } }));
 }
 

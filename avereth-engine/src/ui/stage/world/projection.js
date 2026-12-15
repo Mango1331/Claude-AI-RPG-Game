@@ -57,6 +57,8 @@ function escort(where, origin, resolve, index, seen) {
         text:index.db[start].n + ' → ' + index.db[end].n + ' · ' + road.name};
 }
 
+import {knownRisk} from '../../../v4/geography.js';
+
 export function projectAtlas(state, content, index) {
     const active = activeAtlasQuests(state, content);
     const {entries, here} = atlasModel(state, content, active);
@@ -96,6 +98,8 @@ export function projectAtlas(state, content, index) {
         if (!p || links.has(p.id)) return links.get(p?.id);
         if (resolving.has(p.id)) return;
         resolving.add(p.id);
+        const address=state.places[p.id]?.atlas;
+        if (address && index.db[address]) return bind(p,address);
         const region = landOf(p);
         const room = p.room?.vault;
         if (room && room !== p.id) return bind(p, locate(entries.get(room)));
@@ -127,6 +131,11 @@ export function projectAtlas(state, content, index) {
         // Public terrain of a visited country and street plans of visited towns.
         // Individually named addresses and discoveries require actual knowledge.
         if (seen.has(o.id) || areas.includes(o.t) || (o.t === 'ward' && visited.has(o.up))) attach(o);
+    }
+    for (const [id,address] of links) {
+        if (db[address]?.t !== 'wild') continue;
+        const risk=knownRisk(state.places[id],here===id);
+        if (risk) db[address]={...index.db[address],sub:`Gefahr ${risk} · ${index.db[address].sub}`};
     }
     let serial = 0;
     const loose = new Set();

@@ -1,0 +1,79 @@
+import {normText} from '../util.js';
+import {atlasPlaces,atlasChildren,surroundings,parentOf,riskWords} from './geography.js';
+import {habitatOf,populationsOf} from './population.js';
+
+function land(row) {
+    const town=parentOf(row,'settlement');
+    const wild=town ? atlasPlaces.get(town.detail) : parentOf(row,'wilderness');
+    return {town,wild,scene:parentOf(wild || row,'region')};
+}
+const services=[
+    [/\b(smith|forge|blacksmith|schmied\w*)\b/,'forge'],
+    [/\b(inn|lodging|tavern|taverne|gasthaus|unterkunft)\b/,'inn'],
+    [/\b(guild|gilde)\b/,'guild'],[/\b(market|markt)\b/,'market'],
+    [/\b(temple|chapel|tempel)\b/,'chapel']
+];
+const children = id=>atlasChildren.get(id)||[];
+function suggestion(s,row,text) {
+    const {town,wild,scene}=land(row);
+    const realm=parentOf(row,'realm');
+    const service=services.find(([re])=>re.test(text))?.[1];
+    let candidates=[];
+    if (service && town) {
+        const streets=children(town.id);
+        candidates=streets.concat(streets.flatMap(r=>children(r.id))).filter(r=>r.type==='service' && r.detail===service);
+        if (Object.values(s.places).some(p=>p.parent && parentOf(surroundings(s,p.parent),'settlement')===town
+            && (p.tags?.includes('guild_hall') && service==='guild' || services.some(([re,k])=>k===service && re.test(normText(p.name)))))) return;
+    } else if (/\b(village|town|city|dorf|stadt|settlement)\b/.test(text)) {
+        candidates=children(realm.id).filter(r=>r.kind==='settlement' && r!==town);
+        candidates.sort((a,b)=>Number(land(b).scene===scene)-Number(land(a).scene===scene));
+    } else if (/\b(dungeon|ruin\w*|cave|höhle)\b/.test(text) && scene) {
+        candidates=children(scene.id).flatMap(r=>children(r.id)).filter(r=>['D','R'].includes(r.type));
+        candidates.sort((a,b)=>Number(b.up===wild?.id)-Number(a.up===wild?.id));
+    } else if (/\b(hunt\w*|forest|woods|wilds|wilderness|umland|jagd|wald|wildnis|countryside|explore)\b/.test(text)) {
+        candidates=scene ? children(scene.id).filter(r=>r.type==='wild' && r!==row) : children(realm.id).filter(r=>r.type==='scene');
+        if (town) candidates.sort((a,b)=>Number(b===wild)-Number(a===wild));
+    }
+    const exact = r=>text.includes(normText(r.name));
+    const named=children(realm.id).find(r=>exact(r) && r!==row);
+    let hint=candidates.find(exact) || named || candidates[0];
+    if (!hint && text.length>3) {
+        const nearby=[town,scene,wild,row].filter(Boolean).flatMap(r=>children(r.id));
+        hint=nearby.concat(nearby.filter(r=>r.type==='ward').flatMap(r=>children(r.id))).find(r=>r!==row && exact(r));
+    }
+    if (hint && !Object.values(s.places).some(p=>p.atlas===hint.id || normText(p.name)===normText(hint.name)))
+        return `Possible lead only if sourced or discovered: ${hint.name} (${hint.type==='D'?'Dungeon':hint.kind}, ${atlasPlaces.get(hint.up)?.name}) ${hint.description || ''}`;
+}
+export function localBrief(s,goals,input) {
+    const lines=[],seen=new Set();
+    for (const id of [s.scene.at,...goals]) {
+        const row=surroundings(s,id);
+        if (!row || seen.has(row.id)) continue;
+        seen.add(row.id);
+        const {town,wild,scene}=land(row);
+        const here=id===s.scene.at;
+        const showWild=here && !town && wild;
+        const parts=[...new Set([scene?.name,town?.name,row.name,row.description,showWild?row.animals:null,
+            showWild?`local risk ${riskWords[wild.risk]}`:null].filter(Boolean))];
+        if (parts.length>1) lines.push((here?'Here':'Authorized destination')+' · '+parts.join(' / '));
+        if (here) {
+            const lead=suggestion(s,row,normText(input));
+            if (lead) lines.push(lead);
+        }
+        if (!here) break;
+    }
+    return lines.length ? 'LOCAL SETTING (private guidance, no presence, personal knowledge, access or journey implied). '+lines.join('\n') : '';
+}
+// Prioritize named quarry inside each habitat, then interleave. A very full
+// hunting ground must not crowd the destination or another active hunt out.
+export function localPops(s,goals,input) {
+    const hunts=Object.values(s.quests).filter(q=>q.status==='active' && q.hunt?.area).map(q=>q.hunt);
+    const areas=new Set([habitatOf(s,s.scene.at),...goals.map(id=>habitatOf(s,id)),...hunts.map(h=>h.area)]);
+    const text=normText(input);
+    const score=p=>text.includes(normText(p.species)) ? 3 : hunts.some(h=>h.area===p.area && h.species===p.species) ? 2 :
+        text.includes(normText(p.species).split(' ').at(-1)) ? 1 : 0;
+    const groups=[...areas].filter(Boolean).map(id=>populationsOf(s,id).sort((a,b)=>score(b)-score(a)));
+    const chosen=[];
+    for (let i=0;i<6 && chosen.length<6;i++) for (const rows of groups) if (rows[i] && chosen.length<6) chosen.push(rows[i]);
+    return chosen;
+}

@@ -636,7 +636,7 @@ function internalLine(type, x, { placeOf, objectOf, knownPlace }) {
             const place = typeof x.ref === 'string' && knownPlace(x.ref) ? x.ref
                 : { new: { name: String(x.name || x.ref).trim(), kind: x.kind || 'site', parent: x.parent != null ? placeOf(x.parent) : null } };
             const here = x.known === 'here';
-            const out = [{ type: 'place.reported', place, by: x.by, how: here ? 'seen' : x.how || 'told', where: x.where, false: x.false, alaric_here: here && x.alaric_here === true }];
+            const out = [{ type: 'place.reported', place, by: x.by, how: here ? 'seen' : x.how || 'told', where: x.where, ...(x.danger ? {danger:x.danger} : {}), false: x.false, alaric_here: here && x.alaric_here === true }];
             // a Guild hall is a place with its function (§13.7.2: no guild.branch line any more)
             if (x.function === 'guild_hall') out.push({ type: 'guild.branch', place });
             return out;

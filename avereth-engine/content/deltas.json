@@ -441,12 +441,16 @@
           "type": "string",
           "nullable": true
         },
+        "danger": {
+          "enum": ["low", "guarded", "dangerous", "severe"],
+          "nullable": true
+        },
         "false": {
           "type": "boolean",
           "nullable": true
         }
       },
-      "summary": "a lasting place (kind: settlement for a town or village, site for a building, inn, shop or Guild hall, interior for a room, wilderness for open land; a new one without kind is a site): known \"here\" (in the scene) with alaric_here true when he goes into it, or \"told\" (someone tells of it, a map or rumour; by, how, where in their words; false true when the reply shows such a report wrong). parent: where it lies (a place id or a place line's ref; omitted: inside where he is now). function guild_hall for an operating Guild branch. A known place by its id as ref."
+      "summary": "a lasting place (kind: settlement for a town or village, site for a building, inn, shop or Guild hall, interior for a room, wilderness for open land; a new one without kind is a site): known \"here\" (in the scene) with alaric_here true when he goes into it, or \"told\" (someone tells of it, a map or rumour; by, how, where in their words; false true when the reply shows such a report wrong). parent: where it lies (a place id or a place line's ref; omitted: inside where he is now). function guild_hall for an operating Guild branch. A known place by its id as ref. Copy the established name of a country, region, town or district exactly. Use site for creative local additions. danger only for a stated overall assessment of this particular wilderness by a named source or written survey (low, guarded, dangerous, severe). Omit for a location alone, one creature, guesses or hearsay."
     },
     {
       "type": "dungeon",

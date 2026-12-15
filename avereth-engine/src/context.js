@@ -36,7 +36,7 @@ import { arrivalFloor } from './v4/arrival.js';
 import { endBridge } from './v4/turn_end.js';
 import { contextLines as livingLines, thresholdSlot, encounterRoster, guardianAccessLines, floorAt as livingFloorAt } from './v4/living.js';
 import { settlementOf, realmOf, hallOf, listedToday, lineage, placeName, approachingHere, boardKey, today } from './v4/domain.js';
-import { habitatOf, populationsOf } from './v4/population.js';
+import {localBrief,localPops} from './v4/local_context.js';
 import { estimateTokens, formatClock, itemLabel, joinList, normText, tokenize } from './util.js';
 import { deskStaff, objectiveText, proofText as guildProofText, defeatTally, tallyText, readyText, proofMemory, contractShortLine, contractSceneLines, CONTRACT_V2_RULES, questNotes, huntTermsText } from './v4/guild.js';
 import { isV2 } from './v4/contract_terms.js';
@@ -1262,10 +1262,11 @@ export function buildContext(state, content, opts = {}) {
             add('world_area', Object.values(content.monsters.outdoor).map(profile => profile.danger).join(' '), 0);
         // Arch-Paket 3 (§13.4.5): the populations of the areas that matter now – where he is, where this turn's ways go, and
         // the areas of his active hunts
-        const areas = new Set([habitatOf(state, state.scene.at), ...(opts.outcome?.auth?.gos || []).map(g => habitatOf(state, g.to)),
-            ...Object.values(state.quests).filter(q => q.status === 'active' && q.hunt?.area).map(q => q.hunt.area)].filter(Boolean));
-        const populations = [...areas].flatMap(id => populationsOf(state, id)).slice(0, 6);
-        if (populations.length) add('world_populations', `ESTABLISHED WORLD POPULATIONS — fixed independently of Alaric; do not rescale, rename or replace them to make a contract easy. New individuals there use this supported kind, not unrelated weak wildlife. No mandatory attack or automatic spawn.\n${populations.map(p => `${state.places[p.area].name}: ${p.species}, body-plan ${p.anchor}, individual levels ${p.levels.join('-')}; count and risk follow the actual encounter/contract, not his level.`).join('\n')}`, 0);
+        const goals=(opts.outcome?.auth?.gos || []).filter(g=>!g.after && !g.guide && state.places[g.to] && !['unknown','false'].includes(state.places[g.to].known)).map(g=>g.to);
+        const brief=state.mode!=='creation' && !opts.systemQuery && localBrief(state,goals,input);
+        if (brief) add('world_area',brief,0);
+        const populations = localPops(state,goals,input);
+        if (populations.length) add('world_populations', `ESTABLISHED WORLD POPULATIONS — fixed independently of Alaric; do not rescale, rename or replace them to make a contract easy. New individuals there use this supported kind, not unrelated weak wildlife. No mandatory attack or automatic spawn.\n${populations.map(p => `${state.places[p.area].name}: ${p.species}, body-plan ${p.anchor}, individual levels ${p.levels.join('-')}${p.regional ? `, typically ${p.group.join('-')}, ${p.sign}.` : '; count and risk follow the actual encounter/contract, not his level.'}`).join('\n')}`, 0);
     }
 
     // K3 (pilot 01 B2, .176): the equipment rules (priority 0) come where equipment is traded THIS turn: a present

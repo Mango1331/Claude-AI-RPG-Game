@@ -328,7 +328,7 @@ export function pulseSought(ctx, entry) {
 export function goSought(s, go, c) {
     const out = [];
     const add = (key) => { if (key && !out.some((x) => x.population === key)) out.push({ population: key }); };
-    const named = (id) => isArea(s, id) && !s.places[id].umland_of ? populationsOf(s, id) : [];
+    const named = (id) => isArea(s, id) && !s.places[id].umland_of ? populationsOf(s, id).filter(p=>!p.regional) : [];
     // a step within the area he is in (c.within, nothing booked) seeks its land's populations
     if (c.within) for (const p of named(c.within)) add(p.key);
     const to = typeof c.to === 'string' ? c.to : null;
@@ -499,7 +499,7 @@ function frameOf(s, content, exposure) {
 }
 
 /** The coarse kind of an open window: frame x day part weights, repetition, world evidence for danger. */
-function kindOf(s, content, frame, phase, exposure, recent, dz = null) {
+export function kindOf(s, content, frame, phase, exposure, recent, dz = null) {
     const R = content.rules.pulse;
     const i = PHASES.indexOf(phase);
     const w = Object.fromEntries(Object.entries(R.kinds[frame] || {}).map(([k, v]) => [k, v[i] ?? v[0]]));
@@ -511,7 +511,8 @@ function kindOf(s, content, frame, phase, exposure, recent, dz = null) {
         if (!dz.companies.length) delete w.meeting;
     } else if (w.danger) {
         const line = lineage(s, s.scene.at);
-        const backed = populationsOf(s, habitatOf(s, s.scene.at)).length > 0 || line.some((id) => Array.isArray(s.places[id]?.encounter_levels));
+        // Only campaign bookings carry the historical danger bonus. The atlas changes species only.
+        const backed = populationsOf(s, habitatOf(s, s.scene.at)).some(p=>!p.regional) || line.some((id) => Array.isArray(s.places[id]?.encounter_levels));
         if (!backed) w.danger = Math.floor(w.danger / 2);
     }
     const last = recent.at(-1)?.kind;

@@ -1,0 +1,122 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {loadProductContent} from '../helpers.js';
+import {campaign} from './patch8_lib.js';
+import {parseExtraction,worldVocab} from '../../src/v4/extract.js';
+import {applyWorld} from '../../src/v4/world.js';
+import {atlasPlaces,knownRisk,matchAddress} from '../../src/v4/geography.js';
+import {regionalProfiles} from '../../src/v4/habitats.js';
+import {localPops} from '../../src/v4/local_context.js';
+import {populationsOf,populationsAround} from '../../src/v4/population.js';
+import {kindOf} from '../../src/v4/pulse.js';
+import {huntGroupSize} from '../../src/v4/quarry.js';
+import {indexSheets,projectAtlas} from '../../src/ui/stage/world/projection.js';
+import {turnContext} from '../../src/engine.js';
+import {applyEvent} from '../../src/state.js';
+import {visitEvents} from '../../src/v4/known.js';
+
+const c=await loadProductContent();
+const g=await campaign(c,{greeting:'SYSTEM INITIALIZATION COMPLETE\n`Location: Public roadside verge outside Ashbridge, Duskreach`'});
+const base=structuredClone(g.state());
+base.last={outcome:{auth:{c:true},c:true}};
+const read=k=>JSON.parse(readFileSync(new URL('../../src/ui/stage/world/plates/'+k+'.json',import.meta.url)));
+const world=read('world'), stock=indexSheets(world,world.filter(o=>o.realm).map(o=>read(o.id)));
+function apply(s,...rows) {
+    const ids={places:Object.keys(s.places),quests:Object.keys(s.quests),objects:Object.keys(s.objects)};
+    const p=parseExtraction(rows.map(r=>JSON.stringify(r)).join('\n'),worldVocab(c.deltaVocab,s),ids,{}, {state:s});
+    assert.deepEqual(p.rejected,[]);
+    return applyWorld(structuredClone(s),c,p.value,{msg:50});
+}
+function report(s,name,kind='site',extra={}) {
+    const r=apply(s,{type:'place',name,kind,known:'told',how:'map',...extra});
+    assert.deepEqual(r.rejected,[]);
+    const p=Object.values(r.state.places).find(p=>p.name===name);
+    assert.ok(p,name);
+    return [r.state,p];
+}
+test('World | plate identity, scope, supported families and approved windows',()=>{
+    assert.equal(atlasPlaces.size,stock.all.length-1);
+    let lands=0, wilds=0;
+    for(const row of atlasPlaces.values()) {
+        const pin=stock.db[row.id];
+        assert.deepEqual([row.name,row.type,row.up],[pin.n,pin.t,pin.up]);
+        if(row.type==='scene') lands++;
+        else if(row.type==='wild') wilds++;
+        else continue;
+        const profiles=regionalProfiles(row.id);
+        assert.ok(profiles.length>0);
+        for (const p of profiles) {
+            assert.ok(c.anchors.has(p.anchor));
+            assert.ok(['F','E'].some(r=>c.monsters.outdoor[r].windows.some(w=>String(w)===String(p.levels))));
+            assert.ok(p.sign && p.group[1]>=1);
+        }
+    }
+    assert.deepEqual([lands,wilds],[98,392]);
+    assert.ok(!matchAddress(base,{kind:'site',name:'Copper Kettle'},'realm.duskreach'));
+});
+test('World | real line contract, local places, fixed margins and no invented town, merchant or visit',()=>{
+    const [s,inn]=report(base,'Copper Kettle');
+    assert.equal(inn.atlas,'town.stadt_bild.at5');
+    assert.equal(inn.known,'reported');
+    assert.deepEqual(s.entities,base.entities);
+    const [s2,other]=report(s,'Gilda’s pantry');
+    assert.ok(!other.atlas);
+    assert.equal(report(s2,'Copper Kettle')[1].id,inn.id);
+    const [s3,t]=report(s2,'Tine','settlement');
+    assert.equal(t.realm,'margin.north');
+    assert.equal(s3.places[t.parent].name,'Rimewall Wilds');
+    assert.ok(!Object.values(apply(s3,{type:'place',name:'New Realm Town',kind:'settlement',known:'told'}).state.places).some(p=>p.name==='New Realm Town'));
+});
+test('World | terrain is public, risk is not. Projecting another revision never pollutes the shared plates',()=>{
+    const draw=s=>projectAtlas(s,c,stock).db['dusk-02d']?.sub;
+    const [s,p]=report(base,'Wolf Steam','wilderness');
+    assert.equal(p.atlas,'dusk-02d');
+    assert.deepEqual(populationsAround(s,p.id),[]);
+    assert.equal(knownRisk(p),null);
+    const before=draw(s);
+    assert.ok(before);
+    for(const [how,danger,known] of [['map','severe',true],['written','severe',true],['rumor','severe',false],['map','low',false],['told','severe',false]]) {
+        const [seen]=report(base,'Wolf Steam','wilderness',{how,danger});
+        assert.equal(draw(seen).includes('Gefahr sehr hoch'),known);
+        assert.equal(draw(s),before);
+    }
+    for (const e of visitEvents(s,p.id)) applyEvent(s,e);
+    assert.match(draw(s),/Gefahr sehr hoch/);
+    assert.doesNotMatch(draw(s),/sentinel|wolf/i);
+});
+test('World | E2 paired draws and E3 groups ignore level, preserve a lone animal and a booked window',()=>{
+    const [s,p]=report(base,'Wolf Steam','wilderness');
+    s.scene.at=p.id;
+    const wolf=populationsOf(s,p.id).find(x=>x.anchor==='wolf');
+    const control=structuredClone(s), booked=structuredClone(s);
+    delete control.places[p.id].atlas;
+    booked.places[p.id].populations=[{species:wolf.species,anchor:'wolf',levels:[1,3]}];
+    assert.deepEqual(populationsOf(booked,p.id).find(x=>x.anchor==='wolf').levels,[1,3]);
+    const sizes=new Set();
+    let extra=0;
+    for(let i=0;i<2000;i++){
+        const draw=x=>{x.turn=i;return kindOf(x,c,'travel','day',{},[]);};
+        const a=draw(s);
+        assert.equal(a,draw(control));
+        extra+=Number(draw(booked)==='danger')-Number(a==='danger');
+        const size=huntGroupSize(s,c,wolf,String(i));
+        sizes.add(size);
+        assert.equal(size,huntGroupSize({...s,pc:{level:80}},c,wolf,String(i)));
+        assert.equal(huntGroupSize(s,c,{anchor:'bear'},String(i)),1);
+    }
+    assert.ok(extra>0 && sizes.has(9) && sizes.has(1));
+});
+test('World | named quarry and destination survive a crowded area, no unknown destination or extra context dump',()=>{
+    const [s,p]=report(base,'Wolf Steam','wilderness');
+    const [x,t]=report(s,'Scarp Steps','wilderness');
+    x.scene.at=p.id;
+    x.places[p.id].populations=Array.from({length:10},(_,i)=>({species:'mouse '+i,anchor:'rat',levels:[1,1]}));
+    const input='I track the cleft wolf';
+    assert.equal(localPops(x,[t.id],input)[0].species,'cleft wolf');
+    const context=()=>turnContext(x,c,{input,lore:false,contextPlan:true,flexBudget:2400,outcome:{auth:{c:true,gos:[{to:t.id}]}},situations:[]}).text;
+    assert.match(context(),/cleft wolf/);
+    assert.match(context(),/scree adder/);
+    x.places[t.id].known='unknown';
+    assert.doesNotMatch(context(),/scree adder|crystal beetle/);
+});

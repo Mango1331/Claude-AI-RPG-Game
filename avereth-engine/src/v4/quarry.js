@@ -106,7 +106,7 @@ const share = (s, key) => parseInt(hash32(`${s.rng?.seed}|${key}`), 16) / 0x1000
  * the contract's remaining number, never his level.
  */
 export function huntGroupSize(s, content, q, key) {
-    const [lo, hi] = content.monsters?.hunt_groups?.[q.anchor] || [1, 1];
+    const [lo, hi] = q.group || content.monsters?.hunt_groups?.[q.anchor] || [1, 1];
     if (!(hi > lo)) return Math.max(1, lo || 1);
     const r = share(s, `${key}|group`);
     return Math.min(hi, lo + Math.floor(r * r * (hi - lo + 1)));
@@ -142,7 +142,7 @@ export function findIndividual(s, content, q, dice, emit) {
     }
     const first = `mon.${slug(pop.species)}.hunt.${s.turn}`;
     if (s.entities[first]) return null;
-    const size = huntGroupSize(s, content, q, `${q.population}|${s.turn}`);
+    const size = huntGroupSize(s, content, {...q,group:pop.group}, `${q.population}|${s.turn}`);
     const v = content.monsters?.variation || {};
     const pct = (q.stronger ? v.sought_pct : v.hunt_pct) ?? 0;
     const ids = Array.from({ length: size }, (_, k) => (k ? `${first}_${k + 1}` : first)).filter((id) => !s.entities[id]);

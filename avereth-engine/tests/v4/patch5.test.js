@@ -192,11 +192,11 @@ test('patch 5 (4, B): "follow the northern road until I find a village" invents 
     assert.match(o.actions.join('\n'), /CONTINUES — on his way to find a village, his own goal "find a village".*He set off saying "I follow the northern road until I find a village": that is still his way/);
     assert.equal(o.auth.go.intent, seek.id);
     assert.equal(o.auth.timeCap, content.rules.time.unknown_place_cap_min);
-    await g.reply('By evening the road brings him to Harrowby, a hamlet of six cottages.', { expected: { 1: { arrived: true, at: { new: { name: 'Harrowby', kind: 'settlement', parent: 'realm.duskreach' } }, with: null } }, deltas: [] });
+    await g.reply('By evening the road brings him to Pinefold, a hamlet of six cottages.', { expected: { 1: { arrived: true, at: { new: { name: 'Pinefold', kind: 'settlement', parent: 'realm.duskreach' } }, with: null } }, deltas: [] });
     s = g.state();
-    const harrowby = Object.values(s.places).find((p) => p.name === 'Harrowby');
-    assert.equal(s.scene.at, harrowby.id);
-    assert.deepEqual([s.intents[seek.id].status, s.intents[seek.id].place], ['done', harrowby.id]);
+    const pinefold = Object.values(s.places).find((p) => p.name === 'Pinefold');
+    assert.equal(s.scene.at, pinefold.id);
+    assert.deepEqual([s.intents[seek.id].status, s.intents[seek.id].place], ['done', pinefold.id]);
 });
 
 test('patch 5 (5, C): a route is how he travels, never a destination; "I continue" keeps his way', async () => {
@@ -548,7 +548,7 @@ test('patch 5 (21, 22): an escort goes the whole way: Brother Aldric is with him
         assert.ok(s.scene.present.includes('npc.aldric'));
         await say(g, '*we go on to Thornwick*', { type: 'journey.continue', quote: 'we go on to Thornwick' });
         const to = Object.values(s.places).find((p) => /thornwick/i.test(p.name) && p.kind !== 'interior');
-        const arrival = await g.reply('By evening they reach Thornwick.', { expected: {}, deltas: [{ seq: 1, type: 'arrive', at: to ? to.id : { new: { name: 'Thornwick', kind: 'settlement', parent: 'realm.duskreach' } }, forced_by: null, with: null }] });
+        const arrival = await g.reply('By evening they reach Thornwick.', { expected: {}, deltas: [{ seq: 1, type: 'arrive', at: to ? to.id : { new: { name: 'Thornwick', kind: 'site', parent: 'realm.duskreach' } }, forced_by: null, with: null }] });
         s = g.state();
         assert.match(s.places[s.scene.at].name, /Thornwick/, JSON.stringify(arrival.record.extraction));
         assert.ok(s.scene.present.includes('npc.aldric'), 'he arrives with him');
@@ -584,7 +584,7 @@ test('patch 5 (23, 24, 25): a parcel goes the whole way in his pack: no leg, int
         assert.equal(contractReady(s, content, s.quests['quest.parcel'], { c: true }).mode, 'not_delivered');
         // the wrong place: a hamlet on the way
         await say(g, '*I stop in the hamlet*', { type: 'go', to: { new: 'the hamlet' }, quote: 'I stop in the hamlet' });
-        let r = await g.reply('A hamlet; a woman offers to take the parcel on.', { expected: { 1: { arrived: true, at: { new: { name: 'Fernby', kind: 'settlement', parent: 'realm.duskreach' } }, with: null } }, deltas: [{ seq: 1, type: 'quest.ready', quest: 'quest.parcel', note: 'delivered', alternative: null }] });
+        let r = await g.reply('A hamlet; a woman offers to take the parcel on.', { expected: { 1: { arrived: true, at: { new: { name: 'Gorse', kind: 'settlement', parent: 'realm.duskreach' } }, with: null } }, deltas: [{ seq: 1, type: 'quest.ready', quest: 'quest.parcel', note: 'delivered', alternative: null }] });
         s = g.state();
         assert.equal(contractReady(s, content, s.quests['quest.parcel'], { c: true }).mode, 'not_delivered', 'the story\'s claim makes no delivery');
         assert.match(r.record.corrections.join('\n'), /NOT READY for turn-in yet: he still carries sealed parcel/);
@@ -794,13 +794,13 @@ test('a healer search ends at its confirmed stop, independently of later travel'
     });
     await say(g,'I continue on the road.', CONTINUE);
     const prefix = structuredClone(g.chat);
-    const town = {new:{name:'Harrowby',kind:'settlement',parent:'realm.duskreach'}};
+    const town = {new:{name:'Pinefold',kind:'settlement',parent:'realm.duskreach'}};
     const stop = {seq:1,type:'arrive',at:town,with:null,forced_by:null};
     const home = {seq:2,type:'arrive',at:'realm.duskreach',with:null,forced_by:null};
     // Arch-P3/4 (§13.4.1, §13.4.3, §13.8): variants 1, 5, 6 asserted the removed arrival chronology (an arrived:false beside
-    // the arrive, a later arrive home after it). In the line contract each of those answers is the place line of Harrowby
+    // the arrive, a later arrive home after it). In the line contract each of those answers is the place line of Pinefold
     // with alaric_here (the adapter writes no halt beside an arrive, nothing for an arrive at a known id): he went into it,
-    // so the search ends there (old → new: not done → done at loc.harrowby); variants 2–4 unchanged
+    // so the search ends there (old → new: not done → done at loc.pinefold); variants 2–4 unchanged
     // Arch-P5 (ADAPTED MOCK, tools/extract_adapter.mjs): variant 1 – arrived:false beside an arrive at a new place out on the
     // road – is the old form of a halt and is converted to the halt line (with the place line): he stopped short, the search
     // goes on (back to not done, as before Arch-P3; variants 5 and 6 stay done)
@@ -816,6 +816,6 @@ test('a healer search ends at its confirmed stop, independently of later travel'
         await g.reply('Alaric follows the road.',{expected:{1:receipt},deltas});
         const seek = goals(g.state()).find(i => i.seek);
         assert.equal(seek.status,done ? 'done' : 'active');
-        assert.equal(seek.place,done ? 'loc.harrowby' : null);
+        assert.equal(seek.place,done ? 'loc.pinefold' : null);
     }
 });

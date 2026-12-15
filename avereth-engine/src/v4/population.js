@@ -3,6 +3,7 @@
 // creatures are the engine's, src/v4/living.js). The engine gives every creature it creates or takes over from the story
 // its habitat (the area it is met in) and its life stage (young only when stated); the extractor names no population.
 // A creature is a member of a population of its habitat by its species (sameSpecies); membership puts it nowhere.
+import {regionalProfiles} from './habitats.js';
 import { normText } from '../util.js';
 import { lineage, umlandOf, sameSpecies, kindOf, sameFamily } from './domain.js';
 import { trueDungeonOf } from './dungeon.js';
@@ -45,7 +46,9 @@ export const popKey = (area, species) => `${area}#${normText(species)}`;
 /** The populations an area holds ({species, anchor, levels}), each with its area and key. */
 export function populationsOf(s, area) {
     if (!isArea(s, area)) return [];
-    return (s.places[area].populations || []).map((p) => ({ ...p, area, key: popKey(area, p.species) }));
+    const booked = s.places[area].populations || [];
+    const regional=regionalProfiles(s.places[area].atlas).filter(p=>!booked.some(b=>sameSpecies(p.species,b.species)));
+    return [...booked,...regional].map((p) => ({ ...p, area, key: popKey(area, p.species) }));
 }
 
 /** A population by its key (popKey), or null. */
@@ -55,7 +58,7 @@ export function populationByKey(s, key) {
 }
 
 /** The populations of the area a place lies in (habitatOf). */
-export const populationsAround = (s, at) => populationsOf(s, habitatOf(s, at));
+export const populationsAround = (s, at) => populationsOf(s, habitatOf(s, at)).filter(p=>!p.regional);
 
 /**
  * The population of an area a reported kind is: the one of the same species; else the one population whose species the

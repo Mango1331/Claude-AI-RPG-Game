@@ -1,10 +1,10 @@
 import { atlasLayout, atlasPage, markerArt, mapGenre, realms } from './atlas-layout.js';
 import { preference, remember } from './preferences.js';
-import { atlasModel, ancestry, atlasShortcuts } from './atlas-model.js';
+import { atlasModel, ancestry, atlasShortcuts, atlasTrail } from './atlas-model.js';
 import { OUT_SHOWN } from '../../v4/travel_options.js';
 import { sneakControl } from './ways.js';
 import { landscape } from './figures.js';
-import { cut, plate } from './atlas-art.js';
+import { cut, plate, gamePlate } from './atlas-art.js';
 
 function element(tag, cls, text) {
     const n = document.createElement(tag);
@@ -69,7 +69,30 @@ function connections(dungeon, { pos, width, compact }) {
     return layer;
 }
 
-const editions = { paint:'Gemälde', ink:'Kupferstich', sky:'Sternenkarte' };
+// Draw only observed transitions. Curved dashes visually distinguish the
+// journal from the usable, surveyed corridors of a dungeon.
+function trailLayer(edges, {pos,compact}) {
+    const svg = name=>document.createElementNS('http://www.w3.org/2000/svg',name);
+    const layer = svg('svg');
+    layer.setAttribute('aria-hidden','true');
+    layer.setAttribute('class','at-trails');
+    for (const [from,to] of edges) {
+        const [[x,y],[u,v]] = [pos.get(from),pos.get(to)].sort(([a],[b])=>a-b);
+        const mid = (x+u)/2, h = (y+v)/2;
+        const bend = Math.abs(y-v)<100 ? (y>h ? 1 : -1)*Math.min(90,(u-x)*.24) : 0;
+        const span = compact ? 15 : 23;
+        const d = `M${x} ${y-span} C${mid-60} ${y-span+bend} ${mid+60} ${v-span+bend} ${u} ${v-span}`;
+        for (const cls of ['at-track','at-dots']) {
+            const p = svg('path');
+            p.setAttribute('class',cls);
+            p.setAttribute('d',d);
+            layer.append(p);
+        }
+    }
+    return layer;
+}
+
+const editions = { game:'Spielkarte', paint:'Gemälde', ink:'Kupferstich', sky:'Sternenkarte' };
 const artIndexes = ['city','village','gate','meadow','forest','river','guild','house','stall'];
 
 export function mountAtlas(container, api) {
@@ -102,14 +125,14 @@ export function mountAtlas(container, api) {
 
     let selected, scope, sheet = 0, tab = 'Ort', diagram, rendered;
     let zoom = preference('atlas.zoom',1,[.6,.8,1,1.2,1.4,1.6,1.8,2]);
-    let style = preference('atlas.style','paint',Object.keys(editions));
+    let style = preference('atlas.style','game',Object.keys(editions));
     const memory = api.memory || {};
     const trail = [], pins = new Map(), cache = new Map();
     const draft = api.composer?.selected()?.selection;
     const quiet = sneakControl(api.placeId?.quiet ?? document.querySelector('.avs-doors .avs-sneak input')?.checked
         ?? draft?.stealth, api.blocked || model.blocked);
     // Keep an unsent preference only for a refresh of this exact view.
-    if (memory.atlas && memory.atlas.revision === api.revision) quiet.input.checked = !!memory.atlas.quiet;
+    if (memory.atlas) quiet.input.checked = memory.atlas.revision === api.revision && !!memory.atlas.quiet;
     const path = id => ancestry(model,id);
     const get = id => entries.get(id);
     const title = id => get(id)?.name || 'Welt';
@@ -187,6 +210,7 @@ export function mountAtlas(container, api) {
     function capture() {
         return { selected,scope,tab,sheet,query:search.value,x:port.scrollLeft,y:port.scrollTop,top:pane.scrollTop,
             caret:document.activeElement===search ? [search.selectionStart,search.selectionEnd] : null,
+            folds:[...pane.querySelectorAll('.at-fold')].map(e=>e.getAttribute('aria-expanded')),
             expanded:[...pane.querySelectorAll('details')].map(e=>e.open) };
     }
     const valid = snap => !!snap && (!snap.selected || entries.has(snap.selected)) && (!snap.scope || entries.has(snap.scope));
@@ -199,6 +223,9 @@ export function mountAtlas(container, api) {
         port.scrollLeft = snap.x;
         port.scrollTop = snap.y;
         [...pane.querySelectorAll('details')].forEach((el,i)=>{ if (snap.expanded[i]!=null) el.open = snap.expanded[i]; });
+        [...pane.querySelectorAll('.at-fold')].forEach((el,i)=>{
+            if (snap.folds?.[i] && el.getAttribute('aria-expanded')!==snap.folds[i]) el.click();
+        });
         pane.scrollTop = snap.top;
         if (snap.caret) { search.focus({preventScroll:true}); search.setSelectionRange(...snap.caret); }
     }
@@ -266,7 +293,7 @@ export function mountAtlas(container, api) {
         const sprite = sigil===-1 ? artIndexes.indexOf(art) : sigil;
         if (inVault()) {
             emblem.append(mark('at-room',p.room.gate ? '⌂' : p.room.section || '◇'));
-        } else if (style==='paint' && sprite!==-1) {
+        } else if ((style==='game' || style==='paint') && sprite!==-1) {
             const miniature = mark('at-miniature');
             if (sigil!==-1) miniature.classList.add('at-sigil');
             miniature.style.backgroundPosition = `${(sprite%3)*50}% ${Math.floor(sprite/3)*(sigil===-1 ? 50 : 100)}%`;
@@ -298,7 +325,14 @@ export function mountAtlas(container, api) {
         map.classList.toggle('is-large',diagram.height>540 && !diagram.compact);
         const background = block('at-relief');
         background.setAttribute('aria-hidden','true');
-        if (style==='sky' || genre==='vault') {
+        if (style==='game' && genre!=='vault') {
+            if (!cache.has(genre)) {
+                const art = block('at-board');
+                art.innerHTML = gamePlate(genre);
+                cache.set(genre,art);
+            }
+            background.append(cache.get(genre));
+        } else if (style==='sky' || genre==='vault') {
             const motif = genre==='vault' ? 'vault' : 'sky';
             if (!cache.has(motif)) {
                 const art = block('at-stars');
@@ -318,6 +352,8 @@ export function mountAtlas(container, api) {
                 map.append(band);
             }
         }
+        const trails = !inVault() && style==='game' ? atlasTrail(model,diagram.pos) : [];
+        if (trails.length) map.append(trailLayer(trails,diagram));
         pins.clear();
         for (const [id,[x,y]] of diagram.pos) pinFor(get(id),x,y);
         if (!all.length) map.append(block('at-empty','Noch keine Einträge auf dieser Karte.'));
@@ -329,7 +365,7 @@ export function mountAtlas(container, api) {
             next.disabled = sheet+1===diagram.pages;
             legend.append(prev,mark('',`${sheet+1} / ${diagram.pages}`),next);
         }
-        legend.append(mark('',inVault() ? (scope===dungeon?.id ? 'Gold · Rückweg' : 'Bekannte Räume')+'   /   ‖ versperrt   /   › Einbahnweg' : 'Illustration · Lage und Wege schematisch'));
+        legend.append(mark('',inVault() ? (scope===dungeon?.id ? 'Gold · Rückweg' : 'Bekannte Räume')+'   /   ‖ versperrt   /   › Einbahnweg' : trails.length ? '┅ Reiseverlauf · Lage schematisch' : 'Illustration · Lage und Wege schematisch'));
         scale();
         if (!keep) center();
     }

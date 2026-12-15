@@ -30,7 +30,7 @@ export function localActions(host,api,people){
     if(draft?.kind!=='go' && travel.options.some(o=>!o.disabled))tray.append(quiet.label);
     for(const way of shortcuts(s,travel)){
         const door=button({...way,disabled:api.blocked,run:()=>api.go(way.key,quiet.input.checked)},tray);
-        door.dataset.route=way.glyph;
+        door.dataset.route=way.route;
         if(way.priority<4){
             const detail=document.createElement('small');
             detail.textContent=way.detail;

@@ -124,3 +124,17 @@ export function ancestry(model, id) {
     }
     return path;
 }
+
+// A trail is simply two successive entries in the player's journal on this
+// sheet. Off-sheet stops break it. These are never inferred roads or exits.
+export function atlasTrail(model, positions) {
+    const trails = [];
+    let last;
+    for (const id of model.recent) {
+        const stop = ancestry(model,id).find(k=>positions.has(k));
+        if (last && stop && last!==stop && !trails.some(([a,b])=>
+            (a===last && b===stop) || (a===stop && b===last))) trails.push([last,stop]);
+        last = stop;
+    }
+    return trails;
+}

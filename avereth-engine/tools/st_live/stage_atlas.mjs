@@ -1,5 +1,8 @@
 // Standalone tour in the isolated ST 1.19.1 installation used by stage_smoke.
 // node tools/st_live/stage_atlas.mjs <User32 snapshot_02.jsonl>
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import { runPlaytest } from './stage_smoke.mjs';
 import { source } from './stage_replay.mjs';
@@ -97,5 +100,84 @@ export function atlasTour(file) {
     };
 }
 
+// node tools/st_live/stage_atlas.mjs --user33 <User33.jsonl>
+// Only the active records are copied into the marked throwaway ST. This tour
+// never presses Send. A draft cannot change a location, time or event count.
+export function pathsTour(file) {
+    const bytes = readFileSync(file);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),
+        '8cc6a544a5180543da4701ccc731306ccf253c86bf4490f32ad5585a335ab8a1','Expected User33 JSONL');
+    const chat = bytes.toString().trim().split('\n').slice(1).map(line=>{
+        const {mes,is_user,is_system,extra,swipe_id,swipes,swipe_info}=JSON.parse(line);
+        return {name:is_user?'Player':'Avereth',mes,is_user,is_system,extra,swipe_id,swipes,swipe_info};
+    });
+    return async ({page,seed,shot,status,calls,check,details}) => {
+        const first = s=>page.locator(s).first();
+        const click = (s,text)=>page.locator(s).filter({hasText:text}).first().click();
+        const picture = async name=>{await page.waitForTimeout(360);await shot('paths-'+name);};
+        const visit = async n=>{
+            await seed(chat.slice(0,n));
+            if (await first('#avs-enter').isVisible()) await first('#avs-enter').click();
+            await first('.avs-doors [data-route=all]').waitFor({state:'visible'});
+            return status();
+        };
+        const unchanged = async before=>{
+            const after = await status();
+            return ['n','revision','place','events','draft'].every(k=>before[k]===after[k]);
+        };
+        const toggle = '.avs-doors .avs-sneak input', chip = '#avereth-action-chip';
+        const start = await visit(55);
+        await first(toggle).check();
+        await picture('quiet');
+        await click('.avs-doors button','Weitergehen');
+        await first(chip).waitFor({state:'visible'});
+        check.quiet = /part 4 of level 1.*Leise gehen/s.test(await first(chip).innerText())
+            && await first('#avereth-travel-stealth input').isChecked() && await unchanged(start);
+        await picture('draft');
+        await first('#avereth-action-clear').click();
+        await first(toggle).waitFor({state:'visible'});
+        check.reset = !await first(toggle).isChecked();
+        const end = await visit(63);
+        await picture('exit');
+        await first(toggle).check();
+        await first('[data-route=all]').click();
+        await first('.at-travel').waitFor({state:'visible'});
+        const labels = await page.locator('.at-travel').allTextContents();
+        check.complete = labels.length===5 && ['part 3','Hinab','Zum Ausgang','Guild','Ashbridge'].every(t=>labels.some(l=>l.includes(t)));
+        await picture('options');
+        await first('.at-search').fill('Gildenhalle');
+        check.filter = await page.locator('.at-travel').count()===1 && /Guild/.test(await first('.at-travel').innerText());
+        await click('.at-tabs button','Ortsbaum');
+        await first('.at-pin').hover();
+        details.hover = await first('.at-pin').evaluate(n=>getComputedStyle(n).backgroundColor);
+        check.transparent = details.hover==='rgba(0, 0, 0, 0)';
+        await picture('tree');
+        await click('.at-tree .at-leaf','Guild');
+        check.tree = /Guild/.test(await first('.at-title').innerText()) && !await first(chip).isVisible() && await unchanged(end);
+        await picture('hall');
+        await click('.at-travel','Hinaus und weiter');
+        await first(chip).waitFor({state:'visible'});
+        check.returnDraft = /Guild.*Leise ankommen/s.test(await first(chip).innerText())
+            && await first('#avereth-travel-stealth input').isChecked() && await unchanged(end);
+        await first('#avereth-action-clear').click();
+        await first('.avs-head [data-avs-open=atlas]').click();
+        await click('.at-crumb','Duskreach');
+        check.journal = await first('.at-edition').inputValue()==='game' && await page.locator('.at-trails .at-dots').count()===2;
+        await picture('realm');
+        const anchors = ()=>page.locator('.at-pin').evaluateAll(nodes=>nodes.map(el=>[el.style.left,el.style.top]));
+        const game = await anchors();
+        await first('.at-edition').selectOption('paint');
+        check.paint = JSON.stringify(game)===JSON.stringify(await anchors()) && !await page.locator('.at-trails').count();
+        await picture('painting');
+        await first('.at-edition').selectOption('game');
+        await click('.at-links button','Umland');
+        await picture('region');
+        await page.setViewportSize({width:760,height:740});
+        await picture('compact');
+        check.fits = await first('#avs-book').evaluate(b=>b.scrollWidth<=b.clientWidth && b.scrollHeight<=b.clientHeight);
+        check.noCalls = !calls.length;
+    };
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1]).href)
-    await runPlaytest(atlasTour(process.argv[2]));
+    await runPlaytest(process.argv[2]==='--user33' ? pathsTour(process.argv[3]) : atlasTour(process.argv[2]));

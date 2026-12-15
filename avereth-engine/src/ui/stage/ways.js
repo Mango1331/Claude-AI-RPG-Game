@@ -20,7 +20,7 @@ export function shortcuts(state, travel) {
     for (const o of travel.options) {
         if (o.disabled) continue;
         const dest = state.places[o.to];
-        let glyph, label, priority, detail = dest?.name || o.label;
+        let glyph, route, label, priority, detail = dest?.name || o.label;
         if (o.enter) {
             glyph = 'door'; label = 'Eintreten'; priority = 0;
             detail = o.sub || detail;
@@ -30,7 +30,7 @@ export function shortcuts(state, travel) {
         } else if (o.group === 'exits' && o.to === (site.root || site.complex)) {
             glyph = 'exit'; label = 'Zum Ausgang'; priority = 2;
         } else if (o.group === 'exits' && o.to === previous) {
-            glyph = 'steps'; label = 'Zurück'; priority = 3;
+            glyph = 'steps'; route = 'back'; label = 'Zurück'; priority = 3;
         } else if (o.group === 'out' && o.tags.includes('Gilde') && !o.more) {
             glyph = 'atlas'; label = 'Hinaus zur Gilde'; priority = 3;
         } else if (o.group === 'underway') {
@@ -40,7 +40,7 @@ export function shortcuts(state, travel) {
         } else if (o.scope === 'action' && o.group === 'here' && dest?.kind === 'interior' && dest.parent === here?.id) {
             glyph = 'door'; label = dest.name; priority = 5;
         } else continue;
-        ways.push({key:o.key,glyph,label,priority,detail,title:[o.label,o.sub].filter(Boolean).join(' · ')});
+        ways.push({key:o.key,glyph,route:route || glyph,label,priority,detail,title:[o.label,o.sub].filter(Boolean).join(' · ')});
     }
     return ways.sort((a,b)=>a.priority-b.priority).slice(0,4);
 }

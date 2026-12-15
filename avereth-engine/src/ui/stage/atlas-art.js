@@ -93,3 +93,71 @@ export function plate(style) {
 
         </svg>`;
 }
+
+// A fixed illustrated game board, independent of campaigns and discoveries.
+// Only the markers and the separately drawn travel history carry game data.
+export function gamePlate(genre) {
+    const town = genre==='city', globe = genre==='world', wild = genre==='region';
+    let seed = 1169;
+    const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const coast = 'M-15 32L72 55l31-13 110 30 88-38 49 12 57-29 85 43 114-16 46-31 80 36 134-22 57 41 45-16 55 18 98-30 65 17 74 105-45 60 17 73-64 50 38 39-66 24-44-11 9 35 99 40 14 48-36 22 17 48-89 16-39 49-64-17-40 23-61-65-43 44-27-8-10 15-63 2 15 34-109-3-31 24-63-14-61 14-99-47-58 6-14 33-72-19-14-42-86 1-32-53-52 2 13-38-66-43 26-21-26-38 10-86 28-29-36-57 37-50-54-32-41 31-23-143Z';
+    const river = 'M404 -16 Q495 89 425 164T515 273 Q655 291 580 353T709 439 Q788 449 768 520T836 620 Q881 657 873 744';
+    const line = (d,stroke,w,opts='') => `<path d="${d}" stroke="${stroke}" stroke-width="${w}" fill="none" ${opts}/>`;
+    const wave = path('M0 0q6-5 12 0t12 0q6 5 12 0');
+    const strand = line(coast,'#9ccabc',24,'stroke-opacity=".45"') + line(coast,'#477f83',21)
+        + line(coast,'#aad7c9',11) + line(coast,'#bb9454',4) + path(coast,'#c7c388');
+    const grove = (x,y,k=1) => group(x,y,k,repeat(25,i=>{
+        const a = i*2.35, r = Math.sqrt(i)*13;
+        const t = Math.round(Math.cos(a)*r), u = Math.round(Math.sin(a)*r*.60);
+        return group(t,u,.65+random()*.5,
+            path('M-3 -7L0-33 10 -21 5 -19 12 -11 8 -9 14 -3 4 0z','#365a45') +
+            path('M0-33L-7-21H-4L-10-12H-6L-13-3L0-6Z','#689157') +
+            path('M0-34l-4 9 5-2 2 1z','#c8d08b'));
+    }));
+    const crag = path('M-48 0l32-39 4 3L0-62l22 36 7-5 16 31Z','#736d60')
+        + path('M-48 0l32-39 4 3L0-62l-3 28 5 5-15 6 9 4-24 13Z','#b29973')
+        + path('M-21-32l5-7 4 3L0-62l17 28-11-6 2 11-11-8-9 10 2-7Z','#f3e5b7')
+        + line('M-31-10l11-12m8 16 9-9M9-20l9 12m-5-21 17 19','#584b43',2);
+    const ridge = (x,y,n) => group(x,y,1,repeat(n,i=>group(i*43,Math.round(random()*28),.75+random()*.65,crag)));
+    const house = (x,y) => {
+        const tiles = ['#9b513b','#b8663b','#886340','#a66a4a','#6e6c63'];
+        const roof = tiles[Math.floor(random()*tiles.length)];
+        return group(x,y,.8+random()*.2,path('M1 1H29V20H1Z','#765031') + path('M0 0H28V17H0Z',roof)
+            + path('M0 0L6 7H22L28 0Z','#e7b471') + path('M28 0V17L22 7Z','#824126')
+            + path('M0 0L6 7 0 17Z','#f1cd8a') + path('M4 3h4v4H4Z','#72523a'));
+    };
+    const quarter = (x,y,a) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(.79)">${repeat(4,i=>
+        group(0,22*i,1,repeat(5,j=>house(30*j,0))))}</g>`;
+    const wall = 'M95 250L235 70 714 40 968 95 1112 205 1130 388 1020 532 765 665 338 646 93 568 46 384Z';
+    const city = path(wall,'#d7c295')+line(wall,'#735d41',22)+line(wall,'#a78d64',16)
+        +line(wall,'#e1cda5',13,'stroke-dasharray="11 4"')
+        +[[95,250],[235,70],[714,40],[968,95],[1112,205],[1130,388],[1020,532],[765,665],[338,646],[93,568],[46,384]]
+            .map(([x,y])=>circle(x,y,22,'#74543a')+circle(x,y,19,'#ebd6a5')+circle(x,y,15,'#995d3f')
+                +path(`M${x} ${y-15}l-14 11 2 13 12-9 10-10Z`,'#d18852')).join('');
+    const quarters = [[235,110,15],[120,269,-18],[225,335,-20],[155,445,-14],[392,352,-14],[521,105,4],
+        [688,82,8],[853,140,11],[632,264,8],[918,240,-18],[874,353,-12],[845,496,-18],[261,492,23],
+        [429,480,-8],[617,511,14],[741,350,2],[283,417,-3]];
+    const woods = [[120,235,1.1],[336,448,1.2],[385,414],[522,112],[792,276,1.3],[1091,302],[688,561],[236,584],[665,107]];
+    const regions = 'M346 38L309 163 380 280 333 391 371 532 279 712M856 31L812 144 861 228 794 346 877 441 809 567 853 716M-20 354L156 308 333 391 551 358 674 394 794 346 969 338 1220 366';
+    const boughs = town ? [[73,163],[815,225],[445,584],[350,255],[1078,540],[129,520]]
+        : wild ? [...woods,[88,430],[177,457],[232,330],[295,310],[652,209],[997,412],[956,362],[1032,253],[581,510]] : woods;
+    return `<svg viewBox="0 0 1200 720" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="none" stroke-linejoin="round" stroke-linecap="round">
+        <rect width="1200" height="720" fill="#326174"/>
+        <g opacity=".55" stroke="#88b9b2">${repeat(200,()=>group(Math.floor(random()*1200),Math.floor(random()*720),1,wave))}</g>
+        ${town || wild ? '<rect width="1200" height="720" fill="#9cb276"/>' : strand}
+        <g opacity=".45">
+        ${path('M35 90L268 110 302 90 359 85 322 169 380 280 333 391 156 308 95 322 52 235Z','#8eb271')}
+        ${path('M380 280L309 163 402 68 640 87 792 73 820 144 861 228 794 346 674 394 551 358 333 391Z','#dfb376')}
+        ${path('M333 391L551 358 674 394 794 346 862 442 794 569 696 613 448 646 401 570Z','#7dae74')}
+        ${path('M794 346L970 338 1089 374 1075 473 1012 605 892 561 877 441Z','#c28c68')}
+        </g>
+        ${globe ? line(regions,'#60483b',3,'stroke-dasharray="6 4"') : ''}
+        ${town ? city+quarters.map(p=>quarter(...p)).join('') : ''}
+        ${line(river,'#aaa466',24)+line(river,'#f1dea0',18)+line(river,'#4c8f99',13)+line(river,'#9ec6b2',2)}
+        <g opacity=".7" stroke="#8c874e" stroke-width="1.5">${repeat(240,()=>group(80+Math.floor(random()*995),96+Math.floor(random()*490),1,path('M-4 -1l-2-4m6 5v-8m3 6 4-4')))}</g>
+        ${town ? '' : ridge(260,123,4)+ridge(750,140,6)+ridge(215,544,3)+ridge(902,506,4)}
+        ${boughs.map(p=>grove(...p)).join('')}
+        ${circle(1110,630,58,'#263944')+circle(1110,630,55,'#1c3448')}
+        <g color="#fee5a5" stroke="currentColor">${rose(1110,630,1.05)}</g>
+    </svg>`;
+}

@@ -24,7 +24,7 @@
     isolation: isolate;
     container-type: inline-size;
 }
-.avs-atlas[data-plate=paint], .avs-atlas[data-plate=sky], .avs-atlas[data-genre=vault] {
+.avs-atlas:is([data-plate=paint],[data-plate=game]), .avs-atlas[data-plate=sky], .avs-atlas[data-genre=vault] {
     --land:#163843;
     --edge:#040b17;
     --pigment:#f5e5c4;
@@ -109,7 +109,7 @@
     background-image:var(--plate,none); background-position:center; background-size:100% 100%;
 }
 .avs-atlas[data-genre=region] .at-relief { background-size:145% 145%; }
-.avs-atlas[data-plate=paint] .at-relief { filter:brightness(.80) saturate(.86); }
+.avs-atlas:is([data-plate=paint],[data-plate=game]) .at-relief { filter:brightness(.80) saturate(.86); }
 .avs-atlas[data-plate=ink] .at-relief { filter:sepia(1) contrast(.9); opacity:.49; mix-blend-mode:multiply; }
 .avs-atlas[data-plate=sky] .at-relief { background-blend-mode:luminosity; background-color:#0a1a2a; }
 .avs-atlas[data-plate=sky] .at-stars {
@@ -196,29 +196,29 @@
 .avs-atlas .at-going {
     position:absolute; inset:auto -8px 0 auto; border-radius:50%; background:#266e9d; color:#fff; font-size:17px; width:24px;
 }
-.avs-atlas[data-plate=paint] .at-emblem {
+.avs-atlas:is([data-plate=paint],[data-plate=game]) .at-emblem {
     filter:drop-shadow(0 3px 3px #160c01dc) drop-shadow(0 0 2px #ffc567);
 }
-.avs-atlas[data-plate=paint] .at-emblem::before { background:radial-gradient(closest-side,#221b18dc 15%,transparent); }
+.avs-atlas:is([data-plate=paint],[data-plate=game]) .at-emblem::before { background:radial-gradient(closest-side,#221b18dc 15%,transparent); }
 .avs-atlas .at-miniature {
     position:absolute; width:100%; aspect-ratio:1; background-image:url('./atlas-markers.webp'); background-size:300%;
 }
 .avs-atlas .at-sigil { background-image:url('./atlas-sigils.webp'); }
 .avs-atlas[data-genre=world] .is-large .at-emblem { width:126px; height:120px; }
 .avs-atlas[data-genre=world] .is-large .at-pin { transform:translate(-50%,-88px); width:215px; }
-.avs-atlas[data-plate=paint] .at-pin .at-label,
+.avs-atlas:is([data-plate=paint],[data-plate=game]) .at-pin .at-label,
 .avs-atlas[data-genre=vault] .at-pin .at-label {
     padding:3px 11px; background:linear-gradient(140deg,#172525fa,#0a121afa);
     box-shadow:0 2px 8px #0007; border:1px solid #e4c185; color:#ffedc8;
 }
-.avs-atlas[data-plate=paint] .at-kind, .avs-atlas[data-genre=vault] .at-kind {
+.avs-atlas:is([data-plate=paint],[data-plate=game]) .at-kind, .avs-atlas[data-genre=vault] .at-kind {
     color:#f3dec0; background:#0f1719f2; border-radius:0 0 3px 3px;
 }
-.avs-atlas[data-plate=paint] .at-pin[aria-pressed=true] .at-label,
+.avs-atlas:is([data-plate=paint],[data-plate=game]) .at-pin[aria-pressed=true] .at-label,
 .avs-atlas[data-genre=vault] .at-pin[aria-pressed=true] .at-label {
     background:var(--accent); color:#201712; text-shadow:none;
 }
-.avs-atlas[data-plate=paint] .at-pin.is-here[aria-pressed=true] .at-label,
+.avs-atlas:is([data-plate=paint],[data-plate=game]) .at-pin.is-here[aria-pressed=true] .at-label,
 .avs-atlas[data-genre=vault] .at-pin.is-here[aria-pressed=true] .at-label {
     background:var(--seal); color:#102b27;
 }
@@ -345,3 +345,22 @@
 .avs-atlas .at-leaf[aria-current] { color:#8ddfc9; }
 .avs-atlas .at-leaf[aria-current]::before { content:'◆ '; }
 .avs-atlas .at-leaf .at-star { color:var(--gold); }
+.avs-atlas[data-plate=game]:not([data-genre=vault]) .at-relief {
+    background:none; filter:none; --etch:#d4be89;
+}
+.avs-atlas .at-board { height:100%; }
+.avs-atlas .at-board svg { opacity:1; }
+.avs-atlas .at-map .at-trails .at-track { stroke:#583621; stroke-width:9px; }
+.avs-atlas .at-map .at-trails .at-dots { stroke:#ffdc91; stroke-width:5px; stroke-dasharray:3 10; }
+.avs-atlas[data-plate=game]:not([data-genre=vault]) .at-emblem::before {
+    width:90%; border:2px solid #e8ca85; background:#243634c9; outline:3px solid #263329;
+}
+.avs-atlas[data-plate=game]:not([data-genre=vault]) .at-emblem::after {
+    width:105%; background:none; border:3px solid currentColor; outline-offset:3px;
+}
+.avs-atlas[data-plate=game]:not([data-genre=vault]) .at-miniature { width:95%; }
+.avs-doors button[data-route] { padding-inline:7px; gap:5px; }
+.avs-doors button[data-route] small { max-width:137px; }
+@container field (max-width:760px) {
+    .avs-doors .avs-sneak { padding:4px 7px; font-size:12px; }
+}

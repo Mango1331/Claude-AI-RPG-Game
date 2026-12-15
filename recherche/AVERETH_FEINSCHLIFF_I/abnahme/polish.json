@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "styles": true,
+    "keptActor": true,
+    "dropped": true,
+    "reload": true,
+    "returnZoom": true,
+    "favorite": true,
+    "local": true,
+    "noKeyInBrowser": true,
+    "noUnexpectedBrowserError": true
+  },
+  "details": {
+    "stack": {
+      "amounts": [
+        1,
+        9
+      ],
+      "drop": "#drop obj.loot.reedflat_wolf.pelt.f 3",
+      "take": "#take obj.loot.reedflat_wolf.pelt.f_t47_1 2"
+    },
+    "requests": []
+  },
+  "pageErrors": [],
+  "calls": []
+}

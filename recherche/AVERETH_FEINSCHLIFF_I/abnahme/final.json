@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "rogueReload": true,
+    "warriorReload": true,
+    "emptyHand": true,
+    "mageReload": true,
+    "profile": true,
+    "sceneAndTarget": true,
+    "draftOnly": true,
+    "noCall": true,
+    "noKeyInBrowser": true,
+    "noUnexpectedBrowserError": true
+  },
+  "details": {},
+  "pageErrors": [],
+  "calls": []
+}

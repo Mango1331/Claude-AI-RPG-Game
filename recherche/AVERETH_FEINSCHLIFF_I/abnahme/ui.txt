@@ -1,0 +1,12 @@
+3c8da461065d90bd7e0ddae98e71af212a1d96ba
+v24.22.1
+ui: 84 Dateien {"ui":84}
+ℹ tests 472
+ℹ suites 0
+ℹ pass 472
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 142430.110973
+[test:ui] 84 Testdateien · 142.5 s · OK

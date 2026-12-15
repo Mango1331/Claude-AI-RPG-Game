@@ -2,7 +2,7 @@
 
 **Aktueller Einstieg:** [Projektstand und nächste Entscheidung](03_AKTUELLER_PROJEKTSTAND.md). Die [Startnachricht für einen neuen GPT-Chat](#einstieg-eines-neuen-gpt-chats) steht unten zum Kopieren bereit. Den tatsächlichen Arbeitsstand immer anhand der Remote-HEADs bestätigen. Für den Einstieg nur 03 und den GPT-Kurzeinstieg in 01 lesen; die übrigen Links sind Nachschlagewerke.
 
-**Aktuell auf A0 · Heldenatelier .293 mit Atlas, Handel und Spielbühne IV Plus** · [Übernahme, Tests und Update](recherche/AVERETH_WERKSTATT_CHARAKTER/UEBERNAHME.md) · [SillyTavern-Paket `c6940e92`](recherche/AVERETH_WERKSTATT_CHARAKTER/Avereth-293-ST.zip) · [Replay-Prüfung](recherche/AVERETH_WERKSTATT_CHARAKTER/REPLAY_293.md)
+**Aktuell auf A0 · Feinschliff I .294** · [Bestandsprüfung, Bilder und Update](recherche/AVERETH_FEINSCHLIFF_I/README.md) · [SillyTavern-Paket `3c8da461`](recherche/AVERETH_FEINSCHLIFF_I/Avereth-294-ST.zip) · [Heldenatelier, Atlas und Handel](recherche/AVERETH_WERKSTATT_CHARAKTER/UEBERNAHME.md)
 
 **Archiv der ersten UI-Phase · 15.12.2026.** [IV Plus · Gegenprüfung und Installation](recherche/AVERETH_UI_EXPERIMENT_IV/ABSCHLUSS.md) · [ST-ZIP · 9e570721](recherche/AVERETH_UI_EXPERIMENT_IV/pakete/Avereth-UI-290-IV-Plus-Abschluss.zip) · [Eigene Figur](recherche/AVERETH_UI_EXPERIMENT_IV/FIGUREN.md) · [11 Filme und 94 Proben](recherche/AVERETH_UI_EXPERIMENT_IV/GALERIE.md) · [Gesten](recherche/AVERETH_UI_EXPERIMENT_IV/GESTEN.md) · [Baukasten](recherche/AVERETH_UI_EXPERIMENT_IV/BAUKASTEN.md) · [Runde III](recherche/AVERETH_UI_EXPERIMENT_III/README.md).
 

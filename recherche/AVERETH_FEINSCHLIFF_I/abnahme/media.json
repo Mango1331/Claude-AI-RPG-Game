@@ -1,0 +1,105 @@
+{
+  "checks": {
+    "noMediaFallback": true,
+    "pack": true,
+    "channels": true,
+    "sfx": true,
+    "picture": true,
+    "noBooking": true,
+    "frame760x740": true,
+    "frame1440x900": true,
+    "frame980x770": true,
+    "frame760x820": true,
+    "hotkey": true,
+    "typing": true,
+    "noInk": true,
+    "greetingBlocked": true,
+    "greetingRecovered": true,
+    "noKeyInBrowser": true,
+    "noUnexpectedBrowserError": true
+  },
+  "details": {
+    "initial": [
+      {
+        "file": "avereth_music_guild_kings_feast.wav",
+        "vol": 45,
+        "status": "playing"
+      },
+      {
+        "file": "avereth_ambient_interior_indoor_murmur.wav",
+        "vol": 35,
+        "status": "playing"
+      }
+    ],
+    "music": [
+      {
+        "file": "avereth_music_guild_kings_feast.wav",
+        "vol": 46,
+        "status": "playing"
+      },
+      {
+        "file": "avereth_ambient_interior_indoor_murmur.wav",
+        "vol": 35,
+        "status": "playing"
+      }
+    ],
+    "ambient": [
+      {
+        "file": "avereth_music_guild_kings_feast.wav",
+        "vol": 46,
+        "status": "playing"
+      },
+      {
+        "file": "avereth_ambient_interior_indoor_murmur.wav",
+        "vol": 34,
+        "status": "playing"
+      }
+    ],
+    "frame760x740": {
+      "stage": 610,
+      "scene": 386.296875,
+      "input": 702.5,
+      "max": 740,
+      "w": 760,
+      "read": 280,
+      "tools": 687.125,
+      "form": 653.109375
+    },
+    "frame1440x900": {
+      "stage": 770,
+      "scene": 623.203125,
+      "input": 862.5,
+      "max": 900,
+      "w": 1440,
+      "read": 460.796875,
+      "tools": 847.125,
+      "form": 813.109375
+    },
+    "frame980x770": {
+      "stage": 640,
+      "scene": 416.296875,
+      "input": 732.5,
+      "max": 770,
+      "w": 980,
+      "read": 313.59375,
+      "tools": 717.125,
+      "form": 683.109375
+    },
+    "frame760x820": {
+      "stage": 690,
+      "scene": 466.296875,
+      "input": 782.5,
+      "max": 820,
+      "w": 760,
+      "read": 280,
+      "tools": 767.125,
+      "form": 733.109375
+    },
+    "greeting": {
+      "revision": "66fd7cd8",
+      "events": 1
+    }
+  },
+  "pageErrors": [],
+  "calls": []
+}

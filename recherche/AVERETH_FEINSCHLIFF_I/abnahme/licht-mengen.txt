@@ -1,0 +1,15 @@
+✔ Dungeon · only self-dropped, uncovered stacks in known visited rooms (111.546264ms)
+✔ Bühne · Bücher, Teilstapel, Kartenkamera und Spielende im Browser (10494.688335ms)
+✔ Stage III | all mapped plates ship as full-size WebP files (21.174849ms)
+✔ Stage III | day, twilight, night and underground use the recorded clock (146.356563ms)
+✔ Stage III | painted scenery follows the actual place, not text about another place (127.534641ms)
+✔ Stage III | gate, passage and great hall stay distinct, concealed or absent guards never affect the plate (35.076838ms)
+✔ Stage III | browser caps detail to native size, honours personal images and falls back on a missing plate (5540.1088ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19688.087503

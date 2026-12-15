@@ -1,0 +1,936 @@
+{
+  "checks": {
+    "g20Entry": true,
+    "g20Wave": true,
+    "g20Reload": true,
+    "noKeyInBrowser": true,
+    "noUnexpectedBrowserError": true
+  },
+  "details": {
+    "entryReceipt": [
+      "Dole · tritt in den Kampf ein",
+      "Rita · tritt in den Kampf ein",
+      "R2 · Alaric · Flame Lance · Rita · SHORT · −16 MP",
+      "R2 · Rita · 38 Schaden · HP 115 → 77",
+      "R3 · Goblin Lookout B · +1 → 0 · Bezug Alaric",
+      "R3 · Goblin Lookout B · Schritt",
+      "R3 · Goblin Lookout B · Crude knife · Alaric · ENGAGED",
+      "R3 · Alaric · 12 Schaden · HP 80 → 68",
+      "R3 · Rita · Ausweichen",
+      "R3 · Goblin Lookout A · −1 → 0 · Bezug Alaric",
+      "R3 · Goblin Lookout A · Schritt",
+      "R3 · Goblin Lookout A · Crude spear · Alaric · ENGAGED",
+      "R3 · Alaric · 11 Schaden · HP 68 → 57",
+      "R3 · Dole · +1 → 0 · Bezug Goblin Lookout A",
+      "R3 · Dole · Schritt",
+      "R3 · Dole · Weapon Strike · Goblin Lookout A · ENGAGED · −5 STA",
+      "R3 · Goblin Lookout A · 18 Schaden · HP 6 → 0 · tot"
+    ],
+    "entryBooked": {
+      "round": 3,
+      "current": "pc",
+      "entered": [
+        "pc",
+        "mon.mossback_warrens_c1_l1_e1_1",
+        "mon.mossback_warrens_c1_l1_e1_2",
+        "npc.dole",
+        "npc.visitor"
+      ],
+      "hp": {
+        "pc": 57,
+        "mon.mossback_warrens_c1_l1_e1_1": 0,
+        "mon.mossback_warrens_c1_l1_e1_2": 22,
+        "npc.dole": 63,
+        "npc.visitor": 77
+      },
+      "records": [
+        {
+          "round": 2,
+          "actor": "pc",
+          "kind": "attack",
+          "target": "npc.visitor",
+          "opening": false,
+          "cost": {
+            "resource": "mp",
+            "amount": 16,
+            "before": 58,
+            "after": 42
+          },
+          "skill": "mage.flame_lance",
+          "skill_name": "Flame Lance",
+          "raw": 40.25,
+          "raw_text": "16 + INT 6×2.375 + MATK 10 = 40.25",
+          "strikes": [
+            {
+              "target": "npc.visitor",
+              "power": 40.25,
+              "defense": 3,
+              "post_def": 37.25,
+              "variance": 1.01,
+              "final": 38,
+              "absorbed": 0,
+              "hp_before": 115,
+              "hp_after": 77,
+              "steps": [
+                "Raw 40.25",
+                "MDEF 3: max(40.25-3, 40.25×0.10) = 37.25",
+                "×1.01 variance = 37.6225",
+                "round once = 38"
+              ]
+            }
+          ],
+          "band": "SHORT"
+        },
+        {
+          "round": 3,
+          "actor": "mon.mossback_warrens_c1_l1_e1_2",
+          "kind": "move",
+          "dir": "closer",
+          "from": 1,
+          "to": 0,
+          "change": "1 → 0",
+          "focus": "pc",
+          "phase_slot": "minor"
+        },
+        {
+          "round": 3,
+          "actor": "mon.mossback_warrens_c1_l1_e1_2",
+          "kind": "attack",
+          "target": "pc",
+          "opening": false,
+          "skill_name": "Crude knife",
+          "raw": 16,
+          "raw_text": "Crude knife Raw = ATK 16",
+          "strikes": [
+            {
+              "target": "pc",
+              "power": 16,
+              "defense": 3,
+              "post_def": 13,
+              "variance": 0.92,
+              "final": 12,
+              "absorbed": 0,
+              "hp_before": 80,
+              "hp_after": 68,
+              "steps": [
+                "Raw 16",
+                "DEF 3: max(16-3, 16×0.10) = 13",
+                "×0.92 variance = 11.96",
+                "round once = 12"
+              ]
+            }
+          ],
+          "band": "ENGAGED",
+          "weapon": "Crude knife",
+          "phase_slot": "major"
+        },
+        {
+          "round": 3,
+          "actor": "npc.visitor",
+          "kind": "sidestep",
+          "change": "25% less damage at distance until the next own turn",
+          "why": "shot from range, out of its reach: takes cover"
+        },
+        {
+          "round": 3,
+          "actor": "mon.mossback_warrens_c1_l1_e1_1",
+          "kind": "move",
+          "dir": "closer",
+          "from": -1,
+          "to": 0,
+          "change": "-1 → 0",
+          "focus": "pc",
+          "phase_slot": "minor"
+        },
+        {
+          "round": 3,
+          "actor": "mon.mossback_warrens_c1_l1_e1_1",
+          "kind": "attack",
+          "target": "pc",
+          "opening": false,
+          "skill_name": "Crude spear",
+          "raw": 13,
+          "raw_text": "Crude spear Raw = ATK 13",
+          "strikes": [
+            {
+              "target": "pc",
+              "power": 13,
+              "defense": 3,
+              "post_def": 10,
+              "variance": 1.1,
+              "final": 11,
+              "absorbed": 0,
+              "hp_before": 68,
+              "hp_after": 57,
+              "steps": [
+                "Raw 13",
+                "DEF 3: max(13-3, 13×0.10) = 10",
+                "×1.1 variance = 11",
+                "round once = 11"
+              ]
+            }
+          ],
+          "band": "ENGAGED",
+          "weapon": "Crude spear",
+          "phase_slot": "major"
+        },
+        {
+          "round": 3,
+          "actor": "npc.dole",
+          "kind": "move",
+          "dir": "closer",
+          "from": 1,
+          "to": 0,
+          "change": "1 → 0",
+          "focus": "mon.mossback_warrens_c1_l1_e1_1",
+          "phase_slot": "minor"
+        },
+        {
+          "round": 3,
+          "actor": "npc.dole",
+          "kind": "attack",
+          "target": "mon.mossback_warrens_c1_l1_e1_1",
+          "opening": false,
+          "cost": {
+            "resource": "sta",
+            "amount": 5,
+            "before": 90,
+            "after": 85
+          },
+          "skill": "weapon.strike",
+          "skill_name": "Weapon Strike",
+          "raw": 20,
+          "raw_text": "4 + STR 8×1.25 + ATK 6 = 20",
+          "strikes": [
+            {
+              "target": "mon.mossback_warrens_c1_l1_e1_1",
+              "power": 20,
+              "defense": 1,
+              "post_def": 19,
+              "variance": 0.94,
+              "final": 18,
+              "absorbed": 0,
+              "hp_before": 6,
+              "hp_after": 0,
+              "steps": [
+                "Raw 20",
+                "DEF 1: max(20-1, 20×0.10) = 19",
+                "×0.94 variance = 17.86",
+                "round once = 18"
+              ],
+              "defeated": true
+            }
+          ],
+          "pending_xp_added": 130,
+          "band": "ENGAGED",
+          "weapon": "S axe",
+          "phase_slot": "major"
+        }
+      ],
+      "selection": {
+        "id": "47130973-52e1-4d29-a9d1-f6c712459407",
+        "kind": "attack",
+        "skill": "mage.flame_lance",
+        "approach": false,
+        "target": "npc.visitor"
+      },
+      "mp": 42,
+      "turns": 1,
+      "errors": 0
+    },
+    "entry": {
+      "round": 3,
+      "current": "pc",
+      "entered": [
+        "pc",
+        "mon.mossback_warrens_c1_l1_e1_1",
+        "mon.mossback_warrens_c1_l1_e1_2",
+        "npc.dole",
+        "npc.visitor"
+      ],
+      "hp": {
+        "pc": 57,
+        "mon.mossback_warrens_c1_l1_e1_1": 0,
+        "mon.mossback_warrens_c1_l1_e1_2": 22,
+        "npc.dole": 63,
+        "npc.visitor": 77
+      },
+      "records": [
+        {
+          "round": 2,
+          "actor": "pc",
+          "kind": "attack",
+          "target": "npc.visitor",
+          "opening": false,
+          "cost": {
+            "resource": "mp",
+            "amount": 16,
+            "before": 58,
+            "after": 42
+          },
+          "skill": "mage.flame_lance",
+          "skill_name": "Flame Lance",
+          "raw": 40.25,
+          "raw_text": "16 + INT 6×2.375 + MATK 10 = 40.25",
+          "strikes": [
+            {
+              "target": "npc.visitor",
+              "power": 40.25,
+              "defense": 3,
+              "post_def": 37.25,
+              "variance": 1.01,
+              "final": 38,
+              "absorbed": 0,
+              "hp_before": 115,
+              "hp_after": 77,
+              "steps": [
+                "Raw 40.25",
+                "MDEF 3: max(40.25-3, 40.25×0.10) = 37.25",
+                "×1.01 variance = 37.6225",
+                "round once = 38"
+              ]
+            }
+          ],
+          "band": "SHORT"
+        },
+        {
+          "round": 3,
+          "actor": "mon.mossback_warrens_c1_l1_e1_2",
+          "kind": "move",
+          "dir": "closer",
+          "from": 1,
+          "to": 0,
+          "change": "1 → 0",
+          "focus": "pc",
+          "phase_slot": "minor"
+        },
+        {
+          "round": 3,
+          "actor": "mon.mossback_warrens_c1_l1_e1_2",
+          "kind": "attack",
+          "target": "pc",
+          "opening": false,
+          "skill_name": "Crude knife",
+          "raw": 16,
+          "raw_text": "Crude knife Raw = ATK 16",
+          "strikes": [
+            {
+              "target": "pc",
+              "power": 16,
+              "defense": 3,
+              "post_def": 13,
+              "variance": 0.92,
+              "final": 12,
+              "absorbed": 0,
+              "hp_before": 80,
+              "hp_after": 68,
+              "steps": [
+                "Raw 16",
+                "DEF 3: max(16-3, 16×0.10) = 13",
+                "×0.92 variance = 11.96",
+                "round once = 12"
+              ]
+            }
+          ],
+          "band": "ENGAGED",
+          "weapon": "Crude knife",
+          "phase_slot": "major"
+        },
+        {
+          "round": 3,
+          "actor": "npc.visitor",
+          "kind": "sidestep",
+          "change": "25% less damage at distance until the next own turn",
+          "why": "shot from range, out of its reach: takes cover"
+        },
+        {
+          "round": 3,
+          "actor": "mon.mossback_warrens_c1_l1_e1_1",
+          "kind": "move",
+          "dir": "closer",
+          "from": -1,
+          "to": 0,
+          "change": "-1 → 0",
+          "focus": "pc",
+          "phase_slot": "minor"
+        },
+        {
+          "round": 3,
+          "actor": "mon.mossback_warrens_c1_l1_e1_1",
+          "kind": "attack",
+          "target": "pc",
+          "opening": false,
+          "skill_name": "Crude spear",
+          "raw": 13,
+          "raw_text": "Crude spear Raw = ATK 13",
+          "strikes": [
+            {
+              "target": "pc",
+              "power": 13,
+              "defense": 3,
+              "post_def": 10,
+              "variance": 1.1,
+              "final": 11,
+              "absorbed": 0,
+              "hp_before": 68,
+              "hp_after": 57,
+              "steps": [
+                "Raw 13",
+                "DEF 3: max(13-3, 13×0.10) = 10",
+                "×1.1 variance = 11",
+                "round once = 11"
+              ]
+            }
+          ],
+          "band": "ENGAGED",
+          "weapon": "Crude spear",
+          "phase_slot": "major"
+        },
+        {
+          "round": 3,
+          "actor": "npc.dole",
+          "kind": "move",
+          "dir": "closer",
+          "from": 1,
+          "to": 0,
+          "change": "1 → 0",
+          "focus": "mon.mossback_warrens_c1_l1_e1_1",
+          "phase_slot": "minor"
+        },
+        {
+          "round": 3,
+          "actor": "npc.dole",
+          "kind": "attack",
+          "target": "mon.mossback_warrens_c1_l1_e1_1",
+          "opening": false,
+          "cost": {
+            "resource": "sta",
+            "amount": 5,
+            "before": 90,
+            "after": 85
+          },
+          "skill": "weapon.strike",
+          "skill_name": "Weapon Strike",
+          "raw": 20,
+          "raw_text": "4 + STR 8×1.25 + ATK 6 = 20",
+          "strikes": [
+            {
+              "target": "mon.mossback_warrens_c1_l1_e1_1",
+              "power": 20,
+              "defense": 1,
+              "post_def": 19,
+              "variance": 0.94,
+              "final": 18,
+              "absorbed": 0,
+              "hp_before": 6,
+              "hp_after": 0,
+              "steps": [
+                "Raw 20",
+                "DEF 1: max(20-1, 20×0.10) = 19",
+                "×0.94 variance = 17.86",
+                "round once = 18"
+              ],
+              "defeated": true
+            }
+          ],
+          "pending_xp_added": 130,
+          "band": "ENGAGED",
+          "weapon": "S axe",
+          "phase_slot": "major"
+        }
+      ],
+      "selection": {
+        "id": "47130973-52e1-4d29-a9d1-f6c712459407",
+        "kind": "attack",
+        "skill": "mage.flame_lance",
+        "approach": false,
+        "target": "npc.visitor"
+      },
+      "mp": 42,
+      "turns": 1,
+      "errors": 0
+    },
+    "waveReceipt": [
+      "R2 · Alaric · 0 → −1 · Bezug Goblin Lookout A",
+      "R2 · Alaric · Schritt",
+      "R2 · Alaric · Arcane Wave · Goblin Lookout A · ENGAGED · −14 MP",
+      "R2 · Goblin Lookout A · 25 Schaden · HP 6 → 0 · tot",
+      "R3 · Goblin Lookout B · +1 → 0 → −1 · Bezug Alaric",
+      "R3 · Goblin Lookout B · Sprint",
+      "R3 · Dole · Weapon Strike · Goblin Lookout B · ENGAGED · −5 STA",
+      "R3 · Goblin Lookout B · 17 Schaden · HP 22 → 5",
+      "R3 · Hild · +2 → +1 → 0 · Bezug Goblin Lookout B",
+      "R3 · Hild · Sprint"
+    ],
+    "waveBooked": {
+      "round": 3,
+      "current": "pc",
+      "entered": [
+        "pc",
+        "mon.mossback_warrens_c1_l1_e1_1",
+        "mon.mossback_warrens_c1_l1_e1_2",
+        "npc.dole",
+        "npc.hild"
+      ],
+      "hp": {
+        "pc": 80,
+        "mon.mossback_warrens_c1_l1_e1_1": 0,
+        "mon.mossback_warrens_c1_l1_e1_2": 5,
+        "npc.dole": 63,
+        "npc.hild": 115
+      },
+      "records": [
+        {
+          "round": 2,
+          "actor": "pc",
+          "kind": "move",
+          "dir": "closer",
+          "from": 0,
+          "to": -1,
+          "change": "0 → -1",
+          "focus": "mon.mossback_warrens_c1_l1_e1_1",
+          "phase_slot": "minor"
+        },
+        {
+          "round": 2,
+          "actor": "pc",
+          "kind": "attack",
+          "target": "mon.mossback_warrens_c1_l1_e1_1",
+          "opening": false,
+          "cost": {
+            "resource": "mp",
+            "amount": 14,
+            "before": 58,
+            "after": 44
+          },
+          "skill": "mage.arcane_wave",
+          "skill_name": "Arcane Wave",
+          "area_band": "ENGAGED",
+          "raw": 25.5,
+          "raw_text": "8 + INT 6×1.25 + MATK 10 = 25.5",
+          "strikes": [
+            {
+              "target": "mon.mossback_warrens_c1_l1_e1_1",
+              "power": 25.5,
+              "defense": 1,
+              "post_def": 24.5,
+              "variance": 1.01,
+              "final": 25,
+              "absorbed": 0,
+              "hp_before": 6,
+              "hp_after": 0,
+              "steps": [
+                "Raw 25.5",
+                "MDEF 1: max(25.5-1, 25.5×0.10) = 24.5",
+                "×1.01 variance = 24.745",
+                "round once = 25"
+              ],
+              "defeated": true
+            }
+          ],
+          "pending_xp_added": 130,
+          "band": "ENGAGED",
+          "phase_slot": "major"
+        },
+        {
+          "round": 3,
+          "actor": "mon.mossback_warrens_c1_l1_e1_2",
+          "kind": "sprint",
+          "dir": "closer",
+          "focus": "pc",
+          "from": 1,
+          "via": 0,
+          "to": -1,
+          "change": "1 → 0 → -1",
+          "why": "closing distance"
+        },
+        {
+          "round": 3,
+          "actor": "npc.dole",
+          "kind": "attack",
+          "target": "mon.mossback_warrens_c1_l1_e1_2",
+          "opening": false,
+          "cost": {
+            "resource": "sta",
+            "amount": 5,
+            "before": 90,
+            "after": 85
+          },
+          "skill": "weapon.strike",
+          "skill_name": "Weapon Strike",
+          "raw": 20,
+          "raw_text": "4 + STR 8×1.25 + ATK 6 = 20",
+          "strikes": [
+            {
+              "target": "mon.mossback_warrens_c1_l1_e1_2",
+              "power": 20,
+              "defense": 2,
+              "post_def": 18,
+              "variance": 0.92,
+              "final": 17,
+              "absorbed": 0,
+              "hp_before": 22,
+              "hp_after": 5,
+              "steps": [
+                "Raw 20",
+                "DEF 2: max(20-2, 20×0.10) = 18",
+                "×0.92 variance = 16.56",
+                "round once = 17"
+              ]
+            }
+          ],
+          "band": "ENGAGED",
+          "weapon": "S axe"
+        },
+        {
+          "round": 3,
+          "actor": "npc.hild",
+          "kind": "sprint",
+          "dir": "closer",
+          "focus": "mon.mossback_warrens_c1_l1_e1_2",
+          "from": 2,
+          "via": 1,
+          "to": 0,
+          "change": "2 → 1 → 0",
+          "why": "closing distance (no attack reaches)"
+        }
+      ],
+      "selection": {
+        "id": "6a962278-861e-48ce-bbf1-94c94f72a87d",
+        "kind": "phase",
+        "steps": [
+          {
+            "kind": "move",
+            "id": "25fb1dfd-2b0e-4adb-bc5c-799b328c4429",
+            "dir": "closer",
+            "target": "mon.mossback_warrens_c1_l1_e1_1"
+          },
+          {
+            "id": "6a962278-861e-48ce-bbf1-94c94f72a87d",
+            "kind": "attack",
+            "skill": "mage.arcane_wave",
+            "approach": false,
+            "target": "mon.mossback_warrens_c1_l1_e1_1",
+            "band": "ENGAGED",
+            "aim": "band"
+          }
+        ]
+      },
+      "mp": 44,
+      "turns": 1,
+      "errors": 0
+    },
+    "wave": {
+      "round": 3,
+      "current": "pc",
+      "entered": [
+        "pc",
+        "mon.mossback_warrens_c1_l1_e1_1",
+        "mon.mossback_warrens_c1_l1_e1_2",
+        "npc.dole",
+        "npc.hild"
+      ],
+      "hp": {
+        "pc": 80,
+        "mon.mossback_warrens_c1_l1_e1_1": 0,
+        "mon.mossback_warrens_c1_l1_e1_2": 5,
+        "npc.dole": 63,
+        "npc.hild": 115
+      },
+      "records": [
+        {
+          "round": 2,
+          "actor": "pc",
+          "kind": "move",
+          "dir": "closer",
+          "from": 0,
+          "to": -1,
+          "change": "0 → -1",
+          "focus": "mon.mossback_warrens_c1_l1_e1_1",
+          "phase_slot": "minor"
+        },
+        {
+          "round": 2,
+          "actor": "pc",
+          "kind": "attack",
+          "target": "mon.mossback_warrens_c1_l1_e1_1",
+          "opening": false,
+          "cost": {
+            "resource": "mp",
+            "amount": 14,
+            "before": 58,
+            "after": 44
+          },
+          "skill": "mage.arcane_wave",
+          "skill_name": "Arcane Wave",
+          "area_band": "ENGAGED",
+          "raw": 25.5,
+          "raw_text": "8 + INT 6×1.25 + MATK 10 = 25.5",
+          "strikes": [
+            {
+              "target": "mon.mossback_warrens_c1_l1_e1_1",
+              "power": 25.5,
+              "defense": 1,
+              "post_def": 24.5,
+              "variance": 1.01,
+              "final": 25,
+              "absorbed": 0,
+              "hp_before": 6,
+              "hp_after": 0,
+              "steps": [
+                "Raw 25.5",
+                "MDEF 1: max(25.5-1, 25.5×0.10) = 24.5",
+                "×1.01 variance = 24.745",
+                "round once = 25"
+              ],
+              "defeated": true
+            }
+          ],
+          "pending_xp_added": 130,
+          "band": "ENGAGED",
+          "phase_slot": "major"
+        },
+        {
+          "round": 3,
+          "actor": "mon.mossback_warrens_c1_l1_e1_2",
+          "kind": "sprint",
+          "dir": "closer",
+          "focus": "pc",
+          "from": 1,
+          "via": 0,
+          "to": -1,
+          "change": "1 → 0 → -1",
+          "why": "closing distance"
+        },
+        {
+          "round": 3,
+          "actor": "npc.dole",
+          "kind": "attack",
+          "target": "mon.mossback_warrens_c1_l1_e1_2",
+          "opening": false,
+          "cost": {
+            "resource": "sta",
+            "amount": 5,
+            "before": 90,
+            "after": 85
+          },
+          "skill": "weapon.strike",
+          "skill_name": "Weapon Strike",
+          "raw": 20,
+          "raw_text": "4 + STR 8×1.25 + ATK 6 = 20",
+          "strikes": [
+            {
+              "target": "mon.mossback_warrens_c1_l1_e1_2",
+              "power": 20,
+              "defense": 2,
+              "post_def": 18,
+              "variance": 0.92,
+              "final": 17,
+              "absorbed": 0,
+              "hp_before": 22,
+              "hp_after": 5,
+              "steps": [
+                "Raw 20",
+                "DEF 2: max(20-2, 20×0.10) = 18",
+                "×0.92 variance = 16.56",
+                "round once = 17"
+              ]
+            }
+          ],
+          "band": "ENGAGED",
+          "weapon": "S axe"
+        },
+        {
+          "round": 3,
+          "actor": "npc.hild",
+          "kind": "sprint",
+          "dir": "closer",
+          "focus": "mon.mossback_warrens_c1_l1_e1_2",
+          "from": 2,
+          "via": 1,
+          "to": 0,
+          "change": "2 → 1 → 0",
+          "why": "closing distance (no attack reaches)"
+        }
+      ],
+      "selection": {
+        "id": "6a962278-861e-48ce-bbf1-94c94f72a87d",
+        "kind": "phase",
+        "steps": [
+          {
+            "kind": "move",
+            "id": "25fb1dfd-2b0e-4adb-bc5c-799b328c4429",
+            "dir": "closer",
+            "target": "mon.mossback_warrens_c1_l1_e1_1"
+          },
+          {
+            "id": "6a962278-861e-48ce-bbf1-94c94f72a87d",
+            "kind": "attack",
+            "skill": "mage.arcane_wave",
+            "approach": false,
+            "target": "mon.mossback_warrens_c1_l1_e1_1",
+            "band": "ENGAGED",
+            "aim": "band"
+          }
+        ]
+      },
+      "mp": 44,
+      "turns": 1,
+      "errors": 0
+    },
+    "followReceipt": [
+      "R3 · Alaric · Arcane Wave · Goblin Lookout B · ENGAGED · −14 MP",
+      "R3 · Goblin Lookout B · 26 Schaden · HP 5 → 0 · tot",
+      "Sieg · +165 EP"
+    ],
+    "followBooked": {
+      "entered": [],
+      "hp": {},
+      "records": [
+        {
+          "round": 3,
+          "actor": "pc",
+          "kind": "attack",
+          "target": "mon.mossback_warrens_c1_l1_e1_2",
+          "opening": false,
+          "cost": {
+            "resource": "mp",
+            "amount": 14,
+            "before": 44,
+            "after": 30
+          },
+          "skill": "mage.arcane_wave",
+          "skill_name": "Arcane Wave",
+          "area_band": "ENGAGED",
+          "raw": 25.5,
+          "raw_text": "8 + INT 6×1.25 + MATK 10 = 25.5",
+          "strikes": [
+            {
+              "target": "mon.mossback_warrens_c1_l1_e1_2",
+              "power": 25.5,
+              "defense": 2,
+              "post_def": 23.5,
+              "variance": 1.1,
+              "final": 26,
+              "absorbed": 0,
+              "hp_before": 5,
+              "hp_after": 0,
+              "steps": [
+                "Raw 25.5",
+                "MDEF 2: max(25.5-2, 25.5×0.10) = 23.5",
+                "×1.1 variance = 25.85",
+                "round once = 26"
+              ],
+              "defeated": true
+            }
+          ],
+          "pending_xp_added": 200,
+          "band": "ENGAGED"
+        }
+      ],
+      "selection": {
+        "id": "a2b9e153-5849-4244-ba11-d267ef3087a5",
+        "kind": "attack",
+        "skill": "mage.arcane_wave",
+        "approach": false,
+        "target": "mon.mossback_warrens_c1_l1_e1_2",
+        "band": "ENGAGED",
+        "aim": "target"
+      },
+      "mp": 30,
+      "turns": 1,
+      "errors": 0
+    },
+    "follow": {
+      "entered": [],
+      "hp": {},
+      "records": [
+        {
+          "round": 3,
+          "actor": "pc",
+          "kind": "attack",
+          "target": "mon.mossback_warrens_c1_l1_e1_2",
+          "opening": false,
+          "cost": {
+            "resource": "mp",
+            "amount": 14,
+            "before": 44,
+            "after": 30
+          },
+          "skill": "mage.arcane_wave",
+          "skill_name": "Arcane Wave",
+          "area_band": "ENGAGED",
+          "raw": 25.5,
+          "raw_text": "8 + INT 6×1.25 + MATK 10 = 25.5",
+          "strikes": [
+            {
+              "target": "mon.mossback_warrens_c1_l1_e1_2",
+              "power": 25.5,
+              "defense": 2,
+              "post_def": 23.5,
+              "variance": 1.1,
+              "final": 26,
+              "absorbed": 0,
+              "hp_before": 5,
+              "hp_after": 0,
+              "steps": [
+                "Raw 25.5",
+                "MDEF 2: max(25.5-2, 25.5×0.10) = 23.5",
+                "×1.1 variance = 25.85",
+                "round once = 26"
+              ],
+              "defeated": true
+            }
+          ],
+          "pending_xp_added": 200,
+          "band": "ENGAGED"
+        }
+      ],
+      "selection": {
+        "id": "a2b9e153-5849-4244-ba11-d267ef3087a5",
+        "kind": "attack",
+        "skill": "mage.arcane_wave",
+        "approach": false,
+        "target": "mon.mossback_warrens_c1_l1_e1_2",
+        "band": "ENGAGED",
+        "aim": "target"
+      },
+      "mp": 30,
+      "turns": 1,
+      "errors": 0
+    }
+  },
+  "pageErrors": [],
+  "calls": [
+    {
+      "purpose": "narrator",
+      "finished": true,
+      "durationMs": 1353
+    },
+    {
+      "purpose": "extract",
+      "finished": true,
+      "durationMs": 300
+    },
+    {
+      "purpose": "narrator",
+      "finished": true,
+      "durationMs": 2451
+    },
+    {
+      "purpose": "extract",
+      "finished": true,
+      "durationMs": 304
+    },
+    {
+      "purpose": "narrator",
+      "finished": true,
+      "durationMs": 1690
+    },
+    {
+      "purpose": "extract",
+      "finished": true,
+      "durationMs": 336
+    }
+  ]
+}

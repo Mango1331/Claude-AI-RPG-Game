@@ -4,6 +4,7 @@ Wegweiser zu Berichten, nicht zweite Statusdatei. Aktuelle Arbeiten und Freigabe
 
 ## Aktuelle Entwicklungsgrundlage
 
+- **Feinschliff I .294 auf A0** · [Abschlussbericht, direkte Vergleiche und ST-Paket](AVERETH_FEINSCHLIFF_I/README.md) · [Bestandsprüfung und offene Fragen](AVERETH_FEINSCHLIFF_I/BESTAND.md)
 - **Lebendige Welt · Forschung auf .293** · [Bericht und Entscheidungsvorlage](AVERETH_LEBENDIGE_WELT/README.md) · [Acht Jagdgründe](AVERETH_LEBENDIGE_WELT/Jagdgruende.html)
 - **Heldenatelier .293 auf A0** · [Übernahme, Tests und Paket](AVERETH_WERKSTATT_CHARAKTER/UEBERNAHME.md) · [Replay-Prüfung](AVERETH_WERKSTATT_CHARAKTER/REPLAY_293.md) · [Prototyp mit gemeinsamer Anprobe](AVERETH_WERKSTATT_CHARAKTER/SAGA.md) · [Studien](AVERETH_WERKSTATT_CHARAKTER/README.md)
 - **Avereth · Gesamtatlas .292 auf A0** · [Produktübernahme, ST-Messungen und Installation](AVERETH_ATLAS/UEBERNAHME.md) · [Desktop-Kartentisch](AVERETH_ATLAS/Kartentisch.html) · [Persönliche Prüfpfade](AVERETH_ATLAS/README.md) · [Kartenbaukasten und Nachweise](AVERETH_ATLAS/WERKSTATT.md)

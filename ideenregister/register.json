@@ -10509,8 +10509,8 @@
     "durch": "Fachplan Handels-HUD .207",
     "hinweis": "P2-UX"
    },
-   "besitzstand": "Mengenwähler im Handels-HUD .207; .281 (Etappe 5, ENT-354/360): Zeilenstatus je Position (settled, sold), Teilkauf und Neubepreisung lassen übrige Positionen und den Rest bestehen, genannte Menge vor Muster, bestätigter Vorrat an der Buchungsgrenze; Gegenreview 2 Nr. 19: Katalog zeigt nach Teilkauf den Rest",
-   "rest": "Verhandeln übernimmt HUD-Teilmengen nicht; Warenkorb über mehrere Angebote; Stapelanzeige (B14, ENT-366).",
+   "besitzstand": "Mengenwähler im Handels-HUD .207; .281 (Etappe 5, ENT-354/360): Zeilenstatus je Position (settled, sold), Teilkauf und Neubepreisung lassen übrige Positionen und den Rest bestehen, genannte Menge vor Muster, bestätigter Vorrat an der Buchungsgrenze; Gegenreview 2 Nr. 19: Katalog zeigt nach Teilkauf den Rest. Der direkte Tresen unterstützt mehrere passende Positionen derselben Richtung beim selben Händler. Der Korb zeigt auch ausgefilterte Waren, Teilmengen und Zeilensummen. Ungültige Eingaben sperren die gemeinsame Bestätigung.",
+   "rest": "Übernahme der gewählten Teilmenge in die freie Verhandlung bleibt offen.",
    "bedingung": "",
    "leitplanke": "",
    "einwaende": [],
@@ -10526,7 +10526,8 @@
     "ENT-361",
     "ENT-366",
     "ENT-376",
-    "ENT-383"
+    "ENT-383",
+    "ENT-490"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -10560,10 +10561,14 @@
     [
      "OR282: Paketbestellung/Unterkunft abgeschlossen, HUD-Dienste mit Menge > 1 bleiben gesonderter Komfortpunkt",
      "recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#17-unabhängige-gpt-restabnahme-c01"
+    ],
+    [
+     "Feinschliff I · Produktprüfung und Pflege .294",
+     "recherche/AVERETH_FEINSCHLIFF_I/README.md"
     ]
    ],
    "quellen_d": "Handels-HUD-Plan, U08H §6.2, GPT-04",
-   "beobachtung": "Wirtschaftsreview B3–B5/B16/U3/U4/U6: WP1-B und gemeinsame Handelsgrenze beschlossen. Unabhängige Positionen/echte Pakete trennen, Restbestand und Repricing, explizite Mengen/Preisgrenzen und bestätigten Vorrat schützen. B14 zunächst Gruppenanzeige, Identitäten/Ansprüche erhalten; I2 persönliche Gegenpartei. Kein automatischer Ablauf nach beliebiger Frist. Kurzfristiges Stabilisierungspaket nach .280-Abgleich, keine bestätigte Behebung. .281: GPT-Gegenreview 1 E5-03/07/08 (Positionswahl über spätere Verkäufe, Rest bei unverändertem Preis mit neuer Zeile) für den Korrekturpatch nach .281. S13-B (ENT-376) klärt Angebotsdauer: spätere Begegnung erlaubt neues Angebot, innerhalb der Begegnung verbindlich; Teilmengen und tatsächlich gebundener Preis erhalten. GPT-282-03/ENT-383: Neubepreisung nur bei echter späterer Begegnung bzw. wirksam ausgehandelt, nicht durch neue Ankerspanne."
+   "beobachtung": "Wirtschaftsreview B3–B5/B16/U3/U4/U6: WP1-B und gemeinsame Handelsgrenze beschlossen. Unabhängige Positionen/echte Pakete trennen, Restbestand und Repricing, explizite Mengen/Preisgrenzen und bestätigten Vorrat schützen. B14 zunächst Gruppenanzeige, Identitäten/Ansprüche erhalten; I2 persönliche Gegenpartei. Kein automatischer Ablauf nach beliebiger Frist. Kurzfristiges Stabilisierungspaket nach .280-Abgleich, keine bestätigte Behebung. .281: GPT-Gegenreview 1 E5-03/07/08 (Positionswahl über spätere Verkäufe, Rest bei unverändertem Preis mit neuer Zeile) für den Korrekturpatch nach .281. S13-B (ENT-376) klärt Angebotsdauer: spätere Begegnung erlaubt neues Angebot, innerhalb der Begegnung verbindlich; Teilmengen und tatsächlich gebundener Preis erhalten. GPT-282-03/ENT-383: Neubepreisung nur bei echter späterer Begegnung bzw. wirksam ausgehandelt, nicht durch neue Ankerspanne. Abgleich A0 .294 am 15.12.2026 · Der direkte Tresen unterstützt mehrere passende Positionen derselben Richtung beim selben Händler. Der Korb zeigt auch ausgefilterte Waren, Teilmengen und Zeilensummen. Ungültige Eingaben sperren die gemeinsame Bestätigung."
   },
   {
    "id": "HANDEL-06",
@@ -11337,8 +11342,8 @@
     "durch": "Nutzer",
     "hinweis": ""
    },
-   "besitzstand": "Boardkarten/Etage .157, Zugkarte D5 .272, Korrekturen .276; Tod in Ergebnis- und Statuszeile; keine kostenlose Rettung",
-   "rest": "eigene Todeskarte CHARACTER DEAD; eigene Karte mit Swipe-Hinweis nicht belegt (ungeprüft im Spiel)",
+   "besitzstand": "Boardkarten/Etage .157, Zugkarte D5 .272, Korrekturen .276; Tod in Ergebnis- und Statuszeile; keine kostenlose Rettung. Bei Tod zeigt die Bühne einen Abschied mit Chronik und Rückweg zum ST-Chat. Kampf und Rast entfallen.",
+   "rest": "Besondere Hinweise zu Swipe und Regenerate nach Spielende bleiben offen.",
    "bedingung": "",
    "leitplanke": "kein Knopf ohne echte Funktion",
    "einwaende": [],
@@ -11347,7 +11352,8 @@
    "codebelege": [],
    "siehe": [
     "UI-31",
-    "ENT-474"
+    "ENT-474",
+    "ENT-490"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -11398,10 +11404,14 @@
     [
      "Bühne IV · Reise und Handel",
      "recherche/AVERETH_UI_EXPERIMENT_IV/REISE_UND_HANDEL.md"
+    ],
+    [
+     "Feinschliff I · Produktprüfung und Pflege .294",
+     "recherche/AVERETH_FEINSCHLIFF_I/README.md"
     ]
    ],
    "quellen_d": "K04",
-   "beobachtung": "UI-Experiment II (.290, 4b246b8f) · Gebuchte Spezialbeute, gemeinsame Aufstiege und Entwicklung werden nach den Kampfphasen inszeniert. Gewöhnliche Transfers erscheinen kurz. Bühne III (.290, b27ca6c6) · U33-09. Kleine und große schließbare Anzeigen mit besonderem Siegel bei Elite, Boss, Entwicklung und Beute. Richtwert und Auszahlung getrennt. Bühne IV (.290, b5a52d87) · P34-05. Bis zu drei repräsentative Gegenstände und vier Münzgrößen. Der exakte Goldbetrag bleibt sichtbar."
+   "beobachtung": "UI-Experiment II (.290, 4b246b8f) · Gebuchte Spezialbeute, gemeinsame Aufstiege und Entwicklung werden nach den Kampfphasen inszeniert. Gewöhnliche Transfers erscheinen kurz. Bühne III (.290, b27ca6c6) · U33-09. Kleine und große schließbare Anzeigen mit besonderem Siegel bei Elite, Boss, Entwicklung und Beute. Richtwert und Auszahlung getrennt. Bühne IV (.290, b5a52d87) · P34-05. Bis zu drei repräsentative Gegenstände und vier Münzgrößen. Der exakte Goldbetrag bleibt sichtbar. Abgleich A0 .294 am 15.12.2026 · Bei Tod zeigt die Bühne einen Abschied mit Chronik und Rückweg zum ST-Chat. Kampf und Rast entfallen."
   },
   {
    "id": "UI-04",
@@ -11413,7 +11423,7 @@
     "durch": "Nutzer",
     "hinweis": ""
    },
-   "besitzstand": "Spielerziele per intent.set (GOALS im HUD), „Wege & Ziele“ .271; aktive Aufträge mit Ziel, „Wege & Ziele“",
+   "besitzstand": "Spielerziele per intent.set (GOALS im HUD), „Wege & Ziele“ .271; aktive Aufträge mit Ziel, „Wege & Ziele“. Verfolgte Aufträge und persönliche Favoriten im Ortsbuch helfen bei der Orientierung. Ein dauerhaftes Kampfziel bleibt eine eigene Frage.",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
@@ -11423,7 +11433,9 @@
    "codebelege": [
     "content/commands.json intent.set"
    ],
-   "siehe": [],
+   "siehe": [
+    "ENT-490"
+   ],
    "klassifikation": "INV „teilweise“ (Rest: frei angeheftetes Ziel), REG „umgesetzt“. Spielerziele lassen sich seit intent.set festlegen → umgesetzt; Anheften per Klick wäre Komfort.",
    "kennungen": [
     "K20.K06",
@@ -11442,10 +11454,14 @@
     [
      "Bericht D §3 (UI-04)",
      "recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#35-bedienung"
+    ],
+    [
+     "Feinschliff I · Produktprüfung und Pflege .294",
+     "recherche/AVERETH_FEINSCHLIFF_I/README.md"
     ]
    ],
    "quellen_d": "K06",
-   "beobachtung": "Anheften eines Ziels per Klick wäre zusätzlicher Komfort"
+   "beobachtung": "Anheften eines Ziels per Klick wäre zusätzlicher Komfort Abgleich A0 .294 am 15.12.2026 · Verfolgte Aufträge und persönliche Favoriten im Ortsbuch helfen bei der Orientierung. Ein dauerhaftes Kampfziel bleibt eine eigene Frage."
   },
   {
    "id": "UI-06",
@@ -11457,7 +11473,7 @@
     "durch": "Nutzer (User21/.277, 30.11.2026)",
     "hinweis": "User21 UI-08; umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend)"
    },
-   "besitzstand": "F8 .274; .277: deckende Kästen, Wege enden am Rand, Beschriftung höchstens zwei Zeilen („Teil n“). Reste N13/C13 siehe H-A16.",
+   "besitzstand": "F8 .274; .277: deckende Kästen, Wege enden am Rand, Beschriftung höchstens zwei Zeilen („Teil n“). Reste N13/C13 siehe H-A16. Der Ebenenstand zählt besuchte und bekannte Räume. Das Ortsbuch zeigt offen zurückgelassene eigene Gegenstände in besuchten Räumen.",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
@@ -11469,7 +11485,8 @@
     "UI-I1",
     "ENT-25",
     "UI-31",
-    "ENT-473"
+    "ENT-473",
+    "ENT-490"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -11519,10 +11536,14 @@
     [
      "Bühne III · Aufnahmen und Varianten",
      "recherche/AVERETH_UI_EXPERIMENT_III/GALERIE.md"
+    ],
+    [
+     "Feinschliff I · Produktprüfung und Pflege .294",
+     "recherche/AVERETH_FEINSCHLIFF_I/README.md"
     ]
    ],
    "quellen_d": "Q5",
-   "beobachtung": "UI-Experiment II (.290, 4b246b8f) · Die aktive Karte zeichnet belegte Korridore und den Rückweg. Der Archivplan zeigt bekannte Räume ohne Fernsteuerung. Bühne III (.290, b27ca6c6) · U33-15. Im Ortsbaum vom bekannten Dungeon zur Gildenhalle springen. Bestätigte Reise bleibt eine eigene Handlung."
+   "beobachtung": "UI-Experiment II (.290, 4b246b8f) · Die aktive Karte zeichnet belegte Korridore und den Rückweg. Der Archivplan zeigt bekannte Räume ohne Fernsteuerung. Bühne III (.290, b27ca6c6) · U33-15. Im Ortsbaum vom bekannten Dungeon zur Gildenhalle springen. Bestätigte Reise bleibt eine eigene Handlung. Abgleich A0 .294 am 15.12.2026 · Der Ebenenstand zählt besuchte und bekannte Räume. Das Ortsbuch zeigt offen zurückgelassene eigene Gegenstände in besuchten Räumen."
   },
   {
    "id": "UI-07",
@@ -11947,14 +11968,14 @@
    "id": "UI-22",
    "domaene": "UI",
    "titel": ".275/.276-Restpunkte (R3 C2–C14, R4 N1–N22, GPT-01–05, T6, Bildschirmleser/Zoom)",
-   "status": "nicht umgesetzt",
+   "status": "teilweise",
    "entscheidung": {
     "stand": "zurückgestellt",
     "durch": "Nutzer",
-    "hinweis": "nach Spieltest User21"
+    "hinweis": "Nach User21 zurückgestellt, einzelne Bedienpunkte durch Feinschliff I aufgegriffen."
    },
-   "besitzstand": "",
-   "rest": "R3/R4-Befunde, Zwischenfortschritt in Zugkarte, Mengenwahl bei Stapeln, Touch/Screenreader/Zoom",
+   "besitzstand": "Teilmenge beim Aufheben und Fallenlassen, Tastaturnavigation und Browserzoom im Atlas, schmale Ansichten im ST-Test.",
+   "rest": "Weitere R3/R4-Befunde, Zwischenfortschritt in Zugkarte und umfassende Touch-, Bildschirmleser- und Zoomprüfung.",
    "bedingung": "Auswertung User21; Forschung A nur zielgerichtet",
    "leitplanke": "",
    "einwaende": [],
@@ -11962,7 +11983,8 @@
    "forschung": "A",
    "codebelege": [],
    "siehe": [
-    "ENT-318"
+    "ENT-318",
+    "ENT-490"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -11996,10 +12018,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ],
+    [
+     "Feinschliff I · Produktprüfung und Pflege .294",
+     "recherche/AVERETH_FEINSCHLIFF_I/README.md"
     ]
    ],
    "quellen_d": "K276 §6, G276, F275",
-   "beobachtung": "Fable U2–U6/W10/W13: Zugkarten-Details bei Neuzeichnung, Skilltext-Dopplung, Weltpanel, HUD-Einstellungen, Scrollverhalten; gezielt beobachten bzw. bei passender UI-Wartung beheben."
+   "beobachtung": "Fable U2–U6/W10/W13: Zugkarten-Details bei Neuzeichnung, Skilltext-Dopplung, Weltpanel, HUD-Einstellungen, Scrollverhalten; gezielt beobachten bzw. bei passender UI-Wartung beheben. Abgleich A0 .294 am 15.12.2026 · Teilmenge beim Aufheben und Fallenlassen, Tastaturnavigation und Browserzoom im Atlas, schmale Ansichten im ST-Test."
   },
   {
    "id": "UI-23",
@@ -12289,7 +12315,7 @@
     "durch": "Nutzer (15.12.2026)",
     "hinweis": "ENT-486 und ENT-488 bestätigen die Übernahme der Bühne mit Handel und die Integration des Gesamtatlas auf A0."
    },
-   "besitzstand": "Bekannte Orte, Verbindungen und beobachtete Wege im Ortsbuch. Auf A0 ab .292 zusätzlich geografischer Atlas mit Kartenpfad, Filter, Standort, Auftragsmarkern und bekannten Eskortenstrecken.",
+   "besitzstand": "Bekannte Orte, Verbindungen und beobachtete Wege im Ortsbuch. Auf A0 ab .292 zusätzlich geografischer Atlas mit Kartenpfad, Filter, Standort, Auftragsmarkern und bekannten Eskortenstrecken. Lokale Favoriten und Kartenansicht beim Wiederöffnen am selben Ort. Der Stern führt zum bekannten Eintrag.",
    "rest": "",
    "bedingung": "",
    "leitplanke": "keine erfundene Geometrie, keine unbekannten Orte",
@@ -12302,7 +12328,8 @@
     "UI-31",
     "ENT-473",
     "WELT-33",
-    "ENT-488"
+    "ENT-488",
+    "ENT-490"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -12352,10 +12379,14 @@
     [
      "Gesamtatlas auf A0 · .292",
      "recherche/AVERETH_ATLAS/UEBERNAHME.md"
+    ],
+    [
+     "Feinschliff I · Produktprüfung und Pflege .294",
+     "recherche/AVERETH_FEINSCHLIFF_I/README.md"
     ]
    ],
    "nutzen": "Bekannte Siedlungen, Orte und tatsächlich bekannte Verbindungen außerhalb von Dungeons; bessere Orientierung und Reiseentwürfe, keine erfundene Geometrie oder Offenlegung unbekannter Orte.",
-   "beobachtung": "Forschung I: schematische Kartenentwürfe als Autorenartefakt; im Spiel nur Projektion aus Spielerwissen. User24 (.283): Vorschlag des Spielers, im Reise-HUD zuerst übergeordnete Ziele zu zeigen und von dort wie im Dungeon eine Ortsansicht mit den jeweils bekannten Unterorten zu öffnen. Ziel ist mehr Platz bei vielen bekannten Wegen. Keine Umsetzungsentscheidung. UI-Experiment II (.290, 4b246b8f) · Welt, Reich, Umland, Stadt und Dungeon mit drei Darstellungen, stabilen Ankern beim Anhängen und gemessenem Zoomfix. Die Verknüpfung der vorherigen Station verändert keine Ortseltern. Bühne III (.290, b27ca6c6) · U33-15/16. Klarere Spielkarte und direkte Hierarchie stehen im Versuch bereit. Die feste Geografie bleibt offen. Bühne IV (.290, b5a52d87) · P34-04. PULSE-Band bei bestätigtem Zwischenhalt. Ankunft nach offenem Ereignis hat Vorrang. Die Freigabe umfasst Orientierung und die vorhandene Reiseoberfläche. Ein eigener Wegplaner bleibt zurückgestellt."
+   "beobachtung": "Forschung I: schematische Kartenentwürfe als Autorenartefakt; im Spiel nur Projektion aus Spielerwissen. User24 (.283): Vorschlag des Spielers, im Reise-HUD zuerst übergeordnete Ziele zu zeigen und von dort wie im Dungeon eine Ortsansicht mit den jeweils bekannten Unterorten zu öffnen. Ziel ist mehr Platz bei vielen bekannten Wegen. Keine Umsetzungsentscheidung. UI-Experiment II (.290, 4b246b8f) · Welt, Reich, Umland, Stadt und Dungeon mit drei Darstellungen, stabilen Ankern beim Anhängen und gemessenem Zoomfix. Die Verknüpfung der vorherigen Station verändert keine Ortseltern. Bühne III (.290, b27ca6c6) · U33-15/16. Klarere Spielkarte und direkte Hierarchie stehen im Versuch bereit. Die feste Geografie bleibt offen. Bühne IV (.290, b5a52d87) · P34-04. PULSE-Band bei bestätigtem Zwischenhalt. Ankunft nach offenem Ereignis hat Vorrang. Die Freigabe umfasst Orientierung und die vorhandene Reiseoberfläche. Ein eigener Wegplaner bleibt zurückgestellt. Abgleich A0 .294 am 15.12.2026 · Lokale Favoriten und Kartenansicht beim Wiederöffnen am selben Ort. Der Stern führt zum bekannten Eintrag."
   },
   {
    "id": "UI-I2",
@@ -12639,7 +12670,7 @@
     "durch": "Nutzer (Ideenvorrat 30.11.)",
     "hinweis": "Erweiterungsidee, kein Implementierungsauftrag"
    },
-   "besitzstand": "#audit als Prüfansicht; F4 ältere HUDs eingeklappt/gedämpft",
+   "besitzstand": "#audit als Prüfansicht; F4 ältere HUDs eingeklappt/gedämpft. Bühnenoptionen für Bewegung, Klang und Darstellung sowie lokale Atlasansicht und Ortsfavoriten.",
    "rest": "individuell konfigurierbare Anzeige (F4 b/c: ältere HUDs ausblenden, Einstellung immer/nur ältere/nie)",
    "bedingung": "nach Spielerfahrung (F4)",
    "leitplanke": "",
@@ -12650,7 +12681,8 @@
    "siehe": [
     "UI-23",
     "ENT-72",
-    "ENT-473"
+    "ENT-473",
+    "ENT-490"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -12680,10 +12712,14 @@
     [
      "Bühne III · Umsetzung und Abnahme",
      "recherche/AVERETH_UI_EXPERIMENT_III/README.md"
+    ],
+    [
+     "Feinschliff I · Produktprüfung und Pflege .294",
+     "recherche/AVERETH_FEINSCHLIFF_I/README.md"
     ]
    ],
    "nutzen": "Anzeigeumfang, historische HUDs und Informationsdichte nach Spielerpräferenz anpassen; F4 zunächst wie beschlossen beibehalten.",
-   "beobachtung": "E4-C: gezielte Standard-Ausblendung redundanter alter HUDs beschlossen; vollständige individuelle HUD-Konfiguration darüber hinaus bleibt Ideenvorrat. Bühne III (.290, b27ca6c6) · U33-10/13. Bühnenwahl lokal je Kampagne. Klassische Anzeige weiterhin erreichbar."
+   "beobachtung": "E4-C: gezielte Standard-Ausblendung redundanter alter HUDs beschlossen; vollständige individuelle HUD-Konfiguration darüber hinaus bleibt Ideenvorrat. Bühne III (.290, b27ca6c6) · U33-10/13. Bühnenwahl lokal je Kampagne. Klassische Anzeige weiterhin erreichbar. Abgleich A0 .294 am 15.12.2026 · Bühnenoptionen für Bewegung, Klang und Darstellung sowie lokale Atlasansicht und Ortsfavoriten."
   },
   {
    "id": "UI-I7",
@@ -12777,7 +12813,7 @@
     "durch": "Nutzer (Freigabe nach Sichtung und GPT-Review)",
     "hinweis": "Produktübernahme .293, ENT-489."
    },
-   "besitzstand": "Suche, Filter, Sortierung sowie Raster, Karten und Liste im bestehenden Inventar.",
+   "besitzstand": "Suche, Filter, Sortierung sowie Raster, Karten und Liste im bestehenden Inventar. Die Suche im Gepäck lässt die dargestellte Figur bestehen.",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
@@ -12787,7 +12823,8 @@
    "codebelege": [],
    "siehe": [
     "ENT-366",
-    "ENT-489"
+    "ENT-489",
+    "ENT-490"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -12812,10 +12849,14 @@
     [
      "Produktintegration des Heldenateliers auf A0 · .293",
      "recherche/AVERETH_WERKSTATT_CHARAKTER/UEBERNAHME.md"
+    ],
+    [
+     "Feinschliff I · Produktprüfung und Pflege .294",
+     "recherche/AVERETH_FEINSCHLIFF_I/README.md"
     ]
    ],
    "nutzen": "Gegenstände auch in langen Kampagnen schnell finden, z. B. nach Kategorie, Name oder Auftragsbezug; baut auf E7 auf.",
-   "beobachtung": "B14: erst Gruppendarstellung mechanisch gleichwertiger Stapel mit tatsächlichen IDs/Quantitäten; keine Pflicht zu echter Verschmelzung. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Raster, Karten und Liste am selben Bestand erprobt, einschließlich 98 Testpositionen, getrennter Filter für Rang und Qualität und Sortierung nach dem resultierenden Kampfwert. Übernahme .293 auf A0 am 15.12.2026 · Suche, Filter, Sortierung sowie Raster, Karten und Liste im bestehenden Inventar."
+   "beobachtung": "B14: erst Gruppendarstellung mechanisch gleichwertiger Stapel mit tatsächlichen IDs/Quantitäten; keine Pflicht zu echter Verschmelzung. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Raster, Karten und Liste am selben Bestand erprobt, einschließlich 98 Testpositionen, getrennter Filter für Rang und Qualität und Sortierung nach dem resultierenden Kampfwert. Übernahme .293 auf A0 am 15.12.2026 · Suche, Filter, Sortierung sowie Raster, Karten und Liste im bestehenden Inventar. Abgleich A0 .294 am 15.12.2026 · Die Suche im Gepäck lässt die dargestellte Figur bestehen."
   },
   {
    "id": "TECH-01",
@@ -15137,15 +15178,15 @@
    "id": "UI-29",
    "domaene": "UI",
    "titel": "Verständliche Meldung bei Bindungsfehlern zwischen HUD-Auswahl und Worten (HUD-B09)",
-   "status": "teilweise",
+   "status": "umgesetzt",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (Auftrag „Designvereinfachungen, nutzerorientierter OpenRouter-Naturtest und experimentelle Weiterentwicklung“, 10.12.2026; D6)",
-    "hinweis": "ENT-433 (D6, Variante C); umgesetzt nur im Experimentstand, keine Produktübernahme. Zuvor Reviewer-Vorschlag aus dem Mechanik-Naturtest."
+    "hinweis": "ENT-433 (D6, Variante C). Die frühere Beschränkung auf den Experimentzweig entfiel mit der Architekturübernahme."
    },
-   "besitzstand": "Nur Experimentstand `experiment/287-architecture-simplification`, nicht im regulären Stand A0 `851f6278` (D6 `f28ad574`/`315f6773`, HUD-18 in N5 `4f58f7d3`, HUD-19 in N6 `adb2d3ca`, empfohlener Stand N8 `b7dc9559`): Meldung „Nicht ausgeführt – HUD-Auswahl und Text widersprechen sich …“ mit Auswahl, Textzitat, Widerspruch und Korrekturwegen, interne Ursache als `code`; leere Zusatzfelder, offener Kapitulationsadressat und leerer Plan mit vollständiger Bindung blockieren nicht mehr.",
-   "rest": "Übernahme in einen regulären Stand (nicht beschlossen; A0 `851f6278` unverändert); HUD-Grundregeln (UI-30).",
-   "beobachtung": "Mechanik-Naturtest: Passen HUD-Auswahl und getippte Worte nicht zusammen, sieht der Spieler nur die interne Zeile („Unbekannte Felder in der Auswahlbindung“, „Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert“); M3-W-32063 #17, M4-E-31008 #17, M4-G-31015-T1 #15/#16. Die Ablehnung ist nach der Bindungsregel richtig, gebucht wird nichts. Fortschreibung 11.12.2026: Durch ENT-433 (D6) entschieden und im Experimentstand umgesetzt; D6 vereinfacht zusätzlich den Abgleich bei Planerrauschen. Nutzertest Phase 2: 8 echte Widersprüche richtig abgelehnt, mit Auswahl, Widerspruch und Korrekturweg, 0 Fehlbuchungen; Erklärungslücken führten zu HUD-18/HUD-19. Fortschreibung 13.12.2026: P26/P27 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand.",
+   "besitzstand": "Über die Architekturübernahme auf A0 enthalten (`b7dc9559`). Meldung mit Auswahl, Textzitat, Widerspruch und Korrekturwegen. Belegt in `src/action_input.js` sowie den Replays `nutzertest_conflict_words` und `nutzertest_mill_road`. Leere Zusatzfelder, offener Kapitulationsadressat und leerer Plan mit vollständiger Bindung blockieren nicht mehr.",
+   "rest": "",
+   "beobachtung": "Mechanik-Naturtest: Passen HUD-Auswahl und getippte Worte nicht zusammen, sieht der Spieler nur die interne Zeile („Unbekannte Felder in der Auswahlbindung“, „Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert“); M3-W-32063 #17, M4-E-31008 #17, M4-G-31015-T1 #15/#16. Die Ablehnung ist nach der Bindungsregel richtig, gebucht wird nichts. Fortschreibung 11.12.2026: Durch ENT-433 (D6) entschieden und im Experimentstand umgesetzt; D6 vereinfacht zusätzlich den Abgleich bei Planerrauschen. Nutzertest Phase 2: 8 echte Widersprüche richtig abgelehnt, mit Auswahl, Widerspruch und Korrekturweg, 0 Fehlbuchungen; Erklärungslücken führten zu HUD-18/HUD-19. Fortschreibung 13.12.2026: P26/P27 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand. Abgleich A0 .294 am 15.12.2026 · Die verständliche Ablehnung ist bereits auf A0 enthalten. HUD-Grundregeln werden getrennt in UI-30 geführt.",
    "bedingung": "",
    "leitplanke": "Bei echtem Widerspruch entscheidet die Engine nicht selbst; Rollenspieltext neben HUD-Aktionen bleibt erlaubt (ENT-433). Ursprünglich: Bindungsregel unverändert, nur die Rückmeldung.",
    "einwaende": [],
@@ -15155,7 +15196,8 @@
    "siehe": [
     "ENT-426",
     "ENT-433",
-    "UI-30"
+    "UI-30",
+    "ENT-490"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -15184,6 +15226,10 @@
     [
      "User29-Verbesserungspatch, Umsetzung und interne Abnahme (P26/P27, Experiment .288, nicht übernommen)",
      "recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md"
+    ],
+    [
+     "Feinschliff I · Produktprüfung und Pflege .294",
+     "recherche/AVERETH_FEINSCHLIFF_I/README.md"
     ]
    ]
   },
@@ -16229,11 +16275,11 @@
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (15.12.2026)",
-    "hinweis": "ENT-486 und ENT-488 bestätigen die Übernahme der Bühne mit Handel und die Integration des Gesamtatlas auf A0."
+    "hinweis": "ENT-486, ENT-488, ENT-489 und ENT-490 dokumentieren Bühne mit Handel, Atlas, Heldenatelier und Pflege."
    },
-   "besitzstand": "Spielbühne IV Plus mit Handel ab .291 auf A0 (ENT-486), ergänzt um den Gesamtatlas ab .292 (ENT-488). Charakterkarte, Inventar, Spellbook und Ausrüstungsplätze führen ins gemeinsame Heldenatelier.",
+   "besitzstand": "Spielbühne IV Plus mit Handel ab .291 auf A0 (ENT-486), ergänzt um den Gesamtatlas ab .292 (ENT-488). Charakterkarte, Inventar, Spellbook und Ausrüstungsplätze führen ins gemeinsame Heldenatelier. Kleine Bühnenpflege mit sieben Frisuren, überarbeiteter Lichtspur von Cleave und dezentem Kulissenlicht.",
    "rest": "Endgültige Ablösung früherer HUDs bleibt offen.",
-   "beobachtung": "Erster integrierter Experimentstand dfcc537a auf Basis von .290 (bc4de733). Die konkreten Grafiken, Anordnungen und Varianten sind Versuchsergebnisse. Die sechs verbindlichen Antworten aus den persönlichen Bedienproben stehen in ENT-465 bis ENT-470. User32 erprobte die erste Bühne. Runde II auf 4b246b8f ergänzt drei Kampfvarianten, Atlas, Figuren, Ausrüstung, Beute und unverbindliche Entwürfe. ENT-471 und ENT-472 ergänzen die Nutzerentscheidungen. Das Experiment liegt außerhalb der regulären Linie. Die persönliche Spielprobe von Runde II liegt als User33 vor. Bühne III (.290, b27ca6c6) · User33 wurde an 654 Ereignissen gegengeprüft. Runde III verbindet 34 Kulissen, neue Figuren, 46 Effekte, einen gemeinsamen Übergang, alle 21 Startaktionen und eine lokale Galerie. Die drei Entscheidungen dieser Runde gelten für den Versuch. Die reguläre Übernahme bleibt offen. Bühne IV (.290, b5a52d87) · P34-01 bis 08 anhand der Aufnahmen nachgeprüft. Gemeinsame Hand- und Schulterführung, sichtbare Nahkontakte, je drei Warrior- und Rogue-Bewegungen, drei Wellen, 43 Formen im lokalen Baukasten. Durchgehende Zielwahl und Rückkehr in ST, Schimmer bei bestätigtem Eigenschutz, unterscheidbare Reise- und Handelsfolgen. Die Auswahl der gestalterischen Varianten bleibt vorläufig. IV Plus (217958ba) · P34-09 nach Abschluss von IV. Die drei Klassen behalten ihre Optik in der Szene, beim Zielen, im Kampf, auf Reisen und am Ladentisch. Acht Kostümproben im Atelier. IV Plus (9e570721) · Persönliche Standards pro Fähigkeit. Die Galerie hat 94 Proben mit weiterhin wählbaren Alternativen. Ausrüstungsformen, Wahrnehmung und Figurenkontinuität ergänzt. Gegenprüfung und persönliche Freigabe offen. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Drei interaktive Ansichten mit der persönlichen IV-Plus-Figur. Codex empfiehlt eine gemeinsame Charakteransicht mit Anprobe, einer Buchseite für Details und Zugriff auf Künste von der Bühne. Heldenatelier · Chronikprobe vom 15.12.2026 ohne Produktänderung. Persönliche Sichtung der konsolidierten Oberfläche mit Bühne, Sternensaal für Charakter und Gepäck sowie Reisebuch für Künste und Chronik ausstehend. Übernahme der Bühne mit Handel auf A0 am 15.12.2026 bestätigt. Übernahme .293 auf A0 am 15.12.2026 · Charakterkarte, Inventar, Spellbook und Ausrüstungsplätze führen ins gemeinsame Heldenatelier. Forschung Lebendige Welt (.293, keine neue Freigabe). Im .293-Prüfkorpus nennt das Atelier Proven, die Engine-Zeile für den Narrator Novice. Gemeinsamen Leser prüfen. Die Bühnenprobe mit acht sichtbaren Zielen ergibt 58,4 s Rezeptdauer bei 1× in einem Eröffnungszug.",
+   "beobachtung": "Erster integrierter Experimentstand dfcc537a auf Basis von .290 (bc4de733). Die konkreten Grafiken, Anordnungen und Varianten sind Versuchsergebnisse. Die sechs verbindlichen Antworten aus den persönlichen Bedienproben stehen in ENT-465 bis ENT-470. User32 erprobte die erste Bühne. Runde II auf 4b246b8f ergänzt drei Kampfvarianten, Atlas, Figuren, Ausrüstung, Beute und unverbindliche Entwürfe. ENT-471 und ENT-472 ergänzen die Nutzerentscheidungen. Das Experiment liegt außerhalb der regulären Linie. Die persönliche Spielprobe von Runde II liegt als User33 vor. Bühne III (.290, b27ca6c6) · User33 wurde an 654 Ereignissen gegengeprüft. Runde III verbindet 34 Kulissen, neue Figuren, 46 Effekte, einen gemeinsamen Übergang, alle 21 Startaktionen und eine lokale Galerie. Die drei Entscheidungen dieser Runde gelten für den Versuch. Die reguläre Übernahme bleibt offen. Bühne IV (.290, b5a52d87) · P34-01 bis 08 anhand der Aufnahmen nachgeprüft. Gemeinsame Hand- und Schulterführung, sichtbare Nahkontakte, je drei Warrior- und Rogue-Bewegungen, drei Wellen, 43 Formen im lokalen Baukasten. Durchgehende Zielwahl und Rückkehr in ST, Schimmer bei bestätigtem Eigenschutz, unterscheidbare Reise- und Handelsfolgen. Die Auswahl der gestalterischen Varianten bleibt vorläufig. IV Plus (217958ba) · P34-09 nach Abschluss von IV. Die drei Klassen behalten ihre Optik in der Szene, beim Zielen, im Kampf, auf Reisen und am Ladentisch. Acht Kostümproben im Atelier. IV Plus (9e570721) · Persönliche Standards pro Fähigkeit. Die Galerie hat 94 Proben mit weiterhin wählbaren Alternativen. Ausrüstungsformen, Wahrnehmung und Figurenkontinuität ergänzt. Gegenprüfung und persönliche Freigabe offen. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Drei interaktive Ansichten mit der persönlichen IV-Plus-Figur. Codex empfiehlt eine gemeinsame Charakteransicht mit Anprobe, einer Buchseite für Details und Zugriff auf Künste von der Bühne. Heldenatelier · Chronikprobe vom 15.12.2026 ohne Produktänderung. Persönliche Sichtung der konsolidierten Oberfläche mit Bühne, Sternensaal für Charakter und Gepäck sowie Reisebuch für Künste und Chronik ausstehend. Übernahme der Bühne mit Handel auf A0 am 15.12.2026 bestätigt. Übernahme .293 auf A0 am 15.12.2026 · Charakterkarte, Inventar, Spellbook und Ausrüstungsplätze führen ins gemeinsame Heldenatelier. Forschung Lebendige Welt (.293, keine neue Freigabe). Im .293-Prüfkorpus nennt das Atelier Proven, die Engine-Zeile für den Narrator Novice. Gemeinsamen Leser prüfen. Die Bühnenprobe mit acht sichtbaren Zielen ergibt 58,4 s Rezeptdauer bei 1× in einem Eröffnungszug. Abgleich A0 .294 am 15.12.2026 · Kleine Bühnenpflege mit sieben Frisuren, überarbeiteter Lichtspur von Cleave und dezentem Kulissenlicht.",
    "bedingung": "Nachweis der Funktionsabdeckung, unabhängiger Gegenreview und persönlicher Usertest vor der Entscheidung über eine Übernahme.",
    "leitplanke": "Die Bühne ersetzt die Festlegung auf ausschließlich Layout A aus MP-D1. Ein zweites vollständiges Foliant-Layout entfällt. Manuell geöffnete Bücher und alternative Leseansichten bleiben möglich. ST verwaltet den Verlauf und die Speicherung. Die Umschaltung bleibt reversibel. Alte Nachrichten-HUDs erst nach belegter Abdeckung im Experiment ausblenden und gespeicherte Inhalte erhalten.",
    "einwaende": [],
@@ -16262,7 +16308,8 @@
     "ENT-476",
     "ENT-477",
     "ENT-488",
-    "ENT-489"
+    "ENT-489",
+    "ENT-490"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -16427,6 +16474,10 @@
     [
      "Lebendige Welt · Forschung auf .293",
      "recherche/AVERETH_LEBENDIGE_WELT/README.md"
+    ],
+    [
+     "Feinschliff I · Produktprüfung und Pflege .294",
+     "recherche/AVERETH_FEINSCHLIFF_I/README.md"
     ]
    ]
   },
@@ -30382,6 +30433,44 @@
     [
      "Replay-Prüfung vor dem Heldenatelier",
      "recherche/AVERETH_WERKSTATT_CHARAKTER/REPLAY_293.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-490",
+   "titel": "Gezielter Feinschliff an der integrierten Spielbühne",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Pflegeauftrag nach UI-Phase I)",
+   "gueltig": "gilt",
+   "grund": "Bestehende Gestaltung und Bedienung nach Bestandsprüfung eigenständig verfeinern und nach technischer Abnahme auf A0 übernehmen. Verbindliche Standardgesten und Mechanik wahren. Größere Designänderungen und eine Umbenennung von Arcane Wave erfordern eine gesonderte Entscheidung. Die persönliche Sichtung der Ausführung steht aus.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "15.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-477",
+    "ENT-486",
+    "ENT-488",
+    "ENT-489",
+    "UI-03",
+    "UI-04",
+    "UI-06",
+    "UI-22",
+    "UI-29",
+    "UI-31",
+    "UI-I1",
+    "UI-I6",
+    "UI-I8",
+    "HANDEL-05"
+   ],
+   "belege": [
+    [
+     "Feinschliff I · Produktprüfung und Pflege .294",
+     "recherche/AVERETH_FEINSCHLIFF_I/README.md"
+    ],
+    [
+     "Bestandsprüfung und Abgrenzung",
+     "recherche/AVERETH_FEINSCHLIFF_I/BESTAND.md"
     ]
    ]
   }

@@ -1,0 +1,4 @@
+Register: 209 Einträge, 490 Entscheidungen, 409 historische Kennungen, 362 Aliase
+Umsetzung: umgesetzt 46, nicht umgesetzt 89, teilweise 73, ungeklärt 1
+Entscheidung: beschlossen 120, zurückgestellt 40, vorgeschlagen 31, gewünscht 12, zur Entscheidung 4, abgelehnt 2
+OK

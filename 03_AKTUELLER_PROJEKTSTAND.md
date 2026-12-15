@@ -27,7 +27,7 @@ Gleiche Versionsnummer bedeutet nicht gleicher Commit. Lokaler Installations-SHA
 | **Weltkarte Ebene 1** | [Phase 1](recherche/AVERETH_WELTERWEITERUNG_PHASE_1/README.md) abgeschlossen, ENT-478/479. Fünf Reiche und zwei unabhängige Randgebiete; Crownheart am Zusammenfluss, Valedorn Binnenland, keine sechste Großmacht, ca. 1.940 × 1.340 km nur gestalterisch. [ENT-480](ideenregister/REGISTER.md#ent-480) · Beide Kontinentansichten angenommen, dauerhaft erhalten und später umschaltbar. |
 | **Weltkarte Ebene 2** | In Arbeit · sieben feste Land- und Gebietskarten mit flächendeckend benannten Landschaften. Keine Produktintegration. |
 | **Quests** | [Nutzer-GPT-Diskussion](recherche/DISKUSSION_USER_GPT_WELTERWEITERUNG_QUESTS_WELTKARTE_20261215.md): freieres Brett, räumbarer Dungeon, weiterer Kampfauftrag, Einstieg unter L5, größere Levelvarianz, echte Abenteuer. Forschung mit Claude vorgesehen, kein fertiger Fachplan oder Produktauftrag. |
-| **Charakterwerkstatt** | Kreative UI-Forschung zu Charakter, Fähigkeiten, Ausrüstung beauftragt; [Bestandsaufnahme](recherche/AVERETH_WERKSTATT_CHARAKTER/BESTAND.md) gepusht (`1252bbd6`). Kein Produktauftrag; Folgeergebnisse live prüfen. |
+| **Charakterwerkstatt** | [Heldenatelier](recherche/AVERETH_WERKSTATT_CHARAKTER/README.md) als Designstudie abgeschlossen. Drei interaktive Entwürfe für Charakter, Künste, Werdegang und Gepäck mit sieben Beispielständen. [Vergleich und offene Auswahl](recherche/AVERETH_WERKSTATT_CHARAKTER/AUSWERTUNG.md). Keine Produktübernahme. |
 | **Laufende Pflege** | Kleine UI-/Mechanikverbesserungen nach Bedarf; keine weitere allgemeine UI-Großrunde. Cleave/Frisuren später, Arcane-Wave-Name offen, IMM-Medienprüfung offen. |
 
 **Atlas:** ENT-478: Ebene 1/2 vollständig vorgegeben; Ebene 3/4 hybrid und dauerhaft gemerkt. Eine Karte gleichzeitig, Ansichtswechsel ohne Reise. Spielerwissen, Weltbestand, Weltgedächtnis und Erreichbarkeit getrennt. [Fachquelle](recherche/AVERETH_WELTERWEITERUNG_PHASE_1/03_ATLAS.md).
@@ -40,7 +40,7 @@ Gleiche Versionsnummer bedeutet nicht gleicher Commit. Lokaler Installations-SHA
 
 ## Nächste Schritte
 
-Persönliche IV-Plus-Spielprobe nach eigener Entscheidung; reguläre Übernahme erst nach ausdrücklicher Freigabe. Parallel die beauftragte Welt- und Charakterforschung fortführen; Questforschung gesondert starten. Keine automatische Produktänderung.
+Persönliche IV-Plus-Spielprobe nach eigener Entscheidung; reguläre Übernahme erst nach ausdrücklicher Freigabe. Parallel die Weltforschung fortführen, die Charakterentwürfe persönlich vergleichen und die Questforschung gesondert starten. Keine automatische Produktänderung.
 
 <a id="maßgebliche-quellen"></a>
 

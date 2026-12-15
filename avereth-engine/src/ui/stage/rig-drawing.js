@@ -144,9 +144,11 @@ function arm(j,type,c,plate,far,weapon) {
         weapon==='knife'?blade(-51,steel[2]):propArt(weapon);
     const fill=plate?plate[2]:mage?'#dd9267':hide;
     const draw=weapon==='bow'&&!far;
-    const fingers=draw?place(1,1,group(ink(fill,'M-3 -5 5 -6 8 -4 5 0 8 2 6 5 0 5Z')+
-        pen(line,1.3,'M0 -1 5 0M0 2 6 3'),'data-joint="fingers"')):'';
-    const hand=j(far?'farHand':'hand',0,28,propLayer(prop,weapon)+mitten(fill,!prop&&!draw&&(mage||!weapon))+fingers);
+    const palm=draw?ink(fill,'M-7 -4 -2 -7 8 -7 8 -4 2 -2 5 4 2 7 -6 6Z')+
+        group(ink(fill,'M-2 -3 8 -4 11 -1 8 1 11 3 6 6 -1 5Z')+
+            pen(line,1.4,'M1 0 8 1M1 3 7 4')+pen(shine,1.2,'M2 -2 7 -2'),'data-joint="fingers"'):
+        mitten(fill,!prop&&(mage||!weapon));
+    const hand=j(far?'farHand':'hand',0,28,propLayer(prop,weapon)+palm);
     const lower=j(far?'farElbow':'elbow',0,28,
         ink(leather,'M-9 0Q0 -13 9 0L5 27H-6Z')+cuff(plate||iron,27)+hand);
     const upper=ink(c[0],'M-11 -3 9 0 9 22 5 30 -9 27Z')+

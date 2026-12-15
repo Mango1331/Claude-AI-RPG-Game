@@ -36,11 +36,12 @@ export function propArt(type) {
             ink(steel,'M-6 -17V-73L4 -87 7 -71 6 -17Z')+fill(sun,'M3 -84 5 -73 4 -20 -1 -20Z')+
             pen('#49435b','M-2 -69 -2 -25'))+ink(brass,'M-14 -17 -5 -13 12 -17 10 -10 -11 -9Z')+
             pen(gold,'M-11 -15 -5 -12 10 -15')+stud(0,-12);
-        case 'bow':return ink('#964931','M-8 -55Q15 -30 6 0Q15 30 -8 55Q4 36 0 0Q4 -36 -8 -55Z')+
-            pen(gold,'M-6 -50Q6 -29 4 -14 M-6 50Q6 29 4 14')+place(-8,0,'<g data-joint="bowstring" transform="scale(.02 1)">'+
+        case 'bow':return ink('#78392c','M-12 -57 -6 -54Q13 -34 7 -6V6Q13 34 -6 54L-12 57 -7 48Q4 31 0 6V-6Q4 -31 -7 -48Z')+
+            fill('#d68c4e','M-7 -51Q10 -32 5 -10L2 -12Q6 -28 -7 -51M-7 51Q10 32 5 10L2 12Q6 28 -7 51')+
+            pen(gold,'M-7 -52Q6 -30 4 -17 M-7 52Q6 30 4 17 M-1 -9H8M-1 9H8 M-8 -50 -3 -52 M-8 50 -3 52')+place(-8,0,'<g data-joint="bowstring" transform="scale(.02 1)">'+
                 '<path d="M0 -53 -72 0 0 53" fill="none" stroke="#fff5cb" stroke-width="1.2" vector-effect="non-scaling-stroke"/></g>'+
-                '<g data-joint="arrow" opacity="0">'+pen(gold,'M0 0H82',2)+
-                fill(sun,'M76 -4 88 0 76 4Z M0 0 -5 -4 6 -4 12 0 6 4 -5 4Z')+'</g>');
+                '<g data-joint="arrow" opacity="0">'+pen(night,'M0 0H76',3.3)+pen(gold,'M0 0H76',1.8)+
+                ink(steel,'M72 -4 85 0 72 4 74 0Z')+fill(sun,'M74 -3 84 0H75Z M1 0 -4 -4 6 -4 12 0 6 4 -4 4Z')+'</g>');
         default:return '';
     }
 }

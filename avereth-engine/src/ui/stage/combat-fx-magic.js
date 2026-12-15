@@ -152,7 +152,8 @@ export function wave(c, { hand, targets, source, r, flight, age, time, colors, d
 // frame as the core so the spear keeps its point on very short casts too.
 function lance(c, length, radius, time, colors, detail) {
     const [shade, light, edge] = colors;
-    const L = Math.min(radius*3.84, Math.max(radius*1.54, length*1.24));
+    // The furthest spark trails by 1.16 L. Keep even that spark in front of the staff.
+    const L = Math.min(radius*3.84,length*.85);
     const h = Math.min(radius*.48, L*.21);
     glow(c, -L*.44, 0, L*.78, shade, .72, .57);
     glow(c, -L*.28, 0, L*.43, light, .8, .65);
@@ -212,7 +213,7 @@ export function projectile(c, { hand, fx, r, targets, colors, flight, age, time,
         c.rotate(Math.atan2(dy - Math.cos(p*Math.PI)*Math.PI*arc, dx));
         const size = .05 + .95*ease(p*2.58);
         c.scale(size, size);
-        if (fire) lance(c, L, r, time, colors, detail);
+        if (fire) lance(c, Math.hypot(x-hand.x,y-hand.y)/size, r, time, colors, detail);
         else {
             const R = r * (base ? .19 : .34);
             glow(c, -R, 0, R*4.2, shade, .73);

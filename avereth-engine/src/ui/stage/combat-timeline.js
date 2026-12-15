@@ -116,45 +116,47 @@ export function battleScore(result) {
     return score;
 }
 
-// Allocate slots for the largest simultaneous stack at each *visible* coordinate.
-// Slots persist for the scene, so a charge moves the attacker, never its target.
-// The presentation compresses long empty gaps without creating intermediate moves.
+// Keep the cast order of the selection scene at each shared coordinate.
+// Assign a slot to each *stay*, not each arrival: C can sprint before A
+// and B while retaining its position to their right on both ends. Two
+// nonconcurrent stays (e.g. transient waypoints) can reuse the same slot.
 export function stageSlots(cast,score) {
-    const peak=new Map(),occupants=new Map(),position=new Map(),initial=new Map();
-    const point=(x,slot)=>({x,slot});
+    const peak=new Map(),stays=new Map(),current=new Map(),initial=new Map();
+    const order=new Map(cast.map((f,i)=>[f.id,i]));
+    let instant=0;
     function arrive(id,x) {
-        const old=position.get(id);
-        if(old)occupants.get(old.x).delete(old.slot);
-        if(!occupants.has(x))occupants.set(x,new Set());
-        const taken=occupants.get(x);
-        let slot=0;
-        while(taken.has(slot))slot++;
-        taken.add(slot);
-        peak.set(x,Math.max(peak.get(x)||0,slot+1));
-        const place=point(x,slot);
-        position.set(id,place);
+        const old=current.get(id);
+        if(old)old.end=++instant;
+        const place={x,slot:0};
+        const stay={place,start:instant,end:Infinity,rank:order.get(id)};
+        current.set(id,stay);
+        if(!stays.has(x))stays.set(x,[]);
+        stays.get(x).push(stay);
         return place;
     }
-    // At a shared coordinate put the first mover on the edge they leave by.
-    // This avoids drawing them across every stationary nameplate in the group.
-    const departure=new Map();
-    for(const [i,{e}] of score.entries()) {
-        if(e.kind==='path' && !departure.has(e.actor))
-            departure.set(e.actor,Math.sign(e.to-e.from)*(score.length-i));
-    }
-    const order=f=>departure.get(f.id) || 0;
-    for(const f of [...cast].sort((a,b)=>order(a)-order(b))) {
+    for(const f of cast) {
         const col=f.x??(f.id==='pc'?0:Math.max(0,bandRank(f.band)));
         initial.set(f.id,arrive(f.id,col));
     }
     const trips=new Map();
     for(const beat of score) {
         const {e}=beat;
-        if(e.kind!=='path' || !position.has(e.actor))continue;
-        const path=[position.get(e.actor)];
+        if(e.kind!=='path' || !current.has(e.actor))continue;
+        const path=[current.get(e.actor).place];
         if(Number.isFinite(e.via))path.push(arrive(e.actor,e.via));
         path.push(arrive(e.actor,e.to));
         trips.set(beat,path);
+    }
+    for(const [x,visits] of stays) {
+        visits.sort((a,b)=>a.rank-b.rank);
+        for(const [i,s] of visits.entries()) {
+            for(let j=0;j<i;j++) {
+                const earlier=visits[j];
+                if(earlier.end>s.start && s.end>earlier.start)
+                    s.place.slot=Math.max(s.place.slot,earlier.place.slot+1);
+            }
+            peak.set(x,Math.max(peak.get(x)||0,s.place.slot+1));
+        }
     }
     const cells=[...peak.keys()].sort((a,b)=>a-b);
     const base=new Map();

@@ -7,7 +7,7 @@ import {deriveCharacter} from '../../derived.js';
 import {skillCostAmount,passiveTotals} from '../../passives.js';
 import {clone} from '../../util.js';
 import {combatLine} from './combat_line.js';
-import {knownHandle} from './visibility.js';
+import {knownHandle,awarenessOf} from './visibility.js';
 import {attackTargetHere} from '../../v4/scene_handles.js';
 
 function resources(current,fixed) {
@@ -46,6 +46,8 @@ export function combatView(state,revision,content,{relativeTo='pc'}={}) {
         const x=line?.x[id]??null;
         const where=x==null?{dx:null,steps:null,band:cur?.band??pos?.band??null}:relation(line,origin,id);
         return {id,label:label(id),role,status,x,...where,cover:cur?.cover || pos?.cover || 'none',
+            ...((role==='hostile' || role==='spectator' && targets.has(id)) &&
+                (status==='active' || status==='present') ? {awareness:awarenessOf(state,id)} : {}),
             sidestep:!!cur?.effects?.some(e=>e.kind==='sidestep'),
             target:!member && (targets.has(id) || spectators.includes(id)),
             movement:targets.has(id) && (!line || ['closer','away'].some(dir=>!projectMove(enc,'pc',dir,id,{state}).illegal)),

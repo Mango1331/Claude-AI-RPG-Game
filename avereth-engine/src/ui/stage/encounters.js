@@ -1,3 +1,4 @@
+import {perception} from './awareness.js';
 import { shortcuts, sneakControl } from './ways.js';
 import { travelOptions } from '../../v4/travel_options.js';
 import { localOffers, choosableOffer } from '../../trade_input.js';
@@ -85,6 +86,7 @@ export function bindPeople(host,api,people) {
         const title=document.createElement('strong');
         title.textContent=p.label;
         menu.append(title);
+        if(p.actions.attack)title.insertAdjacentHTML('beforeend',perception(p.awareness));
         function add(label,glyph,run,disabled=false,title){
             button({label,glyph,title,run:()=>{hide();run();},disabled},menu);
         }

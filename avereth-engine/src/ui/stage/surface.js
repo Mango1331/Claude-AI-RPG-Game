@@ -1,3 +1,4 @@
+import {perception} from './awareness.js';
 import { chooseHero } from './look-panel.js';
 import { battleArt } from './combat-art.js';
 import { portrait } from './portraits.js';
@@ -41,7 +42,7 @@ export function tableau(host,api,m){
         return `<span data-continuity="${esc(a.id)}"${face}>${html}</span>`;
     }
     const actors=[{id:'pc',label:m.name,kind:'pc',role:m.cls},...people.slice(0,4)];
-    host.innerHTML=`<div class="avs-troupe">${actors.map((a,i)=>`<button data-actor="${i}" ${!i && m.dead?'class="avs-fallen"':''}>${standing(a)}<strong>${esc(a.label)}${a.role && String(a.label).toLowerCase()!==String(a.role).toLowerCase()?`<small>${esc(a.role)}</small>`:''}</strong></button>`).join('')}</div>
+    host.innerHTML=`<div class="avs-troupe">${actors.map((a,i)=>`<button data-actor="${i}" ${!i && m.dead?'class="avs-fallen"':''}>${standing(a)}<strong>${esc(a.label)}${a.role && String(a.label).toLowerCase()!==String(a.role).toLowerCase()?`<small>${esc(a.role)}</small>`:''}${a.hostile || a.kind==='creature' && a.actions?.attack ? perception(a.awareness):''}</strong></button>`).join('')}</div>
         <div class="avs-interact" role="group" hidden></div><div class="avs-doors"></div>
         <div class="avs-context">${m.dead?'<strong>Gefallen · Verlauf in ST prüfen</strong>':''}
         ${people.length?`<button data-avs-open="people">Anwesend · ${people.length}</button>`:''}

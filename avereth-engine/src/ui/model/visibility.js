@@ -5,6 +5,11 @@ import { groundAccess } from '../../v4/features.js';
 import { sceneHandle } from '../../v4/scene_handles.js';
 
 export const visibleHere = (s, id) => !!s.entities?.[id] && !!s.scene?.present?.includes(id) && visibleToPc(s, id);
+// Missing or stale information cannot imply that a target is unaware.
+export function awarenessOf(s,id) {
+    const level=visibleHere(s,id) && s.scene.awareness?.[id];
+    return ['aware','unaware','suspicious'].includes(level)?level:'unknown';
+}
 export const visiblePeople = (s) => (s.scene?.present || []).filter(id => id !== 'pc' && visibleHere(s, id));
 
 export const visibleGround = (s, o) => !o?.hidden && !s.features?.[o?.in]?.hidden && groundAccess(s, o).ok;

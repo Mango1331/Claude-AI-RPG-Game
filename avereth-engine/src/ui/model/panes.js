@@ -7,7 +7,7 @@ import { questVisible } from '../../content.js';
 import { contractReady, contractSettlement, readyText, goalText } from '../../v4/guild.js';
 import { isV2 } from '../../v4/contract_terms.js';
 import { goalState } from '../../v4/objectives.js';
-import { knownHandle, knownRole, knownSeller, visibleGround, visiblePeople } from './visibility.js';
+import { awarenessOf, knownHandle, knownRole, knownSeller, visibleGround, visiblePeople } from './visibility.js';
 import { sideOf } from '../../v4/scene_handles.js';
 import { statusOf } from '../../knowledge.js';
 import { featuresAt } from '../../v4/features.js';
@@ -22,8 +22,6 @@ import { characterRows } from '../../hud.js';
 import { skillDetails } from '../../commands.js';
 import { takeBlocked, adminBlocked } from '../../v4/native_actions.js';
 import { formatGold } from '../../economy.js';
-// the HUD's own reading of awareness (src/hud.js): one of the three the engine records, else unknown
-const awarenessOf = (s, id) => (['aware', 'unaware', 'suspicious'].includes(s.scene.awareness?.[id]) ? s.scene.awareness[id] : 'unknown');
 
 /**
  * Active contracts and quests: title, state, the goal and whether it is ready (the engine's own count). E6: what can be

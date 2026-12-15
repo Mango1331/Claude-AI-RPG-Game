@@ -181,7 +181,7 @@ export function createScene(host,api,result,score,variant) {
             if(a.pools.hp && Number.isFinite(h.after))a.pools.hp.value=h.after;
             a.refresh();a.play(h.absorbed && !lost?'block':h.critical?'stagger':'hit',clock,h.defeated?640:875,
                 from?.type==='skeleton' && !from.f.weapon && b.recipe.fx==='strike' ? {variant:b.recipe.variant || 'rake'}:undefined);
-            if(h.critical)add(a.number,'small','ac-block','Kritisch');
+            if(h.critical)add(a.number,'small','ac-block','Hinterhalt');
         }
     }
     function down(b,clock) {

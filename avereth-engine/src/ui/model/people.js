@@ -4,7 +4,7 @@
 // remembers them). Never their values, possessions, attitude, secret facts or anchors. The actions are the existing
 // ones: a draft to speak to them, the trade pane with them, handing something over, marking them in "Kampf beginnen"
 // (no attack), the party's invitation (a request: the person decides). No click creates consent, knowledge or a bond.
-import { knownHandle, knownRole, visiblePeople } from './visibility.js';
+import { awarenessOf, knownHandle, knownRole, visiblePeople } from './visibility.js';
 import { sideOf, attackTargetHere } from '../../v4/scene_handles.js';
 import { statusOf, momentsWith, sharedHistory, historyText, playerLabel } from '../../knowledge.js';
 import { agreementsWith } from '../../context.js';
@@ -13,8 +13,6 @@ import { partyControls } from './party_visible.js';
 import { carriedObjects, heldUnits } from '../../v4/trade.js';
 import { formatClock } from '../../util.js';
 
-/** The awareness the HUD shows (one of the three the engine records, else unknown). */
-const awarenessOf = (s, id) => (['aware', 'unaware', 'suspicious'].includes(s.scene.awareness?.[id]) ? s.scene.awareness[id] : 'unknown');
 export const PERSON_FIELDS = ['id', 'label', 'kind', 'role', 'band', 'awareness', 'dead', 'hostile', 'party', 'agreements', 'history', 'moments', 'actions'];
 
 export function peopleModel(s, content) {

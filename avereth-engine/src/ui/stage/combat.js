@@ -1,3 +1,4 @@
+import {perception} from './awareness.js';
 import {activeWard,glint} from './combat-aegis.js';
 // The tactical stage is a second input surface for the installed composer. No send
 // handler, target fallback, saved choice or combat simulation lives in this module.
@@ -130,7 +131,7 @@ function field(v,panel,api,cs,a,p) {
         const flip=!list && (left?-1:1)!==basis;
         const attrs=`data-avs-figure="${esc(id)}" data-continuity="${esc(id)}" data-role="${role}"${affected?' data-impact':''}${chosen?' data-chosen':''}${move?' data-step':''}`;
         return button(attrs,`<span class="ac-art" aria-hidden="true"${flip?' data-flip':''}>${illustration}</span><span class="ac-caption"><b>${esc(label)}</b>
-            <small>${esc(tag)}</small>${list || !v.line || f.x==null?`<small>${esc(place)}</small>`:''}${health(f.pools?.hp)}
+            ${f.awareness?perception(f.awareness):''}<small>${esc(tag)}</small>${list || !v.line || f.x==null?`<small>${esc(place)}</small>`:''}${health(f.pools?.hp)}
             ${flag?`<strong>${flag}</strong>`:''}</span>`,selectable?panel.move?move:chosen:null,!selectable || api.blocked || cs.busy);
     }
     const grid=new Map();

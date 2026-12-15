@@ -27,7 +27,7 @@ function describe(e,name,item) {
     if(e.kind==='hit') {
         const hp=Number.isFinite(e.before) && Number.isFinite(e.after)?' · HP '+e.before+' → '+e.after:'';
         const amount=Number.isFinite(e.damage)?' · '+e.damage+' Schaden':'';
-        const critical=e.critical?' · Kritisch':'';
+        const critical=e.critical?' · Hinterhalt · Kritisch':'';
         const barrier=e.absorbed?' · '+e.absorbed+' absorbiert':'';
         return name(e.target)+amount+critical+barrier+hp+(e.dead?' · tot':e.defeated?' · besiegt':'');
     }

@@ -1073,7 +1073,7 @@ button.choosePlace[aria-pressed=true]{background:none;color:var(--ink)}
 }
 
 /* Switch to a scrollable constellation for large collections. */
-.skyMap:has(.aster:nth-of-type(16)){display:flex;flex-wrap:wrap;gap:12px;align-content:start;overflow:auto;aspect-ratio:auto;max-height:48vh}
+.skyMap:has(.aster:nth-of-type(16)){display:flex;flex-wrap:wrap;gap:16px;justify-content:center;padding:8px;align-content:start;overflow:auto;aspect-ratio:auto;max-height:48vh}
 .skyMap:has(.aster:nth-of-type(16)) > svg{display:none}
 .skyMap:has(.aster:nth-of-type(16)) :is(.aster,.axis){position:relative;transform:none;inset:auto!important}
-.skyMap:has(.aster:nth-of-type(16)) .axis{width:100%;margin-bottom:8px}
+.skyMap:has(.aster:nth-of-type(16)) .axis{width:100%;aspect-ratio:auto;border-radius:4px;padding:8px;flex-direction:row;margin-bottom:8px;outline:none}

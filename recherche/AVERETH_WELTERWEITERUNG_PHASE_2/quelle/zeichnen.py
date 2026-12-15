@@ -295,7 +295,7 @@ class Sheet:
         title=self.title+(' · Politische Ansicht' if self.pol else ' · Geografische Ansicht')
         body=layer('ground','Meer und Nachbarn',rect(0,0,self.w,self.h,DARK)+f'<g clip-path="url(#window)">{base}</g>')
         body+=layer('regions','Landschaften und Relief',self.group(land))
-        body+=layer('grain','Papier',rect(0,0,self.w,self.h,'url(#grain)','opacity=".53"'))
+        body+=layer('papier','Papier',rect(0,0,self.w,self.h,'url(#grain)','opacity=".53"'))
         body+=layer('streams','Gewässer und Wege',self.group(network+draw(self.focus,'none',INK,2.4)+draw(self.focus,'none',GOLD,1.1)))
         body+=layer('markers','Orte',''.join(self.notes)+icons)
         body+=layer('lettering','Beschriftung',words)

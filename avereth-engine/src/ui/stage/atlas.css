@@ -364,3 +364,6 @@
 @container field (max-width:760px) {
     .avs-doors .avs-sneak { padding:4px 7px; font-size:12px; }
 }
+
+.avs-sheet[data-book=atlas]:has(.avs-world){bottom:2vh;top:calc(var(--avs-y) + 4px)}
+#avs-book .avs-world{height:100%;color:#fde8b9}

@@ -16,6 +16,16 @@ export async function journey({page, idle, fixture, status, shot, hold, calls, t
         }
         throw new Error('Missing ' + name + ' call, observed ' + sequence(start));
     };
+    async function checkAtlas(key, snapshot) {
+        const before = calls.length;
+        await click('.avs-head [data-avs-open=atlas]');
+        await page.locator('.avs-world #board[data-ready=world]').waitFor();
+        await click('.avs-world #locate');
+        await page.locator('.avs-world #board[data-ready]:not([data-ready=world])').waitFor();
+        check[key+'Atlas'] = await page.locator('.avs-world .player').count() === 1
+            && snapshot.place === (await status()).place && before === calls.length;
+        await click('#avs-back');
+    }
     const record = async (key,start) => {
         const s = {...await status(), calls:sequence(start)};
         if (await active()) {
@@ -142,6 +152,7 @@ export async function journey({page, idle, fixture, status, shot, hold, calls, t
         await waitForCall(start,'narrator');
         await idle();
         const s = await record(key,start);
+        await checkAtlas(key,s);
         check[key] = await sameTurn(s) && (key !== 'swipe' || s.swipe === 1);
     }
     start = calls.length;
@@ -183,6 +194,7 @@ export async function journey({page, idle, fixture, status, shot, hold, calls, t
     await updated.dispose();
     await idle();
     const edited = await record('edited',start);
+    await checkAtlas("edit",edited);
     check.nativeEdit = await page.evaluate(text => SillyTavern.getContext().chat.some(m=>m.mes === text),revised)
         && edited.events < stop.events && edited.mp === free.mp && edited.revision !== stop.revision && !edited.calls;
     await page.evaluate(() => SillyTavern.getContext().reloadCurrentChat());
@@ -191,6 +203,7 @@ export async function journey({page, idle, fixture, status, shot, hold, calls, t
     check.restoredOnReload = await active();
     await page.locator('#avs-pools .avs-pool').first().waitFor();
     const reload = await record('reload',start);
+    await checkAtlas("reload",reload);
     check.reload = reload.revision === edited.revision && reload.events === edited.events && reload.mp === edited.mp && !reload.calls;
     check.returnToST = await leave() && (await status()).revision === edited.revision;
     await shot('native');

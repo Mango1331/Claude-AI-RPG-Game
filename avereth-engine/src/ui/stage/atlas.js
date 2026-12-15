@@ -588,3 +588,29 @@ export function mountAtlas(container, api) {
         root.remove();
     };
 }
+
+// The normal Atlas opens the geographic book. The existing journal remains
+// responsible for travel controls, search, surveyed rooms and observed exits.
+export function mountWorldBook(container, api) {
+    const target = api.placeId?.target;
+    if (target && target !== 'world') {
+        const dispose = mountAtlas(container, target === 'journal' ? {...api, placeId:api.placeId.id} : api);
+        container.querySelector('.at-links').prepend(button('at-shortcut','Weltatlas',()=>api.open('atlas',{target:'world'})));
+        return dispose;
+    }
+    const host = block('avs-world','Atlas wird geöffnet …');
+    container.append(host);
+    const journal = id => api.open('atlas',{target:'journal',id});
+    let closed = false, dispose;
+    import('./world/view.js').then(async view => {
+        if (closed) return;
+        const sheets = await view.loadSheets();
+        if (!closed) dispose = view.show(host, api, sheets, journal);
+    }).catch(error => {
+        if (closed) return;
+        console.warn('[Avereth] Atlas', error);
+        container.replaceChildren(block('at-note','Karten nicht verfügbar. Installation prüfen.'),
+            button('at-home','Ortsbuch & Reisen',()=>journal()));
+    });
+    return () => { closed = true; dispose?.(); host.remove(); };
+}

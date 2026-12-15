@@ -20,6 +20,7 @@ export function atlasTour(file) {
         const open = async () => {
             if (await first('#avs-enter').isVisible()) await page.click('#avs-enter');
             await first('.avs-head [data-avs-open=atlas]').click();
+            await first('.avs-world #journal').click();
             await first('.at-home').waitFor({state:'visible'});
         };
         const close = () => page.keyboard.press('Escape');
@@ -161,6 +162,7 @@ export function pathsTour(file) {
             && await first('#avereth-travel-stealth input').isChecked() && await unchanged(end);
         await first('#avereth-action-clear').click();
         await first('.avs-head [data-avs-open=atlas]').click();
+        await first('.avs-world #journal').click();
         await click('.at-crumb','Duskreach');
         check.journal = await first('.at-edition').inputValue()==='game' && await page.locator('.at-trails .at-dots').count()===2;
         await picture('realm');

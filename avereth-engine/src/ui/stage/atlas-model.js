@@ -35,7 +35,11 @@ export function placeCaption(raw) {
     return { name, subtitle, where };
 }
 
-export function atlasModel(s, content) {
+export function activeAtlasQuests(s, content) {
+    return questsModel(s, content).filter(q => q.status === 'active' && (!s.quests[q.id].taker || s.quests[q.id].taker === 'pc'));
+}
+
+export function atlasModel(s, content, active = activeAtlasQuests(s, content)) {
     const { blocked, options, groups, party } = travelOptions(s, content);
     const known = Object.values(s.places || {}).filter(p => knownPlace(s, p.id));
     const places = Object.fromEntries(known.map(p => [p.id, p]));
@@ -80,7 +84,7 @@ export function atlasModel(s, content) {
     }
     const roots = [];
     for (const p of entries.values()) (entries.get(p.parent)?.children || roots).push(p.id);
-    for (const q of questsModel(s, content).filter(q => q.status === 'active' && (!s.quests[q.id].taker || s.quests[q.id].taker === 'pc'))) {
+    for (const q of active) {
         for (const [id, label] of [[q.target, 'Auftragsziel'], [q.hall, 'Abgabe']])
             entries.get(id)?.quests.push({ id: q.id, title: q.title, label });
     }

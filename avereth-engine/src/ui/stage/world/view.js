@@ -1,0 +1,511 @@
+import { layout } from './layout.js';
+import { icon, emblem } from './icons.js';
+import { indexSheets, projectAtlas } from './projection.js';
+
+// Only requested on first open. Hold immutable geography and at most three
+// recently decoded backgrounds. Failed requests can be retried on reopen.
+let sheets;
+async function json(key) {
+    const response = await fetch(new URL('./plates/' + key + '.json', import.meta.url));
+    if (!response.ok) throw Error('Atlas · ' + key + ' · ' + response.status);
+    return response.json();
+}
+export function loadSheets() {
+    return sheets ??= json('world').then(async world => indexSheets(world,
+        await Promise.all(world.filter(o => o.realm).map(o => json(o.id)))
+    )).catch(error => { sheets = null; throw error; });
+}
+const pictures = new Map();
+function picture(key) {
+    let promise = pictures.get(key);
+    if (!promise) {
+        // ST may serve the extension with revalidation. Both the decoder
+        // and the SVG layer use one blob and need just one server request.
+        promise = fetch(new URL('./plates/' + key + '.webp', import.meta.url)).then(async response => {
+            if (!response.ok) throw Error(key);
+            const image = new Image();
+            image.src = URL.createObjectURL(await response.blob());
+            try {
+                await image.decode();
+                return image;
+            } catch (error) {
+                URL.revokeObjectURL(image.src);
+                throw error;
+            }
+        }).catch(error => {
+            if (pictures.get(key) === promise) pictures.delete(key);
+            throw error;
+        });
+    }
+    pictures.delete(key);
+    pictures.set(key, promise);
+    if (pictures.size > 3) {
+        const first = pictures.keys().next().value;
+        pictures.get(first).then(img => URL.revokeObjectURL(img.src), () => {});
+        pictures.delete(first);
+    }
+    return promise;
+}
+
+export function show(host, api, index, journal) {
+ const model = projectAtlas(api.state, api.content, index)
+ const {db,at,jobs,targets,chain,project,isMap,visited,children:byParent} = model
+ const root=host.attachShadow({mode:'open'})
+ root.innerHTML=layout
+ const known=id=>!!db[id]
+ const quests=()=>Object.keys(jobs)
+ const holder=id=>isMap(id)?id:db[id].up
+ const level=id=>chain(id).length
+ const routes=()=>flags.goals?jobs.map(j=>j.route).filter(r=>r?.land===page):[]
+
+const types={world:'Kontinent',realm:'Land',scene:'Landschaft',city:'Stadt',village:'Dorf',wild:'Teilgebiet',ward:'Stadtviertel',D:'Dungeon',R:'Ruine',F:'Wald',H:'Jagdgebiet',site:'Entdeckung',service:'Anlaufstelle',guest:'Entdeckung'}
+function label(id){
+ const o=db[id]
+ if(o.t==='realm')return ['sued','nord'].includes(id)?'Freies Randgebiet':'Reich'
+ if(o.t==='service'&&o.tag!=='Bestand 3/3B')return o.tag
+ return o.art||types[o.t]
+}
+const map=el('map'),board=el('board'),labels=el('labels')
+const colors=['#d9b469','#66bb9e','#bc7141','#64a3b8','#d08b88','#99b669','#ccc18d']
+let token=0,cached='',frame,view,z=1,cx=0,cy=0,painting=0
+function bbox(o){
+ const [x,y,w,h]=o.box||[0,0,1500,1100]
+ const pad={realm:.05,scene:.08,wild:.105,ward:.09}[o.t]||0
+ return [x-w*pad,y-h*pad,w*(1+2*pad),h*(1+2*pad)]
+}
+function baseKey(id){
+ const o=db[id]
+ if(o.t==='world'||o.t==='realm')return id+'-'+mode
+ if(o.t==='wild')return o.up
+ return o.t==='ward'?o.up:id
+}
+function contour(d,fill='none',stroke='none',width=1,attr=''){
+ return `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" vector-effect="non-scaling-stroke" ${attr}/>`
+}
+function riverLine(){
+ return routes().map(r=>{
+   const d='M'+r.points.join(' ')
+   return '<g class="roadLine">'+contour(d,'none','#392318',7)+contour(d,'none','#ffda65',4)+contour(d,'none','#773f15',1.8,'stroke-dasharray="3 9"')+'</g>'
+ }).join('')
+}
+function regionHit(id,i){
+ const o=db[id],t=o.t
+ const amount={realm:0,scene:.018,ward:.14,wild:.14}[t]
+ const stroke={realm:'transparent',scene:'#493723',ward:'#ffe4a0',wild:'#463424'}[t]
+ let color=colors[i%colors.length],alpha=amount
+
+ return contour(o.d,color,stroke,t==='ward'?1.5:1,`class="hit" data-id="${id}" fill-opacity="${alpha}" stroke-opacity=".8"${t==='wild'?' stroke-dasharray="4 3"':''}`)
+}
+function decorate(){
+ const o=db[page],land=['scene','wild'].includes(o.t)
+ const list=targets(page).filter(id=>db[id].d)
+ const focus=o.t==='ward'||land
+ const clip=focus?`<clipPath id="focusClip"><path d="${o.d}"/></clipPath>`:''
+ const trim=focus?' clip-path="url(#focusClip)"':''
+ const boundaries=list.map(regionHit).join('')
+ const line=riverLine()
+ const highlight=flags.goals&&tracking&&project(jobs[tracking].target,page)
+ let mark=''
+ if(highlight&&db[highlight].d)mark=contour(db[highlight].d,'none','#634124',3.3)+contour(db[highlight].d,'none','#ffe070',2.1,'stroke-dasharray="5 6"')
+
+ const halo=land?contour(o.d,'none','#d4ac66',6)+contour(o.d,'none','#382f24',3):''
+ const scene=map.querySelector('#drawing')
+ scene.removeAttribute('clip-path')
+ if(land)scene.setAttribute('clip-path','url(#focusClip)')
+ // In der Stadt bleibt der angrenzende Häuserzug als abgedunkelter Kontext.
+ const shade=o.t==='ward'?contour('M-3000 -3000h9000v9000h-9000Z'+o.d,'#071b24','#ffe2a1',2,'fill-rule="evenodd" fill-opacity=".72"'):''
+ map.querySelector('#below').innerHTML=clip+halo
+ map.querySelector('#above').innerHTML=shade+'<g'+trim+'>'+line+boundaries+mark+'</g>'
+}
+async function paint(reset=true){
+ const stamp=++token,key=baseKey(page)
+ el('tip').hidden=true
+ if(key!==cached){
+   board.classList.add('busy')
+   delete board.dataset.ready
+   labels.replaceChildren()
+   el('loose').replaceChildren();lastRail=''
+   el('leaders').replaceChildren()
+   let img
+   try { img=await picture(key) }
+   catch {
+     if(stamp!==token)return
+     board.classList.remove('busy')
+     map.replaceChildren()
+     frame=null;cached=''
+     el('caption').textContent='Kartenbild fehlt. Blatt erneut wählen oder Installation prüfen.'
+     return
+   }
+   if(stamp!==token)return
+   const o=db[key]||db[page]
+   let [x,y,w,h]=o.box||[0,0,1500,1100]
+   if(o.t==='realm'){x-=w*.1;y-=h*.1;w*=1.2;h*=1.2}
+   map.innerHTML=`<g id="below"/><image id="drawing" preserveAspectRatio="none" x="${x}" y="${y}" width="${w}" height="${h}"/><g id="above"/>`
+   map.querySelector('#drawing').setAttribute('href',img.src)
+   cached=key
+ }
+ if(stamp!==token)return
+ frame=bbox(db[page])
+ if(reset){z=1;cx=frame[0]+frame[2]/2;cy=frame[1]+frame[3]/2}
+ decorate()
+ board.classList.remove('busy')
+ position()
+ board.dataset.ready=page;board.dataset.mode=mode
+}
+function position(){
+ if(!frame||board.classList.contains('busy'))return
+ const W=board.clientWidth,H=board.clientHeight,[x,y,w,h]=frame
+ if(!W||!H)return
+ const factor=z*Math.min(W/w,H/h)
+ const vw=W/factor,vh=H/factor
+ cx=vw>=w?x+w/2:Math.min(x+w-vw/2,Math.max(x+vw/2,cx))
+ cy=vh>=h?y+h/2:Math.min(y+h-vh/2,Math.max(y+vh/2,cy))
+ view={W,H,left:cx-vw/2,top:cy-vh/2,factor}
+ map.setAttribute('viewBox',[view.left,view.top,vw,vh].join(' '))
+ el('scale').textContent=Math.round(100*z)+' %'
+ el('minus').disabled=z===1;el('plus').disabled=z===6
+ pins()
+}
+function repaint(){
+ if(!painting)painting=requestAnimationFrame(()=>{painting=0;position()})
+}
+function zoom(f,x,y){
+ if(!view||board.classList.contains('busy'))return
+ const before=z
+ z=Math.min(6,Math.max(1,z*f))
+ if(x!==undefined){
+  cx+=(x-view.W/2)*(1-before/z)/view.factor
+  cy+=(y-view.H/2)*(1-before/z)/view.factor
+ }
+ position()
+}
+function pixel([x,y]){return [(x-view.left)*view.factor,(y-view.top)*view.factor]}
+const roleColors={city:'#8c3c2a',village:'#725535',D:'#5d2d50',H:'#782f22',F:'#285341',guest:'#345d64',site:'#335664',R:'#66435a'}
+function roles(){
+ const now=project(at,page),qmap={}
+ if(flags.goals)for(const job of quests()){
+   const id=project(jobs[job].target,page)
+   if(id)(qmap[id]??=[]).push(job)
+ }
+ return {now,qmap}
+}
+function visible(id,now,qmap){
+ if(id===now||qmap[id])return true
+ if(db[id].t==='service')return flags.services
+ if(['site','R','D','guest'].includes(db[id].t))return flags.finds
+ return true
+}
+function pins(){
+ const {W,H}=view,o=db[page],{now,qmap}=roles()
+ const used=page==='world'?[]:[[44,44,31,31]],all=[],stems=[]
+ const inFrame=(x,y,w,h)=>x-w>5&&x+w<W-5&&y-h>5&&y+h<H-5
+ function free(x,y,w,h,pad=3){return inFrame(x,y,w,h)&&used.every(([a,b,c,d])=>Math.abs(a-x)>=c+w+pad||Math.abs(b-y)>=d+h+pad)}
+ const score=id=>id===now?100:qmap[id]?.includes(tracking)?96:qmap[id]?89:db[id].t==='city'?72:db[id].t==='village'?60:db[id].d?10:50
+ const ids=targets(page).filter(id=>visible(id,now,qmap))
+ if(qmap[page]||now===page)ids.unshift(page)
+ const queue=[],tray=[]
+ for(const id of ids.sort((a,b)=>score(b)-score(a))){
+   const obj=db[id],area=!!obj.d,me=now===id,qs=qmap[id],urgent=me||qs
+   if(page==='world'&&!urgent)continue
+   if(obj.loose||id===page&&!['ward','wild','scene'].includes(obj.t)){
+     const caption=me&&model.coarse?model.location:obj.n
+     tray.push(`<button class="tag" data-id="${id}" title="${esc(caption)}"><span class="pin ${me?'player':''}" style="width:24px;height:24px">${icon(me?'here':emblem(obj))}</span>${esc(caption.slice(0,32))}${qs?'<span class="hot">'+icon('quest')+'</span>':''}</button>`)
+     continue
+   }
+   const [u,v]=pixel(obj.p),main=area&&page!=='world'
+   if(!inFrame(u,v,-15,-15))continue
+   const small=obj.t==='village'&&o.t==='realm'
+   const r=me?15:qs?12:main?0:small?7:obj.t==='city'&&o.t==='realm'?11:14
+   const off=qs?5:1
+   let x=u,y=v
+   if(r){
+     const space=r+off
+     if(!free(u,v,space,space)){
+       let found=false
+       for(let turn=1;turn<=5&&!found;turn++){
+         for(let j=0;j<12;j++){
+           const a=j*Math.PI/6,dx=u+turn*22*Math.cos(a),dy=v+turn*22*Math.sin(a)
+           if(free(dx,dy,space,space)){x=dx;y=dy;found=true;break}
+         }
+       }
+       if(found)stems.push(`<path d="M${u} ${v}L${x} ${y}" stroke="#382414" stroke-width="3"/><path d="M${u} ${v}L${x} ${y}" stroke="#ffdfa1" stroke-width="1.5"/><circle cx="${u}" cy="${v}" r="3" fill="#ffefb4" stroke="#291f13"/>`)
+     }
+     used.push([x,y,space,space])
+   }
+   queue.push({x,y,id,main,r,me,qs,obj,urgent})
+ }
+ const ctx=measure
+ function word(name,x,y,r,bare,large,force){
+   const f=large?15:bare?13:14
+   ctx.font=(bare?'italic ':'')+'bold '+f+'px Georgia, Liberation Serif, serif'
+   const k=f+'|'+bare+'|'+name
+   if(!widths.has(k))widths.set(k,Math.ceil(ctx.measureText(name).width/2))
+   const w=widths.get(k)+(bare?3:12),h=bare?9:14
+   const dy=r+h+4,dx=w+r+4
+   const offsets=r?[[0,dy],[0,-dy],[dx,0],[-dx,0]]:[[0,0],[0,-22],[0,22],[0,-42],[0,42],[-24,0],[24,0]]
+   if(force)offsets.push([dx*.77,dy+5],[-dx*.77,dy+5],[dx*.77,-dy-5],[-dx*.77,-dy-5],[0,-dy-30],[0,dy+30])
+   if(force&&bare)offsets.push([dx*.75,-dy*1.6],[-dx*.75,-dy*1.6],[dx*.7,dy*1.8],[-dx*.7,dy*1.8],[0,-dy*2],[0,dy*2])
+   for(const [a,b] of offsets){
+     if(!free(x+a,y+b,w,h))continue
+     if(bare&&r&&Math.hypot(a,b)>45)stems.push('<line x1="'+x+'" y1="'+y+'" x2="'+(x+a)+'" y2="'+(y+b)+'" stroke="#483623" stroke-width="1.25"/>')
+     used.push([x+a,y+b,w,h])
+     return `<span class="word ${bare?'bare':'sign'}" style="left:calc(50% + ${a}px);top:calc(50% + ${b}px);transform:translate(-50%,-50%);font-size:${f}px">${esc(name)}</span>`
+   }
+   return ''
+ }
+ for(const {x,y,id,main,r,me,qs,obj,urgent} of queue){
+   const capital=obj.art==='Herrschaftssitz',isLand=o.t==='realm'
+   const detail=['wild','village','ward','city','scene'].includes(o.t)
+   const bare=isLand&&obj.t==='scene'
+   const name=obj.n
+   const showName=page!=='world'&&(urgent||flags.names&&(main||capital||detail||z>=1.55||obj.t==='city'))
+   const txt=showName?word(name,x,y,r,bare,detail,detail||urgent):''
+   if(!txt&&!r)continue
+   const color=capital?'#762524':roleColors[obj.t]||'#1b3439'
+   const pin=r?`<span class="pin ${me?'player':''}" style="width:${2*r}px;height:${2*r}px;background:${color}">${icon(me&&isMap(id)?'here':emblem(obj))}</span>`:''
+   const quest=qs?`<span class="quest ${qs.includes(tracking)?'tracked':''}"><b>${qs.length===1?'!':qs.length}</b></span>`:''
+   all.push(`<button class="tag ${selected===id?'chosen':''}" aria-label="${esc(obj.n)}" data-id="${id}" style="left:${x}px;top:${y}px;z-index:${urgent?4:r?2:1}">${pin}${quest}${txt}</button>`)
+ }
+ if(o.waters&&flags.names)for(const [n,x,y] of o.waters){
+    const [u,v]=pixel([x,y])
+    if(z<1.6&&!['Greywater','Crownwash','Alder','Mereflow','Glassmere','Sandlark'].includes(n))continue
+    if(!free(u,v,n.length*4,10))continue
+    used.push([u,v,n.length*4,10])
+    all.push(`<i class="water" style="left:${u}px;top:${v}px">${esc(n)}</i>`)
+ }
+ if(page!=='world')all.push('<svg style="position:absolute;top:16px;left:16px" width="56" height="56" viewBox="-35 -35 70 70"><use href="#rose"/></svg>')
+ const rail=tray.length?'<small>Ohne genaue Lage</small>'+tray.join(''):''
+ if(rail!==lastRail){el('loose').innerHTML=rail;lastRail=rail}
+ labels.innerHTML=all.join('')
+ el('leaders').innerHTML=stems.join('')
+}
+let lastRail=''
+const widths=new Map()
+const measure=document.createElement('canvas').getContext('2d')
+function el(id){return root.getElementById(id)}
+function esc(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
+let page='world',mode='geo',tab='places',selected=null,tracking=null
+const flags={goals:true,services:true,finds:true,names:true}
+const filters={goals:'Aufträge und Weglinie',services:'Einrichtungen',finds:'Entdeckungen',names:'Ortsnamen'}
+const intros={world:'Fünf Reiche und zwei freie Randgebiete. Wähle ein Land auf der Karte.',ward:'Wähle ein Zeichen für Einzelheiten.',city:'Wähle ein Viertel.',village:'Die Anlaufstellen liegen auf dem Dorfblatt.'}
+const levels=['','I','II','III','IV']
+const button=(id,n)=>`<button data-id="${id}">${esc(n)}</button>`
+const state=(id,on)=>el(id).setAttribute('aria-pressed',String(!!on))
+function panel(){
+ const o=db[page],world=page==='world',region=o.t==='realm'
+ const views=region||world?[['geo','Geografisch','geo'],['pol','Politisch','pol']]:[]
+ el('modes').innerHTML=views.map(([key,n,s])=>`<button aria-pressed="${mode===key}" data-mode="${key}">${icon(s)}${n}</button>`).join('')
+ el('modes').hidden=!views.length
+ el('crumbs').innerHTML=chain(page).map(id=>id===page?'<strong>'+esc(o.n)+'</strong>':button(id,db[id].n)+icon('next')).join('')
+ el('back').disabled=world
+ el('level').textContent=levels[level(page)]+'  ·  '+label(page)
+ el('caption').textContent=routes().length?'Vereinbarte Strecke · keine Pflichtstopps':region&&mode==='pol'?'Farben zeigen politische Räume':world?'Land wählen · Mausrad zum Zoomen · Ziehen zum Verschieben':'Flächen und Zeichen auswählen · Über den Pfad zurück'
+ el('locate').title=model.location || 'Standort unbekannt'
+ el('locate').disabled=!model.here
+ el('quests').innerHTML=icon('quest')+'Aufträge · '+quests().length
+ state('quests',tab==='quests');state('places',tab==='places')
+ let sub=o.sub||intros[o.t]||''
+ if(o.t==='wild'){
+   sub=[o.sub,...o.water,...o.roads].join(' · ')
+ }
+ el('title').innerHTML=`<small>${world?'Der Kontinent':esc(label(page))}</small><h1>${esc(o.n)}</h1><p>${esc(sub)}</p>`
+ let q=flags.goals&&tracking&&jobs[tracking]
+ el('follow').innerHTML=q?`<button data-track="${tracking}">${icon(q.symbol)}<span><small>Verfolgt · ${q.type}</small>${esc(q.n)}<em>${esc(db[q.target].n)}</em></span>${icon('next')}</button>`:`<button id="homeHint">${icon('here')}<span><small>Alaric</small>${esc(model.location||'Standort unbekannt')}</span></button>`
+ if(tab==='quests')jobList()
+ else list()
+}
+function jobList(){
+ const rows=quests().map(id=>{
+   const job=jobs[id],active=id===tracking
+   return `<article class="target ${active?'focus':''}"><small>${job.type}${active?' · verfolgt':''}</small><h3>${esc(job.n)}</h3><em>${esc(db[job.target].n)}</em><p>${esc(job.text)}</p><div class="pair"><button data-toggle="${id}">${active?'Nicht verfolgen':'Verfolgen'}</button><button data-track="${id}">${job.route?'Strecke zeigen':'Ziel zeigen'}</button></div></article>`
+ })
+ el('book').innerHTML=rows.length?(flags.goals?'':'<p class="empty">Auftragszeichen sind ausgeblendet.</p>')+rows.join(''):'<p class="empty">Keine bekannten Ziele aktiver Aufträge.</p>'
+}
+function list(){
+ const o=db[page],{now,qmap}=roles()
+ let groups={},text=''
+ const ids=targets(page).filter(id=>visible(id,now,qmap))
+ if(selected&&ids.includes(selected)){
+   const a=db[selected]
+   text+=`<div class="detail"><small>${esc(label(selected))}${selected===now?' · Hier bist du':''}</small><h3>${esc(a.n)}</h3><p>${esc(a.sub||'Bekanntes Ziel auf der Karte.')}</p>${(qmap[selected]||[]).map(q=>'<em>'+esc(jobs[q].n)+'</em>').join('')}<div class="pair"><button id="dismiss">Schließen</button></div></div>`
+ }
+ const order=['Reiche','Freie Randgebiete','Städte und Sitze','Teilgebiete','Viertel','Anlaufstellen','Entdeckungen','Siedlungen','Abenteuerziele','Landschaften','Dörfer']
+ for(const id of ids){
+   const t=db[id].t
+   const section=({realm:['sued','nord'].includes(id)?order[1]:order[0],city:order[2],village:order[10],wild:order[3],ward:order[4],guest:order[6],site:order[6],service:order[5],scene:order[9]})[t]||order[8]
+   ;(groups[section]??=[]).push(id)
+ }
+ function row(id){
+   const a=db[id],qs=qmap[id],me=now===id,area=a.t==='wild'
+   let sub=['service','site','realm','guest'].includes(a.t)?a.sub:area?a.sub:''
+   if(a.t==='ward'&&a.sub)sub=a.sub
+   if(qs?.includes(tracking)&&a.t==='wild')sub='Suchgebiet · '+a.sub
+   if(a.art==='Herrschaftssitz')sub='Herrschaftssitz'
+   if(['D','R','H','F'].includes(a.t))sub=label(id)
+   if(mode==='pol'&&a.rule)sub=a.rule
+   if(a.t==='realm'&&!visited.has(id))sub='Landeskarte nach dem ersten Besuch'
+   return `<button class="row ${selected===id?'chosen':''}" data-id="${id}"><span class="badge ${me?'here':''}" style="${a.color?'color:#fff2c4;background:'+a.color:''}">${icon(emblem(a))}</span><span class="name">${esc(a.n)}${sub?'<em>'+esc(sub)+'</em>':''}</span>${me?'<span class="here" title="Mein Standort">'+icon('here')+'</span>':''}${qs?'<span class="hot" title="Aufträge">'+icon('quest')+'</span>':''}${isMap(id)?icon('next'):''}</button>`
+ }
+ for(const section of order)if(groups[section]){
+   const ids0=groups[section]
+   text+='<small>'+section+'</small>'+ids0.map(row).join('')
+ }
+ if(o.landscape)text+=`<div class="pair"><button data-id="${db[o.landscape].up}">${icon('geo')}Umland · ${esc(db[db[o.landscape].up].n)}</button></div>`
+ if(!ids.length)text+='<p class="empty">Hier sind derzeit keine weiteren Ziele verzeichnet.</p>'
+ if(o.t==='scene'){
+    const related=(byParent[page]||[]).map(i=>db[i])
+    const links=[...new Set(related.flatMap(a=>[...(a.water||[]),...(a.roads||[])]))]
+    if(links.length)text+='<small>Wasser und Wege</small><p class="empty">'+esc(links.join(' · '))+'</p>'
+ }
+ el('book').innerHTML=text
+}
+function change(id,focus=null,keepTab=false){
+ if(!id||!known(id))return
+ if(db[id].t==='realm'&&!visited.has(id)){
+   el('caption').textContent='Landeskarte nach dem ersten Besuch verfügbar.'
+   return
+ }
+ selected=focus
+ if(!isMap(id)){selected=id;id=holder(id)}
+ const reset=id!==page
+ if(reset&&!(mode==='pol'&&['realm','world'].includes(db[id].t)))mode='geo'
+ page=id
+ if(!keepTab)tab='places'
+ el('book').scrollTop=0
+ if(selected&&!known(selected))selected=null
+ if(selected&&!visible(selected,null,{})){
+   if(db[selected].t==='service')flags.services=true
+   else flags.finds=true
+   filterUI()
+ }
+ if(reset)delete board.dataset.ready
+ panel()
+ return paint(reset)
+}
+function jump(){
+ if(!at)return journal(model.here)
+ const dest=at
+ change(dest)
+ if(z!==1)zoom(1/z)
+}
+function track(id,open){
+ if(!quests().includes(id))return
+ tracking=tracking===id&&!open?null:id
+ if(tracking)flags.goals=true
+ filterUI()
+ if(open){
+   change(jobs[id].route?.land||jobs[id].target)
+   zoom(1/z)
+ }else{panel();paint(false)}
+}
+function filterUI(){
+ el('options').innerHTML=Object.entries(filters).map(([id,name])=>`<label><input type="checkbox" data-flag="${id}" ${flags[id]?'checked':''}>${name}</label>`).join('')+'<p class="empty">Standort und aktive Zielzeichen haben Vorrang.</p>'
+}
+function menu(on){
+ el('filter').setAttribute('aria-expanded',String(on))
+ el('options').hidden=!on
+}
+function bar(){
+ el('back').innerHTML=icon('back')
+ el('locate').insertAdjacentHTML('afterbegin',icon('here'))
+ el('filter').insertAdjacentHTML('afterbegin',icon('filter'))
+ el('places').insertAdjacentHTML('afterbegin',icon('book'))
+ el('expand').innerHTML=icon('expand')
+ el('back').onclick=()=>change(db[page].up)
+ el('locate').onclick=jump
+ el('journal').onclick=()=>journal(model.coarse&&at===page&&!selected?model.here:model.reverse.get(selected||page)||model.here)
+ el('filter').onclick=()=>menu(el('options').hidden)
+ el('options').onchange=e=>{
+   flags[e.target.dataset.flag]=e.target.checked;selected=null
+   panel();paint(false)
+ }
+ for(const n of ['quests','places'])el(n).onclick=()=>{tab=n;panel();el('book').scrollTop=0}
+ el('help').onclick=()=>el('guide').showModal()
+ el('expand').onclick=()=>{const a=root.querySelector('aside');a.hidden=!a.hidden;state('expand',a.hidden)}
+ el('minus').onclick=()=>zoom(.75)
+ el('plus').onclick=()=>zoom(4/3)
+ el('scale').onclick=()=>zoom(1/z)
+ filterUI()
+}
+bar()
+root.addEventListener('click',e=>{
+ if(!e.target.closest('#display'))menu(false)
+ const b=e.target.closest('button')
+ if(!b||board.contains(b))return
+ if(b.dataset.id)change(b.dataset.id)
+ if(b.dataset.track)track(b.dataset.track,true)
+ if(b.dataset.toggle)track(b.dataset.toggle,false)
+ if(b.dataset.mode){mode=b.dataset.mode;panel();paint(false)}
+ if(b.id==='homeHint')jump()
+ if(b.id==='dismiss'){selected=null;panel();pins()}
+})
+root.addEventListener('keydown',e=>{
+ if(el('guide').open||e.target.matches('select,input')||e.ctrlKey||e.altKey||e.metaKey)return
+ if(e.key.toLowerCase()==='l')el('expand').click()
+ if(e.key==='0')zoom(1/z)
+ if(e.key==='+'||e.key==='-')zoom(e.key==='+'?4/3:.75)
+})
+let wheel=0,scroll=0,drag=null,over=null
+function hot(id){
+ if(over===id)return
+ for(const e of root.querySelectorAll('.over'))e.classList.remove('over')
+ over=id
+ if(id)for(const e of root.querySelectorAll('[data-id="'+CSS.escape(id)+'"]'))e.classList.add('over')
+}
+el('book').onpointermove=e=>hot(e.target.closest('[data-id]')?.dataset.id)
+el('book').onpointerleave=()=>hot(null)
+board.onpointerleave=()=>{hot(null);el('tip').hidden=true}
+board.onwheel=e=>{
+ e.preventDefault()
+ const b=board.getBoundingClientRect()
+ wheel+=e.deltaY
+ if(!scroll)scroll=requestAnimationFrame(()=>{
+    scroll=0;zoom(Math.exp(-wheel*.0019),e.clientX-b.left,e.clientY-b.top);wheel=0
+ })
+}
+board.onpointerdown=e=>{
+ if(e.button||!view||board.classList.contains('busy'))return
+ board.setPointerCapture(e.pointerId)
+ drag={x:e.clientX,y:e.clientY,cx,cy,id:e.target.closest('[data-id]')?.dataset.id}
+ el('tip').hidden=true
+}
+board.onpointermove=e=>{
+ if(drag){
+   const x=e.clientX-drag.x,y=e.clientY-drag.y
+   if(drag.moved||Math.hypot(x,y)>5){
+     board.classList.add('drag');drag.moved=true
+     cx=drag.cx-x/view.factor;cy=drag.cy-y/view.factor;repaint()
+   }
+   return
+ }
+ const id=e.target.closest('[data-id]')?.dataset.id
+ hot(id)
+ const tip=el('tip')
+ tip.hidden=!id
+ if(!id)return
+ const b=board.getBoundingClientRect()
+ const {now,qmap}=roles()
+ const notes=[label(id),id===now?'Mein Standort':'',...(qmap[id]||[]).map(k=>jobs[k].n)].filter(Boolean)
+ tip.innerHTML=esc(db[id].n)+'<span>'+esc(notes.join(' · '))+'</span>'
+ tip.style.left=Math.max(2,Math.min(e.clientX-b.left+16,b.width-tip.offsetWidth-12))+'px'
+ tip.style.top=Math.max(2,Math.min(e.clientY-b.top+20,b.height-tip.offsetHeight-12))+'px'
+}
+board.onpointerup=e=>{
+ const a=drag;drag=null
+ board.classList.remove('drag')
+ if(a?.id&&!a.moved&&Math.hypot(e.clientX-a.x,e.clientY-a.y)<=5)change(a.id)
+}
+board.onlostpointercapture=board.onpointercancel=()=>{drag=null;board.classList.remove('drag')}
+board.addEventListener('click',e=>{if(e.detail===0){const id=e.target.closest('[data-id]')?.dataset.id;if(id)change(id)}})
+const resize=new ResizeObserver(repaint)
+resize.observe(board)
+const focus=model.links.get(api.placeId)
+change(db[focus]?focus:api.placeId===model.here&&at?at:'world')
+return ()=>{
+ ++token
+ resize.disconnect()
+ cancelAnimationFrame(painting)
+ cancelAnimationFrame(scroll)
+ if(el('guide').open)el('guide').close()
+}
+}

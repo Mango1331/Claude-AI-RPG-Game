@@ -134,7 +134,7 @@ export function installStage({context,composer,enabled,projection,content,record
         const {key,focus,memory}=page;
         const next={...api,book:key,focus,placeId:key==='atlas'?focus:null,memory};
         page.blocked=api.blocked;
-        const mount=key==='atlas'?modules.atlas?.mountAtlas:['quests','trade'].includes(key)?modules.guild?.mountGuild:modules.books?.mountBook;
+        const mount=key==='atlas'?modules.atlas?.mountWorldBook:['quests','trade'].includes(key)?modules.guild?.mountGuild:modules.books?.mountBook;
         page.mount=mount;
         try {
             if(refresh && cleanup?.update){cleanup.update(next);return;}

@@ -1519,7 +1519,11 @@ function replyWorld(chat, id, content, state, answer, { ms = null, repaired = fa
     // A reply (also a regenerated one) still belongs to the contract of
     // its booked player turn. The next newly planned turn uses the atlas.
     const legacyMap=/^plan-c0\./.test(rec(player)?.plan?.version || '');
-    return replyTurnV4(state, content, answer, { legacyMap, msg: id, prose: chat[id].mes, ms, repaired, invalid, planned, moves, booked, chronicle: state.encounter || state.last?.outcome?.kind === 'combat' ? combatChronicle(chat.slice(0, id), messageEvents) : null });
+    // Older active contracts may have established a destination solely
+    // through the title and hunting ground. Only look back for such a claim.
+    const oldQuest=q=>chat.slice(0,id).some(m=>activeMessage(m) && /^plan-c0\./.test(rec(m)?.plan?.version || '')
+        && messageEvents(m).some(e=>e.t==='quest.created' && e.d.quest?.id===q.id));
+    return replyTurnV4(state, content, answer, { legacyMap, oldQuest, msg: id, prose: chat[id].mes, ms, repaired, invalid, planned, moves, booked, chronicle: state.encounter || state.last?.outcome?.kind === 'combat' ? combatChronicle(chat.slice(0, id), messageEvents) : null });
 }
 
 /**

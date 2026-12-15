@@ -224,7 +224,7 @@ import {matchAddress, fixedAddress, parentOf} from './geography.js';
 
 // ------------------------------------------------------------------------------------------------ places
 /** Resolve a place ref; {new: {name, kind, parent}} creates it (the same name under the same parent is the same place). */
-function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false, legacyMap=false } = {}) {
+function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false, legacyMap=false, oldQuest=null } = {}) {
     if (typeof ref === 'string') return s.places[ref] ? { id: ref } : { error: `unknown place ${ref}` };
     let n = ref?.new;
     if (!n || typeof n !== 'object' || !n.name) return { error: 'a place needs an id or {new: {name, kind, parent}}' };
@@ -232,7 +232,7 @@ function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false, le
     const town = typeof n.parent === 'string' ? settlementOf(s, n.parent) : settlementOf(s, s.scene.at);
     const hall = guildDestination(s, n.name, town, { allowNew: c && rulesetOf(s) >= 2 });
     if (hall?.id || hall?.error) return hall;
-    const parent = n.parent === null || n.parent === undefined ? { id: s.scene.at } : resolvePlace(s, n.parent, emit, depth + 1, { c, reported, legacyMap });
+    const parent = n.parent === null || n.parent === undefined ? { id: s.scene.at } : resolvePlace(s, n.parent, emit, depth + 1, { c, reported, legacyMap, oldQuest });
     if (parent.error) return parent;
     // .190 (place book): a place he knows, under its own name or a closer one, is that place wherever the reply hangs it
     // ("the Tannery Rows behind the Ashbridge tanneries" under Ashbridge is the visited site in the realm, .188 Rogue
@@ -264,8 +264,13 @@ function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false, le
         // Ruleset 1 stored contracted destinations only in prose, even on an
         // active journey. Keep a named destination already owed under that contract.
         const word=' '+normText(n.name)+' ';
-        const prior=rulesetOf(s)===1 && n.kind==='settlement' && Object.values(s.quests||{}).some(q=>
-            q.status==='active' && (' '+normText(q.task)+' ').includes(word));
+        const prior=n.kind==='settlement' && Object.values(s.quests||{}).some(q=>{
+            if (q.status!=='active') return false;
+            if (rulesetOf(s)===1 && (' '+normText(q.task)+' ').includes(word)) return true;
+            const ground=s.places[q.hunt?.area];
+            return ground && ground.realm===s.places[pid]?.realm && (' '+normText(ground.name)).endsWith(word.trimEnd())
+                && (' '+normText(q.title)+' ').includes(word) && oldQuest?.(q);
+        });
         if (!prior) return {error:'use an established address or a local site'};
     }
     // .286 (OPT G1, place_refs.js localKind): open country hung in a place of a settlement is an open site there
@@ -382,7 +387,7 @@ function noRoleWords(answer) {
     return { ...answer, deltas: answer.deltas.map((d) => (roleless(d) ? { ...d, role: null } : d)) };
 }
 
-export function applyWorld(state, content, answer, { legacyMap=false, msg = null, prose = '', chronicle = null, invalid = [], planned = [], booked: bookedBands = [] } = {}) {
+export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=null, msg = null, prose = '', chronicle = null, invalid = [], planned = [], booked: bookedBands = [] } = {}) {
     // diagnosis of this reply's movement (extract.applied moves): Arch-P3 a coupled arrival the reply contradicts
     const moves = {};
     // Arch-P4 (§13.7.1, §13.8): the reply's lines as the one parser read them (extract.js parseExtraction). An authorized way
@@ -507,7 +512,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, msg = null
     const oldSteps = (auth.gos || []).length > 0 && !(auth.gos || []).some((g) => g.mode);
     const anchored = new Set(); // NPC E3: the anchors this answer set (one per person and trait)
     const regarded = new Set(); // .281 Etappe 11 (C-1): the holders of a regard note in this answer (one each)
-    const place = (ref) => resolvePlace(s, ref, emit, 0, { legacyMap, c: cPath });
+    const place = (ref) => resolvePlace(s, ref, emit, 0, { legacyMap, oldQuest, c: cPath });
     const expected = answer.expected || {};
     const steps = sceneSteps(answer.deltas);
     const tag = msg !== null && msg !== undefined ? msg : s.turn;
@@ -1705,7 +1710,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, msg = null
         const previous = step;
         step = { kind: 'engine' };
         try {
-            const r = resolvePlace(s, { new: { name: String(g.newName).slice(0, 80), kind: 'site', parent } }, emit, 0, { legacyMap, c: true });
+            const r = resolvePlace(s, { new: { name: String(g.newName).slice(0, 80), kind: 'site', parent } }, emit, 0, { legacyMap, oldQuest, c: true });
             return r?.id && s.places[r.id] && !dungeonOf(s, r.id) ? r.id : null;
         } finally { step = previous; }
     };
@@ -2619,7 +2624,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, msg = null
                 // Arch-P4 (§13.7.2): a place line with the function guild_hall – the World establishes the staffed institution
                 // on that structure (a site or interior of a canonical settlement, no Dungeon); its desk mechanics stay the
                 // engine's. No quote of the reply is checked any more
-                const at = cPath && rulesetOf(s) >= 2 ? resolvePlace(s, d.place, emit, 0, { legacyMap, c: true, reported: true }) : { error: 'a Guild branch is established on the planner path only' };
+                const at = cPath && rulesetOf(s) >= 2 ? resolvePlace(s, d.place, emit, 0, { legacyMap, oldQuest, c: true, reported: true }) : { error: 'a Guild branch is established on the planner path only' };
                 const town = !at.error && settlementOf(s, at.id);
                 const place = s.places[at.id];
                 if (!town || !['site', 'interior'].includes(place?.kind) || dungeonOf(s, at.id)) {
@@ -2663,7 +2668,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, msg = null
                     const into = strays ? snapInto(local, n.parent) : null;
                     if (strays) snap(d, 'place', `${String(n.name).slice(0, 60)} lies in ${placeName(s, into)}, where he searched, not in ${placeName(s, n.parent)}`);
                     const had = Object.keys(s.places).length;
-                    const r = resolvePlace(s, outside ? { new: { ...n, parent: scope } } : strays ? { new: { ...n, parent: into } } : leaving ? { new: { ...n, parent: leaving } } : ref, emit, 0, { legacyMap, c: cPath });
+                    const r = resolvePlace(s, outside ? { new: { ...n, parent: scope } } : strays ? { new: { ...n, parent: into } } : leaving ? { new: { ...n, parent: leaving } } : ref, emit, 0, { legacyMap, oldQuest, c: cPath });
                     if (r.error) { snap(d, 'place', r.error); break; }
                     // a place this line created lies where the structure put it from the scope of his find (a site found on
                     // the open flats lies beside them in the land); a place he knew already must lie in that scope
@@ -2739,7 +2744,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, msg = null
                 }
                 // Patch 2: a place someone tells of, a map shows or a rumour names: a known place by report, not a
                 // place in the world as the story has shown it (src/v4/known.js)
-                const r = reportPlace(s, ref === d.place ? d : { ...d, place: ref }, emit, { by: d.by ? idOf(d.by) || null : null, place: (x) => resolvePlace(s, x, emit, 0, { legacyMap, c: cPath, reported: true }) });
+                const r = reportPlace(s, ref === d.place ? d : { ...d, place: ref }, emit, { by: d.by ? idOf(d.by) || null : null, place: (x) => resolvePlace(s, x, emit, 0, { legacyMap, oldQuest, c: cPath, reported: true }) });
                 if (r.error) snap(d, 'place', r.error);
                 else if (d.alaric_here === true && r.id !== s.scene.at && s.places[r.id]) placeNotBooked(d, r.id, { halted: haltedNow() });
                 break;

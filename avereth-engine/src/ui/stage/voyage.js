@@ -88,7 +88,7 @@ export function playVoyage(host,api) {
         if(!reduced && gait!==mode){
             gait=mode; since=elapsed; lastFoot=-1;
             for(const a of joints)a.cancel();
-            joints=playRig(hero,gait,duration[gait]/pace,{loop:true});
+            joints=playRig(hero,gait,duration[gait]/pace,{loop:true,variant:api.carry});
             hero.dataset.gait=gait;
         }
         const foot=Math.floor((elapsed-since)*2000/duration[mode]);
@@ -138,20 +138,23 @@ export function playVoyage(host,api) {
         status.textContent=result.pulse?'Ereignis unterwegs':'';
         cancelAnimationFrame(frame);
         for(const a of joints)a.pause();
-        if(reduced){done();return;}
+        const stopped=pulseStop(plan,after,result);
+        if(reduced && !stopped){done();return;}
         const fade=(el,start,dur)=>el.animate([{opacity:1},{opacity:0}],
             {delay:start/pace,duration:dur/pace,fill:'forwards',easing:'ease-in-out'});
-        if(pulseStop(plan,after,result)){
+        if(stopped){
             // Come to a standstill from the current stride. Nothing in this
             // signal predicts a particular danger, meeting or follow-up.
-            const start=rigStart(joints);
-            for(const a of joints)a.cancel();
-            joints=playRig(hero,'nod',1380/pace,{},start);
             root.classList.add('avv-stop');
             root.style.setProperty('--avv-beat',1000/pace+'ms');
             caption.textContent='PULSE';
             target.textContent='Reise unterbrochen';
             status.textContent=result.location;
+            status.setAttribute('aria-label','Reise unterbrochen · '+result.location);
+            if(reduced){later(1860,done);return;}
+            const start=rigStart(joints);
+            for(const a of joints)a.cancel();
+            joints=playRig(hero,'nod',1380/pace,{},start);
             sfx?.('encounter',{gain:.56,key:'pulse-stop'});
             fade(root,1860,580);
             later(2440,done);

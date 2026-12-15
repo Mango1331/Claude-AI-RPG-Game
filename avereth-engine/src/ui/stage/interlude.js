@@ -35,7 +35,7 @@ function stall(scene, api) {
             <div class="avi-client">${figure}</div>
             <div class="avi-vendor">${(api.art || art)(shop)}</div>
             ${counter}
-            <div class="avi-caption"><span>${sale ? 'Verkauft' : 'Gekauft'} · ${Math.abs(change)} Gold</span>${esc(shop.label)}</div>
+            <div class="avi-caption"><span><em>${sale ? 'Verkauft' : 'Gekauft'} · </em>${Math.abs(change)} Gold</span><b>${esc(shop.label)}</b></div>
             <div class="avi-goods">${wares(goods)}</div>${goldPile(change)}
         </div></div>`;
 }

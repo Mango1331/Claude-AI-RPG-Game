@@ -77,26 +77,33 @@
 /* The compass opens a weathered red pennant above the halted traveller. */
 .avv-stop header {
     top:20cqh; max-width:98%; box-sizing:border-box;
-    background:linear-gradient(90deg,transparent,#3b1320ee 9%,#6a2224f7 38%,#301424f7 90%,transparent);
+    background:linear-gradient(90deg,#3b1320ee 9%,#772428f7 38%,#371421f7 90%);
     padding:1.75cqh 8cqw;
+    clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);
+}
+.avv-stop header::before,.avv-stop header::after {
+    inset-inline:0; height:6px; border-block:1px solid #e8ba70;
+    background:repeating-linear-gradient(45deg,#d6975694 0 2px,transparent 2px 6px);
+}
+.avv-stop[data-motion=full] header {
     animation:avv-stop calc(.68 * var(--avv-beat)) cubic-bezier(.16,.76,.4,1) both;
 }
 .avv-stop header strong { font-size:clamp(17px,3.8cqw,38px); }
 .avv-stop header small { color:#ffd887; letter-spacing:.37em; }
-.avv-stop .avv-compass {
+.avv-stop[data-motion=full] .avv-compass {
     position:relative; height:min(13cqw,14cqh);
     animation:avv-needle calc(1.34 * var(--avv-beat)) ease-in-out both;
 }
-.avv-stop .avv-hero::before,.avv-stop .avv-hero::after {
-    content:''; position:absolute; width:100%; height:24%; bottom:-10%;
+.avv-stop[data-motion=full] .avv-hero::before,.avv-stop[data-motion=full] .avv-hero::after {
+    content:''; position:absolute; z-index:-1; width:100%; height:24%; bottom:-10%;
     border:2px solid #fff4bb; border-radius:50%;
     box-shadow:0 0 14px #f6a238,inset 0 0 12px #fb7435;
     animation:avv-wave calc(1.21 * var(--avv-beat)) ease-out both;
 }
-.avv-stop .avv-hero::after { animation-delay:calc(.26 * var(--avv-beat)); }
+.avv-stop[data-motion=full] .avv-hero::after { animation-delay:calc(.26 * var(--avv-beat)); }
 @keyframes avv-stop {
-    from { opacity:0; transform:translateY(-28%); clip-path:inset(0 50%); }
-    55% { opacity:1; transform:translateY(4%); clip-path:inset(0); }
+    from { opacity:0; transform:translateY(-28%); clip-path:polygon(50% 0,50% 0,50% 50%,50% 100%,50% 100%,50% 50%); }
+    55% { opacity:1; transform:translateY(4%); }
 }
 @keyframes avv-needle {
     from { transform:rotate(-60deg); }

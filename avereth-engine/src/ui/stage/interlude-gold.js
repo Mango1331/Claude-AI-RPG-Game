@@ -34,7 +34,7 @@ export function goldPile(change) {
             // Toss a few over the goods. The rest rise in place on receipt
             // so that a large payment never hides the handover.
             const toss=j===0 && i<5;
-            const arc=toss?`;--from:${403-x}px;--arch:${-(79+i%3*17)}px`:'';
+            const arc=toss?`;--from:${379-x}px;--arch:${-(79+i%3*17)}px`:'';
             return `<g transform="translate(${x+dx} ${y-j*6})" style="--j:${lag+j}${arc}">
                 <g class="${toss?'avi-token':'avi-stack'}">${coin}${face ? star : ''}</g></g>`;
         }).join('');

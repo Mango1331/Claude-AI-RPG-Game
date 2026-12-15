@@ -74,6 +74,8 @@
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
 }
 .avi-caption span { display:block; font:600 .65em AvText,sans-serif; text-transform:uppercase; letter-spacing:.15em; color:#a0d4cb; }
+.avi-caption em { font-style:normal; }
+.avi-caption b { display:block; font-weight:inherit; overflow:hidden; text-overflow:ellipsis; }
 .avi-goods { position:absolute; inset:0 0 27%; display:flex; justify-content:center; align-items:end; }
 .avi-goods div { position:relative; width:9%; aspect-ratio:1; margin-inline:-.25%; filter:drop-shadow(0 4px 2px #341904ab); }
 .avi-coins { position:absolute; inset:0; width:100%; overflow:visible; }
@@ -127,8 +129,9 @@
     .avi-stall { top:23%; }
 }
 @container field (max-height:490px) or (max-width:520px) {
-    .avi-caption span { display:none; }
-    .avi-caption { bottom:8%; }
+    .avi-caption em { display:none; }
+    .avi-caption { bottom:8%; display:flex; justify-content:center; align-items:baseline; gap:5px; }
+    .avi-caption span { order:1; font-size:10px; letter-spacing:.02em; }
     .avi-ink svg { width:21px; }
     .avi-ink,.avi-stall + .avi-ink { bottom:4px; top:auto; }
     .avi-counter { width:min(89cqw,75cqh); }

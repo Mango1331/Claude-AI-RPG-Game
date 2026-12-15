@@ -1,5 +1,6 @@
 import { esc } from '../view/components.js';
 import { rewardModel } from './rewards-model.js';
+import { rig, playRig } from './rig.js';
 
 // The burst, engraving and orbiting sparks are scenery, not part of game time.
 // There is one self-contained presentation for a receipt, no action queue.
@@ -20,6 +21,7 @@ function ordinaryLoot(items) {
     }
     return join([...rows.values()].slice(0, 3).map(lootLine).concat(rows.size > 3 && '+' + (rows.size - 3) + ' weitere'));
 }
+const victoryTitle = m => m.boss ? 'Boss bezwungen' : m.elite ? 'Elitesieg' : 'Sieg';
 function heading(m) {
     if (m.special) return 'Besondere Beute';
     if (m.rank) return 'Rangaufstieg';
@@ -31,7 +33,7 @@ function heading(m) {
     if (m.dungeon) return 'Ebene geschafft';
     if (m.completed) return 'Auftrag erfüllt';
     if (m.accepted) return 'Auftrag angenommen';
-    if (m.victory) return 'Sieg';
+    if (m.victory) return victoryTitle(m);
     if (m.offers) return 'Entwicklung verfügbar';
     if (m.gold) return m.gold < 0 ? 'Bezahlt' : 'Erhalten';
     if (m.received) return 'Erhalten';
@@ -55,20 +57,26 @@ function engraving() {
 function medallion(m, animated) {
     const level = m.levels.at(-1);
     const icon = m.special?.icon || (m.learned.length ? 'book' : m.items.length ? 'chest' : 'shield');
-    const lights = animated ? Array.from({ length: 22 }, (_, i) => {
+    const lights = animated ? Array.from({ length: m.boss ? 50 : m.elite ? 34 : 18 }, (_, i) => {
         const a = i * 2.4, r = 65 + i % 7 * 12;
         return `<i style="--dx:${Math.round(r * Math.cos(a))}px;--dy:${Math.round(r * Math.sin(a))}px;--delay:${(i % 5) * 60}ms"></i>`;
     }).join('') : '';
-    return `<div class="avr-crest" aria-hidden="true"><div class="avr-rays"></div>
-        <div class="avr-orb">${level && !m.special ? `<span>Stufe<b>${esc(level)}</b></span>` : sprite(icon)}</div>
-        ${engraving()}<div class="avr-sparks">${lights}</div></div>`;
+    const cameo = m.victory || m.learned.length || m.levels.length;
+    const award = level && !m.special ? `<span>Stufe<b>${esc(level)}</b></span>` : sprite(icon);
+    const flying = m.boss || m.elite || m.dungeon;
+    return `<div class="avr-crest${cameo ? ' avr-cameo' : ''}" aria-hidden="true">
+        ${flying ? '<i class="avr-banner"></i><i class="avr-banner avr-opposite"></i>' : ''}
+        <div class="avr-rays"></div><div class="avr-orb">${cameo ? '' : award}</div>
+        ${engraving()}<div class="avr-sparks">${lights}</div>
+        ${cameo ? `<div class="avr-champion">${rig(m.hero)}</div><div class="avr-award">${award}</div>` : ''}
+        </div>`;
 }
 
-export function rewardsHtml(m, animated = true) {
+export function rewardsHtml(m, animated = true, pace = 1) {
     const rich = !!(m.victory || m.levels.length || m.rank || m.dungeon || m.special || m.learned.length || (m.guild && !m.registered));
     const title = heading(m);
     const prompt = m.levels.length && m.free ? 'points' : m.offers ? 'offers' : '';
-    const subtitle = join([m.victory && title !== 'Sieg' && 'Sieg',
+    const subtitle = join([m.victory && title !== victoryTitle(m) && victoryTitle(m),
         m.dungeon && m.dungeon.name + (m.dungeon.floor ? ' · Ebene ' + m.dungeon.floor + ' geschafft' : ''),
         m.completed && (title === 'Auftrag erfüllt' ? m.completed : 'Auftrag erfüllt · ' + m.completed)]);
     const rewards = [
@@ -77,13 +85,15 @@ export function rewardsHtml(m, animated = true) {
     ].filter(Boolean);
     const levels = m.levels.length ? `<div class="avr-route">
         <span>Stufe ${esc(m.prior)}</span>${m.levels.map((lv, idx) =>
-            `<strong style="--reveal:${Math.min(idx, 5) * 350 + 310}ms">→ ${esc(lv)}</strong>`).join('')}</div>` : '';
+            `<strong style="--reveal:${Math.min(idx, 7) * .46 + .65}">→ ${esc(lv)}</strong>`).join('')}</div>` : '';
     const main = m.special;
     const itemText = ordinaryLoot(m.items);
     const icon = !rich && (m.registered || m.accepted || m.offers ? 'book' : m.gold ? 'coins' : 'chest');
     const special = main ? [main, ...m.items.filter(o => o.special && o !== main)].map(o =>
         `<div class="avr-gem"><strong>${esc(lootLine(o))}</strong><span>${esc(details(o))}</span></div>`).join('') : '';
-    return `<article class="avr-toast ${rich ? 'avr-festival' : 'avr-brief'}${main ? ' avr-rare' : ''}${animated ? ' avr-animate' : ''}">
+    const kind = m.boss ? 'boss' : m.elite ? 'elite' : m.learned.length ? 'study' : m.levels.length ? 'level' : m.victory ? 'victory' : 'ordinary';
+    return `<article class="avr-toast ${rich ? 'avr-festival' : 'avr-brief'}${main ? ' avr-rare' : ''}${animated ? ' avr-animate' : ''}"
+        data-honor="${kind}" style="--avr-step:${1000 / ([1,2,3].includes(pace) ? pace : 1)}ms">
         <button type="button" class="avr-close" aria-label="Meldung schließen">×</button>
         ${rich ? medallion(m, animated) : sprite(icon)}
         <div class="avr-main">
@@ -105,14 +115,23 @@ export function rewardsHtml(m, animated = true) {
 }
 
 export function playRewards(host, api) {
-    const m = rewardModel(api.receipt, api.content);
+    return playPlate(host, api, rewardModel(api.receipt, api.content));
+}
+
+export function playPlate(host, api, m) {
     if (!m) return;
-    const animated = api.motion === 'full';
-    host.innerHTML = rewardsHtml(m, animated);
+    const animated = api.motion === 'full' && !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    host.innerHTML = rewardsHtml(m, animated, api.pace);
     const plate = host.firstElementChild;
+    const actor = animated && plate.querySelector('.avr-champion');
+    const animations = actor ? playRig(actor, m.victory ? 'victory' : m.learned.length ? 'inspect' : 'nod',
+        (m.boss ? 3480 : m.victory ? 2510 : 1950) / (api.pace || 1)) : [];
     // Keep both sizes until dismissed or invalidated. An older frame's cleanup
     // must target only its own plate, even if a new receipt has taken its place.
-    const finish = () => plate.remove();
+    const finish = () => {
+        for (const handle of animations) handle.cancel();
+        plate.remove();
+    };
     plate.querySelector('.avr-close').onclick = finish;
     // The frame opens the selected book through the ordinary delegated click.
     plate.querySelector('.avr-cta')?.addEventListener('click', () => queueMicrotask(finish));

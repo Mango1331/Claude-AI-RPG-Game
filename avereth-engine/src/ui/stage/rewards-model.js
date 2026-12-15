@@ -7,6 +7,7 @@ import { knownPlace } from '../../v4/place_book.js';
 import { membership, placeName } from '../../v4/domain.js';
 import { carriedObjects, heldUnits } from '../../v4/trade.js';
 import { visibleToPc } from '../../party_line.js';
+import { portrait } from './portraits.js';
 
 const gearSlots = ['weapon', 'armor', 'shield', 'offhand'];
 function emblem(o, p = o.profile || o) {
@@ -82,9 +83,15 @@ export function rewardModel({ before, after, events = [] }, content) {
     });
     const floor = events.find(e => e.t === 'dungeon.cleared' && e.d.credit === 'pc')?.d;
     const dungeon = floor && knownPlace(after, floor.id) ? { name: placeName(after, floor.id), floor: floor.floor } : null;
-    const end = events.find(e => e.t === 'encounter.ended')?.d.summary;
+    const ended = events.find(e => e.t === 'encounter.ended')?.d;
+    const end = ended?.summary;
     const victory = !!end && !end.pc_dead && !end.pc_escaped && end.reason !== 'negotiated' &&
         !end.escaped?.some(id => visibleToPc(after, id)) && !!end.defeated?.some(id => visibleToPc(after, id));
+    // Same visibility and combatant evidence as boss music, restricted to defeated foes.
+    const encounter = victory && (events.find(e => e.t === 'encounter.started' && e.d.encounter.id === ended.id)?.d.encounter || before.encounter);
+    const foes = encounter && encounter.id === ended.id ? end.defeated.filter(id =>
+        visibleToPc(after, id) && encounter.combatants[id]?.side === 'hostile').map(id => encounter.combatants[id].fixed?.type) : [];
+    const boss = foes.includes('boss'), elite = !boss && foes.includes('elite');
     // A handover can move only part of a stack into a new object. Don't turn
     // a drop on the ground, concealed holder or reverted move into a receipt.
     let transfer = false, received = false;
@@ -102,6 +109,7 @@ export function rewardModel({ before, after, events = [] }, content) {
         !registered && !learned.length && !offers && !transfer && !received && !loot) return null;
     const items = end || gold || loot || completed || received || registered ? gainedItems(before, after, events, content) : [];
     const special = items.find(o => o.special && o.effects) || items.find(o => o.special);
-    return { xp, gold, items, special, victory, dungeon, completed, accepted, slip, learned, guild, registered, rank, offers, transfer, received,
+    const hero = portrait(after, [], { id:'pc', kind:'pc', role:sh.class }, content);
+    return { xp, gold, items, special, victory, boss, elite, hero, dungeon, completed, accepted, slip, learned, guild, registered, rank, offers, transfer, received,
         levels, prior: old.level, free: sh.free_points || 0 };
 }

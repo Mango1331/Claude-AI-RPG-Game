@@ -2,8 +2,9 @@
 // for matching a receipt, never for quoting a price, a name or an item count.
 import { visibleHere, knownHandle } from '../model/visibility.js';
 import { heldUnits } from '../../v4/trade.js';
+import { portrait } from './portraits.js';
 
-export function tradeScene({ state, before, content, events, selection }) {
+export function tradeScene({ state, before, content, events, selection, chat = [] }) {
     if (!before?.entities?.pc?.sheet || !state?.entities?.pc?.sheet || !events?.length ||
         state.entities.pc.status === 'dead' || before.scene?.at !== state.scene?.at) return null;
     const receipts = events.filter(e => e.t === 'transaction.completed' && e.d.offer &&
@@ -38,5 +39,6 @@ export function tradeScene({ state, before, content, events, selection }) {
     }
     // A lodging, training or healing service is not an object changing hands.
     if (!goods.length || events.some(e => e.t === 'service.granted' && e.d.offer === offer)) return null;
-    return { sale, change, goods, shop: { id:shop, kind:'npc', label:knownHandle(state,content,shop) } };
+    const person = portrait(before,chat,{ id:shop, kind:'npc', label:knownHandle(before,content,shop) },content);
+    return { sale, change, goods, shop:person };
 }

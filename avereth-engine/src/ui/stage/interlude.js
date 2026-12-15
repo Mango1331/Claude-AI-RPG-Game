@@ -15,7 +15,7 @@ const pen = `<svg aria-hidden="true" viewBox="0 0 52 38" fill="none" stroke="cur
 
 function stall(scene, api) {
     const { sale, shop, change, goods } = scene;
-    const figure = rig({ kind:'pc', role:api.state.entities.pc.sheet.class, weapon:'' });
+    const figure = rig({ kind:'pc', role:api.state?.entities?.pc?.sheet?.class || api.hero?.role, weapon:'' });
     const coin = Array.from({ length: Math.min(Math.abs(change), 6) }, (_, i) =>
         `<i style="--j:${i};--jump:${-(i % 3 + 2) * 11}px"></i>`).join('');
     const items = goods.slice(0, 5).map((o, i) => `<div style="--j:${i}" title="${esc(o.name)}">${ware(o)}
@@ -31,7 +31,10 @@ function stall(scene, api) {
 }
 
 export function playInterlude(el, api) {
-    const scene = api.motion === 'off' ? null : tradeScene(api);
+    return playCounter(el, api, api.motion === 'off' ? null : tradeScene(api));
+}
+
+export function playCounter(el, api, scene) {
     const rate = [1,2,3].includes(api.pace) ? api.pace : 1;
     const animated = api.motion === 'full' && !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const node = el.ownerDocument.createElement('div');

@@ -27,6 +27,8 @@ test('Two actual level gains and a floor boss appear in a single non-mutating re
     assert.equal(m.free, 10);
     assert.equal(m.xp, 3610);
     assert.equal(m.victory, true);
+    assert.equal(m.boss, true);
+    assert.equal(m.elite, false);
     assert.deepEqual(m.dungeon, { name: 'Old Crown Catacombs', floor: 2 });
     assert.equal(m.offers, true);
     assert.deepEqual(m.items.filter(o => o.special).map(o => o.name), ['E-Rank Skill Stone', 'E-Rank Ossuary Lord Trophy']);
@@ -36,8 +38,27 @@ test('Two actual level gains and a floor boss appear in a single non-mutating re
         assert.ok(html.includes(text), text);
     }
     assert.equal(html.match(/<article/g).length, 1);
+    assert.match(html, /data-honor="boss"/);
+    assert.match(html, /Boss bezwungen/);
+    assert.match(html, /avr-champion/);
+    assert.match(html, /avr-banner/);
+    assert.match(rewardsHtml(m, true, 2), /--avr-step:500ms/);
     assert.doesNotMatch(rewardsHtml(m, false), /avr-animate/);
     assert.deepEqual(r, initial);
+});
+
+test('Honor is for a defeated visible hostile, never a hidden or unengaged boss', () => {
+    const r = receipt('s10_charakter', 81);
+    const foe = r.events.find(e => e.t === 'encounter.ended').d.summary.defeated[0];
+    r.before.encounter.combatants[foe].fixed.type = 'elite';
+    const m = rewardModel(r, content);
+    assert.equal(m.elite, true);
+    assert.equal(m.boss, false);
+    assert.match(rewardsHtml(m), /Elitesieg/);
+    r.after.scene.concealed = [foe];
+    const masked = rewardModel(r, content);
+    assert.equal(masked.elite, false);
+    assert.doesNotMatch(rewardsHtml(masked), /Elitesieg|Boss bezwungen/);
 });
 
 test('Identical drops share one count on the plate and stay separate in inventory', () => {

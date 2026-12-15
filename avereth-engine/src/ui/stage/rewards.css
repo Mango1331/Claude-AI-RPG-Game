@@ -97,7 +97,7 @@
 }
 #avs-rewards .avr-cta:hover { background: #ffecc8; }
 #avs-rewards .avr-crest { position: relative; width: var(--avr-sigil); aspect-ratio: 1; flex: none; isolation: isolate; }
-#avs-rewards .avr-crest svg { position: absolute; inset: 0; color: var(--avr-foil); width: 100%; filter: drop-shadow(0 2px 2px #020814); }
+#avs-rewards .avr-crest > svg { position: absolute; inset: 0; color: var(--avr-foil); width: 100%; filter: drop-shadow(0 2px 2px #020814); }
 #avs-rewards .avr-orb, #avs-rewards .avr-rays { position: absolute; inset: 8%; border-radius: 50%; }
 #avs-rewards .avr-rays {
     inset: -42%; opacity: .48; z-index: -1;
@@ -132,19 +132,65 @@
     position: absolute; width: 5px; height: 5px; background: var(--avr-glint); opacity: 0;
     box-shadow: 0 0 7px 1px var(--avr-dust); rotate: 45deg;
 }
+/* The same figure and visible held prop as on the field. The smaller seal
+   at the hero's feet carries the actual drop or last confirmed level. */
+#avs-rewards .avr-champion {
+    position:absolute; inset:6% 14% 1%; display:grid; place-items:center;
+    filter:drop-shadow(0 6px 6px #0009);
+}
+#avs-rewards .avr-champion svg.avs-rig { display:block; width:100%; height:100%; overflow:visible; }
+#avs-rewards .avr-award {
+    position:absolute; bottom:-6%; right:-1%; width:39%; aspect-ratio:1; display:grid;
+    place-items:center; text-align:center; border-radius:50%; color:var(--avr-foil);
+    background:radial-gradient(circle at 50% 20%,#2c4955,#102436 70%);
+    border:2px solid currentColor; box-shadow:inset 0 0 0 3px #010811,0 4px 14px #000a,0 0 16px var(--avr-dust);
+    font:600 clamp(10px,1.3cqw,14px)/1.1 AvText,sans-serif;
+}
+#avs-rewards .avr-award b { display:block; font:600 calc(var(--avr-sigil) * .16)/1 AvDisplay,serif; color:#fff5cb; }
+#avs-rewards .avr-award .avr-art { width:82%; }
+#avs-rewards [data-honor=study] { --avr-glint:#cab5f9; --avr-dust:#b090ff; }
+#avs-rewards [data-honor=level] { --avr-glint:#abffed; --avr-dust:#58e5cf; }
+#avs-rewards [data-honor=elite] { --avr-foil:#ffdc94; --avr-glint:#b4f2ff; --avr-dust:#73e0f9; }
+#avs-rewards [data-honor=boss] { --avr-foil:#ffe496; --avr-glint:#fff4af; --avr-dust:#ff9445; }
+#avs-rewards [data-honor=boss]::before {
+    background:radial-gradient(ellipse at 18% 72%,#a3501a7d,transparent 58%),linear-gradient(110deg,#3b0f26fa,#170d20fa 65%,#281b38fa);
+    box-shadow:inset 0 0 0 5px #271324,inset 0 0 0 6px #c29662,0 0 30px #eca64d5c,0 18px 37px #010412c9;
+}
+#avs-rewards .avr-banner {
+    position:absolute; z-index:-1; top:-11%; left:4%; height:127%; width:30%;
+    clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);
+    background:linear-gradient(90deg,#d2ac61 3%,#612344 5% 11%,#f3d37e 11% 13%,#9f3c54 14%,#551328 79%,#f3d37e 80% 82%,#611e32 83% 97%,#dfb86e 98%);
+    transform-origin:50% 0; rotate:7deg;
+}
+#avs-rewards .avr-opposite { left:66%; rotate:-7deg; }
+#avs-rewards .avr-rare .avr-gem { border-left:2px solid var(--avr-glint); padding:3px 9px; background:linear-gradient(90deg,#ffd89514,transparent); }
+#avs-rewards .avr-route strong { display:inline-block; }
 @media (prefers-reduced-motion: no-preference) {
-    #avs-rewards .avr-animate { animation: avr-rise .52s cubic-bezier(.16,.76,.19,1) both; }
+    #avs-rewards .avr-animate { animation: avr-rise calc(.68 * var(--avr-step)) cubic-bezier(.16,.76,.19,1) both; }
+    #avs-rewards .avr-animate .avr-award { animation:avr-mint calc(1.2 * var(--avr-step)) calc(.78 * var(--avr-step)) both; }
+    #avs-rewards .avr-animate .avr-hero { animation:avr-rise calc(.6 * var(--avr-step)) both; }
+    #avs-rewards .avr-animate .avr-banner { animation:avr-unroll calc(1.1 * var(--avr-step)) calc(.38 * var(--avr-step)) both; }
+    #avs-rewards .avr-brief.avr-animate > .avr-coins { animation:avr-mint calc(.91 * var(--avr-step)) both; }
     #avs-rewards .avr-animate .avr-dial { transform-origin: center; animation: avr-spin 24s linear infinite; }
     #avs-rewards .avr-animate .avr-rays { animation: avr-spin 19s linear reverse infinite; }
-    #avs-rewards .avr-animate .avr-crest { animation: avr-seal .8s cubic-bezier(.16,.67,.26,1.1) both; }
-    #avs-rewards .avr-animate .avr-orb .avr-art { animation: avr-prize .85s .25s cubic-bezier(.14,.81,.24,1.1) both; }
-    #avs-rewards .avr-animate .avr-sparks i { animation: avr-spark 1.7s calc(.32s + var(--delay)) ease-out both; }
-    #avs-rewards .avr-animate .avr-gem { animation: avr-glint 1.2s .45s both; }
-    #avs-rewards .avr-animate .avr-route strong { animation: avr-glint .7s var(--reveal) both; }
+    #avs-rewards .avr-animate .avr-crest { animation: avr-seal calc(.91 * var(--avr-step)) cubic-bezier(.16,.67,.26,1.1) both; }
+    #avs-rewards .avr-animate .avr-orb .avr-art { animation: avr-prize calc(1.05 * var(--avr-step)) calc(.35 * var(--avr-step)) cubic-bezier(.14,.81,.24,1.1) both; }
+    #avs-rewards .avr-animate .avr-sparks i { animation: avr-spark calc(2.1 * var(--avr-step)) calc(.55 * var(--avr-step) + var(--delay)) ease-out both; }
+    #avs-rewards .avr-animate .avr-gem { animation: avr-glint calc(1.45 * var(--avr-step)) calc(.6 * var(--avr-step)) both; }
+    #avs-rewards .avr-animate .avr-route strong { animation: avr-climb calc(.77 * var(--avr-step)) calc(var(--reveal) * var(--avr-step)) both; }
+}
+@keyframes avr-mint {
+    0% { opacity:0; transform:translateY(-28px) rotateY(180deg) scale(.5); }
+    60% { transform:translateY(3px) rotateY(0deg) scale(1.2); filter:brightness(1.7); }
+}
+@keyframes avr-unroll { from { transform:scaleY(0); } 72% { transform:scaleY(1.04); } }
+@keyframes avr-climb {
+    0% { opacity:.32; transform:translateY(3px); }
+    45% { opacity:1; color:#fff; transform:translateY(-4px) scale(1.18); text-shadow:0 2px 8px var(--avr-dust); }
 }
 @keyframes avr-rise { from { opacity: 0; transform: translateY(28px); } }
 @keyframes avr-spin { to { transform: rotate(360deg); } }
-@keyframes avr-seal { from { transform: scale(.2) rotate(-35deg); opacity: 0; } }
+@keyframes avr-seal { from { transform: scale(.7); opacity: 0; } }
 @keyframes avr-prize { from { opacity: 0; transform: scale(.35) rotate(-54deg); } 75% { filter: drop-shadow(0 0 8px #fff3bd); } }
 @keyframes avr-glint { 0% { opacity: .2; } 45% { text-shadow: 0 0 16px var(--avr-dust); color: white; } }
 @keyframes avr-spark {

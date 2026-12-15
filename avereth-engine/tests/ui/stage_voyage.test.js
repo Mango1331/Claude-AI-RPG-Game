@@ -75,6 +75,16 @@ test('Voyage | M17/18 open PULSE with arrival, actual halt, different endpoint a
     assert.equal(voyageResult(plan,answer('goal',false,false)).status,'still');
 });
 
+test('Voyage | s05 booked roadside interrupt, free prose toward Alderwatch',()=>{
+    const {chat}=scenes.s05_pulse_halt;
+    const before=foldChat(chat.slice(0,-2)).state;
+    const plan=prepare(before,null,chat.at(-2).extra.avereth.events);
+    assert.equal(plan.to,'loc.alderwatch');
+    const after=foldChat(chat).state;
+    const result=voyageResult(plan,{state:after,events:chat.at(-1).extra.avereth.events});
+    assert.deepEqual(result,{status:'halt',pulse:true,location:'roadside west of Alderwatch'});
+});
+
 const pw=loadPlaywright();
 const executablePath=[process.env.AVERETH_CHROMIUM_EXECUTABLE,pw?.chromium.executablePath(),'/usr/bin/chromium']
     .find(file=>file && fs.existsSync(file));

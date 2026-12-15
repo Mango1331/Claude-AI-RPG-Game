@@ -189,7 +189,7 @@ function vistas(plan) {
     if(mode==='gate')return ['cave'];
     if(cave.includes(mode))return [tunnel];
     if(town.includes(mode))return [street];
-    if(mode==='return')return [...wild,street];
+    if(mode==='return')return night?['road-night',street]:['road','city',street];
     return wild;
 }
 
@@ -198,7 +198,9 @@ function repeat(g,layer,shift,width,y=0) {
 }
 
 export function paintTrail(canvas,plan,pan,ready) {
-    const under=cave.includes(plan.mode),city=town.includes(plan.mode);
+    // On the return route the colonnade and town colours come into view
+    // against the distant skyline. The actual destination waits for the booking.
+    const under=cave.includes(plan.mode),city=town.includes(plan.mode)||plan.mode==='return';
     const stairs=plan.mode==='stairs';
     const layers=pan?[]:[bank(under,city,plan.root==='loc.mossback_warrens',stairs),stairs?null:road(under,city),verge(under,city)];
     const g=canvas.getContext('2d');
@@ -241,10 +243,11 @@ export function paintTrail(canvas,plan,pan,ready) {
             }
             if(stairs){
                 const rise=plan.descent ? .19 : -.19;
-                const y0=(walked%60)*rise;
                 for(let k=-1;k<=Math.ceil(w/60)+1;k++) {
                     const a=60*k-(walked%60);
-                    const y=floor-15+(a-x)*rise+y0;
+                    // Depend on screen position only. Wrapping a tile behind
+                    // the camera must not shift the whole flight vertically.
+                    const y=floor-6+(a+30-x)*rise;
                     g.fillStyle='#292223';g.fillRect(a,y,61,650-y);
                     putStone(g,a,y,60,21,'#624f40');
                     putStone(g,a,y+21,60,26,'#393030');

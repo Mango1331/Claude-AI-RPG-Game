@@ -26,13 +26,14 @@ export function playVoyage(host,api) {
     const pace=[1,2,3].includes(api.pace)?api.pace:1;
     const root=document.createElement('div');
     let running=true,finishing=false,frame=0,last,elapsed=0,walked=0,lastFoot=-1;
-    let joints=[],gait='',since=0;
+    let joints=[],gait='',since=0,observer;
     const timers=new Set();
     function cancel(){
         if(!running)return;
         running=false;
         for(const timer of timers)clearTimeout(timer);
         timers.clear();cancelAnimationFrame(frame);
+        observer?.disconnect();
         for(const a of joints)a.cancel();
         for(const a of root.getAnimations({subtree:true}))a.cancel();
         root.remove();
@@ -74,7 +75,7 @@ export function playVoyage(host,api) {
         if(!finishing && running && phase && phase!==status.textContent)status.textContent=phase;
     }
     update(api.phase || 'Unterwegs');
-    const draw=paintTrail(canvas,plan,pan);
+    const draw=paintTrail(canvas,plan,pan,reduced ? still : null);
     const canRun=['road','return'].includes(plan.mode);
     const fast=()=>canRun && elapsed%18>6 && elapsed%18<11;
     function tick(now){
@@ -97,17 +98,27 @@ export function playVoyage(host,api) {
             // Occasional pairs of soft steps; leave space for the ambience.
             if(foot%8===1 || (!stairs && mode!=='run' && foot%8===2))
                 sfx?.(stairs?'stairs':quiet?'sneak':mode==='run'?'sprint':foot%2?'step':'stride',
-                    {gain:quiet?.18:.26,pan:foot%2?-.18:.08});
+                    {gain:quiet ? .18 : .26,pan:foot%2?-.18:.08});
         }
         if(!reduced)walked+=dt*1000*stride[mode]/duration[mode];
-        const fraction=pan?.50:.405+.052*Math.sin(elapsed*.50);
+        const fraction=pan ? .50 : .405+.052*Math.sin(elapsed*.50);
         hero.style.left=fraction*100+'%';
         const w=root.clientWidth,h=root.clientHeight;
         if(w && h)draw(elapsed,w,h,fraction,walked);
+        if(!reduced)frame=requestAnimationFrame(tick);
+    }
+    function still(){
+        if(!running || finishing)return;
+        cancelAnimationFrame(frame);
         frame=requestAnimationFrame(tick);
     }
-    if(!reduced)root.animate([{opacity:0},{opacity:1}],{duration:430/pace,easing:'ease-out'});
-    frame=requestAnimationFrame(tick);
+    if(reduced){
+        observer=new ResizeObserver(still);
+        observer.observe(root);
+    }else{
+        root.animate([{opacity:0},{opacity:1}],{duration:430/pace,easing:'ease-out'});
+        frame=requestAnimationFrame(tick);
+    }
 
     function finish(after){
         if(!running || finishing)return;
@@ -129,14 +140,14 @@ export function playVoyage(host,api) {
             for(const [i,panel] of panels.entries()){
                 const sign=i===0?-1:1;
                 panel.animate([
-                    {transform:'translateX('+sign*103+'%)',offset:0},
+                    {transform:'translateX('+sign*103+'%)',offset:0,easing:'ease-in-out'},
                     {transform:'translateX(0)',offset:.28},
-                    {transform:'translateX(0)',offset:.42},
+                    {transform:'translateX(0)',offset:.42,easing:'ease-in-out'},
                     {transform:'perspective(980px) rotateY('+sign*94+'deg)',offset:1}
-                ],{duration:1700/pace,easing:'ease-in-out',fill:'forwards'});
+                ],{duration:1700/pace,fill:'forwards'});
             }
             later(360,()=>sfx?.(dungeon?'gate':'door',{gain:.7}));
-            later(590,()=>stage.hidden=true);
+            stage.animate([{visibility:'visible'},{visibility:'hidden'}],{delay:590/pace,duration:1,fill:'forwards'});
             fade(root,1130,570);
             later(1700,done);
         }else{

@@ -23,13 +23,24 @@ function light(g,x,y,w,h,color) {
     ellipse(g,stops(g.createRadialGradient(0,0,0,0,0,1),color,'#f188171a','#e7790800'),0,0,1,1);
     g.restore();
 }
-function pine(g,x,y,h) {
+function pine(g,x,y,h,r) {
     g.save();g.translate(x,y);g.scale(h/220,h/220);
-    g.fillStyle='#212219';g.fillRect(-6,-192,12,192);
-    for(let i=0;i<8;i++){
-        const w=17+4*i, t=-218+i*22;
-        poly(g,i<3?'#344738':'#243129',0,t,w,t+58,w*.63,t+54,w*.8,t+61,0,t+52,-w,t+60,-w*.5,t+40);
-        poly(g,'#7c8151',0,t,-4,t+24,-w*.25,t+33,-w*.35,t+29,-w,t+58);
+    poly(g,'#352e24',-7,0,-1,-209,1,-213,8,2);
+    poly(g,'#9b6837',-6,0,-1,-199,-3,1);
+    // Layer short, tapered needle clusters on each whorl, in light and shade.
+    for(let i=18;i>=0;i--) {
+        const t=-222+i*10;
+        const dark=i>10?'#16282a':'#273c36';
+        for(const sign of [-1,1]){
+            const w=4+(8+i*2.7)*(.68+.45*r()), far=sign*w;
+            const tip=t+(21+14*r());
+            poly(g,dark,0,t-5,far*.55,tip-8,far,tip,far*.8,tip+3,0,tip+5);
+            for(let j=0;j<20;j++){
+                const p=r(), xx=far*p, yy=t+(tip-t)*Math.sqrt(p)+12*r();
+                const fill=r()<.44?dark:sign<0 && j>7 ? (r()<.4?'#a49348':'#667044'):'#30453b';
+                poly(g,fill,xx,yy,xx+sign*(3+11*r()),yy+6*r(),xx+sign*5,yy+4,xx,yy+8*r());
+            }
+        }
     }
     g.restore();
 }
@@ -48,7 +59,8 @@ function pillar(g,x,y,moss) {
         poly(g,'#242018',-18,-490,29,-490,25,-35,-6,-32);
         poly(g,'#593724',-15,-489,16,-489,9,-35,0,-34);
         for(let i=0;i<4;i++)poly(g,'#89532d',-12+i*7,-448,9,-70,-6+i*5,-170);
-        for(let i=0;i<2;i++)g.fillStyle='#2e2925',g.fillRect(-23,-271+i*65,52,10);
+        g.fillStyle='#2e2925';
+        for(let i=0;i<2;i++)g.fillRect(-23,-271+i*65,52,10);
     }
     g.restore();
 }
@@ -79,10 +91,18 @@ function strip(draw) {
     draw(g,rnd);
     return el;
 }
-function bank(under,city,moss) {
+function bank(under,city,moss,stairs) {
     return strip((g,r)=>{
         if(under) {
-            for(const x of [165,800])pillar(g,x,437,moss);
+            for(const x of [165,800]){
+                if(stairs){
+                    // Above a sloped walkway the wall continues down the shaft.
+                    g.fillStyle='#211c21';g.fillRect(x-38,0,76,640);
+                    for(let y=0;y<640;y+=51)putStone(g,x-37,y,74,50,'#352e2f');
+                }
+                pillar(g,x,437,moss);
+            }
+            if(stairs)return;
             for(let i=0;i<90;i++) {
                 const x=r()*tileWidth,y=410+r()*35,w=8+r()*35;
                 poly(g,r()<.5?'#332b27':'#211f23',x,y,x+w*.4,y-w*.62,x+w,y-8,x+w,y+7);
@@ -98,9 +118,9 @@ function bank(under,city,moss) {
             }
         } else {
             for(const x of [110,760]) {
-                pine(g,x,436,232+r()*115);
-                pine(g,x+97,438,150+r()*106);
-                pine(g,x-58,437,119+r()*109);
+                pine(g,x,436,188+r()*106,r);
+                pine(g,x+79,438,131+r()*83,r);
+                pine(g,x-42,437,98+r()*92,r);
             }
             for(let i=0;i<14;i++){
                 const x=i*58;
@@ -109,7 +129,7 @@ function bank(under,city,moss) {
                 if(i%2===0)poly(g,'#3a2a1b',x,368,x+13,365,x+11,438,x,439);
             }
         }
-        const base=stops(g.createLinearGradient(0,389,0,446),under?'#261f1b00':'#4a592800',under?'#281f1e':'#565329');
+        const base=stops(g.createLinearGradient(0,389,0,446),under||city?'#261f1b00':'#4a592800',under||city?'#281f1e':'#565329');
         g.fillStyle=base;g.fillRect(0,389,tileWidth,65);
     });
 }
@@ -123,14 +143,21 @@ function road(under,city) {
                 putStone(g,x,440+j*22,106,21,under?'#a27c561d':'#dac8a440');
             }
         }
-        for(let i=0;i<1800;i++){
+        for(let i=0;i<2400;i++){
             const x=r()*tileWidth,y=434+r()*140,w=1+Math.pow(r(),2)*18;
             ellipse(g,i%2?'#27170b44':'#e4b57548',x,y,w,1.8*r()+.2,r()*.12);
         }
         for(let i=0;i<750;i++){
             const x=r()*tileWidth,y=i%2?430+r()*17:561+r()*31,h=4+r()*24;
-            if(under||city)ellipse(g,'#241d17b0',x,y,h,h*.35);
+            if(under||city){
+                if(i<18)ellipse(g,'#241d17b0',x,y,h,h*.25);
+            }
             else poly(g,i%3?'#4b4c23':'#a1994d',x,y,x+h*.32,y-h,x+5,y);
+        }
+        if(city || under)for(let i=0;i<17;i++)putStone(g,i*76,425,75,18,'#544436');
+        for(let i=0;i<11;i++) {
+            const x=r()*tileWidth;
+            ellipse(g,'#21160f24',x,493+r()*17,80+r()*75,5+r()*14,-.25);
         }
     });
 }
@@ -159,6 +186,7 @@ function vistas(plan) {
     const street=night?'street-night':'street';
     const wild=night?['road-night','forest-night']:terrain==='hill'?['mountain','forest','river']:['road','forest','mountain','meadow','river'];
     const tunnel=root==='loc.mossback_warrens'?'warrens':root==='loc.glimmerdeep_grotto'?'grotto':root==='loc.old_crown_catacombs'?'crypt':'cave';
+    if(mode==='gate')return ['cave'];
     if(cave.includes(mode))return [tunnel];
     if(town.includes(mode))return [street];
     if(mode==='return')return [...wild,street];
@@ -169,15 +197,17 @@ function repeat(g,layer,shift,width,y=0) {
     for(let x=-(shift%tileWidth);x<width;x+=tileWidth)g.drawImage(layer,x,y);
 }
 
-export function paintTrail(canvas,plan,pan) {
+export function paintTrail(canvas,plan,pan,ready) {
     const under=cave.includes(plan.mode),city=town.includes(plan.mode);
-    const layers=pan?[]:[bank(under,city,plan.root==='loc.mossback_warrens'),road(under,city),verge(under,city)];
+    const stairs=plan.mode==='stairs';
+    const layers=pan?[]:[bank(under,city,plan.root==='loc.mossback_warrens',stairs),stairs?null:road(under,city),verge(under,city)];
     const g=canvas.getContext('2d');
     const names=vistas(plan),images=new Map();
     function load(i){
         const name=names[i%names.length];
         if(!images.has(name)){
             const image=new Image();
+            if(ready)image.onload=ready;
             image.src=new URL('./scenery/'+name+'.webp',import.meta.url).href;
             images.set(name,image);
         }
@@ -209,8 +239,8 @@ export function paintTrail(canvas,plan,pan) {
                 for (let xx=-(shift%tileWidth);xx<w+180;xx+=tileWidth)
                     for (const dx of [165,800])sconce(g,xx+dx,236,seconds);
             }
-            if(plan.mode==='stairs'){
-                const rise=plan.descent?.19:-.19;
+            if(stairs){
+                const rise=plan.descent ? .19 : -.19;
                 const y0=(walked%60)*rise;
                 for(let k=-1;k<=Math.ceil(w/60)+1;k++) {
                     const a=60*k-(walked%60);

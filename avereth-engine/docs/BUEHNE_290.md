@@ -1,10 +1,18 @@
-# Avereth · Spielbühne IV Plus mit Heldenatelier, Handel und Gesamtatlas .293 für SillyTavern 1.19.1
+# Avereth · Spielbühne IV Plus mit Heldenatelier, Handel und Gesamtatlas .294 für SillyTavern 1.19.1
 
-Engine `4.3.0-c.6.6.293` auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner`. Grundlage ist der Atlasstand .292 `2d6d393d` mit Handel .291 einschließlich Spielbühne IV Plus. Der Planer bleibt bei `plan-c0.9-p03`.
+Engine `4.3.0-c.6.6.294` auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner`. Grundlage ist das Heldenatelier .293 `c6940e92` mit Handel .291 einschließlich Spielbühne IV Plus. Der Planer bleibt bei `plan-c0.9-p03`.
 
 ## Ordner austauschen
 
-Wer .292, .291, .290 oder die Handelsprobe bereits eingerichtet hat, braucht nur den vollständigen neuen Erweiterungsordner. Bei geschlossenem ST den alten Ordner außerhalb des Erweiterungsverzeichnisses sichern. Den Ordner `avereth-engine` aus .293 einsetzen, eigene Medien übernehmen, ST neu starten und das Browserfenster mit geleertem Cache neu laden. Die Erweiterungsverwaltung muss `4.3.0-c.6.6.293` anzeigen. Karte, Narrator-Vertrag, Preset und Lorebook bleiben gleich. Kein neuer Spielstand erforderlich.
+Wer .293, .292, .291, .290 oder die Handelsprobe bereits eingerichtet hat, braucht nur den vollständigen neuen Erweiterungsordner. Bei geschlossenem ST den alten Ordner außerhalb des Erweiterungsverzeichnisses sichern. Den Ordner `avereth-engine` aus .294 einsetzen, eigene Medien übernehmen, ST neu starten und das Browserfenster mit geleertem Cache neu laden. Die Erweiterungsverwaltung muss `4.3.0-c.6.6.294` anzeigen. Karte, Narrator-Vertrag, Preset und Lorebook bleiben gleich. Kein neuer Spielstand erforderlich.
+
+## Neu in .294
+
+- Die Klassenwahl zeigt sieben Frisuren als Miniaturen. Alle bisherigen Kennungen und Farben bleiben gültig. Cleave zeichnet einen breiteren fallenden Bogen. Dezente Lichtpartikel erscheinen nur mit voller Bewegung in sechs passenden Avereth-Kulissen.
+- Ein Stern am Ortsnamen merkt ein bekanntes Ziel. Im Ortsbaum und auf der Weltkarte unter „Orte“ öffnet ein Favorit den aktuellen Ortsbucheintrag. Favoriten und Kartenansicht bleiben lokal in diesem Browser je Kampagne. Ein aktiv besuchter Dungeon zeigt selbst zurückgelassene Stücke in bekannten Räumen und wie viele der bekannten Räume einer Ebene du besucht hast.
+- Im Gepäck unter „Details & Aktionen“ und „Vor Ort“ bestimmst du die Menge beim Fallenlassen und Aufheben. Die Anprobe bleibt bis zur gemeinsamen Bestätigung unverbindlich.
+- Am Tresen öffnet „Warenkorb ansehen“ alle gewählten Positionen mit Stückpreisen und Zwischensummen. „Zurück zum Angebot“ stellt die Suche wieder her. Ein Wechsel zwischen Kauf und Verkauf beginnt einen neuen Korb.
+- Nach dem Tod führen Chronik und „Zum ST-Chat“ zum Verlauf. Ein Spielstand wird dabei weder geändert noch zurückgesetzt.
 
 ## Neu einrichten
 
@@ -17,7 +25,7 @@ Wer .292, .291, .290 oder die Handelsprobe bereits eingerichtet hat, braucht nur
 ## Erste Spielrunde
 
 - Wähle eine Klasse und sende die Auswahl. Wähle anschließend die geforderte Anzahl Fähigkeiten. Die Alternativen und Beschreibungen bleiben auch im Chat.
-- **Atlas** öffnet den Kontinent. Wähle eine Fläche oder einen Eintrag im Seitenbuch. Erstbesuche öffnen Landesblätter. Der Kartenpfad führt zurück. Geografisch und Politisch wechseln die Ansicht. Ziehen verschiebt die Karte, das Mausrad zoomt, 0 passt das Blatt ein. „Mein Standort“ zeigt den tiefsten bekannten Ausschnitt. Türkis markiert Alaric, Gold bekannte Auftragsziele. Orte ohne genaue Lage stehen am Blattrand. Im Reiter „Aufträge“ lassen sich einzelne Ziele hervorheben.
+- **Atlas** öffnet zunächst den Kontinent. Beim erneuten Öffnen am selben Ort kehrt der Atlas zum zuletzt betrachteten Blatt und Ausschnitt zurück. Mit den Pfeiltasten lässt sich eine vergrößerte Karte bei Kartenfokus verschieben. Wähle eine Fläche oder einen Eintrag im Seitenbuch. Erstbesuche öffnen Landesblätter. Der Kartenpfad führt zurück. Geografisch und Politisch wechseln die Ansicht. Ziehen verschiebt die Karte, das Mausrad zoomt, 0 passt das Blatt ein. „Mein Standort“ zeigt den tiefsten bekannten Ausschnitt. Türkis markiert Alaric, Gold bekannte Auftragsziele. Orte ohne genaue Lage stehen am Blattrand. Im Reiter „Aufträge“ lassen sich einzelne Ziele hervorheben.
 - **Ortsbuch & Reisen** öffnet die bekannte Ortsansicht mit Suche, Wegen, Gilde, Kunststilen und Dungeonplänen. Über „Weltatlas“ geht es zurück. Erst das Absenden einer Reiseaktion beginnt eine Reise. Kartenblätter und Maßstäbe ändern die Bewegung nicht.
 - **Figuren** öffnen die verfügbaren Handlungen. „Mehr …“ führt zum Personenbuch. Ein Klick daneben schließt die Auswahl. „Ansprechen“ bereitet eine Eingabe vor. „Einladen“ schickt eine Einladung ab. Angebote führen zum Handel. Warenwahl, Menge und „Alle“ sind unverbindlich. Prüfe vor dem Abschluss Preis und Begleittextmodus.
 - **Handel** öffnet bei passenden Geschäften den animierten Tresen. Eine Anprobe verändert die Ausrüstung nicht. Wähle Waren derselben Person und Handelsrichtung, prüfe Preis und Restbeutel und bestätige den Korb einmal. Verbindliche Paketgebote bleiben in der Einzelansicht unteilbar. **Gespräch** bereitet Freitext vor. Bei ruhigem PULSE schließt die Engine eindeutige Routinegeschäfte lokal ab. Unterricht, Unterkunft oder Verpflegung zu bezahlen löst weder Lernen noch Rast oder Verzehr aus. Eine eindeutige Sofortbehandlung kann direkt heilen.

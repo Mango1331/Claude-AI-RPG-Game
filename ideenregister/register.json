@@ -1,6 +1,6 @@
 {
  "meta": {
-  "stand": "2026-12-14",
+  "stand": "2026-12-15",
   "produkt": "cd5a9536642524b8cb8e47140aae1e6258445928",
   "ursprung": "Zusammenführung der drei H-Berichte (INV, REG, HIS) am 30.11.2026",
   "hinweis": "Einzige gepflegte Quelle für Ideen, Umsetzungs- und Entscheidungsstand. Keine Implementierungsfreigabe. Historische Codebelege behalten ihre ursprüngliche Basis (Feld produkt); aktueller Produktstand in 03_AKTUELLER_PROJEKTSTAND.md."
@@ -13971,7 +13971,7 @@
    "rest": "Wenige kanonische Landschaften (Ortsart region, im Startbaum unknown) je Reich; feste Wegkanten mit Wegstufe W0–W5 statt Kilometern für Hauptwege; organische Orte hängen sich mit near an Landschaft/Siedlung; organische Wegkanten entstehen beim ersten gereisten Abschnitt und gelten für Hin- und Rückweg.",
    "beobachtung": "Forschung I: .277-Ortsbaum ist flach (Reich → Siedlung/Dungeon), Ortsart region ungenutzt, Board-Habitate direkt unter dem Reich, Reisezeit nur erzählt (Untergrenze 15/60 Min.). Kein Fachplan B–E legt Entfernungen fest. Fachplan I §6: echte Regionseltern, Inhaltskanten und geeignete direkte Reiseprojektion; Wegwissen aus legitimer Quelle, nicht allein bekannten Endpunkten. Startgerüst und Gewässernamen bestätigt. Flexible Wegstufen, bisherige Antwortkappe; Wildnis-Untergrenze mit I-P5.",
    "bedingung": "Nach G-M0/D1a und .278; Detailfachplanung, Reise-/PULSE-Grenzen prüfen.",
-   "leitplanke": "Keine Kilometer, kein Pathfinding, keine automatische Reise oder Schnellreise (ENT-16), keine Spoiler unbekannter Orte (ENT-69), keine Änderung bestehender Inhaltsorte und Einstiegsdungeons, kein neuer PULSE-Wurf.",
+   "leitplanke": "Keine Kilometer, kein Pathfinding, keine automatische Reise oder Schnellreise (ENT-16), keine Spoiler unbekannter Orte (ENT-69), keine Änderung bestehender Inhaltsorte und Einstiegsdungeons, kein neuer PULSE-Wurf. Für die künftigen Atlasblätter gilt ENT-478. Organische Ergänzungen bleiben lokal auf Ebene 3 und optional 4.",
    "einwaende": [],
    "spielerwunsch": "",
    "forschung": "I",
@@ -14006,7 +14006,8 @@
     "ENT-294",
     "ENT-296",
     "ENT-297",
-    "ENT-298"
+    "ENT-298",
+    "ENT-478"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -16258,7 +16259,7 @@
    "entscheidung": {
     "stand": "gewünscht",
     "durch": "Nutzer (User33, Feedback Z49 und Auftrag III A6)",
-    "hinweis": "Eigener späterer Inhaltsauftrag. Die Zustimmung zur Bühnenrunde gilt nur für die bestehende Oberfläche."
+    "hinweis": "Die Aufteilung der Kartenebenen ist in ENT-478 festgelegt. Die gezeichnete Geografie und die konkrete Ausstattung der Städte bleiben zur Entscheidung offen."
    },
    "besitzstand": "",
    "rest": "Festgelegte Geografie, wiederkehrende Stadtbestandteile und ihr tatsächliches Spielangebot.",
@@ -16274,7 +16275,8 @@
     "WELT-29",
     "WELT-32",
     "UI-I1",
-    "UI-31"
+    "UI-31",
+    "ENT-478"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -16291,6 +16293,14 @@
     [
      "Bühne III · Umsetzung und Abnahme",
      "recherche/AVERETH_UI_EXPERIMENT_III/README.md"
+    ],
+    [
+     "Welterweiterung Phase 1 · Nutzerentscheidung zum Atlas",
+     "recherche/AVERETH_WELTERWEITERUNG_PHASE_1/03_ATLAS.md"
+    ],
+    [
+     "Phase 1 · geografischer Entwurf und Autorenkarte",
+     "recherche/AVERETH_WELTERWEITERUNG_PHASE_1/Avereth.svg"
     ]
    ]
   }
@@ -29790,6 +29800,36 @@
     [
      "Experiment .290 · 9e570721",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/tree/9e570721aabceacf93bc7629e9032a10c7e60193/avereth-engine"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-478",
+   "titel": "Atlas mit festen Kontinent- und Landeskarten und hybriden Ortskarten",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Welterweiterung Phase 1, ergänzende Atlasentscheidung)",
+   "gueltig": "gilt",
+   "grund": "Langfristig sind Ebene 1 und 2 vollständig vorgegeben und kampagnenübergreifend gleich. Der Narrator erfindet keine Länder, Großregionen oder Städte. Die Kontinentübersicht zeigt auch unbereiste Länder, die Landeskarte öffnet sich erst nach der ersten Einreise. Ebene 3 (Stadt oder Gebiet) und optional 4 (lokales Detail) verbinden feste wichtige Orte mit passenden organischen Ergänzungen im bestehenden Weltgedächtnis. Nur ein Blatt zugleich, Auswahl und Rückkehr getrennt von Reisen. Weltgeografie, Kampagnenzustand und Spielerwissen getrennt halten. ENT-409/410 haben Vorrang. Keine mechanische Mikrogeografie, zweite Ortsverwaltung oder zusätzlichen Reisezwänge. Phase 1 umfasst nur den Kontinententwurf. Keine Freigabe der vorgeschlagenen Geografie oder einer Produktintegration.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "15.12.2026 als langfristige Gestaltungsgrundlage",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-33",
+    "WELT-23",
+    "WELT-28",
+    "WELT-32",
+    "ENT-69",
+    "ENT-195",
+    "ENT-280",
+    "ENT-409",
+    "ENT-410",
+    "ENT-473"
+   ],
+   "belege": [
+    [
+     "Welterweiterung Phase 1 · Nutzerentscheidung zum Atlas",
+     "recherche/AVERETH_WELTERWEITERUNG_PHASE_1/03_ATLAS.md"
     ]
    ]
   }

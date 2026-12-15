@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-14:** 207 Einträge (41 umgesetzt, 72 teilweise, 93 nicht umgesetzt, 1 ungeklärt) · 477 Entscheidungen.
+**Stand 2026-12-15:** 207 Einträge (41 umgesetzt, 72 teilweise, 93 nicht umgesetzt, 1 ungeklärt) · 478 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -745,6 +745,7 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-475](ideenregister/REGISTER.md#ent-475) | Durchgehende animierte Bühne während laufender Züge | festgelegt | Nutzer (Auftrag Bühnenrunde III, B2, B4–B5, B7–B12 und §3) | gilt |
 | [ENT-476](ideenregister/REGISTER.md#ent-476) | Kleine kosmetische Klassenwahl im Bühnenexperiment | festgelegt | Nutzer (Ergänzung zu Runde IV, P34-09) | gilt |
 | [ENT-477](ideenregister/REGISTER.md#ent-477) | Standardanimationen und Abschluss der ersten UI-Phase | festgelegt | Nutzer (persönliche Sichtprobe und Abschlussauftrag IV Plus) | gilt |
+| [ENT-478](ideenregister/REGISTER.md#ent-478) | Atlas mit festen Kontinent- und Landeskarten und hybriden Ortskarten | festgelegt | Nutzer (Welterweiterung Phase 1, ergänzende Atlasentscheidung) | gilt |
 
 ## Historische Quellen
 

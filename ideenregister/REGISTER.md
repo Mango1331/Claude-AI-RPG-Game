@@ -402,9 +402,9 @@
 - **Offener Rest:** Wenige kanonische Landschaften (Ortsart region, im Startbaum unknown) je Reich; feste Wegkanten mit Wegstufe W0–W5 statt Kilometern für Hauptwege; organische Orte hängen sich mit near an Landschaft/Siedlung; organische Wegkanten entstehen beim ersten gereisten Abschnitt und gelten für Hin- und Rückweg.
 - **Beobachtung:** Forschung I: .277-Ortsbaum ist flach (Reich → Siedlung/Dungeon), Ortsart region ungenutzt, Board-Habitate direkt unter dem Reich, Reisezeit nur erzählt (Untergrenze 15/60 Min.). Kein Fachplan B–E legt Entfernungen fest. Fachplan I §6: echte Regionseltern, Inhaltskanten und geeignete direkte Reiseprojektion; Wegwissen aus legitimer Quelle, nicht allein bekannten Endpunkten. Startgerüst und Gewässernamen bestätigt. Flexible Wegstufen, bisherige Antwortkappe; Wildnis-Untergrenze mit I-P5.
 - **Bedingung:** Nach G-M0/D1a und .278; Detailfachplanung, Reise-/PULSE-Grenzen prüfen.
-- **Leitplanke:** Keine Kilometer, kein Pathfinding, keine automatische Reise oder Schnellreise (ENT-16), keine Spoiler unbekannter Orte (ENT-69), keine Änderung bestehender Inhaltsorte und Einstiegsdungeons, kein neuer PULSE-Wurf.
+- **Leitplanke:** Keine Kilometer, kein Pathfinding, keine automatische Reise oder Schnellreise (ENT-16), keine Spoiler unbekannter Orte (ENT-69), keine Änderung bestehender Inhaltsorte und Einstiegsdungeons, kein neuer PULSE-Wurf. Für die künftigen Atlasblätter gilt ENT-478. Organische Ergänzungen bleiben lokal auf Ebene 3 und optional 4.
 - **Codebelege (.276 `cd5a9536`, `avereth-engine/`):** `src/v4/domain.js PLACE_KINDS, seedPlaces` · `src/v4/guild.js bookBoard (Habitat-Elternort)` · `content/rules.json time.engine_clock`
-- **Siehe:** [WELT-09](#welt-09), [WELT-13](#welt-13), [WELT-17](#welt-17), [WELT-23](#welt-23), [WELT-24](#welt-24), [UI-I1](#ui-i1), [UI-08](#ui-08), [ENT-16](#ent-16), [ENT-69](#ent-69), [ENT-195](#ent-195), [ENT-196](#ent-196), [ENT-197](#ent-197), [ENT-198](#ent-198), [ENT-199](#ent-199), [ENT-219](#ent-219), [ENT-220](#ent-220), [ENT-280](#ent-280), [ENT-281](#ent-281), [ENT-283](#ent-283), [ENT-288](#ent-288), [ENT-289](#ent-289), [ENT-292](#ent-292), [ENT-294](#ent-294), [ENT-296](#ent-296), [ENT-297](#ent-297), [ENT-298](#ent-298)
+- **Siehe:** [WELT-09](#welt-09), [WELT-13](#welt-13), [WELT-17](#welt-17), [WELT-23](#welt-23), [WELT-24](#welt-24), [UI-I1](#ui-i1), [UI-08](#ui-08), [ENT-16](#ent-16), [ENT-69](#ent-69), [ENT-195](#ent-195), [ENT-196](#ent-196), [ENT-197](#ent-197), [ENT-198](#ent-198), [ENT-199](#ent-199), [ENT-219](#ent-219), [ENT-220](#ent-220), [ENT-280](#ent-280), [ENT-281](#ent-281), [ENT-283](#ent-283), [ENT-288](#ent-288), [ENT-289](#ent-289), [ENT-292](#ent-292), [ENT-294](#ent-294), [ENT-296](#ent-296), [ENT-297](#ent-297), [ENT-298](#ent-298), [ENT-478](#ent-478)
 - **Belege:** [Forschung I, Beleg 01 Geografie und Reise](../recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/01_GEOGRAFIE_UND_REISE.md) · [Forschung I, Beleg 02 Kartenentwürfe](../recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/02_KARTENENTWUERFE.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i) · [Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview](../recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i)
 
 <a name="welt-29"></a>
@@ -462,13 +462,13 @@
 
 ### WELT-33 · Vorgezeichneter Kontinent Avereth mit Reichen, festen Vierteln und vertrauten Geschäften
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** gewünscht – Nutzer (User33, Feedback Z49 und Auftrag III A6) (Eigener späterer Inhaltsauftrag. Die Zustimmung zur Bühnenrunde gilt nur für die bestehende Oberfläche.) · **Forschung:** I
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** gewünscht – Nutzer (User33, Feedback Z49 und Auftrag III A6) (Die Aufteilung der Kartenebenen ist in ENT-478 festgelegt. Die gezeichnete Geografie und die konkrete Ausstattung der Städte bleiben zur Entscheidung offen.) · **Forschung:** I
 - **Offener Rest:** Festgelegte Geografie, wiederkehrende Stadtbestandteile und ihr tatsächliches Spielangebot.
 - **Beobachtung:** Der hierarchische Atlas der dritten Bühne zeigt bereits bekannte Orte. Häuser und Landformen darin sind Illustrationen.
 - **Leitplanke:** Keine neuen Ziele oder Handelsangebote allein aus einer Kartenzeichnung ableiten.
 - **Spielerwunsch:** Abgegrenzte Reiche auf einer festen Kontinentkarte. In Städten etwa Marktviertel, Aufkäufer für Monsterbeute, Schmiede und Alchemist mit Tränken, um wiederholte Freitextsuche zu verringern.
-- **Siehe:** [WELT-13](#welt-13), [WELT-29](#welt-29), [WELT-32](#welt-32), [UI-I1](#ui-i1), [UI-31](#ui-31)
-- **Belege:** [User33 · Feedback und Originalquellen](../testrun_10b/user-20261215-024428-290/MANIFEST.md) · [User33 · Auswertung U33-01 bis U33-16](../testrun_10b/user-20261215-024428-290/REVIEW.md) · [Bühne III · Umsetzung und Abnahme](../recherche/AVERETH_UI_EXPERIMENT_III/README.md)
+- **Siehe:** [WELT-13](#welt-13), [WELT-29](#welt-29), [WELT-32](#welt-32), [UI-I1](#ui-i1), [UI-31](#ui-31), [ENT-478](#ent-478)
+- **Belege:** [User33 · Feedback und Originalquellen](../testrun_10b/user-20261215-024428-290/MANIFEST.md) · [User33 · Auswertung U33-01 bis U33-16](../testrun_10b/user-20261215-024428-290/REVIEW.md) · [Bühne III · Umsetzung und Abnahme](../recherche/AVERETH_UI_EXPERIMENT_III/README.md) · [Welterweiterung Phase 1 · Nutzerentscheidung zum Atlas](../recherche/AVERETH_WELTERWEITERUNG_PHASE_1/03_ATLAS.md) · [Phase 1 · geografischer Entwurf und Autorenkarte](../recherche/AVERETH_WELTERWEITERUNG_PHASE_1/Avereth.svg)
 
 ## NPC – NPC-Gedächtnis und Beziehungen
 
@@ -7157,3 +7157,12 @@
 - **Inhalt/Grund:** Arcane Wave mit Bodenentladung, Cleave mit fallendem Bogen, Deflect mit Anheben, Razor Cut quer vor der Brust, Piercing Thrust tief angesetzt. Long Lunge mit gebuchter Annäherung als Sprungausfall, sonst weiter Ausfall. Allgemeines Ausweichen als Abtauchen. Sonst jeweils erste IV-Variante. Alle Alternativen und blauen Barriereschimmer erhalten. Bestehende Regeln, persönliche Optik und sichtbare Zustandsgrenzen bewahren. Nach der technischen Gegenprüfung entscheidet der Nutzer über die Freigabe. Weitere UI-Pflege nach Bedarf. Arcane Eruption bleibt eine Namensidee.
 - **Siehe:** [UI-31](#ui-31), [UI-18](#ui-18), [UI-24](#ui-24), [KAMPF-22](#kampf-22), [ENT-475](#ent-475), [ENT-476](#ent-476)
 - **Belege:** [Persönliche Sichtprobe und Auswahl](../recherche/AVERETH_UI_EXPERIMENT_IV/USERFEEDBACK_ABNAHME.md) · [IV Plus · Abschlussbericht](../recherche/AVERETH_UI_EXPERIMENT_IV/ABSCHLUSS.md) · [Experiment .290 · 9e570721](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/9e570721aabceacf93bc7629e9032a10c7e60193/avereth-engine)
+
+<a name="ent-478"></a>
+
+### ENT-478 · Atlas mit festen Kontinent- und Landeskarten und hybriden Ortskarten
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Welterweiterung Phase 1, ergänzende Atlasentscheidung) · **Gültigkeit:** gilt · **Seit:** 15.12.2026 als langfristige Gestaltungsgrundlage
+- **Inhalt/Grund:** Langfristig sind Ebene 1 und 2 vollständig vorgegeben und kampagnenübergreifend gleich. Der Narrator erfindet keine Länder, Großregionen oder Städte. Die Kontinentübersicht zeigt auch unbereiste Länder, die Landeskarte öffnet sich erst nach der ersten Einreise. Ebene 3 (Stadt oder Gebiet) und optional 4 (lokales Detail) verbinden feste wichtige Orte mit passenden organischen Ergänzungen im bestehenden Weltgedächtnis. Nur ein Blatt zugleich, Auswahl und Rückkehr getrennt von Reisen. Weltgeografie, Kampagnenzustand und Spielerwissen getrennt halten. ENT-409/410 haben Vorrang. Keine mechanische Mikrogeografie, zweite Ortsverwaltung oder zusätzlichen Reisezwänge. Phase 1 umfasst nur den Kontinententwurf. Keine Freigabe der vorgeschlagenen Geografie oder einer Produktintegration.
+- **Siehe:** [WELT-33](#welt-33), [WELT-23](#welt-23), [WELT-28](#welt-28), [WELT-32](#welt-32), [ENT-69](#ent-69), [ENT-195](#ent-195), [ENT-280](#ent-280), [ENT-409](#ent-409), [ENT-410](#ent-410), [ENT-473](#ent-473)
+- **Belege:** [Welterweiterung Phase 1 · Nutzerentscheidung zum Atlas](../recherche/AVERETH_WELTERWEITERUNG_PHASE_1/03_ATLAS.md)

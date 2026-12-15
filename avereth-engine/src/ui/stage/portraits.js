@@ -1,3 +1,4 @@
+import { weaponOf } from '../../derived.js';
 import { hash32 } from '../../util.js';
 import { visibleHere, knownRole } from '../model/visibility.js';
 
@@ -38,19 +39,40 @@ function deskCostume(chat, id, first) {
     }
     return '';
 }
-export function portrait(s, chat, f) {
+// Reduce a visible weapon to a drawing key. No loot, inventory, stats or
+// descriptive prose (which can cover several creatures at once) are projected.
+export function propType(name) {
+    const words=String(name || '').replace(/_/g,' ');
+    return /\b(?:dagger|knife|dirk|messer|dolch)\b/i.test(words)?'knife':
+        /\b(?:spear|pike|lance|speer|javelin)\b/i.test(words)?'spear':
+        /\b(?:(?:battle|war|wood|hand|great)?axe?|hatchet|axt)\b/i.test(words)?'axe':
+        /\b(?:club|mace|\w*hammer|cudgel|keule)\b/i.test(words)?'club':
+        /\b(?:(?:long|short)?bow|bogen)\b/i.test(words)?'bow':
+        /\b(?:\w*sword|blade|sabre|saber|rapier|schwert)\b/i.test(words)?'sword':
+        /\b(?:\w*staff|wand|rod|stab)\b/i.test(words)?'staff':
+        /\b(?:focus|fetish|orb)\b/i.test(words)?'focus':'';
+}
+
+export function portrait(s, chat, f, content) {
     const e = s.entities?.[f.id];
+    if (f.id === 'pc' && content?.items) {
+        const held = weaponOf(e?.sheet,content);
+        return {...f, weapon:propType(held?.name) || propType(held?.family)};
+    }
     if (!e || f.kind === 'pc' || !visibleHere(s, f.id)) return f;
     const role = knownRole(s, f.id);
     const first = e.source?.kind === 'narration' ? e.source.msg : null;
     const witnessed = Number.isInteger(first) && story(chat?.[first]) &&
         chat[first].extra.avereth.events?.some(evt => evt.t === 'entity.created' && evt.d?.entity?.id === f.id);
     // Species and the visual description belong to a reported encounter, never a template.
-    if (e.kind === 'creature') return { ...f, species: witnessed ? e.species : '' };
+    if (e.kind === 'creature') {
+        const attack=witnessed && e.profile?.attack;
+        return { ...f, species: witnessed ? e.species : '', weapon:attack?.weapon===true ? propType(attack.name) : '' };
+    }
     const label = [f.label,role].filter(Boolean).join(' ');
     const look = witnessed ? String(e.traits || '').split(/[,;]|\bwith\b/i)[0] : '';
     const dress = costume(look) || costume(label) || (witnessed && /\b(clerk|registrar)\b/i.test(label)
         ? deskCostume(chat, f.id, first) : '');
-    return { ...f, role, dress, older:/\b(old|older|elderly|grey-haired|gray-haired)\b/i.test(look),
+    return { ...f, role, dress, older:/\b(old|older|elderly|gr[ea]y-haired|fifty-odd|sixty-odd|seventy-odd)\b/i.test(look),
         stout:/\b(stout|heavyset|fat|rotund)\b/i.test(look) };
 }

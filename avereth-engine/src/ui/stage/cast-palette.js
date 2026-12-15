@@ -1,0 +1,42 @@
+// Avereth's cut-paper troupe. Each stroke is local to one pivot.
+// No user text or campaign identifiers are inserted into the SVG.
+export const night='#181422',sun='#fff5cb',brass='#d3893f',gold='#ffd578',bone='#ead5ae',steel='#9aa9b5';
+export const fill=(color,d)=>`<path fill="${color}" d="${d}"/>`;
+export const ink=(color,d)=>`<path fill="${color}" stroke="${night}" stroke-width="2" d="${d}"/>`;
+export const pen=(color,d,width=1.6)=>`<path fill="none" stroke="${color}" stroke-width="${width}" d="${d}"/>`;
+export const dot=(color,x,y,r)=>`<circle fill="${color}" cx="${x}" cy="${y}" r="${r}"/>`;
+export const group=(xy,art)=>`<g transform="${xy}">${art}</g>`;
+export const place=(x,y,art)=>group(`translate(${x} ${y})`,art);
+export const stud=(x,y)=>dot(night,x,y,3)+dot(brass,x,y,2.4)+dot(sun,x-.4,y-.6,1.3);
+export const glint=(x,y)=>place(x,y,fill('#fff','M-5 0 -1 -1 0 -7 1 -1 5 0 1 1 0 7 -1 1Z'));
+export const shard=(c,x,y,a=0,k=1)=>group(`translate(${x} ${y}) rotate(${a}) scale(${k})`,
+    ink(c[0],'M0 5 -9 -6 -6 -23 2 -36 9 -20 9 -4Z')+
+    fill(c[1],'M0 2 -7 -8 -6 -22 2 -33 0 -19Z M3 -19 8 -20 7 -7 3 -14Z')+
+    fill(c[2],'M2 -34 -1 -18 6 -21Z M-5 -21 -2 -17 -3 -5 -7 -10Z')+
+    pen(sun,'M-6 -21 -1 -17 6 -20M-2 -18 1 -30',1.3));
+export const frost=['#256495','#3fd1ff','#bbf5ff'],jade=['#266749','#6bffa6','#cdffab'],ruby=['#8a2555','#e75367','#ffb153'];
+const haft=(h,t=17)=>ink('#824533',`M-3 ${t}V${-h}H3V${t}l-3 6Z`)+pen('#f8ba69',`M1 ${t}V${-h}`)+
+    pen(gold,`M-3 ${t-4}h6M-3 ${t-1}h6M-3 ${10-h}h6`);
+export function propArt(type) {
+    switch(type){
+        case 'spear':return haft(59,63)+ink(steel,'M-4 -54 -9 -66 1 -99 8 -65 4 -54Z')+
+            fill(sun,'M1 -94 5 -64 1 -57Z')+pen('#44445b','M-5 -65 0 -71 -1 -57')+
+            ink('#b03336','M-5 -58H4V-51L-10 -47 -17 -32 -12 -51Z')+pen(gold,'M-4 -53H4');
+        case 'axe':return haft(63,21)+ink('#515168','M-9 -60 8 -62 24 -71Q35 -50 24 -31L7 -48 -9 -49Z')+
+            fill(steel,'M-7 -59 9 -60 23 -68 17 -54 24 -36 9 -53 -7 -55Z')+
+            fill(sun,'M24 -68Q32 -51 24 -34L20 -40Q26 -50 21 -62Z')+stud(0,-55)+pen(brass,'M7 -56 16 -59 12 -52');
+        case 'club':return haft(40)+ink('#86422d','M-5 -19 -15 -63 -10 -73 9 -71 15 -65 6 -19Z')+
+            fill('#d88043','M0 -70 9 -67 4 -25Z')+pen(steel,'M-12 -60 13 -59 M-8 -36 8 -38',4)+stud(-4,-60)+stud(6,-59);
+        case 'staff':case 'focus':return haft(56,type==='focus'?24:75)+
+            ink(brass,'M-5 -44 -5 -53 -14 -68 -10 -79 -8 -66 1 -58 10 -68 9 -80 16 -68 5 -51 4 -44Z')+
+            pen(gold,'M-11 -69 -5 -57 0 -55 10 -60 14 -69M-5 -49H5')+
+            dot('#a3ffe928',0,-73,20)+shard(type==='focus'?jade:frost,0,-64,0,.68)+glint(-5,-78);
+        case 'knife':case 'sword':return haft(14)+group(type==='knife'?'scale(.85 .51)':'scale(1)',
+            ink(steel,'M-6 -17V-73L4 -87 7 -71 6 -17Z')+fill(sun,'M3 -84 5 -73 4 -20 -1 -20Z')+
+            pen('#49435b','M-2 -69 -2 -25'))+ink(brass,'M-14 -17 -5 -13 12 -17 10 -10 -11 -9Z')+
+            pen(gold,'M-11 -15 -5 -12 10 -15')+stud(0,-12);
+        case 'bow':return ink('#964931','M-8 -55Q15 -30 6 0Q15 30 -8 55Q4 36 0 0Q4 -36 -8 -55Z')+
+            pen(gold,'M-6 -50Q6 -29 4 -14 M-6 50Q6 29 4 14')+pen(sun,'M-8 -53 -11 0 -8 53',1.2);
+        default:return '';
+    }
+}

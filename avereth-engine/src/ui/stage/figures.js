@@ -1,4 +1,8 @@
 // Original theatre miniatures. Only the public illustration model may choose a costume.
+import { castType, creatureIndex } from './cast-types.js';
+import { castMini } from './cast-art.js';
+const wildlife = new URL('./cast-wildlife.webp', import.meta.url).href;
+const village = new URL('./cast-village.webp', import.meta.url).href;
 const cast = new URL('./cast.png', import.meta.url).href;
 const guests = new URL('./guests.png', import.meta.url).href;
 const townsfolk = new URL('./townsfolk.png', import.meta.url).href;
@@ -9,44 +13,68 @@ export function motifIndex(f) {
     if (f.kind === 'npc') {
         const job = [f.role,name].join(' ');
         const desk = /clerk|scribe|scholar|registrar|schreiber/i.test(job);
-        const trade = /buyer|merchant|seller|trader|händler|innkeep|hostess/i.test(job);
+        const trade = /buyer|merchant|seller|trader|shopkeeper|händler|innkeep|hostess|tanner/i.test(job);
+        const herbalist = /apothecar|alchemi|herbalist|potion|apothek/i.test(job);
         const guard = /guard|knight|warden|sentry|wache/i.test(job);
         const shepherd = /shepherd|hirte/i.test(job);
         if (f.dress === 'woman') {
+            if(herbalist)return 42;
+            if(/smith|armou?rer|schmied/i.test(job))return 43;
+            if(f.older && desk)return 46;
+            if((f.older && trade || /tanner/i.test(job)) && !/innkeep|hostess/i.test(job))return 40;
             if(f.older && (guard || desk || /priest|temple/i.test(job)))return 32;
             return guard ? 33 : desk ? 16 : shepherd ? 38 : /innkeep|hostess/i.test(job) ? 11 : trade ? 37 : 8;
         }
         if (f.dress === 'man') {
-            if(/smith|armourer|schmied/i.test(job))return 39;
+            if(herbalist)return 41;
+            if(/innkeep|tavern keeper/i.test(job))return 44;
+            if(f.older && desk)return 45;
+            if(/smith|armou?rer|schmied/i.test(job))return 39;
             if(trade)return f.stout ? 36 : 10;
             return guard ? 34 : desk ? 9 : shepherd ? 17 : 4;
         }
         if (desk) return 18;
-        if (trade) return 23;
+        if (trade || herbalist) return 23;
         if (guard) return 35;
+        if (/villager|travell?er|pilgrim|porter|wanderer|farmer/i.test(job)) return 47;
         return 19;
     }
     const beast = f.kind === 'monster' || f.kind === 'creature';
     const species = beast && f.species || name;
     if(beast) {
+        const creature=creatureIndex(species);
+        if(creature!=null)return creature;
+        const wild = [/\b(?:panther|wildcat|feline|cougar)s?\b/i,/\bfox(?:es)?\b/i,/\b(?:hare|rabbit)s?\b/i,/\b(?:goat|ibex)s?\b/i,
+            /\b(?:crow|raven)s?\b/i,/\bowls?\b/i,/\b(?:crocodile|alligator)s?\b/i,/\b(?:tortoise|turtle)s?\b/i].findIndex(rx=>rx.test(species));
+        if(wild!==-1) return 64+wild;
         const animal = [/\b(ewe|sheep|ram|schaf)\b/i,/\b(elk|deer|stag|hirsch)\b/i,/\b(horse|mare|stallion|pferd)\b/i,
             /\b(bear|grizzly|bär)\b/i,/\b(hawk|falcon|eagle|bird|adler)\b/i,/dragon|drake|wyvern|drache/i,
             /snake|serpent|viper|schlange/i,/golem/i].findIndex(rx=>rx.test(species));
         if(animal!==-1) return 24+animal;
     }
-    return /\b(dog|hound|collie|hund)\b/i.test(species)?20:
+    return /\b(dog|hound|collie|hund)s?\b/i.test(species)?20:
         /scorpion|skorpion/i.test(species)?12:/\brats?\b|ratte/i.test(species)?13:
-        /spider|spinne/i.test(species)?14:/\bboar|wildschwein/i.test(species)?15:/wolf|warg/i.test(species) ? 6 : /goblin|orc/i.test(species) ? 5 :
+        /spider|spinne/i.test(species)?14:/\b(?:boars?|wild pig|hogs?|swine|wildschwein)\b/i.test(species)?15:/wolf|wolves|warg/i.test(species) ? 6 : /goblin|\borcs?\b/i.test(species) ? 5 :
         /skeleton|skeletal|undead|wight|ghoul/i.test(species) ? (/armo[u]?red|plate|warden|knight/i.test(species) ? 21 : 7) :
         beast ? 22 : /mage|wizard|sorcer/i.test(name) ? 0 : /rogue|thief|bandit/i.test(name) ? 1 :
         /scout|ranger|archer/i.test(name) ? 3 : 2;
 }
-export function art(f, style='paint') {
+export function art(f) {
     const index = motifIndex(f);
+    const type=castType(index);
+    if(type)return castMini(type,f.weapon);
     const slot=index%8;
-    const source=index>=32?townsfolk:index>=24?beasts:index>=16?travellers:index>=8?guests:cast;
-    const motif=`<image href="${source}" x="${-384*(slot%4)}" y="${slot>=4?-512:0}" width="1536" height="1024"/>`;
-    return `<svg aria-hidden="true" focusable="false" class="avs-mini ${style==='ink'?'avs-ink':''}" viewBox="${index>=8?'1 1 382 510':slot>=4?'1 17 382 493':'1 1 382 504'}" width="100%" height="100%" style="overflow:hidden">${motif}</svg>`;
+    const source=index>=64?wildlife:index>=40?village:index>=32?townsfolk:index>=24?beasts:index>=16?travellers:index>=8?guests:cast;
+    // Clip the source tile itself as well. A wide viewport can expose the
+    // adjacent characters in the letterbox on either side of the viewBox.
+    // The crocodile's snout extends into the blank margin beside the owl.
+    const left=index===70?728:384*(slot%4), top=slot>=4?512:0;
+    const width=index===70?424:index===69?344:384;
+    const height=index>=8?510:slot>=4?493:504;
+    const y=index<8 && slot>=4?17:1;
+    const inset=[top+y,1537-left-width,1024-top-y-height,left+1].map(n=>n+'px').join(' ');
+    const motif=`<image href="${source}" x="${-left}" y="${-top}" width="1536" height="1024" style="clip-path:inset(${inset}) fill-box"/>`;
+    return `<svg aria-hidden="true" focusable="false" class="avs-mini" viewBox="1 ${y} ${width-2} ${height}" width="100%" height="100%" style="overflow:hidden">${motif}</svg>`;
 }
 export function landscape(cls, name='') {
     if(cls?.fn==='guild_hall')return 0;

@@ -1,0 +1,59 @@
+366 376 pine 3|Antler Shelf|Elche und Luchse|Die Geweihschnitzer verlesen den Winter an den Abwurfstangen. Dieses Jahr fehlen nur die linken.
+443 405 hill 3|Hart Stair|Wölfe und Hirsche|Die Quellhüter laden Verwandte zum Wasserkosten ein. Wer zwei Quellen verwechselt, hat eine verborgene Verbindung entdeckt.
+251 463 cliff 2|Rook Crags|Riesenkrähen|Dachdecker zahlen für gewaschene Federn. Im Nest der ältesten Krähe glänzt die Kette einer verstorbenen Sprecherin.
+332 475 wood 4|Rainwood|Nebelkatzen|Regenfänger weben Umhänge aus Rindenfasern. Aus einem einzigen Bestand tropft auch bei Trockenheit Wasser.
+420 510 pine 3|Root Ladder|Wipfelschlangen|Seilpfleger lassen zwischen den Wurzeln Wildwechsel frei. Auf einem neuen Wechsel finden sich ausschließlich Kinderfüße.
+196 562 cliff 2|Wing Coast|Robben und Sturmvögel|Der Klippenrat lässt Brutwände unberührt. Ein abgetriebener Lastkahn hängt genau über den Nestern.
+278 559 wood 4|Still Chase|Keiler und Waldgeister|In der Dämmerung wird nur mit Händen gesprochen. Ein Händler hat ein Grußzeichen als Verkauf verstanden.
+322 622 wood 1|Thorn Crown|Baummarder|Die Haushalte des Hochgrunds tragen abwechselnd die Kosten fremder Gäste. Ein leerer Sitz wird weiter versorgt.
+413 609 plain 1|Sunbreak|Weißhirsche|Auf Windwurfflächen gedeihen gelbe Bohnen und Kräuter. Mit jedem neuen Baum wandert das Feld ein Stück ostwärts.
+245 685 pine 2|Pelt Sound|Seehunde und Bären|Salzer und Gerber handeln nur bei ablandigem Wind. Ein Schiff mit fremden Fellen wartet auf das falsche Wetter.
+314 701 fen 3|Doe Mirror|Otter und Schilfkatzen|Die Spiegelbucht ist eine Kinderstube für Fische. Die Pfahlbewohner hören neuerdings Glocken unter den Reusen.
+402 730 wood 4|Pale Boughs|Silberwölfe|Die südlichen Linien nehmen ihre Verstorbenen als Stecklinge mit. Nun blüht eine ganze Ahnenreihe zur Unzeit.
+257 773 wood 4|Cub Wood|Höhlenbären|Honig und Nüsse werden vor dem ersten Herbststurm geteilt. Ein unberührter Anteil lockt die Bären an die Pfade.
+213 828 cliff 2|Sleepers Cape|Klippenotter|Die Küste liefert weiches Treibholz für Wiegen. Die letzte Flut brachte Dutzende fertige Wiegen.
+@Orte
+315 620 K|Thornheart
+374 376 V|Antler Rest
+450 411 C|Blue Taste
+247 471 V|Crowlip
+333 488 V|Barkrain
+412 524 C|Cordmarket
+175 545 V|Wingpost
+272 560 V|Palm Sign
+393 611 C|Suncourt
+248 691 C|Peltwater
+343 708 V|Little Reed
+413 730 V|Pale Nursery
+253 768 V|Honeyshare
+222 824 V|Cradle End
+416 378 D|Heartwell
+311 521 D|The Dry Hollow
+222 581 D|Eyrie Below
+362 681 D|Otter Maze
+275 789 D|The Sleeping Mouth
+361 427 R|Forked Crown
+291 604 R|Empty Seat
+386 754 R|Leaf Graves
+243 729 R|Salt Cradle
+400 458 F|Wolf Hem
+290 436 F|Feather Yews
+376 554 F|Ladder Firs
+349 652 F|Vow Grove
+260 643 F|Brine Cedars
+324 747 F|Bear Hazel
+429 676 F|Pale Orchard
+202 507 H|The Nests
+299 577 H|Mute Glade
+371 586 H|Beanfall
+224 761 H|Deep Shingle
+@Wege
+T Rindenstraße|Pine Saddle|Cordmarket|Suncourt|Thornheart
+T Fellweg|White Bark|Suncourt|370,666|Little Reed|350,744|Honeyshare|Peltwater
+T Salzpfad|Peltwater|270,658|Thornheart
+W Geweihsteig|High Antler|Antler Rest|Blue Taste|432,469|Pine Saddle
+W Quellstufen|Blue Taste|Cordmarket
+W Regenpfad|Antler Rest|Barkrain|Palm Sign|Thornheart
+W Federpfad|Barkrain|Crowlip|Wingpost|Palm Sign
+W Hainweg|Little Reed|Pale Nursery|White Bark
+W Wiegensteig|Honeyshare|Cradle End

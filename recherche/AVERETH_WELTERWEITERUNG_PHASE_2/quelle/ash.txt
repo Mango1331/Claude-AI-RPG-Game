@@ -1,0 +1,63 @@
+1367 248 snow 2|Cold Chimneys|Rauhreiffüchse|Dampf taut mitten im Schnee schmale Kohlbeete auf. Nachts werden ganze Reihen warmen Bodens gestohlen.
+1236 370 cliff 4|Guest Heights|Geier und Steinböcke|Händler hinterlegen eine Mahlzeit für unbekannte Nachfolger. Auf dem Grat werden plötzlich doppelt so viele Portionen gebraucht.
+1357 368 lava 2|Yellow Thread|Aschenechsen|Koboldfamilien kennen für jede Dampfader eine Ruhezeit. Ein fremdes Siegel verkürzt sie um einen Mond.
+1472 359 lava 2|Bleached Horns|Schwefelmotten|Weiße Ziegen liefern säurefestes Haar für Tragseile. Der neue Hirte erkennt seine Herde am Klang der Hufe.
+1560 434 cliff 3|Ochre Shore|Klippenrochen|Lotsen wechseln bemalte Seezeichen nach dem Licht. In der roten Stunde ist eine ganze Flottille unsichtbar.
+1234 497 hill 4|Oath Steps|Panzerkeiler|Die letzten flachen Terrassen gehören den Gastmärkten. Auf einer davon beansprucht die Krone ein Winterlager.
+1341 472 lava 1|High Slag|Schlackengeister|Übereinanderliegende Ofenschächte haben eigene Erben. Eine neue Spalte verbindet die tiefsten drei.
+1382 542 hill 1|Open Caldera|Schwarzsegler|Der alte Kraterrand schützt die Ratsgärten vor Wind. Die Lücke im Ring gilt als freier Boden für Bittsteller.
+1483 556 lava 3|Lens Basin|Glasaale und Molche|Wer obsidianschwarze Spiegel poliert, haftet für Scherben im See. Helle Splitter fallen vom Himmel.
+1560 589 cliff 3|Shard Coast|Brandungskrebse|Das Wasser treibt Schleifräder direkt über den Klippen. Das oberste Rad dreht sich im Stillstand der Mühlen weiter.
+1208 609 pine 4|Grey Head|Wölfe und Wildziegen|Köhler teilen den Tannenwald mit den Brunnenhütern. Die Holzkohle trägt den Geruch eines anderen Tales.
+1326 622 heath 1|Clay Choir|Tonkröten|Schreiber brennen Eide in Lehm. Eine Reihe zerbrochener Tafeln ergibt eine Karte erloschener Brunnen.
+1465 674 lava 2|Emberback|Glutkäfer|Sinter bildet Stufen über alten Schürfrechten. Der jüngste Absatz hat die Farbe der Hofsiegel.
+1557 723 sand 3|Copper Strand|Salzläufer|Kupferrote Tücher trocknen im Seewind. Die Farbe einer Lieferung bleicht nur bei Ebbe aus.
+1484 784 hill 4|Cinder Hook|Dornschakale|Auf dem windigen Haken tauschen Küstenleute Netze gegen Filz. Ein verlassener Gasttisch ist immer gedeckt.
+@Orte
+1372 532 K|Cinder Throne
+1366 253 V|Snowpot
+1262 367 C|Second Bowl
+1379 386 V|Threadwell
+1458 353 V|Goat Loom
+1523 442 C|Ochre Quay
+1214 496 C|Open Palm
+1316 480 V|Deep Grate
+1417 500 C|Black Mirror
+1514 602 C|Wheelport
+1211 603 V|Charpine
+1315 614 V|Kilnvoice
+1420 648 C|Red Landing
+1469 713 V|Stairfoot
+1551 715 C|Copperhaven
+1485 774 V|Netcross
+1324 332 D|Wind Lung
+1314 515 D|Nine Furnaces
+1482 512 D|Glass Molt
+1256 634 D|The Unfired Oath
+1441 758 D|Hollow Step
+1420 305 R|White Crown
+1238 436 R|First Table
+1430 600 R|Broken Sluice
+1584 427 R|Red Lantern
+1300 402 F|Smoke Firs
+1190 560 F|Guest Cedars
+1282 583 F|Blackgreen
+1366 667 F|Lime Grove
+1513 679 F|Copper Thorn
+1493 391 H|Pale Fleece
+1339 262 H|Thaw Gardens
+1440 452 H|Shard Flats
+1350 563 H|Petition Gap
+1512 809 H|Last Table
+1426 700 H|Red Stair
+@Wege
+T Gaststraße|Oath Stair|Open Palm|Deep Grate|Cinder Throne|Black Mirror|Ochre Quay
+T Tafelweg|Hissing Gate|1213,355|Second Bowl|Open Palm|Charpine|North Weir
+T Rote Treppe|Cinder Throne|Kilnvoice|Red Landing|Stairfoot|Netcross
+T Spiegelstraße|Cinder Throne|1420,606|Wheelport
+T Kupferweg|Blue Cinder|1368,738|Stairfoot|Copperhaven
+W Schwefelpfad|Second Bowl|Threadwell|Goat Loom|Ochre Quay
+W Schneegarten|Threadwell|1367,313|Snowpot
+W Ofenpfad|Threadwell|Deep Grate
+W Kohlentrieb|Charpine|Kilnvoice
+W Glasweg|Wheelport|1499,651|Copperhaven|Netcross

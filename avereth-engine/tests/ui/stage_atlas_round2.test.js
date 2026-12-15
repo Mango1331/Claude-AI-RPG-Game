@@ -124,9 +124,9 @@ const pw = loadPlaywright();
 const executablePath = [process.env.AVERETH_CHROMIUM_EXECUTABLE,pw?.chromium.executablePath(),'/usr/bin/chromium']
     .find(file => file && fs.existsSync(file));
 const root = new URL('../../',import.meta.url);
-const html = '<!doctype html><link rel="stylesheet" href="/src/ui/stage/atlas.css">'+
+const html = '<!doctype html><link rel="stylesheet" href="/src/ui/stage/frame.css"><link rel="stylesheet" href="/src/ui/stage/atlas.css">'+
     '<style>body{margin:0}#app{width:calc(96vw - 2px);height:calc(100vh - 156px)}</style>'+
-    '<body class="avs-active"><main id="app"></main>';
+    '<body class="avs-active"><section id="avs-stage"><main id="app"></main></section>';
 test('Atlas II | fractional scale, real scrollbars, remount, search and zoom', {
     skip: !pw || !executablePath ? 'Playwright/Chromium unavailable' : false,
 }, async t => {
@@ -178,6 +178,13 @@ test('Atlas II | fractional scale, real scrollbars, remount, search and zoom', {
         assert.deepEqual(report,[1,0,zoom+' %']);
     };
     await stable(100);
+    const first = page.locator('.at-pin').first();
+    await first.hover();
+    assert.equal(await first.evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)');
+    assert.equal(await page.inputValue('.at-edition'),'game');
+    await page.selectOption('.at-edition','paint');
+    await first.hover();
+    assert.equal(await first.evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)');
     await page.click('[aria-label="Vergrößern"]');
     await stable(120);
     const anchors = () => page.locator('.at-pin').evaluateAll(nodes=>nodes.map(n=>[n.style.left,n.style.top]));

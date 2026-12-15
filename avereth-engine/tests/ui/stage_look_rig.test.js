@@ -20,7 +20,8 @@ test('Look | old PCs get class defaults with an open profile and a visible eye',
         assert.equal(art,rig(pc(role,look)));
         assert.match(art,/data-joint="eyes"/);
         assert.match(art,/data-joint="hair"/);
-        assert.match(art,/<circle[^>]*cy="-14"/);
+        const eye=art.match(/data-joint="eyes">(.+?)<\/g>/)?.[1];
+        assert.ok(eye?.includes(options.eyes.find(v=>v.id===look.eyes).color));
         assert.ok(!art.includes('undefined'));
     }
 });

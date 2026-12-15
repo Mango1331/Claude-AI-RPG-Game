@@ -1,6 +1,6 @@
 // Original artwork for Avereth. All paths are in the local coordinates of a joint.
 // No unique SVG identifiers, dynamic URLs, external styles or game text in markup.
-import { heroHead, foldedHood } from './rig-face.js';
+import { heroHead, foldedHood, fastener } from './rig-face.js';
 import { jointTransform, propLayer, sleeve } from './rig-arms.js';
 import { propArt } from './cast-palette.js';
 import { castBody } from './cast-art.js';
@@ -95,10 +95,10 @@ function tunic(type,c,plate) {
         pen(gold,2,'M5 4 -3 50 -11 54 M12 7 16 45 29 42')+
         (type==='mage'?star(-8,39)+star(21,37):'');
 }
-function collar(c,plate) {
+function collar(c,plate,trim) {
     return ink(c[1],'M-22 -50 -11 -55 0 -50 18 -52 23 -45 10 -38 -3 -39 -16 -43Z')+
         path(c[2],'M-18 -51 -12 -53 3 -47 20 -50 8 -43Z')+
-        pen(light,1.5,'M-16 -48 4 -41 18 -45')+(plate?rivet(8,-42):gem(7,-42));
+        pen(light,1.5,'M-16 -48 4 -41 18 -45')+(plate?rivet(8,-42):(trim?fastener('mage',trim):'')+gem(7,-42));
 }
 const belt=ink(leather,'M-17 -8 15 -10 17 -2 -15 3Z')+pen(gold,1.8,'M-12 -6 14 -9 M-11 0 12 -3')+
     ink(gold,'M0 -9 11 -11 14 -2 3 0Z')+dot(dark,7,-5,2.7)+
@@ -181,7 +181,8 @@ function person(type,j,weapon,look) {
     const c=look?.cloth||(mage?blue:type==='ranger'?green:warrior||rogue?red:smoke);
     const plate=warrior?look?.armor||steel:null;
     const head=look?heroHead(type,j,look):mage?mageHead(j):warrior?helm(j):hood(c);
-    const neck=look&&rogue?foldedHood(c,look.armor):collar(c,plate);
+    const neck=look&&rogue?foldedHood(c,look.armor):collar(c,plate,look?.armor);
+    const sash=look&&rogue?fastener('rogue',look.armor):'';
     // Cloth and plume follow through after the shoulder has settled.
     const scarf=j('scarf',-10,-49,
         ink(c[0],'M9 -2Q-8 -8 -19 2T-56 12L-48 18 -59 22Q-33 27 -13 11L4 5Z')+
@@ -192,7 +193,7 @@ function person(type,j,weapon,look) {
         j('cape',-11,-48,group(cloak(c,rogue),rogue?'transform="scale(.95 .6)"':''))+scarf)+
         leg(j,plate,true)+leg(j,plate,false)+
         j('chest',0,0,arm(j,type,c,plate,true,weapon,look?.armor)+j('skirt',0,0,tunic(type,c,plate))+
-            chest(c,plate)+belt+j('head',4,-51,head)+neck+arm(j,type,c,plate,false,weapon,look?.armor));
+            chest(c,plate)+sash+belt+j('head',4,-51,head)+neck+arm(j,type,c,plate,false,weapon,look?.armor));
 }
 const fur='#778398',pelt='#acb5c3',snow='#ebe7d7',shadow='#46516a';
 function paw(j,front,far) {

@@ -2,7 +2,7 @@
 
 **Strategischer Vorrat, keine Aufgabenliste oder Implementierungsfreigabe.** Den nächsten Schritt nennt [03](03_AKTUELLER_PROJEKTSTAND.md#nächste-schritte). Claim + State, Rangfundament, erste E-Implementierung, UI-Grundausbau und offene Reisearchitektur sind umgesetzt. Die bisher beauftragten Anteile von B/C/D/E/F/G/I und IMM sind bis .286 integriert; nicht alle Fachplanpakete sind umgesetzt. Maßgeblich für Einzelideen, Entscheidung und Besitzstand ist das [Register](ideenregister/REGISTER.md).
 
-## Beschlossene Etappenfolge, aktualisiert am 14.12.2026
+## Etappenfolge (historische Grundlagen und aktuelle Richtung)
 
 Nutzerentscheidungen nach User31 und persönlicher UI-Prototypenprobe. Einzelne Implementierungen, Kosten und Übernahmen bleiben gesondert freizugeben. Keine automatische Wiederaufnahme des gesamten Ideenregisters.
 
@@ -13,8 +13,8 @@ Nutzerentscheidungen nach User31 und persönlicher UI-Prototypenprobe. Einzelne 
 | 3 – P03-Fachplan | **Fachlich angenommen.** [Fachplan, GPT-Review §11 und Entscheidungen §12](recherche/AVERETH_P03_KAMPFGEOMETRIE_FACHPLAN.md) mit gemeinsamer Positionslinie, relativer Rückzugsgrenze und drei GPT-Präzisierungen. |
 | 4 – Reguläre .289-Basis | **Abgeschlossen.** Fast-Forward auf `d53ae656` am 14.12.2026 und [technische Konsolidierung in AP0](recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md) auf `fdfc745a`. |
 | 5 – P03-Implementierung | **Abgeschlossen (GPT-GO auf bc4de733).** [Kampfgeometrie, technische Abnahme, Restkorrekturen und Schnittstelle .290](recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md). Die vollständige Bühne und die grafische Abnahme G20 gehören zu Etappe 6. |
-| 6 – UI-Experiment | **Zur Erprobung bereit.** [Masterauftrag UI-0 bis UI-9](recherche/AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md) und [Kandidat, Galerie und Spieltests](recherche/AVERETH_UI_EXPERIMENT_ABSCHLUSS.md) auf Basis .290. Die technische Probe bleibt getrennt von Gegenreviews, persönlicher Abnahme und regulärer Übernahme. |
-| 7 – Größere Spiel- und Designetappen | Schwerpunktwechsel zu Wirtschaft, Questfamilien, Dungeons, F/E-Spielgefühl und E-Rang-Ausbau; danach D-Rang und weitere Progressions-/Contentabschnitte. D+ bleibt bis zur eigenen Freigabe gesperrt. |
+| 6 – UI-Experiment | Erste große UI-Phase abgeschlossen zur persönlichen Spielprobe: [IV Plus](recherche/AVERETH_UI_EXPERIMENT_IV/ABSCHLUSS.md). Aktuelle Freigaben ausschließlich in [03](03_AKTUELLER_PROJEKTSTAND.md). Weitere UI-Arbeit als Pflege und gezielte Forschung. |
+| 7 – Größere Spiel- und Designetappen | Schwerpunktwechsel zu Spielinhalten, zunächst Weltkarte und Quests; parallel Charakter-/Fähigkeiten-/Ausrüstungsforschung. Siehe [aktuelle Arbeiten in 03](03_AKTUELLER_PROJEKTSTAND.md) und [Diskussionsstand](recherche/DISKUSSION_USER_GPT_WELTERWEITERUNG_QUESTS_WELTKARTE_20261215.md). Weitere Progressions-/Contentabschnitte bleiben Optionen; D+ gesondert freizugeben. |
 
 Keine erneute allgemeine Architektur-/P03-Serie. UI-Designexperimente sind Teil der tatsächlichen Produktentwicklung, keine vorgelagerte reine Forschungsphase. Reguläre Übernahme und formale technische Abnahme bleiben getrennt. Keine konkurrierenden Produktänderungen; P03 abgeschlossen, UI isoliert entwickeln. Historische Vorstufen bleiben als Quellen erhalten.
 
@@ -23,9 +23,9 @@ Keine erneute allgemeine Architektur-/P03-Serie. UI-Designexperimente sind Teil 
 | Richtung | Entscheidung erst nach / Restvorrat |
 |---|---|
 | **Freigegebene Grundlage: neue Architektur und Weltgedächtnis** | ENT-409–417; §13 und [Nutzerfreigabe §14](recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung) beschlossen und experimentell umgesetzt. Dauerhafte Orte/NPCs, keine gewöhnliche Micro-Geografie, robuste Fortsetzung. Weiterentwicklung nur nach konkreter Beauftragung. |
-| Größerer Weltbestand | Schlankes hybrides Gerüst im Experiment; großer Atlas, Namensindex und Welterweiterung nach Architekturabnahme. WELT-13/23/25/28, NPC-02. Kein Contentauftrag. |
+| Größerer Weltbestand | Schlankes hybrides Gerüst übernommen. Atlas ENT-478/479: [Kontinententwurf](recherche/AVERETH_WELTERWEITERUNG_PHASE_1/README.md), weitere Arbeit gemäß 03. WELT-13/23/25/28/33, NPC-02. Forschung ist keine Produktfreigabe. |
 | Vereinfachte Wirtschaft | Einheitswährung Gold und gemeinsame HUD-/Freitext-Angebote für Standardwaren, kreative Waren und Dienste beschlossen (§13.2.3, ENT-417); keine Neubalance, keine Lagerwirtschaft. Gegenangebotsschutz und institutionelle Gebühren bleiben. Im Experiment erprobt, weiterführende E1/E2/E4–E6 zurückgestellt (ENT-441). |
-| Spielkontinuität | Persönlicher User28-Test siehe [03](03_AKTUELLER_PROJEKTSTAND.md). Szenenabgänge, dauerhafte Ortsidentität statt vergänglicher Spuren und Phantom-Entitäten als Beobachtungen, keine neuen Aufträge. E4b bleibt gesperrt. Frühere Reiseentscheidungen ENT-402–408 dokumentieren .287, technische Umsetzung für neue Richtung nicht bindend. |
+| Spielkontinuität | Aktueller persönlicher Test siehe [03](03_AKTUELLER_PROJEKTSTAND.md). Szenenabgänge, dauerhafte Ortsidentität statt vergänglicher Spuren und Phantom-Entitäten als Beobachtungen, keine neuen Aufträge. E4b bleibt gesperrt. Frühere Reiseentscheidungen ENT-402–408 dokumentieren .287, technische Umsetzung für neue Richtung nicht bindend. |
 | E-Spielgefühl und Wirtschaft | Natürliche Spieltests und E-Erfahrung; E2 obere F-Dungeons, E-Kalibrierung, Klassen/Ausrüstung/Wirtschaft. PROG-01/02, HANDEL-*. [E-Fachentscheidungen](recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md). |
 | D–S | E-Erfahrung, gesonderte Rangfreigabe, qualitative Rang- und Fähigkeitsentwicklung (Forschung J). D+ nicht freigegeben. |
 | Abenteuerfamilien und Entdeckungen | Ankerkern/D1a Besitzstand; D1b–D3, Schutz/Rettung, Lieferung/Eskorte und weitere G-/I-Pakete nur gesondert. QUEST-*, WELT-*, PLAN-*. |

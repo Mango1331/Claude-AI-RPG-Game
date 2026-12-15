@@ -2,6 +2,20 @@
 
 [Kopierbare Startnachricht für neue GPT-Chats](README.md#einstieg-eines-neuen-gpt-chats) · [Meilensteinstand](03_AKTUELLER_PROJEKTSTAND.md) · [Verbindlicher Produktkanon](02_DESIGN_KANON.md) · [Branchstruktur](05_BRANCH_HISTORIE_UND_ARCHIVBEWERTUNG.md) · [Abnahmestrategie](#abnahmestrategie)
 
+## GPT-Kurzeinstieg – Pflichtlektüre bei Chatwechsel
+
+**Ziel:** Arbeitsfähigkeit mit wenig Kontext, nicht erneute Projektanalyse. Beim normalen Einstieg nur diesen Abschnitt (bis zur nächsten Überschrift) und [03](03_AKTUELLER_PROJEKTSTAND.md) lesen. Rest von 01 erst aufgabenbezogen. Alle Regeln unten gelten weiterhin; die Kurzfassung hebt nichts auf.
+
+- Avereth ist ein frei spielbares Progression-Fantasy-RPG als SillyTavern-Erweiterung. Nutzer entscheidet Spielgefühl, Kanon, Prioritäten, Budget und Freigaben. GPT prüft unabhängig; Claude/Codex bearbeiten ausdrücklich erteilte Aufträge.
+- Engine verantwortet Mechanik, Schutzfolgen, dauerhaften Event-/Fold-Zustand und Weltgedächtnis. Narrator gestaltet gewöhnliche Szenen frei; wiederbesuchbare Orte, NPCs und relevante Folgen bleiben erhalten, keine mechanische Micro-Geografie. UI ergänzt Freitext. [Kanon ENT-409/410](02_DESIGN_KANON.md#neue-architekturrichtung--mechanik-und-weltgedächtnis).
+- GitHub live: HEAD von main und den in 03 genannten aktiven Arbeitsbranches prüfen; jüngste Änderungen seit Snapshot anhand Commitüberschriften/Dateipfaden einordnen, nur relevante neue Berichte öffnen. Versions- und Vertragsdateien bei Produktänderung/Review gezielt prüfen. Statische Prüfung, fremde Testberichte, eigene Tests sowie technische Abnahme, GPT-GO, persönliche Freigabe und lokale Installation getrennt halten.
+- Jüngste ausdrückliche Nutzerentscheidungen gehen älteren Vorschlägen vor. Nur tatsächlich zugängliche relevante jüngste Gespräche/Uploads heranziehen; keine globale Chat- oder Run-Inventur. Unbekannte lokale Stände, ungepushte Arbeit und laufende Prozesse nicht erraten.
+- Natürliches Spiel, Spielerhoheit, NPC-Autonomie, Kontinuität, korrekter Save/Revision und wenige unnötige Aufrufe/Züge haben Vorrang. Kein Patch für jeden seltenen fortsetzbaren Erzählfehler. Vor Beta keine buildübergreifende Save-Migration.
+- Keine eigenmächtige Produktimplementierung, Kanonänderung, Branchoperation, Providerkosten oder persönliche ST-Änderung. Vor jedem Schreibzugriff HEAD prüfen und fremde Änderungen bewahren. Keine konkurrierenden Produktwrites.
+- **Bei konkretem Auftrag** die einschlägigen Abschnitte nachlesen: [Usertests](#persönliche-usertests--verbindlicher-ablauf), [Modelle](#modelle-und-prüfaufwand-arbeitsstandard-nach-276), [Abnahme](#abnahmestrategie), [Register](#ideen-und-entscheidungsregister). Bei Claude-Aufträgen Modell, Denktiefe, Ultracode, Schnellmodus und ggf. Sitzung separat nennen. Originalarchive/Reviews nicht doppelt zählen.
+- Kanon 02, Registerquelle `ideenregister/register.json`, Etappenindex 06, Forschungs-/Runindex und Roadmap 07 sind **Nachschlagewerke**, keine Pflichtlektüre beim Einstieg. Nur betroffene Abschnitte/Einträge öffnen; bei großen Dateien gezielt Zeilenbereiche/Suche statt Vollabruf. Erzeugte Registeransichten nicht zusätzlich vollständig lesen. Historische Etappen nicht erneut planen.
+- Übergabe standardmäßig in wenigen Absätzen oder maximal etwa 10 Stichpunkten: aktuelle Basis und aktive Arbeit, jüngste Entscheidungen, offene Freigaben und Unbekannte. Keine Wiederholung von 01/03, kein allgemeines Audit. Bei bereits beigefügtem Folgeauftrag nach nötiger Kurzübernahme direkt daran arbeiten.
+
 ## Verantwortung und Entscheidung
 
 - **Spieler/Nutzer:** bestimmt Spielgefühl, Prioritäten, Kanon und endgültige Produktfreigaben. Persönliche ST-Tests und Feedback sind maßgeblich.
@@ -107,7 +121,7 @@ Nutzerentscheidung, gültig bis zu einer gegenteiligen Entscheidung:
 | Ort | Inhalt und Pflege |
 |---|---|
 | **`02_DESIGN_KANON.md`** | Verbindliche Produktregeln und ausdrücklich entschiedene spätere Änderungen; historische .200-Regeln nicht still als .211-Regeln ausgeben |
-| **`03_AKTUELLER_PROJEKTSTAND.md`** | **Ein einziger kurzer Übergabesnapshot**: Baseline, aktueller Arbeitszweig, Entscheidung, laufender Auftrag und nächste Etappe; keine doppelte Historie |
+| **`03_AKTUELLER_PROJEKTSTAND.md`** | **Ein einziger kurzer Übergabesnapshot** (Richtwert 70 Zeilen/6.000 Zeichen): Baseline, aktive Arbeitsstränge, jüngste Entscheidung, Freigaben, nächste Etappe; keine doppelte Historie. Ausführliche vorherige Snapshots per festem Commit verlinken |
 | **`04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md`** | **Erzeugte** kompakte Ideen- und Entscheidungsübersicht aus `ideenregister/register.json`; nicht von Hand bearbeiten |
 | **`ideenregister/`** | **Einzige gepflegte Quelle** für Ideen, Umsetzungs- und Entscheidungsstand: `register.json`, Prüf- und Generatorwerkzeug `register.py`, erzeugte Detailansicht `REGISTER.md` und Kennungszuordnung `ZUORDNUNG.md` ([Abschnitt unten](#ideen-und-entscheidungsregister)) |
 | **`07_ROADMAP_NACH_10B_ENTWURF.md`** | Strategische Auswahl künftiger Fachrichtungen und gesondert beauftragbarer Forschung mit Verweis auf Registerkennungen; keine zweite Ist-Stand-Datei und kein zweites Register |

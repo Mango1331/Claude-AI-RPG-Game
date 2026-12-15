@@ -1,16 +1,16 @@
 # Avereth Engine
 
-**Bühnenexperiment .290** · [Installation, Bedienung und isolierte Tests](docs/BUEHNE_290.md) · Separater Kandidat auf Grundlage von P03.
+**Handel .291 auf der Spielbühne IV Plus** · [Installation, Bedienung und isolierte Tests](docs/BUEHNE_290.md)
 
 Deterministische Spiel-Engine für die Avereth-Kampagne als **SillyTavern-Extension**. Der Planner interpretiert die Spielerhandlung, die Engine bucht deterministische Fakten (Regeln, Würfel, Besitz, Geld, Kampf, Quests, Zeit), der Erzähler erzählt, der Extraktor erfasst gültige Weltfolgen. Keine Abhängigkeiten, kein Server, keine Datenbank; läuft im Browser (SillyTavern) und in Node (Tests).
 
-**Aktueller Build:** 4.3.0-c.6.6.290 (P03, gemeinsame Kampfgeometrie) auf `experiment/211-openrouter-helper-single-runner` (einziger fortlaufender Entwicklungsbranch). Projektstand, verbindlicher Kanon, Arbeitsweise und Register stehen auf `main`: `03_AKTUELLER_PROJEKTSTAND.md`, `02_DESIGN_KANON.md`, `01_ARBEITSWEISE_GPT_CODEX.md`, `ideenregister/`.
+Auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner` gilt Build `4.3.0-c.6.6.291`. [Entscheidung und Abnahme auf main](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_HANDEL_291/UEBERNAHME.md)
 
-Solo, Party und Kampfhilfe nutzen dieselbe Positionslinie. Planner `plan-c0.9-p03`, Erzählerkarte `4.3.0-c.6.6.288`, Extractor `extract-6.2-exp-u30`, Deltas `delta-2.2-exp-u30`, Brett `board-5.9`. Die Schnittstelle für die künftige Bühne steht in `src/ui/model/combat_view.js`.
+Solo, Party und Kampfhilfe nutzen dieselbe Positionslinie. Planner `plan-c0.9-p03`, Erzählerkarte `4.3.0-c.6.6.288`, Extractor `extract-6.2-exp-u30`, Deltas `delta-2.2-exp-u30`, Brett `board-5.9`. Die Schnittstelle für die Bühne steht in `src/ui/model/combat_view.js`.
 
 ## Installation
 
-Die maßgebliche Installationsanleitung steht im Abnahmebericht des jeweiligen Builds auf `main`. Für .282 ist das `recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md`, §10. Installation nur nach ausdrücklicher Freigabe.
+Für das Update von .290 genügt der vollständige Austausch des Erweiterungsordners bei geschlossenem ST. Karte, Preset und Lorebook bleiben unverändert. Persönliche Medien vor dem Austausch sichern. Für die Spielprobe eine neue Kampagne beginnen.
 
 Grundsätzlich:
 

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashbridge · Kartentisch</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#e4be7a;--blue:#8ebdb6;--line:#3a5252}
+body{margin:0;background:#0b1c22;color:#f6e8cd;font:15px/1.35 system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column}
+header,nav,footer,.group{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+header{padding:10px 24px;gap:18px;border-bottom:1px solid var(--line);background:linear-gradient(100deg,#152f36,#10242b)}
+.brand{font-family:Georgia,serif;font-size:30px;letter-spacing:1px;margin-right:8px;color:#ffe9bc}
+small{display:block;color:var(--gold);font:600 10px/1.1 system-ui;letter-spacing:3.3px}
+nav{padding:10px 24px;border-bottom:1px solid var(--line);justify-content:space-between}
+button,a{color:#c5dcd5;cursor:pointer;font:500 14px/1.25 system-ui;background:#172e32;border:1px solid #375356;padding:8px 13px;border-radius:4px;text-decoration:none}
+button[aria-pressed=true]{color:#102528;background:var(--gold);border-color:#f1d398}
+button:focus-visible,button:hover,a:hover{border-color:var(--gold);color:var(--gold);background:#193339}
+#legend{margin-left:auto}
+#desc{color:var(--blue)}
+main{display:flex;flex:1;min-height:0;gap:14px;padding:12px 20px;align-items:stretch;justify-content:center;position:relative;background:radial-gradient(ellipse at center,#1d3740,#071318)}
+#map{display:flex;flex:1;overflow:hidden;touch-action:none;cursor:grab;user-select:none;position:relative}
+#map:active{cursor:grabbing}
+#map svg{width:100%;height:100%;position:absolute}
+aside{width:clamp(238px,21vw,334px);overflow:auto;background:#122831;border:1px solid #a0885a}
+aside img{display:block;width:100%;height:auto}
+footer{justify-content:space-between;padding:9px 24px;border-top:1px solid var(--line);font-size:13px}
+#ratio{min-width:76px;color:#f3d9aa}
+#note{font-size:14px;color:#cad7c7}
+.loading{opacity:.55}
+@media(max-width:850px){
+header,nav,footer{padding:6px 9px;gap:6px}
+.brand{font-size:21px;letter-spacing:.1px}small{font-size:8px;letter-spacing:2px}
+button,a{padding:7px 8px;font-size:12px}
+#note{font-size:12px}
+main{padding:5px}aside{width:min(310px,88%);position:absolute;inset:5px 5px 5px auto;box-shadow:-15px 0 24px #0006}
+#desc{display:none}
+}
+</style>
+<header><div class="brand"><small>AVERETH · KARTENTISCH</small>Ashbridge</div><div class="group" id="collections"></div><button id="legend" aria-controls="key">Legende</button></header>
+<nav><div class="group" id="pages"></div><div class="group"><button id="less" aria-label="Verkleinern">−</button><button id="ratio" title="Ganze Karte zeigen">100 %</button><button id="more" aria-label="Vergrößern">+</button><a id="download" download>SVG ↓</a></div></nav>
+<main><div id="map" aria-label="Kartenzeichnung" tabindex="0"></div><aside id="key"><img alt="Legende des ausgewählten Blatts"></aside></main>
+<footer><span id="note" aria-live="polite"></span><span id="desc">Mausrad zum Zoomen · Ziehen verschiebt · L für Legende</span></footer>
+<script>
+const data=__ARCHIV__
+const books={
+ Stadt:[
+ ['stadt_bild','Vogelschau','Autorenblatt mit allen 16 Ankern. Die Gerber arbeiten flussabwärts.'],
+ ['stadt_plan','Grundriss','Sieben Viertel. Die Beschriftung der Straßen und Tore erleichtert den Vergleich.'],
+ ['stadt_frueh','Ankunft','Spielbeispiel · Fünf bekannte Ziele. Die Stadt selbst ist öffentlich beschrieben.'],
+ ['stadt_spaet','Heimkehr','Spielbeispiel · A bis C sind lokale Entdeckungen dieser Kampagne.']],
+ Umland:[
+ ['umland_bild','Relief','Autorenblatt · Wo der Crag Beck in den Greywater mündet, liegt Ashbridge.'],
+ ['umland_plan','Fährten','Autorenblatt · Tierspuren stehen für Lebensräume und mögliche Begegnungen.'],
+ ['umland_frueh','Ankunft','Spielbeispiel · Der alte Bruch ist bekannt. Was dahinter liegt, bleibt offen.'],
+ ['umland_spaet','Nach der Jagd','Spielbeispiel · A und B sind Kampagnenorte. Auch jetzt ist nur ein Teil der Mark bekannt.']],
+ Vorbereitung:[
+ ['riss_kern','Vier Anker','Redaktionsvergleich · Nur die vier prägenden Orte sind gesetzt.'],
+ ['riss_teil','Neun Anker','Redaktionsvergleich · Markt, Herberge und Handwerk kommen hinzu.'],
+ ['stadt_plan','Sechzehn Anker','Redaktionsvergleich · Die ausführliche Fassung für eine Startstadt.']]}
+const el=id=>document.getElementById(id)
+const map=el('map'),key=el('key'),down=el('download')
+let group='Stadt',index=0,stamp=0,scale=1,cx=785,cy=693,svg,uri,legURI
+function controls(id,labels,on,fn){
+ const bar=el(id);bar.replaceChildren()
+ labels.forEach((s,i)=>{const a=document.createElement('button');a.textContent=s;a.setAttribute('aria-pressed',String(i===on));a.onclick=()=>fn(i);bar.append(a)})
+}
+function position(){
+ if(!svg)return
+ const width=map.clientWidth,height=map.clientHeight
+ const pixels=Math.min(width/1510,height/1110)*scale
+ const w=Math.min(1510,width/pixels),h=Math.min(1110,height/pixels)
+ svg.style.width=w*pixels+'px'
+ svg.style.height=h*pixels+'px'
+ svg.style.left=(width-w*pixels)/2+'px'
+ svg.style.top=(height-h*pixels)/2+'px'
+ svg.style.overflow='hidden'
+ cx=Math.max(30+w/2,Math.min(cx,1540-w/2));cy=Math.max(138+h/2,Math.min(cy,1248-h/2))
+ svg.setAttribute('viewBox',[cx-w/2,cy-h/2,w,h].join(' '))
+ el('ratio').textContent=Math.round(100*scale)+' %'
+}
+function zoom(f,p){
+ const old=scale;scale=Math.max(1,Math.min(6,scale*f))
+ if(p){cx=p.x+(cx-p.x)*old/scale;cy=p.y+(cy-p.y)*old/scale}
+ position()
+}
+function legend(show){key.hidden=!show;el('legend').setAttribute('aria-pressed',String(show))}
+async function show(reset){
+ const token=++stamp,book=books[group],[id,label,note]=book[index]
+ controls('collections',Object.keys(books),Object.keys(books).indexOf(group),i=>{group=Object.keys(books)[i];index=0;show(true)})
+ controls('pages',book.map(a=>a[1]),index,i=>{index=i;show(false)})
+ map.classList.add('loading')
+ const compressed=Uint8Array.from(atob(data[id]),c=>c.charCodeAt(0))
+ const content=await new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+ if(token!==stamp)return
+ for(const x of [uri,legURI])if(x)URL.revokeObjectURL(x)
+ const url=s=>URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}))
+ down.href=uri=url(content);down.download=id+'.svg'
+ key.firstElementChild.src=legURI=url(content.replace('width="3232" height="2112" viewBox="0 0 2020 1320"','width="900" height="2570" viewBox="1546 18 450 1285"'))
+ const node=new DOMParser().parseFromString(content,'image/svg+xml').documentElement
+ svg=document.importNode(node,true)
+ map.replaceChildren(svg)
+ key.scrollTop=0
+ map.classList.remove('loading')
+ el('note').textContent=note
+ if(reset)scale=1
+ position()
+}
+function point(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())}
+map.onwheel=e=>{e.preventDefault();if(svg)zoom(Math.exp(-e.deltaY*.0018),point(e))}
+const pointers=new Map()
+map.onpointerdown=e=>{map.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e)}
+map.onpointerup=map.onpointercancel=map.onlostpointercapture=e=>pointers.delete(e.pointerId)
+map.onpointermove=e=>{
+ const prev=pointers.get(e.pointerId)
+ if(!prev||!svg)return
+ if(pointers.size===1){const a=point(prev),b=point(e);cx+=a.x-b.x;cy+=a.y-b.y;position()}
+ if(pointers.size===2){
+  const q=Array.from(pointers.values()).find(o=>o.pointerId!==e.pointerId)
+  const dist=p=>Math.max(3,Math.hypot(q.clientX-p.clientX,q.clientY-p.clientY))
+  zoom(dist(e)/dist(prev),point(q))
+ }
+ pointers.set(e.pointerId,e)
+}
+el('less').onclick=()=>zoom(.75)
+el('more').onclick=()=>zoom(4/3)
+el('ratio').onclick=()=>zoom(.1)
+el('legend').onclick=()=>legend(key.hidden)
+document.onkeydown=e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey)return
+ if(e.key.toLowerCase()==='l')legend(key.hidden)
+ if(e.key==='Escape')zoom(.1)
+ if(e.key==='+'||e.key==='-')zoom(e.key==='+'?1.33:.75)
+ if(['ArrowRight','ArrowLeft'].includes(e.key)){const n=books[group].length;index=(index+n+(e.key==='ArrowRight'?1:-1))%n;show(false)}
+}
+new ResizeObserver(position).observe(map)
+legend(innerWidth>850)
+show(true).catch(()=>{el('note').textContent='Bitte mit einem aktuellen Browser öffnen oder die PNG-Galerie verwenden.'})
+</script>
+</html>

@@ -1,0 +1,365 @@
+{
+  "ok": [
+    {
+      "group": "Mage",
+      "scene": "Basic Attack",
+      "kind": "motion"
+    },
+    {
+      "group": "Mage",
+      "scene": "Arcane Bolt",
+      "kind": "motion"
+    },
+    {
+      "group": "Mage",
+      "scene": "Arcane Ward",
+      "kind": "motion"
+    },
+    {
+      "group": "Mage",
+      "scene": "Flame Lance",
+      "kind": "motion"
+    },
+    {
+      "group": "Mage",
+      "scene": "Arcane Wave",
+      "kind": "motion"
+    },
+    {
+      "group": "Mage",
+      "scene": "Blink",
+      "kind": "motion"
+    },
+    {
+      "group": "Mage",
+      "scene": "Focused Ward",
+      "kind": "motion"
+    },
+    {
+      "group": "Warrior",
+      "scene": "Basic Attack",
+      "kind": "motion"
+    },
+    {
+      "group": "Warrior",
+      "scene": "Heavy Slash",
+      "kind": "motion"
+    },
+    {
+      "group": "Warrior",
+      "scene": "Guard",
+      "kind": "motion"
+    },
+    {
+      "group": "Warrior",
+      "scene": "Cleave",
+      "kind": "motion"
+    },
+    {
+      "group": "Warrior",
+      "scene": "Quick Slash",
+      "kind": "motion"
+    },
+    {
+      "group": "Warrior",
+      "scene": "Charge",
+      "kind": "motion"
+    },
+    {
+      "group": "Warrior",
+      "scene": "Deflect",
+      "kind": "motion"
+    },
+    {
+      "group": "Rogue",
+      "scene": "Basic Attack",
+      "kind": "motion"
+    },
+    {
+      "group": "Rogue",
+      "scene": "Razor Cut",
+      "kind": "motion"
+    },
+    {
+      "group": "Rogue",
+      "scene": "Piercing Thrust",
+      "kind": "motion"
+    },
+    {
+      "group": "Rogue",
+      "scene": "Long Lunge",
+      "kind": "motion"
+    },
+    {
+      "group": "Rogue",
+      "scene": "Evasive Step",
+      "kind": "motion"
+    },
+    {
+      "group": "Rogue",
+      "scene": "Fan of Blades",
+      "kind": "motion"
+    },
+    {
+      "group": "Rogue",
+      "scene": "Guarded Cut",
+      "kind": "motion"
+    },
+    {
+      "group": "Waffen",
+      "scene": "Bow Shot",
+      "kind": "motion"
+    },
+    {
+      "group": "Waffen",
+      "scene": "Weapon Strike · Axt",
+      "kind": "motion"
+    },
+    {
+      "group": "Waffen",
+      "scene": "Weapon Strike · Speer",
+      "kind": "motion"
+    },
+    {
+      "group": "Aktionen",
+      "scene": "Schritt",
+      "kind": "motion"
+    },
+    {
+      "group": "Aktionen",
+      "scene": "Sprint",
+      "kind": "motion"
+    },
+    {
+      "group": "Aktionen",
+      "scene": "Ausweichen",
+      "kind": "motion"
+    },
+    {
+      "group": "Aktionen",
+      "scene": "Barriere absorbiert",
+      "kind": "motion"
+    },
+    {
+      "group": "Aktionen",
+      "scene": "Warten auf die Erzählung",
+      "kind": "transit"
+    },
+    {
+      "group": "Kämpfe",
+      "scene": "Hinterhalt am Steinbruch",
+      "kind": "motion"
+    },
+    {
+      "group": "Kämpfe",
+      "scene": "Drei Scouts",
+      "kind": "motion"
+    },
+    {
+      "group": "Kämpfe",
+      "scene": "Welle im Nahkampf",
+      "kind": "motion"
+    },
+    {
+      "group": "Kämpfe",
+      "scene": "Sieg über die Scouts",
+      "kind": "motion"
+    },
+    {
+      "group": "Kämpfe",
+      "scene": "Warriors rücken vor",
+      "kind": "motion"
+    },
+    {
+      "group": "Kämpfe",
+      "scene": "Letzte Reserven",
+      "kind": "motion"
+    },
+    {
+      "group": "Kämpfe",
+      "scene": "Basisangriff zum Sieg",
+      "kind": "motion"
+    },
+    {
+      "group": "Kämpfe",
+      "scene": "Palisade Chief",
+      "kind": "motion"
+    },
+    {
+      "group": "Kämpfe",
+      "scene": "Elitesieg im Palisadenraum",
+      "kind": "motion"
+    },
+    {
+      "group": "Kämpfe",
+      "scene": "Wolf auf der Weide",
+      "kind": "motion"
+    },
+    {
+      "group": "Kämpfe",
+      "scene": "Skelette im kurzen Band",
+      "kind": "motion"
+    },
+    {
+      "group": "Kämpfe",
+      "scene": "Wechsel ins Nahband",
+      "kind": "motion"
+    },
+    {
+      "group": "Kämpfe",
+      "scene": "Die letzten Knochen",
+      "kind": "motion"
+    },
+    {
+      "group": "Kämpfe",
+      "scene": "Gallery Warden",
+      "kind": "motion"
+    },
+    {
+      "group": "Kämpfe",
+      "scene": "Sieg in der Krypta",
+      "kind": "motion"
+    },
+    {
+      "group": "Kämpfe",
+      "scene": "Ossuary Lord · Boss",
+      "kind": "motion"
+    },
+    {
+      "group": "Reisen",
+      "scene": "Zur Jagd",
+      "kind": "transit"
+    },
+    {
+      "group": "Reisen",
+      "scene": "Heimweg mit PULSE",
+      "kind": "transit"
+    },
+    {
+      "group": "Reisen",
+      "scene": "Zum Dungeontor",
+      "kind": "transit"
+    },
+    {
+      "group": "Reisen",
+      "scene": "Hinter die Palisaden",
+      "kind": "transit"
+    },
+    {
+      "group": "Reisen",
+      "scene": "Durch die Gänge",
+      "kind": "transit"
+    },
+    {
+      "group": "Reisen",
+      "scene": "Tiefer im Bau",
+      "kind": "transit"
+    },
+    {
+      "group": "Reisen",
+      "scene": "Schleichen",
+      "kind": "transit"
+    },
+    {
+      "group": "Reisen",
+      "scene": "Vom Dungeon zur Halle",
+      "kind": "transit"
+    },
+    {
+      "group": "Reisen",
+      "scene": "Hinaus zum Markt",
+      "kind": "transit"
+    },
+    {
+      "group": "Reisen",
+      "scene": "In den Laden",
+      "kind": "transit"
+    },
+    {
+      "group": "Reisen",
+      "scene": "PULSE · Zwischenhalt",
+      "kind": "transit"
+    },
+    {
+      "group": "Reisen",
+      "scene": "Alternative Kamerafahrt",
+      "kind": "transit"
+    },
+    {
+      "group": "Reisen",
+      "scene": "Treppe abwärts",
+      "kind": "transit"
+    },
+    {
+      "group": "Handel",
+      "scene": "Verkauf · 49 Gold",
+      "kind": "transit"
+    },
+    {
+      "group": "Handel",
+      "scene": "Verkauf · 5 Gold",
+      "kind": "transit"
+    },
+    {
+      "group": "Handel",
+      "scene": "Proviant kaufen",
+      "kind": "transit"
+    },
+    {
+      "group": "Funde",
+      "scene": "Registrierung",
+      "kind": "rewards"
+    },
+    {
+      "group": "Funde",
+      "scene": "Ein Auftrag",
+      "kind": "rewards"
+    },
+    {
+      "group": "Funde",
+      "scene": "Jagdbeute",
+      "kind": "rewards"
+    },
+    {
+      "group": "Funde",
+      "scene": "Drei Stufen",
+      "kind": "rewards"
+    },
+    {
+      "group": "Funde",
+      "scene": "Trophäe und Axt",
+      "kind": "rewards"
+    },
+    {
+      "group": "Funde",
+      "scene": "Abgabe und Aufstieg",
+      "kind": "rewards"
+    },
+    {
+      "group": "Funde",
+      "scene": "Bossbelohnung",
+      "kind": "rewards"
+    },
+    {
+      "group": "Baukasten",
+      "scene": "Ember Seed",
+      "kind": "motion"
+    },
+    {
+      "group": "Baukasten",
+      "scene": "Frost Arc",
+      "kind": "motion"
+    },
+    {
+      "group": "Baukasten",
+      "scene": "Twin Needles",
+      "kind": "motion"
+    },
+    {
+      "group": "Baukasten",
+      "scene": "Storm Shell",
+      "kind": "motion"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,486 @@
+[
+  {
+    "file": "filme/M15.mp4",
+    "sha256": "15bb299927c425e96e9110797172cf1a233037cf41309900b45b55a3d382c3cf",
+    "seconds": 17.75,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 796,
+        "avg_frame_rate": "24/1"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0"
+      }
+    ],
+    "commit": "328213bcabadf0d5f526429a948045e878813b2d",
+    "check": true,
+    "cueMs": {
+      "select": 605,
+      "skill": 1396,
+      "target": 2100,
+      "send": 3045,
+      "booked": 3992,
+      "done": 15167,
+      "narrator": 5071,
+      "extract": 12123
+    },
+    "audio": {
+      "first": 4.329,
+      "peak": -21.6,
+      "delay_ms": 18,
+      "cues": [
+        "encounter",
+        "cast",
+        "flame",
+        "critical",
+        "fall",
+        "victory"
+      ],
+      "frames": 614
+    }
+  },
+  {
+    "file": "filme/M29.mp4",
+    "sha256": "3bd72278ed39948820e5f1bfb21640d177d4909bde1086639defe0b9cabcb049",
+    "seconds": 23.75,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 796,
+        "avg_frame_rate": "24/1"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0"
+      }
+    ],
+    "commit": "328213bcabadf0d5f526429a948045e878813b2d",
+    "check": true,
+    "cueMs": {
+      "select": 609,
+      "skill": 1438,
+      "target": 2372,
+      "send": 3698,
+      "booked": 5292,
+      "done": 22884,
+      "narrator": 6789,
+      "extract": 14134
+    },
+    "audio": {
+      "first": 6.095,
+      "peak": -20.5,
+      "delay_ms": 9,
+      "cues": [
+        "encounter",
+        "cast",
+        "wave",
+        "hit",
+        "sprint",
+        "sprint",
+        "sprint"
+      ],
+      "frames": 731
+    }
+  },
+  {
+    "file": "filme/M57.mp4",
+    "sha256": "e61e887cf7755f3f6195c3c41c8fd74e2dbe9249860f998a28cbc36f81eca49f",
+    "seconds": 22.083333,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 796,
+        "avg_frame_rate": "24/1"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0"
+      }
+    ],
+    "commit": "328213bcabadf0d5f526429a948045e878813b2d",
+    "check": true,
+    "cueMs": {
+      "select": 607,
+      "skill": 1820,
+      "target": 3072,
+      "send": 4470,
+      "booked": 7398,
+      "done": 21177,
+      "narrator": 8560,
+      "extract": 16381
+    },
+    "audio": {
+      "first": 7.913,
+      "peak": -20.2,
+      "delay_ms": 9,
+      "cues": [
+        "encounter",
+        "sprint",
+        "cast",
+        "flame",
+        "burn",
+        "heavy",
+        "impact"
+      ],
+      "frames": 690
+    }
+  },
+  {
+    "file": "filme/M59.mp4",
+    "sha256": "e815f6eed7dd36e1701d1407fa994c7bc7a8f56d6abd240f27664e1457517b21",
+    "seconds": 20.458333,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 796,
+        "avg_frame_rate": "24/1"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0"
+      }
+    ],
+    "commit": "328213bcabadf0d5f526429a948045e878813b2d",
+    "check": true,
+    "cueMs": {
+      "select": 631,
+      "skill": 1132,
+      "target": 2097,
+      "send": 3226,
+      "booked": 5431,
+      "done": 17485,
+      "narrator": 6599,
+      "extract": 14342
+    },
+    "audio": {
+      "first": 5.584,
+      "peak": -21.4,
+      "delay_ms": 38,
+      "cues": [
+        "cast",
+        "flame",
+        "burn",
+        "fall",
+        "boss"
+      ],
+      "frames": 630
+    }
+  },
+  {
+    "file": "filme/M17.mp4",
+    "sha256": "18d66611c9d2471b4ba8fee965e5abea87a24e7798d1a274728d979a371440da",
+    "seconds": 23.708333,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 796,
+        "avg_frame_rate": "24/1"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0"
+      }
+    ],
+    "commit": "b27ca6c688d962d7d7fad643cbfb4ee66149d534",
+    "check": true,
+    "cueMs": {
+      "select": 609,
+      "send": 2195,
+      "booked": 5059,
+      "done": 22794,
+      "narrator": 9165,
+      "extract": 17484
+    },
+    "audio": {
+      "first": 7.296,
+      "peak": -25.3,
+      "delay_ms": 18,
+      "cues": [
+        "step",
+        "stride",
+        "step",
+        "stride",
+        "door"
+      ],
+      "frames": 435
+    }
+  },
+  {
+    "file": "filme/M55.mp4",
+    "sha256": "5f0f1d24e49c5f33981effbf67c4a19416eaee00260329e4ea0ea68ad579c05e",
+    "seconds": 29.916667,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 796,
+        "avg_frame_rate": "24/1"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0"
+      }
+    ],
+    "commit": "b27ca6c688d962d7d7fad643cbfb4ee66149d534",
+    "check": true,
+    "cueMs": {
+      "select": 615,
+      "send": 2581,
+      "booked": 7187,
+      "done": 28929,
+      "narrator": 10618,
+      "extract": 21201
+    },
+    "audio": {
+      "first": 10.056,
+      "peak": -29.9,
+      "delay_ms": 30,
+      "cues": [
+        "sneak",
+        "sneak",
+        "transition"
+      ],
+      "frames": 517
+    }
+  },
+  {
+    "file": "filme/M75.mp4",
+    "sha256": "0f5906947e9efbd9f19ee8907b1612afa4ffa1f8bd1e5d2a53f1cf05b2c528c0",
+    "seconds": 21.25,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 796,
+        "avg_frame_rate": "24/1"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0"
+      }
+    ],
+    "commit": "328213bcabadf0d5f526429a948045e878813b2d",
+    "check": true,
+    "cueMs": {
+      "select": 613,
+      "send": 2175,
+      "booked": 4986,
+      "done": 18430,
+      "narrator": 6730,
+      "extract": 14901
+    },
+    "audio": {
+      "first": 5.049,
+      "peak": -22.8,
+      "delay_ms": 16,
+      "cues": [
+        "gain",
+        "trade"
+      ],
+      "frames": 561
+    }
+  },
+  {
+    "file": "filme/M11.mp4",
+    "sha256": "b7a140ebcc6c982ed482496bf78d2578e839533ed4bec2e8ef18cbb8e531d809",
+    "seconds": 16.25,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 896,
+        "height": 600,
+        "avg_frame_rate": "20/1",
+        "side_data_list": [
+          {}
+        ]
+      }
+    ]
+  },
+  {
+    "file": "filme/M27.mp4",
+    "sha256": "9a387e59b1d80c177404a3ba964044f689b7f5e0b9c58eea778718797a3e1310",
+    "seconds": 8.35,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 896,
+        "height": 600,
+        "avg_frame_rate": "20/1",
+        "side_data_list": [
+          {}
+        ]
+      }
+    ]
+  },
+  {
+    "file": "filme/detail-73.mp4",
+    "sha256": "983eeea79656d0e76027fb36fb735be453b2f00a3ce0a0dd461e42b3722ed90c",
+    "seconds": 5.916667,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1088,
+        "height": 730,
+        "avg_frame_rate": "24/1"
+      }
+    ]
+  },
+  {
+    "file": "filme/detail-75.mp4",
+    "sha256": "d476c5e0f419e2ece8b578ff21a599a66e3760406fc97ef5f0b0a52f1c258584",
+    "seconds": 6.083333,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1088,
+        "height": 730,
+        "avg_frame_rate": "24/1"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0"
+      }
+    ]
+  },
+  {
+    "file": "filme/detail-223.mp4",
+    "sha256": "dc329ec5aa86bc80aebadcb70bf11942b29b0327424f8d3242ea9e5dfc6d5a82",
+    "seconds": 6.083333,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1088,
+        "height": 730,
+        "avg_frame_rate": "24/1"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0"
+      }
+    ]
+  },
+  {
+    "file": "filme/detail-33.mp4",
+    "sha256": "59ac82bc6261169ca0e0ae640ab3c3a585f2a1c5fce1f4783202b122dc4ab2ee",
+    "seconds": 6.0,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1088,
+        "height": 730,
+        "avg_frame_rate": "24/1"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0"
+      }
+    ]
+  },
+  {
+    "file": "filme/detail-59.mp4",
+    "sha256": "5a684ec544c614e5c0392db4da9f894c75014a7d9f4405804a66e838b5bf1dd8",
+    "seconds": 6.041667,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1088,
+        "height": 730,
+        "avg_frame_rate": "24/1"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0"
+      }
+    ]
+  },
+  {
+    "file": "filme/detail-181.mp4",
+    "sha256": "92bdcae1a6b7697c73926b246b0fc5cc2ea74751da6ce9a3e997b6cf5b567f3e",
+    "seconds": 6.083333,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1088,
+        "height": 730,
+        "avg_frame_rate": "24/1"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0"
+      }
+    ]
+  },
+  {
+    "file": "filme/II-M15.mp4",
+    "sha256": "681f0a038436a397a1dd1685aefc44dc33594cac3690289bb3e07dee246c7c32",
+    "seconds": 13.416667,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 796,
+        "avg_frame_rate": "24/1"
+      }
+    ],
+    "commit": "f3e7d6c534975ed05835bb2e0086e462f1a9099a"
+  },
+  {
+    "file": "filme/II-M29.mp4",
+    "sha256": "04629c27369deedc21a5527a974222d4a7bcad76167bdeb26d804f4e1f21bef9",
+    "seconds": 14.541667,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 796,
+        "avg_frame_rate": "24/1"
+      }
+    ],
+    "commit": "f3e7d6c534975ed05835bb2e0086e462f1a9099a"
+  },
+  {
+    "file": "filme/II-M17.mp4",
+    "sha256": "97fe18faf46740913af1f4d6f89e5a7eab5552680383d430b786e4c5199aca3f",
+    "seconds": 9.083333,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 796,
+        "avg_frame_rate": "24/1"
+      }
+    ],
+    "commit": "f3e7d6c534975ed05835bb2e0086e462f1a9099a"
+  }
+]

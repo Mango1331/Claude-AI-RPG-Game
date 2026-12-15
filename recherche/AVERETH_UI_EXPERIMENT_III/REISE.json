@@ -1,0 +1,94 @@
+[
+  {
+    "ms": 2410.89999999851,
+    "frames": 41,
+    "gait": "walk",
+    "left": "44.372%",
+    "heroAnimations": 20,
+    "status": "Unterwegs"
+  },
+  {
+    "ms": 8085.5,
+    "frames": 119,
+    "gait": "walk",
+    "left": "42.4964%",
+    "heroAnimations": 20,
+    "status": "Unterwegs"
+  },
+  {
+    "ms": 13415.39999999851,
+    "frames": 141,
+    "gait": "run",
+    "left": "37.9842%",
+    "heroAnimations": 20,
+    "status": "Unterwegs"
+  },
+  {
+    "ms": 16187,
+    "frames": 165,
+    "gait": "run",
+    "left": "35.4363%",
+    "heroAnimations": 20,
+    "status": "Unterwegs"
+  },
+  {
+    "ms": 24100.89999999851,
+    "frames": 248,
+    "gait": "walk",
+    "left": "41.4448%",
+    "heroAnimations": 20,
+    "status": "Unterwegs"
+  },
+  {
+    "ms": 32185.799999998882,
+    "frames": 322,
+    "gait": "walk",
+    "left": "44.0947%",
+    "heroAnimations": 20,
+    "status": "Unterwegs"
+  },
+  {
+    "ms": 38680.89999999851,
+    "frames": 336,
+    "gait": "walk",
+    "left": "41.3299%",
+    "heroAnimations": 20,
+    "status": "Unterwegs"
+  },
+  {
+    "ms": 47016.29999999888,
+    "frames": 541,
+    "gait": "run",
+    "left": "39.0746%",
+    "heroAnimations": 20,
+    "status": "Unterwegs"
+  },
+  {
+    "ms": 55210.5,
+    "frames": 634,
+    "gait": "walk",
+    "left": "44.883%",
+    "heroAnimations": 20,
+    "status": "Unterwegs"
+  },
+  {
+    "ms": 61238.699999999255,
+    "frames": 716,
+    "gait": "walk",
+    "left": "35.8625%",
+    "heroAnimations": 20,
+    "status": "Unterwegs"
+  },
+  {
+    "ms": 65519.29999999888,
+    "frames": 758,
+    "gait": "walk",
+    "left": "37.0536%",
+    "heroAnimations": 20,
+    "status": "Unterwegs"
+  },
+  {
+    "alive": false,
+    "animations": 0
+  }
+]

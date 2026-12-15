@@ -1,0 +1,27 @@
+AVERETH    SPIELBÜHNE III
+15. Dezember 2026    b27ca6c6
+
+Entpacke den ganzen Ordner. Öffne index.html im Browser.
+Die Filmseite beginnt mit dem Hinterhalt im Steinbruch.
+„72 Szenen selbst abspielen“ öffnet den Animationsprüfstand.
+Direkt geht es über pruefstand/index.html.
+
+Am besten zuerst bei 1× ansehen. Der Ton startet nach Bedienung.
+Die drei älteren Filme, die beiden Wegdetails und die ungebuchte
+Handelsanfrage sind stumm. M15, M29 und M17 lassen sich durch
+den Link unter dem Player direkt mit der vorigen Bühne vergleichen.
+
+Falls dein Browser lokale Seiten sperrt, kannst du im entpackten
+Ordner einen rein lokalen Webserver starten, sofern Python installiert ist.
+
+python -m http.server 8765 --bind 127.0.0.1
+
+Dann http://127.0.0.1:8765/ im Browser aufrufen.
+Mit Strg+C beendest du den Server.
+
+Das Filmarchiv und der Prüfstand sind eigenständig. Du brauchst
+weder eine laufende Partie noch ein Modell. Für den Einsatz in
+SillyTavern ist das getrennte Paket Avereth-UI-290-III.zip bestimmt.
+
+Bericht, Gegenprüfung, Entwürfe und Testergebnisse
+https://github.com/Mango1331/Claude-AI-RPG-Game/tree/main/recherche/AVERETH_UI_EXPERIMENT_III

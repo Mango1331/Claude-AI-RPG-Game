@@ -1,6 +1,6 @@
 # Avereth · Heldenatelier
 
-> **Zur Abschlusssichtung** · [Heldenatelier mit gemeinsamer Anprobe herunterladen](Heldenatelier.html) · [Ausrüstungswechsel ausprobieren](SAGA.md#anprobe) · [Chronik und Prüfungen](SAGA.md)
+> **Auf A0 übernommen · .293** · [Installation und Abnahme](UEBERNAHME.md) · [SillyTavern-Paket](Avereth-293-ST.zip) · [Replay-Prüfung](REPLAY_293.md) · [Freigegebener Prototyp](Heldenatelier.html) · [Anprobe](SAGA.md#anprobe)
 >
 > Die folgende erste Designstudie bleibt mit ihren drei getrennten Entwürfen erhalten.
 

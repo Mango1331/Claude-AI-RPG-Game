@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "pointsAndSingleChange": true,
+    "atlasAndTrade": true,
+    "largeAndNarrow": true,
+    "user33": true,
+    "atelier": true,
+    "noKeyInBrowser": true,
+    "noUnexpectedBrowserError": true
+  },
+  "details": {
+    "character": 963,
+    "spellbook": 624,
+    "inventory": 699,
+    "largeInventoryMs": 699,
+    "positions": 198,
+    "skills": 48
+  },
+  "pageErrors": [],
+  "calls": []
+}

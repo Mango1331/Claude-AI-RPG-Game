@@ -1,18 +1,18 @@
 # Avereth Engine – aktueller Projektstand
 
-**15.12.2026 · Gesamtatlas .292 auf A0.** Spielbühne IV Plus und Handel .291 sind enthalten. Architektur und P03 sind abgeschlossen. HEADs und neue relevante Commits live prüfen.
+**15.12.2026 · Heldenatelier .293 auf A0.** Spielbühne IV Plus, Handel .291 und Gesamtatlas .292 sind enthalten. Architektur und P03 sind abgeschlossen. HEADs und neue relevante Commits live prüfen.
 
 ## Verifizierte Referenzen
 
 | Zweck | Stand |
 |---|---|
-| Dokumentation und Originale | `main`, zuletzt abgeglichen bis `4844bd4c`; spätere Commits berücksichtigen |
-| Reguläre Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · `2d6d393d` · [Gesamtatlas .292 mit Handel und IV Plus](recherche/AVERETH_ATLAS/UEBERNAHME.md) · [ST-Paket](recherche/AVERETH_ATLAS/Avereth-292-ST.zip) |
+| Dokumentation und Originale | `main`, zuletzt abgeglichen bis `63d75bc7`; spätere Commits berücksichtigen |
+| Reguläre Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · `c6940e92` · [Heldenatelier .293 mit Atlas, Handel und IV Plus](recherche/AVERETH_WERKSTATT_CHARAKTER/UEBERNAHME.md) · [ST-Paket](recherche/AVERETH_WERKSTATT_CHARAKTER/Avereth-293-ST.zip) |
 | Handelsreferenz | `experiment/291-trade-stage` · `0c17b4f7` · [freigegebener Stand](recherche/AVERETH_HANDEL_291/PRUEFBERICHT.md). |
 | UI-Referenz | `experiment/290-ui-stage` · HEAD `52a197ec` · [Abschlusspaket IV Plus `9e570721`](recherche/AVERETH_UI_EXPERIMENT_IV/ABSCHLUSS.md). Drei spätere Commits ausschließlich Prüfwerkzeuge; Produktdateien unverändert. |
 | Architekturreferenz (inaktiv) | `experiment/287-architecture-simplification` · `d53ae656`, am 14.12. als neuer Standard auf A0 übernommen; AP0 technisch konsolidiert. |
-| Aktive Verträge | Engine `4.3.0-c.6.6.292`, Planner `plan-c0.9-p03`, Narrator `4.3.0-c.6.6.288`, Extractor `extract-6.2-exp-u30`, Deltas `delta-2.2-exp-u30`, Brett `board-5.9`. Auf A0 geprüft. |
-| Replay | Goldreferenz `70ccd880` (2.235 Batch/298 Modern). [Atlasabnahme](recherche/AVERETH_ATLAS/UEBERNAHME.md#abgrenzung-zur-replay-referenz) · keine neuen Unterschiede zu .291. Gegen .290 weiterhin 37 offene Batch-Fälle, 144 offene Modern-Fälle und zwei geänderte bekannte Fehlerfälle. Release-Profil rot. [P03](recherche/AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md). |
+| Aktive Verträge | Engine `4.3.0-c.6.6.293`, Planner `plan-c0.9-p03`, Narrator `4.3.0-c.6.6.288`, Extractor `extract-6.2-exp-u30`, Deltas `delta-2.2-exp-u30`, Brett `board-5.9`. Auf A0 geprüft. |
+| Replay | Goldreferenz `2d6d393d` (2.235 Batch und 298 Modern). [Handelsfolgen einzeln geprüft](recherche/AVERETH_WERKSTATT_CHARAKTER/REPLAY_293.md). Die beiden bekannten vale-Fehler und die Hinweise auf unvollständige Archivpfade bleiben bestehen. |
 
 Gleiche Versionsnummer bedeutet nicht gleicher Commit. Lokaler Installations-SHA, ungepushte Arbeit und laufende lokale Prozesse unbekannt.
 
@@ -30,7 +30,7 @@ Gleiche Versionsnummer bedeutet nicht gleicher Commit. Lokaler Installations-SHA
 | **Atlas · alle vier Ebenen** | [Abnahme und Messungen](recherche/AVERETH_ATLAS/UEBERNAHME.md) · ENT-488 nach GPT-Review und persönlicher Sichtung. Sieben Landesblätter, 98 Landschaften, 392 Teilgebiete, 107 Siedlungen, 132 Viertel, 578 vorbereitete Anlaufstellen. [Frühere Entwurfsprobe](recherche/AVERETH_ATLAS/README.md). |
 | **Frühere Ortsstudien** | [Ashbridge und Umland](recherche/AVERETH_WELTERWEITERUNG_PHASE_3/README.md) · [Phase 3B](recherche/AVERETH_WELTERWEITERUNG_PHASE_3B/README.md) mit Heimkehr und Erinnerungen · [Phase 3C](recherche/AVERETH_WELTERWEITERUNG_PHASE_3C/README.md) mit Ortsbüchern, [Galerie](recherche/AVERETH_WELTERWEITERUNG_PHASE_3C/GALERIE.md) und [Autorenarchiv](recherche/AVERETH_WELTERWEITERUNG_PHASE_3C/Kartentisch.html). [ENT-484](ideenregister/REGISTER.md#ent-484) bleibt gültig. |
 | **Quests** | [Nutzer-GPT-Diskussion](recherche/DISKUSSION_USER_GPT_WELTERWEITERUNG_QUESTS_WELTKARTE_20261215.md): freieres Brett, räumbarer Dungeon, weiterer Kampfauftrag, Einstieg unter L5, größere Levelvarianz, echte Abenteuer. Forschung mit Claude vorgesehen, kein fertiger Fachplan oder Produktauftrag. |
-| **Charakterwerkstatt** | [Heldenatelier](recherche/AVERETH_WERKSTATT_CHARAKTER/Heldenatelier.html) persönlich gesichtet. Gestaltung beibehalten, [gemeinsame Anprobe](recherche/AVERETH_WERKSTATT_CHARAKTER/SAGA.md#anprobe) zur kurzen Abschlusssichtung. [ENT-487](ideenregister/REGISTER.md#ent-487). [Drei frühe Entwürfe](recherche/AVERETH_WERKSTATT_CHARAKTER/README.md) erhalten. Keine Produktübernahme. |
+| **Heldenatelier** | [Auf A0 übernommen](recherche/AVERETH_WERKSTATT_CHARAKTER/UEBERNAHME.md) · Charakterkarte, Inventar, Spellbook und Plätze öffnen ein Buch mit persönlichem Werdegang. Gemeinsame Anprobe über die Engine. [Entscheidung ENT-489](ideenregister/REGISTER.md#ent-489) · [Freigegebener Prototyp](recherche/AVERETH_WERKSTATT_CHARAKTER/Heldenatelier.html). |
 | **Handelsvereinfachung** | [Nutzer-GPT-Feedback](recherche/DISKUSSION_USER_GPT_HANDELSVEREINFACHUNG_20261215.md) · HANDEL-19 / ENT-481. [Handelsprobe 291 · 0c17b4f7](recherche/AVERETH_HANDEL_291/README.md) mit Handel F–S, Anprobe, gemeinsamen Warenkörben, Fundstücken, nachlieferbaren Standardlosen und bezahlten Diensten. [Preisvergleich und Prüfungen](recherche/AVERETH_HANDEL_291/PRUEFBERICHT.md). Nach positivem GPT-Review vom Nutzer freigegeben und auf A0 übernommen. [ENT-486 und fünf Beobachtungspunkte](recherche/AVERETH_HANDEL_291/UEBERNAHME.md). |
 | **Laufende Pflege** | Kleine UI-/Mechanikverbesserungen nach Bedarf; keine weitere allgemeine UI-Großrunde. Cleave/Frisuren später, Arcane-Wave-Name offen, IMM-Medienprüfung offen. |
 
@@ -44,7 +44,7 @@ Gleiche Versionsnummer bedeutet nicht gleicher Commit. Lokaler Installations-SHA
 
 ## Nächste Schritte
 
-Bei der nächsten persönlichen Spielprobe [.292 installieren](recherche/AVERETH_ATLAS/UEBERNAHME.md). Kartenfluss, Ortszuordnung und [fünf Handelsfragen](recherche/AVERETH_HANDEL_291/UEBERNAHME.md) beobachten. Weitere Atlasverbesserungen in kleinen Paketen. Gemeinsame Anprobe im Heldenatelier kurz sichten und Questforschung gesondert starten.
+Bei der nächsten persönlichen Spielprobe [.293 installieren](recherche/AVERETH_WERKSTATT_CHARAKTER/UEBERNAHME.md). Besonders die gemeinsame Anprobe, die Zugänge zum Buch, Erinnerungen, Kartenfluss, Ortszuordnung und [fünf Handelsfragen](recherche/AVERETH_HANDEL_291/UEBERNAHME.md) beobachten. Weitere Verbesserungen in kleinen Paketen. Questforschung gesondert starten.
 
 <a id="maßgebliche-quellen"></a>
 

@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-15:** 209 Einträge (43 umgesetzt, 74 teilweise, 91 nicht umgesetzt, 1 ungeklärt) · 488 Entscheidungen.
+**Stand 2026-12-15:** 209 Einträge (45 umgesetzt, 73 teilweise, 90 nicht umgesetzt, 1 ungeklärt) · 489 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -240,10 +240,10 @@ Unpriorisierte Erweiterungsideen, kein Implementierungsauftrag; Text unveränder
 | [UI-I2](ideenregister/REGISTER.md#ui-i2) | Erweitertes Abenteuerjournal | Erlebte Ereignisse, offene Handlungsstränge, Zusagen und Ziele leichter wiederfinden; aus den bestehenden Records ableiten, keine zweite Zustandsquelle. | teilweise |
 | [UI-I3](ideenregister/REGISTER.md#ui-i3) | NPC-Verzeichnis | Übersicht bereits kennengelernter Personen, bekannte Rollen, gemeinsame Erlebnisse und letzter bekannter Aufenthaltsort; keine verborgene Haltung oder internen Persönlichkeitsdaten. | teilweise |
 | [UI-I4](ideenregister/REGISTER.md#ui-i4) | Bestiarium | Entdeckte Monster und tatsächlich erworbenes Wissen über sie; keine vorzeitige Offenlegung unbekannter Werte, Fähigkeiten oder Begegnungen. | nicht umgesetzt |
-| [UI-I5](ideenregister/REGISTER.md#ui-i5) | Erweiterter Ausrüstungsvergleich | Verständlicher Vergleich von getragenen und verfügbaren Gegenständen, vorhandenen Werten und relevanten Auswirkungen; keine zweite Berechnung der Spielmechanik. | teilweise |
+| [UI-I5](ideenregister/REGISTER.md#ui-i5) | Erweiterter Ausrüstungsvergleich | Verständlicher Vergleich von getragenen und verfügbaren Gegenständen, vorhandenen Werten und relevanten Auswirkungen; keine zweite Berechnung der Spielmechanik. | umgesetzt |
 | [UI-I6](ideenregister/REGISTER.md#ui-i6) | Individuell konfigurierbare HUDs | Anzeigeumfang, historische HUDs und Informationsdichte nach Spielerpräferenz anpassen; F4 zunächst wie beschlossen beibehalten. | teilweise |
 | [UI-I7](ideenregister/REGISTER.md#ui-i7) | Optionale Hintergrundmusik und Umgebungsgeräusche | Atmosphärische, abschaltbare lokale Audiowiedergabe, ggf. nach bestätigter Szene oder Kampf; getrennt vom bereits implementierten Hintergrundbildsystem. | umgesetzt |
-| [UI-I8](ideenregister/REGISTER.md#ui-i8) | Inventarsuche und Filter | Gegenstände auch in langen Kampagnen schnell finden, z. B. nach Kategorie, Name oder Auftragsbezug; baut auf E7 auf. | nicht umgesetzt |
+| [UI-I8](ideenregister/REGISTER.md#ui-i8) | Inventarsuche und Filter | Gegenstände auch in langen Kampagnen schnell finden, z. B. nach Kategorie, Name oder Auftragsbezug; baut auf E7 auf. | umgesetzt |
 
 ## Umgesetzter Besitzstand
 
@@ -258,7 +258,7 @@ Vollständig umgesetzte historische Ideen (Einzelheiten im Register):
 - **QUEST:** [QUEST-07](ideenregister/REGISTER.md#quest-07) Dungeon-Cull-Credit mit Ortsbezug · [QUEST-08](ideenregister/REGISTER.md#quest-08) Gildenboard-Grundsystem (Erfüllbarkeit, Fortschritt, READY/Abgabe, keine Trophäen, Tagesboard) · [QUEST-11](ideenregister/REGISTER.md#quest-11) Living-Dungeon-Grundstruktur (System-Dungeon, Gate, Ebenen, Rangwarnung, sichere Rückwege) · [QUEST-13](ideenregister/REGISTER.md#quest-13) Vordefinierter Teilerfolg, Fehlschlag und Gildenbeförderung
 - **HANDEL:** [HANDEL-19](ideenregister/REGISTER.md#handel-19) Gewöhnlichen Handel als lokale Bühnenroutine buchen; Sonderhandel bleibt narrativ
 - **PLAN:** [PLAN-04](ideenregister/REGISTER.md#plan-04) Agency-Regel in der tatsächlich verwendeten Character Description
-- **UI:** [UI-01](ideenregister/REGISTER.md#ui-01) Lesbares HUD, Kampf- und Skillanzeige, aktive Aufträge, Designsystem · [UI-02](ideenregister/REGISTER.md#ui-02) Weltabgleich-/Speicherstatus mit Vortippen · [UI-04](ideenregister/REGISTER.md#ui-04) Ziel- und Fokuszeile · [UI-06](ideenregister/REGISTER.md#ui-06) Schematische Dungeonkarte · [UI-07](ideenregister/REGISTER.md#ui-07) Aktionsbereich, Entwürfe, typisierte Züge, Systemaktionen · [UI-19](ideenregister/REGISTER.md#ui-19) Hintergrundbilder je Ort · [UI-I1](ideenregister/REGISTER.md#ui-i1) Schematische Welt- und Reisekarte · [UI-I7](ideenregister/REGISTER.md#ui-i7) Optionale Hintergrundmusik und Umgebungsgeräusche
+- **UI:** [UI-01](ideenregister/REGISTER.md#ui-01) Lesbares HUD, Kampf- und Skillanzeige, aktive Aufträge, Designsystem · [UI-02](ideenregister/REGISTER.md#ui-02) Weltabgleich-/Speicherstatus mit Vortippen · [UI-04](ideenregister/REGISTER.md#ui-04) Ziel- und Fokuszeile · [UI-06](ideenregister/REGISTER.md#ui-06) Schematische Dungeonkarte · [UI-07](ideenregister/REGISTER.md#ui-07) Aktionsbereich, Entwürfe, typisierte Züge, Systemaktionen · [UI-19](ideenregister/REGISTER.md#ui-19) Hintergrundbilder je Ort · [UI-I1](ideenregister/REGISTER.md#ui-i1) Schematische Welt- und Reisekarte · [UI-I5](ideenregister/REGISTER.md#ui-i5) Erweiterter Ausrüstungsvergleich · [UI-I7](ideenregister/REGISTER.md#ui-i7) Optionale Hintergrundmusik und Umgebungsgeräusche · [UI-I8](ideenregister/REGISTER.md#ui-i8) Inventarsuche und Filter
 - **TECH:** [TECH-04](ideenregister/REGISTER.md#tech-04) Explorative Architekturvergleiche (Gen4, Resolver, Craft, dynamischer GM) · [TECH-07](ideenregister/REGISTER.md#tech-07) Provider-Caching A/B · [TECH-14](ideenregister/REGISTER.md#tech-14) Architektur- und Gerüstgrundsätze (bindender Zustand, Endzustände, Fakten vs. Behauptungen, Spielerwissen) · [TECH-18](ideenregister/REGISTER.md#tech-18) Lesart seltener Hashziehungen absichern
 - **PROZ:** [PROZ-02](ideenregister/REGISTER.md#proz-02) QS-Praxis (Golden-/Replaytests, Regressionen, Livetests)
 
@@ -758,6 +758,7 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-486](ideenregister/REGISTER.md#ent-486) | Handel 291 einschließlich Spielbühne auf der regulären Entwicklungslinie A0 | festgelegt | Nutzer (Übernahmeauftrag nach positivem GPT-Review) | gilt |
 | [ENT-487](ideenregister/REGISTER.md#ent-487) | Heldenatelier beibehalten und Ausrüstungswechsel als gemeinsame Vorschau abschließen | festgelegt | Nutzer (abschließendes Feedback zum Heldenatelier) | gilt |
 | [ENT-488](ideenregister/REGISTER.md#ent-488) | Freigabe und Produktübernahme des vierstufigen Gesamtatlas auf A0 | festgelegt | Nutzer (nach GPT-Review und persönlicher Sichtung) | gilt |
+| [ENT-489](ideenregister/REGISTER.md#ent-489) | Heldenatelier mit gemeinsamer Ausrüstungsvorschau auf A0 übernehmen | festgelegt | Nutzer (nach GPT-Review und persönlicher Sichtung) | gilt |
 
 ## Historische Quellen
 

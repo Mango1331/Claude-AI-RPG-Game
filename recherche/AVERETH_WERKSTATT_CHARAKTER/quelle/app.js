@@ -3,6 +3,7 @@ import {deriveCharacter,rawPower,rawPowerText} from 'engine/derived.js';
 import {effectValue} from 'engine/skills.js';
 import {effectiveStats} from 'engine/passives.js';
 import {icon,art} from './zeichen.js';
+import {zodiac,scales} from './sternbild.js';
 import {animate,pause,stop} from './vorschau.js';
 
 const $=q=>document.querySelector(q);
@@ -45,7 +46,7 @@ const quality=x=>x?.quality?qual[x.quality]||x.quality:'ohne Angabe';
 const grade=x=>[x?.rank?'Rang '+x.rank:null,x?.quality?quality(x):null].filter(Boolean).join(' · ');
 const part=(x,n=46)=>art(thing(x,state.avatar),n);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let design=0,tab=0,state,paused=reduce,duo=false,draft='',slot='',sort='',category='',rank='',qualityPick='',query='',
+let design=0,tab=0,state,paused=reduce,draft='',slot='',sort='',category='',rank='',qualityPick='',query='',
     bagView='',source='',skillKind='',skillSearch='',known,pin,preview,plan={},pick,asWorn=false;
 function resetBag(){
     category=rank=qualityPick=query=slot=source='';
@@ -58,10 +59,10 @@ function load(id){
     asWorn=false;
 }
 const spent=()=>Object.values(plan).reduce((a,b)=>a+b,0);
-function trial(){
+function trial(picks=plan){
     const h=state.thin;
     const test=structuredClone(h);
-    for(const [k,v] of Object.entries(plan))test.stats[k]+=v;
+    for(const [k,v] of Object.entries(picks))test.stats[k]+=v;
     return {now:deriveCharacter(test,content),attrs:effectiveStats(test,content)};
 }
 function bar(){
@@ -114,12 +115,9 @@ function stage(){
         preview?action('wear',icon('swap',16)+' Anprobe · Original zeigen','playback glow'):
         tab===2&&pick?.on?action('wear','Anprobe zeigen','playback'):''}</div>
     </div>
-    ${design===1&&spell?bookIndex():pools()}
+    ${design===1&&spell?library():pools()}
     ${design===1?`<div class="note">${sig('Randnotiz')}${marginNote()}</div>`:''}
-    ${design===2?`<div class="belt">${state.skills.map((s,i)=>action('skill:'+i,badge(s,39),'',hint(s.name)+' '+pressed(known===s&&tab===1))).join('')}</div>`:''}</aside>`;
-}
-function bookIndex(){
-    return `<div class="runes">${state.skills.map((s,i)=>action('skill:'+i,badge(s,42),'',hint(s.name)+' '+pressed(s===known))).join('')}</div>`;
+    ${design===2?`<div class="belt">${state.skills.map((s,i)=>action('skill:'+i,badge(s,39)+(i<9?'<small>'+(i+1)+'</small>':''),'',hint(s.name)+' '+pressed(known===s&&tab===1))).join('')}</div>`:''}</aside>`;
 }
 function marginNote(){
     if(tab===1)return known.was?'Aus '+known.was+' ging diese Kunst hervor.':known.origin==='stone'?'Aus einem Fähigkeitsstein erlernt.':known.example?'Studie einer möglichen Technik.':'Im Buch der erlernten Künste.';
@@ -174,7 +172,7 @@ function character(){
     return `<div class="growth">${heading('Eigenschaften',pc.freePoints?`<span class="pill">${icon('xp',14)} ${left} / ${pc.freePoints} frei</span>`:'')}
         <div class="attrs">${rows}</div>
         ${pc.freePoints?`<div class="row assign">${action('clearPoints',icon('reset',15)+' Zurück','link',disable(!spent()))}<small>${spent()?'Entwurf · keine Auffüllung':'Mit + einen Punkt erproben'}</small>${action('assign','Entwurf prüfen '+icon('arrow',15),'gold',disable(!spent()))}</div>`:''}</div>
-        <div class="battle">${heading('Kampfwerte',action('value:matk','Herkunft '+icon('help',15),'link'))}
+        <div class="battle">${heading('Kampfwerte',action('zodiac',icon('star',15)+' Sternbild','link')+action('value:matk','Herkunft '+icon('help',15),'link'))}
         ${valuesGrid(now)}
         ${spent()?influence(now,attrs):''}</div>
         <div class="talents">${heading('Prägungen',`<small>Passiv ${tags.length} / ${state.slots}</small>`)}
@@ -212,17 +210,22 @@ function skillDetail(s,full=false){
           <p>${state.training.includes(s.id)?'Im Spiel als Trainingsziel verfügbar. ':''}PP hängen vom qualifizierenden Einsatz ab. P5 allein verspricht keine Evolution.</p>`:''}
         </section>`;
 }
-function skills(){
+function library(){
     const available=state.skills.filter(s=>(!skillKind||group(s)===skillKind||skillKind==='Organisch'&&s.dynamic)&&
         [s.name,origin(s),...s.tags,...s.aspects||[]].join(' ').toLowerCase().includes(skillSearch.toLowerCase()));
     const menu=available.map(s=>action('skill:'+state.skills.indexOf(s),`${badge(s,42)}<span>${escape(s.name)}<small>${price(s)} · P${s.prof}${s.example?' · Test':''}</small></span>`,
         'skillItem',pressed(s===known))).join('');
-    return `<div class="library">${heading('Künste',`<small>${available.length} / ${state.skills.length} aktiv</small>`)}
+    return `<div class="library">${heading('Künste',action('zodiac',icon('star',15)+' Sternbild','outline'))}
     <div class="filters">${search('skill',skillSearch,'Name oder Aspekt')}
     ${select('kind',{'':'Alle Künste',Angriff:'Angriff',Schutz:'Schutz',Bewegung:'Bewegung',Organisch:'Organisch'},skillKind,'Art der Fähigkeit')}</div>
     <div class="techs scroll" data-scroll="techs">${menu||empty('skillReset')}</div></div>
-    <div class="examine">${skillDetail(known,design===1&&!pin)}
-    <div class="row actions">${action('trace','Wirkung & Verlauf '+icon('arrow',15),'link')}
+    `;
+}
+function skills(){
+    return `${design!==1?library():''}<div class="examine">
+    ${design===1?heading('Studienblatt',action('pin',icon('swap')+(pin?'Lösen':'Vergleichen'),'outline',pressed(!!pin))):''}
+    ${skillDetail(known,design===1&&!pin)}
+    <div class="row actions skillActions">${action('trace','Wirkung & Verlauf '+icon('arrow',15),'link')}
       ${action('pin',icon('swap')+(pin?'Lösen':'Vergleichen'),'outline',pressed(!!pin))}</div>
     ${pin?(pin===known?'<p class="guide">Zweite Kunst aus der Liste wählen.</p>':`<div class="versus">${sig('Gemerkte Kunst')}${skillDetail(pin)}</div>`):''}
     </div>`;
@@ -260,7 +263,7 @@ function inspectItem(){
         <p class="swapline">${tagline?tagline+'　·　':''}${worn?'Ablegeprobe':other?'Ersetzt '+escape(other.name):'Freier Platz'}</p>
         <div class="deltas">${['atk','matk','def','mdef'].map(k=>`<div class="${before[k]!==after[k]?'different':''}"><small>${vals[k]}</small>
             <b>${before[k]} → ${after[k]}</b>${delta(before[k],after[k])}</div>`).join('')}</div>
-        <div class="row actions">${action('wear',icon('swap',16)+(asWorn?'Anprobe':'Original'),'outline',pressed(!asWorn))}
+        <div class="row actions">${action('wear',icon('swap',16)+(asWorn?(worn?'Ohne zeigen':'Anprobe'):'Original'),'outline',pressed(!asWorn))}
         ${action('check',worn?'Ablegen prüfen':'Wechsel prüfen','gold')}</div>
         </div>`;
 }
@@ -277,7 +280,7 @@ function bag(){
           ${action('layout:list',icon('list'),'mini',hint('Liste')+' '+pressed(mode==='list'))}</div>`)}
         <div class="filters">${search('bag',query,'Gepäck durchsuchen')}
         ${select('category',{'':'Alle Arten',...labels},category,'Art')}
-        ${select('sort',{'':'Fundfolge',new:'Zug ↓',name:'Name A–Z',quality:'Qualität ↓',count:'Menge ↓',matk:'MATK danach ↓',atk:'ATK danach ↓'},sort,'Sortierung')}</div>
+        ${select('sort',{'':'Bestand',new:'Zug ↓',name:'Name A–Z',quality:'Qualität ↓',count:'Menge ↓',matk:'MATK danach ↓',atk:'ATK danach ↓'},sort,'Sortierung')}</div>
         <div class="filters minor">
           ${select('rank',{'':'Rang',F:'F',E:'E'},rank,'Rang')}
           ${select('quality',{'':'Qualität',...qual},qualityPick,'Qualität')}
@@ -387,6 +390,13 @@ function check(){
       <p>Diese Probe endet vor dem Senden. Ein Klick auf eine Kunst öffnet wieder den getragenen Zustand.</p>
       ${action('close','Zurück zur Auswahl','gold')}`,pick.on?'Ausrüsten prüfen':'Ablegen prüfen');
 }
+function showSky(axis){
+    const req=axis||scales(known)[0];
+    const branch=state.attributes.find(a=>a.key===req&&state.skills.some(s=>scales(s).includes(a.key)))||
+        state.attributes.find(a=>state.skills.some(s=>scales(s).includes(a.key)));
+    const plus=state.pc.freePoints?trial({[branch.key]:1}):null;
+    modal('Sternbild der Künste',zodiac({state,axis:branch.key,action,hint,badge,pressed,escape,de,power,plus}),'Im eigenen Stil · '+state.label);
+}
 function booksHelp(){
     modal('Drei Blicke auf Alaric',`<p>Wechsle oben den Entwurf. Spielstand, freie Eingabe, Auswahl und Punkteentwurf bleiben beim Blättern bestehen. Ein neuer Stand setzt die Probe zurück.</p>
     <p><b>Sternensaal</b> · Am Körper auf die Rüstung klicken. Ein anderes Stück anprobieren und beide Silhouetten vergleichen.</p>
@@ -403,10 +413,13 @@ function click(e){
     const button=e.target.closest('button[data-a]');
     if(!button)return;
     const [act,v]=button.dataset.a.split(':');
-    if(dialog.open)dialog.close();
+    const fromDialog=dialog.open;
+    if(fromDialog)dialog.close();
     let keep=true;
     switch(act){
         case 'close':return;
+        case 'zodiac':return showSky();
+        case 'axis':return showSky(v);
         case 'help':return booksHelp();
         case 'design':design=+v;bagView='';keep=false;break;
         case 'tab':tab=+v;keep=false;break;
@@ -432,7 +445,7 @@ function click(e){
         }
         case 'skill':{
             const from=tab;known=state.skills[+v];tab=1;
-            if(from!==1||design===2){skillKind=skillSearch='';keep=false}break;
+            if(from!==1||design===2||fromDialog){skillKind=skillSearch='';keep=false}break;
         }
         case 'skillReset':skillKind=skillSearch='';break;
         case 'trace':return modal('Kunst im Detail',skillDetail(known,true),'Erlernte Technik');
@@ -477,4 +490,9 @@ $lab.addEventListener('input',e=>{
 });
 window.addEventListener('pagehide',stop);
 window.addEventListener('pageshow',e=>{if(e.persisted)draw()});
+document.addEventListener('keydown',e=>{
+    if(dialog.open||design!==2||e.altKey||e.ctrlKey||e.metaKey||e.repeat||
+        e.target.closest('input,select,textarea,[contenteditable]')||!/^[1-9]$/.test(e.key))return;
+    document.querySelectorAll('.belt button')[Number(e.key)-1]?.click();
+});
 load('labor');draw();

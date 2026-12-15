@@ -518,3 +518,76 @@ dialog p{margin:14px 0}
     .slot,.journal .slots{gap:7px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.journal .stage .library{flex:0 0 224px;padding:10px 0 0}
+.journal .stage .library .heading{padding-bottom:3px}
+.journal .stage .library .heading h2{font-size:18px}
+.journal .stage .library .outline{padding:4px 10px;min-height:26px}
+.journal .stage .techs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.journal .stage .skillItem{font-size:15px;padding:5px}
+.journal .stage .skillItem .art{--size:34px!important}
+.journal .stage .skillItem small{font-size:11px}
+.journal.panel1 .stage .note,.journal .skillActions{display:none}
+.journal.panel1 .leaf{justify-content:flex-start}
+.journal.panel1 .vista{min-height:293px}
+.journal.panel1 .back{inset-block-start:30%}
+.journal.panel1 .actor{height:56%;bottom:8%}
+.journal.panel1 .orbit{bottom:8%}
+.journal.panel1 .playback{padding:5px 9px}
+.journal.panel1 .stageLabel{bottom:1%}
+.journal .skillDetail p{margin-block:10px}
+.journal.panel1 .cardTop{margin-top:5px}
+.journal .stage .note{font-size:15px}
+.belt button{position:relative}
+.belt button small{position:absolute;top:-2px;left:-2px;color:#ffdfa8;background:#07161ee6;border:1px solid #a48b5e7d;width:14px;font-size:10px}
+dialog:has(.starBody){width:min(907px,96%);background:linear-gradient(100deg,#020820ae,#07111af2 58%),var(--crystal-hall) center/cover}
+.starBody{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:22px}
+.starBody section{min-width:0}
+.starBody .row{margin-top:0;gap:4px}
+.skyMap{position:relative;isolation:isolate;color:#e6c087;aspect-ratio:1/1;width:100%;margin:auto}
+.skyMap>svg{width:100%;filter:drop-shadow(0 1px 5px #ffd48688)}
+.axis,.aster{position:absolute;transform:translate(-50%,-50%);left:50%;top:50%}
+.axis{background:radial-gradient(#194456,#051828);box-shadow:0 0 28px #79e7de75;display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1;width:22%;border:2px solid #e6ce9e;outline:1px dashed #a6e7ea;outline-offset:6px;border-radius:100%;font:bold 12px Inter;gap:6px;color:#f6dfa2}
+.aster{opacity:.55}
+.aster button{padding:0}
+.aster .art{--size:clamp(29px,5vw,47px)!important;border-radius:50%}
+.aster .art svg{width:75%;height:75%}
+.aster i{position:absolute;font:10px Inter;bottom:-4px;left:50%;transform:translateX(-50%);background:#05121a;border:1px solid #eac99488;color:#ffe9b7;padding:0 4px;border-radius:5px;pointer-events:none}
+.aster.bound,.aster:hover,.aster:focus-within{opacity:1}
+.aster.bound .art{outline:2px solid #f6da94;box-shadow:0 0 17px #e8df9970}
+.starList{display:grid;gap:3px}
+.starList .impact{font-size:13px;border-radius:5px;padding:6px 12px}
+.finePrint{font-size:12px}
+@media(min-width:736px) and (max-width:950px){
+    .journal .stage .techs{grid-template-columns:1fr}
+    .journal .stage .filters select{max-width:42%;font-size:11px}
+    .journal .stage .find input{font-size:11px}
+    .journal.panel1 .actor{left:10%;width:68%}
+    .journal.panel1 .aim .actor{left:2%;width:57%}
+}
+@media(max-width:735px){
+    .starBody{grid-template-columns:1fr;gap:12px}
+    .skyMap{width:min(340px,100%)}
+    .aster .art{--size:36px!important}
+    .axis{font-size:10px}
+    .axis svg{width:22px;height:22px}
+    .starBody .outline{font-size:11px;padding:7px}
+    .journal.panel1 .actor,.journal.panel1 .aim .actor{height:63%;bottom:14%}
+    .journal.panel1 .back{inset-block-start:14%}
+    .journal.panel1 .vista{min-height:0;height:225px}
+    .journal.panel1 .stage .library{flex:0 0 230px}
+    .journal .stage .skillItem{font:12px Inter}
+    .journal .stage .skillItem small{font-size:10px}
+    .field .vista{overflow:hidden}
+    .actor,.journal .actor,.field .actor{left:48%}
+    .demo .actor,.journal .demo .actor,.field .demo .actor{left:30%}
+    .aim .actor,.journal .aim .actor,.field .aim .actor{left:10%}
+    .heading .link{font-size:11px;gap:2px}
+    .heading .link svg{width:14px}
+}
+@media(max-width:385px){
+    .heading .link svg{display:none}
+    .heading .link{font-size:10px}
+    .heading h2,.field h2{font-size:16px}
+    .axis{font-size:9px}
+    .aster .art{--size:30px!important}
+}

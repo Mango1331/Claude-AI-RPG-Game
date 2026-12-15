@@ -65,7 +65,10 @@ async function settled(d,tape) {
         if (tape.fault) throw tape.fault;
         const p=await d.probe();
         if (d.persistenceBlocked || d.saveFailures?.length) throw Error('save uncertain');
-        if (p.busy || p.extraction==='pending' || d.pendingSaves.size || tape.pending || p.engineBlocked) {
+        // Generation and persistence can finish in the middle of an animated
+        // combat beat. Only the completed receipt is a stable player view.
+        const playing=await d.page.locator('#avs-motion .ac-results:not(.ac-done) .ac-cinema').count();
+        if (playing || p.busy || p.extraction==='pending' || d.pendingSaves.size || tape.pending || p.engineBlocked) {
             since=0;
             continue;
         }

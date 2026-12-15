@@ -1,0 +1,61 @@
+Wir kommen mit dem Atlas näher. Vielleicht weniger den selben Stil wie die Bühnen hintergründe sondern mehr Videospiel stil da es bei ner map ja nicht so um atmosp´häre geht vor allem in der Zukunft wenn wir die Welt erweitern und tatsächlich ne map vorgeben für den ganzen kontinent avereth soll man das ja auch alles abgrenzen und erkennen können. beim hovern im Atlas auf die Icons zum klicken wird der Hintergrund noch ein graues Rechteck gemacht was unschön ist.
+
+Geschlecht des Clerks ist richtig mit bild keine Ahnung ob das zufall war oder so nun geändert ist. 
+
+Bei Animationen Einmal verstehe ich nicht bei Figuren was "Schattenrisse" uns bringen soll das ist einfach der Character im schatten? SOll es die Charaktere bei nacht dann sein? dann vllt aber außerhalb davon sehe ich keinen nutzen
+
+Spievolle Animation bei Registrierung ist cool mit popup vielleicht ohne das es nach kurzer zeit einfach weggeht sondern eher auf klick com user reagieren mit wegmachen mit nem X oder "verstanden"
+
+Auftrag angenommen Animation das gleiche mit dem das es direkt von selber weggeht nach 2 Sekunden statt auf user Interaktion zu warten. und die Animation von auftrag angenommen ist besser für kleine dinge also auch die Registrierung oder abgeschlossener handel usw. für solche dinge den autrag angenommen popup während der Registrierung abgeschlossen popup ist ein bisschen mehr und spielreicher den dann bei sowas wie speziellen Loot oder Levelaufstieg usw.
+
+die Quest karte oben rechts hat nun den zum Ziel button wurde also nach letztem Feedback übernommen.
+
+DIe gildenregistrierung und annahme der quest lief nun auch schnell ohne Narrator sollte man schauen ob die trotzem beim clerk im Gedächtnis richtig gespeichert wurden als gemeinsame Interaktion mit alaric
+
+Bei reisen könnten wir uns noch zwischenanimationen oder ladebildschirme wo ein minialaric lanläuft überlegen so kleine Spielereien die die Wartezeit auf den weltstatus weniger lang erscheinen lassen (WICHTIG ist größter leerlauf im Moment)
+
+okay zum Kampf der schnell vorbeigeht: Zielauswahl -> Kampf beginnt macht eine Transition die wenig natürlich aussieht. die smoother machen oder andere Charakterbilder nutzen die schöner sind und direkt die Bewegungen/Animationen machen. die flame lance Animation selber war gut fürs erste bei Animation 1x und Animiert. Der Sieg popup mit Loot wieder nicht von selbst weggehen lassen die siegespose ist auch okay bis gut. Haupt Kritik ist die Transition von normalen Bildern zu den Charakteren die die Animationen machen. und Szenenwechsel von zielauswahl zu aktion senden die auf der Bühne die Charaktere nochmal teleportiert. 
+
+levelup Animation mit Verteilung finde ich gut. 
+
+gibt es die Möglichkeit das Bühnenbild mit dem Narrator text zu wechseln? oder muss das auf weltabgleich warten wegen kontrolle? da ist es wieder einfach zwischenreise Animationen würden das so viel besser machen.
+
+Goblin Scouts werden beim wechsel zur Kampfszene Menschliche Scouts mit Bögen
+
+Arcane wave wirkt wie ein spell der 3 einzelne teile schießt als wie eine Welle. die Animationen könnten tatsächlich ein wenig langsamer sein vor allem spells. die scouts laufen natürlich nun in den nakampf weikls goblins sind aber haben bögen ist funny und natürlich falsch. der Szenenwechsel von Normal -> Kampf ändert die Charaktere und wo sie stehen und wie sie aussehen dann von Kampf -> aktion ausführen Macht einen minisprung zurück zu normal und dann wieder zu Kampf und startet die Animationen das ist nicht so schön
+
+Animationseinstellungen auf Reduziert sind wieder quasie gar nichts mit den alten Bildern und ist langweilig und zu schnell. also Bewegung ist fast schon das mindeste was man braucht. Bewegung mit Spektakel ist quasie die selbe arcane wave Animation nur einmal in größer und mit den normalen Bildern statt den gelenke laufenden Bildern. 
+
+Manche meiner hintergrundbilder sind reingezoomed und pixelated. ich will da ein neuen Pack haben für fast alle. 
+
+Bei Kämpfen die doppelte Möglichkeit der Auswahl von attakc eund Ziel macht die Bühne kleiner. die alte kann man entfernen
+
+Bewegung animiert ist auf jedenfall ein Muss und Tempo 1x ist sogar schon schnell also sind die schnelleren nicht brauchbar vllt 1x als neues 2x werten und dann ein neues 1x hinzufügen
+
+Klar - Spektakel - Gelenke haben quasie alle die selben spell Animationen nur minimale grlßenunterschiede? Im aktuellen fall hat mit Spektakel zusammen mit Bewegung animiert am besten gefallen. aber Gelenke animiert hat das größte potential wenn wir da weiter schrauben. die SPell müssen aber einzeln nochmal besser und cooler werden. und die Transition von Szene zu gelenk kampf ist schwach deswegen liegt spektakel im Moment vorne 
+
+Das weitergehen im Dungeon mit dem Bühnen knopf sollte das untere ersetzen dann kann man da wege und ziele auch wegmachen muss aber den schleichen Checkbox ergänzen im Bühnenbild
+
+Der Chief hat auch kein eigenes Bild. feste bekannte dungeon bosse sollten alle was eigenes haben.
+
+Spells und gelenke haben das größte potential für besser Animationen und längere zum zeitüberbrücken und vllt sogar noch soundeffects. die könnte man noch machen auf jeden fall
+
+besondere beute popup ist auch gut.
+
+Beim Atlas wenn man vom inneren des Dungeons direkt zur Gilde will ist ein wenig viel geklicke. vllt noch eine auflistung der Orte mit unterorten am rand wo man direkt klicken kann und dann im Atlas dort hingebracht wird wie eine art Legende.
+
+Beim Statpunkte verteilen ist der Verteilung prüfen button fast unnötig weil man kann mit dem + und - gar nicht falsch auswählen. höchstens Punkte übrig lassen. also reicht wahrscheinlich ein buttonder es direkt verteilt.
+
+Atlas könnte auch direkt erweitert sein in der Stadt um orte die jede Stadt hat. also marktdistrict mit einem laden der alles and Tier und monsterloot nimmt. schmiede für waffen Alchemist für Potions usw. dann muss man das nicht über Freitext machen. das kommt dann mit der großen Erweiterung die die Karte mehr vordefiniert eh dazu nehme ich an
+
+Die questkarte zeigt ohne aktive aufträge einfach an was aushängt das ist ausserhalb der Gilde unnötig und sollte weg, da wir den aufträge menü knopf oben in der leiste haben.
+
+beim handeln wieder das selbe einfach zwischenanimationen oder dinge für weltabgleich usw.
+
+Handel Buttons sind gut. der erhalten popup mit dem Gold was man bekommt auch.
+
+Handel selbst hat sonst keine Animationen könnte man vllt auch noch mehr machen. und auch wieder soundseffect für wenn man Gold bekommt verliert usw.
+
+Beim Reload merkt es sich nur nicht Bühne als Darstellung wenn man auf den Chat wieder klickt.
+
+Atlas das Gemälde ist die beste variante aber statt Gemälde halt wirklich wie eine 2D Videospielkarte stattdessen

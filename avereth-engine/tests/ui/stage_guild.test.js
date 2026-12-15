@@ -377,6 +377,14 @@ test('Stage counter · fittings, filters, quantity, speech, stale stamp and real
             await page.locator('.ct-tools input').fill('superior');
             const checkout = page.locator('.ct-foot .g-primary');
             assert.match(await checkout.innerText(),/160 Gold/);
+            await page.locator('.ct-nav button').first().click();
+            assert.match(await checkout.innerText(),/160 Gold/,'active tab keeps cart');
+            await page.locator('.ct-tally').click();
+            assert.equal(await page.locator('.ct-card').count(),2);
+            assert.equal(await page.locator('.ct-tools input').isVisible(),false);
+            assert.match(await page.locator('.ct-card b').first().innerText(),/× .* = .* G/);
+            await page.locator('.ct-tally').click();
+            assert.equal(await page.locator('.ct-tools input').inputValue(),'superior');
             await checkout.click({clickCount:2});
             const combined = (await calls()).filter(([k])=>k==='submit');
             assert.equal(combined.length,1);
@@ -397,6 +405,11 @@ test('Stage counter · fittings, filters, quantity, speech, stale stamp and real
             await page.locator('.ct-qty input').first().fill('121');
             assert.match(await page.locator('.ct-tip').innerText(),/zwischen 0 und 120/);
             assert.equal(await page.locator('.ct-foot .g-primary').isDisabled(),true);
+            await page.locator('.ct-qty input').nth(1).fill('1');
+            assert.equal(await checkout.isDisabled(),true,'invalid position blocks entire checkout');
+            await page.locator('.ct-tally').click();
+            assert.equal(await page.locator('.ct-qty input[aria-invalid=true]').count(),1);
+            await page.locator('.ct-tally').click();
             await page.locator('.ct-qty input').first().fill('120');
             await page.locator('.ct-qty input').nth(1).fill('5');
             const overflow=await page.locator('.ct-main,.ct-scroll,.ct-tools,.ct-nav,.ct-card,.ct-foot').evaluateAll(nodes=>

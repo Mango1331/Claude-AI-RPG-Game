@@ -408,3 +408,12 @@
     .ct-main .ct-goods:not(.ct-list) .ct-qty { padding:.5em; flex-wrap:wrap; justify-content:center; }
     .ct-main .ct-goods:not(.ct-list) .ct-qty button:last-child { flex-basis:100%; }
 }
+
+.ct-main .ct-tools input[hidden]{display:none}
+.ct-main button.ct-tally{padding:.35em .5em;background:none;color:#f0d7a2;max-width:100%;border:1px solid #aa956359;overflow-wrap:anywhere}
+.ct-main button.ct-tally[aria-pressed="true"]{color:#a8e3cc;border-color:#76b592}
+.ct-main .ct-qty input[aria-invalid="true"]{border-color:#ff8769;color:#ffaf95}
+.ct-main .ct-view b{white-space:normal;overflow-wrap:anywhere}
+@container guild (min-width:721px){
+    .ct-main .ct-tools{position:sticky;top:0;z-index:1;background:#0f191cf7;padding-block:.4em}
+}

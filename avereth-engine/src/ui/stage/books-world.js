@@ -23,7 +23,27 @@ function itemHeader(heading, kind) {
         <div>${heading}</div></div>`;
 }
 
-function packItem({ ui, model, s, c, pc, act, ask, action, title, note, select, button, render }, item) {
+// The value belongs to the displayed item only. Validate at the action
+// boundary, before opening a confirmation or involving the composer.
+function stack(ctx, units, verb, submit, style) {
+    const {act,button}=ctx;
+    if(!Number.isSafeInteger(units) || units<=1)return act(verb,()=>submit(),style);
+    const max=Math.min(units,9999);
+    const field=b=>b.closest('.bb-stack').querySelector('input');
+    const adjust=(label,step,description)=>button(label,b=>{
+        const input=field(b);
+        input.value=step?Math.min(max,Math.max(1,(input.valueAsNumber||0)+step)):max;
+    },{label:description});
+    return `<div class="bb-stack bb-row" role="group" aria-label="Stückzahl">
+        ${adjust('−',-1,'Ein Stück weniger')}
+        <input aria-label="Menge" type="number" inputmode="numeric" min="1" max="${max}" required step="1" value="1">
+        ${adjust('+',1,'Ein Stück mehr')}
+        ${adjust(max===units?'Alle':'Max.',0,'Maximale Menge · '+max)}
+        ${act(verb,b=>{const input=field(b);if(input.reportValidity())submit(input.valueAsNumber);},style)}
+    </div>`;
+}
+function packItem(ctx, item) {
+    const { ui, model, s, c, pc, act, ask, action, title, note, select, button, render } = ctx;
     const bag = model.inventory;
     const o = model.objects.get(item.id);
     const fx = restoreOf(c, o);
@@ -35,8 +55,8 @@ function packItem({ ui, model, s, c, pc, act, ask, action, title, note, select, 
     const receiver = recipient.current;
     const give = () => ask(`${ui.qty} × ${item.name} an ${receiver().label} geben? Ohne Begleittext wird die Übergabe sofort gesendet.`,
         'Jetzt übergeben', () => action('give', item.id, receiver().id, item.units > 1 ? ui.qty : null));
-    const drop = () => ask(item.name + ' fallen lassen?' + (item.quest ? ' Dieses Stück gehört zu einem Auftrag.' : ''),
-        'Fallen lassen', () => action('drop', item.id));
+    const drop = n => ask((n ? n+' × ' : '') + item.name + ' fallen lassen?' + (item.quest ? ' Dieses Stück gehört zu einem Auftrag.' : ''),
+        'Fallen lassen', () => action('drop', item.id,n));
     const qty = (text, n, key) => button(text, () => { ui.qty = n; render(key); }, { key, disabled: n < 1 || n > item.units });
     const kind = fx ? 'restore' : item.quest ? 'quest' : item.use;
     return itemHeader(title(item.group + (item.quest ? ' · Auftrag' : ''), item.name + ' × ' + item.units), kind) +
@@ -45,7 +65,7 @@ function packItem({ ui, model, s, c, pc, act, ask, action, title, note, select, 
         (item.compare ? '<h4>Vergleich mit der Ausrüstung</h4>' + note(item.compare) : '') + note(item.hint) +
         `<div class="bb-row">${item.useAs ? act(item.useAs === 'turn' ? 'Als Zug vorbereiten' : 'Jetzt benutzen', () =>
             action(item.useAs === 'turn' ? 'useTurn' : 'useNow', item.id), 'bb-highlight', !!restore?.refused) : ''}
-        ${item.drop ? act('Fallen lassen …', drop, 'bb-warn') : ''}</div>` +
+        ${item.drop ? stack(ctx,item.units,'Fallen lassen …',drop,'bb-warn') : ''}</div>` +
         (item.give && bag.people.length ? '<h4>Übergeben</h4>' +
             recipient.html +
             `<div class="bb-row">${item.units > 1 ? qty('−', ui.qty - 1, 'fewer') + '<strong>' + ui.qty + '</strong>' +
@@ -60,9 +80,15 @@ export function itemActions(ctx) {
     }
     const bag = model.inventory;
     const heading = `<div class="bb-eyebrow">◈ ${esc(pc.coin)}</div>`;
+    const blocked={
+        trader:'Ein Händler ist hier. Kaufe die Ware oder frage im Chat danach.',
+        person:'Jemand ist hier. Beschreibe im Chat, was du aufheben möchtest.',
+        foes:'Gegner in der Nähe. Beschreibe die Aktion im Chat.',
+        kept:'Dieses Stück lässt sich hier nicht direkt aufnehmen.',
+    };
     return browse(model.present.ground, x => x.name, x => x.sale ? 'Verkaufsware' : '× ' + x.qty,
-        x => title('Vor Ort', x.name) + note(x.why || (x.sale ? 'Verkaufsware' : !bag.calm ? 'Aufnehmen ist nach dem Kampf möglich.' : '')) +
-            (x.take ? act('Aufnehmen', () => action('take', x.id), 'bb-highlight') : ''),
+        x => title('Vor Ort', x.name) + note(blocked[x.why] || (x.sale ? 'Verkaufsware' : !bag.calm ? 'Aufnehmen ist nach dem Kampf möglich.' : '')) +
+            (x.take ? stack(ctx,x.qty,'Aufnehmen',n=>action('take',x.id,n),'bb-highlight') : ''),
         { heading: heading + button('Umgebung ansehen', () => api.hub('present')), empty: 'Nichts zum Aufnehmen in Sicht.' });
 }
 

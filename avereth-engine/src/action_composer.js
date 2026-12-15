@@ -276,6 +276,15 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         if(!check.ok){tell(check.reason);return false;}
         return sendSystem(text);
     }
+    // The preview and native command must describe the same stack split.
+    function moveStack(type,id,qty){
+        if(qty==null)return systemAction('#'+type+' '+id,{type,object:id});
+        if(!Number.isSafeInteger(qty) || qty<1 || qty>9999){
+            tell('Bitte eine ganze Stückzahl zwischen 1 und 9999 wählen.');
+            return false;
+        }
+        return systemAction('#'+type+' '+id+' '+qty,{type,object:id,qty});
+    }
     const itemName=id=>tradeObject(state(),content(),id)?.name || id;
     const isPassiveOffer=id=>(state()?.decisions||[]).some(x=>x.id===id && x.kind==='passive');
     const offerName=id=>{const s=state(),d=(s?.decisions||[]).find(x=>x.id===id);if(d)return d.skill?.name || d.passive?.name || d.what || id;
@@ -305,8 +314,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             useTurn:id=>proposeTyped({kind:'use',object:id},`Benutzen: ${itemName(id)}`),
             unequip:slot=>{const r=state()?.entities?.pc?.sheet?.equipment?.[slot];const ref=typeof r==='string'?r:r?.object || r?.id;
                 if(!ref){tell('Das ist nicht ausgerüstet.');return;}return systemAction('#unequip '+slot,{type:'unequip',object:'item.'+ref});},
-            take:id=>systemAction('#take '+id,{type:'take',object:id}),
-            drop:id=>systemAction('#drop '+id,{type:'drop',object:id}),
+            take:(id,qty)=>moveStack('take',id,qty),
+            drop:(id,qty)=>moveStack('drop',id,qty),
             give:(id,to,qty)=>proposeTyped({kind:'give',object:id,to,...(qty?{qty}:{})},`Geben: ${itemName(id)}${qty?` ×${qty}`:''} an ${to && state()?.entities?.[to] ? sceneHandle(state(),content(),to) : to}`,{immediate:true}),
             // User29 P16 (E5): an offered Passive is answered by the System command itself (the same path as typing it); a
             // Skill or the class choice stays a typed turn

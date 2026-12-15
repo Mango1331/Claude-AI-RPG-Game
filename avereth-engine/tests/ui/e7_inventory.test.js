@@ -279,3 +279,21 @@ test('E7 (review of .275): the amount of a give row: 1 to the stack as that quan
     for (const [raw, qty] of [['1', 1], ['2', 2], ['3', 3]]) assert.deepEqual(giveAmount(raw, '3'), { ok: true, qty }, raw);
     for (const raw of ['', ' ', '0', '4', '-1', '1.5', 'x']) assert.deepEqual(giveAmount(raw, '3'), { ok: false, reason: 'Menge zwischen 1 und 3 wählen.' }, `'${raw}'`);
 });
+
+test('Bühne · Teilstapel aus dem Inventar und vom Boden bleiben nach Reload mengengetreu', async () => {
+    const chat=withPotions(),id='obj.test.healing_potion';
+    const items=()=>Object.values(foldChat(JSON.parse(JSON.stringify(chat))).state.objects)
+        .filter(o=>o.name==='healing potion' && (o.holder?.loc || o.holder?.entity==='pc'));
+    const count=()=>items().reduce((n,o)=>n+o.qty,0);
+    const total=count();
+    await system(chat,'#drop '+id+' 2');
+    const onGround=items().find(o=>o.holder.loc && o.laid_by_pc);
+    assert.equal(onGround.qty,2);
+    await system(chat,'#take '+onGround.id+' 1');
+    assert.equal(items().find(o=>o.id===onGround.id).qty,1);
+    assert.equal(count(),total);
+    const piece=items().find(o=>o.holder.entity==='pc' && o.qty===1);
+    await system(chat,'#drop '+piece.id+' 2');
+    assert.deepEqual(handlerEvents(chat),[]);
+    assert.equal(count(),total);
+});

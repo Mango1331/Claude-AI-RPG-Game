@@ -52,3 +52,25 @@ Die aktuell widersprüchliche Rangzeile, die Trennung von Atlas und Reisen sowie
 - [B](../AVERETH_FACHPLAN_B_WELT_UND_PULSE.md) für das gemeinsame Fenster, [E](../AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md) für Dichte und Expeditionskosten, [F](../AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md) für Abruf und Leistungsgrenzen, [G](../AVERETH_FACHPLAN_G_SPIELVIELFALT_UND_WELTANKER.md) und [I](../AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md) für wiederverwendbare Weltanker. Die [älteren Dungeonprofile](../AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR/07_DUNGEONS_I-P7.md) für Howling Cleft und Scarp Hold sind Kandidaten für spätere Übernahme. Ihre Einträge im Atlas allein aktivieren diese Entwürfe nicht.
 
 **Grenzen.** Neue Versuche messen Engine-Ergebnisse, Kontexttext und Darstellungsdaten. Kein Test tatsächlicher Modellbefolgung, kein neuer ST-Spieldurchlauf und keine Spielerbewertung des Spaßes. Die beobachteten Unterschiede liefern überprüfbare Gründe für den nächsten Test.
+
+
+## GPT-Gegenreview und Nutzerentscheidungen · 15.12.2026
+
+Review des Forschungsstands `b4c53226` auf Basis der fünf Berichte. Technische Forschungsrichtung positiv bewertet; Simulationen und Browserprüfstand nicht unabhängig wiederholt. Die nachfolgenden drei Designentscheidungen wurden vom Nutzer ausdrücklich übernommen. Die übrigen GPT-Empfehlungen sind vor Umsetzung fachlich gegenzuprüfen.
+
+| Entscheidung | Beschluss |
+|---|---|
+| E1 – Gefahr sichtbar | B: Bekannte grobe Gefahrenstufe zusätzlich im Atlas anzeigen, aus belegtem Wissen; keine omnisciente Autorenansicht, keine Offenlegung unbekannter seltener Arten. Spuren und Aussagen bleiben wichtig. |
+| E2 – Häufigkeit | A: Zunächst Begegnungszusammensetzung regional unterscheiden, bestehende PULSE-Häufigkeit nicht bewusst erhöhen. Den impliziten Gewichtssprung durch neu angelegte Populationen gesondert absichern. B später nur nach Entscheidung. |
+| E3 – Gruppengröße | B: Art, Lebensraum und Situation bestimmen die Gruppe; größere gewöhnliche Rudel oder Lager sind zulässig, nicht nur seltene Sonderbegegnungen. Keine pauschale Erhöhung, feste Gegnerobergrenze oder PC-Level-Skalierung. Gefahr möglichst vor Bindung an den Kampf erkennbar. |
+
+### GPT-Feedback für die Umsetzung
+
+- Gemeinsamer kompakter Ortsindex und dynamischer Kontext sind die bevorzugte Richtung. Nach einem technisch erfolgreichen Pilot die gesamte vorbereitete Geografie anbinden, nicht dauerhaft bei vier Pilotgebieten bleiben. Feste Identitäten, Elternbezüge und Spielerwissen schützen; organische lokale Orte erhalten. Kein automatischer Shop, NPC, Dungeon oder Reisevorgang aus einem Kartensymbol.
+- Kreative redaktionelle Ausarbeitung für alle 98 Landschaften mit sinnvollen lokalen Abweichungen der 392 Teilgebiete. Gewöhnliche Tiere, regionale Monster, Gruppen, Einzelgänger, seltene Individuen und verschiedene Gefahrenursachen. Vorhandene Arten/Körperprofile prüfen; keine erfundenen mechanischen Fähigkeiten. Keine vollständige Ökosimulation oder Massenanlage aktiver Populationen.
+- Dungeonvielfalt vertiefen: gemischte Rollen und Gruppen, unterschiedliche Dungeontypen und Besetzungen, weitere tatsächlich ausgearbeitete Dungeonziele, F/E und Perspektiven höherer Ränge. Die 33 Kartenanker sind keine 33 aktiven Instanzen. Bestehende Reset-, Fremdclear-, Credit- und Belohnungsregeln schützen. Die Laborwerte sind keine allgemeine Balancefreigabe. XP, Beute und Wirtschaft gegenprüfen.
+- Lange Regiefolgen (acht Gegner im Beispiel 58,4 s bei 1x) als konkreten Komfortbefund an den parallelen Feinschliff weitergeben; gleichartige Animationen ggf. bündeln, mechanische Reihenfolge und vollständiges Protokoll erhalten. Keine konkurrierende UI-Implementierung.
+- Gildenrang aus gemeinsamer aktueller Autorität lesen (Proven statt veraltetem Novice); historische Aussagen erhalten. Kurze situationsabhängige Rückschau auf bestätigte lokale Ausrüstungswechsel prüfen. Ossen-Fäden historisch kennzeichnen, keine zweite Gedächtnisquelle aus Chronik oder Sternen. Keine allgemeine Gedächtnisarchitektur.
+- Lorebook #1, #2, #29, #47–49 sowie weitere tatsächlich betroffene Einträge, V4-Vertrag, Charakterkarte, dynamischen Kontext, Planner/Extractor und Design-Kanon konsistent an die feste Weltgrundlage anpassen. Geografie auf festen Ebenen respektieren, lokale Kreativität erhalten. Preset/Temperatur/Stil grundsätzlich beibehalten; redundante und überholte Regeln gezielt entfernen. Importdateien synchronisieren, keine doppelte Lore, keine unnötigen zusätzlichen Modellaufrufe.
+- Kreative Inhaltsvertiefung und anschließende gestufte Implementierung sind vom Nutzer beauftragt. Piloten sind technische Zwischenabnahmen, kein dauerhaftes Inhaltslimit. Wesentliche neue Balance- oder Grundsatzentscheidungen gesondert vorlegen. Laufende Questforschung und Feinschliff schützen. Natürliche Modellbefolgung und persönlicher Usertest bleiben offen.
+

@@ -16364,8 +16364,8 @@
     "hinweis": "ENT-478 bestimmt die Ebenen, ENT-479 die Geografie. ENT-480 bestätigt beide Kontinentansichten. Der spätere Ansichtswechsel und die Ausstattung der Städte sind noch nicht im Produkt umgesetzt. ENT-482 nimmt die sieben Kartenpaare der Ebene 2 an. ENT-483 ergänzt die Leitlinien für den Atlas und lokale Abenteuer."
    },
    "besitzstand": "",
-   "rest": "Angenommene Geografie später im Spiel abbilden. Für den Atlas Zoom im Blatt und ausblendbare Legende vorsehen. Stadt- und Gebietsblätter aus Phase 3B und 3C gemeinsam sichten. Umfang und tatsächliches Spielangebot gesondert klären.",
-   "beobachtung": "Der hierarchische Atlas der dritten Bühne zeigt bereits bekannte Orte. Häuser und Landformen darin sind Illustrationen. Die Forschung 3B vergleicht Vorbereitungstiefen in sieben Gebieten, eine Rückkehr nach Jahren, erworbene Fährten und eine freiwillige Textvorlage für bekannte Ziele. Kein Reiseauslöser und keine Übernahme ins Produkt. Die Studie 3C ergänzt den Kartentisch um 94 regional angepasste Grundrisse, feste Anlaufstellen für alle 107 Siedlungen und sieben Übersichten der Wildnis. Mehrere Dienste können eine Adresse teilen. Die genaue Ausgestaltung ist offen.",
+   "rest": "Gesamtatlas persönlich sichten. Technische Anbindung erst nach optischer und funktionaler Abnahme gesondert beauftragen. Umfang und tatsächliches Spielangebot gesondert klären.",
+   "beobachtung": "Der hierarchische Atlas der dritten Bühne zeigt bereits bekannte Orte. Häuser und Landformen darin sind Illustrationen. Die Forschung 3B vergleicht Vorbereitungstiefen in sieben Gebieten, eine Rückkehr nach Jahren, erworbene Fährten und eine freiwillige Textvorlage für bekannte Ziele. Kein Reiseauslöser und keine Übernahme ins Produkt. Die Studie 3C ergänzt den Kartentisch um 94 regional angepasste Grundrisse, feste Anlaufstellen für alle 107 Siedlungen und sieben Übersichten der Wildnis. Mehrere Dienste können eine Adresse teilen. Die genaue Ausgestaltung ist offen. Der eigenständige Kartentisch verbindet vier Ebenen und demonstriert die Standort- und Auftragsanzeige mit Beispielen.",
    "bedingung": "",
    "leitplanke": "Keine neuen Ziele oder Handelsangebote allein aus einer Kartenzeichnung ableiten.",
    "einwaende": [],
@@ -16384,7 +16384,8 @@
     "ENT-482",
     "ENT-483",
     "UI-I2",
-    "ENT-484"
+    "ENT-484",
+    "ENT-485"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -16433,6 +16434,10 @@
     [
      "Welterweiterung Phase 3C · Ortsbücher und Erkundungsübersichten",
      "recherche/AVERETH_WELTERWEITERUNG_PHASE_3C/README.md"
+    ],
+    [
+     "Vierstufiger Gesamtatlas · Prüfpfade und Beispielstände",
+     "recherche/AVERETH_ATLAS/README.md"
     ]
    ]
   },
@@ -30159,6 +30164,34 @@
     [
      "Welterweiterung Phase 3C · Ortsbücher und Erkundungsübersichten",
      "recherche/AVERETH_WELTERWEITERUNG_PHASE_3C/README.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-485",
+   "titel": "Atlas mit vier Ebenen, Mein Standort und bekannten Auftragszielen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag Atlas · Überarbeitung 3C und Abschluss der vier Kartenebenen)",
+   "gueltig": "gilt",
+   "grund": "Kontinent mit sieben auswählbaren Flächen, Landesblatt mit großen Landschaften und Siedlungen, Stadt oder einzelne Landschaft, bei Bedarf Viertel oder Teilgebiet. Wenige Dienste im Dorf dürfen direkt auf Ebene 3 erscheinen. Wiederverwendbare Vorlagen, keine Innenräume. Nur eine Ebene gleichzeitig. Eigener Standort auf den zugehörigen Ebenen und direkter Sprung zur tiefsten belegten Ortsansicht. Nur aktive angenommene Aufträge und tatsächlich bekannte Ziele markieren, Suchgebiete unscharf belassen. Nur bekannte oder vereinbarte Routen zeigen. Kein Reiseauslöser, keine Pflichtstopps, keine parallele Orts- oder Auftragsverwaltung. Gestaltungsziel, keine Abnahme der konkreten Zeichnungen oder Freigabe zur Produktintegration.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "15.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-33",
+    "ENT-478",
+    "ENT-480",
+    "ENT-482",
+    "ENT-483",
+    "ENT-484",
+    "ENT-409",
+    "ENT-410"
+   ],
+   "belege": [
+    [
+     "Vierstufiger Gesamtatlas · Prüfpfade und Beispielstände",
+     "recherche/AVERETH_ATLAS/README.md"
     ]
    ]
   }

@@ -1,8 +1,10 @@
 # Avereth · Städte und Wildnis
 
-**Phase 3C · Entwurf zur Sichtung auf dem Desktop**
+**[Aktueller Kartentisch mit vier Ebenen](../AVERETH_ATLAS/Kartentisch.html)** · [Anleitung und Prüfpfade](../AVERETH_ATLAS/README.md)
 
-[**Kartentisch herunterladen**](Kartentisch.html) · [Galerie der 107 Siedlungen](GALERIE.md) · [Entscheidungsvorlage](01_ENTWURF.md) · [Quellen, Bearbeitung und Prüfungen](02_WERKSTATT.md)
+## Phase 3C · Frühere Vergleichsfassung
+
+[Autorenarchiv 3C herunterladen](Kartentisch.html) · [Galerie der 107 Siedlungen](GALERIE.md) · [Entscheidungsvorlage](01_ENTWURF.md) · [Quellen, Bearbeitung und Prüfungen](02_WERKSTATT.md)
 
 Auf GitHub über „Download raw file“ speichern und die HTML-Datei lokal in einem aktuellen Browser öffnen. Die eine Datei funktioniert offline. Sie enthält **134 Zeichnungen** einschließlich der 33 bisherigen Blätter aus [Phase 3B](../AVERETH_WELTERWEITERUNG_PHASE_3B/README.md) und [Ashbridge](../AVERETH_WELTERWEITERUNG_PHASE_3/README.md). Sie ist ein Autorenarchiv und enthält auch verborgenes Wissen.
 

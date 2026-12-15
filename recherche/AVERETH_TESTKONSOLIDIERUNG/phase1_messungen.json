@@ -1,0 +1,381 @@
+{
+  "product": "c7958ede8960a07794b1c5d13a6504baf937d4d3",
+  "experiment": "af80a175e586ec7d0b2340460f07b7b1a2364833",
+  "node": "24.22.1",
+  "chromium": "156.0.8078.79",
+  "st": "1.19.1",
+  "profiles": [
+    {
+      "profile": "release",
+      "files": 586,
+      "version": "4.3.0-c.6.6.295",
+      "sha": "93f50336bc2596c6c59b1338b87ea89cf0a01189",
+      "dirty": false,
+      "ms": 640866,
+      "ok": true,
+      "phases": [
+        {
+          "phase": "batch",
+          "ms": 172578,
+          "status": "passed",
+          "cases": 2235,
+          "reference": "2d6d393d12e3844377451683731b16bfacabb828",
+          "summary": "baseline 2d6d393d12e3844377451683731b16bfacabb828 (4.3.0-c.6.6.292): 2235 cases compared, 0 differing, 0 of them accepted with their exact output, 0 by a protocol rule, 0 not accepted {}, 0 accepted but equal"
+        },
+        {
+          "phase": "modern",
+          "ms": 30777,
+          "status": "passed",
+          "cases": 298,
+          "reference": "2d6d393d12e3844377451683731b16bfacabb828",
+          "summary": "reference 2d6d393d12e3844377451683731b16bfacabb828 (4.3.0-c.6.6.292): 298 cases, 0 open {}, 0 accepted by a prompt rule, 256 accepted with their exact entry, 0 accepted but equal, known-error cases changed [], known-error cases accepted one by one [\"vale-242#24\",\"vale-242#34\"]"
+        },
+        {
+          "phase": "node",
+          "ms": 437503,
+          "status": "passed",
+          "counts": {
+            "tests": 5144,
+            "failed": 0,
+            "passed": 5144,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 5144,
+            "suites": 0
+          },
+          "problems": []
+        }
+      ]
+    },
+    {
+      "profile": "tools",
+      "files": 47,
+      "version": "4.3.0-c.6.6.295",
+      "sha": "93f50336bc2596c6c59b1338b87ea89cf0a01189",
+      "dirty": true,
+      "ms": 60191,
+      "ok": true,
+      "phases": [
+        {
+          "phase": "node",
+          "ms": 60190,
+          "status": "passed",
+          "counts": {
+            "tests": 280,
+            "failed": 0,
+            "passed": 280,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 280,
+            "suites": 0
+          },
+          "problems": []
+        }
+      ]
+    },
+    {
+      "profile": "legacy",
+      "files": 12,
+      "version": "4.3.0-c.6.6.295",
+      "sha": "93f50336bc2596c6c59b1338b87ea89cf0a01189",
+      "dirty": true,
+      "ms": 3089,
+      "ok": true,
+      "phases": [
+        {
+          "phase": "node",
+          "ms": 3087,
+          "status": "passed",
+          "counts": {
+            "tests": 99,
+            "failed": 0,
+            "passed": 99,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 99,
+            "suites": 0
+          },
+          "problems": []
+        }
+      ]
+    },
+    {
+      "profile": "quick",
+      "files": 20,
+      "version": "4.3.0-c.6.6.295",
+      "sha": "93f50336bc2596c6c59b1338b87ea89cf0a01189",
+      "dirty": true,
+      "ms": 19559,
+      "ok": true,
+      "phases": [
+        {
+          "phase": "node",
+          "ms": 19555,
+          "status": "passed",
+          "counts": {
+            "tests": 170,
+            "failed": 0,
+            "passed": 170,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 170,
+            "suites": 0
+          },
+          "problems": []
+        }
+      ]
+    },
+    {
+      "profile": "quick",
+      "files": 2,
+      "version": "4.3.0-c.6.6.295",
+      "sha": "a9cdc15fc3f8d8ec5604b944927dc8af6f2da314",
+      "dirty": false,
+      "ms": 7907,
+      "ok": true,
+      "phases": [
+        {
+          "phase": "node",
+          "ms": 7906,
+          "status": "passed",
+          "counts": {
+            "tests": 12,
+            "failed": 0,
+            "passed": 12,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 12,
+            "suites": 0
+          },
+          "problems": []
+        }
+      ]
+    },
+    {
+      "profile": "tools",
+      "files": 1,
+      "version": "4.3.0-c.6.6.295",
+      "sha": "a9cdc15fc3f8d8ec5604b944927dc8af6f2da314",
+      "dirty": false,
+      "ms": 2130,
+      "ok": true,
+      "phases": [
+        {
+          "phase": "node",
+          "ms": 2130,
+          "status": "passed",
+          "counts": {
+            "tests": 6,
+            "failed": 0,
+            "passed": 6,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 6,
+            "suites": 0
+          },
+          "problems": []
+        }
+      ]
+    }
+  ],
+  "mutationsDetected": 18,
+  "host": [
+    {
+      "mode": "campaign_current",
+      "ok": true,
+      "checks": 78,
+      "passed": 78,
+      "seconds": 168,
+      "page_errors": 0
+    },
+    {
+      "mode": "stage",
+      "ok": true,
+      "checks": 55,
+      "passed": 55,
+      "seconds": 103,
+      "page_errors": 1
+    }
+  ],
+  "stubOnly": true,
+  "exceptions": [
+    "Erster ST-Lauf mit stage abgebrochen, Atlas-Kameraprüfung korrigiert und gezielt 55/55 wiederholt.",
+    "battle_arbeitsstand_vor_a9cdc15f hatte zusätzlich einen fehlgeschlagenen Desktop-Vergleich in Schritt 10 während der Animation. Zweimalige Nachprüfung mit neuer lokaler Aufnahme unter battle_af80a175."
+  ],
+  "captures": {
+    "stage_5637c275": {
+      "id": "59ea518f-592a-483d-82a1-0499e5797c94",
+      "steps": 14,
+      "local": 12,
+      "inputs": 4,
+      "usage": {
+        "calls": 19,
+        "tokens": 82435,
+        "usd": 0
+      },
+      "roles": {
+        "player": {
+          "calls": 14,
+          "tokens": 21083,
+          "usd": 0
+        },
+        "plan": {
+          "calls": 1,
+          "tokens": 14047,
+          "usd": 0
+        },
+        "narrator": {
+          "calls": 2,
+          "tokens": 26047,
+          "usd": 0
+        },
+        "extract": {
+          "calls": 2,
+          "tokens": 21258,
+          "usd": 0
+        }
+      },
+      "state": "ddfd0789c284b70969eb85d031cdb7a4cb83939f1d58e175b20c5b27a6aa028f",
+      "revision": "c927870dc8afeb3e06ef14820b0fd88722efd5dd465f61af19ec1fcd16274e2f",
+      "engine": {
+        "inputs": 4,
+        "replies": 2,
+        "state": "ddfd0789c284b70969eb85d031cdb7a4cb83939f1d58e175b20c5b27a6aa028f"
+      },
+      "desktopRuns": 2,
+      "bytes": 97117
+    },
+    "stage_a9cdc15f": {
+      "id": "f130e03a-b836-4e95-be91-bdd437964596",
+      "steps": 14,
+      "local": 12,
+      "inputs": 4,
+      "usage": {
+        "calls": 19,
+        "tokens": 82655,
+        "usd": 0
+      },
+      "roles": {
+        "player": {
+          "calls": 14,
+          "tokens": 21303,
+          "usd": 0
+        },
+        "plan": {
+          "calls": 1,
+          "tokens": 14047,
+          "usd": 0
+        },
+        "narrator": {
+          "calls": 2,
+          "tokens": 26047,
+          "usd": 0
+        },
+        "extract": {
+          "calls": 2,
+          "tokens": 21258,
+          "usd": 0
+        }
+      },
+      "state": "ddfd0789c284b70969eb85d031cdb7a4cb83939f1d58e175b20c5b27a6aa028f",
+      "revision": "c927870dc8afeb3e06ef14820b0fd88722efd5dd465f61af19ec1fcd16274e2f",
+      "engine": {
+        "inputs": 4,
+        "replies": 2,
+        "state": "ddfd0789c284b70969eb85d031cdb7a4cb83939f1d58e175b20c5b27a6aa028f"
+      },
+      "desktopRuns": 1,
+      "bytes": 97481
+    },
+    "battle_arbeitsstand_vor_a9cdc15f": {
+      "id": "e0ade33c-6bd2-45c1-b098-8cfc97c232c1",
+      "steps": 10,
+      "local": 8,
+      "inputs": 4,
+      "usage": {
+        "calls": 15,
+        "tokens": 80361,
+        "usd": 0
+      },
+      "roles": {
+        "player": {
+          "calls": 10,
+          "tokens": 18478,
+          "usd": 0
+        },
+        "plan": {
+          "calls": 1,
+          "tokens": 14079,
+          "usd": 0
+        },
+        "narrator": {
+          "calls": 2,
+          "tokens": 26191,
+          "usd": 0
+        },
+        "extract": {
+          "calls": 2,
+          "tokens": 21613,
+          "usd": 0
+        }
+      },
+      "state": "5347ad9bdf9f189635a23d1e3349027df6044e756260db674440fac9a0a4b229",
+      "revision": "fedd41e130b429f44893f2c3b108c4c0ba459f2429721ca4e91e319051144071",
+      "engine": {
+        "inputs": 4,
+        "replies": 2,
+        "state": "5347ad9bdf9f189635a23d1e3349027df6044e756260db674440fac9a0a4b229"
+      },
+      "desktopRuns": 1,
+      "bytes": 97974
+    },
+    "battle_af80a175": {
+      "id": "74c855ad-2dd6-47be-aae9-db84a6952734",
+      "steps": 10,
+      "local": 8,
+      "inputs": 4,
+      "usage": {
+        "calls": 15,
+        "tokens": 80361,
+        "usd": 0
+      },
+      "roles": {
+        "player": {
+          "calls": 10,
+          "tokens": 18478,
+          "usd": 0
+        },
+        "plan": {
+          "calls": 1,
+          "tokens": 14079,
+          "usd": 0
+        },
+        "narrator": {
+          "calls": 2,
+          "tokens": 26191,
+          "usd": 0
+        },
+        "extract": {
+          "calls": 2,
+          "tokens": 21613,
+          "usd": 0
+        }
+      },
+      "state": "5347ad9bdf9f189635a23d1e3349027df6044e756260db674440fac9a0a4b229",
+      "revision": "6eb91e0fbd5d39f26702857cb374835f1ee669d1c691b89722a3222fca9c8c54",
+      "engine": {
+        "inputs": 4,
+        "replies": 2,
+        "state": "5347ad9bdf9f189635a23d1e3349027df6044e756260db674440fac9a0a4b229"
+      },
+      "desktopRuns": 2,
+      "bytes": 98072
+    }
+  }
+}

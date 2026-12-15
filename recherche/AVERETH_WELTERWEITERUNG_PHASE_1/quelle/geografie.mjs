@@ -1,6 +1,8 @@
 // Avereth · Autorenentwurf. Norden oben. Die Einheiten sind Zeichenkoordinaten.
 // Die Goldlinie zwischen zwei Reichen entsteht genau einmal, ebenso jeder Küstenabschnitt.
 export const width = 1800, height = 1250;
+// Nur redaktionelle Größenplanung, keine Spielzeit oder Reiseregel (GPT-WELT-03).
+export const kmPerUnit = 1.25;
 export const coast = {
   north: [[397,315],[453,283],[496,279],[533,234],[587,245],[571,216],[623,202],[659,177],[698,195],[729,179],[708,146],[773,114],[789,159],[803,128],[844,143],[858,98],[893,122],[934,72],[968,89],[980,139],[1034,97],[1048,173],[1015,184],[1039,204],[1088,188],[1100,212],[1139,186],[1197,137],[1214,171],[1187,227],[1141,232],[1170,251],[1158,275],[1210,313]],
   east: [[1210,313],[1275,293],[1318,252],[1324,211],[1380,189],[1374,227],[1414,233],[1463,206],[1441,256],[1398,288],[1474,287],[1525,326],[1514,362],[1562,407],[1584,389],[1631,384],[1674,434],[1629,476],[1574,487],[1597,515],[1558,541],[1616,560],[1607,613],[1554,626],[1525,650],[1596,659],[1612,692],[1683,714],[1649,745],[1585,739],[1567,790],[1525,808],[1490,883]],
@@ -9,7 +11,7 @@ export const coast = {
   lake: [[567,906],[532,878],[499,900],[470,869],[448,844],[457,829],[429,821]],
   west: [[429,821],[373,783],[319,809],[289,788],[279,829],[238,825],[179,883],[191,833],[227,788],[185,773],[206,738],[185,699],[211,663],[234,633],[179,665],[152,688],[170,633],[145,624],[133,600],[175,575],[137,520],[183,501],[197,459],[247,432],[273,389],[323,396],[294,356],[322,326],[365,345],[397,315]]
 };
-// Zonen north und south haben keine behauptete gemeinsame Regierung.
+// Die fünf Großmächte und beide unabhängigen Randgebiete teilen sich diese Grenzlinien.
 export const borders = {
   nf: [[397,315],[420,335],[457,322],[486,348],[520,339]],
   nc: [[520,339],[575,358],[615,327],[666,328],[708,298],[767,314]],
@@ -33,6 +35,10 @@ export const areas = {
   'realm.duskreach':['ad','dusk','-ds','-vd'],
   'margin.south':['cs','vs','ds','south']
 };
+// Je Fläche später ein eigenes Blatt der Ebene 2. Die Randgebiete sind keine Länder.
+export const margins = ['margin.north', 'margin.south'];
+// GPT-WELT-02: ein gemeinsamer Bezugspunkt für beide Flüsse und die Hauptstadt.
+const confluence = [957,630];
 // See, Nebenarme und Zuflüsse. Die Reihenfolge jedes Flusszugs ist stromab.
 export const lakes = {
   glassmere:[[542,523],[554,498],[580,488],[591,502],[620,493],[644,517],[638,540],[606,558],[585,547],[558,554]],
@@ -45,8 +51,8 @@ export const lakes = {
   grove:[[291,697],[310,676],[339,688],[327,705],[312,726],[288,727]]
 };
 export const rivers = { // [Breite am Ende, Stützpunkte, optionaler Empfänger]
-  crown:[6.5,[[1017,292],[997,326],[1008,361],[983,393],[1002,426],[967,462],[961,513],[991,548],[974,592],[957,630],[961,681],[940,715],[955,746],[929,772],[925,805],[905,834],[906,868],[882,890],[893,908],[873,956]]],
-  alder:[4.2,[[824,353],[810,392],[848,434],[842,473],[875,501],[865,534],[884,563],[890,596],[920,599],[957,630]],'crown'],
+  crown:[6.5,[[1017,292],[997,326],[1008,361],[983,393],[1002,426],[967,462],[961,513],[991,548],[974,592],confluence,[961,681],[940,715],[955,746],[929,772],[925,805],[905,834],[906,868],[882,890],[893,908],[873,956]]],
+  alder:[4.2,[[824,353],[810,392],[848,434],[842,473],[875,501],[865,534],[884,563],[890,596],[920,599],confluence],'crown'],
   orchard:[2.1,[[809,565],[829,588],[859,579],[890,596]],'alder'],
   spring:[2.6,[[910,299],[902,356],[934,382],[983,393]],'crown'],
   gold:[3,[[1112,451],[1089,490],[1058,504],[1043,536],[991,548]],'crown'],
@@ -85,7 +91,7 @@ export const rivers = { // [Breite am Ende, Stützpunkte, optionaler Empfänger]
 export const seats = {
   'loc.thornheart':   [315,620,'Thornheart','realm.verdant_fang_court','seat'],
   'loc.asterhall':    [639,604,'Asterhall','realm.caelreth','capital'],
-  'loc.crownheart':   [974,592,'Crownheart','realm.valedorn_crown','capital'],
+  'loc.crownheart':   [...confluence,'Crownheart','realm.valedorn_crown','capital'],
   'loc.blackgate':    [1252,899,'Blackgate','realm.duskreach','capital'],
   'loc.cinder_throne':[1372,532,'Cinder Throne','realm.ashen_scale_dominion','seat']
 };

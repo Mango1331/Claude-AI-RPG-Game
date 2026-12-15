@@ -462,13 +462,13 @@
 
 ### WELT-33 · Vorgezeichneter Kontinent Avereth mit Reichen, festen Vierteln und vertrauten Geschäften
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** gewünscht – Nutzer (User33, Feedback Z49 und Auftrag III A6) (Die Aufteilung der Kartenebenen ist in ENT-478 festgelegt. Die gezeichnete Geografie und die konkrete Ausstattung der Städte bleiben zur Entscheidung offen.) · **Forschung:** I
-- **Offener Rest:** Festgelegte Geografie, wiederkehrende Stadtbestandteile und ihr tatsächliches Spielangebot.
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** gewünscht – Nutzer (User33, Feedback Z49 und Auftrag III A6) (ENT-478 bestimmt die Kartenebenen. ENT-479 hält die geografischen Beschlüsse und GPT-WELT-01 bis -03 fest. Die persönliche Grafikbewertung und die konkrete Ausstattung der Städte stehen aus.) · **Forschung:** I
+- **Offener Rest:** Die beschlossene Geografie später im Spiel abbilden, weitere geografische Details, wiederkehrende Stadtbestandteile und ihr tatsächliches Spielangebot ausarbeiten.
 - **Beobachtung:** Der hierarchische Atlas der dritten Bühne zeigt bereits bekannte Orte. Häuser und Landformen darin sind Illustrationen.
 - **Leitplanke:** Keine neuen Ziele oder Handelsangebote allein aus einer Kartenzeichnung ableiten.
 - **Spielerwunsch:** Abgegrenzte Reiche auf einer festen Kontinentkarte. In Städten etwa Marktviertel, Aufkäufer für Monsterbeute, Schmiede und Alchemist mit Tränken, um wiederholte Freitextsuche zu verringern.
-- **Siehe:** [WELT-13](#welt-13), [WELT-29](#welt-29), [WELT-32](#welt-32), [UI-I1](#ui-i1), [UI-31](#ui-31), [ENT-478](#ent-478)
-- **Belege:** [User33 · Feedback und Originalquellen](../testrun_10b/user-20261215-024428-290/MANIFEST.md) · [User33 · Auswertung U33-01 bis U33-16](../testrun_10b/user-20261215-024428-290/REVIEW.md) · [Bühne III · Umsetzung und Abnahme](../recherche/AVERETH_UI_EXPERIMENT_III/README.md) · [Welterweiterung Phase 1 · Nutzerentscheidung zum Atlas](../recherche/AVERETH_WELTERWEITERUNG_PHASE_1/03_ATLAS.md) · [Phase 1 · geografischer Entwurf und Autorenkarte](../recherche/AVERETH_WELTERWEITERUNG_PHASE_1/Avereth.svg)
+- **Siehe:** [WELT-13](#welt-13), [WELT-29](#welt-29), [WELT-32](#welt-32), [UI-I1](#ui-i1), [UI-31](#ui-31), [ENT-478](#ent-478), [ENT-479](#ent-479)
+- **Belege:** [User33 · Feedback und Originalquellen](../testrun_10b/user-20261215-024428-290/MANIFEST.md) · [User33 · Auswertung U33-01 bis U33-16](../testrun_10b/user-20261215-024428-290/REVIEW.md) · [Bühne III · Umsetzung und Abnahme](../recherche/AVERETH_UI_EXPERIMENT_III/README.md) · [Welterweiterung Phase 1 · Nutzerentscheidung zum Atlas](../recherche/AVERETH_WELTERWEITERUNG_PHASE_1/03_ATLAS.md) · [Phase 1 · geografischer Entwurf und Autorenkarte](../recherche/AVERETH_WELTERWEITERUNG_PHASE_1/Avereth.svg) · [Kontinentabschluss und angenommene Ergänzungen](../recherche/AVERETH_WELTERWEITERUNG_PHASE_1/README.md)
 
 ## NPC – NPC-Gedächtnis und Beziehungen
 
@@ -7166,3 +7166,12 @@
 - **Inhalt/Grund:** Langfristig sind Ebene 1 und 2 vollständig vorgegeben und kampagnenübergreifend gleich. Der Narrator erfindet keine Länder, Großregionen oder Städte. Die Kontinentübersicht zeigt auch unbereiste Länder, die Landeskarte öffnet sich erst nach der ersten Einreise. Ebene 3 (Stadt oder Gebiet) und optional 4 (lokales Detail) verbinden feste wichtige Orte mit passenden organischen Ergänzungen im bestehenden Weltgedächtnis. Nur ein Blatt zugleich, Auswahl und Rückkehr getrennt von Reisen. Weltgeografie, Kampagnenzustand und Spielerwissen getrennt halten. ENT-409/410 haben Vorrang. Keine mechanische Mikrogeografie, zweite Ortsverwaltung oder zusätzlichen Reisezwänge. Phase 1 umfasst nur den Kontinententwurf. Keine Freigabe der vorgeschlagenen Geografie oder einer Produktintegration.
 - **Siehe:** [WELT-33](#welt-33), [WELT-23](#welt-23), [WELT-28](#welt-28), [WELT-32](#welt-32), [ENT-69](#ent-69), [ENT-195](#ent-195), [ENT-280](#ent-280), [ENT-409](#ent-409), [ENT-410](#ent-410), [ENT-473](#ent-473)
 - **Belege:** [Welterweiterung Phase 1 · Nutzerentscheidung zum Atlas](../recherche/AVERETH_WELTERWEITERUNG_PHASE_1/03_ATLAS.md)
+
+<a name="ent-479"></a>
+
+### ENT-479 · Kontinent Avereth und zwei unabhängige Randgebiete
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Mini-Abschlussauftrag Kontinententwurf) · **Gültigkeit:** gilt · **Seit:** 15.12.2026 für die Kontinentplanung
+- **Inhalt/Grund:** Fünf Großmächte auf ca. 1.940 × 1.340 km. Valedorn grenzt direkt an das Ashen Scale Dominion, hat keinen eigenen Meereszugang und kontrolliert die Crownwash-Mündung nicht. GPT-WELT-01 gibt dem unabhängigen Nord- und Südrand später jeweils ein eigenes anklickbares Blatt der Ebene 2. Beide sind keine Länder. GPT-WELT-02 verlangt Übereinstimmung von Text und Karte. Als redaktionelle Lösung wurde Crownheart an den Zusammenfluss von Alder und Crownwash versetzt. GPT-WELT-03 beschränkt Kilometer auf geografische Gestaltung und Planung. Keine starren Reisezeiten, zusätzlichen Reisezüge oder mechanischen Reisebeschränkungen daraus ableiten. ENT-478 bleibt unverändert. Persönliche Grafikbewertung durch den Nutzer und Produktintegration stehen aus.
+- **Siehe:** [WELT-33](#welt-33), [WELT-28](#welt-28), [ENT-478](#ent-478), [ENT-197](#ent-197), [ENT-205](#ent-205), [ENT-409](#ent-409), [ENT-410](#ent-410)
+- **Belege:** [Kontinentabschluss und angenommene Ergänzungen](../recherche/AVERETH_WELTERWEITERUNG_PHASE_1/README.md) · [Geografie und Entfernungsprobe](../recherche/AVERETH_WELTERWEITERUNG_PHASE_1/02_KONTINENT.md) · [Atlas und Randgebiete](../recherche/AVERETH_WELTERWEITERUNG_PHASE_1/03_ATLAS.md)

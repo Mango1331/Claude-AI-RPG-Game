@@ -16259,10 +16259,10 @@
    "entscheidung": {
     "stand": "gewünscht",
     "durch": "Nutzer (User33, Feedback Z49 und Auftrag III A6)",
-    "hinweis": "Die Aufteilung der Kartenebenen ist in ENT-478 festgelegt. Die gezeichnete Geografie und die konkrete Ausstattung der Städte bleiben zur Entscheidung offen."
+    "hinweis": "ENT-478 bestimmt die Kartenebenen. ENT-479 hält die geografischen Beschlüsse und GPT-WELT-01 bis -03 fest. Die persönliche Grafikbewertung und die konkrete Ausstattung der Städte stehen aus."
    },
    "besitzstand": "",
-   "rest": "Festgelegte Geografie, wiederkehrende Stadtbestandteile und ihr tatsächliches Spielangebot.",
+   "rest": "Die beschlossene Geografie später im Spiel abbilden, weitere geografische Details, wiederkehrende Stadtbestandteile und ihr tatsächliches Spielangebot ausarbeiten.",
    "beobachtung": "Der hierarchische Atlas der dritten Bühne zeigt bereits bekannte Orte. Häuser und Landformen darin sind Illustrationen.",
    "bedingung": "",
    "leitplanke": "Keine neuen Ziele oder Handelsangebote allein aus einer Kartenzeichnung ableiten.",
@@ -16276,7 +16276,8 @@
     "WELT-32",
     "UI-I1",
     "UI-31",
-    "ENT-478"
+    "ENT-478",
+    "ENT-479"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -16301,6 +16302,10 @@
     [
      "Phase 1 · geografischer Entwurf und Autorenkarte",
      "recherche/AVERETH_WELTERWEITERUNG_PHASE_1/Avereth.svg"
+    ],
+    [
+     "Kontinentabschluss und angenommene Ergänzungen",
+     "recherche/AVERETH_WELTERWEITERUNG_PHASE_1/README.md"
     ]
    ]
   }
@@ -29829,6 +29834,41 @@
    "belege": [
     [
      "Welterweiterung Phase 1 · Nutzerentscheidung zum Atlas",
+     "recherche/AVERETH_WELTERWEITERUNG_PHASE_1/03_ATLAS.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-479",
+   "titel": "Kontinent Avereth und zwei unabhängige Randgebiete",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Mini-Abschlussauftrag Kontinententwurf)",
+   "gueltig": "gilt",
+   "grund": "Fünf Großmächte auf ca. 1.940 × 1.340 km. Valedorn grenzt direkt an das Ashen Scale Dominion, hat keinen eigenen Meereszugang und kontrolliert die Crownwash-Mündung nicht. GPT-WELT-01 gibt dem unabhängigen Nord- und Südrand später jeweils ein eigenes anklickbares Blatt der Ebene 2. Beide sind keine Länder. GPT-WELT-02 verlangt Übereinstimmung von Text und Karte. Als redaktionelle Lösung wurde Crownheart an den Zusammenfluss von Alder und Crownwash versetzt. GPT-WELT-03 beschränkt Kilometer auf geografische Gestaltung und Planung. Keine starren Reisezeiten, zusätzlichen Reisezüge oder mechanischen Reisebeschränkungen daraus ableiten. ENT-478 bleibt unverändert. Persönliche Grafikbewertung durch den Nutzer und Produktintegration stehen aus.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "15.12.2026 für die Kontinentplanung",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-33",
+    "WELT-28",
+    "ENT-478",
+    "ENT-197",
+    "ENT-205",
+    "ENT-409",
+    "ENT-410"
+   ],
+   "belege": [
+    [
+     "Kontinentabschluss und angenommene Ergänzungen",
+     "recherche/AVERETH_WELTERWEITERUNG_PHASE_1/README.md"
+    ],
+    [
+     "Geografie und Entfernungsprobe",
+     "recherche/AVERETH_WELTERWEITERUNG_PHASE_1/02_KONTINENT.md"
+    ],
+    [
+     "Atlas und Randgebiete",
      "recherche/AVERETH_WELTERWEITERUNG_PHASE_1/03_ATLAS.md"
     ]
    ]

@@ -11,6 +11,8 @@
 
 **Nachtrag zum Quellenstand.** Die parallel auf [main, a2cebac2](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/a2cebac21f2fdb7f21aeee3ec88cd171036edf61) dokumentierte UI-Abschlussfassung ändert die geografischen Befunde nicht. Die [ergänzende Nutzerentscheidung ENT-478](03_ATLAS.md) präzisiert die älteren Pläne. Die vollständige Geografie der ersten beiden Atlasblätter wird vorgegeben und bleibt kampagnenübergreifend gleich. Organische Ergänzungen gehören auf die lokalen Ebenen 3 und 4. Wo ältere Vorlagen neue Landschaften und Städte im Spiel entstehen lassen, hat diese Aufteilung Vorrang.
 
+**Abschluss der Kontinentplanung.** [ENT-479](README.md) ergänzt die Quellenlage um die beschlossene Hochgrenze, Valedorns Binnenlage ohne Kontrolle über die Flussmündung, fünf Großmächte, zwei unabhängige Randgebiete und die beibehaltene Größe. Die folgenden Abschnitte unterscheiden weiterhin zwischen dem bisherigen Spielbestand und der Planung.
+
 ## Das Gerüst aus dem Spiel
 
 [Weltinhalte](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/bc4de7331ba1bf06d8bac366860411d689489c7f/avereth-engine/content/lore.json#L148-L224) und [Welt-Lore v0.15](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/bc4de7331ba1bf06d8bac366860411d689489c7f/avereth-engine/lorebook/Avereth_World_Lore_v0.15.json) #0–3, 5, 8, 41–49 stimmen in den tragenden Punkten überein. Das Binnenland trägt die Kampagne. Ein Nachbarort kann ein bis wenige Tage, eine Reichsquerung Wochen entfernt sein. Küsten liegen am fernen Rand. Die Welt kennt Flussboote und Fähren. Weder ein Seeverkehrsnetz noch öffentliche Teleportation werden vorausgesetzt. Mana, friedlicher Alltag und gefährliche Wildnis gehören derselben Welt an.

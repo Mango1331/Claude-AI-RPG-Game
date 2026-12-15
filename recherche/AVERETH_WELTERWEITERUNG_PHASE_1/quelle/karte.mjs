@@ -1,5 +1,5 @@
 // Eigenständiges Zeichenwerkzeug für das Forschungsblatt. Nur Node-Standardbibliothek.
-import {width as W,height as H,areas,coast,borders,rivers,lakes,seats} from './geografie.mjs';
+import {width as W,height as H,areas,coast,borders,rivers,lakes,seats,margins,kmPerUnit} from './geografie.mjs';
 import {writeFileSync} from 'node:fs';
 import {deflateSync} from 'node:zlib';
 import {crc32} from 'node:zlib';
@@ -94,9 +94,9 @@ for(let [id,[,a,end]] of Object.entries(rivers)){
   const target=id==='delta'?mainland:(rivers[end]?.[1]||lakes[end]||mainland);
   if(!target.some(p=>dist(p,a.at(-1))===0))throw Error('Mündung '+id);
 }
-console.table(countries.map(([id,a])=>[id,f(area(a)*1.25**2),f(area(a)/landArea*100)+' %']));
-console.log('Festland',f(landArea*1.25**2),'km². Binnengewässer eingeschlossen.');
-console.log('Breite, Höhe (km)',...[0,1].map(i=>{let b=mainland.map(p=>p[i]);return f((Math.max(...b)-Math.min(...b))*1.25)}));
+console.table(countries.map(([id,a])=>[id,f(area(a)*kmPerUnit**2),f(area(a)/landArea*100)+' %']));
+console.log('Festland',f(landArea*kmPerUnit**2),'km². Binnengewässer eingeschlossen.');
+console.log('Breite, Höhe (km)',...[0,1].map(i=>{let b=mainland.map(p=>p[i]);return f((Math.max(...b)-Math.min(...b))*kmPerUnit)}));
 // Vorgelagerte Schären nahe der Festlandküste
 const skerries=[];
 function oval(x,y,r,h,ang){
@@ -151,9 +151,10 @@ const palettes=[
 ];
 countries.forEach(([id,a],i)=>{
   let colour=grad('ground'+i,palettes[i]);
-  ink+=path(ring(a),colour,palettes[i][2],.55,'id="'+id+'"');
+  const kind=margins.includes(id)?'margin':'realm';
+  ink+=path(ring(a),colour,palettes[i][2],.55,'id="'+id+'" data-area-kind="'+kind+'" data-atlas-level="2"');
 });
-layer('territories','02 · Reiche und offene Ränder');
+layer('territories','02 · Reiche und unabhängige Randgebiete');
 const bodyBefore=out;
 function political(){
   let b=Object.keys(borders).map(k=>d(map[k])).join('');
@@ -181,6 +182,18 @@ function hydrology(){
 }
 const water=hydrology();
 if(process.argv.includes('--pruefen')){
+  const realms=Object.keys(areas).filter(id=>id.startsWith('realm.'));
+  if(realms.length!==5 || margins.length!==2 || new Set([...realms,...margins]).size!==7 ||
+     countries.length!==7 || !margins.every(id=>areas[id]))throw Error('Atlasflächen');
+  const valedorn=areas['realm.valedorn_crown'];
+  if(!valedorn.includes('va') || !areas['realm.ashen_scale_dominion'].includes('-va') ||
+     valedorn.some(k=>coast[k.replace(/^-/, '')]))throw Error('Grenzen Valedorns');
+  for(const arm of [channel.crown,channel.delta]){
+    if(!coast.south.some(p=>dist(p,arm.at(-1))===0))throw Error('Crownwash-Mündung');
+  }
+  const seat=seats['loc.crownheart'];
+  if(dist(channel.alder.at(-1),seat)!==0 || !channel.crown.some(p=>dist(p,seat)===0))throw Error('Crownheart');
+  console.log('Fünf Reiche, zwei unabhängige Randgebiete, Grenzen Valedorns und Crownheart am Zusammenfluss geprüft.');
   const cross=([x,y],[u,v],[p,q])=>(u-x)*(q-y)-(v-y)*(p-x);
   for(const [id,a] of Object.entries(channel)){
     simple(a,id);
@@ -226,7 +239,7 @@ for(const [x,y,a,b,size,tilt] of [[321,546,'VERDANT','FANG COURT',30,-5],[613,42
  labels+='<g transform="translate('+pt([x,y])+') rotate('+tilt+')">'+lines+'</g>';
 }
 for(const [id,[x,y,name,,kind]] of Object.entries(seats)){
- const [dx,dy]=({'Thornheart':[0,45],'Asterhall':[-13,46],'Crownheart':[0,-30],'Blackgate':[0,-30],'Cinder Throne':[0,-31]})[name];
+ const [dx,dy]=({'Thornheart':[0,45],'Asterhall':[-13,46],'Crownheart':[10,-44],'Blackgate':[0,-30],'Cinder Throne':[0,-31]})[name];
  centers+='<g id="'+id+'">'+caps(x,y,kind)+text(x+dx,y+dy,name,25,'#271d1b','#fff1bd',4,.45,700)+'</g>';
 }
 let landscape='';
@@ -245,7 +258,7 @@ for(let [x,y,word,s,tilt] of [[94,465,'VEIL SEA',22,-66],[1427,125,'PALE SEA',24
 }
 const words=makeLayer('names','10 · Landschaften und Meere',landscape)+makeLayer('realms','11 · Reichsnamen',labels)+makeLayer('seats','12 · Hauptstädte und Sitze',centers);
 function svg(file,body){
-  const art='<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" stroke-linejoin="round" stroke-linecap="round" xml:lang="de">\n<title>Avereth · Die fünf Reiche</title>\n<desc>Kontinententwurf. Die alten Wälder des Court liegen westlich von Caelreth. Valedorn nimmt die Mitte ein. Im Osten erhebt sich das Dominion über den südöstlichen Marken von Duskreach. Nord- und Südrand bleiben politisch offen.</desc>\n<defs>\n'+defs+'</defs>\n'+body+'</svg>\n';
+  const art='<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" stroke-linejoin="round" stroke-linecap="round" xml:lang="de">\n<title>Avereth · Die fünf Reiche</title>\n<desc>Kontinententwurf. Die alten Wälder des Court liegen westlich von Caelreth. Valedorn nimmt die Mitte ein. Im Osten erhebt sich das Dominion über den südöstlichen Marken von Duskreach. Valedorn grenzt unmittelbar an das Dominion und besitzt keine Küste. Crownheart liegt am Zusammenfluss von Alder und Crownwash. Die unabhängigen Randgebiete im Norden und Süden sind keine weiteren Länder.</desc>\n<defs>\n'+defs+'</defs>\n'+body+'</svg>\n';
   writeFileSync(new URL('../'+file+'.svg',import.meta.url),art)
 }
 

@@ -34,11 +34,13 @@ Der gemeinsame Zeichenraum reicht von (0, 0) links oben bis (1800, 1250) rechts 
 |---|---|---:|---:|
 | `realm.verdant_fang_court` | `loc.thornheart` | 315 | 620 |
 | `realm.caelreth` | `loc.asterhall` | 639 | 604 |
-| `realm.valedorn_crown` | `loc.crownheart` | 974 | 592 |
+| `realm.valedorn_crown` | `loc.crownheart` | 957 | 630 |
 | `realm.duskreach` | `loc.blackgate` | 1252 | 899 |
 | `realm.ashen_scale_dominion` | `loc.cinder_throne` | 1372 | 532 |
 
-Die beiden neutralen Zeichenflächen `margin.north` und `margin.south` sind keine neuen Reichs-IDs. Keine der Zeichendateien speichert Spielerwissen, aktuelle Bewohner oder Spielzustand.
+**GPT-WELT-02.** Der alte Punkt (974, 592) liegt 52,04 km Luftlinie vom Zusammenfluss entfernt. Beide Flusszüge und der neue Hauptstadtpunkt verwenden nun die gemeinsame Koordinate `confluence`. Der Standort bezeichnet im Kartenmaßstab die Stadt am Ufer.
+
+Die unabhängigen Flächen `margin.north` und `margin.south` haben jeweils eine eigene Kennung. Beide SVGs markieren die fünf Reichsflächen und zwei Randgebiete mit `data-atlas-level="2"` als Ziele künftiger Karten. `data-area-kind` unterscheidet `realm` und `margin`. Das sind redaktionelle Hinweise ohne Klickfunktion. Der Maßstab `kmPerUnit` dient ausschließlich der Kartenplanung. Keine der Zeichendateien speichert Spielerwissen, aktuelle Bewohner oder Spielzustand.
 
 ## Reproduktion und Prüfung
 
@@ -55,6 +57,7 @@ inkscape Grenzstudie.svg -w 1800 --export-png-color-mode=RGB_8 -o Grenzstudie.pn
 
 **Durchgeführt auf dieser Fassung**
 
+- Kontrolle der fünf Reiche und zwei Randgebiete, der direkten Valedorn–Dominion-Grenze, der fehlenden Küste Valedorns, der beiden südlichen Crownwash-Mündungen und der Lage Crownhearts am Zusammenfluss.
 - Geometrieprüfung der geschlossenen Festlandküste, der sieben Festlandflächen und der acht Seen. Kontrolle auf echte Selbstkreuzungen und Flächensumme. Alle fünf Sitze liegen im zugehörigen Land und außerhalb der Seen.
 - Prüfung der 36 Flusszüge einschließlich Nebenläufen und zweitem Deltaarm auf Mündungspunkte, ungewollte Kreuzungen der Mittellinien und Lage der inneren Stützpunkte. Jeder gezeichnete See hat einen Abfluss. Das ist eine zweidimensionale Konsistenzprüfung. Die tatsächliche Höhenentwicklung eines Flusses und die Leistungsfähigkeit eines Hafens sind damit nicht berechnet.
 - Beide SVGs erneut erzeugt, SHA-256 jeweils unverändert. XML und interne Referenzen geprüft. Die Gruppen für Länder, Meere und Landschaftsnamen, Reichsnamen, Sitze, Grenzen, Küstenpfade und Gewässer sind zwischen beiden Fassungen identisch. Fünf Reichskennungen und fünf Sitzkennungen mit Namen gegen `content/lore.json` auf `bc4de733` abgeglichen.

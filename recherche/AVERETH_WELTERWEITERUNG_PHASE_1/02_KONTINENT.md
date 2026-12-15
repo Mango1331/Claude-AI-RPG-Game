@@ -2,7 +2,7 @@
 
 [Reliefkarte in voller Größe](Avereth.png) · [Grenzen und Gewässer](Grenzstudie.png) · [Quellen und Bestand](01_WELTGRUNDLAGEN.md) · [Atlasentscheidung](03_ATLAS.md)
 
-**Geografischer Vorschlag, kein neuer Kanon.** Die feststehenden Namen der fünf Reiche und ihrer Sitze sowie Alder, Greywater und Glassmere sind übernommen. Alle weiteren Namen auf dem Blatt, Umrisse, Flächen, Mündungen, Klimaverläufe, historischen Deutungen und örtlichen Bräuche dieses Berichts sind Entwürfe. Die Karte verwendet englische Eigennamen wie die Spielwelt. Die Legende ist deutsch.
+**Planungsstand nach [ENT-479](../../ideenregister/REGISTER.md#ent-479).** Größe, fünf Großmächte, zwei unabhängige Randgebiete, die gemeinsame Grenze von Valedorn und Dominion sowie Valedorns Binnenlage ohne Kontrolle der Crownwash-Mündung sind beschlossen. Die Namen der fünf Reiche und ihrer Sitze sowie Alder, Greywater und Glassmere sind übernommen. Weitere Namen, genaue Grenzformen, Klimaverläufe, historische Deutungen und örtliche Bräuche bleiben Entwürfe. Die Karte verwendet englische Eigennamen wie die Spielwelt. Die Legende ist deutsch.
 
 ## Das Gesicht des Kontinents
 
@@ -14,7 +14,7 @@ Das Festland verbreitert sich unter einem hohen, gebrochenen Nordrand. Im Westen
 
 ### Größenordnung
 
-Die äußeren Festlandpunkte liegen ungefähr **1.940 km von West nach Ost und 1.340 km von Nord nach Süd** auseinander. Die Autorenrechnung behandelt das Blatt als ebene Näherung. Eine Zeicheneinheit entspricht 1,25 km. Das ergibt rund **1,60 Millionen km²** innerhalb der Festlandküste einschließlich Binnengewässern. Die vorgelagerten Schären sind nicht mitgerechnet. Die Zahlen dienen dem Größenvergleich. Auf der Karte gibt es keine Kilometerangabe und im Spiel keine neue Zeitformel.
+Die äußeren Festlandpunkte liegen ungefähr **1.940 km von West nach Ost und 1.340 km von Nord nach Süd** auseinander. Die Autorenrechnung behandelt das Blatt als ebene Näherung. Eine Zeicheneinheit entspricht 1,25 km. Das ergibt rund **1,60 Millionen km²** innerhalb der Festlandküste einschließlich Binnengewässern. Die vorgelagerten Schären sind nicht mitgerechnet. **GPT-WELT-03.** Kilometer dienen ausschließlich der geografischen Gestaltung und Planung. Aus ihnen folgen weder starre Reisezeiten noch zusätzliche Reisezüge oder mechanische Reisebeschränkungen.
 
 | Gebiet | Ca. km² | Anteil am Festland | Anrainer auf dem Landweg |
 |---|---:|---:|---|
@@ -44,7 +44,7 @@ Die Anteile sind gerundet. Politisch ist der Entwurf absichtlich ungleich. Valed
 |---|---|
 | Regenwald des Court → Veil Sea | Mehrere kurze Flüsse durchbrechen die Westhänge getrennt. Der mittlere berührt Thornheart, ein südlicher durchläuft einen Waldsee. Zwischen zwei fast benachbarten Tälern kann der Übergang schwerer sein als der Weg zum Meer. |
 | Quellhügel und zwei kleinere Seen → Glassmere → Mereflow | Das klare Hauptbecken hat genau einen südlichen Abfluss. Er berührt Asterhall, nimmt von beiden Hängen Bäche auf und erreicht im Süden die Bucht am Rand zu den offenen Niederungen. Die Stadt Glassmere und der See gleichen Namens bleiben unterscheidbar. |
-| Rimewall → Crownwash, westlich dazu der Alder | Der Hauptstrom fließt an Crownheart vorbei. Der Alder mündet unmittelbar unterhalb davon. Weiter südlich entwässert der östliche Reedmere über einen kurzen Auslauf in den Strom. Erst hinter dem letzten festen Uferdurchbruch an der Südgrenze teilt sich der Unterlauf in zwei Mündungsarme. |
+| Rimewall → Crownwash, westlich dazu der Alder | In Crownheart mündet der Alder in den Crownwash. Weiter südlich entwässert der östliche Reedmere über einen kurzen Auslauf in den Strom. Erst hinter dem letzten festen Uferdurchbruch an der Südgrenze teilt sich der Unterlauf in zwei Mündungsarme. |
 | Westhang des Emberback → Greywater | Aus dem Dominion tritt der Fluss in die Marken ein. Er verliert am Fuß der Höhen sein Gefälle, durchzieht die Aschbrückenlandschaft und nimmt unterhalb des Übergangs das von Blackgate kommende Wasser auf. Die breite Mündung liegt an der Westseite der südöstlichen Halbinsel. |
 | Long Fen → eigene flache Bucht | Östlich des Greywater hält ein niedriger Kiesrücken das Wasser in einem zweiten Becken. Das Moor und sein See haben einen eigenen trägen Abfluss. Das schützt die landschaftliche Eigenart des Moors gegenüber dem regelmäßig durchströmten Flusstal. |
 | Caldera und Ostbecken → Ember Sea | Ein Bach verlässt die aufgebrochene Caldera des Cinder Throne und speist einen Basaltsee. Dessen Durchbruch und die getrennten kurzen Nordost- und Südostflüsse entwässern zur äußeren Küste. Kein Fluss muss den gesamten Vulkanbogen bergauf überqueren. |
@@ -70,7 +70,7 @@ Nicht überall ist der Untergrund dicht. Ein Bauer kann am trockenen Hang Wasser
 
 Die *Honeyfields* liegen auf den älteren, höher gelegenen Terrassen im Norden des Beckens. Der Name bezieht sich auf gelbe Blüte und helles Stroh zwischen Obsthecken. Frische Auen, dunkle Erlenbrüche und Mühlendörfer säumen dagegen den Alder. Am westlichen Rand steigen jenseits der feuchten Niederung Heide und alte Grabhügel an. Die gezeichnete Kette zum Seenland hat hier eine niedrigere Pforte.
 
-Crownheart liegt auf dem festen Ufer **oberhalb** der Mündung des Alder. Auf dem Sporn kann die Hauptstadt das Zusammenlaufen von Menschen und Waren überblicken, ohne auf einer ständig wandernden Sandbank zu stehen. Urkunden über Fährstellen, Tempelland und alte Uferrechte werden besonders wertvoll, wenn das Wasser sein Bett verlegt. Handelsgewichte, Lagerräume und Vertrauen in Siegel können weiter reichen als der Herrschaftsbereich der Krone.
+Crownheart liegt am festen Ufer **direkt am Zusammenfluss von Alder und Crownwash**. Auf dem Sporn kann die Hauptstadt das Zusammenlaufen von Menschen und Waren überblicken, ohne auf einer ständig wandernden Sandbank zu stehen. Urkunden über Fährstellen, Tempelland und alte Uferrechte werden besonders wertvoll, wenn das Wasser sein Bett verlegt. Handelsgewichte, Lagerräume und Vertrauen in Siegel können weiter reichen als der Herrschaftsbereich der Krone.
 
 Valedorn ist die einzige der fünf Mächte ohne eigene Küste. Caelreth hat nur einen kurzen Zugang. Die Flussmacht ist darum auf Absprachen mit dem Unterland angewiesen. An der östlichen Hochkante teilt sie eine schwer passierbare Grenze mit dem Dominion. Diese neue Nachbarschaft gibt der Diplomatie einen zweiten Schauplatz. Der leicht zugängliche Kontakt im Südosten bleibt für Duskreach wichtiger.
 
@@ -90,25 +90,25 @@ Für die Koboldgemeinschaften kann das Recht, einen schmalen Quellstollen instan
 
 **Norden.** Ich empfehle, den Raum zwischen Rimewall und Pale Sea als dünn bewohntes Hochland ohne zusammenhängenden Staat vorzusehen. Ein Gletschersee, vom Eis getrennte Weidebecken, Sommerlager und einzelne dauerhaft bewohnbare Fjordenden lassen große stille Strecken zu. Wohnen kann man hier vor allem dort, wo der Schnee im Frühling früh weicht. Das Fahnenrecht eines fernen Hofs würde in einem Nachbartal wenig erklären. Die Karte zieht nur die Außengrenzen der fünf Mächte.
 
-**Süden.** Die *Saltgrass Downs* mit ihren flachen Buchten und dem Unterlauf des Crownwash eignen sich als dicht genutzte, politisch kleinteilige Gegenwelt. Der Vorschlag lässt Weidegemeinschaften auf den Rücken und selbstverwaltete Ufer am Delta zu. Wer einen Deich erhöht, kann den nächsten Landstrich gefährden. Wer gegen Versandung anarbeitet, ist auf Nachbarn angewiesen. An einem Arm gilt womöglich ein altes Fährprivileg der Krone, während sie am anderen auf fremde Speicher angewiesen ist. Das ist Raum für spätere freie Orte oder kleine Herrschaften, heute ohne Namen, Binnenlinien, Bündnis oder Hauptstadt.
+**Süden.** Die *Saltgrass Downs* mit ihren flachen Buchten und dem Unterlauf des Crownwash eignen sich als dicht genutzte, politisch kleinteilige Gegenwelt. Der Vorschlag lässt Weidegemeinschaften auf den Rücken und selbstverwaltete Ufer am Delta zu. Wer einen Deich erhöht, kann den nächsten Landstrich gefährden. Wer gegen Versandung anarbeitet, ist auf Nachbarn angewiesen. Beide Mündungsarme liegen außerhalb der Kontrolle Valedorns. Die Krone ist auf Absprachen über Fähren und Speicher angewiesen. Das ist Raum für spätere freie Orte oder kleine Herrschaften, heute ohne Namen, Binnenlinien, Bündnis oder Hauptstadt.
 
 **Schären.** Im Westen könnten ertrunkene Fortsetzungen der Waldhügel aus dem Wasser ragen, im Norden vom Eis geschliffene Felsrücken, im Osten ältere Vulkanschlote und im Süden Landreste vor wandernden Sandbänken. Für dieses Blatt zählen sie zur Küstenform. Überseemächte, große Inselstaaten und eine neue Seehandlung haben hier keine Funktion. Die Schärenfarbe sagt nichts über Souveränität aus.
 
-Damit geht die Zeichnung über das frühere Offenlassen der physischen Ränder hinaus (ENT-197). Dem Wunsch aus ENT-205 nach Zurückhaltung bei kleinen Herrschaften bleibt sie treu. Vor Festlegung für alle Kampagnen ist der Status der Randräume redaktionell zu entscheiden. Der endgültige Zustand kann ausdrücklich ohne weitere Staaten auskommen.
+Damit geht die Zeichnung über das frühere Offenlassen der physischen Ränder hinaus (ENT-197). Dem Wunsch aus ENT-205 nach Zurückhaltung bei kleinen Herrschaften bleibt sie treu. Beide Randgebiete bleiben unabhängig. Keines ist ein eigenes Land. Jedes erhält später ein eigenes anwählbares Blatt der Ebene 2 (GPT-WELT-01).
 
 ## Gegenprobe mit den bestehenden Orten
 
 Die folgenden Punkte sind ausschließlich eine Platzprobe im Koordinatenraum der SVG. Sie stehen nicht als Ortsdaten in der Zeichnung. Norden liegt oben, ein größerer y-Wert weiter südlich.
 
-| Möglicher Platz zum Prüfen | Fester Sitzname mit vorgeschlagenem Kartenpunkt | Luftlinie | Bleibt die richtige Seite frei? |
+| Möglicher Platz zum Prüfen | Sitz und Kartenpunkt | Luftlinie | Bleibt die richtige Seite frei? |
 |---|---|---:|---|
-| Alderwatch am Alder bei (890, 596) | Crownheart (974, 592) | ca. 105 km | Westwärts erst feuchte Terrassen, dann ein Kapellenhügel und das Westmoor. |
+| Alderwatch am Alder bei (890, 596) | Crownheart (957, 630) | ca. 94 km | Westwärts erst feuchte Terrassen, dann ein Kapellenhügel und das Westmoor. |
 | Glassmere am Ostufer bei (644, 517) | Asterhall (639, 604) | ca. 109 km | Nach Norden bleibt ein Landstreifen für Quellbach und Hügelspalte. Kein Fußmarsch über den See nötig. |
 | Ashbridge am Greywater bei (1174, 847) | Blackgate (1252, 899) | ca. 117 km | Östlich ist Raum für den alten Steinbruch und weiter nordöstlich für den Thornfell. |
 
-Die Fassung des Fachplans erwartet W4, grob zwei bis vier Tage. Bei rund 30 km Tagesleistung auf gutem Boden liegen diese drei Proben am langen Ende, noch vor größeren Umwegen. **Ashbridge ist der knappste Fall.** Eine stark mäandernde Uferstraße würde die Spanne sprengen. Für eine spätere Landeskarte empfehle ich dort die trockenere direkte Terrasse nach Südosten oder eine etwas nähere Querung. Keine Zeitgarantie und kein Kürzen der übrigen Welt. Die relativen W1/W2-Lagen der drei Einstiegsorte bleiben maßgeblich. Eine Reitstunde oder ein halber Marschtag lassen sich im Maßstab des Kontinents nicht sinnvoll auflösen.
+Die relativen W1/W2-Lagen der drei Einstiegsorte und die bisherigen W4-Beziehungen zu den Hauptstädten bleiben erhalten. Die Luftlinien prüfen nur, ob die Siedlungen in die Landschaft passen. Besonders bei Ashbridge können die Flussbögen den tatsächlichen Weg verlängern.
 
-Zwischen Thornheart und Asterhall liegen etwa 405 km, zwischen Asterhall und Crownheart 419 km, von Crownheart bis Blackgate 518 km und von dort bis Cinder Throne 483 km Luftlinie. Die neue Hochgrenze zwischen Valedorn und dem Dominion trennt Sitze in etwa 503 km Abstand. Eine Reichsreise mit Umwegen, Steigung und Rast darf Wochen dauern. Die Grenze selbst kann für ihre Nachbarn dennoch einen täglichen Arbeitsweg bedeuten. Das ist der Grund, Wegstufen aus I als Größenvergleich zu benutzen und aus der Grenzfarbe keine Reisezeit abzuleiten.
+Nach der Verlegung von Crownheart (GPT-WELT-02) liegen zwischen Thornheart und Asterhall rund 405 km, zwischen Asterhall und Crownheart 399 km, zwischen Crownheart und Blackgate 499 km und zwischen Blackgate und Cinder Throne 483 km Luftlinie. Crownheart und Cinder Throne trennen rund 533 km. Das sind Planungswerte für die Karte. Wie eine Reise verläuft, richtet sich weiterhin nach der Spielsituation.
 
 ## Variantenwahl
 

@@ -4,6 +4,7 @@ Wegweiser zu Berichten, nicht zweite Statusdatei. Aktuelle Arbeiten und Freigabe
 
 ## Aktuelle Entwicklungsgrundlage
 
+- **Welterweiterung I · Avereth** · [Kontinententwurf und offene Entscheidungen](AVERETH_WELTERWEITERUNG_PHASE_1/README.md) · [Reliefkarte](AVERETH_WELTERWEITERUNG_PHASE_1/Uebersicht.png) · [SVG](AVERETH_WELTERWEITERUNG_PHASE_1/Avereth.svg) · [Atlasentscheidung ENT-478](AVERETH_WELTERWEITERUNG_PHASE_1/03_ATLAS.md)
 - **Spielbühne IV Plus .290** · [Abschluss zur Gegenprüfung](AVERETH_UI_EXPERIMENT_IV/ABSCHLUSS.md) · [ST-Paket · 9e570721](AVERETH_UI_EXPERIMENT_IV/pakete/Avereth-UI-290-IV-Plus-Abschluss.zip) · [Eigene Figur](AVERETH_UI_EXPERIMENT_IV/FIGUREN.md) · [Entwicklung](AVERETH_UI_EXPERIMENT_IV/README.md) · [Aufnahmen und Prüfstand](AVERETH_UI_EXPERIMENT_IV/GALERIE.md) · [Bewegungen](AVERETH_UI_EXPERIMENT_IV/GESTEN.md) · [Komponenten](AVERETH_UI_EXPERIMENT_IV/BAUKASTEN.md)
 - **Spielbühne III .290** · [Medien, Komfort, Animation und Abnahme](AVERETH_UI_EXPERIMENT_III/README.md) · [72 Proben und 18 Filme](AVERETH_UI_EXPERIMENT_III/GALERIE.md) · [Alle Starter und Baukasten](AVERETH_UI_EXPERIMENT_III/ANIMATIONEN.md) · [User33](../testrun_10b/user-20261215-024428-290/CODEX_GEGENREVIEW.md)
 - **Spielbühne II .290** · [Abschluss und Paket](AVERETH_UI_EXPERIMENT_II/README.md) · [Filmvergleich und Atlas](AVERETH_UI_EXPERIMENT_II/GALERIE.md) · [User32-Gegenprüfung](../testrun_10b/user-20261214-180151-290/CODEX_GEGENREVIEW.md)

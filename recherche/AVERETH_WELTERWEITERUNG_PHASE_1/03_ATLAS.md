@@ -11,7 +11,7 @@
 | 3 · Stadt oder Gebiet | Feste wichtige Orte, Viertel, Einrichtungen und Schauplätze. Weitere passende Orte dürfen lokal aus der Erzählung entstehen. | Die Sicht folgt dem tatsächlichen Wissen. Auch Wildnis und Umland können ein eigenes Blatt tragen. |
 | 4 · Lokales Detail, optional | Ebenfalls hybrid. Bekannte Einzelorte ergänzen den festen Bestand. | Nur bei echtem Bedarf. Eine übersichtliche Einheit darf auf Ebene 3 enden. |
 
-Klicken wählt ein zugängliches Blatt oder einen Ort. Zurück führt zum übergeordneten Blatt. Man sieht immer nur die gewählte Karte. Die Landeskarte ist eine eigene Zeichnung. Das Vergrößern der Kontinentkarte deckt keine darunter versteckten Gebäude auf. Betrachten, Zurückkehren und der Wechsel der Ansicht sind kostenfrei in Spielzeit, ändern keinen Standort und erzeugen weder Reise noch Begegnung. Eine Reise braucht eine davon getrennte Spielerhandlung. Die Navigation durch den Atlas ist kein vorgeschriebener Reiseweg.
+Klicken wählt ein zugängliches Blatt oder einen Ort. Zurück führt zum übergeordneten Blatt. Man sieht immer nur die gewählte Karte. Die Landeskarte ist eine eigene Zeichnung. Das Vergrößern der Kontinentkarte deckt keine darunter versteckten Gebäude auf. Beim Betrachten und Wechseln der Karten vergeht keine Spielzeit. Der Standort bleibt gleich. Weder eine Reise noch eine Begegnung wird ausgelöst. Eine Reise braucht eine davon getrennte Spielerhandlung. Die Navigation durch den Atlas ist kein vorgeschriebener Reiseweg.
 
 ## Drei getrennte Fragen
 

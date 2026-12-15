@@ -1,4 +1,5 @@
 import { atlasLayout, atlasPage, markerArt, mapGenre, realms } from './atlas-layout.js';
+import { atlasMarks } from './atlas-marks.js';
 import { preference, remember } from './preferences.js';
 import { atlasModel, ancestry, atlasShortcuts, atlasTrail } from './atlas-model.js';
 import { OUT_SHOWN } from '../../v4/travel_options.js';
@@ -98,6 +99,7 @@ const artIndexes = ['city','village','gate','meadow','forest','river','guild','h
 export function mountAtlas(container, api) {
     const model = atlasModel(api.state,api.content);
     const { entries, dungeon, here, recent } = model;
+    const marks=atlasMarks(api,entries);
     const root = block('avs-atlas');
     root.dataset.motion = api.motion || 'full';
     const bar = block('at-bar'), nav = element('nav','at-nav'), tools = block('at-tools');
@@ -283,6 +285,7 @@ export function mountAtlas(container, api) {
         if (goal) caption.push('Auftrag');
         if (going) caption.push('Reiseziel');
         if (canOpen(p)) caption.push('Unterorte vorhanden');
+        if(p.room?.dropped.length)caption.push('Eigene Gegenstände am Boden');
         pin.title = caption.join(' · ');
         pin.setAttribute('aria-label',pin.title);
         pin.style.left = `${x}px`;
@@ -304,6 +307,7 @@ export function mountAtlas(container, api) {
         if (local) { pin.classList.add('is-here'); emblem.append(mark('at-beacon','◆')); }
         if (goal) emblem.append(mark('at-goal','✦'));
         if (going) emblem.append(mark('at-going','➤'));
+        if(p.room?.dropped.length)emblem.append(mark('at-pack','▣'));
         if (p.room?.danger) emblem.append(mark('at-danger','!'));
         const subtitle = [kind(p),canOpen(p) ? `${p.children.length} ${p.children.length===1 ? 'Ort' : 'Orte'} ›` : null,p.reported && !p.visited ? 'Hinweis' : null];
         pin.append(emblem,mark('at-label',p.name),mark('at-kind',subtitle.filter(Boolean).join(' · ')),mark('at-number'));
@@ -421,7 +425,26 @@ export function mountAtlas(container, api) {
         picture.dataset.motif = landscape({ frame:scene, fn: p.art === 'guild' ? 'guild_hall' : null }, p.name);
         picture.setAttribute('aria-hidden','true');
         pane.append(picture);
-        pane.append(block('at-title',p.name),block('at-heading',`${kind(p)}   ·   ${who(p)}`));
+        const heading=block('at-title',p.name);
+        const star=button('at-favorite','',()=>{marks.toggle(p);labelStar();});
+        function labelStar(){
+            const on=marks.marked(p);
+            star.textContent=on?'★':'☆';
+            star.setAttribute('aria-pressed',String(on));
+            star.title=on?'Aus Favoriten entfernen':'Als Favorit im Ortsbaum merken';
+            star.setAttribute('aria-label',star.title+' · '+p.name);
+        }
+        labelStar();
+        pane.append(star,heading,block('at-heading',`${kind(p)}   ·   ${who(p)}`));
+        if(p.room?.level>0){
+            const rooms=[...entries.values()].filter(o=>o.room?.vault===p.room.vault && o.room.level===p.room.level);
+            const visited=rooms.filter(o=>o.visited || o.here).length;
+            pane.append(block('at-meta',`Ebene ${p.room.level} · ${visited} von ${rooms.length} bekannten Räumen besucht`));
+        }
+        if(p.room?.dropped.length){
+            pane.append(block('at-heading','▣ Selbst zurückgelassen'));
+            for(const o of p.room.dropped)pane.append(block('at-note',o.qty+' × '+o.name));
+        }
         if (canOpen(p)) pane.append(button('at-open', model.charts.has(p.id) ? 'Dungeonkarte öffnen ›' : 'Unterorte öffnen ›', () => enter(p.id)));
         if (p.room?.danger) pane.append(block('at-alert',`Zurückgelassene Gegner · ${p.room.danger}`));
         for (const q of p.quests) quest(q);
@@ -518,7 +541,15 @@ export function mountAtlas(container, api) {
             const hits = [...entries.values()].filter(p => `${p.name} ${p.type}`.toLocaleLowerCase().includes(needle));
             pane.append(block('at-heading',`${hits.length} Treffer`));
             for (const p of hits) pane.append(item(p.id, '⌖', path(p.id).slice(0,-1).map(title).concat(p.type).join(' › ')));
-        } else if (tab === 'Ortsbaum') tree();
+        } else if (tab === 'Ortsbaum') {
+            const favorites=marks.list();
+            if(favorites.length){
+                pane.append(block('at-heading','Favoriten'));
+                for(const p of favorites)pane.append(item(p.id,'★',title(p.parent)));
+                pane.append(block('at-heading','Alle Orte'));
+            }
+            tree();
+        }
         else if (tab === 'Verlauf') {
             pane.append(block('at-heading','Letzte Stationen'),block('at-meta','Reihenfolge der Ortswechsel. Die Karte fasst Stationen im selben Gebiet zusammen.'));
             if (!recent.length) pane.append(block('at-meta','Noch keine Stationen vermerkt.'));
@@ -604,7 +635,7 @@ export function mountWorldBook(container, api) {
     let closed = false, dispose;
     import('./world/view.js').then(async view => {
         if (closed) return;
-        const sheets = await view.loadSheets();
+        const sheets = await view.prepare(api);
         if (!closed) dispose = view.show(host, api, sheets, journal);
     }).catch(error => {
         if (closed) return;

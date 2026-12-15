@@ -273,3 +273,8 @@ body.avs-active #avs-stage .avs-sheet:is([data-book=character],[data-book=growth
     inset: calc(var(--avs-top) + 2px) 1vw max(8px,env(safe-area-inset-bottom)); z-index:12;
 }
 .avs-sheet:is([data-book=character],[data-book=growth],[data-book=inventory],[data-book=spellbook]):has(#avs-book > div) > :not(#avs-book){display:none}
+
+.avs-farewell{max-width:31em;padding:12px 19px;text-align:center;background:linear-gradient(110deg,#16161aef,#221e26f5);border-block:1px solid #ba9562;color:#ecdecc;box-shadow:0 6px 26px #0006}
+.avs-farewell strong{font:24px/1.1 AvDisplay,Georgia,serif;color:#f5ce92}
+.avs-farewell p{font-size:14px;line-height:1.4;margin:6px 0 10px}
+#avs-stage .avs-farewell [data-avs-history]{border-color:#bca476;color:#ffe1a3}

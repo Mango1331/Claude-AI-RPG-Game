@@ -44,12 +44,24 @@ export function tableau(host,api,m){
     const actors=[{id:'pc',label:m.name,kind:'pc',role:m.cls},...people.slice(0,4)];
     host.innerHTML=`<div class="avs-troupe">${actors.map((a,i)=>`<button data-actor="${i}" ${!i && m.dead?'class="avs-fallen"':''}>${standing(a)}<strong>${esc(a.label)}${a.role && String(a.label).toLowerCase()!==String(a.role).toLowerCase()?`<small>${esc(a.role)}</small>`:''}${a.hostile || a.kind==='creature' && a.actions?.attack ? perception(a.awareness):''}</strong></button>`).join('')}</div>
         <div class="avs-interact" role="group" hidden></div><div class="avs-doors"></div>
-        <div class="avs-context">${m.dead?'<strong>Gefallen · Verlauf in ST prüfen</strong>':''}
+        <div class="avs-context">${m.dead?`<section class="avs-farewell" aria-label="Kampagnenende">
+            <strong>${esc(m.name)} ist gefallen</strong>
+            <p>Die Reise ist zu Ende. Im Chat kannst du einen früheren Stand öffnen oder ein neues Spiel beginnen.</p>
+            <button type="button" data-avs-open="chronicle">Chronik lesen</button>
+            <button type="button" data-avs-history>Zum ST-Chat</button></section>`:`
         ${people.length?`<button data-avs-open="people">Anwesend · ${people.length}</button>`:''}
         <button data-avs-open="party">Gruppe</button><button data-avs-open="growth">Entwicklung</button>
-        <button data-avs-rest>Rasten</button></div>`;
+        <button data-avs-rest>Rasten</button>`}</div>`;
+    if(m.dead){
+        host.querySelector('[data-avs-history]').onclick=api.returnToChat;
+        host.querySelectorAll('[data-actor]').forEach((el,i)=>{
+            if(i===0)el.onclick=()=>api.open('character');
+            else el.disabled=true;
+        });
+        return;
+    }
     breathe(host,api);
-    if(!m.dead)localActions(host,api,people);
+    localActions(host,api,people);
     host.querySelector('[data-avs-rest]').onclick=()=>api.hub('rest');
     return bindPeople(host,api,people);
 }

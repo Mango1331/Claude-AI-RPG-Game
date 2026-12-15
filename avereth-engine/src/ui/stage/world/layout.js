@@ -141,7 +141,7 @@ dialog::backdrop{background:#061218c9}
    <div id="zoom"><button id="minus" aria-label="Verkleinern">−</button><button id="scale" title="Ganze Karte (0)">100 %</button><button id="plus" aria-label="Vergrößern">+</button></div>
    <button id="expand" title="Buch umschalten (L)" aria-label="Buch umschalten"></button>
   </div>
-  <div id="board" tabindex="0" aria-label="Karte. Mausrad zum Zoomen, ziehen zum Verschieben.">
+  <div id="board" tabindex="0" aria-label="Karte. Mausrad oder Plus und Minus zum Zoomen, ziehen oder Pfeiltasten zum Verschieben.">
    <svg id="map" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" stroke-linecap="round" stroke-linejoin="round"></svg>
    <svg id="leaders"></svg><div id="labels"></div>
    <div id="loose"></div><div id="ornament"></div><div id="tip" hidden></div>

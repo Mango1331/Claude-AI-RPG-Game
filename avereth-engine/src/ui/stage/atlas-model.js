@@ -64,6 +64,17 @@ export function atlasModel(s, content, active = activeAtlasQuests(s, content)) {
         if (p.dungeon?.real && p.id!==current?.id) include(dungeonMapModel(s,content,p.id));
     }
     const dungeon = charts.get(current?.id) || null;
+    // Only loose, personally dropped pieces in a visited room of the
+    // active dungeon. An archived chart is no live inventory.
+    const left=new Map();
+    if(dungeon)for(const obj of Object.values(s.objects || {})){
+        const id=obj.holder?.loc, room=rooms.get(id);
+        if(!obj.laid_by_pc || obj.hidden || obj.in || obj.in_name || obj.holder?.entity ||
+            !room?.visited || room.vault!==dungeon.id || room.gate || !obj.name ||
+            !obj.id || s.objects[obj.id]!==obj || !((obj.qty??1)>0))continue;
+        if(!left.has(id))left.set(id,[]);
+        left.get(id).push({name:obj.name,qty:obj.qty??1});
+    }
     const entries = new Map();
     for (const p of known) {
         const node = rooms.get(p.id);
@@ -79,7 +90,7 @@ export function atlasModel(s, content, active = activeAtlasQuests(s, content)) {
             parent: p.parent !== p.id && Object.hasOwn(places, p.parent) ? p.parent : null,
             children: [], quests: [], travel: [],
             visited: p.visited === true || recent.includes(p.id) || p.known === 'visited' || !!node?.visited, reported: p.known === 'reported',
-            room: node && { vault: node.vault, gate: node.gate, level: node.level, section: node.section, notes: node.notes, danger: node.danger },
+            room: node && { vault: node.vault, gate: node.gate, level: node.level, section: node.section, notes: node.notes, danger: node.danger, dropped:left.get(p.id) || [] },
         });
     }
     const roots = [];

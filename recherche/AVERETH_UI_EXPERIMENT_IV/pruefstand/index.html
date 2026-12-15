@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avereth IV · Animationsatelier</title>
+<link rel="stylesheet" href="frame.css">
+<link rel="stylesheet" href="combat.css">
+<link rel="stylesheet" href="voyage.css">
+<link rel="stylesheet" href="interlude.css">
+<link rel="stylesheet" href="rewards.css">
+<link rel="stylesheet" href="gallery.css">
+<body class="avs-active">
+<header class="mast"><div><b>Avereth</b> <span>IV</span></div><div>Animationsatelier</div>
+<button id="lab">Baukasten</button>
+<label>Tempo <select id="pace"><option value="0.5">½ ×</option><option value="1" selected>1 ×</option><option value="2">2 ×</option><option value="3">3 ×</option></select></label>
+<label><input type="checkbox" id="sound" checked> Ton</label></header>
+<main>
+<aside>
+<h2>Szenen <small id="count"></small></h2>
+<select id="choose" aria-label="Gruppe"></select>
+<nav aria-label="Spielproben"></nav>
+</aside>
+<section class="show">
+<div class="desk"><div><div id="origin"></div><h1></h1></div>
+<div class="transport"><button id="pause" disabled>Pause</button><button id="play" type="button">▶ Abspielen</button></div></div>
+<div class="compare"><div id="takes" role="group" aria-label="Bewegungsvarianten"></div>
+<div class="toolbar"><button id="pin" title="Aktuelle Fassung für diese Szene als A behalten">A merken</button>
+<select aria-label="Vergleich" id="compare"><option value="one">Nur IV</option><option value="old">III neben IV</option><option value="pin" disabled>A neben B</option></select></div></div>
+<div id="screens">
+<div id="reference" hidden><div class="overline" id="caption"></div><div id="copy"></div></div>
+<div id="live"><div class="overline" id="version"></div>
+<section id="avs-stage" data-motion="full" aria-label="Spielbühne">
+<div id="avs-field">
+<div id="avs-land"></div>
+<div id="avs-body"></div>
+<div id="avs-transit"></div>
+<div id="avs-motion"></div>
+<div id="avs-rewards"></div>
+</div>
+</section>
+</div></div>
+<div class="desk foot"><button id="prev" title="Vorige Szene">←</button><div id="info" role="status"></div><button id="next" title="Nächste Szene">→</button></div>
+<section id="workshop">
+<div class="desk"><h2>Baukasten</h2><button id="all">Alle Teile</button><button id="reset">Originalrezept</button></div>
+<p id="guide">Mit „Solo“ lässt sich eine Schicht einzeln betrachten. Für den Vergleich zuerst A merken, dann die Auswahl ändern. Der Ton folgt der rechten Bühne.</p>
+<div id="parts"></div>
+</section>
+</section>
+</main>
+<script src="samples.js"></script>
+<script src="iii.js"></script>
+<script src="player.js"></script>
+</body></html>

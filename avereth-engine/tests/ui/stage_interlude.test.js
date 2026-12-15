@@ -1,0 +1,79 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { loadProductContent } from '../helpers.js';
+import { foldChat } from '../../src/host.js';
+import { applyEvent } from '../../src/state.js';
+import { tradeScene } from '../../src/ui/stage/interlude-model.js';
+import { playInterlude } from '../../src/ui/stage/interlude.js';
+
+const content = await loadProductContent();
+const SC = JSON.parse(gunzipSync(fs.readFileSync(new URL('./fixtures/scenarios.json.gz', import.meta.url)))).scenarios;
+function purchase(name='s08_handel', index=23) {
+    const { chat } = SC[name];
+    const before = foldChat(chat, index), after = foldChat(chat, index+1);
+    assert.deepEqual(after.errors, []);
+    return { before:before.state, state:after.state, events:structuredClone(chat[index].extra.avereth.events), content };
+}
+
+test('Counter shows the actual purchase only. Registration, services, stale bids and a hidden party stay out.', () => {
+    const api = purchase(), snapshot = structuredClone(api.state);
+    const m = tradeScene(api);
+    assert.equal(m.change,-2);
+    assert.deepEqual(m.goods,[{name:'trail ration',units:1}]);
+    assert.deepEqual(snapshot,api.state);
+    assert.equal(tradeScene({ ...api, events:[] }), null);
+    assert.equal(tradeScene({ ...api, events:api.events.filter(e=>e.t!=='coin.changed') }), null);
+    assert.equal(tradeScene({ ...api, selection:{ offer:'unknown' } }),null);
+    assert.equal(tradeScene(purchase('s01_stadt',9)),null);
+    assert.equal(tradeScene(purchase('s01_stadt',73)),null);
+    api.state.scene.concealed = [m.shop.id];
+    assert.equal(tradeScene(api),null);
+});
+
+test('Sale uses transferred units, not the size or bid on the original stack', () => {
+    const { state:before } = purchase();
+    const buyer = 'npc.npcstallholder';
+    const item = Object.values(before.objects).find(o=>o.name==='trail ration');
+    item.qty = 7;
+    const state = structuredClone(before);
+    const events = [
+        { t:'object.moved', d:{id:item.id, to:{entity:buyer}, qty:2, split:'obj.sale'} },
+        { t:'coin.changed', d:{id:'pc',delta:3,value:before.entities.pc.sheet.gold+3} },
+        { t:'transaction.completed', d:{to:'pc',from:buyer,gold:3,offer:'offer.sold'} },
+    ];
+    for (const e of events) applyEvent(state,e);
+    const api = { before,state,content,events,selection:{party:buyer,offer:'offer.sold',total_gold:999} };
+    const sale = tradeScene(api);
+    assert.ok(sale.sale);
+    assert.equal(sale.change,3);
+    assert.deepEqual(sale.goods,[{name:'trail ration',units:2}]);
+    state.objects['obj.sale'].hidden = true;
+    assert.equal(tradeScene(api),null);
+});
+
+test('Phase changes update one live caption. Cancellation cannot finish a replaced interlude.', t => {
+    t.mock.timers.enable({ apis:['setTimeout'] });
+    const text = {};
+    let count = 0;
+    const host = { ownerDocument:{ createElement:()=>({
+        style:{setProperty(){}}, classList:{add(){}}, querySelector:()=>text,
+        remove(){ this.parentNode=null; },
+    }) }, replaceChildren(node){ node.parentNode=this; } };
+    const wait = () => playInterlude(host, { phase:'Erzählung', motion:'reduced', onDone:()=>count++ });
+    const first = wait();
+    first.update('Weltabgleich');
+    assert.equal(text.textContent,'Weltabgleich');
+    first.finish();
+    first.cancel();
+    const next = wait();
+    first.update('Veraltet');
+    t.mock.timers.tick(1000);
+    assert.equal(text.textContent,'Erzählung');
+    assert.equal(count,0);
+    next.finish();
+    next.finish();
+    t.mock.timers.tick(1000);
+    assert.equal(count,1);
+});

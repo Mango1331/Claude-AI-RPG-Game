@@ -1,0 +1,82 @@
+import { esc } from '../view/components.js';
+import { art } from './figures.js';
+import { rig, playRig } from './rig.js';
+import { tradeScene } from './interlude-model.js';
+import { counter, ware } from './interlude-art.js';
+
+const dust = Array.from({ length: 28 }, (_, i) =>
+    `<i style="left:${(i * 37 + 4) % 97}%;top:${(i * 61 + 9) % 99}%;--n:${i % 5};--t:-${i * .71}s"></i>`).join('');
+
+// The pen is a repeating flourish, not a progress meter or countdown.
+const pen = `<svg aria-hidden="true" viewBox="0 0 52 38" fill="none" stroke="currentColor">
+    <path d="M2 32q12-8 9-1t10-2q2-4 3 2t8-2l9 1" pathLength="1" stroke-dasharray="1" />
+    <g fill="#e1bd73"><path d="M10 31Q21 4 41 2L38 8l-7 1 4 1-3 5-7 1 3 1-4 4-7 1z"/>
+    <path d="M7 34Q22 12 35 6" stroke="#655329" stroke-width="1.5"/></g></svg>`;
+
+function stall(scene, api) {
+    const { sale, shop, change, goods } = scene;
+    const figure = rig({ kind:'pc', role:api.state.entities.pc.sheet.class, weapon:'' });
+    const coin = Array.from({ length: Math.min(Math.abs(change), 6) }, (_, i) =>
+        `<i style="--j:${i};--jump:${-(i % 3 + 2) * 11}px"></i>`).join('');
+    const items = goods.slice(0, 5).map((o, i) => `<div style="--j:${i}" title="${esc(o.name)}">${ware(o)}
+        ${o.units > 1 ? `<b>×${o.units}</b>` : ''}</div>`).join('');
+    return `<div class="avi-stall ${sale ? 'avi-sale' : 'avi-buy'}" aria-hidden="true">
+        <div class="avi-counter">
+            <div class="avi-client">${figure}</div>
+            <div class="avi-vendor">${(api.art || art)(shop)}</div>
+            ${counter}
+            <div class="avi-caption"><span>${sale ? 'Verkauft' : 'Gekauft'}</span>${esc(shop.label)}</div>
+            <div class="avi-goods">${items}</div><div class="avi-coins">${coin}</div>
+        </div></div>`;
+}
+
+export function playInterlude(el, api) {
+    const scene = api.motion === 'off' ? null : tradeScene(api);
+    const rate = [1,2,3].includes(api.pace) ? api.pace : 1;
+    const animated = api.motion === 'full' && !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const node = el.ownerDocument.createElement('div');
+    node.className = 'avi-interlude' + (animated ? ' avi-moving' : '');
+    node.style.setProperty('--avi-beat', (1000 / rate) + 'ms');
+    node.innerHTML = (animated ? `<div class="avi-air" aria-hidden="true">${dust}</div>` : '') +
+        (scene ? stall(scene, api) : '') +
+        `<div class="avi-ink" role="status">${pen}<span></span></div>`;
+    el.replaceChildren(node);
+    const label = node.querySelector('.avi-ink span');
+    let closing = false, disposed = false;
+    const timers = [], animations = [];
+    function later(ms, fn) {
+        timers.push(setTimeout(() => {
+            if (!disposed && node.parentNode === el) fn();
+        }, ms / rate));
+    }
+    function update(phase) {
+        if (closing || disposed) return;
+        const text = phase || 'Zug läuft';
+        if (label.textContent !== text) label.textContent = text;
+    }
+    update(api.phase);
+    if (scene && animated) {
+        const pc = node.querySelector('.avi-client');
+        const pose = (action, ms) => animations.push(...playRig(pc, action, ms / rate));
+        pose('inspect', 1050);
+        later(1080, () => pose('trade', 1570));
+        later(2750, () => pose('nod', 950));
+        later(3720, () => pose('idle', 3250));
+        // The separate, persistent gold plate already owns gain/pay.
+        if (scene.change) later(1330, () => api.sfx?.('trade', { gain:.55, key:'counter' }));
+    }
+    function cancel() {
+        if (disposed) return;
+        disposed = true;
+        timers.forEach(clearTimeout);
+        animations.forEach(a => a.cancel());
+        node.remove();
+    }
+    function finish() {
+        if (closing || disposed) return;
+        closing = true;
+        node.classList.add('avi-going');
+        later(animated ? 260 : 0, () => { cancel(); api.onDone?.(); });
+    }
+    return { trade:!!scene, update, finish, cancel };
+}

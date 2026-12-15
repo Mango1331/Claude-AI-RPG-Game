@@ -11,6 +11,15 @@ Seit der Repository-Konsolidierung vom 02.12.2026 vergleichen die Replays gegen 
 
 ## Aktueller Stand
 
+### Handel und Atlas · 4.3.0-c.6.6.292 · 15.12.2026
+
+Produkt `2d6d393d` gegen `70ccd880` vor dem Heldenatelier. Einzelbegründungen und Fingerabdrücke am Commit `920c5d148`, keine neue Regel.
+
+- Batch 2.235 mit 38 geprüften Änderungen. Ein bestehender P03-Beleg, 19 Käufe mit Preisbeleg, 17 Angebote mit Kennzeichnung kreativer Waren und ein belegtes Gegenangebot beim selben Schmied.
+- Modern 298 mit 144 einzeln geprüften Änderungen und zwei separat verglichenen bekannten Fehlerfällen. In beiden vale-Fällen ändert sich nur die Liste der Handelsränge im Extraktionsprompt. Vorbehalte zu archivierten Pfaden und älteren Beobachtungsständen bleiben bestehen.
+- Beide Prüfungen vor dem Fortschreiben ohne offene oder veraltete Einträge. Prüfbericht auf main unter `recherche/AVERETH_WERKSTATT_CHARAKTER/REPLAY_293.md`.
+
+
 ### P03 · Kampfgeometrie · 4.3.0-c.6.6.290 · 14.12.2026
 
 Produkt `70ccd880f0540d31bc3fb5afec30905bd0d2bec3` gegen `d53ae6560809d10810da9ed609369e98f4ad0b34`. Listen mit Begründungen vor dem Rebase am Commit `70ccd880f0540d31bc3fb5afec30905bd0d2bec3`, beide Vergleiche mit vollständigem Gold-Zustand.

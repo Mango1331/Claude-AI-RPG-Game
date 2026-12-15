@@ -1,0 +1,12 @@
+# Freigegebener Ausbau der lebendigen Welt
+
+Basis ist das [Gegenreview be2d8db6](README.md) zum geprüften Produkt c6940e92. Die drei Entscheidungen am Ende des Reviews ersetzen die offenen Alternativen der Forschung. Die früheren Messungen bleiben Vergleichswerte.
+
+1. Gemeinsame Quelle für den heutigen Gildenrang, historische Aussagen und frühere Begleiter getrennt halten. Für Ausrüstung nur aktiv bestätigte Änderungen seit der letzten Erzählung, für Rückfragen vorhandene Erinnerungen. Keine Chronik im Prompt.
+2. Kompakte versionierte Projektion des redaktionellen Bestands mit Ortsart und Elternbezug. Zuerst Ashbridge und Umland samt organischem Gegenbeispiel, danach Vollständigkeitsprüfung über sieben Blätter. Keine Ableitung von Anwesenheit, Besitz oder Reiseerlaubnis. Altstände werden aus ihren Ereignissen gelesen.
+3. E2 A und E3 B. Das Artenprofil ist eine Vorlage. Nur am tatsächlich gebundenen Habitat anwenden, bereits gebuchte Individuen und Populationsfenster behalten Vorrang. Bestehende PULSE-Belege von den neuen Arten trennen. Keine zweite Fensterentscheidung. Spur, Tier oder Warnung nach Anlass und Lebensraum. Gruppengröße nach Art und örtlicher Situation, unabhängig von Restbedarf, Held und Gruppe.
+4. Dungeonbesetzung im bestehenden Platz und der konkreten Etageninstanz fixieren. Gemischte Mitglieder einzeln materialisieren. Bestehende Zählung, Fremdübernahme, Überlebende, Erneuerung und Belohnung gegenprüfen. Keine Änderungen der Rangentwicklung, XP-Formeln oder Gildenangebote. Neue spielbare Wurzeln nur F/E.
+5. E1 B. Nur belegte grobe Gefahr im Spieleratlas. Geheimnisse, typische Tiere und Seltenheiten bleiben getrennt. Keine Ableitung aus bloßer Sichtbarkeit des Landes oder der Zugehörigkeit eines Orts zur Region.
+6. V4-Karte, Lore, Standardpreset, Planner, Extractor und Kontext gegen dieselbe Weltgrenze prüfen. Vollständiges Release mit beiden Replay-Vergleichen und isolierter ST-Probe. Persönliche Modellwirkung später prüfen.
+
+**Hinweis für Feinschliff I.** Die [Bühnenprobe](01_KAMPF_UND_DUNGEONS.md) ergibt bei acht sichtbaren Zielen 15 gegnerische Aktionsdatensätze und eine Folge von 58,4 Sekunden bei 1×. Tempo, Überspringen und kompaktere Darstellung sind ein eigenes Komfortthema. Bei jeder Verkürzung müssen tatsächliche Initiative, Zielidentität, Reihenfolge und vollständiges Protokoll erhalten bleiben. Diese Arbeit gestaltet die Kampfoberfläche nicht um.

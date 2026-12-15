@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-15:** 207 Einträge (41 umgesetzt, 72 teilweise, 93 nicht umgesetzt, 1 ungeklärt) · 479 Entscheidungen.
+**Stand 2026-12-15:** 207 Einträge (41 umgesetzt, 72 teilweise, 93 nicht umgesetzt, 1 ungeklärt) · 480 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -747,6 +747,7 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-477](ideenregister/REGISTER.md#ent-477) | Standardanimationen und Abschluss der ersten UI-Phase | festgelegt | Nutzer (persönliche Sichtprobe und Abschlussauftrag IV Plus) | gilt |
 | [ENT-478](ideenregister/REGISTER.md#ent-478) | Atlas mit festen Kontinent- und Landeskarten und hybriden Ortskarten | festgelegt | Nutzer (Welterweiterung Phase 1, ergänzende Atlasentscheidung) | gilt |
 | [ENT-479](ideenregister/REGISTER.md#ent-479) | Kontinent Avereth und zwei unabhängige Randgebiete | festgelegt | Nutzer (Mini-Abschlussauftrag Kontinententwurf) | gilt |
+| [ENT-480](ideenregister/REGISTER.md#ent-480) | Beide Kontinentansichten dauerhaft erhalten und später umschaltbar machen | festgelegt | Nutzer (Abschlussentscheidung zum Kontinent im Auftrag Welterweiterung Phase 2) | gilt |
 
 ## Historische Quellen
 

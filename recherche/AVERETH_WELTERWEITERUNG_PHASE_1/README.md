@@ -29,7 +29,9 @@ Die fünf Mächte und ihre Sitze sind Weltbestand. Drei örtliche Gewässer und 
 | GPT-WELT-02 | Der bisherige Punkt für Crownheart lag rund 52 km Luftlinie vom Zusammenfluss entfernt. Der neue Kartenpunkt (957, 630) liegt direkt an der Mündung des Alder in den Crownwash. Dadurch bleiben die Flussläufe und die Erzählung vom Kai erhalten. |
 | GPT-WELT-03 | Kilometer dienen ausschließlich der geografischen Gestaltung und Planung. Sie begründen keine starren Reisezeiten, zusätzlichen Reisezüge oder mechanischen Reisebeschränkungen. |
 
-Die persönliche grafische Bewertung bleibt dem Nutzer vorbehalten. Weitere Details wie neue Landschaftsnamen und örtliche Bräuche bleiben Vorschläge. Der Abschluss umfasst ausschließlich Ebene 1 und ändert weder die Engine noch den Produktkanon.
+**Abschlussentscheidung [ENT-480](../../ideenregister/REGISTER.md#ent-480).** Der Nutzer nimmt beide Fassungen an. [Geografische Ansicht](Avereth.svg) und [politische Ansicht](Grenzstudie.svg) bleiben dauerhaft gleichberechtigt erhalten. Der spätere Atlas soll wie bei den bisherigen Ansichtswechseln auf demselben Blatt zwischen ihnen umschalten können. Maßstab, Gebiet, Wissensstand und Aufenthalt bleiben dabei erhalten.
+
+Weitere Details wie neue Landschaftsnamen und örtliche Bräuche bleiben Vorschläge. Der Abschluss umfasst ausschließlich Ebene 1 und ändert weder die Engine noch den Produktkanon.
 
 ## Vertiefung
 
@@ -40,6 +42,6 @@ Die persönliche grafische Bewertung bleibt dem Nutzer vorbehalten. Weitere Deta
 
 ## Ausblick
 
-Für spätere Landes- und Gebietskarten stehen die gemeinsamen Bezugspunkte fest. Die Ausarbeitung der sieben Blätter der Ebene 2 und die technische Integration bleiben eigenen Aufträgen vorbehalten.
+Für spätere Landes- und Gebietskarten stehen die gemeinsamen Bezugspunkte fest. Der Folgeauftrag umfasst die sieben Blätter der Ebene 2. Die technische Integration bleibt gesondert.
 
 [Zurück zum Forschungsindex](../README.md)

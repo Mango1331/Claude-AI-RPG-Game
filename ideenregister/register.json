@@ -16259,7 +16259,7 @@
    "entscheidung": {
     "stand": "gewünscht",
     "durch": "Nutzer (User33, Feedback Z49 und Auftrag III A6)",
-    "hinweis": "ENT-478 bestimmt die Kartenebenen. ENT-479 hält die geografischen Beschlüsse und GPT-WELT-01 bis -03 fest. Die persönliche Grafikbewertung und die konkrete Ausstattung der Städte stehen aus."
+    "hinweis": "ENT-478 bestimmt die Ebenen, ENT-479 die Geografie. ENT-480 bestätigt beide Kontinentansichten. Der spätere Ansichtswechsel und die Ausstattung der Städte sind noch nicht im Produkt umgesetzt."
    },
    "besitzstand": "",
    "rest": "Die beschlossene Geografie später im Spiel abbilden, weitere geografische Details, wiederkehrende Stadtbestandteile und ihr tatsächliches Spielangebot ausarbeiten.",
@@ -16277,7 +16277,8 @@
     "UI-I1",
     "UI-31",
     "ENT-478",
-    "ENT-479"
+    "ENT-479",
+    "ENT-480"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -29870,6 +29871,30 @@
     [
      "Atlas und Randgebiete",
      "recherche/AVERETH_WELTERWEITERUNG_PHASE_1/03_ATLAS.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-480",
+   "titel": "Beide Kontinentansichten dauerhaft erhalten und später umschaltbar machen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Abschlussentscheidung zum Kontinent im Auftrag Welterweiterung Phase 2)",
+   "gueltig": "gilt",
+   "grund": "Die geografische Ansicht mit Gelände und Gewässern und die politische Ansicht mit Grenzen, Zugehörigkeit und politischen Orten sind beide angenommen. Beide Fassungen bleiben dauerhaft erhalten. Der spätere Atlas soll wie bei bestehenden Ansichtswechseln zwischen ihnen wechseln können. Das ändert weder Ebene noch Spielerwissen oder Reise. Ebene 2 wird kampagnenübergreifend mit benannten Landschaften flächendeckend vorgegeben. Keine Integration und keine Freigabe neuer Landesinhalte durch diesen Beschluss.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "15.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-33",
+    "ENT-478",
+    "ENT-479",
+    "ENT-473"
+   ],
+   "belege": [
+    [
+     "Abschluss der Kontinentkarte",
+     "recherche/AVERETH_WELTERWEITERUNG_PHASE_1/README.md"
     ]
    ]
   }

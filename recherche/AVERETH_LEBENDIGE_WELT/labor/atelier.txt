@@ -1,0 +1,59 @@
+u 45 skill.defined,skill.learned
+Alaric — Level 20 Mage (three-class rules), Power Rank E, Guild Novice | HP 275/275 (unhurt) MP 472/472 STA 100/100
+STR 5 VIT 25 AGI 15 INT 46 PER 10 WIL 26 | Equipped: Simple Traveler's Clothes, Starter Arcane Staff, Starter Light Robes
+1. ACTIVATES — E-rank Frost Ward skill stone, ice-aspected barrier (it holds Ice ward): he wakes the stone and takes in what it holds. The engine books what he learns from
+NEW SKILL — booked by the engine in this turn: Alaric now knows Rimed Aegis Ward (Defensive; Ice ward (Arcane)), drawn from E-rank Frost Ward skill stone, ice-aspected bar
+u 47 item.equipped
+Alaric — Level 20 Mage (three-class rules), Power Rank E, Guild Novice | HP 275/275 (unhurt) MP 472/472 STA 100/100
+STR 5 VIT 25 AGI 15 INT 46 PER 10 WIL 26 | Equipped: Simple Traveler's Clothes, fine E-rank arcane staff, dark ashwood with caged focus crystal, Starter Light Robes
+1. EQUIPS — fine E-rank arcane staff, dark ashwood with caged focus crystal (weapon; MATK 20). E · MATK equipped 10, +10 → 20
+u 83 skill.defined,skill.evolved
+Alaric — Level 22 Mage (three-class rules), Power Rank E, Guild Novice | HP 224/285 (lightly wounded) MP 401/472 STA 100/100 | Free Stat Points 10
+STR 5 VIT 25 AGI 15 INT 46 PER 10 WIL 26 | Equipped: Simple Traveler's Clothes, fine E-rank arcane staff, dark ashwood with caged focus crystal, Starter Light Robes
+Skills: Basic Attack P1, Arcane Wave P1, Rimed Aegis Ward P1, Ascendant Flame Lance P5
+1. EVOLVED — Flame Lance becomes Ascendant Flame Lance, booked by the engine (P5 kept): Ascendant Flame Lance [E · C2]: 24 + INT×2.375 magical, LONG; 16 MP. Flame Lance, m
+EVOLVED SKILL — booked by the engine in this turn: Flame Lance has become Ascendant Flame Lance [E · C2]: 24 + INT×2.375 magical, LONG; 16 MP. Flame Lance, mastered at Ran
+u 85 class.evolved
+Alaric — Level 22 Spellweaver's Insight (three-class rules), Power Rank E, Guild Novice | HP 224/285 (lightly wounded) MP 401/472 STA 100/100 | Free Stat Points 10
+STR 5 VIT 25 AGI 15 INT 46 PER 10 WIL 26 | Equipped: Simple Traveler's Clothes, fine E-rank arcane staff, dark ashwood with caged focus crystal, Starter Light Robes
+Active class trait (engine booked; shared caps): Spellweaver's Insight [E · Normal] — always: MATK +8, Arcane MP costs -8%
+1. CLASS EVOLVED — Spellweaver's Insight [E · Normal] — always: MATK +8, Arcane MP costs -8%, booked by the engine. His Base Class Mage, Skills, Passives and Favored Stats
+CLASS EVOLVED — booked by the engine: Spellweaver's Insight [E · Normal] — always: MATK +8, Arcane MP costs -8%. Exactly this class and its one trait are his; the class it
+u 87 -
+Alaric — Level 22 Spellweaver's Insight (three-class rules), Power Rank E, Guild Novice | HP 224/285 (lightly wounded) MP 401/472 STA 100/100 | Free Stat Points 10
+STR 5 VIT 25 AGI 15 INT 46 PER 10 WIL 26 | Equipped: Simple Traveler's Clothes, fine E-rank arcane staff, dark ashwood with caged focus crystal, Starter Light Robes
+Active class trait (engine booked; shared caps): Spellweaver's Insight [E · Normal] — always: MATK +8, Arcane MP costs -8%
+#outfit item.changed,object.moved,item.equipped,item.equipped,item.changed
+Alaric — Level 22 Spellweaver's Insight (three-class rules), Power Rank E, Guild Novice | HP 224/285 (lightly wounded) MP 407/472 STA 100/100 | Free Stat Points 10
+STR 5 VIT 25 AGI 15 INT 46 PER 10 WIL 26 | Equipped: Simple Traveler's Clothes, Starter Arcane Staff
+#assign stat.assigned,stat.assigned
+Alaric — Level 22 Spellweaver's Insight (three-class rules), Power Rank E, Guild Novice | HP 224/290 (lightly wounded) MP 407/488 STA 100/100 | Free Stat Points 7
+STR 5 VIT 26 AGI 15 INT 48 PER 10 WIL 26 | Equipped: Simple Traveler's Clothes, Starter Arcane Staff
+Neutraler Folgeblock Alaric — Level 22 Spellweaver's Insight (three-class rules), Power Rank E, Guild Novice | HP 224/290 (lightly wounded) MP 407/488 STA 100/100 | Free Stat Points 7
+STR 5 VIT 26 AGI 15 INT 48 PER 10 WIL 26 | Equipped: Simple Traveler's Clothes, Starter Arcane Staff
+Active class trait (engine booked; shared caps): Spellweaver's Insight [E · Normal] — always: MATK +8, Arcane MP costs -8%
+Namensbezug Skills: Basic Attack P1, Arcane Wave P1, Rimed Aegis Ward P1, Ascendant Flame Lance P5
+Erinnerungen 46 Zug 42
+I wait. 9129 episode24
+Ossen [npc.ossen] — NOT PRESENT; last witnessed at Old Crown Catacombs › part 3 of level 2 (minute 785, historical). status: dead; shared with Alaric: travelled in his par
+- HARD FACT: Ossuary Lord status dead
+- HARD FACT: Ossen status dead
+Ossen, what supplies should we bring into the Old Crown Catacombs? 9481 episode24,memory28,memory31,memory33,episode8
+• Ossen [npc.ossen] — person, reads a temple warden's ledger and weighs reading it against taking the stair; voice: breathes urgent warnings in tight, clipped words when d
+  last witnessed at Old Crown Catacombs › part 3 of level 2 (minute 785, historical); status: dead
+- Ossen status dead (since Day 1, 13:05)
+- [Day 1, 09:15] Adventurers' Guild hall, Alderwatch: Alaric: "Ossen, what supplies should we bring into the Old Crown Catacombs?"
+I remember the 20 gold registration at Alderwatch. 9144 episode24,episode5
+Ossen [npc.ossen] — NOT PRESENT; last witnessed at Old Crown Catacombs › part 3 of level 2 (minute 785, historical). status: dead; shared with Alaric: travelled in his par
+- [Day 1, 09:15] Adventurers' Guild hall, Alderwatch: Alaric: "*i pay the 20 gold and finish the registration*"
+- HARD FACT: Ossuary Lord status dead
+- HARD FACT: Ossen status dead
+How did Ossen die? 9347 episode24,memory31,memory33,memory26
+• Ossen [npc.ossen] — person, reads a temple warden's ledger and weighs reading it against taking the stair; voice: breathes urgent warnings in tight, clipped words when d
+  last witnessed at Old Crown Catacombs › part 3 of level 2 (minute 785, historical); status: dead
+- Ossen status dead (since Day 1, 13:05)
+Gildenrang Atelier / Mitgliedschaft / Kontext Proven Proven Novice
+Abstand + 0 Status / Kampferinnerung / alter Faden true false true
+Abstand + 5 Status / Kampferinnerung / alter Faden true true true
+Abstand + 50 Status / Kampferinnerung / alter Faden true true true
+Abstand + 500 Status / Kampferinnerung / alter Faden true true true

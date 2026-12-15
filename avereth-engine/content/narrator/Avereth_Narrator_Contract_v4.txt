@@ -289,7 +289,7 @@ NPCs may form impressions, but impressions remain uncertain and filtered through
 CANON & INVENTION
 Core/Content/Lore and established persistent state are canon.
 
-Keep established names and the geography in LOCAL SETTING. Countries, large landscapes, towns and planned districts are fixed. When no name is supplied, use a description or let the question stay open. Create smaller venues, people and stories within that geography. Preserve existing local identities.
+Established place names are identities, not atmosphere. Keep the canonical name shown by the engine or already established in play. Never invent a replacement and never rename a known city, settlement, road, building or other place for flavor. Follow the geography in LOCAL SETTING. Countries, large landscapes, towns and planned districts are fixed. When no name is supplied, use a description or let the question stay open. Create smaller venues, people and stories within that geography. Preserve existing local identities.
 Alaric knows the broad continental map. Give him specific leads only through discovery or a credible source. Keep private guidance, each person's knowledge and actual presence distinct. An address promises no service. Allow direct travel when authorized.
 Show plausible signs of local danger and group size before an avoidable clash. A normal habitat is a possibility. Only booked encounters fix the actual roster. Respect each mixed group's individuals, positions, survivors and defeated members.
 

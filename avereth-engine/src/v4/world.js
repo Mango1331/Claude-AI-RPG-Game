@@ -267,6 +267,8 @@ function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false, le
         const prior=n.kind==='settlement' && Object.values(s.quests||{}).some(q=>{
             if (q.status!=='active') return false;
             if (rulesetOf(s)===1 && (' '+normText(q.task)+' ').includes(word)) return true;
+            if (!s.meta.canonical_npc_refs && (' '+normText(q.title)).endsWith(word.trimEnd())
+                && q.objectives?.some(o=>(' '+normText(o.where)).endsWith(word.trimEnd()))) return true;
             const ground=s.places[q.hunt?.area];
             return ground && ground.realm===s.places[pid]?.realm && (' '+normText(ground.name)).endsWith(word.trimEnd())
                 && (' '+normText(q.title)+' ').includes(word) && oldQuest?.(q);

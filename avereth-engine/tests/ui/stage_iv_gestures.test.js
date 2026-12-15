@@ -98,7 +98,8 @@ test('IV | Long Lunge plants a longer stance and straightens the arm, with or wi
     assert.equal(stageSlots(here.cast,b).trips.size,0);
     assert.deepEqual(a.at(-1).hits.map(h=>h.target),[target]);
     assert.deepEqual(b[0].hits.map(h=>h.target),[target]);
-    assert.deepEqual(a.at(-1).recipe,b[0].recipe);
+    assert.equal(b[0].recipe.variant,'deep');
+    assert.deepEqual(a.at(-1).recipe,{...b[0].recipe,variant:'spring'});
     assert.equal(b.length,1);
 });
 

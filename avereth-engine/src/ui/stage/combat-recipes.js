@@ -120,7 +120,7 @@ function design(e,actor) {
 
 // 'strike' is zero-based among the actual hits on one target. A band
 // including several figures gets a single beat and a single release.
-export function recipeFor(e,actor,hits=[],strike=0,count=1) {
+export function recipeFor(e,actor,hits=[],strike=0,count=1,prior) {
     const [fx,source] = design(e,actor);
     const base = timing[fx], projectile = projectiles.has(fx);
     const composed = source==='composed' ? e.motion : null;
@@ -138,9 +138,29 @@ export function recipeFor(e,actor,hits=[],strike=0,count=1) {
     const recovery = hits.some(h=>h.defeated) ? Math.max(2560,base.release+750) :
         strike+1<count ? 780 : base.release;
     const duration = contact + recovery;
+    const parts=partsFor(fx,element,scale);
+    // Keep family defaults for learned and generated actions. In particular a
+    // spear thrust and the fixed Rogue attack can share a pose, but not a take.
+    let variant;
+    if(e.kind==='sidestep')variant='duck';
+    if(source==='fixed')switch(e.skill){
+        case 'mage.arcane_wave':parts.wave='rift';break;
+        case 'warrior.cleave':variant='falling';break;
+        case 'warrior.deflect':variant='high';break;
+        case 'rogue.razor_cut':variant='cross';break;
+        case 'rogue.piercing_thrust':variant='low';break;
+        case 'rogue.long_lunge':
+            // resultView emits a record's own approach immediately before
+            // the action. Its final attack band alone is always ENGAGED.
+            variant=prior?.kind==='path' && prior.when==='before' && prior.step==null &&
+                prior.actor===e.actor && prior.round===e.round && prior.slot===e.slot &&
+                prior.focus===e.target && e.target && Number.isFinite(prior.from) &&
+                Number.isFinite(prior.to) && prior.from!==prior.to ? 'spring':'deep';
+            break;
+    }
     return {id:e.skill || 'action.'+e.kind,source,pose:fx,fx,element,scale,projectile,area:areas.has(fx),
         windup,contact,duration,peak:(projectile ? windup : contact)/duration,
-        parts:partsFor(fx,element,scale),sound:base.sound,charge,impact,strike,count};
+        parts,variant,sound:base.sound,charge,impact,strike,count};
 }
 
 export function phaseAt(b,t) {

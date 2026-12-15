@@ -31,7 +31,7 @@ function study(sample){
     const beat=bone || wolf || score.find(b=>b.e.actor==='pc' && !['enter','walk','run','idle'].includes(b.recipe.fx)) || score[0];
     const recipe=beat?.recipe,fx=recipe?.fx;
     const takes=sample.plan ? carry : wolf ? {normal:'Trab',bound:'Sprünge'} : extras[fx] || {};
-    const initial=recipe?.parts.wave!=='off' && fx==='wave' ? recipe.parts.wave:Object.keys(takes)[0];
+    const initial=recipe?.parts.wave!=='off' && fx==='wave' ? recipe.parts.wave:recipe?.variant ?? Object.keys(takes)[0];
     return {fx,takes,initial,recipe,who:beat?.e.actor};
 }
 
@@ -72,7 +72,7 @@ export function recipeDesk(onchange){
                 if(fx==='wave')c.wave=id;
                 draw();onchange();
             });
-            if(id===initial)take.title='Vorauswahl in IV';
+            if(id===initial)take.title='Standard der Spielbühne';
             row.append(take);
         }
         const editable=r && Object.values(r.parts).some(id=>id!=='off');
@@ -125,7 +125,7 @@ export function recipeDesk(onchange){
                 for(const b of score){
                     const r=b.recipe;
                     if(b.e.actor!==who || r.fx!==fx)continue;
-                    r.variant=take===initial || fx==='wave' ? undefined:take;
+                    if(take!==initial && fx!=='wave')r.variant=take;
                     r.parts=composeParts(r.parts,c,solo);
                     r.element=c.element || r.element;
                     r.scale*=c.scale==='big'?1.26:c.scale==='small'?.73:1;

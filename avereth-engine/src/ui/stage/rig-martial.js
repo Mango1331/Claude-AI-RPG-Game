@@ -1,5 +1,5 @@
-// The first entry in each family is its stage default. Alternate movement
-// studies are selected by the local gallery only, never by an engine roll.
+// Family fallbacks come first. Specific starter takes live in combat-recipes.
+// The gallery can still select every take, including the previous default.
 export const gestureVariants={
     slash:{diagonal:'Diagonaler Hieb',level:'Querschlag',rising:'Von unten'},
     heavy:{overhead:'Überkopf',shoulder:'Über die Schulter',low:'Tiefer Schwung'},

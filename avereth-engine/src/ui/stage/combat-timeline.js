@@ -74,8 +74,8 @@ export function combatResult(api) {
 export function battleScore(result) {
     const {timeline}=result,score=[];
     const actors=new Map((result.cast || []).map(f=>[f.id,f]));
-    function emit(e,hits=[],enter=[],strike=0,count=1) {
-        const recipe=recipeFor(e,actors.get(e.actor),hits,strike,count);
+    function emit(e,hits=[],enter=[],strike=0,count=1,prior) {
+        const recipe=recipeFor(e,actors.get(e.actor),hits,strike,count,prior);
         const {contact,duration}=recipe;
         // Keep the original coarse poses available to the fallback renderer.
         let pose='guard';
@@ -86,7 +86,7 @@ export function battleScore(result) {
         score.push({e,enter,hits,pose,recipe,duration,contact});
     }
     for(let i=0;i<timeline.length;i++) {
-        const e=timeline[i],hits=[],enter=[];
+        const e=timeline[i],prior=timeline[i-1],hits=[],enter=[];
         if(e.kind==='enter') {
             enter.push(e);
             while(timeline[i+1]?.kind==='enter')enter.push(timeline[++i]);
@@ -109,12 +109,12 @@ export function battleScore(result) {
                 for(const [index,hit] of hits.entries()) {
                     const event=index?{...e,cost:null,ammo:null,restore:null,
                         text:(e.skillName || 'Angriff')+' · Treffer '+(index+1)+'/'+hits.length}:e;
-                    emit(event,[hit],[],index,hits.length);
+                    emit(event,[hit],[],index,hits.length,prior);
                 }
                 continue;
             }
         }
-        emit(e,hits,enter);
+        emit(e,hits,enter,0,1,prior);
     }
     return score;
 }

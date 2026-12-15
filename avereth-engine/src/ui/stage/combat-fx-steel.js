@@ -15,16 +15,23 @@ function sweep(c, { fx, source, targets, colors, r, flight, age, strike }) {
     const W = (right-left)*.5 + r*(wide ? 1.28 : short ? .97 : 1.13);
     const H = r*(wide ? .5 : heavy ? 1.53 : quick ? .61 : .93);
     const up = (short && fx !== 'guarded') !== !!(strike%2);
-    const p = .69 * flight**1.81 + .31*ease(age/duration);
+    const p = .69 * flight**1.48 + (wide ? .05 : .31)*ease(age/duration);
     const depth = r * (heavy || wide ? .36 : quick ? .105 : .18);
     c.save();
     c.globalAlpha *= ease(flight*1.6) * (1 - ease(age / duration));
     c.translate(x, y);
     c.scale(Math.sign(x-source.x) || source.facing || 1, up ? -1 : 1);
     // Keep the edge at the victim's centre at contact.
+    const startX = wide ? W : Math.min(W, Math.abs(x - source.x)*.83);
     const tip = t => {
-        const u = (t-.69)*2;
-        return [W*(u - (heavy ? .55 : .13)*u*u), H*(u + (wide ? -.73 : .43)*u*u)];
+        if (wide) {
+            const u = (t-.35)/.35;
+            return [W*u, H*(.21 - .81*u*u)];
+        }
+        const u = (t-.69)/.69;
+        const dx = u < 0 ? startX*u : W*u;
+        const lift = heavy ? .85 : .55;
+        return [dx + (heavy ? Math.sin(Math.PI * u)*W*.065 : 0), H*u*(1+lift*(u+.3))];
     };
     const [tx, ty] = tip(p);
     glow(c, tx, ty, r*.73, light, .58);
@@ -45,7 +52,7 @@ function sweep(c, { fx, source, targets, colors, r, flight, age, strike }) {
             const width = Math.sin(i*Math.PI/32)*depth;
             c.lineTo(a + width, b - width);
         }
-        const g = c.createLinearGradient(-W, -H, tx, ty);
+        const g = c.createLinearGradient(-W, wide ? -.55*H : -H, tx, ty);
         g.addColorStop(0, shade+'00');
         g.addColorStop(.52, light+'a8');
         g.addColorStop(1, edge);

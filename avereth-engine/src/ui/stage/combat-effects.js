@@ -71,7 +71,7 @@ export function paintBattle(c, beat, elapsed, source, target, variant, actors = 
     // projections without IDs pass the target array in exact strike order.
     const targets = [], contacts = [];
     for (const [i,actor] of target.entries()) {
-        const hit = actor.id == null ? hits[i] : hits.find(h => h.target === actor.id);
+        const hit = actor.id == null || actor.id === hits[i]?.target ? hits[i] : hits.find(h => h.target === actor.id);
         if (!hit) continue;
         targets.push(actor);
         contacts.push(hit);
@@ -107,6 +107,6 @@ export function paintBattle(c, beat, elapsed, source, target, variant, actors = 
         if (fx === 'charge' && age < .24) footwork(c, data);
     }
     for (const [i,actor] of targets.entries()) impact(c, data, actor, contacts[i]);
-    if (actors.length > targets.length+1) spare(c, actors, source, targets);
+    if (actors.length) spare(c, actors, source, targets);
     c.restore();
 }

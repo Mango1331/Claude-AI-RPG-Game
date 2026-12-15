@@ -55,6 +55,33 @@ export function wave(c, { hand, targets, source, r, flight, age, time, colors, d
     c.globalAlpha *= ease(flight * 5) * (1 - ease(after));
     glow(c, x, source.feet, w + r, light, .59, .15);
     glow(c, x, y, w + 1.37*r, shade, .46, .71);
+    // A translucent wake detaches from the crystal after launch. In the
+    // middle it folds into itself, then its strands feed the same crest.
+    const build = Math.sin(flight*Math.PI)**.72;
+    if (build > .005) {
+        const dx = x-hand.x, dy = y-hand.y;
+        const span = Math.hypot(dx, dy);
+        const length = Math.min(span*.92, r*4.25) * build;
+        c.save();
+        c.translate(x,y);
+        c.rotate(Math.atan2(dy,dx));
+        const trail = c.createLinearGradient(-length,0,0,0);
+        trail.addColorStop(0, shade+'00');
+        trail.addColorStop(.26, shade+'39');
+        trail.addColorStop(1, light+'ed');
+        const height = r * build;
+        for (let i=0; i<10*detail; ++i) {
+            const z = i/(10*detail)-.42;
+            const y = z*height*1.94;
+            const sway = height*Math.sin(time*5+i*.35)*.83;
+            c.beginPath();
+            c.moveTo(-length,y*.46);
+            c.bezierCurveTo(-length*.7,sway,-length*.38,y-sway,0,y);
+            paint(c, trail, height*.31, .56);
+            paint(c, trail, 1.6);
+        }
+        c.restore();
+    }
     c.translate(x, y);
     c.rotate(angle);
     const crest = u => h*(1.32*u*u - .87 + .064*Math.sin(u*8 + time*8) + .043*Math.sin(u*16 - time*11));
@@ -68,8 +95,8 @@ export function wave(c, { hand, targets, source, r, flight, age, time, colors, d
     };
     const g = c.createLinearGradient(0, -.92*h, 0, h);
     g.addColorStop(0, edge);
-    g.addColorStop(.21, light + 'b8');
-    g.addColorStop(.62, shade + '89');
+    g.addColorStop(.21, light + 'd0');
+    g.addColorStop(.62, shade + '85');
     g.addColorStop(1, shade + '00');
     front(0, 0);
     c.lineTo(.9*w, h);
@@ -81,8 +108,22 @@ export function wave(c, { hand, targets, source, r, flight, age, time, colors, d
         front(depth, time*4+i);
         paint(c, i%3 ? light : edge, 1+2*depth, .59*(1-depth)**2);
     }
+    // Feathered refractions run down the inside of the front. Their ends
+    // vanish into the wake, leaving the edge continuous even on a wide band.
+    for (let i=0; i<32*detail; ++i) {
+        const u = noise(i)*1.95 - .975;
+        const p = (time*.97+noise(i+57))%1;
+        const x = w*u, y = crest(u);
+        const dy = h * (.28+noise(i+17)*.7);
+        const bend = u*h*.42 + .17*h*Math.sin(time*5 + i);
+        c.beginPath();
+        c.moveTo(x, y);
+        c.quadraticCurveTo(x-bend, y+dy*.39, x-.57*bend, y+p*dy);
+        c.quadraticCurveTo(x-.57*bend, y+dy*.42, x+.079*w, y+.037*h);
+        paint(c, i%3 ? light : edge, 0, .37*Math.sin(p*Math.PI));
+    }
     front(0, 0);
-    paint(c, light, .27*h, .27);
+    paint(c, light, .27*h, .36);
     paint(c, light, .094*h, .7);
     paint(c, edge, .035*h);
     paint(c, '#f4ffff', 1.6);
@@ -108,8 +149,8 @@ export function wave(c, { hand, targets, source, r, flight, age, time, colors, d
 // frame as the core so the spear keeps its point on very short casts too.
 function lance(c, length, radius, time, colors, detail) {
     const [shade, light, edge] = colors;
-    const L = Math.min(radius*3.48, Math.max(radius*1.32, length*1.06));
-    const h = Math.min(radius*.45, L*.24);
+    const L = Math.min(radius*3.84, Math.max(radius*1.54, length*1.24));
+    const h = Math.min(radius*.48, L*.21);
     glow(c, -L*.44, 0, L*.78, shade, .72, .57);
     glow(c, -L*.28, 0, L*.43, light, .8, .65);
     const g = c.createLinearGradient(-L, 0, 0, 0);
@@ -129,6 +170,13 @@ function lance(c, length, radius, time, colors, detail) {
         paint(c, g, 0, .81);
         paint(c, i%3 ? light : edge, .94, Math.sin(p*Math.PI)*.82);
     }
+    for (let i=0; i<16*detail; ++i) {
+        const p = (time*2.7 + noise(i*3+73)) % 1;
+        const X = -(.29+p*.79)*L;
+        const Y = (i%2 ? 1 : -1)*h*(.5+noise(i)*.67)*Math.sin(p*Math.PI);
+        glow(c, X, Y, h*(.29+noise(i)*.49), i%2 ? light : shade, .83*(1-p));
+        gem(c, X, Y, h*.46, h*.048, edge, 1-p);
+    }
     // Serrated shoulders, two facets and an incandescent spine.
     polygon(c, [0,0, -.37*L,-.51*h, -.29*L,-.16*h, -.97*L,0,
         -.29*L,.16*h, -.37*L,.51*h]);
@@ -145,7 +193,7 @@ function lance(c, length, radius, time, colors, detail) {
     }
 }
 
-export function projectile(c, { hand, fx, r, targets, colors, flight, age, time, detail }) {
+export function projectile(c, { hand, fx, r, targets, colors, flight, age, time, detail, element }) {
     if (flight <= 0 || age > .14) return;
     const [shade, light, edge] = colors;
     const fire = fx === 'flame', base = fx === 'spark';
@@ -165,12 +213,28 @@ export function projectile(c, { hand, fx, r, targets, colors, flight, age, time,
         else {
             const R = r * (base ? .19 : .34);
             glow(c, -R, 0, R*4.2, shade, .73);
+            if (element === 'ice') {
+                for (let i=0; i<7; ++i) {
+                    const p = (time*1.67 + i/7)%1;
+                    gem(c,-R*p*5, (noise(i)-.5)*R*2, R*.7, R*.19, edge, 1-p);
+                }
+            }
+            if (element === 'fire') {
+                for (let i=0; i<14*detail; ++i) {
+                    const p = (time*2.36 + noise(i))%1;
+                    const x = -R*(.82+4*p), y = R*(noise(i*3)-.5-p*p);
+                    glow(c, x,y,R*.93, i%3 ? light : shade, .88*(1-p));
+                    gem(c, x,y,R*.39, R*.053,edge,1-p);
+                }
+            }
             for (let j = 0; j < (base ? 2 : 5); ++j) {
                 c.beginPath();
                 for (let k = 0; k <= 22; ++k) {
                     const d = k/22;
                     const x = -Math.min(.93*L, R*8) * d;
-                    const y = Math.sin(time*17 - d*10 + j*2.4) * R * Math.sin(d*Math.PI);
+                    const shape = element === 'lightning' ? 3*(noise(k*5 + Math.floor(time*15)+j*2)-.5)
+                        : Math.sin(time*17 - d*10 + j*2.4);
+                    const y = shape * R * Math.sin(d*Math.PI);
                     c.lineTo(x, y);
                 }
                 paint(c, light, R*.38, .32);

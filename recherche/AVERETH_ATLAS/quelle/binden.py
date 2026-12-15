@@ -62,6 +62,8 @@ def landart(k):
         b=z.Sheet(k,pol)
         base,ground,labels=b.land_art()
         paths,streams=b.network()
+        # Einheitliches Meer auch an breiten Fensterrändern.
+        base=re.sub('^<rect [^>]+/>',z.rect(-8000,-8000,16000,16000,'url(#tief)'),base)
         # Kartenraum bleibt in Kontinentkoordinaten, auch bei lokalen Ausschnitten.
         sea=f'<g transform="scale({1/b.s}) translate({-b.dx} {-b.dy})">'+base+'</g>'
         pack(k+'-'+suffix,'<defs>'+b.defs+'</defs><g id="sea">'+sea+'</g><g id="ground">'+ground+'</g><g id="rivers">'+paths+'</g>'+z.draw(b.focus,'none','#402f21',1.25)+z.draw(b.focus,'none','#f8e9be',.58)+z.rect(0,0,1800,1250,'url(#grain)','opacity=".3"'))
@@ -69,7 +71,7 @@ def landart(k):
 def country(k):
     r,c,sites,roads=land(k)
     _,name,sub,color,rules=BLATT[k]
-    node(k,name,'realm','world',locate(LAND[k]),sub=sub,color=color,**outline(LAND[k]))
+    node(k,name,'realm','world',(1115,854) if k=='dusk' else locate(LAND[k]),sub=sub,color=color,**outline(LAND[k]))
     landart(k)
     for row,cell,lam in zip(chunk(k),c,r):
         pt,bio,no,n,beasts,custom=lam
@@ -86,8 +88,11 @@ def country(k):
     if k=='dusk':
         chain=next(ch for typ,road,ch in roads if road=='Königsstraße')
         pts=positions(chain,sites)[chain.index('Ashbridge'):chain.index('Blackgate')+1]
-        node0=atlas[k]
-        node0['escort']=[xy2(p) for p in pts]
+        atlas[k]['escort']=[xy2(p) for p in pts]
+        for part,g0 in parts_by_land[k]:
+            if sum(a.Length() for a in parts(line(pts).Intersection(g0),'LINESTRING'))>.01:
+                atlas[part]['via']=True
+                atlas[atlas[part]['up']]['via']=True
 def match(k,pos):
     q=point(pos)
     key,shape=min(parts_by_land[k],key=lambda item:item[1].Distance(q))

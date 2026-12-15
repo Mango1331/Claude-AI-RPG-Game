@@ -1,6 +1,7 @@
 import { rest, limb } from './rig-form.js';
 import { steps, collapse, gestures } from './rig-step.js';
-import { strike, spell } from './rig-cues.js';
+import { fist, spell } from './rig-cues.js';
+import { rogue } from './rig-rogue.js';
 import { warrior } from './rig-warrior.js';
 import { bowDraw } from './rig-bow.js';
 import { evade, boneSwipe, boneRecoil } from './rig-evade.js';
@@ -40,7 +41,8 @@ function twoLegs(type,action,weapon,recipe) {
     const bone=['skeleton','bones','gravekeeper'].includes(type)&&action==='fist'&&!weapon;
     const evadeAs=action==='dodge'?'duck':action==='sidestep'||action==='evade'?'sway':'';
     const moves=bone ? boneSwipe(variant) : evadeAs ? evade(variant||evadeAs,weapon) :
-        (action==='hit' && boneRecoil(variant,weapon)) || spell(action)||warrior(action,variant)||strike(action)||gestures(action,weapon);
+        (action==='hit' && boneRecoil(variant,weapon)) || spell(action)||warrior(action,variant)||
+        rogue(action,variant)||(action==='fist' && fist())||gestures(action,weapon);
     if(!moves)return breathing(start,type);
     // A larger body transfers more weight into the same local stroke.
     const weight=['chief','brute','ogre','warden'].includes(type)?1.28:1;
@@ -50,6 +52,9 @@ function twoLegs(type,action,weapon,recipe) {
         p.body*=weight;
         p.chest=p.body;
         p.cape*=weight;
+        // At deep crouches fold the loose hem back over the rear leg.
+        // Leave plate armour and the original spell cues alone.
+        if((type==='rogue'||type==='mage') && p.y>132)p.skirt+=(p.y-132)*1.76;
         if(claws) {
             p.head+=8*drive;
             p.jaw=22*drive;

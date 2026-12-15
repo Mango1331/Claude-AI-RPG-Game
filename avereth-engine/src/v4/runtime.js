@@ -1516,7 +1516,10 @@ function replyWorld(chat, id, content, state, answer, { ms = null, repaired = fa
     const planned = rec(player)?.events?.findLast((e) => e.t === 'cmd.interpreted')?.d?.commands || [];
     // T2 (Mechanikrunde, ENT-421): the bands the engine booked with his message (his step, his approach): the reply tells them
     const booked = (rec(player)?.events || []).filter((e) => e.t === 'scene.position').map((e) => ({ id: e.d.id, band: e.d.band }));
-    return replyTurnV4(state, content, answer, { msg: id, prose: chat[id].mes, ms, repaired, invalid, planned, moves, booked, chronicle: state.encounter || state.last?.outcome?.kind === 'combat' ? combatChronicle(chat.slice(0, id), messageEvents) : null });
+    // A reply (also a regenerated one) still belongs to the contract of
+    // its booked player turn. The next newly planned turn uses the atlas.
+    const legacyMap=/^plan-c0\./.test(rec(player)?.plan?.version || '');
+    return replyTurnV4(state, content, answer, { legacyMap, msg: id, prose: chat[id].mes, ms, repaired, invalid, planned, moves, booked, chronicle: state.encounter || state.last?.outcome?.kind === 'combat' ? combatChronicle(chat.slice(0, id), messageEvents) : null });
 }
 
 /**

@@ -1263,7 +1263,7 @@ export function buildContext(state, content, opts = {}) {
         // Arch-Paket 3 (§13.4.5): the populations of the areas that matter now – where he is, where this turn's ways go, and
         // the areas of his active hunts
         const goals=(opts.outcome?.auth?.gos || []).filter(g=>!g.after && !g.guide && state.places[g.to] && !['unknown','false'].includes(state.places[g.to].known)).map(g=>g.to);
-        const brief=state.mode!=='creation' && !opts.systemQuery && localBrief(state,goals,input);
+        const brief=plan2 && state.mode!=='creation' && !opts.systemQuery && localBrief(state,goals,input);
         if (brief) add('world_area',brief,0);
         const populations = localPops(state,goals,input);
         if (populations.length) add('world_populations', `ESTABLISHED WORLD POPULATIONS — fixed independently of Alaric; do not rescale, rename or replace them to make a contract easy. New individuals there use this supported kind, not unrelated weak wildlife. No mandatory attack or automatic spawn.\n${populations.map(p => `${state.places[p.area].name}: ${p.species}, body-plan ${p.anchor}, individual levels ${p.levels.join('-')}${p.regional ? `, typically ${p.group.join('-')}, ${p.sign}.` : '; count and risk follow the actual encounter/contract, not his level.'}`).join('\n')}`, 0);
@@ -1397,6 +1397,7 @@ export function buildContext(state, content, opts = {}) {
     const dungeonQuestion = /\b(?:dungeons?|deeper|lower|floors?|levels?|guardians?|seals?)\b/i.test(input);
     const accessRoot = dun || (namedDungeons.length === 1 ? namedDungeons[0] : !namedDungeons.length && dungeonQuestion && near.length === 1 ? near[0] : null);
     const access = v4 && accessRoot ? guardianAccessLines(state, accessRoot, { floor: dun ? Math.max(1, livingFloorAt(state, state.scene.at)) : null }) : [];
+    let witnessedFight=null;
     // The last fight may be outside the actual chat window even when its turn is recent.
     // Only recall a witnessed death in response to an explicit question about that person.
     if (v4 && !state.encounter && /\b(die[ds]?|killed|death|fell|starb|gestorben|tod|gefallen|getötet)\b/i.test(input || '')) {
@@ -1404,12 +1405,13 @@ export function buildContext(state, content, opts = {}) {
             && e.name && mentioned(nameOf(state,e.id),normText(input))).map(e=>e.id));
         const m = state.memories.findLast(m=>m.kind==='combat' && m.turn > state.turn-(opts.recentTurns??4)
             && m.witnesses?.includes('pc') && m.who?.some(id=>lost.has(id)));
-        if (m) add('witnessed_fight','WITNESSED FIGHT (history, not proof of the final blow): '+memoryText(state,m,null),1);
+        if (m) witnessedFight='- WITNESSED FIGHT (history, not proof of the final blow): '+memoryText(state,m,null);
     }
     // relevant memories / facts / quests / threads
     const rel = retrieveRelevant(state, content, { input, lastReply, budget, pinnedIds: new Set(pinned.map((f) => f.id)), recentTurns: opts.recentTurns ?? DEFAULT_RECENT_TURNS, weights: opts.weights });
     const relHead = 'RELEVANT (retrieved from the campaign record):', relLines = rel.items.map((s) => `- ${s.item.label}`);
-    if (rel.items.length) add('relevant', `${relHead}\n${relLines.join('\n')}`, 2, false, { head: relHead, entries: relLines });
+    if (witnessedFight) relLines.unshift(witnessedFight);
+    if (relLines.length) add('relevant', `${relHead}\n${relLines.join('\n')}`, 2, false, { head: relHead, entries: relLines });
     // lore: the current realm entry + entries whose key phrases occur in this turn's text. Off when the descriptive
     // world lore comes from the narrator card's SillyTavern lorebook (docs/LOREBOOK.md): one copy, not two
     const lorePicked = opts.lore === false ? [] : pickLore(content, realmId, scan, Math.max(100, Math.floor(budget * 0.2)));

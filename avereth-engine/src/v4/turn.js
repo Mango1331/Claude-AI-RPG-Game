@@ -162,8 +162,8 @@ export function* storySequence(state, content, text, { msg = null, commands = []
  * Apply the extractor's answer to the reply of a V4 campaign turn (story or V3-routed): the firewall, then the world.
  * @returns see world.js applyWorld; plus `extraction` for the record
  */
-export function replyTurnV4(state, content, answer, { msg = null, prose = '', ms = null, source = 'extractor', repaired = false, chronicle = null, invalid = [], planned = [], moves = null, booked = [] } = {}) {
-    const r = applyWorld(state, content, answer, { msg, prose, chronicle, invalid, planned, booked });
+export function replyTurnV4(state, content, answer, { msg = null, prose = '', ms = null, source = 'extractor', repaired = false, chronicle = null, invalid = [], planned = [], moves = null, booked = [], legacyMap=false } = {}) {
+    const r = applyWorld(state, content, answer, { legacyMap, msg, prose, chronicle, invalid, planned, booked });
     const s = r.state;
     // Fachplan Reise/Ort/Szene §4.1 (E2): the diagnosis of this reply's movement (moves: the parser's and the world's counts)
     const counted = { ...(moves || {}) };

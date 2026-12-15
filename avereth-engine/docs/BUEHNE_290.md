@@ -1,10 +1,12 @@
-# Avereth · Spielbühne IV Plus mit Heldenatelier, Handel und Gesamtatlas .293 für SillyTavern 1.19.1
+# Avereth · Spielbühne IV Plus mit Heldenatelier, Handel und lebendiger Welt .294 für SillyTavern 1.19.1
 
-Engine `4.3.0-c.6.6.293` auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner`. Grundlage ist der Atlasstand .292 `2d6d393d` mit Handel .291 einschließlich Spielbühne IV Plus. Der Planer bleibt bei `plan-c0.9-p03`.
+Engine `4.3.0-c.6.6.294` auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner`. Enthält das Heldenatelier .293 und die Verträge der lebendigen Welt.
 
 ## Ordner austauschen
 
-Wer .292, .291, .290 oder die Handelsprobe bereits eingerichtet hat, braucht nur den vollständigen neuen Erweiterungsordner. Bei geschlossenem ST den alten Ordner außerhalb des Erweiterungsverzeichnisses sichern. Den Ordner `avereth-engine` aus .293 einsetzen, eigene Medien übernehmen, ST neu starten und das Browserfenster mit geleertem Cache neu laden. Die Erweiterungsverwaltung muss `4.3.0-c.6.6.293` anzeigen. Karte, Narrator-Vertrag, Preset und Lorebook bleiben gleich. Kein neuer Spielstand erforderlich.
+ST schließen. Bisherige Erweiterung, Chats, Charakterkarte und persönliche Medien sichern. Die bisherige Erweiterung außerhalb der Extensions ablegen. Den vollständigen Ordner `avereth-engine` aus dem Paket einsetzen. Nur die eigenen Medien zurückkopieren. ST starten und mit Strg+F5 neu laden. Die Verwaltung muss `4.3.0-c.6.6.294` zeigen.
+
+Für bestehende Chats in der **vorhandenen** Charakterkarte die Description vollständig durch `content/narrator/Avereth_Narrator_Contract_v4.txt` ersetzen. Begrüßung und Chatzuordnung beibehalten. Das aktualisierte World Info aus dem Importordner einmal als Character Lore zuordnen und das aktualisierte V4-Preset importieren und aktivieren. Vorversionen deaktivieren. Kein Neustart der Kampagne erforderlich. Für neue Installationen enthält der Importordner auch die komplette Karte.
 
 ## Neu einrichten
 

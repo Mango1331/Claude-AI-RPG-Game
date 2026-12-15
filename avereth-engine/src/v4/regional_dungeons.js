@@ -26,7 +26,7 @@ export const designs={
  'dusk.scarp-hold':hall('goblin signal galleries and trained quill beetles','a torn signal cord above the old toll stair',
    floor('F','the last relay goes quiet and the signal kites drift down',[0,0,1],
      patrol([scout,scout,quill],[scout,quill,quill]),patrol([caller,scout],[scout,scout,scout,scout]),
-     key('the Toll Captain',scout,quill),master('the Throat of the Scarp',caller,scout))),
+     master('the Throat of the Scarp',caller,scout))),
  'dusk.howling-cleft':hall('a wolf run descending to warm bear dens','a hot updraft carries the sound of answering calls',
    floor('F','pawprints converge at an open steam vent below',[0,1],
      patrol(pack(5,dog),pack(3,dog)),patrol([cat],[dog,dog]),key('the Split Ear',dog,dog)),
@@ -45,19 +45,19 @@ export const designs={
      master('the Choir Shell',grit,lens))),
  'cael.crayfish-vault':hall('blind spring crayfish in flooded waterworks','frost flowers grow beside a hot outflow',
    floor('E','the spring runs cold for the first time in living memory',[1,2],
-     patrol([crab,crab,ray],[ray,ray]),key('the Plug',shell),master('the Pearl Diver',ray,crab))),
+     patrol([crab,crab,ray],[ray,ray]),patrol([shell],[shell,crab]),master('the Pearl Diver',ray,crab))),
  'ash.nine-furnaces':hall('abandoned crucibles haunted by cooling slag','the ninth throat draws air through a dead kiln',
    floor('E','an unused chimney exhales a ribbon of clear air',[0],
      patrol(pack(5,ember),[ember,ember,ash]),patrol([shell,ash],[shell,shell]),master('the Blue Draught',ash,ember))),
  'fang.heartwell':hall('ancestral grafts sheltering territorial spirits','water runs uphill along a root into a hollow trunk',
    floor('E','the root releases a cupful of clear water',[1,2],
-     patrol([root,shade],[root,root,root]),key('the Hollow Bark',bark,root),master('the Last Cutting',shade))),
+     patrol([root,shade],[root,root,root]),patrol([bark,root],[bark]),master('the Last Cutting',shade))),
  'nord.frozen-fold':hall('ice tunnels under the old winter pasture','an antler fence rings above blue ice',
    floor('E','for once the ice returns a true echo',[2],
      patrol([ice,frost],[ice,ice]),master('the White Plough',tusk))),
  'sued.thirteenth-gate':hall('a tidal archive guarded by shell colonies','a spiral of shell steps runs down below the tide',
    floor('F','the sluice coughs up a chain of empty shells',[0,1],
-     patrol([crab,crab,tide],pack(5,crab)),key('the Toll Ray',ray),master('the Drowned Clerk',tide,crab)))
+     patrol([crab,crab,tide],pack(5,crab)),patrol([ray],[ray,ray]),master('the Drowned Clerk',tide,crab)))
 };
 export function dungeonAddress(id) {
     const design=designs[id];

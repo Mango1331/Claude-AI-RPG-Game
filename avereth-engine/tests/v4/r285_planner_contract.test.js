@@ -55,7 +55,7 @@ function hard(o, report) {
 }
 
 test('P1 the prompt: one relation rule where travel_frame stood; the go lists relation, mark, after, guide, alone and no longer within; 7b no longer ties {scene} to an approach; V4-A keeps its prompt', () => {
-    assert.equal(PLANNER_VERSION, 'plan-c0.9-p03'); // Arch-Paket 4: plan-c0.8-exp-arch4 (unlisted, §13.6); Paket 1C (gold); .285 E3: plan-c0.6
+    assert.equal(PLANNER_VERSION, 'plan-c1.0-atlas'); // Arch-Paket 4: plan-c0.8-exp-arch4 (unlisted, §13.6); Paket 1C (gold); .285 E3: plan-c0.6
     assert.equal(vocab.version, 'cmd-1.12-exp-arch1'); // Paket 1C (gold); .285 E3: cmd-1.11
     const sys = plannerSystem(vocab);
     assert.ok(sys.includes(`\n\n${RELATION_RULE}\n\n`), 'a rule of its own in the story prompt');
@@ -208,7 +208,7 @@ test('P4 the whole turn: a plan with the new fields, valid or not, is one planne
         await prepareGenerationAsync(chat, content, { llm: async (req) => { calls.push(req.purpose); return answer; } });
         assert.deepEqual(calls, ['plan'], 'no planner repetition for the new fields');
         const r = rec(chat[61]);
-        assert.equal(r.plan.version, 'plan-c0.9-p03');
+        assert.equal(r.plan.version, 'plan-c1.0-atlas');
         // the commands the engine receives (cmd.interpreted lists the commands the turn resolves)
         return r.events.find((e) => e.t === 'cmd.interpreted').d.commands;
     };
@@ -364,7 +364,11 @@ test('P9 Ruleset 1 keeps the planner prompt of plan-c0.5 (review of E3, round 2)
         const partyLine = (l) => l.startsWith('- party {');
         assert.deepEqual([was0.filter(partyLine).length, is0.filter(partyLine).length], [1, 1]);
         assert.equal(is0.find(partyLine), was0.find(partyLine).replace(' Only what the current player actually decides.', ` ${PARTY_HELP} Only what the current player actually decides.`));
-        const was = was0.filter((l) => !n2(l) && !partyLine(l)), is = is0.filter((l) => !n2(l) && !partyLine(l));
+        const mapRule=l=>l.startsWith('7a. ');
+        assert.match(was0.find(mapRule), /Return words such as/);
+        assert.match(is0.find(mapRule), /Viewing a map never moves him/);
+        const remaining=l=>!n2(l) && !partyLine(l) && !mapRule(l);
+        const was = was0.filter(remaining), is = is0.filter(remaining);
         // Mechanikrunde N6 A (ENT-422): Ruleset 2's use line (content/commands.json plan_summary) adds his use of a thing
         // where it is; Ruleset 1 keeps the use line of plan-c0.5
         // User29 P04: Ruleset 2's story prompt names a sprint before a fight in the move line (SPRINT_SCENE); a fight's and

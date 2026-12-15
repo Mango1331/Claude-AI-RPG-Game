@@ -122,7 +122,7 @@ function whole(g, label) {
 test('.282 campaign (Gesamtabnahme): start city, start board with its introductory hunt, a solo fight with sprints, anchor ownership, a partial settlement with swipe and regenerate, a merchant\'s standing price with an edit, save and load; only the expected model calls', async () => {
     await withForce(QUIET, async () => {
         const g = await newCampaign();
-        assert.deepEqual([BOARD_VERSION, PLANNER_VERSION], ['board-5.9', 'plan-c0.9-p03']); // Arch-Paket 4: plan-c0.8-exp-arch4 (unlisted, §13.6); Paket 1C: plan-c0.7-exp-arch1 (gold); .287 A3: board-5.8; User24: plan-c0.5 (LOCAL REACH way out); .285 E3: plan-c0.6 (the go's relation contract replaces it) User29 P31/P32: board-5.9 (recently completed work, shortened habitat copy).
+        assert.deepEqual([BOARD_VERSION, PLANNER_VERSION], ['board-5.9', 'plan-c1.0-atlas']); // Arch-Paket 4: plan-c0.8-exp-arch4 (unlisted, §13.6); Paket 1C: plan-c0.7-exp-arch1 (gold); .287 A3: board-5.8; User24: plan-c0.5 (LOCAL REACH way out); .285 E3: plan-c0.6 (the go's relation contract replaces it) User29 P31/P32: board-5.9 (recently completed work, shortened habitat copy).
 
         // ---- 1. the first story turn: the start city once, compactly (E3-C); registration at the desk the next turn
         // .287 (QUEST-06): the day's board goes up before the story tells his arrival (one generator call, here)

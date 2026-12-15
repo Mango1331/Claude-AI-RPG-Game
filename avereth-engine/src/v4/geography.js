@@ -45,7 +45,7 @@ export function matchAddress(s,n,parent) {
         if (r.type==='realm' || n.kind==='interior') return false;
         // Generic local names such as Old Quarry occur in many campaigns.
         // Match a map landmark only inside its specific named subarea.
-        if (r.type==='site') return parentOf(context,'wilderness')?.id===r.up;
+        if (r.type==='site') return n.kind==='site' && parentOf(context,'wilderness')?.id===r.up;
         if (['ward','service'].includes(r.type)) return town && parentOf(r,'settlement')===town
             && (context.kind!=='district' || r.up===context.id || r===context);
         return r.kind===n.kind || n.kind==='site' || (r.type==='scene' && n.kind==='wilderness');

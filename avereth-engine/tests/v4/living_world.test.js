@@ -135,6 +135,7 @@ test('World | every additional Dungeon is discoverable, lazy, classified private
         for (const e of establishEvents(s,c,p.id)) applyEvent(s,e);
         const x=s.dungeons[p.id], first=x.run.floors[1].slots[0];
         assert.equal(establishEvents(s,c,p.id).length,0);
+        for (const f of Object.values(x.run.floors)) assert.equal(f.slots.filter(sl=>sl.role!=='minion').length,1);
         const members=Object.values(x.run.floors).flatMap(f=>f.slots.flatMap(sl=>sl.roster));
         for (const m of members) assert.ok(c.anchors.has(m.anchor));
         for (const kind of new Set(members.map(m=>m.anchor))) assert.equal(
@@ -173,7 +174,8 @@ test('World | Scarp Hold through the host, mixed encounter, player targets, save
     assert.ok(floor.cleared);
     const group=floor.slots.flatMap(sl=>sl.entities.map(id=>game.state().entities[id]));
     assert.equal(group.filter(e=>e.slot.role==='boss').length,1);
-    assert.equal(group.filter(e=>e.slot.role==='guard').length,1);
+    assert.equal(group.filter(e=>e.type!=='normal').length,1);
+    assert.ok(group.every(e=>e.looted && e.status==='dead'));
     assert.equal(group.filter(e=>e.anchor==='goblin_shaman').at(-1).profile.attack.range,'MEDIUM');
     assert.deepEqual(foldChat(snapshot).state.dungeons[root].run.floors[1].slots[0],seen);
 });

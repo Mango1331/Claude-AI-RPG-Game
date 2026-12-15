@@ -1,16 +1,16 @@
 # Avereth Engine
 
-**Heldenatelier, Handel und Weltatlas .293 auf der Spielbühne IV Plus** · [Installation, Bedienung und isolierte Tests](docs/BUEHNE_290.md)
+**Lebendige Welt, Heldenatelier, Handel und Gesamtatlas .294 auf der Spielbühne IV Plus** · [Installation, Bedienung und isolierte Tests](docs/BUEHNE_290.md)
 
 Deterministische Spiel-Engine für die Avereth-Kampagne als **SillyTavern-Extension**. Der Planner interpretiert die Spielerhandlung, die Engine bucht deterministische Fakten (Regeln, Würfel, Besitz, Geld, Kampf, Quests, Zeit), der Erzähler erzählt, der Extraktor erfasst gültige Weltfolgen. Keine Abhängigkeiten, kein Server, keine Datenbank; läuft im Browser (SillyTavern) und in Node (Tests).
 
-Auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner` gilt Build `4.3.0-c.6.6.293`. [Entscheidung und Abnahme auf main](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_WERKSTATT_CHARAKTER/UEBERNAHME.md)
+Auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner` gilt Build `4.3.0-c.6.6.294`. [Entscheidung und Abnahme auf main](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md)
 
-Solo, Party und Kampfhilfe nutzen dieselbe Positionslinie. Planner `plan-c0.9-p03`, Erzählerkarte `4.3.0-c.6.6.288`, Extractor `extract-6.2-exp-u30`, Deltas `delta-2.2-exp-u30`, Brett `board-5.9`. Die Schnittstelle für die Bühne steht in `src/ui/model/combat_view.js`.
+Solo, Party und Kampfhilfe nutzen dieselbe Positionslinie. Planner `plan-c1.0-atlas`, Erzählerkarte `4.3.0-c.6.6.294`, Extractor `extract-6.3-atlas`, Deltas `delta-2.3-atlas`, Brett `board-5.9`. Die Schnittstelle für die Bühne steht in `src/ui/model/combat_view.js`.
 
 ## Installation
 
-Für das Update von .291 genügt der vollständige Austausch des Erweiterungsordners bei geschlossenem ST. Karte, Preset und Lorebook bleiben unverändert. Persönliche Medien vor dem Austausch sichern. Bestehende Kampagnen können weitergespielt werden.
+Für den Wechsel auf .294 den vollständigen Erweiterungsordner ersetzen, den aktiven Kartenvertrag aktualisieren und die neue Fassung von Lorebook und V4-Preset auswählen. [Anleitung](docs/BUEHNE_290.md)
 
 Grundsätzlich:
 

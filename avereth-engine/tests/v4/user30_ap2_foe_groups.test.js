@@ -76,7 +76,7 @@ test('C30-08: the contract\'s count on one line, and five single lines with thre
     const person = content.deltaVocab.deltas.find((x) => x.type === 'person');
     assert.ok(person.fields.count && person.fields.more);
     assert.match(person.summary, /count, how many in all/);
-    assert.equal(EXTRACTOR_VERSION, 'extract-6.2-exp-u30');
+    assert.equal(EXTRACTOR_VERSION, 'extract-6.3-atlas');
 });
 
 test('A2: nobody twice – the group named again later is those here; an unnamed one of them on a line of its own is no seventh (group_unclear); those who come to join them (more) are new and of their group', async () => {

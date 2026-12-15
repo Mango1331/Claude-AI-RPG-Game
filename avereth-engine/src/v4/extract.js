@@ -57,7 +57,7 @@ const AWAY = O({ where: N(S()) });
 // User29 AP4 (Fachplan §6 P17, P19, P33): extract-6.1-exp-u29 – person distinct_from and returning (P17), gone also for
 // someone who stays behind while Alaric moves on (P19), object same_as and ENGINE GRANTED THIS TURN (P33, AP7)
 // User30 .289 (A2, C30-08): extract-6.2-exp-u30 – person count for a group of visible adversaries (delta-2.2-exp-u30)
-export const EXTRACTOR_VERSION = 'extract-6.2-exp-u30';
+export const EXTRACTOR_VERSION = 'extract-6.3-atlas';
 export const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
 const SERVICES = ['lodging', 'bath', 'laundry', 'meal', 'healing', 'training', 'other'];
 
@@ -150,6 +150,7 @@ const FORMAT_RULES = [
     'One JSON object per line: {"type":"<line type>", …its fields}. No list around the lines, no other wrapper, no prose, no code fences. Fields marked ? may be left out.',
     'Answer every asked step with one answer line {"type":"answer","step":"<number>", …the fields asked}.',
     'A known place, person, quest or object by its exact id from the CATALOG or PRESENT, copied; never invent an id. A new person, creature, object or place gets a short ref of your own on its own line; later lines of this answer use that ref. A place-ref is a known place id or the ref of a place line.',
+    'An engine formation uses one creature line with its listed ref and total. Never split the members into new groups. A regional sign alone creates no creature.',
     'Trade evidence: said is required for every NEW financial claim, including each offer line and coin.gift. For offer/bid said copy one continuous clause from the party who actually offers, with the total, without ellipses; pricing.quote/money.quote lie inside their own said. A price binds only as ONE total for exactly the line or the whole bid, in the reply\'s own words; a price per piece for several pieces, part prices without their sum or a count the reply leaves open is no binding price (pricing unknown, phase unclear). Never compute a total yourself. Third-party price advice is a fact, not an offer or bid.',
     'offer_line is {"what":string,"kind":"goods"|"service","service":"lodging"|"bath"|"laundry"|"meal"|"healing"|"training"|"other"|null,"qty":integer>=1,"price_gold":integer>=0,"said":string|null,"effect":"heal"|"restore_mp"|"restore_sta"|null,"teaches":teaches|null,"equipment":boolean|null,"base":string|null,"quality":string|null,"phase":"firm"|"conditional"|"unclear","condition":string|null,"pricing":pricing}.',
     'pricing is {"basis":"total","quote":"the exact money words of the whole line or bid"} or {"basis":"unknown"}. phase "firm" only when that side offers this price NOW and only Alaric\'s acceptance is missing; "conditional" when something other than Alaric\'s own choice, acceptance or payment must still happen first (a delivery, another\'s leave, a later day; condition says what): "if you want it", "paid now" and what the service includes are firm; "unclear" otherwise. money is {"quote":"the exact words of the gold handed over, with the full amount"}.',

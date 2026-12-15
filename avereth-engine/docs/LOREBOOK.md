@@ -9,6 +9,10 @@
 
 **Ergebnis:** Die vorgeschlagene Aufteilung ist besser als der bisherige Stand und ist umgesetzt. Das Lorebook selbst hatte messbare Trigger-Fehler; sie sind in **v0.11** behoben (`lorebook/Avereth_World_Lore_v0.11.json`).
 
+## Atlasfassung .294
+
+Die bestehende Dateizuordnung v0.15 bleibt erhalten. Die Einträge 0, 1, 2, 29, 36 und 47–49 beschreiben die feste Welt und ihre Bewohner. Konkrete Ziele, Populationen und gebuchte Gegner stammen aus dem Spielstand und dem begrenzten Ortskontext. Die aktualisierte Datei ersetzt die bisherige Character Lore. Nur eine Fassung aktivieren.
+
 ## Autoritäts-Aufteilung
 
 | Ebene | besitzt |

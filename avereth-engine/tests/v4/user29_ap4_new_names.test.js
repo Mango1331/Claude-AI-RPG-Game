@@ -77,6 +77,6 @@ test('P18 prompt: one short NEW NAMES line with the priority rule in the narrato
     assert.ok(ctx.includes(newNamesLine(g.state(), content)));
     const contract = fs.readFileSync(new URL('../../content/narrator/Avereth_Narrator_Contract_v4.txt', import.meta.url), 'utf8');
     assert.equal(contract.split('\n')[1], NARRATOR_CONTRACT_REVISION);
-    assert.equal(NARRATOR_CONTRACT_REVISION, 'Contract revision: 4.3.0-c.6.6.288');
+    assert.equal(NARRATOR_CONTRACT_REVISION, 'Contract revision: 4.3.0-c.6.6.294');
     assert.match(contract, /A new person never takes the name of a person already known in the story; when the engine block lists NEW NAMES/);
 });

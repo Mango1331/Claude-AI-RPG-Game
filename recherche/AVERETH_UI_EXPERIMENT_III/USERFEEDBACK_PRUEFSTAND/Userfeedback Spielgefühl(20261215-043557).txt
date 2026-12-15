@@ -1,0 +1,20 @@
+Okay alles nach einander aus Prüfstand:
+Mage: Für die erste abnahme mag ich nur arcane Wave nicht. die Drehung der Wave ist nicht schön ich habe es mir eher wie eine Schockwelle vorgestellt wobei das natürlich sagen würde es drifft short und medium beim durchlaufen. aber da will ich noch mehr andere Beispiele haben mit viel gestaltungsfreiheit. die anderen spells sind gut im Moment. 
+
+Warrior: da will ich mehr. die Arme sehen komisch aus bei den Attacken und die Animationen Basic attack ist okay aber Cleave stelle ich mir anders vor mehr wie ein cone wieder so ein swipe from left to Right. falls man das in 2D anders darstellen kann. einfach nochmal mehr Beispiele und fokus auf die Armbewegung beim schwertschwingen.
+
+Rogue: Bei Rogue das selbe die Arme und die Animationen. die sind hier so eintönig und das selbe gefühlt Fan of Blades habe ich mir mehr vorgestellt wie gant viele dagger werden geworfen und treffen alles in der range dann. da will ich auch einfach mehr Beispiele auf jedenfall für jeden skill. Long Lunge is auch kein Lunge hier.
+
+Waffen: Bogen ist an sich gut nur die Armgelenkbewegung ist hier doppelt schlecht. Axt passt und Speer auch die Armgelenk Bewegung smoother bitte.
+
+Aktionen: Bewegung sind auch die arme mit der waffe in der Hand nicht smooth und unschön. Sprint das selbe Beine passen bei beiden. Ausweichen will ich noch mehr Beispiele das gefällt mir noch nicht. Barriere und Warten auf Erzählung passen.
+
+Kämpfe: die ersten 5 passen nur halt die kleinen Animationen aus den borherigen Themen anpassen auch bei den Gegnern. Letzte Reserven verstehe ich nicht was da besonders sein soll? außer das am ende ein 1vs1 übrig bleibt? WOlf auf der Weide wieder das selbe die gelenke beim laufen smoother. Skelette im Kampf die Armbewegung ist okay aber die Animation des hittes beim User also quasie der Faustschlag passt nicht ganz bitte andere Beispiele. Der Rest passt. 
+
+Reisen: Passt an sich. Gerne ein popup Animation oder irgendwas wenn eine reise wegen PULSE unterbrochen wird.
+
+Verkauf passt. muss sogar nicht die anzahl der verkauften sachen auf den Tisch packen sondern einfach beispielweise 2 bis 3 dinge. Das selbe bei den Coins einfach verschiedene münzberge je nach höhe also zm Beispiel < 10 ist eine Animation < 50 und < 100 und ab 100 ist es einfach immer die selbe oder so ähnlich. gerne frei entscheiden nur als Beispiel.
+
+Funde: Passen
+
+Baukasten: ist ein anfang aber müssen wir noch genauer machen die Aufteilung. also die feurspitze von flame lance ist zum Beispiel ein teil der Animation dann der kreis am stab ist ein teil und das hinter der feuerspitze der wirbel ist ein teil. und diese 3 teile können durch andere aus der selben Kategorie je nach spell ausgetauscht werden für abwechslugn in den animationen

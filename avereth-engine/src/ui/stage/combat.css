@@ -369,3 +369,8 @@
 #avs-scene :is(.avs-combat,.ac-board):has(.av-crossing) {overflow:visible}
 #avs-scene .ac-board:has(.av-crossing) {z-index:2}
 #avs-scene .ac-art:has(.av-crossing) {position:relative;z-index:3;pointer-events:none}
+/* Reserve the last row for the defeated. When this row grows, keep
+   a usable field and allow the board to scroll as before. */
+#avs-scene .avs-combat .ac-board:not(:has(.ac-roster)):has(.ac-past) {
+    display:grid;grid-template-rows:minmax(145px,1fr) auto;grid-template-columns:minmax(0,1fr)
+}

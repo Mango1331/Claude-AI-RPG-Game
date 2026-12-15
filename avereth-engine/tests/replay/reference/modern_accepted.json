@@ -2,5 +2,592 @@
  "format": "avereth-modern-accepted-1",
  "reference_sha": "70ccd880f0540d31bc3fb5afec30905bd0d2bec3",
  "rules": [],
- "cases": {}
+ "cases": {
+  "aa-234#43": {
+   "entry": "dabca1a78b93a4a07c57feccbc00bd240570cac2e8022b3f3382489532553d42",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "aa-234#45": {
+   "entry": "2e3970f844f618f5cff637056c98e67ca3a214cf5d85923c04845e0290e960de",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "ai-235#16": {
+   "entry": "d85ba251a6c06e7661fc18756922d08d52c9de656e16d2c22eab1dd685def574",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "aj-235#20": {
+   "entry": "5c8092ba336cd278878f4897660f445010ea7a054f0b657de2538f82022e33a8",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "aj-235#22": {
+   "entry": "ad9e589b9fe9e6bc9c727dd29d41eb95f2fbb43df7dc3f8403e193042852ca1c",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "ak-235#71": {
+   "entry": "1c810394376c369e12471a2c05b48651a904d297dbe913a136b53065a42134fe",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "ak-235#73": {
+   "entry": "982827c024524c894b49e84a0a382c45f448e6e5ac64c0e570b8a961dc2bf191",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "ak-235#75": {
+   "entry": "768d4f31a16f8b1886d5d11749d76db16b87c3b3c4e6b809a30342ff1b81663f",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "birch-247#78": {
+   "entry": "b3e50cdf820091a7fab9b1dd0fa092dd02860f82e44d2d379783f417048907ea",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "birch-247#82": {
+   "entry": "ddc885d63bef715006cbe424c37865398087ddb006e3b7fce5922ea0e248b6dd",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "birch-247#84": {
+   "entry": "f0f054f70b6a71741236c9dc5cc4ca1164ebd98ef00b6ef3da3c983ade78d74d",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "birch-247#86": {
+   "entry": "3e802b80999af23fe8336d6823fe26f23d07b849a6702a2fd9ba4e04c7fdd2a7",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "birch-247#88": {
+   "entry": "8188ee47c972e79ea6c5c8a000b068c860d13ce7383471efa25e27b45e7ed742",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "cypress-250#60": {
+   "entry": "4bfa8384fced34a14d3f09ad6e0c01f6c516d699961ee44877c0b657bd5627e0",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "cypress-250#62": {
+   "entry": "80cb986b5da5fca2500d58b6ab084af21754f98e498979ced28b589186e77904",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "cypress-250#64": {
+   "entry": "fc6e3ab3491687e64d493b1cfabb238ed2d5726f5bc3e549e5a3309ce167053c",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "cypress-250#66": {
+   "entry": "d259aa958653c4ec4b2831b4bd512a287a8709fead5ec26b5a00e4abdc83c72d",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "cypress-250#68": {
+   "entry": "47993575118936abaf2b44aa3da1af900d9a18605d1fe16229e92724acc17624",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "cypress-250#70": {
+   "entry": "b58e292ec65971570d92e5db18a25860672e34dd923532cb53e3f06777a355c9",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "elm-250#82": {
+   "entry": "22944ec530aaa442beb220297233fad4545054526baaf43a616340cc39656679",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "elm-250#84": {
+   "entry": "03cf0d6f0f264312dc809467c684d69b3c72826865976bb9259fc4cb7efe1265",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S. Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.t82.7.lines/0.sold_minute = 1095"
+  },
+  "elm-250#85": {
+   "entry": "486fac77b252066c9e711087138f79f36692bfdcbeebd771da0cf15831db5308",
+   "reason": "Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.t82.7.lines/0.sold_minute = 1095"
+  },
+  "elm-250#86": {
+   "entry": "8eeda59dc0af84e808490ce942de8e070121ad8969e16584ef46b3c15f997bb9",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S. Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.t82.7.lines/0.sold_minute = 1095"
+  },
+  "fern-250#24": {
+   "entry": "96869a2a6c6c09e9a2b573691a5b57288cd4e31e6d970a9df61a92e29a44282e",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "flint-243#44": {
+   "entry": "250e119c3dfa77e2b8bede3711bd13f905d8544bcfdf6566643900e4348a5e87",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "flint-243#46": {
+   "entry": "d2629dda9ae82da6b3df03d866f35a354acb6b7a6a9dc999b8e44fbe7493fe09",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "hazel-248#16": {
+   "entry": "73e73248fce4a66cf43812ed8705f0b3c597a9e82998d8e0805dada586ae006f",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "hazel-248#18": {
+   "entry": "5d1da5ff74cc8b643d4267708f4ac556076d778fa3ab2c10960cade02c0a01f6",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "hazel-248#20": {
+   "entry": "8aefb8d48554474f23be3d55161e812e1d73a75c4951cdb139d803cdb538ee8a",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "hazel-248#22": {
+   "entry": "496f3fd8f78066bdfb856963e55845471ca8c8eb58e910310b98fdbdf2b874c5",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "hazel-248#24": {
+   "entry": "cd69db5c41124209156406d3891a762ec78262bda43dd4d26b779b8d1fd9fe12",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "hearth-243#54": {
+   "entry": "15bd40902fe3a078e71c2241518f46fb898eb1c901459083889d21f1e74524e3",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "hearth-243#58": {
+   "entry": "767960a199e95987eed168ac86134bd871235540379844eceaf2f3f8ba5550fa",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "hearth-243#60": {
+   "entry": "05df1c68ef89eb2813164b9010929144104577a9a063c4d79fffbaeb6fff98ea",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "hearth-243#64": {
+   "entry": "034fed2e4075a58a604a8f80773b53f89e5e46626c12ac3d43e26463e7a99135",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "hearth-243#72": {
+   "entry": "36e09ebc0ed1250a24268eca482b4a7dc371ffd9a17d7c7204936ec6eebf6fae",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "hearth-243#74": {
+   "entry": "3c48990bbbc5d8dcdef2f20e1489f95812bae65dc43c1b1211094cbe470e46f4",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "hearth-243#76": {
+   "entry": "ccb13ed5659057ac3351804e61dfd9240286a2223bc5d6a245f14d17dbe7c712",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "hearth-243#78": {
+   "entry": "cb171102aac327f7eece646c399d2371734b7358cef6220cde73fc49443679bf",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "hearth-243#82": {
+   "entry": "f9d0775e7e0ea517ff7b9782df720b4d17c6dbed49a874f347eae40fa16eae5b",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "hearth-243#84": {
+   "entry": "5a649d20dd03b2c8f6173c56d029ef38fb7c75bcae22f3c98797cb7b00b65882",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "hearth-243#86": {
+   "entry": "4d30aabb08866ba815e4fb4f720f0441809f525e54a823df39671f6e0e924e33",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "heron-250#111": {
+   "entry": "a4eff52613afb4735c1663626061a6696968b14ba8b810ab7cee0198953070c5",
+   "reason": "Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.manuals.localderwatchguild_hall.lines/4.sold_minute = 1095"
+  },
+  "heron-250#113": {
+   "entry": "007facdd52bf16dc0067cbd09e8cc3755eeb96adb7c2c1176aa5d967c8b17267",
+   "reason": "Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.manuals.localderwatchguild_hall.lines/4.sold_minute = 1095"
+  },
+  "heron-250#114": {
+   "entry": "a667b163242613927675296452786aaf4afbc7096321d50d67e40c185102ac9f",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S. Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.manuals.localderwatchguild_hall.lines/4.sold_minute = 1095"
+  },
+  "heron-250#116": {
+   "entry": "9ddfc7aedfdb0f80d7f93837d38ebe7eee8ae2c1412bbe152d9b475e08578791",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "heron-250#118": {
+   "entry": "6006417bdac68cdf3cb553dfa3e5e4a9274e473c577d7e4a638fc81fe69c54b8",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "heron-250#120": {
+   "entry": "2b120027e9c19ac77f9d7718fcafdfa44eb96c48305bb501170b88e8638d5cc7",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "heron-250#122": {
+   "entry": "c2e479aed21fe83a1f911919422ec7f954e2e80c1222f62978937ebac720c990",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "heron-250#124": {
+   "entry": "3997f72f36290f895072cf1f158938f6488b631cfc1dd78b5a18d62797e90cae",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "heron-250#126": {
+   "entry": "e304980417069b607609bc8957d535cd40cb4570fb7e687299ba51981f7834c9",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "juniper-249#78": {
+   "entry": "836e56589d603d34315e1784ada38dcfe0bdab53bdb66e398f2387a2bd62a092",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "juniper-249#82": {
+   "entry": "7347adeedac69b0cf2a46d1998209ae37679f33559dc78bf8988439ea803b0f2",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "juniper-249#84": {
+   "entry": "90787f1356e1608a046a736e8b5d97276d262e4b8230b9cfdfcc7ac98fe30765",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "juniper-249#86": {
+   "entry": "56654f2fc8ca8f9e1506feebb06ef4bfc77dc997ebb4bd2646133d4a42304efa",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S. Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.t84.7.lines/0.sold_minute = 1095"
+  },
+  "juniper-249#87": {
+   "entry": "6d1d67d548c9908434fbb2dcaec489dd19ba0b8b048d5ea39fae077662dff4d6",
+   "reason": "Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.t84.7.lines/0.sold_minute = 1095"
+  },
+  "juniper-249#88": {
+   "entry": "11966489775c80d29f61093f087103069c015cbaf99d3e64287016ae99a71701",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S. Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.t84.7.lines/0.sold_minute = 1095"
+  },
+  "lantern-244#80": {
+   "entry": "b06442c8596a25cb9147cb3f3391ebd99acb3325a42715f7fad62ee6ab15d098",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "lantern-244#82": {
+   "entry": "2626186a9bdaddd9a73adbd081044a6f2c0a6d37bc84a4058feb55ffec9feefb",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "lantern-244#84": {
+   "entry": "c13f338709c49d43813e2a454a5d23fffe018f930ec946550c7d054de50d002e",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "lantern-244#86": {
+   "entry": "74a00a3a7115cdf030fa03c3d8e17fff28d244ea9faa10c4f8dae01c907ffc77",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "linden-246#78": {
+   "entry": "7f5e554e602e2d720d2af64f4adb3c0dfd88347850e2edbe8e9571c02c829253",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "martin-251#8": {
+   "entry": "e2deb8dd721d327fdade1fc218b65e2812b619ae35691c08d2ffd33ae103c658",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "martin-251#10": {
+   "entry": "3b5ac527c272baa1f2aba7ed3b8c1b187affb80dedd5a39f9e8c9819a3327423",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "martin-251#12": {
+   "entry": "04467f31fb6e70c880884f26bbb17b1364cb3a069f8f987487f5d12da91be90a",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "martin-251#14": {
+   "entry": "3cca3301cc1aea4837b2156a754cbecc6d6fcdda044d3618d827e5239d706c47",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "martin-251#16": {
+   "entry": "3a1584e846517f5f10e76029d71d9143c1da6e76afe7f9bff67e6877921bef2a",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "moss-242#48": {
+   "entry": "9e3b67329705ce12bdd4bb1afea18b8a1aab464e1abc93d2451f58822a85b360",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "moss-242#50": {
+   "entry": "a64a069fa84385cdc99b85413920d843c5748466e5d6993220241c309b7d6326",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "moss-242#52": {
+   "entry": "7e262e19c567800ddd6dae3bbe5e0ae0aee410b9e8dadfad0d8084241b941b3e",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "moss-242#54": {
+   "entry": "b35551611dc56a912fe61336f74a3a8068ea94b4d26f3e6853b488ed395c3f2f",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "moss-242#56": {
+   "entry": "acf41f78391ab67b1aebafad82fd43f44e9d2dad88bdd00efa3bcbdb23fd00c7",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "moss-242#60": {
+   "entry": "c54ef0ba33583f5613f970b73a4d5be2c548fac9ddb7890e214eaa3a0f4acf13",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "moss-242#68": {
+   "entry": "b0236f4b4acbeb60b3f25d13a4abea4bd909d1ff77608f7fef7e0a605bd5ab31",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "moss-242#70": {
+   "entry": "46e72dc25ba42fde41922183501e226c28c4ea77510bcfa8fbbaded127943c07",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "moss-242#72": {
+   "entry": "327238f8495274fc6c4854e1b082d95fc49e27ad0878a3d6f056d0e7d3bb3ba4",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "moss-242#74": {
+   "entry": "994f219a64fb0701f4a52c1d71f5845fe7fe921d319f6b66f05a57d1b25b6111",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "moss-242#76": {
+   "entry": "a3aedd01b2e22f4d9796631aaa8c44283ad830bfd260e6a8bdd0d91ca69254d8",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "oriole-251#72": {
+   "entry": "2e667df7354529580d886283af0808be7ea3b825aaca6c11ecde2dbfe14a9e66",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "oriole-251#74": {
+   "entry": "fc623e777f600d6b873c0846de335c3ed2ddc06584dbd4a61102a2484bfe9729",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "oriole-251#76": {
+   "entry": "99e3cf257cb828db3c8d10202ca553c75a2e058766a4f1bafbffeb9f7e2c8436",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "oriole-251#78": {
+   "entry": "dc82628725552da80c358395678b3f7242a78b28ac93ce6ae49656776433d3d6",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S. Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.t74.4.lines/0.sold_minute = 1280"
+  },
+  "oriole-251#79": {
+   "entry": "138536ed9d63cf3c7a58b8a52fe1ffb0e70eb7e33c9bb552e779bbf87154326b",
+   "reason": "Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.t74.4.lines/0.sold_minute = 1280"
+  },
+  "oriole-251#81": {
+   "entry": "005a3fa4ae6e7054cdf7e5da333d9064e2345a055771eb3d3c377b95d1a149d5",
+   "reason": "Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.t74.4.lines/0.sold_minute = 1280"
+  },
+  "oriole-251#83": {
+   "entry": "d55e9ad32b7576e6cc132640e0ca2a955fefa85ae55ef3c99b7ca87b1ea65fa7",
+   "reason": "Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.t74.4.lines/0.sold_minute = 1280"
+  },
+  "oriole-251#84": {
+   "entry": "9d7a44c52be05eadcef1b7967e4e2faebc41aafa78d97f38c5bd85800c06ef36",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S. Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.t74.4.lines/0.sold_minute = 1280"
+  },
+  "quill-244#84": {
+   "entry": "5737233d20d812969869392be0c82ffdbd07f58e1c47c6ff5c6a604d35f25413",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "quill-244#86": {
+   "entry": "25515d746307161847f27d28c2ed642560a9dbcc68f56042132ac46495568286",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "quill-244#88": {
+   "entry": "55e7f6f910c0d8cf8dc69c079b6f9a4ea816623512ffc8665b6154d792308fd3",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S. Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.manuals.localderwatchguild_hall.lines/4.sold_minute = 1095"
+  },
+  "quill-244#89": {
+   "entry": "de8af230c7e49551ddddd2ff373a4f66dd87cb20f9433593a300ba47cda4540e",
+   "reason": "Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.manuals.localderwatchguild_hall.lines/4.sold_minute = 1095"
+  },
+  "quill-244#91": {
+   "entry": "e0f5005f686b87aec64e8020709704db4414be52bdd20075269b9394cbb1cbe6",
+   "reason": "Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.manuals.localderwatchguild_hall.lines/4.sold_minute = 1095"
+  },
+  "quill-244#92": {
+   "entry": "b800c1ea9474813bf3d758034e5a3760cdf072c48b60e37913b44121c84971be",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S. Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.manuals.localderwatchguild_hall.lines/4.sold_minute = 1095"
+  },
+  "reed-251#18": {
+   "entry": "2c9a0ba49cb98cf951691bf29e667b6144250ff88639e42c458b6869f3c401b4",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "reed-251#20": {
+   "entry": "f1917f27e9a1246b926154b466ddc722cedac946434dd55f534ab75fdeb67ade",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "reed-251#22": {
+   "entry": "e0d07ab3976b1b5c9a0de84223219473a3259144c52d01a5c8665fceeb5030a9",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "rook-250#8": {
+   "entry": "17308a43575bde3a0966746e5240a08615f9b7572c967f19598718f19f2e0a02",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S. Einziges neues Feld in Ereignis und Angebot ist creative, Preis und Werte unverändert."
+  },
+  "rook-250#10": {
+   "entry": "6fc05e9865eceb993dbabb78c7bcee079c69ab5e0f7e17c915c786c701e6d098",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "rook-250#12": {
+   "entry": "320f1fb84a61db8234f9ef6c73133489d4d6a577f585d08b122d2d4526a30967",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "rook-250#14": {
+   "entry": "e260d462214b75bfb2c0edee4e7c5fe989d39ec397601c41350ddd8940f57986",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "rook-250#16": {
+   "entry": "65adb302db26eeefff39ae8460fb9a5de5828d474f5b309062f2b0e862988d0c",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "rowan-244#62": {
+   "entry": "1ba0c17b5e7e604835ff9c5da484cbf9e4dd4fa4e6c2d51ef1ac7d59ad5ddb32",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "rowan-244#68": {
+   "entry": "53b51c33fc29c22923e258852b48df3b131f6771f249913e0426faa43121603b",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "rowan-244#70": {
+   "entry": "f4f12424d6bed349ca7114dff4c2ee5cf970aca878498c71ef49077fb05d6b72",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "rowan-244#74": {
+   "entry": "b8cfe2511f8d655c7e2aa3240da07ad1419276c4af7e28c5f9682e8fde024faa",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "rowan-244#76": {
+   "entry": "cc247841ffb2f89c4fe776dfc7b82b6bf62e52a02a14bf7a206ff74ded981961",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "rowan-244#78": {
+   "entry": "db47af2e1d285839f733736b34b020d1e40f8a0025bf281364b79520812c7544",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "rowan-244#80": {
+   "entry": "45ae1f796ae59ee3b21c4ae39423d6c7906521c8e9438f80280a61c3d195b922",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "rowan-244#82": {
+   "entry": "afbe312f8f9c44702dfa02b9a3f308ab61fa8b84dd92859282d9207d4ad45315",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "rowan-244#86": {
+   "entry": "572fe6490984f07b82e5b4782d90fb88ae904527f712c5154e6a9148c5cde894",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "s-232#114": {
+   "entry": "9792234948df3eb23dceb8c924d5829c53955f615d21a295aaa31cc50607bdfa",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "s-232#116": {
+   "entry": "cf67d093982c3ecef1e97878202a891b3a479ac0d3b1a8dc0d48aa2698857037",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "s-232#118": {
+   "entry": "9f4fe3a11c4a6b04a321443d67e54982d4717c33b690d23de8c457898db0601e",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "sage-248#93": {
+   "entry": "6701f2a4cf87ba11808a8f855118c189ce12cc84e0260bb8142e4623506f9e6a",
+   "reason": "Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.manuals.localderwatchguild_hall.lines/4.sold_minute = 1095"
+  },
+  "sage-248#94": {
+   "entry": "2b9399e3b87dfbc93da0a817318458d34e8d88a5f18b7c22fc4c853567487350",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S. Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.manuals.localderwatchguild_hall.lines/4.sold_minute = 1095"
+  },
+  "sage-248#95": {
+   "entry": "b3bff78cdd1db72e97517401ae7fa36b598352200abe7402f347389a579a176a",
+   "reason": "Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.manuals.localderwatchguild_hall.lines/4.sold_minute = 1095"
+  },
+  "sage-248#96": {
+   "entry": "eddbe5a8ae909835eb2894ab5458ee4d1a84c68cf0d556e45a14f54089f12ed7",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S. Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.manuals.localderwatchguild_hall.lines/4.sold_minute = 1095"
+  },
+  "sage-248#97": {
+   "entry": "a893a885e2a00f88d675ce8f5ed580b95ce7ca1d6f3457d79af4abf658c1fb4b",
+   "reason": "Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.manuals.localderwatchguild_hall.lines/4.sold_minute = 1095"
+  },
+  "sage-248#98": {
+   "entry": "f0241d3c231d59d417c6fcb59d27c9355fb7ed78a69ed99037f20f3f3fb0d2f4",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S. Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.manuals.localderwatchguild_hall.lines/4.sold_minute = 1095"
+  },
+  "sage-248#99": {
+   "entry": "b3dee68c6071d5662cab5c69deee1d881c90e7605bffde02d9f1f67efc67c3c0",
+   "reason": "Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.manuals.localderwatchguild_hall.lines/4.sold_minute = 1095"
+  },
+  "sage-248#100": {
+   "entry": "1aa09bd800ca292abbb47096bb33ef24ede5ec1d19512faaa1e1849f6e38816f",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S. Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.manuals.localderwatchguild_hall.lines/4.sold_minute = 1095"
+  },
+  "sage-248#101": {
+   "entry": "ddebb9e768845199941ba86412e6061884d1b6aa7e30822059b520416b54391c",
+   "reason": "Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.manuals.localderwatchguild_hall.lines/4.sold_minute = 1095"
+  },
+  "sage-248#102": {
+   "entry": "73a6b5cb5ac2aaf05963160c3043012ffc81c28b00ab0cc12f68afe8eaa03990",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S. Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.manuals.localderwatchguild_hall.lines/4.sold_minute = 1095"
+  },
+  "sage-248#103": {
+   "entry": "07777da2cd7f77b81da209752fdd51cc361d1ba5e1407745dde26a2823644840",
+   "reason": "Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.manuals.localderwatchguild_hall.lines/4.sold_minute = 1095"
+  },
+  "sage-248#105": {
+   "entry": "42c9cab1a32864cd25311aceaaa6dc4b17a1e62ebb7643cdcad2e83168e6c191",
+   "reason": "Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.manuals.localderwatchguild_hall.lines/4.sold_minute = 1095"
+  },
+  "sage-248#106": {
+   "entry": "9c27e9e6ecc024cbed621cb19b315a44cfd5280d69fca33c311602a63dc97e63",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S. Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.manuals.localderwatchguild_hall.lines/4.sold_minute = 1095"
+  },
+  "sage-248#107": {
+   "entry": "99d736b6dc263222af8b824bbb1a27294902e90d11f6e97f03ff33d4536f38d6",
+   "reason": "Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.manuals.localderwatchguild_hall.lines/4.sold_minute = 1095"
+  },
+  "sage-248#109": {
+   "entry": "905fd2be97e49c64b999c384936e8a4142800e7018c07e528b4cf2a3de565c06",
+   "reason": "Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.manuals.localderwatchguild_hall.lines/4.sold_minute = 1095"
+  },
+  "sage-248#110": {
+   "entry": "e377da1b05d6cae9302afffedd71675490779144723a07fe498400375628b292",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S. Nur Verkaufsminute zur Wiederauffüllung aus gebuchtem Kauf, keine Mengen-, Gold- oder Besitzänderung. .offers.offer.manuals.localderwatchguild_hall.lines/4.sold_minute = 1095"
+  },
+  "slate-242#44": {
+   "entry": "98ecde71bf0cd3c58846505edf79ceac7b4695fa7583fc26a1262ca1556bae96",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "vale-242#20": {
+   "entry": "745847cc2c250b11530102ffe1329b628f84ccc15d585764ad71966c777ebbe3",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "vale-242#22": {
+   "entry": "b5a83e0553597650eeade51ca2c50d333ad0cd16edc5b2e6b8ba2ebc135608de",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "vale-242#24": {
+   "entry": "b46ac41a232ec27beaecb4d57ddc13a0f941af0b0aaa4c000af9430c41a908c9",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S. Vorbekannter Fehler unverändert, Ausgabe, Welt und Aufrufpfad identisch.",
+   "known_error": true
+  },
+  "vale-242#28": {
+   "entry": "4e86208c93acc0873caa6508768f1f074884df3b77137e4d881f325adbd030a6",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "vale-242#30": {
+   "entry": "9e82a2df7f1440fc188f81de4eea797fcfd161f3439fe02cee5a7a9d1caf2666",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "vale-242#32": {
+   "entry": "768e0b17a745d5301bc86ee405480bda93d1b86ab1b05e96cf4903aacad8fb1e",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "vale-242#34": {
+   "entry": "432aa4c6b3c0de3495cca0a1e42a6920a05e8788eff54f702bd988a1be8a5879",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S. Vorbekannter Fehler unverändert, Ausgabe, Welt und Aufrufpfad identisch.",
+   "known_error": true
+  },
+  "vale-242#36": {
+   "entry": "0055cb29af53fe3532ce397f9bf2da364bf866414c9789f6e086785ee26167ec",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "vale-242#38": {
+   "entry": "fc7b25821f36d58c09c5b099855998ef6ff836dd7957da981d0594798bae2984",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "vale-242#40": {
+   "entry": "e991a3904ff572e1bc1de47983e2ab61ab390a1fef3ef586477a0036b9400d20",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "vale-242#42": {
+   "entry": "f2ccbbb420c731c8e185786efc822deaf6cdf2bf48d3bbe3df11a24c59ed3897",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "vale-242#44": {
+   "entry": "6ebfd64a431d37ecc763dbc60fdedd972d0a3d5ec281d2524641b9b6428c94e6",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "willow-247#80": {
+   "entry": "5c0ab18a6ac3cc81e02489e7623f7f6261839c8169e45ae079c267c85f2438ea",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "willow-247#82": {
+   "entry": "82b6c9639146a1367c9107e8e900e659ddc0af045bfe0635593f89af3a28b814",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "willow-247#84": {
+   "entry": "47c5690ee0bcddbe5d6849014f8a726dbe27b6df2ed2b0af99931241a96b63c0",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "y-234#40": {
+   "entry": "bf0ba7d4153462e448074b27e1a8a516085c99025b3936310dece8f7f6c81af2",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  },
+  "y-234#42": {
+   "entry": "fbbc5094182e0feed6e8dad777f2e4b6ee83c267a26a3b6cc70bb249da94c7b5",
+   "reason": "Extraktionsvertrag nennt alle Marktränge F bis S."
+  }
+ }
 }

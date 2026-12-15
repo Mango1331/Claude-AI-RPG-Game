@@ -2,6 +2,7 @@ import { rest, limb } from './rig-form.js';
 import { steps, collapse, gestures } from './rig-step.js';
 import { fist, spell } from './rig-cues.js';
 import { rogue } from './rig-rogue.js';
+import { gestureVariants } from './rig-martial.js';
 import { warrior } from './rig-warrior.js';
 import { bowDraw } from './rig-bow.js';
 import { evade, boneSwipe, boneRecoil } from './rig-evade.js';
@@ -35,12 +36,14 @@ function twoLegs(type,action,weapon,recipe) {
     if(action==='idle')return breathing(start,type);
     if(action==='death')return [start,...collapse(weapon)];
     if(walking(action))return steps(type,action,weapon,start,recipe.loop,recipe.variant);
-    if(action==='attack'||action==='strike')action=basic(weapon);
-    const variant=recipe.variant;
-    if(action==='bow')return [start,...bowDraw(variant),{...start,at:1}];
-    const bone=['skeleton','bones','gravekeeper'].includes(type)&&action==='fist'&&!weapon;
-    const evadeAs=action==='dodge'?'duck':action==='sidestep'||action==='evade'?'sway':'';
-    const moves=bone ? boneSwipe(variant) : evadeAs ? evade(variant||evadeAs,weapon) :
+    const ordinary=action==='attack'||action==='strike';
+    const bone=ordinary && !weapon && ['skeleton','bones','gravekeeper'].includes(type);
+    if(ordinary && !bone)action=basic(weapon);
+    if(action==='bow')return [start,...bowDraw(recipe.variant),{...start,at:1}];
+    if(action==='evade')action='sidestep';
+    const family=gestureVariants[bone?'strike':action];
+    const variant=family && !Object.hasOwn(family,recipe.variant) ? Object.keys(family)[0] : recipe.variant;
+    const moves=bone ? boneSwipe(variant) : action==='dodge'||action==='sidestep' ? evade(variant,weapon) :
         (action==='hit' && boneRecoil(variant,weapon)) || spell(action)||warrior(action,variant)||
         rogue(action,variant)||(action==='fist' && fist())||gestures(action,weapon);
     if(!moves)return breathing(start,type);

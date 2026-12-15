@@ -24,12 +24,27 @@ export function flightAt(hand, target, progress, r, path, small = false) {
     return { x, y, angle: Math.atan2(dy-slope, dx), travelled: Math.hypot(x-hand.x,y-hand.y) };
 }
 
+// Sample the wake back along the actual curve. Draw it in the local
+// coordinate system of the tip. Preserve the straight classic lance plume
+// on the much shallower, original arc.
+function wakeAt(hand, target, pos, flight, size, r, path) {
+    if (path !== 'weave' && path !== 'high') return (x,y) => [x,y];
+    const cos = Math.cos(pos.angle), sin = Math.sin(pos.angle);
+    const step = size / Math.max(1, Math.hypot(target.x-hand.x,target.y-hand.y));
+    return (back,normal) => {
+        const p = flightAt(hand, target, Math.max(0,flight+back*step), r, path);
+        const x = (p.x-pos.x)/size, y = (p.y-pos.y)/size;
+        const turn = p.angle-pos.angle;
+        return [x*cos+y*sin-normal*Math.sin(turn), y*cos-x*sin+normal*Math.cos(turn)];
+    };
+}
+
 // The two original Flame Lance layers share a local axis and dimensions.
 // The glow and changing tongues belong to the wake, never to the head.
-function flame(c, { length:L, height:h, colors, time, detail }) {
+function flame(c, { length:L, height:h, colors, time, detail, wake }) {
     const [shade, light, edge] = colors;
-    glow(c, -L*.44, 0, L*.78, shade, .72, .57);
-    glow(c, -L*.28, 0, L*.43, light, .8, .65);
+    glow(c, ...wake(-L*.44, 0), L*.78, shade, .72, .57);
+    glow(c, ...wake(-L*.28, 0), L*.43, light, .8, .65);
     const g = c.createLinearGradient(-L, 0, 0, 0);
     g.addColorStop(0, shade+'00');
     g.addColorStop(.24, shade+'b3');
@@ -40,9 +55,9 @@ function flame(c, { length:L, height:h, colors, time, detail }) {
         const u = .41 + .72*p;
         const amp = h * (i%2 ? 1 : -1) * (.62 + noise(i)*.83) * Math.sin(p*Math.PI);
         c.beginPath();
-        c.moveTo(-.04*L, 0);
-        c.bezierCurveTo(-.31*L, amp*1.4, -u*.68*L, -amp*.49, -u*L, amp);
-        c.bezierCurveTo(-u*.81*L, -amp*.65, -u*.38*L, amp*.61, -.04*L, 0);
+        c.moveTo(...wake(-.04*L, 0));
+        c.bezierCurveTo(...wake(-.31*L, amp*1.4), ...wake(-u*.68*L, -amp*.49), ...wake(-u*L, amp));
+        c.bezierCurveTo(...wake(-u*.81*L, -amp*.65), ...wake(-u*.38*L, amp*.61), ...wake(-.04*L, 0));
         paint(c, g, 0, .81);
         paint(c, i%3 ? light : edge, .94, Math.sin(p*Math.PI)*.82);
     }
@@ -50,8 +65,8 @@ function flame(c, { length:L, height:h, colors, time, detail }) {
         const p = (time*2.7 + noise(i*3+73)) % 1;
         const x = -(.29+p*.79)*L;
         const y = (i%2 ? 1 : -1)*h*(.5+noise(i)*.67)*Math.sin(p*Math.PI);
-        glow(c, x, y, h*(.29+noise(i)*.49), i%2 ? light : shade, .83*(1-p));
-        gem(c, x, y, h*.46, h*.048, edge, 1-p);
+        glow(c, ...wake(x,y), h*(.29+noise(i)*.49), i%2 ? light : shade, .83*(1-p));
+        gem(c, ...wake(x,y), h*.46, h*.048, edge, 1-p);
     }
 }
 
@@ -67,48 +82,48 @@ function lance(c, { length:L, height:h, colors }) {
     star(c, -.23*L, 0, h*.71, '#ffffff', .47);
 }
 
-function braid(c, { colors, time, length, radius, small }) {
+function braid(c, { colors, time, length, radius, small, wake }) {
     const [, light, edge] = colors;
     for (let j=0; j<(small ? 2 : 5); ++j) {
         c.beginPath();
         for (let k=0; k<=22; ++k) {
             const d = k/22;
             const y = Math.sin(time*17 - d*10 + j*2.4)*radius*Math.sin(d*Math.PI);
-            c.lineTo(-Math.min(length, radius*8)*d, y);
+            c.lineTo(...wake(-Math.min(length, radius*8)*d, y));
         }
         paint(c, light, radius*.38, .32);
         paint(c, edge, 1.4, .94);
     }
 }
 
-function lightning(c, { colors, time, length, height }) {
-    const [,light,edge] = colors;
-    const seed = Math.floor(time*15);
-    for (let i=0; i<3; ++i) {
-        c.beginPath();
-        for (let k=0; k<=18; ++k) {
-            const p = k/18;
-            const x = -length*p;
-            const y = height*(noise(k*5 + seed+i*2)-.5)*Math.sin(p*Math.PI)*2.1;
-            c.lineTo(x,y);
-            if (k%5 === 3 && i === 0) {
-                c.lineTo(x-length*.05, y+height*.28);
-                c.lineTo(x-length*.12, y+height*.24);
-                c.lineTo(x-length*.16, y+height*.63);
-                c.moveTo(x,y);
-            }
+function lightning(c, { colors, time, length, height, wake }) {
+    const [shade,light,edge] = colors;
+    const seed = Math.floor(time*11);
+    c.beginPath();
+    for (let k=0; k<=21; ++k) {
+        const p = k/21;
+        const x = -length*p;
+        const y = height*(noise(k*5 + seed)-.5)*Math.sin(p*Math.PI)*1.42;
+        c.lineTo(...wake(x,y));
+        if (k%5 === 3) {
+            const sign = k%2 ? 1 : -1;
+            c.lineTo(...wake(x-length*.05, y+sign*height*.46));
+            c.lineTo(...wake(x-length*.12, y+sign*height*.39));
+            c.lineTo(...wake(x-length*.16, y+sign*height*1.08));
+            c.moveTo(...wake(x,y));
         }
-        paint(c, light, height*.18, .42);
-        paint(c, edge, i ? 1.1 : 2.2);
     }
+    paint(c, shade, height*.49, .31);
+    paint(c, light, height*.19, .74);
+    paint(c, edge, 2.13);
 }
 
 // Expanding coils and the glint remaining on the lee side of each one.
-function smoke(c, { colors, time, length, height }) {
+function smoke(c, { colors, time, length, height, wake }) {
     const [shade, light, edge] = colors;
     for (let i=0; i<15; ++i) {
         const p = (i/15+time*1.14)%1;
-        const x = -length*p, y = height*(.44*Math.sin(i+time*3)-p*p);
+        const [x,y] = wake(-length*p, height*(.44*Math.sin(i+time*3)-p*p));
         const size = height*(.35+.91*p);
         glow(c,x,y,size*1.7,shade,.84*(1-p));
         c.beginPath();
@@ -118,7 +133,7 @@ function smoke(c, { colors, time, length, height }) {
     }
 }
 
-function frost(c, { colors, time, length, height }) {
+function frost(c, { colors, time, length, height, wake }) {
     const [shade,light,edge] = colors;
     const g = c.createLinearGradient(-length,0,0,0);
     g.addColorStop(0,shade+'00');
@@ -127,8 +142,9 @@ function frost(c, { colors, time, length, height }) {
     for (let i=0; i<17; ++i) {
         const p = (i/17 + time*1.32)%1;
         const x = -length*p;
-        const y = (noise(i)-.5)*height*1.98;
-        polygon(c,[x,y,x+.17*length,y*.78,x+.22*length,y*.47,x+.07*length,y*.56]);
+        const y = (noise(i)-.5)*height*2.52;
+        polygon(c,[...wake(x,y*.63), ...wake(x-.14*length,y*1.09),
+            ...wake(x-.22*length,y*1.15), ...wake(x-.07*length,y*.51)]);
         paint(c,g,0,.81*(1-p));
         paint(c,edge,1,.76*(1-p));
     }
@@ -181,11 +197,11 @@ function spark(c, { colors, time, radius }) {
     star(c,-radius*.55,0,radius*1.18,'#ffffff',time*5.2);
 }
 
-function cinders(c, { colors, time, length, height, detail }) {
+function cinders(c, { colors, time, length, height, detail, wake }) {
     for (let i=0; i<46*detail; ++i) {
         const p = (time*1.68 + noise(i)) % 1;
         const x = -(.16 + p)*length, y = (noise(3*i + 3)-.5) * height * (1+2*p);
-        gem(c, x, y, .039*length*noise(i+2), 1.4, i%3 ? colors[2] : colors[1], 1-p);
+        gem(c, ...wake(x,y), .039*length*noise(i+2), 1.4, i%3 ? colors[2] : colors[1], 1-p);
     }
 }
 
@@ -204,7 +220,8 @@ export function projectile(c, { hand, parts, r, targets, colors, flight, age, ti
         const height = Math.min(r*.48, length*.21);
         const small = fx === 'spark';
         const radius = Math.min(length*.4, r*(small ? .19 : .34));
-        const shape = { length, height, radius, small, colors, time, detail };
+        const wake = wakeAt(hand, to, pos, flight, size, r, parts.path);
+        const shape = { length, height, radius, small, colors, time, detail, wake };
         c.save();
         c.globalAlpha *= 1-ease(age/.14);
         if (core) glow(c,pos.x,to.feet,r*1.66,colors[1],.39*ease(flight*3),.13);

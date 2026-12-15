@@ -6,6 +6,9 @@
 // Third argument: comma-separated reader settings (2 hidden, 0 standard, 1 wide). Default 2.
 // AVERETH_FILM_WAIT_MS can lengthen the first mock, e.g. 9000 for an extended journey.
 // AVERETH_FILM_AUDIO=1 records the actual SFX bus in builds that include the mixer.
+// AVERETH_FILM_FIGURES=1 opens via the opponent's popover if outside combat,
+// shows the marked target before selecting the skill and holds the next decision.
+// For these clips with audio the in-game effects slider is set to 100%.
 // AVERETH_ST_OUT/<Mnumber>[-read|-wide].mp4, timings and checks in result.json.
 // User data stays in the disposable host. Do not publish the output directory or logs.
 import assert from 'node:assert/strict';
@@ -27,6 +30,7 @@ const chat = file.toString().trim().split('\n').slice(1).map(l => {
 });
 const numbers = (process.argv[3] || '15,17,25,29,57,59').split(',').map(Number);
 const readers = (process.argv[4] || '2').split(',').map(Number);
+const figures = process.env.AVERETH_FILM_FIGURES === '1';
 const narratorMs = Number(process.env.AVERETH_FILM_WAIT_MS || 2100);
 assert.ok(Number.isInteger(narratorMs) && narratorMs >= 0 && narratorMs <= 15000);
 assert.ok(readers.every(n => [0,1,2].includes(n)));
@@ -42,6 +46,23 @@ function summary(s) {
     const { hp, mp, level, gold, xp } = s.entities.pc.sheet;
     return { place: s.scene.at, minute: s.clock.minute, hp, mp, level, gold, xp, mode: s.mode,
         targets: Object.entries(s.encounter?.combatants || {}).map(([id,f]) => [id, f.current.hp]) };
+}
+
+async function markFigure(page,source,marks) {
+    if(await page.isVisible('.avs-troupe')) {
+        await page.locator('.avs-troupe [data-continuity="'+source.target+'"]').click();
+        const mark=page.locator('.avs-interact button',{hasText:'Ziel markieren'});
+        await mark.waitFor({state:'visible'});
+        await page.waitForTimeout(880);
+        marks.target=Date.now();
+        await mark.click();
+    } else {
+        marks.target=Date.now();
+        await page.locator('[data-avs-figure="'+source.target+'"]').click();
+    }
+    await page.waitForSelector('[data-avs-figure="'+source.target+'"][data-chosen]');
+    marks.aim=Date.now();
+    await page.waitForTimeout(1100);
 }
 
 async function travelDraft(page,source) {
@@ -106,22 +127,34 @@ await runPlaytest(async ({page, idle, seed, status, check, calls, details, out})
             for(let i=0;i<2 && !await page.isVisible(selected);i++)await click('#avs-read');
             assert.ok(await page.isVisible(selected));
             assert.equal(await page.isVisible('#chat'),reader!==2);
+            if(figures && sound && await page.inputValue('#avs-level')!=='100') {
+                await click('#avs-sound');
+                await page.locator('#avs-level').press('End');
+                assert.equal(await page.inputValue('#avs-level'),'100');
+                await click('#avs-sound');
+            }
             await page.mouse.move(2,2);
             await wait(600);
             console.log('begin',n,start.mode,source.kind,source.skill);
             const capture=await film(page,out,key,async()=>{
+                if(figures && combat)await wait(1080);
                 const marks={select:Date.now()};
                 let submit=page.locator('#avereth-action-send');
                 if(trade)submit=await tradeDraft(page,source);
                 else if(!combat)await travelDraft(page,source);
                 else {
-                    if(!await page.isVisible('[data-avs-action]'))await click('nav [data-avs-open=fight]');
-                    await wait(450);
+                    if(figures)await markFigure(page,source,marks);
+                    else {
+                        if(!await page.isVisible('[data-avs-action]'))await click('nav [data-avs-open=fight]');
+                        await wait(450);
+                    }
                     marks.skill=Date.now();
                     await click('[data-avs-action="skill:'+source.skill+'"]');
-                    await wait(480);
-                    marks.target=Date.now();
-                    await click('[data-avs-figure="'+source.target+'"]');
+                    if(!figures) {
+                        await wait(480);
+                        marks.target=Date.now();
+                        await click('[data-avs-figure="'+source.target+'"]');
+                    } else await wait(650);
                 }
                 if(!trade)await page.selectOption('#avereth-action-mode','hud_roleplay');
                 await wait(650);
@@ -141,7 +174,12 @@ await runPlaytest(async ({page, idle, seed, status, check, calls, details, out})
                     if(await page.isVisible('.avr-toast .avr-close'))await click('.avr-toast .avr-close');
                     await page.mouse.move(2,2);
                 }
-                await wait(750);
+                if(figures && combat) {
+                    const next=expected.mode==='combat'?'[data-avs-action]:enabled':'.avs-troupe [data-actor="0"]';
+                    await page.waitForSelector(next);
+                    marks.ready=Date.now();
+                    await wait(1800);
+                } else await wait(750);
                 assert.equal(await page.isVisible('#chat'),reader!==2);
                 for (const r of requests)marks[r.kind]=r.at;
                 return marks;

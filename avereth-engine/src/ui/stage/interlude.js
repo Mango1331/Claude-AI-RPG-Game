@@ -3,6 +3,7 @@ import { art } from './figures.js';
 import { rig, playRig } from './rig.js';
 import { tradeScene } from './interlude-model.js';
 import { counter, ware } from './interlude-art.js';
+import { goldPile } from './interlude-gold.js';
 
 const dust = Array.from({ length: 28 }, (_, i) =>
     `<i style="left:${(i * 37 + 4) % 97}%;top:${(i * 61 + 9) % 99}%;--n:${i % 5};--t:-${i * .71}s"></i>`).join('');
@@ -13,20 +14,29 @@ const pen = `<svg aria-hidden="true" viewBox="0 0 52 38" fill="none" stroke="cur
     <g fill="#e1bd73"><path d="M10 31Q21 4 41 2L38 8l-7 1 4 1-3 5-7 1 3 1-4 4-7 1z"/>
     <path d="M7 34Q22 12 35 6" stroke="#655329" stroke-width="1.5"/></g></svg>`;
 
+// Prefer different silhouettes. A stack can stand for a second example,
+// but a single purchase must not produce another object on the table.
+export function wares(goods) {
+    const chosen=new Set();
+    for (const o of goods) {
+        chosen.add(ware(o));
+        if (chosen.size===3) break;
+    }
+    const icons=[...chosen];
+    if (icons.length===1 && (goods.length>1 || goods[0].units>1)) icons.push(icons[0]);
+    return icons.map((icon,i) => `<div style="--j:${i}">${icon}</div>`).join('');
+}
+
 function stall(scene, api) {
     const { sale, shop, change, goods } = scene;
     const figure = rig({ kind:'pc', role:api.state?.entities?.pc?.sheet?.class || api.hero?.role, weapon:'' });
-    const coin = Array.from({ length: Math.min(Math.abs(change), 6) }, (_, i) =>
-        `<i style="--j:${i};--jump:${-(i % 3 + 2) * 11}px"></i>`).join('');
-    const items = goods.slice(0, 5).map((o, i) => `<div style="--j:${i}" title="${esc(o.name)}">${ware(o)}
-        ${o.units > 1 ? `<b>×${o.units}</b>` : ''}</div>`).join('');
     return `<div class="avi-stall ${sale ? 'avi-sale' : 'avi-buy'}" aria-hidden="true">
         <div class="avi-counter">
             <div class="avi-client">${figure}</div>
             <div class="avi-vendor">${(api.art || art)(shop)}</div>
             ${counter}
-            <div class="avi-caption"><span>${sale ? 'Verkauft' : 'Gekauft'}</span>${esc(shop.label)}</div>
-            <div class="avi-goods">${items}</div><div class="avi-coins">${coin}</div>
+            <div class="avi-caption"><span>${sale ? 'Verkauft' : 'Gekauft'} · ${Math.abs(change)} Gold</span>${esc(shop.label)}</div>
+            <div class="avi-goods">${wares(goods)}</div>${goldPile(change)}
         </div></div>`;
 }
 

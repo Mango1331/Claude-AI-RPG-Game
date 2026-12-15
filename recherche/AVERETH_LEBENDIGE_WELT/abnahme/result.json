@@ -1,0 +1,16 @@
+{
+  "checks": {
+    "before": true,
+    "reported": true,
+    "revised": true,
+    "noKeyInBrowser": true,
+    "noUnexpectedBrowserError": true
+  },
+  "details": {
+    "before": "TEILGEBIET\nWolf Steam\n\nFelsbänder, Schutt und Spalten · Crag Beck · Hirtensteig",
+    "reported": "TEILGEBIET\nWolf Steam\n\nGefahr sehr hoch · Felsbänder, Schutt und Spalten · Crag Beck · Hirtensteig",
+    "revised": "TEILGEBIET\nWolf Steam\n\nFelsbänder, Schutt und Spalten · Crag Beck · Hirtensteig"
+  },
+  "pageErrors": [],
+  "calls": []
+}

@@ -2540,7 +2540,7 @@
     "durch": "Nutzer",
     "hinweis": "Pakete A/C/B .162–.168; Zählweise .269 (ENT-47)"
    },
-   "besitzstand": "Pakete A (.162), C (.164), B (.167); seit .269 additive Chance außerhalb von Dungeons; Pakete A/C/B .162–.168; seit .269 additive Chance mit Kappe",
+   "besitzstand": "Pakete A (.162), C (.164), B (.167); seit .269 additive Chance außerhalb von Dungeons; Pakete A/C/B .162–.168; seit .269 additive Chance mit Kappe. Ab .295 auf A0. Regionale Vorlagen ohne zusätzliches Gefahrgewicht.",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
@@ -2555,7 +2555,8 @@
     "WELT-15",
     "ENT-47",
     "ENT-311",
-    "ENT-312"
+    "ENT-312",
+    "ENT-492"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -2596,6 +2597,10 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Lebendige Welt · Umsetzung und Abnahme .295",
+     "recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md"
     ]
    ],
    "quellen_d": "W5, 6a, 141#44–56, PULSE A/B/C/D, U08/U12/U19",
@@ -3087,7 +3092,7 @@
     "durch": "Reviewer (Monsteranalyse 28.10.)",
     "hinweis": "Nutzerentscheidungen der Monsteranalyse §7 offen (MON-05)"
    },
-   "besitzstand": "Populationen .132; Temperament und Kapitulation intelligenter NPC-Gegner; Population/Lebensstadium und örtliche Gefahr (.261–.263)",
+   "besitzstand": "Populationen .132; Temperament und Kapitulation intelligenter NPC-Gegner; Population/Lebensstadium und örtliche Gefahr (.261–.263). Ab .295 auf A0. 98 Lebensräume mit gemeinsamer Jagdart, 392 lokale Kombinationen aus Tieren, Gefahr und geeigneten Familien. Die vorhandene Variation bleibt erhalten.",
    "rest": "Kreaturen im Kampf stets sapient:false; Paket C (C1–C4); Sapienz mit Beleg, Lageanlässe, sapiente Anführer, Artkarte M-E",
    "bedingung": "Forschung E/G",
    "leitplanke": "keine Moralzahl, keine Ökosimulation",
@@ -3110,7 +3115,8 @@
     "ENT-285",
     "ENT-293",
     "ENT-300",
-    "ENT-301"
+    "ENT-301",
+    "ENT-492"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -3160,6 +3166,10 @@
     [
      "Lebendige Welt · Forschung auf .293",
      "recherche/AVERETH_LEBENDIGE_WELT/README.md"
+    ],
+    [
+     "Lebendige Welt · Umsetzung und Abnahme .295",
+     "recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md"
     ]
    ],
    "quellen_d": "K3, MON C1–C4",
@@ -9254,7 +9264,7 @@
     "durch": "Roadmap",
     "hinweis": ""
    },
-   "besitzstand": "Abschnitte .190, Reset je Rang, Wanderbegegnung .167; Abschnittsfolge B5, Zyklen, Wanderminion (PULSE B)",
+   "besitzstand": "Abschnitte .190, Reset je Rang, Wanderbegegnung .167; Abschnittsfolge B5, Zyklen, Wanderminion (PULSE B). Ab .295 auf A0. Zehn zusätzliche F/E-Wurzeln, je nach Zyklus wechselnde Gruppen mit Einzelrollen und gebundener Beute.",
    "rest": "Varianten, Hort-Abschnitt, natürliche Ebenen-/Bossbelege E-D1/D2/D3: zusätzliche anspruchsvollere obere F-/E-Etagen mit verteilten Begegnungen und optionalem artgerechtem Gefolge in PROG-11; bestehende Etagenprofile unverändert. Andere Varianten und Hort eigene offene Themen.",
    "bedingung": "Forschung E/G/D; neue Etagen erst auf abgenommenem .277+-Kampfstand mit späterem Fachplan.",
    "leitplanke": "Verzweigungen nur mit Kanonänderung (Kanon §7 D1a, ENT-30); keine Seitenkammern (D1a), kein Drei-Kampf-Skript Keine globale role_spans-Anhebung, PULSE-/XP-Änderung oder PC-/Party-Skalierung; echte Weltbelege statt starrer Kampfanzahl.",
@@ -9273,7 +9283,8 @@
     "WELT-24",
     "TECH-18",
     "ENT-151",
-    "ENT-346"
+    "ENT-346",
+    "ENT-493"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -9368,6 +9379,10 @@
     [
      "Lebendige Welt · Forschung auf .293",
      "recherche/AVERETH_LEBENDIGE_WELT/README.md"
+    ],
+    [
+     "Lebendige Welt · Umsetzung und Abnahme .295",
+     "recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md"
     ]
    ],
    "quellen_d": "Q9, 141#14–28",
@@ -13124,7 +13139,7 @@
     "durch": "Roadmap",
     "hinweis": "bis belegter Engpass; Forschung F"
    },
-   "besitzstand": "Kontextabschnitte mit Budget (buildContext), Narrator-Vertrag v4, Messwerkzeuge .203",
+   "besitzstand": "Kontextabschnitte mit Budget (buildContext), Narrator-Vertrag v4, Messwerkzeuge .203. Ab .295 auf A0. Ortskontext, relevante Beute und Zielgebiet, knappe Ausrüstungsänderung, Entwicklungs- und Erinnerungsabgleich.",
    "rest": "T7, szenenabhängige Module, Raumfakten-Abruf; Messung vor Cache",
    "bedingung": "belegter Nutzen; Forschung F; nur bei gemessenem Engpass",
    "leitplanke": "keine Kürzung als Selbstzweck",
@@ -13147,7 +13162,8 @@
     "ENT-322",
     "ENT-325",
     "ENT-341",
-    "ENT-343"
+    "ENT-343",
+    "ENT-492"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -13221,6 +13237,10 @@
     [
      "Lebendige Welt · Forschung auf .293",
      "recherche/AVERETH_LEBENDIGE_WELT/README.md"
+    ],
+    [
+     "Lebendige Welt · Umsetzung und Abnahme .295",
+     "recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md"
     ]
    ],
    "quellen_d": "T7, AIR §4.4, Arch. 126 Z. 171",
@@ -16277,7 +16297,7 @@
     "durch": "Nutzer (15.12.2026)",
     "hinweis": "ENT-486, ENT-488, ENT-489 und ENT-490 dokumentieren Bühne mit Handel, Atlas, Heldenatelier und Pflege."
    },
-   "besitzstand": "Spielbühne IV Plus mit Handel ab .291 auf A0 (ENT-486), ergänzt um den Gesamtatlas ab .292 (ENT-488). Charakterkarte, Inventar, Spellbook und Ausrüstungsplätze führen ins gemeinsame Heldenatelier. Kleine Bühnenpflege mit sieben Frisuren, überarbeiteter Lichtspur von Cleave und dezentem Kulissenlicht.",
+   "besitzstand": "Spielbühne IV Plus mit Handel ab .291 auf A0 (ENT-486), ergänzt um den Gesamtatlas ab .292 (ENT-488). Charakterkarte, Inventar, Spellbook und Ausrüstungsplätze führen ins gemeinsame Heldenatelier. Kleine Bühnenpflege mit sieben Frisuren, überarbeiteter Lichtspur von Cleave und dezentem Kulissenlicht. Ab .295 auf A0. Gildenrang von Atelier und Erzähler gemeinsam gelesen. Bekannte Gefahr auf dem Teilgebietsblatt.",
    "rest": "Endgültige Ablösung früherer HUDs bleibt offen.",
    "beobachtung": "Erster integrierter Experimentstand dfcc537a auf Basis von .290 (bc4de733). Die konkreten Grafiken, Anordnungen und Varianten sind Versuchsergebnisse. Die sechs verbindlichen Antworten aus den persönlichen Bedienproben stehen in ENT-465 bis ENT-470. User32 erprobte die erste Bühne. Runde II auf 4b246b8f ergänzt drei Kampfvarianten, Atlas, Figuren, Ausrüstung, Beute und unverbindliche Entwürfe. ENT-471 und ENT-472 ergänzen die Nutzerentscheidungen. Das Experiment liegt außerhalb der regulären Linie. Die persönliche Spielprobe von Runde II liegt als User33 vor. Bühne III (.290, b27ca6c6) · User33 wurde an 654 Ereignissen gegengeprüft. Runde III verbindet 34 Kulissen, neue Figuren, 46 Effekte, einen gemeinsamen Übergang, alle 21 Startaktionen und eine lokale Galerie. Die drei Entscheidungen dieser Runde gelten für den Versuch. Die reguläre Übernahme bleibt offen. Bühne IV (.290, b5a52d87) · P34-01 bis 08 anhand der Aufnahmen nachgeprüft. Gemeinsame Hand- und Schulterführung, sichtbare Nahkontakte, je drei Warrior- und Rogue-Bewegungen, drei Wellen, 43 Formen im lokalen Baukasten. Durchgehende Zielwahl und Rückkehr in ST, Schimmer bei bestätigtem Eigenschutz, unterscheidbare Reise- und Handelsfolgen. Die Auswahl der gestalterischen Varianten bleibt vorläufig. IV Plus (217958ba) · P34-09 nach Abschluss von IV. Die drei Klassen behalten ihre Optik in der Szene, beim Zielen, im Kampf, auf Reisen und am Ladentisch. Acht Kostümproben im Atelier. IV Plus (9e570721) · Persönliche Standards pro Fähigkeit. Die Galerie hat 94 Proben mit weiterhin wählbaren Alternativen. Ausrüstungsformen, Wahrnehmung und Figurenkontinuität ergänzt. Gegenprüfung und persönliche Freigabe offen. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Drei interaktive Ansichten mit der persönlichen IV-Plus-Figur. Codex empfiehlt eine gemeinsame Charakteransicht mit Anprobe, einer Buchseite für Details und Zugriff auf Künste von der Bühne. Heldenatelier · Chronikprobe vom 15.12.2026 ohne Produktänderung. Persönliche Sichtung der konsolidierten Oberfläche mit Bühne, Sternensaal für Charakter und Gepäck sowie Reisebuch für Künste und Chronik ausstehend. Übernahme der Bühne mit Handel auf A0 am 15.12.2026 bestätigt. Übernahme .293 auf A0 am 15.12.2026 · Charakterkarte, Inventar, Spellbook und Ausrüstungsplätze führen ins gemeinsame Heldenatelier. Forschung Lebendige Welt (.293, keine neue Freigabe). Im .293-Prüfkorpus nennt das Atelier Proven, die Engine-Zeile für den Narrator Novice. Gemeinsamen Leser prüfen. Die Bühnenprobe mit acht sichtbaren Zielen ergibt 58,4 s Rezeptdauer bei 1× in einem Eröffnungszug. Abgleich A0 .294 am 15.12.2026 · Kleine Bühnenpflege mit sieben Frisuren, überarbeiteter Lichtspur von Cleave und dezentem Kulissenlicht.",
    "bedingung": "Nachweis der Funktionsabdeckung, unabhängiger Gegenreview und persönlicher Usertest vor der Entscheidung über eine Übernahme.",
@@ -16309,7 +16329,8 @@
     "ENT-477",
     "ENT-488",
     "ENT-489",
-    "ENT-490"
+    "ENT-490",
+    "ENT-491"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -16478,6 +16499,10 @@
     [
      "Feinschliff I · Produktprüfung und Pflege .294",
      "recherche/AVERETH_FEINSCHLIFF_I/README.md"
+    ],
+    [
+     "Lebendige Welt · Umsetzung und Abnahme .295",
+     "recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md"
     ]
    ]
   },
@@ -16491,7 +16516,7 @@
     "durch": "Nutzer (15.12.2026)",
     "hinweis": "ENT-486 und ENT-488 bestätigen die Übernahme der Bühne mit Handel und die Integration des Gesamtatlas auf A0."
    },
-   "besitzstand": "Gesamtatlas .292 mit beiden Ansichten, sieben Landesblättern, 98 Landschaften, 392 Teilgebieten, 107 Siedlungen, 132 Vierteln und 578 vorbereiteten Anlaufstellen. Sichtbare Adressen, Entdeckungen, Standort und Ziele hängen von der jeweiligen Kampagne ab.",
+   "besitzstand": "Gesamtatlas .292 mit beiden Ansichten, sieben Landesblättern, 98 Landschaften, 392 Teilgebieten, 107 Siedlungen, 132 Vierteln und 578 vorbereiteten Anlaufstellen. Sichtbare Adressen, Entdeckungen, Standort und Ziele hängen von der jeweiligen Kampagne ab. Ab .295 auf A0. Ortsindex 1 für den gesamten Atlas, feste Anlaufstellen, Vorlagen und belegte Gebietsgefahr. Kampagnenorte bleiben eigenständig.",
    "rest": "Die Karte allein erschließt keine Geschäfte. Die tatsächliche spielerische Ausstattung der vorbereiteten Adressen und die Verringerung wiederholter Suchen bleiben gesondert zu prüfen.",
    "beobachtung": "Der hierarchische Atlas der dritten Bühne zeigt bereits bekannte Orte. Häuser und Landformen darin sind Illustrationen. Die Forschung 3B vergleicht Vorbereitungstiefen in sieben Gebieten, eine Rückkehr nach Jahren, erworbene Fährten und eine freiwillige Textvorlage für bekannte Ziele. Kein Reiseauslöser und keine Übernahme ins Produkt. Die Studie 3C ergänzt den Kartentisch um 94 regional angepasste Grundrisse, feste Anlaufstellen für alle 107 Siedlungen und sieben Übersichten der Wildnis. Mehrere Dienste können eine Adresse teilen. Die genaue Ausgestaltung ist offen. Der eigenständige Kartentisch verbindet vier Ebenen und demonstriert die Standort- und Auftragsanzeige mit Beispielen. Der Kartentisch bleibt als historische Entwurfsprobe erhalten. Im Produkt ohne Beispielstände. Beobachten, wie viele lokale Adressen sich eindeutig zuordnen lassen und wie flüssig große Karten in der persönlichen ST-Installation laufen. Forschung Lebendige Welt (.293, keine neue Freigabe). Alle 392 Teilgebiete stimmen in ID, Name, Habitat und Typ überein. 578 vorbereitete Anlaufstellen sind keine automatisch aktiven Geschäfte.",
    "bedingung": "",
@@ -16514,7 +16539,8 @@
     "UI-I2",
     "ENT-484",
     "ENT-485",
-    "ENT-488"
+    "ENT-488",
+    "ENT-491"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -16575,6 +16601,10 @@
     [
      "Lebendige Welt · Forschung auf .293",
      "recherche/AVERETH_LEBENDIGE_WELT/README.md"
+    ],
+    [
+     "Lebendige Welt · Umsetzung und Abnahme .295",
+     "recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md"
     ]
    ]
   },
@@ -30471,6 +30501,90 @@
     [
      "Bestandsprüfung und Abgrenzung",
      "recherche/AVERETH_FEINSCHLIFF_I/BESTAND.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-491",
+   "titel": "E1 B · Im Atlas die belegte Gebietsgefahr anzeigen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer nach GPT-Gegenreview",
+   "gueltig": "gilt",
+   "grund": "Die grobe Gefahr eines Teilgebiets folgt Erkundung oder belastbarer Einschätzung. Die Landeskarte allein gibt weder das Risiko noch seltene Kreaturen preis. Revidierte Quellen wirken auf das Wissen zurück.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "15.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-478",
+    "ENT-488",
+    "WELT-33",
+    "UI-31"
+   ],
+   "belege": [
+    [
+     "Gegenreview und Nutzerfreigabe",
+     "recherche/AVERETH_LEBENDIGE_WELT/README.md"
+    ],
+    [
+     "Lebendige Welt auf A0",
+     "recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-492",
+   "titel": "E2 A · Regionale Arten bei unveränderter Begegnungschance",
+   "art": "festgelegt",
+   "entscheider": "Nutzer nach GPT-Gegenreview",
+   "gueltig": "gilt",
+   "grund": "Regionale Profile beeinflussen die Zusammensetzung. Sie dürfen kein zusätzliches PULSE-Gefahrgewicht wie eine gebuchte Population auslösen. Eine zusätzliche Gewichtung bleibt offen.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "15.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-01",
+    "WELT-08",
+    "MON-07",
+    "ENT-491"
+   ],
+   "belege": [
+    [
+     "Gegenreview und Nutzerfreigabe",
+     "recherche/AVERETH_LEBENDIGE_WELT/README.md"
+    ],
+    [
+     "Lebendige Welt auf A0",
+     "recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-493",
+   "titel": "E3 B · Gruppengröße nach Art, Habitat und konkreter Lage",
+   "art": "festgelegt",
+   "entscheider": "Nutzer nach GPT-Gegenreview",
+   "gueltig": "gilt",
+   "grund": "Größere Rudel und gemischte Formationen sind zulässig. Keine globale Anhebung, keine allgemeine Kampfobergrenze, Pflichtgruppe oder Anpassung ans Spielerlevel. Gefahr möglichst vor Bindung an einen Kampf ankündigen. Besetzung, einzelne Ergebnisse und Sonderrollen bleiben an die tatsächliche Instanz gebunden.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "15.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-08",
+    "QUEST-04",
+    "MON-07",
+    "ENT-492"
+   ],
+   "belege": [
+    [
+     "Gegenreview und Nutzerfreigabe",
+     "recherche/AVERETH_LEBENDIGE_WELT/README.md"
+    ],
+    [
+     "Lebendige Welt auf A0",
+     "recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md"
     ]
    ]
   }

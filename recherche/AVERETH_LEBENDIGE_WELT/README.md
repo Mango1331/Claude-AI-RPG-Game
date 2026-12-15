@@ -1,5 +1,9 @@
 # Avereth · Lebendige Welt
 
+**Produktstand .295 auf A0** · [Umsetzung und technische Abnahme](06_UMSETZUNG.md) · [ST-Paket](Avereth-295-ST.zip) · [Installation](INSTALLATION.md) · [Jagdgründe](07_JAGDGRUENDE.md) · [Dungeons](08_DUNGEONS.md)
+
+E1 B, E2 A und E3 B sind als ENT-491 bis ENT-493 beschlossen. Der [Fachplan](05_FACHPLAN.md) verbindet das [Gegenreview](#gpt-gegenreview-und-nutzerentscheidungen--15122026) mit der Umsetzung. Die folgenden Empfehlungen, Messungen und offenen Fragen dokumentieren den Forschungsstand vor der Übernahme.
+
 **Forschung und Entscheidungsvorlage zur integrierten .293.** Kein Produktpatch, keine neue Freigabe und keine Änderung am Kanon. Ausgangspunkt sind der geprüfte [main-Stand 58e30bf5](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/58e30bf5e0619385c4125c599e4670f8e2381bfe) und der produktive Branch `experiment/211-openrouter-helper-single-runner` auf [c6940e92](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/c6940e92d779ca91fb9ed93b2af1813688634d8e). Das Heldenatelier, die aktuelle Replay-Basis, der Atlas und der Handel sind enthalten. Alle neuen Proben liefen lokal ohne Modellaufrufe.
 
 ## Empfehlung in einer Minute
@@ -36,7 +40,7 @@ Jedes Paket ist ein Vorschlag. Keines setzt einen neuen Spielzug, eine Atlaspfli
 
 **Was der erste Pilot bewusst auslässt.** Weltweite Wanderungssimulation, fortlaufende Bestandszähler je Tierart, neue Handelslager, vollständige Stadtpopulation, Dungeonlabyrinthe, Zusatzwellen, neue Klassen- oder XP-Regeln. Die laufende Gildenquest-Forschung bleibt eigenständig. Ihre Kontaktfläche sind belegte Orts-, Populations-, Instanz- und Ergebnisreferenzen. Kein Vorschlag zu Brett, Vergabe oder Queststruktur.
 
-## Drei offene Gestaltungsentscheidungen
+## Drei inzwischen entschiedene Gestaltungsfragen
 
 1. **Wie soll Gefahr für Spieler lesbar werden?** Empfehlung für sichtbare Spuren, glaubwürdige Aussagen und bekannte Gruppen- oder Stufenhinweise. Die vier Autorenwerte bleiben intern. Eine alternative grobe öffentliche Gefahrenbeschreibung würde die Reiseplanung erleichtern, bräuchte aber eine Wissensquelle und Schutz vor unverdientem Wissen über seltene Wesen.
 2. **Soll ein gefährliches Gebiet auch häufiger unterbrechen?** Zunächst A wählen und nur die Besetzung ändern. Wenn ein natürlicher Spieltest trotz deutlicher Einzelfälle zu wenig Unterschied zeigt, B separat gegen die unveränderte PULSE-Regel prüfen. Die Alternative verändert ausdrücklich die bisherige Gewichtung und braucht eine Entscheidung.

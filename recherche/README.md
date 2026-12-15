@@ -4,6 +4,7 @@ Wegweiser zu Berichten, nicht zweite Statusdatei. Aktuelle Arbeiten und Freigabe
 
 ## Aktuelle Entwicklungsgrundlage
 
+- **Lebendige Welt .295 auf A0** · [Bericht und Abnahme](AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Installation](AVERETH_LEBENDIGE_WELT/INSTALLATION.md) · [98 Landschaften](AVERETH_LEBENDIGE_WELT/07_JAGDGRUENDE.md) · [33 Dungeonziele](AVERETH_LEBENDIGE_WELT/08_DUNGEONS.md)
 - **Feinschliff I .294 auf A0** · [Abschlussbericht, direkte Vergleiche und ST-Paket](AVERETH_FEINSCHLIFF_I/README.md) · [Bestandsprüfung und offene Fragen](AVERETH_FEINSCHLIFF_I/BESTAND.md)
 - **Lebendige Welt · Forschung auf .293** · [Bericht und Entscheidungsvorlage](AVERETH_LEBENDIGE_WELT/README.md) · [Acht Jagdgründe](AVERETH_LEBENDIGE_WELT/Jagdgruende.html)
 - **Heldenatelier .293 auf A0** · [Übernahme, Tests und Paket](AVERETH_WERKSTATT_CHARAKTER/UEBERNAHME.md) · [Replay-Prüfung](AVERETH_WERKSTATT_CHARAKTER/REPLAY_293.md) · [Prototyp mit gemeinsamer Anprobe](AVERETH_WERKSTATT_CHARAKTER/SAGA.md) · [Studien](AVERETH_WERKSTATT_CHARAKTER/README.md)

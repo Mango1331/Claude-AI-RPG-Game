@@ -1,0 +1,36 @@
+c7958ede8960a07794b1c5d13a6504baf937d4d3
+npm run test:release
+release: 585 Dateien {"replay":68,"core":431,"ui":85,"host":1} + 2 Korpusvergleiche
+ℹ tests 5141
+ℹ suites 0
+ℹ pass 5141
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 489773.02469
+baseline 2d6d393d12e3844377451683731b16bfacabb828 (4.3.0-c.6.6.292): 2235 cases compared, 0 differing, 0 of them accepted with their exact output, 0 by a protocol rule, 0 not accepted {}, 0 accepted but equal
+reference 2d6d393d12e3844377451683731b16bfacabb828 (4.3.0-c.6.6.292): 298 cases, 0 open {}, 0 accepted by a prompt rule, 256 accepted with their exact entry, 0 accepted but equal, known-error cases changed [], known-error cases accepted one by one ["vale-242#24","vale-242#34"]
+[test:release] 585 Testdateien + 2 Korpusvergleiche · 669.9 s · OK
+npm run smoke:st:check
+[st-isolated] ok   node: Node 24.22.1 (SillyTavern 1.19.1 asks >= 20)
+[st-isolated] ok   playwright: found
+[st-isolated] ok   chromium: /usr/bin/chromium
+npm run smoke:st:isolated
+[st-isolated] ST SMOKE ISOLATED: OK (campaign_current 78/78)
+AVERETH_LOREBOOK_DUMP=1 npm run smoke:st:isolated (vorherige Auswahl)
+[st-isolated] ST SMOKE ISOLATED: OK (campaign_current 78/78)
+6 narrator requests: World Info block rebuilt from lorebook entries 6/6; identical to tools/wi_sim.mjs 6/6
+AVERETH_LOREBOOK_DUMP=1 npm run smoke:st:isolated (erneute Auswahl)
+[st-isolated] campaign_current: FAILED 77/78 (failed: noPageErrors)
+6 narrator requests: World Info block rebuilt from lorebook entries 6/6; identical to tools/wi_sim.mjs 6/6
+AVERETH_LOREBOOK_DUMP=1 npm run smoke:st:isolated (mit aktivem neuen Preset)
+[st-isolated] ST SMOKE ISOLATED: OK (campaign_current 78/78)
+6 narrator requests: World Info block rebuilt from lorebook entries 6/6; identical to tools/wi_sim.mjs 6/6
+python3 -I ideenregister/register.py
+Register: 209 Einträge, 493 Entscheidungen, 409 historische Kennungen, 362 Aliase
+Umsetzung: umgesetzt 46, nicht umgesetzt 89, teilweise 73, ungeklärt 1
+Entscheidung: beschlossen 120, zurückgestellt 40, vorgeschlagen 31, gewünscht 12, zur Entscheidung 4, abgelehnt 2
+OK
+Produktcommit, Paket, Anzahl Dateien, Byte, SHA256
+c7958ede8960a07794b1c5d13a6504baf937d4d3 Avereth-295-ST.zip 602 103318463 8678403e0d706262aa26d37bc3751a4f1e782bb1b98b3f37655ce8c658bac0e2

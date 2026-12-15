@@ -4,6 +4,7 @@ Wegweiser zu abgeschlossenen Etappen; aktueller Stand ausschließlich in [03](03
 
 | Etappe | Maßgebliche Quelle |
 |---|---|
+| 15.12.2026 · Lebendige Welt .295 auf A0 · ENT-491–493 | [Übernahme und Prüfungen](recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Aktualisierung](recherche/AVERETH_LEBENDIGE_WELT/INSTALLATION.md) · [Fachplan](recherche/AVERETH_LEBENDIGE_WELT/05_FACHPLAN.md) |
 | 15.12.2026 · Feinschliff I .294 auf A0 · ENT-490 | [Bericht und ST-Paket](recherche/AVERETH_FEINSCHLIFF_I/README.md) · [Bestandsprüfung](recherche/AVERETH_FEINSCHLIFF_I/BESTAND.md) · `3c8da461` auf `c6940e92` |
 | 15.12.2026 · Forschung Lebendige Welt auf .293 | [Weltwissen, Populationen und Begegnungen](recherche/AVERETH_LEBENDIGE_WELT/README.md) · [Kampf und Spielbühne](recherche/AVERETH_LEBENDIGE_WELT/01_KAMPF_UND_DUNGEONS.md) |
 | 15.12.2026 · Heldenatelier .293 auf A0 · ENT-489 | [Produktintegration und ST-Paket](recherche/AVERETH_WERKSTATT_CHARAKTER/UEBERNAHME.md) · [Replay-Prüfung](recherche/AVERETH_WERKSTATT_CHARAKTER/REPLAY_293.md) · `c6940e92` auf `2d6d393d` |

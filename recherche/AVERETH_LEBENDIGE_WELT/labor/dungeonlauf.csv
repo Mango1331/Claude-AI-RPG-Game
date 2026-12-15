@@ -1,0 +1,23 @@
+probe,ziel,ebene,teile,begegnungen,individuen,sonderrolle,credit,neu_geladen,letzter_kontakt
+L40,Scarp Hold,1,3,3,7,boss,pc,OK,goblin echo caller L8 + scarp goblin L3
+L40,Howling Cleft,1,4,3,6,elite,pc,OK,cleft wolf L5 + cleft wolf L1
+L40,Howling Cleft,2,4,,,,gefallen,OK,spring bear L24
+L40,Bellwater Crypt,1,3,2,4,boss,pc,OK,bell spirit L6 + bell keeper skeleton L3
+L40,Blind Ledger,1,4,3,8,boss,pc,OK,crypt ghoul L8
+L40,Singing Seam,1,4,3,8,boss,pc,OK,crystal beetle L7 + prism beetle L4
+L40,Crayfish Vault,1,6,3,7,boss,pc,OK,vault ray L24 + fan crab L15
+L40,Nine Furnaces,1,2,,,,gefallen,OK,kiln crawler L19 + kiln crawler L18
+L40,Heartwell,1,6,,,,gefallen,OK,graft spirit L21
+L40,Frozen Fold,1,4,,,,gefallen,OK,rime tusker L20
+L40,Thirteenth Gate,1,4,3,8,boss,pc,OK,brine spirit L9 + fan crab L4
+Kontrolle,Scarp Hold,1,3,3,7,boss,pc,OK,goblin echo caller L8 + scarp goblin L3
+Kontrolle,Howling Cleft,1,4,3,6,elite,pc,OK,cleft wolf L5 + cleft wolf L1
+Kontrolle,Howling Cleft,2,4,2,3,boss,pc,OK,spring bear L24
+Kontrolle,Bellwater Crypt,1,3,2,4,boss,pc,OK,bell spirit L6 + bell keeper skeleton L3
+Kontrolle,Blind Ledger,1,4,3,8,boss,pc,OK,crypt ghoul L8
+Kontrolle,Singing Seam,1,4,3,8,boss,pc,OK,crystal beetle L7 + prism beetle L4
+Kontrolle,Crayfish Vault,1,6,3,7,boss,pc,OK,vault ray L24 + fan crab L15
+Kontrolle,Nine Furnaces,1,3,3,9,boss,pc,OK,slag spirit L23 + ember beetle L19
+Kontrolle,Heartwell,1,6,3,4,boss,pc,OK,graft spirit L21
+Kontrolle,Frozen Fold,1,4,2,3,boss,pc,OK,rime tusker L20
+Kontrolle,Thirteenth Gate,1,4,3,8,boss,pc,OK,brine spirit L9 + fan crab L4

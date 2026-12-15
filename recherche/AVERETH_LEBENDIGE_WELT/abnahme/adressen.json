@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "scene": 98,
+    "wild": 392,
+    "D": 33,
+    "R": 26,
+    "F": 39,
+    "H": 30,
+    "site": 53,
+    "city": 42,
+    "ward": 132,
+    "service": 578,
+    "village": 65
+  },
+  "existingHalls": [
+    "loc.alderwatch.guild_hall",
+    "loc.asterhall.guild_hall",
+    "loc.glassmere.guild_hall",
+    "loc.blackgate.guild_hall",
+    "loc.ashbridge.guild_hall"
+  ],
+  "fails": 0
+}

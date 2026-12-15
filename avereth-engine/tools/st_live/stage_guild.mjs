@@ -15,7 +15,7 @@ export function guildTour(file) {
             if (pulse) prefix[0].extra.avereth.events.find(e => e.t === 'campaign.started').d.seed = 32;
             await seed(prefix);
             if (!await page.locator('#avs-stage').isVisible()) await page.click('#avs-enter');
-            await page.waitForSelector('#avs-pin .avs-questpin');
+            await page.waitForSelector('#avs-pools .avs-pool');
             assert.equal((await status()).n, n);
         };
         const player = async () => page.evaluate(async () => {

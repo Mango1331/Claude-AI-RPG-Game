@@ -1,4 +1,5 @@
 @import url("./src/ui/stage/frame.css");
+@import url("./src/ui/stage/scenery.css");
 @import url("./src/ui/stage/atlas.css");
 @import url("./src/ui/stage/combat.css");
 @import url("./src/ui/stage/books.css");

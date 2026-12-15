@@ -43,6 +43,9 @@ await runPlaytest(async ({page,fixture,shot,status,calls,check,details})=>{
         await fixture('s02_gildenbrett');
         await enter();
         const s0=await status(), c0=calls.length;
+        await page.click('#avs-options');
+        check.pack=await page.inputValue('#avs-scenery')==='pack' && !await page.locator('#avs-art').count();
+        await page.selectOption('#avs-scenery','local');await page.click('#avs-back');
         await page.click('#avs-sound');
         const expand=page.locator('[data-av-atmo="expand"]');
         if(await expand.isVisible())await expand.click();
@@ -60,6 +63,11 @@ await runPlaytest(async ({page,fixture,shot,status,calls,check,details})=>{
         details.ambient=await audio();
         check.channels=details.music[0].vol===details.initial[0].vol+1 && details.music[1].vol===details.initial[1].vol
             && details.ambient[0].vol===details.music[0].vol && details.ambient[1].vol===details.initial[1].vol-1;
+        await page.locator('#avs-level').focus();await page.keyboard.press('ArrowRight');
+        await page.click('#avs-mix button[aria-pressed=false]');
+        check.sfx=await page.inputValue('#avs-level')==='46' && await page.isVisible('#avs-mix button[aria-pressed=true]') &&
+            JSON.stringify(details.ambient)===JSON.stringify(await audio());
+        await page.click('#avs-mix button[aria-pressed=true]');
         await shot('audio-760');
         check.picture=await page.locator('#avs-land').getAttribute('data-scene')==='local';
         const s1=await status();
@@ -85,11 +93,11 @@ await runPlaytest(async ({page,fixture,shot,status,calls,check,details})=>{
         await page.keyboard.press('1');
         check.typing=await page.inputValue('#send_textarea')==='1231' && (await status()).revision===before.revision;
         await page.click('#avs-options');
-        await page.selectOption('#avs-art','ink');
+        await page.selectOption('#avs-scenery','pack');
         await page.selectOption('#avs-tempo','off');
         await page.keyboard.press('Escape');
-        await shot('ink-760');
-        check.ink=await page.locator('.avs-ink').count()>0;
+        await shot('pack-760');
+        check.noInk=!await page.locator('.avs-ink').count();
         await page.click('#avs-exit');
         // Inject a host metadata change between the prior-revision read and the first campaign write.
         // Leave the native protection intact. A human click is needed to persist the pending greeting.

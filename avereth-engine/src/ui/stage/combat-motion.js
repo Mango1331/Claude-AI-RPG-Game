@@ -77,8 +77,9 @@ export function playResult(overlay,api) {
         if(!done)stop();
         root.remove();
     }
-    skip.onclick=finish;
-    details.ontoggle=()=>{if(details.open)finish();};
+    const skipScene=()=>{if(!done)api.silence?.();finish();};
+    skip.onclick=skipScene;
+    details.ontoggle=()=>{if(details.open)skipScene();};
     if(api.motion==='off'){finish();return cleanup;}
 
     overlay.classList.add('ac-playing');

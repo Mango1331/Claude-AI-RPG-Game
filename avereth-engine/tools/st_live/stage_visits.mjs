@@ -41,16 +41,16 @@ export function visits(file) {
         check.text=(await page.inputValue(field)).includes('Clerk') && !await visible(menu) && (await status()).revision===first;
         await page.fill(field,'');
         await click('#avs-tools');
-        check.tools=await visible('#avereth-tab-travel') && !(await visible('#avereth-tab-quests')) && !(await visible('#avereth-tab-inventory'));
+        check.tools=!await visible('#avereth-tab-travel') && !(await visible('#avereth-tab-quests')) && !(await visible('#avereth-tab-inventory'));
         await click('#avs-tools');
         await click('#avs-options');
         await page.selectOption('#avs-pace','2');
         await page.selectOption('#avs-battle','clear');
-        await page.selectOption('#avs-art','ink');
+        await page.selectOption('#avs-scenery','fit');
         await click('#avs-back');
         await click('#avs-read');
         await click('#avs-exit');
-        check.classic=await visible('#avereth-tab-quests') && await visible('#avereth-tab-inventory') && !await visible('#avs-stage');
+        check.classic=await visible('#avereth-tab-travel') && await visible('#avereth-tab-quests') && await visible('#avereth-tab-inventory') && !await visible('#avs-stage');
         const origin=await page.evaluate(()=>SillyTavern.getContext().getCurrentChatId());
         await page.reload();
         await page.waitForFunction(()=>window.SillyTavern?.getContext().characters.some(c=>c.name==='Avereth V4'),null,{timeout:60000});
@@ -60,11 +60,11 @@ export function visits(file) {
             c=SillyTavern.getContext();
             if(c.getCurrentChatId()!==file)await c.openCharacterChat(file);
         },origin);
-        await idle();await enter();
+        await idle();check.rememberExit=!await visible('#avs-stage');await enter();
         await click('#avs-options');
         check.prefs=(await page.inputValue('#avs-pace'))==='2' && (await page.inputValue('#avs-battle'))==='clear' &&
-            (await page.inputValue('#avs-art'))==='ink' && await page.getAttribute('body','data-avs-read')==='1' && (await status()).revision===first;
-        await page.selectOption('#avs-art','paint');await click('#avs-back');await page.locator('.avs-sheet').waitFor({state:'hidden'});await click('#avs-read');await click('#avs-read');
+            (await page.inputValue('#avs-scenery'))==='fit' && await page.getAttribute('body','data-avs-read')==='1' && (await status()).revision===first;
+        await page.selectOption('#avs-scenery','pack');await click('#avs-back');await page.locator('.avs-sheet').waitFor({state:'hidden'});await click('#avs-read');await click('#avs-read');
         await visit(14);await shot('guild');
         await visit(18);await shot('pasture');
         await click(other);const firstName=await page.getAttribute(menu,'aria-label');

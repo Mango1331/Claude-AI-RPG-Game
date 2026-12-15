@@ -285,13 +285,14 @@ export function installHub(box, { state, content, generating, panes, counts, act
     let active = null, last = null;
     const paneOf = (k) => host.querySelector(`[data-av-tab="${k}"]`);
     const tabOf = (k) => tabs.querySelector(`[data-av-tab="${k}"]`);
+    const staged = key => bookTabs.has(key) || key==='travel' && document.body.classList.contains('avs-routes');
     const bookTabs = new Set(['quests','present','inventory','sheet','map','rest']);
     function mark() {
         // Keep a pane reached via a direct command closable. The same hidden state
         // also excludes the other redundant tabs from roving keyboard focus.
         const stage = document.body.classList.contains('avs-active');
         for (const b of tabs.querySelectorAll('.av-tab')) {
-            if(last)b.hidden=!last[b.dataset.avTab].shown || (stage && bookTabs.has(b.dataset.avTab) && active!==b.dataset.avTab);
+            if(last)b.hidden=!last[b.dataset.avTab].shown || (stage && staged(b.dataset.avTab) && active!==b.dataset.avTab);
         }
         for (const b of tabs.querySelectorAll('.av-tab')) {
             const on = b.dataset.avTab === active;
@@ -477,7 +478,7 @@ export function installHub(box, { state, content, generating, panes, counts, act
             if ((!st.shown || st.disabled) && active === t.key) { active = null; cancelSteps(); pane.open = false; }
         }
         const closed = TABS.filter((t) => last[t.key].shown && last[t.key].disabled &&
-            (!document.body.classList.contains('avs-active') || !bookTabs.has(t.key)));
+            (!document.body.classList.contains('avs-active') || !staged(t.key)));
         reason.textContent = closed.length ? `${closed.map((t) => t.label).join(', ')}: ${closed[0] && last[closed[0].key].disabled}` : '';
         if (active) drawPane(active);
         mark();

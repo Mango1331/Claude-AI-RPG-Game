@@ -28,9 +28,6 @@ body.avs-active[data-avs-read="2"]{--avs-read:0px}
 #avs-exit{border-color:#796442;font-size:13px}
 #avs-field{position:absolute;inset:var(--avs-bar) var(--avs-read) 0 0;overflow:hidden;display:flex;flex-direction:column;isolation:isolate;container:field / inline-size}
 #avs-land,#avs-field:before{position:absolute;inset:0;pointer-events:none;z-index:-2}
-#avs-land{background-image:url('./kulissen.png');background-size:202% 202%;background-repeat:no-repeat}
-#avs-land:is([data-scene="4"],[data-scene="5"],[data-scene="6"],[data-scene="7"]){background-image:url('./lands.png')}
-#avs-land[data-scene="local"]{background-size:cover}
 #avs-field:before{content:'';z-index:-1;background:linear-gradient(#061117de,transparent 35%,#05101520 60%,#061117db),radial-gradient(ellipse,#09121700 25%,#09121752)}
 .avs-ribbon{justify-content:space-between;gap:8px;padding:8px 14px;min-height:52px;flex-shrink:0}
 #avs-place{color:#ffe7b6;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left;font:600 clamp(14px,2.1cqw,20px)/1.25 AvDisplay,serif;text-shadow:0 2px 6px black}
@@ -70,7 +67,6 @@ body.avs-active[data-avs-read="2"] #chat,body.avs-active[data-avs-read="2"] #avs
 .avs-settings{margin:2em auto;max-width:640px;padding:16px;line-height:1.65}
 .avs-settings label{margin:20px 10px 10px 0}
 .avs-mini{display:block;filter:drop-shadow(0 3px 4px #0008)}
-.avs-mini.avs-ink{filter:brightness(.18) sepia(1) drop-shadow(0 0 2px #ffd78c)}
 @media(max-width:1210px){.avs-head nav button{flex-direction:column;gap:0;font-size:11px}.avs-head>strong{font-size:16px;margin-right:5px}}
 @media(max-width:900px){.avs-head>strong{display:none}.avs-head{padding:0 4px}.avs-head button{padding:5px}.avs-head nav{justify-content:space-evenly}}
 @media(max-width:699px){.avs-head nav span{display:none}.avs-head nav{gap:0}.avs-head{overflow:auto}body.avs-active{--avs-read:38vw}}
@@ -88,7 +84,7 @@ body.avs-active[data-avs-read="2"] #chat,body.avs-active[data-avs-read="2"] #avs
 #avs-stage>*{pointer-events:auto}
 #avs-stage #avs-note{pointer-events:none}
 #avs-field{background:#121f22}
-.avs-troupe{display:flex;align-items:end;justify-content:space-evenly;flex:1;min-height:110px;padding:3% 3% 4%;gap:2%;isolation:isolate}
+.avs-troupe{width:min(1280px,100%);align-self:center;display:flex;align-items:end;justify-content:space-evenly;flex:1;min-height:110px;padding:3% 3% 4%;gap:2%;isolation:isolate}
 .avs-troupe button{display:flex;flex-direction:column;justify-content:end;align-items:center;min-width:0;height:100%;padding:0;background:none!important;border:none;position:relative;flex:1;max-width:245px}
 .avs-troupe button:first-child{margin-right:auto;flex:1.28}
 .avs-troupe button>span{display:flex;justify-content:center;align-items:end;width:100%;height:min(78%,40vh);filter:drop-shadow(0 10px 6px #000b);transition:transform .25s}
@@ -142,7 +138,6 @@ html:has(> body.avs-active),html:has(#avs-enter:not([hidden])){height:100dvh}
   .avs-context button{padding:6px}
 }
 #avs-field{container-type:size}
-#avs-land{background-size:max(202cqw,202cqh) max(202cqw,202cqh)}
 #avs-place small{display:block;color:#ede0c9;font:13px/1.35 AvText,sans-serif;letter-spacing:0;margin-top:3px}
 #avs-place{-webkit-line-clamp:3}
 .avs-head nav button[aria-pressed=true]{border-bottom-color:var(--avs-gold);color:var(--avs-gold)}
@@ -211,3 +206,10 @@ body.avs-active #avereth-statusbar:not(:has(.av-payments)){display:none}
 @container field (max-width:760px){.avs-doors{gap:4px;margin:2px}.avs-doors button{padding:4px 7px;font-size:12px}.avs-doors small{max-width:195px}}
 /* Options and Close should never share an accidental double click. */
 .avs-sheet[data-book=options]{top:calc(var(--avs-y) + 4px)}
+
+body.avs-selection :is(#avereth-action-targets,#avereth-action-choices > .avereth-combat-start,#avereth-action-choices > .avereth-action-buttons),
+body.avs-selection:has(#avs-stage.avs-fighting) #avereth-action-choices,body:not(.avs-active.avs-audio) #avs-mix{display:none!important}
+#avs-mix{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 8px;color:var(--avs-gold)}
+#avs-mix input{max-width:170px;accent-color:var(--avs-gold);margin:0}
+#avs-mix output{min-width:42px}
+#avs-mix button[aria-pressed=true]{background:#85482d}

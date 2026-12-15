@@ -1,10 +1,10 @@
 import { statusModel } from '../model/status.js';
-import { placeClass } from '../model/atmosphere.js';
-import { sceneBackgroundState } from '../view/background_layer.js';
+import { setScenery } from './scenery.js';
+import { stageSfx,rewardCue } from './sfx.js';
 import { guardArea } from '../view/guard.js';
 import { preference, remember } from './preferences.js';
 import { portrait } from './portraits.js';
-import { art,landscape } from './figures.js';
+import { art } from './figures.js';
 import { placeCaption } from './atlas-model.js';
 import { nav,titles,pools,tableau,creation } from './surface.js';
 
@@ -14,7 +14,7 @@ const loaders={rewards:()=>import('./rewards.js'),atlas:()=>import('./atlas.js')
 
 // A reversible layout around the host's actual editor, message list and action composer.
 // Only display preferences persist locally. The selected action stays in the composer.
-export function installStage({context,composer,enabled,projection,content,record}) {
+export function installStage({context,composer,enabled,projection,content,record,profile}) {
     if(!composer || by('avs-stage'))return;
     const body=document.body, entry=document.createElement('button');
     entry.id='avs-enter';entry.type='button';entry.textContent='✦ Bühne';entry.hidden=true;
@@ -22,7 +22,7 @@ export function installStage({context,composer,enabled,projection,content,record
     const root=document.createElement('section');
     root.id='avs-stage';root.hidden=true;root.setAttribute('aria-label','Avereth');
     root.innerHTML=`<header class="avs-head"><strong>Avereth</strong><nav>${nav(sections)}</nav>
-      <button id="avs-sound" title="Musik und Umgebung" aria-label="Musik und Umgebung">♫</button>
+      <button id="avs-sound" title="Musik, Umgebung und Effekte" aria-label="Musik, Umgebung und Effekte">♫</button>
       <button id="avs-options" aria-label="Bühnenbild" title="Bühnenbild">⚙</button>
       <button id="avs-exit" title="Zurück zu SillyTavern">ST</button></header>
       <div id="avs-field"><div id="avs-land"></div>
@@ -47,7 +47,7 @@ export function installStage({context,composer,enabled,projection,content,record
     const sheet=root.querySelector('.avs-sheet'),scene=by('avs-scene'),book=by('avs-book');
     let active=false, reading=preference('reader',0,[0,1,2]), hud=preference('hud',false);
     let motion=preference('motion',matchMedia('(prefers-reduced-motion: reduce)').matches?'reduced':'full',['reduced','full','off']);
-    let style=preference('art','paint',['paint','ink']), battle=preference('battle','actor',['actor','flash','clear']);
+    let tracked=null,source=preference('scenery','pack',['pack','local','fit']), battle=preference('battle','actor',['actor','flash','clear']);
     let pace=preference('pace',1,[1,2,3]), clearRewards=null;
     const copies='[class*="avereth-combat-hud"], [class*="avereth-board"], [class*="avereth-party"], [class*="avereth-skill-detail"]';
     let page=null,origin=null,rev=null,frame=0,last='',returnTo=null,toast=0,pending=null,cleanup,clearScene,clearFx,prep=false;
@@ -86,10 +86,10 @@ export function installStage({context,composer,enabled,projection,content,record
             return request(()=>composer.actions[key]?.(...args));
         };
         const api={state,content:content(),chat,revision,blocked,motion,battle,pace,notify,open,close,composer,update:schedule,hub,action,
-            art:f=>art(f.kind==='pc'?{...f,label:model?.cls || f.label}:portrait(state,chat,f),style),
+            art:f=>art(portrait(state,chat,f.kind==='pc'?{...f,label:model?.cls || f.label}:f,content())),
             registration:id=>modules.guild?.registration?.(api,id),
             command:text=>request(()=>composer.sendSystem(text)),
-            go:(key,quiet)=>action('travelKey',key,quiet),
+            go:(key,quiet=scene.querySelector('.avs-doors .avs-sneak input')?.checked ?? !!composer.selected()?.selection?.stealth)=>action('travelKey',key,quiet),
             typed:(...args)=>request(()=>composer.proposeTyped(...args)),
             trade:{...composer.tradeHandlers,
                 submit:(...args)=>request(()=>composer.tradeHandlers.submit(...args)),
@@ -102,9 +102,9 @@ export function installStage({context,composer,enabled,projection,content,record
           <label>Kampfregie <select id="avs-battle"><option value="actor">Figuren · Gelenkanimationen</option><option value="flash">Spektakel · Große Effekte</option><option value="clear">Klar · Ruhige Abfolge</option></select></label>
           <label>Tempo <select id="avs-pace"><option value="1">1 ×</option><option value="2">2 ×</option><option value="3">3 ×</option></select></label>
           <label>Bewegung <select id="avs-tempo"><option value="full">Animiert</option><option value="reduced">Reduziert</option><option value="off">Ohne Bewegung</option></select></label>
-          <label>Figuren <select id="avs-art"><option value="paint">Gemalte Miniaturen</option><option value="ink">Schattenrisse</option></select></label>
-          <p>Rollenbilder illustrieren die Szene. Namen, Werte und Ziele stehen auf den Karten. Eigene zugeordnete ST-Kulissen haben Vorrang.</p>
-          <p>♫ öffnet den Tonmischer. Unter Werkzeuge findest du Wege und Ziele. „Lesen“ ändert die Breite der Erzählspalte, „HUD“ zeigt historische Zusatzanzeigen.</p>
+          <label>Kulissen <select id="avs-scenery"><option value="pack">Avereth III</option><option value="local">Eigene ST-Bilder bevorzugen</option><option value="fit">Eigene ST-Bilder ganz zeigen</option></select></label>
+          <p>Rollenbilder illustrieren die Szene. Namen, Werte und Ziele stehen auf den Karten. Die Bühne verwendet für fehlende eigene Bilder die Avereth-Kulissen.</p>
+          <p>♫ öffnet den Tonmischer. Der Atlas zeigt Wege und Ziele. „Lesen“ ändert die Breite der Erzählspalte, „HUD“ zeigt historische Zusatzanzeigen.</p>
           <p>Esc schließt das Buch. ST führt zurück zur klassischen Ansicht. Darstellung und Atlaszoom bleiben in diesem Browser gespeichert, sofern er lokale Speicherung erlaubt.</p></div>`;
         const bind=(id,key,current,set)=>{
             const control=by('avs-'+id);
@@ -117,7 +117,7 @@ export function installStage({context,composer,enabled,projection,content,record
         bind('battle','battle',battle,v=>battle=v);
         bind('pace','pace',pace,v=>pace=v);
         bind('tempo','motion',motion,v=>motion=v);
-        bind('art','art',style,v=>style=v);
+        bind('scenery','scenery',source,v=>source=v);
     }
     function mountPage(api,refresh=false){
         const {key,focus,memory}=page;
@@ -165,6 +165,7 @@ export function installStage({context,composer,enabled,projection,content,record
         mountPage(api);
     }
     function stopFx(){
+        stageSfx.stop();
         fxMessage=null;fxIndex=-1;fxPlace=null;fxVisibility='';
         if(typeof clearFx==='function')clearFx();
         if(typeof clearRewards==='function')clearRewards();
@@ -182,19 +183,15 @@ export function installStage({context,composer,enabled,projection,content,record
         header.replaceChildren(document.createTextNode(name || trail.at(-1)),detail);
         header.title=m.place;
     }
-    function backdrop(state){
-        const el=by('avs-land'),bg=sceneBackgroundState();
-        const pic=bg.on && bg.shown?.place===state.scene?.at ? bg.shown.url : null;
-        const cls=state.scene?.at?placeClass(state,content()):null;
-        const i=landscape(cls,state.places?.[state.scene?.at]?.name);
-        el.dataset.scene=pic?'local':String(i);el.title=pic?'ST-Medium':'Illustrative Ersatzkulisse';
-        el.style.backgroundImage=pic?'url('+JSON.stringify(pic)+')':'';
-        const center=n=>n?'max(151.5cqw,151.5cqh)':'max(50.5cqw,50.5cqh)';
-        el.style.backgroundPosition=pic?'center':'calc(50cqw - '+center(i%2)+') calc(50cqh - '+center(i%4>1)+')';
-    }
     function render(){
         const ok=enabled() && !!content();entry.hidden=!ok || active;
-        if(!ok && active)setActive(false);
+        const key=ok?profile():null;
+        if(tracked!==key){
+            tracked=key;
+            const on=!!key && preference('active.'+key,false);
+            if(on!==active){setActive(on);return;}
+        }
+        if(!ok && active){setActive(false);return;}
         if(!active)return;
         const chat=context().chat,revision=projection.revision(chat),state=projection.current(chat).state;
         const changed=origin!==chat || rev!==revision;
@@ -211,9 +208,13 @@ export function installStage({context,composer,enabled,projection,content,record
         // stop is never a different control under the previous click (guardArea).
         by('avs-stop').hidden=!d.generating;
         if(page && page.key!=='options' && (changed || page.blocked!==d.busy || !page.mount))mountPage(api,true);
-        backdrop(state);
+        setScenery(by('avs-land'),state,content(),source);
+        if(modules.atlas && !body.classList.contains('avs-routes')){
+            body.classList.add('avs-routes');composer.refresh();
+        }
+        body.classList.toggle('avs-selection',!!modules.combat);
         const fight=!!state.encounter || prep;
-        const signature=JSON.stringify([d.choice,d.minor,d.direction,d.draft?.selection,d.busy,prep,motion,style,battle,pace,Object.keys(modules)]);
+        const signature=JSON.stringify([d.choice,d.minor,d.direction,d.draft?.selection,d.busy,prep,motion,source,battle,pace,Object.keys(modules)]);
         if(signature!==last){
             last=signature;
             root.classList.toggle('avs-fighting',fight);
@@ -236,11 +237,12 @@ export function installStage({context,composer,enabled,projection,content,record
         }
         if(pending && modules.combat && Object.hasOwn(modules,'rewards')){
             const receipt=pending;pending=null;
-            if(receipt.chat===chat && receipt.message===chat[receipt.index]){
+            if(receipt.chat===chat && receipt.message===chat[receipt.index] && !chat.slice(receipt.index+1).some(row=>row.is_user)){
                 stopFx();
                 fxMessage=receipt.message;fxIndex=receipt.index;fxPlace=state.scene?.at;
                 fxVisibility=JSON.stringify(state.scene?.concealed || []);
-                const view={...api,receipt,before:receipt.before};
+                const view={...api,receipt,before:receipt.before,sfx:stageSfx.scope(),silence:()=>stageSfx.stop(),
+                    onReward:m=>{const name=rewardCue(m);if(name)stageSfx.play(name);}};
                 const onBattleEnd=()=>{
                     if(!active || fxMessage!==receipt.message || chat[receipt.index]!==fxMessage || origin!==chat)return;
                     clearRewards=modules.rewards?.playRewards(by('avs-rewards'),view);
@@ -274,14 +276,20 @@ export function installStage({context,composer,enabled,projection,content,record
             close();stopFx();if(typeof clearScene==='function')clearScene();clearScene=null;
             origin=rev=pending=null;last='';scene.replaceChildren();observer.disconnect();
             for(const id of ['avs-place','avs-pin','avs-note','avs-pools'])by(id).replaceChildren();
-            by('avs-note').hidden=true;by('avs-place').removeAttribute('title');by('avs-land').style.backgroundImage='';
-            body.classList.remove('avs-tools','avs-audio','avs-fold-hud');body.style.removeProperty('--avs-foot');delete body.dataset.avsRead;
+            by('avs-note').hidden=true;by('avs-place').removeAttribute('title');setScenery(by('avs-land'),null);stageSfx.dispose();
+            body.classList.remove('avs-tools','avs-audio','avs-fold-hud','avs-routes','avs-selection');body.style.removeProperty('--avs-foot');delete body.dataset.avsRead;
             actionBox.insertBefore(line,home);root.append(reader);by('chat').inert=false;entry.focus({preventScroll:true});
         }
         composer.refresh();schedule();
     }
-    entry.onclick=()=>setActive(true);
-    by('avs-exit').onclick=()=>setActive(false);
+    function choose(on){
+        if(!enabled())return;
+        tracked=profile();
+        if(tracked)remember('active.'+tracked,on);
+        setActive(on);
+    }
+    entry.onclick=()=>choose(true);
+    by('avs-exit').onclick=()=>choose(false);
     by('avs-back').onclick=close;
     by('avs-tools').onclick=()=>tools(!body.classList.contains('avs-tools'));
     by('avs-options').onclick=()=>open('options');
@@ -291,7 +299,24 @@ export function installStage({context,composer,enabled,projection,content,record
         by('avs-hud').setAttribute('aria-pressed',String(value));
     }
     by('avs-hud').onclick=()=>{hud=!hud;remember('hud',hud);showHud(hud);};
-    by('avs-sound').onclick=()=>{body.classList.toggle('avs-audio');if(by('avereth-atmosphere').hidden)notify('Keine Audiobibliothek verbunden. Medien in den Avereth-Einstellungen einrichten.');};
+    const mix=document.createElement('div');mix.id='avs-mix';
+    mix.innerHTML='<label for="avs-level">Effekte</label><input id="avs-level" type="range" min="0" max="100"><output for="avs-level"></output><button type="button" aria-label="Effekte stumm">Stumm</button><button type="button">Probehören</button>';
+    by('avereth-atmosphere').after(mix);
+    const volume=by('avs-level'),[mute,preview]=mix.querySelectorAll('button');
+    function meters(){
+        volume.value=String(stageSfx.volume);
+        mix.querySelector('output').value=stageSfx.volume+' %';
+        mute.setAttribute('aria-pressed',String(stageSfx.muted));
+        preview.disabled=stageSfx.muted || !stageSfx.volume;
+    }
+    const unlock=()=>{if(active || document.activeElement===entry)stageSfx.unlock();};
+    document.addEventListener('pointerdown',unlock,true);
+    document.addEventListener('keydown',unlock,true);
+    volume.oninput=()=>{stageSfx.setVolume(volume.value);meters();};
+    mute.onclick=()=>{stageSfx.setMuted(!stageSfx.muted);meters();unlock();};
+    preview.onclick=()=>stageSfx.play('ward');
+    meters();
+    by('avs-sound').onclick=()=>{body.classList.toggle('avs-audio');actionBox.scrollTop=0;};
     by('avs-stop').onclick=()=>by('mes_stop')?.click();
     by('avs-again').onclick=e=>{if(e.detail<=1 && !composer.stageState().busy && !composer.selected())by('option_regenerate')?.click();};
     root.addEventListener('click',e=>{const button=e.target.closest('[data-avs-open]');if(button)open(button.dataset.avsOpen,button.dataset.avsFocus);});
@@ -318,7 +343,7 @@ export function installStage({context,composer,enabled,projection,content,record
             const events=r?.events || [],opened=r?.reply_view?.opened;
             const combat=!!opened || events.some(e=>e.t==='outcome.recorded' && e.d?.outcome?.kind==='combat');
             if(!combat && !events.some(e=>['xp.changed','level.up','dungeon.cleared','quest.status','coin.changed',
-                'guild.registered','skill.learned','skill.evolved','class.evolved','passive.gained','object.moved',
+                'guild.registered','guild.promoted','encounter.ended','skill.learned','skill.evolved','class.evolved','passive.gained','object.moved',
                 'object.created','decision.opened'].includes(e.t)))return;
             const before=projection.before(chat,index),after=projection.before(chat,index+1);
             if(before.failures?.length || after.failures?.length)return;

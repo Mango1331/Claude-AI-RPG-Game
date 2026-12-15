@@ -1140,7 +1140,7 @@ function runBackground(chatChanged) {
     c.eventSource.on(ev.MESSAGE_RECEIVED, onMessageReceived);
     // ST 1.19 non-streaming hides Stop (GENERATION_ENDED) before MESSAGE_RECEIVED. Keep the
     // origin/epoch-bound context until that reply arrives; a new generation or cancellation invalidates it.
-    c.eventSource.on(ev.GENERATION_STARTED, () => { narrationStart = null; });
+    c.eventSource.on(ev.GENERATION_STARTED, type => { if(type==='regenerate'||type==='swipe')stage?.reset(); narrationStart = null; });
     c.eventSource.on(ev.GENERATION_ENDED, () => { bindStreamReply(); narratorRecovery.finish(); });
     c.eventSource.on(ev.CHAT_COMPLETION_SETTINGS_READY, data => {
         narratorRequest = null;
@@ -1153,7 +1153,7 @@ function runBackground(chatChanged) {
         narratorRequest = { body: JSON.stringify(data), chat: a.chat, chatId: hostChatKey(a), epoch: generationRequest,
             u, user, input: user.mes, record, length: a.chat.length };
     });
-    c.eventSource.on(ev.GENERATION_STOPPED, () => { bindStreamReply(); generationRequest++; actionComposer?.invalidate('Generierung gestoppt; keine neue Aktion gebucht'); worldJobs.invalidate(); narratorRecovery.invalidate(); narrationStart = null; });
+    c.eventSource.on(ev.GENERATION_STOPPED, () => { stage?.reset(); bindStreamReply(); generationRequest++; actionComposer?.invalidate('Generierung gestoppt; keine neue Aktion gebucht'); worldJobs.invalidate(); narratorRecovery.invalidate(); narrationStart = null; });
     c.eventSource.on(ev.MESSAGE_EDITED, onMessageEdited);
     // state is always re-folded from the chat, so these events only refresh the status line; the interceptor sets
     // the engine block before every generation (normal, swipe, regenerate, continue)
@@ -1220,7 +1220,7 @@ function runBackground(chatChanged) {
         actionComposer=installActionComposer({context:ctx,state:()=>projection.current(ctx().chat).state,revision:()=>projection.revision(ctx().chat),content:()=>content,
             enabled:()=>settings().enabled && hasCampaign(ctx().chat) && campaignRuntime(ctx().chat)==='v4' && campaignPath(ctx().chat)==='c' && !campaignSupport(ctx().chat),settings,
             blocked:actionBlocked,save:saveAtOrigin,retry:resumeActionCompletion,status:()=>actionView()});
-        stage=installStage({context:ctx,composer:actionComposer,projection,content:()=>content,record:rec,
+        stage=installStage({context:ctx,profile:()=>hash32(JSON.stringify([hostChatKey(ctx()),campaignSeed(ctx().chat)])).toString(36),composer:actionComposer,projection,content:()=>content,record:rec,
             enabled:()=>settings().enabled && hasCampaign(ctx().chat) && campaignRuntime(ctx().chat)==='v4' && campaignPath(ctx().chat)==='c' && !campaignSupport(ctx().chat)});
         c.eventSource.on(ev.CHAT_CHANGED,()=>actionComposer?.resume());
         actionComposer?.resume();

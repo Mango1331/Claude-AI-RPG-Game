@@ -121,7 +121,7 @@ function field(v,panel,api,cs,a,p) {
         const flag=[move?'Schritt':'',chosen && !a?.optionalTarget?c.aim==='band'?'Referenz':a?.area?'Anker':'Ziel':'',affected?'Wirkung':''].filter(Boolean).join(' · ');
         const art={id,label,kind:id==='pc'?'pc':actor?.kind==='creature'?'monster':'npc',side:role==='hostile'?'hostile':'ally'};
         if(id==='pc')art.role=actor.sheet?.class;
-        const design=portrait(api.state,api.chat || [],art);
+        const design=portrait(api.state,api.chat || [],art,api.content);
         const {html:illustration,basis}=battleArt(design,api,list?'clear':api.battle);
         const reference=role==='hostile'?active.find(x=>x.id==='pc'):active.find(x=>x.role==='hostile');
         const left=f.x!=null && reference?.x!=null && reference.x!==f.x?f.x>reference.x:role==='hostile';

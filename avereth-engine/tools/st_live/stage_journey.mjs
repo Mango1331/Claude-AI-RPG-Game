@@ -187,9 +187,8 @@ export async function journey({page, idle, fixture, status, shot, hold, calls, t
         && edited.events < stop.events && edited.mp === free.mp && edited.revision !== stop.revision && !edited.calls;
     await page.evaluate(() => SillyTavern.getContext().reloadCurrentChat());
     await idle();
-    // ST clears the chat while it loads, so the reversible frame can fall back to the native layout.
-    details.reenteredAfterReload = !await active();
-    await open();
+    await page.waitForSelector('#avs-stage');
+    check.restoredOnReload = await active();
     await page.locator('#avs-pools .avs-pool').first().waitFor();
     const reload = await record('reload',start);
     check.reload = reload.revision === edited.revision && reload.events === edited.events && reload.mp === edited.mp && !reload.calls;
@@ -234,7 +233,7 @@ async function longChat({page,fixture,shot,check,details,status,click,open,leave
     check.readability = details.contrast.plainTextRatio >= 4.5;
     await page.locator('#avs-options').press('Enter');
     await page.selectOption('#avs-tempo','off');
-    await page.selectOption('#avs-art','ink');
+    await page.selectOption('#avs-scenery','fit');
     await shot('options');
     check.reduced = await page.locator('#avs-stage').getAttribute('data-motion') === 'off';
     await page.keyboard.press('Escape');

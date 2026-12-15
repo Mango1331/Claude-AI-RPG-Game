@@ -50,7 +50,7 @@ export function combatResult(api) {
     const cast=result.cast.map(f=>{
         const actor=state.entities[f.id],pc=f.id==='pc';
         return portrait(state,api.chat || [],{...f,label:name(f.id),kind:pc?'pc':actor?.kind==='creature'?'monster':'npc',
-            role:pc?actor?.sheet?.class:null});
+            role:pc?actor?.sheet?.class:null},api.content);
     });
     return {...result,cast,timeline:result.timeline.map(e=>({...e,text:describe(e,name,item)}))};
 }

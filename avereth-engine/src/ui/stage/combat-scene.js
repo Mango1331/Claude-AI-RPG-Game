@@ -140,6 +140,9 @@ export function createScene(host,api,result,score,variant) {
             const a=units.get(entry.actor);
             if(a){a.arrived=true;a.node.hidden=a.hud.hidden=false;}
         }
+        const sound=pose==='wave'?'wave':pose==='cast'?'cast':pose==='attack'?'strike':
+            pose==='run'?'sprint':pose==='walk'?'step':null;
+        if(sound)api.sfx?.(sound,{gain:.72});
         if(from) {
             if(path)face(from,slots.at(path.at(-1))-slots.at(path[0]));
             else if(targets[0])face(from,world(targets[0])-world(from));
@@ -151,6 +154,7 @@ export function createScene(host,api,result,score,variant) {
     }
     function strike(b,clock) {
         impact=true;
+        if(b.hits.length)api.sfx?.(b.hits.some(h=>h.absorbed)?'absorb':'hit');
         const {e}=b;
         if(from) {
             for(const change of [e.cost,e.restore]) {

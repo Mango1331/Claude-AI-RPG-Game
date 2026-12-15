@@ -1,0 +1,245 @@
+{
+  "commit": "3bfbed87eb2ac71c24ed8d6c1aa5a1b576b5a430",
+  "version": "4.3.0-c.6.6.295",
+  "node": "v24.22.1",
+  "paid": false,
+  "integrated": false,
+  "profiles": {
+    "quick": {
+      "files": 20,
+      "ms": 40010,
+      "tests": 170,
+      "failed": 0,
+      "passed": 170,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 170,
+      "suites": 0
+    },
+    "tools": {
+      "files": 47,
+      "ms": 84596,
+      "tests": 283,
+      "failed": 0,
+      "passed": 283,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 283,
+      "suites": 0
+    }
+  },
+  "probes": [
+    {
+      "name": "M1",
+      "detector": "tests/replay/chain.test.js#62",
+      "status": "detected"
+    },
+    {
+      "name": "M2",
+      "detector": "tests/v4/action_persistence.test.js#17",
+      "status": "detected"
+    },
+    {
+      "name": "M3",
+      "detector": "tests/replay/area_k_chain.test.js#47",
+      "status": "detected"
+    },
+    {
+      "name": "M4",
+      "detector": "tests/v4/r281_dungeon_lifecycle.test.js#171",
+      "status": "detected"
+    },
+    {
+      "name": "M5",
+      "detector": "tests/ui/stage_atelier.test.js#66",
+      "status": "detected"
+    },
+    {
+      "name": "M6",
+      "detector": "tests/ui/stage_atelier.test.js#49",
+      "status": "detected"
+    },
+    {
+      "name": "M7",
+      "detector": "tests/ui/stage_atlas.test.js#50",
+      "status": "detected"
+    },
+    {
+      "name": "M8",
+      "detector": "tests/v4/stage_trade_routine.test.js#156",
+      "status": "detected"
+    },
+    {
+      "name": "M9",
+      "detector": "tests/v4/p03_geometry.test.js#191",
+      "status": "detected"
+    },
+    {
+      "name": "M10",
+      "detector": "tests/replay/area_k_chain.test.js#47",
+      "status": "detected"
+    },
+    {
+      "name": "M11",
+      "detector": "tests/v4/stage_guild_routine.test.js#129",
+      "status": "detected"
+    },
+    {
+      "name": "M12",
+      "detector": "tests/v4/pulse_a.test.js#306",
+      "status": "detected"
+    },
+    {
+      "name": "M13",
+      "detector": "tests/v4/n10_per.test.js#61",
+      "status": "detected"
+    },
+    {
+      "name": "M14",
+      "detector": "tests/v4/arch4_failsoft.test.js#117",
+      "status": "detected"
+    },
+    {
+      "name": "M15",
+      "detector": "tests/v4/native_actions_212.test.js#60",
+      "status": "detected"
+    },
+    {
+      "name": "M16",
+      "detector": "tests/replay/area_k_chain.test.js#47",
+      "status": "detected"
+    },
+    {
+      "name": "M17",
+      "detector": "tests/v4/p03_geometry.test.js#227",
+      "status": "detected"
+    },
+    {
+      "name": "M18",
+      "detector": "tests/v4/pulse_a.test.js#306",
+      "status": "detected"
+    }
+  ],
+  "offline": {
+    "demo": {
+      "steps": 13,
+      "inputs": 4,
+      "uuids": 0,
+      "roles": {
+        "player": 13,
+        "plan": 1,
+        "narrator": 2,
+        "extract": 2
+      },
+      "reload": true,
+      "engine": true,
+      "desktop": true,
+      "failedEvents": []
+    },
+    "battle": {
+      "steps": 10,
+      "inputs": 4,
+      "uuids": 3,
+      "roles": {
+        "player": 10,
+        "plan": 1,
+        "narrator": 2,
+        "extract": 2
+      },
+      "reload": true,
+      "engine": true,
+      "desktop": true,
+      "failedEvents": []
+    },
+    "trade": {
+      "steps": 4,
+      "inputs": 1,
+      "uuids": 2,
+      "roles": {
+        "player": 4
+      },
+      "reload": true,
+      "engine": true,
+      "desktop": true,
+      "failedEvents": []
+    },
+    "study": {
+      "steps": 4,
+      "inputs": 1,
+      "uuids": 2,
+      "roles": {
+        "player": 4,
+        "board": 2,
+        "narrator": 1,
+        "extract": 1
+      },
+      "reload": true,
+      "engine": true,
+      "desktop": true,
+      "failedEvents": [
+        "board.failed"
+      ]
+    },
+    "atelier": {
+      "steps": 18,
+      "inputs": 3,
+      "uuids": 2,
+      "roles": {
+        "player": 18,
+        "narrator": 1,
+        "extract": 1
+      },
+      "reload": true,
+      "engine": true,
+      "desktop": true,
+      "failedEvents": []
+    },
+    "party": {
+      "steps": 6,
+      "inputs": 2,
+      "uuids": 2,
+      "roles": {
+        "player": 6,
+        "narrator": 1,
+        "extract": 1
+      },
+      "reload": true,
+      "engine": true,
+      "desktop": true,
+      "failedEvents": []
+    },
+    "guild": {
+      "steps": 3,
+      "inputs": 1,
+      "uuids": 2,
+      "roles": {
+        "player": 3
+      },
+      "reload": true,
+      "engine": true,
+      "desktop": true,
+      "failedEvents": []
+    },
+    "payout": {
+      "steps": 4,
+      "inputs": 2,
+      "uuids": 4,
+      "roles": {
+        "player": 4,
+        "narrator": 1,
+        "extract": 1
+      },
+      "reload": true,
+      "engine": true,
+      "desktop": true,
+      "failedEvents": []
+    }
+  },
+  "browser": "156.0.8078.79",
+  "stage": {
+    "passed": 55,
+    "total": 55
+  }
+}

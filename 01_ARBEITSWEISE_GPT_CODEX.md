@@ -12,6 +12,7 @@
 - Jüngste ausdrückliche Nutzerentscheidungen gehen älteren Vorschlägen vor. Nur tatsächlich zugängliche relevante jüngste Gespräche/Uploads heranziehen; keine globale Chat- oder Run-Inventur. Unbekannte lokale Stände, ungepushte Arbeit und laufende Prozesse nicht erraten.
 - Natürliches Spiel, Spielerhoheit, NPC-Autonomie, Kontinuität, korrekter Save/Revision und wenige unnötige Aufrufe/Züge haben Vorrang. Kein Patch für jeden seltenen fortsetzbaren Erzählfehler. Vor Beta keine buildübergreifende Save-Migration.
 - Keine eigenmächtige Produktimplementierung, Kanonänderung, Branchoperation, Providerkosten oder persönliche ST-Änderung. Vor jedem Schreibzugriff HEAD prüfen und fremde Änderungen bewahren. Keine konkurrierenden Produktwrites.
+- **[Pre-Beta](#spielstände-vor-der-beta--verbindlich-seit-30112026)** bis zur ausdrücklichen Beta-Entscheidung. Desktop, keine Mobil- oder Altstandspflicht. Laufende Kampagnen innerhalb der Version schützen. [Testauswahl](#abnahmestrategie) ohne doppelte Läufe beachten.
 - **Bei konkretem Auftrag** die einschlägigen Abschnitte nachlesen: [Usertests](#persönliche-usertests--verbindlicher-ablauf), [Modelle](#modelle-und-prüfaufwand-arbeitsstandard-nach-276), [Abnahme](#abnahmestrategie), [Register](#ideen-und-entscheidungsregister). Bei Claude-Aufträgen Modell, Denktiefe, Ultracode, Schnellmodus und ggf. Sitzung separat nennen. Originalarchive/Reviews nicht doppelt zählen.
 - Kanon 02, Registerquelle `ideenregister/register.json`, Etappenindex 06, Forschungs-/Runindex und Roadmap 07 sind **Nachschlagewerke**, keine Pflichtlektüre beim Einstieg. Nur betroffene Abschnitte/Einträge öffnen; bei großen Dateien gezielt Zeilenbereiche/Suche statt Vollabruf. Erzeugte Registeransichten nicht zusätzlich vollständig lesen. Historische Etappen nicht erneut planen.
 - Übergabe standardmäßig in wenigen Absätzen oder maximal etwa 10 Stichpunkten: aktuelle Basis und aktive Arbeit, jüngste Entscheidungen, offene Freigaben und Unbekannte. Keine Wiederholung von 01/03, kein allgemeines Audit. Bei bereits beigefügtem Folgeauftrag nach nötiger Kurzübernahme direkt daran arbeiten.
@@ -69,7 +70,7 @@ Ein Upload der Usertest-Dateien ist bereits der Auftrag zur Archivierung und una
 ## Testfolge
 
 1. Bei einem Fehler originalen Spielertext, tatsächlich gesendete P/N/X-Requests, Antworten, HUD, Events und gefalteten **Save nach Reload** trennen. Fehlerklasse und allgemeine Ursache prüfen, keine Namens-Sonderfälle.
-2. Rot auf dem Ausgangscommit, Grün auf dem Kandidaten; wichtige Gegenbeispiele; weiterer Umfang nach der [Abnahmestrategie](#abnahmestrategie). Die Kompatibilitätsregel unten gilt; keine Pflicht zu historischen Replay-Korpora. Replay-Abweichungen nur mit exakter sachlicher Begründung abnehmen.
+2. Rot auf dem Ausgangscommit, Grün auf dem Kandidaten; wichtige Gegenbeispiele; weiterer Umfang nach der [Abnahmestrategie](#abnahmestrategie). Die fehlende Ladepflicht für alte Saves ändert den vorgeschriebenen Replay-Umfang der jeweiligen Prüfung nicht. Replay-Abweichungen nur mit exakter sachlicher Begründung abnehmen.
 3. **SillyTavern-Tests niemals auf persönliche Daten richten.** `tools/st_live/run_c.mjs` löscht Testchats im verbundenen Profil. Ausschließlich markierte Sandbox: `cd avereth-engine`, `npm run smoke:st:check`, `npm run smoke:st:isolated` (Standardkampagne `campaign_current`) oder gezielt `node tools/st_live/isolated.mjs --mode <Modus>`. Fehlt ein benötigter Browser/Provider, als **nicht ausgeführt**, nicht als PASS berichten.
 4. Natürliche Modellläufe sind andere Evidenz als Mock-/Replaytests. Echte Anfragen, Reasoning, Kosten, Revisionsfälle und Abbrüche getrennt dokumentieren. Laufende Tests auf **festem Checkout** beenden, nicht still im Prozess den Branch wechseln.
 5. GPT-Gegenreview vor allgemeiner Übernahme. Nur neue belegte Ursachen weiterverfolgen – keine endlose Patch-/Review-Schleife.
@@ -79,6 +80,12 @@ Ein Upload der Usertest-Dateien ist bereits der Auftrag zur Archivierung und una
 ## Abnahmestrategie – verbindlich seit 02.12.2026
 
 Gilt für alle GPT-, Claude- und Codex-Aufträge, sofern ein Auftrag nichts anderes festlegt ([Konsolidierungsbericht](recherche/AVERETH_REPOSITORY_KONSOLIDIERUNG_UND_TESTSTRATEGIE.md)). Befehle im Ordner `avereth-engine`; alle Profile in [`docs/TESTS.md`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/experiment/211-openrouter-helper-single-runner/avereth-engine/docs/TESTS.md) am Entwicklungsbranch.
+
+**Gezielte Auswahl ist verbindlich.** Während der Entwicklung nach betroffenen Dateien und fachlichen Risiken auswählen. Am selben unveränderten Stand das größte erforderliche Profil einmal ausführen und belegte Teilmengen anrechnen. Nur echte Lücken und nach Änderungen betroffene Pfade nachprüfen. Host, Browser, Medien und Langzeitstabilität bei Bedarf separat belegen. Quick ersetzt keine Schlussabnahme.
+
+**Verfügbarkeit bis zur Integration von `experiment/test-modernisierung`.** Auf A0 (.295) braucht `test:quick` mindestens einen Namensfilter. Die bisherigen Profile einschließlich Release und `--list` sind vorhanden. Erst nach Integration auf A0 verfügbar sind Quick **ohne** Filter, die neue Prüfung jedes Filters und exakter Dateipfade, `npm run test:deep` (Release inklusive beider Vollvergleiche plus Tools und Legacy), die kompakten JSON-Berichte der Profile (z. B. `npm run --silent test:release -- --json`) und `npm run campaign` für den Bühnenspieler. Bis dahin gelten diese Erweiterungen nur im Experiment. [Testanleitung des Experiments](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/experiment/test-modernisierung/avereth-engine/docs/TESTS.md)
+
+**Nachweis.** Stand, Umfang, Status, Dauer, Fehlerstelle, Abweichungen und Auslassungen knapp festhalten. Vollständige Erfolgsprotokolle lokal belassen. Abbruch, fehlender Status, unvollständiger Vergleich, Skip und TODO zählen nie als bestanden. Bei großen Produktänderungen bleiben Batch und Modern in Release bis zu einer ausdrücklich geprüften Ersatzgrundlage verpflichtend. Die isolierte ST-Standardkampagne separat belegen.
 
 | Änderung | Übliche Prüfung | Befehle |
 |---|---|---|
@@ -96,23 +103,21 @@ Gilt für alle GPT-, Claude- und Codex-Aufträge, sofern ein Auftrag nichts ande
 - **Replay:**
   - Verglichen wird gegen die aktive Referenz (`tests/replay/reference/`, aktuelle Referenz und Produktcommit siehe [03](03_AKTUELLER_PROJEKTSTAND.md)).
   - Zustandswirksame Abweichungen (`state:mechanical`, `state:narrative`) werden einzeln mit exaktem Fingerabdruck abgenommen. Protokoll- und Diagnoseabweichungen (`protocol`, `diagnostic`) dürfen mit einer begründeten Regel abgenommen werden.
-  - Am Abschlussstand eines Patches schreibt `--rebase` die nächste Referenz. Das geht nur, wenn nichts offen ist. Keine wachsende Abnahmekette.
+  - Keine automatische Referenzänderung. `--rebase` nur nach gesonderter Prüfung und ausdrücklicher Freigabe, wenn nichts offen ist.
   - Die historische .126-Vollprüfung nur bei konkretem Bedarf.
-- **Hostintegration:** eine fortlaufend gepflegte Standardkampagne `campaign_current`; neue Hostfunktionen bekommen einen kurzen Haken darin oder einen gezielten Modus, keine weitere Vollkampagne. Die 22 historischen Modul-Smokes (`--mode both`) nur bei breiten Hoständerungen ausdrücklich.
+- **Hostintegration:** eine fortlaufend gepflegte Standardkampagne `campaign_current`; neue Hostfunktionen bekommen einen kurzen Haken darin oder einen gezielten Modus, keine weitere Vollkampagne. Die historischen Modul-Smokes (`--mode both`) nur bei breiten Hoständerungen ausdrücklich.
 - **Testzahl ist kein Ziel:** keine Abschwächung von Assertions, kein pauschales Skippen, kein blindes Aktualisieren erwarteter Ergebnisse. Redundante Tests nur zusammenführen, wenn ihre Schutzfälle vollständig erhalten bleiben.
 - **Reviews:** unabhängige Reviews bleiben, risikoorientiert und ohne automatische mehrstufige Kaskade.
 - Keine GitHub Actions für Routineprüfungen.
 
 ## Spielstände vor der Beta – verbindlich seit 30.11.2026
 
-Nutzerentscheidung, gültig bis zu einer gegenteiligen Entscheidung:
+**Verbindlich bis zur ausdrücklichen Beta-Entscheidung des Nutzers.** Erst dann werden diese Anforderungen neu bewertet.
 
-- **Neue Kampagnen** müssen auf dem jeweils aktuellen Build zuverlässig starten und sich spielen, speichern, laden und fortsetzen lassen. Eventlog, Zustandsintegrität, Speichern und Neuladen, Edit, Swipe und Regenerate müssen innerhalb desselben Builds funktionieren.
-- **Ältere Spielstände:** Spielstände älterer Builds müssen von neueren Builds weder geladen noch fortgesetzt werden können; Spielstände neuerer Builds müssen auf älteren Builds nicht funktionieren. Keine Migrationspflicht.
-- **Abnahmen:** Umfassende historische Kampagnenvergleiche sind kein Bestandteil regulärer Abnahmen; die neue Architektur wird nicht allein für historische Spielstände angepasst. Geprüft wird stattdessen eine auf dem Build neu begonnene Kampagne mit Speichern, Neuladen, Fortsetzung und einer Revision: die fortlaufend gepflegte Standardkampagne `campaign_current` (isolierter ST-Smoke) und ihr Node-Gegenstück `tests/v4/campaign_current.test.js`.
-- **Erhalten bleiben** historische Originale, Testbelege und archivierte Produktstände. Einzelne historische Fälle dürfen weiter mechanische Probleme reproduzieren, ohne dass daraus eine Kompatibilitätspflicht entsteht.
-- **Tests:** Bestehende sinnvolle Mechanik-Regressionstests bleiben erhalten. Die Regel ist keine Erlaubnis, tatsächliche Produktfehler durch abgeschwächte Tests zu verdecken.
-- **Beta:** Eine spätere Beta-Veröffentlichung und deren Kompatibilitätsstrategie entscheidet der Nutzer gesondert.
+- Desktop-Browser sind maßgeblich, auch bei geteiltem Fenster. Keine verpflichtende Optimierung oder Prüfung für Smartphone, Tablet, kleine Mobilformate oder Touch. Funktionierende responsive Eigenschaften dürfen bleiben.
+- Nach größeren Updates beginnt der Nutzer neue Kampagnen. Keine Pflicht zur Kompatibilität mit Spielständen anderer Versionen, alten Modellverträgen oder zur Migration früherer Formate. Keine zusätzlichen Schichten allein dafür.
+- Innerhalb derselben Version sind zuverlässiger Start, Save, Reload, Fortsetzung, Ereignisprotokoll und Zustandsrekonstruktion (Fold), Edit, Swipe, Regenerate, Kampagnentrennung und Langzeitstabilität zwingend. Für den Host `campaign_current` und als Node-Gegenstück `tests/v4/campaign_current.test.js` nutzen.
+- Historische Originale, archivierte Produktstände und Schutzfälle erhalten. Replay-Prüfungen heutiger Mechaniken bleiben gemäß Abnahmestrategie verbindlich. Sie begründen keine Ladepflicht für alte Saves. Keine Abschwächung von Assertions, die Produktfehler erkennen.
 
 [Kanon §0](02_DESIGN_KANON.md#0-aktuelle-kompatibilitätsentscheidung) · [Abnahme .276](recherche/AVERETH_276_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#1-neue-verbindliche-entscheidung-spielstände-vor-der-beta)
 

@@ -1,8 +1,10 @@
 # Avereth · Testkonsolidierung und Replay-Grundlage
 
-**Aktueller Umsetzungsstand** · [Phase I und Nachweise](07_UMSETZUNG_PHASE_I.md) · [GPT-Feedback und Regeltext](06_GPT_FEEDBACK_PHASE_I.md) · [18 Gegenproben](phase1_gegenproben.csv)
+**Aktueller Umsetzungsstand** · [GPT-Nachkorrekturen und Integrationscheckliste](08_ABSCHLUSS_PHASE_I.md) · [Phase I und Nachweise](07_UMSETZUNG_PHASE_I.md) · [GPT-Feedback und Regeltext](06_GPT_FEEDBACK_PHASE_I.md) · [18 Gegenproben](phase1_gegenproben.csv)
 
 Forschungsbericht vom 15.12.2026 · Pre-Beta · Basis .293 mit Nachproben .294 und .295
+
+Der folgende Bestand ist der historische Forschungsstand. Für die spätere Integration gelten [Abschlussbericht und Checkliste](08_ABSCHLUSS_PHASE_I.md). Die damaligen Lücken M6 und M12 sind im Experiment inzwischen abgedeckt.
 
 **Zuerst doppelte Ausführungen vermeiden und Lücken schließen.** Der Bestand umfasst 640 Node-Testdateien mit 5.501 ausgeführten Tests. Es gibt viel Überschneidung im Aufbau, aber nur zwei wortgleiche Testtitel über Dateigrenzen hinweg. Die größten sicheren Hebel liegen bei der Auswahl der Profile, den Browserstarts und der Auswertung historischer Aufzeichnungen. Eine pauschale Löschquote ist fachlich unbegründet.
 

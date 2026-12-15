@@ -2,7 +2,7 @@
 
 [Zur Forschung](README.md) · [Umsetzung und Messungen](07_UMSETZUNG_PHASE_I.md)
 
-Die Freigabe zur Umsetzung betrifft Testwerkzeuge und einzelne belegte Testkorrekturen. Die Produktübernahme bleibt einem gesonderten GPT-Review vorbehalten.
+Die Freigabe zur Umsetzung betrifft Testwerkzeuge und einzelne belegte Testkorrekturen. Das GPT-Review fiel positiv aus. Die Integration bleibt bis zur gesonderten Questabnahme zurückgestellt.
 
 | Review | Umsetzung |
 |---|---|
@@ -13,9 +13,9 @@ Die Freigabe zur Umsetzung betrifft Testwerkzeuge und einzelne belegte Testkorre
 | G5 | Entwicklung gezielt prüfen. Release umfasst bis zur neuen, ausdrücklich geprüften Referenzgrundlage beide historischen Vollvergleiche. Erst dann über eine Verlagerung nach Deep entscheiden. |
 | G6 | Optimiert werden Testausführung, Ausgabe und Pflege. Produktperformance folgt nach Naturtest, persönlichem Usertest und PULSE-Erweiterung. |
 
-## Zur verbindlichen Übernahme nach Review
+## Vorbereiteter Regeltext aus dem Review
 
-Der folgende Text ist für [Arbeitsweise 01](../../01_ARBEITSWEISE_GPT_CODEX.md) unter „Abnahmestrategie“ und „Spielstände vor der Beta“ vorbereitet. Die bestehende Entscheidung zu alten Spielständen bleibt gültig. Im [Design-Kanon §0](../../02_DESIGN_KANON.md#0-aktuelle-kompatibilitätsentscheidung) und in der Projektübergabe genügt ein Verweis auf dieselbe Regel. In Phase I bleiben die zentralen Vorgabedateien unverändert.
+Der folgende Text ist für [Arbeitsweise 01](../../01_ARBEITSWEISE_GPT_CODEX.md) unter „Abnahmestrategie“ und „Spielstände vor der Beta“ vorbereitet. Die bestehende Entscheidung zu alten Spielständen bleibt gültig. Im [Design-Kanon §0](../../02_DESIGN_KANON.md#0-aktuelle-kompatibilitätsentscheidung) und in der Projektübergabe genügt ein Verweis auf dieselbe Regel. Die [Nachkorrektur](08_ABSCHLUSS_PHASE_I.md) hat die Vorgaben in 01, 02 und 03 verbindlich übernommen. Maßgeblich für Befehle vor und nach der Integration ist [01](../../01_ARBEITSWEISE_GPT_CODEX.md#abnahmestrategie).
 
 > **Bis zur ausdrücklichen Beta-Entscheidung** ist der Desktop-Browser die Zielplattform, auch bei geteiltem Fenster. Keine verpflichtende Mobiloptimierung, kleinen Geräteprofile oder Touch-Prüfungen. Nach größeren Updates beginnt der Nutzer neue Kampagnen. Frühere Speicherstände, Modellverträge und Formatmigrationen begründen keine Kompatibilitätspflicht. Historische Aufnahmen bleiben Belege für heute gültige Spielregeln und Fehlerfälle. Innerhalb derselben Version sind Save, Reload, Ereignisrekonstruktion, Edit, Swipe, Regenerate, Kampagnentrennung und Langzeitstabilität zwingend. Diese Grenzen werden erst mit ausdrücklicher Beta-Entscheidung neu bewertet.
 >

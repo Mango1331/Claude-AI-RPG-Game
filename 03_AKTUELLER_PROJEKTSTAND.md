@@ -1,5 +1,7 @@
 # Avereth Engine – aktueller Projektstand
 
+**Verbindlich für Folgeaufträge** · [Pre-Beta bis zur ausdrücklichen Beta-Entscheidung](01_ARBEITSWEISE_GPT_CODEX.md#spielstände-vor-der-beta--verbindlich-seit-30112026) · [Gezielte Testauswahl und Verfügbarkeit vor und nach Integration](01_ARBEITSWEISE_GPT_CODEX.md#abnahmestrategie). Die Testmodernisierung liegt getrennt auf `experiment/test-modernisierung`. Integration erst nach gesonderter Questabnahme.
+
 **15.12.2026 · Lebendige Welt .295 auf A0.** Spielbühne IV Plus, Handel .291, Gesamtatlas .292, Heldenatelier .293 und Feinschliff I .294 sind enthalten. Architektur und P03 sind abgeschlossen. HEADs und neue relevante Commits live prüfen.
 
 ## Verifizierte Referenzen

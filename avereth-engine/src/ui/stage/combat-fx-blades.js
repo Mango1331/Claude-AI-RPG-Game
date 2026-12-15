@@ -1,4 +1,5 @@
 import { mix, clamp, ease, glow, paint, polygon, star } from './combat-fx-light.js';
+import { night, gold, steel, sun } from './cast-palette.js';
 
 // One narrow core per recorded contact. The other glints are the expanding
 // fan around it. They have no target and disperse well before impact.
@@ -14,8 +15,9 @@ export function bladeFlights({source,targets,r,flight,age,variant,detail}) {
         const ceiling=Math.min(start.y,source.y-r*1.08);
         const axis=f=>{
             const y=start.y+dy*f-Math.sin(Math.PI*f)*lift+lane*Math.sin(Math.PI*f*2);
-            const clearance=ease(f*6)*ease((1-f)*6);
-            return {x:start.x+dx*f,y:y+Math.max(0,ceiling-y)*.85*clearance};
+            const v=Math.max(0,ceiling+.42*r-y);
+            const rounding=(v-r*.42*Math.tanh(v/(.42*r)))*ease(f*6)*ease((1-f)*6);
+            return {x:start.x+dx*f,y:y+rounding};
         };
         const {x,y}=axis(p);
         const vy=(axis(p+.001).y-axis(p-.001).y)*500;
@@ -40,9 +42,9 @@ export function bladeFlights({source,targets,r,flight,age,variant,detail}) {
             const reach=high ? .69+.33*u : rising ? .77+.23*u : 1-.27*span*span-odd*.124;
             const dy=far.y-start.y;
             const dx=dir*distance*reach;
-            const lift=high ? radius*(.99-.43*span**2-.42*odd) :
+            const lift=high ? radius*(1.26-.49*span**2-.54*odd) :
                 rising ? radius*(.48-u*.64) : radius*(.14-.8*u);
-            const y=high ? dy : dy+radius*u*.63;
+            const y=high ? dy+radius*.67 : dy+radius*u*.63;
             blade(null,dx,y,lift,p,r*(odd?.53:.65),opacity*(odd?.84:1),rising ? radius*.19 : 0);
         }
     }
@@ -106,31 +108,38 @@ export function fan(c,d){
     }
 }
 
-export function arrow(c,{source,targets,flight,age,r,colors}){
-    if(flight<=0 || age>.12)return;
-    const start=source.launch || source.tip || source;
-    const [,light,edge]=colors;
-    const end=targets[0], dx=end.x-start.x,dy=end.y-start.y;
-    const lift=Math.min(r,Math.hypot(dx,dy)*.23)*.42;
-    const x=mix(start.x,end.x,flight),y=mix(start.y,end.y,flight)-Math.sin(Math.PI*flight)*lift;
-    const w=r*.96;
+// The outgoing drawing inherits both ends and the length of the SVG shaft.
+// Its first tangent is the release angle, including on mirrored figures.
+export function arrow(c,{source,targets,flight,wind,age,r,colors}){
+    if(wind<1 || age>.12)return;
+    const tail=source.launch || source.tip || source;
+    const x0=tail.endX ?? tail.x+(source.facing || 1)*r*.96;
+    const y0=tail.endY ?? tail.y;
+    const vx=x0-tail.x,vy=y0-tail.y;
+    const to=targets[0], dx=to.x-x0,dy=to.y-y0;
+    const span=Math.hypot(vx,vy) || r*.96;
+    const rise=Math.abs(dx*vy/(vx || 1))<r ? dx*vy/(vx || 1) : 0;
+    const curve=t=>y0+rise*t+(dy-rise)*t*t-Math.min(r,Math.abs(dx)*.24)*.19*Math.sin(Math.PI*t)**2;
+    const angle=Math.atan2((curve(flight+.001)-curve(flight-.001))*500,dx);
+    const launch=Math.atan2(vy,vx);
+    const aim=launch+Math.atan2(Math.sin(angle-launch),Math.cos(angle-launch))*ease(flight*6);
     c.save();
     c.globalAlpha*=1-ease(age/.12);
     c.beginPath();
     for(let i=0;i<=16;i++){
         const p=clamp(flight-.35+i*.35/16);
-        c.lineTo(start.x+dx*p,start.y+dy*p-Math.sin(Math.PI*p)*lift);
+        c.lineTo(mix(x0,to.x,p),curve(p));
     }
-    paint(c,light,2,.48);
-    c.translate(x,y);
-    c.rotate(Math.atan2(dy-Math.cos(flight*Math.PI)*Math.PI*lift,dx));
-    glow(c,-w*.4,0,w*.93,light,.48,.31);
-    polygon(c,[0,0,-w*.24,-w*.067,-w*.19,0,-w*.24,w*.067]);
-    paint(c,edge);paint(c,'#222333',.84);
-    c.beginPath();c.moveTo(-w*.18,0);c.lineTo(-w,0);
-    paint(c,'#372017',4);paint(c,'#edc290',1.8);
-    for(const side of [-1,1]){
-        polygon(c,[-w*.72,0,-w*.90,side*w*.076,-w,side*w*.076,-w*.96,0]);paint(c,light);
-    }
+    paint(c,colors[1],2,.48);
+    c.translate(mix(x0,to.x,flight),curve(flight));
+    c.rotate(aim);
+    glow(c,-span*.4,0,span*.93,colors[1],.48*ease(flight*4),.31);
+    c.scale(span/85,span/85);
+    c.beginPath();c.moveTo(-85,0);c.lineTo(-9,0);
+    paint(c,night,3.3);paint(c,gold,1.8);
+    polygon(c,[-13,-4,0,0,-13,4,-11,0]);
+    paint(c,steel);paint(c,night,2);
+    polygon(c,[-11,-3,-1,0,-10,0]);paint(c,sun);
+    polygon(c,[-84,0,-89,-4,-79,-4,-73,0,-79,4,-89,4]);paint(c,sun);
     c.restore();
 }

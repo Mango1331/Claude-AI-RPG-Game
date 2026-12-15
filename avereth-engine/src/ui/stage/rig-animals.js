@@ -1,28 +1,20 @@
 import { limb, rest, stride } from './rig-form.js';
+import { paws } from './rig-paws.js';
 
 const travels=a=>['walk','run','sneak'].includes(a);
 const strikes=a=>['attack','strike','fist','cut','slash','heavy','charge','thrust'].includes(a);
 
-export function wolf(action,loop) {
-    const pose=(at,x=80,y=135,body=0,head=0,jaw=0,tail=0,feet=[35,178,61,178,111,178,133,178])=>{
-        const p={at,x,y,body,root:0,head,jaw,tail,ear:-head*.5-jaw*.33};
+export function wolf(action,loop,variant) {
+    const pose=(at,x=80,y=135,body=0,head=0,jaw=0,tail=0,feet=[35,178,61,178,111,178,133,178],scapula=[0,0],farScapula=[0,0])=>{
+        const p={at,x,y,body,root:0,head,jaw,tail,scapula,farScapula,stretch:[1,1],ear:-head*.5-jaw*.33};
         limb(p,'body','hip','knee','foot',-35,3,feet[0],feet[1],0,31,-1);
         limb(p,'body','farHip','farKnee','farFoot',-28,3,feet[2],feet[3],0,31,-1);
-        limb(p,'body','arm','elbow','hand',29,-3,feet[4],feet[5],0,31,1);
-        limb(p,'body','farArm','farElbow','farHand',35,-3,feet[6],feet[7],0,31,1);
+        limb(p,'body','arm','elbow','hand',29+scapula[0],-3+scapula[1],feet[4],feet[5],0,31,1);
+        limb(p,'body','farArm','farElbow','farHand',35+farScapula[0],-3+farScapula[1],feet[6],feet[7],0,31,1);
         return p;
     };
     const start=pose(0),end=pose(1);
-    if(travels(action)){
-        const fast=action==='run',n=fast&&!loop?32:16;
-        const paw=(x,t)=>[x+stride(t)*(fast?34:22),178-24*Math.max(0,Math.cos(t*Math.PI*2))];
-        return Array.from({length:n+1},(_,i)=>{
-            if(!loop&&(i===0||i===n))return pose(i/n);
-            const t=i%16/16;
-            return pose(i/n,80,133-(fast?11:4)*stride(t+.1),(fast?8:4)*stride(t),6-10*stride(t),8,43+15*stride(t),
-                [...paw(39,t),...paw(49,t+(fast?.2:.5)),...paw(114,t+(fast?.52:.5)),...paw(122,t+(fast?.68:0))]);
-        });
-    }
+    if(travels(action))return paws(pose,action,loop,variant);
     switch(action){
         case 'rest':return [start];
         case 'hit':case 'stagger':return [start,pose(.18,68,134,-13,-18,18,32),pose(.46,69,148,11,12,5,12),end];

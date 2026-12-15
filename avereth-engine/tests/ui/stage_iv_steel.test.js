@@ -75,3 +75,21 @@ test('Steel IV | exchangeable trails and blades, no orphaned attack without targ
         render({fx,source:{...source,facing:-1},targets:[actor('c',10)]});
     }
 });
+
+test('Steel IV | the ribbon begins on the blade and a mirrored arrow inherits its release pose',()=>{
+    for(const fx of ['slash','heavy','quick','cut','razor','guarded','cleave']){
+        const geometry=JSON.parse(render({fx}));
+        const first=geometry.find(cmd=>cmd[0]==='createLinearGradient' && cmd[1]===source.tip.x);
+        assert.equal(first?.[2],source.tip.y,fx);
+    }
+    const launch={x:390,y:142,endX:310,endY:148};
+    const mirrored={...source,launch,facing:-1};
+    const targets=[actor('a',34)];
+    const frame=flight=>JSON.parse(render({source:mirrored,targets,fx:'bow',flight}));
+    const start=frame(0);
+    assert.deepEqual(start.find(cmd=>cmd[0]==='translate'),['translate',launch.endX,launch.endY]);
+    assert.deepEqual(start.find(cmd=>cmd[0]==='rotate'),['rotate',Math.atan2(6,-80)]);
+    const landed=frame(1).find(cmd=>cmd[0]==='translate');
+    assert.equal(landed[1],targets[0].x);
+    assert.equal(landed[2],targets[0].y);
+});

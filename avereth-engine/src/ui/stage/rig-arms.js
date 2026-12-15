@@ -34,7 +34,7 @@ export function reach(p,far,hx,hy,tilt,roll,length=28) {
 }
 
 export const jointTransform=(p,key)=>{
-    if(key==='shoulder'||key==='farShoulder')return 'translate('+p[key].join(' ')+')';
+    if(Array.isArray(p[key]))return 'translate('+p[key].join(' ')+')';
     return (key==='root'?`translate(${p.x} ${p.y}) `:'')+`rotate(${p[key]||0})`;
 };
 

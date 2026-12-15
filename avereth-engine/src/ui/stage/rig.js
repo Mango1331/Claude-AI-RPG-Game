@@ -78,7 +78,7 @@ function rotation(name,samples,loop) {
 }
 
 function framesOf(name,samples,loop,action) {
-    const shoulder=name==='shoulder'||name==='farShoulder',root=name==='root';
+    const shoulder=Array.isArray(samples[0][name]),root=name==='root';
     const landing=(name==='cape'||name==='skirt')&&action==='death';
     const values=get=>curve(samples,samples.map(get),loop);
     const angle=!shoulder&&rotation(name,samples,loop);

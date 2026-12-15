@@ -199,10 +199,11 @@ function paw(j,front,far) {
     const shin=j(front?(far?'farElbow':'elbow'):(far?'farKnee':'knee'),0,31,
         ink(dark,'M-10 -2 -5 -8 9 -6 5 15 4 30 -5 32 -7 16Z')+
         path(mid,'M-6 -4 6 0 1 24 -4 28 -3 14Z')+path(lit,'M-1 0 7 -5 3 16 3 28 1 29Z')+toe);
-    return j(front?(far?'farArm':'arm'):(far?'farHip':'hip'),front?(far?35:29):(far?-28:-35),front?-3:3,
+    const limb=j(front?(far?'farArm':'arm'):(far?'farHip':'hip'),front?0:(far?-28:-35),front?0:3,
         ink(dark,'M-12 -7Q-2 -21 12 -9L10 13 12 11 8 27 6 35 -9 36 -13 20 -15 22 -15 11Z')+
         path(mid,'M-12 0Q-5 -13 10 -7L9 16 3 29 -6 28 -10 15Z')+
         path(lit,'M-9 -4 7 -8 11 0 6 13 3 6 -1 16 -4 9 -8 10Z')+shin);
+    return front?j(far?'farScapula':'scapula',far?35:29,-3,limb):limb;
 }
 function wolf(j) {
     const tail=j('tail',-39,-8,ink(shadow,'M5 8Q-12 13 -15 28Q-20 47 -49 48L-44 42 -55 42Q-36 37 -31 17Q-28 -7 -3 -9Z')+

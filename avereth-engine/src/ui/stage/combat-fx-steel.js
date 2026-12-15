@@ -103,8 +103,8 @@ export function steel(c,d){
     const {fx,source,targets,flight,colors,r,wind,parts}=d;
     if(!targets.length)return;
     const tip=source.tip || source.grip;
-    if(tip && wind>.35 && flight<.52 && !['fist','strike','fan'].includes(fx) &&
-        (parts?.steel!=='off' || ['bow','thrust','lunge'].includes(fx))){
+    if(tip && wind>.35 && flight<.52 && !['fist','strike','fan','bow'].includes(fx) &&
+        (parts?.steel!=='off' || ['thrust','lunge'].includes(fx))){
         const p=ease((wind-.35)/.65)*(1-ease(flight/.52));
         star(c,tip.x,tip.y,p*r*.32,colors[2],wind*.86);
     }

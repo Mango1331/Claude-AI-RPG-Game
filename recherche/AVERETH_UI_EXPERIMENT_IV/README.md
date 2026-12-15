@@ -2,6 +2,8 @@
 
 [Prüfstand und Bedienung](GALERIE.md) · [Filmarchiv](index.html) · [ST-Paket IV Plus](pakete/Avereth-UI-290-IV-Plus.zip) · [Gesten](GESTEN.md) · [Bewegung](BEWEGUNG.md) · [Effektteile und Rezepte](BAUKASTEN.md) · [Reise und Handel](REISE_UND_HANDEL.md)
 
+[Persönliche Sichtprobe und gewählte Standardanimationen (15.12.2026)](USERFEEDBACK_ABNAHME.md)
+
 **IV Plus · Eigene Figur** · Nach Abschluss der Animationen kam die [kosmetische Charaktererstellung](FIGUREN.md) hinzu. Schon in der Klassenwahl zeigt der Warrior sein Gesicht. Mit einem Klick auf die Vorschau siehst du die Augenfarbe aus der Nähe. [Kurzer ST-Film](filme/Figuren.mp4) · [Acht animierte Beispiele](pruefstand/index.html#figuren) · [15 Kombinationen](bilder/Frisuren-und-Farben.jpg)
 
 **Empfohlener Einstieg.** In der [Galerie](pruefstand/index.html) „III neben IV“ wählen und unter Mage „Arcane Wave · zwei Bänder“ öffnen. Danach unter Rogue beide Fassungen von Long Lunge und unter Warrior die drei Schwünge von Cleave vergleichen. Für die eigenen Kombinationen bei Flame Lance zuerst „A merken“ drücken und dann rechts eine andere Spitze, Bahn und Spur wählen. Alle 86 Szenen sind lokal wiederholbar. Auch die 72 bisherigen Proben, Funde, Spezialbelohnungen und Wartephasen sind enthalten.

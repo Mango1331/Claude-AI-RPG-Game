@@ -5170,26 +5170,32 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             const std = line.kind === 'goods' && line.equipment !== false && line.quality == null ? standardGearFields(content, line.what) : null;
             const l = std && (line.base == null || line.base === std.base) ? { ...line, base: std.base, quality: std.quality } : line;
             const named = l.kind === 'goods' ? itemProfile(content, {name:l.what, balance:true, effect:l.effect, teaches:l.teaches}) : null;
-            const regular = l.kind === 'goods' && l.equipment !== false && (l.base != null || l.equipment === true || (named?.kind === 'gear' && content.gear.instances.market_factors[named.rank])) && (!named?.rank || content.gear.instances.market_factors[named.rank]);
+            const regular = l.kind === 'goods' && l.equipment !== false && (l.base != null || l.equipment === true || named?.kind === 'gear');
             // Arch-Paket 4 (Fachplan §13.2.3, GPT-W-01): equipment with neither a GEAR MARKET base nor a quality (a valid
             // base or category alone included) is creative equipment: the default profile of its category (items.js
             // creativeGearProfile), at the price the story names (no engine price, no minimum, values never by it). A base
             // or quality given and not supported stays refused; an E piece named by its words keeps its shared profile
-            const eNamed = named?.rank === 'E' && named.kind === 'gear' && !line.base && !line.quality;
+            const higherNamed = named?.rank !== 'F' && named?.kind === 'gear' && !line.base && !line.quality;
             let creative = null;
-            const said = regular && !eNamed ? quoted(l) : null;
-            if (regular && !eNamed) {
+            const said = regular && !higherNamed ? quoted(l) : null;
+            if (regular && !higherNamed) {
                 const existing = openOffers(s).filter(o=>!o.bid && o.seller===seller).flatMap(o=>o.lines).find(x=>normText(l.what) === normText(x.what) && (x.qty??1)===(l.qty??1) && x.price_gold===said);
                 if(existing) return {...existing,engine_price:true};
                 const profile = gearOfferProfile(content,l);
                 if (!profile && l.quality == null) creative = creativeGearProfile(content, l);
                 if (!profile && !creative) { reject({...d,lines:[l]}, 'gear_offer', 'regular equipment requires a supported base and quality'); return null; }
             }
-            if (regular && !eNamed && !creative) {
+            if (regular && !higherNamed && !creative) {
                 const profile = gearOfferProfile(content,l);
-                if (profile.rank === 'E') {
+                // A fresh F listing follows the canonical retail rules. A witnessed new
+                // price for the exact existing article is a counteroffer, at this site only.
+                const revised = Number.isSafeInteger(said) && said > 0 && openOffers(s).some(o=>
+                    !o.bid && o.seller === seller && o.at === s.scene.at && o.lines.some(x=>
+                        x.profile?.kind === 'gear' && x.profile.rank === profile.rank && x.profile.quality === profile.quality
+                        && normText(x.what) === normText(l.what) && (x.qty ?? 1) === (l.qty ?? 1)));
+                if (profile.rank !== 'F' || revised) {
                     const terms = dealTerms(l, {units:l.qty ?? 1, reported:l.price_gold});
-                    return {...l, profile, raw_line:l, raw_price:l.price_gold, price_gold:terms.price, terms:terms.terms, condition:terms.condition, evidence:terms.evidence, why:terms.why};
+                    return {...l, profile, revised, raw_line:l, raw_price:l.price_gold, price_gold:terms.price, terms:terms.terms, condition:terms.condition, evidence:terms.evidence, why:terms.why};
                 }
                 const price_gold = gearRetailPrice(content,profile) * (l.qty ?? 1);
                 // the engine's price needs no words; whether the seller offers it now still does
@@ -5239,7 +5245,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 if (!profile) return { ...line, profile: null };
             }
             if (!profile) return line;
-            const retail = cPath && profile.rank === 'F' && !l.creative ? gearRetailPrice(content, profile) : null;
+            const retail = cPath && profile.rank === 'F' && !l.creative && !l.revised ? gearRetailPrice(content, profile) : null;
             // Repeating an existing bargain never silently reprices that stored contract.
             const existing = openOffers(s).filter(o => !o.bid && o.seller === seller).flatMap(o => o.lines)
                 .find(x => sameArticle(line,x)
@@ -5252,7 +5258,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 if (!(l.terms && l.terms !== 'firm')) system.push(`PRICE CONFIRMED — ${line.what}: ${line.price_gold} gold for ${line.qty}. The engine price is binding; purchase requires matching consent and a sufficient explicit total limit, or acceptance of this offer.`);
             }
             const audit = priceAudit(content, profile, line.price_gold, line.qty);
-            return { ...line, profile, ...(audit ? { audit } : {}) };
+            return { ...line, profile, ...(l.creative ? {creative:true} : {}), ...(audit ? { audit } : {}) };
         }).filter(Boolean);
         if (!lines.length) return;
         // Paket 1D (Fachplan §13.2.3, ENT-417): a service he has paid this seller for and is still owed (trade.js

@@ -29,3 +29,17 @@ test('repeated offer keeps one offer and no duplicate goods',()=>{const r=publis
 test('a stored bargain keeps its profile and price when re-mentioned',()=>{const s=shop();const p={kind:'gear',base:'martial_weapon',quality:'superior',rank:'F',slot:'weapon',atk:20,matk:0,def:0,mdef:0};s.offers.old={id:'old',seller:'npc.alda',at:s.scene.at,status:'open',canon:false,lines:[{id:'l1',what:'superior sword',kind:'goods',equipment:true,profile:p,qty:1,price_gold:60}]};const r=publish(s,[line('sword','superior','superior sword')],'Alda offers the superior sword for 60 gold.');assert.deepEqual(r.state.offers.old,s.offers.old);assert.equal(r.events.filter(e=>(e.t==='offer.created'&&!e.d.offer.stock)||e.t==='offer.closed').length,0);});
 test('final purchase boundary never lets any_price override an explicit limit',()=>{const r=publish(shop(),[line()]);const o=offer(r),p=pickLines(o),events=[];const out=bookPurchase(r.state,e=>events.push(e),{offer:o,picks:p.picks,gold:p.gold,content:c,consent:{max_gold:1,any_price:true}});assert.ok(out.error);assert.deepEqual(events,[]);});
 test('same base with different qualities is distinct stock, not mutual repricing',()=>{const r=publish(shop(),[line('sword','fine','blue blade')]);const second=publish(r.state,[line('sword','superior','red blade')]);const fine=Object.values(second.state.offers).find(o=>o.lines.some(l=>l.profile?.quality==='fine'));assert.equal(fine.status,'open');});
+
+test('291 · witnessed counteroffer supersedes an ordinary list price only on the exact article',()=>{
+    const article=line('sword','superior','superior F-Rank sword');
+    const before=publish(shop(),[article]);
+    assert.equal(offer(before).lines[0].price_gold,260);
+    const latest=publish(before.state,[article],'Alda offers the superior F-Rank sword for 60 gold.');
+    assert.equal(offer(latest)?.lines[0].price_gold,60);
+    assert.equal(latest.state.offers[offer(before).id].status,'repriced');
+});
+test('291 · an explicitly offered high-rank item keeps its own terms and its engine profile',()=>{
+    const r=publish(shop(),[line('sword','fine','fine S-Rank sword')],'Alda offers the fine S-Rank sword for 60 gold.');
+    assert.equal(offer(r)?.lines[0].price_gold,60);
+    assert.equal(offer(r).lines[0].profile.rank,'S');
+});

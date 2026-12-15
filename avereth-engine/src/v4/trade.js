@@ -892,7 +892,7 @@ export function bookPurchase(s, emit, { offer, picks, gold, objectId, content = 
         if (shown) {
             const part = p.units < (shown.qty ?? 1);
             const split = part ? freeObjectId(s, `${shown.id}_${s.turn}`) : null;
-            emit({ t: 'object.moved', d: { id: shown.id, to: { entity: 'pc' }, ...(part ? { qty: p.units, split } : {}) } });
+            emit({ t: 'object.moved', d: { id: shown.id, to: { entity: 'pc' }, paid_each: Math.floor(p.gold / p.units), ...(part ? { qty: p.units, split } : {}) } });
             continue;
         }
         // I2: what a companion carries on their sheet changes hands as it is, from their sheet to his
@@ -909,10 +909,8 @@ export function bookPurchase(s, emit, { offer, picks, gold, objectId, content = 
             if (traits.use === 'equipment') traits.use = 'tool';
         }
         const id = freeObjectId(s, objectId(p.line.what));
-        // Record only a witnessed, divisible unit price on newly minted counter
-        // goods. No guessed resale value for inherited objects or negotiated lots.
-        const paid = consent?.hudTrade && ['counter','f_gear'].includes(offer.stock) && p.gold % p.units === 0
-            ? { offer:offer.id, paid_each:p.gold / p.units } : {};
+        // A bargain, including a narrated one, caps resale at every counter.
+        const paid = { offer:offer.id, paid_each:Math.floor(p.gold / p.units), ...(p.line.creative ? {creative:true} : {}) };
         emit({ t: 'object.created', d: { object: { id, name: p.line.what, ...(p.line.appearance ? {appearance:p.line.appearance} : {}), kind: 'item', stack: p.units > 1, qty: p.units, unit: null, ...traits, holder: { entity: 'pc' }, marks: [], for_quests: [], source: { turn: s.turn, how: 'bought', from: offer.seller, ...paid } } } });
     }
     const treated = [], held = [], ids = new Set();

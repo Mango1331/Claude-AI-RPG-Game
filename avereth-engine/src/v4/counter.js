@@ -1,22 +1,42 @@
-// Experiment 291. Only project a quote. There is no state to save before acceptance.
-// Stock, sales and later changes of price use the existing offer ledger.
+// Quotes are projections of the folded offer ledger, never a saved shop inventory.
 import { hash32 } from '../util.js';
 import { rulesetOf } from '../content.js';
+import { deriveCharacter, rankIndex } from '../derived.js';
 import { knownRole } from '../ui/model/visibility.js';
-import { itemProfile, openEquipmentStock } from './items.js';
+import { gearOf, gearOfferName, gearOfferProfile, gearProfile, gearRetailPrice, itemProfile,
+    openEquipmentStock, spoiled, useOf, valueOf } from './items.js';
+import { settlementSize } from './settlement.js';
+import { deferredTreatment, paidWorkLine, tradeObject, treatmentPatient } from './trade.js';
+import { trainingOfferWhy } from './growth.js';
 
-export function shopKind(s, party) {
+const trades = { monster_parts:'loot', smith:'smith', general:'goods', apothecary:'herbs', arcane:'arcane', leather:'armor' };
+const types = { herbs: ['Healing Potion', 'Mana Potion', 'Stamina Tonic'], goods: ['Stamina Tonic'], arcane: ['Mana Potion'] };
+const tagged = place => (Array.isArray(place?.tags) ? place.tags : []).filter(t => typeof t === 'string' && t.startsWith('trade:')).map(t => t.slice(6));
+
+export function shopKind(s, party, content) {
     const role = knownRole(s, party) || '';
-    if (/\b(former|retired|ex|not|apprentice|assistant|guard)\b/i.test(role)) return null;
+    if (!role || /\b(former|retired|ex|not|apprentice|assistant|guard)\b/i.test(role)) return null;
     const matches = [
         ['smith', /\b(blacksmith|smith|weaponsmith|weapon merchant|fletcher|schmied|waffenhändler)\b/i],
         ['armor', /\b(armou?rer|armou?r merchant|rüstungsmacher|rüstungshändler)\b/i],
         ['arcane', /\b(staffmaker|wandmaker|magic merchant|arcanist|arkanist)\b/i],
-        ['herbs', /\b(alchemist|apothecary|potion merchant|trankhändler)\b/i],
-        ['loot', /\b(monster (?:loot|parts?|material|trophy)|trophy|hide|loot|material|pelt|monsterbeute)[ -]?(?:buyer|merchant|trader|dealer|aufkäufer)\b|\baufkäufer\b/i],
+        ['herbs', /\b(alchemist|apothecary|herbalist|potion merchant|trankhändler)\b/i],
+        ['loot', /\b(monster (?:loot|parts?|material|trophy)|trophy|hide|loot|material|pelt|monsterbeute)[ -]?(?:buyer|merchant|trader|dealer|aufkäufer)\b|\b(aufkäufer|furrier|tanner)\b/i],
         ['goods', /\b(general (?:goods )?(?:merchant|trader|storekeeper)|provisioner|outfitter|gemischtwarenhändler)\b/i],
     ].filter(([, pattern]) => pattern.test(role));
-    return matches.length === 1 ? matches[0][0] : null;
+    if (matches.length) return matches.length === 1 ? matches[0][0] : null;
+    // A public job plus an existing trade descriptor. Never infer the proprietor from presence alone.
+    if (!/\b(merchant|vendor|buyer|dealer|shopkeeper|trader|owner|proprietor|storekeeper|händler|inhaber)\b/i.test(role)) return null;
+    const place = s.places[s.scene.at];
+    const unique = kinds => [...new Set(kinds.filter(Boolean))];
+    const keys = unique([...tagged(place),place?.sub].map(k=>trades[k]));
+    if (keys.length) return keys.length === 1 ? keys[0] : null;
+    for (const text of [role, place?.name]) {
+        const found = unique((content?.rules.settlements?.trades || [])
+            .filter(t=>new RegExp('\\b(?:' + t.words + ')\\b','i').test(text)).map(t=>trades[t.key]));
+        if (found.length) return found.length === 1 ? found[0] : null;
+    }
+    return null;
 }
 
 function available(s, party) {
@@ -26,60 +46,118 @@ function available(s, party) {
         && !s.decisions?.some(d => d.kind === 'purchase' || d.kind === 'sale' || d.party === party);
 }
 
-// A special offer, an indivisible lot or a service still belongs to the conversation.
-export function ordinaryOffer(s, o) {
+const supply = (content, name) => gearOf(content, name)?.slot === 'ammo'
+    || /^(?:(?:travel|trail|dried|iron) )?rations?$|^(?:rope|torches?|lamp oil|bedroll|waterskin|lantern|torch)$/i.test(name);
+const clean = obj => obj?.holder?.entity === 'pc' && !obj.source?.proceeds && !obj.for_quests?.length && !obj.marks?.length;
+const positive = n => Number.isSafeInteger(n) && n > 0;
+const firm = l => !l.condition && !l.creative && (l.terms ?? 'firm') === 'firm'
+    && positive(l.price_gold) && positive(l.qty) && !(l.price_gold % l.qty);
+const standard = (content,p) => p && rankIndex(p.rank,content) >= 0
+    && (['gear','restore','attack'].includes(p.kind) || (p.kind === 'skill_source' && !!p.fn));
+
+function routineService(s, content, seller, l) {
+    if (l.qty !== 1 || paidWorkLine(l) === 'work' || l.object) return false;
+    if (l.service === 'training') return !trainingOfferWhy(s, content, seller, l);
+    if (l.service === 'healing') return treatmentPatient(s,l) === 'pc' && !deferredTreatment(l)
+        && s.scene.present.includes('pc') && s.entities.pc.sheet.hp < deriveCharacter(s.entities.pc.sheet,content).maxHp;
+    return ['meal','lodging'].includes(l.service);
+}
+
+export function ordinaryOffer(s, content, o) {
     if (!available(s, o.seller) || o.gate || o.canon || o.condition || o.status !== 'open'
         || (o.terms ?? 'firm') !== 'firm' || !o.lines?.length) return false;
     return o.lines.every(l => {
-        if (l.kind !== 'goods' || l.condition || l.creative || (l.terms ?? 'firm') !== 'firm'
-            || !Number.isSafeInteger(l.price_gold) || l.price_gold <= 0 || !Number.isSafeInteger(l.qty)
-            || l.qty < 1 || l.price_gold % l.qty) return false;
-        const obj = s.objects?.[l.object];
-        if (o.bid) return obj?.holder?.entity === 'pc' && !obj.source?.proceeds && !obj.for_quests?.length && !obj.marks?.length
-            && ((obj.kind === 'resource' && obj.source?.how === 'loot' && obj.rank === 'F')
-                || (obj.profile?.rank === 'F' && ['restore', 'gear'].includes(obj.profile.kind)));
-        const p = l.profile;
-        return !l.object && p?.rank === 'F' && ['gear', 'restore'].includes(p.kind);
+        if (!firm(l)) return false;
+        if (l.kind === 'service') return !o.bid && routineService(s,content,o.seller,l);
+        if (l.kind !== 'goods') return false;
+        if (o.bid) {
+            const obj = tradeObject(s, content, l.object);
+            return clean(obj) && !spoiled(s,obj) && (obj.kind === 'resource' || standard(content,obj.profile || gearProfile(content,obj))
+                || supply(content,obj.name) || obj.use === 'food' || positive(obj.value_gold));
+        }
+        if (l.object) return false;
+        return l.profile ? standard(content,l.profile) : supply(content,l.what) || useOf(content,{name:l.what,kind:'item'}) === 'food';
     }) && (!o.bid || o.price_gold === o.lines.reduce((n, l) => n + l.price_gold, 0));
 }
 
-function resaleGuide(s, party, kind, obj) {
-    if (kind === 'loot') return obj.source?.how === 'loot' && obj.kind === 'resource' && obj.rank === 'F'
-        ? obj.value_gold : null;
-    const source = obj.source, origin = s.offers[source?.offer];
-    if (source?.how !== 'bought' || source.from !== party || origin?.seller !== party || origin.at !== s.scene.at
-        || !['f_gear','counter'].includes(origin.stock) || origin.bid || obj.profile?.rank !== 'F') return null;
-    const p = obj.profile;
-    if (p.kind === 'restore' && types[kind]?.includes(obj.name)) return source.paid_each;
-    if (p.kind !== 'gear') return null;
-    if (kind === 'armor' && p.slot === 'armor') return source.paid_each;
-    if (p.slot === 'weapon' && kind === (p.family === 'focus' ? 'arcane' : 'smith')) return source.paid_each;
-    return null;
+function resale(s, content, kind, obj) {
+    if (!clean(obj) || spoiled(s,obj) || obj.creative || obj.source?.creative) return null;
+    const p = obj.profile || gearProfile(content,obj);
+    const material = obj.kind === 'resource' && (obj.material || obj.source?.how === 'loot');
+    if ((obj.rank && rankIndex(obj.rank,content) < 0) || (p && !standard(content,p))) return null;
+    const buys = material ? kind === 'loot' || (kind === 'herbs' && ['venom','herb'].includes(obj.material))
+        : p?.kind === 'gear' ? kind === (p.slot !== 'weapon' ? 'armor' : p.family === 'focus' ? 'arcane' : 'smith')
+        : p?.kind === 'skill_source' ? kind === 'arcane'
+        : p ? kind === 'herbs' || (kind === 'arcane' && p.resource === 'mp') || (kind === 'goods' && p.resource === 'sta')
+        : (kind === 'smith' && gearOf(content,obj.name)?.slot === 'ammo')
+            || (kind === 'goods' && (supply(content,obj.name) || obj.use === 'food' || obj.kind === 'resource'));
+    if (!buys) return null;
+    const paid = obj.source?.paid_each;
+    if ((obj.source?.how === 'bought' || paid != null) && !positive(paid)) return null;
+    const guide = obj.value_gold ?? (p?.kind === 'gear' ? gearRetailPrice(content,p)
+        : p?.value_gold ?? (p ? valueOf(content,p) : paid));
+    if (!positive(guide)) return null;
+    const basis = Math.min(guide,paid ?? guide);
+    return Math.max(1, material ? Math.round(basis * 0.75) : Math.floor(basis / 2));
 }
 
-const types = { herbs: ['Healing Potion', 'Mana Potion', 'Stamina Tonic'], goods: ['Stamina Tonic'], arcane: ['Mana Potion'] };
+// Reoffer a sold-out standard lot only after 24 game hours. A newer line (including
+// a withdrawal or a special price) supersedes every older one for the same article.
+function replenish(s, content, history, common, key) {
+    const latest = new Map();
+    for (const o of history) for (const l of [...(o.settled || []), ...(o.lines || [])]) {
+        if (typeof l.what === 'string') latest.set(l.what.toLowerCase(), {o,l});
+    }
+    const quotes = [];
+    for (const [name,{o,l}] of latest) {
+        if (history.some(other=>other.status === 'open' && other.lines?.some(line=>line.what?.toLowerCase() === name))
+            || o.canon || o.condition || o.gate || (o.terms ?? 'firm') !== 'firm' || !firm(l)
+            || l.kind !== 'goods' || l.object || (l.status ?? o.status) !== 'accepted'
+            || !(l.sold >= l.qty && s.clock.minute - l.sold_minute >= 1440)
+            || !(supply(content,name) || (l.profile?.kind === 'restore' && Object.values(types).flat().includes(l.what)))) continue;
+        const {id, what, kind, qty, price_gold, profile} = l;
+        const next = key + 'refill.' + hash32(JSON.stringify([name,o.id,l.sold_minute]));
+        if (!s.offers[next]) quotes.push({...common,id:next,lines:[{id,what,kind,qty,price_gold,profile:profile ?? null}]});
+    }
+    return quotes;
+}
 
 export function counterQuotes(s, content, party, offers, stock) {
-    const kind = shopKind(s, party), at = s.scene.at;
-    if (!kind || !available(s, party) || !/\b(shop|workshop|forge|smithy|armou?ry|apothecary|alchemy|store|market|marketplace|stall|bazaar|emporium|outfitter|trading post|laden|markt|stand|apotheke|kontor|schmiede)\b/i.test(s.places[at]?.name || '')) return [];
+    const kind = shopKind(s, party, content), at = s.scene.at, place = s.places[at];
+    if (!available(s, party)) return [];
     const key = 'offer.counter.' + hash32(JSON.stringify([at, party])) + '.';
     const common = { seller: party, at, status: 'open', canon: false, stock: 'counter' };
-    const quotes = [];
-    // One finite lot per counter. The open remainder survives via transaction.completed.
-    // No second catalogue alongside an actual offer or a settled negotiation.
-    const noTerms = !offers.some(o => !o.bid)
-        && !Object.values(s.offers).some(o => o.seller === party && o.at === at && !o.bid && !o.stock);
-    if (noTerms && ['smith','armor','arcane'].includes(kind)) {
-        // Some present actors have no explicit .at yet. Reuse the specialist's
-        // actual dated stock keys with just the disclosed occupation.
+    const history = Object.values(s.offers).filter(o=>o.seller === party && o.at === at && !o.bid);
+    const quotes = replenish(s,content,history,common,key);
+    const venue = tagged(place).length || trades[place?.sub] || ['shop','market','workshop','store','stall'].includes(place?.kind)
+        || /\b(shop|workshop|forge|smithy|armou?ry|apothecary|alchemy|store|market|marketplace|stall|bazaar|emporium|outfitter|trading post|exchange|laden|markt|stand|apotheke|kontor|schmiede)\b/i.test(place?.name || '');
+    if (!kind || !venue) return quotes.filter(o=>ordinaryOffer(s,content,o));
+    const specialist = ['smith','armor','arcane'].includes(kind);
+    // A real price list takes priority. Keep the existing daily specialist keys.
+    if (specialist && !history.some(o=>!o.stock)) {
+        const role = knownRole(s,party);
+        const base = kind === 'armor' ? 'chainmail' : kind === 'arcane' ? 'staff' : /fletcher/i.test(role) ? 'bow' : 'sword';
+        const job = {chainmail:'armorer', staff:'staffmaker', bow:'fletcher', sword:'smith'}[base];
         const visible = {...s, scene:{...s.scene,present:[party]}, entities:{[party]:{kind:'npc',at}},
-            facts:{role:{s:party,p:'occupation',o:knownRole(s,party)}}};
-        openEquipmentStock(visible,content,e=>quotes.push(e.d.offer));
+            places:{[at]:{...place,name:'shop'}},facts:{role:{s:party,p:'occupation',o:job}}};
+        if (!offers.some(o=>!o.bid)) openEquipmentStock(visible,content,e=>quotes.push(e.d.offer));
+        // One better piece at an established city master. Other ranks require
+        // actual world evidence (a shop tag or an explicit offer).
+        const ranks = content.rules.ranks.order;
+        const rank = ranks.find(r=>place.tags?.includes('trade-rank:' + r))
+            ?? (settlementSize(s,content) === 'city' && /\b(master|meister)\b/i.test(role) ? ranks[1] : null);
+        const id = key + 'special.' + rank;
+        if (rank && rank !== ranks[0] && !s.offers[id]) {
+            const quality = 'fine', profile = gearOfferProfile(content,{base,quality,rank});
+            const price_gold = gearRetailPrice(content,profile);
+            if (positive(price_gold)) quotes.push({...common,id,lines:[{id:'piece',what:gearOfferName(profile),
+                base,quality,profile,equipment:true,kind:'goods',qty:1,price_gold}]});
+        }
     }
-    if (noTerms && !quotes.length && types[kind] && !s.offers[key + 'shelf']) {
+    if (!history.length && !quotes.length && types[kind]) {
         const lines = types[kind].flatMap(what => {
             const profile = itemProfile(content, { name: what });
-            if (profile?.kind !== 'restore' || profile.rank !== 'F' || !(profile.value_gold > 0)) return [];
+            if (profile?.kind !== 'restore' || !positive(profile.value_gold)) return [];
             const qty = kind === 'herbs' ? 5 : 2;
             return [{ id: profile.resource, what, kind: 'goods', qty, profile, price_gold: qty * profile.value_gold }];
         });
@@ -89,19 +167,15 @@ export function counterQuotes(s, content, party, offers, stock) {
         const taken = new Set(Object.values(s.offers).filter(o => o.status === 'open')
             .flatMap(o => o.lines.map(l => l.object)));
         const lines = stock.flatMap(obj => {
-            const guide = resaleGuide(s,party,kind,obj);
-            if (taken.has(obj.id) || !Number.isSafeInteger(guide) || guide < 1 || obj.source.proceeds
-                || obj.marks?.length || obj.holder?.entity !== 'pc') return [];
-            // Trial only: half the per-unit guide, rounded down, one gold minimum.
-            const price_gold = Math.max(1, Math.floor(guide / 2)) * obj.qty;
-            return [{ id: obj.id, what: obj.name, object: obj.id, kind: 'goods', qty: obj.qty, price_gold }];
+            const price = resale(s,content,kind,obj), qty = obj.qty ?? 1;
+            if (taken.has(obj.id) || !positive(price) || !positive(price * qty)) return [];
+            return [{ id: obj.id, what: obj.name, object: obj.id, kind: 'goods', qty, price_gold:price * qty }];
         });
         const price_gold = lines.reduce((n, l) => n + l.price_gold, 0);
-        const id = key + 'bid.' + Object.keys(s.offers).length;
-        if (lines.length && Number.isSafeInteger(price_gold) && !s.offers[id])
-            quotes.push({ ...common, id, bid: true, price_gold, lines });
+        const id = key + 'bid.' + Object.keys(s.offers).filter(id=>id.startsWith(key + 'bid.')).length;
+        if (lines.length && positive(price_gold) && !s.offers[id]) quotes.push({...common,id,bid:true,price_gold,lines});
     }
-    return quotes.filter(o => ordinaryOffer(s, o));
+    return quotes.filter(o => ordinaryOffer(s,content,o));
 }
 
 export function localTradePanel(order, turn, growth) {
@@ -111,10 +185,18 @@ export function localTradePanel(order, turn, growth) {
         || outcome.conditionals.length || Object.keys(outcome.expected_keys).length) return null;
     const receipts = growth.events.filter(e => e.t === 'transaction.completed');
     const receipt = receipts[0]?.d;
-    if (receipts.length !== 1 || receipt.offer !== order.offer || receipt.gold !== order.total_gold) return null;
+    const parts = order.basket || [order];
+    if (receipts.length !== parts.length || parts.some((p,i)=>receipts[i].d.offer !== p.offer
+        || receipts[i].d.gold !== p.total_gold || (receipts[i].d.to === 'pc') !== (order.direction === 'sell'))) return null;
     const sold = receipt.to === 'pc';
     const items = order.terms.map(l => l.units + ' × ' + l.name).join(' · ');
     const line = (sold ? 'Verkauft' : 'Gekauft') + ' · ' + items + '\n' +
-        (sold ? '+' : '−') + receipt.gold + ' Gold · Beutel ' + state.entities.pc.sheet.gold + ' Gold';
-    return { panels: ['[SYSTEM // HANDEL]\n' + line], llm:null };
+        (sold ? '+' : '−') + order.total_gold + ' Gold · Beutel ' + state.entities.pc.sheet.gold + ' Gold';
+    const notes = [];
+    for (const e of growth.events) {
+        if (e.t === 'service.granted') notes.push(({training:'Unterricht bezahlt · Lernen separat',lodging:'Unterkunft bezahlt · Rast separat',
+            meal:'Mahlzeit bezahlt',healing:'Behandlung bezahlt'})[e.d.service]);
+        if (e.t === 'resource.changed' && e.d.resource === 'hp' && e.d.id === 'pc') notes.push('HP jetzt ' + e.d.value);
+    }
+    return { panels: [['[SYSTEM // HANDEL]',line,...notes].join('\n')], llm:null };
 }

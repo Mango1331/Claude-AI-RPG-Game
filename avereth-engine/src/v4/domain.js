@@ -225,6 +225,10 @@ export function applyDomainEvent(state, e) {
                 if (laid) o.laid_by_pc = true;
                 else delete o.laid_by_pc;
             }
+            if (Number.isSafeInteger(d.paid_each)) {
+                const bought = state.objects[d.split || d.id];
+                bought.source = { ...bought.source, paid_each: d.paid_each };
+            }
             if (d.delivery_origin) {
                 for (const id of [d.id, d.split].filter(Boolean)) Object.assign(state.objects[id], { delivery_origin: d.delivery_origin, delivery_capacity: d.delivery_capacity });
             }
@@ -483,6 +487,7 @@ export function applyDomainEvent(state, e) {
             const sold = typeof d.offer === 'string' && Array.isArray(d.lines) ? state.offers?.[d.offer] : null;
             if (sold && !sold.bid) d.lines.forEach((id, i) => {
                 const l = (sold.lines || []).find((x) => x.id === id);
+                if (l?.kind === 'goods' && Number.isSafeInteger(state.clock?.minute)) l.sold_minute = state.clock.minute;
                 if (l) l.sold = (l.sold ?? 0) + (Array.isArray(d.units) && Number.isSafeInteger(d.units[i]) ? d.units[i] : (l.qty ?? 1));
             });
             if (d.job && state.quests[d.job]?.kind === 'private' && !state.quests[d.job].payment) {

@@ -8,7 +8,7 @@ import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { foldChat, messageEvents } from '../../src/host.js';
 import { validateActionSelection } from '../../src/action_input.js';
-import { shopChat } from '../v4/counter_fixture.js';
+import { shopChat, exampleChat } from '../v4/counter_fixture.js';
 import { loadProductContent } from '../helpers.js';
 import { loadPlaywright } from '../../tools/st_live/live/driver.mjs';
 
@@ -172,6 +172,11 @@ test('Stage trade · direct purchase, negotiation, stale revision, nonbinding an
     try {
         const { page, render, click, calls, errors } = await setup(browser);
         const room = folded(inn, 77);
+        const openRoom = async () => {
+            await render(room, 'trade');
+            assert.match(await page.locator('.ct-detail').innerText(),/Rast separat/);
+            await page.locator('.ct-paths').selectOption({label:'a room for the night'});
+        };
         const hidden = structuredClone(room);
         hidden.state.scene.concealed = ['npc.broken_spear_innkeeper'];
         await render(hidden, 'trade');
@@ -181,7 +186,7 @@ test('Stage trade · direct purchase, negotiation, stale revision, nonbinding an
         await render(hidden, 'trade');
         assert.equal(await page.locator('#book').innerHTML(), dom);
         assert.doesNotMatch(dom, /Innkeeper|room for the night/);
-        await render(room, 'trade');
+        await openRoom();
         assert.equal(await page.locator('select').inputValue(), 'npc.broken_spear_innkeeper');
         assert.match(await page.locator('.g-item[aria-pressed=true]').innerText(), /room for the night/);
         await click('Hinzufügen');
@@ -195,7 +200,7 @@ test('Stage trade · direct purchase, negotiation, stale revision, nonbinding an
         assert.equal(stamp, 'a');
         assert.equal(companion, false);
         assert.deepEqual(end, ['close']);
-        await render(room, 'trade');
+        await openRoom();
         await click('Hinzufügen');
         await page.evaluate(() => { window.stamp = 'b'; });
         await click('Kaufen · 8 Gold');
@@ -203,10 +208,10 @@ test('Stage trade · direct purchase, negotiation, stale revision, nonbinding an
         await click('dinner');
         assert.match(await page.locator('.g-ware').innerText(), /Nur Auskunft/);
         assert.equal(await page.locator('.g-primary').count(), 0);
-        await render(room, 'trade');
+        await openRoom();
         await click('Verhandeln');
         assert.equal((await calls())[0][1].selection.kind, 'trade.ask');
-        await render(room, 'trade');
+        await openRoom();
         await click('Eigene Waren');
         await click('Hinzufügen · Small Pouch');
         await page.locator('.g-primary').click();
@@ -215,7 +220,7 @@ test('Stage trade · direct purchase, negotiation, stale revision, nonbinding an
         assert.equal(sale.rows[0].units, 1);
         assert.equal(validateActionSelection({ id: 'check', ...sale }, room.state, content).ok, true);
         await render(folded(inn, 81), 'trade');
-        await click('Anderswo');
+        await page.locator('.ct-paths').selectOption({label:'Anderswo'});
         assert.match(await page.locator('.g-page').innerText(), /6 Gold/);
         assert.equal(await page.locator('.g-quantity,.g-primary').count(), 0);
         assert.deepEqual(await calls(), []);
@@ -240,6 +245,7 @@ test('Stage trade · finite stock, unrestricted guild manuals, native prices, ty
         offer.lines[0].qty = 8;
         offer.lines[0].price_gold = 16;
         await render(stall, 'trade');
+        await page.locator('.ct-paths').selectOption({label:'trail ration'});
         await click('Mehr ·');
         await click('Mehr ·');
         await click('Weniger ·');
@@ -304,6 +310,7 @@ test('Stage Guild · trade remembers an open draft only under the same terms, no
         const { page, render, click, calls } = await setup(browser);
         const room = folded(inn, 77);
         await render(room, 'trade');
+        await page.locator('.ct-paths').selectOption({label:'a room for the night'});
         await click('Hinzufügen');
         await render({ ...room, remount: true, blocked: true }, 'trade');
         assert.match(await page.locator('.g-primary').innerText(), /Kaufen · 8 Gold/);
@@ -319,6 +326,7 @@ test('Stage Guild · trade remembers an open draft only under the same terms, no
         offer.lines[0].qty = 8;
         offer.lines[0].price_gold = 16;
         await render(stall, 'trade');
+        await page.locator('.ct-paths').selectOption({label:'trail ration'});
         const field = page.getByRole('spinbutton');
         await field.fill('3');
         await render({ ...stall, remount: true }, 'trade');
@@ -352,6 +360,23 @@ test('Stage counter · fittings, filters, quantity, speech, stale stamp and real
             await page.locator('.ct-nav button').last().click();
             assert.equal((await calls())[0][0],'draft');
             assert.match((await calls())[0][1],/superior/);
+            await shop('armorer');
+            await page.locator('.ct-qty button:last-child').first().click();
+            await page.locator('.ct-qty button:last-child').nth(1).click();
+            await page.locator('.ct-tools input').fill('superior');
+            const checkout = page.locator('.ct-foot .g-primary');
+            assert.match(await checkout.innerText(),/160 Gold/);
+            await checkout.click({clickCount:2});
+            const combined = (await calls()).filter(([k])=>k==='submit');
+            assert.equal(combined.length,1);
+            assert.equal(combined[0][1].selection.basket.length,2);
+            const lesson = exampleChat(content,'study');
+            await render({...folded({chat:lesson},lesson.length),motion:'full'},'trade');
+            await page.locator('.ct-qty button:last-child').nth(1).click();
+            assert.match(await page.locator('.ct-detail').innerText(),/Lernen separat/);
+            await page.locator('.ct-qty button:last-child').first().click();
+            assert.match(await page.locator('.ct-detail').innerText(),/ohne Lernerfolg/);
+            assert.match(await checkout.innerText(),/890 Gold/);
             await shop('alchemist',10);
             await page.locator('.ct-qty button:last-child').first().click();
             assert.equal(await page.locator('.ct-foot .g-primary').isDisabled(),true);
@@ -367,10 +392,10 @@ test('Stage counter · fittings, filters, quantity, speech, stale stamp and real
                 nodes.filter(n=>n.scrollWidth>n.clientWidth+1).map(n=>n.className));
             assert.deepEqual(overflow,[]);
             const send=page.locator('.ct-foot .g-primary');
-            assert.match(await send.innerText(),/275 Gold/);
+            assert.match(await send.innerText(),/535 Gold/);
             const same=shopChat(content,'hide buyer');
             await render({...folded({chat:same},same.length),remount:true},'trade');
-            assert.match(await send.innerText(),/275 Gold/);
+            assert.match(await send.innerText(),/535 Gold/);
             await page.evaluate(()=>{window.stamp='b';});
             await send.click();
             assert.deepEqual((await calls()).map(([k])=>k),['notify']);
@@ -379,7 +404,7 @@ test('Stage counter · fittings, filters, quantity, speech, stale stamp and real
             const actions=(await calls()).filter(([k])=>k==='submit');
             assert.equal(actions.length,1);
             assert.equal(actions[0][1].direct,true);
-            assert.equal(actions[0][1].selection.total_gold,275);
+            assert.equal(actions[0][1].selection.total_gold,535);
         }
         assert.deepEqual(errors,[]);
     } finally {await browser.close();}

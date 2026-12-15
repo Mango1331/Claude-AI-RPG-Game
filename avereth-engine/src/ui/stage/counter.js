@@ -46,10 +46,10 @@ function face(parent, f, api, inspect = false) {
 // Only the order lives in this view. The host owns the turn, funds and stock.
 export function mountCounter(api, stamp, page, party, offers, pick) {
     const { state:s, content, trade } = api;
-    const kind = shopKind(s, party) || 'shop';
+    const kind = shopKind(s, party, content) || 'shop';
     const gold = s.entities.pc.sheet.gold;
     const all = offers.flatMap(offer => offerRows(s,offer).rows.filter(r => r.max > 0).map(r =>
-        ({...r, offer, price:r.line.price_gold / r.line.qty})));
+        ({...r, max:r.line.kind === 'service' ? 1 : r.max, offer, price:r.line.price_gold / r.line.qty})));
     const main = el('div','ct-main');
     const stage = el('div','ct-stage ct-'+kind);
     const hero = el('div','ct-hero'), vendor = el('div','ct-vendor'), desk = el('div','ct-desk'), sign = el('div','ct-sign');
@@ -121,8 +121,9 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
     function order(state) {
         const first = cart.keys().next().value;
         if (!first) return null;
-        const rows = [...cart].map(([r,units]) => ({id:r.line.id, units}));
-        return tradeDraft(state,content,{kind:'trade.accept',party,offer:first.offer.id,rows});
+        const multi = [...cart.keys()].some(r=>r.offer.id !== first.offer.id);
+        const rows = [...cart].map(([r,units]) => ({id:r.line.id, units, ...(multi ? {offer:r.offer.id} : {})}));
+        return tradeDraft(state,content,{kind:'trade.accept',party,offer:multi ? null : first.offer.id,rows});
     }
     function update() {
         if (api.memory) api.memory.basket = {signature,sale,compact,rows:[...cart].map(([r,n])=>[all.indexOf(r),n])};
@@ -170,9 +171,16 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
             } else detail.append(el('small','','Keine Änderung der Rohkraft erlernter Angriffe.'));
         } else if (p?.kind === 'restore') {
             detail.append(el('p','',line('Bei Verwendung','+' + p.amount + ' ' + p.resource.toUpperCase(),p.uses + ' Anwendung')));
-        } else detail.append(el('p','',line(r.max + ' im Gepäck', r.price + ' Gold je Stück')));
-        if (r.offer.stock === 'counter') detail.append(el('small','ct-caption',sale
-            ? (kind === 'loot' ? 'Testpreis · ½ Richtwert' : 'Testpreis · ½ Kaufpreis') + ', abgerundet, mindestens 1 Gold' : 'Testpreis · Richtwert je Stück'));
+        } else if (p?.kind === 'skill_source') {
+            detail.append(el('p','',line(p.title, p.rank, p.fn)),el('small','','Erwerb ohne Lernerfolg · separat verwenden'));
+        } else if (l.kind === 'service') {
+            const info = {lodging:'Unterkunft bezahlen · Rast separat',meal:'Mahlzeit bezahlen · Verzehr separat',
+                healing:'Sofortige Behandlung · bis zu ' + content.rules.recovery.treatment_pct + ' % der maximalen HP',
+                training:'Unterricht bezahlen · Lernen separat'};
+            detail.append(el('p','',info[l.service]));
+        } else detail.append(el('p','',line(r.max + (sale ? ' im Gepäck' : ' verfügbar'), r.price + ' Gold je Stück')));
+        if (r.offer.stock === 'counter' && sale) detail.append(el('small','ct-caption',
+            ((s.objects[l.object]?.kind === 'resource' && (s.objects[l.object]?.material || s.objects[l.object]?.source?.how === 'loot')) ? '¾ Richtwert · gerundet' : '½ Richtwert · abgerundet') + ' · Kaufpreis als Obergrenze'));
     }
     function draw() {
         buy.setAttribute('aria-pressed',String(!sale));
@@ -204,10 +212,6 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
                     tip.textContent = l.what + ' · Ganze Menge zwischen 0 und ' + max + ' wählen.';
                     send.disabled = true;
                     return;
-                }
-                if (n && cart.size && !cart.has(r) && cart.keys().next().value.offer !== r.offer) {
-                    tip.textContent = 'Separates Angebot. Korb zuerst leeren oder abschließen.';
-                    return updateInput();
                 }
                 if (n) cart.set(r,n);
                 else cart.delete(r);

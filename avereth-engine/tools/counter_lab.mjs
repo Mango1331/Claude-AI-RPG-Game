@@ -1,17 +1,19 @@
 // From avereth-engine: node tools/counter_lab.mjs output.html [path to esbuild's JS entry]
 import { readFileSync, writeFileSync } from 'node:fs';
 import { loadProductContent } from '../tests/helpers.js';
-import { shopChat } from '../tests/v4/counter_fixture.js';
+import { exampleChat } from '../tests/v4/counter_fixture.js';
 const {build} = await import(process.argv[3] || 'esbuild');
 const result = await build({entryPoints:['tools/counter_player.js'],platform:'browser',format:'esm',bundle:true,
-    write:false,minify:true,legalComments:'none',define:{'import.meta.url':'"https://offline.invalid/"'}});
+    write:false,supported:{'template-literal':false},minify:true,legalComments:'none',define:{'import.meta.url':'"https://offline.invalid/"'}});
 const content = await loadProductContent();
 content.rules.pulse.force = {open:false,kind:'life'};
 const shops = [
     ['staffmaker','Stäbe','Maren'], ['armorer','Rüstung','Fenn'], ['blacksmith','Schmiede','Thora'],
-    ['alchemist','Alchemie','Esme'], ['hide buyer','Aufkäufer','Toren'], ['provisioner','Reisebedarf','Linn']
+    ['alchemist','Alchemie','Esme'], ['hide buyer','Aufkäufer','Toren'], ['road','Reisebedarf','Linn'],
+    ['ranks','Ränge F–S','Aldis'], ['finds','Fundstücke','Nara'], ['stay','Gasthaus','Elan'],
+    ['care','Heilung','Yara'], ['study','Lernstube','Sive']
 ].map(([role,label,name]) => {
-    const chat = shopChat(content,role);
+    const chat = exampleChat(content,role);
     const actor = chat.at(-1).extra.avereth.events.find(e => e.d?.entity?.id === 'npc.counter');
     actor.d.entity.name = name;
     return {chat,label};
@@ -35,11 +37,11 @@ header button{cursor:pointer}footer{font-size:13px;color:#c5c8bb;justify-content
 #notice{white-space:pre-line}#text{width:100%;box-sizing:border-box}
 #notice.done{color:#95f5c0;animation:flash .6s ease-out}
 @keyframes flash{from{transform:translateY(-8px);opacity:.2}}
-@media(max-width:720px){header,footer{padding:7px 0;gap:4px;font-size:12px}header b{font-size:14px;letter-spacing:.05em}header select,header button{padding:6px}header span,footer span{display:none}}
+@media(max-width:720px){header,footer{padding:7px 0;gap:4px;font-size:12px}header b{font-size:14px;letter-spacing:.05em}header select,header button{padding:5px 3px}header select{min-width:0}header button{white-space:nowrap}header span,footer span{display:none}}
 @media(prefers-reduced-motion:reduce){#notice.done{animation:none}}
 ${css}</style>
 <header><b>AVERETH</b><span>Handelsprobe · Offline</span><select id="example" aria-label="Geschäft"></select>
-<button id="undo">Zurück</button><button id="restart">Neustart</button></header>
+<button id="day" title="Nur im Testverlauf 24 Spielstunden weiter">+24 h</button><button id="undo">Zurück</button><button id="restart">Neustart</button></header>
 <main id="shop"></main>
 <footer><div id="notice" role="status"></div><span>Eigener Teststand je Laden · PULSE geschlossen · keine Modelle</span></footer>
 <script type="application/json" id="data">${data}</script>

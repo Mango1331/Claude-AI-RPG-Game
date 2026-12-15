@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { foldChat, rec } from '../../src/host.js';
-import { openEquipmentStock } from '../../src/v4/items.js';
+import { openEquipmentStock, gearOfferProfile, gearRetailPrice, gearOfferName, itemProfile } from '../../src/v4/items.js';
 
 const city = JSON.parse(gunzipSync(readFileSync(new URL('../ui/fixtures/scenarios.json.gz', import.meta.url)))).scenarios.s01_stadt;
 export const party = 'npc.counter';
@@ -21,5 +21,49 @@ export function shopChat(content, role = 'alchemist', gold = 380) {
         events.push({t:'object.created',d:{object}});
     }
     openEquipmentStock(foldChat(chat).state, content, e=>events.push(e));
+    return chat;
+}
+
+// Synthetic firm offers for the browser, offline lab and resolver tests only.
+export function exampleChat(content, key) {
+    const role = {ranks:'weaponsmith',road:'provisioner',stay:'innkeeper',study:'magic merchant',
+        care:'healer',finds:'vendor of blades'}[key];
+    if (!role) return shopChat(content,key);
+    const chat = shopChat(content,role,key === 'ranks' ? 10000 : 1200);
+    const events = rec(chat.at(-1)).events;
+    const at = foldChat(chat).state.scene.at;
+    function sale(id, ...rows) {
+        const lines = rows.map(([what,price_gold,qty=1,extra={}],i)=>({id:'l'+i,what,price_gold,qty,kind:'goods',...extra}));
+        const offer = {id:'offer.test.'+id,at,seller:party,status:'open',terms:'firm',lines};
+        events.push({t:'offer.created',d:{offer}});
+    }
+    const service = service=>({kind:'service',service});
+    if (key === 'road') sale('road',['Standard Arrow',20,10],['Travel Rations',12,3],['Torch',8,2]);
+    if (key === 'stay') sale('stay',['Bed for one night',15,1,service('lodging')],['Hot meal',4,1,service('meal')]);
+    if (key === 'care') {
+        events.push({t:'resource.changed',d:{id:'pc',resource:'hp',value:25,why:'fixture'}});
+        sale('care',['Wound treatment',18,1,service('healing')]);
+    }
+    if (key === 'study') {
+        events.find(e=>e.d?.entity?.id===party).d.entity.sheet = {...structuredClone(foldChat(chat).state.entities.pc.sheet),
+            training:'trained',class:'mage',skills:{},inventory:{},gold:0};
+        const name = 'E-Rank Skill Stone', profile = itemProfile(content,{name,teaches:{source:'stone',fn:'bolt',tags:['Arcane']}});
+        sale('source',[name,profile.value_gold,1,{profile}]);
+        sale('teacher',['Arcane training',90,1,service('training')]);
+    }
+    if (key === 'ranks') {
+        for (const rank of content.rules.ranks.order.slice(1)) {
+            const profile = gearOfferProfile(content,{rank,base:'sword',quality:'fine'});
+            sale(rank,[gearOfferName(profile),gearRetailPrice(content,profile),1,{profile,equipment:true}]);
+        }
+    }
+    if (key === 'finds') {
+        const profile = gearOfferProfile(content,{rank:'D',base:'sword',quality:'fine'});
+        for (const [id,name,data] of [['found','D-Rank fine sword',{profile}],
+            ['enemy','Goblin dagger',{rank:'F',gear:{slot:'weapon',family:'melee',atk:2}}]]) {
+            const object = {id:'obj.test.'+id,name,kind:'item',qty:1,...data,holder:{entity:'pc'},source:{how:'loot'}};
+            events.push({t:'object.created',d:{object}});
+        }
+    }
     return chat;
 }

@@ -57,7 +57,7 @@ export function indexContent(pack) {
     if (c.deltaVocab) {
         // Arch-Paket 3 (§13.4.5, §13.8): the area delta and its level fields are gone; populations are the board's
         const deltas = c.deltaVocab.deltas;
-        c.deltaVocab = { ...c.deltaVocab, outdoorRanks: c.outdoorRanks, marketRank: Object.keys(c.gear.instances.market_factors).join('/'), deltas };
+        c.deltaVocab = { ...c.deltaVocab, outdoorRanks: c.outdoorRanks, marketRank: c.rules.ranks.order.join('/'), deltas };
     }
     for (const cls of pack.classes.classes) c.classes.set(cls.id, cls);
     for (const s of pack.classes.skills) {

@@ -2542,6 +2542,31 @@ const HANDLERS = {
         };
     },
     'offer.accept'(s, content, c, ctx, emit) {
+        // One turn and one PULSE. Keep each original receipt and discard the entire
+        // private fold (including consent bookkeeping) if any later part fails.
+        if (c.hudTrade?.basket) {
+            const draft = tradeDraft(s,content,c.hudTrade);
+            const reject = {status:'refused',reason:'basket changed',line:'NOT TRADED — review the basket again. Nothing changed hands.'};
+            if (!draft.routine || !draft.selection.basket || draft.selection.total_gold !== c.hudTrade.total_gold
+                || JSON.stringify(draft.selection.basket) !== JSON.stringify(c.hudTrade.basket)) return reject;
+            const copy = structuredClone(s), staged = [], lines = [];
+            const shadow = {...ctx,booked:structuredClone(ctx.booked),soldInBid:new Set(ctx.soldInBid)};
+            const record = e => { applyEvent(copy,e); staged.push(e); };
+            for (const offer of draft.issues) record({t:'offer.created',d:{offer}});
+            for (const part of draft.selection.basket) {
+                const child = {...c,offer:part.offer,lines:part.rows.map(r=>r.id),hudTrade:part};
+                const result = HANDLERS['offer.accept'](copy,content,child,shadow,record);
+                if (result.status !== 'resolved') return reject;
+                lines.push(result.line);
+            }
+            const receipts = staged.filter(e=>e.t === 'transaction.completed');
+            if (receipts.length !== lines.length || receipts.some((e,i)=>e.d.offer !== draft.selection.basket[i].offer
+                || e.d.gold !== draft.selection.basket[i].total_gold)) return reject;
+            Object.assign(ctx.booked,shadow.booked);
+            ctx.soldInBid = shadow.soldInBid;
+            staged.forEach(emit);
+            return {status:'resolved',line:lines.join('\n')};
+        }
         // Projected stock becomes a real offer only together with a successful booking.
         // Resolve on a private fold first, using the normal consent, ownership and price checks.
         if (c.hudTrade && !s.offers[c.offer] && c.offer === c.hudTrade.offer) {

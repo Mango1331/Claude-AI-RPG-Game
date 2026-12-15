@@ -104,9 +104,12 @@ export function useOf(content, o) {
 const RANK_RE = /\[\s*([fedcbasFEDCBAS])(?:\s*-?\s*[Rr][Aa][Nn][Kk](?:ed)?)?\s*\]|\b([fedcbsFEDCBAS](?:\s+|\s*-\s*)|[Aa]\s*-\s*)[Rr][Aa][Nn][Kk](?:ed)?\b|\b[Rr][Aa][Nn][Kk](?:\s+|\s*-\s*)([fedcbasFEDCBAS])\b/;
 
 /** The Rank a name states ("E-Rank longsword", "[D] wand", "Rank C staff"), or null. */
-export function rankInName(name) {
+export function rankInName(name, content) {
     const m = RANK_RE.exec(String(name || ''));
-    return m ? (m[1] || m[2] || m[3])[0].toUpperCase() : null;
+    if (m) return (m[1] || m[2] || m[3])[0].toUpperCase();
+    // Additional rank names use the content order, never an arbitrary name prefix.
+    const extra = content && /(?:\[([a-z0-9+]+)\]|\b([a-z0-9+]+)-rank\b|\brank ([a-z0-9+]+)(?:\s|$))/i.exec(name);
+    return extra && content.rules.ranks.order.find(r=>r.toUpperCase()===(extra[1]||extra[2]||extra[3]).toUpperCase()) || null;
 }
 
 /** The quality tier the words of a name give a thing (content gear instances.quality); common when none says. */
@@ -136,10 +139,10 @@ export function gearOfferProfile(content, line) {
     const base = gearBases(content).find(b => b.id === line.base);
     const quality = content.gear.instances.quality.find(q => q.tier === line.quality);
     if (!base || !quality) return null;
-    const rank = rankInName(line.what) || content.gear.instances.market_rank;
-    if (!content.gear.instances.market_factors[rank]) return null;
+    const rank = line.rank || rankInName(line.what,content) || content.gear.instances.market_rank;
+    if (rankIndex(rank, content) < 0) return null;
     const name = `${quality.tier} ${rank}-Rank ${base.name}`;
-    return {...itemProfile(content, {name, balance:true}), title:base.name};
+    return {...itemProfile(content, {name, balance:true, rank}), title:base.name};
 }
 export const gearOfferName = p => `${p.quality} ${p.rank}-Rank ${p.title}`;
 
@@ -306,7 +309,10 @@ export function skillSource(content, { name, kind = 'item', teaches = null, bala
     // only tags and aspects the technique supports; an unsupported one is not taken (nor replaced)
     const tags = fn ? [...new Set((Array.isArray(teaches.tags) ? teaches.tags : []).filter((t) => !composeTags(content, fn, [t]).error))].slice(0, 2) : [];
     const aspects = [...new Set((Array.isArray(teaches.aspects) ? teaches.aspects : []).filter((a) => !composeAspects(content, [a]).error))].slice(0, 2);
-    return { kind: 'skill_source', source: teaches.source, title: teaches.source === 'stone' ? 'Skill Stone' : 'manual', rank: rankInName(name) || 'F', fn, tags, aspects, value_gold: (r.rank_values?.[rankInName(name)] || r.value_gold)?.[teaches.source] ?? 0 };
+    const rank = rankInName(name,content) || 'F';
+    const value_gold = r.rank_values?.[rank]?.[teaches.source]
+        ?? Math.round((r.value_gold?.[teaches.source] ?? 0) * rankFactor(content, rank) ** 2);
+    return { kind: 'skill_source', source: teaches.source, title: teaches.source === 'stone' ? 'Skill Stone' : 'manual', rank, fn, tags, aspects, value_gold };
 }
 
 /**
@@ -328,12 +334,12 @@ export function sourceText(p) {
     return `${p.title} · ${p.rank} · ${p.fn ? (p.source === 'stone' ? 'holds' : 'teaches') : 'holds'} ${what}`;
 }
 
-export function itemProfile(content, { name, kind = 'item', effect = null, teaches = null, balance = false }) {
+export function itemProfile(content, { name, rank: explicitRank, kind = 'item', effect = null, teaches = null, balance = false }) {
     const src = skillSource(content, { name, kind, teaches });
     if (src) return src;
     if (!name || kind === 'document' || kind === 'trophy' || kind === 'resource') return null;
     const q = qualityOf(content, name);
-    const rank = rankInName(name);
+    const rank = explicitRank || rankInName(name,content);
     // Patch 7.2: a restorative the story establishes as one (object.new / offer line effect: heal, restore_mp,
     // restore_sta) is that kind, when the thing is a consumable at all (a potion, a tonic: content rules item_use); its
     // name's words name it otherwise. An effect the engine does not know, or one on a thing that is no consumable, is none
@@ -400,9 +406,9 @@ export function valueOf(content, p) {
     return null;
 }
 
-/** Ordinary F gear retail; null leaves special/higher-rank goods and other trades flexible. */
+/** List prices take precedence. Unlisted ranks use the existing profile valuation. */
 export function gearRetailPrice(content, profile) {
-    if (profile?.kind !== 'gear' || !content.gear.instances.market_factors[profile.rank]) return null;
+    if (profile?.kind !== 'gear' || rankIndex(profile.rank, content) < 0) return null;
     if (profile.slot === 'weapon') {
         const pack = content.gear.instances;
         const listed = pack.weapon_prices?.[profile.rank]?.[profile.quality];
@@ -412,7 +418,7 @@ export function gearRetailPrice(content, profile) {
             return Math.round(base * pack.market_factors.E);
         }
     }
-    return profile.value_gold;
+    return profile.value_gold ?? valueOf(content, profile);
 }
 
 /**
@@ -473,7 +479,7 @@ export function gearProfile(content, thing) {
     if (typeof thing.id === 'string' && content.items.get(thing.id) === thing) return templateProfile(content, thing.id);
     const g = thing.gear?.slot ? thing.gear : thing.slot ? thing : null;
     if (!g || NO_PROFILE_SLOTS.includes(g.slot)) return null;
-    const p = { kind: 'gear', base: thing.base ?? null, title: thing.title ?? null, rank: thing.rank || rankInName(thing.name) || 'F', quality: thing.quality || 'common',
+    const p = { kind: 'gear', base: thing.base ?? null, title: thing.title ?? null, rank: thing.rank || rankInName(thing.name,content) || 'F', quality: thing.quality || 'common',
         slot: g.slot, family: g.family || (g.slot === 'weapon' ? weaponFamily(content, thing.name) || 'melee' : null),
         atk: g.atk || 0, matk: g.matk || 0, def: g.def || 0, mdef: g.mdef || 0, ...(thing.requires_rank ? { requires_rank: thing.requires_rank } : {}) };
     return { ...p, value_gold: valueOf(content, p) };

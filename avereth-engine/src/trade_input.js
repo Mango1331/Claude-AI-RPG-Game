@@ -5,7 +5,7 @@ import { knownLabel, lookOf, truth } from './knowledge.js';
 import { visibleToPc } from './party_line.js';
 import { knownRole, knownSeller, visiblePeople } from './ui/model/visibility.js';
 import { bidSale, carriedObjects, heldUnits, pricePositions, offerLocationWhy, offerAvailability,
-    tradeTermsWhy, purchaseQuantityLimit, paidWorkLine } from './v4/trade.js';
+    tradeTermsWhy, purchaseQuantityLimit, paidWorkLine, paidAgainWhy, claimAgainWhy } from './v4/trade.js';
 import { PLATE_ID } from './v4/guild.js';
 import { traderHere } from './v4/planner.js';
 import { knownPlace } from './v4/place_book.js';
@@ -76,17 +76,50 @@ export function saleStock(s, content) {
     const sheet = s.entities.pc.sheet;
     const worn = new Set(Object.values(sheet.equipment || {}).map(v => typeof v === 'string' ? v : v?.object ?? v?.id));
     return carriedObjects(s, content).filter(o => o && heldUnits(s, o.id) > 0
-        && !worn.has(o.id) && o.id !== PLATE_ID && !o.for_quests?.length);
+        && !worn.has(o.id) && !(o.template && worn.has(o.template)) && o.id !== PLATE_ID && !o.for_quests?.length);
 }
 
 export function counterOffers(s, content, party) {
     if (!tradePartners(s).includes(party)) return [];
     const offers = localOffers(s, party);
-    return [...offers.filter(o => ordinaryOffer(s, o)), ...counterQuotes(s, content, party, offers, saleStock(s, content))];
+    return [...offers.filter(o => ordinaryOffer(s, content, o)), ...counterQuotes(s, content, party, offers, saleStock(s, content))];
 }
 
 const fail = reason => ({ok:false, reason});
 const describe = picks => picks.map(p => p.units + ' × ' + p.name).join(', ');
+
+// Rows keep their original offer IDs, even when two offers both have a line "l1".
+function basketDraft(s, content, party, rows, who) {
+    const groups = new Map();
+    for (const r of rows) {
+        if (!r || typeof r.offer !== 'string' || !r.offer) return fail('Angebot fehlt.');
+        if (!groups.has(r.offer)) groups.set(r.offer,[]);
+        groups.get(r.offer).push({id:r.id,units:r.units});
+    }
+    if (groups.size < 2) return fail('Einzelangebot auswählen.');
+    const basket = [], issues = [];
+    for (const [offer,positions] of groups) {
+        const d = tradeDraft(s,content,{kind:'trade.accept',party,offer,rows:positions});
+        if (!d.ok) return d;
+        if (!d.routine) return fail('Sonderangebote bitte einzeln besprechen.');
+        if (d.issued) issues.push(d.issued);
+        basket.push(d.selection);
+    }
+    const direction = basket[0].direction, sale = direction === 'sell';
+    const terms = basket.flatMap(p=>p.terms);
+    const objects = terms.map(t=>t.object).filter(Boolean);
+    const services = terms.map(t=>t.service).filter(Boolean);
+    if (basket.some(p=>p.direction !== direction) || new Set(objects).size !== objects.length
+        || new Set(services).size !== services.length) return fail('Getrennt oder nur einmal handelbare Positionen.');
+    const total_gold = basket.reduce((sum,p)=>sum+p.total_gold,0);
+    if (!Number.isSafeInteger(total_gold) || !Number.isSafeInteger(s.entities.pc.sheet.gold + (sale ? total_gold : -total_gold)))
+        return fail('Gesamtpreis zu groß.');
+    if (!sale && total_gold > s.entities.pc.sheet.gold) return fail('Gesamtpreis übersteigt dein Guthaben.');
+    const selection = {kind:'trade.accept',party,at:s.scene.at,offer:null,
+        rows:rows.map(({offer,id,units})=>({offer,id,units})),direction,total_gold,terms,basket};
+    const label = (sale ? 'I sell ' : 'I buy ') + describe(terms) + (sale ? ' to ' : ' from ') + who + ' for ' + total_gold + ' gold in total.';
+    return {ok:true,selection,label,routine:true,issues};
+}
 
 /** Freeze the displayed terms. Running the same function on send reconstructs them from live IDs. */
 export function tradeDraft(s, content, {kind, party, offer = null, rows = []}) {
@@ -96,6 +129,8 @@ export function tradeDraft(s, content, {kind, party, offer = null, rows = []}) {
     const e = s.entities[party], role = truth(s, party, 'occupation')[0]?.o;
     const described = knownLabel(e) && knownLabel(e) === e.name && (role ? role === knownRole(s, party) : !e.role && (!e.template || e.template === 'commoner'));
     const who = described ? personLabel(s, content, party) : knownSeller(s, content, party);
+    if (kind === 'trade.accept' && offer === null && Array.isArray(rows) && rows.some(r=>r?.offer))
+        return basketDraft(s,content,party,rows,who);
     const live = offer && localOffers(s, party).find(o => o.id === offer);
     const quote = !live && kind === 'trade.accept' && typeof offer === 'string' && (offer.startsWith('offer.counter.') || offer.startsWith('offer.gear.'))
         ? counterOffers(s, content, party).find(o => o.id === offer) : null;
@@ -152,7 +187,14 @@ export function tradeDraft(s, content, {kind, party, offer = null, rows = []}) {
     selection.total_gold = picked.gold;
     selection.terms = details;
     const label = (o.bid ? 'I sell ' : 'I buy ') + describe(details) + (o.bid ? ' to ' : ' from ') + who + ' for ' + picked.gold + ' gold in total.';
-    if (!ordinaryOffer(s, o)) return {ok:true, selection, label};
+    if (o.bid && !Number.isSafeInteger(s.entities.pc.sheet.gold + picked.gold)) return fail('Gesamtpreis zu groß.');
+    if (!ordinaryOffer(s, content, o)) return {ok:true, selection, label};
+    if (!o.bid && details.some(d=>d.service)) {
+        const services = details.filter(d=>d.service);
+        if (services.some(d=>d.units !== 1) || new Set(services.map(d=>d.service)).size !== services.length
+            || paidAgainWhy(s,o,picked.picks) || claimAgainWhy(s,o,picked.picks))
+            return fail('Leistung doppelt oder schon bezahlt. Bitte einzeln prüfen.');
+    }
     if (!quote) return {ok:true, selection, label, routine:true};
     // A projected bid covers exactly the confirmed basket. Nothing else stays open.
     const lines = quote.bid ? picked.lines.map((l,i) => ({...l, price_gold:details[i].gold})) : quote.lines;

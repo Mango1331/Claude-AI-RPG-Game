@@ -56,6 +56,14 @@ function draw(info,done,lastTrade) {
     mountGuild(by('shop'),{book:'trade',memory:{lastTrade},state,content,chat,trade,notify,motion:'full',close(){},open(){}});
 }
 example.onchange=()=>draw();
-by('undo').onclick=()=>{if (!busy) {drafts[+example.value].pop();draw('Letzte Buchung im Testverlauf verworfen.');}};
+by('day').onclick=()=>{
+    if (busy) return;
+    const chat=drafts[+example.value], minute=foldChat(chat).state.clock.minute;
+    chat.push({is_system:true,mes:'Test · +24 h',extra:{avereth:{events:[{t:'time.advanced',d:{minutes:1440,why:'lab'}}]}}});
+    const moved=foldChat(chat).state.clock.minute===minute+1440;
+    if (!moved) chat.pop();
+    draw(moved?'Ein Spieltag ist vergangen. Ausverkaufte Standardware prüfen.':'Zeitsprung nicht möglich.');
+};
+by('undo').onclick=()=>{if (!busy) {drafts[+example.value].pop();draw('Letzten Schritt im Testverlauf verworfen.');}};
 by('restart').onclick=()=>{if (!busy) {drafts[+example.value]=structuredClone(shops[+example.value].chat);draw();}};
 draw();

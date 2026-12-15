@@ -1050,7 +1050,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
                 const trade = tradeDraft(before, content, actionInput.selection);
                 if (isC && actionInput.tradeRoutine === true && trade.routine && trade.label === actionInput.text) {
                     routine = actionInput.selection;
-                } else if (trade.issued || actionInput.tradeRoutine) {
+                } else if (trade.issued || trade.issues || actionInput.tradeRoutine) {
                     r=actionRefused(inputHash,'Bitte Waren und Preis am Tresen erneut bestätigen.');commit();
                     return {action:'not_executed',dirty:true,index:u,notice:r.action_error};
                 }

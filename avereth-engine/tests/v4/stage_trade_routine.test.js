@@ -3,10 +3,12 @@ import assert from 'node:assert/strict';
 import { foldChat, rec, inputRecordError } from '../../src/host.js';
 import { actionPrefix, validateActionSelection } from '../../src/action_input.js';
 import { tradeDraft, counterOffers, saleStock, localOffers } from '../../src/trade_input.js';
-import { prepareGenerationAsync, processReplyAny, runExtraction } from '../../src/v4/runtime.js';
+import { prepareGenerationAsync, processReplyAny, runExtraction, onSwipedV4, refreshRevisionDisplay } from '../../src/v4/runtime.js';
 import { previewCommand } from '../../src/v4/commands.js';
 import { fitting } from '../../src/ui/stage/counter-fit.js';
-import { shopChat, party } from './counter_fixture.js';
+import { gearOfferProfile, gearRetailPrice, itemProfile, valueOf } from '../../src/v4/items.js';
+import { heldAmmo } from '../../src/v4/trade.js';
+import { shopChat, exampleChat, party } from './counter_fixture.js';
 import { loadProductContent } from '../helpers.js';
 
 const content = await loadProductContent();
@@ -72,14 +74,14 @@ test('Counter · 120 fangs and part of a second stack in a single bid, no implic
     const {result,state,events}=await run(chat,order);
     assert.equal(result.action,'panels');
     assert.equal(bookings(events),1);
-    assert.equal(coin(state),655);
+    assert.equal(coin(state),915);
     assert.equal(state.objects['obj.test.fang'].holder.entity,party);
     assert.equal(state.objects['obj.test.pelt'].qty,3);
     assert.equal(state.objects['obj.test.claw'].qty,22);
     assert.equal(Object.values(state.objects).find(o=>o.material==='pelt' && o.holder.entity===party).qty,5);
     assert.equal(state.offers[order.selection.offer].status,'accepted');
     assert.equal(state.offers[order.selection.offer].lines.length,2);
-    assert.equal(offers(state)[0].price_gold,65);
+    assert.equal(offers(state)[0].price_gold,99);
     assert.equal(validateActionSelection(order.selection,state,content).ok,false);
 });
 test('Counter · the copy used by fittings and previews cannot spend coin, equip or roll dice',()=>{
@@ -106,7 +108,7 @@ test('Counter · no phantom stock or disclosures. No pledged, equipped or missin
     }
     for (const change of [s=>s.scene.present=[],s=>s.scene.concealed=[party],s=>s.entities[party].status='dead',
         s=>s.entities[party].at='remote',s=>s.pending_combat=['pending'],s=>s.scene.awareness[party]='unaware',s=>s.scene.threats=[party],
-        s=>s.party={members:{[party]:{mode:'active'}}},s=>s.facts['f.counter'].visibility='secret',s=>s.places[s.scene.at].name='Desert']) {
+        s=>s.party={members:{[party]:{mode:'active'}}},s=>s.facts['f.counter'].visibility='secret',s=>s.places[s.scene.at]={kind:'wilderness',name:'Desert'}]) {
         const s=fold(shopChat(content)); change(s); assert.deepEqual(offers(s),[]);
     }
     const s=fold(shopChat(content,'hide buyer'));
@@ -181,7 +183,7 @@ test('Counter · identical new intent respects the PULSE repeat guard. Post-book
     assert.equal(bookings(rec(m).events),1);
 });
 
-test('Counter · original seller buys back only witnessed loose stock at half the paid price',async()=>{
+test('Counter · ordinary buyback of loose stock at half the paid price',async()=>{
     for (const [role,paid] of [['staffmaker',140],['armorer',72],['blacksmith',140],['alchemist',24]]) {
         const chat=shopChat(content,role);
         const first=await run(chat,input(chat,[1]));
@@ -212,4 +214,190 @@ test('Counter · role and presence can recover unissued specialist stock without
     assert.deepEqual(s.offers,{});
     s.offers[original[0]]={...projected[0],status:'accepted'};
     assert.deepEqual(offers(s).map(o=>o.id),original.slice(1));
+});
+
+function multiple(chat, list=offers(fold(chat))) {
+    const rows = list.map(o=>({offer:o.id,id:o.lines[0].id,units:1}));
+    const d = tradeDraft(fold(chat),content,{kind:'trade.accept',party,rows});
+    assert.ok(d.routine,d.reason);
+    return {...input(chat,[1],list[0]),selection:{id:'select',...d.selection},text:d.label,label:d.label};
+}
+test('Counter II · all ranks share a basket. One turn, one pulse, all original receipts and no replay',async()=>{
+    const chat=exampleChat(content,'ranks');
+    const chosen=offers(fold(chat)).filter(o=>o.lines[0].profile.quality==='fine');
+    const a=multiple(chat,chosen);
+    assert.deepEqual(a.selection.terms.map(t=>t.gold),[140,350,420,702,1056,1482,1980]);
+    const {state,result,events}=await run(chat,a);
+    assert.equal(result.action,'panels');
+    assert.equal(coin(state),10000-a.selection.total_gold);
+    assert.equal(bookings(events),7);
+    for (const t of ['turn.begun','pulse.rolled']) assert.equal(events.filter(e=>e.t===t).length,1);
+    assert.deepEqual(Object.values(state.objects).filter(o=>o.source?.how==='bought').map(o=>o.profile.rank),content.rules.ranks.order);
+    chat.at(-1).is_system=true;
+    assert.equal(coin(fold(reload(chat))),coin(state));
+    assert.equal((await run(chat,a)).result.action,'not_executed');
+});
+test('Counter II · lists, scaled fallback, rank extension and a negotiated bargain at another shop',async()=>{
+    const c=structuredClone(content);
+    c.rules.ranks.order.push('SS');
+    const weapon=rank=>gearOfferProfile(c,{rank,quality:'fine',base:'sword'});
+    const p=weapon('SS');
+    assert.equal(p.rank,'SS');
+    assert.equal(gearOfferProfile(c,{what:'SS-Rank sword',base:'sword',quality:'fine'}).rank,'SS');
+    assert.equal(gearRetailPrice(c,p),valueOf(c,p));
+    assert.ok(p.value_gold>weapon('S').value_gold);
+    c.gear.instances.weapon_prices.SS={fine:3456};
+    assert.equal(gearRetailPrice(c,p),3456);
+    assert.equal(gearRetailPrice(c,weapon('unknown')),null);
+    const stone=rank=>itemProfile(c,{name:rank+'-Rank Skill Stone',teaches:{source:'stone',fn:'bolt'}});
+    assert.equal(stone('E').value_gold,800);
+    assert.ok(stone('S').value_gold>stone('D').value_gold);
+    const chat=exampleChat(content,'ranks');
+    rec(chat.at(-1)).events.find(e=>e.d?.offer?.id==='offer.test.S').d.offer.lines[0].price_gold=7;
+    const {state}=await run(chat,input(chat,[1],offers(fold(chat)).at(-1)));
+    assert.equal(coin(state),9993);
+    const bought=Object.values(state.objects).find(o=>o.source?.how==='bought');
+    bought.source.from='npc.other';
+    assert.equal(offers(state).find(o=>o.bid).price_gold,3);
+    bought.source.paid_each=0;
+    assert.ok(!offers(state).some(o=>o.bid));
+});
+test('Counter II · found items, enemy gear and public trader words work. Wrong occupation and ties block resale',async()=>{
+    const chat=exampleChat(content,'finds'),state=fold(chat);
+    const bid=offers(state).find(o=>o.bid);
+    assert.equal(bid.price_gold,218);
+    state.facts['f.counter'].o='herbalist';
+    assert.ok(!offers(state).some(o=>o.bid));
+    state.facts['f.counter'].o='shopkeeper';
+    state.places[state.scene.at].tags=['trade:smith'];
+    state.objects['obj.test.found'].marks=['bound'];
+    assert.equal(offers(state).find(o=>o.bid).price_gold,8);
+    const sold=await run(chat,input(chat,[1,1],bid));
+    assert.equal(coin(sold.state),1418);
+    assert.equal(sold.state.objects['obj.test.enemy'].holder.entity,party);
+});
+test('Counter II · 7 stacks of ranked loot, rounding at 1/2/5 gold and large lots',async()=>{
+    const chat=shopChat(content,'hide buyer');
+    for (const [i,rank] of content.rules.ranks.order.entries()) {
+        const object={id:'obj.loot.'+rank,name:rank+' Scale',qty:900,rank,kind:'resource',material:'scale',
+            source:{how:'loot'},holder:{entity:'pc'},value_gold:[1,2,5,9,13,17,21][i]};
+        rec(chat.at(-1)).events.push({t:'object.created',d:{object}});
+    }
+    const bid=offers(fold(chat))[0];
+    assert.deepEqual(bid.lines.slice(3).map(l=>l.price_gold/900),[1,2,4,7,10,13,16]);
+    const {state,events}=await run(chat,input(chat,bid.lines.map(l=>l.qty)));
+    assert.equal(bookings(events),1);
+    assert.equal(coin(state),380+bid.price_gold);
+    assert.ok(!offers(state).length);
+});
+test('Counter II · supply replenishes from a proven lot only after a full day. No restock on reopen', async()=>{
+    for (const key of ['road','alchemist']) {
+        const chat=exampleChat(content,key), first=offers(fold(chat))[0];
+        const {state}=await run(chat,input(chat,first.lines.map(l=>l.qty)));
+        assert.equal(offers(state).filter(o=>!o.bid).length,0);
+        const line=state.offers[first.id].lines[0];
+        if (key==='road') assert.equal(heldAmmo(state,content,'pc').standard_arrow,10);
+        chat.at(-1).is_system=true;
+        const jump={t:'time.advanced',d:{minutes:line.sold_minute+1439-state.clock.minute,why:'fixture'}};
+        rec(chat.at(-1)).events.push(jump);
+        assert.equal(offers(fold(chat)).filter(o=>!o.bid).length,0);
+        jump.d.minutes++;
+        const refill=offers(fold(chat)).filter(o=>!o.bid);
+        assert.deepEqual(refill.map(o=>o.lines[0].price_gold),first.lines.map(l=>l.price_gold));
+        assert.deepEqual(offers(fold(reload(chat))).filter(o=>!o.bid),refill);
+        const again=await run(chat,multiple(chat,refill));
+        assert.equal(bookings(again.events),3);
+        assert.equal(again.result.action,'panels');
+        assert.equal(offers(again.state).filter(o=>!o.bid).length,3);
+        assert.ok(offers(again.state).filter(o=>!o.bid).every(o=>o.lines[0].sold===1));
+    }
+});
+test('Counter II · city master, village, site tags and organic merchant. No level scaling',()=>{
+    const state=fold(shopChat(content,'master smith'));
+    const place=state.places[state.scene.at];
+    place.parent='town';
+    const town=state.places.town={id:'town',kind:'settlement',sub:'village'};
+    const ranks=()=>offers(state).map(o=>o.lines[0].profile.rank);
+    state.entities.pc.sheet.level=99;
+    assert.deepEqual(ranks(),['F','F','F']);
+    town.sub='city';
+    assert.deepEqual(ranks(),['F','F','F','E']);
+    state.entities.pc.sheet.level=1;
+    assert.deepEqual(ranks(),['F','F','F','E']);
+    place.tags=['trade-rank:D'];
+    assert.deepEqual(ranks(),['F','F','F','D']);
+    const buyer=fold(shopChat(content,'merchant dealing in monster parts'));
+    buyer.places[buyer.scene.at].name="Hunter's Exchange";
+    assert.equal(offers(buyer)[0].bid,true);
+});
+test('Counter II · services, treatment, qualified lesson and stone purchase have different effects',async()=>{
+    for (const key of ['stay','care','study']) {
+        const chat=exampleChat(content,key), before=fold(chat);
+        const {events,state,result}=await run(chat,key==='study'?multiple(chat):input(chat,key==='stay'?[1,1]:[1]));
+        assert.equal(result.action,'panels',key);
+        assert.deepEqual(state.entities.pc.sheet.skills,before.entities.pc.sheet.skills);
+        assert.equal(events.filter(e=>e.t==='service.granted').length,key==='stay'?2:1);
+        if (key==='stay') assert.equal(state.lodging.at,state.scene.at);
+        if (key==='care') {
+            assert.equal(state.entities.pc.sheet.hp,49);
+            assert.equal(events.filter(e=>e.t==='service.fulfilled').length,1);
+        }
+        if (key==='study') assert.equal(Object.values(state.objects).filter(o=>o.profile?.kind==='skill_source').length,1);
+    }
+    const s=fold(exampleChat(content,'study'));
+    delete s.entities[party].sheet;
+    assert.equal(offers(s).length,1);
+});
+test('Counter II · stale second price, injected terms, insufficient funds and open PULSE',async()=>{
+    const chat=shopChat(content,'armorer'),a=multiple(chat);
+    const s=fold(chat);
+    s.entities.pc.sheet.gold=150;
+    assert.equal(validateActionSelection(a.selection,s,content).ok,false);
+    const tampered=reload(a);
+    tampered.selection.basket[1].total_gold=1;
+    assert.equal(bookings((await run(reload(chat),tampered)).events),0);
+    const changed=reload(chat);
+    rec(changed.at(-1)).events.find(e=>e.d?.offer?.id===a.selection.basket[1].offer).d.offer.lines[0].price_gold++;
+    assert.equal(validateActionSelection(a.selection,fold(changed),content).ok,false);
+    const open=await run(chat,a,true);
+    assert.equal(open.result.action,'context');
+    assert.equal(bookings(open.events),3);
+    assert.equal(coin(open.state),116);
+});
+
+test('Counter II · two real bids sell together. Expiry of the second rolls back even the first receipt',async()=>{
+    for (const overlap of [false,true]) {
+        const chat=shopChat(content,'hide buyer');
+        const line=(id,what,qty,price_gold)=>({id,object:'obj.test.'+id,what,qty,price_gold,kind:'goods'});
+        const fang=line('fang','Wolf Fang',120,360);
+        for (const [index,lines] of [[fang],[line('pelt','Wolf Pelt',2,28),...(overlap?[fang]:[])]].entries()) {
+            const offer={id:'offer.bid.'+index,status:'open',seller:party,at:fold(chat).scene.at,bid:true,
+                price_gold:lines.reduce((n,l)=>n+l.price_gold,0),lines};
+            rec(chat.at(-1)).events.push({t:'offer.created',d:{offer}});
+        }
+        const {state,events}=await run(chat,multiple(chat));
+        assert.equal(bookings(events),overlap?0:2);
+        assert.equal(coin(state),overlap?380:397);
+        if (overlap) assert.ok(!events.some(e=>['coin.changed','object.moved','offer.closed'].includes(e.t)));
+    }
+});
+test('Counter II · re-generation and prior reply swipe restore exactly one combined booking', async()=>{
+    const chat=shopChat(content,'armorer'), i=chat.length-1, m=chat[i];
+    m.swipes=[m.mes]; m.swipe_id=0; m.swipe_info=[{extra:reload(m.extra)}];
+    refreshRevisionDisplay(chat);
+    await run(chat,multiple(chat));
+    const baseline=JSON.stringify(rec(chat.at(-1)).events);
+    await prepareGenerationAsync(chat,content,{type:'regenerate',llm:noModel});
+    assert.equal(JSON.stringify(rec(chat.at(-1)).events),baseline);
+    assert.equal(coin(fold(chat)),116);
+    const original={mes:m.mes,extra:reload(m.extra)};
+    m.swipes.push('Another reply.');m.swipe_info.push({extra:reload(m.extra)});
+    m.swipe_id=1; m.mes=m.swipes[1];
+    onSwipedV4(chat,i);
+    assert.ok(chat.at(-1).avereth_inactive);
+    const loaded=reload(chat);
+    Object.assign(loaded[i],original,{swipe_id:0});
+    onSwipedV4(loaded,i);
+    assert.equal(coin(fold(loaded)),116);
+    assert.equal(bookings(rec(loaded.at(-1)).events),3);
 });

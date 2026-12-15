@@ -29,7 +29,7 @@ export function closeup(b,t,from,targets,shift) {
     const {fx}=b.recipe;
     const bare=from.type==='skeleton' && !from.f.weapon && fx==='strike';
     if(!bare && !['slash','quick','cut','razor','guarded','heavy','charge','thrust','lunge'].includes(fx))return null;
-    const gap=bare?.48:from.f.weapon==='spear'?1.04:fx==='lunge'?.89:from.f.weapon==='knife'?.67:.83;
+    const gap=bare?.58:from.f.weapon==='spear'?1.04:fx==='lunge'?.89:from.f.weapon==='knife'?.67:.83;
     const target=targets[0],x=shift(from),y=shift(target);
     const u=Math.max(0,Math.min(1,t<b.contact ? t/b.contact : 1-(t-b.contact)/Math.min(795,b.duration-b.contact)));
     const amount=u*u*(3-2*u);
@@ -38,10 +38,12 @@ export function closeup(b,t,from,targets,shift) {
     // close symmetrically. A small remainder belongs to the actual reach.
     const reach=Math.sign(delta)*Math.min(Math.abs(delta),from.height*(bare?.26:fx==='lunge'?.38:.22)*amount);
     const focus=(delta-reach)/2;
+    const available=Math.max(0,Math.abs(y-x)-(from.labelWidth || 0)-6)/2;
+    const titles=Math.sign(focus)*Math.min(Math.abs(focus),available);
     return a=>{
-        if(a===from)return {dx:focus+reach,track:focus,dy:amount*a.height*(bare?.038:0),opacity:1};
-        if(a===target)return {dx:-focus,track:-focus,dy:0,opacity:1};
-        if((shift(a)-x)*(shift(a)-y)<0)return {dx:0,dy:-a.height*.15*amount,opacity:1-.73*amount};
+        if(a===from)return {dx:focus+reach,track:focus,titles,dy:amount*a.height*(bare?.038:0),opacity:1};
+        if(a===target)return {dx:-focus,track:-focus,titles:-titles,dy:0,opacity:1};
+        if((shift(a)-x)*(shift(a)-y)<0)return {dx:0,dy:-a.height*.15*amount,opacity:1-.73*amount,caption:Math.max(0,1-4*amount)};
         return null;
     };
 }

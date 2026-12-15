@@ -4,6 +4,7 @@ import { fist, spell } from './rig-cues.js';
 import { rogue } from './rig-rogue.js';
 import { gestureVariants } from './rig-martial.js';
 import { warrior } from './rig-warrior.js';
+import { braceSpear } from './rig-carry.js';
 import { bowDraw } from './rig-bow.js';
 import { evade, boneSwipe, boneRecoil } from './rig-evade.js';
 import { wolf, other } from './rig-animals.js';
@@ -66,6 +67,7 @@ function twoLegs(type,action,weapon,recipe) {
         }
         if(['shaman','chief','ogre','brute'].includes(type))p.jaw+=10*drive;
         if(weapon==='staff'||weapon==='focus')p.crystal=7*drive;
+        if(action==='thrust'&&weapon==='spear'&&variant==='straight')braceSpear(p);
     }
     return [start,...moves,{...start,at:1}];
 }

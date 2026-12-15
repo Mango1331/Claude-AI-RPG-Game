@@ -24,9 +24,10 @@ test('Close skeleton contact has no waypoint. Only the intervening figure recede
         const project=a=>a.screen*dir;
         const frame=t=>closeup(b,t,from,[to],project);
         const meet=frame(840);
-        assert.ok(Math.abs((project(from)+meet(from).dx)-(project(to)+meet(to).dx))<70);
+        assert.ok(Math.abs((project(from)+meet(from).dx)-(project(to)+meet(to).dx))<84);
         assert.equal(meet(outside),null);
         assert.ok(meet(middle).opacity<.4);
+        assert.equal(meet(middle).caption,0);
         for(const at of [0,2190]){
             assert.equal(Math.abs(frame(at)(from).dx),0);
             assert.equal(frame(at)(middle).opacity,1);

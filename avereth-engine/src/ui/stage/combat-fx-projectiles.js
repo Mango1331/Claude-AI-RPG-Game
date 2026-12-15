@@ -99,23 +99,30 @@ function braid(c, { colors, time, length, radius, small, wake }) {
 function lightning(c, { colors, time, length, height, wake }) {
     const [shade,light,edge] = colors;
     const seed = Math.floor(time*11);
-    c.beginPath();
-    for (let k=0; k<=21; ++k) {
-        const p = k/21;
-        const x = -length*p;
-        const y = height*(noise(k*5 + seed)-.5)*Math.sin(p*Math.PI)*1.42;
-        c.lineTo(...wake(x,y));
-        if (k%5 === 3) {
-            const sign = k%2 ? 1 : -1;
-            c.lineTo(...wake(x-length*.05, y+sign*height*.46));
-            c.lineTo(...wake(x-length*.12, y+sign*height*.39));
-            c.lineTo(...wake(x-length*.16, y+sign*height*1.08));
-            c.moveTo(...wake(x,y));
-        }
+    function node(k) {
+        const p = k/24;
+        return [-length*p, height*(noise(k*5 + seed)-.5)*Math.sin(p*Math.PI)*1.44];
     }
-    paint(c, shade, height*.49, .31);
-    paint(c, light, height*.19, .74);
-    paint(c, edge, 2.13);
+    c.beginPath();
+    for (let k=0; k<=24; ++k) c.lineTo(...wake(...node(k)));
+    paint(c, shade, height*.43, .18);
+    paint(c, light, height*.13, .85);
+    paint(c, edge, 2.26);
+    for (let k=3; k<24; k+=5) {
+        const [x,y] = node(k);
+        const sign = k%2 ? 1 : -1;
+        const reach = height*sign*(.61+noise(seed+3*k)*.83);
+        c.beginPath();
+        c.moveTo(...wake(x,y));
+        c.lineTo(...wake(x-length*.05, y+reach*.56));
+        c.lineTo(...wake(x-length*.091, y+reach*.39));
+        c.lineTo(...wake(x-length*.103, y+reach*.75));
+        c.lineTo(...wake(x-length*.174, y+reach));
+        paint(c, light, height*.081,.61);
+        paint(c, edge, 1.24);
+        glow(c,...wake(x,y),height*.71,light,.68);
+        gem(c,...wake(x,y),height*.15,height*.048,'#fff');
+    }
 }
 
 // Expanding coils and the glint remaining on the lee side of each one.
@@ -135,24 +142,25 @@ function smoke(c, { colors, time, length, height, wake }) {
 
 function frost(c, { colors, time, length, height, wake }) {
     const [shade,light,edge] = colors;
-    const g = c.createLinearGradient(-length,0,0,0);
-    g.addColorStop(0,shade+'00');
-    g.addColorStop(.85,light+'c2');
-    g.addColorStop(1,edge);
-    for (let i=0; i<17; ++i) {
-        const p = (i/17 + time*1.32)%1;
-        const x = -length*p;
-        const y = (noise(i)-.5)*height*2.52;
-        polygon(c,[...wake(x,y*.63), ...wake(x-.14*length,y*1.09),
-            ...wake(x-.22*length,y*1.15), ...wake(x-.07*length,y*.51)]);
-        paint(c,g,0,.81*(1-p));
-        paint(c,edge,1,.76*(1-p));
+    for (let i=0; i<19; ++i) {
+        const p = (i/19 + time*1.27)%1;
+        const x = -length*(.1+.77*p);
+        const y = (i%2 ? 1 : -1)*height*(.45+noise(i)*1.15)*(.53+.81*p);
+        const life = Math.sin(p*Math.PI);
+        const a = wake(x,y*.74), b = wake(x-length*.106,y*1.18);
+        const d = wake(x-length*.21,y*1.32), e = wake(x-length*.075,y*.887);
+        polygon(c,[...a,...b,...d,...e]);
+        paint(c,shade,0,.79*life);
+        paint(c,edge,1.3,life);
+        polygon(c,[...a,...b,...d]);
+        paint(c,light,0,.82*life);
+        if (i%3 === 0) star(c,...b,height*.23*life,edge,.57);
     }
 }
 
-function shard(c, { colors, length, height }) {
+function shard(c, { colors, length, height, time }) {
     const [shade,light,edge] = colors;
-    const w = Math.min(length*.81,height*3.73), h = height*.77;
+    const w = Math.min(length*.81,height*3.29), h = height*.76;
     glow(c,-w*.46,0,w*.96,light,.53,.73);
     for (const sign of [-1,1]) {
         polygon(c,[0,0,-.7*w,sign*h,-w,0]);
@@ -161,6 +169,9 @@ function shard(c, { colors, length, height }) {
         polygon(c,[0,0,-.52*w,sign*h*.31,-.7*w,sign*h]);
         paint(c,edge,0,.78);
     }
+    const p = -w*(.46+.18*Math.cos(8*time));
+    polygon(c,[p,0,p-w*.053,-h*.64,p-w*.014,-h*.66,p+w*.094,0]);
+    paint(c,'#f9ffff',0,.82);
     gem(c,-w*.39,0,w*.39,h*.16,'#ffffff');
     polygon(c,[-.65*w,0,-.7*w,-h,-w,0,-.7*w,h]);
     paint(c,edge,1.24);

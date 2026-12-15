@@ -1,4 +1,4 @@
-import { reach } from './rig-arms.js';
+import { reach, supportSpan } from './rig-arms.js';
 import { pole, stride } from './rig-form.js';
 
 // Walking is a pendulum, not a series of independent attempts to catch a
@@ -19,7 +19,7 @@ function longGrip(p,weapon,low,quiet,fast,drive,lag,bob) {
     const tilt=(staff?(low?68:quiet?53:38):(low?99:quiet?81:68))+5*lag;
     const x=(quiet?117:fast?111:107)+5*drive+(low?-5:staff?4:0);
     const y=p.y+(low?2:quiet?-7:-9)-4*drive-2*bob;
-    const spacing=staff?26:34;
+    const spacing=supportSpan(weapon);
     reach(p,false,x,y,tilt);
     reach(p,true,x+spacing*Math.sin(tilt*rad),y-spacing*Math.cos(tilt*rad),tilt);
     p.farHand=118+8*lag;
@@ -67,4 +67,20 @@ export function settle(p,start,weight) {
         p[k]=p[k].map((v,i)=>blend(v,start[k][i]));
     for(const k of ['brace','arm','elbow','hand','farArm','farElbow','farHand','chest','body','cape','skirt','head','plume','scarf'])
         p[k]=blend(p[k],start[k]);
+}
+
+// During the straight spear gesture the spare arm follows the same drawn
+// shaft as in the run. Solve before the chest's perspective scale, which
+// belongs to both arms. Leave the extension and the contact pose untouched.
+export function braceSpear(p) {
+    if(p.at>.4&&p.at<.75)return;
+    const a=rad*p.chest,b=a+rad*p.arm,c=b+rad*p.elbow;
+    const tilt=c+rad*p.hand;
+    const [dx,dy]=p.shoulder;
+    const x=p.x+(dx-14)*Math.cos(a)-(dy-42)*Math.sin(a)-28*(Math.sin(b)+Math.sin(c));
+    const y=p.y+(dx-14)*Math.sin(a)+(dy-42)*Math.cos(a)+28*(Math.cos(b)+Math.cos(c));
+    const gap=supportSpan('spear')*p.weaponScale;
+    reach(p,true,x+gap*Math.sin(tilt),y-gap*Math.cos(tilt),0);
+    p.farHand=116;
+    p.brace=1;
 }

@@ -99,6 +99,7 @@ export function createScene(host,api,result,score,variant) {
         const maxHeight=Math.max(50,Math.min(height*.545,(height*.84-82)/1.15,432));
         const normal=Math.min(maxHeight,Math.max(65,actors.length===2?width*.32:space*1.52));
         for(const a of actors) {
+            a.labelWidth=labelWidth;
             a.height=Math.min(maxHeight,normal*(['warden','queen','chief','lord','shaman'].includes(a.type)?1.17:a.type==='wolf'?.95:1));
             a.node.style.setProperty('--ac-unit',a.height+'px');
             a.hud.style.setProperty('--ac-unit',a.height+'px');
@@ -247,10 +248,12 @@ export function createScene(host,api,result,score,variant) {
             a.point={id:a.f.id,x:x+offset,y:feet-a.height*scale*.50+(focus?.dy || 0),feet,height:a.height,facing:a.facing};
             if(a.type==='mage' && !a.jointed)a.point.crystal={x:x+a.facing*a.height*.224,y:feet-a.height*.84};
             const track=focus?.track || 0;
-            a.node.style.transform=a.hud.style.transform=`translate3d(${x+track}px,${feet}px,0)`;
+            a.hud.style.transform=`translate3d(${x+(focus?.titles || 0)}px,${feet}px,0)`;
+            a.node.style.transform=`translate3d(${x+track}px,${feet}px,0)`;
             a.body.style.transform=`translate(${offset-track}px,${reduced?0:-bob+(focus?.dy || 0)}px)`;
             a.node.style.zIndex=String(a===from?5:hit?4:a.defeated?1:2);
-            a.hud.style.opacity=String(focus?.opacity ?? 1);
+            a.hud.style.opacity=String(focus?.caption ?? 1);
+            a.floor.style.visibility=focus?.caption===0?"hidden":"visible";
             if(!a.jointed && !reduced && a.defeated) {
                 a.body.style.transform+=` rotate(${-a.facing*81*ease(fallProgress)}deg)`;
             }

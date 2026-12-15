@@ -130,3 +130,18 @@ test('Body IV | wolf glides through paw contacts without locking a joint, with a
         assert.equal(loop.some(p=>p.stretch[0]!==1),variant==='bound');
     }
 });
+
+test('Body IV | the straight spear gesture releases its support hand before contact',()=>{
+    for(const role of ['mage','scout']) {
+        const sample=record(role,'spear','thrust',{peak:.5});
+        for(const t of [.17,.32,.4,.79]){
+            const near=project(sample,t,false,false),far=project(sample,t,true,false);
+            const spacing=34*sample(t,'weaponScale')[0];
+            const dx=near.hand[0]+spacing*Math.sin(near.angle)-far.hand[0];
+            const dy=near.hand[1]-spacing*Math.cos(near.angle)-far.hand[1];
+            assert.ok(Math.hypot(dx,dy)<.1,t+' support hand '+Math.hypot(dx,dy));
+            assert.equal(sample(t,'brace')[0],1);
+        }
+        assert.equal(sample(.5,'brace')[0],0);
+    }
+});

@@ -154,7 +154,16 @@ await runPlaytest(async ({page, idle, seed, status, check, calls, details, out})
                         await wait(480);
                         marks.target=Date.now();
                         await click('[data-avs-figure="'+source.target+'"]');
-                    } else await wait(650);
+                    } else {
+                        await wait(650);
+                        // Marking an opponent in the scene opens the formation.
+                        // A target-band attack still needs its explicit anchor.
+                        if(source.aim==='target' && !await page.isVisible('#avereth-action-mode')) {
+                            marks.anchor=Date.now();
+                            await click('[data-avs-figure="'+source.target+'"]');
+                            await wait(650);
+                        }
+                    }
                 }
                 if(!trade)await page.selectOption('#avereth-action-mode','hud_roleplay');
                 await wait(650);

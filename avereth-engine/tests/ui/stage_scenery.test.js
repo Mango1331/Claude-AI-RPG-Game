@@ -123,16 +123,17 @@ test('Stage III | browser caps detail to native size, honours personal images an
         return r.fulfill({path:fileURLToPath(new URL(path.slice(1),root))});
     });
     await page.goto('http://avereth.test/');
-    await page.evaluate(async ([guild,vault])=>{
+    await page.evaluate(async ([guild,vault,hall])=>{
         const {loadContentPack} = await import('/src/content.js');
         const {setScenery} = await import('/src/ui/stage/scenery.js');
         const {applySceneBackground} = await import('/src/ui/view/background_layer.js');
         const content = await loadContentPack(file=>fetch('/content/'+file).then(r=>r.json()));
         const el = document.getElementById('avs-land');
         window.draw = (source,missing=false) => setScenery(el,missing ? vault : guild,content,source);
+        window.hall = () => setScenery(el,hall,content,'pack');
         window.clearStage = () => setScenery(el,null);
         await applySceneBackground({state:guild,content,enabled:true});
-    },[scene('s02_gildenbrett'),scene('s06_dungeon')]);
+    },[scene('s02_gildenbrett'),scene('s06_dungeon'),scene('s07_kampf')]);
     const measure = async (mode,width,height)=>{
         await page.evaluate(({mode,width,height})=>{
             Object.assign(document.getElementById('avs-field').style,{width:width+'px',height:height+'px'});
@@ -149,6 +150,19 @@ test('Stage III | browser caps detail to native size, honours personal images an
     assert.deepEqual(await measure('local',900,600),['local',300,100]);
     assert.deepEqual(await measure('fit',210,400),['local',210,70]);
     assert.deepEqual(await measure('local',210,400),['local',210,93]);
+    assert.equal(await page.locator('.avs-motes').count(),0);
+    await page.evaluate(()=>window.hall());
+    await page.waitForSelector('.avs-motes',{state:'attached'});
+    const motes = motion=>page.evaluate(motion=>{
+        document.getElementById('avs-stage').dataset.motion=motion;
+        const el=document.querySelector('.avs-motes');
+        return [getComputedStyle(el).display,el.getAnimations({subtree:true}).length];
+    },motion);
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    assert.deepEqual(await motes('full'),['block',2]);
+    for (const setting of ['reduced','off']) assert.deepEqual(await motes(setting),['none',0]);
+    await page.emulateMedia({reducedMotion:'reduce'});
+    assert.deepEqual(await motes('full'),['none',0]);
     await page.evaluate(()=>window.draw('local',true));
     await page.waitForSelector('#avs-land[data-scene="legacy"] .avs-backdrop-tile');
     await page.evaluate(()=>{window.draw('pack');window.clearStage();});

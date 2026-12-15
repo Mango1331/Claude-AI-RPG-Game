@@ -53,6 +53,12 @@ test('Look | preview, focus, defaults and class drafts stay local until the exis
         assert.equal(await page.locator(key).getAttribute('aria-pressed'),'true');
         assert.equal(await page.locator(key).evaluate(b=>b===document.activeElement),true);
     }
+    assert.equal(await page.locator('[data-look="hair"] svg').count(),7);
+    for(const style of ['bun','waves','braid']){
+        await click('[data-look="hair"][data-value="'+style+'"]');
+        assert.equal(await page.locator('[data-label="hair"]').textContent(),
+            await page.locator('[data-look="hair"][aria-pressed="true"]').getAttribute('title'));
+    }
     const dressed=await pc.innerHTML();
     for(const [id,role] of [[1,'rogue'],[2,'mage']]){
         await click('[data-start="'+id+'"]');

@@ -117,6 +117,12 @@ export function setScenery(el,state,content,source='pack') {
             plate.style.setProperty('--ar',String(pic.naturalWidth/pic.naturalHeight));
             plate.style.setProperty('--crop',source === 'fit' && url ? '1' : '1.33');
             plate.style.setProperty('--plate','url('+JSON.stringify(pic.src)+')');
+            if (!url && ['forest-night','road-night','crystal-hall','sanctum','smith','market-evening'].includes(key)) {
+                const air = el.ownerDocument.createElement('span');
+                air.className = 'avs-motes';
+                air.setAttribute('aria-hidden','true');
+                plate.append(air);
+            }
         };
         pic.onerror = () => {
             if (plate.parentNode !== el) return;

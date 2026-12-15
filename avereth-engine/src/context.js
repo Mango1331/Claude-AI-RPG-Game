@@ -38,7 +38,7 @@ import { contextLines as livingLines, thresholdSlot, encounterRoster, guardianAc
 import { settlementOf, realmOf, hallOf, listedToday, lineage, placeName, approachingHere, boardKey, today } from './v4/domain.js';
 import { habitatOf, populationsOf } from './v4/population.js';
 import { estimateTokens, formatClock, itemLabel, joinList, normText, tokenize } from './util.js';
-import { objectiveText, proofText as guildProofText, defeatTally, tallyText, readyText, proofMemory, contractShortLine, contractSceneLines, CONTRACT_V2_RULES, questNotes, huntTermsText } from './v4/guild.js';
+import { deskStaff, objectiveText, proofText as guildProofText, defeatTally, tallyText, readyText, proofMemory, contractShortLine, contractSceneLines, CONTRACT_V2_RULES, questNotes, huntTermsText } from './v4/guild.js';
 import { isV2 } from './v4/contract_terms.js';
 import { envelopeBlock } from './v4/envelope.js';
 import { sceneHandle } from './v4/scene_handles.js';
@@ -47,6 +47,7 @@ import { settlementLife, gearTradeTurn, characterOccasion, characterLine, arriva
 import { profileOf, sourceText, gearText, gearMarketText } from './v4/items.js';
 import { DEFAULT_FLEX_BUDGET, LEGACY_ORDER, REGISTER, PROVIDER, packPlan, situationProfile } from './context_sources.js';
 
+const COMPACT_ROW_LIMIT = 170;
 export const DEFAULT_BUDGET = 1400;
 export const DEFAULT_RULES_BUDGET = 800;
 export const DEFAULT_RECENT_TURNS = 4; // turns still visible in the chat history are not retrieved again
@@ -316,7 +317,17 @@ function npcCard(state, content, id, focusWords, { absent = false, compact = fal
         const creatureFate = (r) => v4 && state.entities[r.s]?.kind === 'creature' && normPredicate(r.p) === 'status';
         const rows = personal.filter((r) => !IDENTITY_FACTS.has(r.about) && r.visibility !== 'secret' && (!creatureFate(r) || asked(r))
             && (subjects.includes(r.s) || subjects.includes(r.o) || asked(r)));
-        const known = rows.filter((r) => r.stance === 'knows').slice(absent ? -3 : -5).map((r) => `${propText(state, r, content)}${r.outdated ? ' (OUTDATED: the world changed since)' : ''} [${r.source}]`);
+        const facts = rows.filter((r) => r.stance === 'knows').slice(absent ? -3 : -5);
+        const known = facts.map((r) => `${propText(state, r, content)}${r.outdated ? ' (OUTDATED: the world changed since)' : ''} [${r.source}]`);
+        // User33: an old turn-in already in shared history can crowd the active acceptance out of the desk card.
+        // Reorder only a clipped row, never infer a witness from the Guild ledger.
+        if (compact && !absent && history?.contracts.some(c => c.sawTurnIn) && `  knows: ${known.join('; ')}`.length > COMPACT_ROW_LIMIT
+            && hallOf(state, state.scene.at) && deskStaff(state).includes(id)) {
+            const active = facts.findLastIndex(r => r.is_fact && !r.outdated && r.source === 'witnessed' && r.p === 'accepted_contract'
+                && Object.values(state.quests).some(q => q.kind === 'guild_contract' && q.status === 'active' && r.about === 'f.pc.accepted.' + q.id));
+            if (active > 0 && `  knows: ${known.slice(0, active + 1).join('; ')}`.length >= COMPACT_ROW_LIMIT)
+                known.unshift(...known.splice(active, 1));
+        }
         const believed = rows.filter(r => r.stance !== 'knows' && !(r.true === false &&
             witnessed.some(f => f.s === r.s && f.p === r.p && f.turn > r.turn))).slice(-3).map((r) => `${propText(state, r, content)} [${r.stance}${r.true === false ? ' — actually FALSE' : ''}]`);
         if (known.length) lines.push(`  knows: ${known.join('; ')}`);
@@ -1695,7 +1706,7 @@ export function arrivalPeople(state, outcome, input = '') {
 /** .200 (B1): only a compact head selects whole E3 fields; detail cards keep their complete, original order. */
 function compactNpcHead(identity, fields, tail, focusWords, arriving) {
     const suffix = arriving ? '; NOT YET SHOWN' : '';
-    const limit = 170 - suffix.length;
+    const limit = COMPACT_ROW_LIMIT - suffix.length;
     const cap = text => text.length > limit ? text.slice(0, limit - 1) + '…' : text;
     const formatted = fields.map(({ key, value }) => ({ value, text: `; ${key}: ${value}` }));
     const all = identity + formatted.map(f => f.text).join('');
@@ -1723,7 +1734,7 @@ function compactNpcCard(state, content, id, focusWords, { arriving = false, plan
     // the detail card keeps it); the two other fields are the first of last meaningful → knows → also remembers
     let toward = find('toward Alaric:');
     const agreed = toward && state.entities[id]?.kind === 'npc' ? agreementText(agreementsWith(state, id)) : null;
-    const room = toward ? 170 - toward.length - '; between you: '.length : 0;
+    const room = toward ? COMPACT_ROW_LIMIT - toward.length - '; between you: '.length : 0;
     if (agreed && room >= 40) toward = `${toward}; between you: ${cap(agreed, room)}`;
     // .278 C-0 (Fachplan C §4.5, §5.1): at most five lines: the head, toward Alaric, then three of what they lived through
     // together (its own longer cap), the latest personal moment, what the person knows, what else this turn's words recall
@@ -1733,7 +1744,7 @@ function compactNpcCard(state, content, id, focusWords, { arriving = false, plan
     // .281 Etappe 11 (C-3, §4.8, §4.5 field 7): their own concern (never a secret one) only where room is left
     const concern = state.entities[id]?.kind === 'npc' ? ownConcern(state, id) : null;
     const recall = [said, ...['regard:', 'shared with Alaric:', 'last personal:', 'last meaningful:', 'knows:', 'also remembers:'].map(find), concern ? `  own concern: ${concern.o}` : null].filter(Boolean).slice(0, 3);
-    return [head, ...[toward, ...recall].filter(Boolean).map((r) => cap(r, r.trimStart().startsWith('shared with Alaric:') ? 214 : 170))].join('\n');
+    return [head, ...[toward, ...recall].filter(Boolean).map((r) => cap(r, r.trimStart().startsWith('shared with Alaric:') ? 214 : COMPACT_ROW_LIMIT))].join('\n');
 }
 
 /**

@@ -325,3 +325,23 @@
     .avs-atlas .at-title { font-size:21px; margin-bottom:4px; }
     .avs-atlas .at-legend { padding:3px 7px; }
 }
+
+/* The stage button hover must never paint the rectangular hit area. */
+.avs-atlas .at-map button.at-pin { background:transparent; border:0; box-shadow:none; }
+.avs-sneak {
+    display:inline-flex; align-items:center; gap:7px; color:var(--avs-gold,#ecd095); cursor:pointer;
+    padding:6px 10px; background:#0b1c21f2; border:1px solid #987a4a; border-radius:4px;
+}
+.avs-sneak:has(:checked) { color:#b8ffe0; border-color:#8edfc1; background:#13362ff2; }
+.avs-sneak input[type=checkbox] { margin:0; width:17px; height:17px; accent-color:#87d8b8; cursor:pointer; }
+.avs-doors button[data-route] { max-width:min(195px,100%); }
+.avs-atlas .at-tabs { padding-inline:4px; font-size:clamp(12px,1.1cqw,14px); }
+.avs-atlas .at-tabs button { padding-inline:2px; }
+.avs-atlas .at-tree, .avs-atlas .at-tree ul { margin:0; padding:0; list-style:none; }
+.avs-atlas .at-tree ul { grid-column:1/-1; margin-left:12px; border-left:1px solid var(--hair); }
+.avs-atlas .at-branch { display:grid; grid-template-columns:26px minmax(0,1fr); align-items:start; }
+.avs-atlas .at-fold { align-self:start; color:var(--gold); padding:7px 3px; }
+.avs-atlas .at-leaf { grid-column:2; text-align:left; font:16px/1.26 var(--type); padding:7px 4px; }
+.avs-atlas .at-leaf[aria-current] { color:#8ddfc9; }
+.avs-atlas .at-leaf[aria-current]::before { content:'◆ '; }
+.avs-atlas .at-leaf .at-star { color:var(--gold); }

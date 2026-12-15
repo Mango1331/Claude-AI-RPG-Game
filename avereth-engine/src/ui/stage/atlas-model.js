@@ -36,7 +36,7 @@ export function placeCaption(raw) {
 }
 
 export function atlasModel(s, content) {
-    const { blocked, options } = travelOptions(s, content);
+    const { blocked, options, groups, party } = travelOptions(s, content);
     const known = Object.values(s.places || {}).filter(p => knownPlace(s, p.id));
     const places = Object.fromEntries(known.map(p => [p.id, p]));
     const view = { places, scene: {}, entities: {}, booked: s.lodging?.at };
@@ -92,7 +92,7 @@ export function atlasModel(s, content) {
     }
     const here = entries.has(s.scene.at) ? s.scene.at : null;
     const goal = entries.has(s.scene.approaching) ? s.scene.approaching : null;
-    return { entries, roots, dungeon, charts, blocked, ongoing, recent, here, goal };
+    return { entries, roots, dungeon, charts, blocked, groups, party, ongoing, recent, here, goal };
 }
 
 // Fast links are bookmarks, never assertions of accessibility. The nearest

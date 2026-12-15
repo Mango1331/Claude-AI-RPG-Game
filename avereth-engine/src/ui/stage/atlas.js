@@ -1,6 +1,8 @@
 import { atlasLayout, atlasPage, markerArt, mapGenre, realms } from './atlas-layout.js';
 import { preference, remember } from './preferences.js';
 import { atlasModel, ancestry, atlasShortcuts } from './atlas-model.js';
+import { OUT_SHOWN } from '../../v4/travel_options.js';
+import { sneakControl } from './ways.js';
 import { landscape } from './figures.js';
 import { cut, plate } from './atlas-art.js';
 
@@ -103,6 +105,11 @@ export function mountAtlas(container, api) {
     let style = preference('atlas.style','paint',Object.keys(editions));
     const memory = api.memory || {};
     const trail = [], pins = new Map(), cache = new Map();
+    const draft = api.composer?.selected()?.selection;
+    const quiet = sneakControl(api.placeId?.quiet ?? document.querySelector('.avs-doors .avs-sneak input')?.checked
+        ?? draft?.stealth, api.blocked || model.blocked);
+    // Keep an unsent preference only for a refresh of this exact view.
+    if (memory.atlas && memory.atlas.revision === api.revision) quiet.input.checked = !!memory.atlas.quiet;
     const path = id => ancestry(model,id);
     const get = id => entries.get(id);
     const title = id => get(id)?.name || 'Welt';
@@ -334,13 +341,20 @@ export function mountAtlas(container, api) {
         if (detail) n.append(mark('at-meta',detail));
         return n;
     }
-    function trip(o) {
+    function trip(o, into = pane) {
         const action = button('at-travel', '➳  ' + o.label, e => {
-            if (e.detail <= 1) api.go(o.key);
+            if (e.detail <= 1) api.go(o.key,quiet.input.checked);
         });
         action.disabled = !!(api.blocked || o.disabled || model.blocked);
-        pane.append(action);
-        if (o.disabled || o.sub) pane.append(block('at-meta',o.disabled || o.sub));
+        into.append(action);
+        const info = [o.sub,...(o.tags || [])].filter(Boolean).join(' · ');
+        if (info) into.append(block('at-meta',info));
+        if (o.disabled) into.append(block('at-alert',o.disabled));
+        if (o.detail) {
+            const more = element('details','at-route');
+            more.append(element('summary','','Details'),block('at-meta',o.detail));
+            into.append(more);
+        }
     }
     function quest(q) {
         pane.append(button('at-link',`✦ ${q.label} · ${q.title} ›`,() => api.open('quests',q.id)));
@@ -375,13 +389,13 @@ export function mountAtlas(container, api) {
         if (canOpen(p)) pane.append(button('at-open', model.charts.has(p.id) ? 'Dungeonkarte öffnen ›' : 'Unterorte öffnen ›', () => enter(p.id)));
         if (p.room?.danger) pane.append(block('at-alert',`Zurückgelassene Gegner · ${p.room.danger}`));
         for (const q of p.quests) quest(q);
-        if (p.here && shortcuts.guild && !inVault() && shortcuts.guild!==p.id && get(shortcuts.guild).travel.length)
+        if (p.here && shortcuts.guild && shortcuts.guild!==p.id && (inVault() || get(shortcuts.guild).travel.length))
             pane.append(button('at-open','Gildenhalle zeigen ›',()=>locate(shortcuts.guild)));
-        if (p.here) model.ongoing.forEach(trip);
-        p.travel.forEach(trip);
-        if (p.here && inVault()) dungeon.stubs.forEach(trip);
+        const choices = [...(p.here ? model.ongoing : []),...p.travel,...(p.here && inVault() ? dungeon?.stubs || [] : [])];
+        if (choices.some(o => !o.disabled)) pane.append(quiet.label);
+        for (const o of choices) trip(o);
         if (model.blocked || api.blocked) pane.append(block('at-meta',model.blocked || 'Reiseauswahl momentan gesperrt.'));
-        else if (p.travel.length || (p.here && (model.ongoing.length || dungeon?.stubs.length)))
+        else if (choices.length)
             pane.append(block('at-meta','Zur Eingabe übernehmen. Erst Senden löst die Reise aus.'));
         else if (!p.here && !p.children.length && !canOpen(p)) pane.append(block('at-meta','Von hier ist kein direkter Reisebefehl verfügbar.'));
         for (const hint of p.hints) pane.append(block('at-note',hint));
@@ -398,39 +412,77 @@ export function mountAtlas(container, api) {
         }
         if (stays.length) pane.append(button('at-link', `Im Verlauf · ${stays.join(', ')} ›`,() => selectTab('Verlauf')));
     }
-    // The full index folds on the same recorded parent relation as the map.
-    function routes() {
-        pane.append(block('at-heading','Wege von hier'));
+    // Offer exactly the composer's groups, including blocked options, older
+    // hints and combined trips through the exit. A search also opens overflow.
+    function routes(needle) {
         if (model.blocked) return pane.append(block('at-meta',model.blocked));
-        const destinations = new Set([...entries.values()].filter(p => p.travel.length).flatMap(p => path(p.id)));
-        if (!destinations.size && !model.ongoing.length && !dungeon?.stubs.length)
-            return pane.append(block('at-meta','Derzeit keine Reiseauswahl.'));
-        pane.append(block('at-meta','Ziel wählen, dann den Reisebefehl übernehmen.'));
-        const branch = (into,id) => {
+        const {follow,wait} = model.party;
+        const names = members => members.map(m=>m.label).join(', ');
+        if (follow.length) pane.append(block('at-meta','Reist mit · '+names(follow)));
+        if (wait.length) pane.append(block('at-meta','Wartet · '+wait.map(m=>m.label+(get(m.at)?' ('+title(m.at)+')':'')).join(', ')));
+        const matches = o => !needle || [o.label,o.sub,...o.tags,get(o.to)?.type].join(' ').toLocaleLowerCase().includes(needle);
+        let count = 0;
+        for (const {key,label,options} of model.groups) {
+            const list = options.filter(matches);
+            if (!list.length) continue;
+            if (!count) {
+                pane.append(quiet.label,block('at-meta','Erst Senden löst die Reise aus.'));
+            }
+            count += list.length;
+            const shown = needle ? list : key==='archive' ? [] : list.filter(o=>!o.more).slice(0,key==='out' ? OUT_SHOWN : 6);
+            if (shown.length) pane.append(block('at-heading',label));
+            for (const o of shown) trip(o);
+            const rest = list.filter(o=>!shown.includes(o));
+            if (rest.length) {
+                const more = element('details','at-route');
+                more.append(element('summary','',(shown.length ? 'Mehr' : label)+' ('+rest.length+')'));
+                for (const o of rest) trip(o,more);
+                pane.append(more);
+            }
+        }
+        if (!count) pane.append(block('at-meta',needle ? 'Kein passender Weg.' : 'Derzeit keine Reiseauswahl.'));
+    }
+    // A known place need not have a travel option. Browsing the hierarchy
+    // never drafts an action. Expand the hall's and current place's parents
+    // even on long lists, so returning from a dungeon takes a single click.
+    function tree() {
+        const expanded = new Set([here,selected,shortcuts.guild,...shortcuts.targets].flatMap(path));
+        const branch = id => {
             const p = get(id);
-            const children = p.children.filter(k => destinations.has(k));
-            const destination = item(id, p.travel.every(o => o.disabled) ? '×' : '›', p.type);
-            if (!children.length) return into.append(destination);
-            const wrap = element('details','at-route');
-            wrap.append(element('summary','',p.name));
-            wrap.open = below(p,here);
-            if (p.travel.length) wrap.append(destination);
-            for (const child of children) branch(wrap,child);
-            into.append(wrap);
+            const row = element('li','at-branch');
+            const caption = button('at-leaf',p.name,()=>locate(id),[p.name,kind(p),who(p)].join(' · '));
+            if (p.here) caption.setAttribute('aria-current','location');
+            if (p.quests.length) caption.prepend(mark('at-star','✦ '));
+            row.append(caption);
+            if (p.children.length) {
+                const list = element('ul','');
+                const fold = button('at-fold','',()=>toggle(list.hidden),'Unterorte von '+p.name);
+                function toggle(show) {
+                    fold.setAttribute('aria-expanded',String(show));
+                    fold.textContent = show ? '▾' : '▸';
+                    list.hidden = !show;
+                }
+                toggle(expanded.has(id) || entries.size<=20);
+                row.prepend(fold);
+                list.append(...p.children.map(branch));
+                row.append(list);
+            }
+            return row;
         };
-        model.ongoing.forEach(trip);
-        if (dungeon?.stubs.length) pane.append(item(here,'◇','Unerkundete Schritte'));
-        for (const id of model.roots.filter(id => destinations.has(id))) branch(pane,id);
+        const list = element('ul','at-tree');
+        list.append(...model.roots.map(branch));
+        pane.append(list);
     }
     function contents() {
         pane.replaceChildren();
         pane.scrollTop = 0;
         const needle = search.value.trim().toLocaleLowerCase();
-        if (needle) {
+        if (tab==='Wege') routes(needle);
+        else if (needle) {
             const hits = [...entries.values()].filter(p => `${p.name} ${p.type}`.toLocaleLowerCase().includes(needle));
             pane.append(block('at-heading',`${hits.length} Treffer`));
             for (const p of hits) pane.append(item(p.id, '⌖', path(p.id).slice(0,-1).map(title).concat(p.type).join(' › ')));
-        } else if (tab === 'Wege') routes();
+        } else if (tab === 'Ortsbaum') tree();
         else if (tab === 'Verlauf') {
             pane.append(block('at-heading','Letzte Stationen'),block('at-meta','Reihenfolge der Ortswechsel. Die Karte fasst Stationen im selben Gebiet zusammen.'));
             if (!recent.length) pane.append(block('at-meta','Noch keine Stationen vermerkt.'));
@@ -445,18 +497,20 @@ export function mountAtlas(container, api) {
             pane.append(button('at-link','Auftragsbuch öffnen ›',() => api.open('quests')));
         } else details();
     }
-    const sections = ['Ort','Wege','Verlauf','Ziele'].map(name => button('',name,() => selectTab(name)));
+    const sections = ['Ort','Ortsbaum','Wege','Verlauf','Ziele'].map(name => button('',name,() => selectTab(name)));
     tabs.append(...sections);
     function selectTab(name) {
         search.value = '';
         tab = name;
+        search.placeholder = tab==='Wege' ? 'Reiseziel suchen …' : 'Ort oder Ortsart suchen …';
+        search.setAttribute('aria-label',tab==='Wege' ? 'Reiseoptionen durchsuchen' : 'Bekannte Orte durchsuchen');
         for (const b of sections) b.setAttribute('aria-pressed',String(b.textContent === tab));
         contents();
         highlight();
     }
     search.addEventListener('input',contents);
     search.addEventListener('keydown',e => {
-        if (e.key === 'Enter' && search.value.trim()) { e.preventDefault(); pane.querySelector('button')?.click(); }
+        if (e.key === 'Enter' && search.value.trim()) { e.preventDefault(); if (tab!=='Wege') pane.querySelector('button')?.click(); }
     });
     // Native touch scrolling and keyboard paging stay intact. Dragging starts
     // only on the free background, so a mouse drag cannot choose a destination.
@@ -487,13 +541,14 @@ export function mountAtlas(container, api) {
         else {
             locate(entries.has(api.placeId) ? api.placeId : here);
             if (target==='quests') selectTab('Ziele');
+            if (target==='routes') selectTab('Wege');
         }
     }
     const resize = new ResizeObserver(() => draw());
     resize.observe(frame);
     return () => {
         resize.disconnect();
-        memory.atlas = { ...capture(),trail };
+        memory.atlas = { ...capture(),trail,revision:api.revision,quiet:quiet.input.checked };
         root.remove();
     };
 }

@@ -1,32 +1,12 @@
-import { travelOptions, travelSituation } from '../../v4/travel_options.js';
+import { shortcuts, sneakControl } from './ways.js';
+import { travelOptions } from '../../v4/travel_options.js';
 import { localOffers, choosableOffer } from '../../trade_input.js';
 import { paymentsModel } from '../model/panes.js';
 import { icon } from './figures.js';
 
 // A door is a shortcut to an actual travel draft, not a way to turn a destination into an entry.
 export function nearbyWays(state, content) {
-    const { blocked, options } = travelOptions(state,content);
-    if(blocked)return [];
-    const site=travelSituation(state), here=state.places[site.at];
-    const ways=[];
-    for(const o of options) {
-        if(o.disabled || o.gate)continue;
-        const dest=state.places[o.to];
-        let glyph, label, priority;
-        if(o.enter) {
-            glyph='door';label='Eintreten';priority=0;
-        } else if(o.kind==='continue' || o.to?.new) {
-            glyph='steps';label=o.to?.new==='down'?'Hinab':'Weitergehen';priority=1;
-        } else if(o.group==='exits' && o.to===(site.root || site.complex)) {
-            glyph='exit';label='Zum Ausgang';priority=2;
-        } else if(o.group==='here' && here?.parent===o.to && here.kind==='interior') {
-            glyph='exit';label='Hinaus';priority=3;
-        } else if(o.scope==='action' && o.group==='here' && dest?.kind==='interior' && dest.parent===here?.id) {
-            glyph='door';label=dest.name;priority=4;
-        } else continue;
-        ways.push({key:o.key,glyph,label,priority,detail:[o.label,o.sub].filter(Boolean).join(' · ')});
-    }
-    return ways.sort((a,b)=>a.priority-b.priority).slice(0,3);
+    return shortcuts(state, travelOptions(state,content));
 }
 
 function button({label,glyph,run,title,disabled=false},dest) {
@@ -42,10 +22,14 @@ function button({label,glyph,run,title,disabled=false},dest) {
 }
 export function localActions(host,api,people){
     const {state:s,content}=api;
-    const ways=nearbyWays(s,content);
+    const travel=travelOptions(s,content);
     const tray=host.querySelector('.avs-doors');
-    for(const way of ways){
-        const door=button({...way,title:way.detail,disabled:api.blocked,run:()=>api.go(way.key)},tray);
+    const draft=api.composer?.selected()?.selection;
+    const quiet=sneakControl(draft?.stealth,api.blocked);
+    // Once selected, the existing draft chip owns the editable switch.
+    if(draft?.kind!=='go' && travel.options.some(o=>!o.disabled))tray.append(quiet.label);
+    for(const way of shortcuts(s,travel)){
+        const door=button({...way,disabled:api.blocked,run:()=>api.go(way.key,quiet.input.checked)},tray);
         door.dataset.route=way.glyph;
         if(way.priority<4){
             const detail=document.createElement('small');
@@ -53,6 +37,8 @@ export function localActions(host,api,people){
             door.lastElementChild.append(detail);
         }
     }
+    if(travel.options.length)button({label:'Alle Wege',glyph:'atlas',title:'Im Atlas alle Reiseoptionen anzeigen',
+        run:()=>api.open('atlas',{target:'routes',quiet:quiet.input.checked})},tray).dataset.route='all';
     const cards=paymentsModel(s,content);
     const seller=people.find(p=>p.actions.trade && localOffers(s,p.id).some(o=>choosableOffer(s,o)));
     if(cards.length || seller){

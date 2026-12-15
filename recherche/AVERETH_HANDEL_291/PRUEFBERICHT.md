@@ -1,72 +1,134 @@
-# Handelsprobe 291 · Technik und Entscheidungen
+# Handelsprobe 291 · Review, Preisgrundlagen und Gegenproben
 
-[Zur Spielprobe](README.md) · [Vollständiger Diff](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/52a197ec1e58612e0ff33ba2f5db356296ed1939...d1d0c64d00959caaa29db70269b5f5c691898fc0) · [Ergebnisse in SillyTavern](ST-Proben.json)
+[Spielprobe und Paket](README.md) · [Änderungen gegenüber d1d0c64d](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/d1d0c64d00959caaa29db70269b5f5c691898fc0...0c17b4f766ffc5d3c6088d71f807ee9d72190d1a) · [Testquellen](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/0c17b4f766ffc5d3c6088d71f807ee9d72190d1a/avereth-engine/tests/v4)
 
-## Befund am Ausgangsstand
+Der lokale und der veröffentlichte HEAD von `experiment/291-trade-stage` standen zu Beginn bei `d1d0c64d00959caaa29db70269b5f5c691898fc0`. Abschluss der Reviewrunde ist `0c17b4f766ffc5d3c6088d71f807ee9d72190d1a`. Produktänderungen bleiben auf dieser Experimentlinie. Der Bericht und die Proben liegen auf main. Der reguläre Produktzweig, das Heldenatelier, die Questentwicklung und die Weltkarten blieben von dieser Arbeit unberührt.
 
-Der bestätigte Bühnenstand `52a197ec` enthält die IV-Plus-Oberfläche und die direkte Gildenroutine. Die Handelsansicht kann bereits bindende Angebote, Mengen, Gebote und Fragen an den Händler verarbeiten. `tradeDraft` hält die angezeigten Konditionen fest. `offer.accept`, `bookPurchase` und `bookSale` prüfen und buchen. Eine ausdrücklich gewählte HUD-Aktion spart bereits die Planung. Die Antwort ging bisher auch bei einem einfachen Einkauf in die Erzählung. Der neue Weg spart in den geprüften ruhigen Fällen zusätzlich Erzählung und Extraktion.
+## Entscheidungen zum GPT-Review
 
-Die [Ausrüstungslogik](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/d1d0c64d00959caaa29db70269b5f5c691898fc0/avereth-engine/src/v4/items.js) kennt datierte F-Sortimente und Verkaufspreise. Andere Profile liefern Wertangaben. Monsterbeute hat ihren Richtwert aus [loot.js](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/d1d0c64d00959caaa29db70269b5f5c691898fc0/avereth-engine/src/v4/loot.js). Bei der Bestandsaufnahme fand sich kein allgemein verbindlicher Rückkaufkurs. Die folgenden Annahmen gelten ausschließlich für diese Versuchsreihe. Die Inhaltstabellen blieben unverändert.
+| Vorschlag | Befund im Ausgangscode und Entscheidung |
+|---|---|
+| Handel für alle Ränge | **Übernommen.** Der Tresen prüfte auf F. Außerdem verwendeten Profilerzeugung und Einzelhandel die nur für F und E gepflegten Marktfaktoren als Zulassungsliste. Jetzt gilt die Rangfolge im Inhalt. Preislisten bleiben vorrangig, danach greifen gespeicherte Werte oder die Profilberechnung. |
+| Herkunftsübergreifender Ankauf | **Übernommen.** Zuvor verlangte der automatische Rückkauf den ursprünglichen Verkäufer am selben Ort. Jetzt zählen Gewerbe, Eigentum, Bindungen und ein belastbarer Wert. Ein D-Fundstück und ein Goblindolch lassen sich gemeinsam an einen Waffenhändler verkaufen. |
+| Einheitlicher halber Richtwert | **Abgewandelt.** Bei Ausrüstung und gewöhnlicher Handelsware bleibt die Hälfte. Für Monsterteile gilt der in der Wirtschaftsstudie verwendete Ansatz von drei Vierteln. Bezahlte Schnäppchen begrenzen den Ankauf. Die Archivprobe unten zeigt die Größenordnung. |
+| Sortimente aus der Welt | **Übernommen mit enger Grenze.** Bestehende Angebote, Spezialistenbestand, Ortsmerkmale und die Größe der übergeordneten Siedlung geben den Ausschlag. Ein städtischer Meister kann ein feines Stück des zweiten Rangs führen. Automatischen Aufstieg mit dem Charakter und vollständige Kataloge für jeden Laden verworfen. |
+| Nachschub | **Übernommen für ausverkaufte Standardlose.** Zuvor war das Trankregal dauerhaft verbraucht. Eine vollständig verkaufte Standardposition kann nach 1.440 Spielminuten wiederkommen. Ein bloßer Besuch, Teilkäufe und lange Wartezeiten erzeugen keine anwachsenden Vorräte. |
+| Händlererkennung | **Abgewandelt.** Bekannte Rollen, vorhandene Gewerbeschlüssel, Ortsart, öffentliche Ortsmerkmale und eindeutige Wörter ergänzen sich. Eine feste zweite Ortsliste und die Verwendung verborgener Berufe wurden verworfen. Ein echtes verbindliches Angebot funktioniert auch ohne Treffer der Berufserkennung. |
+| Gemeinsamer Warenkorb | **Übernommen.** Zuvor sperrte die Bühne nach der ersten Auswahl alle anderen Angebote. Mehrere Angebote derselben Person und Richtung teilen sich Bestätigung und Zug. Jeder ursprüngliche Vertrag behält seinen Beleg. Kauf und Verkauf bleiben getrennt, damit ein Verkauf keinen ungeprüften Kredit finanziert. |
+| Bett, Mahlzeit, Getränke | **Teilweise übernommen.** Ein fest bepreistes Bett oder Essen lässt sich bezahlen. Unterkunft und bezahlte Mahlzeit verwenden die vorhandenen Leistungsereignisse. Nahrungsmittel und als solche erkannte Getränke können auch Waren sein. Rast, Verzehr, Bewirtung mit unklarem Umfang oder ein Trinkeffekt sind eigene Vorgänge. |
+| Heilung | **Übernommen für eindeutige Sofortbehandlung.** Ein verletzter, anwesender Spieler erhält die bestehende Heilung mit HP-Obergrenze. Andere Patienten, volle HP und spätere Termine laufen über die bisherige Angebotsklärung. |
+| Munition und Reisebedarf | **Übernommen bei nachgewiesenem Angebot.** Standardmunition, Rationen und einfache Reiseartikel können das vorhandene Los mit Preis und Stückzahl erneut bilden. Eine allgemeine Preisliste für bisher unbepreiste Pfeile und Reiseartikel wurde zurückgestellt. |
+| Skill Stones und Lernen | **Getrennt umgesetzt.** Ein Stein mit definierter Technik ist ein Gegenstand. Unterricht braucht einen nach der vorhandenen Lehrerprüfung geeigneten Anbieter. Die Buchung erzeugt einen Anspruch. Weder der Kauf noch die Zahlung verleiht automatisch eine Fähigkeit. |
+| Narrator und Zustand | **Beibehalten.** Einfache, bestätigte Aktionen können lokal enden. Beratung, Preisverhandlung, freie Texte, Sonderware, unklare Bedingungen und Ereignisse bleiben beim bisherigen Dialogweg. Keine eigene Kasse, keine zweite Inventarliste, kein Umgehen von PULSE. |
 
-## Was kostet die Ware?
+## Preisgrundlage und Verfügbarkeit
 
-| Fall | Regel der Probe | Grenze |
-|---|---|---|
-| Bestehendes Angebot oder Gebot | Der festgehaltene Betrag hat Vorrang. | Bedingungen, unteilbare Gesamtgebote, Sondergegenstände und Dienste bleiben auf dem bisherigen Weg. |
-| Schmiede, Rüstung, Bogenbau, Stäbe | Vorhandene F-Profile und Tageskennungen. Beispielsweise 140 / 260 / 480 Gold für drei Stabqualitäten. | Einzeln ausgestellte Artikel bleiben getrennte Angebote. Die Stufen werden aus der Engine bezogen. |
-| Alchemie | Je fünf Heiltränke, Manatränke und Ausdauertränke zu 24 / 20 / 15 Gold. | Die vorhandenen Richtwerte werden im Versuch zu Stückpreisen. Ein endliches Los je Ort und Händler. |
-| Reisebedarf und arkaner Handel | Zwei Ausdauertränke bzw. zwei Manatränke, sofern kein vorrangiges Sortiment besteht. | Kleine Beispiele. Steine, Lehrgänge und Sonderwaren erhalten keine neuen Preise. |
-| Aufkäufer | Nur gewöhnliche freie F-Monsterressourcen. Je Einheit die Hälfte des Richtwerts, abgerundet, mindestens ein Gold. | Beim Richtwert von einem Gold entfällt der Abstand. Die Testwerte der Wolfsteile im Prüfstand dienen der Mengenprobe. |
-| Eigener Rückverkauf | Die Hälfte des verbuchten Stückpreises, ebenfalls abgerundet mit mindestens einem Gold. | Nur geeignete ungetragene Ware mit Herkunftsnachweis vom selben Anbieter am selben Ort. Der Kaufpreis wird bei der Erzeugung am Objekt belegt. |
+Die [Gegenstandslogik](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0c17b4f766ffc5d3c6088d71f807ee9d72190d1a/avereth-engine/src/v4/items.js) bildet Profile unabhängig von der Ladenfreigabe. `gearRetailPrice()` liest zuerst explizite Listenpreise. Für E-Waffen gilt weiterhin der vorhandene Faktor 2,5 auf der F-Basis, wenn kein eigener Listenpreis vorliegt. Sonst liefern `value_gold` und `valueOf()` den Wert aus Qualität, wirksamen Punkten und `rankFactor()`. Diese Regel garantiert keine streng steigende Kurve für jede Qualitätskombination. Die vorhandenen Statistiktabellen wurden unverändert gelassen.
 
-**Entscheidung vor Produktübernahme.** Ankaufskurs, Mindestbetrag und Verfügbarkeit müssen zur tatsächlichen Goldversorgung der frühen Kampagne passen. Insbesondere wäre ein hoher Massenankauf ein möglicher Beschleuniger der Progression. Für zusätzliche Tranklose gibt es keine automatische Nachlieferung. Die bestehende Datumslogik der F-Spezialisten bleibt erhalten. Es gibt keine regionalen Multiplikatoren, simulierten Händlerbudgets oder Lieferketten. Ortsbezug, sichtbare Rolle und tatsächlich erzählte Angebote tragen die Unterschiede. Die Berufs- und Ortsbegriffe sind bewusst begrenzt. Ein erzählter Markt allein legt keinen Händlertyp fest.
+| Feines Schwert | F | E | D | C | B | A | S |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Gold im Preisversuch | 140 | 350 | 420 | 702 | 1.056 | 1.482 | 1.980 |
 
-## Ablauf und Schutz
+Die Probe fügt außerdem nur im Test einen Rang SS und danach einen Listenpreis für ihn hinzu. Beide funktionieren ohne weitere Preisverzweigung. Neue freie Formulierungen müssen weiterhin eindeutig als Rang und Artikel lesbar sein. Ein berechenbarer Preis garantiert weder Verfügbarkeit noch Tragbarkeit. Die Anzeige prüft den Tragerang weiterhin über den bestehenden Vergleich.
 
-1. [counter.js](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/d1d0c64d00959caaa29db70269b5f5c691898fc0/avereth-engine/src/v4/counter.js) und [trade_input.js](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/d1d0c64d00959caaa29db70269b5f5c691898fc0/avereth-engine/src/trade_input.js) prüfen Anwesenheit, bekannte Tätigkeit, Ort, bestehende Angebote und übertragbare Stücke. Die Ansicht zeigt eine Projektion. Ein Ladenbesuch, die Suche oder die Anprobe erzeugt kein Ereignis.
-2. [Die Bühne](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/d1d0c64d00959caaa29db70269b5f5c691898fc0/avereth-engine/src/ui/stage/counter.js) speichert im offenen Buch die Auswahl. Der Korb gilt je Gegenpartei, Richtung und Angebot. Bei abweichender Revision oder geänderten Konditionen verfällt die Auswahl. Das Regal betont einzelne Stücke und Qualitätsstufen, die Liste bietet kurze Wege für Stapel. Das Gespräch bereitet eine Frage vor. Der Spieler kann sie ändern oder verwerfen.
-3. [Die Anprobe](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/d1d0c64d00959caaa29db70269b5f5c691898fc0/avereth-engine/src/ui/stage/counter-fit.js) übernimmt das Prinzip aus dem [Heldenatelier](../AVERETH_WERKSTATT_CHARAKTER/SAGA.md). Sie vergleicht eine Kopie des getragenen Platzes über `wornPiece`, `deriveCharacter` und `rawPower`. Die Gelenkfigur behält das Kampagnenaussehen. Gezeigt werden Änderungen der Rohkraft tatsächlich erlernter Angriffe und Einschränkungen nach Waffenfamilie. Gegnerabwehr, Munition, Reichweite, kritische Treffer und die konkrete Kampfsituation werden hier nicht simuliert. Der Kauf rüstet das Stück nicht automatisch aus.
-4. Nur die ausdrückliche Bestätigung ohne Textzusatz nutzt den direkten Weg. Vor der Buchung werden Gegenpartei, Ort, Menge, Preis, Besitz, Verfügbarkeit und Deckung erneut geprüft. Bei einem neuen Los stellt [der normale Handler](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/d1d0c64d00959caaa29db70269b5f5c691898fc0/avereth-engine/src/v4/commands.js) auf einer Zustandskopie das Angebot aus und verarbeitet es über den bestehenden Annahmepfad. Nur bei erfolgreicher Transaktion gelangen die Ereignisse zusammen in den Zug. Die [Buchungsfunktionen](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/d1d0c64d00959caaa29db70269b5f5c691898fc0/avereth-engine/src/v4/trade.js) führen Geld, Übertragung, Aufteilung und Restbestand. Es gibt keine zweite Kasse.
-5. [Die Runtime](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/d1d0c64d00959caaa29db70269b5f5c691898fc0/avereth-engine/src/v4/runtime.js) prüft das Ergebnis nach der Mechanik. Nur ein eindeutig gelöster Vorgang mit einem passenden Beleg und ruhigem PULSE schließt lokal ab. Der vorhandene Wiederholungsschutz bleibt gültig. Offene Ereignisse, Kampf, ausstehende Antworten und weitere Bedingungen verhindern die lokale Quittung. Ein ruhiger Abschluss öffnet den Tresen für den nächsten Kauf. Die Münzbewegung blockiert keine Eingabe.
+Bei Fähigkeitenquellen gelten vorhandene Rangwerte, z. B. 400 und 800 Gold für F- und E-Steine. Fehlt der Rangwert, wird der Grundwert mit dem Quadrat des bestehenden Rangfaktors skaliert. Das ist eine Bewertungsannahme des Experiments. Ein bestätigter Angebotspreis bleibt maßgeblich. Jeder neue reguläre F-Erstpreis durchläuft die kanonische Preisprüfung. Ein belegtes Gegenangebot für das gleiche Stück am selben Ort kann ihn ablösen. Bei einem S-Schwert mit belegten 60 Gold bleibt es bei 60 Gold. Eine eigenmächtige Neuberechnung beim Kassenabschluss findet nicht statt.
 
-## Geprüft
+Die [Regeln am Tresen](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0c17b4f766ffc5d3c6088d71f807ee9d72190d1a/avereth-engine/src/v4/counter.js) verwenden die vorhandenen Siedlungsgewerbe. Ein Händler mit öffentlicher Tätigkeit als Aufkäufer von Monsterteilen ist auch an einer frei erzählten Börse erkennbar. Ein passender Ort kann vorhandene Tags wie `trade:smith` oder `trade:apothecary` und optional `trade-rank:D` tragen. Das sind mögliche Anschlüsse an die Ortsdaten. In dieser Runde wurde kein Kartenort geändert. Namen allein, versteckte Fakten oder ein beliebiger Passant im Laden reichen nicht.
+
+## Einnahmen aus Monsterteilen
+
+Die [Wirtschaftsstudie 276](../AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/05_WIRTSCHAFT_UND_BELOHNUNGEN.md) nahm für die Progressionsrechnung 75 Prozent des Materialwerts an. Der alte Tresen halbierte jede Einheit und rundete ab. Bei einem Stückwert von drei Gold blieb dadurch nur ein Gold. Zum Vergleich wurden fünf archivierte Verläufe neu ausgewertet.
+
+Pro Verzeichnis wurde die längste JSONL-Datei verwendet, um überlappende Snapshots nicht zu addieren. Gezählt sind einmal pro Objekt-ID die erzeugten Ressourcen mit `material`, `source.how = loot` und positivem `value_gold`, jeweils in erzeugter Menge. Der Vergleich unterstellt, dass sämtliche Stücke frei verkauft werden könnten. Er beschreibt ein Erlöspotenzial vor Verbrauch, Abgabe, Bindungen und Teilung. Die letzte Spalte summiert tatsächlich positive Gildengutschriften des Spielers. Für die damaligen Spielstände wurde nichts nachgebucht.
+
+| Archiv | Stück | Richtwert | Bisher ½ | Probe ¾ | Gilde |
+|---|---:|---:|---:|---:|---:|
+| [12.12. · 025145](../../testrun_10b/user-20261212-025145-287/) | 19 | 72 | 33 | 57 | 240 |
+| [12.12. · 092111](../../testrun_10b/user-20261212-092111-287/) | 2 | 11 | 5 | 8 | 315 |
+| [13.12. · 083903](../../testrun_10b/user-20261213-083903-288/) | 29 | 107 | 53 | 83 | 555 |
+| [14.12. · 180151](../../testrun_10b/user-20261214-180151-290/) | 14 | 26 | 17 | 24 | 205 |
+| [15.12. · 024428](../../testrun_10b/user-20261215-024428-290/) | 4 | 14 | 7 | 12 | 120 |
+| **Summe in Gold** | **68** | **230** | **115** | **184** | **1.435** |
+
+Durch die Rundung ergeben sich effektiv 80 Prozent des Richtwerts. Der Mehrerlös von 69 Gold entspricht rund 4,8 Prozent der Gildenzahlungen. Er liegt über dem Preis zweier Heiltränke und knapp unter dem einer feinen F-Kettenrüstung. Der unmittelbare Gewinn wächst also spürbar. In dieser Stichprobe bleibt die Gilde der wesentlich größere Einkommensanteil. Die wenigen frühen Kampagnen sagen wenig über die späte Progression aus.
+
+Reale Abschlüsse zeigen erhebliche Streuung. Am 14.12. in Nachricht 67 brachten ein Wolfsfell und zwei Zähne 18 Gold bei 12 Gold Richtwert. Die Probe ergäbe 10 Gold, vorher 6. Die Lose zu 36 Gold vom 12.12. und 49 Gold vom 15.12. enthielten zusätzlich besondere Trophäen. Die ältere Studie nennt sogar 352 Kupfer für Material im Wert von 11. Solche Paketpreise eignen sich kaum für einen allgemeinen Verkaufsfaktor. Als Gegenprobe brachten fünf einfache Gegnerwaffen am 15.12. zusammen nur 5 Gold bei 80 Gold Profilwert. Ein pauschaler Halbwert könnte den Erlös in diesem Extremfall auf 40 Gold heben. Diese Differenz sollte die nächste Spielprobe gezielt beobachten.
+
+Der automatische Ankauf begrenzt die Basis auf den kleineren Wert aus Richtwert und nachgewiesenem eigenem Stückpreis. Monsterteile werden mit ¾ multipliziert und kaufmännisch gerundet, andere Waren mit ½ und abgerundet. Pro positiv bewerteter Einheit gilt mindestens ein Gold. Ein- und Zwei-Gold-Teile können damit bei Material zum Einstand zurückgehen. Eine Buchung unter einem Gold pro Einheit oder ohne belastbaren Wert erzeugt kein neues automatisches Gebot. Bei Käufen speichert der vorhandene Kauf- oder Übergabevorgang den abgerundeten Stückpreis auch für Teilstapel. Ein für sieben Gold ausgehandeltes S-Stück bringt beim nächsten passenden Händler höchstens drei Gold im Versuch. Diese Sicherung gilt für automatische Gebote. Eine erzählte Sondervereinbarung bleibt ein eigenständiges Angebot.
+
+## Gegenprobe an echten Händlerbesuchen
+
+Der erste Durchlauf auf `fc5c3e79` fand den Schmied, übersah aber vor der Preisnennung zwei frei erzählte Aufkäufer. Bei beiden war nur der Beruf `trader` bekannt. Im ersten Laden konkurrierte das Wort „general“ mit der ausdrücklich beschriebenen Spezialisierung auf Felle. Im zweiten konkurrierte ein Schmiedeschild mit den abgebildeten Hauern und Fellen. Der Abschlussstand erkennt bei einem bekannten Händler eine ausdrücklich benannte Handelstätigkeit mit Material oder mehrere konkrete Materialbezeichnungen. Die Prüfung verwendet die Gewerbewörter aus den Siedlungsregeln. Ein einzelnes mehrdeutiges Schild genügt bei konkurrierenden Treffern nicht.
+
+Für jede Zeile wurden zwei unabhängige Kopien des ursprünglichen Chatverlaufs vor dem jeweiligen Nachrichteneintrag gefaltet. In jeder Kopie wurde einmal der komplette aktuell angebotene Bestand angenommen. Der erste Betrag erfasst alle geeigneten Stapel am Tresen, der zweite das später erzählte Los. Dadurch kann sich auch die Zusammensetzung unterscheiden.
+
+| Archiv und Fall | Vor der Preisnennung | Nach dem Gebot | Ergebnis |
+|---|---:|---:|---|
+| 14.12. · Fellhändler | vor M65 · 24 Gold | vor M67 · 18 Gold | Das erzählte Gebot gilt für das kleinere Wolfslos. |
+| 15.12. · Laden mit zwei Schildern | vor M73 · 12 Gold | vor M75 · 49 Gold | Das bestätigte Gesamtgebot umfasst zusätzlich eine Trophäe. |
+| 15.12. · Schmied | vor M79 · 40 Gold | vor M81 · 5 Gold | Die fünf Waffen behalten das niedrigere erzählte Gesamtgebot. |
+
+Bei allen sechs Abschlüssen entsprach die Goldänderung exakt dem angezeigten Betrag. Die Engine lieferte eine lokale Quittung, ohne Modellaufruf und ohne Fehler beim Falten der Ereignisse. PULSE war dafür kontrolliert geschlossen. Die Originalverläufe blieben unverändert.
+
+## Buchungsweg und Grenzen
+
+1. Die [Auswahl](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0c17b4f766ffc5d3c6088d71f807ee9d72190d1a/avereth-engine/src/trade_input.js) referenziert Anbieter, Ort, Angebots-ID, Zeilen-ID und Menge. Zwei Zeilen namens `l1` aus verschiedenen Angeboten bleiben unterscheidbar. Bestände und Geld kommen aus dem gefalteten Spielstand. Die Oberfläche speichert nur den unbestätigten Entwurf samt Revision.
+2. Beim Senden werden Betrag, Text und Auswahl erneut rekonstruiert. Ein Korb mit Vertragswechsel, veralteter Revision, überlappenden Objekten, fehlendem Geld oder ungültiger Menge scheitert. Eine Anfrage, freie Ergänzung oder Verhandlung darf keine stille Bestätigung auslösen.
+3. Der [Handler](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0c17b4f766ffc5d3c6088d71f807ee9d72190d1a/avereth-engine/src/v4/commands.js) spielt die regulären Annahmen zuerst auf einer privaten Kopie durch. Auch die temporären Buchungsmerker und projizierten Angebote bleiben dort, bis alle Belege stimmen. Erst dann gehen Ereignisse ins normale Log. Verfällt das zweite Gebot durch das erste, gehen beide zurück. Ein Spielerzug kann mehrere `transaction.completed` enthalten.
+4. Eine lokale Quittung erfordert einen vollständig aufgelösten Zug, passende Einzelbelege, ruhigen PULSE und keine offenen Folgen. Andernfalls läuft die erzählte Fortsetzung mit dem bereits gebuchten Geschäft. Bei wiederholten Absichten gilt weiter der Wiederholungsschutz.
+5. Der Nachschub liest den Zeitpunkt des letzten Verkaufs aus der Angebotsgeschichte. Nur ein ausverkauftes Standardlos am gleichen Ort und beim selben Verkäufer wird erneut angeboten. Preise und Stückzahl kommen aus dem jüngsten geeigneten Los. Bedingte, individuell vorgezeigte, abgelöste und nicht eindeutig teilbare Posten eignen sich dafür nicht. Ohne jemals belegtes Los entstehen keine erfundenen Pfeil- oder Reiseartikelpreise. Der Testknopf **+24 h** existiert ausschließlich im Prüfstand.
+6. Getragene, im Questbezug stehende, markierte oder erlösgebundene Gegenstände, die Gildenplatte und fremdes Eigentum sind vom automatischen Ankauf ausgeschlossen. Ein altes Kaufobjekt ohne belegbaren Stückpreis bleibt beim Gespräch. Das gilt auch für unbekannte Sondergegenstände. Gemischte Sonderverträge und unteilbare Paketpreise bleiben auf dem Einzelweg. Ein aktuelles Gebot blockiert parallele automatische Gebote derselben Person. Ein verbindliches Gesamtgebot ohne Einzelpreise lässt sich in der Einzelansicht als Ganzes direkt annehmen. Es wird weder auf Stückpreise verteilt noch mit anderen Geboten verrechnet.
+
+## Prüfprotokoll zum Abschlusscommit
+
+Alle Abschlussläufe verwenden `0c17b4f766ffc5d3c6088d71f807ee9d72190d1a` aus dem Experimentbranch. Die beiden vollständigen Läufe begannen und endeten mit genau diesem HEAD. Gezählt sind die Tests der einzelnen Läufe. Der gezielte Lauf enthält Überschneidungen mit den vollständigen Profilen.
 
 | Prüfung | Ergebnis |
 |---|---|
-| Core | 4.209 von 4.209, 430 Dateien. |
-| UI | 457 von 457, 81 Dateien. Im ersten Lauf konnten 21 ältere Browserfälle den erwarteten Playwright-Browser nicht starten. Der vollständige Wiederholungslauf verwendete den installierten Chromium. |
-| Gezielte Abnahme | 191 von 191, einschließlich zehn neuer [Engine-Proben](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/d1d0c64d00959caaa29db70269b5f5c691898fc0/avereth-engine/tests/v4/stage_trade_routine.test.js), Gildenroutine, Handelsregressionen und [Browserprüfung](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/d1d0c64d00959caaa29db70269b5f5c691898fc0/avereth-engine/tests/ui/stage_guild.test.js). Die Gruppen überschneiden sich mit Core und UI. |
-| Browser | 1440 × 900, 980 × 640, 740 × 520 und 360 × 740. Zusätzlich Offline-Prüfstand bei 1366 × 812 und 390 × 844. Suche, Filter, Listenwechsel, Anprobe, Mengenlimit, Unterdeckung, Warenkorb, Entwurf, Doppelklick und veraltete Revision. |
-| [ST 1.19.1](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/d1d0c64d00959caaa29db70269b5f5c691898fc0/avereth-engine/tools/st_live/stage_counter.mjs) | Installierte Erweiterung, lokale Testantworten. 380 → 240 → 310 Gold bei Kauf und Rückverkauf, 380 → 655 beim Beuteverkauf, 380 → 296 beim Trankkorb. Null Modellanfragen für alle vier Buchungen. Nach dem Wiederladen blieb der Beleg erhalten. Der Gesprächsentwurf löste weder Zahlung noch Anfrage aus. |
-| Revision und PULSE | Serialisierung und erneutes Falten, geschützter Edit, Swipe und Regenerate über die Runtime. Eine veraltete Eingabe bucht nicht erneut. Geänderte Preise und Gegenangebote verdrängen die alte Auswahl. Erzwungenes offenes Fenster mit lokaler Antwort und Extraktionsattrappe ergab genau einen Kauf. |
+| `npm run test:core` | 4.222 Tests in 430 Dateien, 0 Fehler, 0 übersprungen |
+| `npm run test:ui` mit System-Chromium | 457 Tests in 81 Dateien, 0 Fehler, 0 übersprungen |
+| Gezielt mit Node und Playwright | 288 Tests, 0 Fehler, 0 übersprungen |
+| Archivkopien | 5 Verläufe für den Preisvergleich, 6 zusätzliche Buchungen bei kontrolliert geschlossenem PULSE |
+| Offline-Prüfstand | 11 Szenarien, Wechsel zwischen Läden, Zeitsprung, Rücknahme, Neustart, mobile und breite Darstellung |
+| Isoliertes SillyTavern 1.19.1 | 10 Prüfmerkmale erfüllt. 7 Geschäfte in 7 Zügen, 9 Vertragsbelege, 0 Modellanfragen in den gemessenen Geschäften. |
 
-Der Core-Durchlauf begleitete die Entwicklung. Die abschließenden Änderungen an Mengenfeedback, Warenkorberhalt und Bedrohungsprüfung wurden über die gezielten Tests und die installierte ST-Probe nachgeprüft. Keine bezahlten Modelltests. Die Prüfszenen erweitern eine vorhandene Stadtsequenz um kontrollierte Händler-, Beute- und Geldereignisse. Im ST-Bild bleibt deshalb rechts der ursprüngliche Gildentext sichtbar. Die Geschäftsbezeichnungen und Kostüme sind Bühnenbeispiele.
+**Engine.** Ein Kauf aus sieben getrennten Angeboten F bis S buchte alle feinen Schwerter in einem Zug. Ein Mengentest setzte sieben Stapel zu je 900 Einheiten plus das bestehende Testinventar um. Zwei echte Gebote lassen sich zusammen annehmen. Wenn das erste Gebot die Grundlage des zweiten aufhebt, bleiben sogar die zuerst berechneten Geld- und Besitzbewegungen aus. Der Nachschubtest unterscheidet 1.439 und 1.440 Minuten, prüft den erneuten Kauf und vergleicht den Restbestand nach erneutem Laden. Weitere Gegenproben betreffen Mindestwerte, Preiswechsel, zu wenig Gold, Fremdbesitz, Doppelklick, manipulierte Auswahl, Anprobe, ruhigen und offenen PULSE, Freitext, Edit, Swipe, Regenerate und Wiederaufnahme.
+
+**Browser.** Anprobe und Wirkungsvergleich blieben erhalten. Der Test legt zwei Rüstungsangebote ein, filtert eines aus der sichtbaren Liste und bestätigt trotzdem nur einmal den angezeigten Gesamtbetrag von 160 Gold. Hinzu kommen Stein und Unterricht für 890 Gold sowie ein vollständiges Paketgebot ohne Einzelpreise. Die Bühnenprüfung deckt 1.440 × 900, 980 × 640, 740 × 520 und 360 × 740 ab. Die eigenständige HTML-Datei lief zusätzlich über einen lokalen HTTP-Server mit 1.366 × 812 und 390 × 844. Die eingebettete Hintergrundgrafik schließt auch die Ansicht nach der letzten Behandlung ein.
+
+**SillyTavern.** Der [Messdatensatz](ST-Proben.json) enthält für jede Buchung den tatsächlichen Restbeutel und die Zahl der Transaktionen. Der Lauf umfasst Stabanprobe und Kauf, Rückverkauf, 120 Zähne und fünf Felle, Doppelkauf in der Rüstkammer, Stein mit Unterricht, Sofortheilung von 25 auf 49 HP und einen gemischten Trankkauf. Die sechs Hauptfälle wurden nach dem Laden erneut verglichen. Im Heilungsfall war das einzige Angebot anschließend verbraucht. Freitext blieb ein Entwurf. Die Umgebung verwendete eine markierte lokale Testinstallation mit Mock-Diensten. Es gab keine kostenpflichtigen Modelltests.
+
+**Korrekturen während der Prüfung.** Bei der ersten Probe wechselten echte Herbergs- und Rationsfälle zum Tresen. Die Browserprüfungen decken jetzt zusätzlich den weiterhin erreichbaren ursprünglichen Einzelweg ab. Eine Testfigur für Unterricht brauchte ein vollständiges Charakterblatt. Bei historischen Testzuständen ohne Uhr bleibt der Verkaufszeitpunkt leer. Eine bisherige Core-Erwartung verlangte ausdrücklich F/E im Extraktor. Die Gegenprobe verlangt jetzt F bis S und in einem separaten Testinhalt zusätzlich SS. Ein zwischenzeitlicher Speicherengpass in der lokalen Testumgebung wurde vor den Abschlussläufen behoben.
 
 ### Wiederholen
 
-Im Verzeichnis `avereth-engine` des Versuchsbranches mit dem Projekt-Node und eingerichtetem Playwright die folgenden Befehle verwenden. Der Standalone-Bau benötigt zusätzlich esbuild. Das Spiel benötigt diese Bauabhängigkeit nicht.
+[Archivskript](pruefe-archiv.mjs) und [erfasste Werte](Archivproben.json) gehören zusammen. Das Skript liest die unveränderten Archive auf main und importiert den Engine-Code aus einem getrennten Checkout des oben genannten Commits. Node 24, Playwright und Chromium waren für die Prüfungen verfügbar. Die Pfade im Beispiel stehen für die beiden lokalen Arbeitsverzeichnisse.
 
 ```sh
+cd "$MAIN"
+node recherche/AVERETH_HANDEL_291/pruefe-archiv.mjs "$EXPERIMENT/avereth-engine"
+
+cd "$EXPERIMENT/avereth-engine"
+git rev-parse HEAD
 npm run test:core
 npm run test:ui
-node --test tests/ui/stage_guild.test.js tests/v4/*trade*.test.js tests/v4/stage_guild_routine.test.js
-node tools/counter_lab.mjs Avereth-Handel.html
+node --test tests/ui/stage_guild.test.js tests/v4/*trade*.test.js tests/v4/*gear*.test.js \
+  tests/v4/arch1_offers.test.js tests/v4/patch72_items.test.js \
+  tests/v4/user29_ap2_paid_treatment.test.js tests/v4/stage_guild_routine.test.js \
+  tests/v4/rank_content262.test.js
+node tools/counter_lab.mjs /tmp/Avereth-Handel.html
 ```
 
-Für die veröffentlichte HTML-Datei wurden drei vom Bundler als mehrzeilige Zeichenketten geschriebene Trennzeichen gleichwertig mit `\n` maskiert. So bleiben die Leerzeichen in der Zeichenkette erhalten und die Git-Prüfung findet keine Leerzeichen am Zeilenende.
+Die HTML-Erzeugung nutzt esbuild. Optional nimmt sie als zweites Argument den Pfad zum JS-Einstieg von esbuild an. Für die ST-Probe wird die Funktion aus [stage_counter.mjs](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0c17b4f766ffc5d3c6088d71f807ee9d72190d1a/avereth-engine/tools/st_live/stage_counter.mjs) an `runPlaytest` aus `tools/st_live/stage_smoke.mjs` übergeben. Die Probe benötigt eine isolierte Installation und freie lokale Ports.
 
-Der [isolierte ST-Prüflauf](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/d1d0c64d00959caaa29db70269b5f5c691898fc0/avereth-engine/tools/st_live/stage_counter.mjs) ist ein Callback für `runPlaytest` aus `tools/st_live/stage_smoke.mjs`. Er setzt die markierte ST-Testsandbox voraus. Der HTML-Prüfstand nutzt dieselbe lokale Runtime mit fest geschlossenem PULSE. Direkte Datei-URLs sind im verwalteten Prüf-Chromium gesperrt. Die bereitgestellte Datei funktionierte über einen lokalen HTTP-Server ohne externe Ressourcen. Der Film zeigt die Prüfstandsklicks mit nachträglich eingeblendeten Klickmarken, 426 Einzelbilder bei 20 Bildern pro Sekunde.
+| Datei | SHA-256 |
+|---|---|
+| [ST-Paket](Avereth-Handel-291-ST.zip) | `2bf259fe9804ed95cc44ff25079f37b323fd6186c16062f13c0acf88967b9af2` |
+| [Prüfstand](Avereth-Handel.html) | `8e30cdec749f2339afe80c19dd6372ad1afa0905e7a7866869b1a64a057836af` |
+| [Film](Handelsprobe.mp4) | `9fc44c26371516219704704dfdbb2de6b13b6eafeba1939c2325428133ed4895` |
 
-Das ST-Paket enthält 349 Dateien. ZIP-Integrität, interne Prüfsummen und die enthaltenen Engine-Dateien wurden mit dem Branch abgeglichen. SHA-256 des ZIP ist `d8275071e1b6498171b341afdb70650bf53fe1d9e5ff3f702128847bb3e5b502`.
+Die 349 ZIP-Einträge wurden auf Lesbarkeit, eindeutige Pfade und Prüfsummen kontrolliert. Alle enthaltenen Engine-Dateien stimmen mit dem Experimentstand überein. Sämtliche im Commit geführten Dateien unter `avereth-engine/src` sind enthalten. Die Erweiterung behält ihre bisherige Versionsanzeige.
 
-## Dienste für eine spätere Entscheidung
+## Nächste Entscheidungen
 
-| Bereich | Bereits vorhanden | Noch festzulegen |
-|---|---|---|
-| Übernachtung | Bezahlte Unterkunft und Rast sind getrennt erfasst. | Gültigkeit und Preis je Ort, Beginn der Rast und Unterbrechungen. |
-| Essen und Trinken | Bezahlte Mahlzeit, tragbare Portionen und Verderb. | Sofortverzehr oder Mitnahme, Einheiten, Zeit und Preis. |
-| Standardheilung | Behandlung, Patient, bezahlter Anspruch und Schutz vor mehrfacher Behandlung. | Verbindliche Gebühren und Zugang. Der Trankkauf löst keine Behandlung aus. |
-| Munition | Verbrauch und Bestandsprüfung im Kampf. | Anerkannte Packungsgröße, Nachschub und sichere Zuordnung zum Munitionsbestand. |
-| Skill-Stones und Unterricht | Quellenprofile, Gildenhandbücher, Trainingsansprüche und Lernvoraussetzungen. | Welche Quellen gewöhnlich sind, Lehrerzugang, Verfügbarkeit und Preis. Lernen bleibt ein eigener Vorgang. |
-
-Für diese fünf Bereiche wurden keine neuen Mechaniken eingeführt. Als nächste Gegenprobe bietet sich ein bereits bezahlter Unterkunftsanspruch mit anschließender ausdrücklicher Rast an. Eine Freigabe dafür steht aus.
+Für das erneute GPT-Review sind vor allem die Preise für einfache Gegnerwaffen, die Rundung bei sehr billigen Materialien und das Zusammenspiel aus Festpreis und späterem Gebot interessant. Die persönliche Spielprobe sollte auch die Häufigkeit von Nachlieferungen und das Angebot eines städtischen Meisters prüfen. Feste Grundpreise für zuvor nie angebotene Reiseartikel, zusätzliche regionale Handelsregeln, neue Wirkungen von Getränken und eine weitergehende Wirtschaftssimulation wurden nicht eingeführt. Für eine reguläre Übernahme ist eine eigene Entscheidung erforderlich.

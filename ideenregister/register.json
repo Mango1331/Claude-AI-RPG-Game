@@ -16112,8 +16112,8 @@
     "hinweis": "ENT-481. Separater Nutzerauftrag zum Experiment vom 15.12.2026. Keine Freigabe für Übernahme oder Preisbalance."
    },
    "besitzstand": "Vorhandene Engine-Kauf-/Verkaufsbuchungen, Handels-HUD, Mengen- und Geldschutz; direkte Gildenroutine als Vorbild in der neuen Bühne (ENT-471).",
-   "rest": "GPT-Review und persönliche Probe. Ankaufskurs, Testsortimente, Wiederauffüllung und Umfang des Direktwegs entscheiden. Standarddienste nur geprüft.",
-   "beobachtung": "Qualitatives GPT-Feedback aus den Naturtestarchiven vom 11.12. und dem UI-Stand 52a197ec; keine neue Messung. Handelsprobe 291 vom 15.12.2026 auf separatem Branch. Experiment 291 setzt direkte Warenkörbe, F-Ausrüstungsangebote, Anprobe, Tränke, Rückverkauf und gewöhnliche F-Beute mit Eventlog und PULSE um. Keine Produktübernahme.",
+   "rest": "Erneutes GPT-Review und persönliche Probe. Ankauf mit 75 Prozent für Monsterteile und 50 Prozent für übrige Waren, Ladenbestände und Nachschub prüfen. Preisbalance und reguläre Übernahme bleiben offen.",
+   "beobachtung": "Qualitatives GPT-Feedback aus den Naturtestarchiven vom 11.12. und dem UI-Stand 52a197ec; keine neue Messung. Handelsprobe 291 vom 15.12.2026 auf separatem Branch. Experiment 291 setzt direkte Warenkörbe, F-Ausrüstungsangebote, Anprobe, Tränke, Rückverkauf und gewöhnliche F-Beute mit Eventlog und PULSE um. Keine Produktübernahme. Reviewrunde 291 auf 0c17b4f7. Handel F bis S, mehrere Angebote in einem Zug, Ankauf von Fundstücken, 24 Spielstunden bis zur Nachlieferung ausverkaufter Standardlose sowie eindeutig bezifferte Dienste im Versuch.",
    "bedingung": "Gesonderter Auftrag zur isolierten Handelsprobe liegt vor. Abnahme des Heldenateliers und Produktfreigabe bleiben eigenständige Entscheidungen.",
    "leitplanke": "Keine Wirtschaftssimulation, keine zweite Geld-/Inventarverwaltung; bestehende Preis- und Buchungsschutzregeln, PULSE, Eventlog und Revisionen erhalten. Konkrete Preis- und Dienstleistungsdetails offen.",
    "einwaende": [],
@@ -16155,6 +16155,10 @@
     [
      "Handel 291 · Experiment und Gegenproben",
      "recherche/AVERETH_HANDEL_291/README.md"
+    ],
+    [
+     "Handel 291 · Review, Preisgrundlagen und Gegenproben",
+     "recherche/AVERETH_HANDEL_291/PRUEFBERICHT.md"
     ]
    ]
   },

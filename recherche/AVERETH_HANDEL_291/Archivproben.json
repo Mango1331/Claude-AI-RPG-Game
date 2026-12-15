@@ -1,0 +1,95 @@
+{
+  "commit": "0c17b4f766ffc5d3c6088d71f807ee9d72190d1a",
+  "comparison": [
+    {
+      "run": "user-20261212-025145-287",
+      "units": 19,
+      "guide": 72,
+      "half": 33,
+      "trial": 57,
+      "guild": 240
+    },
+    {
+      "run": "user-20261212-092111-287",
+      "units": 2,
+      "guide": 11,
+      "half": 5,
+      "trial": 8,
+      "guild": 315
+    },
+    {
+      "run": "user-20261213-083903-288",
+      "units": 29,
+      "guide": 107,
+      "half": 53,
+      "trial": 83,
+      "guild": 555
+    },
+    {
+      "run": "user-20261214-180151-290",
+      "units": 14,
+      "guide": 26,
+      "half": 17,
+      "trial": 24,
+      "guild": 205
+    },
+    {
+      "run": "user-20261215-024428-290",
+      "units": 4,
+      "guide": 14,
+      "half": 7,
+      "trial": 12,
+      "guild": 120
+    }
+  ],
+  "trades": [
+    {
+      "run": "user-20261214-180151-290",
+      "before": 65,
+      "source": "counter",
+      "gold": 24,
+      "calls": 0,
+      "errors": 0
+    },
+    {
+      "run": "user-20261214-180151-290",
+      "before": 67,
+      "source": "agreed",
+      "gold": 18,
+      "calls": 0,
+      "errors": 0
+    },
+    {
+      "run": "user-20261215-024428-290",
+      "before": 73,
+      "source": "counter",
+      "gold": 12,
+      "calls": 0,
+      "errors": 0
+    },
+    {
+      "run": "user-20261215-024428-290",
+      "before": 75,
+      "source": "agreed",
+      "gold": 49,
+      "calls": 0,
+      "errors": 0
+    },
+    {
+      "run": "user-20261215-024428-290",
+      "before": 79,
+      "source": "counter",
+      "gold": 40,
+      "calls": 0,
+      "errors": 0
+    },
+    {
+      "run": "user-20261215-024428-290",
+      "before": 81,
+      "source": "agreed",
+      "gold": 5,
+      "calls": 0,
+      "errors": 0
+    }
+  ]
+}

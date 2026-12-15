@@ -1,36 +1,42 @@
 # Avereth · Am Tresen
 
-**Handelsversuch 291 · 15.12.2026 · zur Gegenprüfung.** Wer ein festes Angebot auswählt, sieht den Endbetrag und bestätigt den ganzen Korb mit einem Klick. Die Engine bucht das Geschäft in einem Spielerzug. Bei geschlossenem PULSE erscheint die Quittung direkt am Tresen. Bei einem Ereignis geht die Szene mit dem Narrator weiter.
+**Handelsversuch 291 · Reviewrunde vom 15.12.2026**
+Bei Fenn zwei Rüstungen in den Korb legen, einmal bestätigen und den Restbeutel prüfen. In der Lernstube einen Skill Stone und Unterricht zusammen bezahlen. Im Reisebedarf alle Pfeile mitnehmen und einen Tag später nach dem Nachschub sehen.
 
-[Offline ausprobieren](Avereth-Handel.html) · [Film ansehen, 21 Sekunden](Handelsprobe.mp4) · [ST-Paket herunterladen](Avereth-Handel-291-ST.zip) · [Technik, Preise und offene Entscheidungen](PRUEFBERICHT.md) · [Quellstand d1d0c64d](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/d1d0c64d00959caaa29db70269b5f5c691898fc0/avereth-engine)
+[Interaktiver Prüfstand](Avereth-Handel.html) · [Film, 31 Sekunden](Handelsprobe.mp4) · [Testpaket für SillyTavern](Avereth-Handel-291-ST.zip) · [Prüfbericht und Preisvergleich](PRUEFBERICHT.md) · [Quellstand 0c17b4f7](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/0c17b4f766ffc5d3c6088d71f807ee9d72190d1a/avereth-engine)
 
-![Anprobe eines Stabs mit Vergleich der drei erlernten Angriffe](bilder/Anprobe.jpg)
+![F-, E- und S-Waren desselben Händlers im gemeinsamen Korb](bilder/Raenge.jpg)
 
-## In zwei Minuten ausprobieren
+## In fünf Minuten ausprobieren
 
-Die HTML-Datei herunterladen und im Browser öffnen. Sechs Geschäfte haben je einen eigenen Testverlauf mit 380 Gold. Der Prüfstand verwendet die echte Warenansicht, die Engine und das Eventlog. Er hält PULSE geschlossen. Freitext bleibt ein ungesendeter Entwurf. Die Testverläufe existieren im geöffneten Tab. **Zurück** entfernt die letzte Buchung aus dem Beispiel, **Neustart** setzt nur das ausgewählte Geschäft zurück.
+Die HTML-Datei herunterladen und im Browser öffnen. Elf Beispiele haben je einen eigenen Testverlauf. Die Spielbühne verwendet echte Handelsbefehle und die reguläre Ereignisverarbeitung. Der Prüfstand erzwingt ruhigen PULSE und versendet keine Nachrichten. **Zurück** entfernt den letzten Schritt, **Neustart** stellt das gewählte Beispiel wieder her. Der Tab hält die Testverläufe bis zum Neuladen.
 
-Falls der Browser lokale Dateien sperrt, die HTML-Datei in einen eigenen Ordner legen und darin `python3 -m http.server 8787 --bind 127.0.0.1` ausführen. Im Browser `http://127.0.0.1:8787/Avereth-Handel.html` aufrufen. Dieser Weg wurde mit Chromium geprüft.
+Falls der Browser lokale Dateien einschränkt, die HTML-Datei in einen eigenen Ordner legen, dort `python3 -m http.server 8787 --bind 127.0.0.1` starten und [die lokale Probe](http://127.0.0.1:8787/Avereth-Handel.html) öffnen.
 
-1. Bei **Stäbe** den feinen Stab anprobieren. MATK steigt in der Vorschau von 10 auf 14, die Rohkraft von Flame Lance von 40,25 auf 44,25. Ausrüstung und Beutel bleiben unverändert. Den Stab für 140 Gold kaufen, dann unter **Verkaufen** für 70 Gold zurückgeben. Im Beutel bleiben 310 Gold.
-2. Unter **Rüstung** das Kettenhemd ansehen. Es erhöht die DEF um 5 und kostet einen Punkt MDEF. Der rote Verlust bleibt neben dem Gewinn sichtbar. [Schmales Fenster](bilder/Ruestung-mobil.jpg)
-3. In der **Alchemie** einen Heiltrank und drei Manatränke wählen. Der Korb kostet 84 Gold. Nach dem Kauf bleiben vier Heiltränke und zwei Manatränke im Regal. **Gespräch** öffnet einen Entwurf zur ausgewählten Ware.
-4. Beim **Aufkäufer** auf **Liste** wechseln. Alle 120 Zähne und fünf Felle verkaufen. Die Engine überträgt die Zähne und teilt den Fellstapel. Drei Felle bleiben im Gepäck. Der Beutel enthält 655 Gold.
-
-| Regal für die Auswahl | Liste für große Mengen |
+| Station | Was sich prüfen lässt |
 |---|---|
-| ![Tränke mit Stückpreis und Korb](bilder/Alchemie.jpg) | ![Beutestapel beim Aufkäufer](bilder/Aufkaeufer.jpg) |
+| Stäbe, Schmiede und Rüstung | Anprobieren, zurücksetzen und die Auswirkung auf bekannte Angriffe vergleichen. In der Rüstkammer kosten die ersten beiden Stücke zusammen 160 Gold. |
+| Ränge F–S | Die drei feinen Schwerter F, E und S kosten zusammen 2.470 Gold. Auch ein zu hoher Tragerang bleibt sichtbar. Das Schaufenster nutzt absichtlich 10.000 Testgold. |
+| Fundstücke | **Verkaufen** wählen. Das gefundene D-Schwert und der Goblindolch bringen zusammen 218 Gold. |
+| Aufkäufer | Alle 120 Zähne und fünf Felle verkaufen. Erlös und Restbestand im Beleg und danach am Tresen prüfen. Der Erlös beträgt 535 Gold. |
+| Reisebedarf und Alchemie | Alle drei Lose kaufen, zurück in denselben Laden wechseln und **+24 h** drücken. Leere Standardlose kommen zurück. Ein angebrochenes Los behält seine Restmenge. |
+| Gasthaus und Heilung | Bett und Mahlzeit kosten zusammen 19 Gold. In der Heilerstube steigt die Gesundheit nach der Behandlung von 25 auf 49 HP. |
+| Lernstube | Stein und Stunde separat oder gemeinsam für 890 Gold kaufen. Im Beutel bleiben 310 Gold. Die Technik muss später erlernt werden. |
 
-## Was die Probe belegt
+![Ausrüstungsankauf mit einem Fundstück und Gegnerbeute](bilder/Fundstuecke.jpg)
 
-Die drei Erstgeschäfte und der Rückverkauf liefen in einer isolierten Installation von SillyTavern 1.19.1. Pro Geschäft gab es genau eine Transaktion und **keine Modellanfrage**. Die drei Erstgeschäfte wurden mit Doppelklick und anschließendem Neuladen geprüft. Bei erzwungenem offenem PULSE blieb die Buchung im gesonderten Runtime-Test auch nach einer simulierten Antwort und Extraktion einmalig. [ST-Protokoll](ST-Proben.json) · [Bühnenansicht in ST](bilder/ST-Anprobe.jpg) · [Verkaufsbeleg](bilder/Beleg.jpg)
+## Spielprobe mit SillyTavern
 
-Die Ergebnisse gelten für vorbereitete Szenen. Ob frei erzählte Besuche Beruf und Verkaufsort zuverlässig genug etablieren, bleibt eine Frage für die persönliche Spielprobe. Die neue Oberfläche setzt einen erkannten Laden oder ein passendes festes Angebot voraus. Bei unklaren Bedingungen stehen die bisherigen Handelswege und der Chat zur Verfügung.
+1. ST schließen und den bisherigen Ordner `avereth-engine` sichern. Den Ordner aus dem ZIP im Erweiterungsverzeichnis einsetzen. Nur eine Avereth-Kopie aktivieren.
+2. Bestehende IV-Plus-Importe gelten weiter. Bei frischer Einrichtung Weltinfo, Chat-Completion-Preset und Charakterkarte aus `Import` übernehmen und die Weltinfo-Verknüpfung prüfen.
+3. ST starten, Browser neu laden und einen getrennten Testchat im aktuellen C-Pfad verwenden. Über **✦ Bühne → Handel** den Tresen einer anwesenden Person öffnen. Die elf vorbereiteten Szenen gehören zur HTML-Probe. In der Kampagne bestimmen Beruf, Ort und Angebot die Auswahl.
+4. Über **Handelswege** zum einzelnen Angebot oder zur eigenen Ware wechseln. **Gespräch** legt Freitext bereit. Ein ruhiger Routinekauf braucht keinen Modellaufruf. PULSE-Ereignisse und erzählte Züge können im echten Spiel Kosten verursachen.
+5. Für die Rückkehr bei geschlossenem ST wieder den gesicherten Ordner einsetzen. Die Versionsanzeige der Erweiterung bleibt .290. Maßgeblich für dieses Paket ist der oben verlinkte Commit.
 
-## Persönliche Probe in SillyTavern
+![Zwei Rüstungsangebote vor dem gemeinsamen Kauf im isolierten ST](bilder/ST-Warenkorb.jpg)
 
-Die [ZIP-Datei](Avereth-Handel-291-ST.zip) enthält den vollständigen Erweiterungsordner, die drei unveränderten Importe aus IV Plus, eine Anleitung und Prüfsummen. ST schließen, den bisherigen `avereth-engine`-Ordner sichern und die Testfassung als einzigen Avereth-Ordner einsetzen. Bei bereits eingerichtetem IV Plus bleiben die Importe bestehen. ST starten, Browser neu laden und eine getrennte Testkampagne auf dem C-Pfad verwenden. Für die Rückkehr bei geschlossenem ST die Sicherung einsetzen. Eigene erzählte Züge können Kosten verursachen.
+[ST-Messungen](ST-Proben.json) · [Anprobe](bilder/Anprobe.jpg) · [Mobiler Vergleich](bilder/Ruestung-mobil.jpg) · [Monsterteile](bilder/Aufkaeufer.jpg) · [Verkaufsbeleg](bilder/Beleg.jpg) · [Alchemie](bilder/Alchemie.jpg) · [Lernstube](bilder/Lernstube.jpg) · [Nachschub](bilder/Nachschub.jpg)
 
-**291 bezeichnet den Versuch.** Die Erweiterung zeigt weiterhin die Basisversion .290. Das Paket gehört zu [experiment/291-trade-stage](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/experiment/291-trade-stage), abgezweigt von [IV Plus · 52a197ec](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/52a197ec1e58612e0ff33ba2f5db356296ed1939). Die reguläre Linie blieb auf `bc4de733`. Auf main liegen die Dokumentation und Prüfartefakte. Es gab keine Übernahme in die reguläre Engine.
+Der Film zeigt Anprobe, Doppelkauf, Ankauf von Fundstücken, Monsterteile, Nachschub und Lernstube. Die [Dokumentation der ersten Runde mit der früheren Preisregel](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/baae812b/recherche/AVERETH_HANDEL_291) bleibt im Verlauf erhalten.
 
-**Offen für das Review** sind vor allem die Trankmengen, der halbe Ankaufspreis, die Wiederauffüllung und die Trennung nach Angeboten. [HANDEL-19](../../ideenregister/REGISTER.md#handel-19) · [ENT-481](../../ideenregister/REGISTER.md#ent-481) · [Ausgangsdiskussion](../DISKUSSION_USER_GPT_HANDELSVEREINFACHUNG_20261215.md)
+Der Versuch läuft auf `experiment/291-trade-stage`. Die nächste Entscheidung folgt nach erneutem GPT-Review und persönlicher Spielprobe. Preisbalance und Übernahme in die reguläre Version sind offen.

@@ -16159,6 +16159,49 @@
    ]
   },
   {
+   "id": "KAMPF-25",
+   "domaene": "KAMPF",
+   "titel": "NPC Combat AI – taktisches und individuelles Kampfverhalten",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "gewünscht",
+    "durch": "Nutzer (GPT-Chat, 16.12.2026)",
+    "hinweis": "Als eigenständige Zukunftsidee zur Forschung festhalten; kein laufender Forschungs- oder Implementierungsauftrag. Keine konkrete KI-Architektur beschlossen."
+   },
+   "besitzstand": "",
+   "rest": "Ergebnisoffene Grundlagenforschung zu modularer Kampf-KI für Gegner, Monster, NPCs und Begleiter. Ziel- und Fähigkeitswahl (wann, gegen wen und warum), Positionierung, HP/MP/STA, Selbsterhaltung, Flucht/Kapitulation, Gruppenkoordination, Persönlichkeit, Intelligenz, Kampferfahrung, Ausrüstung und Bossverhalten untersuchen. Utility AI, Behavior Trees, Zustandsmaschinen und hybride Ansätze vergleichen; datenbasierte Verhaltensprofile als GPT-Hypothese, nicht als Festlegung. Unterschiedliche Typen und Individuen sollen unterschiedlich, nachvollziehbar und nicht immer optimal handeln.",
+   "beobachtung": "Bestehende Initiative, Legalitäts-/Reichweitenprüfung und einfache NPC-Taktik bleiben in KAMPF-01/09 dokumentiert; neue Forschung baut darauf auf und behauptet nicht, dass diese fehlen.",
+   "bedingung": "Nach Abschluss und Abgleich der hybriden Kampfarchitektur; künftiges Ausrüstungs- und Fähigkeitensystem berücksichtigen. Separater Forschungsauftrag und spätere Nutzerfreigabe erforderlich.",
+   "leitplanke": "Nur für den jeweiligen NPC zugängliche Informationen, keine Kenntnis versteckter Spielerwerte oder -fähigkeiten, keine allwissende Anpassung an den Spielerbuild. Legale Engine-Aktionen, Spielerfreiheit und NPC-Autonomie erhalten; möglichst deterministisch, datenbasiert und ohne zusätzliche Modellaufrufe bzw. individuelle Programmierung jedes Gegners.",
+   "einwaende": [],
+   "spielerwunsch": "Nutzer möchte NPC Combat KI als zukünftiges Forschungsthema festhalten: wann NPCs welche Attacken gegen wen einsetzen und warum (16.12.2026).",
+   "forschung": "",
+   "codebelege": [],
+   "siehe": [
+    "KAMPF-01",
+    "KAMPF-04",
+    "KAMPF-09",
+    "KAMPF-18",
+    "KAMPF-19",
+    "KAMPF-24",
+    "PROG-15",
+    "PARTY-01"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Bestehende Kampf- und Gruppenmechanik (fachlicher Bezug)",
+     "recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/02_KAMPF_DUNGEON_SOLO_PARTY.md"
+    ],
+    [
+     "Ausrüstungsforschung: Abhängigkeit von der Kampfarchitektur",
+     "recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/05_Machbarkeit.md"
+    ]
+   ]
+  },
+  {
    "id": "NPC-17",
    "domaene": "NPC",
    "titel": "Kuratierter lokaler NPC-Namenspool mit kleiner Narratorauswahl unbenutzter Namen",

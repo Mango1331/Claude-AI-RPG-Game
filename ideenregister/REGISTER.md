@@ -1111,6 +1111,19 @@
 - **Siehe:** [ENT-449](#ent-449), [NPC-06](#npc-06), [KAMPF-18](#kampf-18), [PARTY-01](#party-01), [ENT-307](#ent-307)
 - **Belege:** [User29-Verbesserungspatch, Fachplan](../recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten) · [User29, Runordner mit Reviews](../testrun_10b/user-20261212-092111-287/README.md) · [User29-Verbesserungspatch, Umsetzung und interne Abnahme (P06, Experiment .288, nicht übernommen)](../recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md)
 
+<a name="kampf-25"></a>
+
+### KAMPF-25 · NPC Combat AI – taktisches und individuelles Kampfverhalten
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** gewünscht – Nutzer (GPT-Chat, 16.12.2026) (Als eigenständige Zukunftsidee zur Forschung festhalten; kein laufender Forschungs- oder Implementierungsauftrag. Keine konkrete KI-Architektur beschlossen.) · **Forschung:** –
+- **Offener Rest:** Ergebnisoffene Grundlagenforschung zu modularer Kampf-KI für Gegner, Monster, NPCs und Begleiter. Ziel- und Fähigkeitswahl (wann, gegen wen und warum), Positionierung, HP/MP/STA, Selbsterhaltung, Flucht/Kapitulation, Gruppenkoordination, Persönlichkeit, Intelligenz, Kampferfahrung, Ausrüstung und Bossverhalten untersuchen. Utility AI, Behavior Trees, Zustandsmaschinen und hybride Ansätze vergleichen; datenbasierte Verhaltensprofile als GPT-Hypothese, nicht als Festlegung. Unterschiedliche Typen und Individuen sollen unterschiedlich, nachvollziehbar und nicht immer optimal handeln.
+- **Beobachtung:** Bestehende Initiative, Legalitäts-/Reichweitenprüfung und einfache NPC-Taktik bleiben in KAMPF-01/09 dokumentiert; neue Forschung baut darauf auf und behauptet nicht, dass diese fehlen.
+- **Bedingung:** Nach Abschluss und Abgleich der hybriden Kampfarchitektur; künftiges Ausrüstungs- und Fähigkeitensystem berücksichtigen. Separater Forschungsauftrag und spätere Nutzerfreigabe erforderlich.
+- **Leitplanke:** Nur für den jeweiligen NPC zugängliche Informationen, keine Kenntnis versteckter Spielerwerte oder -fähigkeiten, keine allwissende Anpassung an den Spielerbuild. Legale Engine-Aktionen, Spielerfreiheit und NPC-Autonomie erhalten; möglichst deterministisch, datenbasiert und ohne zusätzliche Modellaufrufe bzw. individuelle Programmierung jedes Gegners.
+- **Spielerwunsch:** Nutzer möchte NPC Combat KI als zukünftiges Forschungsthema festhalten: wann NPCs welche Attacken gegen wen einsetzen und warum (16.12.2026).
+- **Siehe:** [KAMPF-01](#kampf-01), [KAMPF-04](#kampf-04), [KAMPF-09](#kampf-09), [KAMPF-18](#kampf-18), [KAMPF-19](#kampf-19), [KAMPF-24](#kampf-24), [PROG-15](#prog-15), [PARTY-01](#party-01)
+- **Belege:** [Bestehende Kampf- und Gruppenmechanik (fachlicher Bezug)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/02_KAMPF_DUNGEON_SOLO_PARTY.md) · [Ausrüstungsforschung: Abhängigkeit von der Kampfarchitektur](../recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/05_Machbarkeit.md)
+
 ## MON – Monster und Beute
 
 <a name="mon-01"></a>

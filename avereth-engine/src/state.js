@@ -317,7 +317,7 @@ export function applyEvent(state, e) {
             state.scene.concealed = d.ids.slice();
             break;
         case 'time.advanced':
-            if(d.why==='travel')bookRoadWindows(state,d.minutes);
+            if(d.why==='travel')bookRoadWindows(state,d.minutes,d.travelSeq);
             if(d.why==='travel' && d.passage)state.scene.passage=clone(d.passage);
             state.clock.minute += d.minutes;
             if (state.social && SOCIAL_REST.has(d.why)) socialRest(state, d.minutes);

@@ -733,24 +733,25 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     // Arch-P5 fix (category A, §13.4.4): the part of the minutes still to be credited (bookedLeft) that is the travel time of
     // his ways – a span the answer gives to an activity is not credited against it (case 'time')
     let wayLeft = wayUsed;
-    function roadEvents(minutes, travellers, passage) {
+    function roadEvents(minutes, travellers, passage, seq) {
         const owner = step;
         step = {kind:'engine'};
         for (const e of travelTimeEvents(s, content, minutes, travellers)) {
             if(passage && e.t==='time.advanced')e.d.passage=passage;
+            if(seq!=null && s.pulse?.road?.stages && e.t==='time.advanced')e.d.travelSeq=seq;
             emit(e);
         }
         step = owner;
         timeUsed += minutes;
         wayUsed += minutes;
     }
-    function bookRoadTime(minutes, travellers, interrupted) {
+    function bookRoadTime(minutes, travellers, interrupted, seq) {
         roadMeasured = true;
         const credit = Math.min(toldWay, minutes || 0);
         toldWay -= credit;
         minutes = (minutes || 0) - credit;
         if (!minutes) return;
-        roadEvents(minutes, travellers, passageAt(interrupted,s.scene.at,minutes));
+        roadEvents(minutes, travellers, passageAt(interrupted,s.scene.at,minutes),seq);
         // the reply's own time for the same way is credited against it first (case 'time')
         bookedLeft += minutes;
         wayLeft += minutes;
@@ -1773,7 +1774,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         // NPC E2-A (R1): the known people the report shows at this way's place are there with him
         if (!short) for (const m of expected[String(g.seq)]?.met || []) admitPresence(m.who, { seq: g.seq, type: 'expected', met: m });
         // The pre-move quote includes credit from a previous interruption.
-        if (auth.c) bookRoadTime(s.scene.at===to?charge:arrivalFloor(s, content, from, s.scene.at), ['pc', ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)]);
+        if (auth.c) bookRoadTime(s.scene.at===to?charge:arrivalFloor(s, content, from, s.scene.at), ['pc', ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)],null,g.seq);
         return !short;
     };
     // User30 .289 (A1, C30-09): the town of a way's goal (a place inside a settlement he is not in) that the report's halt
@@ -1847,7 +1848,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             const setOut = following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who);
             const at = bookOnTheWay(g, leg.with, { minutes: share, setOut: true, land: roadRealm(s,plan,share) }) ? s.scene.at : null;
             leg.booked.stop = at;
-            if (auth.c) bookRoadTime(share, [...new Set(['pc', ...setOut, ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)])],plan);
+            if (auth.c) bookRoadTime(share, [...new Set(['pc', ...setOut, ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)])],plan,g.seq);
             break;
         }
         if (reportHalt?.g === g) {
@@ -1885,7 +1886,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             const out = bookOnTheWay(g, Array.isArray(expected[String(g.seq)]?.with) ? expected[String(g.seq)].with : [], { minutes: said ?? 0, land: roadRealm(s,plan,told??Math.floor(floor/2)) });
             if (out) goOnGoal(g);
             // (Arch-P5 fix: a way he went on alone is his time alone)
-            if (auth.c) bookRoadTime(told ?? Math.floor(floor / 2), ['pc', ...(g.solo ? [] : following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who))],plan);
+            if (auth.c) bookRoadTime(told ?? Math.floor(floor / 2), ['pc', ...(g.solo ? [] : following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who))],plan,g.seq);
             moves.halt = (moves.halt || 0) + 1;
             break;
         }
@@ -2761,7 +2762,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                         }
                         const atStop = haltOpen && !haltPlaceTold;
                         if (atStop) haltPlaceTold = true;
-                        else if (auth.c) bookRoadTime(charge, ['pc', ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)]);
+                        else if (auth.c) bookRoadTime(charge, ['pc', ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)],null,found?.seq);
                         moves.alaric_here = (moves.alaric_here || 0) + 1;
                         step = previousStep;
                     } else if (r.id !== s.scene.at && s.places[r.id]) placeNotBooked(d, r.id);

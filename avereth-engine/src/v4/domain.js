@@ -156,15 +156,19 @@ function rememberPulse(st,d){
 
 // The player record contains a forecast. A shorter reported journey may
 // consume only a prefix. Never count future windows on the next leg.
-export function bookRoadWindows(state,minutes){
+export function bookRoadWindows(state,minutes,seq){
     const st=state.pulse,road=st?.road;
     if(!road || road.turn!==state.turn)return;
-    for(const [after,kind] of road.checks){
+    const stage=road.stages?.[0];
+    if(stage && stage.seq!==seq)return;
+    const checks=stage?.checks??road.checks;
+    for(const [after,kind] of checks){
         if(after>minutes)break;
         rememberPulse(st,{turn:road.turn,frame:'travel',exposure:'travel',kind,open:!!kind,
-            halt:road.halt && after===road.checks.at(-1)[0]});
+            halt:road.halt && (!stage || road.stages.length===1) && after===checks.at(-1)[0]});
     }
-    delete st.road;
+    if(stage && minutes===stage.minutes && road.stages.length>1)road.stages.shift();
+    else delete st.road;
 }
 
 /** Apply one V4 event in place (called by state.js applyEvent). */
@@ -179,7 +183,13 @@ export function applyDomainEvent(state, e) {
             if (e.t === 'pulse.rolled') {
                 if(d.road){
                     st.road={turn:d.turn,checks:clone(d.road.checks),halt:d.halt};
-                    if(d.road.booked)bookRoadWindows(state,d.road.booked);
+                    if(d.road.stages){
+                        st.road.stages=clone(d.road.stages);
+                        for(const part of d.road.stages){
+                            if(!part.booked)break;
+                            bookRoadWindows(state,part.booked,part.seq);
+                        }
+                    }else if(d.road.booked)bookRoadWindows(state,d.road.booked);
                 }else rememberPulse(st,d);
             } else st.pause = { at: d.at, turn: d.turn };
             break;

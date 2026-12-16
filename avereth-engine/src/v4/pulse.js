@@ -275,6 +275,37 @@ export function pulseClaimPause(s, content, ctx, emit, c, minutes, ordered, dice
     return cut;
 }
 
+// Extend one PULSE decision only across consecutive, fully priced journeys.
+// The previous destination is the next origin even while both arrivals are
+// waiting for the same World reply. No move, clock event or new roll here for
+// minutes already covered. A refused later GO can restore its predecessor.
+function extendRoadClaim(s, content, ctx, ordered, exposure) {
+    const prior=ctx.pulse.claim, parts=prior?.parts, last=parts?.at(-1);
+    const leg=exposure.leg, go=leg.go;
+    if(!last || prior.emitted || prior.d?.halt || !ctx.auth.gos.every(g=>g.booked || parts.some(p=>p.leg.go===g)))return;
+    if(last.leg.seq+1!==leg.seq || ctx.auth.gos.at(-1)!==last.leg.go || last.leg.go.mode!=='travel'
+        || last.leg.go.after || last.leg.go.stop || last.leg.go.enter || go.after || typeof go.to!=='string')return;
+    if(dynamicReason(s,ctx,ordered,exposure,true) || heldThreats(s,go).length)return;
+    const from=last.leg.go.to;
+    const plan=travelPlan(s,content,from,go.to);
+    if(!mappedRoad(plan))return;
+    leg.from=from;
+    leg.minute=last.leg.minute+last.minutes;
+    const d=roadPulse(s,content,exposure,plan,parts);
+    const next=[...parts,{leg,minutes:plan.minutes,checks:d?.road.checks||[]}];
+    // Keep an earlier passing window if the next stretch was quiet. A
+    // later opening takes the single hint slot and carries earlier colour.
+    if(!d || (!d.open && prior.d?.open))return {...prior,parts:next,prior};
+    if(prior.d?.passing){
+        const prev=prior.d.road;
+        const earlier=[...prev.before,prev.site].map(x=>({...x,step:x.step??prior.d.leg}));
+        d.road.before=[...earlier,...d.road.before].slice(-3);
+    }
+    return {exposure,reason:null,held:[],d,emitted:false,parts:next,prior};
+}
+const mappedRoad=plan=>plan && plan.legs.some(l=>['road','wild','overland'].includes(l.kind));
+
+
 /**
  * .278 B1 (1A/1B, Fachplan B §3.1–3.2, V-a): a handler authorized a leg of a journey; when it is the first exposure of
  * the message its window is decided now, before the steps that depend on the way (the gate, its fee, the Dungeon's
@@ -288,10 +319,12 @@ export function pulseClaimLeg(s, content, ctx, emit, c, go, ordered) {
     const P = ctx.pulse;
     if (!P) return null;
     pulseLeg(ctx, c, go, s);
-    // the first exposure of the message decides; a pause or a leg before this one already claimed the window
-    if (P.claim || P.legs.length > 1 || P.pauses.length) return null;
+    if (P.pauses.length || (P.legs.length>1 && !P.claim)) return null;
     const exposure = { type: 'travel', seq: c.seq ?? 0, leg: P.legs.at(-1) };
-    P.claim = settle(s, content, ctx, emit, ordered, exposure, true);
+    const claim=P.claim?extendRoadClaim(s,content,ctx,ordered,exposure)
+        :settle(s, content, ctx, emit, ordered, exposure, true);
+    if(!claim)return null;
+    P.claim=claim;
     P.legClaim = true;
     // the leg out of a Dungeon is out in the land: PULSE's own rule for newcomers there (the Dungeon's stays inside)
     if (P.claim.d) P.governs = true;
@@ -309,7 +342,11 @@ export function pulseReleaseLeg(ctx, go) {
     const P = ctx.pulse;
     if (!P) return;
     P.legs = P.legs.filter((leg) => leg.go !== go);
-    if (P.legClaim && P.claim?.exposure?.leg?.go === go && !P.claim.emitted) { P.claim = null; P.legClaim = false; }
+    const last=P.claim?.parts?.at(-1)?.leg ?? P.claim?.exposure?.leg;
+    if(P.legClaim && last?.go===go && !P.claim.emitted){
+        P.claim=P.claim.prior??null;
+        P.legClaim=!!P.claim;
+    }
 }
 
 /**
@@ -784,10 +821,14 @@ function dynamicReason(s, ctx, ordered, exposure, early = false) {
 // One authorization, one narrator call and one primary decision. Forecast
 // additional passing windows only up to the first real stop. The reducer
 // applies streaks and memory only for the minutes subsequently booked.
-export function roadPulse(s,content,exposure,plan){
+export function roadPulse(s,content,exposure,plan,prior=[]){
     const start=exposure.leg.minute,frame='travel',region=PULSE_REGION[frame];
     const evidence=roadEvidence(s,plan),checks=[],passing=[];
     let count=s.pulse?.counts?.[region]??0,recent=s.pulse?.recent||[],primary;
+    for(const part of prior)for(const [,kind] of part.checks){
+        count=kind?0:count+1;
+        if(kind)recent=[...recent,{kind}].slice(-4);
+    }
     for(const {after,roll,draw} of roadWindows(seedOf(s),start,plan.minutes)){
         const road=evidence(after),phase=phaseAt(start+after);
         const {base:legacy}=frameOf(s,content,{...exposure,phase});
@@ -795,7 +836,7 @@ export function roadPulse(s,content,exposure,plan){
         const cap=content.rules.pulse.additive?.cap??100;
         const p=Math.min(cap,Math.max(0,chance.p+road.modifier));
         const kind=roll<p?kindOf(s,content,frame,phase,{...exposure,road,draw},recent):null;
-        const d={v:PULSE_VERSION,turn:s.turn,at:road.at||s.scene.at,exposure:frame,frame,phase,
+        const d={v:PULSE_VERSION,turn:s.turn,at:road.at||exposure.leg.from||s.scene.at,exposure:frame,frame,phase,
             base:chance.base,region,misses_before:count,p,roll,open:!!kind,kind,leg:exposure.leg.seq};
         classifyTravel(d);
         checks.push([after,kind]);
@@ -827,14 +868,16 @@ function classifyTravel(d){
 
 function roadLine(s,d,to){
     const {site,before,minutes}=d.road;
-    const where=x=>`+${x.after} min (${x.phase}, ${x.type}${x.at?', '+placeName(s,x.at):''})`;
-    const start=`THE ROAD — ${minutes} min to ${to} on this leg. No visits or discoveries en route. `;
+    const where=x=>`${x.step?'step '+x.step+' ':''}+${x.after} min (${x.phase}, ${x.type}${x.at?', '+placeName(s,x.at):''})`;
+    const legs=d.road.stages?.map(x=>`step ${x.seq} ${x.minutes} min`).join(', ');
+    const start=legs?`THE ROAD — ${legs}. The main window is on step ${d.leg} toward ${to}. No extra stops. `
+        :`THE ROAD — ${minutes} min to ${to} on this leg. No visits or discoveries en route. `;
     if(!d.open)return start+'Quiet journey. Carry him through without interruption.';
     const prior=before.length?'Briefly in passing, no stops or actions: '+before.map(x=>where(x)+' '+x.kind).join(', ')+'. ':'';
     const cue=d.kind==='obstacle'?(d.halt?'blocked way, no foe':'difficult footing, no foe'):KIND_TEXT[d.kind];
     const local=site.species?' Local species if relevant: '+site.species+'.':'';
-    const end=d.halt?`Stop here after ${site.after} min, short of ${to}. No later steps. His response is his choice.`:
-        `In passing only. No turn aside, action or trade. Continue to ${to} in this reply.`;
+    const end=d.halt?`Stop here after ${site.after} min${legs?' of step '+d.leg:''}, short of ${to}. No later steps. His response is his choice.`:
+        `In passing only. No turn aside, action or trade. Continue to ${to}${legs?' and complete the remaining authorized steps':''} in this reply.`;
     return start+prior+'PULSE at '+where(site)+' — '+cue+'.'+local+' '+end;
 }
 
@@ -849,7 +892,7 @@ function settle(s, content, ctx, emit, ordered, exposure, early = false) {
     if (exposure.type === 'pause') exposure.safety = pauseSafety(s, content, s.scene.at, exposure.command || null);
     const target=exposure.leg?.go?.to;
     const plan=exposure.type==='travel' && typeof target==='string' && travelPlan(s,content,s.scene.at,target);
-    const mapped=plan && plan.legs.some(l=>['road','wild','overland'].includes(l.kind));
+    const mapped=mappedRoad(plan);
     // Repeating "continue" cannot skip a paid stretch after a halt.
     let reason = (mapped && P.reason==='repeat'?null:P.reason) || dynamicReason(s, ctx, ordered, exposure, early);
     const held = !reason ? heldThreats(s, exposure.leg?.go) : [];
@@ -870,7 +913,8 @@ function settle(s, content, ctx, emit, ordered, exposure, early = false) {
         const forced = (Array.isArray(R.force) ? R.force : [R.force]).find((f) => f && typeof f.open === 'boolean' && (!f.when || input.includes(f.when))) || null;
         if(mapped && !forced){
             d=roadPulse(s,content,exposure,plan);
-            const out={exposure,reason:d?null:'between_windows',held,d:d||null,emitted:false};
+            const parts=[{leg:exposure.leg,minutes:plan.minutes,checks:d?.road.checks||[]}];
+            const out={exposure,reason:d?null:'between_windows',held,d:d||null,emitted:false,parts};
             if(!early)emitDecision(s,content,emit,out);
             return out;
         }
@@ -915,7 +959,11 @@ function emitDecision(s, content, emit, out) {
         const motif = placeMotif(s, content, out.d, out.exposure);
         if (motif) out.d.place_motif = motif;
     }
-    if(out.d?.road && out.exposure.leg.go.booked_min)out.d.road.booked=out.exposure.leg.go.booked_min;
+    if(out.d?.road && out.parts?.length>1){
+        out.d.road.stages=out.parts.map(({leg,minutes,checks})=>({
+            seq:leg.seq,minutes,checks,...(leg.go.booked_min?{booked:leg.go.booked_min}:{})
+        }));
+    }else if(out.d?.road && out.exposure.leg.go.booked_min)out.d.road.booked=out.exposure.leg.go.booked_min;
     if (out.d) emit({ t: 'pulse.rolled', d: out.d });
     // package B: the wandering minion's reservation, the turn's one encounter reference (living.js slotForNew reads it)
     const w = out.d?.wander;

@@ -155,3 +155,72 @@ test('Geographic PULSE · live evidence and motif at a visited site only, no ext
         }
     }
 });
+
+const crown='loc.crownheart',raft='town.raft-end';
+const sequence=(g,...ids)=>say(g,'I walk to '+ids.join(' then ')+'.',...ids.map(to=>({type:'go',to})));
+const decision=g=>g.chat.findLast(m=>m.is_user).extra.avereth.events.filter(e=>e.t==='pulse.rolled');
+const charged=r=>r.record.events.filter(e=>e.t==='time.advanced').map(e=>[e.d.travelSeq,e.d.minutes]);
+
+test('Chained GO · halt on the second leg cuts the third, replay remembers both windows',async()=>{
+    const g=await sample(667),start=g.state().clock.minute;
+    await sequence(g,crown,dest,raft);
+    const o=outcomeOf(g),p=o.auth.pulse;
+    assert.equal(decision(g).length,1);
+    assert.equal(p.leg,2);
+    assert.equal(p.road.site.after,15);
+    assert.deepEqual(p.road.before.map(x=>[x.step,x.after,x.kind]),[[1,12,'meeting']]);
+    assert.equal(o.resolutions[2].reason,'road halted');
+    assert.equal(o.auth.gos.length,2);
+    const r=await g.reply('Travellers wave. Beyond Crownheart a hostile group bars the way.',{
+        expected:{1:{arrived:true,at:crown,with:null},2:{arrived:false,at:null,with:null}},deltas:[]});
+    assert.deepEqual(charged(r),[[1,60],[2,15]]);
+    const s=foldChat(JSON.parse(JSON.stringify(g.chat))).state;
+    assert.equal(s.clock.minute-start,75);
+    assert.equal(s.scene.at,stop);
+    assert.equal(s.scene.passage.from,crown);
+    assert.equal(trip(s).minutes,100);
+    assert.equal(s.places[raft].known,'reported');
+    assert.deepEqual(s.pulse.recent.map(x=>[x.kind,x.halt]),[['meeting',false],['danger',true]]);
+    assert.equal(s.pulse.road,undefined);
+});
+
+for(const seed of [2,82])test('Chained GO · same timed checks as a single trip, even on a quiet last leg · '+seed,async()=>{
+    const g=await sample(seed),s=g.state(),whole=decide(s);
+    await sequence(g,crown,raft,dest);
+    const [e]=decision(g);
+    const expected={},stages=e.d.road.stages;
+    let offset=0;
+    const checks=stages.flatMap(({minutes,checks})=>{
+        const values=checks.map(([minute,kind])=>[offset+minute,kind]);
+        offset+=minutes;
+        return values;
+    });
+    assert.equal(stages.length,3);
+    assert.deepEqual(checks,whole.road.checks);
+    assert.equal(e.d.halt,seed===2);
+    assert.equal(e.d.leg,seed===2?3:2);
+    for(const [i,id] of [crown,raft,dest].entries()){
+        const arrived=i!==2 || !e.d.halt;
+        expected[i+1]={arrived,at:arrived?id:null,with:null};
+    }
+    const r=await g.reply(e.d.halt?'After Raft End you are stopped.':'You reach Matwick.',{expected,deltas:[]});
+    assert.deepEqual(charged(r),[[1,60],[2,55],[3,e.d.halt?57:60]]);
+    const end=g.state();
+    assert.equal(end.clock.minute-s.clock.minute,e.d.halt?172:175);
+    assert.deepEqual(end.pulse.recent.map(x=>x.kind),checks.map(([,kind])=>kind).filter(Boolean));
+    assert.equal(end.pulse.counts.outdoor,e.d.halt?0:2);
+    assert.equal(end.pulse.road,undefined);
+});
+
+test('Chained GO · an earlier reported halt cancels the later forecast',async()=>{
+    const g=await sample(82);
+    await sequence(g,crown,raft,dest);
+    assert.equal(outcomeOf(g).auth.pulse.leg,2);
+    const r=await g.reply('The road is cut before Crownheart.',{
+        expected:{1:{arrived:false,at:null,with:null}},
+        deltas:[{type:'halt',step:1,reason:'A fallen tree blocks the lane.',minutes:25,seq:1}]});
+    assert.deepEqual(charged(r),[[1,25]]);
+    assert.equal(g.state().scene.passage.to,crown);
+    assert.equal(g.state().pulse.road,undefined);
+    assert.deepEqual(g.state().pulse.recent,[]);
+});

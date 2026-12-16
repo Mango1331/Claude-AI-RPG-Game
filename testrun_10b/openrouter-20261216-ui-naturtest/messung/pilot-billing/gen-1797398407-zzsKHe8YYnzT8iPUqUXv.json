@@ -1,0 +1,1 @@
+{"id":"gen-1797398407-zzsKHe8YYnzT8iPUqUXv","model":"z-ai/glm-5.3-flash-20260826","created_at":"2026-12-16T05:20:07.443Z","provider_name":"Wafer","total_cost":0.000682348,"native_tokens_prompt":12050,"native_tokens_completion":1009,"native_tokens_reasoning":496,"native_tokens_cached":9408,"latency":755,"generation_time":46821,"finish_reason":"stop"}

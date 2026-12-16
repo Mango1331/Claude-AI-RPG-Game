@@ -1,0 +1,123 @@
+diff --git a/avereth-engine/tools/st_live/live/campaign.mjs b/avereth-engine/tools/st_live/live/campaign.mjs
+index be71ee97..e11f6f49 100644
+--- a/avereth-engine/tools/st_live/live/campaign.mjs
++++ b/avereth-engine/tools/st_live/live/campaign.mjs
+@@ -291,6 +291,7 @@ async function run() {
+         console.error(JSON.stringify({step:ctx.step,totals:tape.totals,roles:tape.calls?.map(c=>c.role),failed:true}));
+         if (paid) {
+             const reason=tape.fault?.message || e.message;
++            console.error('diagnostic',reason.slice(0,200));
+             const kind=/budget|unapproved role/.test(reason)?'budget or role':/save|revision/.test(reason)?'persistence':
+                 /response|provider|cost|usage/.test(reason)?'provider or billing':
+                 /failed extraction/.test(reason)?'extraction':/navigation without progress/.test(reason)?'no progress':
+diff --git a/avereth-engine/tools/st_live/live/campaign_calls.mjs b/avereth-engine/tools/st_live/live/campaign_calls.mjs
+index 6b2e227b..2a4ef238 100644
+--- a/avereth-engine/tools/st_live/live/campaign_calls.mjs
++++ b/avereth-engine/tools/st_live/live/campaign_calls.mjs
+@@ -1,3 +1,34 @@
++import fs from 'node:fs';
++import {setTimeout as wait} from 'node:timers/promises';
++
++// A private mailbox for the operator. Only the normal visible screen goes out.
++async function direct(ref) {
++    const path=process.env.MAIL;
++    const start=performance.now();
++    const screen=JSON.parse(ref.request.messages.at(-1).content).screen;
++    fs.writeFileSync(path+'.tmp',JSON.stringify({id:ref.id,screen}),{mode:0o600});
++    fs.renameSync(path+'.tmp',path+'.view');
++    while (!fs.existsSync(path+'.choice')) await wait(60);
++    const {id,decision}=JSON.parse(fs.readFileSync(path+'.choice'));
++    fs.unlinkSync(path+'.choice');
++    if(id!==ref.id) throw Error('stale operator choice');
++    return {...ref,model:'local/codex',response:{model:'local/codex',text:JSON.stringify(decision),
++        ms:Math.round(performance.now()-start),input:0,output:0,tokens:0,usd:0,finish:'stop'}};
++}
++
++// One append-only account for all paid calls, including any interrupted step.
++// The exclusive reservation remains locked on unknown completion.
++function meter(event){
++    const file=process.env.ACCOUNT;
++    if(event.reserve){
++        fs.writeFileSync(file+'.lock',event.id,{flag:'wx',flush:true});
++        const rows=fs.readFileSync(file,'utf8').trim().split('\n').filter(Boolean).map(x=>JSON.parse(x));
++        if(rows.length%2 || rows.some((r,i)=>i%2 && (!cost(r.usd)||r.id!==rows[i-1].id)) ||
++            rows.reduce((a,r)=>a+(r.usd??0),0)+event.reserve>4.95) throw Error('global budget');
++    } else if(fs.readFileSync(file+'.lock','utf8')!==event.id) throw Error('account mismatch');
++    fs.writeFileSync(file,JSON.stringify(event)+'\n',{flag:'a',flush:true});
++    if(!event.reserve) fs.unlinkSync(file+'.lock');
++}
+ import {createHash, randomUUID} from 'node:crypto';
+ import http from 'node:http';
+ import {roleOf} from './calls.mjs';
+@@ -84,9 +115,11 @@ export class Tape {
+             if (!this.id || !Array.isArray(body.messages) || body.stream) throw Error('unexpected request');
+             this.pending=true;
+             const request=safe(Object.fromEntries(keys.filter(k=>body[k]!==undefined).map(k=>[k,body[k]])),this.key);
++            if(role!=='player' && !this.stub && (!this.expected || this.expected[0]?.model==='local/codex')) request.reasoning_effort='low';
+             const ref={id:this.id+'/'+this.calls.length,role,request};
+             let entry;
+-            if (this.expected) {
++            if(!this.expected && role==='player' && this.key) entry=safe(await direct(ref),this.key);
++            else if (this.expected) {
+                 entry=this.expected[this.calls.length];
+                 if (!entry || hash(ref)!==hash({id:entry.id,role:entry.role,request:entry.request}) ||
+                     typeof entry.response?.text !== 'string') throw Error('missing or mismatched response '+ref.id+' '+role);
+@@ -96,12 +129,18 @@ export class Tape {
+                 const model=this.stub ? 'stub-model' : this.reserve(role,request);
+                 if (!this.stub) this.beforeDispatch({id:ref.id,role,reserved:this.config.models[role]});
+                 const url=this.stub ? this.stub.url+'/chat/completions' : 'https://openrouter.ai/api/v1/chat/completions';
+-                const provider=this.stub ? undefined : priceCap(this.config.models[role]);
++                const provider=this.stub ? undefined : {order:['wafer/us'],only:['wafer/us'],allow_fallbacks:false,
++                    max_price:{prompt:0.042,completion:0.184,request:0}};
++                if(!this.stub){
++                    if(model!=='z-ai/glm-5.3-flash') throw Error('model');
++                    meter({id:ref.id,role,reserve:Math.max(0.20,this.config.models[role].usdPerCall),provider,at:Date.now()});
++                    fs.writeFileSync(process.env.MAIL+'.last',JSON.stringify(ref),{mode:0o600});
++                }
+                 const start=performance.now();
+                 const r=await fetch(url,{method:'POST',redirect:'error',signal:AbortSignal.timeout(90000),
+                     headers:{'content-type':'application/json',...(!this.stub ? {authorization:'Bearer '+this.key} : {})},
+                     body:JSON.stringify({...request,model,...(!this.stub ? {provider,usage:{include:true}} : {})})});
+-                if (!r.ok) throw Error('provider status '+r.status);
++                if (!r.ok) {console.error('HTTP',r.status); throw Error('provider status '+r.status);}
+                 const {choices,usage,model:actual,id:generation,provider:servedBy}=await r.json();
+                 const ms=Math.round(performance.now()-start);
+                 const text=choices?.[0]?.message?.content;
+@@ -109,11 +148,16 @@ export class Tape {
+                     throw Error('incomplete provider response or missing usage');
+                 const response={text,model:actual,ms,...(!this.stub ? {generation,servedBy} : {}),finish:choices[0].finish_reason,
+                     input:usage.prompt_tokens,output:usage.completion_tokens,tokens:usage.total_tokens,usd:this.stub?0:usage.cost};
+-                if (!this.stub) validateCharge(this.config.models[role],response);
++                if (!this.stub) {
++                    fs.writeFileSync(process.env.MAIL+'.last',JSON.stringify(safe({...ref,model,response,usage},this.key)),{mode:0o600});
++                    validateCharge(this.config.models[role],response);
++                    if(!generation || servedBy!=='Wafer') throw Error('provider identity');
++                    meter({id:ref.id,generation,servedBy,usage,usd:response.usd,ms,at:Date.now()});
++                }
+                 entry=safe({...ref,model,response},this.key);
+             }
+             const {response}=entry;
+-            if (!integer(response.tokens) || !cost(response.usd)) throw Error('invalid recorded usage');
++            if (entry.model!=='local/codex' && !integer(response.tokens) || !cost(response.usd)) throw Error('invalid recorded usage');
+             this.totals.calls++;
+             this.totals.tokens+=response.tokens;
+             this.totals.usd+=response.usd;
+diff --git a/avereth-engine/tools/st_live/live/campaign_trace.mjs b/avereth-engine/tools/st_live/live/campaign_trace.mjs
+index 94b8af84..a3261f3d 100644
+--- a/avereth-engine/tools/st_live/live/campaign_trace.mjs
++++ b/avereth-engine/tools/st_live/live/campaign_trace.mjs
+@@ -160,9 +160,12 @@ export function audit({head,steps,end},partial=false) {
+         }
+         for (const [n,c] of s.calls.entries()) {
+             if (c.id!==id+'/'+n || !c.role || !Array.isArray(c.request.messages) || typeof c.response?.text!=='string' || !c.response.text.trim() ||
+-                !Number.isSafeInteger(c.response.tokens) || c.response.tokens<=0 || !Number.isFinite(c.response.usd) ||
++                !Number.isSafeInteger(c.response.tokens) || (c.response.tokens<=0 && c.model!=='local/codex') || !Number.isFinite(c.response.usd) ||
+                 c.response.usd<0 || !Number.isSafeInteger(c.response.ms) || c.response.ms<0) throw Error('broken response '+id);
+-            if (budget) {
++            if (budget && c.model==='local/codex') {
++                if(n!==0 || c.response.model!==c.model || c.response.tokens!==0 || c.response.usd!==0 ||
++                    c.response.text!==JSON.stringify(s.decision)) throw Error('bad local choice');
++            } else if (budget) {
+                 if (reserve(budget,totals,c.role,c.request)!==c.model) throw Error('model mismatch '+id);
+                 validateCharge(budget.models[c.role],c.response);
+             } else if (c.response.usd!==0 || c.model!=='stub-model') throw Error('charged rehearsal');

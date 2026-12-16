@@ -18,7 +18,7 @@ import { actionStatusView } from './src/action_status.js';
 //                              the narrator card's lorebook (lorebook/, docs/LOREBOOK.md) activates the right entries
 import { loadContentPack } from './src/content.js';
 import { onEdited, foldChat, foldBlock, ensureCampaign, hasCampaign, hasStoredCampaign, projectPromptHistory, messageEvents, lastPlayerIndex, lastReplyIndex, showPanel, reportRequest, applyReportAnswer, rec, setRec } from './src/host.js';
-import { RECORD_V4, prepareGenerationAsync, processReplyAny, runExtraction, applyExtraction, pendingExtraction, reopenExtraction, rereadableReply, campaignRuntime, campaignPath, campaignSupport, onEditedV4, onSwipedV4, restoreStoredReply, refreshRevisionDisplay, restoreEditedView, perfSummary } from './src/v4/runtime.js';
+import { RECORD_V4, prepareGenerationAsync, commentRound, processReplyAny, runExtraction, applyExtraction, pendingExtraction, reopenExtraction, rereadableReply, campaignRuntime, campaignPath, campaignSupport, onEditedV4, onSwipedV4, restoreStoredReply, refreshRevisionDisplay, restoreEditedView, perfSummary } from './src/v4/runtime.js';
 import { createNarratorRecovery, narratorProviderResponse, providerResponseError } from './src/v4/narrator_recovery.js';
 import { verifySavedChat } from './src/v4/continuation.js';
 import { createWorldJobs } from './src/v4/world_jobs.js';
@@ -278,11 +278,13 @@ function engineSettings() {
     return { ...s, recentTurns, engineLore: !loreFromWorldInfo(), combatStage: !!stage?.isActive?.() };
 }
 
-function postPanel(text, hud = null) {
+function postPanel(text, hud = null, prose = null) {
     const c = ctx();
+    // Kampfforschung III: a local round's commentary stands above its receipt, as prose (the message is a System one:
+    // never in the narrator's history; the next told turn hears it from the record as colour only)
     const message = {
         name: 'Avereth System', is_user: false, is_system: true, send_date: new Date().toLocaleString(),
-        mes: '```\n' + text + '\n```', extra: { type: 'comment', isSmallSys: false, avereth_panel: true },
+        mes: (prose ? `*${String(prose).replace(/\*/g, '')}*\n\n` : '') + '```\n' + text + '\n```', extra: { type: 'comment', isSmallSys: false, avereth_panel: true, ...(prose ? { avereth_comment: true } : {}) },
     };
     if (hud) showPanel(message,'',hud,{playerFacing:true});
     c.chat.push(message);
@@ -532,7 +534,17 @@ globalThis.averethInterceptor = async function (chat, contextSize, abort, type) 
             c.chat[r.index].is_system = true;
             document.querySelector(`#chat .mes[mesid="${r.index}"]`)?.setAttribute('is_system', 'true');
             if(!type || type==='normal')stage?.book(c.chat,r.index);
-            postPanel(r.panels.join('\n\n'),r.hud);
+            // Kampfforschung III: the commentary is asked while the stage plays the round (the composer waits for it);
+            // its failure leaves the receipt alone (runtime.js commentRound)
+            let said = null;
+            if (r.comment) {
+                // the round is booked: on disk before the commentary is asked (a chat left meanwhile keeps its round)
+                await saveAtOrigin(c, isCurrent);
+                setActionStatus('Kampfkommentar');
+                said = await commentRound(c.chat, r.index, content, v4Llm, { isCurrent }).catch((err) => { console.warn('[Avereth] commentary failed', err); return null; });
+                if (!isCurrent()) return;
+            }
+            postPanel(r.panels.join('\n\n'),r.hud,said?.text || null);
             await saveAtOrigin(c);
             // UI masterplan §5.5: a system action redraws the composer and the status too (the projection sees the panel)
             renderDebug();
@@ -886,11 +898,13 @@ function mountSettings() {
         <option value="v3">V3 (fact report in the reply)</option>
       </select></label>
       <label class="avereth-row" title="V4-C, the product path (V4 campaigns): one planner call reads every free-text message, in fights too (skill aliases, free target references, skills on things, several actions); a validator checks it and the engine resolves it. Off: the historical V4-A path (regex in fights, interpreter in the story). Applies to campaigns started from now on; a running campaign keeps its path.">Semantic planner (V4-C) for new campaigns <input type="checkbox" id="avereth_planner"></label>
-      <label class="avereth-row" title="Kampfregie (experiment): how HUD rounds of a fight are told. Erzählt: every round is narrated (N + X), as on the product path (the default). Hybrid: a HUD round without own words is resolved by the engine and shown on the stage and as a System panel, without a model call; the opening against people who can be talked to, turning points (a talker badly hurt or losing a comrade, an ally down or near the end, Alaric in peril, a champion badly hurt or down, the last foe, someone joins, leaves or turns) and the end of the fight are narrated, with the untold rounds in the narrator's context. Hybrid eng (N3): as Hybrid, but local only when Alaric fights alone against creatures without a mind of their own; companions, people, humanoids, flights and chases are narrated. Both hybrid modes need the stage: in the classic view every round is narrated. Mechanisch: every HUD round stays local, the end of the fight too, except Alaric's death and a development (a Skill, an offer), which are always narrated. Own words (typed text, HUD + own text, the box Runde erzählen) always open the story.">Kampfregie <select id="avereth_combatnarration">
+      <label class="avereth-row" title="Kampfregie (experiment): how HUD rounds of a fight are told. Erzählt: every round is narrated (N + X), as on the product path (the default). Hybrid: a HUD round without own words is resolved by the engine and shown on the stage and as a System panel, without a model call; the opening against people who can be talked to, turning points (a talker badly hurt or losing a comrade, an ally down or near the end, Alaric in peril, a champion badly hurt or down, the last foe, someone joins, leaves or turns) and the end of the fight are narrated, with the untold rounds in the narrator's context. Hybrid eng (N3): as Hybrid, but local only when Alaric fights alone against creatures without a mind of their own; companions, people, humanoids, flights and chases are narrated. Both hybrid modes need the stage: in the classic view every round is narrated. Mechanisch: every HUD round stays local, the end of the fight too, except Alaric's death and a development (a Skill, an offer), which are always narrated. Kommentar (Kampfforschung III): as Mechanisch, but each local round gets a short commentary (one small model call with the round's facts only, no extraction; it binds nothing). Adaptiv: a moment with people in it (who can be talked to, a known face, a companion, a boss, someone leaving or turning, the end of a fight against minds) is narrated; another turning point gets a commentary; a round without one stays on the stage alone. Own words (typed text, HUD + own text, the box Runde erzählen) always open the story.">Kampfregie <select id="avereth_combatnarration">
         <option value="narrated">Erzählt (jede Runde)</option>
         <option value="hybrid">Hybrid (Wendepunkte erzählt)</option>
         <option value="hybrid_strict">Hybrid eng (N3: allein gegen Kreaturen)</option>
         <option value="mechanical">Mechanisch (nur Bühne)</option>
+        <option value="commentary">Kommentar (jede lokale Runde kurz kommentiert)</option>
+        <option value="adaptive">Adaptiv (sozial erzählt, Wendepunkte kommentiert, sonst Bühne)</option>
       </select></label>
       <label class="avereth-row" title=".281 F5a: the engine block packed by its source register: mandatory fields never displaced, rule texts in the rules allowance, scene and continuity in the flexible budget by the situation of the turn. Off: the old packing with the context budget below."><input type="checkbox" id="avereth_contextplan"> Context plan v2</label>
       <label class="avereth-row" title=".281 F5b: the planner's and the extractor's catalogs show their directories in tiers: what the turn refers to or needs, and the known names of the message and the last reply, always in full; places, objects, contracts and people beyond the starting caps short or by name (every id stays valid); the gear market in full only in a trade. Off: the full directories of .280."><input type="checkbox" id="avereth_catalogcaps"> Directory caps (planner/extractor)</label>

@@ -479,7 +479,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const d=draft();chip.hidden=!d && !choice.hint;controls.querySelector('#avereth-action-send-row').hidden=!d;
         // Kampfregie (experiment): in a fight that is not told round by round, the player may ask for this round's story
         const narrateRow=controls.querySelector('#avereth-action-narrate-row');
-        narrateRow.hidden=!(d && (state().encounter || ['attack','phase'].includes(d.selection.kind)) && ['hybrid','hybrid_strict','mechanical'].includes(settings().combatNarration));
+        narrateRow.hidden=!(d && (state().encounter || ['attack','phase'].includes(d.selection.kind)) && ['hybrid','hybrid_strict','mechanical','commentary','adaptive'].includes(settings().combatNarration));
         if(narrateRow.hidden)narrateRow.querySelector('input').checked=false;
         chip.querySelector('span').textContent=d?.label || choice.hint || '';
         if(d)mode.value=d.mode;

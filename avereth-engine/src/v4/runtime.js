@@ -65,7 +65,7 @@ import { PLANNER_VERSION, MECH_TYPES, planContext, withContentSkills, plannerReq
 import { unlistedIntent } from './unlisted.js';
 import { crowdCount, personWords, bystanderEvents } from './settlement.js';
 import { combatChronicle, chronicleLine } from './combat_truth.js';
-import { combatNarration, combatCue, localCombatPanel, localTurnEnd, combatClock, worldLines, untoldRounds, untoldGrants, DIRECTOR_VERSION } from './combat_director.js';
+import { combatNarration, combatCue, localCombatPanel, localTurnEnd, combatClock, worldLines, untoldRounds, untoldGrants, commentRequest, commentText, proseTail, DIRECTOR_VERSION } from './combat_director.js';
 import { specialTurn, panelTurn } from './turn_kind.js';
 import { skillOf, rulesetOf } from '../content.js';
 import { incompleteOf } from './reply_hints.js';
@@ -80,6 +80,8 @@ export const LLM = {
     board: { temperature: 0.6, maxTokens: 3000 },
     plan: { temperature: 0.1, maxTokens: 2000 },
     forge: { temperature: 0.6, maxTokens: 1500 },
+    // Kampfforschung III: the short commentary of a local fight round (30–80 words asked; room for a model that runs long)
+    comment: { temperature: 0.8, maxTokens: 220 },
 };
 export const LATE_CORRECTION = 'The engine could not record what your last reply established (it was not read in time): nothing of it changed the game state. The state above is authoritative.';
 // Patch 8.2: the System line under a reply that arrived without story text (no cause is claimed: generateRaw and the
@@ -1044,7 +1046,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
                     const grants = outcome.ended ? engineGrants(end.state).map((g) => g.id) : [];
                     r.command = { panels: [localCombatPanel(end.state, content, cue, { stage: settings.combatStage !== false, world, clock })], llm: null };
                     r.combat_local = { v: DIRECTOR_VERSION, mode, reason: cue.reason, ...(seen.length ? { beats: seen } : {}), ...(world.length ? { world } : {}),
-                        ...(grants.length ? { grants } : {}), ...(clock ? { minutes: clock.d.minutes } : {}), end_ms: end.ms, ms: Date.now() - t1 };
+                        ...(grants.length ? { grants } : {}), ...(clock ? { minutes: clock.d.minutes } : {}), ...(cue.voice === 'comment' ? { voice: 'comment' } : {}), end_ms: end.ms, ms: Date.now() - t1 };
                 } else if (cue.beats.length) r.combat_cue = { v: DIRECTOR_VERSION, mode, reason: cue.reason, beats: cue.beats };
             }
         } else
@@ -1129,9 +1131,12 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
         if (r.command.posted && !lostPanel) return { action: 'abort', dirty };
         r.command.posted = true;
         setRec(msg, r);
+        // Kampfforschung III: a local round with a commentary asks for it after this answer (commentRound), while the
+        // stage plays; a regenerate asks for a new one (the round stays booked)
+        const comment = r.combat_local?.voice === 'comment';
         // .281 Etappe 7 (ENT-356): a learning goal given up by #abandon leaves the Charakter pane at once
         const updateHud = !!r.combat_local || r.events.some(e => ['stat.assigned','growth.closed','item.equipped','resource.changed','time.advanced','party.member','party.agreement'].includes(e.t));
-        return { action: 'panels', panels: r.command.panels, index: u, dirty: true,
+        return { action: 'panels', panels: r.command.panels, index: u, dirty: true, ...(comment ? { comment: true } : {}),
             ...(r.target_question?.length ? {hud:targetChoices(foldChat(chat).state,content,r.target_question,u)} : updateHud ? {hud:renderHud(foldChat(chat).state,content,hudMode(settings),{showFreePoints:true})} : {}) };
     }
     const { state, errors, failures, context } = turnBlock(chat, u, content, settings);
@@ -1154,6 +1159,36 @@ export function notExecutedCause(r) {
     const calls = r?.plan?.llm || r?.interp?.llm || [];
     if (calls.length && calls.every((x) => x.error)) return 'the planner received no answer';
     return null;
+}
+
+/**
+ * Kampfforschung III: the commentary of local round u (its record's combat_local.voice 'comment'): one short call with
+ * the round's facts only (combat_director.js commentRequest), kept in the record as combat_local.comment
+ * {text, words, ms, call, flags?} or {error, ms, call} (fail-soft: the round stays a mechanical one). No extraction, no
+ * event, no reply: the prose binds nothing. A regenerate calls it again and replaces it. Returns the kept comment, or
+ * null (no such round, or the chat moved on: nothing is written then).
+ */
+export async function commentRound(chat, u, content, llm, { isCurrent = () => true } = {}) {
+    const msg = chat[u];
+    const r = msg?.is_user ? rec(msg) : null;
+    if (r?.combat_local?.voice !== 'comment') return null;
+    const events = messageEvents(msg);
+    const outcome = events.findLast((e) => e.t === 'outcome.recorded')?.d?.outcome;
+    if (outcome?.kind !== 'combat') return null;
+    const key = JSON.stringify(events);
+    const before = foldChat(chat, u).state, after = foldChat(chat, u + 1).state;
+    const p = lastToldIndex(chat, u);
+    const previous = untoldRounds(chat, p, u, rec, messageEvents).map((x) => x.local?.comment?.text).filter(Boolean).at(-1) || null;
+    const { messages } = commentRequest(before, after, outcome, content, { previous, lastProse: p >= 0 ? proseTail(chat[p].mes) : null });
+    const a = await ask(llm, messages, 'comment');
+    // the chat moved on, or this input is no longer the round that was asked about (edited, swiped away): keep nothing
+    const cur = chat[u] === msg ? rec(msg) : null;
+    if (!isCurrent() || !cur?.combat_local || JSON.stringify(messageEvents(msg)) !== key) return null;
+    const said = a.ok ? commentText(a.content) : null;
+    const kept = said?.text ? { ...said, ms: a.ms, call: a.call } : { error: a.ok ? 'empty' : a.error, ms: a.ms, call: a.call };
+    cur.combat_local = { ...cur.combat_local, comment: kept };
+    setRec(chat[u], cur);
+    return kept;
 }
 
 // Include event payloads, not just their count: a swipe or an extraction can replace an equal-sized record.

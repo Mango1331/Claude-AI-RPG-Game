@@ -31,23 +31,45 @@
 //     (untoldGrants: runtime.js extractionRequest, world.js applyWorld), so its telling books nothing twice.
 //   - The special states of a turn come from one list (turn_kind.js), not from a list of this module's own.
 //   - A local round's receipt is compact while the stage shows it (every step stays in the stage's "Zugbilanz").
-//   - A fight's end books its duration in the Kampfregie modes (combatClock: ROUND_SECONDS a round).
+//   - A fight's end books its duration (combatClock: ROUND_SECONDS a round; since III in every mode).
 //   - Marks (marksOf) are the extension point for later gear effects and the NPC combat AI (KAMPF-25): an engine-made
 //     note on a step, with its source, shown in the receipt and the untold rounds, told by its weight.
+//
+// Kampfforschung III (experiment/combat-commentary): a short commentary instead of the narrator for a local round.
+//   'commentary'  every HUD round without own words stays local (as 'mechanical') and gets a commentary: one short model
+//                 call (commentRequest: the round's booked facts, nothing of the world, no card, no history), shown above
+//                 the receipt; no X, no reply. What is always told (his death, a development, the world) stays told.
+//   'adaptive'    the round's beats decide its voice: a social or story moment (a person who can be talked to, a known
+//                 face, a companion, a boss, someone who leaves or turns, the end of a fight against minds) is told (N + X);
+//                 a turning point without that weight (his peril, a beast's last stand, an elite hurt, a mark) gets a
+//                 commentary; a round with no beat is mechanical (no call). Own words always open the story.
+//   A commentary binds nothing: it is never extracted, never a game event; the next told turn hears the last one as
+//   colour only (combatSinceBlock). Its failure leaves the round as a mechanical one (fail-soft).
+//   One fight time in every mode (combatClock): the engine books it when a fight ends; the extractor books none for a
+//   fight turn (world.js time_authority).
 import { negotiators } from './surrender.js';
 import { turnPanel } from '../display.js';
 import { estimateTokens } from '../util.js';
+import { skillOf } from '../content.js';
 import { applyWorld } from './world.js';
 import { engineGrants } from './loot.js';
 import { slipId } from './guild.js';
 import { specialTurn, negotiating } from './turn_kind.js';
 
-export const COMBAT_NARRATION = Object.freeze(['narrated', 'hybrid', 'hybrid_strict', 'mechanical']);
-export const DIRECTOR_VERSION = 3;
+export const COMBAT_NARRATION = Object.freeze(['narrated', 'hybrid', 'hybrid_strict', 'mechanical', 'commentary', 'adaptive']);
+export const DIRECTOR_VERSION = 4;
 /** HP thresholds of the beats (a share of max HP); crossing one from above opens the story once. */
 export const THRESHOLDS = Object.freeze({ peril: 0.25, hurt: Object.freeze([0.5, 0.25]), champion: 0.5 });
-/** The weights a mode tells: 'always' (his death, a development), 'beat' (a turning point), 'scope' (outside N3). */
-export const TOLD = Object.freeze({ mechanical: Object.freeze(['always']), hybrid: Object.freeze(['always', 'beat']), hybrid_strict: Object.freeze(['always', 'beat', 'scope']) });
+/**
+ * The weights a mode tells: 'always' (his death, a development), 'beat' (a turning point), 'scope' (outside N3),
+ * 'social' (adaptive only: a beat with people in it, socialBeat).
+ */
+export const TOLD = Object.freeze({ mechanical: Object.freeze(['always']), hybrid: Object.freeze(['always', 'beat']), hybrid_strict: Object.freeze(['always', 'beat', 'scope']),
+    commentary: Object.freeze(['always']), adaptive: Object.freeze(['always', 'social']) });
+/** The modes whose local rounds may get a commentary (commentRequest); which rounds: combatCue's `voice`. */
+export const COMMENT_MODES = Object.freeze(['commentary', 'adaptive']);
+/** The commentary's length in words: the request's guide, and the display's hard cut (a cut ends at a sentence). */
+export const COMMENT_WORDS = Object.freeze({ min: 30, max: 80, cut: 120 });
 /** The registered cap of the source combat_since in tokens (context_sources.js); the block keeps itself within it. */
 export const SINCE_CAP = 420;
 /** The seconds one fight round stands for (combatClock): a fight of up to six rounds takes a minute. */
@@ -83,6 +105,8 @@ const crossedAny = (b, a, limits) => limits.some((x) => crossed(b, a, x));
 const baseline = (enc) => ({ combatants: Object.fromEntries(Object.entries(enc.combatants).map(([id, c]) => [id, { ...c, current: { ...c.current, hp: c.fixed?.max_hp ?? c.current.hp, defeated: false, escaped: false, surrendered: false, peace: false } }])) });
 /** A foe with a mind of its own (combat.js tactical): a person's sheet, a sapient creature, a humanoid body plan. */
 const minded = (c, after, content) => c.model === 'character' || !!c.fixed?.sapient || !!content?.monsters?.loot?.anchors?.[after?.entities?.[c.id]?.profile?.anchor]?.humanoid;
+/** A face Alaric knows: in his party, or someone a booked memory has him share a moment with (knowledge.js sharedHistory). */
+const known = (state, id) => id !== 'pc' && (!!state?.party?.members?.[id] || (state?.memories || []).some((m) => (m.who || []).includes(id) && (m.who || []).includes('pc')));
 
 /**
  * The beat register. Each test gets {before, after, outcome, enc0, enc1, opening, name, content} (enc0 is the full-strength
@@ -192,11 +216,37 @@ export function combatCue({ before, after, record: r, input, mode = 'narrated', 
     if (specialTurn(r)) return no('system');
     if (negotiating(before, after, outcome)) return no('negotiation');
     if (!outcome.records?.length && !outcome.ended) return no('empty');
-    const all = combatBeats(before, after, outcome, { content, end });
+    const found = combatBeats(before, after, outcome, { content, end });
+    // adaptive: a beat with people in it is story (social), any other turning point gets a commentary
+    const all = mode === 'adaptive' ? found.map((b) => (b.weight === 'beat' && socialBeat(b, { before, after, content }) ? { ...b, weight: 'social' } : b)) : found;
     const told = all.filter((b) => TOLD[mode].includes(b.weight));
-    if (!told.length) return { local: true, mode, beats: [], seen: all, reason: 'local' };
+    // the voice of a local round: 'comment' (a short commentary call) or 'none' (the receipt and the stage alone)
+    const voice = mode === 'commentary' || (mode === 'adaptive' && all.some((b) => b.weight === 'beat')) ? 'comment' : 'none';
+    if (!told.length) return { local: true, mode, beats: [], seen: all, reason: 'local', voice };
     const always = told.find((b) => b.weight === 'always');
-    return no(always ? (['growth', 'world'].includes(always.beat) ? always.beat : 'always') : told.some((b) => b.weight === 'beat') ? 'beat' : 'scope', told);
+    return no(always ? (['growth', 'world'].includes(always.beat) ? always.beat : 'always') : told.some((b) => b.weight === 'beat') ? 'beat' : told.some((b) => b.weight === 'social') ? 'social' : 'scope', told);
+}
+
+/** The combatant a beat names (its id after the colon: 'hurt:npc.x'), or null (a beat of the round as a whole). */
+const beatWho = (b) => (/^[a-z_]+:([^+]+)$/.exec(b.id || '')?.[1] || null);
+/**
+ * adaptive: does this beat carry people, so that the narrator (N + X) should tell it? From booked data only: who can
+ * be talked to (negotiators), a mind of its own (minded), a known face (known), his companions, a boss. A beast's last
+ * stand, his own peril, an elite merely hurt, a mark: a commentary is enough.
+ */
+export function socialBeat(b, { before, after, content }) {
+    const enc = after?.encounter || before?.encounter;
+    const c = (id) => enc?.combatants?.[id] || before?.encounter?.combatants?.[id] || null;
+    const person = (id) => { const x = c(id); return !!x && (minded(x, after, content) || known(after, id)); };
+    switch (b.beat) {
+        case 'opening': case 'talker': case 'ally': return true;
+        case 'cast': return !b.id.startsWith('joined:') || person(beatWho(b));
+        case 'champion': return c(beatWho(b))?.fixed?.type === 'boss' || person(beatWho(b));
+        case 'last': return person(beatWho(b));
+        case 'closing': return Object.values({ ...(before?.encounter?.combatants || {}), ...(enc?.combatants || {}) })
+            .some((x) => x.id !== 'pc' && (x.fixed?.type === 'boss' || (x.side === 'hostile' && minded(x, after, content)) || known(after, x.id)));
+        default: return false;
+    }
 }
 
 /**
@@ -214,9 +264,9 @@ export function localTurnEnd(state, content) {
 }
 
 /**
- * The time a fight that ended in this round took, in the Kampfregie modes: ROUND_SECONDS a round of the whole fight,
- * whole minutes, at least one (the clock counts minutes). No narrated mode books it (product path unchanged); the
- * extractor of a told end hears it (runtime.js extractionRequest) and books no time for the fight itself.
+ * The time a fight that ended in this round took, in every mode (Kampfforschung III: the narrated path too):
+ * ROUND_SECONDS a round of the whole fight, whole minutes, at least one (the clock counts minutes). The extractor of a
+ * fight turn hears it (runtime.js extractionRequest) and books no time of its own (world.js: cap 0, time_authority).
  * @returns the time.advanced event, or null when this round ended no fight
  */
 export function combatClock(outcome) {
@@ -452,6 +502,9 @@ export function combatSinceBlock(rounds, { beats = [], skillName = (id) => id, c
     if (!rounds.length) return clip([why, length].filter(Boolean).join('\n'), cap);
     const labels = Object.assign({}, ...rounds.map((x) => x.outcome.board?.labels || {}));
     const fights = fightsOf(rounds);
+    // Kampfforschung III: the last commentary the player read, as colour (it binds nothing: the steps above are the facts)
+    const said = rounds.map((x) => x.local?.comment?.text).filter(Boolean).at(-1);
+    const colour = said ? `LAST COMMENTARY THE PLAYER READ (colour only, binding nothing; where it differs from the steps, the steps are right; do not repeat it): "${plain(said, 320)}"` : '';
     const ended = fights.filter((f) => f.at(-1).outcome.ended).length;
     const render = ({ late, pairs, ends = 'full', drop = 0 }) => {
         const kept = fights.slice(drop);
@@ -459,7 +512,7 @@ export function combatSinceBlock(rounds, { beats = [], skillName = (id) => id, c
         const span = fights.length === 1 && parts[0].rounds.length ? ` (round${parts[0].rounds.length > 1 ? `s ${parts[0].rounds[0]}–${parts[0].rounds.at(-1)}` : ` ${parts[0].rounds[0]}`})` : fights.length > 1 ? ` (${fights.length} fights)` : '';
         const head = `COMBAT SINCE THE LAST REPLY — ${rounds.length === 1 ? 'one turn of his' : `${rounds.length} turns of his`}${span}, resolved by the engine and already shown on the stage; no reply has told them (binding: these steps, this damage in HP lost († dead) and no others; fold them into one or two sentences as what has happened, never again blow by blow, then go on with this turn${ended ? `; tell the end of ${ended > 1 ? 'each fight' : 'the fight'} and its aftermath briefly` : ''}):`;
         const body = parts.flatMap((p, i) => (fights.length > 1 ? [`- Fight ${drop + i + 1}:`, ...p.lines.map((l) => `  ${l}`)] : p.lines));
-        return [head, ...(drop ? [foldedFights(fights.slice(0, drop))] : []), ...body, why, length].filter(Boolean).join('\n');
+        return [head, ...(drop ? [foldedFights(fights.slice(0, drop))] : []), ...body, colour, why, length].filter(Boolean).join('\n');
     };
     const steps = [{ late: 4, pairs: 12 }, { late: 2, pairs: 8 }, { late: 1, pairs: 6 }, { late: 0, pairs: 6 }, { late: 0, pairs: 3 }, { late: 0, pairs: 0 },
         { late: 0, pairs: 0, ends: 'earlier' }, { late: 0, pairs: 0, ends: 'all' },
@@ -482,4 +535,132 @@ function clip(text, cap) {
     const more = lines.length - out.length;
     const res = [...out, `- (${more} more line${more > 1 ? 's' : ''} cut to the block's cap)`].join('\n');
     return estimateTokens(res) <= cap ? res : res.slice(0, Math.floor(cap * 4.3));
+}
+
+// ------------------------------------------------------------------------------------------ the commentary (III)
+const COMMENT_SYSTEM = [
+    'You write the short commentary of one fight round in a dark-fantasy roleplaying game. The game engine has already resolved the round: the facts you get are final and complete.',
+    `Write ${COMMENT_WORDS.min}–${COMMENT_WORDS.max} words of vivid prose in English, past tense, third person, following the steps in their order. Alaric is the player's character.`,
+    'Show only what the facts say. Invent no person, creature, wound, item, place, death, escape, spoken word, plan or decision, and nothing about what comes next.',
+    'No numbers, no game terms (HP, MP, XP, round, skill, damage, level, rank), no dialogue, no question to the player, no heading, no list. Answer with the prose alone.',
+].join('\n');
+/** How hard a strike landed, in words: the share of the target's full strength it took (no number reaches the prose). */
+const FORCE = (took, max) => { const x = max ? took / max : 0; return x <= 0 ? 'no harm' : x < 0.08 ? 'a graze' : x < 0.2 ? 'a solid hit' : x < 0.4 ? 'a heavy hit' : 'a crushing hit'; };
+const plain = (t, n = 70) => { const s = String(t || '').replace(/[`<>]/g, '').replace(/\s+/g, ' ').trim(); return s.length > n ? `${s.slice(0, n).replace(/[ ,;]+\S*$/, '')}…` : s; };
+const readable = (id) => String(id || '').replace(/^(?:obj\.[^.]+\.|starter_)/, '').replace(/_/g, ' ');
+/** A thing's name: an object of the sheet, or a content id (items, gear), else the id made readable. */
+const thingName = (x, content) => (x && typeof x === 'object' ? x.name : content?.items?.get?.(x)?.name || content?.gear?.get?.(x)?.name || readable(x).replace(/ r\d+$/, ''));
+/** The last told reply's closing lines (canon already: the scene's light, sounds, mood), whole sentences, about n characters. */
+export function proseTail(text, n = 360) {
+    const t = String(text || '').replace(/```[\s\S]*?```/g, ' ').replace(/[*_#>`]/g, '').replace(/\s+/g, ' ').trim().replace(/\s*(?:His|Your) Turn[.!]?$/i, '');
+    if (t.length <= n) return t;
+    const tail = t.slice(-n);
+    const at = tail.search(/[.!?]["”']?\s+[A-Z"“]/);
+    return at >= 0 ? tail.slice(at + 1).trim().replace(/^["”']\s*/, '') : tail;
+}
+
+/**
+ * The commentary's request for one local round: a system line and the round's facts, from booked data only. No world
+ * context, no rule text, no card, no history, no quest, trade or memory block: who fights (a visible look, a weapon),
+ * the steps in order (a hit in words, never a number), how each stands now, the fight's end, the place in a line.
+ * @param before the state before the round, after the state after it (and its turn end), outcome the round's outcome
+ * @param opts.previous the last commentary of this run of untold rounds (so it does not repeat its images), or null
+ * @param opts.lastProse the closing lines of the last told reply (proseTail): the scene as the story left it, canon already
+ * @returns {{messages: object[], facts: string}}
+ */
+export function commentRequest(before, after, outcome, content, { previous = null, lastProse = null } = {}) {
+    const enc = { ...(before?.encounter?.combatants || {}), ...(after?.encounter?.combatants || {}) };
+    const labels = { ...Object.fromEntries(Object.values(enc).map((c) => [c.id, c.label])), ...(outcome?.board?.labels || {}) };
+    const name = (id) => (id === 'pc' ? 'Alaric' : labels[id] || after?.entities?.[id]?.name || after?.entities?.[id]?.species || readable(id));
+    const side = (id) => enc[id]?.side || (id === 'pc' ? 'pc' : after?.party?.members?.[id] ? 'ally' : 'hostile');
+    const hp = new Map((outcome?.board?.hp || []).map((h) => [h.id, h]));
+    const records = outcome?.records || [];
+    const ids = [...new Set(['pc', ...hp.keys(), ...records.flatMap((r) => [r.actor, ...(r.strikes || []).map((s) => s.target)]).filter(Boolean)])];
+    const skillLook = (r) => { const k = r.skill ? skillOf(content, r.skill, after) : null; const t = String(k?.type_text || '').replace(/\s*\([^)]*\)/g, '').trim(); return t ? ` (${plain(t, 40).toLowerCase().replace(/ \/ /g, ', ')})` : ''; };
+    // a look in whole parts ("lean man in a patched jerkin, dice cup in hand"), as many as fit; no rank or level of the rules
+    const parts = (list, n) => { const out = []; for (const x of list.map((y) => plain(y, n)).filter(Boolean)) { if ([...out, x].join(', ').length > n) break; out.push(x); } return out.join(', '); };
+    const unranked = (t) => String(t || '').replace(/\b[FEDCBAS]-rank\s*/g, '').replace(/\s+r\d+\b/gi, '');
+    const look = (id) => {
+        const e = after?.entities?.[id] || {};
+        const c = enc[id];
+        if (id === 'pc') {
+            const w = records.find((r) => r.actor === 'pc' && r.weapon)?.weapon || (e.sheet?.equipment?.weapon ? thingName(e.sheet.equipment.weapon, content) : null);
+            const cls = content?.classes?.get?.(e.sheet?.class)?.name || e.sheet?.class;
+            return [cls ? `a ${String(cls).toLowerCase()}` : null, w ? plain(unranked(w), 80) : null].filter(Boolean).join(', ');
+        }
+        if ((c?.model || e.kind) === 'character' || e.kind === 'npc') return parts(e.traits ? String(e.traits).split(/,\s*/) : (e.descriptors || []).filter((d) => d !== id && !/^[a-z]+\.[a-z_]+$/.test(d)), 90);
+        return [e.species || null, c?.fixed?.body_plan || e.profile?.body_plan || null, c?.fixed?.attack?.name ? String(c.fixed.attack.name).toLowerCase() : null].filter(Boolean).map((x) => plain(x, 50)).join(', ');
+    };
+    const now = (id) => {
+        const h = hp.get(id);
+        const c = enc[id];
+        const f = h?.state ? (FATE_OF[h.state] || h.state) : c?.current?.escaped ? 'escaped' : c?.current?.surrendered ? 'surrendered' : null;
+        if (f) return f;
+        const cur = h?.hp ?? c?.current?.hp, max = h?.max ?? c?.fixed?.max_hp;
+        return Number.isFinite(cur) && max ? COND(cur, max).replace('down', 'dead') : null;
+    };
+    const role = (id) => (id === 'pc' ? "the player's character" : side(id) === 'ally' ? 'at his side' : side(id) === 'hostile' ? `foe${['elite', 'boss'].includes(enc[id]?.fixed?.type) ? `, ${enc[id].fixed.type}` : ''}` : side(id));
+    const fighters = ids.map((id) => { const l = look(id), n = now(id); return `- ${name(id)} (${role(id)})${l ? `: ${l}` : ''}${n ? `; now ${n}` : ''}`; });
+    const step = (r) => {
+        const who = name(r.actor);
+        if (r.kind === 'attack') {
+            const hits = (r.strikes || []).map((s) => {
+                const max = hp.get(s.target)?.max ?? enc[s.target]?.fixed?.max_hp;
+                const res = s.hit && !s.hit.success ? 'missed' : `${FORCE(lost(s), max)}${s.absorbed ? ', partly caught by a ward' : ''}${s.crit ? ', a critical strike' : ''}${s.defeated ? ', and it killed' : ''}`;
+                return `${name(s.target)}: ${res}`;
+            });
+            return `${who}${r.move ? ' closed in and' : ''} used ${r.skill_name || 'an attack'}${skillLook(r)}${r.opening ? ' from ambush' : ''} — ${hits.join('; ') || 'no target'}`;
+        }
+        if (r.kind === 'move') return `${who} ${r.dir === 'closer' ? 'closed in' : r.dir === 'away' ? 'fell back' : 'moved'}`;
+        if (r.kind === 'flee' || r.kind === 'sprint') return `${who} ${r.kind === 'flee' || r.fleeing ? 'fled' : 'sprinted'}${r.escaped ? ' and escaped' : ''}`;
+        if (r.kind === 'surrender') return `${who} surrendered`;
+        if (r.kind === 'cover') return `${who} took cover`;
+        if (r.kind === 'sidestep') return `${who} sidestepped`;
+        if (r.kind === 'skill') return `${who} used ${r.skill_name || 'a skill'}${skillLook(r)}`;
+        if (r.kind === 'item') return `${who} used ${r.item_name || 'an item'}`;
+        if (r.kind === 'hold') return null;
+        return `${who}: ${plain(r.text || r.kind, 60)}`;
+    };
+    // several who only close in or fall back one after another: one line ("A, B and C closed in")
+    const lines = [];
+    for (const r of records) {
+        const t = step(r);
+        if (!t) continue;
+        const mv = r.kind === 'move' && / (closed in|fell back|moved)$/.exec(t)?.[1];
+        const prev = lines.at(-1);
+        if (mv && prev?.mv === mv) { if (!prev.who.includes(name(r.actor))) prev.who.push(name(r.actor)); continue; }
+        lines.push(mv ? { mv, who: [name(r.actor)] } : { text: t });
+    }
+    const and = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs[0]);
+    const steps = lines.map((l, i) => `${i + 1}. ${l.mv ? `${and(l.who)} ${l.mv}` : l.text}.`);
+    const marks = marksOf(outcome).filter((m) => m.weight !== 'quiet').map((m) => `- ${plain(m.text, 90)}`);
+    const placeLine = (() => {
+        // the place by name; a part of it that counts ("part 3 of level 2") is the rules', not the scene's
+        const where = after?.scene?.place ? after.scene.place.split(' › ').filter((x, i) => i === 0 || !/\d/.test(x)).join(' › ') : null;
+        const site = Object.values(after?.places || {}).find((p) => where && p.name && where.startsWith(p.name));
+        const theme = site?.dungeon?.theme || site?.where || null;
+        return where ? `PLACE: ${plain(where, 80)}${theme ? ` — ${plain(theme, 90)}` : ''}` : null;
+    })();
+    const e = outcome?.ended;
+    const end = e ? `END: the fight is over${e.pc_dead ? ': Alaric has fallen' : e.pc_escaped ? ': Alaric got away' : ''}.` : null;
+    const facts = [placeLine, lastProse ? `THE STORY LAST LEFT THE SCENE SO: "${plain(lastProse, 420)}"` : null, 'FIGHTERS:', ...fighters, `WHAT HAPPENED, IN ORDER:`, ...(steps.length ? steps : ['1. Nobody struck.']), ...(marks.length ? ['NOTED BY THE ENGINE:', ...marks] : []), end,
+        previous ? `THE LAST COMMENTARY (do not repeat its images): "${plain(previous, 400)}"` : null].filter(Boolean).join('\n');
+    return { messages: [{ role: 'system', content: COMMENT_SYSTEM }, { role: 'user', content: facts }], facts };
+}
+
+/**
+ * The commentary as shown and kept: the model's prose without a fence, a heading or quotes, cut at a sentence within
+ * COMMENT_WORDS.cut words. flags: what the request forbade and the text still has (numbers, game terms, a spoken line):
+ * telemetry for the comparison, never a correction (the prose binds nothing).
+ */
+export function commentText(raw) {
+    let t = String(raw || '').replace(/```[a-z]*\n?|```/g, '').replace(/^\s*(?:#+[^\n]*|\*\*[^*]+\*\*:?)\s*\n/, '').replace(/\s+/g, ' ').trim().replace(/^"(.*)"$/, '$1');
+    const words = t ? t.split(' ') : [];
+    if (words.length > COMMENT_WORDS.cut) {
+        const cut = words.slice(0, COMMENT_WORDS.cut).join(' ');
+        const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '), cut.endsWith('.') ? cut.length - 1 : -1);
+        t = end > 40 ? cut.slice(0, end + 1) : `${cut}…`;
+    }
+    const flags = [/\d/.test(t) ? 'number' : null, /\b(?:HP|MP|XP|STA|hit points?|damage|round \d|skill|level)\b/i.test(t) ? 'term' : null, /["“”«»]/.test(t) ? 'speech' : null].filter(Boolean);
+    return { text: t, words: t ? t.split(' ').length : 0, ...(flags.length ? { flags } : {}) };
 }

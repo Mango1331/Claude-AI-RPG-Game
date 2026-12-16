@@ -736,7 +736,11 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     };
     const namedHere = new Set(); // Patch 4: the creatures an entry of this answer named (new, returning or named again)
     const huntSingles = new Set(); // GPT-U30-02: the members of a hunt's group find a line of one of this answer named
-    const cap = s.encounter ? content.rules.time.combat_cap_min : auth.timeCap ?? content.rules.time.default_cap_min;
+    // Kampfforschung III (fight time, GPT review): a turn the engine resolved as a fight round has the fight's time only,
+    // which the engine books when the fight ends (combat_director.js combatClock, every mode): the story books none for it,
+    // also in the turn that ends it, so no fight is timed twice
+    const fightTurn = outcome?.kind === 'combat';
+    const cap = fightTurn ? 0 : s.encounter ? content.rules.time.combat_cap_min : auth.timeCap ?? content.rules.time.default_cap_min;
     // Prototype C (auth.c): the minutes the engine already booked for this turn's activities count as used; the
     // extractor's time for the same span is not booked again (its minutes cover the booked ones first)
     const booked = auth.c ? auth.booked_min || 0 : 0;
@@ -2037,6 +2041,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         switch (d.type) {
             case 'time': {
                 if (inventedWorkTime) { reject(d, 'private_work', 'accepting a job does not authorize its narrated working time'); break; }
+                if (fightTurn && Number(d.minutes) > 0) { reject(d, 'time_authority', 'a fight round\'s time is the engine\'s (ten seconds a round, booked when the fight ends); the story books none'); break; }
                 // Arch-P3 (§13.4.4): the reply's time is credited first against what this turn already booked – the activities
                 // and the travel the engine booked at command time (auth.booked_min) and the flat travel time of each arrival
                 // or halt booked above (bookRoadTime); only the rest is added, within the turn's cap. An event on the way told

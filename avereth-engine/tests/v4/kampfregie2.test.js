@@ -100,20 +100,31 @@ test('Kampfregie 2: a local fight end runs the turn end a reply would run: the c
 test('Kampfregie 2: the same fight told round by round books the same seal at its reply (the turn end is the same path)', async () => {
     // control in the narrated mode: the seal comes with the reply's turn end (an empty report: nothing else)
     const chat = countingParty();
+    const start = foldChat(chat).state.clock.minute, first = chat.length;
+    const refused = [];
     for (let n = 0; n < 6 && (n === 0 || foldChat(chat).state.encounter); n++) {
         hudRound(chat);
         const r = await prepareGenerationAsync(chat, content, { settings: SETTINGS('narrated'), llm: noModel });
         assert.equal(r.action, 'context');
-        chat.push({ is_user: false, mes: 'The lizards thrash in the reeds.', extra: {} });
+        chat.push({ is_user: false, mes: 'The lizards thrash in the reeds for five long minutes.', extra: {} });
         const id = chat.length - 1;
         assert.equal(processReplyAny(chat, id, content, {}).extract, true);
-        await runExtraction(chat, id, content, async ({ purpose }) => (purpose.startsWith('extract') ? '{"type":"answer","step":"1"}' : null));
+        // Kampfforschung III: the reply tells time for the fight as well; a fight turn's time is the engine's
+        await runExtraction(chat, id, content, async ({ purpose }) => (purpose.startsWith('extract') ? '{"type":"answer","step":"1"}\n{"type":"time","minutes":5}' : null));
+        refused.push(...(rec(chat[id]).rejected || []).filter((x) => x.rule === 'time_authority' && x.type === 'time').map((x) => x.why));
     }
     const { state } = foldChat(chat);
     assert.equal(state.encounter, null);
     assert.deepEqual(state.objects[SLIP].marks.map((m) => m.text), ['READY — the Guild seal shows the contract fulfilled']);
     assert.equal(chat.filter((m) => !m.is_user && rec(m)?.events?.some((e) => e.t === 'object.marked')).length, 1, 'booked once, by a reply');
-    assert.ok(!chat.some((m) => rec(m)?.events?.some((e) => e.t === 'time.advanced' && e.d.why === 'combat')), 'no fight time in the narrated mode');
+    // Kampfforschung III (fight time, GPT review): one fight time in every mode, the engine's, booked once at the end;
+    // the told five minutes of every round are refused, so nothing is timed twice
+    const fightTime = chat.slice(first).flatMap((m) => (rec(m)?.events || []).filter((e) => e.t === 'time.advanced'));
+    assert.deepEqual(fightTime.map((e) => [e.d.why, e.d.minutes]), [['combat', 1]]);
+    assert.ok(chat.filter((m) => m.is_user).at(-1).extra.avereth.events.includes(fightTime[0]), 'on the round that ended the fight');
+    assert.equal(state.clock.minute - start, 1);
+    assert.ok(refused.length >= 2 && refused.every((w) => /a fight round's time is the engine's/.test(w)), 'refused on every told round, the ending one included');
+    assert.equal(refused.length, chat.slice(first).filter((m) => !m.is_user).length);
 });
 
 // ------------------------------------------------------------------------------------------------ CS-08 loot
@@ -233,7 +244,7 @@ test('Kampfregie 2: the untold block keeps its cap with several fight ends: earl
 });
 
 // ------------------------------------------------------------------------------------------------ fight time
-test('Kampfregie 2: a fight\'s end books its time in the Kampfregie modes (ten seconds a round, whole minutes, at least one); the told end\'s extractor hears it', async () => {
+test('Kampfregie 2: a fight\'s end books its time (ten seconds a round, whole minutes, at least one) in every mode; the told end\'s extractor hears it', async () => {
     assert.equal(ROUND_SECONDS, 10);
     assert.equal(combatClock({ records: [{ round: 1 }] }), null, 'no end, no time');
     assert.deepEqual(combatClock({ ended: {}, records: [{ round: 2 }] }), { t: 'time.advanced', d: { minutes: 1, why: 'combat', rounds: 2 } });
@@ -257,7 +268,7 @@ test('Kampfregie 2: a fight\'s end books its time in the Kampfregie modes (ten s
     assert.equal(processReplyAny(told, told.length - 1, content, {}).extract, true);
     let request = '';
     await runExtraction(told, told.length - 1, content, async ({ messages, purpose }) => { if (purpose.startsWith('extract')) request = messages.map((m) => m.content).join('\n'); return purpose.startsWith('extract') ? '{"type":"answer","step":"1"}' : null; });
-    assert.match(request, /COMBAT — the engine resolved this round \(attacks, damage, movement\) and booked the fight's own time \(1 min\): report no time for the fight itself; report only what else the reply established\./);
+    assert.match(request, /COMBAT — the engine resolved this round \(attacks, damage, movement\) and keeps the fight's time \(booked at its end: 1 min\): report no time for this turn; report only what else the reply established\./);
 });
 
 // ------------------------------------------------------------------------------------------------ receipt, marks, memory, length

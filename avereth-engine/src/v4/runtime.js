@@ -1022,11 +1022,12 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             // (a round of a fight only; the classic view without the stage: settings.combatStage false)
             const mode = combatNarration(settings);
             const outcome = r.events.findLast((e) => e.t === 'outcome.recorded')?.d?.outcome;
+            // a fight this round ended took its time, in every mode (Kampfforschung III: one fight time whatever the
+            // narration; the extractor books none for a fight turn, world.js)
+            const clock = !r.action_error && outcome?.kind === 'combat' && !specialTurn(r) ? combatClock(outcome) : null;
+            if (clock) r.events.push(clock);
             if (mode !== 'narrated' && !r.action_error && outcome?.kind === 'combat') {
                 const t1 = Date.now();
-                // a fight this round ended took its time (every Kampfregie mode, told or local)
-                const clock = specialTurn(r) ? null : combatClock(outcome);
-                if (clock) r.events.push(clock);
                 const done = after(before, r.events);
                 const args = { before, after: done, record: r, input: actionInput, mode, stage: settings.combatStage, content };
                 let cue = combatCue(args);
@@ -1053,8 +1054,8 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             if (!current()) return stale();
             r.perf = turnPerf(r, t0, f0, waited);
             if(r.action_error){commit();return {action:'not_executed',dirty:true,index:u,notice:r.action_error};}
-            // Kampfregie: a fight his typed step ended took its time, as a HUD round's does (combat_director.js combatClock)
-            if (!r.interp?.failed && combatNarration(settings) !== 'narrated' && !specialTurn(r)) {
+            // a fight his typed step ended took its time, as a HUD round's does (combat_director.js combatClock), in every mode
+            if (!r.interp?.failed && !specialTurn(r)) {
                 const clock = combatClock(r.events.findLast((e) => e.t === 'outcome.recorded')?.d?.outcome);
                 if (clock) r.events.push(clock);
             }
@@ -1297,7 +1298,7 @@ export function extractionRequest(chat, id, content, { catalogCaps = true } = {}
     // Kampfregie: the fight time the engine booked with this round (combat_director.js combatClock) is the fight's own
     const fightMin = (rec(chat[lastUserIndex(chat, id)])?.events || []).filter((e) => e.t === 'time.advanced' && e.d?.why === 'combat').reduce((n, e) => n + e.d.minutes, 0);
     let actions = o.kind === 'v4' ? [...o.actions, ...(o.extra || [])].join('\n')
-        : o.kind === 'combat' ? `COMBAT — the engine resolved this round (attacks, damage, movement)${fightMin ? ` and booked the fight's own time (${fightMin} min): report no time for the fight itself` : ''}; report only what else the reply established.`
+        : o.kind === 'combat' ? `COMBAT — the engine resolved this round (attacks, damage, movement) and keeps the fight's time${fightMin ? ` (booked at its end: ${fightMin} min)` : ' (booked when it ends)'}: report no time for this turn; report only what else the reply established.`
             : o.kind === 'check' ? `CHECK — the engine resolved: ${o.check?.label || 'a check'}, ${o.check?.success ? 'success' : 'failure'}.`
                 : 'NOTHING TO BOOK — Alaric decided nothing the engine resolves.';
     // Arch-Paket 3 (§13.4.1): a step that waits for a prerequisite or a guide arrives by default like any way of his; the report

@@ -105,7 +105,7 @@ export function guildActions(api, q = active(api.state, api.content)[0]) {
             const title = placeName(s, target);
             const way = travelById(s, content, target);
             if (way) actions.push({ kind: 'travel', label: payable(q) ? 'Zur Halle' : 'Zum Ziel',
-                title, disabled: !!api.blocked, run: () => !api.blocked && api.go(way.key) });
+                title:line(title,way.minutes!=null && way.minutes+' Min.'), disabled: !!api.blocked, run: () => !api.blocked && api.go(way.key) });
             actions.push({ kind: 'atlas', label: 'Atlas', title: 'Im Atlas anzeigen · ' + title,
                 disabled: false, run: () => api.open('atlas', target) });
         }
@@ -162,7 +162,7 @@ function destinations(api, q, page) {
         if (!id || !knownPlace(s, id)) continue;
         const row = el('div', 'g-way');
         const travel = id === q.target && payable(q) ? null : travelById(s, content, id);
-        row.append(el('span', '', line(id === s.scene?.at && 'Hier', placeName(s, id))),
+        row.append(el('span', '', line(id === s.scene?.at && 'Hier', placeName(s, id), travel?.minutes!=null && travel.minutes+' Min.')),
             button('Im Atlas', () => api.open('atlas', id)));
         if (travel) row.append(button(label, e => { if (e.detail <= 1) api.go(travel.key); }, 'g-go', api.blocked));
         page.append(row);

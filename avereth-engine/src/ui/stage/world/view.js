@@ -334,7 +334,7 @@ function travel(id,place=model.reverse.get(id)){
  const option=entry.travel.find(o=>!o.disabled)||entry.travel[0]
  if(!option)return ''
  const lock=model.blocked || option.disabled || (api.blocked?'Zug läuft':'')
- return `<div class="pair"><button data-travel="${esc(option.key)}" ${lock?'disabled':''}>${icon('route')}Reise planen · ${esc(entry.name)}</button></div>${lock?'<small>'+esc(lock)+'</small>':''}`
+ return `<div class="pair"><button data-travel="${esc(option.key)}" ${lock?'disabled':''}>${icon('route')}Reise planen · ${esc(entry.name)}${option.minutes!=null?` · ${option.minutes} Min.`:'' }</button></div>${lock?'<small>'+esc(lock)+'</small>':''}`
 }
 function jobList(){
  const rows=quests().map(id=>{

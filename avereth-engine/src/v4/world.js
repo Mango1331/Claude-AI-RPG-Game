@@ -7,6 +7,7 @@ import { floorRefusal, goesFrom } from './dungeon.js';
 import { placeParent, placeIdentity, placeKey, localKind, holderOf as placeHolder, narratedInside, placeBoundHome } from './place_refs.js';
 import { resolvePlaceRef, usualPersonNamed } from './place_book.js';
 import { stepsOf, storedAuth, sceneRelation, covers, leavesSettlement } from './movement.js';
+import {travelPlan,passageAt} from './routes.js';
 import { arrivalEvents, arrivalFloor, travelTimeEvents, locationOf, nearbyNewPlace, onTheWay } from './arrival.js';
 import { sceneSteps } from './extract.js';
 import { privateQuestsOf, questVisible } from '../content.js';
@@ -731,21 +732,24 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     // Arch-P5 fix (category A, §13.4.4): the part of the minutes still to be credited (bookedLeft) that is the travel time of
     // his ways – a span the answer gives to an activity is not credited against it (case 'time')
     let wayLeft = wayUsed;
-    function roadEvents(minutes, travellers) {
+    function roadEvents(minutes, travellers, passage) {
         const owner = step;
         step = {kind:'engine'};
-        for (const e of travelTimeEvents(s, content, minutes, travellers)) emit(e);
+        for (const e of travelTimeEvents(s, content, minutes, travellers)) {
+            if(passage && e.t==='time.advanced')e.d.passage=passage;
+            emit(e);
+        }
         step = owner;
         timeUsed += minutes;
         wayUsed += minutes;
     }
-    function bookRoadTime(minutes, travellers) {
+    function bookRoadTime(minutes, travellers, interrupted) {
         roadMeasured = true;
         const credit = Math.min(toldWay, minutes || 0);
         toldWay -= credit;
         minutes = (minutes || 0) - credit;
         if (!minutes) return;
-        roadEvents(minutes, travellers);
+        roadEvents(minutes, travellers, passageAt(interrupted,s.scene.at,minutes));
         // the reply's own time for the same way is credited against it first (case 'time')
         bookedLeft += minutes;
         wayLeft += minutes;
@@ -1752,6 +1756,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         metAtArrival.clear();
         const party = companions(said, { seq: g.seq, type: 'expected' }, [g, ...(auth.gos || []).slice(i + 1).filter((x) => x.along)], to);
         const back = to === from; // (User30 .289 A1: back from a point on the way to the place itself)
+        const charge=auth.c && arrivalFloor(s,content,from,to);
         arriveThrough(to, party);
         if (s.scene.at === from && !back) return false;
         if (!short) travel.push({ seq: 0, ok: true }); // Arch-P3/4 fix (§13.4.1): an arrival applied before the reply's lines
@@ -1759,8 +1764,8 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         for (const id of metAtArrival) admitPresence(id, { seq: g.seq, type: 'expected' });
         // NPC E2-A (R1): the known people the report shows at this way's place are there with him
         if (!short) for (const m of expected[String(g.seq)]?.met || []) admitPresence(m.who, { seq: g.seq, type: 'expected', met: m });
-        // §13.4.4: the flat travel time of this arrival (the report's own time for the way is credited against it)
-        if (auth.c) bookRoadTime(arrivalFloor(s, content, from, s.scene.at), ['pc', ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)]);
+        // The pre-move quote includes credit from a previous interruption.
+        if (auth.c) bookRoadTime(s.scene.at===to?charge:arrivalFloor(s, content, from, s.scene.at), ['pc', ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)]);
         return !short;
     };
     // User30 .289 (A1, C30-09): the town of a way's goal (a place inside a settlement he is not in) that the report's halt
@@ -1823,7 +1828,8 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         }
         if (g.halt === 'road') {
             // .278 B1 (1A): the PULSE halt of this leg, decided at authorization: his stop on the road (no arrival beyond it)
-            const floor = typeof g.to === 'string' && s.places[g.to] ? arrivalFloor(s, content, startOf(i), g.to) : content.rules.time.engine_clock.go_min_elsewhere;
+            const plan=typeof g.to==='string' && travelPlan(s,content,startOf(i),g.to);
+            const floor=plan?.minutes ?? content.rules.time.engine_clock.go_min_elsewhere;
             // Mechanikrunde T5 (ENT-424, §12.6; K1-04 kept): PULSE decided this stop when it authorized the way – he set out, and
             // something stopped him on the road: the time booked is the share of the way up to the stop (half its authorized
             // duration), never the report's minutes (K14-M #29 booked 0, R-53-T1 #79 the whole 60). A halt the report tells
@@ -1834,7 +1840,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             const setOut = following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who);
             const at = bookOnTheWay(g, leg.with, { minutes: share, setOut: true }) ? s.scene.at : null;
             leg.booked.stop = at;
-            if (auth.c) bookRoadTime(share, [...new Set(['pc', ...setOut, ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)])]);
+            if (auth.c) bookRoadTime(share, [...new Set(['pc', ...setOut, ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)])],plan);
             break;
         }
         if (reportHalt?.g === g) {
@@ -1842,8 +1848,8 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             // Arch-P5 fix (category A, §13.4.4 halt = pro rata): the halt of his way to a place not known yet in the settlement
             // or area he is in (go.nearby) is a share of the local way's time (go_min_same_settlement), not of a way elsewhere –
             // until now the halt booked 30 minutes where the arrival there books 15
-            const floor = typeof g.to === 'string' && s.places[g.to] ? arrivalFloor(s, content, startOf(i), g.to)
-                : g.nearby ? t.engine_clock.go_min_same_settlement : t.engine_clock.go_min_elsewhere;
+            const plan=typeof g.to==='string' && travelPlan(s,content,startOf(i),g.to);
+            const floor=plan?.minutes ?? (g.nearby ? t.engine_clock.go_min_same_settlement : t.engine_clock.go_min_elsewhere);
             // §13.4.1 (b): the report's halt: on the way to it, only the part of the way up to the stop is booked (case 'time')
             // Korrekturrunde 1 (K1-04): the told time places him (bookOnTheWay reads it as before: a way told beyond the turn's
             // ordinary frame went out on the land); the time booked is at most the way's authorized duration (wayCap)
@@ -1872,7 +1878,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             const out = bookOnTheWay(g, Array.isArray(expected[String(g.seq)]?.with) ? expected[String(g.seq)].with : [], { minutes: said ?? 0 });
             if (out) goOnGoal(g);
             // (Arch-P5 fix: a way he went on alone is his time alone)
-            if (auth.c) bookRoadTime(told ?? Math.floor(floor / 2), ['pc', ...(g.solo ? [] : following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who))]);
+            if (auth.c) bookRoadTime(told ?? Math.floor(floor / 2), ['pc', ...(g.solo ? [] : following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who))],plan);
             moves.halt = (moves.halt || 0) + 1;
             break;
         }
@@ -2721,6 +2727,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                         const stopWay = haltOpen && !haltPlaceTold ? reportHalt?.g || null : null;
                         const party = stopWay?.solo ? [] : [...new Set([...joined, ...(route ? [] : following(s).filter((m) => (m.standard || m.duty) && s.scene.present.includes(m.who)).map((m) => m.who))])];
                         const herePrior = new Set(s.scene.present);
+                        const charge=auth.c && arrivalFloor(s,content,from,to);
                         bookArrival(to, party, true, route);
                         if (s.scene.at === to) travel.push({ seq: d.seq ?? 0, ok: true });
                         // Naturtest KR2-04 (P1-B-31003 T4: the innkeeper's line came before the inn's place line and stayed on the
@@ -2747,7 +2754,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                         }
                         const atStop = haltOpen && !haltPlaceTold;
                         if (atStop) haltPlaceTold = true;
-                        else if (auth.c) bookRoadTime(arrivalFloor(s, content, from, to), ['pc', ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)]);
+                        else if (auth.c) bookRoadTime(charge, ['pc', ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)]);
                         moves.alaric_here = (moves.alaric_here || 0) + 1;
                         step = previousStep;
                     } else if (r.id !== s.scene.at && s.places[r.id]) placeNotBooked(d, r.id);

@@ -1,0 +1,102 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {loadProductContent} from '../helpers.js';
+import {campaign,say,inject,outcomeOf} from '../v4/patch8_lib.js';
+import {foldChat} from '../../src/host.js';
+import {atlasPlaces} from '../../src/v4/geography.js';
+import {cityDirectory} from '../../src/v4/city_directory.js';
+import {applyEvent} from '../../src/state.js';
+import {arrivalFloor} from '../../src/v4/arrival.js';
+import {travelOptions} from '../../src/v4/travel_options.js';
+import {travelPlan,geometry,baseMinutes} from '../../src/v4/routes.js';
+
+const c=await loadProductContent(),to='loc.crownheart',from='loc.alderwatch.verge';
+async function sample(){
+    const g=await campaign(c,{seed:2});
+    inject(g,[{t:'place.updated',d:{id:to,set:{known:'reported'}}}]);
+    return g;
+}
+function address(id){
+    const row=atlasPlaces.get(id);
+    return {t:'place.created',d:{place:{id,name:row.name,atlas:id,kind:row.kind,parent:row.realm,realm:row.realm,tags:[],known:'reported'}}};
+}
+const option=(s,id)=>travelOptions(s,c).options.find(o=>o.to===id);
+test('Atlas II · known road bends, hidden junction, reverse pricing, crossing and terrain without a fake line',async()=>{
+    const s=(await sample()).state();
+    for(const id of ['town.raft-end','town.matwick','town.pippin','town.roofmarket','vale-09a','vale-01b'])applyEvent(s,address(id));
+    const prices=new Map();
+    for(const id of ['town.matwick','town.pippin','vale-09a','vale-01b','loc.glassmere']){
+        s.places[id].known='reported';
+        const plan=travelPlan(s,c,from,id);
+        prices.set(id,plan);
+        assert.equal(option(s,id).minutes,plan.minutes);
+        assert.equal(arrivalFloor(s,c,from,id),plan.minutes);
+        assert.equal(travelPlan(s,c,id,from).minutes,plan.minutes);
+    }
+    const multi=prices.get('town.matwick');
+    assert.deepEqual(multi.legs.map(l=>l.minutes),[60,55,60]);
+    assert.equal(multi.total,175);
+    assert.deepEqual(geometry(multi.legs[2])[1],[975,696]);
+    assert.equal(prices.get('town.pippin').total,35);
+    const across=prices.get('loc.glassmere');
+    assert.equal(new Set(across.legs.map(l=>l.land)).size,2);
+    for(const [i,l] of across.legs.entries())if(i)assert.deepEqual(geometry(across.legs[i-1]).at(-1),geometry(l)[0]);
+    assert.equal(prices.get('vale-01b').legs[0].kind,'wild');
+    assert.ok(prices.get('vale-01b').minutes>prices.get('vale-09a').minutes);
+    s.places['town.raft-end'].known='unknown';
+    assert.equal(travelPlan(s,c,from,'town.raft-end'),null);
+    const hidden=travelPlan(s,c,from,'town.matwick');
+    assert.equal(geometry(hidden.legs[0]),null);
+    assert.doesNotMatch(JSON.stringify(hidden),/raft|Kronstraße/i);
+    assert.equal(across.total,215);
+});
+test('City, wilderness, unknown address and dungeon use separate scales',async()=>{
+    const s=(await sample()).state();
+    for(const e of cityDirectory(s,'loc.alderwatch'))applyEvent(s,e);
+    const hall='loc.alderwatch.guild_hall',inn='loc.town.alderwatch.at12';
+    const local=travelPlan(s,c,hall,inn);
+    assert.equal(local.minutes,5);
+    assert.equal(local.legs[0].kind,'town');
+    assert.deepEqual(travelPlan(s,c,hall,to).legs.map(l=>l.kind),['town','road']);
+    const dungeon='loc.old_crown_catacombs';
+    s.places[dungeon].known='reported';
+    assert.equal(travelPlan(s,c,from,dungeon).legs[0].kind,'dungeon');
+    assert.equal(arrivalFloor(s,c,from,dungeon),baseMinutes(s,c,from,dungeon));
+    s.places.any={id:'any',kind:'site',name:'A yard',parent:'loc.alderwatch'};
+    assert.equal(travelPlan(s,c,hall,'any').minutes,15);
+});
+for(const pulse of [true,false])test('Interrupted free-text GO, reload and continue once · '+(pulse?'PULSE':'reported minutes'),async()=>{
+    const g=await sample(),start=g.state().clock.minute;
+    const dest='town.matwick';
+    inject(g,[address('town.raft-end'),address(dest)]);
+    const total=option(g.state(),dest).minutes;
+    assert.equal(total,175);
+    c.rules.pulse.force={open:pulse,kind:'danger'};
+    await say(g,'I walk to Matwick.',{type:'go',to:dest});
+    assert.equal(outcomeOf(g).auth.go?.halt==='road',pulse);
+    const first=await g.reply('A collapsed footbridge halts you short of Matwick.',{
+        expected:{1:{arrived:false,at:null,with:null}},deltas:[{type:'time',during:'travel',minutes:pulse?999:17,seq:1}]});
+    assert.equal(first.record.extraction.status,'applied');
+    const paid=pulse?87:17;
+    g.chat=JSON.parse(JSON.stringify(g.chat));
+    const s=foldChat(g.chat).state;
+    assert.equal(s.clock.minute-start,paid);
+    assert.equal(s.scene.passage.paid,paid);
+    assert.equal(option(s,dest).minutes,total-paid);
+    assert.equal(option(s,'town.raft-end').minutes,115-paid);
+    assert.equal(option(s,dest).group,'underway');
+    assert.equal(travelPlan(s,c,s.scene.at,dest).legs.length,3);
+    const detour=structuredClone(s);
+    applyEvent(detour,{t:'scene.moved',d:{at:to,reset_present:true}});
+    assert.equal(detour.scene.passage,undefined);
+    c.rules.pulse.force={open:false};
+    await say(g,'I continue on my way to Matwick.',{type:'journey.continue'});
+    assert.equal(outcomeOf(g).auth.go.to,dest);
+    const end=await g.reply('You enter Matwick.',{
+        expected:{1:{arrived:true,at:dest,with:null}},deltas:[{type:'time',during:'travel',minutes:total,seq:1}]});
+    assert.equal(end.record.extraction.status,'applied');
+    assert.equal(g.state().scene.at,dest);
+    assert.equal(g.state().scene.passage,undefined);
+    assert.equal(g.state().clock.minute-start,total);
+    c.rules.pulse.force=null;
+});

@@ -234,6 +234,7 @@ export function applyEvent(state, e) {
             const from = state.scene.at;
             if (d.reset_present || (d.at && d.at !== from)) {
                 delete state.scene.focus;
+                delete state.scene.passage;
                 const go = state.last?.outcome?.auth?.go;
                 const nearby = state.places?.[d.at]?.parent === from || state.places?.[from]?.parent === d.at;
                 if (!nearby || go?.to || go?.enter?.root) { delete state.scene.approaching; delete state.scene.approaching_at; }
@@ -316,6 +317,7 @@ export function applyEvent(state, e) {
             state.scene.concealed = d.ids.slice();
             break;
         case 'time.advanced':
+            if(d.why==='travel' && d.passage)state.scene.passage=clone(d.passage);
             state.clock.minute += d.minutes;
             if (state.social && SOCIAL_REST.has(d.why)) socialRest(state, d.minutes);
             break;

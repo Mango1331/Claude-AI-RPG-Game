@@ -6,6 +6,7 @@
 //
 // Layers kept apart (GPT review §7.2): existent (state.places) → known (knownPlace) → offered (this module) → reachable
 // and accessible (the GO handler at execution). A known blockade is shown with its reason, never hidden.
+import {routePlanner} from './routes.js';
 import { knownPlace } from './place_book.js';
 import { exitsFrom, dungeonOf, trueDungeonOf, nearDungeons, roomKnown, dungeonText, wayBetween, isRoom, rankText } from './dungeon.js';
 import { settlementOf, realmOf, childrenOf, hallOfSettlement, placeName, contracts, approachingHere, sameSettlement } from './domain.js';
@@ -145,9 +146,18 @@ export function travelOptions(s, content) {
     };
     // User30 .289 (B4, C30-10): what he does, in his own words (say), for the HUD's sentence; the label stays the card's
     const the = (id) => { const n = placeName(s, id); return /^\p{Ll}/u.test(n) && !/^(?:the|a|an|his|her|their)\s/i.test(n) ? `the ${n}` : n; };
+    const price=routePlanner(s,content);
     const push = (o) => {
         if (seen.has(o.key)) return null;
         seen.add(o.key);
+        if(typeof o.to==='string' && !o.enter){
+            const plan=price(at,o.to);
+            if(plan && plan.legs[0]?.kind!=='dungeon'){
+                o.minutes=plan.minutes;
+                const duration=(plan.paid?'noch ':'')+plan.minutes+' Min.';
+                o.sub=[o.sub,duration].filter(Boolean).join(' · ');
+            }
+        }
         options.push({ tags: [], sub: '', rank: options.length, ...o });
         return options.at(-1);
     };
@@ -184,6 +194,9 @@ export function travelOptions(s, content) {
     // Unterwegs: a stored journey to continue; the goal he left for a detour and the way back to it (not in a Dungeon)
     const ready = journeyReady(s, { c: true });
     if (ready && sit.kind !== 'inside') push({ key: `continue:${ready.id}`, kind: 'continue', to: null, label: `Weiter: ${ready.label}`, say: 'continue on my way', sub: ready.companion ? 'mit Begleitung des Auftrags' : 'laufende Reise', tags: ['Reise'], group: 'underway', rank: -3, scope: 'destination' });
+    const passage=s.scene.passage;
+    if(passage?.at===at && sit.kind!=='inside' && knownPlace(s,passage.to))
+        add('underway',passage.to,{label:'Weiter nach '+placeName(s,passage.to),rank:-2});
     const goal = s.scene?.approaching;
     if (sit.kind !== 'inside' && goal && s.places[goal]) {
         if (!approachingHere(s) && s.scene.approaching_at && s.scene.approaching_at !== at)

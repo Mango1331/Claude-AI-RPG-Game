@@ -431,7 +431,10 @@ export function bookOffer(s, content, need, o, id, emit, booked = new Map()) {
     const pl = placesOf(s, emit, booked);
     const objectives = [], anchors = {}, anchor_terms = {}, extra = {};
     // the booking context a block's book(b, part) writes into (./blocks.js)
-    const b = { s, content, id, pl, emit, booked, anchors, anchor_terms, extra,
+    const placeOf = {}; // the place of each anchor this booking made (blocks.js RECOVER finish)
+    const b = { s, content, id, pl, emit, booked, anchors, anchor_terms, extra, placeOf,
+        /** A free anchor key of this contract: base, else base2, base3 … (a block may stand twice). */
+        key(base) { let k = base; for (let n = 2; anchors[k] !== undefined; n++) k = `${base}${n}`; return k; },
         // an objective of the part being booked, with the part's time window (objectives.js; terms fixed here)
         add(fields) { const oid = `o${objectives.length + 1}`; objectives.push({ id: oid, ...fields, ...(b.part?.window ? { window: { end: b.part.window.end, judge: b.part.window.judge } } : {}), status: 'open' }); return oid; },
         anchor(key, rec, terms) {
@@ -441,6 +444,7 @@ export function bookOffer(s, content, need, o, id, emit, booked = new Map()) {
             r.events.forEach(emit);
             anchors[key] = r.id;
             anchor_terms[key] = terms;
+            placeOf[key] = rec.place;
             return r.id;
         } };
     for (const p of o.parts) {

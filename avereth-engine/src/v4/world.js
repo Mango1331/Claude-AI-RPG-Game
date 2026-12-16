@@ -602,7 +602,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         step = { kind: 'engine' };
         // Nutzertest D4 (ENT-431): a contract's thing that came into his hands in this reply (recovery.js heldEvents)
         if (cPath && rulesetOf(s) >= 2) for (const e of heldEvents(s, events, { halted: haltedNow() })) emit(e);
-        for (const e of latchEvents(s, events, { haltAt: haltIndex })) {
+        for (const e of latchEvents(s, events, { haltAt: haltIndex, company: (i) => companyAt.get(i) })) {
             emit(e);
             // .281 Etappe 12 Teil C (D1a; Fachplan D §10.1): a latched objective is work of Alaric and of the members of
             // his party actually with him (following, present, alive), its source its performance key (party_rewards.js)

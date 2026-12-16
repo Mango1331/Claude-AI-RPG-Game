@@ -17,8 +17,9 @@
 //   why(w, part)             optional, why an offer with this part may not hang now (a level cleared, a thing gone), or null
 //   check(q, o)              optional, what a booked objective of it must never be (validate.js through termsProblems)
 //   evaluate(s, content, q, o) → {met, impossible, why, evidence, perf}: read from the folded state only
-//   latch(x)                 optional, a block judged at an event: x = {s, q, o, e, i, place, up()} → {at, by, perf} or null
-//                            (place: its anchor's place; up(): the lineage of the event's place e.d.at)
+//   latch(x)                 optional, a block judged at an event: x = {s, q, o, e, i, place, up(), company()} → {at, by,
+//                            perf} or null (place: its anchor's place; up(): the lineage of the event's place e.d.at;
+//                            company(): the ids of the members who went with him at that event)
 //                            (booked once as quest.objective, in event order, never after a halt: objectives.js latchEvents)
 //   handover(st)             optional, the objects the Guild takes at a settled turn-in ([object ids])
 //   line(o, q)               the goal line (board, ACCEPTS, catalog, slip)
@@ -164,9 +165,10 @@ defineBlock({
     id: 'REACH', anchor: 'site', label: 'Aufsuchen',
     book(b, p) {
         const at = b.pl.site(p.site, b.pl.area(p.site.area));
-        const key = b.anchor('site', { kind: 'site', place: at }, { disclose: 'name' });
-        if (key.error) return key;
-        b.add({ block: 'REACH', anchor: 'site', what: b.pl.get(at).name });
+        const k = b.key('site');
+        const id = b.anchor(k, { kind: 'site', place: at }, { disclose: 'name' });
+        if (id.error) return id;
+        b.add({ block: 'REACH', anchor: k, what: b.pl.get(at).name });
         return null;
     },
     keys(s, q, o) {
@@ -201,9 +203,10 @@ defineBlock({
     book(b, p) {
         const at = b.pl.site(p.site, b.pl.area(p.site.area));
         const name = p.thing.name.slice(0, 80);
-        const key = b.anchor('thing', { kind: 'object', place: at, spec: { name, ...(p.thing.desc ? { desc: String(p.thing.desc).slice(0, 200) } : {}), kind: 'item' } }, { disclose: 'spec' });
-        if (key.error) return key;
-        b.add({ block: 'RECOVER', anchor: 'thing', what: name, where: b.pl.get(at).name });
+        const k = b.key('thing');
+        const id = b.anchor(k, { kind: 'object', place: at, spec: { name, ...(p.thing.desc ? { desc: String(p.thing.desc).slice(0, 200) } : {}), kind: 'item' } }, { disclose: 'spec' });
+        if (id.error) return id;
+        b.add({ block: 'RECOVER', anchor: k, what: name, where: b.pl.get(at).name });
         return null;
     },
     why(w, p) {
@@ -212,8 +215,14 @@ defineBlock({
         const a = place ? findAnchor(w.s, { kind: 'object', place, name: p.thing.name }) : null;
         return a ? recoverableWhy(w.s, a) : null;
     },
-    // the thing is searched for at the site, whatever the order of the parts
-    finish(b) { if (b.anchor_terms.thing && b.anchors.site) b.anchor_terms.thing.scope = ['site']; },
+    // each thing is searched for at the site of its own place (the REACH of that place), whatever the order of the parts
+    finish(b) {
+        const sites = Object.keys(b.anchors).filter((k) => /^site\d*$/.test(k));
+        for (const k of Object.keys(b.anchors).filter((x) => /^thing\d*$/.test(x))) {
+            const own = sites.find((x) => b.placeOf[x] === b.placeOf[k]) || (sites.length === 1 ? sites[0] : null);
+            if (own) b.anchor_terms[k].scope = [own];
+        }
+    },
     keys(s, q, o) {
         const id = objectiveAnchor(q, o);
         const a = s.anchors?.[id];

@@ -25,6 +25,7 @@ import { lineage, contracts } from './domain.js';
 import { isV2, objectiveAnchor } from './contract_terms.js';
 import { blockOf, none } from './quests/blocks.js';
 import { formatClock } from '../util.js';
+import { following } from '../party.js';
 
 /** Whether objectives of this block latch at the event that shows them (blocks.js latch). */
 export const latches = (block) => typeof blockOf(block)?.latch === 'function';
@@ -154,7 +155,7 @@ function activeAt(s, q, events, i) {
  * caller emits them. haltAt: the position of a halt its caller booked (the stop of a halted leg), else only the halts
  * the events themselves show.
  */
-export function latchEvents(s, events, { haltAt = null } = {}) {
+export function latchEvents(s, events, { haltAt = null, company = null } = {}) {
     const out = [];
     const open = [];
     for (const q of Object.values(s.quests || {})) {
@@ -169,7 +170,8 @@ export function latchEvents(s, events, { haltAt = null } = {}) {
         const e = events[i];
         if ((haltAt !== null && i >= haltAt) || isHalt(e)) break;
         let up = null; // the place's lineage, read once per event and only if a block asks
-        const x0 = { s, e, i, up: () => (up ??= typeof e.d?.at === 'string' ? lineage(s, e.d.at) : []) };
+        const x0 = { s, e, i, up: () => (up ??= typeof e.d?.at === 'string' ? lineage(s, e.d.at) : []),
+            company: () => company?.(i) ?? following(s).map((m) => m.who) };
         for (const x of open) {
             if (x.done) continue;
             const hit = x.latch({ ...x0, q: x.q, o: x.o, place: x.place });

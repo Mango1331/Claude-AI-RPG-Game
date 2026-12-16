@@ -245,6 +245,37 @@ test('the time window of an objective: judged by the core for any block; by its 
     } finally { BLOCKS.delete('CALM'); }
 });
 
+test('a block may stand twice in a contract (three parts to recover at one site: one REACH, two RECOVER on keys of their own); a latch knows who went with him', () => {
+    const s = blank(17);
+    const w = worldView(s, content, need(s));
+    const site = w.sites().find((x) => x.ring <= 1);
+    const o = w.combine(w.recover(site, { name: 'brass gear' }), w.recover(site, { name: 'glass lens' }), { partial: { name: 'the gear back', needs: [1] }, frame: { title: 'The scattered instrument' } });
+    assert.deepEqual(o.parts.map((x) => x.block), ['REACH', 'RECOVER', 'RECOVER'], 'the shared REACH once');
+    const q = book(s, content, o, 'quest.parts_probe');
+    assert.deepEqual(q.objectives.map((x) => [x.block, x.anchor]), [['REACH', 'site'], ['RECOVER', 'thing'], ['RECOVER', 'thing2']]);
+    assert.deepEqual([q.anchor_terms.thing.scope, q.anchor_terms.thing2.scope], [['site'], ['site']], 'each thing searched at its own site');
+    assert.deepEqual(q.tiers.partial.needs, ['o2']);
+    const keys = contractKeys(s, q);
+    assert.ok(keys.some((k) => k.endsWith(':brass gear')) && keys.some((k) => k.endsWith(':glass lens')), keys.join(', '));
+    assert.deepEqual(termsProblems(s).filter((x) => x.includes('parts_probe')), []);
+    assert.match(goalText(s, content, q), /RECOVER brass gear .*RECOVER glass lens/);
+    // a latch reads the company at the event (world.js companyAt), by default the members following him now
+    defineBlock({
+        id: 'MEET', book(b, p) { b.add({ block: 'MEET', who: p.who, what: p.who }); },
+        keys: (s0, q0, x) => [`meet:${x.who}`], evaluate: (s0, c0, q0, x) => (q0.latched?.[x.id] ? { met: true, impossible: false, why: null, evidence: null, perf: null } : { met: false, impossible: false, why: 'not yet', evidence: null, perf: null }),
+        latch: (x) => (x.e.t === 'scene.moved' && x.company().includes(x.o.who) ? { at: x.e.d.at, by: 'scene.moved', perf: `meet:${x.o.who}` } : null),
+        line: (x) => `MEET ${x.what}`, result: (x) => `${x.what} met`,
+    });
+    try {
+        const [lo] = content.rules.guild.rank_levels.Novice;
+        const m = book(s, content, w.offer([{ block: 'MEET', keys: ['meet:npc.probe'], who: 'npc.probe' }], { level: lo, frame: { title: 'Meet the probe' } }), 'quest.meet_probe');
+        applyEvent(s, { t: 'quest.status', d: { id: m.id, to: 'active', taker: 'pc' } });
+        const events = [{ t: 'scene.moved', d: { at: s.scene.at } }];
+        assert.deepEqual(latchEvents(s, events), [], 'nobody follows him now');
+        assert.deepEqual(latchEvents(s, events, { company: () => ['npc.probe'] }).map((e) => e.d.objective), ['o1'], 'the probe went with him at that move');
+    } finally { BLOCKS.delete('MEET'); }
+});
+
 test('a family weight 0 pauses it on new boards; its offers come back at weight > 0', () => {
     const only = (id) => withBoard(content, { weights: { ...ZERO, [id]: 1 } });
     const paused = withBoard(content, { weights: { recover: 0 } });

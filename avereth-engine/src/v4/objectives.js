@@ -168,7 +168,7 @@ export function goalState(s, content, q) {
         const specificity = o => Number(!!o.source?.how) + Number(!!o.source?.at);
         for (const o of items.sort((a, b) => specificity(b) - specificity(a))) {
             const take = blockOf(o.block).allocate;
-            if (take && st[o.id]?.met) result[o.id] = take(s, o, available);
+            if (take && st[o.id]?.met) result[o.id] = take(s, o, available, content);
         }
         return result;
     };

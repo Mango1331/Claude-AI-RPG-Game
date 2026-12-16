@@ -234,8 +234,21 @@ export function offerCard(state, content, offer, { seller: shown = null } = {}) 
         const info = gearText(p) || sourceText(p) || (p?.kind === 'restore' ? `${p.amount} ${p.resource.toUpperCase()}` : 'ordinary merchandise');
         // Build .142: a price that does not bind is shown as information, not as something to buy
         if ((l.terms ?? 'firm') !== 'firm') return clean(`NOT BINDING — ${seller}: ${l.what} · ${Number.isInteger(l.price_gold) ? `${l.qty ?? 1} for ${l.price_gold} gold` : 'no confirmed price'} · ${l.terms === 'conditional' ? `conditional${l.condition ? `: ${l.condition}` : ''}` : 'price not confirmed'} · cannot be bought yet`);
-        return clean(`SHOP — ${seller}: ${l.what} · ${l.qty ?? 1} for ${l.price_gold} gold${l.kind === 'service' ? ` · ${l.service || 'service'}` : ` · ${info}`}${compare ? ` · vs ${compare}` : ''}${p?.value_gold && p.value_gold * (l.qty ?? 1) !== l.price_gold ? ` · value guide ~${p.value_gold} gold each (not the asking price)` : ''}`);
+        return clean(`SHOP — ${seller}: ${l.what} · ${l.qty ?? 1} for ${l.price_gold} gold${l.kind === 'service' ? ` · ${l.service || 'service'}` : ` · ${info}`}${compare ? ` · vs ${compare}` : ''}${p?.value_gold && p.value_gold * (l.qty ?? 1) !== l.price_gold ? ` · value guide ~${p.value_gold} gold each (not the asking price)` : ''}${l.kind === 'service' ? '' : supplyFit(state, content, l)}`);
     });
+}
+
+/**
+ * AP-02 (.300): before he buys, whether goods on offer would count for a SUPPLY of an active contract of his (its goods
+ * class, rules.json items.goods): " · counts for "Provisions for the road"" or " · does not count for "…" (does not keep)".
+ */
+function supplyFit(state, content, line) {
+    const asks = Object.values(state.quests || {}).filter((q) => q.status === 'active' && q.kind === 'guild_contract')
+        .flatMap((q) => (q.objectives || []).filter((o) => o.block === 'SUPPLY' && o.goods && goodsClass(content, o.goods)).map((o) => ({ q, o })));
+    return asks.map(({ q, o }) => {
+        const why = goodsWhy(state, content, { name: line.what, profile: line.profile }, o.goods);
+        return why ? ` · does not count for "${q.title}" (${why})` : ` · counts for "${q.title}" (${goodsClass(content, o.goods).label})`;
+    }).join('');
 }
 
 function tiersForRank(content, rank) {
@@ -599,12 +612,30 @@ export function itemTraits(content, { name, kind = 'item', unit = null, effect =
     if (own) return { use, profile: own };
     if (use !== 'food') return { use };
     const p = patterns(content);
-    const keep = p.preserved?.test(words(name)) ? p.keeps.preserved : p.keeps.fresh;
+    const keep = keepsLong(content, { name }) ? p.keeps.preserved : p.keeps.fresh;
     return { use, unit: unit || 'portion', fresh_until: (minute ?? 0) + keep };
 }
 
 /** Has this food spoiled by now? */
 export const spoiled = (s, o) => Number.isFinite(o?.fresh_until) && (s.clock?.minute ?? 0) > o.fresh_until;
+
+/** Does this thing keep long (the item model's preserved food, the rule that also fixes its fresh_until above)? */
+export const keepsLong = (content, o) => !!patterns(content).preserved?.test(words(o?.name));
+
+// AP-02 (.300): a contract asks for a kind of goods by what the goods are (rules.json items.goods), never by a word of
+// the name a story gave them: "three hardtack parcels, sealed in oil-paper" are provisions as "rations" are
+/** A goods class of the item model ({use, keeps, label, text}), or null. */
+export const goodsClass = (content, cls) => (cls && content?.rules?.items?.goods?.[cls]) || null;
+
+/** Why this thing is not of the goods class now, or null when it is ("not food", "does not keep", "spoiled"). */
+export function goodsWhy(s, content, o, cls) {
+    const g = goodsClass(content, cls);
+    if (!g || !o) return 'no such goods';
+    if (g.use && useOf(content, o) !== g.use) return `not ${g.use}`;
+    if (g.keeps === 'preserved' && !keepsLong(content, o)) return 'does not keep';
+    return spoiled(s, o) ? 'spoiled' : null;
+}
+export const fitsGoods = (s, content, o, cls) => !goodsWhy(s, content, o, cls);
 
 /** "3 portions", "1 portion", "2 flasks". */
 export function unitsOf(n, unit) {

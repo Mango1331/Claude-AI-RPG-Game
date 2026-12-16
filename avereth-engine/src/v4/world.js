@@ -53,6 +53,7 @@ import { latchEvents, isHalt, goalState, windowEvents, watchWindows } from './ob
 import { bindAnchorEvents, anchorName } from './anchors.js';
 import { heldEvents, taggedThing, searchFailedNow } from './recovery.js';
 import { isV2 } from './contract_terms.js';
+import { blockOf } from './quests/blocks.js';
 import { paidWorkLine, paidServices, claimText, askedAnew, keyWords, sameWords, tradeObject, pickLines, linePrice, claimsGiven, tradeContradictions, bookPurchase, bookSale, saleUnits, unitsText, offerAdvice, purchaseLines, samePurchaseRequest, saleOfferLines, offerAvailability, rateUnits, displayedWare, wareOnSale, shortfallText, bidAnchor, closeLines } from './trade.js';
 import { commercialAnchor, findQuote, priceEvidence, reportedPrice, openConditionNear, moneyLiteral, clauseOf, lotDelimitation } from './finance_evidence.js';
 import { reportPlace, boardPlaceEvents, knownByName } from './known.js'; // Arch-P3/4 fix (§13.4.3): knownByName for a find's name
@@ -98,6 +99,22 @@ const RELATION_WORDS = new Set(['of', 'at', 'in', 'on', 'with', 'by', 'from', 'n
 // a local sign-off made a condition ("must inspect and sign before payment", "will sign once …")
 const SIGN_OFF = /\b(?:sign(?:s|ed|ing)?|signature|countersign\w*|inspect\w*|confirm\w*|vouch\w*|witness\w*|verif\w*)\b/i;
 const REQUIRE = /\b(?:must|required?|requires|need(?:s|ed)?|before|until|unless|only|once)\b/i;
+// AP-05 (.300, Ivo I348: "the contract requires supplying the rations … at the south wharves … closes at forty-five gold
+// once actually delivered" became the contract's note and schedule): a contract v2's terms (its objectives, places,
+// windows, amounts) are fixed by the engine at publication. A clause of a note that binds its work or its settlement to
+// a condition, a place or a time of the story's (a requirement or deadline about delivering, supplying, handing over,
+// turning in, completing or being paid, about the contract or what it asks for) is no part of it.
+const TERM_BIND = /\b(?:must|requires?|required|need(?:s|ed)? to|has to|have to|only (?:if|when|once|after)|unless|before|once|no later than|deadline|due|closes?|within (?:\d+|an?|one|two|three|four|five|six|seven) (?:hours?|days?)|by (?:dusk|dawn|noon|nightfall|midnight|sunset|sunrise|morning|evening|tomorrow|tonight|the (?:next|end)|(?:mon|tues|wednes|thurs|fri|satur|sun)day))\b/i;
+const TERM_WORK = /\b(?:contracts?|turn(?:s|ed|ing)?[- ]in|deliver\w*|suppl(?:y|ies|ied|ying)|hand(?:s|ed|ing)? (?:over|in)|handover|bring\w*|brought|settle\w*|complet\w*|fulfil\w*|pay(?:s|ment|out)?|paid|reward\w*|gold|coins?|accept\w*)\b/i;
+// (I215: "Temple wardens shut the lower galleries from dawn …; the window is this evening and tomorrow before first light")
+const TERM_WINDOW = /\b(?:window|shut|closed?|closes|closing)\b[^;.]*\b(?:dawn|dusk|first light|nightfall|tonight|tomorrow|evening|morning|noon|midnight|sunrise|sunset|\d+ (?:hours?|days?))\b|\b(?:dawn|dusk|first light|nightfall|tonight|tomorrow|evening|morning|noon|midnight)\b[^;.]*\b(?:window|shut|closed?|closes|closing)\b/i;
+export function termClause(q, clause) {
+    if (TERM_WINDOW.test(clause)) return true;
+    if (!TERM_BIND.test(clause)) return false;
+    const asks = (q.objectives || []).map((o) => normText(o.what || '').split(' ').filter((w) => w.length > 3).at(-1)).filter(Boolean);
+    const words = ` ${normText(clause)} `;
+    return TERM_WORK.test(clause) || asks.some((w) => words.includes(` ${w} `) || words.includes(` ${w.replace(/s$/, '')} `));
+}
 
 /** The firewall's view of the state after the player's turn (src/v4/firewall.js FirewallContext). */
 /** Natural batch on .191: the kind of a refused creature.new (its species, body plan and count) for the thread guard. */
@@ -2932,17 +2949,21 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                 // seen) stays.
                 // Patch 7.2C: a quest note keeps no death the engine has not booked either
                 const deaths = trueDeaths(String(d.note));
+                let termsCut = false;
                 if (deaths.refused.length && !deaths.text) { reject(d, 'engine_owned_combat', `a quest note of deaths the engine has not booked (${deaths.refused.map((x) => x.why).join('; ')})`); break; }
                 let note = deaths.text;
                 if (q.kind === 'guild_contract') {
                     // the one free-text rule of the Decision Ownership (src/v4/ownership.js), with the hunt's sign-off
                     const hunt = isHunt(q, content);
                     const delivery = cPath && rulesetOf(s) >= 2 && deliveryObjectives(q).length > 0;
+                    const terms = cPath && isV2(q) && !delivery;
                     const cut = stripOwned(note, { store: 'note', quest: q, extra: clause =>
                         (hunt && SIGN_OFF.test(clause) && REQUIRE.test(clause))
-                        || (delivery && additionalContainerReturn(q, clause)) });
+                        || (delivery && additionalContainerReturn(q, clause))
+                        || (terms && termClause(q, clause)) });
                     if (cut.claims.some((c) => wrongClaim(c, q)) && !corrections.includes(statusCorrection(q))) corrections.push(statusCorrection(q));
-                    if (hunt && cut.other.length) {
+                    const signOff = cut.other.filter((clause) => hunt && SIGN_OFF.test(clause) && REQUIRE.test(clause));
+                    if (hunt && signOff.length) {
                         // Prototype C (4.3.0-c.6): its contract slip shows the outcome; trophies are loot
                         const correction = cPath ? `"${q.title}" is a hunt contract: the Guild pays it at a Guild hall once its contract slip shows the outcome READY; no local inspection, witness, signature or trophy is required.`
                             : `"${q.title}" is a hunt contract: the Guild pays it on the trophies of the kills brought to a Guild hall; no local inspection, witness or signature is required.`;
@@ -2951,10 +2972,17 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                     if (delivery && cut.other.length) {
                         corrections.push(`"${q.title}": the original delivery destination and terms are unchanged. No additional return duty was booked.`);
                     }
+                    if (terms && cut.other.some((clause) => !signOff.includes(clause) && termClause(q, clause))) {
+                        const correction = `"${q.title}": its terms are the engine's and unchanged (${(q.objectives || []).map((o) => blockOf(o.block)?.line?.(o, q) || o.what).join('; ')}; paid only at a Guild desk at his turn-in). The story adds no place, deadline, condition or amount to it; the one recorded in the last reply was not kept.`;
+                        if (!corrections.includes(correction)) corrections.push(correction);
+                        termsCut = true;
+                    }
                     if (!cut.kept.length) { reject(d, cut.other.length || cut.altered.length ? 'guild_quest_detail' : 'engine_owned_detail', 'a Guild contract note keeps the story; its status, payout, XP, rank and (for a hunt) the proof are the engine\'s'); break; }
                     note = cut.kept.join(' ');
                 }
-                emit({ t: 'quest.detailed', d: { id: q.id, note, schedule: d.schedule ? String(d.schedule).slice(0, 80) : null } });
+                // AP-05 (.300): a contract v2 keeps no schedule of the story's that is one of its terms (a deadline, a condition)
+                const schedule = d.schedule && !termsCut && !(cPath && q.kind === 'guild_contract' && isV2(q) && termClause(q, String(d.schedule))) ? String(d.schedule).slice(0, 80) : null;
+                emit({ t: 'quest.detailed', d: { id: q.id, note, schedule } });
                 break;
             }
             case 'quest.progress':
@@ -3987,9 +4015,11 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         if (line && steps.some(({ d: x }) => x !== line && allowed.has(x) && x.type === 'person' && !x.who && !x.snapped
             && !(typeof x.name === 'string' && x.name.trim()) && x.role && headOf(String(x.role)) === want && key(x) !== key(line)
             && ![x.id, x.ref].some((k) => typeof k === 'string' && s.entities[k]?.kind === 'npc' && !bornHere.has(k)))) return null;
-        // AP-07 (B-03): a room or part of a building he stands in reads the people of that building too (the innkeeper of the
-        // inn whose room he is in); never the people of a whole town, district or area
-        const holder = s.places[s.places[s.scene.at]?.parent];
+        // AP-07 (B-03): a room of a building he stands in (an interior) reads the people of that building too (the innkeeper
+        // of the inn whose room he is in); never the people of a whole town, district or area, and never those of an outdoor
+        // site around the one he is at (replay b17-warrior#310: a new eel-man at the third weir is not the weirwoman of the
+        // weirs around it)
+        const holder = s.places[s.scene.at]?.kind === 'interior' ? s.places[s.places[s.scene.at]?.parent] : null;
         const here = [...hereIds(), ...(holder && ['site', 'interior'].includes(holder.kind) && !dungeonOf(s, holder.id) ? [holder.id] : [])];
         const bound = Object.values(s.entities).filter((e) => e.kind === 'npc' && statusOf(s, e.id) !== 'dead' && !bornHere.has(e.id) && !isGroupPerson(e)
             && (s.scene.present.includes(e.id) || here.includes(belongsAt(e)) || (!!e.home && here.includes(e.home)))

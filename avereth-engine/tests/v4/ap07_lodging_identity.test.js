@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadProductContent } from '../helpers.js';
-import { campaign, say, walk, GO } from './patch8_lib.js';
+import { campaign, say, walk, GO, inject } from './patch8_lib.js';
 
 const content = await loadProductContent();
 const KEEPER = (ref, desc) => ({ seq: 1, type: 'person.new', ref, name: null, role: 'innkeeper', desc: [desc], present: true, relevant: true, threat: false, at: null, band: 'SHORT' });
@@ -50,4 +50,35 @@ test('AP-07 negatives: no lodging means no room of his; two innkeepers of two in
     await walk(g, 'loc.alderwatch', { text: '*i walk to the inn*', at: { new: { name: 'The Dented Kettle', kind: 'site', parent: 'loc.alderwatch' } }, deltas: [KEEPER('keeper', 'stout innkeeper')], prose: 'The innkeeper greets him.' });
     await walk(g, 'loc.alderwatch', { text: '*i walk to the other inn*', at: { new: { name: 'The Leaning Post', kind: 'site', parent: 'loc.alderwatch' } }, deltas: [KEEPER('keeper2', 'thin innkeeper')], prose: 'Another innkeeper greets him.' });
     assert.equal(innkeepers(g).length, 2, 'two inns, two innkeepers');
+});
+
+// a part of the place he stands in, as the engine books his step into it (src/v4/arrival.js: place.created, the people he
+// leaves stay where they stood, scene.moved)
+function into(g, name, kind) {
+    const s = g.state(), parent = s.scene.at, id = `${parent}.${name.toLowerCase().replace(/\W+/g, '_')}`;
+    inject(g, [{ t: 'place.created', d: { place: { id, name, kind, parent, realm: s.places[parent].realm, tags: [], by: 'reply' } } },
+        ...s.scene.present.filter((x) => x !== 'pc').map((x) => ({ t: 'entity.updated', d: { id: x, set: { at: parent } } })),
+        { t: 'scene.moved', d: { at: id, location: 'loc.alderwatch', place: `${s.places[parent].name} › ${name}`, reset_present: true } }]);
+    return id;
+}
+const PERSON_LINE = (role, ref = `the ${role}`) => ({ seq: 1, type: 'person', ref, id: null, name: null, role, desc: null, here: true, away: null, home: null, home_change: null, armed: null, individual_rank: null, threat: false, relevant: true, unseen: false });
+test('AP-07 a room of the inn reads the inn\'s people; an outdoor site never merges a new person with one of the site around it (replay b17-warrior#310)', async () => {
+    const { g, inn } = await lodged();
+    await say(g, 'I go back into the inn.', GO(inn, 'I go back into the inn'));
+    await g.reply('He goes back in.', { expected: { 1: { arrived: true, at: inn, with: null } }, deltas: [] });
+    into(g, 'The Back Snug', 'interior');
+    assert.equal(g.state().places[g.state().scene.at].kind, 'interior');
+    await say(g, 'I wave to the innkeeper.', { type: 'talk', to: null, quote: 'I wave to the innkeeper' });
+    await g.reply('The innkeeper waves back.', { expected: {}, deltas: [PERSON_LINE('innkeeper')] });
+    assert.equal(innkeepers(g).length, 1, 'the innkeeper of the inn, inside its room');
+    // outdoors: a site and a site inside it; the villager of the outer site is not the new villager of the inner one
+    await walk(g, 'loc.alderwatch', { text: '*i walk out to the weirs*', at: { new: { name: 'The Eel Weirs', kind: 'site', parent: 'loc.alderwatch' } },
+        deltas: [{ ...KEEPER('mender', 'woman mending a trap'), role: 'villager' }], prose: 'A woman mends a trap.' });
+    const weirs = g.state().scene.at;
+    into(g, 'The Third Weir', 'site');
+    assert.equal(g.state().places[g.state().scene.at].parent, weirs);
+    await say(g, 'I look around.', { type: 'talk', to: null, quote: 'I look around' });
+    await g.reply('One of the eel-men comes out with a pole.', { expected: {}, deltas: [PERSON_LINE('villager', 'one of the eel-men')] });
+    const villagers = Object.values(g.state().entities).filter((e) => e.kind === 'npc' && (e.descriptors || []).includes('villager'));
+    assert.equal(villagers.length, 2, villagers.map((e) => e.id).join(', '));
 });

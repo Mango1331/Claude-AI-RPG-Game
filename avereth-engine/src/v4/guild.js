@@ -22,7 +22,7 @@ import { hallOf, hallOfSettlement, settlementOf, realmOf, heldBy, membership, li
 import { isV2 } from './contract_terms.js';
 import { contractKeys, contractId, bookOffer } from './quests/core.js';
 import { goalState, perfBase, windowEnd } from './objectives.js';
-import { blockOf } from './quests/blocks.js';
+import { blockOf, suppliesFor } from './quests/blocks.js';
 import { SITE, anchorsHere, wornByPc } from './anchors.js';
 import { KNOWN, boardPlaceEvents } from './known.js';
 
@@ -736,6 +736,17 @@ function progressText(s, content, q, o, st) {
 const handedOver = (q, g, ids = null) => (q.objectives || []).filter((o) => !ids || ids.includes(o.id))
     .flatMap((o) => blockOf(o.block)?.handover?.(g.objectives[o.id]) || []).map((id) => typeof id === 'string' ? { id, qty: 1 } : id);
 /**
+ * AP-02 (.300, Ivo I348): whether the desk's hand-over of this contract v2 takes this thing of his: the evidence of an
+ * objective that hands over (its RECOVER thing, its SUPPLY units), or a unit of the goods its SUPPLY asks for (counted or
+ * not yet). Read from the state only.
+ */
+export function deskTakes(s, content, q, id) {
+    const o = s.objects[id];
+    if (!o || !isV2(q) || q.status !== 'active') return false;
+    return handedOver(q, goalState(s, content, q)).some((x) => x.id === id)
+        || (q.objectives || []).some((ob) => ob.block === 'SUPPLY' && suppliesFor(s, content, ob, o));
+}
+/**
  * The short line of an active contract v2 (the mandatory contract data: status, each objective's state, the partial tier
  * and the amounts fixed at publication; Fachplan D §7.2 "CONTRACT … (ACTIVE): RECOVER the brass survey seal (not yet
  * found) — partial tier: none").
@@ -991,7 +1002,7 @@ export function completeContract(s, content, q, emit, { step, c = false, partial
     recordFact(s, emit, { p: 'completed_contract', o: q.title, id: `f.pc.completed.${q.id}` });
     // Teil C (N4, §8.5): the turn-in of a contract v2 is his report to the people at the counter
     if (v2) reportEvents(s, q).forEach(emit);
-    return { ok: true, pay, xp, transfers, ready: !!q.ready, verification: q.ready_note || null, ...(v2 ? { result: check.result, tier: check.tier } : {}) };
+    return { ok: true, pay, xp, transfers, ready: !!q.ready, verification: q.ready_note || null, handed: check.consume.map((x) => (typeof x === 'object' ? x.id : x)), ...(v2 ? { result: check.result, tier: check.tier } : {}) };
 }
 
 /**

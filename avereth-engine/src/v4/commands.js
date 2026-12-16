@@ -73,7 +73,7 @@ import { isV2 } from './contract_terms.js';
 import { dungeonOf, trueDungeonOf, isRoom, roomKnown, wayBetween, knownRoomNamed, hiddenWayFinds, linkEvent, otherEnd, linksAt, blockerOf, goesFrom, trapsOnWay } from './dungeon.js';
 import { livingOf, establishEvents, gateCheck, entryGroup, entryCompany, gateOfferEvents, gateOfferId, gateCard, namesGate, aheadEvents, insideOf, returnStone, sealRefusal, floorAt, gatherEvents, openEncountersAt, encounterOnWay } from './living.js';
 import {
-    REGISTRATION_OFFER, feeOf, openRegistration, registerEvents, rankCanon, acceptContract, completeContract, abandonContract, contractReady, objectiveText,
+    REGISTRATION_OFFER, feeOf, openRegistration, registerEvents, rankCanon, acceptContract, completeContract, abandonContract, contractReady, objectiveText, deskTakes,
     promotion, postBoard, isHunt, trophyText, proofTerms, handoverTerms, goalText, openGuildManuals, contractSettlement, settlementSplit, huntTermsText,
     guildSide,
 } from './guild.js';
@@ -520,9 +520,34 @@ const hallAhead = (ctx, c, candidate = false) => ctx.auth.gos.filter((g) => !g.b
 
 /** .281 Etappe 12 Teil C (D1a; Fachplan D §8.3): the desk's words for a reached partial tier he has not chosen to settle. */
 const partialOption = (o, content) => `The clerk names his option: its partial tier "${o.name}" is reached; settled at his explicit choice it pays ${formatGold(o.pay_gold)} and ${o.xp} Quest XP and ends the contract as partially fulfilled (no full payout, no item, no promotion credit).`;
+/**
+ * AP-02 (.300, Ivo I348: "I hand Serra the three parcels … to complete Provisions for the road" gave them away before the
+ * desk checked the contract, which then counted 0/3): at a Guild desk, a GIVE of a thing the desk's hand-over of a contract
+ * turned in in this same message takes is that turn-in's hand-over. Nothing changes hands by the GIVE: the turn-in hands it
+ * over once the Guild accepts the contract, and a refused turn-in leaves it his. Any other GIVE stays as it was (null).
+ */
+function deskHandover(s, content, c, ctx, o) {
+    if (!o || !hallOf(s, s.scene.at)) return null;
+    for (const k of (env(ctx).commands || []).filter((x) => x !== c && x.type === 'quest.turn_in')) {
+        const q = pickQuest(s, k.quest, ['active', 'completed'], 'guild_contract').q;
+        if (!q || !isV2(q)) continue;
+        const earlier = (k.seq ?? 0) < (c.seq ?? 0);
+        if (earlier && (ctx.booked.handed || []).some((x) => x.id === o.id && x.quest === q.id))
+            return { status: 'resolved', line: `GIVES — ${o.name}: handed over to the Guild with the turn-in of ${questLine(q)} above; nothing more changes hands.` };
+        if (!deskTakes(s, content, q, o.id) || o.holder?.entity !== 'pc') continue;
+        if (earlier) return { status: 'refused', reason: 'turn-in refused', line: `NOT GIVEN — ${o.name} was for ${questLine(q)}, whose turn-in the desk refused above: he keeps it.` };
+        return { status: 'resolved', line: `GIVES — ${o.name}: laid on the Guild desk for ${questLine(q)}; the turn-in below makes the hand-over. It changes hands only if the Guild accepts the contract; if the desk refuses it, he keeps it.` };
+    }
+    return null;
+}
+
 /** What he hands over at the settlement of a contract v2: the things of the tier it is settled by (Teil C: also its partial tier). */
 function settledHandover(s, content, q, partial) {
     const st = contractSettlement(s, content, q, { partial });
+    // AP-02 (.300): a SUPPLY of a goods class names the things the desk takes for it (their own names), not its word
+    const goods = (q.objectives || []).filter((o) => o.block === 'SUPPLY' && o.goods);
+    if (st.ok && st.mode === 'v2_full' && goods.length && st.consume.length)
+        return ` He hands over ${st.consume.map((x) => `${s.objects[x.id]?.name}${(x.qty ?? 1) > 1 ? ` ×${x.qty}` : ''}`).join(', ')} as ${goods.map((o) => `${o.qty} × ${o.what}`).join(', ')}; the Guild takes it for its client.`;
     if (!st.ok || st.mode === 'v2_full') return handoverTerms(q, content);
     const names = st.consume.map((x) => s.objects[x.id]?.name).filter(Boolean);
     return names.length ? ` He hands over ${names.join(', ')}; the Guild takes it for its client.` : ' The slip shows the partial tier reached; nothing is handed over.';
@@ -2242,6 +2267,8 @@ const HANDLERS = {
             return { status: 'pending', reason: 'commercial handover needs a sale', line: 'NOT GIVEN AWAY — this handover is for a sale or appraisal. The goods stay Alaric’s until a price is agreed and the sale books both goods and coin.' };
         }
         const o = objectOf(s, content, c.object);
+        const withTurnIn = envx?.c ? deskHandover(s, content, c, ctx, o) : null;
+        if (withTurnIn) return withTurnIn;
         if (!o || o.holder?.entity !== 'pc') return { status: 'refused', reason: 'he does not hold it', line: `CANNOT GIVE — he does not hold ${o ? o.name : 'that'}.` };
         // Prototype C (4.3.0-c.6.6.3): "I'll follow you up to hand it over myself": he goes to the one he hands it to, in this
         // message. The hand-over waits for them: booked when the story has it change hands there (src/v4/world.js); if the
@@ -2848,6 +2875,7 @@ const HANDLERS = {
             if (!r.ok && r.option) return { status: 'refused', reason: r.reason, line: `TURNS IN — ${questLine(q)}: the desk does not settle it, ${r.reason}. ${partialOption(r.option, content)} Nothing is settled now; the contract stays his and active.` };
             if (!r.ok) return { status: 'refused', reason: r.reason, line: `TURNS IN — ${questLine(q)}: the desk refuses it, ${r.reason}.` };
             ctx.booked.turnIns.push(q.id);
+            (ctx.booked.handed ||= []).push(...(r.handed || []).map((id) => ({ id, quest: q.id })));
             deskStep(s, c, ctx, envx, q, 'turn_in');
             const split = settlementSplit(s, content, q, r);
             if (r.result === 'partial') return { status: 'resolved', line: `TURNS IN — ${questLine(q)}: the Guild settles its partial tier "${r.tier}" (${partial ? 'his explicit choice' : 'the full goal can no longer be met; his turn-in hands in what was reached'}) and pays ${formatGold(r.pay)}, the amount fixed on its notice; the contract ends here as partially fulfilled: no full payout, no item, no promotion credit.${split}${hands}` };

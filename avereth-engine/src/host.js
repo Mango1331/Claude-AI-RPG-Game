@@ -8,6 +8,7 @@ import { actionInputHash, actionInputOf } from './action_input.js';
 // each alternative reply owns its own facts. ST copies `extra` into a NEW swipe before it is generated, so an
 // assistant record is only applied while its text_hash matches the message text (stale copies are ignored).
 import { paidCardFacts, payCommandId } from './v4/native_pay.js';
+import { entityLabel } from './knowledge.js';
 import { applyEvent, emptyState } from './state.js';
 import { scanChat } from './validate.js';
 import { startCampaign, playerTurn, narratorReply, turnContext } from './engine.js';
@@ -349,6 +350,47 @@ function outfitChange(chat, u, p, state, content) {
     return lines.length ? ['OUTFIT CHANGE since last scene (already equipped, mention only if relevant): '+lines.join(', ')] : [];
 }
 
+// AP-04 (.300, Linn L61/L68: a HUD sale the next reply did not know, the clerk bid again for what was sold): the steps of
+// his own the engine booked between the last story reply and this input (HUD and System steps, #field, #rest, #assign,
+// #party …), which no reply has told, in one bounded line from the engine's own receipts: the outcome line of each
+// resolved step, else the booked events of a native step. A paid #pay card keeps its own line (paidCardFacts), a change
+// of outfit its own (outfitChange); a refused or waiting step booked nothing and is not named.
+const RECEIPT_DIRECTION = /\s*\([^()]*\b(?:tell|narrate|display\w*|mention)\b[^()]*\)/gi;
+function receiptLine(line) {
+    const text = String(line).split('\n')[0].replace(/^\d+\.\s*/, '').replace(RECEIPT_DIRECTION, '').replace(/\s+—\s+[A-Z ]+:$/, '.').trim();
+    const first = /^.*?[.!](?=\s|$)/.exec(text)?.[0] || text;
+    return first.length > 200 ? `${first.slice(0, 200).replace(/\s+\S*$/, '')} …` : first;
+}
+function nativeReceipt(s, events) {
+    const out = [];
+    const stats = events.filter((e) => e.t === 'stat.assigned' && e.d?.id === 'pc');
+    if (stats.length) out.push(`ASSIGNS attribute points — ${stats.map((e) => `${e.d.stat} +${e.d.amount}`).join(', ')}.`);
+    for (const e of events.filter((x) => x.t === 'check.recorded' && x.d?.feature)) {
+        const f = events.findLast((x) => x.t === 'feature.set' && x.d?.feature?.id === e.d.feature)?.d.feature;
+        const ready = events.some((x) => x.t === 'object.marked' && /^READY\b/.test(String(x.d?.mark || '')));
+        out.push(`FIELD WORK — ${e.d.what}: ${e.d.success ? `success${f ? `; ${f.name} is now ${f.status}` : ''}` : `failed${f ? `; ${f.name} stays as it was` : ''}`}${ready ? '; the contract slip shows READY' : ''}.`);
+    }
+    for (const e of events.filter((x) => x.t === 'party.member' && x.d?.mode && !x.d.previous)) out.push(`${entityLabel(s, e.d.who)} joins his party.`);
+    return out;
+}
+export function bookedSince(chat, p, u, state) {
+    const lines = [];
+    for (let i = Math.max(p, -1) + 1; i < u; i++) {
+        const m = chat[i];
+        if (!m?.is_user || !activeMessage(m) || m.avereth_unplayed) continue;
+        const events = messageEvents(m);
+        // a #pay card paid by its command has its own line (paidCardFacts, the same messages and events)
+        if (!events.length || events.some((e) => String(e.t).startsWith('creation.')) || (rec(m)?.command && events.some((e) => e.t === 'decision.closed' && e.d?.expect))) continue;
+        const outcome = events.findLast((e) => e.t === 'outcome.recorded')?.d?.outcome;
+        const resolved = new Set(events.filter((e) => e.t === 'cmd.resolved' && e.d?.status === 'resolved').map((e) => String(e.d.seq)));
+        const steps = (outcome?.actions || []).filter((l) => resolved.has(/^(\d+)\./.exec(String(l))?.[1]));
+        lines.push(...(steps.length ? steps.map(receiptLine) : nativeReceipt(state, events)));
+    }
+    if (!lines.length) return [];
+    const shown = lines.slice(-4);
+    return [`BOOKED SINCE THE LAST REPLY (his own steps the engine has already booked before this input; no reply has told them yet: they stand as done and in effect; nobody offers, asks for, pays or books them again)${lines.length > shown.length ? ` (${lines.length - shown.length} earlier not shown)` : ''}: ${shown.join(' · ')}`];
+}
+
 export function turnBlock(chat, u, content, settings = {}) {
     const r = rec(chat[u]);
     const { state, errors, failures } = foldChat(chat, u + 1);
@@ -365,7 +407,7 @@ export function turnBlock(chat, u, content, settings = {}) {
     const context = turnContext(state, content, {
         input: r?.own_phase_refused ? '' : chat[u].mes,
         hudSpeech: !!r?.action_input,
-        corrections: [...(r?.action_input ? [`INPUT MODE: ${r.action_input.mode === 'hud_roleplay' ? 'HUD + ROLEPLAY. The booked HUD action is his complete mechanical choice; accompanying PLAYER MESSAGE is speech/roleplay, never a second action or an order granting allies extra turns.' : 'HUD + FREE ACTIONS. Use only the engine-resolved combined plan; honor every not-taken action.'}${hudSelectionLine(r.action_input)}`] : []), ...notExecuted, ...outfitChange(chat,u,p,state,content), ...paidCards, ...restCut, ...(prev && !prev.system_answer ? (state.meta?.runtime === 'v4' ? pCorrections(prev) : prev.corrections || []) : [])],
+        corrections: [...(r?.action_input ? [`INPUT MODE: ${r.action_input.mode === 'hud_roleplay' ? 'HUD + ROLEPLAY. The booked HUD action is his complete mechanical choice; accompanying PLAYER MESSAGE is speech/roleplay, never a second action or an order granting allies extra turns.' : 'HUD + FREE ACTIONS. Use only the engine-resolved combined plan; honor every not-taken action.'}${hudSelectionLine(r.action_input)}`] : []), ...notExecuted, ...outfitChange(chat,u,p,state,content), ...paidCards, ...bookedSince(chat, p, u, state), ...restCut, ...(prev && !prev.system_answer ? (state.meta?.runtime === 'v4' ? pCorrections(prev) : prev.corrections || []) : [])],
         // Fachplan Reise/Ort/Szene §4.9 (E1, AK3): the turn end of the last story reply, for WHERE and its bridge
         // (src/v4/turn_end.js); a System answer asked in between (about that very line) does not take it away
         lastEnd: lastStoryEnd(chat, p),

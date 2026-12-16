@@ -38,6 +38,7 @@ import { headOf, countShort, tallyText, clearCreditKey, huntRuleText, huntDanger
 import { objectiveAnchor, recoverableWhy } from '../contract_terms.js';
 import { wornByPc, goneForGood, findAnchor } from '../anchors.js';
 import { normText, slug } from '../../util.js';
+import { fitsGoods, goodsWhy, goodsClass, useOf } from '../items.js';
 import { plural, placeOfAtlas } from './core.js';
 
 /** The registered blocks by id. */
@@ -393,11 +394,16 @@ defineBlock({
     result: o => `${o.what} intact`,
 });
 
-function supply(s, o, available = new Map()) {
+// AP-02 (.300): a SUPPLY of a goods class (o.goods, rules.json items.goods) counts every unit in his hands that is of the
+// class by what it is (food that keeps, not spoiled), whatever the story called it; a SUPPLY without one keeps its name's
+// head word. A refusal names what was counted and what he holds that is not of the class, and why
+const supplyFits = (s, content, o) => (x) => o.goods && content ? fitsGoods(s, content, x, o.goods) : headOf(x.name) === headOf(o.what);
+function supply(s, o, available = new Map(), content = null) {
     const units = [];
     let left = o.qty;
+    const fits = supplyFits(s, content, o);
     for (const x of Object.values(s.objects)) {
-        if (x.holder?.entity !== 'pc' || x.id.startsWith('obj.slip.') || headOf(x.name) !== headOf(o.what)
+        if (x.holder?.entity !== 'pc' || x.id.startsWith('obj.slip.') || !fits(x)
             || o.source?.how && x.source?.how !== o.source.how || o.source?.at && x.source?.at !== o.source.at) continue;
         const stock = available.get(x.id) ?? x.qty ?? 1;
         const qty = Math.min(stock, left);
@@ -407,18 +413,31 @@ function supply(s, o, available = new Map()) {
         left -= qty;
         if (!left) return met({ units }, `supply:${units.map(x => x.id + '@' + (s.objects[x.id].qty ?? 1)).join('+')}`);
     }
-    return none(`${o.what}: ${o.qty - left}/${o.qty}`);
+    return none(`${o.what}: ${o.qty - left}/${o.qty}${o.goods && content ? supplyMisses(s, content, o) : ''}`);
 }
+/** " (counted: provisions that keep) · not counted: fresh bread (does not keep)" — what of his food is not of the class. */
+function supplyMisses(s, content, o) {
+    const g = goodsClass(content, o.goods);
+    const near = Object.values(s.objects).filter((x) => x.holder?.entity === 'pc' && !x.id.startsWith('obj.slip.') && useOf(content, x) === g?.use && goodsWhy(s, content, x, o.goods));
+    return ` (counted: ${g?.label || o.goods})${near.length ? ` · not counted: ${near.slice(0, 3).map((x) => `${x.name} (${goodsWhy(s, content, x, o.goods)})`).join(', ')}` : ''}`;
+}
+/** How many units of his count for this SUPPLY now (its own reading, none reserved). */
+const supplyCount = (s, content, o) => Object.values(s.objects).filter((x) => x.holder?.entity === 'pc' && !x.id.startsWith('obj.slip.') && supplyFits(s, content, o)(x)
+    && !(o.source?.how && x.source?.how !== o.source.how) && !(o.source?.at && x.source?.at !== o.source.at)).reduce((n, x) => n + (x.qty ?? 1), 0);
+/** The units of his own that would count for this SUPPLY (a thing, by its class or name). */
+export const suppliesFor = (s, content, o, x) => supplyFits(s, content, o)(x);
 defineBlock({
     id: 'SUPPLY', label: 'Beschaffen',
     book(b, p) {
         if (!p.what || !Number.isSafeInteger(p.qty) || p.qty < 1) return { error: 'invalid supply' };
-        b.add({ block: 'SUPPLY', what: p.what, qty: p.qty, client: p.client, source: p.source || null });
+        b.add({ block: 'SUPPLY', what: p.what, qty: p.qty, client: p.client, source: p.source || null, ...(p.goods ? { goods: p.goods, counts: p.counts || p.goods } : {}) });
     },
     keys: (s, q, o) => [`supply:${o.client}:${headOf(o.what)}`],
     check: (q, o) => Number.isSafeInteger(o.qty) && o.qty > 0 ? null : 'SUPPLY needs a quantity',
-    evaluate: (s, content, q, o) => supply(s, o), allocate: supply,
+    evaluate: (s, content, q, o) => supply(s, o, new Map(), content), allocate: supply,
     handover: st => st?.evidence?.units || [],
-    line: o => `SUPPLY ${o.qty} × ${o.what}${o.source ? ' · ' + [o.source.how, o.source.at].filter(Boolean).join(' at ') : ''}`,
+    // AP-02 (.300): the narrator's and the book's short state: what he holds that counts, and what counts
+    progress: (s, content, q, o) => `${Math.min(o.qty, supplyCount(s, content, o))}/${o.qty} in his hands${o.goods ? `; counts: ${o.counts || o.goods}` : ''}`,
+    line: o => `SUPPLY ${o.qty} × ${o.what}${o.goods ? ` — counts: ${o.counts || o.goods}` : ''}${o.source ? ' · ' + [o.source.how, o.source.at].filter(Boolean).join(' at ') : ''}`,
     result: o => `${o.qty} × ${o.what} supplied`,
 });

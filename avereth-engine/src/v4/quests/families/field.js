@@ -109,7 +109,9 @@ export default [
         const client = 'the caravan kitchen';
         const large = w.rank === 'Proven';
         const qty = large ? 12 : 3;
-        return [w.offer([{ block: 'SUPPLY', keys: [`supply:${client}:ration`], client, what: 'rations', qty }], {
+        // AP-02 (.300): rations are a goods class (rules.json items.goods.provisions), not a word of a name
+        const goods = w.content.rules.items?.goods?.provisions ? { goods: 'provisions', counts: w.content.rules.items.goods.provisions.text } : {};
+        return [w.offer([{ block: 'SUPPLY', keys: [`supply:${client}:ration`], client, what: 'rations', qty, ...goods }], {
             level: large ? 15 : 2, qtype: 'minor', scope: 0.3,
             frame: { title: 'Provisions for the road', client, why: 'the next caravan is short of food' },
         })];

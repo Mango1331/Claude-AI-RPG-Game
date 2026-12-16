@@ -4,6 +4,11 @@ Forschungsbericht zum Auftrag „Experimentelle Kontext- und Modellarchitektur�
 (Engine 4.3.0-c.6.6.298), Experimentbranch `experiment/context-model-architecture` (erster Bericht `53fc3f3e`,
 Fortsetzung `c1a49aee` mit vollständigem .300). Keine Produktintegration, keine Kanonänderung, keine Produktfreigabe.
 
+**Stand 16.12.2026: Forschung vorerst abgeschlossen.** In die Produktlinie übernommen sind nur Narrator-Streaming
+und der Erinnerungsfilter für Wegbefehle, als Build .302 (`8a79798b` auf `experiment/211-openrouter-helper-single-runner`).
+Rollenmodelle, Budget-Guard und Werkzeuge bleiben auf `experiment/context-model-architecture` (`c1a49aee`) und in diesem
+Bericht. GLM-5.3-Flash `low` bleibt für alle Rollen Standard.
+
 ## Fortsetzung (Bericht 07)
 
 Nach den Entscheidungen E-1, E-2, E-4 (übernommen), E-3 (verworfen) und E-5 (zurückgestellt). Details in

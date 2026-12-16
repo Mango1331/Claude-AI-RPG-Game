@@ -142,6 +142,31 @@ function mirror(state, id) {
     } else delete sheet.inventory[id];
 }
 
+function rememberPulse(st,d){
+    st.misses = d.open ? 0 : st.misses + 1;
+    // .269: the region counts, derived from every stored roll (older campaigns get them by the fold, no migration)
+    const region = PULSE_REGION[d.frame];
+    if (region) {
+        st.counts = { outdoor: 0, settlement: 0, dungeon: 0, ...(st.counts || {}) };
+        st.counts[region] = d.open ? 0 : st.counts[region] + 1;
+    }
+    if (d.open) st.recent = [...st.recent, { turn: d.turn, frame: d.frame, kind: d.kind, ...(typeof d.halt === 'boolean' ? { halt: d.halt } : {}) }].slice(-4);
+    st.pause = d.exposure === 'pause' ? { at: d.at, turn: d.turn } : null;
+}
+
+// The player record contains a forecast. A shorter reported journey may
+// consume only a prefix. Never count future windows on the next leg.
+export function bookRoadWindows(state,minutes){
+    const st=state.pulse,road=st?.road;
+    if(!road || road.turn!==state.turn)return;
+    for(const [after,kind] of road.checks){
+        if(after>minutes)break;
+        rememberPulse(st,{turn:road.turn,frame:'travel',exposure:'travel',kind,open:!!kind,
+            halt:road.halt && after===road.checks.at(-1)[0]});
+    }
+    delete st.road;
+}
+
 /** Apply one V4 event in place (called by state.js applyEvent). */
 export function applyDomainEvent(state, e) {
     ensure(state);
@@ -152,15 +177,10 @@ export function applyDomainEvent(state, e) {
         case 'pulse.rolled': case 'pulse.pause': {
             const st = state.pulse || (state.pulse = { v: 1, misses: 0, recent: [], pause: null });
             if (e.t === 'pulse.rolled') {
-                st.misses = d.open ? 0 : st.misses + 1;
-                // .269: the region counts, derived from every stored roll (older campaigns get them by the fold, no migration)
-                const region = PULSE_REGION[d.frame];
-                if (region) {
-                    st.counts = { outdoor: 0, settlement: 0, dungeon: 0, ...(st.counts || {}) };
-                    st.counts[region] = d.open ? 0 : st.counts[region] + 1;
-                }
-                if (d.open) st.recent = [...st.recent, { turn: d.turn, frame: d.frame, kind: d.kind, ...(typeof d.halt === 'boolean' ? { halt: d.halt } : {}) }].slice(-4);
-                st.pause = d.exposure === 'pause' ? { at: d.at, turn: d.turn } : null;
+                if(d.road){
+                    st.road={turn:d.turn,checks:clone(d.road.checks),halt:d.halt};
+                    if(d.road.booked)bookRoadWindows(state,d.road.booked);
+                }else rememberPulse(st,d);
             } else st.pause = { at: d.at, turn: d.turn };
             break;
         }

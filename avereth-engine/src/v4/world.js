@@ -1561,7 +1561,9 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         // (an area that is itself a goal of his ways is no stop short of it: the realm's road as before; a way to the realm
         // itself has no stop short of it at all, as before)
         const realm = realmOf(s, start), goals = new Set((auth.gos || []).map((x) => x.to)), area = openArea(start);
-        const road = halt && !goals.has(realm) && area && !goals.has(area) ? area : realm;
+        const site=g.halt==='road' && pulse?.leg===g.seq && pulse.road?.site.at;
+        const road = site && isArea(s,site) && !goals.has(site) ? site
+            : halt && !goals.has(realm) && area && !goals.has(area) ? area : realm;
         // Arch-P3/4 fix (§13.4.1, §13.4.3): a way that stays in his settlement, his area or the Dungeon he is at (a known place
         // of it, a place not known yet nearby, a part of that Dungeon from its gate) and, but for PULSE's stop out on the road,
         // any way out of a Dungeon he is inside stops where he is: never on the realm road, never past rooms (and their traps)
@@ -1830,11 +1832,10 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             // .278 B1 (1A): the PULSE halt of this leg, decided at authorization: his stop on the road (no arrival beyond it)
             const plan=typeof g.to==='string' && travelPlan(s,content,startOf(i),g.to);
             const floor=plan?.minutes ?? content.rules.time.engine_clock.go_min_elsewhere;
-            // Mechanikrunde T5 (ENT-424, §12.6; K1-04 kept): PULSE decided this stop when it authorized the way – he set out, and
-            // something stopped him on the road: the time booked is the share of the way up to the stop (half its authorized
-            // duration), never the report's minutes (K14-M #29 booked 0, R-53-T1 #79 the whole 60). A halt the report tells
-            // before he set out (0 minutes) is the report's halt below (K1-04), not PULSE's
-            const share = Math.floor(floor / 2);
+            // Atlas III authorizes the exact share. Keep halfway only for old
+            // records, scripted controls and ways with no mapped duration.
+            const after=pulse?.leg===g.seq ? pulse.road?.site.after : null;
+            const share = Math.min(floor,after??Math.floor(floor/2));
             // Arch-P3/4 fix (§13.4.4): the way up to PULSE's stop is travel time, booked once as at the report's halt, for him
             // and the followers who set out with him (as before Arch-P3)
             const setOut = following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who);

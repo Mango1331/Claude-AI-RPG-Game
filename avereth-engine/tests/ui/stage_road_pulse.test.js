@@ -1,0 +1,106 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {loadProductContent} from '../helpers.js';
+import {campaign,say,inject,outcomeOf} from '../v4/patch8_lib.js';
+import {foldChat} from '../../src/host.js';
+import {applyEvent} from '../../src/state.js';
+import {atlasPlaces} from '../../src/v4/geography.js';
+import {travelPlan} from '../../src/v4/routes.js';
+import {roadPulse} from '../../src/v4/pulse.js';
+import {roadSection,roadEvidence,roadWindows} from '../../src/v4/road_exposure.js';
+const c=await loadProductContent(),dest='town.matwick',stop='vale-10a';
+async function sample(seed,known='visited'){
+    const g=await campaign(c,{seed});
+    inject(g,[{t:'place.updated',d:{id:'loc.crownheart',set:{known:'reported'}}}]);
+    for(const id of ['town.raft-end',dest,stop]){
+        const a=atlasPlaces.get(id);
+        inject(g,[{t:'place.created',d:{place:{id,name:a.name,atlas:id,kind:a.kind,parent:a.realm,
+            realm:a.realm,tags:[],known:id===stop?known:'reported'}}}]);
+    }
+    return g;
+}
+const trip=s=>travelPlan(s,c,s.scene.at,dest);
+const decide=(s,plan=trip(s))=>roadPulse(s,c,{type:'travel',leg:{seq:1,go:{to:dest},minute:s.clock.minute}},plan);
+const walk=g=>say(g,'I walk to Matwick.',{type:'go',to:dest});
+
+test('Atlas III · two real windows, stop on a visited habitat, reload and continue once',async()=>{
+    const g=await sample(667),start=g.state().clock.minute;
+    assert.equal(c.rules.pulse.force??null,null);
+    await walk(g);
+    const auth=outcomeOf(g).auth;
+    assert.equal(auth.go.halt,'road');
+    assert.equal(auth.pulse.road.site.after,75);
+    assert.equal(auth.pulse.road.site.at,stop);
+    assert.equal(auth.pulse.road.site.species,'river slime');
+    assert.deepEqual(auth.pulse.road.before.map(x=>[x.after,x.kind]),[[12,'meeting']]);
+    await g.reply('Travellers wave. Later on a hostile creature bars the way.',{
+        expected:{1:{arrived:false,at:null,with:null}},deltas:[{type:'time',during:'travel',minutes:300,seq:1}]});
+    g.chat=JSON.parse(JSON.stringify(g.chat));
+    const s=foldChat(g.chat).state;
+    assert.equal(s.scene.at,stop);
+    assert.equal(s.clock.minute-start,75);
+    assert.equal(s.scene.passage.paid,75);
+    assert.deepEqual(s.pulse.recent.map(x=>x.kind),['meeting','danger']);
+    assert.equal(s.places['loc.crownheart'].known,'reported');
+    assert.equal(s.places['town.raft-end'].known,'reported');
+    assert.equal(trip(s).minutes,100);
+    await walk(g); // repeating exactly the same input cannot skip the rest
+    assert.deepEqual(outcomeOf(g).auth.pulse.road.site,{after:50,type:'highway',phase:'day',kind:'trace'});
+    await g.reply('You enter Matwick.',{expected:{1:{arrived:true,at:dest,with:null}},deltas:[]});
+    assert.equal(g.state().clock.minute-start,175);
+    assert.equal(g.state().scene.at,dest);
+    assert.deepEqual(g.state().pulse.recent.map(x=>x.kind),['meeting','danger','trace']);
+    assert.equal(g.state().pulse.counts.outdoor,1);
+});
+
+test('Atlas III · hidden geography cannot leak through PULSE or be visited by transit',async()=>{
+    const g=await sample(667,'unknown'),s=g.state(),plan=trip(s);
+    assert.deepEqual([15,55,75,90,120].map(m=>roadSection(plan,m).area),
+        ['vale-09c','vale-10b','vale-10a','vale-10c','vale-14c']);
+    assert.equal(roadEvidence(s,plan)(75).at,undefined);
+    await walk(g);
+    const a=outcomeOf(g).auth.pulse;
+    assert.equal(a.halt,true);
+    assert.doesNotMatch(JSON.stringify(a),/vale-|river slime|risk|populations/);
+    await g.reply('Something bars your way.',{expected:{1:{arrived:false,at:null,with:null}},deltas:[]});
+    assert.equal(g.state().places[stop].known,'unknown');
+    assert.notEqual(g.state().scene.at,stop);
+    assert.equal(g.state().places['loc.crownheart'].known,'reported');
+});
+
+test('Atlas III · a prefix consumes only paid windows, also at the exact boundary',async()=>{
+    const s=(await sample(667)).state(),plan=trip(s),d=decide(s);
+    const initial=structuredClone(s);
+    for(const cut of [1,11,12,13,44,60,74]){
+        const part=structuredClone(initial);
+        applyEvent(part,{t:'pulse.rolled',d});
+        applyEvent(part,{t:'time.advanced',d:{why:'travel',minutes:cut}});
+        assert.equal(part.pulse.recent.length,cut<12?0:1);
+        assert.equal(part.pulse.road,undefined);
+        const tail=decide(part,{...plan,paid:cut,minutes:plan.total-cut});
+        assert.deepEqual(tail.road.checks.map(([m,k])=>[m+cut,k]),d.road.checks.filter(([m])=>m>cut));
+    }
+    const checks=(t,n)=>[...roadWindows(42,t,n)].map(w=>[t+w.after,w.roll]);
+    assert.deepEqual(Array.from({length:400},(_,i)=>checks(540+i,1)).flat(),checks(540,400));
+});
+
+test('Atlas III · time, habitat and road character affect the same PULSE decision',async()=>{
+    const s=(await sample(667)).state(),plan=trip(s);
+    s.places[stop].populations=[{species:'grey wolf'}];
+    const sampleAt=roadEvidence(s,plan);
+    assert.equal(sampleAt(75).species,'grey wolf');
+    const remote=roadEvidence(s,{...plan,legs:plan.legs.map(l=>({...l,type:'pass'}))});
+    assert.ok(remote(75).danger>sampleAt(75).danger);
+    const noon=decide(s);
+    s.clock.minute=23*60;
+    const night=decide(s);
+    assert.equal(night.phase,'night');
+    assert.ok(night.p>noon.p);
+    let short=0,long=0;
+    for(let i=1;i<=500;i++){
+        s.rng.seed=i;
+        if(decide(s,{...plan,minutes:10})?.open)short++;
+        if(decide(s,plan)?.open)long++;
+    }
+    assert.ok(short>0 && long>short*5 && long<500);
+});

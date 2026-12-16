@@ -1,0 +1,166 @@
+{
+ "_doc": "Gegenreview .300 (Kompatibilität): die Ereignisse, mit denen die Engine 4.3.0-c.6.6.298 (6a32b6ca) den SUPPLY-Vertrag \"Provisions for the road\" ausschrieb und annahm (tests/v4/chain_lib.js registered, Familie supply, bookOffer + acceptContract), unverändert; ein alter Spielstand trägt diesen Vertrag so in seinem Chat. Erzeugt mit der Engine dieses Commits, nicht von Hand.",
+ "engine": "4.3.0-c.6.6.298",
+ "events": [
+  {
+   "t": "quest.created",
+   "d": {
+    "quest": {
+     "id": "quest.provisions_for_the_road",
+     "title": "Provisions for the road",
+     "kind": "guild_contract",
+     "client": "the caravan kitchen",
+     "giver": null,
+     "rank": "Novice",
+     "level": 2,
+     "qtype": "minor",
+     "payout_gold": 45,
+     "reward": "45 gold",
+     "task": "the next caravan is short of food",
+     "desired_end_state": "3 × rations supplied",
+     "terms_v": 2,
+     "family": "supply",
+     "anchors": {},
+     "anchor_terms": {},
+     "objectives": [
+      {
+       "id": "o1",
+       "block": "SUPPLY",
+       "what": "rations",
+       "qty": 3,
+       "client": "the caravan kitchen",
+       "source": null,
+       "status": "open"
+      }
+     ],
+     "tiers": {
+      "full": [
+       [
+        "o1"
+       ]
+      ],
+      "partial": null
+     },
+     "settle": {
+      "full": {
+       "pay_gold": 45,
+       "xp": 225
+      },
+      "partial": null,
+      "promotion": "full_only"
+     },
+     "proof": [],
+     "source": {
+      "board": "loc.alderwatch.guild_hall",
+      "branch": "loc.alderwatch",
+      "listed": {
+       "turn": 5,
+       "minute": 555,
+       "day": 1,
+       "until": 3
+      },
+      "profile": "engine",
+      "family": "supply"
+     },
+     "schedule": {
+      "starts_at": null,
+      "deadline": null
+     },
+     "status": "listed",
+     "taker": null,
+     "history": [
+      {
+       "turn": 5,
+       "minute": 555,
+       "status": "listed"
+      }
+     ],
+     "details": [],
+     "notes": []
+    }
+   }
+  },
+  {
+   "t": "quest.status",
+   "d": {
+    "id": "quest.provisions_for_the_road",
+    "from": "listed",
+    "to": "active",
+    "taker": "pc",
+    "at": "loc.alderwatch.guild_hall"
+   }
+  },
+  {
+   "t": "board.refreshed",
+   "d": {
+    "key": "loc.alderwatch|Novice",
+    "branch": "loc.alderwatch",
+    "rank": "Novice",
+    "day": 1,
+    "listings": [
+     "quest.a_river_slime_in_alder_vale",
+     "quest.the_gallery_warden",
+     "quest.before_the_next_convoy_vigil_field",
+     "quest.before_the_next_convoy_stilt_mill"
+    ]
+   }
+  },
+  {
+   "t": "object.created",
+   "d": {
+    "object": {
+     "id": "obj.slip.provisions_for_the_road",
+     "name": "Guild contract slip: Provisions for the road",
+     "kind": "document",
+     "stack": false,
+     "qty": 1,
+     "unit": null,
+     "holder": {
+      "entity": "pc"
+     },
+     "marks": [],
+     "for_quests": [
+      "quest.provisions_for_the_road"
+     ],
+     "source": {
+      "turn": 5,
+      "how": "guild"
+     }
+    }
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.pc.accepted.quest.provisions_for_the_road",
+     "s": "pc",
+     "p": "accepted_contract",
+     "o": "Provisions for the road",
+     "since": {
+      "turn": 5,
+      "minute": 555
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.7,
+     "hard": false,
+     "source": {
+      "kind": "engine"
+     }
+    }
+   }
+  },
+  {
+   "t": "knowledge.gained",
+   "d": {
+    "who": "npc.maren",
+    "about": "f.pc.accepted.quest.provisions_for_the_road",
+    "stance": "knows",
+    "source": "witnessed",
+    "turn": 5,
+    "minute": 555
+   }
+  }
+ ]
+}

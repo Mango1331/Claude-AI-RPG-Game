@@ -39,15 +39,21 @@ export function fieldChoice(options, act, target) {
     const near = mine.filter(a => flat(a.command).includes(t) || flat(a.o.what).includes(t));
     return near.length === 1 ? near[0] : null;
 }
-/** The engine's judgement of one field choice as fold events (at most one check); its line. */
+/**
+ * The engine's judgement of one field choice as fold events (at most one check): its line and whether the work was done.
+ * Review of .300 (GPT): a catch, drive or clear whose check failed is success false, as a failed attempt (features.js),
+ * so a later step of the message that needs it does not happen (commands.js resolveCommands). Guide and stand roll nothing.
+ */
 export function fieldEvents(s, content, dice, emit, action) {
     const { act, id, label, o, minutes } = action;
     const advance = n => emit({ t: 'time.advanced', d: { minutes: n, why: 'field work' } });
-    let text = label;
+    let text = label, success = true;
     if (act === 'guide') {
         emit({ t: 'party.member', d: { who: id, previous: 0, mode: 'follow', combat: false, at: s.scene.at, duty: o.work } });
     } else if (act === 'clear') {
-        text = attemptEvents(s, content, dice, emit, { seq: 1, feature: id, aim: 'disable', quote: label }).line;
+        const r = attemptEvents(s, content, dice, emit, { seq: 1, feature: id, aim: 'disable', quote: label });
+        text = r.line;
+        success = r.status === 'resolved' && r.success !== false;
     } else if (act === 'stand') {
         const work = occupation(s, o);
         const until = !work.sounded && work.alarm && work.alarm - s.clock.minute;
@@ -60,12 +66,13 @@ export function fieldEvents(s, content, dice, emit, action) {
         const roll = check(s, content, dice, emit, { seq: 1, label, stat: capture ? 'AGI' : 'WIL', difficulty: 'easy', feature: null, aim: act });
         text += ' · ' + roll.text;
         advance(minutes);
+        success = !!roll.success;
         if (roll.success) {
             emit({ t: 'entity.updated', d: { id, set: capture ? { custody: 'pc' } : { fled: { turn: s.turn, at: s.scene.at } } } });
             emit({ t: 'scene.left', d: { id } });
         }
     }
-    return text;
+    return { text, success };
 }
 
 // The stage and #field use exactly the same choices. An old button has no authority.
@@ -86,7 +93,7 @@ export function fieldAction(state, content, arg, panel, foes) {
         watch(e);
     };
     emit({ t: 'turn.begun', d: { turn: s.turn + 1, input_hash: hash32(input), input } });
-    const text = fieldEvents(s, content, dice, emit, action);
+    const { text } = fieldEvents(s, content, dice, emit, action);
     syncEvents(s, content, emit);
     windowEvents(s, content, emit);
     impossibleEvents(s, content, emit);

@@ -526,9 +526,16 @@ const partialOption = (o, content) => `The clerk names his option: its partial t
  * desk checked the contract, which then counted 0/3): at a Guild desk, a GIVE of a thing the desk's hand-over of a contract
  * turned in in this same message takes is that turn-in's hand-over. Nothing changes hands by the GIVE: the turn-in hands it
  * over once the Guild accepts the contract, and a refused turn-in leaves it his. Any other GIVE stays as it was (null).
+ * Review of .300 (GPT): only a GIVE to the desk is that hand-over, by the rule of Guild fees: no recipient, the desk's
+ * words ("the clerk", "the man at the desk") or a present person of the desk (deskStaff). A GIVE to anyone else, a gift
+ * (independentPayment) and what the desk does not take stay ordinary GIVEs in their own order: one before the turn-in
+ * leaves his hands first, and the desk counts what is left; one after it gives of what the turn-in left him.
  */
+const toDesk = (s, c) => !c.to || (typeof c.to === 'string'
+    ? present(s, c.to) && deskStaff(s, c.to)
+    : DESK_TAKER.test(String(c.to?.new || '').toLowerCase().replace(/[‘’]/g, "'").trim()));
 function deskHandover(s, content, c, ctx, o) {
-    if (!o || !hallOf(s, s.scene.at)) return null;
+    if (!o || !hallOf(s, s.scene.at) || !toDesk(s, c) || independentPayment(c)) return null;
     for (const k of (env(ctx).commands || []).filter((x) => x !== c && x.type === 'quest.turn_in')) {
         const q = pickQuest(s, k.quest, ['active', 'completed'], 'guild_contract').q;
         if (!q || !isV2(q)) continue;
@@ -537,7 +544,7 @@ function deskHandover(s, content, c, ctx, o) {
             return { status: 'resolved', line: `GIVES — ${o.name}: handed over to the Guild with the turn-in of ${questLine(q)} above; nothing more changes hands.` };
         if (!deskTakes(s, content, q, o.id) || o.holder?.entity !== 'pc') continue;
         if (earlier) return { status: 'refused', reason: 'turn-in refused', line: `NOT GIVEN — ${o.name} was for ${questLine(q)}, whose turn-in the desk refused above: he keeps it.` };
-        return { status: 'resolved', line: `GIVES — ${o.name}: laid on the Guild desk for ${questLine(q)}; the turn-in below makes the hand-over. It changes hands only if the Guild accepts the contract; if the desk refuses it, he keeps it.` };
+        return { status: 'resolved', line: `GIVES — ${o.name}: laid on the Guild desk for ${questLine(q)}; the turn-in below makes the hand-over of what the contract takes, and anything more stays his. It changes hands only if the Guild accepts the contract; if the desk refuses it, he keeps it.` };
     }
     return null;
 }
@@ -3195,15 +3202,15 @@ function fieldStep(s, content, c, ctx, emit, envx) {
     const foes = tacticalHere(s, { friendly: false });
     if (foes.some((id) => !options.some((a) => a.id === id && a.o.work === action.o.work)))
         return { status: 'refused', reason: 'a threat first', line: `NOT DONE — "${said}": a threat here comes first; nothing of the contract's work was done.` };
-    const text = fieldEvents(s, content, envx.dice, emit, action);
+    const { text, success } = fieldEvents(s, content, envx.dice, emit, action);
     const shown = playerPanelLine(text);
     ctx.engineLines?.push(`FELDARBEIT — ${shown}`);
     const what = action.o.what || 'it';
-    if (action.act === 'clear') return { status: 'resolved', line: `FIELD WORK (the contract's) — ${text}` };
+    // review of .300 (GPT): success false (a failed catch, drive or clear) is a failed step for what needs it (resolveCommands)
+    if (action.act === 'clear') return { status: 'resolved', success, line: `FIELD WORK (the contract's) — ${text}` };
     if (action.act === 'stand') return { status: 'resolved', line: `FIELD WORK (the contract's) — he keeps the watch: ${/Alarm!/.test(text) ? `the alarm comes, ${action.o.animal?.species || 'something'} is here now; tell it arriving, nothing more` : 'the relief time is reached, nothing came'}. Tell exactly this.` };
-    const ok = action.act === 'guide' || (s.entities[action.id]?.custody === 'pc' || !!s.entities[action.id]?.fled);
     const roll = /→ (SUCCESS|FAILURE)/.exec(text)?.[0] || '';
-    return { status: 'resolved', line: `FIELD WORK (the contract's) — ${what} ${ok ? FIELD_DONE[action.act] : FIELD_FAILED[action.act]}${roll ? ` (${roll.replace('→ ', 'check: ')})` : ''}. Tell exactly this result, no other.` };
+    return { status: 'resolved', success, line: `FIELD WORK (the contract's) — ${what} ${success ? FIELD_DONE[action.act] : FIELD_FAILED[action.act]}${roll ? ` (${roll.replace('→ ', 'check: ')})` : ''}. Tell exactly this result, no other.` };
 }
 
 function otherStep(s, content, c) {
@@ -3660,8 +3667,9 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         if (!unmet && Number.isInteger(c.needs) && uncertain.has(c.needs) && r.line) r.line = `${r.line} Only once step ${c.needs} has happened in the story; if it does not, this does not happen either.`;
         if (r.uncertain) uncertain.add(c.seq);
         // Fachplan Reise/Ort/Szene §4.6 (V7): a failed attempt on an obstacle did not happen for what builds on it (the way
-        // it was to open stays shut: world.js wayRefused), whatever its status says about the roll itself
-        const failedAttempt = c.type === 'attempt' && r.success === false;
+        // it was to open stays shut: world.js wayRefused), whatever its status says about the roll itself. Review of .300
+        // (GPT): so too a contract's field work whose catch, drive or clear failed (fieldStep)
+        const failedAttempt = (c.type === 'attempt' || c.type === 'field') && r.success === false;
         if (failedAttempt) failed.add(c.seq);
         // a later step of the message builds on it: it does not carry him onward in this reply (no other way is offered)
         if (failedAttempt && r.line && ordered.some((x) => x.needs === c.seq)) r.line = r.line.replace(/This method fails\. A plausible alternative within his declared course may still carry him onward/, 'This method fails; he does not get past it in this reply').replace(/ another way, a tool or more care may still work\./, ' another way, a tool or more care may work another time.');

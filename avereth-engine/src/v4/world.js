@@ -108,12 +108,17 @@ const TERM_BIND = /\b(?:must|requires?|required|need(?:s|ed)? to|has to|have to|
 const TERM_WORK = /\b(?:contracts?|turn(?:s|ed|ing)?[- ]in|deliver\w*|suppl(?:y|ies|ied|ying)|hand(?:s|ed|ing)? (?:over|in)|handover|bring\w*|brought|settle\w*|complet\w*|fulfil\w*|pay(?:s|ment|out)?|paid|reward\w*|gold|coins?|accept\w*)\b/i;
 // (I215: "Temple wardens shut the lower galleries from dawn …; the window is this evening and tomorrow before first light")
 const TERM_WINDOW = /\b(?:window|shut|closed?|closes|closing)\b[^;.]*\b(?:dawn|dusk|first light|nightfall|tonight|tomorrow|evening|morning|noon|midnight|sunrise|sunset|\d+ (?:hours?|days?))\b|\b(?:dawn|dusk|first light|nightfall|tonight|tomorrow|evening|morning|noon|midnight)\b[^;.]*\b(?:window|shut|closed?|closes|closing)\b/i;
-export function termClause(q, clause) {
+// Review of .300 (GPT): a Guild delivery of the older objective form (DELIVER/GIVE) is judged by its work words and windows
+// only (goods false): its cargo is named in plain story details too ("the wagon must be back by noon with an empty crate
+// beside the driver", F60-2), while a contract v2's short goods word ("rations") in a binding clause is one of its terms
+export function termClause(q, clause, { goods = true } = {}) {
     if (TERM_WINDOW.test(clause)) return true;
     if (!TERM_BIND.test(clause)) return false;
+    if (TERM_WORK.test(clause)) return true;
+    if (!goods) return false;
     const asks = (q.objectives || []).map((o) => normText(o.what || '').split(' ').filter((w) => w.length > 3).at(-1)).filter(Boolean);
     const words = ` ${normText(clause)} `;
-    return TERM_WORK.test(clause) || asks.some((w) => words.includes(` ${w} `) || words.includes(` ${w.replace(/s$/, '')} `));
+    return asks.some((w) => words.includes(` ${w} `) || words.includes(` ${w.replace(/s$/, '')} `));
 }
 
 /** The firewall's view of the state after the player's turn (src/v4/firewall.js FirewallContext). */
@@ -2952,15 +2957,19 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                 let termsCut = false;
                 if (deaths.refused.length && !deaths.text) { reject(d, 'engine_owned_combat', `a quest note of deaths the engine has not booked (${deaths.refused.map((x) => x.why).join('; ')})`); break; }
                 let note = deaths.text;
+                const delivery = cPath && q.kind === 'guild_contract' && rulesetOf(s) >= 2 && deliveryObjectives(q).length > 0;
+                // review of .300 (GPT): a Guild delivery's goods, destination and settlement are fixed at its publication as
+                // a contract v2's terms are: the story adds no deadline, place or condition to either (termClause); a story
+                // detail that is no term of the contract ("the wagon must be back by noon") stays a note
+                const terms = cPath && q.kind === 'guild_contract' && (isV2(q) || delivery);
+                const isTerm = (clause) => termClause(q, clause, { goods: isV2(q) });
                 if (q.kind === 'guild_contract') {
                     // the one free-text rule of the Decision Ownership (src/v4/ownership.js), with the hunt's sign-off
                     const hunt = isHunt(q, content);
-                    const delivery = cPath && rulesetOf(s) >= 2 && deliveryObjectives(q).length > 0;
-                    const terms = cPath && isV2(q) && !delivery;
                     const cut = stripOwned(note, { store: 'note', quest: q, extra: clause =>
                         (hunt && SIGN_OFF.test(clause) && REQUIRE.test(clause))
                         || (delivery && additionalContainerReturn(q, clause))
-                        || (terms && termClause(q, clause)) });
+                        || (terms && isTerm(clause)) });
                     if (cut.claims.some((c) => wrongClaim(c, q)) && !corrections.includes(statusCorrection(q))) corrections.push(statusCorrection(q));
                     const signOff = cut.other.filter((clause) => hunt && SIGN_OFF.test(clause) && REQUIRE.test(clause));
                     if (hunt && signOff.length) {
@@ -2969,19 +2978,19 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                             : `"${q.title}" is a hunt contract: the Guild pays it on the trophies of the kills brought to a Guild hall; no local inspection, witness or signature is required.`;
                         if (!corrections.includes(correction)) corrections.push(correction);
                     }
-                    if (delivery && cut.other.length) {
+                    if (delivery && cut.other.some((clause) => additionalContainerReturn(q, clause))) {
                         corrections.push(`"${q.title}": the original delivery destination and terms are unchanged. No additional return duty was booked.`);
                     }
-                    if (terms && cut.other.some((clause) => !signOff.includes(clause) && termClause(q, clause))) {
-                        const correction = `"${q.title}": its terms are the engine's and unchanged (${(q.objectives || []).map((o) => blockOf(o.block)?.line?.(o, q) || o.what).join('; ')}; paid only at a Guild desk at his turn-in). The story adds no place, deadline, condition or amount to it; the one recorded in the last reply was not kept.`;
+                    if (terms && cut.other.some((clause) => !signOff.includes(clause) && isTerm(clause))) {
+                        const correction = `"${q.title}": its terms are the engine's and unchanged (${(q.objectives || []).map((o) => blockOf(o.block)?.line?.(o, q) || (o.verb && o.where ? `${o.verb.toLowerCase()} ${o.what} to ${o.where}` : o.what)).join('; ')}; paid only at a Guild desk at his turn-in). The story adds no place, deadline, condition or amount to it; the one recorded in the last reply was not kept.`;
                         if (!corrections.includes(correction)) corrections.push(correction);
                         termsCut = true;
                     }
                     if (!cut.kept.length) { reject(d, cut.other.length || cut.altered.length ? 'guild_quest_detail' : 'engine_owned_detail', 'a Guild contract note keeps the story; its status, payout, XP, rank and (for a hunt) the proof are the engine\'s'); break; }
                     note = cut.kept.join(' ');
                 }
-                // AP-05 (.300): a contract v2 keeps no schedule of the story's that is one of its terms (a deadline, a condition)
-                const schedule = d.schedule && !termsCut && !(cPath && q.kind === 'guild_contract' && isV2(q) && termClause(q, String(d.schedule))) ? String(d.schedule).slice(0, 80) : null;
+                // AP-05 (.300): a contract v2 (and, review of .300, a Guild delivery) keeps no schedule of the story's that is one of its terms
+                const schedule = d.schedule && !termsCut && !(terms && isTerm(String(d.schedule))) ? String(d.schedule).slice(0, 80) : null;
                 emit({ t: 'quest.detailed', d: { id: q.id, note, schedule } });
                 break;
             }

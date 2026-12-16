@@ -28,6 +28,8 @@
 // decides its window when the handler authorizes it (pulseClaimLeg), before the steps that depend on it: on the way out
 // of a town before the gate, its fee and the Dungeon's reservation; on the way out of a Dungeon after the traps of its
 // way. A halt stops every later step of the message ('road halted'); nothing is booked and taken back.
+import {travelPlan} from './routes.js';
+import {roadEvidence,roadWindows} from './road_exposure.js';
 import { hash32, normText, formatClock } from '../util.js';
 import { lineage, placeName, settlementOf, namesKind, sameKinds, kindOf as kindWords, PULSE_REGION, lodgedAt, seeksStronger } from './domain.js';
 import { rulesetOf } from '../content.js';
@@ -273,6 +275,37 @@ export function pulseClaimPause(s, content, ctx, emit, c, minutes, ordered, dice
     return cut;
 }
 
+// Extend one PULSE decision only across consecutive, fully priced journeys.
+// The previous destination is the next origin even while both arrivals are
+// waiting for the same World reply. No move, clock event or new roll here for
+// minutes already covered. A refused later GO can restore its predecessor.
+function extendRoadClaim(s, content, ctx, ordered, exposure) {
+    const prior=ctx.pulse.claim, parts=prior?.parts, last=parts?.at(-1);
+    const leg=exposure.leg, go=leg.go;
+    if(!last || prior.emitted || prior.d?.halt || !ctx.auth.gos.every(g=>g.booked || parts.some(p=>p.leg.go===g)))return;
+    if(last.leg.seq+1!==leg.seq || ctx.auth.gos.at(-1)!==last.leg.go || last.leg.go.mode!=='travel'
+        || last.leg.go.after || last.leg.go.stop || last.leg.go.enter || go.after || typeof go.to!=='string')return;
+    if(dynamicReason(s,ctx,ordered,exposure,true) || heldThreats(s,go).length)return;
+    const from=last.leg.go.to;
+    const plan=travelPlan(s,content,from,go.to);
+    if(!mappedRoad(plan))return;
+    leg.from=from;
+    leg.minute=last.leg.minute+last.minutes;
+    const d=roadPulse(s,content,exposure,plan,parts);
+    const next=[...parts,{leg,minutes:plan.minutes,checks:d?.road.checks||[]}];
+    // Keep an earlier passing window if the next stretch was quiet. A
+    // later opening takes the single hint slot and carries earlier colour.
+    if(!d || (!d.open && prior.d?.open))return {...prior,parts:next,prior};
+    if(prior.d?.passing){
+        const prev=prior.d.road;
+        const earlier=[...prev.before,prev.site].map(x=>({...x,step:x.step??prior.d.leg}));
+        d.road.before=[...earlier,...d.road.before].slice(-3);
+    }
+    return {exposure,reason:null,held:[],d,emitted:false,parts:next,prior};
+}
+const mappedRoad=plan=>plan && plan.legs.some(l=>['road','wild','overland'].includes(l.kind));
+
+
 /**
  * .278 B1 (1A/1B, Fachplan B §3.1–3.2, V-a): a handler authorized a leg of a journey; when it is the first exposure of
  * the message its window is decided now, before the steps that depend on the way (the gate, its fee, the Dungeon's
@@ -286,10 +319,12 @@ export function pulseClaimLeg(s, content, ctx, emit, c, go, ordered) {
     const P = ctx.pulse;
     if (!P) return null;
     pulseLeg(ctx, c, go, s);
-    // the first exposure of the message decides; a pause or a leg before this one already claimed the window
-    if (P.claim || P.legs.length > 1 || P.pauses.length) return null;
+    if (P.pauses.length || (P.legs.length>1 && !P.claim)) return null;
     const exposure = { type: 'travel', seq: c.seq ?? 0, leg: P.legs.at(-1) };
-    P.claim = settle(s, content, ctx, emit, ordered, exposure, true);
+    const claim=P.claim?extendRoadClaim(s,content,ctx,ordered,exposure)
+        :settle(s, content, ctx, emit, ordered, exposure, true);
+    if(!claim)return null;
+    P.claim=claim;
     P.legClaim = true;
     // the leg out of a Dungeon is out in the land: PULSE's own rule for newcomers there (the Dungeon's stays inside)
     if (P.claim.d) P.governs = true;
@@ -307,7 +342,11 @@ export function pulseReleaseLeg(ctx, go) {
     const P = ctx.pulse;
     if (!P) return;
     P.legs = P.legs.filter((leg) => leg.go !== go);
-    if (P.legClaim && P.claim?.exposure?.leg?.go === go && !P.claim.emitted) { P.claim = null; P.legClaim = false; }
+    const last=P.claim?.parts?.at(-1)?.leg ?? P.claim?.exposure?.leg;
+    if(P.legClaim && last?.go===go && !P.claim.emitted){
+        P.claim=P.claim.prior??null;
+        P.legClaim=!!P.claim;
+    }
 }
 
 /**
@@ -509,6 +548,12 @@ export function kindOf(s, content, frame, phase, exposure, recent, dz = null) {
     if (dz) {
         if (!dz.slot) delete w.danger;
         if (!dz.companies.length) delete w.meeting;
+    } else if(exposure.road){
+        const {type,danger}=exposure.road;
+        if(w.danger)w.danger=Math.round(w.danger*danger);
+        if(w.meeting)w.meeting=Math.round(w.meeting*(type==='highway'?1.6:type==='country'?1:.6));
+        if(w.obstacle && ['pass','trail'].includes(type))w.obstacle*=2;
+        if(w.trace && ['wild','forest'].includes(type))w.trace*=2;
     } else if (w.danger) {
         const line = lineage(s, s.scene.at);
         // Only campaign bookings carry the historical danger bonus. The atlas changes species only.
@@ -521,7 +566,7 @@ export function kindOf(s, content, frame, phase, exposure, recent, dz = null) {
     const entries = Object.entries(w).filter(([, v]) => v > 0);
     const total = entries.reduce((a, [, v]) => a + v, 0);
     if (!total) return null;
-    let r = draw(s, 'pulse.kind', total);
+    let r = exposure.draw?exposure.draw('kind',total):draw(s, 'pulse.kind', total);
     for (const [k, v] of entries) { if (r < v) return k; r -= v; }
     return entries.at(-1)[0];
 }
@@ -638,7 +683,8 @@ export function placeMotif(s, content, d, exposure = null) {
     const village = (id) => (id && settlementOf(s, id) && settlementSize(s, content, id) === 'village' ? M.find((x) => x.size === 'village') : null);
     if (d.exposure === 'travel') {
         const to = typeof exposure?.leg?.go?.to === 'string' ? exposure.leg.go.to : null;
-        const m = (to && named(up(to))) || ([d.at, to].some((id) => id && settlementOf(s, id)) ? M.find((x) => x.leg) : null);
+        const local=d.road?.site.at;
+        const m = (local && named(up(local))) || (to && named(up(to))) || ([d.at, to].some((id) => id && settlementOf(s, id)) ? M.find((x) => x.leg) : null);
         return m?.key || null;
     }
     return (d.at && (named(up(d.at)) || village(d.at)))?.key || null;
@@ -714,6 +760,7 @@ function lineFor(s, content, d, exposure, held, later) {
         const to = toward(s, exposure.leg.go);
         // the held and quiet lines are Patch 5's own (ROAD AHEAD is this frame); only the open one is PULSE's
         if (held.length) return `THE ROAD — ${held.map((id) => sceneHandle(s, content, id)).join(', ')} ${held.length > 1 ? 'are' : 'is'} still here as he goes on toward ${to}: the story shows how they take it; nothing new meets him on this leg.`;
+        if (d?.road) return roadLine(s,d,to);
         if (!d?.open) return `THE ROAD — this leg toward ${to} is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel forward until he arrives or the day's travel ends, and leave every choice about it to him.`;
         // .278 B1 (1A, U1): a passing event happens on the way and the journey goes on; only a halt stops it
         if (d.passing) return `THE ROAD — PULSE (the engine's; ${d.phase}): on this leg toward ${to} he notices ONE thing in passing: ${d.kind === 'obstacle' ? 'hard going on the way (poor footing, mud, fog or a steep stretch), no foe: it costs him effort or time, he gets through' : KIND_TEXT[d.kind]}. It does not stop the journey: carry it on to ${to} in this reply. Tell where on the way it happens. He does not trade, follow, enter or turn aside for it unless he chose that himself; what he makes of it later is his decision.`;
@@ -771,6 +818,70 @@ function dynamicReason(s, ctx, ordered, exposure, early = false) {
     return null;
 }
 
+// One authorization, one narrator call and one primary decision. Forecast
+// additional passing windows only up to the first real stop. The reducer
+// applies streaks and memory only for the minutes subsequently booked.
+export function roadPulse(s,content,exposure,plan,prior=[]){
+    const start=exposure.leg.minute,frame='travel',region=PULSE_REGION[frame];
+    const evidence=roadEvidence(s,plan),checks=[],passing=[];
+    let count=s.pulse?.counts?.[region]??0,recent=s.pulse?.recent||[],primary;
+    for(const part of prior)for(const [,kind] of part.checks){
+        count=kind?0:count+1;
+        if(kind)recent=[...recent,{kind}].slice(-4);
+    }
+    for(const {after,roll,draw} of roadWindows(seedOf(s),start,plan.minutes)){
+        const road=evidence(after),phase=phaseAt(start+after);
+        const {base:legacy}=frameOf(s,content,{...exposure,phase});
+        const chance=pulseWindow(content,frame,phase,legacy,count);
+        const cap=content.rules.pulse.additive?.cap??100;
+        const p=Math.min(cap,Math.max(0,chance.p+road.modifier));
+        const kind=roll<p?kindOf(s,content,frame,phase,{...exposure,road,draw},recent):null;
+        const d={v:PULSE_VERSION,turn:s.turn,at:road.at||exposure.leg.from||s.scene.at,exposure:frame,frame,phase,
+            base:chance.base,region,misses_before:count,p,roll,open:!!kind,kind,leg:exposure.leg.seq};
+        classifyTravel(d);
+        checks.push([after,kind]);
+        if(!primary || kind){
+            const site={after,type:road.type,phase,kind};
+            if(road.at)site.at=road.at;
+            // Passing traces use the optional, version-locked hint slot.
+            if(road.species && kind==='danger')site.species=road.species;
+            primary={...d,road:{minutes:plan.minutes,checks,site}};
+            if(d.passing)passing.push(site);
+        }
+        if(d.halt)break;
+        count=kind?0:count+1;
+        if(kind)recent=[...recent,{kind}].slice(-4);
+    }
+    if(primary){
+        if(primary.passing)passing.pop();
+        primary.road.before=passing.slice(-3);
+    }
+    return primary;
+}
+
+function classifyTravel(d){
+    const cue=d.open && d.kind==='obstacle'?travelObstacle(d):null;
+    d.halt=!!d.open && (d.kind==='danger'||!!cue?.halt);
+    d.passing=!!d.open && !d.halt;
+    if(cue)d.cue=cue.key;
+}
+
+function roadLine(s,d,to){
+    const {site,before,minutes}=d.road;
+    const where=x=>`${x.step?'step '+x.step+' ':''}+${x.after} min (${x.phase}, ${x.type}${x.at?', '+placeName(s,x.at):''})`;
+    const legs=d.road.stages?.map(x=>`step ${x.seq} ${x.minutes} min`).join(', ');
+    const start=legs?`THE ROAD — ${legs}. The main window is on step ${d.leg} toward ${to}. No extra stops. `
+        :`THE ROAD — ${minutes} min to ${to} on this leg. No visits or discoveries en route. `;
+    if(!d.open)return start+'Quiet journey. Carry him through without interruption.';
+    const prior=before.length?'Briefly in passing, no stops or actions: '+before.map(x=>where(x)+' '+x.kind).join(', ')+'. ':'';
+    const cue=d.kind==='obstacle'?(d.halt?'blocked way, no foe':'difficult footing, no foe'):KIND_TEXT[d.kind];
+    const local=site.species?' Local species if relevant: '+site.species+'.':'';
+    const end=d.halt?`Stop here after ${site.after} min${legs?' of step '+d.leg:''}, short of ${to}. No later steps. His response is his choice.`:
+        `In passing only. No turn aside, action or trade. Continue to ${to}${legs?' and complete the remaining authorized steps':''} in this reply.`;
+    return start+prior+'PULSE at '+where(site)+' — '+cue+'.'+local+' '+end;
+}
+
+
 /**
  * The one decision for an exposure: the exclusions known now, held threats, the one draw, the kind, its event.
  * early: claimed by a pause's handler before its booking (the later steps of the message are not resolved yet).
@@ -779,7 +890,11 @@ function settle(s, content, ctx, emit, ordered, exposure, early = false) {
     const P = ctx.pulse;
     const R = content.rules.pulse;
     if (exposure.type === 'pause') exposure.safety = pauseSafety(s, content, s.scene.at, exposure.command || null);
-    let reason = P.reason || dynamicReason(s, ctx, ordered, exposure, early);
+    const target=exposure.leg?.go?.to;
+    const plan=exposure.type==='travel' && typeof target==='string' && travelPlan(s,content,s.scene.at,target);
+    const mapped=mappedRoad(plan);
+    // Repeating "continue" cannot skip a paid stretch after a halt.
+    let reason = (mapped && P.reason==='repeat'?null:P.reason) || dynamicReason(s, ctx, ordered, exposure, early);
     const held = !reason ? heldThreats(s, exposure.leg?.go) : [];
     if (!reason && held.length) reason = 'held';
     let d = null;
@@ -796,6 +911,13 @@ function settle(s, content, ctx, emit, ordered, exposure, early = false) {
         // for a player message containing `when`; a list holds one such entry per message (the first that fits)
         const input = String(s.inputs?.at(-1)?.input || '');
         const forced = (Array.isArray(R.force) ? R.force : [R.force]).find((f) => f && typeof f.open === 'boolean' && (!f.when || input.includes(f.when))) || null;
+        if(mapped && !forced){
+            d=roadPulse(s,content,exposure,plan);
+            const parts=[{leg:exposure.leg,minutes:plan.minutes,checks:d?.road.checks||[]}];
+            const out={exposure,reason:d?null:'between_windows',held,d:d||null,emitted:false,parts};
+            if(!early)emitDecision(s,content,emit,out);
+            return out;
+        }
         const open = forced ? forced.open : roll < p;
         const barred = exposure.type === 'pause' ? PAUSE_BARRED[exposure.safety] : null;
         const dz = frame === 'dungeon' ? dungeonWindow(s, P.dungeon) : null;
@@ -813,12 +935,7 @@ function settle(s, content, ctx, emit, ordered, exposure, early = false) {
         if (d.open && d.kind === 'meeting' && dz) d.company = dz.companies[0].name;
         // .278 B1 (1A, U1, GPT-B-02): on a leg only a danger or an obstacle that blocks the way halts the journey; the
         // obstacle's cue is the one the narrator gets (eventCue: the same roll), so the stop and the story agree
-        if (exposure.type === 'travel') {
-            const cue = d.open && d.kind === 'obstacle' ? travelObstacle(d) : null;
-            d.halt = !!d.open && (d.kind === 'danger' || !!cue?.halt);
-            d.passing = !!d.open && !d.halt;
-            if (cue) d.cue = cue.key;
-        }
+        if (exposure.type === 'travel') classifyTravel(d);
     }
     // early: the event goes out once a pause's cut is known (pulseClaimPause adds d.interrupt)
     const out = { exposure, reason, held, d, emitted: false };
@@ -842,6 +959,11 @@ function emitDecision(s, content, emit, out) {
         const motif = placeMotif(s, content, out.d, out.exposure);
         if (motif) out.d.place_motif = motif;
     }
+    if(out.d?.road && out.parts?.length>1){
+        out.d.road.stages=out.parts.map(({leg,minutes,checks})=>({
+            seq:leg.seq,minutes,checks,...(leg.go.booked_min?{booked:leg.go.booked_min}:{})
+        }));
+    }else if(out.d?.road && out.exposure.leg.go.booked_min)out.d.road.booked=out.exposure.leg.go.booked_min;
     if (out.d) emit({ t: 'pulse.rolled', d: out.d });
     // package B: the wandering minion's reservation, the turn's one encounter reference (living.js slotForNew reads it)
     const w = out.d?.wander;
@@ -881,6 +1003,7 @@ export function pulseFinish(s, content, ctx, emit, ordered) {
         ...(P.sought.length ? { sought: P.sought } : {}), ...(hunts.length ? { hunts } : {}) };
     if (d) {
         Object.assign(auth, { rolled: true, eligible: true, frame: d.frame, phase: d.phase, p: d.p, roll: d.roll, misses: d.misses_before, open: d.open, kind: d.kind,
+            ...(d.road ? { road: {minutes:d.road.minutes,site:d.road.site,before:d.road.before} } : {}),
             ...(d.safety ? { safety: d.safety } : {}), ...(d.interrupt ? { interrupt: d.interrupt } : {}),
             // .278 B1 (1E): halt or passing event, the cue that decided it, a shelter that kept the weather off, the watch
             ...(typeof d.halt === 'boolean' ? { halt: d.halt } : {}), ...(typeof d.passing === 'boolean' ? { passing: d.passing } : {}),
@@ -938,7 +1061,7 @@ export function motifOf(s, events, before = null) {
     const thread = ev.find((e) => e.t === 'thread.set' && e.d?.thread?.text && (!old(e.d.thread.id) || old(e.d.thread.id).text !== e.d.thread.text));
     if (thread) return of(thread.d.thread.text, `thread:${thread.d.thread.id}`);
     const arrivedAt = new Set(ev.filter((e) => e.t === 'scene.moved' && e.d?.at).flatMap((e) => [e.d.at, ...lineage(s, e.d.at)]));
-    const place = ev.find((e) => e.t === 'place.created' && e.d?.place?.name && !arrivedAt.has(e.d.place.id));
+    const place = ev.find((e) => e.t === 'place.created' && e.d?.place?.name && !e.d.place.directoryEntry && !arrivedAt.has(e.d.place.id));
     if (place) return of(place.d.place.name, `place:${place.d.place.id}`);
     const feature = ev.find((e) => e.t === 'feature.set' && e.d?.feature?.name);
     if (feature) return of(feature.d.feature.name, `feature:${feature.d.feature.id}`);

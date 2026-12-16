@@ -100,7 +100,7 @@ test('C30-07: the people the stop brings stay at that point when he goes on (no 
     assert.equal(s.scene.at, HALL);
     assert.ok(!s.scene.present.includes(carter) && !BOARS.some((id) => s.scene.present.includes(id)) && !s.scene.present.includes(FARMER));
     assert.equal(s.entities[carter].at, ORCH, 'the carter stays where he met him');
-    assert.deepEqual(travel(r.record.events), ['60 travel']);
+    assert.deepEqual(travel(r.record.events), ['30 travel']); // only the unpaid half
 });
 
 test('C30-09 (M262): the report halts his way to the Guild hall "in the cart queue at Alderwatch\'s west gate" (0 minutes): he reached Alderwatch, not the hall – the town is his place, the hall still his goal, the warden is met at the town', async () => {
@@ -117,12 +117,12 @@ test('C30-09 (M262): the report halts his way to the Guild hall "in the cart que
     const warden = s.scene.present.find((id) => id !== 'pc');
     assert.ok(warden, 'the warden is with him');
     assert.deepEqual(s.scene.present, ['pc', warden], 'nobody of the orchards or the road');
-    assert.deepEqual(travel(r.record.events), ['60 travel'], 'the way\'s time once (the engine\'s arrival time; the told span is that way\'s)');
+    assert.deepEqual(travel(r.record.events), ['30 travel'], 'the way\'s time once (the engine\'s arrival time; the told span is that way\'s)');
     // and on to the hall: a walk within the town
     await withForce({ open: false, when: 'hall' }, () => say(g, 'I walk on to the guild hall.', { ...GO_HALL, quote: 'I walk on to the guild hall' }));
     const r2 = await g.reply('Past the warden and up the market street to the Guild hall.', lines({ type: 'person', ref: null, id: 'npc.clerk_alderwatch', here: true }));
     assert.equal(g.state().scene.at, HALL);
-    assert.deepEqual(travel(r2.record.events), ['15 travel']);
+    assert.deepEqual(travel(r2.record.events), ['5 travel']); // Atlas street scale
     assert.deepEqual(activeGoals(g.state()), []);
 });
 
@@ -158,6 +158,9 @@ test('A1: a further halt that tells time on the road from a point on the way mov
 
 test('A1: from a point on the way back to the place itself is a way (until .289: "NOTHING TO DO — he is already at the orchards"); the place\'s people meet him there again', async () => {
     const { g } = await stopped();
+    const outbound=g.state().scene.passage;
+    assert.equal(outbound.from,ORCH);
+    assert.equal(outbound.paid,30);
     await withForce({ open: false, when: 'back' }, () => say(g, 'I go back to the orchards.', { type: 'go', to: ORCH, relation: 'reach', quote: 'I go back to the orchards' }));
     const out = rec(g.chat.findLast((m) => m.is_user)).events.find((e) => e.t === 'cmd.resolved').d;
     assert.equal(out.status, 'authorized');
@@ -166,7 +169,8 @@ test('A1: from a point on the way back to the place itself is a way (until .289:
     assert.equal(s.scene.at, ORCH);
     assert.equal(s.scene.place, s.places[ORCH].name);
     assert.ok(s.scene.present.includes(FARMER));
-    assert.deepEqual(travel(r.record.events), ['15 travel'], 'a way within the area');
+    assert.deepEqual(travel(r.record.events), ['30 travel'], 'retraces the paid half-hour even inside the same area');
+    assert.equal(s.scene.passage,undefined);
     // standing at the place itself, the same way is nothing to do again
     await say(g, 'I go to the orchards.', { type: 'go', to: ORCH, relation: 'reach', quote: 'I go to the orchards' });
     assert.equal(rec(g.chat.findLast((m) => m.is_user)).events.find((e) => e.t === 'cmd.resolved').d.reason, 'already here');

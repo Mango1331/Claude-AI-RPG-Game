@@ -1,3 +1,4 @@
+import { resident } from './rig-resident.js';
 import { itemOf, weaponOf } from '../../derived.js';
 import { hash32 } from '../../util.js';
 import { visibleHere, knownRole } from '../model/visibility.js';
@@ -108,6 +109,8 @@ export function portrait(s, chat, f, content) {
     const look = witnessed ? String(e.traits || '').split(/[,;]|\bwith\b/i)[0] : '';
     const dress = costume(look) || costume(label) || (witnessed && /\b(clerk|registrar)\b/i.test(label)
         ? deskCostume(chat, f.id, first) : '');
-    return { ...f, role, dress, older:/\b(old|older|elderly|gr[ea]y-haired|fifty-odd|sixty-odd|seventy-odd)\b/i.test(look),
-        stout:/\b(stout|heavyset|fat|rotund)\b/i.test(look) };
+    const older=/\b(old|older|elderly|gr[ea]y-haired|fifty-odd|sixty-odd|seventy-odd)\b/i.test(look);
+    const stout=/\b(stout|heavyset|fat|rotund)\b/i.test(look);
+    const person=e.kind==='npc' ? resident(parseInt(hash32(f.id),16),role||f.label,dress,look,older,stout) : null;
+    return { ...f,role,dress,older,stout,...(person?{resident:person}:{}) };
 }

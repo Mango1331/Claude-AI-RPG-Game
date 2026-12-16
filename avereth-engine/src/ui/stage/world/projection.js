@@ -57,11 +57,11 @@ function escort(where, origin, resolve, index, seen) {
         text:index.db[start].n + ' → ' + index.db[end].n + ' · ' + road.name};
 }
 
-import {knownRisk} from '../../../v4/geography.js';
+import {knownRisk,navigationAddress} from '../../../v4/geography.js';
 
 export function projectAtlas(state, content, index) {
     const active = activeAtlasQuests(state, content);
-    const {entries, here} = atlasModel(state, content, active);
+    const {entries, here, blocked} = atlasModel(state, content, active);
     const {lands, names, chain:fixed} = index;
     const db = Object.create(null), children = {}, links = new Map(), reverse = new Map();
     const seen = new Set(), visited = new Set(), resolving = new Set();
@@ -72,12 +72,17 @@ export function projectAtlas(state, content, index) {
         if (o.up) (children[o.up] ??= []).push(o.id);
     }
     for (const o of index.all) if (['world','realm'].includes(o.t)) attach(o);
+    // A bare realm can be the anonymous host of a road stop. Presence
+    // and recent scene history alone must not unlock that country's plate.
+    const onRoad=state.scene.passage && state.places[here]?.kind==='realm';
     function bind(p, id) {
         if (!id) return;
         links.set(p.id, id);
         seen.add(id);
         if (!reverse.has(id) || p.here) reverse.set(id, p.id);
-        if (p.here || p.visited || (p.kind === 'settlement' && settlementVisited(state,p.id))) {
+        const visit=p.kind==='realm' ? (p.here && !onRoad) || state.places[p.id]?.known==='visited' || state.places[p.id]?.visited
+            : p.here || p.visited || (p.kind === 'settlement' && settlementVisited(state,p.id));
+        if (visit) {
             for (const k of fixed(id)) visited.add(k);
         }
         return id;
@@ -91,6 +96,8 @@ export function projectAtlas(state, content, index) {
         return unique(candidates.filter(o => types.includes(o.t) && (!under || fixed(o.id).includes(under))));
     }
     for (const p of entries.values()) {
+        const canonical=navigationAddress(state,p.id);
+        if(canonical && index.db[canonical.id]){bind(p,canonical.id);continue;}
         if (p.kind === 'realm') bind(p, lands.get(p.id));
         if (p.kind === 'settlement') bind(p, named(p, towns, landOf(p))?.id);
     }
@@ -124,7 +131,7 @@ export function projectAtlas(state, content, index) {
     // Older campaigns can have a place attached only to a realm. Show
     // its actual country, and keep the exact saved name at the edge.
     const currentLand = here && landOf(entries.get(here));
-    if (currentLand) visited.add(currentLand);
+    if (currentLand && !onRoad) visited.add(currentLand);
     for (const o of index.all) {
         const land = fixed(o.id)[1];
         if (!visited.has(land)) continue;
@@ -193,12 +200,12 @@ export function projectAtlas(state, content, index) {
     const jobs = [];
     for (const q of active) {
         const saved = state.quests[q.id], used = new Set();
-        function add(id, type, route) {
+        function add(id, type, route, place) {
             if (!db[id] || used.has(id)) return;
             used.add(id);
-            jobs.push({n:q.title, type, symbol:route?'route':'quest', target:id, route, text:route?.text || db[id].sub || ''});
+            jobs.push({place:place||reverse.get(id),n:q.title, type, symbol:route?'route':'quest', target:id, route, text:route?.text || db[id].sub || ''});
         }
-        if (q.hall) add(links.get(q.hall), 'Abgabe');
+        if (q.hall) add(links.get(q.hall), 'Abgabe',null,q.hall);
         if (q.turnIn?.ok || q.hall) continue;
         for (const o of saved.objectives || []) {
             if (o.status && o.status !== 'open') continue;
@@ -215,9 +222,40 @@ export function projectAtlas(state, content, index) {
             if (route) add(route.target, 'Eskorte', route);
             else if (!q.target) add(resolve(o.delivery?.place || o.where), o.verb === 'ESCORT' ? 'Eskorte' : 'Auftragsziel');
         }
-        add(links.get(q.target), 'Auftragsziel');
+        add(links.get(q.target), 'Auftragsziel',null,q.target);
     }
     const current = links.get(here) || currentLand;
-    return {db, entries, children, jobs, links, reverse, chain, isMap, targets, project, visited,
+    const start=state.places[here];
+    const verge=start?.by==='content' && here===start.parent+'.verge' && links.get(start.parent);
+    // Keep the outside area for the page hierarchy. On the sheet itself,
+    // the town marker is a better gate anchor than the area's centroid.
+    const pin=verge && db[verge]?.landscape===current?verge:current;
+    return {db, entries, children, jobs, links, reverse, blocked, pin, chain, isMap, targets, project, visited,
         at:db[current] ? current : null, coarse:!!here && !links.has(here), here, location:entries.get(here)?.name};
+}
+
+// Compare exact shared boundary segments in the *visible* layer. Touching a
+// corner, overlapping bounding rectangles and approximate distances do not count.
+const outlines=new WeakMap();
+export function bordering({db},page) {
+    const o=db[page];
+    if(!o?.d || !['scene','wild','ward'].includes(o.t))return [];
+    function edges(area){
+        if(outlines.has(area))return outlines.get(area);
+        const points=area.d.match(/-?[\d.]+,-?[\d.]+/g)||[];
+        const segments=points.flatMap((p,i)=>{
+            const q=points[(i+1)%points.length];
+            return p===q?[]:[p<q?p+' '+q:q+' '+p];
+        });
+        outlines.set(area,segments);
+        return segments;
+    }
+    const here=new Set(edges(o));
+    // All landscapes and wilderness areas share continental coordinates.
+    // City plans, on the other hand, reuse the same local coordinate space.
+    return Object.keys(db).filter(k=>{
+        const other=db[k];
+        return k!==page && other.t===o.t && other.d && (o.t!=='ward'||other.up===o.up) &&
+            edges(other).some(edge=>here.has(edge));
+    });
 }

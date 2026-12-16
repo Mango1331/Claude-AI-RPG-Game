@@ -1,3 +1,4 @@
+import {travelPlan} from '../../v4/routes.js';
 import {travelChoice} from '../../v4/travel_options.js';
 import {dayPart} from '../../v4/settlement.js';
 import {placeClass} from '../model/atmosphere.js';
@@ -25,6 +26,7 @@ function route(o,from,to,s) {
         if(from.frame==='inside') return 'leave';
         if(from.frame==='street') return 'city';
     }
+    if(o.to && s.scene.passage?.to===o.to)return 'road';
     if(to?.town && !from.town) return 'return';
     return 'road';
 }
@@ -35,9 +37,12 @@ export function voyagePlan(api,selection) {
     const c=selection ? null : confirmedWalk(events);
     if(!selection && !c) return null;
     const move=selection?.move ?? (c?.type==='journey.continue'?'continue':'go');
-    const target=selection?.to ?? c?.to;
+    const leg=events.findLast(e=>e.t==='outcome.recorded')?.d?.outcome?.auth?.go;
+    const target=selection?.to ?? c?.to ?? leg?.to;
     let o=travelChoice(s,content,{kind:move,to:target,gate:selection?.gate ?? c?.relation==='approach',
         enter:selection?.enter ?? (c?.relation==='enter' && target===s.scene.at)});
+    if(move==='continue' && typeof leg?.to==='string')
+        o=travelChoice(s,content,{kind:'go',to:leg.to}) || o;
     const from=placeClass(s,content);
     if(!from || (!o && !c)) return null;
     // A narrated journey can be an open search for a place not known yet.
@@ -53,6 +58,7 @@ export function voyagePlan(api,selection) {
         events.some(e=>e.t==='intent.set' && e.d.intent?.status==='active' && e.d.intent.place===o.to);
     return {
         mode, from:from.place, root:from.dungeon?.root,
+        route:typeof o.to==='string'?travelPlan(s,content,from.place,o.to):null,
         legacyLeg, otherExposure:!!roll?.exposure && roll.exposure!=='travel',
         to:typeof o.to==='string'?o.to:null, destination:o.label || '',
         indoors:to?.frame==='inside', gate:!!o.gate,
@@ -67,7 +73,8 @@ export function voyageResult(plan,{state,events=[]}={}) {
     const at=state?.scene?.at;
     const moved=!!at && at!==plan.from && events.some(e=>e.t==='scene.moved' && e.d?.at===at);
     const pulse=events.findLast(e=>e.t==='pulse.outcome')?.d;
-    const halt=(pulse || events.findLast(e=>e.t==='pulse.rolled')?.d)?.halt===true;
+    const halt=(!!plan.to && state?.scene?.passage?.to===plan.to && events.some(e=>e.d?.passage)) ||
+        (pulse || events.findLast(e=>e.t==='pulse.rolled')?.d)?.halt===true;
     const reached=plan.mode==='gate' ? state?.places?.[at]?.parent===plan.root : !plan.to || at===plan.to;
     const arrived=moved && reached && (plan.to || plan.mode==='gate');
     const status=!arrived && (halt || (moved && !reached)) ? 'halt' : moved ? 'moved' : 'still';

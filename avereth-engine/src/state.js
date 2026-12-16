@@ -14,7 +14,7 @@ import { reduceParty, rememberMember } from './party.js';
 //   quests, threads, scene, encounter, clock, rng
 //   places, objects, offers, guild, decisions, services – Runtime V4 domains (src/v4/domain.js); empty in a V3 campaign
 import { clone, uniq, hash32 } from './util.js';
-import { emptyDomains, applyDomainEvent, V4_EVENTS } from './v4/domain.js';
+import { bookRoadWindows, emptyDomains, applyDomainEvent, V4_EVENTS } from './v4/domain.js';
 import { applyGrowthEvent } from './v4/growth.js';
 import { applyCareerEvent } from './v4/feats.js';
 
@@ -234,6 +234,7 @@ export function applyEvent(state, e) {
             const from = state.scene.at;
             if (d.reset_present || (d.at && d.at !== from)) {
                 delete state.scene.focus;
+                delete state.scene.passage;
                 const go = state.last?.outcome?.auth?.go;
                 const nearby = state.places?.[d.at]?.parent === from || state.places?.[from]?.parent === d.at;
                 if (!nearby || go?.to || go?.enter?.root) { delete state.scene.approaching; delete state.scene.approaching_at; }
@@ -316,10 +317,13 @@ export function applyEvent(state, e) {
             state.scene.concealed = d.ids.slice();
             break;
         case 'time.advanced':
+            if(d.why==='travel')bookRoadWindows(state,d.minutes,d.travelSeq);
+            if(d.why==='travel' && d.passage)state.scene.passage=clone(d.passage);
             state.clock.minute += d.minutes;
             if (state.social && SOCIAL_REST.has(d.why)) socialRest(state, d.minutes);
             break;
         case 'turn.begun': {
+            if(state.pulse?.road)delete state.pulse.road;
             // carry: the player's messages whose replies had no fact report; the next report may still record what
             // they decided (their payments, hand-overs, accepted quests), see delta.js PLAYER OWNERSHIP
             const old = state.last || {};

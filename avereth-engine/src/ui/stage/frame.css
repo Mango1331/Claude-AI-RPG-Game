@@ -278,3 +278,50 @@ body.avs-active #avs-stage .avs-sheet:is([data-book=character],[data-book=growth
 .avs-farewell strong{font:24px/1.1 AvDisplay,Georgia,serif;color:#f5ce92}
 .avs-farewell p{font-size:14px;line-height:1.4;margin:6px 0 10px}
 #avs-stage .avs-farewell [data-avs-history]{border-color:#bca476;color:#ffe1a3}
+
+.avs-troupe:has([data-resident]) strong{min-height:54px}
+.avs-troupe .avs-rig{max-height:100%;height:auto;width:100%}
+
+/* Atlas pocket. The left-hand edition is in the existing scroll column
+   outside travel. During a journey the full landscape owns that space. */
+.ap-map{position:relative;isolation:isolate;color:#f5e1bb;pointer-events:auto}
+.ap-map:empty{display:none}
+#avs-field>.ap-map{position:absolute;top:calc(var(--ap-top) + 10px);left:14px;z-index:3;width:clamp(136px,20cqw,208px)}
+#avs-field>.ap-small{left:auto;right:14px;width:clamp(120px,16cqw,164px)}
+#avs-stage .ap-chart{position:relative;display:block;width:100%;padding:3px;border:1px solid #d5b06b;border-radius:6px;box-shadow:0 6px 12px #0205086b,inset 0 0 0 2px #302c23;background:#0b1c21eb;overflow:hidden}
+#avs-stage .ap-chart:hover{border-color:#ffedac}
+.ap-chart svg{display:block;width:100%;aspect-ratio:180/112;background:#27434a;border:1px solid #9a7a43}
+.ap-chart span{display:block;padding:3px 4px 1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#97f4e4;font:600 13px AvStory,serif;text-align:left}
+.ap-chart span.ap-goal{color:#ffb888}
+.ap-chart span.ap-task{color:#f9d079}
+#avs-stage .ap-hide{position:absolute;top:2px;right:2px;background:#0b1c21e6;border-color:#bc955e;width:26px;height:26px;padding:0;line-height:1;font-size:19px}
+#avs-pools .ap-map{margin:5px}
+@container field (570px < width <= 960px){
+    /* In this layout equipment moves into the horizontal HUD. Reserve the
+       corner even before the atlas illustration has finished decoding. */
+    #avs-field>.ap-small{width:112px}
+    #avs-body:has(~ .ap-small) #avs-pools{width:calc(100% - 149px)}
+    #avs-pools .ap-map{width:115px;flex:none}
+}
+@container field (max-width:760px){
+    #avs-field>.ap-map{width:109px}
+    #avs-field>.ap-map .ap-task{display:none}
+    #avs-pools .ap-map{width:115px}
+}
+@container field (max-width:570px){
+    #avs-field>.ap-map{display:none}
+}
+@media (max-height:680px){
+    #avs-field>.ap-map{width:113px}
+    #avs-field>.ap-map .ap-task{display:none}
+}
+
+.ap-nav .ap-arrow{filter:drop-shadow(0 2px 2px #042444bd)}
+.ap-chart .ap-nav{aspect-ratio:240/148}
+@container field (min-width:880px){
+    #avs-field>.ap-trip:has(.ap-nav){width:clamp(204px,23cqw,254px)}
+    #avs-field>.ap-map:has(.ap-nav) .ap-chart span{font-size:15px}
+}
+@container field (min-width:571px){
+    #avs-transit:has(~ .ap-map .ap-nav) .avv-journey header{max-width:51%}
+}

@@ -57,7 +57,7 @@ test('.269 regions: a closed roll raises only its region, an open window resets 
     assert.deepEqual(x.pulse.counts, { outdoor: 0, settlement: 0, dungeon: 1 });
 });
 
-test('.269 User19 opening: three closed indoor rolls no longer raise the first journey (10% instead of 50.75%)', async () => {
+test('.269 User19 opening: three closed indoor rolls do not raise the first travel window', async () => {
     const g = await campaign(content, { greeting: 'SYSTEM INITIALIZATION COMPLETE\n`Location: Public roadside verge outside Ashbridge, Duskreach`' });
     const s = clone(g.state());
     for (let i = 0; i < 3; i++) applyEvent(s, rolled('inside', false));
@@ -65,12 +65,13 @@ test('.269 User19 opening: three closed indoor rolls no longer raise the first j
     assert.equal(t.pulse.exposure, 'travel');
     assert.equal(t.rolled.region, 'outdoor');
     assert.equal(t.rolled.misses_before, 0);
-    assert.equal(t.rolled.p, 10);
+    assert.equal(t.rolled.base, 10);
+    assert.equal(t.rolled.p, 11); // Atlas III · first section of the Königsstraße, +1 geographic modifier
     assert.equal(t.rolled.v, 2);
     // the same journey after three closed outdoor rolls
     const u = clone(g.state());
     for (let i = 0; i < 3; i++) applyEvent(u, rolled('wild', false));
-    assert.equal(turn(u, [GO('loc.blackgate', 'I set out for Blackgate')]).rolled.p, 13);
+    assert.equal(turn(u, [GO('loc.blackgate', 'I set out for Blackgate')]).rolled.p, t.rolled.p + 3);
 });
 
 test('.269 scene frames use their region count: town street and Guild hall share settlement, the realm uses outdoor', async () => {

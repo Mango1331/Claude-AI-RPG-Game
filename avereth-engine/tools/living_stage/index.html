@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avereth · Bühnenprobe 299</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091319;color:#f4dfbb;font:14px AvText,sans-serif;--mainFontSize:18px}
+#lab{height:42px;display:flex;align-items:center;gap:8px;padding:0 12px;white-space:nowrap;overflow:auto}
+#lab b{font:600 16px AvDisplay,serif;letter-spacing:1px;color:#dcbb7b}#lab small{margin-left:auto;color:#a6babb}
+#lab button,#lab select,#send_but,#send_textarea{font:inherit;background:#182931;color:#ffe9be;border:1px solid #746443;padding:5px;border-radius:4px}
+#lab button{cursor:pointer}#chat{overflow:auto}#chat strong{color:#d2a763}
+#send_form>div:last-child{padding:6px;display:flex;gap:6px}#send_textarea{flex:1;resize:none;font:19px AvStory;min-height:44px}
+</style>
+<body><div id="lab"><b>Bühnenprobe</b>
+<select id="scene" aria-label="Szene"></select>
+<button id="play">Abspielen</button><button id="free" hidden>Abgleich abschließen</button><button id="stop">Beenden</button><span id="phase"></span>
+<small>Lokal · Beispielszenen · ohne Buchung</small></div>
+<div id="sheld"><div id="chat"></div></div>
+<div id="form_sheld"><div id="send_form"><div>
+<textarea id="send_textarea" rows="1" placeholder="Szenenprobe über die obere Leiste steuern …"></textarea><button type="button" disabled id="send_but">Offline</button>
+</div></div></div>
+<script type="module" src="/tools/living_stage/preview.js"></script></body></html>

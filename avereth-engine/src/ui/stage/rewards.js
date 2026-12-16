@@ -93,6 +93,19 @@ function medallion(m, animated) {
         </div>`;
 }
 
+const charter=`<svg viewBox="0 0 64 72" class="avr-charter" aria-hidden="true">
+    <g transform="rotate(-9 30 32)" stroke="#874728" stroke-linejoin="round">
+        <path fill="#f3d099" d="M8 5H49Q54 5 54 14H48V53Q48 60 41 60H9Q4 58 4 52H9V7Z"/>
+        <path fill="#bc824d" d="M4 52H38Q38 60 43 60H9Q4 59 4 52M48 14V6Q54 5 54 14Z"/>
+        <path fill="none" stroke-width="2" d="M15 17H40M15 23H32M15 29H38M15 35H29"/>
+    </g>
+    <g class="avr-wax">
+        <path fill="#b33329" stroke="#4a171e" d="M38 43L31 68 39 63 42 70 48 53 53 68 56 60 63 63 55 42Z"/>
+        <circle cx="46" cy="42" r="14" fill="#932330" stroke="#ffc780" stroke-width="1.5"/>
+        <circle cx="46" cy="42" r="10.5" stroke="#e56945" fill="none"/>
+        <path fill="#ffd57e" d="M46 32L49 39 55 42 49 45 46 52 43 45 37 42 43 39Z"/>
+    </g></svg>`;
+
 export function rewardsHtml(m, animated = true, pace = 1) {
     const rich = !!(m.victory || m.levels.length || m.rank || m.dungeon || m.special || m.learned.length || (m.guild && !m.registered));
     const title = heading(m);
@@ -116,7 +129,7 @@ export function rewardsHtml(m, animated = true, pace = 1) {
     return `<article class="avr-toast ${rich ? 'avr-festival' : 'avr-brief'}${main ? ' avr-rare' : ''}${animated ? ' avr-animate' : ''}"
         data-honor="${kind}" style="--avr-step:${1000 / ([1,2,3].includes(pace) ? pace : 1)}ms">
         <button type="button" class="avr-close" aria-label="Meldung schließen">×</button>
-        ${rich ? medallion(m, animated) : sprite(icon)}
+        ${rich ? medallion(m, animated) : m.registered || m.accepted || m.completed ? charter : sprite(icon)}
         <div class="avr-main">
             <div role="status" aria-atomic="true">
                 ${subtitle ? `<div class="avr-cap">${esc(subtitle)}</div>` : ''}

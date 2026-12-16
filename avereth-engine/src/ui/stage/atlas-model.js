@@ -100,8 +100,8 @@ export function atlasModel(s, content, active = activeAtlasQuests(s, content)) {
             entries.get(id)?.quests.push({ id: q.id, title: q.title, label });
     }
     const ongoing = [];
-    for (const { key, kind, to, label, sub, disabled } of options) {
-        const choice = { key, label, sub: /^Ziel: /.test(sub) ? '' : sub, disabled };
+    for (const { key, kind, to, label, sub, disabled, minutes } of options) {
+        const choice = { key, label, minutes, sub: /^Ziel: /.test(sub) ? '' : sub, disabled };
         if (kind === 'continue') ongoing.push(choice);
         else if (typeof to === 'string') entries.get(to)?.travel.push(choice);
     }

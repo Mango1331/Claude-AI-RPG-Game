@@ -5,7 +5,7 @@ import {rig,rigType} from './rig.js';
 // right. The hand-painted bestiary and the fallback creature art look left.
 export function battleArt(f,api) {
     const type=rigType(f);
-    const jointed=!['unknown','traveller'].includes(type);
+    const jointed=!!f.resident || !['unknown','traveller'].includes(type);
     const motif=jointed?-1:motifIndex(f.kind==='pc'?{...f,label:f.role || f.label}:f);
     const basis=['monster','creature'].includes(f.kind) && !jointed?-1:1;
     const foot=motif===6 ? .153 : motif===5 ? .063 : motif>=0 && motif<4 ? .029 : 0;

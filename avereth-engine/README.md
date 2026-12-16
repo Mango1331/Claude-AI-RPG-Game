@@ -1,16 +1,16 @@
 # Avereth Engine
 
-**Questarchitektur .296 auf der Spielbühne IV Plus** · [Installation, Bedienung und isolierte Tests](docs/BUEHNE_290.md)
+**Spielbühne und Atlas II/III mit den Quest- und Technikkorrekturen aus .300** · [Installation, Bedienung und isolierte Tests](docs/BUEHNE_290.md)
 
 Deterministische Spiel-Engine für die Avereth-Kampagne als **SillyTavern-Extension**. Der Planner interpretiert die Spielerhandlung, die Engine bucht deterministische Fakten (Regeln, Würfel, Besitz, Geld, Kampf, Quests, Zeit), der Erzähler erzählt, der Extraktor erfasst gültige Weltfolgen. Keine Abhängigkeiten, kein Server, keine Datenbank; läuft im Browser (SillyTavern) und in Node (Tests).
 
-Auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner` gilt Build `4.3.0-c.6.6.296`. Das Gildenbrett entsteht lokal ohne Modellaufruf. [Gegenreview und Integrationsstand](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md). [Entscheidung und Abnahme auf main](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Feinschliff I](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_FEINSCHLIFF_I/README.md)
+Auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner` gilt Build `4.3.0-c.6.6.301`. Das Gildenbrett entsteht lokal ohne Modellaufruf. [Integration .301](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md) · [Questarchitektur .296](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md). [Entscheidung und Abnahme auf main](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Feinschliff I](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_FEINSCHLIFF_I/README.md)
 
 Solo, Party und Kampfhilfe nutzen dieselbe Positionslinie. Planner `plan-c1.0-atlas`, Erzählerkarte `4.3.0-c.6.6.295`, Extractor `extract-6.3-atlas`, Deltas `delta-2.3-atlas`, Brett `board-engine-1`. Die Schnittstelle für die Bühne steht in `src/ui/model/combat_view.js`.
 
 ## Installation
 
-Die Modellverträge von .295 bleiben für .296 gültig. Für den Wechsel auf .295 den vollständigen Erweiterungsordner ersetzen, den aktiven Kartenvertrag aktualisieren und die neue Fassung von Lorebook und V4-Preset auswählen. [Anleitung](docs/BUEHNE_290.md)
+Für .301 den vollständigen Erweiterungsordner einschließlich der Karten, Schriften und Bühnenbilder ersetzen. Erzählerkarte, Lorebook und V4-Preset sind gegenüber .300 unverändert. [Anleitung](docs/BUEHNE_290.md)
 
 Grundsätzlich:
 

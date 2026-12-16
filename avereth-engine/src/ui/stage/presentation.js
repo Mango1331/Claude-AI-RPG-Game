@@ -1,19 +1,22 @@
+import {intention,stageBusiness} from './living.js';
+
 // The only entry points are a real player turn, its committed input and the
 // host's world-job callback. Reading a chat or restoring a tab starts no film.
 export function presentation(host, modules, sound) {
     let owner=null, ctrl=null;
     function cancel(){
         const previous=ctrl;
+        owner?.activity?.cancel();
         owner=ctrl=null;
         try{previous?.cancel();}finally{host.replaceChildren();}
     }
     function start(chat,index){
         cancel();
         if(index<0 || !chat[index]?.is_user)return;
-        owner={chat,index,message:chat[index]};
+        owner={chat,index,message:chat[index],text:chat[index].mes,gesture:intention(chat[index])};
     }
     function current(chat){
-        return owner && chat===owner.chat && chat[owner.index]===owner.message &&
+        return owner && chat===owner.chat && chat[owner.index]===owner.message && owner.message.mes===owner.text && !owner.message.avereth_inactive && !owner.message.avereth_unplayed &&
             !chat.slice(owner.index+1).some(row=>row.is_user);
     }
     function commit(receipt){
@@ -26,6 +29,9 @@ export function presentation(host, modules, sound) {
         if(row?.extraction?.status!=='applied'){cancel();return;}
         owner.reply={index,message:chat[index],events:row.events || []};
     }
+    function gesture(chat) {
+        return current(chat) && !owner.reply && !owner.done ? owner.gesture : '';
+    }
     function draw(api,phase){
         if(!owner)return;
         const {chat,state}=api;
@@ -35,6 +41,7 @@ export function presentation(host, modules, sound) {
         if(reply){
             if(!ctrl)return cancel();
             owner.done=true;
+            owner.activity?.cancel();
             ctrl.finish({...api,events:reply.events});
             return;
         }
@@ -46,11 +53,12 @@ export function presentation(host, modules, sound) {
         if(!ctrl || owner.played!==receipt){
             ctrl?.cancel();ctrl=null;host.replaceChildren();
             const lock=owner;
-            const onDone=()=>{if(owner===lock)cancel();};
+            const onDone=()=>{if(owner===lock){cancel();api.update?.();}};
             const before=receipt?.before || state;
             const view={...api,phase,before,selection:receipt?.selection,
                 events:receipt?.events || [],sfx:sound.scope(),onDone};
             const plan=receipt && voyage.voyagePlan({...view,state:before},view.selection);
+            owner.plan=plan;
             const el=host.ownerDocument.createElement('div');
             el.className='avs-passage';el.dataset.travel=String(!!plan);
             host.append(el);
@@ -58,9 +66,17 @@ export function presentation(host, modules, sound) {
             ctrl=plan?voyage.playVoyage(el,{...view,state:before,plan}):
                 interlude.playInterlude(el,{...view,state:receipt?.after || state});
         }else if(owner.phase!==phase)ctrl.update(phase);
-        if(owner)owner.phase=phase;
+        if(owner){
+            const ambient=!ctrl?.trade && host.firstElementChild?.dataset?.travel==='false';
+            if(owner.activity && (!owner.activity.hero.isConnected || !ambient || !api.gesture)){
+                owner.activity.cancel();owner.activity=null;
+            }
+            if(ambient && api.gesture && !owner.activity)owner.activity=stageBusiness(api.scene,api.gesture);
+            owner.phase=phase;
+        }
     }
-    return {start,cancel,commit,end,update(api,phase){
+    return {start,cancel,commit,end,gesture,plan:()=>owner && !owner.reply ? owner.plan : null,
+        departure:()=>owner?.receipt?.before,update(api,phase){
         try{draw(api,phase);}catch(e){cancel();console.warn('[Avereth] Zwischenszene',e);}
     }};
 }

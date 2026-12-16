@@ -24,18 +24,6 @@ function difference(parent, [title, a, b]) {
     row.append(el('span','',title), el('b',b != null && b > a ? 'ct-up' : 'ct-down', number(a) + ' → ' + number(b)));
     parent.append(row);
 }
-// Stage costumes illustrate the disclosed trade only. They are never NPC facts.
-function costume(kind, person) {
-    const suit = {
-        armor:['warrior','short','blond','coal','steel'], smith:['warrior','tied','copper','crimson','bronze'],
-        herbs:['mage','braid','silver','pine','jade'], arcane:['mage','curls','black','plum','gold'],
-        goods:['rogue','short','ash','ivory','iron'], loot:['rogue','swept','copper','coal','bronze'],
-    }[kind];
-    if (!suit) return person;
-    const [archetype,hair,hairColor,cloth,armor] = suit;
-    return {kind:'shopkeeper', archetype, weapon:'', look:{hair,hairColor,cloth,armor}};
-}
-
 function face(parent, f, api, inspect = false) {
     parent.innerHTML = rig(f);
     if (api.motion !== 'full' || globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
@@ -58,7 +46,7 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
     desk.innerHTML = counter;
     const token = el('div','ct-token');
     stage.append(sign, vendor, desk, token, hero, el('span','ct-name',who));
-    face(vendor, costume(kind, portrait(s,api.chat,{id:party,kind:'npc',label:who},content)),api);
+    face(vendor,portrait(s,api.chat,{id:party,kind:'npc',label:who},content),api);
     const detail = el('div','ct-detail'), shelf = el('div','ct-shelf'), scroll = el('div','ct-scroll');
     const nav = el('div','ct-nav'), tools = el('div','ct-tools'), goods = el('div','ct-goods');
     const foot = el('div','ct-foot g-steps'), tally = button('',()=>{

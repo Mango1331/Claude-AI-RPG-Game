@@ -35,7 +35,7 @@ export default async function({page,seed,fixture,check,details,status,calls,idle
     await act('layout:tiles');await act('layout:grid');await esc();
     await click('.avr-kit [data-avs-focus=weapon]');
     await click('.tryPiece');await act('place:armor');await act('remove:armor');await shot('preview');
-    await act('undo:armor');await act('discard');await esc();
+    await act('undo:armor');await act('discard');await page.waitForSelector('#detail',{state:'detached'});
     assert.deepEqual(await status(),before);
     await click('.avr-kit [data-avs-focus=armor]');
     assert.equal(await page.locator('.place.modified').count(),0);
@@ -59,7 +59,7 @@ export default async function({page,seed,fixture,check,details,status,calls,idle
     await click('.tryPiece');await act('apply');await page.waitForFunction(n=>SillyTavern.getContext().chat.length>n,after.n);
     await idle();
     assert.equal((await status()).last.filter(t=>t==='item.equipped').length,1);
-    await open('character');await act('inc:INT');await act('assign');await act('allocate');
+    await open('character');await act('inc:INT');await act('assign');
     await page.waitForFunction(()=>SillyTavern.getContext().chat.findLast(m=>m.is_user)?.mes.startsWith('#assign'));
     await idle();assert.ok((await status()).last.includes('stat.assigned'));
     check.pointsAndSingleChange=true;

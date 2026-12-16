@@ -4,12 +4,35 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { say, GO } from './patch8_lib.js';
 import { registered, answer, ANSWER, whole, HALL, content } from './chain_lib.js';
-import { genericAddress } from '../../src/v4/geography.js';
+import { localBrief } from '../../src/v4/local_context.js';
+import { englishDescription } from '../../src/v4/geography_en.js';
+import { atlasPlaces, genericAddress } from '../../src/v4/geography.js';
 
 const PLACE = (o) => JSON.stringify({ type: 'place', ref: null, name: null, kind: 'site', parent: null, desc: null, known: 'here', alaric_here: true, ...o });
 const recOf = (g) => g.chat.at(-1).extra.avereth;
 const snaps = (g) => recOf(g).events.find((e) => e.t === 'extract.applied')?.d?.snaps || [];
 const here = (g) => g.state().places[g.state().scene.at];
+
+// The public address exists before the generic arrival. AP-01 must book
+// that very id, without creating an alias or translating the atlas itself.
+function directoryArrival(g, name) {
+    const matches = () => Object.values(g.state().places).filter(p => p.name === name);
+    const [door] = matches();
+    assert.ok(door?.directoryEntry);
+    assert.equal(door.known, 'reported');
+    return () => {
+        assert.equal(here(g).id, door.id);
+        assert.equal(matches().length, 1);
+        assert.equal(Object.values(g.state().places).filter(p => p.atlas === door.atlas).length, 1);
+        const row = atlasPlaces.get(door.atlas);
+        const brief = localBrief(g.state(), [], '');
+        assert.ok(brief.includes(row.name), brief);
+        if (row.description) {
+            assert.ok(englishDescription(row) && brief.includes(englishDescription(row)), brief);
+            assert.ok(!brief.includes(row.description), brief);
+        }
+    };
+}
 
 async function onStreet() {
     const { g } = await registered({ board: null });
@@ -33,12 +56,14 @@ test('AP-01 generic town words name the one fitting atlas place; anything else i
 
 test('AP-01 U34-01: his way to the market district ends in the ward that holds the market, not silently in the hall', async () => {
     const { g } = await registered({ board: null });
+    const verify = directoryArrival(g, 'West Bell');
     await say(g, 'I leave looking for the market district', { type: 'go', to: { new: 'the market district' }, quote: 'leave looking for the market district' });
     await g.reply('Alaric leaves the hall and walks down to the market district, where shops and an inn line the square.', PLACE({ name: 'the market district', kind: 'district', parent: 'loc.alderwatch' }));
     assert.equal(here(g).atlas, 'town.alderwatch.0');
     assert.equal(here(g).name, 'West Bell');
     assert.deepEqual(snaps(g), []);
     assert.ok(!(recOf(g).system || []).some((l) => l.startsWith('PLACE NOT BOOKED')));
+    verify();
     whole(g, 'U34-01');
 });
 
@@ -56,11 +81,13 @@ test('AP-01: a part of town that fits no ward ends his own way as a local site o
 
 test('AP-01 II-B L14: walking up to the smith from the street, the shop the story has him enter is where he is', async () => {
     const g = await onStreet();
+    const verify = directoryArrival(g, 'Red Nails');
     const r = await say(g, 'I walk up to the smith in the market and look over the daggers.', { type: 'go', to: { scene: 'the smith in the market' }, quote: 'I walk up to the smith in the market' });
     assert.match(String(r.context?.text || ''), /where the story has him step into a place of it there \(a shop, a landmark\), he is there/);
     await g.reply("The smith's is easy to find. Inside, the forge-heat reaches him.", PLACE({ name: "the smith's shop", parent: 'loc.alderwatch' }));
     assert.equal(here(g).name, 'Red Nails', 'the one forge of Alderwatch');
     assert.deepEqual(snaps(g), []);
+    verify();
     whole(g, 'L14');
 });
 

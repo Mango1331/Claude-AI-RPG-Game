@@ -35,7 +35,7 @@ function stall(scene, api) {
     return `<div class="avi-stall ${sale ? 'avi-sale' : 'avi-buy'}" aria-hidden="true">
         <div class="avi-counter">
             <div class="avi-client">${figure}</div>
-            <div class="avi-vendor">${(api.art || art)(shop)}</div>
+            <div class="avi-vendor">${shop.resident?rig(shop):(api.art || art)(shop)}</div>
             ${counter}
             <div class="avi-caption"><span><em>${sale ? 'Verkauft' : 'Gekauft'} · </em>${Math.abs(change)} Gold</span><b>${esc(shop.label)}</b></div>
             <div class="avi-goods">${wares(goods)}</div>${goldPile(change)}
@@ -74,6 +74,11 @@ export function playCounter(el, api, scene) {
         const pc = node.querySelector('.avi-client');
         const pose = (action, ms) => animations.push(...playRig(pc, action, ms / rate));
         pose('inspect', 1050);
+        const seller=node.querySelector('.avi-vendor');
+        if(seller?.querySelector?.('[data-resident]')){
+            animations.push(...playRig(seller,'offer',1820/rate));
+            later(1820,()=>animations.push(...playRig(seller,'idle',4100)));
+        }
         later(1080, () => pose('trade', 1570));
         later(2750, () => pose('nod', 950));
         later(3720, () => pose('idle', 3250));

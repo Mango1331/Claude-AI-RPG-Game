@@ -1,5 +1,6 @@
 // Original artwork for Avereth. All paths are in the local coordinates of a joint.
 // No unique SVG identifiers, dynamic URLs, external styles or game text in markup.
+import { residentCoat } from './rig-resident.js';
 import { heroHead, foldedHood, fastener } from './rig-face.js';
 import { jointTransform, propLayer, sleeve } from './rig-arms.js';
 import { propArt } from './cast-palette.js';
@@ -205,6 +206,7 @@ function leg(j,plate,far) {
 function person(type,j,weapon,look) {
     const mage=type==='mage',warrior=type==='warrior',rogue=type==='rogue';
     const c=look?.cloth||(mage?blue:type==='ranger'?green:warrior||rogue?red:smoke);
+    const resident=look?.resident;
     const form=look?.armorForm;
     const plate=(look?form==='heavy':warrior)?look?.armor||steel:null;
     const back=look?.shield==='back'?buckler(look.armor,c,true):'';
@@ -220,11 +222,11 @@ function person(type,j,weapon,look) {
         pen(c[3],1.6,'M-48 15Q-22 17 -10 3')+
         pen(light,1.5,'M-49 21Q-31 23 -20 15 M-43 15  -40 20'));
     return j('body',0,0,
-        j('cape',-11,-48,group(cloak(c,rogue),rogue?'transform="scale(.95 .6)"':''))+scarf)+
+        j('cape',-11,-48,group(cloak(c,rogue),resident ? (resident.craft==='road'?'transform="scale(.95 .85)"':'transform="scale(.68 .43)"') : rogue?'transform="scale(.95 .6)"':''))+(resident?'':scarf))+
         leg(j,plate,true)+leg(j,plate,false)+
         j('chest',0,0,stowed+back+arm(j,type,c,plate,true,weapon,look?.armor,look?.shield)+
             j('skirt',0,0,tunic(type,c,plate,form))+
-            chest(c,plate)+(form==='light'?harness(look.armor):'')+sash+belt+j('head',4,-51,head)+neck+arm(j,type,c,plate,false,weapon,look?.armor));
+            chest(c,plate)+(form==='light'?harness(look.armor):'')+sash+(resident?residentCoat(look):'')+belt+j('head',4,-51,head)+neck+arm(j,type,c,plate,false,weapon,look?.armor));
 }
 const fur='#778398',pelt='#acb5c3',snow='#ebe7d7',shadow='#46516a';
 function paw(j,front,far) {
@@ -277,5 +279,8 @@ export function drawActor(type,p,weapon,creature,look) {
     const j=hinge(p);
     const art=creature?castBody(type,weapon,p):j('root',0,0,
         type==='wolf'?wolf(j):type==='unknown'?mist(j):person(type,j,weapon,look));
-    return `<svg class="avs-rig" data-rig="${type}" data-weapon="${weapon}"${look?` data-armor="${look.armorForm}"`:''}${look?.stowed?' data-stowed="true"':''} aria-hidden="true" focusable="false" width="100%" height="100%" viewBox="0 0 160 200" style="overflow:visible;pointer-events:none" stroke-linecap="round" stroke-linejoin="round">${art}</svg>`;
+    const coat=look?.resident;
+    const width=coat?.cut==='broad'?1.16:coat?.cut==='fitted' ? .91:1;
+    const image=coat?group(art,`data-resident="true" transform="translate(80 196) scale(${width} .965) translate(-80 -196)"`):art;
+    return `<svg class="avs-rig" data-rig="${type}" data-weapon="${weapon}"${look?` data-armor="${look.armorForm}"`:''}${look?.stowed?' data-stowed="true"':''} aria-hidden="true" focusable="false" width="100%" height="100%" viewBox="0 0 160 200" style="overflow:visible;pointer-events:none" stroke-linecap="round" stroke-linejoin="round">${image}</svg>`;
 }

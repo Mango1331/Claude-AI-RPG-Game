@@ -6,6 +6,7 @@
 //
 // Layers kept apart (GPT review §7.2): existent (state.places) → known (knownPlace) → offered (this module) → reachable
 // and accessible (the GO handler at execution). A known blockade is shown with its reason, never hidden.
+import {routePlanner} from './routes.js';
 import { knownPlace } from './place_book.js';
 import { exitsFrom, dungeonOf, trueDungeonOf, nearDungeons, roomKnown, dungeonText, wayBetween, isRoom, rankText } from './dungeon.js';
 import { settlementOf, realmOf, childrenOf, hallOfSettlement, placeName, contracts, approachingHere, sameSettlement } from './domain.js';
@@ -41,7 +42,7 @@ const CLOSED = (status) => !['active', 'listed', 'offered', 'open'].includes(sta
  */
 export function olderHint(s, id) {
     const p = s.places?.[id];
-    if (!p || p.known !== 'reported') return false;
+    if (!p || p.directoryEntry || p.known !== 'reported') return false;
     const named = (q) => q.hunt?.at === id || q.clear?.dungeon === id || q.hunt?.area === id;
     if (contracts(s).some((q) => q.status === 'active' && named(q))) return false;
     if (Object.values(s.intents || {}).some((i) => (i.status === 'active' || i.status === 'paused') && i.place === id)) return false;
@@ -127,7 +128,7 @@ export function travelOptions(s, content) {
     const options = [], seen = new Set();
     const tagsOf = (id) => {
         const p = s.places[id], tags = [];
-        if (p.known === 'reported') tags.push('gehört');
+        if (p.known === 'reported') tags.push(p.directoryEntry?'Stadtplan':'gehört');
         else if ((s.scene.history || []).includes(id)) tags.push('besucht');
         if (contracts(s).some((q) => q.status === 'active' && (q.hunt?.at === id || q.clear?.dungeon === id))) tags.push('Auftrag');
         if (Object.values(s.intents || {}).some((i) => (i.status === 'active' || i.status === 'paused') && i.place === id)) tags.push('Ziel');
@@ -145,9 +146,21 @@ export function travelOptions(s, content) {
     };
     // User30 .289 (B4, C30-10): what he does, in his own words (say), for the HUD's sentence; the label stays the card's
     const the = (id) => { const n = placeName(s, id); return /^\p{Ll}/u.test(n) && !/^(?:the|a|an|his|her|their)\s/i.test(n) ? `the ${n}` : n; };
+    const price=routePlanner(s,content);
     const push = (o) => {
         if (seen.has(o.key)) return null;
         seen.add(o.key);
+        if(typeof o.to==='string' && !o.enter){
+            const plan=price(at,o.to);
+            if(plan && plan.legs[0]?.kind!=='dungeon'){
+                o.minutes=plan.minutes;
+                const duration=(plan.paid?'noch ':'')+plan.minutes+' Min.';
+                // Keep the compact rank line on dungeon cards. Time is
+                // visible beside the other badges in both travel views.
+                if(o.gate)o.tags=[...(o.tags||[]),duration];
+                else o.sub=[o.sub,duration].filter(Boolean).join(' · ');
+            }
+        }
         options.push({ tags: [], sub: '', rank: options.length, ...o });
         return options.at(-1);
     };
@@ -172,7 +185,7 @@ export function travelOptions(s, content) {
         const key = `${extra.kind || 'go'}:${id}:${gate ? 'gate' : ''}`;
         if (seen.has(key)) return null;
         const sub = [p.kind === 'settlement' ? kindOf(p) : null, root ? dungeonLine(id) : null,
-            p.known === 'reported' ? 'nur durch Bericht bekannt' : null].filter(Boolean).join(' · ');
+            p.known === 'reported' ? p.directoryEntry?'Stadtplan · unbesucht':'nur durch Bericht bekannt' : null].filter(Boolean).join(' · ');
         const detail = root ? (dungeonText(s, id) || '').replace(/^a Dungeon: /, '') : '';
         // D11: the handler's own distinction of a step (its time cap, commands.js go): within this Dungeon or this
         // settlement "leise gehen" (scope action), a journey to another place "leise ankommen" (scope destination)
@@ -184,6 +197,9 @@ export function travelOptions(s, content) {
     // Unterwegs: a stored journey to continue; the goal he left for a detour and the way back to it (not in a Dungeon)
     const ready = journeyReady(s, { c: true });
     if (ready && sit.kind !== 'inside') push({ key: `continue:${ready.id}`, kind: 'continue', to: null, label: `Weiter: ${ready.label}`, say: 'continue on my way', sub: ready.companion ? 'mit Begleitung des Auftrags' : 'laufende Reise', tags: ['Reise'], group: 'underway', rank: -3, scope: 'destination' });
+    const passage=s.scene.passage;
+    if(passage?.at===at && sit.kind!=='inside' && knownPlace(s,passage.to))
+        add('underway',passage.to,{label:'Weiter nach '+placeName(s,passage.to),rank:-2});
     const goal = s.scene?.approaching;
     if (sit.kind !== 'inside' && goal && s.places[goal]) {
         if (!approachingHere(s) && s.scene.approaching_at && s.scene.approaching_at !== at)
@@ -257,7 +273,7 @@ export function travelOptions(s, content) {
         }
         // User29 P29: an older hint folds into "Ältere Hinweise" (still a choice, #go reaches it)
         for (const p of reportedPlaces(s)) add(olderHint(s, p.id) ? 'archive' : 'far', p.id);
-        for (const p of Object.values(s.places)) if (realm && realmOf(s, p.id) === realm && !isRoom(s, p.id) && !(trueDungeonOf(s, p.id) && trueDungeonOf(s, p.id) !== p.id)) add('far', p.id, { more: true });
+        for (const p of Object.values(s.places)) if (realm && (realmOf(s, p.id) === realm || p.kind==='settlement' || p.atlas) && !isRoom(s, p.id) && !(trueDungeonOf(s, p.id) && trueDungeonOf(s, p.id) !== p.id)) add('far', p.id, { more: true });
     }
 
     const followers = following(s).map((m) => ({ id: m.who, label: sceneHandle(s, content, m.who) }));

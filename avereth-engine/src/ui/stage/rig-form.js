@@ -42,6 +42,7 @@ const leanByType={
 const beastFloor={beetle:133,queen:133,slime:162,wisp:112};
 export function rest(type,weapon) {
     if(beastFloor[type])return {at:0,root:0,x:80,y:beastFloor[type],head:0,body:0};
+    if(type==='traveller'&&!weapon)return posture(0,80,108,2,85,115,-12,[112,106]);
     const lean=leanByType[type]||0;
     const [x,y,a]=({
         bow:[96,94,-18],staff:[115,109,42],focus:[115,108,44],spear:[114,103,30],

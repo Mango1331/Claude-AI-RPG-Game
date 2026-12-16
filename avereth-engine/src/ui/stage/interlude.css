@@ -136,3 +136,20 @@
     .avi-ink,.avi-stall + .avi-ink { bottom:4px; top:auto; }
     .avi-counter { width:min(89cqw,75cqh); }
 }
+.avi-vendor svg:has([data-resident]) { scale:-1 1 }
+
+/* The light lives behind the actors and never receives a pointer. */
+.avs-troupe[data-activity] {position:relative}
+#avs-stage[data-acting=scene] .avs-troupe[data-activity]::before {
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+    background:radial-gradient(ellipse 42% 59% at 26% 80%,#ffc56842,transparent),
+        linear-gradient(110deg,transparent 11%,#f9d98419 26%,transparent 40%);
+    animation:avs-sidelight 10.4s ease-in-out infinite alternate;
+}
+#avs-stage[data-acting=scene] .avs-troupe[data-activity] button>span::after {
+    content:"";position:absolute;bottom:2%;width:67%;height:4%;border-radius:100%;
+    background:#140f1db3;filter:blur(4px);pointer-events:none;z-index:-1
+}
+#avs-stage[data-acting=gesture] .avi-air {display:none}
+@keyframes avs-sidelight {from{opacity:.42;translate:-5% 0}to{opacity:.95;translate:8% 0}}
+@media (prefers-reduced-motion:reduce) {.avs-troupe[data-activity]::before{display:none}}

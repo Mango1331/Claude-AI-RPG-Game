@@ -51,7 +51,7 @@ export function breathe(root,api){
         if(el.closest('.avs-fallen,.ac-roster'))continue;
         const period=3450+(offset%4)*287;
         const phase=(performance.now()+offset*827)%period;
-        for(const a of playRig(el,'idle',period))a.currentTime=phase;
+        for(const a of playRig(el,'idle',period,{ready:!!el.closest('.ac-board')}))a.currentTime=phase;
         offset++;
     }
 }

@@ -9,7 +9,8 @@ import { normText } from '../util.js';
 import { truth } from '../knowledge.js';
 import { settlementOf, sameSettlement, placeName } from './domain.js';
 import { dungeonOf, trueDungeonOf } from './dungeon.js';
-import { habitatOf } from './population.js'; // Arch-P3/4 fix (§13.4.3): arrivalFloor's area
+import {travelPlan,baseMinutes} from './routes.js';
+import {cityDirectory} from './city_directory.js';
 import { visitEvents } from './known.js';
 import { reachedEvents } from './intents.js';
 
@@ -42,22 +43,10 @@ export function travelManaEvent(s, content, minutes, id) {
     return travelRegenEvent(s, content, minutes, id, 'mp');
 }
 
-/**
- * §13.4.4: the flat travel time of one arrival – the same settlement (or area) as where he sets out from, else elsewhere
- * (rules.time.engine_clock); none for the last stretch to a place he already stood short of (scene.approaching).
- */
-export function arrivalFloor(s, content, from, to) {
-    const t = content.rules.time.engine_clock;
-    if (s.scene?.approaching && s.scene.approaching === to) return 0;
-    // Arch-P3/4 fix (§13.4.3, §13.4.4 edge time unchanged): both in one settlement, or both outside any in one and the same
-    // area or Dungeon (population.js habitatOf: a short move within the wilds, a Dungeon's sections) is local; a way into or
-    // out of a settlement, or to or from a place on the realm's open road (no area), is elsewhere. Mechanikrunde T4 (ENT-424,
-    // N8 A): until then any two places that each had an area were local (Alderwatch's Umland → Thornheart's Umland, an
-    // area → a Dungeon: 15 minutes); another area or a Dungeon is elsewhere (60)
-    const sf = settlementOf(s, from);
-    const hf = sf ? null : habitatOf(s, from);
-    const local = sf ? sf === settlementOf(s, to) : !settlementOf(s, to) && !!hf && hf === habitatOf(s, to);
-    return local ? t.go_min_same_settlement : t.go_min_elsewhere;
+// All travel clients price a known leg before moving. A new organic
+// destination without an address keeps the old local / elsewhere floor.
+export function arrivalFloor(s,content,from,to){
+    return travelPlan(s,content,from,to)?.minutes ?? baseMinutes(s,content,from,to);
 }
 
 /**
@@ -85,7 +74,7 @@ export function travelTimeEvents(s, content, minutes, travellers = ['pc']) {
  * with him). Pure: the caller emits them in order.
  * @param {{to: string, party?: string[], from?: string, journey?: string|null, c?: boolean}} o
  */
-export function arrivalEvents(s, content, { to, party = [], from = s.scene.at, journey = null, c = true }) {
+export function arrivalEvents(s, content, { to, party = [], from = s.scene.at, journey = null, c = true, transitRealm = false }) {
     const events = [];
     const returning = s.scene.history?.at(-1) === to && sameSettlement(s, from, to) && !trueDungeonOf(s, to) && !trueDungeonOf(s, from);
     // whoever does not come along stays at the place he leaves (entity.at); a living creature stays where it was (entity.left).
@@ -109,7 +98,8 @@ export function arrivalEvents(s, content, { to, party = [], from = s.scene.at, j
         const stayed = returning && (member.standard || member.duty) && member.mode === 'follow' && npc.at === to && member.lastSeen?.at === to;
         if (waiting || stayed) events.push({ t: 'scene.entered', d: { id: member.who, band: 'SHORT' } });
     }
-    events.push(...visitEvents(s, to), ...reachedEvents(s, to));
+    if(c)events.push(...cityDirectory(s,to));
+    if(!transitRealm)events.push(...visitEvents(s, to), ...reachedEvents(s, to));
     // he set off on a quest's journey (a GO while its people were with him) and has left the settlement: it has begun
     const trip = journey && s.quests?.[journey];
     const begun = trip?.status === 'active' && !trip.journey && settlementOf(s, from) !== settlementOf(s, to) ? trip.id : null;

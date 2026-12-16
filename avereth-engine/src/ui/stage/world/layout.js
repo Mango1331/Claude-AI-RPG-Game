@@ -69,6 +69,10 @@ footer{padding:13px 0 0;color:var(--dim);gap:14px;font-size:12px}
 #caption{flex:1;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 #help{color:var(--gold)}
 aside{width:clamp(280px,22vw,355px);background:linear-gradient(155deg,#1d393d,#10262d 36%,#0a1e26);border:1px solid var(--line);box-shadow:inset 0 0 0 3px #0e2328;margin-bottom:3px}
+#nearby{margin-top:8px;font-size:13px;color:var(--foam)}
+#nearby summary{cursor:pointer}
+#nearby[open]{max-height:118px;overflow:auto}
+#nearby button{display:block;text-align:left;padding-top:7px;color:var(--gold)}
 #title{padding:21px 20px 14px;position:relative}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font:normal 29px/1.12 var(--serif);color:#ffe7b3;margin:6px 0}
@@ -95,6 +99,12 @@ h1,h2,h3{font:normal 29px/1.12 var(--serif);color:#ffe7b3;margin:6px 0}
 .target,.detail{display:block;border-bottom:1px solid var(--line);padding:13px 5px}
 .target h3,.detail h3{font-size:21px}
 .target.focus,.detail{border-left:2px solid #dfb465;padding:12px;background:#21393a}
+.waylist{margin-top:10px;font:13px/1.45 system-ui;color:#dbe9df}
+.waylist summary{cursor:pointer;color:#a6d9cd}
+.waylist summary:hover{color:#fff3cb}
+.waylist[open]{max-height:min(235px,26vh);overflow:auto;padding-right:5px}
+.waylist div{display:flex;gap:8px;justify-content:space-between;border-top:1px solid var(--line);margin-top:5px;padding-top:4px}
+.waylist b{white-space:nowrap;color:var(--gold);font-weight:500}
 .pair{gap:8px;flex-wrap:wrap;margin-top:10px}
 .pair button{font-size:12px;color:var(--gold);border:1px solid var(--line);padding:6px 9px;border-radius:3px}
 .pair button:hover{background:#2b4a49}

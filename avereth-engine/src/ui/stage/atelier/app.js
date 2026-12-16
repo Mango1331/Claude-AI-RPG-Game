@@ -62,13 +62,18 @@ const outfit=atelier({dialog,current:()=>state,part,grade,power,badge,metric,val
 });
 let reading=[],tab,state,paused=reduce,slot='',sort='',category='',rank='',qualityPick='',query='',
     bagView='',source='',skillKind='',skillSearch='',known,pin,plan={},pick,subpage;
+let reserved=null,disposed=false;
+const direct=equipmentSlots.includes(api.focus);
+const fingerprint=p=>JSON.stringify([p.command,p.left,p.before,p.after,state.thin.stats,api.state.entities.pc.name]);
 function resetBag(){
     category=rank=qualityPick=query=slot=source='';
 }
 function load(){
+    const previous=state;
     state=atelierModel(api);
     book.init(state);
-    plan={};resetBag();sort=skillKind=skillSearch='';
+    if(previous?.pc.freePoints!==state.pc.freePoints)plan={};
+    resetBag();sort=skillKind=skillSearch='';
     pin=null;known=state.skills[0];
     pick=state.pack[0];
 }
@@ -176,7 +181,7 @@ function character(){
     const {now,attrs}=trial(),left=pc.freePoints-spent();
     const rows=attributes.map(({key:k,label,value})=>{
         const extra=state.effective[k]-value;
-        const btn=(b,t)=>action((b?'inc:':'dec:')+k,b?'+':'−','step',disable(b?!left:!plan[k])+' '+hint(label+' '+t));
+        const btn=(b,t)=>action((b?'inc:':'dec:')+k,b?'+':'−','step',disable(b?left<=0:!plan[k])+' '+hint(label+' '+t));
         return `<div class="attr ${plan[k]?'active':''}">${icon(k,24)}
           <div class="attrName">${label}<small>${k}${extra?' · '+value+' + '+extra+' passiv':''}</small></div>
           ${pc.freePoints?btn(false,'verringern'):''}<strong>${attrs[k]}</strong>${pc.freePoints?btn(true,'erhöhen'):''}</div>`;
@@ -186,7 +191,7 @@ function character(){
         <span>${escape(thin.evolution.name)}<small>Klassenmerkmal · ${escape(thin.evolution.description)}</small></span></div>`:'';
     return `<div class="growth">${heading('Eigenschaften',pc.freePoints?`<span class="pill" aria-live="polite">${icon('xp',14)} ${left} / ${pc.freePoints} frei</span>`:'')}
         <div class="attrs">${rows}</div>
-        ${pc.freePoints?`<div class="row assign">${action('clearPoints',icon('reset',15)+' Zurück','link',disable(!spent()))}<small>${spent()?'Entwurf · keine Auffüllung':'Mit + einen Punkt erproben'}</small>${action('assign','Entwurf prüfen '+icon('arrow',15),'gold',disable(!spent()))}</div>`:''}</div>
+        ${pc.freePoints?`<div class="row assign">${action('clearPoints',icon('reset',15)+' Zurück','link',disable(!spent()))}<small>${reserved?'Nach Weltabgleich · Änderung hebt Vormerkung auf':api.blocked&&!api.turn?'Warte auf Freigabe':spent()?'Dauerhaft · keine Auffüllung':'Mit + einen Punkt erproben'}</small>${reserved?action('unreserve','Vormerkung lösen','gold'):action('assign',api.blocked?'Verbindlich vormerken':'Punkte verteilen','gold',disable(!spent() || (api.blocked&&!api.turn) || !allocation(api,plan).command))}</div>`:''}</div>
         <div class="battle">${heading('Kampfwerte',action('zodiac',icon('star',15)+' Sternbild','link')+action('value:matk','Herkunft '+icon('help',15),'link'))}
         ${valuesGrid(now)}
         ${spent()?influence(now,attrs):''}</div>
@@ -437,17 +442,15 @@ function click(e){
         }
         case 'play':paused=false;break;
         case 'value':return showSources(v);
-        case 'inc':if(state.pc.freePoints>spent())plan[v]=(plan[v]||0)+1;break;
-        case 'dec':plan[v]=Math.max(0,(plan[v]||0)-1);break;
-        case 'clearPoints':plan={};break;
-        case 'assign':return modal('Punkteentwurf',Object.entries(plan).filter(([,n])=>n).map(([k,n])=>pair(k,'+'+n)).join('')+
-            `<hr>${pair('Verbleibend',state.pc.freePoints-spent())}${valuesGrid(trial().now)}
-            <p>Die Verteilung ist dauerhaft. Aktuelle HP, MP und STA werden nicht aufgefüllt.</p>
-            ${action('close','Weiter planen','link')}${action('allocate','Punkte verteilen','gold',disable(!allocation(api,plan).command))}`,'Vorschau');
-        case 'allocate':{
+        case 'inc':reserved=null;if(state.pc.freePoints>spent())plan[v]=(plan[v]||0)+1;break;
+        case 'dec':reserved=null;plan[v]=Math.max(0,(plan[v]||0)-1);break;
+        case 'unreserve':reserved=null;break;
+        case 'clearPoints':reserved=null;plan={};break;
+        case 'assign':{
             const preview=allocation(api,plan);
-            preview.submit();
-            return;
+            if(!api.blocked)return preview.submit();
+            if(api.turn && preview.command)reserved={turn:api.turn,key:fingerprint(preview)};
+            break;
         }
         case 'slot':return outfit.start(v);
         case 'outfit':return outfit.start();
@@ -501,15 +504,24 @@ function reset(){
     outfit.close();
     load();
     tab=api.book==='inventory'?2:api.book==='spellbook'?1:0;
-    draw();
-    if(equipmentSlots.includes(api.focus))outfit.start(api.focus);
+    if(reserved){
+        const preview=allocation(api,plan),pending=reserved;
+        if(api.turn!==pending.turn || !preview.command || pending.key!==fingerprint(preview) || !api.blocked){
+            reserved=null;
+            if(!api.blocked && api.turn===pending.turn && pending.turn.verified?.() &&
+                pending.key===fingerprint(preview) && preview.submit())return;
+            api.notify('Vormerkung aufgehoben. Bitte Werte erneut prüfen.');
+        }
+    }
+    if(direct){$lab.style.display='none';outfit.start(api.focus);}
+    else draw();
     if(api.focus==='offers')controls('offers','Entwicklung');
 }
 dialog.addEventListener('close',()=>{
-    if(!dialog.open){subpage?.destroy();subpage=null;}
+    if(!dialog.open){subpage?.destroy();subpage=null;if(direct&&!disposed)api.close();}
 });
 function cleanup(){
-    stop();
+    disposed=true;reserved=null;stop();
     for(const a of reading)a.cancel();
     subpage?.destroy();outfit.close();host.remove();
 }
@@ -519,7 +531,7 @@ cleanup.escape=()=>{
     if(cancel)cancel.click();else outfit.close();
     return true;
 };
-cleanup.update=next=>{api=next;reset()};
+cleanup.update=next=>{if(api.chat!==next.chat){plan={};reserved=null;}api=next;reset()};
 reset();
 return cleanup;
 }

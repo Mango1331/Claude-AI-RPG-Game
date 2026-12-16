@@ -1,5 +1,6 @@
 // Display-only projection. No scene positions, actor ids, hidden profiles,
 // combat decisions or replacement timers are needed to draw a pose.
+import { paintResident } from './rig-resident.js';
 import { paintLook } from './look.js';
 import { drawActor } from './rig-drawing.js';
 import { poses } from './rig-motion.js';
@@ -30,6 +31,7 @@ export function rigType({archetype,role,kind,label,species}={}) {
 
 export function rig(f) {
     const type=rigType(f),weapon=equipment(type,f.weapon);
+    if(f.resident && type==='traveller')return drawActor(type,poses(type,'rest','')[0],'',false,paintResident(f.resident));
     const paint=f.kind==='pc'||f.kind==='shopkeeper'?paintLook(type,f.look):null;
     if(paint){
         const initial={warrior:'heavy',rogue:'light',mage:'robe'}[type];
@@ -181,7 +183,7 @@ export function playRig(el,action,duration=1000,recipe={},start) {
         if(!node.animate)continue;
         if(name==='eyes') {
             if(action==='death')animations.push(node.animate([{opacity:1},{opacity:1,offset:.46},{opacity:0,offset:.8},{opacity:0}],options));
-            if(action==='idle'&&['mage','wolf','rogue','warrior'].includes(type))animations.push(node.animate(
+            if(action==='idle'&&['mage','wolf','rogue','warrior','traveller'].includes(type))animations.push(node.animate(
                 [{opacity:1},{opacity:1,offset:.66},{opacity:0,offset:.68},{opacity:1,offset:.706},{opacity:1}],options));
             continue;
         }

@@ -1,4 +1,5 @@
 import {rig,playRig,rigStart} from './rig.js';
+import {visibleHere,knownHandle} from '../model/visibility.js';
 import {portrait} from './portraits.js';
 import {paintTrail} from './voyage-art.js';
 import {voyageResult,pulseStop} from './voyage-plan.js';
@@ -17,6 +18,15 @@ function face(plan) {
 }
 const duration={walk:850,run:520,sneak:1160};
 const stride={walk:101,run:145,sneak:82};
+
+// A snapshot of followers present at departure. A contract or a face
+// remembered from the guild is not evidence that someone came along.
+export function companions({state:s,content,chat}) {
+    if(!s?.scene)return [];
+    return Object.values(s.party?.members || {}).filter(({who,mode})=>mode==='follow' &&
+        s.entities[who]?.kind==='npc' && s.entities[who].status!=='dead' && visibleHere(s,who))
+        .slice(0,4).map(({who:id})=>portrait(s,chat,{id,kind:'npc',label:knownHandle(s,content,id)},content));
+}
 
 // Voluntary skip completes just the presentation. Revisions dispose without
 // a completion callback. No model or save operation depends on the clock here.
@@ -54,17 +64,22 @@ export function playVoyage(host,api) {
     const gate=['entry','leave','gate','exit'].includes(plan.mode) || plan.indoors;
     const role=api.state?.entities?.pc?.sheet?.class;
     const actor=portrait(api.state,api.chat,{...api.hero,id:'pc',kind:'pc',role:role || api.hero?.role},api.content);
+    const company=companions(api);
     root.className='avv-journey';
+    root.dataset.company=company.length;
     root.dataset.mode=plan.mode;
     root.dataset.motion=motion || 'full';
     root.dataset.kind=pan?'pan':'trail';
     root.innerHTML='<div class="avv-world"><canvas aria-hidden="true"></canvas>'+
+        company.map(f=>'<div class="avv-friend" aria-hidden="true">'+rig(f)+'</div>').join('')+
         '<div class="avv-hero" aria-hidden="true">'+rig({...actor,look:api.look})+'</div></div>'+
         (gate ? doors(dungeon) : '')+
         '<header>'+compass()+'<div><small></small><strong></strong></div></header>'+
         '<footer><span role="status"></span><button type="button" class="avv-skip">Überspringen</button></footer>';
     const get=sel=>root.querySelector(sel);
     const hero=get('.avv-hero'),stage=get('.avv-world'),canvas=get('canvas');
+    const friends=Array.from(root.querySelectorAll('.avv-friend'));
+    let companySteps=[];
     const caption=get('small'),target=get('strong'),status=get('[role=status]');
     caption.textContent=face(plan)+(plan.quiet?' · Schleichen':'');
     target.textContent=plan.destination || 'Auf Erkundung';
@@ -89,6 +104,9 @@ export function playVoyage(host,api) {
             gait=mode; since=elapsed; lastFoot=-1;
             for(const a of joints)a.cancel();
             joints=playRig(hero,gait,duration[gait]/pace,{loop:true,variant:api.carry});
+            companySteps.forEach(a=>a.cancel());
+            companySteps=friends.flatMap((friend,i)=>playRig(friend,gait,duration[gait]*(1.025+i*.04)/pace,
+                {loop:true,variant:api.carry},{phase:(.35+i*.33)%1}));
             hero.dataset.gait=gait;
         }
         const foot=Math.floor((elapsed-since)*2000/duration[mode]);
@@ -105,7 +123,7 @@ export function playVoyage(host,api) {
         if(!reduced)frame=requestAnimationFrame(tick);
     }
     function paint(){
-        const fraction=pan ? .50 : .405+.052*Math.sin(elapsed*.50);
+        const fraction=friends.length ? .595+.018*Math.sin(elapsed*.50) : pan ? .50 : .405+.052*Math.sin(elapsed*.50);
         hero.style.left=fraction*100+'%';
         const w=root.clientWidth,h=root.clientHeight;
         if(w && h)draw(elapsed,w,h,fraction,walked);
@@ -138,6 +156,7 @@ export function playVoyage(host,api) {
         status.textContent=result.pulse?'Ereignis unterwegs':'';
         cancelAnimationFrame(frame);
         for(const a of joints)a.pause();
+        companySteps.forEach(a=>a.pause());
         const stopped=pulseStop(plan,after,result);
         if(reduced && !stopped){done();return;}
         const fade=(el,start,dur)=>el.animate([{opacity:1},{opacity:0}],

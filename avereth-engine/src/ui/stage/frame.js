@@ -14,11 +14,15 @@ import { nav,titles,pools,tableau,creation } from './surface.js';
 
 const by=id=>document.getElementById(id);
 const sections=['atlas','quests','inventory','spellbook','people','trade','chronicle','fight'];
-const loaders={voyage:()=>import('./voyage.js'),interlude:()=>import('./interlude.js'),rewards:()=>import('./rewards.js'),atlas:()=>import('./atlas.js'),guild:()=>import('./guild.js'),combat:()=>import('./combat.js'),books:()=>import('./books.js')};
+const loaders={pocket:()=>import('./world/pocket.js'),voyage:()=>import('./voyage.js'),interlude:()=>import('./interlude.js'),rewards:()=>import('./rewards.js'),atlas:()=>import('./atlas.js'),guild:()=>import('./guild.js'),combat:()=>import('./combat.js'),books:()=>import('./books.js')};
 
 // A reversible layout around the host's actual editor, message list and action composer.
 // Only display preferences persist locally. The selected action stays in the composer.
-export function installStage({context,composer,enabled,projection,content,record,profile,phase}) {
+function residentArt(state,chat,f,content){
+    const actor=portrait(state,chat,f,content);
+    return actor.resident ? rig(actor) : art(actor);
+}
+export function installStage({context,composer,enabled,projection,content,record,profile,phase,planning=()=>false}) {
     if(!composer || by('avs-stage'))return;
     const body=document.body, entry=document.createElement('button');
     entry.id='avs-enter';entry.type='button';entry.textContent='✦ Bühne';entry.hidden=true;
@@ -52,12 +56,19 @@ export function installStage({context,composer,enabled,projection,content,record
     let active=false, reading=preference('reader',0,[0,1,2]), hud=preference('hud',false);
     let motion=preference('motion',matchMedia('(prefers-reduced-motion: reduce)').matches?'reduced':'full',['reduced','full','off']);
     let tracked=null,source=preference('scenery','pack',['pack','local','fit']), battle=preference('battle','actor',['actor','flash','clear']);
+    let mapMode=preference('minimap','trip',['trip','small','large','off']),map;
+    let acting=preference('acting','scene',['scene','gesture','quiet']);
     let pace=preference('pace',1,[1,2,3]), clearRewards=null;
     const copies='[class*="avereth-combat-hud"], [class*="avereth-board"], [class*="avereth-party"], [class*="avereth-skill-detail"]';
     let page=null,origin=null,rev=null,frame=0,last='',returnTo=null,toast=0,pending=null,cleanup,clearScene,clearFx,prep=false;
     const modules={};
     const waits=presentation(by('avs-transit'),modules,stageSfx);
-    let framing=null;
+    let framing=null,pencil={},turn=null;
+    function liveTurn(chat){
+        if(!turn || turn.chat!==chat || chat[turn.index]!==turn.row || turn.row.mes!==turn.text ||
+            chat.slice(turn.index+1).some(m=>m.is_user))return null;
+        return turn;
+    }
     let fxMessage=null,fxIndex=-1,fxPlace=null,fxVisibility='';
     function notify(t){const note=by('avs-note');note.textContent=t;note.hidden=false;clearTimeout(toast);toast=setTimeout(()=>note.hidden=true,4400);}
     guardArea([root],{tell:notify});
@@ -94,11 +105,11 @@ export function installStage({context,composer,enabled,projection,content,record
         const closet=wardrobe(context(),tracked);
         const role=state.entities?.pc?.sheet?.class || state.creation?.class || model?.cls;
         const look=closet.read(role);
-        const api={state,content:content(),chat,revision,blocked,motion,battle,pace,notify,open,close,composer,update:schedule,hub,action,
+        const api={state,content:content(),chat,revision,blocked,turn:liveTurn(chat),motion,battle,pace,notify,open,close,composer,update:schedule,hub,action,
             returnToChat:()=>{if(valid())setActive(false);},
             look,lookFor:closet.read,profile:tracked,historyEnd:projection.current(chat).failures?.[0]?.index,
             begin:(text,cls,dress)=>request(()=>closet.submit(cls,dress,()=>composer.sendSystem(text))),
-            art:f=>f.kind==='pc' ? rig(portrait(state,chat,{...f,role,look,stowed:true},content())) : art(portrait(state,chat,f,content())),
+            art:f=>f.kind==='pc' ? rig(portrait(state,chat,{...f,role,look,stowed:true},content())) : residentArt(state,chat,f,content()),
             registration:id=>modules.guild?.registration?.(api,id),
             command:text=>request(()=>composer.sendSystem(text)),
             go:(key,quiet=scene.querySelector('.avs-doors .avs-sneak input')?.checked ?? !!composer.selected()?.selection?.stealth)=>action('travelKey',key,quiet),
@@ -111,6 +122,8 @@ export function installStage({context,composer,enabled,projection,content,record
     }
     function options(){
         book.innerHTML=`<div class="avs-settings"><h2>Darstellung</h2>
+          <label>Minimap <select id="avs-minimap"><option value="trip">Auf Reisen · links</option><option value="small">Klein · rechts</option><option value="large">Groß · bei den Werten</option><option value="off">Aus</option></select></label>
+          <label>Alltag <select id="avs-acting"><option value="scene">Gesten und Licht</option><option value="gesture">Nur Gesten</option><option value="quiet">Ruhepose</option></select></label>
           <label>Kampfregie <select id="avs-battle"><option value="actor">Figuren · Choreografie</option><option value="flash">Spektakel · Licht und Bewegung</option><option value="clear">Klar · Ruhige Abfolge</option></select></label>
           <label>Tempo <select id="avs-pace"><option value="1">1 ×</option><option value="2">2 ×</option><option value="3">3 ×</option></select></label>
           <label>Bewegung <select id="avs-tempo"><option value="full">Animiert</option><option value="reduced">Reduziert</option><option value="off">Ohne Bewegung</option></select></label>
@@ -126,6 +139,10 @@ export function installStage({context,composer,enabled,projection,content,record
                 set(value);remember(key,value);stopFx();schedule();
             };
         };
+        const minimap=by('avs-minimap');
+        minimap.value=mapMode;
+        minimap.onchange=()=>{mapMode=minimap.value;remember('minimap',mapMode);schedule();};
+        bind('acting','acting',acting,v=>acting=v);
         bind('battle','battle',battle,v=>battle=v);
         bind('pace','pace',pace,v=>pace=v);
         bind('tempo','motion',motion,v=>motion=v);
@@ -135,6 +152,7 @@ export function installStage({context,composer,enabled,projection,content,record
         const {key,focus,memory}=page;
         const next={...api,book:key,focus,placeId:key==='atlas'?focus:null,memory};
         page.blocked=api.blocked;
+        page.turn=api.turn;
         const mount=key==='atlas'?modules.atlas?.mountWorldBook:['quests','trade'].includes(key)?modules.guild?.mountGuild:modules.books?.mountBook;
         page.mount=mount;
         try {
@@ -212,7 +230,7 @@ export function installStage({context,composer,enabled,projection,content,record
         if(changed){
             if(fxMessage && (chat[fxIndex]!==fxMessage || state.scene?.at!==fxPlace ||
                 JSON.stringify(state.scene?.concealed || [])!==fxVisibility || chat.slice(fxIndex+1).some(row=>row.is_user)))stopFx();
-            if(origin!==chat){close();stopFx();pending=null;tools(false);jump();by('avs-note').hidden=true;}
+            if(origin!==chat){turn=null;close();stopFx();pending=null;tools(false);jump();by('avs-note').hidden=true;}
             // While the host resolves a submitted opening move, keep the same
             // stage until its receipt takes over, including through draft removal.
             if(origin!==chat || !d.busy || pending)prep=false;
@@ -220,19 +238,31 @@ export function installStage({context,composer,enabled,projection,content,record
         }
         const m=statusModel(state,content()),api=apiFor(state,m);
         root.dataset.motion=motion;
+        const progress=phase(d.generating);
+        api.scene=scene;
+        api.status=m;
+        api.planning=!!state.encounter && !!d.busy && !d.draft && planning();
+        if(origin!==pencil.chat || !state.encounter || pencil.id!==state.encounter.id || d.draft ||
+            (d.busy && !api.planning))pencil={chat,id:state.encounter?.id};
+        api.pencil=pencil;
+        api.gesture=motion==='full' && progress && acting!=='quiet' && !state.encounter &&
+            !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? waits.gesture(chat) : '';
+        root.dataset.acting=acting;
         by('avs-again').disabled=d.busy || !!d.draft;
         // Keep Neu at the right edge. Stopp appears beside it so a fast, deliberate
         // stop is never a different control under the previous click (guardArea).
         by('avs-stop').hidden=!d.generating;
-        if(page && page.key!=='options' && (changed || page.blocked!==d.busy || !page.mount))mountPage(api,true);
+        if(page && page.key!=='options' && (changed || page.blocked!==d.busy || page.turn!==api.turn || !page.mount))mountPage(api,true);
+        // Once unlocked, a later unrelated lock must not reuse this receipt.
+        if(!d.busy && turn?.verified)turn=null;
         setScenery(by('avs-land'),state,content(),source);
         if(modules.atlas && !body.classList.contains('avs-routes')){
             body.classList.add('avs-routes');composer.refresh();
         }
         body.classList.toggle('avs-selection',!!modules.combat);
         const fight=!m?.dead && (!!state.encounter || prep);
-        const signature=JSON.stringify([d.choice,d.minor,d.direction,d.draft?.selection,d.busy,prep,motion,source,battle,pace,Object.keys(modules)]);
-        const hold=d.busy && !pending && !fxMessage && scene.querySelector('.avs-combat') && fight;
+        const signature=JSON.stringify([d.choice,d.minor,d.direction,d.draft?.selection,d.busy,api.planning,api.gesture,prep,motion,source,battle,pace,Object.keys(modules)]);
+        const hold=d.busy && !api.planning && !pending && !fxMessage && scene.querySelector('.avs-combat') && fight;
         scene.inert=!!hold;
         if(!hold && signature!==last){
             last=signature;
@@ -245,7 +275,7 @@ export function installStage({context,composer,enabled,projection,content,record
             if(m && !m.creation)modules.guild?.questPin(pin,api);
             const meters=by('avs-pools'),markup=pools(m,state,api.content);
             if(meters.innerHTML!==markup)meters.innerHTML=markup;
-            meters.hidden=!markup;
+            meters.hidden=!markup || !!(state.encounter && fight && modules.combat);
             const prev=scene.querySelector(':focus')?.getAttribute('data-avs-skill');
             if(typeof clearScene==='function')clearScene();clearScene=null;
             if(!fight || !modules.combat)scene.replaceChildren();
@@ -285,8 +315,17 @@ export function installStage({context,composer,enabled,projection,content,record
         }
         const transition=by('avs-transit');
         transition.style.top=by('avs-body').offsetTop+'px';
-        const progress=phase(d.generating);
         waits.update(api,progress);
+        if(modules.pocket && !map)map=modules.pocket.pocket();
+        const plan=waits.plan(),stopping=!!state.scene?.passage && !!transition.querySelector('.avv-journey');
+        if(map && mapMode!=='off' && (mapMode!=='trip' || plan || stopping) && !fight && m && !m.creation && !m.dead &&
+            !by('avs-motion').firstElementChild && !transition.querySelector('.avi-counter') && (plan || stopping || !transition.querySelector('.avv-journey'))){
+            const host=!plan && mapMode==='large'?by('avs-pools'):by('avs-field');
+            host.style.setProperty('--ap-top',transition.style.top);
+            map.draw(host,plan?{...api,state:waits.departure()}:api,mapMode,plan,()=>{
+                mapMode='off';remember('minimap',mapMode);map.clear();by('avs-options').focus({preventScroll:true});
+            });
+        }else map?.clear();
         const running=by('avs-motion').querySelector('.ac-working');
         if(running && running.textContent!==(progress || ''))running.textContent=progress || '';
     }
@@ -319,7 +358,7 @@ export function installStage({context,composer,enabled,projection,content,record
             for(const [key,load] of Object.entries(loaders))if(!modules[key])load().then(mod=>{modules[key]=mod;schedule();}).catch(e=>{modules[key]=null;schedule();console.warn('[Avereth] '+key,e);});
             actionBox.prepend(line);observer.observe(by('form_sheld'));read();size();jump();by('avs-exit').focus({preventScroll:true});
         }else{
-            close();stopFx();if(typeof clearScene==='function')clearScene();clearScene=null;
+            turn=null;close();stopFx();map?.clear();pencil={};if(typeof clearScene==='function')clearScene();clearScene=null;
             origin=rev=pending=null;last='';scene.replaceChildren();observer.disconnect();
             for(const id of ['avs-place','avs-pin','avs-note','avs-pools'])by(id).replaceChildren();
             by('avs-note').hidden=true;by('avs-place').removeAttribute('title');setScenery(by('avs-land'),null);stageSfx.dispose();
@@ -386,14 +425,25 @@ export function installStage({context,composer,enabled,projection,content,record
     return {schedule,
     start(chat,index){
         if(!active || origin!==chat)return;
-        stopFx();pending=null;framing=null;
+        stopFx();pending=null;pencil={};framing=null;
+        const row=chat[index];
+        turn=row?.is_user?{chat,index,row,text:row.mes}:null;
         waits.start(chat,index);schedule();
     },
     settle(chat,index){
         if(!active || origin!==chat)return;
-        waits.end(chat,index,record(chat[index]));schedule();
+        const receipt=record(chat[index]);
+        const ok=receipt?.extraction?.status==='applied' && !receipt.extraction.partial;
+        if(!ok){turn=null;pencil={};last='';}
+        else if(liveTurn(chat) && index===turn.index+1){
+            const reply=chat[index],text=reply.mes,swipe=reply.swipe_id;
+            turn.verified=()=>liveTurn(chat)?.row===chat[index-1] && chat.length===index+1 &&
+                chat[index]===reply && reply.mes===text && reply.swipe_id===swipe &&
+                record(reply)?.extraction?.status==='applied' && !projection.current(chat).failures?.length;
+        }else turn=null;
+        waits.end(chat,index,receipt);schedule();
     },
-    reset(){pending=framing=null;prep=false;stopFx();close();last='';schedule();},
+    reset(){turn=pending=framing=null;pencil={};prep=false;stopFx();close();last='';schedule();},
     book(chat,index,narrated=false){
         if(!active || origin!==chat || index<0)return;
         try{

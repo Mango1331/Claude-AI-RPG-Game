@@ -378,7 +378,7 @@ const worldJobs = createWorldJobs({
     failed: async ({chat, id, hash}, error, isCurrent) => {
         const r = await afterHostSaves(isCurrent,()=>applyExtraction(chat,id,content,null,{hash,error:String(error?.message || error),errorKind:'engine',hud:hudMode(settings())}));
         // review of .275: the turn card says "fehlgeschlagen" now, not "läuft" until the next message
-        if (isCurrent()) { scheduleTurnCards?.(); scheduleBackground(false); }
+        if (isCurrent()) { stage?.settle(chat,id); scheduleTurnCards?.(); scheduleBackground(false); }
         return r;
     },
     applied: async ({ id }, result, isCurrent) => {
@@ -1223,6 +1223,7 @@ function runBackground(chatChanged) {
             enabled:()=>settings().enabled && hasCampaign(ctx().chat) && campaignRuntime(ctx().chat)==='v4' && campaignPath(ctx().chat)==='c' && !campaignSupport(ctx().chat),settings,
             blocked:actionBlocked,save:saveAtOrigin,retry:resumeActionCompletion,status:()=>actionView()});
         stage=installStage({context:ctx,
+            planning:()=>!!worldJobs.currentJob() && !requestControl.blocked(providerKey()),
             phase:generating=>{
                 if(worldJobs.currentJob())return 'Weltabgleich läuft';
                 if(!generating)return null;

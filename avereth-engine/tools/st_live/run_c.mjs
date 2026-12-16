@@ -140,7 +140,7 @@ for (const d of ['src', 'content', 'regex']) fs.cpSync(path.join(ENGINE, d), pat
     const rules = JSON.parse(fs.readFileSync(rulesFile, 'utf8'));
     // .164 (package C): the camps and the hall night of pulse164_smoke.mjs get a forced DANGER window of their own
     // .278: the windows of the campaign278 mock campaign (its own messages only)
-    rules.pulse.force = [{ open: true, kind: 'danger', when: 'I climb down into the old burrow' }, ...PULSE164_FORCE, ...PULSE167_FORCE, ...CAMPAIGN278_FORCE, ...CAMPAIGN_BASE_FORCE, ...CAMPAIGN_CURRENT_FORCE, ...TRAVEL271_FORCE];
+    rules.pulse.force = [{ open: true, kind: 'danger', when: 'I climb down into the old burrow' }, ...PULSE164_FORCE, ...PULSE167_FORCE, ...CAMPAIGN278_FORCE, ...CAMPAIGN_BASE_FORCE, ...CAMPAIGN_CURRENT_FORCE, ...TRAVEL271_FORCE, ...(stage?.mockWindows()||[])];
     fs.writeFileSync(rulesFile, JSON.stringify(rules, null, 2));
 }
 const settingsFile = path.join(USER, 'settings.json');

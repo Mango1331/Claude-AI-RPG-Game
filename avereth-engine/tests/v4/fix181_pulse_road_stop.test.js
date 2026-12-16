@@ -73,7 +73,8 @@ test('.181 P2-2 Mage T44: the open danger window on the leg to the Warrens stops
     // untagged span is its narrated time, as at an arrival (Arch-P3/4 wayPath) – once, nothing booked twice (180 in all)
     // Mechanikrunde T5 (ENT-424): ['60 travel', '120 narration'] → PULSE's stop books the share of the way up to it (half of 60),
     // the rest of the told span stays narrated time: still 180 in all, nothing booked twice
-    assert.deepEqual(minutes(events), ['30 travel', '150 narration'], 'the narrated time only once: travel up to the way\'s share, no second booking');
+    assert.equal(s.scene.passage.total,20); // Guild hall access and Alter Steinbruchpfad
+    assert.deepEqual(minutes(events), ['10 travel', '170 narration'], 'the narrated time only once: travel up to the way\'s share, no second booking');
     assert.notEqual(s.scene.at, WARRENS, 'never the destination');
     assert.deepEqual(buildCatalog(s, content).here, { id: DUSK_LAND, path: 'Duskreach › Ashbridge countryside' }, 'the planner of the next turn reads where he stopped (T5)');
     // save/reload: the folded chat is the same state, valid

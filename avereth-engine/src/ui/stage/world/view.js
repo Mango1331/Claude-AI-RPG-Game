@@ -1,7 +1,8 @@
+import { itineraries } from './itinerary.js';
 import { atlasMarks } from '../atlas-marks.js';
 import { layout } from './layout.js';
 import { icon, emblem } from './icons.js';
-import { indexSheets, projectAtlas } from './projection.js';
+import { indexSheets, projectAtlas, bordering } from './projection.js';
 
 // Only requested on first open. Hold immutable geography and at most three
 // recently decoded backgrounds. Failed requests can be retried on reopen.
@@ -57,6 +58,7 @@ export function prepare(api) {
 
 export function show(host, api, index, journal) {
  const model = projectAtlas(api.state, api.content, index)
+ const itinerary=itineraries(api.state,api.content)
  const {db,at,jobs,targets,chain,project,isMap,visited,children:byParent} = model
  const marks=atlasMarks(api,model.entries)
  const favorites=marks.list()
@@ -193,7 +195,7 @@ function zoom(f,x,y){
 function pixel([x,y]){return [(x-view.left)*view.factor,(y-view.top)*view.factor]}
 const roleColors={city:'#8c3c2a',village:'#725535',D:'#5d2d50',H:'#782f22',F:'#285341',guest:'#345d64',site:'#335664',R:'#66435a'}
 function roles(){
- const now=project(at,page),qmap={}
+ const now=project(model.pin||at,page),qmap={}
  if(flags.goals)for(const job of quests()){
    const id=project(jobs[job].target,page)
    if(id)(qmap[id]??=[]).push(job)
@@ -268,7 +270,7 @@ function pins(){
    const capital=obj.art==='Herrschaftssitz',isLand=o.t==='realm'
    const detail=['wild','village','ward','city','scene'].includes(o.t)
    const bare=isLand&&obj.t==='scene'
-   const name=obj.n
+   const name=me && model.pin!==at && id===model.pin?'Vor '+obj.n:obj.n
    const showName=page!=='world'&&(urgent||flags.names&&(main||capital||detail||z>=1.55||obj.t==='city'))
    const txt=showName?word(name,x,y,r,bare,detail,detail||urgent):''
    if(!txt&&!r)continue
@@ -320,15 +322,35 @@ function panel(){
    sub=[o.sub,...o.water,...o.roads].join(' · ')
  }
  el('title').innerHTML=`<small>${world?'Der Kontinent':esc(label(page))}</small><h1>${esc(o.n)}</h1><p>${esc(sub)}</p>`
+ if(tab==='places')el('title').insertAdjacentHTML('beforeend',travel(page))
+ const neighbors=bordering(model,page)
+ if(neighbors.length)el('title').insertAdjacentHTML('beforeend',`<details id="nearby"><summary>Angrenzende Gebiete · ${neighbors.length}</summary>${neighbors.map(k=>button(k,db[k].n)).join('')}</details>`)
  let q=flags.goals&&tracking&&jobs[tracking]
  el('follow').innerHTML=q?`<button data-track="${tracking}">${icon(q.symbol)}<span><small>Verfolgt · ${q.type}</small>${esc(q.n)}<em>${esc(db[q.target].n)}</em></span>${icon('next')}</button>`:`<button id="homeHint">${icon('here')}<span><small>Alaric</small>${esc(model.location||'Standort unbekannt')}</span></button>`
  if(tab==='quests')jobList()
  else list()
 }
+function waylist(place){
+ const route=itinerary(place)
+ if(!route)return ''
+ const {rows,comparison,heading,paid}=route
+ const lines=items=>items.map(r=>`<div><span>${esc(r.title)}</span><b>${r.minutes} Min.</b></div>`).join('')
+ const summary=paid?paid+' Min. zurückgelegt':rows.length===1?rows[0].title:rows.length+' Abschnitte'
+ const other=comparison?`<p>Vergleich · defensivere Route · ${comparison.minutes} Min.</p>${lines(comparison.rows)}`:''
+ return `<details class="waylist"><summary>${heading} · ${esc(summary)}</summary>${lines(rows)}${other}</details>`
+}
+function travel(id,place=model.reverse.get(id)){
+ const entry=model.entries.get(place)
+ if(!entry || entry.here || model.links.get(place)!==id)return ''
+ const option=entry.travel.find(o=>!o.disabled)||entry.travel[0]
+ if(!option)return ''
+ const lock=model.blocked || option.disabled || (api.blocked?'Zug läuft':'')
+ return `${option.minutes!=null?waylist(place):''}<div class="pair"><button data-travel="${esc(option.key)}" ${lock?'disabled':''}>${icon('route')}Reise planen · ${esc(entry.name)}${option.minutes!=null?` · ${option.minutes} Min.`:'' }</button></div>${lock?'<small>'+esc(lock)+'</small>':''}`
+}
 function jobList(){
  const rows=quests().map(id=>{
    const job=jobs[id],active=id===tracking
-   return `<article class="target ${active?'focus':''}"><small>${job.type}${active?' · verfolgt':''}</small><h3>${esc(job.n)}</h3><em>${esc(db[job.target].n)}</em><p>${esc(job.text)}</p><div class="pair"><button data-toggle="${id}">${active?'Nicht verfolgen':'Verfolgen'}</button><button data-track="${id}">${job.route?'Strecke zeigen':'Ziel zeigen'}</button></div></article>`
+   return `<article class="target ${active?'focus':''}"><small>${job.type}${active?' · verfolgt':''}</small><h3>${esc(job.n)}</h3><em>${esc(db[job.target].n)}</em><p>${esc(job.text)}</p><div class="pair"><button data-toggle="${id}">${active?'Nicht verfolgen':'Verfolgen'}</button><button data-track="${id}">${job.route?'Strecke zeigen':'Ziel zeigen'}</button></div>${travel(job.target,job.place)}</article>`
  })
  el('book').innerHTML=rows.length?(flags.goals?'':'<p class="empty">Auftragszeichen sind ausgeblendet.</p>')+rows.join(''):'<p class="empty">Keine bekannten Ziele aktiver Aufträge.</p>'
 }
@@ -338,7 +360,7 @@ function list(){
  const ids=targets(page).filter(id=>visible(id,now,qmap))
  if(selected&&ids.includes(selected)){
    const a=db[selected]
-   text+=`<div class="detail"><small>${esc(label(selected))}${selected===now?' · Hier bist du':''}</small><h3>${esc(a.n)}</h3><p>${esc(a.sub||'Bekanntes Ziel auf der Karte.')}</p>${(qmap[selected]||[]).map(q=>'<em>'+esc(jobs[q].n)+'</em>').join('')}<div class="pair"><button id="dismiss">Schließen</button></div></div>`
+   text+=`<div class="detail"><small>${esc(label(selected))}${selected===now?' · Hier bist du':''}</small><h3>${esc(a.n)}</h3><p>${esc(a.sub||'Bekanntes Ziel auf der Karte.')}</p>${(qmap[selected]||[]).map(q=>'<em>'+esc(jobs[q].n)+'</em>').join('')}${travel(selected)}<div class="pair"><button id="dismiss">Schließen</button></div></div>`
  }
  if(favorites.length){
    text+='<small>Favoriten · Ortsbuch</small>'+favorites.map((p,i)=>
@@ -447,6 +469,7 @@ root.addEventListener('click',e=>{
  if(!e.target.closest('#display'))menu(false)
  const b=e.target.closest('button')
  if(!b||board.contains(b))return
+ if(b.dataset.travel&&!b.disabled)return api.go(b.dataset.travel)
  if(b.dataset.favorite!==undefined)journal(favorites[+b.dataset.favorite].id)
  if(b.dataset.id)change(b.dataset.id)
  if(b.dataset.track)track(b.dataset.track,true)

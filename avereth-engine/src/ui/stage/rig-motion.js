@@ -1,3 +1,4 @@
+import { everyday } from './rig-life.js';
 import { rest, limb } from './rig-form.js';
 import { steps, collapse, gestures } from './rig-step.js';
 import { fist, spell } from './rig-cues.js';
@@ -15,7 +16,7 @@ const basic=weapon=>({
     knife:'cut',sword:'slash',spear:'thrust',axe:'heavy',club:'heavy',bow:'bow',staff:'spark',focus:'spark'
 })[weapon]||'fist';
 
-function breathing(p,type){
+function breathing(p,type,ready){
     const lurch=clawed(type)?2.4:type==='warden'?1.4:1;
     const breath=(at,lift,sway,look,wind)=>{
         const body=p.body+sway;
@@ -24,6 +25,13 @@ function breathing(p,type){
             farArm:p.farArm-2*lift,farElbow:p.farElbow+lift,farHand:p.farHand+lift,
             cape:p.cape+wind,scarf:p.scarf+2*wind,plume:p.plume+wind-look,hair:p.hair+wind,
             crystal:wind*2,jaw:lurch*lift};
+        if(ready){
+            // Lower the centre before shifting weight, keep both heels planted.
+            const weight=Math.sin(Math.PI*at)**2;
+            f.y+=4*weight;f.x+=3*weight;f.head-=4*weight;
+            f.arm+=9*weight;f.elbow-=17*weight;f.hand+=8*weight;
+            f.farArm-=13*weight;f.farElbow+=6*weight;
+        }
         limb(f,'root','hip','knee','foot',-10,0,48,187,0,42,-1);
         limb(f,'root','farHip','farKnee','farFoot',9,0,110,187,0,42,-1);
         return f;
@@ -34,7 +42,7 @@ function breathing(p,type){
 function twoLegs(type,action,weapon,recipe) {
     const start=rest(type,weapon);
     if(action==='rest')return [start];
-    if(action==='idle')return breathing(start,type);
+    if(action==='idle')return breathing(start,type,recipe.ready);
     if(action==='death')return [start,...collapse(weapon)];
     if(walking(action))return steps(type,action,weapon,start,recipe.loop,recipe.variant);
     const ordinary=action==='attack'||action==='strike';
@@ -45,7 +53,7 @@ function twoLegs(type,action,weapon,recipe) {
     const family=gestureVariants[bone?'strike':action];
     const variant=family && !Object.hasOwn(family,recipe.variant) ? Object.keys(family)[0] : recipe.variant;
     const moves=bone ? boneSwipe(variant) : action==='dodge'||action==='sidestep' ? evade(variant,weapon) :
-        (action==='hit' && boneRecoil(variant,weapon)) || spell(action)||warrior(action,variant)||
+        everyday(action) || (action==='hit' && boneRecoil(variant,weapon)) || spell(action)||warrior(action,variant)||
         rogue(action,variant)||(action==='fist' && fist())||gestures(action,weapon);
     if(!moves)return breathing(start,type);
     // A larger body transfers more weight into the same local stroke.

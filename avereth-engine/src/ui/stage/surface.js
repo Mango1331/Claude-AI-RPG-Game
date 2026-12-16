@@ -37,6 +37,7 @@ export function tableau(host,api,m){
         .sort((a,b)=>Number(b.hostile)-Number(a.hostile));
     function standing(a){
         const f=portrait(s,api.chat,a,api.content);
+        if(a.kind==='pc' && api.gesture)f.stowed=true;
         const {html,jointed}=battleArt(f,api);
         const face=jointed && a.kind!=='pc'?' data-flip':'';
         return `<span data-continuity="${esc(a.id)}"${face}>${html}</span>`;
@@ -52,6 +53,8 @@ export function tableau(host,api,m){
         ${people.length?`<button data-avs-open="people">Anwesend · ${people.length}</button>`:''}
         <button data-avs-open="party">Gruppe</button><button data-avs-open="growth">Entwicklung</button>
         <button data-avs-rest>Rasten</button>`}</div>`;
+    // Narrow columns should compress the drawing against the floor, not float it halfway up.
+    for(const svg of host.querySelectorAll('.avs-troupe .avs-rig'))svg.setAttribute('preserveAspectRatio','xMidYMax meet');
     if(m.dead){
         host.querySelector('[data-avs-history]').onclick=api.returnToChat;
         host.querySelectorAll('[data-actor]').forEach((el,i)=>{

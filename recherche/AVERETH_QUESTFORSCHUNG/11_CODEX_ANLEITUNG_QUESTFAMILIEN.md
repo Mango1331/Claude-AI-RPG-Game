@@ -1,10 +1,10 @@
 # 11 · Codex-Anleitung: neue Questfamilien auf der Questarchitektur
 
-**Claude, 16.12.2026.** Grundlage ist der Branch `experiment/quest-architecture` mit dem Engine-Ordner `avereth-engine/`. Fachplan: [09](09_FACHPLAN_QUESTARCHITEKTUR.md). Umsetzung und Messung: [10](10_UMSETZUNG_QUESTARCHITEKTUR.md). Die Familien stammen aus der [Questforschung II](../AVERETH_KREATIVE_QUESTWELT/II_ABENTEURERLEBEN/FAMILIEN.md), in der Auswahl des Nutzers vom 16.12.2026.
+**Claude und Codex · 16.12.2026.** Ab [Integration .296](12_GEGENREVIEW_INTEGRATION.md) gilt der reguläre Produktbranch `experiment/211-openrouter-helper-single-runner` mit dem Engine-Ordner `avereth-engine/`. Vor Folgearbeiten dessen aktuellen HEAD prüfen. Fachplan: [09](09_FACHPLAN_QUESTARCHITEKTUR.md). Umsetzung und Messung: [10](10_UMSETZUNG_QUESTARCHITEKTUR.md). Die Familien stammen aus der [Questforschung II](../AVERETH_KREATIVE_QUESTWELT/II_ABENTEURERLEBEN/FAMILIEN.md), in der Auswahl des Nutzers vom 16.12.2026.
 
 > Klare, nachvollziehbare Auftragsziele. Echte spielerische Abwechslung gegenüber Cull-Quests. Eine einfache Erweiterung ohne unnötige Spezialmechaniken.
 
-Diese Anleitung richtet sich an Codex. Sie beschreibt, wie neue Familien und Bausteine in den Kern kommen. Für die zwölf ausgewählten Familien sagt sie, was schon trägt, was als Baustein fehlt und was der Welt fehlt. Die Familien selbst sind hier noch nicht implementiert. Die übrigen 13 Familien der Forschung II sind zurückgestellt und hier nicht geprüft.
+Diese Anleitung richtet sich an Codex. Sie beschreibt, wie neue Familien und Bausteine in den Kern kommen. Für die zwölf ausgewählten Familien sagt sie, was schon trägt, was als Baustein fehlt und was der Welt fehlt. Jagd und Dungeonräumung sind die beiden spielbaren Ausgangsfamilien. Für die zehn weiteren Familien ist ein eigener Auftrag vorgesehen. Davon besitzt Bergung bereits eine pausierte Referenzimplementierung. Die übrigen 13 Familien der Forschung II sind zurückgestellt und hier nicht geprüft.
 
 ## 1 · Die vier Ebenen
 
@@ -17,7 +17,9 @@ Diese Anleitung richtet sich an Codex. Sie beschreibt, wie neue Familien und Bau
 
 Fehlt einem Baustein eine Tatsache, kommt sie in die Welt, nicht in den Baustein. Dort bleibt sie auch für andere Familien und das freie Spiel nutzbar.
 
-Der Kern kennt keinen Baustein beim Namen. Er ruft nur die Registrierung auf, also `blockOf(id).book / keys / why / check / evaluate / latch / handover / line / result / desk / progress`. Zwei Stellen nennen Bausteine bewusst: die Brettregeln (Startkampf = `DEFEAT`, Räumung = `CLEAR`) und `fullTiers` (Bergung D4).
+Für eine neue Familie bleiben Annahme, READY, Abgabe und Lohn gemeinsam. Die Sonderregel für den ersten leichten Kampf kennt die Jagd. Die vorhandenen Zielbauer und die Leseregel für frühere Bergungen kennen ihre jeweiligen Daten. Neue Ziele speichern ihre Bedingungen direkt am Ziel und nutzen die Registrierung.
+
+**Brett ab .296.** Die einfache erste F-Jagd bleibt bei verfügbarem Ziel erhalten. Ein freier Dungeonplatz wird unter den zulässigen Angeboten nach Gewicht vergeben. Räumung und Einzelziel teilen den Schlüssel der Ebene. Bei sonst gleicher Auswahl wiegt `clear` zwei und `head` eins. Ein weiterer Kampf außerhalb des Dungeonplatzes bleibt nach Fachplan 09 vorgesehen, wenn eine austauschbare Karte und ein freier Kandidat vorhanden sind. Die übrigen Plätze folgen der gewichteten Ziehung. `recover` und `composite` bleiben bis zur gesonderten Freigabe auf null.
 
 ## 2 · Eine Familie hinzufügen
 
@@ -53,14 +55,15 @@ Ein Baustein ist ein Aufruf von `defineBlock({...})`, entweder in `blocks.js` od
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
 | `id` | ja | Großbuchstaben, der Name im Vertrag (`o.block`) und in der Zielzeile |
-| `book(b, part)` | ja | bucht einen Teil des Angebots. `b.add({...})` legt ein Ziel an und gibt seine ID zurück. `b.anchor(b.key('site'), {kind, place, spec?}, terms)` bindet einen Anker. Außerdem stehen `b.pl.area/site/get`, `b.s`, `b.content`, `b.id`, `b.emit`, `b.extra` und `b.placeOf` bereit. Mit `{error}` lehnt der Baustein das Angebot ab. |
+| `book(b, part)` | ja | bucht genau ein eigenes Ziel je Teil. Ein zurückgegebenes `{error}` verwirft auch die vorbereiteten Orte und Anker. `b.add({...})` legt ein Ziel an und gibt seine ID zurück. `b.anchor(b.key('site'), {kind, place, spec?}, terms)` bindet einen Anker. Außerdem stehen `b.pl.area/site/get`, `b.s`, `b.content`, `b.id`, `b.emit`, `b.extra` und `b.placeOf` bereit. Mit `{error}` lehnt der Baustein das Angebot ab. |
 | `keys(s, q, o)` | ja | Die Weltidentitäten des Ziels. Je Identität gibt es einen Aushang und einen Vertrag von ihm (`boundKeys`, `activeConflict`). |
-| `evaluate(s, content, q, o)` | ja | `{met, impossible, why, evidence, perf}`, nur aus dem gefalteten Zustand. `perf` ist der Leistungsschlüssel: Zwei Verträge zahlen nie dieselbe Leistung. |
+| `evaluate(s, content, q, o)` | ja | `{met, impossible, why, evidence, perf}`, nur aus dem gefalteten Zustand. `perf` kennzeichnet die Leistung für den XP-Abgleich. Getrennte Auftraggeber können für dieselbe Leistung Gold zahlen. |
 | `line(o, q)` | ja | die Zielzeile auf Aushang, Annahme, Katalog und Zettel: VERB in Großbuchstaben, dann das Ziel |
 | `result(o)` | ja | der gewünschte Endzustand in wenigen Worten (`desired_end_state`) |
-| `combat`, `single` | nein | `combat`: Das Ziel ist ein Kampf; das zählt für die Brettregeln 1 und 4. `single`: höchstens einmal je Vertrag, nur für Bausteine mit Vertragsfeld. |
+| `combat`, `dungeon`, `single` | nein | Ein Kampf zählt für die Brettauswahl. Ein `dungeon`-Angebot konkurriert um den Dungeonplatz. `single` erlaubt höchstens ein solches Ziel pro Vertrag. |
 | `field`, `anchor` | nein | Das Vertragsfeld, das der Baustein liest (nur die Altbausteine `hunt`, `clear`, `target`), oder die Ankerart (`site`, `object`). Die Vertragsprüfung liest beides. |
 | `why(w, part)` | nein | warum ein Angebot jetzt nicht aushängen darf, zum Beispiel weil die Ebene geräumt oder die Sache fort ist |
+| `acceptWhy(s, content, q, o)` | nein | Begründung, falls die Gilde einen inzwischen ungültigen Aushang bei der Annahme zurückziehen muss. Sonst `null`. |
 | `check(q, o)` | nein | was ein gebuchtes Ziel nie sein darf (`termsProblems`, validate.js) |
 | `latch(x)` | nein | Für einen Baustein, der an einem Ereignis einrastet. `x = {s, q, o, e, i, place, up(), company()}`; zurück kommt `{at, by, perf}` oder `null`. `company()` sind die Gefährten, die bei diesem Ereignis mit ihm gingen. |
 | `handover(st)` | nein | die Gegenstände, die die Gilde bei der Abgabe nimmt |
@@ -77,37 +80,39 @@ Ein Baustein ist ein Aufruf von `defineBlock({...})`, entweder in `blocks.js` od
 
 ## 4 · Zeitfenster je Ziel (im Kern gebaut)
 
-Ein Teil kann ein Fenster tragen: `window: { end: <Minuten nach der Annahme>, judge: 'by' | 'at' }`. Das Fenster gehört zu den Bedingungen und wird bei der Veröffentlichung festgelegt. Die absolute Endzeit ergibt sich aus der Annahme (`q.history`). So bleibt ein Aushang mehrere Tage gültig.
+Ein Teil erhält bei Bedarf `window: {end: 60, judge: 'by'}`. Die positive ganze Minutenzahl läuft ab der Annahme gemäß `q.history`. Die Dauer steht beim Aushang fest.
 
-| `judge` | Bedeutung | erfüllt | unmöglich | für |
-|---|---|---|---|---|
-| `by` | bis spätestens | sobald der Baustein vor dem Ende erfüllt ist; es rastet ein und bleibt erfüllt. Die Antwort, in der das Ende überschritten wird, zählt noch. | nach dem Ende unerfüllt | Retten, Geleit, Unterbrechen, Rückerobern mit Frist |
-| `at` | bis zum Ende halten | erst nach dem Ende, wenn der Baustein dann hält | nach dem Ende nicht gehalten, oder sobald der Baustein selbst unmöglich ist | Halten und bewachen, Vertreiben |
+| Modus | Wann das Ziel zählt | Prüffall |
+|---|---|---|
+| `by` | Der erste belegte Erfolg bis einschließlich der Endminute zählt dauerhaft. Ereignisziele mit `latch` verwenden ausschließlich diesen Modus, wenn sie eine Frist haben. | Ankunft nach 60 Minuten zählt. Nach 61 Minuten ist sie zu spät, auch innerhalb derselben Antwort. |
+| `at` | Maßgeblich ist der Zustand am Stichtag. Vorher darf eine erfüllbare Bedingung fehlen. | Der Ort muss am Ende frei sein. Eine spätere Änderung lässt das Ergebnis bestehen. |
+| `hold` | Die Bedingung muss ab Annahme ohne Unterbrechung bis zum Ende gelten. | Ein Schutzbruch bleibt wirksam, auch wenn derselbe Zug den Zustand wiederherstellt. |
 
-Den Code bilden `evaluate`, `windowEvents` und `windowEnd` in `objectives.js`. `world.js` ruft `windowEvents` vor `impossibleEvents` auf. Ohne Teilstufe scheitert ein zu später Vertrag ohne Strafe, wie jede Unmöglichkeit. Die Zielzeile zeigt auf dem Aushang „within 2 hours of taking it“ bzw. „to hold for …“ und nach der Annahme „by Day 3, 14:20“ bzw. „held until …“.
+Ein vom Baustein festgestelltes endgültiges Scheitern (`impossible`) bleibt bestehen. Eine vorübergehend unerfüllte Bedingung meldet nur `met: false`. Bei `handover` muss der Spieler die Ware bei der Abgabe weiterhin haben. Ein Stichtag allein ersetzt die Übergabe nicht.
 
-Der Kern urteilt am Ende jeder Antwort. Bei einer langen Reise in einer Antwort ist die Frist also bis zu einen Zug großzügig. Das ist dokumentiert und gewollt; es gibt keine Uhr je Ereignis.
+`watchWindows` in `objectives.js` beobachtet die bestehenden Ereignisse aus Befehlen, Kampf und Welt. Beim Überspringen eines Stichtags wird der Zustand an der Zeitgrenze ausgewertet. Für Ankünfte berücksichtigt `latchEvents` die Wegzeit, die der Ortsbuchung folgt. Der Abschlusslauf beurteilt offene Ereignisziele vor `impossibleEvents`. Die Engine speichert Erfolg und Scheitern als Ereignisse. Lange Wartezeiten brauchen keine Einzelminuten oder zusätzlichen Modellaufrufe.
 
 ## 5 · Kombinationen und Teilstufen
 
-- Mit `w.combine(a, b, …, {partial: {name, needs: [Teilindizes]}, frame})` wird ein Vertrag aus mehreren Zielen. Das volle Ziel umfasst alle Ziele. Die Teilstufe zahlt die Hälfte und nennt eine feste Liste von Zielen.
-- Gleiche Teile wie dieselbe REACH legt der Kern nur einmal an. Ein Baustein kann mehrfach vorkommen. Anker bekommen dann eigene Schlüssel (`site`, `site2`, `thing`, `thing2`), und jede gesuchte Sache bekommt den Suchbereich ihres eigenen Orts. Getestet ist das mit drei Teilen an einem Ort.
-- Fenster gelten je Teil. So kann man „bis 30 Minuten dort sein“ (REACH `by`) mit „bis zum Ende halten“ (KEEP `at`) verbinden.
-- **Faustregeln.** Höchstens drei Ziele je Vertrag. Jedes Teilziel muss für sich klar sein. Eine Teilstufe gibt es nur, wenn der Auftraggeber sie tatsächlich bezahlen würde. Eine Kombination soll das Spiel verändern; sie ist nicht dazu da, den Lohn zu erhöhen.
+- `w.combine(a, b, …, {partial: {name, needs: [Teilindizes]}, frame})` verbindet Ziele. Die Indizes beziehen sich auf die zusammengeführten Teile, beginnend bei null. Die Teilstufe zahlt die Hälfte, abgerundet. Sie muss weniger verlangen als das volle Ziel.
+- `w.recover(ort, sache)` kennzeichnet den Suchort mit `searchOnly: true`. `w.reach(ort)` fordert eine Reise. Auch bei gleichem Ort gewinnt die ausdrücklich vereinbarte Reise in beiden Reihenfolgen. Ein Fund anderswo erfüllt nur die Bergung. Bei getrennten Orten darf die Reise niemals den Suchbereich der Sache verändern.
+- Mehrere unabhängige Ziele desselben Typs erhalten eigene Daten und Ankerschlüssel. Bei `DEFEAT`, `CLEAR` und `TARGET` gilt je Typ höchstens ein Ziel. Erst bei konkretem Bedarf die Zuordnung von Population, Ebene und Gutschrift auf einzelne Ziel-IDs erweitern. Ein Entfernen von `single` allein genügt nicht.
+- Für „innerhalb von 30 Minuten dort sein und die Anlage bis zum Abend unversehrt halten“ kann die Reise `by` und ein ab Annahme durchgehend geschützter Zustand `hold` verwenden. Soll der Schutz erst bei Ankunft beginnen, braucht das eine gesonderte Startregel.
+- Als Faustregel genügen bis zu drei klar unterscheidbare Ziele. Eine Teilstufe braucht einen plausiblen Grund für den Auftraggeber, dafür zu zahlen.
 
 ## 6 · Die zwölf Familien
 
 | Familie | Was am Ende zählt (Forschung II) | Bausteine | Fenster | Was anders ist als Cull | Welt |
 |---|---|---|---|---|---|
 | [Jagd / Cull](../AVERETH_KREATIVE_QUESTWELT/II_ABENTEURERLEBEN/01_JAGD.md#abschnitt-1) | das Wesen oder die vereinbarte Zahl bezwungen | `DEFEAT` (Zahl), `TARGET` (Einzelwesen) | – | – (Bezug) | vorhanden; ein benanntes Einzeltier in der Wildnis braucht W1 |
-| [Dungeonräumung](../AVERETH_KREATIVE_QUESTWELT/II_ABENTEURERLEBEN/07_DUNGEONS.md#abschnitt-22) | die Ebene aus eigener Kraft geräumt | `CLEAR`, mit `TARGET` (Kopf der Ebene) | – | Ausdauer, Rückzug, ganze Ebene | vorhanden; Kopf nie gezogen (E1) |
+| [Dungeonräumung](../AVERETH_KREATIVE_QUESTWELT/II_ABENTEURERLEBEN/07_DUNGEONS.md#abschnitt-22) | die Ebene aus eigener Kraft geräumt | `CLEAR` (ganze Ebene) oder `TARGET` (nur der Kopf) | – | Ausdauer, Rückzug, ganze Ebene | vorhanden, gewichtete Auswahl seit .296 (E1) |
 | [Rückerobern](../AVERETH_KREATIVE_QUESTWELT/II_ABENTEURERLEBEN/02_KAMPFAUFTRAEGE.md#abschnitt-6) | die Verdrängten können den Platz wieder übernehmen | **`FREE`** (+ `KEEP` für „arbeitsfähig“) | optional `by` | Ein Ort statt einer Zahl. Kapitulation und Flucht reichen. Die Anlage darf nicht zerstört werden. | **W3** |
-| [Halten und bewachen](../AVERETH_KREATIVE_QUESTWELT/II_ABENTEURERLEBEN/02_KAMPFAUFTRAEGE.md#abschnitt-8) | das Schutzgut hat die gefährliche Zeit überstanden | `REACH` (`by`, zur Stelle sein) + **`KEEP`** (`at`) | `at` | Zeit und Stellung statt Suche. Ein ereignisloser Dienst ist voller Erfolg. | W1 (Personen), **W5** |
+| [Halten und bewachen](../AVERETH_KREATIVE_QUESTWELT/II_ABENTEURERLEBEN/02_KAMPFAUFTRAEGE.md#abschnitt-8) | das Schutzgut hat die gefährliche Zeit überstanden | `REACH` (`by`, zur Stelle sein) + **`KEEP`** (`hold`) | `hold` | Zeit und Stellung statt Suche. Ein ereignisloser Dienst ist voller Erfolg. | W1 (Personen), **W5** |
 | [Retten und evakuieren](../AVERETH_KREATIVE_QUESTWELT/II_ABENTEURERLEBEN/03_RETTUNG.md#abschnitt-10) | die Gefährdeten sind in Sicherheit | **`BRING`** je Person | meist `by` | Zeitdruck, Menschen bewegen, der Rückweg | **W1**; Gefolge vorhanden |
 | [Geleit](../AVERETH_KREATIVE_QUESTWELT/II_ABENTEURERLEBEN/03_RETTUNG.md#abschnitt-11) | die Reisenden sind unter Schutz am Ziel | **`BRING`** (mit ihm angekommen) | optional `by` | Reisen mit verwundbarer Begleitung. Sie dürfen umkehren. | **W1**; Gefolge vorhanden |
 | [Lebendfang](../AVERETH_KREATIVE_QUESTWELT/II_ABENTEURERLEBEN/01_JAGD.md#abschnitt-3) | ein lebendes Tier ist in der vereinbarten Obhut | **`BRING`** (Tier) | – | Nicht töten, bändigen, transportieren | **W1, W2** |
-| [Vertreiben und umlenken](../AVERETH_KREATIVE_QUESTWELT/II_ABENTEURERLEBEN/01_JAGD.md#abschnitt-2) | die Tiere haben den Ort lebend für die nötige Zeit verlassen | **`DRIVE`** | `at` | Nicht töten, einen Zeitraum durchhalten | **W3**, W5 |
-| [Bergung](../AVERETH_KREATIVE_QUESTWELT/II_ABENTEURERLEBEN/04_FRACHT.md#abschnitt-14) | genau die verlorene Sache ist wieder da | `RECOVER` (+ `REACH` des Verlustorts) | – | Suche, genau dieses Stück, mehrere Teile | vorhanden; Familie pausiert (Gewicht 0) |
+| [Vertreiben und umlenken](../AVERETH_KREATIVE_QUESTWELT/II_ABENTEURERLEBEN/01_JAGD.md#abschnitt-2) | die Tiere sind am Stichtag lebend fort | **`DRIVE`** | `at` | Die Tiere müssen am Stichtag noch fern sein | **W3**, W5 |
+| [Bergung](../AVERETH_KREATIVE_QUESTWELT/II_ABENTEURERLEBEN/04_FRACHT.md#abschnitt-14) | genau die verlorene Sache ist wieder da | `RECOVER` mit optionalem Suchort, verpflichtendes `REACH` nur bei eigenem Reiseauftrag | – | Suche, genau dieses Stück, mehrere Teile | vorhanden; Familie pausiert (Gewicht 0) |
 | [Beschaffung](../AVERETH_KREATIVE_QUESTWELT/II_ABENTEURERLEBEN/04_FRACHT.md#abschnitt-13) | geeignete Ware aus zulässiger Quelle | **`SUPPLY`** | – | Kaufen, tauschen oder sammeln, die Wahl der Quelle | vorhanden |
 | [Einen Weg eröffnen](../AVERETH_KREATIVE_QUESTWELT/II_ABENTEURERLEBEN/05_ERKUNDUNG.md#abschnitt-17) | die vorgesehenen Nutzer können passieren | **`DISABLE`** (Hindernis) | – | Arbeit am Hindernis statt Kampf | **W4** |
 | [Unterbrechen und abfangen](../AVERETH_KREATIVE_QUESTWELT/II_ABENTEURERLEBEN/02_KAMPFAUFTRAEGE.md#abschnitt-7) | das Vorhaben ist rechtzeitig vereitelt | `FREE`, `DISABLE`, `BRING` oder `TARGET`, jeweils mit `by` | `by` | Frist und freie Wahl des Mittels | wie der gewählte Baustein |
@@ -141,7 +146,7 @@ Das Urteil ist dasselbe; die beiden Namen machen die Zielzeile eindeutig („FRE
 ### `KEEP` – ein Schutzgut ist unversehrt
 
 - **Urteil.** Das Schutzgut lebt, ist nicht zerstört und nicht endgültig fort. Bei einem Ding heißt das: nicht `goneForGood` (anchors.js:59). Bei einer Anlage: `s.features[id].status !== 'destroyed'`. Bei einer Person: am Leben.
-- **Fenster.** Mit `at` hält das Ziel bis zum Fensterende. Ohne Fenster ist es eine Bedingung bei der Abgabe, etwa „die Presse arbeitsfähig“ in II-K04. Wird das Schutzgut zerstört, ist das Ziel sofort unmöglich.
+- **Fenster.** Mit `hold` muss der Schutz ab Annahme bis zum Ende bestehen. Für eine reine Stichtagsprüfung genügt `at`. Ohne Fenster ist es eine Bedingung bei der Abgabe, etwa „die Presse arbeitsfähig“ in II-K04. Wird das Schutzgut zerstört, ist das Ziel sofort unmöglich.
 - **Anwesenheit.** Er muss zur Stelle sein. Dafür nimmt man REACH mit `by` am Anfang; `KEEP` braucht keine eigene Anwesenheitslogik.
 - **`keys`:** `kept:<Ankerid>`.
 - **Welt.** Anlagen gibt es bereits als `s.features`. Für Personen fehlt W1. Die Bedrohung im Fenster fehlt (W5). Ohne sie bleibt Halten ein Wartedienst. Die Forschung erlaubt den ereignislosen Dienst ausdrücklich; er soll aber nicht die Regel sein.
@@ -201,12 +206,12 @@ Lohn und Level ergeben sich auch hier aus der Kombination (`combine`: höchstes 
 
 ## 10 · Pakete für Codex
 
-Die Pakete sind nach Kosten der Weltfähigkeit geordnet. Jedes ist für sich spielbar und getestet.
+Dies sind Vorschläge für den getrennten Folgeauftrag. Jedes Paket soll für sich spielbar und getestet sein. W1–W5 sowie die zehn neuen Familien sind in .296 noch offen.
 
 | Paket | Inhalt | Familien | Abnahme |
 |---|---|---|---|
 | P1 | `SUPPLY` + Familie | Beschaffung | Baustein-Test (passend, unpassend, Herkunft, Übergabe, zwei Verträge zahlen dieselbe Ware nicht doppelt) |
-| P2 | Bergung einschalten: Gewicht > 0, mehrteilige Bergung, Bergung im Dungeon (II-T16) | Bergung | vorhandene RECOVER-Tests + Familientest |
+| P2 | Bergung nach gesonderter Freigabe aktivieren, mehrteilige Bergung und Bergung im Dungeon (II-T16) | Bergung | vorhandene RECOVER-Tests + Familientest |
 | P3 | W1 für Personen + `BRING` | Geleit, Retten | Ankunft mit/ohne ihn, tot, umgekehrt, Fenster `by`, Teilstufe |
 | P4 | W3 + `FREE`/`DRIVE` | Rückerobern, Vertreiben, Unterbrechen (Ort) | jedes Ende / nur Flucht, Tötung bei DRIVE, Fenster `at`, zwei Orte |
 | P5 | W4 + `DISABLE` | Weg eröffnen, Unterbrechen (Vorrichtung) | disabled/destroyed zählt, passed nicht, Frist |
@@ -215,7 +220,7 @@ Die Pakete sind nach Kosten der Weltfähigkeit geordnet. Jedes ist für sich spi
 
 **Für jedes Paket gilt:**
 - `npm run test:core` bleibt grün.
-- `node tools/quests/board.mjs --seeds 300` zeigt die Brettregeln unverändert, und die Brettzeit bleibt im Millisekundenbereich (heute 0,73 ms Median).
+- `node tools/quests/board.mjs --seeds 300` prüft Verteilung und Identitäten. Laufzeiten auf derselben Maschine gegen [12](12_GEGENREVIEW_INTEGRATION.md) vergleichen.
 - Kein neuer Modellaufruf.
 - Die Familie erscheint mit ihrem Gewicht auf dem Brett und bleibt ohne passende Weltziele still.
 
@@ -230,10 +235,11 @@ Die Pakete sind nach Kosten der Weltfähigkeit geordnet. Jedes ist für sich spi
 
 ## 12 · Offene Entscheidungen für den Nutzer
 
+E1 ist seit .296 gemäß Option a umgesetzt. Räumung und Kopf der Ebene konkurrieren um denselben Platz.
+
 | | Frage | Optionen | Empfehlung |
 |---|---|---|---|
-| E1 | Der Kopf einer Ebene (`head`) wird nie gezogen, weil er den Schlüssel der Räumung teilt und Regel 2 immer die Räumung wählt. | a) Regel 2 wählt zwischen Räumung und Kopf · b) der Kopf bekommt eine eigene Identität | a): eine Ebene, ein Aushang |
 | E2 | Vertreiben: Was gilt, wenn er ein Tier tötet? | a) sofort unmöglich · b) Teilstufe | a): „Die Tiere sollen leben“ ist das Ziel |
 | E3 | Halten ohne Bedrohung (vor W5) | a) Familie erst mit W5 · b) mit seltenem ereignislosem Dienst | a) |
 | E4 | Retten großer Gruppen | a) ein Ziel je Person (bis 4) · b) Gruppenanker mit Zahl | a) zuerst |
-| E5 | Startgewichte der neuen Familien | Vorschlag: hunt 3, clear 2, recover 1, supply 1, je neue Familie 1 | nach den ersten Brettmessungen anpassen |
+| E5 | Startgewichte der neuen Familien | Vorschlag: hunt 3, clear 2, head 1, recover 1, supply 1, je neue Familie 1 | nach den ersten Brettmessungen anpassen |

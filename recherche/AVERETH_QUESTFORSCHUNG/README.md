@@ -1,5 +1,10 @@
 # Avereth · Questforschung: Gildenbrett und Gildenaufträge
 
+**Entwicklungsstand .296 · 16.12.2026**
+[Integration auf A0 und Gegenreview](12_GEGENREVIEW_INTEGRATION.md) · [Anleitung für den Folgeauftrag](11_CODEX_ANLEITUNG_QUESTFAMILIEN.md) · [Claudes Implementierung](10_UMSETZUNG_QUESTARCHITEKTUR.md) · [Fachplan](09_FACHPLAN_QUESTARCHITEKTUR.md)
+
+Der folgende Bericht dokumentiert die frühere Forschung auf .295.
+
 **Forschungsbericht und Entscheidungsvorlage, Claude, 15.12.2026.** Grundlage ist Produkt .295 „Lebendige Welt“ (A0 `c7958ede`, Brett `board-5.9`), nur gelesen, und main `c4b91557`. Anlass sind die [Nutzer-GPT-Diskussion](../DISKUSSION_USER_GPT_WELTERWEITERUNG_QUESTS_WELTKARTE_20261215.md), der Forschungsauftrag und die Ergänzung „Architekturvereinfachung“. Der Bericht ist nicht freigegeben. Als Nächstes folgen GPT-Review, gemeinsame Diskussion und die Entscheidung über einen späteren Fachplan.
 
 > **Leitgedanke des Auftrags:** Quests, die man selbst gerne in einem Fantasy-RPG spielen würde, ohne die Zuverlässigkeit der bestehenden Engine zu verlieren.

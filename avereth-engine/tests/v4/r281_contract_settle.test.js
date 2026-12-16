@@ -429,8 +429,8 @@ test('Context register (Fachplan D §7.2): the pursued contract\'s data in the s
             const c = buildContext(s, content, { input: 'I look around the hut.', outcome: null, contextPlan: plan });
             const scene = c.sections.find((x) => x.name === 'contract_scene');
             assert.ok(scene, `the scene core holds the pursued contract (plan ${plan})`);
-            // ADAPTED (research 09): the desired end state is the engine's, derived from the objectives (no listing text)
-            assert.match(c.text, /CONTRACT "The Lost Survey Seal" \(ACTIVE, pursued in this scene\): its client wants: Brass survey seal recovered; the collapsed tally hut reached\. RECOVER brass survey seal \(search area: the collapsed tally hut\): not yet found; REACH the collapsed tally hut: reached\. Partial tier "the hut reached": reached\./);
+            // ADAPTED (research 09): the search site belongs to progress and the partial tier only, never to the required end state
+            assert.match(c.text, /CONTRACT "The Lost Survey Seal" \(ACTIVE, pursued in this scene\): its client wants: Brass survey seal recovered\. RECOVER brass survey seal \(search area: the collapsed tally hut\): not yet found; REACH the collapsed tally hut: reached\. Partial tier "the hut reached": reached\./);
             assert.match(c.text, /SEARCH AREA here: brass survey seal \(a palm-sized brass seal with the Office crest\) of this contract may be found here; where and in what state is open\./);
             assert.ok(!/CONTRACT "The Boundary Stone" \(ACTIVE, pursued/.test(c.text), 'the other contract: no scene data');
             assert.match(c.text, /- CONTRACT "The Boundary Stone" \(ACTIVE\): REACH Farm 1 \(not yet reached since he took the contract\) — partial tier: none \| payout 40 gold for the full goal; paid only by the Guild at his turn-in/);

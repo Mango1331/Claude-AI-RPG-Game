@@ -6,8 +6,9 @@ import { contracts, placeName, hallOf, hallOfSettlement, settlementOf } from '..
 import { questVisible } from '../../content.js';
 import { contractReady, contractSettlement, readyText, goalText } from '../../v4/guild.js';
 import { isV2 } from '../../v4/contract_terms.js';
-import { goalState } from '../../v4/objectives.js';
-import { blockOf } from '../../v4/quests/blocks.js';
+import { formatClock } from '../../util.js';
+import { goalState, windowEnd } from '../../v4/objectives.js';
+import { blockOf, searchSite } from '../../v4/quests/blocks.js';
 import { awarenessOf, knownHandle, knownRole, knownSeller, visibleGround, visiblePeople } from './visibility.js';
 import { sideOf } from '../../v4/scene_handles.js';
 import { statusOf } from '../../knowledge.js';
@@ -42,8 +43,9 @@ export function questsModel(s, content) {
         const settles = guild && active && isV2(q) ? contractSettlement(s, content, q) : null;
         const can = settles ? settles.ok : !!ready?.ok;
         // .282 K13 (ST281-B1): a contract v2 leads "Zum Ziel" to its site anchor's place (Fachplan D §8.2), as a hunt does
-        const site = isV2(q) ? Object.values(q.anchors || {}).map((id) => s.anchors?.[id]).find((a) => a?.kind === 'site' && a.place)?.place : null;
-        const target = q.hunt?.at || q.clear?.dungeon || site || null;
+        const sites = isV2(q) ? (q.objectives || []).filter((o) => s.anchors?.[q.anchors?.[o.anchor]]?.kind === 'site') : [];
+        const site = sites.find((o) => !searchSite(q, o) && !q.latched?.[o.id]) || sites[0];
+        const target = q.hunt?.at || q.clear?.dungeon || q.target?.dungeon || s.anchors?.[q.anchors?.[site?.anchor]]?.place || null;
         const town = settlementOf(s, s.scene?.at);
         const hall = guild && active && can && !here ? (town && hallOfSettlement(s, town)) || q.source?.board || (q.source?.branch && hallOfSettlement(s, q.source.branch)) || null : null;
         // .281 Etappe 12 Teil C (D1a; Fachplan D §8.2): a contract v2's goal lines, each objective with ✓ once met, and its
@@ -52,9 +54,13 @@ export function questsModel(s, content) {
         const g = guild && active && isV2(q) ? goalState(s, content, q) : null;
         // Nutzertest D4 (ENT-431): the place of a thing to recover is where it was lost, a hint (found anywhere, it counts);
         // the REACH of it in a recover contract is no condition of the full goal
-        const recover = (q.objectives || []).some((o) => o.block === 'RECOVER');
-        const note = (o) => o.block === 'RECOVER' && o.where ? ` (verloren bei: ${o.where}; ein Fund anderswo zählt auch)` : o.block === 'REACH' && recover ? ' (für das volle Ziel nicht nötig)' : o.where ? ` (Suchgebiet: ${o.where})` : '';
-        const goals = g ? (q.objectives || []).map((o) => ({ text: `${blockOf(o.block)?.label || o.block}: ${o.what || o.id}${note(o)}`, done: !!g.objectives[o.id]?.met, impossible: !!g.objectives[o.id]?.impossible })) : null;
+        const note = (o) => o.block === 'RECOVER' && o.where ? ` (verloren bei: ${o.where}; ein Fund anderswo zählt auch)` : searchSite(q, o) ? ' (für das volle Ziel nicht nötig)' : o.where ? ` (Suchgebiet: ${o.where})` : '';
+        const goals = g ? (q.objectives || []).map((o) => {
+            const end = windowEnd(q, o);
+            const time = end === null ? '' : ` · ${({ by: 'bis', at: 'am Stichtag', hold: 'durchgehend bis' })[o.window.judge]} ${formatClock(end)}`;
+            return { text: `${blockOf(o.block)?.label || o.block}: ${o.what || o.id}${note(o)}${time}`,
+                ...(searchSite(q, o) ? { optional: true } : {}), done: !!g.objectives[o.id]?.met, impossible: !!g.objectives[o.id]?.impossible };
+        }) : null;
         const partial = g && q.tiers?.partial ? { name: q.tiers.partial.name, reached: g.partial, pay: q.settle?.partial?.pay_gold ?? 0, ...(g.impossible ? { impossible: true } : {}) } : null;
         out.push({ id: q.id, title: q.title, status: q.status, rank: q.rank || null, guild, ready: !!ready?.ok, ...(goals ? { goals, partial } : {}),
             readyText: guild && active ? readyText(s, content, q, { c: true }) : null,

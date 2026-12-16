@@ -3,7 +3,7 @@
 // Start: the shared test start (tests/v4/chain_lib.js registered: Alaric registered at the Alderwatch hall, his first
 // board read), its listings removed and the campaign seed varied. Per seed and rank it plans a board (planBoard) and
 // books it into a copy of the state (bookOffer, as guild.js bookBoard does); it reports the local time of both, the pool,
-// the families drawn and the binding rules (start fight, clearance, a fight besides it, no identity twice).
+// the families drawn and the binding rules (start fight, Dungeon job, a fight besides it, no identity twice).
 // No model is asked; the time is that of this machine and says nothing about a whole turn's latency.
 import { registered } from '../../tests/v4/chain_lib.js';
 import { applyEvent } from '../../src/state.js';
@@ -23,7 +23,7 @@ const families = familiesOf(content);
 const q = (xs, p) => { const s = [...xs].sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.floor(p * s.length))]; };
 const out = { seeds: SEEDS, branch, ranks: {} };
 for (const rank of ranks) {
-    const plan = [], book = [], pool = [], fam = {}, rules = { start: 0, clear: 0, fight: 0, twice: 0, short: 0 };
+    const plan = [], book = [], pool = [], fam = {}, rules = { start: 0, clear: 0, head: 0, fight: 0, twice: 0, short: 0 };
     for (let seed = 1; seed <= SEEDS; seed++) {
         const s = structuredClone(base);
         s.rng = { ...s.rng, seed };
@@ -40,7 +40,8 @@ for (const rank of ranks) {
         for (const x of qs) fam[x.family] = (fam[x.family] || 0) + 1;
         if (qs.some((x) => x.source.start)) rules.start++;
         if (qs.some((x) => x.clear)) rules.clear++;
-        if (qs.some((x) => !x.clear && (x.hunt || x.target))) rules.fight++;
+        if (qs.some((x) => x.target)) rules.head++;
+        if (qs.some((x) => x.hunt)) rules.fight++;
         const keys = qs.flatMap((x) => contractKeys(s, x));
         if (new Set(keys).size !== keys.length) rules.twice++;
         if (qs.length < need.missing) rules.short++;
@@ -54,6 +55,6 @@ else {
     for (const [rank, r] of Object.entries(out.ranks)) {
         if (!r.pool.max) { console.log(`${rank.padEnd(8)} no offer in reach of this hall (plan ms median ${r.plan_ms.median})`); continue; }
         console.log(`${rank.padEnd(8)} plan ms median ${r.plan_ms.median} p95 ${r.plan_ms.p95} max ${r.plan_ms.max} · book ms median ${r.book_ms.median} p95 ${r.book_ms.p95} · pool ${r.pool.min}–${r.pool.max}`);
-        console.log(`         families ${JSON.stringify(r.families)} · boards with start fight ${r.boards_with.start}, clearance ${r.boards_with.clear}, other fight ${r.boards_with.fight}, an identity twice ${r.boards_with.twice}, short ${r.boards_with.short}`);
+        console.log(`         families ${JSON.stringify(r.families)} · boards with start fight ${r.boards_with.start}, clearance ${r.boards_with.clear}, head ${r.boards_with.head}, other fight ${r.boards_with.fight}, an identity twice ${r.boards_with.twice}, short ${r.boards_with.short}`);
     }
 }

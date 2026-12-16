@@ -8,7 +8,7 @@
 // history), its latched objectives (q.latched, src/v4/objectives.js) and the anchors' own bindings (s.anchors).
 import { goneForGood } from './anchors.js';
 import { blockOf } from './quests/blocks.js';
-import { windowWhy } from './objectives.js';
+import { windowWhy, windowEnd, takenAt } from './objectives.js';
 
 export const TERMS_V = 2;
 /** T1 (E-B2, Fachplan D §3.4): the share of the partial tier, in percent, fixed. */
@@ -45,10 +45,13 @@ export function termsProblems(state, content = null) {
     for (const q of Object.values(state.quests || {})) {
         if (!isV2(q)) continue;
         const ids = new Set((q.objectives || []).map((o) => o.id));
+        const singles = new Set();
         for (const o of q.objectives || []) {
             const b = blockOf(o.block);
             if (!b) { p.push(`quest ${q.id} objective ${o.id}: block ${o.block} is no registered block`); continue; }
-            const bad = b.check?.(q, o) || windowWhy(o.window);
+            if (b.single && singles.has(o.block)) p.push(`quest ${q.id}: at most one ${o.block} per contract`);
+            if (b.single) singles.add(o.block);
+            const bad = b.check?.(q, o) || windowWhy(o.window, b);
             if (bad) p.push(`quest ${q.id} objective ${o.id}: ${bad}`);
             // a hunt, a clearance and a head are bound by the contract's own field (q.hunt, q.clear, q.target), a site and a
             // thing by an anchor of the one stock
@@ -75,6 +78,8 @@ export function termsProblems(state, content = null) {
         for (const [oid, l] of Object.entries(q.latched || {})) {
             const o = (q.objectives || []).find((x) => x.id === oid);
             if (!o || (typeof blockOf(o.block)?.latch !== 'function' && !o.window)) p.push(`quest ${q.id}: latched ${oid}, which is no objective that latches`);
+            if (o?.window && (l.minute < takenAt(q) || l.minute > windowEnd(q, o)
+                || (o.window.judge !== 'by' && l.minute !== windowEnd(q, o)))) p.push(`quest ${q.id}: ${oid} latched outside its window`);
             if (!active || (l.turn ?? 0) < active.turn) p.push(`quest ${q.id}: ${oid} latched before he took the contract`);
         }
         if (q.result === 'partial' && !part) p.push(`quest ${q.id}: a partial result without a partial tier`);

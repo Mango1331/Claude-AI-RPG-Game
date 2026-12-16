@@ -734,7 +734,7 @@ export function occupancy(s, x) {
 /**
  * Patch 8.1 (§3): the active Guild contract whose work the gate lets in without its fee, or null. Only where the gate
  * waives it for authorized work (gate.contract_free, its content entry for a Dungeon established before 8.1), and only
- * for a contract booked for this very Dungeon (q.dungeon, a level clear's own) and its kind of work (a cull or a
+ * for a contract booked for this very Dungeon (q.dungeon, a level clear's own) and its kind of work (a cull, a named head or a
  * clear): derived from state, never a stored free pass; another Dungeon's contract, or one done or given up, waives
  * nothing. No text of the contract is read here.
  */
@@ -742,7 +742,7 @@ export function waiverOf(s, content, root) {
     const x = livingOf(s, root);
     if (!x || !(x.gate.contract_free ?? content?.dungeons?.get(root)?.living?.gate?.contract_free)) return null;
     return Object.values(s.quests || {}).find((q) => q.kind === 'guild_contract' && q.status === 'active' && (q.dungeon || q.clear?.dungeon) === root
-        && (!!q.clear || (q.objectives || []).some((o) => o.verb === 'DEFEAT'))) || null;
+        && (!!q.clear || q.target?.dungeon === root || (q.objectives || []).some((o) => o.verb === 'DEFEAT'))) || null;
 }
 
 /**

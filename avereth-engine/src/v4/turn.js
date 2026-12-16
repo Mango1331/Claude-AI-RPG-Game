@@ -8,7 +8,8 @@
 // The host (src/host.js) makes the LLM calls and stores the results on the messages; this module is pure: the same
 // state and answers give the same events, so swipes, regenerations and the fold never re-decide anything.
 import { Dice } from '../rng.js';
-import { latchEvents, isHalt } from './objectives.js';
+import { impossibleEvents } from './guild.js';
+import { latchEvents, isHalt, watchWindows, windowEvents } from './objectives.js';
 import { heldEvents } from './recovery.js';
 import { rulesetOf } from '../content.js';
 import { recordWork } from '../party_rewards.js';
@@ -68,7 +69,7 @@ function coinBooked(events) {
 /**
  * Resolve a V4 story turn: the interpreted commands (after the agency guard) against the state, with the engine's dice.
  * @param {{msg?: number, commands: object[], dropped?: object[], interp?: object, board?: object}} input
- *   interp: {version, ms, source, failed?, error?}; board: the Board generator's validated listings for this turn
+ *   interp: {version, ms, source, failed?, error?}; board: the engine board's selected offers for this turn
  * @returns {{events, outcome, state, command: null|{panels: string[], llm: null}}}
  */
 export function playerTurnV4(...args) {
@@ -80,10 +81,12 @@ export function* storySequence(state, content, text, { msg = null, commands = []
     const s = clone(state);
     const dice = Dice.from(s);
     const events = [];
+    const watch = c && watchWindows(s, content, (judgement) => emit(judgement));
     const emit = (e) => {
         if (dice.n !== s.rng.n) e.rng_to = dice.n;
         applyEvent(s, e);
         events.push(e);
+        if (watch) watch(e);
     };
     const input = String(text ?? '');
     // Arch-Paket 3 (K3 port): a successful search whose reply the extractor never read last turn is resumed, not rolled anew
@@ -111,6 +114,10 @@ export function* storySequence(state, content, text, { msg = null, commands = []
     if (c) for (const e of latchEvents(s, events)) {
         emit(e);
         if (s.party && s.quests[e.d.id]?.latched?.[e.d.objective]) recordWork(s, emit, s.quests[e.d.id], e.d.perf, ['pc', ...following(s).map((m) => m.who)]);
+    }
+    if (c && Object.values(s.quests).some((q) => q.status === 'active' && q.objectives?.some((o) => o.window))) {
+        windowEvents(s, content, emit);
+        impossibleEvents(s, content, emit);
     }
     const clarify = ctx.resolutions.find((r) => r.status === 'clarify');
     // Patch 3 (live 18.10.2026: "I settle on the ring of stones for my camp this night and go looking for animals to

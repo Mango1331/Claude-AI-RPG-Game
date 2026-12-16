@@ -6,13 +6,8 @@
 //   evaluate(s, content, q, o) -> {met, impossible, why, evidence, perf}: the objective's block (blocks.js evaluate),
 //     inside its time window where the terms give one (below)
 //
-//   the time window of an objective (Questarchitektur, research 11 §3; terms fixed at publication): o.window =
-//   {end, judge}, end in minutes after he took the contract (q.history), judge 'by' or 'at':
-//     by   met in time: met before the end it latches (windowEvents) and stays met; the reply that crosses the end
-//          still counts (the engine judges at the end of a reply); unmet after it, impossible
-//     at   held to the end: judged once the end has passed (windowEvents latches it if its block holds then); before it
-//          never met, impossible as soon as its block is (the thing to keep destroyed); unmet then, impossible
-//     the blocks know nothing of time: one rule for every block (Retten, Geleit, Unterbrechen: by; Halten, Vertreiben: at)
+//   window.end is relative to acceptance. by: first success through that minute, at: snapshot at expiry,
+//   hold: continuously true from acceptance. Only open windows observe events. No clock ticks or replay-time decisions.
 //
 //   latchEvents(s, events, {haltAt}) -> quest.objective events
 //     the ordered events of this record (the reply's world application), from the first: each objective of a block that
@@ -23,7 +18,7 @@
 //     turn-in, the slip marks) its caller runs it (GPT-D-01).
 import { lineage, contracts } from './domain.js';
 import { isV2, objectiveAnchor } from './contract_terms.js';
-import { blockOf, none } from './quests/blocks.js';
+import { blockOf, none, searchSite } from './quests/blocks.js';
 import { formatClock } from '../util.js';
 import { following } from '../party.js';
 
@@ -52,10 +47,11 @@ export function windowEnd(q, o) {
     return t === null ? null : t + o.window.end;
 }
 /** Why a window of the terms is no window, or null. */
-export function windowWhy(w) {
+export function windowWhy(w, block) {
     if (w === undefined || w === null) return null;
     if (!Number.isSafeInteger(w.end) || w.end <= 0) return 'a window ends a whole number of minutes (> 0) after the contract is taken';
-    if (!['by', 'at'].includes(w.judge)) return 'a window is judged by its end (by) or at its end (at)';
+    if (!['by', 'at', 'hold'].includes(w.judge)) return 'a window needs by, at or hold';
+    if (block?.latch && w.judge !== 'by') return 'an event goal needs a by window, not a sustained state';
     return null;
 }
 
@@ -64,51 +60,71 @@ export function evaluate(s, content, q, o) {
     const b = blockOf(o?.block);
     if (!b) return none(`no block ${o?.block}`);
     if (!o.window) return b.evaluate(s, content, q, o);
-    const l = q.latched?.[o.id];
-    if (l) return { met: true, impossible: false, why: null, evidence: l, perf: l.perf || null };
     const end = windowEnd(q, o);
     const late = (why) => ({ ...none(why), impossible: true, evidence: { until: end } });
     if (q.impossible?.[o.id]) return late(q.impossible[o.id].why || 'its time ran out');
+    const l = q.latched?.[o.id];
+    // Meeting a deadline never substitutes for having the goods at the desk.
+    if (l) return b.handover ? b.evaluate(s, content, q, o) : { met: true, impossible: false, why: null, evidence: l, perf: l.perf || null };
+    if (end === null) return none('not taken');
+    if (s.clock.minute > end) return late(`not met by ${formatClock(end)}`);
     const st = b.evaluate(s, content, q, o);
-    if (end === null || st.impossible) return st;
-    if (s.clock.minute < end) return o.window.judge === 'at' && st.met ? none(`it holds; judged at ${formatClock(end)}`) : st;
-    // the end has passed: what its block holds now decides (windowEvents latches it in this reply), else too late
-    return st.met ? st : late(`${o.window.judge === 'at' ? 'it did not hold to' : 'not done by'} ${formatClock(end)}`);
+    if (st.impossible) return st;
+    if (o.window.judge === 'hold' && !st.met) return late(st.why || 'protection interrupted');
+    if (s.clock.minute < end && o.window.judge !== 'by' && st.met) return none(`it holds; judged at ${formatClock(end)}`);
+    return st;
 }
 
+const timed = (q) => isV2(q) && q.status === 'active' && (q.taker || 'pc') === 'pc' && q.objectives?.some((o) => o.window);
+
 /**
- * The window's judgement at the end of a reply (world.js, before impossibleEvents): an objective with a window met in
- * time ('by': now; 'at': its end passed and its block holds) latches as quest.objective; one too late is booked by
- * impossibleEvents from evaluate. Once per (contract, objective).
+ * Observe the ordinary folded event stream, including commands and combat. Rebuild the small watch list only on
+ * acceptance. The caller emits judgements as engine events, never as effects owned by a narrator delta.
  */
-export function windowEvents(s, content, emit) {
-    for (const q of contracts(s)) {
-        if (!isV2(q) || q.status !== 'active' || (q.taker || 'pc') !== 'pc') continue;
-        for (const o of q.objectives || []) {
+export function watchWindows(s, content, emit) {
+    let active = contracts(s).filter(timed);
+    return (event) => {
+        if (event.t === 'quest.status') active = contracts(s).filter(timed);
+        if (!active.length || event.t === 'quest.objective' || event.t === 'quest.impossible') return;
+        windowEvents(s, content, emit, event, active);
+    };
+}
+
+/** A jump past an endpoint samples its state at the boundary, before any subsequent change. An event goal is
+ * decided by latchEvents in record order, so its expiry waits for that pass. A failure is sticky per objective,
+ * even while a different alternative is viable. Only impossibleEvents decides whether the whole contract fails. */
+export function windowEvents(s, content, emit, event = null, active = contracts(s).filter(timed)) {
+    const now = s.clock.minute;
+    for (const q of active) {
+        for (const o of q.objectives) {
             if (!o.window || q.latched?.[o.id] || q.impossible?.[o.id]) continue;
             const end = windowEnd(q, o);
-            if (end === null || (o.window.judge === 'at' && s.clock.minute < end)) continue;
-            const st = blockOf(o.block)?.evaluate(s, content, q, o);
-            if (!st?.met) continue;
-            emit({ t: 'quest.objective', d: { id: q.id, objective: o.id, state: 'met', turn: s.turn, seq: null, at: s.scene?.at ?? null, by: `window.${o.window.judge}`,
-                perf: st.perf || `${o.block.toLowerCase()}:${q.id}:${o.id}` } });
+            if (end === null) continue;
+            const b = blockOf(o.block);
+            if (event && b?.latch) continue;
+            const judge = o.window.judge;
+            const crossed = event?.t === 'time.advanced' && now > end && now - event.d.minutes < end;
+            const atEnd = crossed && judge !== 'by';
+            const view = atEnd ? { ...s, clock: { ...s.clock, minute: end } } : s;
+            const st = evaluate(view, content, q, o);
+            const minute = view.clock.minute;
+            if (st.met) {
+                emit({ t: 'quest.objective', d: { id: q.id, objective: o.id, state: 'met', turn: s.turn, minute, seq: null,
+                    at: s.scene?.at ?? null, by: `window.${judge}`, perf: st.perf || `${o.block.toLowerCase()}:${q.id}:${o.id}` } });
+            } else if (st.impossible || (judge !== 'by' && minute === end)) {
+                emit({ t: 'quest.impossible', d: { id: q.id, objective: o.id, turn: s.turn, minute: Math.min(minute, end),
+                    cause: { t: event?.t || 'window', until: end }, why: st.why || `not met by ${formatClock(end)}` } });
+            }
         }
     }
 }
 
-/**
- * Nutzertest D4 (recovery contracts, variant C; ENT-431): the full tiers a contract is judged by. In a recover contract
- * (a RECOVER of a client's thing, at most one REACH of the place it was lost at) the REACH only forced the presumed place
- * of the find: the thing is central, found anywhere it counts (recovery.js). Its REACH stays an objective (progress, the
- * partial tier "the place reached although the thing cannot be recovered"), no condition of the full goal. A reach
- * contract (its goal is the place) keeps it. Read anew, so contracts published before D4 are judged so too.
- */
+/** ENT-431: only an explicitly advisory search site may be omitted. An independent trip remains binding. */
 export function fullTiers(q) {
     const full = q?.tiers?.full || [];
-    const os = q?.objectives || [];
-    if (!os.some((o) => o.block === 'RECOVER')) return full;
-    const reach = new Set(os.filter((o) => o.block === 'REACH').map((o) => o.id));
-    return full.map((alt) => { const kept = alt.filter((id) => !reach.has(id)); return kept.length ? kept : alt; });
+    const hints = new Set((q?.objectives || []).filter((o) => searchSite(q, o)).map((o) => o.id));
+    if (!hints.size) return full;
+    return full.map((alt) => alt.filter((id) => !hints.has(id)));
 }
 
 /**
@@ -129,7 +145,7 @@ export function goalState(s, content, q) {
     const part = isV2(q) ? q.tiers?.partial : null;
     const partial = !!part && part.needs.every((id) => st[id]?.met);
     const keys = (ids) => ids.map((id) => st[id]?.perf).filter(Boolean);
-    return { objectives: st, ready: !!met, impossible, partial, perf: met ? keys(met) : partial ? keys(part.needs) : [] };
+    return { objectives: st, full: full[metAt] || null, ready: !!met, impossible, partial, perf: met ? keys(met) : partial ? keys(part.needs) : [] };
 }
 
 // ------------------------------------------------------------------------------------------------ the latch
@@ -155,17 +171,31 @@ function activeAt(s, q, events, i) {
  * caller emits them. haltAt: the position of a halt its caller booked (the stop of a halted leg), else only the halts
  * the events themselves show.
  */
-export function latchEvents(s, events, { haltAt = null, company = null } = {}) {
+export function latchEvents(s, events, { haltAt = null, company = null, arriving = false } = {}) {
     const out = [];
     const open = [];
     for (const q of Object.values(s.quests || {})) {
-        if (!isV2(q) || q.kind !== 'guild_contract') continue;
+        if (!isV2(q) || q.kind !== 'guild_contract' || q.status !== 'active') continue;
         for (const o of q.objectives || []) {
-            const latch = !q.latched?.[o.id] && blockOf(o.block)?.latch;
+            const latch = !q.latched?.[o.id] && !q.impossible?.[o.id] && blockOf(o.block)?.latch;
             if (latch) open.push({ q, o, latch, place: s.anchors?.[objectiveAnchor(q, o)]?.place });
         }
     }
     if (!open.length) return out;
+    // A leg books scene.moved, then its travel time. Charge that time to this arrival, but never a later wait.
+    // The hall can check mid-leg, before the travel event exists. Its deferred check sees the completed leg.
+    const minutes = [];
+    if (open.some((x) => x.o.window)) {
+        let clock = s.clock.minute, arrival = arriving ? Infinity : null;
+        for (let i = events.length - 1; i >= 0; i--) {
+            const e = events[i];
+            if (e.t === 'time.advanced') {
+                arrival = e.d.why === 'travel' ? clock : null;
+                clock -= e.d.minutes;
+            }
+            minutes[i] = e.t === 'scene.moved' ? arrival ?? clock : clock;
+        }
+    }
     for (let i = 0; i < events.length; i++) {
         const e = events[i];
         if ((haltAt !== null && i >= haltAt) || isHalt(e)) break;
@@ -174,10 +204,11 @@ export function latchEvents(s, events, { haltAt = null, company = null } = {}) {
             company: () => company?.(i) ?? following(s).map((m) => m.who) };
         for (const x of open) {
             if (x.done) continue;
+            if (x.o.window && minutes[i] > windowEnd(x.q, x.o)) continue;
             const hit = x.latch({ ...x0, q: x.q, o: x.o, place: x.place });
             if (!hit || !activeAt(s, x.q, events, i)) continue;
             x.done = true;
-            out.push({ t: 'quest.objective', d: { id: x.q.id, objective: x.o.id, state: 'met', turn: s.turn, seq: i, at: hit.at, by: hit.by, perf: hit.perf } });
+            out.push({ t: 'quest.objective', d: { id: x.q.id, objective: x.o.id, state: 'met', turn: s.turn, seq: i, ...(x.o.window ? { minute: minutes[i] } : {}), at: hit.at, by: hit.by, perf: hit.perf } });
         }
     }
     return out;

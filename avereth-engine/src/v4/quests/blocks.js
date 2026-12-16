@@ -6,7 +6,7 @@
 //
 // defineBlock({
 //   id                       upper-case name, the objective's block
-//   combat, single           a fight (the board's fight rules) · at most once per contract
+//   combat, dungeon, single  a fight · competes for the Dungeon slot · at most once per contract
 //   field, anchor            the contract field it reads (hunt, clear, target) · the kind of its anchor (site, object)
 //   label                    optional, its German name in the player's contract pane (default: the id)
 //   book(b, part)            books one part of an offer: b.add(objective) → objective id; b.anchor(key, record) → anchor
@@ -15,6 +15,7 @@
 //   finish(b)                optional, after all parts of the contract are booked
 //   keys(s, q, o)            the world identities the objective binds (one notice and one contract of his per identity)
 //   why(w, part)             optional, why an offer with this part may not hang now (a level cleared, a thing gone), or null
+//   acceptWhy(s, content, q, o) optional, why an existing listing must now be withdrawn
 //   check(q, o)              optional, what a booked objective of it must never be (validate.js through termsProblems)
 //   evaluate(s, content, q, o) → {met, impossible, why, evidence, perf}: read from the folded state only
 //   latch(x)                 optional, a block judged at an event: x = {s, q, o, e, i, place, up(), company()} → {at, by,
@@ -46,7 +47,7 @@ export function blockWhy(def) {
     if (!def || typeof def !== 'object') return 'a block is an object';
     if (typeof def.id !== 'string' || !/^[A-Z][A-Z_]*$/.test(def.id)) return 'a block needs an upper-case id';
     for (const k of REQUIRED) if (typeof def[k] !== 'function') return `block ${def.id} needs ${k}()`;
-    for (const k of ['finish', 'latch', 'handover', 'progress', 'why', 'check', 'desk']) if (def[k] !== undefined && typeof def[k] !== 'function') return `block ${def.id}: ${k} is a function`;
+    for (const k of ['finish', 'latch', 'handover', 'progress', 'why', 'acceptWhy', 'check', 'desk']) if (def[k] !== undefined && typeof def[k] !== 'function') return `block ${def.id}: ${k} is a function`;
     if (def.anchor !== undefined && !['site', 'object'].includes(def.anchor)) return `block ${def.id}: anchor is site or object`;
     return null;
 }
@@ -69,7 +70,7 @@ const atlasOf = (s, place) => (place ? s.places?.[place]?.atlas || place : null)
 function ownEnd(s, e) {
     const f = truth(s, e.id, 'status')[0];
     if (f?.o === 'dead') return f.source?.kind === 'engine' && !!f.source.encounter;
-    return !!e.fled?.encounter || !!e.surrendered_to;
+    return !!e.fled?.encounter || e.surrendered_to === 'pc';
 }
 
 // ------------------------------------------------------------------------------------------------ the five blocks
@@ -108,7 +109,7 @@ defineBlock({
 
 /** CLEAR: a level of a Dungeon the Guild knows, by his credited clear (living.js clearDone). */
 defineBlock({
-    id: 'CLEAR', combat: true, single: true, field: 'clear',
+    id: 'CLEAR', combat: true, dungeon: true, single: true, field: 'clear',
     book(b, p) {
         const lv = { dungeon: p.lv.dungeon, floor: p.lv.floor };
         Object.assign(b.extra, lv, { clear: lv });
@@ -132,13 +133,17 @@ defineBlock({
     },
 });
 
+const isHeadOf = (e, t) => e?.slot?.dungeon === t.dungeon && Number(e.slot.floor) === Number(t.floor)
+    && e.slot.id === t.slot && e.slot.role === t.role;
+const headCredit = (t, head) => `target:${t.dungeon}:${t.floor}:${head.slot.instance ?? head.slot.cycle}:${t.slot}`;
+
 /**
  * TARGET (research 09 §3.4): the named head of a Dungeon level (q.target: dungeon, floor, slot), the individual of that
  * slot in any instance of the level, its end in his fight after he took the contract. A death the story only tells, a
  * head a company took and one ended before he took the contract never count.
  */
 defineBlock({
-    id: 'TARGET', combat: true, single: true, field: 'target',
+    id: 'TARGET', label: 'Einzelziel', combat: true, dungeon: true, single: true, field: 'target',
     book(b, p) {
         const lv = { dungeon: p.lv.dungeon, floor: p.lv.floor };
         const h = p.lv.head;
@@ -148,17 +153,35 @@ defineBlock({
     keys: (s, q) => (q.target ? [...levelKeys(q.target), `target:${q.target.dungeon}:${q.target.floor}:${q.target.slot}`] : []),
     why: (w, p) => (p.lv.cleared ? `${p.lv.name}, level ${p.lv.floor} is cleared until it renews`
         : !p.lv.head || p.lv.head.gone ? `the head of ${p.lv.name}, level ${p.lv.floor} is resolved until it renews` : null),
+    latch({ s, q, e }) {
+        if (!(e.t === 'entity.status' && e.d.status === 'dead')
+            && !(e.t === 'entity.updated' && (e.d.set?.fled || e.d.set?.surrendered_to))) return null;
+        const head = s.entities[e.d.id];
+        const t = q.target;
+        if (!t || !isHeadOf(head, t) || !ownEnd(s, head) || !sinceTaken(s)(q, head.id)) return null;
+        return { at: head.at || t.dungeon, by: e.t, perf: headCredit(t, head) };
+    },
     evaluate(s, content, q, o) {
+        const credit = q.latched?.[o.id];
+        if (credit) return met(credit, credit.perf);
+        // The desk can read the outcome before the event pass runs.
         const t = q.target;
         const after = sinceTaken(s);
-        const head = t && Object.values(s.entities || {}).find((e) => e.slot?.dungeon === t.dungeon && Number(e.slot.floor) === Number(t.floor)
-            && e.slot.id === t.slot && e.slot.role === t.role && ownEnd(s, e) && after(q, e.id));
-        if (head) return met({ ref: head.id, instance: head.slot.instance ?? null }, `target:${t.dungeon}:${t.floor}:${head.slot.instance ?? head.slot.cycle}:${t.slot}`);
+        const head = t && Object.values(s.entities || {}).find((e) => isHeadOf(e, t) && ownEnd(s, e) && after(q, e.id));
+        if (head) return met({ ref: head.id, instance: head.slot.instance ?? null }, headCredit(t, head));
         return none(`${o.what || 'the target'} has not fallen in his fight since he took the contract`);
     },
     line: (o) => `TARGET ${o.what}${o.where ? ` (${o.where})` : ''} — this one individual, its end in his fight`,
     result: (o) => `${o.what} defeated`,
 });
+
+// The old two-part recovery contract had exactly one search site and no role flag. Never infer the
+// role of an arbitrary journey from the presence of a recovery objective elsewhere in the contract.
+export function searchSite(q, o) {
+    if (o.block !== 'REACH') return false;
+    if (o.searchOnly !== undefined) return o.searchOnly === true;
+    return q?.family === 'recover' && q.objectives?.length === 2 && q.objectives.some((x) => x.block === 'RECOVER');
+}
 
 /** REACH: a site (anchor), latched at his first arrival there or under it after he took the contract. */
 defineBlock({
@@ -168,7 +191,7 @@ defineBlock({
         const k = b.key('site');
         const id = b.anchor(k, { kind: 'site', place: at }, { disclose: 'name' });
         if (id.error) return id;
-        b.add({ block: 'REACH', anchor: k, what: b.pl.get(at).name });
+        b.add({ block: 'REACH', anchor: k, what: b.pl.get(at).name, searchOnly: p.searchOnly === true });
         return null;
     },
     keys(s, q, o) {
@@ -188,7 +211,7 @@ defineBlock({
         return { at: x.e.d.at, by: 'scene.moved', perf: `reach:${x.place}:${x.s.turn}.${x.i}` };
     },
     // Nutzertest D4 (ENT-431): in a recover contract the REACH of the place it was lost at is no condition of the full goal
-    line: (o, q) => `REACH ${o.what || 'the objective'}${(q?.objectives || []).some((x) => x.block === 'RECOVER') ? ' (not needed for the full goal)' : o.where ? ` (search: ${o.where})` : ''}`,
+    line: (o, q) => `REACH ${o.what || 'the objective'}${searchSite(q, o) ? ' (not needed for the full goal)' : o.where ? ` (search: ${o.where})` : ''}`,
     result: (o) => `${o.what} reached`,
     progress: (s, content, q, o, st) => (st?.met ? 'reached' : st?.impossible ? `no longer possible (${st.why})` : 'not yet reached since he took the contract'),
 });
@@ -215,11 +238,12 @@ defineBlock({
         const a = place ? findAnchor(w.s, { kind: 'object', place, name: p.thing.name }) : null;
         return a ? recoverableWhy(w.s, a) : null;
     },
+    acceptWhy: (s, content, q, o) => recoverableWhy(s, s.anchors?.[objectiveAnchor(q, o)]),
     // each thing is searched for at the site of its own place (the REACH of that place), whatever the order of the parts
     finish(b) {
         const sites = Object.keys(b.anchors).filter((k) => /^site\d*$/.test(k));
         for (const k of Object.keys(b.anchors).filter((x) => /^thing\d*$/.test(x))) {
-            const own = sites.find((x) => b.placeOf[x] === b.placeOf[k]) || (sites.length === 1 ? sites[0] : null);
+            const own = sites.find((x) => b.placeOf[x] === b.placeOf[k]);
             if (own) b.anchor_terms[k].scope = [own];
         }
     },

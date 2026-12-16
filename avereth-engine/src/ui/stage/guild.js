@@ -39,7 +39,7 @@ function notices(s) {
 
 function knownTerms(s, q) {
     const region = q.hunt?.area && huntRegion(s, q.hunt.area);
-    return [region, q.clear?.dungeon].every(id => !id || knownPlace(s, id));
+    return [region, q.clear?.dungeon, q.target?.dungeon].every(id => !id || knownPlace(s, id));
 }
 
 // Recorded results only. The pool on a notice does not predict the player's XP.
@@ -62,7 +62,10 @@ function ledger(s, chat) {
 }
 
 function progress(s, q) {
-    if (q.goals?.length) return q.goals.filter(x => x.done).length + '/' + q.goals.length + ' Ziele';
+    if (q.goals?.length) {
+        const required = q.goals.filter((x) => !x.optional);
+        return required.filter((x) => x.done).length + '/' + required.length + ' Ziele';
+    }
     if (q.ready) return 'Zur Gildenhalle';
     if (q.goal && knownTerms(s, s.quests[q.id])) return q.goal.split(' · ')[0];
     return null;

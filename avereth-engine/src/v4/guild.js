@@ -1,6 +1,6 @@
 // Runtime V4: the Adventurers' Guild as engine procedure (docs/RUNTIME_V4_PLAN.md §6.3, §6.4). Everything here is
 // engine_resolution in the authority matrix (src/v4/firewall.js): the registration and its canon fee, the plate, the
-// board and its listings (from the Board generator, validated and booked before the narrator describes them), the
+// board and its listings (planned and booked locally before the narrator describes them), the
 // acceptance with its contract slip, the turn-in with the proof check, the payout, Quest XP, the contract count and
 // the promotion. The narrator only tells what the engine booked; the extractor's deltas cannot change any of it.
 import { rulesetOf as deliveryRuleset, speciesAnchor, speciesMatches } from '../content.js';
@@ -19,9 +19,9 @@ import { slug, normText, hash32, formatClock } from '../util.js';
 import { itemProfile, pieceReturn } from './items.js';
 import { placeLabel, placeWords } from './place_book.js';
 import { hallOf, hallOfSettlement, settlementOf, realmOf, heldBy, membership, listingsOf, listedToday, boardKey, today, contracts, supportedRanks, placeName, validEncounterLevels, namesKind, namesPeople, peopleNamed, sameKinds, namesYoung, sameSpecies, OUTCOME_NOTE, progressKey, umlandOf, lineage, kindOf, familyOf, sameFamily } from './domain.js';
-import { isV2, recoverableWhy } from './contract_terms.js';
+import { isV2 } from './contract_terms.js';
 import { contractKeys, contractId, bookOffer } from './quests/core.js';
-import { goalState, perfBase, fullTiers, windowEnd } from './objectives.js';
+import { goalState, perfBase, windowEnd } from './objectives.js';
 import { blockOf } from './quests/blocks.js';
 import { SITE, anchorsHere, wornByPc } from './anchors.js';
 import { KNOWN, boardPlaceEvents } from './known.js';
@@ -173,8 +173,8 @@ export function acceptContract(s, content, q, emit, { step } = {}) {
     // .282 K3 (GPT-281-E12-02): the thing of a listed contract v2, handed to the Guild or gone for good since it was
     // listed, cannot be recovered: the listing is withdrawn (the one way a listing leaves its board), nothing is taken
     if (isV2(q) && q.status === 'listed') {
-        for (const id of Object.values(q.anchors || {})) {
-            const why = s.anchors?.[id]?.kind === 'object' ? recoverableWhy(s, s.anchors[id]) : null;
+        for (const o of q.objectives || []) {
+            const why = blockOf(o.block)?.acceptWhy?.(s, content, q, o);
             if (!why) continue;
             listingsGone(s, [q.id], 'withdrawn', 'board', emit);
             return { ok: false, reason: `${why}; the Guild withdraws the notice` };
@@ -646,6 +646,7 @@ function windowText(q, o) {
     if (!o.window) return '';
     const end = windowEnd(q, o);
     const span = o.window.end >= 120 && o.window.end % 60 === 0 ? `${o.window.end / 60} hours` : `${o.window.end} minutes`;
+    if (o.window.judge === 'hold') return end === null ? ` · continuously for ${span} after he takes it` : ` · continuously until ${formatClock(end)}`;
     if (end === null) return o.window.judge === 'at' ? ` · to hold for ${span} after he takes it` : ` · within ${span} of taking it`;
     return o.window.judge === 'at' ? ` · held until ${formatClock(end)}` : ` · by ${formatClock(end)}`;
 }
@@ -653,7 +654,7 @@ const objectiveLine = (o, q = null) => blockOf(o.block)?.line(o, q) ?? `${o.bloc
 export function objectiveText(q) {
     const objectives = q?.objectives || [];
     if (!objectives.length) return 'the stated objective';
-    if (isV2(q)) return objectives.map((o) => objectiveLine(o, q)).join('; ');
+    if (isV2(q)) return objectives.map((o) => objectiveLine(o, q) + windowText(q, o)).join('; ');
     return objectives.map((o) => {
         const where = o.where ? ` at ${o.where}` : '';
         return `${String(o.verb || 'DO').toUpperCase()} ${amountText(o)}${where}`.replace(/\s+/g, ' ').trim();
@@ -831,7 +832,7 @@ export function contractReady(s, content, q, { c = false } = {}) {
     if (isV2(q)) {
         const g = goalState(s, content, q);
         if (!g.ready) return { ok: false, mode: g.impossible ? 'v2_impossible' : 'v2_open', reason: Object.values(g.objectives).filter((x) => !x.met).map((x) => x.why).join('; ') || 'the goal is not met', consume: [] };
-        return { ok: true, mode: 'v2_full', reason: null, consume: handedOver(q, g), perf: g.perf };
+        return { ok: true, mode: 'v2_full', reason: null, consume: handedOver(q, g, g.full), perf: g.perf };
     }
     // Patch 8: a contract to clear a level of a Dungeon is done when he cleared it (the engine's level state, his credit)
     const clear = c ? clearDone(s, q) : null;
@@ -901,7 +902,7 @@ export function contractSettlement(s, content, q, { partial = false } = {}) {
     const tier = q.tiers?.partial || null;
     const taken = (ids) => handedOver(q, g, ids);
     if (g.ready) {
-        const alt = fullTiers(q).find((a) => a.length && a.every((id) => g.objectives[id]?.met)) || [];
+        const alt = g.full;
         return { ok: true, mode: 'v2_full', result: 'full', tier: 'full', amounts: q.settle?.full || { pay_gold: 0, xp: 0 }, consume: taken(alt), perf: g.perf, reason: null };
     }
     const reason = Object.values(g.objectives).filter((x) => !x.met).map((x) => x.why).filter(Boolean).join('; ') || 'the goal is not met';

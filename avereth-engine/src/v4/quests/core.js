@@ -146,11 +146,13 @@ export function worldView(s, content, { branch, rank, day = today(s) }) {
                     const f = x.floors[n], run = livingOf(s, id) ? x.run?.floors?.[n] : null;
                     const spec = f.slots.find((sl) => sl.role === 'boss') || f.slots.find((sl) => sl.role === 'guard') || null;
                     const now = spec && run ? run.slots.find((sl) => sl.id === spec.id) : null;
-                    const end = (e) => !e || e.status === 'dead' || !!e.fled || !!e.surrendered_to;
+                    // In a formation only its first member is the head (living.js floorRun, slot events).
+                    const head = now?.entities?.length ? s.entities[now.entities[0]] : null;
+                    const gone = now?.taken || (now?.entities?.length && (!head || head.status === 'dead' || head.fled || head.surrendered_to));
                     out.push({ dungeon: id, name: p.name, floor: n, rank: levelRank(c, n), cleared: run?.cleared || null, instance: run?.instance || null,
                         head: spec ? { slot: spec.id, role: spec.role, name: spec.name || null, species: [].concat(spec.species)[0] || null,
                             level: (f.spans[spec.role] || f.spans.minion)[0],
-                            gone: !!(now && (now.taken || (now.entities.length && now.entities.every((e) => end(s.entities[e]))))) } : null });
+                            gone: !!gone } : null });
                 }
             }
             return out;
@@ -235,7 +237,7 @@ function builders(w) {
         recover(site, thing, { partial = true } = {}) {
             const name = String(thing?.name || '').trim();
             const lost = { block: 'RECOVER', keys: [`thing:${site.atlas || site.place}:${normText(name)}`], site, thing: { name, desc: thing?.desc || null } };
-            return offer([{ block: 'REACH', keys: [siteKey(site)], site }, lost], {
+            return offer([{ block: 'REACH', keys: [siteKey(site)], site, searchOnly: true }, lost], {
                 level: w.dangerAt(site), qtype: 'minor', scope: 0.3, partial: partial ? { name: `${site.name} searched`, needs: [0] } : null,
                 frame: { title: cap(`${name} lost at ${site.name}`), client: thing?.client || 'the Guild desk', why: thing?.why || `it was lost at ${site.name}` },
             });
@@ -244,14 +246,40 @@ function builders(w) {
         combine(...items) {
             const opts = items.length && !Array.isArray(items.at(-1)?.parts) ? items.pop() : {};
             const parts = [];
-            for (const p of items.flatMap((o) => o.parts)) if (!parts.some((x) => x.block === p.block && x.keys.join() === p.keys.join())) parts.push(p);
-            for (const b of new Set(parts.map((p) => p.block))) if (blockOf(b).single && parts.filter((p) => p.block === b).length > 1) throw new Error(`combine: at most one ${b} per contract`);
+            for (const p of items.flatMap((o) => o.parts)) {
+                const i = parts.findIndex((x) => x.block === p.block && x.keys.length === p.keys.length && x.keys.every((k, j) => k === p.keys[j]));
+                if (i < 0) parts.push(p);
+                // The explicit trip wins over the search hint in either order. Never silently lose a deadline or count.
+                else if (parts[i].searchOnly && !p.searchOnly) parts[i] = p;
+                else if (!p.searchOnly && (parts[i].window?.end !== p.window?.end || parts[i].window?.judge !== p.window?.judge || parts[i].qty !== p.qty))
+                    throw new Error(`combine: conflicting terms for ${p.block}`);
+            }
+            const bad = partsWhy(parts);
+            if (bad) throw new Error(`combine: ${bad}`);
             return offer(parts, {
                 level: Math.max(...items.map((o) => o.level)), qtype: QTYPES[Math.max(...items.map((o) => QTYPES.indexOf(o.qtype)))],
                 scope: Math.min(1, items.reduce((n, o) => n + o.scope, 0)), frame: { ...items[0].frame, ...(opts.frame || {}) }, partial: opts.partial || null,
             });
         },
     };
+}
+
+// Contract-wide credit (hunt, clear, target) must never be overwritten by a second part, even via w.offer.
+function partsWhy(parts, partial) {
+    if (!Array.isArray(parts) || !parts.length) return 'an offer needs parts';
+    if (partial && (!Array.isArray(partial.needs) || !partial.needs.length ||
+        partial.needs.some((i) => !Number.isInteger(i) || i < 0 || i >= parts.length) ||
+        parts.every((p, i) => p.searchOnly || partial.needs.includes(i)))) return 'invalid partial tier';
+    const seen = new Set();
+    for (const p of parts) {
+        const b = blockOf(p.block);
+        if (!b) return `no block ${p.block}`;
+        if (b.single && seen.has(p.block)) return `at most one ${p.block} per contract`;
+        seen.add(p.block);
+        const why = windowWhy(p.window, b);
+        if (why) return why;
+    }
+    return null;
 }
 
 // ------------------------------------------------------------------------------------------------ availability
@@ -290,10 +318,12 @@ export function boundConflict(s, q) {
  */
 export function offerWhy(w, o, bound) {
     if (!Number.isInteger(o.level) || !inRank(w.content, w.rank, o.level)) return `level ${o.level} is not ${w.rank} work`;
+    const bad = partsWhy(o.parts, o.partial);
+    if (bad) return bad;
     const taken = o.keys.find((k) => bound.has(k));
     if (taken) return `${taken} is bound`;
     for (const p of o.parts) {
-        const why = windowWhy(p.window) || blockOf(p.block)?.why?.(w, p);
+        const why = blockOf(p.block)?.why?.(w, p);
         if (why) return why;
     }
     return null;
@@ -322,9 +352,9 @@ const neverTook = (s) => !contracts(s).some((q) => (q.history || []).some((h) =>
  * The new notices of a board (Fachplan §4.3), a pure function of the campaign seed, branch, rank, day and state:
  * 1. his first F board: one manageable fight (one animal of a population whose window ends at rules guild.board.start_level
  *    or lower, the weakest body first; binding, whatever the families weigh);
- * 2. one clearance where a level is available and none hangs;
+ * 2. one Dungeon job (clearance or head, by weight) where available and none hangs;
  * 3. weighted draws without replacement (family weight × offer weight) up to need.missing, never one identity twice;
- * 4. a combat contract besides the clearance (the hardest available one in place of the last other notice).
+ * 4. a combat contract besides the Dungeon job (the hardest available one in place of the last other notice).
  * No player level, no quota per family. need: {branch, rank, day, missing, have: [ids of notices hanging today]}.
  * @returns {{offers: object[], pool: number, ms: number, refused: string[]}}
  */
@@ -340,15 +370,23 @@ export function planBoard(s, content, need, families) {
         if (f.ranks && !f.ranks.includes(need.rank)) continue;
         const fw = Number.isFinite(weights[f.id]) ? weights[f.id] : f.weight ?? 1;
         if (!(fw > 0)) continue;
-        let made;
-        try { made = f.offers(w) || []; } catch (e) { refused.push(`${f.id}: ${e.message}`); continue; }
-        for (const o of made) if (o?.parts?.length && !offerWhy(w, o, bound)) pool.push({ ...o, family: f.id, weight: fw * (o.weight ?? 1) });
+        try {
+            const made = f.offers(w);
+            if (!Array.isArray(made)) throw new Error('offers must return an array');
+            const candidates = [];
+            for (const o of made) {
+                if (!o?.parts?.length || !Array.isArray(o.keys)) throw new Error('offer needs parts and keys');
+                const weight = fw * (o.weight ?? 1);
+                if (Number.isFinite(weight) && weight > 0 && !offerWhy(w, o, bound)) candidates.push({ ...o, family: f.id, weight });
+            }
+            pool.push(...candidates);
+        } catch (e) { refused.push(`${f.id}: ${e.message}`); }
     }
     const hanging = (need.have || []).map((id) => s.quests[id]).filter(Boolean);
     const chosen = [];
     const free = (o) => !chosen.some((c) => c.keys.some((k) => o.keys.includes(k)));
-    const isClear = (o) => o.parts.some((p) => p.block === 'CLEAR');
-    const fight = (o) => o.combat && !isClear(o);
+    const dungeon = (o) => (o.parts || o.objectives || []).some((p) => blockOf(p.block)?.dungeon);
+    const fight = (o) => o.combat && !dungeon(o);
     const z = (...k) => share(s, [need.branch, need.rank, need.day, ...k].join('|'));
     const want = Math.max(0, need.missing ?? content.rules.guild.board?.size ?? 5);
     const start = content.rules.guild.board?.start_level ?? 4; // the highest level of the first board's fight (0: none)
@@ -364,20 +402,20 @@ export function planBoard(s, content, need, families) {
         const ties = sorted.filter((o) => cmp(o, sorted[0]) === 0);
         if (ties.length) chosen.push({ ...ties[Math.floor(z('start') * ties.length)], start: true });
     }
-    // 2. one clearance
-    if (chosen.length < want && !hanging.some((q) => q.clear)) {
-        const clears = pool.filter((o) => isClear(o) && free(o));
-        if (clears.length) chosen.push(draw(clears, z('clear')));
+    // 2. one Dungeon slot, including notices still hanging from a previous day
+    if (chosen.length < want && !hanging.some(dungeon)) {
+        const jobs = pool.filter((o) => dungeon(o) && free(o));
+        if (jobs.length) chosen.push(draw(jobs, z('dungeon')));
     }
     // 3. weighted draws up to the size
-    let rest = pool.filter((o) => !isClear(o));
+    let rest = pool.filter((o) => !dungeon(o));
     for (let i = 0; chosen.length < want; i++) {
         rest = rest.filter(free);
         if (!rest.length) break;
         chosen.push(draw(rest, z('draw', i)));
     }
-    // 4. a further combat contract besides the clearance
-    if (!chosen.some(fight) && !hanging.some((q) => !q.clear && (q.hunt || q.target))) {
+    // 4. a further combat contract besides the Dungeon job
+    if (!chosen.some(fight) && !hanging.some((q) => !dungeon(q) && q.objectives?.some((o) => blockOf(o.block)?.combat))) {
         const alt = pool.filter((o) => fight(o) && free(o)).sort((a, b) => b.level - a.level || (a.keys[0] < b.keys[0] ? -1 : 1))[0];
         const swap = [...chosen].reverse().find((o) => !o.combat);
         if (alt && swap) chosen.splice(chosen.indexOf(swap), 1, alt);
@@ -427,7 +465,12 @@ function placesOf(s, emit, booked) {
  * The terms and the reward are fixed here (settle); nothing of them is read again from a text.
  * @returns {{id: string}|{error: string}}
  */
-export function bookOffer(s, content, need, o, id, emit, booked = new Map()) {
+export function bookOffer(s, content, need, o, id, publish, stock = new Map()) {
+    const bad = partsWhy(o.parts, o.partial);
+    if (bad) return { error: bad };
+    // A block may refuse after an earlier part prepared a place or anchor. Publish only a complete contract.
+    const pending = [], booked = new Map(stock);
+    const emit = (event) => pending.push(event);
     const pl = placesOf(s, emit, booked);
     const objectives = [], anchors = {}, anchor_terms = {}, extra = {};
     // the booking context a block's book(b, part) writes into (./blocks.js)
@@ -451,8 +494,10 @@ export function bookOffer(s, content, need, o, id, emit, booked = new Map()) {
         const block = blockOf(p.block);
         if (!block) return { error: `no block ${p.block}` };
         b.part = p;
+        const before = objectives.length;
         const r = block.book(b, p);
         if (r?.error) return { error: r.error };
+        if (objectives.length !== before + 1 || objectives[before].block !== p.block) return { error: `${p.block} must book its own objective once` };
     }
     for (const bid of new Set(o.parts.map((p) => p.block))) blockOf(bid).finish?.(b);
     const reward = contractReward(content, o, s);
@@ -462,7 +507,7 @@ export function bookOffer(s, content, need, o, id, emit, booked = new Map()) {
     const x = extra.dungeon ? livingOf(s, extra.dungeon) : null;
     const renews = x ? Math.floor((x.cycle_start + x.reset_min) / 1440) + 1 : Infinity;
     const until = Math.max(need.day, Math.min(need.day + hold - 1, renews - 1));
-    const goal = objectives.map((g) => blockOf(g.block).result(g));
+    const goal = objectives.filter((g) => !g.searchOnly).map((g) => blockOf(g.block).result(g));
     const quest = {
         id, title: String(o.frame?.title || 'Guild contract').slice(0, 80), kind: 'guild_contract', client: String(o.frame?.client || '').slice(0, 80) || null, giver: null,
         rank: need.rank, level: o.level, qtype: o.qtype, payout_gold: reward.pay_gold, reward: `${reward.pay_gold} gold`,
@@ -474,6 +519,8 @@ export function bookOffer(s, content, need, o, id, emit, booked = new Map()) {
         schedule: { starts_at: null, deadline: null }, status: 'listed', taker: null, history: [{ turn: s.turn, minute: s.clock.minute, status: 'listed' }],
         details: [], notes: [],
     };
-    emit({ t: 'quest.created', d: { quest } });
+    pending.forEach(publish);
+    for (const [key, place] of booked) stock.set(key, place);
+    publish({ t: 'quest.created', d: { quest } });
     return { id };
 }

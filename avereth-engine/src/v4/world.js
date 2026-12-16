@@ -49,7 +49,7 @@ import {
 } from './domain.js';
 import { takeOver, isArea, habitatOf, lifeStageOf, populationOf } from './population.js'; // Arch-P3/4 fix (§13.4.3): isArea for a halt out in his area; T5: the area of a halt
 import { completeContract, settlementSplit, contractReady, contractSettlement, reportEvents, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, openRegistration, countShort, tallyText, isHunt, statusCorrection, slipMarks, listingsGone, impossibleEvents } from './guild.js';
-import { latchEvents, isHalt, goalState, windowEvents } from './objectives.js';
+import { latchEvents, isHalt, goalState, windowEvents, watchWindows } from './objectives.js';
 import { bindAnchorEvents, anchorName } from './anchors.js';
 import { heldEvents, taggedThing, searchFailedNow } from './recovery.js';
 import { isV2 } from './contract_terms.js';
@@ -445,6 +445,11 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
      * settlement; none in a Dungeon, out in an area or on the road. */
     const homeFor = (role, at) => placeBoundHome(s, role, at);
     let companyMove = null;
+    const watch = watchWindows(s, content, (judgement) => {
+        const owner = step;
+        step = { kind: 'engine' };
+        try { emit(judgement); } finally { step = owner; }
+    });
     const emit = (e) => {
         if (dice.n !== s.rng.n) e.rng_to = dice.n;
         const checked = OWNERSHIP_ASSERT && step.kind === 'delta';
@@ -464,6 +469,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             if (!boundAtStart.has(e.d.id)) pulseArrivedNpcs.add(e.d.id);
         }
         events.push(e);
+        watch(e);
         // .282 K3 (GPT-281-E12-04): who went with him at each move of this reply – the members following and present
         // after it, as they come in with him, until the next move or the next change of the party (a member leaves, joins,
         // dies): the work of an objective the move meets is theirs, never of a group that is with him later (latch)
@@ -597,12 +603,12 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     // arrival time (until now a flat arrival time more: 15 + 7 + 15 for one walk of the town, movement_chain T11)
     let haltPlaceTold = false;
     const haltedNow = () => (haltIndex !== null && !haltOpen) || events.some(isHalt);
-    const latch = () => {
+    const latch = (arriving = false) => {
         const prev = step;
         step = { kind: 'engine' };
         // Nutzertest D4 (ENT-431): a contract's thing that came into his hands in this reply (recovery.js heldEvents)
         if (cPath && rulesetOf(s) >= 2) for (const e of heldEvents(s, events, { halted: haltedNow() })) emit(e);
-        for (const e of latchEvents(s, events, { haltAt: haltIndex, company: (i) => companyAt.get(i) })) {
+        for (const e of latchEvents(s, events, { haltAt: haltIndex, arriving, company: (i) => companyAt.get(i) })) {
             emit(e);
             // .281 Etappe 12 Teil C (D1a; Fachplan D §10.1): a latched objective is work of Alaric and of the members of
             // his party actually with him (following, present, alive), its source its performance key (party_rewards.js)
@@ -3279,7 +3285,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     if (cPath) syncEvents(s, content, emit, { touch: [trueDungeonOf(s, s.scene.at)] });
     latch(); // .281 D1a: what this reply's arrivals achieved, before the slip shows it
     // .281 Etappe 12 Teil C (D1a; Fachplan D §8.4 N12): a contract v2 whose goal this reply made impossible; no payment
-    // Questarchitektur (research 11 §3): an objective's time window judged at the end of the reply, before its impossibility
+    // Questarchitektur (research 11 §3): finalize windows after ordered event goals, before failing a contract
     if (cPath) windowEvents(s, content, emit);
     if (cPath) impossibleEvents(s, content, emit);
     if (cPath) slipMarks(s, content, emit);
@@ -3317,6 +3323,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     }
     const fightFrom = events.length;
     const opened = openCommitted(s, content, dice, emit, { hold: false, c: cPath });
+    if (cPath && opened?.records?.length) latch();
     if (opened) opened.from = fightFrom;
     if (cPath && !opened) openEquipmentStock(s, content, emit);
     // .280 (Fable F4, ENT-312): the window's unseen lasts as long as the reply that tells it: a group that came on the
@@ -4587,7 +4594,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         const hall = hallOf(s, id);
         if (hall) {
             arrivedHall = hall;
-            latch(); // .281 D1a (GPT-D-01): an arrival at a contract's place earlier in this reply counts for the turn-in here
+            latch(true); // .281 D1a (GPT-D-01): an arrival at a contract's place earlier in this reply counts for the turn-in here
             // §4.2/6 (P2): an arrival no way is credited with settles no condition of a way
             for (const k of conditionals.filter((x) => !x.done && x.condition === 'arrive_guild_hall')) {
                 // Prototype C (4.3.0-c.5): a contract taken or a board read at its own hall waits for that hall

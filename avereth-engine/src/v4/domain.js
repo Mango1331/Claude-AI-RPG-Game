@@ -378,12 +378,12 @@ export function applyDomainEvent(state, e) {
             const q = state.quests[d.id];
             if (!q) throw new Error(`unknown quest ${d.id}`);
             const o = (q.objectives || []).find((x) => x.id === d.objective);
-            if (q.latched?.[d.objective]) break;
+            if (q.latched?.[d.objective] || q.impossible?.[d.objective]) break;
             if (!o || q.status !== 'active' || d.state !== 'met') {
                 q.audit = [...(q.audit || []), `quest.objective ${d.objective} refused at turn ${state.turn} (${q.status})`].slice(-5);
                 break;
             }
-            q.latched = { ...(q.latched || {}), [d.objective]: { turn: d.turn ?? state.turn, minute: state.clock.minute, seq: d.seq ?? null, at: d.at ?? null, by: d.by ?? null, perf: d.perf ?? null } };
+            q.latched = { ...(q.latched || {}), [d.objective]: { turn: d.turn ?? state.turn, minute: d.minute ?? state.clock.minute, seq: d.seq ?? null, at: d.at ?? null, by: d.by ?? null, perf: d.perf ?? null } };
             break;
         }
         case 'quest.impossible': {
@@ -398,7 +398,7 @@ export function applyDomainEvent(state, e) {
                 q.audit = [...(q.audit || []), `quest.impossible ${d.objective} refused at turn ${state.turn} (${q.status})`].slice(-5);
                 break;
             }
-            q.impossible = { ...(q.impossible || {}), [d.objective]: { turn: d.turn ?? state.turn, minute: state.clock.minute, cause: d.cause ?? null, why: d.why ?? null } };
+            q.impossible = { ...(q.impossible || {}), [d.objective]: { turn: d.turn ?? state.turn, minute: d.minute ?? state.clock.minute, cause: d.cause ?? null, why: d.why ?? null } };
             break;
         }
         case 'quest.detailed': {

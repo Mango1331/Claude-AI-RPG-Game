@@ -20,7 +20,7 @@ export const FAMILIES = [hunt, clear, head, recover, composite];
 /** The families a board draws from: the registered ones and those the content adds (same id: the content's wins). */
 export function familiesOf(content) {
     const extra = Array.isArray(content?.quest_families) ? content.quest_families : [];
-    const ids = new Set(extra.map((f) => f.id));
+    const ids = new Set(extra.map((f) => f?.id));
     return [...FAMILIES.filter((f) => !ids.has(f.id)), ...extra];
 }
 

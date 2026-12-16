@@ -1,7 +1,7 @@
 // Questarchitektur (research 09/10): the few targeted tests of the engine's board and its quest families. What the
 // historic board tests checked of the removed generator (prompt, parse, repair, profiles, quotas) has no subject any more;
 // what they protected is checked here once, on the engine's own board:
-//   the board without a model call · the binding rules (the first board's manageable fight, a clearance where one is
+//   the board without a model call · the binding rules (the first board's manageable fight, a Dungeon job where one is
 //   available, a further fight besides it) over many seeds · no identity twice · the same state gives the same board ·
 //   a family registered by content, booked and settled like the reference families · a family's weight 0 pauses it ·
 //   the terms fixed at publication · the single target (TARGET): only that individual, only his own fight after he took it ·
@@ -17,9 +17,14 @@ import { applyEvent } from '../../src/state.js';
 import { setFactEvents } from '../../src/knowledge.js';
 import { today } from '../../src/v4/domain.js';
 import { FAMILIES, familiesOf, familyWhy, planBoard, bookOffer, worldView, contractKeys, contractReward, defineBlock, blockOf, blockWhy, BLOCKS, offerWhy } from '../../src/v4/quests/index.js';
-import { goalState, latchEvents, windowEvents, evaluate } from '../../src/v4/objectives.js';
-import { contractSettlement, contractReady, goalText, objectiveText, impossibleEvents } from '../../src/v4/guild.js';
+import { goalState, latchEvents, windowEvents, watchWindows, evaluate } from '../../src/v4/objectives.js';
+import { acceptContract, completeContract, contractSettlement, contractReady, goalText, objectiveText, impossibleEvents } from '../../src/v4/guild.js';
 import { termsProblems } from '../../src/v4/contract_terms.js';
+import { questsModel } from '../../src/ui/model/panes.js';
+import { establishEvents, waiverOf } from '../../src/v4/living.js';
+import { takeOver } from '../../src/v4/population.js';
+import { playerTurnV4, replyTurnV4 } from '../../src/v4/turn.js';
+import { turnContext } from '../../src/engine.js';
 import { lineage } from '../../src/v4/domain.js';
 
 /** content with other board weights (and families), the product content untouched */
@@ -60,14 +65,15 @@ test('the first board: engine notices only, no model call; its binding rules hol
     const startFight = first.filter((q) => q.source.start);
     assert.equal(startFight.length, 1, 'one manageable fight on his first board');
     assert.ok(startFight[0].hunt.levels[1] <= content.rules.guild.board.start_level && startFight[0].objectives[0].qty === 1);
-    assert.equal(first.filter((q) => q.clear).length, 1, 'one clearance (a level is available)');
-    assert.ok(first.some((q) => !q.clear && (q.hunt || q.target)), 'a fight besides the clearance');
+    assert.equal(first.filter((q) => q.clear || q.target).length, 1, 'one Dungeon job');
+    assert.ok(first.some((q) => q.hunt), 'a fight besides the Dungeon job');
     const keys = first.flatMap((q) => contractKeys(start.g.state(), q));
     assert.equal(new Set(keys).size, keys.length, 'no identity twice');
 });
 
 test('the binding rules over 60 seeds; the same state and seed give the same board', () => {
     const fams = familiesOf(content);
+    const jobs = new Set();
     for (let seed = 1; seed <= 60; seed++) {
         const s = blank(seed);
         const a = planBoard(s, content, need(s), fams);
@@ -76,13 +82,16 @@ test('the binding rules over 60 seeds; the same state and seed give the same boa
         assert.equal(a.offers.length, content.rules.guild.board.size, `seed ${seed}`);
         assert.equal(a.offers.filter((o) => o.start).length, 1, `seed ${seed}: the first board's fight`);
         assert.ok(a.offers.find((o) => o.start).level <= content.rules.guild.board.start_level, `seed ${seed}`);
-        assert.equal(a.offers.filter((o) => o.parts.some((p) => p.block === 'CLEAR')).length, 1, `seed ${seed}: one clearance`);
-        assert.ok(a.offers.some((o) => o.combat && !o.parts.some((p) => p.block === 'CLEAR')), `seed ${seed}: a fight besides it`);
+        const dungeon = a.offers.filter((o) => o.parts.some((p) => ['CLEAR', 'TARGET'].includes(p.block)));
+        assert.equal(dungeon.length, 1, `seed ${seed}: one Dungeon job`);
+        jobs.add(dungeon[0].family);
+        assert.ok(a.offers.some((o) => o.combat && o !== dungeon[0]), `seed ${seed}: a fight besides it`);
         const keys = a.offers.flatMap((o) => o.keys);
         assert.equal(new Set(keys).size, keys.length, `seed ${seed}: no identity twice`);
         const [lo, hi] = content.rules.guild.rank_levels.Novice;
         assert.ok(a.offers.every((o) => o.level >= lo && o.level <= hi), `seed ${seed}: Novice work only (rules guild.rank_levels)`);
     }
+    assert.deepEqual([...jobs].sort(), ['clear', 'head']);
 });
 
 test('a family registered by content is drawn, booked and settled like the reference families; a bad one is named', () => {
@@ -170,7 +179,7 @@ test('a new kind of work by registration alone: a block (defineBlock) and a fami
     } finally { BLOCKS.delete('SIGHT'); }
 });
 
-test('the time window of an objective: judged by the core for any block; by its end (met in time stays met, the reply that crosses the end counts, later impossible) and held to its end', () => {
+test('the time window of an objective: judged by the core for any block; by its end (met in time stays met, no grace after the deadline) and held to its end', () => {
     // CALM: a toy block, a place left in peace (tags: troubled → not yet, burnt → never); it knows nothing of time
     defineBlock({
         // its terms on the objective itself (o.place), not on a contract field: the block may stand twice in a contract
@@ -196,14 +205,19 @@ test('the time window of an objective: judged by the core for any block; by its 
             const o = w.offer([{ block: 'CALM', keys: [`calm:${place}`], place, window: { end, judge } }], { level: lo, qtype: 'standard', scope: 0.3, frame: { title: `Keep the peace ${++n}` } });
             const q = book(s, content, o, `quest.window_probe_${n}`);
             assert.deepEqual(q.objectives[0].window, { end, judge }, 'the window is a term of the contract');
-            assert.match(goalText(s, content, q), judge === 'at' ? / · to hold for \d+ (hours|minutes) after he takes it$/ : / · within \d+ (hours|minutes) of taking it$/);
-            const tag = (tags) => applyEvent(s, { t: 'place.updated', d: { id: place, set: { tags } } });
-            const pass = (m) => { s.turn += 1; s.clock.minute += m; };
-            const judgeNow = () => { const out = []; windowEvents(s, content, (e) => { out.push(e); applyEvent(s, e); }); impossibleEvents(s, content, (e) => { out.push(e); applyEvent(s, e); }); return out.map((e) => e.t); };
+            assert.match(goalText(s, content, q), judge === 'hold' ? /continuously for/ : judge === 'at' ? / · to hold for \d+ (hours|minutes) after he takes it$/ : / · within \d+ (hours|minutes) of taking it$/);
+            const out = [];
+            const emit = (e) => { out.push(e); applyEvent(s, e); };
+            const watch = watchWindows(s, content, emit);
+            const event = (e) => { applyEvent(s, e); watch(e); };
+            const tag = (tags) => event({ t: 'place.updated', d: { id: place, set: { tags } } });
+            const pass = (minutes) => event({ t: 'time.advanced', d: { minutes } });
+            const judgeNow = () => { windowEvents(s, content, emit); impossibleEvents(s, content, emit); return out.splice(0).map((e) => e.t); };
             const st = () => evaluate(s, content, s.quests[q.id], s.quests[q.id].objectives[0]);
             pass(5);
-            applyEvent(s, { t: 'quest.status', d: { id: q.id, to: 'active', taker: 'pc' } });
-            assert.match(goalText(s, content, s.quests[q.id]), judge === 'at' ? / · held until Day \d+/ : / · by Day \d+/);
+            if (judge === 'by') tag(['troubled']);
+            event({ t: 'quest.status', d: { id: q.id, to: 'active', taker: 'pc' } });
+            assert.match(goalText(s, content, s.quests[q.id]), judge === 'hold' ? /continuously until/ : judge === 'at' ? / · held until Day \d+/ : / · by Day \d+/);
             return { s, q, tag, pass, judgeNow, st, ready: () => goalState(s, content, s.quests[q.id]).ready, status: () => s.quests[q.id].status };
         };
         // by: met in time latches and stays met
@@ -214,7 +228,7 @@ test('the time window of an objective: judged by the core for any block; by its 
         assert.deepEqual([x.st().met, x.judgeNow()], [true, ['quest.objective']]);
         x.tag(['troubled']); x.pass(60);
         assert.deepEqual([x.ready(), x.judgeNow(), x.status()], [true, [], 'active'], 'met in time stays met');
-        // by: the reply that crosses the end counts; one after it is too late
+        // by: an earlier success survives a jump; the same events in the opposite order fail
         x = run('by', 60);
         x.tag(['troubled']); x.pass(30); x.judgeNow();
         x.tag([]); x.pass(45);
@@ -224,6 +238,25 @@ test('the time window of an objective: judged by the core for any block; by its 
         assert.deepEqual([x.st().impossible, x.judgeNow(), x.status()], [true, ['quest.impossible', 'quest.status'], 'failed']);
         x.tag([]);
         assert.equal(x.st().met, false, 'too late stays too late');
+        x = run('by', 60);
+        x.pass(60); x.tag([]); x.tag(['troubled']);
+        assert.deepEqual([x.judgeNow(), x.ready()], [['quest.objective'], true], 'exact deadline inclusive, transient success');
+        x = run('by', 60);
+        x.pass(61); x.tag([]);
+        assert.deepEqual([x.judgeNow(), x.ready()], [['quest.impossible', 'quest.status'], false], 'late success in this reply');
+        x = run('hold', 60);
+        x.tag(['troubled']); x.tag([]); x.pass(10000);
+        assert.deepEqual([x.judgeNow(), x.ready()], [['quest.impossible', 'quest.status'], false], 'interruption persists');
+        x = run('hold', 60);
+        const end = x.s.clock.minute + 60;
+        x.pass(10000); x.tag(['troubled']);
+        assert.deepEqual([x.judgeNow(), x.ready(), x.q.latched.o1.minute], [['quest.objective'], true, end], 'one long jump');
+        x = run('at', 60);
+        x.tag(['troubled']); x.tag([]); x.pass(61); x.tag(['troubled']);
+        assert.deepEqual([x.judgeNow(), x.ready()], [['quest.objective'], true], 'only the endpoint matters');
+        x = run('at', 60);
+        x.tag(['burnt']); x.tag([]); x.pass(61);
+        assert.deepEqual([x.judgeNow(), x.ready()], [['quest.impossible', 'quest.status'], false], 'an irreversible loss persists');
         // at: never met before its end; held to it, met; not held then, impossible; its block impossible, at once
         x = run('at', 120);
         x.pass(60);
@@ -334,6 +367,11 @@ test('TARGET: the head of a level only, his own fight after he took the contract
     s.turn += 1; s.clock.minute += 5;
     applyEvent(s, { t: 'quest.status', d: { id: q.id, to: 'active', taker: 'pc' } });
     assert.equal(met(), false, 'an end before the contract');
+    assert.equal(questsModel(s, c).find((x) => x.id === q.id)?.target, lv.dungeon);
+    s.dungeons = { [lv.dungeon]: { gate: { contract_free: true } } };
+    assert.equal(waiverOf(s, c, lv.dungeon)?.id, q.id);
+    s.dungeons[lv.dungeon].gate.contract_free = false;
+    assert.equal(waiverOf(s, c, lv.dungeon), null);
     s.turn += 1; s.clock.minute += 5;
     being(null);
     assert.equal(met(), false, 'another being of the level');
@@ -341,8 +379,14 @@ test('TARGET: the head of a level only, his own fight after he took the contract
     assert.equal(met(), false, 'another slot');
     being(slot, { by: 'story' });
     assert.equal(met(), false, 'a death the story only tells');
-    being(slot);
+    const id = being(slot);
     assert.equal(met(), true, 'the head in his own fight after he took it');
+    const end = { t: 'entity.status', d: { id, status: 'dead' } };
+    latchEvents(s, [end]).forEach(fold(s));
+    assert.ok(q.latched.o1.perf.endsWith(':probe:' + slot.id));
+    delete s.entities[id];
+    assert.equal(met(), true, 'renewal or removal of the old head cannot undo the credit');
+    assert.deepEqual(latchEvents(s, [end]), []);
 });
 
 test('READY is no turn-in: the engine hunt of his first board, done, is READY and unpaid; away from a hall the turn-in is refused; at the hall it pays once, a second turn-in nothing', async () => {
@@ -366,4 +410,189 @@ test('READY is no turn-in: the engine hunt of his first board, done, is READY an
         assert.deepEqual(settled(g, hunt), [s.quests[hunt.id].settle.full.pay_gold], 'never twice');
         whole(g, 'engine hunt');
     });
+});
+
+test('contract-wide credits reject ambiguous parts on all entry paths, before any booking effects', () => {
+    const s = blank(7), w = worldView(s, content, need(s));
+    const [a, b] = w.populations().map((p) => w.hunt(p));
+    assert.throws(() => w.combine(a, b), /at most one DEFEAT/);
+    const lv = w.levels()[0];
+    for (const o of [a, w.clear(lv), w.head(lv)]) {
+        const bad = w.offer([...o.parts, ...o.parts], o);
+        const reason = offerWhy(w, bad, new Set());
+        assert.match(reason, /at most one/);
+        assert.deepEqual(bookOffer(s, content, need(s), bad, 'quest.invalid', () => assert.fail('partial booking')), { error: reason });
+    }
+});
+
+test('the Dungeon slot respects weights, acceptance conflicts and a resolved head with surviving followers', () => {
+    const s = blank(7), w = worldView(s, content, need(s));
+    const lv = w.levels().find((x) => x.head);
+    for (const family of ['clear', 'head']) {
+        const c = withBoard(content, { weights: { ...ZERO, [family]: 1 } });
+        const jobs = planBoard(s, c, need(s), familiesOf(c)).offers.filter((o) => !o.start);
+        assert.deepEqual(jobs.map((o) => o.family), [family]);
+    }
+    const a = book(s, content, w.head(lv), 'quest.head');
+    const b = book(s, content, w.clear(lv), 'quest.clear');
+    assert.ok(acceptContract(s, content, a, fold(s)).ok);
+    assert.equal(acceptContract(s, content, b, fold(s)).ok, false);
+    establishEvents(s, content, lv.dungeon).forEach(fold(s));
+    const slot = s.dungeons[lv.dungeon].run.floors[lv.floor].slots.find((x) => x.id === lv.head.slot);
+    slot.entities = ['mon.ended', 'mon.standing'];
+    s.entities['mon.ended'] = { status: 'dead' };
+    s.entities['mon.standing'] = { status: 'alive' };
+    assert.ok(w.levels().find((x) => x.dungeon === lv.dungeon && x.floor === lv.floor).head.gone);
+});
+
+test('a search hint never cancels a real trip, even to the same site, in either order', () => {
+    for (const mode of ['optional', 'other', 'same', 'reverse']) {
+        const s = blank(41), w = worldView(s, content, need(s));
+        const [site, other] = w.sites();
+        const lost = w.recover(site, { name: 'amber seal' });
+        const trip = w.reach(mode === 'other' ? other : site);
+        const o = mode === 'optional' ? lost : mode === 'reverse' ? w.combine(trip, lost) : w.combine(lost, trip);
+        const q = book(s, content, o, 'quest.travel');
+        assert.ok(acceptContract(s, content, q, fold(s)).ok);
+        const ref = 'obj.seal';
+        s.anchors[q.anchors.thing].bound = { self: { ref } };
+        s.objects[ref] = { id: ref, name: 'amber seal', holder: { entity: 'pc' } };
+        const mandatory = q.objectives.filter((x) => x.block === 'REACH' && !x.searchOnly);
+        assert.equal(mandatory.length, mode === 'optional' ? 0 : 1);
+        assert.equal(contractSettlement(s, content, q).ok, mode === 'optional');
+        assert.equal(goalText(s, content, q).includes('not needed'), ['optional', 'other'].includes(mode));
+        const pane = questsModel(s, content).find((x) => x.id === q.id);
+        assert.equal(pane.goals.filter((x) => x.optional).length, ['optional', 'other'].includes(mode) ? 1 : 0);
+        assert.equal(pane.goals.filter((x) => x.text.includes('nicht nötig')).length, ['optional', 'other'].includes(mode) ? 1 : 0);
+        if (mandatory.length) {
+            const at = s.anchors[q.anchors[mandatory[0].anchor]].place;
+            assert.equal(pane.target, at);
+            latchEvents(s, [{ t: 'scene.moved', d: { at } }]).forEach(fold(s));
+        }
+        assert.deepEqual(contractSettlement(s, content, q).consume, [{ id: ref, qty: 1 }]);
+    }
+});
+
+test('timed arrivals include the leg, exclude subsequent waits and cannot latch behind a halt or after failure', () => {
+    for (const [travel, expected] of [[59, true], [60, true], [61, false]]) {
+        const s = blank(42), w = worldView(s, content, need(s));
+        const trip = w.reach(w.sites()[0]);
+        trip.parts[0].window = { end: 60, judge: 'by' };
+        const q = book(s, content, trip, 'quest.travel');
+        assert.ok(acceptContract(s, content, q, fold(s)).ok);
+        const start = s.clock.minute;
+        const at = s.anchors[q.anchors.site].place;
+        const move = { t: 'scene.moved', d: { at } };
+        assert.deepEqual(latchEvents(s, [move], { arriving: true }), [], 'desk before travel time');
+        const events = [move, { t: 'time.advanced', d: { minutes: travel, why: 'travel' } }, { t: 'time.advanced', d: { minutes: 120, why: 'wait' } }];
+        events.forEach(fold(s));
+        assert.deepEqual(latchEvents(s, events, { haltAt: 0 }), []);
+        latchEvents(s, events).forEach(fold(s));
+        windowEvents(s, content, fold(s));
+        assert.equal(goalState(s, content, q).ready, expected);
+        if (expected) assert.equal(q.latched.o1.minute, start + travel);
+        else assert.ok(q.impossible.o1);
+        assert.deepEqual(latchEvents(s, events), []);
+    }
+});
+
+test('the real walk from the hall takes 15 minutes, including after a saved event fold', async () => {
+    await withForce(QUIET, async () => {
+        for (const end of [14, 15]) {
+            const s = blank(7), w = worldView(s, content, need(s));
+            const trip = w.reach(w.place(BRANCH));
+            trip.parts[0].window = { end, judge: 'by' };
+            const q = book(s, content, trip, 'quest.timed');
+            assert.ok(acceptContract(s, content, q, fold(s)).ok);
+            assert.match(questsModel(s, content).find((x) => x.id === q.id).goals[0].text, /bis Day/);
+            const p = playerTurnV4(s, content, 'I walk out into town.', { c: true, commands: [{ seq: 1, ...GO(BRANCH, 'I walk out into town') }] });
+            const r = replyTurnV4(p.state, content, { deltas: [], expected: {} });
+            assert.equal(r.state.clock.minute - s.clock.minute, 15);
+            assert.equal(goalState(r.state, content, r.state.quests[q.id]).ready, end === 15);
+            assert.equal(r.state.quests[q.id].status, end === 15 ? 'active' : 'failed');
+            JSON.parse(JSON.stringify([...p.events, ...r.events])).forEach(fold(s));
+            assert.deepEqual(s.quests[q.id], r.state.quests[q.id]);
+        }
+    });
+});
+
+test('an additional registered block controls withdrawal, READY, handover and the actual one-time settlement', () => {
+    defineBlock({
+        id: 'TEST_ITEM',
+        book(b, p) { b.add({ block: p.block, what: 'sample', ref: p.ref }); },
+        keys: (s, q, o) => [o.ref],
+        line: (o) => o.what, result: (o) => o.what,
+        acceptWhy: (s, c, q, o) => s.objects[o.ref] ? null : 'sample unavailable',
+        evaluate: (s, c, q, o) => ({ met: s.objects[o.ref]?.holder?.entity === 'pc', evidence: { ref: o.ref }, perf: o.ref }),
+        handover: (st) => [st.evidence.ref],
+    });
+    try {
+        const s = blank(2), w = worldView(s, content, need(s)), ref = 'obj.test_sample';
+        const make = (name) => book(s, content, w.offer([{ block: 'TEST_ITEM', keys: [ref], ref, window: { judge: 'by', end: 3 } }],
+            { level: 2, frame: { title: name } }), 'quest.' + name);
+        const events = [];
+        const emit = (e) => { events.push(e); applyEvent(s, e); };
+        const gone = make('gone');
+        assert.match(acceptContract(s, content, gone, emit).reason, /sample unavailable/);
+        assert.equal(gone.status, 'withdrawn');
+        const q = make('sample');
+        s.objects[ref] = { id: ref, name: 'sample', kind: 'item', qty: 1, holder: { loc: s.scene.at } };
+        assert.ok(acceptContract(s, content, q, emit).ok);
+        assert.equal(contractReady(s, content, q).ok, false);
+        s.objects[ref].holder = { entity: 'pc' };
+        windowEvents(s, content, emit);
+        assert.ok(q.latched.o1);
+        s.clock.minute += 4;
+        s.objects[ref].holder = { loc: s.scene.at };
+        assert.equal(contractSettlement(s, content, q).ok, false, 'a latch cannot replace the actual goods');
+        s.objects[ref].holder = { entity: 'pc' };
+        assert.deepEqual(contractReady(s, content, q).consume, [{ id: ref, qty: 1 }]);
+        assert.equal(completeContract(s, content, q, emit, { c: true }).ok, true);
+        assert.equal(completeContract(s, content, q, emit, { c: true }).ok, false);
+        assert.equal(s.objects[ref].holder.consumed, 'guild');
+        assert.deepEqual(events.filter((e) => e.t === 'transaction.completed').map((e) => e.d.gold), [q.settle.full.pay_gold]);
+        assert.deepEqual(events.filter((e) => e.t === 'xp.changed' && e.d.quest === q.id).map((e) => e.d.amount), [q.settle.full.xp]);
+    } finally { BLOCKS.delete('TEST_ITEM'); }
+});
+
+test('distant quarry belongs to the reported wild, and the narrator knows its fixed population before an encounter', () => {
+    const s = blank(7), w = worldView(s, content, need(s));
+    const p = w.populations().find((x) => x.site.ring >= 2 && x.levels[0] <= 14);
+    const q = book(s, content, w.hunt(p, { qty: 1 }), 'quest.remote');
+    assert.ok(acceptContract(s, content, q, fold(s)).ok);
+    const { at, area, species, anchor, levels } = q.hunt;
+    assert.ok(lineage(s, at).includes(area));
+    const ctx = turnContext(s, content, { input: 'I set out to find the ' + species, lastReply: '', budget: 2400 });
+    assert.ok(ctx.sections.some((x) => x.name === 'world_populations'));
+    assert.ok(ctx.text.includes(s.places[area].name + ': ' + species + ', body-plan ' + anchor + ', individual levels ' + levels.join('-')));
+    const seen = takeOver(s, at, { species, anchor }, content);
+    assert.deepEqual([seen.habitat, seen.population.levels, seen.population.anchor], [at, levels, anchor]);
+    assert.ok(!lineage(s, s.scene.at).includes(area), 'the hall is outside that region');
+    assert.ok(!Object.values(s.entities).some((e) => e.habitat === at), 'no automatic encounter');
+    for (const habitat of [s.scene.at, seen.habitat]) {
+        const id = 'mon.' + habitat;
+        applyEvent(s, { t: 'entity.created', d: { entity: { id, kind: 'creature', species, anchor, status: 'alive', habitat, at: habitat, profile: { level: levels[0] } } } });
+        applyEvent(s, { t: 'entity.status', d: { id, status: 'dead' } });
+        setFactEvents(s, { s: id, p: 'status', o: 'dead', hard: true, source: { kind: 'engine', encounter: 'enc.remote' } }).forEach(fold(s));
+        assert.equal(goalState(s, content, q).ready, habitat === at);
+    }
+});
+
+test('a refused block leaves no places or anchors and a malformed family cannot break the board', () => {
+    const s = blank(17), w = worldView(s, content, need(s));
+    const broken = { id: 'broken', offers: () => ({}) };
+    const plan = planBoard(s, content, need(s), [broken, ...FAMILIES]);
+    assert.match(plan.refused.join(' '), /broken/);
+    assert.equal(plan.offers.length, need(s).missing);
+    defineBlock({
+        id: 'TEST_REFUSAL', book: () => ({ error: 'refusal' }), keys: () => [],
+        evaluate: () => ({ met: false }), line: () => '', result: () => '',
+    });
+    try {
+        const part = w.offer([{ block: 'TEST_REFUSAL', keys: ['refusal'] }], { level: 2, scope: 0.1 });
+        const o = w.combine(w.reach(w.sites()[0]), part);
+        const stock = new Map(), events = [];
+        assert.deepEqual(bookOffer(s, content, need(s), o, 'quest.refuse', (e) => events.push(e), stock), { error: 'refusal' });
+        assert.deepEqual([stock.size, events], [0, []]);
+    } finally { BLOCKS.delete('TEST_REFUSAL'); }
 });

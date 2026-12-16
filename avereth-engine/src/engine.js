@@ -1,4 +1,5 @@
 import { sharedFight, hasPartner } from './combat_roles.js';
+import { latchEvents, watchWindows } from './v4/objectives.js';
 import { defeatTally } from './v4/guild.js';
 import { recordWork } from './party_rewards.js';
 import { following, membersOf, partyDecision } from './party.js';
@@ -107,10 +108,12 @@ export function playerTurn(state, content, input, { msg = null, intent: parsed =
     const s = clone(state);
     const dice = Dice.from(s);
     const events = [];
+    const watch = c && watchWindows(s, content, (judgement) => emit(judgement));
     const emit = (e) => {
         if (dice.n !== s.rng.n) e.rng_to = dice.n;
         applyEvent(s, e);
         events.push(e);
+        if (watch) watch(e);
     };
     const text = String(input ?? '');
     // the act the message's Intent IR read (src/ir.js), else read here: the same parse of the same state
@@ -147,7 +150,10 @@ export function playerTurn(state, content, input, { msg = null, intent: parsed =
     if (c && outcome) outcome = { ...outcome, c: true };
     if (TRADE_RE.test(text) && s.mode !== 'creation') situations.push('trade');
     // Patch 8: a level of a Living Dungeon its fight cleared, and what follows (src/v4/living.js)
-    if (c && s.meta?.runtime === 'v4') syncEvents(s, content, emit);
+    if (c && s.meta?.runtime === 'v4') {
+        syncEvents(s, content, emit);
+        if (outcome?.kind === 'combat') combatObjectives(s, events, emit);
+    }
     emit({ t: 'outcome.recorded', d: { outcome, situations } });
     // character creation is a menu: the engine answers it with a System panel, the narrator is not called
     const command = creation ? { panels: [creationPanel(s, content, outcome)], llm: null } : null;
@@ -940,6 +946,16 @@ function finishNegotiation(s,content,dice,emit,reply,accept) {
         note:accepted?'Settlement completed. '+describeTerms(reply.choice==='counter'?reply.terms:offer.terms):'Negotiation ended without agreement. The spent Major is resolved.'};
 }
 
+// The combat route does not go through storySequence. Carry its resolved goals on this record too,
+// including the actual participants credited by the encounter.
+function combatObjectives(s, events, emit) {
+    for (const e of latchEvents(s, events)) {
+        emit(e);
+        const members = s.entities[events[e.d.seq]?.d?.id]?.party_resolution?.members;
+        if (s.party) recordWork(s, emit, s.quests[e.d.id], e.d.perf, members || ['pc', ...following(s).map((m) => m.who)]);
+    }
+}
+
 // Reply-side outcomes live on the reply's own event record, like all swipeable world effects.
 export function negotiationReaction(state,content,reply) {
     const s=clone(state),dice=Dice.from(s),events=[];
@@ -961,6 +977,7 @@ export function negotiationReaction(state,content,reply) {
     } else {
         outcome=finishNegotiation(s,content,dice,emit,reply,reply.choice==='accept');
         syncEvents(s,content,emit);
+        combatObjectives(s,events,emit);
         emit({t:'outcome.recorded',d:{outcome,situations:['combat']}});
     }
     return {events,state:s,outcome};

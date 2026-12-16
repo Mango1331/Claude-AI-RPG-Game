@@ -14,7 +14,7 @@ import { nav,titles,pools,tableau,creation } from './surface.js';
 
 const by=id=>document.getElementById(id);
 const sections=['atlas','quests','inventory','spellbook','people','trade','chronicle','fight'];
-const loaders={voyage:()=>import('./voyage.js'),interlude:()=>import('./interlude.js'),rewards:()=>import('./rewards.js'),atlas:()=>import('./atlas.js'),guild:()=>import('./guild.js'),combat:()=>import('./combat.js'),books:()=>import('./books.js')};
+const loaders={pocket:()=>import('./world/pocket.js'),voyage:()=>import('./voyage.js'),interlude:()=>import('./interlude.js'),rewards:()=>import('./rewards.js'),atlas:()=>import('./atlas.js'),guild:()=>import('./guild.js'),combat:()=>import('./combat.js'),books:()=>import('./books.js')};
 
 // A reversible layout around the host's actual editor, message list and action composer.
 // Only display preferences persist locally. The selected action stays in the composer.
@@ -56,6 +56,7 @@ export function installStage({context,composer,enabled,projection,content,record
     let active=false, reading=preference('reader',0,[0,1,2]), hud=preference('hud',false);
     let motion=preference('motion',matchMedia('(prefers-reduced-motion: reduce)').matches?'reduced':'full',['reduced','full','off']);
     let tracked=null,source=preference('scenery','pack',['pack','local','fit']), battle=preference('battle','actor',['actor','flash','clear']);
+    let mapMode=preference('minimap','trip',['trip','small','large','off']),map;
     let acting=preference('acting','scene',['scene','gesture','quiet']);
     let pace=preference('pace',1,[1,2,3]), clearRewards=null;
     const copies='[class*="avereth-combat-hud"], [class*="avereth-board"], [class*="avereth-party"], [class*="avereth-skill-detail"]';
@@ -116,6 +117,7 @@ export function installStage({context,composer,enabled,projection,content,record
     }
     function options(){
         book.innerHTML=`<div class="avs-settings"><h2>Darstellung</h2>
+          <label>Minimap <select id="avs-minimap"><option value="trip">Auf Reisen · links</option><option value="small">Klein · rechts</option><option value="large">Groß · bei den Werten</option><option value="off">Aus</option></select></label>
           <label>Alltag <select id="avs-acting"><option value="scene">Gesten und Licht</option><option value="gesture">Nur Gesten</option><option value="quiet">Ruhepose</option></select></label>
           <label>Kampfregie <select id="avs-battle"><option value="actor">Figuren · Choreografie</option><option value="flash">Spektakel · Licht und Bewegung</option><option value="clear">Klar · Ruhige Abfolge</option></select></label>
           <label>Tempo <select id="avs-pace"><option value="1">1 ×</option><option value="2">2 ×</option><option value="3">3 ×</option></select></label>
@@ -132,6 +134,9 @@ export function installStage({context,composer,enabled,projection,content,record
                 set(value);remember(key,value);stopFx();schedule();
             };
         };
+        const minimap=by('avs-minimap');
+        minimap.value=mapMode;
+        minimap.onchange=()=>{mapMode=minimap.value;remember('minimap',mapMode);schedule();};
         bind('acting','acting',acting,v=>acting=v);
         bind('battle','battle',battle,v=>battle=v);
         bind('pace','pace',pace,v=>pace=v);
@@ -298,6 +303,16 @@ export function installStage({context,composer,enabled,projection,content,record
         const transition=by('avs-transit');
         transition.style.top=by('avs-body').offsetTop+'px';
         waits.update(api,progress);
+        if(modules.pocket && !map)map=modules.pocket.pocket();
+        const plan=waits.plan();
+        if(map && mapMode!=='off' && (mapMode!=='trip' || plan) && !fight && m && !m.creation && !m.dead &&
+            !by('avs-motion').firstElementChild && !transition.querySelector('.avi-counter') && (plan || !transition.querySelector('.avv-journey'))){
+            const host=!plan && mapMode==='large'?by('avs-pools'):by('avs-field');
+            host.style.setProperty('--ap-top',transition.style.top);
+            map.draw(host,api,mapMode,plan,()=>{
+                mapMode='off';remember('minimap',mapMode);map.clear();by('avs-options').focus({preventScroll:true});
+            });
+        }else map?.clear();
         const running=by('avs-motion').querySelector('.ac-working');
         if(running && running.textContent!==(progress || ''))running.textContent=progress || '';
     }
@@ -330,7 +345,7 @@ export function installStage({context,composer,enabled,projection,content,record
             for(const [key,load] of Object.entries(loaders))if(!modules[key])load().then(mod=>{modules[key]=mod;schedule();}).catch(e=>{modules[key]=null;schedule();console.warn('[Avereth] '+key,e);});
             actionBox.prepend(line);observer.observe(by('form_sheld'));read();size();jump();by('avs-exit').focus({preventScroll:true});
         }else{
-            close();stopFx();if(typeof clearScene==='function')clearScene();clearScene=null;
+            close();stopFx();map?.clear();if(typeof clearScene==='function')clearScene();clearScene=null;
             origin=rev=pending=null;last='';scene.replaceChildren();observer.disconnect();
             for(const id of ['avs-place','avs-pin','avs-note','avs-pools'])by(id).replaceChildren();
             by('avs-note').hidden=true;by('avs-place').removeAttribute('title');setScenery(by('avs-land'),null);stageSfx.dispose();

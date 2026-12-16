@@ -69,6 +69,10 @@ footer{padding:13px 0 0;color:var(--dim);gap:14px;font-size:12px}
 #caption{flex:1;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 #help{color:var(--gold)}
 aside{width:clamp(280px,22vw,355px);background:linear-gradient(155deg,#1d393d,#10262d 36%,#0a1e26);border:1px solid var(--line);box-shadow:inset 0 0 0 3px #0e2328;margin-bottom:3px}
+#nearby{margin-top:8px;font-size:13px;color:var(--foam)}
+#nearby summary{cursor:pointer}
+#nearby[open]{max-height:118px;overflow:auto}
+#nearby button{display:block;text-align:left;padding-top:7px;color:var(--gold)}
 #title{padding:21px 20px 14px;position:relative}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font:normal 29px/1.12 var(--serif);color:#ffe7b3;margin:6px 0}

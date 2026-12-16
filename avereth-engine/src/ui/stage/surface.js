@@ -53,6 +53,8 @@ export function tableau(host,api,m){
         ${people.length?`<button data-avs-open="people">Anwesend · ${people.length}</button>`:''}
         <button data-avs-open="party">Gruppe</button><button data-avs-open="growth">Entwicklung</button>
         <button data-avs-rest>Rasten</button>`}</div>`;
+    // Narrow columns should compress the drawing against the floor, not float it halfway up.
+    for(const svg of host.querySelectorAll('.avs-troupe .avs-rig'))svg.setAttribute('preserveAspectRatio','xMidYMax meet');
     if(m.dead){
         host.querySelector('[data-avs-history]').onclick=api.returnToChat;
         host.querySelectorAll('[data-actor]').forEach((el,i)=>{

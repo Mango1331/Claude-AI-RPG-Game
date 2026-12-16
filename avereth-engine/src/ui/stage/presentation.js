@@ -58,6 +58,7 @@ export function presentation(host, modules, sound) {
             const view={...api,phase,before,selection:receipt?.selection,
                 events:receipt?.events || [],sfx:sound.scope(),onDone};
             const plan=receipt && voyage.voyagePlan({...view,state:before},view.selection);
+            owner.plan=plan;
             const el=host.ownerDocument.createElement('div');
             el.className='avs-passage';el.dataset.travel=String(!!plan);
             host.append(el);
@@ -74,7 +75,7 @@ export function presentation(host, modules, sound) {
             owner.phase=phase;
         }
     }
-    return {start,cancel,commit,end,gesture,update(api,phase){
+    return {start,cancel,commit,end,gesture,plan:()=>owner && !owner.reply ? owner.plan : null,update(api,phase){
         try{draw(api,phase);}catch(e){cancel();console.warn('[Avereth] Zwischenszene',e);}
     }};
 }

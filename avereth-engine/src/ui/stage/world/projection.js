@@ -221,3 +221,20 @@ export function projectAtlas(state, content, index) {
     return {db, entries, children, jobs, links, reverse, chain, isMap, targets, project, visited,
         at:db[current] ? current : null, coarse:!!here && !links.has(here), here, location:entries.get(here)?.name};
 }
+
+// Compare exact shared boundary segments in the *visible* layer. Touching a
+// corner, overlapping bounding rectangles and approximate distances do not count.
+export function bordering({db,children},page) {
+    const o=db[page];
+    if(!o?.d || !['scene','wild','ward'].includes(o.t))return [];
+    function edges(d){
+        const points=d.match(/-?[\d.]+,-?[\d.]+/g)||[];
+        return points.flatMap((p,i)=>{
+            const q=points[(i+1)%points.length];
+            return p===q?[]:[p<q?p+' '+q:q+' '+p];
+        });
+    }
+    const here=new Set(edges(o.d));
+    return (children[o.up]||[]).filter(k=>k!==page && db[k]?.t===o.t && db[k].d &&
+        edges(db[k].d).some(edge=>here.has(edge)));
+}

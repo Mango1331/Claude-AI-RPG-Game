@@ -1,7 +1,7 @@
 import { atlasMarks } from '../atlas-marks.js';
 import { layout } from './layout.js';
 import { icon, emblem } from './icons.js';
-import { indexSheets, projectAtlas } from './projection.js';
+import { indexSheets, projectAtlas, bordering } from './projection.js';
 
 // Only requested on first open. Hold immutable geography and at most three
 // recently decoded backgrounds. Failed requests can be retried on reopen.
@@ -320,6 +320,8 @@ function panel(){
    sub=[o.sub,...o.water,...o.roads].join(' · ')
  }
  el('title').innerHTML=`<small>${world?'Der Kontinent':esc(label(page))}</small><h1>${esc(o.n)}</h1><p>${esc(sub)}</p>`
+ const neighbors=bordering(model,page)
+ if(neighbors.length)el('title').insertAdjacentHTML('beforeend',`<details id="nearby"><summary>Angrenzende Gebiete · ${neighbors.length}</summary>${neighbors.map(k=>button(k,db[k].n)).join('')}</details>`)
  let q=flags.goals&&tracking&&jobs[tracking]
  el('follow').innerHTML=q?`<button data-track="${tracking}">${icon(q.symbol)}<span><small>Verfolgt · ${q.type}</small>${esc(q.n)}<em>${esc(db[q.target].n)}</em></span>${icon('next')}</button>`:`<button id="homeHint">${icon('here')}<span><small>Alaric</small>${esc(model.location||'Standort unbekannt')}</span></button>`
  if(tab==='quests')jobList()

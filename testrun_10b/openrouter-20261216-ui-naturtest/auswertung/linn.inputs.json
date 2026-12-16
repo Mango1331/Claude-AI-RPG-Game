@@ -1,0 +1,2163 @@
+[
+ {
+  "turn": 1,
+  "step": 3,
+  "index": 1,
+  "intent": "Rogue",
+  "via": "hud",
+  "moves": [
+   "Rogue\nBasic Attack · AGI · PER",
+   "Kleidung · Tannengrün",
+   "Rogue wählen"
+  ],
+  "ms": 2801,
+  "operatorMs": 61,
+  "phys": [],
+  "issues": [],
+  "events": [
+   "turn.begun",
+   "creation.class_selected",
+   "outcome.recorded"
+  ],
+  "before": null,
+  "after": {
+   "level": 1,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 0,
+   "gold": 50,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 6,
+    "INT": 5,
+    "PER": 6,
+    "WIL": 5
+   },
+   "at": "loc.glassmere.verge",
+   "time": {
+    "minute": 540
+   }
+  },
+  "money": [],
+  "quests": [],
+  "reasons": [],
+  "evidence": " | Raw = 6 + AGI × 1.375 + ATK | Effect: after resolving the attack, gain +4 temporary DEF until the start of the Rogue's next turn.\nStarter Gear, equipped when Step 2 is complete: Starter Dagger [F] (ATK 10), Starter Light Armor [F] (DEF 2, MDEF 3).",
+  "state": "8ebc76b0aed25ddbef5950b31f4be70dff72bf5ecdac0a305d5f7a9f7fb16245"
+ },
+ {
+  "turn": 2,
+  "step": 6,
+  "index": 3,
+  "intent": "Long Lunge + Fan of Blades",
+  "via": "hud",
+  "moves": [
+   "Long Lunge\n8 STA · ENGAGED · Physical / Melee",
+   "Fan of Blades\n10 STA · SHORT · Physical / Area · Fläche",
+   "Auswahl senden"
+  ],
+  "ms": 2597,
+  "operatorMs": 61,
+  "phys": [],
+  "issues": [],
+  "events": [
+   "turn.begun",
+   "creation.completed",
+   "outcome.recorded"
+  ],
+  "before": {
+   "level": 1,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 0,
+   "gold": 50,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 6,
+    "INT": 5,
+    "PER": 6,
+    "WIL": 5
+   },
+   "at": "loc.glassmere.verge",
+   "time": {
+    "minute": 540
+   }
+  },
+  "after": {
+   "level": 1,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 0,
+   "gold": 50,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 6,
+    "INT": 5,
+    "PER": 6,
+    "WIL": 5
+   },
+   "at": "loc.glassmere.verge",
+   "time": {
+    "minute": 540
+   }
+  },
+  "money": [],
+  "quests": [],
+  "reasons": [],
+  "evidence": "e Effects: none | Domain: NOT YET UNLOCKED\nEquipment: Simple Traveler's Clothes, Starter Dagger [F] (ATK 10), Starter Light Armor [F] (DEF 2, MDEF 3)\nCarried: Small Pouch | Coin 50 gold\nThe story begins with your next message: write what Alaric does.",
+  "state": "f72c352c15b42fb016493655b5a402a139d8ad49c11f7b22d51c6361c86bf533"
+ },
+ {
+  "turn": 3,
+  "step": 11,
+  "index": 5,
+  "intent": "I head for Glassmere.",
+  "via": "hud",
+  "moves": [
+   "Handel",
+   "Buch schließen",
+   "Im Atlas alle Reiseoptionen anzeigen",
+   "➳ Glassmere",
+   "Aktion senden"
+  ],
+  "ms": 19240,
+  "operatorMs": 7205,
+  "phys": [
+   {
+    "step": 11,
+    "role": "narrator",
+    "generation": "gen-1797398754-4CxGbXOImL38h5To5U5Y",
+    "input": 10921,
+    "output": 337,
+    "ms": 5351,
+    "usd": 0.00052069
+   },
+   {
+    "step": 11,
+    "role": "extract",
+    "generation": "gen-1797398761-UGYd2DRlmfag9cNP88Z3",
+    "input": 10385,
+    "output": 115,
+    "ms": 1263,
+    "usd": 0.000447922
+   }
+  ],
+  "issues": [],
+  "events": [
+   "turn.begun",
+   "cmd.interpreted",
+   "cmd.resolved",
+   "pulse.rolled",
+   "outcome.recorded",
+   "scene.moved",
+   "time.advanced",
+   "memory.recorded",
+   "pulse.outcome",
+   "extract.applied"
+  ],
+  "before": {
+   "level": 1,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 0,
+   "gold": 50,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 6,
+    "INT": 5,
+    "PER": 6,
+    "WIL": 5
+   },
+   "at": "loc.glassmere.verge",
+   "time": {
+    "minute": 540
+   }
+  },
+  "after": {
+   "level": 1,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 0,
+   "gold": 50,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 6,
+    "INT": 5,
+    "PER": 6,
+    "WIL": 5
+   },
+   "at": "loc.glassmere",
+   "time": {
+    "minute": 555
+   }
+  },
+  "money": [],
+  "quests": [],
+  "reasons": [],
+  "evidence": "together, up the wider street toward the market where the general stores and the smith stand, and a third lane where a painted board hangs over a door — a crossroads sign, the Adventurers' Guild this side of the wall.\nWorld — Day 1, 09:15 · Glassmere",
+  "state": "8f95085209d8607ceb34b0a6194fea76b949a8d147447e3e989b80038adb749c"
+ },
+ {
+  "turn": 4,
+  "step": 14,
+  "index": 7,
+  "intent": "I walk up to the smith in the market and look over the daggers for sale.",
+  "via": "text",
+  "moves": [
+   "Im Atlas alle Reiseoptionen anzeigen",
+   "Buch schließen",
+   "I walk up to the smith in the market and look over the daggers for sale."
+  ],
+  "ms": 40636,
+  "operatorMs": 23979,
+  "phys": [
+   {
+    "step": 14,
+    "role": "plan",
+    "generation": "gen-1797398815-GLaIoddbt98NTs2utmHy",
+    "input": 13739,
+    "output": 46,
+    "ms": 2069,
+    "usd": 0.00057731
+   },
+   {
+    "step": 14,
+    "role": "narrator",
+    "generation": "gen-1797398818-aVSE7OQjSppVl4HI0MQB",
+    "input": 11256,
+    "output": 391,
+    "ms": 5084,
+    "usd": 0.000544696
+   },
+   {
+    "step": 14,
+    "role": "extract",
+    "generation": "gen-1797398824-BguMHAg9eTVCXKx8E0v6",
+    "input": 10228,
+    "output": 452,
+    "ms": 3486,
+    "usd": 0.000503336
+   }
+  ],
+  "issues": [],
+  "events": [
+   "turn.begun",
+   "cmd.interpreted",
+   "cmd.resolved",
+   "pulse.rolled",
+   "outcome.recorded",
+   "place.created",
+   "place.updated",
+   "entity.created",
+   "scene.entered",
+   "entity.updated",
+   "scene.tactical",
+   "fact.asserted",
+   "entity.created",
+   "scene.entered",
+   "entity.updated",
+   "fact.asserted",
+   "offer.created",
+   "knowledge.gained",
+   "memory.recorded",
+   "knowledge.gained",
+   "memory.recorded",
+   "memory.recorded",
+   "pulse.outcome",
+   "extract.applied"
+  ],
+  "before": {
+   "level": 1,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 0,
+   "gold": 50,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 6,
+    "INT": 5,
+    "PER": 6,
+    "WIL": 5
+   },
+   "at": "loc.glassmere",
+   "time": {
+    "minute": 555
+   }
+  },
+  "after": {
+   "level": 1,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 0,
+   "gold": 50,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 6,
+    "INT": 5,
+    "PER": 6,
+    "WIL": 5
+   },
+   "at": "loc.glassmere",
+   "time": {
+    "minute": 555
+   }
+  },
+  "money": [],
+  "quests": [],
+  "reasons": [],
+  "evidence": " the counter a bellows groans, and the whole shop breathes smoke and hot iron.\nThe old man straightens, wiping his hands on his apron. \"Anything there catch your eye, or are you fixing up what you've got?\"\nWorld — Day 1, 09:15 · Glassmere · 2 present",
+  "state": "b413ce2692036fa2740fe6b6aa3652af80ade8ee6696d77eaa04139574b30a3a"
+ },
+ {
+  "turn": 5,
+  "step": 19,
+  "index": 9,
+  "intent": "I head for Adventurers' Guild hall, Glassmere.",
+  "via": "hud",
+  "moves": [
+   "Handel",
+   "Buch schließen",
+   "Im Atlas alle Reiseoptionen anzeigen",
+   "➳ Adventurers' Guild hall, Glassmere",
+   "Aktion senden"
+  ],
+  "ms": 31247,
+  "operatorMs": 16819,
+  "phys": [
+   {
+    "step": 19,
+    "role": "narrator",
+    "generation": "gen-1797398877-7yHxSRjjGrtZEvP2u5u1",
+    "input": 13043,
+    "output": 439,
+    "ms": 5739,
+    "usd": 0.000628582
+   },
+   {
+    "step": 19,
+    "role": "extract",
+    "generation": "gen-1797398885-UifSdg20r7sV73t2YkTo",
+    "input": 10895,
+    "output": 269,
+    "ms": 2207,
+    "usd": 0.000498894
+   }
+  ],
+  "issues": [
+   "delta.rejected"
+  ],
+  "events": [
+   "turn.begun",
+   "cmd.interpreted",
+   "cmd.resolved",
+   "pulse.rolled",
+   "place.created",
+   "place.created",
+   "place.updated",
+   "quest.created",
+   "quest.created",
+   "place.created",
+   "place.created",
+   "place.updated",
+   "quest.created",
+   "place.created",
+   "place.updated",
+   "quest.created",
+   "place.created",
+   "place.created",
+   "place.updated",
+   "quest.created",
+   "board.refreshed",
+   "outcome.recorded",
+   "entity.updated",
+   "entity.updated",
+   "scene.moved",
+   "time.advanced",
+   "entity.created",
+   "scene.entered",
+   "entity.updated",
+   "scene.tactical",
+   "fact.asserted",
+   "delta.rejected",
+   "delta.rejected",
+   "knowledge.gained",
+   "memory.recorded",
+   "memory.recorded",
+   "pulse.outcome",
+   "offer.created",
+   "board.shown",
+   "place.updated",
+   "place.updated",
+   "place.updated",
+   "place.updated",
+   "place.updated",
+   "extract.applied"
+  ],
+  "before": {
+   "level": 1,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 0,
+   "gold": 50,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 6,
+    "INT": 5,
+    "PER": 6,
+    "WIL": 5
+   },
+   "at": "loc.glassmere",
+   "time": {
+    "minute": 555
+   }
+  },
+  "after": {
+   "level": 1,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 0,
+   "gold": 50,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 6,
+    "INT": 5,
+    "PER": 6,
+    "WIL": 5
+   },
+   "at": "loc.glassmere.guild_hall",
+   "time": {
+    "minute": 570
+   }
+  },
+  "money": [],
+  "quests": [],
+  "reasons": [
+   "ambient",
+   "ambient"
+  ],
+  "evidence": "nces up as Alaric comes in, gives the bow and the starter gear one flat look, and sets down the slip she was holding.\n\"Morning. Registering, taking work, or turning something in?\"\nWorld — Day 1, 09:30 · Glassmere · Adventurers' Guild hall · 1 present",
+  "state": "ed47ddd4fc1649146a2ce48b8c5d9c9e8da7fde59eab1f246f4e9ba4aa4f98b8"
+ },
+ {
+  "turn": 6,
+  "step": 21,
+  "index": 11,
+  "intent": "I pay the clerk 20 gold for Guild registration and give my name.",
+  "via": "hud",
+  "moves": [
+   "Aufträge",
+   "Namen an Clerk weitergeben und Gebühr zahlen."
+  ],
+  "ms": 10480,
+  "operatorMs": 6008,
+  "phys": [],
+  "issues": [],
+  "events": [
+   "turn.begun",
+   "cmd.interpreted",
+   "offer.created",
+   "decision.opened",
+   "transaction.completed",
+   "coin.changed",
+   "offer.closed",
+   "guild.registered",
+   "object.created",
+   "fact.asserted",
+   "knowledge.gained",
+   "knowledge.gained",
+   "decision.closed",
+   "cmd.resolved",
+   "pulse.rolled",
+   "outcome.recorded"
+  ],
+  "before": {
+   "level": 1,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 0,
+   "gold": 50,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 6,
+    "INT": 5,
+    "PER": 6,
+    "WIL": 5
+   },
+   "at": "loc.glassmere.guild_hall",
+   "time": {
+    "minute": 570
+   }
+  },
+  "after": {
+   "level": 1,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 0,
+   "gold": 30,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 6,
+    "INT": 5,
+    "PER": 6,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.glassmere.guild_hall",
+   "time": {
+    "minute": 570
+   }
+  },
+  "money": [
+   {
+    "id": "pc",
+    "value": 30,
+    "delta": -20,
+    "why": "Guild registration fee"
+   }
+  ],
+  "quests": [],
+  "reasons": [],
+  "evidence": "[SYSTEM // GILDE]\nRegistriert · -20 Gold · Gildenrang Novice · Power Rank F · Guild Plate",
+  "state": "e488d802556d374f18be089d17d41bc66af35211c01830b2e26c7b0b75c7ffd4"
+ },
+ {
+  "turn": 7,
+  "step": 23,
+  "index": 13,
+  "intent": "I take on the contract: A slate crow in Slatefold.",
+  "via": "hud",
+  "moves": [
+   "Aufträge",
+   "Annehmen"
+  ],
+  "ms": 4442,
+  "operatorMs": 61,
+  "phys": [],
+  "issues": [],
+  "note": "Erst die kleine Krähe, damit ist die Gebühr wieder drin. Die Grotte muss warten.",
+  "events": [
+   "turn.begun",
+   "cmd.interpreted",
+   "quest.status",
+   "board.refreshed",
+   "object.created",
+   "fact.asserted",
+   "knowledge.gained",
+   "cmd.resolved",
+   "pulse.rolled",
+   "outcome.recorded"
+  ],
+  "before": {
+   "level": 1,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 0,
+   "gold": 30,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 6,
+    "INT": 5,
+    "PER": 6,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.glassmere.guild_hall",
+   "time": {
+    "minute": 570
+   }
+  },
+  "after": {
+   "level": 1,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 0,
+   "gold": 30,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.slip.a_slate_crow_in_slatefold": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 6,
+    "INT": 5,
+    "PER": 6,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.glassmere.guild_hall",
+   "time": {
+    "minute": 570
+   }
+  },
+  "money": [],
+  "quests": [
+   {
+    "id": "quest.a_slate_crow_in_slatefold",
+    "from": "listed",
+    "to": "active",
+    "taker": "pc",
+    "at": "loc.glassmere.guild_hall",
+    "step": 1
+   }
+  ],
+  "reasons": [],
+  "evidence": "[SYSTEM // GILDE]\nAngenommen · A slate crow in Slatefold",
+  "state": "47e6d8e77ab12348be6578b2b3cac1077800c75b0bd8cf39fc62e56930e902e0"
+ },
+ {
+  "turn": 8,
+  "step": 27,
+  "index": 15,
+  "intent": "I head for Broken Leaves, keeping out of sight.",
+  "via": "hud",
+  "moves": [
+   "Aufträge",
+   "Zum Ziel",
+   "Leise ankommen",
+   "Aktion senden"
+  ],
+  "ms": 64440,
+  "operatorMs": 47795,
+  "phys": [
+   {
+    "step": 27,
+    "role": "narrator",
+    "generation": "gen-1797398973-yaaG8a6v2IKsH3bcp36L",
+    "input": 13646,
+    "output": 493,
+    "ms": 6010,
+    "usd": 0.000663844
+   },
+   {
+    "step": 27,
+    "role": "extract",
+    "generation": "gen-1797398980-qwapXSIiu87KU6SvA7AN",
+    "input": 12503,
+    "output": 230,
+    "ms": 3148,
+    "usd": 0.000558038
+   }
+  ],
+  "issues": [],
+  "events": [
+   "turn.begun",
+   "cmd.interpreted",
+   "intent.set",
+   "cmd.resolved",
+   "pulse.rolled",
+   "outcome.recorded",
+   "entity.updated",
+   "scene.moved",
+   "place.updated",
+   "place.updated",
+   "intent.set",
+   "time.advanced",
+   "fact.asserted",
+   "scene.concealed",
+   "check.recorded",
+   "memory.recorded",
+   "pulse.outcome",
+   "extract.applied"
+  ],
+  "before": {
+   "level": 1,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 0,
+   "gold": 30,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.slip.a_slate_crow_in_slatefold": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 6,
+    "INT": 5,
+    "PER": 6,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.glassmere.guild_hall",
+   "time": {
+    "minute": 570
+   }
+  },
+  "after": {
+   "level": 1,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 0,
+   "gold": 30,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.slip.a_slate_crow_in_slatefold": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 6,
+    "INT": 5,
+    "PER": 6,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.slatefold.broken_leaves",
+   "time": {
+    "minute": 630
+   }
+  },
+  "money": [],
+  "quests": [],
+  "reasons": [],
+  "evidence": " a coil of pale cast skin caught in a crevice and pulsing faintly in the wind like a shed thought. Nothing yet that moves on its own.\nThe shelf lies quiet in the morning light, waiting on his next move.\nWorld — Day 1, 10:30 · Caelreth · Broken Leaves",
+  "state": "288dc94a8f99e8cfdd72dda09ad6cc877804c0cc18922696bd1ee673531f9532"
+ },
+ {
+  "turn": 9,
+  "step": 29,
+  "index": 17,
+  "intent": "I stalk the slate crows, checking the split stones for snail shells.",
+  "via": "text",
+  "moves": [
+   "Schleichen",
+   "I stalk the slate crows, checking the split stones for snail shells."
+  ],
+  "ms": 80011,
+  "operatorMs": 51337,
+  "phys": [
+   {
+    "step": 29,
+    "role": "plan",
+    "generation": "gen-1797399046-cwav8EqKmtHfuxaQc2iS",
+    "input": 14517,
+    "output": 78,
+    "ms": 10395,
+    "usd": 0.000610946
+   },
+   {
+    "step": 29,
+    "role": "narrator",
+    "generation": "gen-1797399057-f0zh6XoN840ggUyiCthk",
+    "input": 12347,
+    "output": 455,
+    "ms": 8498,
+    "usd": 0.000601846
+   },
+   {
+    "step": 29,
+    "role": "extract",
+    "generation": "gen-1797399067-6ebZ1w24rLvDRLdFKq00",
+    "input": 11250,
+    "output": 350,
+    "ms": 3490,
+    "usd": 0.000527492
+   }
+  ],
+  "issues": [],
+  "events": [
+   "turn.begun",
+   "cmd.interpreted",
+   "check.recorded",
+   "cmd.resolved",
+   "outcome.recorded",
+   "entity.created",
+   "scene.entered",
+   "entity.created",
+   "scene.entered",
+   "entity.updated",
+   "entity.updated",
+   "entity.updated",
+   "entity.updated",
+   "entity.updated",
+   "entity.updated",
+   "entity.updated",
+   "entity.updated",
+   "scene.position",
+   "scene.position",
+   "scene.awareness",
+   "scene.awareness",
+   "time.advanced",
+   "memory.recorded",
+   "pulse.outcome",
+   "extract.applied"
+  ],
+  "before": {
+   "level": 1,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 0,
+   "gold": 30,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.slip.a_slate_crow_in_slatefold": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 6,
+    "INT": 5,
+    "PER": 6,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.slatefold.broken_leaves",
+   "time": {
+    "minute": 630
+   }
+  },
+  "after": {
+   "level": 1,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 0,
+   "gold": 30,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.slip.a_slate_crow_in_slatefold": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 6,
+    "INT": 5,
+    "PER": 6,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.slatefold.broken_leaves",
+   "time": {
+    "minute": 660
+   }
+  },
+  "money": [],
+  "quests": [],
+  "reasons": [],
+  "evidence": "rikes. A fragment of shell skips off down the slate.\nThe dagger is at his belt, the bow on his shoulder, and forty paces of ringing rock between him and two birds that have not yet seen him.\nWorld — Day 1, 11:00 · Caelreth · Broken Leaves · 2 present",
+  "state": "5ba908706f837767952346d0bad3582bbbd36c7dd9a9d46f13c7298247eaab5d"
+ },
+ {
+  "turn": 10,
+  "step": 38,
+  "index": 19,
+  "intent": "I sneak up behind the spoil heaps until the crows are within throwing range.",
+  "via": "text",
+  "moves": [
+   "Kampf",
+   "Fan of Blades",
+   "Entfernen",
+   "Inventar",
+   "Zur Spielbühne",
+   "Long Lunge",
+   "Slate Crow A\nAhnungslos\nAußenstehend\nLONG",
+   "Entfernen",
+   "I sneak up behind the spoil heaps until the crows are within throwing range."
+  ],
+  "ms": 19671,
+  "operatorMs": 61,
+  "phys": [
+   {
+    "step": 38,
+    "role": "plan",
+    "generation": "gen-1797399121-kBN9xgpollyTGPXjNDvk",
+    "input": 14619,
+    "output": 75,
+    "ms": 3216,
+    "usd": 0.000614678
+   },
+   {
+    "step": 38,
+    "role": "narrator",
+    "generation": "gen-1797399125-ZyhMLpmr7fm1LvuZKAWA",
+    "input": 12274,
+    "output": 499,
+    "ms": 6146,
+    "usd": 0.000607324
+   },
+   {
+    "step": 38,
+    "role": "extract",
+    "generation": "gen-1797399133-3Pi3Bz649FcCyWbFa4ij",
+    "input": 11191,
+    "output": 250,
+    "ms": 2758,
+    "usd": 0.000506614
+   }
+  ],
+  "issues": [],
+  "events": [
+   "turn.begun",
+   "cmd.interpreted",
+   "cmd.resolved",
+   "pulse.rolled",
+   "outcome.recorded",
+   "scene.position",
+   "scene.position",
+   "scene.awareness",
+   "scene.awareness",
+   "scene.concealed",
+   "scene.awareness",
+   "scene.awareness",
+   "check.recorded",
+   "memory.recorded",
+   "pulse.outcome",
+   "extract.applied"
+  ],
+  "before": {
+   "level": 1,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 0,
+   "gold": 30,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.slip.a_slate_crow_in_slatefold": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 6,
+    "INT": 5,
+    "PER": 6,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.slatefold.broken_leaves",
+   "time": {
+    "minute": 660
+   }
+  },
+  "after": {
+   "level": 1,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 0,
+   "gold": 30,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.slip.a_slate_crow_in_slatefold": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 6,
+    "INT": 5,
+    "PER": 6,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.slatefold.broken_leaves",
+   "time": {
+    "minute": 660
+   }
+  },
+  "money": [],
+  "quests": [],
+  "reasons": [],
+  "evidence": "ing faces, something pale rests — the shed skin's thicker twin, or the owner of it, out of sight past the slab's shadow.\nThe dagger sits loose in his hand. The birds do not know he is there.\nWorld — Day 1, 11:00 · Caelreth · Broken Leaves · 2 present",
+  "state": "d900f3411e59424574916c68bfc30b6e57cd290fff0eb8ce765f9b1321f45178"
+ },
+ {
+  "turn": 11,
+  "step": 43,
+  "index": 21,
+  "intent": "I try Long Lunge on Slate Crow A.",
+  "via": "hud",
+  "moves": [
+   "Fan of Blades",
+   "Festes Band SHORT · Referenz Slate Crow B",
+   "Long Lunge",
+   "Slate Crow A\nAhnungslos\nAußenstehend\nENGAGED",
+   "Aktion senden"
+  ],
+  "ms": 30316,
+  "operatorMs": 10462,
+  "phys": [
+   {
+    "step": 43,
+    "role": "narrator",
+    "generation": "gen-1797399176-c1C8dMocKuxsgo1DM2JD",
+    "input": 12792,
+    "output": 490,
+    "ms": 9470,
+    "usd": 0.000627424
+   },
+   {
+    "step": 43,
+    "role": "extract",
+    "generation": "gen-1797399186-YIPC5K0e9GK6cqHauLOT",
+    "input": 11434,
+    "output": 186,
+    "ms": 2773,
+    "usd": 0.00050498
+   }
+  ],
+  "issues": [],
+  "events": [
+   "turn.begun",
+   "encounter.started",
+   "scene.awareness",
+   "resource.changed",
+   "entity.status",
+   "fact.asserted",
+   "knowledge.gained",
+   "xp.changed",
+   "level.up",
+   "skill.progress",
+   "career.recorded",
+   "encounter.ended",
+   "memory.recorded",
+   "entity.updated",
+   "object.created",
+   "object.created",
+   "outcome.recorded",
+   "scene.position",
+   "scene.awareness",
+   "object.marked",
+   "extract.applied"
+  ],
+  "before": {
+   "level": 1,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 0,
+   "gold": 30,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.slip.a_slate_crow_in_slatefold": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 6,
+    "INT": 5,
+    "PER": 6,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.slatefold.broken_leaves",
+   "time": {
+    "minute": 660
+   }
+  },
+  "after": {
+   "level": 2,
+   "hp": 80,
+   "mp": 60,
+   "sta": 92,
+   "xp": 20,
+   "gold": 30,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.slip.a_slate_crow_in_slatefold": 1,
+    "obj.loot.slate_crow.feather.f": 3,
+    "obj.loot.slate_crow.talon.f": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 6,
+    "INT": 5,
+    "PER": 6,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.slatefold.broken_leaves",
+   "time": {
+    "minute": 660
+   }
+  },
+  "money": [],
+  "quests": [],
+  "reasons": [],
+  "evidence": "partner lies dead on the stone, and the sentry watches the slope as if the world were exactly as it left it.\nTwenty paces of open shelf between Alaric and that blind spot on the bird's back.\nWorld — Day 1, 11:00 · Caelreth · Broken Leaves · 1 present",
+  "state": "3ce976b2ef2ff01628844cc0b0e716129bd15b2bb92eaf3c76538f13078581a1"
+ },
+ {
+  "turn": 12,
+  "step": 51,
+  "index": 23,
+  "intent": "#assign VIT 1 AGI 3 PER 1",
+  "via": "hud",
+  "moves": [
+   "5 Punkte verteilen ›",
+   "Gewandtheit erhöhen",
+   "Gewandtheit erhöhen",
+   "Gewandtheit erhöhen",
+   "Wahrnehmung erhöhen",
+   "Zähigkeit erhöhen",
+   "Entwurf prüfen",
+   "Punkte verteilen"
+  ],
+  "ms": 4969,
+  "operatorMs": 125,
+  "phys": [],
+  "issues": [],
+  "events": [
+   "stat.assigned",
+   "stat.assigned",
+   "stat.assigned"
+  ],
+  "before": {
+   "level": 2,
+   "hp": 80,
+   "mp": 60,
+   "sta": 92,
+   "xp": 20,
+   "gold": 30,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.slip.a_slate_crow_in_slatefold": 1,
+    "obj.loot.slate_crow.feather.f": 3,
+    "obj.loot.slate_crow.talon.f": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 6,
+    "INT": 5,
+    "PER": 6,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.slatefold.broken_leaves",
+   "time": {
+    "minute": 660
+   }
+  },
+  "after": {
+   "level": 2,
+   "hp": 80,
+   "mp": 60,
+   "sta": 92,
+   "xp": 20,
+   "gold": 30,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.slip.a_slate_crow_in_slatefold": 1,
+    "obj.loot.slate_crow.feather.f": 3,
+    "obj.loot.slate_crow.talon.f": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 6,
+    "AGI": 9,
+    "INT": 5,
+    "PER": 7,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.slatefold.broken_leaves",
+   "time": {
+    "minute": 660
+   }
+  },
+  "money": [],
+  "quests": [],
+  "reasons": [],
+  "evidence": "[SYSTEM // ASSIGN]\nVIT +1 -> 6\nAGI +3 -> 9\nPER +1 -> 7\nFree Stat Points left: 0 (current HP/MP/STA are not refilled)\nWorld — Day 1, 11:00 · Caelreth · Broken Leaves · 1 present",
+  "state": "8fc957e23292ecd0c13716cc2de7a367337cca0fb44a6e8cacf47ed9d53985df"
+ },
+ {
+  "turn": 13,
+  "step": 53,
+  "index": 25,
+  "intent": "I head for Adventurers' Guild hall, Glassmere.",
+  "via": "hud",
+  "moves": [
+   "Adventurers' Guild hall, Glassmere",
+   "Aktion senden"
+  ],
+  "ms": 25448,
+  "operatorMs": 121,
+  "phys": [
+   {
+    "step": 53,
+    "role": "narrator",
+    "generation": "gen-1797399285-dBfVao0fQdL3sVFEIJYV",
+    "input": 13603,
+    "output": 562,
+    "ms": 14764,
+    "usd": 0.000674286
+   },
+   {
+    "step": 53,
+    "role": "extract",
+    "generation": "gen-1797399302-nUG3WQKyB8k1vLoDu0Xw",
+    "input": 11781,
+    "output": 180,
+    "ms": 1826,
+    "usd": 0.00051845
+   }
+  ],
+  "issues": [],
+  "events": [
+   "turn.begun",
+   "cmd.interpreted",
+   "intent.set",
+   "cmd.resolved",
+   "pulse.rolled",
+   "outcome.recorded",
+   "entity.updated",
+   "scene.moved",
+   "intent.set",
+   "time.advanced",
+   "resource.changed",
+   "scene.entered",
+   "memory.recorded",
+   "pulse.outcome",
+   "extract.applied"
+  ],
+  "before": {
+   "level": 2,
+   "hp": 80,
+   "mp": 60,
+   "sta": 92,
+   "xp": 20,
+   "gold": 30,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.slip.a_slate_crow_in_slatefold": 1,
+    "obj.loot.slate_crow.feather.f": 3,
+    "obj.loot.slate_crow.talon.f": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 6,
+    "AGI": 9,
+    "INT": 5,
+    "PER": 7,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.slatefold.broken_leaves",
+   "time": {
+    "minute": 660
+   }
+  },
+  "after": {
+   "level": 2,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 20,
+   "gold": 30,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.slip.a_slate_crow_in_slatefold": 1,
+    "obj.loot.slate_crow.feather.f": 3,
+    "obj.loot.slate_crow.talon.f": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 6,
+    "AGI": 9,
+    "INT": 5,
+    "PER": 7,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.glassmere.guild_hall",
+   "time": {
+    "minute": 720
+   }
+  },
+  "money": [],
+  "quests": [],
+  "reasons": [],
+  "evidence": "bow slung across her back, sit on a bench by the cold hearth sharing a loaf and ignoring the room.\nThe clerk looks up as the door swings. \"Afternoon,\" she says. \"What's it to be?\"\nWorld — Day 1, 12:00 · Glassmere · Adventurers' Guild hall · 1 present",
+  "state": "e54ba6445c070adfd593089dffa1ddc240910ded9cc4c298b65644c048ed0789"
+ },
+ {
+  "turn": 14,
+  "step": 54,
+  "index": 27,
+  "intent": "I hand in the contract: A slate crow in Slatefold.",
+  "via": "hud",
+  "moves": [
+   "A slate crow in Slatefold · 30 Gold · 115 XP"
+  ],
+  "ms": 8398,
+  "operatorMs": 3427,
+  "phys": [],
+  "issues": [],
+  "events": [
+   "turn.begun",
+   "cmd.interpreted",
+   "proof.checked",
+   "coin.changed",
+   "transaction.completed",
+   "xp.changed",
+   "quest.status",
+   "fact.asserted",
+   "knowledge.gained",
+   "cmd.resolved",
+   "pulse.rolled",
+   "object.marked",
+   "outcome.recorded"
+  ],
+  "before": {
+   "level": 2,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 20,
+   "gold": 30,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.slip.a_slate_crow_in_slatefold": 1,
+    "obj.loot.slate_crow.feather.f": 3,
+    "obj.loot.slate_crow.talon.f": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 6,
+    "AGI": 9,
+    "INT": 5,
+    "PER": 7,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.glassmere.guild_hall",
+   "time": {
+    "minute": 720
+   }
+  },
+  "after": {
+   "level": 2,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 135,
+   "gold": 60,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.loot.slate_crow.feather.f": 3,
+    "obj.loot.slate_crow.talon.f": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 6,
+    "AGI": 9,
+    "INT": 5,
+    "PER": 7,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.glassmere.guild_hall",
+   "time": {
+    "minute": 720
+   }
+  },
+  "money": [
+   {
+    "id": "pc",
+    "value": 60,
+    "delta": 30,
+    "why": "Guild payout: A slate crow in Slatefold"
+   }
+  ],
+  "quests": [
+   {
+    "id": "quest.a_slate_crow_in_slatefold",
+    "from": "active",
+    "to": "completed",
+    "at": "loc.glassmere.guild_hall",
+    "step": 1,
+    "result": "full",
+    "tier": "full",
+    "perf": []
+   }
+  ],
+  "reasons": [],
+  "evidence": "[SYSTEM // GILDE]\nAbgegeben · A slate crow in Slatefold · 30 Gold · 115 XP",
+  "state": "7ea62466f4ed55e48024c3e92ae60c6b821699dc1248cbac537324966008c1b6"
+ },
+ {
+  "turn": 15,
+  "step": 59,
+  "index": 29,
+  "intent": "I ask Clerk for a bid on 2 × F-Rank Slate Crow Feather, 1 × F-Rank Slate Crow Talon. The goods stay mine until I accept.",
+  "via": "hud",
+  "moves": [
+   "Handel",
+   "Eigene Waren\nGebot erfragen",
+   "Menge · F-Rank Slate Crow Feather",
+   "Hinzufügen · F-Rank Slate Crow Talon",
+   "Gebot erfragen"
+  ],
+  "ms": 31192,
+  "operatorMs": 14659,
+  "phys": [
+   {
+    "step": 59,
+    "role": "narrator",
+    "generation": "gen-1797399352-MDiHhG47pJkTxSv2SFJZ",
+    "input": 13481,
+    "output": 240,
+    "ms": 4202,
+    "usd": 0.000610362
+   },
+   {
+    "step": 59,
+    "role": "extract",
+    "generation": "gen-1797399357-cKx5rqUUehJ2bVQuo0Be",
+    "input": 12453,
+    "output": 265,
+    "ms": 6533,
+    "usd": 0.000562698
+   }
+  ],
+  "issues": [],
+  "events": [
+   "turn.begun",
+   "cmd.interpreted",
+   "decision.opened",
+   "decision.opened",
+   "cmd.resolved",
+   "cmd.resolved",
+   "pulse.rolled",
+   "outcome.recorded",
+   "offer.created",
+   "decision.closed",
+   "decision.closed",
+   "memory.recorded",
+   "pulse.outcome",
+   "extract.applied"
+  ],
+  "before": {
+   "level": 2,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 135,
+   "gold": 60,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.loot.slate_crow.feather.f": 3,
+    "obj.loot.slate_crow.talon.f": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 6,
+    "AGI": 9,
+    "INT": 5,
+    "PER": 7,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.glassmere.guild_hall",
+   "time": {
+    "minute": 720
+   }
+  },
+  "after": {
+   "level": 2,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 135,
+   "gold": 60,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.loot.slate_crow.feather.f": 3,
+    "obj.loot.slate_crow.talon.f": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 6,
+    "AGI": 9,
+    "INT": 5,
+    "PER": 7,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.glassmere.guild_hall",
+   "time": {
+    "minute": 720
+   }
+  },
+  "money": [],
+  "quests": [],
+  "reasons": [],
+  "evidence": ". Seven gold the lot, if you'd rather do it in one go.\"\nShe looks up at him, quill still in hand, and waits. The feathers and the talon sit on the counter between them, still his.\nWorld — Day 1, 12:00 · Glassmere · Adventurers' Guild hall · 1 present",
+  "state": "0d7115128151931d3644e4d71375fb93fd4253012a5a89b174b8320960b35b26"
+ },
+ {
+  "turn": 16,
+  "step": 61,
+  "index": 31,
+  "intent": "I sell 2 × F-Rank Slate Crow Feather, 1 × F-Rank Slate Crow Talon to Clerk for 7 gold in total.",
+  "via": "hud",
+  "moves": [
+   "Handel",
+   "Verkaufen · 7 Gold"
+  ],
+  "ms": 29005,
+  "operatorMs": 24438,
+  "phys": [],
+  "issues": [],
+  "events": [
+   "turn.begun",
+   "cmd.interpreted",
+   "object.moved",
+   "object.moved",
+   "coin.changed",
+   "transaction.completed",
+   "offer.closed",
+   "cmd.resolved",
+   "pulse.rolled",
+   "outcome.recorded"
+  ],
+  "before": {
+   "level": 2,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 135,
+   "gold": 60,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.loot.slate_crow.feather.f": 3,
+    "obj.loot.slate_crow.talon.f": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 6,
+    "AGI": 9,
+    "INT": 5,
+    "PER": 7,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.glassmere.guild_hall",
+   "time": {
+    "minute": 720
+   }
+  },
+  "after": {
+   "level": 2,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 135,
+   "gold": 67,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.loot.slate_crow.feather.f": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 6,
+    "AGI": 9,
+    "INT": 5,
+    "PER": 7,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.glassmere.guild_hall",
+   "time": {
+    "minute": 720
+   }
+  },
+  "money": [
+   {
+    "id": "pc",
+    "value": 67,
+    "delta": 7,
+    "why": "sold F-Rank Slate Crow Feather ×2, F-Rank Slate Crow Talon ×1"
+   }
+  ],
+  "quests": [],
+  "reasons": [],
+  "evidence": "[SYSTEM // HANDEL]\nVerkauft · 2 × F-Rank Slate Crow Feather · 1 × F-Rank Slate Crow Talon\n+7 Gold · Beutel 67 Gold",
+  "state": "2514c8ef86cac7fb0f630f4a23d127f4aec93a716f251cdca7716ab52e519eeb"
+ },
+ {
+  "turn": 17,
+  "step": 68,
+  "index": 33,
+  "intent": "\"Is there anyone here looking to team up for the kobold contract?\" I ask the clerk.",
+  "via": "text",
+  "moves": [
+   "Buch schließen",
+   "Gruppe",
+   "Buch schließen",
+   "Aufträge",
+   "3 hedge kobolds in Seal Heath\nNovice · 120 Gold",
+   "Buch schließen",
+   "\"Is there anyone here looking to team up for the kobold contract?\" I ask the clerk."
+  ],
+  "ms": 22796,
+  "operatorMs": 61,
+  "phys": [
+   {
+    "step": 68,
+    "role": "plan",
+    "generation": "gen-1797399437-LvGmGhu9vLCXlSlqvjjP",
+    "input": 15494,
+    "output": 12,
+    "ms": 696,
+    "usd": 0.000639836
+   },
+   {
+    "step": 68,
+    "role": "narrator",
+    "generation": "gen-1797399439-LXBzBfr90p2z5wEKzHtt",
+    "input": 12737,
+    "output": 352,
+    "ms": 5530,
+    "usd": 0.000599722
+   },
+   {
+    "step": 68,
+    "role": "extract",
+    "generation": "gen-1797399445-3NqRbamjlwjFkgWhmqWo",
+    "input": 12179,
+    "output": 881,
+    "ms": 9471,
+    "usd": 0.000664214
+   }
+  ],
+  "issues": [
+   "delta.rejected"
+  ],
+  "events": [
+   "turn.begun",
+   "cmd.interpreted",
+   "pulse.rolled",
+   "outcome.recorded",
+   "entity.created",
+   "scene.entered",
+   "scene.tactical",
+   "fact.asserted",
+   "entity.created",
+   "scene.entered",
+   "scene.tactical",
+   "fact.asserted",
+   "delta.rejected",
+   "fact.asserted",
+   "fact.asserted",
+   "delta.rejected",
+   "delta.rejected",
+   "delta.rejected",
+   "knowledge.gained",
+   "memory.recorded",
+   "knowledge.gained",
+   "memory.recorded",
+   "memory.recorded",
+   "pulse.outcome",
+   "extract.applied"
+  ],
+  "before": {
+   "level": 2,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 135,
+   "gold": 67,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.loot.slate_crow.feather.f": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 6,
+    "AGI": 9,
+    "INT": 5,
+    "PER": 7,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.glassmere.guild_hall",
+   "time": {
+    "minute": 720
+   }
+  },
+  "after": {
+   "level": 2,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 135,
+   "gold": 67,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.loot.slate_crow.feather.f": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 6,
+    "AGI": 9,
+    "INT": 5,
+    "PER": 7,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.glassmere.guild_hall",
+   "time": {
+    "minute": 720
+   }
+  },
+  "money": [],
+  "quests": [],
+  "reasons": [
+   "ambient",
+   "plan_place",
+   "offer",
+   "offer"
+  ],
+  "evidence": "ut it's not a promise anyone comes.\"\nBehind him the door swings and a boy in a carrier's leathers ducks in, shakes rain off his shoulders, and goes to stand by the board, reading.\nWorld — Day 1, 12:00 · Glassmere · Adventurers' Guild hall · 3 present",
+  "state": "2f37fbdae5216e6e137aa2e0c036d4323fa1a222ac871e310be9b6d60475cfc7"
+ },
+ {
+  "turn": 18,
+  "step": 71,
+  "index": 35,
+  "intent": "\"Put me on the pairing board, please. I'll wait here and mend my glove until someone comes.\"",
+  "via": "text",
+  "moves": [
+   "Gruppe",
+   "Buch schließen",
+   "\"Put me on the pairing board, please. I'll wait here and mend my glove until someone comes.\""
+  ],
+  "ms": 39130,
+  "operatorMs": 121,
+  "phys": [
+   {
+    "step": 71,
+    "role": "plan",
+    "generation": "gen-1797399491-NYSeny6ZQIRYkp3zn00o",
+    "input": 15544,
+    "output": 424,
+    "ms": 16803,
+    "usd": 0.000717744
+   },
+   {
+    "step": 71,
+    "role": "narrator",
+    "generation": "gen-1797399509-qkyBBrtMKy00C5s4KSte",
+    "input": 13148,
+    "output": 502,
+    "ms": 11017,
+    "usd": 0.000644584
+   },
+   {
+    "step": 71,
+    "role": "extract",
+    "generation": "gen-1797399521-JnW6fzJT4pg0Ubki91py",
+    "input": 12410,
+    "output": 360,
+    "ms": 3530,
+    "usd": 0.000577988
+   }
+  ],
+  "issues": [
+   "delta.rejected"
+  ],
+  "events": [
+   "turn.begun",
+   "cmd.interpreted",
+   "cmd.resolved",
+   "pulse.rolled",
+   "outcome.recorded",
+   "fact.asserted",
+   "object.moved",
+   "object.moved",
+   "scene.left",
+   "entity.updated",
+   "scene.left",
+   "entity.updated",
+   "delta.rejected",
+   "time.advanced",
+   "memory.recorded",
+   "pulse.outcome",
+   "extract.applied"
+  ],
+  "before": {
+   "level": 2,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 135,
+   "gold": 67,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.loot.slate_crow.feather.f": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 6,
+    "AGI": 9,
+    "INT": 5,
+    "PER": 7,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.glassmere.guild_hall",
+   "time": {
+    "minute": 720
+   }
+  },
+  "after": {
+   "level": 2,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 135,
+   "gold": 67,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.loot.slate_crow.feather.f": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 6,
+    "AGI": 9,
+    "INT": 5,
+    "PER": 7,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.glassmere.guild_hall",
+   "time": {
+    "minute": 780
+   }
+  },
+  "money": [],
+  "quests": [],
+  "reasons": [
+   "ambient"
+  ],
+  "evidence": "t holds. The chalk board behind the counter still carries his name alone, uncrossed.\nOutside, the light on the lake has gone from white to gold; the afternoon is putting on years.\nWorld — Day 1, 13:00 · Glassmere · Adventurers' Guild hall · 1 present",
+  "state": "3e1aa415d0b213621ada1628a2e620a506b4a65bdff8f91021e845bc1255a26d"
+ },
+ {
+  "turn": 19,
+  "step": 76,
+  "index": 37,
+  "intent": "Lernen: Fan of Blades (2 Stunden)",
+  "via": "hud",
+  "moves": [
+   "Entwicklung",
+   "Lernen & Üben",
+   "1 Stunde\n2 Stunden\n4 Stunden\nBis zum Abend – 18:00, 5 h",
+   "Üben",
+   "Aktion senden"
+  ],
+  "ms": 18320,
+  "operatorMs": 3265,
+  "phys": [
+   {
+    "step": 76,
+    "role": "narrator",
+    "generation": "gen-1797399592-XiU9UYHkRpk5zg5biBKD",
+    "input": 12841,
+    "output": 444,
+    "ms": 6613,
+    "usd": 0.000621018
+   },
+   {
+    "step": 76,
+    "role": "extract",
+    "generation": "gen-1797399600-VKYrZnuxEKvwyMvb0Gbo",
+    "input": 12344,
+    "output": 50,
+    "ms": 921,
+    "usd": 0.000518176
+   }
+  ],
+  "issues": [],
+  "events": [
+   "turn.begun",
+   "cmd.interpreted",
+   "time.advanced",
+   "growth.session",
+   "skill.progress",
+   "cmd.resolved",
+   "outcome.recorded",
+   "memory.recorded",
+   "pulse.outcome",
+   "extract.applied"
+  ],
+  "before": {
+   "level": 2,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 135,
+   "gold": 67,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.loot.slate_crow.feather.f": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 6,
+    "AGI": 9,
+    "INT": 5,
+    "PER": 7,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.glassmere.guild_hall",
+   "time": {
+    "minute": 780
+   }
+  },
+  "after": {
+   "level": 2,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 135,
+   "gold": 67,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.loot.slate_crow.feather.f": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 6,
+    "AGI": 9,
+    "INT": 5,
+    "PER": 7,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.glassmere.guild_hall",
+   "time": {
+    "minute": 900
+   }
+  },
+  "money": [],
+  "quests": [],
+  "reasons": [],
+  "evidence": "hind the counter still reads his name alone.\nThe clerk glances up from her ledger, sees the dagger going back into its sheath, and nods once, the way one does at a finished chore.\nWorld — Day 1, 15:00 · Glassmere · Adventurers' Guild hall · 1 present",
+  "state": "81308ce57d1924975b645820271a2780ec06e4952e0034a8aa9265b4e05a8f9b"
+ },
+ {
+  "turn": 20,
+  "step": 77,
+  "index": 39,
+  "intent": "I head to a busy inn for supper and see who's swapping stories by the fire.",
+  "via": "text",
+  "moves": [
+   "I head to a busy inn for supper and see who's swapping stories by the fire."
+  ],
+  "ms": 34066,
+  "operatorMs": 3776,
+  "phys": [
+   {
+    "step": 77,
+    "role": "plan",
+    "generation": "gen-1797399610-JuiMzybMRxueeG5Wv7Ws",
+    "input": 15477,
+    "output": 86,
+    "ms": 1471,
+    "usd": 0.000652738
+   },
+   {
+    "step": 77,
+    "role": "narrator",
+    "generation": "gen-1797399612-vJqbZM3Vj65TgItX0web",
+    "input": 13113,
+    "output": 482,
+    "ms": 12197,
+    "usd": 0.000639434
+   },
+   {
+    "step": 77,
+    "role": "extract",
+    "generation": "gen-1797399626-PbaeZy5cRPlT4qjuywU7",
+    "input": 12508,
+    "output": 769,
+    "ms": 8533,
+    "usd": 0.00065736
+   }
+  ],
+  "issues": [
+   "delta.rejected"
+  ],
+  "events": [
+   "turn.begun",
+   "cmd.interpreted",
+   "cmd.resolved",
+   "pulse.rolled",
+   "outcome.recorded",
+   "place.created",
+   "scene.moved",
+   "time.advanced",
+   "delta.rejected",
+   "entity.created",
+   "scene.entered",
+   "fact.asserted",
+   "delta.rejected",
+   "delta.rejected",
+   "overreach.noted",
+   "thread.set",
+   "time.advanced",
+   "knowledge.gained",
+   "memory.recorded",
+   "memory.recorded",
+   "pulse.outcome",
+   "extract.applied"
+  ],
+  "before": {
+   "level": 2,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 135,
+   "gold": 67,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.loot.slate_crow.feather.f": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 6,
+    "AGI": 9,
+    "INT": 5,
+    "PER": 7,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.glassmere.guild_hall",
+   "time": {
+    "minute": 900
+   }
+  },
+  "after": {
+   "level": 2,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "xp": 135,
+   "gold": 67,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.guild_plate": 1,
+    "obj.loot.slate_crow.feather.f": 1
+   },
+   "stats": {
+    "STR": 5,
+    "VIT": 6,
+    "AGI": 9,
+    "INT": 5,
+    "PER": 7,
+    "WIL": 5
+   },
+   "rank": "Novice",
+   "at": "loc.glassmere.lens_and_ladle",
+   "time": {
+    "minute": 930
+   }
+  },
+  "money": [],
+  "quests": [],
+  "reasons": [
+   "ambient",
+   "ambient",
+   "ambient"
+  ],
+  "evidence": "ler's stuff, but a Guild plate is a Guild plate — and says nothing, and turns back to the fire, and the other one says, quiet, not to anyone, \"Somebody'll be sent now, I shouldn't wonder.\"\nWorld — Day 1, 15:30 · Glassmere · Lens and Ladle · 1 present",
+  "state": "a9dba382f981ab8fe73bbe17b235efa74f482f190978e6dc25aefd233e6c684b"
+ }
+]

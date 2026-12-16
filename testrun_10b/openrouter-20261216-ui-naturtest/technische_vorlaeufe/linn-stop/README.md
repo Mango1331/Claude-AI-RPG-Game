@@ -1,0 +1,7 @@
+# Abbruch im Schritt 78
+
+Letzter mit Speichern bestätigter Schritt 77. Im folgenden Zug ist die UI-Entscheidung (choice) zum Bildschirm (view) mit dem abgerechneten Planner (1.last) und der Anfrage des Narrators (2.last) gesichert. Nach 90 Sekunden keine vollständige Antwort, keine Generations-ID im Client. Kein weiterer Versuch. Die ursprüngliche lokale Reservierung, der Stand des gemeinsamen Kontos und dessen Sperre sind hier separat erhalten. Auch beim Nachweis des Präfixes bleiben die Originaldateien unverändert.
+
+Der gemessene Schlüsselverbrauch stieg nach dem Timeout von 0,050751452 auf 0,051443464 USD. Ohne individuelle ID sind 0,000692012 USD nur über die Differenz zuzuordnen. In der gemeinsamen Versandprüfung bleiben stattdessen 0,20 USD vollständig gebunden (held, keine Ausgabe). Erst danach weitere Aufrufe des unabhängigen Mage. Die Ortszeit der Instanz und UTC weichen um eine Stunde ab. UTC und Millisekunden seit 1970 sind maßgeblich.
+
+Für den Offlinevergleich des Präfixes die gleichen Befehle wie in der Archivübersicht mit linn.gz und vor dem Skript zusätzlich `--import "$R/werkzeuge/prefix.mjs"` verwenden, bei engine nach dem Import des Bühnenadapters. Keinen Schlüssel setzen. Der Adapter erlaubt nur prüfende Modi, vergleicht jeden Schritt, dann den wieder geöffneten Endzustand, die Bilanz und den letzten Hash gegen das echte Präfix. Er erzeugt keine Endzeile. Der ursprüngliche vollständige Lauf bleibt ausdrücklich unbestätigt.

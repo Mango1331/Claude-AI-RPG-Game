@@ -1,0 +1,23 @@
+[
+ {
+  "step": 10,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 5\nArchiv · 0\nBeutel · 50 Gold\nOHNE GILDENRANG · TAG 1\nRegistrieren – 20 Gold\nNamen an Clerk weitergeben und Gebühr zahlen.\nGildenbrett lesen\nA river slime in Ashbridge March\nNovice · 30 Gold\nClear Mossback Warrens, level 1\nNovice · 180 Gold\n2 thorn runners in Copper Sedge\nNovice · 135 Gold\n2 grain imps in Gate Vale\nNovice · 45 Gold\nAn iron adder in Copper Sedge\nNovice · 200 Gold\nAUSHANG · NOVICE · STUFE 1 · ADVENTURERS' GUILD HALL, ASHBRIDGE\nA river slime in Ashbridge March\n30 Gold\nXP bei Abrechnung\nreported near Miller’s Run: floating foam against the flow\nDEFEAT 1 river slime (seen at Miller’s Run) · counts: grown slime kind, level 1+, killed in his fights anywhere in Ashbridge countryside · reported individuals L1–3 · kills are a total contract goal, not encounter group size; groups may be dangerous\nAUFTRAGGEBER\nthe Guild desk\nVor der Annahme bei der Gilde registrieren.\nAnnehmen",
+  "choice": "Clear Mossback Warrens, level 1\nNovice · 180 Gold"
+ },
+ {
+  "step": 11,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 5\nArchiv · 0\nBeutel · 50 Gold\nOHNE GILDENRANG · TAG 1\nRegistrieren – 20 Gold\nNamen an Clerk weitergeben und Gebühr zahlen.\nGildenbrett lesen\nA river slime in Ashbridge March\nNovice · 30 Gold\nClear Mossback Warrens, level 1\nNovice · 180 Gold\n2 thorn runners in Copper Sedge\nNovice · 135 Gold\n2 grain imps in Gate Vale\nNovice · 45 Gold\nAn iron adder in Copper Sedge\nNovice · 200 Gold\nAUSHANG · NOVICE · STUFE 5 · ADVENTURERS' GUILD HALL, ASHBRIDGE\nClear Mossback Warrens, level 1\n180 Gold\nXP bei Abrechnung\nthe level is due for clearing\nCLEAR Mossback Warrens, level 1\nAUFTRAGGEBER\nthe Guild desk\nVor der Annahme bei der Gilde registrieren.\nAnnehmen",
+  "choice": "Namen an Clerk weitergeben und Gebühr zahlen."
+ },
+ {
+  "step": 13,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 5\nArchiv · 0\nBeutel · 30 Gold\nRANG NOVICE · TAG 1\nGildenbrett lesen\nA river slime in Ashbridge March\nNovice · 30 Gold\nClear Mossback Warrens, level 1\nNovice · 180 Gold\n2 thorn runners in Copper Sedge\nNovice · 135 Gold\n2 grain imps in Gate Vale\nNovice · 45 Gold\nAn iron adder in Copper Sedge\nNovice · 200 Gold\nAUSHANG · NOVICE · STUFE 1 · ADVENTURERS' GUILD HALL, ASHBRIDGE\nA river slime in Ashbridge March\n30 Gold\nXP bei Abrechnung\nreported near Miller’s Run: floating foam against the flow\nDEFEAT 1 river slime (seen at Miller’s Run) · counts: grown slime kind, level 1+, killed in his fights anywhere in Ashbridge countryside · reported individuals L1–3 · kills are a total contract goal, not encounter group size; groups may be dangerous\nAUFTRAGGEBER\nthe Guild desk\nAnnehmen",
+  "choice": "2 grain imps in Gate Vale\nNovice · 45 Gold"
+ },
+ {
+  "step": 14,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 5\nArchiv · 0\nBeutel · 30 Gold\nRANG NOVICE · TAG 1\nGildenbrett lesen\nA river slime in Ashbridge March\nNovice · 30 Gold\nClear Mossback Warrens, level 1\nNovice · 180 Gold\n2 thorn runners in Copper Sedge\nNovice · 135 Gold\n2 grain imps in Gate Vale\nNovice · 45 Gold\nAn iron adder in Copper Sedge\nNovice · 200 Gold\nAUSHANG · NOVICE · STUFE 1 · ADVENTURERS' GUILD HALL, ASHBRIDGE\n2 grain imps in Gate Vale\n45 Gold\nXP bei Abrechnung\nreported near The Long Musters: tiny ladders cut into stalks\nAUFTRAGGEBER\nthe Guild desk\nAnnehmen",
+  "choice": "Annehmen",
+  "note": "Mossback lockt, aber erst gegen die Kornräuber üben und etwas verdienen."
+ }
+]

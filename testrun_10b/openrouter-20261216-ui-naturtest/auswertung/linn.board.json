@@ -1,0 +1,24 @@
+[
+ {
+  "step": 21,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 5\nArchiv · 0\nBeutel · 50 Gold\nOHNE GILDENRANG · TAG 1\nRegistrieren – 20 Gold\nNamen an Clerk weitergeben und Gebühr zahlen.\nGildenbrett lesen\nA slate crow in Slatefold\nNovice · 30 Gold\nClear Glimmerdeep Grotto, level 1\nNovice · 180 Gold\n3 hedge kobolds in Seal Heath\nNovice · 120 Gold\nA glass fox in Seal Heath\nNovice · 200 Gold\n2 ice rams in Last Snows\nNovice · 475 Gold\nAUSHANG · NOVICE · STUFE 1 · ADVENTURERS' GUILD HALL, GLASSMERE\nA slate crow in Slatefold\n30 Gold\nXP bei Abrechnung\nreported near Broken Leaves: wedges snails in split tablets\nAUFTRAGGEBER\nthe Guild desk\nVor der Annahme bei der Gilde registrieren.\nAnnehmen",
+  "choice": "Namen an Clerk weitergeben und Gebühr zahlen."
+ },
+ {
+  "step": 23,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 5\nArchiv · 0\nBeutel · 30 Gold\nRANG NOVICE · TAG 1\nGildenbrett lesen\nA slate crow in Slatefold\nNovice · 30 Gold\nClear Glimmerdeep Grotto, level 1\nNovice · 180 Gold\n3 hedge kobolds in Seal Heath\nNovice · 120 Gold\nA glass fox in Seal Heath\nNovice · 200 Gold\n2 ice rams in Last Snows\nNovice · 475 Gold\nAUSHANG · NOVICE · STUFE 1 · ADVENTURERS' GUILD HALL, GLASSMERE\nA slate crow in Slatefold\n30 Gold\nXP bei Abrechnung\nreported near Broken Leaves: wedges snails in split tablets\nAUFTRAGGEBER\nthe Guild desk\nAnnehmen",
+  "choice": "Annehmen",
+  "note": "Erst die kleine Krähe, damit ist die Gebühr wieder drin. Die Grotte muss warten."
+ },
+ {
+  "step": 66,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 4\nArchiv · 1\nBeutel · 67 Gold\nRANG NOVICE · TAG 1\nGildenbrett lesen\nClear Glimmerdeep Grotto, level 1\nNovice · 180 Gold\n3 hedge kobolds in Seal Heath\nNovice · 120 Gold\nA glass fox in Seal Heath\nNovice · 200 Gold\n2 ice rams in Last Snows\nNovice · 475 Gold\nAUSHANG · NOVICE · STUFE 5 · ADVENTURERS' GUILD HALL, GLASSMERE\nClear Glimmerdeep Grotto, level 1\n180 Gold\nXP bei Abrechnung\nthe level is due for clearing\nCLEAR Glimmerdeep Grotto, level 1\nAUFTRAGGEBER\nthe Guild desk\nAnnehmen",
+  "choice": "3 hedge kobolds in Seal Heath\nNovice · 120 Gold"
+ },
+ {
+  "step": 67,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 4\nArchiv · 1\nBeutel · 67 Gold\nRANG NOVICE · TAG 1\nGildenbrett lesen\nClear Glimmerdeep Grotto, level 1\nNovice · 180 Gold\n3 hedge kobolds in Seal Heath\nNovice · 120 Gold\nA glass fox in Seal Heath\nNovice · 200 Gold\n2 ice rams in Last Snows\nNovice · 475 Gold\nAUSHANG · NOVICE · STUFE 4 · ADVENTURERS' GUILD HALL, GLASSMERE\n3 hedge kobolds in Seal Heath\n120 Gold\nXP bei Abrechnung\nreported near Glass Fox Rise: lookouts trade short whistles\nAUFTRAGGEBER\nthe Guild desk\nAnnehmen",
+  "choice": "Buch schließen",
+  "note": "Stufe 4 zu hoch für mich allein. Suche Verstärkung."
+ }
+]

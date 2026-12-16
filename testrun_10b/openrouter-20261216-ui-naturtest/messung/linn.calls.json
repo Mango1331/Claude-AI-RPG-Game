@@ -1,0 +1,290 @@
+[
+ {
+  "step": 11,
+  "role": "narrator",
+  "generation": "gen-1797398754-4CxGbXOImL38h5To5U5Y",
+  "input": 10921,
+  "output": 337,
+  "ms": 5351,
+  "usd": 0.00052069
+ },
+ {
+  "step": 11,
+  "role": "extract",
+  "generation": "gen-1797398761-UGYd2DRlmfag9cNP88Z3",
+  "input": 10385,
+  "output": 115,
+  "ms": 1263,
+  "usd": 0.000447922
+ },
+ {
+  "step": 14,
+  "role": "plan",
+  "generation": "gen-1797398815-GLaIoddbt98NTs2utmHy",
+  "input": 13739,
+  "output": 46,
+  "ms": 2069,
+  "usd": 0.00057731
+ },
+ {
+  "step": 14,
+  "role": "narrator",
+  "generation": "gen-1797398818-aVSE7OQjSppVl4HI0MQB",
+  "input": 11256,
+  "output": 391,
+  "ms": 5084,
+  "usd": 0.000544696
+ },
+ {
+  "step": 14,
+  "role": "extract",
+  "generation": "gen-1797398824-BguMHAg9eTVCXKx8E0v6",
+  "input": 10228,
+  "output": 452,
+  "ms": 3486,
+  "usd": 0.000503336
+ },
+ {
+  "step": 19,
+  "role": "narrator",
+  "generation": "gen-1797398877-7yHxSRjjGrtZEvP2u5u1",
+  "input": 13043,
+  "output": 439,
+  "ms": 5739,
+  "usd": 0.000628582
+ },
+ {
+  "step": 19,
+  "role": "extract",
+  "generation": "gen-1797398885-UifSdg20r7sV73t2YkTo",
+  "input": 10895,
+  "output": 269,
+  "ms": 2207,
+  "usd": 0.000498894
+ },
+ {
+  "step": 27,
+  "role": "narrator",
+  "generation": "gen-1797398973-yaaG8a6v2IKsH3bcp36L",
+  "input": 13646,
+  "output": 493,
+  "ms": 6010,
+  "usd": 0.000663844
+ },
+ {
+  "step": 27,
+  "role": "extract",
+  "generation": "gen-1797398980-qwapXSIiu87KU6SvA7AN",
+  "input": 12503,
+  "output": 230,
+  "ms": 3148,
+  "usd": 0.000558038
+ },
+ {
+  "step": 29,
+  "role": "plan",
+  "generation": "gen-1797399046-cwav8EqKmtHfuxaQc2iS",
+  "input": 14517,
+  "output": 78,
+  "ms": 10395,
+  "usd": 0.000610946
+ },
+ {
+  "step": 29,
+  "role": "narrator",
+  "generation": "gen-1797399057-f0zh6XoN840ggUyiCthk",
+  "input": 12347,
+  "output": 455,
+  "ms": 8498,
+  "usd": 0.000601846
+ },
+ {
+  "step": 29,
+  "role": "extract",
+  "generation": "gen-1797399067-6ebZ1w24rLvDRLdFKq00",
+  "input": 11250,
+  "output": 350,
+  "ms": 3490,
+  "usd": 0.000527492
+ },
+ {
+  "step": 38,
+  "role": "plan",
+  "generation": "gen-1797399121-kBN9xgpollyTGPXjNDvk",
+  "input": 14619,
+  "output": 75,
+  "ms": 3216,
+  "usd": 0.000614678
+ },
+ {
+  "step": 38,
+  "role": "narrator",
+  "generation": "gen-1797399125-ZyhMLpmr7fm1LvuZKAWA",
+  "input": 12274,
+  "output": 499,
+  "ms": 6146,
+  "usd": 0.000607324
+ },
+ {
+  "step": 38,
+  "role": "extract",
+  "generation": "gen-1797399133-3Pi3Bz649FcCyWbFa4ij",
+  "input": 11191,
+  "output": 250,
+  "ms": 2758,
+  "usd": 0.000506614
+ },
+ {
+  "step": 43,
+  "role": "narrator",
+  "generation": "gen-1797399176-c1C8dMocKuxsgo1DM2JD",
+  "input": 12792,
+  "output": 490,
+  "ms": 9470,
+  "usd": 0.000627424
+ },
+ {
+  "step": 43,
+  "role": "extract",
+  "generation": "gen-1797399186-YIPC5K0e9GK6cqHauLOT",
+  "input": 11434,
+  "output": 186,
+  "ms": 2773,
+  "usd": 0.00050498
+ },
+ {
+  "step": 53,
+  "role": "narrator",
+  "generation": "gen-1797399285-dBfVao0fQdL3sVFEIJYV",
+  "input": 13603,
+  "output": 562,
+  "ms": 14764,
+  "usd": 0.000674286
+ },
+ {
+  "step": 53,
+  "role": "extract",
+  "generation": "gen-1797399302-nUG3WQKyB8k1vLoDu0Xw",
+  "input": 11781,
+  "output": 180,
+  "ms": 1826,
+  "usd": 0.00051845
+ },
+ {
+  "step": 59,
+  "role": "narrator",
+  "generation": "gen-1797399352-MDiHhG47pJkTxSv2SFJZ",
+  "input": 13481,
+  "output": 240,
+  "ms": 4202,
+  "usd": 0.000610362
+ },
+ {
+  "step": 59,
+  "role": "extract",
+  "generation": "gen-1797399357-cKx5rqUUehJ2bVQuo0Be",
+  "input": 12453,
+  "output": 265,
+  "ms": 6533,
+  "usd": 0.000562698
+ },
+ {
+  "step": 68,
+  "role": "plan",
+  "generation": "gen-1797399437-LvGmGhu9vLCXlSlqvjjP",
+  "input": 15494,
+  "output": 12,
+  "ms": 696,
+  "usd": 0.000639836
+ },
+ {
+  "step": 68,
+  "role": "narrator",
+  "generation": "gen-1797399439-LXBzBfr90p2z5wEKzHtt",
+  "input": 12737,
+  "output": 352,
+  "ms": 5530,
+  "usd": 0.000599722
+ },
+ {
+  "step": 68,
+  "role": "extract",
+  "generation": "gen-1797399445-3NqRbamjlwjFkgWhmqWo",
+  "input": 12179,
+  "output": 881,
+  "ms": 9471,
+  "usd": 0.000664214
+ },
+ {
+  "step": 71,
+  "role": "plan",
+  "generation": "gen-1797399491-NYSeny6ZQIRYkp3zn00o",
+  "input": 15544,
+  "output": 424,
+  "ms": 16803,
+  "usd": 0.000717744
+ },
+ {
+  "step": 71,
+  "role": "narrator",
+  "generation": "gen-1797399509-qkyBBrtMKy00C5s4KSte",
+  "input": 13148,
+  "output": 502,
+  "ms": 11017,
+  "usd": 0.000644584
+ },
+ {
+  "step": 71,
+  "role": "extract",
+  "generation": "gen-1797399521-JnW6fzJT4pg0Ubki91py",
+  "input": 12410,
+  "output": 360,
+  "ms": 3530,
+  "usd": 0.000577988
+ },
+ {
+  "step": 76,
+  "role": "narrator",
+  "generation": "gen-1797399592-XiU9UYHkRpk5zg5biBKD",
+  "input": 12841,
+  "output": 444,
+  "ms": 6613,
+  "usd": 0.000621018
+ },
+ {
+  "step": 76,
+  "role": "extract",
+  "generation": "gen-1797399600-VKYrZnuxEKvwyMvb0Gbo",
+  "input": 12344,
+  "output": 50,
+  "ms": 921,
+  "usd": 0.000518176
+ },
+ {
+  "step": 77,
+  "role": "plan",
+  "generation": "gen-1797399610-JuiMzybMRxueeG5Wv7Ws",
+  "input": 15477,
+  "output": 86,
+  "ms": 1471,
+  "usd": 0.000652738
+ },
+ {
+  "step": 77,
+  "role": "narrator",
+  "generation": "gen-1797399612-vJqbZM3Vj65TgItX0web",
+  "input": 13113,
+  "output": 482,
+  "ms": 12197,
+  "usd": 0.000639434
+ },
+ {
+  "step": 77,
+  "role": "extract",
+  "generation": "gen-1797399626-PbaeZy5cRPlT4qjuywU7",
+  "input": 12508,
+  "output": 769,
+  "ms": 8533,
+  "usd": 0.00065736
+ }
+]

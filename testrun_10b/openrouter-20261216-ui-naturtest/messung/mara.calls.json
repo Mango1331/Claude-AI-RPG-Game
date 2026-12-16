@@ -1,0 +1,119 @@
+[
+ {
+  "step": 8,
+  "role": "narrator",
+  "generation": "gen-1797398741-bDCEugOijY0c1vDgTgSz",
+  "input": 11704,
+  "output": 416,
+  "ms": 4260,
+  "usd": 0.000568112
+ },
+ {
+  "step": 8,
+  "role": "extract",
+  "generation": "gen-1797398746-IUNOjIga4Sar6UkIJ7jq",
+  "input": 10458,
+  "output": 184,
+  "ms": 1369,
+  "usd": 0.000463684
+ },
+ {
+  "step": 17,
+  "role": "narrator",
+  "generation": "gen-1797398790-SVYO5knGLYdx70ppwY7M",
+  "input": 13110,
+  "output": 367,
+  "ms": 12931,
+  "usd": 0.000618148
+ },
+ {
+  "step": 17,
+  "role": "extract",
+  "generation": "gen-1797398805-leXMVetOja1FVd4qJ6kl",
+  "input": 12267,
+  "output": 411,
+  "ms": 3611,
+  "usd": 0.00058143
+ },
+ {
+  "step": 21,
+  "role": "plan",
+  "generation": "gen-1797398835-SMI5D1Q3K9AS2usixFCa",
+  "input": 14406,
+  "output": 91,
+  "ms": 1033,
+  "usd": 0.000613604
+ },
+ {
+  "step": 21,
+  "role": "narrator",
+  "generation": "gen-1797398837-umou9qWPGbkMod9DoLfM",
+  "input": 11959,
+  "output": 439,
+  "ms": 27631,
+  "usd": 0.000583054
+ },
+ {
+  "step": 21,
+  "role": "extract",
+  "generation": "gen-1797398865-Kf0nLTyiEXXAMU5wfso5",
+  "input": 11251,
+  "output": 201,
+  "ms": 2943,
+  "usd": 0.000500118
+ },
+ {
+  "step": 24,
+  "role": "narrator",
+  "generation": "gen-1797398895-XywA77v7n9ltkF4R7Jt9",
+  "input": 12791,
+  "output": 511,
+  "ms": 12304,
+  "usd": 0.000623054
+ },
+ {
+  "step": 24,
+  "role": "extract",
+  "generation": "gen-1797398909-yqntKshzdxipAWTLvmHn",
+  "input": 11334,
+  "output": 242,
+  "ms": 2049,
+  "usd": 0.000511148
+ },
+ {
+  "step": 27,
+  "role": "narrator",
+  "generation": "gen-1797398956-XIYS8Ancr0lnfRduuLuc",
+  "input": 12507,
+  "output": 353,
+  "ms": 4896,
+  "usd": 0.000582054
+ },
+ {
+  "step": 27,
+  "role": "extract",
+  "generation": "gen-1797398962-bm0uZ7F53dAkofFHwug7",
+  "input": 11236,
+  "output": 36,
+  "ms": 4501,
+  "usd": 0.000469064
+ },
+ {
+  "step": 30,
+  "role": "narrator",
+  "generation": "gen-1797399013-Ie3g1iQpmsTP6vL8IRPu",
+  "input": 12925,
+  "output": 326,
+  "ms": 23662,
+  "usd": 0.000593618
+ },
+ {
+  "step": 30,
+  "role": "extract",
+  "generation": "gen-1797399038-SekhBEnqsxZ8NrYqGv6d",
+  "input": 11286,
+  "output": 315,
+  "ms": 3792,
+  "usd": 0.000522372
+ }
+]

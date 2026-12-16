@@ -25,7 +25,7 @@ export function companions({state:s,content,chat}) {
     if(!s?.scene)return [];
     return Object.values(s.party?.members || {}).filter(({who,mode})=>mode==='follow' &&
         s.entities[who]?.kind==='npc' && s.entities[who].status!=='dead' && visibleHere(s,who))
-        .slice(0,2).map(({who:id})=>portrait(s,chat,{id,kind:'npc',label:knownHandle(s,content,id)},content));
+        .slice(0,4).map(({who:id})=>portrait(s,chat,{id,kind:'npc',label:knownHandle(s,content,id)},content));
 }
 
 // Voluntary skip completes just the presentation. Revisions dispose without
@@ -66,6 +66,7 @@ export function playVoyage(host,api) {
     const actor=portrait(api.state,api.chat,{...api.hero,id:'pc',kind:'pc',role:role || api.hero?.role},api.content);
     const company=companions(api);
     root.className='avv-journey';
+    root.dataset.company=company.length;
     root.dataset.mode=plan.mode;
     root.dataset.motion=motion || 'full';
     root.dataset.kind=pan?'pan':'trail';
@@ -105,7 +106,7 @@ export function playVoyage(host,api) {
             joints=playRig(hero,gait,duration[gait]/pace,{loop:true,variant:api.carry});
             companySteps.forEach(a=>a.cancel());
             companySteps=friends.flatMap((friend,i)=>playRig(friend,gait,duration[gait]*(1.025+i*.04)/pace,
-                {loop:true,variant:api.carry},{phase:.35+i*.33}));
+                {loop:true,variant:api.carry},{phase:(.35+i*.33)%1}));
             hero.dataset.gait=gait;
         }
         const foot=Math.floor((elapsed-since)*2000/duration[mode]);

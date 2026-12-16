@@ -63,7 +63,12 @@ export function installStage({context,composer,enabled,projection,content,record
     let page=null,origin=null,rev=null,frame=0,last='',returnTo=null,toast=0,pending=null,cleanup,clearScene,clearFx,prep=false;
     const modules={};
     const waits=presentation(by('avs-transit'),modules,stageSfx);
-    let framing=null,pencil={};
+    let framing=null,pencil={},turn=null;
+    function liveTurn(chat){
+        if(!turn || turn.chat!==chat || chat[turn.index]!==turn.row || turn.row.mes!==turn.text ||
+            chat.slice(turn.index+1).some(m=>m.is_user))return null;
+        return turn;
+    }
     let fxMessage=null,fxIndex=-1,fxPlace=null,fxVisibility='';
     function notify(t){const note=by('avs-note');note.textContent=t;note.hidden=false;clearTimeout(toast);toast=setTimeout(()=>note.hidden=true,4400);}
     guardArea([root],{tell:notify});
@@ -100,7 +105,7 @@ export function installStage({context,composer,enabled,projection,content,record
         const closet=wardrobe(context(),tracked);
         const role=state.entities?.pc?.sheet?.class || state.creation?.class || model?.cls;
         const look=closet.read(role);
-        const api={state,content:content(),chat,revision,blocked,motion,battle,pace,notify,open,close,composer,update:schedule,hub,action,
+        const api={state,content:content(),chat,revision,blocked,turn:liveTurn(chat),motion,battle,pace,notify,open,close,composer,update:schedule,hub,action,
             returnToChat:()=>{if(valid())setActive(false);},
             look,lookFor:closet.read,profile:tracked,historyEnd:projection.current(chat).failures?.[0]?.index,
             begin:(text,cls,dress)=>request(()=>closet.submit(cls,dress,()=>composer.sendSystem(text))),
@@ -147,6 +152,7 @@ export function installStage({context,composer,enabled,projection,content,record
         const {key,focus,memory}=page;
         const next={...api,book:key,focus,placeId:key==='atlas'?focus:null,memory};
         page.blocked=api.blocked;
+        page.turn=api.turn;
         const mount=key==='atlas'?modules.atlas?.mountWorldBook:['quests','trade'].includes(key)?modules.guild?.mountGuild:modules.books?.mountBook;
         page.mount=mount;
         try {
@@ -224,7 +230,7 @@ export function installStage({context,composer,enabled,projection,content,record
         if(changed){
             if(fxMessage && (chat[fxIndex]!==fxMessage || state.scene?.at!==fxPlace ||
                 JSON.stringify(state.scene?.concealed || [])!==fxVisibility || chat.slice(fxIndex+1).some(row=>row.is_user)))stopFx();
-            if(origin!==chat){close();stopFx();pending=null;tools(false);jump();by('avs-note').hidden=true;}
+            if(origin!==chat){turn=null;close();stopFx();pending=null;tools(false);jump();by('avs-note').hidden=true;}
             // While the host resolves a submitted opening move, keep the same
             // stage until its receipt takes over, including through draft removal.
             if(origin!==chat || !d.busy || pending)prep=false;
@@ -246,7 +252,7 @@ export function installStage({context,composer,enabled,projection,content,record
         // Keep Neu at the right edge. Stopp appears beside it so a fast, deliberate
         // stop is never a different control under the previous click (guardArea).
         by('avs-stop').hidden=!d.generating;
-        if(page && page.key!=='options' && (changed || page.blocked!==d.busy || !page.mount))mountPage(api,true);
+        if(page && page.key!=='options' && (changed || page.blocked!==d.busy || page.turn!==api.turn || !page.mount))mountPage(api,true);
         setScenery(by('avs-land'),state,content(),source);
         if(modules.atlas && !body.classList.contains('avs-routes')){
             body.classList.add('avs-routes');composer.refresh();
@@ -350,7 +356,7 @@ export function installStage({context,composer,enabled,projection,content,record
             for(const [key,load] of Object.entries(loaders))if(!modules[key])load().then(mod=>{modules[key]=mod;schedule();}).catch(e=>{modules[key]=null;schedule();console.warn('[Avereth] '+key,e);});
             actionBox.prepend(line);observer.observe(by('form_sheld'));read();size();jump();by('avs-exit').focus({preventScroll:true});
         }else{
-            close();stopFx();map?.clear();pencil={};if(typeof clearScene==='function')clearScene();clearScene=null;
+            turn=null;close();stopFx();map?.clear();pencil={};if(typeof clearScene==='function')clearScene();clearScene=null;
             origin=rev=pending=null;last='';scene.replaceChildren();observer.disconnect();
             for(const id of ['avs-place','avs-pin','avs-note','avs-pools'])by(id).replaceChildren();
             by('avs-note').hidden=true;by('avs-place').removeAttribute('title');setScenery(by('avs-land'),null);stageSfx.dispose();
@@ -418,13 +424,24 @@ export function installStage({context,composer,enabled,projection,content,record
     start(chat,index){
         if(!active || origin!==chat)return;
         stopFx();pending=null;pencil={};framing=null;
+        const row=chat[index];
+        turn=row?.is_user?{chat,index,row,text:row.mes}:null;
         waits.start(chat,index);schedule();
     },
     settle(chat,index){
         if(!active || origin!==chat)return;
-        waits.end(chat,index,record(chat[index]));schedule();
+        const receipt=record(chat[index]);
+        const ok=receipt?.extraction?.status==='applied' && !receipt.extraction.partial;
+        if(!ok){turn=null;pencil={};last='';}
+        else if(liveTurn(chat) && index===turn.index+1){
+            const reply=chat[index],text=reply.mes,swipe=reply.swipe_id;
+            turn.verified=()=>liveTurn(chat)?.row===chat[index-1] && chat.length===index+1 &&
+                chat[index]===reply && reply.mes===text && reply.swipe_id===swipe &&
+                record(reply)?.extraction?.status==='applied' && !projection.current(chat).failures?.length;
+        }else turn=null;
+        waits.end(chat,index,receipt);schedule();
     },
-    reset(){pending=framing=null;pencil={};prep=false;stopFx();close();last='';schedule();},
+    reset(){turn=pending=framing=null;pencil={};prep=false;stopFx();close();last='';schedule();},
     book(chat,index,narrated=false){
         if(!active || origin!==chat || index<0)return;
         try{

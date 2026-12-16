@@ -150,3 +150,60 @@ test('299 · combat through the shared composer, no implicit draft, reset and ex
         assert.ok(await empty());
     }
 });
+
+test('Points survive refresh, reserve once on a verified reply and expire on a changed budget',{skip},async t=>{
+    const {scene,p}=await open(t);
+    await scene('gate');
+    await p.evaluate(()=>{
+        probe.state.entities.pc.sheet.free_points=2;
+        window.sent=[];
+        probe.composer.sendSystem=s=>{sent.push(s);return true;};
+        probe.play();
+    });
+    const plus=p.locator('[data-a="inc:INT"]');
+    await p.click('.avs-char');
+    await plus.click();await plus.click();
+    assert.ok(await plus.isDisabled());
+    await p.click('[data-a="dec:INT"]');
+    await p.evaluate(()=>probe.change('Weltabgleich läuft'));
+    await p.click('[data-a=assign]');
+    await p.waitForSelector('[data-a=unreserve]');
+    const release=n=>p.evaluate(n=>{
+        probe.state.entities.pc.sheet.free_points=n;
+        const i=probe.chat.push({mes:'ok',extra:{avereth:{extraction:{status:'applied'}}}})-1;
+        probe.stage.settle(probe.chat,i);
+        probe.change('');
+    },n);
+    await release(3);
+    await p.waitForSelector('[data-a=assign]:disabled');
+    assert.deepEqual(await p.evaluate(()=>sent),[]);
+    await p.evaluate(()=>probe.play());
+    await p.click('.avs-char');await plus.click();
+    await p.click('[data-a=assign]');
+    await p.waitForSelector('[data-a=unreserve]');
+    await release(3);
+    await p.waitForFunction(()=>sent.length);
+    await p.evaluate(()=>probe.stage.schedule());
+    assert.deepEqual(await p.evaluate(()=>sent),['#assign INT 1']);
+});
+test('Combat pencil expires on loss of target, skill, resource or reply',{skip},async t=>{
+    const {scene,p}=await open(t);
+    for(const cause of ['target','resource','skill','failure']){
+        await scene('company');
+        await p.click('#play');
+        await p.click('[data-avs-skill="2"]');
+        await p.click('[data-role=hostile][data-avs-figure]');
+        await p.evaluate(cause=>{
+            const {state,composer,stage,chat}=probe;
+            const pc=state.encounter.combatants.pc;
+            if(cause==='resource')pc.current.mp=0;
+            if(cause==='target')Object.values(state.encounter.combatants).find(c=>c.side==='hostile').current.defeated=true;
+            if(cause==='skill'){pc.fixed.actions={};state.entities.pc.sheet.skills={};}
+            if(cause==='failure')stage.settle(chat,chat.push({extra:{avereth:{extraction:{status:'failed'}}}})-1);
+            probe.change('');
+        },cause);
+        await p.waitForFunction(()=>!document.querySelector('.ac-notes b') || document.querySelector('.ac-notes b').innerText!=='Weltabgleich');
+        assert.equal(await p.locator('.ac-notes').count(),0,cause);
+        assert.equal(await p.evaluate(()=>!!probe.composer.stageState().draft),false,cause);
+    }
+});

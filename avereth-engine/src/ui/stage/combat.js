@@ -64,12 +64,19 @@ function combatStrip(m){
 // A pencilled name and target are not a draft. The presenter can forget
 // them at any time. Only an explicit second click on a fresh panel may
 // ask the one existing composer to build a draft.
+function usable(api,id){
+    const detail=id && combatSkillInfo(api.state,api.content,id);
+    if(!detail || detail.short || !api.state.encounter.combatants.pc.fixed.actions?.[id])return false;
+    const ammo=skillOf(api.content,id,api.state)?.ammo;
+    return !detail.arrows || (api.state.encounter.combatants.pc.current.ammo?.[ammo.item]||0)>=detail.arrows;
+}
 function planningBar(api,cs,v){
     const note=api.pencil?.note;
     const action=note && cs.options.find(o=>o.key===note.action && o.skill);
     const target=note?.target && v.figures.find(f=>f.id===note.target && f.status==='active' && f.target && f.cover!=='full' &&
         cs.targets.some(t=>t.id===f.id));
-    if(note && (!action || (note.target && !target)))api.pencil.note=null;
+    if(note && (!action || action.skill!==api.pencil.skill || !usable(api,action.skill) ||
+        (note.target && (!target || target.label!==api.pencil.label || target.role!==api.pencil.role))))api.pencil.note=null;
     if(!api.planning && !api.pencil?.note)return '';
     const text=api.pencil.note?[action.label,target?.label].filter(Boolean).join(' → '):'Fähigkeit und ggf. Ziel vormerken';
     return `<div class="ac-notes"><span role="status"><b>${api.planning?'Weltabgleich':'Vorgemerkt'}</b> · ${esc(text)}</span>
@@ -89,7 +96,7 @@ function toolbar(menu,cs,panel,api) {
             skill?.short && 'zu wenig',skill?.arrows && skill.arrows+' × Pfeil'].filter(Boolean).join(' · ');
         return button(`data-avs-action="${esc(a.key)}" title="${esc(a.label)}"${hot?` data-avs-skill="${key}" aria-keyshortcuts="${key}"`:''}`,
             `${hot?'<kbd>'+key+'</kbd>':''}${icon(a)}<span>${esc(names[a.key]||a.label)}${info?'<small>'+esc(info)+'</small>':''}</span>`,
-            cs.choice.action===a.key,api.planning ? !a.skill : api.blocked || cs.busy);
+            cs.choice.action===a.key,api.planning ? !usable(api,a.skill) : api.blocked || cs.busy);
     }).join('');
     return `<div class="ac-tabs">${tabs.map(g=>button(`data-avs-group="${g}"`,groups[g],g===here)).join('')}</div>
         <div class="ac-actions">${actions || 'Keine Aktion verfügbar'}</div>`;
@@ -246,8 +253,15 @@ export function renderCombat(container,api) {
         else if(d.avsBand)command={band:d.avsBand,reference:d.avsReference};
         else if(d.avsFigure)command=panel.move?{moveTarget:d.avsFigure}:{target:d.avsFigure};
         if(command && api.planning){
-            if(command.action)api.pencil.note=command;
-            else if(command.target && api.pencil.note)api.pencil.note={...api.pencil.note,...command};
+            if(command.action){
+                api.pencil.skill=cs.options.find(o=>o.key===command.action)?.skill;
+                api.pencil.note=command;
+            }else if(command.target && api.pencil.note){
+                const target=v.figures.find(f=>f.id===command.target);
+                api.pencil.label=target?.label;
+                api.pencil.role=target?.role;
+                api.pencil.note={...api.pencil.note,...command};
+            }
             renderCombat(container,api);
             return;
         }

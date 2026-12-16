@@ -74,21 +74,25 @@ export function travelCamera(points){
         while(i<points.length-1 && lens[i]<d)i++;
         return {i,pos:point(points[i-1],points[i],(d-lens[i-1])/(lens[i]-lens[i-1]||1))};
     }
-    const start=points[0],end=points.at(-1);
-    const width=Math.max(1,...points.map(p=>Math.abs(p[0]-start[0])));
-    const height=Math.max(1,...points.map(p=>Math.abs(p[1]-start[1])));
+    const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+    const width=Math.max(1,Math.max(...xs)-Math.min(...xs));
+    const height=Math.max(1,Math.max(...ys)-Math.min(...ys));
+    const centre=[Math.min(...xs)+width/2,Math.min(...ys)+height/2];
     const overview=Math.min(160/width,78/height);
     return seconds=>{
         const zoom=smooth(clamp((seconds-.25)/1.65));
         // Slow the pan gracefully on long waits. The flag is never reached
         // by the clock. Only the existing voyage result can end the journey.
         const t=.94*(1-Math.exp(-Math.max(0,seconds-.48)/31));
-        const {pos,i}=at(t),next=at(t+.009).pos,prev=at(t-.009).pos;
+        const {pos,i}=at(t),next=at(t+.035).pos,prev=at(t-.035).pos;
         const angle=Math.atan2(next[1]-prev[1],next[0]-prev[0]);
         const scale=overview*5.2**zoom;
-        const eye=point(point(start,end,.5),pos,zoom);
+        const eye=point(centre,pos,zoom);
         const lead=zoom*mix(39,-7,smooth(clamp(seconds/16)));
-        const dx=120-eye[0]*scale-lead*Math.cos(angle),dy=74-eye[1]*scale-lead*Math.sin(angle);
+        // Ease the pan independently of the arrow, even at a switchback.
+        const span=Math.max(.001,length*(clamp(t+.035)-clamp(t-.035)));
+        const dx=120-eye[0]*scale-lead*(next[0]-prev[0])/span;
+        const dy=74-eye[1]*scale-lead*(next[1]-prev[1])/span;
         return {scale,dx,dy,x:dx+pos[0]*scale,y:dy+pos[1]*scale,angle,t,i};
     };
 }

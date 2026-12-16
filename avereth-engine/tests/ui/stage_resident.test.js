@@ -43,3 +43,28 @@ test('Street gestures · finite joints, identical entry and exit',()=>{
         for(const pose of frames)assert.ok(Object.values(pose).flat().every(Number.isFinite));
     }
 });
+
+import {travelCamera} from '../../src/ui/stage/world/navigator.js';
+test('All bends in overview, steady centre at a hairpin and coincident points',()=>{
+    const track=[[0,0],[0,75],[0,75],[2,-50],[3,0]];
+    const camera=travelCamera(track),{dx,dy,scale}=camera(0);
+    for(const [x,y] of track)assert.ok(Math.abs(dx+x*scale-120)<=81 && Math.abs(dy+y*scale-74)<=40);
+    let prev=camera(0);
+    for(let i=1;i<=2000;i++){
+        const frame=camera(i/30);
+        assert.ok(Object.values(frame).every(Number.isFinite));
+        assert.ok(Math.hypot(frame.dx-prev.dx,frame.dy-prev.dy)<10);
+        prev=frame;
+    }
+});
+test('Four companions may travel together without rendering concealed or waiting members',()=>{
+    const api=at('s09_party'),s=api.state;
+    for(const who of ['npc.c','npc.d','npc.e']){
+        s.entities[who]={...s.entities['npc.sera'],id:who};
+        s.party.members[who]={who,mode:'follow'};
+        s.scene.present.push(who);
+    }
+    s.scene.concealed=['npc.c'];
+    assert.equal(companions(api).length,4);
+    assert.ok(!companions(api).some(f=>f.id==='npc.c'));
+});

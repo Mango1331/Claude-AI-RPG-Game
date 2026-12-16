@@ -378,7 +378,7 @@ const worldJobs = createWorldJobs({
     failed: async ({chat, id, hash}, error, isCurrent) => {
         const r = await afterHostSaves(isCurrent,()=>applyExtraction(chat,id,content,null,{hash,error:String(error?.message || error),errorKind:'engine',hud:hudMode(settings())}));
         // review of .275: the turn card says "fehlgeschlagen" now, not "läuft" until the next message
-        if (isCurrent()) { scheduleTurnCards?.(); scheduleBackground(false); }
+        if (isCurrent()) { stage?.settle(chat,id); scheduleTurnCards?.(); scheduleBackground(false); }
         return r;
     },
     applied: async ({ id }, result, isCurrent) => {

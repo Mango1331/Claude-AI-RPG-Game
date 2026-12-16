@@ -188,6 +188,11 @@ const mock = http.createServer(async (req, res) => {
         text = JSON.stringify(actionHudPlan(users) || (t ? t.plan : { commands: [] }));
     } else if (system.startsWith('Decide for the named NPC alone')) {
         purpose='party_decision';
+    } else if (system.startsWith('You write the short commentary of one fight round')) {
+        // Kampfforschung III: the commentary of a local fight round (a short call of its own; the probe sets its delay)
+        purpose = 'comment';
+        text = 'Fire and claw met in the dark; the reeds shook and went still.';
+        delay = Number(process.env.AVERETH_COMMENT_DELAY_MS || 0);
     } else if (system.startsWith('You are the command interpreter')) {
         purpose = 'interpret';
         text = JSON.stringify({ commands: [] });

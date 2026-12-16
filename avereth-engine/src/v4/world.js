@@ -738,8 +738,9 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     const huntSingles = new Set(); // GPT-U30-02: the members of a hunt's group find a line of one of this answer named
     // Kampfforschung III (fight time, GPT review): a turn the engine resolved as a fight round has the fight's time only,
     // which the engine books when the fight ends (combat_director.js combatClock, every mode): the story books none for it,
-    // also in the turn that ends it, so no fight is timed twice
-    const fightTurn = outcome?.kind === 'combat';
+    // also in the turn that ends it, so no fight is timed twice. An attack that was refused or started nothing fought no
+    // round: the reply's time stays as it was
+    const fightTurn = outcome?.kind === 'combat' && !outcome.not_started && !outcome.illegal && (!!outcome.records?.length || !!outcome.ended);
     const cap = fightTurn ? 0 : s.encounter ? content.rules.time.combat_cap_min : auth.timeCap ?? content.rules.time.default_cap_min;
     // Prototype C (auth.c): the minutes the engine already booked for this turn's activities count as used; the
     // extractor's time for the same span is not booked again (its minutes cover the booked ones first)

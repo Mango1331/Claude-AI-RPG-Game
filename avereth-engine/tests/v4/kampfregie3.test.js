@@ -215,3 +215,18 @@ test('Kampfforschung III: the request names a hit in words, a fight\'s end, the 
     assert.match(facts, /THE LAST COMMENTARY \(do not repeat its images\): "Fire answered fire\."/);
     assert.doesNotMatch(facts.replace(/^\d+\. /gm, ''), /\d/);
 });
+
+test('Kampfforschung III fight time: a fought round has the engine\'s time only; an attack that fought nothing keeps the reply\'s time', async () => {
+    const { applyWorld } = await import('../../src/v4/world.js');
+    const s = foldChat(scenarios.s07_kampf.chat.slice(0, 77)).state;
+    const told = (outcome) => {
+        const st = structuredClone(s);
+        st.last = { ...(st.last || {}), outcome };
+        const r = applyWorld(st, content, { expected: {}, deltas: [{ type: 'time', minutes: 5, seq: 1 }] }, { msg: null, prose: 'Five minutes passed.' });
+        return [r.events.filter((e) => e.t === 'time.advanced').map((e) => e.d.minutes), (r.rejected || []).map((x) => x.rule)];
+    };
+    assert.deepEqual(told({ kind: 'combat', records: [{ round: 1, actor: 'pc', kind: 'hold' }] }), [[], ['time_authority']]);
+    assert.deepEqual(told({ kind: 'combat', records: [], ended: { rounds: 2 } }), [[], ['time_authority']]);
+    assert.deepEqual(told({ kind: 'combat', not_started: true }), [[5], []]);
+    assert.deepEqual(told({ kind: 'combat', illegal: 'no target', records: [] }), [[5], []]);
+});

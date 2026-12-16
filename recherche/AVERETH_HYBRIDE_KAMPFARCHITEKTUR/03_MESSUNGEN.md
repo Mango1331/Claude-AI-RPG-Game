@@ -8,7 +8,7 @@
 - **[aufgezeichnet]** Zeit, Tokens oder Kosten, die frühere echte Läufe protokolliert haben,
 - **[geschätzt]** Wirkung, die aus aufgezeichneten Zeiten hochgerechnet ist.
 
-**Stand:** Experimentierbranch `796b7155`, also nach Behebung der Prüfbefunde ([08](08_PRUEFUNG.md)). Die Korrekturen der Regie (Eröffnungsrunde gegen volle Stärke, Gruppierung je Kampf, neuer Modus `hybrid_strict`) verändern die Zahlen gegenüber dem Berichtsentwurf. Alle Zahlen unten stammen aus `werkzeuge/cue_replay3.mjs`.
+**Stand:** Experimentierbranch `796b7155`, also nach Behebung der Prüfbefunde ([08](08_PRUEFUNG.md)). Die Korrekturen der Regie (Eröffnungsrunde gegen volle Stärke, Gruppierung je Kampf, neuer Modus `hybrid_strict`) verändern die Zahlen gegenüber dem Berichtsentwurf. Alle Kampfzahlen unten stammen aus `werkzeuge/cue_replay3.mjs` über die 93 Kampfeingaben (§1). Sitzungssummen (§3.2) und ausdrücklich so bezeichnete Werte stammen aus der ersten Messrunde R7 (95 Kampfzüge).
 
 ---
 
@@ -32,7 +32,7 @@
 |---|---|
 | `runCombat` (eine Eingabe inkl. aller NPC-Züge) | ≈ 0,1 ms (Median 0,08–0,19 ms) |
 | ganzer Kampf im Engine-Lauf inkl. XP, Beute, Quest, Erinnerung | 26 ms |
-| `combatCue` (Regie) inkl. Zustand nach der Runde | 1–4 ms (`r.combat_local.ms` in der Probe: 3–4 ms) |
+| `combatCue` (Regie) inkl. Zustand nach der Runde | 1–4 ms (`r.combat_local.ms` in der Probe: 2–4 ms) |
 | `prepareGenerationAsync` des Kampfzugs inkl. Fold (Node, Fixtures) | 50–120 ms |
 
 ### 2.2 Modellaufrufe auf echten Kampfzuständen [gemessen, Node, Mock-LLM]
@@ -74,7 +74,7 @@ Die Zeiten je Zug stehen in [04 §2.1](04_SPIELGEFUEHL_UND_SPIELERFREIHEIT.md#21
 ### 2.4 Tests [gemessen]
 
 - `tests/v4/kampfregie.test.js`: **11/11 grün**.
-- Gezielte Auswahl (Filter `combat context runtime host narrator party loot stage action`, 97 Dateien):
+- Gezielte Auswahl (Filter `combat context runtime host narrator party loot stage kampfregie action`, 97 Dateien):
   - Experiment: 545/546.
   - Unverändertes .302: 534/535 (96 Dateien, ohne `kampfregie`).
   - Der eine Fehlschlag ist **auf beiden Ständen identisch und vorbestehend**: `r281_context_register` „F5a switch off“ (Digest `b16-rogue-sale#5@1400`, auf beiden Ständen derselbe Hash `6e10534e…`).
@@ -118,7 +118,7 @@ Die Zeiten je Zug stehen in [04 §2.1](04_SPIELGEFUEHL_UND_SPIELERFREIHEIT.md#21
 |---|---|---|
 | hybrid (72) | `beat` 57, `own_words` 12, `always` 1 (Maras Tod), `refused` 1, `growth` 1 | `closing` 46, `last` 7, `champion` 5, `peril` 1, `growth` 1 |
 | hybrid_strict (82) | wie hybrid, dazu `scope` 10 | zusätzlich `minds` 22, `company` 5, `flight` 3 |
-| mechanisch (15) | `own_words` 12, `always` 1, `growth` 1, `refused` 1 | – |
+| mechanisch (15) | `own_words` 12, `always` 1, `growth` 1, `refused` 1 | `closing` 1 (Maras Tod), `growth` 1 |
 
 - `refused`: Alarics Angriff war unzulässig, die Gegner handelten trotzdem. Solche Züge bleiben erzählt.
 - `opening`, `talker`, `cast` und `ally` feuerten im Archiv nie. Dort gibt es keine ansprechbaren Gegner, keine Verstärkung, keinen Seitenwechsel und keinen fallenden Begleiter (Datenlücke, §6).
@@ -145,17 +145,17 @@ Die Zeiten je Zug stehen in [04 §2.1](04_SPIELGEFUEHL_UND_SPIELERFREIHEIT.md#21
   - Fixtures: ≈ 44 s Modellzeit (N 381 s über 15 Runden mit N-Zeit, dazu X 300 s über 16 Runden).
   - II-B: ≈ 8 s (39 s über 5 Runden).
   - Dazu kommen ≈ 3 s Ablaufzeit (§2.3).
-- **Modellzeit ist nicht gleich Wartezeit.**
-  - N läuft gestreamt.
-  - X läuft nach der Antwort im Hintergrund und verzögert die nächste Eingabe nur, wenn der Spieler vor seinem Ende sendet (Barriere `index.js:463–470`).
-  - N + X seriell ist deshalb die **Obergrenze** der Wartezeit. Wie viel davon tatsächlich blockierte, ist in keiner Aufnahme gemessen (`wait_ms` fehlt in allen Records).
-  - Fixture-N-Zeit ist Host-Wandzeit (Prompt an ST bis Antwort verarbeitet, inkl. Streaming-Anzeige). II-B-N-Zeit ist die Anbieterzeit. Beide sind verschiedene Größen; die **relativen** Einsparungen (21 % in beiden Quellen) sind davon unberührt.
-- **Je Sitzung** ist der Effekt klein, weil Kampf im Archiv nur 13–20 % der Modellzeit ausmacht:
+- **Modellzeit ist Sperrzeit, aber nicht ganz Wartezeit.**
+  - Der Composer ist gesperrt, solange N erzählt **und** X läuft („Weltabgleich läuft“). Die nächste Eingabe lässt sich in dieser Zeit nur vormerken.
+  - Die Barriere `index.js:463–470` ist nur Rückfallsicherung. In den persönlichen Aufnahmen hat sie nie gewartet (`wait_ms` wird nur bei einer Wartezeit geschrieben und fehlt in allen Records); II-B trägt keine `perf`-Telemetrie.
+  - N läuft seit .302 gestreamt; der Spieler liest also schon während N. N + X seriell ist deshalb die **Obergrenze** der gefühlten Wartezeit und zugleich etwa die Sperrzeit bis zur Freigabe. Wie viel davon als Warten empfunden wird, ist nicht aufgezeichnet.
+  - Fixture-N-Zeit ist Host-Wandzeit (Übergabe des Engine-Blocks an ST bis `MESSAGE_RECEIVED`; Aufnahmen vor .302, nicht gestreamt). II-B-N-Zeit ist die Anbieterzeit. Beide sind verschiedene Größen; die **relativen** Einsparungen (21 % in beiden Quellen) sind davon unberührt.
+- **Je Sitzung** ist der Effekt klein, weil Kampf im Archiv nur 13–19 % der Modellzeit ausmacht (R7, alle Rollen):
 
 | | Sitzungs-Modellzeit | hybrid spart | hybrid_strict spart | mechanisch spart |
 |---|---|---|---|---|
 | II-B | 1 454 s | 39 s = **2,7 %** | 9 s = 0,6 % | 154 s = 10,6 % |
-| Fixtures | 17 292 s* | 680 s = **3,9 %** | 417 s = 2,4 % | 2 308 s = 13,3 % |
+| Fixtures | 17 292 s* | 680 s = **3,9 %** | 417 s = 2,4 % | 2 308 s = 13,4 % |
 
 \* ohne die 64 Narrator-Aufrufe von u28 ohne Zeit; die Summe ist also zu niedrig, die Anteile leicht zu hoch.
 
@@ -175,15 +175,15 @@ Die Zeiten je Zug stehen in [04 §2.1](04_SPIELGEFUEHL_UND_SPIELERFREIHEIT.md#21
 - Der Block allein kostet gegenüber dem entfallenen Prompt ≈ 1,4 % (hybrid) bzw. ≈ 0,9 % (mechanisch).
 - **Gesamter Mehraufwand an erzählten Zügen** (Schätzung der Prüfung, [08](08_PRUEFUNG.md) M6): Mit dem veränderten Engine-Block und dem anderen Verlaufsfenster sind es im Hybridmodus ≈ 2 % des entfallenen Prompts, nicht nur der Block.
 - **Nicht modelliert:** längere N-Ausgabe an erzählten Zügen, weil N die stillen Runden in ein bis zwei Sätzen nachholen soll.
-- Zum Vergleich: Ein erzählter Kampfzug hat ≈ 13,5–14,5k Tokens Narrator-Eingabe.
-- **Kappe:** Der Block hält seit der Korrektur die registrierte Kappe selbst ein (weniger Runden einzeln, dann weniger aufgeführte Schlagabtausche). Ein synthetischer Gruppenkampf mit zehn Kämpfern über acht Runden bleibt im Test unter 420 Tokens, das Kampfende bleibt dabei erhalten.
+- Zum Vergleich: Ein erzählter Kampfzug hat ≈ 13,5–14,5k Tokens Narrator-Eingabe (Schätzung R4 für die Fixtures mit dem Kontext von .302, `estimateTokens` wie der Block; II-B aufgezeichnet 12,0–14,5k Anbieter-Tokens, Median 13,0k).
+- **Kappe:** Der Block bleibt seit der Korrektur unter der registrierten Kappe, solange die Kampfenden hineinpassen (erst weniger Runden einzeln, dann weniger aufgeführte Schlagabtausche). Ein synthetischer Gruppenkampf mit zehn Kämpfern über acht Runden bleibt im Test unter 420 Tokens, das Kampfende bleibt dabei erhalten. Kampfenden werden nie gekürzt: Zwei lokal beendete Kämpfe zwischen zwei Antworten (nur `mechanical`) ergeben im Versuch ≈ 474–535 Tokens; die Packung kürzt dann nicht, sie meldet `overCap` ([02 §5.4](02_VARIANTEN_UND_EXPERIMENT.md#54-anschluss-an-die-erzählung-combat_since)). Im Archiv-Replay lag das Maximum bei 363 Tokens.
 
 ## 4. Was auf lokalen Runden verloren ginge
 
 **[Replay, kontrafaktisch]**
 
 **Methode aus [R7](analyse/R7-measure.md):** Jede archivierte X-Antwort wird offline zweimal durch die Produkt-Extraktion gespielt: einmal **wie aufgezeichnet** und einmal **als `nothing`**. Die Differenz ist der Beitrag von X.
-- Reproduziert wurden II-B 18/18 und Fixtures 67/77 Kampfantworten.
+- Reproduziert wurden II-B 17/17 und Fixtures 67/76 Kampfeingaben (R7 zählte über 95 Kampfantworten 18/18 und 67/77).
 - Gezählt wird auf dem Verlauf des **erzählten** Archivs. Spätere Züge, die auf einen solchen X-Beitrag aufbauen, gäbe es in einem echten Hybridlauf so nicht (§6.2). Die Zahlen sind deshalb Näherungen.
 - „Weltwert“ heißt hier: `thread.set`, `memory.recorded`, `knowledge.gained`, `object.created/moved`, `quest.detailed`, `entity.created/updated`. Nicht dazu zählen Position, Wahrnehmung, Kampfabsicht, Taktik, Szenenwechsel, Fakten, Zeit und `quest.ready`; diese sind getrennt genannt.
 
@@ -203,7 +203,7 @@ Die Zeiten je Zug stehen in [04 §2.1](04_SPIELGEFUEHL_UND_SPIELERFREIHEIT.md#21
 **Bewertung:**
 - Beiträge mit Weltwert hätten **4 von 21** Zügen verloren. Eine mechanisch wirksame NPC-Absicht geht **nicht** mehr verloren: Der junge Wolf (u28 #135, `hold`) wird seit der Korrektur erzählt, weil er der letzte Gegner ist (`last`).
 - Alle vier Weltbeiträge sind **Erfindungen des Erzählers**, keine Folgen gebuchter Mechanik. Ein erzählter Wendepunkt- oder Endzug kann sie ebenso hervorbringen, garantiert ist das nicht.
-- Das Abnahmekriterium aus AP-13 „keine verlorenen relevanten Deltas“ und die Bedingung von TECH-06 „mit gleichen Weltresultaten“ sind damit **nicht erfüllt**. Die Abweichung ist klein und benannt. Ob sie hinnehmbar ist, ist eine Nutzerentscheidung ([07 E11](07_ENTSCHEIDUNGEN_UND_INTEGRATION.md)).
+- Das Abnahmekriterium aus AP-13 „keine verlorenen relevanten Deltas“ und die vorgeschlagene Bedingung von TECH-06 „mit gleichen Weltresultaten“ sind damit **nicht erfüllt**. Die Abweichung ist klein und benannt. Ob sie hinnehmbar ist, ist eine Nutzerentscheidung ([07 E11](07_ENTSCHEIDUNGEN_UND_INTEGRATION.md)).
 
 ### 4.2 hybrid_strict (N3-Umfang): 11 lokale Züge
 
@@ -239,9 +239,9 @@ Die Zeiten je Zug stehen in [04 §2.1](04_SPIELGEFUEHL_UND_SPIELERFREIHEIT.md#21
 | Spielerfreiheit | voll | voll durch eigene Worte und Schalter; lokale Rollenspielsätze ausgeblendet | gleich | gleich |
 | NPC-Initiative im Kampf | jede Runde | an Wendepunkten und am Ende; dazwischen keine | wie hybrid, zusätzlich jede Runde mit Personen, Gefährten, Flucht | nur bei eigenen Worten, Tod, Entwicklung |
 | Weltgedächtnis aus Prosa [Replay] | voll | 4/21 lokale Züge verlieren etwas; Enden erhalten | 1/11 | 19/78, v. a. Kampfenden |
-| Erzählqualität | gemessen: erfundene Treffer, Engine-Begriffe (KMA/05) | **nicht beurteilbar** → Naturtest | nicht beurteilbar | nicht beurteilbar |
+| Erzählqualität | gezählt in früherer Forschung an aufgezeichneter Prosa (KMA/05): ≈ 38 erfundene Treffer, ≈ 17 Engine-Begriffe | **nicht beurteilbar** → Naturtest | nicht beurteilbar | nicht beurteilbar |
 | Spielgefühl | langsam, redundant („zehn Slimes“) | **Hypothese:** Takt + Höhepunkte | Hypothese: wie heute bis auf Solojagden | Hypothese: schnell, nüchtern |
-| Architekturkomplexität | Bestand | ein Modul (297 Zeilen), ≈ 45 Zeilen Anbindung ohne Kommentare (58 mit), 0 neue Pfade | gleich | gleich |
+| Architekturkomplexität | Bestand | ein Modul (297 Zeilen), 44 Zeilen Anbindung ohne Kommentare und Leerzeilen (59 mit), 0 neue Pfade | gleich | gleich |
 | Erweiterbarkeit | Erzähler improvisiert | neue Mechanik = ein Beat-Eintrag mit Gewicht | gleich | gleich |
 | entfallender Code | – | keiner sicher (C bleibt Modus) | keiner | keiner |
 
@@ -263,7 +263,7 @@ Die Zeiten je Zug stehen in [04 §2.1](04_SPIELGEFUEHL_UND_SPIELERFREIHEIT.md#21
    - 93 Eingaben und 50 Kämpfe, Median 2 Eingaben je Kampf.
    - Keine Verhandlung, keine Kapitulation, kein sapienter Gegner (alle Gegner im Archiv und in den Szenario-Fixtures sind Kreaturen), keine Verstärkung, kein fallender Begleiter.
    - Die Beats `opening`, `talker`, `cast` und `ally` sind nur in synthetischen Tests geprüft.
-4. **Fixture-Zeiten** stammen aus älteren Builds und gemischten Anbietern. Sie sind etwa 5× langsamer als II-B und näher am persönlichen Featherless-Spiel; User34 liegt noch höher (≈ 45 s je Kampfeingabe). Der Fixture-Median je Kampfzug (37,9 s) enthält 12 u28-Züge nur mit X-Zeit; ohne sie sind es 41,8 s.
+4. **Fixture-Zeiten** stammen aus älteren Builds und gemischten Anbietern. Sie sind etwa 5× langsamer als II-B und näher am persönlichen Featherless-Spiel; User34 liegt noch höher (≈ 45 s je Kampfeingabe). Der Fixture-Median von N + X je Kampfeingabe (37,3 s) enthält 12 u28-Eingaben nur mit X-Zeit; ohne sie sind es 41,3 s (R7 über 95 Kampfzüge: 37,9 s und 41,8 s).
 5. **II-B-Spieler** war ein Stub, der im Kampf nie eigenen Text schrieb. Den Bedarf an Erzählung unterschätzt II-B also.
-6. **X-Kontrafaktum:** Fixtures 67/77 reproduziert. Für die übrigen 10 gilt die Differenz des .298-Replays.
+6. **X-Kontrafaktum:** Fixtures 67/76 reproduziert. Für die übrigen 9 gilt die Differenz des .298-Replays.
 7. **Antwortseitige Engine-Schritte** (Wahrnehmung, Selbstvorstellung, offene Beitritte, Gildensiegel) laufen nur an einer Antwort. Im Replay ist davon nur das Gildensiegel gezählt (§4.3).

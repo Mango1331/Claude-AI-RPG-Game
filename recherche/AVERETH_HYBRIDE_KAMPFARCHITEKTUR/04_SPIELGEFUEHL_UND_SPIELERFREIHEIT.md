@@ -64,12 +64,12 @@ Gemessen wird die Wandzeit ab dem Klick auf „Aktion senden“, je Bedingung **
 
 ### 2.2 Geschätzt mit aufgezeichneter Modellzeit
 
-Zu den gemessenen Ablaufzeiten kommt bei jedem erzählten Zug die Modellzeit von N und X dazu. N läuft gestreamt; X läuft nach der Antwort im Hintergrund und hält die nächste Eingabe nur auf, wenn der Spieler vor dem Ende von X sendet (Barriere). N + X seriell ist deshalb die **Obergrenze**; wie oft die Barriere im Spiel wartete, ist nicht aufgezeichnet.
+Zu den gemessenen Ablaufzeiten kommt bei jedem erzählten Zug die Modellzeit von N und X dazu. Der Composer bleibt gesperrt, bis N erzählt hat **und** X fertig ist („Weltabgleich läuft“); die nächste Eingabe lässt sich in dieser Zeit nur vormerken. N läuft gestreamt, der Spieler liest also schon während N. N + X seriell ist deshalb die **Obergrenze** der gefühlten Wartezeit und zugleich etwa die Sperrzeit bis zur Freigabe; wie viel davon als Warten empfunden wird, ist nicht aufgezeichnet.
 
-| Datenquelle | N + X je Kampfzug (Median bzw. Mittel) | lokal (Ablauf, Sandbox) | erzählt, Obergrenze (Ablauf ≈ 8 s + N + X) |
+| Datenquelle | Summe der Mediane von N und X je Kampfeingabe (User34: Mittel) | lokal (Ablauf, Sandbox) | erzählt, Obergrenze (Ablauf ≈ 8 s + N + X) |
 |---|---|---|---|
-| II-B (OpenRouter, GLM-5.3-Flash) | 4,7 s + 2,3 s = 7,0 s (Median) | ≈ 3,5–5 s | ≈ 15 s |
-| persönliche Fixtures (.270–.288) | 24,4 s + 12,9 s = 37,3 s (Median) | ≈ 3,5–5 s | ≈ 45 s |
+| II-B (OpenRouter, GLM-5.3-Flash) | 4,5 s + 2,0 s ≈ 6,6 s | ≈ 3,5–5 s | ≈ 15 s |
+| persönliche Fixtures (.270–.288) | 24,3 s + 12,7 s ≈ 37,0 s | ≈ 3,5–5 s | ≈ 45 s |
 | User34 (.298, Featherless) | 29,8 s + 15,4 s = 45,2 s (Mittel) | ≈ 3,5–5 s | ≈ 53 s |
 
 **Je Kampf** [geschätzt aus dem Replay, 50 archivierte Kämpfe]:

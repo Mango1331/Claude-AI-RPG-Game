@@ -15,15 +15,17 @@ Zeilenangaben beziehen sich auf `avereth-engine/` in `8a79798b`.
    - Das dauert etwa 0,1 ms. Ein ganzer Kampf einschließlich XP, Beute, Questfortschritt und Kampferinnerung dauert im Engine-Lauf 26 ms.
    - Der einzige Zufall sind zählerbasierte Würfel (`rng.js`), die sich wiederholen lassen.
 2. **Trotzdem kostet jede Kampfeingabe heute genau einen Erzähler- und einen Extraktoraufruf (N+X), seriell** [V][M].
-   - Gemessen an Modellzeit je Kampfzug (Median): II-B 7,7 s, persönliche Fixtures 41,8 s (ohne u28, dessen 12 Kampfzüge keine Erzählerzeit aufgezeichnet haben; mit ihnen 37,9 s), User34 (Featherless) im Mittel 45 s.
+   - Gemessen an Modellzeit N + X je Kampfeingabe (Median über die 93 Kampfeingaben aus [03 §1](03_MESSUNGEN.md#1-datengrundlage)): II-B 6,1 s, persönliche Fixtures 41,3 s (ohne u28, dessen 12 Kampfeingaben keine Erzählerzeit aufgezeichnet haben; mit ihnen 37,3 s), User34 (Featherless) im Mittel 45 s.
+   - Die erste Messrunde R7 kam über 95 Kampfzüge (mit den zwei Story-Zügen, die einen Kampf eröffneten, und allen Rollen) auf 7,7 s und 41,8 s ([analyse/R7](analyse/R7-measure.md)).
    - Die Engine braucht davon 21 ms.
-   - Gesperrt ist der Composer, solange N erzählt. X läuft danach im Hintergrund; sendet der Spieler, bevor X fertig ist, wartet die Eingabe an der Barriere auf X (`index.js:463–470`). Wie oft das im Spiel geschah, ist nicht aufgezeichnet (`wait_ms` fehlt in allen Records).
+   - Gesperrt ist der Composer, solange N erzählt **und** X läuft (Status „Weltabgleich läuft“, `index.js:138`, `action_status.js`, `action_composer.js`). In dieser Zeit lässt sich die nächste Eingabe nur vormerken.
+   - Die Barriere `index.js:463–470` ist nur eine Rückfallsicherung. In den persönlichen Aufnahmen hat sie nie gewartet (`wait_ms` wird nur geschrieben, wenn sie wartet, und fehlt in allen Records); II-B trägt keine `perf`-Telemetrie. Ob der Spieler vor dem Ende von X schon bereit gewesen wäre, ist nicht aufgezeichnet.
 3. **Die Bühne braucht keine Erzählung** [V].
    - Der Kampffilm entsteht nur aus gebuchten Engine-Ereignissen und startet vor dem Erzähler.
    - Ein Pfad ohne Erzählung existiert bereits für Gilde und Handel: der Panel-Pfad.
 4. **Was die Welt aus einem Kampf braucht, bucht die Engine schon selbst** [V].
    - Dazu gehören Tote, Verletzungen, Ressourcen, Beute, Gold, XP, Stufen, PP/LP, Jagd- und Questzähler, `dungeon.cleared`, Flucht und die Kampferinnerung.
-   - Nur X liefert: spontane NPC-Absichten (Flucht, Kapitulation, Abwarten), neue Wesen und Objekte, Haken (Threads), Fakten, soziale Erinnerungen und Kampfzeit.
+   - Nur X liefert: spontane NPC-Absichten aus der Erzählung (Flucht, Kapitulation, Abwarten; Engine-Ausnahmen in §3), neue Wesen und Objekte, Haken (Threads), Fakten, soziale Erinnerungen und Kampfzeit.
 5. **Aus Kampfprosa entsteht Mechanik, die die Engine verwerfen muss** [M].
    - Gemessen: 17 verworfene X-Deltas mechanikeigener Felder in 15 von 95 Kampfantworten (Questziel 1, Questzähler 5, Zeit 4, Kampf 2, neue Kreaturen 2, Fakten 3), darunter Tote vor dem Tod, erledigte Quests, Zeitsprünge.
    - Mindestens 5 davon sind Überlesungen des Extraktors bei korrekter Prosa, keine Erfindungen des Erzählers (z. B. u21 #67: der dritte Ghul „has not moved … watching him“, X bucht ihn als getötet; u28 #113: „The second reedcat was still out there“, X bucht 2 von 2).
@@ -36,7 +38,7 @@ Zeilenangaben beziehen sich auf `avereth-engine/` in `8a79798b`.
 | 1 | Auswahl auf Bühne, Liste oder Tastatur → **ein** Kampfentwurf (ENT-465) | `action_composer.js:545–628` | – |
 | 2 | Senden: leeres Feld wird mit dem natürlichen Satz gefüllt → `mode:'hud_roleplay'`, `generated:true` | `action_composer.js:813–830` | – |
 | 3 | Bind-Save der Eingabe (3 HTTP-Roundtrips mit Read-back) | `action_composer.js:831–844` | – |
-| 4 | Interceptor: **Barriere** auf das X der vorigen Antwort | `index.js:455–475` | wartet auf X(n−1) |
+| 4 | Interceptor: **Barriere** auf das X der vorigen Antwort | `index.js:455–475` | wartet auf X(n−1); nur Rückfallsicherung, weil der Composer bis zum Ende von X gesperrt ist |
 | 5 | `prepareGenerationAsync`: `hud_roleplay` → `executeMappedTurn` **ohne Planner** → `playerTurn` → `runCombat` | `runtime.js:1014–1017`, `engine.js:106–162` | – |
 | 6 | `withGrowth`: bei fertigem Lernziel oder Kampfende ggf. **Forge**-Aufruf zur Benennung | `runtime.js:646–757` | Forge (selten) |
 | 7 | Record mit Events auf die Spielernachricht, `turnBlock` baut den Engine-Block | `host.js:394–436` | – |
@@ -68,7 +70,7 @@ Zeilenangaben beziehen sich auf `avereth-engine/` in `8a79798b`.
 
 | Beitrag | Wirkung | Code |
 |---|---|---|
-| NPC-Absicht `flee/surrender/hold/parley` | **einzige Quelle** für Flucht, Aufgabe oder Abwarten von Gegnern auf dem Produktpfad. Die Temperament-KI ist tot (`temper = null`). | `combat.js:1101, 1137–1144` |
+| NPC-Absicht `flee/surrender/hold/parley` | **einzige Quelle** für Flucht, Aufgabe oder Abwarten von Gegnern auf dem Produktpfad, mit drei Engine-Ausnahmen: Ein sapienter Gegner, der weder verletzt noch feindselig ist, hält sich zurück (`combat.js:1130–1131`); eine begonnene Flucht setzt sich fort (`:1136`); ein Gruppenrückzug nimmt die Gruppe mit (`:1311–1313`). Die Temperament-KI ist tot (`temper = null`). | `combat.js:1101, 1137–1144` |
 | neue Angreifer, Verstärkung, Helfer wechseln die Seite | Kampf-Schlüssel der Weltübernahme | `world.js:1430, 2423, 2552` |
 | neue Wesen und Objekte, Haken, Fakten, soziale Erinnerungen | Weltgedächtnis aus der Prosa | `applyWorld` |
 | **Kampfzeit** | Die Engine bucht für Kampfrunden **keine** Zeit. Kampfzeit entsteht nur aus einem `time`-Delta von X (Deckel 10 min). | `world.js:729`, `content/rules.json:553` |
@@ -145,7 +147,7 @@ Zeilenangaben beziehen sich auf `avereth-engine/` in `8a79798b`.
 |---|---|---|
 | KANON l.20 (ENT-409/410) | „keine Verpflichtung zu neuen Modellrollen oder zusätzlichen regelmäßigen Aufrufen“ | keine neue Modellrolle, kein Zusatzaufruf je Kampf |
 | ENT-260 / TECH-22 | „Kein X-Skip bei erzählten Zügen“ | wenn erzählt wird, läuft X; lokal ist nur ein Zug **ohne** Prosa |
-| ENT-27 / TECH-06 | keine Heuristik aus Narratortext; Extraktor-Experimente nur isoliert, mit gleichen Weltresultaten und Nutzerzustimmung | Entscheidung „erzählen?“ nur aus gebuchten Daten |
+| ENT-27 (bindend) / TECH-06 (vorgeschlagen) | keine Heuristik aus Narratortext (ENT-27); Extraktor-Experimente nur isoliert, mit gleichen Weltresultaten und Nutzerzustimmung (TECH-06, Vorschlag) | Entscheidung „erzählen?“ nur aus gebuchten Daten |
 | ENT-471 (Register) | „Keine Modellfrage zur Wahl des Antwortwegs“ | deterministische Regie, kein Router-Modell |
 | H-07 / P4 (.298) | kein Router-Modell, keine Vorklassifikation von Freitext | eigene Worte werden nicht klassifiziert, sondern immer erzählt |
 | ENT-465 | eine Eingabe höchstens eine Buchung; ein Entwurf | kein Auto-Kampf, keine Rundenwarteschlange |

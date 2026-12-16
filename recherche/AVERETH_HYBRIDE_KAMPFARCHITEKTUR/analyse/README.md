@@ -19,8 +19,8 @@ Die acht Teilanalysen, auf die sich die Kapitel 01–07 mit „R1“ … „R8�
 
 | Notiz, Stelle | Aussage der Notiz | Stand |
 |---|---|---|
-| R7 (Varianten, Kopfzahlen) | Zahlen der ersten Messrunde, mit der doppelt gezählten Pilotaufnahme | überholt durch [03](../03_MESSUNGEN.md) (Replay v3, M1) |
-| R7 §Fixture-Zeiten | Median 37,9 s je Kampfzug | ohne die Züge von u28 (keine Erzählerzeit aufgezeichnet) 41,8 s (M3) |
+| R7 (Varianten, Kopfzahlen) | Zahlen der ersten Messrunde über 95 Kampfzüge (ohne `pilot.gz`, mit zwei Story-Zügen, die einen Kampf eröffneten); Varianten A1–B3 als Situationslisten, nicht der Regie-Code | überholt durch [03](../03_MESSUNGEN.md) (Replay v3 über 93 Kampfeingaben, M1, Z-C4); dort z. B. Median N + X 6,1 s statt 7,7 s (II-B), 17/17 und 67/76 statt 18/18 und 67/77 reproduziert, 50–65 % statt 49–61 % ohne X-Beitrag |
+| R7 §Fixture-Zeiten | Median 37,9 s je Kampfzug | über die 76 Fixture-Kampfeingaben 37,3 s, ohne die von u28 (keine Erzählerzeit aufgezeichnet) 41,3 s; R7 selbst ohne u28: 41,8 s (M3, Z-N3) |
 | R7 Ergebnis 2, l.193 | Runden in der Kampfmitte ohne Spielertext „praktisch immer ertraglos“ | 4 von 14 mit akzeptiertem Beitrag, 2 mit Weltwert (M5) |
 | R7 l.71 | 12 HUD-Züge mit eigenem Text im Kampf | 11 im Kampf; der zwölfte (u29 #21) ist eine Story-Aktion, deren Antwort den Kampf eröffnete (M13) |
 | R7 (Verwerfungen) | 17 verworfene Deltas als Erfindungen des Erzählers | Zahl stimmt; mindestens 5 sind Überlesungen des Extraktors (M4) |

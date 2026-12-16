@@ -31,6 +31,23 @@ export function fixedAddress(s,id) {
     if (p.by==='content' && (p.kind==='settlement' || p.dungeon?.real))
         return only((names.get(key(p.name))||[]).filter(r=>r.realm===p.realm && r.kind===p.kind));
 }
+// One navigation anchor for both a new and a replayed campaign. An
+// outside start lies in the actual local area containing the settlement.
+export function navigationAddress(s,id){
+    const p=s.places?.[id];
+    if(!p)return;
+    const direct=fixedAddress(s,id);
+    if(direct)return direct;
+    if(p.umland_of || (p.by==='content' && id===p.parent+'.verge')){
+        const town=fixedAddress(s,p.umland_of || p.parent);
+        return town && atlasPlaces.get(town.detail);
+    }
+    if(p.tags?.includes('guild_hall')){
+        const town=parentOf(surroundings(s,p.parent),'settlement');
+        if(town)return only((atlasChildren.get(town.id)||[]).flatMap(r=>r.type==='ward'?
+            atlasChildren.get(r.id)||[]:[r]).filter(r=>r.detail==='guild'));
+    }
+}
 export function surroundings(s,id) {
     for (let n=0;id && n<10;n++,id=s.places[id]?.parent) {
         const p=s.places[id];

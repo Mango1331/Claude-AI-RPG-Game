@@ -73,3 +73,48 @@ test('Zoom, blue arrow and camera pan are cosmetic. Even a very long narration c
         assert.deepEqual(points,before);
     }
 });
+
+import {startCampaign} from '../../src/engine.js';
+import {fold,applyEvent} from '../../src/state.js';
+import {arrivalEvents} from '../../src/v4/arrival.js';
+import {cityDirectory} from '../../src/v4/city_directory.js';
+test('Atlas II · outside start, public directory on first entry, single stable hall, no discovery or service transaction',()=>{
+    const s=fold(startCampaign(content,{runtime:'v4',planner:true,seed:1,firstMessage:'Location: outside Alderwatch, Valedorn Crown'}));
+    const town='loc.alderwatch',hall=town+'.guild_hall';
+    assert.equal(s.scene.at,town+'.verge');
+    const start=projectAtlas(s,content,index);
+    assert.equal(start.at,'vale-09c');
+    assert.equal(pocketModel(start).pins.find(p=>p.here).key,start.at);
+    assert.ok(!start.db['town.alderwatch.at12']);
+    assert.deepEqual(cityDirectory(s,s.scene.at),[]);
+    s.mode='play';
+    s.places.secret={id:'secret',kind:'site',parent:town,name:'Vault',known:'unknown'};
+    const events=arrivalEvents(s,content,{to:town});
+    assert.ok(events.every(e=>['place.updated','place.created','scene.moved'].includes(e.t)));
+    events.forEach(e=>applyEvent(s,e));
+    const m=projectAtlas(s,content,index);
+    const directory=Object.values(s.places).filter(p=>p.directoryEntry);
+    assert.equal(directory.filter(p=>p.kind==='district').length,5);
+    assert.equal(directory.filter(p=>p.tags.includes('guild_hall')).length,1);
+    assert.equal(m.links.get(hall),'town.alderwatch.at5');
+    for(const n of [3,4,5,10,11,12]){
+        const sheet='town.alderwatch.at'+n,id=m.reverse.get(sheet);
+        assert.equal(m.links.get(id),sheet);
+        assert.ok(!m.entries.get(id).visited && m.entries.get(id).travel.some(o=>!o.disabled),sheet);
+    }
+    assert.ok(!m.entries.has('secret') && !m.db['town.alderwatch.at1']);
+    assert.deepEqual(cityDirectory(s,town),[]);
+    const id=m.reverse.get('town.alderwatch.at12');
+    arrivalEvents(s,content,{to:id}).forEach(e=>applyEvent(s,e));
+    assert.equal(s.places[id].known,'visited');
+    assert.equal(s.places[hall].known,'reported');
+});
+test('Atlas II · real common borders across two regions and two countries, never through an unseen sheet',()=>{
+    for(const [a,b] of [['vale-01a','vale-02a'],['vale-04','cael-03']]){
+        const db={[a]:index.db[a],[b]:index.db[b]};
+        assert.deepEqual(bordering({db},a),[b]);
+        assert.deepEqual(bordering({db},b),[a]);
+        delete db[b];
+        assert.deepEqual(bordering({db},a),[]);
+    }
+});

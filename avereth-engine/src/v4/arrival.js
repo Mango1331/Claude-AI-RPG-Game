@@ -10,6 +10,7 @@ import { truth } from '../knowledge.js';
 import { settlementOf, sameSettlement, placeName } from './domain.js';
 import { dungeonOf, trueDungeonOf } from './dungeon.js';
 import { habitatOf } from './population.js'; // Arch-P3/4 fix (§13.4.3): arrivalFloor's area
+import {cityDirectory} from './city_directory.js';
 import { visitEvents } from './known.js';
 import { reachedEvents } from './intents.js';
 
@@ -109,6 +110,7 @@ export function arrivalEvents(s, content, { to, party = [], from = s.scene.at, j
         const stayed = returning && (member.standard || member.duty) && member.mode === 'follow' && npc.at === to && member.lastSeen?.at === to;
         if (waiting || stayed) events.push({ t: 'scene.entered', d: { id: member.who, band: 'SHORT' } });
     }
+    if(c)events.push(...cityDirectory(s,to));
     events.push(...visitEvents(s, to), ...reachedEvents(s, to));
     // he set off on a quest's journey (a GO while its people were with him) and has left the settlement: it has begun
     const trip = journey && s.quests?.[journey];

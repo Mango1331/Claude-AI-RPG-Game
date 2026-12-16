@@ -938,7 +938,7 @@ export function motifOf(s, events, before = null) {
     const thread = ev.find((e) => e.t === 'thread.set' && e.d?.thread?.text && (!old(e.d.thread.id) || old(e.d.thread.id).text !== e.d.thread.text));
     if (thread) return of(thread.d.thread.text, `thread:${thread.d.thread.id}`);
     const arrivedAt = new Set(ev.filter((e) => e.t === 'scene.moved' && e.d?.at).flatMap((e) => [e.d.at, ...lineage(s, e.d.at)]));
-    const place = ev.find((e) => e.t === 'place.created' && e.d?.place?.name && !arrivedAt.has(e.d.place.id));
+    const place = ev.find((e) => e.t === 'place.created' && e.d?.place?.name && !e.d.place.directoryEntry && !arrivedAt.has(e.d.place.id));
     if (place) return of(place.d.place.name, `place:${place.d.place.id}`);
     const feature = ev.find((e) => e.t === 'feature.set' && e.d?.feature?.name);
     if (feature) return of(feature.d.feature.name, `feature:${feature.d.feature.id}`);

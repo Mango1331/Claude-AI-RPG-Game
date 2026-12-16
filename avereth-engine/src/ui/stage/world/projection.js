@@ -57,11 +57,11 @@ function escort(where, origin, resolve, index, seen) {
         text:index.db[start].n + ' → ' + index.db[end].n + ' · ' + road.name};
 }
 
-import {knownRisk} from '../../../v4/geography.js';
+import {knownRisk,navigationAddress} from '../../../v4/geography.js';
 
 export function projectAtlas(state, content, index) {
     const active = activeAtlasQuests(state, content);
-    const {entries, here} = atlasModel(state, content, active);
+    const {entries, here, blocked} = atlasModel(state, content, active);
     const {lands, names, chain:fixed} = index;
     const db = Object.create(null), children = {}, links = new Map(), reverse = new Map();
     const seen = new Set(), visited = new Set(), resolving = new Set();
@@ -91,6 +91,8 @@ export function projectAtlas(state, content, index) {
         return unique(candidates.filter(o => types.includes(o.t) && (!under || fixed(o.id).includes(under))));
     }
     for (const p of entries.values()) {
+        const canonical=navigationAddress(state,p.id);
+        if(canonical && index.db[canonical.id]){bind(p,canonical.id);continue;}
         if (p.kind === 'realm') bind(p, lands.get(p.id));
         if (p.kind === 'settlement') bind(p, named(p, towns, landOf(p))?.id);
     }
@@ -193,12 +195,12 @@ export function projectAtlas(state, content, index) {
     const jobs = [];
     for (const q of active) {
         const saved = state.quests[q.id], used = new Set();
-        function add(id, type, route) {
+        function add(id, type, route, place) {
             if (!db[id] || used.has(id)) return;
             used.add(id);
-            jobs.push({n:q.title, type, symbol:route?'route':'quest', target:id, route, text:route?.text || db[id].sub || ''});
+            jobs.push({place:place||reverse.get(id),n:q.title, type, symbol:route?'route':'quest', target:id, route, text:route?.text || db[id].sub || ''});
         }
-        if (q.hall) add(links.get(q.hall), 'Abgabe');
+        if (q.hall) add(links.get(q.hall), 'Abgabe',null,q.hall);
         if (q.turnIn?.ok || q.hall) continue;
         for (const o of saved.objectives || []) {
             if (o.status && o.status !== 'open') continue;
@@ -215,26 +217,35 @@ export function projectAtlas(state, content, index) {
             if (route) add(route.target, 'Eskorte', route);
             else if (!q.target) add(resolve(o.delivery?.place || o.where), o.verb === 'ESCORT' ? 'Eskorte' : 'Auftragsziel');
         }
-        add(links.get(q.target), 'Auftragsziel');
+        add(links.get(q.target), 'Auftragsziel',null,q.target);
     }
     const current = links.get(here) || currentLand;
-    return {db, entries, children, jobs, links, reverse, chain, isMap, targets, project, visited,
+    return {db, entries, children, jobs, links, reverse, blocked, chain, isMap, targets, project, visited,
         at:db[current] ? current : null, coarse:!!here && !links.has(here), here, location:entries.get(here)?.name};
 }
 
 // Compare exact shared boundary segments in the *visible* layer. Touching a
 // corner, overlapping bounding rectangles and approximate distances do not count.
-export function bordering({db,children},page) {
+const outlines=new WeakMap();
+export function bordering({db},page) {
     const o=db[page];
     if(!o?.d || !['scene','wild','ward'].includes(o.t))return [];
-    function edges(d){
-        const points=d.match(/-?[\d.]+,-?[\d.]+/g)||[];
-        return points.flatMap((p,i)=>{
+    function edges(area){
+        if(outlines.has(area))return outlines.get(area);
+        const points=area.d.match(/-?[\d.]+,-?[\d.]+/g)||[];
+        const segments=points.flatMap((p,i)=>{
             const q=points[(i+1)%points.length];
             return p===q?[]:[p<q?p+' '+q:q+' '+p];
         });
+        outlines.set(area,segments);
+        return segments;
     }
-    const here=new Set(edges(o.d));
-    return (children[o.up]||[]).filter(k=>k!==page && db[k]?.t===o.t && db[k].d &&
-        edges(db[k].d).some(edge=>here.has(edge)));
+    const here=new Set(edges(o));
+    // All landscapes and wilderness areas share continental coordinates.
+    // City plans, on the other hand, reuse the same local coordinate space.
+    return Object.keys(db).filter(k=>{
+        const other=db[k];
+        return k!==page && other.t===o.t && other.d && (o.t!=='ward'||other.up===o.up) &&
+            edges(other).some(edge=>here.has(edge));
+    });
 }

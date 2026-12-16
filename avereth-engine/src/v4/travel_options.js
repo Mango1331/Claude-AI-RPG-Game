@@ -41,7 +41,7 @@ const CLOSED = (status) => !['active', 'listed', 'offered', 'open'].includes(sta
  */
 export function olderHint(s, id) {
     const p = s.places?.[id];
-    if (!p || p.known !== 'reported') return false;
+    if (!p || p.directoryEntry || p.known !== 'reported') return false;
     const named = (q) => q.hunt?.at === id || q.clear?.dungeon === id || q.hunt?.area === id;
     if (contracts(s).some((q) => q.status === 'active' && named(q))) return false;
     if (Object.values(s.intents || {}).some((i) => (i.status === 'active' || i.status === 'paused') && i.place === id)) return false;
@@ -127,7 +127,7 @@ export function travelOptions(s, content) {
     const options = [], seen = new Set();
     const tagsOf = (id) => {
         const p = s.places[id], tags = [];
-        if (p.known === 'reported') tags.push('gehört');
+        if (p.known === 'reported') tags.push(p.directoryEntry?'Stadtplan':'gehört');
         else if ((s.scene.history || []).includes(id)) tags.push('besucht');
         if (contracts(s).some((q) => q.status === 'active' && (q.hunt?.at === id || q.clear?.dungeon === id))) tags.push('Auftrag');
         if (Object.values(s.intents || {}).some((i) => (i.status === 'active' || i.status === 'paused') && i.place === id)) tags.push('Ziel');
@@ -172,7 +172,7 @@ export function travelOptions(s, content) {
         const key = `${extra.kind || 'go'}:${id}:${gate ? 'gate' : ''}`;
         if (seen.has(key)) return null;
         const sub = [p.kind === 'settlement' ? kindOf(p) : null, root ? dungeonLine(id) : null,
-            p.known === 'reported' ? 'nur durch Bericht bekannt' : null].filter(Boolean).join(' · ');
+            p.known === 'reported' ? p.directoryEntry?'Stadtplan · unbesucht':'nur durch Bericht bekannt' : null].filter(Boolean).join(' · ');
         const detail = root ? (dungeonText(s, id) || '').replace(/^a Dungeon: /, '') : '';
         // D11: the handler's own distinction of a step (its time cap, commands.js go): within this Dungeon or this
         // settlement "leise gehen" (scope action), a journey to another place "leise ankommen" (scope destination)
@@ -257,7 +257,7 @@ export function travelOptions(s, content) {
         }
         // User29 P29: an older hint folds into "Ältere Hinweise" (still a choice, #go reaches it)
         for (const p of reportedPlaces(s)) add(olderHint(s, p.id) ? 'archive' : 'far', p.id);
-        for (const p of Object.values(s.places)) if (realm && realmOf(s, p.id) === realm && !isRoom(s, p.id) && !(trueDungeonOf(s, p.id) && trueDungeonOf(s, p.id) !== p.id)) add('far', p.id, { more: true });
+        for (const p of Object.values(s.places)) if (realm && (realmOf(s, p.id) === realm || p.kind==='settlement' || p.atlas) && !isRoom(s, p.id) && !(trueDungeonOf(s, p.id) && trueDungeonOf(s, p.id) !== p.id)) add('far', p.id, { more: true });
     }
 
     const followers = following(s).map((m) => ({ id: m.who, label: sceneHandle(s, content, m.who) }));

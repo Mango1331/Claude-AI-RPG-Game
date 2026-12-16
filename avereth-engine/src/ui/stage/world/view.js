@@ -320,6 +320,7 @@ function panel(){
    sub=[o.sub,...o.water,...o.roads].join(' · ')
  }
  el('title').innerHTML=`<small>${world?'Der Kontinent':esc(label(page))}</small><h1>${esc(o.n)}</h1><p>${esc(sub)}</p>`
+ if(tab==='places')el('title').insertAdjacentHTML('beforeend',travel(page))
  const neighbors=bordering(model,page)
  if(neighbors.length)el('title').insertAdjacentHTML('beforeend',`<details id="nearby"><summary>Angrenzende Gebiete · ${neighbors.length}</summary>${neighbors.map(k=>button(k,db[k].n)).join('')}</details>`)
  let q=flags.goals&&tracking&&jobs[tracking]
@@ -327,10 +328,18 @@ function panel(){
  if(tab==='quests')jobList()
  else list()
 }
+function travel(id,place=model.reverse.get(id)){
+ const entry=model.entries.get(place)
+ if(!entry || entry.here || model.links.get(place)!==id)return ''
+ const option=entry.travel.find(o=>!o.disabled)||entry.travel[0]
+ if(!option)return ''
+ const lock=model.blocked || option.disabled || (api.blocked?'Zug läuft':'')
+ return `<div class="pair"><button data-travel="${esc(option.key)}" ${lock?'disabled':''}>${icon('route')}Reise planen · ${esc(entry.name)}</button></div>${lock?'<small>'+esc(lock)+'</small>':''}`
+}
 function jobList(){
  const rows=quests().map(id=>{
    const job=jobs[id],active=id===tracking
-   return `<article class="target ${active?'focus':''}"><small>${job.type}${active?' · verfolgt':''}</small><h3>${esc(job.n)}</h3><em>${esc(db[job.target].n)}</em><p>${esc(job.text)}</p><div class="pair"><button data-toggle="${id}">${active?'Nicht verfolgen':'Verfolgen'}</button><button data-track="${id}">${job.route?'Strecke zeigen':'Ziel zeigen'}</button></div></article>`
+   return `<article class="target ${active?'focus':''}"><small>${job.type}${active?' · verfolgt':''}</small><h3>${esc(job.n)}</h3><em>${esc(db[job.target].n)}</em><p>${esc(job.text)}</p><div class="pair"><button data-toggle="${id}">${active?'Nicht verfolgen':'Verfolgen'}</button><button data-track="${id}">${job.route?'Strecke zeigen':'Ziel zeigen'}</button></div>${travel(job.target,job.place)}</article>`
  })
  el('book').innerHTML=rows.length?(flags.goals?'':'<p class="empty">Auftragszeichen sind ausgeblendet.</p>')+rows.join(''):'<p class="empty">Keine bekannten Ziele aktiver Aufträge.</p>'
 }
@@ -340,7 +349,7 @@ function list(){
  const ids=targets(page).filter(id=>visible(id,now,qmap))
  if(selected&&ids.includes(selected)){
    const a=db[selected]
-   text+=`<div class="detail"><small>${esc(label(selected))}${selected===now?' · Hier bist du':''}</small><h3>${esc(a.n)}</h3><p>${esc(a.sub||'Bekanntes Ziel auf der Karte.')}</p>${(qmap[selected]||[]).map(q=>'<em>'+esc(jobs[q].n)+'</em>').join('')}<div class="pair"><button id="dismiss">Schließen</button></div></div>`
+   text+=`<div class="detail"><small>${esc(label(selected))}${selected===now?' · Hier bist du':''}</small><h3>${esc(a.n)}</h3><p>${esc(a.sub||'Bekanntes Ziel auf der Karte.')}</p>${(qmap[selected]||[]).map(q=>'<em>'+esc(jobs[q].n)+'</em>').join('')}${travel(selected)}<div class="pair"><button id="dismiss">Schließen</button></div></div>`
  }
  if(favorites.length){
    text+='<small>Favoriten · Ortsbuch</small>'+favorites.map((p,i)=>
@@ -449,6 +458,7 @@ root.addEventListener('click',e=>{
  if(!e.target.closest('#display'))menu(false)
  const b=e.target.closest('button')
  if(!b||board.contains(b))return
+ if(b.dataset.travel&&!b.disabled)return api.go(b.dataset.travel)
  if(b.dataset.favorite!==undefined)journal(favorites[+b.dataset.favorite].id)
  if(b.dataset.id)change(b.dataset.id)
  if(b.dataset.track)track(b.dataset.track,true)

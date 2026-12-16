@@ -1,6 +1,7 @@
 // Exhaustive offline drawing check, deliberately separate from the real
 // campaign tour. All traffic stays inside Playwright's local route handler.
 // Run from avereth-engine with the same browser as the UI tests.
+import { chromiumPath } from './live/driver.mjs';
 import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import path from 'node:path';
@@ -10,7 +11,7 @@ import {foldChat} from '../../src/host.js';
 const content=await loadProductContent()
 let chat=JSON.parse(gunzipSync(fs.readFileSync('tests/v4/fixtures/user30_288.json.gz'))).chat
 let state=foldChat(chat,10).state;
-const browser=await loadPlaywright().chromium.launch({executablePath:process.env.AVERETH_CHROMIUM_EXECUTABLE || undefined});
+const browser=await loadPlaywright().chromium.launch({executablePath:chromiumPath(loadPlaywright().chromium)});
 try{
 const page=await browser.newPage({viewport:{width:1500,height:940}});
 page.on('pageerror', e=>console.error(e.message));

@@ -12,6 +12,7 @@
 // `npm run replay:check`; this suite replays four small runs: Batch19 Mage (the integration chain), Batch19 Rogue,
 // Batch18 Mage (with a failed extraction) and the Batch16 Rogue sale (record 78, a money case).
 import test from 'node:test';
+import { referenceTest } from './reference_test.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
@@ -25,7 +26,14 @@ const MODERN = JSON.parse(fs.readFileSync(new URL('./reference/modern.json', imp
 const QUICK = ['b16-rogue-sale', 'b18-mage', 'b19-mage', 'b19-rogue'];
 const SUB = { ...reference, runs: Object.fromEntries(QUICK.map((l) => [l, reference.runs[l]])) };
 let quick = null; // the four quick runs, replayed once for this file
-const quickRuns = async () => (quick ||= await replayCorpus(undefined, undefined, { labels: QUICK }));
+async function quickRuns() {
+    if (quick) return quick;
+    const file = process.env.AVERETH_BATCH_RESULT;
+    if (!file) return quick = await replayCorpus(undefined, undefined, { labels: QUICK });
+    const full = JSON.parse(fs.readFileSync(file, 'utf8'));
+    assert.deepEqual(Object.keys(full.runs).sort(), Object.keys(reference.runs).sort());
+    return quick = { ...full, runs: Object.fromEntries(QUICK.map(label => [label, full.runs[label]])) };
+}
 let engine = null;
 const E = async () => (engine ||= await engineAt());
 const runsByLabel = () => Object.fromEntries(loadCorpus().filter((r) => QUICK.includes(r.source.label)).map((r) => [r.source.label, r]));
@@ -47,14 +55,20 @@ test('reference: the corpus holds every recorded engine call; the reference name
     for (const r of ACCEPTED.rules) assert.ok(r.reason && ((r.events || []).length || (r.fields || []).length), JSON.stringify(r));
 });
 
-test('reference: the four quick runs replay exactly as the reference, from whole and valid states, apart from the accepted records', async () => {
+referenceTest('four quick runs match apart from accepted records', async () => {
     const result = await quickRuns();
     const { compared, diffs } = compareToBaseline(SUB, result);
     assert.equal(compared, QUICK.reduce((n, l) => n + Object.keys(reference.runs[l].cases).length, 0));
     const { open, stale } = acceptedDiffs(diffs, ACCEPTED.cases, result);
     const ruled = applyRules(await E(), runsByLabel(), SUB, result, open, ACCEPTED.rules);
     assert.deepEqual([ruled.open, stale], [[], []], 'every difference is accepted with its exact output or by a protocol rule');
+});
+
+test('the four quick runs cover player and reply paths and fold to valid states', async () => {
+    const result = await quickRuns();
+    assert.deepEqual(Object.keys(result.runs).sort(), [...QUICK].sort());
     for (const [label, run] of Object.entries(result.runs)) {
+        assert.deepEqual(Object.keys(run.cases).sort(), Object.keys(reference.runs[label].cases).sort());
         assert.equal(Object.values(run.cases).filter((c) => c.error).length, 0, label);
         assert.equal(run.fold.fold_errors, 0, label);
         assert.equal(run.fold.problem_count, 0, label);

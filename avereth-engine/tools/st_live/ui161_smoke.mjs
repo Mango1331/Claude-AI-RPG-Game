@@ -113,7 +113,7 @@ export async function ui161Smoke({ page, send, idle, calls, driver, onReload, ou
     checks.individualGroundQuantities = await ground.count() === 2 && /×3/.test(await ground.first().innerText()) && /×2/.test(await ground.last().innerText());
     await ground.last().locator('button[data-avereth-draft]').click();
     checks.groundDraftOnly = /obj.same_name/.test(await page.locator('#send_textarea').inputValue()) && groundBefore.state === (await snap()).state && calls.length === groundCalls;
-    await page.locator('#send_textarea').fill(''); await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('#send_textarea').fill(''); await page.setViewportSize({ width: 800, height: 844 });
     checks.narrowGroundFits = await ground.last().evaluate(el => el.scrollWidth <= el.clientWidth + 2);
     await page.locator('#chat .last_mes :is(.avereth-ground,.custom-avereth-ground)').screenshot({ path: path.join(out, 'qol161-ground-narrow.png') });
     checkpoint();

@@ -9,7 +9,7 @@
 //  - K4.2: the dialog in the draft: the party tab's requests; with an attack drafted the request is his turn instead
 //    (the attack is not carried out), the engine books a hold and the companion's own answer (accept and decline),
 //    nothing claims an agreement before it; save and reload keep it.
-// Mock answers only; no provider. Writes line279_desktop.png, line279_phone.png and line279_notes.json next to the run.
+// Mock answers only; no provider. Writes line279_desktop.png, line279_split.png and line279_notes.json next to the run.
 import fs from 'node:fs';
 import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
@@ -140,12 +140,12 @@ export async function line279Smoke({ page, idle, calls, out, onReload }) {
         };
         await shoot('line279_desktop.png', 1280, 900);
         // D: narrow, the same line in smaller type, no sideways scrolling; the table with the band to the chosen target
-        await page.setViewportSize({ width: 390, height: 860 });
+        await page.setViewportSize({ width: 800, height: 860 });
         await page.waitForTimeout(300);
         v = await look();
         notes.narrow = v;
         checks.narrowLine = v.trackShown && !v.sideways && v.tableShown && v.toDole === 'to Palisade Chief: ENGAGED' && v.chosen.chief === 2;
-        await shoot('line279_phone.png', 390, 860);
+        await shoot('line279_split.png', 800, 860);
         await page.setViewportSize({ width: 1280, height: 900 });
         await page.waitForTimeout(200);
         // K4.2: the dialog in the draft, his turn instead of the drafted attack

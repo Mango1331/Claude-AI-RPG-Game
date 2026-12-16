@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
-import { loadPlaywright } from '../../tools/st_live/live/driver.mjs';
+import { testBrowser, skip } from '../helpers/browser.js';
 import { loadProductContent } from '../helpers.js';
 import { foldChat } from '../../src/host.js';
 import { dungeonMapModel } from '../../src/ui/model/dungeon_map.js';
@@ -120,19 +120,16 @@ test('Atlas II | an old Dungeon has its remembered topology but no remote action
     assert.ok(!atlasModel(s,content).charts.has(id));
 });
 
-const pw = loadPlaywright();
-const executablePath = [process.env.AVERETH_CHROMIUM_EXECUTABLE,pw?.chromium.executablePath(),'/usr/bin/chromium']
-    .find(file => file && fs.existsSync(file));
 const root = new URL('../../',import.meta.url);
 const html = '<!doctype html><link rel="stylesheet" href="/src/ui/stage/frame.css"><link rel="stylesheet" href="/src/ui/stage/atlas.css">'+
     '<style>body{margin:0}#app{width:calc(96vw - 2px);height:calc(100vh - 156px)}</style>'+
     '<body class="avs-active"><section id="avs-stage"><main id="app"></main></section>';
 test('Atlas II | fractional scale, real scrollbars, remount, search and zoom', {
-    skip: !pw || !executablePath ? 'Playwright/Chromium unavailable' : false,
+    skip,
 }, async t => {
     // At 125 % display scaling the old port repeatedly gained/lost a vertical
     // scrollbar at 1355×755 and reset 120 % to fit after each resize.
-    const browser = await pw.chromium.launch({executablePath,ignoreDefaultArgs:['--hide-scrollbars'],
+    const browser = await testBrowser({ignoreDefaultArgs:['--hide-scrollbars'],
         args:['--force-device-scale-factor=1.25']});
     t.after(()=>browser.close());
     const page = await browser.newPage({viewport:{width:1355,height:755}});

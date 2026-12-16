@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { foldChat } from '../../src/host.js';
 import { renderHud } from '../../src/hud.js';
 import { loadContentPack } from '../../src/content.js';
-import { loadPlaywright } from '../../tools/st_live/live/driver.mjs';
+import { testBrowser, skip } from '../helpers/browser.js';
 import { scanHud, markHud } from '../../tools/st_live/live/hud.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -26,9 +26,6 @@ const BOAR = { chat: fixture('hud10_m3_w_32055_t19.json.gz'), foe: 'mon.boarorch
 // two quarry spiders in the fight, the big one engaged and the small one at MEDIUM (the same original, turn 20)
 const SPIDERS = { chat: fixture('hud10_m3_w_32047_t20.json.gz'), foes: ['mon.crquarryspiderbig', 'mon.moncrquarryspidersmall'] };
 
-let pw = null;
-try { pw = loadPlaywright(); } catch { pw = null; }
-const skip = pw ? false : 'Playwright/Chromium not available';
 
 const PAGE = `<!DOCTYPE html><html><body><div id="chat"></div><form id="send_form"><textarea id="send_textarea"></textarea>
 <div id="send_but" role="button">send</div></form><script type="module">
@@ -90,7 +87,7 @@ async function open(browser, CHAT) {
 
 
 test('HUD-10 (M3-W-32047-T1 turns 11 and 22, M3-W-32055 turn 19): with one foe left the skill alone is a sendable attack on him', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         for (const [who, scene] of [['32047 turn 11, Wolf A', WOLF], ['32047 turn 22, Quarry Spider B', SPIDER], ['32055 turn 19, Wild Boar A', BOAR]]) {
             const t = await open(browser, scene.chat);
@@ -112,7 +109,7 @@ test('HUD-10 (M3-W-32047-T1 turns 11 and 22, M3-W-32055 turn 19): with one foe l
 });
 
 test('HUD-10 guard (M3-W-32047-T1 turn 20): with two foes the target stays his choice; the one he chooses is taken', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         const t = await open(browser, SPIDERS.chat);
         assert.ok(t.state.encounter, 'in a fight');

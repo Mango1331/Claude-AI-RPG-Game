@@ -1,62 +1,12 @@
-// The standing mock campaign of the isolated SillyTavern smoke (Repository-Konsolidierung 02.12.2026; docs/TESTS.md):
-// `npm run smoke:st:isolated` runs it by default (mode campaign_current). It replaces the per-build campaigns
-// campaign279/281/282: one new campaign on the current build (SillyTavern 1.19.1, sandbox, mock provider, no provider
-// request) through start and character, Guild and name, the start board, a contract, sixty-forty and fifty-fifty, a passing
-// event on the road, the Catacombs with Hild, a fight through the panel, save, reload, continuation, swipe and back,
-// Regenerate and Edit (base: tools/st_live/campaign_base_smoke.mjs), with the hooks the builds since added below. A new
-// build adds a short hook or a targeted mode here, never another complete campaign. Writes campaign_current_notes.json.
-// AVERETH_CAMPAIGN_CURRENT_BOARD=281 answers the .281 start board (its own introductory hunt kept; comparison only).
-//
-// The hooks as their builds described them:
-// .281 (Etappe 14, 4b): the one isolated SillyTavern run of this build (SillyTavern 1.19.1, sandbox, mock provider; no
-// provider request). A new campaign played through the very run of campaign279 (start, Guild, his name, board, contract,
-// sixty-forty and fifty-fifty, a passing event on the road, the Catacombs with Hild, a fight through the panel, saved,
-// reloaded, continued, swiped and back, saved and reloaded again; tools/st_live/campaign_base_smoke.mjs) on this build,
-// with only what .281 changed in the host and what campaign279 did not revise:
-//  - the board's variable slot (board-5.6, D1a contract v2): a reach contract beside three hunts and the clearance in the
-//    generator's one answer, shown as a card of the board, taken with the card's "Annehmen" (the typed action draft:
-//    no planner call) and seen in the contracts pane ("Aufträge") with its goal line (Fachplan D §8.2);
-//  - Regenerate of the last reply: narrator and extractor only, the message's record and the mechanical state unchanged;
-//  - Edit of the last player message: the reply after it inactive and the message unplayed (the state as before it);
-//    the edited message played on a new swipe (planner, narrator, extractor once each), saved and reloaded unchanged.
-// (Mock answers of the base run.)
-//
-// .282 (Gesamtabnahme): the one isolated SillyTavern run of this build (SillyTavern 1.19.1, sandbox, mock provider; no
-// provider request). The .281 run (the .281 hooks below on the base run with the board's
-// contract v2, Regenerate and Edit) on this build, with what .282 changed in the host:
-//  - E3-C (ENT-380): the start city introduced once, compactly, in the first narrator request of the new campaign
-//    ("SETTLEMENT — Alderwatch, where his story begins: …"), and in no later one;
-//  - S14 (GPT-282-04, ENT-384, board-5.7): the start board carries exactly one introductory single-foe hunt. The
-//    generator's answer has none (the .281 board's "Pasture wolf" made a pack of two at level 2): the start board carries
-//    the engine's introductory hunt in place of one notice, from the one board call, as a card of the board. With
-//    AVERETH_CAMPAIGN_CURRENT_BOARD=281 the .281 board is answered and its own introductory hunt is kept as it is;
-//  - S2 (GPT-282-01, ENT-381): in the fight on the party line with Hild, the action draft offers "Sprint heran" and
-//    "Sprint weg"; "Sprint weg" sent through the panel is his whole turn of two steps on the line, with no planner call.
-// The campaign seed is pinned (SEED, a test's precondition set on the new campaign's start record before its first turn
-// and taken back afterwards): a product campaign draws its seed at random, and the Catacombs' first section then holds
-// two or three skeletons; with two, Alaric's opening lance and Hild end the fight within its opening turn and the fight
-// checks of campaign279 have no panel to read (seen in two runs of .282, as possible in .281). Seed 11 gives three
-// (computed offline with the engine's own draw: tests/v4/harness.js, the walk to the Catacombs).
-// (Mock answers of the base run; the seed pin below.)
-//
-// .289 (User30-Korrekturpatch): B4, the travel cards sent through the panel post his natural sentence (no German card
-// label); AP6, the test setting "XP-Multiplikator neuer Kampagnen" stands at 1 and this campaign keeps no factor.
-import fs from 'node:fs';
+// Isolated current campaign with a seeded engine board and scripted plan, narration and extraction.
+// Exercise a dungeon contract and the introductory hunt, revision, reload, party and combat.
 import { campaignBaseSmoke } from './campaign_base_smoke.mjs';
 import { openPane, closePane } from './hub_helpers.mjs';
 
 // ------------------------------------------------------------------ .281: contract v2 on the board, Regenerate and Edit
-const BOARD277 = JSON.parse(fs.readFileSync(new URL('./campaign277_board.json', import.meta.url), 'utf8'));
-const STONE = 'the old boundary stone';
-const VARIABLE = { family: 'reach', title: 'Is the boundary stone still standing?', client: 'Alderwatch Survey Office', rank: 'Novice', level: 2, qtype: 'minor', payout_gold: 20,
-    task: `Walk out to ${STONE} and see whether it still stands.`, desired_end_state: `Someone has been at ${STONE} since the storm.`,
-    anchors: [{ key: 'a1', kind: 'site', name: STONE, parent: null, desc: null, scope: null }], objectives: [{ id: 'o1', block: 'REACH', anchor: 'a1' }], partial: null };
-const SPARE = 'Cull the pasture wolves 3';
-// User29 P27: the board card's click sends his natural sentence (the label 'Annehmen: …' stays shown beneath it)
-const TAKE = `I take on the contract: ${VARIABLE.title}`;
 const EDITED = 'I thank Hild for holding the gallery.';
 // rules.pulse.force entries of the installed copy (run_c.mjs) for the messages this run adds
-export const CAMPAIGN_CURRENT_FORCE = [{ open: false, when: TAKE }, { open: false, when: EDITED }];
+export const CAMPAIGN_CURRENT_FORCE = [{ open: false, when: EDITED }];
 const EXTRACT = JSON.stringify({ scene: 'here', expected: {}, deltas: [], memory: null });
 
 /** The folded state of the active history (messageEvents: no inactive or unplayed message), by the fields compared. */
@@ -79,19 +29,19 @@ const asBefore = (m, l) => ['turn', 'minute', 'at', 'hp', 'mp', 'coin', 'memorie
 
 /** D1a contract v2 on the board and in the contracts pane, after campaign279 took its clearance at the same desk. */
 async function afterContractV2({ page, calls, idle, state, purposesSince, setReplies, checks, notes }) {
-    const offered = await state("const q = Object.values(s.quests).find((x) => x.terms_v === 2); return q ? { id: q.id, status: q.status, family: q.family, site: s.anchors?.[q.anchors?.a1]?.place || null } : null;");
+    const offered = await state("const q = Object.values(s.quests).find((x) => x.terms_v === 2 && x.source?.start); return q ? { id: q.id, title: q.title, status: q.status, family: q.family, site: q.hunt?.at, species: q.hunt?.species } : null;");
     const card = offered ? await page.evaluate((id) => {
         const b = [...document.querySelectorAll('#chat :is(.avereth-board,.custom-avereth-board)')].at(-1);
         const art = b?.querySelector(`[data-avereth-quest="${id}"]`)?.closest('article');
         return { cards: b?.querySelectorAll('article').length || 0, text: art?.textContent.replace(/\s+/g, ' ').trim() || null };
     }, offered.id) : null;
     notes.v2Offer = { offered, card, boardCalls: calls.filter((c) => c.purpose === 'board').length };
-    checks.v2OnTheBoard = offered?.status === 'listed' && offered.family === 'reach' && !!offered.site && card?.cards === 5
-        && card.text?.includes(VARIABLE.title) && card.text.includes(`REACH ${STONE}`);
-    checks.v2OneBoardCall = notes.v2Offer.boardCalls === 1;
+    checks.v2OnTheBoard = offered?.status === 'listed' && offered.family === 'hunt' && !!offered.site && card?.cards === 5
+        && card.text?.includes(offered.title) && card.text.includes(offered.species);
+    checks.v2NoBoardCall = notes.v2Offer.boardCalls === 0;
     if (!offered) return;
     const n = calls.length;
-    setReplies({ narrator: 'The clerk stamps a second slip and pins the survey note to it.', extract: EXTRACT });
+    setReplies({ narrator: 'The clerk stamps a second slip and hands it to him.', extract: EXTRACT });
     await page.locator(`#chat [data-avereth-quest="${offered.id}"]`).last().click();
     await page.waitForTimeout(500);
     await idle();
@@ -99,14 +49,14 @@ async function afterContractV2({ page, calls, idle, state, purposesSince, setRep
     const taken = await state("const q = s.quests[arg]; return { status: q?.status || null, terms_v: q?.terms_v ?? null };", offered.id);
     const mes = await page.evaluate(() => SillyTavern.getContext().chat.findLast((m) => m.is_user)?.mes || null);
     notes.v2Taken = { ...taken, mes, calls: purposesSince(n) };
-    checks.v2TakenByBoardCard = taken.status === 'active' && taken.terms_v === 2 && mes === TAKE && JSON.stringify(notes.v2Taken.calls) === JSON.stringify(['narrator', 'extract']);
+    checks.v2TakenByBoardCard = taken.status === 'active' && taken.terms_v === 2 && mes === `I take on the contract: ${offered.title}.` && JSON.stringify(notes.v2Taken.calls) === JSON.stringify(['narrator', 'extract']);
     await openPane(page, 'quests');
     await page.waitForTimeout(150);
     notes.v2Pane = await page.evaluate((title) => {
         const c = [...document.querySelectorAll('#avereth-quests .av-card')].find((x) => x.querySelector('.av-card-title')?.textContent === title);
         return c ? { goals: [...c.querySelectorAll('.av-goals li')].map((li) => li.textContent.trim()), badges: [...c.querySelectorAll('.av-badge')].map((x) => x.textContent), text: c.textContent.replace(/\s+/g, ' ').trim() } : null;
-    }, VARIABLE.title);
-    checks.v2InContractPane = JSON.stringify(notes.v2Pane?.goals) === JSON.stringify([`○ Aufsuchen: ${STONE}`]) && notes.v2Pane.badges.includes('aktiv');
+    }, offered.title);
+    checks.v2InContractPane = notes.v2Pane?.goals.length === 1 && notes.v2Pane.goals[0].includes(offered.species) && notes.v2Pane.badges.includes('aktiv');
     await closePane(page, 'quests');
 }
 
@@ -246,32 +196,18 @@ async function u29AfterRevision(h) {
 }
 
 // ------------------------------------------------------------------ .282: S14 start board, E3-C start city, S2 sprint
-// the .281 board with its one introductory hunt made an ordinary one (two wolves, level 2): no introductory job in the answer
-const PACK = { ...BOARD277.listings.find((l) => l.title === 'Pasture wolf'), title: 'Pasture wolves', level: 2, qtype: 'standard',
-    objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 2, unit: null, where: 'the west pasture' }], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 3 } };
-const LISTINGS = BOARD277.listings.filter((l) => l.title !== SPARE).map((l) => (l.title === 'Pasture wolf' ? PACK : l));
-const S14 = process.env.AVERETH_CAMPAIGN_CURRENT_BOARD !== '281';
-const BOARD = JSON.stringify({ listings: S14 ? LISTINGS : BOARD277.listings.filter((l) => l.title !== SPARE), variable: VARIABLE, fallback_hunt: BOARD277.listings.find((l) => l.title === SPARE) });
 const INTRO = 'where his story begins';
-const introJob = (l) => l?.level === 1 && l.qtype === 'minor' && (l.objectives || []).some((o) => o?.verb === 'DEFEAT' && o.qty === 1);
-
 async function afterContract(h) {
     const { page, calls, state, checks, notes, startCalls } = h;
     await afterContractV2(h);
-    // S14: exactly one introductory hunt on the start board, from the one board call, a card of the board: the generator's
-    // own kept as it is, or (S14 board) the engine's in place of one notice
-    const answer = JSON.parse(BOARD), own = answer.listings.filter(introJob).map((l) => l.title);
-    if (S14) checks.s14AnswerWithoutIntro = !own.length && !introJob(answer.fallback_hunt);
-    // Arch-P3 (adapted read, Fachplan §13.4.5): populations lie at the area, not along the place chain (place.population is
-    // removed); the levels are those of the hunt's population in its area (q.hunt.area, species). The check is unchanged.
-    const intro = await state("return Object.values(s.quests).filter((q) => q.kind === 'guild_contract' && q.hunt && q.level === 1 && q.qtype === 'minor' && (q.objectives || []).some((o) => o.verb === 'DEFEAT' && o.qty === 1)).map((q) => ({ id: q.id, title: q.title, status: q.status, levels: (s.places[q.hunt.area]?.populations || []).find((p) => p.species === q.hunt.species)?.levels || null }));");
+    const intro = await state("return Object.values(s.quests).filter((q) => q.kind === 'guild_contract' && q.source?.start && q.hunt && q.level === 1 && q.qtype === 'minor' && (q.objectives || []).some((o) => o.verb === 'DEFEAT' && o.qty === 1)).map((q) => ({ id: q.id, title: q.title, status: q.status, levels: (s.places[q.hunt.area]?.populations || []).find((p) => p.species === q.hunt.species)?.levels || null }));");
     const card = intro.length ? await page.evaluate((id) => {
         const b = [...document.querySelectorAll('#chat :is(.avereth-board,.custom-avereth-board)')].at(-1);
         return { cards: b?.querySelectorAll('article').length || 0, text: b?.querySelector(`[data-avereth-quest="${id}"]`)?.closest('article')?.textContent.replace(/\s+/g, ' ').trim() || null };
     }, intro[0].id) : null;
-    notes.s14 = { board: S14 ? 'without introductory hunt' : '.281 board', own, intro, card, boardCalls: calls.filter((c) => c.purpose === 'board').length };
-    checks.s14IntroHuntOnTheStartBoard = intro.length === 1 && JSON.stringify(intro[0].levels) === '[1,1]' && !!card?.text?.includes(intro[0].title) && card.cards === 5
-        && (S14 ? /^Cull one /.test(intro[0].title) : JSON.stringify(own) === JSON.stringify([intro[0].title]));
+    notes.s14 = { intro, card };
+    checks.s14IntroHuntOnTheStartBoard = intro.length === 1 && intro[0].levels?.[1] <= 4 && intro[0].status === 'active'
+        && !!card?.text?.includes(intro[0].title) && card.cards === 5;
     // E3-C: the first narrator request of this campaign introduces the start city, once; no later request does
     const narrated = calls.slice(startCalls).filter((c) => c.purpose === 'narrator').map((c) => JSON.stringify(c.messages));
     const line = narrated[0]?.match(/SETTLEMENT — Alderwatch, where his story begins: known for [^"\\]*/)?.[0] || null;
@@ -346,7 +282,7 @@ export async function campaignCurrentSmoke(opts) {
     const was = await pinSeed(opts.page, SEED);
     opts.setDriver();
     await opts.idle();
-    const checks = await campaignBaseSmoke(opts, { name: 'campaign_current', board: BOARD, afterContract, inFight, afterRevision: afterRevision });
+    const checks = await campaignBaseSmoke(opts, { name: 'campaign_current', afterContract, inFight, afterRevision: afterRevision });
     checks.seedPinned = was !== null;
     if (was !== null) { await pinSeed(opts.page, was); opts.setDriver(); await opts.idle(); }
     return checks;

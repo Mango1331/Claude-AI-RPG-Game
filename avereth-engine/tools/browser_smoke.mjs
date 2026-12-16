@@ -1,9 +1,6 @@
 // Optional real-browser smoke test of the SillyTavern binding (index.js): serves this folder, loads index.js in
 // Chromium with a minimal mock of SillyTavern.getContext() and plays two campaigns.
 // Legacy page (B1, .130; formerly the V3 page): campaigns of retired protocols are refused at every host entry.
-// Former V3 page (runtime set to V3): greeting -> creation (System panels) -> reply -> retcon edit -> #command -> Runtime V3
-// (HUD under replies, tracker blocks removed, prompt-only history projection) -> a reply without a fact report, asked
-// for separately (generateRaw) before the next message is resolved.
 // V4 page (default settings): the greeting starts a V4 campaign (SillyTavern 1.19 sends MESSAGE_RECEIVED for it) ->
 // creation -> three story turns of the V12 run (Guild hall, registration, fee and board) with the interpreter, the
 // extractor and the Board generator answered by a mock of SillyTavern's Chat Completion endpoint (source "Custom"):
@@ -15,22 +12,14 @@ import { readFile } from 'node:fs/promises';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createRequire } from 'node:module';
+import { testBrowser } from '../tests/helpers/browser.js';
 import { loadContent } from '../tests/helpers.js';
-import { generatorListing } from '../tests/v4/harness.js';
+import { progressionBoard } from '../tests/v4/patch8_lib.js';
+import {toJsonLines} from './extract_adapter.mjs';
 import { V4_OUTPUT_LINE } from '../src/context.js';
 import { slug } from '../src/util.js';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const require = createRequire(import.meta.url);
-let chromium;
-try {
-    ({ chromium } = require('playwright'));
-} catch {
-    const globalRoot = (await import('node:child_process')).execSync('npm root -g').toString().trim();
-    ({ chromium } = require(path.join(globalRoot, 'playwright')));
-}
-
 // Architecture patch B1 (.130): the former V3 page. New campaigns start only on V4-C; a chat that holds a campaign of a
 // retired protocol is refused at every host entry: one error notice per chat, no engine block, no record, no save, no
 // model request (the request list of the V4 page below stays exact), also for a reply and an edit.
@@ -41,6 +30,7 @@ window.__log = [];
 window.toastr = { warning: (m) => window.__log.push('warn ' + m), error: (m) => window.__log.push('error ' + m), info: () => {} };
 let chatId = 'none';
 const ctx = {
+  getRequestHeaders: () => ({ 'Content-Type': 'application/json' }),
   chat: [], extensionSettings: { avereth: {} }, saveSettingsDebounced() {}, saveChat: async () => { window.__saved = (window.__saved || 0) + 1; },
   updateMessageBlock() {}, setExtensionPrompt(key, value) { if (key === 'avereth_engine') window.__prompt = value; },
   characters: [{ name: 'Avereth', data: { extensions: { world: '' } } }], characterId: 0,
@@ -114,7 +104,8 @@ const TURNS = gold.turns.slice(0, 3).map((t, i) => ({ player: t.player, commands
 // B1 (.130): the page plays V4-C. The historical V12 board of turn 3 does not meet the current board profile (4 hunts +
 // clearance, F level recommendations); its board turn is covered by the processing corpus (tools/replay). Turn 3 keeps
 // the fee payment through generateRaw, without the board read and the board's listing of the reply.
-TURNS[2] = { ...TURNS[2], commands: TURNS[2].commands.filter((c) => c.type !== 'board.read'),
+TURNS[2] = { ...TURNS[2], player: '*I pay the 20 gold.*', commands: TURNS[2].commands.filter(c=>c.type!=='board.read')
+        .map(c=>({...c,agreed_gold:20,price_evidence:{basis:'total',quote:'20 gold'}})),
     answer: { ...TURNS[2].answer, deltas: TURNS[2].answer.deltas.filter((d) => d.type !== 'listing.gone') } };
 const warrior = content.classes.get('warrior');
 const EXTRACT_DELAY_MS = 1200;
@@ -138,8 +129,7 @@ async function v4Page(DATA) {
     window.toastr = { warning: (m) => window.__log.push('warn ' + m), error: (m) => window.__log.push('error ' + m), info: () => {} };
     let rawCalls = 0;
     const ctx = {
-        // new campaigns run V4; Patch 7.2: this page plays the historical V4-A path (planner off), chosen as a player would
-        chat, extensionSettings: { avereth: { planner: false, settingsRev: 2 } },
+        chat, extensionSettings: { avereth: { planner:true, runtime:'v4' } },
         saveSettingsDebounced() {}, saveChat: async () => { window.__saved = (window.__saved || 0) + 1; },
         updateMessageBlock(id) { window.__rerendered = (window.__rerendered || []).concat(id); },
         setExtensionPrompt(key, value) { if (key === 'avereth_engine') window.__prompt = value; },
@@ -196,26 +186,25 @@ async function v4Page(DATA) {
     // t1: the interpreter (custom endpoint) -> PLAYER ACTIONS; the narrator is asked for prose only
     await send(DATA.turns[0].player);
     const p1 = window.__prompt || '';
-    result.playerActions = !aborted && p1.includes("PLAYER ACTIONS (the engine resolved Alaric's message") && p1.includes("GOES — to Adventurers' Guild hall")
+    result.playerActions = !aborted && p1.includes('PLAYER ACTIONS') && p1.includes("GOES — to Adventurers' Guild hall")
         && p1.endsWith(DATA.outputLine) && !p1.includes('FACT REPORT') && !p1.includes('End EVERY reply with <avereth>');
     // the reply is shown at once, as it came (4.0.5: no waiting line over the prose), and read in the background
     const r1 = await reply(DATA.turns[0].reply);
     result.pendingShown = rec(chat[r1]).extraction?.status === 'pending' && chat[r1].mes === DATA.turns[0].reply;
-    // the player answers at once: the barrier holds the next turn until the reply's world is in (the board is generated
-    // only when Alaric reads it, 4.0.7)
+    // The current host prepares the board on arrival. The next turn waits for extraction.
     const waited = await send(DATA.turns[1].player);
     const x1 = rec(chat[r1]).extraction || {};
+    result.board=Object.values(state().quests).map(q=>q.status);
     result.barrier = waited >= DATA.extractDelay && x1.status === 'applied' && state().scene.at === 'loc.alderwatch.guild_hall'
-        && !Object.keys(state().quests).length;
+        && result.board.length===5 && result.board.every(s=>s==='listed');
     const probe = document.createElement('div');
     probe.innerHTML = chat[r1].extra.display_text || '';
-    result.worldShown = (window.__rerendered || []).includes(r1) && probe.querySelectorAll('details.avereth-hud').length === 2 && probe.textContent.includes('Guild hall');
+    result.worldShown = (window.__rerendered || []).includes(r1) && probe.querySelector('details.avereth-hud summary')?.textContent.includes('Guild hall');
     const p2 = window.__prompt || '';
     result.registerPending = p2.includes('REGISTERS — pending') && p2.includes('20 gold') && p2.includes('stop there');
     const r2 = await reply(DATA.turns[1].reply);
     await until(() => rec(chat[r2]).extraction?.status !== 'pending');
-    // t3 with another API (no custom source): the same interpreter, and the Board generator of the board he reads now,
-    // through generateRaw, one prompt each
+    // The payment alone exercises generateRaw on another API.
     ctx.mainApi = 'textgenerationwebui';
     const coin = state().entities.pc.sheet.gold;
     await send(DATA.turns[2].player);
@@ -226,7 +215,7 @@ async function v4Page(DATA) {
     await until(() => rec(chat[r3]).extraction?.status !== 'pending');
     const s = state();
     const x3 = rec(chat[r3]);
-    // the recorded reply has the Weasel contract taken in the reply that shows the board: refused since 4.0.9, it stays listed
+    // Membership and the actual one-time debit must agree after extraction.
     result.world = rec(chat[r2]).extraction?.status === 'applied' && x3.extraction?.status === 'applied'
         && s.guild.membership?.rank === 'Novice' && s.entities.pc.sheet.gold === coin - 20;
     result.statusLine = status().includes('runtime v4 (LLM: custom endpoint)') && status().includes('integrity: OK') && status().includes('narrator contract: current');
@@ -272,10 +261,10 @@ function mockAnswer(system, user) {
     if (system.startsWith('You read one reply')) {
         const t = TURNS.find((x) => user.includes(x.reply.slice(0, 60)));
         // B1 (.130): new campaigns play V4-C / Ruleset 2, whose extractor names the reply's scene ('here': no move)
-        return { purpose: 'extract', content: asBooked(JSON.stringify({ scene: 'here', ...(t ? t.answer : { expected: {}, deltas: [] }) })), delay: EXTRACT_DELAY_MS };
+        return { purpose: 'extract', content: toJsonLines(asBooked(JSON.stringify({ scene: 'here', ...(t ? t.answer : { expected: {}, deltas: [] }) }))), delay: EXTRACT_DELAY_MS };
     }
     if (system.startsWith('You write the official contracts')) {
-        return { purpose: 'board', content: JSON.stringify({ listings: gold.board_generator.listings.map(generatorListing) }), delay: 400 };
+        return { purpose: 'board', content: JSON.stringify({ listings: progressionBoard() }), delay: 400 };
     }
     return { purpose: 'unknown', content: 'no' };
 }
@@ -316,7 +305,7 @@ const server = http.createServer(async (req, res) => {
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const port = server.address().port;
-const browser = await chromium.launch();
+const browser = await testBrowser();
 
 async function run(url) {
     const page = await browser.newPage();
@@ -337,17 +326,18 @@ server.close();
 
 // what the V4 page asked for, in order, and how: SillyTavern's endpoint with the custom source, the settings' URL and
 // model, the P0 temperatures, no streaming, the CSRF header SillyTavern's getRequestHeaders() gives, and no key
-const want = [['interpret', 'custom'], ['extract', 'custom'], ['interpret', 'custom'], ['extract', 'custom'], ['interpret', 'generateRaw'], ['extract', 'custom']];
+const want = [['interpret', 'custom'], ['board','custom'], ['extract', 'custom'], ['interpret', 'custom'], ['extract', 'custom'], ['interpret', 'generateRaw'], ['extract', 'custom']];
 v4.llmCalls = llmCalls.map((c) => `${c.purpose}/${c.path}${c.path === 'custom' ? ` t=${c.temperature}` : ''}`);
 v4.requests = JSON.stringify(llmCalls.map((c) => [c.purpose, c.path])) === JSON.stringify(want)
     && llmCalls.filter((c) => c.path === 'custom').every((c) => c.source === 'custom' && c.url === V4.customUrl && c.model === V4.model && c.stream === false
         && c.includeBody === V4.includeBody && c.csrf === 'smoke-token' && !c.authHeader && !c.keyField.length && c.temperature === (c.purpose === 'board' ? 0.6 : 0.1));
 
-console.log(JSON.stringify({ v3, v4 }, null, 1));
+
 if (!v4.requests) console.log('V4 requests:', JSON.stringify(llmCalls, null, 1));
 const okV3 = v3.v3 && v3.pathA && v3.olderF && v3.unreadable && !v3.errors.length;
 const okV4 = v4.v4Campaign && v4.creation && v4.playerActions && v4.pendingShown && v4.barrier && v4.worldShown && v4.registerPending && v4.generateRawPath
     && v4.world && v4.statusLine && v4.contractOutdated && v4.settingsUi && v4.requests && v4.foldBlocked && !v4.errors.length && !v4.log.length;
+if (!okV3 || !okV4) console.log(JSON.stringify({v3,v4}, null, 1));
 console.log(`Legacy page: ${okV3 ? 'OK' : 'FAILED'} | V4 page: ${okV4 ? 'OK' : 'FAILED'}`);
 console.log(okV3 && okV4 ? 'BROWSER SMOKE: OK' : 'BROWSER SMOKE: FAILED');
 process.exit(okV3 && okV4 ? 0 : 1);

@@ -86,6 +86,9 @@ test('Stage Guild · a witnessed acceptance, a personal payout, XP, level and th
     assert.equal(paid.result.action, 'panels');
     assert.match(paid.result.panels[0], /180 Gold.*900 XP.*Stufe 7/);
     assert.equal(paid.state.quests[quest].status, 'completed');
+    assert.equal(paid.events.filter(e => e.t === 'quest.status' && e.d.id === quest && e.d.to === 'completed').length, 1);
+    assert.deepEqual(paid.events.filter(e => e.t === 'transaction.completed' && e.d.quest === quest)
+        .map(e => [e.d.from, e.d.to, e.d.gold]), [['guild', 'pc', 180]]);
     assert.equal(paid.state.entities.pc.sheet.gold, 224);
     assert.equal(paid.state.entities.pc.sheet.level, 7);
     assert.equal(paid.state.objects[slipId({ id: quest })].marks.at(-1).text, SLIP_DONE);

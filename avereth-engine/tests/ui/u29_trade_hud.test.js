@@ -14,15 +14,12 @@ import { fileURLToPath } from 'node:url';
 import { foldChat } from '../../src/host.js';
 import { tradeDraft, remoteOffers } from '../../src/trade_input.js';
 import { loadProductContent } from '../helpers.js';
-import { loadPlaywright } from '../../tools/st_live/live/driver.mjs';
+import { testBrowser, skip } from '../helpers/browser.js';
 import { markHud } from '../../tools/st_live/live/hud.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const F = JSON.parse(gunzipSync(fs.readFileSync(new URL('../v4/fixtures/user29_287.json.gz', import.meta.url))));
 const content = await loadProductContent();
-let pw = null;
-try { pw = loadPlaywright(); } catch { pw = null; }
-const skip = pw ? false : 'Playwright/Chromium not available';
 
 const PAGE = `<!DOCTYPE html><html><head><link rel="stylesheet" href="/style.css"></head><body><div id="chat"></div><form id="send_form"><textarea id="send_textarea"></textarea>
 <div id="send_but" role="button">send</div></form><script type="module">
@@ -68,7 +65,7 @@ async function open(browser, n) {
 const options = (page) => page.evaluate(() => [...document.querySelectorAll('#avereth-trade-offer option')].map((o) => [o.value, o.textContent]));
 
 test('P08/P13 User29 #77: the binding room is the default and first; the dinner offer is last, marked as information; the seller is the innkeeper', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         const t = await open(browser, 77);
         assert.equal(await t.page.inputValue('#avereth-trade-party'), 'npc.broken_spear_innkeeper');
@@ -92,7 +89,7 @@ test('P08/P13 User29 #77: the binding room is the default and first; the dinner 
 });
 
 test('P09 User29 #81: the offers heard elsewhere are listed as information (the 6-gold room at the rooming house); buying one from here stays refused', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         const t = await open(browser, 81);
         assert.deepEqual(remoteOffers(t.state).map((o) => o.id), ['offer.t70.3', 'offer.t76.4', 'offer.t80.5']);

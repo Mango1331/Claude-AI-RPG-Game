@@ -8,6 +8,7 @@
 // Warrior, Mage and Rogue with their class and skill choice played without CAMPAIGN START HIDDEN, and the saved chat.
 // A host smoke with a mock provider: creation needs no model; nothing about a model's play is shown.
 // Usage: AVERETH_ST_DIR=/path/to/SillyTavern [AVERETH_ST_OUT=dir] [AVERETH_GREETING_CHATS=3] node tools/st_live/run_greeting.mjs
+import { chromiumPath } from './live/driver.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -101,7 +102,7 @@ st.stdout.on('data', (d) => { stOut += d; });
 st.stderr.on('data', (d) => { stOut += d; });
 for (let i = 0; i < 120 && !/listening on/.test(stOut); i++) await sleep(500);
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({executablePath:chromiumPath(chromium)});
 const results = [];
 let pageErrors = [];
 try {

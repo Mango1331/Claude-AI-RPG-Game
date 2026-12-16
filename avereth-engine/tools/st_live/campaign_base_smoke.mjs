@@ -21,7 +21,6 @@ import path from 'node:path';
 import { openPane, closePane } from './hub_helpers.mjs';
 import { toJsonLines } from '../extract_adapter.mjs';
 
-const BOARD = fs.readFileSync(new URL('./campaign277_board.json', import.meta.url), 'utf8');
 const HALL = 'loc.alderwatch.guild_hall', CATA = 'loc.old_crown_catacombs';
 const REGISTER = "I'm Alaric. Register me, please; here are the 20 gold.";
 const ASK_HILD = 'I ask Hild whether she would walk the Catacombs with me.';
@@ -39,7 +38,7 @@ let replies = null;
 export const campaignBaseResponse = (purpose, request) => (typeof replies?.[purpose] === 'function' ? replies[purpose](request) : replies?.[purpose]);
 
 // .281 (Etappe 14, 4b): `ext` lets a later campaign (tools/st_live/campaign281_smoke.mjs) play this very run on its build
-// with its own board answer (board), its own steps after the contract is taken (afterContract) and after the last
+// with its own steps after the contract is taken (afterContract) and after the last
 // reload (afterRevision), and its own notes file (name); without it the run is the one of .279.
 // .282: and its own steps in the fight once it is opened through the panel (inFight), the skill of the opening attack
 // (opening, default Flame Lance); the hooks name the number of model calls before the run (startCalls).
@@ -81,16 +80,17 @@ export async function campaignBaseSmoke({ page, idle, calls, send, getDriver, se
         checks.freshCampaign = start.errors === 0 && start.failures === 0;
         // ------------------------------------------------------------------ the Guild; his name from himself (K1)
         // .287 (QUEST-06, ENT-406): his way to the hall posts the board of the day before the story (runtime.js arrivalBoard):
-        // the board's answer belongs to this turn now; the reading below shows it without a call
+        // The engine prepares the notices without asking the provider.
         const arriving = calls.length;
-        replies = { board: ext.board ?? BOARD, narrator: 'He walks into Alderwatch to the Guild hall. A Guild clerk sits behind the counter.', extract: JSON.stringify({ scene: 'here', expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [
+        replies = { narrator: 'He walks into Alderwatch to the Guild hall. A Guild clerk sits behind the counter.', extract: JSON.stringify({ scene: 'here', expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [
             { seq: 1, type: 'arrive', at: HALL, with: null, forced_by: null },
             { seq: 2, type: 'person.new', ref: 'p.clerk', name: null, role: 'Guild clerk', desc: ['Guild clerk behind the counter'], armed: null, present: true, relevant: true, threat: false, at: null, band: 'SHORT', distinct_from: null },
             { seq: 3, type: 'person.new', ref: 'p.hild', name: 'Hild', role: 'sellsword', desc: ['scarred sellsword leaning on the counter'], armed: 'short sword', present: true, relevant: true, threat: false, at: null, band: 'SHORT', distinct_from: null }], memory: null }) };
         await travelClick(`go:${HALL}:`);
         replies = null;
         notes.arrivalCalls = purposesSince(arriving);
-        checks.arrivalPostsBoardOnce = notes.arrivalCalls.filter((p) => p === 'board').length === 1;
+        checks.arrivalPostsBoardOnce = !notes.arrivalCalls.includes('board') &&
+            await state("return Object.values(s.quests).filter(q => q.status === 'listed' && q.source?.profile === 'engine').length === 5;");
         const hall = await state("const hild = Object.values(s.entities).find((e) => e.name === 'Hild')?.id || null; return { at: s.scene.at, clerk: s.scene.present.find((id) => id !== 'pc' && id !== hild && s.entities[id]?.kind === 'npc') || null, hild };");
         notes.hall = hall;
         checks.atGuildHall = hall.at === HALL && !!hall.clerk && !!hall.hild;

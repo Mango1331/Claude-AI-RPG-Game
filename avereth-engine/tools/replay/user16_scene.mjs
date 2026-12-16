@@ -69,11 +69,9 @@ function adapted(i, raw, at) {
     return raw;
 }
 const counts = {};
-// .287 (QUEST-06): the day's board is asked where the engine asks for it (on his way to the hall, before the reading the
-// run recorded it at): the run's board answers in their order, for whichever message asks
-const boards = Object.keys(answers).sort((a, b) => a - b).flatMap((k) => (answers[k] || []).filter((a) => /^board/.test(a.purpose)));
-const boardAt = {};
-for (let i = 1; i < chat.length; i++) {
+// The recorded board supplied both the accepted dungeon and the quarry road.
+assert.equal(host.foldChat(chat.slice(0, 15)).state.quests['quest.clear_mossback_warrens_level_1'].status, 'active');
+for (let i = 15; i < chat.length; i++) {
     const rec = host.rec(original[i]);
     if (!rec?.input_hash && !rec?.extraction) continue;
     const prefix = chat.slice(0,i+1);
@@ -87,8 +85,7 @@ for (let i = 1; i < chat.length; i++) {
     const role = (p) => String(p).replace(/_(?:repair|recovery|emergency)$/, '');
     const lines = (p, text) => role(p) === 'extract' ? toJsonLines(text) : text;
     const llm = async ({purpose}) => {
-        const entry = /^board/.test(purpose) && boards.length ? boards.shift() : queue.shift();
-        if (/^board/.test(purpose)) boardAt[i] = (boardAt[i] || 0) + 1;
+        const entry = queue.shift();
         assert.equal(role(entry?.purpose), role(purpose), 'unexpected mock call at M'+i);
         counts[purpose] = (counts[purpose] || 0) + 1;
         if (![15,20,22,35,36,37,38].includes(i)) return lines(purpose, entry.content);
@@ -121,7 +118,7 @@ for (let i = 1; i < chat.length; i++) {
     }
 }
 assert.deepEqual(host.foldChat(chat).errors,[]);
-assert.deepEqual(Object.keys(boardAt), ['5'], '.287: the board of the day on his way to the hall (M5), none at the reading (M11)');
+assert.equal(counts.board || 0, 0);
 console.log({counts,at:state().scene.at,standpoint:state().scene.focus});
 if (output) fs.writeFileSync(output, JSON.stringify(chat));
 

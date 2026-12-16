@@ -8,6 +8,7 @@
 //
 // Two views come out of it, kept apart: view() is what the player sees (visible text of the chat and the notices) and
 // the only thing a player gets; chat() is SillyTavern's chat array with the engine's records, for the evaluation only.
+import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
@@ -25,9 +26,17 @@ export function loadPlaywright() {
     return null;
 }
 
+// Respect explicit overrides, even invalid ones. Probe installed desktop binaries
+// only when the Playwright browser is unavailable.
+export function chromiumPath(chromium) {
+    return process.env.AVERETH_CHROMIUM_EXECUTABLE ||
+        [chromium?.executablePath(), '/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome']
+            .find(file => file && fs.existsSync(file));
+}
+
 /** A Chromium browser: the installed Chrome, else Playwright's own Chromium, else Edge (auto); or the one named. */
 export async function launchBrowser(pw, { browser = 'auto', headless = true } = {}) {
-    const executablePath = process.env.AVERETH_CHROMIUM_EXECUTABLE;
+    const executablePath = browser === 'auto' ? chromiumPath(pw.chromium) : process.env.AVERETH_CHROMIUM_EXECUTABLE;
     const order = executablePath ? [null] : browser === 'auto' ? ['chrome', null, 'msedge'] : [browser === 'chromium' ? null : browser];
     const errs = [];
     for (const channel of order) {

@@ -16,15 +16,13 @@ import { foldChat } from '../../src/host.js';
 import { renderHud } from '../../src/hud.js';
 import { loadContentPack } from '../../src/content.js';
 import { installDraftActions } from '../../src/ui_actions.js';
-import { Driver, loadPlaywright } from '../../tools/st_live/live/driver.mjs';
+import { Driver } from '../../tools/st_live/live/driver.mjs';
+import { testBrowser, skip } from '../helpers/browser.js';
 import { hudText } from '../../tools/st_live/live/hud.mjs';
 
 const CHAT = JSON.parse(gunzipSync(fs.readFileSync(new URL('./fixtures/hud09_m3_r_32049_t1_t5.json.gz', import.meta.url))));
 const content = await loadContentPack(async (name) => JSON.parse(fs.readFileSync(new URL(`../../content/${name}`, import.meta.url), 'utf8')));
 
-let pw = null;
-try { pw = loadPlaywright(); } catch { pw = null; }
-const skip = pw ? false : 'Playwright/Chromium not available';
 
 const PAGE = `<!doctype html><html><body>
 <div id="chat"></div>
@@ -56,7 +54,7 @@ function hudWithGround(cls = '') {
 }
 
 test('HUD-13 (N1-B-41003 turn 10): "✎ Take" on the ground is a control of the runner; its words are sent with the send button', { skip }, async (t) => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     t.after(() => browser.close());
     const key = 'draft:I take "Coil of rope" from the ground.';
     for (const cls of ['', 'custom-']) {

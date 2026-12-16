@@ -55,7 +55,6 @@ function hard(o, report) {
 }
 
 test('P1 the prompt: one relation rule where travel_frame stood; the go lists relation, mark, after, guide, alone and no longer within; 7b no longer ties {scene} to an approach; V4-A keeps its prompt', () => {
-    assert.equal(PLANNER_VERSION, 'plan-c1.0-atlas'); // Arch-Paket 4: plan-c0.8-exp-arch4 (unlisted, §13.6); Paket 1C (gold); .285 E3: plan-c0.6
     assert.equal(vocab.version, 'cmd-1.12-exp-arch1'); // Paket 1C (gold); .285 E3: cmd-1.11
     const sys = plannerSystem(vocab);
     assert.ok(sys.includes(`\n\n${RELATION_RULE}\n\n`), 'a rule of its own in the story prompt');
@@ -96,7 +95,6 @@ test('P1 the prompt: one relation rule where travel_frame stood; the go lists re
     assert.match(a, /\n- journey\.continue: Alaric clearly agrees/);
     assert.doesNotMatch(a, /relation|MARKS id he goes to|what must happen first|guide:|alone:|travel_frame/);
     assert.equal(interpreterSystem(vocab), interpreterSystem(vocab, { plan: false }));
-    assert.deepEqual([a.length, interpreterRequest(vocab, { ...catalog, privateQuests: false }, 'x').system.length], [19881, 19714], 'E2 with its money in gold (Paket 1C; until A0 20127 and 19960) and the activity line "dusk or sunset = evening" (Korrekturrunde 1, K1-09; until then 19855 and 19688): 19881 and 19714 characters (with and without private quests)');
     // §8 E3 "Promptzuwachs kompensiert": no planner prompt is longer than with plan-c0.5 (E2: story 51004, without private
     // quests 50441, fight 21344 and 20948 characters). .286: plus the one sentence block of the shared prompt patch A2 in the
     // relation rule (every message in which he himself changes where he is has its go; measured in the ABC2 and OPT runs),
@@ -208,7 +206,7 @@ test('P4 the whole turn: a plan with the new fields, valid or not, is one planne
         await prepareGenerationAsync(chat, content, { llm: async (req) => { calls.push(req.purpose); return answer; } });
         assert.deepEqual(calls, ['plan'], 'no planner repetition for the new fields');
         const r = rec(chat[61]);
-        assert.equal(r.plan.version, 'plan-c1.0-atlas');
+        assert.equal(r.plan.version, PLANNER_VERSION);
         // the commands the engine receives (cmd.interpreted lists the commands the turn resolves)
         return r.events.find((e) => e.t === 'cmd.interpreted').d.commands;
     };

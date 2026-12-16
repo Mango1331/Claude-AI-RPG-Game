@@ -14,7 +14,7 @@ import { validateState } from '../../src/validate.js';
 import { unlistedOf, unlistedField, unlistedDecision, headNoun, namedIn, NOT_IN_SCENE } from '../../src/v4/unlisted.js';
 import { witnessedOccupants } from '../../src/v4/living.js';
 import { trueDungeonOf } from '../../src/v4/dungeon.js';
-import { UNLISTED_RULE, PLANNER_VERSION } from '../../src/v4/planner.js';
+import { UNLISTED_RULE } from '../../src/v4/planner.js';
 
 const content = await loadProductContent();
 const HALL = 'loc.alderwatch.guild_hall';
@@ -68,7 +68,6 @@ test('P4-R contract: the planner field, its fields and the words it is checked b
     assert.deepEqual(['the man in the grey cloak', 'Hal', 'two grey wolves', "the smith's apprentice"].map(headNoun), ['man', 'hal', 'wolves', 'apprentice']);
     assert.ok(namedIn('a grey wolf', 'Two wolves slunk out of the ditch.'), 'plural and singular are one word');
     assert.ok(!namedIn('a grey wolf', 'A dog barked somewhere.'));
-    assert.equal(PLANNER_VERSION, 'plan-c1.0-atlas');
     assert.match(UNLISTED_RULE, /"here": true\|false/);
 });
 

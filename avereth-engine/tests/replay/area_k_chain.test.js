@@ -6,6 +6,7 @@
 // Questfortschritt, READY, Abschluss, Auszahlung, XP und Stufen, der Zug der Buchung (mit der akzeptierten Verschiebung
 // [K+A…] in den Spielerzug) und dass kein Auftrag zweimal ausgezahlt wird.
 import test from 'node:test';
+import { referenceTest } from './reference_test.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as R from '../../tools/replay/replay.mjs';
@@ -44,7 +45,7 @@ test('K1-07: every K pair plays as a chain on the area model without a replay er
     assert.equal(Object.keys(now).length, Object.keys(EXPECT.paare).length);
 });
 
-test('K1-07: progress, READY, completion, payout, XP and levels of each pair, booked in the turn ca87eeba booked them (the accepted [K+A] shift one turn earlier)', () => {
+referenceTest('K1-07: progress, READY, completion, payout, XP and levels of each pair, booked in the turn ca87eeba booked them (the accepted [K+A] shift one turn earlier)', () => {
     const wrong = [];
     for (const [id, pair] of Object.entries(EXPECT.paare)) {
         const want = ACCEPTED[id] || expectedNow(pair);

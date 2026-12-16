@@ -24,10 +24,7 @@ test('User16: both sides of the observed doorway, the original scouts, Guild rec
     execFileSync(process.execPath,[root+'tools/replay/user16_scene.mjs'],{stdio:'pipe'});
 });
 
-// .287 (QUEST-06): the day's board is asked where the engine asks for it (on his way to the hall, before the reading the
-// run recorded it at): the run's board answers in their order, for whichever message asks
-const BOARDS = Object.keys(fixture.answers).sort((a, b) => a - b).flatMap((k) => (fixture.answers[k] || []).filter((a) => /^board/.test(a.purpose)));
-async function run(prefix, index, replies, delay = 0, boards = []) {
+async function run(prefix, index, replies, delay = 0) {
     const msg = structuredClone(fixture.messages[index]);
     const saved = host.rec(msg);
     delete msg.extra.avereth;
@@ -39,7 +36,7 @@ async function run(prefix, index, replies, delay = 0, boards = []) {
     // (tools/extract_adapter.mjs), and the one emergency retry answers in the place of a recorded repair (§13.7.4)
     const role = (p) => String(p).replace(/_(?:repair|recovery|emergency)$/, '');
     const llm = async ({purpose}) => {
-        const entry = /^board/.test(purpose) && boards.length ? boards.shift() : replies[next++];
+        const entry = replies[next++];
         asked.push(purpose);
         assert.equal(role(entry?.purpose),role(purpose),'unexpected request at M'+index);
         if (delay) await new Promise(resolve=>setTimeout(resolve,delay));
@@ -61,18 +58,17 @@ async function run(prefix, index, replies, delay = 0, boards = []) {
 }
 
 test('User17: interrupted journey, the same gate, the closed threshold and actual entry',async()=>{
-    let chat = [structuredClone(fixture.messages[0])];
-    const boards = [...BOARDS];
-    for (let i=1;i<fixture.messages.length;i++) {
+    // The test starts at departure with the archived dungeon contract already taken.
+    let chat = structuredClone(fixture.messages.slice(0, 15));
+    assert.equal(host.foldChat(chat).state.quests['quest.clear_the_old_crown_catacombs_level_1'].status, 'active');
+    for (let i=15;i<fixture.messages.length;i++) {
         const replies = (fixture.answers[i] || []).filter((a) => !/^board/.test(a.purpose));
         // The archived M20 references a phantom parent that a corrected M18 never created.
         // Supply the current contract's answer for the original prose stopping BEFORE the closed door. Arch-P5 (§13.4.1,
         // §13.7): in the JSON Lines contract that is the report's halt of his way down (one answer, no repair round; until
         // Arch-P4 a repair with arrived false at the gate)
         if (i===20) replies.splice(0,replies.length,{purpose:'extract',content:[{type:'halt',step:1},{type:'answer',step:'1'}].map(l=>JSON.stringify(l)).join('\n')});
-        const result=await run(chat,i,replies,0,boards);
-        if (i===5) assert.deepEqual(result.asked,['plan','board'],'.287: the board of the day on his way to the hall');
-        if (i===11) assert.deepEqual(result.asked,['plan'],'.287: the reading asks no generator');
+        const result=await run(chat,i,replies);
         chat=result.chat;
         const {state,events}=result;
         if (i===16) {

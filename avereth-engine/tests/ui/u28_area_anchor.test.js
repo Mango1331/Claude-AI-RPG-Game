@@ -17,7 +17,7 @@ import { foldChat } from '../../src/host.js';
 import { renderHud } from '../../src/hud.js';
 import { loadContentPack } from '../../src/content.js';
 import { validateActionSelection } from '../../src/action_input.js';
-import { loadPlaywright } from '../../tools/st_live/live/driver.mjs';
+import { testBrowser, skip } from '../helpers/browser.js';
 import { scanHud, markHud } from '../../tools/st_live/live/hud.mjs';
 import { naturalText } from '../../src/action_text.js';
 
@@ -27,9 +27,6 @@ const BEFORE_M37 = F.chat.slice(0, 37);
 const A = 'mon.glimmerdeep_grotto_c1_l1_e1_1', B = 'mon.glimmerdeep_grotto_c1_l1_e1_2';
 const WAVE = 'action:skill:mage.arcane_wave';
 
-let pw = null;
-try { pw = loadPlaywright(); } catch { pw = null; }
-const skip = pw ? false : 'Playwright/Chromium not available';
 
 const PAGE = `<!DOCTYPE html><html><body><div id="chat"></div><form id="send_form"><textarea id="send_textarea"></textarea>
 <div id="send_but" role="button">send</div></form><script type="module">
@@ -96,7 +93,7 @@ const hint = (t) => t.page.locator('#avereth-aim-hint').innerText();
 const pressed = (t, sel) => t.page.locator(`#avereth-action-targets ${sel}`).getAttribute('aria-pressed');
 
 test('U28 T18 (state before M37): the area attack offers a fixed band and each foe as anchor, side by side and named', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         const t = await open(browser, BEFORE_M37);
         assert.ok(!t.state.encounter, 'before the fight');
@@ -116,7 +113,7 @@ test('U28 T18 (state before M37): the area attack offers a fixed band and each f
 });
 
 test('U28 T18: a fixed band with foes who may act first is a warning, not a promise', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         const t = await open(browser, BEFORE_M37);
         assert.equal(await t.use(WAVE), 'ok');
@@ -142,7 +139,7 @@ test('U28 T18: a fixed band with foes who may act first is a warning, not a prom
 });
 
 test('U28 T18: one click on a beetle as anchor – the wave follows it to its band on his turn', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         const t = await open(browser, BEFORE_M37);
         assert.equal(await t.use(WAVE), 'ok');
@@ -174,7 +171,7 @@ test('U28 T18: one click on a beetle as anchor – the wave follows it to its ba
 // HUD label (the click fills the field before ST sends it; reserve sees it already filled). Found in the AP5 review: the
 // click path still wrote the label, only reserve wrote the sentence.
 test('U29 P27: an empty field sent with a HUD choice carries his natural sentence; a typed text stays his', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         const t = await open(browser, BEFORE_M37);
         assert.equal(await t.use(WAVE), 'ok');
@@ -200,7 +197,7 @@ test('U29 P27: an empty field sent with a HUD choice carries his natural sentenc
 // the attacks and the step; the final ST hud_matrix case warrior-pre-MEDIUM-aware-sprint-hud found no such control (the
 // composer's filter outside a fight kept only attacks and steps, though action_input offered the sprint)
 test('U29 P04: before a fight the sprint is a control of the HUD; its draft is the sprint, sent as his sentence', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         const t = await open(browser, BEFORE_M37);
         assert.ok(!t.state.encounter, 'before the fight');

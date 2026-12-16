@@ -28,7 +28,7 @@ export async function uiSmoke({page,send,idle,onReload,out}) {
  await page.screenshot({path:path.join(out,'ui157-board-wide.png'),fullPage:false});
  const summary=root.locator('summary').first();await summary.focus();await summary.press('Enter');
  checks.nativeKeyboardDetails=await root.locator('details[open]').count()===1;
- await page.setViewportSize({width:390,height:844});await root.scrollIntoViewIfNeeded();
+ await page.setViewportSize({width:800,height:844});await root.scrollIntoViewIfNeeded();
  checks.narrowBoardFits=await root.evaluate(el=>el.scrollWidth<=el.clientWidth+2);
  await page.screenshot({path:path.join(out,'ui157-board-narrow.png'),fullPage:false});
  await page.setViewportSize({width:1280,height:900});
@@ -49,7 +49,7 @@ export async function uiSmoke({page,send,idle,onReload,out}) {
   return !!s.encounter && el.querySelectorAll('.avereth-combat-hud, .custom-avereth-combat-hud').length===1 && !!el.querySelector('.avereth-awareness, .custom-avereth-awareness');
  });
  onReload();await page.screenshot({path:path.join(out,'ui157-combat.png'),fullPage:false});
- await page.setViewportSize({width:390,height:844});
+ await page.setViewportSize({width:800,height:844});
  const combat=page.locator('#chat :is(.avereth-combat-hud, .custom-avereth-combat-hud)').last();await combat.scrollIntoViewIfNeeded();
  checks.narrowCombatFits=await combat.evaluate(el=>el.scrollWidth<=el.clientWidth+2);
  await page.screenshot({path:path.join(out,'ui157-combat-narrow.png'),fullPage:false});

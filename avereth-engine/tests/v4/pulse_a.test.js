@@ -303,6 +303,17 @@ const apply = (s, deltas, prose, expected = {}) => applyWorld(s, content, { scen
 const QUIET = { v: 1, governs: true, rolled: true, open: false, exposure: 'scene' };
 const DANGER = { v: 1, governs: true, rolled: true, open: true, kind: 'danger', exposure: 'scene' };
 
+test('M12 · hunting a wolf does not authorize an attack by a boar in the same habitat', () => {
+    for (const [population, allowed] of [[WOOD, true], ['loc.wood#wolf', false], ['loc.other#wild boar', false]]) {
+        const s = withAuth(world(), { ...QUIET, sought: [{ population }] });
+        s.scene.at = 'loc.wood.glade';
+        s.places['loc.wood'].populations = [...HARTWOOD.populations, { species: 'wolf', anchor: 'wolf', levels: [4, 7] }];
+        const r = apply(s, [boar(), { type: 'hostile', by: ['boar'] }], 'A wild boar charges him.');
+        assert.equal(r.rejected.some(x => x.rule === 'pulse'), !allowed, population);
+        assert.equal(!!(r.state.encounter || r.state.pending_combat?.length), allowed, population);
+    }
+});
+
 test('PULSE A5: quiet scene: a new attacker is refused (rule pulse) with a correction; a danger window lets one group attack, not a second', () => {
     const q = apply(withAuth(world(), QUIET), [bandits('bandits'), { type: 'hostile', by: ['bandits'] }], 'The bandits draw steel and attack him.');
     assert.ok(q.rejected.some((r) => r.rule === 'pulse'), JSON.stringify(q.rejected));

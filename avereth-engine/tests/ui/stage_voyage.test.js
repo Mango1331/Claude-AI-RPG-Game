@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {fileURLToPath} from 'node:url';
-import {loadPlaywright} from '../../tools/st_live/live/driver.mjs';
+import { testBrowser, skip } from '../helpers/browser.js';
 import {loadProductContent} from '../helpers.js';
 import {foldChat} from '../../src/host.js';
 import {voyagePlan,voyageResult} from '../../src/ui/stage/voyage.js';
@@ -85,14 +85,11 @@ test('Voyage | s05 booked roadside interrupt, free prose toward Alderwatch',()=>
     assert.deepEqual(result,{status:'halt',pulse:true,location:'roadside west of Alderwatch'});
 });
 
-const pw=loadPlaywright();
-const executablePath=[process.env.AVERETH_CHROMIUM_EXECUTABLE,pw?.chromium.executablePath(),'/usr/bin/chromium']
-    .find(file=>file && fs.existsSync(file));
 const root=new URL('../../',import.meta.url);
 test('Voyage | browser loops, phase, confirmed crossing, voluntary skip and disposal',{
-    skip:!pw || !executablePath ? 'Playwright/Chromium unavailable' : false,
+    skip,
 },async t=>{
-    const browser=await pw.chromium.launch({executablePath});
+    const browser=await testBrowser();
     t.after(()=>browser.close());
     const page=await browser.newPage({viewport:{width:560,height:380}});
     const errors=[];

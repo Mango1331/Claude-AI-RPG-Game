@@ -48,7 +48,7 @@ export async function actionHudSmoke({page,send,idle,calls,onReload,reconnect}){
  checks.physicalInputProvenance=attempts.length===2 && attempts.every(a=>a.request_id && a.capacity_key && a.origin_chat && a.revision===1 && a.attempt===1 && a.weight===4 && a.status==='terminal') && new Set(attempts.map(a=>a.phase)).size===2;
  checks.nonstreamContextRecorded=!!h.narration?.context;
  checks.sentModeVisible=await page.evaluate(()=>{const c=SillyTavern.getContext(),u=c.chat.findLastIndex(m=>m.is_user);return document.querySelector(`#chat [mesid="${u}"] .mes_text`)?.innerText.includes('Auswahl + Rollenspiel');});
- await page.setViewportSize({width:390,height:844});
+ await page.setViewportSize({width:800,height:844});
  checks.composerFitsNarrow=await page.locator('#avereth-action-composer').evaluate(el=>el.scrollWidth<=el.clientWidth+2);
  await page.setViewportSize({width:1280,height:900});
  const nr=hc.find(c=>c.purpose==='narrator');

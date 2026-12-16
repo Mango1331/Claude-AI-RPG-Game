@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {fileURLToPath} from 'node:url';
-import {loadPlaywright} from '../../tools/st_live/live/driver.mjs';
+import { testBrowser, skip } from '../helpers/browser.js';
 import {loadProductContent} from '../helpers.js';
 import {foldChat} from '../../src/host.js';
 import {atlasModel} from '../../src/ui/stage/atlas-model.js';
@@ -32,14 +32,11 @@ test('Dungeon · only self-dropped, uncovered stacks in known visited rooms',()=
     assert.deepEqual(ground(),before);
 });
 
-const pw=loadPlaywright();
-const executablePath=[process.env.AVERETH_CHROMIUM_EXECUTABLE,pw?.chromium.executablePath(),'/usr/bin/chromium']
-    .find(file=>file&&fs.existsSync(file));
 const root=new URL('../../',import.meta.url);
 test('Bühne · Bücher, Teilstapel, Kartenkamera und Spielende im Browser',{
-    skip: !pw || !executablePath ? 'Playwright/Chromium unavailable' : false
+    skip
 },async t=>{
-    const browser=await pw.chromium.launch({executablePath});
+    const browser=await testBrowser();
     t.after(()=>browser.close());
     const page=await browser.newPage({viewport:{width:1280,height:800}});
     const errors=[];

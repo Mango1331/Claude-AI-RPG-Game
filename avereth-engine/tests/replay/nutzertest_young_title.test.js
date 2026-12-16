@@ -3,10 +3,6 @@
 // it; the story followed the title (two yearlings at the sheds), the count followed the habitat: "counts: grown wolf kind",
 // his two kills counted 0 of 2 and the contract could not be done. The board check read the objective's kind words for the
 // young (Package C, .132) but not the title.
-// YEAR-01: a hunt of the grown does not call the hunted kind young in its title: a young word of the engine's
-// (monsters.json) right before a word of the hunted kind; such a notice is refused like any other (the answer's own
-// fallback fills its slot). A word for the group ("Cull the Reedsnake Brood", tests/v4/user09_10_daily.test.js) is no
-// age; a hunt of the young keeps its rules.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
@@ -17,15 +13,15 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const RUN = 'tests/replay/fixtures/nutzertest/N2-M-42003.json.gz';
 const E = await engineAt(root);
 
-test('YEAR-01 N2-M-42003 #68: the yearling notice of a hunt of grown wolves is refused; the board keeps its other notices and its fallback', async () => {
+test('YEAR-01 N2-M-42003 #68: the engine board never advertises young animals for adult kills', async () => {
     const t = await replayTurn(E, RUN, 68, { reply: false });
     assert.deepEqual(t.errors, []);
-    assert.deepEqual(t.asked.map((a) => a.purpose ?? a), ['plan', 'board'], 'no further model call');
+    assert.deepEqual(t.asked.map((a) => a.purpose ?? a), ['plan'], 'no further model call');
     const board = t.events.find((e) => e.t === 'board.refreshed');
     assert.ok(board);
     assert.ok(!board.d.listings.some((id) => /yearling/.test(id)), board.d.listings.join(', '));
-    assert.ok(board.d.listings.includes('quest.cull_the_quarry_wolf_pack'), 'a hunt of grown wolves without young words stands');
-    assert.equal(board.d.listings.length, 4);
+    assert.equal(board.d.listings.length, E.content.rules.guild.board.size);
+    assert.ok(board.d.listings.some(id => t.after.quests[id]?.hunt?.age === 'adult'));
     for (const id of board.d.listings) {
         const q = t.after.quests[id];
         if (q.hunt?.age === 'adult') assert.ok(!/yearling|pup|cub/i.test(q.title), q.title);

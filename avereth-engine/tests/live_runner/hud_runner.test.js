@@ -9,7 +9,8 @@ import { parseStep, hudText, HUD_HOWTO, scanHud } from '../../tools/st_live/live
 import { parseDecision, screenText, scriptedPlayer, playerSystemPrompt, MAX_HUD_STEPS } from '../../tools/st_live/live/players.mjs';
 import { options } from '../../tools/st_live/live/run_live.mjs';
 import { loadGuide } from '../../tools/st_live/live/guide.mjs';
-import { Driver, loadPlaywright } from '../../tools/st_live/live/driver.mjs';
+import { Driver } from '../../tools/st_live/live/driver.mjs';
+import { testBrowser, skip } from '../helpers/browser.js';
 import { paymentsHtml } from '../../src/ui/view/hub.js';
 
 // ------------------------------------------------------------------------------------------------ the decision
@@ -76,7 +77,6 @@ test('N10 B scripted player: a step with HUD keys (with or without words); --hud
 });
 
 // ------------------------------------------------------------------------------------------------ in a real browser
-const pw = loadPlaywright();
 const rows = [{ id: 'dec.pay.t16.s1', route: 'sale', amount: 1, amountText: '1 gold', payee: 'Malessa', what: 'F-Rank Feral Dog Pelt', enough: true, afterText: '61 gold' }];
 // a stand-in of SillyTavern's page: its chat, input and send button; the action draft's controls as the composer makes
 // them (ids and data attributes), the tab row with a pane holding the product's payment row
@@ -124,8 +124,8 @@ pane.addEventListener('click', (e) => {
 });
 </script></body></html>`;
 
-test('N10 B in Chromium: the runner sees the controls a player sees and uses them with real clicks; sending ends the steps', { skip: pw ? false : 'Playwright not installed' }, async (t) => {
-    const browser = await pw.chromium.launch();
+test('N10 B in Chromium: the runner sees the controls a player sees and uses them with real clicks; sending ends the steps', { skip }, async (t) => {
+    const browser = await testBrowser();
     t.after(() => browser.close());
     const page = await (await browser.newContext({ viewport: { width: 1200, height: 900 } })).newPage();
     await page.setContent(PAGE);

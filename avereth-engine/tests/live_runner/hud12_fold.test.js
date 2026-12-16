@@ -6,12 +6,10 @@
 // player clicks nothing. Runner only (driver.mjs, hud.mjs); the page and the product are unchanged.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Driver, loadPlaywright } from '../../tools/st_live/live/driver.mjs';
+import { Driver } from '../../tools/st_live/live/driver.mjs';
+import { testBrowser, skip } from '../helpers/browser.js';
 import { markHud } from '../../tools/st_live/live/hud.mjs';
 
-let pw;
-try { pw = loadPlaywright(); } catch { pw = null; }
-const skip = pw ? false : 'Playwright/Chromium not available';
 
 // the page as the reader sees it: an open combat panel with Basic Attack inside, and a closed section with a way inside
 const PAGE = `<div id="avereth-action-composer">
@@ -34,7 +32,7 @@ async function open(browser) {
 }
 
 test('HUD-12 M4-E-31025 #10: "open:combat-start" on the open panel clicks nothing; Basic Attack is marked in the same decision', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         const t = await open(browser);
         assert.deepEqual(await t.page.evaluate(markHud, ['open:combat-start', 'r1']), { tag: 'summary', type: null, open: true });
@@ -52,7 +50,7 @@ test('HUD-12 M4-E-31025 #10: "open:combat-start" on the open panel clicks nothin
 });
 
 test('HUD-12 guard: "open:" on a closed section still opens it with a real click, and its control is then on the screen', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         const t = await open(browser);
         const r = await t.driver.act({ message: '', hud: ['open:travel', 'go:loc.ashbridge.guild'] });

@@ -4,6 +4,7 @@
 // and on the world job's failure path. Each time: no model request (or no further one), no event, no setRec, no
 // extract.failed replacement record; a valid state works again as before (its output equals the .126 baseline).
 import test from 'node:test';
+import { referenceTest } from './reference_test.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
@@ -168,6 +169,19 @@ test('A2: after loading a valid state the same turn and reply are processed exac
     const r = await prepareGenerationAsync(turn, content, { type: 'normal', settings: {}, llm: m.llm });
     assert.equal(r.action, 'context');
     assert.deepEqual(recordOutput(rec(turn[BOARD_TURN]), { kind: 'player', action: r.action }), recordOutput(rec(control[BOARD_TURN]), { kind: 'player', action: c.action }));
+    const ctl = pending(prefix(BOARD_REPLY), BOARD_REPLY);
+    await runExtraction(ctl, BOARD_REPLY, content, counting(run.answers[BOARD_REPLY]).llm);
+    const reply = repair(damage(pending(prefix(BOARD_REPLY), BOARD_REPLY)));
+    const x = await runExtraction(reply, BOARD_REPLY, content, counting(run.answers[BOARD_REPLY]).llm);
+    assert.equal(x.applied, true);
+    assert.deepEqual(recordOutput(rec(reply[BOARD_REPLY]), { kind: 'reply' }), recordOutput(rec(ctl[BOARD_REPLY]), { kind: 'reply' }));
+});
+
+referenceTest('A2: recovered board turn and reply match their accepted outputs', async () => {
+    const turn = repair(damage(withoutRecord(prefix(BOARD_TURN), BOARD_TURN)));
+    const r = await prepareGenerationAsync(turn, content, { type: 'normal', settings: {}, llm: counting(run.answers[BOARD_TURN]).llm });
+    const reply = repair(damage(pending(prefix(BOARD_REPLY), BOARD_REPLY)));
+    await runExtraction(reply, BOARD_REPLY, content, counting(run.answers[BOARD_REPLY]).llm);
     // the reference holds this build's output, events included; unused_answers is the replay's own bookkeeping of the
     // recorded model answers (the .282 board turn leaves one unasked), not part of the product's record
     const { unused_answers, ...output } = baseline.runs['b19-mage'].cases[`b19-mage#${BOARD_TURN}`];
@@ -177,12 +191,6 @@ test('A2: after loading a valid state the same turn and reply are processed exac
     const accepted = ACCEPTED.cases[`b19-mage#${BOARD_TURN}`];
     if (accepted) assert.equal(recordFingerprint({ ...now, unused_answers }), accepted.fingerprint, 'as accepted against the reference, events included');
     else assert.deepEqual(now, output, 'as in the reference, events included');
-    const ctl = pending(prefix(BOARD_REPLY), BOARD_REPLY);
-    await runExtraction(ctl, BOARD_REPLY, content, counting(run.answers[BOARD_REPLY]).llm);
-    const reply = repair(damage(pending(prefix(BOARD_REPLY), BOARD_REPLY)));
-    const x = await runExtraction(reply, BOARD_REPLY, content, counting(run.answers[BOARD_REPLY]).llm);
-    assert.equal(x.applied, true);
-    assert.deepEqual(recordOutput(rec(reply[BOARD_REPLY]), { kind: 'reply' }), recordOutput(rec(ctl[BOARD_REPLY]), { kind: 'reply' }));
     // Arch-P5 (category D, rebase at 720e7466): the reference of the reply also holds the replay's own bookkeeping of the
     // recorded extractor answer it played as JSON Lines (adapted, tools/extract_adapter.mjs, ADAPTED MOCK) – like
     // unused_answers no part of the product's record

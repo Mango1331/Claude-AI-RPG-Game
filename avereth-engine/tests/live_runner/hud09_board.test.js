@@ -14,15 +14,12 @@ import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { foldChat } from '../../src/host.js';
-import { loadPlaywright } from '../../tools/st_live/live/driver.mjs';
+import { testBrowser, skip } from '../helpers/browser.js';
 import { scanHud, markHud, hudText } from '../../tools/st_live/live/hud.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const CHAT = JSON.parse(gunzipSync(fs.readFileSync(new URL('./fixtures/hud09_m3_r_32049_t1_t5.json.gz', import.meta.url))));
 
-let pw = null;
-try { pw = loadPlaywright(); } catch { pw = null; }
-const skip = pw ? false : 'Playwright/Chromium not available';
 
 const PAGE = `<!DOCTYPE html><html><body><div id="chat"></div><form id="send_form"><textarea id="send_textarea"></textarea>
 <div id="send_but" role="button">send</div></form><script type="module">
@@ -66,7 +63,7 @@ async function open(browser, cls = '') {
 }
 
 test('HUD-09 (M3-R-32049-T1 turn 5): the Novice board\'s "Annehmen" buttons are controls of the runner; a click gets the game\'s own answer (not yet a member: nothing sent)', { skip }, async () => {
-    const browser = await pw.chromium.launch();
+    const browser = await testBrowser();
     try {
         for (const cls of ['', 'custom-']) {
             const t = await open(browser, cls);

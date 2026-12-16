@@ -1,3 +1,5 @@
+import {burrowTurn} from './burrow.mjs';
+import { chromiumPath } from './live/driver.mjs';
 import { partySmoke, partyResponse } from './party217_smoke.mjs';
 import { hostContractStart, hostContractFinish } from './host_contract_smoke.mjs';
 import { travelSmoke, travelResponse, TRAVEL271_FORCE } from './travel271_smoke.mjs';
@@ -88,16 +90,7 @@ const B = 'mon.barkscorpion_2';
 // ------------------------------------------------------------------------------------------------ the turns
 const plan = (...commands) => ({ commands: commands.map((c, i) => ({ seq: i + 1, ...c })) });
 const TURNS = [
-    { key: 'burrow', player: 'I climb down into the old burrow.', plan: plan({ type: 'go', to: { new: 'the old burrow' }, quote: 'I climb down into the old burrow' }),
-        reply: 'Alaric lowers himself into the burrow. The burrow is a nearby low-danger wilderness. Three barkscorpions skitter out of the dark and rush at him, pincers raised.',
-        answer: { expected: { 1: { arrived: true, at: { new: { name: 'the old burrow', kind: 'wilderness', parent: 'loc.alderwatch' } }, with: null } }, deltas: [
-            { seq: 1, type: 'arrive', at: { new: { name: 'the old burrow', kind: 'wilderness', parent: 'loc.alderwatch' } }, with: null, forced_by: null },
-            { seq: 2, type: 'area', place: null, min_level: 1, max_level: 3, how: 'seen', evidence: 'The burrow is a nearby low-danger wilderness.' },
-            // Package C (.132): the mock extractor answers the current contract (the burrow holds no population)
-            { seq: 3, type: 'creature.new', ref: 'barkscorpion', species: 'barkscorpion', anchor: 'arthropod', desc: ['bark-plated'], count: 3, present: true, band: 'SHORT', stronger: null, population: 'independent', life_stage: 'adult' },
-            // Patch 7.2B (delta-0.98): the whole group attacks, said with scope all and the reply's own words
-            { seq: 4, type: 'hostile', by: ['barkscorpion'], scope: 'all', evidence: 'Three barkscorpions skitter out of the dark and rush at him' },
-        ] } },
+    burrowTurn(plan),
     { key: 'alias', player: 'I Fire Lance Barkscorpion B', plan: plan({ type: 'use_skill', skill: 'mage.flame_lance', target: B, quote: 'I Fire Lance Barkscorpion B' }),
         reply: 'A lance of flame leaves Alaric\'s palm and bores into Barkscorpion B. Its bark plates blacken and split.' },
     { key: 'typo', player: 'I flame lnace the one that stung me', plan: plan({ type: 'use_skill', skill: null, target: A, quote: 'I flame lnace the one that stung me' }) },
@@ -284,7 +277,7 @@ if (!/listening on/.test(stOut) || st.exitCode !== null) {
     process.exit(1);
 }
 
-const browser = await chromium.launch({executablePath:process.env.AVERETH_CHROMIUM_EXECUTABLE || undefined});
+const browser = await chromium.launch({executablePath:chromiumPath(chromium)});
 const page = await browser.newPage();
 const pageErrors = [];
 const injectedSaveErrors = [];

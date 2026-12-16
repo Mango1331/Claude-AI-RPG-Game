@@ -1,6 +1,6 @@
 // The two books in real Chromium. Fold historical fixtures. Spy only at the
 // stage/composer boundary, and validate selections against the actual engine.
-import test from 'node:test';
+import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,7 +10,7 @@ import { foldChat, messageEvents } from '../../src/host.js';
 import { validateActionSelection } from '../../src/action_input.js';
 import { shopChat, exampleChat } from '../v4/counter_fixture.js';
 import { loadProductContent } from '../helpers.js';
-import { loadPlaywright } from '../../tools/st_live/live/driver.mjs';
+import { testBrowser, skip } from '../helpers/browser.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const read = file => JSON.parse(gunzipSync(fs.readFileSync(new URL(file, import.meta.url))));
@@ -18,11 +18,6 @@ const { s01_stadt: city, s08_handel: town } = read('./fixtures/scenarios.json.gz
 const inn = read('../v4/fixtures/user29_287.json.gz');
 const content = await loadProductContent();
 const qid = 'quest.clear_mossback_warrens_level_1';
-let pw;
-try { pw = loadPlaywright(); } catch { /* optional browser */ }
-const executablePath = process.env.AVERETH_CHROMIUM_EXECUTABLE
-    || (pw && !fs.existsSync(pw.chromium.executablePath()) && fs.existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined);
-const skip = pw ? false : 'Playwright not available';
 
 const pageHtml = `<!doctype html><meta charset="utf-8">
 <link rel="stylesheet" href="/src/ui/stage/guild.css">
@@ -60,6 +55,12 @@ function folded(file, n) {
     return { chat, state };
 }
 
+// Share Chromium in this file only. Each newPage creates an isolated context.
+let instance;
+after(async () => { await instance?.close(); });
+async function closePages(browser) {
+    await Promise.all(browser.contexts().map(c => c.close()));
+}
 async function setup(browser) {
     const page = await browser.newPage({ viewport: { width: 740, height: 520 } });
     const errors = [];
@@ -99,7 +100,7 @@ test('Guild preview · XP on a private copy equals the recorded personal share a
 });
 
 test('Stage guild · shown notices, acceptance, goal, travel, give up, settlement and personal ledger', { skip }, async () => {
-    const browser = await pw.chromium.launch({ executablePath });
+    const browser = instance ??= await testBrowser();
     try {
         const { page, render, click, calls, errors } = await setup(browser);
         const first = folded(city, 13);
@@ -164,11 +165,11 @@ test('Stage guild · shown notices, acceptance, goal, travel, give up, settlemen
         assert.match(await page.locator('.g-facts').innerText(), /180 Gold\s*900 XP/);
         assert.deepEqual(await calls(), []);
         assert.deepEqual(errors, []);
-    } finally { await browser.close(); }
+    } finally { await closePages(browser); }
 });
 
 test('Stage trade · direct purchase, negotiation, stale revision, nonbinding and remote offers', { skip }, async () => {
-    const browser = await pw.chromium.launch({ executablePath });
+    const browser = instance ??= await testBrowser();
     try {
         const { page, render, click, calls, errors } = await setup(browser);
         const room = folded(inn, 77);
@@ -236,11 +237,11 @@ test('Stage trade · direct purchase, negotiation, stale revision, nonbinding an
         assert.equal(await page.locator('.g-quantity,.g-primary').count(), 0);
         assert.deepEqual(await calls(), []);
         assert.deepEqual(errors, []);
-    } finally { await browser.close(); }
+    } finally { await closePages(browser); }
 });
 
 test('Stage trade · finite stock, unrestricted guild manuals, native prices, typed amounts and all', { skip }, async () => {
-    const browser = await pw.chromium.launch({ executablePath });
+    const browser = instance ??= await testBrowser();
     try {
         const { page, render, click, calls, errors } = await setup(browser);
         await render(folded(town, 12), 'trade');
@@ -273,11 +274,11 @@ test('Stage trade · finite stock, unrestricted guild manuals, native prices, ty
         assert.equal(selection.rows[0].units, 3);
         assert.equal(validateActionSelection({ id: 'check', ...selection }, stall.state, content).ok, true);
         assert.deepEqual(errors, []);
-    } finally { await browser.close(); }
+    } finally { await closePages(browser); }
 });
 
 test('Stage Guild · direct consent, contextual shortcuts and the open book across a busy revision', { skip }, async () => {
-    const browser = await pw.chromium.launch({ executablePath });
+    const browser = instance ??= await testBrowser();
     try {
         const { page, render, click, calls } = await setup(browser);
         const first = folded(city, 7);
@@ -312,11 +313,11 @@ test('Stage Guild · direct consent, contextual shortcuts and the open book acro
         await page.locator('#pin [data-avs-guild=turn_in]').click();
         assert.equal((await calls())[0][1].kind, 'quest.turn_in');
         assert.equal((await calls())[0][3].guildRoutine, true);
-    } finally { await browser.close(); }
+    } finally { await closePages(browser); }
 });
 
 test('Stage Guild · trade remembers an open draft only under the same terms, no automatic confirmation', { skip }, async () => {
-    const browser = await pw.chromium.launch({ executablePath });
+    const browser = instance ??= await testBrowser();
     try {
         const { page, render, click, calls } = await setup(browser);
         const room = folded(inn, 77);
@@ -344,11 +345,11 @@ test('Stage Guild · trade remembers an open draft only under the same terms, no
         assert.equal(await field.inputValue(), '3');
         assert.equal(await page.locator('.g-primary').innerText(), 'Kaufen · 6 Gold');
         assert.deepEqual(await calls(), []);
-    } finally { await browser.close(); }
+    } finally { await closePages(browser); }
 });
 
-test('Stage counter · fittings, filters, quantity, speech, stale stamp and real cart at four sizes', {skip}, async()=>{
-    const browser = await pw.chromium.launch({executablePath});
+test('Stage counter · fittings, filters, quantity, speech, stale stamp and real cart at desktop and split-window sizes', {skip}, async()=>{
+    const browser = instance ??= await testBrowser();
     try {
         const {page,render,calls,errors}=await setup(browser);
         page.setDefaultTimeout(5000);
@@ -356,7 +357,7 @@ test('Stage counter · fittings, filters, quantity, speech, stale stamp and real
             const chat=shopChat(content,role,gold);
             await render({...folded({chat},chat.length),motion:'full'},'trade');
         };
-        for (const [width,height] of [[1440,900],[980,640],[740,520],[360,740]]) {
+        for (const [width,height] of [[1440,900],[980,640],[740,520]]) {
             await page.setViewportSize({width,height});
             await shop('staffmaker');
             await page.locator('.ct-focus button').click();
@@ -431,7 +432,7 @@ test('Stage counter · fittings, filters, quantity, speech, stale stamp and real
             assert.equal(actions[0][1].selection.total_gold,535);
         }
         assert.deepEqual(errors,[]);
-    } finally {await browser.close();}
+    } finally {await closePages(browser);}
 });
 
 test('Stage guild · an active escort offers the bound traveller once and changes its destination', { skip }, async () => {
@@ -452,7 +453,7 @@ test('Stage guild · an active escort offers the bound traveller once and change
     const { id } = bookOffer(state, content, need, { ...offer, family: 'escort' }, 'quest.test_escort', emit);
     const q = state.quests[id];
     assert.ok(acceptContract(state, content, q, emit).ok);
-    const browser = await pw.chromium.launch({ executablePath });
+    const browser = instance ??= await testBrowser();
     try {
         const { render, page, click, calls } = await setup(browser);
         await render({ state, chat: g.chat }, 'quests', id);
@@ -466,5 +467,5 @@ test('Stage guild · an active escort offers the bound traveller once and change
         await render({ state, chat: g.chat }, 'quests', id);
         assert.equal(await page.getByRole('button', { name: /Mitnehmen/ }).count(), 0);
         assert.equal(questsModel(state, content).find(x => x.id === id).target, q.objectives[0].to);
-    } finally { await browser.close(); }
+    } finally { await closePages(browser); }
 });

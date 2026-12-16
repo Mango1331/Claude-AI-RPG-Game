@@ -26,8 +26,6 @@ import { campaign, say, outcomeOf, lastUser, GO } from './patch8_lib.js';
 import { foldChat, messageEvents, rec } from '../../src/host.js';
 import { prepareGenerationAsync, processReplyAny, runExtraction, onEditedV4, onSwipedV4 } from '../../src/v4/runtime.js';
 import { generationSource } from '../../src/v4/revisions.js';
-import { BOARD_VERSION } from '../../src/v4/guild.js';
-import { PLANNER_VERSION } from '../../src/v4/planner.js';
 import { hasFinanceContract, financeText } from '../../tools/replay/contract_f.mjs';
 import * as Validate from '../../src/validate.js';
 import { engineAt } from '../../tools/replay/replay.mjs';
@@ -123,10 +121,9 @@ function whole(g, label) {
 test('.282 campaign (Gesamtabnahme): start city, start board with its introductory hunt, a solo fight with sprints, anchor ownership, a partial settlement with swipe and regenerate, a merchant\'s standing price with an edit, save and load; only the expected model calls', async () => {
     await withForce(QUIET, async () => {
         const g = await newCampaign();
-        assert.deepEqual([BOARD_VERSION, PLANNER_VERSION], ['board-engine-1', 'plan-c1.0-atlas']); // Questarchitektur (research 09): the engine's board // Arch-Paket 4: plan-c0.8-exp-arch4 (unlisted, §13.6); Paket 1C: plan-c0.7-exp-arch1 (gold); .287 A3: board-5.8; User24: plan-c0.5 (LOCAL REACH way out); .285 E3: plan-c0.6 (the go's relation contract replaces it) User29 P31/P32: board-5.9 (recently completed work, shortened habitat copy).
 
         // ---- 1. the first story turn: the start city once, compactly (E3-C); registration at the desk the next turn
-        // .287 (QUEST-06): the day's board goes up before the story tells his arrival (one generator call, here)
+        // .287 (QUEST-06): the engine posts the board before the story tells his arrival
         const first = await only(g, ['plan'], () => say(g, 'I walk to the Alderwatch Guild hall.', GO(HALL, 'I walk to the Alderwatch Guild hall')));
         // ADAPTED (Questarchitektur, research 09): the fixture's five notices and the engine's start fight beside them
         assert.match(first.context.text, /^- TODAY'S Novice BOARD at .*: 6 notices posted today .*; Alaric has read none of them yet\./m);

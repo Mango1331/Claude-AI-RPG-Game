@@ -112,11 +112,11 @@ test('the player sees the combat in the reply: Initiative, Turn order, rolls and
     const replies = chat.filter((m) => !m.is_user && m.extra?.avereth?.panel);
     assert.ok(replies.length >= 4, 'the stealth check and the three combat turns show a System block');
     const turn9 = chat[18].extra.display_text;
-    // Initiative = floor(1.5 × AGI): Bram Fenn (AGI 6) ties Alaric at 9; the tie was resolved once without bias. The
+    // ENT-444: AGI + half PER, rounded down. The
     // story had said "Bram" since turn 5 but "Fenn" only in the narrator's retired tracker blocks: the player targets
     // "Bram", and no System line tells him the family name before the story does (turn 10)
     assert.match(turn9, /^<div class="avereth-system-panel avereth-system-combat">/);
-    assert.match(turn9, /Initiative: Alaric 9 · Bram 9 → Turn order: Alaric › Bram/);
+    assert.match(turn9, /Initiative: Alaric 9 · Bram 8 → Turn order: Alaric › Bram/);
     assert.match(turn9, /avereth-combat-hud[\s\S]*Bram[\s\S]*ENGAGED/, 'the tactical HUD carries the current target and range');
     assert.doesNotMatch(turn9, /Fenn/, 'neither the System card nor the tactical HUD names "Fenn" before the story does');
     for (const [i, t] of turns.entries()) {

@@ -16,12 +16,19 @@ export async function journey({page, idle, fixture, status, shot, hold, calls, t
         }
         throw new Error('Missing ' + name + ' call, observed ' + sequence(start));
     };
+    let located;
     async function checkAtlas(key, snapshot) {
         const before = calls.length;
         await click('.avs-head [data-avs-open=atlas]');
-        await page.locator('.avs-world #board[data-ready=world]').waitFor();
+        // The current atlas restores the saved camera when the place is unchanged.
+        const board = page.locator('.avs-world #board[data-ready]');
+        await board.waitFor();
+        const opened = await board.getAttribute('data-ready');
+        check[key+'Camera'] = key === 'swipe' ? opened === 'world'
+            : key === 'regenerate' ? opened === located : opened === 'world' || opened === located;
         await click('.avs-world #locate');
         await page.locator('.avs-world #board[data-ready]:not([data-ready=world])').waitFor();
+        located = await board.getAttribute('data-ready');
         check[key+'Atlas'] = await page.locator('.avs-world .player').count() === 1
             && snapshot.place === (await status()).place && before === calls.length;
         await click('#avs-back');

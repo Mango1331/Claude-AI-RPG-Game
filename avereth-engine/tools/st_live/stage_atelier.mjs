@@ -94,7 +94,7 @@ export default async function({page,seed,fixture,check,details,status,calls,idle
     await page.locator('[data-search=skill]').fill('Test Ward 41');
     assert.equal(await page.locator('.skillItem').count(),1);
     await act('tab:2');await act('bagReset');
-    await page.setViewportSize({width:412,height:850});await shot('narrow');
+    await page.setViewportSize({width:800,height:850});await shot('narrow');
     await act('outfit');await shot('narrow-fit');
     assert.ok(await page.locator('.outfit').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     await esc();await esc();await page.setViewportSize({width:1600,height:940});

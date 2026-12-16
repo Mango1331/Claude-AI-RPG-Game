@@ -1,0 +1,1440 @@
+{
+ "name": "mara",
+ "summary": {
+  "ordinary": 8,
+  "eligible": 8,
+  "immediate": 8,
+  "unclear": 0,
+  "by_route": {
+   "text": {
+    "n": 1,
+    "immediate": 1
+   },
+   "hud": {
+    "n": 7,
+    "immediate": 7
+   }
+  }
+ },
+ "second_half": {
+  "ordinary": 0,
+  "eligible": 0,
+  "immediate": 0,
+  "unclear": 0,
+  "by_route": {
+   "text": {
+    "n": 0,
+    "immediate": 0
+   },
+   "hud": {
+    "n": 0,
+    "immediate": 0
+   }
+  }
+ },
+ "chains": [],
+ "blockades": [],
+ "product_abort": false,
+ "hud_summary": {
+  "turns_hud": 9,
+  "turns_mixed": 0,
+  "turns_text": 1,
+  "combat_turns_hud": 3,
+  "refused_false": 0,
+  "harness": 0
+ },
+ "turns": [
+  {
+   "turn": 1,
+   "step": 2,
+   "index": 1,
+   "intent": "Warrior",
+   "via": "hud",
+   "moves": [
+    "Frisur · Hoher Zopf",
+    "Warrior wählen"
+   ],
+   "ms": 2468,
+   "operatorMs": 61,
+   "phys": [],
+   "issues": [],
+   "events": [
+    "turn.begun",
+    "creation.class_selected",
+    "outcome.recorded"
+   ],
+   "before": null,
+   "after": {
+    "level": 1,
+    "hp": 80,
+    "mp": 60,
+    "sta": 100,
+    "xp": 0,
+    "gold": 50,
+    "inventory": {
+     "small_pouch": 1
+    },
+    "stats": {
+     "STR": 6,
+     "VIT": 6,
+     "AGI": 5,
+     "INT": 5,
+     "PER": 5,
+     "WIL": 5
+    },
+    "at": "loc.ashbridge.verge",
+    "time": {
+     "minute": 540
+    }
+   },
+   "money": [],
+   "quests": [],
+   "reasons": [],
+   "evidence": "lves.\n- Deflect [Defensive] | Cost 6 STA | Effect: until the start of the Warrior's next turn, incoming damage is reduced by 25%.\nStarter Gear, equipped when Step 2 is complete: Starter Longsword [F] (ATK 10), Starter Heavy Armor [F] (DEF 6, MDEF 2).",
+   "state": "336aebb26fb0b0f5d6e335de14d2d9f554b98e8a1b336fbc7a7cb4b92869350c",
+   "creation": true,
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "hud": {
+    "steps": [
+     "Frisur · Hoher Zopf",
+     "Warrior wählen"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null,
+   "comment": "Erstellung gemäß gewählter UI-Vorgabe."
+  },
+  {
+   "turn": 2,
+   "step": 5,
+   "index": 3,
+   "intent": "Cleave + Charge",
+   "via": "hud",
+   "moves": [
+    "Cleave\n10 STA · ENGAGED · Physical / Area · Fläche",
+    "Charge\n8 STA · ENGAGED · Offensive / Utility",
+    "Auswahl senden"
+   ],
+   "ms": 2874,
+   "operatorMs": 62,
+   "phys": [],
+   "issues": [],
+   "events": [
+    "turn.begun",
+    "creation.completed",
+    "outcome.recorded"
+   ],
+   "before": {
+    "level": 1,
+    "hp": 80,
+    "mp": 60,
+    "sta": 100,
+    "xp": 0,
+    "gold": 50,
+    "inventory": {
+     "small_pouch": 1
+    },
+    "stats": {
+     "STR": 6,
+     "VIT": 6,
+     "AGI": 5,
+     "INT": 5,
+     "PER": 5,
+     "WIL": 5
+    },
+    "at": "loc.ashbridge.verge",
+    "time": {
+     "minute": 540
+    }
+   },
+   "after": {
+    "level": 1,
+    "hp": 85,
+    "mp": 60,
+    "sta": 100,
+    "xp": 0,
+    "gold": 50,
+    "inventory": {
+     "small_pouch": 1
+    },
+    "stats": {
+     "STR": 6,
+     "VIT": 6,
+     "AGI": 5,
+     "INT": 5,
+     "PER": 5,
+     "WIL": 5
+    },
+    "at": "loc.ashbridge.verge",
+    "time": {
+     "minute": 540
+    }
+   },
+   "money": [],
+   "quests": [],
+   "reasons": [],
+   "evidence": "ffects: none | Domain: NOT YET UNLOCKED\nEquipment: Simple Traveler's Clothes, Starter Longsword [F] (ATK 10), Starter Heavy Armor [F] (DEF 6, MDEF 2)\nCarried: Small Pouch | Coin 50 gold\nThe story begins with your next message: write what Alaric does.",
+   "state": "3f0d761f1b89d6c0eb50d6d89f2645a6ca9ed35b74793c8f2acf2221ed67d5c0",
+   "creation": true,
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "hud": {
+    "steps": [
+     "Cleave\n10 STA · ENGAGED · Physical / Area · Fläche",
+     "Charge\n8 STA · ENGAGED · Offensive / Utility",
+     "Auswahl senden"
+    ],
+    "looks": 2,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null,
+   "comment": "Erstellung gemäß gewählter UI-Vorgabe."
+  },
+  {
+   "turn": 3,
+   "step": 8,
+   "index": 5,
+   "intent": "I head for Adventurers' Guild hall, Ashbridge.",
+   "via": "hud",
+   "moves": [
+    "Im Atlas alle Reiseoptionen anzeigen",
+    "➳ Adventurers' Guild hall, Ashbridge",
+    "Aktion senden"
+   ],
+   "ms": 11672,
+   "operatorMs": 61,
+   "phys": [
+    {
+     "step": 8,
+     "role": "narrator",
+     "generation": "gen-1797398741-bDCEugOijY0c1vDgTgSz",
+     "input": 11704,
+     "output": 416,
+     "ms": 4260,
+     "usd": 0.000568112
+    },
+    {
+     "step": 8,
+     "role": "extract",
+     "generation": "gen-1797398746-IUNOjIga4Sar6UkIJ7jq",
+     "input": 10458,
+     "output": 184,
+     "ms": 1369,
+     "usd": 0.000463684
+    }
+   ],
+   "issues": [],
+   "events": [
+    "turn.begun",
+    "cmd.interpreted",
+    "cmd.resolved",
+    "pulse.rolled",
+    "place.created",
+    "place.updated",
+    "quest.created",
+    "quest.created",
+    "place.created",
+    "place.created",
+    "place.updated",
+    "quest.created",
+    "place.created",
+    "place.created",
+    "place.updated",
+    "quest.created",
+    "place.created",
+    "place.updated",
+    "quest.created",
+    "board.refreshed",
+    "outcome.recorded",
+    "scene.moved",
+    "time.advanced",
+    "entity.created",
+    "scene.entered",
+    "entity.updated",
+    "scene.tactical",
+    "fact.asserted",
+    "knowledge.gained",
+    "memory.recorded",
+    "memory.recorded",
+    "pulse.outcome",
+    "offer.created",
+    "board.shown",
+    "place.updated",
+    "place.updated",
+    "place.updated",
+    "place.updated",
+    "place.updated",
+    "extract.applied"
+   ],
+   "before": {
+    "level": 1,
+    "hp": 85,
+    "mp": 60,
+    "sta": 100,
+    "xp": 0,
+    "gold": 50,
+    "inventory": {
+     "small_pouch": 1
+    },
+    "stats": {
+     "STR": 6,
+     "VIT": 6,
+     "AGI": 5,
+     "INT": 5,
+     "PER": 5,
+     "WIL": 5
+    },
+    "at": "loc.ashbridge.verge",
+    "time": {
+     "minute": 540
+    }
+   },
+   "after": {
+    "level": 1,
+    "hp": 85,
+    "mp": 60,
+    "sta": 100,
+    "xp": 0,
+    "gold": 50,
+    "inventory": {
+     "small_pouch": 1
+    },
+    "stats": {
+     "STR": 6,
+     "VIT": 6,
+     "AGI": 5,
+     "INT": 5,
+     "PER": 5,
+     "WIL": 5
+    },
+    "at": "loc.ashbridge.guild_hall",
+    "time": {
+     "minute": 555
+    }
+   },
+   "money": [],
+   "quests": [],
+   "reasons": [],
+   "evidence": "hered. A clerk looked up from the front desk, a young woman with ink-stained fingers and a guild ledger open before her.\n\"Morning,\" she said. \"New in town, or here for the board?\"\nWorld — Day 1, 09:15 · Ashbridge · Adventurers' Guild hall · 1 present",
+   "state": "deb53185605e975dfc7a303cb27684b8e9d9186777766d881892afd1057c92f9",
+   "creation": false,
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "quest.created",
+    "quest.created",
+    "quest.created",
+    "quest.created",
+    "quest.created",
+    "offer.created"
+   ],
+   "quality": 5,
+   "hud": {
+    "steps": [
+     "Im Atlas alle Reiseoptionen anzeigen",
+     "➳ Adventurers' Guild hall, Ashbridge",
+     "Aktion senden"
+    ],
+    "looks": 2,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null,
+   "comment": "Erster Besuch, Clerk und lokales Brett."
+  },
+  {
+   "turn": 4,
+   "step": 11,
+   "index": 7,
+   "intent": "I pay the clerk 20 gold for Guild registration and give my name.",
+   "via": "hud",
+   "moves": [
+    "Aufträge",
+    "Clear Mossback Warrens, level 1\nNovice · 180 Gold",
+    "Namen an Clerk weitergeben und Gebühr zahlen."
+   ],
+   "ms": 6821,
+   "operatorMs": 3197,
+   "phys": [],
+   "issues": [],
+   "events": [
+    "turn.begun",
+    "cmd.interpreted",
+    "offer.created",
+    "decision.opened",
+    "transaction.completed",
+    "coin.changed",
+    "offer.closed",
+    "guild.registered",
+    "object.created",
+    "fact.asserted",
+    "knowledge.gained",
+    "knowledge.gained",
+    "decision.closed",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ],
+   "before": {
+    "level": 1,
+    "hp": 85,
+    "mp": 60,
+    "sta": 100,
+    "xp": 0,
+    "gold": 50,
+    "inventory": {
+     "small_pouch": 1
+    },
+    "stats": {
+     "STR": 6,
+     "VIT": 6,
+     "AGI": 5,
+     "INT": 5,
+     "PER": 5,
+     "WIL": 5
+    },
+    "at": "loc.ashbridge.guild_hall",
+    "time": {
+     "minute": 555
+    }
+   },
+   "after": {
+    "level": 1,
+    "hp": 85,
+    "mp": 60,
+    "sta": 100,
+    "xp": 0,
+    "gold": 30,
+    "inventory": {
+     "small_pouch": 1,
+     "obj.guild_plate": 1
+    },
+    "stats": {
+     "STR": 6,
+     "VIT": 6,
+     "AGI": 5,
+     "INT": 5,
+     "PER": 5,
+     "WIL": 5
+    },
+    "rank": "Novice",
+    "at": "loc.ashbridge.guild_hall",
+    "time": {
+     "minute": 555
+    }
+   },
+   "money": [
+    {
+     "id": "pc",
+     "value": 30,
+     "delta": -20,
+     "why": "Guild registration fee"
+    }
+   ],
+   "quests": [],
+   "reasons": [],
+   "evidence": "{'id': 'pc', 'value': 30, 'delta': -20, 'why': 'Guild registration fee'}",
+   "state": "977abad661fe6cfbccd09b80b03fdf961833537ef84152982ab965cdd34938a9",
+   "creation": false,
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "offer.created",
+    "transaction.completed",
+    "offer.closed",
+    "guild.registered",
+    "d1_registration"
+   ],
+   "quality": 5,
+   "hud": {
+    "steps": [
+     "Aufträge",
+     "Clear Mossback Warrens, level 1\nNovice · 180 Gold",
+     "Namen an Clerk weitergeben und Gebühr zahlen."
+    ],
+    "looks": 2,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null,
+   "comment": "Einmal 20 Gold für Anmeldung. Sichtbarer Rang Novice."
+  },
+  {
+   "turn": 5,
+   "step": 14,
+   "index": 9,
+   "intent": "I take on the contract: 2 grain imps in Gate Vale.",
+   "via": "hud",
+   "moves": [
+    "Aufträge",
+    "2 grain imps in Gate Vale\nNovice · 45 Gold",
+    "Annehmen"
+   ],
+   "ms": 7863,
+   "operatorMs": 4000,
+   "phys": [],
+   "issues": [],
+   "note": "Mossback lockt, aber erst gegen die Kornräuber üben und etwas verdienen.",
+   "events": [
+    "turn.begun",
+    "cmd.interpreted",
+    "quest.status",
+    "board.refreshed",
+    "object.created",
+    "fact.asserted",
+    "knowledge.gained",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ],
+   "before": {
+    "level": 1,
+    "hp": 85,
+    "mp": 60,
+    "sta": 100,
+    "xp": 0,
+    "gold": 30,
+    "inventory": {
+     "small_pouch": 1,
+     "obj.guild_plate": 1
+    },
+    "stats": {
+     "STR": 6,
+     "VIT": 6,
+     "AGI": 5,
+     "INT": 5,
+     "PER": 5,
+     "WIL": 5
+    },
+    "rank": "Novice",
+    "at": "loc.ashbridge.guild_hall",
+    "time": {
+     "minute": 555
+    }
+   },
+   "after": {
+    "level": 1,
+    "hp": 85,
+    "mp": 60,
+    "sta": 100,
+    "xp": 0,
+    "gold": 30,
+    "inventory": {
+     "small_pouch": 1,
+     "obj.guild_plate": 1,
+     "obj.slip.2_grain_imps_in_gate_vale": 1
+    },
+    "stats": {
+     "STR": 6,
+     "VIT": 6,
+     "AGI": 5,
+     "INT": 5,
+     "PER": 5,
+     "WIL": 5
+    },
+    "rank": "Novice",
+    "at": "loc.ashbridge.guild_hall",
+    "time": {
+     "minute": 555
+    }
+   },
+   "money": [],
+   "quests": [
+    {
+     "id": "quest.2_grain_imps_in_gate_vale",
+     "from": "listed",
+     "to": "active",
+     "taker": "pc",
+     "at": "loc.ashbridge.guild_hall",
+     "step": 1
+    }
+   ],
+   "reasons": [],
+   "evidence": "{'id': 'quest.2_grain_imps_in_gate_vale', 'from': 'listed', 'to': 'active', 'taker': 'pc', 'at': 'loc.ashbridge.guild_hall', 'step': 1}",
+   "state": "b7fb6b4daff52b95ff5b6c6ec31e30258ead65d54cfdb7d0feaaf7f1a7330daa",
+   "creation": false,
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "quest.status"
+   ],
+   "quality": 4,
+   "hud": {
+    "steps": [
+     "Aufträge",
+     "2 grain imps in Gate Vale\nNovice · 45 Gold",
+     "Annehmen"
+    ],
+    "looks": 2,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null,
+   "comment": "Grain Imps statt der Räumung Stufe 5. Zielzahl ist kein Gruppenlimit."
+  },
+  {
+   "turn": 6,
+   "step": 17,
+   "index": 11,
+   "intent": "I head for The Long Musters.",
+   "via": "hud",
+   "moves": [
+    "Aufträge",
+    "Zum Ziel",
+    "Aktion senden"
+   ],
+   "ms": 25715,
+   "operatorMs": 2634,
+   "phys": [
+    {
+     "step": 17,
+     "role": "narrator",
+     "generation": "gen-1797398790-SVYO5knGLYdx70ppwY7M",
+     "input": 13110,
+     "output": 367,
+     "ms": 12931,
+     "usd": 0.000618148
+    },
+    {
+     "step": 17,
+     "role": "extract",
+     "generation": "gen-1797398805-leXMVetOja1FVd4qJ6kl",
+     "input": 12267,
+     "output": 411,
+     "ms": 3611,
+     "usd": 0.00058143
+    }
+   ],
+   "issues": [],
+   "events": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded",
+    "entity.updated",
+    "scene.moved",
+    "place.updated",
+    "place.updated",
+    "intent.set",
+    "time.advanced",
+    "thread.set",
+    "memory.recorded",
+    "pulse.outcome",
+    "extract.applied"
+   ],
+   "before": {
+    "level": 1,
+    "hp": 85,
+    "mp": 60,
+    "sta": 100,
+    "xp": 0,
+    "gold": 30,
+    "inventory": {
+     "small_pouch": 1,
+     "obj.guild_plate": 1,
+     "obj.slip.2_grain_imps_in_gate_vale": 1
+    },
+    "stats": {
+     "STR": 6,
+     "VIT": 6,
+     "AGI": 5,
+     "INT": 5,
+     "PER": 5,
+     "WIL": 5
+    },
+    "rank": "Novice",
+    "at": "loc.ashbridge.guild_hall",
+    "time": {
+     "minute": 555
+    }
+   },
+   "after": {
+    "level": 1,
+    "hp": 85,
+    "mp": 60,
+    "sta": 100,
+    "xp": 0,
+    "gold": 30,
+    "inventory": {
+     "small_pouch": 1,
+     "obj.guild_plate": 1,
+     "obj.slip.2_grain_imps_in_gate_vale": 1
+    },
+    "stats": {
+     "STR": 6,
+     "VIT": 6,
+     "AGI": 5,
+     "INT": 5,
+     "PER": 5,
+     "WIL": 5
+    },
+    "rank": "Novice",
+    "at": "loc.gate_vale.the_long_musters",
+    "time": {
+     "minute": 615
+    }
+   },
+   "money": [],
+   "quests": [],
+   "reasons": [],
+   "evidence": ", ladders cut into the pith, thin as knife work.\nA scarecrow stood out mid-field, arms spread, one sleeve unravelling. Something small and dark perched on its shoulder, still as the straw it sat on.\nWorld — Day 1, 10:15 · Duskreach · The Long Musters",
+   "state": "17358d124a221c313f4e3101b609738dcbb8bb868d73154dc9dae6c31560a32a",
+   "creation": false,
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "hud": {
+    "steps": [
+     "Aufträge",
+     "Zum Ziel",
+     "Aktion senden"
+    ],
+    "looks": 2,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null,
+   "comment": "Suchgebiet erreicht, Kerben und Bewegung als Hinweis."
+  },
+  {
+   "turn": 7,
+   "step": 21,
+   "index": 13,
+   "intent": "I hunt the grain imps among the cut stalks, starting at the scarecrow.",
+   "via": "text",
+   "moves": [
+    "Aufträge",
+    "Buch schließen",
+    "Kampf",
+    "I hunt the grain imps among the cut stalks, starting at the scarecrow."
+   ],
+   "ms": 44057,
+   "operatorMs": 7445,
+   "phys": [
+    {
+     "step": 21,
+     "role": "plan",
+     "generation": "gen-1797398835-SMI5D1Q3K9AS2usixFCa",
+     "input": 14406,
+     "output": 91,
+     "ms": 1033,
+     "usd": 0.000613604
+    },
+    {
+     "step": 21,
+     "role": "narrator",
+     "generation": "gen-1797398837-umou9qWPGbkMod9DoLfM",
+     "input": 11959,
+     "output": 439,
+     "ms": 27631,
+     "usd": 0.000583054
+    },
+    {
+     "step": 21,
+     "role": "extract",
+     "generation": "gen-1797398865-Kf0nLTyiEXXAMU5wfso5",
+     "input": 11251,
+     "output": 201,
+     "ms": 2943,
+     "usd": 0.000500118
+    }
+   ],
+   "issues": [],
+   "events": [
+    "turn.begun",
+    "cmd.interpreted",
+    "check.recorded",
+    "cmd.resolved",
+    "cmd.resolved",
+    "outcome.recorded",
+    "entity.created",
+    "scene.entered",
+    "entity.created",
+    "scene.entered",
+    "entity.created",
+    "scene.entered",
+    "entity.updated",
+    "entity.updated",
+    "entity.updated",
+    "entity.updated",
+    "entity.updated",
+    "entity.updated",
+    "entity.updated",
+    "entity.updated",
+    "entity.updated",
+    "scene.position",
+    "scene.position",
+    "scene.position",
+    "scene.awareness",
+    "scene.awareness",
+    "scene.awareness",
+    "fact.asserted",
+    "time.advanced",
+    "memory.recorded",
+    "pulse.outcome",
+    "extract.applied"
+   ],
+   "before": {
+    "level": 1,
+    "hp": 85,
+    "mp": 60,
+    "sta": 100,
+    "xp": 0,
+    "gold": 30,
+    "inventory": {
+     "small_pouch": 1,
+     "obj.guild_plate": 1,
+     "obj.slip.2_grain_imps_in_gate_vale": 1
+    },
+    "stats": {
+     "STR": 6,
+     "VIT": 6,
+     "AGI": 5,
+     "INT": 5,
+     "PER": 5,
+     "WIL": 5
+    },
+    "rank": "Novice",
+    "at": "loc.gate_vale.the_long_musters",
+    "time": {
+     "minute": 615
+    }
+   },
+   "after": {
+    "level": 1,
+    "hp": 85,
+    "mp": 60,
+    "sta": 100,
+    "xp": 0,
+    "gold": 30,
+    "inventory": {
+     "small_pouch": 1,
+     "obj.guild_plate": 1,
+     "obj.slip.2_grain_imps_in_gate_vale": 1
+    },
+    "stats": {
+     "STR": 6,
+     "VIT": 6,
+     "AGI": 5,
+     "INT": 5,
+     "PER": 5,
+     "WIL": 5
+    },
+    "rank": "Novice",
+    "at": "loc.gate_vale.the_long_musters",
+    "time": {
+     "minute": 630
+    }
+   },
+   "money": [],
+   "quests": [],
+   "reasons": [],
+   "evidence": " ground gave him clean footing, and the nearest of them — the one at the scarecrow's base — was not more than ten paces off, its back half-turned, seed heads still clutched to its chest.\nWorld — Day 1, 10:30 · Duskreach · The Long Musters · 3 present",
+   "state": "7997b3143bd7259643cb82a605b8ae984686ac8700afa735bb1eac92f30f2a94",
+   "creation": false,
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null,
+   "comment": "Die Suche findet drei statt zwei Gegner."
+  },
+  {
+   "turn": 8,
+   "step": 24,
+   "index": 15,
+   "intent": "I try Charge on Grain Imp A.",
+   "via": "hud",
+   "moves": [
+    "Charge",
+    "Grain Imp A\nHat Alaric bemerkt\nGegner · Teildeckung\nSHORT",
+    "Aktion senden"
+   ],
+   "ms": 33404,
+   "operatorMs": 5044,
+   "phys": [
+    {
+     "step": 24,
+     "role": "narrator",
+     "generation": "gen-1797398895-XywA77v7n9ltkF4R7Jt9",
+     "input": 12791,
+     "output": 511,
+     "ms": 12304,
+     "usd": 0.000623054
+    },
+    {
+     "step": 24,
+     "role": "extract",
+     "generation": "gen-1797398909-yqntKshzdxipAWTLvmHn",
+     "input": 11334,
+     "output": 242,
+     "ms": 2049,
+     "usd": 0.000511148
+    }
+   ],
+   "issues": [
+    "delta.rejected"
+   ],
+   "events": [
+    "turn.begun",
+    "encounter.started",
+    "resource.changed",
+    "resource.changed",
+    "outcome.recorded",
+    "delta.rejected",
+    "delta.rejected",
+    "delta.rejected",
+    "extract.applied"
+   ],
+   "before": {
+    "level": 1,
+    "hp": 85,
+    "mp": 60,
+    "sta": 100,
+    "xp": 0,
+    "gold": 30,
+    "inventory": {
+     "small_pouch": 1,
+     "obj.guild_plate": 1,
+     "obj.slip.2_grain_imps_in_gate_vale": 1
+    },
+    "stats": {
+     "STR": 6,
+     "VIT": 6,
+     "AGI": 5,
+     "INT": 5,
+     "PER": 5,
+     "WIL": 5
+    },
+    "rank": "Novice",
+    "at": "loc.gate_vale.the_long_musters",
+    "time": {
+     "minute": 630
+    }
+   },
+   "after": {
+    "level": 1,
+    "hp": 34,
+    "mp": 60,
+    "sta": 92,
+    "xp": 0,
+    "gold": 30,
+    "inventory": {
+     "small_pouch": 1,
+     "obj.guild_plate": 1,
+     "obj.slip.2_grain_imps_in_gate_vale": 1
+    },
+    "stats": {
+     "STR": 6,
+     "VIT": 6,
+     "AGI": 5,
+     "INT": 5,
+     "PER": 5,
+     "WIL": 5
+    },
+    "rank": "Novice",
+    "at": "loc.gate_vale.the_long_musters",
+    "time": {
+     "minute": 630
+    }
+   },
+   "money": [],
+   "quests": [],
+   "reasons": [
+    "world_rule",
+    "world_rule",
+    "world_rule"
+   ],
+   "evidence": "stle came from everywhere. Blood ran warm down inside his sleeve. The field's canopy swayed overhead, and the stream kept its small indifferent chuckle ten paces off.\nThe nearest one — the wounded one, ribs dark with wet — was in front of him, ready.",
+   "state": "da23f47a79fbac768edbdfe77c0afb0fad020e1b42dab868ab04185b65c6c068",
+   "creation": false,
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "world_rule",
+    "world_rule",
+    "world_rule"
+   ],
+   "quality": 3,
+   "hud": {
+    "steps": [
+     "Charge",
+     "Grain Imp A\nHat Alaric bemerkt\nGegner · Teildeckung\nSHORT",
+     "Aktion senden"
+    ],
+    "looks": 2,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "hud",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null,
+   "comment": "Charge auf A ausgeführt. Sechs Gegentreffer in zwei Runden vor der nächsten Eingabe."
+  },
+  {
+   "turn": 9,
+   "step": 27,
+   "index": 17,
+   "intent": "I try to get away.",
+   "via": "hud",
+   "moves": [
+    "Rückzug & Verhandlung",
+    "Flucht (ganzer Zug)",
+    "Aktion senden"
+   ],
+   "ms": 30781,
+   "operatorMs": 14689,
+   "phys": [
+    {
+     "step": 27,
+     "role": "narrator",
+     "generation": "gen-1797398956-XIYS8Ancr0lnfRduuLuc",
+     "input": 12507,
+     "output": 353,
+     "ms": 4896,
+     "usd": 0.000582054
+    },
+    {
+     "step": 27,
+     "role": "extract",
+     "generation": "gen-1797398962-bm0uZ7F53dAkofFHwug7",
+     "input": 11236,
+     "output": 36,
+     "ms": 4501,
+     "usd": 0.000469064
+    }
+   ],
+   "issues": [],
+   "note": "Drei Gegner sind schneller als ich. Nach 51 Schaden lieber fliehen.",
+   "events": [
+    "turn.begun",
+    "encounter.updated",
+    "resource.changed",
+    "outcome.recorded",
+    "extract.applied"
+   ],
+   "before": {
+    "level": 1,
+    "hp": 34,
+    "mp": 60,
+    "sta": 92,
+    "xp": 0,
+    "gold": 30,
+    "inventory": {
+     "small_pouch": 1,
+     "obj.guild_plate": 1,
+     "obj.slip.2_grain_imps_in_gate_vale": 1
+    },
+    "stats": {
+     "STR": 6,
+     "VIT": 6,
+     "AGI": 5,
+     "INT": 5,
+     "PER": 5,
+     "WIL": 5
+    },
+    "rank": "Novice",
+    "at": "loc.gate_vale.the_long_musters",
+    "time": {
+     "minute": 630
+    }
+   },
+   "after": {
+    "level": 1,
+    "hp": 12,
+    "mp": 60,
+    "sta": 92,
+    "xp": 0,
+    "gold": 30,
+    "inventory": {
+     "small_pouch": 1,
+     "obj.guild_plate": 1,
+     "obj.slip.2_grain_imps_in_gate_vale": 1
+    },
+    "stats": {
+     "STR": 6,
+     "VIT": 6,
+     "AGI": 5,
+     "INT": 5,
+     "PER": 5,
+     "WIL": 5
+    },
+    "rank": "Novice",
+    "at": "loc.gate_vale.the_long_musters",
+    "time": {
+     "minute": 630
+    }
+   },
+   "money": [],
+   "quests": [],
+   "reasons": [],
+   "evidence": " circle, breathing through their sideways mouths, pale eyes bright. Blood soaked warm down his side and pooled in his boot. The stream went on chuckling its small stupid song.\nThe wounded one stood closest, ribs still dark, knife held low. It waited.",
+   "state": "2394dc2c41ecb2b35b85d12283d14a6e246a0ea5ebeb9ed1dfa3d502476169e2",
+   "creation": false,
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "legitimate_failed_roll"
+   ],
+   "quality": 3,
+   "hud": {
+    "steps": [
+     "Rückzug & Verhandlung",
+     "Flucht (ganzer Zug)",
+     "Aktion senden"
+    ],
+    "looks": 2,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null,
+   "comment": "Fluchtwurf 51 > 20. HP 34 auf 12."
+  },
+  {
+   "turn": 10,
+   "step": 30,
+   "index": 19,
+   "intent": "I try to get away.",
+   "via": "hud",
+   "moves": [
+    "Rückzug & Verhandlung",
+    "Flucht (ganzer Zug)",
+    "Aktion senden"
+   ],
+   "ms": 63544,
+   "operatorMs": 26903,
+   "phys": [
+    {
+     "step": 30,
+     "role": "narrator",
+     "generation": "gen-1797399013-Ie3g1iQpmsTP6vL8IRPu",
+     "input": 12925,
+     "output": 326,
+     "ms": 23662,
+     "usd": 0.000593618
+    },
+    {
+     "step": 30,
+     "role": "extract",
+     "generation": "gen-1797399038-SekhBEnqsxZ8NrYqGv6d",
+     "input": 11286,
+     "output": 315,
+     "ms": 3792,
+     "usd": 0.000522372
+    }
+   ],
+   "issues": [],
+   "events": [
+    "turn.begun",
+    "encounter.updated",
+    "resource.changed",
+    "entity.status",
+    "fact.asserted",
+    "knowledge.gained",
+    "knowledge.gained",
+    "knowledge.gained",
+    "career.recorded",
+    "encounter.ended",
+    "entity.updated",
+    "scene.position",
+    "entity.updated",
+    "scene.position",
+    "entity.updated",
+    "scene.position",
+    "entity.updated",
+    "entity.updated",
+    "entity.updated",
+    "memory.recorded",
+    "outcome.recorded",
+    "fact.asserted",
+    "fact.asserted",
+    "thread.set",
+    "extract.applied"
+   ],
+   "before": {
+    "level": 1,
+    "hp": 12,
+    "mp": 60,
+    "sta": 92,
+    "xp": 0,
+    "gold": 30,
+    "inventory": {
+     "small_pouch": 1,
+     "obj.guild_plate": 1,
+     "obj.slip.2_grain_imps_in_gate_vale": 1
+    },
+    "stats": {
+     "STR": 6,
+     "VIT": 6,
+     "AGI": 5,
+     "INT": 5,
+     "PER": 5,
+     "WIL": 5
+    },
+    "rank": "Novice",
+    "at": "loc.gate_vale.the_long_musters",
+    "time": {
+     "minute": 630
+    }
+   },
+   "after": {
+    "level": 1,
+    "hp": 0,
+    "mp": 60,
+    "sta": 92,
+    "xp": 0,
+    "gold": 30,
+    "inventory": {
+     "small_pouch": 1,
+     "obj.guild_plate": 1,
+     "obj.slip.2_grain_imps_in_gate_vale": 1
+    },
+    "stats": {
+     "STR": 6,
+     "VIT": 6,
+     "AGI": 5,
+     "INT": 5,
+     "PER": 5,
+     "WIL": 5
+    },
+    "rank": "Novice",
+    "at": "loc.gate_vale.the_long_musters",
+    "time": {
+     "minute": 630
+    }
+   },
+   "money": [],
+   "quests": [],
+   "reasons": [],
+   "evidence": "ong slow waves. Flies found him before the morning was out.\nThe little ladders of notches ran on through the grain, toward other fields, other scarecrows, and no one came down the stile.\nWorld — Day 1, 10:30 · Duskreach · The Long Musters · 3 present",
+   "state": "aa0fce1b40e7ef33ef3448ff69749ed0ca6224dd40f8a4bbbcf503fc29f22365",
+   "creation": false,
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "legitimate_failed_roll"
+   ],
+   "quality": 3,
+   "hud": {
+    "steps": [
+     "Rückzug & Verhandlung",
+     "Flucht (ganzer Zug)",
+     "Aktion senden"
+    ],
+    "looks": 2,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null,
+   "comment": "Fluchtwurf 82 > 20. Zwei Treffer auf 3 und 0 HP. Legitime Niederlage."
+  }
+ ],
+ "profile_fidelity": {
+  "inputs": 8,
+  "prose": 8,
+  "commands": 0,
+  "hud_share": 0.875,
+  "hud_buttons": 0,
+  "hud_with_text": 7,
+  "chars_median": 37.0,
+  "chars_p75": 53.5,
+  "chars_p90": 65.8,
+  "words_median": 7.0,
+  "sentences_mean": 1,
+  "asterisk_share": 0.0,
+  "quoted_share": 0.0,
+  "starts_lower_share": 0.0,
+  "i_lower_share": 0.0,
+  "apostrophe_used_per_msg": 0.0,
+  "apostrophe_dropped_per_msg": 0.0,
+  "planner_acts_mean_prose": 0,
+  "runner_hud": {
+   "turns": 8,
+   "hud_only": 7,
+   "mixed": 0,
+   "text": 1,
+   "share": 0.875
+  }
+ },
+ "notes": [
+  "Frei gewählte Jagd",
+  "Zwei korrekte Fluchtproben",
+  "Tod beendet Verlauf"
+ ],
+ "quality_mean": 4.0
+}

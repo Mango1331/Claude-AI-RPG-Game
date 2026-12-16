@@ -1,5 +1,9 @@
 # Avereth – aktuelle Testbasis
 
+**Phase II-B · [UI-orientierter Naturtest .298](openrouter-20261216-ui-naturtest/ABSCHLUSSBERICHT.md)** · 146 bestätigte Eingaben, [Originale und Replaygrenzen](openrouter-20261216-ui-naturtest/README.md), [Testabdeckung](openrouter-20261216-ui-naturtest/TESTABDECKUNG.md). Keine neue Sollreferenz.
+
+**User34 · persönliche Spielprobe .298.** [GPT-Review](user-20261216-071037-298/REVIEW.md) · [Quellenmanifest](user-20261216-071037-298/MANIFEST.md).
+
 **User33 · persönliche Spielprobe von Bühne II .290 bis M82.** [Originalquellen](user-20261215-024428-290/MANIFEST.md) · [GPT-Befunde](user-20261215-024428-290/REVIEW.md) · [Gegenprüfung](user-20261215-024428-290/CODEX_GEGENREVIEW.md) · [Folgeexperiment III](../recherche/AVERETH_UI_EXPERIMENT_III/README.md)
 
 **User32 · persönliche Spielprobe der ersten Bühne .290, Zwischenstand M68.** [GPT-Review 01](user-20261214-180151-290/REVIEW.md) · [GPT-Review 02](user-20261214-180151-290/snapshot_02/REVIEW.md) · [Originalabgleich und Gegenprobe](user-20261214-180151-290/CODEX_GEGENREVIEW.md) · [Runde II](../recherche/AVERETH_UI_EXPERIMENT_II/README.md)

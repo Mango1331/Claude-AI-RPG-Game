@@ -1,0 +1,1566 @@
+{
+  "limit_usd": 5,
+  "dispatch_limit_usd": 4.95,
+  "reserve_usd": 0.2,
+  "open": null,
+  "route": "wafer/us",
+  "model": "z-ai/glm-5.3-flash",
+  "reasoning": "low",
+  "fallback": false,
+  "paid_player_calls": 0,
+  "physical": {
+    "calls": 255,
+    "usd": 0.157650488,
+    "input": 3362304,
+    "output": 97953,
+    "cache": 1589632,
+    "reasoning": 34398,
+    "ms": {
+      "n": 255,
+      "sum": 1481663,
+      "median": 4134,
+      "p95": 16883,
+      "max": 50578
+    },
+    "context": {
+      "n": 255,
+      "sum": 3362304,
+      "median": 13094,
+      "p95": 15769,
+      "max": 16370
+    }
+  },
+  "roles": {
+    "extract": {
+      "calls": 106,
+      "usd": 0.061404598,
+      "input": 1292271,
+      "output": 43400,
+      "cache": 856384,
+      "reasoning": 22943,
+      "ms": {
+        "n": 106,
+        "sum": 522686,
+        "median": 3471.0,
+        "p95": 11302,
+        "max": 46984
+      },
+      "context": {
+        "n": 106,
+        "sum": 1292271,
+        "median": 12258.5,
+        "p95": 13250,
+        "max": 13736
+      }
+    },
+    "forge": {
+      "calls": 1,
+      "usd": 2.4752e-05,
+      "input": 344,
+      "output": 56,
+      "cache": 0,
+      "reasoning": 12,
+      "ms": {
+        "n": 1,
+        "sum": 506,
+        "median": 506,
+        "p95": 506,
+        "max": 506
+      },
+      "context": {
+        "n": 1,
+        "sum": 344,
+        "median": 344,
+        "p95": 344,
+        "max": 344
+      }
+    },
+    "narrator": {
+      "calls": 106,
+      "usd": 0.069363686,
+      "input": 1439995,
+      "output": 50177,
+      "cache": 348672,
+      "reasoning": 8824,
+      "ms": {
+        "n": 106,
+        "sum": 812239,
+        "median": 4918.5,
+        "p95": 23132,
+        "max": 50578
+      },
+      "context": {
+        "n": 106,
+        "sum": 1439995,
+        "median": 13563.0,
+        "p95": 15054,
+        "max": 15946
+      }
+    },
+    "party_decision": {
+      "calls": 1,
+      "usd": 1.8222e-05,
+      "input": 263,
+      "output": 39,
+      "cache": 0,
+      "reasoning": 3,
+      "ms": {
+        "n": 1,
+        "sum": 1640,
+        "median": 1640,
+        "p95": 1640,
+        "max": 1640
+      },
+      "context": {
+        "n": 1,
+        "sum": 263,
+        "median": 263,
+        "p95": 263,
+        "max": 263
+      }
+    },
+    "plan": {
+      "calls": 41,
+      "usd": 0.02683923,
+      "input": 629431,
+      "output": 4281,
+      "cache": 384576,
+      "reasoning": 2616,
+      "ms": {
+        "n": 41,
+        "sum": 144592,
+        "median": 1699,
+        "p95": 16803,
+        "max": 28099
+      },
+      "context": {
+        "n": 41,
+        "sum": 629431,
+        "median": 15494,
+        "p95": 16193,
+        "max": 16370
+      }
+    }
+  },
+  "campaigns": {
+    "ivo": {
+      "uuid": "c033f0c6-fd6f-42e9-9f31-d1cd50d5d4e8",
+      "complete": true,
+      "decisions": 370,
+      "inputs": 116,
+      "text": 33,
+      "physical": {
+        "calls": 209,
+        "usd": 0.130976538,
+        "input": 2784337,
+        "output": 83286,
+        "cache": 1290240,
+        "reasoning": 30072,
+        "ms": {
+          "n": 209,
+          "sum": 1163372,
+          "median": 3891,
+          "p95": 13706,
+          "max": 50578
+        },
+        "context": {
+          "n": 209,
+          "sum": 2784337,
+          "median": 13239,
+          "p95": 15808,
+          "max": 16370
+        }
+      },
+      "roles": {
+        "extract": {
+          "calls": 87,
+          "usd": 0.05131062,
+          "input": 1072878,
+          "output": 37654,
+          "cache": 678592,
+          "reasoning": 20267,
+          "ms": {
+            "n": 87,
+            "sum": 454482,
+            "median": 3509,
+            "p95": 11423,
+            "max": 46984
+          },
+          "context": {
+            "n": 87,
+            "sum": 1072878,
+            "median": 12290,
+            "p95": 13341,
+            "max": 13736
+          }
+        },
+        "forge": {
+          "calls": 1,
+          "usd": 2.4752e-05,
+          "input": 344,
+          "output": 56,
+          "cache": 0,
+          "reasoning": 12,
+          "ms": {
+            "n": 1,
+            "sum": 506,
+            "median": 506,
+            "p95": 506,
+            "max": 506
+          },
+          "context": {
+            "n": 1,
+            "sum": 344,
+            "median": 344,
+            "p95": 344,
+            "max": 344
+          }
+        },
+        "narrator": {
+          "calls": 87,
+          "usd": 0.057811834,
+          "input": 1199797,
+          "output": 42079,
+          "cache": 322176,
+          "reasoning": 7653,
+          "ms": {
+            "n": 87,
+            "sum": 625934,
+            "median": 4671,
+            "p95": 22261,
+            "max": 50578
+          },
+          "context": {
+            "n": 87,
+            "sum": 1199797,
+            "median": 13807,
+            "p95": 15078,
+            "max": 15946
+          }
+        },
+        "party_decision": {
+          "calls": 1,
+          "usd": 1.8222e-05,
+          "input": 263,
+          "output": 39,
+          "cache": 0,
+          "reasoning": 3,
+          "ms": {
+            "n": 1,
+            "sum": 1640,
+            "median": 1640,
+            "p95": 1640,
+            "max": 1640
+          },
+          "context": {
+            "n": 1,
+            "sum": 263,
+            "median": 263,
+            "p95": 263,
+            "max": 263
+          }
+        },
+        "plan": {
+          "calls": 33,
+          "usd": 0.02181111,
+          "input": 511055,
+          "output": 3458,
+          "cache": 289472,
+          "reasoning": 2137,
+          "ms": {
+            "n": 33,
+            "sum": 80810,
+            "median": 1440,
+            "p95": 3819,
+            "max": 22429
+          },
+          "context": {
+            "n": 33,
+            "sum": 511055,
+            "median": 15528,
+            "p95": 16252,
+            "max": 16370
+          }
+        }
+      },
+      "elapsed_ms": 6331070,
+      "operator_ms": 1331399,
+      "local_input_ms": {
+        "n": 27,
+        "sum": 332667,
+        "median": 10546,
+        "p95": 25526,
+        "max": 25723
+      },
+      "model_input_ms": {
+        "n": 89,
+        "sum": 2913887,
+        "median": 29900,
+        "p95": 63842,
+        "max": 86912
+      },
+      "blocks": [
+        {
+          "first": 1,
+          "last": 20,
+          "roles": {
+            "extract": {
+              "calls": 13,
+              "usd": 0.007099772,
+              "input": 150682,
+              "output": 4801,
+              "cache": 112256,
+              "reasoning": 2255,
+              "ms": {
+                "n": 13,
+                "sum": 122768,
+                "median": 4803,
+                "p95": 46984,
+                "max": 46984
+              },
+              "context": {
+                "n": 13,
+                "sum": 150682,
+                "median": 11506,
+                "p95": 12591,
+                "max": 12591
+              }
+            },
+            "narrator": {
+              "calls": 13,
+              "usd": 0.00790633,
+              "input": 165397,
+              "output": 5459,
+              "cache": 44800,
+              "reasoning": 964,
+              "ms": {
+                "n": 13,
+                "sum": 120300,
+                "median": 4930,
+                "p95": 50387,
+                "max": 50387
+              },
+              "context": {
+                "n": 13,
+                "sum": 165397,
+                "median": 12591,
+                "p95": 13941,
+                "max": 13941
+              }
+            },
+            "plan": {
+              "calls": 5,
+              "usd": 0.00311147,
+              "input": 74015,
+              "output": 301,
+              "cache": 52544,
+              "reasoning": 169,
+              "ms": {
+                "n": 5,
+                "sum": 8915,
+                "median": 1228,
+                "p95": 3713,
+                "max": 3713
+              },
+              "context": {
+                "n": 5,
+                "sum": 74015,
+                "median": 14580,
+                "p95": 15416,
+                "max": 15416
+              }
+            }
+          },
+          "wait_ms": {
+            "n": 20,
+            "sum": 371095,
+            "median": 13231.0,
+            "p95": 56464,
+            "max": 63842
+          },
+          "navigation_ms": {
+            "n": 48,
+            "sum": 131058,
+            "median": 2280.5,
+            "p95": 4193,
+            "max": 6546
+          },
+          "runner_remainder_ms": {
+            "n": 20,
+            "sum": 119112,
+            "median": 5257.5,
+            "p95": 10193,
+            "max": 11384
+          }
+        },
+        {
+          "first": 21,
+          "last": 40,
+          "roles": {
+            "extract": {
+              "calls": 16,
+              "usd": 0.008536734,
+              "input": 191167,
+              "output": 3415,
+              "cache": 120640,
+              "reasoning": 2066,
+              "ms": {
+                "n": 16,
+                "sum": 49723,
+                "median": 2618.5,
+                "p95": 6979,
+                "max": 6979
+              },
+              "context": {
+                "n": 16,
+                "sum": 191167,
+                "median": 11901.0,
+                "p95": 12921,
+                "max": 12921
+              }
+            },
+            "forge": {
+              "calls": 1,
+              "usd": 2.4752e-05,
+              "input": 344,
+              "output": 56,
+              "cache": 0,
+              "reasoning": 12,
+              "ms": {
+                "n": 1,
+                "sum": 506,
+                "median": 506,
+                "p95": 506,
+                "max": 506
+              },
+              "context": {
+                "n": 1,
+                "sum": 344,
+                "median": 344,
+                "p95": 344,
+                "max": 344
+              }
+            },
+            "narrator": {
+              "calls": 16,
+              "usd": 0.01016191,
+              "input": 213535,
+              "output": 6892,
+              "cache": 74688,
+              "reasoning": 1073,
+              "ms": {
+                "n": 16,
+                "sum": 125476,
+                "median": 4695.5,
+                "p95": 50578,
+                "max": 50578
+              },
+              "context": {
+                "n": 16,
+                "sum": 213535,
+                "median": 13263.5,
+                "p95": 14469,
+                "max": 14469
+              }
+            },
+            "plan": {
+              "calls": 4,
+              "usd": 0.00254806,
+              "input": 59774,
+              "output": 418,
+              "cache": 39360,
+              "reasoning": 189,
+              "ms": {
+                "n": 4,
+                "sum": 6349,
+                "median": 1569.5,
+                "p95": 2648,
+                "max": 2648
+              },
+              "context": {
+                "n": 4,
+                "sum": 59774,
+                "median": 14933.5,
+                "p95": 15107,
+                "max": 15107
+              }
+            }
+          },
+          "wait_ms": {
+            "n": 20,
+            "sum": 387022,
+            "median": 17866.0,
+            "p95": 24723,
+            "max": 64817
+          },
+          "navigation_ms": {
+            "n": 49,
+            "sum": 218702,
+            "median": 4405,
+            "p95": 5433,
+            "max": 6838
+          },
+          "runner_remainder_ms": {
+            "n": 20,
+            "sum": 204968,
+            "median": 10608.0,
+            "p95": 13142,
+            "max": 14091
+          }
+        },
+        {
+          "first": 41,
+          "last": 60,
+          "roles": {
+            "extract": {
+              "calls": 16,
+              "usd": 0.009308064,
+              "input": 195072,
+              "output": 6868,
+              "cache": 148672,
+              "reasoning": 4089,
+              "ms": {
+                "n": 16,
+                "sum": 54038,
+                "median": 3514.5,
+                "p95": 5597,
+                "max": 5597
+              },
+              "context": {
+                "n": 16,
+                "sum": 195072,
+                "median": 12135.0,
+                "p95": 13051,
+                "max": 13051
+              }
+            },
+            "narrator": {
+              "calls": 16,
+              "usd": 0.010565392,
+              "input": 219312,
+              "output": 7682,
+              "cache": 59200,
+              "reasoning": 1635,
+              "ms": {
+                "n": 16,
+                "sum": 63342,
+                "median": 3655.0,
+                "p95": 6703,
+                "max": 6703
+              },
+              "context": {
+                "n": 16,
+                "sum": 219312,
+                "median": 13686.5,
+                "p95": 14540,
+                "max": 14540
+              }
+            },
+            "plan": {
+              "calls": 5,
+              "usd": 0.00324643,
+              "input": 77119,
+              "output": 383,
+              "cache": 63040,
+              "reasoning": 197,
+              "ms": {
+                "n": 5,
+                "sum": 25752,
+                "median": 857,
+                "p95": 22429,
+                "max": 22429
+              },
+              "context": {
+                "n": 5,
+                "sum": 77119,
+                "median": 15514,
+                "p95": 15528,
+                "max": 15528
+              }
+            }
+          },
+          "wait_ms": {
+            "n": 20,
+            "sum": 427616,
+            "median": 22865.5,
+            "p95": 26143,
+            "max": 46427
+          },
+          "navigation_ms": {
+            "n": 46,
+            "sum": 262962,
+            "median": 5550.5,
+            "p95": 7043,
+            "max": 7742
+          },
+          "runner_remainder_ms": {
+            "n": 20,
+            "sum": 284484,
+            "median": 14931.0,
+            "p95": 19040,
+            "max": 20050
+          }
+        },
+        {
+          "first": 61,
+          "last": 80,
+          "roles": {
+            "extract": {
+              "calls": 17,
+              "usd": 0.010152748,
+              "input": 214470,
+              "output": 7098,
+              "cache": 161024,
+              "reasoning": 3981,
+              "ms": {
+                "n": 17,
+                "sum": 53368,
+                "median": 2381,
+                "p95": 6775,
+                "max": 6775
+              },
+              "context": {
+                "n": 17,
+                "sum": 214470,
+                "median": 12569,
+                "p95": 13387,
+                "max": 13387
+              }
+            },
+            "narrator": {
+              "calls": 17,
+              "usd": 0.011297738,
+              "input": 235525,
+              "output": 8265,
+              "cache": 115072,
+              "reasoning": 1662,
+              "ms": {
+                "n": 17,
+                "sum": 80016,
+                "median": 4149,
+                "p95": 11340,
+                "max": 11340
+              },
+              "context": {
+                "n": 17,
+                "sum": 235525,
+                "median": 13739,
+                "p95": 15078,
+                "max": 15078
+              }
+            },
+            "party_decision": {
+              "calls": 1,
+              "usd": 1.8222e-05,
+              "input": 263,
+              "output": 39,
+              "cache": 0,
+              "reasoning": 3,
+              "ms": {
+                "n": 1,
+                "sum": 1640,
+                "median": 1640,
+                "p95": 1640,
+                "max": 1640
+              },
+              "context": {
+                "n": 1,
+                "sum": 263,
+                "median": 263,
+                "p95": 263,
+                "max": 263
+              }
+            },
+            "plan": {
+              "calls": 5,
+              "usd": 0.003405264,
+              "input": 79100,
+              "output": 737,
+              "cache": 52544,
+              "reasoning": 588,
+              "ms": {
+                "n": 5,
+                "sum": 13499,
+                "median": 3058,
+                "p95": 3819,
+                "max": 3819
+              },
+              "context": {
+                "n": 5,
+                "sum": 79100,
+                "median": 15808,
+                "p95": 15975,
+                "max": 15975
+              }
+            }
+          },
+          "wait_ms": {
+            "n": 20,
+            "sum": 574979,
+            "median": 31346.5,
+            "p95": 34655,
+            "max": 35636
+          },
+          "navigation_ms": {
+            "n": 41,
+            "sum": 333892,
+            "median": 8002,
+            "p95": 10023,
+            "max": 11308
+          },
+          "runner_remainder_ms": {
+            "n": 20,
+            "sum": 426456,
+            "median": 22498.5,
+            "p95": 25955,
+            "max": 26782
+          }
+        },
+        {
+          "first": 81,
+          "last": 100,
+          "roles": {
+            "extract": {
+              "calls": 15,
+              "usd": 0.009979864,
+              "input": 192136,
+              "output": 10823,
+              "cache": 81280,
+              "reasoning": 6031,
+              "ms": {
+                "n": 15,
+                "sum": 124898,
+                "median": 5337,
+                "p95": 43888,
+                "max": 43888
+              },
+              "context": {
+                "n": 15,
+                "sum": 192136,
+                "median": 12793,
+                "p95": 13736,
+                "max": 13736
+              }
+            },
+            "narrator": {
+              "calls": 15,
+              "usd": 0.010745298,
+              "input": 218361,
+              "output": 8665,
+              "cache": 20224,
+              "reasoning": 1248,
+              "ms": {
+                "n": 15,
+                "sum": 152630,
+                "median": 6609,
+                "p95": 29142,
+                "max": 29142
+              },
+              "context": {
+                "n": 15,
+                "sum": 218361,
+                "median": 14439,
+                "p95": 15946,
+                "max": 15946
+              }
+            },
+            "plan": {
+              "calls": 9,
+              "usd": 0.006020666,
+              "input": 141045,
+              "output": 927,
+              "cache": 73792,
+              "reasoning": 543,
+              "ms": {
+                "n": 9,
+                "sum": 16914,
+                "median": 1346,
+                "p95": 3613,
+                "max": 3613
+              },
+              "context": {
+                "n": 9,
+                "sum": 141045,
+                "median": 15660,
+                "p95": 16252,
+                "max": 16252
+              }
+            }
+          },
+          "wait_ms": {
+            "n": 20,
+            "sum": 830965,
+            "median": 40258.0,
+            "p95": 61255,
+            "max": 86912
+          },
+          "navigation_ms": {
+            "n": 27,
+            "sum": 282907,
+            "median": 10241,
+            "p95": 13218,
+            "max": 13278
+          },
+          "runner_remainder_ms": {
+            "n": 20,
+            "sum": 536523,
+            "median": 27317.0,
+            "p95": 39702,
+            "max": 42522
+          }
+        },
+        {
+          "first": 101,
+          "last": 116,
+          "roles": {
+            "extract": {
+              "calls": 10,
+              "usd": 0.006233438,
+              "input": 129351,
+              "output": 4649,
+              "cache": 54720,
+              "reasoning": 1845,
+              "ms": {
+                "n": 10,
+                "sum": 49687,
+                "median": 3482.5,
+                "p95": 13273,
+                "max": 13273
+              },
+              "context": {
+                "n": 10,
+                "sum": 129351,
+                "median": 12969.5,
+                "p95": 13579,
+                "max": 13579
+              }
+            },
+            "narrator": {
+              "calls": 10,
+              "usd": 0.007135166,
+              "input": 147667,
+              "output": 5116,
+              "cache": 8192,
+              "reasoning": 1071,
+              "ms": {
+                "n": 10,
+                "sum": 84170,
+                "median": 6521.5,
+                "p95": 22261,
+                "max": 22261
+              },
+              "context": {
+                "n": 10,
+                "sum": 147667,
+                "median": 14916.0,
+                "p95": 15212,
+                "max": 15212
+              }
+            },
+            "plan": {
+              "calls": 5,
+              "usd": 0.00347922,
+              "input": 80002,
+              "output": 692,
+              "cache": 8192,
+              "reasoning": 451,
+              "ms": {
+                "n": 5,
+                "sum": 9381,
+                "median": 1827,
+                "p95": 3568,
+                "max": 3568
+              },
+              "context": {
+                "n": 5,
+                "sum": 80002,
+                "median": 16036,
+                "p95": 16370,
+                "max": 16370
+              }
+            }
+          },
+          "wait_ms": {
+            "n": 16,
+            "sum": 654877,
+            "median": 45445.5,
+            "p95": 71385,
+            "max": 71385
+          },
+          "navigation_ms": {
+            "n": 42,
+            "sum": 512327,
+            "median": 12064.0,
+            "p95": 14503,
+            "max": 14714
+          },
+          "runner_remainder_ms": {
+            "n": 16,
+            "sum": 511639,
+            "median": 33426.0,
+            "p95": 44788,
+            "max": 44788
+          }
+        }
+      ],
+      "confirmed_trace": {
+        "calls": 209,
+        "usd": 0.130976538,
+        "input": 2784337,
+        "output": 83286,
+        "cache": 1290240,
+        "reasoning": 30072,
+        "ms": {
+          "n": 209,
+          "sum": 1163372,
+          "median": 3891,
+          "p95": 13706,
+          "max": 50578
+        },
+        "context": {
+          "n": 209,
+          "sum": 2784337,
+          "median": 13239,
+          "p95": 15808,
+          "max": 16370
+        }
+      },
+      "outside_trace": {
+        "calls": 0,
+        "usd": 0,
+        "input": 0,
+        "output": 0,
+        "cache": 0,
+        "reasoning": 0,
+        "ms": null,
+        "context": null
+      },
+      "sends": 209,
+      "steps_without_operator_ms": {
+        "n": 370,
+        "sum": 4999671,
+        "median": 8323.5,
+        "p95": 46225,
+        "max": 86912
+      },
+      "navigation_ms": {
+        "n": 254,
+        "sum": 1753117,
+        "median": 6256.5,
+        "p95": 13093,
+        "max": 14714
+      },
+      "input_with_setup_ms": {
+        "n": 116,
+        "sum": 4988402,
+        "median": 36969.0,
+        "p95": 92582,
+        "max": 160195
+      },
+      "runner_remainder_ms": {
+        "n": 116,
+        "sum": 2083182,
+        "median": 16114.0,
+        "p95": 36473,
+        "max": 44788
+      }
+    },
+    "mara": {
+      "uuid": "bc84d0c5-0ef8-4719-8a69-1c866dcedddc",
+      "complete": true,
+      "decisions": 31,
+      "inputs": 10,
+      "text": 1,
+      "physical": {
+        "calls": 13,
+        "usd": 0.00722946,
+        "input": 157234,
+        "output": 3892,
+        "cache": 90496,
+        "reasoning": 1057,
+        "ms": {
+          "n": 13,
+          "sum": 104982,
+          "median": 4260,
+          "p95": 27631,
+          "max": 27631
+        },
+        "context": {
+          "n": 13,
+          "sum": 157234,
+          "median": 11959,
+          "p95": 14406,
+          "max": 14406
+        }
+      },
+      "roles": {
+        "extract": {
+          "calls": 6,
+          "usd": 0.003047816,
+          "input": 67832,
+          "output": 1389,
+          "cache": 56704,
+          "reasoning": 707,
+          "ms": {
+            "n": 6,
+            "sum": 18265,
+            "median": 3277.0,
+            "p95": 4501,
+            "max": 4501
+          },
+          "context": {
+            "n": 6,
+            "sum": 67832,
+            "median": 11268.5,
+            "p95": 12267,
+            "max": 12267
+          }
+        },
+        "narrator": {
+          "calls": 6,
+          "usd": 0.00356804,
+          "input": 74996,
+          "output": 2412,
+          "cache": 25600,
+          "reasoning": 335,
+          "ms": {
+            "n": 6,
+            "sum": 85684,
+            "median": 12617.5,
+            "p95": 27631,
+            "max": 27631
+          },
+          "context": {
+            "n": 6,
+            "sum": 74996,
+            "median": 12649.0,
+            "p95": 13110,
+            "max": 13110
+          }
+        },
+        "plan": {
+          "calls": 1,
+          "usd": 0.000613604,
+          "input": 14406,
+          "output": 91,
+          "cache": 8192,
+          "reasoning": 15,
+          "ms": {
+            "n": 1,
+            "sum": 1033,
+            "median": 1033,
+            "p95": 1033,
+            "max": 1033
+          },
+          "context": {
+            "n": 1,
+            "sum": 14406,
+            "median": 14406,
+            "p95": 14406,
+            "max": 14406
+          }
+        }
+      },
+      "elapsed_ms": 346968,
+      "operator_ms": 124722,
+      "local_input_ms": {
+        "n": 4,
+        "sum": 12706,
+        "median": 3218.0,
+        "p95": 3863,
+        "max": 3863
+      },
+      "model_input_ms": {
+        "n": 6,
+        "sum": 152397,
+        "median": 25720.5,
+        "p95": 36641,
+        "max": 36641
+      },
+      "blocks": [
+        {
+          "first": 1,
+          "last": 10,
+          "roles": {
+            "extract": {
+              "calls": 6,
+              "usd": 0.003047816,
+              "input": 67832,
+              "output": 1389,
+              "cache": 56704,
+              "reasoning": 707,
+              "ms": {
+                "n": 6,
+                "sum": 18265,
+                "median": 3277.0,
+                "p95": 4501,
+                "max": 4501
+              },
+              "context": {
+                "n": 6,
+                "sum": 67832,
+                "median": 11268.5,
+                "p95": 12267,
+                "max": 12267
+              }
+            },
+            "narrator": {
+              "calls": 6,
+              "usd": 0.00356804,
+              "input": 74996,
+              "output": 2412,
+              "cache": 25600,
+              "reasoning": 335,
+              "ms": {
+                "n": 6,
+                "sum": 85684,
+                "median": 12617.5,
+                "p95": 27631,
+                "max": 27631
+              },
+              "context": {
+                "n": 6,
+                "sum": 74996,
+                "median": 12649.0,
+                "p95": 13110,
+                "max": 13110
+              }
+            },
+            "plan": {
+              "calls": 1,
+              "usd": 0.000613604,
+              "input": 14406,
+              "output": 91,
+              "cache": 8192,
+              "reasoning": 15,
+              "ms": {
+                "n": 1,
+                "sum": 1033,
+                "median": 1033,
+                "p95": 1033,
+                "max": 1033
+              },
+              "context": {
+                "n": 1,
+                "sum": 14406,
+                "median": 14406,
+                "p95": 14406,
+                "max": 14406
+              }
+            }
+          },
+          "wait_ms": {
+            "n": 10,
+            "sum": 165103,
+            "median": 13851.5,
+            "p95": 36641,
+            "max": 36641
+          },
+          "navigation_ms": {
+            "n": 20,
+            "sum": 54503,
+            "median": 2698.0,
+            "p95": 3561,
+            "max": 3636
+          },
+          "runner_remainder_ms": {
+            "n": 10,
+            "sum": 60121,
+            "median": 5493.5,
+            "p95": 14007,
+            "max": 14007
+          }
+        }
+      ],
+      "confirmed_trace": {
+        "calls": 13,
+        "usd": 0.00722946,
+        "input": 157234,
+        "output": 3892,
+        "cache": 90496,
+        "reasoning": 1057,
+        "ms": {
+          "n": 13,
+          "sum": 104982,
+          "median": 4260,
+          "p95": 27631,
+          "max": 27631
+        },
+        "context": {
+          "n": 13,
+          "sum": 157234,
+          "median": 11959,
+          "p95": 14406,
+          "max": 14406
+        }
+      },
+      "outside_trace": {
+        "calls": 0,
+        "usd": 0,
+        "input": 0,
+        "output": 0,
+        "cache": 0,
+        "reasoning": 0,
+        "ms": null,
+        "context": null
+      },
+      "sends": 13,
+      "steps_without_operator_ms": {
+        "n": 31,
+        "sum": 222246,
+        "median": 2812,
+        "p95": 36612,
+        "max": 36641
+      },
+      "navigation_ms": {
+        "n": 21,
+        "sum": 57143,
+        "median": 2660,
+        "p95": 3561,
+        "max": 3636
+      },
+      "input_with_setup_ms": {
+        "n": 10,
+        "sum": 219606,
+        "median": 19812.0,
+        "p95": 44713,
+        "max": 44713
+      },
+      "runner_remainder_ms": {
+        "n": 10,
+        "sum": 60121,
+        "median": 5493.5,
+        "p95": 14007,
+        "max": 14007
+      }
+    },
+    "linn": {
+      "uuid": "13b41ee7-aae7-48c4-b4e5-b574ad445d69",
+      "complete": false,
+      "decisions": 77,
+      "inputs": 20,
+      "text": 6,
+      "physical": {
+        "calls": 33,
+        "usd": 0.01944449,
+        "input": 420733,
+        "output": 10775,
+        "cache": 208896,
+        "reasoning": 3269,
+        "ms": {
+          "n": 33,
+          "sum": 213309,
+          "median": 5351,
+          "p95": 16803,
+          "max": 28099
+        },
+        "context": {
+          "n": 33,
+          "sum": 420733,
+          "median": 12508,
+          "p95": 15494,
+          "max": 15544
+        }
+      },
+      "roles": {
+        "extract": {
+          "calls": 13,
+          "usd": 0.007046162,
+          "input": 151561,
+          "output": 4357,
+          "cache": 121088,
+          "reasoning": 1969,
+          "ms": {
+            "n": 13,
+            "sum": 49939,
+            "median": 3148,
+            "p95": 9471,
+            "max": 9471
+          },
+          "context": {
+            "n": 13,
+            "sum": 151561,
+            "median": 11781,
+            "p95": 12508,
+            "max": 12508
+          }
+        },
+        "narrator": {
+          "calls": 13,
+          "usd": 0.007983812,
+          "input": 165202,
+          "output": 5686,
+          "cache": 896,
+          "reasoning": 836,
+          "ms": {
+            "n": 13,
+            "sum": 100621,
+            "median": 6146,
+            "p95": 14764,
+            "max": 14764
+          },
+          "context": {
+            "n": 13,
+            "sum": 165202,
+            "median": 12841,
+            "p95": 13646,
+            "max": 13646
+          }
+        },
+        "plan": {
+          "calls": 7,
+          "usd": 0.004414516,
+          "input": 103970,
+          "output": 732,
+          "cache": 86912,
+          "reasoning": 464,
+          "ms": {
+            "n": 7,
+            "sum": 62749,
+            "median": 3216,
+            "p95": 28099,
+            "max": 28099
+          },
+          "context": {
+            "n": 7,
+            "sum": 103970,
+            "median": 14619,
+            "p95": 15544,
+            "max": 15544
+          }
+        }
+      },
+      "elapsed_ms": 927117,
+      "operator_ms": 445361,
+      "local_input_ms": {
+        "n": 7,
+        "sum": 28511,
+        "median": 4472,
+        "p95": 4971,
+        "max": 4971
+      },
+      "model_input_ms": {
+        "n": 13,
+        "sum": 276852,
+        "median": 19610,
+        "p95": 39009,
+        "max": 39009
+      },
+      "blocks": [
+        {
+          "first": 1,
+          "last": 20,
+          "roles": {
+            "extract": {
+              "calls": 13,
+              "usd": 0.007046162,
+              "input": 151561,
+              "output": 4357,
+              "cache": 121088,
+              "reasoning": 1969,
+              "ms": {
+                "n": 13,
+                "sum": 49939,
+                "median": 3148,
+                "p95": 9471,
+                "max": 9471
+              },
+              "context": {
+                "n": 13,
+                "sum": 151561,
+                "median": 11781,
+                "p95": 12508,
+                "max": 12508
+              }
+            },
+            "narrator": {
+              "calls": 13,
+              "usd": 0.007983812,
+              "input": 165202,
+              "output": 5686,
+              "cache": 896,
+              "reasoning": 836,
+              "ms": {
+                "n": 13,
+                "sum": 100621,
+                "median": 6146,
+                "p95": 14764,
+                "max": 14764
+              },
+              "context": {
+                "n": 13,
+                "sum": 165202,
+                "median": 12841,
+                "p95": 13646,
+                "max": 13646
+              }
+            },
+            "plan": {
+              "calls": 6,
+              "usd": 0.003813252,
+              "input": 89390,
+              "output": 721,
+              "cache": 73792,
+              "reasoning": 458,
+              "ms": {
+                "n": 6,
+                "sum": 34650,
+                "median": 2642.5,
+                "p95": 16803,
+                "max": 16803
+              },
+              "context": {
+                "n": 6,
+                "sum": 89390,
+                "median": 15048.0,
+                "p95": 15544,
+                "max": 15544
+              }
+            }
+          },
+          "wait_ms": {
+            "n": 20,
+            "sum": 305363,
+            "median": 15794.0,
+            "p95": 30290,
+            "max": 39009
+          },
+          "navigation_ms": {
+            "n": 57,
+            "sum": 176393,
+            "median": 3057,
+            "p95": 4567,
+            "max": 5031
+          },
+          "runner_remainder_ms": {
+            "n": 20,
+            "sum": 120153,
+            "median": 6154.5,
+            "p95": 8089,
+            "max": 8737
+          }
+        }
+      ],
+      "confirmed_trace": {
+        "calls": 32,
+        "usd": 0.018843226,
+        "input": 406153,
+        "output": 10764,
+        "cache": 195776,
+        "reasoning": 3263,
+        "ms": {
+          "n": 32,
+          "sum": 185210,
+          "median": 5217.5,
+          "p95": 14764,
+          "max": 16803
+        },
+        "context": {
+          "n": 32,
+          "sum": 406153,
+          "median": 12505.5,
+          "p95": 15494,
+          "max": 15544
+        }
+      },
+      "outside_trace": {
+        "calls": 1,
+        "usd": 0.000601264,
+        "input": 14580,
+        "output": 11,
+        "cache": 13120,
+        "reasoning": 6,
+        "ms": {
+          "n": 1,
+          "sum": 28099,
+          "median": 28099,
+          "p95": 28099,
+          "max": 28099
+        },
+        "context": {
+          "n": 1,
+          "sum": 14580,
+          "median": 14580,
+          "p95": 14580,
+          "max": 14580
+        }
+      },
+      "sends": 34,
+      "steps_without_operator_ms": {
+        "n": 77,
+        "sum": 481756,
+        "median": 3268,
+        "p95": 25327,
+        "max": 39009
+      },
+      "navigation_ms": {
+        "n": 57,
+        "sum": 176393,
+        "median": 3057,
+        "p95": 4567,
+        "max": 5031
+      },
+      "input_with_setup_ms": {
+        "n": 20,
+        "sum": 481756,
+        "median": 27179.0,
+        "p95": 44056,
+        "max": 44980
+      },
+      "runner_remainder_ms": {
+        "n": 20,
+        "sum": 120153,
+        "median": 6154.5,
+        "p95": 8089,
+        "max": 8737
+      }
+    }
+  },
+  "sends": 256,
+  "key_observed": {
+    "time": "2026-12-16T08:01:41.079Z",
+    "delta": 0.1583425,
+    "confirmed": 0.157650488,
+    "unassigned": 0.000692012
+  },
+  "held": [
+    {
+      "id": "13b41ee7-aae7-48c4-b4e5-b574ad445d69/78/2",
+      "usd": 0.2,
+      "held": true,
+      "reason": "missing provider response, maximum permanently withheld",
+      "at": 1797399862963
+    }
+  ],
+  "rates_usd_million": {
+    "prompt": 0.042,
+    "cached": 0.041,
+    "output": 0.184
+  },
+  "upper_usd": 0.357650488,
+  "observed_usd": 0.1583425,
+  "unattributed_usd": 0.000692012,
+  "note": "Known token totals and provider timings exclude one unresolved narrator request at Linn 78. Its cost is only estimated by key delta. upper_usd includes the hold instead of the estimate. Setup includes preparation since last saved input. All ms from recording exclude subsequent offline replays.",
+  "pilot_included_in_ivo": {
+    "calls": 13,
+    "usd": 0.007430496,
+    "input": 158468,
+    "output": 4505,
+    "cache": 54080,
+    "reasoning": 1557,
+    "ms": {
+      "n": 13,
+      "sum": 111262,
+      "median": 3654,
+      "p95": 46984,
+      "max": 46984
+    },
+    "context": {
+      "n": 13,
+      "sum": 158468,
+      "median": 12050,
+      "p95": 15416,
+      "max": 15416
+    }
+  }
+}

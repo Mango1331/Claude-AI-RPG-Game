@@ -1,0 +1,132 @@
+[
+ {
+  "step": 11,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 5\nArchiv · 0\nBeutel · 50 Gold\nOHNE GILDENRANG · TAG 1\nRegistrieren – 20 Gold\nNamen an Clerk weitergeben und Gebühr zahlen.\nGildenbrett lesen\nA river slime in Alder Vale\nNovice · 30 Gold\nThe Gallery Warden\nNovice · 145 Gold\nA splitwater pike in Crownmeet\nNovice · 90 Gold\n2 grain imps in Crownmeet\nNovice · 45 Gold\nA bough spirit in Crownmeet\nNovice · 200 Gold\nAUSHANG · NOVICE · STUFE 1 · ADVENTURERS' GUILD HALL, ALDERWATCH\nA river slime in Alder Vale\n30 Gold\nXP bei Abrechnung\nreported near Bell Vale: floating foam against the flow\nDEFEAT 1 river slime (seen at Bell Vale) · counts: grown slime kind, level 1+, killed in his fights anywhere in Alderwatch countryside · reported individuals L1–3 · kills are a total contract goal, not encounter group size; groups may be dangerous\nAUFTRAGGEBER\nthe Guild desk\nVor der Annahme bei der Gilde registrieren.\nAnnehmen",
+  "choice": "Namen an Clerk weitergeben und Gebühr zahlen."
+ },
+ {
+  "step": 13,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 5\nArchiv · 0\nBeutel · 30 Gold\nRANG NOVICE · TAG 1\nGildenbrett lesen\nA river slime in Alder Vale\nNovice · 30 Gold\nThe Gallery Warden\nNovice · 145 Gold\nA splitwater pike in Crownmeet\nNovice · 90 Gold\n2 grain imps in Crownmeet\nNovice · 45 Gold\nA bough spirit in Crownmeet\nNovice · 200 Gold\nAUSHANG · NOVICE · STUFE 1 · ADVENTURERS' GUILD HALL, ALDERWATCH\nA river slime in Alder Vale\n30 Gold\nXP bei Abrechnung\nreported near Bell Vale: floating foam against the flow\nDEFEAT 1 river slime (seen at Bell Vale) · counts: grown slime kind, level 1+, killed in his fights anywhere in Alderwatch countryside · reported individuals L1–3 · kills are a total contract goal, not encounter group size; groups may be dangerous\nAUFTRAGGEBER\nthe Guild desk\nAnnehmen",
+  "choice": "The Gallery Warden\nNovice · 145 Gold"
+ },
+ {
+  "step": 14,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 5\nArchiv · 0\nBeutel · 30 Gold\nRANG NOVICE · TAG 1\nGildenbrett lesen\nA river slime in Alder Vale\nNovice · 30 Gold\nThe Gallery Warden\nNovice · 145 Gold\nA splitwater pike in Crownmeet\nNovice · 90 Gold\n2 grain imps in Crownmeet\nNovice · 45 Gold\nA bough spirit in Crownmeet\nNovice · 200 Gold\nAUSHANG · NOVICE · STUFE 4 · ADVENTURERS' GUILD HALL, ALDERWATCH\nThe Gallery Warden\n145 Gold\nXP bei Abrechnung\na bounty of the Guild on the Gallery Warden, who holds level 1 of Old Crown Catacombs\nTARGET the Gallery Warden (Old Crown Catacombs, level 1) — this one individual, its end in his fight\nAUFTRAGGEBER\nthe Guild desk\nAnnehmen",
+  "choice": "A river slime in Alder Vale\nNovice · 30 Gold"
+ },
+ {
+  "step": 15,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 5\nArchiv · 0\nBeutel · 30 Gold\nRANG NOVICE · TAG 1\nGildenbrett lesen\nA river slime in Alder Vale\nNovice · 30 Gold\nThe Gallery Warden\nNovice · 145 Gold\nA splitwater pike in Crownmeet\nNovice · 90 Gold\n2 grain imps in Crownmeet\nNovice · 45 Gold\nA bough spirit in Crownmeet\nNovice · 200 Gold\nAUSHANG · NOVICE · STUFE 1 · ADVENTURERS' GUILD HALL, ALDERWATCH\nA river slime in Alder Vale\n30 Gold\nXP bei Abrechnung\nreported near Bell Vale: floating foam against the flow\nDEFEAT 1 river slime (seen at Bell Vale) · counts: grown slime kind, level 1+, killed in his fights anywhere in Alderwatch countryside · reported individuals L1–3 · kills are a total contract goal, not encounter group size; groups may be dangerous\nAUFTRAGGEBER\nthe Guild desk\nAnnehmen",
+  "choice": "Annehmen",
+  "note": "Stufe 4 ist mir zu früh. Schleim am Wasser kenne ich von der Fähre."
+ },
+ {
+  "step": 61,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 4\nArchiv · 1\nBeutel · 60 Gold\nRANG NOVICE · TAG 1\nGildenbrett lesen\nThe Gallery Warden\nNovice · 145 Gold\nA splitwater pike in Crownmeet\nNovice · 90 Gold\n2 grain imps in Crownmeet\nNovice · 45 Gold\nA bough spirit in Crownmeet\nNovice · 200 Gold\nAUSHANG · NOVICE · STUFE 4 · ADVENTURERS' GUILD HALL, ALDERWATCH\nThe Gallery Warden\n145 Gold\nXP bei Abrechnung\na bounty of the Guild on the Gallery Warden, who holds level 1 of Old Crown Catacombs\nTARGET the Gallery Warden (Old Crown Catacombs, level 1) — this one individual, its end in his fight\nAUFTRAGGEBER\nthe Guild desk\nAnnehmen",
+  "choice": "2 grain imps in Crownmeet\nNovice · 45 Gold"
+ },
+ {
+  "step": 62,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 4\nArchiv · 1\nBeutel · 60 Gold\nRANG NOVICE · TAG 1\nGildenbrett lesen\nThe Gallery Warden\nNovice · 145 Gold\nA splitwater pike in Crownmeet\nNovice · 90 Gold\n2 grain imps in Crownmeet\nNovice · 45 Gold\nA bough spirit in Crownmeet\nNovice · 200 Gold\nAUSHANG · NOVICE · STUFE 1 · ADVENTURERS' GUILD HALL, ALDERWATCH\n2 grain imps in Crownmeet\n45 Gold\nXP bei Abrechnung\nreported near Three Banners: tiny ladders cut into stalks\nAUFTRAGGEBER\nthe Guild desk\nAnnehmen",
+  "choice": "A splitwater pike in Crownmeet\nNovice · 90 Gold"
+ },
+ {
+  "step": 63,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 4\nArchiv · 1\nBeutel · 60 Gold\nRANG NOVICE · TAG 1\nGildenbrett lesen\nThe Gallery Warden\nNovice · 145 Gold\nA splitwater pike in Crownmeet\nNovice · 90 Gold\n2 grain imps in Crownmeet\nNovice · 45 Gold\nA bough spirit in Crownmeet\nNovice · 200 Gold\nAUSHANG · NOVICE · STUFE 4 · ADVENTURERS' GUILD HALL, ALDERWATCH\nA splitwater pike in Crownmeet\n90 Gold\nXP bei Abrechnung\nreported near Petitioner’s Bank: ambushes birds on the silt line\nAUFTRAGGEBER\nthe Guild desk\nAnnehmen",
+  "choice": "2 grain imps in Crownmeet\nNovice · 45 Gold"
+ },
+ {
+  "step": 64,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 4\nArchiv · 1\nBeutel · 60 Gold\nRANG NOVICE · TAG 1\nGildenbrett lesen\nThe Gallery Warden\nNovice · 145 Gold\nA splitwater pike in Crownmeet\nNovice · 90 Gold\n2 grain imps in Crownmeet\nNovice · 45 Gold\nA bough spirit in Crownmeet\nNovice · 200 Gold\nAUSHANG · NOVICE · STUFE 1 · ADVENTURERS' GUILD HALL, ALDERWATCH\n2 grain imps in Crownmeet\n45 Gold\nXP bei Abrechnung\nreported near Three Banners: tiny ladders cut into stalks\nAUFTRAGGEBER\nthe Guild desk\nAnnehmen",
+  "choice": "Annehmen",
+  "note": "Beim Hecht fehlt mir noch eine Stufe. Die Kornleitern will ich selbst sehen."
+ },
+ {
+  "step": 125,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 3\nArchiv · 2\nBeutel · 30 Gold\nRANG NOVICE · TAG 2\nGildenbrett lesen\nThe Gallery Warden\nNovice · 145 Gold\nA splitwater pike in Crownmeet\nNovice · 90 Gold\nA bough spirit in Crownmeet\nNovice · 200 Gold\nAUSHANG · NOVICE · STUFE 4 · ADVENTURERS' GUILD HALL, ALDERWATCH\nThe Gallery Warden\n145 Gold\nXP bei Abrechnung\na bounty of the Guild on the Gallery Warden, who holds level 1 of Old Crown Catacombs\nTARGET the Gallery Warden (Old Crown Catacombs, level 1) — this one individual, its end in his fight\nAUFTRAGGEBER\nthe Guild desk\nAnnehmen",
+  "choice": "Gildenbrett lesen"
+ },
+ {
+  "step": 127,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 5\nArchiv · 2\nBeutel · 30 Gold\nRANG NOVICE · TAG 2\nGildenbrett lesen\nThe Gallery Warden\nNovice · 145 Gold\nA splitwater pike in Crownmeet\nNovice · 90 Gold\nA bough spirit in Crownmeet\nNovice · 200 Gold\n2 reed serpents in Reedmere\nNovice · 275 Gold\nA mud spirit in Reedmere\nNovice · 200 Gold\nAUSHANG · NOVICE · STUFE 4 · ADVENTURERS' GUILD HALL, ALDERWATCH\nThe Gallery Warden\n145 Gold\nXP bei Abrechnung\na bounty of the Guild on the Gallery Warden, who holds level 1 of Old Crown Catacombs\nTARGET the Gallery Warden (Old Crown Catacombs, level 1) — this one individual, its end in his fight\nAUFTRAGGEBER\nthe Guild desk\nAnnehmen",
+  "choice": "A splitwater pike in Crownmeet\nNovice · 90 Gold"
+ },
+ {
+  "step": 128,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 5\nArchiv · 2\nBeutel · 30 Gold\nRANG NOVICE · TAG 2\nGildenbrett lesen\nThe Gallery Warden\nNovice · 145 Gold\nA splitwater pike in Crownmeet\nNovice · 90 Gold\nA bough spirit in Crownmeet\nNovice · 200 Gold\n2 reed serpents in Reedmere\nNovice · 275 Gold\nA mud spirit in Reedmere\nNovice · 200 Gold\nAUSHANG · NOVICE · STUFE 4 · ADVENTURERS' GUILD HALL, ALDERWATCH\nA splitwater pike in Crownmeet\n90 Gold\nXP bei Abrechnung\nreported near Petitioner’s Bank: ambushes birds on the silt line\nDEFEAT 1 splitwater pike (seen at Petitioner’s Bank) · counts: grown pike kind, level 4+, killed in his fights anywhere in Crownmeet · reported individuals L4–7 · kills are a total contract goal, not encounter group size; groups may be dangerous\nAUFTRAGGEBER\nthe Guild desk\nAnnehmen",
+  "choice": "Annehmen",
+  "note": "Jetzt bin ich Stufe 4 und habe eine Barriere. Lieber zum Fluss als in die Katakomben."
+ },
+ {
+  "step": 155,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 4\nArchiv · 3\nBeutel · 120 Gold\nRANG NOVICE · TAG 2\nGildenbrett lesen\nThe Gallery Warden\nNovice · 145 Gold\nA bough spirit in Crownmeet\nNovice · 200 Gold\n2 reed serpents in Reedmere\nNovice · 275 Gold\nA mud spirit in Reedmere\nNovice · 200 Gold\nAUSHANG · NOVICE · STUFE 4 · ADVENTURERS' GUILD HALL, ALDERWATCH\nThe Gallery Warden\n145 Gold\nXP bei Abrechnung\na bounty of the Guild on the Gallery Warden, who holds level 1 of Old Crown Catacombs\nTARGET the Gallery Warden (Old Crown Catacombs, level 1) — this one individual, its end in his fight\nAUFTRAGGEBER\nthe Guild desk\nAnnehmen",
+  "choice": "Annehmen",
+  "note": "Nach drei Jagden lockt die Geschichte des Wächters. Ich bin jetzt zwei Stufen über der Empfehlung."
+ },
+ {
+  "step": 267,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 3\nArchiv · 4\nBeutel · 193 Gold\nRANG NOVICE · TAG 2\nGildenbrett lesen\nA bough spirit in Crownmeet\nNovice · 200 Gold\n2 reed serpents in Reedmere\nNovice · 275 Gold\nA mud spirit in Reedmere\nNovice · 200 Gold\nAUSHANG · NOVICE · STUFE 8 · ADVENTURERS' GUILD HALL, ALDERWATCH\nA bough spirit in Crownmeet\n200 Gold\nXP bei Abrechnung\nreported near Wax Shade: knocks follow every footfall\nDEFEAT 1 bough spirit (seen at Wax Shade) · counts: grown spirit kind, level 8+, killed in his fights anywhere in Crownmeet · reported individuals L8–11 · kills are a total contract goal, not encounter group size; groups may be dangerous\nAUFTRAGGEBER\nthe Guild desk\nAnnehmen",
+  "choice": "Buch schließen"
+ },
+ {
+  "step": 274,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 3\nArchiv · 4\nBeutel · 193 Gold\nRANG NOVICE · TAG 2\nA bough spirit in Crownmeet\nNovice · 200 Gold\n2 reed serpents in Reedmere\nNovice · 275 Gold\nA mud spirit in Reedmere\nNovice · 200 Gold\nAUSHANG · NOVICE · STUFE 8 · ADVENTURERS' GUILD HALL, ALDERWATCH\nA bough spirit in Crownmeet\n200 Gold\nXP bei Abrechnung\nreported near Wax Shade: knocks follow every footfall\nDEFEAT 1 bough spirit (seen at Wax Shade) · counts: grown spirit kind, level 8+, killed in his fights anywhere in Crownmeet · reported individuals L8–11 · kills are a total contract goal, not encounter group size; groups may be dangerous\nAUFTRAGGEBER\nthe Guild desk\nDen Auftrag am Gildenbrett vor Ort annehmen.\nAnnehmen",
+  "choice": "Brett · 3"
+ },
+ {
+  "step": 275,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 3\nArchiv · 4\nBeutel · 193 Gold\nRANG NOVICE · TAG 2\nA bough spirit in Crownmeet\nNovice · 200 Gold\n2 reed serpents in Reedmere\nNovice · 275 Gold\nA mud spirit in Reedmere\nNovice · 200 Gold\nAUSHANG · NOVICE · STUFE 8 · ADVENTURERS' GUILD HALL, ALDERWATCH\nA bough spirit in Crownmeet\n200 Gold\nXP bei Abrechnung\nreported near Wax Shade: knocks follow every footfall\nDEFEAT 1 bough spirit (seen at Wax Shade) · counts: grown spirit kind, level 8+, killed in his fights anywhere in Crownmeet · reported individuals L8–11 · kills are a total contract goal, not encounter group size; groups may be dangerous\nAUFTRAGGEBER\nthe Guild desk\nDen Auftrag am Gildenbrett vor Ort annehmen.\nAnnehmen",
+  "choice": "A mud spirit in Reedmere\nNovice · 200 Gold"
+ },
+ {
+  "step": 276,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 3\nArchiv · 4\nBeutel · 193 Gold\nRANG NOVICE · TAG 2\nA bough spirit in Crownmeet\nNovice · 200 Gold\n2 reed serpents in Reedmere\nNovice · 275 Gold\nA mud spirit in Reedmere\nNovice · 200 Gold\nAUSHANG · NOVICE · STUFE 8 · ADVENTURERS' GUILD HALL, ALDERWATCH\nA mud spirit in Reedmere\n200 Gold\nXP bei Abrechnung\nreported near Whisper Canes: footprints fill with steaming mud\nAUFTRAGGEBER\nthe Guild desk\nDen Auftrag am Gildenbrett vor Ort annehmen.\nAnnehmen",
+  "choice": "Buch schließen",
+  "note": "Passender Auftrag. Erst kurz zur Gilde, dann zur Fähre."
+ },
+ {
+  "step": 281,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 3\nArchiv · 4\nBeutel · 193 Gold\nRANG NOVICE · TAG 2\nGildenbrett lesen\nA bough spirit in Crownmeet\nNovice · 200 Gold\n2 reed serpents in Reedmere\nNovice · 275 Gold\nA mud spirit in Reedmere\nNovice · 200 Gold\nAUSHANG · NOVICE · STUFE 8 · ADVENTURERS' GUILD HALL, ALDERWATCH\nA bough spirit in Crownmeet\n200 Gold\nXP bei Abrechnung\nreported near Wax Shade: knocks follow every footfall\nDEFEAT 1 bough spirit (seen at Wax Shade) · counts: grown spirit kind, level 8+, killed in his fights anywhere in Crownmeet · reported individuals L8–11 · kills are a total contract goal, not encounter group size; groups may be dangerous\nAUFTRAGGEBER\nthe Guild desk\nAnnehmen",
+  "choice": "A mud spirit in Reedmere\nNovice · 200 Gold"
+ },
+ {
+  "step": 282,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 3\nArchiv · 4\nBeutel · 193 Gold\nRANG NOVICE · TAG 2\nGildenbrett lesen\nA bough spirit in Crownmeet\nNovice · 200 Gold\n2 reed serpents in Reedmere\nNovice · 275 Gold\nA mud spirit in Reedmere\nNovice · 200 Gold\nAUSHANG · NOVICE · STUFE 8 · ADVENTURERS' GUILD HALL, ALDERWATCH\nA mud spirit in Reedmere\n200 Gold\nXP bei Abrechnung\nreported near Whisper Canes: footprints fill with steaming mud\nAUFTRAGGEBER\nthe Guild desk\nAnnehmen",
+  "choice": "Annehmen"
+ },
+ {
+  "step": 305,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 5\nArchiv · 4\nBeutel · 193 Gold\nRANG NOVICE · TAG 3\nGildenbrett lesen\nA bough spirit in Crownmeet\nNovice · 200 Gold\n2 reed serpents in Reedmere\nNovice · 275 Gold\nBefore the next convoy · Stilt Mill\nNovice · 135 Gold\nProvisions for the road\nNovice · 45 Gold\nClear the haul road · The Low Press\nNovice · 55 Gold\nAUSHANG · NOVICE · STUFE 8 · ADVENTURERS' GUILD HALL, ALDERWATCH\nA bough spirit in Crownmeet\n200 Gold\nXP bei Abrechnung\nreported near Wax Shade: knocks follow every footfall\nDEFEAT 1 bough spirit (seen at Wax Shade) · counts: grown spirit kind, level 8+, killed in his fights anywhere in Crownmeet · reported individuals L8–11 · kills are a total contract goal, not encounter group size; groups may be dangerous\nAUFTRAGGEBER\nthe Guild desk\nAnnehmen",
+  "choice": "Before the next convoy · Stilt Mill\nNovice · 135 Gold"
+ },
+ {
+  "step": 306,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 5\nArchiv · 4\nBeutel · 193 Gold\nRANG NOVICE · TAG 3\nGildenbrett lesen\nA bough spirit in Crownmeet\nNovice · 200 Gold\n2 reed serpents in Reedmere\nNovice · 275 Gold\nBefore the next convoy · Stilt Mill\nNovice · 135 Gold\nProvisions for the road\nNovice · 45 Gold\nClear the haul road · The Low Press\nNovice · 55 Gold\nAUSHANG · NOVICE · STUFE 4 · ADVENTURERS' GUILD HALL, ALDERWATCH\nBefore the next convoy · Stilt Mill\n135 Gold\nXP bei Abrechnung\nsomeone has signalled an unsafe detour\nDISABLE the false signal at Stilt Mill (passing alone does not count) · within 18 hours of taking it\nAUFTRAGGEBER\nthe drovers\nAnnehmen",
+  "choice": "Annehmen"
+ },
+ {
+  "step": 318,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 4\nArchiv · 5\nBeutel · 328 Gold\nRANG NOVICE · TAG 3\nGildenbrett lesen\nA bough spirit in Crownmeet\nNovice · 200 Gold\n2 reed serpents in Reedmere\nNovice · 275 Gold\nProvisions for the road\nNovice · 45 Gold\nClear the haul road · The Low Press\nNovice · 55 Gold\nAUSHANG · NOVICE · STUFE 8 · ADVENTURERS' GUILD HALL, ALDERWATCH\nA bough spirit in Crownmeet\n200 Gold\nXP bei Abrechnung\nreported near Wax Shade: knocks follow every footfall\nDEFEAT 1 bough spirit (seen at Wax Shade) · counts: grown spirit kind, level 8+, killed in his fights anywhere in Crownmeet · reported individuals L8–11 · kills are a total contract goal, not encounter group size; groups may be dangerous\nAUFTRAGGEBER\nthe Guild desk\nAnnehmen",
+  "choice": "Clear the haul road · The Low Press\nNovice · 55 Gold"
+ },
+ {
+  "step": 319,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 4\nArchiv · 5\nBeutel · 328 Gold\nRANG NOVICE · TAG 3\nGildenbrett lesen\nA bough spirit in Crownmeet\nNovice · 200 Gold\n2 reed serpents in Reedmere\nNovice · 275 Gold\nProvisions for the road\nNovice · 45 Gold\nClear the haul road · The Low Press\nNovice · 55 Gold\nAUSHANG · NOVICE · STUFE 1 · ADVENTURERS' GUILD HALL, ALDERWATCH\nClear the haul road · The Low Press\n55 Gold\nXP bei Abrechnung\nthe carts cannot get past the blockage\nDISABLE the jammed logs at The Low Press (passing alone does not count)\nAUFTRAGGEBER\nthe hauliers\nAnnehmen",
+  "choice": "Provisions for the road\nNovice · 45 Gold"
+ },
+ {
+  "step": 320,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 0\nBrett · 4\nArchiv · 5\nBeutel · 328 Gold\nRANG NOVICE · TAG 3\nGildenbrett lesen\nA bough spirit in Crownmeet\nNovice · 200 Gold\n2 reed serpents in Reedmere\nNovice · 275 Gold\nProvisions for the road\nNovice · 45 Gold\nClear the haul road · The Low Press\nNovice · 55 Gold\nAUSHANG · NOVICE · STUFE 2 · ADVENTURERS' GUILD HALL, ALDERWATCH\nProvisions for the road\n45 Gold\nXP bei Abrechnung\nthe next caravan is short of food\nSUPPLY 3 × rations\nAUFTRAGGEBER\nthe caravan kitchen\nAnnehmen",
+  "choice": "Annehmen"
+ },
+ {
+  "step": 357,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 1\nBrett · 3\nArchiv · 5\nBeutel · 325 Gold\nRANG NOVICE · TAG 3\nGildenbrett lesen\nA bough spirit in Crownmeet\nNovice · 200 Gold\n2 reed serpents in Reedmere\nNovice · 275 Gold\nClear the haul road · The Low Press\nNovice · 55 Gold\nAUSHANG · NOVICE · STUFE 8 · ADVENTURERS' GUILD HALL, ALDERWATCH\nA bough spirit in Crownmeet\n200 Gold\nXP bei Abrechnung\nreported near Wax Shade: knocks follow every footfall\nDEFEAT 1 bough spirit (seen at Wax Shade) · counts: grown spirit kind, level 8+, killed in his fights anywhere in Crownmeet · reported individuals L8–11 · kills are a total contract goal, not encounter group size; groups may be dangerous\nAUFTRAGGEBER\nthe Guild desk\nAnnehmen",
+  "choice": "Clear the haul road · The Low Press\nNovice · 55 Gold"
+ },
+ {
+  "step": 358,
+  "panel": "Aufträge\nZurück ×\nIm Auftrag · 1\nBrett · 3\nArchiv · 5\nBeutel · 325 Gold\nRANG NOVICE · TAG 3\nGildenbrett lesen\nA bough spirit in Crownmeet\nNovice · 200 Gold\n2 reed serpents in Reedmere\nNovice · 275 Gold\nClear the haul road · The Low Press\nNovice · 55 Gold\nAUSHANG · NOVICE · STUFE 1 · ADVENTURERS' GUILD HALL, ALDERWATCH\nClear the haul road · The Low Press\n55 Gold\nXP bei Abrechnung\nthe carts cannot get past the blockage\nDISABLE the jammed logs at The Low Press (passing alone does not count)\nAUFTRAGGEBER\nthe hauliers\nAnnehmen",
+  "choice": "Annehmen"
+ }
+]

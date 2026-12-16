@@ -1,14 +1,14 @@
 # Avereth Engine – aktueller Projektstand
 
-**Verbindlich für Folgeaufträge** · [Pre-Beta bis zur ausdrücklichen Beta-Entscheidung](01_ARBEITSWEISE_GPT_CODEX.md#spielstände-vor-der-beta--verbindlich-seit-30112026) · [Gezielte Testauswahl und Verfügbarkeit vor und nach Integration](01_ARBEITSWEISE_GPT_CODEX.md#abnahmestrategie). Die Testmodernisierung liegt getrennt auf `experiment/test-modernisierung`. Integration erst nach gesonderter Questabnahme.
+**Verbindlich für Folgeaufträge** · [Pre-Beta bis zur ausdrücklichen Beta-Entscheidung](01_ARBEITSWEISE_GPT_CODEX.md#spielstände-vor-der-beta--verbindlich-seit-30112026) · [Gezielte Testauswahl und Verfügbarkeit vor und nach Integration](01_ARBEITSWEISE_GPT_CODEX.md#abnahmestrategie). Die Testmodernisierung ist seit [II-A](recherche/AVERETH_TESTKONSOLIDIERUNG/10_PHASE_II_A.md) auf A0 integriert.
 
-**16.12.2026 · A0 .298** · [Questkorrekturen](recherche/AVERETH_QUESTFORSCHUNG/14_REVIEW_298.md) und [Testspieler für II-B](recherche/AVERETH_TESTKONSOLIDIERUNG/11_VORBEREITUNG_II_B.md). 4.972 aktuelle Tests bestanden. Q09 bleibt bis zum Naturtest offen. Keine persönliche Spieltest- oder Installationsfreigabe.
+**16.12.2026 · A0 .298** · [Questkorrekturen](recherche/AVERETH_QUESTFORSCHUNG/14_REVIEW_298.md) und [Testspieler für II-B](recherche/AVERETH_TESTKONSOLIDIERUNG/11_VORBEREITUNG_II_B.md). 4.972 bestandene Tests im vorigen Prüfstand. [Phase II-B](testrun_10b/openrouter-20261216-ui-naturtest/ABSCHLUSSBERICHT.md) mit 146 bestätigten Eingaben in drei Kampagnen. Ein Langlauf, ein Spieltod, ein technischer Abbruch. Drei neue F-Familien gespielt. Q09 für Häufigkeiten, Balance und E weiter offen. Keine neue Referenz oder Installationsfreigabe.
 
 ## Verifizierte Referenzen
 
 | Zweck | Stand |
 |---|---|
-| Dokumentation und Originale | `main`, vor der Fortschreibung `afbd91ae`. Neuere Änderungen berücksichtigen. |
+| Dokumentation und Originale | `main`, vor Abschluss II-B `60b6327b`. Neuere Änderungen berücksichtigen. |
 | Reguläre Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · [`6a32b6ca`](recherche/AVERETH_TESTKONSOLIDIERUNG/11_VORBEREITUNG_II_B.md) · Produkt [`8ba56b4e`](recherche/AVERETH_QUESTFORSCHUNG/14_REVIEW_298.md) · Vorgänger [Questfamilien .297](recherche/AVERETH_QUESTFORSCHUNG/13_QUESTFAMILIEN_F_E.md) |
 | Handelsreferenz | `experiment/291-trade-stage` · `0c17b4f7` · [freigegebener Stand](recherche/AVERETH_HANDEL_291/PRUEFBERICHT.md). |
 | UI-Referenz | `experiment/290-ui-stage` · HEAD `52a197ec` · [Abschlusspaket IV Plus `9e570721`](recherche/AVERETH_UI_EXPERIMENT_IV/ABSCHLUSS.md). Drei spätere Commits ausschließlich Prüfwerkzeuge; Produktdateien unverändert. |
@@ -33,7 +33,7 @@ Gleiche Versionsnummer bedeutet nicht gleicher Commit. Lokaler Installations-SHA
 | **Weltkarte Ebene 2** | [Phase 2 angenommen · ENT-482/483](recherche/AVERETH_WELTERWEITERUNG_PHASE_2/README.md) · [Sieben Kartenpaare](recherche/AVERETH_WELTERWEITERUNG_PHASE_2/GALERIE.md) mit 98 benannten Landschaften, Orts- und Wegverzeichnissen. Beide Ansichten bleiben erhalten. |
 | **Atlas · alle vier Ebenen** | [Abnahme und Messungen](recherche/AVERETH_ATLAS/UEBERNAHME.md) · ENT-488 nach GPT-Review und persönlicher Sichtung. Sieben Landesblätter, 98 Landschaften, 392 Teilgebiete, 107 Siedlungen, 132 Viertel, 578 vorbereitete Anlaufstellen. [Frühere Entwurfsprobe](recherche/AVERETH_ATLAS/README.md). |
 | **Frühere Ortsstudien** | [Ashbridge und Umland](recherche/AVERETH_WELTERWEITERUNG_PHASE_3/README.md) · [Phase 3B](recherche/AVERETH_WELTERWEITERUNG_PHASE_3B/README.md) mit Heimkehr und Erinnerungen · [Phase 3C](recherche/AVERETH_WELTERWEITERUNG_PHASE_3C/README.md) mit Ortsbüchern, [Galerie](recherche/AVERETH_WELTERWEITERUNG_PHASE_3C/GALERIE.md) und [Autorenarchiv](recherche/AVERETH_WELTERWEITERUNG_PHASE_3C/Kartentisch.html). [ENT-484](ideenregister/REGISTER.md#ent-484) bleibt gültig. |
-| **Quests** | [Gildenaufträge F/E](recherche/AVERETH_QUESTFORSCHUNG/13_QUESTFAMILIEN_F_E.md) mit [dauerhafter Objektidentität und Ortsauswahl](recherche/AVERETH_QUESTFORSCHUNG/14_REVIEW_298.md). Natürliche Spielbarkeit, Häufigkeiten und Balance offen. Höhere Ränge unverändert. |
+| **Quests** | [Gildenaufträge F/E](recherche/AVERETH_QUESTFORSCHUNG/13_QUESTFAMILIEN_F_E.md) mit [dauerhafter Objektidentität und Ortsauswahl](recherche/AVERETH_QUESTFORSCHUNG/14_REVIEW_298.md). [Naturtest](testrun_10b/openrouter-20261216-ui-naturtest/BEFUNDE.md) mit gelungener Signalabgabe und Wegöffnung, Proviant trotz Einkauf nicht anerkannt. Häufigkeiten und Balance offen. Höhere Ränge unverändert. |
 | **Heldenatelier** | [Auf A0 übernommen](recherche/AVERETH_WERKSTATT_CHARAKTER/UEBERNAHME.md) · Charakterkarte, Inventar, Spellbook und Plätze öffnen ein Buch mit persönlichem Werdegang. Gemeinsame Anprobe über die Engine. [Entscheidung ENT-489](ideenregister/REGISTER.md#ent-489) · [Freigegebener Prototyp](recherche/AVERETH_WERKSTATT_CHARAKTER/Heldenatelier.html). |
 | **Handelsvereinfachung** | [Nutzer-GPT-Feedback](recherche/DISKUSSION_USER_GPT_HANDELSVEREINFACHUNG_20261215.md) · HANDEL-19 / ENT-481. [Handelsprobe 291 · 0c17b4f7](recherche/AVERETH_HANDEL_291/README.md) mit Handel F–S, Anprobe, gemeinsamen Warenkörben, Fundstücken, nachlieferbaren Standardlosen und bezahlten Diensten. [Preisvergleich und Prüfungen](recherche/AVERETH_HANDEL_291/PRUEFBERICHT.md). Nach positivem GPT-Review vom Nutzer freigegeben und auf A0 übernommen. [ENT-486 und fünf Beobachtungspunkte](recherche/AVERETH_HANDEL_291/UEBERNAHME.md). |
 | **Laufende Pflege** | Kleine UI-/Mechanikverbesserungen nach Bedarf; keine weitere allgemeine UI-Großrunde. Cleave und Frisuren in .294, Arcane-Wave-Name offen, IMM-Medienprüfung offen. |
@@ -44,11 +44,15 @@ Gleiche Versionsnummer bedeutet nicht gleicher Commit. Lokaler Installations-SHA
 
 ## Letzter belegter persönlicher Usertest
 
+[User34](testrun_10b/user-20261216-071037-298/REVIEW.md) · .298, Alderwatch/Mage bis M78. [Quellenmanifest](testrun_10b/user-20261216-071037-298/MANIFEST.md) und GPT-Review auf main. Separat von den Codex-Kampagnen. Kein Gegenreview im Rahmen von II-B.
+
+### Vorherige Probe
+
 [User33](testrun_10b/user-20261215-024428-290/REVIEW.md) · Bühne II .290, Paketreferenz `4b246b8f`, M0–82, Ashbridge/Mage, L10/F, 212 Gold, 41 Eingaben, 654 übereinstimmende Events. Gilde, Jagd, Gruppen, Dungeonboss, Handel. [Originalmanifest](testrun_10b/user-20261215-024428-290/MANIFEST.md) · [Codex-Gegenreview](testrun_10b/user-20261215-024428-290/CODEX_GEGENREVIEW.md). Feedback größtenteils in III/IV bearbeitet. Kein Installations-SHA. User32/31 und frühere Runs nur bei Bedarf nachlesen.
 
 ## Nächste Schritte
 
-[Pilotvorschlag für II-B](recherche/AVERETH_TESTKONSOLIDIERUNG/12_PILOTPLAN_II_B.md) gesondert entscheiden. Modelle, Providerbedingungen und Kostenrahmen vor jeder bezahlten Probe bestätigen. Die [Offline-Prüfung](recherche/AVERETH_TESTKONSOLIDIERUNG/11_VORBEREITUNG_II_B.md) ist abgeschlossen. Drei historische Einzelvergleiche bleiben offen. Keine automatische Ablösung bestehender Referenzen.
+[II-B](testrun_10b/openrouter-20261216-ui-naturtest/README.md) abgeschlossen. Gemessener Verbrauch 0,1583425 USD einschließlich Pilot. Beschaffung und Warenidentität, Verkaufsfolgen, NPC-Kontinuität sowie Zeitabhängigkeit der Gruppen-Replays priorisieren. Persönliche Entwicklungsprobe fachlich sinnvoll, keine Installationsfreigabe. [Abdeckung](testrun_10b/openrouter-20261216-ui-naturtest/TESTABDECKUNG.md) vor einer Ablösung prüfen. Zuerst Pilot und Mara einzeln bewerten. Ivo vollständig in der Engine und bis Schritt 292 im frischen Browser wiedergegeben. Linn nur als Präfix. Drei historische Einzelvergleiche bleiben offen. Keine automatische Ablösung bestehender Referenzen.
 
 Die [Installationsanleitung](recherche/AVERETH_LEBENDIGE_WELT/INSTALLATION.md) und das [ST-Paket](recherche/AVERETH_LEBENDIGE_WELT/Avereth-295-ST.zip) gelten für .295. Für die damalige Spielprobe waren folgende Punkte vorgesehen. Besonders die Figuren in Bewegung, Teilstapel, Warenkorb, Wiederöffnen des Atlas, Anprobe, Ortszuordnung und [fünf Handelsfragen](recherche/AVERETH_HANDEL_291/UEBERNAHME.md) beobachten. Besonders auf regionale Unterschiede, frühe Gefahrensignale, Rollenwechsel und Erträge wiederholter Jagden achten.
 

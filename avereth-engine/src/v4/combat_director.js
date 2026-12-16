@@ -17,8 +17,8 @@
 //   Own words always open the story: a typed message (planner), HUD + own text, or the composer's "Runde erzählen".
 //   The hybrid modes need the stage (settings.combatStage false: the classic view has no film, so every round is told).
 //   Beats are a register (BEATS): each one reads before/after state and the outcome and has a weight; a mode tells the
-//   weights of TOLD. A new mechanic that should be told (a boss phase, an environment feature) adds one entry here; the
-//   rest of the path does not change.
+//   weights of TOLD (since III: the voices of VOICES). A new mechanic that should be told (a boss phase, an environment
+//   feature) adds one entry here; the rest of the path does not change.
 //
 // Untold rounds reach the next told turn as one compact block (combatSinceBlock, registered source "combat_since"),
 // one section per fight, within the registered cap.
@@ -64,10 +64,25 @@ export const THRESHOLDS = Object.freeze({ peril: 0.25, hurt: Object.freeze([0.5,
  * The weights a mode tells: 'always' (his death, a development), 'beat' (a turning point), 'scope' (outside N3),
  * 'social' (adaptive only: a beat with people in it, socialBeat).
  */
-export const TOLD = Object.freeze({ mechanical: Object.freeze(['always']), hybrid: Object.freeze(['always', 'beat']), hybrid_strict: Object.freeze(['always', 'beat', 'scope']),
-    commentary: Object.freeze(['always']), adaptive: Object.freeze(['always', 'social']) });
+/**
+ * Kampfforschung III: one director, three voices. Every Kampfregie mode is a row of this table: the voice each weight of
+ * a beat gets, and the voice of a round without one ('none'). C: the narrator tells it (N + X, the turn as today);
+ * B: a local round with a commentary (commentRequest: one short call, no X, binding nothing); A: a local round, the
+ * receipt and the stage alone. The strongest voice of a round's beats wins (C over B over A). 'social' exists only where
+ * a mode tells it apart from 'beat' (socialBeat); elsewhere such a beat keeps its weight 'beat'.
+ */
+export const VOICES = Object.freeze({
+    hybrid: Object.freeze({ always: 'C', social: 'C', beat: 'C', scope: 'A', none: 'A' }),
+    hybrid_strict: Object.freeze({ always: 'C', social: 'C', beat: 'C', scope: 'C', none: 'A' }),
+    mechanical: Object.freeze({ always: 'C', social: 'A', beat: 'A', scope: 'A', none: 'A' }),
+    commentary: Object.freeze({ always: 'C', social: 'B', beat: 'B', scope: 'B', none: 'B' }),
+    adaptive: Object.freeze({ always: 'C', social: 'C', beat: 'B', scope: 'A', none: 'A' }),
+});
+const RANK = { A: 0, B: 1, C: 2 };
+/** The weights each mode tells (voice C), from VOICES. */
+export const TOLD = Object.freeze(Object.fromEntries(Object.entries(VOICES).map(([m, v]) => [m, Object.freeze(['always', 'social', 'beat', 'scope'].filter((w) => v[w] === 'C'))])));
 /** The modes whose local rounds may get a commentary (commentRequest); which rounds: combatCue's `voice`. */
-export const COMMENT_MODES = Object.freeze(['commentary', 'adaptive']);
+export const COMMENT_MODES = Object.freeze(Object.keys(VOICES).filter((m) => Object.values(VOICES[m]).includes('B')));
 /** The commentary's length in words: the request's guide, and the display's hard cut (a cut ends at a sentence). */
 export const COMMENT_WORDS = Object.freeze({ min: 30, max: 80, cut: 120 });
 /** The registered cap of the source combat_since in tokens (context_sources.js); the block keeps itself within it. */
@@ -206,7 +221,7 @@ export function combatBeats(before, after, outcome, { content = null, end = null
 export function combatCue({ before, after, record: r, input, mode = 'narrated', stage = true, content = null, end = null }) {
     const outcome = outcomeOf(r?.events);
     const no = (reason, beats = []) => ({ local: false, mode, beats, reason });
-    if (mode === 'narrated' || !TOLD[mode]) return no('mode');
+    if (mode === 'narrated' || !VOICES[mode]) return no('mode');
     if (!input || ownWords(input)) return no('own_words');
     if (!outcome || outcome.kind !== 'combat' || outcome.not_started) return no('no_round');
     if (outcome.illegal) return no(outcome.records?.length ? 'refused' : 'no_round');
@@ -217,12 +232,13 @@ export function combatCue({ before, after, record: r, input, mode = 'narrated', 
     if (negotiating(before, after, outcome)) return no('negotiation');
     if (!outcome.records?.length && !outcome.ended) return no('empty');
     const found = combatBeats(before, after, outcome, { content, end });
-    // adaptive: a beat with people in it is story (social), any other turning point gets a commentary
-    const all = mode === 'adaptive' ? found.map((b) => (b.weight === 'beat' && socialBeat(b, { before, after, content }) ? { ...b, weight: 'social' } : b)) : found;
-    const told = all.filter((b) => TOLD[mode].includes(b.weight));
-    // the voice of a local round: 'comment' (a short commentary call) or 'none' (the receipt and the stage alone)
-    const voice = mode === 'commentary' || (mode === 'adaptive' && all.some((b) => b.weight === 'beat')) ? 'comment' : 'none';
-    if (!told.length) return { local: true, mode, beats: [], seen: all, reason: 'local', voice };
+    const V = VOICES[mode];
+    // a beat with people in it (socialBeat) is its own weight only where the mode gives it another voice than 'beat'
+    const all = V.social !== V.beat ? found.map((b) => (b.weight === 'beat' && socialBeat(b, { before, after, content }) ? { ...b, weight: 'social' } : b)) : found;
+    const told = all.filter((b) => V[b.weight] === 'C');
+    // the voice of a local round: 'comment' (B: a short commentary call) or 'none' (A: the receipt and the stage alone)
+    const strongest = all.reduce((x, b) => (RANK[V[b.weight] || 'A'] > RANK[x] ? V[b.weight] : x), V.none);
+    if (!told.length) return { local: true, mode, beats: [], seen: all, reason: 'local', voice: strongest === 'B' ? 'comment' : 'none' };
     const always = told.find((b) => b.weight === 'always');
     return no(always ? (['growth', 'world'].includes(always.beat) ? always.beat : 'always') : told.some((b) => b.weight === 'beat') ? 'beat' : told.some((b) => b.weight === 'social') ? 'social' : 'scope', told);
 }

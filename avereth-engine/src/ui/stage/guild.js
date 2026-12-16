@@ -1,5 +1,5 @@
 import { fieldOptions } from '../../v4/field.js';
-import { boardHere, paymentsModel, questsModel } from '../model/panes.js';
+import { boardHere, hereFirst, paymentsModel, questsModel } from '../model/panes.js';
 import { contracts, membership, listedToday, placeName, today, hallOf } from '../../v4/domain.js';
 import { knownPlace } from '../../v4/place_book.js';
 import { goalText, proofText, huntRegion, feeOf } from '../../v4/guild.js';
@@ -27,9 +27,12 @@ function status(q) {
 // A shown notice is its own source. Neither an unshown board nor a map anchor
 // grants knowledge of a destination. Avoid recomputing the panel for the pin.
 function active(s, content) {
-    return questsModel(s, content)
-        .filter(q => !s.quests[q.id].taker || s.quests[q.id].taker === 'pc')
-        .sort((a, b) => Number(!!payable(b)) - Number(!!payable(a)) || Number(a.status === 'offered') - Number(b.status === 'offered'));
+    // AP-16 (I311): after what can be paid out here, the contract of the place he stands at comes first (hereFirst)
+    return hereFirst(s, questsModel(s, content)
+        .filter(q => !s.quests[q.id].taker || s.quests[q.id].taker === 'pc'))
+        .map((q, i) => [q, i])
+        .sort(([a, i], [b, j]) => Number(!!payable(b)) - Number(!!payable(a)) || Number(a.status === 'offered') - Number(b.status === 'offered') || i - j)
+        .map(([q]) => q);
 }
 
 function notices(s) {

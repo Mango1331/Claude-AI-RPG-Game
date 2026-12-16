@@ -1163,4 +1163,24 @@ export function promotion(s, content) {
     return { eligible: true, next, text };
 }
 
+/**
+ * AP-11 (II-B Ivo I221: "Two clean contracts will get you registered Proven"): the engine's condition of his next Guild
+ * rank as one line for the narrator, when he asks about his rank (context.js). The same reading as promotion(); null
+ * without a membership.
+ */
+export function promotionLine(s, content) {
+    const m = membership(s);
+    if (!m) return null;
+    const p = promotion(s, content);
+    if (!p.next) return `GUILD RANK (the engine's) — ${m.rank} is the highest rank of the Guild.`;
+    const need = content.rules.guild.promotion_contracts ?? 5;
+    const done = contracts(s).filter((q) => q.status === 'completed' && (q.result ?? 'full') === 'full' && q.rank === m.rank).length;
+    const level = s.entities.pc.sheet.level;
+    const power = rankOf(level, content);
+    const min = content.rules.guild.rank_power?.[p.next];
+    const from = min ? Array.from({ length: 120 }, (_, i) => i + 1).find((l) => rankIndex(rankOf(l, content), content) >= rankIndex(min, content)) : null;
+    const strength = min ? ` and Power Rank ${min} (he is ${power} at level ${level}${from ? `; ${min} from level ${from}` : ''})` : '';
+    return `GUILD RANK (the engine's) — from ${m.rank} to ${p.next}: ${need} full ${m.rank} contracts completed (he has ${done}; a partial settlement counts for none)${strength}. ${p.eligible ? 'He meets it: the promotion is his at a Guild desk.' : 'He does not meet it yet.'} Only the engine promotes, at a Guild desk; the story names no other condition, number or shortcut.`;
+}
+
 export const hallName = (s, id) => placeName(s, id);

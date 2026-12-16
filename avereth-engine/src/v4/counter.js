@@ -6,6 +6,9 @@ import { knownRole } from '../ui/model/visibility.js';
 import { gearOf, gearOfferName, gearOfferProfile, gearProfile, gearRetailPrice, itemProfile,
     openEquipmentStock, spoiled, useOf, valueOf } from './items.js';
 import { settlementSize } from './settlement.js';
+import { atlasPlaces } from './geography.js';
+import { settlementOf } from './domain.js';
+import { trueDungeonOf } from './dungeon.js';
 import { deferredTreatment, paidWorkLine, tradeObject, treatmentPatient } from './trade.js';
 import { trainingOfferWhy } from './growth.js';
 
@@ -13,17 +16,30 @@ const trades = { monster_parts:'loot', smith:'smith', general:'goods', apothecar
 const types = { herbs: ['Healing Potion', 'Mana Potion', 'Stamina Tonic'], goods: ['Stamina Tonic'], arcane: ['Mana Potion'] };
 const tagged = place => (Array.isArray(place?.tags) ? place.tags : []).filter(t => typeof t === 'string' && t.startsWith('trade:')).map(t => t.slice(6));
 
+const ROLE_TRADES = [
+    ['smith', /\b(blacksmith|smith|weaponsmith|weapon merchant|fletcher|schmied|waffenhändler)\b/i],
+    ['armor', /\b(armou?rer|armou?r merchant|rüstungsmacher|rüstungshändler)\b/i],
+    ['arcane', /\b(staffmaker|wandmaker|magic merchant|arcanist|arkanist)\b/i],
+    ['herbs', /\b(alchemist|apothecary|herbalist|potion merchant|trankhändler)\b/i],
+    ['loot', /\b(monster (?:loot|parts?|material|trophy)|trophy|hide|loot|material|pelt|monsterbeute)[ -]?(?:buyer|merchant|trader|dealer|aufkäufer)\b|\b(aufkäufer|furrier|tanner)\b/i],
+    ['goods', /\b(general (?:goods )?(?:merchant|trader|storekeeper)|provisioner|outfitter|gemischtwarenhändler)\b/i],
+];
+const tradeRole = (role) => (!role || /\b(former|retired|ex|not|apprentice|assistant|guard)\b/i.test(role) ? null : role);
+/**
+ * AP-10: the one specialist trade his role alone names (a smith, a monster-parts buyer): shopKind's own reading with the
+ * place's name, tags and sub left out; null for none, several or a general trader.
+ */
+function roleTrade(s, party, content) {
+    const at = s.scene.at;
+    const bare = { ...s, places: { ...s.places, [at]: { ...(s.places[at] || {}), name: '', tags: [], sub: null } } };
+    const kind = shopKind(bare, party, content);
+    return kind && kind !== 'goods' ? kind : null;
+}
+
 export function shopKind(s, party, content) {
-    const role = knownRole(s, party) || '';
-    if (!role || /\b(former|retired|ex|not|apprentice|assistant|guard)\b/i.test(role)) return null;
-    const matches = [
-        ['smith', /\b(blacksmith|smith|weaponsmith|weapon merchant|fletcher|schmied|waffenhändler)\b/i],
-        ['armor', /\b(armou?rer|armou?r merchant|rüstungsmacher|rüstungshändler)\b/i],
-        ['arcane', /\b(staffmaker|wandmaker|magic merchant|arcanist|arkanist)\b/i],
-        ['herbs', /\b(alchemist|apothecary|herbalist|potion merchant|trankhändler)\b/i],
-        ['loot', /\b(monster (?:loot|parts?|material|trophy)|trophy|hide|loot|material|pelt|monsterbeute)[ -]?(?:buyer|merchant|trader|dealer|aufkäufer)\b|\b(aufkäufer|furrier|tanner)\b/i],
-        ['goods', /\b(general (?:goods )?(?:merchant|trader|storekeeper)|provisioner|outfitter|gemischtwarenhändler)\b/i],
-    ].filter(([, pattern]) => pattern.test(role));
+    const role = tradeRole(knownRole(s, party) || '');
+    if (!role) return null;
+    const matches = ROLE_TRADES.filter(([, pattern]) => pattern.test(role));
     if (matches.length && matches[0][0] !== 'goods') return matches.length === 1 ? matches[0][0] : null;
     // A public job plus an existing trade descriptor. Never infer the proprietor from presence alone.
     if (!matches.length && !/\b(merchant|vendor|buyer|dealer|shopkeeper|trader|owner|proprietor|storekeeper|händler|inhaber)\b/i.test(role)) return null;
@@ -137,6 +153,20 @@ function replenish(s, content, history, common, key) {
     return quotes;
 }
 
+// AP-10 (N-01; User30 .288 T88 "Hart & Hide — Buyer of Beast Parts", a monster-parts buyer at a site without a shop word):
+// premises of a trade are known by their function: a trade tag or kind of the place (as before), an atlas service of a
+// trade (a forge, a market), or the seller's own specialist trade by role where he stands in a building of his
+// settlement (a site or room there; never the road, the wild or a Dungeon). The shop words of the name stay the fallback.
+const ATLAS_TRADE = { forge: true, market: true };
+const SHOP_NAME = /\b(shop|workshop|forge|smithy|armou?ry|apothecary|alchemy|store|market|marketplace|stall|bazaar|emporium|outfitter|trading post|exchange|trader|merchant|vendor|laden|markt|stand|apotheke|kontor|schmiede)\b/i;
+function venueOf(s, place, party, content) {
+    if (tagged(place).length || trades[place?.sub] || ['shop','market','workshop','store','stall'].includes(place?.kind)) return true;
+    const row = place?.atlas ? atlasPlaces.get(place.atlas) : null;
+    if (row?.type === 'service' && ATLAS_TRADE[row.detail]) return true;
+    if (roleTrade(s, party, content) && ['site','interior'].includes(place?.kind) && settlementOf(s, place.id) && !trueDungeonOf(s, place.id)) return true;
+    return SHOP_NAME.test(place?.name || '');
+}
+
 export function counterQuotes(s, content, party, offers, stock) {
     const kind = shopKind(s, party, content), at = s.scene.at, place = s.places[at];
     if (!available(s, party)) return [];
@@ -144,8 +174,7 @@ export function counterQuotes(s, content, party, offers, stock) {
     const common = { seller: party, at, status: 'open', canon: false, stock: 'counter' };
     const history = Object.values(s.offers).filter(o=>o.seller === party && o.at === at && !o.bid);
     const quotes = replenish(s,content,history,common,key);
-    const venue = tagged(place).length || trades[place?.sub] || ['shop','market','workshop','store','stall'].includes(place?.kind)
-        || /\b(shop|workshop|forge|smithy|armou?ry|apothecary|alchemy|store|market|marketplace|stall|bazaar|emporium|outfitter|trading post|exchange|trader|merchant|vendor|laden|markt|stand|apotheke|kontor|schmiede)\b/i.test(place?.name || '');
+    const venue = venueOf(s, place, party, content);
     if (!kind || !venue) return quotes.filter(o=>ordinaryOffer(s,content,o));
     const specialist = ['smith','armor','arcane'].includes(kind);
     // A real price list takes priority. Keep the existing daily specialist keys.

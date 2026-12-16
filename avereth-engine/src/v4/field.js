@@ -92,7 +92,7 @@ export function fieldOptions(s, q) {
     if (q.status !== 'active' || (q.taker || 'pc') !== 'pc') return out;
     for (const o of q.objectives || []) {
         if (!o.work || q.latched?.[o.id] || q.impossible?.[o.id]) continue;
-        const add = (act, label, id = o.work, minutes = 10) => out.push({ act, label, id, minutes, o, command: `#field ${act} ${id}` });
+        const add = (act, label, id = o.work, minutes = 10) => out.push({ act, label, id, minutes, o, command: `#field ${act} ${id}`, legacy: `#field ${act} ${id}` });
         if (o.from) {
             const id = ward(s, q, o);
             if (!id || !s.scene.present.includes(id) || dead(s, id) || s.entities[id].custody) continue;
@@ -111,5 +111,11 @@ export function fieldOptions(s, q) {
             }
         }
     }
+    // AP-16 (I365–I369): the command in his message reads as words, not as the engine's id ("#field clear the jammed
+    // logs"); the id form stays a valid input for the same choice (chats and buttons from before), and where two choices
+    // would read alike, they keep the id form
+    const words = (a) => `#field ${a.act} ${(a.act === 'stand' ? a.o.what || 'watch' : a.label.split(' · ').slice(1).join(' · ') || a.o.what || a.id).replace(/[#\s]+/g, ' ').trim().toLowerCase()}`;
+    const said = out.map(words);
+    out.forEach((a, i) => { if (said.indexOf(said[i]) === said.lastIndexOf(said[i])) a.command = said[i]; });
     return out;
 }

@@ -174,7 +174,11 @@ export function gearTradeTurn(state, content, { input = '', outcome = null } = {
     const shopPlace = gearWords && venueRe && [state.scene.at, ...(outcome?.auth?.gos || []).map((g) => g.to)].filter(Boolean)
         .some((id) => venueRe.test(normText(state.places?.[id]?.name || '')));
     const tradeTurn = gearWords && (outcome?.resolutions || []).some((r) => ['buy', 'sell', 'offer.accept'].includes(r.type));
-    return !!(gearOfferHere || sellerHere || shopPlace || tradeTurn);
+    // AP-09 (II-B Linn L14): his own step this turn to a seller or shop inside the place he is at ("I walk up to the smith
+    // in the market": a GO within the place, no place node of its own) goes to it by such a name as well; until here the
+    // first talk with the smith had no engine prices, the story named 8 gold and the offer then stood at 80
+    const venueStep = gearWords && venueRe && (outcome?.resolutions || []).some((r) => r.type === 'go' && r.status === 'resolved' && venueRe.test(normText(r.quote || '')));
+    return !!(gearOfferHere || sellerHere || shopPlace || tradeTurn || venueStep);
 }
 
 /** The trades a want names ("a store to sell the monster parts to" → monster parts); all of them when it names none. */

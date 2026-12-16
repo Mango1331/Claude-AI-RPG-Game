@@ -1,4 +1,4 @@
-import { fieldAction } from './field_action.js';
+import { fieldAction, playerPanelLine } from './field_action.js';
 import { previewOnCopy } from './commands.js';
 import { normText, hash32 } from '../util.js';
 import { carriedObjects, tradeObject, heldUnits } from './trade.js';
@@ -161,7 +161,8 @@ export function nativeAction(state, content, text, msg, { hintSlot = true } = {}
             ? [...turn.outcome.actions.map((a) => { const seq = /^(\d+)\. /.exec(a)?.[1]; return seq && shown[seq] ? shown[seq] : a; }),
                 ...(turn.outcome.engine_lines || []).filter((l) => !/^(TIME|RECOVERY) — /.test(l))]
             : [...turn.outcome.actions,...(turn.outcome.engine_lines || [])];
-        turn.command = panel(lines.join('\n')).command;
+        // AP-16: the same player-panel filter as #field (no internal ids, no direction to the narrator)
+        turn.command = panel(lines.map(playerPanelLine).join('\n')).command;
     }
     return turn;
 }

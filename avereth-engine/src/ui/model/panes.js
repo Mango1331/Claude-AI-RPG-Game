@@ -11,6 +11,7 @@ import { goalState, windowEnd } from '../../v4/objectives.js';
 import { blockOf, searchSite } from '../../v4/quests/blocks.js';
 import { awarenessOf, knownHandle, knownRole, knownSeller, visibleGround, visiblePeople } from './visibility.js';
 import { sideOf } from '../../v4/scene_handles.js';
+import { fieldOptions } from '../../v4/field.js';
 import { statusOf } from '../../knowledge.js';
 import { featuresAt } from '../../v4/features.js';
 import { carriedObjects, heldUnits, wareOnSale } from '../../v4/trade.js';
@@ -95,6 +96,16 @@ export function paymentsModel(s, content) {
 }
 
 /** E6: the Guild board of the hall he is in (reading it is a typed turn; the first look of a day asks the generator). */
+/**
+ * AP-16 (I311, Ivo .298): with several contracts under way, the one of the place he stands at leads the book and its pin:
+ * a field choice of it here, or its goal place is where he is or around him. Otherwise the order stays as it was.
+ */
+export function hereFirst(s, rows) {
+    const at = s?.scene?.at;
+    const around = (id) => { for (let p = at, n = 0; p && n < 16; p = s.places?.[p]?.parent, n++) if (p === id) return true; return false; };
+    const here = (row) => { const q = s.quests?.[row.id]; return !!q && (fieldOptions(s, q).length > 0 || (!!row.target && around(row.target))); };
+    return rows.map((row, i) => [row, here(row) ? 0 : 1, i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(([row]) => row);
+}
 export const boardHere = (s) => !!hallOf(s, s?.scene?.at) && !s?.encounter && !s?.pending_combat?.length;
 
 /** People and creatures of the scene as the HUD shows them; the ground's free objects; the known features here. */

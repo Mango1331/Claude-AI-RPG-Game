@@ -7,11 +7,25 @@ import { syncEvents } from './living.js';
 import { watchWindows, windowEvents } from './objectives.js';
 import { impossibleEvents, slipMarks } from './guild.js';
 
+// AP-16 (I365–I369): what a player panel shows of an engine line written for the narrator: no internal id in brackets and
+// no direction to the narrator ("Tell exactly this", "tell it as done"); the narrator's line itself stays as it is
+const INTERNAL_ID = / \((?:feature|npc|mon|obj|item|loc|quest|place|anchor)\.[^()\s]*\)/g;
+export function playerPanelLine(line) {
+    return String(line ?? '')
+        .replace(INTERNAL_ID, '')
+        .replace(/;\s*(?:do not )?tell it as done(?:, no harm)?(?=\.)/gi, '')
+        .replace(/\s*Tell exactly this(?:;[^.]*)?\./g, '')
+        .replace(/\s*Only if the story has him [^.]*\./g, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+}
+
 // The stage and #field use exactly the same choices. An old button has no authority.
 export function fieldAction(state, content, arg, panel, foes) {
     const options = Object.values(state.quests).flatMap(q => fieldOptions(state, q));
     const input = '#field ' + arg;
-    const action = options.find(a => a.command === input);
+    const said = input.replace(/\s+/g, ' ').trim().toLowerCase();
+    const action = options.find(a => a.command === input || a.legacy === input || a.command.toLowerCase() === said);
     if (!action) return panel(options.map(a => a.command + ' · ' + a.label).join('\n') || 'No field action here.');
     if (foes.some(id => !options.some(a => a.id === id && a.o.work === action.o.work)))
         return panel('Resolve the immediate threat first.');
@@ -50,5 +64,5 @@ export function fieldAction(state, content, arg, panel, foes) {
     windowEvents(s, content, emit);
     impossibleEvents(s, content, emit);
     slipMarks(s, content, emit);
-    return { ...panel(text), events };
+    return { ...panel(playerPanelLine(text)), events };
 }

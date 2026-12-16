@@ -460,7 +460,9 @@ test('Stage guild · an active escort offers the bound traveller once and change
         await click(/Mitnehmen/);
         const [[verb, command]] = await calls();
         assert.equal(verb, 'command');
-        assert.match(command, /^#field guide npc\./);
+        // AP-16 (I365): the button's message reads as words; the engine's id is not in it (the id form stays valid input)
+        assert.equal(command, `#field guide ${q.objectives[0].what.toLowerCase()}`);
+        assert.doesNotMatch(command, /npc\./);
         const result = nativeAction(state, content, command);
         result.events.forEach(e => applyEvent(state, e));
         assert.equal(nativeAction(state, content, command).events.length, 0);

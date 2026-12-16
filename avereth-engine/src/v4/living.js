@@ -42,7 +42,7 @@ import { clone, hash32, normText, slug } from '../util.js';
 import { trueDungeonOf, dungeonOf, rankText, guildRecord, floorRefusal, roomKnown, goesFrom, blockerOf } from './dungeon.js';
 import { placeName, settlementOf, realmOf, approachingHere } from './domain.js';
 // sections.js reads this module's livingOf/floorAt/trackPace; both only at call time (no use at load), so the cycle is safe
-import { slotSection, sectionsOf } from './sections.js';
+import { slotSection, sectionsOf, trackLength } from './sections.js';
 import { boundRefs } from './anchors.js';
 
 const DAY = 1440;
@@ -1362,6 +1362,19 @@ export function contextLines(s, content = null) {
         // extractor's catalog named them here; the narrator read "none established here yet"
         const standing = mine > 0 ? openEncountersAt(s, root, s.scene.at) : [];
         if (standing.length) L.push(`ENCOUNTER STANDING HERE (the engine's) — ${standing.map((o) => encounterRoster(s, o.slot, o.ids)).join(' | ')}: met before and not dealt with; they stand in this part, apart from him (not in the scene now). If the story brings them in, they are exactly these individuals with this HP and status. Only remaining opponents can appear. Do not add replacements.`);
+        // AP-11 (II-B Ivo I179–I258, CLARIFY I195): at the last part of a level the narrator learns that it is the level's
+        // end and what of the level still stands, and in which part; until here a reply there told a way on, and the
+        // engine had to ask (sections.js sectionStep: "this is the end of level n")
+        const part = mine > 0 ? s.places[s.scene.at]?.section : null;
+        if (Number.isInteger(part) && part >= trackLength(s, root, mine)) {
+            const below = !!x.floors[mine + 1];
+            const sealed = below && x.floors[mine].sealed && !f.cleared;
+            // a guardian or boss shows itself only once the foes before it are dealt with (slotOfSection), and the line says so
+            const waits = (sl, i) => sl.role !== 'minion' && f.slots.slice(0, i).some((y) => y.role === 'minion' && !resolved(s, y));
+            const open = f.slots.map((sl, i) => [sl, i, slotSection(x, mine, i)]).filter(([sl]) => !resolved(s, sl) && !sl.taken)
+                .map(([sl, i, k]) => `${slotName(sl)} (${roleText(sl)}${k ? `, part ${k}` : ''}${waits(sl, i) ? '; it shows itself only once the foes before it are dealt with' : ''})`);
+            L.push(`LEVEL ${mine} END (the engine's) — this part is the last of level ${mine}: nothing further on this level${below ? `; the way down to level ${mine + 1} is here${sealed ? `, sealed until the guardian of level ${mine} falls` : ''}` : '; it has no level below'}. ${open.length ? `Not dealt with on level ${mine}: ${open.join(', ')}.` : `Every threat of level ${mine} is dealt with.`} No way, passage or level beyond this is told.`);
+        }
         if (f.cleared?.turn === s.turn && f.cleared.credit === 'pc') L.push(`LEVEL ${Math.max(1, mine)} CLEARED NOW — show it in the world: ${x.floors[Math.max(1, mine)].manifest}.`);
         const taken = f.slots.filter((sl) => sl.taken && !sl.told);
         if (taken.length) L.push(`SIGNS OF OTHERS — ${taken.map((sl) => `${sl.name ? titled(sl.name) : `the ${sl.species}s`} of this level ${sl.count > 1 ? 'were' : 'was'} already dealt with by ${(x.parties.find((p) => p.id === sl.taken.party) || {}).name || 'another company'} earlier`).join('; ')}: remains, scorch marks, tracks; nothing of it is his.`);

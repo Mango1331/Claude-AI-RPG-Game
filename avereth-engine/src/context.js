@@ -38,7 +38,7 @@ import { contextLines as livingLines, thresholdSlot, encounterRoster, guardianAc
 import { settlementOf, realmOf, hallOf, listedToday, lineage, placeName, approachingHere, boardKey, today } from './v4/domain.js';
 import {localBrief,localPops} from './v4/local_context.js';
 import { estimateTokens, formatClock, itemLabel, joinList, normText, tokenize } from './util.js';
-import { deskStaff, objectiveText, proofText as guildProofText, defeatTally, tallyText, readyText, proofMemory, contractShortLine, contractSceneLines, CONTRACT_V2_RULES, questNotes, huntTermsText } from './v4/guild.js';
+import { deskStaff, objectiveText, proofText as guildProofText, defeatTally, tallyText, readyText, proofMemory, contractShortLine, contractSceneLines, CONTRACT_V2_RULES, questNotes, huntTermsText, promotionLine } from './v4/guild.js';
 import { isV2 } from './v4/contract_terms.js';
 import { envelopeBlock } from './v4/envelope.js';
 import { sceneHandle } from './v4/scene_handles.js';
@@ -971,6 +971,9 @@ function dungeonWork(state, quests) {
  * What was bought up, sold, declined, expired or priced anew is no current position and is not shown (the record keeps
  * it). No price, limit or possession is made up: a position without a price says so.
  */
+// AP-11: words of his own message that ask about his Guild rank or its next step
+const RANK_ASK = /\b(?:guild )?ranks?\b|\bpromot\w*|\bmov(?:e|ing) up\b|\bstep(?:ping)? up\b|\bnext rank\b/i;
+
 function tradeHere(state, content) {
     const who = (id) => (state.entities[id] ? `${sceneHandle(state, content, id)} [${id}]` : anyLabel(state, content, id));
     // .282 K6 (GPT-281-E9-06): a price that does not bind says so, with its condition
@@ -1295,6 +1298,12 @@ export function buildContext(state, content, opts = {}) {
         if (lines.length) add('trade_open', `TRADE HERE NOW (the engine's record; only these can be bought or sold here now: what was bought up, sold or closed is not on offer; a price not shown is not set):\n${lines.join('\n')}`, 0);
     }
 
+    // AP-11 (II-B Ivo I221): his question about his Guild rank gets the engine's condition of the next rank (context plan v2;
+    // the old packing stays byte for byte)
+    if (plan2 && v4 && state.mode !== 'creation' && RANK_ASK.test(input || '')) {
+        const line = promotionLine(state, content);
+        if (line) add('guild_rank', line, 0);
+    }
     if (v4 && /\b(?:skill stones?|passive stones?|primers?)\b/i.test(input || '')) {
         add('learning_sources', 'LEARNING SOURCES — Guild primers are manuals for their named techniques. Teachers teach by practice. Active Skill Stones are distinct, uncommon finds from specific sources. A rumour or ordinary shop does not establish one in stock. Passive Stones are exceptionally rare and use their own progression rules. Use established offers and finds as recorded.', 1);
     }

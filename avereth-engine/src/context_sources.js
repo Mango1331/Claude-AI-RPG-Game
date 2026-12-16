@@ -180,6 +180,9 @@ export const SOURCES = Object.freeze([
     { id: 'branch_register', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 40 }, wachstum: 'fest', rolle: 'local Guild register line' },
     { id: 'guild_rules', v2: true, klasse: 'R', perspektive: 'welt', kappe: { tokens: 260 }, wachstum: 'fest', situationen: w({ default: 2, guild: 3 }), rolle: 'rules of the official offers' },
     { id: 'guild_authority', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 360, entries: 12 }, wachstum: 'Aushänge heute, letzte 3 abgeschlossene', rolle: 'OFFICIAL GUILD OFFERS (listing)' },
+    // AP-11 (II-B Ivo I221): only on his question about his Guild rank, the engine's condition of the next one (guild.js
+    // promotionLine); mandatory there, one line
+    { id: 'guild_rank', v2: true, klasse: 'P', perspektive: 'spieler', kappe: { tokens: 120 }, wachstum: 'eine Zeile, nur bei einer Rangfrage', rolle: 'GUILD RANK: the condition of his next rank' },
     { id: 'help', klasse: 'R', perspektive: 'welt', kappe: { tokens: 140 }, wachstum: 'fest', situationen: w({ default: 2, talk: 3, combat: 1 }), rolle: 'FREE HELP rules' },
     { id: 'help_gifts', v2: true, klasse: 'P', perspektive: 'spieler', kappe: { tokens: 120, entries: 4 }, wachstum: 'Übergaben (≤ 4)', rolle: 'recorded handovers' },
     { id: 'facts', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 260, entries: 6 }, wachstum: 'harte Fakten hier (≤ 6)', rolle: 'ESTABLISHED FACTS' },

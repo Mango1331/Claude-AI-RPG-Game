@@ -1,6 +1,7 @@
 import {normText} from '../util.js';
 import {atlasPlaces,atlasChildren,surroundings,parentOf,riskWords,serviceWords} from './geography.js';
 import {habitatOf,populationsOf} from './population.js';
+import {englishDescription} from './geography_en.js';
 
 function land(row) {
     const town=parentOf(row,'settlement');
@@ -37,7 +38,7 @@ function suggestion(s,row,text) {
         hint=nearby.concat(nearby.filter(r=>r.type==='ward').flatMap(r=>children(r.id))).find(r=>r!==row && exact(r));
     }
     if (hint && !Object.values(s.places).some(p=>p.atlas===hint.id || normText(p.name)===normText(hint.name)))
-        return `Possible lead only if sourced or discovered: ${hint.name} (${hint.type==='D'?'Dungeon':hint.kind}, ${atlasPlaces.get(hint.up)?.name}) ${hint.description || ''}`;
+        return `Possible lead only if sourced or discovered: ${hint.name} (${hint.type==='D'?'Dungeon':hint.kind}, ${atlasPlaces.get(hint.up)?.name})${englishDescription(hint) ? ` ${englishDescription(hint)}` : ''}`;
 }
 export function localBrief(s,goals,input) {
     const lines=[],seen=new Set();
@@ -48,7 +49,10 @@ export function localBrief(s,goals,input) {
         const {town,wild,scene}=land(row);
         const here=id===s.scene.at;
         const showWild=here && !town && wild;
-        const parts=[...new Set([scene?.name,town?.name,row.name,row.description,showWild?row.animals:null,
+        // AP-11 (K-01): the English text of the atlas description (geography_en.js), never the German one of the map; the
+        // atlas's own animal names are no second source beside the ESTABLISHED WORLD POPULATIONS (Thornfell: lynxes beside
+        // the cleft wolf), so they are not told here
+        const parts=[...new Set([scene?.name,town?.name,row.name,englishDescription(row),
             showWild?`local risk ${riskWords[wild.risk]}`:null].filter(Boolean))];
         if (parts.length>1) lines.push((here?'Here':'Authorized destination')+' · '+parts.join(' / '));
         if (here) {

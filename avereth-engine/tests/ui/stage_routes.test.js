@@ -11,7 +11,7 @@ import {cityDirectory} from '../../src/v4/city_directory.js';
 import {applyEvent} from '../../src/state.js';
 import {arrivalFloor} from '../../src/v4/arrival.js';
 import {travelOptions} from '../../src/v4/travel_options.js';
-import {travelPlan,geometry,baseMinutes} from '../../src/v4/routes.js';
+import {travelPlan,geometry,baseMinutes,ways,routePlanner} from '../../src/v4/routes.js';
 
 const c=await loadProductContent(),to='loc.crownheart',from='loc.alderwatch.verge';
 async function sample(){
@@ -56,6 +56,8 @@ test('Atlas II · known road bends, hidden junction, reverse pricing, crossing a
     assert.equal(travelPlan(s,c,from,'town.raft-end'),null);
     const hidden=travelPlan(s,c,from,'town.matwick');
     assert.equal(geometry(hidden.legs[0]),null);
+    assert.ok(hidden.minutes>multi.minutes);
+    assert.equal(travelPlan(s,c,from,'town.matwick',{mode:'coach'}),null);
     assert.doesNotMatch(JSON.stringify(hidden),/raft|Kronstraße/i);
     assert.equal(across.total,215);
     assert.equal(ride(s,'loc.glassmere').land.id,'world');
@@ -71,8 +73,13 @@ test('City, wilderness, unknown address and dungeon use separate scales',async()
     assert.deepEqual(travelPlan(s,c,hall,to).legs.map(l=>l.kind),['town','road']);
     const dungeon='loc.old_crown_catacombs';
     s.places[dungeon].known='reported';
-    assert.equal(travelPlan(s,c,from,dungeon).legs[0].kind,'dungeon');
-    assert.equal(arrivalFloor(s,c,from,dungeon),baseMinutes(s,c,from,dungeon));
+    assert.equal(travelPlan(s,c,from,dungeon).legs[0].name,'Kapellenritt');
+    assert.equal(arrivalFloor(s,c,from,dungeon),10);
+    assert.equal(option(s,dungeon).minutes,10);
+    const room='test-room';
+    s.places[room]={id:room,kind:'interior',parent:dungeon,known:'visited'};
+    assert.equal(travelPlan(s,c,dungeon,room).legs[0].kind,'dungeon');
+    assert.equal(arrivalFloor(s,c,dungeon,room),baseMinutes(s,c,dungeon,room));
     s.places.any={id:'any',kind:'site',name:'A yard',parent:'loc.alderwatch'};
     assert.equal(travelPlan(s,c,hall,'any').minutes,15);
 });
@@ -154,4 +161,38 @@ test('Atlas III · reverse from a saved bend, turn again, book only the remainin
         assert.equal(g.state().clock.minute-start,174);
         assert.equal(g.state().scene.passage,undefined);
     }finally{c.rules.pulse.force=null;}
+});
+
+test('Atlas III · interrupted gate approach and continuation do not enter a room',async()=>{
+    const g=await sample(),id='loc.old_crown_catacombs',start=g.state().clock.minute;
+    inject(g,[{t:'place.updated',d:{id,set:{known:'reported'}}}]);
+    try{
+        for(const arrived of [false,true]){
+            c.rules.pulse.force={open:!arrived,kind:'danger'};
+            await say(g,arrived?'Continue to the gate.':'I walk to the gate of Old Crown Catacombs.',{type:'go',to:id,relation:'approach'});
+            await g.reply(arrived?'You reach the gate.':'The road is cut.',{
+                expected:{1:{arrived,at:arrived?id:null,with:null}},deltas:[]});
+            assert.equal(g.state().clock.minute-start,arrived?10:5);
+            if(!arrived)assert.equal(option(g.state(),id).minutes,5);
+        }
+        assert.equal(g.state().scene.at,id);
+        assert.equal(g.state().scene.passage,undefined);
+    }finally{c.rules.pulse.force=null;}
+});
+test('Atlas III · alternative paths and vehicles use only legal links',async()=>{
+    const s=(await sample()).state();
+    for(const [id,row] of atlasPlaces)if(row.kind==='settlement')applyEvent(s,address(id));
+    const leg=(mode,prefer)=>travelPlan(s,c,from,'town.chalkhill',{mode,prefer});
+    const foot=leg('foot'),quiet=leg('foot','sheltered'),coach=leg('coach');
+    assert.ok(quiet.minutes>foot.minutes);
+    assert.ok(foot.legs.some(l=>l.type==='trail'));
+    assert.ok(!quiet.legs.some(l=>l.type==='trail'));
+    assert.ok(coach.legs.every(l=>ways[l.type].coach));
+    assert.ok(leg('horse').minutes<foot.minutes);
+    assert.equal(ways.pass.coach,undefined);
+    const plan=routePlanner(s,c,{mode:'coach'});
+    for(const [id,row] of atlasPlaces)if(row.kind==='settlement' && id!=='town.alderwatch'){
+        const journey=plan(from,id);
+        if(journey)assert.ok(journey.legs.every(l=>ways[l.type]?.coach));
+    }
 });

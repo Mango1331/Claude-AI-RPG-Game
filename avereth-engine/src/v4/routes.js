@@ -1,7 +1,7 @@
 // Atlas II. Read-only travel estimates in game units. Geometry uses the fixed
 // coordinates of the published plates, never the size/zoom of a rendered map.
 import {anchors,roads} from './routes_data.js';
-import {navigationAddress, fixedAddress} from './geography.js';
+import {navigationAddress, fixedAddress, atlasPlaces, parentOf} from './geography.js';
 import {knownPlace} from './place_book.js';
 import {settlementOf} from './domain.js';
 import {dungeonOf} from './dungeon.js';
@@ -17,13 +17,34 @@ function measure(kind,length){
     const scale=scales[kind],km=length/scale.unitsPerKm;
     return {kind,km,minutes:Math.max(scale.min,5*Math.round(12*km/scale.kph))};
 }
+// Relative exposure is public road character, never a hidden local danger
+// rating. Speeds are km/h. An absent speed explicitly excludes that mode.
+export const ways={
+    highway:{label:'Handelsstraße',foot:5,horse:10,coach:8,exposure:.7},
+    country:{label:'Landstraße',foot:5,horse:8,coach:6,exposure:1},
+    forest:{label:'Waldweg',foot:4,horse:6,exposure:1.3},
+    trail:{label:'Schmaler Pfad',foot:3.5,exposure:1.45},
+    pass:{label:'Passweg',foot:3,horse:4,exposure:1.6},
+    wild:{label:'Wildnis',foot:3,exposure:1.5},
+    overland:{label:'Landweg geschätzt',foot:3,exposure:1.25},
+    town:{label:'Stadtweg',foot:4,exposure:.35},
+};
+function roadType(name,spans){
+    if(/straße|markt|Postweg|Salzzug/i.test(name))return 'highway';
+    if(/pass|treppe|grat|stufen|kamm|Kalkhöhen|Fjordhang/i.test(name))return 'pass';
+    if(/pfad|steig|steg|tritt/i.test(name))return 'trail';
+    if(/tann|hain/i.test(name) || spans.every(([,id])=>['w','p'].includes(atlasPlaces.get(id)?.biome)))return 'forest';
+    return 'country';
+}
+const gate=id=>atlasPlaces.get(id)?.type==='D';
 const graph=new Map();
-for(const [index,[a,b,land,name,points]] of roads.entries()){
+for(const [index,[a,b,land,name,points,spans]] of roads.entries()){
     const length=points.slice(1).reduce((d,p,i)=>d+distance(points[i],p),0);
+    const type=roadType(name,spans),km=length/scales.road.unitsPerKm;
     for(const reverse of [false,true]){
         const [from,to]=reverse?[b,a]:[a,b];
         if(!graph.has(from))graph.set(from,[]);
-        graph.get(from).push({...measure('road',length),from,to,land,name,index,reverse});
+        graph.get(from).push({kind:'road',type,km,minutes:duration(type,km,'foot'),from,to,land,name,index,reverse});
     }
 }
 // Fractions refer to the full printed arc in the direction of travel.
@@ -59,18 +80,27 @@ export function geometry(leg){
 
 // Dijkstra on published links only. The pass junctions are geometry,
 // never player-visible places. A hidden stop cannot unlock a shortcut.
-function paths(start,allowed){
-    const best=new Map([[start,{minutes:0,legs:[]}]]),queue=new Set([start]);
+function duration(type,km,mode){
+    const speed=ways[type][mode];
+    return speed?Math.max(scales.road.min,5*Math.round(12*km/speed)):null;
+}
+function paths(start,allowed,mode,prefer){
+    const cost=leg=>prefer==='sheltered'?leg.minutes*ways[leg.type].exposure:leg.minutes;
+    const best=new Map([[start,{score:0,legs:[]}]]),queue=new Set([start]);
     while(queue.size){
         let key;
-        for(const id of queue)if(!key || best.get(id).minutes<best.get(key).minutes)key=id;
+        for(const id of queue)if(!key || best.get(id).score<best.get(key).score)key=id;
         queue.delete(key);
         const path=best.get(key);
-        for(const leg of graph.get(key)||[]){
+        if(key!==start && gate(key))continue; // a gate is never a through road
+        for(const edge of graph.get(key)||[]){
+            const minutes=duration(edge.type,edge.km,mode);
+            if(!minutes)continue;
+            const leg=mode==='foot'?edge:{...edge,minutes};
             if(!leg.to.startsWith('@') && !allowed.has(leg.to))continue;
-            const minutes=path.minutes+leg.minutes;
-            if((best.get(leg.to)?.minutes??Infinity)<=minutes)continue;
-            best.set(leg.to,{minutes,legs:[...path.legs,leg]});
+            const score=path.score+cost(leg);
+            if((best.get(leg.to)?.score??Infinity)<=score)continue;
+            best.set(leg.to,{score,legs:[...path.legs,leg]});
             queue.add(leg.to);
         }
     }
@@ -89,10 +119,19 @@ function end(s,id){
     const address=navigationAddress(s,id);
     const street=address && ['ward','service'].includes(address.type);
     const local=street?anchors[address.id]:null;
-    const main=city || address?.id;
+    const main=gate(address?.id)?address.id:city || address?.id;
     // The start is outside the wall. Loose addresses use only the town
     // anchor on departure, never an invented street on a city plan.
-    return {town,city,local,main,p:anchors[main],centre:id===town || id===town+'.verge'};
+    return {town,city,local,main,terrain:parentOf(atlasPlaces.get(main)?.kind==='settlement'?atlasPlaces.get(atlasPlaces.get(main).detail):address,'wilderness')?.biome,p:anchors[main],centre:id===town || id===town+'.verge'};
+}
+// Estimate a detour from known endpoints only. No hidden road search,
+// unnamed straight-line geometry or invented intermediate biomes.
+function crossCountry(a,b){
+    const drag=t=>t && 'hrivco'.includes(t)?1.45:t && 'pwml'.includes(t)?1.2:1;
+    const factor=1.3*(drag(a.terrain)+drag(b.terrain))/2;
+    const leg=measure('wild',distance(a.p,b.p)*factor);
+    if(a.city && b.city)leg.kind='overland';
+    return leg;
 }
 const access=a=>a.local?[measure('town',distance(a.local,[750,550]))]:[];
 const sum=legs=>legs.reduce((n,l)=>n+l.minutes,0);
@@ -104,38 +143,41 @@ function itinerary(from,to,legs,paid=0){
 
 // One short-lived search per origin for a menu. No cache across a fold,
 // a changed discovery, a swipe, or another campaign.
-export function routePlanner(s,content){
+export function routePlanner(s,content,{mode='foot',prefer='fast'}={}){
     let allowed;
     const trees=new Map();
     function road(a,b){
         if(!allowed){
             allowed=new Set();
-            for(const p of Object.values(s.places))if(p.kind==='settlement' && knownPlace(s,p.id)){
+            for(const p of Object.values(s.places))if(knownPlace(s,p.id) && (p.kind==='settlement'||gate(p.atlas)||p.dungeon?.real)){
                 const key=fixedAddress(s,p.id)?.id;
                 if(key)allowed.add(key);
             }
         }
         if((!a.startsWith('@')&&!allowed.has(a))||(!b.startsWith('@')&&!allowed.has(b)))return;
-        if(!trees.has(a))trees.set(a,paths(a,allowed));
+        if(!trees.has(a))trees.set(a,paths(a,allowed,mode,prefer));
         return trees.get(a).get(b)?.legs;
     }
     function plan(from,to){
         if(!knownPlace(s,from)||!knownPlace(s,to))return null;
         const base=baseMinutes(s,content,from,to);
         const fallback=kind=>itinerary(from,to,[{kind,minutes:base}]);
-        if(dungeonOf(s,from)||dungeonOf(s,to)||!base)return fallback('dungeon');
-        const a=end(s,from),b=end(s,to);
+        const start=dungeonOf(s,from),goal=dungeonOf(s,to);
+        if(!base || (start && start===goal))return fallback('dungeon');
+        const a=end(s,start||from),b=end(s,goal||to);
+        if((start && (!gate(a.main)||!knownPlace(s,start))) ||
+           (goal && (!gate(b.main)||!knownPlace(s,goal))))return fallback('dungeon');
         if(a.town && a.town===b.town){
             if(!a.city || !(a.local||a.centre) || !(b.local||b.centre))return fallback('estimate');
             const length=distance(a.local||[750,550],b.local||[750,550]);
             return itinerary(from,to,[measure('town',length)]);
         }
         if(!a.p||!b.p||a.main===b.main)return fallback('estimate');
-        const route=a.city && b.city && road(a.city,b.city);
+        const route=road(a.main,b.main);
+        if(!route && mode!=='foot')return null;
         // No path can be drawn from two anchors alone. An overland
         // estimate carries time and distance, never a line or a stop.
-        const legs=route || [measure(a.city&&b.city?'road':'wild',distance(a.p,b.p))];
-        if(!route && legs[0].kind==='road')legs[0].kind='overland';
+        const legs=route || [crossCountry(a,b)];
         return itinerary(from,to,[...access(a),...legs,...access(b)]);
     }
     function restore(saved){
@@ -155,7 +197,7 @@ export function routePlanner(s,content){
     }
     function turn(saved,original,to){
         const b=end(s,to);
-        if(!b.city)return;
+        if(!b.city && !gate(b.main))return;
         let spent=saved.paid;
         for(const leg of original.legs){
             if(spent>leg.minutes){spent-=leg.minutes;continue;}
@@ -171,7 +213,7 @@ export function routePlanner(s,content){
             ];
             let best;
             for(const exit of exits){
-                const tail=road(exit.to,b.city);
+                const tail=road(exit.to,b.main);
                 if(!tail)continue;
                 const route=itinerary(saved.at,to,[...(exit.minutes?[exit]:[]),...tail,...access(b)]);
                 if(!best || route.minutes<best.minutes)best=route;
@@ -181,6 +223,7 @@ export function routePlanner(s,content){
     }
     return (at,to)=>{
         const saved=s.scene?.passage;
+        if(saved && mode!=='foot')return null;
         if(saved && saved.at===at && at===s.scene.at && knownPlace(s,to) && knownPlace(s,saved.to)){
             const original=restore(saved);
             if(original && original.total===saved.total && signature(original)===saved.path){
@@ -194,7 +237,7 @@ export function routePlanner(s,content){
         return plan(at,to);
     };
 }
-export const travelPlan=(s,content,from,to)=>routePlanner(s,content)(from,to);
+export const travelPlan=(s,content,from,to,options)=>routePlanner(s,content,options)(from,to);
 const signature=plan=>plan.legs.map(l=>l.index??l.kind).join('/');
 export function passageAt(plan,at,minutes){
     if(!plan || !minutes || !plan.legs.length || plan.legs[0].kind==='dungeon')return null;

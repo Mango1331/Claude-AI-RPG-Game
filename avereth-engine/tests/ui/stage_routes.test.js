@@ -77,6 +77,8 @@ test('City, wilderness, unknown address and dungeon use separate scales',async()
     assert.equal(travelPlan(s,c,from,dungeon).legs[0].name,'Kapellenritt');
     assert.equal(arrivalFloor(s,c,from,dungeon),10);
     assert.equal(option(s,dungeon).minutes,10);
+    assert.ok(option(s,dungeon).tags.includes('10 Min.'));
+    assert.doesNotMatch(option(s,dungeon).sub,/Min\./);
     const room='test-room';
     s.places[room]={id:room,kind:'interior',parent:dungeon,known:'visited'};
     assert.equal(travelPlan(s,c,dungeon,room).legs[0].kind,'dungeon');

@@ -155,7 +155,10 @@ export function travelOptions(s, content) {
             if(plan && plan.legs[0]?.kind!=='dungeon'){
                 o.minutes=plan.minutes;
                 const duration=(plan.paid?'noch ':'')+plan.minutes+' Min.';
-                o.sub=[o.sub,duration].filter(Boolean).join(' · ');
+                // Keep the compact rank line on dungeon cards. Time is
+                // visible beside the other badges in both travel views.
+                if(o.gate)o.tags=[...(o.tags||[]),duration];
+                else o.sub=[o.sub,duration].filter(Boolean).join(' · ');
             }
         }
         options.push({ tags: [], sub: '', rank: options.length, ...o });

@@ -2,9 +2,22 @@
 
 **Implementierung** · [experiment/299-living-stage](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/experiment/299-living-stage) · [4d271a3a9](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/4d271a3a95d25dd651a076abf65d19afe0fba86b)<br>
 **Basis** · `experiment/211-openrouter-helper-single-runner` auf `6a32b6ca84411155c0ee287c559ead4650489c2f`, Version .298. Die 299 ist die Nummer des Versuchs. Keine Änderung der Versionsdateien oder Produktreferenzen.<br>
-**Vergleich** · [Gesamtdiff](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/6a32b6ca84411155c0ee287c559ead4650489c2f...4d271a3a95d25dd651a076abf65d19afe0fba86b) · [Liste aller 42 Dateien](Dateien.txt)
+**Vergleich** · [Gesamtdiff](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/6a32b6ca84411155c0ee287c559ead4650489c2f...14a7c81dd2a6465e38875e9297a7c4c253ac9f86) · [Liste aller 43 Dateien einschließlich Navi](Dateien.txt)
 
-## Gezielte Abnahme
+## Nachtrag zur simulierten Reisekarte
+
+[Reisestand 14a7c81dd](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/14a7c81dd2a6465e38875e9297a7c4c253ac9f86) · [43 von 43 gezielten Tests bestanden](Tests-Navi.txt). Die ursprünglichen 193 Tests unten gehören zur vorherigen Fassung. Die Ergebnisse überlappen sich und werden nicht addiert.
+
+Die neue Darstellung in `world/navigator.js` nutzt Zoom, einen blauen Richtungspfeil und eine nachgeführte Kamera. `presentation.js`, `frame.js` und `world/pocket.js` greifen während der Reise auf den vorhandenen Abfahrtsstand zu. Die Animation gehört zur Anzeige und wird beim Ausblenden entsorgt. Die Steuerung berücksichtigt reduzierte Bewegung. `frame.css` hält bei der Fahrt den Platz für den Zielnamen frei. `stage_pocket.test.js` und `stage_living_browser.test.js` prüfen unter anderem Gegenrichtung, unbekannte Zwischenorte, den Fall ohne direkte Verbindung, Bewegungs- und Zoomwechsel, Ausblenden, Überspringen und das Ausbleiben einer fingierten Ankunft auch nach einer simulierten Stunde.
+
+Der neue [Film](filme/gate.mp4) und das [Bild](bilder/gate.jpg) zeigen die vollständige Bühnenprobe mit simulierter Erzählphase. Eine reale ST-Sitzung und Modellaufrufe waren dafür nicht erforderlich. Reproduktion im Verzeichnis `avereth-engine` mit Browserabhängigkeiten wie unten.
+
+```sh
+node --test --test-concurrency=2 tests/ui/stage_pocket.test.js tests/ui/stage_presentation.test.js tests/ui/stage_voyage.test.js tests/ui/stage_living.test.js tests/ui/stage_living_browser.test.js tests/ui/stage_world.test.js tests/ui/stage_atlas.test.js tests/ui/stage_atlas_round2.test.js tests/ui/stage_atlas_round3.test.js tests/ui/stage_resident.test.js tests/ui/stage_polish.test.js
+node tools/living_stage/capture.mjs ./navi-aufnahmen gate
+```
+
+## Gezielte Abnahme des Ausgangsstands
 
 **193 von 193 Tests bestanden**, 0 Fehler, 0 übersprungen, 0 abgebrochen. Auf dem oben genannten Abschlusscommit liefen alle 46 `stage_*.test.js` und drei angrenzende HUD-Dateien in rund 104,5 Sekunden. [Protokoll](Tests.txt). Zusätzlich war `git diff --check` gegen die Basis sauber. Keine historischen Testsammlungen oder kostenpflichtigen Modellaufrufe.
 

@@ -27,6 +27,7 @@ avereth-engine/src/ui/stage/surface.js
 avereth-engine/src/ui/stage/voyage.css
 avereth-engine/src/ui/stage/voyage.js
 avereth-engine/src/ui/stage/world/layout.js
+avereth-engine/src/ui/stage/world/navigator.js
 avereth-engine/src/ui/stage/world/pocket.js
 avereth-engine/src/ui/stage/world/projection.js
 avereth-engine/src/ui/stage/world/view.js

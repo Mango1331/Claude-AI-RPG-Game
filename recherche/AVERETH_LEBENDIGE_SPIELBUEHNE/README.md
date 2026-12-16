@@ -1,6 +1,6 @@
 # Avereth · Spielgefühl II
 
-**Sichtungsstand vom 16. Dezember 2026** · [Experiment 299](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/4d271a3a95d25dd651a076abf65d19afe0fba86b/avereth-engine) · Basis [A0 .298](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/6a32b6ca84411155c0ee287c559ead4650489c2f)
+**Sichtungsstand vom 16. Dezember 2026** · [Experiment 299](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/14a7c81dd2a6465e38875e9297a7c4c253ac9f86/avereth-engine) · Basis [A0 .298](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/6a32b6ca84411155c0ee287c559ead4650489c2f)
 
 **Meine Empfehlung** ist, zuerst die wiedererkennbaren Bewohner, die Gesten auf der bestehenden Bühne, die Reisekarte und das breitere Kampffeld gemeinsam zu sichten. Die Vormerkung im Weltabgleich verdient eine eigene Probe in einer realen SillyTavern-Sitzung. Es gibt keine Übernahmeentscheidung und keine Änderung des Produktstands oder des Kanons.
 
@@ -10,7 +10,7 @@
 
 ### In drei Minuten durch die Probe
 
-1. **[Gildenhalle](bilder/guild.jpg) → [Reisefilm](filme/gate.mp4)**. Sera steht in der Halle ganz rechts. Auf der Straße läuft sie mit demselben Haarknoten und Mantel hinter Dann. Die Karte hat bewusst keinen beweglichen Punkt.
+1. **[Gildenhalle](bilder/guild.jpg) → [Reisefilm](filme/gate.mp4)**. Sera steht in der Halle ganz rechts. Auf der Straße läuft sie mit demselben Haarknoten und Mantel hinter Dann. Während die Gruppe läuft, zoomt die Karte auf die Kronstraße. Der blaue Pfeil zieht eine Spur hinter sich her.
 2. **[Gespräch an der Kapelle](filme/watch.mp4) → [Spurensuche](filme/road.mp4) → [Lesen im Standbild](bilder/lane.jpg)**. Auf Hände, Blick und Pausen achten. Die rechte Spalte bleibt lesbar. Keine dieser Bewegungen bestätigt einen Fund oder erteilt eine Zusage.
 3. **[Feuerlanze](filme/duel.mp4) → [Nahkampf](filme/steel.mp4)**. Die Vorbereitung führt bis zum Kontakt. Anschließend [Vormerkung](bilder/plan.jpg), [Freigabe](bilder/check.jpg) und [normalen Entwurf](bilder/draft.jpg) vergleichen.
 4. **[Eine Ration am Stand](filme/trade.mp4)**. Ware und Betrag stammen aus einem lokalen Beleg. Für [Gildenbeitritt](bilder/seal.jpg) und [Auftragsannahme](bilder/contract.jpg) genügt eine kurze Bewegung des Siegels.
@@ -61,17 +61,25 @@ Glut und gebogene Lichtspuren sammeln sich an der Zauberhand. Vollständige Abso
 
 | Variante | Wozu sie sich eignet | Einschränkung |
 |---|---|---|
-| [Links während der Reise](bilder/gate.jpg) | Ausgangsgebiet und bekanntes Ziel im gemeinsamen Blatt, ohne die Laufrichtung zu verdecken. **Empfohlener Standard.** | Die Karte erscheint erst bei einem zugeordneten Reiseplan. |
+| [Links während der Reise](bilder/gate.jpg) | Nahzoom und mitwandernde Kamera begleiten die Reise. **Empfohlener Standard.** | Die Karte erscheint erst bei einem zugeordneten Reiseplan. |
 | [Rechts, klein](bilder/cave.jpg) | Schnell zu überblicken. Der goldene Diamant kennzeichnet ein bekanntes Auftragsziel oder die Abgabe. | Lange Namen werden gekürzt. Im [kleineren Fenster](bilder/compact.jpg) erhält die Karte Platz neben der Ausrüstung. |
 | [Unter den Werten, groß](bilder/guild.jpg) | Gut lesbarer Stadtplan, keine Abdeckung der Figuren. Bei der Reise wechselt sie nach links. | Bei hoher Seitenspalte muss gegebenenfalls gescrollt werden. |
 
 Die Karte öffnet den Atlas. **×** blendet sie bis zur erneuten Auswahl unter ⚙ aus. Sie weicht während des Kampfes, der Erstellung und der Tresenansicht. Die schwebende Karte entfällt bei höchstens 570 Pixeln Feldbreite. Einstellungen liegen lokal im Browser.
 
-Die Darstellung verwendet dieselbe gefilterte Projektion, Blätter und Anker wie der Weltatlas. Türkis bezeichnet einen kartierten Ort oder sein belegtes Gebiet, Orange das bekannte Reiseziel und Gold bekannte Aufträge. Am Osttor von Alderwatch gibt es keine genaue Adresse im Stadtplan. Auf dem Landesblatt ist die Stadt selbst bekannt. Nur diese wird als Ausgangsgebiet verwendet. Bei ausschließlich bekanntem Reich bleibt der Punkt aus. Die Karte enthält maximal fünf verschiedene Markierungen. Sie berechnet weder Entfernung noch Route. Erst ein bestätigter Ortswechsel kann den Standort weiterführen. Unterbrechungen bleiben bei der bestehenden Auswertung.
+### Reisekarte wie im Navi
+
+[Neue Fahrt auf der Kronstraße](filme/gate.mp4) · [Frühere statische Variante zum Vergleich](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/ba6bf1dfd6104f73e97522365a8ee995c66505e7/recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/filme/gate.mp4)
+
+Der Nutzer wünscht eine **simulierte Reise während der Erzählung**. Die Ansicht zeigt zuerst die Strecke, zoomt auf etwa das Fünffache und folgt dem blauen Richtungspfeil. Die blaue Linie dahinter wächst mit. Ein langer Erzählzug lässt den Pfeil allmählich langsamer werden. Die Szene kann jederzeit übersprungen oder abgebrochen werden. Ein Ergebnis hat sofort Vorrang. Die Animation bestimmt weder Reisedauer noch Aufenthaltsort oder Ankunft.
+
+Wenn ein direktes öffentlich sichtbares Straßenstück zwischen bekannten Orten eindeutig passt, verwendet die Karte dessen Verlauf und die vorhandenen Atlasbilder. Im Film sind das die beiden Stadtanker von Alderwatch und Crownheart auf der Kronstraße. Die Bewegung dazwischen ist illustrativ. Der Zusatz „simuliert“ macht das kenntlich. Für fehlende oder mehrdeutige Verbindungen erscheint eine eigene Wegskizze ohne geografische Verortung. Sie fügt dem Atlas weder eine Straße noch einen Ort hinzu.
+
+Bei reduzierter Bewegung bleibt die Übersicht statisch. Außerhalb der Reise bleiben die gewöhnlichen Markierungen bestehen. Türkis bezeichnet einen Ort oder das bekannte Gebiet, Orange das Ziel und Gold bekannte Aufträge. Die genaue Position des Osttors in Alderwatch ist unbekannt. Die Stadt selbst ist als Gebiet bekannt.
 
 [Atlas III · Alder Vale](bilder/atlas-iii.jpg) und [Atlas IV · Bell Vale](bilder/atlas-iv.jpg) zeigen auf Wunsch angrenzende Gebiete im Buchrand. Die Auswahl wechselt das Blatt. Sie löst keine Reise aus. Berücksichtigt werden sichtbare Geschwisterflächen mit einem identischen Grenzsegment. Sich berührende Ecken reichen nicht aus. Unterschiedlich unterteilte Kanten und Übergänge über den Rand eines Elternblatts können fehlen. Die konservative Auslassung ist einer nur geschätzten Verbindung vorzuziehen.
 
-**Später prüfen** · Eine Markierung letzter bestätigter Etappen wäre interessant, sobald der Atlas belastbare Zwischenpunkte liefert. Eine dauerhafte Karte im Kampf, künstlich wandernde Pins, zusätzliche Standardorte und aus Text erratene Wege sind zurückgestellt. Der parallele [Gesamtgegenreview](../AVERETH_GESAMTARCHITEKTUR_298_CLAUDE/GPT_GESAMTGEGENREVIEW.md) und die dort diskutierten Architektur- und Ortsfragen bleiben getrennt.
+**Später prüfen** · Eine Markierung letzter bestätigter Etappen wäre interessant, sobald der Atlas belastbare Zwischenpunkte liefert. Eine dauerhafte Karte im Kampf, zusätzliche Standardorte und aus Text erratene Wege sind zurückgestellt. Der parallele [Gesamtgegenreview](../AVERETH_GESAMTARCHITEKTUR_298_CLAUDE/GPT_GESAMTGEGENREVIEW.md) und die dort diskutierten Architektur- und Ortsfragen bleiben getrennt.
 
 ## Lokale Probe
 
@@ -86,6 +94,8 @@ node tools/living_stage/lab.mjs
 
 [Lokale Bühne öffnen](http://127.0.0.1:39299/). Im Kopf eine Szene wählen, „Abspielen“ drücken und bei Bedarf „Beenden“. Die beiden Duelle beruhen auf synthetischen Testbegegnungen, die anderen Beispiele auf archivierten Testdaten. ⚙ schaltet Alltag, Minimap, Kampfstil und Bewegung um. Nach dem Wechsel einer Bewegungsvariante erneut abspielen. Die Schaltfläche „Offline“ ist absichtlich deaktiviert. Ein Neuladen verwirft die Testeingaben. Mit Strg+C den Server beenden.
 
+**Navi ausprobieren** · „Stadttor · Reise“ wählen, unter ⚙ die Minimap „Auf Reisen · links“ und Bewegung „Animiert“ einstellen und „Abspielen“ drücken. Für den Vergleich mit der statischen Karte auf „Reduziert“ wechseln und erneut abspielen.
+
 **Empfohlener Bedienversuch** · „Gruppe · Weltabgleich“ öffnen, abspielen, Fähigkeit 2 und den Ossuary Lord wählen. „Abgleich abschließen“ drücken. Die Vormerkung prüfen, dann „Als Entwurf prüfen“. Im zweiten Durchgang stattdessen „Beenden“ wählen. Für die Atlasprobe „Katakomben“ und die kleine Karte wählen, auf die Karte klicken, „Mein Standort“ und „Angrenzende Gebiete“ öffnen. Eine Ebene zurück führt auf das Landschaftsblatt.
 
-Um auf den dokumentierten Stand zurückzugehen, im separaten Klon den Commit `4d271a3a95d25dd651a076abf65d19afe0fba86b` auswählen. Für diese Probe ist keine Aktualisierung von SillyTavern erforderlich.
+Um auf den dokumentierten Stand zurückzugehen, im separaten Klon den Commit `14a7c81dd2a6465e38875e9297a7c4c253ac9f86` auswählen. Für diese Probe ist keine Aktualisierung von SillyTavern erforderlich.

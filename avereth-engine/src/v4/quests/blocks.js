@@ -37,7 +37,7 @@ import { featureEvent } from '../features.js';
 import { headOf, countShort, tallyText, clearCreditKey, huntRuleText, huntDangerText, defeatTally } from '../guild.js';
 import { objectiveAnchor, recoverableWhy } from '../contract_terms.js';
 import { wornByPc, goneForGood, findAnchor } from '../anchors.js';
-import { normText } from '../../util.js';
+import { normText, slug } from '../../util.js';
 import { plural, placeOfAtlas } from './core.js';
 
 /** The registered blocks by id. */
@@ -345,26 +345,42 @@ for (const drive of [false, true]) defineBlock({
     result: o => `${o.where} free${drive ? ' without deaths' : ''}`,
 });
 
+// The asset outlives a listing. Never overwrite a story feature or resurrect a cleared obstacle.
+function fieldAsset(s, site, name) {
+    const id = `feature.field.${site}.${slug(name)}`;
+    const existing = s.features[id];
+    if (existing && (existing.at !== site || existing.name !== name || !existing.work))
+        return { error: 'feature identity occupied' };
+    if (Object.values(s.features).some(x => x.at === site && x.id !== id && normText(x.name) === normText(name)))
+        return { error: 'independent feature at this site' };
+    if (existing && !['active', 'passed'].includes(existing.status)) return { error: 'no longer available' };
+    return { id, existing };
+}
+function featureWhy(w, p) {
+    const site = p.site.place || placeOfAtlas(w.s, p.site.atlas);
+    return site ? fieldAsset(w.s, site, p.what).error : null;
+}
 function bookFeature(b, p) {
     const f = fieldSite(b, p);
     if (f.error) return f;
-    const feature = 'feature.' + f.work;
-    b.emit(featureEvent({ id: feature, at: f.site, name: p.what, kind: 'obstacle', hidden: false, status: 'active',
-        stat: p.stat || 'STR', difficulty: 'easy', work: f.work, since: { turn: b.s.turn, minute: b.s.clock.minute } }));
+    const { id: feature, existing, error } = fieldAsset(b.s, f.site, p.what);
+    if (error) return { error };
+    if (!existing) b.emit(featureEvent({ id: feature, at: f.site, name: p.what, kind: 'obstacle', hidden: false, status: 'active',
+        stat: p.stat || 'STR', difficulty: 'easy', work: feature, since: { turn: b.s.turn, minute: b.s.clock.minute } }));
     b.add({ ...f, block: p.block, feature, what: p.what, presence: !!p.presence, animal: p.animal || null });
 }
 defineBlock({
-    id: 'DISABLE', label: 'Beseitigen', anchor: 'site', book: bookFeature, keys: fieldKeys('feature'),
-    acceptWhy: (s, content, q, o) => ['disabled', 'destroyed'].includes(s.features[o.feature]?.status) ? 'already cleared' : null,
+    id: 'DISABLE', label: 'Beseitigen', anchor: 'site', book: bookFeature, why: featureWhy, keys: fieldKeys('feature'),
+    acceptWhy: (s, content, q, o) => !['active', 'passed'].includes(s.features[o.feature]?.status) ? 'already cleared' : null,
     evaluate: (s, content, q, o) => ['disabled', 'destroyed'].includes(s.features[o.feature]?.status)
         ? met(o.feature, o.work) : none('the obstacle still stands'),
     line: o => `DISABLE ${o.what} at ${o.where} (passing alone does not count)`,
     result: o => `${o.what} removed`,
 });
 defineBlock({
-    id: 'KEEP', label: 'Schützen', book: bookFeature, keys: fieldKeys('kept'),
+    id: 'KEEP', label: 'Schützen', book: bookFeature, why: featureWhy, keys: fieldKeys('kept'),
     observe: (s, c, q, o, emit, event, end) => { if (o.presence) dutyEvents(s, c, q, o, emit, event, end); },
-    acceptWhy: (s, content, q, o) => s.features[o.feature]?.status === 'destroyed' ? 'already destroyed' : null,
+    acceptWhy: (s, content, q, o) => !['active', 'passed'].includes(s.features[o.feature]?.status) ? 'protection target unavailable' : null,
     evaluate(s, content, q, o) {
         const a = s.anchors[objectiveAnchor(q, o)];
         const ref = a?.bound?.self?.ref;

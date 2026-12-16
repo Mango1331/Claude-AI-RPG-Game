@@ -1,5 +1,6 @@
 // Frames only. One site per population area where needed, never invent a species to fill a board.
 import { hallOfSettlement } from '../../domain.js';
+import { atlasPlaces } from '../../geography.js';
 import { regionalProfiles } from '../../habitats.js';
 
 const ranks = ['Novice', 'Proven'];
@@ -23,11 +24,34 @@ function locations(w) {
     return rows;
 }
 
+// Use named landmarks first. In regions without a suitable landmark, use only
+// compatible terrain (atlas biome codes). Never turn a shrine into a workshop.
+const works = ['farm', 'mill', 'kiln', 'pit', 'lodge'];
+const route = [['ford', 'mill', 'farm', 'tent', 'lodge'], ['a', 'e', 'u', 'b', 'w', 'p', 'r']];
+const settings = {
+    reclaim: [works, ['w', 'p', 'r']],
+    guard: [['farm', 'orchard', 'F'], ['a', 'e', 'u']],
+    drive: [['farm', 'hut', 'lodge', 'tent'], ['a', 'e', 'u', 'b']],
+    escort: [[...works, 'tent', 'ford'], ['a', 'e', 'u']],
+    rescue: [['F', 'H', 'hut', 'tent', 'root', 'tree', 'cave'], ['w', 'p', 'u', 'e', 'r', 'h']],
+    capture: [['F', 'H', 'tree', 'cave', 'pool'], ['w', 'p', 'u', 'e', 'r', 'h', 'm', 'a', 'b']],
+    open: route, interrupt: route,
+};
+function suitable(w, id) {
+    const [landmarks, terrain] = settings[id];
+    const rows = locations(w);
+    const named = rows.filter(({ site }) => landmarks.includes(site.type === 'site' ? site.detail : site.type));
+    return named.length ? named : rows.filter(({ site }) => {
+        const row = atlasPlaces.get(site.atlas);
+        return row?.type === 'wild' && terrain.includes(row.biome);
+    });
+}
+
 function local(id, frame) {
     return { id, ranks, weight: 1, offers(w) {
         const hall = hallOfSettlement(w.s, w.branch);
         if (!hall) return [];
-        const rows = locations(w);
+        const rows = suitable(w, id);
         return rows.map(({ site, pop }) => {
             const key = site.atlas || site.place;
             const at = (block, fields, identity) => ({ block, site, keys: [`site:${key}`, `${identity}:${key}`], ...fields });
@@ -45,7 +69,8 @@ function local(id, frame) {
 
 export default [
     local('reclaim', ({ at, animal, site }) => {
-        const asset = site.detail === 'mill' || site.name.includes('Press') ? 'the pressing gear' : 'the timber winch';
+        const asset = site.detail === 'mill' ? 'the mill gearing' : site.detail === 'farm' ? 'the pressing gear' :
+            atlasPlaces.get(site.atlas)?.biome === 'r' ? 'the quarry hoist' : 'the timber winch';
         return { title: 'The occupied yard', client: 'the yard foreman', why: 'the crew needs its machinery back intact',
             parts: [at('FREE', { animal, count: animal.levels[0] < 4 ? 2 : 1 }, 'occupied'), at('KEEP', { what: asset }, 'kept')] };
     }),
@@ -69,10 +94,13 @@ export default [
         title: 'Keep them off the drying racks', client: 'the tanners', why: 'drive them away alive before the hides are laid out',
         parts: [at('DRIVE', { animal, count: 1, window: { judge: 'at', end: travel + 120 } }, 'occupied')],
     })),
-    local('open', ({ at }) => ({
-        title: 'Clear the haul road', client: 'the hauliers', why: 'the carts cannot get past the fallen trees',
-        parts: [at('DISABLE', { what: 'the jammed logs', stat: 'STR' }, 'feature')],
-    })),
+    local('open', ({ at, site }) => {
+        const rocks = ['r', 'u'].includes(atlasPlaces.get(site.atlas)?.biome);
+        return {
+            title: 'Clear the haul road', client: 'the hauliers', why: 'the carts cannot get past the blockage',
+            parts: [at('DISABLE', { what: rocks ? 'the fallen rocks' : 'the jammed logs', stat: 'STR' }, 'feature')],
+        };
+    }),
     local('interrupt', ({ at, travel }) => ({
         title: 'Before the next convoy', client: 'the drovers', why: 'someone has signalled an unsafe detour',
         parts: [at('DISABLE', { what: 'the false signal', stat: 'INT', window: by(travel) }, 'feature')],

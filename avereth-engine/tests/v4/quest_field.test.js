@@ -9,7 +9,7 @@ import { validateState } from '../../src/validate.js';
 import { following } from '../../src/party.js';
 import { today } from '../../src/v4/domain.js';
 import { FAMILIES, bookOffer, worldView, contractKeys, offerWhy } from '../../src/v4/quests/index.js';
-import { acceptContract, completeContract, impossibleEvents } from '../../src/v4/guild.js';
+import { acceptContract, completeContract, impossibleEvents, listingsGone } from '../../src/v4/guild.js';
 import { goalState, latchEvents, watchWindows, windowEvents } from '../../src/v4/objectives.js';
 import { nativeAction } from '../../src/v4/native_actions.js';
 import { fieldOptions, occupation, ward } from '../../src/v4/field.js';
@@ -240,4 +240,58 @@ test('a second supply contract must find fresh units at settlement', () => {
     settle();
     assert.equal(completeContract(s, content, s.quests[other.id], emit, { c: true }).ok, false);
     assert.equal(s.objects['obj.shared'].qty, 1);
+});
+
+test('expired and withdrawn postings share one real asset, including its history and permanent loss', () => {
+    for (const family of ['open', 'guard', 'reclaim', 'interrupt']) {
+        const s = structuredClone(base);
+        const need = { branch, rank: 'Novice', day: today(s) };
+        const view = () => worldView(s, content, need);
+        const offer = { ...FAMILIES.find(x => x.id === family).offers(view())[0], family };
+        const events = [];
+        const emit = e => { events.push(e); applyEvent(s, e); };
+        const post = n => bookOffer(s, content, need, offer, 'quest.repeat' + n, emit);
+        const term = n => s.quests['quest.repeat' + n].objectives.at(-1);
+        assert.equal(post(1).error, undefined);
+        const id = term(1).feature;
+        const original = { ...s.features[id], status: 'passed', history: [{ what: 'crossed', turn: 1 }] };
+        emit({ t: 'feature.set', d: { feature: original } });
+        for (const [i, why] of ['expired', 'withdrawn'].entries()) {
+            listingsGone(s, ['quest.repeat' + (i + 1)], why, 'board', emit);
+            assert.equal(offerWhy(view(), offer, new Set()), null);
+            assert.equal(post(i + 2).error, undefined);
+            assert.equal(term(i + 2).feature, id);
+            assert.deepEqual(s.features[id], original);
+        }
+        assert.equal(events.filter(e => e.t === 'feature.set').length, 2);
+        emit({ t: 'feature.set', d: { feature: { ...original, status: family === 'guard' ? 'destroyed' : 'disabled' } } });
+        assert.equal(acceptContract(s, content, s.quests['quest.repeat3'], emit).ok, false);
+        assert.equal(s.quests['quest.repeat3'].status, 'withdrawn');
+        assert.ok(offerWhy(view(), offer, new Set()));
+        const before = events.length;
+        assert.ok(post(4).error);
+        assert.equal(events.length, before);
+        const restored = structuredClone(base);
+        events.forEach(e => applyEvent(restored, e));
+        assert.deepEqual(restored, s);
+        // An independent world feature stays independent even if it matches the notice wording.
+        const other = structuredClone(s);
+        delete other.features[id];
+        other.features.story = { ...original, id: 'story', work: null, hidden: true };
+        assert.ok(offerWhy(worldView(other, content, need), offer, new Set()));
+        assert.ok(bookOffer(other, content, need, offer, 'quest.repeat5', emit).error);
+        assert.equal(events.length, before);
+    }
+});
+
+test('local offers respect atlas landmarks, work sites and passable terrain', () => {
+    const w = worldView(base, content, { branch, rank: 'Novice', day: today(base) });
+    const sites = id => FAMILIES.find(f => f.id === id).offers(w).map(x => x.parts[0].site);
+    assert.ok(sites('reclaim').some(x => x.detail === 'mill'));
+    assert.ok(sites('guard').some(x => x.detail === 'farm'));
+    for (const id of ['reclaim', 'guard', 'open', 'interrupt', 'drive', 'escort']) {
+        assert.ok(sites(id).length);
+        assert.ok(sites(id).every(p => !['R', 'H'].includes(p.type) && !['shrine', 'root'].includes(p.detail)), id);
+    }
+    assert.ok(sites('capture').every(p => !['mill', 'farm', 'shrine'].includes(p.detail)));
 });

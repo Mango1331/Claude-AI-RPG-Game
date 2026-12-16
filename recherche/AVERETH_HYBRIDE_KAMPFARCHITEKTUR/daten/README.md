@@ -4,12 +4,12 @@
 
 | Datei | Inhalt | Art |
 |---|---|---|
-| `kampfregie_replay_zeilen.json` | 93 Kampfeingaben: Quelle, Zugindex, Kategorie (start/mid/end/start_end), Eingabeart, Regie je Modus (`local`, `reason`, `beats`), aufgezeichnete N/X-Aufrufe, ms, Prompt-Tokens, USD, X-Beiträge (`xAdded`) | gemessen (Zählung) + aufgezeichnet (Zeiten) |
-| `kampfregie_replay_ergebnis.json` | Summen je Modus und Quelle; erzählte Züge je Kampf; `combatSince` (Blockgrößen); `hybridClosingOnly`; `localRowsWithX` | abgeleitet |
-| `r7_kampfzuege_ergebnis.json` | erste Messrunde (R7): Kampfzüge, Aufrufe je Zweck, X-Ausbeute, Verwerfungen, Narratorlänge, Varianten A1–B3 | gemessen + geschätzt (Varianten) |
+| `kampfregie_replay_zeilen.json` | 93 Kampfeingaben: Quelle, Zugindex, Kategorie (start/mid/end/start_end), Eingabeart, Regie je Modus `narrated`/`hybrid`/`hybrid_strict`/`mechanical` (`local`, `reason`, `beats`, `seen`), aufgezeichnete N/X-Aufrufe, ms, Prompt-Tokens, USD, `nRan` (Erzähler gelaufen, auch ohne Zeit), `opening` (Eröffnungsrunde), `seal` (Antwort setzte das Gildensiegel), `ended`, X-Beiträge (`xAdded`) | Replay des Regie-Codes `796b7155` (Zählung) + aufgezeichnet (Zeiten) |
+| `kampfregie_replay_ergebnis.json` | Summen je Modus und Quelle (`all`, `iib`, `fix`, `bySrc`): lokal/erzählt, vermiedene Aufrufe (`nCallsAvoided` mit Zeit, `nRanAvoided` gelaufen), ms, Prompt, USD, `openingsLocal`, `sealsDeferred`, Gründe, Beats; erzählte Züge je Kampf (`fightsTold`); `combatSince` (Blockgrößen nach Host-Semantik); `hybridClosingOnly`; `localRowsWithX` | abgeleitet |
+| `r7_kampfzuege_ergebnis.json` | erste Messrunde (R7, inkl. der doppelt gezählten Pilotaufnahme): Kampfzüge, Aufrufe je Zweck, X-Ausbeute, Verwerfungen, Narratorlänge, Varianten A1–B3; für Regie-Zahlen überholt durch die beiden Replay-Dateien | gemessen + geschätzt (Varianten) |
 | `r7_engine_buchungen.json` | welche Events die Engine im Kampf ohne X bucht | gemessen |
 | `r7_perf.json` | Engine-Zeiten der Fixture-Kampfzüge | gemessen |
-| `sandbox_probe_ergebnis.json` | SillyTavern-Probe: 15 Prüfungen, Zeiten, Aufrufe, Engine-Block-Ausschnitte je Zug | gemessen (Mock) |
+| `sandbox_probe_ergebnis.json` | SillyTavern-Probe auf `796b7155`: 17 Prüfungen, Zeiten, Aufrufe jedes Zwecks, Panel und Block vor und nach dem Neuladen, Engine-Block-Ausschnitte je Zug | gemessen (Mock, n = 1) |
 | `sandbox_probe_zeiten.json` | Weltabgleich-Zeitstempel der Probe | gemessen (Mock) |
 
 Die Quell-Aufnahmen bleiben an ihrem Ort (`testrun_10b/openrouter-20261216-ui-naturtest/`, `avereth-engine/tests/v4/fixtures/`). `pilot.gz` ist ausgeschlossen (identisches Präfix von `ivo.gz`).

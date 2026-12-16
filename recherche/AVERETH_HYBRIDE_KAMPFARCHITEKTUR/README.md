@@ -1,7 +1,7 @@
 # Avereth · Hybride Kampfarchitektur: Grundlagenforschung und Experiment „Kampfregie“
 
 **Forschungsbericht · 16.12.2026 · Basis .302 (`experiment/211-openrouter-helper-single-runner` @ `8a79798b`)**
-**Experimentierbranch:** `experiment/hybrid-combat-architecture` (Prototyp, nicht integriert)
+**Experimentierbranch:** `experiment/hybrid-combat-architecture` @ `796b7155` (Prototyp, nicht integriert)
 
 Keine bezahlten Modellaufrufe, keine Integration in den Produktbranch, keine Replay-Migration, keine vollständige historische Testsuite. Handelsforschung und selektive Kontextübernahme sind nicht berührt. Alle Empfehlungen sind Vorschläge für die **unabhängige GPT-Gegenprüfung** und die **Entscheidung des Nutzers**.
 
@@ -12,32 +12,42 @@ Keine bezahlten Modellaufrufe, keine Integration in den Produktbranch, keine Rep
 1. **Die Kampfmechanik braucht kein Modell mehr.**
    - Die Engine löst jede Kampfeingabe vollständig und deterministisch in ≈ 0,1 ms auf. Ein ganzer Kampf mit XP, Beute, Quest und Erinnerung dauert 26 ms.
    - Die Bühne spielt ihn allein aus den Buchungen.
-   - Trotzdem kostet jede Kampfeingabe heute einen Erzähler- und einen Extraktoraufruf hintereinander. Das sind 7,7 s (II-B) bis 38–45 s (persönliches Spiel) Wartezeit je Runde.
-2. **Der Extraktor liefert im Kampf wenig.**
-   - 49–61 % der Kampfantworten bringen keinen Beitrag, Runden in der Kampfmitte ohne Spielertext praktisch nie einen.
+   - Trotzdem kostet jede Kampfeingabe heute einen Erzähler- und einen Extraktoraufruf hintereinander. Das sind im Median 7,7 s (II-B) bis 42 s (persönliches Spiel) Modellzeit je Runde; wie viel davon der Spieler wirklich wartet, ist nicht aufgezeichnet ([03 §3.2](03_MESSUNGEN.md#32-einordnung-geschätzt)).
+2. **Der Extraktor liefert im Kampf wenig, aber nicht nichts.**
+   - 49–61 % der Kampfantworten bringen keinen Beitrag. Von 14 Runden in der Kampfmitte ohne eigene Worte brachten 4 einen, 2 davon mit Weltwert (eine Erinnerung, ein Haken).
    - Was die Welt aus einem Kampf braucht (Tote, XP, Beute, Gold, Quest- und Dungeonfortschritt, Kampferinnerung), bucht die Engine bereits selbst.
    - Wertvoll ist X vor allem am **Kampfende** und bei **eigenen Worten**.
 3. **Das Experiment „Kampfregie“** fügt einen Schritt ein, der nach der Auflösung entscheidet, **wann** eine Runde erzählt wird.
-   - Er liest nur gebuchte Daten: Wendepunkte wie Boss wankt, Begleiter fällt, letzter Gegner, Ansprechbare, Kampfende, Tod, Entwicklung.
+   - Er liest nur gebuchte Daten: Wendepunkte wie Boss schwer verletzt, Begleiter fällt, letzter Gegner, Ansprechbare, Seitenwechsel, Kampfende, Tod, Entwicklung. Jeder Wendepunkt trägt ein Gewicht; der Modus wählt, welche Gewichte erzählt werden.
    - Kein Modell, keine Wortliste.
    - Was an diesem Moment geschieht, bleibt beim Erzähler. Eigene Worte und der Schalter „Runde erzählen“ erzählen immer.
-   - Lokale Runden laufen über den vorhandenen Panel-Pfad von Gilde und Handel. Der nächste erzählte Zug erhält die stillen Runden als kompakten Block `combat_since`.
-   - Umfang: ein neues Modul mit 218 Zeilen, etwa 30 Zeilen Anbindung.
-4. **Ergebnis über das Archiv** (93 Kampfeingaben, 50 Kämpfe):
-   - **Hybrid:** 28 Eingaben lokal, −26 % Modellzeit im Kampf, 78 % der Kämpfe mit genau einer Erzählung.
-   - **Mechanisch:** 78 lokal, −72 %.
-   - Eine lokale Runde ist in der Sandbox schon ohne Modellzeit 3–4,5 s früher ruhig als eine erzählte.
-   - Je Sitzung ist der Effekt klein (3–5 % der Modellzeit), weil Kämpfe im Archiv kurz und selten sind. Der Gewinn liegt in der **Taktzeit des Kampfes**.
-5. **Was verloren geht, ist benannt und klein.**
-   - Im Hybridmodus hätten 4 von 28 lokalen Zügen einen Weltbeitrag aus der Prosa verloren (ein Schwert, ein Horn mit Hornsignal, der Respekt eines Helfers) und einer eine wirksame NPC-Absicht (ein junger Wolf hätte abgewartet).
+   - Lokale Runden laufen über den vorhandenen Panel-Pfad von Gilde und Handel und nur bei aktiver Bühne. Der nächste erzählte Zug erhält die stillen Runden als kompakten, gekappten Block `combat_since`.
+   - Umfang: ein Modul mit 297 Zeilen, ≈ 45 Zeilen Anbindung, keine neue Modellrolle. Ohne Einstellung bleibt alles wie heute (`narrated`, byte-gleich geprüft).
+4. **Ergebnis über das Archiv** (Replay des echten Regie-Codes, 93 Kampfeingaben, 50 Kämpfe):
+
+   | Modus | lokal | Modellzeit im Kampf | Kämpfe mit genau einer Erzählung |
+   |---|---|---|---|
+   | `narrated` (heute) | 0 | 100 % | 44 % |
+   | **`hybrid`** | **21** | **−21 %** | **64 %** |
+   | `hybrid_strict` (Umfang N3: allein gegen Kreaturen) | 11 | −13 % | 60 % |
+   | `mechanical` | 78 | −72 % | 14 % |
+
+   - Eine lokale Runde ist in der Sandbox schon ohne Modellzeit ≈ 2,7–3,0 s früher ruhig als die erzählte Runde desselben Kampfes (n = 1).
+   - Je Sitzung ist der Effekt klein (hybrid 2,7–3,9 % der Modellzeit), weil Kämpfe im Archiv kurz und selten sind. Der Gewinn liegt in der **Taktzeit des Kampfes**.
+5. **Was verloren geht, ist benannt und klein, aber nicht null.**
+   - Im Hybridmodus hätten 4 von 21 lokalen Zügen einen Weltbeitrag aus der Prosa verloren: ein Schwert, ein Horn mit Hornsignal, der Respekt eines Helfers. Eine wirksame NPC-Absicht geht nicht mehr verloren.
+   - Damit sind die Abnahmebedingungen „keine verlorenen relevanten Deltas“ (AP-13) und „gleiche Weltresultate“ (TECH-06) **nicht erfüllt**. Ob die Abweichung hinnehmbar ist, entscheidet der Nutzer ([07 E11](07_ENTSCHEIDUNGEN_UND_INTEGRATION.md)).
+   - Lokale Runden schließen auch spontane NPC-Initiative aus (Flucht, Kapitulation, Abwarten aus der Prosa); sie bleibt an Wendepunkten und am Ende möglich.
    - Das Kampfende bleibt erzählt; dort sitzen die meisten Weltbeiträge (15 von 44 Enden).
-   - Der mechanische Modus verliert das Weltgedächtnis der Kampfenden aus der Prosa (19 von 78).
+   - Der mechanische Modus verliert das Weltgedächtnis der Kampfenden aus der Prosa (19 von 78 lokalen Zügen) und braucht vor jeder Freigabe einen Beuteschutz für lokale Kampfenden ([06](06_KOMPONENTEN_RISIKEN_GRENZEN.md)).
 6. **Nicht beurteilbar ohne echte Antworten:** Erzählqualität, Aufnahme von `combat_since` durch den Erzähler, gefühltes Tempo mit Featherless → [Naturtest](07_ENTSCHEIDUNGEN_UND_INTEGRATION.md#4-plan-für-den-gemeinsamen-naturtest).
+7. **Adversarial geprüft:** 58 Befunde zu Prototyp und Zahlen, 1 widerlegt. Die Fehler im Prototyp sind behoben und getestet; offen bzw. zurückgestellt sind Beuteschutz (nur `mechanical`), kompakte Quittung und Datenlücken ([08](08_PRUEFUNG.md)).
 
 **Empfehlung:**
-- Persönlichen Naturtest mit der Kampfregie durchführen.
-- Danach **hybrid** als Standard. `narrated` bleibt gleichwertiger Modus, `mechanical` dient Spieltests und Routinejagden.
-- Vorher: kompakte Quittung, Kanonregel zur unerzählten Kampfrunde und Entscheidung zur Kampfzeit.
+- Persönlichen Naturtest mit der Kampfregie durchführen, mit Blöcken `narrated`, `hybrid` und `hybrid_strict`.
+- **Standard bleibt bis dahin `narrated`** (so ist auch der Experimentierbuild eingestellt).
+- Danach entscheiden, ob `hybrid` oder `hybrid_strict` Standard wird. `narrated` bleibt gleichwertiger Modus, `mechanical` dient Spieltests und Routinejagden.
+- Vor einer Integration: kompakte Quittung, Kanonregel zur unerzählten Kampfrunde, Entscheidung zur Kampfzeit und zu den benannten Verlusten (E3, E4, E8, E11).
 
 ## Inhalt
 
@@ -49,17 +59,17 @@ Keine bezahlten Modellaufrufe, keine Integration in den Produktbranch, keine Rep
 | [04 Spielgefühl und Spielerfreiheit](04_SPIELGEFUEHL_UND_SPIELERFREIHEIT.md) | Kampfabläufe je Modus, Tempo, Verständlichkeit, Freiheit, Hypothesen, klassische Muster |
 | [05 Zielarchitektur](05_ZIELARCHITEKTUR.md) | Schichten, Invarianten, Modi, Erweiterungspunkte, Folgearbeiten |
 | [06 Überflüssige Komponenten, Risiken, Grenzen](06_KOMPONENTEN_RISIKEN_GRENZEN.md) | was entfallen kann, was nicht; Risiken mit Gegenmitteln |
-| [07 Entscheidungen und Integration](07_ENTSCHEIDUNGEN_UND_INTEGRATION.md) | E1–E10, Status je Ergebnis, Integrationsschritte, Plan für den Naturtest |
-| [08 Prüfung](08_PRUEFUNG.md) | adversariale Prüfung des Prototyps und der Zahlen, Befunde und Behebung |
-| [SICHTUNG.html](SICHTUNG.html) | interaktive Sichtung der Sandbox-Screenshots |
-| [daten/](daten/README.md) · [werkzeuge/](werkzeuge/README.md) | maschinenlesbare Ergebnisse, Offline-Skripte |
+| [07 Entscheidungen und Integration](07_ENTSCHEIDUNGEN_UND_INTEGRATION.md) | E1–E14, Status je Ergebnis, Integrationsschritte, Plan für den Naturtest |
+| [08 Prüfung](08_PRUEFUNG.md) | adversariale Prüfung des Prototyps und der Zahlen, alle Befunde mit Urteil und Stand |
+| [SICHTUNG.html](SICHTUNG.html) | Sichtung der Sandbox-Screenshots |
+| [daten/](daten/README.md) · [werkzeuge/](werkzeuge/README.md) · [analyse/](analyse/README.md) | maschinenlesbare Ergebnisse, Offline-Skripte, Arbeitsnotizen R1–R8 |
 
 ## Vorgehen
 
-1. **Analyse** des Produktcodes .302 in sechs Bereichen: Zugpipeline, Engine, Extraktion und Weltgedächtnis, Erzählerkontext, Bühne, frühere Forschung und Entscheidungen. Dazu eine externe Recherche zu klassischen RPG-Systemen und LLM-Spielleitern.
+1. **Analyse** des Produktcodes .302 in sechs Bereichen: Zugpipeline, Engine, Extraktion und Weltgedächtnis, Erzählerkontext, Bühne, frühere Forschung und Entscheidungen. Dazu eine externe Recherche zu klassischen RPG-Systemen und LLM-Spielleitern. Die Arbeitsnotizen R1–R8 liegen in [analyse/](analyse/README.md).
 2. **Messung** offline über die archivierten Kampfzüge (II-B .298, persönliche Fixtures .270–.288). X-Kontrafaktum durch die echte Produkt-Extraktion.
 3. **Prototyp** auf dem Experimentierbranch, mit gezielten Tests, Node-Läufen auf echten Kampfzuständen, Replay des echten Regie-Codes über das Archiv und einer isolierten SillyTavern-Probe mit Mock-Antworten.
-4. **Adversariale Prüfung** in vier Bereichen (Pipeline und UI, Kampfsemantik, Kanon, Messdaten), jeweils mit Gegenprüfung → [08](08_PRUEFUNG.md).
+4. **Adversariale Prüfung** in vier Bereichen (Pipeline und UI, Kampfsemantik, Kanon, Messdaten), jeweils mit Gegenprüfung. Danach Behebung, neuer Replay, neue Sandbox-Probe → [08](08_PRUEFUNG.md).
 
 **Datengewichtung:** Maßstab für Spielgefühl und Wartezeit sind die persönlichen Läufe. II-B ist schneller und billiger, sein Stub-Spieler schrieb im Kampf aber nie eigenen Text.
 
@@ -67,6 +77,6 @@ Keine bezahlten Modellaufrufe, keine Integration in den Produktbranch, keine Rep
 
 | Branch | Stand | Rolle |
 |---|---|---|
-| `experiment/hybrid-combat-architecture` | siehe [08](08_PRUEFUNG.md#stand-des-experimentierbranchs) | Prototyp |
+| `experiment/hybrid-combat-architecture` | `796b7155`, siehe [08](08_PRUEFUNG.md#stand-des-experimentierbranchs) | Prototyp |
 | `experiment/211-openrouter-helper-single-runner` | `8a79798b` (.302) | Basis, unverändert |
 | Handels- und Kontext-Branches | unverändert | nicht berührt |

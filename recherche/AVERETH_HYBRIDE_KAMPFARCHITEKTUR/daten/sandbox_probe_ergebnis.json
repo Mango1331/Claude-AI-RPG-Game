@@ -3,6 +3,8 @@
     "hybridAskOffered": true,
     "hybridLocalNoModel": true,
     "hybridLocalBooked": true,
+    "hybridReloadUntold": true,
+    "hybridRegenerateKeepsPanel": true,
     "hybridBeatTold": true,
     "hybridPromptCarriesUntold": true,
     "hybridEndTold": true,
@@ -30,10 +32,10 @@
       ],
       "xp": 880,
       "local": {
-        "v": 1,
+        "v": 2,
         "mode": "hybrid",
         "reason": "local",
-        "ms": 2
+        "ms": 3
       },
       "beats": [],
       "userHidden": true,
@@ -41,22 +43,53 @@
         {
           "system": true,
           "panel": true,
-          "head": "```\n[SYSTEM // KAMPF — Runde ohne Erzählung]\nCOMBAT START\nInitiative: Ossuary Lord 24 · Al"
+          "head": "```\n[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nInitiative: Ossuary Lord 2"
         }
       ],
       "extraction": null,
       "askVisible": true,
       "ms": {
-        "booked": 1346,
-        "film": 2233,
-        "idle": 5274,
-        "world": 5491
+        "booked": 1323,
+        "film": 1935,
+        "idle": 5067,
+        "world": 5367
       },
       "narrator": 0,
       "extract": 0,
+      "all": 0,
       "since": false,
       "beatLine": null,
       "sinceBlock": null
+    },
+    "hybrid-reload-untold": {
+      "before": {
+        "n": 77,
+        "userHidden": true,
+        "local": "{\"v\":2,\"mode\":\"hybrid\",\"reason\":\"local\",\"ms\":3}",
+        "panel": "```\n[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nInitiative: Ossuary Lord 24 · Alaric 20 · Ossen 15 → Turn order: Ossuary Lord › Alaric › Ossen\n— Round 1 —\nOssuary Lord: sprints closer (whole turn: 2 → 1 → 0) — closing distance\nAlaric: Flame Lance → Ossuary Lord · MP 451 - 14 = 437\n  161 damage → Ossuary Lord HP 540 - 161 = 379\nOssen: Flame Lance → Ossuary Lord\n  107 damage → Ossuary Lord HP 379 - 107 = 272\n— Round 2 —\nOssuary Lord: moves closer (0 → -1)\nOssuary Lord: Rending claws → Ossen\n  89 damage → Ossen HP 140 - 89 = 51\nCOMBAT TARGETS — Ossuary Lord [SHORT] · Ossen [SHORT]\nHP: Ossuary Lord 272/540 · Alaric 224/275 · Ossen 51/155\nRange: Ossuary Lord SHORT · Ossen SHORT\nAlaric: MP 437/472 · STA 100/100\nNext: Alaric's Turn (Round 2)\nAlaric's attacks vs Ossuary Lord: Basic Attack 69–84 · Flame Lance 152–186 damage\n```",
+        "panelFlag": true,
+        "block": "COMBAT SINCE THE LAST REPLY — one turn of his (rounds 1–2), resolved by the engine and already shown on the stage; no reply has told them (binding: these steps, this damage in HP lost († dead) and no others; fold them into one or two sentences as what has happened, never again blow by blow, then go on with this turn):\n- R1: Ossuary Lord sprints closer · Alaric Flame Lance -> Ossuary Lord 161 (MP 451->437) · Ossen Flame Lance -> Ossuary Lord 107\n- R2: Ossuary Lord moves closer · Ossuary Lord Rending claws -> Ossen 89"
+      },
+      "after": {
+        "n": 77,
+        "userHidden": true,
+        "local": "{\"v\":2,\"mode\":\"hybrid\",\"reason\":\"local\",\"ms\":3}",
+        "panel": "```\n[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nInitiative: Ossuary Lord 24 · Alaric 20 · Ossen 15 → Turn order: Ossuary Lord › Alaric › Ossen\n— Round 1 —\nOssuary Lord: sprints closer (whole turn: 2 → 1 → 0) — closing distance\nAlaric: Flame Lance → Ossuary Lord · MP 451 - 14 = 437\n  161 damage → Ossuary Lord HP 540 - 161 = 379\nOssen: Flame Lance → Ossuary Lord\n  107 damage → Ossuary Lord HP 379 - 107 = 272\n— Round 2 —\nOssuary Lord: moves closer (0 → -1)\nOssuary Lord: Rending claws → Ossen\n  89 damage → Ossen HP 140 - 89 = 51\nCOMBAT TARGETS — Ossuary Lord [SHORT] · Ossen [SHORT]\nHP: Ossuary Lord 272/540 · Alaric 224/275 · Ossen 51/155\nRange: Ossuary Lord SHORT · Ossen SHORT\nAlaric: MP 437/472 · STA 100/100\nNext: Alaric's Turn (Round 2)\nAlaric's attacks vs Ossuary Lord: Basic Attack 69–84 · Flame Lance 152–186 damage\n```",
+        "panelFlag": true,
+        "block": "COMBAT SINCE THE LAST REPLY — one turn of his (rounds 1–2), resolved by the engine and already shown on the stage; no reply has told them (binding: these steps, this damage in HP lost († dead) and no others; fold them into one or two sentences as what has happened, never again blow by blow, then go on with this turn):\n- R1: Ossuary Lord sprints closer · Alaric Flame Lance -> Ossuary Lord 161 (MP 451->437) · Ossen Flame Lance -> Ossuary Lord 107\n- R2: Ossuary Lord moves closer · Ossuary Lord Rending claws -> Ossen 89"
+      }
+    },
+    "hybrid-regenerate": {
+      "before": {
+        "n": 77,
+        "panel": "```\n[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nInitiative: Ossuary Lord 2"
+      },
+      "after": {
+        "n": 77,
+        "panel": "```\n[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nInitiative: Ossuary Lord 2",
+        "panelFlag": true
+      },
+      "calls": 0
     },
     "hybrid-r2": {
       "n": 79,
@@ -85,16 +118,17 @@
       "extraction": "applied",
       "askVisible": true,
       "ms": {
-        "booked": 1502,
-        "film": 2206,
-        "idle": 8850,
-        "world": 8854
+        "booked": 1299,
+        "film": 1992,
+        "idle": 7803,
+        "world": 7838
       },
       "narrator": 1,
       "extract": 1,
+      "all": 2,
       "since": true,
       "beatLine": "COMBAT BEAT (why this round is told; no order): Ossuary Lord (boss) is badly hurt. How those involved take it is the narrator's to show, within the resolved steps.",
-      "sinceBlock": "COMBAT SINCE THE LAST REPLY — one turn of his (rounds 1–2), resolved by the engine and already shown on the stage; no reply has told them (binding: these steps, this damage († defeated) and no others; fold them into one or two sentences as what has happened, never again blow by blow, then go on with this turn):\n- R1: Ossuary Lord sprints 2 → 1 → 0 · Alaric Flame Lance -> Ossuary Lord 161 (MP 451->437) · Ossen Flame Lance -> Ossuary Lord 107\n- R2: Ossuary Lord moves 0 → -1 · Ossuary Lord Rending claws -> Ossen 89\nCOMBAT BEAT (why this round is told; no order): Ossuary Lord (boss) is badly hurt. How those involved take it is the narrator's to show, within the resolved steps."
+      "sinceBlock": "COMBAT SINCE THE LAST REPLY — one turn of his (rounds 1–2), resolved by the engine and already shown on the stage; no reply has told them (binding: these steps, this damage in HP lost († dead) and no others; fold them into one or two sentences as what has happened, never again blow by blow, then go on with this turn):\n- R1: Ossuary Lord sprints closer · Alaric Flame Lance -> Ossuary Lord 161 (MP 451->437) · Ossen Flame Lance -> Ossuary Lord 107\n- R2: Ossuary Lord moves closer · Ossuary Lord Rending claws -> Ossen 89\nCOMBAT BEAT (why this round is told; no order): Ossuary Lord (boss) is badly hurt. How those involved take it is the narrator's to show, within the resolved steps."
     },
     "hybrid-r3": {
       "n": 81,
@@ -119,13 +153,14 @@
       "extraction": "applied",
       "askVisible": true,
       "ms": {
-        "booked": 2004,
-        "film": 2453,
-        "idle": 8122,
-        "world": 8126
+        "booked": 1846,
+        "film": 2265,
+        "idle": 7563,
+        "world": 7575
       },
       "narrator": 3,
       "extract": 1,
+      "all": 4,
       "since": false,
       "beatLine": "COMBAT BEAT (why this round is told; no order): the fight is over; a development of his is booked or offered. How those involved take it is the narrator's to show, within the resolved steps.",
       "sinceBlock": null
@@ -160,10 +195,18 @@
       ],
       "xp": 0,
       "local": {
-        "v": 1,
+        "v": 2,
         "mode": "mechanical",
         "reason": "local",
-        "ms": 5
+        "beats": [
+          {
+            "weight": "beat",
+            "id": "last:mon.creaturegnashers_small_3",
+            "text": "Gnasher Lizard D is the last foe standing",
+            "beat": "last"
+          }
+        ],
+        "ms": 2
       },
       "beats": [],
       "userHidden": true,
@@ -171,19 +214,20 @@
         {
           "system": true,
           "panel": true,
-          "head": "```\n[SYSTEM // KAMPF — Runde ohne Erzählung (mechanisch)]\nCOMBAT START\nInitiative: Sera 15"
+          "head": "```\n[SYSTEM // COMBAT — local round, no narration (mechanical)]\nCOMBAT START\nInitiative: S"
         }
       ],
       "extraction": null,
       "askVisible": true,
       "ms": {
-        "booked": 974,
-        "film": 1750,
-        "idle": 4904,
-        "world": 4908
+        "booked": 795,
+        "film": 1302,
+        "idle": 3947,
+        "world": 4156
       },
       "narrator": 0,
       "extract": 0,
+      "all": 0,
       "since": false,
       "beatLine": null,
       "sinceBlock": null
@@ -196,17 +240,18 @@
       "foes": [],
       "xp": 4,
       "local": {
-        "v": 1,
+        "v": 2,
         "mode": "mechanical",
         "reason": "local",
         "beats": [
           {
+            "weight": "beat",
             "id": "closing",
             "text": "the fight is over",
             "beat": "closing"
           }
         ],
-        "ms": 2
+        "ms": 4
       },
       "beats": [],
       "userHidden": true,
@@ -214,27 +259,41 @@
         {
           "system": true,
           "panel": true,
-          "head": "```\n[SYSTEM // KAMPF — Runde ohne Erzählung (mechanisch)]\n— Round 2 —\nAlaric: Arcane Wave "
+          "head": "```\n[SYSTEM // COMBAT — local round, no narration (mechanical)]\n— Round 2 —\nAlaric: Arcane"
         }
       ],
       "extraction": null,
       "askVisible": true,
       "ms": {
-        "booked": 1037,
-        "film": 1665,
-        "idle": 3910,
-        "world": 4005
+        "booked": 873,
+        "film": 1346,
+        "idle": 3416,
+        "world": 3432
       },
       "narrator": 0,
       "extract": 0,
+      "all": 0,
       "since": false,
       "beatLine": null,
       "sinceBlock": null
     },
     "mechanical-reload": {
-      "before": 35,
-      "after": 35,
-      "errors": 0
+      "before": {
+        "n": 35,
+        "userHidden": true,
+        "local": "{\"v\":2,\"mode\":\"mechanical\",\"reason\":\"local\",\"beats\":[{\"weight\":\"beat\",\"id\":\"closing\",\"text\":\"the fight is over\",\"beat\":\"closing\"}],\"ms\":4}",
+        "panel": "```\n[SYSTEM // COMBAT — local round, no narration (mechanical)]\n— Round 2 —\nAlaric: Arcane Wave → Band SHORT (Anker: Gnasher Lizard D) · 1 getroffen · MP 58 - 14 = 44\n  27 damage → Gnasher Lizard D HP 10 - 27 → 0 DEFEATED\nHP: Sera 100/100 · Dann Weaver 65/100 · Gnasher Lizard A 0/43 (defeated) · Gnasher Lizard C 0/43 (defeated) · Gnasher Lizard D 0/36 (defeated) · Gnasher Lizard B 0/36 (defeated) · Alaric 80/80\nRange: Sera SHORT · Dann Weaver SHORT\nAlaric: MP 44/72 · STA 100/100\nCOMBAT END — Gnasher Lizard A defeated, Gnasher Lizard C defeated, Gnasher Lizard B defeated, Gnasher Lizard D defeated · +104 XP → XP 4/200\nLOOT ACQUIRED:\n  F-Rank Gnasher Lizard Scale ×11\n  F-Rank Gnasher Lizard Tooth ×9\nSKILL +18 PP Arcane Wave → P1 18/75\nLEVEL UP → Level 2 (+5 free Stat Points) · spend them with #assign <STAT> <n>, e.g. #assign INT 3 WIL 2\n```",
+        "panelFlag": true,
+        "block": "COMBAT SINCE THE LAST REPLY — 2 turns of his (rounds 1–2), resolved by the engine and already shown on the stage; no reply has told them (binding: these steps, this damage in HP lost († dead) and no others; fold them into one or two sentences as what has happened, never again blow by blow, then go on with this turn; tell the end of the fight and its aftermath briefly):\n- R1: Sera moves closer · Sera Bow Shot -> Gnasher Lizard A 21 · Dann Weaver moves closer · Dann Weaver closes in to ENGAGED, Long Lunge -> Gnasher Lizard A 22 † · Gnasher Lizard C Bite -> Dann Weaver 11 · Gnasher Lizard D Bite -> Dann Weaver 8 · Gnasher Lizard B Bite -> Dann Weaver 9 · Alaric Arcane Wave -> Gnasher Lizard B 27, Gnasher Lizard C 25, Gnasher Lizard D 26 (MP 72->58)\n- R2: Sera Bow Shot -> Gnasher Lizard C 18 † · Dann Weaver Long Lunge -> Gnasher Lizard B 9 † · Gnasher Lizard D Bite -> Dann Weaver 7 · Alaric Arcane Wave -> Gnasher Lizard D 10 † (MP 58->44)\n- The fight ENDED in these rounds (no reply has told its end): Gnasher Lizard A dead, Gnasher Lizard C dead, Gnasher Lizard D dead, Gnasher Lizard B dead; Alaric 80/80 HP (unhurt); +104 XP (encounter pool 310 XP: Alaric 104, Dann Weaver 103, Sera 103); LEVEL UP -> Level 2 (+5 free Stat Points each; resources are not refilled); Skill Proficiency mage.arcane_wave +18 PP, Dann Weaver: rogue.long_lunge +18 PP.\n- LOOT (automatic at the fight's end, already in his pack; it took no time; no new find): F-Rank Gnasher Lizard Scale ×11, F-Rank Gnasher Lizard Tooth ×9."
+      },
+      "after": {
+        "n": 35,
+        "userHidden": true,
+        "local": "{\"v\":2,\"mode\":\"mechanical\",\"reason\":\"local\",\"beats\":[{\"weight\":\"beat\",\"id\":\"closing\",\"text\":\"the fight is over\",\"beat\":\"closing\"}],\"ms\":4}",
+        "panel": "```\n[SYSTEM // COMBAT — local round, no narration (mechanical)]\n— Round 2 —\nAlaric: Arcane Wave → Band SHORT (Anker: Gnasher Lizard D) · 1 getroffen · MP 58 - 14 = 44\n  27 damage → Gnasher Lizard D HP 10 - 27 → 0 DEFEATED\nHP: Sera 100/100 · Dann Weaver 65/100 · Gnasher Lizard A 0/43 (defeated) · Gnasher Lizard C 0/43 (defeated) · Gnasher Lizard D 0/36 (defeated) · Gnasher Lizard B 0/36 (defeated) · Alaric 80/80\nRange: Sera SHORT · Dann Weaver SHORT\nAlaric: MP 44/72 · STA 100/100\nCOMBAT END — Gnasher Lizard A defeated, Gnasher Lizard C defeated, Gnasher Lizard B defeated, Gnasher Lizard D defeated · +104 XP → XP 4/200\nLOOT ACQUIRED:\n  F-Rank Gnasher Lizard Scale ×11\n  F-Rank Gnasher Lizard Tooth ×9\nSKILL +18 PP Arcane Wave → P1 18/75\nLEVEL UP → Level 2 (+5 free Stat Points) · spend them with #assign <STAT> <n>, e.g. #assign INT 3 WIL 2\n```",
+        "panelFlag": true,
+        "block": "COMBAT SINCE THE LAST REPLY — 2 turns of his (rounds 1–2), resolved by the engine and already shown on the stage; no reply has told them (binding: these steps, this damage in HP lost († dead) and no others; fold them into one or two sentences as what has happened, never again blow by blow, then go on with this turn; tell the end of the fight and its aftermath briefly):\n- R1: Sera moves closer · Sera Bow Shot -> Gnasher Lizard A 21 · Dann Weaver moves closer · Dann Weaver closes in to ENGAGED, Long Lunge -> Gnasher Lizard A 22 † · Gnasher Lizard C Bite -> Dann Weaver 11 · Gnasher Lizard D Bite -> Dann Weaver 8 · Gnasher Lizard B Bite -> Dann Weaver 9 · Alaric Arcane Wave -> Gnasher Lizard B 27, Gnasher Lizard C 25, Gnasher Lizard D 26 (MP 72->58)\n- R2: Sera Bow Shot -> Gnasher Lizard C 18 † · Dann Weaver Long Lunge -> Gnasher Lizard B 9 † · Gnasher Lizard D Bite -> Dann Weaver 7 · Alaric Arcane Wave -> Gnasher Lizard D 10 † (MP 58->44)\n- The fight ENDED in these rounds (no reply has told its end): Gnasher Lizard A dead, Gnasher Lizard C dead, Gnasher Lizard D dead, Gnasher Lizard B dead; Alaric 80/80 HP (unhurt); +104 XP (encounter pool 310 XP: Alaric 104, Dann Weaver 103, Sera 103); LEVEL UP -> Level 2 (+5 free Stat Points each; resources are not refilled); Skill Proficiency mage.arcane_wave +18 PP, Dann Weaver: rogue.long_lunge +18 PP.\n- LOOT (automatic at the fight's end, already in his pack; it took no time; no new find): F-Rank Gnasher Lizard Scale ×11, F-Rank Gnasher Lizard Tooth ×9."
+      }
     },
     "hybrid-ask-r1": {
       "n": 77,
@@ -261,13 +320,14 @@
       "extraction": "applied",
       "askVisible": true,
       "ms": {
-        "booked": 1437,
-        "film": 2220,
-        "idle": 9025,
-        "world": 9109
+        "booked": 1373,
+        "film": 1949,
+        "idle": 7721,
+        "world": 7738
       },
       "narrator": 1,
       "extract": 1,
+      "all": 2,
       "since": false,
       "beatLine": null,
       "sinceBlock": null
@@ -299,13 +359,14 @@
       "extraction": "applied",
       "askVisible": true,
       "ms": {
-        "booked": 1939,
-        "film": 2688,
-        "idle": 9213,
-        "world": 9281
+        "booked": 1606,
+        "film": 2459,
+        "idle": 8035,
+        "world": 8101
       },
       "narrator": 1,
       "extract": 1,
+      "all": 2,
       "since": false,
       "beatLine": "COMBAT BEAT (why this round is told; no order): Ossuary Lord (boss) is badly hurt. How those involved take it is the narrator's to show, within the resolved steps.",
       "sinceBlock": null
@@ -335,13 +396,14 @@
       "extraction": "applied",
       "askVisible": false,
       "ms": {
-        "booked": 1590,
-        "film": 2436,
-        "idle": 8414,
-        "world": 8534
+        "booked": 1490,
+        "film": 2128,
+        "idle": 8020,
+        "world": 8088
       },
       "narrator": 1,
       "extract": 1,
+      "all": 2,
       "since": false,
       "beatLine": null,
       "sinceBlock": null
@@ -352,12 +414,12 @@
     {
       "purpose": "narrator",
       "finished": true,
-      "durationMs": 28
+      "durationMs": 26
     },
     {
       "purpose": "extract",
       "finished": true,
-      "durationMs": 300
+      "durationMs": 302
     },
     {
       "purpose": "narrator",
@@ -372,7 +434,7 @@
     {
       "purpose": "narrator",
       "finished": true,
-      "durationMs": 26
+      "durationMs": 27
     },
     {
       "purpose": "extract",
@@ -392,7 +454,7 @@
     {
       "purpose": "narrator",
       "finished": true,
-      "durationMs": 25
+      "durationMs": 26
     },
     {
       "purpose": "extract",
@@ -402,7 +464,7 @@
     {
       "purpose": "narrator",
       "finished": true,
-      "durationMs": 28
+      "durationMs": 27
     },
     {
       "purpose": "extract",

@@ -1,6 +1,6 @@
 # 02 · Varianten, Auswahlfrage und das Experiment „Kampfregie“
 
-[← Übersicht](README.md) · Code: Branch `experiment/hybrid-combat-architecture` (Basis `8a79798b`, .302)
+[← Übersicht](README.md) · Code: Branch `experiment/hybrid-combat-architecture` @ `796b7155` (Basis `8a79798b`, .302)
 
 ---
 
@@ -14,7 +14,9 @@
 | **Welt aus X** | nur bei erzählten Ausnahmen | an Wendepunkten und am Kampfende | jede Runde |
 | **Genre-Vorbild** | Dragon Quest, Pokémon, Darkest Dungeon (Vorlagenzeilen und Bühne) | Pillars/Pathfinder (Auto-Pause), Persona (Hold-up-Fenster), Pokémon-Meilensteine | Tabletop-Spielleiter je Zug |
 
-C bleibt als Variante erhalten. Die Kampfregie lässt `narrated` unverändert und macht es zur Engine-Vorgabe.
+C bleibt als Variante erhalten. Die Kampfregie lässt `narrated` unverändert und macht es zur Vorgabe, in der Engine wie im Experimentierbuild.
+
+Zwischen B und C liegt eine engere Spielart von B, **B′ · `hybrid_strict`**: lokal nur, wenn Alaric allein gegen Kreaturen ohne eigenen Kopf kämpft. Das ist genau der Umfang, den der Nutzer für einen ersten Versuch freigegeben hat (N3, AP-13, U34-07): Gefährten, Personen, humanoide Gegner sowie jede Flucht oder Verfolgung werden erzählt.
 
 ## 2. Wer entscheidet, wann erzählt wird?
 
@@ -24,12 +26,12 @@ Geprüft wurden vier Wege:
 |---|---|---|
 | **Modell fragt** (Router, Vorklassifikation) | **ausgeschlossen** | ENT-471 „Keine Modellfrage zur Wahl des Antwortwegs“; H-07; kostet selbst einen Aufruf |
 | **Textheuristik** (Wortlisten, Großschreibung, Dialogzeichen) | **ausgeschlossen** | ENT-27/TECH-06; Auftrag „keine wachsende Sammlung von Wortlisten und Sonderfällen“ |
-| **nur Spielerwahl je Runde** | zu wenig | Der Spieler weiß vor der Runde nicht, dass der Boss gleich wankt oder der Begleiter fällt. Ein Knopf, den man jede Runde bedienen muss, widerspricht KANON l.85 („Keine zusätzlichen Pflichtbestätigungen, künstlichen Zwischenschritte …“). |
+| **nur Spielerwahl je Runde** | zu wenig | Der Spieler weiß vor der Runde nicht, dass der Boss gleich unter die Hälfte fällt oder der Begleiter zu Boden geht. Ein Knopf, den man jede Runde bedienen muss, widerspricht KANON l.85 („Keine zusätzlichen Pflichtbestätigungen, künstlichen Zwischenschritte …“). |
 | **nur Automatik** | zu wenig | Die Automatik nimmt dem Spieler das letzte Wort darüber, wann ihm eine Szene wichtig ist. |
 
 **Gewählt wird eine dreistufige Lösung ohne Modell und ohne Text:**
 
-1. **Der Spieler wählt den Grundmodus** in den Einstellungen: `narrated`, `hybrid` oder `mechanical`.
+1. **Der Spieler wählt den Grundmodus** in den Einstellungen: `narrated`, `hybrid`, `hybrid_strict` oder `mechanical`.
 2. **Die Engine erkennt Wendepunkte (Beats)** deterministisch, und zwar nur aus gebuchten Daten:
    - Seiten, HP-Anteile, besiegt, geflohen, kapituliert
    - Typ elite/boss, Sapienz bzw. Ansprechbarkeit, Neuankömmlinge, Entwicklung, Kampfende
@@ -57,6 +59,7 @@ Ergebnis: **B1/B2 sparen fast nichts** (5 % bzw. 2 % der Kampfmodellzeit in II-B
 **Die Kampfregie fragt deshalb nicht nach der Lage des Zugs, sondern nach dem Ereignis in der Runde.**
 - Ein Kampfstart gegen Bestien ist kein Wendepunkt. Ein Kampfstart gegen Ansprechbare ist einer.
 - Das Kampfende ist im Hybridmodus immer einer, im mechanischen Modus nur bei Tod oder Entwicklung.
+- Die Eröffnungsrunde wird gegen den Stand **vor** dem Kampf gemessen (alle Kämpfer bei voller Stärke). Fallen in ihr schon drei von vier Gegnern, ist das ein Wendepunkt (`last`).
 
 ## 4. Verworfene oder zurückgestellte Alternativen
 
@@ -65,29 +68,32 @@ Ergebnis: **B1/B2 sparen fast nichts** (5 % bzw. 2 % der Kampfmodellzeit in II-B
 | **Auto-Resolve / Runden-Warteschlange** („kämpfe bis zum Ende“) | zurückgestellt | ENT-465 „eine Eingabe höchstens eine Buchung“, Kanon §10 l.375 „Keine autonomen freiwilligen PC-Handlungen“. Die Engine könnte es (ein Kampf in 26 ms), aber das braucht eine eigene Nutzerentscheidung. |
 | **Sammel-Erzählung + Sammel-Extraktion am Kampfende** (A2) | als Modus `mechanical` + Ende enthalten | Die Kampfregie erzählt das Ende im Hybridmodus ohnehin. Eine Extraktion über mehrere Antworten würde den Ereignisvertrag „eine Antwort, ein Record“ brechen (R3 §7.6). |
 | **Bark-/Einzeiler-Bank** (Darkest Dungeon, Hades) | zurückgestellt | Vorlagentexte wären neue Sonderfälle; eine LLM-Bank wäre eine neue Modellrolle (KANON l.20). Die Bühne zeigt die Ergebnisse bereits. |
-| **Deterministische Moral** (Gegner geben auf, fliehen) | **nicht gebaut** | C2-F3 abgelehnt, ENT-28. Im Experiment wird ein ansprechbarer Gegner, der wankt, nur **erzählt** (Beat `wavering`). Ob er aufgibt, entscheidet weiterhin der Erzähler, und X bucht es. |
+| **Deterministische Moral** (Gegner geben auf, fliehen) | **nicht gebaut** | ENT-28 und Kanon l.375 verwerfen Temperament- und Fluchtschleifen. C2-F3 hat die deterministische Antwort auf Kapitulationsangebote nicht empfohlen und den heutigen Stand bewusst beibehalten (Problemliste l.465). Im Experiment wird ein ansprechbarer Gegner, der schwer verletzt ist, nur **erzählt** (Beat `talker`, neutraler Text „is badly hurt“). Ob er aufgibt, entscheidet weiterhin der Erzähler, und X bucht es. |
 | **Kurze Kampferzählung** (Längenvorgabe 80–120 Wörter) | offen, orthogonal | Spart ≈ 10–13 s je erzähltem Zug (R4 §5.3). Ohne echte Antworten nicht beurteilbar → [Naturtest](07_ENTSCHEIDUNGEN_UND_INTEGRATION.md#4-plan-für-den-gemeinsamen-naturtest). |
 | **Hintergrund-Erzählung** parallel zur nächsten Runde | verworfen | Featherless läuft strikt seriell (4/4 Einheiten). Dazu kommen Revisionsfragen. |
 | **X-lite im Kampf** (kleineres Schema) | verworfen | C2-F2: Die Latenz von X hängt an der Ausgabelänge, nicht am Prompt. `compact` ist gemessen ohne Gewinn (KMA/02). |
 | **Synthetische Antwortnachricht** statt Systempanel (Swipe = „jetzt erzählen“) | Folgearbeit | eleganter für „nachträglich erzählen“, berührt aber `processReplyAny`, `lastReplyIndex` und die Prompt-Historie. Siehe [05 §5](05_ZIELARCHITEKTUR.md#5-folgearbeiten-nach-priorität). |
 
+
 ## 5. Das Experiment „Kampfregie“
 
 ### 5.1 Ablauf
 
-Mit `combatNarration` = `hybrid` oder `mechanical`:
+Mit `combatNarration` = `hybrid`, `hybrid_strict` oder `mechanical`:
 
 ```
 HUD-Kampfaktion (ohne eigene Worte)
   └─ prepareGenerationAsync → executeMappedTurn → runCombat                     (unverändert)
-       └─ combatCue(before, after, record, input, mode)                          (neu, 1–3 ms)
+       └─ nur bei einem Kampf-Outcome:
+          combatCue(before, after, record, input, mode, stage, content)          (neu, 1–4 ms)
             ├─ lokal:    r.command = {panels:[Quittung], llm:null}               → bestehender Panel-Pfad:
-            │            r.combat_local = {v, mode, reason, beats?, ms}             kein N, kein X, Bühne narrated=false
+            │            r.combat_local = {v, mode, reason, beats, ms}              kein N, kein X, Bühne narrated=false
             └─ erzählt:  r.combat_cue = {v, mode, reason, beats}                 → normaler Zug (N, X unverändert)
                           host.turnBlock: combat_since = untoldRounds(…) + Beats → Engine-Block des Erzählers
 ```
 
 - **Die Engine entscheidet nur, *wann* erzählt wird.** *Was* geschieht, wie Gegner reagieren und ob jemand aufgibt, bestimmt an erzählten Zügen weiterhin der Erzähler, und X bucht es wie heute.
+- **Die Kehrseite:** In einer lokalen Runde kann auch niemand spontan handeln. Flucht, Kapitulation, Abwarten und das Eingreifen eines Helfers entstehen auf dem HUD-Pfad nur aus einer Absicht, die X aus der Prosa liest (`combat.js:1137–1147`, `world.js:2549–2557`). Zwischen zwei Wendepunkten kämpft ein Gegner deshalb weiter, bis die Engine ihn besiegt oder der nächste erzählte Zug kommt ([06](06_KOMPONENTEN_RISIKEN_GRENZEN.md), [07 E5](07_ENTSCHEIDUNGEN_UND_INTEGRATION.md)).
 - **An einem erzählten Zug ändert sich nichts außer dem Engine-Block.** X läuft (ENT-260). Firewall, Verhandlung und Revisionen bleiben unverändert.
 - **Lokale Runden** nutzen ausschließlich den vorhandenen Panel-Pfad von Gilde und Handel. Es gibt keinen neuen Speicher, keinen neuen Nachrichtentyp und keinen neuen Revisionsweg.
 
@@ -97,71 +103,106 @@ HUD-Kampfaktion (ohne eigene Worte)
 |---|---|
 | `mode` | Modus `narrated` (Produktverhalten) |
 | `own_words` | keine HUD-Eingabe, eigener Text oder Schalter „Runde erzählen“ |
-| `no_round` | kein Kampf-Outcome, Kampf nicht begonnen, Aktion unzulässig |
+| `no_round` | kein Kampf-Outcome, Kampf nicht begonnen, Aktion unzulässig ohne gespielte Runde |
+| `refused` | Alarics Aktion war unzulässig, die übrigen Kämpfer haben aber gehandelt |
 | `no_fight` | weder vorher noch nachher ein Kampf |
+| `no_stage` | Hybridmodi ohne aktive Bühne (klassische Ansicht): Ohne Film soll keine Runde nur als Systempanel erscheinen |
 | `system` | Befehl, Aktionsfehler, Zielfrage, verweigerte Phase, Party-Aufruf |
 | `negotiation` | Verhandlung vorher oder nachher offen, Verhandlungsergebnis, Party-Antwort |
 | `empty` | keine Records und kein Ende |
-| `growth` / `always` | Beat mit `always`: Entwicklung gebucht oder angeboten (Forge-Bezug, wie heute erzählt), **Alarics Tod** |
-| `beat` | (nur hybrid) mindestens ein Beat |
+| `growth` / `always` | Beat mit Gewicht `always`: Entwicklung gebucht oder angeboten (Forge-Bezug, wie heute erzählt), **Alarics Tod** |
+| `beat` | (hybrid, hybrid_strict) mindestens ein Beat mit Gewicht `beat` |
+| `scope` | (nur hybrid_strict) mindestens ein Beat mit Gewicht `scope` |
 
-Sonst bleibt die Runde lokal.
+Sonst bleibt die Runde lokal. Der Modus legt nur fest, welche Gewichte erzählt werden (`TOLD`):
+
+| Modus | erzählte Gewichte |
+|---|---|
+| `mechanical` | `always` |
+| `hybrid` | `always`, `beat` |
+| `hybrid_strict` | `always`, `beat`, `scope` |
 
 ### 5.3 Beat-Register (`BEATS` in `combat_director.js`)
 
-| Beat | Feuert, wenn … (nur gebuchte Daten) |
-|---|---|
-| `closing` | `outcome.ended`; bei `pc_dead` mit `always` |
-| `opening` | ein Kampf beginnt und `negotiators(after)` ist nicht leer, es sind also ansprechbare Gegner beteiligt |
-| `cast` | ein Kämpfer kommt neu hinzu (`joined`), entkommt (`escaped`) oder kapituliert (`surrendered`) |
-| `ally` | ein Verbündeter fällt (`ally_down`) oder unterschreitet 25 % HP (`ally_peril`) |
-| `peril` | Alaric unterschreitet 25 % HP |
-| `wavering` | ein ansprechbarer Gegner unterschreitet 50 % HP, oder ein Kamerad fällt, während Ansprechbare stehen (`turning`) |
-| `champion` | elite/boss unterschreitet 50 % HP oder fällt |
-| `last` | der letzte Gegner einer Gruppe von mehr als einem |
-| `growth` | Entwicklung gebucht oder angeboten (`always`) |
+Alle Modi berechnen dieselben Beats; eine lokale Runde behält sie in `seen`. In der Eröffnungsrunde ist der Vergleichsstand der Kampf bei voller Stärke.
 
-- **Erweiterung:** Eine neue Mechanik, die erzählt werden soll (Boss-Phase, Verstärkung, Umgebungswirkung, Gegnerrolle), bekommt **einen** Eintrag mit einer Testfunktion über gebuchte Daten. Der restliche Pfad ändert sich nicht.
-- **Schwellen** stehen zentral in `THRESHOLDS` (25 %/50 %). Ihre Wahl ist eine Spielgefühl-Frage für den Naturtest, kein Balancing.
+| Beat | Gewicht | Feuert, wenn … (nur gebuchte Daten) |
+|---|---|---|
+| `closing` | `beat`; bei `pc_dead` `always` | `outcome.ended` |
+| `opening` | `beat` | ein Kampf beginnt und `negotiators(after)` ist nicht leer, es sind also ansprechbare Gegner beteiligt |
+| `cast` | `beat` | ein Kämpfer kommt außerhalb der Eröffnung neu hinzu (`joined`), entkommt (`escaped`), kapituliert (`surrendered`), legt nach Bedingungen die Waffen nieder (`stood_down`) oder wechselt die Seite (`turned`) |
+| `ally` | `beat` | ein Verbündeter fällt (`ally_down`, nur bei 0 HP oder besiegt, nicht bei Flucht) oder unterschreitet 25 % HP (`ally_peril`) |
+| `peril` | `beat` | Alaric unterschreitet 25 % HP |
+| `talker` | `beat` | ein ansprechbarer Gegner unterschreitet 50 % oder 25 % HP (`hurt`), oder ein Kamerad scheidet aus, während Ansprechbare stehen (`turning`). Der Text ist neutral („X is badly hurt“, „X fled; Y still stands“) und nennt keine Reaktion. |
+| `champion` | `beat` | elite/boss unterschreitet 50 % HP oder fällt |
+| `last` | `beat` | der letzte Gegner einer Gruppe von mehr als einem |
+| `growth` | `always` | Entwicklung gebucht oder angeboten |
+| `company` | `scope` | Gefährten kämpfen an Alarics Seite |
+| `minds` | `scope` | ein Gegner mit eigenem Kopf: Personenbogen, sapiente Kreatur oder humanoider Anker |
+| `flight` | `scope` | Flucht, Sprint Alarics, fliehende oder entkommene Kämpfer, `pc_escaped` |
+
+- **Erweiterung:** Eine neue Mechanik, die erzählt werden soll (Boss-Phase, Verstärkung, Umgebungswirkung, Gegnerrolle), bekommt **einen** Eintrag mit einer Testfunktion über gebuchte Daten und einem Gewicht. Der restliche Pfad ändert sich nicht.
+- **Grenze der Erweiterbarkeit:** Die Gründe vor den Beats (§5.2) lesen Felder des Runtime-Records (`command`, `party_call`, `negotiation` …). Ein neues Feld dieser Art bleibt lokal, solange es dort nicht nachgetragen ist ([08](08_PRUEFUNG.md), C9).
+- **Schwellen** stehen zentral in `THRESHOLDS` (25 %, 50 %/25 %, 50 %). Ihre Wahl ist eine Spielgefühl-Frage für den Naturtest, kein Balancing.
+- Stufenaufstiege sind **kein** `always`-Beat. Im Hybridmodus fallen sie mit dem erzählten Kampfende zusammen; im mechanischen Modus erscheinen sie im Block `combat_since` des nächsten erzählten Zugs ([07 E13](07_ENTSCHEIDUNGEN_UND_INTEGRATION.md)).
 
 ### 5.4 Anschluss an die Erzählung: `combat_since`
 
-- **Quelle:** Die nicht erzählten Runden seit der letzten Antwort liest `untoldRounds` aus den Records (`r.combat_local`). `combatSinceBlock` macht daraus einen kompakten Block.
-- **Registrierung:** Der Block ist als Kontextquelle registriert (`context_sources.js`: Klasse P, Kappe 420 Tokens, zwischen `chronicle` und `resolved`).
-- **Beispiel** aus der Sandbox-Probe, Boss-Kampf s07:
+- **Quelle:** Die nicht erzählten Runden seit der letzten erzählenden Antwort liest `untoldRounds` aus den Records (`r.combat_local`). Antworten auf `#system`-Fragen und leere Antworten zählen nicht als Erzählung, die Runden davor gehen also nicht verloren. `combatSinceBlock` macht daraus einen kompakten Block.
+- **Registrierung:** Der Block ist als Kontextquelle registriert (`context_sources.js`: Klasse P, Kappe 420 Tokens, zwischen `chronicle` und `resolved`). Er hält die Kappe selbst ein: Erst stehen weniger Runden einzeln, dann werden weniger Schlagabtausche aufgeführt; Kampfende und Schicksale bleiben immer erhalten. Systemanfragen erhalten den Block nicht.
+- **Schaden** steht als tatsächlich verlorene HP; was eine Barriere abfing, steht dahinter („Ossen 27 (+60 absorbed)“).
+- **Mehrere Kämpfe** zwischen zwei Antworten erhalten je einen Abschnitt („Fight 1:“, „Fight 2:“), jeder mit seinem eigenen Ende.
+- **Beispiel 1** aus der Sandbox-Probe, Boss-Kampf s07 im Hybridmodus (Runde 1 lokal, Runde 2 erzählt wegen `champion`):
 
 ```
 COMBAT SINCE THE LAST REPLY — one turn of his (rounds 1–2), resolved by the engine and already shown on the stage;
-no reply has told them (binding: these steps, this damage († defeated) and no others; fold them into one or two
-sentences as what has happened, never again blow by blow, then go on with this turn):
-- R1: Ossuary Lord sprints 2 → 1 → 0 · Alaric Flame Lance -> Ossuary Lord 161 (MP 451->437) · Ossen Flame Lance -> Ossuary Lord 107
-- R2: Ossuary Lord moves 0 → -1 · Ossuary Lord Rending claws -> Ossen 89
+no reply has told them (binding: these steps, this damage in HP lost († dead) and no others; fold them into one or
+two sentences as what has happened, never again blow by blow, then go on with this turn):
+- R1: Ossuary Lord sprints closer · Alaric Flame Lance -> Ossuary Lord 161 (MP 451->437) · Ossen Flame Lance -> Ossuary Lord 107
+- R2: Ossuary Lord moves closer · Ossuary Lord Rending claws -> Ossen 89
 COMBAT BEAT (why this round is told; no order): Ossuary Lord (boss) is badly hurt. How those involved take it is the
 narrator's to show, within the resolved steps.
 ```
 
-- **Faltung:** Ältere Runden werden auf „wer an wen wie viel, wer fiel“ verdichtet, die letzten vier stehen einzeln.
-- **Kampfende in einer lokalen Runde:** Endet der Kampf lokal, hängt der Block das Ende an: Besiegte, Geflohene, Alarics Zustand als Wort, XP, Stufe, Fähigkeitsfortschritt, Sonderbelohnung und Beute.
-- **Rolle der Beat-Zeile:** Sie begründet die Erzählung, ist aber **keine Anweisung**. Was die Beteiligten tun, bleibt beim Erzähler, „within the resolved steps“.
+- **Beispiel 2**, derselbe Kampf im mechanischen Modus, ganz lokal bis zum Ende; der nächste erzählte Zug erhält (361 Tokens):
+
+```
+COMBAT SINCE THE LAST REPLY — 5 turns of his (rounds 1–5), resolved by the engine and already shown on the stage; …
+tell the end of the fight and its aftermath briefly):
+- R1–3 in short: Alaric -> Ossuary Lord 219, Ossen -> Ossuary Lord 205, Ossuary Lord -> Ossen 89, Ossuary Lord -> Alaric 75
+- R4: Ossuary Lord Rending claws -> Ossen 51 † · Alaric Basic Attack -> Ossuary Lord 83
+- R5: Ossuary Lord Rending claws -> Alaric 88 · Alaric Basic Attack -> Ossuary Lord 33 †
+- The fight ENDED in these rounds (no reply has told its end): Ossuary Lord dead, Ossen dead; Alaric 61/275 HP (badly
+  wounded); +3610 XP (encounter pool 3610 XP: Alaric 3610); LEVEL UP -> Level 21, Level 22 (+5 free Stat Points each;
+  resources are not refilled); Skill Proficiency Basic Attack +18 PP.
+- SPECIAL REWARD (engine-booked, already in his pack; no new find): …
+- LOOT (automatic at the fight's end, already in his pack; it took no time; no new find): Return Stone, E-Rank Ghoul Lord Claw ×1, …
+```
+
+- **Faltung:** Ältere Runden werden auf „wer an wen wie viel“ verdichtet, nach Schaden sortiert; Gefallene, Flucht, Kapitulation, Seitenwechsel und Gegenstände bleiben als Notiz erhalten. Die letzten Runden stehen einzeln (bis zu vier, unter Budgetdruck weniger).
+- **Rolle der Beat-Zeile:** Sie begründet die Erzählung, ist aber **keine Anweisung**. Was die Beteiligten tun, bleibt beim Erzähler, „within the resolved steps“. Beats mit Gewicht `scope` stehen nicht in der Zeile; sie beschreiben nur den Umfang, keinen Moment.
 
 ### 5.5 Bedienung
 
-- **Einstellung** „Kampferzählung“: Hybrid (Wendepunkte erzählt) · Erzählt (jede Runde) · Mechanisch (nur Bühne). Im Experiment steht der Standard auf `hybrid`; in der Engine fehlt der Schlüssel und es gilt `narrated`.
-- **Composer:** Der Schalter „Runde erzählen“ erscheint nur bei einem Kampfentwurf und in den Modi hybrid/mechanisch. Er setzt sich nach jeder Sendung zurück. Screenshot: [bilder/kr-hybrid-r1-draft.jpg](bilder/kr-hybrid-r1-draft.jpg).
-- **Lokale Runde:** Die Spielernachricht wird wie bei Gilde und Handel ausgeblendet (`is_system`), dazu kommen Systempanel, Bühnenfilm, Turn-Card und Belohnungsplakette. Swipe oder Regenerate auf das Panel tun nichts (`abort`), wie bei Gilde und Handel.
+- **Einstellung** „Kampfregie“: Erzählt (jede Runde, Standard) · Hybrid · Hybrid eng (N3: allein gegen Kreaturen) · Mechanisch. Der Tooltip beschreibt jeden Modus mit seinen Ausnahmen. Ohne gespeicherten Schlüssel gilt `narrated`, auch für bestehende Profile.
+- **Bühne:** Die beiden Hybridmodi gelten nur bei aktiver Bühne. In der klassischen Ansicht wird jede Runde erzählt (`no_stage`). Der mechanische Modus läuft auch ohne Bühne, dann nur als Systempanel.
+- **Composer:** Der Schalter „Runde erzählen“ erscheint nur bei einem Kampfentwurf und in den Modi hybrid, hybrid_strict und mechanisch. Er setzt sich nach jeder Sendung zurück. Screenshot: [bilder/kr-hybrid-r1-draft.jpg](bilder/kr-hybrid-r1-draft.jpg).
+- **Lokale Runde:** Die Spielernachricht wird wie bei Gilde und Handel ausgeblendet (`is_system`), dazu kommen Systempanel, Bühnenfilm, Turn-Card und Belohnungsplakette.
+- **Swipe, Continue, Regenerate:** Swipe und Continue auf das Panel tun nichts (`abort`), wie bei Gilde und Handel. Regenerate löscht in SillyTavern das Panel; die Engine erkennt das und postet dasselbe Panel erneut, ohne neue Buchung und ohne Modellaufruf.
 
 ### 5.6 Umfang
 
 | Datei | Änderung |
 |---|---|
-| `src/v4/combat_director.js` | **neu**, 218 Zeilen (Regie, Beats, Quittung, `combat_since`) |
-| `src/v4/runtime.js` | +15 Zeilen im HUD-Zweig nach `executeMappedTurn` |
-| `src/host.js`, `src/context.js`, `src/context_sources.js` | +9 Zeilen (Block berechnen, einfügen, registrieren) |
-| `index.js` | Einstellung (Standard und Auswahl) |
+| `src/v4/combat_director.js` | **neu**, 297 Zeilen (Regie, Beats, Quittung, `combat_since`) |
+| `src/v4/runtime.js` | +20/−2 Zeilen im HUD-Zweig nach `executeMappedTurn` und bei Regenerate |
+| `src/host.js`, `src/context.js`, `src/context_sources.js` | +18 Zeilen (letzte erzählende Antwort, Block berechnen, einfügen, registrieren) |
+| `index.js`, `src/ui/stage/frame.js` | Einstellung, Tooltip, Bühnenstatus an die Engine |
 | `src/action_composer.js`, `frame.css`, `style.css` | Schalter „Runde erzählen“ |
-| `tests/v4/kampfregie.test.js` | **neu**, 8 Tests (209 Zeilen) |
+| `tests/v4/kampfregie.test.js` | **neu**, 11 Tests (329 Zeilen) |
 | `tests/v4/r281_context_register.test.js` | neue Quelle in der festgenagelten Reihenfolge |
-| `tools/st_live/kampfregie_probe.mjs` | **neu**, isolierte SillyTavern-Probe mit Mock-Antworten |
+| `tools/st_live/kampfregie_probe.mjs` | **neu**, isolierte SillyTavern-Probe mit Mock-Antworten (17 Prüfungen) |
 
+- Anbindung außerhalb von Modul, Tests und Werkzeugen: 58 eingefügte Zeilen, davon 44 ohne Kommentare; 6 Zeilen geändert.
 - **Unverändert:** Kampfwerte, Klassenbalance, Fortschrittskurven, Engine-Regeln, Extractor, Firewall, Verhandlung, Bühne (Film), Persistenz und Revisionen.
 - **Nicht angefasst:** Handelsforschung und selektive Kontextübernahme. Der Branch zweigt von `8a79798b` ab und berührt keine Handels- oder Kontext-Branches.

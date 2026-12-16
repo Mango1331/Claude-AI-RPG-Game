@@ -15,18 +15,19 @@ Zeilenangaben beziehen sich auf `avereth-engine/` in `8a79798b`.
    - Das dauert etwa 0,1 ms. Ein ganzer Kampf einschließlich XP, Beute, Questfortschritt und Kampferinnerung dauert im Engine-Lauf 26 ms.
    - Der einzige Zufall sind zählerbasierte Würfel (`rng.js`), die sich wiederholen lassen.
 2. **Trotzdem kostet jede Kampfeingabe heute genau einen Erzähler- und einen Extraktoraufruf (N+X), seriell** [V][M].
-   - Gemessen an Modellzeit je Kampfzug (Median): II-B 7,7 s, persönliche Fixtures 37,9 s, User34 (Featherless) im Mittel 45 s.
+   - Gemessen an Modellzeit je Kampfzug (Median): II-B 7,7 s, persönliche Fixtures 41,8 s (ohne u28, dessen 12 Kampfzüge keine Erzählerzeit aufgezeichnet haben; mit ihnen 37,9 s), User34 (Featherless) im Mittel 45 s.
    - Die Engine braucht davon 21 ms.
-   - Bis X fertig ist, bleibt die nächste Eingabe gesperrt.
+   - Gesperrt ist der Composer, solange N erzählt. X läuft danach im Hintergrund; sendet der Spieler, bevor X fertig ist, wartet die Eingabe an der Barriere auf X (`index.js:463–470`). Wie oft das im Spiel geschah, ist nicht aufgezeichnet (`wait_ms` fehlt in allen Records).
 3. **Die Bühne braucht keine Erzählung** [V].
    - Der Kampffilm entsteht nur aus gebuchten Engine-Ereignissen und startet vor dem Erzähler.
    - Ein Pfad ohne Erzählung existiert bereits für Gilde und Handel: der Panel-Pfad.
 4. **Was die Welt aus einem Kampf braucht, bucht die Engine schon selbst** [V].
    - Dazu gehören Tote, Verletzungen, Ressourcen, Beute, Gold, XP, Stufen, PP/LP, Jagd- und Questzähler, `dungeon.cleared`, Flucht und die Kampferinnerung.
    - Nur X liefert: spontane NPC-Absichten (Flucht, Kapitulation, Abwarten), neue Wesen und Objekte, Haken (Threads), Fakten, soziale Erinnerungen und Kampfzeit.
-5. **Der Erzähler erfindet im Kampf Mechanik** [M].
-   - Gemessen: 17 verworfene Deltas in 15 von 95 Kampfantworten, darunter Tote vor dem Tod, erledigte Quests, Zeitsprünge und neue Kreaturen.
-   - Dafür gibt es eine eigene Wahrheits-Firewall mit englischen Regex-Familien (`src/combat_truth.js:63ff`).
+5. **Aus Kampfprosa entsteht Mechanik, die die Engine verwerfen muss** [M].
+   - Gemessen: 17 verworfene X-Deltas mechanikeigener Felder in 15 von 95 Kampfantworten (Questziel 1, Questzähler 5, Zeit 4, Kampf 2, neue Kreaturen 2, Fakten 3), darunter Tote vor dem Tod, erledigte Quests, Zeitsprünge.
+   - Mindestens 5 davon sind Überlesungen des Extraktors bei korrekter Prosa, keine Erfindungen des Erzählers (z. B. u21 #67: der dritte Ghul „has not moved … watching him“, X bucht ihn als getötet; u28 #113: „The second reedcat was still out there“, X bucht 2 von 2).
+   - Gegen erfundene Kampfprosa gibt es zusätzlich eine eigene Wahrheits-Firewall mit englischen Regex-Familien (`src/combat_truth.js:63ff`).
 
 ## 2. Ablauf einer HUD-Kampfaktion heute
 
@@ -81,9 +82,10 @@ Zeilenangaben beziehen sich auf `avereth-engine/` in `8a79798b`.
 | **ohne akzeptierten Beitrag** | **11 (61 %)** | 9 (10 %) | **38 (49 %)** | 30 (12 %) |
 | verworfene Deltas | 10 | 58 | 67 | 132 |
 
-- **Runden in der Kampfmitte ohne Spielertext** liefern praktisch nur Prosa.
+- **Runden in der Kampfmitte ohne eigene Worte** liefern selten etwas, aber nicht nie: 4 von 14 mit akzeptiertem Beitrag, 2 davon mit Weltwert.
   - II-B: 3/3 X-Antworten wörtlich `{"type":"nothing"}`.
-  - Fixtures: 14 Runden mit 6 Beiträgen. Alle drei mit Weltwert stammen aus einer Sitzung, und zwei davon hängen an Spielertext oder einem Begleiter.
+  - Fixtures: 11 solche Runden, 4 mit Beitrag, alle aus einer Sitzung (u29): eine Position, eine Kampfabsicht, eine soziale Erinnerung (#31) und ein Haken (#99).
+  - Mit eigenen Worten kommen in der Kampfmitte 3 Fixture-Runden dazu; zusammen sind es dort 14 Runden mit 6 Beiträgen.
 - **Die meisten Verwerfungen** sind Kampfpositionen, die der Prompt X ausdrücklich verbietet (`delta.js:523`).
 - **Kampfende-Züge** tragen dagegen Weltinhalt: überlebende oder geflohene Gruppen, neue Personen, Objekte, Haken und Zeugen-Erinnerungen.
   - Siehe [03 §4](03_MESSUNGEN.md#4-was-auf-lokalen-runden-verloren-ginge).
@@ -151,7 +153,7 @@ Zeilenangaben beziehen sich auf `avereth-engine/` in `8a79798b`.
 | ENT-474 | „Routinen erhalten kompakte Quittungen, größere Erfolge eine ausführliche Anzeige“ | lokale Runden brauchen eine kurze Quittung |
 | ENT-28, KANON §10 l.375 | keine Temperament-/Fluchtschleifen, keine unnötigen LLM-Aufrufe | keine Moral-Automatik ohne Beschluss |
 | ENT-19 | keine Gegnerabsicht in jedem Zug als Großumbau | Wendepunkte nicht als Absichtsanzeige |
-| C2-F3 | deterministische Kapitulation aus Moral/HP abgelehnt | Gegnerkapitulation bleibt erzählt |
+| C2-F3 (Problemliste l.465) | Antwort eines NPC auf Kapitulations- oder Verhandlungsangebote des Spielers: bewusst beibehalten; empfohlen später Variante B, vorerst D; die deterministische Variante C wurde nicht empfohlen (nicht „abgelehnt“) | Gegnerkapitulation bleibt erzählt; die verbindliche Grenze gegen Moral-Automatik ist ENT-28 |
 | KANON l.363 (F2, .276) | mit Bedrohung am Ort keine stillen Systemaktionen, sondern „Erzählung … oder Kampfsteuerung“ | **eine unerzählte Kampfrunde braucht eine eigene Nutzerentscheidung** ([07](07_ENTSCHEIDUNGEN_UND_INTEGRATION.md)) |
 | AP-13 / N3 / GG-11 (.298) | Hybrid nur als getrenntes Experiment, zuerst kostenloses Offline-Replay; Abnahme „keine verlorenen relevanten Deltas; Rückkehr zur Erzählung“ | genau dieser Auftrag; Ergebnis in [03](03_MESSUNGEN.md) |
 | Featherless | 4 Einheiten, GLM-5.3-Flash kostet 4 → alle Aufrufe strikt seriell | keine Hintergrund-Erzählung parallel zur nächsten Runde |

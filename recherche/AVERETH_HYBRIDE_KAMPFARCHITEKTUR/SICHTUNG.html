@@ -48,7 +48,7 @@
 <main>
   <section data-k="ui">
     <h2>Bedienung: Schalter „Runde erzählen“</h2>
-    <p>Der Schalter erscheint nur bei einem Kampfentwurf und in den Modi hybrid und mechanisch. Er gilt für genau eine Sendung.</p>
+    <p>Der Schalter erscheint nur bei einem Kampfentwurf und in den Modi hybrid, hybrid eng und mechanisch. Er gilt für genau eine Sendung.</p>
     <div class="row">
       <figure><img src="bilder/kr-composer-schalter.png" alt="Composer mit Schalter"><figcaption>Composer-Zeile: Entwurf „Flame Lance → Ossuary Lord“, Feld „Text ist nur Rollenspiel“, <b>Runde erzählen</b>, „Aktion senden“.</figcaption></figure>
       <figure><img src="bilder/kr-hybrid-r1-draft.jpg" alt="Entwurf auf der Bühne"><figcaption>Gesamtansicht vor dem Senden der ersten Runde (Boss-Kampf s07, Ossuary Lord und Begleiter Ossen).</figcaption></figure>
@@ -59,14 +59,14 @@
     <h2>Hybrid · Boss-Kampf (s07)</h2>
     <table>
       <tr><th>Runde</th><th>Weg</th><th>Grund</th><th>N</th><th>X</th><th>ruhig nach</th></tr>
-      <tr><td>1</td><td><span class="tag local">lokal</span></td><td>kein Wendepunkt</td><td class="n">0</td><td class="n">0</td><td class="n">5,3 s</td></tr>
-      <tr><td>2</td><td><span class="tag told">erzählt</span></td><td>Beat <code>champion</code>: Boss unter 50 %</td><td class="n">1</td><td class="n">1</td><td class="n">8,9 s</td></tr>
-      <tr><td>3</td><td><span class="tag told">erzählt</span></td><td>Beats <code>closing</code>, <code>growth</code></td><td class="n">1 + Forge</td><td class="n">1</td><td class="n">8,1 s</td></tr>
+      <tr><td>1</td><td><span class="tag local">lokal</span></td><td>kein Wendepunkt</td><td class="n">0</td><td class="n">0</td><td class="n">5,1 s</td></tr>
+      <tr><td>2</td><td><span class="tag told">erzählt</span></td><td>Beat <code>champion</code>: Boss unter 50 %</td><td class="n">1</td><td class="n">1</td><td class="n">7,8 s</td></tr>
+      <tr><td>3</td><td><span class="tag told">erzählt</span></td><td>Beats <code>closing</code>, <code>growth</code></td><td class="n">1 + 2 Forge</td><td class="n">1</td><td class="n">7,6 s</td></tr>
     </table>
-    <p>Gemessen mit sofort antwortendem Mock. Bei einem echten Modell kommen zu jedem erzählten Zug N + X hinzu (II-B ≈ 7 s, persönliches Spiel ≈ 37–45 s).</p>
+    <p>Gemessen mit sofort antwortendem Mock, ein Lauf je Bedingung. Zum Vergleich dieselbe Runde 1 erzählt: 7,7 s mit Schalter, 8,0 s im Modus <code>narrated</code>. Bei einem echten Modell kommen zu jedem erzählten Zug höchstens N + X hinzu (Median II-B ≈ 7 s, persönliches Spiel ≈ 37–45 s; X läuft im Hintergrund).</p>
     <div class="row">
       <figure><img src="bilder/kr-hybrid-r1-film.jpg" alt="Runde 1 Film"><figcaption><span class="tag local">lokal</span>Runde 1 während des Films. Die Bühne spielt die gebuchte Runde.</figcaption></figure>
-      <figure><img src="bilder/kr-hybrid-r1-after.jpg" alt="Runde 1 danach"><figcaption><span class="tag local">lokal</span>Runde 1 danach: Systempanel „[SYSTEM // KAMPF — Runde ohne Erzählung]“, Turn-Card, Bühne bereit für Runde 2. Kein Erzähler, kein Extraktor.</figcaption></figure>
+      <figure><img src="bilder/kr-hybrid-r1-after.jpg" alt="Runde 1 danach"><figcaption><span class="tag local">lokal</span>Runde 1 danach: Systempanel „[SYSTEM // COMBAT — local round, no narration]“, Turn-Card, Bühne bereit für Runde 2. Kein Erzähler, kein Extraktor.</figcaption></figure>
       <figure><img src="bilder/kr-hybrid-r2-film.jpg" alt="Runde 2 Film"><figcaption><span class="tag told">erzählt</span>Runde 2 während des Films; der Erzähler läuft parallel.</figcaption></figure>
       <figure><img src="bilder/kr-hybrid-r2-after.jpg" alt="Runde 2 danach"><figcaption><span class="tag told">erzählt</span>Runde 2 danach: Zug-Panel und Prosa (Mock). Der Prompt enthielt <code>COMBAT SINCE THE LAST REPLY</code> mit Runde 1 und <code>COMBAT BEAT … Ossuary Lord (boss) is badly hurt</code>.</figcaption></figure>
       <figure><img src="bilder/kr-hybrid-r3-after.jpg" alt="Runde 3 danach"><figcaption><span class="tag told">erzählt</span>Runde 3: Kampfende und Entwicklung werden erzählt.</figcaption></figure>
@@ -78,12 +78,12 @@
     <h2>Mechanisch · Gruppenkampf (s09: Sera, Dann Weaver, vier Gnasher-Echsen)</h2>
     <table>
       <tr><th>Runde</th><th>Weg</th><th>N</th><th>X</th><th>ruhig nach</th></tr>
-      <tr><td>1</td><td><span class="tag local">lokal</span></td><td class="n">0</td><td class="n">0</td><td class="n">4,9 s</td></tr>
-      <tr><td>2 (Ende, Stufenaufstieg, Beute)</td><td><span class="tag local">lokal</span></td><td class="n">0</td><td class="n">0</td><td class="n">3,9 s</td></tr>
+      <tr><td>1</td><td><span class="tag local">lokal</span></td><td class="n">0</td><td class="n">0</td><td class="n">3,9 s</td></tr>
+      <tr><td>2 (Ende, Stufenaufstieg, Beute)</td><td><span class="tag local">lokal</span></td><td class="n">0</td><td class="n">0</td><td class="n">3,4 s</td></tr>
     </table>
     <div class="row">
       <figure><img src="bilder/kr-mechanical-r1-film.jpg" alt="Mechanisch Runde 1 Film"><figcaption><span class="tag local">lokal</span>Runde 1 während des Films (Arcane Wave gegen die Gruppe).</figcaption></figure>
-      <figure><img src="bilder/kr-mechanical-r1-after.jpg" alt="Mechanisch Runde 1 danach"><figcaption><span class="tag local">lokal</span>Runde 1 danach: Quittung „(mechanisch)“.</figcaption></figure>
+      <figure><img src="bilder/kr-mechanical-r1-after.jpg" alt="Mechanisch Runde 1 danach"><figcaption><span class="tag local">lokal</span>Runde 1 danach: Quittung „[SYSTEM // COMBAT — local round, no narration (mechanical)]“.</figcaption></figure>
       <figure><img src="bilder/kr-mechanical-r2-after.jpg" alt="Mechanisch Runde 2 danach"><figcaption><span class="tag local">lokal</span>Runde 2 beendet den Kampf: Belohnungsplakette (Stufenaufstieg, +104 XP, Beute), Quittung mit COMBAT END, LOOT, SKILL, LEVEL UP und Turn-Card. Das Kampfende erzählt der nächste erzählte Zug („The fight ENDED in these rounds …“).</figcaption></figure>
     </div>
   </section>
@@ -92,7 +92,7 @@
     <h2>Erzählt · Vergleich (Produktverhalten)</h2>
     <div class="row">
       <figure><img src="bilder/kr-narrated-r1-film.jpg" alt="Erzählt Runde 1 Film"><figcaption><span class="tag told">erzählt</span>Runde 1 im Modus <code>narrated</code> während des Films.</figcaption></figure>
-      <figure><img src="bilder/kr-narrated-r1-after.jpg" alt="Erzählt Runde 1 danach"><figcaption><span class="tag told">erzählt</span>Runde 1 danach: wie im Produkt .302, ruhig nach 8,4 s plus Modellzeit.</figcaption></figure>
+      <figure><img src="bilder/kr-narrated-r1-after.jpg" alt="Erzählt Runde 1 danach"><figcaption><span class="tag told">erzählt</span>Runde 1 danach: wie im Produkt .302, ruhig nach 8,0 s plus Modellzeit.</figcaption></figure>
     </div>
   </section>
 </main>

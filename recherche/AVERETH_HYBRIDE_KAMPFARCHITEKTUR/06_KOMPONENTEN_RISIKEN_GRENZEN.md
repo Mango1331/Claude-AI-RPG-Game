@@ -8,9 +8,9 @@
 
 **Kurzantwort: Die Kampfregie spart Aufrufe, nicht Code.** Solange `narrated` ein Modus bleibt (empfohlen), entfällt keine Produktkomponente sicher.
 
-| Komponente | heute | mit Kampfregie (hybrid als Standard) | Urteil |
+| Komponente | heute | mit Kampfregie (hybrid oder hybrid_strict als Standard) | Urteil |
 |---|---|---|---|
-| X auf Kampfrunden ohne Wendepunkt | jede Runde | entfällt auf lokalen Runden | **Aufrufe** entfallen, der Code bleibt (erzählte Züge) |
+| X auf Kampfrunden ohne Wendepunkt | jede Runde | entfällt auf lokalen Runden (hybrid 21 von 93, hybrid_strict 11) | **Aufrufe** entfallen, der Code bleibt (erzählte Züge) |
 | Narrator-Vertrag „Narrate only the resolved Round“ | jede Runde | gilt nur noch an erzählten Zügen; dazu kommt `combat_since` | bleibt, ggf. Formulierung ergänzen |
 | `BOOKED SINCE THE LAST REPLY` für Kampf | liefert für Kampf nichts | `combat_since` übernimmt | keine Änderung nötig |
 | Wahrheits-Firewall `combat_truth.js` (englische Regex-Familien für Tote und Zauber) | jede Kampfantwort | weniger Kampfprosa, also weniger Anlässe | **bleibt** für erzählte Züge; weniger Last |
@@ -25,20 +25,23 @@
 
 | # | Risiko | Wahrscheinlichkeit / Wirkung | Gegenmittel |
 |---|---|---|---|
-| R1 | **Weltdetails aus der Prosa fehlen** auf lokalen Runden (Objekte, Haken, Zeugen) | hybrid 4/28 Züge, mechanisch 19/78 | Kampfende bleibt im Hybridmodus erzählt; `fightMemory` lesbar machen; mechanisch nur für Routine |
-| R2 | **NPC-Initiative zwischen Wendepunkten fehlt** (Flucht, Aufgabe, Abwarten kommen nur aus X) | im Archiv 1 wirksame Absicht in 28 Zügen; mit mehr Personen als Gegnern häufiger | `wavering`/`opening` erzählen bei Ansprechbaren; später ggf. strukturierte NPC-Entscheidung am Beat (E5) |
+| R1 | **Weltdetails aus der Prosa fehlen** auf lokalen Runden (Objekte, Haken, Zeugen, Erinnerungen) | hybrid 4/21 Züge, hybrid_strict 1/11, mechanisch 19/78 [Replay, kontrafaktisch]; verletzt AP-13/TECH-06 im Wortlaut | Kampfende bleibt in den Hybridmodi erzählt; `fightMemory` lesbar machen; mechanisch nur für Routine; Nutzerentscheidung E11 |
+| R2 | **NPC-Initiative zwischen Wendepunkten fehlt** (Flucht, Aufgabe, Abwarten, Eingreifen von Helfern kommen auf dem HUD-Pfad nur aus X) | im Hybridmodus keine wirksame Absicht verloren (21 Züge), im mechanischen 1 (78 Züge); mit Personen als Gegnern häufiger. Das Verhalten der NPCs hängt damit vom Modus ab. | `talker`, `opening`, `last`, `champion`, `peril`, `ally` öffnen die Erzählung; `hybrid_strict` erzählt jede Runde gegen Gegner mit eigenem Kopf; später ggf. strukturierte NPC-Entscheidung am Beat (E5) |
 | R3 | **Die Uhr steht im Kampf** (die Engine bucht keine Kampfzeit) | sicher; Wirkung auf PULSE und Effektdauern gering bis mittel | E4: feste Kampfzeit durch die Engine |
 | R4 | **N nimmt `combat_since` schlecht auf**: erzählt Schlag für Schlag nach, ignoriert, erfindet zusätzliche Treffer | unbekannt | Naturtest; Block ist kurz, bindend, gekappt; Rückfall auf `narrated` |
-| R5 | **Beat-Zeile verleitet zur Überdramatisierung** (wankender Gegner gibt immer auf) | unbekannt | Zeile verlangt nichts; Naturtest |
-| R6 | **Kampferöffnung ohne Prosa wirkt nüchtern** | unbekannt; 20/28 lokale Züge | E6; reichere Duell-Inszenierung (Teil II S2) |
-| R7 | **Kein nachträgliches Erzählen** einer lokalen Runde (Swipe tut nichts) | sicher | Schalter erzählt die nächste Runde samt stiller Runden; Folgearbeit (05 §5.4) |
-| R8 | **Rollenspielsatz** einer lokalen Runde verschwindet aus der Prompt-Historie | sicher, Absicht | Inhalt kommt über `combat_since`; E7 |
+| R5 | **Beat-Zeile verleitet zur Überdramatisierung** (schwer verletzter Gegner gibt immer auf) | unbekannt | Zeile verlangt nichts und nennt keine Reaktion; Naturtest |
+| R6 | **Kampferöffnung ohne Prosa wirkt nüchtern** | unbekannt; 13 von 21 lokalen Zügen (hybrid) | E6; reichere Duell-Inszenierung (Teil II S2) |
+| R7 | **Kein nachträgliches Erzählen** einer lokalen Runde (Swipe und Continue tun nichts, Regenerate stellt die Quittung wieder her) | sicher | Schalter erzählt die nächste Runde samt stiller Runden; Folgearbeit (05 §5) |
+| R8 | **Rollenspielsatz** einer lokalen Runde verschwindet aus der Prompt-Historie; lokale Runden haben keine Chronikseite | sicher, Absicht | Inhalt kommt über `combat_since`; E7; Chronik als Folgearbeit |
 | R9 | **Kanonkonflikt** (KANON l.363) bis zur Nutzerentscheidung | sicher | E3 |
-| R10 | **Schwellen 25/50 %** passen nicht zum Spielgefühl | unbekannt | zentral in `THRESHOLDS`; Naturtest |
-| R11 | **Beats für Ansprechbare, Verstärkung, Begleiter** sind nie an echten Daten beobachtet | sicher (Datenlücke) | synthetische Tests; Naturtest mit Person als Gegner |
-| R12 | **Experiment-Standard `hybrid`** in `index.js` DEFAULTS: ein Build vom Branch verhält sich ohne Einstellung hybrid | nur Experiment | Integration zuerst mit `narrated` ([07 §3](07_ENTSCHEIDUNGEN_UND_INTEGRATION.md#3-vorschlag-für-die-spätere-produktintegration)) |
+| R10 | **Schwellen** passen nicht zum Spielgefühl | unbekannt | zentral in `THRESHOLDS`; Naturtest |
+| R11 | **Beats für Ansprechbare, Verstärkung, Seitenwechsel, Begleiter** sind nie an echten Daten beobachtet | sicher (Datenlücke): alle Gegner im Archiv und in den Szenarien sind Kreaturen | synthetische Tests; Naturtest mit Person als Gegner |
+| R12 | **Doppelte Beute nach lokalem Kampfende** (nur `mechanical`): der Extraktor des nächsten erzählten Zugs kennt die Engine-Gaben nicht mehr | Mechanismus nachgewiesen, Doppelbuchung nicht beobachtet | P1-Voraussetzung vor jeder Freigabe von `mechanical` (05 §5, CS-08) |
+| R13 | **Aufgeschobene Buchungen am Antwortende** (Gildensiegel „READY“, Wahrnehmung, offene Beitritte) | Siegel: 17 von 44 lokalen Kampfenden (mechanisch) aufgeschoben; Wahrnehmung und Beitritte ohne beobachteten Unterschied | Folgearbeit 05 §5; im Hybridmodus nicht betroffen, weil Kampfenden erzählt werden |
+| R14 | **Gildenauftrag ohne `quest.ready` aus der Prosa** | ungeprüft: 7 lokale Kampfenden (mechanisch) verlören das `quest.ready` der Antwort | vor Freigabe von `mechanical` prüfen, ob jede Abgabe ohne dieses Delta gelingt |
+| R15 | **Neue Systemzustände** im Runtime-Record bleiben lokal, wenn die Regie sie nicht kennt | gering, wächst mit neuen Funktionen | eine Prüfung „Systemzug?“ aus der Runtime (05 §4, C9) |
 
-Befunde der adversarialen Prüfung zu Randfällen (Revisionen, mehrere Kämpfe zwischen zwei Antworten, Kappe, Standardpfad) stehen in [08](08_PRUEFUNG.md).
+Befunde der adversarialen Prüfung zu Randfällen (Revisionen, mehrere Kämpfe zwischen zwei Antworten, Kappe, Systemantworten, Standardwert) und ihre Behebung stehen in [08](08_PRUEFUNG.md).
 
 ## 3. Grenzen dieser Forschung
 
@@ -48,8 +51,8 @@ Befunde der adversarialen Prüfung zu Randfällen (Revisionen, mehrere Kämpfe z
 2. **Sandbox mit Mock.** Gemessen ist der Ablauf in SillyTavern ohne Modellzeit, nicht das Gefühl einer echten Sitzung.
 3. **Kleines, einseitiges Archiv.**
    - 50 Kämpfe, Median 2 Eingaben.
-   - Keine Verhandlung, kein sapienter Gegner, keine Verstärkung, kein fallender Begleiter.
+   - Keine Verhandlung, kein sapienter Gegner, keine Verstärkung, kein Seitenwechsel, kein fallender Begleiter.
    - Nur ein menschlicher Spieler (Fixtures) und ein Stub (II-B).
-4. **Kontrafaktische Drift.** Das Replay bewertet Züge auf dem Verlauf des **erzählten** Archivs. Ein echter Hybridlauf würfelt ab der ersten lokalen Runde anders, weil X Würfel verbraucht.
-5. **Keine vollständige Testsuite**, keine Replay-Migration (auftragsgemäß). Zwei vorbestehende Testfehler bestehen auf .302 und im Experiment gleichermaßen.
+4. **Kontrafaktische Drift.** Das Replay bewertet Züge auf dem Verlauf des **erzählten** Archivs. Ein echter Hybridlauf würfelt ab der ersten lokalen Runde anders, weil X Würfel verbraucht; spätere Züge, die auf X-Beiträge lokaler Runden aufbauen, gäbe es so nicht. Die Regie-Folge ist robust, die Verlustzählungen sind Näherungen.
+5. **Keine vollständige Testsuite**, keine Replay-Migration (auftragsgemäß). Zwei vorbestehende Testfehler bestehen auf .302 und im Experiment gleichermaßen: `r281_context_register` F5a (gleicher Digest) und `r277_places` (Ortsbeschreibung mit „· 60 Min.“).
 6. **Klassenbalance und Kampfwerte** wurden nicht verändert und nicht neu bewertet.

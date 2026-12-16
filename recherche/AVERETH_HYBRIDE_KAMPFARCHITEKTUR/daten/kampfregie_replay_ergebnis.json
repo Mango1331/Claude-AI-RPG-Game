@@ -6,6 +6,9 @@
    "local": 0,
    "told": 93,
    "nCallsAvoided": 0,
+   "nRanAvoided": 0,
+   "openingsLocal": 0,
+   "sealsDeferred": 0,
    "xCallsAvoided": 0,
    "nMsAvoided": 0,
    "xMsAvoided": 0,
@@ -23,18 +26,21 @@
    "localXcfKnown": 0
   },
   "hybrid": {
-   "local": 28,
-   "told": 65,
-   "nCallsAvoided": 25,
-   "xCallsAvoided": 28,
-   "nMsAvoided": 501615,
-   "xMsAvoided": 398044,
-   "promptAvoided": 431853,
-   "usdAvoided": 0.00671,
+   "local": 21,
+   "told": 72,
+   "nCallsAvoided": 20,
+   "nRanAvoided": 21,
+   "openingsLocal": 13,
+   "sealsDeferred": 0,
+   "xCallsAvoided": 21,
+   "nMsAvoided": 411665,
+   "xMsAvoided": 307226,
+   "promptAvoided": 325034,
+   "usdAvoided": 0.00554,
    "reasonsTold": [
     [
      "beat",
-     50
+     57
     ],
     [
      "always",
@@ -45,7 +51,7 @@
      12
     ],
     [
-     "no_round",
+     "refused",
      1
     ],
     [
@@ -64,11 +70,11 @@
     ],
     [
      "last",
-     4
+     7
     ],
     [
      "champion",
-     1
+     5
     ],
     [
      "growth",
@@ -78,11 +84,11 @@
    "xAddedOnLocal": [
     [
      "combat.intent",
-     4
+     2
     ],
     [
      "fact.asserted",
-     3
+     2
     ],
     [
      "object.created",
@@ -105,13 +111,113 @@
      2
     ]
    ],
-   "localWithXContribution": 11,
-   "localXcfKnown": 28
+   "localWithXContribution": 8,
+   "localXcfKnown": 21
+  },
+  "hybrid_strict": {
+   "local": 11,
+   "told": 82,
+   "nCallsAvoided": 10,
+   "nRanAvoided": 11,
+   "openingsLocal": 8,
+   "sealsDeferred": 0,
+   "xCallsAvoided": 11,
+   "nMsAvoided": 234868,
+   "xMsAvoided": 191173,
+   "promptAvoided": 173756,
+   "usdAvoided": 0.00219,
+   "reasonsTold": [
+    [
+     "scope",
+     10
+    ],
+    [
+     "beat",
+     57
+    ],
+    [
+     "always",
+     1
+    ],
+    [
+     "own_words",
+     12
+    ],
+    [
+     "refused",
+     1
+    ],
+    [
+     "growth",
+     1
+    ]
+   ],
+   "beats": [
+    [
+     "minds",
+     22
+    ],
+    [
+     "peril",
+     1
+    ],
+    [
+     "flight",
+     3
+    ],
+    [
+     "closing",
+     46
+    ],
+    [
+     "last",
+     7
+    ],
+    [
+     "champion",
+     5
+    ],
+    [
+     "company",
+     5
+    ],
+    [
+     "growth",
+     1
+    ]
+   ],
+   "xAddedOnLocal": [
+    [
+     "fact.asserted",
+     2
+    ],
+    [
+     "object.created",
+     1
+    ],
+    [
+     "combat.intent",
+     1
+    ],
+    [
+     "scene.awareness",
+     1
+    ],
+    [
+     "scene.position",
+     2
+    ]
+   ],
+   "localWithXContribution": 4,
+   "localXcfKnown": 11
   },
   "mechanical": {
    "local": 78,
    "told": 15,
    "nCallsAvoided": 68,
+   "nRanAvoided": 78,
+   "openingsLocal": 39,
+   "sealsDeferred": 17,
    "xCallsAvoided": 78,
    "nMsAvoided": 1525958,
    "xMsAvoided": 936138,
@@ -127,7 +233,7 @@
      12
     ],
     [
-     "no_round",
+     "refused",
      1
     ],
     [
@@ -137,19 +243,7 @@
    ],
    "beats": [
     [
-     "peril",
-     1
-    ],
-    [
      "closing",
-     46
-    ],
-    [
-     "last",
-     4
-    ],
-    [
-     "champion",
      1
     ],
     [
@@ -239,7 +333,9 @@
    "localXcfKnown": 78
   },
   "totals": {
+   "nRan": 93,
    "nCalls": 81,
+   "prompt": 1411021,
    "xCalls": 93,
    "nMs": 2167484,
    "xMs": 1231670,
@@ -253,6 +349,9 @@
    "local": 0,
    "told": 17,
    "nCallsAvoided": 0,
+   "nRanAvoided": 0,
+   "openingsLocal": 0,
+   "sealsDeferred": 0,
    "xCallsAvoided": 0,
    "nMsAvoided": 0,
    "xMsAvoided": 0,
@@ -270,18 +369,21 @@
    "localXcfKnown": 0
   },
   "hybrid": {
-   "local": 6,
-   "told": 11,
-   "nCallsAvoided": 6,
-   "xCallsAvoided": 6,
-   "nMsAvoided": 34233,
-   "xMsAvoided": 9125,
-   "promptAvoided": 146558,
-   "usdAvoided": 0.00671,
+   "local": 5,
+   "told": 12,
+   "nCallsAvoided": 5,
+   "nRanAvoided": 5,
+   "openingsLocal": 3,
+   "sealsDeferred": 0,
+   "xCallsAvoided": 5,
+   "nMsAvoided": 30971,
+   "xMsAvoided": 7644,
+   "promptAvoided": 120953,
+   "usdAvoided": 0.00554,
    "reasonsTold": [
     [
      "beat",
-     10
+     11
     ],
     [
      "always",
@@ -296,25 +398,80 @@
     [
      "closing",
      10
+    ],
+    [
+     "last",
+     1
     ]
    ],
    "xAddedOnLocal": [
     [
      "combat.intent",
      1
+    ]
+   ],
+   "localWithXContribution": 1,
+   "localXcfKnown": 5
+  },
+  "hybrid_strict": {
+   "local": 2,
+   "told": 15,
+   "nCallsAvoided": 2,
+   "nRanAvoided": 2,
+   "openingsLocal": 1,
+   "sealsDeferred": 0,
+   "xCallsAvoided": 2,
+   "nMsAvoided": 7186,
+   "xMsAvoided": 1900,
+   "promptAvoided": 48508,
+   "usdAvoided": 0.00219,
+   "reasonsTold": [
+    [
+     "scope",
+     3
     ],
     [
-     "fact.asserted",
+     "beat",
+     11
+    ],
+    [
+     "always",
      1
     ]
    ],
-   "localWithXContribution": 2,
-   "localXcfKnown": 6
+   "beats": [
+    [
+     "minds",
+     7
+    ],
+    [
+     "peril",
+     1
+    ],
+    [
+     "flight",
+     2
+    ],
+    [
+     "closing",
+     10
+    ],
+    [
+     "last",
+     1
+    ]
+   ],
+   "xAddedOnLocal": [],
+   "localWithXContribution": 0,
+   "localXcfKnown": 2
   },
   "mechanical": {
    "local": 16,
    "told": 1,
    "nCallsAvoided": 16,
+   "nRanAvoided": 16,
+   "openingsLocal": 9,
+   "sealsDeferred": 5,
    "xCallsAvoided": 16,
    "nMsAvoided": 89607,
    "xMsAvoided": 63995,
@@ -328,12 +485,8 @@
    ],
    "beats": [
     [
-     "peril",
-     1
-    ],
-    [
      "closing",
-     10
+     1
     ]
    ],
    "xAddedOnLocal": [
@@ -366,7 +519,9 @@
    "localXcfKnown": 16
   },
   "totals": {
+   "nRan": 17,
    "nCalls": 17,
+   "prompt": 422135,
    "xCalls": 17,
    "nMs": 113269,
    "xMs": 67787,
@@ -380,6 +535,9 @@
    "local": 0,
    "told": 76,
    "nCallsAvoided": 0,
+   "nRanAvoided": 0,
+   "openingsLocal": 0,
+   "sealsDeferred": 0,
    "xCallsAvoided": 0,
    "nMsAvoided": 0,
    "xMsAvoided": 0,
@@ -397,25 +555,28 @@
    "localXcfKnown": 0
   },
   "hybrid": {
-   "local": 22,
-   "told": 54,
-   "nCallsAvoided": 19,
-   "xCallsAvoided": 22,
-   "nMsAvoided": 467382,
-   "xMsAvoided": 388919,
-   "promptAvoided": 285295,
+   "local": 16,
+   "told": 60,
+   "nCallsAvoided": 15,
+   "nRanAvoided": 16,
+   "openingsLocal": 10,
+   "sealsDeferred": 0,
+   "xCallsAvoided": 16,
+   "nMsAvoided": 380694,
+   "xMsAvoided": 299582,
+   "promptAvoided": 204081,
    "usdAvoided": 0,
    "reasonsTold": [
     [
      "beat",
-     40
+     46
     ],
     [
      "own_words",
      12
     ],
     [
-     "no_round",
+     "refused",
      1
     ],
     [
@@ -426,7 +587,7 @@
    "beats": [
     [
      "last",
-     4
+     6
     ],
     [
      "closing",
@@ -434,7 +595,7 @@
     ],
     [
      "champion",
-     1
+     5
     ],
     [
      "growth",
@@ -452,7 +613,7 @@
     ],
     [
      "combat.intent",
-     3
+     1
     ],
     [
      "scene.awareness",
@@ -471,13 +632,105 @@
      2
     ]
    ],
-   "localWithXContribution": 9,
-   "localXcfKnown": 22
+   "localWithXContribution": 7,
+   "localXcfKnown": 16
+  },
+  "hybrid_strict": {
+   "local": 9,
+   "told": 67,
+   "nCallsAvoided": 8,
+   "nRanAvoided": 9,
+   "openingsLocal": 7,
+   "sealsDeferred": 0,
+   "xCallsAvoided": 9,
+   "nMsAvoided": 227682,
+   "xMsAvoided": 189273,
+   "promptAvoided": 125248,
+   "usdAvoided": 0,
+   "reasonsTold": [
+    [
+     "beat",
+     46
+    ],
+    [
+     "own_words",
+     12
+    ],
+    [
+     "refused",
+     1
+    ],
+    [
+     "scope",
+     7
+    ],
+    [
+     "growth",
+     1
+    ]
+   ],
+   "beats": [
+    [
+     "last",
+     6
+    ],
+    [
+     "closing",
+     36
+    ],
+    [
+     "champion",
+     5
+    ],
+    [
+     "company",
+     5
+    ],
+    [
+     "minds",
+     15
+    ],
+    [
+     "flight",
+     1
+    ],
+    [
+     "growth",
+     1
+    ]
+   ],
+   "xAddedOnLocal": [
+    [
+     "fact.asserted",
+     2
+    ],
+    [
+     "object.created",
+     1
+    ],
+    [
+     "combat.intent",
+     1
+    ],
+    [
+     "scene.awareness",
+     1
+    ],
+    [
+     "scene.position",
+     2
+    ]
+   ],
+   "localWithXContribution": 4,
+   "localXcfKnown": 9
   },
   "mechanical": {
    "local": 62,
    "told": 14,
    "nCallsAvoided": 52,
+   "nRanAvoided": 62,
+   "openingsLocal": 30,
+   "sealsDeferred": 12,
    "xCallsAvoided": 62,
    "nMsAvoided": 1436351,
    "xMsAvoided": 872143,
@@ -489,7 +742,7 @@
      12
     ],
     [
-     "no_round",
+     "refused",
      1
     ],
     [
@@ -498,18 +751,6 @@
     ]
    ],
    "beats": [
-    [
-     "last",
-     4
-    ],
-    [
-     "closing",
-     36
-    ],
-    [
-     "champion",
-     1
-    ],
     [
      "growth",
      1
@@ -597,7 +838,9 @@
    "localXcfKnown": 62
   },
   "totals": {
+   "nRan": 76,
    "nCalls": 64,
+   "prompt": 988886,
    "xCalls": 76,
    "nMs": 2054215,
    "xMs": 1163883,
@@ -612,6 +855,9 @@
     "local": 0,
     "told": 3,
     "nCallsAvoided": 0,
+    "nRanAvoided": 0,
+    "openingsLocal": 0,
+    "sealsDeferred": 0,
     "xCallsAvoided": 0,
     "nMsAvoided": 0,
     "xMsAvoided": 0,
@@ -632,6 +878,9 @@
     "local": 1,
     "told": 2,
     "nCallsAvoided": 1,
+    "nRanAvoided": 1,
+    "openingsLocal": 1,
+    "sealsDeferred": 0,
     "xCallsAvoided": 1,
     "nMsAvoided": 12304,
     "xMsAvoided": 2049,
@@ -661,10 +910,61 @@
     "localWithXContribution": 0,
     "localXcfKnown": 1
    },
+   "hybrid_strict": {
+    "local": 0,
+    "told": 3,
+    "nCallsAvoided": 0,
+    "nRanAvoided": 0,
+    "openingsLocal": 0,
+    "sealsDeferred": 0,
+    "xCallsAvoided": 0,
+    "nMsAvoided": 0,
+    "xMsAvoided": 0,
+    "promptAvoided": 0,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "scope",
+      1
+     ],
+     [
+      "beat",
+      1
+     ],
+     [
+      "always",
+      1
+     ]
+    ],
+    "beats": [
+     [
+      "minds",
+      3
+     ],
+     [
+      "peril",
+      1
+     ],
+     [
+      "flight",
+      2
+     ],
+     [
+      "closing",
+      1
+     ]
+    ],
+    "xAddedOnLocal": [],
+    "localWithXContribution": 0,
+    "localXcfKnown": 0
+   },
    "mechanical": {
     "local": 2,
     "told": 1,
     "nCallsAvoided": 2,
+    "nRanAvoided": 2,
+    "openingsLocal": 1,
+    "sealsDeferred": 0,
     "xCallsAvoided": 2,
     "nMsAvoided": 17200,
     "xMsAvoided": 6550,
@@ -678,10 +978,6 @@
     ],
     "beats": [
      [
-      "peril",
-      1
-     ],
-     [
       "closing",
       1
      ]
@@ -691,7 +987,9 @@
     "localXcfKnown": 2
    },
    "totals": {
+    "nRan": 3,
     "nCalls": 3,
+    "prompt": 72079,
     "xCalls": 3,
     "nMs": 40862,
     "xMs": 10342,
@@ -705,6 +1003,9 @@
     "local": 0,
     "told": 1,
     "nCallsAvoided": 0,
+    "nRanAvoided": 0,
+    "openingsLocal": 0,
+    "sealsDeferred": 0,
     "xCallsAvoided": 0,
     "nMsAvoided": 0,
     "xMsAvoided": 0,
@@ -725,6 +1026,37 @@
     "local": 0,
     "told": 1,
     "nCallsAvoided": 0,
+    "nRanAvoided": 0,
+    "openingsLocal": 0,
+    "sealsDeferred": 0,
+    "xCallsAvoided": 0,
+    "nMsAvoided": 0,
+    "xMsAvoided": 0,
+    "promptAvoided": 0,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "beat",
+      1
+     ]
+    ],
+    "beats": [
+     [
+      "closing",
+      1
+     ]
+    ],
+    "xAddedOnLocal": [],
+    "localWithXContribution": 0,
+    "localXcfKnown": 0
+   },
+   "hybrid_strict": {
+    "local": 0,
+    "told": 1,
+    "nCallsAvoided": 0,
+    "nRanAvoided": 0,
+    "openingsLocal": 0,
+    "sealsDeferred": 0,
     "xCallsAvoided": 0,
     "nMsAvoided": 0,
     "xMsAvoided": 0,
@@ -750,18 +1082,16 @@
     "local": 1,
     "told": 0,
     "nCallsAvoided": 1,
+    "nRanAvoided": 1,
+    "openingsLocal": 1,
+    "sealsDeferred": 1,
     "xCallsAvoided": 1,
     "nMsAvoided": 9470,
     "xMsAvoided": 2773,
     "promptAvoided": 24226,
     "usdAvoided": 0.00113,
     "reasonsTold": [],
-    "beats": [
-     [
-      "closing",
-      1
-     ]
-    ],
+    "beats": [],
     "xAddedOnLocal": [
      [
       "scene.position",
@@ -776,7 +1106,9 @@
     "localXcfKnown": 1
    },
    "totals": {
+    "nRan": 1,
     "nCalls": 1,
+    "prompt": 24226,
     "xCalls": 1,
     "nMs": 9470,
     "xMs": 2773,
@@ -790,6 +1122,9 @@
     "local": 0,
     "told": 13,
     "nCallsAvoided": 0,
+    "nRanAvoided": 0,
+    "openingsLocal": 0,
+    "sealsDeferred": 0,
     "xCallsAvoided": 0,
     "nMsAvoided": 0,
     "xMsAvoided": 0,
@@ -807,55 +1142,96 @@
     "localXcfKnown": 0
    },
    "hybrid": {
-    "local": 5,
-    "told": 8,
-    "nCallsAvoided": 5,
-    "xCallsAvoided": 5,
-    "nMsAvoided": 21929,
-    "xMsAvoided": 7076,
-    "promptAvoided": 122433,
-    "usdAvoided": 0.00558,
+    "local": 4,
+    "told": 9,
+    "nCallsAvoided": 4,
+    "nRanAvoided": 4,
+    "openingsLocal": 2,
+    "sealsDeferred": 0,
+    "xCallsAvoided": 4,
+    "nMsAvoided": 18667,
+    "xMsAvoided": 5595,
+    "promptAvoided": 96828,
+    "usdAvoided": 0.0044,
     "reasonsTold": [
      [
       "beat",
-      8
+      9
      ]
     ],
     "beats": [
      [
       "closing",
       8
+     ],
+     [
+      "last",
+      1
      ]
     ],
     "xAddedOnLocal": [
      [
       "combat.intent",
       1
+     ]
+    ],
+    "localWithXContribution": 1,
+    "localXcfKnown": 4
+   },
+   "hybrid_strict": {
+    "local": 2,
+    "told": 11,
+    "nCallsAvoided": 2,
+    "nRanAvoided": 2,
+    "openingsLocal": 1,
+    "sealsDeferred": 0,
+    "xCallsAvoided": 2,
+    "nMsAvoided": 7186,
+    "xMsAvoided": 1900,
+    "promptAvoided": 48508,
+    "usdAvoided": 0.00219,
+    "reasonsTold": [
+     [
+      "beat",
+      9
      ],
      [
-      "fact.asserted",
+      "scope",
+      2
+     ]
+    ],
+    "beats": [
+     [
+      "closing",
+      8
+     ],
+     [
+      "minds",
+      4
+     ],
+     [
+      "last",
       1
      ]
     ],
-    "localWithXContribution": 2,
-    "localXcfKnown": 5
+    "xAddedOnLocal": [],
+    "localWithXContribution": 0,
+    "localXcfKnown": 2
    },
    "mechanical": {
     "local": 13,
     "told": 0,
     "nCallsAvoided": 13,
+    "nRanAvoided": 13,
+    "openingsLocal": 7,
+    "sealsDeferred": 4,
     "xCallsAvoided": 13,
     "nMsAvoided": 62937,
     "xMsAvoided": 54672,
     "promptAvoided": 325830,
     "usdAvoided": 0.01486,
     "reasonsTold": [],
-    "beats": [
-     [
-      "closing",
-      8
-     ]
-    ],
+    "beats": [],
     "xAddedOnLocal": [
      [
       "combat.intent",
@@ -878,7 +1254,9 @@
     "localXcfKnown": 13
    },
    "totals": {
+    "nRan": 13,
     "nCalls": 13,
+    "prompt": 325830,
     "xCalls": 13,
     "nMs": 62937,
     "xMs": 54672,
@@ -892,6 +1270,9 @@
     "local": 0,
     "told": 7,
     "nCallsAvoided": 0,
+    "nRanAvoided": 0,
+    "openingsLocal": 0,
+    "sealsDeferred": 0,
     "xCallsAvoided": 0,
     "nMsAvoided": 0,
     "xMsAvoided": 0,
@@ -909,18 +1290,21 @@
     "localXcfKnown": 0
    },
    "hybrid": {
-    "local": 3,
-    "told": 4,
-    "nCallsAvoided": 3,
-    "xCallsAvoided": 3,
-    "nMsAvoided": 69154,
-    "xMsAvoided": 64329,
-    "promptAvoided": 44960,
+    "local": 2,
+    "told": 5,
+    "nCallsAvoided": 2,
+    "nRanAvoided": 2,
+    "openingsLocal": 2,
+    "sealsDeferred": 0,
+    "xCallsAvoided": 2,
+    "nMsAvoided": 47835,
+    "xMsAvoided": 36372,
+    "promptAvoided": 29840,
     "usdAvoided": 0,
     "reasonsTold": [
      [
       "beat",
-      4
+      5
      ]
     ],
     "beats": [
@@ -931,6 +1315,10 @@
      [
       "closing",
       3
+     ],
+     [
+      "champion",
+      1
      ]
     ],
     "xAddedOnLocal": [
@@ -944,18 +1332,26 @@
      ]
     ],
     "localWithXContribution": 1,
-    "localXcfKnown": 3
+    "localXcfKnown": 2
    },
-   "mechanical": {
-    "local": 7,
-    "told": 0,
-    "nCallsAvoided": 7,
-    "xCallsAvoided": 7,
-    "nMsAvoided": 188155,
-    "xMsAvoided": 93780,
-    "promptAvoided": 105200,
+   "hybrid_strict": {
+    "local": 2,
+    "told": 5,
+    "nCallsAvoided": 2,
+    "nRanAvoided": 2,
+    "openingsLocal": 2,
+    "sealsDeferred": 0,
+    "xCallsAvoided": 2,
+    "nMsAvoided": 47835,
+    "xMsAvoided": 36372,
+    "promptAvoided": 29840,
     "usdAvoided": 0,
-    "reasonsTold": [],
+    "reasonsTold": [
+     [
+      "beat",
+      5
+     ]
+    ],
     "beats": [
      [
       "last",
@@ -964,8 +1360,39 @@
      [
       "closing",
       3
+     ],
+     [
+      "champion",
+      1
      ]
     ],
+    "xAddedOnLocal": [
+     [
+      "fact.asserted",
+      1
+     ],
+     [
+      "object.created",
+      1
+     ]
+    ],
+    "localWithXContribution": 1,
+    "localXcfKnown": 2
+   },
+   "mechanical": {
+    "local": 7,
+    "told": 0,
+    "nCallsAvoided": 7,
+    "nRanAvoided": 7,
+    "openingsLocal": 3,
+    "sealsDeferred": 1,
+    "xCallsAvoided": 7,
+    "nMsAvoided": 188155,
+    "xMsAvoided": 93780,
+    "promptAvoided": 105200,
+    "usdAvoided": 0,
+    "reasonsTold": [],
+    "beats": [],
     "xAddedOnLocal": [
      [
       "fact.asserted",
@@ -984,7 +1411,9 @@
     "localXcfKnown": 7
    },
    "totals": {
+    "nRan": 7,
     "nCalls": 7,
+    "prompt": 105200,
     "xCalls": 7,
     "nMs": 188155,
     "xMs": 93780,
@@ -998,6 +1427,9 @@
     "local": 0,
     "told": 9,
     "nCallsAvoided": 0,
+    "nRanAvoided": 0,
+    "openingsLocal": 0,
+    "sealsDeferred": 0,
     "xCallsAvoided": 0,
     "nMsAvoided": 0,
     "xMsAvoided": 0,
@@ -1018,6 +1450,54 @@
     "local": 3,
     "told": 6,
     "nCallsAvoided": 3,
+    "nRanAvoided": 3,
+    "openingsLocal": 3,
+    "sealsDeferred": 0,
+    "xCallsAvoided": 3,
+    "nMsAvoided": 106906,
+    "xMsAvoided": 58425,
+    "promptAvoided": 46115,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "beat",
+      4
+     ],
+     [
+      "own_words",
+      2
+     ]
+    ],
+    "beats": [
+     [
+      "closing",
+      4
+     ]
+    ],
+    "xAddedOnLocal": [
+     [
+      "combat.intent",
+      1
+     ],
+     [
+      "scene.awareness",
+      1
+     ],
+     [
+      "scene.position",
+      1
+     ]
+    ],
+    "localWithXContribution": 1,
+    "localXcfKnown": 3
+   },
+   "hybrid_strict": {
+    "local": 3,
+    "told": 6,
+    "nCallsAvoided": 3,
+    "nRanAvoided": 3,
+    "openingsLocal": 3,
+    "sealsDeferred": 0,
     "xCallsAvoided": 3,
     "nMsAvoided": 106906,
     "xMsAvoided": 58425,
@@ -1060,6 +1540,9 @@
     "local": 7,
     "told": 2,
     "nCallsAvoided": 7,
+    "nRanAvoided": 7,
+    "openingsLocal": 4,
+    "sealsDeferred": 1,
     "xCallsAvoided": 7,
     "nMsAvoided": 241148,
     "xMsAvoided": 101730,
@@ -1071,12 +1554,7 @@
       2
      ]
     ],
-    "beats": [
-     [
-      "closing",
-      4
-     ]
-    ],
+    "beats": [],
     "xAddedOnLocal": [
      [
       "time.advanced",
@@ -1107,7 +1585,9 @@
     "localXcfKnown": 7
    },
    "totals": {
+    "nRan": 9,
     "nCalls": 9,
+    "prompt": 140245,
     "xCalls": 9,
     "nMs": 364176,
     "xMs": 170305,
@@ -1121,6 +1601,9 @@
     "local": 0,
     "told": 7,
     "nCallsAvoided": 0,
+    "nRanAvoided": 0,
+    "openingsLocal": 0,
+    "sealsDeferred": 0,
     "xCallsAvoided": 0,
     "nMsAvoided": 0,
     "xMsAvoided": 0,
@@ -1141,6 +1624,9 @@
     "local": 0,
     "told": 7,
     "nCallsAvoided": 0,
+    "nRanAvoided": 0,
+    "openingsLocal": 0,
+    "sealsDeferred": 0,
     "xCallsAvoided": 0,
     "nMsAvoided": 0,
     "xMsAvoided": 0,
@@ -1170,10 +1656,57 @@
     "localWithXContribution": 0,
     "localXcfKnown": 0
    },
+   "hybrid_strict": {
+    "local": 0,
+    "told": 7,
+    "nCallsAvoided": 0,
+    "nRanAvoided": 0,
+    "openingsLocal": 0,
+    "sealsDeferred": 0,
+    "xCallsAvoided": 0,
+    "nMsAvoided": 0,
+    "xMsAvoided": 0,
+    "promptAvoided": 0,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "own_words",
+      4
+     ],
+     [
+      "beat",
+      3
+     ]
+    ],
+    "beats": [
+     [
+      "closing",
+      2
+     ],
+     [
+      "company",
+      3
+     ],
+     [
+      "minds",
+      3
+     ],
+     [
+      "champion",
+      1
+     ]
+    ],
+    "xAddedOnLocal": [],
+    "localWithXContribution": 0,
+    "localXcfKnown": 0
+   },
    "mechanical": {
     "local": 3,
     "told": 4,
     "nCallsAvoided": 3,
+    "nRanAvoided": 3,
+    "openingsLocal": 0,
+    "sealsDeferred": 1,
     "xCallsAvoided": 3,
     "nMsAvoided": 90593,
     "xMsAvoided": 70567,
@@ -1185,16 +1718,7 @@
       4
      ]
     ],
-    "beats": [
-     [
-      "closing",
-      2
-     ],
-     [
-      "champion",
-      1
-     ]
-    ],
+    "beats": [],
     "xAddedOnLocal": [
      [
       "quest.detailed",
@@ -1217,7 +1741,9 @@
     "localXcfKnown": 3
    },
    "totals": {
+    "nRan": 7,
     "nCalls": 7,
+    "prompt": 107005,
     "xCalls": 7,
     "nMs": 267778,
     "xMs": 176979,
@@ -1231,6 +1757,9 @@
     "local": 0,
     "told": 4,
     "nCallsAvoided": 0,
+    "nRanAvoided": 0,
+    "openingsLocal": 0,
+    "sealsDeferred": 0,
     "xCallsAvoided": 0,
     "nMsAvoided": 0,
     "xMsAvoided": 0,
@@ -1248,46 +1777,91 @@
     "localXcfKnown": 0
    },
    "hybrid": {
-    "local": 2,
-    "told": 2,
-    "nCallsAvoided": 2,
-    "xCallsAvoided": 2,
-    "nMsAvoided": 43879,
-    "xMsAvoided": 17540,
-    "promptAvoided": 31406,
+    "local": 0,
+    "told": 4,
+    "nCallsAvoided": 0,
+    "nRanAvoided": 0,
+    "openingsLocal": 0,
+    "sealsDeferred": 0,
+    "xCallsAvoided": 0,
+    "nMsAvoided": 0,
+    "xMsAvoided": 0,
+    "promptAvoided": 0,
     "usdAvoided": 0,
     "reasonsTold": [
      [
       "beat",
-      2
+      4
      ]
     ],
     "beats": [
      [
+      "last",
+      1
+     ],
+     [
       "closing",
       2
+     ],
+     [
+      "champion",
+      1
      ]
     ],
     "xAddedOnLocal": [],
     "localWithXContribution": 0,
-    "localXcfKnown": 2
+    "localXcfKnown": 0
+   },
+   "hybrid_strict": {
+    "local": 0,
+    "told": 4,
+    "nCallsAvoided": 0,
+    "nRanAvoided": 0,
+    "openingsLocal": 0,
+    "sealsDeferred": 0,
+    "xCallsAvoided": 0,
+    "nMsAvoided": 0,
+    "xMsAvoided": 0,
+    "promptAvoided": 0,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "beat",
+      4
+     ]
+    ],
+    "beats": [
+     [
+      "last",
+      1
+     ],
+     [
+      "closing",
+      2
+     ],
+     [
+      "champion",
+      1
+     ]
+    ],
+    "xAddedOnLocal": [],
+    "localWithXContribution": 0,
+    "localXcfKnown": 0
    },
    "mechanical": {
     "local": 4,
     "told": 0,
     "nCallsAvoided": 4,
+    "nRanAvoided": 4,
+    "openingsLocal": 2,
+    "sealsDeferred": 1,
     "xCallsAvoided": 4,
     "nMsAvoided": 89221,
     "xMsAvoided": 35077,
     "promptAvoided": 63020,
     "usdAvoided": 0,
     "reasonsTold": [],
-    "beats": [
-     [
-      "closing",
-      2
-     ]
-    ],
+    "beats": [],
     "xAddedOnLocal": [
      [
       "quest.ready",
@@ -1298,7 +1872,9 @@
     "localXcfKnown": 4
    },
    "totals": {
+    "nRan": 4,
     "nCalls": 4,
+    "prompt": 63020,
     "xCalls": 4,
     "nMs": 89221,
     "xMs": 35077,
@@ -1312,6 +1888,9 @@
     "local": 0,
     "told": 2,
     "nCallsAvoided": 0,
+    "nRanAvoided": 0,
+    "openingsLocal": 0,
+    "sealsDeferred": 0,
     "xCallsAvoided": 0,
     "nMsAvoided": 0,
     "xMsAvoided": 0,
@@ -1332,6 +1911,42 @@
     "local": 1,
     "told": 1,
     "nCallsAvoided": 1,
+    "nRanAvoided": 1,
+    "openingsLocal": 1,
+    "sealsDeferred": 0,
+    "xCallsAvoided": 1,
+    "nMsAvoided": 18301,
+    "xMsAvoided": 9016,
+    "promptAvoided": 15410,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "beat",
+      1
+     ]
+    ],
+    "beats": [
+     [
+      "closing",
+      1
+     ]
+    ],
+    "xAddedOnLocal": [
+     [
+      "fact.asserted",
+      1
+     ]
+    ],
+    "localWithXContribution": 1,
+    "localXcfKnown": 1
+   },
+   "hybrid_strict": {
+    "local": 1,
+    "told": 1,
+    "nCallsAvoided": 1,
+    "nRanAvoided": 1,
+    "openingsLocal": 1,
+    "sealsDeferred": 0,
     "xCallsAvoided": 1,
     "nMsAvoided": 18301,
     "xMsAvoided": 9016,
@@ -1362,18 +1977,16 @@
     "local": 2,
     "told": 0,
     "nCallsAvoided": 2,
+    "nRanAvoided": 2,
+    "openingsLocal": 1,
+    "sealsDeferred": 0,
     "xCallsAvoided": 2,
     "nMsAvoided": 52312,
     "xMsAvoided": 20012,
     "promptAvoided": 30872,
     "usdAvoided": 0,
     "reasonsTold": [],
-    "beats": [
-     [
-      "closing",
-      1
-     ]
-    ],
+    "beats": [],
     "xAddedOnLocal": [
      [
       "fact.asserted",
@@ -1388,7 +2001,9 @@
     "localXcfKnown": 2
    },
    "totals": {
+    "nRan": 2,
     "nCalls": 2,
+    "prompt": 30872,
     "xCalls": 2,
     "nMs": 52312,
     "xMs": 20012,
@@ -1402,6 +2017,9 @@
     "local": 0,
     "told": 12,
     "nCallsAvoided": 0,
+    "nRanAvoided": 0,
+    "openingsLocal": 0,
+    "sealsDeferred": 0,
     "xCallsAvoided": 0,
     "nMsAvoided": 0,
     "xMsAvoided": 0,
@@ -1419,21 +2037,24 @@
     "localXcfKnown": 0
    },
    "hybrid": {
-    "local": 3,
-    "told": 9,
+    "local": 1,
+    "told": 11,
     "nCallsAvoided": 0,
-    "xCallsAvoided": 3,
+    "nRanAvoided": 1,
+    "openingsLocal": 0,
+    "sealsDeferred": 0,
+    "xCallsAvoided": 1,
     "nMsAvoided": 0,
-    "xMsAvoided": 31829,
-    "promptAvoided": 34244,
+    "xMsAvoided": 11356,
+    "promptAvoided": 11319,
     "usdAvoided": 0,
     "reasonsTold": [
      [
       "beat",
-      7
+      9
      ],
      [
-      "no_round",
+      "refused",
       1
      ],
      [
@@ -1445,21 +2066,71 @@
      [
       "closing",
       7
-     ]
-    ],
-    "xAddedOnLocal": [
+     ],
      [
-      "combat.intent",
-      2
+      "champion",
+      1
+     ],
+     [
+      "last",
+      1
      ]
     ],
-    "localWithXContribution": 2,
-    "localXcfKnown": 3
+    "xAddedOnLocal": [],
+    "localWithXContribution": 0,
+    "localXcfKnown": 1
+   },
+   "hybrid_strict": {
+    "local": 1,
+    "told": 11,
+    "nCallsAvoided": 0,
+    "nRanAvoided": 1,
+    "openingsLocal": 0,
+    "sealsDeferred": 0,
+    "xCallsAvoided": 1,
+    "nMsAvoided": 0,
+    "xMsAvoided": 11356,
+    "promptAvoided": 11319,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "beat",
+      9
+     ],
+     [
+      "refused",
+      1
+     ],
+     [
+      "own_words",
+      1
+     ]
+    ],
+    "beats": [
+     [
+      "closing",
+      7
+     ],
+     [
+      "champion",
+      1
+     ],
+     [
+      "last",
+      1
+     ]
+    ],
+    "xAddedOnLocal": [],
+    "localWithXContribution": 0,
+    "localXcfKnown": 1
    },
    "mechanical": {
     "local": 10,
     "told": 2,
     "nCallsAvoided": 0,
+    "nRanAvoided": 10,
+    "openingsLocal": 5,
+    "sealsDeferred": 3,
     "xCallsAvoided": 10,
     "nMsAvoided": 0,
     "xMsAvoided": 80952,
@@ -1467,7 +2138,7 @@
     "usdAvoided": 0,
     "reasonsTold": [
      [
-      "no_round",
+      "refused",
       1
      ],
      [
@@ -1475,12 +2146,7 @@
       1
      ]
     ],
-    "beats": [
-     [
-      "closing",
-      7
-     ]
-    ],
+    "beats": [],
     "xAddedOnLocal": [
      [
       "quest.ready",
@@ -1495,7 +2161,9 @@
     "localXcfKnown": 10
    },
    "totals": {
+    "nRan": 12,
     "nCalls": 0,
+    "prompt": 136457,
     "xCalls": 12,
     "nMs": 0,
     "xMs": 94128,
@@ -1509,6 +2177,9 @@
     "local": 0,
     "told": 18,
     "nCallsAvoided": 0,
+    "nRanAvoided": 0,
+    "openingsLocal": 0,
+    "sealsDeferred": 0,
     "xCallsAvoided": 0,
     "nMsAvoided": 0,
     "xMsAvoided": 0,
@@ -1529,6 +2200,9 @@
     "local": 7,
     "told": 11,
     "nCallsAvoided": 7,
+    "nRanAvoided": 7,
+    "openingsLocal": 2,
+    "sealsDeferred": 0,
     "xCallsAvoided": 7,
     "nMsAvoided": 160406,
     "xMsAvoided": 133914,
@@ -1583,10 +2257,78 @@
     "localWithXContribution": 4,
     "localXcfKnown": 7
    },
+   "hybrid_strict": {
+    "local": 1,
+    "told": 17,
+    "nCallsAvoided": 1,
+    "nRanAvoided": 1,
+    "openingsLocal": 0,
+    "sealsDeferred": 0,
+    "xCallsAvoided": 1,
+    "nMsAvoided": 28068,
+    "xMsAvoided": 37057,
+    "promptAvoided": 10920,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "beat",
+      5
+     ],
+     [
+      "own_words",
+      5
+     ],
+     [
+      "scope",
+      6
+     ],
+     [
+      "growth",
+      1
+     ]
+    ],
+    "beats": [
+     [
+      "closing",
+      4
+     ],
+     [
+      "flight",
+      1
+     ],
+     [
+      "company",
+      2
+     ],
+     [
+      "growth",
+      1
+     ],
+     [
+      "minds",
+      9
+     ],
+     [
+      "last",
+      2
+     ]
+    ],
+    "xAddedOnLocal": [
+     [
+      "scene.position",
+      1
+     ]
+    ],
+    "localWithXContribution": 1,
+    "localXcfKnown": 1
+   },
    "mechanical": {
     "local": 12,
     "told": 6,
     "nCallsAvoided": 12,
+    "nRanAvoided": 12,
+    "openingsLocal": 2,
+    "sealsDeferred": 0,
     "xCallsAvoided": 12,
     "nMsAvoided": 267460,
     "xMsAvoided": 218180,
@@ -1604,16 +2346,8 @@
     ],
     "beats": [
      [
-      "closing",
-      4
-     ],
-     [
       "growth",
       1
-     ],
-     [
-      "last",
-      2
      ]
     ],
     "xAddedOnLocal": [
@@ -1650,7 +2384,9 @@
     "localXcfKnown": 12
    },
    "totals": {
+    "nRan": 18,
     "nCalls": 18,
+    "prompt": 202246,
     "xCalls": 18,
     "nMs": 585111,
     "xMs": 321757,
@@ -1664,6 +2400,9 @@
     "local": 0,
     "told": 17,
     "nCallsAvoided": 0,
+    "nRanAvoided": 0,
+    "openingsLocal": 0,
+    "sealsDeferred": 0,
     "xCallsAvoided": 0,
     "nMsAvoided": 0,
     "xMsAvoided": 0,
@@ -1681,18 +2420,21 @@
     "localXcfKnown": 0
    },
    "hybrid": {
-    "local": 3,
-    "told": 14,
-    "nCallsAvoided": 3,
-    "xCallsAvoided": 3,
-    "nMsAvoided": 68736,
-    "xMsAvoided": 73866,
-    "promptAvoided": 34754,
+    "local": 2,
+    "told": 15,
+    "nCallsAvoided": 2,
+    "nRanAvoided": 2,
+    "openingsLocal": 2,
+    "sealsDeferred": 0,
+    "xCallsAvoided": 2,
+    "nMsAvoided": 47246,
+    "xMsAvoided": 50499,
+    "promptAvoided": 22991,
     "usdAvoided": 0,
     "reasonsTold": [
      [
       "beat",
-      14
+      15
      ]
     ],
     "beats": [
@@ -1703,32 +2445,74 @@
      [
       "last",
       1
+     ],
+     [
+      "champion",
+      1
      ]
     ],
     "xAddedOnLocal": [],
     "localWithXContribution": 0,
-    "localXcfKnown": 3
+    "localXcfKnown": 2
+   },
+   "hybrid_strict": {
+    "local": 1,
+    "told": 16,
+    "nCallsAvoided": 1,
+    "nRanAvoided": 1,
+    "openingsLocal": 1,
+    "sealsDeferred": 0,
+    "xCallsAvoided": 1,
+    "nMsAvoided": 26572,
+    "xMsAvoided": 37047,
+    "promptAvoided": 11644,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "beat",
+      15
+     ],
+     [
+      "scope",
+      1
+     ]
+    ],
+    "beats": [
+     [
+      "closing",
+      13
+     ],
+     [
+      "minds",
+      3
+     ],
+     [
+      "last",
+      1
+     ],
+     [
+      "champion",
+      1
+     ]
+    ],
+    "xAddedOnLocal": [],
+    "localWithXContribution": 0,
+    "localXcfKnown": 1
    },
    "mechanical": {
     "local": 17,
     "told": 0,
     "nCallsAvoided": 17,
+    "nRanAvoided": 17,
+    "openingsLocal": 13,
+    "sealsDeferred": 5,
     "xCallsAvoided": 17,
     "nMsAvoided": 507462,
     "xMsAvoided": 251845,
     "promptAvoided": 203841,
     "usdAvoided": 0,
     "reasonsTold": [],
-    "beats": [
-     [
-      "closing",
-      13
-     ],
-     [
-      "last",
-      1
-     ]
-    ],
+    "beats": [],
     "xAddedOnLocal": [
      [
       "thread.set",
@@ -1787,7 +2571,9 @@
     "localXcfKnown": 17
    },
    "totals": {
+    "nRan": 17,
     "nCalls": 17,
+    "prompt": 203841,
     "xCalls": 17,
     "nMs": 507462,
     "xMs": 251845,
@@ -1821,11 +2607,11 @@
   "hybrid": [
    [
     "1",
-    39
+    32
    ],
    [
     "2",
-    8
+    15
    ],
    [
     "3",
@@ -1833,6 +2619,28 @@
    ],
    [
     "4",
+    1
+   ]
+  ],
+  "hybrid_strict": [
+   [
+    "1",
+    30
+   ],
+   [
+    "2",
+    12
+   ],
+   [
+    "3",
+    6
+   ],
+   [
+    "4",
+    1
+   ],
+   [
+    "6",
     1
    ]
   ],
@@ -1881,526 +2689,1025 @@
    "list": []
   },
   "hybrid": {
-   "blocks": 54,
-   "tokens": 4801,
-   "max": 247,
+   "blocks": 61,
+   "tokens": 4495,
+   "max": 215,
    "list": [
     {
      "where": "iib.mara#17",
      "rounds": 1,
-     "tokens": 183
+     "fights": 0,
+     "tokens": 196
     },
     {
      "where": "iib.mara#19",
      "rounds": 0,
+     "fights": 0,
      "tokens": 39
     },
     {
      "where": "iib.linn#21",
      "rounds": 0,
+     "fights": 0,
      "tokens": 35
     },
     {
      "where": "iib.ivo#15",
      "rounds": 1,
+     "fights": 0,
      "tokens": 140
     },
     {
      "where": "iib.ivo#45",
      "rounds": 1,
-     "tokens": 134
+     "fights": 0,
+     "tokens": 143
     },
     {
      "where": "iib.ivo#53",
      "rounds": 1,
-     "tokens": 127
+     "fights": 0,
+     "tokens": 133
     },
     {
      "where": "iib.ivo#79",
      "rounds": 0,
+     "fights": 0,
      "tokens": 35
     },
     {
      "where": "iib.ivo#95",
      "rounds": 0,
+     "fights": 0,
      "tokens": 35
     },
     {
      "where": "iib.ivo#107",
      "rounds": 0,
+     "fights": 0,
      "tokens": 35
     },
     {
+     "where": "iib.ivo#121",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 41
+    },
+    {
      "where": "iib.ivo#125",
-     "rounds": 2,
-     "tokens": 163
+     "rounds": 1,
+     "fights": 0,
+     "tokens": 150
     },
     {
      "where": "iib.ivo#157",
      "rounds": 0,
+     "fights": 0,
      "tokens": 35
     },
     {
      "where": "u20_270#21",
      "rounds": 1,
-     "tokens": 247
+     "fights": 0,
+     "tokens": 215
     },
     {
      "where": "u20_270#23",
      "rounds": 0,
+     "fights": 0,
      "tokens": 35
     },
     {
      "where": "u20_270#35",
      "rounds": 1,
-     "tokens": 134
+     "fights": 0,
+     "tokens": 137
+    },
+    {
+     "where": "u20_270#41",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 39
     },
     {
      "where": "u20_270#43",
-     "rounds": 1,
-     "tokens": 143
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
     },
     {
      "where": "u21_276#25",
      "rounds": 0,
+     "fights": 0,
      "tokens": 35
     },
     {
      "where": "u21_276#59",
      "rounds": 1,
-     "tokens": 153
+     "fights": 0,
+     "tokens": 145
     },
     {
      "where": "u21_276#67",
      "rounds": 1,
-     "tokens": 138
+     "fights": 0,
+     "tokens": 141
     },
     {
      "where": "u21_276#73",
      "rounds": 1,
-     "tokens": 158
+     "fights": 0,
+     "tokens": 150
     },
     {
      "where": "u22_277#29",
      "rounds": 0,
+     "fights": 0,
      "tokens": 35
     },
     {
      "where": "u22_277#45",
      "rounds": 0,
+     "fights": 0,
      "tokens": 39
     },
     {
      "where": "u22_277#47",
      "rounds": 0,
+     "fights": 0,
      "tokens": 35
     },
     {
+     "where": "u24_283#35",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 40
+    },
+    {
      "where": "u24_283#37",
-     "rounds": 1,
-     "tokens": 128
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u24_283#43",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 39
     },
     {
      "where": "u24_283#45",
-     "rounds": 1,
-     "tokens": 143
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
     },
     {
      "where": "u26_286#21",
      "rounds": 1,
+     "fights": 0,
      "tokens": 140
     },
     {
      "where": "u28_287#19",
      "rounds": 0,
+     "fights": 0,
      "tokens": 35
     },
     {
      "where": "u28_287#39",
      "rounds": 0,
+     "fights": 0,
      "tokens": 35
     },
     {
      "where": "u28_287#47",
      "rounds": 0,
+     "fights": 0,
      "tokens": 35
     },
     {
+     "where": "u28_287#53",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 39
+    },
+    {
      "where": "u28_287#57",
-     "rounds": 2,
-     "tokens": 158
+     "rounds": 1,
+     "fights": 0,
+     "tokens": 133
     },
     {
      "where": "u28_287#113",
      "rounds": 0,
+     "fights": 0,
      "tokens": 35
     },
     {
      "where": "u28_287#119",
      "rounds": 0,
+     "fights": 0,
      "tokens": 35
     },
     {
+     "where": "u28_287#135",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 38
+    },
+    {
      "where": "u28_287#137",
-     "rounds": 1,
-     "tokens": 122
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
     },
     {
      "where": "u29_287#25",
      "rounds": 1,
-     "tokens": 144
+     "fights": 0,
+     "tokens": 145
     },
     {
      "where": "u29_287#33",
      "rounds": 1,
-     "tokens": 166
+     "fights": 0,
+     "tokens": 167
     },
     {
      "where": "u29_287#101",
      "rounds": 2,
-     "tokens": 199
+     "fights": 0,
+     "tokens": 194
     },
     {
      "where": "u29_287#103",
      "rounds": 0,
+     "fights": 0,
      "tokens": 35
     },
     {
      "where": "u29_287#111",
      "rounds": 1,
-     "tokens": 160
+     "fights": 0,
+     "tokens": 151
     },
     {
      "where": "u29_287#113",
      "rounds": 0,
+     "fights": 0,
      "tokens": 35
     },
     {
      "where": "u29_287#129",
      "rounds": 1,
-     "tokens": 96
+     "fights": 0,
+     "tokens": 97
     },
     {
      "where": "u29_287#135",
      "rounds": 1,
-     "tokens": 96
+     "fights": 0,
+     "tokens": 97
     },
     {
      "where": "u30_288#17",
      "rounds": 0,
+     "fights": 0,
      "tokens": 35
     },
     {
      "where": "u30_288#43",
      "rounds": 1,
-     "tokens": 213
+     "fights": 0,
+     "tokens": 196
     },
     {
      "where": "u30_288#45",
      "rounds": 0,
+     "fights": 0,
      "tokens": 35
     },
     {
      "where": "u30_288#81",
      "rounds": 1,
-     "tokens": 160
+     "fights": 0,
+     "tokens": 152
     },
     {
      "where": "u30_288#89",
      "rounds": 0,
+     "fights": 0,
      "tokens": 35
     },
     {
+     "where": "u30_288#93",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 39
+    },
+    {
      "where": "u30_288#95",
-     "rounds": 1,
-     "tokens": 133
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
     },
     {
      "where": "u30_288#113",
      "rounds": 0,
+     "fights": 0,
      "tokens": 35
     },
     {
      "where": "u30_288#123",
      "rounds": 0,
+     "fights": 0,
      "tokens": 35
     },
     {
      "where": "u30_288#127",
      "rounds": 0,
+     "fights": 0,
      "tokens": 35
     },
     {
      "where": "u30_288#145",
      "rounds": 0,
+     "fights": 0,
      "tokens": 35
     },
     {
      "where": "u30_288#149",
      "rounds": 0,
+     "fights": 0,
      "tokens": 35
     },
     {
      "where": "u30_288#153",
      "rounds": 0,
+     "fights": 0,
      "tokens": 35
     },
     {
      "where": "u30_288#157",
      "rounds": 0,
+     "fights": 0,
      "tokens": 35
     },
     {
      "where": "u30_288#181",
      "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    }
+   ]
+  },
+  "hybrid_strict": {
+   "blocks": 59,
+   "tokens": 3395,
+   "max": 215,
+   "list": [
+    {
+     "where": "iib.mara#17",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 40
+    },
+    {
+     "where": "iib.mara#19",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 39
+    },
+    {
+     "where": "iib.linn#21",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "iib.ivo#15",
+     "rounds": 1,
+     "fights": 0,
+     "tokens": 140
+    },
+    {
+     "where": "iib.ivo#45",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "iib.ivo#53",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "iib.ivo#79",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "iib.ivo#95",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "iib.ivo#107",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "iib.ivo#121",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 41
+    },
+    {
+     "where": "iib.ivo#125",
+     "rounds": 1,
+     "fights": 0,
+     "tokens": 150
+    },
+    {
+     "where": "iib.ivo#157",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u20_270#21",
+     "rounds": 1,
+     "fights": 0,
+     "tokens": 215
+    },
+    {
+     "where": "u20_270#23",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u20_270#35",
+     "rounds": 1,
+     "fights": 0,
+     "tokens": 137
+    },
+    {
+     "where": "u20_270#41",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 39
+    },
+    {
+     "where": "u20_270#43",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u21_276#25",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u21_276#59",
+     "rounds": 1,
+     "fights": 0,
+     "tokens": 145
+    },
+    {
+     "where": "u21_276#67",
+     "rounds": 1,
+     "fights": 0,
+     "tokens": 141
+    },
+    {
+     "where": "u21_276#73",
+     "rounds": 1,
+     "fights": 0,
+     "tokens": 150
+    },
+    {
+     "where": "u22_277#29",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u22_277#45",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 39
+    },
+    {
+     "where": "u22_277#47",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u24_283#35",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 40
+    },
+    {
+     "where": "u24_283#37",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u24_283#43",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 39
+    },
+    {
+     "where": "u24_283#45",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u26_286#21",
+     "rounds": 1,
+     "fights": 0,
+     "tokens": 140
+    },
+    {
+     "where": "u28_287#19",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u28_287#39",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u28_287#47",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u28_287#53",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 39
+    },
+    {
+     "where": "u28_287#57",
+     "rounds": 1,
+     "fights": 0,
+     "tokens": 133
+    },
+    {
+     "where": "u28_287#113",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u28_287#119",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u28_287#135",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 38
+    },
+    {
+     "where": "u28_287#137",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u29_287#25",
+     "rounds": 1,
+     "fights": 0,
+     "tokens": 145
+    },
+    {
+     "where": "u29_287#33",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 45
+    },
+    {
+     "where": "u29_287#101",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 40
+    },
+    {
+     "where": "u29_287#103",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u29_287#111",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 40
+    },
+    {
+     "where": "u29_287#113",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u30_288#17",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u30_288#43",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 39
+    },
+    {
+     "where": "u30_288#45",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u30_288#81",
+     "rounds": 1,
+     "fights": 0,
+     "tokens": 152
+    },
+    {
+     "where": "u30_288#89",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u30_288#93",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 39
+    },
+    {
+     "where": "u30_288#95",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u30_288#113",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u30_288#123",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u30_288#127",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u30_288#145",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u30_288#149",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u30_288#153",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u30_288#157",
+     "rounds": 0,
+     "fights": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u30_288#181",
+     "rounds": 0,
+     "fights": 0,
      "tokens": 35
     }
    ]
   },
   "mechanical": {
-   "blocks": 48,
-   "tokens": 10012,
-   "max": 370,
+   "blocks": 47,
+   "tokens": 10464,
+   "max": 363,
    "list": [
     {
      "where": "iib.mara#19",
      "rounds": 2,
-     "tokens": 214
+     "fights": 0,
+     "tokens": 226
     },
     {
-     "where": "iib.linn#23:story",
+     "where": "iib.linn#25:story",
      "rounds": 1,
-     "tokens": 175
+     "fights": 1,
+     "tokens": 195
     },
     {
-     "where": "iib.ivo#17:story",
+     "where": "iib.ivo#19:story",
      "rounds": 2,
-     "tokens": 212
+     "fights": 1,
+     "tokens": 226
     },
     {
-     "where": "iib.ivo#47:story",
+     "where": "iib.ivo#49:story",
      "rounds": 2,
-     "tokens": 199
+     "fights": 1,
+     "tokens": 223
     },
     {
      "where": "iib.ivo#55:story",
      "rounds": 2,
-     "tokens": 187
+     "fights": 1,
+     "tokens": 194
     },
     {
      "where": "iib.ivo#81:story",
      "rounds": 1,
-     "tokens": 180
+     "fights": 1,
+     "tokens": 200
     },
     {
      "where": "iib.ivo#97:story",
      "rounds": 1,
-     "tokens": 190
+     "fights": 1,
+     "tokens": 210
     },
     {
      "where": "iib.ivo#109:story",
      "rounds": 1,
-     "tokens": 176
+     "fights": 1,
+     "tokens": 180
     },
     {
      "where": "iib.ivo#127:story",
      "rounds": 3,
-     "tokens": 252
+     "fights": 1,
+     "tokens": 292
     },
     {
      "where": "iib.ivo#159:story",
      "rounds": 1,
-     "tokens": 247
+     "fights": 1,
+     "tokens": 270
     },
     {
-     "where": "u20_270#25:story",
+     "where": "u20_270#27:story",
      "rounds": 3,
-     "tokens": 370
+     "fights": 1,
+     "tokens": 350
     },
     {
-     "where": "u20_270#37:story",
+     "where": "u20_270#39:story",
      "rounds": 2,
-     "tokens": 197
+     "fights": 1,
+     "tokens": 214
     },
     {
-     "where": "u20_270#45:story",
+     "where": "u20_270#47:story",
      "rounds": 2,
-     "tokens": 260
+     "fights": 1,
+     "tokens": 276
     },
     {
      "where": "u21_276#27:story",
      "rounds": 1,
-     "tokens": 262
+     "fights": 1,
+     "tokens": 326
     },
     {
-     "where": "u21_276#61:story",
+     "where": "u21_276#63:story",
      "rounds": 2,
-     "tokens": 218
-    },
-    {
-     "where": "u21_276#69:story",
-     "rounds": 2,
-     "tokens": 207
+     "fights": 1,
+     "tokens": 225
     },
     {
      "where": "u21_276#75:story",
-     "rounds": 2,
-     "tokens": 217
+     "rounds": 4,
+     "fights": 2,
+     "tokens": 363
     },
     {
-     "where": "u22_277#31:story",
+     "where": "u22_277#33:story",
      "rounds": 1,
-     "tokens": 205
+     "fights": 1,
+     "tokens": 231
     },
     {
      "where": "u22_277#49:story",
      "rounds": 2,
-     "tokens": 305
+     "fights": 1,
+     "tokens": 335
     },
     {
-     "where": "u24_283#39:story",
+     "where": "u24_283#41:story",
      "rounds": 2,
-     "tokens": 207
+     "fights": 1,
+     "tokens": 227
     },
     {
-     "where": "u24_283#47:story",
+     "where": "u24_283#49:story",
      "rounds": 2,
-     "tokens": 305
+     "fights": 1,
+     "tokens": 320
     },
     {
      "where": "u26_286#23:story",
      "rounds": 2,
-     "tokens": 201
+     "fights": 1,
+     "tokens": 203
     },
     {
      "where": "u28_287#21:story",
      "rounds": 1,
-     "tokens": 173
+     "fights": 1,
+     "tokens": 175
     },
     {
-     "where": "u28_287#41:story",
+     "where": "u28_287#43:story",
      "rounds": 1,
-     "tokens": 182
+     "fights": 1,
+     "tokens": 197
     },
     {
      "where": "u28_287#49:story",
      "rounds": 1,
-     "tokens": 167
+     "fights": 1,
+     "tokens": 170
     },
     {
-     "where": "u28_287#59:story",
+     "where": "u28_287#63:story",
      "rounds": 3,
-     "tokens": 317
+     "fights": 1,
+     "tokens": 335
     },
     {
-     "where": "u28_287#115:story",
+     "where": "u28_287#117:story",
      "rounds": 1,
-     "tokens": 178
+     "fights": 1,
+     "tokens": 197
     },
     {
-     "where": "u28_287#121:story",
+     "where": "u28_287#123:story",
      "rounds": 1,
-     "tokens": 175
+     "fights": 1,
+     "tokens": 184
     },
     {
      "where": "u28_287#139:story",
      "rounds": 2,
-     "tokens": 174
+     "fights": 1,
+     "tokens": 180
     },
     {
-     "where": "u29_287#27:story",
+     "where": "u29_287#29",
      "rounds": 2,
-     "tokens": 152
+     "fights": 1,
+     "tokens": 154
     },
     {
      "where": "u29_287#33",
      "rounds": 1,
-     "tokens": 166
+     "fights": 0,
+     "tokens": 163
     },
     {
      "where": "u29_287#105:story",
      "rounds": 4,
-     "tokens": 314
+     "fights": 1,
+     "tokens": 309
     },
     {
-     "where": "u29_287#115:story",
+     "where": "u29_287#119:story",
      "rounds": 3,
-     "tokens": 282
+     "fights": 1,
+     "tokens": 288
     },
     {
      "where": "u29_287#129",
      "rounds": 1,
-     "tokens": 96
+     "fights": 0,
+     "tokens": 97
     },
     {
      "where": "u29_287#135",
      "rounds": 1,
-     "tokens": 96
+     "fights": 0,
+     "tokens": 97
     },
     {
-     "where": "u30_288#19:story",
+     "where": "u30_288#21:story",
      "rounds": 1,
-     "tokens": 211
+     "fights": 1,
+     "tokens": 223
     },
     {
-     "where": "u30_288#47:story",
+     "where": "u30_288#49:story",
      "rounds": 3,
-     "tokens": 340
+     "fights": 1,
+     "tokens": 335
     },
     {
-     "where": "u30_288#83:story",
+     "where": "u30_288#85:story",
      "rounds": 2,
-     "tokens": 254
+     "fights": 1,
+     "tokens": 260
     },
     {
      "where": "u30_288#91:story",
      "rounds": 1,
-     "tokens": 163
+     "fights": 1,
+     "tokens": 170
     },
     {
      "where": "u30_288#97:story",
      "rounds": 2,
-     "tokens": 273
+     "fights": 1,
+     "tokens": 288
     },
     {
-     "where": "u30_288#115:story",
+     "where": "u30_288#117:story",
      "rounds": 1,
-     "tokens": 199
+     "fights": 1,
+     "tokens": 212
     },
     {
      "where": "u30_288#125:story",
      "rounds": 1,
-     "tokens": 168
+     "fights": 1,
+     "tokens": 174
     },
     {
      "where": "u30_288#129:story",
      "rounds": 1,
-     "tokens": 158
+     "fights": 1,
+     "tokens": 164
     },
     {
      "where": "u30_288#147:story",
      "rounds": 1,
-     "tokens": 160
+     "fights": 1,
+     "tokens": 176
     },
     {
      "where": "u30_288#151:story",
      "rounds": 1,
-     "tokens": 128
+     "fights": 1,
+     "tokens": 129
     },
     {
      "where": "u30_288#155:story",
      "rounds": 1,
-     "tokens": 155
+     "fights": 1,
+     "tokens": 161
     },
     {
      "where": "u30_288#159:story",
      "rounds": 1,
-     "tokens": 160
+     "fights": 1,
+     "tokens": 167
     },
     {
      "where": "u30_288#183:story",
      "rounds": 1,
-     "tokens": 185
+     "fights": 1,
+     "tokens": 173
     }
    ]
   }
@@ -2497,14 +3804,6 @@
     ]
    },
    {
-    "src": "iib.ivo",
-    "u": 121,
-    "cat": "start",
-    "xAdded": [
-     "fact.asserted"
-    ]
-   },
-   {
     "src": "u20_270",
     "u": 19,
     "cat": "start",
@@ -2529,22 +3828,6 @@
     "cat": "start",
     "xAdded": [
      "fact.asserted"
-    ]
-   },
-   {
-    "src": "u28_287",
-    "u": 53,
-    "cat": "start",
-    "xAdded": [
-     "combat.intent"
-    ]
-   },
-   {
-    "src": "u28_287",
-    "u": 135,
-    "cat": "start",
-    "xAdded": [
-     "combat.intent"
     ]
    },
    {
@@ -2578,6 +3861,43 @@
     "cat": "mid",
     "xAdded": [
      "thread.set"
+    ]
+   }
+  ],
+  "hybrid_strict": [
+   {
+    "src": "u20_270",
+    "u": 19,
+    "cat": "start",
+    "xAdded": [
+     "fact.asserted",
+     "object.created"
+    ]
+   },
+   {
+    "src": "u21_276",
+    "u": 65,
+    "cat": "start",
+    "xAdded": [
+     "combat.intent",
+     "scene.awareness",
+     "scene.position"
+    ]
+   },
+   {
+    "src": "u26_286",
+    "u": 19,
+    "cat": "start",
+    "xAdded": [
+     "fact.asserted"
+    ]
+   },
+   {
+    "src": "u29_287",
+    "u": 23,
+    "cat": "mid",
+    "xAdded": [
+     "scene.position"
     ]
    }
   ],

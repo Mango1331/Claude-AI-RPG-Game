@@ -10,59 +10,69 @@ Nichts davon ist beschlossen. Die endgültige Entscheidung und jede Produktinteg
 
 | # | Frage | Optionen | Empfehlung | Begründung |
 |---|---|---|---|---|
-| **E1** | Kampfregie für einen persönlichen Naturtest freigeben? | ja / nein | **ja**, als Build vom Experimentierbranch | Die Messung zeigt den Hebel, die Erzählqualität ist ohne echtes Spiel nicht beurteilbar. AP-13/E7 sieht genau diesen Schritt vor. |
-| **E2** | Standard nach dem Test | `narrated` bleibt · `hybrid` wird Standard · Wahl bei Kampagnenstart | **hybrid**, wenn der Naturtest die Erzählung der Wendepunkte trägt | 78 % der Kämpfe mit genau einer Erzählung, −26 % Modellzeit im Kampf, Freiheit über eigene Worte und Schalter |
-| **E3** | Kanonregel zur unerzählten Kampfrunde | neue ENT-Regel (Vorschlag unten) · keine | **neue Regel** | KANON l.363 verlangt bei Bedrohung „Erzählung … oder Kampfsteuerung“; eine Runde ohne Prosa braucht eine ausdrückliche Grundlage. |
+| **E1** | Kampfregie für einen persönlichen Naturtest freigeben? | ja / nein | **ja**, als Build vom Experimentierbranch | Die Messung zeigt den Hebel, die Erzählqualität ist ohne echtes Spiel nicht beurteilbar. AP-13/E7 sieht genau diesen Schritt vor. Der Build startet mit `narrated`; umgestellt wird in den Einstellungen („Kampfregie“). |
+| **E2** | Standard nach dem Test | `narrated` bleibt · `hybrid` · `hybrid_strict` · Wahl bei Kampagnenstart | **`hybrid` oder `hybrid_strict`** (siehe E12), wenn der Naturtest die Erzählung der Wendepunkte trägt | Kämpfe mit genau einer Erzählung: heute 44 %, hybrid 64 %, hybrid_strict 60 %. Modellzeit im Kampf −21 % bzw. −13 %. Freiheit über eigene Worte und Schalter. |
+| **E3** | Kanonregel zur unerzählten Kampfrunde | neue ENT-Regel (Vorschlag unten) · keine | **neue Regel** | KANON l.363 nennt bei Bedrohung „Erzählung … oder Kampfsteuerung“; ob „Kampfsteuerung“ eine Runde ohne Prosa deckt, ist Auslegung. Eine ausdrückliche Grundlage ist sauberer. |
 | **E4** | Kampfzeit | 0 wie heute (nur X bucht gelegentlich) · feste Minuten je Kampf beim Kampfende · Minuten je Runde | **feste Minuten je Kampf** (z. B. 1–2 min, Engine bucht) | Mit lokalen Runden steht die Uhr sonst ganz. Das betrifft PULSE und Effektdauern. Bisher liefert X Kampfzeit nur aus Prosa (Deckel 10 min). |
-| **E5** | NPC-Initiative zwischen Wendepunkten | a) akzeptieren · b) strukturierte NPC-Entscheidung am Beat `wavering` (+1 kleiner Aufruf, Muster `party_decision`) · c) deterministische Moral | **a** jetzt, **b** prüfen, sobald ansprechbare Gegner häufiger sind | Im Archiv ging eine einzige wirksame Absicht verloren (junger Wolf `hold`). c) wurde bereits abgelehnt (C2-F3, ENT-28). |
-| **E6** | Kampferöffnung im Hybridmodus | lokal (Experiment) · immer erzählt | **lokal** testen, im Naturtest gezielt bewerten | 20 der 28 hybrid-lokalen Züge sind Eröffnungen. Wird die Eröffnung erzählt, bleiben nur 8 lokale Züge und gut ein Viertel der Einsparung (246 s statt 900 s). Gegen Ansprechbare erzählt `opening` ohnehin. |
+| **E5** | NPC-Initiative zwischen Wendepunkten | a) akzeptieren · b) strukturierte NPC-Entscheidung am Beat `talker` (+1 kleiner Aufruf, Muster `party_decision`) · c) deterministische Moral | **a** jetzt, **b** prüfen, sobald ansprechbare Gegner häufiger sind | Lokale Runden schließen spontane Flucht, Aufgabe, Abwarten und Eingreifen aus (05 Invariante 2). Im Archiv ging im Hybridmodus keine wirksame Absicht verloren, aber das Archiv hat keine Personen als Gegner. `hybrid_strict` erzählt solche Kämpfe ohnehin jede Runde. c) widerspricht ENT-28 und Kanon l.375. |
+| **E6** | Kampferöffnung im Hybridmodus | lokal (Experiment) · immer erzählt | **lokal** testen, im Naturtest gezielt bewerten | 13 der 21 hybrid-lokalen Züge sind Eröffnungen (473 von 719 s Ersparnis). Wird die Eröffnung erzählt, bleiben 8 lokale Züge und ≈ ein Drittel der Ersparnis (246 s). Gegen Ansprechbare erzählt `opening` ohnehin, und eine Eröffnung mit Wendepunkt (drei von vier Gegnern fallen) ebenfalls. |
 | **E7** | Rollenspielsatz einer lokalen Runde | ausblenden wie bei Gilde und Handel (Experiment) · in der Historie behalten | **ausblenden**; der Inhalt kommt über `combat_since` | Der Satz ist bei lokalen Runden der vom Composer erzeugte Satz, keine eigenen Worte. |
-| **E8** | Form der Quittung | volles Zug-Panel (Experiment) · kompakte Zugbilanz mit Details auf Wunsch | **kompakt** | ENT-474 „Routinen erhalten kompakte Quittungen“ |
-| **E9** | Schwellen der Beats | 25 % (Gefahr) / 50 % (wanken, Elite/Boss) · andere | **25/50** testen | Spielgefühl, kein Balancing; zentral in `THRESHOLDS` |
-| **E10** | Kampfende im mechanischen Modus | lokal, der nächste Zug erzählt nach (Experiment) · immer erzählt | **lokal** (der Modus ist für Spieltests und Routinejagd) | Wer Erzählung am Ende will, wählt hybrid. |
+| **E8** | Form der Quittung | volles Zug-Panel (Experiment) · kompakte Zugbilanz mit Details auf Wunsch | **kompakt** | ENT-474 „Routinen erhalten kompakte Quittungen“. Vor jeder Integration. |
+| **E9** | Schwellen der Beats | Gefahr 25 % · Ansprechbare 50 % und 25 % · elite/boss 50 % · andere | **so** testen | Spielgefühl, kein Balancing; zentral in `THRESHOLDS` |
+| **E10** | Kampfende im mechanischen Modus | lokal, der nächste Zug erzählt nach (Experiment) · immer erzählt | **lokal** (der Modus ist für Spieltests und Routinejagd); Freigabe erst mit Beuteschutz (CS-08) | Wer Erzählung am Ende will, wählt einen Hybridmodus. |
+| **E11** | Verlust erfundener Weltdetails auf lokalen Runden hinnehmen? | ja, mit erzähltem Kampfende · nur im engen Umfang (`hybrid_strict`) · nein (`narrated` bleibt) | **ja für den Naturtest**; endgültig danach | AP-13 verlangt „keine verlorenen relevanten Deltas“, TECH-06 (vorgeschlagen) „gleiche Weltresultate“. Beides ist nicht erfüllt: hybrid verliert auf 4 von 21 lokalen Zügen einen Weltbeitrag (Schwert, Horn mit Haken, Respekt eines Helfers), hybrid_strict auf 1 von 11. Alle sind Erfindungen des Erzählers, keine Folgen gebuchter Mechanik. |
+| **E12** | Umfang des Hybridmodus | `hybrid` (Wendepunkte, auch in Gruppen und gegen Personen) · `hybrid_strict` (N3: lokal nur allein gegen Kreaturen) | **beide im Naturtest**; bei Gleichstand `hybrid_strict`, weil es der freigegebene Umfang ist | hybrid spart fast doppelt so viel (21 gegenüber 11 lokalen Zügen) und erzählt Gruppen und Personen trotzdem an ihren Wendepunkten. hybrid_strict hält den Umfang von N3/U34-07 und lässt die NPC-Initiative gegen Personen unberührt. |
+| **E13** | Stufenaufstieg als immer erzählter Moment? | nein (Experiment) · ja | **nein** für die Hybridmodi (fällt dort mit dem erzählten Kampfende zusammen); für `mechanical` offen | Im mechanischen Modus erscheint ein Stufenaufstieg im Block `combat_since` des nächsten erzählten Zugs und auf der Belohnungsplakette, aber in keinem eigenen erzählten Zug. Eine Fähigkeit oder ein Angebot (`growth`) erzählt dagegen immer. |
+| **E14** | Hybridmodi ohne Bühne | nur mit aktiver Bühne (Experiment) · auch in der klassischen Ansicht | **nur mit Bühne** | AP-13 spricht von „lokal animierten“ Runden. Ohne Film bliebe in der klassischen Ansicht nur ein langes Systempanel. |
 
 **Vorschlag für die Kanonregel (E3), Formulierung zur Prüfung:**
 
-> **Kampfregie.** Eine Kampfrunde aus dem HUD ohne eigene Worte darf ohne Erzählung, Planner und Extraktion gebucht werden, wenn der gewählte Kampfmodus es vorsieht und kein Wendepunkt aus gebuchten Daten die Erzählung verlangt. Die Runde erscheint auf der Bühne und als kompakte Quittung. Eigene Worte, der Wunsch „Runde erzählen“, Verhandlung, Systemfragen, Alarics Tod und Entwicklungen erzählen immer. Die Entscheidung trifft keine Modellfrage und keine Textprüfung. Nicht erzählte Runden erreichen den nächsten erzählten Zug vollständig. Ein erzählter Zug behält Extraktion und Firewall.
+> **Kampfregie.** Eine Kampfrunde aus dem HUD ohne eigene Worte darf ohne Erzählung, Planner und Extraktion gebucht werden, wenn der gewählte Kampfmodus es vorsieht, die Bühne sie zeigt und kein Wendepunkt aus gebuchten Daten die Erzählung verlangt. Die Runde erscheint auf der Bühne und als kompakte Quittung. Eigene Worte, der Wunsch „Runde erzählen“, Verhandlung, Systemfragen, Alarics Tod und Entwicklungen erzählen immer. Die Entscheidung trifft keine Modellfrage und keine Textprüfung. Nicht erzählte Runden erreichen den nächsten erzählten Zug vollständig. Ein erzählter Zug behält Extraktion und Firewall. In nicht erzählten Runden handeln Nichtspielerfiguren nicht aus eigenem Antrieb; Flucht, Aufgabe und Eingreifen bleiben an erzählten Wendepunkten und am Kampfende möglich.
 
 ## 2. Status der Ergebnisse
 
 | Ergebnis | Status | Beleg |
 |---|---|---|
-| Analyse der bestehenden Kampfarchitektur | **vollständig geprüft** (Code .302, Analysen R1–R6) | [01](01_ANALYSE_BESTEHENDE_KAMPFARCHITEKTUR.md) |
-| Prototyp Kampfregie (Engine-Pfad) | **vollständig geprüft** für die getesteten Fälle (8 Tests, Node-Läufe, Replay) | [02](02_VARIANTEN_UND_EXPERIMENT.md), [03 §2](03_MESSUNGEN.md#2-gemessen-am-prototyp) |
-| Prototyp in SillyTavern | **teilweise geprüft**: isolierte Sandbox mit Mock, 15/15; keine echte Sitzung | [03 §2.3](03_MESSUNGEN.md#23-sillytavern-sandbox-gemessen-isoliert-mock-antworten) |
-| Replay über das Archiv (Aufrufe, Zeiten, X-Verluste) | **vollständig geprüft** (Zählung); Zeitersparnis **geschätzt** | [03 §3–4](03_MESSUNGEN.md#3-kampfregie-replay-über-das-archiv) |
-| Beats `opening`, `wavering`, `cast`, `ally` | **teilweise geprüft**: nur synthetisch; das Archiv enthält solche Lagen nicht | [03 §6](03_MESSUNGEN.md#6-grenzen-der-messung) |
-| Verhandlung und Kapitulation im Hybridmodus | **teilweise geprüft**: Code-Pfad (`negotiation` erzählt), keine Daten | [08](08_PRUEFUNG.md) |
+| Analyse der bestehenden Kampfarchitektur | **vollständig geprüft** (Code .302, Analysen R1–R8; Zahlen aus der Prüfung korrigiert) | [01](01_ANALYSE_BESTEHENDE_KAMPFARCHITEKTUR.md), [analyse/](analyse/README.md) |
+| Prototyp Kampfregie (Engine-Pfad) | **vollständig geprüft** für die getesteten Fälle (11 Tests, Node-Läufe, Replay, adversariale Prüfung mit Behebung) | [02](02_VARIANTEN_UND_EXPERIMENT.md), [03 §2](03_MESSUNGEN.md#2-gemessen-am-prototyp), [08](08_PRUEFUNG.md) |
+| Modus `narrated` gleich dem Produkt | **vollständig geprüft**: Kontext und Record byte-gleich zu .302, mit und ohne Einstellung | [03 §2.4](03_MESSUNGEN.md#24-tests-gemessen) |
+| Prototyp in SillyTavern | **teilweise geprüft**: isolierte Sandbox mit Mock, 17/17, darunter Neuladen mit unerzählter Runde und Regenerate; keine echte Sitzung | [03 §2.3](03_MESSUNGEN.md#23-sillytavern-sandbox-gemessen-isoliert-mock-antworten) |
+| Replay über das Archiv (Aufrufe, Zeiten, X-Verluste) | **vollständig geprüft** (Zählung, vier Modi); Zeitersparnis **geschätzt**; Verluste kontrafaktisch | [03 §3–4](03_MESSUNGEN.md#3-kampfregie-replay-über-das-archiv) |
+| Beats `opening`, `talker`, `cast`, `ally` | **teilweise geprüft**: nur synthetisch; das Archiv enthält solche Lagen nicht | [03 §6](03_MESSUNGEN.md#6-grenzen-der-messung) |
+| Verhandlung und Kapitulation in den Hybridmodi | **teilweise geprüft**: Code-Pfad (`negotiation` erzählt), keine Daten | [08](08_PRUEFUNG.md) |
+| Buchungen am Antwortende bei lokalen Runden | **teilweise geprüft**: Endzustand s07/s09 gleich; Gildensiegel im Replay aufgeschoben | [05 §2](05_ZIELARCHITEKTUR.md#2-invarianten) |
+| Gildenabgabe ohne `quest.ready` aus der Prosa | **offen** (nur `mechanical` betroffen) | [06 R14](06_KOMPONENTEN_RISIKEN_GRENZEN.md#2-risiken) |
 | Erzählqualität, Wirkung von `combat_since` und `COMBAT BEAT` auf N | **offen** → Naturtest | §4 |
 | reale Wartezeit mit Featherless | **offen** (geschätzt aus Aufnahmen) → Naturtest | §4 |
-| kompakte Quittung, Kampfzeit, nachträglich erzählen | **zurückgestellt** (Folgearbeit) | [05 §5](05_ZIELARCHITEKTUR.md#5-folgearbeiten-nach-priorität) |
+| kompakte Quittung, Kampfzeit, nachträglich erzählen, Chronik | **zurückgestellt** (Folgearbeit) | [05 §5](05_ZIELARCHITEKTUR.md#5-folgearbeiten-nach-priorität) |
+| Beuteschutz nach lokalem Kampfende | **zurückgestellt**; Voraussetzung für `mechanical` | [06 R12](06_KOMPONENTEN_RISIKEN_GRENZEN.md#2-risiken) |
 | vollständige historische Testsuite, Replay-Migration | **nicht ausgeführt** (auftragsgemäß) | – |
 | vorbestehende Testfehler `r277_places`, `r281_context_register` F5a | **offen, nicht verursacht** (auf .302 identisch) | [03 §2.4](03_MESSUNGEN.md#24-tests-gemessen) |
 
 ## 3. Vorschlag für die spätere Produktintegration
 
-**Voraussetzungen:** GPT-Gegenprüfung, E1–E10, Befunde aus [08](08_PRUEFUNG.md) behoben.
+**Voraussetzungen:** GPT-Gegenprüfung, Entscheidungen E1–E14, offene Befunde aus [08](08_PRUEFUNG.md) bewertet.
 
 1. **Patch auf der Produktlinie** (eigene Nummer), Inhalt wie Branch `experiment/hybrid-combat-architecture`:
    - `src/v4/combat_director.js`
-   - der Zweig in `runtime.js`
+   - der Zweig in `runtime.js` (Regie, Panel-Wiederherstellung bei Regenerate)
    - `combat_since` in `host.js`, `context.js`, `context_sources.js`
-   - Einstellung und Schalter
-   - Tests
+   - Einstellung, Schalter, Bühnenstatus
+   - Tests und Sandbox-Probe
 2. **Standard zunächst `narrated`.** Ohne Einstellung ist das Verhalten byte-gleich zum Produkt: Es gibt keinen neuen Record ohne Modus, und der Kontext ist unverändert, weil `combat_since` leer bleibt.
    - **Keine Replay-Migration** und keine Referenzanpassung nötig.
    - Ausnahme: Die festgenagelte Quellenreihenfolge in `r281_context_register` erhält einen Eintrag.
 3. **Kompakte Quittung** (E8) und, falls gewählt, **Kampfzeit** (E4) im selben Patch. Die Kampfzeit ändert Buchungen und braucht deshalb eigene Tests.
-4. **Kanontext** (E3) und ENT-Einträge im Register.
-5. **Umstellung des Standards auf `hybrid`** erst nach dem Naturtest, als eigene kleine Änderung (DEFAULTS).
-6. **Tests bei Integration:**
+4. **Systemzustände aus einer Quelle** (05 §4): die Prüfung „Systemzug?“ aus der Runtime statt einer Liste in der Regie.
+5. **`mechanical` nur mit Beuteschutz** (CS-08) und nach Prüfung der Gildenabgabe ohne `quest.ready` (R14); sonst den Modus im Produkt zunächst nicht anbieten.
+6. **Kanontext** (E3) und ENT-Einträge im Register.
+7. **Umstellung des Standards** auf `hybrid` oder `hybrid_strict` erst nach dem Naturtest, als eigene kleine Änderung (DEFAULTS).
+8. **Tests bei Integration:**
    - `kampfregie.test.js`
    - die gezielte Auswahl aus [03 §2.4](03_MESSUNGEN.md#24-tests-gemessen)
    - `npm run smoke:st:isolated` und `kampfregie_probe.mjs` in der Sandbox
    - die volle Suite erst bei der regulären Abnahme
-7. **Nicht Teil der Integration:** Handelsforschung, selektive Kontextübernahme, Kampfwerte, Balance, Extractor.
+9. **Nicht Teil der Integration:** Handelsforschung, selektive Kontextübernahme, Kampfwerte, Balance, Extractor.
 
 ## 4. Plan für den gemeinsamen Naturtest
 
@@ -70,8 +80,8 @@ Nichts davon ist beschlossen. Die endgültige Entscheidung und jede Produktinteg
 
 **Aufbau:**
 - Persönliches Spiel (Featherless, Narrator-Preset mit Streaming wie .302).
-- Build vom Experimentierbranch, eine neue Kampagne oder eine Kopie.
-- Zwei Blöcke mit derselben Figur und ähnlichen Kämpfen: zuerst `narrated`, dann `hybrid`. Ein kurzer Block `mechanical` auf einer Routinejagd.
+- Build vom Experimentierbranch, eine neue Kampagne oder eine Kopie. **Bühne aktiv**; der Build startet mit `narrated`, die Modi werden in den Einstellungen unter „Kampfregie“ gewählt.
+- Drei Blöcke mit derselben Figur und ähnlichen Kämpfen: zuerst `narrated`, dann `hybrid`, dann `hybrid_strict`. Ein kurzer Block `mechanical` nur auf einer Routinejagd ohne Gildenauftrag (wegen R12/R14).
 - Je Block mindestens:
   - 6 Kämpfe, davon 1 Gruppenkampf und 1 elite/boss,
   - wenn möglich ein ansprechbarer Gegner (Person),
@@ -80,9 +90,9 @@ Nichts davon ist beschlossen. Die endgültige Entscheidung und jede Produktinteg
 
 **Messen** (aus den Records, ohne Zusatzwerkzeug):
 - Zeit Klick → Composer frei je Kampfeingabe
-- erzählte Züge je Kampf
+- erzählte Züge je Kampf, Grund jedes erzählten Zugs (`combat_cue.reason`, `beats`)
 - Modellzeit je Kampf
-- Anteil lokaler Runden
+- Anteil lokaler Runden, davon Eröffnungen
 - X-Beiträge an erzählten Kampfzügen
 - Verwerfungen erfundener Mechanik
 
@@ -90,9 +100,10 @@ Nichts davon ist beschlossen. Die endgültige Entscheidung und jede Produktinteg
 1. Fühlt sich der Kampf flüssiger an? Ist die Taktzeit lokaler Runden angenehm, oder fehlt eine Pause?
 2. Erzählt N die stillen Runden natürlich in ein bis zwei Sätzen, ohne Schlag-für-Schlag-Wiederholung und ohne erfundene Treffer?
 3. Bringen die Wendepunkte die richtigen Momente, oder fehlt etwas: Eröffnung, Gegnerreaktion, Begleiterkommentar?
-4. Wird der Schalter „Runde erzählen“ genutzt? Ist er verständlich?
-5. Wirkt die Quittung zu technisch (E8)?
-6. Fehlen Weltdetails nach Kämpfen: Beute aus der Prosa, Überlebende, Haken, Zeugen?
-7. Fühlt sich der mechanische Modus für Routinejagden richtig an?
+4. Fehlen spontane Reaktionen der Gegner zwischen den Wendepunkten (Flucht, Aufgabe, Abwarten)? Unterscheidet sich das zwischen `hybrid` und `hybrid_strict` spürbar (E5, E12)?
+5. Wird der Schalter „Runde erzählen“ genutzt? Ist er verständlich?
+6. Wirkt die Quittung zu technisch (E8)?
+7. Fehlen Weltdetails nach Kämpfen: Beute aus der Prosa, Überlebende, Haken, Zeugen (E11)?
+8. Fühlt sich der mechanische Modus für Routinejagden richtig an?
 
 **Abbruch oder Rückfall:** Erzählt N die stillen Runden wiederholt falsch, also mit Toten vor dem Tod oder zusätzlichen Treffern, häufiger als im erzählten Block, dann zurück zu `narrated` und den Block `combat_since` überarbeiten.

@@ -122,8 +122,10 @@ Fast der ganze Rückgang liegt in Stufe 3 (etwa −115 bis −150 [E]). Dort fal
 die 20 Händlermuster, die Stufe 1 nur an einer Stelle bündelt. Das Gutachten Zuverlässigkeit schätzt für seine Stufe 3
 weniger (80–110), verteilt aber weitere 40–60 auf seine Stufe 2 und 10–15 auf seine Stufe 1.
 
-Was bleibt, sind Muster außerhalb von Buchungsentscheidungen, etwa `moneyLiteral` für die Gabe von Münzen und die
-Satzzeichenregel für Fragen. Auch die 9 Wortlisten in `rules.json` bleiben, soweit Gewerbesuche und Szenenbild sie
+Was bleibt, sind Prüfungen, die keine Zeile wählen, aber Buchungen bremsen oder begrenzen: die Satzzeichenregel für
+reine Fragesätze (`src/v4/trade.js:148`) und ein Betragsleser für den eigenen Betrag des Spielers und für Münzgaben
+(heute `moneyLiteral`, `src/v4/finance_evidence.js:235`). Beide sind Textprüfungen am Spielertext; [06](06_ZIELEMPFEHLUNG.md)
+R4 legt das offen. Auch die 9 Wortlisten in `rules.json` bleiben, soweit Gewerbesuche und Szenenbild sie
 lesen (Stufe 1).
 
 ## 5 · Tests

@@ -21,7 +21,8 @@ Empfehlungen sind Vorschläge für die **GPT-Gegenprüfung** und die **Entscheid
      - verkaufte Ware, die sich gratis zurücknehmen lässt (B03);
      - Kupferbeträge und Zahlungskarten (I52);
      - Freitext-Handel ohne vorher sichtbares Angebot.
-   - Gegen ein bestehendes Angebot bucht Freitext im Korpus zu 85–93 %, ohne vorheriges Angebot fast nie
+   - Eine Freitext-Zusage zu einem stehenden Angebot bucht im Korpus in 54 von 63 Fällen, ein direkter Kauf- oder
+     Verkaufsbefehl im selben Zug fast nie (Kauf 1 von 22, Verkauf 1 von 36)
      ([02](02_BELEGE_SPIEL_UND_CODE.md), [06 §1](06_ZIELEMPFEHLUNG.md#1--was-die-experimente-für-die-empfehlung-bedeuten)).
 2. **Die Ursache ist strukturell, nicht ein einzelner Fehler.**
    - Drei Preisquellen, drei Buchungszeitpunkte plus der Tresen.
@@ -33,11 +34,13 @@ Empfehlungen sind Vorschläge für die **GPT-Gegenprüfung** und die **Entscheid
    Gutachtern bewertet. Alle fünf kamen unabhängig auf dieselben fehlenden Felder: Eigentum am Objekt, Warenklasse und ein
    typisiertes Gewerbe statt Wortlisten. Die Synthese wählte V1 „Engine-Angebot zuerst“ ([03](03_VARIANTEN.md)).
 4. **Das Experiment gibt der Synthese keine Freigabe.**
-   - Der Prototyp liegt auf dem Experimentierbranch und wurde an Originalfällen, Szenarien und 25 Fehlertypen günstiger
-     Modelle gegen A0 geprüft.
-   - Nach den vorab festgelegten Kriterien stoppen X2 (Bestätigungszug im Freitext), X3 (Fehlbuchungen bleiben), X4
-     (Erzähler-Tokens am Markt) und X5 (mehr Modellaufrufe).
-   - Bestanden sind die Testbasis, Code (765 Zeilen ersetzen nach Messung etwa 2.000) und Laufzeit (unter 2 ms).
+   - Der Prototyp liegt auf dem Experimentierbranch. Er wurde an Originalfällen, Szenarien und 25 Fehlertypen günstiger
+     Modelle geprüft, 13 dieser Fehlertypen auch gegen A0.
+   - Nach den vorab festgelegten Kriterien stoppen X2 (Bestätigungszug im Freitext), X3 (Fehlbuchungen bleiben) und X4
+     (Erzähler-Tokens am Markt). X5 (mehr Modellaufrufe als A0) ist nicht erfüllt.
+   - Erfüllt sind X0 (Testbasis), X6 (Code) und X7 (Laufzeit unter 2 ms). Zu X6: Der Prototyp hat 765 Zeilen; die
+     ersetzbaren Spannen misst er mit 2.004 Zeilen, realistisch sind etwa 900–1.800 [E] ([07](07_KOMPLEXITAETSABBAU.md)).
+     Das Ziel von höchstens 8 Sonderlogik-Kategorien ist mit 13 verfehlt.
    - Korpus-Gegenexperimente verwerfen einen Kurzmodus ohne Extractor und die Buchung über zugeordnete NSC-Antworten
      ([04](04_EXPERIMENTE.md)).
 5. **Die Neubewertung trennt Kern und Zusatz.**
@@ -47,21 +50,29 @@ Empfehlungen sind Vorschläge für die **GPT-Gegenprüfung** und die **Entscheid
    - Gescheitert sind die Regel „gesehen nur am Tresen“, der Händlersitz beim Erstkontakt, Vorschläge mit Buchung nach
      der Antwort, die breite Eigentumsregel, der Marktblock für den Erzähler und das Kriterium „0 Fehlbuchungen offline“,
      das auch A0 nicht erfüllt.
-   - Bei eingeschleusten Modellfehlern sinkt der Anteil an Fehlbuchungen und stillen Abweichungen von 50 % (A0) auf 13 %.
+   - Bei den eingeschleusten Fehlertypen F1–F10 sinkt der Anteil an Fehlbuchungen und stillen Abweichungen von 11/22
+     Läufen (A0) auf 6/47 (Prototyp; `daten/fault_matrix.json`). In den adversarialen Fällen F11–F25 bleiben 9 P in 34
+     Prototyp-Läufen. Einen A0-Vergleich gibt es dort nur für F11, F14, F15, F18 und F19 (A0: 3 P in 6 Läufen;
+     `daten/adversarial_matrix.json`).
 6. **Empfehlung: Konsolidierung im bestehenden A0-Buch mit den Regeln aus V1, in Stufen.**
    - Leitsatz: *Der Preis steht da, bevor der Spieler zustimmt. Gebucht wird nur auf seine Zustimmung, im Spielerzug.
      Der Erzähler spricht, die Engine kassiert.*
    - Sechs Regeln: eine Kasse, ein Angebotsbuch, der Engine-Preis wo es eine Regel gibt, Zustimmung im Spielerzug, nach
      der Erzählung verlässt nichts den Spieler, Identität und Eigentum am Objekt ([06](06_ZIELEMPFEHLUNG.md)).
-7. **Die Stufen 0–2 brauchen kein Modellvertrauen** und beheben B03, B07, die Händlererkennung, die zwei
-   GEAR-MARKET-Texte, die Tresensperre und die Divergenz beim Beuteverkauf.
+7. **Die Stufen 0–2 brauchen keinen Folgelauf und keine neue Planner-Buchung von Ware.** Sie beheben B03, B07, die
+   dreifache Händlererkennung, die zwei GEAR-MARKET-Texte und die Divergenz beim Beuteverkauf.
+   - Ganz ohne Modellvertrauen ist nur Stufe 0. Stufen 1 und 2 hängen an der Preistreue des Erzählers (sichtbar durch
+     das Preisschild), an der Gewerbeerkennung neuer Personen (sonst N, nicht P) und, für `pay` direkt, an der
+     Empfängerwahl des Planners; bis zum Folgelauf bleibt `pay` an NSC deshalb gesichert.
+   - Die Stufen 0–2 berühren Eigentum, Warenklasse und Ankaufspreis und damit ENT-498. Sie brauchen die Abstimmung mit
+     dem gemeinsamen Fachplan oder eine ausdrückliche Freigabe als vorgezogen ([08](08_NUTZERENTSCHEIDUNGEN.md) H21).
    - **Stufe 3**, Freitext über Zeilenbezug statt Worterkennung, hängt an einem kleinen bezahlten Folgelauf mit
      vorab festgelegten Schwellen und einem festen Rückfall ([09](09_STUFENPLAN.md)).
-   - Erst Stufe 3 baut den großen Teil des Altcodes ab: geschätzt netto etwa −500 bis −2.000 Zeilen über alle Stufen,
+   - Erst Stufe 3 baut den großen Teil des Altcodes ab: geschätzt netto etwa −300 bis −1.750 Zeilen über alle Stufen,
      Wortmuster von etwa 245 auf 90–130 ([07](07_KOMPLEXITAETSABBAU.md)).
 8. **Nebenbefund:** Die Doppelbuchungen und fehlenden Questlöhne, die bei der Korpusauswertung auffielen, sind Artefakte
-   der Einzelfall-Wiedergabe, keine Produktfehler ([04](04_EXPERIMENTE.md#nebenbefund-wiedergabe-des-replay-korpus-auf-301)).
-9. **22 offene Nutzerentscheidungen H1–H22**, jede mit Empfehlung. Für den Start der Stufen 0 und 1 genügen zehn
+   der Einzelfall-Wiedergabe, keine Produktfehler ([04](04_EXPERIMENTE.md#11--nebenbefund-wiedergabe-des-replay-korpus-auf-301)).
+9. **22 offene Nutzerentscheidungen H1–H22**, jede mit Empfehlung. Für den Start der Stufen 0 und 1 genügen elf
    davon ([08](08_NUTZERENTSCHEIDUNGEN.md)).
 
 ## Inhalt
@@ -93,7 +104,8 @@ Die Pflichtteile 1–9 des Auftrags entsprechen den Kapiteln 01–09.
    Stoppkriterien.
 3. **Experiment** auf `experiment/trade-architecture`:
    - Prototyp und Stufe 0;
-   - Gegenproben mit A0-Arm (echte Pipeline .301, Modellantworten geskriptet) und Prototyp-Arm;
+   - Gegenproben mit A0-Arm (echte Pipeline .301 mit der Stufe 0 des Prototyps, Modellantworten geskriptet) und
+     Prototyp-Arm;
    - Korpus-Gegenexperimente, Messungen;
    - adversariale Prüfung und eine Korrekturrunde.
 4. **Neubewertung:** drei unabhängige Gutachten (Spielerlebnis, Buchungszuverlässigkeit, Einfachheit) mit eigenen
@@ -107,7 +119,7 @@ Die Pflichtteile 1–9 des Auftrags entsprechen den Kapiteln 01–09.
 | `experiment/211-openrouter-helper-single-runner` @ `c5ba68ec` (.301) | Produktbasis der Untersuchung und des Experiments |
 | `experiment/211-openrouter-helper-single-runner` @ `8a79798b` (.302) | aktueller Produktstand; Handel unverändert |
 | `experiment/trade-architecture` @ `e3399c5f` | Prototyp `src/v5x`, Stufe 0, Tests `tests/v5x` (146/146), Werkzeuge `tools/v5x`, Dokumente `docs/v5x` |
-| `main` | dieser Bericht |
+| Arbeitsbranch des Berichts | dieser Bericht; noch nicht auf `main` (nach dem Merge: `main`) |
 
 **Unabhängige Nachprüfung des Experimentierbranchs:**
 - `node --test tests/v5x/*.test.js` ergibt 146/146.
@@ -122,12 +134,14 @@ Die Pflichtteile 1–9 des Auftrags entsprechen den Kapiteln 01–09.
 - **Der Korpus ist überwiegend simuliert.** Die Batch-Läufe haben 1.204 Züge mit geskripteten Spielern; persönliche
   Läufe und II-B sind klein.
 - Die DEMO-Preistabelle des Prototyps ist **nicht freigegeben**.
+- **Die Testbasis (19 Fehler) ist auf .301 gemessen.** .302 wurde nur mit gezielten Tests geprüft; vor Stufe 0 ist die
+  Basis auf dem Ausgangsbuild neu zu messen ([09 §1](09_STUFENPLAN.md#1--stufe-0-fakten-und-aufräumen)).
 
 ## Begriffe
 
 | Begriff | Bedeutung |
 |---|---|
-| A0 | aktueller Produktstand (hier .301) |
+| A0 | gemessener Produktstand .301 (`c5ba68ec`); der A0-Arm der Experimente lief mit der Stufe 0 des Prototyps; .302 ändert den Handel nicht |
 | II-B | OpenRouter-Naturtest vom 16.12.2026 mit drei Kampagnen |
 | Planner, Erzähler, Extractor | die drei Modellrollen je Zug: Absicht in Befehle übersetzen, Szene erzählen, Fakten aus der Erzählung lesen |
 | HUD, Tresen, Bühne | Oberflächen: klassischer Handels-Tab, Warenkorb „Am Tresen“, Spielbühne |

@@ -5,9 +5,10 @@
 **Kurzfassung**
 
 - 22 Entscheidungen H1–H22 in fünf Gruppen. Jede hat Optionen, eine Empfehlung mit Begründung und die Stufe, für die sie
-  gebraucht wird.
-- Für den Start der Stufen 0 und 1 genügen **H1, H5, H8, H10, H11, H13, H14, H15, H17 und H18**. Stufe 2 braucht
-  zusätzlich H6, H7 und H22. Für Stufe 3 kommen **H2, H3, H4, H12, H13 und H16** hinzu, und der bezahlte Folgelauf muss bestanden sein.
+  gebraucht wird. Die Folgen der Optionen stehen in der Begründung.
+- Für den Start der Stufen 0 und 1 genügen **H1, H5, H8, H10, H11, H13, H14, H15, H17, H18 und H21**. Stufe 2 braucht
+  zusätzlich H6, H7 und H22. Für Stufe 3 kommen **H2, H3, H4, H12 und H16** hinzu, je nach Ergebnis H13, H18 und H20
+  (Rückfälle); der bezahlte Folgelauf muss bestanden sein.
 - Die Entscheidungen U1–U12 der Synthese vor dem Experiment sind hier aufgegangen; die Zuordnung steht am Ende.
 - Alle Empfehlungen sind Vorschläge für GPT-Gegenreview und Nutzer. Nichts davon ist beauftragt oder umgesetzt.
 
@@ -39,21 +40,31 @@ Gebraucht für alle Stufen.
 | Option | Inhalt |
 |---|---|
 | A | 0 P offline über jede geskriptete Fehlausgabe (Synthese §6.d) |
-| **B** | **Gestuft: 0 stille D oder P mit mechanischer Folge; je gemeinsamem Fehlertyp P ≤ A0; jede Fehlbuchung sichtbar in Quittung und Erzählung; absolute 0 P in der natürlichen Abnahme (§13.10)** |
+| **B** | **Gestuft: 0 stille D oder P mit mechanischer Folge; je gemeinsamem Fehlertyp P ≤ A0; jede Fehlbuchung sichtbar in Quittung und Erzählung; absolute 0 P in der natürlichen Abnahme ([§13.10.2 des Architekturfachplans](../AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#13102--zielwerte))** |
 
 **Empfehlung: B.** A ist für jedes Verfahren unerfüllbar, das Freitext ohne Bestätigung bucht. A0 ist bei F11, F18,
-F19 mit Preis, F12 und F20 ebenfalls P (Gutachten Zuverlässigkeit, eigene A0-Proben). Die adversariale Matrix hat
-A0 für viele Fehlertypen gar nicht gefahren; der Vergleich „P 9 gegen 3“ ist deshalb asymmetrisch. Gebraucht für Stufe 3.
+F19 mit Preis, F12 und F20 ebenfalls P (Gutachten Zuverlässigkeit, eigene A0-Proben). In den Matrizen
+fehlt ein A0-Lauf für 12 der 25 Fehlertypen (F7, F8, F12, F13, F16, F17, F20–F25; `daten/fault_matrix.json`,
+`daten/adversarial_matrix.json`); F12 und F20 hat erst das Gutachten für A0 nachgeprobt. Der Vergleich „P 9 gegen 3“ ist
+deshalb asymmetrisch. Gebraucht für Stufe 3.
 
 ### H3 · Bezahlter Folgelauf X-live (ENT-416)?
 
 | Option | Inhalt |
 |---|---|
-| **A** | **freigeben im Umfang von [09 §6](09_STUFENPLAN.md#6--bezahlter-folgelauf-x-live), etwa 400 Aufrufe mit dem Produktmodell, Größenordnung wenige US-Dollar** |
+| **A** | **freigeben im Umfang von [09 §6](09_STUFENPLAN.md#6--bezahlter-folgelauf-x-live): etwa 400 Aufrufe mit dem Produktmodell, mit dem A0-Vergleichsarm für X-live-1 etwa 700; Kosten [E] etwa 0,25–0,7 USD** |
 | B | zurückstellen; nur Stufen 0–2 |
 
 **Empfehlung: A, vor Stufe 3.** Planner-Treue, Erzähler-Preistreue und Gewerbeerkennung lassen sich offline nicht
-messen ([prototyp/ERGEBNISSE.md](prototyp/ERGEBNISSE.md) §8). Ohne Folgelauf gilt H1-C.
+messen ([prototyp/ERGEBNISSE.md](prototyp/ERGEBNISSE.md) §8). Ohne Folgelauf gilt H1-C. Der A0-Vergleichsarm ist nötig,
+weil die Stoppschwelle „P im neuen Arm gegenüber A0 höher“ ([06 §7](06_ZIELEMPFEHLUNG.md#7--risiken-gates-und-rückfälle))
+sonst nicht auswertbar ist.
+
+Die Kosten sind hochgerechnet [E], nicht gemessen: II-B kostete 0,158 USD für 255 Aufrufe
+([02](02_BELEGE_SPIEL_UND_CODE.md) §1), die Kontextforschung 0,511 USD für 670 und 0,459 USD für 475 Aufrufe
+([../AVERETH_KONTEXT_MODELLARCHITEKTUR/07_FORTSETZUNG.md](../AVERETH_KONTEXT_MODELLARCHITEKTUR/07_FORTSETZUNG.md) §8).
+Das sind etwa 0,0006–0,001 USD je Aufruf. Die Obergrenze legt der Nutzer fest: ENT-416 nennt 1 USD als Empfehlung,
+nicht freigegeben; das Gutachten Zuverlässigkeit setzt höchstens 3 USD an.
 
 ### H4 · Wie wird migriert?
 
@@ -65,6 +76,17 @@ messen ([prototyp/ERGEBNISSE.md](prototyp/ERGEBNISSE.md) §8). Ohne Folgelauf gi
 **Empfehlung: B.** `campaignSupport` lässt heute nur Ruleset 2 zu (`src/v4/runtime.js:112-133`); 202 Testdateien
 erben das Start-Ruleset. Der Vertragsschnitt hat Vorbild im selben Code. Historische Tests werden nicht großflächig
 angepasst; die Heuristiktests des Altpfads fallen erst nach der Abnahme von Stufe 3 weg (ENT-415). Gebraucht für Stufe 3.
+
+Zu B gehört eine Teilentscheidung für laufende Kampagnen. Der heutige Mechanismus weist eine Kampagne, die vor
+`CONTRACT_SINCE` begonnen wurde, ganz ab („UNSUPPORTED CAMPAIGN … Start a new chat“, `src/v4/runtime.js:109-133`):
+
+| Teiloption | laufende Kampagnen (Start vor dem Schnitt) | Folge |
+|---|---|---|
+| **B1** | **bleiben eine Version lang auf dem Altpfad; der Schalter richtet sich nach dem Startbuild der Kampagne** | Spieler können weiterspielen. Fällt der Altpfad nach der Abnahme (ENT-415), werden sie wie heute abgewiesen |
+| B2 | werden sofort abgewiesen | kein Parallelbetrieb, aber laufende Kampagnen enden mit dem Schnitt |
+
+**Empfehlung: B1.** Sie entspricht dem Parallelbetrieb „eine Version lang“. Das Gutachten Einfachheit nennt das Ende
+der Altkampagnen nach dem Schnitt ausdrücklich als Risiko.
 
 ### H5 · Was geschieht mit dem Prototyp?
 
@@ -87,9 +109,15 @@ Gebraucht für Stufe 0.
 | B | Listenpreis nur Orientierung (heute ENT-439) |
 | C | Engine bepreist alles (V5) |
 
-**Empfehlung: A, ENT-439 ausdrücklich anpassen.** A0 übersteuert F-Ausrüstung schon heute still
-(`src/v4/world.js:5362`). A macht das ehrlich und sichtbar. Nur 8,2 % der erzählten Angebote liegen außerhalb jeder
-Warenklasse (X8b); C scheitert an diesen und an X8a. Gebraucht für Stufe 2.
+**Empfehlung: A, ENT-439 ausdrücklich anpassen.** A0 überschreibt den erzählten Preis bei F-Ausrüstung schon heute
+nachträglich (`src/v4/world.js:5362`). Das meldet nur eine englische Systemzeile nach der Erzählung („PRICE CONFIRMED …
+The engine price is binding“, `world.js:5415-5420`). Erzähler und Prosa erfahren nichts davon; die Prosa behält ihre
+Zahl (L14: erzählt 8, Angebot 80). A legt den Preis vor der Erzählung fest und zeigt ihn. Nur 8,2 % der erzählten
+Angebote liegen außerhalb jeder Warenklasse (X8b); C scheitert an diesen und an X8a. Gebraucht für Stufe 2.
+
+Kanon: A berührt neben ENT-439 auch ENT-429 (Händler dürfen Angebot und Preis ändern). ENT-429 ist anzupassen oder die
+Bindung als Ausnahme für Ware mit Profil festzuhalten. ENT-417 sieht für Standardwaren schon Engine-Profile und
+-Preise vor.
 
 ### H7 · Kommt eine kleine Richtpreistabelle?
 
@@ -98,10 +126,13 @@ Warenklasse (X8b); C scheitert an diesen und an X8a. Gebraucht für Stufe 2.
 | **A** | **15–40 Einträge (Unterkunft, Mahlzeit, Bad, Seil, Fackel, Ration, Grunddienste), Werte vom Nutzer gesetzt** |
 | B | keine; Dienste werden erzählt und erfasst |
 
-**Empfehlung: A.** Unterkunft, Mahlzeit und Dienste sind 44 % der Handelsbuchungen ohne Quest und Gilde
-(`daten/corpus_kinds.json`). Ohne vorheriges Angebot bucht „ein Zimmer bitte“ heute 0/15. Nur mit Tabelle geht L77 an
-einem bekannten Ort in einem Zug. Die Werte des Prototyps (`content/v5x_market.json`) sind DEMO und nicht freigegeben.
-Gebraucht für Stufe 2.
+**Empfehlung: A.** Unterkunft, Mahlzeit und Dienste sind 43 % der Handelsbuchungen ohne Quest und Gilde (35 von 81,
+ohne die 4 Kombinationsbuchungen; `daten/corpus_kinds.json`). Als direkter Kaufbefehl bucht „ein Zimmer bitte“ heute im
+selben Zug 0 von 16 ([02 §3.6](02_BELEGE_SPIEL_UND_CODE.md)). Nur mit Tabelle geht L77 an einem bekannten Ort in einem Zug. Die Werte des Prototyps (`content/v5x_market.json`)
+sind DEMO und nicht freigegeben. Gebraucht für Stufe 2.
+
+Kanon: A berührt ENT-417 („kreative Waren und Dienstleistungen frei vom Narrator“) und ENT-429. Beide sind anzupassen
+oder die Tabellendienste als Ausnahme festzuhalten; Sonderdienste ohne Tabellenzeile bleiben beim Erzähler.
 
 ### H8 · Wie wird Beute und Ausrüstung verkauft?
 
@@ -111,8 +142,8 @@ Gebraucht für Stufe 2.
 | B | Erzählergebote, erfasst wie heute |
 
 **Empfehlung: A.** Verkauf ist die häufigste Handelsabsicht (34 % der versuchten Handelszüge) und heute die zäheste.
-Die größte Divergenz im Korpus ist ein Verkauf (T88: Engine-Gebot 123, erzählt 37–42, nichts gebucht). Ein vorhersehbarer Beutewert ist
-klassisches RPG-Vergnügen. Gebraucht für Stufe 1.
+Eine deutliche Divergenz betrifft auch den Verkauf (T88: Engine-Gebot 123, erzählt 37–42, nichts gebucht). Ein
+vorhersehbarer Beutewert ist klassisches RPG-Vergnügen. Gebraucht für Stufe 1.
 
 ### H9 · Wie läuft Feilschen?
 
@@ -122,15 +153,33 @@ klassisches RPG-Vergnügen. Gebraucht für Stufe 1.
 | B | Gespräch; der Extractor erfasst die Gegenzahl als neue Zeile, der Spieler stimmt zu |
 | **C** | **Gespräch, Preis bleibt fest** |
 
-**Empfehlung: C jetzt, A als spätere Option nach einer Spielprobe; B nicht.** Feilschen ist selten (8 Züge im
-Korpus, bewusstes Nachfeilschen 0/5, X8c). B hängt an der Zuordnung von NSC-Antworten, die X9 widerlegt hat. A passt zum
-Kampfmuster („Engine löst auf, Erzähler spricht“), ist per Edit aber bisektierbar (F24) und berührt ENT-429. Gebraucht
-für Stufe 4.
+**Empfehlung: C jetzt, A als spätere Option nach einer Spielprobe; B als sichere Alternative.** Feilschen ist selten
+(8 Züge im Korpus, bewusstes Nachfeilschen 0/5, X8c). B ist die Rückfallregel, die X9 verlangt: Jede NSC-Antwort wird
+eine Zeile, der der Spieler zustimmt. Das Gutachten Zuverlässigkeit empfiehlt B für seine Stufe 3, weil es weder P noch
+D erzeugt. B kostet aber je Feilschrunde einen Klick oder Folgesatz und hängt an der Erfassungstreue des Extractors; eine
+automatische Zuordnung von NSC-Antworten ist laut X9 unzuverlässig (streng 27,3 %). Bei so seltenem Feilschen lohnt der
+Zusatz nach eigener Einschätzung nicht. A passt zum Kampfmuster („Engine löst auf, Erzähler spricht“), ist per Edit
+aber bisektierbar (F24). Gebraucht für Stufe 4.
+
+Kanon: C und A berühren ENT-429 (Händler dürfen den Preis ändern) und ENT-417 („Feilschen bleibt“). Bei C bleibt das
+Feilschen als Gespräch, ohne Wirkung auf den Engine-Preis. Das ist anzupassen oder als Ausnahme für Ware mit Profil
+festzuhalten.
 
 ### H10 · Alltagsware mit `stock: ample` (ENT-438)?
 
-**Empfehlung: ja.** Heute ist der Bestand die erzählte Losgröße. Mit `ample` entfallen Tresensperre und Nachschublogik,
-und eine falsche Menge ist kein Lagerfehler. Seltenheit läuft über Sonderzeilen mit Bestand 1. Gebraucht für Stufe 1.
+| Option | Inhalt |
+|---|---|
+| **A** | **ja: Alltagsware mit `stock: ample`, Seltenheit über Sonderzeilen mit Bestand 1** |
+| B | nein: der Bestand bleibt die erzählte Losgröße, mit Nachschub nach 24 Spielstunden (heute) |
+
+**Empfehlung: A.** Heute ist der Bestand die erzählte Losgröße. Mit `ample` entfällt die Nachschublogik (`replenish`,
+`src/v4/counter.js:137-154`), und eine falsche Menge ist kein Lagerfehler. Bei B bleiben Ausverkauf, Wartezeit und
+Nachschub zum alten Erzählerpreis.
+
+Die Tresensperre (`counter.js:73`) hängt nicht am Bestand. Sie sperrt den Tresen, solange eine Kauf- oder
+Verkaufsentscheidung (WANTS) offen ist ([01](01_ANALYSE_HEUTIGE_ARCHITEKTUR.md) S6). Sie wird gesondert verengt
+(Gutachten Spielerlebnis und Einfachheit: Stufe 1) oder fällt mit WANTS in Stufe 3 (Gutachten Zuverlässigkeit); H10
+entscheidet darüber nicht. Gebraucht für Stufe 1.
 
 ## C · Zustimmung und Sichtbarkeit
 
@@ -153,9 +202,10 @@ und eine falsche Menge ist kein Lagerfehler. Seltenheit läuft über Sonderzeile
 | C | Regel M3 des Prototyps |
 | D | jede Zustimmung per Klick |
 
-**Empfehlung: A; B erst prüfen, wenn der Folgelauf eine Planner-Treue ≥ 95 % zeigt.** C verursachte die Stopps in X2 und
-X5. Unter der Blindgrenze buchten im Experiment falsche Planner-Wahlen ungeprüft durch (F11, F12). Gebraucht für
-Stufe 3.
+**Empfehlung: A; B erst prüfen, wenn der Folgelauf eine Planner-Treue ≥ 95 % zeigt.** C war Hauptursache des
+X2-Stopps und der Mehraufrufe in X5 ([06 §1](06_ZIELEMPFEHLUNG.md#1--was-die-experimente-für-die-empfehlung-bedeuten));
+X5 ist nicht erfüllt, aber kein Stopp. Unter der Blindgrenze buchten im Experiment falsche Planner-Wahlen ungeprüft
+durch (F11, F12). Gebraucht für Stufe 3.
 
 ### H13 · Welche Preise sieht der Erzähler?
 
@@ -178,7 +228,16 @@ C nimmt dem Händlergespräch Würze, ist aber die sichere Lösung. Gebraucht f�
 
 **Empfehlung: A.** Der Bühnen-Tresen bucht schon heute still (R4). Nutzer lobten die lokale Gildenroutine (User34).
 Heute kennt der Erzähler einen stillen Tresenkauf aus dem Verlauf nicht (R4 §1). Die Kampfforschung löst dieselbe Lücke
-mit einem kompakten Block. Die Option berührt Kanon L354 („Handel bleibt erzählter Zug“). Gebraucht für Stufe 1.
+mit einem kompakten Block.
+
+A braucht denselben Doppelbuchungsschutz wie das lokale Kampfende der Kampfforschung (Kapitel 09, K3; auf `main` seit
+`e16b254a`, im Arbeitsbranch dieses Berichts noch nicht enthalten). Dort werden die Gaben seit der letzten Erzählung dem
+Extractor gemeldet und von der Firewall abgelehnt (`engine_booked`). Ohne diesen Schutz entstanden im Test vier Stapel,
+davon zwei Duplikate. Die lokale Quittung übernimmt diesen Mechanismus für gekaufte und verkaufte Ware.
+
+Die Option berührt die Kanonregel „Übergaben an Personen, Handel … bleiben erzählte Züge“ (Abschnitt „Systemaktionen der
+reinen Verwaltung“, Nutzerentscheidung F2 vom 29.11.2026, [02_DESIGN_KANON.md](../../02_DESIGN_KANON.md)). Gebraucht für
+Stufe 1.
 
 ### H15 · Wie laufen direkte Zahlungen?
 
@@ -191,6 +250,11 @@ mit einem kompakten Block. Die Option berührt Kanon L354 („Handel bleibt erz�
 **Empfehlung: A.** Der eigene Betrag ist Zustimmung. C scheitert an X9 und F25. ENT-425 („Karte nur bei echter
 Unklarheit“) bleibt gewahrt. Freie Zahlungen sind selten (2,5 % der Handelsbuchungen), aber Kupfer und Karte waren
 ein echter Reibungspunkt (I47, I52). Gebraucht für Stufe 1.
+
+A braucht Modellvertrauen: Der Empfänger kommt aus dem Planner, und ein falscher Empfänger wäre eine Fehlbuchung gegen
+den Spieler (vgl. F25, dort über den Vorschlag). Offline ist das nicht geprüft; erst X-live-1 misst es. Bis dahin bleibt
+`pay` an NSC hinter einer Karte, oder ein Wächter prüft, dass der Spielertext den Empfänger nennt
+([09 §2](09_STUFENPLAN.md#2--stufe-1-ein-buch-sichtbare-preise)).
 
 ### H16 · Gilt „nach der Erzählung verlässt nichts den Spieler“?
 
@@ -212,9 +276,18 @@ unzuverlässig (X9). Offene Positionen machen D sichtbar, ohne aus Prosa zu buch
 | B | breit wie Stufe 0 des Prototyps (Eigentum aus jeder Übergabe in eine Hand) |
 | C | keine Sperre (heute) |
 
-**Empfehlung: A.** Zwei unabhängige Offline-Proben: B03 bleibt geschützt, S0a (Hinlegen) und S0b (Beute eines Toten)
-werden K, die volle Testsuite in der Kopie zeigt keinen neuen Fehler (Gutachten Einfachheit und Zuverlässigkeit). B
-verletzt ENT-440 und Kanon L197–199. Diebstahl von Händlerware, die der Spieler nie besaß, bleibt wie in A0 möglich.
+**Empfehlung: A.** Belegt ist A offline, im Produkt noch nicht gemessen:
+- Eine Offline-Probe prüfte genau diese Regel (Gutachten Einfachheit, Kopie der Engine): B03 bleibt geschützt, S0a
+  (Hinlegen) wird K, S0b (Beute eines Toten) bleibt K. Die volle Suite zeigt in Basis- und Probekopie dieselben 61 Fehler
+  bei 5.070 Tests; mehr als die 19 der Basis, weil die Kopie umgebungsbedingt weitere Tests nicht besteht.
+- Eine zweite Probe prüfte eine verwandte Regel (Eigentum durch Übergabe an eine Person, bei Entstehung nur für pc;
+  Gutachten Zuverlässigkeit). Ihre volle Suite lief mit 5.030 Tests und 37 statt 19 Fehlern; die 18 zusätzlichen sind
+  UI-, Browser- und Asset-Tests. Das Gutachten verlangt selbst, im Produkt neu zu messen.
+- Die Messung im Produkt steht aus; sie ist Teil der Abnahme von Stufe 0 ([09 §1](09_STUFENPLAN.md#1--stufe-0-fakten-und-aufräumen)).
+
+B verletzt ENT-440 und Kanon L197–199. Händlerware, die der Spieler nie besaß, schützt A0 nur über den Namensabgleich
+`wareOnSale` (`src/v4/commands.js:2225`). Fällt dieser weg, muss die Zeilenbindung per Objekt den Schutz übernehmen;
+sonst wird solche Ware nehmbar ([06 §7](06_ZIELEMPFEHLUNG.md)).
 Gebraucht für Stufe 0.
 
 ### H18 · Woher kommt die Händleridentität?
@@ -225,9 +298,10 @@ Gebraucht für Stufe 0.
 | B | Händlersitz aus dem Siedlungsinhalt (Synthese U6) |
 | C | Wortlisten wie heute |
 
-**Empfehlung: A, mit Rückfall „nur Weltdaten“** bei einer Extractor-Quote unter 85 %. B verletzt W9 und scheiterte an
-F7, F21 und F22. Fehlt das Feld, entsteht N, nicht P. Gebraucht für Stufe 1 (eine Funktion) bzw. Stufe 3 (Wortlisten
-fallen).
+**Empfehlung: A, mit Rückfall „nur Weltdaten“** bei einer Extractor-Quote unter 85 %. B verletzt W9 und scheiterte
+an F7 (4 N) und teilweise an F22 (1 N); F21 wurde erst nach der Korrekturrunde K (`daten/fault_matrix.json`,
+`daten/adversarial_matrix.json`). Fehlt das Feld, entsteht N, nicht P. Gebraucht für Stufe 1 (eine Funktion) bzw.
+Stufe 3 (Wortlisten fallen).
 
 ### H19 · Werden Atlas-Dienstadressen zu bekannten Läden?
 
@@ -252,10 +326,23 @@ Spielers aus. Gebraucht nach dem Folgelauf.
 
 ### H21 · Werden Leitplanken für ENT-498 jetzt festgehalten?
 
-**Empfehlung: ja, als Vorschlag für den gemeinsamen Fachplan.** Identität am Objekt, Name nur Anzeige, Eigentum durch
-Übergabe oder Buchung, Nachlieferung nie zum alten Erzählerpreis, Auftragsarbeit als Zeile mit Variante, die mit der
-Zahlung bindet ([06 §9](06_ZIELEMPFEHLUNG.md#9--bezug-zum-gemeinsamen-fachplan-ent-498)). Die Mechanik bleibt dem
-Fachplan vorbehalten (ENT-498).
+ENT-498 fragt für Handel und Beute, wie Profil, Preis, Eigentum und einmalige Funde bei Nachlieferung, Übergabe und
+Wiederverkauf erhalten bleiben. Die Integration folgt erst nach beiden Forschungen und mit gesondertem Auftrag; einen
+vorgezogenen Merge sieht ENT-498 nicht vor. Die Stufen 0–2 berühren genau diese Fragen: Stufe 0 legt Eigentum und Profil
+an das Objekt, Stufe 1 bringt das Ankaufsfenster, Stufe 2 den Preis aus Richtpreis × Qualität. Deshalb gehört zu H21
+auch die Frage, ob diese Stufen vor dem Fachplan beginnen dürfen.
+
+| Option | Inhalt | Folge |
+|---|---|---|
+| **A** | **Leitplanken jetzt als Vorschlag festhalten; Stufen 0–2 ausdrücklich als vorgezogen freigeben, ihre Felder im Fachplan bestätigen** | B03 und B07 werden früh behoben. Der Fachplan muss die Felder übernehmen, sonst entsteht Nacharbeit. Braucht eine ausdrückliche Ausnahme von ENT-498 |
+| B | Leitplanken festhalten; Stufen 0–2 warten auf den gemeinsamen Fachplan | kein Doppelaufwand; Stufe 0 beginnt erst, wenn Kampf- und Handelsforschung abgeschlossen und gegengeprüft sind; B03 und B07 bleiben so lange offen |
+| C | keine Leitplanken; alles dem Fachplan überlassen | wie B, ohne Vorgabe aus dieser Forschung |
+
+**Empfehlung: A.** Die Stufen 0–2 bringen keine neuen Ereignistypen (H4), Stufe 0 nur abgeleitete Felder. Die Leitplanken
+sind: Identität am Objekt, Name nur Anzeige, Eigentum durch Übergabe oder Buchung, Nachlieferung nie zum alten
+Erzählerpreis, Auftragsarbeit als Zeile mit Variante, die mit der Zahlung bindet
+([06 §9](06_ZIELEMPFEHLUNG.md#9--bezug-zum-gemeinsamen-fachplan-ent-498)). Die Mechanik bleibt dem Fachplan vorbehalten
+(ENT-498). Gebraucht für Stufe 0 (Vorziehen) und Stufe 4 (Auftragsarbeit).
 
 ## E · Inhalte
 
@@ -274,12 +361,12 @@ Fährbeispiel im Planner-Prompt.
 
 | Stufe | nötige Entscheidungen |
 |---|---|
-| 0 Fakten und Aufräumen | H1, H5, H17 |
+| 0 Fakten und Aufräumen | H1, H5, H17, H21 (Vorziehen vor dem Fachplan) |
 | 1 Ein Buch, sichtbare Preise | H8, H10, H11, H13-A, H14, H15, H18 (eine Funktion) |
 | 2 Richtpreise als Daten | H6, H7, H22 |
-| Folgelauf | H3 |
+| Folgelauf | H3 (mit A0-Vergleichsarm) |
 | 3 Zustimmung über Zeilenbezug | H2, H4, H12, H16, Folgelauf bestanden; danach H13, H18, H20 je nach Ergebnis |
-| 4 Erweiterungen | H9, H19, H21 und der gemeinsame Fachplan |
+| 4 Erweiterungen | H9, H19, H21 (Leitplanken) und der gemeinsame Fachplan |
 
 ## Zuordnung der Synthese-Entscheidungen U1–U12
 
@@ -287,7 +374,7 @@ Fährbeispiel im Planner-Prompt.
 |---|---|---|
 | U1 | neue Architektur gestuft unter RS3 | H1 (geändert: Konsolidierung) |
 | U2 | Engine-Preisbindung | H6 (beibehalten, enger) |
-| U3 | Tabelle 25–40 Einträge | H7 |
+| U3 | Tabelle 25–40 Einträge (Grundwaren, Dienste, Rüstung) | H7 (geändert: ohne Rüstung, 15–40 Einträge; Rüstung über das Engine-Profil, H6) |
 | U4 | Feilschen als Engine-Wurf | H9 (geändert: zunächst fester Preis) |
 | U5 | Direktzahlung und Vorschlag statt Karte | H15 (geändert: ohne `propose`) |
 | U6 | Händlersitz aus Siedlungsinhalt | H18 (gestrichen, ersetzt durch Gewerbe-Feld) |

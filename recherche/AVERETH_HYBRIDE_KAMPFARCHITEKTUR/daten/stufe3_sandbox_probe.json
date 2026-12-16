@@ -1,0 +1,744 @@
+{
+ "candidate": "experiment/combat-commentary @ 27c9fdc6",
+ "sandbox": "SillyTavern 1.19.1, isolierte Sandbox, Mock-Antworten; Kommentar-Mock mit 3 s Verzögerung (AVERETH_COMMENT_DELAY_MS=3000), kein Modell",
+ "kommentar_probe": {
+  "checks": {
+   "commentOneCall": true,
+   "commentLocalBooked": true,
+   "commentAbovePanel": true,
+   "commentCompact": true,
+   "commentFactsOnly": true,
+   "commentBesideFilm": true,
+   "commentReload": true,
+   "commentRegenerate": true,
+   "commentEnd": true,
+   "commentColourInTold": true,
+   "commentNotInHistory": true,
+   "commentFailSoft": true,
+   "adaptiveQuietRound": true,
+   "adaptiveBossTold": true,
+   "adaptiveLastCommented": true,
+   "adaptiveEndTold": true,
+   "noKeyInBrowser": true,
+   "noUnexpectedBrowserError": true
+  },
+  "details": {
+   "commentary-r1": {
+    "n": 33,
+    "errors": 0,
+    "encounter": true,
+    "foes": [
+     [
+      "mon.creaturegnashers_small_1",
+      0
+     ],
+     [
+      "mon.creaturegnashers_small_2",
+      0
+     ],
+     [
+      "mon.creaturegnashers_small_3",
+      10
+     ],
+     [
+      "mon.creaturegnasher_scarred",
+      0
+     ]
+    ],
+    "xp": 0,
+    "minute": 670,
+    "objects": "obj.guild_plate:1,obj.npc.npcwiry_adventurer.armor:1,obj.npc.npcwiry_adventurer.weapon:1,obj.npc.sera.armor:1,obj.npc.sera.weapon:1,obj.slip.cull_the_millpond_gnashers:1",
+    "panel": "*Arcane light rolled over the reeds; a gnasher thrashed and went still while Sera loosed and Dann pressed in, mail flashing wet.*\n\n```\n[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nR1: Alaric Arcane Wave -> Gnasher Lizard B 27, Gnasher Lizard C 25, Gnasher Lizard D 26 (MP 72->58) · down: Gnasher Lizard A\nR2: down: Gnasher Lizard C, Gnasher Lizard B\nAlaric 80/80 HP · MP 58/72 · STA 100/100 — his side: Sera 100/100, Dann Weaver 65/100 — foes: Gnasher Lizard D 10/36\nEvery step: the stage, Zugbilanz.\n```",
+    "commentFlag": true,
+    "local": {
+     "v": 4,
+     "mode": "commentary",
+     "reason": "local",
+     "beats": [
+      {
+       "weight": "beat",
+       "id": "last:mon.creaturegnashers_small_3",
+       "text": "Gnasher Lizard D is the last foe standing",
+       "beat": "last"
+      }
+     ],
+     "voice": "comment",
+     "end_ms": 17,
+     "ms": 22,
+     "comment": {
+      "text": "Arcane light rolled over the reeds; a gnasher thrashed and went still while Sera loosed and Dann pressed in, mail flashing wet.",
+      "words": 22,
+      "ms": 3191,
+      "call": {
+       "purpose": "comment",
+       "ms": 3191,
+       "finish": "stop",
+       "prompt": 1,
+       "completion": 1
+      }
+     }
+    },
+    "cue": null,
+    "userHidden": true,
+    "extraction": null,
+    "ms": {
+     "booked": 930,
+     "film": 1449,
+     "answered": 5103,
+     "idle": 7923
+    },
+    "narrator": 0,
+    "extract": 0,
+    "comment": 1,
+    "all": 1,
+    "commentTokens": [
+     581
+    ],
+    "commentMaxTokens": [
+     220
+    ],
+    "commentTemp": [
+     0.8
+    ],
+    "narratorTokens": [],
+    "commentFacts": "PLACE: Crowan's Mill millpond and sluice, two miles east of Alderwatch\nTHE STORY LAST LEFT THE SCENE SO: \"One of the two half-submerged ones yawned its jaws wide, closed them, went back to nothing. The three of them waited on Alaric's word — or his first cast, whichever came — grass itchy around Sera's knees, water running loud over the stones below Dann's boots, the morning sun climbing warm on everyone's necks.\"\nFIGHTERS:\n- Alaric (the player's character): a mage, Starter Arcane Staff; now unhurt\n- Sera (at his side): woman with a bow, does the thinking, quick to complain; now unhurt\n- Dann Weaver (at his side): wiry man lounging on a bench by the contract board, wears mail; now wounded\n- Gnasher Lizard A (foe): gnasher lizard, Aquatic predator, bite; now dead\n- Gnasher Lizard C (foe): gnasher lizard, Aquatic predator, bite; now dead\n- Gnasher Lizard D (foe): gnasher lizard, Aquatic predator, bite; now badly wounded\n- Gnasher Lizard B (foe): gnasher lizard, Aquatic predator, bite; now dead\nWHAT HAPPENED, IN ORDER:\n1. Sera closed in.\n2. Sera used Bow Shot (physical, ranged, projectile) — Gnasher Lizard A: a crushing hit.\n3. Dann Weaver closed in.\n4. Dann Weaver closed in and used Long Lunge (physical, melee) — Gnasher Lizard A: a crushing hit, and it killed.\n5. Gnasher Lizard C used Bite — Dann Weaver: a solid hit.\n6. Gnasher Lizard D used Bite — Dann Weaver: a solid hit.\n7. Gnasher Lizard B used Bite — Dann Weaver: a solid hit.\n8. Alaric used Arcane Wave (magical, area) — Gnasher Lizard B: a crushing hit; Gnasher Lizard C: a crushing hit; Gnasher Lizard D: a crushing hit.\n9. Sera used Bow Shot (physical, ranged, projectile) — Gnasher Lizard C: a crushing hit, and it killed.\n10. Dann Weaver used Long Lunge (physical, melee) — Gnasher Lizard B: a heavy hit, and it killed.\n11. Gnasher Lizard D used Bite — Dann Weaver: a graze.",
+    "colour": null
+   },
+   "commentary-reload": {
+    "before": {
+     "n": 33,
+     "userHidden": true,
+     "events": 25024,
+     "comment": "Arcane light rolled over the reeds; a gnasher thrashed and went still while Sera loosed and Dann pressed in, mail flashing wet.",
+     "panel": "*Arcane light rolled over the reeds; a gnasher thrashed and went still while Sera loosed and Dann pressed in, mail flashing wet.*\n\n```\n[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nR1: Alaric Arcane Wave -> Gnasher Lizard B 27, Gnasher Lizard C 25, Gnasher Lizard D 26 (MP 72->58) · down: Gnasher Lizard A\nR2: down: Gnasher Lizard C, Gnasher Lizard B\nAlaric 80/80 HP · MP 58/72 · STA 100/100 — his side: Sera 100/100, Dann Weaver 65/100 — foes: Gnasher Lizard D 10/36\nEvery step: the stage, Zugbilanz.\n```",
+     "panelFlag": true,
+     "inPrompt": true,
+     "block": "COMBAT SINCE THE LAST REPLY — one turn of his (rounds 1–2), resolved by the engine and already shown on the stage; no reply has told them (binding: these steps, this damage in HP lost († dead) and no others; fold them into one or two sentences as what has happened, never again blow by blow, then go on with this turn):\n- R1: Sera moves closer · Sera Bow Shot -> Gnasher Lizard A 21 · Dann Weaver moves closer · Dann Weaver closes in to ENGAGED, Long Lunge -> Gnasher Lizard A 22 † · Gnasher Lizard C Bite -> Dann Weaver 11 · Gnasher Lizard D Bite -> Dann Weaver 8 · Gnasher Lizard B Bite -> Dann Weaver 9 · Alaric Arcane Wave -> Gnasher Lizard B 27, Gnasher Lizard C 25, Gnasher Lizard D 26 (MP 72->58)\n- R2: Sera Bow Shot -> Gnasher Lizard C 18 † · Dann Weaver Long Lunge -> Gnasher Lizard B 9 † · Gnasher Lizard D Bite -> Dann Weaver 7\nLAST COMMENTARY THE PLAYER READ (colour only, binding nothing; where it differs from the steps, the steps are right; do not repeat it): \"Arcane light rolled over the reeds; a gnasher thrashed and went still while Sera loosed and Dann pressed in, mail flashing wet.\""
+    },
+    "after": {
+     "n": 33,
+     "userHidden": true,
+     "events": 25024,
+     "comment": "Arcane light rolled over the reeds; a gnasher thrashed and went still while Sera loosed and Dann pressed in, mail flashing wet.",
+     "panel": "*Arcane light rolled over the reeds; a gnasher thrashed and went still while Sera loosed and Dann pressed in, mail flashing wet.*\n\n```\n[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nR1: Alaric Arcane Wave -> Gnasher Lizard B 27, Gnasher Lizard C 25, Gnasher Lizard D 26 (MP 72->58) · down: Gnasher Lizard A\nR2: down: Gnasher Lizard C, Gnasher Lizard B\nAlaric 80/80 HP · MP 58/72 · STA 100/100 — his side: Sera 100/100, Dann Weaver 65/100 — foes: Gnasher Lizard D 10/36\nEvery step: the stage, Zugbilanz.\n```",
+     "panelFlag": true,
+     "inPrompt": true,
+     "block": "COMBAT SINCE THE LAST REPLY — one turn of his (rounds 1–2), resolved by the engine and already shown on the stage; no reply has told them (binding: these steps, this damage in HP lost († dead) and no others; fold them into one or two sentences as what has happened, never again blow by blow, then go on with this turn):\n- R1: Sera moves closer · Sera Bow Shot -> Gnasher Lizard A 21 · Dann Weaver moves closer · Dann Weaver closes in to ENGAGED, Long Lunge -> Gnasher Lizard A 22 † · Gnasher Lizard C Bite -> Dann Weaver 11 · Gnasher Lizard D Bite -> Dann Weaver 8 · Gnasher Lizard B Bite -> Dann Weaver 9 · Alaric Arcane Wave -> Gnasher Lizard B 27, Gnasher Lizard C 25, Gnasher Lizard D 26 (MP 72->58)\n- R2: Sera Bow Shot -> Gnasher Lizard C 18 † · Dann Weaver Long Lunge -> Gnasher Lizard B 9 † · Gnasher Lizard D Bite -> Dann Weaver 7\nLAST COMMENTARY THE PLAYER READ (colour only, binding nothing; where it differs from the steps, the steps are right; do not repeat it): \"Arcane light rolled over the reeds; a gnasher thrashed and went still while Sera loosed and Dann pressed in, mail flashing wet.\""
+    }
+   },
+   "commentary-regenerate": {
+    "calls": [
+     "comment"
+    ],
+    "before": "Arcane light rolled over the reeds; a gnasher thrashed and went still while Sera loosed and Dann pressed in, mail flashing wet.",
+    "after": "The light came again, a second telling: the lizards writhed in the shallows and Alaric stood firm on the bank.",
+    "panelAfter": "*The light came again, a second telling: the lizards writhed in the shallows and Alaric stood firm on the bank.*\n\n```\n[SYSTEM // COMBAT — local round, no narrat",
+    "n": [
+     33,
+     33
+    ]
+   },
+   "commentary-r2": {
+    "n": 35,
+    "errors": 0,
+    "encounter": false,
+    "foes": [],
+    "xp": 4,
+    "minute": 671,
+    "objects": "obj.guild_plate:1,obj.loot.gnasher_lizard.scale.f:11,obj.loot.gnasher_lizard.tooth.f:9,obj.npc.npcwiry_adventurer.armor:1,obj.npc.npcwiry_adventurer.weapon:1,obj.npc.sera.armor:1,obj.npc.sera.weapon:1,obj.slip.cull_the_millpond_gnashers:1",
+    "panel": "*The last gnasher sank into the churned water and lay still; the millpond quieted, ripples running out against the sluice.*\n\n```\n[SYSTEM // COMBAT — local round, no narration]\nR2: Alaric Arcane Wave -> Gnasher Lizard D 10 † (MP 58->44)\nCOMBAT END — Gnasher Lizard A defeated, Gnasher Lizard C defeated, Gnasher Lizard B defeated, Gnasher Lizard D defeated · +104 XP → XP 4/200\nLOOT: F-Rank Gnasher Lizard Scale ×11, F-Rank Gnasher Lizard Tooth ×9\nSKILL +18 PP Arcane Wave → P1 18/75\nLEVEL UP → Level 2 (+5 free Stat Points) · spend them with #assign <STAT> <n>, e.g. #assign INT 3 WIL 2\nAlaric 80/80 HP · MP 44/72 · STA 100/100\nFight time: 1 min (2 rounds)\nEvery step: the stage, Zugbilanz.\n```",
+    "commentFlag": true,
+    "local": {
+     "v": 4,
+     "mode": "commentary",
+     "reason": "local",
+     "beats": [
+      {
+       "weight": "beat",
+       "id": "closing",
+       "text": "the fight is over",
+       "beat": "closing"
+      }
+     ],
+     "grants": [
+      "obj.loot.gnasher_lizard.scale.f",
+      "obj.loot.gnasher_lizard.tooth.f"
+     ],
+     "minutes": 1,
+     "voice": "comment",
+     "end_ms": 2,
+     "ms": 3,
+     "comment": {
+      "text": "The last gnasher sank into the churned water and lay still; the millpond quieted, ripples running out against the sluice.",
+      "words": 20,
+      "ms": 3122,
+      "call": {
+       "purpose": "comment",
+       "ms": 3122,
+       "finish": "stop",
+       "prompt": 1,
+       "completion": 1
+      }
+     }
+    },
+    "cue": null,
+    "userHidden": true,
+    "extraction": null,
+    "ms": {
+     "booked": 938,
+     "film": 1350,
+     "answered": 4802,
+     "idle": 7591
+    },
+    "narrator": 0,
+    "extract": 0,
+    "comment": 1,
+    "all": 1,
+    "commentTokens": [
+     451
+    ],
+    "commentMaxTokens": [
+     220
+    ],
+    "commentTemp": [
+     0.8
+    ],
+    "narratorTokens": [],
+    "commentFacts": "PLACE: Crowan's Mill millpond and sluice, two miles east of Alderwatch\nTHE STORY LAST LEFT THE SCENE SO: \"One of the two half-submerged ones yawned its jaws wide, closed them, went back to nothing. The three of them waited on Alaric's word — or his first cast, whichever came — grass itchy around Sera's knees, water running loud over the stones below Dann's boots, the morning sun climbing warm on everyone's necks.\"\nFIGHTERS:\n- Alaric (the player's character): a mage, Starter Arcane Staff; now unhurt\n- Sera (at his side): woman with a bow, does the thinking, quick to complain; now unhurt\n- Dann Weaver (at his side): wiry man lounging on a bench by the contract board, wears mail; now wounded\n- Gnasher Lizard A (foe): gnasher lizard, Aquatic predator, bite; now dead\n- Gnasher Lizard C (foe): gnasher lizard, Aquatic predator, bite; now dead\n- Gnasher Lizard D (foe): gnasher lizard, Aquatic predator, bite; now dead\n- Gnasher Lizard B (foe): gnasher lizard, Aquatic predator, bite; now dead\nWHAT HAPPENED, IN ORDER:\n1. Alaric used Arcane Wave (magical, area) — Gnasher Lizard D: a heavy hit, and it killed.\nEND: the fight is over.\nTHE LAST COMMENTARY (do not repeat its images): \"The light came again, a second telling: the lizards writhed in the shallows and Alaric stood firm on the bank.\"",
+    "colour": null
+   },
+   "commentary-told-after": {
+    "n": 37,
+    "errors": 0,
+    "encounter": false,
+    "foes": [],
+    "xp": 4,
+    "minute": 671,
+    "objects": "obj.guild_plate:1,obj.loot.gnasher_lizard.scale.f:11,obj.loot.gnasher_lizard.tooth.f:9,obj.npc.npcwiry_adventurer.armor:1,obj.npc.npcwiry_adventurer.weapon:1,obj.npc.sera.armor:1,obj.npc.sera.weapon:1,obj.slip.cull_the_millpond_gnashers:1",
+    "panel": null,
+    "commentFlag": false,
+    "local": null,
+    "cue": null,
+    "userHidden": false,
+    "extraction": "applied",
+    "narrator": 1,
+    "narratorTokens": [
+     14732
+    ],
+    "colour": "LAST COMMENTARY THE PLAYER READ (colour only, binding nothing; where it differs from the steps, the steps are right; do not repeat it): \"The last gnasher sank into the churned water and lay still; the millpond quieted, ripples running out against the sluice.\"",
+    "since": true,
+    "panelsInHistory": 0,
+    "commentInHistory": false
+   },
+   "commentary-empty": {
+    "n": 33,
+    "errors": 0,
+    "encounter": true,
+    "foes": [
+     [
+      "mon.creaturegnashers_small_1",
+      0
+     ],
+     [
+      "mon.creaturegnashers_small_2",
+      0
+     ],
+     [
+      "mon.creaturegnashers_small_3",
+      10
+     ],
+     [
+      "mon.creaturegnasher_scarred",
+      0
+     ]
+    ],
+    "xp": 0,
+    "minute": 670,
+    "objects": "obj.guild_plate:1,obj.npc.npcwiry_adventurer.armor:1,obj.npc.npcwiry_adventurer.weapon:1,obj.npc.sera.armor:1,obj.npc.sera.weapon:1,obj.slip.cull_the_millpond_gnashers:1",
+    "panel": "```\n[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nR1: Alaric Arcane Wave -> Gnasher Lizard B 27, Gnasher Lizard C 25, Gnasher Lizard D 26 (MP 72->58) · down: Gnasher Lizard A\nR2: down: Gnasher Lizard C, Gnasher Lizard B\nAlaric 80/80 HP · MP 58/72 · STA 100/100 — his side: Sera 100/100, Dann Weaver 65/100 — foes: Gnasher Lizard D 10/36\nEvery step: the stage, Zugbilanz.\n```",
+    "commentFlag": false,
+    "local": {
+     "v": 4,
+     "mode": "commentary",
+     "reason": "local",
+     "beats": [
+      {
+       "weight": "beat",
+       "id": "last:mon.creaturegnashers_small_3",
+       "text": "Gnasher Lizard D is the last foe standing",
+       "beat": "last"
+      }
+     ],
+     "voice": "comment",
+     "end_ms": 1,
+     "ms": 3,
+     "comment": {
+      "error": "empty",
+      "ms": 3072,
+      "call": {
+       "purpose": "comment",
+       "ms": 3072,
+       "finish": "stop",
+       "prompt": 1,
+       "completion": 1
+      }
+     }
+    },
+    "cue": null,
+    "userHidden": true,
+    "extraction": null,
+    "ms": {
+     "booked": 764,
+     "film": 1315,
+     "answered": 4793,
+     "idle": 7289
+    },
+    "narrator": 0,
+    "extract": 0,
+    "comment": 1,
+    "all": 1,
+    "commentTokens": [
+     581
+    ],
+    "commentMaxTokens": [
+     220
+    ],
+    "commentTemp": [
+     0.8
+    ],
+    "narratorTokens": [],
+    "commentFacts": "PLACE: Crowan's Mill millpond and sluice, two miles east of Alderwatch\nTHE STORY LAST LEFT THE SCENE SO: \"One of the two half-submerged ones yawned its jaws wide, closed them, went back to nothing. The three of them waited on Alaric's word — or his first cast, whichever came — grass itchy around Sera's knees, water running loud over the stones below Dann's boots, the morning sun climbing warm on everyone's necks.\"\nFIGHTERS:\n- Alaric (the player's character): a mage, Starter Arcane Staff; now unhurt\n- Sera (at his side): woman with a bow, does the thinking, quick to complain; now unhurt\n- Dann Weaver (at his side): wiry man lounging on a bench by the contract board, wears mail; now wounded\n- Gnasher Lizard A (foe): gnasher lizard, Aquatic predator, bite; now dead\n- Gnasher Lizard C (foe): gnasher lizard, Aquatic predator, bite; now dead\n- Gnasher Lizard D (foe): gnasher lizard, Aquatic predator, bite; now badly wounded\n- Gnasher Lizard B (foe): gnasher lizard, Aquatic predator, bite; now dead\nWHAT HAPPENED, IN ORDER:\n1. Sera closed in.\n2. Sera used Bow Shot (physical, ranged, projectile) — Gnasher Lizard A: a crushing hit.\n3. Dann Weaver closed in.\n4. Dann Weaver closed in and used Long Lunge (physical, melee) — Gnasher Lizard A: a crushing hit, and it killed.\n5. Gnasher Lizard C used Bite — Dann Weaver: a solid hit.\n6. Gnasher Lizard D used Bite — Dann Weaver: a solid hit.\n7. Gnasher Lizard B used Bite — Dann Weaver: a solid hit.\n8. Alaric used Arcane Wave (magical, area) — Gnasher Lizard B: a crushing hit; Gnasher Lizard C: a crushing hit; Gnasher Lizard D: a crushing hit.\n9. Sera used Bow Shot (physical, ranged, projectile) — Gnasher Lizard C: a crushing hit, and it killed.\n10. Dann Weaver used Long Lunge (physical, melee) — Gnasher Lizard B: a heavy hit, and it killed.\n11. Gnasher Lizard D used Bite — Dann Weaver: a graze.",
+    "colour": null
+   },
+   "adaptive-s07-r1": {
+    "n": 77,
+    "errors": 0,
+    "encounter": true,
+    "foes": [
+     [
+      "mon.old_crown_catacombs_c1_l2_e2",
+      272
+     ]
+    ],
+    "xp": 880,
+    "minute": 785,
+    "objects": "obj.guild_plate:1,obj.loot.armoured_skeleton.bone.f:1,obj.loot.ghast.claw.e:1,obj.loot.ghast.dust.e:1,obj.loot.restless_skeleton.bone.f:3,obj.loot.restless_skeleton.dust.f:1,obj.loot.risen_bones.bone.f:3,obj.loot.risen_bones.dust.f:1,obj.npc.ossen.armor:1,obj.npc.ossen.weapon:1,obj.reward.enct31.monold_crown_catacombs_c1_l1_e3.1:1,obj.slip.clear_the_old_crown_catacombs_level_1:1,obj.t23.trail_ration:1,obj.t31.fine_e_rank_arcane_staff_dark_ashwood_with_caged_focus_crystal:1,obj.t34.e_rank_arcane_skill_stone:1,obj.t34.e_rank_manual_of_the_arcane_arts:1,obj.t42.e_rank_frost_ward_skill_stone_grey_with_a_pale_blue_thread:1,obj.t43.e_rank_frost_ward_skill_stone_ice_aspected_barrier:1,obj.t60.wardens_ledger:1",
+    "panel": "```\n[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nR1: Alaric Flame Lance -> Ossuary Lord 161 (MP 451->437)\nAlaric 224/275 HP · MP 437/472 · STA 100/100 — his side: Ossen 51/155 — foes: Ossuary Lord 272/540\nEvery step: the stage, Zugbilanz.\n```",
+    "commentFlag": false,
+    "local": {
+     "v": 4,
+     "mode": "adaptive",
+     "reason": "local",
+     "end_ms": 3,
+     "ms": 5
+    },
+    "cue": null,
+    "userHidden": true,
+    "extraction": null,
+    "ms": {
+     "booked": 1354,
+     "film": 1993,
+     "answered": 2159,
+     "idle": 5439
+    },
+    "narrator": 0,
+    "extract": 0,
+    "comment": 0,
+    "all": 0,
+    "commentTokens": [],
+    "commentMaxTokens": [],
+    "commentTemp": [],
+    "narratorTokens": [],
+    "commentFacts": null,
+    "colour": null
+   },
+   "adaptive-s07-r2": {
+    "n": 79,
+    "errors": 0,
+    "encounter": true,
+    "foes": [
+     [
+      "mon.old_crown_catacombs_c1_l2_e2",
+      104
+     ]
+    ],
+    "xp": 880,
+    "minute": 785,
+    "objects": "obj.guild_plate:1,obj.loot.armoured_skeleton.bone.f:1,obj.loot.ghast.claw.e:1,obj.loot.ghast.dust.e:1,obj.loot.restless_skeleton.bone.f:3,obj.loot.restless_skeleton.dust.f:1,obj.loot.risen_bones.bone.f:3,obj.loot.risen_bones.dust.f:1,obj.npc.ossen.armor:1,obj.npc.ossen.weapon:1,obj.reward.enct31.monold_crown_catacombs_c1_l1_e3.1:1,obj.slip.clear_the_old_crown_catacombs_level_1:1,obj.t23.trail_ration:1,obj.t31.fine_e_rank_arcane_staff_dark_ashwood_with_caged_focus_crystal:1,obj.t34.e_rank_arcane_skill_stone:1,obj.t34.e_rank_manual_of_the_arcane_arts:1,obj.t42.e_rank_frost_ward_skill_stone_grey_with_a_pale_blue_thread:1,obj.t43.e_rank_frost_ward_skill_stone_ice_aspected_barrier:1,obj.t60.wardens_ledger:1",
+    "panel": null,
+    "commentFlag": false,
+    "local": null,
+    "cue": {
+     "v": 4,
+     "mode": "adaptive",
+     "reason": "social",
+     "beats": [
+      {
+       "weight": "social",
+       "id": "champion:mon.old_crown_catacombs_c1_l2_e2",
+       "text": "Ossuary Lord (boss) is badly hurt",
+       "beat": "champion"
+      }
+     ]
+    },
+    "userHidden": false,
+    "extraction": "applied",
+    "ms": {
+     "booked": 2078,
+     "film": 2778,
+     "answered": 3580,
+     "idle": 8467
+    },
+    "narrator": 1,
+    "extract": 1,
+    "comment": 0,
+    "all": 2,
+    "commentTokens": [],
+    "commentMaxTokens": [],
+    "commentTemp": [],
+    "narratorTokens": [
+     14425
+    ],
+    "commentFacts": null,
+    "colour": null
+   },
+   "adaptive-s09-r1": {
+    "n": 33,
+    "errors": 0,
+    "encounter": true,
+    "foes": [
+     [
+      "mon.creaturegnashers_small_1",
+      0
+     ],
+     [
+      "mon.creaturegnashers_small_2",
+      0
+     ],
+     [
+      "mon.creaturegnashers_small_3",
+      10
+     ],
+     [
+      "mon.creaturegnasher_scarred",
+      0
+     ]
+    ],
+    "xp": 0,
+    "minute": 670,
+    "objects": "obj.guild_plate:1,obj.npc.npcwiry_adventurer.armor:1,obj.npc.npcwiry_adventurer.weapon:1,obj.npc.sera.armor:1,obj.npc.sera.weapon:1,obj.slip.cull_the_millpond_gnashers:1",
+    "panel": "*Arcane light rolled over the reeds; a gnasher thrashed and went still while Sera loosed and Dann pressed in, mail flashing wet.*\n\n```\n[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nR1: Alaric Arcane Wave -> Gnasher Lizard B 27, Gnasher Lizard C 25, Gnasher Lizard D 26 (MP 72->58) · down: Gnasher Lizard A\nR2: down: Gnasher Lizard C, Gnasher Lizard B\nAlaric 80/80 HP · MP 58/72 · STA 100/100 — his side: Sera 100/100, Dann Weaver 65/100 — foes: Gnasher Lizard D 10/36\nEvery step: the stage, Zugbilanz.\n```",
+    "commentFlag": true,
+    "local": {
+     "v": 4,
+     "mode": "adaptive",
+     "reason": "local",
+     "beats": [
+      {
+       "weight": "beat",
+       "id": "last:mon.creaturegnashers_small_3",
+       "text": "Gnasher Lizard D is the last foe standing",
+       "beat": "last"
+      }
+     ],
+     "voice": "comment",
+     "end_ms": 2,
+     "ms": 3,
+     "comment": {
+      "text": "Arcane light rolled over the reeds; a gnasher thrashed and went still while Sera loosed and Dann pressed in, mail flashing wet.",
+      "words": 22,
+      "ms": 3076,
+      "call": {
+       "purpose": "comment",
+       "ms": 3076,
+       "finish": "stop",
+       "prompt": 1,
+       "completion": 1
+      }
+     }
+    },
+    "cue": null,
+    "userHidden": true,
+    "extraction": null,
+    "ms": {
+     "booked": 806,
+     "film": 1434,
+     "answered": 4937,
+     "idle": 7854
+    },
+    "narrator": 0,
+    "extract": 0,
+    "comment": 1,
+    "all": 1,
+    "commentTokens": [
+     581
+    ],
+    "commentMaxTokens": [
+     220
+    ],
+    "commentTemp": [
+     0.8
+    ],
+    "narratorTokens": [],
+    "commentFacts": "PLACE: Crowan's Mill millpond and sluice, two miles east of Alderwatch\nTHE STORY LAST LEFT THE SCENE SO: \"One of the two half-submerged ones yawned its jaws wide, closed them, went back to nothing. The three of them waited on Alaric's word — or his first cast, whichever came — grass itchy around Sera's knees, water running loud over the stones below Dann's boots, the morning sun climbing warm on everyone's necks.\"\nFIGHTERS:\n- Alaric (the player's character): a mage, Starter Arcane Staff; now unhurt\n- Sera (at his side): woman with a bow, does the thinking, quick to complain; now unhurt\n- Dann Weaver (at his side): wiry man lounging on a bench by the contract board, wears mail; now wounded\n- Gnasher Lizard A (foe): gnasher lizard, Aquatic predator, bite; now dead\n- Gnasher Lizard C (foe): gnasher lizard, Aquatic predator, bite; now dead\n- Gnasher Lizard D (foe): gnasher lizard, Aquatic predator, bite; now badly wounded\n- Gnasher Lizard B (foe): gnasher lizard, Aquatic predator, bite; now dead\nWHAT HAPPENED, IN ORDER:\n1. Sera closed in.\n2. Sera used Bow Shot (physical, ranged, projectile) — Gnasher Lizard A: a crushing hit.\n3. Dann Weaver closed in.\n4. Dann Weaver closed in and used Long Lunge (physical, melee) — Gnasher Lizard A: a crushing hit, and it killed.\n5. Gnasher Lizard C used Bite — Dann Weaver: a solid hit.\n6. Gnasher Lizard D used Bite — Dann Weaver: a solid hit.\n7. Gnasher Lizard B used Bite — Dann Weaver: a solid hit.\n8. Alaric used Arcane Wave (magical, area) — Gnasher Lizard B: a crushing hit; Gnasher Lizard C: a crushing hit; Gnasher Lizard D: a crushing hit.\n9. Sera used Bow Shot (physical, ranged, projectile) — Gnasher Lizard C: a crushing hit, and it killed.\n10. Dann Weaver used Long Lunge (physical, melee) — Gnasher Lizard B: a heavy hit, and it killed.\n11. Gnasher Lizard D used Bite — Dann Weaver: a graze.",
+    "colour": null
+   },
+   "adaptive-s09-r2": {
+    "n": 35,
+    "errors": 0,
+    "encounter": false,
+    "foes": [],
+    "xp": 4,
+    "minute": 671,
+    "objects": "obj.guild_plate:1,obj.loot.gnasher_lizard.scale.f:11,obj.loot.gnasher_lizard.tooth.f:9,obj.npc.npcwiry_adventurer.armor:1,obj.npc.npcwiry_adventurer.weapon:1,obj.npc.sera.armor:1,obj.npc.sera.weapon:1,obj.slip.cull_the_millpond_gnashers:1",
+    "panel": null,
+    "commentFlag": false,
+    "local": null,
+    "cue": {
+     "v": 4,
+     "mode": "adaptive",
+     "reason": "social",
+     "beats": [
+      {
+       "weight": "social",
+       "id": "closing",
+       "text": "the fight is over",
+       "beat": "closing"
+      }
+     ]
+    },
+    "userHidden": false,
+    "extraction": "applied",
+    "ms": {
+     "booked": 854,
+     "film": 1396,
+     "answered": 2251,
+     "idle": 5914
+    },
+    "narrator": 1,
+    "extract": 1,
+    "comment": 0,
+    "all": 2,
+    "commentTokens": [],
+    "commentMaxTokens": [],
+    "commentTemp": [],
+    "narratorTokens": [
+     14625
+    ],
+    "commentFacts": null,
+    "colour": "LAST COMMENTARY THE PLAYER READ (colour only, binding nothing; where it differs from the steps, the steps are right; do not repeat it): \"Arcane light rolled over the reeds; a gnasher thrashed and went still while Sera loosed and Dann pressed in, mail flashing wet.\""
+   },
+   "sizes": {
+    "comment": [
+     581,
+     451,
+     581
+    ],
+    "narrator": [
+     14732,
+     14425,
+     14625
+    ]
+   }
+  },
+  "calls": [
+   {
+    "purpose": "comment",
+    "finished": true,
+    "durationMs": 3004
+   },
+   {
+    "purpose": "comment",
+    "finished": true,
+    "durationMs": 3001
+   },
+   {
+    "purpose": "comment",
+    "finished": true,
+    "durationMs": 3003
+   },
+   {
+    "purpose": "plan",
+    "finished": true,
+    "durationMs": 1
+   },
+   {
+    "purpose": "narrator",
+    "finished": true,
+    "durationMs": 28
+   },
+   {
+    "purpose": "extract",
+    "finished": true,
+    "durationMs": 301
+   },
+   {
+    "purpose": "comment",
+    "finished": true,
+    "durationMs": 3001
+   },
+   {
+    "purpose": "narrator",
+    "finished": true,
+    "durationMs": 28
+   },
+   {
+    "purpose": "extract",
+    "finished": true,
+    "durationMs": 301
+   },
+   {
+    "purpose": "comment",
+    "finished": true,
+    "durationMs": 3001
+   },
+   {
+    "purpose": "narrator",
+    "finished": true,
+    "durationMs": 26
+   },
+   {
+    "purpose": "extract",
+    "finished": true,
+    "durationMs": 302
+   }
+  ]
+ },
+ "stufe2_probe_als_regression": {
+  "checks": {
+   "hybridAskOffered": true,
+   "hybridLocalNoModel": true,
+   "hybridLocalBooked": true,
+   "hybridReceiptCompact": true,
+   "hybridReloadUntold": true,
+   "hybridRegenerateKeepsPanel": true,
+   "hybridBeatTold": true,
+   "hybridPromptCarriesUntold": true,
+   "hybridLengthGuide": true,
+   "hybridEndTold": true,
+   "hybridEndTime": true,
+   "hybridReload": true,
+   "hybridRegenerateTold": true,
+   "strictScopeTold": true,
+   "strictReload": true,
+   "strictRegenerateTold": true,
+   "mechanicalNoModel": true,
+   "mechanicalEndLocal": true,
+   "mechanicalEndReceipt": true,
+   "mechanicalReload": true,
+   "mechanicalRegenerateEndPanel": true,
+   "mechanicalUntoldEndTold": true,
+   "mechanicalGrantsNamedToExtractor": true,
+   "mechanicalNoDuplicateLoot": true,
+   "mechanicalToldReload": true,
+   "askTold": true,
+   "askNotSticky": true,
+   "narratedAsProduct": true,
+   "narratedRegenerateTold": true,
+   "narratedReload": true,
+   "noKeyInBrowser": true,
+   "noUnexpectedBrowserError": true
+  },
+  "rounds": {
+   "hybrid-r1": {
+    "ms": {
+     "booked": 1404,
+     "film": 2220,
+     "idle": 5210,
+     "world": 5534
+    },
+    "narrator": 0,
+    "extract": 0,
+    "all": 0
+   },
+   "hybrid-r2": {
+    "ms": {
+     "booked": 1432,
+     "film": 2121,
+     "idle": 8201,
+     "world": 8234
+    },
+    "narrator": 1,
+    "extract": 1,
+    "all": 2
+   },
+   "hybrid-r3": {
+    "ms": {
+     "booked": 2335,
+     "film": 2829,
+     "idle": 8148,
+     "world": 8153
+    },
+    "narrator": 3,
+    "extract": 1,
+    "all": 4
+   },
+   "strict-r1": {
+    "ms": {
+     "booked": 1326,
+     "film": 1890,
+     "idle": 7849,
+     "world": 7882
+    },
+    "narrator": 1,
+    "extract": 1,
+    "all": 2
+   },
+   "mechanical-r1": {
+    "ms": {
+     "booked": 739,
+     "film": 1268,
+     "idle": 4178,
+     "world": 4254
+    },
+    "narrator": 0,
+    "extract": 0,
+    "all": 0
+   },
+   "mechanical-r2": {
+    "ms": {
+     "booked": 1057,
+     "film": 1517,
+     "idle": 3904,
+     "world": 3925
+    },
+    "narrator": 0,
+    "extract": 0,
+    "all": 0
+   },
+   "hybrid-ask-r1": {
+    "ms": {
+     "booked": 1630,
+     "film": 2334,
+     "idle": 8408,
+     "world": 8495
+    },
+    "narrator": 1,
+    "extract": 1,
+    "all": 2
+   },
+   "hybrid-ask-r2": {
+    "ms": {
+     "booked": 1947,
+     "film": 2687,
+     "idle": 8612,
+     "world": 8762
+    },
+    "narrator": 1,
+    "extract": 1,
+    "all": 2
+   },
+   "narrated-r1": {
+    "ms": {
+     "booked": 1752,
+     "film": 2426,
+     "idle": 8927,
+     "world": 8930
+    },
+    "narrator": 1,
+    "extract": 1,
+    "all": 2
+   }
+  }
+ }
+}

@@ -27,6 +27,8 @@ Nichts davon ist beschlossen. Die endgültige Entscheidung und jede Produktinteg
 
 **Stand nach Stufe 2** ([09 §8](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#8-entscheidungen-dieser-stufe-und-neue-fragen)): E4 (Kampfzeit, 10 s je Runde) und E8 (kompakte Quittung) sind umgesetzt, die Voraussetzung von E10 (Beuteschutz) ist erfüllt. Neu sind E15 (Weltantwort am Antwortende erzählt in jedem Modus), E16 (Kampferinnerung in allen Modi) und E17 (Längenhinweis nicht in `narrated`).
 
+**Stand nach Kampfforschung III** ([10 §9](10_KAMPFFORSCHUNG3_KOMMENTAR_UND_ADAPTIVE_NARRATION.md#9-entscheidungen-dieser-stufe)): Neu sind E18 (Kommentar als Stimme B, nur innerhalb von `adaptive`), E19 (Ende eines Routinekampfs erzählt oder kommentiert; entscheidet, ob B gebraucht wird), E20 (Standard nach dem Naturtest: `adaptive` oder `hybrid`), E21 (spielerseitig nur `narrated`, Gewinner, `mechanical`), E22 (einheitliche Kampfzeit auch in `narrated`, Produktänderung), E23 (Goblins und humanoide Gegner als „denkend“) und E24 (Kommentar blockierend). E2 und E12 hängen damit an E19; E4 gilt seit III in allen Modi.
+
 **Vorschlag für die Kanonregel (E3), Formulierung zur Prüfung:**
 
 > **Kampfregie.** Eine Kampfrunde aus dem HUD ohne eigene Worte darf ohne Erzählung, Planner und Extraktion gebucht werden, wenn der gewählte Kampfmodus es vorsieht, in den Hybridmodi die Bühne sie zeigt und kein Wendepunkt aus gebuchten Daten die Erzählung verlangt. Die Runde erscheint als kompakte Quittung und, bei aktiver Bühne, auf der Bühne. Eigene Worte, der Wunsch „Runde erzählen“, Verhandlung, Systemfragen, Alarics Tod und Entwicklungen erzählen immer. Die Entscheidung trifft keine Modellfrage und keine Textprüfung. Nicht erzählte Runden erreichen den nächsten erzählten Zug vollständig. Ein erzählter Zug behält Extraktion und Firewall. In nicht erzählten Runden entsteht keine neue Absicht von Nichtspielerfiguren aus der Erzählung; sie handeln nur nach den Regeln der Engine. Flucht, Aufgabe und Eingreifen aus der Erzählung bleiben an erzählten Wendepunkten und am Kampfende möglich.
@@ -49,6 +51,8 @@ Nichts davon ist beschlossen. Die endgültige Entscheidung und jede Produktinteg
 | kompakte Quittung, Kampfzeit | Stufe 2: **umgesetzt, vollständig geprüft**; Wirkung auf das Spielgefühl offen → Naturtest | [09 §3](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#3-spielgefühl-und-performance) |
 | nachträglich erzählen, Chronik | **zurückgestellt** (Folgearbeit) | [05 §5](05_ZIELARCHITEKTUR.md#5-folgearbeiten-nach-priorität) |
 | Beuteschutz nach lokalem Kampfende | Stufe 2: **vollständig geprüft** (Tests mit Kontrolle, SillyTavern) | [09 K3](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#k3--beuteschutz-nach-lokalem-kampfende-g1-cs-08-06-r12) |
+| Kampfkommentar und `adaptive` (Kampfforschung III) | **vollständig geprüft** in Node (35/35, 485/492 mit 7 vorbestehenden) und im Archiv-Replay (Zählung); **teilweise geprüft** in SillyTavern (Mock, 18/18); Erzählqualität und Geschwindigkeit **offen** (nicht natürlich validiert) | [10 §6](10_KAMPFFORSCHUNG3_KOMMENTAR_UND_ADAPTIVE_NARRATION.md#6-prüfresultate) |
+| Kampfzeit in jedem Modus, keine doppelte Buchung durch X | III: **vollständig geprüft** (Node, ST-Regression); Randfälle dokumentiert | [10 §5](10_KAMPFFORSCHUNG3_KOMMENTAR_UND_ADAPTIVE_NARRATION.md#5-kampfzeit-restbefund-und-korrektur) |
 | vollständige historische Testsuite, Replay-Migration | **nicht ausgeführt** (auftragsgemäß) | – |
 | vorbestehende Testfehler `r277_places`, `r281_context_register` F5a; in Stufe 2 außerdem `fix182` P2-5, `living_world` Scarp Hold, `quest_families` 15 min | **offen, nicht verursacht** (auf .302 bzw. `796b7155` identisch) | [03 §2.4](03_MESSUNGEN.md#24-tests-gemessen), [09 §7](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#7-vorbestehende-fehler-nur-dokumentiert) |
 
@@ -85,6 +89,7 @@ Nichts davon ist beschlossen. Die endgültige Entscheidung und jede Produktinteg
 - Persönliches Spiel (Featherless, Narrator-Preset mit Streaming wie .302).
 - Build vom Experimentierbranch, eine neue Kampagne oder eine Kopie. **Bühne aktiv**; der Build startet mit `narrated`, die Modi werden in den Einstellungen unter „Kampfregie“ gewählt.
 - Drei Blöcke mit derselben Figur und ähnlichen Kämpfen: zuerst `narrated`, dann `hybrid`, dann `hybrid_strict`. Ein kurzer Block `mechanical` nur auf einer Routinejagd ohne Gildenauftrag (wegen R12/R14).
+- **Seit Kampfforschung III empfohlen** ([10 §8](10_KAMPFFORSCHUNG3_KOMMENTAR_UND_ADAPTIVE_NARRATION.md#8-empfehlung)): Build von `experiment/combat-commentary`, Blöcke `narrated` → `hybrid` → `adaptive`; `hybrid_strict` als optionaler kurzer Block. Zusätzliche Prüffragen: Trägt ein kommentiertes Ende eines Routinekampfs? Fehlt danach etwas in der Welt? Stört die Wartezeit des Kommentars? Widerspricht er dem Gebuchten?
 - Je Block mindestens:
   - 6 Kämpfe, davon 1 Gruppenkampf und 1 elite/boss,
   - wenn möglich ein ansprechbarer Gegner (Person),

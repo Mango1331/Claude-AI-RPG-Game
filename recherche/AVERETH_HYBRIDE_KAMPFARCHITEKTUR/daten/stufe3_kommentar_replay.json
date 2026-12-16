@@ -1,0 +1,882 @@
+{
+ "all": {
+  "inputs": 93,
+  "fights": 50,
+  "measured": 81,
+  "narrated": {
+   "C": 93,
+   "B": 0,
+   "A": 0,
+   "calls": 174,
+   "promptTokens": 1411021,
+   "commentPrompt": null,
+   "toldSec": 3305,
+   "toldMeasured": 81,
+   "commentSecEst": {
+    "low": 0,
+    "mid": 0,
+    "high": 0
+   },
+   "reasonsC": [
+    [
+     "mode",
+     93
+    ]
+   ],
+   "beatsC": []
+  },
+  "hybrid": {
+   "C": 72,
+   "B": 0,
+   "A": 21,
+   "calls": 133,
+   "promptTokens": 1085987,
+   "commentPrompt": null,
+   "toldSec": 2597,
+   "toldMeasured": 61,
+   "commentSecEst": {
+    "low": 0,
+    "mid": 0,
+    "high": 0
+   },
+   "reasonsC": [
+    [
+     "beat",
+     57
+    ],
+    [
+     "always",
+     1
+    ],
+    [
+     "own_words",
+     12
+    ],
+    [
+     "refused",
+     1
+    ],
+    [
+     "growth",
+     1
+    ]
+   ],
+   "beatsC": [
+    [
+     "peril",
+     1
+    ],
+    [
+     "closing",
+     46
+    ],
+    [
+     "last",
+     7
+    ],
+    [
+     "champion",
+     5
+    ],
+    [
+     "growth",
+     1
+    ]
+   ]
+  },
+  "mechanical": {
+   "C": 15,
+   "B": 0,
+   "A": 78,
+   "calls": 28,
+   "promptTokens": 207290,
+   "commentPrompt": null,
+   "toldSec": 924,
+   "toldMeasured": 13,
+   "commentSecEst": {
+    "low": 0,
+    "mid": 0,
+    "high": 0
+   },
+   "reasonsC": [
+    [
+     "always",
+     1
+    ],
+    [
+     "own_words",
+     12
+    ],
+    [
+     "refused",
+     1
+    ],
+    [
+     "growth",
+     1
+    ]
+   ],
+   "beatsC": [
+    [
+     "closing",
+     1
+    ],
+    [
+     "growth",
+     1
+    ]
+   ]
+  },
+  "commentary": {
+   "C": 15,
+   "B": 78,
+   "A": 0,
+   "calls": 106,
+   "promptTokens": 234125,
+   "commentPrompt": {
+    "min": 278,
+    "p50": 334,
+    "max": 604
+   },
+   "toldSec": 924,
+   "toldMeasured": 13,
+   "commentSecEst": {
+    "low": 152,
+    "mid": 374,
+    "high": 820
+   },
+   "reasonsC": [
+    [
+     "always",
+     1
+    ],
+    [
+     "own_words",
+     12
+    ],
+    [
+     "refused",
+     1
+    ],
+    [
+     "growth",
+     1
+    ]
+   ],
+   "beatsC": [
+    [
+     "closing",
+     1
+    ],
+    [
+     "growth",
+     1
+    ]
+   ]
+  },
+  "adaptive": {
+   "C": 30,
+   "B": 42,
+   "A": 21,
+   "calls": 98,
+   "promptTokens": 439719,
+   "commentPrompt": {
+    "min": 282,
+    "p50": 330,
+    "max": 604
+   },
+   "toldSec": 1358,
+   "toldMeasured": 26,
+   "commentSecEst": {
+    "low": 82,
+    "mid": 202,
+    "high": 441
+   },
+   "reasonsC": [
+    [
+     "always",
+     1
+    ],
+    [
+     "social",
+     15
+    ],
+    [
+     "own_words",
+     12
+    ],
+    [
+     "refused",
+     1
+    ],
+    [
+     "growth",
+     1
+    ]
+   ],
+   "beatsC": [
+    [
+     "closing",
+     1
+    ],
+    [
+     "closing*",
+     10
+    ],
+    [
+     "champion*",
+     3
+    ],
+    [
+     "growth",
+     1
+    ],
+    [
+     "last*",
+     3
+    ]
+   ]
+  }
+ },
+ "iib": {
+  "inputs": 17,
+  "fights": 10,
+  "measured": 17,
+  "narrated": {
+   "C": 17,
+   "B": 0,
+   "A": 0,
+   "calls": 34,
+   "promptTokens": 422135,
+   "commentPrompt": null,
+   "toldSec": 181,
+   "toldMeasured": 17,
+   "commentSecEst": {
+    "low": 0,
+    "mid": 0,
+    "high": 0
+   },
+   "reasonsC": [
+    [
+     "mode",
+     17
+    ]
+   ],
+   "beatsC": []
+  },
+  "hybrid": {
+   "C": 12,
+   "B": 0,
+   "A": 5,
+   "calls": 24,
+   "promptTokens": 301182,
+   "commentPrompt": null,
+   "toldSec": 142,
+   "toldMeasured": 12,
+   "commentSecEst": {
+    "low": 0,
+    "mid": 0,
+    "high": 0
+   },
+   "reasonsC": [
+    [
+     "beat",
+     11
+    ],
+    [
+     "always",
+     1
+    ]
+   ],
+   "beatsC": [
+    [
+     "peril",
+     1
+    ],
+    [
+     "closing",
+     10
+    ],
+    [
+     "last",
+     1
+    ]
+   ]
+  },
+  "mechanical": {
+   "C": 1,
+   "B": 0,
+   "A": 16,
+   "calls": 2,
+   "promptTokens": 24211,
+   "commentPrompt": null,
+   "toldSec": 27,
+   "toldMeasured": 1,
+   "commentSecEst": {
+    "low": 0,
+    "mid": 0,
+    "high": 0
+   },
+   "reasonsC": [
+    [
+     "always",
+     1
+    ]
+   ],
+   "beatsC": [
+    [
+     "closing",
+     1
+    ]
+   ]
+  },
+  "commentary": {
+   "C": 1,
+   "B": 16,
+   "A": 0,
+   "calls": 18,
+   "promptTokens": 29490,
+   "commentPrompt": {
+    "min": 278,
+    "p50": 325,
+    "max": 406
+   },
+   "toldSec": 27,
+   "toldMeasured": 1,
+   "commentSecEst": {
+    "low": 31,
+    "mid": 77,
+    "high": 168
+   },
+   "reasonsC": [
+    [
+     "always",
+     1
+    ]
+   ],
+   "beatsC": [
+    [
+     "closing",
+     1
+    ]
+   ]
+  },
+  "adaptive": {
+   "C": 3,
+   "B": 9,
+   "A": 5,
+   "calls": 15,
+   "promptTokens": 76590,
+   "commentPrompt": {
+    "min": 282,
+    "p50": 357,
+    "max": 380
+   },
+   "toldSec": 46,
+   "toldMeasured": 3,
+   "commentSecEst": {
+    "low": 17,
+    "mid": 43,
+    "high": 95
+   },
+   "reasonsC": [
+    [
+     "always",
+     1
+    ],
+    [
+     "social",
+     2
+    ]
+   ],
+   "beatsC": [
+    [
+     "closing",
+     1
+    ],
+    [
+     "closing*",
+     2
+    ]
+   ]
+  }
+ },
+ "fix": {
+  "inputs": 76,
+  "fights": 40,
+  "measured": 64,
+  "narrated": {
+   "C": 76,
+   "B": 0,
+   "A": 0,
+   "calls": 140,
+   "promptTokens": 988886,
+   "commentPrompt": null,
+   "toldSec": 3124,
+   "toldMeasured": 64,
+   "commentSecEst": {
+    "low": 0,
+    "mid": 0,
+    "high": 0
+   },
+   "reasonsC": [
+    [
+     "mode",
+     76
+    ]
+   ],
+   "beatsC": []
+  },
+  "hybrid": {
+   "C": 60,
+   "B": 0,
+   "A": 16,
+   "calls": 109,
+   "promptTokens": 784805,
+   "commentPrompt": null,
+   "toldSec": 2455,
+   "toldMeasured": 49,
+   "commentSecEst": {
+    "low": 0,
+    "mid": 0,
+    "high": 0
+   },
+   "reasonsC": [
+    [
+     "beat",
+     46
+    ],
+    [
+     "own_words",
+     12
+    ],
+    [
+     "refused",
+     1
+    ],
+    [
+     "growth",
+     1
+    ]
+   ],
+   "beatsC": [
+    [
+     "last",
+     6
+    ],
+    [
+     "closing",
+     36
+    ],
+    [
+     "champion",
+     5
+    ],
+    [
+     "growth",
+     1
+    ]
+   ]
+  },
+  "mechanical": {
+   "C": 14,
+   "B": 0,
+   "A": 62,
+   "calls": 26,
+   "promptTokens": 183079,
+   "commentPrompt": null,
+   "toldSec": 896,
+   "toldMeasured": 12,
+   "commentSecEst": {
+    "low": 0,
+    "mid": 0,
+    "high": 0
+   },
+   "reasonsC": [
+    [
+     "own_words",
+     12
+    ],
+    [
+     "refused",
+     1
+    ],
+    [
+     "growth",
+     1
+    ]
+   ],
+   "beatsC": [
+    [
+     "growth",
+     1
+    ]
+   ]
+  },
+  "commentary": {
+   "C": 14,
+   "B": 62,
+   "A": 0,
+   "calls": 88,
+   "promptTokens": 204635,
+   "commentPrompt": {
+    "min": 291,
+    "p50": 338,
+    "max": 604
+   },
+   "toldSec": 896,
+   "toldMeasured": 12,
+   "commentSecEst": {
+    "low": 121,
+    "mid": 298,
+    "high": 652
+   },
+   "reasonsC": [
+    [
+     "own_words",
+     12
+    ],
+    [
+     "refused",
+     1
+    ],
+    [
+     "growth",
+     1
+    ]
+   ],
+   "beatsC": [
+    [
+     "growth",
+     1
+    ]
+   ]
+  },
+  "adaptive": {
+   "C": 27,
+   "B": 33,
+   "A": 16,
+   "calls": 83,
+   "promptTokens": 363129,
+   "commentPrompt": {
+    "min": 291,
+    "p50": 326,
+    "max": 604
+   },
+   "toldSec": 1311,
+   "toldMeasured": 23,
+   "commentSecEst": {
+    "low": 64,
+    "mid": 158,
+    "high": 347
+   },
+   "reasonsC": [
+    [
+     "own_words",
+     12
+    ],
+    [
+     "social",
+     13
+    ],
+    [
+     "refused",
+     1
+    ],
+    [
+     "growth",
+     1
+    ]
+   ],
+   "beatsC": [
+    [
+     "closing*",
+     8
+    ],
+    [
+     "champion*",
+     3
+    ],
+    [
+     "growth",
+     1
+    ],
+    [
+     "last*",
+     3
+    ]
+   ]
+  }
+ },
+ "perFight": {
+  "narrated": [
+   "CCC",
+   "C",
+   "CC",
+   "CC",
+   "CC",
+   "C",
+   "C",
+   "C",
+   "CCC",
+   "C",
+   "CCC",
+   "CC",
+   "CC",
+   "C",
+   "C",
+   "C",
+   "CC",
+   "CC",
+   "CC",
+   "CCC",
+   "C",
+   "CCC",
+   "CC",
+   "CC",
+   "CC",
+   "C",
+   "CC",
+   "CC",
+   "CCC",
+   "C",
+   "C",
+   "CC",
+   "CC",
+   "CCC",
+   "CCCC",
+   "CCC",
+   "CCCCCC",
+   "C",
+   "CCC",
+   "CC",
+   "C",
+   "CC",
+   "C",
+   "C",
+   "C",
+   "C",
+   "C",
+   "C",
+   "C",
+   "C"
+  ],
+  "hybrid": [
+   "ACC",
+   "C",
+   "AC",
+   "AC",
+   "AC",
+   "C",
+   "C",
+   "C",
+   "CAC",
+   "C",
+   "ACC",
+   "AC",
+   "CC",
+   "C",
+   "C",
+   "C",
+   "AC",
+   "AC",
+   "AC",
+   "CCC",
+   "C",
+   "CCC",
+   "CC",
+   "CC",
+   "AC",
+   "C",
+   "CC",
+   "CC",
+   "CAC",
+   "C",
+   "C",
+   "CC",
+   "AC",
+   "CAC",
+   "AACC",
+   "ACC",
+   "CACCAC",
+   "C",
+   "ACC",
+   "AC",
+   "C",
+   "CC",
+   "C",
+   "C",
+   "C",
+   "C",
+   "C",
+   "C",
+   "C",
+   "C"
+  ],
+  "mechanical": [
+   "AAC",
+   "A",
+   "AA",
+   "AA",
+   "AA",
+   "A",
+   "A",
+   "A",
+   "AAA",
+   "A",
+   "AAA",
+   "AA",
+   "AA",
+   "A",
+   "C",
+   "C",
+   "AA",
+   "AA",
+   "AA",
+   "CCA",
+   "C",
+   "CAA",
+   "AA",
+   "AA",
+   "AA",
+   "A",
+   "CA",
+   "CA",
+   "AAA",
+   "A",
+   "A",
+   "AA",
+   "AA",
+   "CAC",
+   "AAAA",
+   "AAA",
+   "CACCAC",
+   "A",
+   "AAA",
+   "AA",
+   "A",
+   "AA",
+   "A",
+   "A",
+   "A",
+   "A",
+   "A",
+   "A",
+   "A",
+   "A"
+  ],
+  "commentary": [
+   "BBC",
+   "B",
+   "BB",
+   "BB",
+   "BB",
+   "B",
+   "B",
+   "B",
+   "BBB",
+   "B",
+   "BBB",
+   "BB",
+   "BB",
+   "B",
+   "C",
+   "C",
+   "BB",
+   "BB",
+   "BB",
+   "CCB",
+   "C",
+   "CBB",
+   "BB",
+   "BB",
+   "BB",
+   "B",
+   "CB",
+   "CB",
+   "BBB",
+   "B",
+   "B",
+   "BB",
+   "BB",
+   "CBC",
+   "BBBB",
+   "BBB",
+   "CBCCBC",
+   "B",
+   "BBB",
+   "BB",
+   "B",
+   "BB",
+   "B",
+   "B",
+   "B",
+   "B",
+   "B",
+   "B",
+   "B",
+   "B"
+  ],
+  "adaptive": [
+   "ABC",
+   "B",
+   "AB",
+   "AC",
+   "AC",
+   "B",
+   "B",
+   "B",
+   "BAB",
+   "B",
+   "ABB",
+   "AB",
+   "BB",
+   "B",
+   "C",
+   "C",
+   "AB",
+   "AB",
+   "AB",
+   "CCC",
+   "C",
+   "CCC",
+   "BB",
+   "CC",
+   "AB",
+   "B",
+   "CB",
+   "CB",
+   "CAC",
+   "B",
+   "B",
+   "BB",
+   "AB",
+   "CAC",
+   "AACC",
+   "ACC",
+   "CACCAC",
+   "B",
+   "ACC",
+   "AB",
+   "B",
+   "BB",
+   "B",
+   "B",
+   "B",
+   "B",
+   "B",
+   "B",
+   "B",
+   "B"
+  ]
+ },
+ "speed": {
+  "perK": 0.35,
+  "perTok": 0.052
+ },
+ "commentSecPerRound": {
+  "low": 2,
+  "mid": 4.8,
+  "high": 10.7
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "toldMedianSec": 34.126,
+ "byMode": {
+  "narrated": {
+   "low": 3715,
+   "mid": 3715,
+   "high": 3715,
+   "calls_imputed": 174,
+   "perFightMid": 74.3
+  },
+  "hybrid": {
+   "low": 2973,
+   "mid": 2973,
+   "high": 2973,
+   "calls_imputed": 133,
+   "perFightMid": 59.5
+  },
+  "mechanical": {
+   "low": 992,
+   "mid": 992,
+   "high": 992,
+   "calls_imputed": 28,
+   "perFightMid": 19.8
+  },
+  "commentary": {
+   "low": 1144,
+   "mid": 1367,
+   "high": 1812,
+   "calls_imputed": 106,
+   "perFightMid": 27.3
+  },
+  "adaptive": {
+   "low": 1576,
+   "mid": 1696,
+   "high": 1936,
+   "calls_imputed": 98,
+   "perFightMid": 33.9
+  }
+ }
+}

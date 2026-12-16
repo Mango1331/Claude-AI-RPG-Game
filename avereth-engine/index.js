@@ -46,7 +46,7 @@ import { statusModel } from './src/ui/model/status.js';
 const MODULE = 'avereth';
 const PROMPT_KEY = 'avereth_engine';
 const LORE_KEY = 'avereth_lore_keys';
-const DEFAULTS = { enabled: true, compactHistory: true, turnCards: true, legacyHud: false, sceneBackground: true, backgroundMap: {}, compactOutput: false, budget: 1400, contextPlan: true, contextBudget: 2400, rulesBudget: 800, catalogCaps: true, hintSlot: true, boardVariable: true, recentTurns: 4, depth: 0, showDebug: false, loreSource: 'auto', wordSwaps: 'ledger=register', hud: 'closed', historyTurns: 4, stripTrackers: true, recoverReports: true, runtime: 'v4', planner: true, combatNarration: 'hybrid', xpMultiplier: 1, settingsRev: SETTINGS_REV };
+const DEFAULTS = { enabled: true, compactHistory: true, turnCards: true, legacyHud: false, sceneBackground: true, backgroundMap: {}, compactOutput: false, budget: 1400, contextPlan: true, contextBudget: 2400, rulesBudget: 800, catalogCaps: true, hintSlot: true, boardVariable: true, recentTurns: 4, depth: 0, showDebug: false, loreSource: 'auto', wordSwaps: 'ledger=register', hud: 'closed', historyTurns: 4, stripTrackers: true, recoverReports: true, runtime: 'v4', planner: true, combatNarration: 'narrated', xpMultiplier: 1, settingsRev: SETTINGS_REV };
 const REPORT_WAIT_MS = 60000; // the next turn waits this long at most for a report still being asked for
 const LLM_TIMEOUT_MS = 120000;
 
@@ -274,7 +274,8 @@ function newXpMultiplier() {
 function engineSettings() {
     const s = settings();
     const recentTurns = s.historyTurns > 0 ? Math.min(s.recentTurns, s.historyTurns) : s.recentTurns;
-    return { ...s, recentTurns, engineLore: !loreFromWorldInfo() };
+    // Kampfregie: the hybrid modes keep a round local only where the stage shows it (combat_director.js)
+    return { ...s, recentTurns, engineLore: !loreFromWorldInfo(), combatStage: !!stage?.isActive?.() };
 }
 
 function postPanel(text, hud = null) {
@@ -885,9 +886,10 @@ function mountSettings() {
         <option value="v3">V3 (fact report in the reply)</option>
       </select></label>
       <label class="avereth-row" title="V4-C, the product path (V4 campaigns): one planner call reads every free-text message, in fights too (skill aliases, free target references, skills on things, several actions); a validator checks it and the engine resolves it. Off: the historical V4-A path (regex in fights, interpreter in the story). Applies to campaigns started from now on; a running campaign keeps its path.">Semantic planner (V4-C) for new campaigns <input type="checkbox" id="avereth_planner"></label>
-      <label class="avereth-row" title="Kampfregie (experiment): how HUD rounds of a fight are told. Erzählt: every round is narrated (N + X), as on the product path. Hybrid: a HUD round without own words is resolved by the engine and shown on the stage and as a System panel, without a model call; the opening against people who can be talked to, turning points (a foe who can be talked to wavers, an ally falls, Alaric in peril, a champion badly hurt, the last foe, someone joins or leaves), developments and the end of the fight are narrated, with the untold rounds in the narrator's context. Mechanisch: every HUD round stays local, the end too; own words (typed text, HUD + own text, Erzählen) always open the story.">Kampfregie <select id="avereth_combatnarration">
-        <option value="hybrid">Hybrid (Wendepunkte erzählt)</option>
+      <label class="avereth-row" title="Kampfregie (experiment): how HUD rounds of a fight are told. Erzählt: every round is narrated (N + X), as on the product path (the default). Hybrid: a HUD round without own words is resolved by the engine and shown on the stage and as a System panel, without a model call; the opening against people who can be talked to, turning points (a talker badly hurt or losing a comrade, an ally down or near the end, Alaric in peril, a champion badly hurt or down, the last foe, someone joins, leaves or turns) and the end of the fight are narrated, with the untold rounds in the narrator's context. Hybrid eng (N3): as Hybrid, but local only when Alaric fights alone against creatures without a mind of their own; companions, people, humanoids, flights and chases are narrated. Both hybrid modes need the stage: in the classic view every round is narrated. Mechanisch: every HUD round stays local, the end of the fight too, except Alaric's death and a development (a Skill, an offer), which are always narrated. Own words (typed text, HUD + own text, the box Runde erzählen) always open the story.">Kampfregie <select id="avereth_combatnarration">
         <option value="narrated">Erzählt (jede Runde)</option>
+        <option value="hybrid">Hybrid (Wendepunkte erzählt)</option>
+        <option value="hybrid_strict">Hybrid eng (N3: allein gegen Kreaturen)</option>
         <option value="mechanical">Mechanisch (nur Bühne)</option>
       </select></label>
       <label class="avereth-row" title=".281 F5a: the engine block packed by its source register: mandatory fields never displaced, rule texts in the rules allowance, scene and continuity in the flexible budget by the situation of the turn. Off: the old packing with the context budget below."><input type="checkbox" id="avereth_contextplan"> Context plan v2</label>

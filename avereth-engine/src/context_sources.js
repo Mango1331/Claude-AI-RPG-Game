@@ -204,7 +204,7 @@ export const SOURCES = Object.freeze([
     { id: 'envelope', klasse: 'P', perspektive: 'erzaehler', kappe: { tokens: 260 }, wachstum: 'fest', rolle: 'World Envelope' },
     { id: 'corrections', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 520, entries: 4 }, wachstum: 'Korrekturen (≤ 4)', rolle: 'CORRECTIONS' },
     { id: 'chronicle', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 160 }, wachstum: 'fest', rolle: 'combat chronicle' },
-    { id: 'combat_since', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 420 }, wachstum: 'je lokaler Runde, ältere gefaltet', rolle: 'combat rounds since the last reply (Kampfregie)' },
+    { id: 'combat_since', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 420 }, wachstum: 'je lokaler Runde, ältere gefaltet; der Block hält die Kappe selbst ein (combat_director.js SINCE_CAP)', rolle: 'combat rounds since the last reply (Kampfregie)' },
     { id: 'resolved', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 1000 }, wachstum: 'Befehle dieses Zugs', rolle: 'PLAYER ACTIONS / RESOLVED' },
     // .281 Etappe 10 (Fachplan B 2F, 2C, §2.4/§2.6; ENT-324): the optional occasion lines of the turn, right after the
     // booked PULSE fact of 'resolved' (class P there, with its cue: 2B play kind and place motif, 2E): continuity, never

@@ -325,6 +325,13 @@ export function prepareGeneration(chat, content, { type = 'normal', settings = {
     return { action: 'context', context, loreKeys: loreKeys(state, content), dirty, errors };
 }
 
+/** Kampfregie: the last reply before u that told the story, past System answers and empty replies (they told nothing). */
+export function lastToldIndex(chat, u) {
+    let q = lastReplyIndex(chat, u);
+    while (q >= 0 && (rec(chat[q])?.system_answer || rec(chat[q])?.narration?.empty)) q = lastReplyIndex(chat, q);
+    return q;
+}
+
 /** The turn end (§4.9) of the last story reply at or before reply index p, past System answers; null without one. */
 function lastStoryEnd(chat, p) {
     let q = p;
@@ -411,7 +418,8 @@ export function turnBlock(chat, u, content, settings = {}) {
     const booked = settings.contextPlan !== false && state.meta?.runtime === 'v4' ? bookedSince(chat, p, u, state) : [];
     // Kampfregie (experiment/hybrid-combat-architecture): rounds the engine resolved without a reply since the last one,
     // and why this round is told (a beat), as one registered block (combat_director.js)
-    const combatSince = state.meta?.runtime === 'v4' ? combatSinceBlock(untoldRounds(chat, p, u, rec, messageEvents), { beats: r?.combat_cue?.beats || [], skillName: (id) => skillOf(content, id, state)?.name || id }) : '';
+    // (from the last reply that told the story: a System answer or an empty reply told none of them)
+    const combatSince = state.meta?.runtime === 'v4' ? combatSinceBlock(untoldRounds(chat, lastToldIndex(chat, u), u, rec, messageEvents), { beats: r?.combat_cue?.beats || [], skillName: (id) => skillOf(content, id, state)?.name || id }) : '';
     const context = turnContext(state, content, {
         input: r?.own_phase_refused ? '' : chat[u].mes,
         hudSpeech: !!r?.action_input,

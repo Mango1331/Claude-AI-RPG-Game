@@ -423,6 +423,7 @@ export function installStage({context,composer,enabled,projection,content,record
     });
     composer.onStageUpdate(schedule);schedule();
     return {schedule,
+    isActive(){return active;},
     start(chat,index){
         if(!active || origin!==chat)return;
         stopFx();pending=null;pencil={};framing=null;

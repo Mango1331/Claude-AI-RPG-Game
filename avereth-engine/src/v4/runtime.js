@@ -1018,14 +1018,16 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
                 irRec:{v:IR_VERSION,route:m.route,reason:'hud',links:[],acts:[{...actionInput.selection,source:'hud'}]}});
             // Kampfregie (experiment/hybrid-combat-architecture): a HUD round without own words may stay local (no N, no X):
             // a System panel and the stage; its records reach the next told turn (combat_director.js combatSinceBlock)
+            // (a round of a fight only; the classic view without the stage: settings.combatStage false)
             const mode = combatNarration(settings);
-            if (mode !== 'narrated' && !r.action_error) {
+            if (mode !== 'narrated' && !r.action_error && r.events.findLast((e) => e.t === 'outcome.recorded')?.d?.outcome?.kind === 'combat') {
                 const t1 = Date.now();
                 const done = after(before, r.events);
-                const cue = combatCue({ before, after: done, record: r, input: actionInput, mode });
+                const cue = combatCue({ before, after: done, record: r, input: actionInput, mode, stage: settings.combatStage, content });
                 if (cue.local) {
+                    const seen = (cue.seen || []).filter((b) => b.weight !== 'scope');
                     r.command = { panels: [localCombatPanel(done, content, cue)], llm: null };
-                    r.combat_local = { v: DIRECTOR_VERSION, mode, reason: cue.reason, ...(cue.beats.length ? { beats: cue.beats } : {}), ms: Date.now() - t1 };
+                    r.combat_local = { v: DIRECTOR_VERSION, mode, reason: cue.reason, ...(seen.length ? { beats: seen } : {}), ms: Date.now() - t1 };
                 } else if (cue.beats.length) r.combat_cue = { v: DIRECTOR_VERSION, mode, reason: cue.reason, beats: cue.beats };
             }
         } else
@@ -1099,7 +1101,10 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
         };
     }
     if (r?.command && !r.command.llm) {
-        if (r.command.posted) return { action: 'abort', dirty };
+        // Kampfregie: ST's Regenerate deletes a local round's panel (the last non-user message) before it asks; the round
+        // stays booked, so its panel is posted again instead of a silent abort (a swipe or continue keeps the panel: abort)
+        const lostPanel = !!r.combat_local && r.command.posted && u === chat.length - 1;
+        if (r.command.posted && !lostPanel) return { action: 'abort', dirty };
         r.command.posted = true;
         setRec(msg, r);
         // .281 Etappe 7 (ENT-356): a learning goal given up by #abandon leaves the Charakter pane at once

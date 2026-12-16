@@ -2,18 +2,21 @@
 
 **Verbindlich für Folgeaufträge** · [Pre-Beta bis zur ausdrücklichen Beta-Entscheidung](01_ARBEITSWEISE_GPT_CODEX.md#spielstände-vor-der-beta--verbindlich-seit-30112026) · [Gezielte Testauswahl und Verfügbarkeit vor und nach Integration](01_ARBEITSWEISE_GPT_CODEX.md#abnahmestrategie). Die Testmodernisierung ist seit [II-A](recherche/AVERETH_TESTKONSOLIDIERUNG/10_PHASE_II_A.md) auf A0 integriert.
 
-**16.12.2026 · A0 .298** · [Questkorrekturen](recherche/AVERETH_QUESTFORSCHUNG/14_REVIEW_298.md) und [Testspieler für II-B](recherche/AVERETH_TESTKONSOLIDIERUNG/11_VORBEREITUNG_II_B.md). 4.972 bestandene Tests im vorigen Prüfstand. [Phase II-B](testrun_10b/openrouter-20261216-ui-naturtest/ABSCHLUSSBERICHT.md) mit 146 bestätigten Eingaben in drei Kampagnen. Ein Langlauf, ein Spieltod, ein technischer Abbruch. Drei neue F-Familien gespielt. Q09 für Häufigkeiten, Balance und E weiter offen. Keine neue Referenz oder Installationsfreigabe.
+**16.12.2026 · A0 .301 · [`c5ba68ec9`](recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md)** · Spielbühne, Animationen, Reise-Navi und Atlas II/III mit Technik und Questgenerierung aus .300 integriert. 173 gezielte Tests und 14 isolierte SillyTavern-Prüfungen bestanden. GPT-Gegenreview der Integration und persönliche Spielfreigabe stehen aus.
+
+**Früherer Stand · A0 .298** · [Questkorrekturen](recherche/AVERETH_QUESTFORSCHUNG/14_REVIEW_298.md) und [Testspieler für II-B](recherche/AVERETH_TESTKONSOLIDIERUNG/11_VORBEREITUNG_II_B.md). 4.972 bestandene Tests im vorigen Prüfstand. [Phase II-B](testrun_10b/openrouter-20261216-ui-naturtest/ABSCHLUSSBERICHT.md) mit 146 bestätigten Eingaben in drei Kampagnen. Ein Langlauf, ein Spieltod, ein technischer Abbruch. Drei neue F-Familien gespielt. Q09 für Häufigkeiten, Balance und E weiter offen. Keine neue Referenz oder Installationsfreigabe.
 
 ## Verifizierte Referenzen
 
 | Zweck | Stand |
 |---|---|
-| Dokumentation und Originale | `main`, vor Abschluss II-B `60b6327b`. Neuere Änderungen berücksichtigen. |
-| Reguläre Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · [`6a32b6ca`](recherche/AVERETH_TESTKONSOLIDIERUNG/11_VORBEREITUNG_II_B.md) · Produkt [`8ba56b4e`](recherche/AVERETH_QUESTFORSCHUNG/14_REVIEW_298.md) · Vorgänger [Questfamilien .297](recherche/AVERETH_QUESTFORSCHUNG/13_QUESTFAMILIEN_F_E.md) |
+| Dokumentation und Originale | `main`, vor dem Integrationsbericht `5a489b541`. Neuere Änderungen berücksichtigen. |
+| Reguläre Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · [Produkt .301 `c5ba68ec9`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/c5ba68ec943c1d3ab6557c04caab6079fcbfbe47) · [Technik und Quests .300 `0d86a074`](recherche/AVERETH_KORREKTURPATCH_300/README.md) |
+| Bühnenreferenz | `experiment/299-living-stage` · [Atlas III `5f7e30487`](recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/atlas-iii/README.md) mit allen Vorarbeiten in .301 enthalten. |
 | Handelsreferenz | `experiment/291-trade-stage` · `0c17b4f7` · [freigegebener Stand](recherche/AVERETH_HANDEL_291/PRUEFBERICHT.md). |
 | UI-Referenz | `experiment/290-ui-stage` · HEAD `52a197ec` · [Abschlusspaket IV Plus `9e570721`](recherche/AVERETH_UI_EXPERIMENT_IV/ABSCHLUSS.md). Drei spätere Commits ausschließlich Prüfwerkzeuge; Produktdateien unverändert. |
 | Architekturreferenz (inaktiv) | `experiment/287-architecture-simplification` · `d53ae656`, am 14.12. als neuer Standard auf A0 übernommen; AP0 technisch konsolidiert. |
-| Aktive Verträge | Engine `4.3.0-c.6.6.298`, Planner `plan-c1.0-atlas`, Narrator `4.3.0-c.6.6.295`, Extractor `extract-6.3-atlas`, Deltas `delta-2.3-atlas`, Brett `board-engine-1` lokal. Modellverträge unverändert. |
+| Aktive Verträge | Engine `4.3.0-c.6.6.301`, Planner `plan-c1.0-atlas`, Narrator `4.3.0-c.6.6.295`, Extractor `extract-6.3-atlas`, Deltas `delta-2.3-atlas`, Brett `board-engine-1` lokal. Vertragsrevisionen gegenüber .300 unverändert. |
 | Replay | [II-A](recherche/AVERETH_TESTKONSOLIDIERUNG/10_PHASE_II_A.md) trennt drei offene historische Sollvergleiche vom aktuellen Profil. [Die 15 Fehler und Korpusbefunde aus .296](recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md) beziehen sich auf den Vorgänger. Kein neuer Batch- oder Modern-Vollvergleich. Keine neue Referenz. Goldreferenz `2d6d393d` (2.235 Batch und 298 Modern). [Handelsfolgen einzeln geprüft](recherche/AVERETH_WERKSTATT_CHARAKTER/REPLAY_293.md). [Kontextänderungen .295](recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md). Die beiden bekannten vale-Fehler und die Hinweise auf unvollständige Archivpfade bleiben bestehen. |
 
 Gleiche Versionsnummer bedeutet nicht gleicher Commit. Lokaler Installations-SHA, ungepushte Arbeit und laufende lokale Prozesse unbekannt.
@@ -51,6 +54,8 @@ Gleiche Versionsnummer bedeutet nicht gleicher Commit. Lokaler Installations-SHA
 [User33](testrun_10b/user-20261215-024428-290/REVIEW.md) · Bühne II .290, Paketreferenz `4b246b8f`, M0–82, Ashbridge/Mage, L10/F, 212 Gold, 41 Eingaben, 654 übereinstimmende Events. Gilde, Jagd, Gruppen, Dungeonboss, Handel. [Originalmanifest](testrun_10b/user-20261215-024428-290/MANIFEST.md) · [Codex-Gegenreview](testrun_10b/user-20261215-024428-290/CODEX_GEGENREVIEW.md). Feedback größtenteils in III/IV bearbeitet. Kein Installations-SHA. User32/31 und frühere Runs nur bei Bedarf nachlesen.
 
 ## Nächste Schritte
+
+[Integration .301](recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md) durch GPT gegenprüfen. Die Experimente zur Handelsarchitektur sowie zur Kontext- und Modellarchitektur bleiben separat. Die persönliche Installation und Spielprobe benötigen eine eigene Freigabe.
 
 [II-B](testrun_10b/openrouter-20261216-ui-naturtest/README.md) abgeschlossen. Gemessener Verbrauch 0,1583425 USD einschließlich Pilot. Beschaffung und Warenidentität, Verkaufsfolgen, NPC-Kontinuität sowie Zeitabhängigkeit der Gruppen-Replays priorisieren. Persönliche Entwicklungsprobe fachlich sinnvoll, keine Installationsfreigabe. [Abdeckung](testrun_10b/openrouter-20261216-ui-naturtest/TESTABDECKUNG.md) vor einer Ablösung prüfen. Zuerst Pilot und Mara einzeln bewerten. Ivo vollständig in der Engine und bis Schritt 292 im frischen Browser wiedergegeben. Linn nur als Präfix. Drei historische Einzelvergleiche bleiben offen. Keine automatische Ablösung bestehender Referenzen.
 

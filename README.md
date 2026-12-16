@@ -2,7 +2,9 @@
 
 **Aktueller Einstieg:** [Projektstand und nächste Entscheidung](03_AKTUELLER_PROJEKTSTAND.md). Die [Startnachricht für einen neuen GPT-Chat](#einstieg-eines-neuen-gpt-chats) steht unten zum Kopieren bereit. Den tatsächlichen Arbeitsstand immer anhand der Remote-HEADs bestätigen. Für den Einstieg nur 03 und den GPT-Kurzeinstieg in 01 lesen; die übrigen Links sind Nachschlagewerke.
 
-**A0 .298 · `6a32b6ca`** · [Questkorrekturen Q07/Q08](recherche/AVERETH_QUESTFORSCHUNG/14_REVIEW_298.md) · [Vorbereitung II-B](recherche/AVERETH_TESTKONSOLIDIERUNG/11_VORBEREITUNG_II_B.md) · [Pilotvorschlag](recherche/AVERETH_TESTKONSOLIDIERUNG/12_PILOTPLAN_II_B.md). Keine Kosten-, Spieltest- oder Installationsfreigabe.
+**16.12.2026 · A0 .301 · [`c5ba68ec9`](recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md)** · Spielbühne, Animationen, Reise-Navi und Atlas II/III mit Technik und Questgenerierung aus .300 integriert. 173 gezielte Tests und 14 isolierte SillyTavern-Prüfungen bestanden. GPT-Gegenreview der Integration und persönliche Spielfreigabe stehen aus.
+
+**Vorgeschichte · A0 .298 · `6a32b6ca`** · [Questkorrekturen Q07/Q08](recherche/AVERETH_QUESTFORSCHUNG/14_REVIEW_298.md) · [Vorbereitung II-B](recherche/AVERETH_TESTKONSOLIDIERUNG/11_VORBEREITUNG_II_B.md) · [Pilotvorschlag](recherche/AVERETH_TESTKONSOLIDIERUNG/12_PILOTPLAN_II_B.md). Keine Kosten-, Spieltest- oder Installationsfreigabe.
 
 **Bisheriges Paket · Lebendige Welt .295 mit Feinschliff I** · [Übernahme und Prüfungen](recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Update bestehender Chats](recherche/AVERETH_LEBENDIGE_WELT/INSTALLATION.md) · [SillyTavern-Paket `c7958ede`](recherche/AVERETH_LEBENDIGE_WELT/Avereth-295-ST.zip)
 

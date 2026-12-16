@@ -104,21 +104,22 @@ const REQUIRE = /\b(?:must|required?|requires|need(?:s|ed)?|before|until|unless|
 // windows, amounts) are fixed by the engine at publication. A clause of a note that binds its work or its settlement to
 // a condition, a place or a time of the story's (a requirement or deadline about delivering, supplying, handing over,
 // turning in, completing or being paid, about the contract or what it asks for) is no part of it.
-const TERM_BIND = /\b(?:must|requires?|required|need(?:s|ed)? to|has to|have to|only (?:if|when|once|after)|unless|before|once|no later than|deadline|due|closes?|within (?:\d+|an?|one|two|three|four|five|six|seven) (?:hours?|days?)|by (?:dusk|dawn|noon|nightfall|midnight|sunset|sunrise|morning|evening|tomorrow|tonight|the (?:next|end)|(?:mon|tues|wednes|thurs|fri|satur|sun)day))\b/i;
+const TERM_BIND = /\b(?:must|requires?|required|need(?:s|ed)? to|has to|have to|only(?: \w+){0,3} (?:if|when|once|after)|unless|before|once|no later than|deadline|due|closes?|within (?:\d+|an?|one|two|three|four|five|six|seven) (?:hours?|days?)|by (?:dusk|dawn|noon|nightfall|midnight|sunset|sunrise|morning|evening|tomorrow|tonight|the (?:next|end)|(?:mon|tues|wednes|thurs|fri|satur|sun)day))\b/i;
 const TERM_WORK = /\b(?:contracts?|turn(?:s|ed|ing)?[- ]in|deliver\w*|suppl(?:y|ies|ied|ying)|hand(?:s|ed|ing)? (?:over|in)|handover|bring\w*|brought|settle\w*|complet\w*|fulfil\w*|pay(?:s|ment|out)?|paid|reward\w*|gold|coins?|accept\w*)\b/i;
 // (I215: "Temple wardens shut the lower galleries from dawn …; the window is this evening and tomorrow before first light")
 const TERM_WINDOW = /\b(?:window|shut|closed?|closes|closing)\b[^;.]*\b(?:dawn|dusk|first light|nightfall|tonight|tomorrow|evening|morning|noon|midnight|sunrise|sunset|\d+ (?:hours?|days?))\b|\b(?:dawn|dusk|first light|nightfall|tonight|tomorrow|evening|morning|noon|midnight)\b[^;.]*\b(?:window|shut|closed?|closes|closing)\b/i;
-// Review of .300 (GPT): a Guild delivery of the older objective form (DELIVER/GIVE) is judged by its work words and windows
-// only (goods false): its cargo is named in plain story details too ("the wagon must be back by noon with an empty crate
-// beside the driver", F60-2), while a contract v2's short goods word ("rations") in a binding clause is one of its terms
-export function termClause(q, clause, { goods = true } = {}) {
+// Review of .300 (GPT): one rule for a contract v2 and a Guild delivery of the older form (DELIVER/GIVE). What the contract
+// asks for is named by its word ("rations", "crates") or, after it, by "they"/"them" ("drop them at the north gate before
+// dusk"); an empty container is none of its goods ("the wagon must be back by noon with an empty crate beside the driver",
+// F60-2: a story detail, kept). "Only … if" binds with words between ("will only accept them if the seals are unbroken")
+export function termClause(q, clause) {
     if (TERM_WINDOW.test(clause)) return true;
     if (!TERM_BIND.test(clause)) return false;
     if (TERM_WORK.test(clause)) return true;
-    if (!goods) return false;
+    const text = normText(clause);
+    if (/\b(?:they|them)\b/.test(text)) return true;
     const asks = (q.objectives || []).map((o) => normText(o.what || '').split(' ').filter((w) => w.length > 3).at(-1)).filter(Boolean);
-    const words = ` ${normText(clause)} `;
-    return asks.some((w) => words.includes(` ${w} `) || words.includes(` ${w.replace(/s$/, '')} `));
+    return asks.some((w) => [w, w.replace(/s$/, '')].some((x) => new RegExp(`(?<!\\bempty )\\b${x.replace(/[^\w]/g, '')}\\b`).test(text)));
 }
 
 /** The firewall's view of the state after the player's turn (src/v4/firewall.js FirewallContext). */
@@ -2959,10 +2960,10 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                 let note = deaths.text;
                 const delivery = cPath && q.kind === 'guild_contract' && rulesetOf(s) >= 2 && deliveryObjectives(q).length > 0;
                 // review of .300 (GPT): a Guild delivery's goods, destination and settlement are fixed at its publication as
-                // a contract v2's terms are: the story adds no deadline, place or condition to either (termClause); a story
-                // detail that is no term of the contract ("the wagon must be back by noon") stays a note
+                // a contract v2's terms are: the story adds no deadline, place or condition to either, by the same rule
+                // (termClause); a story detail that is no term of the contract ("the wagon must be back by noon") stays a note
                 const terms = cPath && q.kind === 'guild_contract' && (isV2(q) || delivery);
-                const isTerm = (clause) => termClause(q, clause, { goods: isV2(q) });
+                const isTerm = (clause) => termClause(q, clause);
                 if (q.kind === 'guild_contract') {
                     // the one free-text rule of the Decision Ownership (src/v4/ownership.js), with the hunt's sign-off
                     const hunt = isHunt(q, content);

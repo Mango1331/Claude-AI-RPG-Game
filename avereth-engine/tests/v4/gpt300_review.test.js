@@ -193,6 +193,32 @@ test('GPT-300 Guild delivery: a deadline, another drop-off or a condition of the
     assert.ok(!r.corrections.some((c) => /No additional return duty was booked/.test(c)), 'no return duty was cut, so none is claimed');
 });
 
+test('GPT-300 Guild delivery: without a work word, a deadline, drop-off or condition about its goods (their word, "they"/"them") is cut as well; hints and the wagon stay', () => {
+    for (const told of ['The crates must reach the depot by tomorrow.', 'Drop them at the north gate before dusk.', 'The crates must go to the north gate, not the depot.',
+        'The quartermaster must sign for them first.', 'Brenna will only accept them if the seals are unbroken.', 'They need to be there before nightfall.']) {
+        const r = detail(delivery(), `Brenna works in the Receiving Shed. ${told}`);
+        assert.equal(r.state.quests.q.details.at(-1)?.note, 'Brenna works in the Receiving Shed.', told);
+        assert.ok(r.corrections.some((c) => /"Tonic delivery": its terms are the engine's and unchanged/.test(c)), told);
+    }
+    for (const hint of ['Ask for Brenna at the side door.', 'Brenna is usually at the shed until dusk.', 'The wagon must be back by noon.']) {
+        const r = detail(delivery(), hint);
+        assert.equal(r.state.quests.q.details.at(-1)?.note, hint);
+        assert.deepEqual(r.corrections.filter((c) => /Tonic delivery/.test(c)), [], hint);
+    }
+});
+
+test('GPT-300 terms: a contract v2 is judged by the same rule ("them" after its goods; an empty sack is none of them)', async () => {
+    const { g } = await supplyCampaign([]);
+    const s = structuredClone(g.state());
+    s.last = { ...s.last, rejected: [], outcome: { c: true, auth: { c: true } } };
+    const note = (text) => applyWorld(s, content, { expected: {}, deltas: [{ seq: 1, type: 'quest.detail', quest: QID, note: text, schedule: null }] }, { msg: 92, prose: text });
+    const cut = note('Maren keeps the ledger. Leave them with the cook before dusk.');
+    assert.equal(cut.state.quests[QID].details.at(-1)?.note, 'Maren keeps the ledger.');
+    assert.ok(cut.corrections.some((c) => /"Provisions for the road": its terms are the engine's and unchanged/.test(c)), JSON.stringify(cut.corrections));
+    const kept = note('The mule must be fed by noon beside an empty ration sack.');
+    assert.equal(kept.state.quests[QID].details.at(-1)?.note, 'The mule must be fed by noon beside an empty ration sack.');
+});
+
 test('GPT-300 Guild delivery: an added container return is still cut with its own correction; a story detail alone is kept whole', () => {
     const cut = detail(delivery(), 'Return the empty crate to the shop is required. The road is muddy.');
     assert.equal(cut.state.quests.q.details.at(-1)?.note, 'The road is muddy.');

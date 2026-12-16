@@ -37,6 +37,7 @@ export function tableau(host,api,m){
         .sort((a,b)=>Number(b.hostile)-Number(a.hostile));
     function standing(a){
         const f=portrait(s,api.chat,a,api.content);
+        if(a.kind==='pc' && api.gesture)f.stowed=true;
         const {html,jointed}=battleArt(f,api);
         const face=jointed && a.kind!=='pc'?' data-flip':'';
         return `<span data-continuity="${esc(a.id)}"${face}>${html}</span>`;

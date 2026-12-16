@@ -267,3 +267,14 @@
 }
 
 #avs-pools .avr-kit > button { padding: 2px; text-align:left; justify-content:flex-start; }
+
+#avs-rewards .avr-charter{width:53px;align-self:center;overflow:visible}
+@media (prefers-reduced-motion:no-preference){
+    #avs-rewards .avr-animate .avr-wax{transform-origin:46px 42px;animation:avr-stamp calc(.72 * var(--avr-step)) both}
+}
+@keyframes avr-stamp{
+    0%,35%{opacity:0;transform:translateY(-13px) scale(1.7)}
+    62%{opacity:1;transform:scale(.7)}
+    79%{transform:scale(1.1)}
+    to{transform:scale(1)}
+}

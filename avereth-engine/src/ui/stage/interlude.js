@@ -75,7 +75,7 @@ export function playCounter(el, api, scene) {
         const pose = (action, ms) => animations.push(...playRig(pc, action, ms / rate));
         pose('inspect', 1050);
         const seller=node.querySelector('.avi-vendor');
-        if(seller?.querySelector('[data-resident]')){
+        if(seller?.querySelector?.('[data-resident]')){
             animations.push(...playRig(seller,'offer',1820/rate));
             later(1820,()=>animations.push(...playRig(seller,'idle',4100)));
         }

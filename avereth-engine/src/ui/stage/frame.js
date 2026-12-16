@@ -56,6 +56,7 @@ export function installStage({context,composer,enabled,projection,content,record
     let active=false, reading=preference('reader',0,[0,1,2]), hud=preference('hud',false);
     let motion=preference('motion',matchMedia('(prefers-reduced-motion: reduce)').matches?'reduced':'full',['reduced','full','off']);
     let tracked=null,source=preference('scenery','pack',['pack','local','fit']), battle=preference('battle','actor',['actor','flash','clear']);
+    let acting=preference('acting','scene',['scene','gesture','quiet']);
     let pace=preference('pace',1,[1,2,3]), clearRewards=null;
     const copies='[class*="avereth-combat-hud"], [class*="avereth-board"], [class*="avereth-party"], [class*="avereth-skill-detail"]';
     let page=null,origin=null,rev=null,frame=0,last='',returnTo=null,toast=0,pending=null,cleanup,clearScene,clearFx,prep=false;
@@ -115,6 +116,7 @@ export function installStage({context,composer,enabled,projection,content,record
     }
     function options(){
         book.innerHTML=`<div class="avs-settings"><h2>Darstellung</h2>
+          <label>Alltag <select id="avs-acting"><option value="scene">Gesten und Licht</option><option value="gesture">Nur Gesten</option><option value="quiet">Ruhepose</option></select></label>
           <label>Kampfregie <select id="avs-battle"><option value="actor">Figuren · Choreografie</option><option value="flash">Spektakel · Licht und Bewegung</option><option value="clear">Klar · Ruhige Abfolge</option></select></label>
           <label>Tempo <select id="avs-pace"><option value="1">1 ×</option><option value="2">2 ×</option><option value="3">3 ×</option></select></label>
           <label>Bewegung <select id="avs-tempo"><option value="full">Animiert</option><option value="reduced">Reduziert</option><option value="off">Ohne Bewegung</option></select></label>
@@ -130,6 +132,7 @@ export function installStage({context,composer,enabled,projection,content,record
                 set(value);remember(key,value);stopFx();schedule();
             };
         };
+        bind('acting','acting',acting,v=>acting=v);
         bind('battle','battle',battle,v=>battle=v);
         bind('pace','pace',pace,v=>pace=v);
         bind('tempo','motion',motion,v=>motion=v);
@@ -224,6 +227,11 @@ export function installStage({context,composer,enabled,projection,content,record
         }
         const m=statusModel(state,content()),api=apiFor(state,m);
         root.dataset.motion=motion;
+        const progress=phase(d.generating);
+        api.scene=scene;
+        api.gesture=motion==='full' && progress && acting!=='quiet' && !state.encounter &&
+            !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? waits.gesture(chat) : '';
+        root.dataset.acting=acting;
         by('avs-again').disabled=d.busy || !!d.draft;
         // Keep Neu at the right edge. Stopp appears beside it so a fast, deliberate
         // stop is never a different control under the previous click (guardArea).
@@ -235,7 +243,7 @@ export function installStage({context,composer,enabled,projection,content,record
         }
         body.classList.toggle('avs-selection',!!modules.combat);
         const fight=!m?.dead && (!!state.encounter || prep);
-        const signature=JSON.stringify([d.choice,d.minor,d.direction,d.draft?.selection,d.busy,prep,motion,source,battle,pace,Object.keys(modules)]);
+        const signature=JSON.stringify([d.choice,d.minor,d.direction,d.draft?.selection,d.busy,api.gesture,prep,motion,source,battle,pace,Object.keys(modules)]);
         const hold=d.busy && !pending && !fxMessage && scene.querySelector('.avs-combat') && fight;
         scene.inert=!!hold;
         if(!hold && signature!==last){
@@ -289,7 +297,6 @@ export function installStage({context,composer,enabled,projection,content,record
         }
         const transition=by('avs-transit');
         transition.style.top=by('avs-body').offsetTop+'px';
-        const progress=phase(d.generating);
         waits.update(api,progress);
         const running=by('avs-motion').querySelector('.ac-working');
         if(running && running.textContent!==(progress || ''))running.textContent=progress || '';

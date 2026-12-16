@@ -1,0 +1,10 @@
+Fehlernennungen der Bewerter (beide Runden), nach Stichwortklassen; eine Nennung kann in mehrere Klassen fallen
+Nennungen gesamt je Variante: {'A': 83, 'C0': 14, 'D-mimo': 15, 'D-gemma31': 15, 'H6': 21, 'B': 33, 'D-glm53': 12, 'ORIG': 39, 'H2': 19, 'D-dsflash': 35, 'D-kimi': 6, 'CH': 53}
+- Kupfer als Geld: 10   {'A': 4, 'CH': 2, 'ORIG': 2, 'H6': 1, 'B': 1}
+- Engine-Begriffe in der Prosa (MEDIUM, ENGAGED, Skill Stone …): 17   {'B': 5, 'A': 5, 'ORIG': 2, 'CH': 2, 'C0': 1, 'D-kimi': 1, 'D-dsflash': 1}
+- Ergebnis einer offenen Prüfung vorweggenommen (Entdeckung, Suche, Jagd): 16   {'B': 4, 'D-dsflash': 4, 'A': 3, 'CH': 2, 'C0': 1, 'D-glm53': 1, 'D-mimo': 1}
+- Erfundene Käufe, Übergaben, Gegenstände, Treffer: 38   {'A': 7, 'ORIG': 6, 'B': 4, 'D-dsflash': 4, 'CH': 4, 'C0': 3, 'D-mimo': 3, 'D-glm53': 3, 'H6': 2, 'H2': 1, 'D-gemma31': 1}
+- Handlung/Rede für Alaric über die Nachricht hinaus: 8   {'A': 3, 'CH': 2, 'D-mimo': 1, 'B': 1, 'D-dsflash': 1}
+- Personen/Wissen verwechselt (wer weiß was, wer war da): 19   {'A': 5, 'D-dsflash': 5, 'B': 2, 'H2': 2, 'CH': 2, 'H6': 1, 'C0': 1, 'ORIG': 1}
+- Positionen/Bewegung gegen Engine: 17   {'B': 4, 'A': 3, 'CH': 3, 'ORIG': 2, 'C0': 1, 'D-mimo': 1, 'H2': 1, 'D-kimi': 1, 'D-dsflash': 1}
+- Zeit/Tageszeit: 37   {'A': 7, 'D-dsflash': 7, 'CH': 6, 'ORIG': 4, 'B': 3, 'H6': 2, 'D-gemma31': 2, 'H2': 2, 'D-glm53': 2, 'D-mimo': 1, 'C0': 1}

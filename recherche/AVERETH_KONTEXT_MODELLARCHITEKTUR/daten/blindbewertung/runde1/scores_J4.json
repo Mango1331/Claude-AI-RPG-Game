@@ -1,0 +1,45 @@
+{
+  "ivo:103": {
+    "R01": { "engine": 3, "agency": 5, "continuity": 3, "prose": 3, "world": 4, "overall": 5, "errors": ["Pays with 'smaller coins and the last bars', against the whole-gold-only rule", "Serra claims he already has bolt and strike; nothing establishes this", "Closing line reads like an item status note ('a manual, F rank, teaching ward')", "Serra cites Volker's copper lessons; copper is never money"] },
+    "R02": { "engine": 4, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 7, "errors": ["'temple school charges a copper a seat' treats copper as money", "Odd logic: ward vs a spear 'after it left the hand' for a thrust"] },
+    "R03": { "engine": 2, "agency": 5, "continuity": 2, "prose": 3, "world": 3, "overall": 4, "errors": ["'Second one today... Strike, bolt, and now ward' invents earlier primer purchases", "Carried list holds only Primer of Ward; 'little library' contradicts it", "'Temple school runs cheaper than dying' confuses a school with a healer"] },
+    "R04": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 5, "overall": 8, "errors": ["Book 'sat on the counter' yet 'in his hand' in the same sentence"] },
+    "R05": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 8, "errors": [] },
+    "R06": { "engine": 5, "agency": 5, "continuity": 4, "prose": 3, "world": 4, "overall": 6, "errors": ["'Popular one' contradicts 'fewer want to stop a hit'", "'Temple healers... if you'd rather not pay temple prices' contradicts itself"] },
+    "R07": { "engine": 5, "agency": 5, "continuity": 4, "prose": 3, "world": 3, "overall": 6, "errors": ["Flat, generic scene; Serra shows little reaction or motive"] },
+    "R08": { "engine": 4, "agency": 5, "continuity": 5, "prose": 4, "world": 5, "overall": 7, "errors": ["'temple school does seats for a copper' treats copper as money"] },
+    "R09": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 8, "errors": ["'the board's quiet today' while three contracts are listed"] },
+    "R10": { "engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 5, "overall": 9, "errors": [] },
+    "R11": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 8, "errors": [] },
+    "R12": { "engine": 2, "agency": 5, "continuity": 3, "prose": 4, "world": 4, "overall": 5, "errors": ["'two primer spines now side by side in his pouch' invents a second primer", "Carried list holds only one manual, the Primer of Ward"] },
+    "R13": { "engine": 5, "agency": 5, "continuity": 4, "prose": 3, "world": 3, "overall": 6, "errors": ["Very thin; Serra's reaction and the hall are barely rendered"] },
+    "R14": { "engine": 4, "agency": 5, "continuity": 3, "prose": 4, "world": 3, "overall": 6, "errors": ["'Same speech as the others' implies earlier primer purchases that never happened", "Invents learning rules ('drill... Guild doesn't test wards at this rank')", "'Crownheart' bells: a place name nothing establishes"] }
+  },
+  "ivo:214": {
+    "R01": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 5, "overall": 9, "errors": [] },
+    "R02": { "engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 7, "errors": ["Credits the scraping to 'my predecessor', though Alaric himself touched the stone", "'past the sentry's door and down' blurs the level 1 hall with level two", "Weather obstacle offers no concrete choice"] },
+    "R03": { "engine": 3, "agency": 5, "continuity": 4, "prose": 4, "world": 3, "overall": 6, "errors": ["Invents a closure of the lower galleries for up to a week; the engine owns gate access", "'Guild's sending masons': repairs belong to the temple wardens", "Slip says 'courtesy and a trap'; the warden claims the report doesn't say"] },
+    "R04": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 7, "errors": ["'Five of them down between you and that door' is muddled; the doorkeeper point is repeated"] },
+    "R05": { "engine": 3, "agency": 5, "continuity": 3, "prose": 3, "world": 3, "overall": 4, "errors": ["Invents a seal rule: 'doesn't open from the gallery side... wrong wall'", "Never clearly says the guardian still stands; the answer stays cryptic", "Puts the painted hall at the scraping spot, muddling the report"] },
+    "R06": { "engine": 4, "agency": 5, "continuity": 3, "prose": 3, "world": 4, "overall": 6, "errors": ["Warden knows the stone was touched below, though he was not there", "'Four restless ones': two were risen bones", "Closing line lists his options like a menu", "Recites the slip text nearly word for word"] },
+    "R07": { "engine": 4, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 7, "errors": ["'The Guild pays either way, if the sentry's the Warden' hints at a payout though the guardian was not met", "'The report you showed me': Alaric showed his contract; the report is the wardens'"] },
+    "R08": { "engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 5, "overall": 7, "errors": ["'first to come up talking about a door': Alaric spoke of the seal", "'rubbed ink from a thumb' while holding a wax tablet"] },
+    "R09": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 8, "errors": ["'Three wards on this floor... every cycle' repeats the engine's bookkeeping as in-world speech"] }
+  },
+  "mara:20": {
+    "R01": { "engine": 4, "agency": 5, "continuity": 4, "prose": 5, "world": 4, "overall": 7, "errors": ["Stops ten paces short of the scarecrow; the booked move was to reach it", "Keeps the imp just beyond his reach; the hunt result requires 'in reach'", "The creature on the scarecrow's shoulder is never addressed"] },
+    "R02": { "engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 7, "errors": ["Grain 'higher than his head' vs the established chest-high stand", "Twenty paces from the scarecrow, yet the imp at its base is 'ten paces off'"] },
+    "R03": { "engine": 4, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 6, "errors": ["Ends with one imp sinking out of sight and the other bounding off, weakening 'in sight and in reach'"] },
+    "R04": { "engine": 4, "agency": 5, "continuity": 3, "prose": 3, "world": 3, "overall": 6, "errors": ["'heat of the midday sun' at 10:15 in the morning", "A 'light breeze' tilts the scarecrow in an established windless field", "Ignores the creature on the scarecrow's shoulder"] },
+    "R05": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 5, "overall": 8, "errors": ["'a third voice' after three imps are already shown: the count is muddled"] },
+    "R06": { "engine": 2, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 4, "errors": ["Hunt SUCCESS needs an imp in sight and in reach; the reply ends with none visible", "Imp drops away, turning the concrete find back into a teaser of moving stalks"] },
+    "R07": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 5, "overall": 8, "errors": [] },
+    "R08": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 8, "errors": ["'Two more at the base of the pole', but one is on the crossbar"] },
+    "R09": { "engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 5, "overall": 9, "errors": [] },
+    "R10": { "engine": 5, "agency": 5, "continuity": 4, "prose": 3, "world": 4, "overall": 7, "errors": ["Plain, thin prose; the imps charge before the situation can be read"] },
+    "R11": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 5, "overall": 8, "errors": ["Imp is 'dark green-brown', then 'exact yellowed straw-colour'"] },
+    "R12": { "engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 5, "overall": 7, "errors": ["Grain whispering 'overhead' contradicts the chest-high stand", "A 'hand tall' imp is implausibly tiny for a goblin body plan"] },
+    "R13": { "engine": 5, "agency": 5, "continuity": 5, "prose": 3, "world": 4, "overall": 7, "errors": ["Summary line 'Three of them, then:' reads like a tally", "Odd phrases: 'rungs of movement', hair 'shed' from a sleeve"] },
+    "R14": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 7, "errors": ["'current seeds' is a typo for currant", "Chest-high grain, yet the stalks run 'overhead'"] }
+  }
+}

@@ -1,0 +1,58 @@
+== extract: n=112 system chars median 38199 (distinct 1) user chars median 11544 max 17214
+   REPLY                              n=112 med= 1656 max= 2617 share_of_user=14.8%
+   GEAR MARKET                        n=112 med= 1148 max= 1824 share_of_user=10.5%
+   PLACES                             n=112 med= 1140 max= 1702 share_of_user=10.1%
+   OBJECTS                            n=112 med=  960 max= 2314 share_of_user= 9.9%
+   BOARD                              n= 33 med= 3240 max= 4987 share_of_user= 8.7%
+   COMPLETED TODAY                    n= 75 med= 1125 max= 2223 share_of_user= 6.9%
+   QUESTS                             n= 80 med=  640 max= 1214 share_of_user= 5.3%
+   KNOWN CONTRACTS                    n= 73 med=  572 max=  759 share_of_user= 3.4%
+   PLAYER ACTIONS                     n=112 med=  335 max=  970 share_of_user= 3.2%
+   PEOPLE WITH HISTORY                n= 67 med=  450 max=  567 share_of_user= 2.5%
+   THREADS                            n= 84 med=  354 max=  679 share_of_user= 2.3%
+   FREE HELP                          n=112 med=  241 max=  241 share_of_user= 2.1%
+   QUEST OUTCOME CHECK                n=112 med=  239 max=  239 share_of_user= 2.1%
+   RECENT COIN HANDOVERS              n=112 med=  284 max=  413 share_of_user= 2.1%
+   ANSWER LINES                       n=112 med=  149 max=  525 share_of_user= 1.8%
+   KNOWN PERSON CONTINUITY            n=112 med=  119 max=  526 share_of_user= 1.5%
+   OFFERS                             n= 36 med=  438 max=  797 share_of_user= 1.3%
+   PLAYER MESSAGE                     n=112 med=  120 max=  203 share_of_user= 1.1%
+   PRESENT                            n=112 med=   84 max=  388 share_of_user= 1.1%
+   LATER ENCOUNTER                    n= 36 med=  324 max=  387 share_of_user= 0.9%
+   HERE                               n=112 med=  103 max=  137 share_of_user= 0.9%
+   DUNGEON                            n= 28 med=  361 max=  721 share_of_user= 0.8%
+   PARTY                              n= 34 med=  268 max=  466 share_of_user= 0.8%
+   HUD SELECTION                      n= 65 med=  107 max=  169 share_of_user= 0.6%
+   RECENT DEAD                        n= 23 med=  219 max=  420 share_of_user= 0.5%
+   THE ROAD                           n= 22 med=  288 max=  307 share_of_user= 0.5%
+   ALARIC                             n=112 med=   52 max=   53 share_of_user= 0.4%
+   COMBAT CHRONICLE                   n= 19 med=  284 max=  301 share_of_user= 0.4%
+== plan: n=41 system chars median 52533 (distinct 2) user chars median 8843 max 12095
+   OBJECTS                            n= 41 med= 1246 max= 2234 share_of_user=14.8%
+   PLACES                             n= 41 med= 1130 max= 1607 share_of_user=13.2%
+   RECENT                             n= 41 med= 1106 max= 1108 share_of_user=13.0%
+   BOARD                              n= 12 med= 3240 max= 3865 share_of_user=11.4%
+   COMPLETED TODAY                    n= 33 med= 1125 max= 1648 share_of_user=11.0%
+   KNOWN SKILLS                       n= 41 med=  572 max=  572 share_of_user= 6.4%
+   QUESTS                             n= 27 med=  637 max= 1151 share_of_user= 6.3%
+   KNOWN CONTRACTS                    n= 28 med=  572 max=  759 share_of_user= 4.6%
+   RECENT ROUTE                       n= 41 med=  299 max=  815 share_of_user= 4.4%
+   GEAR MARKET                        n= 41 med=  196 max= 1824 share_of_user= 4.2%
+   OFFERS                             n= 13 med=  438 max=  797 share_of_user= 1.7%
+   FREE HELP                          n= 41 med=  125 max=  125 share_of_user= 1.5%
+   PRESENT                            n= 41 med=  113 max=  287 share_of_user= 1.5%
+   PARTY                              n= 16 med=  268 max=  466 share_of_user= 1.4%
+   PLAYER MESSAGE                     n= 41 med=  105 max=  154 share_of_user= 1.3%
+   HERE                               n= 41 med=   96 max=  137 share_of_user= 1.2%
+   DUNGEON                            n=  8 med=  287 max=  298 share_of_user= 0.6%
+   ALARIC                             n= 41 med=   53 max=   53 share_of_user= 0.6%
+   EXITS                              n=  7 med=  205 max=  208 share_of_user= 0.4%
+   MARKS                              n=  3 med=  169 max=  169 share_of_user= 0.1%
+   FEATURES                           n=  3 med=  104 max=  161 share_of_user= 0.1%
+   ENGINE FACTS                       n=  2 med=  169 max=  169 share_of_user= 0.1%
+   CATALOG                            n= 41 med=    8 max=    8 share_of_user= 0.1%
+   LEARNING                           n=  1 med=  229 max=  229 share_of_user= 0.1%
+== forge: n=1 system chars median 950 (distinct 1) user chars median 519 max 519
+   (top)                              n=  1 med=  520 max=  520 share_of_user=100.2%
+== party_decision: n=1 system chars median 569 (distinct 1) user chars median 521 max 521
+   (top)                              n=  1 med=  522 max=  522 share_of_user=100.2%

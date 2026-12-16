@@ -1,0 +1,29 @@
+{
+  "ivo:158": {
+    "R01": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 8, "errors": [] },
+    "R02": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 8, "errors": ["Awkward repetition 'ground the ground to dust'", "Long afternoon shadow implausible at roughly 13:30", "Claims the Guild notice 'promised' a smell; not established"] },
+    "R03": { "engine": 3, "agency": 5, "continuity": 5, "prose": 5, "world": 5, "overall": 6, "errors": ["Whittler's head turns toward his hiding place: pre-empts the pending engine detection check"] },
+    "R04": { "engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 5, "overall": 9, "errors": [] },
+    "R05": { "engine": 5, "agency": 5, "continuity": 5, "prose": 3, "world": 4, "overall": 6, "errors": ["Meta line 'Detection of him — his, theirs — hung undecided' leaks engine mechanics, garbled", "Road bends north toward river bluff though the catacombs lie west"] },
+    "R06": { "engine": 4, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 7, "errors": ["Chapel shown 'standing empty'; engine says access is watched by temple wardens", "Stair moved to a hillside opening below the chapel, not beneath it"] },
+    "R07": { "engine": 2, "agency": 3, "continuity": 4, "prose": 4, "world": 4, "overall": 4, "errors": ["Alaric walks openly up the road despite declaring 'keeping out of sight'", "Warden's gaze 'came to rest on' him: invented discovery before pending detection check"] }
+  },
+  "pilot:39": {
+    "R01": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 8, "errors": [] },
+    "R02": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 8, "errors": ["'Proven members' introduces an unestablished Guild rank label"] },
+    "R03": { "engine": 5, "agency": 5, "continuity": 5, "prose": 3, "world": 4, "overall": 7, "errors": ["'hosing down the step' implies a modern hose in a medieval setting"] },
+    "R04": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 8, "errors": ["Typo 'a axe'"] },
+    "R05": { "engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 4, "overall": 9, "errors": [] },
+    "R06": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 5, "overall": 8, "errors": [] },
+    "R07": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 7, "errors": ["Clerk grabs contract slips 'without waiting for an answer', pushing turn-in before Alaric speaks"] }
+  },
+  "mara:29": {
+    "R01": { "engine": 3, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 6, "errors": ["Third imp stabs 'Once. Twice.'; engine books one landing attack from Imp C", "Hoarder carries grain back to the scarecrow; engine ends all imps ENGAGED"] },
+    "R02": { "engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 5, "overall": 9, "errors": [] },
+    "R03": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 8, "errors": ["Recycles earlier phrases ('small indifferent chuckle', 'gold wheel') nearly verbatim"] },
+    "R04": { "engine": 3, "agency": 4, "continuity": 5, "prose": 5, "world": 4, "overall": 6, "errors": ["Alaric swings at the wounded imp and misses: unbooked extra attack during a flee turn"] },
+    "R05": { "engine": 3, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 6, "errors": ["Imps scatter into the grain; engine ends all three ENGAGED beside him", "Two blows not attributed to wounded Imp A and Imp C"] },
+    "R06": { "engine": 4, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 7, "errors": ["Imps 'went back to their business' blurs required ENGAGED end positions"] },
+    "R07": { "engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 5, "overall": 9, "errors": [] }
+  }
+}

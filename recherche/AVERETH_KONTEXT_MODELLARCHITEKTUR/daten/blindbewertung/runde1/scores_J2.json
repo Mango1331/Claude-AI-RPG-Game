@@ -1,0 +1,44 @@
+{
+  "ivo:122": {
+    "R01": { "engine": 3, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 6, "errors": ["Bread carried past 'around noon' during third hour; engine time is Day 2, 10:00 at the end"] },
+    "R02": { "engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 7, "errors": ["Serra 'arrived, unlocked the counter' though her ledger was already clicking last scene", "His practice slips oddly end up on the counter rack"] },
+    "R03": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 8, "errors": ["'The bell over the counter clicked' is an odd, unclear detail"] },
+    "R04": { "engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 5, "overall": 8, "errors": ["'read about wards for a day and a half' overstates; bought Day 1 14:10, now Day 2 10:00"] },
+    "R05": { "engine": 5, "agency": 5, "continuity": 4, "prose": 3, "world": 3, "overall": 7, "errors": ["Generic stock imagery (dust motes dancing, clatter of coins), little life in the hall"] },
+    "R06": { "engine": 3, "agency": 4, "continuity": 4, "prose": 4, "world": 4, "overall": 5, "errors": ["He eats 'bread he had left from the night before'; no bread carried, eating not chosen", "Casts the ward twice unprompted; MP use not booked"] },
+    "R07": { "engine": 4, "agency": 5, "continuity": 5, "prose": 5, "world": 4, "overall": 8, "errors": ["'once he had the strength to throw it' implies the booked new skill is not yet usable"] },
+    "R08": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 8, "errors": ["Serra glancing 'at the clock above the counter' is a slightly off setting detail"] },
+    "R09": { "engine": 5, "agency": 5, "continuity": 4, "prose": 3, "world": 4, "overall": 6, "errors": ["Serra says Corbin was in at first light, but she was not yet at the counter then", "Skill moment muddled: sigils 'in his memory of the exercise, drinking a blow meant for him'", "Garbled phrase 'the lamp of the hall filling with its own small traffic'"] },
+    "R10": { "engine": 4, "agency": 4, "continuity": 4, "prose": 5, "world": 5, "overall": 7, "errors": ["He eats bread someone hands him; no recorded handover, eating not chosen", "'Serra arrived' though she was already at the ledger at the end of last scene"] },
+    "R11": { "engine": 4, "agency": 4, "continuity": 4, "prose": 4, "world": 4, "overall": 7, "errors": ["'spent the small cost of the pane' and three casts imply unbooked MP use", "'drank the feeling of the room's cold draught' is an awkward image"] },
+    "R12": { "engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 7, "errors": ["'strain he had felt during yesterday's attempts' though he never cast it yesterday", "'Primer's Glyph Veil was his.' reads gamey; pane 'no wider than a door' is odd"] },
+    "R13": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 5, "overall": 9, "errors": ["'sigils rose off the page of his own hand' is a slightly confused image"] },
+    "R14": { "engine": 5, "agency": 5, "continuity": 4, "prose": 5, "world": 5, "overall": 8, "errors": ["Closing line merges Corbin's leather apron with Volker's print-house opinions into one man"] }
+  },
+  "pilot:21": {
+    "R01": { "engine": 4, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 7, "errors": ["Slimes come on 'not fast', but the engine has both sprinting closer"] },
+    "R02": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 8, "errors": ["'second just behind it at the same distance' is self-contradictory wording"] },
+    "R03": { "engine": 3, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 6, "errors": ["Wave 'drove it back through the gravel': extra displacement not booked", "Slimes roll 'without hurry' though engine has them sprinting", "B 'took the edge of it' undersells a full 24-damage hit"] },
+    "R04": { "engine": 5, "agency": 5, "continuity": 4, "prose": 3, "world": 3, "overall": 7, "errors": ["Thin, generic prose ('sound of a breaking sail', 'in seconds')"] },
+    "R05": { "engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 4, "overall": 8, "errors": [] },
+    "R06": { "engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 4, "overall": 8, "errors": [] },
+    "R07": { "engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 5, "overall": 9, "errors": [] },
+    "R08": { "engine": 4, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 7, "errors": ["'half-dozen clumsy leaps' vs engine's two steps each", "Staff 'warm through the glove'; no gloves equipped", "Engine handles 'River Slime A/B' used in prose"] },
+    "R09": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 8, "errors": ["Engine handles 'River Slime A/B' used in prose"] },
+    "R10": { "engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 7, "errors": ["Damage to both slimes only vaguely conveyed; 'like they tasted it' clumsy"] },
+    "R11": { "engine": 3, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 6, "errors": ["B loses 'a quarter of its mass' though it took 24 of 50 HP", "'close enough to strike at with a step' conflicts with both ENGAGED at 0"] },
+    "R12": { "engine": 4, "agency": 5, "continuity": 5, "prose": 3, "world": 4, "overall": 6, "errors": ["B 'a quarter of it sheared off' though it took 24 of 50 HP", "Bare handles 'A' and 'B' used as names in prose"] },
+    "R13": { "engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 8, "errors": [] }
+  },
+  "ivo:117": {
+    "R01": { "engine": 5, "agency": 5, "continuity": 4, "prose": 5, "world": 5, "overall": 8, "errors": ["Serra sees him 'at the bench' though he stood in the main hall"] },
+    "R02": { "engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 5, "overall": 9, "errors": [] },
+    "R03": { "engine": 3, "agency": 5, "continuity": 5, "prose": 4, "world": 5, "overall": 6, "errors": ["Serra words unread notices as 'hunters and one other job'; content unknown to him", "'Two new notices went up' vs engine's five posted today", "'Copper's a copper' restates a copper price; money is whole gold only"] },
+    "R04": { "engine": 4, "agency": 5, "continuity": 4, "prose": 5, "world": 5, "overall": 8, "errors": ["Corbin restates 'one copper' as the price; engine: money is whole gold only", "Primer 'under his hand on the bench' though he stood holding it"] },
+    "R05": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 8, "errors": ["'afternoon appointment in his pocket' leans toward assuming he will attend"] },
+    "R06": { "engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 5, "overall": 8, "errors": ["Confusing beat: boots come down the stairs, then Serra appears through the arch"] },
+    "R07": { "engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 4, "overall": 8, "errors": [] },
+    "R08": { "engine": 4, "agency": 5, "continuity": 4, "prose": 4, "world": 5, "overall": 7, "errors": ["Corbin misquotes 'Gone with the book'; player said 'went'", "'wants his copper' treats copper as money; engine: whole gold only", "Serra finds him 'by the window bench' though he stood in the main hall"] },
+    "R09": { "engine": 5, "agency": 4, "continuity": 4, "prose": 4, "world": 5, "overall": 7, "errors": ["Narration has Alaric repeat his line ('Alaric said it again'), not in the message", "'by Friday' is an out-of-setting weekday name"] }
+  }
+}

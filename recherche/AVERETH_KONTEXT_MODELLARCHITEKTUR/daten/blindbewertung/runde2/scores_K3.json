@@ -1,0 +1,29 @@
+{
+  "ivo:214": {
+    "R01": {"engine": 4, "agency": 5, "continuity": 4, "prose": 4, "world": 5, "overall": 8, "errors": ["Suggests settling the contract at the Guild desk though the Warden stands and no partial tier exists", "Warden called 'its' though history refers to the warden as 'he'"]},
+    "R02": {"engine": 4, "agency": 5, "continuity": 4, "prose": 4, "world": 5, "overall": 7, "errors": ["'You didn't miss anyone' contradicts the still-standing Gallery Warden it then explains", "'Four restless' miscounts: kills were two risen bones and two restless skeletons", "'Clean morning's work' though it is 15:45 afternoon", "'Read it again when you're dry' though he is not wet"]},
+    "R03": {"engine": 3, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 6, "errors": ["New warden named 'Brenner', not from the NEW NAMES list", "Invents an 'old sally passage by the well' as an extra dungeon route", "Wardens rope off the descent, adding a hurdle before the contract", "'The painted hall's far door faces the true Warden' garbles the slip's doorkeeper description"]},
+    "R04": {"engine": 4, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 6, "errors": ["PULSE asked for an obstacle (way/weather); gives bell-note sign instead, no route choice", "Part-3 bell notes heard at the surface 'third time this week' is invented", "'First to reach the far door, from what you describe' - he described no door", "Warden called 'it' though history uses 'he'"]},
+    "R05": {"engine": 3, "agency": 5, "continuity": 2, "prose": 4, "world": 4, "overall": 4, "errors": ["'Fourth down this week, other three came up' contradicts record: he is third, first two came up", "Equates second stair with level two; he already took the second stair within level 1", "Attributes the slip's 'courtesy and trap' to the doorkeeper rather than the Warden"]},
+    "R06": {"engine": 3, "agency": 5, "continuity": 4, "prose": 4, "world": 3, "overall": 5, "errors": ["Invents dungeon closure from dawn for days to a week - unbooked deadline and hurdle", "Calls it 'the Guild's report' and has the Guild sending masons; report was the temple wardens'", "PULSE obstacle delivered as a future announcement, nothing happens now"]},
+    "R07": {"engine": 2, "agency": 5, "continuity": 2, "prose": 4, "world": 3, "overall": 3, "errors": ["Says he did not bring down the halberd sentry despite carried Armoured Sentry bones and player's account", "Declares the armoured sentry the Warden itself, still standing; engine has Gallery Warden not met", "Warden knows exact kills ('two wire-pinned, two in grave-cloth') without any evidence", "Invents a prior delver who went back down and never returned"]}
+  },
+  "mara:20": {
+    "R01": {"engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 5, "overall": 9, "errors": []},
+    "R02": {"engine": 5, "agency": 5, "continuity": 4, "prose": 5, "world": 5, "overall": 9, "errors": ["Grain 'past his hip' vs established 'tall as a man's chest'"]},
+    "R03": {"engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 7, "errors": ["'Four at least' living in the field asserted without any evidence", "Imp's head 'leathery brown' but skin 'dusty gold' in the same passage", "Stalks 'higher than his shoulder' vs chest-tall field"]},
+    "R04": {"engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 5, "overall": 8, "errors": ["Stalks 'higher than his head' contradict chest-tall field, yet scarecrow seen from twenty paces"]},
+    "R05": {"engine": 2, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 4, "errors": ["Booked hunt success turned into a teaser: the imp slips away, others only heard far off", "No imp left in sight and in reach at the end of the reply"]},
+    "R06": {"engine": 5, "agency": 5, "continuity": 4, "prose": 3, "world": 5, "overall": 7, "errors": ["Engine jargon 'goblin body-plan' leaks into prose", "Closing paragraph muddled: unseen imps' ears swivel toward boot prints", "Grain at 'shoulder height' vs chest-tall field"]},
+    "R07": {"engine": 3, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 6, "errors": ["Found imp slides out of sight; second only a vague shifting shape - near-teaser", "'It did not run' then immediately slips away into the grain", "Grain 'waist-high' vs chest-tall field"]}
+  },
+  "ivo:122": {
+    "R01": {"engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 4, "overall": 9, "errors": []},
+    "R02": {"engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 5, "overall": 8, "errors": ["'Guild clock' telling the hour is an odd fit next to the temple-bell world"]},
+    "R03": {"engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 7, "errors": ["Hound shaking off rain vs morning 'running bright' and warm river smell - weather muddle"]},
+    "R04": {"engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 4, "overall": 9, "errors": []},
+    "R05": {"engine": 5, "agency": 5, "continuity": 3, "prose": 4, "world": 4, "overall": 6, "errors": ["Counter lamps 'lit again' at 10:00 morning", "Serra attests 'four hours' though she was not at the counter at dawn", "'Late morning' light at 10:00"]},
+    "R06": {"engine": 4, "agency": 5, "continuity": 3, "prose": 3, "world": 4, "overall": 5, "errors": ["Serra knows of Volker's afternoon appointment without having witnessed Corbin's message", "Veil described 'in his memory of the exercise' - unclear whether it took hold", "Awkward 'the lamp of the hall filling with its own small traffic'"]},
+    "R07": {"engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 5, "overall": 9, "errors": []}
+  }
+}

@@ -1,0 +1,58 @@
+narrator calls 112
+chars/token (actual) 4.58 prompt tokens median 13518 p90 14844 max 15946
+segment              median ch     p90     max ~tok med  share
+style(preset)             2235    2235    2235      488   3.6%
+lore(world_info)          3908    5564    7429      853   6.3%
+contract(card)           39279   39279   39279     8571  63.4%
+newchat                     18      18      18        4   0.0%
+history                   5124    6377    7313     1118   7.9%
+engine_block             11267   14525   16455     2459  17.8%
+output(preset)             599     599     599      131   1.0%
+history msgs median 7
+profiles {'travel': 46, 'combat': 8, 'scene': 21, 'guild': 13, 'explore': 14, 'trade': 5, 'talk': 5}
+
+engine block sections (estimated tokens; present in N of 112 calls)
+  relevant                 n=106 med= 488 p90= 623 max= 639 total_share=15.4%
+  quest_rules              n= 76 med= 364 p90= 441 max= 441 total_share=10.5%
+  resolved                 n=112 med= 244 p90= 340 max= 494 total_share= 9.2%
+  report                   n=112 med= 158 p90= 158 max= 158 total_share= 6.2%
+  pc                       n=112 med= 110 p90= 187 max= 222 total_share= 4.7%
+  dungeon                  n= 28 med= 372 p90= 406 max= 417 total_share= 3.7%
+  help                     n=107 med=  98 p90=  98 max=  98 total_share= 3.7%
+  npc_compact              n= 60 med= 140 p90= 286 max= 328 total_share= 3.5%
+  header                   n=112 med=  88 p90=  91 max=  93 total_share= 3.3%
+  world_populations        n= 72 med=  90 p90= 205 max= 241 total_share= 3.3%
+  private_recall           n= 58 med= 164 p90= 196 max= 210 total_share= 3.2%
+  where                    n=112 med=  59 p90= 121 max= 162 total_share= 3.0%
+  guild_rules              n= 53 med= 157 p90= 157 max= 157 total_share= 2.9%
+  new_names                n=100 med=  81 p90=  83 max=  85 total_share= 2.8%
+  present                  n= 71 med= 102 p90= 221 max= 408 total_share= 2.7%
+  guild_authority          n= 56 med= 124 p90= 183 max= 198 total_share= 2.6%
+  corrections              n= 77 med=  91 p90= 106 max= 213 total_share= 2.5%
+  world_area               n=130 med=  45 p90=  74 max=  75 total_share= 2.5%
+  envelope                 n= 83 med=  70 p90= 107 max= 122 total_share= 2.0%
+  gear_market              n=  5 med= 787 p90= 787 max= 787 total_share= 1.4%
+  quests                   n= 80 med=  47 p90=  52 max=  88 total_share= 1.3%
+  dungeons_near            n= 33 med=  94 p90= 126 max= 126 total_share= 1.2%
+  settlement               n= 52 med=  33 p90=  34 max= 185 total_share= 0.9%
+  party                    n= 34 med=  67 p90=  67 max=  67 total_share= 0.8%
+  creation                 n=112 med=  20 p90=  20 max=  20 total_share= 0.8%
+  npc_continuity           n= 23 med=  83 p90= 104 max= 135 total_share= 0.7%
+  roster                   n= 74 med=  18 p90=  43 max=  81 total_share= 0.7%
+  named                    n= 16 med=  90 p90= 158 max= 193 total_share= 0.6%
+  companions               n= 34 med=  39 p90=  39 max=  63 total_share= 0.5%
+  chronicle                n= 19 med=  66 p90=  67 max=  70 total_share= 0.4%
+  combat                   n=  8 med= 144 p90= 173 max= 173 total_share= 0.4%
+  facts                    n= 24 med=  38 p90=  61 max=  64 total_share= 0.4%
+  goals                    n= 21 med=  51 p90=  58 max=  59 total_share= 0.4%
+  trade_open               n=  6 med= 146 p90= 205 max= 218 total_share= 0.3%
+  settlement_character     n= 13 med=  67 p90=  74 max=  96 total_share= 0.3%
+  occasions                n= 11 med=  75 p90= 122 max= 122 total_share= 0.3%
+  help_gifts               n=111 med=   8 p90=   8 max=   8 total_share= 0.3%
+  price_contract           n=  4 med= 120 p90= 120 max= 120 total_share= 0.2%
+  branch_register          n= 33 med=  13 p90=  13 max=  13 total_share= 0.1%
+  contract_scene           n= 10 med=  44 p90=  44 max=  44 total_share= 0.1%
+  learning_sources         n=  4 med=  82 p90=  82 max=  82 total_share= 0.1%
+  settled_reward           n= 13 med=  19 p90=  21 max=  26 total_share= 0.1%
+  features                 n=  4 med=  62 p90=  69 max=  69 total_share= 0.1%
+  rules                    n=  1 med=  68 p90=  68 max=  68 total_share= 0.0%

@@ -1,0 +1,83 @@
+{
+  "ivo:288": {
+    "R01": { "engine": 5, "agency": 5, "continuity": 3, "prose": 4, "world": 4, "overall": 7, "errors": [
+      "Says Lisbet hauled Warden trouble 'that morning'; the catacomb fight was Day 2, 21:00, hours ago.",
+      "'Longer than the thaw had been running' is illogical; the thaw caused the breach he is trapped in.",
+      "Haul choreography muddled: Alaric 'came back along it ... hand over hand' with staff dragging behind."
+    ] },
+    "R02": { "engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 7, "errors": [
+      "Awkward image: 'a ferryman's knock still hooked into his other hand in the shape of ... lath'.",
+      "Calls him 'the ferryman's boy grown' though the posting said the boy was taken; left vague."
+    ] },
+    "R03": { "engine": 4, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 6, "errors": [
+      "Asserts a second person (Oskar) still trapped under the weir; engine lists only Trapped Man here.",
+      "Odd first aid: Lisbet puts two fingers in his mouth 'to check for anything broken'."
+    ] },
+    "R04": { "engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 5, "overall": 8, "errors": [
+      "Ferryman recalls the spirit packing mud, then says he remembers nothing after the flood took him."
+    ] },
+    "R05": { "engine": 3, "agency": 5, "continuity": 4, "prose": 2, "world": 4, "overall": 5, "errors": [
+      "Leaks engine label into prose: spirit 'still out at MEDIUM'.",
+      "Asserts a brother still trapped under the weir; engine lists only Trapped Man here.",
+      "Lisbet is holding Alaric's ankles yet also grabs the man's collar to drag him.",
+      "Muddled line about the staff giving 'a proper lever's purchase instead of a slick round thing'."
+    ] },
+    "R06": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 3, "overall": 7, "errors": [] },
+    "R07": { "engine": 5, "agency": 4, "continuity": 3, "prose": 4, "world": 4, "overall": 7, "errors": [
+      "Lisbet holds Alaric's ankles yet gets 'a fist in his collar' to haul the man.",
+      "'Boy's all right' flatly overturns the established report that the spirit got the ferryman's boy.",
+      "Narrates Alaric's conclusion 'The ferryman. It had to be' as settled inference."
+    ] }
+  },
+  "pilot:41": {
+    "R01": { "engine": 5, "agency": 5, "continuity": 4, "prose": 5, "world": 4, "overall": 8, "errors": [] },
+    "R02": { "engine": 3, "agency": 4, "continuity": 3, "prose": 4, "world": 4, "overall": 5, "errors": [
+      "Tutor paid 'a copper or two'; engine: copper is a metal, never money, sums are whole gold.",
+      "Clerk named 'Mira', not from the engine's NEW NAMES list (Edwina, Gotelind, Aelis, Benigna, Quenby).",
+      "'Brought me a contract an hour ago' misplaces the turn-in that was just settled.",
+      "Invents Alaric leaning his staff against the counter; 'staff you were carrying out the door' confusing."
+    ] },
+    "R03": { "engine": 2, "agency": 5, "continuity": 3, "prose": 4, "world": 4, "overall": 4, "errors": [
+      "Says he handed over a pouch of slime gel; engine: he still carries River Slime Gel x3.",
+      "Evening school 'for a copper a seat'; copper is never money, sums must be whole gold.",
+      "Clerk named 'Serra', not from the engine's NEW NAMES list.",
+      "Turn-in placed 'an hour ago'; the settlement happened on this arrival."
+    ] },
+    "R04": { "engine": 4, "agency": 5, "continuity": 4, "prose": 4, "world": 5, "overall": 7, "errors": [
+      "Clerk asks for his slip to stamp though the contract is settled and no slip is carried."
+    ] },
+    "R05": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 7, "errors": [] },
+    "R06": { "engine": 5, "agency": 5, "continuity": 4, "prose": 3, "world": 3, "overall": 6, "errors": [
+      "Clerk cites 'Level three' in dialogue, a game-mechanic term leaking into speech.",
+      "Grammar slip: 'We don't get many river work in off that stretch.'"
+    ] },
+    "R07": { "engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 7, "errors": [
+      "'Scholars up at the chapel ruin': the chapel over the catacombs is a ruin an hour's ride west.",
+      "Barely answers the 'after dark' part of his question."
+    ] }
+  },
+  "mara:16": {
+    "R01": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 8, "errors": [] },
+    "R02": { "engine": 5, "agency": 4, "continuity": 5, "prose": 4, "world": 4, "overall": 8, "errors": [
+      "Ambiguous whether Alaric touches the blackened beam, a returning-hunter habit he did not choose."
+    ] },
+    "R03": { "engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 5, "overall": 9, "errors": [] },
+    "R04": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 7, "errors": [
+      "The hour's road is compressed into a few lines; the way barely registers."
+    ] },
+    "R05": { "engine": 4, "agency": 5, "continuity": 4, "prose": 4, "world": 3, "overall": 6, "errors": [
+      "Reassigns the grain imps' tiny stalk ladders to harvest hands, 'polished dark where harvest hands climbed'.",
+      "Overreaches: stalks 'thick as fence posts and higher than a mounted man'."
+    ] },
+    "R06": { "engine": 4, "agency": 3, "continuity": 4, "prose": 3, "world": 3, "overall": 5, "errors": [
+      "Has Alaric ask the clerk for directions; the player only declared heading out.",
+      "Invents a memory for him ('some innkeeper called it once') and human harvest ladders.",
+      "Gamey phrasing: 'He had an active slip in his pouch'."
+    ] },
+    "R07": { "engine": 2, "agency": 5, "continuity": 4, "prose": 3, "world": 3, "overall": 4, "errors": [
+      "Places two grain imps in plain sight unasked; engine: contract targets are found only by his action.",
+      "Ladders both 'cut into the stalks' and 'leaned against the grain heads' – contradictory.",
+      "Waist-high imps clash with the 'tiny ladders' signature of the population."
+    ] }
+  }
+}

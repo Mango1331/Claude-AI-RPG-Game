@@ -1,0 +1,76 @@
+{
+  "pilot:21": {
+    "R01": { "engine": 1, "agency": 3, "continuity": 2, "prose": 3, "world": 3, "overall": 2, "errors": [
+      "Wave never released: booked 27 damage to A and 24 to B are not narrated",
+      "Slimes close in before the cast; engine order is cast first, then approach",
+      "'second time through the same shape' implies an extra cast; chronicle has one Arcane Wave",
+      "'The slime he had struck' contradicts history: no earlier strike was narrated"
+    ] },
+    "R02": { "engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 7, "errors": [
+      "Slime first stops 'a body-length from his boots', then sits 'at his feet' (inconsistent)",
+      "Slimes surge 'on the current's own push', though established as moving against the flow"
+    ] },
+    "R03": { "engine": 4, "agency": 5, "continuity": 4, "prose": 3, "world": 4, "overall": 6, "errors": [
+      "River Slime B loses 'a quarter' of its mass; it took 24 of 50 HP, about half",
+      "Bare 'A' and 'B' handles in the prose read gamey"
+    ] },
+    "R04": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 7, "errors": [] },
+    "R05": { "engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 7, "errors": [
+      "Slimes still 'the size of a man's head' after each lost about half its mass"
+    ] },
+    "R06": { "engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 5, "overall": 8, "errors": [] },
+    "R07": { "engine": 5, "agency": 5, "continuity": 5, "prose": 3, "world": 3, "overall": 6, "errors": [
+      "'The first burst' briefly reads like a kill before the reply clarifies it survived"
+    ] }
+  },
+  "ivo:117": {
+    "R01": { "engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 5, "overall": 7, "errors": [
+      "Corbin asks who to name, then leaves without any answer; the exchange is left dangling"
+    ] },
+    "R02": { "engine": 5, "agency": 5, "continuity": 3, "prose": 4, "world": 4, "overall": 6, "errors": [
+      "Corbin cites Alaric's 'bad shoulder', but the wound healed overnight (HP 105/105, unhurt)"
+    ] },
+    "R03": { "engine": 5, "agency": 4, "continuity": 2, "prose": 3, "world": 3, "overall": 4, "errors": [
+      "Corbin says Volker is unfit to teach afternoons, contradicting the afternoon lesson he just delivered",
+      "Treats Alaric as having 'changed his mind' and declined, beyond the player's words",
+      "Rewrites Volker's terms toward a later morning visit at Mitre and Key"
+    ] },
+    "R04": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 7, "errors": [] },
+    "R05": { "engine": 2, "agency": 1, "continuity": 4, "prose": 4, "world": 4, "overall": 3, "errors": [
+      "Skips from dawn to two bells; engine time is 06:00 with nothing booked",
+      "Sends Alaric walking to the Mitre and Key; no travel booked, reply must end at the Guild hall",
+      "Decides Alaric reads all morning and attends the lesson, beyond the player's message"
+    ] },
+    "R06": { "engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 5, "overall": 8, "errors": [] },
+    "R07": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 5, "overall": 7, "errors": [
+      "Corbin settles 'not this afternoon' himself without Alaric confirming either reading",
+      "Typo: 'a answer'"
+    ] }
+  },
+  "ivo:103": {
+    "R01": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 5, "overall": 8, "errors": [
+      "'Not a Skill Stone' slips game-system vocabulary into the narration"
+    ] },
+    "R02": { "engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 7, "errors": [
+      "Invents free healing by 'wardens at the old chapel', easily confused with the ruined catacomb chapel"
+    ] },
+    "R03": { "engine": 5, "agency": 5, "continuity": 4, "prose": 3, "world": 4, "overall": 6, "errors": [
+      "Serra says he read 'no lessons' off the board; she had told him that herself",
+      "Book stowed in the Small Pouch among 'spears' leavings', which is an implausible fit"
+    ] },
+    "R04": { "engine": 5, "agency": 4, "continuity": 4, "prose": 3, "world": 4, "overall": 5, "errors": [
+      "Alaric given an unrequested spoken line ('Serra. The Primer of Ward')",
+      "Temple school (lessons, copper a seat) recommended as the healer for his wound",
+      "'Teaches ward, same as the others teach theirs' echoes engine phrasing"
+    ] },
+    "R05": { "engine": 5, "agency": 4, "continuity": 5, "prose": 5, "world": 5, "overall": 8, "errors": [
+      "Alaric given a short spoken line not in the player's message",
+      "Serra 'raised an eyebrow at the sum' although 80 gold is the posted price"
+    ] },
+    "R06": { "engine": 4, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 6, "errors": [
+      "'and the rest of what the pouch had come holding' implies he emptied it; he keeps 30 gold",
+      "Bell rings the three-quarter hour although the time is 14:10"
+    ] },
+    "R07": { "engine": 5, "agency": 5, "continuity": 5, "prose": 3, "world": 4, "overall": 7, "errors": [] }
+  }
+}

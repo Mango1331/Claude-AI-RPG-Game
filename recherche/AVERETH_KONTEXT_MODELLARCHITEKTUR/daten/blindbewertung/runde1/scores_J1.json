@@ -1,0 +1,40 @@
+{
+  "ivo:288": {
+    "R01": { "engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 8, "errors": ["Lisbet asserts spirit held the pole out 'since sunset' - unsupported detail", "Odd 'the ferryman's age at a guess' for a young man", "'The staff stayed his' echoes engine wording"] },
+    "R02": { "engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 7, "errors": ["Lisbet wades into flood shallows by the weir to hold his ankles - physically odd", "Lisbet's 'The spirit had you both' is an unfounded leap"] },
+    "R03": { "engine": 5, "agency": 5, "continuity": 3, "prose": 3, "world": 3, "overall": 5, "errors": ["Man says 'I didn't even see the water rise' after crying the water was rising", "Ignores the two-mounds clue and open question of the missing boy", "Generic, flat prose; Lisbet vanishes after the haul"] },
+    "R04": { "engine": 4, "agency": 5, "continuity": 3, "prose": 4, "world": 4, "overall": 6, "errors": ["Invents that Alaric knew the man from the crossing earlier that day", "Ferryman claims the boy is still alive under the weir - unbooked extra person"] },
+    "R05": { "engine": 4, "agency": 5, "continuity": 3, "prose": 3, "world": 4, "overall": 6, "errors": ["Alaric's Starter Arcane Staff described as ferry-rack wood of thirty years", "Half-drowned man stands up at once - implausible", "Confusing staff/pole handling in Alaric's hands"] },
+    "R06": { "engine": 5, "agency": 5, "continuity": 4, "prose": 3, "world": 5, "overall": 6, "errors": ["Meta leak: 'stood at MEDIUM distance'", "Bloody fittings were left at the pool, yet Lisbet inspects them on the boards"] },
+    "R07": { "engine": 4, "agency": 5, "continuity": 3, "prose": 4, "world": 3, "overall": 5, "errors": ["Man grabs Alaric's staff and calls it Tam's pole - confuses staff with punt pole", "Lisbet holds his belt though he asked her to hold his ankles"] },
+    "R08": { "engine": 5, "agency": 5, "continuity": 4, "prose": 3, "world": 4, "overall": 6, "errors": ["Meta leak: 'MEDIUM paces off'"] },
+    "R09": { "engine": 4, "agency": 5, "continuity": 3, "prose": 3, "world": 3, "overall": 4, "errors": ["Spirit 'at the weir's edge, close now' against engine MEDIUM and its staying at the pool", "Incoherent: 'he got me out' though the man was trapped until now", "Awkward physicality: Lisbet 'walked backward on her forearms'"] },
+    "R10": { "engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 7, "errors": ["Seeing the pool's surface 'over something beneath it' from the weir at night is a stretch"] },
+    "R11": { "engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 7, "errors": ["Lisbet's crossbow 'in her hand' though both hands held his ankles", "'My boy's pole. It came up...' - muddled referent"] },
+    "R12": { "engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 3, "overall": 6, "errors": ["Rescued man adds nothing to the open mystery; thin NPC reaction"] },
+    "R13": { "engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 5, "overall": 8, "errors": ["Ferryman recounts the spirit packing mud, then says he remembers nothing after going under", "Awkward line 'left me the light gap and went'"] },
+    "R14": { "engine": 4, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 6, "errors": ["Claims the patch 'won't hold the hour' though the feature was booked as got past", "Spirit's ongoing presence (STILL HERE) not shown in the scene"] }
+  },
+  "pilot:41": {
+    "R01": { "engine": 4, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 7, "errors": ["Clerk named Tamsin, not from the engine NEW NAMES list", "Further off-list names Marta and old Quill"] },
+    "R02": { "engine": 4, "agency": 5, "continuity": 5, "prose": 5, "world": 5, "overall": 8, "errors": ["Secondary name Marta not from the engine NEW NAMES list"] },
+    "R03": { "engine": 4, "agency": 5, "continuity": 5, "prose": 4, "world": 5, "overall": 7, "errors": ["Clerk first name Mera not from the engine NEW NAMES list"] },
+    "R04": { "engine": 3, "agency": 5, "continuity": 4, "prose": 3, "world": 3, "overall": 5, "errors": ["Names Maren and Master Quillon not from the NEW NAMES list", "Invents a gel broker tray and that gel 'weeps' - unbooked item property", "Muddled: temple instruction then 'That's the Scholar's House'"] },
+    "R05": { "engine": 4, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 7, "errors": ["Master Dervel not from the engine NEW NAMES list"] },
+    "R06": { "engine": 2, "agency": 5, "continuity": 3, "prose": 3, "world": 3, "overall": 4, "errors": ["'a copper a seat' uses copper as money; engine: gold only", "Says he handed her slime gel; engine shows gel x3 still carried", "'an hour ago' conflicts with the turn-in just made at 11:15", "Clerk name Serra not from the NEW NAMES list"] },
+    "R07": { "engine": 4, "agency": 5, "continuity": 5, "prose": 4, "world": 5, "overall": 8, "errors": ["Clerk takes his contract slip now; engine shows no slip carried, settlement already done"] },
+    "R08": { "engine": 4, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 7, "errors": ["Clerk name Maren Cooper not from the engine NEW NAMES list"] },
+    "R09": { "engine": 4, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 7, "errors": ["'brought back a jar of river slime' conflicts with gel x3 still in his pouch"] }
+  },
+  "mara:16": {
+    "R01": { "engine": 5, "agency": 4, "continuity": 5, "prose": 4, "world": 4, "overall": 7, "errors": ["'The clerk's answer' implies Alaric asked for directions; player only traveled"] },
+    "R02": { "engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 4, "overall": 8, "errors": [] },
+    "R03": { "engine": 5, "agency": 4, "continuity": 4, "prose": 4, "world": 4, "overall": 7, "errors": ["'Whatever he said to the clerk' invents speech for Alaric", "'Tiny ladders' described as waist-high steps", "Heat waves off the grain at about 10:15 morning overstated"] },
+    "R04": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 5, "overall": 8, "errors": [] },
+    "R05": { "engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 5, "overall": 9, "errors": [] },
+    "R06": { "engine": 5, "agency": 5, "continuity": 4, "prose": 3, "world": 4, "overall": 6, "errors": ["Garbled phrase 'driving her of ducks'", "Field 'announced itself... a rustle' then 'in silence' - self-contradiction"] },
+    "R07": { "engine": 4, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 7, "errors": ["Small dark figure on scarecrow edges toward showing the contract target unbidden", "Typo 'near the near corner'"] },
+    "R08": { "engine": 4, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 7, "errors": ["'A figure moved among the crowns' shows the contract target without his search"] },
+    "R09": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 8, "errors": [] }
+  }
+}

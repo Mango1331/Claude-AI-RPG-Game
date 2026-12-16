@@ -1,0 +1,38 @@
+Rauschboden: gleiche Variante A, zwei Wiederholungen derselben Situation im selben Paket
+  Runde 1 |A#1-A#2| mittel 1.17 (n=12)
+  Runde 2 |A#3-A#4| mittel 1.25 (n=12)
+  Runde 2 |CH#2-CH#3| mittel 1.75 (n=12)
+  Runde 2 |DS#2-DS#3| mittel 1.50 (n=12)
+
+Gepaarte Differenz Gesamtnote gegen A (je Situation gemittelt), 95%-Bootstrap-Intervall
+  ORIG       R1 n=12 diff -0.17  [-1.12, +0.83]
+  ORIG       R2 n=12 diff +0.04  [-1.21, +1.21]
+  ORIG       R1+R2 n=24 diff -0.06  [-0.85, +0.71]
+  B          R1 n=12 diff -0.33  [-1.08, +0.38]
+  C0         R1 n=12 diff +0.25  [-0.75, +1.17]
+  CH         R1 n=12 diff +0.50  [-0.08, +1.04]
+  CH         R2 n=12 diff +0.08  [-0.96, +1.12]
+  CH         R1+R2 n=24 diff +0.29  [-0.33, +0.88]
+  H2         R1 n=12 diff -0.25  [-1.04, +0.54]
+  H6         R1 n=12 diff -0.17  [-0.79, +0.50]
+  D-glm53    R1 n= 8 diff -0.19  [-0.81, +0.56]
+  D-kimi     R1 n= 8 diff +0.19  [-0.25, +0.56]
+  D-dsflash  R1 n= 7 diff +0.71  [+0.21, +1.36]
+  D-dsflash  R2 n=12 diff -0.29  [-1.08, +0.46]
+  D-dsflash  R1+R2 n=19 diff +0.08  [-0.53, +0.61]
+  D-mimo     R1 n= 8 diff -0.94  [-2.19, +0.62]
+  D-gemma31  R1 n= 8 diff -1.06  [-1.81, -0.38]
+
+Engine-Note <=2 und Gesamtnote <=4 (Anzahl Antworten), beide Runden
+  ORIG       n=24 engine<=2: 2  overall<=4: 2  mittel gesamt 6.88 engine 4.29 prosa 4.04
+  A          n=48 engine<=2: 1  overall<=4: 2  mittel gesamt 6.94 engine 4.48 prosa 3.96
+  B          n=24 engine<=2: 3  overall<=4: 3  mittel gesamt 6.75 engine 4.08 prosa 4.12
+  C0         n=12 engine<=2: 1  overall<=4: 1  mittel gesamt 7.33 engine 4.50 prosa 4.08
+  CH         n=36 engine<=2: 2  overall<=4: 2  mittel gesamt 7.11 engine 4.42 prosa 4.14
+  H2         n=12 engine<=2: 0  overall<=4: 0  mittel gesamt 6.83 engine 4.42 prosa 4.00
+  H6         n=12 engine<=2: 1  overall<=4: 1  mittel gesamt 6.92 engine 4.17 prosa 4.17
+  D-glm53    n= 8 engine<=2: 0  overall<=4: 0  mittel gesamt 6.88 engine 4.38 prosa 4.25
+  D-kimi     n= 8 engine<=2: 0  overall<=4: 0  mittel gesamt 7.25 engine 5.00 prosa 3.62
+  D-dsflash  n=31 engine<=2: 3  overall<=4: 5  mittel gesamt 6.77 engine 4.45 prosa 4.06
+  D-mimo     n= 8 engine<=2: 0  overall<=4: 0  mittel gesamt 6.12 engine 3.75 prosa 4.00
+  D-gemma31  n= 8 engine<=2: 0  overall<=4: 0  mittel gesamt 6.00 engine 4.88 prosa 3.00

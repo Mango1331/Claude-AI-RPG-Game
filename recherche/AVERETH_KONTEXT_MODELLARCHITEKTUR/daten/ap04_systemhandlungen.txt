@@ -1,0 +1,140 @@
+{
+ "ivo": {
+  "steps": 370,
+  "narratedTurns": 87,
+  "narratedAfterSystemChange": 19,
+  "topActions": [
+   [
+    "Annehmen",
+    8
+   ],
+   [
+    "Punkte verteilen",
+    4
+   ],
+   [
+    "Rast beginnen",
+    2
+   ],
+   [
+    "Beseitigen · the jammed logs",
+    2
+   ],
+   [
+    "Mage wählen",
+    1
+   ],
+   [
+    "Auswahl senden",
+    1
+   ],
+   [
+    "Namen an Clerk weitergeben und Gebühr za",
+    1
+   ],
+   [
+    "A river slime in Alder Vale · 30 Gold · ",
+    1
+   ]
+  ]
+ },
+ "linn": {
+  "steps": 77,
+  "narratedTurns": 13,
+  "narratedAfterSystemChange": 5,
+  "topActions": [
+   [
+    "Rogue wählen",
+    1
+   ],
+   [
+    "Auswahl senden",
+    1
+   ],
+   [
+    "Namen an Clerk weitergeben und Gebühr za",
+    1
+   ],
+   [
+    "Annehmen",
+    1
+   ],
+   [
+    "Punkte verteilen",
+    1
+   ],
+   [
+    "A slate crow in Slatefold · 30 Gold · 11",
+    1
+   ],
+   [
+    "Verkaufen · 7 Gold",
+    1
+   ]
+  ]
+ },
+ "mara": {
+  "steps": 31,
+  "narratedTurns": 6,
+  "narratedAfterSystemChange": 2,
+  "topActions": [
+   [
+    "Warrior wählen",
+    1
+   ],
+   [
+    "Auswahl senden",
+    1
+   ],
+   [
+    "Namen an Clerk weitergeben und Gebühr za",
+    1
+   ],
+   [
+    "Annehmen",
+    1
+   ]
+  ]
+ },
+ "pilot": {
+  "steps": 42,
+  "narratedTurns": 6,
+  "narratedAfterSystemChange": 4,
+  "topActions": [
+   [
+    "Mage wählen",
+    1
+   ],
+   [
+    "Auswahl senden",
+    1
+   ],
+   [
+    "Namen an Clerk weitergeben und Gebühr za",
+    1
+   ],
+   [
+    "Annehmen",
+    1
+   ],
+   [
+    "Punkte verteilen",
+    1
+   ],
+   [
+    "A river slime in Alder Vale · 30 Gold · ",
+    1
+   ]
+  ]
+ }
+}
+[
+  'type',     'id',
+  'previous', 'decision',
+  'action',   'actionIds',
+  'inputs',   'local',
+  'ms',       'calls',
+  'patch',    'revision',
+  'state',    'saved',
+  'visible'
+] "8f95085209d8607ceb34b0a6194fea76b949a8d147447e3e989b80038adb749c" {"from":5,"tail":[{"mes":"I head for Glassmere.","is_user":true,"is_system":false,"swipe_id":0,"extra":{"avereth_action_input":{"v":1,"id":"40829b3c-e89f-4660-b374-c8f6e6c53398","revision":1,"origin":{"avatar_url":"Avereth V4.png","file_name":"Avereth 13b41ee7-aae7-48c4-b4e5-b574ad445d69","ch_name":

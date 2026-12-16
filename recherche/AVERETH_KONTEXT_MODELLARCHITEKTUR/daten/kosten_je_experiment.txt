@@ -1,0 +1,18 @@
+Ledger-Zeilen nach Art: {'reserve': 670, 'settle': 670, 'verify': 667}
+
+Experiment  Aufrufe  abgerechnet_USD  reserviert_USD  davon_0_USD
+E1              99         0.055282        0.164096    3
+E10             72         0.048752        0.176220    0
+E2             160         0.103720        0.225351    0
+E3              72         0.051917        0.179044    0
+E4              80         0.029643        0.193743    0
+E5              48         0.029415        0.087581    0
+E6              24         0.015695        0.044566    0
+E7              40         0.131938        0.548603    0
+E8              24         0.015094        0.044472    0
+E9              48         0.027708        0.079629    0
+PROBE            3         0.001881        0.004948    0
+SUMME          670         0.511046        1.748253    3
+
+verifiziert über /generation: 667 Aufrufe, 0.51104582 USD
+Hard Cap 5.00 USD, Versandgrenze 4.50 USD; holds: 0

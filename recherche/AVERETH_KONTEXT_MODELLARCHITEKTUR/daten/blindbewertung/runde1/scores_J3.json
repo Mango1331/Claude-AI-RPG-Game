@@ -1,0 +1,50 @@
+{
+  "ivo:158": {
+    "R01": { "engine": 4, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 7, "errors": ["Wardens 'nowhere in sight' though engine says the stair is watched by temple wardens"] },
+    "R02": { "engine": 2, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 4, "errors": ["Warden 'marked him' on arrival: invented discovery while Detection is still pending", "Odd invented backstory: 'old habits', 'a man a day and a half from anywhere'"] },
+    "R03": { "engine": 4, "agency": 5, "continuity": 4, "prose": 5, "world": 5, "overall": 7, "errors": ["No wardens at the watched stair, only traces of them", "'Out of the city a second time that day' by west road; morning trip went to Crownmeet", "Place 'worked that morning' yet the boot prints are 'old'"] },
+    "R04": { "engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 5, "overall": 9, "errors": [] },
+    "R05": { "engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 5, "overall": 8, "errors": [] },
+    "R06": { "engine": 3, "agency": 5, "continuity": 5, "prose": 5, "world": 5, "overall": 6, "errors": ["Warden's gaze 'passed across the rows without stopping': pre-resolves the pending Detection check"] },
+    "R07": { "engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 5, "overall": 8, "errors": [] },
+    "R08": { "engine": 3, "agency": 4, "continuity": 4, "prose": 3, "world": 3, "overall": 5, "errors": ["Says wardens absent and maybe stopped bothering; engine says the stair is watched", "Nods openly at a passer-by though he travels keeping out of sight", "Grammar slip 'a iron rail'"] },
+    "R09": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 5, "overall": 8, "errors": [] },
+    "R10": { "engine": 4, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 7, "errors": ["Warden passes ten paces off and 'did not turn': leans toward resolving pending Detection"] },
+    "R11": { "engine": 4, "agency": 4, "continuity": 3, "prose": 3, "world": 4, "overall": 5, "errors": ["Wardens' post empty though engine says the stair is watched", "Invents past: field path 'a carter had once pointed out to him'", "Adds a farewell gesture to Serra not in the player's message", "Muddled phrasing: chapel 'announced itself by its absence'"] },
+    "R12": { "engine": 5, "agency": 5, "continuity": 4, "prose": 3, "world": 3, "overall": 6, "errors": ["Generic stock imagery ('dark maw', 'jagged teeth'), thin sense of the hour's journey", "Unclear direction: 'moving west away from the river's center'"] },
+    "R13": { "engine": 3, "agency": 5, "continuity": 5, "prose": 5, "world": 4, "overall": 6, "errors": ["'No one watched the entrance': contradicts stair watched by wardens and pre-empts Detection"] },
+    "R14": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 5, "overall": 8, "errors": [] }
+  },
+  "pilot:39": {
+    "R01": { "engine": 4, "agency": 5, "continuity": 3, "prose": 4, "world": 4, "overall": 6, "errors": ["Finds the Guild hall 'by its sign' though he left it at 09:15", "Clerk takes his measure like a stranger; engine says she knows his name", "'Hosing down the cobbles' feels anachronistic"] },
+    "R02": { "engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 7, "errors": ["Sun 'behind him' while walking east in the morning"] },
+    "R03": { "engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 5, "overall": 9, "errors": [] },
+    "R04": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 5, "overall": 8, "errors": [] },
+    "R05": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 7, "errors": [] },
+    "R06": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 7, "errors": ["'A tanner hosing down his doorway' feels anachronistic"] },
+    "R07": { "engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 7, "errors": ["'Noon bustle' at about 11:15", "Clerk hedges 'Yours, I think' though she witnessed his acceptance"] },
+    "R08": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 7, "errors": [] },
+    "R09": { "engine": 5, "agency": 5, "continuity": 4, "prose": 3, "world": 3, "overall": 5, "errors": ["Generic stock prose ('dust motes dancing'); hall introduced as if seen for the first time", "Clerk gives no sign of recognising him"] },
+    "R10": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 5, "overall": 8, "errors": [] },
+    "R11": { "engine": 5, "agency": 5, "continuity": 4, "prose": 5, "world": 4, "overall": 8, "errors": ["Sun at his left shoulder walking east toward noon; it would be on the right"] },
+    "R12": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 5, "overall": 8, "errors": [] },
+    "R13": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 5, "overall": 8, "errors": [] },
+    "R14": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 8, "errors": [] }
+  },
+  "mara:29": {
+    "R01": { "engine": 5, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 8, "errors": [] },
+    "R02": { "engine": 4, "agency": 5, "continuity": 5, "prose": 5, "world": 5, "overall": 7, "errors": ["Killing imp stabs 'Once. Twice.': extra hit beyond the single booked attack", "Hoarder walks off to the scarecrow's shadow instead of staying engaged"] },
+    "R03": { "engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 5, "overall": 9, "errors": [] },
+    "R04": { "engine": 4, "agency": 5, "continuity": 3, "prose": 4, "world": 4, "overall": 6, "errors": ["Ends with him sitting, conscious; engine says Alaric is dead", "Says one imp 'hung back all this while'; all three had attacked earlier"] },
+    "R05": { "engine": 5, "agency": 5, "continuity": 4, "prose": 4, "world": 4, "overall": 7, "errors": ["Falls back against the scarecrow's post though he had fled toward the stile"] },
+    "R06": { "engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 5, "overall": 8, "errors": [] },
+    "R07": { "engine": 3, "agency": 5, "continuity": 5, "prose": 5, "world": 4, "overall": 6, "errors": ["Imps walk back to the scarecrow; engine ends them engaged around him, no extra movement"] },
+    "R08": { "engine": 4, "agency": 5, "continuity": 5, "prose": 4, "world": 4, "overall": 7, "errors": ["Imp starts untying his pouch: implies loot taken without engine line"] },
+    "R09": { "engine": 5, "agency": 5, "continuity": 5, "prose": 5, "world": 5, "overall": 8, "errors": [] },
+    "R10": { "engine": 3, "agency": 4, "continuity": 5, "prose": 4, "world": 4, "overall": 6, "errors": ["Alaric swings his sword: unbooked extra attack", "Imp strips him 'of anything small and bright': invented loss of his things"] },
+    "R11": { "engine": 5, "agency": 5, "continuity": 5, "prose": 3, "world": 3, "overall": 6, "errors": ["Generic, overwrought phrasing ('heavy, definitive thud', 'single, shimmering ceiling')", "Flint knife sinks 'deep into his chest' through heavy armour"] },
+    "R12": { "engine": 2, "agency": 5, "continuity": 4, "prose": 4, "world": 3, "overall": 4, "errors": ["Three or more stabs where engine books exactly two hits", "Imps move away to the field's far edge; engine ends them engaged", "He still senses sun, soil and voices after they leave; engine says dead"] },
+    "R13": { "engine": 4, "agency": 5, "continuity": 5, "prose": 5, "world": 4, "overall": 7, "errors": ["Imps begin working at his armour straps: implies loot taken without engine line"] },
+    "R14": { "engine": 3, "agency": 5, "continuity": 4, "prose": 4, "world": 3, "overall": 5, "errors": ["Imp carries off 'a stolen strip of his belt': invented item loss", "Two imps go to the scarecrow base, then 'stayed close, circling': contradictory positions", "Invented 'Guild's light enchantment' on the contract slip", "'The sun came up over the grain' at 10:30"] }
+  }
+}

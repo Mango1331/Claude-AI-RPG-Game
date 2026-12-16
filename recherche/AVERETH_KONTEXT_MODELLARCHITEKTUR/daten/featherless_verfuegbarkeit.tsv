@@ -1,0 +1,15 @@
+openrouter_id	featherless_id	featherless_units	featherless_tier	status	context	featherless_listpreis_usd_pro_M(in/out)	openrouter_featherless_endpunkt
+deepseek/deepseek-v4.1-flash-1214	deepseek-ai/DeepSeek-V4.1-Flash-1214	4	warm	active	262144	0.1/0.6	featherless/fp8 status 0
+qwen/qwen4-35b-a3b	Qwen/Qwen4-35B-A3B	4	warm	active	1048576	0.06/0.36	featherless/bf16 status 0
+moonshotai/kimi-k3.1-pro	moonshotai/Kimi-K3.1-Pro	4	warm	active	262144	2/10	-
+minimax/minimax-m3.1-flash	MiniMaxAI/MiniMax-M3.1-Flash	4	warm	active	1048576	0.15/0.6	-
+xiaomi/mimo-v2.6-flash	XiaomiMiMo/MiMo-V2.6-Flash-RL	4	warm	active	1048576	0.25/0.8	featherless/fp8 status 0
+deepseek/deepseek-v4.1-flash	deepseek-ai/DeepSeek-V4.1-Flash	4	warm	active	262144	0.3/1.2	-
+z-ai/glm-5.3-flash	zai-org/GLM-5.3-Flash	4	warm	active	262144	0.15/0.5	-
+z-ai/glm-5.3	zai-org/GLM-5.3	4	warm	active	262144	1.4/4.4	featherless status 0
+google/gemma-4-31b-it	google/gemma-4-31B-it	2	warm	active	262144	0.12/0.36	-
+z-ai/glm-4.7-flash	zai-org/GLM-4.7-Flash	2	warm	active	202752	0.06525/0.4	-
+openai/gpt-oss-120b	openai/gpt-oss-120b	2	warm	active	131072	0.15/0.6	-
+openai/gpt-oss-20b	openai/gpt-oss-20b	2	warm	active	131072	0.04/0.15	-
+# nicht im Abgleich: 
+# Quelle: Featherless-Katalog (55.890 Modelle) und OpenRouter /models/*/endpoints, abgefragt 2026-12-16; Einheiten = concurrency_cost (Chat-Plan: 4 Einheiten)

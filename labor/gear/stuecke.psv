@@ -1,0 +1,57 @@
+01|Stegzoll|F|1|sword|0|Markt|V|Brückenmarkt|Eine Kerbe für jede Fährschicht.|Die ehrliche Vergleichsklinge.
+02|Nachtfähre|F|3|longsword|A08|Einzelstück|V|Dank der letzten Fährfrau|Flussgrünes Leder, eine Messinglaterne im Knauf.|Bleib in Kontakt oder nimm die stärkere Klinge.
+03|Silt|F|4|sabre|0|Werkstatt|V|Hoflieferung|Dunkler Stahl mit einer Linie aus Goldstaub.|Zuverlässig auch ohne Bedingung.
+04|Flutwacht|F|2|shield|A01|Einzelstück|V|Verborgener Fährstein|Blau lackierte Planken mit weißer Pegelmarke.|Der Schild lohnt sich erst in Bedrängnis.
+05|Hochwassersaum|F|1|gambeson|0|Markt|V|Gilde|Grauer Steppstoff mit ziegelrotem Saum.|Billiger Beginn für eine gemischte Garderobe.
+06|Lotsenband|F|2|mantel|B19|Fund|V|Kartenstube|Blaue Fäden kreuzen das Futter.|Erinnert unterwegs an die letzte sichere Station.
+07|Tauglas|F|2|staff|A06|Einzelstück|C|Schleiferauftrag|Eine verschwommene blaue Linse bündelt den Morgen.|Probe mit teurer und billiger Magie.
+08|Erstes Ufer|F|1|wand|0|Markt|C|Lehrmarkt|Mit Kreide nummerierte Ringe.|Basis für die erste Anprobe.
+09|Splitterchor|F|4|orb|B24|Einzelstück|C|Hort am See|Schwebende Splitter in einem Ring aus Zinn.|Ein einziger Kratzer kippt den Vorteil.
+10|Spiegelgrund|F|3|robe|A05|Einzelstück|C|Auftrag im Schleifhaus|Schillernde Säume wie versetzte Uferlinien.|Vor der Rast anlegen, nicht zum Auffüllen wechseln.
+11|Nebelfibel|F|2|brooch|B23|Fund|C|Versteckte Lehrtafel|Türkis unter geschwärztem Silber.|Für Reisende mit zu vielen offenen Spuren.
+12|Schilflaut|F|2|bow|B13|Fund|D|Jägernachlass|Eine grüne Schilfhülse singt leise am Griff.|Die Eröffnung zählt mehr als die Dauer.
+13|Rote Mühle|F|3|axe|A09|Einzelstück|D|Geborgene Mühlentruhe|Rostroter Lack und eine Radgravur.|Absicherung bei knapper Gesundheit.
+14|Torftritt|F|1|leathers|0|Markt|D|Jägerlager|Mattbraunes Leder mit hohem Kragen.|Unauffällige Grundlage.
+15|Dämmerschritt|F|2|jerkin|A07|Einzelstück|D|Dienst für eine Jägerin|Schwarze Nähte verschwinden im Abendlicht.|Nur interessant, wenn tatsächlich STA gespart wird.
+16|Mühlenauge|F|3|ring|B06|Fund|D|Mühlenrad|Drei silberne Speichen in einer Scheibe aus Horn.|Belohnt langes Festhalten an einem Ziel.
+17|Schlackenzahn|F|0|hammer|0|Markt|A|Hof eines Schmelzers|Unregelmäßiger schwarzer Kopf mit roter Naht.|Provisorium für den Beginn.
+18|Quellbrand|F|3|rod|B01|Einzelstück|A|Geschenk am Quellfest|Bernsteinfarbene Tropfen im Schaft.|Zahlt sich in langen Gefechten aus.
+19|Glutfuge|F|2|brigandine|A03|Einzelstück|A|Trophäenauftrag|Bronzeschuppen mit blauen Zwischenräumen.|Schützt zusätzlich vor Magie.
+20|Wärmestein|F|1|amulet|B28|Fund|A|Dank einer Badehüterin|Ein Stück weißer Sinter an einem roten Band.|Eine Erinnerung statt zusätzlicher Kraft.
+21|Blattstich|F|2|dagger|B08|Fund|G|Pfadwache|Smaragdgrüne Adern im matten Metall.|Erst ausweichen, dann die Distanz wählen.
+22|Farnhaut|F|3|leather_armor|A04|Einzelstück|G|Trophäenarbeit|Übereinanderliegende Fiederblätter.|Für lange Wege zwischen Erholungen.
+23|Rindenmond|F|2|buckler|B04|Fund|G|Verlassene Gartenhütte|Durchscheinendes Harz mit einem gefangenen Blatt.|Gegen Gift gezielt einpacken.
+24|Birkenatem|F|1|shortbow|0|Markt|N|Sommerlager|Weiße Rinde und drei dunkle Astaugen.|Verlässlicher Fernvergleich.
+25|Eislot|F|3|focus|B02|Einzelstück|N|Gedenkstein am Fjord|Eine milchige Spitze weist stets nach unten.|Verändert den ersten Zug eines nahenden Gegners.
+26|Salzhaut|F|2|chainmail|A10|Einzelstück|S|Begleitschutz eines Speichers|Helle emaillierte Ringe in Wellenlinien.|Ein Ausgleich gegen magische Gefahren.
+27|Zählknoten|F|1|clasp|B20|Fund|S|Abschied eines Handwerkers|Fünf Knoten aus gefärbtem Bast.|Hilft beim Wiederfinden einer Werkstatt.
+28|Doppelstrom|E|2|sword|0|Markt|V|Hofschmiede|Zwei polierte Linien treffen sich an der Spitze.|Der faire Vergleich zum alten F-Fund.
+29|Brückenrecht|E|3|sword|A11|Einzelstück|V|Ehrenauftrag der Fähren|Ein Stück blaues Glas im Handschutz.|Kleine Brücke zur Magie.
+30|Flutgatter|E|2|kite_shield|B09|Fund|V|Wächtertruhe|Ein Fallgatter in schwarzem Email.|Schutzaktion nach einem echten Block.
+31|Fährstern|E|3|tower_shield|C01|Einzelstück|V|Werkstatt am Damm|Sieben Speichen um eine Messingfähre.|Paar mit Nummer 32, eine gemeinsame Wahl.
+32|Fährmantel|E|2|mantel|C01|Fund|V|Vertrag der Fährleute|Die gleiche Messingfähre auf schwerem Tuch.|Nur mit Nummer 31 und tauschbarem Bonus wirksam.
+33|Drittes Ufer|E|2|staff|B16|Einzelstück|C|Prüfung der Schleifer|Drei Linsen bilden ein schmales Auge.|Für enge Kämpfe mit Arcane Wave.
+34|Blauer Beweis|E|3|orb|B03|Einzelstück|C|Versiegelter Lehrsaal|Ein blauer Riss teilt das Glas in zwei Hälften.|Zwei Ziele oder volle Kraft auf eines.
+35|Stillsee|E|1|robes|0|Markt|C|Schülerstube|Schlichtes graues Leinen mit Seeglasperlen.|Ein Gegenwert ohne Bedingung.
+36|Mondparallaxe|E|4|brooch|C09|Einzelstück|C|Schatz einer Beobachterin|Zwei Mondsicheln schließen sich über einem Splitter.|Erst abfangen, dann entladen.
+37|Grauwerder|E|3|longbow|C06|Einzelstück|D|Gemeinsame Trophäenarbeit|Eine stumme Saite aus Rauchquarz als Einlage.|Für den richtigen Angriff eines Gefährten warten.
+38|Schwarze Speiche|E|2|rapier|B07|Fund|D|Truhe der Mühle|Spiegelnde Nabe im schmalen Korb.|Kritischer Schaden oder ein weiterer Zauber.
+39|Nachtzins|E|2|light_armor|A02|Einzelstück|D|Eid am Mühlteich|Rot leuchtendes Garn im dunklen Futter.|Für Magier, die Heilung abwägen.
+40|Zeugenring|E|3|ring|C16|Einzelstück|D|Vermächtnis einer Jagdgruppe|Namen auf der Innenseite, dazwischen Lücken.|Eine gemeinsame Geschichte bleibt sichtbar.
+41|Schlackentor|E|3|plate_armor|B26|Fund|A|Wächterfund|Mattschwarze Platten mit glühenden Fugen.|Stellung halten oder hinterherlaufen.
+42|Kratersang|E|4|battleaxe|B17|Einzelstück|A|Endboss und freiwillige Anfertigung|Eine goldene Lücke im umlaufenden Kraterrand.|Mit Cleave ein Ziel ausnehmen.
+43|Zwillingsquelle|E|2|sceptre|B15|Einzelstück|A|Versöhnung zweier Badehäuser|Zwei weiße Sintertropfen an einem Ast.|Heilung auf zwei Verteidiger verteilen.
+44|Grünes Schweigen|E|3|dagger|B18|Einzelstück|G|Nachtwache|Ein Blatt aus Jade wirft einen doppelten Schatten.|Für den Wechsel zwischen Gruppe und Einzelziel.
+45|Rankenbund|E|2|gambeson|B14|Fund|G|Saatwache|Zwei Stränge wachsen über der Schulter zusammen.|Beim Schutz anderer selbst bestehen.
+46|Harzlicht|E|2|amulet|B05|Fund|G|Hohler Stamm|Goldenes Harz mit dunkler Blüte.|Eigene Giftwirkung sofort nutzen.
+47|Nordlaut|E|2|spear|A14|Einzelstück|N|Bergungsauftrag am Grat|Schwarzweiß gestreifter Schaft mit Hornring.|Prüfe erst den Nutzen der Wahrnehmung.
+48|Weidenwacht|E|2|heavy_armor|A13|Einzelstück|N|Fjordwache|Helle Schulterkappen aus geprägtem Metall.|Gesundheitsreserve statt Reaktion.
+49|Langer Winter|E|3|focus|B27|Fund|N|Gletscherhort|Gefrorene Luftblasen in einem Bergkristall.|Direkten Schaden für einen Puffer opfern.
+50|Salzläufer|E|1|shortsword|A12|Einzelstück|S|Gerettetes Speicherbuch|Zwei Schleifen aus meerblauem Garn.|Auch schlichte Einzelstücke können eine Geschichte haben.
+51|Ebbentakt|E|2|mace|B25|Einzelstück|S|Gesungener Auftrag|Zwei ungleiche Glocken am Knauf.|Zauber und Schlag abwechseln.
+52|Heimruf|E|3|horn|C03|Einzelstück|S|Geleit über beide Flussarme|Ein helles Horn mit sieben Stimmritzen.|Eine Aktion für den Rückzug der Gruppe.
+53|Neuschliff|D|2|sabre|C12|Einzelstück|C|Frei gewählte Umarbeitung|Die alte Gravur bleibt unter der neuen lesbar.|Erinnerung weiterführen, Werte neu bestimmen.
+54|Schreiber der Flut|C|3|mantel|C11|Einzelstück|V|Amt eines Wegzeichners|Zwei gefaltete Karten im Saum.|Für eine Reise voller Umwege.
+55|Stimmrecht|B|3|clasp|C02|Einzelstück|S|Zwei freiwillige Schwüre|Eine Hälfte einer klingenden Muschel.|Braucht eine zweite Stimmenmarke.
+56|Sonnenpause|A|4|ring|C08|Einzelstück|A|Hort am Kraterrand|Ein schwarzes Loch in einem Sonnenrad.|Den Rest des Kampfes ohne eigenen Schmuckeffekt bestreiten.
+57|Letzter Gast|S|4|amulet|C15|Einzelstück|N|Überlieferte Einladung|Ein leerer Stuhl aus winzigem Silberdraht.|Berühmt für Türen, die sich öffnen könnten.

@@ -2,6 +2,8 @@
 
 [Übersicht](README.md) · [Vorherige Abnahme](07_UMSETZUNG_PHASE_I.md) · [Maschinenlesbarer Nachweis](phase1_abschluss.json)
 
+> **Fortschreibung .297** · [Questtests I-B](09_PHASE_I_B.md) und [Integration II-A](10_PHASE_II_A.md) dokumentieren den erreichten Stand und die noch offenen Prüfungen der damaligen Checkliste.
+
 ## Stand und Grenzen
 
 Remote-Abgleich vor Arbeitsbeginn am 15.12.2026 im Repository `Mango1331/Claude-AI-RPG-Game`.

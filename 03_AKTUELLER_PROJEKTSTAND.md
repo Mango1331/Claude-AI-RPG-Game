@@ -2,19 +2,19 @@
 
 **Verbindlich für Folgeaufträge** · [Pre-Beta bis zur ausdrücklichen Beta-Entscheidung](01_ARBEITSWEISE_GPT_CODEX.md#spielstände-vor-der-beta--verbindlich-seit-30112026) · [Gezielte Testauswahl und Verfügbarkeit vor und nach Integration](01_ARBEITSWEISE_GPT_CODEX.md#abnahmestrategie). Die Testmodernisierung liegt getrennt auf `experiment/test-modernisierung`. Integration erst nach gesonderter Questabnahme.
 
-**16.12.2026 · Questarchitektur .296 auf A0.** [Gegenreview, Messungen und technische Integration](recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md). Der Entwicklungsstandard enthält alle Produktstände bis einschließlich Lebendige Welt .295. Keine persönliche Spieltest- oder Installationsfreigabe für .296.
+**16.12.2026 · A0 .297** mit [zehn zusätzlichen Questfamilien](recherche/AVERETH_QUESTFORSCHUNG/13_QUESTFAMILIEN_F_E.md), [Questtests I-B](recherche/AVERETH_TESTKONSOLIDIERUNG/09_PHASE_I_B.md) und [Testintegration II-A](recherche/AVERETH_TESTKONSOLIDIERUNG/10_PHASE_II_A.md). 4.970 aktuelle Tests bestanden. Drei historische Einzelvergleiche offen. Keine persönliche Spieltest- oder Installationsfreigabe.
 
 ## Verifizierte Referenzen
 
 | Zweck | Stand |
 |---|---|
-| Dokumentation und Originale | `main`, zuletzt abgeglichen bis `05217bc8`; spätere Commits berücksichtigen |
-| Reguläre Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · `511b81e8` · [Questarchitektur .296](recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md) · Vorgänger [Lebendige Welt .295](recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) |
+| Dokumentation und Originale | `main`, vor der Fortschreibung `f722b1ee`. Neuere Änderungen berücksichtigen. |
+| Reguläre Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · [`d65ae3c3`](recherche/AVERETH_TESTKONSOLIDIERUNG/10_PHASE_II_A.md) · Produkt [`c602f86c`](recherche/AVERETH_QUESTFORSCHUNG/13_QUESTFAMILIEN_F_E.md) auf [Questarchitektur .296](recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md) |
 | Handelsreferenz | `experiment/291-trade-stage` · `0c17b4f7` · [freigegebener Stand](recherche/AVERETH_HANDEL_291/PRUEFBERICHT.md). |
 | UI-Referenz | `experiment/290-ui-stage` · HEAD `52a197ec` · [Abschlusspaket IV Plus `9e570721`](recherche/AVERETH_UI_EXPERIMENT_IV/ABSCHLUSS.md). Drei spätere Commits ausschließlich Prüfwerkzeuge; Produktdateien unverändert. |
 | Architekturreferenz (inaktiv) | `experiment/287-architecture-simplification` · `d53ae656`, am 14.12. als neuer Standard auf A0 übernommen; AP0 technisch konsolidiert. |
-| Aktive Verträge | Engine `4.3.0-c.6.6.296`, Planner `plan-c1.0-atlas`, Narrator `4.3.0-c.6.6.295`, Extractor `extract-6.3-atlas`, Deltas `delta-2.3-atlas`, Brett `board-engine-1` lokal. Modellverträge unverändert. |
-| Replay | [15 bekannte Abweichungen ab .296](recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md) bleiben offen. Keine neue Referenz. Goldreferenz `2d6d393d` (2.235 Batch und 298 Modern). [Handelsfolgen einzeln geprüft](recherche/AVERETH_WERKSTATT_CHARAKTER/REPLAY_293.md). [Kontextänderungen .295](recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md). Die beiden bekannten vale-Fehler und die Hinweise auf unvollständige Archivpfade bleiben bestehen. |
+| Aktive Verträge | Engine `4.3.0-c.6.6.297`, Planner `plan-c1.0-atlas`, Narrator `4.3.0-c.6.6.295`, Extractor `extract-6.3-atlas`, Deltas `delta-2.3-atlas`, Brett `board-engine-1` lokal. Modellverträge unverändert. |
+| Replay | [II-A](recherche/AVERETH_TESTKONSOLIDIERUNG/10_PHASE_II_A.md) trennt drei offene historische Sollvergleiche vom aktuellen Profil. [Die 15 Fehler und Korpusbefunde aus .296](recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md) beziehen sich auf den Vorgänger. Kein neuer Batch- oder Modern-Vollvergleich. Keine neue Referenz. Goldreferenz `2d6d393d` (2.235 Batch und 298 Modern). [Handelsfolgen einzeln geprüft](recherche/AVERETH_WERKSTATT_CHARAKTER/REPLAY_293.md). [Kontextänderungen .295](recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md). Die beiden bekannten vale-Fehler und die Hinweise auf unvollständige Archivpfade bleiben bestehen. |
 
 Gleiche Versionsnummer bedeutet nicht gleicher Commit. Lokaler Installations-SHA, ungepushte Arbeit und laufende lokale Prozesse unbekannt.
 
@@ -33,7 +33,7 @@ Gleiche Versionsnummer bedeutet nicht gleicher Commit. Lokaler Installations-SHA
 | **Weltkarte Ebene 2** | [Phase 2 angenommen · ENT-482/483](recherche/AVERETH_WELTERWEITERUNG_PHASE_2/README.md) · [Sieben Kartenpaare](recherche/AVERETH_WELTERWEITERUNG_PHASE_2/GALERIE.md) mit 98 benannten Landschaften, Orts- und Wegverzeichnissen. Beide Ansichten bleiben erhalten. |
 | **Atlas · alle vier Ebenen** | [Abnahme und Messungen](recherche/AVERETH_ATLAS/UEBERNAHME.md) · ENT-488 nach GPT-Review und persönlicher Sichtung. Sieben Landesblätter, 98 Landschaften, 392 Teilgebiete, 107 Siedlungen, 132 Viertel, 578 vorbereitete Anlaufstellen. [Frühere Entwurfsprobe](recherche/AVERETH_ATLAS/README.md). |
 | **Frühere Ortsstudien** | [Ashbridge und Umland](recherche/AVERETH_WELTERWEITERUNG_PHASE_3/README.md) · [Phase 3B](recherche/AVERETH_WELTERWEITERUNG_PHASE_3B/README.md) mit Heimkehr und Erinnerungen · [Phase 3C](recherche/AVERETH_WELTERWEITERUNG_PHASE_3C/README.md) mit Ortsbüchern, [Galerie](recherche/AVERETH_WELTERWEITERUNG_PHASE_3C/GALERIE.md) und [Autorenarchiv](recherche/AVERETH_WELTERWEITERUNG_PHASE_3C/Kartentisch.html). [ENT-484](ideenregister/REGISTER.md#ent-484) bleibt gültig. |
-| **Quests** | [Architektur auf A0](recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md) mit lokalem Brett, einheitlicher Abgabe und Zeitfenstern. [Anleitung für die neuen Familien](recherche/AVERETH_QUESTFORSCHUNG/11_CODEX_ANLEITUNG_QUESTFAMILIEN.md). Bergung bleibt pausiert. |
+| **Quests** | [Lokale Aushänge und W1–W5](recherche/AVERETH_QUESTFORSCHUNG/13_QUESTFAMILIEN_F_E.md) für F/E einschließlich Bergung, Bewachung, Geleit und Beschaffung. Jagd und Dungeonräumung bleiben. Höhere Ränge unverändert. |
 | **Heldenatelier** | [Auf A0 übernommen](recherche/AVERETH_WERKSTATT_CHARAKTER/UEBERNAHME.md) · Charakterkarte, Inventar, Spellbook und Plätze öffnen ein Buch mit persönlichem Werdegang. Gemeinsame Anprobe über die Engine. [Entscheidung ENT-489](ideenregister/REGISTER.md#ent-489) · [Freigegebener Prototyp](recherche/AVERETH_WERKSTATT_CHARAKTER/Heldenatelier.html). |
 | **Handelsvereinfachung** | [Nutzer-GPT-Feedback](recherche/DISKUSSION_USER_GPT_HANDELSVEREINFACHUNG_20261215.md) · HANDEL-19 / ENT-481. [Handelsprobe 291 · 0c17b4f7](recherche/AVERETH_HANDEL_291/README.md) mit Handel F–S, Anprobe, gemeinsamen Warenkörben, Fundstücken, nachlieferbaren Standardlosen und bezahlten Diensten. [Preisvergleich und Prüfungen](recherche/AVERETH_HANDEL_291/PRUEFBERICHT.md). Nach positivem GPT-Review vom Nutzer freigegeben und auf A0 übernommen. [ENT-486 und fünf Beobachtungspunkte](recherche/AVERETH_HANDEL_291/UEBERNAHME.md). |
 | **Laufende Pflege** | Kleine UI-/Mechanikverbesserungen nach Bedarf; keine weitere allgemeine UI-Großrunde. Cleave und Frisuren in .294, Arcane-Wave-Name offen, IMM-Medienprüfung offen. |
@@ -48,7 +48,7 @@ Gleiche Versionsnummer bedeutet nicht gleicher Commit. Lokaler Installations-SHA
 
 ## Nächste Schritte
 
-Gesonderter Folgeauftrag für die zehn neuen Questfamilien und W1–W5. Danach folgt Testmodernisierung Phase I-B. Die separate Testlinie wurde nicht integriert.
+Die [Testintegration](recherche/AVERETH_TESTKONSOLIDIERUNG/10_PHASE_II_A.md) ist abgeschlossen. Offen bleiben die historische Bewertung, die natürliche Bewährung der F/E-Angebote und der spätere Auftrag für II-B. Keine bezahlten Aufrufe ohne gesonderte Beauftragung.
 
 Die [Installationsanleitung](recherche/AVERETH_LEBENDIGE_WELT/INSTALLATION.md) und das [ST-Paket](recherche/AVERETH_LEBENDIGE_WELT/Avereth-295-ST.zip) gelten für .295. Für die damalige Spielprobe waren folgende Punkte vorgesehen. Besonders die Figuren in Bewegung, Teilstapel, Warenkorb, Wiederöffnen des Atlas, Anprobe, Ortszuordnung und [fünf Handelsfragen](recherche/AVERETH_HANDEL_291/UEBERNAHME.md) beobachten. Besonders auf regionale Unterschiede, frühe Gefahrensignale, Rollenwechsel und Erträge wiederholter Jagden achten.
 

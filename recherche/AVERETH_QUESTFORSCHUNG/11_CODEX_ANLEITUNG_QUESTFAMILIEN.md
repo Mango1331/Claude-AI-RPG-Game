@@ -1,5 +1,7 @@
 # 11 · Codex-Anleitung: neue Questfamilien auf der Questarchitektur
 
+> **Fortschreibung .297** · Die zehn F/E-Familien und W1–W5 sind auf A0 [umgesetzt und geprüft](13_QUESTFAMILIEN_F_E.md). Die folgenden Lücken und Beispielnamen beziehen sich auf .296. Für neue Angebote zuerst `src/v4/quests/families/field.js`, `src/v4/quests/blocks.js` und `tests/v4/quest_field.test.js` lesen.
+
 **Claude und Codex · 16.12.2026.** Ab [Integration .296](12_GEGENREVIEW_INTEGRATION.md) gilt der reguläre Produktbranch `experiment/211-openrouter-helper-single-runner` mit dem Engine-Ordner `avereth-engine/`. Vor Folgearbeiten dessen aktuellen HEAD prüfen. Fachplan: [09](09_FACHPLAN_QUESTARCHITEKTUR.md). Umsetzung und Messung: [10](10_UMSETZUNG_QUESTARCHITEKTUR.md). Die Familien stammen aus der [Questforschung II](../AVERETH_KREATIVE_QUESTWELT/II_ABENTEURERLEBEN/FAMILIEN.md), in der Auswahl des Nutzers vom 16.12.2026.
 
 > Klare, nachvollziehbare Auftragsziele. Echte spielerische Abwechslung gegenüber Cull-Quests. Eine einfache Erweiterung ohne unnötige Spezialmechaniken.

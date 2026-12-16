@@ -1,7 +1,7 @@
 # Avereth · Questforschung: Gildenbrett und Gildenaufträge
 
-**Entwicklungsstand .296 · 16.12.2026**
-[Integration auf A0 und Gegenreview](12_GEGENREVIEW_INTEGRATION.md) · [Anleitung für den Folgeauftrag](11_CODEX_ANLEITUNG_QUESTFAMILIEN.md) · [Claudes Implementierung](10_UMSETZUNG_QUESTARCHITEKTUR.md) · [Fachplan](09_FACHPLAN_QUESTARCHITEKTUR.md)
+**Entwicklungsstand .297 · 16.12.2026** · [Familien F und E](13_QUESTFAMILIEN_F_E.md) · [Testintegration](../AVERETH_TESTKONSOLIDIERUNG/10_PHASE_II_A.md)
+[Integration auf A0 und Gegenreview](12_GEGENREVIEW_INTEGRATION.md) · [Anleitung auf .296](11_CODEX_ANLEITUNG_QUESTFAMILIEN.md) · [Claudes Implementierung](10_UMSETZUNG_QUESTARCHITEKTUR.md) · [Fachplan](09_FACHPLAN_QUESTARCHITEKTUR.md)
 
 Der folgende Bericht dokumentiert die frühere Forschung auf .295.
 

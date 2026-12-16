@@ -1,0 +1,176 @@
+{
+  "product": "4.3.0-c.6.6.297",
+  "a0": "d65ae3c3c8e7a3999c6f3940003e2405cd3af5f6",
+  "phases": [
+    "c602f86c",
+    "a77d744c",
+    "d65ae3c3"
+  ],
+  "test_branch": "3bfbed87eb2ac71c24ed8d6c1aa5a1b576b5a430",
+  "release_approved": false,
+  "paid_calls": 0,
+  "reference_changes": false,
+  "full_corpus_runs": [],
+  "classes": {
+    "core": 427,
+    "ui": 85,
+    "replay": 68,
+    "host": 1,
+    "tools": 47,
+    "legacy": 12
+  },
+  "profiles": [
+    {
+      "profile": "current",
+      "files": 580,
+      "version": "4.3.0-c.6.6.297",
+      "sha": "d65ae3c3c8e7a3999c6f3940003e2405cd3af5f6",
+      "dirty": false,
+      "replayScope": "current",
+      "ms": 289048,
+      "ok": true,
+      "counts": {
+        "tests": 4970,
+        "failed": 0,
+        "passed": 4970,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 4970,
+        "suites": 0
+      }
+    },
+    {
+      "profile": "host",
+      "files": 1,
+      "version": "4.3.0-c.6.6.297",
+      "sha": "d65ae3c3c8e7a3999c6f3940003e2405cd3af5f6",
+      "dirty": false,
+      "replayScope": "strict",
+      "ms": 10334,
+      "ok": true,
+      "counts": {
+        "tests": 8,
+        "failed": 0,
+        "passed": 8,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 8,
+        "suites": 0
+      }
+    },
+    {
+      "profile": "quick",
+      "files": 22,
+      "version": "4.3.0-c.6.6.297",
+      "sha": "a77d744c938e24fbbebec977d9d7aabb7cb13127",
+      "dirty": true,
+      "replayScope": "current",
+      "ms": 13767,
+      "ok": true,
+      "counts": {
+        "tests": 207,
+        "failed": 0,
+        "passed": 207,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 207,
+        "suites": 0
+      }
+    },
+    {
+      "profile": "tools",
+      "files": 47,
+      "version": "4.3.0-c.6.6.297",
+      "sha": "a77d744c938e24fbbebec977d9d7aabb7cb13127",
+      "dirty": true,
+      "ms": 59907,
+      "ok": true,
+      "counts": {
+        "tests": 282,
+        "failed": 0,
+        "passed": 282,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 282,
+        "suites": 0
+      }
+    },
+    {
+      "profile": "history",
+      "files": 3,
+      "version": "4.3.0-c.6.6.297",
+      "sha": "a77d744c938e24fbbebec977d9d7aabb7cb13127",
+      "dirty": true,
+      "replayScope": "strict",
+      "ms": 14196,
+      "ok": false,
+      "counts": {
+        "tests": 30,
+        "failed": 3,
+        "passed": 27,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 30,
+        "suites": 0
+      },
+      "open": [
+        {
+          "file": "tests/replay/area_k_chain.test.js",
+          "case": "Historical reference · K1-07: progress, READY, completion, payout, XP and levels of each pair, booked in the turn ca87eeba booked them (the accepted [K+A] shift one turn earlier)"
+        },
+        {
+          "file": "tests/replay/fold_integrity.test.js",
+          "case": "Historical reference · A2: recovered board turn and reply match their accepted outputs"
+        },
+        {
+          "file": "tests/replay/replay.test.js",
+          "case": "Historical reference · four quick runs match apart from accepted records"
+        }
+      ]
+    }
+  ],
+  "smoke": {
+    "st": {
+      "version": "1.19.1",
+      "commit": "82b64a45c34facbc98ff4b9f33c067d3ccab6a17"
+    },
+    "node": "24.22.1",
+    "chromium": "156.0.8078.79",
+    "engine": {
+      "version": "4.3.0-c.6.6.297",
+      "commit": "a77d744c",
+      "branch": "lokal/questfamilien",
+      "dirty": true
+    },
+    "mode": "campaign_current",
+    "seconds": 156,
+    "ok": true,
+    "passed": 77,
+    "total": 77
+  },
+  "offline": {
+    "guild": {
+      "steps": 3,
+      "inputs": 1,
+      "replies": 0,
+      "record_engine_desktop_match": true,
+      "state": "7585d453eb275d981cd942570cb96ff56fee97ab950be8ea4228f8f3a5120024",
+      "desktop_revision": "877f86e0fa843b3acfad092197a67f11c7efab107e6cc95b08ec3256c2b86b66",
+      "usd": 0
+    },
+    "payout": {
+      "steps": 4,
+      "inputs": 2,
+      "replies": 1,
+      "record_engine_desktop_match": true,
+      "state": "753744d9d74e4df8f71b3a9e487c64bb4645e05ae9863987ccad3d880760c275",
+      "desktop_revision": "416e1a3bbc3d8996b0acc87107f97442296051a1aa1d37fad61c3ccada8d0ef1",
+      "usd": 0
+    }
+  }
+}

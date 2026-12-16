@@ -1,0 +1,414 @@
+{
+  ".296": {
+    "seeds": 300,
+    "branch": "loc.alderwatch",
+    "ranks": {
+      "Novice": {
+        "plan_ms": {
+          "median": 0.67,
+          "p95": 2.92,
+          "max": 6.73
+        },
+        "book_ms": {
+          "median": 0.26,
+          "p95": 0.77,
+          "max": 2.11
+        },
+        "pool": {
+          "min": 22,
+          "median": 22,
+          "max": 22
+        },
+        "families": {
+          "hunt": 1200,
+          "head": 95,
+          "clear": 205
+        },
+        "boards_with": {
+          "start": 300,
+          "clear": 205,
+          "head": 95,
+          "fight": 300,
+          "twice": 0,
+          "short": 0
+        }
+      },
+      "Proven": {
+        "plan_ms": {
+          "median": 0.6,
+          "p95": 1.12,
+          "max": 2.77
+        },
+        "book_ms": {
+          "median": 0.27,
+          "p95": 0.58,
+          "max": 8.54
+        },
+        "pool": {
+          "min": 11,
+          "median": 11,
+          "max": 11
+        },
+        "families": {
+          "clear": 205,
+          "hunt": 1200,
+          "head": 95
+        },
+        "boards_with": {
+          "start": 0,
+          "clear": 205,
+          "head": 95,
+          "fight": 300,
+          "twice": 0,
+          "short": 0
+        }
+      },
+      "Veteran": {
+        "plan_ms": {
+          "median": 0.49,
+          "p95": 0.82,
+          "max": 1.1
+        },
+        "book_ms": {
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "pool": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "families": {},
+        "boards_with": {
+          "start": 0,
+          "clear": 0,
+          "head": 0,
+          "fight": 0,
+          "twice": 0,
+          "short": 300
+        }
+      },
+      "Elite": {
+        "plan_ms": {
+          "median": 0.51,
+          "p95": 0.91,
+          "max": 2.16
+        },
+        "book_ms": {
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "pool": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "families": {},
+        "boards_with": {
+          "start": 0,
+          "clear": 0,
+          "head": 0,
+          "fight": 0,
+          "twice": 0,
+          "short": 300
+        }
+      },
+      "Master": {
+        "plan_ms": {
+          "median": 0.29,
+          "p95": 0.5,
+          "max": 0.95
+        },
+        "book_ms": {
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "pool": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "families": {},
+        "boards_with": {
+          "start": 0,
+          "clear": 0,
+          "head": 0,
+          "fight": 0,
+          "twice": 0,
+          "short": 300
+        }
+      },
+      "Grandmaster": {
+        "plan_ms": {
+          "median": 0.3,
+          "p95": 0.73,
+          "max": 2.53
+        },
+        "book_ms": {
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "pool": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "families": {},
+        "boards_with": {
+          "start": 0,
+          "clear": 0,
+          "head": 0,
+          "fight": 0,
+          "twice": 0,
+          "short": 300
+        }
+      },
+      "Legend": {
+        "plan_ms": {
+          "median": 0.29,
+          "p95": 0.52,
+          "max": 1.06
+        },
+        "book_ms": {
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "pool": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "families": {},
+        "boards_with": {
+          "start": 0,
+          "clear": 0,
+          "head": 0,
+          "fight": 0,
+          "twice": 0,
+          "short": 300
+        }
+      }
+    }
+  },
+  ".297": {
+    "seeds": 300,
+    "branch": "loc.alderwatch",
+    "ranks": {
+      "Novice": {
+        "plan_ms": {
+          "median": 1.1,
+          "p95": 3.64,
+          "max": 12.5
+        },
+        "book_ms": {
+          "median": 0.36,
+          "p95": 1.46,
+          "max": 3.16
+        },
+        "pool": {
+          "min": 190,
+          "median": 190,
+          "max": 190
+        },
+        "families": {
+          "hunt": 715,
+          "head": 95,
+          "capture": 70,
+          "clear": 205,
+          "rescue": 25,
+          "escort": 34,
+          "open": 44,
+          "drive": 50,
+          "interrupt": 104,
+          "supply": 23,
+          "recover": 51,
+          "reclaim": 37,
+          "guard": 47
+        },
+        "boards_with": {
+          "start": 300,
+          "clear": 205,
+          "head": 95,
+          "fight": 300,
+          "twice": 0,
+          "short": 0
+        }
+      },
+      "Proven": {
+        "plan_ms": {
+          "median": 1.13,
+          "p95": 4.78,
+          "max": 9.67
+        },
+        "book_ms": {
+          "median": 0.4,
+          "p95": 1.35,
+          "max": 3.87
+        },
+        "pool": {
+          "min": 69,
+          "median": 69,
+          "max": 69
+        },
+        "families": {
+          "clear": 205,
+          "reclaim": 112,
+          "recover": 34,
+          "hunt": 536,
+          "head": 95,
+          "guard": 59,
+          "escort": 69,
+          "supply": 27,
+          "interrupt": 111,
+          "rescue": 43,
+          "capture": 75,
+          "open": 63,
+          "drive": 71
+        },
+        "boards_with": {
+          "start": 0,
+          "clear": 205,
+          "head": 95,
+          "fight": 281,
+          "twice": 0,
+          "short": 0
+        }
+      },
+      "Veteran": {
+        "plan_ms": {
+          "median": 0.46,
+          "p95": 1.51,
+          "max": 4.15
+        },
+        "book_ms": {
+          "median": 0,
+          "p95": 0,
+          "max": 0.02
+        },
+        "pool": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "families": {},
+        "boards_with": {
+          "start": 0,
+          "clear": 0,
+          "head": 0,
+          "fight": 0,
+          "twice": 0,
+          "short": 300
+        }
+      },
+      "Elite": {
+        "plan_ms": {
+          "median": 0.44,
+          "p95": 1.01,
+          "max": 3.09
+        },
+        "book_ms": {
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "pool": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "families": {},
+        "boards_with": {
+          "start": 0,
+          "clear": 0,
+          "head": 0,
+          "fight": 0,
+          "twice": 0,
+          "short": 300
+        }
+      },
+      "Master": {
+        "plan_ms": {
+          "median": 0.19,
+          "p95": 0.52,
+          "max": 3.15
+        },
+        "book_ms": {
+          "median": 0,
+          "p95": 0,
+          "max": 0.07
+        },
+        "pool": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "families": {},
+        "boards_with": {
+          "start": 0,
+          "clear": 0,
+          "head": 0,
+          "fight": 0,
+          "twice": 0,
+          "short": 300
+        }
+      },
+      "Grandmaster": {
+        "plan_ms": {
+          "median": 0.19,
+          "p95": 0.85,
+          "max": 2.33
+        },
+        "book_ms": {
+          "median": 0,
+          "p95": 0,
+          "max": 0.01
+        },
+        "pool": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "families": {},
+        "boards_with": {
+          "start": 0,
+          "clear": 0,
+          "head": 0,
+          "fight": 0,
+          "twice": 0,
+          "short": 300
+        }
+      },
+      "Legend": {
+        "plan_ms": {
+          "median": 0.2,
+          "p95": 0.59,
+          "max": 2.39
+        },
+        "book_ms": {
+          "median": 0,
+          "p95": 0,
+          "max": 0.04
+        },
+        "pool": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "families": {},
+        "boards_with": {
+          "start": 0,
+          "clear": 0,
+          "head": 0,
+          "fight": 0,
+          "twice": 0,
+          "short": 300
+        }
+      }
+    }
+  }
+}

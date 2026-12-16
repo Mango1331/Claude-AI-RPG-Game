@@ -227,6 +227,21 @@ export function routePlanner(s,content,{mode='foot',prefer='fast'}={}){
         const saved=s.scene?.passage;
         if(saved && mode!=='foot')return null;
         if(saved && saved.at===at && at===s.scene.at && knownPlace(s,to) && knownPlace(s,saved.to)){
+            // No arc to project. Keep the two distances in minutes on
+            // this same track. A second reversal adds the unwalked tail
+            // of the previous direction, never a new quote from the halt.
+            const kind=saved.path?.split('/').find(k=>['wild','overland','estimate'].includes(k));
+            if(kind && knownPlace(s,saved.from)){
+                const origin=end(s,saved.from);
+                const back=saved.from===to || (origin.centre && origin.town===to);
+                if(back && to!==saved.to){
+                    const minutes=(saved.tail??0)+saved.paid;
+                    return {...itinerary(saved.to,to,[{kind,minutes}]),tail:saved.total-saved.paid};
+                }
+                if(to===saved.to && saved.tail!=null){
+                    return {...itinerary(saved.from,to,[{kind,minutes:saved.total}],saved.paid),tail:saved.tail};
+                }
+            }
             // An uncharted trip to an address can end at its town gate.
             // Credit the same outstanding approach, even without an arc.
             if(saved.path==='estimate' && settlementOf(s,saved.to)===to)
@@ -251,5 +266,5 @@ export function passageAt(plan,at,minutes){
     const steps=plan.legs.every(l=>l.kind==='road'||l.kind==='town') && plan.legs.map(l=>
         l.kind==='town'?['town',l.km,0,1,l.minutes]:[l.index,l.reverse,l.lo??0,l.hi??1,l.minutes]);
     return {at,from:plan.from,to:plan.to,total:plan.total,path:signature(plan),paid:Math.min(plan.total,plan.paid+minutes),
-        ...(steps?{steps}:{})};
+        ...(steps?{steps}:{}),...(plan.tail!=null?{tail:plan.tail}:{})};
 }

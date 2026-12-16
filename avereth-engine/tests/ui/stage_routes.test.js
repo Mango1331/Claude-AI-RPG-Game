@@ -207,3 +207,58 @@ test('Atlas III · alternative paths and vehicles use only legal links',async()=
         if(journey)assert.ok(journey.legs.every(l=>ways[l.type]?.coach));
     }
 });
+
+test('Atlas III · estimated way back preserves paid minutes, including a second reversal and reload',async()=>{
+    const g=await sample(),start=g.state().clock.minute;
+    const dest='town.matwick',home='loc.alderwatch';
+    inject(g,[address(dest)]);
+    assert.equal(option(g.state(),dest).minutes,300);
+    try{
+        const halt=async(id,minutes)=>{
+            c.rules.pulse.force={open:false};
+            await say(g,'I set out for '+id+'.',{type:'go',to:id});
+            await g.reply('A collapsed footbridge halts you.',{
+                expected:{1:{arrived:false,at:null,with:null}},deltas:[{type:'time',during:'travel',minutes,seq:1}]});
+            g.chat=JSON.parse(JSON.stringify(g.chat));
+            return foldChat(g.chat).state;
+        };
+        let s=await halt(dest,93);
+        assert.equal(option(s,home).minutes,93);
+        assert.equal(travelPlan(s,c,s.scene.at,from).minutes,93);
+        assert.equal(option(s,dest).minutes,207);
+        assert.equal(ride(s,home),null);
+        s=await halt(home,22);
+        assert.equal(option(s,home).minutes,71);
+        assert.equal(option(s,dest).minutes,229);
+        assert.equal(ride(s,dest),null);
+        await say(g,'I head to Matwick after all.',{type:'go',to:dest});
+        await g.reply('You enter Matwick.',{expected:{1:{arrived:true,at:dest,with:null}},deltas:[]});
+        assert.equal(g.state().clock.minute-start,344);
+        assert.equal(g.state().scene.at,dest);
+    }finally{c.rules.pulse.force=null;}
+});
+for(const pulse of [true,false])test('Atlas III · crossing the pass assigns only the realm of the stop · '+(pulse?'PULSE':'report'),async()=>{
+    const g=await sample(),dest='loc.glassmere',land='realm.caelreth';
+    const report=id=>({t:'place.updated',d:{id,set:{known:'reported'}}});
+    inject(g,[address('town.pippin'),address('town.roofmarket'),report(land),
+        ...Object.values(g.state().places).filter(p=>p.realm===land && p.kind==='settlement').map(p=>report(p.id))]);
+    assert.ok(!projectAtlas(g.state(),c,index).visited.has('cael'));
+    try{
+        if(!pulse)c.rules.pulse.force={open:false};
+        await say(g,'I walk to Glassmere.',{type:'go',to:dest});
+        if(pulse)assert.equal(outcomeOf(g).auth.pulse.road.site.after,172);
+        await g.reply('The road is blocked.',{expected:{1:{arrived:false,at:null,with:null}},
+            deltas:[{type:'time',during:'travel',minutes:172,seq:1}]});
+        const s=foldChat(JSON.parse(JSON.stringify(g.chat))).state;
+        assert.equal(s.scene.at,land);
+        assert.equal(s.scene.location,land);
+        assert.equal(s.scene.passage.paid,172);
+        assert.equal(option(s,dest).minutes,43);
+        assert.equal(option(s,'loc.alderwatch').minutes,172);
+        for(const id of [land,'town.roofmarket',dest])assert.equal(s.places[id].known,'reported');
+        const m=projectAtlas(s,c,index);
+        assert.ok(!m.visited.has('cael'));
+        assert.ok(!m.db['cael-06c']);
+        assert.doesNotMatch(JSON.stringify(outcomeOf(g).auth.pulse),/cael-/);
+    }finally{c.rules.pulse.force=null;}
+});

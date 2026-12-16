@@ -74,7 +74,7 @@ export function travelTimeEvents(s, content, minutes, travellers = ['pc']) {
  * with him). Pure: the caller emits them in order.
  * @param {{to: string, party?: string[], from?: string, journey?: string|null, c?: boolean}} o
  */
-export function arrivalEvents(s, content, { to, party = [], from = s.scene.at, journey = null, c = true }) {
+export function arrivalEvents(s, content, { to, party = [], from = s.scene.at, journey = null, c = true, transitRealm = false }) {
     const events = [];
     const returning = s.scene.history?.at(-1) === to && sameSettlement(s, from, to) && !trueDungeonOf(s, to) && !trueDungeonOf(s, from);
     // whoever does not come along stays at the place he leaves (entity.at); a living creature stays where it was (entity.left).
@@ -99,7 +99,7 @@ export function arrivalEvents(s, content, { to, party = [], from = s.scene.at, j
         if (waiting || stayed) events.push({ t: 'scene.entered', d: { id: member.who, band: 'SHORT' } });
     }
     if(c)events.push(...cityDirectory(s,to));
-    events.push(...visitEvents(s, to), ...reachedEvents(s, to));
+    if(!transitRealm)events.push(...visitEvents(s, to), ...reachedEvents(s, to));
     // he set off on a quest's journey (a GO while its people were with him) and has left the settlement: it has begun
     const trip = journey && s.quests?.[journey];
     const begun = trip?.status === 'active' && !trip.journey && settlementOf(s, from) !== settlementOf(s, to) ? trip.id : null;

@@ -30,9 +30,18 @@ export function roadSection(plan,after){
         const t=lo+(hi-lo)*elapsed/leg.minutes;
         const arc=Math.round((leg.reverse?1-t:t)*10000);
         const area=roads[leg.index][5].findLast(([start])=>start<=arc)?.[1];
-        return {type,area};
+        return {type,area,land:leg.land};
     }
     return {};
+}
+
+// The printed leg owns the border crossing. A neighbouring polygon
+// sampled near the pass may already be on the other side.
+export function roadRealm(s,plan,after){
+    if(!plan || !(after>0))return;
+    const {land}=roadSection(plan,after);
+    const id=atlasPlaces.get(land)?.realm;
+    if(s.places[id]?.kind==='realm' && knownPlace(s,id))return id;
 }
 
 // Risk and wild species inform weights privately. Only an already visited,
@@ -50,9 +59,9 @@ export function roadEvidence(s,plan){
         }else if(p.atlas)visited.set(p.atlas,p.id);
     }
     return after=>{
-        const {type,area}=roadSection(plan,after);
+        const {type,area,land}=roadSection(plan,after);
         const row=atlasPlaces.get(area);
-        const at=visited.get(area)||visited.get(row?.up);
+        const at=row?.realm===atlasPlaces.get(land)?.realm && (visited.get(area)||visited.get(row?.up));
         const profiles=at?populationsOf(s,at):regionalProfiles(area);
         const native=profiles.find(p=>!p.regional)||profiles[0];
         const risk=row?.risk??2;

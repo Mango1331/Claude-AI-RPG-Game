@@ -72,12 +72,17 @@ export function projectAtlas(state, content, index) {
         if (o.up) (children[o.up] ??= []).push(o.id);
     }
     for (const o of index.all) if (['world','realm'].includes(o.t)) attach(o);
+    // A bare realm can be the anonymous host of a road stop. Presence
+    // and recent scene history alone must not unlock that country's plate.
+    const onRoad=state.scene.passage && state.places[here]?.kind==='realm';
     function bind(p, id) {
         if (!id) return;
         links.set(p.id, id);
         seen.add(id);
         if (!reverse.has(id) || p.here) reverse.set(id, p.id);
-        if (p.here || p.visited || (p.kind === 'settlement' && settlementVisited(state,p.id))) {
+        const visit=p.kind==='realm' ? (p.here && !onRoad) || state.places[p.id]?.known==='visited' || state.places[p.id]?.visited
+            : p.here || p.visited || (p.kind === 'settlement' && settlementVisited(state,p.id));
+        if (visit) {
             for (const k of fixed(id)) visited.add(k);
         }
         return id;
@@ -126,7 +131,7 @@ export function projectAtlas(state, content, index) {
     // Older campaigns can have a place attached only to a realm. Show
     // its actual country, and keep the exact saved name at the edge.
     const currentLand = here && landOf(entries.get(here));
-    if (currentLand) visited.add(currentLand);
+    if (currentLand && !onRoad) visited.add(currentLand);
     for (const o of index.all) {
         const land = fixed(o.id)[1];
         if (!visited.has(land)) continue;

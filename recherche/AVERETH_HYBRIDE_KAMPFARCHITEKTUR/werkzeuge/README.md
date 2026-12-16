@@ -1,0 +1,34 @@
+# Werkzeuge
+
+[← Übersicht](../README.md)
+
+Alle Skripte sind reines Node (ESM, keine Abhängigkeiten) und laufen **offline**: keine Modellaufrufe, kein Netz, keine Änderung an den Repos. Die Pfade am Dateianfang zeigen auf die Arbeitskopien dieser Forschung und müssen für einen Nachlauf angepasst werden:
+
+| Platzhalter im Code | Bedeutung |
+|---|---|
+| `/home/user/hc/avereth-engine` | Checkout von `experiment/hybrid-combat-architecture` |
+| `/home/user/a0/avereth-engine` | Checkout von .302 (`8a79798b`) |
+| `…/scratchpad/analysis/p298/avereth-engine` | `git archive 8ba56b4e` (.298), mit dem die II-B-Aufnahmen reproduzierbar sind |
+| `…/scratchpad/analysis/measure/` | Ordner `messung/` und die erzeugten `turns.<quelle>.json` |
+
+| Skript | Zweck | Ausgabe |
+|---|---|---|
+| `messung/lib.mjs` | Quellen (II-B, Fixtures), Laden, Aufruf-Sammler (`ENGINE=` wählt den Produktcode) | – |
+| `messung/steps.mjs` | Prüfung „ein bezahlter Aufruf ↔ genau eine Eingabe“ in den II-B-Aufnahmen | Konsole |
+| `messung/turns.mjs` | Kampfzug-Tabelle je Quelle inkl. X-Kontrafaktum (aufgezeichnete Antwort vs. `nothing` durch die Produkt-Extraktion) | `turns.<quelle>.json` |
+| `messung/aggregate.mjs` | R7-Auswertung (Aufrufe, Zeiten, X-Ausbeute, Varianten A1–B3) | `results.json` = [`daten/r7_kampfzuege_ergebnis.json`](../daten/r7_kampfzuege_ergebnis.json) |
+| `messung/engineside.mjs`, `messung/perf.mjs` | Engine-eigene Buchungen; Engine-Zeiten | [`daten/r7_engine_buchungen.json`](../daten/r7_engine_buchungen.json), [`daten/r7_perf.json`](../daten/r7_perf.json) |
+| `cue_replay2.mjs` | wendet den **echten** `combatCue` des Experiments auf jede archivierte Kampfeingabe an (je Modus), verbindet mit `turns.*.json`, misst `combat_since`-Blöcke | [`daten/kampfregie_replay_zeilen.json`](../daten/kampfregie_replay_zeilen.json), [`daten/kampfregie_replay_ergebnis.json`](../daten/kampfregie_replay_ergebnis.json) |
+| `drive.mjs` | treibt einen echten Fixture-Kampf (`s07_kampf:75`, `s09_party:31` …) mit HUD-Eingaben durch den Produktpfad, je Modus, Mock-LLM | Konsole |
+
+Die SillyTavern-Probe liegt im Experimentierbranch: `avereth-engine/tools/st_live/kampfregie_probe.mjs`. Aufruf nur in der markierten Sandbox:
+
+```bash
+node tools/st_live/isolated.mjs --mode base
+```
+
+```bash
+AVERETH_ST_DIR=/tmp/avereth-st-sandbox/SillyTavern AVERETH_ST_OUT=/tmp/avereth-st-sandbox/out/kampfregie node tools/st_live/kampfregie_probe.mjs
+```
+
+Ergebnis: [`daten/sandbox_probe_ergebnis.json`](../daten/sandbox_probe_ergebnis.json).

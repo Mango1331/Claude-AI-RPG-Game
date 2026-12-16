@@ -1,0 +1,413 @@
+{
+  "checks": {
+    "hybridAskOffered": true,
+    "hybridLocalNoModel": true,
+    "hybridLocalBooked": true,
+    "hybridBeatTold": true,
+    "hybridPromptCarriesUntold": true,
+    "hybridEndTold": true,
+    "hybridReload": true,
+    "mechanicalNoModel": true,
+    "mechanicalEndLocal": true,
+    "mechanicalReload": true,
+    "askTold": true,
+    "askNotSticky": true,
+    "narratedAsProduct": true,
+    "noKeyInBrowser": true,
+    "noUnexpectedBrowserError": true
+  },
+  "details": {
+    "hybrid-r1": {
+      "n": 77,
+      "errors": 0,
+      "encounter": true,
+      "round": 2,
+      "foes": [
+        [
+          "mon.old_crown_catacombs_c1_l2_e2",
+          272
+        ]
+      ],
+      "xp": 880,
+      "local": {
+        "v": 1,
+        "mode": "hybrid",
+        "reason": "local",
+        "ms": 2
+      },
+      "beats": [],
+      "userHidden": true,
+      "after": [
+        {
+          "system": true,
+          "panel": true,
+          "head": "```\n[SYSTEM // KAMPF — Runde ohne Erzählung]\nCOMBAT START\nInitiative: Ossuary Lord 24 · Al"
+        }
+      ],
+      "extraction": null,
+      "askVisible": true,
+      "ms": {
+        "booked": 1346,
+        "film": 2233,
+        "idle": 5274,
+        "world": 5491
+      },
+      "narrator": 0,
+      "extract": 0,
+      "since": false,
+      "beatLine": null,
+      "sinceBlock": null
+    },
+    "hybrid-r2": {
+      "n": 79,
+      "errors": 0,
+      "encounter": true,
+      "round": 3,
+      "foes": [
+        [
+          "mon.old_crown_catacombs_c1_l2_e2",
+          104
+        ]
+      ],
+      "xp": 880,
+      "local": null,
+      "beats": [
+        "champion:mon.old_crown_catacombs_c1_l2_e2"
+      ],
+      "userHidden": false,
+      "after": [
+        {
+          "system": false,
+          "panel": false,
+          "head": "Fire crossed the low hall and the dark answered with claws; Alaric held his ground and dre"
+        }
+      ],
+      "extraction": "applied",
+      "askVisible": true,
+      "ms": {
+        "booked": 1502,
+        "film": 2206,
+        "idle": 8850,
+        "world": 8854
+      },
+      "narrator": 1,
+      "extract": 1,
+      "since": true,
+      "beatLine": "COMBAT BEAT (why this round is told; no order): Ossuary Lord (boss) is badly hurt. How those involved take it is the narrator's to show, within the resolved steps.",
+      "sinceBlock": "COMBAT SINCE THE LAST REPLY — one turn of his (rounds 1–2), resolved by the engine and already shown on the stage; no reply has told them (binding: these steps, this damage († defeated) and no others; fold them into one or two sentences as what has happened, never again blow by blow, then go on with this turn):\n- R1: Ossuary Lord sprints 2 → 1 → 0 · Alaric Flame Lance -> Ossuary Lord 161 (MP 451->437) · Ossen Flame Lance -> Ossuary Lord 107\n- R2: Ossuary Lord moves 0 → -1 · Ossuary Lord Rending claws -> Ossen 89\nCOMBAT BEAT (why this round is told; no order): Ossuary Lord (boss) is badly hurt. How those involved take it is the narrator's to show, within the resolved steps."
+    },
+    "hybrid-r3": {
+      "n": 81,
+      "errors": 0,
+      "encounter": false,
+      "round": null,
+      "foes": [],
+      "xp": 685,
+      "local": null,
+      "beats": [
+        "closing",
+        "growth"
+      ],
+      "userHidden": false,
+      "after": [
+        {
+          "system": false,
+          "panel": false,
+          "head": "Fire crossed the low hall and the dark answered with claws; Alaric held his ground and dre"
+        }
+      ],
+      "extraction": "applied",
+      "askVisible": true,
+      "ms": {
+        "booked": 2004,
+        "film": 2453,
+        "idle": 8122,
+        "world": 8126
+      },
+      "narrator": 3,
+      "extract": 1,
+      "since": false,
+      "beatLine": "COMBAT BEAT (why this round is told; no order): the fight is over; a development of his is booked or offered. How those involved take it is the narrator's to show, within the resolved steps.",
+      "sinceBlock": null
+    },
+    "hybrid-reload": {
+      "before": 81,
+      "after": 81,
+      "errors": 0
+    },
+    "mechanical-r1": {
+      "n": 33,
+      "errors": 0,
+      "encounter": true,
+      "round": 2,
+      "foes": [
+        [
+          "mon.creaturegnashers_small_1",
+          0
+        ],
+        [
+          "mon.creaturegnashers_small_2",
+          0
+        ],
+        [
+          "mon.creaturegnashers_small_3",
+          10
+        ],
+        [
+          "mon.creaturegnasher_scarred",
+          0
+        ]
+      ],
+      "xp": 0,
+      "local": {
+        "v": 1,
+        "mode": "mechanical",
+        "reason": "local",
+        "ms": 5
+      },
+      "beats": [],
+      "userHidden": true,
+      "after": [
+        {
+          "system": true,
+          "panel": true,
+          "head": "```\n[SYSTEM // KAMPF — Runde ohne Erzählung (mechanisch)]\nCOMBAT START\nInitiative: Sera 15"
+        }
+      ],
+      "extraction": null,
+      "askVisible": true,
+      "ms": {
+        "booked": 974,
+        "film": 1750,
+        "idle": 4904,
+        "world": 4908
+      },
+      "narrator": 0,
+      "extract": 0,
+      "since": false,
+      "beatLine": null,
+      "sinceBlock": null
+    },
+    "mechanical-r2": {
+      "n": 35,
+      "errors": 0,
+      "encounter": false,
+      "round": null,
+      "foes": [],
+      "xp": 4,
+      "local": {
+        "v": 1,
+        "mode": "mechanical",
+        "reason": "local",
+        "beats": [
+          {
+            "id": "closing",
+            "text": "the fight is over",
+            "beat": "closing"
+          }
+        ],
+        "ms": 2
+      },
+      "beats": [],
+      "userHidden": true,
+      "after": [
+        {
+          "system": true,
+          "panel": true,
+          "head": "```\n[SYSTEM // KAMPF — Runde ohne Erzählung (mechanisch)]\n— Round 2 —\nAlaric: Arcane Wave "
+        }
+      ],
+      "extraction": null,
+      "askVisible": true,
+      "ms": {
+        "booked": 1037,
+        "film": 1665,
+        "idle": 3910,
+        "world": 4005
+      },
+      "narrator": 0,
+      "extract": 0,
+      "since": false,
+      "beatLine": null,
+      "sinceBlock": null
+    },
+    "mechanical-reload": {
+      "before": 35,
+      "after": 35,
+      "errors": 0
+    },
+    "hybrid-ask-r1": {
+      "n": 77,
+      "errors": 0,
+      "encounter": true,
+      "round": 2,
+      "foes": [
+        [
+          "mon.old_crown_catacombs_c1_l2_e2",
+          272
+        ]
+      ],
+      "xp": 880,
+      "local": null,
+      "beats": [],
+      "userHidden": false,
+      "after": [
+        {
+          "system": false,
+          "panel": false,
+          "head": "Fire crossed the low hall and the dark answered with claws; Alaric held his ground and dre"
+        }
+      ],
+      "extraction": "applied",
+      "askVisible": true,
+      "ms": {
+        "booked": 1437,
+        "film": 2220,
+        "idle": 9025,
+        "world": 9109
+      },
+      "narrator": 1,
+      "extract": 1,
+      "since": false,
+      "beatLine": null,
+      "sinceBlock": null
+    },
+    "hybrid-ask-r2": {
+      "n": 79,
+      "errors": 0,
+      "encounter": true,
+      "round": 3,
+      "foes": [
+        [
+          "mon.old_crown_catacombs_c1_l2_e2",
+          104
+        ]
+      ],
+      "xp": 880,
+      "local": null,
+      "beats": [
+        "champion:mon.old_crown_catacombs_c1_l2_e2"
+      ],
+      "userHidden": false,
+      "after": [
+        {
+          "system": false,
+          "panel": false,
+          "head": "Fire crossed the low hall and the dark answered with claws; Alaric held his ground and dre"
+        }
+      ],
+      "extraction": "applied",
+      "askVisible": true,
+      "ms": {
+        "booked": 1939,
+        "film": 2688,
+        "idle": 9213,
+        "world": 9281
+      },
+      "narrator": 1,
+      "extract": 1,
+      "since": false,
+      "beatLine": "COMBAT BEAT (why this round is told; no order): Ossuary Lord (boss) is badly hurt. How those involved take it is the narrator's to show, within the resolved steps.",
+      "sinceBlock": null
+    },
+    "narrated-r1": {
+      "n": 77,
+      "errors": 0,
+      "encounter": true,
+      "round": 2,
+      "foes": [
+        [
+          "mon.old_crown_catacombs_c1_l2_e2",
+          272
+        ]
+      ],
+      "xp": 880,
+      "local": null,
+      "beats": [],
+      "userHidden": false,
+      "after": [
+        {
+          "system": false,
+          "panel": false,
+          "head": "Fire crossed the low hall and the dark answered with claws; Alaric held his ground and dre"
+        }
+      ],
+      "extraction": "applied",
+      "askVisible": false,
+      "ms": {
+        "booked": 1590,
+        "film": 2436,
+        "idle": 8414,
+        "world": 8534
+      },
+      "narrator": 1,
+      "extract": 1,
+      "since": false,
+      "beatLine": null,
+      "sinceBlock": null
+    }
+  },
+  "pageErrors": [],
+  "calls": [
+    {
+      "purpose": "narrator",
+      "finished": true,
+      "durationMs": 28
+    },
+    {
+      "purpose": "extract",
+      "finished": true,
+      "durationMs": 300
+    },
+    {
+      "purpose": "narrator",
+      "finished": true,
+      "durationMs": 0
+    },
+    {
+      "purpose": "narrator",
+      "finished": true,
+      "durationMs": 0
+    },
+    {
+      "purpose": "narrator",
+      "finished": true,
+      "durationMs": 26
+    },
+    {
+      "purpose": "extract",
+      "finished": true,
+      "durationMs": 301
+    },
+    {
+      "purpose": "narrator",
+      "finished": true,
+      "durationMs": 27
+    },
+    {
+      "purpose": "extract",
+      "finished": true,
+      "durationMs": 301
+    },
+    {
+      "purpose": "narrator",
+      "finished": true,
+      "durationMs": 25
+    },
+    {
+      "purpose": "extract",
+      "finished": true,
+      "durationMs": 301
+    },
+    {
+      "purpose": "narrator",
+      "finished": true,
+      "durationMs": 28
+    },
+    {
+      "purpose": "extract",
+      "finished": true,
+      "durationMs": 301
+    }
+  ]
+}

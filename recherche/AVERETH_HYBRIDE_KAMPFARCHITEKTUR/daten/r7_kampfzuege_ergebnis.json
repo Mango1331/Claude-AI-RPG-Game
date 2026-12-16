@@ -1,0 +1,6085 @@
+{
+ "generated": "2026-12-16T12:48:51.843Z",
+ "engineForReplay": "product .298 (8ba56b4e, git archive) for X counterfactual replays; reader/projection from A0 .302",
+ "datasets": {
+  "IIB_298": {
+   "sources": [
+    "iib.mara",
+    "iib.linn",
+    "iib.ivo"
+   ],
+   "builds": [
+    "4.3.0-c.6.6.298"
+   ],
+   "turns": 146,
+   "combatTurns": 18,
+   "fights": 10,
+   "byCat": {
+    "start": 4,
+    "mid": 3,
+    "end": 5,
+    "start_end": 5,
+    "start_by_reply": 1
+   },
+   "byInput": {
+    "hud_generated": 17,
+    "free": 1
+   },
+   "byHudKind": {
+    "attack": 14,
+    "flee": 2,
+    "skill": 1
+   },
+   "party": {
+    "party": 1,
+    "solo": 17
+   },
+   "foes": {
+    "humanoid": 8,
+    "beast": 10
+   },
+   "foeTypes": {
+    "normal": 17,
+    "elite": 1
+   },
+   "negotiation": 0,
+   "turnsPerFight": {
+    "n": 10,
+    "sum": 17,
+    "median": 2,
+    "p90": 3,
+    "max": 3
+   },
+   "fightsByLength": {
+    "1": 5,
+    "2": 3,
+    "3": 2
+   },
+   "calls": {
+    "combat": {
+     "planner": {
+      "calls": 1,
+      "ms": {
+       "n": 1,
+       "sum": 1699,
+       "median": 1699,
+       "p90": 1699,
+       "max": 1699
+      },
+      "prompt": {
+       "n": 1,
+       "sum": 14932,
+       "median": 14932,
+       "p90": 14932,
+       "max": 14932
+      },
+      "completion": {
+       "n": 1,
+       "sum": 148,
+       "median": 148,
+       "p90": 148,
+       "max": 148
+      },
+      "cached": 13120,
+      "usd": 0.000641,
+      "repairs": 0
+     },
+     "narrator": {
+      "calls": 18,
+      "ms": {
+       "n": 18,
+       "sum": 120207,
+       "median": 4683,
+       "p90": 11629,
+       "max": 23662
+      },
+      "prompt": {
+       "n": 18,
+       "sum": 235861,
+       "median": 12955,
+       "p90": 13950,
+       "max": 14540
+      },
+      "completion": {
+       "n": 18,
+       "sum": 7572,
+       "median": 411,
+       "p90": 516,
+       "max": 535
+      },
+      "cached": 97984,
+      "usd": 0.011201,
+      "repairs": 0
+     },
+     "extractor": {
+      "calls": 18,
+      "ms": {
+       "n": 18,
+       "sum": 71447,
+       "median": 2332,
+       "p90": 5127,
+       "max": 30563
+      },
+      "prompt": {
+       "n": 18,
+       "sum": 210978,
+       "median": 11621,
+       "p90": 12179,
+       "max": 12832
+      },
+      "completion": {
+       "n": 18,
+       "sum": 3114,
+       "median": 127,
+       "p90": 397,
+       "max": 455
+      },
+      "cached": 151424,
+      "usd": 0.009283,
+      "repairs": 0
+     }
+    },
+    "story": {
+     "planner": {
+      "calls": 39,
+      "ms": {
+       "n": 39,
+       "sum": 114794,
+       "median": 1471,
+       "p90": 3734,
+       "max": 22429
+      },
+      "prompt": {
+       "n": 39,
+       "sum": 599919,
+       "median": 15514,
+       "p90": 16056,
+       "max": 16370
+      },
+      "completion": {
+       "n": 39,
+       "sum": 4122,
+       "median": 67,
+       "p90": 295,
+       "max": 424
+      },
+      "cached": 358336,
+      "usd": 0.025597,
+      "repairs": 0
+     },
+     "narrator": {
+      "calls": 88,
+      "ms": {
+       "n": 88,
+       "sum": 692032,
+       "median": 4975,
+       "p90": 13523,
+       "max": 50578
+      },
+      "prompt": {
+       "n": 88,
+       "sum": 1204134,
+       "median": 13734,
+       "p90": 14916,
+       "max": 15946
+      },
+      "completion": {
+       "n": 88,
+       "sum": 42605,
+       "median": 470,
+       "p90": 663,
+       "max": 808
+      },
+      "cached": 250688,
+      "usd": 0.058162,
+      "repairs": 0
+     },
+     "extractor": {
+      "calls": 88,
+      "ms": {
+       "n": 88,
+       "sum": 451239,
+       "median": 3571,
+       "p90": 8308,
+       "max": 46984
+      },
+      "prompt": {
+       "n": 88,
+       "sum": 1081293,
+       "median": 12344,
+       "p90": 13138,
+       "max": 13736
+      },
+      "completion": {
+       "n": 88,
+       "sum": 40286,
+       "median": 393,
+       "p90": 790,
+       "max": 1584
+      },
+      "cached": 704960,
+      "usd": 0.052122,
+      "repairs": 0
+     },
+     "forge": {
+      "calls": 1,
+      "ms": {
+       "n": 1,
+       "sum": 506,
+       "median": 506,
+       "p90": 506,
+       "max": 506
+      },
+      "prompt": {
+       "n": 1,
+       "sum": 344,
+       "median": 344,
+       "p90": 344,
+       "max": 344
+      },
+      "completion": {
+       "n": 1,
+       "sum": 56,
+       "median": 56,
+       "p90": 56,
+       "max": 56
+      },
+      "cached": 0,
+      "usd": 0.000025,
+      "repairs": 0
+     },
+     "party_decision": {
+      "calls": 1,
+      "ms": {
+       "n": 1,
+       "sum": 1640,
+       "median": 1640,
+       "p90": 1640,
+       "max": 1640
+      },
+      "prompt": {
+       "n": 1,
+       "sum": 263,
+       "median": 263,
+       "p90": 263,
+       "max": 263
+      },
+      "completion": {
+       "n": 1,
+       "sum": 39,
+       "median": 39,
+       "p90": 39,
+       "max": 39
+      },
+      "cached": 0,
+      "usd": 0.000018,
+      "repairs": 0
+     }
+    }
+   },
+   "callsByCat": {
+    "start": {
+     "narrator": {
+      "calls": 4,
+      "ms": {
+       "n": 4,
+       "sum": 26712,
+       "median": 5573,
+       "p90": 10611,
+       "max": 12304
+      },
+      "prompt": {
+       "n": 4,
+       "sum": 50950,
+       "median": 12755,
+       "p90": 13261,
+       "max": 13462
+      },
+      "completion": {
+       "n": 4,
+       "sum": 1888,
+       "median": 483,
+       "p90": 522,
+       "max": 526
+      },
+      "cached": 16384,
+      "usd": 0.002471,
+      "repairs": 0
+     },
+     "extractor": {
+      "calls": 4,
+      "ms": {
+       "n": 4,
+       "sum": 7339,
+       "median": 1765,
+       "p90": 2680,
+       "max": 2950
+      },
+      "prompt": {
+       "n": 4,
+       "sum": 46052,
+       "median": 11418,
+       "p90": 11950,
+       "max": 12143
+      },
+      "completion": {
+       "n": 4,
+       "sum": 688,
+       "median": 186,
+       "p90": 229,
+       "max": 242
+      },
+      "cached": 37760,
+      "usd": 0.002023,
+      "repairs": 0
+     }
+    },
+    "mid": {
+     "narrator": {
+      "calls": 3,
+      "ms": {
+       "n": 3,
+       "sum": 12417,
+       "median": 4820,
+       "p90": 4881,
+       "max": 4896
+      },
+      "prompt": {
+       "n": 3,
+       "sum": 38418,
+       "median": 12528,
+       "p90": 13212,
+       "max": 13383
+      },
+      "completion": {
+       "n": 3,
+       "sum": 1235,
+       "median": 353,
+       "p90": 499,
+       "max": 535
+      },
+      "cached": 26752,
+      "usd": 0.001814,
+      "repairs": 0
+     },
+     "extractor": {
+      "calls": 3,
+      "ms": {
+       "n": 3,
+       "sum": 6287,
+       "median": 1041,
+       "p90": 3809,
+       "max": 4501
+      },
+      "prompt": {
+       "n": 3,
+       "sum": 34881,
+       "median": 11572,
+       "p90": 11973,
+       "max": 12073
+      },
+      "completion": {
+       "n": 3,
+       "sum": 103,
+       "median": 36,
+       "p90": 44,
+       "max": 46
+      },
+      "cached": 28416,
+      "usd": 0.001456,
+      "repairs": 0
+     }
+    },
+    "end": {
+     "narrator": {
+      "calls": 5,
+      "ms": {
+       "n": 5,
+       "sum": 49482,
+       "median": 6915,
+       "p90": 18733,
+       "max": 23662
+      },
+      "prompt": {
+       "n": 5,
+       "sum": 64956,
+       "median": 12984,
+       "p90": 13367,
+       "max": 13558
+      },
+      "completion": {
+       "n": 5,
+       "sum": 1799,
+       "median": 345,
+       "p90": 422,
+       "max": 468
+      },
+      "cached": 35968,
+      "usd": 0.003023,
+      "repairs": 0
+     },
+     "extractor": {
+      "calls": 5,
+      "ms": {
+       "n": 5,
+       "sum": 42635,
+       "median": 3792,
+       "p90": 20972,
+       "max": 30563
+      },
+      "prompt": {
+       "n": 5,
+       "sum": 58080,
+       "median": 11620,
+       "p90": 12013,
+       "max": 12264
+      },
+      "completion": {
+       "n": 5,
+       "sum": 937,
+       "median": 77,
+       "p90": 392,
+       "max": 443
+      },
+      "cached": 37952,
+      "usd": 0.002574,
+      "repairs": 0
+     }
+    },
+    "start_end": {
+     "narrator": {
+      "calls": 5,
+      "ms": {
+       "n": 5,
+       "sum": 24658,
+       "median": 4134,
+       "p90": 7500,
+       "max": 9470
+      },
+      "prompt": {
+       "n": 5,
+       "sum": 68681,
+       "median": 13884,
+       "p90": 14365,
+       "max": 14540
+      },
+      "completion": {
+       "n": 5,
+       "sum": 2160,
+       "median": 423,
+       "p90": 490,
+       "max": 490
+      },
+      "cached": 9664,
+      "usd": 0.003272,
+      "repairs": 0
+     },
+     "extractor": {
+      "calls": 5,
+      "ms": {
+       "n": 5,
+       "sum": 11526,
+       "median": 2614,
+       "p90": 2731,
+       "max": 2773
+      },
+      "prompt": {
+       "n": 5,
+       "sum": 60117,
+       "median": 12112,
+       "p90": 12546,
+       "max": 12832
+      },
+      "completion": {
+       "n": 5,
+       "sum": 931,
+       "median": 186,
+       "p90": 329,
+       "max": 377
+      },
+      "cached": 37824,
+      "usd": 0.002658,
+      "repairs": 0
+     }
+    },
+    "start_by_reply": {
+     "planner": {
+      "calls": 1,
+      "ms": {
+       "n": 1,
+       "sum": 1699,
+       "median": 1699,
+       "p90": 1699,
+       "max": 1699
+      },
+      "prompt": {
+       "n": 1,
+       "sum": 14932,
+       "median": 14932,
+       "p90": 14932,
+       "max": 14932
+      },
+      "completion": {
+       "n": 1,
+       "sum": 148,
+       "median": 148,
+       "p90": 148,
+       "max": 148
+      },
+      "cached": 13120,
+      "usd": 0.000641,
+      "repairs": 0
+     },
+     "narrator": {
+      "calls": 1,
+      "ms": {
+       "n": 1,
+       "sum": 6938,
+       "median": 6938,
+       "p90": 6938,
+       "max": 6938
+      },
+      "prompt": {
+       "n": 1,
+       "sum": 12856,
+       "median": 12856,
+       "p90": 12856,
+       "max": 12856
+      },
+      "completion": {
+       "n": 1,
+       "sum": 490,
+       "median": 490,
+       "p90": 490,
+       "max": 490
+      },
+      "cached": 9216,
+      "usd": 0.000621,
+      "repairs": 0
+     },
+     "extractor": {
+      "calls": 1,
+      "ms": {
+       "n": 1,
+       "sum": 3660,
+       "median": 3660,
+       "p90": 3660,
+       "max": 3660
+      },
+      "prompt": {
+       "n": 1,
+       "sum": 11848,
+       "median": 11848,
+       "p90": 11848,
+       "max": 11848
+      },
+      "completion": {
+       "n": 1,
+       "sum": 455,
+       "median": 455,
+       "p90": 455,
+       "max": 455
+      },
+      "cached": 9472,
+      "usd": 0.000572,
+      "repairs": 0
+     }
+    }
+   },
+   "callsPerTurn": {
+    "combat": {
+     "n": 18,
+     "sum": 37,
+     "median": 2,
+     "p90": 2,
+     "max": 3
+    },
+    "story": {
+     "n": 128,
+     "sum": 217,
+     "median": 2,
+     "p90": 3,
+     "max": 3
+    }
+   },
+   "modelMsPerTurn": {
+    "combat": {
+     "n": 18,
+     "sum": 193353,
+     "median": 7738,
+     "p90": 18283,
+     "max": 33854
+    },
+    "story": {
+     "n": 90,
+     "sum": 1260211,
+     "median": 10515,
+     "p90": 27563,
+     "max": 57082
+    }
+   },
+   "share": {
+    "turns": 0.123,
+    "modelMs": {
+     "total": 1453564,
+     "combat": 193353,
+     "share": 0.133
+    },
+    "usd": {
+     "total": 0.157049,
+     "combat": 0.021125,
+     "share": 0.135
+    },
+    "tokens": {
+     "total": 3445666,
+     "combat": 472605,
+     "share": 0.137,
+     "note": "all roles"
+    },
+    "calls": {
+     "total": 254,
+     "combat": 37
+    }
+   },
+   "stepLatency": {
+    "note": "II-B step wall time = UI decision + engine + model calls + ST/browser; player_ms = local stub player (decision) time",
+    "combat_step_ms": {
+     "n": 18,
+     "sum": 671515,
+     "median": 27407,
+     "p90": 46041,
+     "max": 197234
+    },
+    "combat_model_ms": {
+     "n": 18,
+     "sum": 193353,
+     "median": 7738,
+     "p90": 18283,
+     "max": 33854
+    },
+    "combat_nonmodel_nonplayer_ms": {
+     "n": 18,
+     "sum": 239292,
+     "median": 10772,
+     "p90": 22974,
+     "max": 23826
+    },
+    "story_step_ms": {
+     "n": 90,
+     "sum": 3482622,
+     "median": 34859,
+     "p90": 64479,
+     "max": 103924
+    }
+   },
+   "narratorLength": {
+    "combat": {
+     "n": 18,
+     "chars": {
+      "n": 18,
+      "sum": 26685,
+      "median": 1465,
+      "p90": 1744,
+      "max": 1868
+     },
+     "words": {
+      "n": 18,
+      "sum": 4945,
+      "median": 274,
+      "p90": 320,
+      "max": 353
+     }
+    },
+    "story": {
+     "n": 88,
+     "chars": {
+      "n": 88,
+      "sum": 152241,
+      "median": 1716,
+      "p90": 2207,
+      "max": 2608
+     },
+     "words": {
+      "n": 88,
+      "sum": 28292,
+      "median": 320,
+      "p90": 409,
+      "max": 491
+     }
+    },
+    "byCat": {
+     "start": {
+      "n": 4,
+      "chars": {
+       "n": 4,
+       "sum": 5973,
+       "median": 1571,
+       "p90": 1627,
+       "max": 1649
+      },
+      "words": {
+       "n": 4,
+       "sum": 1095,
+       "median": 287,
+       "p90": 301,
+       "max": 307
+      }
+     },
+     "mid": {
+      "n": 3,
+      "chars": {
+       "n": 3,
+       "sum": 4185,
+       "median": 1411,
+       "p90": 1415,
+       "max": 1416
+      },
+      "words": {
+       "n": 3,
+       "sum": 769,
+       "median": 257,
+       "p90": 263,
+       "max": 264
+      }
+     },
+     "end": {
+      "n": 5,
+      "chars": {
+       "n": 5,
+       "sum": 6555,
+       "median": 1277,
+       "p90": 1432,
+       "max": 1513
+      },
+      "words": {
+       "n": 5,
+       "sum": 1229,
+       "median": 242,
+       "p90": 269,
+       "max": 283
+      }
+     },
+     "start_end": {
+      "n": 5,
+      "chars": {
+       "n": 5,
+       "sum": 8104,
+       "median": 1651,
+       "p90": 1779,
+       "max": 1826
+      },
+      "words": {
+       "n": 5,
+       "sum": 1499,
+       "median": 310,
+       "p90": 328,
+       "max": 338
+      }
+     },
+     "start_by_reply": {
+      "n": 1,
+      "chars": {
+       "n": 1,
+       "sum": 1868,
+       "median": 1868,
+       "p90": 1868,
+       "max": 1868
+      },
+      "words": {
+       "n": 1,
+       "sum": 353,
+       "median": 353,
+       "p90": 353,
+       "max": 353
+      }
+     }
+    }
+   },
+   "xYield": {
+    "combat": {
+     "turnsWithX": 18,
+     "reproduced": 18,
+     "zeroAccepted": 11,
+     "zeroAcceptedAndNoRejected": 8,
+     "turnsWithC": 4,
+     "turnsOnlyAorB": 3,
+     "acceptedByType": {
+      "fact.asserted": 3,
+      "thread.set": 3,
+      "scene.position": 2,
+      "scene.awareness": 2,
+      "combat.intent": 2,
+      "entity.created": 1,
+      "scene.entered": 1,
+      "entity.updated": 3,
+      "combat.pending": 1,
+      "object.created": 1,
+      "time.advanced": 1,
+      "memory.recorded": 2,
+      "combat.pending_cleared": 1,
+      "encounter.started": 1,
+      "pulse.outcome": 1
+     },
+     "acceptedByClass": {
+      "b_embellish": 6,
+      "c_hook": 3,
+      "a_derivable": 2,
+      "c_new_entity_object": 8,
+      "c_fight_trigger": 3,
+      "c_social_memory": 2,
+      "engine_default_modified": 1
+     },
+     "rejectedByType": {
+      "position": 7,
+      "quest.ready": 1,
+      "passage": 1,
+      "memory.regard": 1
+     },
+     "rejectedByRule": {
+      "world_rule": 7,
+      "quest_goal": 1,
+      "dungeon_way": 1,
+      "regard_evidence": 1
+     },
+     "rejectedTotal": 10
+    },
+    "story": {
+     "turnsWithX": 88,
+     "reproduced": 88,
+     "zeroAccepted": 9,
+     "zeroAcceptedAndNoRejected": 9,
+     "turnsWithC": 74,
+     "turnsOnlyAorB": 5,
+     "acceptedByType": {
+      "entity.created": 40,
+      "scene.entered": 49,
+      "entity.updated": 56,
+      "scene.tactical": 14,
+      "fact.asserted": 70,
+      "knowledge.gained": 21,
+      "memory.recorded": 74,
+      "pulse.outcome": 58,
+      "offer.created": 7,
+      "thread.set": 44,
+      "scene.position": 17,
+      "scene.awareness": 16,
+      "time.advanced": 13,
+      "place.created": 7,
+      "place.updated": 5,
+      "object.moved": 7,
+      "scene.left": 4,
+      "scene.moved": 2,
+      "overreach.noted": 1,
+      "quest.detailed": 23,
+      "object.created": 4,
+      "scene.concealed": 1,
+      "check.recorded": 3,
+      "dungeon.booked": 8,
+      "fact.ended": 4,
+      "feature.set": 1,
+      "quest.progressed": 2,
+      "offer.closed": 1
+     },
+     "acceptedByClass": {
+      "c_new_entity_object": 202,
+      "b_embellish": 104,
+      "c_social_memory": 75,
+      "engine_default_modified": 58,
+      "other:offer.created": 7,
+      "c_hook": 44,
+      "other:place.created": 7,
+      "other:place.updated": 5,
+      "other:scene.left": 4,
+      "other:scene.moved": 2,
+      "other:overreach.noted": 1,
+      "c_quest_info": 25,
+      "other:scene.concealed": 1,
+      "other:check.recorded": 3,
+      "a_derivable": 8,
+      "other:fact.ended": 4,
+      "other:feature.set": 1,
+      "other:offer.closed": 1
+     },
+     "rejectedByType": {
+      "person.new": 18,
+      "thread": 4,
+      "offer": 1,
+      "bid": 1,
+      "fact": 6,
+      "learn": 2,
+      "passage": 2,
+      "place.reported": 2,
+      "creature.new": 1,
+      "thread.change": 3,
+      "hostile": 2,
+      "quest.detail": 2,
+      "party": 2,
+      "memory.regard": 6,
+      "place": 1,
+      "coin.gift": 1,
+      "object.move": 1,
+      "leave": 2,
+      "quest.ready": 1
+     },
+     "rejectedByRule": {
+      "ambient": 18,
+      "plan_place": 1,
+      "offer": 2,
+      "guild_canon": 3,
+      "anchor_first_contact": 2,
+      "thread_source": 1,
+      "world_rule": 4,
+      "dungeon_way": 4,
+      "dungeon_foe": 1,
+      "thread_change": 3,
+      "attack_commitment": 2,
+      "schema": 2,
+      "guild_quest_detail": 1,
+      "party_decision": 2,
+      "regard_evidence": 5,
+      "guild_payout": 1,
+      "plan_evidence": 2,
+      "party_custody": 1,
+      "anchor_value": 1,
+      "regard_holder": 1,
+      "quest_goal": 1
+     },
+     "rejectedTotal": 58
+    },
+    "byCat": {
+     "start": {
+      "turnsWithX": 4,
+      "reproduced": 4,
+      "zeroAccepted": 2,
+      "zeroAcceptedAndNoRejected": 0,
+      "turnsWithC": 0,
+      "turnsOnlyAorB": 2,
+      "acceptedByType": {
+       "combat.intent": 1,
+       "fact.asserted": 1
+      },
+      "acceptedByClass": {
+       "a_derivable": 1,
+       "b_embellish": 1
+      },
+      "rejectedByType": {
+       "position": 7
+      },
+      "rejectedByRule": {
+       "world_rule": 7
+      },
+      "rejectedTotal": 7
+     },
+     "mid": {
+      "turnsWithX": 3,
+      "reproduced": 3,
+      "zeroAccepted": 3,
+      "zeroAcceptedAndNoRejected": 3,
+      "turnsWithC": 0,
+      "turnsOnlyAorB": 0,
+      "acceptedByType": {},
+      "acceptedByClass": {},
+      "rejectedByType": {},
+      "rejectedByRule": {},
+      "rejectedTotal": 0
+     },
+     "end": {
+      "turnsWithX": 5,
+      "reproduced": 5,
+      "zeroAccepted": 4,
+      "zeroAcceptedAndNoRejected": 3,
+      "turnsWithC": 1,
+      "turnsOnlyAorB": 0,
+      "acceptedByType": {
+       "fact.asserted": 2,
+       "thread.set": 1
+      },
+      "acceptedByClass": {
+       "b_embellish": 2,
+       "c_hook": 1
+      },
+      "rejectedByType": {
+       "quest.ready": 1
+      },
+      "rejectedByRule": {
+       "quest_goal": 1
+      },
+      "rejectedTotal": 1
+     },
+     "start_end": {
+      "turnsWithX": 5,
+      "reproduced": 5,
+      "zeroAccepted": 2,
+      "zeroAcceptedAndNoRejected": 2,
+      "turnsWithC": 2,
+      "turnsOnlyAorB": 1,
+      "acceptedByType": {
+       "scene.position": 1,
+       "scene.awareness": 1,
+       "thread.set": 2,
+       "memory.recorded": 1
+      },
+      "acceptedByClass": {
+       "b_embellish": 2,
+       "c_hook": 2,
+       "c_social_memory": 1
+      },
+      "rejectedByType": {
+       "passage": 1,
+       "memory.regard": 1
+      },
+      "rejectedByRule": {
+       "dungeon_way": 1,
+       "regard_evidence": 1
+      },
+      "rejectedTotal": 2
+     },
+     "start_by_reply": {
+      "turnsWithX": 1,
+      "reproduced": 1,
+      "zeroAccepted": 0,
+      "zeroAcceptedAndNoRejected": 0,
+      "turnsWithC": 1,
+      "turnsOnlyAorB": 0,
+      "acceptedByType": {
+       "entity.created": 1,
+       "scene.entered": 1,
+       "entity.updated": 3,
+       "scene.position": 1,
+       "scene.awareness": 1,
+       "combat.pending": 1,
+       "combat.intent": 1,
+       "object.created": 1,
+       "time.advanced": 1,
+       "memory.recorded": 1,
+       "combat.pending_cleared": 1,
+       "encounter.started": 1,
+       "pulse.outcome": 1
+      },
+      "acceptedByClass": {
+       "c_new_entity_object": 8,
+       "c_fight_trigger": 3,
+       "a_derivable": 1,
+       "b_embellish": 1,
+       "c_social_memory": 1,
+       "engine_default_modified": 1
+      },
+      "rejectedByType": {},
+      "rejectedByRule": {},
+      "rejectedTotal": 0
+     }
+    }
+   },
+   "xYieldMidHud": {
+    "turnsWithX": 3,
+    "reproduced": 3,
+    "zeroAccepted": 3,
+    "zeroAcceptedAndNoRejected": 3,
+    "turnsWithC": 0,
+    "turnsOnlyAorB": 0,
+    "acceptedByType": {},
+    "acceptedByClass": {},
+    "rejectedByType": {},
+    "rejectedByRule": {},
+    "rejectedTotal": 0
+   },
+   "variants": {
+    "note": "ESTIMATE: recorded per-call times/tokens of the combat turns, calls removed per rule; no new calls modelled except where stated",
+    "C": {
+     "calls": 37,
+     "nxCalls": 36,
+     "ms": 193353,
+     "prompt": 461771,
+     "completion": 10834,
+     "usd": 0.021125
+    },
+    "A1": {
+     "calls": 13,
+     "nxCalls": 12,
+     "ms": 86437,
+     "prompt": 173273,
+     "completion": 5052,
+     "usd": 0.00813,
+     "saved": {
+      "calls": 24,
+      "ms": 106916,
+      "msShare": 0.553,
+      "tokens": 294280,
+      "usd": 0.012995,
+      "sessionMsShare": 0.074
+     }
+    },
+    "A2": {
+     "calls": 23,
+     "nxCalls": 22,
+     "ms": 140598,
+     "prompt": 291470,
+     "completion": 6920,
+     "usd": 0.013362,
+     "saved": {
+      "calls": 14,
+      "ms": 52755,
+      "msShare": 0.273,
+      "tokens": 174215,
+      "usd": 0.007763,
+      "sessionMsShare": 0.036
+     }
+    },
+    "B1": {
+     "calls": 33,
+     "nxCalls": 32,
+     "ms": 184046,
+     "prompt": 412215,
+     "completion": 9885,
+     "usd": 0.018907,
+     "saved": {
+      "calls": 4,
+      "ms": 9307,
+      "msShare": 0.048,
+      "tokens": 50505,
+      "usd": 0.002218,
+      "sessionMsShare": 0.006
+     }
+    },
+    "B2": {
+     "calls": 35,
+     "nxCalls": 34,
+     "ms": 189611,
+     "prompt": 436315,
+     "completion": 10466,
+     "usd": 0.020007,
+     "saved": {
+      "calls": 2,
+      "ms": 3742,
+      "msShare": 0.019,
+      "tokens": 25824,
+      "usd": 0.001118,
+      "sessionMsShare": 0.003
+     }
+    },
+    "B3": {
+     "calls": 25,
+     "nxCalls": 24,
+     "ms": 149995,
+     "prompt": 315213,
+     "completion": 7309,
+     "usd": 0.014413,
+     "saved": {
+      "calls": 12,
+      "ms": 43358,
+      "msShare": 0.224,
+      "tokens": 150083,
+      "usd": 0.006712,
+      "sessionMsShare": 0.03
+     }
+    }
+   },
+   "projection": {
+    "note": "PROJECTION, not measured: a fight of k HUD rounds; median N/X ms of this dataset",
+    "medianN": 4683,
+    "medianX": 2332,
+    "rows": [
+     {
+      "k": 1,
+      "C": {
+       "calls": 2,
+       "ms": 7015
+      },
+      "A1": {
+       "calls": 1,
+       "ms": 4683
+      },
+      "A2": {
+       "calls": 2,
+       "ms": 7015
+      },
+      "B_lean_noTriggersMid": {
+       "calls": 2,
+       "ms": 7015
+      }
+     },
+     {
+      "k": 2,
+      "C": {
+       "calls": 4,
+       "ms": 14030
+      },
+      "A1": {
+       "calls": 1,
+       "ms": 4683
+      },
+      "A2": {
+       "calls": 2,
+       "ms": 7015
+      },
+      "B_lean_noTriggersMid": {
+       "calls": 4,
+       "ms": 14030
+      }
+     },
+     {
+      "k": 3,
+      "C": {
+       "calls": 6,
+       "ms": 21045
+      },
+      "A1": {
+       "calls": 1,
+       "ms": 4683
+      },
+      "A2": {
+       "calls": 2,
+       "ms": 7015
+      },
+      "B_lean_noTriggersMid": {
+       "calls": 4,
+       "ms": 14030
+      }
+     },
+     {
+      "k": 5,
+      "C": {
+       "calls": 10,
+       "ms": 35075
+      },
+      "A1": {
+       "calls": 1,
+       "ms": 4683
+      },
+      "A2": {
+       "calls": 2,
+       "ms": 7015
+      },
+      "B_lean_noTriggersMid": {
+       "calls": 4,
+       "ms": 14030
+      }
+     },
+     {
+      "k": 8,
+      "C": {
+       "calls": 16,
+       "ms": 56120
+      },
+      "A1": {
+       "calls": 1,
+       "ms": 4683
+      },
+      "A2": {
+       "calls": 2,
+       "ms": 7015
+      },
+      "B_lean_noTriggersMid": {
+       "calls": 4,
+       "ms": 14030
+      }
+     }
+    ]
+   },
+   "bTriggers": {
+    "lean": {
+     "start": 4,
+     "flee": 1,
+     "end+flee": 1,
+     "start_end": 4,
+     "end": 4,
+     "start_by_reply+free_text": 1,
+     "NONE(skip N/X)": 2,
+     "start_end+boss_elite": 1
+    },
+    "broad": {
+     "triggered": 17,
+     "NONE(skip N/X)": 1
+    },
+    "endOnly": {
+     "NONE(skip N/X)": 6,
+     "flee": 1,
+     "end+flee": 1,
+     "start_end": 5,
+     "end": 4,
+     "start_by_reply+free_text": 1
+    }
+   },
+   "lostInB3": [
+    {
+     "src": "iib.ivo",
+     "u": 43,
+     "cat": "start",
+     "x": [
+      "combat.intent:a_derivable"
+     ]
+    },
+    {
+     "src": "iib.ivo",
+     "u": 121,
+     "cat": "start",
+     "x": [
+      "fact.asserted:b_embellish"
+     ]
+    }
+   ],
+   "lostInB1": [
+    {
+     "src": "iib.ivo",
+     "u": 51,
+     "cat": "mid",
+     "x": [],
+     "rejected": []
+    },
+    {
+     "src": "iib.ivo",
+     "u": 123,
+     "cat": "mid",
+     "x": [],
+     "rejected": []
+    }
+   ],
+   "lostInA_midStart": [
+    {
+     "src": "iib.ivo",
+     "u": 43,
+     "cat": "start",
+     "input": "hud_generated",
+     "x": [
+      "combat.intent:a_derivable"
+     ]
+    },
+    {
+     "src": "iib.ivo",
+     "u": 121,
+     "cat": "start",
+     "input": "hud_generated",
+     "x": [
+      "fact.asserted:b_embellish"
+     ]
+    }
+   ],
+   "perFight": {
+    "callsToday": {
+     "n": 10,
+     "sum": 37,
+     "median": 3,
+     "p90": 6,
+     "max": 7
+    },
+    "modelMsToday": {
+     "n": 10,
+     "sum": 193353,
+     "median": 16386,
+     "p90": 40399,
+     "max": 51204
+    }
+   },
+   "perSource": {
+    "iib.mara": {
+     "build": "4.3.0-c.6.6.298",
+     "turns": 10,
+     "combat": 3,
+     "fights": 1,
+     "modelMs": 104982,
+     "combatModelMs": 51204,
+     "share": 0.488,
+     "narratorMsMissing": 0
+    },
+    "iib.linn": {
+     "build": "4.3.0-c.6.6.298",
+     "turns": 20,
+     "combat": 1,
+     "fights": 1,
+     "modelMs": 185210,
+     "combatModelMs": 12243,
+     "share": 0.066,
+     "narratorMsMissing": 0
+    },
+    "iib.ivo": {
+     "build": "4.3.0-c.6.6.298",
+     "turns": 116,
+     "combat": 14,
+     "fights": 8,
+     "modelMs": 1163372,
+     "combatModelMs": 129906,
+     "share": 0.112,
+     "narratorMsMissing": 0
+    }
+   },
+   "turnList": [
+    {
+     "src": "iib.mara",
+     "u": 15,
+     "cat": "start",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "humanoid",
+      "humanoid",
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:12304",
+      "extractor:2049"
+     ],
+     "narrWords": 307,
+     "x": [],
+     "rejected": [
+      "position:world_rule",
+      "position:world_rule",
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start"
+     ],
+     "text": "I try Charge on Grain Imp A."
+    },
+    {
+     "src": "iib.mara",
+     "u": 17,
+     "cat": "mid",
+     "input": "hud_generated",
+     "hud": "flee",
+     "party": false,
+     "foes": [
+      "humanoid",
+      "humanoid",
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:4896",
+      "extractor:4501"
+     ],
+     "narrWords": 264,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "flee"
+     ],
+     "text": "I try to get away."
+    },
+    {
+     "src": "iib.mara",
+     "u": 19,
+     "cat": "end",
+     "input": "hud_generated",
+     "hud": "flee",
+     "party": false,
+     "foes": [
+      "humanoid",
+      "humanoid",
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:23662",
+      "extractor:3792"
+     ],
+     "narrWords": 225,
+     "x": [
+      "fact.asserted:b_embellish",
+      "fact.asserted:b_embellish",
+      "thread.set:c_hook"
+     ],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "end",
+      "flee"
+     ],
+     "text": "I try to get away."
+    },
+    {
+     "src": "iib.linn",
+     "u": 21,
+     "cat": "start_end",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:9470",
+      "extractor:2773"
+     ],
+     "narrWords": 293,
+     "x": [
+      "scene.position:b_embellish",
+      "scene.awareness:b_embellish"
+     ],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "start_end"
+     ],
+     "text": "I try Long Lunge on Slate Crow A."
+    },
+    {
+     "src": "iib.ivo",
+     "u": 13,
+     "cat": "start",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast",
+      "beast"
+     ],
+     "calls": [
+      "narrator:4485",
+      "extractor:859"
+     ],
+     "narrWords": 215,
+     "x": [],
+     "rejected": [
+      "position:world_rule",
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start"
+     ],
+     "text": "I try Arcane Wave on the MEDIUM band where River Slime A stands."
+    },
+    {
+     "src": "iib.ivo",
+     "u": 15,
+     "cat": "end",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast",
+      "beast"
+     ],
+     "calls": [
+      "narrator:3291",
+      "extractor:30563"
+     ],
+     "narrWords": 242,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "end"
+     ],
+     "text": "I try Arcane Wave on the ENGAGED band where River Slime A stands."
+    },
+    {
+     "src": "iib.ivo",
+     "u": 43,
+     "cat": "start",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:6661",
+      "extractor:2950"
+     ],
+     "narrWords": 288,
+     "x": [
+      "combat.intent:a_derivable"
+     ],
+     "rejected": [
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start"
+     ],
+     "text": "I try Arcane Wave on the SHORT band where Grain Imp A stands."
+    },
+    {
+     "src": "iib.ivo",
+     "u": 45,
+     "cat": "end",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:6915",
+      "extractor:6586"
+     ],
+     "narrWords": 248,
+     "x": [],
+     "rejected": [
+      "quest.ready:quest_goal"
+     ],
+     "reproduced": true,
+     "b1": [
+      "end"
+     ],
+     "text": "I go for Grain Imp A."
+    },
+    {
+     "src": "iib.ivo",
+     "u": 49,
+     "cat": "start_by_reply",
+     "input": "free",
+     "hud": null,
+     "party": false,
+     "foes": [
+      "humanoid"
+     ],
+     "calls": [
+      "planner:1699",
+      "narrator:6938",
+      "extractor:3660"
+     ],
+     "narrWords": 353,
+     "x": [
+      "entity.created:c_new_entity_object",
+      "scene.entered:c_new_entity_object",
+      "entity.updated:c_new_entity_object",
+      "entity.updated:c_new_entity_object",
+      "entity.updated:c_new_entity_object",
+      "scene.position:c_new_entity_object",
+      "scene.awareness:c_new_entity_object",
+      "combat.pending:c_fight_trigger",
+      "combat.intent:a_derivable",
+      "object.created:c_new_entity_object",
+      "time.advanced:b_embellish",
+      "memory.recorded:c_social_memory",
+      "combat.pending_cleared:c_fight_trigger",
+      "encounter.started:c_fight_trigger",
+      "pulse.outcome:engine_default_modified"
+     ],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "start_by_reply",
+      "free_text"
+     ],
+     "text": "I follow the lane deeper into the grain in search of the second imp."
+    },
+    {
+     "src": "iib.ivo",
+     "u": 51,
+     "cat": "mid",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:4820",
+      "extractor:745"
+     ],
+     "narrWords": 257,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [],
+     "text": "I go for Grain Imp B."
+    },
+    {
+     "src": "iib.ivo",
+     "u": 53,
+     "cat": "end",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:4274",
+      "extractor:990"
+     ],
+     "narrWords": 283,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "end"
+     ],
+     "text": "I go for Grain Imp B."
+    },
+    {
+     "src": "iib.ivo",
+     "u": 79,
+     "cat": "start_end",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:3089",
+      "extractor:2669"
+     ],
+     "narrWords": 310,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "start_end"
+     ],
+     "text": "I try Flame Lance on Splitwater Pike A."
+    },
+    {
+     "src": "iib.ivo",
+     "u": 95,
+     "cat": "start_end",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast",
+      "beast"
+     ],
+     "calls": [
+      "narrator:3419",
+      "extractor:2614"
+     ],
+     "narrWords": 312,
+     "x": [
+      "thread.set:c_hook"
+     ],
+     "rejected": [
+      "passage:dungeon_way"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start_end"
+     ],
+     "text": "I try Arcane Wave on the MEDIUM band where Risen Bones A stands."
+    },
+    {
+     "src": "iib.ivo",
+     "u": 107,
+     "cat": "start_end",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:4546",
+      "extractor:1526"
+     ],
+     "narrWords": 246,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "start_end"
+     ],
+     "text": "I try Flame Lance on Armoured Sentry A."
+    },
+    {
+     "src": "iib.ivo",
+     "u": 121,
+     "cat": "start",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast",
+      "beast"
+     ],
+     "calls": [
+      "narrator:3262",
+      "extractor:1481"
+     ],
+     "narrWords": 285,
+     "x": [
+      "fact.asserted:b_embellish"
+     ],
+     "rejected": [
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start"
+     ],
+     "text": "I try Arcane Wave on the SHORT band where Restless Skeleton A stands."
+    },
+    {
+     "src": "iib.ivo",
+     "u": 123,
+     "cat": "mid",
+     "input": "hud_generated",
+     "hud": "skill",
+     "party": false,
+     "foes": [
+      "beast",
+      "beast"
+     ],
+     "calls": [
+      "narrator:2701",
+      "extractor:1041"
+     ],
+     "narrWords": 248,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [],
+     "text": "I try Primer's Glyph Veil."
+    },
+    {
+     "src": "iib.ivo",
+     "u": 125,
+     "cat": "end",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast",
+      "beast"
+     ],
+     "calls": [
+      "narrator:11340",
+      "extractor:704"
+     ],
+     "narrWords": 231,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "end"
+     ],
+     "text": "I go for Restless Skeleton B."
+    },
+    {
+     "src": "iib.ivo",
+     "u": 157,
+     "cat": "start_end",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": true,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:4134",
+      "extractor:1944"
+     ],
+     "narrWords": 338,
+     "x": [
+      "memory.recorded:c_social_memory",
+      "thread.set:c_hook"
+     ],
+     "rejected": [
+      "memory.regard:regard_evidence"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start_end",
+      "boss_elite"
+     ],
+     "text": "I try Flame Lance on Gallery Warden."
+    }
+   ]
+  },
+  "FIX_270_288": {
+   "sources": [
+    "u20_270",
+    "u21_276",
+    "u22_277",
+    "u24_283",
+    "u26_286",
+    "u28_287",
+    "u29_287",
+    "u30_288"
+   ],
+   "builds": [
+    "4.3.0-c.6.6.270",
+    "4.3.0-c.6.6.276",
+    "4.3.0-c.6.6.277",
+    "4.3.0-c.6.6.283",
+    "4.3.0-c.6.6.286",
+    "4.3.0-c.6.6.287",
+    "4.3.0-c.6.6.288"
+   ],
+   "turns": 389,
+   "combatTurns": 77,
+   "fights": 40,
+   "byCat": {
+    "start": 22,
+    "mid": 14,
+    "end": 23,
+    "start_end": 17,
+    "start_by_reply": 1
+   },
+   "byInput": {
+    "hud_label": 47,
+    "hud_custom": 12,
+    "free": 1,
+    "hud_generated": 17
+   },
+   "byHudKind": {
+    "phase": 16,
+    "attack": 58,
+    "move": 1,
+    "flee": 1
+   },
+   "party": {
+    "party": 13,
+    "solo": 64
+   },
+   "foes": {
+    "beast": 50,
+    "humanoid": 27
+   },
+   "foeTypes": {
+    "normal": 58,
+    "elite": 13,
+    "boss": 6
+   },
+   "negotiation": 0,
+   "turnsPerFight": {
+    "n": 40,
+    "sum": 76,
+    "median": 2,
+    "p90": 3,
+    "max": 6
+   },
+   "fightsByLength": {
+    "1": 17,
+    "2": 14,
+    "3": 7,
+    "4": 1,
+    "6": 1
+   },
+   "calls": {
+    "combat": {
+     "planner": {
+      "calls": 1,
+      "ms": {
+       "n": 1,
+       "sum": 5229,
+       "median": 5229,
+       "p90": 5229,
+       "max": 5229
+      },
+      "prompt": {
+       "n": 1,
+       "sum": 14865,
+       "median": 14865,
+       "p90": 14865,
+       "max": 14865
+      },
+      "completion": {
+       "n": 1,
+       "sum": 49,
+       "median": 49,
+       "p90": 49,
+       "max": 49
+      },
+      "cached": 0,
+      "usd": 0,
+      "repairs": 0
+     },
+     "narrator": {
+      "calls": 65,
+      "ms": {
+       "n": 65,
+       "sum": 2124875,
+       "median": 24364,
+       "p90": 58309,
+       "max": 117308
+      },
+      "prompt": {
+       "n": 0,
+       "sum": 0,
+       "median": null,
+       "p90": null,
+       "max": null
+      },
+      "completion": {
+       "n": 0,
+       "sum": 0,
+       "median": null,
+       "p90": null,
+       "max": null
+      },
+      "cached": 0,
+      "usd": 0,
+      "repairs": 0
+     },
+     "extractor": {
+      "calls": 77,
+      "ms": {
+       "n": 77,
+       "sum": 1177383,
+       "median": 12869,
+       "p90": 30884,
+       "max": 49738
+      },
+      "prompt": {
+       "n": 77,
+       "sum": 1000245,
+       "median": 11912,
+       "p90": 15494,
+       "max": 16170
+      },
+      "completion": {
+       "n": 77,
+       "sum": 14518,
+       "median": 167,
+       "p90": 371,
+       "max": 724
+      },
+      "cached": 0,
+      "usd": 0,
+      "repairs": 0
+     },
+     "forge": {
+      "calls": 1,
+      "ms": {
+       "n": 1,
+       "sum": 12317,
+       "median": 12317,
+       "p90": 12317,
+       "max": 12317
+      },
+      "prompt": {
+       "n": 1,
+       "sum": 369,
+       "median": 369,
+       "p90": 369,
+       "max": 369
+      },
+      "completion": {
+       "n": 1,
+       "sum": 58,
+       "median": 58,
+       "p90": 58,
+       "max": 58
+      },
+      "cached": 0,
+      "usd": 0,
+      "repairs": 0
+     }
+    },
+    "story": {
+     "planner": {
+      "calls": 110,
+      "ms": {
+       "n": 110,
+       "sum": 1018241,
+       "median": 6067,
+       "p90": 21060,
+       "max": 44469
+      },
+      "prompt": {
+       "n": 110,
+       "sum": 1613403,
+       "median": 14816,
+       "p90": 15731,
+       "max": 16215
+      },
+      "completion": {
+       "n": 110,
+       "sum": 6943,
+       "median": 47,
+       "p90": 114,
+       "max": 519
+      },
+      "cached": 0,
+      "usd": 0,
+      "repairs": 2
+     },
+     "narrator": {
+      "calls": 190,
+      "ms": {
+       "n": 190,
+       "sum": 6002991,
+       "median": 24548,
+       "p90": 51641,
+       "max": 214869
+      },
+      "prompt": {
+       "n": 0,
+       "sum": 0,
+       "median": null,
+       "p90": null,
+       "max": null
+      },
+      "completion": {
+       "n": 0,
+       "sum": 0,
+       "median": null,
+       "p90": null,
+       "max": null
+      },
+      "cached": 0,
+      "usd": 0,
+      "repairs": 0
+     },
+     "extractor": {
+      "calls": 243,
+      "ms": {
+       "n": 243,
+       "sum": 5817030,
+       "median": 19315,
+       "p90": 44262,
+       "max": 96823
+      },
+      "prompt": {
+       "n": 243,
+       "sum": 3181640,
+       "median": 12343,
+       "p90": 15892,
+       "max": 16578
+      },
+      "completion": {
+       "n": 243,
+       "sum": 79406,
+       "median": 282,
+       "p90": 570,
+       "max": 1334
+      },
+      "cached": 0,
+      "usd": 0,
+      "repairs": 1
+     },
+     "party_decision": {
+      "calls": 5,
+      "ms": {
+       "n": 5,
+       "sum": 59478,
+       "median": 17639,
+       "p90": 18690,
+       "max": 18743
+      },
+      "prompt": {
+       "n": 5,
+       "sum": 1286,
+       "median": 253,
+       "p90": 271,
+       "max": 279
+      },
+      "completion": {
+       "n": 5,
+       "sum": 162,
+       "median": 28,
+       "p90": 41,
+       "max": 49
+      },
+      "cached": 0,
+      "usd": 0,
+      "repairs": 0
+     },
+     "board": {
+      "calls": 14,
+      "ms": {
+       "n": 14,
+       "sum": 1074003,
+       "median": 75799,
+       "p90": 94642,
+       "max": 135305
+      },
+      "prompt": {
+       "n": 14,
+       "sum": 49456,
+       "median": 3446,
+       "p90": 4858,
+       "max": 5075
+      },
+      "completion": {
+       "n": 14,
+       "sum": 18318,
+       "median": 1392,
+       "p90": 1546,
+       "max": 1726
+      },
+      "cached": 0,
+      "usd": 0,
+      "repairs": 0
+     }
+    }
+   },
+   "callsByCat": {
+    "start": {
+     "planner": {
+      "calls": 1,
+      "ms": {
+       "n": 1,
+       "sum": 5229,
+       "median": 5229,
+       "p90": 5229,
+       "max": 5229
+      },
+      "prompt": {
+       "n": 1,
+       "sum": 14865,
+       "median": 14865,
+       "p90": 14865,
+       "max": 14865
+      },
+      "completion": {
+       "n": 1,
+       "sum": 49,
+       "median": 49,
+       "p90": 49,
+       "max": 49
+      },
+      "cached": 0,
+      "usd": 0,
+      "repairs": 0
+     },
+     "narrator": {
+      "calls": 18,
+      "ms": {
+       "n": 18,
+       "sum": 562145,
+       "median": 24276,
+       "p90": 41333,
+       "max": 117308
+      },
+      "prompt": {
+       "n": 0,
+       "sum": 0,
+       "median": null,
+       "p90": null,
+       "max": null
+      },
+      "completion": {
+       "n": 0,
+       "sum": 0,
+       "median": null,
+       "p90": null,
+       "max": null
+      },
+      "cached": 0,
+      "usd": 0,
+      "repairs": 0
+     },
+     "extractor": {
+      "calls": 22,
+      "ms": {
+       "n": 22,
+       "sum": 351958,
+       "median": 13085,
+       "p90": 27902,
+       "max": 37047
+      },
+      "prompt": {
+       "n": 22,
+       "sum": 293222,
+       "median": 13333,
+       "p90": 15449,
+       "max": 15737
+      },
+      "completion": {
+       "n": 22,
+       "sum": 4190,
+       "median": 163,
+       "p90": 373,
+       "max": 463
+      },
+      "cached": 0,
+      "usd": 0,
+      "repairs": 0
+     }
+    },
+    "mid": {
+     "narrator": {
+      "calls": 13,
+      "ms": {
+       "n": 13,
+       "sum": 328253,
+       "median": 20931,
+       "p90": 35604,
+       "max": 62018
+      },
+      "prompt": {
+       "n": 0,
+       "sum": 0,
+       "median": null,
+       "p90": null,
+       "max": null
+      },
+      "completion": {
+       "n": 0,
+       "sum": 0,
+       "median": null,
+       "p90": null,
+       "max": null
+      },
+      "cached": 0,
+      "usd": 0,
+      "repairs": 0
+     },
+     "extractor": {
+      "calls": 14,
+      "ms": {
+       "n": 14,
+       "sum": 205322,
+       "median": 11507,
+       "p90": 30525,
+       "max": 37057
+      },
+      "prompt": {
+       "n": 14,
+       "sum": 169063,
+       "median": 11308,
+       "p90": 15024,
+       "max": 15247
+      },
+      "completion": {
+       "n": 14,
+       "sum": 2196,
+       "median": 172,
+       "p90": 242,
+       "max": 315
+      },
+      "cached": 0,
+      "usd": 0,
+      "repairs": 0
+     }
+    },
+    "end": {
+     "narrator": {
+      "calls": 19,
+      "ms": {
+       "n": 19,
+       "sum": 705831,
+       "median": 29410,
+       "p90": 68000,
+       "max": 117288
+      },
+      "prompt": {
+       "n": 0,
+       "sum": 0,
+       "median": null,
+       "p90": null,
+       "max": null
+      },
+      "completion": {
+       "n": 0,
+       "sum": 0,
+       "median": null,
+       "p90": null,
+       "max": null
+      },
+      "cached": 0,
+      "usd": 0,
+      "repairs": 0
+     },
+     "extractor": {
+      "calls": 23,
+      "ms": {
+       "n": 23,
+       "sum": 310551,
+       "median": 11172,
+       "p90": 30390,
+       "max": 42707
+      },
+      "prompt": {
+       "n": 23,
+       "sum": 307228,
+       "median": 12165,
+       "p90": 15521,
+       "max": 15900
+      },
+      "completion": {
+       "n": 23,
+       "sum": 4043,
+       "median": 125,
+       "p90": 348,
+       "max": 489
+      },
+      "cached": 0,
+      "usd": 0,
+      "repairs": 0
+     },
+     "forge": {
+      "calls": 1,
+      "ms": {
+       "n": 1,
+       "sum": 12317,
+       "median": 12317,
+       "p90": 12317,
+       "max": 12317
+      },
+      "prompt": {
+       "n": 1,
+       "sum": 369,
+       "median": 369,
+       "p90": 369,
+       "max": 369
+      },
+      "completion": {
+       "n": 1,
+       "sum": 58,
+       "median": 58,
+       "p90": 58,
+       "max": 58
+      },
+      "cached": 0,
+      "usd": 0,
+      "repairs": 0
+     }
+    },
+    "start_end": {
+     "narrator": {
+      "calls": 14,
+      "ms": {
+       "n": 14,
+       "sum": 457986,
+       "median": 26469,
+       "p90": 55667,
+       "max": 64788
+      },
+      "prompt": {
+       "n": 0,
+       "sum": 0,
+       "median": null,
+       "p90": null,
+       "max": null
+      },
+      "completion": {
+       "n": 0,
+       "sum": 0,
+       "median": null,
+       "p90": null,
+       "max": null
+      },
+      "cached": 0,
+      "usd": 0,
+      "repairs": 0
+     },
+     "extractor": {
+      "calls": 17,
+      "ms": {
+       "n": 17,
+       "sum": 296052,
+       "median": 14256,
+       "p90": 33271,
+       "max": 49738
+      },
+      "prompt": {
+       "n": 17,
+       "sum": 219373,
+       "median": 12438,
+       "p90": 15756,
+       "max": 16170
+      },
+      "completion": {
+       "n": 17,
+       "sum": 3891,
+       "median": 206,
+       "p90": 418,
+       "max": 724
+      },
+      "cached": 0,
+      "usd": 0,
+      "repairs": 0
+     }
+    },
+    "start_by_reply": {
+     "narrator": {
+      "calls": 1,
+      "ms": {
+       "n": 1,
+       "sum": 70660,
+       "median": 70660,
+       "p90": 70660,
+       "max": 70660
+      },
+      "prompt": {
+       "n": 0,
+       "sum": 0,
+       "median": null,
+       "p90": null,
+       "max": null
+      },
+      "completion": {
+       "n": 0,
+       "sum": 0,
+       "median": null,
+       "p90": null,
+       "max": null
+      },
+      "cached": 0,
+      "usd": 0,
+      "repairs": 0
+     },
+     "extractor": {
+      "calls": 1,
+      "ms": {
+       "n": 1,
+       "sum": 13500,
+       "median": 13500,
+       "p90": 13500,
+       "max": 13500
+      },
+      "prompt": {
+       "n": 1,
+       "sum": 11359,
+       "median": 11359,
+       "p90": 11359,
+       "max": 11359
+      },
+      "completion": {
+       "n": 1,
+       "sum": 198,
+       "median": 198,
+       "p90": 198,
+       "max": 198
+      },
+      "cached": 0,
+      "usd": 0,
+      "repairs": 0
+     }
+    }
+   },
+   "callsPerTurn": {
+    "combat": {
+     "n": 77,
+     "sum": 144,
+     "median": 2,
+     "p90": 2,
+     "max": 3
+    },
+    "story": {
+     "n": 312,
+     "sum": 562,
+     "median": 2,
+     "p90": 3,
+     "max": 5
+    }
+   },
+   "modelMsPerTurn": {
+    "combat": {
+     "n": 77,
+     "sum": 3319804,
+     "median": 37933,
+     "p90": 74440,
+     "max": 151924
+    },
+    "story": {
+     "n": 246,
+     "sum": 13971743,
+     "median": 47250,
+     "p90": 103549,
+     "max": 297452
+    }
+   },
+   "share": {
+    "turns": 0.198,
+    "modelMs": {
+     "total": 17291547,
+     "combat": 3319804,
+     "share": 0.192
+    },
+    "usd": null,
+    "tokens": {
+     "total": 5980718,
+     "combat": 1030104,
+     "share": 0.172,
+     "note": "fixtures: narrator tokens not recorded; extractor+planner only"
+    },
+    "calls": {
+     "total": 706,
+     "combat": 144
+    }
+   },
+   "narratorLength": {
+    "combat": {
+     "n": 77,
+     "chars": {
+      "n": 77,
+      "sum": 106141,
+      "median": 1326,
+      "p90": 1733,
+      "max": 3013
+     },
+     "words": {
+      "n": 77,
+      "sum": 19541,
+      "median": 243,
+      "p90": 316,
+      "max": 551
+     }
+    },
+    "story": {
+     "n": 242,
+     "chars": {
+      "n": 242,
+      "sum": 346415,
+      "median": 1438,
+      "p90": 1814,
+      "max": 2677
+     },
+     "words": {
+      "n": 242,
+      "sum": 64032,
+      "median": 264,
+      "p90": 334,
+      "max": 514
+     }
+    },
+    "byCat": {
+     "start": {
+      "n": 22,
+      "chars": {
+       "n": 22,
+       "sum": 28809,
+       "median": 1302,
+       "p90": 1646,
+       "max": 1720
+      },
+      "words": {
+       "n": 22,
+       "sum": 5275,
+       "median": 238,
+       "p90": 300,
+       "max": 317
+      }
+     },
+     "mid": {
+      "n": 14,
+      "chars": {
+       "n": 14,
+       "sum": 17061,
+       "median": 1202,
+       "p90": 1472,
+       "max": 1721
+      },
+      "words": {
+       "n": 14,
+       "sum": 3134,
+       "median": 219,
+       "p90": 276,
+       "max": 315
+      }
+     },
+     "end": {
+      "n": 23,
+      "chars": {
+       "n": 23,
+       "sum": 33318,
+       "median": 1484,
+       "p90": 1773,
+       "max": 2021
+      },
+      "words": {
+       "n": 23,
+       "sum": 6129,
+       "median": 266,
+       "p90": 321,
+       "max": 367
+      }
+     },
+     "start_end": {
+      "n": 17,
+      "chars": {
+       "n": 17,
+       "sum": 23940,
+       "median": 1331,
+       "p90": 1826,
+       "max": 2529
+      },
+      "words": {
+       "n": 17,
+       "sum": 4452,
+       "median": 243,
+       "p90": 335,
+       "max": 458
+      }
+     },
+     "start_by_reply": {
+      "n": 1,
+      "chars": {
+       "n": 1,
+       "sum": 3013,
+       "median": 3013,
+       "p90": 3013,
+       "max": 3013
+      },
+      "words": {
+       "n": 1,
+       "sum": 551,
+       "median": 551,
+       "p90": 551,
+       "max": 551
+      }
+     }
+    }
+   },
+   "xYield": {
+    "combat": {
+     "turnsWithX": 77,
+     "reproduced": 67,
+     "zeroAccepted": 38,
+     "zeroAcceptedAndNoRejected": 20,
+     "turnsWithC": 24,
+     "turnsOnlyAorB": 15,
+     "acceptedByType": {
+      "fact.asserted": 17,
+      "object.created": 4,
+      "quest.ready": 9,
+      "time.advanced": 2,
+      "dungeon.booked": 1,
+      "thread.set": 10,
+      "quest.detailed": 3,
+      "combat.intent": 5,
+      "scene.awareness": 2,
+      "scene.position": 4,
+      "memory.recorded": 9,
+      "combat.pending": 1,
+      "combat.pending_cleared": 1,
+      "encounter.started": 1,
+      "resource.changed": 1,
+      "pulse.outcome": 1,
+      "scene.entered": 4,
+      "entity.created": 6,
+      "entity.updated": 17,
+      "object.moved": 1,
+      "scene.tactical": 1,
+      "knowledge.gained": 1
+     },
+     "acceptedByClass": {
+      "b_embellish": 25,
+      "c_new_entity_object": 34,
+      "a_derivable": 16,
+      "c_hook": 10,
+      "c_quest_info": 3,
+      "c_social_memory": 9,
+      "c_fight_trigger": 3,
+      "engine_default_modified": 1
+     },
+     "rejectedByType": {
+      "position": 41,
+      "time": 4,
+      "passage": 3,
+      "fact": 3,
+      "quest.ready": 5,
+      "memory": 2,
+      "creature.new": 2,
+      "memory.regard": 3,
+      "thread": 1,
+      "thread.change": 3
+     },
+     "rejectedByRule": {
+      "world_rule": 44,
+      "time_authority": 4,
+      "dungeon_way": 3,
+      "engine_owned_fact": 1,
+      "quest_count": 5,
+      "npc_presence": 1,
+      "engine_owned_combat": 2,
+      "regard_value": 1,
+      "regard_evidence": 2,
+      "plan_evidence": 1,
+      "thread_change": 3
+     },
+     "rejectedTotal": 67
+    },
+    "story": {
+     "turnsWithX": 242,
+     "reproduced": 128,
+     "zeroAccepted": 30,
+     "zeroAcceptedAndNoRejected": 22,
+     "turnsWithC": 183,
+     "turnsOnlyAorB": 29,
+     "acceptedByType": {
+      "place.created": 24,
+      "place.updated": 14,
+      "entity.created": 110,
+      "scene.entered": 105,
+      "entity.updated": 132,
+      "scene.tactical": 23,
+      "fact.asserted": 164,
+      "scene.position": 76,
+      "scene.awareness": 69,
+      "knowledge.gained": 64,
+      "memory.recorded": 173,
+      "pulse.outcome": 119,
+      "time.advanced": 52,
+      "quest.detailed": 49,
+      "fact.ended": 17,
+      "thread.set": 48,
+      "object.created": 27,
+      "feature.set": 4,
+      "coin.changed": 1,
+      "transaction.completed": 1,
+      "dungeon.booked": 29,
+      "party.agreement": 1,
+      "claim.created": 4,
+      "quest.progressed": 3,
+      "scene.left": 11,
+      "check.recorded": 2,
+      "scene.moved": 13,
+      "offer.created": 15,
+      "resource.changed": 3,
+      "overreach.noted": 2,
+      "offer.closed": 3,
+      "combat.intent": 1,
+      "quest.ready": 1,
+      "decision.opened": 1,
+      "note": 2
+     },
+     "acceptedByClass": {
+      "other:place.created": 24,
+      "other:place.updated": 14,
+      "c_new_entity_object": 545,
+      "b_embellish": 274,
+      "c_social_memory": 176,
+      "engine_default_modified": 119,
+      "c_quest_info": 52,
+      "other:fact.ended": 17,
+      "c_hook": 48,
+      "other:feature.set": 4,
+      "other:coin.changed": 1,
+      "other:transaction.completed": 1,
+      "a_derivable": 34,
+      "other:party.agreement": 1,
+      "other:claim.created": 4,
+      "other:scene.left": 11,
+      "other:check.recorded": 2,
+      "other:scene.moved": 13,
+      "other:offer.created": 15,
+      "other:overreach.noted": 2,
+      "other:offer.closed": 3,
+      "other:decision.opened": 1,
+      "other:note": 2
+     },
+     "rejectedByType": {
+      "person.new": 17,
+      "hostile": 9,
+      "creature.new": 7,
+      "expected": 3,
+      "fact": 21,
+      "leave": 1,
+      "learn": 9,
+      "aware": 8,
+      "position": 3,
+      "coin.gift": 6,
+      "party": 2,
+      "passage": 9,
+      "object.move": 1,
+      "thread": 2,
+      "guild.branch": 1,
+      "thread.change": 8,
+      "offer": 5,
+      "arrive": 2,
+      "recover": 2,
+      "memory.regard": 9,
+      "time": 2,
+      "object.new": 1,
+      "place.reported": 1,
+      "memory": 1,
+      "place": 2
+     },
+     "rejectedByRule": {
+      "ambient": 14,
+      "group_unclear": 4,
+      "dungeon_sight": 5,
+      "arrival_evidence": 1,
+      "guild_canon": 6,
+      "world_rule": 4,
+      "anchor_first_contact": 3,
+      "entity_fact": 1,
+      "knowledge_source": 4,
+      "creature_continuity": 5,
+      "engine_owned_fact": 8,
+      "schema": 5,
+      "attack_commitment": 7,
+      "domain_fact": 1,
+      "npc_continuity": 2,
+      "standpoint_evidence": 2,
+      "party_decision": 2,
+      "identity_subject": 1,
+      "dungeon_way": 10,
+      "pc_inventory": 2,
+      "thread_source": 1,
+      "anchor_scope": 1,
+      "guild_branch": 1,
+      "thread_change": 8,
+      "offer": 3,
+      "no_go": 2,
+      "scene_context": 6,
+      "guild_canon_price": 2,
+      "engine_recovery": 1,
+      "dungeon_foe": 1,
+      "guild_payout": 4,
+      "coin_already_received": 1,
+      "regard_evidence": 9,
+      "time_authority": 2,
+      "collective_person": 1,
+      "recover": 1,
+      "engine_owned_memory": 1
+     },
+     "rejectedTotal": 132
+    },
+    "byCat": {
+     "start": {
+      "turnsWithX": 22,
+      "reproduced": 22,
+      "zeroAccepted": 13,
+      "zeroAcceptedAndNoRejected": 3,
+      "turnsWithC": 2,
+      "turnsOnlyAorB": 7,
+      "acceptedByType": {
+       "fact.asserted": 6,
+       "object.created": 2,
+       "combat.intent": 4,
+       "scene.awareness": 1,
+       "scene.position": 1,
+       "thread.set": 1
+      },
+      "acceptedByClass": {
+       "b_embellish": 8,
+       "c_new_entity_object": 2,
+       "a_derivable": 4,
+       "c_hook": 1
+      },
+      "rejectedByType": {
+       "position": 29,
+       "fact": 2,
+       "creature.new": 1
+      },
+      "rejectedByRule": {
+       "world_rule": 32
+      },
+      "rejectedTotal": 32
+     },
+     "mid": {
+      "turnsWithX": 14,
+      "reproduced": 13,
+      "zeroAccepted": 9,
+      "zeroAcceptedAndNoRejected": 3,
+      "turnsWithC": 3,
+      "turnsOnlyAorB": 2,
+      "acceptedByType": {
+       "scene.position": 1,
+       "memory.recorded": 1,
+       "thread.set": 2,
+       "combat.intent": 1,
+       "fact.asserted": 1
+      },
+      "acceptedByClass": {
+       "b_embellish": 2,
+       "c_social_memory": 1,
+       "c_hook": 2,
+       "a_derivable": 1
+      },
+      "rejectedByType": {
+       "position": 12,
+       "creature.new": 1,
+       "quest.ready": 1,
+       "memory.regard": 1,
+       "thread.change": 1,
+       "passage": 1
+      },
+      "rejectedByRule": {
+       "world_rule": 12,
+       "npc_presence": 1,
+       "quest_count": 1,
+       "regard_evidence": 1,
+       "thread_change": 1,
+       "dungeon_way": 1
+      },
+      "rejectedTotal": 17
+     },
+     "end": {
+      "turnsWithX": 23,
+      "reproduced": 19,
+      "zeroAccepted": 10,
+      "zeroAcceptedAndNoRejected": 9,
+      "turnsWithC": 9,
+      "turnsOnlyAorB": 4,
+      "acceptedByType": {
+       "quest.ready": 6,
+       "fact.asserted": 4,
+       "quest.detailed": 2,
+       "memory.recorded": 4,
+       "thread.set": 4,
+       "scene.entered": 3,
+       "scene.position": 1,
+       "object.created": 2,
+       "entity.created": 2,
+       "entity.updated": 8
+      },
+      "acceptedByClass": {
+       "a_derivable": 6,
+       "b_embellish": 5,
+       "c_quest_info": 2,
+       "c_social_memory": 4,
+       "c_hook": 4,
+       "c_new_entity_object": 15
+      },
+      "rejectedByType": {
+       "time": 2,
+       "quest.ready": 1,
+       "memory.regard": 1,
+       "memory": 1,
+       "thread": 1,
+       "thread.change": 2
+      },
+      "rejectedByRule": {
+       "time_authority": 2,
+       "quest_count": 1,
+       "regard_value": 1,
+       "engine_owned_combat": 1,
+       "plan_evidence": 1,
+       "thread_change": 2
+      },
+      "rejectedTotal": 8
+     },
+     "start_end": {
+      "turnsWithX": 17,
+      "reproduced": 13,
+      "zeroAccepted": 6,
+      "zeroAcceptedAndNoRejected": 5,
+      "turnsWithC": 9,
+      "turnsOnlyAorB": 2,
+      "acceptedByType": {
+       "time.advanced": 1,
+       "dungeon.booked": 1,
+       "fact.asserted": 6,
+       "thread.set": 3,
+       "quest.detailed": 1,
+       "quest.ready": 3,
+       "memory.recorded": 3,
+       "object.moved": 1,
+       "entity.created": 4,
+       "scene.entered": 1,
+       "scene.tactical": 1,
+       "knowledge.gained": 1,
+       "entity.updated": 9
+      },
+      "acceptedByClass": {
+       "b_embellish": 7,
+       "a_derivable": 4,
+       "c_hook": 3,
+       "c_quest_info": 1,
+       "c_social_memory": 3,
+       "c_new_entity_object": 17
+      },
+      "rejectedByType": {
+       "time": 2,
+       "passage": 2,
+       "fact": 1,
+       "memory": 1,
+       "quest.ready": 3,
+       "memory.regard": 1
+      },
+      "rejectedByRule": {
+       "time_authority": 2,
+       "dungeon_way": 2,
+       "engine_owned_fact": 1,
+       "engine_owned_combat": 1,
+       "quest_count": 3,
+       "regard_evidence": 1
+      },
+      "rejectedTotal": 10
+     },
+     "start_by_reply": {
+      "turnsWithX": 1,
+      "reproduced": 0,
+      "zeroAccepted": 0,
+      "zeroAcceptedAndNoRejected": 0,
+      "turnsWithC": 1,
+      "turnsOnlyAorB": 0,
+      "acceptedByType": {
+       "scene.position": 1,
+       "combat.pending": 1,
+       "time.advanced": 1,
+       "memory.recorded": 1,
+       "combat.pending_cleared": 1,
+       "encounter.started": 1,
+       "scene.awareness": 1,
+       "resource.changed": 1,
+       "pulse.outcome": 1
+      },
+      "acceptedByClass": {
+       "b_embellish": 3,
+       "c_fight_trigger": 3,
+       "c_social_memory": 1,
+       "a_derivable": 1,
+       "engine_default_modified": 1
+      },
+      "rejectedByType": {},
+      "rejectedByRule": {},
+      "rejectedTotal": 0
+     }
+    }
+   },
+   "xYieldMidHud": {
+    "turnsWithX": 14,
+    "reproduced": 13,
+    "zeroAccepted": 9,
+    "zeroAcceptedAndNoRejected": 3,
+    "turnsWithC": 3,
+    "turnsOnlyAorB": 2,
+    "acceptedByType": {
+     "scene.position": 1,
+     "memory.recorded": 1,
+     "thread.set": 2,
+     "combat.intent": 1,
+     "fact.asserted": 1
+    },
+    "acceptedByClass": {
+     "b_embellish": 2,
+     "c_social_memory": 1,
+     "c_hook": 2,
+     "a_derivable": 1
+    },
+    "rejectedByType": {
+     "position": 12,
+     "creature.new": 1,
+     "quest.ready": 1,
+     "memory.regard": 1,
+     "thread.change": 1,
+     "passage": 1
+    },
+    "rejectedByRule": {
+     "world_rule": 12,
+     "npc_presence": 1,
+     "quest_count": 1,
+     "regard_evidence": 1,
+     "thread_change": 1,
+     "dungeon_way": 1
+    },
+    "rejectedTotal": 17
+   },
+   "variants": {
+    "note": "ESTIMATE: recorded per-call times/tokens of the combat turns, calls removed per rule; no new calls modelled except where stated",
+    "C": {
+     "calls": 144,
+     "nxCalls": 142,
+     "ms": 3319804,
+     "prompt": 1015479,
+     "completion": 14625,
+     "usd": 0
+    },
+    "A1": {
+     "calls": 36,
+     "nxCalls": 35,
+     "ms": 1260294,
+     "prompt": 11728,
+     "completion": 256,
+     "usd": 0,
+     "saved": {
+      "calls": 108,
+      "ms": 2059510,
+      "msShare": 0.62,
+      "tokens": 1018120,
+      "usd": 0,
+      "sessionMsShare": 0.119
+     }
+    },
+    "A2": {
+     "calls": 76,
+     "nxCalls": 75,
+     "ms": 1866897,
+     "prompt": 538329,
+     "completion": 8190,
+     "usd": 0,
+     "saved": {
+      "calls": 68,
+      "ms": 1452907,
+      "msShare": 0.438,
+      "tokens": 483585,
+      "usd": 0,
+      "sessionMsShare": 0.084
+     }
+    },
+    "B1": {
+     "calls": 130,
+     "nxCalls": 128,
+     "ms": 3024848,
+     "prompt": 933220,
+     "completion": 13309,
+     "usd": 0,
+     "saved": {
+      "calls": 14,
+      "ms": 294956,
+      "msShare": 0.089,
+      "tokens": 83575,
+      "usd": 0,
+      "sessionMsShare": 0.017
+     }
+    },
+    "B2": {
+     "calls": 140,
+     "nxCalls": 138,
+     "ms": 3231820,
+     "prompt": 989671,
+     "completion": 14384,
+     "usd": 0,
+     "saved": {
+      "calls": 4,
+      "ms": 87984,
+      "msShare": 0.027,
+      "tokens": 26049,
+      "usd": 0,
+      "sessionMsShare": 0.005
+     }
+    },
+    "B3": {
+     "calls": 92,
+     "nxCalls": 90,
+     "ms": 2296851,
+     "prompt": 654942,
+     "completion": 9694,
+     "usd": 0,
+     "saved": {
+      "calls": 52,
+      "ms": 1022953,
+      "msShare": 0.308,
+      "tokens": 365468,
+      "usd": 0,
+      "sessionMsShare": 0.059
+     }
+    }
+   },
+   "projection": {
+    "note": "PROJECTION, not measured: a fight of k HUD rounds; median N/X ms of this dataset",
+    "medianN": 24364,
+    "medianX": 12869,
+    "rows": [
+     {
+      "k": 1,
+      "C": {
+       "calls": 2,
+       "ms": 37233
+      },
+      "A1": {
+       "calls": 1,
+       "ms": 24364
+      },
+      "A2": {
+       "calls": 2,
+       "ms": 37233
+      },
+      "B_lean_noTriggersMid": {
+       "calls": 2,
+       "ms": 37233
+      }
+     },
+     {
+      "k": 2,
+      "C": {
+       "calls": 4,
+       "ms": 74466
+      },
+      "A1": {
+       "calls": 1,
+       "ms": 24364
+      },
+      "A2": {
+       "calls": 2,
+       "ms": 37233
+      },
+      "B_lean_noTriggersMid": {
+       "calls": 4,
+       "ms": 74466
+      }
+     },
+     {
+      "k": 3,
+      "C": {
+       "calls": 6,
+       "ms": 111699
+      },
+      "A1": {
+       "calls": 1,
+       "ms": 24364
+      },
+      "A2": {
+       "calls": 2,
+       "ms": 37233
+      },
+      "B_lean_noTriggersMid": {
+       "calls": 4,
+       "ms": 74466
+      }
+     },
+     {
+      "k": 5,
+      "C": {
+       "calls": 10,
+       "ms": 186165
+      },
+      "A1": {
+       "calls": 1,
+       "ms": 24364
+      },
+      "A2": {
+       "calls": 2,
+       "ms": 37233
+      },
+      "B_lean_noTriggersMid": {
+       "calls": 4,
+       "ms": 74466
+      }
+     },
+     {
+      "k": 8,
+      "C": {
+       "calls": 16,
+       "ms": 297864
+      },
+      "A1": {
+       "calls": 1,
+       "ms": 24364
+      },
+      "A2": {
+       "calls": 2,
+       "ms": 37233
+      },
+      "B_lean_noTriggersMid": {
+       "calls": 4,
+       "ms": 74466
+      }
+     }
+    ]
+   },
+   "bTriggers": {
+    "lean": {
+     "start": 13,
+     "NONE(skip N/X)": 7,
+     "end": 16,
+     "start+boss_elite": 4,
+     "end+boss_elite": 5,
+     "start_end": 14,
+     "start_end+hud_custom_text": 2,
+     "start_end+hud_custom_text+boss_elite": 1,
+     "start+hud_custom_text": 2,
+     "hud_custom_text": 1,
+     "start+hud_custom_text+boss_elite": 2,
+     "boss_elite": 4,
+     "start+free_text": 1,
+     "start_by_reply+hud_custom_text": 1,
+     "end+flee": 1,
+     "hud_custom_text+boss_elite": 2,
+     "end+hud_custom_text+boss_elite": 1
+    },
+    "broad": {
+     "triggered": 75,
+     "NONE(skip N/X)": 2
+    },
+    "endOnly": {
+     "NONE(skip N/X)": 28,
+     "end": 21,
+     "start_end": 14,
+     "start_end+hud_custom_text": 3,
+     "hud_custom_text": 7,
+     "free_text": 1,
+     "start_by_reply+hud_custom_text": 1,
+     "end+flee": 1,
+     "end+hud_custom_text": 1
+    }
+   },
+   "lostInB3": [
+    {
+     "src": "u20_270",
+     "u": 19,
+     "cat": "start",
+     "x": [
+      "fact.asserted:b_embellish",
+      "object.created:c_new_entity_object"
+     ]
+    },
+    {
+     "src": "u21_276",
+     "u": 65,
+     "cat": "start",
+     "x": [
+      "combat.intent:a_derivable",
+      "scene.awareness:b_embellish",
+      "scene.position:b_embellish"
+     ]
+    },
+    {
+     "src": "u26_286",
+     "u": 19,
+     "cat": "start",
+     "x": [
+      "fact.asserted:b_embellish"
+     ]
+    },
+    {
+     "src": "u28_287",
+     "u": 53,
+     "cat": "start",
+     "x": [
+      "combat.intent:a_derivable"
+     ]
+    },
+    {
+     "src": "u28_287",
+     "u": 135,
+     "cat": "start",
+     "x": [
+      "combat.intent:a_derivable"
+     ]
+    },
+    {
+     "src": "u29_287",
+     "u": 23,
+     "cat": "mid",
+     "x": [
+      "scene.position:b_embellish"
+     ]
+    },
+    {
+     "src": "u29_287",
+     "u": 31,
+     "cat": "mid",
+     "x": [
+      "memory.recorded:c_social_memory"
+     ]
+    },
+    {
+     "src": "u29_287",
+     "u": 97,
+     "cat": "start",
+     "x": [
+      "object.created:c_new_entity_object",
+      "thread.set:c_hook"
+     ]
+    },
+    {
+     "src": "u29_287",
+     "u": 99,
+     "cat": "mid",
+     "x": [
+      "thread.set:c_hook"
+     ]
+    },
+    {
+     "src": "u29_287",
+     "u": 111,
+     "cat": "mid",
+     "x": [
+      "combat.intent:a_derivable"
+     ]
+    }
+   ],
+   "lostInB1": [
+    {
+     "src": "u20_270",
+     "u": 21,
+     "cat": "mid",
+     "x": [],
+     "rejected": []
+    },
+    {
+     "src": "u29_287",
+     "u": 23,
+     "cat": "mid",
+     "x": [
+      "scene.position:b_embellish"
+     ],
+     "rejected": [
+      "position:world_rule"
+     ]
+    },
+    {
+     "src": "u29_287",
+     "u": 31,
+     "cat": "mid",
+     "x": [
+      "memory.recorded:c_social_memory"
+     ],
+     "rejected": [
+      "quest.ready:quest_count",
+      "memory.regard:regard_evidence"
+     ]
+    },
+    {
+     "src": "u29_287",
+     "u": 99,
+     "cat": "mid",
+     "x": [
+      "thread.set:c_hook"
+     ],
+     "rejected": [
+      "position:world_rule",
+      "position:world_rule",
+      "thread.change:thread_change"
+     ]
+    },
+    {
+     "src": "u29_287",
+     "u": 101,
+     "cat": "mid",
+     "x": [],
+     "rejected": [
+      "position:world_rule",
+      "passage:dungeon_way"
+     ]
+    },
+    {
+     "src": "u29_287",
+     "u": 111,
+     "cat": "mid",
+     "x": [
+      "combat.intent:a_derivable"
+     ],
+     "rejected": [
+      "position:world_rule"
+     ]
+    },
+    {
+     "src": "u30_288",
+     "u": 43,
+     "cat": "mid",
+     "x": [],
+     "rejected": [
+      "position:world_rule"
+     ]
+    }
+   ],
+   "lostInA_midStart": [
+    {
+     "src": "u20_270",
+     "u": 19,
+     "cat": "start",
+     "input": "hud_label",
+     "x": [
+      "fact.asserted:b_embellish",
+      "object.created:c_new_entity_object"
+     ]
+    },
+    {
+     "src": "u21_276",
+     "u": 65,
+     "cat": "start",
+     "input": "hud_label",
+     "x": [
+      "combat.intent:a_derivable",
+      "scene.awareness:b_embellish",
+      "scene.position:b_embellish"
+     ]
+    },
+    {
+     "src": "u22_277",
+     "u": 25,
+     "cat": "start",
+     "input": "hud_custom",
+     "x": [
+      "fact.asserted:b_embellish",
+      "fact.asserted:b_embellish"
+     ]
+    },
+    {
+     "src": "u26_286",
+     "u": 19,
+     "cat": "start",
+     "input": "hud_label",
+     "x": [
+      "fact.asserted:b_embellish"
+     ]
+    },
+    {
+     "src": "u28_287",
+     "u": 53,
+     "cat": "start",
+     "input": "hud_label",
+     "x": [
+      "combat.intent:a_derivable"
+     ]
+    },
+    {
+     "src": "u28_287",
+     "u": 135,
+     "cat": "start",
+     "input": "hud_label",
+     "x": [
+      "combat.intent:a_derivable"
+     ]
+    },
+    {
+     "src": "u29_287",
+     "u": 23,
+     "cat": "mid",
+     "input": "hud_label",
+     "x": [
+      "scene.position:b_embellish"
+     ]
+    },
+    {
+     "src": "u29_287",
+     "u": 29,
+     "cat": "start",
+     "input": "hud_custom",
+     "x": [
+      "fact.asserted:b_embellish"
+     ]
+    },
+    {
+     "src": "u29_287",
+     "u": 31,
+     "cat": "mid",
+     "input": "hud_label",
+     "x": [
+      "memory.recorded:c_social_memory"
+     ]
+    },
+    {
+     "src": "u29_287",
+     "u": 97,
+     "cat": "start",
+     "input": "hud_label",
+     "x": [
+      "object.created:c_new_entity_object",
+      "thread.set:c_hook"
+     ]
+    },
+    {
+     "src": "u29_287",
+     "u": 99,
+     "cat": "mid",
+     "input": "hud_label",
+     "x": [
+      "thread.set:c_hook"
+     ]
+    },
+    {
+     "src": "u29_287",
+     "u": 111,
+     "cat": "mid",
+     "input": "hud_label",
+     "x": [
+      "combat.intent:a_derivable"
+     ]
+    },
+    {
+     "src": "u29_287",
+     "u": 125,
+     "cat": "start",
+     "input": "hud_custom",
+     "x": [
+      "combat.intent:a_derivable",
+      "fact.asserted:b_embellish"
+     ]
+    },
+    {
+     "src": "u29_287",
+     "u": 131,
+     "cat": "mid",
+     "input": "hud_custom",
+     "x": [
+      "fact.asserted:b_embellish",
+      "thread.set:c_hook"
+     ]
+    }
+   ],
+   "perFight": {
+    "callsToday": {
+     "n": 40,
+     "sum": 144,
+     "median": 3,
+     "p90": 6,
+     "max": 12
+    },
+    "modelMsToday": {
+     "n": 40,
+     "sum": 3319804,
+     "median": 69776,
+     "p90": 177342,
+     "max": 352038
+    }
+   },
+   "perSource": {
+    "u20_270": {
+     "build": "4.3.0-c.6.6.270",
+     "turns": 26,
+     "combat": 7,
+     "fights": 3,
+     "modelMs": 1344346,
+     "combatModelMs": 281935,
+     "share": 0.21,
+     "narratorMsMissing": 0
+    },
+    "u21_276": {
+     "build": "4.3.0-c.6.6.276",
+     "turns": 39,
+     "combat": 9,
+     "fights": 6,
+     "modelMs": 2507554,
+     "combatModelMs": 534481,
+     "share": 0.213,
+     "narratorMsMissing": 0
+    },
+    "u22_277": {
+     "build": "4.3.0-c.6.6.277",
+     "turns": 31,
+     "combat": 7,
+     "fights": 3,
+     "modelMs": 1692371,
+     "combatModelMs": 444757,
+     "share": 0.263,
+     "narratorMsMissing": 0
+    },
+    "u24_283": {
+     "build": "4.3.0-c.6.6.283",
+     "turns": 31,
+     "combat": 4,
+     "fights": 2,
+     "modelMs": 1667775,
+     "combatModelMs": 124298,
+     "share": 0.075,
+     "narratorMsMissing": 0
+    },
+    "u26_286": {
+     "build": "4.3.0-c.6.6.286",
+     "turns": 12,
+     "combat": 2,
+     "fights": 1,
+     "modelMs": 633801,
+     "combatModelMs": 72324,
+     "share": 0.114,
+     "narratorMsMissing": 0
+    },
+    "u28_287": {
+     "build": "4.3.0-c.6.6.287",
+     "turns": 75,
+     "combat": 12,
+     "fights": 7,
+     "modelMs": 1143037,
+     "combatModelMs": 99357,
+     "share": 0.087,
+     "narratorMsMissing": 12
+    },
+    "u29_287": {
+     "build": "4.3.0-c.6.6.287",
+     "turns": 76,
+     "combat": 19,
+     "fights": 5,
+     "modelMs": 4047963,
+     "combatModelMs": 1003345,
+     "share": 0.248,
+     "narratorMsMissing": 0
+    },
+    "u30_288": {
+     "build": "4.3.0-c.6.6.288",
+     "turns": 99,
+     "combat": 17,
+     "fights": 13,
+     "modelMs": 4254700,
+     "combatModelMs": 759307,
+     "share": 0.178,
+     "narratorMsMissing": 0
+    }
+   },
+   "turnList": [
+    {
+     "src": "u20_270",
+     "u": 19,
+     "cat": "start",
+     "input": "hud_label",
+     "hud": "phase",
+     "party": false,
+     "foes": [
+      "beast",
+      "beast",
+      "beast"
+     ],
+     "calls": [
+      "narrator:22968",
+      "extractor:27405"
+     ],
+     "narrWords": 243,
+     "x": [
+      "fact.asserted:b_embellish",
+      "object.created:c_new_entity_object"
+     ],
+     "rejected": [
+      "position:world_rule",
+      "position:world_rule",
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start"
+     ],
+     "text": "Arcane Wave → SHORT · trifft: Restless Skeleton A, Restless Skeleton B, Restless Skeleton "
+    },
+    {
+     "src": "u20_270",
+     "u": 21,
+     "cat": "mid",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast",
+      "beast",
+      "beast"
+     ],
+     "calls": [
+      "narrator:16797",
+      "extractor:6062"
+     ],
+     "narrWords": 176,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [],
+     "text": "Arcane Wave → ENGAGED · trifft: Restless Skeleton A, Restless Skeleton B, Restless Skeleto"
+    },
+    {
+     "src": "u20_270",
+     "u": 23,
+     "cat": "end",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast",
+      "beast",
+      "beast"
+     ],
+     "calls": [
+      "narrator:25167",
+      "extractor:5208"
+     ],
+     "narrWords": 262,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "end"
+     ],
+     "text": "Basic Attack → Restless Skeleton A"
+    },
+    {
+     "src": "u20_270",
+     "u": 33,
+     "cat": "start",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:24867",
+      "extractor:8967"
+     ],
+     "narrWords": 167,
+     "x": [],
+     "rejected": [
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start"
+     ],
+     "text": "Basic Attack → Skeletal Gravekeeper A"
+    },
+    {
+     "src": "u20_270",
+     "u": 35,
+     "cat": "end",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:46931",
+      "extractor:6450"
+     ],
+     "narrWords": 195,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "end"
+     ],
+     "text": "Basic Attack → Skeletal Gravekeeper A"
+    },
+    {
+     "src": "u20_270",
+     "u": 41,
+     "cat": "start",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:21319",
+      "extractor:27957"
+     ],
+     "narrWords": 226,
+     "x": [],
+     "rejected": [
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start",
+      "boss_elite"
+     ],
+     "text": "Flame Lance → Gallery Warden · 16 MP"
+    },
+    {
+     "src": "u20_270",
+     "u": 43,
+     "cat": "end",
+     "input": "hud_label",
+     "hud": "phase",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:30106",
+      "extractor:11731"
+     ],
+     "narrWords": 325,
+     "x": [
+      "quest.ready:a_derivable"
+     ],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "end",
+      "boss_elite"
+     ],
+     "text": "Flame Lance → Gallery Warden → Zurückweichen · 16 MP"
+    },
+    {
+     "src": "u21_276",
+     "u": 25,
+     "cat": "start_end",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": true,
+     "foes": [
+      "beast",
+      "beast",
+      "beast"
+     ],
+     "calls": [
+      "narrator:31908",
+      "extractor:12883"
+     ],
+     "narrWords": 308,
+     "x": [
+      "time.advanced:b_embellish",
+      "dungeon.booked:a_derivable"
+     ],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "start_end"
+     ],
+     "text": "Basic Attack → Glass Beetle A"
+    },
+    {
+     "src": "u21_276",
+     "u": 31,
+     "cat": "start_end",
+     "input": "hud_custom",
+     "hud": "phase",
+     "party": true,
+     "foes": [
+      "beast",
+      "beast"
+     ],
+     "calls": [
+      "narrator:58240",
+      "extractor:42499"
+     ],
+     "narrWords": 363,
+     "x": [
+      "fact.asserted:b_embellish",
+      "thread.set:c_hook"
+     ],
+     "rejected": [
+      "time:time_authority",
+      "passage:dungeon_way"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start_end",
+      "hud_custom_text"
+     ],
+     "text": "then lets go"
+    },
+    {
+     "src": "u21_276",
+     "u": 37,
+     "cat": "start_end",
+     "input": "hud_custom",
+     "hud": "phase",
+     "party": true,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:64788",
+      "extractor:26076"
+     ],
+     "narrWords": 458,
+     "x": [
+      "fact.asserted:b_embellish",
+      "fact.asserted:b_embellish",
+      "quest.detailed:c_quest_info",
+      "quest.ready:a_derivable"
+     ],
+     "rejected": [
+      "fact:engine_owned_fact"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start_end",
+      "hud_custom_text",
+      "boss_elite"
+     ],
+     "text": "she sees us. no need to wait any longer then"
+    },
+    {
+     "src": "u21_276",
+     "u": 57,
+     "cat": "start",
+     "input": "hud_label",
+     "hud": "phase",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:58355",
+      "extractor:11846"
+     ],
+     "narrWords": 238,
+     "x": [],
+     "rejected": [
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start"
+     ],
+     "text": "Flame Lance → Grave Ghoul A → Zurückweichen · 16 MP"
+    },
+    {
+     "src": "u21_276",
+     "u": 59,
+     "cat": "end",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:21869",
+      "extractor:11172"
+     ],
+     "narrWords": 296,
+     "x": [],
+     "rejected": [
+      "time:time_authority"
+     ],
+     "reproduced": true,
+     "b1": [
+      "end"
+     ],
+     "text": "Basic Attack → Grave Ghoul A"
+    },
+    {
+     "src": "u21_276",
+     "u": 65,
+     "cat": "start",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:24323",
+      "extractor:30484"
+     ],
+     "narrWords": 276,
+     "x": [
+      "combat.intent:a_derivable",
+      "scene.awareness:b_embellish",
+      "scene.position:b_embellish"
+     ],
+     "rejected": [
+      "fact:world_rule",
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start"
+     ],
+     "text": "Flame Lance → Grave Ghoul B · 16 MP"
+    },
+    {
+     "src": "u21_276",
+     "u": 67,
+     "cat": "end",
+     "input": "hud_label",
+     "hud": "phase",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:57969",
+      "extractor:14842"
+     ],
+     "narrWords": 316,
+     "x": [
+      "fact.asserted:b_embellish",
+      "fact.asserted:b_embellish"
+     ],
+     "rejected": [
+      "quest.ready:quest_count"
+     ],
+     "reproduced": false,
+     "b1": [
+      "end"
+     ],
+     "text": "Basic Attack → Grave Ghoul B → Zurückweichen"
+    },
+    {
+     "src": "u21_276",
+     "u": 71,
+     "cat": "start",
+     "input": "hud_label",
+     "hud": "phase",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:24228",
+      "extractor:16095"
+     ],
+     "narrWords": 228,
+     "x": [],
+     "rejected": [
+      "fact:world_rule",
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start"
+     ],
+     "text": "Flame Lance → Grave Ghoul C → Zurückweichen · 16 MP"
+    },
+    {
+     "src": "u21_276",
+     "u": 73,
+     "cat": "end",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:22496",
+      "extractor:4408"
+     ],
+     "narrWords": 278,
+     "x": [],
+     "rejected": [],
+     "reproduced": false,
+     "b1": [
+      "end"
+     ],
+     "text": "Basic Attack → Grave Ghoul C"
+    },
+    {
+     "src": "u22_277",
+     "u": 25,
+     "cat": "start",
+     "input": "hud_custom",
+     "hud": "phase",
+     "party": true,
+     "foes": [
+      "humanoid",
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:31466",
+      "extractor:25982"
+     ],
+     "narrWords": 295,
+     "x": [
+      "fact.asserted:b_embellish",
+      "fact.asserted:b_embellish"
+     ],
+     "rejected": [
+      "position:world_rule",
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start",
+      "hud_custom_text"
+     ],
+     "text": "Ich erledige sie von hinten wenn du sie von mir weghältst"
+    },
+    {
+     "src": "u22_277",
+     "u": 27,
+     "cat": "mid",
+     "input": "hud_custom",
+     "hud": "attack",
+     "party": true,
+     "foes": [
+      "humanoid",
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:62018",
+      "extractor:14866"
+     ],
+     "narrWords": 216,
+     "x": [],
+     "rejected": [
+      "position:world_rule",
+      "position:npc_presence"
+     ],
+     "reproduced": false,
+     "b1": [
+      "hud_custom_text"
+     ],
+     "text": "Focus Goblin B *i say to Doll*"
+    },
+    {
+     "src": "u22_277",
+     "u": 29,
+     "cat": "end",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": true,
+     "foes": [
+      "humanoid",
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:29410",
+      "extractor:14778"
+     ],
+     "narrWords": 303,
+     "x": [
+      "quest.detailed:c_quest_info",
+      "fact.asserted:b_embellish"
+     ],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "end"
+     ],
+     "text": "Flame Lance → Goblin Lookout B · 16 MP"
+    },
+    {
+     "src": "u22_277",
+     "u": 35,
+     "cat": "start_end",
+     "input": "hud_custom",
+     "hud": "attack",
+     "party": true,
+     "foes": [
+      "humanoid",
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:49663",
+      "extractor:49738"
+     ],
+     "narrWords": 316,
+     "x": [
+      "fact.asserted:b_embellish",
+      "fact.asserted:b_embellish",
+      "memory.recorded:c_social_memory"
+     ],
+     "rejected": [
+      "time:time_authority",
+      "memory:engine_owned_combat"
+     ],
+     "reproduced": false,
+     "b1": [
+      "start_end",
+      "hud_custom_text"
+     ],
+     "text": "ill ambush them you pick up whats left "
+    },
+    {
+     "src": "u22_277",
+     "u": 43,
+     "cat": "start",
+     "input": "hud_custom",
+     "hud": "phase",
+     "party": true,
+     "foes": [
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:34038",
+      "extractor:15826"
+     ],
+     "narrWords": 317,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "start",
+      "hud_custom_text",
+      "boss_elite"
+     ],
+     "text": "keep your distance for now. ill tell you when to move in. "
+    },
+    {
+     "src": "u22_277",
+     "u": 45,
+     "cat": "mid",
+     "input": "hud_label",
+     "hud": "phase",
+     "party": true,
+     "foes": [
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:31459",
+      "extractor:13082"
+     ],
+     "narrWords": 219,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "boss_elite"
+     ],
+     "text": "Flame Lance → Palisade Chief → Zurückweichen · 16 MP"
+    },
+    {
+     "src": "u22_277",
+     "u": 47,
+     "cat": "end",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": true,
+     "foes": [
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:29724",
+      "extractor:42707"
+     ],
+     "narrWords": 312,
+     "x": [
+      "quest.ready:a_derivable",
+      "memory.recorded:c_social_memory"
+     ],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "end",
+      "boss_elite"
+     ],
+     "text": "Basic Attack → Palisade Chief"
+    },
+    {
+     "src": "u24_283",
+     "u": 35,
+     "cat": "start",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast",
+      "beast"
+     ],
+     "calls": [
+      "narrator:16719",
+      "extractor:4247"
+     ],
+     "narrWords": 244,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "start"
+     ],
+     "text": "Arcane Wave → Band SHORT · trifft: Mineral Slime A, Mineral Slime B · 14 MP"
+    },
+    {
+     "src": "u24_283",
+     "u": 37,
+     "cat": "end",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast",
+      "beast"
+     ],
+     "calls": [
+      "narrator:19305",
+      "extractor:4668"
+     ],
+     "narrWords": 244,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "end"
+     ],
+     "text": "Basic Attack → Mineral Slime A"
+    },
+    {
+     "src": "u24_283",
+     "u": 43,
+     "cat": "start",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:27160",
+      "extractor:13293"
+     ],
+     "narrWords": 300,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "start",
+      "boss_elite"
+     ],
+     "text": "Flame Lance → Glimmer Queen · 16 MP · vor ihm am Zug möglich: Glimmer Queen"
+    },
+    {
+     "src": "u24_283",
+     "u": 45,
+     "cat": "end",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:26037",
+      "extractor:12869"
+     ],
+     "narrWords": 315,
+     "x": [
+      "quest.ready:a_derivable"
+     ],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "end",
+      "boss_elite"
+     ],
+     "text": "Flame Lance → Glimmer Queen · 16 MP"
+    },
+    {
+     "src": "u26_286",
+     "u": 19,
+     "cat": "start",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:18301",
+      "extractor:9016"
+     ],
+     "narrWords": 209,
+     "x": [
+      "fact.asserted:b_embellish"
+     ],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "start"
+     ],
+     "text": "Basic Attack → Ditch Serpent A · vor ihm am Zug möglich: Ditch Serpent A"
+    },
+    {
+     "src": "u26_286",
+     "u": 21,
+     "cat": "end",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:34011",
+      "extractor:10996"
+     ],
+     "narrWords": 182,
+     "x": [
+      "thread.set:c_hook"
+     ],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "end"
+     ],
+     "text": "Basic Attack → Ditch Serpent A"
+    },
+    {
+     "src": "u28_287",
+     "u": 19,
+     "cat": "start_end",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "extractor:6622"
+     ],
+     "narrWords": 234,
+     "x": [
+      "quest.ready:a_derivable"
+     ],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "start_end"
+     ],
+     "text": "Flame Lance → Wolf A · 16 MP · vor ihm am Zug möglich: Wolf A"
+    },
+    {
+     "src": "u28_287",
+     "u": 37,
+     "cat": "start",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast",
+      "beast"
+     ],
+     "calls": [
+      "extractor:6416"
+     ],
+     "narrWords": 188,
+     "x": [],
+     "rejected": [
+      "position:world_rule",
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start"
+     ],
+     "text": "Arcane Wave → Band MEDIUM · trifft: Crystal Beetle A, Crystal Beetle B · 14 MP · vor ihm a"
+    },
+    {
+     "src": "u28_287",
+     "u": 39,
+     "cat": "end",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast",
+      "beast"
+     ],
+     "calls": [
+      "extractor:4494"
+     ],
+     "narrWords": 233,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "end"
+     ],
+     "text": "Arcane Wave → Band ENGAGED · trifft: Crystal Beetle A, Crystal Beetle B · 14 MP"
+    },
+    {
+     "src": "u28_287",
+     "u": 45,
+     "cat": "start",
+     "input": "free",
+     "hud": null,
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "planner:5229",
+      "extractor:6760"
+     ],
+     "narrWords": 255,
+     "x": [],
+     "rejected": [
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start",
+      "free_text"
+     ],
+     "text": "*i cast Flame Lance at it*"
+    },
+    {
+     "src": "u28_287",
+     "u": 47,
+     "cat": "end",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "extractor:7242"
+     ],
+     "narrWords": 219,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "end"
+     ],
+     "text": "Basic Attack → Quartz Ooze A"
+    },
+    {
+     "src": "u28_287",
+     "u": 53,
+     "cat": "start",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "extractor:10898"
+     ],
+     "narrWords": 235,
+     "x": [
+      "combat.intent:a_derivable"
+     ],
+     "rejected": [
+      "position:world_rule",
+      "creature.new:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start",
+      "boss_elite"
+     ],
+     "text": "Flame Lance → Glimmer Queen · 16 MP · vor ihm am Zug möglich: Glimmer Queen"
+    },
+    {
+     "src": "u28_287",
+     "u": 55,
+     "cat": "mid",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "extractor:11356"
+     ],
+     "narrWords": 278,
+     "x": [],
+     "rejected": [
+      "position:world_rule",
+      "creature.new:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [
+      "boss_elite"
+     ],
+     "text": "Flame Lance → Glimmer Queen · 16 MP"
+    },
+    {
+     "src": "u28_287",
+     "u": 57,
+     "cat": "end",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "extractor:7430"
+     ],
+     "narrWords": 367,
+     "x": [
+      "quest.ready:a_derivable"
+     ],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "end",
+      "boss_elite"
+     ],
+     "text": "Flame Lance → Glimmer Queen · 16 MP"
+    },
+    {
+     "src": "u28_287",
+     "u": 113,
+     "cat": "start_end",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "extractor:14302"
+     ],
+     "narrWords": 282,
+     "x": [],
+     "rejected": [
+      "quest.ready:quest_count"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start_end"
+     ],
+     "text": "Flame Lance → Reedcat A · 16 MP · vor ihm am Zug möglich: Reedcat A"
+    },
+    {
+     "src": "u28_287",
+     "u": 119,
+     "cat": "start_end",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "extractor:6525"
+     ],
+     "narrWords": 260,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "start_end"
+     ],
+     "text": "Flame Lance → Reedcat B · 16 MP · vor ihm am Zug möglich: Reedcat B"
+    },
+    {
+     "src": "u28_287",
+     "u": 135,
+     "cat": "start",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast",
+      "beast"
+     ],
+     "calls": [
+      "extractor:9575"
+     ],
+     "narrWords": 244,
+     "x": [
+      "combat.intent:a_derivable"
+     ],
+     "rejected": [
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start"
+     ],
+     "text": "Flame Lance → Wolf C · 15 MP"
+    },
+    {
+     "src": "u28_287",
+     "u": 137,
+     "cat": "end",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast",
+      "beast"
+     ],
+     "calls": [
+      "extractor:2508"
+     ],
+     "narrWords": 229,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "end"
+     ],
+     "text": "Flame Lance → Wolf B · 15 MP"
+    },
+    {
+     "src": "u29_287",
+     "u": 21,
+     "cat": "start_by_reply",
+     "input": "hud_custom",
+     "hud": "move",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:70660",
+      "extractor:13500"
+     ],
+     "narrWords": 551,
+     "x": [
+      "scene.position:b_embellish",
+      "combat.pending:c_fight_trigger",
+      "time.advanced:b_embellish",
+      "memory.recorded:c_social_memory",
+      "combat.pending_cleared:c_fight_trigger",
+      "encounter.started:c_fight_trigger",
+      "scene.awareness:b_embellish",
+      "resource.changed:a_derivable",
+      "pulse.outcome:engine_default_modified"
+     ],
+     "rejected": [],
+     "reproduced": false,
+     "b1": [
+      "start_by_reply",
+      "hud_custom_text"
+     ],
+     "text": "yes im guild ill go handle it"
+    },
+    {
+     "src": "u29_287",
+     "u": 23,
+     "cat": "mid",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:28068",
+      "extractor:37057"
+     ],
+     "narrWords": 252,
+     "x": [
+      "scene.position:b_embellish"
+     ],
+     "rejected": [
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [],
+     "text": "Quick Slash → Old Tusked Boar A · 5 STA"
+    },
+    {
+     "src": "u29_287",
+     "u": 25,
+     "cat": "end",
+     "input": "hud_label",
+     "hud": "flee",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:35848",
+      "extractor:33897"
+     ],
+     "narrWords": 266,
+     "x": [
+      "scene.entered:c_new_entity_object",
+      "scene.position:b_embellish",
+      "quest.detailed:c_quest_info",
+      "memory.recorded:c_social_memory"
+     ],
+     "rejected": [
+      "memory.regard:regard_value"
+     ],
+     "reproduced": true,
+     "b1": [
+      "end",
+      "flee"
+     ],
+     "text": "Flucht (ganzer Zug)"
+    },
+    {
+     "src": "u29_287",
+     "u": 29,
+     "cat": "start",
+     "input": "hud_custom",
+     "hud": "phase",
+     "party": true,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:117308",
+      "extractor:12277"
+     ],
+     "narrWords": 301,
+     "x": [
+      "fact.asserted:b_embellish"
+     ],
+     "rejected": [
+      "position:world_rule",
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start",
+      "hud_custom_text"
+     ],
+     "text": "Help me we can kill it together"
+    },
+    {
+     "src": "u29_287",
+     "u": 31,
+     "cat": "mid",
+     "input": "hud_label",
+     "hud": "phase",
+     "party": true,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:36640",
+      "extractor:33889"
+     ],
+     "narrWords": 315,
+     "x": [
+      "memory.recorded:c_social_memory"
+     ],
+     "rejected": [
+      "quest.ready:quest_count",
+      "memory.regard:regard_evidence"
+     ],
+     "reproduced": true,
+     "b1": [],
+     "text": "Näher gehen → Quick Slash → Old Tusked Boar A · 5 STA"
+    },
+    {
+     "src": "u29_287",
+     "u": 33,
+     "cat": "end",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": true,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "forge:12317",
+      "narrator:108122",
+      "extractor:31485"
+     ],
+     "narrWords": 313,
+     "x": [
+      "memory.recorded:c_social_memory",
+      "fact.asserted:b_embellish"
+     ],
+     "rejected": [
+      "memory:engine_owned_combat",
+      "thread:plan_evidence",
+      "time:time_authority"
+     ],
+     "reproduced": false,
+     "b1": [
+      "end"
+     ],
+     "text": "Quick Slash → Old Tusked Boar A · 5 STA"
+    },
+    {
+     "src": "u29_287",
+     "u": 97,
+     "cat": "start",
+     "input": "hud_label",
+     "hud": "phase",
+     "party": false,
+     "foes": [
+      "humanoid",
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:19782",
+      "extractor:16798"
+     ],
+     "narrWords": 208,
+     "x": [
+      "object.created:c_new_entity_object",
+      "thread.set:c_hook"
+     ],
+     "rejected": [
+      "position:world_rule",
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start"
+     ],
+     "text": "Näher gehen → Cleave → Goblin Lookout A · 10 STA"
+    },
+    {
+     "src": "u29_287",
+     "u": 99,
+     "cat": "mid",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "humanoid",
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:20931",
+      "extractor:22676"
+     ],
+     "narrWords": 219,
+     "x": [
+      "thread.set:c_hook"
+     ],
+     "rejected": [
+      "position:world_rule",
+      "position:world_rule",
+      "thread.change:thread_change"
+     ],
+     "reproduced": true,
+     "b1": [],
+     "text": "Cleave → Goblin Lookout B · trifft: Goblin Lookout A, Goblin Lookout B · 10 STA"
+    },
+    {
+     "src": "u29_287",
+     "u": 101,
+     "cat": "mid",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "humanoid",
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:18766",
+      "extractor:11658"
+     ],
+     "narrWords": 230,
+     "x": [],
+     "rejected": [
+      "position:world_rule",
+      "passage:dungeon_way"
+     ],
+     "reproduced": true,
+     "b1": [],
+     "text": "Cleave → Goblin Lookout B · trifft: Goblin Lookout A, Goblin Lookout B · 10 STA"
+    },
+    {
+     "src": "u29_287",
+     "u": 103,
+     "cat": "end",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "humanoid",
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:13525",
+      "extractor:16570"
+     ],
+     "narrWords": 166,
+     "x": [
+      "thread.set:c_hook"
+     ],
+     "rejected": [
+      "thread.change:thread_change"
+     ],
+     "reproduced": true,
+     "b1": [
+      "end"
+     ],
+     "text": "Quick Slash → Goblin Lookout B · 5 STA"
+    },
+    {
+     "src": "u29_287",
+     "u": 109,
+     "cat": "start",
+     "input": "hud_label",
+     "hud": "phase",
+     "party": false,
+     "foes": [
+      "humanoid",
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:21256",
+      "extractor:11373"
+     ],
+     "narrWords": 219,
+     "x": [],
+     "rejected": [
+      "position:world_rule",
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start"
+     ],
+     "text": "Näher gehen → Cleave → Goblin Spearman A · 10 STA"
+    },
+    {
+     "src": "u29_287",
+     "u": 111,
+     "cat": "mid",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "humanoid",
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:21884",
+      "extractor:10537"
+     ],
+     "narrWords": 271,
+     "x": [
+      "combat.intent:a_derivable"
+     ],
+     "rejected": [
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [],
+     "text": "Cleave → Goblin Spearman B · trifft: Goblin Spearman A, Goblin Spearman B · 10 STA"
+    },
+    {
+     "src": "u29_287",
+     "u": 113,
+     "cat": "end",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "humanoid",
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:17031",
+      "extractor:11604"
+     ],
+     "narrWords": 196,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "end"
+     ],
+     "text": "Quick Slash → Goblin Spearman B · 5 STA"
+    },
+    {
+     "src": "u29_287",
+     "u": 125,
+     "cat": "start",
+     "input": "hud_custom",
+     "hud": "phase",
+     "party": false,
+     "foes": [
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:31319",
+      "extractor:12877"
+     ],
+     "narrWords": 202,
+     "x": [
+      "combat.intent:a_derivable",
+      "fact.asserted:b_embellish"
+     ],
+     "rejected": [
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start",
+      "hud_custom_text",
+      "boss_elite"
+     ],
+     "text": "I like a challenge *i say smirking*"
+    },
+    {
+     "src": "u29_287",
+     "u": 127,
+     "cat": "mid",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:18555",
+      "extractor:8580"
+     ],
+     "narrWords": 172,
+     "x": [],
+     "rejected": [
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [
+      "boss_elite"
+     ],
+     "text": "Quick Slash → Palisade Chief · 4 STA"
+    },
+    {
+     "src": "u29_287",
+     "u": 129,
+     "cat": "mid",
+     "input": "hud_custom",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:22001",
+      "extractor:5995"
+     ],
+     "narrWords": 209,
+     "x": [],
+     "rejected": [
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [
+      "hud_custom_text",
+      "boss_elite"
+     ],
+     "text": "and you are lucky i was already bleeding"
+    },
+    {
+     "src": "u29_287",
+     "u": 131,
+     "cat": "mid",
+     "input": "hud_custom",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:17059",
+      "extractor:14933"
+     ],
+     "narrWords": 147,
+     "x": [
+      "fact.asserted:b_embellish",
+      "thread.set:c_hook"
+     ],
+     "rejected": [
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [
+      "hud_custom_text",
+      "boss_elite"
+     ],
+     "text": "2 warriors then. in the best way to fight haha. head on and swinging"
+    },
+    {
+     "src": "u29_287",
+     "u": 133,
+     "cat": "mid",
+     "input": "hud_label",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:15174",
+      "extractor:3541"
+     ],
+     "narrWords": 201,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "boss_elite"
+     ],
+     "text": "Quick Slash → Palisade Chief · 4 STA"
+    },
+    {
+     "src": "u29_287",
+     "u": 135,
+     "cat": "end",
+     "input": "hud_custom",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:21842",
+      "extractor:26010"
+     ],
+     "narrWords": 271,
+     "x": [
+      "quest.ready:a_derivable",
+      "object.created:c_new_entity_object",
+      "entity.created:c_new_entity_object",
+      "scene.entered:c_new_entity_object",
+      "entity.created:c_new_entity_object",
+      "scene.entered:c_new_entity_object",
+      "entity.updated:c_new_entity_object",
+      "entity.updated:c_new_entity_object",
+      "entity.updated:c_new_entity_object",
+      "entity.updated:c_new_entity_object",
+      "entity.updated:c_new_entity_object",
+      "entity.updated:c_new_entity_object",
+      "entity.updated:c_new_entity_object",
+      "entity.updated:c_new_entity_object",
+      "thread.set:c_hook",
+      "memory.recorded:c_social_memory"
+     ],
+     "rejected": [
+      "thread.change:thread_change"
+     ],
+     "reproduced": false,
+     "b1": [
+      "end",
+      "hud_custom_text",
+      "boss_elite"
+     ],
+     "text": "It was a good fight *i say calmly respect in my eyes* "
+    },
+    {
+     "src": "u30_288",
+     "u": 17,
+     "cat": "start_end",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast",
+      "beast",
+      "beast"
+     ],
+     "calls": [
+      "narrator:24364",
+      "extractor:16082"
+     ],
+     "narrWords": 314,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "start_end"
+     ],
+     "text": "I try Arcane Wave on Wolf A."
+    },
+    {
+     "src": "u30_288",
+     "u": 41,
+     "cat": "start",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "humanoid",
+      "humanoid",
+      "humanoid",
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:20674",
+      "extractor:13452"
+     ],
+     "narrWords": 237,
+     "x": [],
+     "rejected": [
+      "position:world_rule",
+      "position:world_rule",
+      "position:world_rule",
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start"
+     ],
+     "text": "I try Arcane Wave on Goblins A."
+    },
+    {
+     "src": "u30_288",
+     "u": 43,
+     "cat": "mid",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "humanoid",
+      "humanoid",
+      "humanoid",
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:18901",
+      "extractor:11090"
+     ],
+     "narrWords": 229,
+     "x": [],
+     "rejected": [
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [],
+     "text": "I try Arcane Wave on the ENGAGED band where Goblins A stands."
+    },
+    {
+     "src": "u30_288",
+     "u": 45,
+     "cat": "end",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "humanoid",
+      "humanoid",
+      "humanoid",
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:19098",
+      "extractor:3744"
+     ],
+     "narrWords": 255,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "end"
+     ],
+     "text": "I go for Goblins D."
+    },
+    {
+     "src": "u30_288",
+     "u": 79,
+     "cat": "start",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast",
+      "beast",
+      "beast"
+     ],
+     "calls": [
+      "narrator:26572",
+      "extractor:37047"
+     ],
+     "narrWords": 194,
+     "x": [],
+     "rejected": [
+      "position:world_rule",
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start"
+     ],
+     "text": "I try Arcane Wave on Restless Skeleton A."
+    },
+    {
+     "src": "u30_288",
+     "u": 81,
+     "cat": "end",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast",
+      "beast",
+      "beast"
+     ],
+     "calls": [
+      "narrator:30052",
+      "extractor:10672"
+     ],
+     "narrWords": 264,
+     "x": [
+      "thread.set:c_hook"
+     ],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "end"
+     ],
+     "text": "I try Arcane Wave on the ENGAGED band where Restless Skeleton B stands."
+    },
+    {
+     "src": "u30_288",
+     "u": 89,
+     "cat": "start_end",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:20500",
+      "extractor:9740"
+     ],
+     "narrWords": 229,
+     "x": [
+      "object.moved:c_new_entity_object"
+     ],
+     "rejected": [
+      "passage:dungeon_way"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start_end"
+     ],
+     "text": "I try Flame Lance on Skeletal Gravekeeper A."
+    },
+    {
+     "src": "u30_288",
+     "u": 93,
+     "cat": "start",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:21490",
+      "extractor:23367"
+     ],
+     "narrWords": 249,
+     "x": [],
+     "rejected": [
+      "position:world_rule"
+     ],
+     "reproduced": true,
+     "b1": [
+      "start",
+      "boss_elite"
+     ],
+     "text": "I try Flame Lance on Gallery Warden."
+    },
+    {
+     "src": "u30_288",
+     "u": 95,
+     "cat": "end",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:117288",
+      "extractor:15066"
+     ],
+     "narrWords": 322,
+     "x": [
+      "quest.ready:a_derivable",
+      "object.created:c_new_entity_object"
+     ],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "end",
+      "boss_elite"
+     ],
+     "text": "I try Flame Lance on Gallery Warden."
+    },
+    {
+     "src": "u30_288",
+     "u": 113,
+     "cat": "start_end",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast",
+      "beast",
+      "beast",
+      "beast"
+     ],
+     "calls": [
+      "narrator:45735",
+      "extractor:16490"
+     ],
+     "narrWords": 288,
+     "x": [
+      "memory.recorded:c_social_memory"
+     ],
+     "rejected": [
+      "quest.ready:quest_count",
+      "memory.regard:regard_evidence"
+     ],
+     "reproduced": false,
+     "b1": [
+      "start_end"
+     ],
+     "text": "I try Arcane Wave on Boar Sounder A."
+    },
+    {
+     "src": "u30_288",
+     "u": 123,
+     "cat": "start_end",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:16201",
+      "extractor:14256"
+     ],
+     "narrWords": 191,
+     "x": [
+      "thread.set:c_hook"
+     ],
+     "rejected": [
+      "quest.ready:quest_count"
+     ],
+     "reproduced": false,
+     "b1": [
+      "start_end"
+     ],
+     "text": "I try Flame Lance on Boars A."
+    },
+    {
+     "src": "u30_288",
+     "u": 127,
+     "cat": "start_end",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "beast"
+     ],
+     "calls": [
+      "narrator:20518",
+      "extractor:13846"
+     ],
+     "narrWords": 220,
+     "x": [
+      "quest.ready:a_derivable",
+      "entity.created:c_new_entity_object",
+      "scene.entered:c_new_entity_object",
+      "scene.tactical:c_new_entity_object",
+      "fact.asserted:b_embellish",
+      "knowledge.gained:c_new_entity_object",
+      "memory.recorded:c_social_memory"
+     ],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "start_end"
+     ],
+     "text": "I try Flame Lance on Boars B."
+    },
+    {
+     "src": "u30_288",
+     "u": 145,
+     "cat": "start_end",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:28573",
+      "extractor:27119"
+     ],
+     "narrWords": 243,
+     "x": [
+      "entity.created:c_new_entity_object",
+      "entity.created:c_new_entity_object",
+      "entity.created:c_new_entity_object",
+      "entity.updated:c_new_entity_object",
+      "entity.updated:c_new_entity_object",
+      "entity.updated:c_new_entity_object",
+      "entity.updated:c_new_entity_object",
+      "entity.updated:c_new_entity_object",
+      "entity.updated:c_new_entity_object",
+      "entity.updated:c_new_entity_object",
+      "entity.updated:c_new_entity_object",
+      "entity.updated:c_new_entity_object"
+     ],
+     "rejected": [],
+     "reproduced": false,
+     "b1": [
+      "start_end"
+     ],
+     "text": "I try Flame Lance on Goblins E."
+    },
+    {
+     "src": "u30_288",
+     "u": 149,
+     "cat": "start_end",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:45748",
+      "extractor:7501"
+     ],
+     "narrWords": 202,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "start_end"
+     ],
+     "text": "I try Flame Lance on Goblins I."
+    },
+    {
+     "src": "u30_288",
+     "u": 153,
+     "cat": "start_end",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:15018",
+      "extractor:12498"
+     ],
+     "narrWords": 157,
+     "x": [
+      "thread.set:c_hook"
+     ],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "start_end"
+     ],
+     "text": "I try Flame Lance on Goblins J."
+    },
+    {
+     "src": "u30_288",
+     "u": 157,
+     "cat": "start_end",
+     "input": "hud_generated",
+     "hud": "attack",
+     "party": false,
+     "foes": [
+      "humanoid"
+     ],
+     "calls": [
+      "narrator:14012",
+      "extractor:4660"
+     ],
+     "narrWords": 174,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "start_end"
+     ],
+     "text": "I try Flame Lance on Goblins K."
+    },
+    {
+     "src": "u30_288",
+     "u": 181,
+     "cat": "start_end",
+     "input": "hud_generated",
+     "hud": "phase",
+     "party": false,
+     "foes": [
+      "beast",
+      "beast",
+      "beast"
+     ],
+     "calls": [
+      "narrator:22718",
+      "extractor:15215"
+     ],
+     "narrWords": 213,
+     "x": [],
+     "rejected": [],
+     "reproduced": true,
+     "b1": [
+      "start_end"
+     ],
+     "text": "I move closer, then try Arcane Wave on Wolf D."
+    }
+   ]
+  }
+ },
+ "engineBookedEventsInCombatTurns": {
+  "IIB": {
+   "start": {
+    "n": 4,
+    "user": {
+     "turn.begun": 4,
+     "encounter.started": 4,
+     "resource.changed": 7,
+     "outcome.recorded": 4,
+     "scene.awareness": 3,
+     "entity.status": 1,
+     "fact.asserted": 1,
+     "knowledge.gained": 2
+    },
+    "replyEngine": {}
+   },
+   "mid": {
+    "n": 3,
+    "user": {
+     "turn.begun": 3,
+     "encounter.updated": 3,
+     "resource.changed": 3,
+     "outcome.recorded": 3
+    },
+    "replyEngine": {}
+   },
+   "end": {
+    "n": 5,
+    "user": {
+     "turn.begun": 5,
+     "encounter.updated": 5,
+     "resource.changed": 2,
+     "entity.status": 6,
+     "fact.asserted": 6,
+     "knowledge.gained": 9,
+     "career.recorded": 5,
+     "encounter.ended": 5,
+     "entity.updated": 12,
+     "scene.position": 3,
+     "memory.recorded": 5,
+     "outcome.recorded": 5,
+     "xp.changed": 4,
+     "level.up": 4,
+     "skill.progress": 7,
+     "growth.noted": 4,
+     "object.created": 4,
+     "coin.changed": 2
+    },
+    "replyEngine": {
+     "object.marked": 2
+    }
+   },
+   "start_end": {
+    "n": 5,
+    "user": {
+     "turn.begun": 5,
+     "encounter.started": 5,
+     "scene.awareness": 7,
+     "resource.changed": 5,
+     "entity.status": 6,
+     "fact.asserted": 6,
+     "knowledge.gained": 8,
+     "xp.changed": 6,
+     "level.up": 3,
+     "skill.progress": 5,
+     "career.recorded": 5,
+     "encounter.ended": 5,
+     "memory.recorded": 5,
+     "entity.updated": 8,
+     "object.created": 12,
+     "outcome.recorded": 5,
+     "growth.noted": 1,
+     "scene.position": 1,
+     "dungeon.cleared": 1,
+     "quest.objective": 1,
+     "quest.party_work": 1
+    },
+    "replyEngine": {
+     "object.marked": 3
+    }
+   },
+   "start_by_reply": {
+    "n": 1,
+    "user": {
+     "turn.begun": 1,
+     "cmd.interpreted": 1,
+     "check.recorded": 1,
+     "cmd.resolved": 2,
+     "outcome.recorded": 1
+    },
+    "replyEngine": {}
+   }
+  },
+  "FIX": {
+   "start": {
+    "n": 22,
+    "user": {
+     "turn.begun": 22,
+     "encounter.started": 22,
+     "scene.awareness": 27,
+     "resource.changed": 33,
+     "outcome.recorded": 22,
+     "entity.status": 3,
+     "fact.asserted": 3,
+     "knowledge.gained": 7
+    },
+    "replyEngine": {}
+   },
+   "mid": {
+    "n": 14,
+    "user": {
+     "turn.begun": 14,
+     "encounter.updated": 14,
+     "resource.changed": 28,
+     "entity.status": 8,
+     "fact.asserted": 8,
+     "knowledge.gained": 21,
+     "outcome.recorded": 14,
+     "entity.updated": 1
+    },
+    "replyEngine": {}
+   },
+   "end": {
+    "n": 23,
+    "user": {
+     "turn.begun": 23,
+     "encounter.updated": 23,
+     "entity.status": 24,
+     "fact.asserted": 24,
+     "knowledge.gained": 30,
+     "xp.changed": 25,
+     "level.up": 25,
+     "skill.progress": 33,
+     "growth.noted": 19,
+     "career.recorded": 23,
+     "encounter.ended": 23,
+     "memory.recorded": 23,
+     "entity.updated": 46,
+     "object.created": 42,
+     "outcome.recorded": 23,
+     "resource.changed": 12,
+     "dungeon.cleared": 6,
+     "object.added": 2,
+     "scene.position": 3,
+     "coin.changed": 8,
+     "quest.party_work": 3,
+     "stat.assigned": 6,
+     "scene.left": 1,
+     "growth.evidence": 1,
+     "growth.offered": 1,
+     "decision.opened": 1
+    },
+    "replyEngine": {
+     "object.marked": 9
+    }
+   },
+   "start_end": {
+    "n": 17,
+    "user": {
+     "turn.begun": 17,
+     "encounter.started": 17,
+     "scene.awareness": 36,
+     "resource.changed": 35,
+     "entity.updated": 57,
+     "entity.status": 28,
+     "fact.asserted": 28,
+     "knowledge.gained": 82,
+     "xp.changed": 30,
+     "level.up": 11,
+     "skill.progress": 21,
+     "growth.noted": 3,
+     "career.recorded": 17,
+     "encounter.ended": 17,
+     "scene.position": 13,
+     "memory.recorded": 17,
+     "object.created": 21,
+     "quest.party_work": 4,
+     "outcome.recorded": 17,
+     "stat.assigned": 15,
+     "dungeon.cleared": 1,
+     "coin.changed": 3,
+     "object.added": 7
+    },
+    "replyEngine": {
+     "object.marked": 6
+    }
+   },
+   "start_by_reply": {
+    "n": 1,
+    "user": {
+     "turn.begun": 1,
+     "cmd.interpreted": 1,
+     "scene.position": 1,
+     "cmd.resolved": 1,
+     "outcome.recorded": 1
+    },
+    "replyEngine": {}
+   }
+  }
+ },
+ "fixtureEnginePerf": {
+  "engine_ms_combat": {
+   "n": 77,
+   "sum": 1741,
+   "median": 21,
+   "p90": 34,
+   "max": 86
+  },
+  "engine_ms_story": {
+   "n": 312,
+   "sum": 6246,
+   "median": 16,
+   "p90": 40,
+   "max": 72
+  },
+  "fold_ms_combat": {
+   "n": 77,
+   "sum": 274,
+   "median": 3,
+   "p90": 6,
+   "max": 14
+  }
+ },
+ "fightEndings": {
+  "note": "encounter.ended summaries across IIB(mara,linn,ivo)+FIX",
+  "foeDefeatedOrResolved": 48,
+  "pcDead": 1,
+  "pcEscaped": 1,
+  "surrenderOrNegotiation": 0,
+  "src": "ended.mjs"
+ },
+ "dataGaps": [
+  "pilot.gz excluded (identical 12-turn prefix of ivo.gz)",
+  "u28_287: narration.ms missing for all turns (12 combat N calls untimed)",
+  "fixtures: no narrator tokens/cost; narrator ms = host-measured generation wall time",
+  "fixtures: X counterfactual replayed on .298 code (builds .270-.288 recorded): 67/77 combat replies reproduced exactly (extract.* telemetry and rejected seq ignored)",
+  "no surrender/negotiation/capture/companion-speech-to-foe mechanics occurred in any archived fight",
+  "IIB stub player never typed text in combat (generated HUD texts only)",
+  "technische_vorlaeufe (L78, I293) not included"
+ ]
+}

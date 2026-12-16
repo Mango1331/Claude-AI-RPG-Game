@@ -1,0 +1,200 @@
+{
+ "IIB": {
+  "start": {
+   "n": 4,
+   "user": {
+    "turn.begun": 4,
+    "encounter.started": 4,
+    "resource.changed": 7,
+    "outcome.recorded": 4,
+    "scene.awareness": 3,
+    "entity.status": 1,
+    "fact.asserted": 1,
+    "knowledge.gained": 2
+   },
+   "replyEngine": {}
+  },
+  "mid": {
+   "n": 3,
+   "user": {
+    "turn.begun": 3,
+    "encounter.updated": 3,
+    "resource.changed": 3,
+    "outcome.recorded": 3
+   },
+   "replyEngine": {}
+  },
+  "end": {
+   "n": 5,
+   "user": {
+    "turn.begun": 5,
+    "encounter.updated": 5,
+    "resource.changed": 2,
+    "entity.status": 6,
+    "fact.asserted": 6,
+    "knowledge.gained": 9,
+    "career.recorded": 5,
+    "encounter.ended": 5,
+    "entity.updated": 12,
+    "scene.position": 3,
+    "memory.recorded": 5,
+    "outcome.recorded": 5,
+    "xp.changed": 4,
+    "level.up": 4,
+    "skill.progress": 7,
+    "growth.noted": 4,
+    "object.created": 4,
+    "coin.changed": 2
+   },
+   "replyEngine": {
+    "object.marked": 2
+   }
+  },
+  "start_end": {
+   "n": 5,
+   "user": {
+    "turn.begun": 5,
+    "encounter.started": 5,
+    "scene.awareness": 7,
+    "resource.changed": 5,
+    "entity.status": 6,
+    "fact.asserted": 6,
+    "knowledge.gained": 8,
+    "xp.changed": 6,
+    "level.up": 3,
+    "skill.progress": 5,
+    "career.recorded": 5,
+    "encounter.ended": 5,
+    "memory.recorded": 5,
+    "entity.updated": 8,
+    "object.created": 12,
+    "outcome.recorded": 5,
+    "growth.noted": 1,
+    "scene.position": 1,
+    "dungeon.cleared": 1,
+    "quest.objective": 1,
+    "quest.party_work": 1
+   },
+   "replyEngine": {
+    "object.marked": 3
+   }
+  },
+  "start_by_reply": {
+   "n": 1,
+   "user": {
+    "turn.begun": 1,
+    "cmd.interpreted": 1,
+    "check.recorded": 1,
+    "cmd.resolved": 2,
+    "outcome.recorded": 1
+   },
+   "replyEngine": {}
+  }
+ },
+ "FIX": {
+  "start": {
+   "n": 22,
+   "user": {
+    "turn.begun": 22,
+    "encounter.started": 22,
+    "scene.awareness": 27,
+    "resource.changed": 33,
+    "outcome.recorded": 22,
+    "entity.status": 3,
+    "fact.asserted": 3,
+    "knowledge.gained": 7
+   },
+   "replyEngine": {}
+  },
+  "mid": {
+   "n": 14,
+   "user": {
+    "turn.begun": 14,
+    "encounter.updated": 14,
+    "resource.changed": 28,
+    "entity.status": 8,
+    "fact.asserted": 8,
+    "knowledge.gained": 21,
+    "outcome.recorded": 14,
+    "entity.updated": 1
+   },
+   "replyEngine": {}
+  },
+  "end": {
+   "n": 23,
+   "user": {
+    "turn.begun": 23,
+    "encounter.updated": 23,
+    "entity.status": 24,
+    "fact.asserted": 24,
+    "knowledge.gained": 30,
+    "xp.changed": 25,
+    "level.up": 25,
+    "skill.progress": 33,
+    "growth.noted": 19,
+    "career.recorded": 23,
+    "encounter.ended": 23,
+    "memory.recorded": 23,
+    "entity.updated": 46,
+    "object.created": 42,
+    "outcome.recorded": 23,
+    "resource.changed": 12,
+    "dungeon.cleared": 6,
+    "object.added": 2,
+    "scene.position": 3,
+    "coin.changed": 8,
+    "quest.party_work": 3,
+    "stat.assigned": 6,
+    "scene.left": 1,
+    "growth.evidence": 1,
+    "growth.offered": 1,
+    "decision.opened": 1
+   },
+   "replyEngine": {
+    "object.marked": 9
+   }
+  },
+  "start_end": {
+   "n": 17,
+   "user": {
+    "turn.begun": 17,
+    "encounter.started": 17,
+    "scene.awareness": 36,
+    "resource.changed": 35,
+    "entity.updated": 57,
+    "entity.status": 28,
+    "fact.asserted": 28,
+    "knowledge.gained": 82,
+    "xp.changed": 30,
+    "level.up": 11,
+    "skill.progress": 21,
+    "growth.noted": 3,
+    "career.recorded": 17,
+    "encounter.ended": 17,
+    "scene.position": 13,
+    "memory.recorded": 17,
+    "object.created": 21,
+    "quest.party_work": 4,
+    "outcome.recorded": 17,
+    "stat.assigned": 15,
+    "dungeon.cleared": 1,
+    "coin.changed": 3,
+    "object.added": 7
+   },
+   "replyEngine": {
+    "object.marked": 6
+   }
+  },
+  "start_by_reply": {
+   "n": 1,
+   "user": {
+    "turn.begun": 1,
+    "cmd.interpreted": 1,
+    "scene.position": 1,
+    "cmd.resolved": 1,
+    "outcome.recorded": 1
+   },
+   "replyEngine": {}
+  }
+ }
+}

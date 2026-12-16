@@ -1,0 +1,2890 @@
+{
+ "all": {
+  "inputs": 93,
+  "fights": 50,
+  "narrated": {
+   "local": 0,
+   "told": 93,
+   "nCallsAvoided": 0,
+   "xCallsAvoided": 0,
+   "nMsAvoided": 0,
+   "xMsAvoided": 0,
+   "promptAvoided": 0,
+   "usdAvoided": 0,
+   "reasonsTold": [
+    [
+     "mode",
+     93
+    ]
+   ],
+   "beats": [],
+   "xAddedOnLocal": [],
+   "localWithXContribution": 0,
+   "localXcfKnown": 0
+  },
+  "hybrid": {
+   "local": 28,
+   "told": 65,
+   "nCallsAvoided": 25,
+   "xCallsAvoided": 28,
+   "nMsAvoided": 501615,
+   "xMsAvoided": 398044,
+   "promptAvoided": 431853,
+   "usdAvoided": 0.00671,
+   "reasonsTold": [
+    [
+     "beat",
+     50
+    ],
+    [
+     "always",
+     1
+    ],
+    [
+     "own_words",
+     12
+    ],
+    [
+     "no_round",
+     1
+    ],
+    [
+     "growth",
+     1
+    ]
+   ],
+   "beats": [
+    [
+     "peril",
+     1
+    ],
+    [
+     "closing",
+     46
+    ],
+    [
+     "last",
+     4
+    ],
+    [
+     "champion",
+     1
+    ],
+    [
+     "growth",
+     1
+    ]
+   ],
+   "xAddedOnLocal": [
+    [
+     "combat.intent",
+     4
+    ],
+    [
+     "fact.asserted",
+     3
+    ],
+    [
+     "object.created",
+     2
+    ],
+    [
+     "scene.awareness",
+     1
+    ],
+    [
+     "scene.position",
+     2
+    ],
+    [
+     "memory.recorded",
+     1
+    ],
+    [
+     "thread.set",
+     2
+    ]
+   ],
+   "localWithXContribution": 11,
+   "localXcfKnown": 28
+  },
+  "mechanical": {
+   "local": 78,
+   "told": 15,
+   "nCallsAvoided": 68,
+   "xCallsAvoided": 78,
+   "nMsAvoided": 1525958,
+   "xMsAvoided": 936138,
+   "promptAvoided": 1203731,
+   "usdAvoided": 0.01818,
+   "reasonsTold": [
+    [
+     "always",
+     1
+    ],
+    [
+     "own_words",
+     12
+    ],
+    [
+     "no_round",
+     1
+    ],
+    [
+     "growth",
+     1
+    ]
+   ],
+   "beats": [
+    [
+     "peril",
+     1
+    ],
+    [
+     "closing",
+     46
+    ],
+    [
+     "last",
+     4
+    ],
+    [
+     "champion",
+     1
+    ],
+    [
+     "growth",
+     1
+    ]
+   ],
+   "xAddedOnLocal": [
+    [
+     "scene.position",
+     4
+    ],
+    [
+     "scene.awareness",
+     2
+    ],
+    [
+     "combat.intent",
+     5
+    ],
+    [
+     "thread.set",
+     9
+    ],
+    [
+     "fact.asserted",
+     7
+    ],
+    [
+     "memory.recorded",
+     6
+    ],
+    [
+     "object.created",
+     3
+    ],
+    [
+     "quest.ready",
+     7
+    ],
+    [
+     "time.advanced",
+     1
+    ],
+    [
+     "dungeon.booked",
+     1
+    ],
+    [
+     "quest.detailed",
+     2
+    ],
+    [
+     "scene.entered",
+     2
+    ],
+    [
+     "object.moved",
+     1
+    ],
+    [
+     "entity.created",
+     4
+    ],
+    [
+     "scene.tactical",
+     1
+    ],
+    [
+     "knowledge.gained",
+     1
+    ],
+    [
+     "entity.updated:habitat+life_stage",
+     3
+    ],
+    [
+     "entity.updated:left",
+     3
+    ],
+    [
+     "entity.updated:group",
+     3
+    ]
+   ],
+   "localWithXContribution": 34,
+   "localXcfKnown": 78
+  },
+  "totals": {
+   "nCalls": 81,
+   "xCalls": 93,
+   "nMs": 2167484,
+   "xMs": 1231670,
+   "usd": 0.01929
+  }
+ },
+ "iib": {
+  "inputs": 17,
+  "fights": 10,
+  "narrated": {
+   "local": 0,
+   "told": 17,
+   "nCallsAvoided": 0,
+   "xCallsAvoided": 0,
+   "nMsAvoided": 0,
+   "xMsAvoided": 0,
+   "promptAvoided": 0,
+   "usdAvoided": 0,
+   "reasonsTold": [
+    [
+     "mode",
+     17
+    ]
+   ],
+   "beats": [],
+   "xAddedOnLocal": [],
+   "localWithXContribution": 0,
+   "localXcfKnown": 0
+  },
+  "hybrid": {
+   "local": 6,
+   "told": 11,
+   "nCallsAvoided": 6,
+   "xCallsAvoided": 6,
+   "nMsAvoided": 34233,
+   "xMsAvoided": 9125,
+   "promptAvoided": 146558,
+   "usdAvoided": 0.00671,
+   "reasonsTold": [
+    [
+     "beat",
+     10
+    ],
+    [
+     "always",
+     1
+    ]
+   ],
+   "beats": [
+    [
+     "peril",
+     1
+    ],
+    [
+     "closing",
+     10
+    ]
+   ],
+   "xAddedOnLocal": [
+    [
+     "combat.intent",
+     1
+    ],
+    [
+     "fact.asserted",
+     1
+    ]
+   ],
+   "localWithXContribution": 2,
+   "localXcfKnown": 6
+  },
+  "mechanical": {
+   "local": 16,
+   "told": 1,
+   "nCallsAvoided": 16,
+   "xCallsAvoided": 16,
+   "nMsAvoided": 89607,
+   "xMsAvoided": 63995,
+   "promptAvoided": 397924,
+   "usdAvoided": 0.01818,
+   "reasonsTold": [
+    [
+     "always",
+     1
+    ]
+   ],
+   "beats": [
+    [
+     "peril",
+     1
+    ],
+    [
+     "closing",
+     10
+    ]
+   ],
+   "xAddedOnLocal": [
+    [
+     "scene.position",
+     1
+    ],
+    [
+     "scene.awareness",
+     1
+    ],
+    [
+     "combat.intent",
+     1
+    ],
+    [
+     "thread.set",
+     2
+    ],
+    [
+     "fact.asserted",
+     1
+    ],
+    [
+     "memory.recorded",
+     1
+    ]
+   ],
+   "localWithXContribution": 5,
+   "localXcfKnown": 16
+  },
+  "totals": {
+   "nCalls": 17,
+   "xCalls": 17,
+   "nMs": 113269,
+   "xMs": 67787,
+   "usd": 0.01929
+  }
+ },
+ "fix": {
+  "inputs": 76,
+  "fights": 40,
+  "narrated": {
+   "local": 0,
+   "told": 76,
+   "nCallsAvoided": 0,
+   "xCallsAvoided": 0,
+   "nMsAvoided": 0,
+   "xMsAvoided": 0,
+   "promptAvoided": 0,
+   "usdAvoided": 0,
+   "reasonsTold": [
+    [
+     "mode",
+     76
+    ]
+   ],
+   "beats": [],
+   "xAddedOnLocal": [],
+   "localWithXContribution": 0,
+   "localXcfKnown": 0
+  },
+  "hybrid": {
+   "local": 22,
+   "told": 54,
+   "nCallsAvoided": 19,
+   "xCallsAvoided": 22,
+   "nMsAvoided": 467382,
+   "xMsAvoided": 388919,
+   "promptAvoided": 285295,
+   "usdAvoided": 0,
+   "reasonsTold": [
+    [
+     "beat",
+     40
+    ],
+    [
+     "own_words",
+     12
+    ],
+    [
+     "no_round",
+     1
+    ],
+    [
+     "growth",
+     1
+    ]
+   ],
+   "beats": [
+    [
+     "last",
+     4
+    ],
+    [
+     "closing",
+     36
+    ],
+    [
+     "champion",
+     1
+    ],
+    [
+     "growth",
+     1
+    ]
+   ],
+   "xAddedOnLocal": [
+    [
+     "fact.asserted",
+     2
+    ],
+    [
+     "object.created",
+     2
+    ],
+    [
+     "combat.intent",
+     3
+    ],
+    [
+     "scene.awareness",
+     1
+    ],
+    [
+     "scene.position",
+     2
+    ],
+    [
+     "memory.recorded",
+     1
+    ],
+    [
+     "thread.set",
+     2
+    ]
+   ],
+   "localWithXContribution": 9,
+   "localXcfKnown": 22
+  },
+  "mechanical": {
+   "local": 62,
+   "told": 14,
+   "nCallsAvoided": 52,
+   "xCallsAvoided": 62,
+   "nMsAvoided": 1436351,
+   "xMsAvoided": 872143,
+   "promptAvoided": 805807,
+   "usdAvoided": 0,
+   "reasonsTold": [
+    [
+     "own_words",
+     12
+    ],
+    [
+     "no_round",
+     1
+    ],
+    [
+     "growth",
+     1
+    ]
+   ],
+   "beats": [
+    [
+     "last",
+     4
+    ],
+    [
+     "closing",
+     36
+    ],
+    [
+     "champion",
+     1
+    ],
+    [
+     "growth",
+     1
+    ]
+   ],
+   "xAddedOnLocal": [
+    [
+     "fact.asserted",
+     6
+    ],
+    [
+     "object.created",
+     3
+    ],
+    [
+     "quest.ready",
+     7
+    ],
+    [
+     "time.advanced",
+     1
+    ],
+    [
+     "dungeon.booked",
+     1
+    ],
+    [
+     "combat.intent",
+     4
+    ],
+    [
+     "scene.awareness",
+     1
+    ],
+    [
+     "scene.position",
+     3
+    ],
+    [
+     "quest.detailed",
+     2
+    ],
+    [
+     "memory.recorded",
+     5
+    ],
+    [
+     "thread.set",
+     7
+    ],
+    [
+     "scene.entered",
+     2
+    ],
+    [
+     "object.moved",
+     1
+    ],
+    [
+     "entity.created",
+     4
+    ],
+    [
+     "scene.tactical",
+     1
+    ],
+    [
+     "knowledge.gained",
+     1
+    ],
+    [
+     "entity.updated:habitat+life_stage",
+     3
+    ],
+    [
+     "entity.updated:left",
+     3
+    ],
+    [
+     "entity.updated:group",
+     3
+    ]
+   ],
+   "localWithXContribution": 29,
+   "localXcfKnown": 62
+  },
+  "totals": {
+   "nCalls": 64,
+   "xCalls": 76,
+   "nMs": 2054215,
+   "xMs": 1163883,
+   "usd": 0
+  }
+ },
+ "bySrc": {
+  "iib.mara": {
+   "inputs": 3,
+   "fights": 1,
+   "narrated": {
+    "local": 0,
+    "told": 3,
+    "nCallsAvoided": 0,
+    "xCallsAvoided": 0,
+    "nMsAvoided": 0,
+    "xMsAvoided": 0,
+    "promptAvoided": 0,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "mode",
+      3
+     ]
+    ],
+    "beats": [],
+    "xAddedOnLocal": [],
+    "localWithXContribution": 0,
+    "localXcfKnown": 0
+   },
+   "hybrid": {
+    "local": 1,
+    "told": 2,
+    "nCallsAvoided": 1,
+    "xCallsAvoided": 1,
+    "nMsAvoided": 12304,
+    "xMsAvoided": 2049,
+    "promptAvoided": 24125,
+    "usdAvoided": 0.00113,
+    "reasonsTold": [
+     [
+      "beat",
+      1
+     ],
+     [
+      "always",
+      1
+     ]
+    ],
+    "beats": [
+     [
+      "peril",
+      1
+     ],
+     [
+      "closing",
+      1
+     ]
+    ],
+    "xAddedOnLocal": [],
+    "localWithXContribution": 0,
+    "localXcfKnown": 1
+   },
+   "mechanical": {
+    "local": 2,
+    "told": 1,
+    "nCallsAvoided": 2,
+    "xCallsAvoided": 2,
+    "nMsAvoided": 17200,
+    "xMsAvoided": 6550,
+    "promptAvoided": 47868,
+    "usdAvoided": 0.00219,
+    "reasonsTold": [
+     [
+      "always",
+      1
+     ]
+    ],
+    "beats": [
+     [
+      "peril",
+      1
+     ],
+     [
+      "closing",
+      1
+     ]
+    ],
+    "xAddedOnLocal": [],
+    "localWithXContribution": 0,
+    "localXcfKnown": 2
+   },
+   "totals": {
+    "nCalls": 3,
+    "xCalls": 3,
+    "nMs": 40862,
+    "xMs": 10342,
+    "usd": 0.0033
+   }
+  },
+  "iib.linn": {
+   "inputs": 1,
+   "fights": 1,
+   "narrated": {
+    "local": 0,
+    "told": 1,
+    "nCallsAvoided": 0,
+    "xCallsAvoided": 0,
+    "nMsAvoided": 0,
+    "xMsAvoided": 0,
+    "promptAvoided": 0,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "mode",
+      1
+     ]
+    ],
+    "beats": [],
+    "xAddedOnLocal": [],
+    "localWithXContribution": 0,
+    "localXcfKnown": 0
+   },
+   "hybrid": {
+    "local": 0,
+    "told": 1,
+    "nCallsAvoided": 0,
+    "xCallsAvoided": 0,
+    "nMsAvoided": 0,
+    "xMsAvoided": 0,
+    "promptAvoided": 0,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "beat",
+      1
+     ]
+    ],
+    "beats": [
+     [
+      "closing",
+      1
+     ]
+    ],
+    "xAddedOnLocal": [],
+    "localWithXContribution": 0,
+    "localXcfKnown": 0
+   },
+   "mechanical": {
+    "local": 1,
+    "told": 0,
+    "nCallsAvoided": 1,
+    "xCallsAvoided": 1,
+    "nMsAvoided": 9470,
+    "xMsAvoided": 2773,
+    "promptAvoided": 24226,
+    "usdAvoided": 0.00113,
+    "reasonsTold": [],
+    "beats": [
+     [
+      "closing",
+      1
+     ]
+    ],
+    "xAddedOnLocal": [
+     [
+      "scene.position",
+      1
+     ],
+     [
+      "scene.awareness",
+      1
+     ]
+    ],
+    "localWithXContribution": 1,
+    "localXcfKnown": 1
+   },
+   "totals": {
+    "nCalls": 1,
+    "xCalls": 1,
+    "nMs": 9470,
+    "xMs": 2773,
+    "usd": 0.00113
+   }
+  },
+  "iib.ivo": {
+   "inputs": 13,
+   "fights": 8,
+   "narrated": {
+    "local": 0,
+    "told": 13,
+    "nCallsAvoided": 0,
+    "xCallsAvoided": 0,
+    "nMsAvoided": 0,
+    "xMsAvoided": 0,
+    "promptAvoided": 0,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "mode",
+      13
+     ]
+    ],
+    "beats": [],
+    "xAddedOnLocal": [],
+    "localWithXContribution": 0,
+    "localXcfKnown": 0
+   },
+   "hybrid": {
+    "local": 5,
+    "told": 8,
+    "nCallsAvoided": 5,
+    "xCallsAvoided": 5,
+    "nMsAvoided": 21929,
+    "xMsAvoided": 7076,
+    "promptAvoided": 122433,
+    "usdAvoided": 0.00558,
+    "reasonsTold": [
+     [
+      "beat",
+      8
+     ]
+    ],
+    "beats": [
+     [
+      "closing",
+      8
+     ]
+    ],
+    "xAddedOnLocal": [
+     [
+      "combat.intent",
+      1
+     ],
+     [
+      "fact.asserted",
+      1
+     ]
+    ],
+    "localWithXContribution": 2,
+    "localXcfKnown": 5
+   },
+   "mechanical": {
+    "local": 13,
+    "told": 0,
+    "nCallsAvoided": 13,
+    "xCallsAvoided": 13,
+    "nMsAvoided": 62937,
+    "xMsAvoided": 54672,
+    "promptAvoided": 325830,
+    "usdAvoided": 0.01486,
+    "reasonsTold": [],
+    "beats": [
+     [
+      "closing",
+      8
+     ]
+    ],
+    "xAddedOnLocal": [
+     [
+      "combat.intent",
+      1
+     ],
+     [
+      "thread.set",
+      2
+     ],
+     [
+      "fact.asserted",
+      1
+     ],
+     [
+      "memory.recorded",
+      1
+     ]
+    ],
+    "localWithXContribution": 4,
+    "localXcfKnown": 13
+   },
+   "totals": {
+    "nCalls": 13,
+    "xCalls": 13,
+    "nMs": 62937,
+    "xMs": 54672,
+    "usd": 0.01486
+   }
+  },
+  "u20_270": {
+   "inputs": 7,
+   "fights": 3,
+   "narrated": {
+    "local": 0,
+    "told": 7,
+    "nCallsAvoided": 0,
+    "xCallsAvoided": 0,
+    "nMsAvoided": 0,
+    "xMsAvoided": 0,
+    "promptAvoided": 0,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "mode",
+      7
+     ]
+    ],
+    "beats": [],
+    "xAddedOnLocal": [],
+    "localWithXContribution": 0,
+    "localXcfKnown": 0
+   },
+   "hybrid": {
+    "local": 3,
+    "told": 4,
+    "nCallsAvoided": 3,
+    "xCallsAvoided": 3,
+    "nMsAvoided": 69154,
+    "xMsAvoided": 64329,
+    "promptAvoided": 44960,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "beat",
+      4
+     ]
+    ],
+    "beats": [
+     [
+      "last",
+      1
+     ],
+     [
+      "closing",
+      3
+     ]
+    ],
+    "xAddedOnLocal": [
+     [
+      "fact.asserted",
+      1
+     ],
+     [
+      "object.created",
+      1
+     ]
+    ],
+    "localWithXContribution": 1,
+    "localXcfKnown": 3
+   },
+   "mechanical": {
+    "local": 7,
+    "told": 0,
+    "nCallsAvoided": 7,
+    "xCallsAvoided": 7,
+    "nMsAvoided": 188155,
+    "xMsAvoided": 93780,
+    "promptAvoided": 105200,
+    "usdAvoided": 0,
+    "reasonsTold": [],
+    "beats": [
+     [
+      "last",
+      1
+     ],
+     [
+      "closing",
+      3
+     ]
+    ],
+    "xAddedOnLocal": [
+     [
+      "fact.asserted",
+      1
+     ],
+     [
+      "object.created",
+      1
+     ],
+     [
+      "quest.ready",
+      1
+     ]
+    ],
+    "localWithXContribution": 2,
+    "localXcfKnown": 7
+   },
+   "totals": {
+    "nCalls": 7,
+    "xCalls": 7,
+    "nMs": 188155,
+    "xMs": 93780,
+    "usd": 0
+   }
+  },
+  "u21_276": {
+   "inputs": 9,
+   "fights": 6,
+   "narrated": {
+    "local": 0,
+    "told": 9,
+    "nCallsAvoided": 0,
+    "xCallsAvoided": 0,
+    "nMsAvoided": 0,
+    "xMsAvoided": 0,
+    "promptAvoided": 0,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "mode",
+      9
+     ]
+    ],
+    "beats": [],
+    "xAddedOnLocal": [],
+    "localWithXContribution": 0,
+    "localXcfKnown": 0
+   },
+   "hybrid": {
+    "local": 3,
+    "told": 6,
+    "nCallsAvoided": 3,
+    "xCallsAvoided": 3,
+    "nMsAvoided": 106906,
+    "xMsAvoided": 58425,
+    "promptAvoided": 46115,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "beat",
+      4
+     ],
+     [
+      "own_words",
+      2
+     ]
+    ],
+    "beats": [
+     [
+      "closing",
+      4
+     ]
+    ],
+    "xAddedOnLocal": [
+     [
+      "combat.intent",
+      1
+     ],
+     [
+      "scene.awareness",
+      1
+     ],
+     [
+      "scene.position",
+      1
+     ]
+    ],
+    "localWithXContribution": 1,
+    "localXcfKnown": 3
+   },
+   "mechanical": {
+    "local": 7,
+    "told": 2,
+    "nCallsAvoided": 7,
+    "xCallsAvoided": 7,
+    "nMsAvoided": 241148,
+    "xMsAvoided": 101730,
+    "promptAvoided": 108099,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "own_words",
+      2
+     ]
+    ],
+    "beats": [
+     [
+      "closing",
+      4
+     ]
+    ],
+    "xAddedOnLocal": [
+     [
+      "time.advanced",
+      1
+     ],
+     [
+      "dungeon.booked",
+      1
+     ],
+     [
+      "combat.intent",
+      1
+     ],
+     [
+      "scene.awareness",
+      1
+     ],
+     [
+      "scene.position",
+      1
+     ],
+     [
+      "fact.asserted",
+      2
+     ]
+    ],
+    "localWithXContribution": 3,
+    "localXcfKnown": 7
+   },
+   "totals": {
+    "nCalls": 9,
+    "xCalls": 9,
+    "nMs": 364176,
+    "xMs": 170305,
+    "usd": 0
+   }
+  },
+  "u22_277": {
+   "inputs": 7,
+   "fights": 3,
+   "narrated": {
+    "local": 0,
+    "told": 7,
+    "nCallsAvoided": 0,
+    "xCallsAvoided": 0,
+    "nMsAvoided": 0,
+    "xMsAvoided": 0,
+    "promptAvoided": 0,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "mode",
+      7
+     ]
+    ],
+    "beats": [],
+    "xAddedOnLocal": [],
+    "localWithXContribution": 0,
+    "localXcfKnown": 0
+   },
+   "hybrid": {
+    "local": 0,
+    "told": 7,
+    "nCallsAvoided": 0,
+    "xCallsAvoided": 0,
+    "nMsAvoided": 0,
+    "xMsAvoided": 0,
+    "promptAvoided": 0,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "own_words",
+      4
+     ],
+     [
+      "beat",
+      3
+     ]
+    ],
+    "beats": [
+     [
+      "closing",
+      2
+     ],
+     [
+      "champion",
+      1
+     ]
+    ],
+    "xAddedOnLocal": [],
+    "localWithXContribution": 0,
+    "localXcfKnown": 0
+   },
+   "mechanical": {
+    "local": 3,
+    "told": 4,
+    "nCallsAvoided": 3,
+    "xCallsAvoided": 3,
+    "nMsAvoided": 90593,
+    "xMsAvoided": 70567,
+    "promptAvoided": 46012,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "own_words",
+      4
+     ]
+    ],
+    "beats": [
+     [
+      "closing",
+      2
+     ],
+     [
+      "champion",
+      1
+     ]
+    ],
+    "xAddedOnLocal": [
+     [
+      "quest.detailed",
+      1
+     ],
+     [
+      "fact.asserted",
+      1
+     ],
+     [
+      "quest.ready",
+      1
+     ],
+     [
+      "memory.recorded",
+      1
+     ]
+    ],
+    "localWithXContribution": 2,
+    "localXcfKnown": 3
+   },
+   "totals": {
+    "nCalls": 7,
+    "xCalls": 7,
+    "nMs": 267778,
+    "xMs": 176979,
+    "usd": 0
+   }
+  },
+  "u24_283": {
+   "inputs": 4,
+   "fights": 2,
+   "narrated": {
+    "local": 0,
+    "told": 4,
+    "nCallsAvoided": 0,
+    "xCallsAvoided": 0,
+    "nMsAvoided": 0,
+    "xMsAvoided": 0,
+    "promptAvoided": 0,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "mode",
+      4
+     ]
+    ],
+    "beats": [],
+    "xAddedOnLocal": [],
+    "localWithXContribution": 0,
+    "localXcfKnown": 0
+   },
+   "hybrid": {
+    "local": 2,
+    "told": 2,
+    "nCallsAvoided": 2,
+    "xCallsAvoided": 2,
+    "nMsAvoided": 43879,
+    "xMsAvoided": 17540,
+    "promptAvoided": 31406,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "beat",
+      2
+     ]
+    ],
+    "beats": [
+     [
+      "closing",
+      2
+     ]
+    ],
+    "xAddedOnLocal": [],
+    "localWithXContribution": 0,
+    "localXcfKnown": 2
+   },
+   "mechanical": {
+    "local": 4,
+    "told": 0,
+    "nCallsAvoided": 4,
+    "xCallsAvoided": 4,
+    "nMsAvoided": 89221,
+    "xMsAvoided": 35077,
+    "promptAvoided": 63020,
+    "usdAvoided": 0,
+    "reasonsTold": [],
+    "beats": [
+     [
+      "closing",
+      2
+     ]
+    ],
+    "xAddedOnLocal": [
+     [
+      "quest.ready",
+      1
+     ]
+    ],
+    "localWithXContribution": 1,
+    "localXcfKnown": 4
+   },
+   "totals": {
+    "nCalls": 4,
+    "xCalls": 4,
+    "nMs": 89221,
+    "xMs": 35077,
+    "usd": 0
+   }
+  },
+  "u26_286": {
+   "inputs": 2,
+   "fights": 1,
+   "narrated": {
+    "local": 0,
+    "told": 2,
+    "nCallsAvoided": 0,
+    "xCallsAvoided": 0,
+    "nMsAvoided": 0,
+    "xMsAvoided": 0,
+    "promptAvoided": 0,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "mode",
+      2
+     ]
+    ],
+    "beats": [],
+    "xAddedOnLocal": [],
+    "localWithXContribution": 0,
+    "localXcfKnown": 0
+   },
+   "hybrid": {
+    "local": 1,
+    "told": 1,
+    "nCallsAvoided": 1,
+    "xCallsAvoided": 1,
+    "nMsAvoided": 18301,
+    "xMsAvoided": 9016,
+    "promptAvoided": 15410,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "beat",
+      1
+     ]
+    ],
+    "beats": [
+     [
+      "closing",
+      1
+     ]
+    ],
+    "xAddedOnLocal": [
+     [
+      "fact.asserted",
+      1
+     ]
+    ],
+    "localWithXContribution": 1,
+    "localXcfKnown": 1
+   },
+   "mechanical": {
+    "local": 2,
+    "told": 0,
+    "nCallsAvoided": 2,
+    "xCallsAvoided": 2,
+    "nMsAvoided": 52312,
+    "xMsAvoided": 20012,
+    "promptAvoided": 30872,
+    "usdAvoided": 0,
+    "reasonsTold": [],
+    "beats": [
+     [
+      "closing",
+      1
+     ]
+    ],
+    "xAddedOnLocal": [
+     [
+      "fact.asserted",
+      1
+     ],
+     [
+      "thread.set",
+      1
+     ]
+    ],
+    "localWithXContribution": 2,
+    "localXcfKnown": 2
+   },
+   "totals": {
+    "nCalls": 2,
+    "xCalls": 2,
+    "nMs": 52312,
+    "xMs": 20012,
+    "usd": 0
+   }
+  },
+  "u28_287": {
+   "inputs": 12,
+   "fights": 7,
+   "narrated": {
+    "local": 0,
+    "told": 12,
+    "nCallsAvoided": 0,
+    "xCallsAvoided": 0,
+    "nMsAvoided": 0,
+    "xMsAvoided": 0,
+    "promptAvoided": 0,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "mode",
+      12
+     ]
+    ],
+    "beats": [],
+    "xAddedOnLocal": [],
+    "localWithXContribution": 0,
+    "localXcfKnown": 0
+   },
+   "hybrid": {
+    "local": 3,
+    "told": 9,
+    "nCallsAvoided": 0,
+    "xCallsAvoided": 3,
+    "nMsAvoided": 0,
+    "xMsAvoided": 31829,
+    "promptAvoided": 34244,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "beat",
+      7
+     ],
+     [
+      "no_round",
+      1
+     ],
+     [
+      "own_words",
+      1
+     ]
+    ],
+    "beats": [
+     [
+      "closing",
+      7
+     ]
+    ],
+    "xAddedOnLocal": [
+     [
+      "combat.intent",
+      2
+     ]
+    ],
+    "localWithXContribution": 2,
+    "localXcfKnown": 3
+   },
+   "mechanical": {
+    "local": 10,
+    "told": 2,
+    "nCallsAvoided": 0,
+    "xCallsAvoided": 10,
+    "nMsAvoided": 0,
+    "xMsAvoided": 80952,
+    "promptAvoided": 114187,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "no_round",
+      1
+     ],
+     [
+      "own_words",
+      1
+     ]
+    ],
+    "beats": [
+     [
+      "closing",
+      7
+     ]
+    ],
+    "xAddedOnLocal": [
+     [
+      "quest.ready",
+      2
+     ],
+     [
+      "combat.intent",
+      2
+     ]
+    ],
+    "localWithXContribution": 4,
+    "localXcfKnown": 10
+   },
+   "totals": {
+    "nCalls": 0,
+    "xCalls": 12,
+    "nMs": 0,
+    "xMs": 94128,
+    "usd": 0
+   }
+  },
+  "u29_287": {
+   "inputs": 18,
+   "fights": 5,
+   "narrated": {
+    "local": 0,
+    "told": 18,
+    "nCallsAvoided": 0,
+    "xCallsAvoided": 0,
+    "nMsAvoided": 0,
+    "xMsAvoided": 0,
+    "promptAvoided": 0,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "mode",
+      18
+     ]
+    ],
+    "beats": [],
+    "xAddedOnLocal": [],
+    "localWithXContribution": 0,
+    "localXcfKnown": 0
+   },
+   "hybrid": {
+    "local": 7,
+    "told": 11,
+    "nCallsAvoided": 7,
+    "xCallsAvoided": 7,
+    "nMsAvoided": 160406,
+    "xMsAvoided": 133914,
+    "promptAvoided": 78406,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "beat",
+      5
+     ],
+     [
+      "own_words",
+      5
+     ],
+     [
+      "growth",
+      1
+     ]
+    ],
+    "beats": [
+     [
+      "closing",
+      4
+     ],
+     [
+      "growth",
+      1
+     ],
+     [
+      "last",
+      2
+     ]
+    ],
+    "xAddedOnLocal": [
+     [
+      "scene.position",
+      1
+     ],
+     [
+      "memory.recorded",
+      1
+     ],
+     [
+      "object.created",
+      1
+     ],
+     [
+      "thread.set",
+      2
+     ]
+    ],
+    "localWithXContribution": 4,
+    "localXcfKnown": 7
+   },
+   "mechanical": {
+    "local": 12,
+    "told": 6,
+    "nCallsAvoided": 12,
+    "xCallsAvoided": 12,
+    "nMsAvoided": 267460,
+    "xMsAvoided": 218180,
+    "promptAvoided": 134576,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "own_words",
+      5
+     ],
+     [
+      "growth",
+      1
+     ]
+    ],
+    "beats": [
+     [
+      "closing",
+      4
+     ],
+     [
+      "growth",
+      1
+     ],
+     [
+      "last",
+      2
+     ]
+    ],
+    "xAddedOnLocal": [
+     [
+      "scene.position",
+      2
+     ],
+     [
+      "scene.entered",
+      1
+     ],
+     [
+      "quest.detailed",
+      1
+     ],
+     [
+      "memory.recorded",
+      2
+     ],
+     [
+      "object.created",
+      1
+     ],
+     [
+      "thread.set",
+      3
+     ],
+     [
+      "combat.intent",
+      1
+     ]
+    ],
+    "localWithXContribution": 7,
+    "localXcfKnown": 12
+   },
+   "totals": {
+    "nCalls": 18,
+    "xCalls": 18,
+    "nMs": 585111,
+    "xMs": 321757,
+    "usd": 0
+   }
+  },
+  "u30_288": {
+   "inputs": 17,
+   "fights": 13,
+   "narrated": {
+    "local": 0,
+    "told": 17,
+    "nCallsAvoided": 0,
+    "xCallsAvoided": 0,
+    "nMsAvoided": 0,
+    "xMsAvoided": 0,
+    "promptAvoided": 0,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "mode",
+      17
+     ]
+    ],
+    "beats": [],
+    "xAddedOnLocal": [],
+    "localWithXContribution": 0,
+    "localXcfKnown": 0
+   },
+   "hybrid": {
+    "local": 3,
+    "told": 14,
+    "nCallsAvoided": 3,
+    "xCallsAvoided": 3,
+    "nMsAvoided": 68736,
+    "xMsAvoided": 73866,
+    "promptAvoided": 34754,
+    "usdAvoided": 0,
+    "reasonsTold": [
+     [
+      "beat",
+      14
+     ]
+    ],
+    "beats": [
+     [
+      "closing",
+      13
+     ],
+     [
+      "last",
+      1
+     ]
+    ],
+    "xAddedOnLocal": [],
+    "localWithXContribution": 0,
+    "localXcfKnown": 3
+   },
+   "mechanical": {
+    "local": 17,
+    "told": 0,
+    "nCallsAvoided": 17,
+    "xCallsAvoided": 17,
+    "nMsAvoided": 507462,
+    "xMsAvoided": 251845,
+    "promptAvoided": 203841,
+    "usdAvoided": 0,
+    "reasonsTold": [],
+    "beats": [
+     [
+      "closing",
+      13
+     ],
+     [
+      "last",
+      1
+     ]
+    ],
+    "xAddedOnLocal": [
+     [
+      "thread.set",
+      3
+     ],
+     [
+      "object.moved",
+      1
+     ],
+     [
+      "quest.ready",
+      2
+     ],
+     [
+      "object.created",
+      1
+     ],
+     [
+      "memory.recorded",
+      2
+     ],
+     [
+      "entity.created",
+      4
+     ],
+     [
+      "scene.entered",
+      1
+     ],
+     [
+      "scene.tactical",
+      1
+     ],
+     [
+      "fact.asserted",
+      1
+     ],
+     [
+      "knowledge.gained",
+      1
+     ],
+     [
+      "entity.updated:habitat+life_stage",
+      3
+     ],
+     [
+      "entity.updated:left",
+      3
+     ],
+     [
+      "entity.updated:group",
+      3
+     ]
+    ],
+    "localWithXContribution": 8,
+    "localXcfKnown": 17
+   },
+   "totals": {
+    "nCalls": 17,
+    "xCalls": 17,
+    "nMs": 507462,
+    "xMs": 251845,
+    "usd": 0
+   }
+  }
+ },
+ "fightsTold": {
+  "narrated": [
+   [
+    "1",
+    22
+   ],
+   [
+    "2",
+    17
+   ],
+   [
+    "3",
+    9
+   ],
+   [
+    "4",
+    1
+   ],
+   [
+    "6",
+    1
+   ]
+  ],
+  "hybrid": [
+   [
+    "1",
+    39
+   ],
+   [
+    "2",
+    8
+   ],
+   [
+    "3",
+    2
+   ],
+   [
+    "4",
+    1
+   ]
+  ],
+  "mechanical": [
+   [
+    "0",
+    40
+   ],
+   [
+    "1",
+    7
+   ],
+   [
+    "2",
+    2
+   ],
+   [
+    "4",
+    1
+   ]
+  ]
+ },
+ "inputKinds": [
+  [
+   "hud:generated",
+   34
+  ],
+  [
+   "hud:label",
+   47
+  ],
+  [
+   "hud:custom",
+   11
+  ],
+  [
+   "free",
+   1
+  ]
+ ],
+ "combatSince": {
+  "narrated": {
+   "blocks": 0,
+   "tokens": 0,
+   "max": 0,
+   "list": []
+  },
+  "hybrid": {
+   "blocks": 54,
+   "tokens": 4801,
+   "max": 247,
+   "list": [
+    {
+     "where": "iib.mara#17",
+     "rounds": 1,
+     "tokens": 183
+    },
+    {
+     "where": "iib.mara#19",
+     "rounds": 0,
+     "tokens": 39
+    },
+    {
+     "where": "iib.linn#21",
+     "rounds": 0,
+     "tokens": 35
+    },
+    {
+     "where": "iib.ivo#15",
+     "rounds": 1,
+     "tokens": 140
+    },
+    {
+     "where": "iib.ivo#45",
+     "rounds": 1,
+     "tokens": 134
+    },
+    {
+     "where": "iib.ivo#53",
+     "rounds": 1,
+     "tokens": 127
+    },
+    {
+     "where": "iib.ivo#79",
+     "rounds": 0,
+     "tokens": 35
+    },
+    {
+     "where": "iib.ivo#95",
+     "rounds": 0,
+     "tokens": 35
+    },
+    {
+     "where": "iib.ivo#107",
+     "rounds": 0,
+     "tokens": 35
+    },
+    {
+     "where": "iib.ivo#125",
+     "rounds": 2,
+     "tokens": 163
+    },
+    {
+     "where": "iib.ivo#157",
+     "rounds": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u20_270#21",
+     "rounds": 1,
+     "tokens": 247
+    },
+    {
+     "where": "u20_270#23",
+     "rounds": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u20_270#35",
+     "rounds": 1,
+     "tokens": 134
+    },
+    {
+     "where": "u20_270#43",
+     "rounds": 1,
+     "tokens": 143
+    },
+    {
+     "where": "u21_276#25",
+     "rounds": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u21_276#59",
+     "rounds": 1,
+     "tokens": 153
+    },
+    {
+     "where": "u21_276#67",
+     "rounds": 1,
+     "tokens": 138
+    },
+    {
+     "where": "u21_276#73",
+     "rounds": 1,
+     "tokens": 158
+    },
+    {
+     "where": "u22_277#29",
+     "rounds": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u22_277#45",
+     "rounds": 0,
+     "tokens": 39
+    },
+    {
+     "where": "u22_277#47",
+     "rounds": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u24_283#37",
+     "rounds": 1,
+     "tokens": 128
+    },
+    {
+     "where": "u24_283#45",
+     "rounds": 1,
+     "tokens": 143
+    },
+    {
+     "where": "u26_286#21",
+     "rounds": 1,
+     "tokens": 140
+    },
+    {
+     "where": "u28_287#19",
+     "rounds": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u28_287#39",
+     "rounds": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u28_287#47",
+     "rounds": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u28_287#57",
+     "rounds": 2,
+     "tokens": 158
+    },
+    {
+     "where": "u28_287#113",
+     "rounds": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u28_287#119",
+     "rounds": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u28_287#137",
+     "rounds": 1,
+     "tokens": 122
+    },
+    {
+     "where": "u29_287#25",
+     "rounds": 1,
+     "tokens": 144
+    },
+    {
+     "where": "u29_287#33",
+     "rounds": 1,
+     "tokens": 166
+    },
+    {
+     "where": "u29_287#101",
+     "rounds": 2,
+     "tokens": 199
+    },
+    {
+     "where": "u29_287#103",
+     "rounds": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u29_287#111",
+     "rounds": 1,
+     "tokens": 160
+    },
+    {
+     "where": "u29_287#113",
+     "rounds": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u29_287#129",
+     "rounds": 1,
+     "tokens": 96
+    },
+    {
+     "where": "u29_287#135",
+     "rounds": 1,
+     "tokens": 96
+    },
+    {
+     "where": "u30_288#17",
+     "rounds": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u30_288#43",
+     "rounds": 1,
+     "tokens": 213
+    },
+    {
+     "where": "u30_288#45",
+     "rounds": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u30_288#81",
+     "rounds": 1,
+     "tokens": 160
+    },
+    {
+     "where": "u30_288#89",
+     "rounds": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u30_288#95",
+     "rounds": 1,
+     "tokens": 133
+    },
+    {
+     "where": "u30_288#113",
+     "rounds": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u30_288#123",
+     "rounds": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u30_288#127",
+     "rounds": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u30_288#145",
+     "rounds": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u30_288#149",
+     "rounds": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u30_288#153",
+     "rounds": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u30_288#157",
+     "rounds": 0,
+     "tokens": 35
+    },
+    {
+     "where": "u30_288#181",
+     "rounds": 0,
+     "tokens": 35
+    }
+   ]
+  },
+  "mechanical": {
+   "blocks": 48,
+   "tokens": 10012,
+   "max": 370,
+   "list": [
+    {
+     "where": "iib.mara#19",
+     "rounds": 2,
+     "tokens": 214
+    },
+    {
+     "where": "iib.linn#23:story",
+     "rounds": 1,
+     "tokens": 175
+    },
+    {
+     "where": "iib.ivo#17:story",
+     "rounds": 2,
+     "tokens": 212
+    },
+    {
+     "where": "iib.ivo#47:story",
+     "rounds": 2,
+     "tokens": 199
+    },
+    {
+     "where": "iib.ivo#55:story",
+     "rounds": 2,
+     "tokens": 187
+    },
+    {
+     "where": "iib.ivo#81:story",
+     "rounds": 1,
+     "tokens": 180
+    },
+    {
+     "where": "iib.ivo#97:story",
+     "rounds": 1,
+     "tokens": 190
+    },
+    {
+     "where": "iib.ivo#109:story",
+     "rounds": 1,
+     "tokens": 176
+    },
+    {
+     "where": "iib.ivo#127:story",
+     "rounds": 3,
+     "tokens": 252
+    },
+    {
+     "where": "iib.ivo#159:story",
+     "rounds": 1,
+     "tokens": 247
+    },
+    {
+     "where": "u20_270#25:story",
+     "rounds": 3,
+     "tokens": 370
+    },
+    {
+     "where": "u20_270#37:story",
+     "rounds": 2,
+     "tokens": 197
+    },
+    {
+     "where": "u20_270#45:story",
+     "rounds": 2,
+     "tokens": 260
+    },
+    {
+     "where": "u21_276#27:story",
+     "rounds": 1,
+     "tokens": 262
+    },
+    {
+     "where": "u21_276#61:story",
+     "rounds": 2,
+     "tokens": 218
+    },
+    {
+     "where": "u21_276#69:story",
+     "rounds": 2,
+     "tokens": 207
+    },
+    {
+     "where": "u21_276#75:story",
+     "rounds": 2,
+     "tokens": 217
+    },
+    {
+     "where": "u22_277#31:story",
+     "rounds": 1,
+     "tokens": 205
+    },
+    {
+     "where": "u22_277#49:story",
+     "rounds": 2,
+     "tokens": 305
+    },
+    {
+     "where": "u24_283#39:story",
+     "rounds": 2,
+     "tokens": 207
+    },
+    {
+     "where": "u24_283#47:story",
+     "rounds": 2,
+     "tokens": 305
+    },
+    {
+     "where": "u26_286#23:story",
+     "rounds": 2,
+     "tokens": 201
+    },
+    {
+     "where": "u28_287#21:story",
+     "rounds": 1,
+     "tokens": 173
+    },
+    {
+     "where": "u28_287#41:story",
+     "rounds": 1,
+     "tokens": 182
+    },
+    {
+     "where": "u28_287#49:story",
+     "rounds": 1,
+     "tokens": 167
+    },
+    {
+     "where": "u28_287#59:story",
+     "rounds": 3,
+     "tokens": 317
+    },
+    {
+     "where": "u28_287#115:story",
+     "rounds": 1,
+     "tokens": 178
+    },
+    {
+     "where": "u28_287#121:story",
+     "rounds": 1,
+     "tokens": 175
+    },
+    {
+     "where": "u28_287#139:story",
+     "rounds": 2,
+     "tokens": 174
+    },
+    {
+     "where": "u29_287#27:story",
+     "rounds": 2,
+     "tokens": 152
+    },
+    {
+     "where": "u29_287#33",
+     "rounds": 1,
+     "tokens": 166
+    },
+    {
+     "where": "u29_287#105:story",
+     "rounds": 4,
+     "tokens": 314
+    },
+    {
+     "where": "u29_287#115:story",
+     "rounds": 3,
+     "tokens": 282
+    },
+    {
+     "where": "u29_287#129",
+     "rounds": 1,
+     "tokens": 96
+    },
+    {
+     "where": "u29_287#135",
+     "rounds": 1,
+     "tokens": 96
+    },
+    {
+     "where": "u30_288#19:story",
+     "rounds": 1,
+     "tokens": 211
+    },
+    {
+     "where": "u30_288#47:story",
+     "rounds": 3,
+     "tokens": 340
+    },
+    {
+     "where": "u30_288#83:story",
+     "rounds": 2,
+     "tokens": 254
+    },
+    {
+     "where": "u30_288#91:story",
+     "rounds": 1,
+     "tokens": 163
+    },
+    {
+     "where": "u30_288#97:story",
+     "rounds": 2,
+     "tokens": 273
+    },
+    {
+     "where": "u30_288#115:story",
+     "rounds": 1,
+     "tokens": 199
+    },
+    {
+     "where": "u30_288#125:story",
+     "rounds": 1,
+     "tokens": 168
+    },
+    {
+     "where": "u30_288#129:story",
+     "rounds": 1,
+     "tokens": 158
+    },
+    {
+     "where": "u30_288#147:story",
+     "rounds": 1,
+     "tokens": 160
+    },
+    {
+     "where": "u30_288#151:story",
+     "rounds": 1,
+     "tokens": 128
+    },
+    {
+     "where": "u30_288#155:story",
+     "rounds": 1,
+     "tokens": 155
+    },
+    {
+     "where": "u30_288#159:story",
+     "rounds": 1,
+     "tokens": 160
+    },
+    {
+     "where": "u30_288#183:story",
+     "rounds": 1,
+     "tokens": 185
+    }
+   ]
+  }
+ },
+ "hybridClosingOnly": {
+  "n": 44,
+  "nMs": 911640,
+  "xMs": 481164,
+  "withX": 22,
+  "xAdded": [
+   [
+    "scene.position",
+    2
+   ],
+   [
+    "scene.awareness",
+    1
+   ],
+   [
+    "thread.set",
+    7
+   ],
+   [
+    "memory.recorded",
+    5
+   ],
+   [
+    "quest.ready",
+    7
+   ],
+   [
+    "time.advanced",
+    1
+   ],
+   [
+    "dungeon.booked",
+    1
+   ],
+   [
+    "fact.asserted",
+    4
+   ],
+   [
+    "quest.detailed",
+    2
+   ],
+   [
+    "scene.entered",
+    2
+   ],
+   [
+    "object.moved",
+    1
+   ],
+   [
+    "object.created",
+    1
+   ],
+   [
+    "entity.created",
+    4
+   ],
+   [
+    "scene.tactical",
+    1
+   ],
+   [
+    "knowledge.gained",
+    1
+   ],
+   [
+    "entity.updated:habitat+life_stage",
+    3
+   ],
+   [
+    "entity.updated:left",
+    3
+   ],
+   [
+    "entity.updated:group",
+    3
+   ]
+  ]
+ },
+ "localRowsWithX": {
+  "narrated": [],
+  "hybrid": [
+   {
+    "src": "iib.ivo",
+    "u": 43,
+    "cat": "start",
+    "xAdded": [
+     "combat.intent"
+    ]
+   },
+   {
+    "src": "iib.ivo",
+    "u": 121,
+    "cat": "start",
+    "xAdded": [
+     "fact.asserted"
+    ]
+   },
+   {
+    "src": "u20_270",
+    "u": 19,
+    "cat": "start",
+    "xAdded": [
+     "fact.asserted",
+     "object.created"
+    ]
+   },
+   {
+    "src": "u21_276",
+    "u": 65,
+    "cat": "start",
+    "xAdded": [
+     "combat.intent",
+     "scene.awareness",
+     "scene.position"
+    ]
+   },
+   {
+    "src": "u26_286",
+    "u": 19,
+    "cat": "start",
+    "xAdded": [
+     "fact.asserted"
+    ]
+   },
+   {
+    "src": "u28_287",
+    "u": 53,
+    "cat": "start",
+    "xAdded": [
+     "combat.intent"
+    ]
+   },
+   {
+    "src": "u28_287",
+    "u": 135,
+    "cat": "start",
+    "xAdded": [
+     "combat.intent"
+    ]
+   },
+   {
+    "src": "u29_287",
+    "u": 23,
+    "cat": "mid",
+    "xAdded": [
+     "scene.position"
+    ]
+   },
+   {
+    "src": "u29_287",
+    "u": 31,
+    "cat": "mid",
+    "xAdded": [
+     "memory.recorded"
+    ]
+   },
+   {
+    "src": "u29_287",
+    "u": 97,
+    "cat": "start",
+    "xAdded": [
+     "object.created",
+     "thread.set"
+    ]
+   },
+   {
+    "src": "u29_287",
+    "u": 99,
+    "cat": "mid",
+    "xAdded": [
+     "thread.set"
+    ]
+   }
+  ],
+  "mechanical": [
+   {
+    "src": "iib.linn",
+    "u": 21,
+    "cat": "start_end",
+    "xAdded": [
+     "scene.position",
+     "scene.awareness"
+    ]
+   },
+   {
+    "src": "iib.ivo",
+    "u": 43,
+    "cat": "start",
+    "xAdded": [
+     "combat.intent"
+    ]
+   },
+   {
+    "src": "iib.ivo",
+    "u": 95,
+    "cat": "start_end",
+    "xAdded": [
+     "thread.set"
+    ]
+   },
+   {
+    "src": "iib.ivo",
+    "u": 121,
+    "cat": "start",
+    "xAdded": [
+     "fact.asserted"
+    ]
+   },
+   {
+    "src": "iib.ivo",
+    "u": 157,
+    "cat": "start_end",
+    "xAdded": [
+     "memory.recorded",
+     "thread.set"
+    ]
+   },
+   {
+    "src": "u20_270",
+    "u": 19,
+    "cat": "start",
+    "xAdded": [
+     "fact.asserted",
+     "object.created"
+    ]
+   },
+   {
+    "src": "u20_270",
+    "u": 43,
+    "cat": "end",
+    "xAdded": [
+     "quest.ready"
+    ]
+   },
+   {
+    "src": "u21_276",
+    "u": 25,
+    "cat": "start_end",
+    "xAdded": [
+     "time.advanced",
+     "dungeon.booked"
+    ]
+   },
+   {
+    "src": "u21_276",
+    "u": 65,
+    "cat": "start",
+    "xAdded": [
+     "combat.intent",
+     "scene.awareness",
+     "scene.position"
+    ]
+   },
+   {
+    "src": "u21_276",
+    "u": 67,
+    "cat": "end",
+    "xAdded": [
+     "fact.asserted",
+     "fact.asserted"
+    ]
+   },
+   {
+    "src": "u22_277",
+    "u": 29,
+    "cat": "end",
+    "xAdded": [
+     "quest.detailed",
+     "fact.asserted"
+    ]
+   },
+   {
+    "src": "u22_277",
+    "u": 47,
+    "cat": "end",
+    "xAdded": [
+     "quest.ready",
+     "memory.recorded"
+    ]
+   },
+   {
+    "src": "u24_283",
+    "u": 45,
+    "cat": "end",
+    "xAdded": [
+     "quest.ready"
+    ]
+   },
+   {
+    "src": "u26_286",
+    "u": 19,
+    "cat": "start",
+    "xAdded": [
+     "fact.asserted"
+    ]
+   },
+   {
+    "src": "u26_286",
+    "u": 21,
+    "cat": "end",
+    "xAdded": [
+     "thread.set"
+    ]
+   },
+   {
+    "src": "u28_287",
+    "u": 19,
+    "cat": "start_end",
+    "xAdded": [
+     "quest.ready"
+    ]
+   },
+   {
+    "src": "u28_287",
+    "u": 53,
+    "cat": "start",
+    "xAdded": [
+     "combat.intent"
+    ]
+   },
+   {
+    "src": "u28_287",
+    "u": 57,
+    "cat": "end",
+    "xAdded": [
+     "quest.ready"
+    ]
+   },
+   {
+    "src": "u28_287",
+    "u": 135,
+    "cat": "start",
+    "xAdded": [
+     "combat.intent"
+    ]
+   },
+   {
+    "src": "u29_287",
+    "u": 23,
+    "cat": "mid",
+    "xAdded": [
+     "scene.position"
+    ]
+   },
+   {
+    "src": "u29_287",
+    "u": 25,
+    "cat": "end",
+    "xAdded": [
+     "scene.entered",
+     "scene.position",
+     "quest.detailed",
+     "memory.recorded"
+    ]
+   },
+   {
+    "src": "u29_287",
+    "u": 31,
+    "cat": "mid",
+    "xAdded": [
+     "memory.recorded"
+    ]
+   },
+   {
+    "src": "u29_287",
+    "u": 97,
+    "cat": "start",
+    "xAdded": [
+     "object.created",
+     "thread.set"
+    ]
+   },
+   {
+    "src": "u29_287",
+    "u": 99,
+    "cat": "mid",
+    "xAdded": [
+     "thread.set"
+    ]
+   },
+   {
+    "src": "u29_287",
+    "u": 103,
+    "cat": "end",
+    "xAdded": [
+     "thread.set"
+    ]
+   },
+   {
+    "src": "u29_287",
+    "u": 111,
+    "cat": "mid",
+    "xAdded": [
+     "combat.intent"
+    ]
+   },
+   {
+    "src": "u30_288",
+    "u": 81,
+    "cat": "end",
+    "xAdded": [
+     "thread.set"
+    ]
+   },
+   {
+    "src": "u30_288",
+    "u": 89,
+    "cat": "start_end",
+    "xAdded": [
+     "object.moved"
+    ]
+   },
+   {
+    "src": "u30_288",
+    "u": 95,
+    "cat": "end",
+    "xAdded": [
+     "quest.ready",
+     "object.created"
+    ]
+   },
+   {
+    "src": "u30_288",
+    "u": 113,
+    "cat": "start_end",
+    "xAdded": [
+     "memory.recorded"
+    ]
+   },
+   {
+    "src": "u30_288",
+    "u": 123,
+    "cat": "start_end",
+    "xAdded": [
+     "thread.set"
+    ]
+   },
+   {
+    "src": "u30_288",
+    "u": 127,
+    "cat": "start_end",
+    "xAdded": [
+     "quest.ready",
+     "entity.created",
+     "scene.entered",
+     "scene.tactical",
+     "fact.asserted",
+     "knowledge.gained",
+     "memory.recorded"
+    ]
+   },
+   {
+    "src": "u30_288",
+    "u": 145,
+    "cat": "start_end",
+    "xAdded": [
+     "entity.created",
+     "entity.created",
+     "entity.created",
+     "entity.updated:habitat+life_stage",
+     "entity.updated:habitat+life_stage",
+     "entity.updated:habitat+life_stage",
+     "entity.updated:left",
+     "entity.updated:left",
+     "entity.updated:left",
+     "entity.updated:group",
+     "entity.updated:group",
+     "entity.updated:group"
+    ]
+   },
+   {
+    "src": "u30_288",
+    "u": 153,
+    "cat": "start_end",
+    "xAdded": [
+     "thread.set"
+    ]
+   }
+  ]
+ }
+}

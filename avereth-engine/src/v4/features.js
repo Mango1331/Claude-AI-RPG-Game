@@ -98,7 +98,7 @@ function roll(s, content, dice, { label, stat, difficulty, feature, aim, seq }) 
     return { success: r.success, record, text: `${stat} ${r.actor_score} vs ${difficulty.replace('_', ' ')} ${r.opposition}: ${r.chance}% (d100 ${r.roll}) → ${r.success ? 'SUCCESS' : 'FAILURE'}` };
 }
 /** The same, recorded at once (check.recorded). */
-function check(s, content, dice, emit, opts) {
+export function check(s, content, dice, emit, opts) {
     const r = roll(s, content, dice, opts);
     if (r.record) emit({ t: 'check.recorded', d: r.record });
     return r;
@@ -215,6 +215,7 @@ export function attemptEvents(s, content, dice, emit, c) {
     const stat = STATS.includes(c.stat) ? c.stat : f.stat || (aim === 'disable' ? 'INT' : 'AGI');
     const difficulty = tool ? easier(f.difficulty || 'moderate', content.rules.exploration?.tool_eases ?? 1) : f.difficulty || 'moderate';
     const r = check(s, content, dice, emit, { label: `${aim === 'pass' ? 'Past' : 'Disarm'} ${f.name}`, stat, difficulty, feature: f.id, aim, seq: c.seq });
+    if (f.work && aim === 'disable') emit({ t: 'time.advanced', d: { minutes: 10, why: 'field work' } });
     const toolText = tool ? ` With ${tool.name} (${tool.used ? 'used up' : 'it stays his'}): one step easier.` : '';
     if (r.success) {
         emit(changed(s, f, { status: aim === 'pass' ? 'passed' : 'disabled' }, `${aim === 'pass' ? 'passed' : 'made harmless'}: ${words}`));

@@ -1,3 +1,4 @@
+import { fieldOptions } from '../../v4/field.js';
 import { boardHere, paymentsModel, questsModel } from '../model/panes.js';
 import { contracts, membership, listedToday, placeName, today, hallOf } from '../../v4/domain.js';
 import { knownPlace } from '../../v4/place_book.js';
@@ -241,6 +242,8 @@ function contract(api, q, page) {
     } else {
         termLines(s, content, q, sheet);
         destinations(api, q, sheet);
+        for (const option of fieldOptions(s, raw))
+            actions.append(button(option.label, () => api.command(option.command), 'g-go', api.blocked));
         if (posted(q) || q.turnIn) {
             const selection = { kind: posted(q) ? 'quest.accept' : 'quest.turn_in', quest: q.id };
             const probe = validateActionSelection({ id: 'preview', ...selection }, s, content);

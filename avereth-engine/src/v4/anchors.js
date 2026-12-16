@@ -7,7 +7,7 @@
 //                     reserved?, established: {turn, minute, by}, bound: {key -> {ref, at, turn, seq, how, evidence?}},
 //                     found: {"<stage>[:<key>]" -> {stage, key?, how, at, turn, seq}}}
 //
-// Kinds of this build: places and things (no person anchors before D1b, no creatures, teachers, merchants …). The one
+// A being binds to the individual met at its place. Names alone never merge two individuals. The one
 // name of a place anchor, for D and G alike, is 'site' (Fachplan D §3.2 left it to D1a/G-M0; G §2.2's closed list of the
 // shared record names it so): a site anchor IS a place of the place tree (its `place`), never bound, never materialised.
 // An object anchor has a reserved identity ("obj.q.<quest>.<key>", "obj.w.…") that becomes a real object only through
@@ -24,7 +24,7 @@ import { clone, normText } from '../util.js';
 import { lineage } from './domain.js';
 
 export const SITE = 'site';
-export const ANCHOR_KINDS = [SITE, 'object'];
+export const ANCHOR_KINDS = [SITE, 'object', 'being'];
 export const ANCHOR_ORIGINS = ['content', 'plan', 'guild'];
 export const FOUND_STAGES = ['located', 'content'];
 /**
@@ -215,6 +215,7 @@ export function anchorWhy(s, a) {
     } else return 'an anchor is owned by the world or by its contract';
     const p = s.places?.[a.place];
     if (!p || p.kind === 'realm') return `anchor place ${a.place} is no place of the world`;
+    if (a.kind === 'being' && !a.spec?.name?.trim()) return 'a being anchor needs a name';
     if (a.kind === 'object') {
         if (typeof a.spec?.name !== 'string' || !a.spec.name.trim()) return 'an object anchor has a name';
         if (a.reserved !== undefined && a.reserved !== reservedObjectId(a.id)) return `the reserved identity of ${a.id} is ${reservedObjectId(a.id)}`;
@@ -232,7 +233,7 @@ export function anchorWhy(s, a) {
  */
 export function establishAnchorEvents(s, anchor, { by = 'engine', existing = null } = {}) {
     if (s.anchors?.[anchor?.id]) return { events: [], id: anchor.id, reused: true };
-    const at = anchor?.kind ? anchorAt(s, { kind: anchor.kind, place: anchor.place, name: anchor.spec?.name, spec: anchor }) : {};
+    const at = anchor?.kind && anchor.kind !== 'being' ? anchorAt(s, { kind: anchor.kind, place: anchor.place, name: anchor.spec?.name, spec: anchor }) : {};
     if (at.conflict) return { events: [], id: null, error: `${anchor.spec?.name} at this place is already another thing (${at.conflict.id}): one identity is never merged with another` };
     const same = at.same;
     if (same) return { events: [], id: same.id, reused: true };
@@ -348,9 +349,9 @@ export function anchorProblems(state) {
         if (why) p.push(`anchor ${id}: ${why}`);
         if (a.owner?.kind === 'quest' && !state.quests?.[a.owner.quest]) p.push(`anchor ${id} belongs to no contract (${a.owner.quest})`);
         for (const [key, b] of Object.entries(bound || {})) {
-            if (a.kind !== 'object') p.push(`anchor ${id} is a place and bound`);
+            if (a.kind === SITE) p.push(`anchor ${id} is a place and bound`);
             if (key !== 'self') p.push(`anchor ${id} bound under ${key}`);
-            if (!b?.ref || !state.objects?.[b.ref]) { p.push(`anchor ${id} bound to ${b?.ref}, which is no object`); continue; }
+            if (!b?.ref || !(a.kind === 'being' ? state.entities : state.objects)?.[b.ref]) { p.push(`anchor ${id} bound to ${b?.ref}, which does not exist`); continue; }
             if (refs.has(b.ref)) p.push(`${b.ref} is bound to two anchors: ${refs.get(b.ref)} and ${id}`);
             refs.set(b.ref, id);
         }

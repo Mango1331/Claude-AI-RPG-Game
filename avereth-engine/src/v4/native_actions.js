@@ -1,3 +1,4 @@
+import { fieldAction } from './field_action.js';
 import { previewOnCopy } from './commands.js';
 import { normText, hash32 } from '../util.js';
 import { carriedObjects, tradeObject, heldUnits } from './trade.js';
@@ -79,7 +80,7 @@ export function takeBlocked(state, o) {
 
 /** Direct controls reuse the story action handler and its ordinary event log. */
 export function nativeAction(state, content, text, msg, { hintSlot = true } = {}) {
-    const input = /^#(outfit|equip|unequip|take|drop|use|rest|passives)\b([^#]*)$/i.exec(text.trim());
+    const input = /^#(field|outfit|equip|unequip|take|drop|use|rest|passives)\b([^#]*)$/i.exec(text.trim());
     if (!input) return null;
     const name = input[1].toLowerCase();
     const arg = input[2].trim();
@@ -96,6 +97,7 @@ export function nativeAction(state, content, text, msg, { hintSlot = true } = {}
     // .276 (review C4): with a foe at hand the world answers: a turn of the story or the fight's controls instead
     if (ADMIN.has(name) && name !== 'passives' && adminBlocked(state))
         return panel('Not with foes at hand: this is a turn of the story (or of the fight\'s controls). Nothing was done.');
+    if (name === 'field') return fieldAction(state, content, arg, panel, tacticalHere(state, { friendly: false }));
     if (name === 'outfit') return outfitAction(state,content,arg,panel);
     let action;
     if (name === 'passives') {

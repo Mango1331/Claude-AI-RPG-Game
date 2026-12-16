@@ -15,7 +15,9 @@ import head from './families/head.js';
 import recover from './families/recover.js';
 import composite from './families/composite.js';
 
-export const FAMILIES = [hunt, clear, head, recover, composite];
+import field from './families/field.js';
+
+export const FAMILIES = [hunt, clear, head, recover, ...field, composite];
 
 /** The families a board draws from: the registered ones and those the content adds (same id: the content's wins). */
 export function familiesOf(content) {

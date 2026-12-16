@@ -468,12 +468,13 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             reenteredNpcs.add(e.d.id);
             if (!boundAtStart.has(e.d.id)) pulseArrivedNpcs.add(e.d.id);
         }
+        const eventIndex = events.length;
         events.push(e);
         watch(e);
         // .282 K3 (GPT-281-E12-04): who went with him at each move of this reply – the members following and present
         // after it, as they come in with him, until the next move or the next change of the party (a member leaves, joins,
         // dies): the work of an objective the move meets is theirs, never of a group that is with him later (latch)
-        if (e.t === 'scene.moved') companyMove = events.length - 1;
+        if (e.t === 'scene.moved') companyMove = eventIndex;
         else if (['party.member', 'entity.status', 'scene.left'].includes(e.t)) companyMove = null;
         if (companyMove !== null && s.party) companyAt.set(companyMove, following(s).map((m) => m.who));
     };
@@ -2718,7 +2719,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                         // Arch-P5 fix (§13.4.1, §13.4.4): the place line of where his halted way stopped him (haltOpen) ends that way:
                         // who goes with him is that way's company – a way he went on alone takes nobody along to its stop
                         const stopWay = haltOpen && !haltPlaceTold ? reportHalt?.g || null : null;
-                        const party = stopWay?.solo ? [] : [...new Set([...joined, ...(route ? [] : following(s).filter((m) => m.standard && s.scene.present.includes(m.who)).map((m) => m.who))])];
+                        const party = stopWay?.solo ? [] : [...new Set([...joined, ...(route ? [] : following(s).filter((m) => (m.standard || m.duty) && s.scene.present.includes(m.who)).map((m) => m.who))])];
                         const herePrior = new Set(s.scene.present);
                         bookArrival(to, party, true, route);
                         if (s.scene.at === to) travel.push({ seq: d.seq ?? 0, ok: true });

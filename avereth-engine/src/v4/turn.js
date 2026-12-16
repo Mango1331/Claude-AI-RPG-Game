@@ -115,7 +115,7 @@ export function* storySequence(state, content, text, { msg = null, commands = []
         emit(e);
         if (s.party && s.quests[e.d.id]?.latched?.[e.d.objective]) recordWork(s, emit, s.quests[e.d.id], e.d.perf, ['pc', ...following(s).map((m) => m.who)]);
     }
-    if (c && Object.values(s.quests).some((q) => q.status === 'active' && q.objectives?.some((o) => o.window))) {
+    if (c && Object.values(s.quests).some((q) => q.status === 'active' && q.objectives?.some((o) => o.window || o.work))) {
         windowEvents(s, content, emit);
         impossibleEvents(s, content, emit);
     }

@@ -624,7 +624,7 @@ function roadLeg(s, content, c, ctx, go, emit = null) {
  */
 function stepCompany(s, go, c, envx) {
     if (!envx?.c || rulesetOf(s) < 2) return;
-    const followers = following(s).filter(m=>m.standard).map(m=>m.who);
+    const followers = following(s).filter(m => m.standard || m.duty).map(m=>m.who);
     if ((['local','travel','continue'].includes(go.mode) || (go.mode==='dungeon' && go.enter?.gate)) && followers.length) {
         go.followers=followers;
         go.solo=goesAlone(c);

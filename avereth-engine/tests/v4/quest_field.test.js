@@ -1,0 +1,213 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { playerTurnV4, replyTurnV4 } from '../../src/v4/turn.js';
+import { negotiationReaction } from '../../src/engine.js';
+import { GO } from './patch8_lib.js';
+import { registered, listed, content, withForce, QUIET } from './chain_lib.js';
+import { applyEvent } from '../../src/state.js';
+import { validateState } from '../../src/validate.js';
+import { following } from '../../src/party.js';
+import { today } from '../../src/v4/domain.js';
+import { FAMILIES, bookOffer, worldView, contractKeys, offerWhy } from '../../src/v4/quests/index.js';
+import { acceptContract, completeContract, impossibleEvents } from '../../src/v4/guild.js';
+import { goalState, latchEvents, watchWindows, windowEvents } from '../../src/v4/objectives.js';
+import { nativeAction } from '../../src/v4/native_actions.js';
+import { fieldOptions, occupation, ward } from '../../src/v4/field.js';
+import { arrivalEvents } from '../../src/v4/arrival.js';
+import { bindAnchorEvents } from '../../src/v4/anchors.js';
+
+const { g } = await registered({ board: null });
+const branch = listed(g)[0].source.branch;
+const base = g.state();
+const hall = base.scene.at;
+function scenario(family, seed = 42, rank = 'Novice', edit = null) {
+    const s = structuredClone(base);
+    s.rng.seed = seed;
+    const initial = structuredClone(s);
+    const events = [];
+    const watch = watchWindows(s, content, e => emit(e));
+    const emit = e => { applyEvent(s, e); events.push(e); watch(e); };
+    const need = { branch, rank, day: today(s) };
+    const w = worldView(s, content, need);
+    const f = FAMILIES.find(x => x.id === family);
+    const offer = f.offers(w).find(x => !offerWhy(w, x, new Set()));
+    assert.ok(offer, family + ' ' + rank);
+    edit?.(offer);
+    const id = 'quest.field.' + family;
+    assert.deepEqual(bookOffer(s, content, need, { ...offer, family }, id, emit), { id });
+    const q = s.quests[id];
+    assert.equal(q.status, 'listed');
+    assert.ok(offer.keys.every(k => contractKeys(s, q).includes(k)));
+    assert.ok(acceptContract(s, content, q, emit).ok);
+    assert.equal(q.status, 'active');
+    assert.equal(goalState(s, content, q).ready, false);
+    const finish = () => { windowEvents(s, content, emit); impossibleEvents(s, content, emit); };
+    const advance = minutes => emit({ t: 'time.advanced', d: { minutes, why: 'travel' } });
+    function go(to, minutes = 15) {
+        const start = events.length;
+        const party = following(s).map(m => m.who);
+        arrivalEvents(s, content, { to, party }).forEach(emit);
+        advance(minutes);
+        latchEvents(s, events.slice(start), { company: () => party }).forEach(emit);
+        finish();
+    }
+    function act() {
+        const a = fieldOptions(s, q)[0];
+        assert.ok(a, q.status);
+        const r = nativeAction(s, content, a.command);
+        assert.ok(r.events.length, r.command.panels[0]);
+        for (const e of r.events) { applyEvent(s, e); events.push(e); }
+    }
+    function settle() {
+        if (s.scene.at !== hall) go(hall);
+        const gold = s.entities.pc.sheet.gold;
+        const { pay_gold, xp } = q.settle.full;
+        assert.ok(goalState(s, content, q).ready, JSON.stringify(goalState(s, content, q)));
+        assert.ok(completeContract(s, content, q, emit, { c: true }).ok);
+        assert.equal(q.status, 'completed');
+        assert.equal(completeContract(s, content, q, emit, { c: true }).ok, false);
+        assert.equal(s.entities.pc.sheet.gold, gold + pay_gold);
+        assert.deepEqual(events.filter(e => e.t === 'xp.changed' && e.d.quest === id).map(e => e.d.amount), [xp]);
+        assert.ok(xp > 0 && pay_gold > 0);
+        assert.deepEqual(validateState(s, content), []);
+        events.forEach(e => applyEvent(initial, e));
+        assert.deepEqual(initial, s);
+    }
+    const supply = (id, qty, how = 'bought') => emit({ t: 'object.created', d: { object: {
+        id, qty, name: 'travel rations', stack: true, holder: { entity: 'pc' }, source: { how } } } });
+    return { s, q, o: q.objectives.at(-1), emit, go, act, finish, advance, settle, supply };
+}
+
+for (const family of ['reclaim', 'guard', 'drive', 'rescue', 'escort', 'capture', 'open', 'interrupt', 'recover', 'supply'])
+    test(`${family}: notice → acceptance → work → one settlement and identical fold`, () => {
+        const { s, q, o, go, act, emit, settle, supply } = scenario(family);
+        if (family === 'recover') {
+            const id = q.anchors[o.anchor];
+            go(s.anchors[id].place);
+            assert.equal(goalState(s, content, q).ready, false);
+            bindAnchorEvents(s, id, { how: 'search', holder: { entity: 'pc' } }).events.forEach(emit);
+        } else if (family === 'supply') {
+            supply('obj.a', 1);
+            supply('obj.b', 4);
+        } else {
+            if (o.from !== hall) go(o.from || o.site);
+            for (let i = 0; i < 16 && fieldOptions(s, q).length; i++) act();
+            if (o.to) {
+                const id = ward(s, q, o);
+                go(o.to);
+                assert.ok(q.latched?.[o.id]);
+                if (o.animal) assert.equal(s.entities[id].custody, 'guild');
+                else assert.equal(s.party.members[id].mode, 'left');
+            }
+        }
+        settle();
+        if (family === 'supply') {
+            assert.equal(s.objects['obj.a'].holder.consumed, 'guild');
+            assert.equal(s.objects['obj.b'].qty, 2);
+        }
+    });
+
+test('watch: leaving once fails, jumping over an unanswered alarm destroys the asset, a quiet shift is possible', () => {
+    const a = scenario('guard');
+    a.go(a.o.site);
+    a.go(hall);
+    assert.equal(a.q.status, 'failed');
+    const seen = new Set();
+    for (let seed = 0; seed < 10 && seen.size < 2; seed++) {
+        const { s, q, o, go, advance, finish } = scenario('guard', seed);
+        go(o.site);
+        const alarm = occupation(s, o).alarm;
+        seen.add(!!alarm);
+        advance(o.window.end + 1);
+        finish();
+        assert.equal(q.status, alarm ? 'failed' : 'active');
+        assert.equal(s.features[o.feature].status, alarm ? 'destroyed' : 'active');
+        assert.equal(goalState(s, content, q).ready, !alarm);
+    }
+    assert.equal(seen.size, 2);
+});
+
+test('one population, persistent individuals: death is final for DRIVE, never sufficient for a group', () => {
+    for (const id of ['drive', 'reclaim']) {
+        const { s, q, o, go, emit, finish } = scenario(id);
+        const term = q.objectives[0];
+        assert.deepEqual(occupation(s, term).members, []);
+        go(o.site);
+        const [one, two] = occupation(s, term).members;
+        assert.ok(s.entities[one].population);
+        emit({ t: 'entity.status', d: { id: one, status: 'dead' } });
+        finish();
+        assert.equal(goalState(s, content, q).ready, false);
+        if (id === 'drive') assert.equal(q.status, 'failed');
+        else {
+            go(hall);
+            go(o.site);
+            assert.deepEqual(occupation(s, term).members, [one, two]);
+            emit({ t: 'entity.updated', d: { id: two, set: { surrendered_to: 'pc' } } });
+            assert.equal(goalState(s, content, q).ready, true);
+            emit({ t: 'feature.set', d: { feature: { ...s.features[o.feature], status: 'destroyed' } } });
+            finish();
+            assert.equal(q.status, 'failed');
+        }
+    }
+});
+
+test('a late rescue, a missing traveller and a dead specimen never earn credit', () => {
+    const a = scenario('rescue');
+    a.go(a.o.from);
+    a.act();
+    a.go(hall, a.o.window.end);
+    assert.equal(a.q.status, 'failed');
+    const b = scenario('escort');
+    b.go(b.o.to);
+    assert.equal(goalState(b.s, content, b.q).ready, false);
+    const c = scenario('capture');
+    c.go(c.o.from);
+    c.emit({ t: 'entity.status', d: { id: ward(c.s, c.q, c.o), status: 'dead' } });
+    c.finish();
+    assert.equal(c.q.status, 'failed');
+});
+
+test('real travel takes a ward along through the V4 command and reply routes', async () => {
+    await withForce(QUIET, async () => {
+        const { s, q, o, act } = scenario('escort');
+        act();
+        const text = 'I walk with the farrier to ' + s.places[o.to].name;
+        const p = playerTurnV4(s, content, text, { c: true, commands: [{ seq: 1, ...GO(o.to, text) }] });
+        const r = replyTurnV4(p.state, content, { deltas: [], expected: {} });
+        assert.equal(r.state.scene.at, o.to);
+        assert.equal(goalState(r.state, content, r.state.quests[q.id]).ready, true);
+        assert.deepEqual(r.state.quests[q.id].standard_workers || [], []);
+    });
+});
+
+test('SUPPLY reserves units across terms and respects provenance, including on partial stacks', () => {
+    const { s, q, supply, settle } = scenario('supply', 1, 'Novice', offer => {
+        offer.parts.push({ ...offer.parts[0], qty: 2, source: { how: 'bought' } });
+    });
+    supply('obj.x', 2);
+    supply('obj.y', 2, 'loot');
+    assert.equal(goalState(s, content, q).ready, false);
+    supply('obj.z', 2, 'loot');
+    settle();
+    assert.equal(s.objects['obj.x'].holder.consumed, 'guild');
+    assert.equal(s.objects['obj.z'].qty, 1);
+});
+
+test('passing a signal is not disabling it and work started too late misses the deadline', () => {
+    const { s, q, o, go, emit, act } = scenario('interrupt');
+    go(o.site, o.window.end - 1);
+    emit({ t: 'feature.set', d: { feature: { ...s.features[o.feature], status: 'passed' } } });
+    assert.equal(goalState(s, content, q).ready, false);
+    act();
+    assert.equal(q.status, 'failed');
+});
+
+test('the negotiation reply settles an expired clock even on a counteroffer', () => {
+    const { s, q, o } = scenario('interrupt');
+    s.clock.minute += o.window.end + 1;
+    s.encounter = { negotiation: { stage: 'offered', id: 'terms' }, combatants: {} };
+    const r = negotiationReaction(s, content, { choice: 'counter', offer: 'terms' });
+    assert.equal(r.state.quests[q.id].status, 'failed');
+    assert.equal(r.events.filter(e => e.t === 'quest.impossible').length, 1);
+});

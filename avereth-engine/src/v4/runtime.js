@@ -991,7 +991,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
         const native = management && !actionInput && partyMode && isC && rulesetOf(before)>=2
             ? await nativePartyControl(before,content,{act:management[1].toLowerCase(),ref:management[2]?.trim(),source:msg.mes,revision:actionPrefix(chat,u)},
                 messages=>ask(llm,messages,'party_decision',{maxTokens:200,temperature:0.3}),current)
-            : !actionInput && ir.intent?.kind === 'command' && before.mode === 'story' && isC && rulesetOf(before) >= 2
+            : !actionInput && (ir.intent?.kind === 'command' || /^#field\b/i.test(msg.mes.trim())) && before.mode === 'story' && isC && rulesetOf(before) >= 2
             ? nativeAction(before,content,msg.mes,u,{hintSlot:settings.hintSlot !== false}) : null;
         const dest = !actionInput && isC && before.mode==='story' && rulesetOf(before)>=2 && /^#go\s+(\S+)$/i.exec(msg.mes.trim());
         if (dest) {

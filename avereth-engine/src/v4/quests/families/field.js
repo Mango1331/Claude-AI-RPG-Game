@@ -1,0 +1,89 @@
+// Frames only. One site per population area where needed, never invent a species to fill a board.
+import { hallOfSettlement } from '../../domain.js';
+import { regionalProfiles } from '../../habitats.js';
+
+const ranks = ['Novice', 'Proven'];
+const by = end => ({ judge: 'by', end });
+const cache = new WeakMap();
+function locations(w) {
+    if (cache.has(w)) return cache.get(w);
+    const [lo, hi] = w.content.rules.guild.rank_levels[w.rank];
+    const fits = p => p.levels[0] >= lo && p.levels[1] <= hi;
+    const rows = [];
+    for (const site of w.sites()) {
+        const pop = regionalProfiles(site.wild.id).find(fits);
+        if (pop) rows.push({ site, pop });
+    }
+    // A remote landscape may have suitable wildlife, but no named landmark.
+    for (const pop of w.populations().filter(fits)) {
+        if (!pop.site.atlas || rows.some(x => (x.site.wild?.id || x.site.atlas) === pop.site.atlas)) continue;
+        rows.push({ site: { ...pop.site, area: pop.area }, pop });
+    }
+    cache.set(w, rows);
+    return rows;
+}
+
+function local(id, frame) {
+    return { id, ranks, weight: 1, offers(w) {
+        const hall = hallOfSettlement(w.s, w.branch);
+        if (!hall) return [];
+        const rows = locations(w);
+        return rows.map(({ site, pop }) => {
+            const key = site.atlas || site.place;
+            const at = (block, fields, identity) => ({ block, site, keys: [`site:${key}`, `${identity}:${key}`], ...fields });
+            const animal = { species: pop.species, anchor: pop.anchor, levels: [...pop.levels] };
+            const reach = w.reach(site).parts[0];
+            const travel = 360 + 720 * site.ring;
+            const bring = (what, outbound, window, beast = null) =>
+                at('BRING', { what, outbound, hall, window, animal: beast }, 'being');
+            const { parts, title, client, why, scope = 0.5 } = frame({ site, at, animal, reach, travel, bring });
+            return { ...w.offer(parts, { level: pop.levels[0], qtype: 'standard', scope,
+                frame: { title: `${title} · ${site.name}`, client, why } }), weight: Math.min(1, 6 / rows.length) };
+        });
+    } };
+}
+
+export default [
+    local('reclaim', ({ at, animal, site }) => {
+        const asset = site.detail === 'mill' || site.name.includes('Press') ? 'the pressing gear' : 'the timber winch';
+        return { title: 'The occupied yard', client: 'the yard foreman', why: 'the crew needs its machinery back intact',
+            parts: [at('FREE', { animal, count: animal.levels[0] < 4 ? 2 : 1 }, 'occupied'), at('KEEP', { what: asset }, 'kept')] };
+    }),
+    local('guard', ({ at, reach, animal, travel }) => ({
+        title: 'Until the relief arrives', client: 'the bee keepers', why: `${animal.species} tracks lead to the hives`,
+        parts: [{ ...reach, window: by(travel) }, at('KEEP', { what: 'the hives', animal, presence: true, window: { judge: 'hold', end: travel + 120 } }, 'kept')],
+    })),
+    local('rescue', ({ bring, travel }) => ({
+        title: 'Before the fever rises', client: 'the healers', why: 'a feverish gatherer needs help reaching the Guild infirmary',
+        parts: [bring('the sick gatherer', false, by(2 * travel))],
+    })),
+    local('escort', ({ bring }) => ({
+        title: 'A guide for the farrier', client: 'the carters', why: 'their farrier is waiting in the Guild hall and needs a guide',
+        parts: [bring('the travelling farrier', true)],
+    })),
+    local('capture', ({ bring, animal }) => ({
+        title: 'A living specimen', client: 'the field naturalist', why: 'the naturalist needs a live specimen for observation',
+        parts: [bring(animal.species, false, null, animal)], scope: 0.7,
+    })),
+    local('drive', ({ at, animal, travel }) => ({
+        title: 'Keep them off the drying racks', client: 'the tanners', why: 'drive them away alive before the hides are laid out',
+        parts: [at('DRIVE', { animal, count: 1, window: { judge: 'at', end: travel + 120 } }, 'occupied')],
+    })),
+    local('open', ({ at }) => ({
+        title: 'Clear the haul road', client: 'the hauliers', why: 'the carts cannot get past the fallen trees',
+        parts: [at('DISABLE', { what: 'the jammed logs', stat: 'STR' }, 'feature')],
+    })),
+    local('interrupt', ({ at, travel }) => ({
+        title: 'Before the next convoy', client: 'the drovers', why: 'someone has signalled an unsafe detour',
+        parts: [at('DISABLE', { what: 'the false signal', stat: 'INT', window: by(travel) }, 'feature')],
+    })),
+    { id: 'supply', weight: 1, ranks, offers(w) {
+        const client = 'the caravan kitchen';
+        const large = w.rank === 'Proven';
+        const qty = large ? 12 : 3;
+        return [w.offer([{ block: 'SUPPLY', keys: [`supply:${client}:ration`], client, what: 'rations', qty }], {
+            level: large ? 15 : 2, qtype: 'minor', scope: 0.3,
+            frame: { title: 'Provisions for the road', client, why: 'the next caravan is short of food' },
+        })];
+    } },
+];

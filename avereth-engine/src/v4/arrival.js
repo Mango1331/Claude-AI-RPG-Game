@@ -106,7 +106,7 @@ export function arrivalEvents(s, content, { to, party = [], from = s.scene.at, j
         if (!npc || npc.status === 'dead' || party.includes(member.who) || member.lastContact?.danger?.some((foe) => !s.entities[foe]?.expired)) continue;
         const waiting = member.mode === 'wait' && member.at === to;
         // a companion left in the public room is met there again on the direct return (saved place and separation agree)
-        const stayed = returning && member.standard && member.mode === 'follow' && npc.at === to && member.lastSeen?.at === to;
+        const stayed = returning && (member.standard || member.duty) && member.mode === 'follow' && npc.at === to && member.lastSeen?.at === to;
         if (waiting || stayed) events.push({ t: 'scene.entered', d: { id: member.who, band: 'SHORT' } });
     }
     events.push(...visitEvents(s, to), ...reachedEvents(s, to));

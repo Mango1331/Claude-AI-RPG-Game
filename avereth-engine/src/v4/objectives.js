@@ -82,9 +82,30 @@ const timed = (q) => isV2(q) && q.status === 'active' && (q.taker || 'pc') === '
  * acceptance. The caller emits judgements as engine events, never as effects owned by a narrator delta.
  */
 export function watchWindows(s, content, emit) {
-    let active = contracts(s).filter(timed);
+    let active, watched;
+    const refresh = () => {
+        const all = contracts(s);
+        active = all.filter(timed);
+        watched = all.filter(q => isV2(q) && q.status === 'active' && (q.taker || 'pc') === 'pc')
+            .flatMap(q => q.objectives.filter(o => blockOf(o.block)?.observe).map(o => ({ q, o })));
+    };
+    refresh();
+    let observing = false;
     return (event) => {
-        if (event.t === 'quest.status') active = contracts(s).filter(timed);
+        if (observing) return;
+        const change = event.t === 'quest.status';
+        if (change && event.d.to === 'active') refresh();
+        if (watched.length && (change || ['quest.objective', 'scene.moved', 'time.advanced'].includes(event.t))) {
+            // Complete world effects before sampling the boundary (also for a jump over it).
+            observing = true;
+            try {
+                for (const { q, o } of watched) {
+                    if (change && event.d.id !== q.id) continue;
+                    blockOf(o.block).observe(s, content, q, o, emit, event, windowEnd(q, o));
+                }
+            } finally { observing = false; }
+        }
+        if (change && event.d.to !== 'active') refresh();
         if (!active.length || event.t === 'quest.objective' || event.t === 'quest.impossible') return;
         windowEvents(s, content, emit, event, active);
     };
@@ -136,14 +157,33 @@ export function goalState(s, content, q) {
     const os = blocksOf(q);
     const st = Object.fromEntries(os.map((o) => [o.id, evaluate(s, content, q, o)]));
     const full = isV2(q) ? fullTiers(q) : [os.map((o) => o.id)];
-    const metAt = full.findIndex((alt) => alt.length && alt.every((id) => st[id]?.met));
+    // Reserve fixed identities first. Each alternative gets its own stock, including partial turn-ins.
+    const allocate = ids => {
+        const items = os.filter(o => ids.includes(o.id) && blockOf(o.block)?.handover);
+        const available = new Map(), result = {};
+        for (const o of items) {
+            const ref = st[o.id]?.evidence?.ref;
+            if (ref) available.set(ref, 0);
+        }
+        const specificity = o => Number(!!o.source?.how) + Number(!!o.source?.at);
+        for (const o of items.sort((a, b) => specificity(b) - specificity(a))) {
+            const take = blockOf(o.block).allocate;
+            if (take && st[o.id]?.met) result[o.id] = take(s, o, available);
+        }
+        return result;
+    };
+    const allocations = full.map(allocate);
+    const meets = (ids, a) => ids.every(id => (a[id] || st[id])?.met);
+    const metAt = full.findIndex((alt, i) => alt.length && meets(alt, allocations[i]));
     // D4: the performance of a met goal is its stored tier's objectives as far as they are met (a REACH he did make counts
     // as before; one he did not make is no condition of it)
     const stored = isV2(q) ? (q.tiers?.full || [])[metAt] : null;
     const met = metAt >= 0 ? (stored ? stored.filter((id) => st[id]?.met) : full[metAt]) : null;
     const impossible = !met && full.length > 0 && full.every((alt) => alt.some((id) => st[id]?.impossible));
     const part = isV2(q) ? q.tiers?.partial : null;
-    const partial = !!part && part.needs.every((id) => st[id]?.met);
+    const partStock = part && allocate(part.needs);
+    const partial = !!part && meets(part.needs, partStock);
+    Object.assign(st, allocations[metAt] || (partial ? partStock : allocations[0]));
     const keys = (ids) => ids.map((id) => st[id]?.perf).filter(Boolean);
     return { objectives: st, full: full[metAt] || null, ready: !!met, impossible, partial, perf: met ? keys(met) : partial ? keys(part.needs) : [] };
 }

@@ -1,6 +1,6 @@
 // Reference family: item recovery. A thing lost at a landmark in reach (atlas site, ruin, height, wood); the full goal is
-// the thing in his hands at the turn-in (RECOVER, found anywhere it counts), the partial tier the landmark searched
-// (REACH). The things are frame data of this family: the engine binds them to the landmark, never to a text.
+// the thing in his hands at the turn-in (RECOVER, found anywhere it counts), the landmark only a hint
+// (REACH), with no payment just for arrival. The things are frame data of this family: the engine binds them to the landmark, never to a text.
 const THINGS = {
     R: { name: "a surveyor's brass compass", client: 'a surveyor of the road wardens', why: 'dropped while the ruin was mapped' },
     H: { name: "a shepherd's carved horn", client: 'a hill shepherd', why: 'lost when the flock scattered on the height' },
@@ -12,12 +12,12 @@ const THINGS = {
 };
 
 export default {
-    id: 'recover',
+    id: 'recover', ranks: ['Novice', 'Proven'],
     weight: 1,
     offers(w) {
-        return w.sites().filter((site) => site.ring <= 2).map((site) => {
+        return w.sites().filter((site) => site.ring <= w.radius).map((site) => {
             const thing = THINGS[site.detail] || THINGS[site.type] || null;
-            return thing ? w.recover(site, thing) : null;
+            return thing ? w.recover(site, thing, { partial: false }) : null;
         }).filter(Boolean);
     },
 };

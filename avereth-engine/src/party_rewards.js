@@ -28,7 +28,9 @@ export function feeAgreement(s, who, quest) {
 
 export function recordWork(s, emit, quest, source, members) {
     if (!quest || quest.status !== 'active' || !members.length || quest.party_work?.[source]) return;
-    const workers=[...new Set(members)];
+    // A traveller under protection goes with the party but does not earn its contract shares.
+    const workers=[...new Set(members)].filter(id => !s.party?.members[id]?.duty);
+    if (!workers.length) return;
     const standard=workers.filter(id=>id!=='pc' && s.party?.members[id] && !feeAgreement(s,id,quest.id));
     emit({t:'quest.party_work', d:{id:quest.id, source, members:workers,...(standard.length?{standard}: {})}});
     for (const who of workers) {

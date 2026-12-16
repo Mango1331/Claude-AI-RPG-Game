@@ -32,7 +32,9 @@
 import { placeName, sameSpecies } from '../domain.js';
 import { clearDone, sinceTaken, livingOf, renewText } from '../living.js';
 import { truth } from '../../knowledge.js';
-import { countShort, tallyText, clearCreditKey, huntRuleText, huntDangerText, defeatTally } from '../guild.js';
+import { dead, resolved, dutyEvents, bringEvents, occupation, ward, here } from '../field.js';
+import { featureEvent } from '../features.js';
+import { headOf, countShort, tallyText, clearCreditKey, huntRuleText, huntDangerText, defeatTally } from '../guild.js';
 import { objectiveAnchor, recoverableWhy } from '../contract_terms.js';
 import { wornByPc, goneForGood, findAnchor } from '../anchors.js';
 import { normText } from '../../util.js';
@@ -47,8 +49,8 @@ export function blockWhy(def) {
     if (!def || typeof def !== 'object') return 'a block is an object';
     if (typeof def.id !== 'string' || !/^[A-Z][A-Z_]*$/.test(def.id)) return 'a block needs an upper-case id';
     for (const k of REQUIRED) if (typeof def[k] !== 'function') return `block ${def.id} needs ${k}()`;
-    for (const k of ['finish', 'latch', 'handover', 'progress', 'why', 'acceptWhy', 'check', 'desk']) if (def[k] !== undefined && typeof def[k] !== 'function') return `block ${def.id}: ${k} is a function`;
-    if (def.anchor !== undefined && !['site', 'object'].includes(def.anchor)) return `block ${def.id}: anchor is site or object`;
+    for (const k of ['finish', 'latch', 'handover', 'progress', 'why', 'acceptWhy', 'check', 'desk', 'observe', 'allocate']) if (def[k] !== undefined && typeof def[k] !== 'function') return `block ${def.id}: ${k} is a function`;
+    if (def.anchor !== undefined && !['site', 'object', 'being'].includes(def.anchor)) return `block ${def.id}: anchor is site, object or being`;
     return null;
 }
 /** Registers a block (a second definition of an id replaces the first). */
@@ -278,4 +280,129 @@ defineBlock({
         if (x.holder?.entity) return `found, now held by ${s.entities[x.holder.entity]?.name || x.holder.entity}`;
         return `found, lying at ${placeName(s, x.holder?.loc) || 'its place'}`;
     },
+});
+
+// The same place can be the subject of multiple terms (e.g. REACH + KEEP).
+function fieldSite(b, p) {
+    const site = b.pl.site(p.site, b.pl.area(p.site.area));
+    let anchor = Object.keys(b.placeOf).find(k => b.placeOf[k] === site && k.startsWith('site'));
+    if (!anchor) {
+        anchor = b.key('site');
+        const id = b.anchor(anchor, { kind: 'site', place: site }, { disclose: 'name' });
+        if (id.error) return id;
+    }
+    return { anchor, site, where: b.pl.get(site).name, work: `${b.id}.${p.block.toLowerCase()}.${anchor}` };
+}
+const fieldKeys = kind => (s, q, o) => [`site:${atlasOf(s, o.site)}`, `${kind}:${atlasOf(s, o.site)}`];
+const lost = why => ({ ...none(why), impossible: true });
+
+defineBlock({
+    id: 'BRING', label: 'Lebend hinbringen', anchor: 'being', observe: bringEvents,
+    book(b, p) {
+        const f = fieldSite(b, p);
+        if (f.error) return f;
+        const [from, to] = p.outbound ? [p.hall, f.site] : [f.site, p.hall];
+        const anchor = b.key('being');
+        const id = b.anchor(anchor, { kind: 'being', place: from, spec: { name: p.what } }, { disclose: 'name' });
+        if (id.error) return id;
+        b.add({ ...f, block: 'BRING', anchor, from, to, what: p.what, animal: p.animal,
+            where: `${b.pl.get(from).name} → ${b.pl.get(to).name}` });
+    },
+    keys: (s, q, o) => [...fieldKeys('being')(s, q, o), `being:${objectiveAnchor(q, o)}`],
+    check: (q, o) => o.from && o.to && o.from !== o.to ? null : 'BRING needs two places',
+    latch({ s, q, o, e, up, company }) {
+        if (e.t !== 'scene.moved' || !up().includes(o.to)) return null;
+        const id = ward(s, q, o);
+        if (!id || dead(s, id) || !(o.animal ? s.entities[id].custody === 'pc' : company().includes(id))) return null;
+        return { at: e.d.at, by: 'scene.moved', perf: `bring:${id}:${o.to}` };
+    },
+    evaluate(s, content, q, o) {
+        const hit = q.latched?.[o.id];
+        if (hit) return met(hit, hit.perf);
+        const id = ward(s, q, o);
+        if (id && dead(s, id)) return lost(`${o.what} died`);
+        if (s.party?.members[id]?.mode === 'left') return lost(`${o.what} turned back`);
+        return none(`${o.what} has not arrived with him`);
+    },
+    line: o => `BRING ${o.what} alive with you (${o.where})`,
+    result: o => `${o.what} delivered alive`,
+});
+
+for (const drive of [false, true]) defineBlock({
+    id: drive ? 'DRIVE' : 'FREE', label: drive ? 'Vertreiben' : 'Zurückerobern', combat: !drive,
+    anchor: 'site', keys: fieldKeys('occupied'), observe: dutyEvents,
+    book(b, p) {
+        const f = fieldSite(b, p);
+        if (f.error) return f;
+        b.add({ ...f, block: p.block, count: p.count, animal: p.animal, what: p.animal.species });
+    },
+    evaluate(s, content, q, o) {
+        const ids = occupation(s, o)?.members || [];
+        if (drive && ids.some(id => dead(s, id))) return lost('a member of the group died');
+        return ids.length === o.count && ids.every(id => resolved(s, id)) ? met(ids, o.work) : none(`${o.where} is not free`);
+    },
+    line: o => `${drive ? 'DRIVE OFF (no kills)' : 'FREE'} ${o.where} · ${o.count} × ${o.what}`,
+    result: o => `${o.where} free${drive ? ' without deaths' : ''}`,
+});
+
+function bookFeature(b, p) {
+    const f = fieldSite(b, p);
+    if (f.error) return f;
+    const feature = 'feature.' + f.work;
+    b.emit(featureEvent({ id: feature, at: f.site, name: p.what, kind: 'obstacle', hidden: false, status: 'active',
+        stat: p.stat || 'STR', difficulty: 'easy', work: f.work, since: { turn: b.s.turn, minute: b.s.clock.minute } }));
+    b.add({ ...f, block: p.block, feature, what: p.what, presence: !!p.presence, animal: p.animal || null });
+}
+defineBlock({
+    id: 'DISABLE', label: 'Beseitigen', anchor: 'site', book: bookFeature, keys: fieldKeys('feature'),
+    acceptWhy: (s, content, q, o) => ['disabled', 'destroyed'].includes(s.features[o.feature]?.status) ? 'already cleared' : null,
+    evaluate: (s, content, q, o) => ['disabled', 'destroyed'].includes(s.features[o.feature]?.status)
+        ? met(o.feature, o.work) : none('the obstacle still stands'),
+    line: o => `DISABLE ${o.what} at ${o.where} (passing alone does not count)`,
+    result: o => `${o.what} removed`,
+});
+defineBlock({
+    id: 'KEEP', label: 'Schützen', book: bookFeature, keys: fieldKeys('kept'),
+    observe: (s, c, q, o, emit, event, end) => { if (o.presence) dutyEvents(s, c, q, o, emit, event, end); },
+    acceptWhy: (s, content, q, o) => s.features[o.feature]?.status === 'destroyed' ? 'already destroyed' : null,
+    evaluate(s, content, q, o) {
+        const a = s.anchors[objectiveAnchor(q, o)];
+        const ref = a?.bound?.self?.ref;
+        if ((a?.kind === 'being' && ref && dead(s, ref)) || (a?.kind === 'object' && goneForGood(s.objects[ref]))
+            || o.feature && ['destroyed', 'disabled'].includes(s.features[o.feature]?.status)) return lost(`${o.what} lost`);
+        if (o.presence && occupation(s, o)?.started && !here(s, o.site)) return lost('left the watch before relief');
+        return s.features[o.feature] || ref ? met(o.feature || ref, o.work) : none('protection not established');
+    },
+    line: o => `KEEP ${o.what} intact at ${o.where}${o.presence ? ' · stay from arrival until relief and repel intruders' : ''}`,
+    result: o => `${o.what} intact`,
+});
+
+function supply(s, o, available = new Map()) {
+    const units = [];
+    let left = o.qty;
+    for (const x of Object.values(s.objects)) {
+        if (x.holder?.entity !== 'pc' || x.id.startsWith('obj.slip.') || headOf(x.name) !== headOf(o.what)
+            || o.source?.how && x.source?.how !== o.source.how || o.source?.at && x.source?.at !== o.source.at) continue;
+        const stock = available.get(x.id) ?? x.qty ?? 1;
+        const qty = Math.min(stock, left);
+        if (qty <= 0) continue;
+        units.push({ id: x.id, qty });
+        available.set(x.id, stock - qty);
+        left -= qty;
+        if (!left) return met({ units }, `supply:${units.map(x => x.id + '@' + (s.objects[x.id].qty ?? 1)).join('+')}`);
+    }
+    return none(`${o.what}: ${o.qty - left}/${o.qty}`);
+}
+defineBlock({
+    id: 'SUPPLY', label: 'Beschaffen',
+    book(b, p) {
+        if (!p.what || !Number.isSafeInteger(p.qty) || p.qty < 1) return { error: 'invalid supply' };
+        b.add({ block: 'SUPPLY', what: p.what, qty: p.qty, client: p.client, source: p.source || null });
+    },
+    keys: (s, q, o) => [`supply:${o.client}:${headOf(o.what)}`],
+    check: (q, o) => Number.isSafeInteger(o.qty) && o.qty > 0 ? null : 'SUPPLY needs a quantity',
+    evaluate: (s, content, q, o) => supply(s, o), allocate: supply,
+    handover: st => st?.evidence?.units || [],
+    line: o => `SUPPLY ${o.qty} × ${o.what}${o.source ? ' · ' + [o.source.how, o.source.at].filter(Boolean).join(' at ') : ''}`,
+    result: o => `${o.qty} × ${o.what} supplied`,
 });

@@ -167,6 +167,7 @@ export function activeConflict(s, q) {
 
 /** Accept a listed contract at its hall: active, the clerk logs it, Alaric receives its contract slip. */
 export function acceptContract(s, content, q, emit, { step } = {}) {
+    if (isV2(q) && q.status !== 'listed') return { ok: false, reason: 'This notice is no longer listed.' };
     // the board's own check of the identities a contract binds (research 09 §4.2), at the desk again
     const conflict = activeConflict(s, q);
     if (conflict) return { ok: false, reason: `he already holds ${conflict.why}` };
@@ -669,7 +670,7 @@ export function objectiveText(q) {
 const RELATION = new Set(['of', 'for', 'from', 'to', 'with', 'at', 'in', 'on', 'by']);
 const stemOf = (w) => w.replace(/ies$/, 'y').replace(/(?<!s)s$/, '');
 /** The word a thing is called by ("sealed satchel of fever tinctures" → satchel, "venom sacs" → sac). */
-function headOf(what) {
+export function headOf(what) {
     const words = normText(what).replace(/'s\b/g, '').split(' ').filter(Boolean);
     const end = words.findIndex((w) => RELATION.has(w));
     return stemOf((end > 0 ? words.slice(0, end) : words).at(-1) || '');
@@ -733,7 +734,7 @@ function progressText(s, content, q, o, st) {
 }
 /** The objects the Guild takes for these objectives at a turn-in (quests/blocks.js handover). */
 const handedOver = (q, g, ids = null) => (q.objectives || []).filter((o) => !ids || ids.includes(o.id))
-    .flatMap((o) => blockOf(o.block)?.handover?.(g.objectives[o.id]) || []).map((id) => ({ id, qty: 1 }));
+    .flatMap((o) => blockOf(o.block)?.handover?.(g.objectives[o.id]) || []).map((id) => typeof id === 'string' ? { id, qty: 1 } : id);
 /**
  * The short line of an active contract v2 (the mandatory contract data: status, each objective's state, the partial tier
  * and the amounts fixed at publication; Fachplan D §7.2 "CONTRACT … (ACTIVE): RECOVER the brass survey seal (not yet

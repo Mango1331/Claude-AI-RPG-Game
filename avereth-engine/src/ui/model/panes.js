@@ -45,7 +45,10 @@ export function questsModel(s, content) {
         // .282 K13 (ST281-B1): a contract v2 leads "Zum Ziel" to its site anchor's place (Fachplan D §8.2), as a hunt does
         const sites = isV2(q) ? (q.objectives || []).filter((o) => s.anchors?.[q.anchors?.[o.anchor]]?.kind === 'site') : [];
         const site = sites.find((o) => !searchSite(q, o) && !q.latched?.[o.id]) || sites[0];
-        const target = q.hunt?.at || q.clear?.dungeon || q.target?.dungeon || s.anchors?.[q.anchors?.[site?.anchor]]?.place || null;
+        const bring = q.objectives?.find(o => o.block === 'BRING' && !q.latched?.[o.id]);
+        const who = bring && s.anchors[q.anchors[bring.anchor]]?.bound?.self?.ref;
+        const waypoint = bring && (s.party?.members[who]?.mode === 'follow' || s.entities[who]?.custody === 'pc' ? bring.to : bring.from);
+        const target = waypoint || q.hunt?.at || q.clear?.dungeon || q.target?.dungeon || s.anchors?.[q.anchors?.[site?.anchor]]?.place || null;
         const town = settlementOf(s, s.scene?.at);
         const hall = guild && active && can && !here ? (town && hallOfSettlement(s, town)) || q.source?.board || (q.source?.branch && hallOfSettlement(s, q.source.branch)) || null : null;
         // .281 Etappe 12 Teil C (D1a; Fachplan D §8.2): a contract v2's goal lines, each objective with ✓ once met, and its
@@ -58,7 +61,8 @@ export function questsModel(s, content) {
         const goals = g ? (q.objectives || []).map((o) => {
             const end = windowEnd(q, o);
             const time = end === null ? '' : ` · ${({ by: 'bis', at: 'am Stichtag', hold: 'durchgehend bis' })[o.window.judge]} ${formatClock(end)}`;
-            return { text: `${blockOf(o.block)?.label || o.block}: ${o.what || o.id}${note(o)}${time}`,
+            const terms = o.work || o.block === 'SUPPLY' ? blockOf(o.block).line(o, q) : `${o.what || o.id}${note(o)}`;
+            return { text: `${blockOf(o.block)?.label || o.block}: ${terms}${time}`,
                 ...(searchSite(q, o) ? { optional: true } : {}), done: !!g.objectives[o.id]?.met, impossible: !!g.objectives[o.id]?.impossible };
         }) : null;
         const partial = g && q.tiers?.partial ? { name: q.tiers.partial.name, reached: g.partial, pay: q.settle?.partial?.pay_gold ?? 0, ...(g.impossible ? { impossible: true } : {}) } : null;

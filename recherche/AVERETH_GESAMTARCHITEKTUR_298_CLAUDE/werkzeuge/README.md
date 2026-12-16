@@ -62,3 +62,14 @@ Die Diffs sind Belege, keine Patches zur Übernahme. Eine Umsetzung braucht ein 
 | `verify/V3-identitaet-quests/veteran.mjs` | Inhaltsdecke der Populationen und Ränge |
 | `verify/VK-vollstaendigkeit/local_brief.mjs` | `LOCAL SETTING`-Zeile je Atlasort |
 | `verify/VK-vollstaendigkeit/loot_coupling2.mjs` | Kopplung der Beuteziehungen |
+
+## Gegenreview (Abschließende Problemliste)
+
+Skripte des abschließenden Gegenreviews in `gegenreview/`, Grundlage von [ABSCHLIESSENDE_PROBLEMLISTE.md](../ABSCHLIESSENDE_PROBLEMLISTE.md) §2. Alle nur lesend, ohne Modellaufrufe; A0-Pfad über die Umgebungsvariable `A0` (Standard `/home/user/a0/avereth-engine`).
+
+| Skript | Prüft |
+|---|---|
+| `gegenreview/u34_01_markt.mjs` | AP-01: Gang zu einem unbekannten Stadtteil, stille Verwerfung der Ortszeile (aus `avereth-engine/` aufrufen) |
+| `gegenreview/alderwatch_atlas.mjs` | AP-01: Viertel und Dienste von Alderwatch im Atlas |
+| `gegenreview/supply_headof.mjs` | AP-02: Namenskern typischer Warenbezeichnungen |
+| `gegenreview/ii_b_belege.py` | AP-01/02/04/05/09/16: Belege aus den II-B-Originalaufnahmen (aus dem Repository-Wurzelordner mit `python3 -I` aufrufen) |

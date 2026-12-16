@@ -36,3 +36,17 @@ einen authentifizierenden Proxy (`NODE_USE_ENV_PROXY=1`).
 
 Laufzeit-Bausteine (Guard, Runner) liegen im Experimentbranch unter `avereth-engine/tools/cma/` mit Tests in
 `avereth-engine/tests/live_runner/cma_guard.test.js`.
+
+## fortsetzung/ (Bericht 07)
+
+| Datei | Zweck |
+|---|---|
+| `replay300.mjs`, `check300.mjs`, `gear300.mjs` | 108 Extraktionen der II-B-Kampagnen auf .300 nachbauen; `GEAR MARKET`-Stufung prüfen (F2) |
+| `narr300.mjs` | Narrator-Engine-Block jedes aufgezeichneten Zugs auf Basis- und Experimentstand (`BASE`/`NEXT`/`ALT`) |
+| `sections.mjs`, `rel_overlap.mjs`, `rel_overlap2.mjs`, `pops.mjs`, `npcs.mjs`, `mems.mjs`, `bare.mjs` | Abschnittsgrößen, `RELEVANT`-Zitate, Populationen, Personen, Erinnerungen, Wegbefehle (F2/F4) |
+| `f4diff.mjs` | `RELEVANT` vor/nach dem Wegbefehl-Filter (→ `daten/fortsetzung/f4_relevant_vorher_nachher.txt`) |
+| `select.mjs` | 30 Extraktionssituationen, geschichtet nach Kampagne und Ereignisart (F3) |
+| `f3.mjs` | F3-Treiber: Produktpfad `runExtraction` + `applyExtraction` auf .300 je Route; Budget-Guard, `--dry`, Wiederaufnahme |
+| `verify_rest.mjs` | noch vorläufige F3-Abrechnungen über `/generation` bestätigen (Anbieter geprüft) |
+| `analyze.mjs` | F3-Mechanik je Route (→ `daten/fortsetzung/f3_mechanik.json`) |
+| `packets.mjs`, `judge_analyze.mjs` | F3-Blindpakete bauen und nach Entblindung auswerten |

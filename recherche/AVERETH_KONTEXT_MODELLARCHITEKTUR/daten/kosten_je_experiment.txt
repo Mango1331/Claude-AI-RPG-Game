@@ -16,3 +16,16 @@ SUMME          670         0.511046        1.748253    3
 
 verifiziert über /generation: 667 Aufrufe, 0.51104582 USD
 Hard Cap 5.00 USD, Versandgrenze 4.50 USD; holds: 0
+
+Fortsetzung F3 (Extractor kleiner Modelle)
+posten           aufrufe   usd_gebucht   usd_reserviert   abgelehnt_0   holds
+F3 glm53              62      0.034027         0.101354             2       0
+F3 glm47              56      0.110528         0.151243             2       0
+F3 oss20low           68      0.023733         0.077920             6       0
+F3 oss20med           93      0.057989         0.099304             6       0
+F3 qwen3a3b           72      0.102910         0.229907             8       2
+F3 mistral24          64      0.076450         0.147493             2       0
+F3 glm47off           60      0.053525         0.178656             0       0
+SUMME F3             475      0.459162         0.985876            26       2
+verifiziert über /generation: 447 Aufrufe, 0.452717578 USD; 2 holds (Anbieterfehler 529 ohne Generation-ID) mit voller Reservierung 0.006444715 USD gezählt, laut Schlüssel nicht berechnet
+Ledger gesamt (erster Bericht + F3): 0.97020811 USD; tatsächlich berechnet 0.963763397 USD; Hard Cap 5.00 USD

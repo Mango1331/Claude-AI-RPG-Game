@@ -1,0 +1,272 @@
+{
+ "ivo:0": {
+  "A": "reference",
+  "B": "glm47off",
+  "C": "mistral24",
+  "D": "oss20med",
+  "E": "oss20low",
+  "F": "qwen3a3b",
+  "G": "glm53"
+ },
+ "ivo:3": {
+  "A": "oss20low",
+  "B": "mistral24",
+  "C": "qwen3a3b",
+  "D": "glm47off",
+  "E": "oss20med",
+  "F": "reference",
+  "G": "glm53"
+ },
+ "ivo:8": {
+  "A": "reference",
+  "B": "oss20med",
+  "C": "mistral24",
+  "D": "oss20low",
+  "E": "glm47off",
+  "F": "glm53",
+  "G": "qwen3a3b"
+ },
+ "ivo:16": {
+  "A": "qwen3a3b",
+  "B": "mistral24",
+  "C": "reference",
+  "D": "glm53",
+  "E": "oss20med",
+  "F": "oss20low",
+  "G": "glm47off"
+ },
+ "ivo:17": {
+  "A": "glm47off",
+  "B": "oss20med",
+  "C": "mistral24",
+  "D": "oss20low",
+  "E": "glm53",
+  "F": "qwen3a3b",
+  "G": "reference"
+ },
+ "ivo:22": {
+  "A": "glm47off",
+  "B": "oss20med",
+  "C": "qwen3a3b",
+  "D": "glm53",
+  "E": "oss20low",
+  "F": "mistral24",
+  "G": "reference"
+ },
+ "ivo:24": {
+  "A": "glm53",
+  "B": "glm47off",
+  "C": "qwen3a3b",
+  "D": "mistral24",
+  "E": "oss20med",
+  "F": "oss20low",
+  "G": "reference"
+ },
+ "ivo:30": {
+  "A": "mistral24",
+  "B": "reference",
+  "C": "glm53",
+  "D": "oss20low",
+  "E": "qwen3a3b",
+  "F": "oss20med",
+  "G": "glm47off"
+ },
+ "ivo:32": {
+  "A": "glm53",
+  "B": "reference",
+  "C": "oss20low",
+  "D": "oss20med",
+  "E": "glm47off",
+  "F": "mistral24",
+  "G": "qwen3a3b"
+ },
+ "ivo:37": {
+  "A": "glm47off",
+  "B": "glm53",
+  "C": "oss20med",
+  "D": "mistral24",
+  "E": "reference",
+  "F": "qwen3a3b",
+  "G": "oss20low"
+ },
+ "ivo:49": {
+  "A": "glm47off",
+  "B": "glm53",
+  "C": "oss20med",
+  "D": "mistral24",
+  "E": "qwen3a3b",
+  "F": "oss20low",
+  "G": "reference"
+ },
+ "ivo:53": {
+  "A": "glm53",
+  "B": "mistral24",
+  "C": "reference",
+  "D": "qwen3a3b",
+  "E": "glm47off",
+  "F": "oss20low",
+  "G": "oss20med"
+ },
+ "ivo:58": {
+  "A": "mistral24",
+  "B": "reference",
+  "C": "glm53",
+  "D": "qwen3a3b",
+  "E": "oss20low",
+  "F": "oss20med",
+  "G": "glm47off"
+ },
+ "ivo:64": {
+  "A": "oss20low",
+  "B": "glm53",
+  "C": "reference",
+  "D": "glm47off",
+  "E": "qwen3a3b",
+  "F": "mistral24",
+  "G": "oss20med"
+ },
+ "ivo:71": {
+  "A": "glm53",
+  "B": "qwen3a3b",
+  "C": "oss20med",
+  "D": "oss20low",
+  "E": "reference",
+  "F": "mistral24",
+  "G": "glm47off"
+ },
+ "ivo:77": {
+  "A": "qwen3a3b",
+  "B": "oss20low",
+  "C": "oss20med",
+  "D": "mistral24",
+  "E": "reference",
+  "F": "glm47off",
+  "G": "glm53"
+ },
+ "linn:2": {
+  "A": "glm53",
+  "B": "oss20low",
+  "C": "glm47off",
+  "D": "reference",
+  "E": "oss20med",
+  "F": "qwen3a3b",
+  "G": "mistral24"
+ },
+ "linn:4": {
+  "A": "oss20med",
+  "B": "mistral24",
+  "C": "glm47off",
+  "D": "oss20low",
+  "E": "qwen3a3b",
+  "F": "glm53",
+  "G": "reference"
+ },
+ "linn:5": {
+  "A": "oss20low",
+  "B": "reference",
+  "C": "glm53",
+  "D": "glm47off",
+  "E": "oss20med",
+  "F": "mistral24",
+  "G": "qwen3a3b"
+ },
+ "linn:7": {
+  "A": "reference",
+  "B": "oss20low",
+  "C": "qwen3a3b",
+  "D": "mistral24",
+  "E": "oss20med",
+  "F": "glm47off",
+  "G": "glm53"
+ },
+ "linn:10": {
+  "A": "mistral24",
+  "B": "glm53",
+  "C": "reference",
+  "D": "oss20low",
+  "E": "qwen3a3b",
+  "F": "glm47off",
+  "G": "oss20med"
+ },
+ "linn:12": {
+  "A": "oss20med",
+  "B": "glm47off",
+  "C": "mistral24",
+  "D": "glm53",
+  "E": "oss20low",
+  "F": "qwen3a3b",
+  "G": "reference"
+ },
+ "mara:0": {
+  "A": "qwen3a3b",
+  "B": "reference",
+  "C": "glm53",
+  "D": "mistral24",
+  "E": "glm47off",
+  "F": "oss20low",
+  "G": "oss20med"
+ },
+ "mara:1": {
+  "A": "reference",
+  "B": "qwen3a3b",
+  "C": "mistral24",
+  "D": "oss20low",
+  "E": "oss20med",
+  "F": "glm47off",
+  "G": "glm53"
+ },
+ "mara:3": {
+  "A": "oss20low",
+  "B": "qwen3a3b",
+  "C": "glm47off",
+  "D": "glm53",
+  "E": "reference",
+  "F": "oss20med",
+  "G": "mistral24"
+ },
+ "mara:4": {
+  "A": "oss20med",
+  "B": "qwen3a3b",
+  "C": "mistral24",
+  "D": "glm47off",
+  "E": "glm53",
+  "F": "oss20low",
+  "G": "reference"
+ },
+ "pilot:0": {
+  "A": "glm53",
+  "B": "oss20med",
+  "C": "mistral24",
+  "D": "qwen3a3b",
+  "E": "glm47off",
+  "F": "reference",
+  "G": "oss20low"
+ },
+ "pilot:2": {
+  "A": "reference",
+  "B": "glm53",
+  "C": "glm47off",
+  "D": "oss20med",
+  "E": "qwen3a3b",
+  "F": "oss20low",
+  "G": "mistral24"
+ },
+ "pilot:4": {
+  "A": "oss20med",
+  "B": "reference",
+  "C": "glm53",
+  "D": "mistral24",
+  "E": "oss20low",
+  "F": "glm47off",
+  "G": "qwen3a3b"
+ },
+ "pilot:5": {
+  "A": "reference",
+  "B": "glm53",
+  "C": "qwen3a3b",
+  "D": "oss20low",
+  "E": "oss20med",
+  "F": "mistral24",
+  "G": "glm47off"
+ }
+}

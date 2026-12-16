@@ -1,3 +1,4 @@
 usage 21.529967888 limit 100 remaining 78.470032112
 usage now 21.992261707 delta 0.46229382
 at 2026-12-16T09:48:01Z usage now 22.041013707 delta 0.511045819 (ledger spent 0.51104582)
+at 2026-12-16 (Fortsetzung F3) usage before 22.041013707 now 22.493731285 delta 0.452717578 (ledger F3 verified 0.452717578; 2 holds at reservation 0.006444715 not billed)

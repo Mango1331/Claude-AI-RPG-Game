@@ -1,0 +1,93 @@
+[
+ {
+  "src": "glm53",
+  "situations": 30,
+  "meanScore": 4.43,
+  "scoreLe2": 0,
+  "best": 19,
+  "wrong": 19,
+  "wrongSev2plus": 4,
+  "wrongSev3": 0,
+  "missing": 22,
+  "missingSev2plus": 2,
+  "missingSev3": 0
+ },
+ {
+  "src": "reference",
+  "situations": 30,
+  "meanScore": 4.33,
+  "scoreLe2": 0,
+  "best": 17,
+  "wrong": 16,
+  "wrongSev2plus": 6,
+  "wrongSev3": 0,
+  "missing": 19,
+  "missingSev2plus": 2,
+  "missingSev3": 0
+ },
+ {
+  "src": "oss20low",
+  "situations": 30,
+  "meanScore": 3.17,
+  "scoreLe2": 10,
+  "best": 5,
+  "wrong": 9,
+  "wrongSev2plus": 4,
+  "wrongSev3": 0,
+  "missing": 42,
+  "missingSev2plus": 24,
+  "missingSev3": 4
+ },
+ {
+  "src": "glm47off",
+  "situations": 30,
+  "meanScore": 3.1,
+  "scoreLe2": 12,
+  "best": 6,
+  "wrong": 46,
+  "wrongSev2plus": 20,
+  "wrongSev3": 3,
+  "missing": 35,
+  "missingSev2plus": 20,
+  "missingSev3": 3
+ },
+ {
+  "src": "oss20med",
+  "situations": 30,
+  "meanScore": 3.07,
+  "scoreLe2": 13,
+  "best": 8,
+  "wrong": 13,
+  "wrongSev2plus": 6,
+  "wrongSev3": 1,
+  "missing": 45,
+  "missingSev2plus": 25,
+  "missingSev3": 2
+ },
+ {
+  "src": "mistral24",
+  "situations": 30,
+  "meanScore": 2.97,
+  "scoreLe2": 10,
+  "best": 3,
+  "wrong": 65,
+  "wrongSev2plus": 21,
+  "wrongSev3": 3,
+  "missing": 25,
+  "missingSev2plus": 13,
+  "missingSev3": 2
+ },
+ {
+  "src": "qwen3a3b",
+  "situations": 30,
+  "meanScore": 2.2,
+  "scoreLe2": 20,
+  "best": 1,
+  "wrong": 88,
+  "wrongSev2plus": 40,
+  "wrongSev3": 8,
+  "missing": 28,
+  "missingSev2plus": 18,
+  "missingSev3": 2
+ }
+]

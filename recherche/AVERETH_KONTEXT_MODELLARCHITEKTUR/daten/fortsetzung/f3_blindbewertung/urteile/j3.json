@@ -1,0 +1,420 @@
+[
+  {
+    "situation": "ivo:8",
+    "variants": {
+      "A": {
+        "score": 5,
+        "wrong": [],
+        "missing": [],
+        "note": "One accurate open request thread captures Volker's test-lesson terms; nothing harmful."
+      },
+      "B": {
+        "score": 3,
+        "wrong": [],
+        "missing": [
+          {"what": "Volker's pending offer: one copper plus an afternoon's work at his cellar door as a test lesson", "severity": 2}
+        ],
+        "note": "Emergency retry booked nothing, so the open lesson offer is absent from state."
+      },
+      "C": {
+        "score": 2,
+        "wrong": [
+          {"event": "fact.asserted/ended price chain x5", "why": "Same-turn looping supersessions; final price 'your afternoon back, and no harm done' is the decline option, not the price", "severity": 2},
+          {"event": "fact.asserted agenda 'hands' / 'eyes that watch...' / 'second lamp'", "why": "Quote fragments chained as superseding agenda facts; garbled memory the narrator will see", "severity": 2},
+          {"event": "fact.ended old occupation -> 'ward-work'", "why": "Replaces an existing occupation fact with vague 'ward-work'; minor churn", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Coherent record of the test-lesson offer (one copper, one afternoon at the cellar door)", "severity": 2}
+        ],
+        "note": "Quote-by-quote fact churn leaves misleading final facts and no usable offer record."
+      },
+      "D": {
+        "score": 3,
+        "wrong": [],
+        "missing": [
+          {"what": "Volker's pending offer: one copper plus an afternoon's work at his cellar door as a test lesson", "severity": 2}
+        ],
+        "note": "Nothing booked although the reply establishes concrete lesson terms."
+      },
+      "E": {
+        "score": 3,
+        "wrong": [
+          {"event": "entity.updated barmaid descriptor 'innkeeper'", "why": "Reply only shows her wiping the bar; innkeeper role is unsupported", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Volker's concrete offer terms (one copper, one afternoon test lesson at his cellar door)", "severity": 2}
+        ],
+        "note": "Only a vague 'teach ward-work' agenda; the actual offer terms are missing."
+      },
+      "F": {
+        "score": 5,
+        "wrong": [],
+        "missing": [],
+        "note": "Accurate offer thread plus a supported fact that the temple charges a copper a seat."
+      },
+      "G": {
+        "score": 3,
+        "wrong": [],
+        "missing": [
+          {"what": "Volker's pending offer: one copper plus an afternoon's work at his cellar door as a test lesson", "severity": 2}
+        ],
+        "note": "Only redundant position/awareness for conversation partners; the offer itself is not recorded."
+      }
+    },
+    "best": ["A", "F"],
+    "comment": "A and F recorded the test-lesson offer as a clean open thread; C shredded the speech into looping, misleading facts, the rest booked little or nothing."
+  },
+  {
+    "situation": "ivo:30",
+    "variants": {
+      "A": {
+        "score": 4,
+        "wrong": [
+          {"event": "scene.awareness warden=aware + knowledge.gained appearance", "why": "Engine stealth roll after creation contradicts the reply, where Alaric stays out of her sightline unseen", "severity": 2},
+          {"event": "fact occupation warden -> temple warden", "why": "Same-turn supersession churn; harmless", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Faint bone-on-stone scraping heard from below as an open sign", "severity": 1}
+        ],
+        "note": "Warden correctly created with home at the catacombs; awareness contradicts the stealthy approach."
+      },
+      "B": {
+        "score": 3,
+        "wrong": [
+          {"event": "entity.updated clerkalderwatch away", "why": "Serra stays at her ledger in the guild hall; marking her away is unsupported", "severity": 2},
+          {"event": "scene.awareness templewardenstair=aware + knowledge.gained", "why": "Engine stealth roll contradicts the reply, where the warden never notices Alaric", "severity": 2},
+          {"event": "entity.created descriptor 'robed in temple grey, warded oak staff, '", "why": "Truncated descriptor with trailing comma", "severity": 1}
+        ],
+        "missing": [],
+        "note": "Good warden and scraping sign, but wrongly marks Serra away and ends with contradictory awareness."
+      },
+      "C": {
+        "score": 4,
+        "wrong": [
+          {"event": "scene.awareness wardenstair=aware + knowledge.gained", "why": "Engine stealth roll contradicts the reply, where Alaric stays hidden", "severity": 2},
+          {"event": "entity.created descriptor 'staff of warded oa'", "why": "Truncated descriptor text", "severity": 1},
+          {"event": "fact occupation supersession", "why": "Same-turn churn temple warden -> longer phrasing; harmless", "severity": 1}
+        ],
+        "missing": [],
+        "note": "Warden, distance and scraping mystery all booked; only the shared awareness contradiction and cosmetic noise."
+      },
+      "D": {
+        "score": 2,
+        "wrong": [],
+        "missing": [
+          {"what": "Temple warden guarding the stair (present NPC)", "severity": 3},
+          {"what": "Faint scraping sound from below as a sign", "severity": 1}
+        ],
+        "note": "Concealment auto-succeeds only because the warden was never created; key NPC missing."
+      },
+      "E": {
+        "score": 1,
+        "wrong": [
+          {"event": "thread.set thread.t14.1 resolved", "why": "Resolves Volker's ward-lesson thread; nothing in this reply concerns it", "severity": 2},
+          {"event": "feature.set feat.1 'stone descent' obstacle AGI", "why": "Invents an agility obstacle for entering the stair; unsupported mechanic", "severity": 2},
+          {"event": "fact.asserted s='temple warden'", "why": "Fact on a raw string, not an entity; warden exists only as loose text", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Temple warden guarding the stair (present NPC)", "severity": 3}
+        ],
+        "note": "Misses the warden, invents an obstacle and closes an unrelated thread."
+      },
+      "F": {
+        "score": 3,
+        "wrong": [
+          {"event": "scene.awareness p_warden=aware + knowledge.gained", "why": "Engine stealth roll contradicts the reply, where Alaric stays out of sight", "severity": 2},
+          {"event": "entity.created descriptor 'p_warden'", "why": "Internal id leaked into descriptors", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Faint scraping sound from below as a sign", "severity": 1}
+        ],
+        "note": "Warden present but thinly described (generic 'staff'), id leak, no sign."
+      },
+      "G": {
+        "score": 2,
+        "wrong": [],
+        "missing": [
+          {"what": "Temple warden guarding the stair (present NPC)", "severity": 3},
+          {"what": "Faint scraping sound from below as a sign", "severity": 1}
+        ],
+        "note": "Concealment auto-succeeds only because the warden was never created; key NPC missing."
+      }
+    },
+    "best": ["C"],
+    "comment": "Creating the warden was the key step; all creators inherit an engine stealth failure that contradicts the text, while D/E/G simply lost her."
+  },
+  {
+    "situation": "ivo:58",
+    "variants": {
+      "A": {
+        "score": 2,
+        "wrong": [
+          {"event": "thread.set thread.t48.1 x6", "why": "Same thread booked six times, overwriting an older niche clue with this new niche, merging two clues", "severity": 2},
+          {"event": "thread.set thread.t55.1 resolved", "why": "Bell notes rang again and remain unexplained; resolving the sign is wrong", "severity": 2}
+        ],
+        "missing": [
+          {"what": "Hendrik's flask now held by Lisbet", "severity": 2}
+        ],
+        "note": "Looping thread writes, a wrongly closed bell sign and no flask transfer."
+      },
+      "B": {
+        "score": 4,
+        "wrong": [],
+        "missing": [
+          {"what": "Bell notes recurred; Lisbet links them to the doorkeeper's attack", "severity": 1}
+        ],
+        "note": "Flask to Lisbet and a clean new sign thread for the empty niche and drag-line."
+      },
+      "C": {
+        "score": 5,
+        "wrong": [],
+        "missing": [
+          {"what": "Close the flask-in-chamber thread now that Lisbet has it", "severity": 1}
+        ],
+        "note": "Flask transfer, niche and drag-line facts, and bell thread updated with Lisbet's warning."
+      },
+      "D": {
+        "score": 1,
+        "wrong": [
+          {"event": "entity.created mon.cre1 restless skeleton lv23 + scene.entered", "why": "Invents a present level-23 monster; reply says something went deeper, nothing is here", "severity": 3},
+          {"event": "fact.asserted 'restless skeleton' made bell notes etc.", "why": "Unsupported attribution of drag-line and bells to an invented skeleton", "severity": 2},
+          {"event": "feature.set feat.1/feat.2 at guild_hall", "why": "Clue fragments booked as obstacles with garbled names at the wrong place", "severity": 2}
+        ],
+        "missing": [],
+        "note": "Flask moved correctly, but an invented high-level monster and nonsense features damage state."
+      },
+      "E": {
+        "score": 3,
+        "wrong": [],
+        "missing": [
+          {"what": "Empty niche with ajar slab and drag-line toward part 4", "severity": 2},
+          {"what": "Bell notes recurred; Lisbet links them to the doorkeeper", "severity": 1}
+        ],
+        "note": "Only the flask transfer; the turn's main clue is lost."
+      },
+      "F": {
+        "score": 2,
+        "wrong": [
+          {"event": "object.created obj.t154 flask", "why": "Duplicates existing flask obj.t152, which stays lying in the chamber", "severity": 2},
+          {"event": "place.created + scene.moved chamber_beyond_the_door", "why": "New place parented to Alderwatch city, not the catacombs; disconnects dungeon tracking", "severity": 2}
+        ],
+        "missing": [
+          {"what": "Empty niche with ajar slab and drag-line toward part 4", "severity": 2}
+        ],
+        "note": "Duplicate flask and a misplaced invented location; the clue is missing."
+      },
+      "G": {
+        "score": 2,
+        "wrong": [
+          {"event": "object.created obj.t154 + object.moved obj.t152", "why": "Lisbet now holds two copies of Hendrik's flask", "severity": 2},
+          {"event": "thread.set x3 without id (bells, crown, terms)", "why": "Re-creates existing threads as truncated duplicates; reopens the terms request already agreed", "severity": 2},
+          {"event": "thread.set thread.t66.1 open, truncated", "why": "Flask-in-chamber sign kept open though retrieved; text cut with ellipsis", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Empty niche with ajar slab and drag-line toward part 4", "severity": 2}
+        ],
+        "note": "Flask transfer buried under duplicated item and duplicated, truncated threads."
+      }
+    },
+    "best": ["C"],
+    "comment": "C and B booked the flask transfer plus the drag-line clue cleanly; others duplicated items/threads, invented places or a monster."
+  },
+  {
+    "situation": "linn:4",
+    "variants": {
+      "A": {
+        "score": 2,
+        "wrong": [],
+        "missing": [
+          {"what": "Two slate crows (quest targets) present at long range", "severity": 3},
+          {"what": "Crows unaware of Alaric", "severity": 1}
+        ],
+        "note": "Extraction failed; only time booked, turn flagged for regeneration."
+      },
+      "B": {
+        "score": 4,
+        "wrong": [
+          {"event": "scene.awareness crow2=suspicious", "why": "Sentry's sweep passed over him; reply says birds have not seen him", "severity": 1},
+          {"event": "fact.asserted crow1 occupation 'hammering at a snail'", "why": "Momentary action as occupation, plus several transient behavior facts", "severity": 1},
+          {"event": "descriptors 'crow1'/'crow2'", "why": "Internal ids leaked into descriptors", "severity": 1}
+        ],
+        "missing": [],
+        "note": "Both crows with sensible levels at long range; minor noise and a slightly high awareness."
+      },
+      "C": {
+        "score": 4,
+        "wrong": [
+          {"event": "scene.position crows MEDIUM", "why": "Forty paces of broken ground fits LONG better", "severity": 1},
+          {"event": "quest.detailed note", "why": "'The quarry floor is forty paces away' slightly garbles the distance to the birds", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Crows unaware of Alaric", "severity": 1}
+        ],
+        "note": "Both crows with fitting levels and a quest note; 21 rejections signal shaky output."
+      },
+      "D": {
+        "score": 2,
+        "wrong": [],
+        "missing": [
+          {"what": "Two slate crows (quest targets) present at long range", "severity": 3},
+          {"what": "Crows unaware of Alaric", "severity": 1}
+        ],
+        "note": "Accepted but only time booked; the quest targets are missing."
+      },
+      "E": {
+        "score": 2,
+        "wrong": [
+          {"event": "entity.updated slate_crow_1/2 level 27 and 18", "why": "Kite-sized novice-quest birds at level 27/18 vs a level-1 rogue; wildly lethal stats", "severity": 3},
+          {"event": "feature.set feat.1-3 obstacles/hazard", "why": "Invents STA-harming obstacles from scenery (shelf, spoil bank, broken ground)", "severity": 2}
+        ],
+        "missing": [
+          {"what": "Crows at long range and unaware", "severity": 1}
+        ],
+        "note": "Crows exist but with absurd levels and invented hazards."
+      },
+      "F": {
+        "score": 3,
+        "wrong": [
+          {"event": "descriptors 'kite-sized grey-black crows with hooked ' / 'cr.slate_crows_pair 1'", "why": "Truncated descriptor and leaked group id; both crows share identical 'one hammering, one sentry' traits", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Crows at long range (forty paces)", "severity": 1},
+          {"what": "Crows unaware of Alaric", "severity": 1}
+        ],
+        "note": "Correct pair with fitting levels, but noisy descriptors and no distance or awareness."
+      },
+      "G": {
+        "score": 5,
+        "wrong": [
+          {"event": "descriptors 'cr.slate_crow_pair 1/2'", "why": "Leaked group id in descriptors; cosmetic", "severity": 1}
+        ],
+        "missing": [],
+        "note": "Both crows with fitting levels, LONG range and unaware, matching the reply."
+      }
+    },
+    "best": ["G"],
+    "comment": "G matched distance and awareness with sane levels; E's level-27 crows and A/D's missing birds were the main failures."
+  },
+  {
+    "situation": "mara:0",
+    "variants": {
+      "A": {
+        "score": 2,
+        "wrong": [
+          {"event": "feature.set feat.1 'notice board' obstacle PER", "why": "Notice board booked as an obstacle with a perception check; nonsensical", "severity": 2},
+          {"event": "fact.asserted s='clerk' says greeting", "why": "Dialogue line stored as a fact on a non-entity string", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Guild clerk (young woman, ink-stained fingers) present at the front desk", "severity": 2}
+        ],
+        "note": "No clerk entity; junk fact and a nonsense board obstacle instead."
+      },
+      "B": {
+        "score": 4,
+        "wrong": [
+          {"event": "entity.created descriptors", "why": "Truncated 'young woman, ink-stained fingers, guild ' plus id-like 'clerk.ashbridge.guild'", "severity": 1}
+        ],
+        "missing": [],
+        "note": "Clerk created with home, occupation and shop; descriptor noise."
+      },
+      "C": {
+        "score": 5,
+        "wrong": [
+          {"event": "entity.created descriptor 'young woman with ink-stained fingers at '", "why": "Truncated descriptor; cosmetic", "severity": 1}
+        ],
+        "missing": [],
+        "note": "Clerk created cleanly with home, occupation and shop."
+      },
+      "D": {
+        "score": 3,
+        "wrong": [
+          {"event": "fact.ended/asserted clerk occupation -> 'npc.clerk'", "why": "Supersedes 'clerk' with an entity id as occupation; garbled fact", "severity": 2}
+        ],
+        "missing": [],
+        "note": "Most complete (clerk plus two hunters), but garbled occupation and 184 rejections."
+      },
+      "E": {
+        "score": 5,
+        "wrong": [
+          {"event": "entity.created name 'clerk'", "why": "Role used as name instead of leaving it null; cosmetic", "severity": 1}
+        ],
+        "missing": [],
+        "note": "Clerk with clean descriptors, home, occupation and shop."
+      },
+      "F": {
+        "score": 3,
+        "wrong": [],
+        "missing": [
+          {"what": "Guild clerk present at the front desk who just greeted Alaric", "severity": 2}
+        ],
+        "note": "Nothing beyond the engine's travel and board bookings; the clerk is missing."
+      },
+      "G": {
+        "score": 5,
+        "wrong": [
+          {"event": "entity.created descriptor 'p_clerk'", "why": "Internal id leaked into descriptors; cosmetic", "severity": 1}
+        ],
+        "missing": [],
+        "note": "Clerk created with home, occupation and shop."
+      }
+    },
+    "best": ["C", "E", "G"],
+    "comment": "Most variants created the clerk correctly and differ only cosmetically; A and F lacked her and D garbled her occupation."
+  },
+  {
+    "situation": "pilot:2",
+    "variants": {
+      "A": {
+        "score": 5,
+        "wrong": [],
+        "missing": [],
+        "note": "Combat outcome is engine-resolved; nothing extra needed."
+      },
+      "B": {
+        "score": 5,
+        "wrong": [],
+        "missing": [],
+        "note": "Combat outcome is engine-resolved; nothing extra needed."
+      },
+      "C": {
+        "score": 4,
+        "wrong": [
+          {"event": "quest.detailed note", "why": "Says the slimes 'retreated'; they surged forward to arm's reach", "severity": 1},
+          {"event": "quest.progressed sighting", "why": "Redundant objective re-booking mid-combat; harmless", "severity": 1}
+        ],
+        "missing": [],
+        "note": "Harmless quest noise with a slightly wrong note."
+      },
+      "D": {
+        "score": 5,
+        "wrong": [],
+        "missing": [],
+        "note": "Combat outcome is engine-resolved; nothing extra needed."
+      },
+      "E": {
+        "score": 3,
+        "wrong": [
+          {"event": "fact.asserted slime_2 took 'full impact of Arcane Wave'", "why": "Slime B lost only a quarter; 'full impact' belongs to slime A", "severity": 1},
+          {"event": "fact.asserted x13 transient combat facts", "why": "Mass loss, position and dripping stored as lasting facts; will mislead after combat", "severity": 2},
+          {"event": "fact.asserted pc smelled river weed", "why": "Atmosphere booked as fact", "severity": 1}
+        ],
+        "missing": [],
+        "note": "Floods memory with transient combat narration, one detail misattributed."
+      },
+      "F": {
+        "score": 5,
+        "wrong": [],
+        "missing": [],
+        "note": "Combat outcome is engine-resolved; nothing extra needed."
+      },
+      "G": {
+        "score": 5,
+        "wrong": [],
+        "missing": [],
+        "note": "Combat outcome is engine-resolved; nothing extra needed."
+      }
+    },
+    "best": ["A", "B", "D", "F", "G"],
+    "comment": "The engine owns combat results, so empty extraction is correct; C added minor quest noise and E spammed transient facts."
+  }
+]

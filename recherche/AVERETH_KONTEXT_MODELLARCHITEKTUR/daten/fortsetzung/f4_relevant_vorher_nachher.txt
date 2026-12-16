@@ -1,0 +1,74 @@
+{
+  turns: 91,
+  changed: 63,
+  otherSectionsChanged: 0,
+  removed: 100,
+  added: 67,
+  addedEpisodes: 43
+}
+ivo/22 input: I try Arcane Wave on the MEDIUM band where River Slime A stands.
+  - - [Day 1, 09:15] Adventurers' Guild hall, Alderwatch: Alaric: "I head for Adventurers' Guild hall, Alderwatch."
+  + 
+ivo/40 input: I head for Adventurers' Guild hall, Alderwatch.
+  - - [Day 1, 09:15] Adventurers' Guild hall, Alderwatch: Alaric: "I head for Adventurers' Guild hall, Alderwatch."
+  + 
+ivo/42 input: "Thanks. I'm Alaric, by the way. What should I call you? I used to tend ferry la
+  - - [Day 1, 09:15] Adventurers' Guild hall, Alderwatch: Alaric: "I head for Adventurers' Guild hall, Alderwatch."
+  - - [Day 1, 10:15] Bell Vale: Alaric: "I head for Bell Vale."
+  + 
+ivo/45 input: I head for Mitre and Key.
+  - - [Day 1, 09:15] Adventurers' Guild hall, Alderwatch: Alaric: "I head for Adventurers' Guild hall, Alderwatch."
+  - - [Day 1, 10:15] Bell Vale: Alaric: "I head for Bell Vale."
+  + 
+ivo/46 input: I'm looking for Master Volker. Serra told me he might teach me a thing or two ab
+  - - [Day 1, 11:15] Adventurers' Guild hall, Alderwatch: Alaric: "I head for Adventurers' Guild hall, Alderwatch."
+  - - [Day 1, 09:15] Adventurers' Guild hall, Alderwatch: Alaric: "I head for Adventurers' Guild hall, Alderwatch."
+  + 
+ivo/47 input: I can cast Flame Lance and Arcane Wave. I learned patience tending lamps on the 
+  - - [Day 1, 11:15] Adventurers' Guild hall, Alderwatch: Alaric: "I head for Adventurers' Guild hall, Alderwatch."
+  - - [Day 1, 09:15] Adventurers' Guild hall, Alderwatch: Alaric: "I head for Adventurers' Guild hall, Alderwatch."
+  + 
+ivo/52 input: "I've only got gold. One gold for this afternoon?" I hold out a coin to Volker.
+  - 
+  + 
+ivo/59 input: I head for Adventurers' Guild hall, Alderwatch.
+  - - [Day 1, 11:30] Mitre and Key: Alaric: "I head for Mitre and Key."
+  - - [Day 1, 11:15] Adventurers' Guild hall, Alderwatch: Alaric: "I head for Adventurers' Guild hall, Alderwatch."
+  - - [Day 1, 09:15] Adventurers' Guild hall, Alderwatch: Alaric: "I head for Adventurers' Guild hall, Alderwatch."
+  + - [Day 1, 11:15] Adventurers' Guild hall, Alderwatch: Alaric: ""Thanks. I'm Alaric, by the way. What should I call you? I used to tend ferry lamps. Is anyone here teaching magic after dark?""
+ivo/67 input: I head for Three Banners.
+  - - [Day 1, 11:15] Adventurers' Guild hall, Alderwatch: Alaric: "I head for Adventurers' Guild hall, Alderwatch."
+  - - [Day 1, 09:15] Adventurers' Guild hall, Alderwatch: Alaric: "I head for Adventurers' Guild hall, Alderwatch."
+  + - [Day 1, 11:30] Mitre and Key: Alaric: "I'm looking for Master Volker. Serra told me he might teach me a thing or two about wards."
+  + - [Day 1, 11:30] Mitre and Key: Alaric: "I can cast Flame Lance and Arcane Wave. I learned patience tending lamps on the ferry. What's your price for a ward lesson?"
+ivo/100 input: I head for Adventurers' Guild hall, Alderwatch.
+  - - [Day 1, 11:45] Adventurers' Guild hall, Alderwatch: Alaric: "I head for Adventurers' Guild hall, Alderwatch."
+  - - [Day 1, 11:15] Adventurers' Guild hall, Alderwatch: Alaric: "I head for Adventurers' Guild hall, Alderwatch."
+  - - [Day 1, 09:15] Adventurers' Guild hall, Alderwatch: Alaric: "I head for Adventurers' Guild hall, Alderwatch."
+  - - Serra said (their claim, not engine state): You're back early — did you find him?
+  + - [Day 1, 11:15] Adventurers' Guild hall, Alderwatch: Alaric: ""Thanks. I'm Alaric, by the way. What should I call you? I used to tend ferry lamps. Is anyone here teaching magic after dark?""
+  + - [Day 1, 13:00] the west strips: Alaric: "I part the stalks with my staff to get a clear look at whatever's chittering."
+  + - [Day 1, 13:00] the west strips: Alaric: ""Imps, yes. Which field?" I follow her directions to hunt them."
+ivo/104 input: I buy 1 × Primer of Ward from Serra, clerk, Guild clerk behind the counter for 8
+  - - [Day 1, 11:45] Adventurers' Guild hall, Alderwatch: Alaric: "I head for Adventurers' Guild hall, Alderwatch."
+  - - [Day 1, 11:15] Adventurers' Guild hall, Alderwatch: Alaric: "I head for Adventurers' Guild hall, Alderwatch."
+  - - [Day 1, 09:15] Adventurers' Guild hall, Alderwatch: Alaric: "I head for Adventurers' Guild hall, Alderwatch."
+  + - [Day 1, 11:15] Adventurers' Guild hall, Alderwatch: Alaric: ""Thanks. I'm Alaric, by the way. What should I call you? I used to tend ferry lamps. Is anyone here teaching magic after dark?""
+  + - [Day 1, 11:30] Mitre and Key: Alaric: "I'm looking for Master Volker. Serra told me he might teach me a thing or two about wards."
+  + - [Day 1, 11:30] Mitre and Key: Alaric: ""I've only got gold. One gold for this afternoon?" I hold out a coin to Volker."
+ivo/109 input: I try to use Primer of Ward.
+  - - [Day 1, 11:45] Adventurers' Guild hall, Alderwatch: Alaric: "I head for Adventurers' Guild hall, Alderwatch."
+  - - [Day 1, 11:15] Adventurers' Guild hall, Alderwatch: Alaric: "I head for Adventurers' Guild hall, Alderwatch."
+  - - the innkeeper said (their claim, not engine state): changing a gold at the bar costs a copper for the privilege
+  + - [Day 1, 11:30] Mitre and Key: Alaric: "I'm looking for Master Volker. Serra told me he might teach me a thing or two about wards."
+  + - [Day 1, 11:30] Mitre and Key: Alaric: "I can cast Flame Lance and Arcane Wave. I learned patience tending lamps on the ferry. What's your price for a ward lesson?"
+ivo/114 input: Lernen: Primer of Ward (Bis zum Abend – 18:00, 3 h 50 min)
+  - - [Day 1, 14:10] Adventurers' Guild hall, Alderwatch: Alaric: "I head for Adventurers' Guild hall, Alderwatch."
+  - - [Day 1, 11:45] Adventurers' Guild hall, Alderwatch: Alaric: "I head for Adventurers' Guild hall, Alderwatch."
+  - - the innkeeper said (their claim, not engine state): changing a gold at the bar costs a copper for the privilege
+  + - [Day 1, 11:30] Mitre and Key: Alaric: "I'm looking for Master Volker. Serra told me he might teach me a thing or two about wards."
+  + - [Day 1, 11:30] Mitre and Key: Alaric: "I can cast Flame Lance and Arcane Wave. I learned patience tending lamps on the ferry. What's your price for a ward lesson?"
+ivo/117 input: #rest until dawn
+  - - [Day 1, 14:10] Adventurers' Guild hall, Alderwatch: Alaric: "I head for Adventurers' Guild hall, Alderwatch."
+  - - [Day 1, 11:45] Adventurers' Guild hall, Alderwatch: Alaric: "I head for Adventurers' Guild hall, Alderwatch."
+  + - [Day 1, 11:30] Mitre and Key: Alaric: "I'm looking for Master Volker. Serra told me he might teach me a thing or two about wards."

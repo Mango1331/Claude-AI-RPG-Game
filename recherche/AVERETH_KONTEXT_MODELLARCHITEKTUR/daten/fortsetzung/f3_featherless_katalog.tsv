@@ -1,0 +1,6 @@
+featherless_id	openrouter_route_f3	units	context	status	tier	hot_live	abgefragt
+zai-org/GLM-5.3-Flash	z-ai/glm-5.3-flash @ wafer/us	4	262144	active	warm	true	2026-12-16T11:26Z
+zai-org/GLM-4.7-Flash	z-ai/glm-4.7-flash @ cloudflare	2	202752	active	warm	true	2026-12-16T11:26Z
+openai/gpt-oss-20b	openai/gpt-oss-20b @ coreweave/fp4	2	131072	active	warm	true	2026-12-16T11:26Z
+Qwen/Qwen3-30B-A3B-Instruct-2507	qwen/qwen3-30b-a3b-instruct-2507 @ nebius/fp8	1	262144	active	warm	false	2026-12-16T11:26Z
+mistralai/Mistral-Small-3.2-24B-Instruct-2506	mistralai/mistral-small-3.2-24b-instruct @ deepinfra/fp8	2	32768	active	warm	true	2026-12-16T11:26Z

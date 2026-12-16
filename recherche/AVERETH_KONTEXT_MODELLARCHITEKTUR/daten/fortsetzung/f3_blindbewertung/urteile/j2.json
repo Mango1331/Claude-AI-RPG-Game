@@ -1,0 +1,86 @@
+[
+  {
+    "situation": "ivo:3",
+    "variants": {
+      "A": {"score": 4, "wrong": [], "missing": [{"what": "quest.ready for the river slime contract (engine slip mark covers most of it)", "severity": 1}], "note": "Nothing wrong; relies on the engine's READY slip mark without setting quest status."},
+      "B": {"score": 3, "wrong": [{"event": "fact pc teaches Arcane Wave", "why": "Alaric cast Arcane Wave; nothing says he teaches it. Misleading character fact.", "severity": 2}], "missing": [], "note": "Correct quest.ready, but adds a misleading 'teaches' fact."},
+      "C": {"score": 3, "wrong": [{"event": "facts River Slime A/B was_destroyed", "why": "Free-text subjects instead of entity ids; duplicates combat outcome already handled.", "severity": 1}, {"event": "fact the river ran_on", "why": "Pure atmosphere stored as fact.", "severity": 1}, {"event": "fact pc felt a settling", "why": "Atmospheric level-up flavour stored as fact.", "severity": 1}, {"event": "facts the dipper dropped/found", "why": "Incidental bird stored as two facts; memory noise.", "severity": 1}], "missing": [], "note": "Quest.ready correct but buried in six atmosphere facts."},
+      "D": {"score": 5, "wrong": [], "missing": [], "note": "Clean quest.ready with accurate note; nothing else needed."},
+      "E": {"score": 5, "wrong": [], "missing": [], "note": "Clean quest.ready; nothing else needed."},
+      "F": {"score": 4, "wrong": [], "missing": [{"what": "quest.ready for the river slime contract (engine slip mark covers most of it)", "severity": 1}], "note": "Nothing wrong; quest status left to the engine's slip mark."},
+      "G": {"score": 4, "wrong": [], "missing": [{"what": "quest.ready for the river slime contract (engine slip mark covers most of it)", "severity": 1}], "note": "Nothing wrong; quest status left to the engine's slip mark."}
+    },
+    "best": ["D", "E"],
+    "comment": "Kills, loot and slip mark are engine-side; the only extractor job was quest.ready. D/E did exactly that, B and C added misleading or atmospheric facts."
+  },
+  {
+    "situation": "ivo:24",
+    "variants": {
+      "A": {"score": 4, "wrong": [], "missing": [{"what": "Volker's cellar door on the lane behind the Mitre / afternoon visit info", "severity": 1}, {"what": "Alaric declined Volker's lessons ('went with the book'), message relayed via Corbin", "severity": 1}], "note": "Corbin's departure booked correctly; directions to Volker not recorded."},
+      "B": {"score": 4, "wrong": [], "missing": [{"what": "Volker's cellar door on the lane behind the Mitre / afternoon visit info", "severity": 1}, {"what": "Alaric declined Volker's lessons ('went with the book'), message relayed via Corbin", "severity": 1}], "note": "Same as A: departure correct, directions to Volker not recorded."},
+      "C": {"score": 2, "wrong": [{"event": "feature.set feat.2 pickling brine hazard", "why": "Invented STA-harming hazard placed in the guild hall; can damage the PC on entry.", "severity": 3}, {"event": "feature.set feat.1 cellar door obstacle", "why": "Volker's cellar door placed at the guild hall as an AGI obstacle; wrong place, invented check.", "severity": 2}, {"event": "scene.awareness Serra aware", "why": "Unsupported, irrelevant awareness change.", "severity": 1}], "missing": [], "note": "Good place and thread updates for Volker, ruined by invented hazard/obstacle features in the guild hall."},
+      "D": {"score": 3, "wrong": [{"event": "fact npc.corbin agenda none", "why": "Contradicts reply: Corbin leaves with 'one errand', delivering the message.", "severity": 1}, {"event": "fact.ended/asserted Serra occupation Guild clerk", "why": "Unprompted occupation churn not established by this reply.", "severity": 1}], "missing": [{"what": "Volker's cellar door location behind the Mitre / afternoon visit info", "severity": 1}], "note": "Departure correct, plus two noise facts and no Volker info."},
+      "E": {"score": 2, "wrong": [], "missing": [{"what": "Corbin leaving the hall (scene.left); he remains listed as present", "severity": 3}, {"what": "Volker's cellar door location / afternoon visit info", "severity": 1}], "note": "Nothing booked; Corbin wrongly stays present."},
+      "F": {"score": 2, "wrong": [], "missing": [{"what": "Corbin leaving the hall (scene.left); he remains listed as present", "severity": 3}, {"what": "Volker's cellar door location / afternoon visit info", "severity": 1}], "note": "Nothing booked; Corbin wrongly stays present."},
+      "G": {"score": 4, "wrong": [{"event": "fact corbin knows_how_to_find ... Mitre and Key", "why": "Directions stored under Corbin rather than as PC knowledge; 'and Key' not in this reply.", "severity": 1}], "missing": [{"what": "Alaric declined Volker's lessons ('went with the book')", "severity": 1}], "note": "Departure plus Volker's location and knock signal captured; slight attribution quirk."}
+    },
+    "best": ["G"],
+    "comment": "Key item was Corbin's exit; E/F missed it. G also kept Volker's directions, while C's invented hazard features in the guild hall were harmful."
+  },
+  {
+    "situation": "ivo:53",
+    "variants": {
+      "A": {"score": 5, "wrong": [{"event": "entity npc.warden_chapel descriptor", "why": "Truncated descriptor 'old warden in a grey temple cloak on a t'; cosmetic.", "severity": 1}], "missing": [], "note": "Flags the travel overreach, creates the warden well, and records his warning in quest.detailed."},
+      "B": {"score": 3, "wrong": [{"event": "fact.ended/asserted warden occupation", "why": "Same-turn churn warden -> temple warden.", "severity": 1}], "missing": [{"what": "Warden's warning: three parties lost, masons at dawn (quest detail)", "severity": 2}, {"what": "Flag that the reply moved Alaric to the catacombs without engine travel", "severity": 2}], "note": "Warden captured, but no quest info and the location mismatch is silent."},
+      "C": {"score": 3, "wrong": [{"event": "entity.updated npc.templewardenstair at guild_hall", "why": "Pins the chapel stair warden to the Alderwatch guild hall; wrong NPC location later.", "severity": 2}], "missing": [], "note": "Overreach flag and quest detail good, but relocates the warden to the guild hall."},
+      "D": {"score": 1, "wrong": [{"event": "entity.created mon.creagallery_warden + scene.entered", "why": "Spawns the level-17 aggressive boss into the scene; it was only mentioned, not present.", "severity": 3}, {"event": "thread.set t48.1/t55.1 resolved", "why": "Resolves unrelated dungeon signs with no support in this reply.", "severity": 2}, {"event": "scene.position Serra MEDIUM partial cover", "why": "Combat positioning for an absent clerk; nonsense.", "severity": 1}, {"event": "facts subject 'warden'", "why": "Dangling string subject, gate warden never created as entity.", "severity": 1}], "missing": [{"what": "The gate warden NPC as an entity", "severity": 2}, {"what": "Warden's warning as quest detail", "severity": 2}], "note": "Confuses the gate warden with the Gallery Warden boss and spawns a hostile; harmful."},
+      "E": {"score": 2, "wrong": [], "missing": [{"what": "The temple warden at the stair-head", "severity": 2}, {"what": "Warden's warning: three parties lost, masons at dawn", "severity": 2}, {"what": "Flag that the reply moved Alaric to the catacombs without engine travel", "severity": 2}], "note": "Nothing booked although a new NPC, quest info and a location mismatch appeared."},
+      "F": {"score": 2, "wrong": [{"event": "entity npc.warden name 'Warden'", "why": "Proper name 'Warden' invites confusion with the Gallery Warden boss; no traits.", "severity": 2}], "missing": [{"what": "Warden's warning: three parties lost, masons at dawn", "severity": 2}, {"what": "Flag that the reply moved Alaric to the catacombs without engine travel", "severity": 2}], "note": "Thin, confusingly named warden; no quest info or travel flag."},
+      "G": {"score": 3, "wrong": [{"event": "entity npc.pwarden1 descriptor 'p.warden1'", "why": "Leaked id in descriptors; cosmetic.", "severity": 1}], "missing": [{"what": "Warden's warning: three parties lost, masons at dawn", "severity": 2}, {"what": "Flag that the reply moved Alaric to the catacombs without engine travel", "severity": 2}], "note": "Warden captured adequately; no quest info, location mismatch silent."}
+    },
+    "best": ["A"],
+    "comment": "No variant could move the PC; A/C/D flagged it. A alone combined flag, clean warden and quest detail; D's boss spawn was the worst error."
+  },
+  {
+    "situation": "linn:2",
+    "variants": {
+      "A": {"score": 5, "wrong": [{"event": "entity npc.clerk name 'clerk'", "why": "Role used as name; cosmetic.", "severity": 1}], "missing": [], "note": "Clerk well described with home, board and manual offer; bench adventurers reasonably skipped."},
+      "B": {"score": 3, "wrong": [], "missing": [{"what": "The Guild clerk who just addressed Alaric", "severity": 2}], "note": "Only board/place reports; the speaking clerk is absent."},
+      "C": {"score": 2, "wrong": [{"event": "entity.updated npc.the_old_smith away", "why": "Smith stays at his forge; marking him away/unknown contradicts reply.", "severity": 2}, {"event": "entity.updated npc.psmith_woman name 'Smith'", "why": "Renames the smith's daughter 'Smith'; confusing with the old smith, truncated descriptor.", "severity": 2}, {"event": "entity.updated npc.psmith_woman away", "why": "Daughter stays at the hearth; away status unsupported.", "severity": 2}, {"event": "adventurer names 'adventurer woman/man'", "why": "Descriptions used as names.", "severity": 1}], "missing": [], "note": "Captures the hall well but corrupts the smiths' state; 105 rejections signal unreliability."},
+      "D": {"score": 5, "wrong": [{"event": "entity npc.glassmere_clerk descriptor", "why": "Truncated descriptor 'sorts slips into a le'; cosmetic.", "severity": 1}], "missing": [], "note": "Clean clerk entity with home, offer and board."},
+      "E": {"score": 2, "wrong": [], "missing": [{"what": "The Guild clerk who just addressed Alaric", "severity": 2}, {"what": "Board shown / notices reported", "severity": 1}], "note": "Extraction failed; turn incomplete and clerk missing."},
+      "F": {"score": 3, "wrong": [{"event": "feature.set notice board obstacle", "why": "Notice board booked as an obstacle triggered on enter; nonsense feature.", "severity": 1}, {"event": "fact clerk says 'Morning...'", "why": "Dialogue line stored as fact; noise.", "severity": 1}], "missing": [{"what": "Clerk descriptors/home (bare entity, so no manual offer attached)", "severity": 1}], "note": "Clerk exists but is featureless; odd board feature."},
+      "G": {"score": 4, "wrong": [{"event": "fact.ended/asserted clerk occupation 'npc.clerk'", "why": "Replaces correct occupation with a garbled id string.", "severity": 1}, {"event": "entity npc.clerk name 'Clerk'", "why": "Role capitalised as a proper name.", "severity": 1}], "missing": [], "note": "Most complete (bench adventurers included), with minor garbling."}
+    },
+    "best": ["A", "D"],
+    "comment": "The clerk was the key booking. A/D were clean, G complete but garbled, C damaged the smiths' state, B/E lacked the clerk."
+  },
+  {
+    "situation": "linn:12",
+    "variants": {
+      "A": {"score": 3, "wrong": [], "missing": [{"what": "Holdup rumor on the east shore road (two glass wagons, Guild sent nobody)", "severity": 2}, {"what": "Two gold paid for supper (deduction or payment flag)", "severity": 2}, {"what": "Carter / serving girl", "severity": 1}], "note": "Move to the Lens and Ladle correct, nothing else captured."},
+      "B": {"score": 1, "wrong": [{"event": "scene.entered serving girl, carter, old man", "why": "Without a scene move, inn NPCs become present in the Guild hall.", "severity": 3}, {"event": "fact carter occupation traveler / descriptor old_man_1", "why": "Carter mislabelled traveler; leaked id descriptor.", "severity": 1}], "missing": [{"what": "Move to the Lens and Ladle inn", "severity": 3}, {"what": "Holdup rumor on the east shore road", "severity": 2}, {"what": "Two gold paid for supper", "severity": 2}], "note": "Alaric stays at the Guild hall with inn patrons; location and presence wrong."},
+      "C": {"score": 2, "wrong": [{"event": "coin.changed +2 / transaction from serving girl", "why": "Alaric paid two gold; booked as receiving a 2-gold gift (gold 69 instead of 65).", "severity": 3}, {"event": "place.created 'a busy inn'", "why": "Reply names it the Lens and Ladle; generic name from player input.", "severity": 2}, {"event": "fact glassmere_clerk voice ink-stained cuffs", "why": "Nonsense fact about an absent NPC.", "severity": 1}, {"event": "thread promise Guild will send someone", "why": "Old man's speculation booked as a promise.", "severity": 1}], "missing": [], "note": "Rich NPC and rumor coverage, but gold reversed and inn misnamed."},
+      "D": {"score": 4, "wrong": [], "missing": [{"what": "Holdup rumor on the east shore road (two glass wagons, Guild sent nobody)", "severity": 2}, {"what": "Serving girl / old men", "severity": 1}], "note": "Move, carter and payment flag correct; the story the player sought is not tracked."},
+      "E": {"score": 4, "wrong": [{"event": "entity names 'Carter', 'Serving Girl'", "why": "Roles capitalised as proper names; 'Carter' reads like a surname.", "severity": 1}], "missing": [{"what": "Holdup rumor on the east shore road", "severity": 2}], "note": "Move, NPCs and payment flag good; rumor missing."},
+      "F": {"score": 3, "wrong": [{"event": "entity.created carter/old_man_1/old_man_2", "why": "Empty descriptors and traits; unidentifiable later.", "severity": 1}], "missing": [{"what": "Holdup rumor on the east shore road", "severity": 2}, {"what": "Two gold paid for supper (deduction or payment flag)", "severity": 2}], "note": "Move correct, bare NPCs, no rumor or payment; 18 rejections."},
+      "G": {"score": 5, "wrong": [], "missing": [{"what": "Serving girl / old men", "severity": 1}], "note": "Move, carter, payment flag and holdup rumor thread all captured."}
+    },
+    "best": ["G"],
+    "comment": "Separators: booking the move to the Lens and Ladle, handling the 2-gold payment, and recording the holdup rumor. G did all three; C reversed gold, B never moved."
+  },
+  {
+    "situation": "pilot:0",
+    "variants": {
+      "A": {"score": 4, "wrong": [{"event": "fact clerk says_the_board_is_free_to_read either way", "why": "Awkward dialogue-as-predicate fact; noise.", "severity": 1}, {"event": "descriptor 'person.guild_clerk_aw'", "why": "Leaked ref in descriptors; cosmetic.", "severity": 1}], "missing": [{"what": "Registration fee of twenty gold", "severity": 1}], "note": "Solid clerk entity with home and offer; minor noise."},
+      "B": {"score": 3, "wrong": [], "missing": [{"what": "The Guild clerk who greeted Alaric", "severity": 2}, {"what": "Registration fee of twenty gold", "severity": 1}], "note": "Nothing booked although the clerk appeared and spoke."},
+      "C": {"score": 3, "wrong": [{"event": "fact.ended/asserted clerk occupation 'npc.clerk'", "why": "Replaces correct occupation with a garbled id string.", "severity": 1}, {"event": "facts alderwatch_guild_hall board ...", "why": "Dangling string subject; atmospheric board text as facts.", "severity": 1}, {"event": "patrons descriptors 'broad_shouldered_man'", "why": "Id-like descriptors, no traits.", "severity": 1}], "missing": [], "note": "Good coverage incl. registration thread, but several garbled facts."},
+      "D": {"score": 2, "wrong": [{"event": "facts armed: pen / arms crossed / notebook", "why": "Non-weapons booked as armament; misleading for tactical memory.", "severity": 2}, {"event": "facts occupation 'man' / 'woman'", "why": "Gender stored as occupation; nonsense.", "severity": 1}, {"event": "fact clerk says 'Board's free...'", "why": "Dialogue stored as fact; noise.", "severity": 1}], "missing": [{"what": "Registration fee of twenty gold", "severity": 1}], "note": "Entities present but drowned in nonsensical armed/occupation facts."},
+      "E": {"score": 3, "wrong": [{"event": "entity names 'board_watcher', 'notebook_copyist'", "why": "Id-like labels set as names the narrator will use.", "severity": 2}, {"event": "claim.created name = board_watcher / notebook_copyist", "why": "Garbled name claims believed by the NPCs.", "severity": 1}], "missing": [{"what": "Registration fee of twenty gold", "severity": 1}], "note": "Good descriptors, but id-style names and junk claims."},
+      "F": {"score": 5, "wrong": [{"event": "descriptor truncation 'sorting '", "why": "Truncated descriptor; cosmetic.", "severity": 1}], "missing": [{"what": "Registration fee of twenty gold", "severity": 1}], "note": "Clean clerk entity (npc.clerkalderwatch) with home and offer."},
+      "G": {"score": 3, "wrong": [], "missing": [{"what": "The Guild clerk who greeted Alaric", "severity": 2}, {"what": "Registration fee of twenty gold", "severity": 1}], "note": "Nothing booked although the clerk appeared and spoke."}
+    },
+    "best": ["F"],
+    "comment": "All that mattered was a clean clerk entity. F and A did it cleanly, B/G skipped it, and C/D/E added garbled names or facts."
+  }
+]

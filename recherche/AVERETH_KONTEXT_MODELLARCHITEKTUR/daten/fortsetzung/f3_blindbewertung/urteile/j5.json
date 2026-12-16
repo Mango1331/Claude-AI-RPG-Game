@@ -1,0 +1,372 @@
+[
+  {
+    "situation": "ivo:17",
+    "variants": {
+      "A": {
+        "score": 4,
+        "wrong": [
+          {"event": "quest.detailed quest.2_grain_imps_in_crownmeet", "why": "Transient combat state written into a persistent quest note; 'misjudging the cost' misreads the imp's dawning caution.", "severity": 1},
+          {"event": "quest.progressed (status open)", "why": "No-op re-assertion of an objective that is already open.", "severity": 1}
+        ],
+        "missing": [],
+        "note": "Harmless but slightly stale quest noise; damage and HP are owned by the encounter engine."
+      },
+      "B": {"score": 5, "wrong": [], "missing": [], "note": "Pure combat exchange handled by the encounter engine; booking nothing is correct."},
+      "C": {"score": 5, "wrong": [], "missing": [], "note": "Pure combat exchange handled by the encounter engine; booking nothing is correct."},
+      "D": {"score": 5, "wrong": [], "missing": [], "note": "Pure combat exchange handled by the encounter engine; booking nothing is correct."},
+      "E": {"score": 5, "wrong": [], "missing": [], "note": "Pure combat exchange handled by the encounter engine; booking nothing is correct."},
+      "F": {
+        "score": 2,
+        "wrong": [
+          {"event": "fact.asserted x15 mon.creaturegrainimp2 injured/wounded on ribs", "why": "Looping near-duplicate wound facts about one rib wound flood the imp's memory.", "severity": 2},
+          {"event": "fact.asserted mon.creaturegrainimp2 wounded 'on scalp, scar shining/visible'", "why": "The old scalp scar is booked twice as a fresh wound; not supported.", "severity": 2},
+          {"event": "unscoped fact.asserted (injured, measuring, swaying, holding)", "why": "Many transient combat states lack fight scope and will persist after the encounter.", "severity": 1},
+          {"event": "fact.asserted attacking 'with spear, driving shock under ribs'", "why": "Garbled: Alaric's rib wound phrased as an imp attribute.", "severity": 1}
+        ],
+        "missing": [],
+        "note": "Extraction looped into about 21 redundant, partly wrong facts about a single exchange."
+      },
+      "G": {"score": 5, "wrong": [], "missing": [], "note": "Pure combat exchange handled by the encounter engine; booking nothing is correct."}
+    },
+    "best": ["B", "C", "D", "E", "G"],
+    "comment": "Combat turn whose outcome the engine owns, so the empty variants are right. A added a stale quest note; F looped into duplicate wound facts."
+  },
+  {
+    "situation": "ivo:37",
+    "variants": {
+      "A": {
+        "score": 2,
+        "wrong": [
+          {"event": "quest.detailed quest.the_gallery_warden", "why": "Declares the tall sentry to be the Gallery Warden; the reply never establishes that identity.", "severity": 2}
+        ],
+        "missing": [
+          {"what": "Tall armoured undead sentry present at long range in the hall (presence was reset by the move).", "severity": 2}
+        ],
+        "note": "Misidentifies the figure as the quest target and leaves the scene empty."
+      },
+      "B": {"score": 5, "wrong": [], "missing": [], "note": "Sentry created as present, non-hostile, undead profile at long range, with an apt occupation fact."},
+      "C": {
+        "score": 3,
+        "wrong": [
+          {"event": "entity.updated mon.creaturetall_shape profile", "why": "'Armored Beast' with bite and 126 HP misfits a fleshless armoured undead carrying a broken halberd.", "severity": 2},
+          {"event": "entity.created mon.creaturetall_shape descriptors", "why": "Descriptors are fragments ('strap', 'plates dull'); undead, fleshless nature missing.", "severity": 1}
+        ],
+        "missing": [],
+        "note": "Presence and range are right, but the combat profile and descriptors are poor."
+      },
+      "D": {
+        "score": 2,
+        "wrong": [
+          {"event": "fact.asserted s='sentry' x7", "why": "Facts hang on a bare string, not an entity; dangling memory.", "severity": 1},
+          {"event": "fact.asserted sentry voice 'iron on stone'", "why": "The knock of its staff is booked as its voice.", "severity": 1},
+          {"event": "fact.asserted sentry behavior/threat (verbatim)", "why": "Whole narration sentences copied as facts; noisy.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Sentry entity present at long range in the hall.", "severity": 2}
+        ],
+        "note": "Remembers the sentry only as loose string facts; scene shows Alaric alone."
+      },
+      "E": {"score": 5, "wrong": [], "missing": [], "note": "Sentry created as present, non-hostile, skeleton profile at long range; guarding the far door is a fair reading."},
+      "F": {
+        "score": 2,
+        "wrong": [
+          {"event": "thread.set thread.t47.1 status resolved", "why": "Sentry threat closed although the figure still stands in the hall, unengaged.", "severity": 2},
+          {"event": "fact.asserted on 'the tall shape' / 'the iron-shod staff' / 'the knock'", "why": "Dangling string subjects instead of an entity.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Sentry entity present at long range in the hall.", "severity": 2}
+        ],
+        "note": "Prematurely resolves the threat thread and books no presence."
+      },
+      "G": {
+        "score": 2,
+        "wrong": [],
+        "missing": [
+          {"what": "Sentry entity present at long range in the hall after the presence reset.", "severity": 2}
+        ],
+        "note": "Nothing booked although a notable armed undead stands forty feet away."
+      }
+    },
+    "best": ["B", "E"],
+    "comment": "The key booking was entering the sentry as present after the reset; B and E did it cleanly, C with a mismatched profile, the rest only facts or nothing."
+  },
+  {
+    "situation": "ivo:71",
+    "variants": {
+      "A": {
+        "score": 3,
+        "wrong": [
+          {"event": "entity.created npc.padrig_corran", "why": "Duplicates the existing npc.padrig instead of naming it; state now holds two ferrymen.", "severity": 2},
+          {"event": "entity.updated npc.padrig_corran home=mitre_and_key", "why": "Padrig runs the crossing; the inn is not his home.", "severity": 2},
+          {"event": "fact.ended/asserted padrig_corran occupation", "why": "Supersedes its own same-turn fact; churn.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "npc.ferrymans_son not named Tam.", "severity": 1}
+        ],
+        "note": "Good thread resolutions and Padrig's name, but on a duplicate entity with a wrong home."
+      },
+      "B": {
+        "score": 2,
+        "wrong": [
+          {"event": "fact.asserted mud_spirit_crossing x11", "why": "Dangling subject; claims high danger and that it took the boy, contradicted by the spirit helping.", "severity": 2},
+          {"event": "entity.created npc.tam", "why": "Nameless duplicate of npc.ferrymans_son; both entered as present.", "severity": 2},
+          {"event": "fact.asserted npc.serving_girl occupation innkeeper", "why": "She is a serving girl, not the innkeeper.", "severity": 1},
+          {"event": "thread.set thread.t68.1 / t69.1 status open", "why": "The boy's fate is resolved in this reply, yet threads are kept open.", "severity": 1},
+          {"event": "fact.asserted agendas for serving girl and Tam", "why": "Filler agendas invented from atmosphere.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Padrig's surname Corran and thirty-year ferryman history.", "severity": 1}
+        ],
+        "note": "Presence roughly right, but misleading spirit facts, a duplicate Tam and stale threads."
+      },
+      "C": {
+        "score": 2,
+        "wrong": [],
+        "missing": [
+          {"what": "Padrig present at the inn and named Padrig Corran, ferryman for thirty years.", "severity": 2},
+          {"what": "Ferryman's son (Tam) present at the Mitre and Key and named.", "severity": 1},
+          {"what": "Rescue and missing-boy threads resolved.", "severity": 1}
+        ],
+        "note": "Extraction failed; only the engine's move to the inn and Lisbet's presence were booked."
+      },
+      "D": {
+        "score": 3,
+        "wrong": [
+          {"event": "entity.created npc.tam", "why": "Duplicates npc.ferrymans_son, who is left behind at the guild hall.", "severity": 2},
+          {"event": "fact.asserted occupation 'unknown' / descriptors 'unknown'", "why": "Placeholder junk values for Tam and the serving girl.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Padrig's surname Corran and thirty-year ferryman history.", "severity": 1},
+          {"what": "Rescue and missing-boy threads resolved.", "severity": 1}
+        ],
+        "note": "Correct people present at the inn, but Tam is a duplicate and facts are placeholders."
+      },
+      "E": {
+        "score": 4,
+        "wrong": [],
+        "missing": [
+          {"what": "npc.ferrymans_son not named Tam.", "severity": 1},
+          {"what": "Rescue and missing-boy threads not resolved.", "severity": 1}
+        ],
+        "note": "Names and places existing npc.padrig and the son correctly; the mud-spirit objective is supported by the spirit's witnessed help."
+      },
+      "F": {
+        "score": 1,
+        "wrong": [
+          {"event": "entity.created npc.padrig_corran", "why": "Duplicates npc.padrig and describes the old ferryman as 'young'.", "severity": 2},
+          {"event": "entity.created npc.tam", "why": "Duplicates npc.ferrymans_son.", "severity": 2},
+          {"event": "fact.asserted npc.ferrymans_son name 'npc.tam'", "why": "Garbled fact using an entity id as a name.", "severity": 1},
+          {"event": "entity.updated home set twice (guild_hall, then weir)", "why": "Contradictory home churn for Padrig and Tam.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Location change to the Mitre and Key; PC remains booked at the guild hall.", "severity": 3},
+          {"what": "Rescue and missing-boy threads resolved.", "severity": 1}
+        ],
+        "note": "Wrong final location plus two duplicate NPCs with a wrong age."
+      },
+      "G": {
+        "score": 2,
+        "wrong": [],
+        "missing": [
+          {"what": "Padrig present at the inn and named Padrig Corran, ferryman for thirty years.", "severity": 2},
+          {"what": "npc.ferrymans_son named Tam.", "severity": 1},
+          {"what": "Rescue and missing-boy threads resolved.", "severity": 1}
+        ],
+        "note": "Clean but leaves out the ferryman Alaric carried into the inn."
+      }
+    },
+    "best": ["E"],
+    "comment": "E alone updated the existing Padrig and son without duplicates. A and F created duplicate NPCs, F also lost the location. In all variants, the engine books 15 minutes of travel for a walk ending at midnight."
+  },
+  {
+    "situation": "linn:7",
+    "variants": {
+      "A": {
+        "score": 4,
+        "wrong": [],
+        "missing": [
+          {"what": "Two adventurers (heavyset man, woman with crossbow) on the hearth bench.", "severity": 1}
+        ],
+        "note": "Clerk present at the new hall; bystanders omitted."
+      },
+      "B": {
+        "score": 4,
+        "wrong": [],
+        "missing": [
+          {"what": "Two adventurers (heavyset man, woman with crossbow) on the hearth bench.", "severity": 1}
+        ],
+        "note": "Clerk present at the new hall; bystanders omitted."
+      },
+      "C": {
+        "score": 3,
+        "wrong": [
+          {"event": "feature.set feat.1-3 (long counter, notice board, cold hearth)", "why": "Ordinary furniture booked as moderate-difficulty obstacles triggered on entry.", "severity": 2},
+          {"event": "fact.asserted guild_hall has 'a dome on its hill'", "why": "The observatory dome belongs to the town, not the guild hall.", "severity": 1},
+          {"event": "fact.asserted guild_hall 'has' x15", "why": "Redundant overlapping descriptions (porch four times); garbled 'market square's north side location'.", "severity": 1},
+          {"event": "fact.asserted npc.glassmere_clerk armed 'pen'", "why": "Silly armament fact.", "severity": 1}
+        ],
+        "missing": [],
+        "note": "People correct and complete, but buried in redundant location facts and bogus obstacle features."
+      },
+      "D": {
+        "score": 1,
+        "wrong": [
+          {"event": "place.created + scene.moved loc.glassmere.seven_colours", "why": "Moves the PC to an unmentioned place; the reply ends inside the guild hall with the clerk.", "severity": 3},
+          {"event": "entity.updated npc.glassmere_clerk name", "why": "Raw id 'npc.glassmere_clerk' set as the display name.", "severity": 2},
+          {"event": "time.advanced +15", "why": "Unsupported extra travel time.", "severity": 1},
+          {"event": "fact.asserted loc.glassmere / glassmere_market_square 'function'", "why": "Verbatim narration paragraphs as facts, partly on a dangling subject.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Two adventurers present on the bench.", "severity": 1}
+        ],
+        "note": "Wrong final location and clerk lost from the scene; harmful."
+      },
+      "E": {
+        "score": 2,
+        "wrong": [],
+        "missing": [
+          {"what": "Guild clerk present behind the counter.", "severity": 2},
+          {"what": "Two adventurers present on the bench.", "severity": 1}
+        ],
+        "note": "Extraction failed; only the engine's travel was booked."
+      },
+      "F": {"score": 5, "wrong": [], "missing": [], "note": "Clerk plus both adventurers booked as present, nothing extraneous."},
+      "G": {
+        "score": 3,
+        "wrong": [
+          {"event": "scene.moved loc.glassmere then guild_hall again", "why": "Redundant back-and-forth move loop.", "severity": 1},
+          {"event": "time.advanced +15 x2", "why": "Thirty unsupported minutes added on top of the engine's travel.", "severity": 2},
+          {"event": "scene.entered npc.glassmere_clerk x2", "why": "Duplicate entry.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Two adventurers present on the bench.", "severity": 1}
+        ],
+        "note": "Ends in the right place with the clerk, but loops the move and drifts the clock."
+      }
+    },
+    "best": ["F"],
+    "comment": "F booked exactly the clerk and both adventurers. D moved the PC to an invented place, G looped the move and C over-booked the location."
+  },
+  {
+    "situation": "mara:3",
+    "variants": {
+      "A": {"score": 5, "wrong": [], "missing": [], "note": "Combat exchange owned by the encounter engine; nothing essential to book."},
+      "B": {
+        "score": 1,
+        "wrong": [
+          {"event": "fact.asserted pc in_the_field 'stem sways a Nth time' x~95", "why": "Runaway counting loop of invented facts not in this reply; floods the PC's memory.", "severity": 2},
+          {"event": "fact.asserted pc in_the_reeds/in_the_wind/in_the_clearing etc.", "why": "Redundant, partly invented location trivia on the PC.", "severity": 1},
+          {"event": "fact.asserted 'The scarecrow' post 'cracked hiss'", "why": "Garbled: the imp hissed against the post; dangling subject.", "severity": 1},
+          {"event": "fact.asserted The field / The stream / The grain", "why": "Atmosphere booked on dangling string subjects.", "severity": 1}
+        ],
+        "missing": [],
+        "note": "A few sensible wound facts drowned in about a hundred looping junk facts."
+      },
+      "C": {
+        "score": 5,
+        "wrong": [
+          {"event": "quest.progressed (status open)", "why": "No-op re-assertion of an open objective.", "severity": 1}
+        ],
+        "missing": [],
+        "note": "Redundant but correct tactical and intent bookings; the quest note adds durable, accurate imp details."
+      },
+      "D": {"score": 5, "wrong": [], "missing": [], "note": "Combat exchange owned by the encounter engine; nothing essential to book."},
+      "E": {"score": 5, "wrong": [], "missing": [], "note": "Combat exchange owned by the encounter engine; nothing essential to book."},
+      "F": {"score": 5, "wrong": [], "missing": [], "note": "Combat exchange owned by the encounter engine; nothing essential to book."},
+      "G": {
+        "score": 4,
+        "wrong": [
+          {"event": "fact.asserted mon.crgrainimps1_1 voice 'dry rattle'", "why": "The shrieking imp was the one at the stalk's base, likely not imp A.", "severity": 1},
+          {"event": "fact.ended + voice 'high cracked hiss'", "why": "Replaces an existing voice fact with a pain hiss; needless churn.", "severity": 1},
+          {"event": "fact.asserted mon.crgrainimps1_3 occupation 'seed-hoarder'", "why": "Odd predicate; mapping the seed-hoarder to imp 3 is uncertain.", "severity": 1}
+        ],
+        "missing": [],
+        "note": "Useful flint-knife details, with small attribution slips."
+      }
+    },
+    "best": ["A", "C", "D", "E", "F"],
+    "comment": "Engine-owned combat turn, so empty or light bookings are fine. B's counting loop is catastrophic noise, and G made minor attribution slips."
+  },
+  {
+    "situation": "pilot:5",
+    "variants": {
+      "A": {
+        "score": 4,
+        "wrong": [
+          {"event": "entity.created npc.tutor", "why": "Master Volker created nameless as 'tutor'; risks a duplicate when he is met, despite the thread naming him.", "severity": 2}
+        ],
+        "missing": [
+          {"what": "Greybeard at the counter's end, reacting to the word magic.", "severity": 1}
+        ],
+        "note": "Rich and accurate (Serra, stipend, both places, lead thread) except Volker's unnamed entity."
+      },
+      "B": {
+        "score": 5,
+        "wrong": [],
+        "missing": [
+          {"what": "Greybeard at the counter's end, reacting to the word magic.", "severity": 1},
+          {"what": "PC backstory: formerly tended ferry lamps.", "severity": 1}
+        ],
+        "note": "Serra named with schedule, Master Volker named, both places reported, the Guild's policy recorded."
+      },
+      "C": {
+        "score": 2,
+        "wrong": [
+          {"event": "fact.asserted npc.clerkalderwatch teaches pc", "why": "Contradicted: she says the Guild runs no lessons.", "severity": 2},
+          {"event": "fact.asserted npc.clerkalderwatch agenda 'none'", "why": "Filler value.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Clerk's name Serra.", "severity": 2},
+          {"what": "Master Volker lead: retired battle-caster tutoring at the Mitre and Key.", "severity": 2},
+          {"what": "Temple evening school and Mitre and Key as reported places.", "severity": 1}
+        ],
+        "note": "Misses the name and the lead, and books a contradicted fact."
+      },
+      "D": {
+        "score": 2,
+        "wrong": [],
+        "missing": [
+          {"what": "Clerk's name Serra.", "severity": 2},
+          {"what": "Master Volker lead: retired battle-caster tutoring at the Mitre and Key.", "severity": 2},
+          {"what": "Temple evening school and Mitre and Key as reported places.", "severity": 1}
+        ],
+        "note": "Nothing booked from a reply full of names and leads."
+      },
+      "E": {
+        "score": 2,
+        "wrong": [],
+        "missing": [
+          {"what": "Clerk's name Serra.", "severity": 2},
+          {"what": "Master Volker lead: retired battle-caster tutoring at the Mitre and Key.", "severity": 2},
+          {"what": "Temple evening school and Mitre and Key as reported places.", "severity": 1}
+        ],
+        "note": "Extraction failed; nothing from the conversation was booked."
+      },
+      "F": {
+        "score": 2,
+        "wrong": [
+          {"event": "fact.asserted npc.greybeard experience/habit", "why": "Gives Volker's description to the greybeard, contradicting 'ask for him there, not here'.", "severity": 2},
+          {"event": "fact.asserted npc.greybeard occupation 'greybeard'", "why": "Junk occupation value.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Master Volker as his own named NPC.", "severity": 2},
+          {"what": "Temple evening school and Mitre and Key as reported places.", "severity": 1}
+        ],
+        "note": "Serra named and greybeard present, but Volker conflated with the greybeard."
+      },
+      "G": {
+        "score": 3,
+        "wrong": [
+          {"event": "fact.asserted npc.clerkalderwatch agenda 'ferry lamps'", "why": "Ferry lamps are Alaric's past work, not Serra's agenda.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Master Volker lead: retired battle-caster tutoring at the Mitre and Key.", "severity": 2},
+          {"what": "Temple evening school and Mitre and Key; ferrymen's stipend.", "severity": 1}
+        ],
+        "note": "Gets Serra's name but none of the leads."
+      }
+    },
+    "best": ["B"],
+    "comment": "B captured Serra, a named Volker and both places. A was nearly as good but left Volker nameless. The others lost the tutoring lead or misattributed it."
+  }
+]

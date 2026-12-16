@@ -1,8 +1,48 @@
 # Avereth · Experimentelle Kontext- und Modellarchitektur
 
 Forschungsbericht zum Auftrag „Experimentelle Kontext- und Modellarchitektur“. Baseline `6a32b6ca`
-(Engine 4.3.0-c.6.6.298), Experimentbranch `experiment/context-model-architecture` (Stand `53fc3f3e`).
-Keine Produktintegration, keine Kanonänderung, keine Produktfreigabe.
+(Engine 4.3.0-c.6.6.298), Experimentbranch `experiment/context-model-architecture` (erster Bericht `53fc3f3e`,
+Fortsetzung `c1a49aee` mit vollständigem .300). Keine Produktintegration, keine Kanonänderung, keine Produktfreigabe.
+
+## Fortsetzung (Bericht 07)
+
+Nach den Entscheidungen E-1, E-2, E-4 (übernommen), E-3 (verworfen) und E-5 (zurückgestellt). Details in
+[07_FORTSETZUNG.md](07_FORTSETZUNG.md).
+
+1. **Abschlusskorrekturen umgesetzt.** Rollen-Einstellungen lassen nur passende Reasoning-Werte zu (GLM-5.x nur
+   `low`; ohne `low` wird nicht gesendet). Unpassende Angaben sperren den Zug, bevor etwas gesendet wird; es gibt
+   keine stillen Wechsel. Zusatzparameter sind auf sieben Sampling-Werte begrenzt, der situative Vertrag ist entfernt.
+   Der Budget-Guard zählt unklare Abrechnungen mit der ganzen Reservierung und stoppt bei unbekannten Preisen.
+2. **Kleinere Extractor-Modelle sind keine Option.** 390 Läufe über den Produktpfad, die gebuchten Ergebnisse blind
+   bewertet:
+
+   | Modell | Note (1–5) |
+   |---|---|
+   | GLM-5.3-Flash `low` | **4,4**, ohne spielzustandsschädliche Buchung |
+   | gpt-oss-20b | 3,1–3,2 |
+   | GLM-4.7-Flash, Denken aus | 3,1 |
+   | Mistral-Small-3.2 | 3,0 |
+   | Qwen3-30B-A3B | 2,2 |
+
+   GLM-4.7-Flash bricht im Featherless-Standard (Denken an) 17 von 30 Extraktionen am Tokenlimit ab.
+3. **Langzeiterinnerung:** Die Architektur reicht. Eine kleine Bereinigung lässt Wegbefehle („I head for …“) nicht
+   mehr als Erinnerung an den Erzähler gehen: 84 inhaltsleere Wegbefehl-Zeilen weniger, 38 Episoden mit echten Spielerworten mehr.
+   Es wurde keine Schutzregel gekürzt; die Replays bleiben unverändert.
+4. **Streaming** ist in den Narrator-Presets eingeschaltet. Leitfaden für den nächsten persönlichen Featherless-Test
+   in 07 §6.
+5. **Prüfung:** `test:current` 5045/5045. Replay und modernes Korpus sind zeilengleich mit dem reinen .300. Mit
+   Atlas III und der Questarchitektur gibt es keine Textkonflikte.
+
+**Übernahmeempfehlung:** übernehmen:
+- Streaming
+- Wegbefehl-Filter
+- Rollen-Einstellungen als Experteneinstellung, standardmäßig leer
+- Hinweis „GLM-5.x ohne `low`“
+GLM-5.3-Flash `low` bleibt in allen Rollen. Die Übernahme ist ein eigener Integrationsschritt.
+
+Kosten insgesamt: **0,964 USD berechnet** (0,970 nach vorsichtigem Ledger) von 5,00 USD Hard Cap.
+
+Die folgenden Abschnitte sind der erste Bericht.
 
 ## Kernaussagen
 
@@ -47,14 +87,15 @@ Keine Produktintegration, keine Kanonänderung, keine Produktfreigabe.
 
 ## Kosten
 
-670 OpenRouter-Aufrufe, **0,511 USD** von 5,00 USD Hard Cap. Jede Abrechnung über `/generation` nachgeprüft
+Erster Bericht: 670 OpenRouter-Aufrufe, **0,511 USD** von 5,00 USD Hard Cap (Fortsetzung: siehe 07 §8). Jede Abrechnung über `/generation` nachgeprüft
 (0 Abweichungen); Schlüsselverbrauch vorher/nachher stimmt auf 10⁻⁹ USD mit dem Ledger überein. Keine Aufrufe über
 Featherless, kein Schlüssel gelesen oder gespeichert.
 
 ## Offene Nutzerentscheidungen
 
 E-1 Rollenmodelle übernehmen · E-2 Streaming einschalten · E-3 Narrator `high` · E-4 Doppelungen an den
-Korrekturstrom · E-5 Lore-Reihenfolge. Details und Empfehlungen in 06.
+Korrekturstrom · E-5 Lore-Reihenfolge. Details und Empfehlungen in 06. **Entschieden:** E-1, E-2, E-4 übernommen,
+E-3 verworfen, E-5 zurückgestellt (umgesetzt in 07).
 
 ## Inhalt
 
@@ -66,6 +107,7 @@ Korrekturstrom · E-5 Lore-Reihenfolge. Details und Empfehlungen in 06.
 | [04_MESSUNGEN_UND_KOSTEN.md](04_MESSUNGEN_UND_KOSTEN.md) | Methode und Grenzen, Messwerte, Featherless-Hochrechnung, Kosten und Abgleich |
 | [05_QUALITAET.md](05_QUALITAET.md) | mechanische Prüfung, zwei Runden Blindbewertung, Streuung, Fehlerklassen |
 | [06_FEATHERLESS_TEST_RISIKEN_UEBERSCHNEIDUNGEN.md](06_FEATHERLESS_TEST_RISIKEN_UEBERSCHNEIDUNGEN.md) | Prüfungen im eigenen Spiel, Risiken, Entscheidungen, Parallelaufträge |
+| [07_FORTSETZUNG.md](07_FORTSETZUNG.md) | Abschlusskorrekturen, Kontextbereinigung, Extractor-Vergleich kleiner Modelle, Langzeiterinnerung, Streaming und Usertest, Prüfung, Übernahmeempfehlung |
 | `beispiele/` | Originalanfrage und Antworten (Narrator ivo:288), Extractor ivo:211, Planner ivo:45 |
-| `daten/` | Rohergebnisse aller Läufe, Ledger, Blindpakete mit Schlüssel und Noten, Analysen |
+| `daten/` | Rohergebnisse aller Läufe, Ledger, Blindpakete mit Schlüssel und Noten, Analysen; `daten/fortsetzung/` für 07 |
 | `werkzeuge/` | Analyse- und Experimentskripte (Beschreibung in `werkzeuge/README.md`) |

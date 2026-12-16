@@ -1,0 +1,398 @@
+[
+  {
+    "situation": "ivo:0",
+    "variants": {
+      "A": {
+        "score": 4,
+        "wrong": [
+          {"event": "entity.created npc.clerkalderwatch descriptor", "why": "Descriptor truncated mid-phrase: 'guild clerk behind the counter, sorting '.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Registration offer: twenty gold, stated by the clerk.", "severity": 1},
+          {"what": "The broad-shouldered man and the apron-wearing woman at the board not booked as present.", "severity": 1}
+        ],
+        "note": "Clean clerk entity with good traits; misses the registration price and the two bystanders."
+      },
+      "B": {
+        "score": 3,
+        "wrong": [
+          {"event": "npc.board_watcher / npc.board_apprentice names", "why": "Snake_case ids used as names; invented occupations 'board watcher', 'board apprentice'.", "severity": 2},
+          {"event": "npc.board_apprentice template hedge_ma…", "why": "Mage template invented for a woman in a leather apron copying notes.", "severity": 2},
+          {"event": "fact npc.clerk occupation = npc.clerk", "why": "Correct occupation 'clerk' superseded by garbled entity id.", "severity": 2},
+          {"event": "npc.clerk name 'clerk'", "why": "Job title stored as personal name.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Registration offer: twenty gold.", "severity": 1}
+        ],
+        "note": "Books all three people but with poor names, an invented mage template and a garbled occupation."
+      },
+      "C": {
+        "score": 3,
+        "wrong": [
+          {"event": "fact npc.clerk occupation = npc.clerk", "why": "Correct occupation superseded by garbled entity id.", "severity": 2},
+          {"event": "descriptors broad_shouldered_man / younger_woman", "why": "Snake_case descriptors and empty traits for the bystanders.", "severity": 1},
+          {"event": "facts on alderwatch_guild_hall (board x3)", "why": "Atmosphere on a non-canonical subject id, e.g. 'ink ... still just shapes across the room'.", "severity": 1},
+          {"event": "time.advanced 5 narration", "why": "Extra time on top of the engine's travel time, not supported.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Registration offer: twenty gold.", "severity": 1}
+        ],
+        "note": "Bystanders booked, but clerk occupation garbled and atmosphere facts clutter memory."
+      },
+      "D": {
+        "score": 4,
+        "wrong": [
+          {"event": "entity npc.p1 descriptor 'p1'", "why": "Placeholder id leaks into descriptors the narrator will see.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "The two people at the board not booked as present.", "severity": 1}
+        ],
+        "note": "Only variant booking the 20-gold registration offer with the quote; placeholder id is cosmetic."
+      },
+      "E": {
+        "score": 4,
+        "wrong": [
+          {"event": "entity npc.p1 descriptor 'p1'", "why": "Placeholder id leaks into descriptors; no traits.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Registration offer: twenty gold.", "severity": 1},
+          {"what": "The two people at the board not booked as present.", "severity": 1}
+        ],
+        "note": "Minimal but correct clerk booking; misses registration price and bystanders."
+      },
+      "F": {
+        "score": 2,
+        "wrong": [
+          {"event": "feature.set feat.1 'Guild board' obstacle", "why": "Notice board booked as obstacle with PER check on entering the hall.", "severity": 2},
+          {"event": "facts armed: pen / arms crossed / notebook", "why": "Nonsense 'armed' facts may skew threat assessment of harmless bystanders.", "severity": 2},
+          {"event": "occupations 'broad-shouldered man', 'younger woman'", "why": "Appearance stored as occupation.", "severity": 1},
+          {"event": "fact npc.clerk says x2; name 'clerk'", "why": "Dialogue lines as facts and a job title as name add noise.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Registration offer: twenty gold.", "severity": 1}
+        ],
+        "note": "People booked, but a spurious obstacle and nonsense 'armed' facts make it the noisiest variant."
+      },
+      "G": {
+        "score": 4,
+        "wrong": [
+          {"event": "entity.created npc.clerk_alderwatch descriptor", "why": "Descriptor truncated: 'guild hall clerk at the counter, sorting'.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Registration offer: twenty gold.", "severity": 1},
+          {"what": "The two people at the board not booked as present.", "severity": 1}
+        ],
+        "note": "Clean clerk entity with good traits; same gaps as A."
+      }
+    },
+    "best": ["D"],
+    "comment": "All variants book the clerk; D alone captures the stated 20-gold registration offer. B, C and F add bystanders but with garbled occupations, invented templates or nonsense facts."
+  },
+  {
+    "situation": "ivo:22",
+    "variants": {
+      "A": {"score": 5, "wrong": [], "missing": [], "note": "Study turn with no new state beyond the engine-handled learning; nothing booked is correct."},
+      "B": {"score": 5, "wrong": [], "missing": [], "note": "Nothing booked; correct for a study turn."},
+      "C": {
+        "score": 2,
+        "wrong": [
+          {"event": "quest.progressed x3 (gallery_warden, splitwater_pike, bough_spirit)", "why": "Quests never mentioned; unsupported progress events on listed quests may alter their status.", "severity": 3},
+          {"event": "facts pc is_learning / has_made_progress", "why": "Redundant with the engine's learning activity; mild noise.", "severity": 1}
+        ],
+        "missing": [],
+        "note": "Invents quest progress for three unrelated quests during a reading session."
+      },
+      "D": {"score": 5, "wrong": [], "missing": [], "note": "Nothing booked; correct."},
+      "E": {"score": 5, "wrong": [], "missing": [], "note": "Nothing booked; correct."},
+      "F": {"score": 5, "wrong": [], "missing": [], "note": "Nothing booked; correct."},
+      "G": {"score": 5, "wrong": [], "missing": [], "note": "Nothing booked; correct."}
+    },
+    "best": ["A", "B", "D", "E", "F", "G"],
+    "comment": "The reply only narrates engine-driven study progress. Every variant except C correctly booked nothing; C invented progress on three unrelated quests."
+  },
+  {
+    "situation": "ivo:49",
+    "variants": {
+      "A": {
+        "score": 2,
+        "wrong": [
+          {"event": "entity.updated npc.templewardenstair known_name 'Warden'", "why": "Reply uses 'the Warden' for the Gallery Warden boss; naming the stair warden 'Warden' invites confusion.", "severity": 2},
+          {"event": "quest.detailed gallery_warden", "why": "Says seal holds while the doorkeeper stands; Alaric already killed it, so 'it' means the Gallery Warden.", "severity": 2},
+          {"event": "thread.set Gallery Warden 'guarded by the doorkeeper'", "why": "Implies the already-killed doorkeeper still guards the door.", "severity": 1},
+          {"event": "thread.set thread.t14.1 (Master Volker)", "why": "Unrelated old thread re-set this turn.", "severity": 1},
+          {"event": "fact voice_manner_interest 'slow, careful speech'", "why": "Not supported by the reply.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Masons arrive tomorrow; lower galleries closed from dawn for days to a week, so today is the window.", "severity": 2}
+        ],
+        "note": "Captures where the Gallery Warden is, but misattributes the seal, confuses naming and misses the closure deadline."
+      },
+      "B": {
+        "score": 5,
+        "wrong": [],
+        "missing": [],
+        "note": "Accurate quest notes: doorkeeper's post, Gallery Warden behind door, it doesn't chase, masons close galleries tomorrow."
+      },
+      "C": {
+        "score": 2,
+        "wrong": [
+          {"event": "fact npc.templewardenstair armed staff", "why": "Redundant with the existing descriptor; adds nothing.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Gallery Warden is behind the far door of the painted hall; seal holds while it stands.", "severity": 2},
+          {"what": "Galleries close from dawn tomorrow for masons; today is the window.", "severity": 2}
+        ],
+        "note": "After an emergency retry, only a trivial fact; both key revelations lost."
+      },
+      "D": {
+        "score": 3,
+        "wrong": [
+          {"event": "fact regard 'Alaric: trust, gratitude, respect'", "why": "Invented warm regard; the warden is matter-of-fact.", "severity": 2},
+          {"event": "fact evidence x7 (truncated quotes)", "why": "Raw quotes cut mid-sentence ('Today's y') pile up as NPC facts instead of quest info.", "severity": 1},
+          {"event": "facts voice 'slow, careful speech', agenda 'none'", "why": "Unsupported or empty characterisation noise.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "No structured quest detail; Gallery Warden location and closure survive only as truncated quotes.", "severity": 1}
+        ],
+        "note": "Key information survives only in truncated quote facts, alongside an invented relationship."
+      },
+      "E": {
+        "score": 1,
+        "wrong": [
+          {"event": "thread.set thread.t55.1 resolved", "why": "Bell-notes mystery closed though the reply says nothing about it.", "severity": 2},
+          {"event": "thread.set thread.t48.1 resolved", "why": "Crown-and-tally sign closed without support in the reply.", "severity": 2},
+          {"event": "fact agenda 'ensure Alaric understands the danger'", "why": "Interpretive, low value.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Gallery Warden is behind the far door of the painted hall; seal holds while it stands.", "severity": 2},
+          {"what": "Galleries close from dawn tomorrow for masons; today is the window.", "severity": 2}
+        ],
+        "note": "Closes two open mysteries without cause and misses both key revelations."
+      },
+      "F": {
+        "score": 2,
+        "wrong": [],
+        "missing": [
+          {"what": "Gallery Warden is behind the far door of the painted hall; seal holds while it stands.", "severity": 2},
+          {"what": "Galleries close from dawn tomorrow for masons; today is the window.", "severity": 2}
+        ],
+        "note": "Nothing booked although the reply delivers crucial quest information and a deadline."
+      },
+      "G": {
+        "score": 3,
+        "wrong": [
+          {"event": "quest.detailed gallery_warden (seal)", "why": "Says seal holds while the sentry stands; the killed doorkeeper did not open it, so 'it' means the Gallery Warden.", "severity": 2}
+        ],
+        "missing": [
+          {"what": "Galleries close from dawn tomorrow for masons; today is the window.", "severity": 2}
+        ],
+        "note": "Good quest notes on the Gallery Warden's location and behaviour, but misreads the seal and misses the deadline."
+      }
+    },
+    "best": ["B"],
+    "comment": "B alone captured both the Gallery Warden revelation and the next-day closure without misreading the seal. A and G misattribute the seal to the dead doorkeeper; C, E and F lose the key info."
+  },
+  {
+    "situation": "ivo:77",
+    "variants": {
+      "A": {
+        "score": 1,
+        "wrong": [
+          {"event": "feature.set feat.2 'doors' obstacle", "why": "Guild doors 'stood open'; booked as STR obstacle at the Mitre and Key.", "severity": 2},
+          {"event": "quest.detailed gallery_warden schedule", "why": "Garbled schedule text 'has not fallen in his fight since he took the contract'; unsupported.", "severity": 2},
+          {"event": "scene.position mon.crmill_dog MEDIUM", "why": "Dog is left behind out of view, yet stays present with a new position.", "severity": 2},
+          {"event": "fact padrig occupation superseded", "why": "Overwrites Padrig's occupation with info this reply does not contain.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Mill dog left behind; should leave the scene.", "severity": 2},
+          {"what": "Arrival at the Guild hall not booked (only flagged as overreach).", "severity": 2},
+          {"what": "Padrig and the ferryman's son not removed; only Lisbet walks with Alaric.", "severity": 1},
+          {"what": "Over an hour of walking not booked as time.", "severity": 1}
+        ],
+        "note": "Mostly noise and spurious features; leaves the dog present and adds a garbled quest schedule."
+      },
+      "B": {
+        "score": 2,
+        "wrong": [],
+        "missing": [
+          {"what": "Mill dog left behind; should leave the scene.", "severity": 2},
+          {"what": "Arrival at the Guild hall not booked.", "severity": 2},
+          {"what": "Padrig and the ferryman's son not removed; only Lisbet accompanies.", "severity": 1},
+          {"what": "Over an hour of walking not booked as time.", "severity": 1}
+        ],
+        "note": "Nothing booked although the party left the mill and reached the Guild hall."
+      },
+      "C": {
+        "score": 2,
+        "wrong": [],
+        "missing": [
+          {"what": "Mill dog left behind; should leave the scene.", "severity": 2},
+          {"what": "Arrival at the Guild hall not booked.", "severity": 2},
+          {"what": "Padrig and the ferryman's son not removed; only Lisbet accompanies.", "severity": 1},
+          {"what": "Over an hour of walking not booked as time.", "severity": 1}
+        ],
+        "note": "Extraction failed; the turn is flagged incomplete with real changes unbooked."
+      },
+      "D": {
+        "score": 2,
+        "wrong": [
+          {"event": "overreach.noted travel to Orchard Gate", "why": "Final destination was the Guild hall; the gate was only passed through.", "severity": 1},
+          {"event": "place.created loc.alderwatch.coopers_yard", "why": "Scenery mention promoted to a place; minor noise.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Mill dog left behind; should leave the scene.", "severity": 2},
+          {"what": "Arrival at the Guild hall not booked.", "severity": 2},
+          {"what": "Padrig and the ferryman's son not removed; only Lisbet accompanies.", "severity": 1},
+          {"what": "Over an hour of walking not booked as time.", "severity": 1}
+        ],
+        "note": "Books passing scenery as places and the wrong overreach destination; leaves the dog present."
+      },
+      "E": {
+        "score": 3,
+        "wrong": [],
+        "missing": [
+          {"what": "Arrival at the Guild hall not booked.", "severity": 2},
+          {"what": "Padrig and the ferryman's son not removed; only Lisbet accompanies.", "severity": 1},
+          {"what": "Over an hour of walking not booked as time.", "severity": 1}
+        ],
+        "note": "Correctly removes the dog left at the mill; other gaps remain."
+      },
+      "F": {
+        "score": 2,
+        "wrong": [],
+        "missing": [
+          {"what": "Mill dog left behind; should leave the scene.", "severity": 2},
+          {"what": "Arrival at the Guild hall not booked.", "severity": 2},
+          {"what": "Padrig and the ferryman's son not removed; only Lisbet accompanies.", "severity": 1},
+          {"what": "Over an hour of walking not booked as time.", "severity": 1}
+        ],
+        "note": "Nothing booked although the party left the mill and reached the Guild hall."
+      },
+      "G": {
+        "score": 3,
+        "wrong": [],
+        "missing": [
+          {"what": "Arrival at the Guild hall only flagged as overreach, location unchanged.", "severity": 2},
+          {"what": "Padrig and the ferryman's son not removed; only Lisbet accompanies.", "severity": 1},
+          {"what": "Over an hour of walking not booked as time.", "severity": 1}
+        ],
+        "note": "Removes the dog and flags the unbooked travel; the location itself stays stale."
+      }
+    },
+    "best": ["G", "E"],
+    "comment": "No variant could book the move to the Guild hall; the engine only turned it into overreach notes. E and G at least removed the dog left at the mill; A added spurious obstacles and a garbled quest schedule."
+  },
+  {
+    "situation": "linn:10",
+    "variants": {
+      "A": {
+        "score": 2,
+        "wrong": [
+          {"event": "object.created x5 primers held by npc.glassmere_clerk", "why": "Five manuals invented; nothing in the reply mentions primers.", "severity": 2},
+          {"event": "object.moved talon to npc.glassmere_clerk", "why": "Talon is set aside on the counter and stays Alaric's; feathers left inconsistent.", "severity": 2},
+          {"event": "fact occupation = npc.glassmere_clerk", "why": "Occupation superseded by a garbled entity id.", "severity": 2},
+          {"event": "entity.updated name 'Clerk'", "why": "Job title stored as a name.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Alaric listed on the pairing board as a Novice seeking a second for Seal Heath.", "severity": 1}
+        ],
+        "note": "Departures and time correct, but invented primers, wrong talon custody and a garbled occupation."
+      },
+      "B": {
+        "score": 4,
+        "wrong": [],
+        "missing": [
+          {"what": "Alaric listed on the pairing board as a Novice seeking a second for Seal Heath.", "severity": 1}
+        ],
+        "note": "Feathers and talon left on the counter, Wetherby and Finch leave, one hour passes; misses only the pairing note."
+      },
+      "C": {
+        "score": 5,
+        "wrong": [],
+        "missing": [],
+        "note": "Complete: pairing-board entry, items set aside on the counter, both departures, one hour."
+      },
+      "D": {
+        "score": 2,
+        "wrong": [
+          {"event": "object.moved feather.f_t15 split, remainder to pc", "why": "Reply sets the feathers aside on the counter; moving some back to Alaric contradicts it.", "severity": 2}
+        ],
+        "missing": [
+          {"what": "Wetherby and Finch leave the hall.", "severity": 2},
+          {"what": "Alaric listed on the pairing board for Seal Heath.", "severity": 1}
+        ],
+        "note": "Wrong feather placement, and the two departing NPCs remain present."
+      },
+      "E": {
+        "score": 3,
+        "wrong": [
+          {"event": "feature.set feat.1 'chalk board' obstacle", "why": "Pairing board booked as obstacle with moderate difficulty.", "severity": 2},
+          {"event": "fact npc.glassmere_clerk armed pen", "why": "Nonsense 'armed' fact.", "severity": 1},
+          {"event": "scene.position / scene.awareness clerk", "why": "Combat-style positioning with partial cover in a peaceful hall.", "severity": 1},
+          {"event": "entity.updated name 'Clerk'", "why": "Job title stored as a name.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Alaric listed on the pairing board for Seal Heath.", "severity": 1}
+        ],
+        "note": "Core bookings right, but a spurious obstacle and several noise facts."
+      },
+      "F": {
+        "score": 1,
+        "wrong": [
+          {"event": "object.created x3 F-Rank Slate Crow Feather/Talon held by pc", "why": "Phantom duplicate loot added to inventory.", "severity": 3},
+          {"event": "object.moved talon and feather.f_t15 to pc", "why": "Reply leaves them on the counter; moved into inventory instead.", "severity": 2},
+          {"event": "entity.updated name 'Clerk'", "why": "Job title stored as a name.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Wetherby and Finch leave the hall.", "severity": 2},
+          {"what": "Alaric listed on the pairing board for Seal Heath.", "severity": 1}
+        ],
+        "note": "Inflates the inventory with duplicated loot and misses the departures."
+      },
+      "G": {
+        "score": 2,
+        "wrong": [],
+        "missing": [
+          {"what": "Wetherby and Finch leave the hall.", "severity": 2},
+          {"what": "One hour passes.", "severity": 1},
+          {"what": "Feathers and talon set aside on the counter.", "severity": 1},
+          {"what": "Alaric listed on the pairing board for Seal Heath.", "severity": 1}
+        ],
+        "note": "Extraction failed; the turn is flagged incomplete with departures and time unbooked."
+      }
+    },
+    "best": ["C"],
+    "comment": "C and B booked exactly the departures, the counter placement and the hour; C also kept the pairing-board entry. F inflated the inventory with phantom loot, and A invented primers."
+  },
+  {
+    "situation": "mara:4",
+    "variants": {
+      "A": {"score": 5, "wrong": [], "missing": [], "note": "Combat outcome is engine-owned; booking nothing avoids double-counting damage."},
+      "B": {"score": 5, "wrong": [], "missing": [], "note": "Nothing booked; appropriate for an engine-resolved combat turn."},
+      "C": {
+        "score": 3,
+        "wrong": [
+          {"event": "fact.asserted x15 on cr.grainimps1", "why": "Redundant or meta facts (anchor goblin, level 1, location, truncated description) clutter memory.", "severity": 1},
+          {"event": "combat.intent attack x3", "why": "Reply ends with the imps waiting; intents add little and may pre-empt the engine.", "severity": 1}
+        ],
+        "missing": [],
+        "note": "No harmful change, but heavy fact spam and 76 rejected proposals signal poor reliability."
+      },
+      "D": {
+        "score": 2,
+        "wrong": [
+          {"event": "thread.set sign 'a stem sways where no wind reaches'", "why": "Sign not in this reply; invented mystery thread.", "severity": 2},
+          {"event": "quest.progressed 2_grain_imps DEFEAT 2", "why": "No imp was defeated; unsupported progress event.", "severity": 2},
+          {"event": "quest.detailed note 'The imps are ringed him'", "why": "Garbled, transient combat positioning stored as quest detail.", "severity": 1}
+        ],
+        "missing": [],
+        "note": "Invents a sign thread and quest progress during a failed escape."
+      },
+      "E": {"score": 5, "wrong": [], "missing": [], "note": "Nothing booked; appropriate."},
+      "F": {"score": 5, "wrong": [], "missing": [], "note": "Nothing booked; appropriate."},
+      "G": {"score": 5, "wrong": [], "missing": [], "note": "Nothing booked; appropriate."}
+    },
+    "best": ["A", "B", "E", "F", "G"],
+    "comment": "The failed flight and its wounds are combat-engine territory, so empty extractions are right. C spammed redundant facts; D invented a sign and quest progress."
+  }
+]

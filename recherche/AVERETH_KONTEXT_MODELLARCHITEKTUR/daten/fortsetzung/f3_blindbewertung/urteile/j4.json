@@ -1,0 +1,446 @@
+[
+  {
+    "situation": "ivo:16",
+    "variants": {
+      "A": {
+        "score": 2,
+        "wrong": [
+          {"event": "scene.position/awareness/combat.intent mon.creaturegrainimpsign", "why": "Books the second imp onto the first imp's entity, already killed (its enc_t21 loot is in inventory).", "severity": 3},
+          {"event": "fact.asserted x9 on mon.creaturegrainimpsign", "why": "Second imp's scar, belt, spear facts attached to the dead first imp; several are transient (crouched on post, wheat head).", "severity": 2},
+          {"event": "combat.intent attack / band ENGAGED", "why": "Reply says it stands its ground, not charging yet, a short distance away.", "severity": 1},
+          {"event": "thread.set thread.t14.1", "why": "Re-books unrelated Master Volker ward-lesson thread; nothing in this reply touches it.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "New entity for the second imp (spear-armed, scarred) as a separate combatant and quest target", "severity": 3}
+        ],
+        "note": "Merges the second imp into the dead first imp's entity and adds lots of transient fact noise."
+      },
+      "B": {
+        "score": 2,
+        "wrong": [
+          {"event": "scene.position/awareness/combat.intent mon.creaturegrainimpsign", "why": "Revives the already-killed first imp's entity as the newly met, hostile second imp.", "severity": 3},
+          {"event": "quest.progressed quest.2_grain_imps_in_crownmeet open", "why": "No-op progress; nothing was defeated this turn.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "New entity for the second imp with descriptors, crude spear and profile", "severity": 3}
+        ],
+        "note": "Same misattribution as A with less noise; the second imp never exists as its own entity."
+      },
+      "C": {
+        "score": 4,
+        "wrong": [
+          {"event": "entity.created mon.creaturegrainimp2 descriptors", "why": "Lead descriptor 'a hand's length taller than the first' renders as an awkward relative name.", "severity": 2},
+          {"event": "encounter.started enc.t23r", "why": "Arguably premature: the imp only holds its ground, not yet attacking; PC acts first though.", "severity": 1}
+        ],
+        "missing": [],
+        "note": "Separate entity, spear item, SHORT band, aware, hold intent all correct; only naming awkward."
+      },
+      "D": {
+        "score": 5,
+        "wrong": [],
+        "missing": [
+          {"what": "Hostile stance/intent (spear levelled, hissing, holding ground)", "severity": 1}
+        ],
+        "note": "Clean new entity with good descriptors, spear item, SHORT position and awareness."
+      },
+      "E": {
+        "score": 3,
+        "wrong": [
+          {"event": "entity.created mon.creatureimp2 descriptor", "why": "Descriptor 'crouched on fence post' is transient; it has already leapt into the lane.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Awareness: the imp clearly spotted Alaric", "severity": 2},
+          {"what": "Closer position (SHORT) and hostile stance", "severity": 1}
+        ],
+        "note": "Entity, profile and spear are right but awareness and position were left at defaults."
+      },
+      "F": {
+        "score": 2,
+        "wrong": [],
+        "missing": [
+          {"what": "The second imp entirely: entity, weapon, position, awareness", "severity": 3}
+        ],
+        "note": "Only time booked; the encounter's key creature is absent."
+      },
+      "G": {
+        "score": 3,
+        "wrong": [
+          {"event": "entity.created mon.grain_imp_2 descriptors", "why": "Descriptors are transient actions (crouched on post, wrapping grain, snatched spear).", "severity": 1},
+          {"event": "quest.progressed quest.2_grain_imps_in_crownmeet open", "why": "No-op progress; nothing defeated.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Awareness: the imp saw Alaric", "severity": 2},
+          {"what": "Closer position (SHORT) and hostile stance", "severity": 1}
+        ],
+        "note": "Creates the imp correctly but misses awareness and uses action phrases as descriptors."
+      }
+    },
+    "best": ["D"],
+    "comment": "The split was whether the second imp became its own entity (C,D,E,G) or was pinned onto the dead first imp (A,B); D and C also booked awareness and range."
+  },
+  {
+    "situation": "ivo:32",
+    "variants": {
+      "A": {
+        "score": 5,
+        "wrong": [
+          {"event": "thread.set (new scraping sign)", "why": "Duplicates the existing scraping thread t42.1 instead of updating it.", "severity": 1}
+        ],
+        "missing": [],
+        "note": "Good skeleton descriptors, LONG range fitting the far end, stealth intact; minor duplicate thread."
+      },
+      "B": {
+        "score": 5,
+        "wrong": [
+          {"event": "entity.created descriptors", "why": "Each single skeleton described in plural ('wire-pinned skeletons, each with...'); cosmetic.", "severity": 1}
+        ],
+        "missing": [],
+        "note": "Descriptors, positions and stealth outcome all fine."
+      },
+      "C": {
+        "score": 3,
+        "wrong": [],
+        "missing": [
+          {"what": "Descriptors for both skeletons (wire-pinned, short sword, round shield); they stay named by raw ids", "severity": 2}
+        ],
+        "note": "Identical to the engine-only baseline; correct but the creatures are bare ids."
+      },
+      "D": {
+        "score": 2,
+        "wrong": [],
+        "missing": [
+          {"what": "Skeleton descriptors (short swords, shields, wire-pinned joints)", "severity": 2}
+        ],
+        "note": "Failed extraction; engine baseline is sound but the turn is marked incomplete."
+      },
+      "E": {
+        "score": 1,
+        "wrong": [
+          {"event": "scene.moved loc.old_crown_catacombs", "why": "Moves PC back to the dungeon root after entering part 1; reset_present likely drops the skeletons.", "severity": 3},
+          {"event": "time.advanced 15 + resource.changed mp 143", "why": "Duplicates the descent's travel time and MP regeneration already booked.", "severity": 2},
+          {"event": "quest.detailed quest.the_gallery_warden", "why": "Claims the Gallery Warden is in the first gallery; reply never says so.", "severity": 2}
+        ],
+        "missing": [
+          {"what": "Stealth outcome: PC concealed, skeletons unaware", "severity": 3},
+          {"what": "Skeleton descriptors", "severity": 2}
+        ],
+        "note": "Wrong location, doubled time and no stealth state; worst of the set."
+      },
+      "F": {
+        "score": 3,
+        "wrong": [
+          {"event": "fact.asserted voice/agenda on e1_1", "why": "Neck-grinding booked as 'voice', standing posture as 'agenda'; mislabelled predicates.", "severity": 1},
+          {"event": "fact.asserted x6 on loc.old_crown_catacombs", "why": "Long overlapping run-on atmosphere facts (desc, feature twice, light, sound) on the root, not the gallery.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Descriptors on the entities; desc fact covers only e1_1, e1_2 stays a raw id", "severity": 2}
+        ],
+        "note": "Core state right, but descriptions are partial and buried in verbose location facts."
+      },
+      "G": {
+        "score": 3,
+        "wrong": [
+          {"event": "thread.set thread.t42.1 resolved", "why": "Scraping mystery is still open: it scrapes again and something deeper 'held its breath'.", "severity": 2},
+          {"event": "scene.position cover partial", "why": "Skeletons stand in open flagstone; the broken pillar is cover for the PC, not them.", "severity": 1},
+          {"event": "fact.asserted x13 free-text subjects", "why": "Atmosphere facts on 'the gallery', 'the air'; 'the warden said pairs' is garbled.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Skeleton descriptors; they stay raw ids", "severity": 2}
+        ],
+        "note": "Stealth state fine, but closes an open sign and adds low-value fact clutter."
+      }
+    },
+    "best": ["A", "B"],
+    "comment": "A and B gave the skeletons usable descriptors on top of the engine baseline; E broke the location and stealth, G closed a still-open mystery."
+  },
+  {
+    "situation": "ivo:64",
+    "variants": {
+      "A": {
+        "score": 3,
+        "wrong": [
+          {"event": "entity.created npc.padrig descriptor/occupation 'ferryman's son'", "why": "Padrig is the older companion; the wounded young man is the ferryman's son.", "severity": 2},
+          {"event": "entity.updated npc.padrig home guild_hall", "why": "Padrig is a visitor from the Reedmere crossing, not a guild-hall resident.", "severity": 1},
+          {"event": "entity.created npc.wounded_man", "why": "Generic name 'Wounded Man' and occupation 'injured'.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Crossing details: spirit still in the pool, two on near bank, carter on far side, Reedmere an hour away", "severity": 2}
+        ],
+        "note": "Both men exist but Padrig carries the son's identity, and the crossing information is lost."
+      },
+      "B": {
+        "score": 4,
+        "wrong": [
+          {"event": "fact.asserted npc.ferrymans_son agenda 'none ends it'", "why": "Garbled fact text.", "severity": 1},
+          {"event": "entity.updated npc.ferrymans_son home guild_hall", "why": "Unsupported; he only stays by the fire for now.", "severity": 1}
+        ],
+        "missing": [],
+        "note": "Padrig as boatman with an agenda, the son created, request thread updated with spirit report."
+      },
+      "C": {
+        "score": 5,
+        "wrong": [
+          {"event": "fact.asserted npc.ferrymans_son occupation 'wounded man'", "why": "Not an occupation; minor.", "severity": 1}
+        ],
+        "missing": [],
+        "note": "Correct identities plus 'says' facts capturing spirit, stranded people, carter and towpath distance."
+      },
+      "D": {
+        "score": 4,
+        "wrong": [
+          {"event": "fact.asserted npc.padrig occupation 'ferryman'", "why": "Unsupported; he runs the punt, while the injured man is the ferryman's son.", "severity": 1},
+          {"event": "entity.updated npc.padrig home guild_hall", "why": "Unsupported residence.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "New answer details (two on near bank, carter on far side) may be absent from the thread report", "severity": 1}
+        ],
+        "note": "Both NPCs right in essence, thread updated; small labelling slips."
+      },
+      "E": {
+        "score": 1,
+        "wrong": [
+          {"event": "entity.created mon.mud_spirit + scene.entered", "why": "Hostile spirit placed in the guild hall, described with the wounded man's mud and bloody sleeve.", "severity": 3},
+          {"event": "entity.created npc.barmaid", "why": "Duplicates the present barmaid npc.mitreandkeybarmaid.", "severity": 2},
+          {"event": "entity.created npc.padrig name null + fact name 'npc.padrig'", "why": "Known name not set; descriptor is the bare id.", "severity": 2},
+          {"event": "thread.set t65.1/t66.1/t67.1/t48.1", "why": "Re-books unrelated catacomb threads.", "severity": 1},
+          {"event": "quest.detailed/progressed quest.a_mud_spirit_in_reedmere", "why": "Rambling repetitive note; no-op progress on a merely listed quest.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "The wounded ferryman's son as an NPC", "severity": 2}
+        ],
+        "note": "Many rejections and a phantom hostile spirit in the hall; badly damaging."
+      },
+      "F": {
+        "score": 4,
+        "wrong": [
+          {"event": "fact.asserted npc.padrig occupation 'ferryman'", "why": "Unsupported; he is the punt man, not the ferryman.", "severity": 1},
+          {"event": "fact.asserted subject 'barmaid' x3", "why": "Free-text subject, not linked to npc.mitreandkeybarmaid; 'voice: quick' misreads quick hands.", "severity": 1},
+          {"event": "thread.set thread.t68.1 twice", "why": "Same thread booked twice in one turn.", "severity": 1}
+        ],
+        "missing": [],
+        "note": "Both men correct, thread updated with report; some sloppy duplicates and loose facts."
+      },
+      "G": {
+        "score": 2,
+        "wrong": [
+          {"event": "entity.created npc.padrig", "why": "Padrig built with the wounded young man's description and 'ferryman's son' occupation; the two men are merged.", "severity": 2}
+        ],
+        "missing": [
+          {"what": "The wounded ferryman's son as a separate NPC", "severity": 2},
+          {"what": "Crossing details: spirit still in pool, stranded people, carter, Reedmere distance", "severity": 2}
+        ],
+        "note": "Emergency retry left a single conflated NPC and none of the crossing information."
+      }
+    },
+    "best": ["C"],
+    "comment": "Variants differed on keeping Padrig and the ferryman's son apart and on recording the crossing information; C did both cleanly, E invented a spirit in the hall."
+  },
+  {
+    "situation": "linn:5",
+    "variants": {
+      "A": {
+        "score": 3,
+        "wrong": [],
+        "missing": [
+          {"what": "Crows now within throwing range (hammering crow a pace beyond the slab)", "severity": 2},
+          {"what": "Sign of the pale thing resting below the shelf", "severity": 1}
+        ],
+        "note": "Only the engine's stealth result; approach distance and the new sign are unrecorded."
+      },
+      "B": {
+        "score": 4,
+        "wrong": [],
+        "missing": [
+          {"what": "Sign of the pale thing resting below the shelf", "severity": 1}
+        ],
+        "note": "Positions booked (one close, one SHORT), matching the hammerer/sentry split; repeated awareness harmless."
+      },
+      "C": {
+        "score": 5,
+        "wrong": [],
+        "missing": [],
+        "note": "Positions plus a mystery thread for the pale thing below the shelf."
+      },
+      "D": {
+        "score": 4,
+        "wrong": [],
+        "missing": [
+          {"what": "Sign of the pale thing resting below the shelf", "severity": 1}
+        ],
+        "note": "Positions updated to SHORT; the new sign is missing."
+      },
+      "E": {
+        "score": 3,
+        "wrong": [],
+        "missing": [
+          {"what": "Crows now within throwing range", "severity": 2},
+          {"what": "Sign of the pale thing below the shelf", "severity": 1}
+        ],
+        "note": "Same as A: nothing beyond the engine baseline."
+      },
+      "F": {
+        "score": 3,
+        "wrong": [],
+        "missing": [
+          {"what": "Crows now within throwing range", "severity": 2},
+          {"what": "Sign of the pale thing below the shelf", "severity": 1}
+        ],
+        "note": "Same as A: nothing beyond the engine baseline."
+      },
+      "G": {
+        "score": 2,
+        "wrong": [
+          {"event": "feature.set feat.1 'slate plating' obstacle", "why": "Slate plating is the crows' armour, not a touch-triggered location obstacle.", "severity": 2},
+          {"event": "feature.set feat.2 'shallow shade' obstacle", "why": "Invented enter-triggered obstacle; nothing in the reply supports it.", "severity": 2},
+          {"event": "fact.asserted 'the shed skin is_thicker_twin'", "why": "Garbled: the pale thing is the skin's thicker twin, not the skin itself.", "severity": 1},
+          {"event": "quest.progressed quest.a_slate_crow_in_slatefold open", "why": "No-op progress.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Crows now within throwing range", "severity": 2}
+        ],
+        "note": "Bogus obstacle features and free-text facts instead of positions."
+      }
+    },
+    "best": ["C"],
+    "comment": "Differences were booking the closed distance and the pale-thing sign; G added invented obstacle features."
+  },
+  {
+    "situation": "mara:1",
+    "variants": {
+      "A": {
+        "score": 4,
+        "wrong": [],
+        "missing": [
+          {"what": "Small dark thing perched on the scarecrow's shoulder", "severity": 1}
+        ],
+        "note": "Sign thread for notches and swaying stems; omits the perched creature."
+      },
+      "B": {
+        "score": 2,
+        "wrong": [
+          {"event": "entity.updated mon.creagrain_imp level 29 / profile", "why": "Level 29, rank E, 297 HP for an F-rank imp contract facing a level 1 PC.", "severity": 3},
+          {"event": "entity.created mon.creagrain_imp species grain imp", "why": "The perched dark thing is unidentified; species asserted prematurely.", "severity": 1},
+          {"event": "fact.asserted x9 free-text atmosphere", "why": "Road, stream, fence, stile facts are atmosphere noise; 'road uneventful' is meta.", "severity": 1}
+        ],
+        "missing": [],
+        "note": "Captures the signs but plants a wildly overlevelled monster in the scene."
+      },
+      "C": {
+        "score": 3,
+        "wrong": [],
+        "missing": [
+          {"what": "Quest-relevant signs: notched stalks, swaying stems, dark thing on the scarecrow", "severity": 2}
+        ],
+        "note": "Nothing beyond travel; imp signs are lost."
+      },
+      "D": {
+        "score": 3,
+        "wrong": [],
+        "missing": [
+          {"what": "Quest-relevant signs: notched stalks, swaying stems, dark thing on the scarecrow", "severity": 2}
+        ],
+        "note": "Nothing beyond travel; imp signs are lost."
+      },
+      "E": {
+        "score": 1,
+        "wrong": [
+          {"event": "scene.entered + entity.updated npc.clerkashbridgeguild at the_long_musters", "why": "Clerk stayed in the guild hall; the door shut behind him.", "severity": 3}
+        ],
+        "missing": [
+          {"what": "Quest-relevant signs of imps in the field", "severity": 2}
+        ],
+        "note": "Only addition puts the clerk in the field with him."
+      },
+      "F": {
+        "score": 3,
+        "wrong": [],
+        "missing": [
+          {"what": "Quest-relevant signs: notched stalks, swaying stems, dark thing on the scarecrow", "severity": 2}
+        ],
+        "note": "Nothing beyond travel; imp signs are lost."
+      },
+      "G": {
+        "score": 5,
+        "wrong": [],
+        "missing": [],
+        "note": "Quest note records all three signs compactly against the active contract."
+      }
+    },
+    "best": ["G"],
+    "comment": "G and A recorded the imp signs cleanly; B overlevelled an unidentified creature and E moved the clerk along."
+  },
+  {
+    "situation": "pilot:4",
+    "variants": {
+      "A": {
+        "score": 4,
+        "wrong": [],
+        "missing": [
+          {"what": "Two other adventurers at the counter (woman in oiled leather, greybeard with crossbow)", "severity": 1},
+          {"what": "River slime contract marked ready for turn-in", "severity": 1}
+        ],
+        "note": "Arrival handled by engine; minor background NPCs and readiness unbooked."
+      },
+      "B": {
+        "score": 4,
+        "wrong": [],
+        "missing": [
+          {"what": "Two other adventurers at the counter", "severity": 1},
+          {"what": "River slime contract marked ready for turn-in", "severity": 1}
+        ],
+        "note": "Same as A."
+      },
+      "C": {
+        "score": 4,
+        "wrong": [],
+        "missing": [
+          {"what": "Two other adventurers at the counter", "severity": 1},
+          {"what": "River slime contract marked ready for turn-in", "severity": 1}
+        ],
+        "note": "Same as A."
+      },
+      "D": {
+        "score": 3,
+        "wrong": [
+          {"event": "fact.asserted voice/manner/interest npc.clerkalderwatch", "why": "Same phrase 'ordinary waiting...' booked three times; nonsense as voice or interest.", "severity": 2},
+          {"event": "fact.asserted regard 'pc'", "why": "Garbled, empty fact.", "severity": 1},
+          {"event": "entity.updated descriptor 'sorting'", "why": "Reply has her with an open ledger, not sorting.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Two other adventurers; contract readiness", "severity": 1}
+        ],
+        "note": "Adds only garbled clerk facts while missing the useful bits."
+      },
+      "E": {
+        "score": 4,
+        "wrong": [],
+        "missing": [
+          {"what": "Two other adventurers at the counter", "severity": 1},
+          {"what": "River slime contract marked ready for turn-in", "severity": 1}
+        ],
+        "note": "Same as A."
+      },
+      "F": {
+        "score": 5,
+        "wrong": [
+          {"event": "knowledge.gained adventurers know pc appearance", "why": "They are talking with someone else; noticing him is unstated.", "severity": 1},
+          {"event": "entity.updated clerk descriptor 'sorting'", "why": "Small invented detail.", "severity": 1}
+        ],
+        "missing": [],
+        "note": "Books both adventurers and contract readiness; only minor noise."
+      },
+      "G": {
+        "score": 4,
+        "wrong": [
+          {"event": "fact.asserted npc.clerkalderwatch armed none", "why": "Trivial filler fact.", "severity": 1}
+        ],
+        "missing": [
+          {"what": "Two other adventurers at the counter", "severity": 1}
+        ],
+        "note": "Contract readiness booked correctly (2/1 defeated); clerk 'knows pc' fits 'same clerk from the morning'."
+      }
+    },
+    "best": ["F"],
+    "comment": "Little was new; F captured the bystanders and readiness, D added garbled clerk facts."
+  }
+]

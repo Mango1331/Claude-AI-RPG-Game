@@ -1,6 +1,6 @@
 # Avereth .298 · Phase II-B · 16.12.2026
 
-[Verifizierter Pilot](messung/PILOT.md) · Zwischenstand während der Hauptkampagnen
+[Verifizierter Pilot](messung/PILOT.md) · [Unterbrechung I293](technische_vorlaeufe/ivo-293/README.md) · Zwischenstand während der Wiederherstellung
 
 ## Herkunft und Abgrenzung
 

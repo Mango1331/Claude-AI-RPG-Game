@@ -1,0 +1,93 @@
+[
+  {
+    "n": "pilot",
+    "step": 11,
+    "description": "Doppelte Gebühr",
+    "original": true,
+    "mutationRejected": true
+  },
+  {
+    "n": "pilot",
+    "step": 22,
+    "description": "Fehlende MP-Kosten",
+    "original": true,
+    "mutationRejected": true
+  },
+  {
+    "n": "pilot",
+    "step": 41,
+    "description": "Zweite Abrechnung bei gleichem Saldo",
+    "original": true,
+    "mutationRejected": true
+  },
+  {
+    "n": "mara",
+    "step": 30,
+    "description": "XP beim Tod",
+    "original": true,
+    "mutationRejected": true
+  },
+  {
+    "n": "linn",
+    "step": 59,
+    "description": "Umsatz bei der Preisanfrage",
+    "original": true,
+    "mutationRejected": true
+  },
+  {
+    "n": "linn",
+    "step": 61,
+    "description": "Verlust der letzten Feder",
+    "original": true,
+    "mutationRejected": true
+  },
+  {
+    "n": "ivo",
+    "step": 104,
+    "description": "Abweichender Buchpreis",
+    "original": true,
+    "mutationRejected": true
+  },
+  {
+    "n": "ivo",
+    "step": 117,
+    "description": "Falsche Nachtlänge",
+    "original": true,
+    "mutationRejected": true
+  },
+  {
+    "n": "ivo",
+    "step": 123,
+    "description": "Abschluss ohne erlernte Fähigkeit",
+    "original": true,
+    "mutationRejected": true
+  },
+  {
+    "n": "ivo",
+    "step": 187,
+    "description": "Zielerfüllung durch den falschen Gegner",
+    "original": true,
+    "mutationRejected": true
+  },
+  {
+    "n": "ivo",
+    "step": 209,
+    "description": "Kostenloser Schutzzauber",
+    "original": true,
+    "mutationRejected": true
+  },
+  {
+    "n": "ivo",
+    "step": 262,
+    "description": "Fehlender Gruppenbeleg",
+    "original": true,
+    "mutationRejected": true
+  },
+  {
+    "n": "ivo",
+    "step": 265,
+    "description": "Falscher Empfänger bei gleichem Gesamtbetrag",
+    "original": true,
+    "mutationRejected": true
+  }
+]

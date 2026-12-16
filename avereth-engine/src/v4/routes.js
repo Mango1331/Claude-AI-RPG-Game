@@ -26,10 +26,35 @@ for(const [index,[a,b,land,name,points]] of roads.entries()){
         graph.get(from).push({...measure('road',length),from,to,land,name,index,reverse});
     }
 }
+// Fractions refer to the full printed arc in the direction of travel.
+// A second turn can therefore reverse a fragment without rounding it to a node.
+function fragment(edge,lo,hi,minutes){
+    return {...edge,lo,hi,km:edge.km*(hi-lo),minutes};
+}
+function full(index,reverse){
+    const row=roads[index];
+    return row && graph.get(row[reverse?1:0])?.find(e=>e.index===index);
+}
 export function geometry(leg){
     if(leg.kind!=='road')return null;
     const points=roads[leg.index][4];
-    return leg.reverse?[...points].reverse():points;
+    const line=leg.reverse?[...points].reverse():points;
+    if(leg.lo==null)return line;
+    const length=line.slice(1).reduce((d,p,i)=>d+distance(line[i],p),0);
+    const out=[];
+    let walked=0;
+    for(let i=1;i<line.length;i++){
+        const a=line[i-1],b=line[i],size=distance(a,b);
+        const point=t=>a.map((x,j)=>x+(b[j]-x)*t);
+        const lo=Math.max(0,(leg.lo*length-walked)/size);
+        const hi=Math.min(1,(leg.hi*length-walked)/size);
+        if(hi>lo){
+            if(!out.length)out.push(point(lo));
+            out.push(point(hi));
+        }
+        walked+=size;
+    }
+    return out;
 }
 
 // Dijkstra on published links only. The pass junctions are geometry,
@@ -90,7 +115,7 @@ export function routePlanner(s,content){
                 if(key)allowed.add(key);
             }
         }
-        if(!allowed.has(a)||!allowed.has(b))return;
+        if((!a.startsWith('@')&&!allowed.has(a))||(!b.startsWith('@')&&!allowed.has(b)))return;
         if(!trees.has(a))trees.set(a,paths(a,allowed));
         return trees.get(a).get(b)?.legs;
     }
@@ -113,25 +138,58 @@ export function routePlanner(s,content){
         if(!route && legs[0].kind==='road')legs[0].kind='overland';
         return itinerary(from,to,[...access(a),...legs,...access(b)]);
     }
+    function restore(saved){
+        if(!knownPlace(s,saved.from))return;
+        if(!saved.steps)return plan(saved.from,saved.to); // Atlas II
+        const legs=[];
+        for(const [key,back,lo,hi,minutes] of saved.steps){
+            if(key==='town'){
+                legs.push({kind:'town',km:back,minutes});
+                continue;
+            }
+            const edge=full(key,back);
+            if(!edge || !road(edge.from,edge.to) || !(0<=lo && lo<hi && hi<=1) || !(minutes>0))return;
+            legs.push(fragment(edge,lo,hi,minutes));
+        }
+        return itinerary(saved.from,saved.to,legs);
+    }
+    function turn(saved,original,to){
+        const b=end(s,to);
+        if(!b.city)return;
+        let spent=saved.paid;
+        for(const leg of original.legs){
+            if(spent>leg.minutes){spent-=leg.minutes;continue;}
+            if(leg.kind!=='road')return;
+            const edge=full(leg.index,leg.reverse),back=full(leg.index,!leg.reverse);
+            const first=leg.lo??0,last=leg.hi??1;
+            const pos=first+(last-first)*spent/leg.minutes;
+            // Both exits of the physical edge, even if the previous trip
+            // itself started halfway along it. Preserve paid integer minutes.
+            const exits=[
+                fragment(back,1-pos,1,Math.round(first*edge.minutes)+spent),
+                fragment(edge,pos,1,leg.minutes-spent+Math.round((1-last)*edge.minutes)),
+            ];
+            let best;
+            for(const exit of exits){
+                const tail=road(exit.to,b.city);
+                if(!tail)continue;
+                const route=itinerary(saved.at,to,[...(exit.minutes?[exit]:[]),...tail,...access(b)]);
+                if(!best || route.minutes<best.minutes)best=route;
+            }
+            return best;
+        }
+    }
     return (at,to)=>{
         const saved=s.scene?.passage;
         if(saved && saved.at===at && at===s.scene.at && knownPlace(s,to) && knownPlace(s,saved.to)){
-            const original=plan(saved.from,saved.to);
-            if(saved.to!==to){
-                // A stop at a known intermediate town (including the town
-                // of a further address) pays only the unwalked prefix.
-                const key=fixedAddress(s,to);
-                const i=key?.kind==='settlement' && original?.legs.findIndex(l=>l.to===key.id);
-                if(Number.isInteger(i) && i>=0 && signature(original)===saved.path){
-                    const prefix=original.legs.slice(0,i+1);
-                    if(sum(prefix)>=saved.paid)return itinerary(saved.from,to,prefix,saved.paid);
-                }
-                return plan(at,to);
+            const original=restore(saved);
+            if(original && original.total===saved.total && signature(original)===saved.path){
+                if(saved.to===to)return {...original,paid:saved.paid,minutes:saved.total-saved.paid};
+                const changed=turn(saved,original,to);
+                if(changed)return changed;
             }
-            // A newly learned shortcut must never reprice an interrupted trip.
-            if(original && original.total===saved.total && signature(original)===saved.path)
-                return {...original,paid:saved.paid,minutes:saved.total-saved.paid};
-            return itinerary(at,to,[{kind:'estimate',minutes:saved.total}],saved.paid);
+            // No safe geometry after an incompatible map or knowledge change.
+            if(saved.to===to)return itinerary(at,to,[{kind:'estimate',minutes:saved.total}],saved.paid);
         }
         return plan(at,to);
     };
@@ -139,6 +197,10 @@ export function routePlanner(s,content){
 export const travelPlan=(s,content,from,to)=>routePlanner(s,content)(from,to);
 const signature=plan=>plan.legs.map(l=>l.index??l.kind).join('/');
 export function passageAt(plan,at,minutes){
-    if(!plan || !minutes || plan.legs[0].kind==='dungeon')return null;
-    return {at,from:plan.from,to:plan.to,total:plan.total,path:signature(plan),paid:Math.min(plan.total,plan.paid+minutes)};
+    if(!plan || !minutes || !plan.legs.length || plan.legs[0].kind==='dungeon')return null;
+    // Keep references, never map coordinates or a copy of the atlas.
+    const steps=plan.legs.every(l=>l.kind==='road'||l.kind==='town') && plan.legs.map(l=>
+        l.kind==='town'?['town',l.km,0,1,l.minutes]:[l.index,l.reverse,l.lo??0,l.hi??1,l.minutes]);
+    return {at,from:plan.from,to:plan.to,total:plan.total,path:signature(plan),paid:Math.min(plan.total,plan.paid+minutes),
+        ...(steps?{steps}:{})};
 }

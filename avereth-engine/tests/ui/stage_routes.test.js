@@ -119,3 +119,39 @@ for(const pulse of [true,false])test('Interrupted free-text GO, reload and conti
     assert.equal(g.state().clock.minute-start,total);
     c.rules.pulse.force=null;
 });
+
+test('Atlas III · reverse from a saved bend, turn again, book only the remaining arc',async()=>{
+    const g=await sample(),start=g.state().clock.minute;
+    const dest='town.matwick',home='loc.alderwatch';
+    inject(g,[address('town.raft-end'),address(dest)]);
+    try{
+        c.rules.pulse.force={open:true,kind:'danger'};
+        const halt=async id=>{
+            await say(g,'I head for '+id,{type:'go',to:id});
+            assert.equal(outcomeOf(g).auth.go.halt,'road');
+            await g.reply('The road is cut.',{expected:{1:{arrived:false,at:null,with:null}},deltas:[]});
+            g.chat=JSON.parse(JSON.stringify(g.chat));
+            return foldChat(g.chat).state;
+        };
+        let s=await halt(dest);
+        assert.equal(option(s,home).minutes,87);
+        assert.equal(option(s,to).minutes,27);
+        assert.equal(option(s,'town.raft-end').minutes,28);
+        const reverse=ride(s,home);
+        assert.deepEqual(reverse.points.slice(1),[[957,630],[890,596]]);
+        assert.ok(Math.abs(reverse.points[0][0]-(957+27))<1e-6);
+        delete s.scene.passage.steps; // prior save format
+        assert.equal(option(s,to).minutes,27);
+        s=await halt(home);
+        assert.equal(s.clock.minute-start,130);
+        assert.equal(option(s,home).minutes,44);
+        assert.equal(option(s,to).minutes,16);
+        assert.equal(option(s,dest).minutes,131);
+        c.rules.pulse.force={open:false};
+        await say(g,'I return to Alderwatch.',{type:'go',to:home});
+        await g.reply('You enter Alderwatch.',{expected:{1:{arrived:true,at:home,with:null}},deltas:[]});
+        assert.equal(g.state().scene.at,home);
+        assert.equal(g.state().clock.minute-start,174);
+        assert.equal(g.state().scene.passage,undefined);
+    }finally{c.rules.pulse.force=null;}
+});

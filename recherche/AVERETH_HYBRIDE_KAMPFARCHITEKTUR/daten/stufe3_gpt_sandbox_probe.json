@@ -1,0 +1,185 @@
+{
+ "candidate": "experiment/combat-commentary @ 9b011d93",
+ "sandbox": "SillyTavern 1.19.1, isolierte Sandbox, Mock-Antworten; Kommentar-Mock mit 3 s Verzögerung, kein Modell",
+ "checks": {
+  "commentOneCall": true,
+  "commentLocalBooked": true,
+  "commentAbovePanel": true,
+  "commentCompact": true,
+  "commentFactsOnly": true,
+  "commentBesideFilm": true,
+  "commentReload": true,
+  "commentRegenerate": true,
+  "commentEnd": true,
+  "commentNotToNarrator": true,
+  "commentNotInHistory": true,
+  "commentFailSoft": true,
+  "adaptiveQuietRound": true,
+  "adaptiveBossTold": true,
+  "adaptiveLastCommented": true,
+  "adaptiveEndTold": true,
+  "noKeyInBrowser": true,
+  "noUnexpectedBrowserError": true
+ },
+ "details": {
+  "commentary-r1": {
+   "ms": {
+    "booked": 696,
+    "film": 1116,
+    "answered": 4565,
+    "idle": 7161
+   },
+   "narrator": 0,
+   "extract": 0,
+   "comment": 1,
+   "all": 1,
+   "commentTokens": [
+    566
+   ],
+   "narratorTokens": [],
+   "panel": "*Arcane light rolled over the reeds; a gnasher thrashed and went still while Sera loosed and Dann pressed in, mail flashing wet.*\n\n```\n[SYSTEM // COMBAT — local round, short commentary]\nCOMBAT START\nR1: Alaric Arcane Wave -> Gnasher Lizard B 27, Gnasher Lizard C 25, Gnasher Lizard D 26 (MP 72->58) · down: Gnasher Lizard A\nR2: down: Gnasher Lizard C, Gnasher Lizard B\nAlaric 80/80 HP · MP 58/72 · STA 100/100 — his side: Sera 100/100, Dann Weaver 65/100 — foes: Gnasher Lizard D 10/36\nEvery step: the stage, Zugbilanz.\n```",
+   "colour": null,
+   "fighters": [
+    "- Alaric (the player's character): a mage, Starter Arcane Staff; now unhurt",
+    "- Sera (at his side): adventurer, woman with a bow; now unhurt",
+    "- Dann Weaver (at his side): adventurer, wiry man; now wounded",
+    "- Gnasher Lizard A (foe): gnasher lizard, Aquatic predator, bite; now dead",
+    "- Gnasher Lizard C (foe): gnasher lizard, Aquatic predator, bite; now dead",
+    "- Gnasher Lizard D (foe): gnasher lizard, Aquatic predator, bite; now badly wounded",
+    "- Gnasher Lizard B (foe): gnasher lizard, Aquatic predator, bite; now dead"
+   ]
+  },
+  "commentary-reload": {},
+  "commentary-regenerate": {},
+  "commentary-r2": {
+   "ms": {
+    "booked": 723,
+    "film": 1235,
+    "answered": 4894,
+    "idle": 7652
+   },
+   "narrator": 0,
+   "extract": 0,
+   "comment": 1,
+   "all": 1,
+   "commentTokens": [
+    436
+   ],
+   "narratorTokens": [],
+   "panel": "*The last gnasher sank into the churned water and lay still; the millpond quieted, ripples running out against the sluice.*\n\n```\n[SYSTEM // COMBAT — local round, short commentary]\nR2: Alaric Arcane Wave -> Gnasher Lizard D 10 † (MP 58->44)\nCOMBAT END — Gnasher Lizard A defeated, Gnasher Lizard C defeated, Gnasher Lizard B defeated, Gnasher Lizard D defeated · +104 XP → XP 4/200\nLOOT: F-Rank Gnasher Lizard Scale ×11, F-Rank Gnasher Lizard Tooth ×9\nSKILL +18 PP Arcane Wave → P1 18/75\nLEVEL UP → Level 2 (+5 free Stat Points) · spend them with #assign <STAT> <n>, e.g. #assign INT 3 WIL 2\nAlaric 80/80 HP · MP 44/72 · STA 100/100\nFight time: 1 min (2 rounds)\nEvery step: the stage, Zugbilanz.\n```",
+   "colour": null
+  },
+  "commentary-told-after": {
+   "narrator": 1,
+   "narratorTokens": [
+    14671
+   ],
+   "panel": null,
+   "colour": null,
+   "since": true,
+   "commentInHistory": false,
+   "panelsInHistory": 0
+  },
+  "commentary-empty": {
+   "ms": {
+    "booked": 640,
+    "film": 1182,
+    "answered": 5010,
+    "idle": 7866
+   },
+   "narrator": 0,
+   "extract": 0,
+   "comment": 1,
+   "all": 1,
+   "commentTokens": [
+    566
+   ],
+   "narratorTokens": [],
+   "panel": "```\n[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nR1: Alaric Arcane Wave -> Gnasher Lizard B 27, Gnasher Lizard C 25, Gnasher Lizard D 26 (MP 72->58) · down: Gnasher Lizard A\nR2: down: Gnasher Lizard C, Gnasher Lizard B\nAlaric 80/80 HP · MP 58/72 · STA 100/100 — his side: Sera 100/100, Dann Weaver 65/100 — foes: Gnasher Lizard D 10/36\nEvery step: the stage, Zugbilanz.\n```",
+   "colour": null
+  },
+  "adaptive-s07-r1": {
+   "ms": {
+    "booked": 1500,
+    "film": 2094,
+    "answered": 2226,
+    "idle": 5902
+   },
+   "narrator": 0,
+   "extract": 0,
+   "comment": 0,
+   "all": 0,
+   "commentTokens": [],
+   "narratorTokens": [],
+   "panel": "```\n[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nR1: Alaric Flame Lance -> Ossuary Lord 161 (MP 451->437)\nAlaric 224/275 HP · MP 437/472 · STA 100/100 — his side: Ossen 51/155 — foes: Ossuary Lord 272/540\nEvery step: the stage, Zugbilanz.\n```",
+   "colour": null
+  },
+  "adaptive-s07-r2": {
+   "ms": {
+    "booked": 1402,
+    "film": 2212,
+    "answered": 3169,
+    "idle": 8690
+   },
+   "narrator": 1,
+   "extract": 1,
+   "comment": 0,
+   "all": 2,
+   "commentTokens": [],
+   "narratorTokens": [
+    14425
+   ],
+   "panel": null,
+   "colour": null
+  },
+  "adaptive-s09-r1": {
+   "ms": {
+    "booked": 966,
+    "film": 1514,
+    "answered": 5080,
+    "idle": 7565
+   },
+   "narrator": 0,
+   "extract": 0,
+   "comment": 1,
+   "all": 1,
+   "commentTokens": [
+    566
+   ],
+   "narratorTokens": [],
+   "panel": "*Arcane light rolled over the reeds; a gnasher thrashed and went still while Sera loosed and Dann pressed in, mail flashing wet.*\n\n```\n[SYSTEM // COMBAT — local round, short commentary]\nCOMBAT START\nR1: Alaric Arcane Wave -> Gnasher Lizard B 27, Gnasher Lizard C 25, Gnasher Lizard D 26 (MP 72->58) · down: Gnasher Lizard A\nR2: down: Gnasher Lizard C, Gnasher Lizard B\nAlaric 80/80 HP · MP 58/72 · STA 100/100 — his side: Sera 100/100, Dann Weaver 65/100 — foes: Gnasher Lizard D 10/36\nEvery step: the stage, Zugbilanz.\n```",
+   "colour": null
+  },
+  "adaptive-s09-r2": {
+   "ms": {
+    "booked": 929,
+    "film": 1364,
+    "answered": 1970,
+    "idle": 5531
+   },
+   "narrator": 1,
+   "extract": 1,
+   "comment": 0,
+   "all": 2,
+   "commentTokens": [],
+   "narratorTokens": [
+    14563
+   ],
+   "panel": null,
+   "colour": null
+  },
+  "sizes": {
+   "narrator": [
+    14671,
+    14425,
+    14563
+   ],
+   "comment": [
+    566,
+    436,
+    566
+   ]
+  }
+ },
+ "pageErrors": []
+}

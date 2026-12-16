@@ -18,5 +18,7 @@
 | `stufe3_kommentar_ende.json` | wo die Ersparnis liegt: Summen je Variante plus die gerechnete Variante „`adaptive` mit erzählten Enden“; erzählte und kommentierte Kampfenden; Eingaben ohne C mit verlorenem Weltbeitrag aus der Prosa (mit Zeilen) | Replay + kontrafaktisch (X-Beiträge aus `kampfregie_replay_zeilen.json`) |
 | `stufe3_sandbox_probe.json` | SillyTavern-Probe `kommentar_probe.mjs` auf `27c9fdc6`: 18 Prüfungen, je Zug Zeiten (gebucht, Film, Panel, Ruhe), Aufrufe, Größen von Kommentar- und Erzählerauftrag, Kommentarfakten, Farbzeile; dazu die Stufe-2-Probe als Regression (32/32) | gemessen (Mock, Kommentar mit 3 s Verzögerung, n = 1) |
 | `stufe3_gezielte_tests.txt` | Kampfregie-Tests (35/35), 38 Nachbardateien (485/492, 7 auf `c610c7bb` identisch), Sandbox, Äquivalenz der Stimmentabelle | gemessen |
+| `stufe3_gpt_sandbox_probe.json` | SillyTavern-Probe `kommentar_probe.mjs` nach dem GPT-Gegenreview (`9b011d93`): 18 Prüfungen, Zeiten, Panel mit neuer Überschrift, Kämpferzeilen des Kommentarauftrags ([11](../11_KAMPFFORSCHUNG3_GEGENREVIEW_UND_ABSCHLUSS.md)) | gemessen (Mock, n = 1) |
+| `stufe3_gpt_gezielte_tests.txt` | Kampftests 38/38, Gegenproben, Kontextvergleich nach dem GPT-Gegenreview | gemessen |
 
 Die Quell-Aufnahmen bleiben an ihrem Ort (`testrun_10b/openrouter-20261216-ui-naturtest/`, `avereth-engine/tests/v4/fixtures/`). `pilot.gz` ist ausgeschlossen (identisches Präfix von `ivo.gz`).

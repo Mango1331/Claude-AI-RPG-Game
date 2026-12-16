@@ -2,7 +2,7 @@
 
 **Forschungsbericht · 16.12.2026 · Basis .302 (`experiment/211-openrouter-helper-single-runner` @ `8a79798b`)**
 **Experimentierbranch:** `experiment/hybrid-combat-architecture` @ `c610c7bb` (Prototyp, zweite Stufe nach dem GPT-Gegenreview, nicht integriert; erste Stufe `796b7155`)
-**Kampfforschung III:** `experiment/combat-commentary` @ `27c9fdc6` (Kampfkommentar und adaptive Narration, abgeleitet von `c610c7bb`, nicht integriert)
+**Kampfforschung III:** `experiment/combat-commentary` @ `9b011d93` (Kampfkommentar und adaptive Narration, abgeleitet von `c610c7bb`, nach dem GPT-Gegenreview korrigiert; bevorzugter Integrationskandidat, nicht integriert)
 
 Keine bezahlten Modellaufrufe, keine Integration in den Produktbranch, keine Replay-Migration, keine vollständige historische Testsuite. Handelsforschung und selektive Kontextübernahme sind nicht berührt. Alle Empfehlungen sind Vorschläge für die **unabhängige GPT-Gegenprüfung** und die **Entscheidung des Nutzers**.
 
@@ -61,11 +61,23 @@ Keine bezahlten Modellaufrufe, keine Integration in den Produktbranch, keine Rep
    - Restbefund Kampfzeit bestätigt und behoben: Die Engine bucht in jedem Modus, X-Zeit in gefochtenen Runden wird abgelehnt.
    - Prüfung: 35/35 Kampfregie-Tests, 485/492 Nachbartests (7 vorbestehend, auf `c610c7bb` identisch), SillyTavern 18/18 und Regression 32/32. **Erzählqualität und Geschwindigkeit des Kommentars sind nicht natürlich validiert.**
 
-**Empfehlung** (Stand nach Kampfforschung III, [10 §8](10_KAMPFFORSCHUNG3_KOMMENTAR_UND_ADAPTIVE_NARRATION.md#8-empfehlung)):
+10. **Abschluss der Kampfforschung III nach dem GPT-Gegenreview** ([11](11_KAMPFFORSCHUNG3_GEGENREVIEW_UND_ABSCHLUSS.md)):
+   - Kampfzeit: Eine erzählte Antwort nach einem unerzählt beendeten Kampf verrechnet ihre Zeit zuerst gegen dessen gebuchte Minuten; Handlungen danach buchen weiter.
+   - Soziale Erkennung auch für Kämpfe, die in einer Eingabe beginnen und enden.
+   - Kein Kommentar erreicht mehr den Erzähler; er erhält nur bestätigte Kampfdaten.
+   - Aussehen von Personen ohne veraltete Situation; Quittung mit Kommentar heißt „short commentary“.
+   - 38/38 Kampftests mit zwei Gegenproben, SillyTavern 18/18.
+   - **`adaptive` ist der bevorzugte Integrationskandidat**; gewöhnliche Monsterjagden enden kommentiert (E19 entschieden).
+
+**Empfehlung** (Stand nach dem Abschluss, [11 §4](11_KAMPFFORSCHUNG3_GEGENREVIEW_UND_ABSCHLUSS.md#4-abschluss-der-kampfforschung-iii); Herleitung in [10 §8](10_KAMPFFORSCHUNG3_KOMMENTAR_UND_ADAPTIVE_NARRATION.md#8-empfehlung)):
+- **`adaptive` wird bevorzugter künftiger Standard**, `narrated` und `mechanical` bleiben erhalten. Integration in einem gesonderten Auftrag; bis dahin starten die Experimentierbuilds mit `narrated`.
+- Spielgefühl, Erzählqualität und Wartezeit des blockierenden Kommentars werden im Spiel beobachtet.
+- Vor einer Integration: Kanonregel zur unerzählten Kampfrunde mit drei Stimmen (E3), Entscheidung zu den benannten Verlusten (E11) und zur Kampferinnerung in allen Modi (E16). Kompakte Quittung (E8) und Kampfzeit (E4) sind seit Stufe 2 umgesetzt ([09 §8](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#8-entscheidungen-dieser-stufe-und-neue-fragen)).
+
+*Frühere Empfehlung (Kapitel 10, vor der Entscheidung des Nutzers):*
 - **Standard bleibt `narrated`**, bis Naturtest, GPT-Gegenreview und Freigabe vorliegen (so sind auch beide Experimentierbuilds eingestellt).
 - Persönlichen Naturtest mit Blöcken `narrated` → `hybrid` → `adaptive` durchführen; `hybrid_strict` als optionalen kurzen Block. `hybrid` und `adaptive` unterscheiden sich genau an den nicht sozialen Wendepunkten, so zeigt der Test, was der Kommentar wert ist.
 - Danach: Tragen kommentierte Routine-Enden, wird `adaptive` Standardkandidat, sonst `hybrid`; der Kommentar wird dann zurückgezogen. Spielerseitig bleiben `narrated`, der Gewinner und `mechanical`.
-- Vor einer Integration: Kanonregel zur unerzählten Kampfrunde (E3), Entscheidung zu den benannten Verlusten (E11) und zur Kampferinnerung in allen Modi (E16). Kompakte Quittung (E8) und Kampfzeit (E4) sind seit Stufe 2 umgesetzt ([09 §8](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#8-entscheidungen-dieser-stufe-und-neue-fragen)).
 
 ## Inhalt
 
@@ -81,6 +93,7 @@ Keine bezahlten Modellaufrufe, keine Integration in den Produktbranch, keine Rep
 | [08 Prüfung](08_PRUEFUNG.md) | adversariale Prüfung des Prototyps, der Zahlen und des Berichts (zwei Runden), alle Befunde mit Urteil und Stand |
 | [09 Zweite Stufe](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md) | GPT-Gegenreview: Korrekturen (Antwortende lokal, Beuteschutz, eine Quelle, Kappe), Spielgefühl (Quittung, Länge, Kampfzeit, Erinnerung), Schnittstellen, Prüfresultate aller vier Modi in SillyTavern |
 | [10 Kampfforschung III](10_KAMPFFORSCHUNG3_KOMMENTAR_UND_ADAPTIVE_NARRATION.md) | Kompakter Kampfkommentar und adaptive Narration: Machbarkeit in SillyTavern, Stimmentabelle, Vergleich der fünf Varianten, wo die Ersparnis liegt, Kampfzeit in allen Modi, Bewertung, Empfehlung, E18–E24 |
+| [11 Abschluss III](11_KAMPFFORSCHUNG3_GEGENREVIEW_UND_ABSCHLUSS.md) | GPT-Gegenreview: Kampfzeit nach unerzähltem Ende, soziale Erkennung in einer Eingabe, nur bestätigte Daten an den Erzähler, Kommentarqualität; Stand der Entscheidungen, Integrationskandidat |
 | [SICHTUNG.html](SICHTUNG.html) | Sichtung der Sandbox-Screenshots |
 | [daten/](daten/README.md) · [werkzeuge/](werkzeuge/README.md) · [analyse/](analyse/README.md) | maschinenlesbare Ergebnisse, Offline-Skripte, Arbeitsnotizen R1–R8 |
 
@@ -98,6 +111,6 @@ Keine bezahlten Modellaufrufe, keine Integration in den Produktbranch, keine Rep
 | Branch | Stand | Rolle |
 |---|---|---|
 | `experiment/hybrid-combat-architecture` | `c610c7bb` (Stufe 2), siehe [09 §10](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#10-stand-des-experimentierbranchs); Stufe 1 `796b7155`, siehe [08](08_PRUEFUNG.md#stand-des-experimentierbranchs) | Prototyp, Rückfalllösung |
-| `experiment/combat-commentary` | `27c9fdc6`, siehe [10 §10](10_KAMPFFORSCHUNG3_KOMMENTAR_UND_ADAPTIVE_NARRATION.md#10-stand-des-experimentierbranchs) | Kampfforschung III (Kommentar, adaptiv, Kampfzeit) |
+| `experiment/combat-commentary` | `9b011d93`, siehe [11 §4](11_KAMPFFORSCHUNG3_GEGENREVIEW_UND_ABSCHLUSS.md#4-abschluss-der-kampfforschung-iii); `27c9fdc6` siehe [10 §10](10_KAMPFFORSCHUNG3_KOMMENTAR_UND_ADAPTIVE_NARRATION.md#10-stand-des-experimentierbranchs) | Kampfforschung III, bevorzugter Integrationskandidat |
 | `experiment/211-openrouter-helper-single-runner` | `8a79798b` (.302) | Basis, unverändert |
 | Handels- und Kontext-Branches | unverändert | nicht berührt |

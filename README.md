@@ -2,6 +2,8 @@
 
 **Aktueller Einstieg:** [Projektstand und nächste Entscheidung](03_AKTUELLER_PROJEKTSTAND.md). Die [Startnachricht für einen neuen GPT-Chat](#einstieg-eines-neuen-gpt-chats) steht unten zum Kopieren bereit. Den tatsächlichen Arbeitsstand immer anhand der Remote-HEADs bestätigen. Für den Einstieg nur 03 und den GPT-Kurzeinstieg in 01 lesen; die übrigen Links sind Nachschlagewerke.
 
+**[Ausrüstungsforschung abgeschlossen](recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md)** · ENT-495–498 · Designrichtung freigegeben. Gemeinsamer Fachplan mit Kampf und Handel steht aus. Keine Produktbeauftragung.
+
 **16.12.2026 · A0 .302 · [`8a79798b`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/8a79798b)** · Auf .301 nur zwei Übernahmen aus der abgeschlossenen [Kontext- und Modellforschung](recherche/AVERETH_KONTEXT_MODELLARCHITEKTUR/07_FORTSETZUNG.md): Narrator-Streaming in den drei Presets und ein Erinnerungsfilter, der bedeutungslose Wegbefehle nicht mehr als Erinnerung an den Erzähler gibt. Gezielte Kontext- und Streaming-Schutztests grün, keine Modellaufrufe. [ST-Einstellungen für den persönlichen Test](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/experiment/211-openrouter-helper-single-runner/avereth-engine/docs/BUILD_302_STREAMING_ERINNERUNG.md). GLM-5.3-Flash `low` bleibt für alle Rollen Standard.
 
 **16.12.2026 · A0 .301 · [`c5ba68ec9`](recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md)** · Spielbühne, Animationen, Reise-Navi und Atlas II/III mit Technik und Questgenerierung aus .300 integriert. 173 gezielte Tests und 14 isolierte SillyTavern-Prüfungen bestanden. GPT-Gegenreview der Integration und persönliche Spielfreigabe stehen aus.

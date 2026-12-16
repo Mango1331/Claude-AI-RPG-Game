@@ -1190,12 +1190,12 @@
 ### MON-06 · Bossloot-Erweiterungen: Schatzkammer/Hort, benannte Unikate, Passive Stone ab E, höherer Rang, menschliche Elite
 
 - **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Nutzer (Bossloot U1–U11) (eigener E+-Fachplan) · **Forschung:** E/G
-- **Beobachtung:** Forschung G: Hort als seltenes Dungeon-Zyklusmerkmal (G04: ≈ 22 cp Mehrwert je Zyklus bei 30 % Merkmalschance) und benannte Unikate über PROG-15.
+- **Beobachtung:** Forschung G: Hort als seltenes Dungeon-Zyklusmerkmal (G04: ≈ 22 cp Mehrwert je Zyklus bei 30 % Merkmalschance) und benannte Unikate über PROG-15. ENT-495 sieht Bossbelohnungen für Ausrüstungseffekte vor. Die übrigen Erweiterungen bleiben zurückgestellt.
 - **Codebelege (.276 `cd5a9536`, `avereth-engine/`):** `src/v4/commands.js:1285–1286`
 - **Quellenhinweise aus Bericht D:** Bossloot-Varianten C/E, Plan Z. 377–382
 - **Aliase:** `REG:MON-06`, `HIS:IK-E12`
 - **Historische Kennungen:** `FPBOSS.hort`, `FPBOSS.U8`, `FPBOSS.unikate`
-- **Siehe:** [MON-02](#mon-02), [PROG-08](#prog-08), [PROG-15](#prog-15), [QUEST-04](#quest-04), [ENT-158](#ent-158)
+- **Siehe:** [MON-02](#mon-02), [PROG-08](#prog-08), [PROG-15](#prog-15), [QUEST-04](#quest-04), [ENT-158](#ent-158), [ENT-495](#ent-495)
 - **Belege:** [Bericht D §3 (MON-06)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Bericht HIS §4 (IK-E12)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Forschung G (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md) · [Forschung G Prototyp G04](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g04_dungeon_zyklusmerkmale.json) · [Bestätigte Forschung-G-Entscheidung](../recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g11)
 
 <a name="mon-07"></a>
@@ -1281,7 +1281,7 @@
 - **Quellenhinweise aus Bericht D:** Analyse .195, Bossloot-Gegenreview Z. 71
 - **Aliase:** `REG:PROG-03`
 - **Historische Kennungen:** `S2111.ruestkalib`, `R195.schild`
-- **Siehe:** [PROG-02](#prog-02), [ENT-103](#ent-103), [PROG-13](#prog-13), [ENT-364](#ent-364), [ENT-373](#ent-373), [ENT-374](#ent-374)
+- **Siehe:** [PROG-02](#prog-02), [ENT-103](#ent-103), [PROG-13](#prog-13), [ENT-364](#ent-364), [ENT-373](#ent-373), [ENT-374](#ent-374), [ENT-496](#ent-496)
 - **Belege:** [E-Fachentscheidungen](../recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md) · [Bericht D §3 (PROG-03)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-R2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-r2) · [Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung](../recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression) · [Abnahme .281 (konsolidierte Implementierung)](../recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md) · [Nutzerentscheidungen S1–S15 (GR1)](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323)
 
 <a name="prog-04"></a>
@@ -1425,16 +1425,16 @@
 
 <a name="prog-15"></a>
 
-### PROG-15 · Unikatmerkmal im gemeinsamen Effektvokabular (einzigartige Ausrüstung)
+### PROG-15 · Ausrüstungseffekte nach Qualität und Herkunft einschließlich Unikaten
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung G, 30.11.2026) (G5-B, G6-B; Zielrichtung, keine Implementierungsfreigabe) · **Forschung:** G/J
-- **Offener Rest:** Erste F/E-Einführung: Ein Stück aus außergewöhnlicher Herkunft (Trophäen-Anfertigung, Weltanker, Hort) trägt höchstens ein Merkmal aus dem vorhandenen Effektvokabular (core_stat_bonus nur always, stat_bonus, max_bonus, cost_reduction, resist; Bedingungen wie Passive) mit Budget ordinary bzw. rare; als weitere Quelle in effectSources neben Passiven und Klassenmerkmal unter den gemeinsamen Gesamtgrenzen; nur getragen wirksam. Trophäen-Unikate durch Weltinhalt begrenzt (heute höchstens fünf Erstsieg-Rollen). Höhere Ränge später gesondert entscheiden. Echte Ausrüstungspfade (An-/Ablegen, Tausch, Weitergabe, Kampf, Ressourcen, Caps) prüfen.
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Abschluss Ausrüstungsforschung, 16.12.2026) (Erweiterte Designrichtung, keine Implementierungsfreigabe. Frühere Entscheidungen siehe Verweise.) · **Forschung:** G/J
+- **Offener Rest:** F/E nach ENT-495/496. Auch reguläre Ausrüstung kann Effekte tragen. Für besondere Einzelstücke gilt weiterhin das bisherige Budget. Bisherige Unikatregel: Ein Stück aus außergewöhnlicher Herkunft (Trophäen-Anfertigung, Weltanker, Hort) trägt höchstens ein Merkmal aus dem vorhandenen Effektvokabular (core_stat_bonus nur always, stat_bonus, max_bonus, cost_reduction, resist; Bedingungen wie Passive) mit Budget ordinary bzw. rare; als weitere Quelle in effectSources neben Passiven und Klassenmerkmal unter den gemeinsamen Gesamtgrenzen; nur getragen wirksam. Trophäen-Unikate durch Weltinhalt begrenzt (heute höchstens fünf Erstsieg-Rollen). Höhere Ränge später gesondert entscheiden. Echte Ausrüstungspfade (An-/Ablegen, Tausch, Weitergabe, Kampf, Ressourcen, Caps) prüfen.
 - **Beobachtung:** G06: effectErrors validiert 4/4 sinnvolle und lehnt 4/4 falsche Merkmale ab; passiveTotals hält die Gesamtgrenze bei zusätzlichem Unikat. G06 simuliert Effektquelle über Passivenstruktur, keine vollständige Ausrüstungsintegration; sein Caps-Beispiel enthält zwei Effekte an einem simulierten Stück. Forschung J: wachsendes Erbstück widerspricht G5-B („fest bei Entstehung“); Alternative Umarbeitung = neue Entstehung G §5 vor Unikaten S3/B7 gemeinsame Ausrüstungstransformation mit vollständigem Profil, keine Neugenerierung/Verluste bei Loot/Tausch. B14 keine Verschmelzung verschiedener besonderer Merkmale. .281 (Etappe 6): Der Profilpfad hält spätere Merkmalsfelder über Besitzwechsel; G-K1 nicht gebaut.
-- **Bedingung:** Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend. mit HANDEL-08/HANDEL-09 und E-Wirtschaftsfachplan.
+- **Bedingung:** Gemeinsamer Fachplan nach ENT-498. Umsetzung nicht beauftragt.
 - **Leitplanke:** Keine parallele Bonusengine (Kanon §8), keine freien Modellwirkungen, kein Neu-Würfeln, kein Lootbox-Mechanismus (ENT-22); Merkmal bei Entstehung fest.
 - **Codebelege (.276 `cd5a9536`, `avereth-engine/`):** `src/passives.js:81 effectErrors, :161 effectSources, :170 passiveTotals` · `content/gear.json instances.quality`
-- **Siehe:** [MON-06](#mon-06), [HANDEL-08](#handel-08), [HANDEL-09](#handel-09), [PROG-03](#prog-03), [PROG-04](#prog-04), [ENT-22](#ent-22), [ENT-152](#ent-152), [ENT-153](#ent-153), [ENT-240](#ent-240), [ENT-364](#ent-364), [ENT-366](#ent-366)
-- **Belege:** [Ausrüstungsforschung .302 · Varianten einschließlich der oberen beiden Qualitäten, Sichtung und offene Entscheidungen](../recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/README.md) · [Forschung G (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md) · [Forschung G Prototyp G06 (Unikate unter Caps)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g06_unikat_caps.json) · [Forschung G Prototyp G05 (Materialfluss)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g05_materialfluss.json) · [Nutzerentscheidung und GPT-Gegenreview](../recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g5) · [Forschung J, Registervorschlag und Belegzuordnung](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j) · [Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung](../recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression) · [Abnahme .281 (konsolidierte Implementierung)](../recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md)
+- **Siehe:** [MON-06](#mon-06), [HANDEL-08](#handel-08), [HANDEL-09](#handel-09), [PROG-03](#prog-03), [PROG-04](#prog-04), [ENT-22](#ent-22), [ENT-152](#ent-152), [ENT-153](#ent-153), [ENT-240](#ent-240), [ENT-364](#ent-364), [ENT-366](#ent-366), [ENT-495](#ent-495), [ENT-496](#ent-496), [ENT-497](#ent-497), [ENT-498](#ent-498)
+- **Belege:** [Ausrüstungsforschung · Gegenreview und Nutzerentscheidungen](../recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md) · [Ausrüstungsforschung .302 · Varianten einschließlich der oberen beiden Qualitäten, Sichtung und offene Entscheidungen](../recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/README.md) · [Forschung G (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md) · [Forschung G Prototyp G06 (Unikate unter Caps)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g06_unikat_caps.json) · [Forschung G Prototyp G05 (Materialfluss)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g05_materialfluss.json) · [Nutzerentscheidung und GPT-Gegenreview](../recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g5) · [Forschung J, Registervorschlag und Belegzuordnung](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j) · [Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung](../recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression) · [Abnahme .281 (konsolidierte Implementierung)](../recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md)
 
 <a name="prog-16"></a>
 
@@ -1827,14 +1827,14 @@
 
 ### HANDEL-08 · Handwerk/Crafting aus Trophäen und Materialien
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung G, 30.11.2026) (G6-B Zielrichtung, konkrete Mechanik nicht freigegeben) · **Forschung:** E/G
-- **Offener Rest:** nur als spätere Erweiterung erwähnt, kein Fachplan W6 als langfristige Wirtschaftsrichtung: Materialien/Trophäen später für glaubwürdige freiwillige Anfertigung/Dienste. Keine konkrete Craftingmechanik freigegeben. Freiwillige Anfertigung mit Materialverbrauch, Preis, Zeit und Übergabe; keine Grindvorgabe.
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Abschluss Ausrüstungsforschung, 16.12.2026) (Erweiterte Designrichtung, keine Implementierungsfreigabe. Frühere Entscheidungen siehe Verweise.) · **Forschung:** E/G
+- **Offener Rest:** Freiwillige Anfertigung mit Materialverbrauch, Preis, Zeit und Übergabe ohne Grindvorgabe. In größeren Städten geeignete Handwerker mit besonderen Bestellungen und gegebenenfalls Ausführungs- oder Merkmalswahl. Langfristig erlernbares Schmieden und Verzaubern sowie eigene Herstellung, Verbesserung und Verzauberung ermöglichen. Rezepte, Stufen und Formeln offen.
 - **Beobachtung:** Forschung G: freiwillige Anfertigung bei Handwerkern bestätigt (G6-B); G05: Material je Räumung 8–55 cp, zwei bis drei Räumungen je Stück lediglich Simulationshypothese, keine Grindvorgabe; Trophäen-Unikate über PROG-15. G §5: vor Crafting/Anfertigung gemeinsame Ausrüstungsprofil- und Bestandspfade E1 prüfen; Herkunft und echte Materialmengen erhalten.
 - **Bedingung:** Eigene Fachplanung G/E nach tatsächlicher Kaufkraft; keine verpflichtende Geldsenke.
 - **Aliase:** `INV:H-E12`
 - **Historische Kennungen:** `FPBOSS.handwerk`
-- **Siehe:** [ENT-109](#ent-109), [HANDEL-09](#handel-09), [PROG-15](#prog-15), [ENT-153](#ent-153)
-- **Belege:** [Bossloot §8](../patch_plans_10b/FACHPLAN_BOSSLOOT_BESONDERE_BELOHNUNGEN.md) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-W1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-w1) · [Forschung E Beleg 5](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/05_WIRTSCHAFT_UND_BELOHNUNGEN.md) · [Forschung G (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md) · [Forschung G Prototyp G05](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g05_materialfluss.json) · [Bestätigte Forschung-G-Entscheidung](../recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g6) · [Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung](../recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression)
+- **Siehe:** [ENT-109](#ent-109), [HANDEL-09](#handel-09), [PROG-15](#prog-15), [ENT-153](#ent-153), [ENT-497](#ent-497), [ENT-498](#ent-498)
+- **Belege:** [Ausrüstungsforschung · Gegenreview und Nutzerentscheidungen](../recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md) · [Bossloot §8](../patch_plans_10b/FACHPLAN_BOSSLOOT_BESONDERE_BELOHNUNGEN.md) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-W1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-w1) · [Forschung E Beleg 5](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/05_WIRTSCHAFT_UND_BELOHNUNGEN.md) · [Forschung G (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md) · [Forschung G Prototyp G05](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g05_materialfluss.json) · [Bestätigte Forschung-G-Entscheidung](../recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g6) · [Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung](../recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression)
 
 <a name="handel-09"></a>
 
@@ -4216,7 +4216,7 @@
 
 - **Art:** festgelegt · **Entscheider:** Nutzer (Forschung G, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung G)
 - **Inhalt/Grund:** G1-B: Außergewöhnliche mechanisch wertvolle Entdeckungen an stabile Weltidentitäten binden (Seed, Ort/Population/Dungeon). PULSE liefert Hinweise und seltene erzählerische Spielarten, würfelt die Besonderheit nicht neu. Keine Pity-Timer oder neue Farmchance durch Umbenennung/Erfinden von Gebieten. Bestehende zufällige Beute und Bossbelohnungen bleiben. Beschlossene Zielrichtung, keine Implementierungsfreigabe. Teilweise in .281 (Etappe 10: seltene erzählerische Spielart rare_cue, nie Wertvolles); weltverankerte Besonderheiten erst mit G-M1. GPT-Diffreview und natürliche Abnahme ausstehend.
-- **Siehe:** [WELT-24](#welt-24), [MON-07](#mon-07), [ENT-05](#ent-05), [ENT-22](#ent-22), [ENT-68](#ent-68)
+- **Siehe:** [WELT-24](#welt-24), [MON-07](#mon-07), [ENT-05](#ent-05), [ENT-22](#ent-22), [ENT-68](#ent-68), [ENT-495](#ent-495)
 - **Belege:** [Nutzerentscheidung und GPT-Präzisierung G1](../recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g1) · [Forschung G (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md) · [Abnahme .281 (konsolidierte Implementierung)](../recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md)
 
 <a name="ent-149"></a>
@@ -4251,8 +4251,8 @@
 ### ENT-152 · Unikatmerkmale unter bestehenden gemeinsamen Effektgrenzen
 
 - **Art:** festgelegt · **Entscheider:** Nutzer (Forschung G, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung G)
-- **Inhalt/Grund:** G5-B: Für erste F/E-Einführung höchstens ein kleines Merkmal aus bestehendem Effektvokabular, fest bei Entstehung, getragen wirksam; gemeinsame Caps. Keine parallele Bonusengine oder freie Modellwerte. Höhere Ränge später gesondert entscheiden, keine dauerhafte universelle Beschränkung oder D+-Freigabe. Echte Ausrüstungspfade inklusive An-/Ablegen, Tausch, Weitergabe, Kampf und Ressourcen testen; Prototyp G06 allein genügt nicht. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
-- **Siehe:** [PROG-15](#prog-15), [PROG-03](#prog-03), [ENT-22](#ent-22), [ENT-115](#ent-115)
+- **Inhalt/Grund:** G5-B: Für erste F/E-Einführung höchstens ein kleines Merkmal aus bestehendem Effektvokabular, fest bei Entstehung, getragen wirksam; gemeinsame Caps. Keine parallele Bonusengine oder freie Modellwerte. Höhere Ränge später gesondert entscheiden, keine dauerhafte universelle Beschränkung oder D+-Freigabe. Echte Ausrüstungspfade inklusive An-/Ablegen, Tausch, Weitergabe, Kampf und Ressourcen testen; Prototyp G06 allein genügt nicht. Beschlossene Zielrichtung, keine Implementierungsfreigabe. Präzisierung vom 16.12.2026. ENT-496 öffnet das bestehende Vokabular für gezielte Erweiterungen.
+- **Siehe:** [PROG-15](#prog-15), [PROG-03](#prog-03), [ENT-22](#ent-22), [ENT-115](#ent-115), [ENT-496](#ent-496)
 - **Belege:** [Nutzerentscheidung und GPT-Präzisierung G5](../recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g5) · [Forschung G (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md)
 
 <a name="ent-153"></a>
@@ -4260,8 +4260,8 @@
 ### ENT-153 · Freiwillige Anfertigung durch Handwerker
 
 - **Art:** festgelegt · **Entscheider:** Nutzer (Forschung G, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung G)
-- **Inhalt/Grund:** G6-B: Material und Trophäen für plausible Anfertigung bei Handwerkern mit echten Angeboten, Profil, Materialverbrauch, Preis, Zeit und Übergabe. Keine Rezeptbuchpflicht, kein Grind, keine Reparatur-/Verschleißschleife. Mengenhypothese zwei bis drei Räumungen nicht als Balancewert beschlossen. Trophäen-Unikate begrenzt durch Weltinhalt. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
-- **Siehe:** [HANDEL-08](#handel-08), [PROG-15](#prog-15), [ENT-109](#ent-109)
+- **Inhalt/Grund:** G6-B: Material und Trophäen für plausible Anfertigung bei Handwerkern mit echten Angeboten, Profil, Materialverbrauch, Preis, Zeit und Übergabe. Keine Rezeptbuchpflicht, kein Grind, keine Reparatur-/Verschleißschleife. Mengenhypothese zwei bis drei Räumungen nicht als Balancewert beschlossen. Trophäen-Unikate begrenzt durch Weltinhalt. Beschlossene Zielrichtung, keine Implementierungsfreigabe. Präzisierung vom 16.12.2026. ENT-497 ergänzt Wahlmöglichkeiten und langfristig eigenes Handwerk.
+- **Siehe:** [HANDEL-08](#handel-08), [PROG-15](#prog-15), [ENT-109](#ent-109), [ENT-497](#ent-497)
 - **Belege:** [Nutzerentscheidung und GPT-Präzisierung G6](../recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g6) · [Forschung G (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md)
 
 <a name="ent-154"></a>
@@ -4306,7 +4306,7 @@
 
 - **Art:** festgelegt · **Entscheider:** Nutzer (Forschung G, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung G)
 - **Inhalt/Grund:** G11-A: Bisher nicht angelegte Sonderwaffen und ungenutzter Skill Stone als Beobachtung, nicht als erwiesener Motivations- oder Balancefehler. Kurze Kampagnen und frühere #item-Probleme berücksichtigen. User22 beobachten, kein vorsorglicher UI-/Beutepatch. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
-- **Siehe:** [MON-06](#mon-06), [UI-I5](#ui-i5)
+- **Siehe:** [MON-06](#mon-06), [UI-I5](#ui-i5), [ENT-495](#ent-495)
 - **Belege:** [Nutzerentscheidung und GPT-Präzisierung G11](../recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g11) · [Forschung G (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md)
 
 <a name="ent-159"></a>
@@ -4495,8 +4495,8 @@
 ### ENT-179 · Unikatmerkmalsbudget nach tatsächlicher Herkunft
 
 - **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan G, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan G)
-- **Inhalt/Grund:** O-G6-A: Erste F/E-Unikate höchstens ein Effekt, gewöhnlich ordinary, rare nur in ausdrücklich ausgewiesenem Inhalt; Boss-Trophäe allein reicht nicht. GPT-FG-06: vollständigen Ausrüstungs-/Handels-/Beute-/Party- und Ressourcenpfad unter gemeinsamen Caps prüfen; wiederholtes An-/Ablegen darf keine kostenlose HP-/MP-Heilung erzeugen. Keine parallele Bonusengine. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
-- **Siehe:** [PROG-15](#prog-15), [PROG-03](#prog-03), [ENT-152](#ent-152), [ENT-153](#ent-153)
+- **Inhalt/Grund:** O-G6-A: Erste F/E-Unikate höchstens ein Effekt, gewöhnlich ordinary, rare nur in ausdrücklich ausgewiesenem Inhalt; Boss-Trophäe allein reicht nicht. GPT-FG-06: vollständigen Ausrüstungs-/Handels-/Beute-/Party- und Ressourcenpfad unter gemeinsamen Caps prüfen; wiederholtes An-/Ablegen darf keine kostenlose HP-/MP-Heilung erzeugen. Keine parallele Bonusengine. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe. Präzisierung vom 16.12.2026. ENT-495 ergänzt reguläre Bezugswege für Effekte über diese Unikatregel hinaus.
+- **Siehe:** [PROG-15](#prog-15), [PROG-03](#prog-03), [ENT-152](#ent-152), [ENT-153](#ent-153), [ENT-495](#ent-495), [ENT-496](#ent-496)
 - **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_G_SPIELVIELFALT_UND_WELTANKER.md#16-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
 
 <a name="ent-180"></a>
@@ -4514,7 +4514,7 @@
 
 - **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan G, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan G)
 - **Inhalt/Grund:** O-G8-C: Angebot, Annahme mit Materialübergabe und Zahlung, in Arbeit, fertig, übergeben, belegter Ausfall unterscheiden (GPT-FG-04). Keine Hintergrund-Handwerkssimulation; relevante Lage bei Kontakt aus vereinbarter Dauer und gebuchten Umständen ableiten. Kein fertiges Stück allein wegen Tod vor Fertigstellung, keine automatische Rückzahlung oder Verlust aller Investition. Je nach Lage fertiges Stück, Rückgabe verbleibender Materialien, Teilstück oder freiwillig vereinbarte Fortsetzung durch anderen Handwerker möglich; keine Doppelbuchung. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
-- **Siehe:** [HANDEL-08](#handel-08), [PROG-15](#prog-15), [ENT-153](#ent-153), [ENT-173](#ent-173)
+- **Siehe:** [HANDEL-08](#handel-08), [PROG-15](#prog-15), [ENT-153](#ent-153), [ENT-173](#ent-173), [ENT-497](#ent-497)
 - **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_G_SPIELVIELFALT_UND_WELTANKER.md#16-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
 
 <a name="ent-182"></a>
@@ -5045,7 +5045,7 @@
 
 - **Art:** festgelegt · **Entscheider:** Nutzer (Forschung J, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung J)
 - **Inhalt/Grund:** J-O13: A – Festes Merkmalbudget nach Herkunft und Rang; kein wachsendes Erbstück, Umarbeitung als neue Entstehung. Keine neuen D+-Werte. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.
-- **Siehe:** [PROG-15](#prog-15), [ENT-152](#ent-152)
+- **Siehe:** [PROG-15](#prog-15), [ENT-152](#ent-152), [ENT-497](#ent-497)
 - **Belege:** [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j)
 
 <a name="ent-241"></a>
@@ -7341,3 +7341,39 @@
 - **Inhalt/Grund:** Die Engine besetzt das Brett aus örtlich geeigneten Angeboten. Jagd und Dungeonräumung bleiben. F und E erhalten Rückeroberung, Bewachung mit Anwesenheit, Rettung, Geleit, Lebendfang, Vertreibung, Bergung, Beschaffung nach Menge, Wegöffnung und Unterbrechung. Kein bloßer Kontrollbesuch. Stadtwache, Krieg und Adelsschutz bleiben höheren Rängen vorbehalten. Andere Abenteurer und Geschichten bleiben bei PULSE, Welt und Narrator. Auf A0 in c602f86c umgesetzt. Balance und Spieltest offen.
 - **Siehe:** [QUEST-01](#quest-01), [QUEST-02](#quest-02), [QUEST-05](#quest-05), [QUEST-06](#quest-06), [QUEST-15](#quest-15), [ENT-442](#ent-442)
 - **Belege:** [Questfamilien F und E](../recherche/AVERETH_QUESTFORSCHUNG/13_QUESTFAMILIEN_F_E.md)
+
+<a name="ent-495"></a>
+
+### ENT-495 · Ausrüstung nach Qualität und Herkunft (I und II)
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Abschluss Ausrüstungsforschung, 16.12.2026) · **Gültigkeit:** gilt · **Seit:** 16.12.2026
+- **Inhalt/Grund:** Crude einfache, Common normale, Fine gute Grundwerte mit Ausnahmen für besondere Einzelstücke. Superior hohe Grundwerte und optional ein passiver Effekt, Exceptional höchste Grundwerte und regulär ein besonderer Effekt. Außergewöhnliche Einzelstücke jeder Qualität möglich. Auch reguläre Dungeonbeute, Bossbelohnungen und geeignete Händlerangebote. Hochwertige erste Bossfunde als Balancebeobachtung.
+- **Siehe:** [PROG-15](#prog-15), [MON-06](#mon-06), [ENT-148](#ent-148), [ENT-179](#ent-179), [ENT-158](#ent-158), [ENT-498](#ent-498)
+- **Belege:** [Ausrüstungsforschung · Gegenreview und Nutzerentscheidungen](../recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md)
+
+<a name="ent-496"></a>
+
+### ENT-496 · Gemeinsame mechanische Effekte für F und E
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Abschluss Ausrüstungsforschung, 16.12.2026) · **Gültigkeit:** gilt · **Seit:** 16.12.2026
+- **Inhalt/Grund:** Etwa 10–16 spürbare einfache Varianten als Orientierung, keine Begrenzung auf drei Einzelstücke. Vorhandene Passiveffektmechanik möglichst wiederverwenden und datenbasiert erweitern. Fest ab Entstehung, deterministisch ohne weitere Modellaufrufe oder parallele Bonusengine. Schwerpunkt auf Elementarschaden, Krit, Widerständen, Ressourcen und Fähigkeitenspezialisierung. Reine Erinnerungs-, Atlas- und Informationsfunktionen grundsätzlich unabhängig vom Tragen.
+- **Siehe:** [PROG-15](#prog-15), [PROG-03](#prog-03), [ENT-152](#ent-152), [ENT-179](#ent-179), [ENT-495](#ent-495), [ENT-498](#ent-498)
+- **Belege:** [Ausrüstungsforschung · Gegenreview und Nutzerentscheidungen](../recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md)
+
+<a name="ent-497"></a>
+
+### ENT-497 · Auftragsarbeit und erlernbares Handwerk (III)
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Abschluss Ausrüstungsforschung, 16.12.2026) · **Gültigkeit:** gilt · **Seit:** 16.12.2026
+- **Inhalt/Grund:** In größeren Städten geeignete Handwerker mit besonderen Bestellungen und gegebenenfalls Ausführungs- oder Merkmalswahl. Langfristig erlernbares Schmieden und Verzaubern sowie eigene Herstellung, Verbesserung und Verzauberung ermöglichen. Rezepte, Stufen und Formeln offen.
+- **Siehe:** [HANDEL-08](#handel-08), [PROG-15](#prog-15), [ENT-153](#ent-153), [ENT-181](#ent-181), [ENT-240](#ent-240), [ENT-498](#ent-498)
+- **Belege:** [Ausrüstungsforschung · Gegenreview und Nutzerentscheidungen](../recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md)
+
+<a name="ent-498"></a>
+
+### ENT-498 · Ausrüstungsforschung abgeschlossen, gemeinsamer Fachplan ausstehend
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Abschluss Ausrüstungsforschung, 16.12.2026) · **Gültigkeit:** gilt · **Seit:** 16.12.2026
+- **Inhalt/Grund:** Designrichtung freigegeben. Erst nach Abschluss, Gegenreview und Klärung von Kampf und Handel gemeinsamer Fachplan für alle drei Bereiche. Konzept IV mit Sets, aktiven Ausrüstungsfähigkeiten und komplexen Wechselwirkungen bleibt Option. Keine Produktbeauftragung und kein Merge des Experiments.
+- **Siehe:** [PROG-15](#prog-15), [HANDEL-08](#handel-08), [ENT-495](#ent-495), [ENT-496](#ent-496), [ENT-497](#ent-497)
+- **Belege:** [Ausrüstungsforschung · Gegenreview und Nutzerentscheidungen](../recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md)

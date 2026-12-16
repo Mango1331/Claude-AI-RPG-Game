@@ -1,5 +1,15 @@
 # Avereth · Die Rüstkammer der sieben Gebiete
 
+**Fachlich abgeschlossen · Designrichtung freigegeben · 16.12.2026**
+
+[GPT-Gegenreview, Nutzerentscheidungen und offene Fragen](08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md) · ENT-495–498
+
+Qualität und Herkunft bestimmen gemeinsam die besonderen Möglichkeiten eines Stücks. Für F/E dienen etwa 10–16 einfache Effektvarianten als Orientierung. Der gemeinsame Fachplan folgt nach Abschluss, Gegenreview und Klärung der Kampf- und Handelsforschung. Keine Produktbeauftragung und kein Merge.
+
+## Ursprüngliche Forschung vor der Entscheidung
+
+Die folgenden Empfehlungen und der Stand in der Offline-Sichtung bleiben als ursprüngliche Fassung erhalten. Für die weitere Planung gilt der Nachtrag.
+
 **Kreative Ausrüstungsforschung · 16.12.2026 · A0 .302 · zur gemeinsamen Sichtung und zum GPT-Gegenreview.** Alle Stücke, Effekte und Verteilungen sind Entwürfe. Keine Änderung des Spielkanons, der Produktdateien oder der parallelen Arbeiten.
 
 [**Offline-Paket herunterladen**](Avereth-Ruestkammer.zip) · [Einzeldatei Sichtung.html](Sichtung.html) · [Experiment und Prüfwerkzeuge](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/0d3af7fba37e2d2e0be9a17ee3093d4b92574204/labor/gear)

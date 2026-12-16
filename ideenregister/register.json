@@ -7581,7 +7581,8 @@
     "PROG-08",
     "PROG-15",
     "QUEST-04",
-    "ENT-158"
+    "ENT-158",
+    "ENT-495"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -7616,7 +7617,7 @@
     ]
    ],
    "quellen_d": "Bossloot-Varianten C/E, Plan Z. 377–382",
-   "beobachtung": "Forschung G: Hort als seltenes Dungeon-Zyklusmerkmal (G04: ≈ 22 cp Mehrwert je Zyklus bei 30 % Merkmalschance) und benannte Unikate über PROG-15."
+   "beobachtung": "Forschung G: Hort als seltenes Dungeon-Zyklusmerkmal (G04: ≈ 22 cp Mehrwert je Zyklus bei 30 % Merkmalschance) und benannte Unikate über PROG-15. ENT-495 sieht Bossbelohnungen für Ausrüstungseffekte vor. Die übrigen Erweiterungen bleiben zurückgestellt."
   },
   {
    "id": "MON-07",
@@ -7944,7 +7945,8 @@
     "PROG-13",
     "ENT-364",
     "ENT-373",
-    "ENT-374"
+    "ENT-374",
+    "ENT-496"
    ],
    "klassifikation": "REG „offen (F-exceptional 22 > E-exceptional 20)“, INV „teilweise“. Am Code entschieden: umgesetzt; der Rangbruch besteht seit .263 nicht mehr. Weiter reichende Variante „Umfassend“ gehört zu PROG-02.",
    "kennungen": [
@@ -8787,17 +8789,17 @@
   {
    "id": "PROG-15",
    "domaene": "PROG",
-   "titel": "Unikatmerkmal im gemeinsamen Effektvokabular (einzigartige Ausrüstung)",
+   "titel": "Ausrüstungseffekte nach Qualität und Herkunft einschließlich Unikaten",
    "status": "nicht umgesetzt",
    "entscheidung": {
     "stand": "beschlossen",
-    "durch": "Nutzer (Forschung G, 30.11.2026)",
-    "hinweis": "G5-B, G6-B; Zielrichtung, keine Implementierungsfreigabe"
+    "durch": "Nutzer (Abschluss Ausrüstungsforschung, 16.12.2026)",
+    "hinweis": "Erweiterte Designrichtung, keine Implementierungsfreigabe. Frühere Entscheidungen siehe Verweise."
    },
    "besitzstand": "",
-   "rest": "Erste F/E-Einführung: Ein Stück aus außergewöhnlicher Herkunft (Trophäen-Anfertigung, Weltanker, Hort) trägt höchstens ein Merkmal aus dem vorhandenen Effektvokabular (core_stat_bonus nur always, stat_bonus, max_bonus, cost_reduction, resist; Bedingungen wie Passive) mit Budget ordinary bzw. rare; als weitere Quelle in effectSources neben Passiven und Klassenmerkmal unter den gemeinsamen Gesamtgrenzen; nur getragen wirksam. Trophäen-Unikate durch Weltinhalt begrenzt (heute höchstens fünf Erstsieg-Rollen). Höhere Ränge später gesondert entscheiden. Echte Ausrüstungspfade (An-/Ablegen, Tausch, Weitergabe, Kampf, Ressourcen, Caps) prüfen.",
+   "rest": "F/E nach ENT-495/496. Auch reguläre Ausrüstung kann Effekte tragen. Für besondere Einzelstücke gilt weiterhin das bisherige Budget. Bisherige Unikatregel: Ein Stück aus außergewöhnlicher Herkunft (Trophäen-Anfertigung, Weltanker, Hort) trägt höchstens ein Merkmal aus dem vorhandenen Effektvokabular (core_stat_bonus nur always, stat_bonus, max_bonus, cost_reduction, resist; Bedingungen wie Passive) mit Budget ordinary bzw. rare; als weitere Quelle in effectSources neben Passiven und Klassenmerkmal unter den gemeinsamen Gesamtgrenzen; nur getragen wirksam. Trophäen-Unikate durch Weltinhalt begrenzt (heute höchstens fünf Erstsieg-Rollen). Höhere Ränge später gesondert entscheiden. Echte Ausrüstungspfade (An-/Ablegen, Tausch, Weitergabe, Kampf, Ressourcen, Caps) prüfen.",
    "beobachtung": "G06: effectErrors validiert 4/4 sinnvolle und lehnt 4/4 falsche Merkmale ab; passiveTotals hält die Gesamtgrenze bei zusätzlichem Unikat. G06 simuliert Effektquelle über Passivenstruktur, keine vollständige Ausrüstungsintegration; sein Caps-Beispiel enthält zwei Effekte an einem simulierten Stück. Forschung J: wachsendes Erbstück widerspricht G5-B („fest bei Entstehung“); Alternative Umarbeitung = neue Entstehung G §5 vor Unikaten S3/B7 gemeinsame Ausrüstungstransformation mit vollständigem Profil, keine Neugenerierung/Verluste bei Loot/Tausch. B14 keine Verschmelzung verschiedener besonderer Merkmale. .281 (Etappe 6): Der Profilpfad hält spätere Merkmalsfelder über Besitzwechsel; G-K1 nicht gebaut.",
-   "bedingung": "Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend. mit HANDEL-08/HANDEL-09 und E-Wirtschaftsfachplan.",
+   "bedingung": "Gemeinsamer Fachplan nach ENT-498. Umsetzung nicht beauftragt.",
    "leitplanke": "Keine parallele Bonusengine (Kanon §8), keine freien Modellwirkungen, kein Neu-Würfeln, kein Lootbox-Mechanismus (ENT-22); Merkmal bei Entstehung fest.",
    "einwaende": [],
    "spielerwunsch": "",
@@ -8817,12 +8819,20 @@
     "ENT-153",
     "ENT-240",
     "ENT-364",
-    "ENT-366"
+    "ENT-366",
+    "ENT-495",
+    "ENT-496",
+    "ENT-497",
+    "ENT-498"
    ],
    "klassifikation": "",
    "kennungen": [],
    "aliase": [],
    "belege": [
+    [
+     "Ausrüstungsforschung · Gegenreview und Nutzerentscheidungen",
+     "recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md"
+    ],
     [
      "Ausrüstungsforschung .302 · Varianten einschließlich der oberen beiden Qualitäten, Sichtung und offene Entscheidungen",
      "recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/README.md"
@@ -10712,11 +10722,11 @@
    "status": "nicht umgesetzt",
    "entscheidung": {
     "stand": "beschlossen",
-    "durch": "Nutzer (Forschung G, 30.11.2026)",
-    "hinweis": "G6-B Zielrichtung, konkrete Mechanik nicht freigegeben"
+    "durch": "Nutzer (Abschluss Ausrüstungsforschung, 16.12.2026)",
+    "hinweis": "Erweiterte Designrichtung, keine Implementierungsfreigabe. Frühere Entscheidungen siehe Verweise."
    },
    "besitzstand": "",
-   "rest": "nur als spätere Erweiterung erwähnt, kein Fachplan W6 als langfristige Wirtschaftsrichtung: Materialien/Trophäen später für glaubwürdige freiwillige Anfertigung/Dienste. Keine konkrete Craftingmechanik freigegeben. Freiwillige Anfertigung mit Materialverbrauch, Preis, Zeit und Übergabe; keine Grindvorgabe.",
+   "rest": "Freiwillige Anfertigung mit Materialverbrauch, Preis, Zeit und Übergabe ohne Grindvorgabe. In größeren Städten geeignete Handwerker mit besonderen Bestellungen und gegebenenfalls Ausführungs- oder Merkmalswahl. Langfristig erlernbares Schmieden und Verzaubern sowie eigene Herstellung, Verbesserung und Verzauberung ermöglichen. Rezepte, Stufen und Formeln offen.",
    "bedingung": "Eigene Fachplanung G/E nach tatsächlicher Kaufkraft; keine verpflichtende Geldsenke.",
    "leitplanke": "",
    "einwaende": [],
@@ -10727,7 +10737,9 @@
     "ENT-109",
     "HANDEL-09",
     "PROG-15",
-    "ENT-153"
+    "ENT-153",
+    "ENT-497",
+    "ENT-498"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -10737,6 +10749,10 @@
     "INV:H-E12"
    ],
    "belege": [
+    [
+     "Ausrüstungsforschung · Gegenreview und Nutzerentscheidungen",
+     "recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md"
+    ],
     [
      "Bossloot §8",
      "patch_plans_10b/FACHPLAN_BOSSLOOT_BESONDERE_BELOHNUNGEN.md"
@@ -21024,7 +21040,8 @@
     "MON-07",
     "ENT-05",
     "ENT-22",
-    "ENT-68"
+    "ENT-68",
+    "ENT-495"
    ],
    "kennungen": [],
    "belege": [
@@ -21135,7 +21152,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Forschung G, 30.11.2026)",
    "gueltig": "gilt",
-   "grund": "G5-B: Für erste F/E-Einführung höchstens ein kleines Merkmal aus bestehendem Effektvokabular, fest bei Entstehung, getragen wirksam; gemeinsame Caps. Keine parallele Bonusengine oder freie Modellwerte. Höhere Ränge später gesondert entscheiden, keine dauerhafte universelle Beschränkung oder D+-Freigabe. Echte Ausrüstungspfade inklusive An-/Ablegen, Tausch, Weitergabe, Kampf und Ressourcen testen; Prototyp G06 allein genügt nicht. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "grund": "G5-B: Für erste F/E-Einführung höchstens ein kleines Merkmal aus bestehendem Effektvokabular, fest bei Entstehung, getragen wirksam; gemeinsame Caps. Keine parallele Bonusengine oder freie Modellwerte. Höhere Ränge später gesondert entscheiden, keine dauerhafte universelle Beschränkung oder D+-Freigabe. Echte Ausrüstungspfade inklusive An-/Ablegen, Tausch, Weitergabe, Kampf und Ressourcen testen; Prototyp G06 allein genügt nicht. Beschlossene Zielrichtung, keine Implementierungsfreigabe. Präzisierung vom 16.12.2026. ENT-496 öffnet das bestehende Vokabular für gezielte Erweiterungen.",
    "aliase": [],
    "seit": "30.11.2026 (Forschung G)",
    "reaktivierung": "",
@@ -21143,7 +21160,8 @@
     "PROG-15",
     "PROG-03",
     "ENT-22",
-    "ENT-115"
+    "ENT-115",
+    "ENT-496"
    ],
    "kennungen": [],
    "belege": [
@@ -21163,14 +21181,15 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Forschung G, 30.11.2026)",
    "gueltig": "gilt",
-   "grund": "G6-B: Material und Trophäen für plausible Anfertigung bei Handwerkern mit echten Angeboten, Profil, Materialverbrauch, Preis, Zeit und Übergabe. Keine Rezeptbuchpflicht, kein Grind, keine Reparatur-/Verschleißschleife. Mengenhypothese zwei bis drei Räumungen nicht als Balancewert beschlossen. Trophäen-Unikate begrenzt durch Weltinhalt. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "grund": "G6-B: Material und Trophäen für plausible Anfertigung bei Handwerkern mit echten Angeboten, Profil, Materialverbrauch, Preis, Zeit und Übergabe. Keine Rezeptbuchpflicht, kein Grind, keine Reparatur-/Verschleißschleife. Mengenhypothese zwei bis drei Räumungen nicht als Balancewert beschlossen. Trophäen-Unikate begrenzt durch Weltinhalt. Beschlossene Zielrichtung, keine Implementierungsfreigabe. Präzisierung vom 16.12.2026. ENT-497 ergänzt Wahlmöglichkeiten und langfristig eigenes Handwerk.",
    "aliase": [],
    "seit": "30.11.2026 (Forschung G)",
    "reaktivierung": "",
    "siehe": [
     "HANDEL-08",
     "PROG-15",
-    "ENT-109"
+    "ENT-109",
+    "ENT-497"
    ],
    "kennungen": [],
    "belege": [
@@ -21314,7 +21333,8 @@
    "reaktivierung": "",
    "siehe": [
     "MON-06",
-    "UI-I5"
+    "UI-I5",
+    "ENT-495"
    ],
    "kennungen": [],
    "belege": [
@@ -21889,7 +21909,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Fachplan G, 30.11.2026)",
    "gueltig": "gilt",
-   "grund": "O-G6-A: Erste F/E-Unikate höchstens ein Effekt, gewöhnlich ordinary, rare nur in ausdrücklich ausgewiesenem Inhalt; Boss-Trophäe allein reicht nicht. GPT-FG-06: vollständigen Ausrüstungs-/Handels-/Beute-/Party- und Ressourcenpfad unter gemeinsamen Caps prüfen; wiederholtes An-/Ablegen darf keine kostenlose HP-/MP-Heilung erzeugen. Keine parallele Bonusengine. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.",
+   "grund": "O-G6-A: Erste F/E-Unikate höchstens ein Effekt, gewöhnlich ordinary, rare nur in ausdrücklich ausgewiesenem Inhalt; Boss-Trophäe allein reicht nicht. GPT-FG-06: vollständigen Ausrüstungs-/Handels-/Beute-/Party- und Ressourcenpfad unter gemeinsamen Caps prüfen; wiederholtes An-/Ablegen darf keine kostenlose HP-/MP-Heilung erzeugen. Keine parallele Bonusengine. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe. Präzisierung vom 16.12.2026. ENT-495 ergänzt reguläre Bezugswege für Effekte über diese Unikatregel hinaus.",
    "aliase": [],
    "seit": "30.11.2026 (Fachplan G)",
    "reaktivierung": "",
@@ -21897,7 +21917,9 @@
     "PROG-15",
     "PROG-03",
     "ENT-152",
-    "ENT-153"
+    "ENT-153",
+    "ENT-495",
+    "ENT-496"
    ],
    "kennungen": [],
    "belege": [
@@ -21945,7 +21967,8 @@
     "HANDEL-08",
     "PROG-15",
     "ENT-153",
-    "ENT-173"
+    "ENT-173",
+    "ENT-497"
    ],
    "kennungen": [],
    "belege": [
@@ -23348,7 +23371,8 @@
    "reaktivierung": "",
    "siehe": [
     "PROG-15",
-    "ENT-152"
+    "ENT-152",
+    "ENT-497"
    ],
    "kennungen": [],
    "belege": [
@@ -30620,6 +30644,109 @@
     [
      "Questfamilien F und E",
      "recherche/AVERETH_QUESTFORSCHUNG/13_QUESTFAMILIEN_F_E.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-495",
+   "titel": "Ausrüstung nach Qualität und Herkunft (I und II)",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Abschluss Ausrüstungsforschung, 16.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Crude einfache, Common normale, Fine gute Grundwerte mit Ausnahmen für besondere Einzelstücke. Superior hohe Grundwerte und optional ein passiver Effekt, Exceptional höchste Grundwerte und regulär ein besonderer Effekt. Außergewöhnliche Einzelstücke jeder Qualität möglich. Auch reguläre Dungeonbeute, Bossbelohnungen und geeignete Händlerangebote. Hochwertige erste Bossfunde als Balancebeobachtung.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "16.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-15",
+    "MON-06",
+    "ENT-148",
+    "ENT-179",
+    "ENT-158",
+    "ENT-498"
+   ],
+   "belege": [
+    [
+     "Ausrüstungsforschung · Gegenreview und Nutzerentscheidungen",
+     "recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-496",
+   "titel": "Gemeinsame mechanische Effekte für F und E",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Abschluss Ausrüstungsforschung, 16.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Etwa 10–16 spürbare einfache Varianten als Orientierung, keine Begrenzung auf drei Einzelstücke. Vorhandene Passiveffektmechanik möglichst wiederverwenden und datenbasiert erweitern. Fest ab Entstehung, deterministisch ohne weitere Modellaufrufe oder parallele Bonusengine. Schwerpunkt auf Elementarschaden, Krit, Widerständen, Ressourcen und Fähigkeitenspezialisierung. Reine Erinnerungs-, Atlas- und Informationsfunktionen grundsätzlich unabhängig vom Tragen.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "16.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-15",
+    "PROG-03",
+    "ENT-152",
+    "ENT-179",
+    "ENT-495",
+    "ENT-498"
+   ],
+   "belege": [
+    [
+     "Ausrüstungsforschung · Gegenreview und Nutzerentscheidungen",
+     "recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-497",
+   "titel": "Auftragsarbeit und erlernbares Handwerk (III)",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Abschluss Ausrüstungsforschung, 16.12.2026)",
+   "gueltig": "gilt",
+   "grund": "In größeren Städten geeignete Handwerker mit besonderen Bestellungen und gegebenenfalls Ausführungs- oder Merkmalswahl. Langfristig erlernbares Schmieden und Verzaubern sowie eigene Herstellung, Verbesserung und Verzauberung ermöglichen. Rezepte, Stufen und Formeln offen.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "16.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "HANDEL-08",
+    "PROG-15",
+    "ENT-153",
+    "ENT-181",
+    "ENT-240",
+    "ENT-498"
+   ],
+   "belege": [
+    [
+     "Ausrüstungsforschung · Gegenreview und Nutzerentscheidungen",
+     "recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-498",
+   "titel": "Ausrüstungsforschung abgeschlossen, gemeinsamer Fachplan ausstehend",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Abschluss Ausrüstungsforschung, 16.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Designrichtung freigegeben. Erst nach Abschluss, Gegenreview und Klärung von Kampf und Handel gemeinsamer Fachplan für alle drei Bereiche. Konzept IV mit Sets, aktiven Ausrüstungsfähigkeiten und komplexen Wechselwirkungen bleibt Option. Keine Produktbeauftragung und kein Merge des Experiments.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "16.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-15",
+    "HANDEL-08",
+    "ENT-495",
+    "ENT-496",
+    "ENT-497"
+   ],
+   "belege": [
+    [
+     "Ausrüstungsforschung · Gegenreview und Nutzerentscheidungen",
+     "recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md"
     ]
    ]
   }

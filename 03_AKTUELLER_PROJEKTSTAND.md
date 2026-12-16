@@ -31,6 +31,7 @@ Gleiche Versionsnummer bedeutet nicht gleicher Commit. Lokaler Installations-SHA
 
 | Thema | Stand / nächster Schritt |
 |---|---|
+| **Ausrüstung** | [Gegenreview und Nutzerentscheidungen](recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md) · ENT-495–498. Forschung abgeschlossen, Designrichtung freigegeben. Qualität und Herkunft kombiniert, etwa 10–16 einfache F/E-Effektvarianten als Orientierung, Auftragsarbeit und später eigenes Handwerk. Erst nach Abschluss, Gegenreview und Klärung von Kampf und Handel gemeinsamer Fachplan. Keine Produktbeauftragung, kein Merge von `experiment/gear-research`. |
 | **Bühnenpflege** | [Vergleich und Abnahme](recherche/AVERETH_FEINSCHLIFF_I/README.md) · ENT-490. Frisuren, Cleave-Lichtspur, Kulissenlicht, Stapelmengen, Warenkorb, Inventarsuche, Atlas und Abschied. [Restfragen](recherche/AVERETH_FEINSCHLIFF_I/BESTAND.md) einschließlich Gruppeninszenierung und möglicher Benennung von Arcane Wave. |
 | **Lebendige Welt** | [Umgesetzt auf A0](recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · ENT-491–493. Gemeinsamer Ortsindex, regionaler Kontext, wissensabhängige Gefahr, zehn weitere F/E-Dungeons und einheitlicher Gildenrang. [Spielerprobe](recherche/AVERETH_LEBENDIGE_WELT/INSTALLATION.md) mit neuer Description, Lore und Preset. |
 | **Spielbühne IV Plus** | [Abschlussbericht](recherche/AVERETH_UI_EXPERIMENT_IV/ABSCHLUSS.md) · Nach positivem GPT-Review als Grundlage von Handel .291 auf A0 übernommen. Lokale Installation unbekannt. |

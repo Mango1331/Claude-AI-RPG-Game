@@ -350,7 +350,8 @@
     #avs-scene .ac-field .ac-stack .ac-pool{padding-top:0;font-size:12px}
 }
 .avs-combat .ac-art svg.avs-rig{overflow:visible}
-#avs-motion.ac-playing .ac-controls, #avs-motion.ac-playing .ac-report{animation:ac-reveal .44s ease-out}
+/* A short duel can be over before a moving button settles, especially at 3×. */
+#avs-motion.ac-playing .ac-report{animation:ac-reveal .44s ease-out}
 @keyframes ac-reveal{from{opacity:0;translate:0 6px}}
 #avs-stage:not([data-motion="full"]) #avs-motion .ac-cinema>*{animation:none}
 #avs-scene .ac-field .ac-stack .ac-caption{column-gap:5px}

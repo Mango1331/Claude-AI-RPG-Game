@@ -1,0 +1,131 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {testBrowser,skip} from '../helpers/browser.js';
+import {lab} from '../../tools/living_stage/lab.mjs';
+
+async function open(t){
+    const server=await lab();
+    t.after(()=>server.close());
+    const b=await testBrowser();
+    t.after(()=>b.close());
+    const p=await b.newPage({viewport:{width:1366,height:840}});
+    const problems=[];
+    p.on('pageerror',err=>problems.push(err.message));
+    p.on('console',m=>{if(m.text().includes('[Avereth]'))problems.push(m.text());});
+    await p.route('**/*',route=>{
+        const url=route.request().url();
+        if(url.startsWith(server.url+'/'))return route.continue();
+        problems.push(url);return route.abort();
+    });
+    t.after(()=>assert.deepEqual(problems,[]));
+    p.setDefaultTimeout(10500);
+    async function scene(id){
+        await p.goto(server.url+'/?scene='+id);
+        await p.waitForSelector('body.avs-selection #avs-stage:not([hidden])');
+        await p.evaluate(()=>document.fonts.ready);
+    }
+    return {scene,p};
+}
+test('299 · a brief turn, cancellation, trade, guild seal, motion preferences', {skip},async t=>{
+    const {scene,p}=await open(t);
+    await scene('watch');
+    await p.evaluate(()=>probe.play(120));
+    await p.waitForFunction(()=>!document.querySelector('#phase').textContent);
+    assert.equal(await p.locator('[data-activity],.avi-interlude,.avr-toast').count(),0);
+    await p.click('#play');
+    await p.waitForSelector('[data-activity=speak]');
+    await p.click('#avs-options');
+    await p.selectOption('#avs-acting','quiet');
+    await p.click('#avs-back');
+    await p.click('#play');
+    await p.waitForSelector('.avi-interlude');
+    assert.equal(await p.locator('[data-activity]').count(),0);
+    await scene('trade');
+    await p.click('#play');
+    await p.waitForSelector('.avi-vendor [data-resident]');
+    assert.match(await p.innerText('.avi-caption'),/Gekauft.*2 Gold/i);
+    await p.click('#stop');
+    await p.waitForSelector('.avi-counter',{state:'detached'});
+    for(const id of ['seal','contract']){
+        await scene(id);
+        await p.click('#play');
+        await p.waitForSelector('.avr-charter');
+        assert.equal(await p.evaluate(()=>probe.unchanged()),true);
+    }
+    await p.emulateMedia({reducedMotion:'reduce'});
+    await p.evaluate(()=>localStorage.clear());
+    await scene('lane');
+    await p.click('#play');
+    await p.waitForSelector('.avi-interlude');
+    assert.equal(await p.locator('.avi-moving,[data-activity]').count(),0);
+    await p.click('#avs-options');
+    await p.selectOption('#avs-tempo','off');
+    await p.click('#avs-back');
+    await p.click('#play');
+    await p.waitForFunction(()=>document.querySelector('#avs-stage').dataset.motion==='off');
+    assert.equal(await p.locator('.avi-interlude,[data-activity]').count(),0);
+});
+test('299 · gate, jointed party, skip, map modes, local hiding and atlas neighbours',{skip},async t=>{
+    const {scene,p}=await open(t);
+    await scene('gate');
+    assert.equal(await p.locator('.ap-map').count(),0);
+    await p.click('#play');
+    await p.waitForSelector('.ap-goal');
+    assert.equal(await p.locator('.avv-friend [data-resident]').count(),2);
+    assert.match(await p.innerText('.ap-chart'),/Crownheart/);
+    await p.click('.avv-skip');
+    await p.waitForSelector('.ap-map',{state:'detached'});
+    assert.ok(await p.evaluate(()=>probe.unchanged() && !probe.composer.stageState().draft));
+    await scene('guild');
+    await p.click('#avs-options');
+    await p.selectOption('#avs-minimap','large');
+    await p.click('#avs-back');
+    await p.waitForSelector('#avs-pools .ap-chart');
+    await scene('cave');
+    await p.click('#avs-options');
+    await p.selectOption('#avs-minimap','small');
+    await p.click('#avs-back');
+    await p.click('.ap-small .ap-chart');
+    await p.click('.avs-world #locate');
+    await p.click('.avs-world #nearby summary');
+    const next=p.locator('.avs-world #nearby button').first(),title=await next.innerText();
+    await next.click();
+    assert.equal(await p.innerText('.avs-world h1'),title);
+    await p.click('#avs-back');await p.click('.ap-hide');
+    await p.reload();await p.waitForSelector('.avs-troupe');
+    assert.equal(await p.locator('.ap-map').count(),0);
+});
+test('299 · combat through the shared composer, no implicit draft, reset and explicit adoption',{skip},async t=>{
+    const {scene,p}=await open(t);
+    await scene('company');
+    const empty=()=>p.evaluate(()=>probe.unchanged() && !probe.composer.stageState().draft);
+    await p.click('#play');
+    await p.click('[data-avs-skill="2"]');
+    await p.click('[data-role=hostile][data-avs-figure]');
+    assert.ok(await empty());
+    assert.match(await p.innerText('.ac-notes'),/Flame Lance → Ossuary Lord/);
+    assert.ok(await p.isHidden('#avs-pools'));
+    assert.equal(await p.locator('.ac-strip [data-pool]').count(),4);
+    await p.click('#stop');await p.waitForSelector('.ac-notes',{state:'detached'});
+    assert.ok(await empty());
+    await p.click('#play');
+    await p.click('[data-avs-skill="2"]');
+    await p.click('[data-role=hostile][data-avs-figure]');
+    await p.click('#free');
+    await p.waitForSelector('[data-avs-prepare]');
+    assert.ok(await empty());
+    await p.click('[data-avs-prepare]');
+    assert.match(await p.evaluate(()=>probe.composer.stageState().draft.label),/Flame Lance → Ossuary Lord/);
+    assert.ok(await p.evaluate(()=>probe.unchanged()));
+    for(const id of ['duel','steel']){
+        await scene(id);
+        await p.click('#play');
+        await p.waitForSelector('[data-duel] .ac-cinema');
+        if(id==='duel'){
+            await p.selectOption('[data-ac-speed]','3');
+            await p.waitForSelector('.ac-cinema',{state:'detached'});
+        }else await p.click('[data-ac-skip]');
+        assert.equal(await p.locator('.ac-cinema').count(),0);
+        assert.ok(await empty());
+    }
+});

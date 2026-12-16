@@ -57,31 +57,6 @@ function killed(s, id, species, anchor) {
 }
 const rules = (r) => r.events.filter((e) => e.t === 'delta.rejected').map((e) => e.d.rule);
 
-// ------------------------------------------------------------------------------------------------ board task
-test('the board shows what a notice asks him to do; the desired end state stays the engine\'s memory', async () => {
-    const listings = gold.board_generator.listings.map((l, i) => (i === 0 ? { ...l, task: TASK } : l));
-    const g = await created(listings);
-    await g.player('I go to the Guild hall.', [{ seq: 1, type: 'go', to: 'loc.redmarch.guild_hall', quote: 'I go to the Guild hall' }]);
-    await g.reply('Alaric reached the Guild hall.', { expected: { 1: { arrived: true, at: 'loc.redmarch.guild_hall' } }, deltas: [{ seq: 1, type: 'arrive', at: 'loc.redmarch.guild_hall', forced_by: null }] });
-    await g.player('I read the Novice Board.', [{ seq: 1, type: 'board.read', rank: 'Novice', quote: 'I read the Novice Board' }]);
-    const line = g.state().last.outcome.actions[0];
-    assert.match(line, new RegExp(`\\*\\*Miller's Run Escort\\*\\* — client: Harrow's mill · reward: 80 gold · ${TASK.replace(/\./g, '\\.')}`));
-    assert.match(line, /\*\*Weasel Sign at Fenwick's Coop\*\* — .* · the henhouse raider dead/, 'a listing without a task shows its end state, as before');
-    const q = Object.values(g.state().quests).find((x) => x.title === "Miller's Run Escort");
-    assert.equal(q.task, TASK);
-    assert.equal(q.desired_end_state, 'the flour cart delivered to the south-road waystation', 'kept apart');
-});
-
-test('the generator\'s listing may carry task or leave it out; a task that is no string is refused', () => {
-    const one = (extra) => JSON.stringify({ listings: [{ title: 'Wolves at the Fold', client: 'a shepherd', rank: 'Novice', level: 1, qtype: 'standard', payout_gold: 60, ...extra,
-        desired_end_state: 'the pack no longer harries the fold', objectives: [{ verb: 'DEFEAT', what: 'wolves', qty: 3, unit: null, where: null }], proof: [{ kind: 'object', what: 'wolf ears', qty: 3, unit: 'pair', on: null, consume: null }] }] });
-    const need = { rank: 'Novice', missing: 1 };
-    assert.equal(parseBoard(one({ task: 'Hunt down the wolves harrying the fold.' }), content, need).listings[0].task, 'Hunt down the wolves harrying the fold.');
-    assert.equal(parseBoard(one({}), content, need).listings[0].task, null);
-    assert.equal(parseBoard(one({ task: null }), content, need).listings[0].task, null);
-    assert.equal(parseBoard(one({ task: 7 }), content, need).listings, null);
-});
-
 // ------------------------------------------------------------------------------------------------ hunt proof
 test('a hunt\'s acceptance names its proof: trophies at a Guild hall, no local inspection or signature', () => {
     assert.equal(isHunt(hunt(structuredClone(base)).quests['quest.wolves'], content), true);

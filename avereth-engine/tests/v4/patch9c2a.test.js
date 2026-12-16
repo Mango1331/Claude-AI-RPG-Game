@@ -277,49 +277,6 @@ test('9C-2a review R2: qualifying combat LP skips a stale active duplicate and c
     assert.equal(g.state().growth.goals['learn.1'].lp, 40, 'read-only fight progress');
 });
 
-test('9C-2a: actual board retry reuses a committed Forge fallback and never renames the acquisition', async () => {
-    const fx = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/v4/live_1021.json'), 'utf8'));
-    const g = { chat: structuredClone(fx.messages), state() { return foldChat(this.chat).state; } };
-    // The recorded board fixture is legacy; this new campaign's rules and sheet are supplied explicitly.
-    const fresh = await campaign(content);
-    const start = rec(g.chat[0]).events.find((e) => e.t === 'campaign.started');
-    start.d.ruleset = 2;
-    const pc = g.state().entities.pc;
-    inject(g, [{ t: 'entity.sheet_set', d: { id: 'pc', sheet: fresh.state().entities.pc.sheet } }]);
-    assert.ok(pc);
-    ready(g);
-    g.chat.push({ mes: '*i read the quest board*', is_user: true, is_system: false, extra: {} });
-    let boards = 0;
-    let forges = 0;
-    let plans = 0;
-    const llm = async (q) => {
-        if (q.purpose === 'plan') { plans++; return JSON.stringify({ commands: [{ seq: 1, type: 'board.read', rank: null, quote: 'i read the quest board' }] }); }
-        // B1 (.130): the historical run is read under the current board profile (world progression)
-        if (q.purpose === 'board') { boards++; return boards <= 2 ? 'empty' : JSON.stringify({ listings: progressionBoard() }); }
-        if (q.purpose.startsWith('forge')) { forges++; return null; }
-        return null;
-    };
-    await prepareGenerationAsync(g.chat, content, { settings: { planner: true }, llm });
-    assert.ok(lastUser(g).board.failed);
-    assert.equal(forges, 2);
-    const first = structuredClone(g.state().skill_defs);
-    // Replaying an already persisted pre-.208 retryable record.
-    delete lastUser(g).board.manualRetry;
-    const oldChat = structuredClone(g.chat);
-    delete rec(oldChat.at(-1)).forge;
-    await prepareGenerationAsync(g.chat, content, { settings: { planner: true }, llm });
-    assert.equal(plans, 1);
-    assert.equal(forges, 2);
-    assert.equal(boards, 3);
-    assert.deepEqual(g.state().skill_defs, first);
-    assert.equal(lastUser(g).forge.reused, 1);
-    assert.equal(lastUser(g).forge.entries['learn.1'].fallback, true);
-    // An actual .42 record has no Forge cache: its already booked name still wins over a new request.
-    await prepareGenerationAsync(oldChat, content, { settings: { planner: true }, llm });
-    assert.equal(forges, 2);
-    assert.deepEqual(foldChat(oldChat).state.skill_defs, first);
-});
-
 test('9C-2a: pending combat blocks the Forge and synchronous grant without losing progress', async () => {
     const g = await campaign(content);
     ready(g);

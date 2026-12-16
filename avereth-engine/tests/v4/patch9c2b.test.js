@@ -304,38 +304,6 @@ test('9C-2b (6): Forge fallback, regenerate, edit and replay give one Skill and 
     assert.deepEqual(validateState(g.state(), content), []);
 });
 
-test('9C-2b (6): an actual board retry with a stone activated in the same message reuses its Forge entry and spends the stone once', async () => {
-    const fx = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/v4/live_1021.json'), 'utf8'));
-    const g = { chat: structuredClone(fx.messages), state() { return foldChat(this.chat).state; } };
-    const fresh = await campaign(content);
-    rec(g.chat[0]).events.find((e) => e.t === 'campaign.started').d.ruleset = 2;
-    inject(g, [{ t: 'entity.sheet_set', d: { id: 'pc', sheet: fresh.state().entities.pc.sheet } }]);
-    thing(g, 'obj.stone', 'Skill Stone of Embers', STONE);
-    g.chat.push({ mes: '*i wake the skill stone and read the quest board*', is_user: true, is_system: false, extra: {} });
-    let boards = 0;
-    let forges = 0;
-    const llm = async (q) => {
-        if (q.purpose === 'plan') return JSON.stringify({ commands: [{ seq: 1, type: 'use', object: 'obj.stone', qty: null, quote: 'i wake the skill stone' }, { seq: 2, type: 'board.read', rank: null, quote: 'read the quest board' }] });
-        // B1 (.130): the current board profile (world progression)
-        if (q.purpose === 'board') { boards++; return boards <= 2 ? 'empty' : JSON.stringify({ listings: progressionBoard() }); }
-        if (q.purpose.startsWith('forge')) { forges++; return forges === 1 ? named(q, 'Ember Seed') : null; }
-        return null;
-    };
-    await prepareGenerationAsync(g.chat, content, { settings: { planner: true }, llm });
-    assert.ok(lastUser(g).board.failed);
-    assert.equal(forges, 1);
-    const first = structuredClone(g.state().skill_defs);
-    assert.deepEqual(Object.values(first).map((d) => d.name), ['Ember Seed']);
-    // Legacy retryable record without the .208 manual-read marker.
-    delete lastUser(g).board.manualRetry;
-    await prepareGenerationAsync(g.chat, content, { settings: { planner: true }, llm });
-    assert.equal(boards, 3, 'the board was asked again');
-    assert.equal(forges, 1, 'the Forge was not');
-    assert.deepEqual(g.state().skill_defs, first);
-    assert.equal(lastUser(g).events.filter((e) => e.t === 'object.consumed').length, 1);
-    assert.deepEqual(g.state().objects['obj.stone'].holder, { consumed: 'pc' });
-});
-
 // ------------------------------------------------------------------------------------------------ 7./8./9.
 test('9C-2b (8): a legacy campaign learns nothing from a stone or a primer', async () => {
     const g = await campaign(legacy, { cls: 'Mage', skills: 'Flame Lance + Blink' });

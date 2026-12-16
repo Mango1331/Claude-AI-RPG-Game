@@ -10,6 +10,8 @@ import { buildContext } from '../../src/context.js';
 import { playerTurnV4, replyTurnV4 } from './adapted/turn.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { sealRefusal } from '../../src/v4/living.js';
 import { boardView } from '../../src/hud.js';
+import { engineBoard } from '../../src/v4/runtime.js';
+import { today } from '../../src/v4/domain.js';
 // ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
 import { validateRecorded as validateState, withAreas } from '../helpers/area_model.js';
 
@@ -21,8 +23,13 @@ const lower = `${root}.sloping_worn_passage`;
 const text = (s, input = 'I examine the passage.') => buildContext(s, content, { input, outcome: s.last.outcome, budget: 1400 }).text;
 const sourceContext = i => turnBlock(f.chat, i - 1, content, { budget: 1400, rulesBudget: 800, recentTurns: 4, engineLore: false }).context;
 // ADAPTED MOCK (Arch-P3): the recorded hunting sites predate areas; carried over before the board is read again
-const boardRead = () => playerTurnV4(withAreas(before(71)), content, f.chat[71].mes, { msg: 71, c: true,
-    commands: rec(f.chat[71]).events.find(e => e.t === 'cmd.interpreted').d.commands, board: f.board });
+// ADAPTED (Questarchitektur): the board of that arrival is the engine's (src/v4/runtime.js engineBoard), no recorded
+// generator answer
+const boardRead = () => {
+    const s = withAreas(before(71));
+    const board = { ...engineBoard(s, content, { branch: 'loc.alderwatch', rank: 'Novice', day: today(s), missing: content.rules.guild.board.size, have: [], c: true }), arrival: true };
+    return playerTurnV4(s, content, f.chat[71].mes, { msg: 71, c: true, commands: rec(f.chat[71]).events.find(e => e.t === 'cmd.interpreted').d.commands, board });
+};
 
 test('160 original first fight control and new-base counterfactual retain the intended lethal difference', () => {
     for (const base of [7, 5]) {
@@ -101,7 +108,7 @@ test('160 same-day reread uses the same reference-only catalogue without fresh-b
     const s = before(73), input = 'I read the board again.';
     const r = playerTurnV4(s, content, input, { c: true, commands: [{ seq: 1, type: 'board.read', rank: null, quote: input }] });
     assert.match(r.outcome.actions.join('\n'), /REFERENCE ONLY/);
-    assert.match(r.outcome.actions.join('\n'), /posted earlier today, the same as before, nothing new/);
+    assert.match(r.outcome.actions.join('\n'), /notices he read before, the same as then, nothing new/);
     assert.doesNotMatch(r.outcome.actions.join('\n'), /reading makes them known|first display|JUST become available/);
     assert.equal((boardView(r.state, content, r.outcome.board).match(/avereth-board-card/g) || []).length, 5);
 });

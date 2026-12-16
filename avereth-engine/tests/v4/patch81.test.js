@@ -494,50 +494,6 @@ function book(l) {
     return { p, s, quest: events.find((e) => e.t === 'quest.created')?.d.quest, events };
 }
 
-test('8.1 board 1 (live #11): "Cull the Crystal Beetles" asks no more than one cycle of Glimmerdeep holds at the least (2, not 6); its Dungeon and level are booked with it; nothing is established', () => {
-    const { quest, events, s } = book(listing());
-    assert.equal(quest.objectives.find((o) => o.verb === 'DEFEAT').qty, 2);
-    assert.equal(quest.dungeon, GROTTO);
-    assert.equal(quest.floor, 1);
-    assert.ok(!events.some((e) => e.t === 'dungeon.established'));
-    assert.equal(s.dungeons?.[GROTTO], undefined);
-    assert.equal(cullPopulation(s, content, GROTTO, (sl) => sl.id === 'beetles'), 2);
-    // the live contract keeps its number
-    assert.equal(foldChat(fx.messages).state.quests[QUEST].objectives.find((o) => o.verb === 'DEFEAT').qty, 6);
-});
-
-test('8.1 board 2: the boss counts only for a contract that names it; a cull of a kind the Dungeon does not hold is no Dungeon cull', () => {
-    const queen = { ...listing(), title: 'Slay the Glimmer Queen', objectives: [{ verb: 'DEFEAT', what: 'the Glimmer Queen', qty: 1, unit: null, where: 'Glimmerdeep Grotto level 1' }] };
-    assert.equal(book(queen).quest.objectives[0].qty, 1);
-    const goblins = { ...listing(), title: 'Cull the Goblins of Glimmerdeep', objectives: [{ verb: 'DEFEAT', what: 'goblin', qty: 5, unit: null, where: 'Glimmerdeep Grotto level 1' }] };
-    const r = book(goblins);
-    assert.equal(r.p.listings.length, 0);
-    assert.match(r.p.refused[0].why, /Glimmerdeep Grotto holds no "goblin" among its renewing foes/);
-    // the tally: the queen is no "crystal beetle" of a cull
-    const s = structuredClone(foldChat(fx.messages, 29).state);
-    s.quests[QUEST].objectives.find((o) => o.verb === 'DEFEAT').qty = 2;
-    const id = 'mon.queen_test';
-    s.entities[id] = { id, kind: 'creature', species: 'crystal beetle queen', status: 'dead', slot: { dungeon: GROTTO, cycle: 1, floor: 1, id: 'queen', role: 'boss' }, met_at: s.scene.at };
-    s.facts[`f.${id}.status`] = { id: `f.${id}.status`, s: id, p: 'status', o: 'dead', since: { turn: s.turn, minute: s.clock.minute }, until: null, hard: true, visibility: 'public', importance: 0.9, source: { kind: 'engine' } };
-    assert.equal(defeatTally(s, content, s.quests[QUEST])[0].killed, 1, 'Beetle B only, not the queen');
-});
-
-test('8.1 board 3 (§11): reading the board shows the official listings in the System card: title, count, Rank, client, reward, goal', async () => {
-    // the live board's five listings as the generator wrote them (#11)
-    const live11 = rec(fx.messages[11]).events.filter((e) => e.t === 'quest.created').map((e) => e.d.quest);
-    const listings = live11.map((q, i) => ({ id: `quest.l${i}`, title: q.title, client: q.client, rank: q.rank, level: q.level, qtype: q.qtype, payout_gold: q.payout_gold, task: q.task, desired_end_state: q.desired_end_state, objectives: q.objectives.map(({ id, status, ...o }) => o), proof: q.proof.map(({ id, ...p }) => p) }));
-    const g = new Chat4(content, { listings, greeting: fx.messages[0].mes });
-    g.chat = fx.messages.slice(0, 11).map((m) => structuredClone(m));
-    g.listings = listings;
-    const ask = g.llm;
-    g.llm = async (req) => (req.purpose.startsWith('plan') ? g.plans.shift() ?? null : ask(req));
-    await say(g, fx.messages[11].mes, { type: 'board.read', rank: null, quote: 'i walk over to the quest board and look at it' });
-    const card = outcomeOf(g).engine_lines || [];
-    assert.equal(card[0], 'SYSTEM — GUILD BOARD · Novice · Glassmere');
-    // B1 (.130): the card's quest level is the current board line (no population at a Dungeon level)
-    assert.match(card[1], /^Cull the Crystal Beetles of Glimmerdeep's Outer Grottos \(2\) · 2 kills total · kills are a total contract goal, not encounter group size; groups may be dangerous · Novice · quest level 1 · client: Warden Ellas Vane, Glimmerdeep Cleft Warden for the Amberveil Academy · reward: 60 gold · Enter Glimmerdeep Grotto level 1/);
-});
-
 test('8.1 board 4 (§12, live #12): "wool cart notice — taken" while the board lists it is refused, with the board\'s truth; a story clause adds no term', () => {
     const s = foldChat(fx.messages, 12).state;
     const contracts = Object.values(s.quests).filter((q) => q.kind === 'guild_contract').map((q) => ({ id: q.id, title: q.title, payout_gold: q.payout_gold, client: q.client, status: q.status }));
@@ -546,15 +502,6 @@ test('8.1 board 4 (§12, live #12): "wool cart notice — taken" while the board
     assert.match(r.corrections[0], /"Escort a Wool Cart to the Millbridge Ford" is still LISTED on the Guild board/);
     // an ordinary fact of the hall stays
     assert.equal(firewall([{ seq: 1, type: 'fact', s: 'the board', p: 'stands', o: 'beside the stairs' }], { contracts, c: true, inGuildHall: true }).accept.length, 1);
-});
-
-test('8.1 board 5: the contract\'s memory says its goal, count, payout and status are its whole terms; its HUD count is the booked number', async () => {
-    const g = live(17);
-    amendContract(g, QUEST, { dungeon: GROTTO, objectives: g.state().quests[QUEST].objectives.map((o) => (o.verb === 'DEFEAT' ? { ...o, qty: 2 } : o)) });
-    await say(g, '*i look around*');
-    const u = g.chat.findLastIndex((m) => m.is_user);
-    assert.match(turnBlock(g.chat, u, content, {}).context.text, /payout: 60 gold \(paid only by the Guild on explicit accepted turn-in\) \| these are its whole terms: no clause the story adds binds it/);
-    assert.equal(goalText(g.state(), content, g.state().quests[QUEST]), ' — 0/2 defeated');
 });
 
 test('8.1 group 7: squaring up to Beetle B (engage) and Beetle B rushing him (the reply\'s commitment) both bring Beetle A in; two of four wolves on a road still stay two (Patch 5)', async () => {

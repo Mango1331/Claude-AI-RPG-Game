@@ -2,7 +2,7 @@
 // the world plates (src/ui/stage/world/plates/<realm>.json). Read-only on its sources; run after a plate changes:
 //   node tools/quests/reach.mjs [--max 4]
 // Rings: R0 the city's own subarea and R1 the rest of its landscape come from the atlas tree at run time
-// (src/v4/quests/world_view.js); this file holds R2 and beyond: R2 the landscapes a stop of one of the city's own roads
+// (src/v4/quests/core.js worldView); this file holds R2 and beyond: R2 the landscapes a stop of one of the city's own roads
 // lies in, R3… the landscapes any road of the plate reaches from a stop in the ring before (shortest distance in stops).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

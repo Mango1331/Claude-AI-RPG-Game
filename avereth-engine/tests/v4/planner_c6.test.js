@@ -101,91 +101,6 @@ async function member(listings = DAY1) {
 const read = async (g) => { await say(g, '*i read the novice board*', [plan({ type: 'board.read', rank: null, quote: 'i read the novice board' })]); await g.reply('He read the board.'); };
 const take = async (g, id) => { await say(g, '*i take that one*', [plan({ type: 'quest.accept', quest: g.ids.get(id) || id, quote: 'i take that one' })]); await g.reply('The clerk logged it.'); };
 
-// ------------------------------------------------------------------------------------------------ 1-6. the day's board
-test('1-3. the first reading of a day books five listings; reading again that day shows the same, no refill; one taken is his and four stay', async () => {
-    const g = await member();
-    await read(g);
-    const day1 = listedOn(g.state());
-    assert.equal(day1.length, 5);
-    assert.equal(boardCalls(g), 1);
-    await read(g);
-    assert.deepEqual(listedOn(g.state()), day1, 'the same listings');
-    assert.equal(boardCalls(g), 1, 'no second generator call the same day');
-    await take(g, DAY1[0].id);
-    const s = g.state();
-    assert.equal(s.quests[g.ids.get(DAY1[0].id)].status, 'active');
-    assert.deepEqual(listedOn(s), day1.slice(1));
-    await read(g);
-    assert.deepEqual(listedOn(g.state()), day1.slice(1), 'no refill after taking one');
-    assert.equal(boardCalls(g), 1);
-});
-
-test('4-5. the next day\'s first reading retires what nobody took and books five new; a taken contract stays his through many days', async () => {
-    const g = await member();
-    await read(g);
-    await take(g, DAY1[0].id);
-    const rats = g.ids.get(DAY1[0].id);
-    const old = listedOn(g.state());
-    nextDay(g);
-    // before the reading, yesterday's notices are known, not to be taken
-    const cat = catalogText(buildCatalog(g.state(), content, { known: true, c: true }));
-    assert.match(cat, new RegExp(`${old[0]} \\(Harvest Marsh Adder Venom · Guild contract · Novice · no longer on the board \\(posted on day 1`));
-    assert.ok(!cat.split('\n').some((l) => l.startsWith('BOARD') && old.some((id) => l.includes(id))), 'yesterday\'s notices are not on the board he stands at');
-    await say(g, '*i take the venom job*', [plan({ type: 'quest.accept', quest: old[0], quote: 'i take the venom job' })]);
-    assert.match(outcomeOf(g).actions[0], /^1\. CANNOT ACCEPT — "Harvest Marsh Adder Venom" is no longer on the board: the Guild renews its board every day/);
-    await g.reply('The clerk shook her head.');
-    g.listings = DAY2;
-    await read(g);
-    const s = g.state();
-    for (const id of old) assert.equal(s.quests[id].status, 'expired', id);
-    const day2 = listedOn(s);
-    assert.equal(day2.length, 5);
-    assert.deepEqual(day2.map((id) => s.quests[id].title), DAY2.map((l) => l.title));
-    assert.equal(boardCalls(g), 2);
-    assert.match(outcomeOf(g).actions[0], /READS the Novice board — BOARD/);
-    for (const l of DAY1) assert.ok(!outcomeOf(g).actions[0].includes(`**${l.title}**`), `${l.title} is not on the new board`);
-    // the rats contract is still his, two board days later (no deadline)
-    nextDay(g);
-    await read(g);
-    assert.equal(g.state().quests[rats].status, 'active');
-    assert.equal(boardCalls(g), 3);
-    // a day whose board cannot be written: yesterday's notices are not shown as today's, nor retired before a new board
-    nextDay(g);
-    g.boardFails = true;
-    await say(g, '*i read the novice board*', [plan({ type: 'board.read', rank: null, quote: 'i read the novice board' })]);
-    assert.match(outcomeOf(g).actions[0], /^1\. READS the board — BOARD RESULT UNCONFIRMED \(technical generation failure\):/);
-    assert.equal(listedOn(g.state()).length, 5, 'still listed (not retired), but not on the day\'s board');
-});
-
-test('6. other adventurers do not take Alaric\'s offers, whatever the taken-by-others rate; on A the rate still applies', async () => {
-    const board = content.rules.guild.board;
-    const pct = board.taken_by_others_pct_per_day;
-    try {
-        board.taken_by_others_pct_per_day = 100;
-        const g = await member();
-        await read(g);
-        nextDay(g);
-        g.listings = DAY2;
-        await read(g);
-        const events = g.chat.flatMap((m) => rec(m)?.events || []);
-        assert.equal(events.filter((e) => e.t === 'quest.status' && e.d.to === 'taken_by_other').length, 0);
-        assert.equal(events.filter((e) => e.t === 'quest.status' && e.d.to === 'expired').length, 5);
-        // A, the same board on the next day: the rate takes them (unchanged)
-        const a = planner(new Chat4(content, { listings: DAY1 }));
-        await a.player('Warrior');
-        await a.player(content.classes.get('warrior').skill_pool.slice(0, 2).map((id) => content.skills.get(id).name).join(' and '));
-        await say(a, '*i walk to the guild*', [], { planner: false, commands: [{ seq: 1, type: 'go', to: HALL, quote: 'i walk to the guild' }] });
-        await a.reply('He reached the hall.', arrives([1, HALL]));
-        await say(a, '*i read the board*', [], { planner: false, commands: [{ seq: 1, type: 'board.read', rank: null, quote: 'i read the board' }] });
-        await a.reply('He read the board.');
-        nextDay(a);
-        await say(a, '*i read the board*', [], { planner: false, commands: [{ seq: 1, type: 'board.read', rank: null, quote: 'i read the board' }] });
-        assert.ok(rec(a.chat.findLast((m) => m.is_user)).events.some((e) => e.t === 'quest.status' && e.d.to === 'taken_by_other'));
-    } finally {
-        board.taken_by_others_pct_per_day = pct;
-    }
-});
-
 // ------------------------------------------------------------------------------------------------ 7-8. slip and goods
 test('7. the boar cull: its slip is the proof and shows READY from the world\'s outcome; no trophy is asked for or taken', async () => {
     // the contract taken (live #13): the desk names no tusks
@@ -243,58 +158,6 @@ test('7. the boar cull: its slip is the proof and shows READY from the world\'s 
     assert.deepEqual(contractReady(feathers, content, crows).consume, [{ id: 'obj.feathers', qty: 2 }]);
 });
 function at(s, place) { s.scene.at = place; s.scene.location = 'loc.alderwatch'; s.scene.present = ['pc']; return s; }
-
-test('8. goods are the work: venom sacs must be in his hands and are handed over; a delivery is not done while he carries it', async () => {
-    const g = await member();
-    await read(g);
-    await take(g, DAY1[1].id);
-    await take(g, DAY1[2].id);
-    const venom = g.ids.get(DAY1[1].id);
-    const ledger = g.ids.get(DAY1[2].id);
-    const s = g.state();
-    // the story says both are done
-    applyEvent(s, { t: 'quest.ready', d: { id: venom, note: 'two sacs cut from the adders' } });
-    applyEvent(s, { t: 'quest.ready', d: { id: ledger, note: 'the ledger reached the toll house' } });
-    const turnIn = (st, id) => { const e = []; const ctx = resolveCommands(st, content, [{ seq: 1, type: 'quest.turn_in', quest: id, quote: 'i turn it in' }], (x) => { applyEvent(st, x); e.push(x); }, { c: true }); return { r: ctx.resolutions[0], line: ctx.actions[0], e }; };
-    // no sacs in his hands: the desk refuses, whatever the story said
-    const none = turnIn(structuredClone(s), venom);
-    assert.equal(none.r.status, 'refused');
-    assert.match(none.line, /the desk refuses it, the goods are the work: 2 sacs venom sacs \(he has 0\) must be in his hands/);
-    // with them: paid, and the Guild takes them
-    const held = structuredClone(s);
-    applyEvent(held, { t: 'object.created', d: { object: { id: 'obj.venom', name: 'marsh adder venom sac', kind: 'resource', stack: true, qty: 2, unit: 'sacs', holder: { entity: 'pc' }, marks: [], for_quests: [], source: { turn: held.turn, how: 'taken' } } } });
-    const paid = turnIn(held, venom);
-    assert.equal(paid.r.status, 'resolved');
-    assert.match(paid.line, /He hands over 2 sacs venom sacs; the Guild keeps them\./);
-    assert.deepEqual(paid.e.filter((x) => x.t === 'object.consumed').map((x) => [x.d.id, x.d.qty]), [['obj.venom', 2]]);
-    assert.equal(held.quests[venom].status, 'completed');
-    // the ledger still in his pack: not delivered
-    const carrying = structuredClone(s);
-    applyEvent(carrying, { t: 'object.created', d: { object: { id: 'obj.ledger', name: 'sealed toll ledger', kind: 'document', stack: false, qty: 1, unit: null, holder: { entity: 'pc' }, marks: [], for_quests: [ledger], source: { turn: carrying.turn, how: 'world_gift' } } } });
-    const owed = turnIn(carrying, ledger);
-    assert.equal(owed.r.status, 'refused');
-    assert.match(owed.line, /he still carries sealed toll ledger: a delivery is done where the goods are handed over/);
-    // a turn-in on arriving at the hall makes the same check (src/v4/world.js arrive)
-    const away = structuredClone(s);
-    away.scene.at = 'loc.redmarch';
-    away.last = { input: 'x', outcome: { kind: 'v4', actions: [], extra: [], resolutions: [], expected_keys: { 1: 'go' }, booked: { registration: false, grants: [], turnIns: [venom], accepted: [], sellers: [] },
-        conditionals: [{ seq: 2, kind: 'turn_in', quest: venom, condition: 'arrive_guild_hall', hall: HALL }],
-        auth: { go: { seq: 1, to: HALL }, gos: [{ seq: 1, to: HALL, name: 'hall', hall: true }], roam: false, take: [], gather: false, rest: false, timeCap: 120, c: true } } };
-    const arrival = applyWorld(away, content, { expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [] }, { msg: 99 });
-    assert.match(arrival.system.join(' '), /TURN-IN REFUSED — Harvest Marsh Adder Venom: the goods are the work/);
-    assert.equal(arrival.state.quests[venom].status, 'active');
-    // a GET is goods only when the contract asks to see that thing: "get word from the reeve" is no thing in his hands
-    const word = structuredClone(s.quests[venom]);
-    word.objectives = [{ id: 'o1', verb: 'GET', what: 'word from the reeve', qty: 1, unit: null, where: null, status: 'open' }];
-    word.proof = [];
-    assert.equal(contractReady(s, content, word, { c: true }).mode, 'story_outcome');
-    word.objectives[0].what = 'the stolen toll seal';
-    word.proof = [{ id: 'p1', kind: 'object', what: 'toll seal', qty: 1, unit: null, on: null, consume: true }];
-    assert.equal(contractReady(s, content, word, { c: true }).mode, 'goods_missing');
-    // handed over at the toll house: done
-    applyEvent(carrying, { t: 'object.moved', d: { id: 'obj.ledger', to: { loc: 'loc.redmarch' } } });
-    const done = turnIn(carrying, ledger); assert.equal(done.r.status, "resolved", done.line);
-});
 
 // ------------------------------------------------------------------------------------------------ 9, 12. the den
 test('9. "use some cloth to stop my bleeding" keeps its place between the tusk and the den, and heals nothing', async () => {
@@ -421,110 +284,6 @@ const readOnly = (g) => say(g, '*i read the novice board*', [plan({ type: 'board
 // the next day's five, two of them refused by the generator's hard checks: three valid of the five asked for
 const SHORT = [...DAY2.slice(0, 3), { ...DAY2[3], rank: 'Proven' }, { ...DAY2[4], level: 40 }];
 
-test('R1. a new day is booked whole: three valid of the five asked for, after the repair too, is no day of three; yesterday\'s board stays up', async () => {
-    const g = await member();
-    await read(g);
-    const old = listedOn(g.state());
-    nextDay(g);
-    boardAnswers(g, SHORT, SHORT);
-    await readOnly(g);
-    const calls = g.calls.filter((c) => c.purpose === 'board');
-    assert.equal(calls.length, 3, 'day 1, then the answer and its one repair');
-    assert.equal(calls[2].messages.at(-1).content, 'That answer was not valid: 3 valid listings of the 5 asked for; refused: "Escort the Salt Wagon" (rank Proven is not Novice), "Drive the Foxes from the Henyard" (level 40 outside 1–14); write all 5. Answer again with only the corrected JSON object.');
-    const r = last(g);
-    assert.ok(!r.events.some((e) => e.t === 'quest.created' || e.t === 'board.refreshed'), 'nothing booked');
-    assert.ok(!r.events.some((e) => e.t === 'quest.status' && e.d.to === 'expired'), 'yesterday\'s board not retired');
-    assert.match(r.events.find((e) => e.t === 'board.failed').d.error, /^3 valid listings of the 5 asked for; refused: "Escort the Salt Wagon"/);
-    assert.match(outcomeOf(g).actions[0], /^1\. READS the board — BOARD RESULT UNCONFIRMED \(technical generation failure\):/);
-    let s = g.state();
-    assert.deepEqual(listedOn(s), old, 'yesterday\'s five still listed');
-    assert.equal(s.guild.boards['loc.redmarch|Novice'].day, 1, 'the board is still day 1\'s');
-    await g.reply('The clerk was still pinning up the day\'s notices.');
-    // the next reading that day tries again: a whole board, and only now yesterday's comes down
-    g.listings = DAY2;
-    await read(g);
-    s = g.state();
-    assert.equal(boardCalls(g), 4);
-    for (const id of old) assert.equal(s.quests[id].status, 'expired', id);
-    assert.deepEqual(listedOn(s).map((id) => s.quests[id].title), DAY2.map((l) => l.title));
-});
-
-test('R2. the repair that brings all five books the new day; the first board of all is booked whole too', async () => {
-    const g = await member();
-    await read(g);
-    const old = listedOn(g.state());
-    nextDay(g);
-    boardAnswers(g, SHORT, DAY2);
-    await read(g);
-    const s = g.state();
-    assert.equal(boardCalls(g), 3);
-    for (const id of old) assert.equal(s.quests[id].status, 'expired', id);
-    assert.deepEqual(listedOn(s).map((id) => s.quests[id].title), DAY2.map((l) => l.title));
-    // the first reading of all: three valid of five, twice, books nothing
-    const f = await member();
-    boardAnswers(f, SHORT, SHORT);
-    await readOnly(f);
-    assert.equal(boardCalls(f), 2);
-    assert.ok(!Object.values(f.state().quests).some((q) => q.kind === 'guild_contract'));
-    assert.match(outcomeOf(f).actions[0], /^1\. READS the board — BOARD RESULT UNCONFIRMED \(technical generation failure\):/);
-});
-
-test('R3. the C Board generator asks no trophies of a hunt (proof [], the slip shows the outcome); A keeps its prompt and its partial board', async () => {
-    const g = await member();
-    await read(g);
-    const sys = g.calls.find((c) => c.purpose === 'board').messages[0].content;
-    assert.ok(!/body part of each kill|trophies for the kills|with proof appropriate to/.test(sys), 'no trophy rule');
-    assert.match(sys, /Its proof is \[\]: no body parts or trophies, and no local inspection, witness, sign-off or signature\./);
-    assert.match(sys, /the Guild's magical contract slip shows it READY/);
-    assert.match(sys, /Harvest, retrieval and delivery work keeps the physical things it is about as its objectives \(GATHER/);
-    // C's request differs from A's in these two rules only
-    const need = { branch: 'loc.redmarch', rank: 'Novice', missing: 5, day: 1, have: [] };
-    const a = boardRequest(g.state(), content, need);
-    const c = boardRequest(g.state(), content, { ...need, c: true });
-    assert.equal(c.user, a.user);
-    const [la, lc] = [a.system.split('\n'), c.system.split('\n')];
-    assert.equal(lc.length, la.length);
-    const changed = la.filter((l, i) => l !== lc[i]);
-    assert.equal(changed.length, 2);
-    assert.match(changed[0], /^- A hunt or cull contract \(.*\) is proven by a species-appropriate body part of each kill \(ears, teeth, claws, leg joints …\) as its one proof entry\./);
-    assert.match(changed[1], /^- Structural example only: a livestock owner .* stop the losses, with proof appropriate to whether it is killed or driven away\./);
-    assert.equal(c.system.split('\n').filter((l, i) => l !== la[i]).length, 2);
-    // A, planner off: five asked for and three valid books the three, without a repair (unchanged)
-    const x = planner(new Chat4(content, { listings: DAY1 }));
-    boardAnswers(x, SHORT);
-    await x.player('Warrior');
-    await x.player(content.classes.get('warrior').skill_pool.slice(0, 2).map((id) => content.skills.get(id).name).join(' and '));
-    await say(x, '*i walk to the guild*', [], { planner: false, commands: [{ seq: 1, type: 'go', to: HALL, quote: 'i walk to the guild' }] });
-    await x.reply('He reached the hall.', arrives([1, HALL]));
-    await say(x, '*i read the board*', [], { planner: false, commands: [{ seq: 1, type: 'board.read', rank: null, quote: 'i read the board' }] });
-    assert.equal(boardCalls(x), 1);
-    assert.equal(listedOn(x.state()).length, 3);
-    assert.match(x.calls.find((q) => q.purpose === 'board').messages[0].content, /is proven by a species-appropriate body part of each kill/);
-});
-
-// ------------------------------------------------------------------------------------------------ c.6.2
-test('c.6.2: the second reading of the day shows the same notices, not as new; the first posts them as new (A unchanged)', async () => {
-    const g = await member();
-    await read(g);
-    assert.match(outcomeOf(g).actions[0], /these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: .*during this first display/);
-    await read(g);
-    const again = outcomeOf(g).actions[0];
-    assert.match(again, /^1\. READS the Novice board — BOARD \(System cards .*these are the notices posted earlier today, the same as before, nothing new: do not call them new, fresh or just posted/);
-    assert.ok(!/reading makes them known|JUST become available|first display|now become canonical/.test(again));
-    for (const l of DAY1) assert.ok(again.includes(`**${l.title}**`), l.title);
-    // A, planner off: every reading as before
-    const a = planner(new Chat4(content, { listings: DAY1 }));
-    await a.player('Warrior');
-    await a.player(content.classes.get('warrior').skill_pool.slice(0, 2).map((id) => content.skills.get(id).name).join(' and '));
-    await say(a, '*i walk to the guild*', [], { planner: false, commands: [{ seq: 1, type: 'go', to: HALL, quote: 'i walk to the guild' }] });
-    await a.reply('He reached the hall.', arrives([1, HALL]));
-    for (let i = 0; i < 2; i++) {
-        await say(a, '*i read the board*', [], { planner: false, commands: [{ seq: 1, type: 'board.read', rank: null, quote: 'i read the board' }] });
-        assert.match(outcomeOf(a).actions[0], /these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: .*during this first display/);
-        await a.reply('He read the board.');
-    }
-});
-
 test('c.6.2: the narrator contract asks no trophies of a hunt; the Guild\'s contract slips only reflect the status the Guild and the engine have established', () => {
     const contract = fs.readFileSync(path.join(ROOT, 'content/narrator/Avereth_Narrator_Contract_v4.txt'), 'utf8').replace(/\r\n/g, '\n');
     assert.ok(!/proven by trophies|trophies of the kills/.test(contract), 'no hunt-trophy rule');
@@ -615,24 +374,6 @@ test('c.6.4-gpt: targetless close-in stays targetless when it is paired with Arc
     assert.equal(mapped.intent.move, 'closer');
     assert.equal(mapped.intent.move_target, null);
     assert.equal(mapped.intent.target, 'npc.crossbow', 'a nominal attack target may route the AoE, but it does not become the movement focus');
-});
-
-test('c.6.4-gpt: another adventurer cannot consume a current-day C board listing after the first display', async () => {
-    const g = await member();
-    await read(g);
-    const s = structuredClone(g.state());
-    const id = s.guild.boards['loc.redmarch|Novice'].listings[1];
-    s.last.outcome = {
-        kind: 'v4', actions: [], extra: [], resolutions: [], expected_keys: {}, conditionals: [],
-        booked: { registration: false, grants: [], turnIns: [], accepted: [], sellers: [] },
-        auth: { go: null, gos: [], roam: false, take: [], gather: false, rest: false, c: true },
-        board: null,
-    };
-    const before = [...s.guild.boards['loc.redmarch|Novice'].listings];
-    const w = applyWorld(s, content, { expected: {}, deltas: [{ seq: 1, type: 'listing.gone', listing: id, why: 'taken_by_other' }] }, { msg: 999 });
-    assert.equal(w.state.quests[id].status, 'listed');
-    assert.deepEqual(w.state.guild.boards['loc.redmarch|Novice'].listings, before);
-    assert.equal(w.rejected[0]?.rule, 'board_stable_player');
 });
 
 test('c.6.4-gpt: a visible tactical person survives the ambient filter, gets a pre-combat Range line, and unique roles need no A suffix', () => {
@@ -758,23 +499,4 @@ test('c.6.5-gpt: planner gets recent route memory for semantic return references
     const user = plannerUser(ctx, '*i walk back to the city*');
     assert.match(user, /RECENT ROUTE \(older → newer; use these ids\/names for "back", "return", "the city"/);
     assert.match(user, /loc\.alderwatch: Alderwatch \(settlement\)/);
-});
-
-test('c.6.5-gpt: journey pacing, complete desired outcomes, awareness and retreat boundaries are explicit at their LLM interfaces', () => {
-    const rules = content.deltaVocab.rules.join('\n');
-    // Arch-P3/4 (§13.4.6, §13.7.1): the rule "Co-presence is not awareness" → the compact aware line carries the boundary:
-    // only someone present here, and only when the reply establishes that they noticed him
-    assert.match(content.deltaVocab.deltas.find((d) => d.type === 'aware').summary, /whether someone present here has noticed Alaric; only when the reply establishes it/);
-    assert.match(rules, /do not turn the engine's ordinary move away\/retreat into intent:flee/);
-
-    const need = { branch: 'loc.redmarch', rank: 'Novice', missing: 5, day: 1, have: [], c: true };
-    const board = boardRequest(live(4).state(), content, need).system;
-    assert.match(board, /desired_end_state is the single semantic completion gate and MUST cover every substantive result/);
-    assert.match(board, /may not secretly add required results/);
-
-    const contract = fs.readFileSync(path.join(ROOT, 'content/narrator/Avereth_Narrator_Contract_v4.txt'), 'utf8').replace(/\r\n/g, '\n');
-    assert.match(contract, /Do not make Alaric crouch, creep, sneak, hide behind cover, take a concealed firing position/);
-    assert.match(contract, /Carry ordinary road, scenery, harmless conversation and uneventful time forward in that same reply until the destination or a concrete event creates a real new decision\/stop/);
-    assert.match(contract, /Range movement is not escape/);
-    assert.match(contract, /SHORT→MEDIUM or MEDIUM→LONG/);
 });

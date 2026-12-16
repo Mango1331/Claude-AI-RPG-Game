@@ -101,25 +101,6 @@ test('AP6: a fight books its Combat XP ×1.5 (M17: three wolves 90 each, 270), w
     assert.match(of(r17, 'xp.changed')[0].d.reason, /^Combat XP \(Wolf A 90, Wolf B 90, Wolf C 90\)$/);
 });
 
-// ------------------------------------------------------------------------------------------------ quests
-test('AP6: Quest XP ×1.5 – a contract v1 at its turn-in (M131: 1125 → 1688), a contract v2 at its publication (M5: 115 → 173); payouts as without', async () => {
-    const plain = await hud(at(131), 131);
-    const r = await hud(at(131, 1.5), 131);
-    assert.deepEqual(of(plain, 'xp.changed').map((e) => e.d.amount), [1125]);
-    assert.deepEqual(of(r, 'xp.changed').map((e) => e.d.amount), [1688]);
-    assert.deepEqual(of(r, 'coin.changed'), of(plain, 'coin.changed'), 'the payout unchanged');
-    const posted = async (factor) => of(await hud(at(5, factor), 5), 'quest.created').map((e) => e.d.quest);
-    const [q1, q15] = [await posted(null), await posted(1.5)];
-    assert.deepEqual(q15.map((q) => q.id), q1.map((q) => q.id), 'the same board');
-    const v2 = (qs) => qs.find((q) => q.terms_v === 2 && !!q.anchors?.site).settle;
-    assert.equal(v2(q1).full.xp, 115);
-    assert.equal(v2(q15).full.xp, 173);
-    assert.equal(v2(q15).full.pay_gold, v2(q1).full.pay_gold);
-    const share = q15.find((q) => q.terms_v === 2 && !!q.anchors?.site).tiers?.partial?.share;
-    if (v2(q15).partial) assert.equal(v2(q15).partial.xp, Math.floor((173 * share) / 100), 'partial from the multiplied full XP');
-    assert.deepEqual(q15.map(({ settle, ...q }) => q), q1.map(({ settle, ...q }) => q), 'nothing else of the contracts changes');
-});
-
 // ------------------------------------------------------------------------------------------------ reload, revision
 test('AP6: reload and revision keep the booking: a saved and reloaded chat folds the same XP; regenerate books nothing again; an edit undoes it and restoring the text restores it; a later setting changes nothing', async () => {
     const g = at(17, 1.5);

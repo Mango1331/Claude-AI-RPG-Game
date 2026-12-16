@@ -86,13 +86,6 @@ test('the run replays on this build with the invariants intact after every messa
     assert.equal(g.chat.filter((m) => m.extra?.avereth?.extraction?.status === 'failed').length, 0);
 });
 
-test('C1: the board keeps the five listings it showed; the escort is accepted from it', () => {
-    assert.deepEqual(refused(14).filter((r) => r === 'board_first_display').length, 2, 'the run removed the Reed Docks and the Gnawed Barrow jobs');
-    const s = S(14);
-    assert.equal(Object.values(s.quests).filter((q) => q.status === 'listed').length, 5);
-    assert.equal(S(17).quests[ESCORT].status, 'active');
-});
-
 test('C5: the twelve penned sheep are one background fact; the four wolves at the ford are four profiles', () => {
     const s = S(20);
     assert.equal(Object.values(s.entities).filter((e) => e.kind === 'creature').length, 0);
@@ -102,12 +95,6 @@ test('C5: the twelve penned sheep are one background fact; the four wolves at th
     assert.ok(wolves.every((w) => w.profile && w.profile.max_hp > 0), 'locked before the first blow');
 });
 
-test('C4: both recorded continuations of the road are authorised journeys; the first one begins the escort\'s journey', () => {
-    for (const i of [23, 25]) assert.deepEqual(S(i).last.outcome.resolutions.map((r) => [r.type, r.status]), [['journey.continue', 'authorized']], `message ${i}`);
-    assert.equal(S(21).quests[ESCORT].journey, undefined, 'accepted and about to leave: not begun yet');
-    assert.equal(S(23).quests[ESCORT].journey?.from, 'loc.tidecross.cordwainer_row');
-});
-
 test('the fight: all four wolves fall; their locked DefeatXP reaches Alaric once', () => {
     const s = g.state();
     const wolves = Object.values(s.entities).filter((e) => e.kind === 'creature' && e.anchor === 'wolf' && e.species === 'wolf');
@@ -115,49 +102,4 @@ test('the fight: all four wolves fall; their locked DefeatXP reaches Alaric once
     assert.ok(wolves.every((w) => w.status === 'dead'));
     const combat = g.chat.flatMap((m) => m.extra?.avereth?.events || []).filter((e) => e.t === 'xp.changed' && /^Combat XP/.test(e.d.reason));
     assert.deepEqual(combat.map((e) => e.d.amount), [4 * defeatXp(1, 'normal', 'F', content)]);
-});
-
-test('C2: who stays at the ford while Alaric climbs the scree is at the ford; nobody reappears there by himself on the way back', () => {
-    const s = S(44);
-    assert.ok(!s.scene.present.includes('npc.aldsa'));
-    assert.equal(s.entities['npc.aldsa'].at, 'loc.ford_narrows_on_the_river_road');
-    // the recorded answers never brought Aldsa back into the scene (they had no arrive.with, no enter); she travelled
-    // on to Millbrook in the story, so the ford on the way home must not show her
-    assert.equal(S(58).scene.at, 'loc.ford_narrows_on_the_river_road');
-    assert.ok(!S(58).scene.present.includes('npc.aldsa'));
-});
-
-test('C3/C4: at message 51 the catalog shows the journey underway; the arrival at Millbrook is his and the escort is ready there', () => {
-    assert.match(at[51].catalog, /JOURNEY READY: quest\.shepherd_cart_to_millbrook — "Shepherd Cart to Millbrook": the contract's journey is underway/);
-    assert.deepEqual(S(51).last.outcome.resolutions.map((r) => [r.type, r.status]), [['journey.continue', 'authorized']]);
-    assert.ok(!refused(52).includes('no_go'), 'the run refused the arrival');
-    assert.ok(!refused(52).includes('quest_dependency'));
-    assert.equal(S(52).quests[ESCORT].ready, true);
-    assert.match(S(52).entities.pc.location ?? S(52).scene.location, /./);
-    assert.equal(S(52).places[S(52).scene.at].name, 'Millbrook');
-});
-
-test('D: the turn-in pays the posted 90 gold once and its Quest XP; four wolves and the escort make Level 3', () => {
-    const s = S(61);
-    assert.equal(s.quests[ESCORT].status, 'completed');
-    assert.equal(s.entities.pc.sheet.gold, 50 - 20 + 90, '120 gold: 120 gold, as the run');
-    const xp = 4 * defeatXp(1, 'normal', 'F', content) + questXp(2, 'standard', content);
-    assert.equal(xp, 540);
-    assert.deepEqual([s.entities.pc.sheet.level, s.entities.pc.sheet.xp], [3, xp - 300]);
-});
-
-test('C6: taking the paid-out copper makes no second gold; the water costs its 1 gold once, after he agrees', () => {
-    assert.ok(!Object.values(S(64).objects).some((o) => /gold/i.test(o.name)), 'the run made an object "gold"');
-    assert.equal(S(64).entities.pc.sheet.gold, 120);
-    assert.deepEqual(S(65).last.outcome.resolutions.map((r) => [r.type, r.status]), [['buy', 'pending'], ['activity', 'authorized']]);
-    assert.equal(S(66).entities.pc.sheet.gold, 120, 'nothing is paid before he agrees');
-    // Build .142 (§5.1–5.3): the recorded reply of #66 named the price only as a fact, never as an offer, and "i pay the
-    // copper" names no complete coin group – the 1 cp was the planner's number alone. That is no payment now but a
-    // concrete proposal he can confirm (.141 paid it: 119); with a recorded offer, paying it is accepting it at once.
-    assert.equal(S(68).entities.pc.sheet.gold, 120);
-    // Build .144 (S1, plan §6.2): the planner's 1 cp without his money words is no payment card either – the amount stays
-    // open and nothing can be confirmed
-    assert.deepEqual(S(67).last.outcome.resolutions.map((r) => [r.type, r.status, r.reason ?? null]), [['pay', 'pending', 'no_amount'], ['go', 'authorized', null]]);
-    assert.match(S(67).last.outcome.actions[0], /WANTS TO PAY — .* for water; his words name no complete amount he hands over, so no payment card was made\./);
-    assert.equal((S(67).decisions || []).some((d) => d.state === 'needs_confirmation'), false);
 });

@@ -302,6 +302,16 @@ export function offerWhy(w, o, bound) {
 }
 
 // ------------------------------------------------------------------------------------------------ the board
+/** Why a family object cannot be registered, or null (the interface's only rules; the board skips such a family). */
+export function familyWhy(f) {
+    if (!f || typeof f !== 'object') return 'a family is an object';
+    if (typeof f.id !== 'string' || !/^[a-z][a-z0-9_-]*$/.test(f.id)) return 'a family needs an id of lower-case letters';
+    if (typeof f.offers !== 'function') return `family ${f.id} needs offers(w)`;
+    if (f.weight !== undefined && !(Number.isFinite(f.weight) && f.weight >= 0)) return `family ${f.id}: weight is a number ≥ 0`;
+    if (f.ranks !== undefined && !(Array.isArray(f.ranks) && f.ranks.every((r) => typeof r === 'string'))) return `family ${f.id}: ranks is a list of Guild ranks`;
+    return null;
+}
+
 const draw = (list, r) => {
     let x = r * list.reduce((n, o) => n + o.weight, 0);
     for (const o of list) { x -= o.weight; if (x < 0) return o; }
@@ -327,6 +337,8 @@ export function planBoard(s, content, need, families) {
     const weights = content.rules.guild.board?.weights || {};
     const pool = [], refused = [];
     for (const f of families) {
+        const bad = familyWhy(f);
+        if (bad) { refused.push(bad); continue; }
         if (f.ranks && !f.ranks.includes(need.rank)) continue;
         const fw = Number.isFinite(weights[f.id]) ? weights[f.id] : f.weight ?? 1;
         if (!(fw > 0)) continue;

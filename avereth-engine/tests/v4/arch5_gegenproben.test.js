@@ -40,7 +40,7 @@ test('Gegenprobe A – Jagdzyklus: Brett, Annahme, Gebiet, Kampf, gekoppelte Rü
         // §13.4.2: the turn-in depends on the way: arrival and settlement are booked with his turn, before the narration
         assert.equal(g.state().scene.at, HALL);
         assert.equal(g.state().quests[hunt.id].status, 'completed');
-        assert.match(stepLines(back).join('\n'), /TURNS IN — "Cull one wolf at Oak Wood 1"/);
+        assert.ok(stepLines(back).join('\n').includes(`TURNS IN — "${hunt.title}"`)); // ADAPTED: the engine board's hunt (its title)
         await answer(g, 'He walks back; Maren checks the slip and counts out his pay.');
         const q = g.state().quests[hunt.id];
         assert.deepEqual(settled(g, hunt), [q.settle?.full?.pay_gold ?? q.payout_gold], 'paid once, the payout of the slip');

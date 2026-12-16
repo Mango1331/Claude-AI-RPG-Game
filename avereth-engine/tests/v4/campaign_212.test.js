@@ -19,6 +19,13 @@ test('a single offline campaign connects creation, guild hunts, combat, recovery
     const content = await loadProductContent();
     content.rules.pulse.force = [{when:'west pasture',open:true,kind:'meeting'},{open:false}];
     const game = await campaign(content,{fProgression:true});
+    // ADAPTED (Questarchitektur): the board goes up on his arrival at the hall (.287), so its notices are set before
+    game.listings = progressionBoard();
+    const first = game.listings[0];
+    Object.assign(first,{title:'Clear a Giant Rat from West Pasture',task:'Defeat the lone giant rat at the west pasture.',
+        desired_end_state:'The lone giant rat at the west pasture is defeated.',
+        objectives:[{verb:'DEFEAT',what:'giant rat',qty:1,where:'the west pasture'}],
+        habitat:{species:'giant rat',anchor:'rat',min_level:1,max_level:1}});
     assert.equal(sheet(game).stats.INT,6);
     assert.equal(sheet(game).stats.STR,5);
     await walk(game,HALL,{text:'I walk to the Alderwatch Guild hall.',prose:'Alaric enters the Guild hall. Maren, the clerk, looks up.',
@@ -30,16 +37,10 @@ test('a single offline campaign connects creation, guild hunts, combat, recovery
     assert.deepEqual(events(game).filter(e => e.t === 'coin.changed').map(e => e.d.delta),[-20]);
     assert.ok(events(game).some(e => e.t === 'guild.registered'));
 
-    game.listings = progressionBoard();
-    const first = game.listings[0];
-    Object.assign(first,{title:'Clear a Giant Rat from West Pasture',task:'Defeat the lone giant rat at the west pasture.',
-        desired_end_state:'The lone giant rat at the west pasture is defeated.',
-        objectives:[{verb:'DEFEAT',what:'giant rat',qty:1,where:'the west pasture'}],
-        habitat:{species:'giant rat',anchor:'rat',min_level:1,max_level:1}});
     await say(game,'I read the Guild board.',{type:'board.read',rank:null});
     await game.reply('The board is available to read.');
     const quest = Object.values(game.state().quests).find(q=>q.title===first.title);
-    assert.ok(quest?.count_rule);
+    assert.ok(quest?.terms_v === 2 && quest.hunt); // ADAPTED (Questarchitektur): a contract v2 hunt (until then count_rule)
     await say(game,'I accept the giant rat contract.',{type:'quest.accept',quest:quest.id});
     await game.reply('Maren records Alaric’s chosen contract.');
     assert.equal(game.state().quests[quest.id].status,'active');

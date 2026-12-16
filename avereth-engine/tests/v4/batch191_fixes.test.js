@@ -119,72 +119,12 @@ const created = (record, name) => eventsOf(record, 'place.created').map((e) => e
 const AREA = { r191: areaChat(run191('r191').chat, (c) => E.host.foldChat(c, c.length), 13), w191: areaChat(run191('w191').chat, (c) => E.host.foldChat(c, c.length), 11) };
 const UMLAND = 'loc.ashbridge.umland';
 
-test('P2 R T7 original board: "Millrace Row culvert, Ashbridge" is a place of Ashbridge with its population and hunt; the other hunt sites stay in the realm', async () => {
-    const p = await player191('r191', 13, (a,purpose)=>purpose==='board'?JSON.parse(serpentBoard):a, { chat: AREA.r191 });
-    const culvert = created(p.record, 'Millrace Row culvert, Ashbridge');
-    assert.equal(culvert.id, CULVERT);
-    assert.equal(culvert.parent, 'loc.ashbridge');
-    // ADAPTED (Arch-P3, area model): the population hangs on the area the site lies in (Ashbridge's Umland), the hunt
-    // names that area, its species and window; the site stays the hunt's destination
-    assert.equal(culvert.population, undefined);
-    const umland = eventsOf(p.record, 'place.updated').filter((e) => e.d.id === UMLAND).map((e) => e.d.set.populations).at(-1);
-    assert.deepEqual(umland, [{ anchor: 'serpent', species: 'ditch serpent', levels: [1, 1] }]);
-    const quest = eventsOf(p.record, 'quest.created').map((e) => e.d.quest).find((q) => q.id === 'quest.slay_the_ditch_serpent');
-    assert.deepEqual(quest.hunt, { at: CULVERT, area: UMLAND, species: 'ditch serpent', anchor: 'serpent', age: 'adult', levels: [1, 1] });
-    // ADAPTED (Mechanikrunde N4 B, ENT-420): a hunting ground the notice gives no parent lies in the countryside of the
-    // town whose board posts it (until K14 straight under the land)
-    for (const name of ['reed-bank paths of the Reed Flats', 'Windmill Gully', 'Thornwood Edge charcoal camps']) assert.equal(created(p.record, name).parent, UMLAND, name);
-    // W T6 original board: sites "south of Ashbridge" are out of the town
-    // ADAPTED (Arch-P3, area model): a named landscape of its own in Ashbridge's Umland, no longer straight under the land
-    const w = await player191('w191', 11, null, { chat: AREA.w191 });
-    for (const name of ['the old quarry track east of Ashbridge', 'the millpond hamlet fields south of Ashbridge']) assert.equal(created(w.record, name).parent, UMLAND, name);
-});
-
-test('P2 negative: a direction, a road or another town keeps a hunt site in the realm; only the address form of the Guild\'s town is in town', async () => {
-    // ADAPTED (Arch-P3, area model): a direction or a road of the Guild's town is a landscape of its own in the town's
-    // Umland (out of the town all the same); another town's site stays in the land
-    for (const [where, parent] of [['the old quarry track east of Ashbridge', UMLAND], ['the north road culvert, Ashbridge', UMLAND],
-        ['Tanner cellar, Glassmere', 'realm.duskreach'], ['the Millrace Row culvert, the Ashbridge', 'loc.ashbridge']]) {
-        const p = await player191('r191', 13, siteAs(where), { chat: AREA.r191 });
-        assert.equal(created(p.record, where)?.parent, parent, where);
-    }
-});
-
 test('P2 an existing save keeps its hunt site where it was: a site of that name already in the realm is reused, nothing is moved or duplicated', async () => {
     const r = await reply191('r191', 14); // the original records: the culvert under the realm from T7 on
     const s = r.state();
     assert.equal(s.places[OLD_CULVERT]?.parent, 'realm.duskreach');
     assert.equal(s.places[CULVERT], undefined);
     assert.equal(s.quests['quest.slay_the_ditch_serpent'].hunt.at, OLD_CULVERT);
-});
-
-test('P2 R T7–T22 chained on the corrected board: the walks in Ashbridge are local (no realm journey, no 45/50 minutes, no road halt), the hunt is credited and paid', async () => {
-    // ADAPTED (Arch-P3, area model): the chain starts on the recording carried over to the area model (AREA)
-    // ADAPTED MOCK (Arch-P3/4): the recorded extractor answers as JSON Lines (chain191L)
-    const chat = await chain191L('r191', 13, 43, (t) => (t===run191('r191').answers[13].find(a=>a.purpose==='board').content?serpentBoard:t).split(OLD_CULVERT).join(CULVERT), { base: AREA.r191 });
-    const out = (i) => chat[i].extra.avereth;
-    const outcomeOf = (i) => out(i).events.find((e) => e.t === 'outcome.recorded')?.d.outcome;
-    const gos = (i) => (outcomeOf(i)?.auth?.gos || []).map((g) => g.mode);
-    for (const i of [17, 27, 35]) assert.deepEqual(gos(i), ['local'], `#${i}`);
-    // Arch-P3/4 (§13.4.2): T18 "head back to the hall and turn in" is coupled travel: old → the walk to the hall and the
-    // turn-in waited for the reply (T20 #39 walked the last steps, a local GO); new → the arrival at the hall and the turn-in
-    // are booked at command time (#35), so the later GO of #39 to the hall is "already here". P kept: the posted 40 gold
-    // once, the later turn-in at the desk (#41) pays nothing again
-    assert.deepEqual(outcomeOf(39).resolutions.map((r) => [r.type, r.status, r.reason]), [['go', 'refused', 'already here']]);
-    assert.deepEqual(outcomeOf(35).resolutions.map((r) => [r.type, r.status]), [['go', 'authorized'], ['quest.turn_in', 'resolved']]);
-    const paid = chat.flatMap((m) => (m.extra?.avereth?.events || []).filter((e) => e.t === 'coin.changed' && /Slay the Ditch Serpent/.test(e.d.why || '')));
-    assert.deepEqual(paid.map((e) => [e.d.id, e.d.delta]), [['pc', 40]], 'paid once, 40 gold');
-    assert.deepEqual(outcomeOf(41).resolutions.map((r) => [r.type, r.status, r.reason]), [['quest.turn_in', 'refused', 'already_completed']]);
-    const travel = (i) => out(i).events.filter((e) => e.t === 'time.advanced' && e.d.why === 'travel').reduce((n, e) => n + e.d.minutes, 0);
-    assert.equal(travel(28), 15, 'T14 house → culvert: no 45-minute journey');
-    assert.ok(travel(35) + travel(36) <= 15, `T18 culvert → hall: ${travel(35) + travel(36)} min, not 50`);
-    assert.ok(travel(40) <= 15, `T20 lane → hall: ${travel(40)} min, not 50`);
-    assert.ok(!out(36).events.some((e) => e.t === 'scene.moved' && /On the way to/.test(e.d.place || '')), 'T18: no halt on the realm road');
-    assert.equal(out(36).events.find((e) => e.t === 'pulse.rolled')?.d?.exposure ?? out(35).events.find((e) => e.t === 'pulse.rolled')?.d.exposure, 'scene');
-    const s = E.host.foldChat(chat, chat.length).state;
-    assert.equal(s.quests['quest.slay_the_ditch_serpent'].status, 'completed');
-    assert.equal(s.places[CULVERT].parent, 'loc.ashbridge');
-    assert.equal(s.places[OLD_CULVERT], undefined);
 });
 
 // ------------------------------------------------------------------------------------------------ P3

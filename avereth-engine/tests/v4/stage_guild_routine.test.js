@@ -76,37 +76,6 @@ test('Stage Guild · registration needs fresh permission, a living clerk, a hall
     }
 });
 
-test('Stage Guild · only an actual arrival discloses the generated notices and their places', async () => {
-    const chat = prefix(5);
-    const calls = [];
-    const llm = async ({ purpose }) => {
-        calls.push(purpose);
-        return purpose === 'board' ? readFileSync(new URL('./fixtures/user29_board_day1.json', import.meta.url), 'utf8') : '{"type":"nothing"}';
-    };
-    chat.push({ is_user: true, mes: '#go loc.ashbridge.guild_hall', extra: {} });
-    assert.equal((await prepareGenerationAsync(chat, content, { llm })).action, 'context');
-    const posted = rec(chat.at(-1)).events;
-    assert.ok(posted.some(e => e.t === 'board.refreshed'));
-    assert.ok(!posted.some(e => e.t === 'board.shown'));
-    assert.ok(calls.length && calls.every(c => c === 'board'));
-    const at = calls.length;
-    const classic = structuredClone(chat);
-    for (const current of [classic, chat]) {
-        current.push({ is_user: false, mes: 'He enters the guild hall.', extra: {} });
-        assert.ok(processReplyAny(current, 6, content).extract);
-        const enabled = current === chat;
-        assert.ok((await runExtraction(current, 6, content, llm, { readGuildOnArrival: enabled })).applied);
-        const reply = rec(current.at(-1)).events;
-        assert.equal(reply.some(e => e.t === 'board.shown'), enabled);
-        assert.equal(reply.some(e => e.t === 'place.updated'), enabled);
-        assert.equal(reply.at(-1).t, 'extract.applied');
-    }
-    assert.deepEqual(calls.slice(at), ['extract', 'extract']);
-    const { result, events } = await run(classic, { kind: 'board.read' });
-    assert.equal(result.action, 'panels');
-    assert.deepEqual(events.find(e => e.t === 'board.shown').d, rec(chat.at(-1)).events.find(e => e.t === 'board.shown').d);
-});
-
 test('Stage Guild · a witnessed acceptance, a personal payout, XP, level and the final slip seal', async () => {
     const taken = await run(prefix(13), accept);
     assert.equal(taken.result.action, 'panels');

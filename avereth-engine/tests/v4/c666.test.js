@@ -328,42 +328,6 @@ test('c.6.6.6 quest (tests 5, 6): the hunt counts its two kills (2 of 4, live 0 
     assert.equal(q.status, 'active');
 });
 
-test('c.6.6.6 quest (tests 5, 6): a hound that flees a fight is driven off where the contract allows it; one the story walks out of the scene is not; READY needs the outcome; no pay before the Guild', async () => {
-    // #119 and #120 (the refused burst and its panel) left out: the den, as the live run left it
-    const g = live(119);
-    const s0 = g.state();
-    const q0 = s0.quests[QUEST];
-    assert.equal(drivesOff(content, q0), true, '"driven off or destroyed"');
-    assert.equal(drivesOff(content, { title: 'Cull the Mudwyrm Brood', desired_end_state: 'The brood is culled.' }), false);
-    // the live run: B and D left the lane in the story only (scene.left): not confirmed, the count stays short
-    assert.ok([B, D].every((id) => s0.entities[id].status !== 'dead' && !s0.scene.present.includes(id) && !s0.entities[id].fled));
-    assert.equal(countShort(s0, content, q0).length, 1);
-    await say(g, '*i look over the lane once more*');
-    let x = await g.reply('The lane is quiet.', { expected: {}, deltas: [{ seq: 1, type: 'quest.ready', quest: QUEST, note: 'The lane is clear.', alternative: null }] });
-    assert.ok(!x.record.events.some((e) => e.t === 'quest.ready'), 'no READY on a story departure alone');
-    assert.ok((x.record.rejected || []).some((r) => r.rule === 'quest_count'));
-    // the same two fled a fight with him (the engine's escape): driven off, 4 of 4, READY on the outcome alone
-    const h = live(119);
-    inject(h, [B, D].map((id) => ({ t: 'entity.updated', d: { id, set: { fled: { turn: s0.turn, encounter: 'enc.t55' } } } })));
-    const s1 = h.state();
-    assert.deepEqual(defeatTally(s1, content, s1.quests[QUEST]), [{ what: 'feral dogs of the pack', qty: 4, done: 4, killed: 2, driven: 2 }]);
-    assert.equal(tallyText(defeatTally(s1, content, s1.quests[QUEST])), '4 of 4 feral dogs of the pack (2 killed, 2 driven off)');
-    const coin = s1.entities.pc.sheet.gold;
-    const xp = s1.entities.pc.sheet.xp;
-    await say(h, '*i look over the lane once more*');
-    x = await h.reply('The lane is quiet.', { expected: {}, deltas: [{ seq: 1, type: 'quest.ready', quest: QUEST, note: 'The lane is clear.', alternative: null }] });
-    assert.ok(x.record.events.some((e) => e.t === 'quest.ready'));
-    const s2 = h.state();
-    assert.equal(s2.quests[QUEST].status, 'active', 'READY, not completed');
-    assert.equal(s2.entities.pc.sheet.gold, coin, 'no payout before the Guild turn-in');
-    assert.equal(s2.entities.pc.sheet.xp, xp, 'no Quest XP before the Guild turn-in');
-    // a contract that does not allow driving off counts only kills
-    const strict = structuredClone(s1.quests[QUEST]);
-    strict.title = 'Put Down the Feral Hounds of Tannery Row';
-    strict.desired_end_state = 'The four feral hounds are dead.';
-    assert.equal(defeatTally(s1, content, strict)[0].done, 2);
-});
-
 test('c.6.6.6 quest (test 6): the same progress again is no news; a new word on an objective replaces its entry', async () => {
     const g = live(119);
     await say(g, '*i look over the lane once more*');
@@ -389,7 +353,8 @@ test('c.6.6.6 the engine records a foe that fled the fight as driven off (fled),
     assert.ok(!s.encounter, 'the fight is over: its one foe got away');
     assert.equal(s.entities[A].fled?.encounter, enc.id);
     assert.ok(!s.scene.present.includes(A));
-    assert.equal(defeatTally(s, content, s.quests[QUEST])[0].driven, 1);
+    // ADAPTED (Questarchitektur): the tally of a drive-off contract (count_rule killed_or_fled) is gone with the generator's
+    // contract kinds; the fight's own record of the flight stays checked above
 });
 
 // ------------------------------------------------------------------------------------------------ P1 coin display

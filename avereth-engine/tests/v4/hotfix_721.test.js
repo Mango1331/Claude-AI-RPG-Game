@@ -101,7 +101,8 @@ test('hotfix 7.2.1: arrived at the hall, registration and the board work there',
     const board = await say(g, '*i go look at the quest board*', { type: 'board.read', rank: null, quote: 'i go look at the quest board' });
     assert.equal(board.outcome.resolutions[0].status, 'resolved');
     const listed = Object.values(g.state().quests).filter((q) => q.status === 'listed' && q.source?.board === HALL).map((q) => q.title);
-    assert.deepEqual(listed.sort(), LISTINGS.map((l) => l.title).sort(), 'the hall\'s board lists its contracts');
+    // ADAPTED (Questarchitektur): the engine's board of this hall (the recorded generator answer no longer posts)
+    assert.equal(listed.length, content.rules.guild.board.size, 'the hall\'s board lists its contracts');
 });
 
 test('hotfix 7.2.1: a registration the engine refused is no Guild fact: "registered_alaric" is refused with a correction; the clerk\'s other facts stay', async () => {

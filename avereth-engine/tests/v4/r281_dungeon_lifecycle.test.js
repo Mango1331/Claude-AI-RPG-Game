@@ -122,7 +122,7 @@ test('ENT-350 B4: the clear he makes under his contract is its credit: READY, th
         assert.deepEqual(s.quests[Q].clear_credit, { dungeon: CATA, floor: 1, instance: 'l1c1', cycle: 1, turn: cleared.d.turn, minute: cleared.d.minute }, 'until .280: no credit on the contract');
         assert.equal(ready(s).mode, 'v2_full'); // ADAPTED (research 09): the clearance is a contract v2 (CLEAR block), READY by its credit
         assert.deepEqual(marks(s), ['READY']);
-        assert.match(goalText(s, content, s.quests[Q]), /level 1: cleared by him$/);
+        assert.match(goalText(s, content, s.quests[Q]), /level 1: cleared by him · READY for turn-in$/); // ADAPTED: the goal line marks READY (hud/guild regression fix)
         // the representative revision (patch 8 (8) pattern): a swipe of the reply that sealed READY books the same seal and
         // the same credit; the fold of the chat up to the clear holds neither (a revision that removes it removes both)
         const sealed = g.chat.findIndex((m, i) => i >= at && (rec(m)?.events || []).some((e) => e.t === 'object.marked' && e.d.id === SLIP));
@@ -141,7 +141,7 @@ test('ENT-350 B4: the clear he makes under his contract is its credit: READY, th
         assert.equal(s.dungeons[CATA].clears.length, 24);
         assert.ok(!s.dungeons[CATA].clears.some((c) => c.floor === 1), 'his own clear is gone from the record');
         assert.equal(ready(s).mode, 'v2_full', `until .280: ${ready(s).mode} — ${ready(s).reason}`);
-        assert.match(goalText(s, content, s.quests[Q]), /level 1: cleared by him$/, 'until .280: "cleared by him before this contract"');
+        assert.match(goalText(s, content, s.quests[Q]), /level 1: cleared by him · READY for turn-in$/, 'until .280: "cleared by him before this contract"');
         // turned in at the desk: paid once by the credit; a second turn-in pays nothing
         await walk(g, CATA, { text: '*I go back up to the chapel*', prose: 'The chapel.' });
         await walk(g, HALL, { text: '*I go back to the Guild hall*', prose: 'The Guild hall.' });

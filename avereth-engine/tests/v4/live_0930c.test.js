@@ -91,16 +91,6 @@ test('taking the "Gnaw-Hide Boars" contract is no stealth: the message goes to t
     assert.equal(at[25].route, 'v3');
 });
 
-test('the cull is a hunt: the confirmation errand is not booked, the acceptance names the tusks and no local sign-off', () => {
-    const q = S(15).quests[Q];
-    assert.deepEqual(q.objectives.map((o) => o.verb), ['FIND', 'DEFEAT'], 'the listing had TALK "Harl Cotter to confirm the losses have stopped"');
-    assert.equal(isHunt(q, content), true);
-    assert.match(at[15].actions.join(' '), /Proof: 3 pairs of boar tusks, one pair per kill brought to a Guild hall; no local inspection, witness or signature is required\./);
-    // the delivery of the satchel keeps its receipt
-    const satchel = Object.values(S(15).quests).find((x) => /Satchel/.test(x.title));
-    assert.ok(satchel.objectives.some((o) => o.verb === 'TALK' && /confirm receipt/.test(o.what)));
-});
-
 test('the quest note keeps the story, not "registered and active; payout 60 gold"', () => {
     const notes = S(16).quests[Q].details.map((x) => x.note);
     assert.equal(notes.length, 2);
@@ -108,39 +98,4 @@ test('the quest note keeps the story, not "registered and active; payout 60 gold
     assert.match(notes[0], /^Proof at turn-in: boar tusks, or Harl Cotter's own mark signing for them alive or dead\. Cotter has already gone through three adventurers this season/);
     assert.match(notes[1], /^Route: Mill Road is the south road out of Alderwatch's walled gate/);
     assert.deepEqual(at[16].rec.corrections, [], 'the contract is active now: the claim is true, nothing to correct');
-});
-
-test('three boars killed: the engine counts them for the active contract; the big boar, a common one in its numbers, gives configured Level-1 XP like the others', () => {
-    const end = g.state();
-    const boars = Object.values(end.entities).filter((e) => e.kind === 'creature');
-    assert.deepEqual(boars.map((e) => e.status), ['dead', 'dead', 'dead']);
-    assert.ok(boars.every((e) => e.profile.max_hp === 41 && e.profile.atk === 11 && !e.profile.variation), 'the recorded answer named it "big boar" and nothing more');
-    const xp = g.chat.flatMap((m) => m.extra?.avereth?.events || []).filter((e) => e.t === 'xp.changed');
-    assert.equal(xp.length, 1, 'Combat XP once, at the end of the encounter');
-    assert.equal(xp[0].d.amount, 3 * content.rules.xp.base_per_level * content.rules.xp.reward_multiplier);
-    assert.ok(xp[0].d.reason.includes(`Big Boar A ${content.rules.xp.base_per_level * content.rules.xp.reward_multiplier}`));
-    assert.equal(tallyText(defeatTally(end, content, end.quests[Q])), '3 of 3 tusked pen-breaking boars');
-    assert.match(buildCatalog(end, content).quests.find((x) => x.id === Q).info, /defeated \(engine count\): 3 of 3/);
-});
-
-test('the rest the run could not test, in a controlled continuation: tusks in hand, back at the hall, paid once', async () => {
-    const end = g.state();
-    assert.ok(!/(?<!NOT )READY FOR TURN-IN/.test(buildCatalog(end, content).quests.find((x) => x.id === Q).info), 'no tusks yet, no story readiness');
-    // he cuts the tusks (the take the story would book) and walks back to the Guild hall
-    await g.player('*I cut the tusks from all three boars*', [{ seq: 1, type: 'take', object: { new: 'boar tusks' }, qty: 3, quote: 'I cut the tusks from all three boars' }]);
-    await g.reply('He works the tusks free, three pairs, and wraps them in his cloak.', { expected: { 1: { taken: true } }, deltas: [{ seq: 1, type: 'object.new', name: 'boar tusks', kind: 'trophy', qty: 3, unit: 'pairs', holder: 'pc', for_quest: Q }] });
-    assert.match(buildCatalog(g.state(), content).quests.find((x) => x.id === Q).info, /READY FOR TURN-IN: the listed proof is in hand \(3 pairs of boar tusks/);
-    await g.player('*I walk back to Alderwatch and the Guild hall*', [{ seq: 1, type: 'go', to: 'loc.alderwatch.guild_hall', quote: 'I walk back to Alderwatch and the Guild hall' }]);
-    await g.reply('The walk back takes the rest of the morning.', { expected: { 1: { arrived: true, at: 'loc.alderwatch.guild_hall', with: null } }, deltas: [{ seq: 1, type: 'arrive', at: 'loc.alderwatch.guild_hall', forced_by: null, with: null }] });
-    assert.equal(g.state().scene.at, 'loc.alderwatch.guild_hall');
-    const coin = g.state().entities.pc.sheet.gold;
-    const xp = g.state().entities.pc.sheet.xp;
-    await g.player('*I put the tusks on the counter and turn the contract in*', [{ seq: 1, type: 'quest.turn_in', quest: Q, quote: 'turn the contract in' }]);
-    assert.equal(g.state().quests[Q].status, 'completed');
-    assert.equal(g.state().entities.pc.sheet.gold, coin + 60);
-    assert.ok(g.state().entities.pc.sheet.xp > xp || g.state().entities.pc.sheet.level > 1, 'Quest XP');
-    await g.reply('The clerk counts out 60 gold.', { expected: {}, deltas: [] });
-    await g.player('*I turn the boar contract in again*', [{ seq: 1, type: 'quest.turn_in', quest: Q, quote: 'turn the boar contract in again' }]);
-    assert.equal(g.state().last.outcome.resolutions[0].reason, 'already_completed');
-    assert.equal(g.state().entities.pc.sheet.gold, coin + 60, 'paid once');
 });

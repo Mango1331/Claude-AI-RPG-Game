@@ -14,7 +14,7 @@ export default {
             const recover = { ...lost, parts: lost.parts.filter((x) => x.block === 'RECOVER') };
             out.push(w.combine(hunt, recover, {
                 partial: { name: 'the attackers dealt with', needs: [0] },
-                frame: { title: `The ${site.name} courier`, client: 'the post house', why: `a courier was attacked near ${site.name}; the satchel was lost` },
+                frame: { title: `The ${site.name.replace(/^the /i, '')} courier`, client: 'the post house', why: `a courier was attacked near ${site.name}; the satchel was lost` },
             }));
         }
         return out;

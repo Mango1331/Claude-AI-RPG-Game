@@ -101,18 +101,6 @@ test('117 canonical Glassmere and Ruleset-1 semantics remain intact',()=>{
     s.meta.ruleset=1;plan(s,[]);const r=applyWorld(s,content,{scene:'here',expected:{},deltas:[branch(hallRef,evidence,1)]},{prose:original.prose});
     assert.equal(hallOfSettlement(r.state,'loc.stonebrook'),null);
 });
-test('117 founding a branch generates no board; explicit requests share settlement/rank/day',()=>{
-    // Arch-P3/4 (§13.4.3, §13.7): visit() → visitHere() (ADAPTED MOCK: the converted arrival kept)
-    const r=visitHere();const s=r.state;assert.ok(hallOfSettlement(s,'loc.stonebrook'));
-    assert.ok(!r.events.some(e=>['board.generated','quest.created'].includes(e.t)));
-    const need=boardNeed(s,content);assert.equal(need.branch,'loc.stonebrook');
-    // Existing Board publisher and existing contract values, not another generator.
-    const listings=Object.values(base().quests).filter(q=>q.source?.branch==='loc.glassmere').map(q=>({...q,proof:[]}));
-    const events=[];bookBoard(s,content,need,listings,e=>{events.push(e);applyEvent(s,e);});
-    for(const e of events.filter(e=>e.t==='quest.created'))assert.equal(e.d.quest.source.board,hallOfSettlement(s,'loc.stonebrook'));
-    assert.equal(boardKey('loc.stonebrook','Novice'),boardKey(need.branch,need.rank));
-    assert.equal(boardNeed(s,content),null);
-});
 test('117 original plan preserves the explicit handover as a conditional, not a refusal',()=>{
     const s=base();const {ctx}=plan(s);assert.equal(ctx.resolutions.find(r=>r.type==='quest.turn_in').status,'conditional');
     assert.ok(ctx.conditionals.some(k=>k.kind==='turn_in'&&k.guild_candidate&&k.go_seq===1));

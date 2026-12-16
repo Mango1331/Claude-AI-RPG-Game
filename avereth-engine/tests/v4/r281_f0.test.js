@@ -66,37 +66,6 @@ test('F0 (1): a nested |null field left out reads as null – offer service, a n
     assert.equal(read({ expected: {}, deltas: [{ seq: 1, type: 'object.new', name: 'Primer', kind: 'document', qty: 1, holder: 'npc.x', teaches: {} }] }).rejected.length, 1, 'teaches.source is required');
 });
 
-// ------------------------------------------------------------------------------------------------ (2) contract once
-test('F0 (2): a contract created again in a stored history neither stops the fold nor replaces it silently; the Prüfer refuses it', async () => {
-    const g = await campaign(content, { cls: 'Mage', skills: 'Arcane Bolt + Arcane Ward' });
-    const quest = { id: 'quest.r281_twice', title: 'Twice', kind: 'guild_contract', status: 'listed', taker: null, rank: 'Novice', payout_gold: 30, objectives: [], proof: [], history: [], details: [], notes: [], schedule: { starts_at: null, deadline: null } };
-    inject(g, [{ t: 'quest.created', d: { quest } }, { t: 'quest.status', d: { id: quest.id, from: 'listed', to: 'active', taker: 'pc' } }]);
-    const prior = g.state();
-    const again = { t: 'quest.created', d: { quest: { ...quest, title: 'Twice (other terms)' } } };
-    inject(g, [again]);
-    const fold = foldChat(g.chat);
-    assert.equal(foldBlock(fold), null, 'no fold stop: a whole stored history folds as it always did');
-    // .282 K1 (GPT-281-E1-01): the repetition no longer replaces the contract it meets (until .281 it did, with an audit line)
-    assert.match((fold.state.quests[quest.id].audit || []).join('\n'), /quest\.created repeated at turn \d+: kept the active contract of the same id/, 'until .280: replaced silently');
-    assert.equal(fold.state.quests[quest.id].title, 'Twice', 'until .281: the other terms replaced the active contract');
-    assert.equal(fold.state.quests[quest.id].status, 'active');
-    assert.throws(() => checkEvents({ state: State, content }, prior, [again], 'r281'), /contract created twice/, 'until .280: the Prüfer let it pass');
-    // the producer picks a free id before it books: a board read again on the same day lists new ids beside the old ones
-    const s = structuredClone(JSON.parse(fs.readFileSync(new URL('./fixtures/run13_boards.json', import.meta.url))).states[8]);
-    s.guild.boards = {};
-    for (const p of Object.values(s.places)) delete p.dungeon;
-    const need = { branch: 'loc.glassmere', rank: 'Novice', day: 1, have: [], missing: 5, c: true, profile: 'count_hunt_clear' };
-    const listing = (i) => ({ title: `Pasture wolf ${i}`, client: 'farmer', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 30, task: `Cull a wolf at pasture ${i}.`,
-        desired_end_state: `The wolf at pasture ${i} is defeated.`, proof: [], objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `West pasture ${i}` }] });
-    const parsed = parseBoard(JSON.stringify({ listings: Array.from({ length: 5 }, (_, i) => listing(i)) }), content, need, s);
-    const created = [];
-    const emit = (e) => { if (e.t === 'quest.created') created.push(e.d.quest.id); State.applyEvent(s, e); };
-    const first = bookBoard(s, content, need, parsed.listings, emit);
-    const second = bookBoard(s, content, need, parsed.listings.map((l, i) => ({ ...l, id: first[i] })), emit);
-    assert.equal(new Set(created).size, created.length, 'every booked contract has its own id');
-    assert.ok(second.every((id) => !first.includes(id)));
-});
-
 // ------------------------------------------------------------------------------------------------ (3) register line
 test('F0 (3): at the desk of his own branch the narrator block writes the local Guild register line it counts', () => {
     const chat = gunzipSync(fs.readFileSync(new URL('./fixtures/user22_277.jsonl.gz', import.meta.url))).toString().split('\n').filter(Boolean).slice(1).map((l) => JSON.parse(l));

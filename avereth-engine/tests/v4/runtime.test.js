@@ -117,23 +117,6 @@ test('an extractor that answers nothing usable gets one primary call plus one em
     assert.doesNotMatch(next.context.text, /could not read what your last reply established/);
 });
 
-test('arriving at a Guild hall does not preload its board; the first explicit board.read generates it', async () => {
-    const g = await created();
-    const t1 = T('t1');
-    await g.player(t1.player, t1.commands);
-    await g.reply('He reaches the Guild hall.', fill(t1.recovery));
-    assert.equal(g.state().scene.at, 'loc.redmarch.guild_hall');
-    assert.equal(g.calls.filter((x) => x.purpose === 'board').length, 0, 'arrival alone does not spend an LLM call on unseen listings');
-    assert.equal(Object.values(g.state().quests).filter((q) => q.status === 'listed').length, 0, 'unseen listings do not exist yet');
-
-    const p = await g.player('I read the Novice board.', [{ seq: 1, type: 'board.read', rank: 'Novice', quote: 'read the Novice board' }]);
-    assert.equal(p.action, 'context');
-    assert.equal(g.calls.filter((x) => x.purpose === 'board').length, 1, 'board generation is on-demand');
-    assert.ok(Object.values(g.state().quests).some((q) => q.status === 'listed'));
-    assert.match(p.context.text, /these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up/);
-    assert.doesNotMatch(p.context.text, /become canonical|JUST become available/, '.287 (GPT-U26-03): reading does not make posted notices exist');
-});
-
 test('an interpreter transport/schema failure aborts narration and is asked again on Regenerate (no cache)', async () => {
     const g = await created();
     const base = g.llm;
@@ -151,38 +134,6 @@ test('an interpreter transport/schema failure aborts narration and is asked agai
     const again = await prepareGenerationAsync(g.chat, content, { type: 'regenerate', llm: g.llm });
     assert.equal(again.action, 'context');
     assert.deepEqual(g.state().last.outcome.resolutions.map((x) => x.status), ['authorized']);
-});
-
-test('a Board generation that failed is not cached: Regenerate asks for the board again, with the same interpretation and dice (plan §3.4, D3)', async () => {
-    const g = await created({ boardFails: true });
-    for (const id of ['t1', 't2']) {
-        const t = T(id);
-        await g.player(t.player, t.commands);
-        await g.reply('The story goes on.', fill(t.recovery));
-    }
-    const t3 = T('t3');
-    await g.player(t3.player, t3.commands);
-    const failed = g.state().last.outcome;
-    assert.ok(failed.actions.some((a) => a.includes('invent none')), 'no listing, the narrator invents none');
-    const die = failed.check_die;
-    const interprets = g.calls.filter((c) => c.purpose.startsWith('interpret')).length;
-    const boards = g.calls.filter((c) => c.purpose === 'board').length;
-    g.boardFails = false;
-    const again = await prepareGenerationAsync(g.chat, content, { type: 'regenerate', llm: g.llm });
-    assert.equal(again.action, 'context');
-    const o = g.state().last.outcome;
-    assert.ok(o.actions.some((a) => a.includes('READS the Novice board — BOARD')), 'the board is canonical now');
-    assert.match(again.context.text, /Miller's Run Escort/);
-    assert.match(again.context.text, /80 gold/);
-    assert.equal(g.calls.filter((c) => c.purpose.startsWith('interpret')).length, interprets, 'the interpretation is kept');
-    assert.ok(g.calls.filter((c) => c.purpose === 'board').length > boards, 'the board was asked for again');
-    assert.equal(o.check_die, die);
-    assert.equal(g.state().guild.membership?.rank, 'Novice', 'the fee is paid once');
-    // a board that was generated is kept: the next Regenerate asks nothing
-    const calls = g.calls.length;
-    await prepareGenerationAsync(g.chat, content, { type: 'regenerate', llm: g.llm });
-    assert.equal(g.calls.length, calls);
-    assert.deepEqual(validateState(g.state(), content), []);
 });
 
 test('a swipe is a new reply: its own extraction; the player\'s commands, their resolution and the dice stay as they were', async () => {

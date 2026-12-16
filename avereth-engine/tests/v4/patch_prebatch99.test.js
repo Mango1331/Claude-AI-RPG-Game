@@ -411,40 +411,6 @@ test('99 original real journey accepts an explicit reached intermediate stop, ne
     assert.equal(r.state.scene.at, 'realm.valedorn_crown');
     assert.equal(r.rejected.length, 0);
 });
-test('99 Board prompt derives the eligible intro anchors from Content', () => {
-    const s = f.board.state,
-        need = {
-            ...boardNeed(s, content),
-            c: true,
-            profile: HUNT_BOARD_PROFILE,
-            progression: true
-        };
-    const req = boardRequest(s, content, need);
-    const text = req.messages.map(m => m.content).join('\n');
-    assert.match(text, /intro.*eligible|eligible.*intro/i);
-    assert.match(text, /rat/);
-});
-test('99 Board repair includes global and individual refusal diagnostics together', async () => {
-    const s = f.board.state,
-        need = {
-            ...boardNeed(s, content),
-            c: true,
-            profile: HUNT_BOARD_PROFILE,
-            progression: true
-        };
-    const a = copy(f.board.answers[0]);
-    a.listings[0].habitat.anchor = 'aquatic';
-    a.listings[0].habitat.species = 'wolf';
-    a.listings[0].title = "Wrongly mapped wolf";
-    const calls = [];
-    await generateBoard(async q => {
-        calls.push(q);
-        return JSON.stringify(a);
-    }, s, content, need);
-    assert.equal(calls.length, 2);
-    assert.match(calls[1].messages.at(-1).content, /Wrongly mapped wolf/);
-    assert.match(calls[1].messages.at(-1).content, /body plan|habitat|species/i);
-});
 test('99 T73 runtime applies one selected extraction, and reload/repeated processing does not duplicate it',
 async () => {
     const g = await campaign(content);

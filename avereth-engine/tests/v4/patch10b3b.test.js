@@ -131,9 +131,12 @@ test('3B natural job inquiry books real listings once through the product planne
     for(const [i,[min,max,level]] of [[1,1,1],[4,7,4],[8,11,8],[1,3,2]].entries())Object.assign(g.listings[i],{level,qtype:level>1?'standard':'minor',habitat:{species:'wolf',anchor:'wolf',min_level:min,max_level:max}});
     g.listings[4] = { ...g.listings[4], title: 'Clear Old Crown Catacombs', task: 'Clear level 1. Danger: a group may overwhelm a solo beginner.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }] };
     await say(g,'Are there any available jobs?');
-    assert.equal(Object.values(g.state().quests).filter(q=>q.kind==='guild_contract'&&q.status==='listed').length,5);
-    const calls=g.calls.filter(c=>c.purpose==='board').length;assert.equal(calls,1);
+    // ADAPTED (Questarchitektur): the five notices and the engine's start fight of a first F board; no generator call
+    const listedNow=Object.values(g.state().quests).filter(q=>q.kind==='guild_contract'&&q.status==='listed').map(q=>q.id);
+    assert.equal(listedNow.length,6);
+    const calls=g.calls.filter(c=>c.purpose==='board').length;assert.equal(calls,0);
     await g.reply('The clerk describes the five listed contracts.');
     await say(g,'What jobs are available?',{type:'other',what:'Ask about available jobs'});
     assert.equal(g.calls.filter(c=>c.purpose==='board').length,calls,'same-day list is reused');
+    assert.deepEqual(Object.values(g.state().quests).filter(q=>q.kind==='guild_contract'&&q.status==='listed').map(q=>q.id),listedNow,'booked once');
 });

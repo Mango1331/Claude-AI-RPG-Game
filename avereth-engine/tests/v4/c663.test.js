@@ -193,19 +193,3 @@ test('c.6.6.3 road: someone met on a long road is met on the road, not remembere
     const met = Object.values(s.memories || {}).concat(s.memory || []).flat().filter((m) => (m.who || []).includes(boy.id));
     assert.ok(met.length && met.every((m) => !/Chandler/.test(m.place || '')), JSON.stringify(met.map((m) => m.place)));
 });
-
-// ------------------------------------------------------------------------------------------------ 6. friction
-test('c.6.6.3 quest friction: living actors with their own aims first, water and weather secondary and not twice running, the goal never moved; the board says why a road needs a Guild hand', () => {
-    const contract = fs.readFileSync(path.join(ROOT, 'content/narrator/Avereth_Narrator_Contract_v4.txt'), 'utf8').replace(/\r\n/g, '\n');
-    const friction = contract.slice(contract.indexOf('QUEST FRICTION\n-'), contract.indexOf('When coincidence genuinely occurs'));
-    assert.match(friction, /Prefer a complication with a living actor that wants something/);
-    assert.match(friction, /bandits or waylayers, thieves, a rival crew/);
-    assert.match(friction, /Weather, high water, a washed-out ford or a blocked road are valid but secondary/);
-    assert.match(friction, /not again when the recent story already used one/);
-    assert.match(friction, /no fight is ever guaranteed/);
-    assert.match(friction, /never invent a new recipient, address or condition/);
-    assert.match(friction, /a safe local errand may stay uneventful/);
-    const g = live();
-    const board = JSON.stringify(boardRequest(g.state(), content, { branch: 'loc.ashbridge', rank: 'Novice', missing: 5, day: 1, have: [], c: true }));
-    assert.match(board, /Weather and high water are one possible reason among many, not the default/);
-});

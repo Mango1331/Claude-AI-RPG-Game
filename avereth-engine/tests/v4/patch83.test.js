@@ -188,78 +188,6 @@ test('8.3 floor 4: a building or cave explored room by room that is no true Dung
     assert.equal(levelVia(s, 'loc.cata.ossuary', { a: 'loc.cata.hall', dir: 'down' }), 1, 'the way back up from level 2');
 });
 
-// ------------------------------------------------------------------------------------------------ B. reachable culls
-test('8.3 cull 1 (live #11): the board\'s skeleton cull asks the 2 restless skeletons the level\'s cycle holds (live: 3, of 2 restless skeletons and 2 risen bones), its end state says that count; the other listings keep theirs; the taken live contract keeps its 3', () => {
-    const { quests, s } = liveBoard();
-    const q = quests.find((x) => x.id === SKELETONS);
-    assert.equal(q.objectives.find((o) => o.verb === 'DEFEAT').qty, 2);
-    assert.equal(q.dungeon, CATA);
-    assert.equal(q.floor, 1);
-    assert.equal(q.clear, undefined, 'a cull, not a clearance');
-    assert.equal(goalText(s, content, q, { board: true }), ' (2)');
-    assert.match(q.desired_end_state, /^2 restless skeletons of level 1 of Old Crown Catacombs defeated or driven off \(a cull: done at that count/);
-    assert.doesNotMatch(q.desired_end_state, /\bclear(ed)?\b/i, 'no cleared level promised');
-    // the hunts outside keep their numbers and their words
-    const live11 = Object.fromEntries(rec(fx.messages[11]).events.filter((e) => e.t === 'quest.created').map((e) => [e.d.quest.id, e.d.quest]));
-    for (const id of ['quest.wolves_at_the_sheepfolds', 'quest.bog_striders_at_the_eel_weirs']) {
-        const b = quests.find((x) => x.id === id);
-        assert.deepEqual(b.objectives, live11[id].objectives);
-        assert.equal(b.desired_end_state, live11[id].desired_end_state);
-    }
-    // the count the board read is the population he meets: the cycle the Catacombs were established with at #15
-    const predicted = runNow(s, content, CATA).floors[1].slots.map((sl) => [sl.species, sl.count, sl.role]);
-    const met = foldChat(fx.messages).state.dungeons[CATA].run.floors[1].slots.map((sl) => [sl.species, sl.count, sl.role]);
-    assert.deepEqual(predicted, met);
-    assert.deepEqual(met, [['risen bones', 2, 'minion'], ['restless skeleton', 2, 'minion'], ['armoured skeleton', 1, 'guard']]);
-    assert.ok(!s.dungeons?.[CATA], 'nothing established by reading the board');
-    // a contract already taken is not changed by the new rule
-    assert.equal(foldChat(fx.messages).state.quests[SKELETONS].objectives.find((o) => o.verb === 'DEFEAT').qty, 3);
-});
-
-test('8.3 cull 2: one rule for the number asked and the kills counted: every foe of the live cycle\'s level 1 dead makes 2/2 (risen bones and the Gallery Warden are no restless skeletons); a contract that names the guardian counts him, asked and killed', () => {
-    const { quests } = liveBoard();
-    const s = structuredClone(foldChat(fx.messages).state);
-    const q = active(quests.find((x) => x.id === SKELETONS), s);
-    s.quests[q.id] = q;
-    const run = s.dungeons[CATA].run.floors[1];
-    for (const sl of run.slots) for (let i = 0; i < sl.count; i++) {
-        dead(s, `mon.${sl.id}_${i}`, { species: sl.species, anchor: sl.anchor, slot: { dungeon: CATA, cycle: 1, floor: 1, id: sl.id, role: sl.role }, met_at: ROOM });
-    }
-    assert.deepEqual(defeatTally(s, content, q), [{ what: 'restless skeletons', qty: 2, done: 2, killed: 2, driven: 0 }]);
-    assert.equal(goalText(s, content, q), ' — 2/2 defeated');
-    // the guardian, by its own name: asked twice, the level holds him once (a cull of its level 1, named in the task;
-    // an objective of one on "level 1" would be a clearance)
-    const warden = { title: 'Put Down the Gallery Warden', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 2, qtype: 'standard', payout_gold: 120, task: 'Put down the Gallery Warden on level 1 of the Old Crown Catacombs.', desired_end_state: 'The Gallery Warden of the Old Crown Catacombs is destroyed.', objectives: [{ verb: 'DEFEAT', what: 'the Gallery Warden', qty: 2, unit: null, where: 'the Old Crown Catacombs' }], proof: [] };
-    const w = book(structuredClone(foldChat(fx.messages, 11).state), [warden]).quests[0];
-    assert.equal(w.objectives[0].qty, 1, 'one guardian on level 1');
-    assert.equal(w.clear, undefined);
-    assert.equal(w.floor, 1);
-    const wq = active(w, s);
-    s.quests[wq.id] = wq;
-    assert.deepEqual(defeatTally(s, content, wq).map((t) => [t.qty, t.done]), [[1, 1]], 'the Gallery Warden counts where he is meant (8.1: never, his kind is no "Gallery Warden")');
-});
-
-test('8.3 cull 3: a Dungeon cull counts kills in its Dungeon and on its level only; a hunt outside counts in its branch\'s land, as before', () => {
-    const { quests } = liveBoard();
-    const s = structuredClone(foldChat(fx.messages).state);
-    const q = active(quests.find((x) => x.id === SKELETONS), s);
-    s.quests[q.id] = q;
-    const skeleton = { species: 'restless skeleton', anchor: 'skeleton' };
-    dead(s, 'mon.town_skeleton', { ...skeleton, met_at: 'loc.alderwatch' }); // in the same realm, outside the Dungeon
-    dead(s, 'mon.gate_skeleton', { ...skeleton, met_at: CATA }); // at the gate, no level
-    dead(s, 'mon.deep_skeleton', { ...skeleton, slot: { dungeon: CATA, cycle: 1, floor: 2, id: 'ghouls', role: 'minion' }, met_at: ROOM }); // an encounter of level 2
-    assert.equal(defeatTally(s, content, q)[0].done, 0, 'none of them is level 1\'s (8.2: the town\'s and the gate\'s counted, by the realm)');
-    dead(s, 'mon.l1_skeleton', { ...skeleton, met_at: ROOM, at: ROOM }); // the story's own, met on level 1
-    s.places[ROOM].level = 1;
-    assert.equal(defeatTally(s, content, q)[0].done, 1);
-    // the wolves of the board: Valedorn's count, Caelreth's not
-    const wolves = active(quests.find((x) => x.id === 'quest.wolves_at_the_sheepfolds'), s);
-    s.quests[wolves.id] = wolves;
-    dead(s, 'mon.wolf_downs', { species: 'grey wolf', anchor: 'wolf', met_at: 'loc.alderwatch' });
-    dead(s, 'mon.wolf_far', { species: 'grey wolf', anchor: 'wolf', met_at: 'loc.glassmere' });
-    assert.equal(defeatTally(s, content, wolves)[0].done, 1);
-});
-
 test('8.3 cull 4: the board reads the cycle the Dungeon holds at the time: after a reset falls due (not booked yet) the next cycle\'s draw, the same the reset books when he comes', () => {
     const s = structuredClone(foldChat(fx.messages).state);
     const x = s.dungeons[CATA];
@@ -272,33 +200,6 @@ test('8.3 cull 4: the board reads the cycle the Dungeon holds at the time: after
     assert.equal(reset.d.cycle, 2);
     assert.deepEqual(predicted.floors, reset.d.floors);
     assert.deepEqual(runNow(foldChat(fx.messages).state, content, CATA), foldChat(fx.messages).state.dungeons[CATA].run, 'within its cycle, the cycle it holds');
-});
-
-// ------------------------------------------------------------------------------------------------ C. cull or clear
-test('8.3 clear 1: a clearance of level 1 (no number) stays a Floor-Clear (quest.clear, its own end state, "Clear … level 1", turn-in by the level\'s state); a cull of the same level keeps its number and is turned in by its count; the generator is told one or the other', () => {
-    const s = structuredClone(foldChat(fx.messages, 11).state);
-    const base = { client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 2, qtype: 'standard', payout_gold: 120, proof: [] };
-    const clearL = { ...base, title: 'Clear the Upper Galleries', task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is cleared of the restless dead.', objectives: [{ verb: 'DEFEAT', what: 'the restless dead', qty: null, unit: null, where: 'level 1 of the Old Crown Catacombs' }] };
-    const cullL = { ...base, title: 'Thin the Restless Skeletons', task: 'Cull the restless skeletons of level 1 of the Old Crown Catacombs.', desired_end_state: 'Three restless skeletons destroyed.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: 3, unit: null, where: 'level 1 of the Old Crown Catacombs' }] };
-    // one Dungeon job on a board (Patch 7): each on its own board. "The restless dead" names no kind the level holds:
-    // a clearance is no cull, so that is no refusal (8.1 refused it)
-    const [clear] = book(structuredClone(s), [clearL]).quests;
-    const [cull] = book(structuredClone(s), [cullL]).quests;
-    assert.deepEqual(clear.clear, { dungeon: CATA, floor: 1 });
-    assert.equal(clear.objectives[0].qty, null, 'no number for a clearance');
-    assert.equal(clear.desired_end_state, clearL.desired_end_state, 'its own words');
-    assert.equal(goalText(s, content, clear, { board: true }), ' — Clear Old Crown Catacombs, level 1');
-    assert.equal(cull.clear, undefined);
-    assert.equal(cull.objectives[0].qty, 2);
-    assert.equal(goalText(s, content, cull, { board: true }), ' (2)');
-    assert.match(cull.desired_end_state, /^2 restless skeletons of level 1 of Old Crown Catacombs defeated \(/);
-    const t = structuredClone(foldChat(fx.messages).state);
-    for (const q of [clear, cull]) t.quests[q.id] = active(q, t);
-    assert.equal(contractReady(t, content, t.quests[clear.id], { c: true }).mode, 'not_cleared');
-    assert.equal(goalText(t, content, t.quests[clear.id]), ' — Clear Old Crown Catacombs, level 1: not cleared yet');
-    assert.notEqual(contractReady(t, content, t.quests[cull.id], { c: true }).mode, 'not_cleared');
-    assert.equal(goalText(t, content, t.quests[cull.id]), ' — 0/2 defeated');
-    assert.match(JSON.stringify(boardRequest(s, content, NEED)), /One listing is one of the two, never both/);
 });
 
 // ------------------------------------------------------------------------------------------------ D. quest context

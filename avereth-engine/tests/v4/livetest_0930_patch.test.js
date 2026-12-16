@@ -79,22 +79,6 @@ test('a present return journey with "came from" is not dropped as a remembered o
     assert.equal(guard.dropped.length, 0);
 });
 
-test('C1: the listings a board has just shown cannot be taken away in the reply that shows them', async () => {
-    const g = await created();
-    await g.player('I go to the Guild hall.', [{ seq: 1, type: 'go', to: 'loc.redmarch.guild_hall', quote: 'I go to the Guild hall' }]);
-    await g.reply('Alaric reached the Guild hall.', { expected: { 1: { arrived: true, at: 'loc.redmarch.guild_hall' } }, deltas: [{ seq: 1, type: 'arrive', at: 'loc.redmarch.guild_hall', forced_by: null }] });
-    assert.ok(!Object.values(g.state().quests).length, 'no board before he reads it');
-    await g.player('I read the Novice Board.', [{ seq: 1, type: 'board.read', rank: 'Novice', quote: 'I read the Novice Board' }]);
-    const visible = g.state().last.outcome.board.listings;
-    assert.equal(visible.length, 5);
-    const r = await g.reply('Five jobs are freshly chalked; the clerk says somebody took the first this morning.', {
-        expected: {}, deltas: [{ seq: 1, type: 'listing.gone', listing: visible[0], why: 'taken_by_other' }],
-    });
-    assert.deepEqual(rules(r.record), ['board_first_display']);
-    assert.equal(g.state().quests[visible[0]].status, 'listed');
-    assert.ok(r.record.corrections.some((c) => /remains AVAILABLE/.test(c)));
-});
-
 test('C2: the companions an arrival names arrive with Alaric; who is not named stays at the old place, where the story finds that same person again', async () => {
     const g = await created();
     let s = after(escort(g.state()), { auth: TRAVEL });

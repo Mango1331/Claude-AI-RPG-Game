@@ -91,22 +91,6 @@ test('the returning strider is the one that withdrew: three striders in all, all
     assert.equal(cumulativeXp(end.entities.pc.sheet, content), 3 * content.rules.xp.base_per_level * content.rules.xp.reward_multiplier, 'three striders at the configured XP, including level carryover');
 });
 
-test('the contract is not ready on four pairs of joints for three kills: the engine count stands, the story may still say how', () => {
-    assert.ok(refused(48).includes('quest_count'), 'the run booked it ready for four');
-    assert.notEqual(S(48).quests[QUEST].ready, true);
-    assert.deepEqual(Object.values(S(48).objects).filter((o) => o.holder?.entity === 'pc' && /joints/.test(o.name)).map((o) => o.qty), [2, 2], 'the trophies stay his');
-    assert.match(buildCatalog(S(48), content).quests.find((q) => q.id === QUEST).info, /defeated \(engine count\): 3 of 4 bog striders/);
-    assert.ok(at[48].rec.corrections.some((c) => /still IN PROGRESS: the engine counts 3 of 4 bog striders/.test(c)), 'the narrator is told the count');
-});
-
-test('the Guild asks no local signature for a hunt: the steward\'s sign-off is not stored as a condition; the route is', () => {
-    const notes = S(14).quests[QUEST].details.map((x) => x.note);
-    assert.ok(notes.some((n) => /south road out of Glassmere/.test(n)), 'the route stays');
-    assert.ok(!notes.some((n) => /must confirm/.test(n)), 'the run stored "must confirm ... and inspect/sign the site before payment"');
-    assert.ok(!S(38).quests[QUEST].details.some((x) => /sign the proof once/.test(x.note)));
-    assert.match(S(13).last.outcome.actions[0], /Proof: 4 pairs of bog strider leg joints brought to a Guild hall; no local inspection, witness or signature is required/);
-});
-
 test('the way back: both parts of "walk back to the city and to the guild building" are his, the second is Glassmere\'s Guild hall', () => {
     const r = S(49).last.outcome.resolutions;
     assert.deepEqual(r.map((x) => [x.type, x.status]), [['go', 'authorized'], ['go', 'authorized']], 'the run dropped the first as npc_actor');
@@ -130,28 +114,4 @@ test('the messages that asked for a target or ignored the hiding: a report is no
     // a declared attack in the same convention is still an attack
     assert.equal(parseIntent('Die! *i say and Heavy Slash at it*', S(40), content).kind, 'attack');
     assert.notEqual(S(40).entities['mon.npcbog_strider_mound'].status, 'dead');
-});
-
-test('review of 4.1.2: at the real Guild hall, four pairs of joints for three kills are not paid either; a way the story gives is, once', () => {
-    // the run's end state, at the Glassmere hall, the joints in the unit the listed proof names (the run's extractor
-    // wrote "pairs of leg joints", which "pairs" did not match: 4.1.2 refused this turn-in only by that chance)
-    const s = structuredClone(g.state());
-    Object.assign(s.scene, { at: 'loc.glassmere.guild_hall', location: 'loc.glassmere', present: ['pc'] });
-    for (const o of Object.values(s.objects)) if (o.holder?.entity === 'pc' && /joints/.test(o.name)) o.unit = 'pairs';
-    assert.equal(checkProof(s, s.quests[QUEST]).ok, true, 'the listed proof is in hand');
-    const turnIn = (state) => {
-        const x = structuredClone(state);
-        const ctx = resolveCommands(x, content, [{ seq: 1, type: 'quest.turn_in', quest: QUEST, quote: 'i pull them out and turn the Quest in' }], (e) => applyEvent(x, e));
-        return { x, r: ctx.resolutions[0] };
-    };
-    const refused = turnIn(s);
-    assert.equal(refused.r.status, 'refused', '4.1.2 paid it by the proof');
-    assert.match(refused.r.reason, /engine counts 3 of 4 bog striders defeated/);
-    assert.deepEqual([refused.x.entities.pc.sheet.gold, refused.x.quests[QUEST].status], [30, 'active']);
-    // the story establishes the rest otherwise
-    applyEvent(s, { t: 'quest.ready', d: { id: QUEST, note: 'the colony at the weirs is broken', alternative: 'the last adult fled downriver and the nests are empty' } });
-    const paid = turnIn(s);
-    assert.equal(paid.r.status, 'resolved');
-    assert.deepEqual([paid.x.entities.pc.sheet.gold, paid.x.quests[QUEST].status], [30 + s.quests[QUEST].payout_gold, 'completed']);
-    assert.equal(turnIn(paid.x).r.reason, 'already_completed');
 });

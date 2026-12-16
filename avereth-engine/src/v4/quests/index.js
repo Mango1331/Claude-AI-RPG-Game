@@ -2,7 +2,9 @@
 //   { id, weight, ranks?, offers(w) }
 // whose offers(w) returns candidates made by the block builders of the world view w (./core.js). The engine checks,
 // picks, books, counts and pays; a family only chooses among the world's targets and writes the frame.
-// Add a family: a file in ./families, one line here. A content pack may add its own (content.quest_families).
+// Add a family: a file in ./families, one line here, its weight in rules guild.board.weights. A content pack may add
+// its own (content.quest_families). The board skips a family that breaks the interface (core.js familyWhy) or throws,
+// with its reason in the plan's refused list. The how-to: research 11_CODEX_ANLEITUNG_QUESTFAMILIEN.md.
 import hunt from './families/hunt.js';
 import clear from './families/clear.js';
 import head from './families/head.js';
@@ -18,14 +20,4 @@ export function familiesOf(content) {
     return [...FAMILIES.filter((f) => !ids.has(f.id)), ...extra];
 }
 
-/** Why a family object cannot be registered, or null (the interface's only rules). */
-export function familyWhy(f) {
-    if (!f || typeof f !== 'object') return 'a family is an object';
-    if (typeof f.id !== 'string' || !/^[a-z][a-z0-9_-]*$/.test(f.id)) return 'a family needs an id of lower-case letters';
-    if (typeof f.offers !== 'function') return `family ${f.id} needs offers(w)`;
-    if (f.weight !== undefined && !(Number.isFinite(f.weight) && f.weight >= 0)) return `family ${f.id}: weight is a number ≥ 0`;
-    if (f.ranks !== undefined && !(Array.isArray(f.ranks) && f.ranks.every((r) => typeof r === 'string'))) return `family ${f.id}: ranks is a list of Guild ranks`;
-    return null;
-}
-
-export { planBoard, bookOffer, contractId, worldView, contractReward, contractKeys, boundKeys, boundConflict, offerWhy, BOARD_PROFILE } from './core.js';
+export { familyWhy, planBoard, bookOffer, contractId, worldView, contractReward, contractKeys, boundKeys, boundConflict, offerWhy, BOARD_PROFILE } from './core.js';

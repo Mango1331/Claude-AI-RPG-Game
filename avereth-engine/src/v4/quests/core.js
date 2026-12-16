@@ -353,8 +353,12 @@ const neverTook = (s) => !contracts(s).some((q) => (q.history || []).some((h) =>
  * 1. his first F board: one manageable fight (one animal of a population whose window ends at rules guild.board.start_level
  *    or lower, the weakest body first; binding, whatever the families weigh);
  * 2. one Dungeon job (clearance or head, by weight) where available and none hangs;
- * 3. weighted draws without replacement (family weight × offer weight) up to need.missing, never one identity twice;
- * 4. a combat contract besides the Dungeon job (the hardest available one in place of the last other notice).
+ * 3. one contract without a fight, by weight, where the pool has one and no notice hanging is one (AP-06);
+ * 4. weighted draws without replacement up to need.missing, never one identity twice. A family's weight
+ *    (rules guild.board.weights) is its share of the pool, however many offers it makes: an offer weighs
+ *    family weight × offer weight / the sum of its family's offer weights (AP-06; a hunt makes one per population);
+ * 5. a combat contract besides the Dungeon job (the hardest available one in place of the last other notice, never
+ *    the one of 3).
  * No player level, no quota per family. need: {branch, rank, day, missing, have: [ids of notices hanging today]}.
  * @returns {{offers: object[], pool: number, ms: number, refused: string[]}}
  */
@@ -376,9 +380,12 @@ export function planBoard(s, content, need, families) {
             const candidates = [];
             for (const o of made) {
                 if (!o?.parts?.length || !Array.isArray(o.keys)) throw new Error('offer needs parts and keys');
-                const weight = fw * (o.weight ?? 1);
+                const weight = o.weight ?? 1;
                 if (Number.isFinite(weight) && weight > 0 && !offerWhy(w, o, bound)) candidates.push({ ...o, family: f.id, weight });
             }
+            // AP-06: the family's weight is its share, divided among its offers by their own weights
+            const sum = candidates.reduce((n, o) => n + o.weight, 0);
+            for (const o of candidates) o.weight = fw * o.weight / sum;
             pool.push(...candidates);
         } catch (e) { refused.push(`${f.id}: ${e.message}`); }
     }
@@ -407,17 +414,23 @@ export function planBoard(s, content, need, families) {
         const jobs = pool.filter((o) => dungeon(o) && free(o));
         if (jobs.length) chosen.push(draw(jobs, z('dungeon')));
     }
-    // 3. weighted draws up to the size
+    // 3. one contract without a fight where the pool has one, unless a notice still hanging is one (AP-06)
+    const calm = (q) => !(q.parts || q.objectives || []).some((p) => blockOf(p.block)?.combat);
+    if (chosen.length < want && !hanging.some((q) => q.objectives?.length && calm(q))) {
+        const jobs = pool.filter((o) => calm(o) && free(o));
+        if (jobs.length) chosen.push({ ...draw(jobs, z('calm')), calm: true });
+    }
+    // 4. weighted draws up to the size
     let rest = pool.filter((o) => !dungeon(o));
     for (let i = 0; chosen.length < want; i++) {
         rest = rest.filter(free);
         if (!rest.length) break;
         chosen.push(draw(rest, z('draw', i)));
     }
-    // 4. a further combat contract besides the Dungeon job
+    // 5. a further combat contract besides the Dungeon job, never in place of the contract of 3
     if (!chosen.some(fight) && !hanging.some((q) => !dungeon(q) && q.objectives?.some((o) => blockOf(o.block)?.combat))) {
         const alt = pool.filter((o) => fight(o) && free(o)).sort((a, b) => b.level - a.level || (a.keys[0] < b.keys[0] ? -1 : 1))[0];
-        const swap = [...chosen].reverse().find((o) => !o.combat);
+        const swap = [...chosen].reverse().find((o) => !o.combat && !o.calm);
         if (alt && swap) chosen.splice(chosen.indexOf(swap), 1, alt);
         else if (alt && chosen.length < want) chosen.push(alt);
     }

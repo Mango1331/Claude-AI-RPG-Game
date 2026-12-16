@@ -46,6 +46,7 @@ import { disciplineTags, skillAspects, DEFENSE } from '../skills.js';
 import { CORE_STATS } from '../passives.js';
 import { PRICE_QUESTION, acceptanceWhy, rateUnits, tradeObject, tradeTermsWhy } from './trade.js';
 import { unlistedOf, beingField } from './unlisted.js';
+import { fieldOptions } from './field.js';
 
 // .281 (Fable review .279 V1): plan-c0.3 – rule 8b, the camp's watch and shelter as fields of the activity (cmd-1.10)
 // .281 Etappe 9 Teil B (F5b, within plan-c0.3): the CATALOG's directories are tiered (switch "Verzeichniskappen": PLACES
@@ -92,7 +93,7 @@ import { unlistedOf, beingField } from './unlisted.js';
 // (src/v4/unlisted.js). No extra call; nothing else changed.
 export const PLANNER_VERSION = 'plan-c1.0-atlas';
 
-export const MECH_TYPES = ['use_skill', 'ability_world', 'move', 'sidestep', 'flee', 'stealth', 'attempt', 'other', 'clarify'];
+export const MECH_TYPES = ['use_skill', 'ability_world', 'move', 'sidestep', 'flee', 'stealth', 'attempt', 'field', 'other', 'clarify'];
 
 // --------------------------------------------------------------------------------------------- prompt
 // Role, rules and examples are the ones P0/S4b measured (tools/p0/lib/s4b.mjs, arm p1), adapted to the frozen schema:
@@ -140,6 +141,18 @@ export const MECH_COMMANDS = [
     '- other {what}: an action of his that no command fits; what: a few of his words',
     '- clarify {about, question, options}: instead of acting; about "target" | "skill" | "action"; question: one short question to the player; options: ids or short texts',
 ].join('\n');
+
+// .300 AP-08 (Abschließende Problemliste .298; C1-04, I365–I369: the field work of a Guild contract – take a person along,
+// catch an animal alive, drive one off, clear an obstacle of the contract, keep the watch – only by #field or a stage
+// button): his own words reach the same judge (field_action.js fieldEvents) as one typed command. The line, its rule and
+// its example are in the prompt only when the catalog lists FIELD WORK (an active contract of his has work here); every
+// other prompt is the one of before, character for character.
+export const FIELD_COMMAND = [
+    '- field {act, target}: the work of one of his Guild contracts listed in FIELD WORK, which he does now: act "guide" (he takes the person along), "catch" (he catches the animal alive), "drive" (he drives it off), "clear" (he removes the obstacle), "stand" (he keeps the watch); target: the id FIELD WORK lists for it',
+    '11. Work listed in FIELD WORK that he does now is field with its act and its id (taking the person along, catching the animal alive, driving it off, removing the obstacle, keeping the watch), never other or attempt. Killing the animal is use_skill; a question about the work, a plan for later or an offer to do it is no field.',
+    'Example (FIELD WORK - catch mon.work.goat.0: the stray nanny goat): "*I edge closer and grab the goat by its horns*" → {"commands":[{"seq":1,"type":"field","act":"catch","target":"mon.work.goat.0","quote":"I edge closer and grab the goat by its horns"}]}',
+].join('\n');
+export const FIELD_ACTS = ['guide', 'catch', 'drive', 'clear', 'stand'];
 
 // written for the rules with a catalog of their own; no example is a message of the S4b corpus or the test corpora
 export const MECH_EXAMPLES = [
@@ -304,6 +317,8 @@ export const LEARNING_RULES = [
  * beasts as i try to gather them all around me for one big action" became go + other, neither taken, the turn lost
  */
 const FIGHT_STORY_TYPES = new Set(['activity','party']);
+// his deeds that are steps of the message in their place (commands.js otherStep, attemptStep, fieldStep); .300 AP-08: field
+const DEEDS = new Set(['other', 'attempt', 'field']);
 
 // Prototype C (4.3.0-c.6.2): a step within the fight is move by the Range Bands, leaving the fight is flee; the purpose
 // of a step or an action is part of it, no other
@@ -373,7 +388,7 @@ export const PLAN_ELSEWHERE_RULE = '# commands (#assign, #skills, #quests and th
  * Fight mode (a running fight or one committed to): the planner role, rules, types and examples, the fight's rules,
  * with activity. ruleset: the campaign's (planContext); Ruleset 1 keeps the prompt of plan-c0.5 (PLAN_C05, review of E3).
  */
-export function plannerSystem(vocab, { fight = false, privateQuests = true, ruleset } = {}) {
+export function plannerSystem(vocab, { fight = false, privateQuests = true, ruleset, fieldWork = false } = {}) {
     vocab = planVocab(commandVocabFor(vocab, privateQuests), ruleset);
     const contract = !(ruleset < 2);
     const base = contract ? MECH_RULES : MECH_RULES_C05;
@@ -382,7 +397,7 @@ export function plannerSystem(vocab, { fight = false, privateQuests = true, rule
     // User29 P04: in the story prompt of Ruleset 2 a sprint before a fight is his too (two scene steps, src/v4/commands.js
     // moveStep); a fight's prompt and Ruleset 1 (plan-c0.5) keep the move line as it was
     const commands = contract && !fight ? MECH_COMMANDS.replace(SPRINT_FIGHT_ONLY, SPRINT_SCENE) : MECH_COMMANDS;
-    const mech = [rules, help, '', 'Commands for that:', commands, '', MECH_EXAMPLES].join('\n');
+    const mech = [rules, help, '', 'Commands for that:', commands, '', MECH_EXAMPLES, ...(contract && !fight && fieldWork ? ['', FIELD_COMMAND] : [])].join('\n');
     if (fight) {
         const story = vocabularyText({ commands: vocab.commands.filter((c) => FIGHT_STORY_TYPES.has(c.type)) }, { plan: contract });
         return [PLANNER_ROLE, '', mech, '', FIGHT_RULES, '', 'Story commands (the same list):', story, '', 'Answer with {"commands": [...]}; an empty list when the message contains no action of his.', '', PLAIN_FORMAT].join('\n');
@@ -460,6 +475,9 @@ export function planContext(state, content, catalog) {
     const learning = rulesetOf(state) >= 2 ? openGoals(state).map((g) => ({ id: g.id, text: goalText(g) })) : [];
     const techniques = rulesetOf(state) >= 2 ? composerFunctions(content) : [];
     const jobs = privateQuestsOf(state) && rulesetOf(state) >= 2 ? Object.values(state.quests).filter(q => q.kind === 'private' && ['offered', 'active'].includes(q.status)) : [];
+    // .300 AP-08: the field work of his active contracts here (the choices of #field and the stage), for the command field
+    const fieldWork = rulesetOf(state) >= 2 && !fight ? Object.values(state.quests).flatMap((q) => fieldOptions(state, q).map((a) => ({ act: a.act, target: a.id,
+        what: a.act === 'stand' ? `the watch at ${placeName(state, a.o.site)} for ${a.minutes} minutes` : String(a.o.what || a.label.split(' · ').slice(1).join(' · ') || a.id).replace(/[\n\r]+/g, ' ').slice(0, 80), contract: String(q.title || q.id).slice(0, 80) }))) : [];
     // Fachplan Reise/Ort/Szene §7.1 (E3): how far he goes is the go's relation (RELATION_RULE); the catalog lines LOCAL REACH
     // (OR282-B03/C05, User24), CURRENT HABITAT and the dungeon access hint are gone with their fields reach, habitat and
     // atDungeonGate. Review of E3, round 2 (fixes-4, parity-0): a campaign of Ruleset 1, which has no planner contract, keeps
@@ -476,7 +494,7 @@ export function planContext(state, content, catalog) {
     // names none of them is assigned by the engine: commands.js consentTarget)
     const here = Object.values(state.offers || {}).filter((o) => o.status === 'open' && !o.canon && !o.gate && o.at === state.scene.at && state.scene.present.includes(o.seller));
     const openTrade = { any: here.length > 0, bid: here.some((o) => o.bid) };
-    return { openTrade, absentIds, sides, journeyTarget: state.scene.approaching, negotiationStage:state.encounter?.negotiation?.stage, negotiationText:fight ? negotiationPlanText(state,content) : '', presentIds:state.scene.present, bidUnits, tradeChecks: rulesetOf(state) >= 2, ruleset: rulesetOf(state), privateQuests: privateQuestsOf(state), fight, skills, known, basic, weapon, opponents, facts, route: route.slice(-12), catalog, cls: sheet.class || null, learning, techniques, disciplines: disciplineTags(content), aspects: skillAspects(content), jobs, ...c05 };
+    return { openTrade, absentIds, sides, journeyTarget: state.scene.approaching, negotiationStage:state.encounter?.negotiation?.stage, negotiationText:fight ? negotiationPlanText(state,content) : '', presentIds:state.scene.present, bidUnits, tradeChecks: rulesetOf(state) >= 2, ruleset: rulesetOf(state), privateQuests: privateQuestsOf(state), fight, skills, known, basic, weapon, opponents, facts, route: route.slice(-12), catalog, cls: sheet.class || null, learning, techniques, disciplines: disciplineTags(content), aspects: skillAspects(content), jobs, fieldWork, ...c05 };
 }
 
 /**
@@ -508,6 +526,7 @@ export function plannerUser(ctx, text, { recent = '' } = {}) {
     if (ctx.negotiationText) L.push(ctx.negotiationText);
     if (ctx.habitat) L.push(`CURRENT HABITAT: ${ctx.habitat}. A GO following this population's signs to a local den or part uses within:${ctx.habitat}. Actual departure, another settlement, or an independent new place uses within:null. Never infer a local population merely from similar species.`);
     if (ctx.jobs?.length) L.push('PRIVATE JOBS (optional job on actual work actions only):', ...ctx.jobs.map(q => `- ${q.id}: ${q.title}; ${(q.objectives || []).map(o => o.what).join('; ')}`));
+    if (ctx.fieldWork?.length) L.push('FIELD WORK (his active Guild contracts; the command field with act and id):', ...ctx.fieldWork.map((f) => `- ${f.act} ${f.target}: ${f.what} (${f.contract})`));
     L.push('KNOWN SKILLS (the only skill ids):');
     for (const s of ctx.skills) L.push(`- ${s.id}: ${s.name} — ${s.text}`);
     if (!ctx.skills.length) L.push('- none');
@@ -533,7 +552,7 @@ export function recentText(reply, max = 1000) {
 
 /** The messages of a planner call (and of its one repair). */
 export function plannerRequest(vocab, ctx, text, { recent = '', previous = null, errors = null } = {}) {
-    const system = plannerSystem(vocab, { fight: ctx.fight, privateQuests: ctx.privateQuests, ruleset: ctx.ruleset });
+    const system = plannerSystem(vocab, { fight: ctx.fight, privateQuests: ctx.privateQuests, ruleset: ctx.ruleset, fieldWork: !!ctx.fieldWork?.length });
     const user = plannerUser(ctx, text, { recent });
     const messages = [{ role: 'system', content: system }, { role: 'user', content: user }];
     if (ctx.fight || ['attack','phase','sprint'].includes(ctx.actionInput?.selection.kind))
@@ -599,6 +618,7 @@ const FIELDS = {
     flee: ['quote'],
     stealth: ['quote'],
     attempt: ['feature', 'aim', 'approach', 'stat', 'tool', 'possible', 'quote'],
+    field: ['act', 'target', 'quote'],
     other: ['what', 'quote'],
     clarify: ['about', 'question', 'options'],
 };
@@ -899,6 +919,13 @@ export function parsePlan(answer, vocab, ctx, message) {
             if (!(c.tool === null || (typeof c.tool === 'string' && heldBefore(c.tool, c)))) errors.push(`${at}: tool must be the id of a thing Alaric holds (OBJECTS) or null`);
             if (!(c.possible === null || typeof c.possible === 'boolean')) errors.push(`${at}: possible must be false or null`);
             if (!(c.approach === null || typeof c.approach === 'string')) errors.push(`${at}: approach must be a few of his words or null`);
+        }
+        if (type === 'field') {
+            // .300 AP-08: only the work FIELD WORK lists, by its act and id (the engine judges it: field_action.js)
+            const listed = (ctx.fieldWork || []).filter((f) => f.target === c.target);
+            if (!FIELD_ACTS.includes(c.act)) errors.push(`${at}: act must be one of ${FIELD_ACTS.join(', ')}`);
+            else if (!listed.length) errors.push(`${at}: target must be an id from FIELD WORK${(ctx.fieldWork || []).length ? '' : ' (none is listed: no field)'}`);
+            else if (!listed.some((f) => f.act === c.act)) errors.push(`${at}: FIELD WORK lists ${c.target} for ${listed.map((f) => f.act).join(' or ')}, not ${c.act}`);
         }
         if (type === 'other' && (typeof c.what !== 'string' || !c.what.trim())) errors.push(`${at}: what must be a few of his words`);
         if (type === 'clarify') {
@@ -1213,7 +1240,7 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
         const go = { ...travel[0], sneak: true };
         if (go.needs === sneaking.seq) delete go.needs;
         for (const c of story.filter(c => c !== travel[0])) notes.push(`not taken with sneaking travel: ${said(c)}`);
-        for (const c of mech.filter(x => x.type === 'other' || x.type === 'attempt')) free.push(`${c.type}: ${said(c)}`);
+        for (const c of mech.filter(x => DEEDS.has(x.type))) free.push(`${c.type}: ${said(c)}`);
         return { route: 'v4', commands: [go], notes, free };
     }
     // Patch 8.4.3 / .190 (4B): a flight outside a fight stays story fiction; where he goes is the planner's go (its one
@@ -1233,7 +1260,7 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
         // Prototype C (4.3.0-c.6): his own deed no command fits is a step of the message, in its place among the others
         // (src/v4/commands.js other); live 04.10.2026 16:35: "cut the tusk ... use some cloth to stop my bleeding ... walk
         // into the den" lost the middle step, the narrator told it anyway and the extractor made it canon
-        const others = mech.filter((x) => x.type === 'other' || x.type === 'attempt');
+        const others = mech.filter((x) => DEEDS.has(x.type));
         return { route: 'v4', commands: [...story, ...others].sort((a, b) => (a.seq ?? 0) - (b.seq ?? 0)), notes, free };
     }
     // Run 9: when he explicitly goes somewhere before attacking a foe not yet
@@ -1251,7 +1278,7 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
         notes.push(`attack not taken (target not present before GO; choose the attack again after arrival): ${said(firstMain)}`);
         return { route: 'v4', commands: story.filter((c) => (c.seq ?? 0) < (firstMain.seq ?? 0)), notes, free };
     }
-    if (!fight) for (const c of mech.filter((x) => x.type === 'other' || x.type === 'attempt')) free.push(`${c.type}: ${said(c)}`);
+    if (!fight) for (const c of mech.filter((x) => DEEDS.has(x.type))) free.push(`${c.type}: ${said(c)}`);
 
     const notTaken = (c, why) => notes.push(`${why}: ${said(c)}`);
     let wait = null;
@@ -1265,7 +1292,7 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
     // Patch 8.4.1: words that spend Stat Points are no deed of the fight either; the player is pointed to #assign
     // .281 Etappe 7 (ENT-357): and #assign itself waits for the fight's end, which the note says
     if (fight) for (const c of mech.filter((x) => x.type === 'other')) notTaken(c, spendsStatPoints(`${c.what || ''} ${c.quote || ''}`, content) ? assignHint(state?.entities?.pc?.sheet?.free_points ?? 0, true) : 'not resolved by the engine');
-    if (fight) for (const c of mech.filter((x) => x.type === 'attempt')) notTaken(c, 'not possible during a fight');
+    if (fight) for (const c of mech.filter((x) => x.type === 'attempt' || x.type === 'field')) notTaken(c, 'not possible during a fight');
 
     // the first main action is taken; a second one waits for its own turn (one main action per turn, Core #12/#24)
     // 4.3.0-c.6.6.54 (live 23.10.2026 21:44, turn 13: "I break off and retreat ..., Guard raised to cover my withdrawal":

@@ -20,25 +20,28 @@ export function playerPanelLine(line) {
         .trim();
 }
 
-// The stage and #field use exactly the same choices. An old button has no authority.
-export function fieldAction(state, content, arg, panel, foes) {
-    const options = Object.values(state.quests).flatMap(q => fieldOptions(state, q));
-    const input = '#field ' + arg;
-    const said = input.replace(/\s+/g, ' ').trim().toLowerCase();
-    const action = options.find(a => a.command === input || a.legacy === input || a.command.toLowerCase() === said);
-    if (!action) return panel(options.map(a => a.command + ' · ' + a.label).join('\n') || 'No field action here.');
-    if (foes.some(id => !options.some(a => a.id === id && a.o.work === action.o.work)))
-        return panel('Resolve the immediate threat first.');
+/** The field choices of his active contracts here: the stage, #field and the planner's field command use exactly these. */
+export function fieldChoices(state) {
+    return Object.values(state.quests).flatMap(q => fieldOptions(state, q));
+}
+const flat = (x) => String(x ?? '').replace(/[#\s]+/g, ' ').trim().toLowerCase();
+/**
+ * AP-08: the choice the planner's field command names: act and target, the target being its id (FIELD WORK in the
+ * catalog), the words of its command, or the name of its work. Only a choice of this act; one of two that read alike is none.
+ */
+export function fieldChoice(options, act, target) {
+    const t = flat(target).replace(/^(?:the|a|an) /, '');
+    const mine = options.filter(a => a.act === act);
+    const exact = mine.filter(a => flat(a.id) === t || flat(a.command) === flat(`#field ${act} ${t}`) || flat(a.o.what).replace(/^(?:the|a|an) /, '') === t);
+    if (exact.length === 1) return exact[0];
+    if (exact.length > 1) return null;
+    if (!t) return mine.length === 1 ? mine[0] : null;
+    const near = mine.filter(a => flat(a.command).includes(t) || flat(a.o.what).includes(t));
+    return near.length === 1 ? near[0] : null;
+}
+/** The engine's judgement of one field choice as fold events (at most one check); its line. */
+export function fieldEvents(s, content, dice, emit, action) {
     const { act, id, label, o, minutes } = action;
-    const s = clone(state), dice = Dice.from(s), events = [];
-    const watch = watchWindows(s, content, e => emit(e));
-    const emit = e => {
-        if (dice.n !== s.rng.n) e.rng_to = dice.n;
-        applyEvent(s, e);
-        events.push(e);
-        watch(e);
-    };
-    emit({ t: 'turn.begun', d: { turn: s.turn + 1, input_hash: hash32(input), input } });
     const advance = n => emit({ t: 'time.advanced', d: { minutes: n, why: 'field work' } });
     let text = label;
     if (act === 'guide') {
@@ -48,8 +51,10 @@ export function fieldAction(state, content, arg, panel, foes) {
     } else if (act === 'stand') {
         const work = occupation(s, o);
         const until = !work.sounded && work.alarm && work.alarm - s.clock.minute;
+        // the watch's own judgement (objectives.js watchWindows) brings the alarm's animals into the scene
+        const was = new Set(s.scene.present);
         advance(until > 0 ? Math.min(minutes, until) : minutes);
-        text += events.some(e => e.t === 'scene.entered') ? ` · Alarm! ${o.animal.species}` : ' · Ablösung erreicht';
+        text += s.scene.present.some(x => !was.has(x)) ? ` · Alarm! ${o.animal.species}` : ' · Ablösung erreicht';
     } else {
         const capture = act === 'catch';
         const roll = check(s, content, dice, emit, { seq: 1, label, stat: capture ? 'AGI' : 'WIL', difficulty: 'easy', feature: null, aim: act });
@@ -60,6 +65,28 @@ export function fieldAction(state, content, arg, panel, foes) {
             emit({ t: 'scene.left', d: { id } });
         }
     }
+    return text;
+}
+
+// The stage and #field use exactly the same choices. An old button has no authority.
+export function fieldAction(state, content, arg, panel, foes) {
+    const options = fieldChoices(state);
+    const input = '#field ' + arg;
+    const said = input.replace(/\s+/g, ' ').trim().toLowerCase();
+    const action = options.find(a => a.command === input || a.legacy === input || a.command.toLowerCase() === said);
+    if (!action) return panel(options.map(a => a.command + ' · ' + a.label).join('\n') || 'No field action here.');
+    if (foes.some(id => !options.some(a => a.id === id && a.o.work === action.o.work)))
+        return panel('Resolve the immediate threat first.');
+    const s = clone(state), dice = Dice.from(s), events = [];
+    const watch = watchWindows(s, content, e => emit(e));
+    const emit = e => {
+        if (dice.n !== s.rng.n) e.rng_to = dice.n;
+        applyEvent(s, e);
+        events.push(e);
+        watch(e);
+    };
+    emit({ t: 'turn.begun', d: { turn: s.turn + 1, input_hash: hash32(input), input } });
+    const text = fieldEvents(s, content, dice, emit, action);
     syncEvents(s, content, emit);
     windowEvents(s, content, emit);
     impossibleEvents(s, content, emit);

@@ -8,7 +8,7 @@ import { applyEvent } from '../../src/state.js';
 import { validateState } from '../../src/validate.js';
 import { following } from '../../src/party.js';
 import { today } from '../../src/v4/domain.js';
-import { FAMILIES, bookOffer, worldView, contractKeys, offerWhy } from '../../src/v4/quests/index.js';
+import { FAMILIES, bookOffer, worldView, contractKeys, offerWhy, boundKeys } from '../../src/v4/quests/index.js';
 import { acceptContract, completeContract, impossibleEvents, listingsGone } from '../../src/v4/guild.js';
 import { goalState, latchEvents, watchWindows, windowEvents } from '../../src/v4/objectives.js';
 import { nativeAction } from '../../src/v4/native_actions.js';
@@ -247,7 +247,9 @@ test('expired and withdrawn postings share one real asset, including its history
         const s = structuredClone(base);
         const need = { branch, rank: 'Novice', day: today(s) };
         const view = () => worldView(s, content, need);
-        const offer = { ...FAMILIES.find(x => x.id === family).offers(view())[0], family };
+        // .300 AP-06: an offer no notice of the hall's first board binds (that board may list a contract of this family
+        // since quiet contracts have their place; its asset would exist before the first posting here)
+        const offer = { ...FAMILIES.find(x => x.id === family).offers(view()).find(x => !offerWhy(view(), x, boundKeys(s))), family };
         const events = [];
         const emit = e => { events.push(e); applyEvent(s, e); };
         const post = n => bookOffer(s, content, need, offer, 'quest.repeat' + n, emit);

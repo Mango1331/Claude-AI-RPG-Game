@@ -62,7 +62,8 @@ import { acceptPassive, declinePassive } from './passive_growth.js';
 import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './skill_growth.js';
 import { classOffer, classSelection, acceptClass } from './class_growth.js';
 import { PRICE_QUESTION, paidWorkLine, claimFor, claimText, heldTreatmentFor, redeemTreatment, treatmentText, askedAnew, wantedUnits, leadingCount, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidPart, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose, offerAvailability, purchaseQuantityLimit, namesParty, heldUnits } from './trade.js';
-import { sceneStep, sceneSprint, sceneHandle } from './scene_handles.js';
+import { sceneStep, sceneSprint, sceneHandle, tacticalHere } from './scene_handles.js';
+import { fieldChoices, fieldChoice, fieldEvents, playerPanelLine } from './field_action.js';
 import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved, huntPrey, huntedBefore } from './pulse.js';
 import { hintFinish } from './hint_slot.js';
 import { bookStealth } from '../checks.js';
@@ -3179,6 +3180,32 @@ function attemptStep(s, content, c, ctx, emit, envx) {
     return r;
 }
 
+// .300 AP-08: the field work of a Guild contract his words name (planner field {act, target}): the same choices and the
+// same judge as #field and the stage (field_action.js), as a step of his message; the story turn then runs the watches,
+// windows and impossibility checks after all his steps (turn.js). Only work FIELD WORK listed, never a second way.
+const FIELD_DONE = { guide: 'goes with him now, at his side as the contract asks', catch: 'is caught alive and in his hands now', drive: 'is driven off and gone from here', clear: 'is dealt with' };
+const FIELD_FAILED = { catch: 'gets away from his hands this time; it is still here', drive: 'does not give way this time; it is still here' };
+function fieldStep(s, content, c, ctx, emit, envx) {
+    if (s.encounter || !envx?.dice) return { status: 'refused', reason: 'not during a fight', line: 'CANNOT — not while the fight runs.' };
+    const options = fieldChoices(s);
+    const action = fieldChoice(options, c.act, c.target);
+    const said = String(c.quote || c.target || c.act || 'that').replace(/[<>`]/g, '').slice(0, 100);
+    if (!action) return { status: 'refused', reason: 'no such field work here',
+        line: `NOT DONE — "${said}": none of his contracts has this work here now${options.length ? ` (here: ${options.map((a) => a.command.replace(/^#field /, '')).join('; ')})` : ''}; nothing was caught, taken along, driven off, cleared or watched for a contract. Tell no such result.` };
+    const foes = tacticalHere(s, { friendly: false });
+    if (foes.some((id) => !options.some((a) => a.id === id && a.o.work === action.o.work)))
+        return { status: 'refused', reason: 'a threat first', line: `NOT DONE — "${said}": a threat here comes first; nothing of the contract's work was done.` };
+    const text = fieldEvents(s, content, envx.dice, emit, action);
+    const shown = playerPanelLine(text);
+    ctx.engineLines?.push(`FELDARBEIT — ${shown}`);
+    const what = action.o.what || 'it';
+    if (action.act === 'clear') return { status: 'resolved', line: `FIELD WORK (the contract's) — ${text}` };
+    if (action.act === 'stand') return { status: 'resolved', line: `FIELD WORK (the contract's) — he keeps the watch: ${/Alarm!/.test(text) ? `the alarm comes, ${action.o.animal?.species || 'something'} is here now; tell it arriving, nothing more` : 'the relief time is reached, nothing came'}. Tell exactly this.` };
+    const ok = action.act === 'guide' || (s.entities[action.id]?.custody === 'pc' || !!s.entities[action.id]?.fled);
+    const roll = /→ (SUCCESS|FAILURE)/.exec(text)?.[0] || '';
+    return { status: 'resolved', line: `FIELD WORK (the contract's) — ${what} ${ok ? FIELD_DONE[action.act] : FIELD_FAILED[action.act]}${roll ? ` (${roll.replace('→ ', 'check: ')})` : ''}. Tell exactly this result, no other.` };
+}
+
 function otherStep(s, content, c) {
     const what = c.quote ? `"${String(c.quote).replace(/[<>`]/g, '').slice(0, 100)}"` : String(c.what || 'something').replace(/[<>`]/g, '').slice(0, 100);
     // Patch 8.4.1 (live 22.10.2026 05:43, turn 19): words that spend his Stat Points change nothing; #assign does
@@ -3443,7 +3470,7 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         const trade = trades.get(c);
         // Arch-Paket 4 (§13.6): an unlisted target (the planner's reading of the last reply) is restored before the handler's
         // own checks (src/v4/unlisted.js); its events are this step's, of this turn
-        const h = withUnlisted(HANDLERS[c.type] || (envx.c && c.type === 'other' ? otherStep : null) || (envx.c && c.type === 'move' ? moveStep : null) || (envx.c && c.type === 'attempt' ? attemptStep : null), envx);
+        const h = withUnlisted(HANDLERS[c.type] || (envx.c && c.type === 'other' ? otherStep : null) || (envx.c && c.type === 'move' ? moveStep : null) || (envx.c && c.type === 'attempt' ? attemptStep : null) || (envx.c && rulesetOf(s) >= 2 && c.type === 'field' ? fieldStep : null), envx);
         // Prototype C (4.3.0-c.5): a step the planner marked as building on an earlier one of the message (needs) is not
         // taken when that one did not happen (refused, an open decision, a question, dropped by the agency guard); one
         // that found its goal true already (done: "already his", "already here") did, and so did a registration that

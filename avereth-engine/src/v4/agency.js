@@ -42,7 +42,7 @@ const thingWords = (t) => normText(t).split(/[^a-z0-9]+/).map((w) => w.replace(/
 const sameWant = (a, b) => { const k = thingWords(b); return thingWords(a).some((w) => k.includes(w)); };
 
 /** Commands that commit Alaric to something (the dangerous kind of false agency; same list as the P0 scoring). */
-export const COMMITMENTS = new Set(['pay', 'buy', 'sell', 'give', 'drop', 'use', 'offer.accept', 'offer.decline', 'passive.accept', 'passive.decline', 'development.accept', 'development.decline', 'quest.accept', 'quest.turn_in', 'quest.abandon', 'guild.register', 'guild.promote', 'journey.continue']);
+export const COMMITMENTS = new Set(['pay', 'buy', 'sell', 'give', 'drop', 'use', 'offer.accept', 'offer.decline', 'passive.accept', 'passive.decline', 'development.accept', 'development.decline', 'quest.accept', 'quest.turn_in', 'quest.abandon', 'guild.register', 'guild.promote', 'journey.continue', 'field']);
 
 /** The verbs that express a command's own act (for the negation and plan checks, not for recognising commands). */
 export const LEMMAS = {
@@ -72,6 +72,10 @@ export const LEMMAS = {
     'board.read': ['read', 'reading', 'look', 'check'],
     equip: ['wear', 'put on', 'equip', 'switch'],
     unequip: ['take off', 'remove', 'stow', 'unequip'],
+    // .300 AP-08: the field work of a Guild contract (planner field): take along, catch alive, drive off, clear, watch
+    field: ['catch', 'catching', 'capture', 'capturing', 'grab', 'grabbing', 'rope', 'roping', 'lead', 'leading', 'guide', 'guiding', 'escort', 'escorting', 'bring', 'bringing',
+        'drive', 'driving', 'chase', 'chasing', 'scare', 'scaring', 'clear', 'clearing', 'tear', 'tearing', 'pull down', 'break', 'breaking', 'disable', 'disabling', 'remove', 'removing',
+        'keep watch', 'keeping watch', 'stand watch', 'standing watch', 'watch', 'watching', 'guard', 'guarding'],
 };
 
 /** The same acts in the past tense (the memory check: "I gave you the heads an hour ago", "I drank it yesterday"). */
@@ -100,6 +104,7 @@ export const PAST = {
     'board.read': ['read', 'looked', 'checked'],
     equip: ['wore', 'worn', 'put on', 'equipped'],
     unequip: ['took off', 'removed', 'stowed'],
+    field: ['caught', 'captured', 'grabbed', 'roped', 'led', 'guided', 'escorted', 'brought', 'drove', 'driven', 'chased', 'scared', 'cleared', 'tore', 'torn', 'pulled down', 'broke', 'broken', 'disabled', 'removed', 'kept watch', 'stood watch', 'watched', 'guarded'],
 };
 
 // Guild acts need a Guild hall (plan §4.1): where he is, or reached by a go earlier in the same message.

@@ -1,0 +1,266 @@
+{
+  "rolling": {
+    ".297": [
+      {
+        "day": 30,
+        "features": 29,
+        "unique": 26,
+        "duplicates": 3,
+        "expired": 95
+      },
+      {
+        "day": 60,
+        "features": 53,
+        "unique": 40,
+        "duplicates": 13,
+        "expired": 195
+      },
+      {
+        "day": 90,
+        "features": 73,
+        "unique": 45,
+        "duplicates": 28,
+        "expired": 295
+      }
+    ],
+    ".298": [
+      {
+        "day": 30,
+        "features": 13,
+        "unique": 13,
+        "duplicates": 0,
+        "expired": 95
+      },
+      {
+        "day": 60,
+        "features": 17,
+        "unique": 17,
+        "duplicates": 0,
+        "expired": 195
+      },
+      {
+        "day": 90,
+        "features": 19,
+        "unique": 19,
+        "duplicates": 0,
+        "expired": 295
+      }
+    ]
+  },
+  "selection_298": {
+    "seeds": 150,
+    "branch": "loc.alderwatch",
+    "ranks": {
+      "Novice": {
+        "plan_ms": {
+          "median": 0.72,
+          "p95": 2.82,
+          "max": 5.12
+        },
+        "book_ms": {
+          "median": 0.34,
+          "p95": 0.87,
+          "max": 1.41
+        },
+        "pool": {
+          "min": 55,
+          "median": 55,
+          "max": 55
+        },
+        "families": {
+          "hunt": 400,
+          "head": 54,
+          "rescue": 40,
+          "clear": 96,
+          "recover": 34,
+          "guard": 12,
+          "drive": 11,
+          "capture": 19,
+          "interrupt": 27,
+          "supply": 19,
+          "open": 22,
+          "reclaim": 4,
+          "escort": 12
+        },
+        "boards_with": {
+          "start": 150,
+          "clear": 96,
+          "head": 54,
+          "fight": 150,
+          "twice": 0,
+          "short": 0
+        }
+      },
+      "Proven": {
+        "plan_ms": {
+          "median": 0.82,
+          "p95": 1.62,
+          "max": 27.52
+        },
+        "book_ms": {
+          "median": 0.32,
+          "p95": 0.72,
+          "max": 23.65
+        },
+        "pool": {
+          "min": 29,
+          "median": 29,
+          "max": 29
+        },
+        "families": {
+          "clear": 103,
+          "hunt": 364,
+          "head": 47,
+          "reclaim": 63,
+          "supply": 15,
+          "interrupt": 53,
+          "recover": 30,
+          "rescue": 13,
+          "guard": 8,
+          "capture": 9,
+          "drive": 14,
+          "open": 26,
+          "escort": 5
+        },
+        "boards_with": {
+          "start": 0,
+          "clear": 103,
+          "head": 47,
+          "fight": 140,
+          "twice": 0,
+          "short": 0
+        }
+      },
+      "Veteran": {
+        "plan_ms": {
+          "median": 0.36,
+          "p95": 0.47,
+          "max": 0.92
+        },
+        "book_ms": {
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "pool": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "families": {},
+        "boards_with": {
+          "start": 0,
+          "clear": 0,
+          "head": 0,
+          "fight": 0,
+          "twice": 0,
+          "short": 150
+        }
+      },
+      "Elite": {
+        "plan_ms": {
+          "median": 0.35,
+          "p95": 0.49,
+          "max": 2.97
+        },
+        "book_ms": {
+          "median": 0,
+          "p95": 0,
+          "max": 0.03
+        },
+        "pool": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "families": {},
+        "boards_with": {
+          "start": 0,
+          "clear": 0,
+          "head": 0,
+          "fight": 0,
+          "twice": 0,
+          "short": 150
+        }
+      },
+      "Master": {
+        "plan_ms": {
+          "median": 0.16,
+          "p95": 0.21,
+          "max": 0.59
+        },
+        "book_ms": {
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "pool": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "families": {},
+        "boards_with": {
+          "start": 0,
+          "clear": 0,
+          "head": 0,
+          "fight": 0,
+          "twice": 0,
+          "short": 150
+        }
+      },
+      "Grandmaster": {
+        "plan_ms": {
+          "median": 0.16,
+          "p95": 0.22,
+          "max": 0.67
+        },
+        "book_ms": {
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "pool": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "families": {},
+        "boards_with": {
+          "start": 0,
+          "clear": 0,
+          "head": 0,
+          "fight": 0,
+          "twice": 0,
+          "short": 150
+        }
+      },
+      "Legend": {
+        "plan_ms": {
+          "median": 0.16,
+          "p95": 0.24,
+          "max": 0.57
+        },
+        "book_ms": {
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "pool": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "families": {},
+        "boards_with": {
+          "start": 0,
+          "clear": 0,
+          "head": 0,
+          "fight": 0,
+          "twice": 0,
+          "short": 150
+        }
+      }
+    }
+  }
+}

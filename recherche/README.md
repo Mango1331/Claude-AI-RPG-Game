@@ -4,6 +4,7 @@ Wegweiser zu Berichten, nicht zweite Statusdatei. Aktuelle Arbeiten und Freigabe
 
 ## Aktuelle Entwicklungsgrundlage
 
+- **A0 .298 · 16.12.2026** · [Gildenbrett Q07/Q08](AVERETH_QUESTFORSCHUNG/14_REVIEW_298.md) · [Testspieler und Abnahme](AVERETH_TESTKONSOLIDIERUNG/11_VORBEREITUNG_II_B.md) · [Pilotvorschlag II-B](AVERETH_TESTKONSOLIDIERUNG/12_PILOTPLAN_II_B.md)
 - **A0 .297 · 16.12.2026** · [Questfamilien und W1–W5](AVERETH_QUESTFORSCHUNG/13_QUESTFAMILIEN_F_E.md) · [Questtests I-B](AVERETH_TESTKONSOLIDIERUNG/09_PHASE_I_B.md) · [Integration der Testprofile II-A](AVERETH_TESTKONSOLIDIERUNG/10_PHASE_II_A.md) · [Fachplan](AVERETH_QUESTFORSCHUNG/09_FACHPLAN_QUESTARCHITEKTUR.md)
 - **Questforschung · Gildenbrett und Gildenaufträge auf .295 (15.12.2026, nicht freigegeben)** · [Bericht und Entscheidungsvorlage](AVERETH_QUESTFORSCHUNG/README.md) · [Entscheidungen](AVERETH_QUESTFORSCHUNG/06_EMPFEHLUNG_UND_ENTSCHEIDUNGEN.md) · [Vereinfachung](AVERETH_QUESTFORSCHUNG/07_VEREINFACHUNG.md) · [Schlankes Brett](AVERETH_QUESTFORSCHUNG/Schlankes-Brett.html) · [Ausbau-Prototyp .292](AVERETH_QUESTFORSCHUNG/Gildenbrett.html)
 - **Lebendige Welt .295 auf A0** · [Bericht und Abnahme](AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Installation](AVERETH_LEBENDIGE_WELT/INSTALLATION.md) · [98 Landschaften](AVERETH_LEBENDIGE_WELT/07_JAGDGRUENDE.md) · [33 Dungeonziele](AVERETH_LEBENDIGE_WELT/08_DUNGEONS.md)

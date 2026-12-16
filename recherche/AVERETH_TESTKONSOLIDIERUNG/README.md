@@ -1,5 +1,7 @@
 # Avereth · Testkonsolidierung und Replay-Grundlage
 
+**A0 .298** · [Technische Vorbereitung II-B](11_VORBEREITUNG_II_B.md) · [Kampagnen und Budget](12_PILOTPLAN_II_B.md) · [Gildenbrett](../AVERETH_QUESTFORSCHUNG/14_REVIEW_298.md)
+
 **A0 .297** · [Phase II-A und Messergebnisse](10_PHASE_II_A.md) · [Questtests I-B](09_PHASE_I_B.md) · [GPT-Nachkorrekturen und Integrationscheckliste](08_ABSCHLUSS_PHASE_I.md) · [Phase I und Nachweise](07_UMSETZUNG_PHASE_I.md) · [GPT-Feedback und Regeltext](06_GPT_FEEDBACK_PHASE_I.md) · [18 Gegenproben](phase1_gegenproben.csv)
 
 Forschungsbericht vom 15.12.2026 · Pre-Beta · Basis .293 mit Nachproben .294 und .295

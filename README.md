@@ -2,7 +2,7 @@
 
 **Aktueller Einstieg:** [Projektstand und nächste Entscheidung](03_AKTUELLER_PROJEKTSTAND.md). Die [Startnachricht für einen neuen GPT-Chat](#einstieg-eines-neuen-gpt-chats) steht unten zum Kopieren bereit. Den tatsächlichen Arbeitsstand immer anhand der Remote-HEADs bestätigen. Für den Einstieg nur 03 und den GPT-Kurzeinstieg in 01 lesen; die übrigen Links sind Nachschlagewerke.
 
-**A0 .297 · `d65ae3c3`** · [Zehn Questfamilien für F und E](recherche/AVERETH_QUESTFORSCHUNG/13_QUESTFAMILIEN_F_E.md) · [Questtests I-B](recherche/AVERETH_TESTKONSOLIDIERUNG/09_PHASE_I_B.md) · [Testintegration II-A](recherche/AVERETH_TESTKONSOLIDIERUNG/10_PHASE_II_A.md). Keine persönliche Spieltest- oder Installationsfreigabe.
+**A0 .298 · `6a32b6ca`** · [Questkorrekturen Q07/Q08](recherche/AVERETH_QUESTFORSCHUNG/14_REVIEW_298.md) · [Vorbereitung II-B](recherche/AVERETH_TESTKONSOLIDIERUNG/11_VORBEREITUNG_II_B.md) · [Pilotvorschlag](recherche/AVERETH_TESTKONSOLIDIERUNG/12_PILOTPLAN_II_B.md). Keine Kosten-, Spieltest- oder Installationsfreigabe.
 
 **Bisheriges Paket · Lebendige Welt .295 mit Feinschliff I** · [Übernahme und Prüfungen](recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Update bestehender Chats](recherche/AVERETH_LEBENDIGE_WELT/INSTALLATION.md) · [SillyTavern-Paket `c7958ede`](recherche/AVERETH_LEBENDIGE_WELT/Avereth-295-ST.zip)
 

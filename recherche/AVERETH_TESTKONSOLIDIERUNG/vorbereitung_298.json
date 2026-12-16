@@ -1,0 +1,207 @@
+{
+  "a0": "6a32b6ca84411155c0ee287c559ead4650489c2f",
+  "approved": false,
+  "paid_calls": 0,
+  "versions": {
+    "engine": "4.3.0-c.6.6.298",
+    "src": "1c50d68d162a3a301f2b793bcfe8a1894be4535bca1b59e960502dc7df806c6a",
+    "content": "95b4807461ba87b7e36a2cdc7224cb7546b8456bc5ed91ac5a305a32c8501d04",
+    "regex": "46c8c8a936059aa1ef7e8607139e8731590d8ad9192b92dfea994742d11459fb",
+    "host": "7e24a2783db637016c13a8c0b86c7c1f6ef9d636c289d405256f23ac5fdc09db",
+    "style": "b261069ca5d903131d92bb294cbc450494351a018cd1c084cfbbda65bbaf7594",
+    "lore": "82de229c034d70dac7184f37dd88d540e0f90de6f0d4ff927246789dcffc582d",
+    "preset": "9bce5f50cb98f3612eeafe3f1df24042599464a510d9db71763f787574a4a0e2",
+    "st": "82b64a45c34facbc98ff4b9f33c067d3ccab6a17",
+    "runner": "851d5b28fcc69c2b193452e2a595696fa43bda65ba82e8531bd4a6f5ad5b3384",
+    "interpret": "interp-4.6",
+    "delta": "delta-2.3-atlas",
+    "forge": "forge-1.0",
+    "plan": "plan-c1.0-atlas",
+    "extract": "extract-6.3-atlas",
+    "board": "board-engine-1",
+    "narrator": "Contract revision: 4.3.0-c.6.6.295"
+  },
+  "profiles": [
+    {
+      "profile": "quick",
+      "files": 22,
+      "version": "4.3.0-c.6.6.298",
+      "sha": "8ba56b4e24ab7095078bf4de33fb77971d7f7ec6",
+      "dirty": false,
+      "replayScope": "current",
+      "ms": 11891,
+      "ok": true,
+      "phases": [
+        {
+          "phase": "node",
+          "ms": 11889,
+          "status": "passed",
+          "counts": {
+            "tests": 209,
+            "failed": 0,
+            "passed": 209,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 209,
+            "suites": 0
+          },
+          "problems": []
+        }
+      ]
+    },
+    {
+      "profile": "tools",
+      "files": 47,
+      "version": "4.3.0-c.6.6.298",
+      "sha": "27306973085be1f9b57a9da3bdc573a1e7b90ef3",
+      "dirty": false,
+      "replayScope": "strict",
+      "ms": 65504,
+      "ok": true,
+      "phases": [
+        {
+          "phase": "node",
+          "ms": 65503,
+          "status": "passed",
+          "counts": {
+            "tests": 285,
+            "failed": 0,
+            "passed": 285,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 285,
+            "suites": 0
+          },
+          "problems": []
+        }
+      ]
+    },
+    {
+      "profile": "current",
+      "files": 580,
+      "version": "4.3.0-c.6.6.298",
+      "sha": "27306973085be1f9b57a9da3bdc573a1e7b90ef3",
+      "dirty": false,
+      "replayScope": "current",
+      "ms": 334600,
+      "ok": true,
+      "phases": [
+        {
+          "phase": "node",
+          "ms": 334599,
+          "status": "passed",
+          "counts": {
+            "tests": 4972,
+            "failed": 0,
+            "passed": 4972,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 4972,
+            "suites": 0
+          },
+          "problems": []
+        }
+      ]
+    }
+  ],
+  "offline": {
+    "field": {
+      "recording": {
+        "complete": true,
+        "steps": 5,
+        "local": 5,
+        "inputs": 2,
+        "elapsedMs": 16064,
+        "text": 0,
+        "ui": 5,
+        "issues": [],
+        "quests": [
+          {
+            "step": 3,
+            "id": "quest.a_guide_for_the_farrier_vigil_field",
+            "family": "escort",
+            "status": "active"
+          }
+        ],
+        "byRole": {
+          "player": {
+            "calls": 5,
+            "tokens": 6756,
+            "usd": 0,
+            "ms": 330
+          }
+        },
+        "totals": {
+          "calls": 5,
+          "tokens": 6756,
+          "usd": 0
+        },
+        "revision": "5fa0e573ff21c69922dedd9642eaf925f869299eeec9ad23b109cd20dd1aedd7",
+        "state": "4da876abbadbd8969b08ac350dd6c996b3347e8b46d744b5239243daffa5f519"
+      },
+      "engine": {
+        "inputs": 2,
+        "replies": 0,
+        "state": "4da876abbadbd8969b08ac350dd6c996b3347e8b46d744b5239243daffa5f519"
+      },
+      "browser_match": true
+    },
+    "battle": {
+      "recording": {
+        "complete": true,
+        "steps": 10,
+        "local": 8,
+        "inputs": 4,
+        "elapsedMs": 55002,
+        "text": 1,
+        "ui": 9,
+        "issues": [],
+        "quests": [],
+        "byRole": {
+          "player": {
+            "calls": 10,
+            "tokens": 20748,
+            "usd": 0,
+            "ms": 593
+          },
+          "plan": {
+            "calls": 1,
+            "tokens": 14079,
+            "usd": 0,
+            "ms": 60
+          },
+          "narrator": {
+            "calls": 2,
+            "tokens": 26191,
+            "usd": 0,
+            "ms": 250
+          },
+          "extract": {
+            "calls": 2,
+            "tokens": 21613,
+            "usd": 0,
+            "ms": 113
+          }
+        },
+        "totals": {
+          "calls": 15,
+          "tokens": 82631,
+          "usd": 0
+        },
+        "revision": "432960c4f6c4bd024c24a5b91c759f7a4eb4bec42bf8f8662742779190064cd4",
+        "state": "5347ad9bdf9f189635a23d1e3349027df6044e756260db674440fac9a0a4b229"
+      },
+      "engine": {
+        "inputs": 4,
+        "replies": 2,
+        "state": "5347ad9bdf9f189635a23d1e3349027df6044e756260db674440fac9a0a4b229"
+      },
+      "browser_match": true
+    }
+  },
+  "mutations_rejected": 7,
+  "history_rechecked": false
+}

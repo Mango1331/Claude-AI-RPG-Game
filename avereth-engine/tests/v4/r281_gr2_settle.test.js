@@ -31,10 +31,13 @@ import { questsModel } from '../../src/ui/model/panes.js';
 import { questsHtml } from '../../src/ui/view/hub.js';
 import { engineAt } from '../../tools/replay/replay.mjs';
 import * as Pruefer from '../../tools/replay/mechanical_invariants.mjs';
-import { boardListings } from './quest_fixture.js';
+import { boardListings, payBand, namedPlaces } from './quest_fixture.js';
 
 // N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
 const content = offeringRecover(await loadProductContent());
+// ADAPTED (Questarchitektur): the gold of this file's contracts by the engine's one reward rule, its L1-3 band at 90 (the
+// recorded seal's 90, its partial tier 45)
+payBand(content, 3, 90);
 const E = await engineAt();
 
 // ------------------------------------------------------------------------------------------------ User21 fixture (T14)

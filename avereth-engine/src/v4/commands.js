@@ -2933,6 +2933,12 @@ const HANDLERS = {
         if (gen) postBoard(s, content, gen, emit);
         const listed = listingsOf(s, branch, rank).filter((q) => listedToday(s, q));
         const when = ahead ? ', when he reaches the Guild hall' : '';
+        if (!listed.length && s.guild.boards[boardKey(branch, rank)]?.day !== today(s)) {
+            // no board of this day is posted for this reading (a way in this message whose arrival day the engine has not
+            // confirmed, runtime.js boardFor): not an empty board; the firewall keeps the reply from inventing one
+            ctx.boardShown = { branch, rank, failed: true };
+            return { status: 'refused', reason: 'board not posted', line: `READS the board${when} — UNCONFIRMED: no board of the day is posted for this reading (his arrival or its day is not confirmed yet). Tell no notice, title, client, goal, reward or number of notices, and do not describe the board as empty, thin, cleared or closed; he can read it once he is there.` };
+        }
         if (!listed.length) {
             // the world holds no work of his rank in the hall's reach today (the engine's pool was empty): a thin board
             ctx.boardShown = { branch, rank, listings: [] };

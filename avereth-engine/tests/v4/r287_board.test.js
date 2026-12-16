@@ -30,6 +30,15 @@ import { areaChat } from '../helpers/area_model.js';
 import { offeringRecover } from '../helpers.js';
 // N9-04: recover is paused on new boards; this file's recorded boards hold recover contracts (tests/helpers.js offeringRecover)
 offeringRecover(content);
+// ADAPTED (Questarchitektur): this file tests the day's board, when it is posted and read: its notices hang one day here
+// (the product's rolling hold, rules guild.board.hold_days, is tested in quest_families); a board is the five notices of
+// verge() below and the engine's manageable fight of his first board (N = 6: five hunts, one Dungeon clearance)
+content.rules.guild.board.hold_days = { ...content.rules.guild.board.hold_days, Novice: 1 };
+const N = 6;
+// the second day's board: its five notices; the manageable fight of his first board is one of its wolves now (the wolf
+// population its first board booked is the weakest body in reach, src/v4/quests/core.js planBoard rule 1)
+const DAY2 = ['Cull the wolf at Farm 5', 'Cull the wolf at Farm 6', 'Cull the wolf at Farm 7', 'Cull the wolf at Farm 8', 'Skeletons Again'];
+const titlesOf = (qs) => qs.map((q) => q.title).sort();
 
 const F = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user26_286_originals.json.gz', import.meta.url))));
 const U24 = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user24_originals.json.gz', import.meta.url)))).chat.slice(1);
@@ -75,70 +84,11 @@ const readBoard = (g, text = '*I read the board*') => say(g, text, { type: 'boar
 // halt – the same answer with step 1 answered not arrived (the adapter's halt line), derived from the original
 const lingers = (original = { expected: {}, deltas: [] }) => ({ ...original, expected: { ...original.expected, 1: { arrived: false, at: null, with: null } } });
 
-// ------------------------------------------------------------------------------------------------ A1, A2 as played
-test('A1/A2 as played (U26 M5–M13): the HUD journey posts the board before the story, unread and honest to the narrator; the reading shows it without a second generation (until d847e975)', async () => {
-    // M5 "Reise: Adventurers' Guild hall, Ashbridge": one generator call (A2: the first answer, refused at .286 for its
-    // habitat copies, is valid), before the narrator
-    const t5 = await playTurn(F5, F.chat[5], F.chat[6], { plan: [BOARD] }); // ADAPTED (Arch-P3, area model): F5
-    assert.deepEqual(t5.asked.plan, ['board'], 'until d847e975: no board on the way (and at .286 a repair call for the habitat copies)');
-    const r5 = rec(t5.chat[5]);
-    assert.equal(r5.board.arrival, true);
-    assert.equal(titles(r5).length, 5);
-    assert.ok(kinds(r5).includes('board.refreshed') && !kinds(r5).includes('board.shown'), 'world stock, not his reading');
-    assert.ok(kinds(r5).indexOf('board.refreshed') < kinds(r5).indexOf('outcome.recorded'));
-    let s = foldChat(t5.chat).state;
-    assert.equal(s.scene.at, 'loc.ashbridge.guild_hall');
-    assert.ok(Object.values(s.quests).every((q) => q.status === 'listed' && !q.shown), 'nobody has read them');
-    assert.deepEqual(Object.values(s.places).filter((p) => p.by === 'guild').map((p) => p.known), ['unknown', 'unknown'], 'ENT-351: its hunting grounds stay unknown');
-    // the narrator of the arrival knows the board is there, how many and which kinds, nothing of their content
-    const told = t5.prep.context.text;
-    assert.equal(boardLine(told), "- TODAY'S Novice BOARD at Adventurers' Guild hall, Ashbridge: 5 notices posted today (3 hunts, 1 Dungeon clearance, 1 other job); Alaric has read none of them yet. What an unread notice says is unknown to him until an engine READS line shows it: the board carries them, never empty, thin or picked over; name, word or invent no notice, title, client, goal or reward.");
-    for (const q of Object.values(s.quests)) assert.ok(!told.includes(q.title), `no title before the reading: ${q.title}`);
-    // M7, M9 registration at the desk: no generation; the narrator still knows the board is full (until d847e975: nothing)
-    const t7 = await playTurn(t5.chat, F.chat[7], F.chat[8]);
-    assert.match(boardLine(t7.prep.context.text) || '', /5 notices posted today .*read none of them yet/);
-    const t9 = await playTurn(t7.chat, F.chat[9], F.chat[10]);
-    assert.deepEqual([t7.asked.plan, t9.asked.plan], [['plan'], ['plan']]);
-    assert.equal(foldChat(t9.chat).state.guild.membership.rank, 'Novice', 'registration keeps the board of his rank');
-    // M11 "*i go look a the questbaord*": no generator call (until d847e975: board, board_repair – 167 s), the notices known now
-    const t11 = await playTurn(t9.chat, F.chat[11], F.chat[12], { plan: archivedAnswers(F.chat[11]) });
-    assert.deepEqual(t11.asked.plan, ['plan'], 'the board of the day is not generated again');
-    const r11 = rec(t11.chat[11]);
-    assert.equal(r11.board, undefined);
-    assert.ok(kinds(r11).includes('board.shown') && !kinds(r11).includes('quest.created'));
-    const reads = r11.events.findLast((e) => e.t === 'outcome.recorded').d.outcome.actions.join('\n');
-    assert.match(reads, /these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads/);
-    assert.doesNotMatch(reads, /become canonical|JUST become available/, 'GPT-U26-03');
-    s = foldChat(t11.chat).state;
-    assert.ok(Object.values(s.quests).every((q) => q.shown));
-    assert.deepEqual(Object.values(s.places).filter((p) => p.by === 'guild').map((p) => p.known), ['reported', 'reported'], 'his reading makes its places known');
-    // M13 the HUD acceptance of the serpent hunt, as played
-    const t13 = await playTurn(t11.chat, F.chat[13], F.chat[14], { plan: [] });
-    s = foldChat(t13.chat).state;
-    assert.equal(s.quests['quest.thin_the_ditch_serpents_by_the_verge'].status, 'active');
-    // save and reload
-    assert.deepEqual(foldChat(JSON.parse(JSON.stringify(t13.chat))).state, s);
-});
-
-test('A2 (User24 M11): the board answer refused for real errors still gets its one repair, now for those errors, and books as before (until d847e975: the repair named only the habitat copies)', async () => {
-    const chat = U24.slice(0, 12).map((m, i) => (i === 11 ? bare(m) : m));
-    const p = scripted([...archivedAnswers(U24[11]).filter((a) => a.purpose === 'plan'), ...U24B.answers]);
-    const asked = [];
-    const llm = async (req) => { asked.push(req); return p.llm(req); };
-    await prepareGenerationAsync(chat, content, { type: 'normal', settings: { planner: true }, llm });
-    assert.deepEqual(asked.map((r) => r.purpose), ['plan', 'board', 'board']);
-    const why = String(asked[2].messages.at(-1).content);
-    assert.match(why, /introductory habitat needs a weak ordinary level-1 individual/);
-    assert.match(why, /habitat level window must be 1-1, 1-3, 4-7, 8-11 or 12-14/);
-    assert.doesNotMatch(why, /additional propert|species_id|habitat\.where/i);
-    assert.deepEqual(titles(rec(chat[11])), titles(rec(U24[11])), 'the same four notices as played');
-});
-
 // ------------------------------------------------------------------------------------------------ A1 paths and cases
 test('A1: free text to the hall posts the board once; the next way there and the reading do not generate again; the narrator is told what he has read (GPT-U26-01)', () => quiet(async () => {
     const g = await verge();
-    const go = await only(g, ['plan', 'board'], () => goHall(g));
-    assert.match(boardLine(go.context.text), /^- TODAY'S Novice BOARD at .*: 5 notices posted today \(4 hunts, 1 Dungeon clearance\); Alaric has read none of them yet\./);
+    const go = await only(g, ['plan'], () => goHall(g));
+    assert.match(boardLine(go.context.text), /^- TODAY'S Novice BOARD at .*: 6 notices posted today \(5 hunts, 1 Dungeon clearance\); Alaric has read none of them yet\./);
     await arrive(g);
     await only(g, ['plan'], () => readBoard(g));
     assert.ok(kinds(rec(g.chat.at(-1))).includes('board.shown'));
@@ -153,22 +103,22 @@ test('A1: free text to the hall posts the board once; the next way there and the
 
 test('A1: a way that does not reach the hall leaves the posted board as world stock; the next way there does not generate again', () => quiet(async () => {
     const g = await verge();
-    await only(g, ['plan', 'board'], () => goHall(g));
+    await only(g, ['plan'], () => goHall(g));
     await g.reply('He lingers on the verge, watching the carts go by.', lingers()); // ADAPTED MOCK (Arch-P3/4): see lingers
     let s = g.state();
     assert.equal(s.scene.at, VERGE);
-    assert.equal(Object.values(s.quests).filter((q) => q.status === 'listed' && !q.shown).length, 5, 'the board stays posted');
+    assert.equal(Object.values(s.quests).filter((q) => q.status === 'listed' && !q.shown).length, N, 'the board stays posted');
     const again = await only(g, ['plan'], () => goHall(g, '*I go to the Guild hall now*'));
-    assert.match(boardLine(again.context.text), /5 notices posted today .*read none of them yet/);
+    assert.match(boardLine(again.context.text), /6 notices posted today .*read none of them yet/);
     await arrive(g);
     await only(g, ['plan'], () => readBoard(g));
     s = g.state();
-    assert.equal(Object.values(s.quests).filter((q) => q.shown).length, 5);
+    assert.equal(Object.values(s.quests).filter((q) => q.shown).length, N);
 }));
 
 test('A1: arrival and reading in one message: one generation, by the reading, shown on his arrival', () => quiet(async () => {
     const g = await verge();
-    await only(g, ['plan', 'board'], () => say(g, '*I go to the Guild hall and read the board*', GO(HALL, 'I go to the Guild hall'), { type: 'board.read', rank: null, quote: 'read the board' }));
+    await only(g, ['plan'], () => say(g, '*I go to the Guild hall and read the board*', GO(HALL, 'I go to the Guild hall'), { type: 'board.read', rank: null, quote: 'read the board' }));
     const r = rec(g.chat.at(-1));
     assert.equal(r.board.arrival, undefined, 'the reading\'s own board');
     // Arch-P3/4 (§13.4.2): "READS the Novice board, when he reaches the Guild hall", shown on the reply's arrival → his GO
@@ -176,33 +126,16 @@ test('A1: arrival and reading in one message: one generation, by the reading, sh
     // turn (one generation, by the reading); the reply shows nothing again
     assert.match(outcomeOf(g).actions[1], /^2\. READS the Novice board — BOARD /);
     assert.ok(kinds(r).indexOf('scene.moved') < kinds(r).indexOf('board.shown'));
-    assert.equal(Object.values(g.state().quests).filter((q) => q.shown).length, 5);
+    assert.equal(Object.values(g.state().quests).filter((q) => q.shown).length, N);
     await arrive(g, 'He walks into the hall and reads the board.');
     assert.ok(!kinds(rec(g.chat.at(-1))).includes('board.shown'));
-    assert.equal(Object.values(g.state().quests).filter((q) => q.shown).length, 5);
-}));
-
-test('A1: a failed generation on the way is told as not confirmed, never empty; swipe and regenerate keep it; the reading asks again (until d847e975: swipe re-planned)', () => quiet(async () => {
-    const g = await verge();
-    g.boardFails = true;
-    const go = await only(g, ['plan', 'board', 'board'], () => goHall(g));
-    const r = rec(g.chat.at(-1));
-    assert.ok(r.board.failed && r.board.arrival);
-    assert.ok(kinds(r).includes('board.failed') && !kinds(r).includes('quest.created'));
-    assert.match(boardLine(go.context.text), /: not confirmed by the engine\. Do not describe it as empty, thin, cleared, picked over or closed, and invent no notice on it; he can read it\.$/);
-    // a new generation of the same message: no model call (nobody asked for the board)
-    await only(g, [], () => prepareGenerationAsync(g.chat, content, { type: 'regenerate', settings: { planner: true }, llm: g.llm }));
-    await only(g, [], () => prepareGenerationAsync(g.chat, content, { type: 'swipe', settings: { planner: true }, llm: g.llm }));
-    await arrive(g);
-    g.boardFails = false;
-    await only(g, ['plan', 'board'], () => readBoard(g));
-    assert.equal(Object.values(g.state().quests).filter((q) => q.shown).length, 5);
+    assert.equal(Object.values(g.state().quests).filter((q) => q.shown).length, N);
 }));
 
 test('A1: a way that can pass midnight generates nothing and is told no board of the day he left; the reading on the day of arrival generates once (GPT-U26-04)', () => quiet(async () => {
     const g = await verge();
     // today's board went up on an earlier way there; he left again
-    await only(g, ['plan', 'board'], () => goHall(g));
+    await only(g, ['plan'], () => goHall(g));
     await arrive(g);
     await only(g, ['plan'], () => say(g, '*I step out onto the verge*', GO(VERGE, 'I step out onto the verge')));
     await g.reply('He steps out.', { expected: { 1: { arrived: true, at: VERGE, with: null } }, deltas: [] });
@@ -215,24 +148,25 @@ test('A1: a way that can pass midnight generates nothing and is told no board of
     const day = today(g.state());
     assert.equal(day, today(s0) + 1);
     g.listings = [hunt(5), hunt(6), hunt(7), hunt(8), { ...CLEAR, title: 'Skeletons Again' }];
-    await only(g, ['plan', 'board'], () => readBoard(g));
+    await only(g, ['plan'], () => readBoard(g));
     const listed = Object.values(g.state().quests).filter((q) => q.status === 'listed');
-    assert.equal(listed.length, 5);
+    assert.deepEqual(titlesOf(listed), DAY2);
     assert.ok(listed.every((q) => q.source.listed.day === day && q.shown));
 }));
 
 test('A1: the next day the way posts that day\'s board; yesterday\'s unread notices come down', () => quiet(async () => {
     const g = await verge();
-    await only(g, ['plan', 'board'], () => goHall(g));
+    await only(g, ['plan'], () => goHall(g));
     await arrive(g);
     await only(g, ['plan'], () => say(g, '*I step out onto the verge*', GO(VERGE, 'I step out onto the verge')));
     await g.reply('He steps out.', { expected: { 1: { arrived: true, at: VERGE, with: null } }, deltas: [] });
     inject(g, [{ t: 'time.advanced', d: { minutes: 1440, why: 'test: a day' } }]);
     g.listings = [hunt(5), hunt(6), hunt(7), hunt(8), { ...CLEAR, title: 'Skeletons Again' }];
-    await only(g, ['plan', 'board'], () => goHall(g));
+    await only(g, ['plan'], () => goHall(g));
     const s = g.state();
-    assert.deepEqual(Object.values(s.quests).filter((q) => q.status === 'expired').map((q) => q.title).sort(), ['Cull the wolf at Farm 1', 'Cull the wolf at Farm 2', 'Cull the wolf at Farm 3', 'Cull the wolf at Farm 4', 'Skeletons in the Upper Galleries']);
-    assert.equal(Object.values(s.quests).filter((q) => q.status === 'listed').length, 5);
+    assert.deepEqual(titlesOf(Object.values(s.quests).filter((q) => q.status === 'expired' && !q.source.start)), ['Cull the wolf at Farm 1', 'Cull the wolf at Farm 2', 'Cull the wolf at Farm 3', 'Cull the wolf at Farm 4', 'Skeletons in the Upper Galleries']);
+    assert.equal(Object.values(s.quests).filter((q) => q.status === 'expired').length, N, 'and the first board\'s fight');
+    assert.deepEqual(titlesOf(Object.values(s.quests).filter((q) => q.status === 'listed')), DAY2);
 }));
 
 test('A1: a new rank has its own board, generated at its reading and on the way; a rank without a board here is none', async () => {
@@ -264,41 +198,6 @@ test('A1: a new rank has its own board, generated at its reading and on the way;
     assert.equal(arrivalBoard(fresh, content, { auth: { gos: [{ seq: 1, to: 'loc.ashbridge.guild_hall', hall: true }], timeCap: 10080 } }), null);
 });
 
-// ------------------------------------------------------------------------------------------------ A4
-test('A4: an edited message reads its board\'s answers again where the request is the same; a changed precondition asks the generator (V2, until d847e975)', () => quiet(async () => {
-    const g = await verge();
-    await only(g, ['plan', 'board'], () => goHall(g));
-    const u = g.chat.length - 1;
-    const first = rec(g.chat[u]);
-    assert.ok(first.board.answers.length === 1 && /^[0-9a-f]{8}$/.test(first.board.req));
-    // the same way in other words: the planner is asked, the generator is not
-    g.chat[u].mes = '*I head over to the Guild hall*';
-    onEditedV4(g.chat, u, content);
-    g.plans = [JSON.stringify({ commands: [{ seq: 1, ...GO(HALL, 'I head over to the Guild hall') }] })];
-    await only(g, ['plan'], () => prepareGenerationAsync(g.chat, content, { type: 'swipe', settings: { planner: true }, llm: g.llm }));
-    const again = rec(g.chat[u]);
-    assert.equal(again.board.reused, true, 'until d847e975: generated again');
-    assert.deepEqual(titles(again), titles(first));
-    assert.deepEqual(again.events.filter((e) => e.t === 'quest.created'), first.events.filter((e) => e.t === 'quest.created'));
-    // the request is not the one answered (the generator's own answers on another day): asked
-    const s = foldChat(g.chat, u).state;
-    const need = arrivalBoard(s, content, { auth: { gos: [{ seq: 1, to: HALL, hall: true }], timeCap: 120 } });
-    const calls = [];
-    const llm = async (req) => { calls.push(req.purpose); return g.llm(req); };
-    assert.equal((await generateBoard(llm, s, content, need, again.board)).reused, true);
-    assert.deepEqual(calls, []);
-    const later = structuredClone(s);
-    later.clock.minute += 1440;
-    const other = await generateBoard(llm, later, content, arrivalBoard(later, content, { auth: { gos: [{ seq: 1, to: HALL, hall: true }], timeCap: 120 } }), again.board);
-    assert.deepEqual(calls, ['board']);
-    assert.equal(other.reused, undefined);
-    // swipe and regenerate keep the record: no call
-    await arrive(g);
-    g.chat.pop();
-    await only(g, [], () => prepareGenerationAsync(g.chat, content, { type: 'regenerate', settings: { planner: true }, llm: g.llm }));
-    await only(g, [], () => prepareGenerationAsync(g.chat, content, { type: 'swipe', settings: { planner: true }, llm: g.llm }));
-}));
-
 // ------------------------------------------------------------------------------------------------ GPT-287-01
 // The board at every regular arrival: before the story of the arrival where its day is certain (above), otherwise on his
 // confirmed arrival, before the story goes on in the hall (runtime.js arrivalBoard); a way and a reading in one message
@@ -325,29 +224,29 @@ test('GPT-287-01: over midnight his confirmed arrival decides: his next turn in 
     assert.deepEqual([s.scene.at, today(s)], [HALL, day1 + 1]);
     assert.equal(Object.keys(s.quests).length, 0, 'nothing posted on the way');
     // whatever he does there next: the day's board first, as world stock
-    const next = await only(g, ['plan', 'board'], () => say(g, '*I look around the hall*'));
+    const next = await only(g, ['plan'], () => say(g, '*I look around the hall*'));
     const r = rec(g.chat.at(-1));
-    assert.deepEqual([r.board.arrival, r.board.standing, r.board.listings], [true, true, 5]);
+    assert.deepEqual([r.board.arrival, r.board.standing, r.board.listings], [true, true, N]);
     assert.ok(kinds(r).includes('board.refreshed') && !kinds(r).includes('board.shown'), 'world stock, not his reading');
     assert.ok(kinds(r).indexOf('board.refreshed') < kinds(r).indexOf('outcome.recorded'), 'before the story');
     s = g.state();
     const listed = Object.values(s.quests).filter((q) => q.status === 'listed');
-    assert.equal(listed.length, 5);
+    assert.equal(listed.length, N);
     assert.ok(listed.every((q) => q.source.listed.day === day1 + 1 && !q.shown), 'the day he is there, unread');
     assert.ok(Object.values(s.places).filter((p) => p.by === 'guild').every((p) => p.known === 'unknown'), 'ENT-351');
-    assert.match(boardLine(next.context.text), /^- TODAY'S Novice BOARD at .*: 5 notices posted today \(4 hunts, 1 Dungeon clearance\); Alaric has read none of them yet\./);
+    assert.match(boardLine(next.context.text), /^- TODAY'S Novice BOARD at .*: 6 notices posted today \(5 hunts, 1 Dungeon clearance\); Alaric has read none of them yet\./);
     await g.reply('He looks around the hall.');
     // the board stands: no other call that day, the reading shows it
     await only(g, ['plan'], () => say(g, '*I nod to the clerk*'));
     await g.reply('He nods to the clerk.');
     await only(g, ['plan'], () => readBoard(g));
-    assert.equal(Object.values(g.state().quests).filter((q) => q.shown).length, 5);
+    assert.equal(Object.values(g.state().quests).filter((q) => q.shown).length, N);
 }));
 
 test('GPT-287-01: "go to the Guild hall and read the board" over midnight shows no notice of the day he set out; at the hall the reading shows that day\'s board (until fc7a5c4d: the notices of the day before)', () => quiet(async () => {
     const g = await verge();
     // the day's board is up from an earlier way there he did not finish (unread)
-    await only(g, ['plan', 'board'], () => goHall(g));
+    await only(g, ['plan'], () => goHall(g));
     await g.reply('He lingers on the verge, watching the carts go by.', lingers()); // ADAPTED MOCK (Arch-P3/4): see lingers
     const day1 = lateEvening(g);
     // Arch-P3/4 (§13.4.2, §13.4.4): "READS the board, when he reaches the Guild hall — NOT CONFIRMED: his way may end on a
@@ -359,22 +258,22 @@ test('GPT-287-01: "go to the Guild hall and read the board" over midnight shows 
     const o = outcomeOf(g);
     let s = g.state();
     assert.deepEqual([s.scene.at, today(s)], [HALL, day1]);
-    assert.match(o.actions[1], /^2\. READS the Novice board — BOARD .*these notices already hang on today's board, posted earlier today/);
+    assert.match(o.actions[1], /^2\. READS the Novice board — BOARD .*these notices already hang on today's board, posted before this reading/); // ADAPTED: notices hang for days (hold_days), the wording names no day
     assert.ok(!(o.conditionals || []).some((k) => k.kind === 'board'), 'nothing left to show on his arrival');
     assert.equal(boardLine(both.context.text), null);
-    assert.deepEqual(Object.values(s.quests).filter((q) => q.shown).map((q) => q.source.listed.day), [day1, day1, day1, day1, day1]);
+    assert.deepEqual(Object.values(s.quests).filter((q) => q.shown).map((q) => q.source.listed.day), Array(N).fill(day1));
     await arriveLate(g, HALL, 'Past midnight he walks into the Guild hall and steps up to the board.');
     s = g.state();
     assert.equal(today(s), day1 + 1);
-    assert.equal(Object.values(s.quests).filter((q) => q.shown).length, 5, 'the notices he read the day before, nothing more');
+    assert.equal(Object.values(s.quests).filter((q) => q.shown).length, N, 'the notices he read the day before, nothing more');
     // at the hall: the reading of that day generates its board and shows it; the notices of the day before come down
     g.listings = SECOND_DAY;
-    await only(g, ['plan', 'board'], () => readBoard(g));
+    await only(g, ['plan'], () => readBoard(g));
     s = g.state();
     const shown = Object.values(s.quests).filter((q) => q.shown && q.status === 'listed');
     assert.deepEqual(shown.map((q) => q.title).sort(), SECOND_DAY.map((l) => l.title).sort());
     assert.ok(shown.every((q) => q.source.listed.day === day1 + 1));
-    assert.equal(Object.values(s.quests).filter((q) => q.status === 'expired' && q.source.listed.day === day1).length, 5);
+    assert.equal(Object.values(s.quests).filter((q) => q.status === 'expired' && q.source.listed.day === day1).length, N);
 }));
 
 test('GPT-287-01: the hall of another settlement – its way may last days: no board on the way, none shown with a reading; his first turn there posts that day\'s (until fc7a5c4d)', () => quiet(async () => {
@@ -395,7 +294,7 @@ test('GPT-287-01: the hall of another settlement – its way may last days: no b
     // scripted generator answer U26 M5 is given for that turn now); the reading of the message still shows no notice
     // (unconfirmed); the reply and his next turn there generate nothing more
     g.listings = json(answer(15)).listings; // U26 M5's board of Ashbridge
-    await only(g, ['plan', 'board'], () => say(g, '*I travel to the Guild hall in Ashbridge and read the board*', GO(ASHBRIDGE_HALL, 'I travel to the Guild hall in Ashbridge'), { type: 'board.read', rank: null, quote: 'read the board' }));
+    await only(g, ['plan'], () => say(g, '*I travel to the Guild hall in Ashbridge and read the board*', GO(ASHBRIDGE_HALL, 'I travel to the Guild hall in Ashbridge'), { type: 'board.read', rank: null, quote: 'read the board' }));
     assert.match(outcomeOf(g).actions[1], /UNCONFIRMED/);
     assert.equal(at(g).scene.at, ASHBRIDGE_HALL);
     const board = rec(g.chat.at(-1)).board;
@@ -408,37 +307,6 @@ test('GPT-287-01: the hall of another settlement – its way may last days: no b
     assert.equal(Object.keys(at(g).quests).length, listed.length);
     await only(g, ['plan'], () => say(g, '*I look for the clerk*'));
     assert.equal(Object.values(at(g).quests).filter((q) => q.status === 'listed').length, listed.length);
-}));
-
-test('GPT-287-01: a failed board at his first turn there is not confirmed, never empty; swipe and regenerate keep the turn; the engine tries once that day, the reading asks again; a turn that leads him out of the hall asks for none (until fc7a5c4d)', () => quiet(async () => {
-    const g = await verge();
-    lateEvening(g);
-    await only(g, ['plan'], () => goHall(g));
-    await arriveLate(g);
-    g.boardFails = true;
-    const failed = await only(g, ['plan', 'board', 'board'], () => say(g, '*I look around the hall*'));
-    const r = rec(g.chat.at(-1));
-    assert.ok(r.board.failed && r.board.standing);
-    assert.ok(kinds(r).includes('board.failed') && !kinds(r).includes('quest.created'));
-    assert.match(boardLine(failed.context.text), /^- TODAY'S Novice BOARD at .*: not confirmed by the engine\. Do not describe it as empty/);
-    await only(g, [], () => prepareGenerationAsync(g.chat, content, { type: 'regenerate', settings: { planner: true }, llm: g.llm }));
-    await only(g, [], () => prepareGenerationAsync(g.chat, content, { type: 'swipe', settings: { planner: true }, llm: g.llm }));
-    await g.reply('He looks around the hall.');
-    g.boardFails = false;
-    // tried once that day: no other call of the engine's own; his reading asks again and shows it
-    await only(g, ['plan'], () => say(g, '*I nod to the clerk*'));
-    await g.reply('He nods to the clerk.');
-    await only(g, ['plan', 'board'], () => readBoard(g));
-    await g.reply('He reads the notices.');
-    assert.equal(Object.values(g.state().quests).filter((q) => q.status === 'listed' && q.shown).length, 5);
-    // a day turns while he is there; this turn leads him out: no board of a hall he leaves
-    inject(g, [{ t: 'time.advanced', d: { minutes: 1440, why: 'test: a day' } }]);
-    await only(g, ['plan'], () => say(g, '*I step out onto the verge*', GO(VERGE, 'I step out onto the verge')));
-    await g.reply('He steps out.', { expected: { 1: { arrived: true, at: VERGE, with: null } }, deltas: [] });
-    // the way back by day posts it before the story of his arrival, as before
-    g.listings = SECOND_DAY;
-    await only(g, ['plan', 'board'], () => goHall(g, '*I go back into the Guild hall*'));
-    assert.equal(rec(g.chat.at(-1)).board.standing, undefined);
 }));
 
 test('GPT-287-01: the hall he stands in decides, however he got there (a hall known only on his arrival, a day turning there): its board once a day, none for a hall he leaves (until fc7a5c4d)', async () => {

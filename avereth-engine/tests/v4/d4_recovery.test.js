@@ -17,7 +17,7 @@ import * as Validate from '../../src/validate.js';
 import { goalState } from '../../src/v4/objectives.js';
 import { engineAt } from '../../tools/replay/replay.mjs';
 import * as Pruefer from '../../tools/replay/mechanical_invariants.mjs';
-import { boardListings } from './quest_fixture.js';
+import { boardListings, namedPlaces } from './quest_fixture.js';
 
 // N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
 const content = offeringRecover(await loadProductContent());
@@ -51,6 +51,7 @@ async function member(variable = SEAL) {
     g.from = g.chat.length - 1;
     const ask = g.llm;
     g.listings = boardListings(board(variable));
+    namedPlaces(g, ['the collapsed tally hut', 'the boundary stone']); // ADAPTED (research 09): the places the fixture names, in the world
     return g;
 }
 /** He reads the board and takes the contract v2 at the hall; then he goes to the market square (not its place). */
@@ -116,12 +117,12 @@ test('D4 (M4-G-31012 #7/#8): the story\'s seal lying at another place, taken by 
         s = g.state();
         assert.equal(s.quests[q.id].status, 'completed');
         assert.equal(s.quests[q.id].result, 'full');
-        assert.equal(s.entities.pc.sheet.gold, coin + 90);
+        assert.equal(s.entities.pc.sheet.gold, coin + s.quests[q.id].settle.full.pay_gold); // ADAPTED: the engine's terms (until then 90)
         assert.deepEqual(s.objects[found[0].id].holder, { consumed: 'guild' });
         await say(g, '*I turn in the seal contract again*', { type: 'quest.turn_in', quest: q.id, quote: 'I turn in the seal contract again' });
         await g.reply('The clerk shakes her head.');
         s = g.state();
-        assert.equal(s.entities.pc.sheet.gold, coin + 90, 'no double payout');
+        assert.equal(s.entities.pc.sheet.gold, coin + s.quests[q.id].settle.full.pay_gold, 'no double payout');
         whole(g, 'd4_held');
     });
 });

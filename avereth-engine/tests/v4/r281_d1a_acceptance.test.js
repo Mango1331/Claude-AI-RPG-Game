@@ -17,10 +17,11 @@ import * as Guild from '../../src/v4/guild.js';
 import * as Validate from '../../src/validate.js';
 import { engineAt } from '../../tools/replay/replay.mjs';
 import * as Pruefer from '../../tools/replay/mechanical_invariants.mjs';
-import { boardListings } from './quest_fixture.js';
+import { boardListings, payBand } from './quest_fixture.js';
 
 // N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
 const content = offeringRecover(await loadProductContent());
+payBand(content, 3, 90); // ADAPTED (Questarchitektur): the gold by the pay band of the level; this file's amounts (90/45) as fixed terms
 const E = await engineAt();
 const A = await import('../../src/v4/anchors.js').catch(() => null);
 const T = await import('../../src/v4/contract_terms.js').catch(() => null);
@@ -77,7 +78,7 @@ function whole(g, label) {
     assert.equal(JSON.stringify(s), JSON.stringify(g.state()), 'the linear pass is the state');
 }
 
-test('T16 (D1a acceptance): a new campaign reads the board, takes the contract v2, reaches its place, finds its thing, settles the partial tier on his choice, survives revision, is saved, loaded and continued; one board call, no further model call', async () => {
+test('T16 (D1a acceptance): a new campaign reads the board, takes the contract v2, reaches its place, finds its thing, settles the partial tier on his choice, survives revision, is saved, loaded and continued; no board call, no further model call', async () => {
     built();
     await withForce(QUIET, async () => {
         const g = await newCampaign();
@@ -88,10 +89,13 @@ test('T16 (D1a acceptance): a new campaign reads the board, takes the contract v
         let s = g.state();
         let q = Object.values(s.quests).find((x) => x.terms_v === 2 && !!x.anchors?.site);
         const listed = Object.values(s.quests).filter((x) => x.status === 'listed' && x.kind === 'guild_contract');
-        assert.equal(listed.length, 5, 'T01: three hunts, the clearance and the variable contract');
-        assert.deepEqual(listed.filter((x) => x.terms_v === 2 && !!x.anchors?.site).map((x) => [x.title, x.family]), [['The Lost Survey Seal', 'recover']]);
-        assert.ok(!listed.some((x) => x.title === 'Cull the wolf at Farm 4'), 'the fallback hunt only for an invalid slot');
-        assert.equal(g.asked.board, 1, 'one board call');
+        // ADAPTED (Questarchitektur): the fixture's notices and the engine's binding start fight of a first F board; no
+        // generator call, no slot and no fallback hunt
+        assert.equal(listed.length, 6, 'three hunts, the clearance, the recover contract and the start fight');
+        assert.equal(listed.filter((x) => x.source?.start).length, 1);
+        // ADAPTED: the family recorded is the one that offered it (here the test's fixture family); the blocks say recover
+        assert.deepEqual(listed.filter((x) => x.terms_v === 2 && !!x.anchors?.site).map((x) => [x.title, x.objectives.map((o) => o.block).join('+')]), [['The Lost Survey Seal', 'RECOVER+REACH']]);
+        assert.ok(!g.asked.board, 'no board call');
         // the anchors: one stock, the site of kind "site" (the type of a place anchor), the thing only a reserved identity
         const a1 = s.anchors[q.anchors.site], a2 = s.anchors[q.anchors.thing];
         assert.equal(a1.kind, A.SITE);
@@ -102,7 +106,7 @@ test('T16 (D1a acceptance): a new campaign reads the board, takes the contract v
         assert.ok(!s.objects[ref], 'a reserved identity is no thing of the world');
         const at = a1.place;
         const ev = eventsOf(g, posted);
-        const order = ['place.created', 'anchor.established', 'quest.created'].map((t) => ev.findIndex((e) => e.t === t && (t !== 'quest.created' || e.d.quest.terms_v === 2)));
+        const order = ['place.created', 'anchor.established', 'quest.created'].map((t) => ev.findIndex((e) => e.t === t && (t !== 'quest.created' || !!e.d.quest.anchors?.thing)));
         assert.ok(order.every((i, k) => i >= 0 && (k === 0 || i > order[k - 1])), 'the place, its anchors, then the contract that names them');
         // ENT-351: booked before the reply, known only by the reading, in event order
         // Arch-P3/4 (§13.4.2): still unknown after his turn and read in the reply's record → his GO with the board reading is
@@ -137,7 +141,8 @@ test('T16 (D1a acceptance): a new campaign reads the board, takes the contract v
         assert.equal(s.quests[q.id].latched.o2.at, at);
         assert.deepEqual(marks(s, s.quests[q.id]), [Guild.SLIP_PARTIAL('the hut reached')]);
         // the extractor is told the thing may be found here now (his active contract), the player still does not see it
-        assert.deepEqual(A.anchorsHere(s, at, { audience: 'extractor' }).map((r) => [r.id, r.reserved ?? null]), [[a1.id, null], [a2.id, ref]]);
+        // ADAPTED: in the order of their establishment (the engine books the parts in the notice's order, the thing first)
+        assert.deepEqual(A.anchorsHere(s, at, { audience: 'extractor' }).map((r) => [r.id, r.reserved ?? null]), [[a2.id, ref], [a1.id, null]]);
         assert.deepEqual(A.anchorsHere(s, at, { audience: 'player' }).map((r) => r.id), [a1.id]);
         g.chat.pop();
         assert.deepEqual(g.state(), beforeArrival, 'swipe: the reply discarded, no latch');
@@ -153,7 +158,7 @@ test('T16 (D1a acceptance): a new campaign reads the board, takes the contract v
         assert.equal(s.anchors[a2.id].bound.self.ref, ref);
         assert.deepEqual(s.objects[ref].holder, { loc: at });
         assert.deepEqual(s.objects[ref].for_quests, [q.id]);
-        assert.deepEqual(A.anchorsHere(s, at, { audience: 'player' }).map((r) => [r.id, r.bound]), [[a1.id, null], [a2.id, ref]], 'bound: a thing of the world he sees');
+        assert.deepEqual(A.anchorsHere(s, at, { audience: 'player' }).map((r) => [r.id, r.bound]), [[a2.id, ref], [a1.id, null]], 'bound: a thing of the world he sees'); // ADAPTED: establishment order
 
         // ---- 5. back at the hall: no payment without his choice (T10 R); his choice settles T1 as fixed (T09/T10/T11)
         await act(g, '*I walk back to the Guild hall*', GO(HALL, 'I walk back to the Guild hall'));
@@ -202,9 +207,9 @@ test('T16 (D1a acceptance): a new campaign reads the board, takes the contract v
         assert.deepEqual([s.anchors[a2.id].bound.self.ref, s.objects[ref].holder], [ref, { loc: at }], 'the thing keeps its identity and its place');
         whole(g, 'r281_d1a_acceptance');
 
-        // ---- 8. the cost (T17): one board call; the planner once per message, the extractor once per reply
+        // ---- 8. the cost (T17): no board call (ADAPTED, Questarchitektur: the engine posts the board); the planner once
+        // per message, the extractor once per reply
         assert.deepEqual(Object.keys(g.asked).sort(), ['extract', 'plan']);
-        assert.equal(g.asked.board, 1);
         assert.equal(g.asked.plan, g.turns.say, 'no repair, no second planner call');
         assert.equal(g.asked.extract, g.turns.reply, 'no second extractor call');
     });

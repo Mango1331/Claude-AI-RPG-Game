@@ -26,7 +26,6 @@ import { campaign, say, walk, delve, hero, fightAll, inject, lastUser, outcomeOf
 import { foldChat, messageEvents, rec, turnBlock } from '../../src/host.js';
 import { applyEvent, emptyState } from '../../src/state.js';
 import { buildCatalog } from '../../src/v4/catalog.js';
-// (removed with the Board generator: activeClearConflict)
 import { clearOf } from '../../src/v4/living.js';
 import { eventKind, engineOwned, ownershipViolation, stateRegions, effectViolation } from '../../src/v4/ownership.js';
 import { hash32 } from '../../src/util.js';
@@ -86,32 +85,35 @@ test('ENT-351 (R1): GO and READ of a hall he knows are booked with his message: 
         await say(g, '*I go to the Guild hall and read the board*', GO(HALL, 'I go to the Guild hall'), { type: 'board.read', rank: null, quote: 'read the board' });
         const first = g.chat.length - 1;
         assert.deepEqual(outcomeOf(g).resolutions.map((r) => [r.type, r.status]), [['go', 'authorized'], ['board.read', 'resolved']]);
-        assert.match(outcomeOf(g).actions[1], /^2\. READS the Novice board — BOARD .*these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up/s, '.287 (GPT-U26-03): already posted, new to him only');
-        assert.equal(g.calls.filter((c) => c.purpose === 'board').length, 1);
+        assert.match(outcomeOf(g).actions[1], /^2\. READS the Novice board — BOARD .*these notices already hang on today's board, posted before this reading; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up/s, '.287 (GPT-U26-03): already posted, new to him only');
+        assert.equal(g.calls.filter((c) => c.purpose === 'board').length, 0); // ADAPTED (Questarchitektur): the engine posts the board
         const ev = rec(g.chat[first]).events;
         const t = ev.map((e) => e.t);
         const moved = t.indexOf('scene.moved'), shown = t.indexOf('board.shown');
         assert.ok(moved >= 0 && moved < shown, 'arrival before the reading');
+        // ADAPTED (Questarchitektur): the fixture's hunts lie in the countryside he knows; the places the board's notices
+        // name that he did not know (here the start fight's hunting ground) are known after the reading, in event order
         const reported = ev.map((e, i) => [e, i]).filter(([e]) => e.t === 'place.updated' && e.d.set?.known === 'reported');
-        assert.equal(reported.length, 4);
+        assert.ok(reported.length >= 1);
         assert.ok(reported.every(([, i]) => i > shown), 'the hunting grounds known after the reading, in event order');
         // the reply stops him on the verge: the booked arrival and reading stand, no second board
         await g.reply('He lingers on the verge, watching the carts go by.', JSON.stringify({ type: 'halt', step: 1, reason: 'he lingers on the verge' }));
         const s = g.state();
         assert.equal(s.scene.at, HALL);
         const listed = Object.values(s.quests).filter((q) => q.status === 'listed');
-        assert.equal(listed.length, 5, 'the Guild\'s board stays as published: no board lost, no second generator call later');
-        assert.equal(g.calls.filter((c) => c.purpose === 'board').length, 1, 'no second generator call');
+        assert.equal(listed.length, 6, 'the Guild\'s board stays as published (the five notices and the start fight): no board lost, none posted again later');
+        assert.equal(g.calls.filter((c) => c.purpose === 'board').length, 0, 'no generator call');
         const hunts = listed.filter((q) => q.hunt);
-        assert.equal(hunts.length, 4);
-        for (const q of hunts) {
+        assert.equal(hunts.length, 5);
+        const before = foldChat(g.chat.slice(0, at)).state;
+        const fresh = hunts.filter((q) => !before.places[q.hunt.at] || before.places[q.hunt.at].known === 'unknown'); // a content place is known
+        assert.deepEqual(reported.map(([e]) => e.d.id).sort(), [...new Set(fresh.map((q) => q.hunt.at))].sort(), 'exactly the places of its notices he did not know');
+        for (const q of hunts) assert.ok(s.quests[q.id].shown);
+        for (const q of fresh) {
             assert.equal(s.places[q.hunt.at].known, 'reported');
-            assert.match(s.places[q.hunt.at].reports.at(-1).where, /^the Guild's notice: Cull the wolf at Farm/);
-            assert.ok(s.quests[q.id].shown);
+            assert.match(s.places[q.hunt.at].reports.at(-1).where, new RegExp(`^the Guild's notice: ${q.title}`));
         }
         // revision: without his message, nothing of it is known (the fold of what is left)
-        const before = foldChat(g.chat.slice(0, at)).state;
-        for (const q of hunts) assert.equal(before.places[q.hunt.at]?.known ?? 'unknown', 'unknown');
         assert.ok(hunts.every((q) => !before.quests[q.id]?.shown));
         whole(g, 'r281_board_knowledge');
     });
@@ -230,8 +232,8 @@ test('Ankerkern (G-M0, TG01–TG03): one stock, established once, bound under th
         inject(g, [...a2.events, ...hidden.events]);
         s = g.state();
         assert.equal(s.anchors[a2id].reserved, reservedObjectId(a2id));
-        assert.equal(s.anchors[a2id].reserved, 'obj.q.the_lost_survey_seal.thing');
-        assert.ok(!s.objects['obj.q.the_lost_survey_seal.thing'], 'a reserved identity is no thing of the world before its binding (O2-B)');
+        assert.equal(s.anchors[a2id].reserved, 'obj.q.the_lost_survey_seal.a2');
+        assert.ok(!s.objects['obj.q.the_lost_survey_seal.a2'], 'a reserved identity is no thing of the world before its binding (O2-B)');
         // TG01: established once; the same again books nothing, the fold reads a repetition as nothing
         assert.equal(establishAnchorEvents(s, s.anchors[a2id]).events.length, 0);
         const once = structuredClone(s);
@@ -258,7 +260,7 @@ test('Ankerkern (G-M0, TG01–TG03): one stock, established once, bound under th
         assert.match(bindAnchorEvents(s, a2id, { how: 'object.new', at: CATA }).error, /not his active one/, 'a contract\'s own anchor before he took it');
         inject(g, [{ t: 'quest.status', d: { id: Q, from: 'listed', to: 'active', taker: 'pc' } }]);
         s = g.state();
-        assert.deepEqual(anchorsHere(s, CATA, { audience: 'extractor' }).find((x) => x.id === a2id).reserved, 'obj.q.the_lost_survey_seal.thing');
+        assert.deepEqual(anchorsHere(s, CATA, { audience: 'extractor' }).find((x) => x.id === a2id).reserved, 'obj.q.the_lost_survey_seal.a2');
         assert.ok(anchorsHere(s, CATA, { audience: 'narrator' }).some((x) => x.id === a2id && !x.reserved));
         assert.ok(!anchorsHere(s, CATA, { audience: 'planner' }).some((x) => x.id === a2id));
         // Nutzertest D4 (ENT-431): the engine's own search places the thing only in its area; the story finds it anywhere
@@ -282,14 +284,14 @@ test('Ankerkern (G-M0, TG01–TG03): one stock, established once, bound under th
         assert.equal(bind.events[0].d.object.source.how, 'anchor');
         inject(g, bind.events);
         s = g.state();
-        assert.equal(s.anchors[a2id].bound.self.ref, 'obj.q.the_lost_survey_seal.thing');
-        assert.deepEqual(bindAnchorEvents(s, a2id, { how: 'search', at: CATA }), { events: [], ref: 'obj.q.the_lost_survey_seal.thing', already: true }, 'bound once');
+        assert.equal(s.anchors[a2id].bound.self.ref, 'obj.q.the_lost_survey_seal.a2');
+        assert.deepEqual(bindAnchorEvents(s, a2id, { how: 'search', at: CATA }), { events: [], ref: 'obj.q.the_lost_survey_seal.a2', already: true }, 'bound once');
         assert.ok(anchorsHere(s, CATA, { audience: 'player' }).some((x) => x.id === a2id && x.bound), 'once bound, a thing of the world like any other');
         // one identity each: the seal is no other anchor's thing
         const other = establishAnchorEvents(s, { id: 'anchor.w.valedorn_crown.office_seal', owner: { kind: 'world' }, kind: 'object', origin: 'content', place: CATA, spec: { name: 'office seal' } });
         inject(g, other.events);
         s = g.state();
-        assert.match(bindAnchorEvents(s, 'anchor.w.valedorn_crown.office_seal', { how: 'search', at: CATA, ref: 'obj.q.the_lost_survey_seal.thing' }).error, /is already brass survey seal/);
+        assert.match(bindAnchorEvents(s, 'anchor.w.valedorn_crown.office_seal', { how: 'search', at: CATA, ref: 'obj.q.the_lost_survey_seal.a2' }).error, /is already brass survey seal/);
         // a thing the story showed before, identified now as an anchor's: bound to it, its reserved identity stays unused
         const lampAnchor = establishAnchorEvents(s, { id: 'anchor.w.valedorn_crown.brass_lamp', owner: { kind: 'world' }, kind: 'object', origin: 'content', place: CATA, spec: { name: 'brass lamp' } });
         inject(g, [...lampAnchor.events, { t: 'object.created', d: { object: { id: 'obj.test.lamp', name: 'brass lamp', kind: 'item', stack: false, qty: 1, unit: null, holder: { loc: CATA }, marks: [], for_quests: [], source: { turn: s.turn, how: 'story' } } } }]);
@@ -322,10 +324,10 @@ test('Ankerkern (G-M0, TG01–TG03): one stock, established once, bound under th
         s = g.state();
         assert.deepEqual(anchorProblems(s), []);
         const twice = structuredClone(s);
-        twice.anchors['anchor.w.valedorn_crown.office_seal'].bound.self = { ref: 'obj.q.the_lost_survey_seal.thing', how: 'existing' };
+        twice.anchors['anchor.w.valedorn_crown.office_seal'].bound.self = { ref: 'obj.q.the_lost_survey_seal.a2', how: 'existing' };
         assert.match(anchorProblems(twice).join('\n'), /obj\.q\.the_lost_survey_seal\.a2 is bound to two anchors/);
         const loose = structuredClone(s);
-        loose.objects['obj.w.valedorn_crown.office_seal'] = { ...loose.objects['obj.q.the_lost_survey_seal.thing'], id: 'obj.w.valedorn_crown.office_seal' };
+        loose.objects['obj.w.valedorn_crown.office_seal'] = { ...loose.objects['obj.q.the_lost_survey_seal.a2'], id: 'obj.w.valedorn_crown.office_seal' };
         assert.match(anchorProblems(loose).join('\n'), /obj\.w\.valedorn_crown\.office_seal is a thing of the world without the binding/);
         const orphan = structuredClone(s);
         delete orphan.quests[Q];
@@ -339,7 +341,7 @@ test('Ankerkern (G-M0, TG01–TG03): one stock, established once, bound under th
         assert.throws(() => Pruefer.checkRecord(E, structuredClone(s), [{ t: 'anchor.found', d: { id: 'anchor.w.valedorn_crown.old_workings', stage: 'located', how: 'report' } }], 'report'), /by a report/);
         // revision: without the message of the binding the seal is no thing of the world and the anchor unbound; reload
         const prefix = foldChat(g.chat.slice(0, k)).state;
-        assert.ok(!prefix.objects['obj.q.the_lost_survey_seal.thing'] && !prefix.anchors[a2id].bound.self);
+        assert.ok(!prefix.objects['obj.q.the_lost_survey_seal.a2'] && !prefix.anchors[a2id].bound.self);
         whole(g, 'r281_anchor_core');
     });
 });
@@ -410,5 +412,7 @@ test('V3 and the stable exclusive key: run-time readers read the booked fields o
     const second = { ...words, id: 'quest.second_clear', status: 'listed', taker: null, clear: { dungeon: CATA, floor: 1 } };
     applyEvent(t, { t: 'quest.created', d: { quest: second } });
     t.meta.ruleset = 2;
-    assert.equal(activeClearConflict(t, t.quests[second.id])?.id, words.id, 'one active contract per level, by its key');
+    // ADAPTED (Questarchitektur): the one acceptance check of every identity (guild.js activeConflict over core.js
+    // contractKeys; until then activeClearConflict for levels alone)
+    assert.equal(Guild.activeConflict(t, t.quests[second.id])?.other.id, words.id, 'one active contract per level, by its key');
 });

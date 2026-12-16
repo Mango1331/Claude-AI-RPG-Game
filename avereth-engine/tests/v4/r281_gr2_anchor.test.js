@@ -134,7 +134,7 @@ test('Nr. 2/18 (§3.3, N12, GPT-D-02): the thing to recover he wears is his: the
         await atHall(g, 'He unbuckles the sword and hands it over.');
         s = g.state();
         assert.deepEqual([s.quests[q.id].status, s.quests[q.id].result], ['completed', 'full']);
-        assert.equal(s.entities.pc.sheet.gold, coin + 90);
+        assert.equal(s.entities.pc.sheet.gold, coin + s.quests[q.id].settle.full.pay_gold); // ADAPTED: the engine's terms (until then 90)
         assert.deepEqual(s.objects[ref].holder, { consumed: 'guild' });
         assert.ok(!Object.values(s.entities.pc.sheet.equipment || {}).some((p) => p?.object === ref), 'nothing of it stays worn');
         // Arch-P3/4 (§13.4.2): the turn-in of his GO to the hall is coupled travel: booked at the command, so its events are
@@ -203,11 +203,11 @@ test('Nr. 5 (§8.4, §5.3; ENT-174, ENT-117): a new notice of a thing the Guild 
         s = g.state();
         const posted = Object.values(s.quests).filter((x) => x.status === 'listed' && x.source?.listed?.day === today(s));
         assert.ok(!posted.some((x) => x.terms_v === 2 && !!x.anchors?.site), `until Gruppe 2: ${posted.filter((x) => x.terms_v === 2 && !!x.anchors?.site).map((x) => `${x.id} → ${x.anchors.thing}`).join(', ')}`);
-        assert.ok(posted.some((x) => x.title === 'Cull the wolf at Farm 4'), 'the slot takes the fallback hunt of the same answer');
         whole(g, 'r281_gr2_repost');
-        // the check itself: with the Guild, gone for good: refused; with another or lying somewhere: the same anchor again
-        const need = { branch: 'loc.alderwatch', rank: 'Novice', missing: 5, day: today(s), have: [], c: true, profile: T.VARIABLE_BOARD_PROFILE, progression: true, minimum: 4 };
-        const why = (holder) => { const x = structuredClone(s); x.objects[ref].holder = holder; return T.variableListingWhy(x, content, need, structuredClone(SEAL)).why; };
+        // ADAPTED (Questarchitektur): no variable slot and no fallback hunt any more (the board's other notices hang); the
+        // check itself (src/v4/quests/core.js offerWhy through contract_terms.js recoverableWhy): with the Guild, gone for
+        // good: refused; with another or lying somewhere: the same thing again
+        const why = (holder) => { const x = structuredClone(s); x.objects[ref].holder = holder; return T.recoverableWhy(x, x.anchors[q.anchors.thing]); };
         assert.match(why({ consumed: 'guild' }), /brass survey seal was handed to the Guild already: it cannot be recovered again/);
         assert.match(why({ consumed: 'fire' }), /brass survey seal is gone for good: it cannot be recovered again/);
         const npc = Object.keys(s.entities).find((id) => id !== 'pc');
@@ -219,7 +219,11 @@ test('Nr. 5 (§8.4, §5.3; ENT-174, ENT-117): a new notice of a thing the Guild 
 // ------------------------------------------------------------------------------------------------ 4. Nr. 7
 test('Nr. 7 (ENT-351, §4, §6.2): a listing he takes without having read it is read with the acceptance, in event order before it is his; its places are known by that written notice; on arriving at the hall after the arrival', async () => {
     await withForce(QUIET, async () => {
-        const g = await member(board(STONE));
+        // ADAPTED (Questarchitektur): two hunts of one population share their counted targets (src/v4/guild.js
+        // activeConflict refuses the second while the first is his), so the third notice hunts another population
+        const slime = { ...hunt(2), title: 'Cull the slime at Farm 2', task: 'Cull one river slime at Farm 2.', desired_end_state: 'The slime at Farm 2 is defeated.',
+            objectives: [{ verb: 'DEFEAT', what: 'river slime', qty: 1, unit: null, where: 'Farm 2' }], habitat: { species: 'river slime', anchor: 'slime', min_level: 1, max_level: 1 } };
+        const g = await member({ ...board(STONE), listings: [hunt(1), slime, hunt(3), CLEAR] });
         // Arch-P3/4 (§13.4.2): "the reading never reaches the hall" (GO + board.read, the reply stops short) is gone: a coupled
         // read is booked with the arrival at the command. The unread board is the one hanging in the hall he walks into
         // without reading it: nothing of it is his knowledge
@@ -228,28 +232,38 @@ test('Nr. 7 (ENT-351, §4, §6.2): a listing he takes without having read it is 
         let s = g.state();
         const farm1 = Object.values(s.quests).find((x) => x.title === 'Cull the wolf at Farm 1');
         const stone = v2Of(g, STONE.title);
-        const farm2 = Object.values(s.quests).find((x) => x.title === 'Cull the wolf at Farm 2');
+        const farm2 = Object.values(s.quests).find((x) => x.title === 'Cull the slime at Farm 2');
         const site = s.anchors[stone.anchors.site].place;
-        for (const [x, at] of [[farm1, farm1.hunt.at], [stone, site], [farm2, farm2.hunt.at]]) assert.deepEqual([!!x.shown, s.places[at].known], [false, 'unknown']);
+        // ADAPTED (Questarchitektur): an engine hunt lies in the countryside of the hall's town (a content place he knows,
+        // no place the notice creates); the knowledge by the written notice is checked at the place the notice reports
+        // (the boundary stone); the hunts keep the order reading → acceptance
+        for (const x of [farm1, stone, farm2]) assert.equal(!!x.shown, false);
+        assert.equal(s.places[site].known, 'unknown');
+        assert.notEqual(s.places[farm1.hunt.at].known, 'unknown');
         // at the hall he names two of them at the desk without reading the board
-        for (const [x, at] of [[farm1, farm1.hunt.at], [stone, site]]) {
+        for (const [x, at] of [[farm1, null], [stone, site]]) {
             const at0 = g.chat.length;
             await say(g, '*I take that contract*', { type: 'quest.accept', quest: x.id, quote: 'I take that contract' });
             assert.match(outcomeOf(g).actions[0], /^1\. ACCEPTS — /);
             const ev = eventsOf(g);
             const shown = ev.findIndex((e) => e.t === 'board.shown' && e.d.listings.includes(x.id)), known = ev.findIndex((e) => e.t === 'place.updated' && e.d.id === at && e.d.set?.known === 'reported'),
                 active = ev.findIndex((e) => e.t === 'quest.status' && e.d.id === x.id && e.d.to === 'active');
-            assert.ok(shown >= 0 && known > shown && active > known, `until Gruppe 2: ${ev.map((e) => e.t).join(', ')}`);
+            if (at) assert.ok(shown >= 0 && known > shown && active > known, `until Gruppe 2: ${ev.map((e) => e.t).join(', ')}`);
+            else assert.ok(shown >= 0 && active > shown, ev.map((e) => e.t).join(', '));
             await g.reply('The clerk logs it and hands him the slip.');
             s = g.state();
-            assert.deepEqual([s.quests[x.id].status, !!s.quests[x.id].shown, s.places[at].known], ['active', true, 'reported']);
-            assert.match(s.places[at].reports.at(-1).where, new RegExp(`^the Guild's notice: ${x.title}`));
+            assert.deepEqual([s.quests[x.id].status, !!s.quests[x.id].shown], ['active', true]);
+            if (at) {
+                assert.equal(s.places[at].known, 'reported');
+                assert.match(s.places[at].reports.at(-1).where, new RegExp(`^the Guild's notice: ${x.title}`));
+            }
             // revision: without that message nothing of it is known
             const before = foldChat(g.chat.slice(0, at0)).state;
-            assert.deepEqual([before.quests[x.id].status, !!before.quests[x.id].shown, before.places[at].known], ['listed', false, 'unknown']);
+            assert.deepEqual([before.quests[x.id].status, !!before.quests[x.id].shown], ['listed', false]);
+            if (at) assert.equal(before.places[at].known, 'unknown');
         }
         // a listing he took is read; a listing he did not take stays unread
-        assert.deepEqual([!!s.quests[farm2.id].shown, s.places[farm2.hunt.at].known], [false, 'unknown']);
+        assert.equal(!!s.quests[farm2.id].shown, false);
         // conditional: away from the hall, "I go to the hall and take Farm 2" (by its title: no catalog lists an unread
         // notice by id away from its board): read on arrival, after the arrival
         await say(g, '*I step out into the street*', GO({ new: 'the market square' }, 'I step out'));
@@ -262,10 +276,10 @@ test('Nr. 7 (ENT-351, §4, §6.2): a listing he takes without having read it is 
         assert.ok(!r.record.events.some((e) => ['board.shown', 'quest.status', 'scene.moved'].includes(e.t)), 'nothing booked twice');
         const ev = lastUser(g).events;
         const moved = ev.findIndex((e) => e.t === 'scene.moved' && e.d.at === HALL), shown = ev.findIndex((e) => e.t === 'board.shown' && e.d.listings.includes(farm2.id)),
-            known = ev.findIndex((e) => e.t === 'place.updated' && e.d.id === farm2.hunt.at && e.d.set?.known === 'reported'), active = ev.findIndex((e) => e.t === 'quest.status' && e.d.id === farm2.id && e.d.to === 'active');
-        assert.ok(moved >= 0 && shown > moved && known > shown && active > known, ev.map((e) => e.t).join(', '));
+            active = ev.findIndex((e) => e.t === 'quest.status' && e.d.id === farm2.id && e.d.to === 'active');
+        assert.ok(moved >= 0 && shown > moved && active > shown, ev.map((e) => e.t).join(', '));
         s = g.state();
-        assert.deepEqual([s.quests[farm2.id].status, s.places[farm2.hunt.at].known], ['active', 'reported']);
+        assert.deepEqual([s.quests[farm2.id].status, !!s.quests[farm2.id].shown], ['active', true]);
         whole(g, 'r281_gr2_unread');
     });
 });

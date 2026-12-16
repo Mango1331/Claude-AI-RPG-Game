@@ -3,8 +3,8 @@
 [← Übersicht](README.md)
 
 **Gegenstand:** erste Runde (§1–2): der Berichtsentwurf (Doku-Branch `claude/friendly-brown-nnmtsd` @ `da429892`) und der Experimentierbranch @ `5f9d2d4a`. Zweite Runde (§4): der überarbeitete Bericht gegen Code und Daten.
-**Ergebnis erste Runde:** 58 Befunde, davon 38 bestätigt, 19 teilweise bestätigt, 1 widerlegt. Alle Fehler im Prototyp außer CS-08 (Beuteschutz nach lokalem Kampfende, nur `mechanical`, zurückgestellt) sind behoben und getestet (`796b7155`); CS-11 und C9 sind teilweise behoben. Alle Zahlen im Bericht sind neu erhoben (Replay v3).
-**Ergebnis zweite Runde:** 39 Befunde zum Bericht, davon 26 bestätigt, 9 teilweise bestätigt, 4 widerlegt; alle eingearbeitet. Die wichtigsten: Die Kappe von `combat_since` ist nicht in jedem Fall garantiert (Z-K1), der Composer ist während N **und** X gesperrt (Z-C3), Mediane jetzt einheitlich über die 93 Kampfeingaben (Z-N2/N3).
+**Ergebnis erste Runde:** 58 Befunde, davon 38 bestätigt, 19 teilweise bestätigt, 1 widerlegt. Alle Fehler im Prototyp außer CS-08 (Beuteschutz nach lokalem Kampfende, nur `mechanical`, zurückgestellt) sind behoben und getestet (`796b7155`); teilweise behoben sind KR-RT-07 mit CS-09 und C8 (Kappe von `combat_since` bei mehreren lokal beendeten Kämpfen, Z-K1), CS-11 und C9. Alle Zahlen im Bericht sind neu erhoben (Replay v3).
+**Ergebnis zweite Runde:** 39 Befunde zum Bericht, davon 26 bestätigt, 9 teilweise bestätigt, 4 widerlegt; alle bestätigten und teilweise bestätigten sind eingearbeitet. Die wichtigsten: Die Kappe von `combat_since` ist nicht in jedem Fall garantiert (Z-K1), der Composer ist während N **und** X gesperrt (Z-C3), Mediane jetzt einheitlich über die 93 Kampfeingaben (Z-N2/N3).
 **Offen oder zurückgestellt** sind 8 Punkte (§3): einer ist ein bestätigter Codefehler mit Weltfolgen (CS-08), zwei sind Grenzen der Regie ohne Weltfolgen (Z-K1, Z-K10).
 
 Dies ist eine Eigenprüfung. Sie ersetzt nicht die unabhängige GPT-Gegenprüfung, die vor jeder Entscheidung vorgesehen ist.
@@ -140,11 +140,11 @@ Dazu kommt ein Punkt, den die Prüfung nicht gefunden hat, der Replay aber zeigt
 | Z-N8 | Beats-Spalte im mechanischen Modus „–“, obwohl `closing` 1 und `growth` 1 | bestätigt | **korrigiert** (03 §3.1) |
 | Z-N9 | „13,5–14,5k Tokens Narrator-Eingabe“ ohne Quelle; II-B aufgezeichnet 12,0–14,5k | teilweise | **korrigiert**: Schätzung R4 und II-B-Werte genannt |
 | Z-N10 | Rundung 13,3 % statt 13,4 % | bestätigt | **korrigiert** |
-| Z-K1 | Die Kappe von `combat_since` ist nicht garantiert: Kampfenden werden nie gekürzt, die Packung meldet nur `overCap`; zwei lokal beendete Kämpfe ergeben ≈ 474–535 Tokens | bestätigt | **korrigiert** (README, 02, 03, 05, 06, KR-RT-07); Code unverändert, Grenze dokumentiert (§3) |
+| Z-K1 | Die Kappe von `combat_since` ist nicht garantiert: Kampfenden werden nie gekürzt, die Packung meldet nur `overCap`; zwei lokal beendete Kämpfe ergeben im Versuch 414–535 Tokens (2 von 3 Paaren über 420) | bestätigt | **korrigiert** (README, 02, 03, 05, 06, KR-RT-07); Code unverändert, Grenze dokumentiert (§3) |
 | Z-K2 | Beat-Text „X fled“ gibt es nicht; die Regie schreibt „X escaped“ bzw. „fell“ | bestätigt | **korrigiert** (02 §5.3) |
 | Z-K3 | Anbindung hat 59 eingefügte Zeilen (eine leer), nicht 58; die Aufschlüsselung in 08 ergab nicht 854 | bestätigt | **korrigiert** (02, 03, 08) |
 | Z-K4 | Das Gildensiegel liegt bei `world.js:3376` (`slipMarks`), nicht in 3399–3413 | bestätigt | **korrigiert** (05 §2) |
-| Z-K5 | „Abwarten nur aus einer Absicht von X“ stimmt nicht: Ein sapienter, nicht feindseliger, unverletzter Gegner hält sich von selbst zurück; eine Flucht setzt sich fort; Gruppenrückzug | teilweise | **korrigiert** (01, 02, 05, 06, Kanonvorschlag 07 E3) |
+| Z-K5 | „Abwarten nur aus einer Absicht von X“ stimmt nicht: Ein sapienter, nicht feindseliger, unverletzter Gegner hält sich von selbst zurück; eine Flucht setzt sich fort | teilweise | **korrigiert** (01, 02, 04, 05, 06, 07 E3 und E5); in der Nachprüfung berichtigt: Der Gruppenrückzug (`combat.js:1304–1313`) betrifft nur Gefährten auf Alarics Befehl, keine Gegner |
 | Z-K6 | Ein neuer Umfangsmodus braucht mehr als eine Zeile in `TOLD` | bestätigt | **korrigiert** (05 §4) |
 | Z-K7 | Beispiel 2 in 02 läuft mit Basic Attack, nicht mit dem Ablauf aus 03/04 | bestätigt | **korrigiert** (02 §5.4) |
 | Z-K8 | `combat_cue` entsteht nur bei Beats; `narrated` berechnet keine Beats; gespeichert wird `combat_local.beats` | teilweise | **korrigiert** (02 §5.1, §5.3) |
@@ -169,6 +169,8 @@ Dazu kommt ein Punkt, den die Prüfung nicht gefunden hat, der Replay aber zeigt
 | Z-C17 | wie Z-K3 | teilweise | **korrigiert** |
 | Z-C18 | Statusbezeichnungen in 04 §4 weichen von „vollständig/teilweise geprüft, zurückgestellt, offen“ ab | widerlegt | keine Änderung; den Abschlussstatus führt 07 §2 |
 | Z-C19 | Branchname und Arbeitspfade nennen den Assistenten | widerlegt | keine Änderung; keine persönlichen Daten |
+
+**Nachprüfung der Einarbeitung** (2 Agenten, nur lesend): 14 weitere Befunde, 2 Fehler (der Gruppenrückzug betrifft nur Gefährten, nicht Gegner; der Kopf dieses Kapitels nannte nicht alle teilweise behobenen Punkte), 8 ungenau (u. a. Schwellen der Eröffnungsbasis, Versuchswerte der Kappe, Kopf von 03, Grund erzählter Züge im Naturtest-Plan), 4 Kleinigkeiten. Alle sind eingearbeitet.
 
 ## Stand des Experimentierbranchs
 

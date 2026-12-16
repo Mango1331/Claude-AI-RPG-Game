@@ -8,7 +8,7 @@
 - **[aufgezeichnet]** Zeit, Tokens oder Kosten, die frühere echte Läufe protokolliert haben,
 - **[geschätzt]** Wirkung, die aus aufgezeichneten Zeiten hochgerechnet ist.
 
-**Stand:** Experimentierbranch `796b7155`, also nach Behebung der Prüfbefunde ([08](08_PRUEFUNG.md)). Die Korrekturen der Regie (Eröffnungsrunde gegen volle Stärke, Gruppierung je Kampf, neuer Modus `hybrid_strict`) verändern die Zahlen gegenüber dem Berichtsentwurf. Alle Kampfzahlen unten stammen aus `werkzeuge/cue_replay3.mjs` über die 93 Kampfeingaben (§1). Sitzungssummen (§3.2) und ausdrücklich so bezeichnete Werte stammen aus der ersten Messrunde R7 (95 Kampfzüge).
+**Stand:** Experimentierbranch `796b7155`, also nach Behebung der Prüfbefunde ([08](08_PRUEFUNG.md)). Die Korrekturen der Regie (Eröffnungsrunde gegen volle Stärke, Gruppierung je Kampf, neuer Modus `hybrid_strict`) verändern die Zahlen gegenüber dem Berichtsentwurf. Die Replay-Zahlen (§3–§5) stammen aus `werkzeuge/cue_replay3.mjs` über die 93 Kampfeingaben (§1), §2 aus Node-Läufen, Sandbox-Probe und Tests. Sitzungssummen (§3.2), die 17 Verwerfungen (§5) und ausdrücklich so bezeichnete Werte stammen aus der ersten Messrunde R7 (95 Kampfzüge), die Narrator-Eingabe (§3.3) aus R4.
 
 ---
 
@@ -176,7 +176,7 @@ Die Zeiten je Zug stehen in [04 §2.1](04_SPIELGEFUEHL_UND_SPIELERFREIHEIT.md#21
 - **Gesamter Mehraufwand an erzählten Zügen** (Schätzung der Prüfung, [08](08_PRUEFUNG.md) M6): Mit dem veränderten Engine-Block und dem anderen Verlaufsfenster sind es im Hybridmodus ≈ 2 % des entfallenen Prompts, nicht nur der Block.
 - **Nicht modelliert:** längere N-Ausgabe an erzählten Zügen, weil N die stillen Runden in ein bis zwei Sätzen nachholen soll.
 - Zum Vergleich: Ein erzählter Kampfzug hat ≈ 13,5–14,5k Tokens Narrator-Eingabe (Schätzung R4 für die Fixtures mit dem Kontext von .302, `estimateTokens` wie der Block; II-B aufgezeichnet 12,0–14,5k Anbieter-Tokens, Median 13,0k).
-- **Kappe:** Der Block bleibt seit der Korrektur unter der registrierten Kappe, solange die Kampfenden hineinpassen (erst weniger Runden einzeln, dann weniger aufgeführte Schlagabtausche). Ein synthetischer Gruppenkampf mit zehn Kämpfern über acht Runden bleibt im Test unter 420 Tokens, das Kampfende bleibt dabei erhalten. Kampfenden werden nie gekürzt: Zwei lokal beendete Kämpfe zwischen zwei Antworten (nur `mechanical`) ergeben im Versuch ≈ 474–535 Tokens; die Packung kürzt dann nicht, sie meldet `overCap` ([02 §5.4](02_VARIANTEN_UND_EXPERIMENT.md#54-anschluss-an-die-erzählung-combat_since)). Im Archiv-Replay lag das Maximum bei 363 Tokens.
+- **Kappe:** Der Block bleibt seit der Korrektur unter der registrierten Kappe, solange die Kampfenden hineinpassen (erst weniger Runden einzeln, dann weniger aufgeführte Schlagabtausche). Ein synthetischer Gruppenkampf mit zehn Kämpfern über acht Runden bleibt im Test unter 420 Tokens, das Kampfende bleibt dabei erhalten. Kampfenden werden nie gekürzt: Zwei lokal beendete Kämpfe zwischen zwei Antworten (nur `mechanical`) können die Kappe überschreiten. Im Versuch mit zusammengesetzten Records ergaben zweimal s09 414 Tokens (unter der Kappe), s07 + s09 474 und zweimal s07 535 Tokens; die Packung kürzt dann nicht, sie meldet `overCap` ([02 §5.4](02_VARIANTEN_UND_EXPERIMENT.md#54-anschluss-an-die-erzählung-combat_since)). Im Archiv-Replay lag das Maximum bei 363 Tokens.
 
 ## 4. Was auf lokalen Runden verloren ginge
 
@@ -263,7 +263,7 @@ Die Zeiten je Zug stehen in [04 §2.1](04_SPIELGEFUEHL_UND_SPIELERFREIHEIT.md#21
    - 93 Eingaben und 50 Kämpfe, Median 2 Eingaben je Kampf.
    - Keine Verhandlung, keine Kapitulation, kein sapienter Gegner (alle Gegner im Archiv und in den Szenario-Fixtures sind Kreaturen), keine Verstärkung, kein fallender Begleiter.
    - Die Beats `opening`, `talker`, `cast` und `ally` sind nur in synthetischen Tests geprüft.
-4. **Fixture-Zeiten** stammen aus älteren Builds und gemischten Anbietern. Sie sind etwa 5× langsamer als II-B und näher am persönlichen Featherless-Spiel; User34 liegt noch höher (≈ 45 s je Kampfeingabe). Der Fixture-Median von N + X je Kampfeingabe (37,3 s) enthält 12 u28-Eingaben nur mit X-Zeit; ohne sie sind es 41,3 s (R7 über 95 Kampfzüge: 37,9 s und 41,8 s).
+4. **Fixture-Zeiten** stammen aus älteren Builds und gemischten Anbietern. Sie sind etwa 6–7× langsamer als II-B (Median N + X 37,3–41,3 s gegenüber 6,1 s) und näher am persönlichen Featherless-Spiel; User34 liegt noch höher (≈ 45 s je Kampfeingabe). Der Fixture-Median von N + X je Kampfeingabe (37,3 s) enthält 12 u28-Eingaben nur mit X-Zeit; ohne sie sind es 41,3 s (R7: 37,9 s über 77 Fixture-Kampfzüge, 41,8 s ohne u28).
 5. **II-B-Spieler** war ein Stub, der im Kampf nie eigenen Text schrieb. Den Bedarf an Erzählung unterschätzt II-B also.
 6. **X-Kontrafaktum:** Fixtures 67/76 reproduziert. Für die übrigen 9 gilt die Differenz des .298-Replays.
 7. **Antwortseitige Engine-Schritte** (Wahrnehmung, Selbstvorstellung, offene Beitritte, Gildensiegel) laufen nur an einer Antwort. Im Replay ist davon nur das Gildensiegel gezählt (§4.3).

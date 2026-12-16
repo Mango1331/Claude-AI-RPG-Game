@@ -33,7 +33,7 @@ Kampfregie        combatCue(before, after, record, input, mode, stage)          
 ## 2. Invarianten
 
 1. **Nur gebuchte Daten.** Die Regie liest Zustand vorher und nachher, Outcome, die Struktur der Eingabe (`mode`, `generated`, `label`) und ob die Bühne aktiv ist. Sie liest **nie** Text und fragt **nie** ein Modell (ENT-27, ENT-471, H-07).
-2. **Wann, nicht was, mit benannter Grenze.** Die Regie bucht nichts, ändert keine Absicht und keine Moral. An einem erzählten Zug sind Verhandlungsangebote, Flucht, Kapitulation, neue Wesen und Hilferufe Sache des Erzählers; X bucht sie wie heute. **In lokalen Runden gibt es diese Initiative nicht**, weil sie auf dem HUD-Pfad aus einer von X gelesenen Absicht entsteht (`combat.js:1137–1147`, `world.js:2549–2557`). Unberührt bleibt, was die Engine selbst tut: Ein sapienter Gegner, der weder verletzt noch feindselig ist, hält sich zurück (`combat.js:1130–1131`), eine begonnene Flucht setzt sich fort (`:1136`), ein Gruppenrückzug nimmt die Gruppe mit (`:1311–1313`).
+2. **Wann, nicht was, mit benannter Grenze.** Die Regie bucht nichts, ändert keine Absicht und keine Moral. An einem erzählten Zug sind Verhandlungsangebote, Flucht, Kapitulation, neue Wesen und Hilferufe Sache des Erzählers; X bucht sie wie heute. **In lokalen Runden gibt es diese Initiative nicht**, weil sie auf dem HUD-Pfad aus einer von X gelesenen Absicht entsteht (`combat.js:1137–1147`, `world.js:2549–2557`). Unberührt bleibt, was die Engine selbst tut: Ein sapienter Gegner, der weder verletzt noch feindselig ist, hält sich zurück (`combat.js:1130–1131`), eine begonnene Flucht setzt sich fort (`:1136`); Gefährten folgen Alarics „Gemeinsamem Rückzug“ (`:1304–1313`).
 3. **Erzählt heißt voll erzählt.** Jeder erzählte Zug hat N **und** X (ENT-260/TECH-22). Ein lokaler Zug hat keine Prosa, also nichts zu extrahieren.
 4. **Eigene Worte erzählen immer.** Freitext, HUD mit eigenem Text und der Schalter „Runde erzählen“. Es gibt keine Klassifikation des Textes.
 5. **Keine neue Persistenz.** Lokale Runden nutzen ausschließlich den vorhandenen Panel-Pfad: Record auf der Spielernachricht, Systempanel ohne Record, Swipe und Continue ergeben `abort`, Reload und Revisionen wie bei Gilde und Handel (ENT-470). Einzige Ergänzung: Löscht ein Regenerate das Panel, postet die Engine es aus dem Record neu.
@@ -67,6 +67,7 @@ Kampfregie        combatCue(before, after, record, input, mode, stage)          
 | **größere Gruppen** | nichts; `last`/`ally`/`champion` sind gruppenfähig, `combat_since` faltet (Grenze der Kappe: Invariante 6). Die Bühne braucht ggf. eine Sammeldarstellung (R8 P11). | – |
 | **neue Fähigkeiten, Builds, Ausrüstung** | nichts in der Regie; der Film kommt aus Events, `combat_since` aus Records | – |
 | **ansprechbare Gegner** (falls Goblins/Ogres sprechfähig werden) | `negotiators()` erweitert die Menge → `opening`/`talker` greifen automatisch | – |
+| **NPC-Kampf-KI** ([KAMPF-25](../../ideenregister/REGISTER.md#kampf-25), künftige Forschung) | Die Engine bucht Entkommen, Kapitulation, Niederlegen oder Seitenwechsel als Schicksal eines Kämpfers → `cast` feuert bereits (den Beginn einer Flucht erzählt `hybrid_strict` über `flight`); neue Verhaltensmomente, die erzählt werden sollen, bekommen einen Beat-Eintrag | keine Erzähleranweisung, kein neuer Pfad |
 | **ein weiterer Umfangsmodus** | je ein Eintrag in `COMBAT_NARRATION` und `TOLD` (welche Gewichte erzählt werden), eine Option in den Einstellungen (`index.js`) und in der Modusliste des Composers (`action_composer.js:482`); ob er die Bühne braucht, folgt aus `combat_director.js:150` (jeder Modus außer `mechanical`) | kein neuer Codepfad; die Modusliste aus einer Quelle wäre eine kleine Folgearbeit |
 | **Schwellen** | `THRESHOLDS` (25 %, 50 %/25 %, 50 %) zentral; Spielgefühl, kein Balancing | – |
 
@@ -90,7 +91,7 @@ Kampfregie        combatCue(before, after, record, input, mode, stage)          
 9. **Lokale Runde schneller.** Bis zur Buchung vergehen 0,8–1,3 s, weil Bind-Save und ST-Generate durchlaufen. Ein direkter Panel-Pfad ohne ST-Generate würde das kürzen; er greift aber in die ST-Bindung ein und braucht deshalb eine eigene Probe.
 10. **Turn-Card für lokale Runden:** Schaden an Gegnern, Besiegte, Gefährten-HP (R5 §5.5).
 11. **Chronik:** lokale Runden in der Chronik sichtbar machen, etwa als Kampfseite aus den Records (KR-RT-11), falls der Nutzer das will.
-12. **Eröffnungsbasis aus den tatsächlichen HP.** Die Eröffnungsrunde misst gegen volle Stärke (`baseline`); wer verwundet in den Kampf geht, löst `peril`, `ally_peril`, `hurt` oder `champion` schon in der Eröffnung aus ([02 §3](02_VARIANTEN_UND_EXPERIMENT.md#3-varianten-im-offline-replay)). Die Regie erzählt dadurch eher zu oft, nie zu selten. Vorschlag: Alaric und Gefährten mit ihren HP aus dem Zustand vorher, Gegner wie bisher bei voller Stärke.
+12. **Eröffnungsbasis aus den tatsächlichen HP.** Die Eröffnungsrunde misst gegen volle Stärke (`baseline`); wer schon an oder unter der jeweiligen Schwelle in den Kampf geht (Alaric und Gefährten 25 %, Elite und Boss 50 %, Ansprechbare 50 %/25 %), löst `peril`, `ally_peril`, `champion` oder `hurt` schon in der Eröffnung aus ([02 §3](02_VARIANTEN_UND_EXPERIMENT.md#3-varianten-im-offline-replay)). Die Regie erzählt dadurch eher zu oft, nie zu selten. Vorschlag: Alaric und Gefährten mit ihren HP aus dem Zustand vorher, Gegner wie bisher bei voller Stärke.
 
 **Später (P3):**
 
@@ -98,6 +99,7 @@ Kampfregie        combatCue(before, after, record, input, mode, stage)          
 14. **NPC-Initiative zwischen Wendepunkten** ([07 E5](07_ENTSCHEIDUNGEN_UND_INTEGRATION.md)):
     - Vorerst: Die Beats `talker` (bei 50 % und 25 %, und bei jedem ausscheidenden Kameraden), `last`, `champion`, `peril`, `ally` und `closing` öffnen die Erzählung, an der X eine Absicht buchen kann.
     - Später möglich wäre am Beat eine strukturierte NPC-Entscheidung nach dem Muster `party_decision`/`HELP_DECISION`. Das wäre +1 kleiner Aufruf nur an diesem Beat und braucht eine Nutzerentscheidung (KANON l.20).
+    - Ohne Zusatzaufruf, von der Engine-Seite: die vom Nutzer vorgemerkte NPC-Kampf-KI ([KAMPF-25](../../ideenregister/REGISTER.md#kampf-25)). Ihre gebuchten Entscheidungen erreichen die Erzählung über `cast`, ohne dass die Regie sich ändert.
 15. **Sammeldarstellung gleichartiger Gegner** auf der Bühne (R8 P11), unabhängig von der Regie.
 16. **Kampfcode ordnen** (AP-33: Eröffnungspfade, `damagePreview`, Altpfade). Das ist unabhängig von der Regie und nicht Teil dieses Vorschlags.
 

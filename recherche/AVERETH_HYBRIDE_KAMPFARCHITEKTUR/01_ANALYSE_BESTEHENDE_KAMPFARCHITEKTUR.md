@@ -16,7 +16,7 @@ Zeilenangaben beziehen sich auf `avereth-engine/` in `8a79798b`.
    - Der einzige Zufall sind zählerbasierte Würfel (`rng.js`), die sich wiederholen lassen.
 2. **Trotzdem kostet jede Kampfeingabe heute genau einen Erzähler- und einen Extraktoraufruf (N+X), seriell** [V][M].
    - Gemessen an Modellzeit N + X je Kampfeingabe (Median über die 93 Kampfeingaben aus [03 §1](03_MESSUNGEN.md#1-datengrundlage)): II-B 6,1 s, persönliche Fixtures 41,3 s (ohne u28, dessen 12 Kampfeingaben keine Erzählerzeit aufgezeichnet haben; mit ihnen 37,3 s), User34 (Featherless) im Mittel 45 s.
-   - Die erste Messrunde R7 kam über 95 Kampfzüge (mit den zwei Story-Zügen, die einen Kampf eröffneten, und allen Rollen) auf 7,7 s und 41,8 s ([analyse/R7](analyse/R7-measure.md)).
+   - Die erste Messrunde R7 kam über 95 Kampfzüge (mit den zwei Story-Zügen, die einen Kampf eröffneten, und allen Rollen) auf 7,7 s (II-B) und 37,9 s (Fixtures; ohne u28 41,8 s) ([analyse/R7](analyse/R7-measure.md)).
    - Die Engine braucht davon 21 ms.
    - Gesperrt ist der Composer, solange N erzählt **und** X läuft (Status „Weltabgleich läuft“, `index.js:138`, `action_status.js`, `action_composer.js`). In dieser Zeit lässt sich die nächste Eingabe nur vormerken.
    - Die Barriere `index.js:463–470` ist nur eine Rückfallsicherung. In den persönlichen Aufnahmen hat sie nie gewartet (`wait_ms` wird nur geschrieben, wenn sie wartet, und fehlt in allen Records); II-B trägt keine `perf`-Telemetrie. Ob der Spieler vor dem Ende von X schon bereit gewesen wäre, ist nicht aufgezeichnet.
@@ -70,7 +70,7 @@ Zeilenangaben beziehen sich auf `avereth-engine/` in `8a79798b`.
 
 | Beitrag | Wirkung | Code |
 |---|---|---|
-| NPC-Absicht `flee/surrender/hold/parley` | **einzige Quelle** für Flucht, Aufgabe oder Abwarten von Gegnern auf dem Produktpfad, mit drei Engine-Ausnahmen: Ein sapienter Gegner, der weder verletzt noch feindselig ist, hält sich zurück (`combat.js:1130–1131`); eine begonnene Flucht setzt sich fort (`:1136`); ein Gruppenrückzug nimmt die Gruppe mit (`:1311–1313`). Die Temperament-KI ist tot (`temper = null`). | `combat.js:1101, 1137–1144` |
+| NPC-Absicht `flee/surrender/hold/parley` | **einzige Quelle** für Flucht, Aufgabe oder Abwarten von Gegnern auf dem Produktpfad, mit zwei Engine-Ausnahmen: Ein sapienter Gegner, der weder verletzt noch feindselig ist, hält sich zurück (`combat.js:1130–1131`); eine begonnene Flucht setzt sich fort (`:1136`). Der Gruppenrückzug (`:1304–1313`) betrifft keine Gegner: Dort folgen Alarics Gefährten seinem HUD-Befehl „Gemeinsamer Rückzug“ (`:1687`). Die Temperament-KI ist tot (`temper = null`). | `combat.js:1101, 1137–1144` |
 | neue Angreifer, Verstärkung, Helfer wechseln die Seite | Kampf-Schlüssel der Weltübernahme | `world.js:1430, 2423, 2552` |
 | neue Wesen und Objekte, Haken, Fakten, soziale Erinnerungen | Weltgedächtnis aus der Prosa | `applyWorld` |
 | **Kampfzeit** | Die Engine bucht für Kampfrunden **keine** Zeit. Kampfzeit entsteht nur aus einem `time`-Delta von X (Deckel 10 min). | `world.js:729`, `content/rules.json:553` |

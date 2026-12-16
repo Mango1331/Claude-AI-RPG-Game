@@ -122,7 +122,7 @@ Zu den gemessenen Ablaufzeiten kommt bei jedem erzählten Zug die Modellzeit von
 - Neu sind:
   - die **Bindung an die stillen Runden** (dieselbe Art Bindung wie `RESOLVED`),
   - die **Beat-Zeile** als Begründung ohne Anweisung („How those involved take it is the narrator's to show“).
-- NPC-Initiative, Verhandlungsangebote, Flucht, Hilferufe und neue Wesen bleiben dem Erzähler überlassen, **wenn erzählt wird**. In lokalen Runden gibt es sie nicht: Die Wahl, *wann* erzählt wird, entscheidet damit auch, *ob* NPCs zwischen zwei Wendepunkten aus eigenem Antrieb handeln können ([07 E5](07_ENTSCHEIDUNGEN_UND_INTEGRATION.md)).
+- NPC-Initiative, Verhandlungsangebote, Flucht, Hilferufe und neue Wesen bleiben dem Erzähler überlassen, **wenn erzählt wird**. In lokalen Runden entsteht nichts davon neu aus der Erzählung; die Engine setzt nur eine begonnene Flucht fort und lässt nicht feindselige, unverletzte Personen sich zurückhalten (05 Invariante 2). Die Wahl, *wann* erzählt wird, entscheidet damit auch, *ob* NPCs zwischen zwei Wendepunkten aus eigenem Antrieb handeln können ([07 E5](07_ENTSCHEIDUNGEN_UND_INTEGRATION.md)).
 
 **Was an lokalen Runden fehlt** [Replay, kontrafaktisch, [03 §4](03_MESSUNGEN.md#4-was-auf-lokalen-runden-verloren-ginge)]:
 - **Spontane NPC-Reaktionen** aus der Prosa: Im Hybridmodus nur wirkungslose `attack`-Absichten. Der junge Wolf, der einmal abwartete (`hold`), wird seit der Korrektur erzählt (`last`); im mechanischen Modus ginge seine Absicht verloren.

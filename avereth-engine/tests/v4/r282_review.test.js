@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
-import { loadProductContent, offeringRecover } from '../helpers.js';
+import { loadProductContent } from '../helpers.js';
 import { campaign, say, inject, hero, GO } from './patch8_lib.js';
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { applyEvent } from '../../src/state.js';
@@ -15,16 +15,13 @@ import { sideOf } from '../../src/v4/scene_handles.js';
 import { reconcileHudPlan } from '../../src/action_input.js';
 import * as combat from '../../src/combat.js';
 import { Dice } from '../../src/rng.js';
-// (removed with the Board generator: generateBoard)
-import { bookBoard } from '../../src/v4/guild.js';
-import { today } from '../../src/v4/domain.js';
+
 import { stepFields } from '../../src/v4/movement.js';
 import { playerTurn } from '../../src/engine.js';
 import { lineBand } from '../../src/party_line.js';
 import { boardListings } from './quest_fixture.js';
 
-// N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
-const content = offeringRecover(await loadProductContent());
+const content = await loadProductContent();
 const gz = (f) => zlib.gunzipSync(fs.readFileSync(new URL(`./fixtures/${f}`, import.meta.url))).toString().split('\n').filter(Boolean).slice(1).map((l) => JSON.parse(l));
 
 // ------------------------------------------------------------------------------------------------ helpers (k4 style)
@@ -45,7 +42,7 @@ function scene(actors) {
     return s;
 }
 const world = (s, deltas, prose, input = 'x') => applyWorld(after(s, input), content, { expected: {}, deltas }, { msg: 9, prose });
-const rules = (r) => r.events.filter((e) => e.t === 'delta.rejected').map((e) => e.d.rule);
+
 const stance = (s, id) => s.relations?.[`rel.${id}.attitude.pc`]?.value;
 // a campaign with people and a reply (r282_k5 style)
 const P = (name, more = {}) => ({ seq: 1, type: 'person.new', ref: 'npc.newcomer', name, role: 'farmer', desc: ['an old man'], armed: null, present: true, relevant: true, threat: false, at: null, band: 'SHORT', distinct_from: null, ...more });

@@ -1,15 +1,15 @@
 // .281 Etappe 12 Teil D – the acceptance of the whole stage as ONE probe (Fachplan D §15 T16 with T01/T03/T05–T07/T09–T11/
 // T15/T17 on the way, G TG01–TG03, the D/G counter-cases and the D1a cases of both supplements of 01.12.2026, ENT-351).
 // A new campaign (character creation through the host; the Guild registration is the usual injected precondition) reads
-// a board whose generator answer is scripted (the variable profile, switch on by default), takes the contract v2,
+// the engine board with scripted offers, takes the contract v2,
 // reaches its place, finds its thing, settles the partial tier on his explicit choice, survives swipe, regenerate and
-// the edit of the settling message, is saved, loaded and continued. One board call, the planner once per message, the
+// the edit of the settling message, is saved, loaded and continued. No board model, the planner once per message, the
 // extractor once per reply: no further model call, no provider, no network. The single cases have their own tests
 // (r281_anchor_core, r281_contract_v2, r281_contract_settle); this one checks that they hold together in one campaign.
 // New mechanics: a Sollnachweis (on an older build the test says "not in this build").
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadProductContent, offeringRecover } from '../helpers.js';
+import { loadProductContent } from '../helpers.js';
 import { campaign, say, inject, outcomeOf, GO } from './patch8_lib.js';
 import { foldChat, messageEvents, rec } from '../../src/host.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
@@ -19,8 +19,7 @@ import { engineAt } from '../../tools/replay/replay.mjs';
 import * as Pruefer from '../../tools/replay/mechanical_invariants.mjs';
 import { boardListings, payBand } from './quest_fixture.js';
 
-// N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
-const content = offeringRecover(await loadProductContent());
+const content = await loadProductContent();
 payBand(content, 3, 90); // ADAPTED (Questarchitektur): the gold by the pay band of the level; this file's amounts (90/45) as fixed terms
 const E = await engineAt();
 const A = await import('../../src/v4/anchors.js').catch(() => null);
@@ -82,7 +81,7 @@ test('T16 (D1a acceptance): a new campaign reads the board, takes the contract v
     built();
     await withForce(QUIET, async () => {
         const g = await newCampaign();
-        // ---- 1. the board (T01, T03, TG01/TG03, ENT-351): one generator call, the variable slot from the same answer
+        // ---- 1. the board (T01, T03, TG01/TG03, ENT-351): the engine posts the notices
         await act(g, '*I go to the Guild hall and read the board*', GO(HALL, 'I go to the Guild hall'), { type: 'board.read', rank: null, quote: 'read the board' });
         const posted = g.chat.length - 1;
         await atHall(g, 'He reads the board.');

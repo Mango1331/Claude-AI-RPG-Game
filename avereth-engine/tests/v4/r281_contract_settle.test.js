@@ -22,24 +22,22 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { loadProductContent, offeringRecover } from '../helpers.js';
+import { loadProductContent } from '../helpers.js';
 import { campaign, say, hero, inject, outcomeOf, GO } from './patch8_lib.js';
 import { foldChat, messageEvents, rec } from '../../src/host.js';
-import { prepareGenerationAsync, LLM } from '../../src/v4/runtime.js';
+import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 import * as Guild from '../../src/v4/guild.js';
 import * as Validate from '../../src/validate.js';
 import * as Party from '../../src/party_rewards.js';
 import { buildContext } from '../../src/context.js';
 import { applyEvent } from '../../src/state.js';
-import { today } from '../../src/v4/domain.js';
-import { estimateTokens } from '../../src/util.js';
+
 import { setFactEvents } from '../../src/knowledge.js';
 import { engineAt } from '../../tools/replay/replay.mjs';
 import * as Pruefer from '../../tools/replay/mechanical_invariants.mjs';
 import { boardListings, namedPlaces, payBand } from './quest_fixture.js';
 
-// N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
-const content = offeringRecover(await loadProductContent());
+const content = await loadProductContent();
 // ADAPTED (Questarchitektur, research 09): the engine fixes the pay from its pay bands; the fixture's 90 gold for SEAL (level 3)
 payBand(content, 3, 90);
 const E = await engineAt();

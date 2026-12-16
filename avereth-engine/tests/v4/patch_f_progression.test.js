@@ -2,34 +2,26 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { loadProductContent } from '../helpers.js';
-import { bookBoard, defeatTally } from '../../src/v4/guild.js';
-import { boardFor } from '../../src/v4/runtime.js';
-import { startCampaign, materialise } from '../../src/engine.js';
+
+import { startCampaign } from '../../src/engine.js';
 import { applyEvent } from '../../src/state.js';
 import { skillCostAmount } from '../../src/passives.js';
-import { Dice } from '../../src/rng.js';
+
 import { worldPanel } from '../../src/display.js';
 import { itemProfile } from '../../src/v4/items.js';
 import { resolveCommands } from '../../src/v4/commands.js';
-import { setFactEvents } from '../../src/knowledge.js';
+
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
-import { buildContext } from '../../src/context.js';
-// (removed with the Board generator: generateBoard)
-import { validateState } from '../../src/validate.js';
+
+
 import { scaleCreature } from '../../src/npcgen.js';
 import { runCommands } from '../../src/commands.js';
 import { campaign, say, inject, outcomeOf } from './patch8_lib.js';
-import { boardPlaceEvents } from '../../src/v4/known.js';
 
-import { populationsOf, populationOf } from '../../src/v4/population.js';
-import { huntCredit } from '../../src/v4/guild.js';
-import { asParsed } from './adapted/answer.js';
-import { parseExtraction, worldVocab } from '../../src/v4/extract.js';
-import { toJsonLines } from '../../tools/extract_adapter.mjs';
 const c = await loadProductContent();
 const fixture = JSON.parse(fs.readFileSync(new URL('./fixtures/run13_boards.json', import.meta.url)));
 const copy = structuredClone;
-const ranges = [[1, 1], [4, 7], [8, 11], [12, 14], [1, 3]];
+
 function state() {
     const s = copy(fixture.states[8]);
     s.guild.boards = {};
@@ -37,29 +29,6 @@ function state() {
     // These tests cover ordinary world hunts, not Dungeon population selection.
     for (const p of Object.values(s.places)) delete p.dungeon;
     return s;
-}
-const need = s => ({ branch: 'loc.glassmere', rank: 'Novice', day: Math.floor(s.clock.minute / 1440) + 1, have: [], missing: 5, c: true, profile: 'hunt_clear', progression: true });
-function listings() {
-    return ranges.map(([min, max], i) => ({
-        title: `Cull the mire wolves ${i}`, client: 'local herders', rank: 'Novice', level: min, qtype: i === 0 ? 'minor' : 'standard', payout_gold: 50 + i * 25,
-        task: `Cull ${i ? 2 : 1} feral wolves at Mire Pasture ${i}.`, desired_end_state: `The ${i ? 2 : 1} feral wolves at Mire Pasture ${i} are defeated.`,
-        objectives: [{ verb: 'DEFEAT', what: 'feral wolves', qty: i ? 2 : 1, unit: null, where: `Mire Pasture ${i}` }], proof: [],
-        habitat: { species: 'feral wolf', anchor: 'wolf', min_level: min, max_level: max },
-    }));
-}
-const parse = (s, ls = listings(), n = need(s)) => parseBoard(JSON.stringify({ listings: ls }), c, n, s);
-function booked() {
-    const s = state(), events = [], base = copy(s), n = need(s), r = parse(s);
-    assert.equal(r.listings?.length, 5, JSON.stringify(r));
-    const emit = e => { events.push(copy(e)); applyEvent(s, e); };
-    bookBoard(s, c, n, r.listings, emit);
-    return { s, base, events, emit, quests: Object.values(s.quests).filter(q => q.hunt) };
-}
-function beast(s, emit, at, id = 'mon.test', more = {}) {
-    emit({ t: 'entity.created', d: { entity: { id, kind: 'creature', name: null, species: 'feral wolf', anchor: 'wolf', status: 'alive', descriptors: ['feral wolf'], location: s.places[at]?.realm || s.scene.location, at, ...more } } });
-    s.scene.at = at;
-    materialise(s, c, Dice.from(s), emit, id);
-    return s.entities[id];
 }
 
 test('F progression (B1 .130): world progression is the current rule, no campaign switch; the start names its build', () => {

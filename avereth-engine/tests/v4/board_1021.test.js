@@ -9,18 +9,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadContent, ROOT } from '../helpers.js';
-import { foldChat, rec } from '../../src/host.js';
-import { prepareGenerationAsync } from '../../src/v4/runtime.js';
-// (removed with the Board generator: boardRequest, parseBoard)
+import { foldChat } from '../../src/host.js';
+
 import { loreKeys } from '../../src/context.js';
 import { loadLorebook, activate } from '../../tools/wi_sim.mjs';
 
 const content = await loadContent();
 const fx = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/v4/live_1021.json'), 'utf8'));
-const NEED = { branch: 'loc.alderwatch', rank: 'Novice', missing: 5, day: 1, have: [], c: true };
+
 const state = () => foldChat(fx.messages.map((m) => structuredClone(m))).state;
-const answer = (v) => JSON.stringify(v);
-const SKELETONS = /Skeletons/;
 
 test('World Info 21.10: in the Guild hall the Lore Bridge names realm, town and hall, so the town\'s entries activate there as well; at the board the Guild and board entries stay in the budget', () => {
     const s = state();

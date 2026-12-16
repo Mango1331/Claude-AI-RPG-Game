@@ -10,20 +10,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
-import { loadProductContent, offeringRecover } from '../helpers.js';
+import { loadProductContent } from '../helpers.js';
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { worldPanel } from '../../src/display.js';
 import { contractReady } from '../../src/v4/guild.js';
 import { runCommands } from '../../src/commands.js';
 import { buildContext } from '../../src/context.js';
 import { journeyReady } from '../../src/v4/catalog.js';
-import { boardFor } from '../../src/v4/runtime.js';
+
 import { campaign, say, inject, GO } from './patch8_lib.js';
 import { rec } from '../../src/host.js';
 import { boardListings } from './quest_fixture.js';
 
-// N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
-const content = offeringRecover(await loadProductContent());
+const content = await loadProductContent();
 const R = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user23_originals.json.gz', import.meta.url)))).records;
 const Q = 'quest.check_the_verge_boundary_stone';
 const at = (k) => structuredClone(R[k].state);
@@ -141,11 +140,3 @@ test('R1: READY, open again, READY again – each READY told once, the story\'s 
         assert.match(quests(g.state()), /Outcome achieved: the seal is back with Alaric/);
     } finally { content.rules.pulse.force = was; }
 });
-
-// ------------------------------------------------------------------------------------------------ S14 start board
-const board = async (answers) => {
-    const s = at('m11'), need = boardFor(s, content, R.m11.commands || [{ seq: 1, type: 'board.read' }], { c: true });
-    let n = 0; const b = await generateBoard(async () => answers[Math.min(n++, answers.length - 1)], s, content, need);
-    return { calls: n, titles: b.listings.map((l) => l.title), failed: b.failed || null };
-};
-const edited = (fn) => { const v = JSON.parse(R.m11.answers[0]); fn(v); return JSON.stringify(v); };

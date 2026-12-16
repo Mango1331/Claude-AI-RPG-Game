@@ -6,8 +6,6 @@
 //   K14-M    "Cull one arthropod": grey-green shell dam arthropod (body plan arthropod), K14 0/1; the one on another body
 //            plan stays apart
 //   R-46     "Cowling Stag" (stag): a "young stag" the extractor stated adult (T10), K14 0/1
-//   Gebietsfälle (N4 B): notice grounds that name a town's countryside or none (M-59, X-D, M-51-T1, K13-R) lie in that
-//            countryside; another landscape it names (R-46 "north of Willow Ford") or another land's town stays apart.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -64,28 +62,7 @@ test('R-46: a "young stag" the extractor stated adult counts for "Cowling Stag" 
     assert.equal(verge + gorse, 3);
 });
 
-test('Gebietsfälle (N4 B): a ground that names a town\'s countryside, or no parent, lies in that countryside; another landscape stays apart', () => {
-    const cases = [
-        ['M-59', 'loc.alderwatch', 'the barley fields of the Alderwatch countryside', 'loc.alderwatch.umland'],
-        ['X-D-31103', 'loc.glassmere', 'sandpit scrub off the Millbrook track in the Glassmere countryside', 'loc.glassmere.umland'],
-        ['X-D-31103', 'loc.glassmere', 'fen reedbeds south of the eel sheds, Glassmere countryside', 'loc.glassmere.umland'],
-        ['M-51-T1', 'loc.ashbridge', 'the reed banks of Reedlow Ford on the mill stream', 'loc.ashbridge.umland'],
-        ['K13-R', 'loc.glassmere', 'the Highfold woods', 'loc.glassmere.umland'],
-        ['R-46', 'loc.ashbridge', 'the millrace pond below the Ashbridge watermill', 'loc.ashbridge.umland'],
-        ['K13-W', 'loc.alderwatch', 'the Old Toll Shrine on the west road from Alderwatch', 'loc.alderwatch.umland'],
-        ['R-46', 'loc.ashbridge', 'the hazel coppice wood north of Willow Ford', 'realm.duskreach'],
-        ['R-46', 'loc.ashbridge', 'Tanner cellar, Glassmere', 'realm.duskreach'],
-    ];
-    for (const [run, branch, where, parent] of cases) {
-        const s = structuredClone(end(run));
-        // the state before the notice was booked: without its ground
-        for (const id of Object.keys(s.places)) if (s.places[id].name === where) delete s.places[id];
-        const g = huntGround(s, { branch }, where);
-        assert.equal(g.fresh?.parent, parent, `${run}: ${where}`);
-    }
-});
-
-test('M-59 Gebietsfall: on the ground the board books now, the boars he killed in the Alderwatch countryside count (K14: 1/3)', () => {
+test('M-59 Gebietsfall: under the correct countryside, the boars he killed in the Alderwatch countryside count (K14: 1/3)', () => {
     const s = structuredClone(end('M-59'));
     const q = 'quest.boars_in_the_barley';
     assert.equal(tally(s, q).done, 1, 'as recorded: the ground under the land');

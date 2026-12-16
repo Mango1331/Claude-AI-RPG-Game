@@ -45,7 +45,7 @@ window.render = data => {
         draftText(label) { calls.push(['draft', label]); return true; } };
     const memory = data.remount ? window.memory : (window.memory = {});
     const api = { ...data, trade, content, memory };
-    for (const verb of ['action', 'notify', 'open', 'close', 'go', 'typed']) api[verb] = (...args) => { calls.push([verb, ...args]); return true; };
+    for (const verb of ['action', 'notify', 'open', 'close', 'go', 'typed', 'command']) api[verb] = (...args) => { calls.push([verb, ...args]); return true; };
     const before = JSON.stringify(data.state);
     questPin(document.querySelector('#pin'), api);
     mountGuild(document.querySelector('#book'), api);
@@ -432,4 +432,39 @@ test('Stage counter · fittings, filters, quantity, speech, stale stamp and real
         }
         assert.deepEqual(errors,[]);
     } finally {await browser.close();}
+});
+
+test('Stage guild · an active escort offers the bound traveller once and changes its destination', { skip }, async () => {
+    const { registered, listed } = await import('../v4/chain_lib.js');
+    const { applyEvent } = await import('../../src/state.js');
+    const { worldView, FAMILIES, bookOffer } = await import('../../src/v4/quests/index.js');
+    const { watchWindows } = await import('../../src/v4/objectives.js');
+    const { acceptContract } = await import('../../src/v4/guild.js');
+    const { nativeAction } = await import('../../src/v4/native_actions.js');
+    const { questsModel } = await import('../../src/ui/model/panes.js');
+    const { today } = await import('../../src/v4/domain.js');
+    const { g } = await registered({ board: null });
+    const state = g.state();
+    const need = { branch: listed(g)[0].source.branch, rank: 'Novice', day: today(state) };
+    const offer = FAMILIES.find(f => f.id === 'escort').offers(worldView(state, content, need))[0];
+    const watch = watchWindows(state, content, e => emit(e));
+    const emit = e => { applyEvent(state, e); watch(e); };
+    const { id } = bookOffer(state, content, need, { ...offer, family: 'escort' }, 'quest.test_escort', emit);
+    const q = state.quests[id];
+    assert.ok(acceptContract(state, content, q, emit).ok);
+    const browser = await pw.chromium.launch({ executablePath });
+    try {
+        const { render, page, click, calls } = await setup(browser);
+        await render({ state, chat: g.chat }, 'quests', id);
+        await click(/Mitnehmen/);
+        const [[verb, command]] = await calls();
+        assert.equal(verb, 'command');
+        assert.match(command, /^#field guide npc\./);
+        const result = nativeAction(state, content, command);
+        result.events.forEach(e => applyEvent(state, e));
+        assert.equal(nativeAction(state, content, command).events.length, 0);
+        await render({ state, chat: g.chat }, 'quests', id);
+        assert.equal(await page.getByRole('button', { name: /Mitnehmen/ }).count(), 0);
+        assert.equal(questsModel(state, content).find(x => x.id === id).target, q.objectives[0].to);
+    } finally { await browser.close(); }
 });

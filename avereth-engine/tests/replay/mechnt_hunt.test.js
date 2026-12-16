@@ -16,7 +16,7 @@ import { loadNaturtest } from '../../tools/replay/naturtest.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const E = await engineAt(path.resolve(root));
-const { goalText, defeatTally, huntTermsText } = await import(path.join(root, 'src/v4/guild.js'));
+const { defeatTally, huntTermsText } = await import(path.join(root, 'src/v4/guild.js'));
 const { buildContext } = await import(path.join(root, 'src/context.js'));
 const { buildCatalog } = await import(path.join(root, 'src/v4/catalog.js'));
 const { runCommands } = await import(path.join(root, 'src/commands.js'));
@@ -49,7 +49,7 @@ test('MECH-01 X-D-31103 #11: the clerk\'s contract memory at acceptance is the c
     assert.match(line, /the notice's one large adder nesting in the sunny gravel by the milestones .* is only where they were seen, not a condition/);
 });
 
-test('MECH-01 X-D-31103 and K13-W: quest memory, catalog, board and quest panel state the count rule as the terms', () => {
+test('MECH-01 X-D-31103 and K13-W: quest memory, catalog and quest panel state the count rule as the terms', () => {
     for (const [id, qid, kind] of [['X-D-31103', VIPER, 'adder'], ['K13-W', LYNX, 'lynx']]) {
         const s = folded(id);
         const q = s.quests[qid];
@@ -60,8 +60,6 @@ test('MECH-01 X-D-31103 and K13-W: quest memory, catalog, board and quest panel 
         const info = buildCatalog(s, E.content, { c: true }).quests.find((x) => x.id === qid).info;
         assert.match(info, new RegExp(`desired outcome: 1 kill — counts: grown ${kind} kind[^·]*; its notice is only where they were seen, not a condition`), id);
         assert.doesNotMatch(info, /desired outcome: 1 (?:one large adder|a scarred old lynx)/, id);
-        // the board shows it before he takes it (a989a370: only "(1) · 1 kills total · …")
-        assert.match(goalText(s, E.content, { ...q, status: 'listed' }, { board: true, danger: true }), new RegExp(`^ \\(1\\) · counts: grown ${kind} kind, level 1\\+, killed in his fights anywhere in \\w+ countryside · 1 kills total`), id);
         const panel = runCommands(s, E.content, `#quest ${q.title}`).panels.join('\n');
         assert.match(panel, new RegExp(`\\nCounts: grown ${kind} kind, level 1\\+, killed in his fights anywhere in \\w+ countryside; the notice's `), id);
     }

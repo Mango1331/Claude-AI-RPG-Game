@@ -7,19 +7,11 @@ import { contractReady } from '../../src/v4/guild.js';
 import { applyEvent } from '../../src/state.js';
 import { deliveryStatus } from '../../src/v4/delivery.js';
 import { resolveCommands } from '../../src/v4/commands.js';
-import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
+ // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 
 const content = await loadProductContent();
 const base = (await campaign(content)).state();
 const original = JSON.parse(fs.readFileSync(new URL('./fixtures/run10_satchel.json', import.meta.url)));
-const need = { branch: 'loc.alderwatch', rank: 'Novice', missing: 5, have: [], day: 1, c: true };
-const obj = (verb, what, qty, where) => ({ verb, what, qty, unit: null, where });
-const listing = (title, objectives, more = {}) => ({ title, client: 'local residents', task: null, rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 30, desired_end_state: title, objectives, proof: [], ...more });
-const hunt = (name, qty = 1) => listing(name, [obj('DEFEAT', 'feral wolf', qty, 'the west pasture')]);
-const delivery = name => listing(name, [obj('DELIVER', 'sealed medicine parcel', 1, 'Gretha at Thornhollow')]);
-const dungeon = () => listing('Clear Old Crown Catacombs', [obj('DEFEAT', 'restless skeletons', null, 'Old Crown Catacombs, level 1')], { task: 'Clear level 1 of Old Crown Catacombs. Danger: groups of foes; solo entry is risky.' });
-const board = () => [hunt('Wolf at pasture'), hunt('Beasts near mill', 2), delivery('Medicines'), delivery('Ledger'), dungeon()];
-const parse = (listings, s = base, n = need) => parseBoard(JSON.stringify({ listings }), content, n, s);
 
 function delivered() {
     const s = structuredClone(base), f = structuredClone(original);

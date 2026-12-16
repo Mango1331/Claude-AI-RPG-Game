@@ -45,13 +45,11 @@ test('typed role is independent of display where and survives JSON',()=>{
 });
 
 import fs from 'node:fs';
-import { bookBoard } from '../../src/v4/guild.js';
-import { transferCargo } from '../../src/v4/delivery.js';
+
 // Package C (.132): original answers predate the population contract; the documented conversion (tools/replay/contract_c.mjs)
 import { contractValue } from '../../tools/replay/contract_c.mjs';
 const original = JSON.parse(fs.readFileSync(new URL('./fixtures/run12_e146.json',import.meta.url)));
-const boards = JSON.parse(fs.readFileSync(new URL('./fixtures/run12_boards.json',import.meta.url)));
-const need={branch:'loc.ashbridge',rank:'Novice',missing:5,have:[],day:1,c:true};
+
 test('original E146: six-body path becomes exactly three distant slot identities',()=>{
  const r=applyWorld(original.state,content,contractValue(original.raw, original.state, content),{msg:146,prose:'Three goblins stand beyond the crawl.'});
  const created=r.events.filter(e=>e.t==='entity.created' && e.d.entity.kind==='creature').map(e=>e.d.entity.id);

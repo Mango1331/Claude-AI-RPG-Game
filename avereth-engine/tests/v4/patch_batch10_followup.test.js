@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { loadProductContent } from '../helpers.js';
-// (removed with the Board generator: parseBoard)
 import { playerTurnV4 } from '../../src/v4/turn.js';
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { applyEvent } from '../../src/state.js';
@@ -19,7 +18,7 @@ const c = await loadProductContent();
 const fixture = JSON.parse(fs.readFileSync(new URL('./fixtures/batch10_followup.json', import.meta.url)));
 // ADAPTED MOCK (Arch-P3): the recorded states hold the old hunting model (a population on the hunting site itself, hunts
 // by place); carried over to the area model as the board would have booked them (tests/helpers/area_model.js)
-const boardState = withAreas(structuredClone(fixture.board.state));
+
 const lineageOf = (st, id) => { const o = []; for (let x = id; x; x = st.places[x]?.parent) o.push(x); return o; };
 const habitats = fixture.habitats.map((f) => ({ ...f, state: withAreas(structuredClone(f.state)) }));
 

@@ -1,11 +1,6 @@
 // .281 Etappe 12 Teil B – D1a: the contract v2 and the board (Fachplan D §3–§10, §14 D1a, §15 T01/T03/T05–T08/T15,
 // §17 O1-B/O2-B/O7-A, both supplements of 01.12.2026; Fachplan G §2; Fachplan E §D2; ENT-117/118/120/121/123–125).
-// Played through the product's host path where it matters (tests/v4/patch8_lib.js: scripted planner, extractor and Board
-// generator answers, seed 7), no provider, no network.
-//  1. The board: the variable slot holds a valid contract v2 from the same answer; an invalid one gives its slot to the
-//     fallback hunt of that answer; an invalid fallback leaves a board of four (.208); five notices beside a valid slot
-//     are refused; an answer without the slot is the count board; one generator call; the profile switch chooses only
-//     the profile of a new board (its prompt and shape); board-5.6.
+// Host path with scripted plan/extract and fixture offers on the engine board. No provider.
 //  2. Publication: the contract v2 is the existing contract object (no second stock), its anchors established or reused
 //     in the one stock before the contract that names them, a site unknown until the notice is read (event order), a
 //     thing only a reserved identity, the amounts fixed (T1 floor), level and type by the established danger (audit).
@@ -21,12 +16,12 @@
 // The contract v2 is new mechanics: a Sollnachweis (on an older build the tests say "not in this build").
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadProductContent, offeringRecover } from '../helpers.js';
+import { loadProductContent } from '../helpers.js';
 import { campaign, say, hero, inject, outcomeOf, GO } from './patch8_lib.js';
 import { foldChat, messageEvents, rec } from '../../src/host.js';
-import { prepareGenerationAsync } from '../../src/v4/runtime.js';
+
 import * as Guild from '../../src/v4/guild.js';
-import * as Runtime from '../../src/v4/runtime.js';
+
 import * as Validate from '../../src/validate.js';
 import { applyEvent } from '../../src/state.js';
 import { today } from '../../src/v4/domain.js';
@@ -35,8 +30,7 @@ import { engineAt } from '../../tools/replay/replay.mjs';
 import * as Pruefer from '../../tools/replay/mechanical_invariants.mjs';
 import { boardListings, namedPlaces } from './quest_fixture.js';
 
-// N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
-const content = offeringRecover(await loadProductContent());
+const content = await loadProductContent();
 const E = await engineAt();
 const T = await import('../../src/v4/contract_terms.js').catch(() => null);
 const OB = await import('../../src/v4/objectives.js').catch(() => null);
@@ -58,7 +52,7 @@ const board = (variable, fallback = hunt(4), listings = [hunt(1), hunt(2), hunt(
 const slipOf = (s, q) => s.objects[`obj.slip.${q.id.replace(/^quest\./, '')}`];
 const marks = (s, q) => (slipOf(s, q)?.marks || []).map((m) => m.text);
 
-/** A registered, strong Alaric whose Board generator answers g.boardAnswer (precondition ends at g.from). */
+/** A registered, strong Alaric with scripted family offers (precondition ends at g.from). */
 async function member(answer) {
     const g = await campaign(content);
     inject(g, [{ t: 'guild.registered', d: { rank: 'Novice', branch: 'loc.alderwatch', power_rank: 'F' } }]);
@@ -72,11 +66,7 @@ async function member(answer) {
     return g;
 }
 /** A player message with these settings (the switch). */
-async function sayWith(g, settings, text, ...commands) {
-    g.chat.push({ mes: text, is_user: true, is_system: false, extra: {} });
-    g.plans = [JSON.stringify({ commands: commands.map((c, i) => ({ seq: i + 1, ...c, quote: c.quote || text.replace(/\*/g, '') })) })];
-    return prepareGenerationAsync(g.chat, g.content, { type: 'normal', settings: { planner: true, ...settings }, llm: g.llm });
-}
+
 const readBoard = (g) => say(g, '*I go to the Guild hall and read the board*', GO(HALL, 'I go to the Guild hall'), { type: 'board.read', rank: null, quote: 'read the board' });
 const atHall = (g, prose = 'He reads the board.') => g.reply(prose, { expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [] });
 const v2Of = (g) => Object.values(g.state().quests).find((q) => q.terms_v === 2 && !!q.anchors?.site);

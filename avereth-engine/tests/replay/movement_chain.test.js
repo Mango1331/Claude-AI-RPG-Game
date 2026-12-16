@@ -175,6 +175,16 @@ test('A4 M59/M60 as played: paying for the private tub is no step – the privat
     hard(o, archivedReport(U24[60]));
 });
 
+// The engine posts the notices on arrival. Only atlas nodes booked by the Guild
+// may be new. No room can disappear, be renamed as a new id or be created by the story.
+function checkHallPlaces(before, after) {
+    for (const id of Object.keys(before.places)) assert.ok(after.places[id], id);
+    for (const p of Object.values(after.places)) if (!before.places[p.id]) {
+        assert.equal(p.by, 'guild', p.name);
+        assert.ok(p.atlas && p.kind !== 'interior', p.name);
+    }
+}
+
 // ------------------------------------------------------------------------------------------------ User22 M7/M8 (A5, A8/T12)
 const counter = async (report, prose = U22[8].mes) => {
     const t = await playTurn(U22.slice(0, 7), U22[7], prose, { extract: [EXTRACT(report)] });
@@ -199,7 +209,7 @@ test('A5 a back room the story took him into from the counter: Arch-Paket 2 the 
     // of an ordinary building is the story's, not a place: he is in the guild hall, no place is made, the registration
     // still runs (the synthetic archivist's person.new lacks its ref and is refused as schema under either rule)
     assert.equal(o.state.scene.at, before.scene.at);
-    assert.equal(Object.keys(o.state.places).length, Object.keys(before.places).length, 'no place for the records room');
+    checkHallPlaces(before, o.state);
     assert.ok(o.state.offers?.['offer.registration'], 'the registration runs');
     hard(o, report);
 });
@@ -737,10 +747,6 @@ test('E2 review: a rockfall told at the back of the den – Arch-Paket 2: an obs
 const DEN_MOUTH = { new: { name: 'wolf den mouth in the hillside', kind: 'site', parent: HABITAT } };
 const REACH_DEN = (extra = {}) => [PLAN([{ seq: 1, type: 'go', to: { scene: 'the den mouth upslope' }, relation: 'reach', mark: DEN_SIGN, quote: 'i walk into the den', ...extra }])];
 const ONE_CALL = { plan: ['plan'], extract: ['extract'] };
-// .287 GPT-287-01: the User22 prefix (built before .287) has him in the Ashbridge hall without the board of the day; on
-// Ruleset 2 the engine asks for it once before the story there (runtime.js arrivalBoard, standing), here unscripted: it
-// fails, is told not confirmed and is not asked again that day – the movement under test is the same
-const HALL_CALL = { plan: ['plan', 'board'], extract: ['extract'] };
 const blockOf = (t) => t.prep?.context?.text || '';
 
 test('A1b contract: P reach + mark, X realizes / arrived:false / at – the den mouth with its slab and way in, a GOES line, no repeat call (synthetic P/X)', async () => {
@@ -999,7 +1005,7 @@ test('A5 contract P – the counter as a way he chose (reach {scene}): reached w
     report.expected = { ...report.expected, 1: { arrived: true } };
     const t = await playTurn(U22.slice(0, 7), U22[7], U22[8].mes, { plan: [PLAN(commands)], extract: [EXTRACT(report)] });
     const o = await observe(t.chat, t.x);
-    assert.deepEqual(t.asked, HALL_CALL, 'AK5: the receipt of a step to a focus he reached where he is asks no repair');
+    assert.deepEqual(t.asked, ONE_CALL, 'AK5: the receipt of a step to a focus he reached where he is asks no repair');
     // Arch-P5 (category B): the local step (auth.local reach with the focus "the counter") was the removed local approach
     assert.equal(o.state.scene.at, before.scene.at, 'no place of its own for the counter');
     assert.deepEqual(o.record.end?.missed ?? [], []);
@@ -1564,14 +1570,13 @@ test('E4a room protection (§3.2, X rule §3.6/1, §5.3; review continuity-0) �
     // no rooms of an ordinary building): all of them are the hall
     const before = foldChat(U22, 7).state;
     const HALL = before.scene.at;
-    const places = Object.keys(before.places).length;
     const room = async (go, prose, report) => {
         const t = await playTurn(U22.slice(0, 7), `*${go.quote}*`, prose, { plan: [PLAN([go])], extract: [EXTRACT(report)] });
         return observe(t.chat, t.x);
     };
     const inTheHall = (o, what) => {
         assert.equal(o.state.scene.at, HALL, what);
-        assert.equal(Object.keys(o.state.places).length, places, `${what}: no room of its own`);
+        checkHallPlaces(before, o.state);
         assert.deepEqual(o.record.end?.missed ?? [], [], what);
     };
     const CELLAR = { new: { name: 'the cellar', kind: 'interior', parent: HALL } };
@@ -1616,7 +1621,7 @@ test('E4a global scene (§5.1 strictly): in a reply of the planner path that rep
         report.deltas = [{ scene: null, seq: 1, type: 'arrive', at: before.scene.at, evidence: 'Ink first' }, ...report.deltas.map((d) => ({ ...d, seq: d.seq + 1 }))];
         const t = await playTurn(chat, U22[7], U22[8].mes, { extract: [EXTRACT(report)] });
         const o = await observe(t.chat, t.x);
-        assert.deepEqual(t.asked, ruleset === 2 ? HALL_CALL : ONE_CALL);
+        assert.deepEqual(t.asked, ONE_CALL);
         assert.equal(o.state.scene.at, before.scene.at);
         // Arch-P5 (category B): the narrated standpoint (scene.focus) and its refusal expected:standpoint_evidence in Ruleset 1 –
         // standpoints removed (§13.3.3)
@@ -1704,7 +1709,7 @@ test('E4a approachOf (§3.1): on the planner path of Ruleset 2 the approach is o
         const t = await playTurn(chat, '*i walk up to the counter*', prose, { plan: [PLAN([{ seq: 1, type: 'go', to: { scene: 'the counter' }, quote: 'i walk up to the counter' }])], extract: [EXTRACT(report)] });
         const o = await observe(t.chat, t.x);
         const auth = outcomeOf(t).auth, label = `Ruleset ${ruleset}, ${report === mill ? 'a walk to the mill' : 'the counter'}`;
-        assert.deepEqual(t.asked, ruleset === 2 ? HALL_CALL : ONE_CALL, label);
+        assert.deepEqual(t.asked, ONE_CALL, label);
         if (ruleset === 2) assert.equal(auth.approach, undefined, `${label}: until E4a the same step also as auth.approach`);
         // Arch-P5 (category B): Ruleset 2's local approach to the counter's standpoint (auth.local) – no longer recorded (Paket 3: a
         // way within the place he is in books nothing, standpoints removed); Ruleset 1's approach of before (auth.approach.focus

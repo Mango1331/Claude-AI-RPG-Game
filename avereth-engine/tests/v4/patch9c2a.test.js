@@ -1,10 +1,9 @@
 // Product-path acquisition, retry and async races. Scripted LLM responses exercise the same runtime as the host.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
-import { loadContent, loadProductContent, ROOT } from '../helpers.js';
-import { campaign, say, inject, lastUser, outcomeOf, progressionBoard } from './patch8_lib.js';
+
+import { loadContent, loadProductContent } from '../helpers.js';
+import { campaign, say, inject, lastUser, outcomeOf } from './patch8_lib.js';
 import { prepareGenerationAsync, processReplyAny, perfSummary } from '../../src/v4/runtime.js';
 import { rec, foldChat, setRec } from '../../src/host.js';
 import { humanSheet, scaleCreature } from '../../src/npcgen.js';

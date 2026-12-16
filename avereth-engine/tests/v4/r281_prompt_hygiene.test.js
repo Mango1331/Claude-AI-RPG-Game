@@ -11,7 +11,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadProductContent } from '../helpers.js';
 import { campaign } from './patch8_lib.js';
-// (removed with the Board generator: boardRequest)
 import { extractorSystem } from '../../src/v4/extract.js';
 import { plannerSystem } from '../../src/v4/planner.js';
 import { interpreterSystem, EXAMPLE_MESSAGES } from '../../src/v4/interpret.js';

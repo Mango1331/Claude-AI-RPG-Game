@@ -143,8 +143,6 @@ test('F60-3 an explicit recipient role is not replaced by another institutional 
     run(s, [c]); assert.equal(q.deliveries?.length || 0, 0);
 });
 
-const listing = what => ({ title: 'Courier test', client: 'Brenna', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 40, task: `Deliver ${what} to Brenna at Quarry Depot.`, desired_end_state: `${what} reaches Brenna at Quarry Depot.`, objectives: [{ verb: 'DELIVER', what, qty: 1, unit: null, where: 'Brenna at Quarry Depot' }], proof: [] });
-const board = (s, what) => parseBoard(JSON.stringify({ listings: [listing(what)] }), content, { c: true, rank: 'Novice', missing: 1, branch: s.scene.location, have: [] }, s);
 test('F60-4 no physical cargo always means no physical delivery, even for old abstract objectives', () => {
     for (const what of ['sealed ledger', 'a spoken warning about the flood']) {
         const s = scene(); s.objects = {}; s.quests.q.objectives[0].what = what; s.quests.q.ready = true;

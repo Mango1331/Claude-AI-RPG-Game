@@ -8,8 +8,6 @@ import {fileURLToPath} from 'node:url';
 import {engineAt, goldEngine} from '../../tools/replay/replay.mjs';
 import {recording} from '../../tools/gold/convert.mjs';
 import {actionPrefix} from '../../src/action_input.js';
-import {parseInitialBoard} from '../../src/v4/guild.js';
-import {boardFor} from '../../src/v4/runtime.js';
 import {toJsonLines} from '../../tools/extract_adapter.mjs';
 import {habitatOf} from '../../src/v4/population.js';
 const root=fileURLToPath(new URL('../../',import.meta.url));
@@ -69,14 +67,6 @@ test('User18 M21/M23/M29/M32: original tactical conversations reach narration, o
         if (i===21) assert.match(actions,/east gate.*he stays at Adventurers' Guild hall/);
         if (i===23) assert.match(actions,/No change to terms/);
     }
-});
-test('User18: only redundant locations pass the original board schema',()=>{
-    const state=host.foldChat(messages,13).state;
-    const need=boardFor(state,content,[{seq:1,type:'board.read',rank:null}],{c:true});
-    const first=JSON.parse(answers[13][1].content);
-    assert.equal(parseInitialBoard(JSON.stringify(first),content,need,state).listings.length,4);
-    for(const l of first.listings) if(l.habitat) l.habitat.place='Elsewhere';
-    assert.ok(!(parseInitialBoard(JSON.stringify(first),content,need,state).listings?.length>=4));
 });
 test('User18 T10 and T11: four actual identities, no duplicate after observing and reloading',async()=>{
     const chat=structuredClone(messages.slice(0,29));

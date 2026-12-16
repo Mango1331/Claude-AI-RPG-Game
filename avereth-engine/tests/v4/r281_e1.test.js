@@ -25,11 +25,9 @@ import { Dice } from '../../src/rng.js';
 import { bindPartyEquipment } from '../../src/party.js';
 import { lootEvents } from '../../src/v4/loot.js';
 import { validateState } from '../../src/validate.js';
-import { bookBoard } from '../../src/v4/guild.js';
-import { questXp } from '../../src/progression.js';
+
 import * as Items from '../../src/v4/items.js';
-import * as Living from '../../src/v4/living.js';
-import { campaign, inject, CATA } from './patch8_lib.js';
+
 import { engineAt } from '../../tools/replay/replay.mjs';
 import * as Pruefer from '../../tools/replay/mechanical_invariants.mjs';
 
@@ -164,13 +162,3 @@ test('E1-N1 (ENT-170): no second set and no upgrade: a later meeting, a Level ga
     assert.deepEqual(loot.map((o) => o.profile), [sheet.equipment.weapon.profile, sheet.equipment.armor.profile]);
     assert.deepEqual(loot.map((o) => o.name), [`E-Rank ${sheet.equipment.weapon.name}`, `E-Rank ${sheet.equipment.armor.name}`]);
 });
-
-// ------------------------------------------------------------------------------------------------ 3. W3-a
-const CLEAR = (level, qtype, title = 'Skeletons in the Upper Galleries') => ({ title, client: 'Temple Wardens of Alderwatch', rank: 'Novice', level, qtype, payout_gold: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] });
-const HUNT = { title: 'Rats in the Mill', client: 'the miller', rank: 'Novice', level: 3, qtype: 'standard', payout_gold: 40, task: 'Kill the rats in the mill.', desired_end_state: 'The rats in the mill are dead.', objectives: [{ verb: 'DEFEAT', what: 'giant rats', qty: 3, unit: null, where: 'the old mill' }], proof: [] };
-const NEED = { branch: 'loc.alderwatch', rank: 'Novice', missing: 1, day: 1, have: [], c: true };
-function book(s, listings) {
-    const events = [];
-    bookBoard(s, content, NEED, listings, (e) => { events.push(e); applyEvent(s, e); });
-    return events.filter((e) => e.t === 'quest.created').map((e) => e.d.quest);
-}

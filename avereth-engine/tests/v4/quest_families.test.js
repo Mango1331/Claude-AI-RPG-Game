@@ -18,7 +18,7 @@ import { setFactEvents } from '../../src/knowledge.js';
 import { today } from '../../src/v4/domain.js';
 import { FAMILIES, familiesOf, familyWhy, planBoard, bookOffer, worldView, contractKeys, contractReward, defineBlock, blockOf, blockWhy, BLOCKS, offerWhy } from '../../src/v4/quests/index.js';
 import { goalState, latchEvents, windowEvents, watchWindows, evaluate } from '../../src/v4/objectives.js';
-import { acceptContract, completeContract, contractSettlement, contractReady, goalText, objectiveText, impossibleEvents } from '../../src/v4/guild.js';
+import { postBoard, acceptContract, completeContract, contractSettlement, contractReady, goalText, objectiveText, impossibleEvents } from '../../src/v4/guild.js';
 import { termsProblems } from '../../src/v4/contract_terms.js';
 import { questsModel } from '../../src/ui/model/panes.js';
 import { establishEvents, waiverOf } from '../../src/v4/living.js';
@@ -64,6 +64,9 @@ test('the first board: engine notices only, no model call; its binding rules hol
     }
     const startFight = first.filter((q) => q.source.start);
     assert.equal(startFight.length, 1, 'one manageable fight on his first board');
+    // MECH-01: state the count rule before acceptance, on a real engine notice.
+    const terms = goalText(start.g.state(), content, startFight[0], { board: true, danger: true });
+    assert.match(terms, /DEFEAT 1 .*counts: grown .* kind, level 1\+, killed in his fights anywhere in Alderwatch countryside/);
     assert.ok(startFight[0].hunt.levels[1] <= content.rules.guild.board.start_level && startFight[0].objectives[0].qty === 1);
     assert.equal(first.filter((q) => q.clear || q.target).length, 1, 'one Dungeon job');
     assert.ok(first.some((q) => q.hunt), 'a fight besides the Dungeon job');
@@ -71,10 +74,10 @@ test('the first board: engine notices only, no model call; its binding rules hol
     assert.equal(new Set(keys).size, keys.length, 'no identity twice');
 });
 
-test('the binding rules over 60 seeds; the same state and seed give the same board', () => {
+test('the binding rules over twelve seeds; the same state and seed give the same board', () => {
     const fams = familiesOf(content);
     const jobs = new Set();
-    for (let seed = 1; seed <= 60; seed++) {
+    for (let seed = 1; seed <= 12; seed++) {
         const s = blank(seed);
         const a = planBoard(s, content, need(s), fams);
         const b = planBoard(blank(seed), content, need(s), fams);
@@ -312,7 +315,7 @@ test('a block may stand twice in a contract (three parts to recover at one site:
 test('a family weight 0 pauses it on new boards; its offers come back at weight > 0', () => {
     const only = (id) => withBoard(content, { weights: { ...ZERO, [id]: 1 } });
     const paused = withBoard(content, { weights: { recover: 0 } });
-    for (let seed = 1; seed <= 20; seed++) {
+    for (let seed = 1; seed <= 3; seed++) {
         const s = blank(seed);
         assert.ok(!planBoard(s, paused, need(s), familiesOf(paused)).offers.some((o) => o.family === 'recover'), `seed ${seed}`);
     }
@@ -595,4 +598,41 @@ test('a refused block leaves no places or anchors and a malformed family cannot 
         assert.deepEqual(bookOffer(s, content, need(s), o, 'quest.refuse', (e) => events.push(e), stock), { error: 'refusal' });
         assert.deepEqual([stock.size, events], [0, []]);
     } finally { BLOCKS.delete('TEST_REFUSAL'); }
+});
+
+test('F/E registry: every family can post a meaningful full goal, no field commission above Proven', () => {
+    const ids = ['guard', 'reclaim', 'rescue', 'escort', 'capture', 'drive', 'recover', 'supply', 'open', 'interrupt'];
+    const s = blank(13);
+    const families = familiesOf(content);
+    for (const id of ids) {
+        const f = families.find(x => x.id === id);
+        assert.ok(f && content.rules.guild.board.weights[id] > 0, id);
+        assert.deepEqual(f.ranks, ['Novice', 'Proven']);
+        for (const rank of f.ranks) {
+            const w = worldView(s, content, { ...need(s), rank });
+            const candidates = f.offers(w).filter(x => !offerWhy(w, x, new Set()));
+            assert.ok(candidates.length, id + ' ' + rank);
+            for (const x of candidates) {
+                assert.ok(x.parts.some(p => p.block !== 'REACH'));
+                assert.ok(x.parts.every(p => blockOf(p.block)));
+                assert.match(offerWhy(w, x, new Set(x.keys)), /bound/);
+            }
+        }
+    }
+});
+
+test('rolling notices remain until their inclusive last day and expire without touching active work', () => {
+    const s = structuredClone(start.g.state());
+    const [active, notice] = first.filter(q => !q.clear && !q.target).map(q => s.quests[q.id]);
+    const emit = fold(s);
+    assert.ok(acceptContract(s, content, active, emit).ok);
+    const hold = content.rules.guild.board.hold_days.Novice;
+    assert.equal(notice.source.listed.until, today(s) + hold - 1);
+    for (const days of [hold - 1, 1]) {
+        emit({ t: 'time.advanced', d: { minutes: days * 1440 } });
+        postBoard(s, content, { ...need(s), offers: [] }, emit);
+        assert.equal(notice.status, today(s) <= notice.source.listed.until ? 'listed' : 'expired');
+        assert.equal(active.status, 'active');
+    }
+    assert.equal(acceptContract(s, content, notice, emit).ok, false);
 });

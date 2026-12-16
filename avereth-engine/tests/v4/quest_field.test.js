@@ -20,13 +20,18 @@ const { g } = await registered({ board: null });
 const branch = listed(g)[0].source.branch;
 const base = g.state();
 const hall = base.scene.at;
-function scenario(family, seed = 42, rank = 'Novice', edit = null) {
+function scenario(family, seed = 42, rank = 'Novice', edit = null, tiers = null) {
     const s = structuredClone(base);
     s.rng.seed = seed;
     const initial = structuredClone(s);
     const events = [];
     const watch = watchWindows(s, content, e => emit(e));
-    const emit = e => { applyEvent(s, e); events.push(e); watch(e); };
+    const emit = e => {
+        if (e.t === 'quest.created' && tiers) e.d.quest.tiers.full = tiers;
+        applyEvent(s, e);
+        events.push(e);
+        watch(e);
+    };
     const need = { branch, rank, day: today(s) };
     const w = worldView(s, content, need);
     const f = FAMILIES.find(x => x.id === family);
@@ -210,4 +215,29 @@ test('the negotiation reply settles an expired clock even on a counteroffer', ()
     const r = negotiationReaction(s, content, { choice: 'counter', offer: 'terms' });
     assert.equal(r.state.quests[q.id].status, 'failed');
     assert.equal(r.events.filter(e => e.t === 'quest.impossible').length, 1);
+});
+
+test('alternative full tiers: a missed deadline leaves delivery open, only the selected goods are taken', () => {
+    const addDelivery = offer => offer.parts.push({ block: 'SUPPLY', keys: [], what: 'rations', qty: 2, client: 'drovers' });
+    const { s, q, advance, finish, supply, settle } = scenario('interrupt', 13, 'Proven', addDelivery, [['o1'], ['o2']]);
+    advance(q.objectives[0].window.end + 1);
+    finish();
+    assert.ok(q.impossible.o1);
+    assert.equal(q.status, 'active');
+    supply('obj.food', 3);
+    assert.deepEqual(goalState(s, content, q).full, ['o2']);
+    settle();
+    assert.equal(s.objects['obj.food'].qty, 1);
+});
+
+test('a second supply contract must find fresh units at settlement', () => {
+    const { s, q, emit, supply, settle } = scenario('supply');
+    const other = structuredClone(q);
+    other.id += '_other';
+    other.client = other.objectives[0].client = 'another kitchen';
+    emit({ t: 'quest.created', d: { quest: other } });
+    supply('obj.shared', 4);
+    settle();
+    assert.equal(completeContract(s, content, s.quests[other.id], emit, { c: true }).ok, false);
+    assert.equal(s.objects['obj.shared'].qty, 1);
 });

@@ -5,8 +5,8 @@ import { loadProductContent } from '../helpers.js';
 import { fold, applyEvent } from '../../src/state.js';
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { resolveCommands } from '../../src/v4/commands.js';
-import { hallOf, hallOfSettlement, guildDestination, boardKey } from '../../src/v4/domain.js';
-import { bookBoard } from '../../src/v4/guild.js';
+import { hallOf, hallOfSettlement, guildDestination } from '../../src/v4/domain.js';
+
 // ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
 import { validateRecorded as validateState, withAreas, areaEvents } from '../helpers/area_model.js';
 import { parseExtraction, worldVocab } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)

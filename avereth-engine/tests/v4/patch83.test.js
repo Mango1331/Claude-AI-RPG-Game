@@ -12,7 +12,7 @@ import { buildContext } from '../../src/context.js';
 import { prepareGenerationAsync, processReplyAny } from '../../src/v4/runtime.js';
 import { levelVia } from '../../src/v4/dungeon.js';
 import { floorAt, levelSpan, sealRefusal, runNow, syncEvents } from '../../src/v4/living.js';
-import { bookBoard, defeatTally, goalText, contractReady } from '../../src/v4/guild.js';
+
 import { Chat4 } from './harness.js';
 import { campaign, say, walk, inject, living, ahead, slotDelta, delve, hero, fightAll, linesOf, way, GO, CATA, GROTTO } from './patch8_lib.js';
 
@@ -41,23 +41,9 @@ async function clearLevel(g, floor, { root = CATA, names = 'Part', max = 8 } = {
     assert.fail(`level ${floor} not cleared`);
 }
 /** A creature of the story or of an encounter, dead (the engine's death: its status fact). */
-function dead(s, id, e) {
-    s.entities[id] = { id, kind: 'creature', status: 'dead', ...e };
-    s.facts[`f.${id}.status`] = { id: `f.${id}.status`, s: id, p: 'status', o: 'dead', since: { turn: s.turn, minute: s.clock.minute }, until: null, hard: true, visibility: 'public', importance: 0.9, source: { kind: 'engine' } };
-}
-const NEED = { branch: 'loc.alderwatch', rank: 'Novice', missing: 5, day: 1, have: [], c: true };
+
 /** The live board of #11 (its five listings as the generator wrote them, numbers as booked) booked again on its state. */
-function liveBoard(s = structuredClone(foldChat(fx.messages, 11).state)) {
-    const listings = rec(fx.messages[11]).events.filter((e) => e.t === 'quest.created').map((e) => e.d.quest)
-        .map((q) => ({ title: q.title, client: q.client, rank: q.rank, level: q.level, qtype: q.qtype, payout_gold: q.payout_gold, task: q.task, desired_end_state: q.desired_end_state, objectives: q.objectives.map(({ id, status, ...o }) => o), proof: q.proof.map(({ id, ...p }) => p) }));
-    return book(s, listings);
-}
-function book(s, listings) {
-    const p = parseBoard(JSON.stringify({ listings }), content, NEED, s);
-    const events = [];
-    bookBoard(s, content, NEED, p.listings, (e) => events.push(e));
-    return { p, s, quests: events.filter((e) => e.t === 'quest.created').map((e) => e.d.quest), events };
-}
+
 const active = (q, s) => ({ ...q, status: 'active', taker: 'pc', history: [...q.history, { turn: s.turn, minute: s.clock.minute, status: 'active' }] });
 
 // ------------------------------------------------------------------------------------------------ A. floor identity

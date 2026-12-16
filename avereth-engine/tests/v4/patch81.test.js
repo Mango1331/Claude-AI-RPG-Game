@@ -10,8 +10,8 @@ import { loadContent, ROOT } from '../helpers.js';
 import { foldChat, rec, turnBlock } from '../../src/host.js';
 import { prepareGenerationAsync, runExtraction } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { worldPanel } from '../../src/display.js';
-import { hudRows, gateCard, gateState, gateCheck, floorText, renewText, cullPopulation, waiverOf } from '../../src/v4/living.js';
-import { bookBoard, defeatTally, goalText } from '../../src/v4/guild.js';
+import { hudRows, gateCard, gateState, gateCheck, floorText, renewText, waiverOf } from '../../src/v4/living.js';
+
 import { groupJoiners } from '../../src/v4/group_combat.js';
 import { extractorCatalog } from '../../src/v4/catalog.js';
 import { playerTurn } from '../../src/engine.js';
@@ -39,7 +39,7 @@ const coin = (g) => g.state().entities.pc.sheet.gold;
 const allEvents = (g) => g.chat.flatMap((m) => rec(m)?.events || []);
 const PAY = { type: 'offer.accept', offer: GATE_OFFER, lines: ['l1'], qty: null, quote: 'i pay 10 gold' };
 const ENTER = { type: 'go', to: { new: 'into the dungeon' }, quote: 'walk into the dungeon' };
-const into = (name = 'First Gallery of Glimmerdeep') => ({ 1: { arrived: true, at: { new: { name, kind: 'interior', parent: GROTTO } }, with: null } });
+
 // ADAPTED MOCK (Arch-P3): the reply's way into the first part is the new place he is at (place.reported alaric_here), no arrive
 const intoHere = (name = 'First Gallery of Glimmerdeep') => ({ seq: 1, type: 'place.reported', place: { new: { name, kind: 'interior', parent: GROTTO } }, how: 'told', by: null, alaric_here: true });
 
@@ -481,18 +481,6 @@ test('8.1 truth 5 (§9, live #24): an awareness quote joining two clauses of the
 });
 
 // ------------------------------------------------------------------------------------------------ E. Guild board (§10-12)
-const listing = () => {
-    const q = foldChat(fx.messages, 12).state.quests[QUEST];
-    return { title: q.title, client: q.client, rank: q.rank, level: q.level, qtype: q.qtype, payout_gold: q.payout_gold, task: q.task, desired_end_state: q.desired_end_state, objectives: q.objectives.map(({ id, status, ...o }) => o), proof: [] };
-};
-const NEED = { branch: 'loc.glassmere', rank: 'Novice', missing: 1, day: 1, have: [], c: true };
-function book(l) {
-    const s = structuredClone(foldChat(fx.messages, 11).state);
-    const p = parseBoard(JSON.stringify({ listings: [l] }), content, NEED, s);
-    const events = [];
-    bookBoard(s, content, NEED, p.listings, (e) => events.push(e));
-    return { p, s, quest: events.find((e) => e.t === 'quest.created')?.d.quest, events };
-}
 
 test('8.1 board 4 (§12, live #12): "wool cart notice — taken" while the board lists it is refused, with the board\'s truth; a story clause adds no term', () => {
     const s = foldChat(fx.messages, 12).state;

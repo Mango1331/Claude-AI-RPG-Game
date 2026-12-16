@@ -6,11 +6,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadContent, ROOT, scriptedDice } from '../helpers.js';
-import { Chat4, generatorListing } from './harness.js';
+import { Chat4 } from './harness.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 import { rec, turnBlock } from '../../src/host.js';
 import { buildCatalog, journeyReady } from '../../src/v4/catalog.js';
-import { catalogText } from '../../src/v4/interpret.js';
+
 import { resolveCommands } from '../../src/v4/commands.js';
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { applyEvent } from '../../src/state.js';
@@ -29,7 +29,6 @@ const fx = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/v4/live_1004b.json'
 const BOARS = 'quest.clear_the_root_hollow_of_thorn_backed_boars';
 const SLIP = 'obj.slip.clear_the_root_hollow_of_thorn_backed_boars';
 const AW_HALL = 'loc.alderwatch.guild_hall';
-const HALL = 'loc.redmarch.guild_hall';
 
 function planner(g) {
     const ask = g.llm;
@@ -60,46 +59,8 @@ async function say(g, text, plans, { planner: on = true, commands = [] } = {}) {
 const last = (g) => rec(g.chat.findLast((m) => m.is_user));
 const outcomeOf = (g) => last(g).events.findLast((e) => e.t === 'outcome.recorded').d.outcome;
 const block = (g) => turnBlock(g.chat, g.chat.findLastIndex((m) => m.is_user), content).context.text;
-const plan = (...commands) => ({ commands: commands.map((c, i) => ({ seq: i + 1, ...c })) });
-const arrives = (...places) => ({ expected: Object.fromEntries(places.map(([k, at]) => [k, { arrived: true, at, with: null }])), deltas: [] });
-const nextDay = (g) => rec(g.chat.at(-1)).events.push({ t: 'time.advanced', d: { minutes: 1440, why: 'test' } });
-const boardCalls = (g) => g.calls.filter((c) => c.purpose === 'board').length;
-const listedOn = (s) => (s.guild.boards[`loc.redmarch|Novice`]?.listings || []).filter((id) => s.quests[id]?.status === 'listed');
-
-const listing = (title, objectives, proof = []) => ({
-    id: `quest.${title.toLowerCase().replace(/[^a-z]+/g, '_')}`, title, client: 'a Redmarch client', rank: 'Novice', level: 2, qtype: 'standard', payout_gold: 60,
-    task: `${title}.`, desired_end_state: `${title}: done.`, objectives, proof,
-});
-const DAY1 = [
-    listing('Cull the Mill Rats', [{ verb: 'DEFEAT', what: 'giant rats', qty: 3, unit: 'rats' }], [{ kind: 'object', what: 'rat tail', qty: 3, unit: 'tails', consume: false }]),
-    listing('Harvest Marsh Adder Venom', [{ verb: 'GATHER', what: 'venom sacs', qty: 2, unit: 'sacs' }], [{ kind: 'object', what: 'venom sac', qty: 2, unit: 'sacs' }]),
-    listing('Deliver the Toll Ledger', [{ verb: 'DELIVER', what: 'sealed toll ledger', qty: 1, where: 'the Millbrook toll house' }]),
-    listing('Escort the Wool Cart', [{ verb: 'ESCORT', what: 'wool cart', qty: 1, where: 'Millbrook' }]),
-    listing('Drive Off the Carrion Crows', [{ verb: 'ATTACK', what: 'carrion crows', qty: 2 }]),
-];
-const DAY2 = [
-    listing('Clear the Wasp Nest', [{ verb: 'DEFEAT', what: 'giant wasps', qty: 4, unit: 'wasps' }]),
-    listing('Cull the Ditch Toads', [{ verb: 'DEFEAT', what: 'ditch toads', qty: 3, unit: 'toads' }]),
-    listing('Fetch the Lamp Oil', [{ verb: 'GET', what: 'barrel of lamp oil', qty: 1 }]),
-    listing('Escort the Salt Wagon', [{ verb: 'ESCORT', what: 'salt wagon', qty: 1, where: 'Ford Narrows' }]),
-    listing('Drive the Foxes from the Henyard', [{ verb: 'ATTACK', what: 'foxes', qty: 2 }]),
-];
 
 /** A fresh Warrior, registered at the Redmarch Guild hall, the planner on. */
-async function member(listings = DAY1) {
-    const g = planner(new Chat4(content, { listings }));
-    await g.player('Warrior');
-    await g.player(content.classes.get('warrior').skill_pool.slice(0, 2).map((id) => content.skills.get(id).name).join(' and '));
-    await say(g, '*i walk to the guild*', [plan({ type: 'go', to: HALL, quote: 'i walk to the guild' })]);
-    await g.reply('He reached the Guild hall.', arrives([1, HALL]));
-    await say(g, '*i register*', [plan({ type: 'guild.register', quote: 'i register' })]);
-    await g.reply('The clerk named the fee.');
-    await say(g, '*i pay the fee*', [plan({ type: 'offer.accept', offer: 'offer.registration', lines: ['l1'], qty: null, quote: 'i pay the fee' })]);
-    await g.reply('He paid and was registered.');
-    return g;
-}
-const read = async (g) => { await say(g, '*i read the novice board*', [plan({ type: 'board.read', rank: null, quote: 'i read the novice board' })]); await g.reply('He read the board.'); };
-const take = async (g, id) => { await say(g, '*i take that one*', [plan({ type: 'quest.accept', quest: g.ids.get(id) || id, quote: 'i take that one' })]); await g.reply('The clerk logged it.'); };
 
 // ------------------------------------------------------------------------------------------------ 7-8. slip and goods
 test('7. the boar cull: its slip is the proof and shows READY from the world\'s outcome; no trophy is asked for or taken', async () => {
@@ -272,17 +233,8 @@ test('13. scene colour is not stored: the gate guard nobody spoke to is no entit
 
 // ------------------------------------------------------------------------------------------------ review of c.6
 /** The Board generator's next answers, one set of listings each; after them the fixture's again. */
-function boardAnswers(g, ...answers) {
-    const ask = g.llm;
-    g.llm = async (req) => {
-        if (req.purpose !== 'board' || !answers.length) return ask(req);
-        g.calls.push({ purpose: req.purpose, messages: req.messages });
-        return JSON.stringify({ listings: answers.shift().map(generatorListing) });
-    };
-}
-const readOnly = (g) => say(g, '*i read the novice board*', [plan({ type: 'board.read', rank: null, quote: 'i read the novice board' })]);
+
 // the next day's five, two of them refused by the generator's hard checks: three valid of the five asked for
-const SHORT = [...DAY2.slice(0, 3), { ...DAY2[3], rank: 'Proven' }, { ...DAY2[4], level: 40 }];
 
 test('c.6.2: the narrator contract asks no trophies of a hunt; the Guild\'s contract slips only reflect the status the Guild and the engine have established', () => {
     const contract = fs.readFileSync(path.join(ROOT, 'content/narrator/Avereth_Narrator_Contract_v4.txt'), 'utf8').replace(/\r\n/g, '\n');
@@ -292,7 +244,6 @@ test('c.6.2: the narrator contract asks no trophies of a hunt; the Guild\'s cont
     assert.match(contract, /Body parts of kills stay ordinary loot, or real quest items when getting a body part is itself an objective\./);
     assert.equal(contract.split('\n')[1], NARRATOR_CONTRACT_REVISION, 'a card with the old contract shows as outdated');
 });
-
 
 // ------------------------------------------------------------------------------------------------ c.6.3-gpt live follow-up
 test('c.6.3-gpt: an unrelated "next time" does not turn a later explicit current journey into a plan; real future travel still drops', () => {
@@ -343,7 +294,6 @@ test('c.6.3-gpt: narrator contract treats refused actions as absent, never suppl
     assert.match(contract, /Established place names are identities, not atmosphere\. Keep the canonical name shown by the engine or already established in play/);
     assert.match(contract, /never rename a known city, settlement, road, building or other place for flavor/);
 });
-
 
 test('c.6.4-gpt: targetless close-in stays targetless when it is paired with Arcane Burst', () => {
     const ctx = {
@@ -417,7 +367,6 @@ test('c.6.4-gpt: narrator contract also forbids implied PC answers and partial n
     assert.match(contract, /none of that declared action happened, including any movement bundled into it/);
     assert.match(contract, /stable set of player-facing choices for that branch, rank and Guild day/);
 });
-
 
 // ------------------------------------------------------------------------------------------------ c.6.5-gpt live follow-up
 test('c.6.6: seeing Alaric (knowledge) and Ambush awareness are separate: co-present people see him unless established unaware, in any order of the reply; Ambush still needs "unaware"', () => {

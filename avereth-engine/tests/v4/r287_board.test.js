@@ -7,11 +7,6 @@
 //      narrator learns that it is there, how many and of which kinds (context.js boardState), never a title, client,
 //      goal or reward; a failed generation is "not confirmed", never an empty board; reading it later shows the
 //      notices already posted (no second call) as known to him now, not as put up while he reads (commands.js READS).
-//   A2 (User24, User26 M11) a habitat's copies of the hunting site and an empty or repeated species_id are dropped before
-//      the schema check; a real error still refuses the listing.
-//   A3 (V3) a counted board is not asked for task and end state (the engine writes them): the same quests.
-//   A4 (V2) an edited message reads its board's recorded answers again where the request is the very same; swipe and
-//      regenerate keep the record, also of a failed arrival board (the reading asks again).
 //   GPT-287-01 where the day of his arrival is not certain, his confirmed arrival decides: the hall he stands in gets the
 //      day's board before the story goes on there (no reading needed, none shown); a way and a reading in one message that
 //      may pass midnight show no notice of the day he set out (section at the end).
@@ -20,16 +15,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
-import { content, playTurn, archivedAnswers, bare, scripted } from '../helpers/movement_chain.js';
+import { content } from '../helpers/movement_chain.js';
 import { campaign, say, inject, outcomeOf, GO } from './patch8_lib.js';
 import { foldChat, rec } from '../../src/host.js';
-import { prepareGenerationAsync, onEditedV4, arrivalBoard, boardFor } from '../../src/v4/runtime.js';
-// (removed with the Board generator: boardRequest, parseBoard)
+import { arrivalBoard, boardFor } from '../../src/v4/runtime.js';
 import { today, boardKey } from '../../src/v4/domain.js';
-import { areaChat } from '../helpers/area_model.js';
-import { offeringRecover } from '../helpers.js';
-// N9-04: recover is paused on new boards; this file's recorded boards hold recover contracts (tests/helpers.js offeringRecover)
-offeringRecover(content);
+
 // ADAPTED (Questarchitektur): this file tests the day's board, when it is posted and read: its notices hang one day here
 // (the product's rolling hold, rules guild.board.hold_days, is tested in quest_families); a board is the five notices of
 // verge() below and the engine's manageable fight of his first board (N = 6: five hunts, one Dungeon clearance)
@@ -41,20 +32,18 @@ const DAY2 = ['Cull the wolf at Farm 5', 'Cull the wolf at Farm 6', 'Cull the wo
 const titlesOf = (qs) => qs.map((q) => q.title).sort();
 
 const F = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user26_286_originals.json.gz', import.meta.url))));
-const U24 = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user24_originals.json.gz', import.meta.url)))).chat.slice(1);
-const U24B = JSON.parse(fs.readFileSync(new URL('./fixtures/user24_283_board_answers.json', import.meta.url), 'utf8'));
+
 const answer = (k) => F.answers[k].content;
 const json = (text) => JSON.parse(text.replace(/^\s*```(?:json)?\s*|\s*```\s*$/g, ''));
-const BOARD = { purpose: 'board', content: answer(15) }; // U26 M11's first board answer (at .286 refused, repaired by 16)
 // ADAPTED (Arch-P3, area model): User26 was recorded before the area model (no Umland around Ashbridge); its board is
 // played on the recording carried over to it (tests/helpers/area_model.js), so the serpent hunt at the verge (a site of
 // the town) hunts in Ashbridge's countryside
-const F5 = areaChat(F.chat, (c) => foldChat(c), 5).slice(0, 5);
+
 const QUIET = { open: false };
 const HALL = 'loc.alderwatch.guild_hall';
 const VERGE = 'loc.alderwatch.verge';
 const kinds = (r) => (r?.events || []).map((e) => e.t);
-const titles = (r) => (r?.events || []).filter((e) => e.t === 'quest.created').map((e) => e.d.quest.title);
+
 const boardLine = (text) => (text.match(/^- (?:TODAY'S )?\w+ BOARD at .*$/m) || [null])[0];
 const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
 const hunt = (i) => ({ title: `Cull the wolf at Farm ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 30, task: `Cull one wolf at Farm ${i}.`, desired_end_state: `The wolf at Farm ${i} is defeated.`, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `Farm ${i}` }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 } });

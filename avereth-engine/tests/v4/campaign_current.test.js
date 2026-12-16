@@ -21,7 +21,7 @@
 // (r282_k1 … r282_k13, r282_review).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadProductContent, offeringRecover } from '../helpers.js';
+import { loadProductContent } from '../helpers.js';
 import { campaign, say, outcomeOf, lastUser, GO } from './patch8_lib.js';
 import { foldChat, messageEvents, rec } from '../../src/host.js';
 import { prepareGenerationAsync, processReplyAny, runExtraction, onEditedV4, onSwipedV4 } from '../../src/v4/runtime.js';
@@ -34,8 +34,7 @@ import { engineAt } from '../../tools/replay/replay.mjs';
 import * as Pruefer from '../../tools/replay/mechanical_invariants.mjs';
 import { boardListings } from './quest_fixture.js';
 
-// N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
-const content = offeringRecover(await loadProductContent());
+const content = await loadProductContent();
 const E = await engineAt();
 const HALL = 'loc.alderwatch.guild_hall';
 const QUIET = { open: false };

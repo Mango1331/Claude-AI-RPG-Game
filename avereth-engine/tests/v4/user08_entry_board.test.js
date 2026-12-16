@@ -6,9 +6,8 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { speciesAnchor, speciesMatches } from '../../src/content.js';
-// (removed with the Board generator: parseBoard)
 import { foldChat } from '../../src/host.js';
-import { boardFor, prepareGenerationAsync, processReplyAny, runExtraction } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
+import { prepareGenerationAsync, processReplyAny, runExtraction } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { playerTurnV4 } from '../../src/v4/turn.js';
 
 const content = await loadProductContent();
@@ -127,9 +126,6 @@ test('re-entry uses the established first room and its actual passage', () => {
     assert.equal(blocked.outcome.resolutions[0].reason, 'blocked');
     assert.equal(blocked.outcome.auth.gos.length, 0);
 });
-
-const boardEvents = chat => chat[11].extra.avereth.events.filter(e =>
-    ['place.created','quest.created','board.refreshed'].includes(e.t));
 
 test('an unlisted species can retain its supplied anchor without providing catalog evidence for a repair', () => {
     assert.equal(speciesAnchor(content, 'moon burrower', 'aquatic').id, 'aquatic');

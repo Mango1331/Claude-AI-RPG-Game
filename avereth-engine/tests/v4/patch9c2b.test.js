@@ -3,14 +3,13 @@
 // answers (tests/v4/patch8_lib.js); the sources come from the story (an offer, a gift) or as the engine's own objects.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
-import { loadContent, loadProductContent, ROOT } from '../helpers.js';
-import { campaign, say, inject, outcomeOf, lastUser, progressionBoard } from './patch8_lib.js';
+
+import { loadContent, loadProductContent } from '../helpers.js';
+import { campaign, say, inject, outcomeOf, lastUser } from './patch8_lib.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
-import { rec, foldChat } from '../../src/host.js';
-import { humanSheet, scaleCreature } from '../../src/npcgen.js';
-import { npcTemplate } from '../../src/content.js';
+import { foldChat } from '../../src/host.js';
+import { scaleCreature } from '../../src/npcgen.js';
+
 import { applyEvent } from '../../src/state.js';
 import { clone } from '../../src/util.js';
 import { validateState } from '../../src/validate.js';

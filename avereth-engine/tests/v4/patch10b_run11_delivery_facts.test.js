@@ -4,9 +4,8 @@ import { loadProductContent } from '../helpers.js';
 import { campaign } from './patch8_lib.js';
 import { applyEvent } from '../../src/state.js';
 import { validateState } from '../../src/validate.js';
-// (removed with the Board generator: parseBoard)
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
-import { deliveryTarget, deliveryStatus, transferCargo, deliveryWhere, genericRecipient } from '../../src/v4/delivery.js';
+import { deliveryTarget, deliveryStatus, transferCargo } from '../../src/v4/delivery.js';
 
 const content = await loadProductContent();
 const base = (await campaign(content)).state();
@@ -35,20 +34,6 @@ function give(s, object = 'bandages') {
     const events = [], emit = e => { events.push(e); applyEvent(s, e); };
     transferCargo(s, content, emit, s.objects[object], receiver, 1, 1);
     return events;
-}
-const obj = (verb, what, qty, where) => ({ verb, what, qty, unit: null, where });
-const listing = (title, objectives) => ({ title, client: 'locals', rank: 'Novice', level: 1,
-    qtype: 'minor', payout_gold: 30, task: null, desired_end_state: title, proof: [], objectives });
-const board = to => [
-    listing('Wolf pasture', [obj('DEFEAT', 'wolf', 1, 'the west pasture')]),
-    listing('Road wolves', [obj('DEFEAT', 'wolf', 2, 'the old road')]),
-    listing('Bandages', [obj('DELIVER', 'bundle of linen bandages', 1, to)]),
-    listing('Ledger', [obj('DELIVER', 'sealed ledger', 1, 'Gretha at Thornhollow')]),
-    listing('Clear Old Crown Catacombs', [obj('DEFEAT', 'skeletons', null, 'Old Crown Catacombs, level 1')]),
-];
-function parse(to) {
-    const need = { branch: 'loc.alderwatch', rank: 'Novice', missing: 5, have: [], day: 1, c: true };
-    return parseBoard(JSON.stringify({ listings: board(to) }), content, need, base);
 }
 
 test('Run11 E83: unknown interior is not the parent camp, even with a correct receiving role', () => {

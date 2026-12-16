@@ -33,8 +33,6 @@ function accept(s, q) {
     const events = [], result = acceptContract(s, content, q, e => { events.push(e); applyEvent(s, e); }, { step: 1 });
     return { result, events };
 }
-const need = s => ({ branch: 'loc.glassmere', rank: 'Novice', missing: 5, have: [], day: today(s), c: true, profile: COUNT_BOARD_PROFILE, progression: true });
-const parse = (s, ls = fx.cases.board.listings, n = need(s)) => parseBoard(JSON.stringify({ listings: ls }), content, n, s);
 
 test('120 original T141 completed Viper handover pays 40 once at the established foreign Guild', () => {
     const r = visit('turnin');

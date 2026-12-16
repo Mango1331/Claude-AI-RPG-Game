@@ -11,15 +11,14 @@ import { loadProductContent, ROOT } from '../helpers.js';
 import { foldChat, rec } from '../../src/host.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 import { groupJoiners } from '../../src/v4/group_combat.js';
-import { bookBoard, goalText, objectiveText, amountText } from '../../src/v4/guild.js';
+import { objectiveText, amountText } from '../../src/v4/guild.js';
 import { Chat4 } from './harness.js';
 import { say, outcomeOf, hero, fightAll, inject } from './patch8_lib.js';
 
 const content = await loadProductContent();
 const fx = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/v4/live_1022b.json'), 'utf8'));
 const [A, B, C, D] = [1, 2, 3, 4].map((n) => `mon.glimmerdeep_grotto_c1_l1_e1_${n}`);
-const GROTTO = 'loc.glimmerdeep_grotto';
-const BEETLES = 'quest.cull_the_crystal_beetles_of_the_outer_grottos';
+
 const lance = (target, quote = 'i flame Lance it') => ({ type: 'use_skill', skill: 'mage.flame_lance', target, quote });
 
 /** The live chat up to message n (exclusive), played on with a scripted planner; `edit` changes its state first. */
@@ -158,23 +157,8 @@ test('8.4 group 5: an attack refused before any fight (out of reach) opens nothi
 });
 
 // ------------------------------------------------------------------------------------------------ B. the cull's count
-const NEED = { branch: 'loc.glassmere', rank: 'Novice', missing: 5, day: 1, have: [], c: true };
+
 /** The live board of #11 as the generator wrote it (its server log: the beetle cull's DEFEAT 6; its task as written). */
-function generated() {
-    return rec(fx.messages[11]).events.filter((e) => e.t === 'quest.created').map((e) => e.d.quest).map((q) => ({
-        title: q.title, client: q.client, rank: q.rank, level: q.level, qtype: q.qtype, payout_gold: q.payout_gold, task: q.task,
-        desired_end_state: q.id === BEETLES ? 'At least six crystal beetles of the outer galleries are dead and the apprentices resume their gathering lessons.' : q.desired_end_state,
-        objectives: q.objectives.map(({ id, status, ...o }) => (q.id === BEETLES && o.verb === 'DEFEAT' ? { ...o, qty: 6 } : o)),
-        proof: q.proof.map(({ id, ...p }) => p),
-    }));
-}
-function book(listings, s = structuredClone(foldChat(fx.messages, 11).state)) {
-    const p = parseBoard(JSON.stringify({ listings }), content, NEED, s);
-    const events = [];
-    bookBoard(s, content, NEED, p.listings, (e) => events.push(e));
-    return { p, s, quests: events.filter((e) => e.t === 'quest.created').map((e) => e.d.quest) };
-}
-const beetleListing = (more = {}) => ({ ...generated()[0], ...more });
 
 test('8.4 text 1: an amount is said once where the what names its unit; a unit of its own stays', () => {
     assert.equal(amountText({ verb: 'DEFEAT', what: 'crystal beetles in the outer galleries', qty: 4, unit: 'beetles' }), '4 crystal beetles in the outer galleries');

@@ -38,17 +38,6 @@ export async function loadContent() {
     return cached;
 }
 
-/**
- * N9-04 (Abschlusskorrektur N9): new Guild boards offer no recover contract (content rules
- * guild.board.variable.families.recover.paused). The tests of the recover mechanics, kept unchanged, offer it as before:
- * the content they play with, recover not paused.
- */
-export function offeringRecover(content) {
-    const w = content.rules.guild.board?.weights;
-    if (w && !(w.recover > 0)) w.recover = 1;
-    return content;
-}
-
 /** The content exactly as the extension loads it. */
 export async function loadProductContent() {
     if (!product) product = await loadContentPack(contentFile);

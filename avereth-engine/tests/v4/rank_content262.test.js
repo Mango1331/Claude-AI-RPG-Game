@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { loadContentPack } from '../../src/content.js';
 import { validEncounterLevels, validPopulationLevels } from '../../src/v4/domain.js';
-// (removed with the Board generator: boardRequest, listingSchema)
 import { gearMarketText, gearOfferProfile, gearRetailPrice } from '../../src/v4/items.js';
 import { extractorSystem } from '../../src/v4/extract.js';
 import { passiveDefErrors } from '../../src/passives.js';

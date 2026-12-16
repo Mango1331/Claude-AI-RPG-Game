@@ -21,13 +21,12 @@ import { campaign } from './patch8_lib.js';
 import { applyEvent } from '../../src/state.js';
 import { setFactEvents } from '../../src/knowledge.js';
 import { Dice } from '../../src/rng.js';
-import { defeatTally, bookBoard } from '../../src/v4/guild.js';
-import { today } from '../../src/v4/domain.js';
-import { populationsOf, populationOf, habitatOf } from '../../src/v4/population.js';
+import { defeatTally } from '../../src/v4/guild.js';
+
+import { populationOf, habitatOf } from '../../src/v4/population.js';
 import { findIndividual, quarryTrail } from '../../src/v4/quarry.js';
 import { parseExtraction } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { extractorCatalog } from '../../src/v4/catalog.js';
-import * as terms from '../../src/v4/contract_terms.js';
 
 const content = await loadProductContent();
 const g = await campaign(content);
@@ -164,22 +163,6 @@ test('P3-H credit, drive-off: a boar that fled his fight counts only where the c
     flee(kill, creature(kill));
     assert.equal(counted(kill).done, 0, 'a contract to kill');
 });
-
-// ------------------------------------------------------------------------------------------------ the toll-house probe
-const GLASSMERE = { branch: 'loc.glassmere', rank: 'Novice', missing: 5, day: null, have: [], c: true, profile: terms.VARIABLE_BOARD_PROFILE, progression: true, minimum: 4 };
-function tollHouse() {
-    const s = structuredClone(START);
-    applyEvent(s, { t: 'place.created', d: { place: { id: 'loc.asterhall.toll_house', name: 'the toll house by the river', kind: 'site', parent: 'loc.asterhall', realm: 'realm.caelreth', tags: [], known: 'visited' } } });
-    return s;
-}
-const reach = (name, parent) => ({ family: 'reach', title: 'The Toll House Ledger', client: 'Glassmere Wardens', rank: 'Novice', level: 2, qtype: 'minor', payout_gold: 40,
-    task: 'Go to the toll house by the river and see whether its ledger is still kept.', desired_end_state: 'Someone of the Guild has been at the toll house.',
-    anchors: [{ key: 'a1', kind: 'site', name, parent, desc: null, scope: null }], objectives: [{ id: 'o1', block: 'REACH', anchor: 'a1' }], partial: null });
-
-// ------------------------------------------------------------------------------------------------ the board
-const listing = (title, species, where, levels = [4, 7]) => ({ title, client: 'Farmers', rank: 'Novice', level: levels[0], qtype: 'standard', payout_gold: 60,
-    desired_end_state: `The ${species}s are thinned.`, objectives: [{ verb: 'DEFEAT', what: `${species}s`, qty: 3, unit: null, where }], proof: [],
-    habitat: { species, anchor: species === 'wolf' ? 'wolf' : 'boar', min_level: levels[0], max_level: levels[1], life_stage: 'adult' } });
 
 // ------------------------------------------------------------------------------------------------ the quarry
 test('P3-H quarry: the animal his search finds is the engine\'s, of the area and of the contract\'s life stage', () => {

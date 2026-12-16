@@ -4,10 +4,10 @@ import fs from 'node:fs';
 import { loadProductContent } from '../helpers.js';
 import { playerTurnV4 } from '../../src/v4/turn.js';
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
-import { acceptContract, goalText } from '../../src/v4/guild.js';
+import { acceptContract } from '../../src/v4/guild.js';
 import { clearDone } from '../../src/v4/living.js';
 import { applyEvent } from '../../src/state.js';
-import { rec, setRec, foldChat } from '../../src/host.js';
+import { setRec } from '../../src/host.js';
 import { evaluate } from '../../tools/st_live/live/evaluator.mjs';
 import { campaign } from './patch8_lib.js';
 

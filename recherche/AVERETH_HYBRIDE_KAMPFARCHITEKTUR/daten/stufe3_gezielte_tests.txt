@@ -1,0 +1,28 @@
+Kampfforschung III · gezielte Tests (Kandidat experiment/combat-commentary @ 27c9fdc6, Basis experiment/hybrid-combat-architecture @ c610c7bb)
+Datum: 16.12.2026 · node --test · keine vollständige historische Suite (auftragsgemäß)
+
+1. Kampfregie (Kandidat): kampfregie 11/11, kampfregie2 12/12, kampfregie3 12/12 = 35/35
+
+2. Kampfregie + 38 Nachbardateien (Kampf, Zeit, Quest, Reise, Dungeon, Extraktor, Planner, Patches 2-7), ein Lauf:
+   Kandidat 27c9fdc6: # tests 492 # pass 485 # fail 7 
+   Basis c610c7bb (nur die 38 Nachbardateien): # tests 457 # pass 450 # fail 7 
+   Fehlschläge (Kandidat und Basis identisch, Testname und Fehlertext verglichen):
+   - .182 P2-5 Rogue T38 kind: a time without seq beside the arrival no longer loses the answer
+   - World | Scarp Hold through the host, mixed encounter, player targets, saved roles, clear
+   - 11: the HUD and the journal show what Alaric knows: his goals, local hints, leads; not an NPC's private knowledge, not ids
+   - patch 5 (2, 4): a day on the road books its minutes once, puts him on the road toward Blackgate, not there, and heals nothing
+   - patch 5 (14, 15): the road is no generator: no leg is sure to bring something, the share follows the rule, the same leg draws the same, and no LLM call is added
+   - the real walk from the hall takes 15 minutes, including after a saved event fold
+   - F5a switch off: the old packing, byte for byte the pre-stage block on representative turns of every profile
+
+   Nachbardateien:
+   combat_1021 design148_combat user12_combat living_world patch_run12_world patch_run14_world user30_gpt_rest_world
+   quest_families fix182_quest_status_forms r281_combat_choice k279_party kr2_naturtest mech_hunt runtime extractor261
+   r281_context_register patch2 patch3 patch4 patch5 patch6 patch7 patch72_path planner_c planner_c2 planner_c5
+   r281_use_ammo travel_time220 user12_travel patch_batch101_world patch10b4c2_world_jobs extractor216_envelope
+   bench_extract_revision b278_travel r280_travel r281_dungeon_instance r281_dungeon_lifecycle r281_dungeon_way
+
+3. SillyTavern-Sandbox (1.19.1, isoliert, Mock) auf 27c9fdc6: kommentar_probe 18/18; kampfregie_probe (Stufe 2) als Regression 32/32
+
+4. Archiv-Replay: Die Stimmentabelle (VOICES, 367b6d16) gegen die vorherige Fallunterscheidung (64baf431): 93/93 Eingaben in 5 Modi,
+   gleiche Stimme und gleicher Grund. Die Korrektur 'bekannt vor der Runde' (27c9fdc6) ändert nur adaptive (C/B/A 46/26/21 -> 30/42/21).

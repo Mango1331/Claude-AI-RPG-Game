@@ -1,7 +1,8 @@
 # Avereth · Hybride Kampfarchitektur: Grundlagenforschung und Experiment „Kampfregie“
 
 **Forschungsbericht · 16.12.2026 · Basis .302 (`experiment/211-openrouter-helper-single-runner` @ `8a79798b`)**
-**Experimentierbranch:** `experiment/hybrid-combat-architecture` @ `796b7155` (Prototyp, nicht integriert)
+**Experimentierbranch:** `experiment/hybrid-combat-architecture` @ `c610c7bb` (Prototyp, zweite Stufe nach dem GPT-Gegenreview, nicht integriert; erste Stufe `796b7155`)
+**Kampfforschung III:** `experiment/combat-commentary` @ `9b011d93` (Kampfkommentar und adaptive Narration, abgeleitet von `c610c7bb`, nach dem GPT-Gegenreview korrigiert; bevorzugter Integrationskandidat, nicht integriert)
 
 Keine bezahlten Modellaufrufe, keine Integration in den Produktbranch, keine Replay-Migration, keine vollständige historische Testsuite. Handelsforschung und selektive Kontextübernahme sind nicht berührt. Alle Empfehlungen sind Vorschläge für die **unabhängige GPT-Gegenprüfung** und die **Entscheidung des Nutzers**.
 
@@ -22,7 +23,7 @@ Keine bezahlten Modellaufrufe, keine Integration in den Produktbranch, keine Rep
    - Kein Modell, keine Wortliste.
    - Was an diesem Moment geschieht, bleibt beim Erzähler. Eigene Worte und der Schalter „Runde erzählen“ erzählen immer.
    - Lokale Runden laufen über den vorhandenen Panel-Pfad von Gilde und Handel, in den Hybridmodi nur bei aktiver Bühne (`mechanical` auch ohne Bühne, dann nur als Systempanel). Der nächste erzählte Zug erhält die stillen Runden als kompakten Block `combat_since`. Er bleibt unter seiner Kappe, solange die Kampfenden hineinpassen; nur mehrere lokal beendete Kämpfe in `mechanical` können sie überschreiten ([02 §5.4](02_VARIANTEN_UND_EXPERIMENT.md#54-anschluss-an-die-erzählung-combat_since)).
-   - Umfang: ein Modul mit 297 Zeilen, 44 Zeilen Anbindung ohne Kommentare, keine neue Modellrolle. Ohne Einstellung bleibt alles wie heute (`narrated`, byte-gleich geprüft).
+   - Umfang (Stufe 1): ein Modul mit 297 Zeilen, 44 Zeilen Anbindung ohne Kommentare, keine neue Modellrolle. Ohne Einstellung bleibt alles wie heute (`narrated`, byte-gleich geprüft). Seit Stufe 2 weicht `narrated` nur im Text der Kampferinnerung ab ([09 §5](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#5-narrated-gegenüber-dem-produkt)).
 4. **Ergebnis über das Archiv** (Replay des echten Regie-Codes, 93 Kampfeingaben, 50 Kämpfe):
 
    | Modus | lokal | Modellzeit im Kampf | Kämpfe mit genau einer Erzählung |
@@ -39,15 +40,44 @@ Keine bezahlten Modellaufrufe, keine Integration in den Produktbranch, keine Rep
    - Damit sind die Abnahmebedingung „keine verlorenen relevanten Deltas“ (AP-13) und die vorgeschlagene Bedingung „gleiche Weltresultate“ (TECH-06) **nicht erfüllt**. Ob die Abweichung hinnehmbar ist, entscheidet der Nutzer ([07 E11](07_ENTSCHEIDUNGEN_UND_INTEGRATION.md)).
    - Lokale Runden schließen auch spontane NPC-Initiative aus der Prosa aus (Flucht, Kapitulation, Abwarten); sie bleibt an Wendepunkten und am Ende möglich. Was die Engine selbst entscheidet (Zurückhaltung nicht feindseliger Personen, laufende Flucht), bleibt. Eine künftige NPC-Kampf-KI der Engine ([KAMPF-25](../../ideenregister/REGISTER.md#kampf-25), vom Nutzer vorgemerkt) könnte die Lücke schließen; die Regie griffe ihre Buchungen ohne Änderung auf.
    - Das Kampfende bleibt erzählt; dort sitzen die meisten Weltbeiträge (15 von 44 Enden).
-   - Der mechanische Modus verliert das Weltgedächtnis der Kampfenden aus der Prosa (19 von 78 lokalen Zügen) und braucht vor jeder Freigabe einen Beuteschutz für lokale Kampfenden ([06](06_KOMPONENTEN_RISIKEN_GRENZEN.md)).
+   - Der mechanische Modus verliert das Weltgedächtnis der Kampfenden aus der Prosa (19 von 78 lokalen Zügen) und brauchte vor jeder Freigabe einen Beuteschutz für lokale Kampfenden ([06](06_KOMPONENTEN_RISIKEN_GRENZEN.md)); seit Stufe 2 ist er vorhanden ([09 K3](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#k3--beuteschutz-nach-lokalem-kampfende-g1-cs-08-06-r12)).
 6. **Nicht beurteilbar ohne echte Antworten:** Erzählqualität, Aufnahme von `combat_since` durch den Erzähler, gefühltes Tempo mit Featherless → [Naturtest](07_ENTSCHEIDUNGEN_UND_INTEGRATION.md#4-plan-für-den-gemeinsamen-naturtest).
-7. **Adversarial geprüft, in zwei Runden:** 58 Befunde zu Prototyp und Zahlen (1 widerlegt), danach 39 Befunde zum überarbeiteten Bericht (4 widerlegt) und in einer Nachprüfung 14 weitere; alle nicht widerlegten sind eingearbeitet. Die Fehler im Prototyp sind bis auf den Beuteschutz nach lokalem Kampfende (CS-08, nur `mechanical`, zurückgestellt) und die nur teilweise behobene Kappe (KR-RT-07) behoben und getestet. Offen sind außerdem die kompakte Quittung, Datenlücken und zwei Grenzen der Regie ohne Weltfolgen (Kappe bei mehreren lokalen Kampfenden, Eröffnung bei verwundetem Einstieg) ([08](08_PRUEFUNG.md)).
+7. **Adversarial geprüft, in zwei Runden:** 58 Befunde zu Prototyp und Zahlen (1 widerlegt), danach 39 Befunde zum überarbeiteten Bericht (4 widerlegt) und in einer Nachprüfung 14 weitere; alle nicht widerlegten sind eingearbeitet. Die Fehler im Prototyp sind bis auf den Beuteschutz nach lokalem Kampfende (CS-08, nur `mechanical`, zurückgestellt) und die nur teilweise behobene Kappe (KR-RT-07) behoben und getestet. Offen sind außerdem die kompakte Quittung, Datenlücken und zwei Grenzen der Regie ohne Weltfolgen (Kappe bei mehreren lokalen Kampfenden, Eröffnung bei verwundetem Einstieg) ([08](08_PRUEFUNG.md)). CS-08, die Kappe und die kompakte Quittung sind in Stufe 2 behoben (Punkt 8).
+8. **Zweite Stufe nach dem GPT-Gegenreview** ([09](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md)):
+   - Lokale Runden führen das Antwortende selbst aus: Gildensiegel und Abgabebereitschaft, Dungeonebene, Wahrnehmung, Selbstvorstellung. Öffnet es einen Kampf, nimmt es jemanden auf oder korrigiert es etwas, wird die Runde in jedem Modus erzählt.
+   - Beuteschutz nach lokalem Kampfende (CS-08): Die nächste erzählte Antwort kennt die Gaben, eine erneute Meldung wird abgelehnt (`engine_booked`), es entsteht kein Duplikat.
+   - Systemzustände kommen aus einer Quelle (`turn_kind.js`). `combat_since` bleibt auch bei 12 lokal beendeten Kämpfen unter der Kappe.
+   - Kompakte Quittung mit Bühne: 5–9 statt 13–33 Zeilen.
+   - Längenhinweis (etwa 80–120 Wörter, kein Limit).
+   - Kampfzeit: 10 s je Runde, mindestens 1 min, nur in den Regie-Modi.
+   - Lesbare Kampferinnerung („4 gnasher lizards — killed“).
+   - Markierungen als Schnittstelle für Ausrüstung und KAMPF-25.
+   - Prüfung: 23/23 Kampfregie-Tests, 503/507 Nachbartests (4 vorbestehend), SillyTavern-Sandbox mit allen vier Modi, Speichern, Neuladen und Regenerate 32/32.
+9. **Kampfforschung III: kompakter Kampfkommentar und adaptive Narration** ([10](10_KAMPFFORSCHUNG3_KOMMENTAR_UND_ADAPTIVE_NARRATION.md)):
+   - Drei Antwortwege: A mechanisch, **B Kommentar** (30–80 Wörter nur aus den gebuchten Schritten, ein kurzer Aufruf ohne Planner und Extractor, ohne Autorität), C volle Narration.
+   - Ein Regisseur, eine **Stimmentabelle**: Jeder Modus ordnet den Gewichten der Wendepunkte eine Stimme zu. Neu sind `commentary` und `adaptive` (soziale Momente, Bosse und bekannte Gesichter C, übrige Wendepunkte B, sonst A). Kein Modell und keine Wortliste entscheiden.
+   - Machbar in SillyTavern über den vorhandenen Nebenweg (`v4Llm`): 278–604 Tokens statt ≈ 14.500 Tokens Erzählerkontext, keine neue Rolle, keine neue Persistenz. Der Kommentar läuft parallel zum Film und ist fail-soft. Regenerate holt einen neuen Kommentar ohne neue Buchung.
+   - Archiv: `adaptive` gegenüber `hybrid` −26 % Aufrufe, −60 % Prompt-Tokens, ≈ −43 % Modellzeit (geschätzt). **82–88 % davon (Aufrufe, Tokens, Zeit) entstehen am kommentierten Ende von Routinekämpfen**; dort entfallen auch Weltbeiträge aus der Prosa (19 statt 5 Eingaben). Mit erzählten Enden bliebe ≈ −5 %.
+   - Restbefund Kampfzeit bestätigt und behoben: Die Engine bucht in jedem Modus, X-Zeit in gefochtenen Runden wird abgelehnt.
+   - Prüfung: 35/35 Kampfregie-Tests, 485/492 Nachbartests (7 vorbestehend, auf `c610c7bb` identisch), SillyTavern 18/18 und Regression 32/32. **Erzählqualität und Geschwindigkeit des Kommentars sind nicht natürlich validiert.**
 
-**Empfehlung:**
-- Persönlichen Naturtest mit der Kampfregie durchführen, mit Blöcken `narrated`, `hybrid` und `hybrid_strict`.
-- **Standard bleibt bis dahin `narrated`** (so ist auch der Experimentierbuild eingestellt).
-- Danach entscheiden, ob `hybrid` oder `hybrid_strict` Standard wird. `narrated` bleibt gleichwertiger Modus, `mechanical` dient Spieltests und Routinejagden.
-- Vor einer Integration: kompakte Quittung, Kanonregel zur unerzählten Kampfrunde, Entscheidung zur Kampfzeit und zu den benannten Verlusten (E3, E4, E8, E11).
+10. **Abschluss der Kampfforschung III nach dem GPT-Gegenreview** ([11](11_KAMPFFORSCHUNG3_GEGENREVIEW_UND_ABSCHLUSS.md)):
+   - Kampfzeit: Eine erzählte Antwort nach einem unerzählt beendeten Kampf verrechnet ihre Zeit zuerst gegen dessen gebuchte Minuten; Handlungen danach buchen weiter.
+   - Soziale Erkennung auch für Kämpfe, die in einer Eingabe beginnen und enden.
+   - Kein Kommentar erreicht mehr den Erzähler; er erhält nur bestätigte Kampfdaten.
+   - Aussehen von Personen ohne veraltete Situation; Quittung mit Kommentar heißt „short commentary“.
+   - 38/38 Kampftests mit zwei Gegenproben, SillyTavern 18/18.
+   - **`adaptive` ist der bevorzugte Integrationskandidat**; gewöhnliche Monsterjagden enden kommentiert (E19 entschieden).
+
+**Empfehlung** (Stand nach dem Abschluss, [11 §4](11_KAMPFFORSCHUNG3_GEGENREVIEW_UND_ABSCHLUSS.md#4-abschluss-der-kampfforschung-iii); Herleitung in [10 §8](10_KAMPFFORSCHUNG3_KOMMENTAR_UND_ADAPTIVE_NARRATION.md#8-empfehlung)):
+- **`adaptive` wird bevorzugter künftiger Standard**, `narrated` und `mechanical` bleiben erhalten. Integration in einem gesonderten Auftrag; bis dahin starten die Experimentierbuilds mit `narrated`.
+- Spielgefühl, Erzählqualität und Wartezeit des blockierenden Kommentars werden im Spiel beobachtet.
+- Vor einer Integration: Kanonregel zur unerzählten Kampfrunde mit drei Stimmen (E3), Entscheidung zu den benannten Verlusten (E11) und zur Kampferinnerung in allen Modi (E16). Kompakte Quittung (E8) und Kampfzeit (E4) sind seit Stufe 2 umgesetzt ([09 §8](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#8-entscheidungen-dieser-stufe-und-neue-fragen)).
+
+*Frühere Empfehlung (Kapitel 10, vor der Entscheidung des Nutzers):*
+- **Standard bleibt `narrated`**, bis Naturtest, GPT-Gegenreview und Freigabe vorliegen (so sind auch beide Experimentierbuilds eingestellt).
+- Persönlichen Naturtest mit Blöcken `narrated` → `hybrid` → `adaptive` durchführen; `hybrid_strict` als optionalen kurzen Block. `hybrid` und `adaptive` unterscheiden sich genau an den nicht sozialen Wendepunkten, so zeigt der Test, was der Kommentar wert ist.
+- Danach: Tragen kommentierte Routine-Enden, wird `adaptive` Standardkandidat, sonst `hybrid`; der Kommentar wird dann zurückgezogen. Spielerseitig bleiben `narrated`, der Gewinner und `mechanical`.
 
 ## Inhalt
 
@@ -61,6 +91,9 @@ Keine bezahlten Modellaufrufe, keine Integration in den Produktbranch, keine Rep
 | [06 Überflüssige Komponenten, Risiken, Grenzen](06_KOMPONENTEN_RISIKEN_GRENZEN.md) | was entfallen kann, was nicht; Risiken mit Gegenmitteln |
 | [07 Entscheidungen und Integration](07_ENTSCHEIDUNGEN_UND_INTEGRATION.md) | E1–E14, Status je Ergebnis, Integrationsschritte, Plan für den Naturtest |
 | [08 Prüfung](08_PRUEFUNG.md) | adversariale Prüfung des Prototyps, der Zahlen und des Berichts (zwei Runden), alle Befunde mit Urteil und Stand |
+| [09 Zweite Stufe](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md) | GPT-Gegenreview: Korrekturen (Antwortende lokal, Beuteschutz, eine Quelle, Kappe), Spielgefühl (Quittung, Länge, Kampfzeit, Erinnerung), Schnittstellen, Prüfresultate aller vier Modi in SillyTavern |
+| [10 Kampfforschung III](10_KAMPFFORSCHUNG3_KOMMENTAR_UND_ADAPTIVE_NARRATION.md) | Kompakter Kampfkommentar und adaptive Narration: Machbarkeit in SillyTavern, Stimmentabelle, Vergleich der fünf Varianten, wo die Ersparnis liegt, Kampfzeit in allen Modi, Bewertung, Empfehlung, E18–E24 |
+| [11 Abschluss III](11_KAMPFFORSCHUNG3_GEGENREVIEW_UND_ABSCHLUSS.md) | GPT-Gegenreview: Kampfzeit nach unerzähltem Ende, soziale Erkennung in einer Eingabe, nur bestätigte Daten an den Erzähler, Kommentarqualität; Stand der Entscheidungen, Integrationskandidat |
 | [SICHTUNG.html](SICHTUNG.html) | Sichtung der Sandbox-Screenshots |
 | [daten/](daten/README.md) · [werkzeuge/](werkzeuge/README.md) · [analyse/](analyse/README.md) | maschinenlesbare Ergebnisse, Offline-Skripte, Arbeitsnotizen R1–R8 |
 
@@ -77,6 +110,7 @@ Keine bezahlten Modellaufrufe, keine Integration in den Produktbranch, keine Rep
 
 | Branch | Stand | Rolle |
 |---|---|---|
-| `experiment/hybrid-combat-architecture` | `796b7155`, siehe [08](08_PRUEFUNG.md#stand-des-experimentierbranchs) | Prototyp |
+| `experiment/hybrid-combat-architecture` | `c610c7bb` (Stufe 2), siehe [09 §10](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#10-stand-des-experimentierbranchs); Stufe 1 `796b7155`, siehe [08](08_PRUEFUNG.md#stand-des-experimentierbranchs) | Prototyp, Rückfalllösung |
+| `experiment/combat-commentary` | `9b011d93`, siehe [11 §4](11_KAMPFFORSCHUNG3_GEGENREVIEW_UND_ABSCHLUSS.md#4-abschluss-der-kampfforschung-iii); `27c9fdc6` siehe [10 §10](10_KAMPFFORSCHUNG3_KOMMENTAR_UND_ADAPTIVE_NARRATION.md#10-stand-des-experimentierbranchs) | Kampfforschung III, bevorzugter Integrationskandidat |
 | `experiment/211-openrouter-helper-single-runner` | `8a79798b` (.302) | Basis, unverändert |
 | Handels- und Kontext-Branches | unverändert | nicht berührt |

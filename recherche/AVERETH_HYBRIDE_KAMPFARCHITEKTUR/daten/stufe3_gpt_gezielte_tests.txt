@@ -1,0 +1,22 @@
+Kampfforschung III · Korrekturen nach dem GPT-Gegenreview (Kandidat experiment/combat-commentary @ 9b011d93, Basis 27c9fdc6)
+Datum: 16.12.2026 · node --test · nur unmittelbar betroffene Tests (auftragsgemäß)
+
+1. Kampfregie-Tests: kampfregie 11/11, kampfregie2 12/12, kampfregie3 15/15 (3 neu) = 38/38
+   angepasst: kampfregie3 Test 2 und 10 (Aussehen "adventurer, woman with a bow" / "adventurer, lean man in a patched leather jerkin"),
+   Test 6 (keine Kommentarzeile im Erzählerkontext, Kommentar bleibt im Record)
+
+2. Gegenproben (Korrektur jeweils abgeschaltet, Test muss scheitern):
+   - Kampfzeit ohne Verrechnung (fightLeft = 0): Test "books its time once" scheitert ("the fight is timed once")
+   - soziale Erkennung ohne roundEncounter: Test "opens and ends in one input" scheitert ("his companion is in the fight: the end is told")
+   Beide wiederhergestellt, danach 38/38.
+
+3. SillyTavern-Sandbox (1.19.1, isoliert, Mock) kommentar_probe: 18/18
+   geändert: commentAbovePanel (Kopf "local round, short commentary"), commentNotToNarrator (ersetzt commentColourInTold),
+   commentFailSoft (Kopf bleibt "no narration"), adaptiveEndTold (keine Kommentarzeile)
+
+4. Kontextvergleich (Node, s07, Boss erzählt): ein erzählter Zug in adaptive hat dieselben Abschnitte wie narrated,
+   dazu nur COMBAT SINCE THE LAST REPLY, COMBAT BEAT und LENGTH.
+
+Nicht ausgeführt (auftragsgemäß): vollständige Suite, Nachbardateien, Replay-Auswertung, Modellaufrufe.
+Die neuen Parameter (untoldFightMin, roundEncounter) wirken nur mit unerzählten lokalen Runden bzw. ohne Encounter vor und nach der Runde;
+ohne sie ist der Pfad unverändert (Standardwert 0 bzw. null).

@@ -1,0 +1,870 @@
+{
+ "inputs": 93,
+ "fightEnds": 50,
+ "endsWithWorldFromProse": 22,
+ "variants": {
+  "narrated": {
+   "C": 93,
+   "B": 0,
+   "A": 0,
+   "calls": 174,
+   "promptTokens": 1411021,
+   "modelSec": {
+    "low": 3715,
+    "mid": 3715,
+    "high": 3715
+   },
+   "endsTold": 50,
+   "endsCommented": 0,
+   "worldLoss": {
+    "inputs": 0,
+    "onEnds": 0,
+    "onB": 0,
+    "rows": []
+   }
+  },
+  "hybrid": {
+   "C": 72,
+   "B": 0,
+   "A": 21,
+   "calls": 133,
+   "promptTokens": 1085987,
+   "modelSec": {
+    "low": 2973,
+    "mid": 2973,
+    "high": 2973
+   },
+   "endsTold": 50,
+   "endsCommented": 0,
+   "worldLoss": {
+    "inputs": 5,
+    "onEnds": 0,
+    "onB": 0,
+    "rows": [
+     {
+      "src": "u20_270",
+      "u": 19,
+      "ended": false,
+      "voice": "A",
+      "world": [
+       "fact.asserted",
+       "object.created"
+      ]
+     },
+     {
+      "src": "u26_286",
+      "u": 19,
+      "ended": false,
+      "voice": "A",
+      "world": [
+       "fact.asserted"
+      ]
+     },
+     {
+      "src": "u29_287",
+      "u": 31,
+      "ended": false,
+      "voice": "A",
+      "world": [
+       "memory.recorded"
+      ]
+     },
+     {
+      "src": "u29_287",
+      "u": 97,
+      "ended": false,
+      "voice": "A",
+      "world": [
+       "object.created",
+       "thread.set"
+      ]
+     },
+     {
+      "src": "u29_287",
+      "u": 99,
+      "ended": false,
+      "voice": "A",
+      "world": [
+       "thread.set"
+      ]
+     }
+    ]
+   }
+  },
+  "mechanical": {
+   "C": 15,
+   "B": 0,
+   "A": 78,
+   "calls": 28,
+   "promptTokens": 207290,
+   "modelSec": {
+    "low": 992,
+    "mid": 992,
+    "high": 992
+   },
+   "endsTold": 6,
+   "endsCommented": 0,
+   "worldLoss": {
+    "inputs": 22,
+    "onEnds": 16,
+    "onB": 0,
+    "rows": [
+     {
+      "src": "iib.ivo",
+      "u": 95,
+      "ended": true,
+      "voice": "A",
+      "world": [
+       "thread.set"
+      ]
+     },
+     {
+      "src": "iib.ivo",
+      "u": 121,
+      "ended": false,
+      "voice": "A",
+      "world": [
+       "fact.asserted"
+      ]
+     },
+     {
+      "src": "iib.ivo",
+      "u": 157,
+      "ended": true,
+      "voice": "A",
+      "world": [
+       "memory.recorded",
+       "thread.set"
+      ]
+     },
+     {
+      "src": "u20_270",
+      "u": 19,
+      "ended": false,
+      "voice": "A",
+      "world": [
+       "fact.asserted",
+       "object.created"
+      ]
+     },
+     {
+      "src": "u21_276",
+      "u": 67,
+      "ended": true,
+      "voice": "A",
+      "world": [
+       "fact.asserted",
+       "fact.asserted"
+      ]
+     },
+     {
+      "src": "u22_277",
+      "u": 29,
+      "ended": true,
+      "voice": "A",
+      "world": [
+       "quest.detailed",
+       "fact.asserted"
+      ]
+     },
+     {
+      "src": "u22_277",
+      "u": 47,
+      "ended": true,
+      "voice": "A",
+      "world": [
+       "memory.recorded"
+      ]
+     },
+     {
+      "src": "u26_286",
+      "u": 19,
+      "ended": false,
+      "voice": "A",
+      "world": [
+       "fact.asserted"
+      ]
+     },
+     {
+      "src": "u26_286",
+      "u": 21,
+      "ended": true,
+      "voice": "A",
+      "world": [
+       "thread.set"
+      ]
+     },
+     {
+      "src": "u29_287",
+      "u": 25,
+      "ended": true,
+      "voice": "A",
+      "world": [
+       "scene.entered",
+       "quest.detailed",
+       "memory.recorded"
+      ]
+     },
+     {
+      "src": "u29_287",
+      "u": 31,
+      "ended": false,
+      "voice": "A",
+      "world": [
+       "memory.recorded"
+      ]
+     },
+     {
+      "src": "u29_287",
+      "u": 97,
+      "ended": false,
+      "voice": "A",
+      "world": [
+       "object.created",
+       "thread.set"
+      ]
+     },
+     {
+      "src": "u29_287",
+      "u": 99,
+      "ended": false,
+      "voice": "A",
+      "world": [
+       "thread.set"
+      ]
+     },
+     {
+      "src": "u29_287",
+      "u": 103,
+      "ended": true,
+      "voice": "A",
+      "world": [
+       "thread.set"
+      ]
+     },
+     {
+      "src": "u30_288",
+      "u": 81,
+      "ended": true,
+      "voice": "A",
+      "world": [
+       "thread.set"
+      ]
+     },
+     {
+      "src": "u30_288",
+      "u": 89,
+      "ended": true,
+      "voice": "A",
+      "world": [
+       "object.moved"
+      ]
+     },
+     {
+      "src": "u30_288",
+      "u": 95,
+      "ended": true,
+      "voice": "A",
+      "world": [
+       "object.created"
+      ]
+     },
+     {
+      "src": "u30_288",
+      "u": 113,
+      "ended": true,
+      "voice": "A",
+      "world": [
+       "memory.recorded"
+      ]
+     },
+     {
+      "src": "u30_288",
+      "u": 123,
+      "ended": true,
+      "voice": "A",
+      "world": [
+       "thread.set"
+      ]
+     },
+     {
+      "src": "u30_288",
+      "u": 127,
+      "ended": true,
+      "voice": "A",
+      "world": [
+       "entity.created",
+       "scene.entered",
+       "scene.tactical",
+       "fact.asserted",
+       "knowledge.gained",
+       "memory.recorded"
+      ]
+     },
+     {
+      "src": "u30_288",
+      "u": 145,
+      "ended": true,
+      "voice": "A",
+      "world": [
+       "entity.created",
+       "entity.created",
+       "entity.created",
+       "entity.updated:habitat+life_stage",
+       "entity.updated:habitat+life_stage",
+       "entity.updated:habitat+life_stage",
+       "entity.updated:left",
+       "entity.updated:left",
+       "entity.updated:left",
+       "entity.updated:group",
+       "entity.updated:group",
+       "entity.updated:group"
+      ]
+     },
+     {
+      "src": "u30_288",
+      "u": 153,
+      "ended": true,
+      "voice": "A",
+      "world": [
+       "thread.set"
+      ]
+     }
+    ]
+   }
+  },
+  "commentary": {
+   "C": 15,
+   "B": 78,
+   "A": 0,
+   "calls": 106,
+   "promptTokens": 234125,
+   "modelSec": {
+    "low": 1144,
+    "mid": 1367,
+    "high": 1812
+   },
+   "endsTold": 6,
+   "endsCommented": 44,
+   "worldLoss": {
+    "inputs": 22,
+    "onEnds": 16,
+    "onB": 22,
+    "rows": [
+     {
+      "src": "iib.ivo",
+      "u": 95,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "thread.set"
+      ]
+     },
+     {
+      "src": "iib.ivo",
+      "u": 121,
+      "ended": false,
+      "voice": "B",
+      "world": [
+       "fact.asserted"
+      ]
+     },
+     {
+      "src": "iib.ivo",
+      "u": 157,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "memory.recorded",
+       "thread.set"
+      ]
+     },
+     {
+      "src": "u20_270",
+      "u": 19,
+      "ended": false,
+      "voice": "B",
+      "world": [
+       "fact.asserted",
+       "object.created"
+      ]
+     },
+     {
+      "src": "u21_276",
+      "u": 67,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "fact.asserted",
+       "fact.asserted"
+      ]
+     },
+     {
+      "src": "u22_277",
+      "u": 29,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "quest.detailed",
+       "fact.asserted"
+      ]
+     },
+     {
+      "src": "u22_277",
+      "u": 47,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "memory.recorded"
+      ]
+     },
+     {
+      "src": "u26_286",
+      "u": 19,
+      "ended": false,
+      "voice": "B",
+      "world": [
+       "fact.asserted"
+      ]
+     },
+     {
+      "src": "u26_286",
+      "u": 21,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "thread.set"
+      ]
+     },
+     {
+      "src": "u29_287",
+      "u": 25,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "scene.entered",
+       "quest.detailed",
+       "memory.recorded"
+      ]
+     },
+     {
+      "src": "u29_287",
+      "u": 31,
+      "ended": false,
+      "voice": "B",
+      "world": [
+       "memory.recorded"
+      ]
+     },
+     {
+      "src": "u29_287",
+      "u": 97,
+      "ended": false,
+      "voice": "B",
+      "world": [
+       "object.created",
+       "thread.set"
+      ]
+     },
+     {
+      "src": "u29_287",
+      "u": 99,
+      "ended": false,
+      "voice": "B",
+      "world": [
+       "thread.set"
+      ]
+     },
+     {
+      "src": "u29_287",
+      "u": 103,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "thread.set"
+      ]
+     },
+     {
+      "src": "u30_288",
+      "u": 81,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "thread.set"
+      ]
+     },
+     {
+      "src": "u30_288",
+      "u": 89,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "object.moved"
+      ]
+     },
+     {
+      "src": "u30_288",
+      "u": 95,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "object.created"
+      ]
+     },
+     {
+      "src": "u30_288",
+      "u": 113,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "memory.recorded"
+      ]
+     },
+     {
+      "src": "u30_288",
+      "u": 123,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "thread.set"
+      ]
+     },
+     {
+      "src": "u30_288",
+      "u": 127,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "entity.created",
+       "scene.entered",
+       "scene.tactical",
+       "fact.asserted",
+       "knowledge.gained",
+       "memory.recorded"
+      ]
+     },
+     {
+      "src": "u30_288",
+      "u": 145,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "entity.created",
+       "entity.created",
+       "entity.created",
+       "entity.updated:habitat+life_stage",
+       "entity.updated:habitat+life_stage",
+       "entity.updated:habitat+life_stage",
+       "entity.updated:left",
+       "entity.updated:left",
+       "entity.updated:left",
+       "entity.updated:group",
+       "entity.updated:group",
+       "entity.updated:group"
+      ]
+     },
+     {
+      "src": "u30_288",
+      "u": 153,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "thread.set"
+      ]
+     }
+    ]
+   }
+  },
+  "adaptive": {
+   "C": 30,
+   "B": 42,
+   "A": 21,
+   "calls": 98,
+   "promptTokens": 439719,
+   "modelSec": {
+    "low": 1576,
+    "mid": 1696,
+    "high": 1936
+   },
+   "endsTold": 15,
+   "endsCommented": 35,
+   "worldLoss": {
+    "inputs": 19,
+    "onEnds": 13,
+    "onB": 14,
+    "rows": [
+     {
+      "src": "iib.ivo",
+      "u": 95,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "thread.set"
+      ]
+     },
+     {
+      "src": "iib.ivo",
+      "u": 121,
+      "ended": false,
+      "voice": "B",
+      "world": [
+       "fact.asserted"
+      ]
+     },
+     {
+      "src": "iib.ivo",
+      "u": 157,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "memory.recorded",
+       "thread.set"
+      ]
+     },
+     {
+      "src": "u20_270",
+      "u": 19,
+      "ended": false,
+      "voice": "A",
+      "world": [
+       "fact.asserted",
+       "object.created"
+      ]
+     },
+     {
+      "src": "u21_276",
+      "u": 67,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "fact.asserted",
+       "fact.asserted"
+      ]
+     },
+     {
+      "src": "u26_286",
+      "u": 19,
+      "ended": false,
+      "voice": "A",
+      "world": [
+       "fact.asserted"
+      ]
+     },
+     {
+      "src": "u26_286",
+      "u": 21,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "thread.set"
+      ]
+     },
+     {
+      "src": "u29_287",
+      "u": 25,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "scene.entered",
+       "quest.detailed",
+       "memory.recorded"
+      ]
+     },
+     {
+      "src": "u29_287",
+      "u": 31,
+      "ended": false,
+      "voice": "A",
+      "world": [
+       "memory.recorded"
+      ]
+     },
+     {
+      "src": "u29_287",
+      "u": 97,
+      "ended": false,
+      "voice": "A",
+      "world": [
+       "object.created",
+       "thread.set"
+      ]
+     },
+     {
+      "src": "u29_287",
+      "u": 99,
+      "ended": false,
+      "voice": "A",
+      "world": [
+       "thread.set"
+      ]
+     },
+     {
+      "src": "u30_288",
+      "u": 81,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "thread.set"
+      ]
+     },
+     {
+      "src": "u30_288",
+      "u": 89,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "object.moved"
+      ]
+     },
+     {
+      "src": "u30_288",
+      "u": 95,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "object.created"
+      ]
+     },
+     {
+      "src": "u30_288",
+      "u": 113,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "memory.recorded"
+      ]
+     },
+     {
+      "src": "u30_288",
+      "u": 123,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "thread.set"
+      ]
+     },
+     {
+      "src": "u30_288",
+      "u": 127,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "entity.created",
+       "scene.entered",
+       "scene.tactical",
+       "fact.asserted",
+       "knowledge.gained",
+       "memory.recorded"
+      ]
+     },
+     {
+      "src": "u30_288",
+      "u": 145,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "entity.created",
+       "entity.created",
+       "entity.created",
+       "entity.updated:habitat+life_stage",
+       "entity.updated:habitat+life_stage",
+       "entity.updated:habitat+life_stage",
+       "entity.updated:left",
+       "entity.updated:left",
+       "entity.updated:left",
+       "entity.updated:group",
+       "entity.updated:group",
+       "entity.updated:group"
+      ]
+     },
+     {
+      "src": "u30_288",
+      "u": 153,
+      "ended": true,
+      "voice": "B",
+      "world": [
+       "thread.set"
+      ]
+     }
+    ]
+   }
+  },
+  "adaptive_told_ends (counterfactual)": {
+   "C": 65,
+   "B": 7,
+   "A": 21,
+   "calls": 127,
+   "promptTokens": 970080,
+   "modelSec": {
+    "low": 2800,
+    "mid": 2820,
+    "high": 2860
+   },
+   "endsTold": 50,
+   "endsCommented": 0,
+   "worldLoss": {
+    "inputs": 6,
+    "onEnds": 0,
+    "onB": 1,
+    "rows": [
+     {
+      "src": "iib.ivo",
+      "u": 121,
+      "ended": false,
+      "voice": "B",
+      "world": [
+       "fact.asserted"
+      ]
+     },
+     {
+      "src": "u20_270",
+      "u": 19,
+      "ended": false,
+      "voice": "A",
+      "world": [
+       "fact.asserted",
+       "object.created"
+      ]
+     },
+     {
+      "src": "u26_286",
+      "u": 19,
+      "ended": false,
+      "voice": "A",
+      "world": [
+       "fact.asserted"
+      ]
+     },
+     {
+      "src": "u29_287",
+      "u": 31,
+      "ended": false,
+      "voice": "A",
+      "world": [
+       "memory.recorded"
+      ]
+     },
+     {
+      "src": "u29_287",
+      "u": 97,
+      "ended": false,
+      "voice": "A",
+      "world": [
+       "object.created",
+       "thread.set"
+      ]
+     },
+     {
+      "src": "u29_287",
+      "u": 99,
+      "ended": false,
+      "voice": "A",
+      "world": [
+       "thread.set"
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

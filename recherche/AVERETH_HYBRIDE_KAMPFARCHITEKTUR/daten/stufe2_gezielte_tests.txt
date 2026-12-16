@@ -1,0 +1,67 @@
+# Gezielte Tests, Stufe 2: node --test --test-concurrency=4 <Dateien> im Ordner avereth-engine
+# Dateien:
+#   tests/unit/combat_start.test.js
+#   tests/unit/combat_targets.test.js
+#   tests/unit/context.test.js
+#   tests/unit/contracts.test.js
+#   tests/v4/combat_1021.test.js
+#   tests/v4/design148_combat.test.js
+#   tests/v4/user12_combat.test.js
+#   tests/v4/r281_combat_choice.test.js
+#   tests/v4/bossloot193.test.js
+#   tests/v4/user30_ap2_foe_groups.test.js
+#   tests/v4/user30_ap4_hunt_groups.test.js
+#   tests/v4/user30_ap6_xp_multiplier.test.js
+#   tests/replay/mechnt_combat.test.js
+#   tests/replay/naturtest_combat.test.js
+#   tests/ui/stage_combat.test.js
+#   tests/ui/stage_combat_motion.test.js
+#   tests/ui/stage_combat_timeline.test.js
+#   tests/v4/fix182_quest_status_forms.test.js
+#   tests/v4/fix185_quest_accept.test.js
+#   tests/v4/k1_questobjekt.test.js
+#   tests/v4/quest_families.test.js
+#   tests/v4/quest_field.test.js
+#   tests/v4/r281_contract_settle.test.js
+#   tests/v4/r281_contract_v2.test.js
+#   tests/v4/r285_planner_contract.test.js
+#   tests/v4/patch_guild120.test.js
+#   tests/v4/user29_ap2_guild_custody.test.js
+#   tests/v4/ap11_narrator_context.test.js
+#   tests/v4/r281_context_register.test.js
+#   tests/v4/r281_context_people.test.js
+#   tests/v4/r281_context_semantic.test.js
+#   tests/v4/r281_gr1_context.test.js
+#   tests/v4/pilot01_k3_gear_context.test.js
+#   tests/v4/retrieval_p1.test.js
+#   tests/v4/c278_npc.test.js
+#   tests/v4/user29_ap7_engine_grant.test.js
+#   tests/v4/user29_ap4_name_intro.test.js
+#   tests/v4/user29_ap7_scene_behind.test.js
+#   tests/v4/living_world.test.js
+#   tests/v4/r281_dungeon_instance.test.js
+#   tests/v4/r281_dungeon_lifecycle.test.js
+#   tests/v4/r281_dungeon_way.test.js
+#   tests/v4/patch_run12_world.test.js
+#   tests/v4/patch_run14_world.test.js
+#   tests/v4/user30_gpt_rest_world.test.js
+#   tests/v4/memory_way_commands.test.js
+#   tests/v4/k279_party.test.js
+#   tests/v4/r277_party_share.test.js
+#   tests/v4/r280_party.test.js
+#   tests/v4/arch4_failsoft.test.js
+#   tests/v4/kampfregie.test.js
+#   tests/v4/kampfregie2.test.js
+#   tests/v4/r282_k4.test.js
+#   tests/v4/r282_k6.test.js
+#   tests/v4/k279_gpt278.test.js
+#   tests/scenarios/review.test.js
+# Ergebnis:
+not ok 164 - .182 P2-5 Rogue T38 kind: a time without seq beside the arrival no longer loses the answer
+not ok 234 - World | Scarp Hold through the host, mixed encounter, player targets, saved roles, clear
+not ok 324 - the real walk from the hall takes 15 minutes, including after a saved event fold
+not ok 390 - F5a switch off: the old packing, byte for byte the pre-stage block on representative turns of every profile
+# tests 507
+# pass 503
+# fail 4
+# 56 Dateien, Kandidat 06e4660a; die vier Fehlschläge sind auf 796b7155 identisch (vorbestehend)

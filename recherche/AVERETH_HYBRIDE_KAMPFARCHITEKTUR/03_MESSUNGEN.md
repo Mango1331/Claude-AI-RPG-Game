@@ -161,7 +161,7 @@ Die Zeiten je Zug stehen in [04 §2.1](04_SPIELGEFUEHL_UND_SPIELERFREIHEIT.md#21
 
 - **Der fühlbare Gewinn liegt in der Taktzeit des Kampfes, nicht in der Sitzungssumme.**
   - Im Hybridmodus haben 64 % der Kämpfe genau eine Erzählung (heute 44 %).
-  - Längere oder abwechslungsreichere Kämpfe (Gegnerrollen, Bosse, Gruppen; S6, AP-18) vergrößern den Hebel: Jede zusätzliche Routinerunde kostet lokal etwa 4–5 s statt ≈ 15–53 s (8–9 s Ablauf + 7–45 s Modell).
+  - Längere oder abwechslungsreichere Kämpfe (Gegnerrollen, Bosse, Gruppen; S6, AP-18) vergrößern den Hebel: Jede zusätzliche Routinerunde kostet lokal etwa 3,5–5 s Ablauf statt höchstens ≈ 15–53 s (≈ 8 s Ablauf + 7–45 s Modell, Obergrenze).
 - **Kosten** sind mit OpenRouter-Preisen bedeutungslos (≈ 0,001 USD je Kampfeingabe). Es geht um Wartezeit und Spielgefühl.
 
 ### 3.3 Zusatzkosten an erzählten Zügen [Replay]
@@ -234,7 +234,7 @@ Die Zeiten je Zug stehen in [04 §2.1](04_SPIELGEFUEHL_UND_SPIELERFREIHEIT.md#21
 | Prompt-Tokens (erfasst 1,41M) [Replay] | 100 % | **−23 %** (II-B −29 %) | −12 % | −85 % (II-B −94 %) |
 | Modellzeit im Kampf [geschätzt] | 100 % | **−21 %** | −13 % | −72 % |
 | genau eine Erzählung je Kampf | 44 % | **64 %** | 60 % | 14 % |
-| Wartezeit je lokaler Runde [gemessen + geschätzt] | – | ≈ 5 s statt ≈ 15–53 s (8–9 s Ablauf + 7–45 s Modell) | wie hybrid | wie hybrid |
+| Wartezeit je lokaler Runde [gemessen + geschätzt] | – | ≈ 3,5–5 s statt höchstens ≈ 15–53 s (≈ 8 s Ablauf + 7–45 s Modell) | wie hybrid | wie hybrid |
 | mechanische Zuverlässigkeit | Engine bucht; X verwirft Mechanik aus Prosa (17 Verwerfungen in 15 von 95, davon ≥ 5 Überlesungen von X) | gleiche Buchungen der Spielerrunde; weniger Prosa, also weniger Verwerfungsanlässe | gleich | gleich; Gildensiegel aufgeschoben |
 | Spielerfreiheit | voll | voll durch eigene Worte und Schalter; lokale Rollenspielsätze ausgeblendet | gleich | gleich |
 | NPC-Initiative im Kampf | jede Runde | an Wendepunkten und am Ende; dazwischen keine | wie hybrid, zusätzlich jede Runde mit Personen, Gefährten, Flucht | nur bei eigenen Worten, Tod, Entwicklung |

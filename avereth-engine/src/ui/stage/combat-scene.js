@@ -142,6 +142,7 @@ export function createScene(host,api,result,score,variant) {
             a.hud.classList.toggle('ac-current',a===from);
             a.hud.classList.remove('ac-struck');
             a.number.textContent='';
+            delete a.number.dataset.critical;
             if(a!==from && !a.defeated)a.play('idle',clock,3300);
         }
         for(const entry of b.enter) {
@@ -181,7 +182,10 @@ export function createScene(host,api,result,score,variant) {
             if(a.pools.hp && Number.isFinite(h.after))a.pools.hp.value=h.after;
             a.refresh();a.play(h.absorbed && !lost?'block':h.critical?'stagger':'hit',clock,h.defeated?640:875,
                 from?.type==='skeleton' && !from.f.weapon && b.recipe.fx==='strike' ? {variant:b.recipe.variant || 'rake'}:undefined);
-            if(h.critical)add(a.number,'small','ac-block','Hinterhalt');
+            if(h.critical){
+                a.number.dataset.critical='true';
+                add(a.number,'small','ac-block','Kritisch · Hinterhalt');
+            }
         }
     }
     function down(b,clock) {
@@ -242,10 +246,13 @@ export function createScene(host,api,result,score,variant) {
             const strikePose=a===from && e.kind==='attack' && !b.recipe.projectile;
             const focus=pair && pair(a);
             const lunge=!pair && strikePose && targets.length?Math.min(width*(b.recipe.pose==='lunge'?.11:.056),Math.abs(shift(targets[0])-x)*.28)*Math.sin(Math.PI*clamp(t/(contact*1.86))):0;
-            const knock=hit?Math.sin(p*Math.PI)*a.height*.079:0;
+            const blow=hit && b.hits.find(h=>h.target===a.f.id);
+            const blocked=blow?.absorbed && blow.before===blow.after;
+            const recoil=blocked ? .027 : blow?.critical ? .115 : .079;
+            const knock=hit?Math.sin(p*Math.PI)*a.height*recoil:0;
             const bob=path && a===from && !a.jointed?Math.abs(Math.sin(progress*(path.length>2?6:3)*Math.PI))*a.height*.036:0;
             const offset=reduced?0:a.facing*(lunge-knock)+(focus?.dx || 0);
-            a.point={id:a.f.id,x:x+offset,y:feet-a.height*scale*.50+(focus?.dy || 0),feet,height:a.height,facing:a.facing};
+            a.point={id:a.f.id,type:a.type,x:x+offset,y:feet-a.height*scale*.50+(focus?.dy || 0),feet,height:a.height,facing:a.facing};
             if(a.type==='mage' && !a.jointed)a.point.crystal={x:x+a.facing*a.height*.224,y:feet-a.height*.84};
             const track=focus?.track || 0;
             a.hud.style.transform=`translate3d(${x+(focus?.titles || 0)}px,${feet}px,0)`;

@@ -9,11 +9,13 @@ export function intention(message) {
     if(order?.kind==='trade.ask' || order?.kind==='trade.accept')return 'offer';
     if(order?.kind==='learn')return 'study';
     if(order)return '';
-    const s=String(message.mes??'').trim().slice(0,320).toLowerCase();
+    const s=String(message.mes??'').trim().slice(0,320).replace(/^\*{1,2}\s*/u,'').toLowerCase();
     if(/^(?:[\/#]|.*\b(?:not|don't|do not|kein\w*|nicht|never|instead|ohne)\b)/u.test(s))return '';
     if(/^["„“»]/u.test(s))return 'speak';
-    const words=s.replace(/^(?:(?:ich|i|we|wir)\s+)?(?:(?:carefully|vorsichtig|slowly|langsam)\s+)?/u,'');
+    const words=s.replace(/^(?:(?:ich|i|we|wir)\s+)?(?:(?:actively|carefully|vorsichtig|slowly|langsam)\s+)?/u,'');
     if(/^(?:ask|tell|say|speak|talk|address|greet|frage|rede|sage|sprech\w*|grüß\w*|unterhalte)\b/u.test(words))return 'speak';
+    if(/^(?:register|apply|anmelden|reiche|biete|zeige|offer|hold out|present|turn in)\b/u.test(words))return 'offer';
+    if(/^(?:walk|go|leave|enter|travel|gehe|reise|betrete|verlasse)\b/u.test(words))return 'scout';
     if(/^(?:read|study|practise|practice|train|learn|lese|studiere|lerne|übe|trainiere)\b/u.test(words))return 'study';
     if(/^(?:rest|sleep|camp|pause|raste|ruhe|schlafe|lagere)\b/u.test(words))return 'ease';
     if(/^(?:search|hunt|track|scout|inspect|investigate|look|survey|explore|suche|spür\w*|jag\w*|untersuche|schaue|sehe|erkunde|prüfe)\b/u.test(words))

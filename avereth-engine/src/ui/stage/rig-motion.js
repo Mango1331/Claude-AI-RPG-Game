@@ -16,7 +16,7 @@ const basic=weapon=>({
     knife:'cut',sword:'slash',spear:'thrust',axe:'heavy',club:'heavy',bow:'bow',staff:'spark',focus:'spark'
 })[weapon]||'fist';
 
-function breathing(p,type){
+function breathing(p,type,ready){
     const lurch=clawed(type)?2.4:type==='warden'?1.4:1;
     const breath=(at,lift,sway,look,wind)=>{
         const body=p.body+sway;
@@ -25,6 +25,13 @@ function breathing(p,type){
             farArm:p.farArm-2*lift,farElbow:p.farElbow+lift,farHand:p.farHand+lift,
             cape:p.cape+wind,scarf:p.scarf+2*wind,plume:p.plume+wind-look,hair:p.hair+wind,
             crystal:wind*2,jaw:lurch*lift};
+        if(ready){
+            // Lower the centre before shifting weight, keep both heels planted.
+            const weight=Math.sin(Math.PI*at)**2;
+            f.y+=4*weight;f.x+=3*weight;f.head-=4*weight;
+            f.arm+=9*weight;f.elbow-=17*weight;f.hand+=8*weight;
+            f.farArm-=13*weight;f.farElbow+=6*weight;
+        }
         limb(f,'root','hip','knee','foot',-10,0,48,187,0,42,-1);
         limb(f,'root','farHip','farKnee','farFoot',9,0,110,187,0,42,-1);
         return f;
@@ -35,7 +42,7 @@ function breathing(p,type){
 function twoLegs(type,action,weapon,recipe) {
     const start=rest(type,weapon);
     if(action==='rest')return [start];
-    if(action==='idle')return breathing(start,type);
+    if(action==='idle')return breathing(start,type,recipe.ready);
     if(action==='death')return [start,...collapse(weapon)];
     if(walking(action))return steps(type,action,weapon,start,recipe.loop,recipe.variant);
     const ordinary=action==='attack'||action==='strike';

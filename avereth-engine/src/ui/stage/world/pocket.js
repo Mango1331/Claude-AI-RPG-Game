@@ -15,7 +15,7 @@ export function pocketModel(m,plan) {
     if(!sheet)return null;
     const page=db[sheet];
     const [x,y,w,h]=page.box||[0,0,1500,1100];
-    const extra=page.t==='realm'?.1:0;
+    const extra=page.t==='realm' ? .1 : 0;
     const bounds=[x-w*extra,y-h*extra,w*(1+2*extra),h*(1+2*extra)];
     const pins=[];
     function add(id,kind){

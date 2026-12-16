@@ -13,6 +13,9 @@ const scenes={
     cave:['Katakomben · Erkundung','Ich untersuche den Boden.','Ein gelegentliches Tropfen im Dunkeln. Dazwischen vollkommene Stille.'],
     lane:['Markt · Studium','Ich lese die Notizen.','Am Rand des Marktes bleibt ein wenig Platz abseits der Menge.'],
     market:['Markt · Rast','Ich ruhe mich aus.','Zwischen den Ständen schiebt sich das Gedränge durch eine schmale Gasse.'],
+    trade:['Handel · Ration','Ich kaufe eine Ration.','Die Ware liegt auf dem Tresen.'],
+    seal:['Gilde · Beitritt','Ich melde mich bei der Gilde an.','Die Feder kratzt über das Register.'],
+    contract:['Gilde · Annahme','Ich nehme den Auftrag an.','Der Aushang ist mit dem Siegel der Gilde versehen.'],
     duel:['Duell · Feuerlanze','Flame Lance','Ein Wolf steht zwischen den Stämmen.'],
     steel:['Duell · Nahkampf','Angriff','Auf der Straße, in Reichweite.'],
     company:['Gruppe · Weltabgleich','Weltabgleich','Im Halbdunkel sind die Umrisse der Gruppe eben noch zu erkennen.']
@@ -44,6 +47,7 @@ line('Avereth · Lesebeispiel',scenes[id][2]);
 const quote=line(state.entities.pc.name,scenes[id][1]);quote.hidden=true;
 const base=JSON.stringify(state);
 function change(text){
+    by('free').hidden=id!=='company' || !text;
     phase=text;by('phase').textContent=text;
     composer.refresh();stage.schedule();
 }
@@ -65,9 +69,9 @@ function play(ms=46000){
             action_input:{selection},events:receipt?.events||[]}}};
         const index=chat.push(input)-1;
         version++;
-        change(receipt?'':'Zug wird vorbereitet');
+        change(id==='trade'?'Erzählung entsteht':receipt?'':'Zug wird vorbereitet');
         stage.start(chat,index);
-        if(receipt)stage.book(chat,index);
+        if(receipt)stage.book(chat,index,id==='trade');
         else{
             timers.push(setTimeout(()=>{stage.book(chat,index,true);change('Erzählung entsteht');},1250));
             timers.push(setTimeout(()=>change('Weltabgleich läuft'),28900));
@@ -75,6 +79,7 @@ function play(ms=46000){
     }
     timers.push(setTimeout(stop,ms));
 }
+by('free').onclick=()=>{timers.forEach(clearTimeout);change('');};
 by('play').onclick=()=>play();by('stop').onclick=stop;
 composer.refresh();
 window.probe={play,stop,state,composer,stage,chat,change,unchanged:()=>JSON.stringify(state)===base};

@@ -22,7 +22,7 @@ function residentArt(state,chat,f,content){
     const actor=portrait(state,chat,f,content);
     return actor.resident ? rig(actor) : art(actor);
 }
-export function installStage({context,composer,enabled,projection,content,record,profile,phase}) {
+export function installStage({context,composer,enabled,projection,content,record,profile,phase,planning=()=>false}) {
     if(!composer || by('avs-stage'))return;
     const body=document.body, entry=document.createElement('button');
     entry.id='avs-enter';entry.type='button';entry.textContent='✦ Bühne';entry.hidden=true;
@@ -63,7 +63,7 @@ export function installStage({context,composer,enabled,projection,content,record
     let page=null,origin=null,rev=null,frame=0,last='',returnTo=null,toast=0,pending=null,cleanup,clearScene,clearFx,prep=false;
     const modules={};
     const waits=presentation(by('avs-transit'),modules,stageSfx);
-    let framing=null;
+    let framing=null,pencil={};
     let fxMessage=null,fxIndex=-1,fxPlace=null,fxVisibility='';
     function notify(t){const note=by('avs-note');note.textContent=t;note.hidden=false;clearTimeout(toast);toast=setTimeout(()=>note.hidden=true,4400);}
     guardArea([root],{tell:notify});
@@ -234,6 +234,11 @@ export function installStage({context,composer,enabled,projection,content,record
         root.dataset.motion=motion;
         const progress=phase(d.generating);
         api.scene=scene;
+        api.status=m;
+        api.planning=!!state.encounter && !!d.busy && !d.draft && planning();
+        if(origin!==pencil.chat || !state.encounter || pencil.id!==state.encounter.id || d.draft ||
+            (d.busy && !api.planning))pencil={chat,id:state.encounter?.id};
+        api.pencil=pencil;
         api.gesture=motion==='full' && progress && acting!=='quiet' && !state.encounter &&
             !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? waits.gesture(chat) : '';
         root.dataset.acting=acting;
@@ -248,8 +253,8 @@ export function installStage({context,composer,enabled,projection,content,record
         }
         body.classList.toggle('avs-selection',!!modules.combat);
         const fight=!m?.dead && (!!state.encounter || prep);
-        const signature=JSON.stringify([d.choice,d.minor,d.direction,d.draft?.selection,d.busy,api.gesture,prep,motion,source,battle,pace,Object.keys(modules)]);
-        const hold=d.busy && !pending && !fxMessage && scene.querySelector('.avs-combat') && fight;
+        const signature=JSON.stringify([d.choice,d.minor,d.direction,d.draft?.selection,d.busy,api.planning,api.gesture,prep,motion,source,battle,pace,Object.keys(modules)]);
+        const hold=d.busy && !api.planning && !pending && !fxMessage && scene.querySelector('.avs-combat') && fight;
         scene.inert=!!hold;
         if(!hold && signature!==last){
             last=signature;
@@ -262,7 +267,7 @@ export function installStage({context,composer,enabled,projection,content,record
             if(m && !m.creation)modules.guild?.questPin(pin,api);
             const meters=by('avs-pools'),markup=pools(m,state,api.content);
             if(meters.innerHTML!==markup)meters.innerHTML=markup;
-            meters.hidden=!markup;
+            meters.hidden=!markup || !!(state.encounter && fight && modules.combat);
             const prev=scene.querySelector(':focus')?.getAttribute('data-avs-skill');
             if(typeof clearScene==='function')clearScene();clearScene=null;
             if(!fight || !modules.combat)scene.replaceChildren();
@@ -345,7 +350,7 @@ export function installStage({context,composer,enabled,projection,content,record
             for(const [key,load] of Object.entries(loaders))if(!modules[key])load().then(mod=>{modules[key]=mod;schedule();}).catch(e=>{modules[key]=null;schedule();console.warn('[Avereth] '+key,e);});
             actionBox.prepend(line);observer.observe(by('form_sheld'));read();size();jump();by('avs-exit').focus({preventScroll:true});
         }else{
-            close();stopFx();map?.clear();if(typeof clearScene==='function')clearScene();clearScene=null;
+            close();stopFx();map?.clear();pencil={};if(typeof clearScene==='function')clearScene();clearScene=null;
             origin=rev=pending=null;last='';scene.replaceChildren();observer.disconnect();
             for(const id of ['avs-place','avs-pin','avs-note','avs-pools'])by(id).replaceChildren();
             by('avs-note').hidden=true;by('avs-place').removeAttribute('title');setScenery(by('avs-land'),null);stageSfx.dispose();
@@ -412,14 +417,14 @@ export function installStage({context,composer,enabled,projection,content,record
     return {schedule,
     start(chat,index){
         if(!active || origin!==chat)return;
-        stopFx();pending=null;framing=null;
+        stopFx();pending=null;pencil={};framing=null;
         waits.start(chat,index);schedule();
     },
     settle(chat,index){
         if(!active || origin!==chat)return;
         waits.end(chat,index,record(chat[index]));schedule();
     },
-    reset(){pending=framing=null;prep=false;stopFx();close();last='';schedule();},
+    reset(){pending=framing=null;pencil={};prep=false;stopFx();close();last='';schedule();},
     book(chat,index,narrated=false){
         if(!active || origin!==chat || index<0)return;
         try{

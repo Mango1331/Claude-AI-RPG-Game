@@ -29,6 +29,11 @@ export async function lab(port=0){
                     const {api:{state,receipt}}=id==='duel'?duel(c,'mage.flame_lance',{scene:'forest'}):
                         duel(c,'warrior.basic_attack',{scene:'road'});
                     sample={chat:[],state,receipt};
+                }else if(id==='seal' || id==='trade' || id==='contract'){
+                    const [key,i]=id==='trade'?['s08_handel',23]:id==='seal'?['s02_gildenbrett',9]:['s01_stadt',13];
+                    const {chat}=scenarios[key];
+                    sample={chat:chat.slice(0,i),state:foldChat(chat,i+1).state,
+                        receipt:{before:foldChat(chat,i).state,events:chat[i].extra.avereth.events}};
                 }else if(Object.hasOwn(scenes,id)){
                     const {chat}=scenarios[scenes[id]];
                     sample={chat,state:foldChat(chat).state};
@@ -47,4 +52,4 @@ export async function lab(port=0){
     await new Promise((ok,fail)=>server.once('error',fail).listen(port,'127.0.0.1',ok));
     return {url:'http://127.0.0.1:'+server.address().port,close(){server.close();server.closeAllConnections();}};
 }
-if(resolve(process.argv[1])===fileURLToPath(import.meta.url))console.log((await lab(39299)).url);
+if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url))console.log((await lab(39299)).url);

@@ -6,6 +6,7 @@ import {presentation} from '../../src/ui/stage/presentation.js';
 test('Ambient verbs are attempts. Never read a result, a quoted search, a slash command or a negation as success',()=>{
     for(const [mes,expected] of [
         ['I search for wolf tracks','trail'],['Ich suche nach Spuren.','trail'],['Ich erkunde die Höhle','scout'],
+        ['*i look at the questboard*','scout'],['I actively track and search for the adult bear','trail'],
         ['I study the markings','study'],['Ich frage Sera','speak'],['„Ich suche …“','speak'],['Raste am Ufer','ease'],
         ['Ich suche nicht',''],['#guild register',''],['/go',''],['There was a trail',''],['I won!','']
     ]){

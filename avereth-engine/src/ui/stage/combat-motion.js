@@ -22,6 +22,17 @@ export function playResult(overlay,api) {
 }
 
 // Also used by the offline gallery on already projected, visible receipts.
+// Spend more of a duel's existing beat on contact. Endpoints, spell
+// launch and impact are fixed. The same clock drives limbs, FX and sound.
+export function duelTime(b,t) {
+    if(b.e.kind!=='attack' || !b.hits.length || t<=0 || t>=b.duration)return t;
+    const {contact,duration}=b;
+    const reach=contact-(b.recipe.projectile?b.recipe.windup:0);
+    const span=Math.min(370,t<contact?reach:duration-contact);
+    const x=(t-contact)/span;
+    return Math.abs(x)<1?t-span*.81*x*(1-Math.abs(x))**2:t;
+}
+
 export function playSequence(overlay,api,result,arrange){
     const entries=result?.timeline;
     let cancelled=false,done=false,frame=0;
@@ -33,6 +44,8 @@ export function playSequence(overlay,api,result,arrange){
     const root=document.createElement('div');
     root.className='avs-combat ac-results';
     root.dataset.battle=variant;
+    const close=variant==='actor' && api.motion==='full' && result.cast.length===2;
+    if(close)root.dataset.duel='true';
     root.innerHTML=`<details><summary>Zugbilanz</summary><ol></ol></details>
         <div class="ac-cinema"><div class="ac-controls">
           <span class="ac-round"></span><span class="ac-working"></span><span class="ac-queue"></span>
@@ -120,9 +133,10 @@ export function playSequence(overlay,api,result,arrange){
         prior=now;
         const b=score[index];
         const duration=reduced?Math.min(1250,b.duration):b.duration;
+        const was=elapsed;
         elapsed=Math.min(duration,elapsed+delta);
-        clock+=delta;
-        const t=elapsed/duration*b.duration;
+        const t=close?duelTime(b,elapsed):elapsed/duration*b.duration;
+        clock+=close?t-duelTime(b,was):delta;
         const fx=phaseAt(b,t);
         if(root.dataset.fx!==fx)root.dataset.fx=fx;
         scene.draw(b,t,clock);

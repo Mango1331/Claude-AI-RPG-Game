@@ -50,6 +50,33 @@ function header(v,panel) {
         ${orderList?`<div class="ac-order" tabindex="0" aria-label="Initiative"><b>Initiative</b>${orderList}</div>`:''}`;
 }
 
+function combatStrip(m){
+    if(!m || m.creation)return '';
+    const meters=['HP','MP','STA','XP'].map(key=>{
+        const pool=m[key.toLowerCase()];
+        return pool?`<span data-pool="${key}">${key} <b>${esc(pool.v)}/${esc(pool.max)}</b></span>`:'';
+    }).join('');
+    return `<div class="ac-strip">${button('data-avs-open="character"',esc(m.name)+' · '+esc(m.level))}
+        ${button('data-avs-open="growth"',meters)}
+        ${m.party?.length?button('data-avs-open="party"','Gruppe · '+m.party.length):''}</div>`;
+}
+
+// A pencilled name and target are not a draft. The presenter can forget
+// them at any time. Only an explicit second click on a fresh panel may
+// ask the one existing composer to build a draft.
+function planningBar(api,cs,v){
+    const note=api.pencil?.note;
+    const action=note && cs.options.find(o=>o.key===note.action && o.skill);
+    const target=note?.target && v.figures.find(f=>f.id===note.target && f.status==='active' && f.target && f.cover!=='full' &&
+        cs.targets.some(t=>t.id===f.id));
+    if(note && (!action || (note.target && !target)))api.pencil.note=null;
+    if(!api.planning && !api.pencil?.note)return '';
+    const text=api.pencil.note?[action.label,target?.label].filter(Boolean).join(' → '):'Fähigkeit und ggf. Ziel vormerken';
+    return `<div class="ac-notes"><span role="status"><b>${api.planning?'Weltabgleich':'Vorgemerkt'}</b> · ${esc(text)}</span>
+        ${!api.planning?button('data-avs-prepare','Als Entwurf prüfen',null,cs.busy || api.blocked):''}
+        ${api.pencil.note?button('data-avs-forget','Verwerfen'):''}</div>`;
+}
+
 function toolbar(menu,cs,panel,api) {
     const tabs=Object.keys(groups).filter(g=>menu.some(a=>category(a)===g));
     const here=tabs.includes(panel.group)?panel.group:tabs[0];
@@ -62,7 +89,7 @@ function toolbar(menu,cs,panel,api) {
             skill?.short && 'zu wenig',skill?.arrows && skill.arrows+' × Pfeil'].filter(Boolean).join(' · ');
         return button(`data-avs-action="${esc(a.key)}" title="${esc(a.label)}"${hot?` data-avs-skill="${key}" aria-keyshortcuts="${key}"`:''}`,
             `${hot?'<kbd>'+key+'</kbd>':''}${icon(a)}<span>${esc(names[a.key]||a.label)}${info?'<small>'+esc(info)+'</small>':''}</span>`,
-            cs.choice.action===a.key,api.blocked || cs.busy);
+            cs.choice.action===a.key,api.planning ? !a.skill : api.blocked || cs.busy);
     }).join('');
     return `<div class="ac-tabs">${tabs.map(g=>button(`data-avs-group="${g}"`,groups[g],g===here)).join('')}</div>
         <div class="ac-actions">${actions || 'Keine Aktion verfügbar'}</div>`;
@@ -132,7 +159,7 @@ function field(v,panel,api,cs,a,p) {
         const attrs=`data-avs-figure="${esc(id)}" data-continuity="${esc(id)}" data-role="${role}"${affected?' data-impact':''}${chosen?' data-chosen':''}${move?' data-step':''}`;
         return button(attrs,`<span class="ac-art" aria-hidden="true"${flip?' data-flip':''}>${illustration}</span><span class="ac-caption"><b>${esc(label)}</b>
             ${f.awareness?perception(f.awareness):''}<small>${esc(tag)}</small>${list || !v.line || f.x==null?`<small>${esc(place)}</small>`:''}${health(f.pools?.hp)}
-            ${flag?`<strong>${flag}</strong>`:''}</span>`,selectable?panel.move?move:chosen:null,!selectable || api.blocked || cs.busy);
+            ${flag?`<strong>${flag}</strong>`:''}</span>`,selectable?panel.move?move:chosen:null,!selectable || (api.planning ? !a?.skill || !cs.targets.some(t=>t.id===id) : api.blocked || cs.busy));
     }
     const grid=new Map();
     for(const f of active) {
@@ -166,12 +193,14 @@ function field(v,panel,api,cs,a,p) {
 
 export function renderCombat(container,api) {
     const {state,content,revision,composer}=api;
-    const cs=composer.stageState();
+    let cs=composer.stageState();
     const previous=sessions.get(container);
     const panel=previous?.revision===revision?previous:{revision,origin:'pc',list:false};
     sessions.set(container,panel);
     const v=combatView(state,revision,content,{relativeTo:panel.origin});
     const label=id=>v.figures.find(f=>f.id===id)?.label || 'Unbekannt';
+    const notes=planningBar(api,cs,v);
+    if(api.planning)cs={...cs,minor:null,choice:{...api.pencil.note,aim:'target'},draft:null,bands:[]};
     const a=cs.options.find(o=>o.key===cs.choice.action);
     if(panel.action!==a?.key) {
         panel.action=a?.key;
@@ -183,8 +212,9 @@ export function renderCombat(container,api) {
     const root=document.createElement('section');
     root.className='avs-combat';
     root.setAttribute('aria-label','Kampfbühne');
-    root.innerHTML=header(v,panel)+field(v,panel,api,cs,a,p)+choices(a,cs,panel,label,api.blocked || cs.busy)+
-        plan(a,cs,panel,p,label)+toolbar(cs.options,cs,panel,api);
+    root.innerHTML=header(v,panel)+(state.encounter?combatStrip(api.status):'')+field(v,panel,api,cs,a,p)+
+        (notes || choices(a,cs,panel,label,api.blocked || cs.busy)+plan(a,cs,panel,p,label))+
+        toolbar(cs.options,cs,panel,api);
     const classes=['.ac-board','.ac-order','.ac-aim','.ac-tabs','.ac-actions'];
     const offsets=classes.map(s=>container.querySelector(s)).map(e=>[e?.scrollLeft || 0,e?.scrollTop || 0]);
     const focused=container.contains(document.activeElement)?document.activeElement:null;
@@ -207,14 +237,23 @@ export function renderCombat(container,api) {
         if(!el || el.disabled || e.detail>1)return;
         const d=el.dataset;
         let command;
-        if(d.avsList!=null)panel.list=!panel.list;
+        if(d.avsForget!=null)api.pencil.note=null;
+        else if(d.avsPrepare!=null && !api.planning && api.pencil.note)command=api.pencil.note;
+        else if(d.avsList!=null)panel.list=!panel.list;
         else if(d.avsAim)panel.move=d.avsAim==='move';
         else if(d.avsGroup)panel.group=d.avsGroup;
         else if(d.avsAction)command={action:d.avsAction};
         else if(d.avsBand)command={band:d.avsBand,reference:d.avsReference};
         else if(d.avsFigure)command=panel.move?{moveTarget:d.avsFigure}:{target:d.avsFigure};
+        if(command && api.planning){
+            if(command.action)api.pencil.note=command;
+            else if(command.target && api.pencil.note)api.pencil.note={...api.pencil.note,...command};
+            renderCombat(container,api);
+            return;
+        }
         if(command) {
             if(api.blocked || cs.busy)return;
+            if(api.pencil)api.pencil.note=null;
             panel.move=false;
             if(!composer.stageChoice(command,revision))api.notify('Auswahl gesperrt oder veraltet. Bitte den Entwurf prüfen.');
         }

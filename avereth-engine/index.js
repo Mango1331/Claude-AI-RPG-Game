@@ -1223,6 +1223,7 @@ function runBackground(chatChanged) {
             enabled:()=>settings().enabled && hasCampaign(ctx().chat) && campaignRuntime(ctx().chat)==='v4' && campaignPath(ctx().chat)==='c' && !campaignSupport(ctx().chat),settings,
             blocked:actionBlocked,save:saveAtOrigin,retry:resumeActionCompletion,status:()=>actionView()});
         stage=installStage({context:ctx,
+            planning:()=>!!worldJobs.currentJob() && !requestControl.blocked(providerKey()),
             phase:generating=>{
                 if(worldJobs.currentJob())return 'Weltabgleich läuft';
                 if(!generating)return null;

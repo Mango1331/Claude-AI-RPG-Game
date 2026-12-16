@@ -278,3 +278,6 @@
     79%{transform:scale(1.1)}
     to{transform:scale(1)}
 }
+
+/* Keep the clerk and the player's face visible over the counter. */
+#avs-rewards .avr-brief:has(> .avr-charter){--avr-gap:min(14cqh,94px);padding-block:11px}

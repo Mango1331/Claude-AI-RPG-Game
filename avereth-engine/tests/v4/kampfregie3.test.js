@@ -230,3 +230,17 @@ test('Kampfforschung III fight time: a fought round has the engine\'s time only;
     assert.deepEqual(told({ kind: 'combat', not_started: true }), [[5], []]);
     assert.deepEqual(told({ kind: 'combat', illegal: 'no target', records: [] }), [[5], []]);
 });
+
+test('Kampfforschung III adaptive: a face is known from before the round: the memory a fight\'s end books makes no foe known', async () => {
+    const { socialBeat } = await import('../../src/v4/combat_director.js');
+    const beast = { id: 'mon.x', side: 'hostile', model: 'creature', fixed: { type: 'normal', max_hp: 10 }, current: { hp: 0, defeated: true } };
+    const before = { encounter: { combatants: { pc: { id: 'pc', side: 'pc', model: 'character', fixed: {}, current: {} }, 'mon.x': { ...beast, current: { hp: 4 } } } }, memories: [], entities: {} };
+    const fightMemory = { kind: 'combat', who: ['pc', 'mon.x'] };
+    const after = { encounter: null, memories: [fightMemory], entities: {} };
+    const closing = { beat: 'closing', id: 'closing', weight: 'beat' };
+    assert.equal(socialBeat(closing, { before, after, content }), false, 'the fight\'s own memory: a beast stays a beast');
+    assert.equal(socialBeat({ beat: 'last', id: 'last:mon.x', weight: 'beat' }, { before, after: { ...after, encounter: before.encounter }, content }), false);
+    const met = { ...before, memories: [{ kind: 'meeting', who: ['pc', 'mon.x'] }] };
+    assert.equal(socialBeat(closing, { before: met, after, content }), true, 'a foe met before is a known face');
+    assert.equal(socialBeat({ beat: 'peril', id: 'peril', weight: 'beat' }, { before: met, after, content }), false, 'his own peril is no social moment');
+});

@@ -120,7 +120,10 @@ const crossedAny = (b, a, limits) => limits.some((x) => crossed(b, a, x));
 const baseline = (enc) => ({ combatants: Object.fromEntries(Object.entries(enc.combatants).map(([id, c]) => [id, { ...c, current: { ...c.current, hp: c.fixed?.max_hp ?? c.current.hp, defeated: false, escaped: false, surrendered: false, peace: false } }])) });
 /** A foe with a mind of its own (combat.js tactical): a person's sheet, a sapient creature, a humanoid body plan. */
 const minded = (c, after, content) => c.model === 'character' || !!c.fixed?.sapient || !!content?.monsters?.loot?.anchors?.[after?.entities?.[c.id]?.profile?.anchor]?.humanoid;
-/** A face Alaric knows: in his party, or someone a booked memory has him share a moment with (knowledge.js sharedHistory). */
+/**
+ * A face Alaric knows: in his party, or someone a booked memory has him share a moment with (knowledge.js sharedHistory).
+ * Read on the state BEFORE a round: the memory a fight's end books names its foes, and would make every foe "known".
+ */
 const known = (state, id) => id !== 'pc' && (!!state?.party?.members?.[id] || (state?.memories || []).some((m) => (m.who || []).includes(id) && (m.who || []).includes('pc')));
 
 /**
@@ -253,14 +256,15 @@ const beatWho = (b) => (/^[a-z_]+:([^+]+)$/.exec(b.id || '')?.[1] || null);
 export function socialBeat(b, { before, after, content }) {
     const enc = after?.encounter || before?.encounter;
     const c = (id) => enc?.combatants?.[id] || before?.encounter?.combatants?.[id] || null;
-    const person = (id) => { const x = c(id); return !!x && (minded(x, after, content) || known(after, id)); };
+    // known before this round: the fight's own memory (booked at its end) makes no face known
+    const person = (id) => { const x = c(id); return !!x && (minded(x, after, content) || known(before, id)); };
     switch (b.beat) {
         case 'opening': case 'talker': case 'ally': return true;
         case 'cast': return !b.id.startsWith('joined:') || person(beatWho(b));
         case 'champion': return c(beatWho(b))?.fixed?.type === 'boss' || person(beatWho(b));
         case 'last': return person(beatWho(b));
         case 'closing': return Object.values({ ...(before?.encounter?.combatants || {}), ...(enc?.combatants || {}) })
-            .some((x) => x.id !== 'pc' && (x.fixed?.type === 'boss' || (x.side === 'hostile' && minded(x, after, content)) || known(after, x.id)));
+            .some((x) => x.id !== 'pc' && (x.fixed?.type === 'boss' || (x.side === 'hostile' && minded(x, after, content)) || known(before, x.id)));
         default: return false;
     }
 }

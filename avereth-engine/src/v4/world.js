@@ -45,7 +45,7 @@ import { findIndividual, quarryTrail, reportedQuarry } from './quarry.js';
 import { hintUsed } from './hint_slot.js';
 import {
     PLACE_PARENTS, HALL_NAME, belongsAt, lineage, guildDestination, hallOf, hallOfSettlement, settlementOf, sameSettlement, placeName, contracts, heldBy, openOffers, membership, isLooseCoin, today, namesKind, SERVICE_ROLE, collectivePerson, groupSize, singularPerson, oneOfGroup,
-    progressKey, sameKinds, kindOf, realmOf, encounterArea, sameSpecies, umlandOf, memberSpecies, youngInGroup,
+    progressKey, sameKinds, kindOf, realmOf, encounterArea, sameSpecies, umlandOf, memberSpecies, youngInGroup, lodgingPlace, OWN_ROOM,
 } from './domain.js';
 import { takeOver, isArea, habitatOf, lifeStageOf, populationOf } from './population.js'; // Arch-P3/4 fix (§13.4.3): isArea for a halt out in his area; T5: the area of a halt
 import { completeContract, settlementSplit, contractReady, contractSettlement, reportEvents, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, openRegistration, countShort, tallyText, isHunt, statusCorrection, slipMarks, listingsGone, impossibleEvents } from './guild.js';
@@ -220,11 +220,11 @@ export function roleReading(text) {
 }
 
 import {dungeonAddress} from './regional_dungeons.js';
-import {matchAddress, fixedAddress, parentOf} from './geography.js';
+import {matchAddress, fixedAddress, parentOf, genericAddress} from './geography.js';
 
 // ------------------------------------------------------------------------------------------------ places
 /** Resolve a place ref; {new: {name, kind, parent}} creates it (the same name under the same parent is the same place). */
-function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false, legacyMap=false, oldQuest=null } = {}) {
+function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false, legacyMap=false, oldQuest=null, arrival = false } = {}) {
     if (typeof ref === 'string') return s.places[ref] ? { id: ref } : { error: `unknown place ${ref}` };
     let n = ref?.new;
     if (!n || typeof n !== 'object' || !n.name) return { error: 'a place needs an id or {new: {name, kind, parent}}' };
@@ -234,7 +234,12 @@ function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false, le
     if (hall?.id || hall?.error) return hall;
     const parent = n.parent === null || n.parent === undefined ? { id: s.scene.at } : resolvePlace(s, n.parent, emit, depth + 1, { c, reported, legacyMap, oldQuest });
     if (parent.error) return parent;
-    const address = c && !legacyMap && !dungeonOf(s,parent.id) && matchAddress(s,n,parent.id);
+    let address = c && !legacyMap && !dungeonOf(s,parent.id) && matchAddress(s,n,parent.id);
+    // AP-01: a generic town word of the story ("the market district", for his arrival also "the smith's shop") names the one
+    // atlas place of that kind in his town (geography.js genericAddress), unless a place of that name is known already. A new
+    // part of town that fits no single ward stays refused below: never a new canonical ward
+    if (!address && c && !legacyMap && !dungeonOf(s,parent.id) && (['district','region'].includes(n.kind) || (arrival && ['site','interior'].includes(n.kind)))
+        && !placeIdentity(s,ref,null,{c,reported})) address = genericAddress(s,n,parent.id);
     // .190 (place book): a place he knows, under its own name or a closer one, is that place wherever the reply hangs it
     // ("the Tannery Rows behind the Ashbridge tanneries" under Ashbridge is the visited site in the realm, .188 Rogue
     // #76/#82); two of them are a question. Rooms keep their own parent (two cellars of two houses are two rooms)
@@ -1667,6 +1672,18 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     const ownMove = () => auth.continuation !== 'stay' && actions.some((r) => (r.type === 'go' && r.reason !== 'within the place')
         || (r.type === 'activity' && (r.kind === 'search' || (outcome.actions || []).some((x) => typeof x === 'string' && (x.startsWith(`${r.seq}. FINDS`) || x.startsWith(`${r.seq}. SEARCHES`))))));
     const hereByReport = () => openFind() || !!auth.roam || ownMove() || (auth.gos || []).some((g) => typeof g.to === 'string' && s.places[g.to] && inArea(g.to));
+    // AP-01 (II-B L14, I288): a step of his within the town street or the open area he stands in (MOVES within the place) lets a
+    // site of that street or area be where the report puts him: a shop he walked up to, a landmark he followed a path to. Not a
+    // room of a building he is in (that stays the building), not in a Dungeon, not when his stated frame is to stay
+    const openGround = () => ['settlement', 'district', 'wilderness', 'region'].includes(s.places[s.scene.at]?.kind) && !dungeonOf(s, s.scene.at);
+    const localStep = () => auth.continuation !== 'stay' && openGround() && actions.some((r) => r.type === 'go' && r.reason === 'within the place');
+    const entered = (id) => !!s.places[id] && id !== s.scene.at && s.places[id].kind === 'site' && openGround() && lineage(s, id).includes(s.scene.at) && !dungeonOf(s, id);
+    const stepIntoLine = (ref) => {
+        if (!localStep()) return false;
+        if (typeof ref === 'string') return entered(ref);
+        const n = ref?.new && typeof ref.new === 'object' ? ref.new : null;
+        return !!n && ['site', 'interior'].includes(n.kind) && (n.parent == null || (typeof n.parent === 'string' && !!s.places[n.parent] && lineage(s, n.parent).includes(s.scene.at)));
+    };
     // Arch-P3/4 fix (§13.4.3): the open find of this message a place line alaric_here ends – the first one not reached yet
     // and not halted (its go answer's with and met are read at that arrival)
     const placeRoute = () => (auth.gos || []).find((g) => !g.booked && typeof g.to !== 'string' && !g.section && g.halt !== 'road'
@@ -1710,6 +1727,11 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         // Every content word of what he enters, its "inside" aside, in the name of the place he stands at (covers).
         const inner = String(g.newName).replace(/^\s*(?:(?:the\s+)?(?:inside|interior)\s+of|inside|into|within)\s+/i, '');
         if ((g.relation === 'enter' || inner !== String(g.newName)) && /[a-z]{4}/i.test(inner) && covers(inner, placeName(s, start))) return start;
+        // AP-07 (N-02, User30 .288 msg 62/64/68): his room while he has lodging booked in this town is the place he lodges at
+        // (its rooms are that place, §13.3.3) – never a new place of the town, where the innkeeper would be met as another
+        const lodging = lodgingPlace(s);
+        if (lodging && OWN_ROOM.test(String(g.newName).trim()) && settlementOf(s, lodging) && settlementOf(s, lodging) === settlementOf(s, start))
+            return lineage(s, start).includes(lodging) ? start : lodging;
         // GPT-U31-02: his run after what fled him here a moment ago is no new place (pursued, above)
         const chase = pursued(g.newName);
         if (chase.length) { for (const e of chase) chased.add(e.id); return start; }
@@ -2658,7 +2680,10 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                 // place is known by report, below)
                 if (d.alaric_here === true && haltedNow()) snap(d, 'halt', 'he stopped on the way (PULSE halt): the place is known, he is at the halt point');
                 // Arch-P3/4 fix (§13.4.3, §13.7.2): a known place by its id (the contract's ref) as well as a new one
-                else if (d.alaric_here === true && ref && (typeof ref === 'object' || !!s.places[ref]) && !s.encounter && hereByReport()) {
+                else if (d.alaric_here === true && ref && (typeof ref === 'object' || !!s.places[ref]) && !s.encounter && (hereByReport() || stepIntoLine(ref))) {
+                    // AP-01: after a step of his within the town street or open area he stands in, the place of it the reply
+                    // has him enter (the smith's shop he walked up to, the weir he followed the boards to) is where he is
+                    const entryOnly = !hereByReport();
                     // Arch-P3/4 fix (§13.3.1, §13.4.3, §13.4.5): a new place a find scoped within an area (go within) ends at lies
                     // in that area – one the line hangs outside it (a den in the realm beside the hunting area) snaps into it (no
                     // new area of its own: the hunt's area stays his habitat)
@@ -2679,8 +2704,14 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                     const into = strays ? snapInto(local, n.parent) : null;
                     if (strays) snap(d, 'place', `${String(n.name).slice(0, 60)} lies in ${placeName(s, into)}, where he searched, not in ${placeName(s, n.parent)}`);
                     const had = Object.keys(s.places).length;
-                    const r = resolvePlace(s, outside ? { new: { ...n, parent: scope } } : strays ? { new: { ...n, parent: into } } : leaving ? { new: { ...n, parent: leaving } } : ref, emit, 0, { legacyMap, oldQuest, c: cPath });
-                    if (r.error) { snap(d, 'place', r.error); break; }
+                    const target = outside ? { new: { ...n, parent: scope } } : strays ? { new: { ...n, parent: into } } : leaving ? { new: { ...n, parent: leaving } } : ref;
+                    let r = resolvePlace(s, target, emit, 0, { legacyMap, oldQuest, c: cPath, arrival: true, reported: entryOnly });
+                    // AP-01: a new part of town his own way to a place not known yet in his town ends at, that fits no single
+                    // ward of the atlas, is a local site of the town (the rule's "local site"), never a new canonical ward
+                    if (r.error && cPath && target?.new?.kind === 'district' && openFind() && settlementOf(s, s.scene.at) && /established address/.test(r.error))
+                        r = resolvePlace(s, { new: { ...target.new, kind: 'site' } }, emit, 0, { legacyMap, oldQuest, c: cPath });
+                    if (r.error) { placeKept(d, r.error); break; }
+                    if (entryOnly && !entered(r.id)) { if (r.id !== s.scene.at && s.places[r.id]) placeNotBooked(d, r.id); break; }
                     // a place this line created lies where the structure put it from the scope of his find (a site found on
                     // the open flats lies beside them in the land); a place he knew already must lie in that scope
                     const fresh = Object.keys(s.places).length > had;
@@ -3956,7 +3987,10 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         if (line && steps.some(({ d: x }) => x !== line && allowed.has(x) && x.type === 'person' && !x.who && !x.snapped
             && !(typeof x.name === 'string' && x.name.trim()) && x.role && headOf(String(x.role)) === want && key(x) !== key(line)
             && ![x.id, x.ref].some((k) => typeof k === 'string' && s.entities[k]?.kind === 'npc' && !bornHere.has(k)))) return null;
-        const here = hereIds();
+        // AP-07 (B-03): a room or part of a building he stands in reads the people of that building too (the innkeeper of the
+        // inn whose room he is in); never the people of a whole town, district or area
+        const holder = s.places[s.places[s.scene.at]?.parent];
+        const here = [...hereIds(), ...(holder && ['site', 'interior'].includes(holder.kind) && !dungeonOf(s, holder.id) ? [holder.id] : [])];
         const bound = Object.values(s.entities).filter((e) => e.kind === 'npc' && statusOf(s, e.id) !== 'dead' && !bornHere.has(e.id) && !isGroupPerson(e)
             && (s.scene.present.includes(e.id) || here.includes(belongsAt(e)) || (!!e.home && here.includes(e.home)))
             && [truth(s, e.id, 'occupation')[0]?.o, ...(e.descriptors || [])].filter(Boolean).some((x) => headOf(x) === want));
@@ -4308,6 +4342,27 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         const elsewhere = !lineage(s, id).includes(s.scene.at);
         if ((away || elsewhere) && !(answer.deltas || []).some((x) => x?.type === 'overreach' && x.kind === 'travel'))
             overreach('travel', `the reply took Alaric to ${placeName(s, id)} without a step of his`);
+        // AP-01: a place inside the one he stands at that the reply put him in is never a silent difference either
+        else if (!away && !elsewhere) placeNote(placeName(s, id), `no step of his went into it`);
+    }
+    /**
+     * AP-01 (User34 M77, II-B L14/I288): a place line alaric_here the engine cannot apply (no such address, an invented part of
+     * town, an ambiguous name) leaves him where he is – visibly: the player's System line and the next reply's correction say
+     * where he still is. No step a quest claim can cite.
+     */
+    function placeKept(d, why) {
+        notMoved.add(d);
+        travel.push({ seq: d.seq ?? 0, ok: false, away: false });
+        snap(d, 'place', why);
+        const n = typeof d.place === 'string' ? (s.places[d.place] ? placeName(s, d.place) : d.place) : d.place?.new?.name;
+        placeNote(String(n || 'another place').slice(0, 60), why);
+    }
+    function placeNote(name, why) {
+        const here = placeName(s, s.scene.at);
+        const line = `PLACE NOT BOOKED — the reply put Alaric at ${name}; he is still at ${here}.`;
+        if (!system.includes(line)) system.push(line);
+        const c = `Your last reply put Alaric at ${name}, which the engine did not book (${String(why).slice(0, 120)}). He is still at ${here}: continue from there, unless he goes on by a step of his own.`;
+        if (!corrections.includes(c)) corrections.push(c);
     }
     /** .190 (B5): why a place told of is no place: a part of a Living Dungeon, or null. */
     function livingPartTold(ref) {

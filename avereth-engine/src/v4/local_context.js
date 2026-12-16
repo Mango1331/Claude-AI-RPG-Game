@@ -1,5 +1,5 @@
 import {normText} from '../util.js';
-import {atlasPlaces,atlasChildren,surroundings,parentOf,riskWords} from './geography.js';
+import {atlasPlaces,atlasChildren,surroundings,parentOf,riskWords,serviceWords} from './geography.js';
 import {habitatOf,populationsOf} from './population.js';
 
 function land(row) {
@@ -7,12 +7,7 @@ function land(row) {
     const wild=town ? atlasPlaces.get(town.detail) : parentOf(row,'wilderness');
     return {town,wild,scene:parentOf(wild || row,'region')};
 }
-const services=[
-    [/\b(smith|forge|blacksmith|schmied\w*)\b/,'forge'],
-    [/\b(inn|lodging|tavern|taverne|gasthaus|unterkunft)\b/,'inn'],
-    [/\b(guild|gilde)\b/,'guild'],[/\b(market|markt)\b/,'market'],
-    [/\b(temple|chapel|tempel)\b/,'chapel']
-];
+const services=serviceWords;
 const children = id=>atlasChildren.get(id)||[];
 function suggestion(s,row,text) {
     const {town,wild,scene}=land(row);

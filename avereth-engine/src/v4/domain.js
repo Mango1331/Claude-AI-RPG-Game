@@ -590,6 +590,11 @@ export const awayElsewhere = (e, here = []) => !!e?.away?.where && !here.include
 /** Arch-Paket 2 (§13.3.3): lodging is a status at its place for a day (state.lodging {at, until}), read here alone. */
 export const LODGING_MINUTES = 1440;
 export const lodgedAt = (state, at) => !!state?.lodging && !!at && state.lodging.at === at && (state.clock?.minute ?? 0) <= state.lodging.until;
+/** AP-07: the place he lodges at now (his booked lodging that has not run out), or null. */
+export const lodgingPlace = (state) => state?.lodging?.at && state.places?.[state.lodging.at] && lodgedAt(state, state.lodging.at) ? state.lodging.at : null;
+/** AP-07: the words of his own room at his lodging ("my room", "upstairs", "our rented quarters"): one reading for the planner's
+ * local step (commands.js) and the engine's place for his way (world.js madeDestination). */
+export const OWN_ROOM = /^(?:upstairs|up the stairs|(?:(?:the|my|our|his|rented|paid|upstairs) )*(?:room|quarters|lodging)(?: upstairs)?)$/i;
 /** Arch-Paket 2 (§13.3.4): the Umland of a settlement (a campaign started before it has none). */
 export const umlandId = (town) => `${town}.umland`;
 export const umlandOf = (state, town) => (town && state.places?.[umlandId(town)]?.umland_of === town ? umlandId(town) : null);

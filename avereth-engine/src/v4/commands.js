@@ -41,7 +41,7 @@ import { settledShares } from '../party_rewards.js';
 import { deriveCharacter, fullMana } from '../derived.js';
 import {
     lineage, placeName, hallOf, hallOfSettlement, guildDestination, guildJourney, settlementOf, sameSettlement, heldBy, membership, today, sameDay, contracts, listingsOf, boardKey, isLooseCoin, listedToday,
-    approachingHere, lodgedAt,
+    approachingHere, lodgedAt, OWN_ROOM,
 } from './domain.js';
 import { sameGoods, sameWant, keyWords, wantedLines } from './world.js';
 import { LOOT_WORDS, lootedHere } from './loot.js';
@@ -1401,7 +1401,7 @@ const HANDLERS = {
                 line:`CLARIFY — which place does he mean: ${matches.map(id => placeName(s,id)).join(' or ')}?`};
             if (matches.length) c = {...c,to:matches[0]};
             else if (c.to.scene && s.services?.some(x=>x.service==='lodging' && x.at===s.scene.at && x.turn===s.turn)
-                &&  /^(?:upstairs|up the stairs|(?:(?:the|my|our|rented|paid|upstairs) )*(?:room|quarters|lodging)(?: upstairs)?)$/i.test(c.to.scene.trim()))
+                && OWN_ROOM.test(c.to.scene.trim()))
                 c={...c,to:{new:c.to.scene}};
 
         }
@@ -1428,7 +1428,11 @@ const HANDLERS = {
             // checked against the actual observers there (world.js: local stealth), as his local step was until Arch-Paket 3
             // (auth.local with stealth); it is still no way of his – nothing else of it is booked
             if (stealth && envx?.c && rulesetOf(s) >= 2) ctx.auth.sneak = { seq: c.seq, at: origin };
-            return { status: 'resolved', reason: 'within the place', line: `MOVES — to ${focus.slice(0, 120)}, within ${placeName(s, origin)}: he stays at ${placeName(s, origin)}; no other place is reached by this step.${stealth ? ' Detection awaits actual observers. Do not decide concealment.' : ''}` };
+            // AP-01 (II-B L14, I288): from the open street of a town or the open land of an area, a site of it the story has him
+            // step into (a shop, a landmark) is where he is (world.js entryLine); nothing beyond this place is reached
+            const open = ['settlement', 'district', 'wilderness', 'region'].includes(s.places[origin]?.kind) && !dungeonOf(s, origin) && envx?.c && rulesetOf(s) >= 2;
+            const reach = open ? `he stays in ${placeName(s, origin)}: where the story has him step into a place of it there (a shop, a landmark), he is there; no place beyond ${placeName(s, origin)} is reached by this step.` : `he stays at ${placeName(s, origin)}; no other place is reached by this step.`;
+            return { status: 'resolved', reason: 'within the place', line: `MOVES — to ${focus.slice(0, 120)}, within ${placeName(s, origin)}: ${reach}${stealth ? ' Detection awaits actual observers. Do not decide concealment.' : ''}` };
         }
         // §7.1 (review of E3, L10): a go to null whose sign binds nothing where this step sets out from (a later step of his
         // message, away from that sign) names no destination at all: no way to "somewhere"; a reply that moves him is refused

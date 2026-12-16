@@ -152,7 +152,9 @@ test('B03/C05: planner, narrator and world read one local reach: a site of the t
     assert.match(lines(c), /MOVES — to up the shepherd's track toward the gorse bank, within Adventurers' Guild hall, Glassmere: he stays at Adventurers' Guild hall, Glassmere; no other place is reached by this step\./);
     assert.equal(c.outcome.auth.gos.length, 0);
     const b = player(at('b389'), 389, R.b389.mes, R.b389.commands);
-    assert.match(lines(b), /MOVES — to the shaft head, within overland track above the tailrace: he stays at overland track above the tailrace; no other place is reached by this step\./);
+    // AP-01 (II-B L14, I288): on the open land of an area (no building he is in) a site of it the story has him step into is
+    // where he is; nothing beyond the area is reached (the hall case above keeps him at the hall)
+    assert.match(lines(b), /MOVES — to the shaft head, within overland track above the tailrace: he stays in overland track above the tailrace: where the story has him step into a place of it there \(a shop, a landmark\), he is there; no place beyond overland track above the tailrace is reached by this step\./);
     // .285 E3 (Fachplan Reise/Ort/Szene §7.1, plan-c0.6): one relation rule in place of the LOCAL REACH line (OR282, User24
     // plan-c0.5). How far an approach reaches: up to its standpoint, he stays outside; the way out of the building into the
     // town: exit, to the place he comes out into – the catalog names it (the hall's path, Glassmere's id). On the overland

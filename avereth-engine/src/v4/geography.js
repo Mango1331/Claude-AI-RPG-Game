@@ -56,6 +56,41 @@ export function matchAddress(s,n,parent) {
     const typed=scoped.filter(r=>r.kind===n.kind);
     return only(typed.length ? typed : scoped);
 }
+// The one vocabulary of public town services (shared with local_context.js): the words a story uses for a kind of service
+// and the atlas service types that kind covers.
+export const serviceWords = [
+    [/\b(smith|smithy|forge|blacksmith|schmied\w*)\b/,'forge'],
+    [/\b(inn|lodging|tavern|taverne|gasthaus|unterkunft)\b/,'inn'],
+    [/\b(guild|gilde)\b/,'guild'],[/\b(market|markt)\b/,'market'],
+    [/\b(temple|chapel|tempel)\b/,'chapel']
+];
+const serviceTypes = {forge:['forge'],inn:['inn'],guild:['guild'],market:['market'],chapel:['chapel','temple']};
+// Words that only say "the part of town" or "the building" around a service word: "the market district", "the smith's shop".
+const placeWords = /^(?:district|quarter|ward|square|street|streets|row|lane|place|area|stalls?|shop|hall|house|yard)$/;
+const wardWords = /\b(?:district|quarter|ward)\b/;
+/**
+ * AP-01: a generic town word the story uses for a place ("the market district", "the smith's shop") is the one atlas place of
+ * that kind in his town: a service by its type, a ward ("district") as the one ward holding every such service. Nothing for a
+ * name with any word of its own ("the old market", "the merchants' quarter"), outside a town, or where two places would fit.
+ * Never a new canonical ward.
+ */
+export function genericAddress(s,n,parent) {
+    const town=parentOf(surroundings(s,parent),'settlement');
+    if (!town || !n?.name) return;
+    const words=normText(n.name).replace(/[’']s\b|s[’']/g,'').replace(/[’'.,]/g,' ').split(/\s+/).filter(w=>w && !/^(?:the|a|an|local|town|towns|city)$/.test(w));
+    const core=words.filter(w=>!placeWords.test(w));
+    if (core.length!==1) return;
+    const kind=serviceWords.find(([re])=>re.test(core[0]))?.[1];
+    if (!kind) return;
+    const streets=atlasChildren.get(town.id)||[];
+    const all=streets.concat(streets.flatMap(r=>atlasChildren.get(r.id)||[]));
+    const services=all.filter(r=>r.type==='service' && serviceTypes[kind].includes(r.detail));
+    if (n.kind==='district' || wardWords.test(normText(n.name))) {
+        const wards=[...new Set(services.map(r=>r.up))].map(id=>atlasPlaces.get(id)).filter(r=>r?.type==='ward');
+        return n.kind==='district' || n.kind==='region' ? only(wards) : undefined;
+    }
+    return ['site','interior'].includes(n.kind) ? only(services) : undefined;
+}
 export const riskWords = [null,'low','guarded','dangerous','severe'];
 export const riskLabels = [null,'gering','erhöht','hoch','sehr hoch'];
 // No inference from mere membership in a visited realm or a pin on a map.

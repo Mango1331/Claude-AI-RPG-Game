@@ -76,7 +76,10 @@ const speciesOf = (sl) => (Array.isArray(sl?.species) ? sl.species[0] : sl?.spec
 function populationCandidates(s, d, exposure) {
     if (!['travel', 'wild'].includes(d.frame)) return [];
     const here = habitatOf(s, s.scene.at);
-    const ends = d.exposure === 'travel' ? [d.at, typeof exposure?.leg?.go?.to === 'string' ? exposure.leg.go.to : null] : [d.at];
+    // On a timed road trust only the visited habitat selected at the
+    // window. Neither end of the journey is evidence of a species here.
+    const ends = d.road ? [d.road.site.at] : d.exposure === 'travel'
+        ? [d.at, typeof exposure?.leg?.go?.to === 'string' ? exposure.leg.go.to : null] : [d.at];
     const areas = [...new Set(ends.filter(Boolean).map((at) => habitatOf(s, at)).filter(Boolean))];
     const out = [];
     for (const area of areas) {

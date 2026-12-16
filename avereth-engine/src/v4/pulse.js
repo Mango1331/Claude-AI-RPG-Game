@@ -646,7 +646,8 @@ export function placeMotif(s, content, d, exposure = null) {
     const village = (id) => (id && settlementOf(s, id) && settlementSize(s, content, id) === 'village' ? M.find((x) => x.size === 'village') : null);
     if (d.exposure === 'travel') {
         const to = typeof exposure?.leg?.go?.to === 'string' ? exposure.leg.go.to : null;
-        const m = (to && named(up(to))) || ([d.at, to].some((id) => id && settlementOf(s, id)) ? M.find((x) => x.leg) : null);
+        const local=d.road?.site.at;
+        const m = (local && named(up(local))) || (to && named(up(to))) || ([d.at, to].some((id) => id && settlementOf(s, id)) ? M.find((x) => x.leg) : null);
         return m?.key || null;
     }
     return (d.at && (named(up(d.at)) || village(d.at)))?.key || null;
@@ -801,7 +802,8 @@ export function roadPulse(s,content,exposure,plan){
         if(!primary || kind){
             const site={after,type:road.type,phase,kind};
             if(road.at)site.at=road.at;
-            if(road.species && ['danger','trace'].includes(kind))site.species=road.species;
+            // Passing traces use the optional, version-locked hint slot.
+            if(road.species && kind==='danger')site.species=road.species;
             primary={...d,road:{minutes:plan.minutes,checks,site}};
             if(d.passing)passing.push(site);
         }
@@ -903,7 +905,7 @@ function emitDecision(s, content, emit, out) {
     // .281 Etappe 10 (Fachplan B 2A, §2.2, 1E): the world evidence of an open window that is no halt, decided once with the
     // window (its own roll, no second die; hint_slot.js anchorFor): diagnosis in pulse.rolled and auth.pulse, and the
     // occasion the hint slot may offer. A halt's event dominates: none; a window with no free evidence carries none
-    if (out.d?.open && !out.d.halt && !out.d.road) {
+    if (out.d?.open && !out.d.halt) {
         const anchor = anchorFor(s, out.d, out.exposure);
         if (anchor) out.d.anchor = anchor;
         // 2B (§2.2: pulse.rolled.cue, the play kind's key): its play kind and the motif of its place, from the same roll;

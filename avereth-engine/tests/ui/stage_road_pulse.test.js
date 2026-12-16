@@ -132,3 +132,26 @@ test('Atlas III · long journey crosses midnight once, no implicit visits or ext
         }
     }finally{c.rules.pulse.force=null;}
 });
+
+test('Geographic PULSE · live evidence and motif at a visited site only, no extra decision',async()=>{
+    for(const known of ['visited','unknown']){
+        const g=await sample(82,known);
+        await walk(g);
+        const {auth,occasions}=outcomeOf(g);
+        const d=auth.pulse;
+        assert.equal(d.road.site.after,72);
+        assert.equal(d.kind,'trace');
+        assert.equal(d.passing,true);
+        assert.equal(d.cue,'change');
+        assert.equal(g.chat.findLast(m=>m.is_user).extra.avereth.events.filter(e=>e.t==='pulse.rolled').length,1);
+        if(known==='visited'){
+            assert.equal(d.place_motif,'water');
+            assert.equal(d.anchor.ref,stop+'#river slime');
+            assert.equal(d.anchor.key,auth.hint.key);
+            assert.match(occasions.find(x=>x.kind==='hint').line,/river slime/);
+        }else{
+            assert.equal(d.anchor,undefined);
+            assert.doesNotMatch(JSON.stringify({d,occasions}),/river slime|Petitioner|vale-10a/);
+        }
+    }
+});

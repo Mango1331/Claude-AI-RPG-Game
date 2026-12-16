@@ -5,9 +5,9 @@ import {lab} from '../../tools/living_stage/lab.mjs';
 
 async function open(t){
     const server=await lab();
-    t.after(()=>server.close());
-    const b=await testBrowser();
-    t.after(()=>b.close());
+    const b=await testBrowser().catch(error=>{server.close();throw error;});
+    // Stop the client before closing the lab's active HTTP connections.
+    t.after(async()=>{try{await b.close();}finally{server.close();}});
     const p=await b.newPage({viewport:{width:1366,height:840}});
     const problems=[];
     p.on('pageerror',err=>problems.push(err.message));
@@ -22,6 +22,9 @@ async function open(t){
     async function scene(id){
         await p.goto(server.url+'/?scene='+id);
         await p.waitForSelector('body.avs-selection #avs-stage:not([hidden])');
+        // A scene change is a full navigation. Let the previous boot finish
+        // loading its lazy stage modules before replacing its document.
+        await p.waitForLoadState('networkidle');
         await p.evaluate(()=>document.fonts.ready);
     }
     return {scene,p};
@@ -114,6 +117,7 @@ test('299 · gate, jointed party, skip, map modes, local hiding and atlas neighb
     assert.equal(await p.innerText('.avs-world h1'),title);
     await p.click('#avs-back');await p.click('.ap-hide');
     await p.reload();await p.waitForSelector('.avs-troupe');
+    await p.waitForLoadState('networkidle');
     assert.equal(await p.locator('.ap-map').count(),0);
 });
 test('299 · combat through the shared composer, no implicit draft, reset and explicit adoption',{skip},async t=>{

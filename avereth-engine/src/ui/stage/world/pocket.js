@@ -1,9 +1,10 @@
 import {projectAtlas} from './projection.js';
 import {loadSheets} from './view.js';
+import {printedRoad,vignette,followRoad} from './navigator.js';
 import {esc} from '../../view/components.js';
 
 // Use one of the atlas's actual printed sheets, projected at its own level.
-// A pin denotes an address/area, never a point reached along a guessed path.
+// Geographic pins stay fixed. Only the separate voyage illustration moves.
 export function pocketModel(m,plan) {
     const {at,chain,db,links,project,entries,jobs}=m;
     if(!at || !m.here)return null;
@@ -66,28 +67,38 @@ function drawing({key,bounds,pins,lines}) {
 // delayed first sheet load. No timer, polling, or model rebuild per frame.
 export function pocket(){
     let last;
-    const clear=()=>{last?.el.remove();last=null;};
+    const departures=new WeakMap();
+    const clear=()=>{last?.stop?.();last?.el.remove();last=null;};
     function draw(host,api,size,plan,hide){
         if(!host || !api.state.scene?.at)return clear();
-        if(last?.el.parentNode===host && last.revision===api.revision && last.chat===api.chat &&
+        const moving=!!plan && api.motion==='full' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if(moving && !departures.has(plan))departures.set(plan,performance.now());
+        if(last?.moving===moving && last.el.parentNode===host && last.revision===api.revision && last.chat===api.chat &&
             last.plan===plan && last.size===size)return;
         clear();
         const el=document.createElement('div');
         el.className='ap-map ap-'+size;
-        last={el,chat:api.chat,revision:api.revision,plan,size};
+        last={el,chat:api.chat,revision:api.revision,plan,size,moving};
         host.append(el);
         loadSheets().then(index=>{
             if(last?.el!==el || !el.isConnected)return;
-            const m=pocketModel(projectAtlas(api.state,api.content,index),plan);
-            if(!m)return clear();
-            const title=[m.area,m.coarse?'Nur Gebiet bekannt':'Standort · '+m.here,m.goal && 'Ziel · '+m.goal,m.task].filter(Boolean).join(' · ');
-            el.innerHTML=`<button type="button" class="ap-chart" data-avs-open="atlas" title="${esc(title)}" aria-label="Atlas öffnen · ${esc(title)}">
+            const model=projectAtlas(api.state,api.content,index);
+            const m=pocketModel(model,plan);
+            if(!m && !moving)return clear();
+            const ride=moving && (printedRoad(index,model,plan) || vignette(plan.mode));
+            const title=ride?[ride.name,m?.goal,'Simulierte Reise ohne Positionsmessung'].filter(Boolean).join(' · '):[m.area,m.coarse?'Nur Gebiet bekannt':'Standort · '+m.here,m.goal && 'Ziel · '+m.goal,m.task].filter(Boolean).join(' · ');
+            const face=ride?`<svg viewBox="0 0 240 148" aria-hidden="true" class="ap-nav"></svg>
+                <span>${esc(ride.name)} · simuliert</span>
+                ${m?.goal?'<span class="ap-goal">⚑ '+esc(m.goal)+'</span>':''}`:`
                 ${drawing(m)}
                 <span>${m.coarse?'Gebiet':'◉'} ${esc(m.here)}</span>
                 ${m.goal?'<span class="ap-goal">⚑ '+esc(m.goal)+'</span>':''}
-                ${m.task?'<span class="ap-task">◆ '+esc(m.task)+'</span>':''}
+                ${m.task?'<span class="ap-task">◆ '+esc(m.task)+'</span>':''}`;
+            el.innerHTML=`<button type="button" class="ap-chart" data-avs-open="atlas" title="${esc(title)}" aria-label="Atlas öffnen · ${esc(title)}">
+                ${face}
             </button><button type="button" class="ap-hide" aria-label="Minimap ausblenden" title="Ausblenden · über ⚙ wieder einblenden">×</button>`;
             el.lastElementChild.onclick=hide;
+            if(ride)last.stop=followRoad(el.querySelector('.ap-nav'),ride,model,departures.get(plan));
         }).catch(()=>{if(last?.el===el)clear();});
     }
     return {draw,clear};

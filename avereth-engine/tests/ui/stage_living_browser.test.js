@@ -73,9 +73,22 @@ test('299 · gate, jointed party, skip, map modes, local hiding and atlas neighb
     await p.waitForSelector('.ap-goal');
     assert.equal(await p.locator('.avv-friend [data-resident]').count(),2);
     assert.match(await p.innerText('.ap-chart'),/Crownheart/);
+    const camera=await p.locator('.ap-land').getAttribute('transform');
+    const marker=await p.locator('.ap-arrow').getAttribute('transform');
+    assert.match(await p.innerText('.ap-chart'),/Kronstraße · simuliert/);
+    await p.waitForFunction(([a,b])=>document.querySelector('.ap-land')?.getAttribute('transform')!==a &&
+        document.querySelector('.ap-arrow')?.getAttribute('transform')!==b,[camera,marker]);
     await p.click('.avv-skip');
     await p.waitForSelector('.ap-map',{state:'detached'});
     assert.ok(await p.evaluate(()=>probe.unchanged() && !probe.composer.stageState().draft));
+    await p.click('#stop');
+    await p.click('#avs-options');
+    await p.selectOption('#avs-tempo','reduced');
+    await p.click('#avs-back');
+    await p.click('#play');
+    await p.waitForSelector('.ap-goal');
+    assert.equal(await p.locator('.ap-nav').count(),0);
+    await p.click('#stop');
     await scene('guild');
     await p.click('#avs-options');
     await p.selectOption('#avs-minimap','large');

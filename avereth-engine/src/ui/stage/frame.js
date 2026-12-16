@@ -314,7 +314,7 @@ export function installStage({context,composer,enabled,projection,content,record
             !by('avs-motion').firstElementChild && !transition.querySelector('.avi-counter') && (plan || !transition.querySelector('.avv-journey'))){
             const host=!plan && mapMode==='large'?by('avs-pools'):by('avs-field');
             host.style.setProperty('--ap-top',transition.style.top);
-            map.draw(host,api,mapMode,plan,()=>{
+            map.draw(host,plan?{...api,state:waits.departure()}:api,mapMode,plan,()=>{
                 mapMode='off';remember('minimap',mapMode);map.clear();by('avs-options').focus({preventScroll:true});
             });
         }else map?.clear();

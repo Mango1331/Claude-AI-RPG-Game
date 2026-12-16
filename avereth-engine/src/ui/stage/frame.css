@@ -315,3 +315,13 @@ body.avs-active #avs-stage .avs-sheet:is([data-book=character],[data-book=growth
     #avs-field>.ap-map{width:113px}
     #avs-field>.ap-map .ap-task{display:none}
 }
+
+.ap-nav .ap-arrow{filter:drop-shadow(0 2px 2px #042444bd)}
+.ap-chart .ap-nav{aspect-ratio:240/148}
+@container field (min-width:880px){
+    #avs-field>.ap-trip:has(.ap-nav){width:clamp(204px,23cqw,254px)}
+    #avs-field>.ap-map:has(.ap-nav) .ap-chart span{font-size:15px}
+}
+@container field (min-width:571px){
+    #avs-transit:has(~ .ap-map .ap-nav) .avv-journey header{max-width:51%}
+}

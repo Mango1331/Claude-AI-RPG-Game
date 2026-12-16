@@ -1,0 +1,85 @@
+{
+ "_doc": "Abnahme .300: Vergleich der Korpusphasen von npm run test:release auf .298 (6a32b6ca), Teil 3 (52c89e35) und Teil 4 (8a840f39). Modern: node tools/replay/modern.mjs (Referenz 2d6d393d, .292) mit AVERETH_REPLAY_AUDIT je Fall; Batch: tools/replay/replay.mjs --check mit accepted.json. Referenzen und Akzeptanzdateien unverändert.",
+ "batch": {
+  "all_states": "2235 Fälle verglichen, 110 abweichend, 0 akzeptiert, 110 nicht akzeptiert (95 state:mechanical, 15 diagnostic); je Arm 0 Replay-, 0 Fold- und 0 Validierungsfehler; Exit 1 in allen drei Ständen",
+  "p3_vs_298": "gleiche 110 Fälle, gleiche Ereignisse, gleiche Pfade",
+  "p4_vs_p3": "gleiche 110 Fälle; 2 mit anderem jetzigen Ereignis (b17-warrior#159 place.created->quest.created, b17-warrior#217 quest.created->place.created); andere Brettinhalte (AP-06)"
+ },
+ "modern": {
+  "open_vs_reference": {
+   "298": {
+    "open": 219,
+    "accepted_exact": 37,
+    "classes": {
+     "prompts": 214,
+     "output+prompts+unused+world": 1,
+     "output+prompts+world": 1,
+     "output+prompts+unexpected+world": 5
+    }
+   },
+   "300": {
+    "open": 237,
+    "accepted_exact": 19,
+    "classes": {
+     "prompts": 230,
+     "output+prompts+world": 3,
+     "output+prompts+unused+world": 1,
+     "output+prompts+unexpected+world": 5
+    }
+   }
+  },
+  "newly_open_at_300": [
+   "elm-250#81",
+   "elm-250#85",
+   "heron-250#113",
+   "martin-251#7",
+   "martin-251#9",
+   "martin-251#11",
+   "martin-251#13",
+   "martin-251#15",
+   "reed-251#17",
+   "reed-251#19",
+   "reed-251#21",
+   "rook-250#7",
+   "rook-250#9",
+   "rook-250#11",
+   "rook-250#13",
+   "rook-250#15",
+   "willow-247#79",
+   "willow-247#83"
+  ],
+  "class_changed": {
+   "hearth-243#57": "prompts -> output+prompts+world",
+   "moss-242#53": "prompts -> output+prompts+world"
+  },
+  "per_case_vs_298": {
+   "teil1-3 (52c89e35) vs .298": {
+    "prompt:narrator": 106,
+    "output+world+prompt:narrator": [
+     "hearth-243#57",
+     "moss-242#53"
+    ]
+   },
+   "teil4 (8a840f39) vs teil3": {
+    "prompt:plan_repair": [
+     "hazel-248#15"
+    ],
+    "output+world+prompt:narrator": [
+     "heron-250#115",
+     "sage-248#97",
+     "sage-248#99",
+     "sage-248#101",
+     "sage-248#105",
+     "sage-248#109"
+    ]
+   }
+  },
+  "attribution": {
+   "prompt:narrator": "alle 108 geänderten Erzählerprompts (Teile 1–3) nach Zeilenart: LOCAL SETTING englisch statt deutsch 108 (AP-11); übersetzte Zeilen Possible lead 15 und Authorized destination 7 (AP-11); BOOKED SINCE THE LAST REPLY 13, davon 10 mit neuem CORRECTIONS-Kopf (AP-04); GUILD RANK 5 (AP-11: hearth-243#71/#85, rowan-244#73/#77/#81); LEVEL 1 END 3 (AP-11: hearth-243#53, moss-242#49/#51). Keine andere Zeilenart. Planner-, Extraktor- und Aufrufpfade unverändert",
+   "hearth-243#57, moss-242#53 output+world": "AP-02: outcome.booked.handed = [] (leere Liste der bei einer Abgabe übergebenen Dinge) im Ergebnis einer Abgabe; sonst kein Unterschied",
+   "hazel-248#15 prompt:plan_repair": "AP-08: die Reparaturmeldung nennt den neuen Mechanikbefehl field in der Typenliste",
+   "heron-250#115, sage-248#97..#109 output+world": "AP-06: Brettzug mischt anders (andere Region und Aushänge); diese Fälle waren schon auf .298 gegenüber .292 offen"
+  },
+  "unchanged": "in keinem Fall andere Aufrufreihenfolge, unbenutzte oder unerwartete Antworten; Fold-, validateState-, Persistenz- und Invariantenprüfung jedes Falls bestanden"
+ }
+}

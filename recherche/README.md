@@ -31,6 +31,7 @@ Wegweiser zu Berichten, nicht zweite Statusdatei. Aktuelle Arbeiten und Freigabe
 
 | Etappe | Quellen |
 |---|---|
+| Technischer Korrekturpatch und F/E-Questgenerierung .300 (Experiment, A0, `8a840f39`), 16.12.2026 · Claude, keine Freigabe | [Umsetzung und interne Abnahme AP-01/02/04–11/16, Brettmischung vorher/nachher, offene Punkte und UI-Schnittstellen](AVERETH_KORREKTURPATCH_300/README.md) · [Messdaten](AVERETH_KORREKTURPATCH_300/messdaten/) · [Grundlage: abschließende Problemliste .298](AVERETH_GESAMTARCHITEKTUR_298_CLAUDE/ABSCHLIESSENDE_PROBLEMLISTE.md) |
 | User30-Korrekturpatch .289 (Experiment), 14.12.2026 | [Umsetzung und interne technische Abnahme, Restkorrekturen nach GPT-Codereview (§13), Vorbereitung des nächsten Tests](AVERETH_USER30_KORREKTURPATCH_289_UMSETZUNG_UND_ABNAHME.md) · [User30-Originale und Reviews](../testrun_10b/user-20261213-083903-288/README.md) |
 | User29-Verbesserungspatch .288 (Experiment), 13.12.2026 | [Umsetzung, interne Abnahme, GPT-Review und Restkorrekturen](AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md) · [Fachplan P01–P35 (P03 damals zurückgestellt, separat mit .290 umgesetzt)](AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md) · [User29-Originale und Reviews](../testrun_10b/user-20261212-092111-287/README.md) |
 | User28, N10.1, 12.12.2026 | [Originale und GPT-/Claude-Reviews](../testrun_10b/user-20261212-025145-287/README.md) |

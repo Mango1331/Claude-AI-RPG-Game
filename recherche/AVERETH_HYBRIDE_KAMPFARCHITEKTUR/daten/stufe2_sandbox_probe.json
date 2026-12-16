@@ -1,0 +1,386 @@
+{
+ "candidate": "06e4660a (code unchanged in c610c7bb but a comment)",
+ "sandbox": "SillyTavern 1.19.1, isolated, mock provider, n=1",
+ "checks": {
+  "hybridAskOffered": true,
+  "hybridLocalNoModel": true,
+  "hybridLocalBooked": true,
+  "hybridReceiptCompact": true,
+  "hybridReloadUntold": true,
+  "hybridRegenerateKeepsPanel": true,
+  "hybridBeatTold": true,
+  "hybridPromptCarriesUntold": true,
+  "hybridLengthGuide": true,
+  "hybridEndTold": true,
+  "hybridEndTime": true,
+  "hybridReload": true,
+  "hybridRegenerateTold": true,
+  "strictScopeTold": true,
+  "strictReload": true,
+  "strictRegenerateTold": true,
+  "mechanicalNoModel": true,
+  "mechanicalEndLocal": true,
+  "mechanicalEndReceipt": true,
+  "mechanicalReload": true,
+  "mechanicalRegenerateEndPanel": true,
+  "mechanicalUntoldEndTold": true,
+  "mechanicalGrantsNamedToExtractor": true,
+  "mechanicalNoDuplicateLoot": true,
+  "mechanicalToldReload": true,
+  "askTold": true,
+  "askNotSticky": true,
+  "narratedAsProduct": true,
+  "narratedRegenerateTold": true,
+  "narratedReload": true,
+  "noKeyInBrowser": true,
+  "noUnexpectedBrowserError": true
+ },
+ "calls": {
+  "narrator": 12,
+  "extract": 10,
+  "plan": 1
+ },
+ "pageErrors": 0,
+ "rounds": {
+  "hybrid-r1": {
+   "narrator": 0,
+   "extract": 0,
+   "allCalls": 0,
+   "local": true,
+   "reason": "local",
+   "beats": [],
+   "combatTime": [],
+   "ms": {
+    "booked": 1894,
+    "film": 2986,
+    "idle": 5760,
+    "world": 5820
+   },
+   "panel": "```\n[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nR1: Alaric Flame Lance -> Ossuary Lord 161 (MP 451->437)\nAlaric 224/275 HP · MP 437/472 · STA 100/100 — his side: Ossen 51/155 — foes: Ossuary Lord 272/540\nEvery step: the stage, Zugbilanz.\n```",
+   "localRecord": {
+    "v": 3,
+    "mode": "hybrid",
+    "reason": "local",
+    "end_ms": 20,
+    "ms": 27
+   },
+   "lengthLine": null,
+   "beatLine": null,
+   "sinceBlock": null
+  },
+  "hybrid-r2": {
+   "narrator": 1,
+   "extract": 1,
+   "allCalls": 2,
+   "local": false,
+   "reason": "beat",
+   "beats": [
+    "champion:mon.old_crown_catacombs_c1_l2_e2"
+   ],
+   "combatTime": [],
+   "ms": {
+    "booked": 1997,
+    "film": 3247,
+    "idle": 9850,
+    "world": 9935
+   },
+   "panel": null,
+   "localRecord": null,
+   "lengthLine": "LENGTH (a told moment of the fight): about 80–120 words is the guide, not a limit; take more only when the moment needs it. The stage has already shown the blows: tell what they mean, not each one again.",
+   "beatLine": "COMBAT BEAT (why this round is told; no order): Ossuary Lord (boss) is badly hurt. How those involved take it is the narrator's to show, within the resolved steps.",
+   "sinceBlock": "COMBAT SINCE THE LAST REPLY — one turn of his (rounds 1–2), resolved by the engine and already shown on the stage; no reply has told them (binding: these steps, this damage in HP lost († dead) and no others; fold them into one or two sentences as what has happened, never again blow by blow, then go on with this turn):\n- R1: Ossuary Lord sprints closer · Alaric Flame Lance -> Ossuary Lord 161 (MP 451->437) · Ossen Flame Lance -> Ossuary Lord 107\n- R2: Ossuary Lord moves closer · Ossuary Lord Rending claws -> Ossen 89\nCOMBAT BEAT (why this round is told; no order): Ossuary Lord (boss) is badly hurt. How those involved take it is the narrator's to show, within the resolved steps.\nLENGTH (a told moment of the fight): about 80–120 words is the guide, not a limit; take more only when the moment needs it. The stage has already shown the blows: tell what they mean, not each one again."
+  },
+  "hybrid-r3": {
+   "narrator": 3,
+   "extract": 1,
+   "allCalls": 4,
+   "local": false,
+   "reason": "growth",
+   "beats": [
+    "closing",
+    "growth"
+   ],
+   "combatTime": [
+    1
+   ],
+   "ms": {
+    "booked": 2428,
+    "film": 2895,
+    "idle": 8476,
+    "world": 8494
+   },
+   "panel": null,
+   "localRecord": null,
+   "lengthLine": "LENGTH (a told moment of the fight): about 80–120 words is the guide, not a limit; take more only when the moment needs it. The stage has already shown the blows: tell what they mean, not each one again.",
+   "beatLine": "COMBAT BEAT (why this round is told; no order): the fight is over; a development of his is booked or offered. How those involved take it is the narrator's to show, within the resolved steps.",
+   "sinceBlock": null
+  },
+  "strict-r1": {
+   "narrator": 1,
+   "extract": 1,
+   "allCalls": 2,
+   "local": false,
+   "reason": "scope",
+   "beats": [
+    "company"
+   ],
+   "combatTime": [],
+   "ms": {
+    "booked": 1408,
+    "film": 2006,
+    "idle": 8585,
+    "world": 8592
+   },
+   "panel": null,
+   "localRecord": null,
+   "lengthLine": "LENGTH (a told moment of the fight): about 80–120 words is the guide, not a limit; take more only when the moment needs it. The stage has already shown the blows: tell what they mean, not each one again.",
+   "beatLine": null,
+   "sinceBlock": null
+  },
+  "mechanical-r1": {
+   "narrator": 0,
+   "extract": 0,
+   "allCalls": 0,
+   "local": true,
+   "reason": "local",
+   "beats": [],
+   "combatTime": [],
+   "ms": {
+    "booked": 1052,
+    "film": 1639,
+    "idle": 4537,
+    "world": 4640
+   },
+   "panel": "```\n[SYSTEM // COMBAT — local round, no narration (mechanical)]\nCOMBAT START\nR1: Alaric Arcane Wave -> Gnasher Lizard B 27, Gnasher Lizard C 25, Gnasher Lizard D 26 (MP 72->58) · down: Gnasher Lizard A\nR2: down: Gnasher Lizard C, Gnasher Lizard B\nAlaric 80/80 HP · MP 58/72 · STA 100/100 — his side: Sera 100/100, Dann Weaver 65/100 — foes: Gnasher Lizard D 10/36\nEvery step: the stage, Zugbilanz.\n```",
+   "localRecord": {
+    "v": 3,
+    "mode": "mechanical",
+    "reason": "local",
+    "beats": [
+     {
+      "weight": "beat",
+      "id": "last:mon.creaturegnashers_small_3",
+      "text": "Gnasher Lizard D is the last foe standing",
+      "beat": "last"
+     }
+    ],
+    "end_ms": 2,
+    "ms": 4
+   },
+   "lengthLine": null,
+   "beatLine": null,
+   "sinceBlock": null
+  },
+  "mechanical-r2": {
+   "narrator": 0,
+   "extract": 0,
+   "allCalls": 0,
+   "local": true,
+   "reason": "local",
+   "beats": [],
+   "combatTime": [
+    1
+   ],
+   "ms": {
+    "booked": 1387,
+    "film": 1840,
+    "idle": 4361,
+    "world": 4391
+   },
+   "panel": "```\n[SYSTEM // COMBAT — local round, no narration (mechanical)]\nR2: Alaric Arcane Wave -> Gnasher Lizard D 10 † (MP 58->44)\nCOMBAT END — Gnasher Lizard A defeated, Gnasher Lizard C defeated, Gnasher Lizard B defeated, Gnasher Lizard D defeated · +104 XP → XP 4/200\nLOOT: F-Rank Gnasher Lizard Scale ×11, F-Rank Gnasher Lizard Tooth ×9\nSKILL +18 PP Arcane Wave → P1 18/75\nLEVEL UP → Level 2 (+5 free Stat Points) · spend them with #assign <STAT> <n>, e.g. #assign INT 3 WIL 2\nAlaric 80/80 HP · MP 44/72 · STA 100/100\nFight time: 1 min (2 rounds)\nEvery step: the stage, Zugbilanz.\n```",
+   "localRecord": {
+    "v": 3,
+    "mode": "mechanical",
+    "reason": "local",
+    "beats": [
+     {
+      "weight": "beat",
+      "id": "closing",
+      "text": "the fight is over",
+      "beat": "closing"
+     }
+    ],
+    "grants": [
+     "obj.loot.gnasher_lizard.scale.f",
+     "obj.loot.gnasher_lizard.tooth.f"
+    ],
+    "minutes": 1,
+    "end_ms": 2,
+    "ms": 3
+   },
+   "lengthLine": null,
+   "beatLine": null,
+   "sinceBlock": null
+  },
+  "hybrid-ask-r1": {
+   "narrator": 1,
+   "extract": 1,
+   "allCalls": 2,
+   "local": false,
+   "reason": null,
+   "beats": [],
+   "combatTime": [],
+   "ms": {
+    "booked": 2536,
+    "film": 3508,
+    "idle": 11459,
+    "world": 11528
+   },
+   "panel": null,
+   "localRecord": null,
+   "lengthLine": "LENGTH (a told moment of the fight): about 80–120 words is the guide, not a limit; take more only when the moment needs it. The stage has already shown the blows: tell what they mean, not each one again.",
+   "beatLine": null,
+   "sinceBlock": null
+  },
+  "hybrid-ask-r2": {
+   "narrator": 1,
+   "extract": 1,
+   "allCalls": 2,
+   "local": false,
+   "reason": "beat",
+   "beats": [
+    "champion:mon.old_crown_catacombs_c1_l2_e2"
+   ],
+   "combatTime": [],
+   "ms": {
+    "booked": 2252,
+    "film": 3280,
+    "idle": 10758,
+    "world": 10762
+   },
+   "panel": null,
+   "localRecord": null,
+   "lengthLine": "LENGTH (a told moment of the fight): about 80–120 words is the guide, not a limit; take more only when the moment needs it. The stage has already shown the blows: tell what they mean, not each one again.",
+   "beatLine": "COMBAT BEAT (why this round is told; no order): Ossuary Lord (boss) is badly hurt. How those involved take it is the narrator's to show, within the resolved steps.",
+   "sinceBlock": null
+  },
+  "narrated-r1": {
+   "narrator": 1,
+   "extract": 1,
+   "allCalls": 2,
+   "local": false,
+   "reason": null,
+   "beats": [],
+   "combatTime": [],
+   "ms": {
+    "booked": 2416,
+    "film": 3149,
+    "idle": 10832,
+    "world": 11191
+   },
+   "panel": null,
+   "localRecord": null,
+   "lengthLine": null,
+   "beatLine": null,
+   "sinceBlock": null
+  }
+ },
+ "regenerate": {
+  "hybrid-regenerate": {
+   "before": {
+    "n": 77,
+    "panel": "```\n[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nR1: Alaric Flame Lance -> "
+   },
+   "after": {
+    "n": 77,
+    "panel": "```\n[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nR1: Alaric Flame Lance -> ",
+    "panelFlag": true
+   },
+   "calls": 0
+  },
+  "hybrid-regenerate-end": {
+   "narrator": 1,
+   "before": "{\"n\":81,\"errors\":0,\"encounter\":false,\"foes\":[],\"xp\":685,\"objects\":\"obj.guild_plate:1,obj.loot.armoured_skeleton.bone.f:1,obj.loot.ghast.claw.e:1,obj.loot.ghast.dust.e:1,obj.loot.ghoul_lord.claw.e:1,obj.loot.ghoul_lord.dust.e:1,obj.loot.restless_skeleton.bone.f:3,obj.loot.restless_skeleton.dust.f:1,obj.loot.return_stone.enc_t36.mon_old_crown_catacombs_c1_l2_e2:1,obj.loot.risen_bones.bone.f:3,obj.loot.risen_bones.dust.f:1,obj.npc.ossen.armor:1,obj.npc.ossen.weapon:1,obj.reward.enct31.monold_crown_catacombs_c1_l1_e3.1:1,obj.reward.enct36.monold_crown_catacombs_c1_l2_e2.1:1,obj.reward.enct36.monold_crown_catacombs_c1_l2_e2.2:1,obj.slip.clear_the_old_crown_catacombs_level_1:1,obj.t23.trail_ration:1,obj.t31.fine_e_rank_arcane_staff_dark_ashwood_with_caged_focus_crystal:1,obj.t34.e_rank_arcane_skill_stone:1,obj.t34.e_rank_manual_of_the_arcane_arts:1,obj.t42.e_rank_frost_ward_skill_stone_grey_with_a_pale_blue_thread:1,obj.t43.e_rank_frost_ward_skill_stone_ice_aspected_barrier:1,obj.t60.wardens_ledger:1\",\"minute\":786}",
+   "after": "{\"n\":81,\"errors\":0,\"encounter\":false,\"foes\":[],\"xp\":685,\"objects\":\"obj.guild_plate:1,obj.loot.armoured_skeleton.bone.f:1,obj.loot.ghast.claw.e:1,obj.loot.ghast.dust.e:1,obj.loot.ghoul_lord.claw.e:1,obj.loot.ghoul_lord.dust.e:1,obj.loot.restless_skeleton.bone.f:3,obj.loot.restless_skeleton.dust.f:1,obj.loot.return_stone.enc_t36.mon_old_crown_catacombs_c1_l2_e2:1,obj.loot.risen_bones.bone.f:3,obj.loot.risen_bones.dust.f:1,obj.npc.ossen.armor:1,obj.npc.ossen.weapon:1,obj.reward.enct31.monold_crown_catacombs_c1_l1_e3.1:1,obj.reward.enct36.monold_crown_catacombs_c1_l2_e2.1:1,obj.reward.enct36.monold_crown_catacombs_c1_l2_e2.2:1,obj.slip.clear_the_old_crown_catacombs_level_1:1,obj.t23.trail_ration:1,obj.t31.fine_e_rank_arcane_staff_dark_ashwood_with_caged_focus_crystal:1,obj.t34.e_rank_arcane_skill_stone:1,obj.t34.e_rank_manual_of_the_arcane_arts:1,obj.t42.e_rank_frost_ward_skill_stone_grey_with_a_pale_blue_thread:1,obj.t43.e_rank_frost_ward_skill_stone_ice_aspected_barrier:1,obj.t60.wardens_ledger:1\",\"minute\":786}"
+  },
+  "strict-regenerate": {
+   "narrator": 1,
+   "before": "{\"n\":77,\"errors\":0,\"encounter\":true,\"foes\":[[\"mon.old_crown_catacombs_c1_l2_e2\",272]],\"xp\":880,\"objects\":\"obj.guild_plate:1,obj.loot.armoured_skeleton.bone.f:1,obj.loot.ghast.claw.e:1,obj.loot.ghast.dust.e:1,obj.loot.restless_skeleton.bone.f:3,obj.loot.restless_skeleton.dust.f:1,obj.loot.risen_bones.bone.f:3,obj.loot.risen_bones.dust.f:1,obj.npc.ossen.armor:1,obj.npc.ossen.weapon:1,obj.reward.enct31.monold_crown_catacombs_c1_l1_e3.1:1,obj.slip.clear_the_old_crown_catacombs_level_1:1,obj.t23.trail_ration:1,obj.t31.fine_e_rank_arcane_staff_dark_ashwood_with_caged_focus_crystal:1,obj.t34.e_rank_arcane_skill_stone:1,obj.t34.e_rank_manual_of_the_arcane_arts:1,obj.t42.e_rank_frost_ward_skill_stone_grey_with_a_pale_blue_thread:1,obj.t43.e_rank_frost_ward_skill_stone_ice_aspected_barrier:1,obj.t60.wardens_ledger:1\",\"minute\":785}",
+   "after": "{\"n\":77,\"errors\":0,\"encounter\":true,\"foes\":[[\"mon.old_crown_catacombs_c1_l2_e2\",272]],\"xp\":880,\"objects\":\"obj.guild_plate:1,obj.loot.armoured_skeleton.bone.f:1,obj.loot.ghast.claw.e:1,obj.loot.ghast.dust.e:1,obj.loot.restless_skeleton.bone.f:3,obj.loot.restless_skeleton.dust.f:1,obj.loot.risen_bones.bone.f:3,obj.loot.risen_bones.dust.f:1,obj.npc.ossen.armor:1,obj.npc.ossen.weapon:1,obj.reward.enct31.monold_crown_catacombs_c1_l1_e3.1:1,obj.slip.clear_the_old_crown_catacombs_level_1:1,obj.t23.trail_ration:1,obj.t31.fine_e_rank_arcane_staff_dark_ashwood_with_caged_focus_crystal:1,obj.t34.e_rank_arcane_skill_stone:1,obj.t34.e_rank_manual_of_the_arcane_arts:1,obj.t42.e_rank_frost_ward_skill_stone_grey_with_a_pale_blue_thread:1,obj.t43.e_rank_frost_ward_skill_stone_ice_aspected_barrier:1,obj.t60.wardens_ledger:1\",\"minute\":785}"
+  },
+  "mechanical-regenerate-end": {
+   "before": {
+    "n": 35,
+    "panel": "```\n[SYSTEM // COMBAT — local round, no narration (mechanical)]\nR2: Alaric Arcane Wave -> "
+   },
+   "after": {
+    "n": 35,
+    "panel": "```\n[SYSTEM // COMBAT — local round, no narration (mechanical)]\nR2: Alaric Arcane Wave -> ",
+    "panelFlag": true
+   },
+   "calls": 0
+  },
+  "narrated-regenerate": {
+   "narrator": 1,
+   "before": "{\"n\":77,\"errors\":0,\"encounter\":true,\"foes\":[[\"mon.old_crown_catacombs_c1_l2_e2\",272]],\"xp\":880,\"objects\":\"obj.guild_plate:1,obj.loot.armoured_skeleton.bone.f:1,obj.loot.ghast.claw.e:1,obj.loot.ghast.dust.e:1,obj.loot.restless_skeleton.bone.f:3,obj.loot.restless_skeleton.dust.f:1,obj.loot.risen_bones.bone.f:3,obj.loot.risen_bones.dust.f:1,obj.npc.ossen.armor:1,obj.npc.ossen.weapon:1,obj.reward.enct31.monold_crown_catacombs_c1_l1_e3.1:1,obj.slip.clear_the_old_crown_catacombs_level_1:1,obj.t23.trail_ration:1,obj.t31.fine_e_rank_arcane_staff_dark_ashwood_with_caged_focus_crystal:1,obj.t34.e_rank_arcane_skill_stone:1,obj.t34.e_rank_manual_of_the_arcane_arts:1,obj.t42.e_rank_frost_ward_skill_stone_grey_with_a_pale_blue_thread:1,obj.t43.e_rank_frost_ward_skill_stone_ice_aspected_barrier:1,obj.t60.wardens_ledger:1\",\"minute\":785}",
+   "after": "{\"n\":77,\"errors\":0,\"encounter\":true,\"foes\":[[\"mon.old_crown_catacombs_c1_l2_e2\",272]],\"xp\":880,\"objects\":\"obj.guild_plate:1,obj.loot.armoured_skeleton.bone.f:1,obj.loot.ghast.claw.e:1,obj.loot.ghast.dust.e:1,obj.loot.restless_skeleton.bone.f:3,obj.loot.restless_skeleton.dust.f:1,obj.loot.risen_bones.bone.f:3,obj.loot.risen_bones.dust.f:1,obj.npc.ossen.armor:1,obj.npc.ossen.weapon:1,obj.reward.enct31.monold_crown_catacombs_c1_l1_e3.1:1,obj.slip.clear_the_old_crown_catacombs_level_1:1,obj.t23.trail_ration:1,obj.t31.fine_e_rank_arcane_staff_dark_ashwood_with_caged_focus_crystal:1,obj.t34.e_rank_arcane_skill_stone:1,obj.t34.e_rank_manual_of_the_arcane_arts:1,obj.t42.e_rank_frost_ward_skill_stone_grey_with_a_pale_blue_thread:1,obj.t43.e_rank_frost_ward_skill_stone_ice_aspected_barrier:1,obj.t60.wardens_ledger:1\",\"minute\":785}"
+  }
+ },
+ "reload": {
+  "hybrid-reload-untold": {
+   "before": {
+    "n": 77,
+    "userHidden": true,
+    "local": "{\"v\":3,\"mode\":\"hybrid\",\"reason\":\"local\",\"end_ms\":20,\"ms\":27}",
+    "panel": "```\n[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nR1: Alaric Flame Lance -> Ossuary Lord 161 (MP 451->437)\nAlaric 224/275 HP · MP 437/472 · STA 100/100 — his side: Ossen 51/155 — foes: Ossuary Lord 272/540\nEvery step: the stage, Zugbilanz.\n```",
+    "panelFlag": true,
+    "block": "COMBAT SINCE THE LAST REPLY — one turn of his (rounds 1–2), resolved by the engine and already shown on the stage; no reply has told them (binding: these steps, this damage in HP lost († dead) and no others; fold them into one or two sentences as what has happened, never again blow by blow, then go on with this turn):\n- R1: Ossuary Lord sprints closer · Alaric Flame Lance -> Ossuary Lord 161 (MP 451->437) · Ossen Flame Lance -> Ossuary Lord 107\n- R2: Ossuary Lord moves closer · Ossuary Lord Rending claws -> Ossen 89"
+   },
+   "after": {
+    "n": 77,
+    "userHidden": true,
+    "local": "{\"v\":3,\"mode\":\"hybrid\",\"reason\":\"local\",\"end_ms\":20,\"ms\":27}",
+    "panel": "```\n[SYSTEM // COMBAT — local round, no narration]\nCOMBAT START\nR1: Alaric Flame Lance -> Ossuary Lord 161 (MP 451->437)\nAlaric 224/275 HP · MP 437/472 · STA 100/100 — his side: Ossen 51/155 — foes: Ossuary Lord 272/540\nEvery step: the stage, Zugbilanz.\n```",
+    "panelFlag": true,
+    "block": "COMBAT SINCE THE LAST REPLY — one turn of his (rounds 1–2), resolved by the engine and already shown on the stage; no reply has told them (binding: these steps, this damage in HP lost († dead) and no others; fold them into one or two sentences as what has happened, never again blow by blow, then go on with this turn):\n- R1: Ossuary Lord sprints closer · Alaric Flame Lance -> Ossuary Lord 161 (MP 451->437) · Ossen Flame Lance -> Ossuary Lord 107\n- R2: Ossuary Lord moves closer · Ossuary Lord Rending claws -> Ossen 89"
+   }
+  },
+  "hybrid-reload": {
+   "before": 81,
+   "after": 81,
+   "errors": 0
+  },
+  "strict-reload": {
+   "before": 77,
+   "after": 77,
+   "errors": 0
+  },
+  "mechanical-reload": {
+   "before": {
+    "n": 35,
+    "userHidden": true,
+    "local": "{\"v\":3,\"mode\":\"mechanical\",\"reason\":\"local\",\"beats\":[{\"weight\":\"beat\",\"id\":\"closing\",\"text\":\"the fight is over\",\"beat\":\"closing\"}],\"grants\":[\"obj.loot.gnasher_lizard.scale.f\",\"obj.loot.gnasher_lizard.tooth.f\"],\"minutes\":1,\"end_ms\":2,\"ms\":3}",
+    "panel": "```\n[SYSTEM // COMBAT — local round, no narration (mechanical)]\nR2: Alaric Arcane Wave -> Gnasher Lizard D 10 † (MP 58->44)\nCOMBAT END — Gnasher Lizard A defeated, Gnasher Lizard C defeated, Gnasher Lizard B defeated, Gnasher Lizard D defeated · +104 XP → XP 4/200\nLOOT: F-Rank Gnasher Lizard Scale ×11, F-Rank Gnasher Lizard Tooth ×9\nSKILL +18 PP Arcane Wave → P1 18/75\nLEVEL UP → Level 2 (+5 free Stat Points) · spend them with #assign <STAT> <n>, e.g. #assign INT 3 WIL 2\nAlaric 80/80 HP · MP 44/72 · STA 100/100\nFight time: 1 min (2 rounds)\nEvery step: the stage, Zugbilanz.\n```",
+    "panelFlag": true,
+    "block": "COMBAT SINCE THE LAST REPLY — 2 turns of his (rounds 1–2), resolved by the engine and already shown on the stage; no reply has told them (binding: these steps, this damage in HP lost († dead) and no others; fold them into one or two sentences as what has happened, never again blow by blow, then go on with this turn; tell the end of the fight and its aftermath briefly):\n- R1: Sera moves closer · Sera Bow Shot -> Gnasher Lizard A 21 · Dann Weaver moves closer · Dann Weaver closes in to ENGAGED, Long Lunge -> Gnasher Lizard A 22 † · Gnasher Lizard C Bite -> Dann Weaver 11 · Gnasher Lizard D Bite -> Dann Weaver 8 · Gnasher Lizard B Bite -> Dann Weaver 9 · Alaric Arcane Wave -> Gnasher Lizard B 27, Gnasher Lizard C 25, Gnasher Lizard D 26 (MP 72->58)\n- R2: Sera Bow Shot -> Gnasher Lizard C 18 † · Dann Weaver Long Lunge -> Gnasher Lizard B 9 † · Gnasher Lizard D Bite -> Dann Weaver 7 · Alaric Arcane Wave -> Gnasher Lizard D 10 † (MP 58->44)\n- The fight ENDED in these rounds (no reply has told its end): Gnasher Lizard A dead, Gnasher Lizard C dead, Gnasher Lizard D dead, Gnasher Lizard B dead; Alaric 80/80 HP (unhurt); +104 XP (encounter pool 310 XP: Alaric 104, Dann Weaver 103, Sera 103); LEVEL UP -> Level 2 (+5 free Stat Points each; resources are not refilled); Skill Proficiency mage.arcane_wave +18 PP, Dann Weaver: rogue.long_lunge +18 PP.\n- LOOT (automatic at the fight's end, already in his pack; it took no time; no new find): F-Rank Gnasher Lizard Scale ×11, F-Rank Gnasher Lizard Tooth ×9."
+   },
+   "after": {
+    "n": 35,
+    "userHidden": true,
+    "local": "{\"v\":3,\"mode\":\"mechanical\",\"reason\":\"local\",\"beats\":[{\"weight\":\"beat\",\"id\":\"closing\",\"text\":\"the fight is over\",\"beat\":\"closing\"}],\"grants\":[\"obj.loot.gnasher_lizard.scale.f\",\"obj.loot.gnasher_lizard.tooth.f\"],\"minutes\":1,\"end_ms\":2,\"ms\":3}",
+    "panel": "```\n[SYSTEM // COMBAT — local round, no narration (mechanical)]\nR2: Alaric Arcane Wave -> Gnasher Lizard D 10 † (MP 58->44)\nCOMBAT END — Gnasher Lizard A defeated, Gnasher Lizard C defeated, Gnasher Lizard B defeated, Gnasher Lizard D defeated · +104 XP → XP 4/200\nLOOT: F-Rank Gnasher Lizard Scale ×11, F-Rank Gnasher Lizard Tooth ×9\nSKILL +18 PP Arcane Wave → P1 18/75\nLEVEL UP → Level 2 (+5 free Stat Points) · spend them with #assign <STAT> <n>, e.g. #assign INT 3 WIL 2\nAlaric 80/80 HP · MP 44/72 · STA 100/100\nFight time: 1 min (2 rounds)\nEvery step: the stage, Zugbilanz.\n```",
+    "panelFlag": true,
+    "block": "COMBAT SINCE THE LAST REPLY — 2 turns of his (rounds 1–2), resolved by the engine and already shown on the stage; no reply has told them (binding: these steps, this damage in HP lost († dead) and no others; fold them into one or two sentences as what has happened, never again blow by blow, then go on with this turn; tell the end of the fight and its aftermath briefly):\n- R1: Sera moves closer · Sera Bow Shot -> Gnasher Lizard A 21 · Dann Weaver moves closer · Dann Weaver closes in to ENGAGED, Long Lunge -> Gnasher Lizard A 22 † · Gnasher Lizard C Bite -> Dann Weaver 11 · Gnasher Lizard D Bite -> Dann Weaver 8 · Gnasher Lizard B Bite -> Dann Weaver 9 · Alaric Arcane Wave -> Gnasher Lizard B 27, Gnasher Lizard C 25, Gnasher Lizard D 26 (MP 72->58)\n- R2: Sera Bow Shot -> Gnasher Lizard C 18 † · Dann Weaver Long Lunge -> Gnasher Lizard B 9 † · Gnasher Lizard D Bite -> Dann Weaver 7 · Alaric Arcane Wave -> Gnasher Lizard D 10 † (MP 58->44)\n- The fight ENDED in these rounds (no reply has told its end): Gnasher Lizard A dead, Gnasher Lizard C dead, Gnasher Lizard D dead, Gnasher Lizard B dead; Alaric 80/80 HP (unhurt); +104 XP (encounter pool 310 XP: Alaric 104, Dann Weaver 103, Sera 103); LEVEL UP -> Level 2 (+5 free Stat Points each; resources are not refilled); Skill Proficiency mage.arcane_wave +18 PP, Dann Weaver: rogue.long_lunge +18 PP.\n- LOOT (automatic at the fight's end, already in his pack; it took no time; no new find): F-Rank Gnasher Lizard Scale ×11, F-Rank Gnasher Lizard Tooth ×9."
+   }
+  },
+  "mechanical-told-reload": {
+   "before": 37,
+   "after": 37,
+   "errors": 0
+  },
+  "narrated-reload": {
+   "before": 77,
+   "after": 77,
+   "errors": 0
+  }
+ },
+ "toldAfterMechanicalEnd": {
+  "narrator": 1,
+  "sinceBlock": "COMBAT SINCE THE LAST REPLY — 2 turns of his (rounds 1–2), resolved by the engine and already shown on the stage; no reply has told them (binding: these steps, this damage in HP lost († dead) and no others; fold them into one or two sentences as what has happened, never again blow by blow, then go on with this turn; tell the end of the fight and its aftermath briefly):\n- R1: Sera moves closer · Sera Bow Shot -> Gnasher Lizard A 21 · Dann Weaver moves closer · Dann Weaver closes in to ENGAGED, Long Lunge -> Gnasher Lizard A 22 † · Gnasher Lizard C Bite -> Dann Weaver 11 · Gnasher Lizard D Bite -> Dann Weaver 8 · Gnasher Lizard B Bite -> Dann Weaver 9 · Alaric Arcane Wave -> Gnasher Lizard B 27, Gnasher Lizard C 25, Gnasher Lizard D 26 (MP 72->58)\n- R2: Sera Bow Shot -> Gnasher Lizard C 18 † · Dann Weaver Long Lunge -> Gnasher Lizard B 9 † · Gnasher Lizard D Bite -> Dann Weaver 7 · Alaric Arcane Wave -> Gnasher Lizard D 10 † (MP 58->44)\n- The fight ENDED in these rounds (no reply has told its end): Gnasher Lizard A dead, Gnasher Lizard C dead, Gnasher Lizard D dead, Gnasher Lizard B dead; Alaric 80/80 HP (unhurt); +104 XP (encounter pool 310 XP: Alaric 104, Dann Weaver 103, Sera 103); LEVEL UP -> Level 2 (+5 free Stat Points each; resources are not refilled); Skill Proficiency Arcane Wave +18 PP, Dann Weaver: Long Lunge +18 PP.\n- LOOT (automatic at the fight's end, already in his pack; it took no time; no new find): F-Rank Gnasher Lizard Scale ×11, F-Rank Gnasher Lizard Tooth ×9.",
+  "granted": "ENGINE GRANTED THIS TURN OR IN A FIGHT END SINCE THE LAST REPLY (the engine created these; already in Alaric's pack or with the one it names, not lying in the scene): 11× F-Rank Gnasher Lizard Scale (obj.loot.gnasher_lizard.scale.f); 9× F-Rank Gnasher Lizard Tooth (obj.loot.gnasher_lizard.tooth.f). The reply showing them is no new find: write no object line for them; if you do write one for such a thing, give its id as same_as. Other, additional things the reply shows are reported as usual, without same_as.",
+  "rejected": [
+   "engine_booked",
+   "engine_booked"
+  ]
+ }
+}

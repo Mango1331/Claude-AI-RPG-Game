@@ -111,16 +111,16 @@ Dies ist eine Eigenprüfung. Sie ersetzt nicht die unabhängige GPT-Gegenprüfun
 
 | Punkt | Stand | wo |
 |---|---|---|
-| Beuteschutz nach lokalem Kampfende (CS-08) | zurückgestellt; nur `mechanical` | 05 §5 P1, 06 R12 |
-| Kompakte Quittung (C7) | zurückgestellt; vor Integration | 07 E8 |
-| Buchungen am Antwortende bei lokalen Runden (KR-RT-06) | dokumentiert; Folgearbeit | 05 §2, 06 R13 |
+| Beuteschutz nach lokalem Kampfende (CS-08) | **behoben in Stufe 2** (`06e4660a`), vollständig geprüft | [09 K3](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#k3--beuteschutz-nach-lokalem-kampfende-g1-cs-08-06-r12) |
+| Kompakte Quittung (C7) | **umgesetzt in Stufe 2**, vollständig geprüft | [09 §3.1](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#31-kompakte-quittung-bühne-g6-e8-c7) |
+| Buchungen am Antwortende bei lokalen Runden (KR-RT-06) | **behoben in Stufe 2**: lokal ausgeführt | [09 K1](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#k1--antwortende-bei-lokalen-runden-g2-g3-früher-kr-rt-06-06-r13r14-z-c12) |
 | Chronik ohne lokale Runden (KR-RT-11) | Designfrage | 05 §5 |
 | Ansprechbare Gegner nur synthetisch geprüft (CS-17) | offen, Datenlücke | Naturtest |
 | NPC-Initiative zwischen Wendepunkten (C2, CS-11) | Entscheidung | 07 E5 |
-| Kappe von `combat_since` bei mehreren lokal beendeten Kämpfen (Z-K1) | dokumentiert; nur `mechanical`, Packung meldet `overCap` | 02 §5.4, 05 Invariante 6, 06 R4 |
+| Kappe von `combat_since` bei mehreren lokal beendeten Kämpfen (Z-K1) | **behoben in Stufe 2**: gestufte Verdichtung, harte Kappe | [09 K5](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#k5--combat_since-mit-kappe-bei-mehreren-kampfenden-g5-z-k1-kr-rt-07-cs-09-c8) |
 | Eröffnungsbasis bei verwundetem Einstieg (Z-K10) | dokumentiert; Folgearbeit; erzählt eher zu oft, nie zu selten | 02 §3, 05 §5, 06 R16 |
 
-Dazu kommt ein Punkt, den die Prüfung nicht gefunden hat, der Replay aber zeigt: Ob eine Gildenabgabe ohne das `quest.ready` der Prosa gelingt, ist ungeprüft (06 R14, nur `mechanical`).
+Dazu kommt ein Punkt, den die Prüfung nicht gefunden hat, der Replay aber zeigt: Ob eine Gildenabgabe ohne das `quest.ready` der Prosa gelingt, ist ungeprüft (06 R14, nur `mechanical`). Seit Stufe 2 bucht die lokale Runde das Siegel selbst; die Abgabebereitschaft ist geprüft ([09 K1](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#k1--antwortende-bei-lokalen-runden-g2-g3-früher-kr-rt-06-06-r13r14-z-c12)).
 
 ## 4. Zweite Prüfrunde: Bericht gegen Code und Daten
 

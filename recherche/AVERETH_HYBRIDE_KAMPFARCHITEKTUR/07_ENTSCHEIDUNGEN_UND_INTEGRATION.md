@@ -25,6 +25,8 @@ Nichts davon ist beschlossen. Die endgültige Entscheidung und jede Produktinteg
 | **E13** | Stufenaufstieg als immer erzählter Moment? | nein (Experiment) · ja | **nein** für die Hybridmodi (fällt dort mit dem erzählten Kampfende zusammen); für `mechanical` offen | Im mechanischen Modus erscheint ein Stufenaufstieg im Block `combat_since` des nächsten erzählten Zugs und auf der Belohnungsplakette, aber in keinem eigenen erzählten Zug. Eine Fähigkeit oder ein Angebot (`growth`) erzählt dagegen immer. |
 | **E14** | Hybridmodi ohne Bühne | nur mit aktiver Bühne (Experiment) · auch in der klassischen Ansicht | **nur mit Bühne** | AP-13 spricht von „lokal animierten“ Runden. Ohne Film bliebe in der klassischen Ansicht nur ein langes Systempanel. |
 
+**Stand nach Stufe 2** ([09 §8](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#8-entscheidungen-dieser-stufe-und-neue-fragen)): E4 (Kampfzeit, 10 s je Runde) und E8 (kompakte Quittung) sind umgesetzt, die Voraussetzung von E10 (Beuteschutz) ist erfüllt. Neu sind E15 (Weltantwort am Antwortende erzählt in jedem Modus), E16 (Kampferinnerung in allen Modi) und E17 (Längenhinweis nicht in `narrated`).
+
 **Vorschlag für die Kanonregel (E3), Formulierung zur Prüfung:**
 
 > **Kampfregie.** Eine Kampfrunde aus dem HUD ohne eigene Worte darf ohne Erzählung, Planner und Extraktion gebucht werden, wenn der gewählte Kampfmodus es vorsieht, in den Hybridmodi die Bühne sie zeigt und kein Wendepunkt aus gebuchten Daten die Erzählung verlangt. Die Runde erscheint als kompakte Quittung und, bei aktiver Bühne, auf der Bühne. Eigene Worte, der Wunsch „Runde erzählen“, Verhandlung, Systemfragen, Alarics Tod und Entwicklungen erzählen immer. Die Entscheidung trifft keine Modellfrage und keine Textprüfung. Nicht erzählte Runden erreichen den nächsten erzählten Zug vollständig. Ein erzählter Zug behält Extraktion und Firewall. In nicht erzählten Runden entsteht keine neue Absicht von Nichtspielerfiguren aus der Erzählung; sie handeln nur nach den Regeln der Engine. Flucht, Aufgabe und Eingreifen aus der Erzählung bleiben an erzählten Wendepunkten und am Kampfende möglich.
@@ -36,18 +38,19 @@ Nichts davon ist beschlossen. Die endgültige Entscheidung und jede Produktinteg
 | Analyse der bestehenden Kampfarchitektur | **vollständig geprüft** (Code .302, Analysen R1–R8; Zahlen aus der Prüfung korrigiert) | [01](01_ANALYSE_BESTEHENDE_KAMPFARCHITEKTUR.md), [analyse/](analyse/README.md) |
 | Prototyp Kampfregie (Engine-Pfad) | **vollständig geprüft** für die getesteten Fälle (11 Tests, Node-Läufe, Replay, adversariale Prüfung mit Behebung) | [02](02_VARIANTEN_UND_EXPERIMENT.md), [03 §2](03_MESSUNGEN.md#2-gemessen-am-prototyp), [08](08_PRUEFUNG.md) |
 | Modus `narrated` gleich dem Produkt | **vollständig geprüft**: Kontext und Record byte-gleich zu .302, mit und ohne Einstellung | [03 §2.4](03_MESSUNGEN.md#24-tests-gemessen) |
-| Prototyp in SillyTavern | **teilweise geprüft**: isolierte Sandbox mit Mock, 17/17, darunter Neuladen mit unerzählter Runde und Regenerate; keine echte Sitzung | [03 §2.3](03_MESSUNGEN.md#23-sillytavern-sandbox-gemessen-isoliert-mock-antworten) |
+| Prototyp in SillyTavern | **teilweise geprüft**: isolierte Sandbox mit Mock; Stufe 1 17/17; **Stufe 2 alle vier Modi mit Speichern, Neuladen und Regenerate 32/32**; keine echte Sitzung | [03 §2.3](03_MESSUNGEN.md#23-sillytavern-sandbox-gemessen-isoliert-mock-antworten), [09 §6.1](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#61-sillytavern-alle-vier-modi) |
 | Replay über das Archiv (Aufrufe, Zeiten, X-Verluste) | **vollständig geprüft** (Zählung, vier Modi); Zeitersparnis **geschätzt**; Verluste kontrafaktisch | [03 §3–4](03_MESSUNGEN.md#3-kampfregie-replay-über-das-archiv) |
 | Beats `opening`, `talker`, `cast`, `ally` | **teilweise geprüft**: nur synthetisch; das Archiv enthält solche Lagen nicht | [03 §6](03_MESSUNGEN.md#6-grenzen-der-messung) |
 | Verhandlung und Kapitulation in den Hybridmodi | **teilweise geprüft**: Code-Pfad (`negotiation` erzählt), keine Daten | [08](08_PRUEFUNG.md) |
-| Buchungen am Antwortende bei lokalen Runden | **teilweise geprüft**: Endzustand s07/s09 gleich; Gildensiegel im Replay aufgeschoben | [05 §2](05_ZIELARCHITEKTUR.md#2-invarianten) |
-| Gildenabgabe ohne `quest.ready` aus der Prosa | **offen** (nur `mechanical` betroffen) | [06 R14](06_KOMPONENTEN_RISIKEN_GRENZEN.md#2-risiken) |
+| Buchungen am Antwortende bei lokalen Runden | Stufe 2: **lokal ausgeführt**; vollständig geprüft für Siegel, Abgabebereitschaft und Kontext, teilweise für Wahrnehmung und Selbstvorstellung | [09 K1](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#k1--antwortende-bei-lokalen-runden-g2-g3-früher-kr-rt-06-06-r13r14-z-c12) |
+| Gildenabgabe ohne `quest.ready` aus der Prosa | Stufe 2: Abgabebereitschaft ohne Prosa **vollständig geprüft** (synthetisch); die Übergabe am Schalter selbst nicht ausgeführt | [09 K1](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#k1--antwortende-bei-lokalen-runden-g2-g3-früher-kr-rt-06-06-r13r14-z-c12) |
 | Erzählqualität, Wirkung von `combat_since` und `COMBAT BEAT` auf N | **offen** → Naturtest | §4 |
 | reale Wartezeit mit Featherless | **offen** (geschätzt aus Aufnahmen) → Naturtest | §4 |
-| kompakte Quittung, Kampfzeit, nachträglich erzählen, Chronik | **zurückgestellt** (Folgearbeit) | [05 §5](05_ZIELARCHITEKTUR.md#5-folgearbeiten-nach-priorität) |
-| Beuteschutz nach lokalem Kampfende | **zurückgestellt**; Voraussetzung für `mechanical` | [06 R12](06_KOMPONENTEN_RISIKEN_GRENZEN.md#2-risiken) |
+| kompakte Quittung, Kampfzeit | Stufe 2: **umgesetzt, vollständig geprüft**; Wirkung auf das Spielgefühl offen → Naturtest | [09 §3](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#3-spielgefühl-und-performance) |
+| nachträglich erzählen, Chronik | **zurückgestellt** (Folgearbeit) | [05 §5](05_ZIELARCHITEKTUR.md#5-folgearbeiten-nach-priorität) |
+| Beuteschutz nach lokalem Kampfende | Stufe 2: **vollständig geprüft** (Tests mit Kontrolle, SillyTavern) | [09 K3](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#k3--beuteschutz-nach-lokalem-kampfende-g1-cs-08-06-r12) |
 | vollständige historische Testsuite, Replay-Migration | **nicht ausgeführt** (auftragsgemäß) | – |
-| vorbestehende Testfehler `r277_places`, `r281_context_register` F5a | **offen, nicht verursacht** (auf .302 identisch) | [03 §2.4](03_MESSUNGEN.md#24-tests-gemessen) |
+| vorbestehende Testfehler `r277_places`, `r281_context_register` F5a; in Stufe 2 außerdem `fix182` P2-5, `living_world` Scarp Hold, `quest_families` 15 min | **offen, nicht verursacht** (auf .302 bzw. `796b7155` identisch) | [03 §2.4](03_MESSUNGEN.md#24-tests-gemessen), [09 §7](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#7-vorbestehende-fehler-nur-dokumentiert) |
 
 ## 3. Vorschlag für die spätere Produktintegration
 

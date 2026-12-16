@@ -22,6 +22,15 @@ Alle Skripte sind reines Node (ESM, keine Abhängigkeiten) und laufen **offline*
 | `cue_replay3.mjs` | wendet den **echten** `combatCue` des Experiments (`796b7155`) auf jede archivierte Kampfeingabe an, je Modus (`narrated`, `hybrid`, `hybrid_strict`, `mechanical`), mit Inhalt für `minds`; verbindet mit `turns.*.json`; misst `combat_since`-Blöcke wie der Host (nur an Zügen mit erzählender Antwort); zählt Eröffnungen und aufgeschobene Gildensiegel; ohne `pilot.gz` | [`daten/kampfregie_replay_zeilen.json`](../daten/kampfregie_replay_zeilen.json), [`daten/kampfregie_replay_ergebnis.json`](../daten/kampfregie_replay_ergebnis.json) |
 | `drive.mjs` | treibt einen echten Fixture-Kampf (`s07_kampf:75`, `s09_party:31` …) mit HUD-Eingaben durch den Produktpfad, je Modus, Mock-LLM | Konsole |
 
+**Stufe 2** ([09](../09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md)), Ordner `stufe2/`, gleiche Platzhalter:
+
+| Skript | Zweck |
+|---|---|
+| `stufe2/narrated_vergleich.mjs` | `narrated` auf .302 gegen den Kandidaten (s07, s09, mit und ohne Einstellung): Kontext, Records, Kampferinnerung je Runde |
+| `stufe2/quittung_zeilen.mjs` | Zeilen der lokalen Quittung mit und ohne Bühne, `end_ms`, Kampfzeit |
+| `stufe2/since_kappe.mjs` | Tokens von `combat_since` bei 1–12 lokal beendeten Kämpfen |
+| `stufe2/strict_lagen.mjs` | Suche nach einer Fixture-Lage, die `hybrid_strict` lokal ließe |
+
 Die SillyTavern-Probe liegt im Experimentierbranch: `avereth-engine/tools/st_live/kampfregie_probe.mjs`. Aufruf nur in der markierten Sandbox:
 
 ```bash

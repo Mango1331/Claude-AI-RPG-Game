@@ -11,5 +11,7 @@
 | `r7_perf.json` | Engine-Zeiten der Fixture-Kampfzüge | gemessen |
 | `sandbox_probe_ergebnis.json` | SillyTavern-Probe auf `796b7155`: 17 Prüfungen, Zeiten, Aufrufe jedes Zwecks, Panel und Block vor und nach dem Neuladen, Engine-Block-Ausschnitte je Zug | gemessen (Mock, n = 1) |
 | `sandbox_probe_zeiten.json` | Weltabgleich-Zeitstempel der Probe | gemessen (Mock) |
+| `stufe2_sandbox_probe.json` | SillyTavern-Probe der Stufe 2 (`06e4660a`): 32 Prüfungen über alle vier Modi mit Speichern, Neuladen und Regenerate; je Zug Aufrufe, Grund, Beats, Kampfzeit, Zeiten, Quittung, Längenzeile; Regenerate- und Neuladen-Vergleiche; erzählter Zug nach lokalem Kampfende (Block, Extraktionszeile, Ablehnungen) | gemessen (Mock, n = 1) |
+| `stufe2_gezielte_tests.txt` | die 56 Dateien der gezielten Nachbartests der Stufe 2 und ihr Ergebnis (503/507, vier vorbestehend) | gemessen |
 
 Die Quell-Aufnahmen bleiben an ihrem Ort (`testrun_10b/openrouter-20261216-ui-naturtest/`, `avereth-engine/tests/v4/fixtures/`). `pilot.gz` ist ausgeschlossen (identisches Präfix von `ivo.gz`).

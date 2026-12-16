@@ -14,11 +14,11 @@ Der Grundsatz der Empfehlung ([SYNTHESE](arbeitsnotizen/SYNTHESE.md) §1):
 
 ## Auf einen Blick
 
-1. **Das Brett braucht keinen Modellaufruf.** Ein Planer aus .295-Daten legt es im Mittel in unter 1 ms an [M]. Damit entfällt der Brettaufruf: Heute dauert ein Brett auf der Nutzerroute im Median 82 s, und 46 % der Brettanlässe brauchten einen zweiten Aufruf (§1). Der erzählte Lesezug bleibt; wie viel länger er mit der Stimme N wird, ist ungemessen (§5).
+1. **Das Brett braucht keinen Modellaufruf.** Ein Planer aus .295-Daten legt es im Mittel in unter 1 ms an [M]. Damit entfällt der Brettaufruf: Heute dauert ein Brett auf der Nutzerroute im Median 82 s, und im Harness brauchten 46 % von 212 Brettanlässen einen zweiten Aufruf (§1). Der erzählte Lesezug bleibt; seine Eingabe wird kürzer, wie lange er dann dauert, ist ungemessen (§5).
 2. **Das Modell setzt kein Verwaltungsfeld mehr.** Ein Auftrag ist `{Baustein, Ziel, Anzahl?}` plus drei Textfelder. Ein Abenteuerrahmen ist `{rahmen, ort, ziel}`. Alles Mechanische leitet die Engine aus den Daten ab. Vier dieser Ableitungen sind neue Formeln für Vertragsfelder. Dazu kommen die Ringe als neue abgeleitete Ebene für die Auswahl am Brett (§2, §4).
 3. **Wenige Bausteine, vom Produkt aus.** Stufe 1a braucht ERLEGEN, RÄUMEN und STELLEN an einer Etage. Stufe 1b ergänzt ERREICHEN als Auslöser, BRINGEN einer Sache und STELLEN im Freien. Vier davon gibt es im Produkt schon: DEFEAT, CLEAR, REACH, RECOVER (§3).
-4. **Kreativ wird es erst mit Stufe 1b.** Stufe 1a allein liefert die alte Zusammensetzung: 75 % der F-Bretter sind 1 Räumung + 4 Jagden, 100 % sind Kampf. Der Abenteuerplatz bringt in Rang F auf 100 % der Bretter ein Abenteuer und auf 34 % ein Angebot ohne Kampf (§3.4). Diese 34 % kommen ganz aus dem Rahmen Bergung. Sie setzen voraus, dass RECOVER als BRINGEN-Sache wieder angeschaltet wird (Vorschlag Nr. 14 B); ohne Bergung sind es 0 %. Es gibt keine Quote je Questfamilie, aber einen Abenteuerplatz, der in Rang F fast immer belegt ist.
-5. **Streichen statt überlagern.** Vorschlag: Sofort entfallen je Aufruf 3.086 Zeichen im Extractor, 976 im Planner und 779 im Erzählervertrag (Stufe 0). Mit Stufe 1a entfallen der Brettprompt (13.403 Zeichen) und etwa 82.600 Zeichen Brett-Code. Neu sind nur drei kurze Texte mit 244, 175 und 220 Zeichen (§6).
+4. **Kreativ wird es erst mit Stufe 1b.** Stufe 1a allein liefert die alte Zusammensetzung: 75 % der F-Bretter sind 1 Räumung + 4 Jagden, 100 % sind Kampf. Der Abenteuerplatz bringt in Rang F auf 100 % der Bretter ein Abenteuer und auf 34 % ein Angebot ohne Kampf (§3.4). Diese 34 % kommen ganz aus dem Rahmen Bergung. Sie setzen voraus, dass RECOVER als BRINGEN-Sache wieder angeschaltet wird (Vorschlag Nr. 14 B); ohne Bergung sind es 0 %. Es gibt keine Quote je Questfamilie, aber einen Abenteuerplatz, der in Rang F beim Tagesbrett immer belegt ist (rollierend 3.588 von 3.600).
+5. **Streichen statt überlagern.** Vorschlag: Sofort entfallen je Aufruf 3.086 Zeichen im Extractor, 976 im Planner und 779 im Erzählervertrag (Stufe 0). Mit Stufe 1a entfallen der Brettprompt (13.403 Zeichen) und etwa 82.600 Zeichen Brett-Code. Neu sind nur drei kurze Texte mit 244, 175 und 220 Zeichen (§6); T5 hat in der Fassung zum Tagesbrett 237 Zeichen (ungeprüft, §6.8).
 6. **Der Erfüllungskern soll von 31 Regeln auf 11 Kernsätze schrumpfen.** Die gestrichenen Geschichtsregeln (Wortbruch, Posten, Ordnung, Aufdeckung) erzeugten die meisten Befunde. ERLEGEN zählt jetzt wie das Produkt: 0 falsche und 0 nicht erkannte Erfüllungen bei 947 wahren, gegenüber 41 und 500 bei exakter Population (§7).
 7. **Grenzen:** Alles lief offline. Ob die Stimme der Aushänge und die Abenteuerrahmen spielenswert sind, zeigt nur ein Spieltest mit Modellaufrufen. Die Produkttests von .295 liefen in dieser Forschung nicht (§8).
 
@@ -104,7 +104,7 @@ Belegstärke heißt hier: **hoch** = gemessen oder im Code nachgewiesen, **mitte
   - Planerregeln 9 → 4. Es entfallen Spreizung, Seltenheitsquote 20 %, Frische 6 Tage, Schonung und Folge; Seltenheit und Folge kehren erst mit Modulen zurück, als Gewicht. „Zwei Kämpfe ohne Räumung“ wird zu „mindestens ein weiterer Kampf“ und folgt aus dem Auffüllen (E1 §7, E3 §5).
   - Erfüllungskern 31 Regeln → 11 Kernsätze. 19 Regeln werden in Stufe 1 ersetzt (7), gestrichen (6) oder in den Ausbau verschoben (6) (E3 §1.1, §4).
   - Sofort, ohne neue Architektur (S0), je Aufruf: Extractor −3.086, Planner −976, Erzähler −779 Zeichen (E4 §2–§4).
-  - Lorebook-Eintrag #28: 1.077 → 220 Zeichen (E4 §5).
+  - Lorebook-Eintrag #28: 1.077 → 220 Zeichen (E4 §5; rollierende Fassung, zum Tagesbrett 237, §6.8).
 - **Belege:** [E3](arbeitsnotizen/E3_KERNAUDIT.md), E4, §6 und §7 dieses Kapitels.
 - **Stärke:** **hoch.** Grenze: Die Streichungen S0 setzen voraus, dass CONTRACT_SINCE angehoben wird (runtime.js:109) und dass die Pre-Beta-Regel gilt ([Arbeitsweise](../../01_ARBEITSWEISE_GPT_CODEX.md), „Spielstände vor der Beta“). Produkttests liefen nicht.
 
@@ -175,7 +175,7 @@ Ein **Baustein** ist eine mechanische Abschlussbedingung, die die Engine prüft.
 | **STELLEN-Etage** | neu: Prädikat über `slot.role` und party_work | 1a | benannte Sonderrolle einer Etage gelöst: tot, geflohen oder ergeben (living.js:317) | gebaut; 0–3 % der F-Aushänge; die Demo nennt die Karte „Stellung“ |
 | **ERREICHEN** | REACH | 1b | nur als Auslöser, nie als ganzer Auftrag („Aufsuchen“ allein ist langweilig) | im Kern v2.2 |
 | **BRINGEN-Sache** | RECOVER | 1b | Zustand bei der Abgabe: ein Ding mit fester ID in Alarics Hand; nichts rastet vorher ein | im Kern v2.2. Im Produkt heute ein erzählter Fund und pausiert; zuverlässig erst mit Bühnengesetz. Einzige Quelle der Angebote ohne Kampf in 1b (Rahmen Bergung, Nr. 14) |
-| **STELLEN-Freien** | neu, braucht Bühnengesetz | 1b | ein Bühnenwesen, Ausgang nach e2; der Rahmen dafür heißt Kopfgeld | im Kern v2.2 |
+| **STELLEN-Freien** | neu, braucht Bühnengesetz | 1b | ein Bühnenwesen, Ausgang nach e2; Rahmen Kopfgeld und Einstieg (die Etagenkarte heißt „Stellung“) | im Kern v2.2 |
 | **BRINGEN-Person** (Geleit) | journeyWork, Eskortenrouten des Atlas | 2 | Ankunft am Halt; die Person lebt und folgt | Rahmen „geleit“ (E7) |
 | Tabu, WAHL ohne Preis, `nach` | – | 3 | Lösungswege | im Kern v2.2 |
 | Wachbefehl, Frist, Einmalstätte, Teilstufe, `ausser`, Paare/Lagen, Fassungen | – | 4 | je nur mit einem auslösenden Modul | im Kern v2.2 |
@@ -206,7 +206,7 @@ Ohne Regel bleiben Spreizung, Seltenheit, Frische und Quoten. Die Levelspanne en
 - Startauftrag, Räumung und Stellungen bleiben. Mindestens ein weiterer Kampf bleibt am Brett.
 - Der **Fähigkeitsfilter** lässt nur Inhalte zu, deren Bausteine die Engine in der Stufe schon kann. Passt nichts, bleibt der Kampf. Es gibt keine Quote je Questfamilie.
 - Seltene Module haben ein kleineres Gewicht (0,25 bzw. 0,1 statt 1) [A]. Das ist keine Regel.
-- **Ehrlich zum festen Platz:** In Rang F ist der Abenteuerplatz fast immer belegt. Mit Tagesbrett hat jedes F-Brett in 1b genau ein Abenteuer (3.600 von 3.600), rollierend 3.588 von 3.600. Die Brettgröße bleibt in F 5 wie im Produkt (`board.size`, rules.json:559) [M, [E10](arbeitsnotizen/E10_NACHMESSUNG.md) §5]. Ob die Größe schwanken soll, ist eine Spieltestfrage (06 Nr. 2).
+- **Ehrlich zum festen Platz:** In Rang F ist der Abenteuerplatz beim Tagesbrett immer belegt: Jedes F-Brett hat in 1b genau ein Abenteuer (3.600 von 3.600), rollierend 3.588 von 3.600. Die Brettgröße bleibt in F 5 wie im Produkt (`board.size`, rules.json:559) [M, [E10](arbeitsnotizen/E10_NACHMESSUNG.md) §5]. Ob die Größe schwanken soll, ist eine Spieltestfrage (06 Nr. 2).
 
 | Messung, 6 Hallen × 20 Saaten × 30 Tage, Tagesbrett [M] | Rang F, 1a | Rang F, 1b | Rang E, 1b, Radius 4 (Vorschlag Nr. 4) | Rang E, 1b, bei Radius 2 |
 |---|---|---|---|---|
@@ -328,7 +328,7 @@ Quelle der rechten Spalte: `node tools/baue_schlank_html.mjs <ziel>` über 6 Hal
 
 **Empfehlung: N** (SYNTHESE §3, Vorschlag Nr. 9).
 - Der Nutzer will die Brettwartezeit loswerden. N hat keinen eigenen Aufruf und keine Reparatur.
-- **Wartezeit ehrlich:** Der Brettaufruf entfällt, heute im Median 82 s je Brett. Der erzählte Lesezug bleibt; eine Erzählung dauert heute im Median 24 s (V4 §2.2). Mit dem N-Block (≈ 2.400 Zeichen) wird er länger. Wie viel, ist ungemessen.
+- **Wartezeit ehrlich:** Der Brettaufruf entfällt, heute im Median 82 s je Brett. Der erzählte Lesezug bleibt; eine Erzählung dauert heute im Median 24 s (V4 §2.2). Der N-Block (≈ 2.400 Zeichen) ersetzt die heutigen ≈ 4.240 Zeichen beim Lesen; die Eingabe wird also kürzer. Ob die Ausgabe und damit der Zug länger wird, ist ungemessen.
 - Die Karte ändert sich bei Edit und Swipe nicht. Ihr Auftraggeber ist eine echte Anlaufstelle der Halle.
 - **O** nur, wenn ein Spieltest zeigt, dass Datentitel die Lust auf Aushänge dämpfen. Dann zuerst 8–15 Haken für die Heimlandschaft der Starthalle [S], mit Paketstand am Aushang.
 - **K** bleibt Reserve. Wenn überhaupt: nur beim Aushängen, mit Cache über den Prompt-Hash, Texten im Log und Datentext statt Reparatur. Die Dauer von 40–52 s ist eine Schätzung aus einer Regression über lange Brettprompts (r = 0,44); für einen kurzen Aufruf gilt sie nicht sicher (E5 §5).
@@ -351,7 +351,7 @@ Grundlage ist [E4](arbeitsnotizen/E4_STREICHLISTE.md). Zeichen sind gemessen [M]
 | Planner (Modellrolle, plant die Befehle eines Zugs) | jeder Zug | **−976** | ≈ −300 | – |
 | Extractor (Modellrolle, meldet Weltänderungen) | jeder Zug | **−3.086** | −677 | – |
 | Erzählervertrag | jeder Zug | **−779** (+ ≈ −270 in FRICTION) | −610 (Saldo mit T1); −497, solange v2 aktiv; −217 bei N (Saldo mit T3) | T1 244, T3 175 |
-| Lorebook | nur bei Schlüsselwort | ≈ −60 | −857 (#28 → T5), −168 (#22) | T5 220 |
+| Lorebook | nur bei Schlüsselwort | ≈ −60 | −857 (#28 → T5; zum Tagesbrett −840), −168 (#22) | T5 220 (zum Tagesbrett 237, ungeprüft) |
 | Inhaltsdateien | Quelle | ≈ −1.942 | −1.814 | Lohnbänder als Zahlen |
 
 Sofort möglich, ohne Kategorie: Die Vertragsangabe `questInfo` wird zur Kurzzeile mit Zielort-ID. Das spart je laufender Jagd 1.025 Zeichen im Planner und 1.073 im Extractor (E4 W17).
@@ -390,7 +390,7 @@ Gemeint sind content/narrator/Avereth_Narrator_Contract_v4.txt und die Questblö
 ### 6.6 Lorebook
 
 Das Lorebook erreicht nur den Erzähler und nur bei Schlüsselwort.
-- **#28 Brett und Questränge:** 1.077 → T5 mit 220 Zeichen (S1). Die Fremdnahme steht als Regel in T1, im Lorebook nur als Kanon (W7).
+- **#28 Brett und Questränge:** 1.077 → T5 mit 220 Zeichen (S1; zum Tagesbrett 237, §6.8). Die Fremdnahme steht als Regel in T1, im Lorebook nur als Kanon (W7).
 - **#22 Questgenerierung:** −168 Zeichen (S1): die Sätze zu Brett, Beweis und „never state a level“. Der Rest zur Hilfe von NPCs bleibt (W8).
 - **#24 Komplikationen:** ein Satzteil (≈ 60) ist S0, weil „partial success“ bei Engine-Zählung irreführt. Zweige und Folgen bleiben (W22).
 - **#26 Gilde und Ränge:** umformuliert, ±0: „the desk reads the engine's count or clear“.
@@ -511,7 +511,7 @@ Weitere Ergebnisse:
 | 0 falsche und 0 nicht erkannte Erfüllungen | Das Orakel teilt die Zuteilungsreihenfolge mit dem Kern. „Zählgebiet = Landschaft“ ist eine Annahme [S]. Im Vorlauf gab es 2 Fehler, als Kill-Ereignisse ohne Level, Alter und Kampfende kamen. | Gegenprobe mit huntAllocation auf echtem Zustand; Kern lehnt unvollständige Ereignisse ab (E6 §12) |
 | Startauftrag „bewältigbar“ | Kampfprobe mit Produktkampfcode, 3.000 Kämpfe je Zeile: gegen ein Tier gewinnt L1 immer; gegen eine Gruppe stirbt er beim river slime in 17–19 %, bei slate crow in 1–3,5 %, bei honey fox in 0–1,2 % [M]. Eigene Kopie des Begegnungsaufbaus; nach abgelehnten Aktionen wurde neu gewählt (1.120–1.500 von 3.000 Kämpfen). | Entscheidung: ersten Kampf auf 1 Tier begrenzen oder Startschlüssel erweitern (dann husk slime, 0,1–0,8 % Tod) |
 | K kostet 40–52 s | Schätzung aus einer Regression (r = 0,44) über lange Brettprompts | Messung eines kurzen Aufrufs (kostet Geld, Freigabe nötig) |
-| Wie viel länger der Lesezug mit N wird; ob die Prosa bei der Karte bleibt | nicht gemessen. Gemessen ist nur, dass der Brettaufruf entfällt. | Spieltest (§5) |
+| Wie lange der Lesezug mit N dauert (Eingabe kürzer, Ausgabe offen); ob die Prosa bei der Karte bleibt | nicht gemessen. Gemessen ist nur, dass der Brettaufruf entfällt. | Spieltest (§5) |
 | Abenteuerplatz bringt Abwechslung | Die Erfüllung im Abenteuerbuch ist ein Platzhalter. Umhängungen der Module werden gezählt, nicht ausgeführt. Der simulierte Spieler ist einfach. Gewichte und Lohnanteile der Rahmen sind Annahmen. Angebote ohne Kampf gibt es in 1b nur mit Nr. 14 B. Rahmen könnten sich wie das alte Aufsuchen anfühlen (06 §5). | Spieltest mit Annahmequote und Urteil je Rahmenart; Umhängung im Autorenprozess |
 | Module der Stufe 1b passen zu .295 | alle 5 brauchen eine Umhängung (ID, Region, Halle oder Stufe); bei strenger Verankerung bliebe 1b ohne Modul (E7 §3) | Autorenprozess mit Lint |
 | Lohn und Questlevel „aus Daten“ | rules.json:538 und :545 sind Prosa. Lineare Interpolation, Bandende und Bandmitte sind neue Festlegungen. E 15–17 zahlt weniger als F 12–14. | Nutzerentscheidung Lohnbänder |

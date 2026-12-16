@@ -27,7 +27,7 @@ Den Abenteuerplatz zeigt die schlanke Seite mit dem Schalter „Stufe 1b“; wei
 
 ## Auf einen Blick
 
-1. **Kein Brettaufruf.** Der eigene Brettaufruf entfällt. Heute dauert er auf der Nutzerroute im Median 82 s je Brett ([V4](arbeitsnotizen/V4_BRETTLAEUFE.md) §2.2). Der Planer braucht je Brett im Mittel 0,23–0,34 ms, je nach Maschine (p95 höchstens 0,51 ms) [M]. Der erzählte Lesezug bleibt. Wie viel länger er mit dem N-Block (≈ 2.400 Zeichen) wird, ist ungemessen ([07 §5](07_VEREINFACHUNG.md)).
+1. **Kein Brettaufruf.** Der eigene Brettaufruf entfällt. Heute dauert er auf der Nutzerroute im Median 82 s je Brett ([V4](arbeitsnotizen/V4_BRETTLAEUFE.md) §2.2). Der Planer braucht je Brett im Mittel 0,23–0,34 ms in Rang F (Tagesbrett, je nach Maschine, p95 höchstens 0,51 ms), in Rang E mit Radius 4 bis etwa 0,66 ms [M]. Der erzählte Lesezug bleibt. Der N-Block (≈ 2.400 Zeichen) ersetzt die heutigen ≈ 4.240 Zeichen beim Lesen; wie lange der Zug dann dauert, ist ungemessen ([07 §5](07_VEREINFACHUNG.md)).
 2. **Vier Regeln, jede auf einen Nutzerwunsch.** Die Spielerstufe ist kein Eingang. Es gibt keine Spreizungs-, Seltenheits- oder Frischeregel und keine Quote je Questfamilie. Die Levelspanne kommt aus den Daten: Bei 68–95 % der F-Bretter liegt sie über 4 Stufen [M].
 3. **Stufe 1a allein ist die alte Zusammensetzung.** 75 % der F-Bretter haben 1 Räumung und 4 Jagden, 17 % haben 5 Jagden, 100 % sind Kampf. Erst der Abenteuerplatz (1b) bringt auf 100 % der F-Bretter ein Abenteuer und auf 34 % ein Angebot ohne Kampf [M]. Diese 34 % kommen ganz aus dem Rahmen Bergung. Sie setzen RECOVER als Zustand bei der Abgabe voraus (Nr. 14 B); ohne Bergung sind es 0 % [M, [E10](arbeitsnotizen/E10_NACHMESSUNG.md) §4.1].
 4. **Startauftrag mit Kampfprobe.** Gegen ein einzelnes Starttier gewinnt ein L1-Charakter immer. Gegen eine ganze Gruppe river slimes stirbt er in 17–19 % der Kämpfe [M]. Das ist eine offene Entscheidung (Nr. 11).
@@ -59,7 +59,7 @@ Begriffe: **ERLEGEN** heißt n Tiere einer Familie in einer Landschaft töten. *
 |---|---|---|---|---|
 | P1 Start | erstes Brett der Kampagne, Rang F: ERLEGEN mit Fensterobergrenze ≤ 4, zuerst der schwächste Körper (HP, dann ATK), dann der nächste Ring; Anzahl 1 | „auf dem ersten Brett mindestens ein sinnvoll bewältigbarer Kampfauftrag auf Level 1–4“ | brett.mjs:44-52 | `brett.test.mjs:30` |
 | P2 Räumung | eine Räumung, wenn eine Etage räumbar, erreichbar (Siegel) und nicht gebunden ist | „ein Dungeonräumungsauftrag, sofern … tatsächlich räumbar“; „bereits geräumte … nicht weiterhin“ | brett.mjs:53-57 | `brett.test.mjs:97`, `:111`, `:140` |
-| P3 Auffüllen | mit ERLEGEN und STELLEN bis zur Brettgröße 5 (`board.size`, rules.json:559); in Rang F sind es immer genau 5 [M, E10 §5] | „fünf Angebote als Richtgröße“; „mindestens ein weiterer Jagd- oder Kampfauftrag“ | brett.mjs:58-61 | `brett.test.mjs:66` |
+| P3 Auffüllen | mit ERLEGEN und STELLEN bis zur Brettgröße 5 (`board.size`, rules.json:559); in Rang F sind es beim Tagesbrett immer genau 5 [M, E10 §5] | „fünf Angebote als Richtgröße“; „mindestens ein weiterer Jagd- oder Kampfauftrag“ | brett.mjs:58-61 | `brett.test.mjs:66` |
 | P4 Angebotswechsel | Schalter: Tagesbrett wie im Produkt (Standard) oder rollierend | „geeignete Lösungen für Angebotswechsel, Questverfügbarkeit und Erneuerung untersuchen“ | brett.mjs:29, :39 | `brett.test.mjs:75`, `:87` |
 
 „Mindestens ein weiterer Kampf“ braucht keine eigene Regel. Außer der einen Räumung füllen nur Kämpfe das Brett. P4 ist streng genommen kein Wunsch, sondern ein Prüfauftrag des Nutzers ([E5](arbeitsnotizen/E5_KRITIK.md) §0 Nr. 5).
@@ -84,7 +84,7 @@ Der Planer schrumpft damit von 9 auf 4 Regeln und von 443 auf 63 Zeilen ([E1](ar
 
 ## 2 · Die Plätze
 
-Ein Brett hat bis zu fünf Plätze (rules.json:559, `board.size` 5). In Rang F sind es beim Tagesbrett immer genau 5: 3.600 von 3.600 Brettern in jeder Stufe [M, E10 §5]. In Rang E sind es bei Radius 2 im Mittel 1,55 (0–4), bei Radius 4 im Mittel 4,78 (3–5). Ob die Größe schwanken soll, ist eine Spieltestfrage (bei Nr. 2). Welche Platzarten es gibt, hängt von der Ausbaustufe ab ([SYNTHESE](arbeitsnotizen/SYNTHESE.md) §4).
+Die Brettgröße ist 5 (rules.json:559, `board.size` 5). In Rang F sind es beim Tagesbrett immer genau 5: 3.600 von 3.600 Brettern in jeder Stufe [M, E10 §5]. Rollierend haben ab Stufe 1b 16 von 3.600 F-Brettern 6 Aushänge, weil ein Abenteuer noch hängt und kein Jagdplatz weichen kann. In Rang E sind es bei Radius 2 im Mittel 1,55 (0–4), bei Radius 4 im Mittel 4,78 (3–5). Ob die Größe schwanken soll, ist eine Spieltestfrage (bei Nr. 2). Welche Platzarten es gibt, hängt von der Ausbaustufe ab ([SYNTHESE](arbeitsnotizen/SYNTHESE.md) §4).
 
 ### 2.1 Stufe 1a: Start, Räumung, Kämpfe
 
@@ -369,14 +369,14 @@ Der Schalter heißt `welt.regeln.wechsel`. Er wirkt in `planeBrett`, `statistik.
 | Verstöße | 0 | 0 |
 | planeBrett Ø / p95 | 0,338 / 0,514 ms | 0,222 / 0,376 ms |
 
-Quellen: `node schlank/statistik.mjs 20 F` und `20 F rollierend` (E6 §7), `statistik1b.mjs --wechsel rollierend` (E7 §5.3) [M]. Die Laufzeiten schwanken je Lauf und Maschine. Ein Nachlauf für E8 ergab Ø 0,232 / p95 0,350 ms beim Tagesbrett und 0,108 / 0,218 ms rollierend. Die übrigen Werte waren gleich; die 7 % (1b, rollierend) wurden nicht nachgerechnet.
+Quellen: `node schlank/statistik.mjs 20 F` und `20 F rollierend` (E6 §7), `statistik1b.mjs --wechsel rollierend` (E7 §5.3) [M]. Die Laufzeiten schwanken je Lauf und Maschine. Ein Nachlauf für E8 ergab Ø 0,232 / p95 0,350 ms beim Tagesbrett und 0,108 / 0,218 ms rollierend. Die übrigen Werte waren gleich; die 7 % (1b, rollierend) bestätigt der Lauf `--wechsel rollierend --radius-e 4` in E10 (m8).
 
 **Einordnung:**
 - Das Tagesbrett zeigt mehr verschiedene Ziele. Es zeigt aber fast jede Art binnen einer Woche erneut.
 - Rollierend wiederholt halb so oft, bringt aber nur gut ein Drittel neue Aushänge je Tag.
 - Beim Tagesbrett zählt ein nicht angenommenes Angebot, das am nächsten Tag wieder gezogen wird, als Wiederholung.
 - **Vorschlag (Nr. 2, SYNTHESE §5):** die Nullvariante Tagesbrett ohne neue Regel. Rollierend erst nach einem Spieltest.
-- **Brettgröße:** In Rang F hat jedes Brett beider Varianten 5 Aushänge. Die Größe schwankt nie [M, E10 §5]. Ob sie schwanken soll, ist eine Spieltestfrage bei Nr. 2.
+- **Brettgröße:** In Rang F hat beim Tagesbrett jedes Brett 5 Aushänge (3.600 von 3.600, jede Stufe). Rollierend gilt das in Stufe 1a ebenso; ab Stufe 1b haben 16 von 3.600 Brettern 6 Aushänge, weil ein Abenteuer noch hängt und kein Jagdplatz weichen kann [M, E10 §5, E7 §5.3]. Ob die Größe schwanken soll, ist eine Spieltestfrage bei Nr. 2.
 
 **Ablauf mit Grund.** Kein Aushang verschwindet stumm. Das Produkt kennt drei Gründe: `expired`, `taken_by_other`, `withdrawn` (listingsGone guild.js:2258-2259). Der Prototyp leitet die Abnahmegründe aus `machbar` ab und zeigt sie im Brettfuß (§9).
 
@@ -424,7 +424,7 @@ Quelle: `welt295.json`, ausgewertet mit einem kleinen Skript; Teilgebiete je Rin
 - **R ≤ 4 umfasst in jeder Halle ihr ganzes Reich** (Valedorn 71, Caelreth 62, Duskreach 51 Teilgebiete) [M]. Zusammen sind das 184 Teilgebiete mit 368 Populationen.
 - **Die Regionen unterscheiden sich spürbar.** Um Crownheart sind 13 von 40 Teilgebieten „gering“ und keines „sehr hoch“. Um Ashbridge sind 19 von 29 „hoch“ oder „sehr hoch“. Das entsteht aus dem Atlas, niemand schreibt es so.
 - **Rang F ist überall gut versorgt.** Jede Halle hat in R ≤ 2 14–23 F-Arten mit Fenstern von L1–3 bis L12–14.
-- **Vier der sieben Atlas-Reiche und -Randgebiete haben keine Engine-Halle.** Abenteuer dorthin entstehen nur über Geleit, Module aus Nachbarhallen oder spätere Hallen. Die vier Etagen dort hängt kein Brett aus (§3.4).
+- **Vier der sieben Atlas-Reiche und -Randgebiete haben keine Engine-Halle.** Ein Brett erreicht sie heute nicht: Ringe enden an der Reichsgrenze, Atlas-Geleitlinien verlangen beide Orte im selben Land (§7). Einen Zugang bräuchten reichsübergreifende Geleitlinien, Module mit eigener Verankerung oder spätere Hallen. Die vier Etagen dort hängt kein Brett aus (§3.4).
 
 **Rang E und der Radius** (Tagesbrett, 20 Saaten × 30 Tage) [M, E6 §6]:
 
@@ -814,7 +814,7 @@ Die Liste folgt SYNTHESE §5, E6 §12, E7 §8 und E10 §6. Die Nummern sind die 
 |---|---|---|
 | Nr. 1 · Erster Schritt: 1a allein oder 1a + 1b? | 1a: 100 % Kampf; 1b: 34 % ohne Kampf, nur mit Bergung (Nr. 14 B); ohne Bergung 0 % (E10 §4.1) | 1a zuerst, 1b direkt danach; 1a nicht als „kreativ“ ausgeben; Spieltest von 1a und 1b vor Stufe 2 |
 | Nr. 11 · Startauftrag gegen Gruppen absichern? | river slime 17–19 % Tod in der Gruppe | ersten Kampf auf ein Tier begrenzen; ein erweiterter Sortierschlüssel sichert nicht alle Hallen |
-| Nr. 2 · Tagesbrett oder rollierend? | Wiederholung 73–83 % gegen 37–48 %; Brettgröße in F immer 5 (E10 §5) | Tagesbrett; rollierend nach Spieltest; ob die Größe schwanken soll, klärt der Spieltest |
+| Nr. 2 · Tagesbrett oder rollierend? | Wiederholung 73–83 % gegen 37–48 %; Brettgröße in F beim Tagesbrett immer 5, rollierend ab 1b auf 16 von 3.600 Brettern 6 (E10 §5) | Tagesbrett; rollierend nach Spieltest; ob die Größe schwanken soll, klärt der Spieltest |
 | Nr. 3 · Bindung je Art oder je Population? | 0 % gegen 22–36 % Doppelarten | je Art als Anzeigeregel; Zählung wie das Produkt |
 | Nr. 4 · Radius für Rang E? | R ≤ 2: zwei Hallen fast leer; R ≤ 4: alle ≥ 4,36. E 1b mit Abenteuer 42 → 100 %, ohne Kampf 15 → 33 % (E10 §3.1) | Datenwert E = 4, F = 2 (B) |
 | Nr. 5 · Rang D und höher? | keine Populationsdaten | offen |

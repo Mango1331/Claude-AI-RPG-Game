@@ -195,7 +195,7 @@ for (const h of welt.hallen) {
     L.reduce((a, l) => a + l.zahlungen, 0), L.reduce((a, l) => a + l.abgelehntErzaehlt, 0), V.length].join(' | '))
 }
 const zus = alleB.reduce((a, b) => (a[b.zus] = (a[b.zus] ?? 0) + 1, a), {})
-console.log(`Zusammensetzung (alle Bretter, R=Räumung J=Jagd S=Kopfgeld): ${Object.entries(zus).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${pct(n / alleB.length)}`).join(' · ')}`)
+console.log(`Zusammensetzung (alle Bretter, R=Räumung J=Jagd S=Stellung): ${Object.entries(zus).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${pct(n / alleB.length)}`).join(' · ')}`)
 console.log(`Laufzeit planeBrett je Brett: Ø ${(ms.reduce((a, x) => a + x, 0) / ms.length).toFixed(3)} ms · p95 ${quant(ms, 0.95).toFixed(3)} ms · max ${Math.max(...ms).toFixed(2)} ms (${ms.length} Bretter)`)
 if (RANG === 'F') for (const z of zeilen) console.log(`Start ${z.halle} (Saat 1): ${z.start.wesen.art} L${z.start.wesen.fenster.join('–')} in ${z.start.ort.name}, ${z.start.ort.landschaft} (R${z.start.ort.ring}${z.start.ort.weg ? ', ' + z.start.ort.weg : ''}), Körper ${z.start.wesen.koerper} HP ${welt.anker[z.start.wesen.koerper].hp}/ATK ${welt.anker[z.start.wesen.koerper].atk}, Gruppe ${z.start.wesen.gruppe.join('–')}, Anzahl ${z.start.anzahl}`)
 const nachArt = alleV.reduce((a, x) => (a[x.art] = (a[x.art] ?? 0) + 1, a), {})

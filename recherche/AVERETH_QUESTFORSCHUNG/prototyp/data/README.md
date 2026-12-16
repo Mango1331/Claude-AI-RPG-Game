@@ -4,7 +4,7 @@ Dieser Ordner enthält zwei Weltauszüge. Ein Weltauszug ist eine kompakte JSON-
 
 | Datei | Quelle | Größe | Wer liest sie | Status |
 |---|---|---|---|---|
-| **`welt295.json`** | Produkt .295, A0 `c7958ede` | 230.573 Byte | schlanker Prototyp `schlank/` mit seinen Tests und Messskripten, `tools/baue_schlank_html.mjs` | **aktuell** |
+| **`welt295.json`** | Produkt .295, A0 `c7958ede` | 230.532 Byte in dieser Kopie (mit Platzhalter in `herkunft.produkt`; ein neuer Lauf schreibt den eigenen Pfad hinein) | schlanker Prototyp `schlank/` mit seinen Tests und Messskripten, `tools/baue_schlank_html.mjs` | **aktuell** |
 | `welt.json` | Build .292 (A0 `2d6d393d`) und 3C-Forschungsdaten (main `63d75bc7`) | 241.594 Byte | Ausbau-Prototyp: `brett/`, `abenteuer/*.test.mjs`, `tools/baue_html.mjs` | **historisch** |
 
 ## `welt295.json` (aktuell)

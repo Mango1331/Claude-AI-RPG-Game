@@ -413,7 +413,7 @@ Fauna, Familien und Gefahrgrad haben die Autoren aus den alten 3C-Gebietsdaten g
 
 Die Bibliothek ist ungleich verteilt: Ashbridge hat 12 Module, Crownheart 1, Asterhall keins. In Rang E haben Alderwatch und Crownheart keine Module. Bei Radius 2 haben sie dort auch keinen Rahmen. Bei Radius 4 haben sie je 18 Kopfgelder, aber keine Bergungsstätte. Dort gibt es in E 1b deshalb kein Angebot ohne Kampf (E10 §3.2).
 
-**Reiche ohne Halle.** In .295 stehen die sechs Gildenhallen in drei Reichen: Valedorn Crown, Caelreth und Duskreach (`welt295.json`, aus domain.js:998-1029). Ashen Scale Dominion, Verdant Fang Court, Rimewall Wilds und Saltgrass Downs haben keine Gildenhalle. Ihre Gebiete erreicht ein Brett nur über Nachbarschaft und Geleitlinien. Ob dort Hallen entstehen oder ob Abenteuer aus den Grenzhallen hineinführen, ist eine Weltentscheidung ([Kapitel 06](06_EMPFEHLUNG_UND_ENTSCHEIDUNGEN.md)).
+**Reiche ohne Halle.** In .295 stehen die sechs Gildenhallen in drei Reichen: Valedorn Crown, Caelreth und Duskreach (`welt295.json`, aus domain.js:998-1029). Ashen Scale Dominion, Verdant Fang Court, Rimewall Wilds und Saltgrass Downs haben keine Gildenhalle. Ihre Gebiete erreicht heute kein Brett: Ringe enden an der Reichsgrenze, Atlas-Geleitlinien verlangen beide Orte im selben Land ([04 §6, §7](04_GILDENBRETT.md)). Ob dort Hallen entstehen oder ob reichsübergreifende Geleitlinien und Module hineinführen, ist eine Weltentscheidung ([Kapitel 06](06_EMPFEHLUNG_UND_ENTSCHEIDUNGEN.md)).
 
 ## 12 · Was die Produkt-Engine dafür bräuchte
 

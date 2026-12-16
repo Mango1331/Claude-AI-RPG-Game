@@ -41,10 +41,10 @@ Mittelwerte der drei Richter auf einer Skala bis 10. Höher ist überall besser.
 | Modellkosten und Wartezeit | **10** | 3,0 | 9,3 | 9,0 | 9,7 |
 | Integrationsaufwand | **5,3** | 2,7 | 3,7 | 3,3 | 4,7 |
 
-**Wartezeit konkret:** Heute braucht ein Brett einen Modellaufruf mit einem Prompt von 13.403 Zeichen. Auf der Nutzerroute dauert es im Median 82 s, höchstens 190 s. 46 % der Brettanlässe brauchten einen zweiten Aufruf ([V1](arbeitsnotizen/V1_BRETTGENERATOR.md) §0, [V4](arbeitsnotizen/V4_BRETTLAEUFE.md) §0, §2.2) [M]. D1, D3, D4 und D5 planen deterministisch. D2 bleibt beim heutigen Aufruf oder braucht neue Hintergrundaufrufe.
+**Wartezeit konkret:** Heute braucht ein Brett einen Modellaufruf mit einem Prompt von 13.403 Zeichen. Auf der Nutzerroute dauert es im Median 82 s, höchstens 190 s. Im Harness brauchten 46 % von 212 Brettanlässen einen zweiten Aufruf ([V1](arbeitsnotizen/V1_BRETTGENERATOR.md) §0, [V4](arbeitsnotizen/V4_BRETTLAEUFE.md) §0, §2.2) [M]. D1, D3, D4 und D5 planen deterministisch. D2 bleibt beim heutigen Aufruf oder braucht neue Hintergrundaufrufe.
 
 - *Historisch:* Der Ausbau-Planer der ersten Runde brauchte im Mittel 0,09 ms je Brett (600 Bretter, 12 Hallen, Daten aus .292 und 3C).
-- *Heute:* Der schlanke Planer auf .295-Daten braucht im Mittel 0,23–0,34 ms je Brett, je nach Maschine, p95 0,51 ms (Rang F, Tagesbrett; [E6](arbeitsnotizen/E6_ANGLEICH.md) §7) [M]. Damit entfällt der Brettaufruf. Der erzählte Lesezug bleibt; wie viel länger er mit der Stimme der Aushänge wird, ist ungemessen ([07 §5](07_VEREINFACHUNG.md)).
+- *Heute:* Der schlanke Planer auf .295-Daten braucht im Mittel 0,23–0,34 ms je Brett, je nach Maschine, p95 0,51 ms (Rang F, Tagesbrett; [E6](arbeitsnotizen/E6_ANGLEICH.md) §7) [M]. Damit entfällt der Brettaufruf. Der erzählte Lesezug bleibt; mit der Stimme der Aushänge wird seine Eingabe kürzer, wie lange er dann dauert, ist ungemessen ([07 §5](07_VEREINFACHUNG.md)).
 
 **Kein Ansatz gewinnt allein.** Die Richter kamen unabhängig voneinander zum selben Schluss: D5 als Rückgrat, D1 als Planer, D3 und D4 als Inhalt, D2 als Ideengeber ohne Laufzeitmodell.
 

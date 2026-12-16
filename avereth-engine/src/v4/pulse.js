@@ -798,7 +798,7 @@ export function roadPulse(s,content,exposure,plan){
             base:chance.base,region,misses_before:count,p,roll,open:!!kind,kind,leg:exposure.leg.seq};
         classifyTravel(d);
         checks.push([after,kind]);
-        if(!primary?.open || kind){
+        if(!primary || kind){
             const site={after,type:road.type,phase,kind};
             if(road.at)site.at=road.at;
             if(road.species && ['danger','trace'].includes(kind))site.species=road.species;

@@ -122,7 +122,9 @@ function end(s,id){
     const main=gate(address?.id)?address.id:city || address?.id;
     // The start is outside the wall. Loose addresses use only the town
     // anchor on departure, never an invented street on a city plan.
-    return {town,city,local,main,terrain:parentOf(atlasPlaces.get(main)?.kind==='settlement'?atlasPlaces.get(atlasPlaces.get(main).detail):address,'wilderness')?.biome,p:anchors[main],centre:id===town || id===town+'.verge'};
+    const area=city?atlasPlaces.get(atlasPlaces.get(city)?.detail):address;
+    const terrain=parentOf(area,'wilderness')?.biome;
+    return {town,city,local,main,terrain,p:anchors[main],centre:id===town || id===town+'.verge'};
 }
 // Estimate a detour from known endpoints only. No hidden road search,
 // unnamed straight-line geometry or invented intermediate biomes.
@@ -225,6 +227,10 @@ export function routePlanner(s,content,{mode='foot',prefer='fast'}={}){
         const saved=s.scene?.passage;
         if(saved && mode!=='foot')return null;
         if(saved && saved.at===at && at===s.scene.at && knownPlace(s,to) && knownPlace(s,saved.to)){
+            // An uncharted trip to an address can end at its town gate.
+            // Credit the same outstanding approach, even without an arc.
+            if(saved.path==='estimate' && settlementOf(s,saved.to)===to)
+                return itinerary(at,to,[{kind:'estimate',minutes:saved.total}],saved.paid);
             const original=restore(saved);
             if(original && original.total===saved.total && signature(original)===saved.path){
                 if(saved.to===to)return {...original,paid:saved.paid,minutes:saved.total-saved.paid};

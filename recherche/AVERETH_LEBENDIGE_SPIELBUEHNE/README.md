@@ -1,6 +1,8 @@
 # Avereth · Spielgefühl II
 
-**Fortsetzung** · [Atlas II, UI-Korrekturen und Fahrt mit Unterbrechung](atlas-ii/README.md)
+**Atlas III** · [Wegenetz, geografisches PULSE und Reise-Navi](atlas-iii/README.md)
+
+**Atlas II** · [Atlas II, UI-Korrekturen und Fahrt mit Unterbrechung](atlas-ii/README.md)
 
 **Sichtungsstand vom 16. Dezember 2026** · [Experiment 299](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/14a7c81dd2a6465e38875e9297a7c4c253ac9f86/avereth-engine) · Basis [A0 .298](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/6a32b6ca84411155c0ee287c559ead4650489c2f)
 

@@ -1,0 +1,6 @@
+
+> avereth-engine@4.3.0-c.6.6.298 test:ui
+> node tools/test_profile.mjs ui
+
+node passed (186694 ms) 508/508 · Fehler 0 · Abbruch 0 · Skip 0 · TODO 0
+[test:ui] 4.3.0-c.6.6.298 56a941f4 · 92 Dateien · 186.7 s · OK

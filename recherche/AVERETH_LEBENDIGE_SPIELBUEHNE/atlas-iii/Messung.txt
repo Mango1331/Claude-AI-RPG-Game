@@ -1,0 +1,34 @@
+{
+  longest: [ 'town.netcross', 'town.crowlip' ],
+  towns: 107,
+  links: 5671,
+  over: 0,
+  cross: 4889,
+  high: 1655,
+  zero: 0,
+  doors: 244,
+  wards: 132,
+  city: 42
+}
+links 174 spans 577
+slower alternatives 32 coach w home 80 sections Set(6) {
+  'vale-09c',
+  'vale-10b',
+  'vale-10a',
+  'vale-10c',
+  'vale-14a',
+  'vale-14c'
+}
+{ minute: 540, minutes: 10, opened: 12, halt: 2, multiple: 0 }
+{ minute: 540, minutes: 60, opened: 118, halt: 26, multiple: 1 }
+{ minute: 540, minutes: 175, opened: 369, halt: 94, multiple: 33 }
+{ minute: 1320, minutes: 10, opened: 30, halt: 13, multiple: 0 }
+{ minute: 1320, minutes: 60, opened: 200, halt: 70, multiple: 4 }
+{ minute: 1320, minutes: 175, opened: 485, halt: 211, multiple: 71 }
+{ cases: 2111, stops: 2005 }
+s09_party 28 places 16 options
+pulse 0.033 0.049
+route 0.028 0.047
+menu 0.239 0.316
+atlas 1.132 1.740
+neighbors 0.783 0.936

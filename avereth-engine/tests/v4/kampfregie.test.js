@@ -183,6 +183,9 @@ test('Kampfregie cue: the mode decides what a beat does; a development, a negoti
     const peril = { before: world([PC(40), fighter('w1', 'hostile', 30, 30)]), after: world([PC(20), fighter('w1', 'hostile', 30, 30)]) };
     assert.deepEqual([cue('hybrid', peril).local, cue('mechanical', peril).local], [false, true]);
     assert.equal(cue('mechanical', { record: record({ skill_offers: [{}] }) }).local, false);
+    const fallen = { before: world([PC(5), fighter('w1', 'hostile', 30, 30)]), after: world(null) };
+    assert.equal(cue('mechanical', { ...fallen, record: record({ ended: { pc_dead: true, defeated: [] } }) }).reason, 'always', 'his death is told in every mode');
+    assert.equal(cue('mechanical', { ...fallen, record: record({ ended: { defeated: ['w1'] } }) }).local, true);
     assert.equal(cue('mechanical', { record: record({ negotiation_result: 'accepted' }) }).local, false);
     assert.equal(cue('mechanical', { record: { ...record(), party_call: {} } }).local, false);
     assert.equal(cue('mechanical', { record: { ...record(), target_question: ['a', 'b'] } }).local, false);

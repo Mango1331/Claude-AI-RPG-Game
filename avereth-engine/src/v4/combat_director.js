@@ -41,7 +41,7 @@ const crossed = (b, a, limit) => !!b && !!a && share(b) > limit && share(a) <= l
  */
 export const BEATS = [
     // the fight's end: aftermath, loot, who is left, what the world does with it
-    { id: 'closing', test: ({ outcome }) => (outcome?.ended ? [{ id: 'closing', text: 'the fight is over' }] : []) },
+    { id: 'closing', test: ({ outcome }) => (outcome?.ended ? [{ id: 'closing', text: outcome.ended.pc_dead ? 'the fight is over: Alaric has fallen' : 'the fight is over', ...(outcome.ended.pc_dead ? { always: true } : {}) }] : []) },
     // a fight that opens against people who can be talked to: their first reaction is story
     { id: 'opening', test: ({ enc0, enc1, after, name }) => {
         if (enc0 || !enc1) return [];
@@ -92,7 +92,7 @@ export const BEATS = [
     } },
     // a development the engine booked or offers (a Skill taking hold is told, as today)
     { id: 'growth', test: ({ outcome }) => (['learned', 'passive_offers', 'skill_offers', 'class_offers', 'learn_failed'].some((k) => outcome?.[k]?.length)
-        || ['skills', 'passives', 'classes'].some((k) => outcome?.booked?.[k]?.length) ? [{ id: 'growth', text: 'a development of his is booked or offered' }] : []) },
+        || ['skills', 'passives', 'classes'].some((k) => outcome?.booked?.[k]?.length) ? [{ id: 'growth', text: 'a development of his is booked or offered', always: true }] : []) },
 ];
 
 /** Beats of one round (all modes compute them; the mode decides what they do). */
@@ -119,8 +119,9 @@ export function combatCue({ before, after, record: r, input, mode = 'narrated' }
     if (before?.encounter?.negotiation || after?.encounter?.negotiation || outcome.negotiation_result || outcome.party_answer) return no('negotiation');
     if (!outcome.records?.length && !outcome.ended) return no('empty');
     const beats = combatBeats(before, after, outcome);
-    // a development is told in every mode (a Skill taking hold, an offer he answers later)
-    if (beats.some((b) => b.beat === 'growth')) return { local: false, mode, beats, reason: 'growth' };
+    // a beat marked always is told in every mode: a development (a Skill taking hold, an offer he answers later), his death
+    const always = beats.find((b) => b.always);
+    if (always) return { local: false, mode, beats, reason: always.beat === 'growth' ? 'growth' : 'always' };
     if (mode === 'hybrid' && beats.length) return { local: false, mode, beats, reason: 'beat' };
     return { local: true, mode, beats, reason: 'local' };
 }

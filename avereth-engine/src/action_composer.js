@@ -479,7 +479,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const d=draft();chip.hidden=!d && !choice.hint;controls.querySelector('#avereth-action-send-row').hidden=!d;
         // Kampfregie (experiment): in a fight that is not told round by round, the player may ask for this round's story
         const narrateRow=controls.querySelector('#avereth-action-narrate-row');
-        narrateRow.hidden=!(d && state().encounter && ['hybrid','mechanical'].includes(settings().combatNarration));
+        narrateRow.hidden=!(d && (state().encounter || ['attack','phase'].includes(d.selection.kind)) && ['hybrid','mechanical'].includes(settings().combatNarration));
         if(narrateRow.hidden)narrateRow.querySelector('input').checked=false;
         chip.querySelector('span').textContent=d?.label || choice.hint || '';
         if(d)mode.value=d.mode;
@@ -830,7 +830,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             encounter:state().encounter?.id || null,mode:capture.generatedLabel===text?'hud_roleplay':d.mode,selection:structuredClone(d.selection),text,label:d.label,
             ...(d.tradeRoutine && text===d.label && text===d.expectedText ? {tradeRoutine:true} : {}),
             ...(capture.generatedLabel===text && text!==d.label?{generated:true,...(d.guildRoutine?{guildRoutine:true}:{})}:{}),
-            ...(state().encounter && document.getElementById('avereth-action-narrate')?.checked?{narrate:true}:{})};
+            ...(!document.getElementById('avereth-action-narrate-row')?.hidden && document.getElementById('avereth-action-narrate')?.checked?{narrate:true}:{})};
         c.chatMetadata.pending_action_input={index:c.chat.length,input,expectedText:text};capture.reserved=true;
     }
     async function bind(index){

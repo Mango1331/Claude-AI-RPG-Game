@@ -140,6 +140,8 @@ Das GPT-Gegenreview kam mit dem Auftrag des Nutzers vom 16.12.2026. Sein Text li
 
 Die Kampfforschung III ist damit abgeschlossen.
 
+**Nachtrag:** Der Fachplan für die Übernahme steht in [12](12_FACHPLAN_IMPLEMENTIERUNG.md). Er klärt die drei Punkte oben in [§8](12_FACHPLAN_IMPLEMENTIERUNG.md#8-nutzerentscheidungen) (N1) und [§4](12_FACHPLAN_IMPLEMENTIERUNG.md#4-korrekturen-verbindliche-regeln).
+
 | Commit | Inhalt |
 |---|---|
 | `941c9422` … `27c9fdc6` | Kapitel 10 |

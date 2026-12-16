@@ -3,6 +3,7 @@
 **Forschungsbericht · 16.12.2026 · Basis .302 (`experiment/211-openrouter-helper-single-runner` @ `8a79798b`)**
 **Experimentierbranch:** `experiment/hybrid-combat-architecture` @ `c610c7bb` (Prototyp, zweite Stufe nach dem GPT-Gegenreview, nicht integriert; erste Stufe `796b7155`)
 **Kampfforschung III:** `experiment/combat-commentary` @ `9b011d93` (Kampfkommentar und adaptive Narration, abgeleitet von `c610c7bb`, nach dem GPT-Gegenreview korrigiert; bevorzugter Integrationskandidat, nicht integriert)
+**Fachplan für die Übernahme:** [12 Fachplan Implementierung](12_FACHPLAN_IMPLEMENTIERUNG.md) (Etappen KI-0 bis KI-6, Schnittstellen zu Ausrüstung und Handel, Abnahme; vor dem Implementierungsauftrag zum GPT-Gegenreview)
 
 Keine bezahlten Modellaufrufe, keine Integration in den Produktbranch, keine Replay-Migration, keine vollständige historische Testsuite. Handelsforschung und selektive Kontextübernahme sind nicht berührt. Alle Empfehlungen sind Vorschläge für die **unabhängige GPT-Gegenprüfung** und die **Entscheidung des Nutzers**.
 
@@ -69,10 +70,16 @@ Keine bezahlten Modellaufrufe, keine Integration in den Produktbranch, keine Rep
    - 38/38 Kampftests mit zwei Gegenproben, SillyTavern 18/18.
    - **`adaptive` ist der bevorzugte Integrationskandidat**; gewöhnliche Monsterjagden enden kommentiert (E19 entschieden).
 
+11. **Fachplan für die Übernahme** ([12](12_FACHPLAN_IMPLEMENTIERUNG.md)):
+   - Übernahme des Kandidaten `9b011d93` auf A0 in sieben Etappen KI-0 bis KI-6, je mit Gate, gezielten Tests und Rückbau; eine Release-Abnahme am Abschlussstand, danach eine kurze natürliche Spielprobe.
+   - Spielerseitig `adaptive`, `narrated`, `mechanical`; Korrekturmatrix zu Kampfzeit, Beute, Questfortschritt, sozialen Gegnern, Kontextübergabe und Zustandsintegrität.
+   - Kampfschnittstelle für die spätere Ausrüstung (Krit, Element, Widerstand, Kosten, Effekte, Auslösegrenzen) und ein gemeinsamer Vertrag mit dem Handel für lokale Buchungen ohne Doppelbuchung.
+   - Offene Nutzerentscheidungen: Kanonregel mit drei Stimmen (N1), Zeitpunkt des Standards `adaptive` (N2); im Abnahmeschritt die Freigabe einer Replay-Referenzänderung (N3).
+
 **Empfehlung** (Stand nach dem Abschluss, [11 §4](11_KAMPFFORSCHUNG3_GEGENREVIEW_UND_ABSCHLUSS.md#4-abschluss-der-kampfforschung-iii); Herleitung in [10 §8](10_KAMPFFORSCHUNG3_KOMMENTAR_UND_ADAPTIVE_NARRATION.md#8-empfehlung)):
-- **`adaptive` wird bevorzugter künftiger Standard**, `narrated` und `mechanical` bleiben erhalten. Integration in einem gesonderten Auftrag; bis dahin starten die Experimentierbuilds mit `narrated`.
+- **`adaptive` wird bevorzugter künftiger Standard**, `narrated` und `mechanical` bleiben erhalten. Integration in einem gesonderten Auftrag nach dem [Fachplan](12_FACHPLAN_IMPLEMENTIERUNG.md); bis dahin starten die Experimentierbuilds mit `narrated`.
 - Spielgefühl, Erzählqualität und Wartezeit des blockierenden Kommentars werden im Spiel beobachtet.
-- Vor einer Integration: Kanonregel zur unerzählten Kampfrunde mit drei Stimmen (E3), Entscheidung zu den benannten Verlusten (E11) und zur Kampferinnerung in allen Modi (E16). Kompakte Quittung (E8) und Kampfzeit (E4) sind seit Stufe 2 umgesetzt ([09 §8](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#8-entscheidungen-dieser-stufe-und-neue-fragen)).
+- Vor einer Integration: Kanonregel zur unerzählten Kampfrunde mit drei Stimmen (E3), Entscheidung zu den benannten Verlusten (E11) und zur Kampferinnerung in allen Modi (E16). Kompakte Quittung (E8) und Kampfzeit (E4) sind seit Stufe 2 umgesetzt ([09 §8](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#8-entscheidungen-dieser-stufe-und-neue-fragen)). Der Fachplan fasst E3 und E11 in N1 zusammen und legt E16 als Fehlerkorrektur fest ([12 §8](12_FACHPLAN_IMPLEMENTIERUNG.md#8-nutzerentscheidungen)).
 
 *Frühere Empfehlung (Kapitel 10, vor der Entscheidung des Nutzers):*
 - **Standard bleibt `narrated`**, bis Naturtest, GPT-Gegenreview und Freigabe vorliegen (so sind auch beide Experimentierbuilds eingestellt).
@@ -94,6 +101,7 @@ Keine bezahlten Modellaufrufe, keine Integration in den Produktbranch, keine Rep
 | [09 Zweite Stufe](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md) | GPT-Gegenreview: Korrekturen (Antwortende lokal, Beuteschutz, eine Quelle, Kappe), Spielgefühl (Quittung, Länge, Kampfzeit, Erinnerung), Schnittstellen, Prüfresultate aller vier Modi in SillyTavern |
 | [10 Kampfforschung III](10_KAMPFFORSCHUNG3_KOMMENTAR_UND_ADAPTIVE_NARRATION.md) | Kompakter Kampfkommentar und adaptive Narration: Machbarkeit in SillyTavern, Stimmentabelle, Vergleich der fünf Varianten, wo die Ersparnis liegt, Kampfzeit in allen Modi, Bewertung, Empfehlung, E18–E24 |
 | [11 Abschluss III](11_KAMPFFORSCHUNG3_GEGENREVIEW_UND_ABSCHLUSS.md) | GPT-Gegenreview: Kampfzeit nach unerzähltem Ende, soziale Erkennung in einer Eingabe, nur bestätigte Daten an den Erzähler, Kommentarqualität; Stand der Entscheidungen, Integrationskandidat |
+| [12 Fachplan Implementierung](12_FACHPLAN_IMPLEMENTIERUNG.md) | Zielbild und Invarianten, Übernahmeumfang, Etappen KI-0 bis KI-6 mit Gates, verbindliche Korrekturregeln, Schnittstelle zur Ausrüstung (ENT-498), Abstimmung mit dem Handel, Test- und Abnahmestrategie, Nutzerentscheidungen N1–N3, Vorlage für den Implementierungsauftrag |
 | [SICHTUNG.html](SICHTUNG.html) | Sichtung der Sandbox-Screenshots |
 | [daten/](daten/README.md) · [werkzeuge/](werkzeuge/README.md) · [analyse/](analyse/README.md) | maschinenlesbare Ergebnisse, Offline-Skripte, Arbeitsnotizen R1–R8 |
 

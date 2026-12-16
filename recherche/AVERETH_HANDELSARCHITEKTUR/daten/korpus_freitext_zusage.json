@@ -1,0 +1,142 @@
+{
+ "beschreibung": "Nachzählung im Korpus der Experimentauswertung (batch, iib, user; 2.051 Züge; aufgezeichnete Originalereignisse). Gezählt werden Spielerzüge mit Planner-Befehl buy, sell oder offer.accept (ohne Gildenkanon registration/manuals/gate/dungeon im Buchungsabgleich). gebucht = transaction.completed mit Angebotsbezug im selben Zug (Questlohn und Gaben ohne Angebot zählen nicht). Zeitpunkt = Abstand der Buchung zur Entstehung des Angebots in Spielerzügen.",
+ "nach_befehl": {
+  "text|Zusage (offer.accept)": {
+   "gebucht": 54,
+   "n": 92
+  },
+  "text|sell": {
+   "gebucht": 1,
+   "n": 36
+  },
+  "text|buy+sell": {
+   "gebucht": 0,
+   "n": 1
+  },
+  "text|buy": {
+   "gebucht": 1,
+   "n": 22
+  },
+  "hud|Zusage (offer.accept)": {
+   "gebucht": 13,
+   "n": 14
+  },
+  "hud|sell": {
+   "gebucht": 0,
+   "n": 8
+  }
+ },
+ "freitext_zusage": {
+  "Freitext-Zusage nur Gilde": {
+   "gebucht": 0,
+   "n": 29
+  },
+  "Freitext-Zusage ohne Gilde": {
+   "gebucht": 54,
+   "n": 63
+  },
+  "Freitext-Zusage|Kauf": {
+   "gebucht": 14,
+   "n": 18
+  },
+  "Freitext-Zusage|Verkauf": {
+   "gebucht": 21,
+   "n": 24
+  },
+  "Freitext-Zusage|Dienst": {
+   "gebucht": 5,
+   "n": 6
+  },
+  "Freitext-Zusage|Unterkunft": {
+   "gebucht": 14,
+   "n": 15
+  },
+  "Freitext-Zusage|Mahlzeit": {
+   "gebucht": 7,
+   "n": 8
+  }
+ },
+ "zusage_nach_art_alle_wege": {
+  "Zusage|Kauf": {
+   "gebucht": 16,
+   "n": 21
+  },
+  "sell|text|Verkauf": {
+   "gebucht": 1,
+   "n": 36
+  },
+  "buy+sell|text|Verkauf": {
+   "gebucht": 0,
+   "n": 1
+  },
+  "buy+sell|text|Unterkunft": {
+   "gebucht": 0,
+   "n": 1
+  },
+  "Zusage|Verkauf": {
+   "gebucht": 26,
+   "n": 29
+  },
+  "Zusage|Dienst": {
+   "gebucht": 8,
+   "n": 9
+  },
+  "Zusage|Unterkunft": {
+   "gebucht": 18,
+   "n": 19
+  },
+  "Zusage|Mahlzeit": {
+   "gebucht": 7,
+   "n": 8
+  },
+  "buy|text|Unterkunft": {
+   "gebucht": 0,
+   "n": 16
+  },
+  "buy|text|Mahlzeit": {
+   "gebucht": 0,
+   "n": 3
+  },
+  "buy|text|Dienst": {
+   "gebucht": 1,
+   "n": 6
+  },
+  "buy|text|Kauf": {
+   "gebucht": 0,
+   "n": 1
+  },
+  "Zusage (offer.accept)|hud|Kauf": {
+   "gebucht": 2,
+   "n": 3
+  },
+  "sell|hud|Verkauf": {
+   "gebucht": 0,
+   "n": 8
+  },
+  "Zusage (offer.accept)|hud|Verkauf": {
+   "gebucht": 5,
+   "n": 5
+  },
+  "Zusage (offer.accept)|hud|Unterkunft": {
+   "gebucht": 4,
+   "n": 4
+  },
+  "Zusage (offer.accept)|hud|Dienst": {
+   "gebucht": 3,
+   "n": 3
+  }
+ },
+ "buchung_relativ_zum_angebot": {
+  "same": 2,
+  "naechster_zug": 57,
+  "spaeter": 13
+ },
+ "buchung_relativ_nach_korpus_und_weg": {
+  "batch|text|naechster_zug": 41,
+  "batch|text|spaeter": 13,
+  "batch|text|same": 2,
+  "iib|hud|naechster_zug": 2,
+  "user|text|naechster_zug": 3,
+  "user|hud|naechster_zug": 11
+ }
+}

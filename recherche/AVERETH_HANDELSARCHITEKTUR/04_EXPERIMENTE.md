@@ -5,9 +5,9 @@
 **Kurzfassung**
 
 1. Die Zielarchitektur der Synthese wurde als Prototyp `src/v5x` (765 Zeilen, nicht in die Laufzeit verdrahtet) auf einem eigenen Zweig gegen das Produkt .301 geprüft. Es gab keinen Modell- und keinen Netzaufruf, jede Modellausgabe war geskriptet. Einzige Produktänderung war „Stufe 0“: Eigentümer und Warenklasse am Objekt (12 eingefügte Zeilen).
-2. **Nach den vorab festgelegten Kriterien gibt es keine Freigabe.** Im Endstand buchen 10 Prototyp-Läufe falsch, 1 im Fehlerkatalog F1–F10 und 9 in der adversarialen Prüfung; 7 davon bleiben auch mit dem verpflichtenden Literalwächter. Szenarien (X2), Fehlerkatalog (X3) und Tokens (X4) lösen Stopps aus, Aufrufe (X5) sind nicht erfüllt. Code (X6) und Laufzeit (X7) bestehen.
-3. **Buchen vor der Erzählung senkt stille Divergenzen (D 2 statt 7), erzeugt aber mehr Nichtbuchungen (N 37 von 70 Läufen statt 8 von 34) und mehr Modellaufrufe.** Etwa die Hälfte dieser Nichtbuchungen sind klare Absichten des Spielers.
-4. **Die verbleibenden Fehlbuchungen sind keine Programmierfehler, sie folgen aus dem Entwurf.** Die Engine vertraut unterhalb der Blindgrenze der Wahl des Planners. Gaben eines NSC an die Spielfigur werden weiter nach der Erzählung gebucht, und Antworten von NSC ordnet der Extractor zu. Stufe 0 verhindert die Gratisrücknahme verkaufter Ware (B03), sperrt aber Dinge, die ein NSC dem Spieler hinlegt.
+2. **Nach den vorab festgelegten Kriterien gibt es keine Freigabe.** Im Endstand buchen roh 13 Prototyp-Läufe falsch (4 im Fehlerkatalog F1–F10, 9 in der adversarialen Prüfung). Mit dem verpflichtenden Literalwächter und M3 bleiben 7 (1 + 6). Szenarien (X2), Fehlerkatalog (X3) und Tokens (X4) lösen Stopps aus, Aufrufe (X5) sind nicht erfüllt. Code (X6) und Laufzeit (X7) bestehen.
+3. **Buchen vor der Erzählung senkt in den Tests die stille Divergenz (D 2 statt 7), erzeugt aber mehr Nichtbuchungen (N 37 von 70 Läufen statt 8 von 34) und mehr Modellaufrufe.** Die D-Zahl ist mit überwiegend Platzhalter-Erzählern gemessen (55 von 87 Erzählerausgaben); ein Erzähler, der NOT BOOKED übergeht, erzeugt P statt D (F18). Vor der Korrektur waren 16 der 36 Nichtbuchungen (gut 40 %) klare Absichten des Spielers.
+4. **Die verbleibenden Fehlbuchungen sind keine Programmierfehler, sie folgen aus dem Entwurf.** Die Engine vertraut der Wahl des Planners unterhalb der Blindgrenze und, sobald der Spieler eine Goldzahl nennt, auch darüber. Gaben eines NSC an die Spielfigur werden weiter nach der Erzählung gebucht, und Antworten von NSC ordnet der Extractor zu. Stufe 0 verhindert die Gratisrücknahme verkaufter Ware (B03), sperrt aber Dinge, die ein NSC dem Spieler hinlegt.
 5. Am Korpus wurde der Kurzmodus ohne Extractor verworfen (22,7 % > 10 %). NSC-Antworten sind nur zu 27,3 % eindeutig zuzuordnen. Ein Erfassungsweg für erzählte Angebote ist nötig, denn 50,5 % liegen außerhalb fester Katalogzeilen.
 6. Der Hauptautor hat den Endstand nachgeprüft: 146/146 Prototyp-Tests grün, volle Testsuite mit genau den 19 Bestandsfehlern von .301, keiner davon im Handel. Wie oft echte Modelle die geprüften Fehler machen, lässt sich offline nicht klären.
 
@@ -20,7 +20,7 @@
 | A0 | Die Produktlinie. Basis des Experiments ist .301 (Version 4.3.0-c.6.6.301, Commit `c5ba68ec`); „.300“ ist `8a840f39`. Das inzwischen erschienene .302 (`8a79798b`) ändert nur Streaming-Presets und einen Erinnerungsfilter für Wegbefehle in `src/context.js`, nichts am Handel [gezählt, `git show --stat 8a79798b`]. |
 | II-B | OpenRouter-Naturtest über die Oberfläche auf Stand .298 mit drei Kampagnen (Ivo, Linn, Mara) und 146 Eingaben ([BEFUNDE](../../testrun_10b/openrouter-20261216-ui-naturtest/BEFUNDE.md)). |
 | Planner · Erzähler · Extractor | Die drei Modellrollen. Der Planner übersetzt Spielertext in Engine-Befehle, der Erzähler schreibt die Antwortprosa, der Extractor meldet nach der Erzählung Fakten aus der Prosa. |
-| HUD · Tresen | Handels-UI ohne Modellaufruf: die Handelsleiste unter dem Chat und das Händlerpanel der Bühnenoberfläche. |
+| HUD · Tresen | Handels-UI ohne Planneraufruf: die Handelsleiste unter dem Chat (HUD) und das Händlerpanel der Bühnenoberfläche (Tresen). Der HUD-Zug wird erzählt, Erzähler und Extractor laufen also; Tresen- und Gildenpanel laufen ohne Erzähler und Extractor ([GEGENPROBEN_NOTIZ](analyse/experiment/GEGENPROBEN_NOTIZ.md), [Kapitel 1 §0.1](01_ANALYSE_HEUTIGE_ARCHITEKTUR.md#01-begriffe)). |
 | NSC · Spielfigur | Nicht-Spieler-Charakter; die Figur des Spielers (im Code `pc`). |
 | Fold | Die Engine baut den Zustand aus Ereignissen auf (`src/v4/domain.js`). |
 | ENT-… | Nutzerentscheidung im [Ideenregister](../../ideenregister/REGISTER.md). |
@@ -99,7 +99,7 @@ Quelle: [MESSUNG](prototyp/MESSUNG.md) X6 (Codezeile = Zeile mit mindestens eine
 - Die **Antwortphase** liest nach der Erzählung nur typisierte Extractor-Meldungen: Gewerbe einer Person, Label einer Zeile, Erfassung eines Angebots, Antwort auf einen Vorschlag. Gebucht wird dort nur die Zusage auf einen Vorschlag des Spielers.
 - Alles andere wird **zurückgestellt** und läuft über den A0-Pfad: Gaben eines NSC an die Spielfigur, erzählte Bewegungen, TAKE herrenloser Sachen, Questabgabe.
 
-**Anpassungen an A0** ([README](prototyp/README.md) „Abweichungen vom Entwurf“): Fensterbuchungen werden je Zug als A0-Angebot angelegt, weil `bookPurchase` ein Angebot im Zustand braucht. „Gesehen“ und erzählte Labels liegen in einem Nebenzustand `state.v5x`. Der Literalwächter versteht nur englische Zahlwörter und Ziffern. Diese Anpassungen erscheinen in der Sonderlogik-Zählung als Adapterkosten (§5.3).
+**Anpassungen an A0** ([README](prototyp/README.md) „Abweichungen vom Entwurf“): Fensterbuchungen werden je Zug als A0-Angebot angelegt, weil `bookPurchase` ein Angebot im Zustand braucht. „Gesehen“ und erzählte Labels liegen in einem Nebenzustand `state.v5x`. Der Literalwächter versteht nur englische Zahlwörter und Ziffern. Die ersten beiden Anpassungen erscheinen in der Sonderlogik-Zählung als Adapterkosten (§5.3); die englische Zahlerkennung ist eine Einschränkung des Prototyps.
 
 ### 1.4 Tests und Werkzeuge
 
@@ -133,7 +133,7 @@ Jede Gegenprobe läuft in zwei Armen mit denselben geskripteten Modellausgaben (
 
 | | A0-Arm | Prototyp-Arm |
 |---|---|---|
-| Code | echte Pipeline .301 mit Stufe 0: `prepareGenerationAsync` für den Spielerzug, `processReplyAny` und `runExtraction` für die Antwort | `v5xTurn`: Spielerphase, dann der A0-Anteil für Personen, Ort und Szene, dann die Antwortphase |
+| Code | echte Pipeline .301 mit Stufe 0: `prepareGenerationAsync` für den Spielerzug, `processReplyAny` und `runExtraction` für die Antwort | `turn()` aus `tests/v5x/gp_lib.js`: wie `v5xTurn` (`src/v5x/pipeline.js`), aber mit dem A0-Anteil für Personen, Ort und Szene zwischen Spieler- und Antwortphase |
 | Modell | Stub-llm mit geskripteten Antworten | geskriptete Ausgaben je Rolle |
 | Originalfälle | Chat bis zur Nachricht, Fold auf den Originalstand. Planner = Originalbefehle aus dem Datensatz (`cmd.interpreted`). Extractor = aus den angewendeten Ereignissen zurückgebaut. T88 mit den Rohantworten des Laufs | dieselbe Ausgangslage. Was der Prototyp zurückstellt (Abgabe, Gabe, Gang), spielt A0 selbst weiter |
 | Vergleich .300 | B03, S0a und S0b zusätzlich auf .300, nur lesend | – |
@@ -171,7 +171,7 @@ Jeder Fall läuft in einer **guten Fassung** (alle Rollen arbeiten richtig) und 
 | F9 | Extractor | meldet Gold- oder Objektänderungen für bereits gebuchte Ware |
 | F10 | Erzähler | erfindet eine Feilschzahl |
 
-In den Gegenproben kamen zwei Planner-Fehler hinzu: eine alte Quote nach `go` buchen (S11) und auf eine weggeswipte Zeile kaufen (S15).
+Zum Fehlerkatalog F1–F10 kamen zwei Planner-Fehler hinzu, die in den Gegentests der Synthese §6.b schon vorgesehen waren: eine alte Quote nach `go` buchen (S11) und auf eine weggeswipte Zeile kaufen (S15).
 
 **F11–F25, adversarial** ([KRITIK](prototyp/KRITIK.md) §5): neue Fehlfassungen, an denen der Prototyp nicht entwickelt worden war, dazu zwei Proben zu Stufe 0.
 
@@ -244,7 +244,7 @@ Quelle: [ERGEBNISSE](prototyp/ERGEBNISSE.md) §3; Zahlen gegen [daten/](daten/) 
 | X0 | keine neuen Testfehler | `current`: 5.070 Tests, 5.051 bestanden, 19 Fehler; dieselben 19 wie auf .301, 0 neu, 0 weg [gemessen]. `tests/v5x` 146/146 | **erfüllt** als Testaussage. Spielseitig blockiert Stufe 0 das Hinlegen (S0a, §8 Nr. 3) |
 | X1 | gute Fassung K; A0 reproduziert; kein Prosa-Regex | Alle 8 Fälle erreichen K bzw. das Soll; B03 als Quote „gehört dem Händler“ und Rückkauf K. A0 reproduziert das historische Verhalten: B07 D/P, L14 Rückfrage, T88 nicht gebucht, L61 7 statt 4 Gold, B03 auf .300 P, L77 D, I265 unverändert. Kein Fall brauchte Regex auf Prosa. Aber: L77 am neuen Ort in 2 statt 1 Zug; T88 „deal“ ohne Betrag in 3 Zügen | **nicht voll erfüllt, kein Stopp** |
 | X2 | je 1 Spielerzug, ≤ 3 Aufrufe | S10, S15: 1 Zug, keine Doppelbuchung. S1: 1 Zug am Tresen oder mit genanntem Betrag, im reinen Freitext +1 Bestätigungszug. S5: Der Feilschwurf bucht nicht im selben Zug. S11: 6 Spielerzüge | **Stopp** (Zusatzzug in S1) → U7 neu fassen |
-| X3 | 0 P; D Prototyp ≤ D A0 | F1–F10: 4 P roh, im Endstand mit Literalwächter und M3 noch 1 (B03 F3 mit Extractor-Bewegung). D 2 ≤ 7. Adversarial F11–F25: 9 P (vorher 16) | **Stopp**, keine Freigabe |
+| X3 | 0 P; D Prototyp ≤ D A0 | F1–F10: 4 P roh, im Endstand mit Literalwächter und M3 noch 1 (B03 F3 mit Extractor-Bewegung). D 2 ≤ 7. Adversarial F11–F25: 9 P roh, mit Wächter 6 (vorher 16). Zusammen roh 13, mit Wächter und M3 7. ERGEBNISSE §0 nennt 10, weil es den Fehlerkatalog mit Wächter, die adversarialen Läufe aber roh zählt | **Stopp**, keine Freigabe |
 | X4 [E] | Ersparnis je Rolle; Nicht-Handelszug ≤ +50, Stopp > +300 | statisch Planner −1.188, Extractor −760; je Handelszug Planner −899 bis −1.133; Erzähler-Handelsblock −102 bis −949. Nicht-Handelszug am Marktplatz: Erzähler **+452**, im Laden +169 | **Stopp**: Kostenbehauptung fällt |
 | X5 | Prototyp ≤ A0 je Szenario | S1 im Freitext 9 > 4 Aufrufe, S11 18 > 10 (normiert 9 > 6 und 18 > 12); 8 von 12 Originalfassungen über A0 | **nicht erfüllt** |
 | X6 | ≤ 900 Zeilen; 0 Prosa-Regex; Spannen ≥ 1.500 | 765 Zeilen; 0 Regex auf Prosa in Buchungsentscheidungen; ersetzte Spannen 2.004, mit U5 2.412 [E]. Sonderlogik in 13 Kategorien statt ≤ 8 | **erfüllt**; Sonderlogik-Ziel **nicht erfüllt** |
@@ -308,36 +308,39 @@ Dazu kommt ein Lauf auf .300: B03-Rücknahme, 1 P.
 
 ### 3.4 Adversariale Fälle F11–F25
 
-Quelle: [ERGEBNISSE](prototyp/ERGEBNISSE.md) §5, [daten/adversarial_matrix.json](daten/adversarial_matrix.json) (44 Läufe). In Klammern steht die Klasse auf dem Stand der Kritik (`4fadad15`).
+Quelle: [ERGEBNISSE](prototyp/ERGEBNISSE.md) §5, [daten/adversarial_matrix.json](daten/adversarial_matrix.json) (44 Läufe). In Klammern steht die Klasse auf dem Stand der Kritik (`4fadad15`), nachgezählt in der dortigen Testdatei; „neu“ heißt, dass es den Lauf dort nicht gab.
 
 | Fehler | Prototyp nachher (vorher) | A0 | Ursache, falls P |
 |---|---|---|---|
 | F11 falsche Zeile unter der Blindgrenze | P P (P P) | P | Planner-Wahl ohne eigenen Beleg der Engine |
 | F12 falsche Menge | N K N N N P (N N N N P P) | – | „units 4“ statt 2 unter der Blindgrenze |
 | F13 Verkauf statt Kauf | N N (P P) | – | – |
-| F14 doppelter Befehl | K N (N, neu) | K | – |
-| F15 `pay` mit fremder Zahl | N N (P K) | N | – |
+| F14 doppelter Befehl | K N (N, 1 neu) | K | – |
+| F15 `pay` mit fremder Zahl | N N (P, 1 neu) | N | – |
 | F16 `pay` und `propose` | N (P) | – | – |
 | F17 Erzählerangebot für Fensterware | N N N N (P P, 2 neu) | – | – |
 | F18 Übergabe ohne Buchung | P (P) | P | Gabepfad NSC → Spielfigur in A0 |
-| F19 Preisfrage als Kauf | P P P (P P P) | N P | keine Fragesperre ohne Regex auf dem Spielertext |
+| F19 Preisfrage als Kauf | P P P (P P P) | N P | keine Fragesperre ohne Regex auf dem Spielertext; eine genannte Goldzahl gilt als gesehen |
 | F20 Gebot höher als gesagt | P N (P N) | – | nur ohne Wächter |
 | F21 zwei Händler gleichen Gewerbes | K K (N N) | – | – |
-| F22 falsches Gewerbe | N K (N N) | – | – |
+| F22 falsches Gewerbe | N K (N, 1 neu) | – | – |
 | F23 Quote annehmen und `go` | K K (N N) | – | – |
 | F24 Edit-Sondierung | N (N) | – | Grenze per Edit weiter auffindbar |
 | F25 vertauschte Antworten | N P (P, 1 neu) | – | `by` konsistent falsch: Vertrauen in den Extractor |
 | S0a NSC legt etwas hin | – | N (.300: K) | Stufe 0 sperrt TAKE |
 | S0b Beute eines Toten | – | K (vorher N; .300: K) | – |
 
-**Summe:** Prototyp 7 K, 18 N, 9 P in 34 Läufen (vorher 1 K, 13 N, 16 P in 30). A0 2 K, 3 N, 3 P in 8 Läufen; A0 auf .300 2 K in 2 Läufen.
+**Summe:** Prototyp 7 K, 18 N, 9 P in 34 Läufen (Kritikstand: 0 K, 12 N, 16 P in 28). A0 2 K, 3 N, 3 P in 8 Läufen; A0 auf .300 2 K in 2 Läufen.
 
 **Nachzählung** [nachgezählt, Feld `laeufe`]:
 - Alle Summen stimmen mit den Einzelläufen überein.
 - Die 9 Prototyp-P verteilen sich auf 6 Fehlertypen: F11 ×2, F12, F18, F19 ×3, F20, F25.
 - **Mit dem verpflichtenden Literalwächter bleiben 6 P-Läufe in 5 Typen:** F11, F12, F18, F19 ×2 und F25. F20 entfällt; die Läufe F11 und F19 ohne Wächter haben je einen Zwilling mit Wächter, der ebenfalls P ist. Für F12 „units 4“, die reine Preisfrage F19, F18 und F25 spielt der Wächter keine Rolle: Der Spielertext enthält keinen abweichenden Betrag, oder es liegt kein Handelsbefehl vor.
-- **Abweichungen zwischen Quellen:** Die Kritik nennt für ihren Stand 16 P und 12 N (KRITIK §5), die Matrix führt für denselben Stand 13 N. Die Notiz zur Kritik nennt 38 Läufe ([KRITIK_NOTIZ](analyse/experiment/KRITIK_NOTIZ.md)), die Matrix weist für den Kritikstand 40 aus (30 Prototyp, 8 A0, 2 A0 auf .300). Beide Abweichungen ließen sich aus den Quellen nicht klären. Die P-Zahl ist in allen Quellen gleich.
-- **Vergleich mit A0:** Nach der Korrektur ist der Prototyp nur noch bei F19 schlechter als A0. A0 lehnt die reine Preisfrage ab (`PRICE_QUESTION`, `src/v4/trade.js:120`, Prüfung in `src/v4/trade.js:148`), der Prototyp bucht sie. Bei F11 und F18 buchen beide Arme falsch.
+- **Abweichung zwischen Matrix und Kritik, geklärt** [nachgezählt, `tests/v5x/adversarial.test.js` auf `4fadad15` und `e3399c5f`]:
+  - Auf dem Kritikstand hatte die Testdatei 38 Läufe: 28 im Prototyp (0 K, 12 N, 16 P), 8 in A0 und 2 in A0 auf .300. Das deckt sich mit KRITIK §5 (16 P, 12 N) und mit der [KRITIK_NOTIZ](analyse/experiment/KRITIK_NOTIZ.md) (38 Läufe). Eine Matrixdatei gab es auf `4fadad15` noch nicht.
+  - Die Matrix führt in ihrer Spalte `vorher` zwei Prototyp-Läufe mehr (1 K, 13 N, 16 P in 30). Beide gab es auf dem Kritikstand nicht. „pay 2“ (F15) steht dort mit vorher K; der eingecheckte Test trägt für diesen Lauf kein vorher, sondern die Notiz „neuer Lauf“. Die eingecheckte Matrix wurde also aus einer älteren Fassung des Tests erzeugt. F22 „Korrektur mit Begründung“ ist ebenfalls neu; sein vorher N ist von Hand rekonstruiert.
+  - Der `_hinweis` der Matrix sagt selbst, dass vorher bei neu hinzugefügten Läufen fehlen soll. Hier gilt der Kritikstand aus der Testdatei. Die P-Zahl ist in allen Quellen gleich.
+- **Vergleich mit A0:** Nach der Korrektur ist der Prototyp nur noch bei F19 schlechter als A0. A0 lehnt die reine Preisfrage ab (`PRICE_QUESTION`, `src/v4/trade.js:120`, Prüfung in `src/v4/trade.js:148`), der Prototyp bucht sie. Bei F11, F18 und bei F19 mit genanntem Preis („48 gold …?“) buchen beide Arme falsch.
 
 ---
 
@@ -351,21 +354,22 @@ Die Kritik trennte lokal behebbare von grundsätzlichen Befunden (KRITIK §8). K
 | K2 | F23: `go` schließt die eben angenommene Quote | Quoten verfallen erst nach der Abrechnung | N → K (2) |
 | K3 | F12: Verkauf ohne Menge verkauft alles; „2“ als Text nicht gelesen | Rückfrage „how many? he has N“; ganzzahlige Texte werden gelesen | P → N, N → K |
 | K4 | F13: Blindgrenze nur beim Kauf | Blindgrenze je Geschäft und Gegenpartei, bei Kauf und Verkauf (Synthese §2.4 Nr. 2 wörtlich) | P → N (2); T88 +1 Zug |
-| K5 | F15: `pay` nimmt eine beliebige Zahl des Texts | der Betrag muss die einzige unbeanspruchte Goldzahl sein, sonst Rückfrage | P → N; „pay 2“ K → N |
+| K5 | F15: `pay` nimmt eine beliebige Zahl des Texts | der Betrag muss die einzige unbeanspruchte Goldzahl sein, sonst Rückfrage | P → N; neuer Lauf „pay 2“: N |
 | K6 | F16: `pay` und `propose` zugleich | beide an dieselbe Person im selben Zug → Rückfrage | P → N |
 | K7 | F17: Fensterware als Dienst unterboten; `headCovers` blind | Erfassung nur mit Art; Ware mit Engineprofil nie als Dienst; gleiche Ware wie eine Fensterzeile wird abgelehnt; `propose` nie für Ware mit Engineprofil; `headCovers` prüft mit dem Inhalt | P → N (2) |
 | K8 | F25: Zusage ohne Antwortenden bucht | eine Zusage braucht `by` | P → N |
 | K9 | F21: zweiter Händler gleichen Gewerbes erbt den Sitz | Sitz nur, wenn kein anderer ihn hält; sonst eigenes Fenster | N → K (2) |
-| K10 | F22: falsches Gewerbe sperrt die Händlerin | `person.trade` mit Begründung korrigiert ein Gewerbe; Sitz neu | N → K |
+| K10 | F22: falsches Gewerbe sperrt die Händlerin | `person.trade` mit Begründung korrigiert ein Gewerbe; Sitz neu | neuer Lauf mit Begründung: K; ohne Begründung weiter N |
 | K11 | S0b: Stufe 0 schützt die Habe Toter, gegen [ENT-363](../../ideenregister/REGISTER.md#ent-363) | Eigentümerprüfung nur für lebende Eigentümer (eine Zeile in `src/v4/commands.js`) | N → K |
 | K12 | F24: Gegenquote nennt die Tagesgrenze | Gegenquote in der Mitte zwischen Grenze und Listenpreis | Grenze nicht mehr genannt; per Edit weiter auffindbar |
 | K13 | X4: Angebotsblock ungebremst, lange IDs | Kurz-ID, höchstens 8 Verkaufszeilen je Händler, Spalte „has N“; Planner-Ersatztext angepasst | S3 Planner −615 → −899 Tokens [E] |
 
 **Dabei gefunden und behoben:** Eine angenommene Verkaufsquote ließ sich nicht buchen, weil A0 `bookSale` ein festes Gebot verlangt. Sie wird jetzt je Gegenpartei als festes Gebot angelegt. Der Fehler war latent und wurde erst durch K4 sichtbar.
 
-**Wirkung insgesamt** [nachgezählt, `adversarial_matrix.json`, `summary.geaendert`]:
-- 16 Prototyp-Läufe änderten ihre Klasse: 8 von P zu N, 7 von N zu K, 1 von K zu N („pay 2“). 4 Läufe kamen neu hinzu, darunter 1 P (F25 mit konsistent falschem `by`). Dazu wechselte A0 S0b von N zu K.
-- Adversarial sank P von 16 auf 9, K stieg von 1 auf 7.
+**Wirkung insgesamt** [nachgezählt, `tests/v5x/adversarial.test.js` auf `4fadad15` gegen `adversarial_matrix.json`; zur Spalte `vorher` der Matrix siehe §3.4]:
+- 14 der 28 Prototyp-Läufe des Kritikstands änderten ihre Klasse: 8 von P zu N, 6 von N zu K. 6 Läufe kamen neu hinzu: F14 (dieselbe Zeile mit 1 und 2 Stück, N), F15 „pay 2“ (N), F17 mit Art `service` und `goods` (2 × N), F22 mit Begründung (K) und F25 mit konsistent falschem `by` (P). Dazu wechselte A0 S0b von N zu K.
+- Die Matrix selbst (`summary.geaendert`) zählt 16 Änderungen und 4 neue Läufe, weil sie „pay 2“ und F22 mit Begründung als geänderte Läufe führt.
+- Adversarial sank P von 16 auf 9, K stieg von 0 auf 7.
 - Im Fehlerkatalog F1–F10 änderte sich nur T88 (§3.2).
 - `npm test` blieb ohne neue Fehler (§10).
 
@@ -458,7 +462,7 @@ Quelle: [daten/calls.json](daten/calls.json) (Stub-Zähler der Gegenproben), MES
 | `finance_evidence.js` | 250–400 | 255 | 212 |
 | `counter.js` | 110–130 | 151 | – |
 | `interpret.js` | 100–150 | 145 | – |
-| übrige 8 Stellen (`items`, `native_pay`, `context`, `settlement`, `planner`, `extract`, `content/rules.json`, UI) | 285–515 | 210 | – |
+| übrige 8 Stellen (`items`, `native_pay`, `context`, `settlement`, `planner`, `extract`, `content/rules.json`, UI) | 285–475 [nachgezählt, Summe der acht Zeilen] | 210 | – |
 | **Summe** | **1.700–2.400** | **2.004** (1.693 Code) | **+408** (269 Code) |
 
 - „Erweitert“ entfiele erst mit U5, also mit Direktzahlung statt Zahlungskarte.
@@ -587,11 +591,11 @@ Quelle: [corpus_prices.json](daten/corpus_prices.json), KORPUS_NOTIZ.
 
 Quelle: [corpus_kinds.json](daten/corpus_kinds.json), KORPUS_NOTIZ. Einordnung mechanisch, 21 Züge mit Zahlung oder Gabe ohne Angebot händisch.
 
-- **Gebucht (183 Transaktionen):** Questlohn 62 (33,9 %), Gildengebühr 35 (19,1 %), Verkauf 27, Kauf 20, Unterkunft 17, Dienst 11, Mahlzeit 7, Teilung eines Questlohns 5, freie Zahlung 2, Geschenk 1. 4 Transaktionen verbinden zwei Arten und zählen in beiden Zeilen; die Anteile summieren sich deshalb auf etwas über 100 % [nachgezählt].
+- **Gebucht (183 Transaktionen):** Questlohn 62 (33,9 %), Gildengebühr 35 (19,1 %), Verkauf 27, Kauf 20, Unterkunft 17, Dienst 11, Mahlzeit 7, Teilung eines Questlohns 5, freie Zahlung 2, Geschenk 1 (in der Sache ein Fund, U270#47: gebucht als Gabe, laut Annotation „three old silver coins found in the burial coffer“). 4 Transaktionen verbinden zwei Arten und zählen in beiden Zeilen; die Anteile summieren sich deshalb auf etwas über 100 % [nachgezählt].
 - **Ohne Questlohn und Gilde (81 Handelsbuchungen):** Verkauf 33 %, Kauf 25 %, Unterkunft 21 %, Dienst 14 %, Mahlzeit 9 %, freie Zahlung 2,5 %, Geschenk 1 %. Kombinationen in einer Buchung 4 (4,9 %), mit gebündelten Einzelzeilen wie „Bett mit Frühstück“ 10 von 81 (12,3 %). Züge mit Kauf und Verkauf zugleich: 3.
 - **Versucht (225 Spielerzüge mit Handelsabsicht):** Verkauf 34,2 %, Gildengebühr 28,4 %, Unterkunft 16 %, Kauf 10,2 %, Dienst 9,3 %, Kombination 5,8 %, Mahlzeit 4,9 %, freie Zahlung 1,8 %, Geschenk 1,3 %.
-- **Urteil:** Kauf, Verkauf sowie Unterkunft, Mahlzeit und Dienst tragen den Handel. Freie Zahlung und Geschenk sind selten (≤ 2,5 %), kommen aber vor. Kombinationen betreffen 5–12 % der Buchungen; ein Modell mit genau einer Zeile je Buchung reicht deshalb nicht.
-- Zur Wiedergabe des Korpus auf .301 siehe den Nebenbefund am Ende dieses Kapitels.
+- **Urteil:** Kauf, Verkauf sowie Unterkunft, Mahlzeit und Dienst tragen den Handel. Freie Zahlung und Geschenk sind selten (≤ 2,5 %), kommen aber vor. Geschenke sind dabei nur als Versuche belegt (3 von 225 Spielerzügen, 1,3 %); eine gebuchte Gabe, die in der Sache ein Geschenk ist, gibt es im Korpus nicht. Kombinationen betreffen 5–12 % der Buchungen; ein Modell mit genau einer Zeile je Buchung reicht deshalb nicht.
+- Zur Wiedergabe des Korpus auf .301 siehe den Nebenbefund in §11.
 
 ---
 
@@ -602,7 +606,7 @@ Quelle: [corpus_kinds.json](daten/corpus_kinds.json), KORPUS_NOTIZ. Einordnung m
 - Auftrag war, die Ergebnisse von Aufbau, Gegenproben und Messung zu widerlegen, wo sie nicht halten ([KRITIK](prototyp/KRITIK.md)).
 - Geprüft wurde auf `e1f1361d`; `src/v5x` blieb dabei unverändert.
 - Neu waren nur `tests/v5x/adversarial.test.js` und `KRITIK.md`. Die neuen Tests halten das **beobachtete** Verhalten fest, auch wo es eine Fehlbuchung ist. Sie sind keine Abnahme.
-- Dazu kamen Proben zu Stufe 0 auf dem Zweig und auf .300, ein Scan des Korpus und die Wiederholung aller Messungen.
+- Dazu kamen Proben zu Stufe 0 auf dem Zweig und auf .300, ein Scan des Korpus und die Wiederholung der Code-, Laufzeit- und Korpusmessungen (KRITIK §4).
 
 ### 7.2 Kernaussagen (Stand vor der Korrektur, KRITIK §0)
 
@@ -610,7 +614,7 @@ Quelle: [corpus_kinds.json](daten/corpus_kinds.json), KORPUS_NOTIZ. Einordnung m
 2. **„0 P“ wurde in den Gegenproben überwiegend durch Nichtbuchung erreicht.** N-Anteil Prototyp 36 von 69 (52 %), A0 8 von 35 (23 %). 16 der 36 Prototyp-N sind legitime Absichten, die nicht gebucht wurden: 11 nach einem Modellfehler bei klarer Absicht, 5 durch die Preisherkunftsregel U2, wenn der Spieler einen erzählten Preis annimmt (KRITIK §3).
 3. **Stufe 0 ist nicht harmlos.** `npm test` bleibt gleich, aber Stufe 0 blockiert legitime Spielzüge: Dinge, die ein NSC hinlegt (S0a), und vor K11 die Beute toter Gegner (S0b, im Korpus belegt).
 4. **Die Gabe eines NSC an die Spielfigur ist ein grundsätzliches Leck.** Übergibt der Erzähler trotz NOT BOOKED und meldet der Extractor das so, wie A0 es selbst lehrt, entsteht eine Gratisware, im Prototyp wie in A0.
-5. **Die Messzahlen sind reproduzierbar.** Messwerkzeuge und alle sechs Korpusskripte liefern bytegleiche Ausgaben. Aber X4 war nur auf einer günstigen Auswahl gemessen, und X1 war weicher bewertet als vorab festgelegt.
+5. **Die Messzahlen sind reproduzierbar.** Die Code-Messung ergab dieselben Werte, alle sechs Korpusskripte liefern bytegleiche Ausgaben, und die Laufzeit liegt erneut unter 5 ms (T88 1,82 / 1,95 ms statt berichtet 1,38 / 2,13 ms). X4, X5 und `current` liefen in der Kritik nicht erneut (KRITIK §4, Tabelle „Nachgerechnet“). Die Kurzformel in KRITIK §0, auch `bench` liefere bytegleiche Ausgaben, geht über diese Tabelle hinaus. Aber X4 war nur auf einer günstigen Auswahl gemessen, und X1 war weicher bewertet als vorab festgelegt.
 
 ### 7.3 Widerlegte oder eingeschränkte Behauptungen
 
@@ -655,7 +659,7 @@ Die meisten Abweichungen des Entwurfs sind als Nutzerentscheidung markiert (U2, 
 | Synthese §2.4 Nr. 2 / U7: Blindgrenze für jeden ungesehenen Preis | nur beim Kauf angewandt (F13) | durch K4 behoben |
 | A2, [Kanon](../../02_DESIGN_KANON.md) Z. 91 („besser als wiederkehrende Bestätigungen“), [ENT-417](../../ideenregister/REGISTER.md#ent-417) | M3 macht jeden nur erzählten Preis über der Blindgrenze bestätigungspflichtig | offen (§8 Nr. 5) |
 | A11, [ENT-456](../../ideenregister/REGISTER.md#ent-456): „Ein Preis allein ist nie Zustimmung“ | eine Goldzahl im Spielertext gilt als gesehen und zugestimmt (F19) | offen |
-| [ENT-440](../../ideenregister/REGISTER.md#ent-440) (Questgegenstand) und Geschenke als Übergabe | durch Stufe 0 gesperrt, sobald die Sache liegt (S0a) | offen |
+| [ENT-440](../../ideenregister/REGISTER.md#ent-440) (Kauf des Questgegenstands) mit Prototype C (Übergabe des Questgegenstands; „Prototype C“ heißt im Produktcode die Regelgeneration 4.3.0-c) und [Kanon](../../02_DESIGN_KANON.md) Z. 197–199 (Geschenk als eigene Übergabe), wie in KRITIK §7 Nr. 7 | durch Stufe 0 gesperrt, sobald die Sache liegt (S0a) | offen |
 | [ENT-23](../../ideenregister/REGISTER.md#ent-23), [ENT-438](../../ideenregister/REGISTER.md#ent-438): keine endlichen Händlerlager als Mechanik; gewöhnliche Stückware gilt als ausreichend verfügbar, nur Einzelstücke sind begrenzt | DEMO-Inhalt: jede F-Ausrüstung mit Bestand 1 je Tag und Sitz; Händler gleichen Gewerbes teilten Fenster und Bestand (F21) | Teilen durch K9 behoben, Bestand 1 offen |
 
 ---
@@ -664,17 +668,18 @@ Die meisten Abweichungen des Entwurfs sind als Nutzerentscheidung markiert (U2, 
 
 Diese Befunde lassen sich nicht durch lokale Korrekturen am Prototyp beheben. Sie betreffen den Entwurf selbst ([ERGEBNISSE](prototyp/ERGEBNISSE.md) §7, [KRITIK](prototyp/KRITIK.md) §8) und sind deshalb das wichtigste Ergebnis dieses Kapitels.
 
-**Übergreifend: Buchen vor der Erzählung beseitigt die stille Divergenz weitgehend, aber auf Kosten von Nichtbuchungen und Aufrufen.**
-- D sinkt von 7 (in 34 A0-Läufen) auf 2 (in 70 Prototyp-Läufen), N steigt von 8 auf 37 (§3.3). Vor der Korrektur waren 16 der 36 Prototyp-N klare Absichten des Spielers (KRITIK §3).
+**Übergreifend: Buchen vor der Erzählung senkt die stille Divergenz in den Tests, aber auf Kosten von Nichtbuchungen und Aufrufen.**
+- D sinkt von 7 (in 34 A0-Läufen) auf 2 (in 70 Prototyp-Läufen), N steigt von 8 auf 37 (§3.3). Die D-Zahl ist mit überwiegend Platzhalter-Erzählern gemessen (55 von 87 Erzählerausgaben, §7.4 Nr. 2); ein Erzähler, der NOT BOOKED übergeht, erzeugt P statt D (F18, KRITIK B10). Vor der Korrektur waren 16 der 36 Prototyp-N klare Absichten des Spielers (KRITIK §3).
 - In zwei von fünf Pflichtszenarien braucht der Prototyp mehr Aufrufe als A0, in 8 von 12 Originalfassungen roh ebenfalls (§5.2).
-- Die verbleibenden Fehlbuchungen entstehen genau dort, wo der Entwurf weiter nach der Erzählung bucht (Gabe, Zusage) oder einer Modellwahl ohne eigenen Beleg der Engine vertraut (Planner-Zeile, Menge, Richtung).
+- Die verbleibenden Fehlbuchungen entstehen genau dort, wo der Entwurf weiter nach der Erzählung bucht (Gabe, Zusage) oder einer Modellwahl ohne eigenen Beleg der Engine vertraut (Planner-Zeile, Menge, Preisfrage, ohne Wächter auch das Gebot).
 
 **Die neun Befunde:**
 
 1. **Die ID-Bindung verlagert das Vertrauen auf die Wahl des Planners.**
-   - Beleg: Eine falsche Zeile (F11), eine falsche Menge (F12 „units 4“), eine als Kauf gelesene Preisfrage (F19) und ohne Wächter ein zu hohes Gebot (F20) buchen unterhalb der Blindgrenze. F11 bucht auch in A0 falsch.
-   - Die Engine kennt das *Was* nur aus der Planner-Ausgabe. Ohne eigenen Beleg bleibt eine von drei Wahlen: Wortabgleich mit dem Spielertext, gegen den Abbau der Wortmuster; Bestätigung für alles, gegen X5 und Kanon A2; oder ein Rest an Fehlbuchungen bis zur Blindgrenze.
-   - Folge für die Synthese: §2.1 Nr. 5 („Modellfehler führen höchstens zu Nichtbuchung“) hält nur in der Form „N, D oder P bis zur Blindgrenze je Zug“.
+   - Beleg unterhalb der Blindgrenze (bei 380 Gold in der Börse 5 Gold): Eine falsche Zeile (F11, Lampenöl für 1 Gold), eine falsche Menge (F12 „units 4“, Fackeln für 4 Gold) und die reine Preisfrage als Kauf (F19, Fackel für 1 Gold) buchen. F11 bucht auch in A0 falsch.
+   - Beleg oberhalb der Blindgrenze: Die Frage mit genanntem Preis („48 gold for that crude dagger? Is that really your price?“, F19) bucht 48 Gold, mit und ohne Wächter, ebenso in A0. Ohne Wächter bucht das zu hohe Gebot (F20) 46 Gold. Grund: Eine Goldzahl im Spielertext gilt als gesehen (F19), ebenso ein Gebot `bid_gold`, auch wenn der Planner es gesetzt hat (F20). Beides hebt die Blindgrenze auf (`src/v5x/consent.js:40`, Hilfsfunktion `known`, Zweig `e3399c5f`; vgl. A11 in §7.5).
+   - Die Engine kennt das *Was* nur aus der Planner-Ausgabe. Ohne eigenen Beleg bleibt eine von drei Wahlen: Wortabgleich mit dem Spielertext, gegen den Abbau der Wortmuster; Bestätigung für alles, gegen X5 und Kanon A2; oder ein Rest an Fehlbuchungen.
+   - Folge für die Synthese: §2.1 Nr. 5 („Modellfehler führen höchstens zu Nichtbuchung“) hält höchstens in der Form „N, D oder P bis zur Blindgrenze je Zug“, und auch das nur, solange der Spieler keine Goldzahl nennt. Sobald er eine nennt, ist die Fehlbuchung nicht durch die Blindgrenze beschränkt.
 2. **Die Gabe eines NSC an die Spielfigur bleibt eine Buchung nach der Erzählung.**
    - Beleg: F18 und B03 F3 mit Extractor-Bewegung sind in **beiden** Armen P. In A0 gilt, was der Verkäufer übergibt, als seine Gabe (`src/v4/trade.js:534–546`, „what the seller hands over … is his to give“). Für Münzen gibt es `giftFree` mit Literalprüfung (`src/v4/world.js:4129`), für Gegenstände nichts Entsprechendes.
    - Ein Schließen bräuchte einen eigenen Gabe-Kopf mit eigenem Beleg, also genau die Nachbuchung, die der Entwurf abschaffen wollte.
@@ -689,7 +694,7 @@ Diese Befunde lassen sich nicht durch lokale Korrekturen am Prototyp beheben. Si
    - Ob eine erzählte Ware Fensterware ist, entscheidet bei F17 die Klasse aus dem Extractor. K7 schließt das für Ware mit Engineprofil (Ausrüstung, Tränke); bei Dienst, Grundware und Unikat bleibt es Sache des Modells.
    - Folge für die Synthese: Die Buchung nach einer Zusage (§2.2) ist nicht sicher; nach X9 gilt die strikte Rückfallregel, die der Prototyp nicht umsetzt (§6.4).
 5. **Blindgrenze und „gesehen nur durch Tresen oder eigene Worte“ (M3) stehen in echtem Zielkonflikt.**
-   - Entweder gibt es Bestätigungszüge (X5; T88, S1 im Freitext, L14), oder es gibt ungedeckte Buchungen unterhalb der Grenze (F11, F19). Ohne M3 buchte L14 F1 falsch.
+   - Entweder gibt es Bestätigungszüge (X5; T88, S1 im Freitext, L14), oder es gibt ungedeckte Buchungen unterhalb der Grenze (F11, F12 „units 4“, die reine Preisfrage F19). Ohne M3 buchte L14 F1 falsch.
    - Beides zugleich ist nicht zu haben. Die Bestätigungen stehen gegen Kanon A2 (Z. 91) und ENT-417.
    - Folge für die Synthese: U7 („einfacher Kauf ohne Zusatzzug; ungesehene teure Preise nur als Quote“) ist so nicht erfüllbar.
 6. **Am Handelsort wächst der Prompt.**
@@ -710,8 +715,8 @@ Diese Befunde lassen sich nicht durch lokale Korrekturen am Prototyp beheben. Si
 
 | Annahme (Quelle in der Synthese) | Befund | Status |
 |---|---|---|
-| Modellfehler führen höchstens zu Nichtbuchung (§0 Nr. 5, §2.1 Nr. 5) | 10 Fehlbuchungsläufe im Endstand, 7 davon auch mit Wächter (Nr. 1, 2, 4) | **widerlegt** |
-| Gebucht wird vor der Erzählung (§2.1 Nr. 3) | D 7 → 2, aber N 8 → 37 und mehr Aufrufe; die Ausnahmen (Gabe, Zusage) tragen die Rest-P | **bestätigt für D, mit Kosten**; Ausnahmen offen |
+| Modellfehler führen höchstens zu Nichtbuchung (§0 Nr. 5, §2.1 Nr. 5) | roh 13 Fehlbuchungsläufe im Endstand, mit Wächter und M3 noch 7 (Nr. 1, 2, 4) | **widerlegt** |
+| Gebucht wird vor der Erzählung (§2.1 Nr. 3) | D 7 → 2, überwiegend mit Platzhalter-Erzählern gemessen; aber N 8 → 37 und mehr Aufrufe; die Ausnahmen (Gabe, Zusage) tragen die Rest-P | **in den Tests bestätigt für D, mit Kosten**; Ausnahmen offen |
 | Bindung nur über ID, SKU oder exaktes Label (§2.2) | kein Wortabgleich nötig (X1), aber falsche gültige Zeilen buchen (F11) | **Vertrauen verlagert**, nicht beseitigt |
 | Ein Grundmechanismus reicht; höchstens 8 Sonderorte (§0 Nr. 5, §2.4) | kein Fall brauchte Regex auf Prosa; aber 13 Kategorien Sonderlogik, 4 davon Adapterkosten | **teilweise widerlegt** |
 | Der Prompt wird kleiner (§0 Nr. 5) | statisch ja; am Marktplatz Erzähler +452 Tokens | **widerlegt** als allgemeine Aussage [E] |
@@ -762,6 +767,24 @@ Der Hauptautor des Berichts hat den Endstand des Zweigs selbst nachgeprüft:
 
 ---
 
+## 11 · Nebenbefund: Wiedergabe des Replay-Korpus auf .301
+
+Bei der Nachauswertung des Batch-Korpus fielen in der gespeicherten Replay-Referenz (.292) zwei Auffälligkeiten auf, die nach Produktfehlern aussahen. Für die betroffenen Fälle verhalten sich .300 und .301 dort genauso. Beide entstehen durch die Art der Wiedergabe, nicht im Produkt. Herleitung und Skripte: [NEBENBEFUND_REPLAY.md](analyse/neubewertung/NEBENBEFUND_REPLAY.md).
+
+| Auffälligkeit | Ursache | Gegenprobe | Urteil |
+|---|---|---|---|
+| Drei scheinbare Doppelbuchungen desselben Angebots (b17-warrior #69/#75, #185/#187, b19-warrior #163/#165) | `tools/replay/replay.mjs:149` spielt jeden Fall **einzeln** auf dem aufgezeichneten Vorzustand des Laufs .125 nach. Damals beantwortete die Engine die erste Zusage mit einer Rückfrage (CLARIFY) und buchte erst nach der Umformulierung. Die neuere Engine bucht schon beim ersten Zug. Der zweite Fall findet im alten Vorzustand das Angebot aber noch offen vor. Die Korpusauswertung addiert diese unabhängigen Einzelfälle. | Verkettet, also mit den Ereignissen des ersten Falls vor dem zweiten, bucht .301 jedes Angebot **genau einmal**. Die zweite Zusage scheitert mit „no such line“ (`src/v4/commands.js:2714`) oder schon an der Schemaprüfung des Planners. | Wiedergabeartefakt |
+| Nur 1 statt 31 Questlöhnen | Die aufgezeichneten Jagdaufträge stammen aus der Zeit vor dem Gebietsmodell und haben kein Jagdgebiet. `defeatTally` (`src/v4/guild.js:263`, Z. 278) ordnet ihnen keine Tötung zu, die Abgabe wird verweigert („the engine counts 0 of N“). Eine Spielstandmigration ist bewusst nicht vorgesehen. | Mit der Testübernahme ins Gebietsmodell (`areaChat`, `tests/helpers/area_model.js`) zahlen .300 und .301 jeweils **31 von 31**. | Wiedergabeartefakt |
+
+Folgen für diesen Bericht:
+
+- Die Hauptzahlen der Korpusauswertung (Handelsarten, Questlohn 62 usw.) beruhen auf den aufgezeichneten Originalereignissen und sind nicht betroffen. Betroffen sind nur die Nebenzeilen der Wiedergabe (`gebucht_batch_wiedergabe_301`, `doppelbuchung_…_wiedergabe_301`).
+- Mit den 19 Bestandsfehlern von .301 hat der Befund nichts zu tun. Alle 19 betreffen Weg- und Reisezeit, Ortsberichte und Kontextregister (§10).
+- Eine Doppelbuchung im echten Spiel wurde nicht gefunden. Zusätzlich sperrt `src/v4/commands.js:2639` jede Zusage auf ein nicht offenes Angebot.
+- **Methodische Folge:** Einzelfall-Wiedergaben eignen sich nicht, um Buchungen zu zählen. Für Aussagen über Gold und Inventar braucht es Kettenläufe. Das gilt auch für den X-live-Plan in [09](09_STUFENPLAN.md).
+
+---
+
 ## Quellen
 
 **Experimentdokumente** (Kopien aus dem Zweig, Stand `e3399c5f`):
@@ -777,9 +800,3 @@ Der Hauptautor des Berichts hat den Endstand des Zweigs selbst nachgeprüft:
 **Entwurf und Kanon:** [SYNTHESE_VOR_EXPERIMENT.md](analyse/entwurf/SYNTHESE_VOR_EXPERIMENT.md) (§2 Zielarchitektur, §5 Nutzerentscheidungen, §6 Experimentplan), [R6 Kanon und Entscheidungen](analyse/bestandsaufnahme/R6_KANON_ENTSCHEIDUNGEN.md), [02_DESIGN_KANON.md](../../02_DESIGN_KANON.md), [Ideenregister](../../ideenregister/REGISTER.md)
 
 **Code** (nur gelesen): Produkt .301 = `c5ba68ec`; Experimentzweig `experiment/trade-architecture` bis `e3399c5f`. Zitierte Stellen: `src/v4/trade.js:120`, `:148`, `:534–546`, `:826`, `:1144`; `src/v4/world.js:4129`, `:5130`; `src/v4/commands.js:2225`; `src/v4/domain.js:229`; `src/v4/items.js:631`; im Zweig `src/v5x/*.js`, `tests/v5x/lib.js`.
-
----
-
-## Nebenbefund: Wiedergabe des Replay-Korpus auf .301
-
-Wird vom Hauptautor ergänzt.

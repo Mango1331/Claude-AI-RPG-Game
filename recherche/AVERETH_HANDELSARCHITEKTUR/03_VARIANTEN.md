@@ -6,7 +6,7 @@
 
 1. Fünf Varianten (V1–V5) wurden unabhängig voneinander entworfen. Sie beantworten dieselben fünf Leitfragen verschieden: Wer setzt den Preis, wann wird gebucht, wie wird Zustimmung erkannt, wie wird Ware identifiziert, und was tut der Erzähler noch?
 2. Drei Gutachter haben die Varianten mit je eigenem Blickwinkel bewertet. **V5 hat die höchste Punktsumme (131), V1 die beste Borda-Wertung (14).** Die Punkte sind ungewichtet addiert, die Ränge tragen die Gewichtung jedes Gutachters. Der ganze Punktevorsprung von V5 vor V1 (9 Punkte) entsteht in den drei miteinander verbundenen Kostenkriterien.
-3. **V3 lag bei allen drei Gutachtern auf dem letzten Rang.** Erzählte Preise lagen nur zu 41 % im vorgesehenen Band. Ein angehängter Datenblock des Erzählers fehlte in einem früheren Test in 6 von 9 Antworten.
+3. **V3 lag bei allen drei Gutachtern auf dem letzten Rang.** Erzählte Preise lagen nur zu 41 % im vorgesehenen Band. Ohne Pflichtzeile am Ende des Prompts fehlte der angehängte Datenblock laut einem Codekommentar in einem früheren Test in 6 von 9 Antworten (keine eigene Messung, §3.5).
 4. Alle fünf Entwürfe kamen ohne Absprache auf dieselben drei typisierten Fakten: Eigentümer am Objekt, Warenklasse bzw. Artikelkennung (SKU) und ein Gewerbe-Feld statt Wortlisten.
 5. Die Synthese vor dem Experiment nahm V1 als Basis und übernahm Teile aus V2–V5. **Das Experiment hat wesentliche Annahmen dieser Synthese nicht bestätigt** ([04](04_EXPERIMENTE.md)). Die Empfehlung ist deshalb in [06](06_ZIELEMPFEHLUNG.md) neu gefasst.
 6. Drei Ideen sind nach Messung verworfen oder nachrangig: der Kurzmodus ohne Extractor (X8a), die Zuordnung von NSC-Antworten (X9) und ein reines Preisband.
@@ -113,7 +113,7 @@ Quelle: [V1_ENGINE_ANGEBOT_ZUERST.md](analyse/entwurf/V1_ENGINE_ANGEBOT_ZUERST.m
 **Vorteile.**
 1. Eine Zahl für alle Leser; Tresen und Freitext buchen dieselbe Zeile (UI/Freitext-Zusammenspiel 15/15).
 2. Proben [M]: L14 mit gesetztem Schmied: Der grobe Dolch wird zu 48 gebucht, das Jagdmesser (80) mit „30 gold short“ abgelehnt, weil Linn nur 50 Gold hat (P2). T88 ergibt 123 statt 37/39/42, Federn L59 4 statt 7 (P3). Rationen B07 zählen über `travel rations` für den Auftrag (P4). Revision: Regenerate bucht nicht doppelt, Edit rechnet neu (tx [24] → [24] → Edit [48], P5). 39.360 Gitterfälle ohne Invariantenverletzung (P6).
-3. Kein Buchungsfakt entsteht aus Prosa (J2 §0 Nr. 1).
+3. Kein Buchungsfakt entsteht aus Prosa, ausgenommen Gaben vom NSC an den Spieler ([J2](analyse/entwurf/BEWERTUNG_J2.md) §0 Nr. 1). Diese Lücke blieb im Experiment als Fehlbuchung F18 bestehen ([prototyp/ERGEBNISSE.md](prototyp/ERGEBNISSE.md) §7 Nr. 2).
 
 **Nachteile.**
 1. Der Erzähler verliert die Preisfreiheit für Standardware (Erzählfreiheit 6/15).
@@ -170,7 +170,7 @@ Quelle: [V2_VERTRAGSBUCH.md](analyse/entwurf/V2_VERTRAGSBUCH.md)
 **Kanonkonflikte** (Entwurf §N1–N7): N1 ENT-430 (neue Architektur, gestuft); N2 ENT-417 und Diskussion 15.12. (Grundbedarfstabelle); N3 L149, ENT-41/42/425 (Direktzahlung statt Karte); N4 ENT-425 (Zustimmung = ID + Menge); N5 ENT-439 (Korridor 70–130 %); N6 W9 (Gewerbesitz); N7 L149 und L354 „Handel bleibt erzählter Zug“.
 
 **Abbau [E].**
-- Gezählt [Z]: 44 Buchungspfade, davon 39 in einer Buchungsfunktion, 6 entfallen. 136 Mechanismen; das Datenmodell trägt 55 % der Mechanismen, aber nur 32 % ihrer Zeilen.
+- Gezählt [Z]: 44 Buchungspfade: 33 enden in einer Buchungsfunktion, 6 entfallen, 5 sind nicht wirtschaftlich (V2 §6.1, Tabelle). Der Ergebnissatz des Entwurfs darunter nennt 39, zählt dabei aber die 6 entfallenden mit (33 + 6); das widerspricht der eigenen Tabelle, hier gilt die Tabelle. 136 Mechanismen; das Datenmodell trägt 55 % der Mechanismen, aber nur 32 % ihrer Zeilen.
 - Code: Wegfall 3.600–4.400, neu 1.350–1.850, netto −2.000 bis −2.900 (30–40 %). J3: über der Obergrenze von 2.700–3.400, die R7 für eine voll engine-autoritative Architektur nennt ([J3](analyse/entwurf/BEWERTUNG_J3.md) §1 Nr. 9).
 - Prompt: Planner −2,0 bis −2,5k, Extractor −1,1 bis −1,4k Tokens. J3 hält Planner −1,3 bis −1,8k und Extractor −0,6 bis −1,0k für realistisch (§1 Nr. 7).
 
@@ -257,7 +257,8 @@ Quelle: [V5_HANDEL_ALS_SPIELMODUS.md](analyse/entwurf/V5_HANDEL_ALS_SPIELMODUS.m
 - Der Planner bildet den Zug auf Positionen ab; die Engine bucht vor der Erzählung, atomar je Gegenpartei.
 - Feilschen ist ein Wurf je Händler, Ware und Spieltag.
 - Dienste kommen aus einem Katalog mit Spielwirkung (Mahlzeit `well_fed`, Fährticket).
-- Freie Zahlungen und Geschenke bucht die Engine direkt, ohne Karte; Blindgrenze 25 Gold bzw. 10 % der Börse.
+- Freie Zahlungen und Geschenke bucht die Engine direkt aus dem Betrag im Spielertext, ohne Karte.
+- Käufe ohne genannten Preis über einer Blindgrenze (Vorschlag 25 Gold oder 10 % der Börse) werden zur Quote (Entwurf §7, U3).
 - Der Erzähler spricht 1–3 Sätze zur Quittung (maxTokens ≈ 150). Im reinen Handelszug wird der Extractor übersprungen (Kurzmodus).
 - Unikate gibt es als „Kuriosum“ mit einem Wochenplatz je Händler.
 
@@ -277,7 +278,9 @@ Quelle: [V5_HANDEL_ALS_SPIELMODUS.md](analyse/entwurf/V5_HANDEL_ALS_SPIELMODUS.m
 4. Händler wirken gleichförmig.
 5. Quittung statt Szene.
 6. Ohne Archetyp kein Sortiment, also „handelt nicht“.
-7. Doppelter Code für Kurzmodus und vollen Zug.
+7. Übergangsweise doppelter Code (Ruleset 2 und 3).
+
+Nicht in dieser Liste, aber im Entwurf (§6) und bei J3 (§2.2) genannt: Der Kurzmodus braucht einen neuen Laufzeitzweig.
 
 **Kanonkonflikte** (Entwurf U0–U4):
 - U0: ENT-430 (Grundsatzentscheidung).
@@ -362,7 +365,7 @@ Gemeinsame Regel aller drei: Ein Fehlbuchungsrisiko (P) wird nicht gegen eingesp
 
 | Fakt | Heute in A0 (Stand .300 laut R8) | In den Entwürfen |
 |---|---|---|
-| Eigentümer (`owner`) am Objekt | Kein Feld. Eigentum wird aus `holder`, den Merkern `had_pc`/`laid_by_pc` und einem Namensabgleich mit Angebotszeilen erschlossen (`src/v4/domain.js:199-245`, `src/v4/trade.js:527-557`). Folge: B03. | Alle. Zweimal unabhängig geprobt: V2-Patch 8 Zeilen, 5.017/5.017 grün; V4-Prototyp 39 Zeilen, Stufe K 1.141/1.142 [M]. |
+| Eigentümer (`owner`) am Objekt | Kein Feld. Eigentum wird aus `holder`, den Merkern `had_pc`/`laid_by_pc` und einem Namensabgleich mit Angebotszeilen erschlossen (`src/v4/domain.js:229-275`, `src/v4/trade.js:527-557`, Stand c5ba68ec; in R8 für .300 `domain.js:199-245`). Folge: B03. | Alle. Zweimal unabhängig geprobt: V2-Patch 8 Zeilen, 5.017/5.017 grün; V4-Prototyp 39 Zeilen, Stufe K 1.141/1.142 [M]. |
 | Warenklasse / SKU an Zeile und Objekt | Nur eine Warenklasse (`provisions`); Identität über Namen; ein geteiltes Wort genügt (`sameWant`, I334). | Alle: SKU mit Basis, Qualität, Rang (V1, V2, V5), `sku`/`label`/`goods` (V4), Typ im Anhang (V3). |
 | Gewerbe-Feld statt Wortlisten | Händlererkennung mindestens dreifach mit eigenen Wortlisten (`counter.js` ROLE_TRADES/shopKind, `settlement.js` GEAR_WORDS, `items.js` Ortsname); dazu `words`-Regexe in `content/rules.json:483-492` (J2: eine vierte Wortliste). | Alle in einer Form: `entity.trade` (V1), Gewerbesitz `go{trade}` (V2), Archetyp (V5), eine Erkennungsfunktion `tradeOf` (V4), Händlerart für die Bandklasse (V3). |
 

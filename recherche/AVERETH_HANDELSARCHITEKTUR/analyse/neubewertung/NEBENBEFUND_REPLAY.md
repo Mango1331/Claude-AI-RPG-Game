@@ -50,7 +50,7 @@ Archivbelege:
 - main:recherche/AVERETH_WERKSTATT_CHARAKTER/REPLAY_293.md Z. 16 („Doppelbuchung geprüft … erzeugt #75 weder eine zweite Transaktion noch einen erneuten Abzug“).
 - Bestandsfehler: [Notizen]/out/npm_test_301_baseline.json, alle 19 sind Zeit-, Weg- oder Ortsassertionen.
 
-Codestellen:
+Codestellen (Zeilen von commands.js im Experimentzweig mit Stufe 0; auf dem Produktstand c5ba68ec liegen 2642 und 2717 bei 2639 und 2714, die übrigen Stellen sind gleich):
 - tools/replay/replay.mjs:149 (Einzelfall auf aufgezeichnetem Vorzustand)
 - tools/v5x/corpus/x_kinds.mjs:97/149 (Summe über Einzelfälle)
 - src/v4/commands.js:2642, 2717

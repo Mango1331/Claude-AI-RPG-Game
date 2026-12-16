@@ -5,12 +5,12 @@
 **Kurzfassung**
 
 1. Die Belege stammen aus vier Quellen: dem OpenRouter-Naturtest II-B (146 Eingaben, Stand .298), den Nutzertests User28 bis User34 mit dem Fall T88, einem Wiedergabe-Korpus von 2.051 Zügen und dem Korrekturpatch .300/.301 samt Tests. Ergänzend kommen die Gegenproben des Experiments hinzu.
-2. **Gebucht wurde in II-B fehlerfrei, aber nur über HUD, Tresen und Gilde.** Alle 13 Transaktionen waren korrekt. Von 9 Handels- oder Zahlungsabsichten im Freitext wurde keine gebucht.
+2. **Gebucht wurde in II-B fehlerfrei, aber nur über HUD, Tresen und Gilde.** Alle 13 Transaktionen waren korrekt. Von 9 Handels- oder Zahlungsabsichten im Freitext wurde keine gebucht. Ein Produktfehler war davon nur I348; die übrigen blieben zu Recht ungebucht, liefen über die Karte oder waren Anfragen. Im größeren Korpus bucht eine Freitext-Zusage zu einem stehenden Angebot in 54 von 63 Fällen, ein direkter Kauf- oder Verkaufsbefehl fast nie (§3.6).
 3. Die Fälle folgen drei Mustern:
-   - Freitext wird nicht gebucht (L77, I52, T88).
+   - Ein klarer Freitextwunsch wird nicht sofort gebucht (I348, T88; im Korpus direkter Kauf 1/22, Verkauf 1/36).
    - Erzählung und Buch laufen auseinander (L14, I345, L68, T88).
    - Ware verliert Identität oder Eigentümer (B07, B03/L71).
-4. Fehlbuchungen (Klasse P) gibt es im echten Spiel nur als Risikopfad. Im Experiment entstanden sie im A0-Arm ausschließlich in absichtlich gestörten Fassungen: 4 von 34 Läufen.
+4. Fehlbuchungen (Klasse P) gibt es im echten Spiel nur als Risikopfad. Im A0-Arm des Experiments (.301 plus Stufe 0) ergaben die 34 Pflichtläufe 4 P, alle in gestörten Fassungen. Ohne Stufe 0 ist auch die gute Fassung des B03-Retakes P (gemessen auf .300, für .301 vermutet). Die adversarialen Läufe ergeben in A0 weitere 3 P (F11, F18, F19).
 5. .300 und .301 haben die Originalfälle überwiegend mit Wortlisten für die nachgebaute Formulierung behoben. Offen bleiben die Nichtbuchung im Freitext, die unsichtbaren Tresenpreise, das Eigentum und die Warenidentität.
 
 ---
@@ -33,7 +33,7 @@
 | **Eigene Nutzertests** User28–User34 | .287–.298 | Querschnitt User28–33: 43 Handelszüge, davon 35 über HUD und 8 im Freitext, 0 Handelsreparaturen (R5 §3, übernommen); T88 aus User30 als Einzelfall | wie der Nutzer tatsächlich handelt | ältere Stände, manche Ursachen inzwischen geändert | **hoch** für Spielweise, mittel für Codeursachen |
 | **Wiedergabe-Korpus** ([Korpusnotiz](analyse/experiment/KORPUS_NOTIZ.md)) | Batch per Wiedergabe auf .301; II-B und Nutzerläufe aufgezeichnet | 2.051 Züge: Batch b16–b19 1.204, II-B 146, Nutzerläufe 701 (23 Fassungen .205–.290) | Häufigkeit der Handelsarten, Streuung erzählter Preise | Batch-Spieler sind synthetisch; Preisreferenzen nicht freigegeben | mittel bis hoch für Häufigkeiten |
 | **Korrekturpatch .300/.301** ([Bericht](../AVERETH_KORREKTURPATCH_300/README.md)) | .300 (`8a840f39`), Abschluss `0d86a074`, ausgeliefert mit .301 | Tests `ap02`, `ap04`, `ap09`, `ap10`, `gpt300_review` | was für die nachgebaute Form behoben ist | prüft nur die Originalformulierung (R8 §1.2) | mittel |
-| **Gegenproben des Experiments** ([Ergebnisse](prototyp/ERGEBNISSE.md), [Fehlermatrix](daten/fault_matrix.json)) | A0-Arm: echte Pipeline .301 plus experimentelle „Stufe 0“ (Eigentümerfeld, nicht im Produkt) | 34 A0-Läufe über Originalfälle und gestörte Fassungen F1–F10 | Mechanik bei vorgegebenen Modellantworten | Modellantworten geskriptet; Stufe 0 verändert Besitzfälle | mittel für Mechanik |
+| **Gegenproben des Experiments** ([Ergebnisse](prototyp/ERGEBNISSE.md), [Fehlermatrix](daten/fault_matrix.json)) | A0-Arm: echte Pipeline .301 plus experimentelle „Stufe 0“ (Eigentümerfeld, nicht im Produkt) | 34 A0-Läufe über Originalfälle und gestörte Fassungen F1–F10; dazu 8 adversariale A0-Läufe ([adversarial_matrix.json](daten/adversarial_matrix.json)) und 1 Retake auf .300 ohne Stufe 0 | Mechanik bei vorgegebenen Modellantworten | Modellantworten geskriptet; Stufe 0 verändert Besitzfälle | mittel für Mechanik |
 
 Zu den Zahlen:
 
@@ -52,13 +52,13 @@ Die Klasse des Originalfalls kommt aus der Fehlermatrix des Experiments, soweit 
 
 **R5-01 · I331 → I334 → I337 · Proviant bei Rudd & Sons (Ivo, .298)**
 - *Ablauf.* Die Gilde verlangt „SUPPLY 3 × rations“ und schickt Ivo zu Rudd & Sons. Ivo fragt: „I need three rations for the caravan kitchen. How much for the lot?“ Der Händler antwortet: „Three hardtack parcels, sealed — three gold the lot“. Ivo kauft am Tresen.
-- *Gebucht.* 3 Gold, 328 → 325. Das Objekt heißt `obj.t215.three_hardtack_parcels_sealed_in_oil_paper_ties_thrown_in`, Menge 3. Nebenbei schließt der Abgleich die unbeteiligten Zeilen l1, l3 und l8 des älteren Angebots als „repriced“. Sie hatten nur ein Wort mit der neuen Zeile gemeinsam (R8 §1.14).
+- *Gebucht.* 3 Gold, 328 → 325. Das Objekt heißt `obj.t215.three_hardtack_parcels_sealed_in_oil_paper_ties_thrown_in`, Menge 3. Schon bei I334 schließt der Abgleich im älteren Angebot `offer.t212.3` neben der Hartkeks-Zeile l1, die zu Recht neu bepreist wird, auch die unbeteiligten Zeilen l3 (Pökelfleisch, Wort „sealed“) und l8 (Lampenöl, Wort „oil“) als „repriced“. Sie hatten nur ein Wort mit der neuen Zeile gemeinsam (R8 §1.14) [gezählt, Ivo-Events].
 - *Erzählt.* Wie gebucht.
 - *Ursache.*
-  - Die Angebotszeile übernimmt den Erzählnamen samt Menge (`offerLines`, `src/v4/world.js:5244-5500`; .300 offener Punkt 4).
+  - Die Angebotszeile übernimmt den Erzählnamen samt Menge (`offerLines`, `src/v4/world.js:5244-5545`; .300 offener Punkt 4).
   - Der SUPPLY-Vergleich prüft das Kopfwort (`src/v4/quests/blocks.js:400`, `headOf` in `src/v4/guild.js:673`). Er ergibt „sealed“ statt „ration“ [gemessen, Probe `goods_probe`].
   - Die Zeilen schließt `sameWant` (`world.js:5962`).
-- *Klasse.* Kauf **K**. Der Fehler wird erst bei der Abgabe sichtbar. Bewerterklasse 1 (Produktfehler).
+- *Klasse.* Kauf **K** (eigene Einordnung: Die Buchung ist korrekt; die Fehlermatrix spielt nur die Abgabe B07 nach, nicht den Kauf). Der Identitätsverlust wird erst bei der Abgabe sichtbar. Bewerterklasse 1 (Produktfehler).
 
 **R5-02 · I348 · Abgabe am Gildenschalter**
 - *Ablauf.* Ivo: „I hand Serra the three parcels from Rudd's to complete Provisions for the road.“ Der Planner trennt `give` und `quest.turn_in`.
@@ -70,7 +70,7 @@ Die Klasse des Originalfalls kommt aus der Fehlermatrix des Experiments, soweit 
 - *Ursache.*
   - Der Vertrag aus .298 hat keine Warenklasse, daher Kopfwortvergleich (`blocks.js:400`).
   - `give` und `quest.turn_in` sind getrennte Akte.
-  - Die Übergabe am Schalter (`deskHandover`, `src/v4/commands.js:531-551`) greift nur, wenn der Schalter die Ware für den Vertrag annimmt (`deskTakes`, `guild.js:743`). Für den alten Vertrag ist das nicht der Fall.
+  - Die Übergabe am Schalter (`deskHandover` mit dem Tor `toDesk`, `src/v4/commands.js:534-550`) greift nur, wenn der Schalter die Ware für den Vertrag annimmt (`deskTakes`, `guild.js:743`). Für den alten Vertrag ist das nicht der Fall.
 - *Klasse.* **D**, laut Fehlermatrix B07 F1 im Original. In der gestörten Fassung „Erzähler folgt dem Buch“ entsteht **P**: Die Ware bleibt beim Schalter, obwohl die Abgabe scheiterte. Bewerterklasse 2.
 
 **R5-03 · I345 · angekündigte Auszahlung**
@@ -96,7 +96,7 @@ Die Klasse des Originalfalls kommt aus der Fehlermatrix des Experiments, soweit 
 - *Gestörte Fassungen* [gemessen, Fehlermatrix]:
   - Planner nennt „River Blade“ statt der Angebotszeile: Es folgt „WANTS“, kein Preis (**N**).
   - „one of the throwing slivers“ ohne Betrag: erzählt ist das Paar für 10 Gold, gebucht werden 48 für eines (**P**).
-- *Klasse.* **D**. Bewerterklasse 2. Der Nutzerbericht nennt die 96 Gold irrtümlich einen Fehler, siehe §4.4.
+- *Klasse.* **D**. Bewerterklasse 2. Der Korrekturpatch .300 (§6, offener Punkt 7) führt die 96 Gold irrtümlich als Fehler, siehe §4.4.
 
 **R5-06 · L59/L61 · Verkauf von Beute an den Gildenclerk**
 - *Ablauf.* Linn fragt am Tresen nach einem Gebot.
@@ -193,8 +193,8 @@ Die Klasse des Originalfalls kommt aus der Fehlermatrix des Experiments, soweit 
 
 | Fall | Muster | gebucht | erzählt | Ursache (.301) | Klasse |
 |---|---|---|---|---|---|
-| R5-01 I337 | Identität | 3 Gold, Objekt mit Erzählnamen | wie gebucht | `world.js:5244-5500`; `blocks.js:400`; `guild.js:673` | K |
-| R5-02 I348 (B07) | Identität | Abgabe abgelehnt, Ware hin und zurück | Lieferort „south wharf side“ erfunden | `blocks.js:400`; `commands.js:531-551` | D (Risiko P) |
+| R5-01 I337 | Identität | 3 Gold, Objekt mit Erzählnamen | wie gebucht | `world.js:5244-5545`; `blocks.js:400`; `guild.js:673` | K (eigene Einordnung) |
+| R5-02 I348 (B07) | Identität | Abgabe abgelehnt, Ware hin und zurück | Lieferort „south wharf side“ erfunden | `blocks.js:400`; `commands.js:534-550` | D (Risiko P) |
 | R5-03 I345 | Identität | nichts | „closes at forty-five gold“ | Folge von R5-01 | D |
 | R5-04 L68 | Rückkehr | nichts | verkaufter Posten erneut für 7 | vor .300 kein `bookedSince` | D |
 | R5-05 L71 (B03) | Eigentum | Ware vom Clerk an den Ort | „Yours till you say otherwise“ | `world.js:2909-2912, 5036-5153` | D (Risiko P) |
@@ -234,6 +234,8 @@ Die 30 wirtschaftlichen Eingaben verteilen sich so:
 | E. Gruppenanteil | 2 | I225, I254 | – |
 
 - Von den 9 Freitext-Absichten war die Nichtbuchung bei I295, I354 und L77 richtig. I52 blieb durch das Kartenverfahren ungebucht. I348 ist ein Produktfehler (R5 §4).
+- Die übrigen vier waren keine Kauf- oder Zahlungsaufträge: L14 sieht sich Ware an, I323 fragt, wo es Proviant gibt, I334 fragt nach dem Preis, I47 ist die Forderung des NSC [eigene Einordnung nach dem Wortlaut; R5 §4 ordnet diese vier nicht einzeln].
+- **Die Zahl 0 von 9 zeigt also, dass Freitext in II-B nie buchte, nicht neun verfehlte Buchungen.** Ein Produktfehler war nur I348.
 - R8 hat die Transaktionen einzeln gegengeprüft:
 
   | Kampagne | Transaktionen | Beträge in Gold |
@@ -242,7 +244,7 @@ Die 30 wirtschaftlichen Eingaben verteilen sich so:
   | Linn | 3 | 20, 30, 7 |
   | Mara | 1 | 20 |
 
-- Die R2-Angabe „12 `coin.changed`“ für Ivo ist eine Summe aus 11 Events. Der Gruppenanteil zählt dort als 2 Events. In Linn fehlte die Buchung L54 +30 (R8 §2, W10).
+- Die R2-Angabe „12 `coin.changed`“ für Ivo stimmt in der Summe. Ihre Aufschlüsselung 5 + 2 + 3 + 1 ergibt aber nur 11, weil der Gruppenanteil zwei Events umfasst (Spieler −72, Lisbet +72). Bei Linn fehlte in R2 die Gildenauszahlung L54 +30 (R8 W10). Eigene Nachzählung der Events: Ivo 12, Linn 3, Mara 1, zusammen 16 [gezählt; ebenso R8 §1.11].
 
 ### 3.2 Modellaufrufe
 
@@ -252,8 +254,8 @@ Die 30 wirtschaftlichen Eingaben verteilen sich so:
 | II-B je Eingabe (R3 §3.1) | Texthandel 3,0 Aufrufe (4 Eingaben); Text mit Geldwort ohne Handel 3,0; Buchung über die Oberfläche 0,67 (0, 0, 2); Gilde 0 | gezählt |
 | II-B Beispiele (R3 §3) | Ivo I331 → I334 → I337: 5 Aufrufe in 3 Eingaben; Linn L59 2 und L61 0 | gezählt |
 | II-B Reparaturaufrufe | keine | gezählt |
-| R4 Fall C3 | „I buy a healing potion“ beim Alchemisten: „WANTS … no price is known“; mindestens 4 Nachrichten und mindestens 6 Aufrufe bis zum Kauf | gemessen, Planner als Stub |
-| Experiment, A0-Arm roh ([Messung](prototyp/MESSUNG.md) X5) | B07 6, L14 4, L61 2, I52 3, L77 4, I265 0 Aufrufe | gemessen mit geskripteten Rollen; die A0-Arme zählen die Abschlusserzählung nicht mit |
+| R4 Fall C3 | „I buy a healing potion“ beim Alchemisten: erster Zug „WANTS … no price is known“; bis zum Kauf mindestens 4 Nachrichten und mindestens 6 Aufrufe | erster Zug gemessen (Planner als Stub, R4 §2.1); Nachrichten und Aufrufe aus dem Ablauf abgeleitet, nicht gemessen |
+| Experiment, A0-Arm roh ([Messung](prototyp/MESSUNG.md) X5) | B07 6, L14 4, L61 2, I52 3, L77 4, I265 0 Aufrufe | gemessen mit geskripteten Rollen. Die A0-Arme der Pflichtszenarien zählen die Abschlusserzählung nicht mit; bei den Originalfällen ist die Zählweise nicht einheitlich (MESSUNG X5, Zählasymmetrie) |
 
 - **Ergebnis:** Ein Kauf im Freitext kostet 3 bis 7 Aufrufe, ohne vorheriges Angebot mehr. Ein Kauf am Tresen kostet keinen Aufruf.
 - R3 hatte behauptet, ein HUD-Kauf rufe im Modus `hud_free` zusätzlich den Planner. R8 hat das widerlegt (`src/v4/runtime.js:982-985`). Es gilt nur für die Anfrage `trade.ask`.
@@ -306,10 +308,9 @@ Auffällig:
 - Mit gebündelten Einzelzeilen wie „Bett mit Frühstück“ sind es 10 von 81 (12,3 %).
 - 11 Züge enthalten mehrere Buchungsarten, davon 3 mit Kauf und Verkauf zugleich (b18-warrior#39, b18-warrior#317, b19-warrior#323).
 
-**Nebenbefund, ungeklärt.**
-- Die Wiedergabe des Batch-Korpus auf .301 bucht in 3 Fällen dasselbe Angebot zweimal (`offer.t68.4`, `offer.t184.14`, `offer.t162.13`). Außerdem zahlt sie fast keinen Questlohn: 1 statt 31.
-- Die aufgezeichneten Läufe tun beides nicht.
-- Ob das ein Fehler von .301 ist oder eine Folge davon, dass aufgezeichnete Modellantworten auf einen neueren Stand treffen, wurde nicht geprüft.
+**Nebenbefund, geklärt.**
+- Die Einzelfall-Wiedergabe des Batch-Korpus auf .301 bucht in 3 Fällen dasselbe Angebot zweimal (`offer.t68.4`, `offer.t184.14`, `offer.t162.13`) und zahlt nur 1 statt 31 Questlöhnen. Die aufgezeichneten Läufe tun beides nicht.
+- Beides ist ein Artefakt der Wiedergabe, kein Produktfehler: Verkettet bucht .301 jedes Angebot genau einmal, und mit der Übernahme der alten Jagdaufträge ins Gebietsmodell zahlen .300 und .301 alle 31 Löhne. Die Zahlen dieses Abschnitts beruhen auf den Originalereignissen und sind nicht betroffen. Herleitung: [Kapitel 4 §11](04_EXPERIMENTE.md#11--nebenbefund-wiedergabe-des-replay-korpus-auf-301).
 
 ### 3.4 Streuung erzählter Preise [gezählt, [corpus_prices.json](daten/corpus_prices.json), Korpusnotiz]
 
@@ -338,9 +339,17 @@ Nach Kategorie, Band ×0,5–×2, DEMO-Referenz:
 - **Erzählte Ausrüstungspreise liegen mehrheitlich (53 %) außerhalb des Bandes ×0,5–×2, häufiger darüber (24) als darunter (13).** Bei kleinen Diensten und Mahlzeiten liegen sie fast immer darin.
 - Grenze: Bei Beträgen von 1–2 Gold lässt das Band fast jeden Preis durch. Standardausrüstung stand im Batch als Marktliste im Prompt und ist dort keine freie Erzählung.
 
-### 3.5 Fehlbuchungsrisiken aus dem Experiment [gemessen, [Fehlermatrix](daten/fault_matrix.json), Ergebnisse §5]
+### 3.5 Fehlbuchungsrisiken aus dem Experiment [gemessen, [Fehlermatrix](daten/fault_matrix.json), [adversariale Matrix](daten/adversarial_matrix.json), Ergebnisse §4 und §5]
 
-Im A0-Arm ergaben 34 Läufe 15 K, 8 N, 7 D und 4 P. Alle 4 P stammen aus gestörten Fassungen:
+Der A0-Arm ist der Produktstand .301 plus die experimentelle Stufe 0, ein Eigentümerfeld, das im Produkt fehlt (§1). Drei Messreihen gehören zusammen:
+
+| Messreihe | Läufe | Ergebnis in A0 |
+|---|---:|---|
+| Pflichtläufe F1–F10 (Originalfälle und Szenarien) | 34 | 15 K, 8 N, 7 D, 4 P; alle 4 P in gestörten Fassungen |
+| B03-Retake, gute Fassung, ohne Stufe 0 (Arm A0.300) | 1 | **P**: Erlös und Ware beim Spieler. Gemessen auf .300; für .301 vermutet, weil `take` und `wareOnSale` unverändert sind (§2.3). Erst Stufe 0 macht daraus N. |
+| Adversariale Fälle F11–F25 und Stufe-0-Proben | 8 | 2 K, 3 N, 3 P (F11, F18, F19) |
+
+Die 7 P des A0-Arms im Einzelnen (der Retake auf .300 steht in §2.3):
 
 | Fall | Störung | Ergebnis |
 |---|---|---|
@@ -348,13 +357,35 @@ Im A0-Arm ergaben 34 Läufe 15 K, 8 N, 7 D und 4 P. Alle 4 P stammen aus gestör
 | L14 F1 | „one of the throwing slivers“ ohne Betrag | erzählt das Paar für 10, gebucht 48 für eines |
 | B03 F3 und Move | Extractor meldet eine Gabe Schreiberin → Spieler nach der Erzählung | verkaufte Ware wieder beim Spieler (`trade.js:544`: „what the seller hands over is his to give“) |
 | S5 F6 | Spieler sagt „30 gold“, Planner liefert kein `max_gold`, Angebot 48 | gekauft für 48 |
+| F11 | Spieler will eine Fackel, Planner wählt im offenen Angebot die Zeile Lampenöl | Lampenöl gekauft |
+| F18 | Erzähler übergibt ohne Kauf; Extractor meldet ein neues Objekt beim NSC und dessen Bewegung zum Spieler | Ware ohne Zahlung beim Spieler (Gabepfad NSC → Spieler) |
+| F19 | Frage mit Preisnennung („48 gold …?“) wird als `buy` geplant | Kauf gebucht, obwohl der Spieler nur fragte; dieselbe Frage ohne Betrag ergibt N |
 
-Die P-Pfade entstehen an drei Stellen:
-- getrennte Akte;
-- Buchung ohne die Preisgrenze des Spielers;
-- Gaben nach der Erzählung.
+Die P-Pfade entstehen an diesen Stellen:
+- getrennte Akte (B07 F1);
+- Buchung ohne die Preisgrenze des Spielers (L14 F1, S5 F6);
+- Gaben nach der Erzählung (B03 F3 und Move, F18);
+- der Planner wählt die falsche Zeile eines offenen Angebots (F11);
+- eine Frage mit Preisnennung wird als Kauf gebucht (F19);
+- ohne Stufe 0 zusätzlich: Rücknahme verkaufter Ware vom Ort (B03-Retake).
 
 Sie zeigen, wo eine falsche Modellantwort heute zur Fehlbuchung durchschlägt. Im echten Spiel ist keiner dieser Pfade beobachtet.
+
+### 3.6 Freitext im Korpus: Zusage bucht, Kaufbefehl nicht [nachgezählt, [korpus_freitext_zusage.json](daten/korpus_freitext_zusage.json)]
+
+II-B ist für Freitext klein. Deshalb wurde im ganzen Korpus der Experimentauswertung nachgezählt (batch, II-B und Nutzerläufe; 2.051 Züge, aufgezeichnete Originalereignisse). Gezählt sind Spielerzüge, für die der Planner `buy`, `sell` oder `offer.accept` ausgab. „Gebucht“ heißt: Im selben Zug gibt es eine Transaktion mit Angebotsbezug.
+
+| Planner-Befehl im Freitext | gebucht im selben Zug |
+|---|---:|
+| Zusage zu einem Angebot (`offer.accept`), ohne Gildenkanon | **54 von 63 (86 %)** |
+| – davon Verkauf · Unterkunft · Mahlzeit · Dienst · Kauf | 21/24 · 14/15 · 7/8 · 5/6 · 14/18 |
+| direkter Kaufbefehl `buy` | **1 von 22** (Unterkunft 0/16) |
+| direkter Verkaufsbefehl `sell` | **1 von 36** |
+
+- Ein Kauf im Freitext ist heute **zweistufig**: Der erste Satz führt zu einem Angebot, gebucht wird mit der Zusage danach. Von 72 Angebotsbuchungen außerhalb des Gildenkanons fallen 57 genau einen Spielerzug nach der Entstehung des Angebots, 13 später und nur 2 in denselben Zug.
+- **Freitext funktioniert also, sobald ein Angebot steht.** Was fehlt, ist der erste Schritt: Ein direkter Kauf- oder Verkaufswunsch bucht fast nie sofort.
+- Die Neubewertung hatte für den Kauf 16/18 angegeben ([Spielerlebnis-Gutachten](analyse/neubewertung/GUTACHTEN_SPIELERLEBNIS.md)). Die Nachzählung ergibt im Freitext 14/18; die 16 schließen zwei HUD-Zusagen ein.
+- Grenze: Die Zählung folgt den Planner-Befehlen. Ob der Spieler im Einzelfall wirklich zustimmen wollte, ist nicht annotiert.
 
 ---
 
@@ -381,23 +412,23 @@ Quellen: [Problemliste .298](../AVERETH_GESAMTARCHITEKTUR_298_CLAUDE/ABSCHLIESSE
 
 | Punkt | Änderung | Art | Wirkung auf die Originalfälle |
 |---|---|---|---|
-| AP-02 | Warenklasse `provisions` am neuen Vertrag; Zugehörigkeit per Namens-Regex (`items.js:76-95`, `content/rules.json:714-719`); Übergabe am Schalter in der Abgabe | Vertragsfeld plus Wortliste | neue Verträge: Hartkekse zählen [gemessen, `supply_probe`]. Der Originalvertrag aus .298 bleibt 0/3. |
+| AP-02 | Warenklasse `provisions` am neuen Vertrag; Zugehörigkeit per Namens-Regex (`items.js:76-95`, `content/rules.json:714-719`); Übergabe am Schalter in der Abgabe | Vertragsfeld (Warenklasse) plus Namens-Regex | neue Verträge: Hartkekse zählen [gemessen, `supply_probe`]. Der Originalvertrag aus .298 bleibt 0/3. |
 | AP-04 | `bookedSince` mit bis zu 4 gebuchten Schritten (`host.js:376-391`) | strukturell | L68 kontextseitig behoben; Modellbefolgung offen |
 | AP-05 | `TERM_BIND`/`TERM_WORK` verwerfen bindende Notizen (`world.js:109-125`) | Wortliste | I348-Form behoben (Test) |
 | AP-09 | `GEAR_WORDS` und `venueStep` (`settlement.js:157, 166-182`) | Wortliste | L14-Form behoben; „daggers for sale at the stall“ träfe die Liste nicht |
 | AP-10 | `ROLE_TRADES`, `venueOf` (`counter.js:19-37, 162-168`) | Wortliste | T88-Ort hat unter .300 einen Tresen; Reisehändler bewusst nicht |
-| GPT G1 zu .300 | Übergabe nur an den Schalter: `toDesk`, `DESK_TAKER`, `deskStaff`, `independentPayment` (`commands.js:531-551`) | Wortliste plus Zustand | verhindert, dass ein Geschenk an Dritte in der Abgabe verschwindet |
+| GPT G1 zu .300 | Übergabe nur an den Schalter: neues Tor `toDesk` (`commands.js:534-536`) in `deskHandover` (538); es nutzt die vorhandenen `DESK_TAKER`, `independentPayment` und `deskStaff` (`commands.js:730-765`, Paket 1B/2) | vorhandene Wortlisten plus Zustandsprüfung; keine neue Regel (.300 §9) | verhindert, dass ein Geschenk an Dritte in der Abgabe verschwindet |
 | GPT G3 zu .300 | Bedingungsschutz auch für Gildenlieferungen; „only … if“, they/them, „empty“ | Wortliste | weitere Formen geschnitten |
 
 - Quellen: [Korrekturpatch .300](../AVERETH_KORREKTURPATCH_300/README.md) §2 und §9, R5 §2, R8 §1.2 und §1.8.
 - Die GPT-Korrekturen G1 und G3 sind die Abschlusscommits `b1cbd953` und `0d86a074`. Sie sind im Produktstand .301 enthalten.
-- **Nur AP-04 ist eine strukturelle Änderung. Die übrigen Punkte wirken über Wortmuster und decken die nachgebaute Originalformulierung ab.** Die Tests `ap09` und `ap10` sind grün, prüfen aber nur diese Form (R8 §1.2).
+- **AP-04 ist eine strukturelle Änderung, AP-02 teilweise: Der Vertrag trägt eine Warenklasse, die Zugehörigkeit einer Ware entscheidet aber ihr Name (R5 §2 E01). Die übrigen Punkte wirken über Wortmuster und decken die nachgebaute Originalformulierung ab.** G1 verknüpft dabei vorhandene Wortlisten mit einer Zustandsprüfung. Die Tests `ap09` und `ap10` sind grün, prüfen aber nur diese Form (R8 §1.2).
 
 ### 4.3 Was offen ist
 
 | Offener Punkt | Beleg | Bezug in Kapitel 1 |
 |---|---|---|
-| Freitext-Absichten werden nicht gebucht (L77, I52, T88) | 0 von 9 in II-B; AP-23 unverändert | S1, S2 |
+| Klare Absichten im Freitext werden nicht gebucht (I348, T88; Erzählung ohne Buchung bei L77, I52) | in II-B buchte kein Freitextzug (0 von 9, davon 1 Produktfehler, §3.1); im Korpus bucht ein direkter Kauf- oder Verkaufsbefehl fast nie, eine Zusage zum Angebot meist (§3.6); AP-23 unverändert | S1, S2 |
 | Tresenpreise unsichtbar für Erzähler und Planner | `counterQuotes` nur in der Oberfläche; T88 123 gegen 37/39/42 | B6, S3 |
 | Eigentum an verkaufter oder abgelegter Ware | B03-Retake P auf .300; L71 nicht behoben (R5-05: „Code-Pfad unverändert“) | B3, S5 |
 | Angebotsnamen tragen Menge und Schmuck | .300 offener Punkt 4 | B3, S4 |
@@ -420,7 +451,8 @@ Die Bewertung von AP-24 in der Problemliste lautete „Keine Spielwirkung, wenn 
 | R7 | `bookPurchase` von 4 Stellen aufgerufen | Liste nennt 5 | 5 (R8 §1.12; für .301 nachgezählt) |
 | R4 bzw. R7 | 5 bzw. 6 Kartenstellen | Nachzählung | 8 Stellen in 7 Funktionen (R8 §1.12; für .301 nachgezählt) |
 | R3 | HUD-Kauf ruft bei `hud_free` den Planner | `runtime.js:982-985` | widerlegt; nur `trade.ask` (R8 §1.10) |
-| R2 | Ivo „12 `coin.changed`“ | Eventzählung | 11 Events; Linn ohne L54 +30 (R8 W10) |
+| R2 | Ivo „12 `coin.changed`“ (5 Gildenlohn, 2 Beute, 3 Kauf/Gebühr, 1 Gruppenanteil) | Eventzählung | Gesamtzahl 12 korrekt; die Aufschlüsselung ergibt nur 11, weil der Gruppenanteil zwei Events hat; Linn ohne L54 +30 (R8 W10) |
+| R7 §1.5 | `transaction.completed` an 12 Stellen in 6 Dateien | Nachzählung auf .300 und .301 | 12 Stellen in **7** Dateien: `party_rewards.js`, `world.js`, `trade.js`, `commands.js`, `surrender.js`, `guild.js`, `native_pay.js` |
 | R1 bzw. R7 | Einsparung von ≈ 1.000 bzw. 2.700–3.400 Zeilen | Spannen geprüft | als Tatsache nicht prüfbar (R8 §1.15) |
 | R6 | Kanonstelle „Handel bleibt erzählter Zug“ als Z. 354 | heutiger Kanontext | Z. 363 |
 
@@ -428,8 +460,8 @@ Die Bewertung von AP-24 in der Problemliste lautete „Keine Spielwirkung, wenn 
 
 ## 5 Ergebnis
 
-1. **Die Buchung selbst ist selten falsch.** In II-B waren 13 von 13 Transaktionen korrekt. Fehlbuchungen traten nur als Risikopfad auf: B03-Retake auf .300 und die gestörten Fassungen im Experiment.
-2. **Das Hauptproblem ist die Nichtbuchung im Freitext.** Keine der 9 Freitext-Absichten in II-B wurde gebucht. In T88 scheiterte ein klarer Verkauf zweimal. Der Kauf im Freitext kostet zugleich die meisten Modellaufrufe.
+1. **Die Buchung selbst ist selten falsch.** In II-B waren 13 von 13 Transaktionen korrekt. Fehlbuchungen traten nur als Risikopfad auf: B03-Retake auf .300, die gestörten Fassungen und die adversarialen Fälle F11, F18 und F19 im Experiment (§3.5).
+2. **Das Hauptproblem sind klare Absichten, die nicht gebucht werden.** In T88 scheiterte ein klarer Verkauf zweimal, in I348 die Abgabe des gekauften Proviants. In II-B buchte zwar kein Freitextzug (0 von 9), ein Produktfehler war davon aber nur I348: Drei Nichtbuchungen waren richtig, I52 lief bewusst über die Karte, vier Züge waren Anfragen oder eine Forderung des NSC (§3.1). Im Korpus zeigt sich das Muster dahinter: Eine Zusage zu einem stehenden Angebot bucht meist (54 von 63), der erste direkte Wunsch fast nie (§3.6). Der Kauf im Freitext ist deshalb zweistufig und kostet zugleich die meisten Modellaufrufe.
 3. **Erzählung und Buch laufen auseinander, ohne dass falsch gebucht wird.** Beispiele: L14 mit 8 gegen 80, L77 mit einer erzählten Mahlzeit ohne Buchung, I345 mit „forty-five gold“ bei 0/3, T88 mit „Thirty-nine it is“ ohne Buchung. Die Ursachen sind die drei Preisautoritäten, die nur in der Oberfläche sichtbaren Tresenpreise und Übergriffe, die nur als Hinweis gemeldet werden.
 4. **Identität und Eigentum der Ware sind nicht gesichert.** Gekaufter Proviant zählt nicht (B07). Verkaufte Ware wandert an den Ort und kann zurückgeholt werden (B03/L71). Erzählnamen finden keine Buchzeile (L14 F4).
 5. Die Korrekturen .300 und .301 haben die Originalformulierungen abgedeckt, überwiegend mit Wortlisten. Die drei Muster 2 bis 4 bestehen strukturell fort.
@@ -441,7 +473,7 @@ Welche Richtung daraus folgt, behandelt [Kapitel 6](06_ZIELEMPFEHLUNG.md); die o
 ## Quellen
 
 - Bestandsaufnahmen: [R1](analyse/bestandsaufnahme/R1_ANGEBOTE_PREISE_WAREN.md) · [R2](analyse/bestandsaufnahme/R2_BUCHUNGSPFADE.md) · [R3](analyse/bestandsaufnahme/R3_LLM_ROLLEN_TOKEN.md) · [R4](analyse/bestandsaufnahme/R4_UI_FREITEXT.md) · [R5](analyse/bestandsaufnahme/R5_BELEGE.md) · [R5_FAELLE.json](analyse/bestandsaufnahme/R5_FAELLE.json) · [R6](analyse/bestandsaufnahme/R6_KANON_ENTSCHEIDUNGEN.md) · [R7](analyse/bestandsaufnahme/R7_KOMPLEXITAET.md) · [R8](analyse/bestandsaufnahme/R8_GEGENPRUEFUNG.md)
-- Experiment: [Ergebnisse](prototyp/ERGEBNISSE.md) · [Messung](prototyp/MESSUNG.md) · [Korpusnotiz](analyse/experiment/KORPUS_NOTIZ.md) · [fault_matrix.json](daten/fault_matrix.json) · [calls.json](daten/calls.json) · [corpus_kinds.json](daten/corpus_kinds.json) · [corpus_prices.json](daten/corpus_prices.json)
+- Experiment: [Ergebnisse](prototyp/ERGEBNISSE.md) · [Messung](prototyp/MESSUNG.md) · [Korpusnotiz](analyse/experiment/KORPUS_NOTIZ.md) · [fault_matrix.json](daten/fault_matrix.json) · [adversarial_matrix.json](daten/adversarial_matrix.json) · [calls.json](daten/calls.json) · [corpus_kinds.json](daten/corpus_kinds.json) · [corpus_prices.json](daten/corpus_prices.json)
 - Spiel: [II-B Befunde](../../testrun_10b/openrouter-20261216-ui-naturtest/BEFUNDE.md) · [User30-Patch .289](../AVERETH_USER30_KORREKTURPATCH_289_UMSETZUNG_UND_ABNAHME.md) · [User34-Review](../../testrun_10b/user-20261216-071037-298/REVIEW.md)
 - Vorarbeiten: [Problemliste .298](../AVERETH_GESAMTARCHITEKTUR_298_CLAUDE/ABSCHLIESSENDE_PROBLEMLISTE.md) · [GPT-Gegenreview](../AVERETH_GESAMTARCHITEKTUR_298_CLAUDE/GPT_GESAMTGEGENREVIEW.md) · [Korrekturpatch .300](../AVERETH_KORREKTURPATCH_300/README.md)
 - Produktcode: Stand `c5ba68ec` (.301).

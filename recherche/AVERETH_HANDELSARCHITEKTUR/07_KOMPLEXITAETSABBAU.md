@@ -7,12 +7,15 @@
 - Heute: rund 7.000 Zeilen Handelscode, etwa 245 Wortmuster. Gold wird an 20 Stellen in 9 Dateien gebucht. Der
   Änderungsdruck steigt, und die Korrekturen der letzten Builds waren überwiegend neue Wortlisten ([01](01_ANALYSE_HEUTIGE_ARCHITEKTUR.md)).
 - Der Abbau folgt einem Grundsatz: **ersetzen statt erweitern**. Jede Wortliste fällt nur, wenn ein typisiertes Feld
-  ihre Aufgabe übernimmt. Gelöscht wird erst nach der Abnahme der jeweiligen Stufe (ENT-415).
-- Geschätzte Bilanz über alle Stufen [E]: **etwa 1.200–2.450 Zeilen entfernt, 400–700 neu, netto etwa −500 bis −2.000**.
-  Wortmuster sinken von etwa 245 auf etwa 90–130. Der große Teil hängt an Stufe 3 und damit am Folgelauf.
-- Ohne Stufe 3 bleibt der Zeilengewinn klein (netto etwa 0 bis −500 [E]). Der Wert der Stufen 0–2 liegt in klaren
+  ihre Aufgabe übernimmt. Gelöscht wird erst nach der Abnahme der jeweiligen Stufe; für Tests gilt ENT-415 (gezielt
+  entfernen oder ersetzen, Schutztests behalten).
+- Geschätzte Bilanz über alle Stufen [E]: **etwa 1.000–2.150 Zeilen entfernt, 400–700 neu, netto etwa −300 bis −1.750**.
+  Wortmuster sinken von etwa 245 auf etwa 90–130, fast ganz in Stufe 3. Der große Teil hängt an Stufe 3 und damit am
+  Folgelauf.
+- Ohne Stufe 3 gibt es kaum Zeilengewinn (netto etwa +100 bis −250 [E]). Der Wert der Stufen 0–2 liegt in klaren
   Zuständigkeiten: eine Händlererkennung, ein GEAR-MARKET-Text, ein Angebotsbuch, eine Preisquelle je Warenart.
-- Der Prototyp `src/v5x` wird nicht übernommen. Übernommen werden seine Testfälle.
+- Empfehlung (H5-A): `src/v5x` nicht übernehmen, nur seine Testfälle und die Invariante „Kopf = Posten“. Die
+  Entscheidung liegt beim Nutzer ([08](08_NUTZERENTSCHEIDUNGEN.md#h5--was-geschieht-mit-dem-prototyp)).
 
 ## 1 · Woher die Komplexität kommt
 
@@ -35,37 +38,40 @@ Die Zielarchitektur macht diese Fakten zu Feldern. Erst dann lassen sich die Ers
 Die Spannen sind auf dem Stand `c5ba68ec` gemessen (Funktionsgrenzen mit acorn bzw. Zeilenbereichen; Listen in
 [prototyp/MESSUNG.md](prototyp/MESSUNG.md) X6 und in den Gutachten [Einfachheit](analyse/neubewertung/GUTACHTEN_EINFACHHEIT.md)
 und [Zuverlässigkeit](analyse/neubewertung/GUTACHTEN_ZUVERLAESSIGKEIT.md)). Welche Teile wirklich entfallen, ist eine
-Einschätzung [E].
+Einschätzung [E]. „Größe“ ist der Umfang der Spanne; wo nur ein Teil entfällt, steht der geschätzte Wegfall daneben.
 
 ### Stufe 0
 
 | entfällt oder schrumpft | Ort | Größe | Ersatz |
 |---|---|---|---|
-| zweiter GEAR-MARKET-Text | `src/v4/items.js` `gearMarketText`, `gearMarketHint` (259–296) | 31 Zeilen | ein Text |
-| Namensabgleich der Ware, teilweise | `trade.js` `wareOnSale` (539–557), `displayedWare` (515–527), `world.js` `sameWant`, `sameArticle` | ≈ 50 Zeilen | Warenklasse und Profil am Objekt |
-| Namensurteil der Warenklasse | `items.js` `keepsLong`/`useOf` | ≈ 40 Zeilen | Warenklasse am Objekt |
-| Wortliste AP-05 `TERM_BIND`/`TERM_WORK` | `world.js:107-116` | ≈ 10 Zeilen | Warenklasse am Objekt (wenn B07 darüber läuft) |
+| zweiter GEAR-MARKET-Text | `src/v4/items.js` `gearMarketText`, `gearMarketHint` (259–296) | 31 Zeilen, davon entfallen ≈ 5–15 [E]; ein Text und der kompakte Hinweis für Züge ohne Handel bleiben | ein Text |
+| Namensabgleich der Ware, teilweise | `trade.js` `wareOnSale` (539–557), `displayedWare` (515–527), `world.js` `sameWant`, `sameArticle` u. a. | ≈ 50 Zeilen (Spanne M3, Gutachten Einfachheit), davon entfallen ≈ 20–40 [E] | Warenklasse und Profil am Objekt |
+| Namensurteil der Warenklasse | `items.js` `useOf` (76–95); `keepsLong` (623) steckt schon in der Zeile darüber | 20 Zeilen, davon entfallen ≈ 0–20 [E]; `useOf` bleibt für Objekte ohne Angebotsherkunft (Beute, Erzählung) | Warenklasse am Objekt |
 
-Neu: enge Eigentumsregel (eine Bedingung), Goldhelfer, Invariante. Summe [E]: etwa 80–150 Zeilen weniger, 30–60 neu.
+Neu: enge Eigentumsregel (eine Bedingung), Goldhelfer, Invariante. Summe [E]: etwa 25–75 Zeilen weniger, 30–60 neu.
+Die AP-05-Wortliste `TERM_BIND`/`TERM_WORK` gehört nicht in diese Stufe (§6).
 
 ### Stufe 1
 
 | entfällt oder schrumpft | Ort | Größe | Ersatz |
 |---|---|---|---|
-| dreifache Händlererkennung | `counter.js` `ROLE_TRADES`, `tradeRole`, `roleTrade`, `shopKind`, `venueOf`, `SHOP_NAME` (19–67, 160–168); `settlement.js` `GEAR_WORDS`, `gearTradeTurn` (157–182); `catalog.js` `gearMarketDue`; `items.js` `openEquipmentStock` | ≈ 110 Zeilen, 17 Regex | eine Funktion `tradeOf` (≈ 20–30 Zeilen); die 9 Wortlisten in `rules.json` stehen danach nur noch dort und fallen in Stufe 3 |
-| Tresensperre und Nachschub | `counter.js` `available` (69–74), `replenish` (137–154) | 24 Zeilen | `stock: ample` |
+| dreifache Händlererkennung | `counter.js` `ROLE_TRADES`, `tradeRole`, `roleTrade`, `shopKind`, `venueOf`, `SHOP_NAME` (19–67, 160–168); `settlement.js` `GEAR_WORDS`, `gearTradeTurn` (157–182); `catalog.js` `gearMarketDue`; `items.js` `openEquipmentStock` | ≈ 110 Zeilen, 20 Muster (18 Literale, 2 `RegExp()`) | eine Funktion `tradeOf` (≈ 20–30 Zeilen); für die Händlererkennung stehen die Muster und die 9 Wortlisten aus `rules.json` danach nur dort und fallen in Stufe 3. Die Gewerbesuche (`shopSearch`, `findTrades`) und das Szenenbild (`placeTrade`) lesen die Wortlisten weiter (`settlement.js`) |
+| Tresensperre und Nachschub | `counter.js` `available` (69–74), `replenish` (137–154) | 24 Zeilen, davon entfallen ≈ 19 [E]: `replenish` ganz, von `available` nur die Sperre (Z. 73); die übrigen Prüfungen braucht auch das Angebotsbuch | `stock: ample` |
 | Erzählerpreis verdrängt das Regal | `counter.js:181`, `:201` | wenige Zeilen | ein Buch |
-| Erzählerblöcke PRICES und PENDING TRADE | `context.js` (≈ 1220–1300) | ≈ 30–80 Zeilen | Zeilen des Fokus-Händlers |
+| Erzählerblöcke PRICES und PENDING TRADE | `context.js:528–530`, `1227–1232` | ≈ 10–20 Zeilen mit dem GEAR-Gating (1282–1291); die Ersparnis liegt im Prompttext (§3), nicht im Code | Zeilen des Fokus-Händlers |
 | Kartenpfade für eindeutige Beträge | `commands.js` `pay`, `paymentProposal` (teilweise) | ≈ 50–100 Zeilen | `pay` direkt |
 | Erzählergebote für Beute | Teile von `world.js` `bid`, Extractor-Hinweise | ≈ 30–60 Zeilen | Ankaufsfenster |
 
-Neu: `tradeOf`, Preisschild, lokale Quittung, Block für den Erzähler, Ankauf im Freitext. Summe [E]: etwa 200–450
+Neu: `tradeOf`, Preisschild, lokale Quittung, Block für den Erzähler, Ankauf im Freitext. Summe [E]: etwa 200–320
 Zeilen weniger, 100–200 neu.
 
 ### Stufe 2
 
-Wenig Code. Das stille Überschreiben `world.js:5336-5372` (≈ 48 Zeilen mit `5405–5420`) wird zur sichtbaren Bindung,
-sobald der Folgelauf die Preistreue des Erzählers zeigt. Neu sind die Tabelle als Daten und `priceOf` (≈ 30–60 Zeilen).
+Wenig Code. Die Preisbindung für Ware mit Profil wird sichtbar (H6). Das stille Überschreiben (`world.js:5362–5366` und
+`5415–5420`; mit Umfeld `5336–5367` + `5405–5420` = 48 Zeilen, davon entfällt etwa die Hälfte [E], weil kreative
+Ausrüstung und der allgemeine `dealTerms`-Pfad bleiben) bleibt aber in dieser Stufe. Es fällt erst, wenn der Folgelauf
+die Preistreue des Erzählers zeigt, also mit Stufe 3, und ist dort gezählt. Neu sind die Tabelle als Daten und `priceOf`
+(≈ 30–60 Zeilen); entfernt wird in Stufe 2 kaum etwas.
 
 ### Stufe 3
 
@@ -73,29 +79,34 @@ Hier liegt der große Abbau. Benannte Spannen (Auswahl, Größen aus [prototyp/M
 
 | Datei | Funktion | Zeilen |
 |---|---|---|
-| `world.js` | `offerLines` (Anteile für Engine-Ware) | bis 257 |
+| `world.js` | `offerLines` (Anteile für Engine-Ware; darin das stille Überschreiben und `sameArticle`) | bis 257 |
 | `world.js` | `bid` | 107 |
 | `world.js` | `dealTerms`, `saleCard`, `sale`, `lotOnTable`, `chosenSale`, `bidRefused` u. a. | ≈ 130 |
-| `world.js` | Buchung nach der Erzählung „priced_within“ (5475–5518) | ≈ 45 |
+| `world.js` | Vorabkauf nach der Erzählung „priced_within“ (5501–5545; in MESSUNG „bleibt“, hier wegen H16 entfernt) | 45 |
 | `finance_evidence.js` | `RATE_WORD` … (369–539), `commercialAnchor`, `priceEvidence` u. a. | ≈ 255 |
 | `finance_evidence.js` | Zahlungsleser `GIVING`, `payArgument`, `playerPrice` | ≈ 212 |
 | `trade.js` | `selectionWhy`, `acceptanceWhy`, `bidPart`, `offerAdvice` u. a. | ≈ 270 |
 | `commands.js` | `offer.accept` 165, `buy` 55, `sell` 37, `acceptBid` 41, Kartenhelfer | ≈ 445 |
 | `interpret.js` | `narrowConsent`, `amountErrors`, `financeHints` u. a. | ≈ 145 |
-| `planner.js`, `extract.js`, `native_pay.js`, `rules.json` | Preisnotizen, Wortlisten, Kaufpfade | ≈ 110 |
+| `planner.js`, `extract.js`, `native_pay.js`, `rules.json` | Preisnotizen, Wortlisten, Kaufpfade | ≈ 110 (die 9 Zeilen `rules.json` nur bedingt, siehe Stufe 1) |
 
-Die Prototyp-Messung zählt für diese Spannen 2.004 Zeilen („kern“) und 408 weitere mit Direktzahlung. Die Gutachten
-halten das für zu hoch, weil Teile davon wieder neu gebaut werden müssen (`counterQuotes`, `shopKind`) und weil
-`PRICE_QUESTION` nicht ersetzt, sondern nur entfernt wurde (daraus F19). Realistisch [E]: **etwa 900–1.800 Zeilen
-entfernt, 250–400 neu**.
+Die Tabelle ergibt ≈ 1.980 Zeilen. Sie deckt sich nicht mit den 2.004 Zeilen „kern“ der Prototyp-Messung: Dort stehen
+zusätzlich `counter`, `items`, `context`, `settlement` und UI (≈ 250, hier teils in Stufe 0–1), hier zusätzlich die
+Zahlungsleser (212, in der Messung „erweitert“) und der Vorabkauf (45, dort „bleibt“). „Erweitert“ umfasst 408 Zeilen
+(Zahlungsleser 212, `pay` und `paymentProposal` 196).
+
+Die Gutachten halten die 2.004 für zu hoch: `counterQuotes` und `shopKind` zählen dort als ersetzt, werden aber neu
+gebaut bzw. schon in Stufe 1 ersetzt; `PRICE_QUESTION` wurde nicht ersetzt, sondern nur entfernt (daraus F19).
+Realistisch [E]: **etwa 900–1.800 Zeilen entfernt, 250–400 neu**. Davon sind etwa 50–100 Zeilen schon in Stufe 0–1
+gezählt (Namensabgleich in `trade.js`, Teile von `bid` und der Extractor-Hinweise); die Gesamtbilanz (§7) zieht sie ab.
 
 ## 3 · Prompts
 
 | Rolle | Abbau [E] | Quelle |
 |---|---|---|
-| Erzähler | ein GEAR-MARKET-Text statt zwei: etwa −390 Tok in Zügen mit Ausrüstungsmarkt (846 statt 456 Tok); mit nur den Zeilen des Fokus-Händlers bis etwa −680 Tok | Gutachten Einfachheit |
-| Planner | Handelsregeln (Streichliste 6.321 Zeichen) gegen einen kurzen Ersatz: etwa −0,9 bis −1,1k Tok je Aufruf | [prototyp/MESSUNG.md](prototyp/MESSUNG.md) X4 |
-| Extractor | Angebots-, Gebots- und Abschlussregeln für Engine-Ware (3.952 Zeichen): etwa −0,76k Tok | ebd. |
+| Erzähler | ein GEAR-MARKET-Text statt zwei: etwa −390 Tok in Zügen mit Ausrüstungsmarkt (456 statt 846 Tok); mit nur den Zeilen des Fokus-Händlers bis etwa −680 Tok | Gutachten Einfachheit |
+| Planner | Handelsregeln (Streichliste 6.321 Zeichen) gegen einen kurzen Ersatz: etwa −0,9 bis −1,1k Tok je Handelszug der Stichprobe; am Markt nur −0,1k, weil OFFERS +1,1k kostet. Gemessen mit dem OFFERS-Block des Prototyps; für die Projektion der empfohlenen Linie ungemessen | [prototyp/MESSUNG.md](prototyp/MESSUNG.md) X4 |
+| Extractor | Angebots-, Gebots- und Abschlussregeln für Engine-Ware (3.952 Zeichen): etwa −0,76k Tok statisch; am Markt +38 Tok | ebd. |
 
 Alle Werte sind Zeichen/4 geschätzt. Kein Modell hat die Ersatztexte gesehen. Die Planner- und Extractor-Einsparung
 entsteht erst mit Stufe 3. Am Markt kann der Erzählerblock teurer werden, wenn er alle Händler enthält (X4 +452 Tok);
@@ -104,17 +115,32 @@ deshalb nur der Händler im Fokus.
 ## 4 · Wortmuster
 
 Die Prototyp-Messung schätzt den Rückgang von etwa 245 Mustern (dazu 9 Wortlisten in `rules.json`) auf 92–127
-([prototyp/MESSUNG.md](prototyp/MESSUNG.md)). Für die empfohlene Linie gilt dieselbe Größenordnung: **etwa 90–130 [E]**.
+([prototyp/MESSUNG.md](prototyp/MESSUNG.md): kern −118, erweitert −153). Für die empfohlene Linie gilt dieselbe
+Größenordnung: **etwa 90–130 [E]**.
+
+Fast der ganze Rückgang liegt in Stufe 3 (etwa −115 bis −150 [E]). Dort fallen die Zustimmungs- und Zahlungsleser und
+die 20 Händlermuster, die Stufe 1 nur an einer Stelle bündelt. Das Gutachten Zuverlässigkeit schätzt für seine Stufe 3
+weniger (80–110), verteilt aber weitere 40–60 auf seine Stufe 2 und 10–15 auf seine Stufe 1.
+
 Was bleibt, sind Muster außerhalb von Buchungsentscheidungen, etwa `moneyLiteral` für die Gabe von Münzen und die
-Satzzeichenregel für Fragen.
+Satzzeichenregel für Fragen. Auch die 9 Wortlisten in `rules.json` bleiben, soweit Gewerbesuche und Szenenbild sie
+lesen (Stufe 1).
 
 ## 5 · Tests
 
 - Neue Tests entstehen aus den Fällen des Prototyps (F1–F25, S0a, S0b, Originalfälle). Historische Tests werden nicht
   großflächig angepasst.
-- Mit der Abnahme von Stufe 3 fallen die Heuristiktests des Altpfads weg, etwa 96 Finanzbelegtests, 129
-  Angebotslesertests und 17 Preisheuristiktests (≈ 240; Synthese §4.3). Sie werden gelöscht, nicht umgeschrieben
-  (ENT-415).
+- Schon Stufe 0–1 ändern einzelne Tests und Replay-Referenzen: den Nachschubtest und die Sperrenanteile in
+  `stage_trade_routine` (`stock: ample`; Synthese §4.3) sowie die Replay-Referenzen der Ausrüstungs- und Handelszüge
+  (ein GEAR-MARKET-Text, ein Angebotsbuch; Gutachten Einfachheit, Zweifel 11). Sie werden je Stufe gezielt ersetzt bzw.
+  neu abgenommen ([09](09_STUFENPLAN.md)).
+- Nach der Abnahme von Stufe 3 werden in den Testdateien des Altpfads die Heuristiktests gezielt entfernt. Die Dateien
+  umfassen etwa 96 Finanzbeleg-, 129 Angebotsleser- und 17 Preisheuristiktests (≈ 240, Synthese §4.3; auf `c5ba68ec`
+  248 `test(`-Aufrufe gezählt). Das ist eine Obergrenze: Darin stecken auch Invarianten-, Gabe- und Schutztests (etwa
+  „BEGLEITERBOERSE“ und „Invarianten“ in `r281_trade`, „D2 protection“ in `d2_prices`, Gabe-Tests in `fix138_finance`
+  und `fix142_finance`, `ap09_engine_prices`) und Tests ohne Handelsbezug (Kampf-PP in `patch123_pp_prices`,
+  Etagenmeldungen in `patch_payment_floor113`). Diese bleiben oder werden ersetzt (ENT-415). R7 schätzt den
+  Heuristikanteil der Handelstests auf ≈ 53 %.
 - Die 19 Bestandsfehler von .301 betreffen keinen Handel und bleiben der Maßstab, bis sie behoben sind.
 
 ## 6 · Was bewusst bleibt
@@ -125,24 +151,36 @@ Satzzeichenregel für Fragen.
 - Questlohn, Anteil, Gilde und Zwangspfade (Strafe, Raub) als eigene Regelpfade.
 - Die Erfassung von Erzählerangeboten, aber nur noch für Unikate und Sonderdienste (X8b).
 - `settleCanonicalPurchases` für Kanonangebote.
+- Die AP-05-Wortliste `TERM_BIND`/`TERM_WORK` (`world.js:109–125`). Sie schneidet erzählte Fristen, Orte und Bedingungen
+  aus Gildenauftragsnotizen und hat mit Warenidentität nichts zu tun. Ersatz wäre höchstens ein typisiertes Vertragsfeld
+  (Frist, Ort), keine Warenklasse.
 
 ## 7 · Gesamtbilanz [E]
 
 | Stufe | entfernt | neu | netto | Regex |
 |---|---|---|---|---|
-| 0 | 80–150 | 30–60 | −20 bis −120 | wenige |
-| 1 | 200–450 | 100–200 | 0 bis −350 | 17 Regex an einer Stelle gesammelt |
-| 2 | ≈ 50 | 30–60 | ≈ 0 | – |
-| 3 | 900–1.800 | 250–400 | −500 bis −1.550 | −80 bis −120 |
-| **Summe** | **≈ 1.200–2.450** | **≈ 400–700** | **≈ −500 bis −2.000** | **245 → ≈ 90–130** |
+| 0 | 25–75 | 30–60 | +35 bis −45 | wenige |
+| 1 | 200–320 | 100–200 | 0 bis −220 | 20 Muster an einer Stelle gebündelt (Wegfall in Stufe 3) |
+| 2 | ≈ 0 | 30–60 | +30 bis +60 | – |
+| 3 | 900–1.800 (mit dem stillen Überschreiben) | 250–400 | −500 bis −1.550 | −115 bis −150 |
+| Überlappung Stufe 3 mit Stufe 0–1 | −50 bis −100 | – | +50 bis +100 | – |
+| **Summe** | **≈ 1.000–2.150** | **≈ 400–700** | **≈ −300 bis −1.750** | **245 → ≈ 90–130** |
 
-Die Spannen sind einfach addiert und deshalb breit. Sie überlappen mit der Schätzung der Synthese (netto −800 bis −1.600)
-und der Gutachten (Zuverlässigkeit netto −700 bis −1.200, Einfachheit etwa −1.700 bis −2.200). Die Gutachten schätzen
-vor allem die Größe der Ersatzteile unterschiedlich ein.
+Die Spannen sind addiert und deshalb breit. Die Überlappung von Stufe 3 mit Stufe 0–1 (Namensabgleich in `trade.js`,
+Teile von `bid` und der Extractor-Hinweise) ist abgezogen; das stille Überschreiben ist nur in Stufe 3 gezählt. Ohne
+Stufe 3 bleiben netto etwa +100 bis −250 Zeilen.
+
+Die Summe überlappt mit der Schätzung der Synthese (netto −800 bis −1.600) und der Gutachten (Zuverlässigkeit netto −700
+bis −1.200; Einfachheit brutto etwa −1.700 bis −2.200 entfernt, netto rechnerisch etwa −1.100 bis −1.750). Die
+Gutachten schätzen vor allem die Größe der Ersatzteile unterschiedlich ein.
 
 ## 8 · Prototyp
 
-`src/v5x` (765 Zeilen, 597 Code) bleibt auf `experiment/trade-architecture`. Grund: Etwa ein Drittel der gezählten
-Sonderlogik-Zweige sind Adapterkosten an A0 (Materialisierung, Quoten, Nebenakte), ein weiteres Drittel stammt aus dem
-verworfenen Vorschlagsmodell ([prototyp/MESSUNG.md](prototyp/MESSUNG.md), Gutachten Einfachheit). In der empfohlenen
-Linie entfallen beide Blöcke, weil sie innerhalb des A0-Buchs schneidet.
+Empfehlung H5-A ([08](08_NUTZERENTSCHEIDUNGEN.md#h5--was-geschieht-mit-dem-prototyp)): `src/v5x` (765 Zeilen, 597 Code)
+bleibt auf `experiment/trade-architecture` und wird nicht übernommen; die Entscheidung liegt beim Nutzer.
+
+Grund: Etwa ein Drittel der gezählten Sonderlogik-Zweige (23 von 67) sind Adapterkosten an A0 (Materialisierung,
+Quoten, Nebenakte). Ein weiteres Drittel stammt aus dem Vorschlag (12) und aus der Direktzahlung samt Betragsprüfung
+(12) ([prototyp/MESSUNG.md](prototyp/MESSUNG.md), Gutachten Einfachheit). In der empfohlenen Linie entfallen die
+Adapter- und die Vorschlagszweige, weil sie innerhalb des A0-Buchs schneidet und ohne `propose` auskommt. Die
+Direktzahlung bleibt in einfacherer Form (H15).

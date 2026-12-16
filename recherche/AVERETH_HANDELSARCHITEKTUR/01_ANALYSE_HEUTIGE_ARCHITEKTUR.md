@@ -26,7 +26,7 @@
 | **Engine** | Der deterministische Code. Er bucht Gold, Gegenstände, Angebote und Entscheidungen als Events. Der „Fold“ (`src/v4/domain.js`) baut daraus den Zustand. |
 | **HUD** | Klassische Handelsleiste unter dem Chat. Sie schreibt einen festen englischen Satz („I buy 3 × … for 3 gold in total.“). Dieser läuft als erzählter Zug. |
 | **Tresen** | Händlerpanel der Bühnenoberfläche, in den Quellen auch „Theke“. Es bucht Routinegeschäfte ohne Erzählung ([ENT-486](../../02_DESIGN_KANON.md), Kanon Z. 145). |
-| **Zahlungskarte, `#pay`** | Sichtbare Bestätigungskarte für freie Zahlungen. Bezahlt wird erst durch die eigenständige Nachricht `#pay <ID>` im selben Zug am selben Ort (Kanon Z. 149). |
+| **Zahlungskarte, `#pay`** | Sichtbare Bestätigungskarte für freie Zahlungen. Bezahlt wird erst durch die eigenständige Nachricht `#pay <ID>` (Kanon Z. 149). Gültig ist sie nur, solange Zug und Ort unverändert sind (`src/v4/native_pay.js:58-59`, [R2](analyse/bestandsaufnahme/R2_BUCHUNGSPFADE.md) Pfad 20); der Kanon nennt diese Bedingung nicht. |
 | **ENT-…** | Nutzerentscheidung im [Ideenregister](../../ideenregister/REGISTER.md). |
 | **K / N / D / P** | Ergebnisklassen aus dem Experiment ([Ergebnisse](prototyp/ERGEBNISSE.md)): **K** korrekt gebucht · **N** korrekt nicht gebucht und für den Spieler sichtbar · **D** stille Divergenz von Erzählung und Buch ohne Fehlbuchung · **P** Fehlbuchung. |
 | **R1–R8** | Bestandsaufnahmen dieses Berichts ([analyse/bestandsaufnahme](analyse/bestandsaufnahme/)). R8 ist die Gegenprüfung der übrigen. |
@@ -41,9 +41,10 @@
 ### 0.3 Codestand
 
 - Codezitate wie `src/v4/trade.js:826` beziehen sich auf .301 (`c5ba68ec`).
-- R1 bis R8 zitieren .300. Zwischen beiden Ständen haben sich im Handel nur `src/v4/world.js`, `src/v4/commands.js`, `src/v4/domain.js` und `src/v4/arrival.js` geändert [gezählt, `git diff 8a840f39 c5ba68ec`].
-- In `world.js` und `commands.js` verschieben sich deshalb die Zeilen. Beispiel: Die Preisüberschreibung stand in .300 bei 5336-5340 und steht in .301 bei 5362-5366.
-- Alle anderen Handelsdateien sind unverändert, ihre Zeilenangaben aus R1–R8 gelten weiter.
+- R1 bis R8 zitieren .300. Zwischen beiden Ständen haben sich im Handel nur `src/v4/world.js`, `src/v4/commands.js`, `src/v4/domain.js`, `src/v4/arrival.js` und `src/ui/stage/counter.js` geändert [gezählt, `git diff 8a840f39 c5ba68ec`].
+- Die Änderung an `src/ui/stage/counter.js` betrifft nur die Darstellung: Das Bühnenkostüm des Händlers entfiel, die Datei schrumpfte von 315 auf 303 Zeilen [gezählt].
+- In `world.js` und `commands.js` verschieben sich die Zeilen. Beispiel: Die Preisüberschreibung stand in .300 bei 5336-5340 und steht in .301 bei 5362-5366.
+- Alle übrigen Handelsdateien sind unverändert, ihre Zeilenangaben aus R1–R8 gelten weiter.
 
 ---
 
@@ -67,7 +68,7 @@ Ein Zug im Freitext durchläuft bis zu acht Stationen. HUD, Tresen und Gilde üb
    - seit .300 die bereits gebuchten Schritte (`bookedSince`, `src/host.js:376`).
 6. **Extractor.** Er meldet Angebotszeilen mit Preis und Zitat, Gebote, Geldgeschenke, Objektbewegungen und Übergriffe der Erzählung.
 7. **Abgleich in `world.js` nach der Erzählung.** Jede Meldung wird gegen den Wortlaut der Erzählung geprüft (`src/v4/finance_evidence.js`). Dann geschieht Folgendes:
-   - Angebote werden angelegt (`offerLines`, `src/v4/world.js:5244-5500`).
+   - Angebote werden angelegt (`offerLines`, `src/v4/world.js:5244-5545`).
    - Bei regulärer F-Ausrüstung wird der Erzählpreis durch den Enginepreis ersetzt (`world.js:5362-5366`).
    - Gebote werden angelegt (`world.js:5690`), Geldgeschenke gebucht (`giftFree`, `world.js:4129-4200`) und Bewegungen übernommen (`objectMove`, `world.js:5036-5153`).
    - Vorab zugestimmte Käufe und Verkäufe werden nachgebucht (`world.js:5209, 5533, 5786, 5935`).
@@ -91,7 +92,7 @@ Daneben gibt es zwei Wege ohne Modellaufruf. Die native Zahlung `#pay <ID>` (`sr
 | `finance_evidence.js` | Wortbelege für Beträge (Münzwort, Zitat, Bedingung) | ob ein Betrag „belegt“ ist | `src/v4/finance_evidence.js` (753 Zeilen) |
 | Zahlungskarte und `#pay` | freie Zahlungen und bestätigungspflichtige Käufe | Ausführung erst in der eigenen Nachricht | Karten: `commands.js:251, 283, 325, 356, 380`, `src/v4/living.js:798`, `world.js:4213, 5910`; Buchung: `native_pay.js` |
 | Gilde | Registrierung, Gebühren, Auszahlung, Teilung | alles Engine | `src/v4/guild.js`, `src/party_rewards.js` |
-| Questlohn | Gildenvertrag: Engine. Privater Auftrag: belegte Geldübergabe in der Erzählung | Betrag bei Gilde fest, sonst aus der Erzählung | `guild.js:982`; `finishPayment`, `world.js:3628` |
+| Questlohn | Gildenvertrag: Engine. Lohn für private Arbeit: belegte Geldübergabe in der Erzählung, gebucht wie ein Geldgeschenk | Betrag bei Gilde fest, sonst aus der Erzählung | `guild.js:982`; `giftFree`, `world.js:4129-4200`. Nur historische Kampagnen mit formalen privaten Aufträgen: Altpfad `finishPayment`, `world.js:3621-3630` (Weiche `world.js:2928-2931`) |
 | Unterkunft, Mahlzeit, Dienst | erzähltes Dienstangebot; `service.granted` | Preis vom Erzähler; ein Bett gilt 24 Stunden | `src/v4/domain.js:330, 341, 621`; Tresen: `routineService`, `counter.js:85` |
 | Geschenke | NSC an Spieler (Gold): `giftFree` nach der Erzählung. Spieler an NSC: Gegenstand sofort über `give`, Gold nur über Karte | Betrag aus der Erzählung bzw. vom Spieler | `world.js:4129-4200`; `commands.js:2266` |
 | Fähre und Maut | kein eigener Mechanismus; Dienstangebot der Art `other` oder freie Zahlung, nicht mit der Reise verknüpft | wie dort | [R2](analyse/bestandsaufnahme/R2_BUCHUNGSPFADE.md) Pfad 44, R8 §4 |
@@ -106,13 +107,13 @@ Modellaufrufe zählen hier Planner, Erzähler und Extractor zusammen. „Normal�
 | Routineverkauf am Tresen | Klick → `bookSale` | sofort | belegtes Erzählgebot, sonst Engine-Ankauf 50 % bzw. 75 % (`counter.js:114`, Kanon Z. 145) | **0** |
 | Kauf oder Verkauf über das HUD | fester Satz → `offer.accept` mit `hudTrade` | vor der Erzählung (`commands.js:2717`) | gespeichertes Angebot | 2 normal, 4 max |
 | Kauf im Freitext, Angebot offen | Planner → `offer.accept` → `bookPurchase` | vor der Erzählung | gespeichertes Angebot | 3 normal, 7 max |
-| Kauf im Freitext, kein Angebot | Planner → `buy` → „WANTS“ oder „CLARIFY“; Erzähler nennt den Preis; Extractor meldet das Angebot | nach der Erzählung, wenn eine passende Vorabzustimmung vorliegt (`world.js:5209, 5533`); sonst erst im Folgezug | Erzählpreis mit Wortbeleg (`dealTerms`, `world.js:5599`); reguläre F-Ausrüstung: Enginepreis (`world.js:5362-5366`) | 3 plus 0 oder 3, bis 14; gemessen ≥ 6 Aufrufe in ≥ 4 Nachrichten (R4 Fall C3) |
+| Kauf im Freitext, kein Angebot | Planner → `buy` → „WANTS“ oder „CLARIFY“; Erzähler nennt den Preis; Extractor meldet das Angebot | nach der Erzählung, wenn eine passende Vorabzustimmung vorliegt (`world.js:5209, 5533`); sonst erst im Folgezug | Erzählpreis mit Wortbeleg (`dealTerms`, `world.js:5599`); reguläre F-Ausrüstung: Enginepreis (`world.js:5362-5366`) | 3 plus 0 oder 3, bis 14. R4 Fall C3: erster Zug gemessen („WANTS“); daraus abgeleitet ≥ 4 Nachrichten und ≥ 6 Aufrufe (nicht gemessen) |
 | Verkauf im Freitext | Erzählgebot → Gebot (`world.js:5690`) → Zustimmung → `acceptBid` (`commands.js:816-856`, `bookSale` 845) | im Folgezug; mit Vorabzustimmung nach der Erzählung (`world.js:5786, 5935`) | Erzählgebot, wörtlich belegt | wie Freitextkauf |
 | Unterkunft, Mahlzeit, Dienst | erzähltes Dienstangebot → `offer.accept` | wie Kauf | Erzähler; keine Engine-Preistabelle ([R1](analyse/bestandsaufnahme/R1_ANGEBOTE_PREISE_WAREN.md) §2.1) | wie Kauf; am Tresen 0 |
 | Freie Zahlung (Lohn, Trinkgeld, Bestechung) | Planner `pay` → Zahlungskarte → Spieler sendet `#pay <ID>` allein | in der `#pay`-Nachricht (`native_pay.js:69, 129`) | Betrag aus den Worten des Spielers | 3 plus 0 |
 | Gildengebühr, Registrierung | Gildenpanel; Registrierung als Karte `registration` | sofort bzw. per `#pay` | Kanonpreis | 0 am Gildenpanel |
 | Questlohn Gilde mit Teilung | `quest.turn_in` | sofort (`guild.js:982`, `party_rewards.js:122, 186, 205`) | Vertrag und Gruppenvereinbarung | 0 am Gildenpanel |
-| Lohn eines privaten Auftrags | Erzählung → Extractor `coin.gift` → `finishPayment` | nach der Erzählung (`world.js:3628`) | Erzählbetrag mit Wortbeleg | 3 |
+| Lohn für private Arbeit | Erzählung → Extractor `coin.gift` → `giftFree`, also derselbe Weg wie ein Geldgeschenk; nur historische Kampagnen mit formalen privaten Aufträgen: `finishPayment` | nach der Erzählung (`world.js:4198`; Altpfad `world.js:3628`) | Erzählbetrag mit Wortbeleg | 3 |
 | Geldgeschenk NSC an Spieler | Extractor → `giftFree` | nach der Erzählung (`world.js:4198`) | Erzählbetrag mit Wortbeleg | 3 |
 | Geschenk Spieler an NSC | Gegenstand: `give`; Gold: Karte und `#pay` | Gegenstand sofort; Gold per `#pay` | – bzw. Spielerbetrag | 3 bzw. 3 plus 0 |
 | Fähre, Maut | kein eigener Weg | wie Dienst oder freie Zahlung | Erzähler | wie dort |
@@ -131,7 +132,8 @@ Die folgenden Befunde beschreiben den Bau, nicht einzelne Fehler. Die Fälle aus
 | Erzählpreis mit Wortbeleg | alle übrigen Waren, Unterkunft, Mahlzeit, Dienste, Gebote; im erzählten Weg auch Tränke | `dealTerms`, `world.js:5599`; `finance_evidence.js` |
 | alter Erzählpreis beim Nachfüllen | ausverkaufte Lose am Tresen nach 24 Stunden | `replenish`, `counter.js:137-154` |
 
-- Der Erzählpreis verdrängt am Tresen die Engine-Liste. Das Regal erscheint nur, solange am Ort noch kein Angebot erzählt wurde (`counter.js:201`). Der Spezialistenbestand erscheint nur, solange kein Angebot ohne Vorrat existiert (`counter.js:181`). Belegt durch R8 §1.4.
+- Der Erzählpreis verdrängt am Tresen die Engine-Liste. Das Regal erscheint nur, solange am Ort noch kein Angebot erzählt wurde (`counter.js:201`). Der Spezialistenbestand erscheint nur, solange dieser Händler am Ort noch kein erzähltes Angebot hat (`counter.js:181`). Belegt durch R8 §1.4.
+- Dabei ist `stock` kein Vorrat, sondern eine Herkunftsmarke der Engine: `'counter'` (`counter.js:174`), `'manuals'` (`guild.js:1063`), `'f_gear'` (`items.js:664`). Bei einem Händler stammen Angebote ohne diese Marke aus der Erzählung (`offerLines`, Emit `world.js:5500`).
 - Der Preis hängt also nicht am Gegenstand, sondern an Weg, Ort und Vorgeschichte.
 - Gemessen: Erzählt der Alchemist einen Heiltrank für 8 oder 60 Gold, verkauft der Tresen still zu 8 bzw. 60 statt zu 24 Gold (R8 §1.4, Probe `r4_sources2`).
 
@@ -143,7 +145,7 @@ Die folgenden Befunde beschreiben den Bau, nicht einzelne Fehler. Die Fälle aus
    - Abgabe, `give`, Kapitulation (Gold 3797).
 2. **Nach der Erzählung** bucht `world.js`:
    - vorab zugestimmte Käufe (5209, 5533) und Verkäufe (5786, 5935);
-   - `giftFree` (4198) und `finishPayment` (3628);
+   - `giftFree` (4198), auch für Lohn privater Arbeit; nur in historischen Kampagnen mit formalen privaten Aufträgen der Altpfad `finishPayment` (3628, Weiche 2928-2931);
    - erzwungene Übergaben (5829);
    - Objektbewegungen (5036-5153).
 3. **In einer eigenen Nachricht** bucht `#pay <ID>` (`native_pay.js:69, 92, 110, 121, 129`).
@@ -154,7 +156,7 @@ Zählung [gezählt, .301, `git grep`]:
 | Ereignis bzw. Aufruf | Stellen |
 |---|---|
 | `coin.changed` | 20 Stellen in 9 Dateien; ohne den Altpfad `src/v4/delta.js` 18 in 8 |
-| `transaction.completed` | 12 Stellen in 6 Dateien |
+| `transaction.completed` | 12 Stellen in 7 Dateien: `src/party_rewards.js` 3, `world.js` 2, `trade.js` 2, `native_pay.js` 2, `commands.js`, `surrender.js`, `guild.js` je 1 (R7 §1.5 nannte 6 Dateien; auf .300 ebenfalls 7) |
 | `offer.created` | 9 Stellen in 5 Dateien |
 | `bookPurchase` | 5 Aufrufer (R7 nannte 4, listete aber 5; R8 §1.12) |
 | `bookSale` | 4 Aufrufer |
@@ -239,7 +241,8 @@ Für jede reguläre F-Zeile setzt `world.js:5362-5366` drei Werte neu:
 
 Damit gilt:
 
-- Die Überschreibung gilt **bedingungslos** (R8 §1.2).
+- Die Überschreibung gilt für **jede neue reguläre F-Zeile**, gleich ob der Zug als Ausrüstungszug erkannt wurde (R8 §1.2).
+- Ausgenommen ist nur die bezeugte Neubepreisung eines schon offenen Angebots: derselbe Verkäufer, derselbe Ort, derselbe Artikel in gleicher Menge, aber ein anderer genannter Preis (`revised`, `world.js:5354-5360`). Diese Zeile behält den belegten Erzählpreis. Wird dieselbe Zeile zum selben Preis erneut gemeldet, bleibt die bestehende Zeile (`world.js:5344-5345`).
 - Ob der Erzähler den Enginepreis vorher kannte, hängt dagegen an der Wortliste von B4.
 - Jede nicht erkannte Formulierung erzeugt die Abweichung aus L14: Die Erzählung nennt 8, 14, 22 und 10 Gold, das Buch 80, 80, 140 und 96 (Kapitel 2, Fall L14).
 
@@ -277,7 +280,7 @@ Damit gilt:
 | Tests | Handelsstufe: 114 Dateien, 1.142 ausgeführte Tests (22,8 %), 20.843 Zeilen Testcode. In einer Stichprobe von 36 Handelstests prüfen ≈ 53 % Heuristiken auf Modelldaten (±16 Prozentpunkte) | gezählt; Stichprobe [E] | R7 §3 |
 | Replay-Korpus | 175 von 2.235 Fällen (7,8 %) mit einem Kern-Handelsereignis; 21 % der Ablehnungen (97) handelsbezogen | gezählt | R7 §4 |
 
-Die Dateigrößen stammen aus .300. .301 ändert davon nur `src/ui/stage/counter.js` (315 → 303 Zeilen, Bühnenkostüm entfernt) [gezählt].
+Die Dateigrößen stammen aus .300. Von den reinen Handelsmodulen ändert .301 nur `src/ui/stage/counter.js` (315 → 303 Zeilen, Bühnenkostüm entfernt) [gezählt]; zu den Mischdateien siehe §0.3.
 
 ### 3.2 Änderungsrate
 
@@ -299,17 +302,17 @@ Reine Handelsdateien sind `trade`, `counter`, `finance_evidence`, `native_pay`, 
 
 | Patch | Punkt | Änderung | Art |
 |---|---|---|---|
-| .300 | AP-02 Proviant für SUPPLY | Warenklasse `provisions` per Namens-Regex (`items.js:76-95`, `content/rules.json:714-719`); gilt nur für neue Verträge | Wortliste |
+| .300 | AP-02 Proviant für SUPPLY | Warenklasse `provisions` als Feld am neuen Vertrag; ob eine Ware dazugehört, entscheidet eine Namens-Regex (`items.js:76-95`, `content/rules.json:714-719`); gilt nur für neue Verträge | Vertragsfeld (Warenklasse) plus Namens-Regex |
 | .300 | AP-04 gebuchte Schritte | `bookedSince` nennt dem Erzähler bis zu 4 gebuchte Schritte (`src/host.js:376-391`) | strukturell (Kontext) |
 | .300 | AP-05 Vertragsnotizen | `TERM_BIND`, `TERM_WORK` verwerfen erzählte Vertragsbedingungen | Wortliste |
 | .300 | AP-09 Ausrüstungszug | `GEAR_WORDS` und `venueStep` (`settlement.js:157, 166-182`) | Wortliste |
 | .300 | AP-10 Tresen am Ort | `ROLE_TRADES` und `venueOf` (`counter.js:19-37, 162-168`) | Wortliste |
 | .300-Abschluss, ausgeliefert mit .301 | `TERM_BIND` erweitert | „only … if/when/once/after“, Regel für they/them, negativer Rückblick „(?<!empty )“ (`world.js:109-125`); jetzt auch für Lieferverträge | Wortliste |
-| .300-Abschluss, ausgeliefert mit .301 | Übergabe am Gildenschalter | `toDesk` mit `DESK_TAKER`-Regex, `deskStaff` und `independentPayment` (`commands.js:531-551`) | Wortliste plus Zustandsprüfung |
+| .300-Abschluss, ausgeliefert mit .301 | Übergabe am Gildenschalter | neues Tor `toDesk` (`commands.js:534-536`) in der vorhandenen `deskHandover` (Prüfung `commands.js:538`); es nutzt die schon bestehenden `DESK_TAKER`, `independentPayment` und `deskStaff` (`commands.js:730-765`, aus Paket 1B/2) | vorhandene Wortlisten plus Zustandsprüfung; keine neue Regel (.300 §9) |
 
 - Quellen: [Korrekturpatch .300](../AVERETH_KORREKTURPATCH_300/README.md) §2 und §9, R5 §0 Nr. 3 und §2, `git diff 8a840f39 c5ba68ec`.
 - Die beiden letzten Zeilen stammen aus der Abschlusskorrektur nach der GPT-Gegenprüfung von .300 (Commits `b1cbd953`, `0d86a074`). Sie sind erst im Produktstand .301 enthalten.
-- Strukturell war nur AP-04. Alle anderen Punkte ergänzten Wortmuster oder Namensregeln.
+- Strukturell war AP-04, teilweise AP-02: Der Vertrag trägt seither eine Warenklasse, die Zugehörigkeit einer Ware entscheidet aber weiter ihr Name (R5 §2 E01). Die Übergabe am Schalter (G1) verknüpft vorhandene Wortlisten mit einer Zustandsprüfung. Die übrigen Punkte ergänzten Wortmuster.
 
 ---
 
@@ -317,10 +320,14 @@ Reine Handelsdateien sind `trade`, `counter`, `finance_evidence`, `native_pay`, 
 
 Jede Schwäche nennt die strukturelle Ursache, das Symptom im Spiel und den Beleg. Die Fälle sind in [Kapitel 2](02_BELEGE_SPIEL_UND_CODE.md) ausgeführt.
 
-**S1 Absichten im Freitext werden selten gebucht.**
+**S1 Ein Wunsch im Freitext bucht erst im zweiten Schritt.**
 - *Ursache.* Eine Buchung aus Freitext braucht vier Dinge im selben Zug: einen Planner-Befehl, eine offene Angebotszeile mit Wortbeleg, eine passende Zustimmung und einen passenden Namen. Ohne Angebot endet der Kauf mit „WANTS“ oder „CLARIFY“. Eine Zustimmung gilt nur im Zug ihrer Entstehung (`trade.js:837`).
 - *Symptom.* Der Spieler handelt. Die Erzählung erzählt den Handel, gebucht wird nichts.
-- *Beleg.* In II-B wurden 0 von 9 Freitext-Absichten gebucht. Alle 13 Transaktionen liefen über HUD, Tresen oder Gilde [gezählt, R5 §4, R8 §1.11]. Dazu kommt User30 T88 (R5-12).
+- *Beleg.* In II-B buchte kein Freitextzug: 0 von 9 Absichten, alle 13 Transaktionen liefen über HUD, Tresen oder Gilde [gezählt, R5 §4, R8 §1.11].
+  - Ein Produktfehler war davon nur I348. Drei Nichtbuchungen waren richtig (I295, I354, L77), I52 lief bewusst über die Karte, vier Züge waren Anfragen oder eine Forderung des NSC (L14, I323, I334, I47; Einordnung in [Kapitel 2](02_BELEGE_SPIEL_UND_CODE.md) §3.1).
+  - Die Zahl zeigt also, dass Freitext in II-B nie buchte. Sie zeigt nicht neun verfehlte Buchungen.
+  - **Die klaren Fälle sind I348 und User30 T88** (R5-02, R5-12).
+  - Im ganzen Korpus der Experimentauswertung zeigt sich das Muster: Eine Freitext-Zusage zu einem stehenden Angebot bucht in 54 von 63 Fällen, ein direkter Kauf- oder Verkaufsbefehl fast nie (Kauf 1 von 22, Verkauf 1 von 36). 57 von 72 Angebotsbuchungen fallen einen Zug nach dem Angebot [nachgezählt, [Kapitel 2](02_BELEGE_SPIEL_UND_CODE.md) §3.6].
 
 **S2 Erzählung und Buch laufen still auseinander.**
 - *Ursache.* Der Erzähler entscheidet Preis und Ausgang frei. Die Engine überschreibt danach (B9), verwirft oder meldet nur einen Hinweis (`overreach`, `world.js:5864`; Anzeige `src/v4/reply_hints.js:85-111`). Die Tresenpreise sind für ihn unsichtbar (B6).
@@ -335,7 +342,7 @@ Jede Schwäche nennt die strukturelle Ursache, das Symptom im Spiel und den Bele
 **S4 Waren haben keine Identität.**
 - *Ursache.* Erkennung über Namen und Kopfwörter (B3, B10).
 - *Symptom.* Gekaufter Proviant zählt nicht für den Proviantvertrag. Die „River Blade“ ist nicht kaufbar. Unbeteiligte Zeilen werden wegen eines gemeinsamen Wortes als neu bepreist geschlossen.
-- *Beleg.* B07 und R5-01/02 („sealed“ statt „ration“); L14 Fehler F4; Ivo s334 (R8 §1.14: l1, l3, l8 per `sameWant`).
+- *Beleg.* B07 und R5-01/02 („sealed“ statt „ration“); L14 Fehler F4; Ivo s334 (R8 §1.14: l3 „salt pork in a sealed crock“ und l8 Lampenöl per `sameWant` geschlossen; die ebenfalls geschlossene Zeile l1 war derselbe Hartkeks und wurde zu Recht neu bepreist).
 
 **S5 Eigentum ist nicht typisiert.**
 - *Ursache.* Es gibt kein Eigentümerfeld (B3). `object.move` blockiert nur `party_custody` (`world.js:2909-2912`). `objectMove` prüft Besitz nur, wenn das Ziel der Spieler ist (`world.js:5036-5153`).
@@ -350,7 +357,7 @@ Jede Schwäche nennt die strukturelle Ursache, das Symptom im Spiel und den Bele
 **S7 Freitexthandel kostet viele Modellaufrufe und Klärungsschleifen.**
 - *Ursache.* Planner, Erzähler und Extractor sind am Freitextkauf beteiligt. Preis und Zeile entstehen erst in der Erzählung.
 - *Symptom.* Ein Kauf im Freitext braucht 3 bis 7 Aufrufe, ohne Angebot bis 14. Am Tresen sind es 0.
-- *Beleg.* R3 §3 (Codepfade) und R4 Fall C3 (≥ 6 Aufrufe in ≥ 4 Nachrichten) [gemessen]. II-B: im Mittel 3,0 Aufrufe je Texthandel gegenüber 0,67 je Buchung über die Oberfläche [gezählt, R3 §3.1]. Der statische Handelsanteil der Planner- und Extractor-Prompts liegt bei 17 bis 18 %.
+- *Beleg.* R3 §3 (Codepfade) und R4 Fall C3: erster Zug gemessen („WANTS“), daraus abgeleitet ≥ 4 Nachrichten und ≥ 6 Aufrufe [aus dem Ablauf abgeleitet, nicht gemessen; R4 §2.1]. II-B: im Mittel 3,0 Aufrufe je Texthandel gegenüber 0,67 je Buchung über die Oberfläche [gezählt, R3 §3.1]. Der statische Handelsanteil der Planner- und Extractor-Prompts liegt bei 17 bis 18 %.
 
 **S8 Korrekturen werden zu Wortlisten.**
 - *Ursache.* Händler, Ware, Bedingung und Zustimmung werden aus Sprache erraten (B3, B4).
@@ -369,12 +376,17 @@ Jede Schwäche nennt die strukturelle Ursache, das Symptom im Spiel und den Bele
 
 **S11 Kanontexte und Code widersprechen sich an einzelnen Stellen.**
 - *Ursache.* Die Entscheidungen haben sich schneller geändert als die Texte.
-- *Beispiele* ([R6](analyse/bestandsaufnahme/R6_KANON_ENTSCHEIDUNGEN.md) S1–S7):
-  - Kanon Z. 363 („Handel … bleiben erzählte Züge“, .273) gegenüber dem stillen Tresen (ENT-486, Kanon Z. 145).
-  - „PRICE STANDS“ (Z. 153) gilt im Text noch, ist im Code aber durch ENT-429 entfallen.
-  - Gold steht in Z. 22 als [GEPLANT].
-  - ENT-438 und ENT-439 sind entschieden, aber nicht umgesetzt.
-- R6 zitiert die erste Stelle als Z. 354. Im heutigen Kanontext steht sie in Z. 363.
+- *Beispiele* ([R6](analyse/bestandsaufnahme/R6_KANON_ENTSCHEIDUNGEN.md) §6 S1–S7, R8 W14):
+  - Kanon Z. 363 („Handel … bleiben erzählte Züge“, .273) gegenüber dem stillen Tresen (ENT-486, Kanon Z. 145). Diese Spannung benennt R8 W14; R6 führt die Stelle nur als Vorgabe A17.
+  - „PRICE STANDS“ (Z. 153) gilt im Text noch, ist im Code aber durch ENT-429 entfallen (R6 S2).
+  - Gold steht in Z. 22 als [GEPLANT] (R6 S1).
+  - ENT-438 und ENT-439 sind entschieden, aber nicht umgesetzt (R8 §4).
+- *Spannungen, die den Tresen direkt betreffen:*
+  - ENT-42 verwirft einen „Ankauf über value_cp“. ENT-486 führt den Engine-Ankauf zu 50 bzw. 75 % ein (`counter.js:114-133`; R6 S4). Nach R6 hat das jüngere ENT-486 Vorrang.
+  - ENT-417 schließt eine „separate Shop-/Lagerwirtschaft“ aus, der Fachplan dazu auch „Nachlieferung“ (Kanon Z. 22; R6 S5). ENT-486 lässt ausverkaufte Lose nach 24 Stunden wieder erscheinen (`replenish`, `counter.js:135-154`).
+  - Kanon Z. 149 nennt einen Engine-Shop „einen separat zu entscheidenden Alternativentwurf, kein Teil des geltenden Handelsdesigns“. Der Tresen bietet aber Engine-Regal, Spezialistenbestand und Engine-Ankauf (`counterQuotes`, `counter.js:170-223`). Ob der Tresen ein solcher Engine-Shop ist, sagt der Kanon nicht [eigene Einordnung].
+  - ENT-430 legt „keine neue Handelsarchitektur“ fest (R6 S7). Das gilt für jede Neugestaltung, auch des Tresens; nach R6 braucht sie eine ausdrückliche Nutzerentscheidung.
+- R6 (A17) und R8 (W14) zitieren die erste Stelle als Z. 354. Im heutigen Kanontext steht sie in Z. 363.
 
 ---
 
@@ -385,7 +397,8 @@ Diese Eigenschaften sind belegt und sollten bei jeder Änderung erhalten bleiben
 1. **Die Buchung hält die Regeln ein.**
    - In II-B waren alle 13 Transaktionen korrekt [gezählt, R5 §4, R8 §1.11].
    - `bookPurchase` prüft vor jeder Buchung Angebot, Auswahl, Bindung, Zustimmung, Preisgrenze und Vorrat (`trade.js:826-944`; R1 §4).
-   - Falsche Buchungen sind im echten Spiel selten. Häufig ist dagegen, dass nichts gebucht wird.
+   - Falsche Buchungen sind im echten Spiel selten. Die belegten Fehler liegen dort, wo eine klare Absicht nicht gebucht wird (I348, T88) oder Erzählung und Buch auseinanderlaufen (S1, S2).
+   - Steht ein Angebot, bucht auch eine Zusage im Freitext meist (54 von 63 im Korpus, [Kapitel 2](02_BELEGE_SPIEL_UND_CODE.md) §3.6).
 2. **Tresen, HUD-Warenkorb und Gilde brauchen keine Modellaufrufe.**
    - Ein Tresenkauf kostet 3 Klicks, 0 Aufrufe und 2 Nachrichten (R4).
    - Gildenauszahlung und Teilung (I265) laufen ganz aus Engine-Daten (R5-11).

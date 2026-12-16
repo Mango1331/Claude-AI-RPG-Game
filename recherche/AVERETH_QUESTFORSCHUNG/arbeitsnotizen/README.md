@@ -2,11 +2,12 @@
 
 Dieser Ordner enthält die Arbeitsstände hinter dem Bericht. Sie sind nicht redigiert. Jede Aussage trägt einen Beleg als Datei:Zeile oder einen Messbefehl. Pfade zum Arbeitsordner der Forschung sind durch `<Arbeitsordner>` ersetzt, Pfade zum Produkt durch `<A0-Checkout .295>` oder `<A0-Checkout>`. Die Messskripte unter `verein/` im Arbeitsordner sind nicht mitkopiert. Ausnahmen sind der Prüfstand „Variante vor jeder Regel“ (`varianten.mjs`) und das Audit-Skript `module_merkmale.mjs`; beide liegen unter [`../prototyp/tools/`](../prototyp/tools/).
 
-Es gibt zwei Runden:
+Es gibt drei Runden:
 
 | Runde | Notizen | Produktstand | Sprache | Status |
 |---|---|---|---|---|
 | Architekturvereinfachung | 00_ARBEITSHYPOTHESE, V1–V4, E1–E11, SYNTHESE | **.295** (A0 `c7958ede`), main `c4b91557` | deutsch | **aktuell**; SYNTHESE ist die verbindliche Linie |
+| Umsetzung Questarchitektur | Q1 | **.295** → `experiment/quest-architecture` | deutsch | **aktuell**; Bericht in [10](../10_UMSETZUNG_QUESTARCHITEKTUR.md) |
 | erste Forschungsrunde | R1–R8 | .292 (A0 `2d6d393d`) | englisch (R4 deutsch) | **historisch**; Belege gegen .292, für .295 nicht neu geprüft |
 
 ## Architekturvereinfachung (Grundlage .295)
@@ -38,6 +39,12 @@ Die Notizen folgen der Nutzerergänzung „so einfach wie möglich“. V steht f
 | [E10](E10_NACHMESSUNG.md) | Nachmessung nach der Endprüfung: Rang E mit Radius 4, Stufe 1b ohne Bergung (Abhängigkeit von RECOVER), Brettgröße und Abenteuer je Brett; neue Schalter in `statistik1b.mjs` mit 7 Tests |
 | [E11](E11_PAKET.md) | Paket: Demo-Beschriftung „Stellung“ statt „Kopfgeld“ für die STELLEN-Etage, Neubau von `Gildenbrett.html`, Bilder neu erzeugt, `varianten.mjs` im Paket, Escaping spitzer Klammern für GitHub |
 | [SYNTHESE](SYNTHESE.md) | **verbindliche Linie** für den Bericht: Grundsatz, Bausteine, Brett, Stufen, Entscheidungen des Nutzers, Umgang mit der früheren Forschung, Belegqualität |
+
+## Umsetzung Questarchitektur
+
+| Notiz | Thema |
+|---|---|
+| [Q1](Q1_TESTKLASSIFIKATION.tsv) | Einordnung der historischen Tests beim Umbau (241 Zeilen: Datei, Test, Klasse, Maßnahme, Begründung); Zusammenfassung in [10 §6](../10_UMSETZUNG_QUESTARCHITEKTUR.md#6--prüfungen) |
 
 ## Erste Forschungsrunde (historisch, Grundlage .292)
 

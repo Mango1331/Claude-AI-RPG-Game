@@ -87,6 +87,10 @@ Bilder des Ausbau-Prototyps (historisch, mit [`prototyp/tools/bilder.sh`](protot
 | [05 · Abenteuer](05_ABENTEUER.md) | 25 Module als Abenteuerbibliothek, was in welcher Stufe spielbar ist, Verankerung in .295, Durchgänge, Kampagnenvielfalt, Red Team, was die Produkt-Engine bräuchte |
 | [06 · Empfehlung und Entscheidungen](06_EMPFEHLUNG_UND_ENTSCHEIDUNGEN.md) | Empfehlung, Stufenplan mit Messpunkten, 26 Entscheidungen, Registervorschläge, Risiken |
 | [07 · Architekturvereinfachung](07_VEREINFACHUNG.md) | die sechs Fragen der Ergänzung, was die Engine ableitet, Stimme N/K/O, was in Brettgenerator, Planner, Extractor, Erzählervertrag und Lorebook entfällt, neue Mindesttexte |
+| [08 · GPT-Review und Arbeitsteilung](08_GPT_REVIEW_UND_ARBEITSTEILUNG.md) | Gegenlesen der Forschung durch GPT, Arbeitsteilung für die Umsetzung |
+| [09 · Fachplan Questarchitektur](09_FACHPLAN_QUESTARCHITEKTUR.md) | Befund am Produktcode, was bleibt und entfällt, Familien und Bausteine, Brettregeln, Lohn, Prüfplan |
+| [10 · Umsetzung der Questarchitektur](10_UMSETZUNG_QUESTARCHITEKTUR.md) | was auf `experiment/quest-architecture` gebaut ist, Architekturentscheidungen, Messungen, Prüfungen, Einordnung der alten Tests, Grenzen |
+| [11 · Codex-Anleitung Questfamilien](11_CODEX_ANLEITUNG_QUESTFAMILIEN.md) | Familie und Baustein hinzufügen, Zeitfenster, Kombinationen, die zwölf ausgewählten Familien mit neuen Bausteinen und fehlenden Weltfähigkeiten, Pakete für Codex |
 | [`prototyp/`](prototyp/README.md) | `schlank/` (empfohlene Linie, Planer, Abenteuerplatz, Kern), Ausbau-Prototyp (Kern v2.2, Module), Weltdaten, Werkzeuge und Tests |
 | [`entwuerfe/`](entwuerfe/README.md) | die fünf Entwürfe der ersten Runde und die Richterbewertung |
 | [`arbeitsnotizen/`](arbeitsnotizen/README.md) | Notizen mit Datei- und Zeilenbelegen: R1–R8 (erste Runde), V1–V4 (Bestand .295), E1–E11 (Bau, Prüfungen und Nachmessung), [SYNTHESE](arbeitsnotizen/SYNTHESE.md) als bindende Linie |

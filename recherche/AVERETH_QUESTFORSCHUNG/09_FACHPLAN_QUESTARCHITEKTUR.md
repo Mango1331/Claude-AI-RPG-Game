@@ -1,6 +1,6 @@
 # 09 · Fachplan: schlanke und erweiterbare Questarchitektur
 
-**Claude, 16.12.2026.** Grundlage: Produkt .295 (A0 `experiment/211-openrouter-helper-single-runner` `c7958ede`), [GPT-Review 08](08_GPT_REVIEW_UND_ARBEITSTEILUNG.md), Forschung 01–07. Umsetzung auf `experiment/quest-architecture`, kein Produktmerge. Der Plan steht vor der Implementierung; was davon umgesetzt ist, steht im Umsetzungsbericht `10_UMSETZUNG_QUESTARCHITEKTUR.md` (folgt).
+**Claude, 16.12.2026.** Grundlage: Produkt .295 (A0 `experiment/211-openrouter-helper-single-runner` `c7958ede`), [GPT-Review 08](08_GPT_REVIEW_UND_ARBEITSTEILUNG.md), Forschung 01–07. Umsetzung auf `experiment/quest-architecture`, kein Produktmerge. Der Plan steht vor der Implementierung; was davon umgesetzt ist, steht im Umsetzungsbericht [10](10_UMSETZUNG_QUESTARCHITEKTUR.md); die Anleitung für neue Familien ist [11](11_CODEX_ANLEITUNG_QUESTFAMILIEN.md).
 
 > **Leitgedanke:** Die Engine stellt eine kleine, zuverlässige und erweiterbare Grundlage bereit. Die Kreativität der Questinhalte darf nicht durch unnötige technische Komplexität begrenzt werden.
 
@@ -216,7 +216,7 @@ Der Erzähler beschreibt Szenen, Personen und Verlauf frei. Geschützte Ergebnis
 
 ## 10 · Arbeitsablauf für Codex
 
-Kurzfassung, die volle Anleitung folgt als `11_CODEX_ANLEITUNG_QUESTFAMILIEN.md`:
+Kurzfassung, die volle Anleitung steht in [11](11_CODEX_ANLEITUNG_QUESTFAMILIEN.md):
 1. Eine Datei in `src/v4/quests/families/` anlegen und in `index.js` eintragen.
 2. In `offers(w)` Ziele aus der Weltsicht wählen und mit den Bauern binden.
 3. Titel, Auftraggeber und Anlass schreiben.

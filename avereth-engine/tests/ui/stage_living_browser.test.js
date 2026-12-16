@@ -85,6 +85,14 @@ test('299 · gate, jointed party, skip, map modes, local hiding and atlas neighb
     await p.click('#avs-options');
     await p.selectOption('#avs-minimap','small');
     await p.click('#avs-back');
+    await p.waitForSelector('.ap-small .ap-chart');
+    for(const width of [1100,1280]){
+        await p.setViewportSize({width,height:710});
+        const pools=await p.locator('#avs-pools').boundingBox();
+        const chart=await p.locator('.ap-small').boundingBox();
+        assert.ok(pools.x+pools.width<chart.x,'The compact map leaves the full HUD accessible');
+    }
+    await p.setViewportSize({width:1366,height:840});
     await p.click('.ap-small .ap-chart');
     await p.click('.avs-world #locate');
     await p.click('.avs-world #nearby summary');

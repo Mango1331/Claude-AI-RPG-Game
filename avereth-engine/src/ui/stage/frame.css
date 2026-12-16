@@ -296,6 +296,13 @@ body.avs-active #avs-stage .avs-sheet:is([data-book=character],[data-book=growth
 .ap-chart span.ap-task{color:#f9d079}
 #avs-stage .ap-hide{position:absolute;top:2px;right:2px;background:#0b1c21e6;border-color:#bc955e;width:26px;height:26px;padding:0;line-height:1;font-size:19px}
 #avs-pools .ap-map{margin:5px}
+@container field (570px < width <= 960px){
+    /* In this layout equipment moves into the horizontal HUD. Reserve the
+       corner even before the atlas illustration has finished decoding. */
+    #avs-field>.ap-small{width:112px}
+    #avs-body:has(~ .ap-small) #avs-pools{width:calc(100% - 149px)}
+    #avs-pools .ap-map{width:115px;flex:none}
+}
 @container field (max-width:760px){
     #avs-field>.ap-map{width:109px}
     #avs-field>.ap-map .ap-task{display:none}

@@ -1,0 +1,1162 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Karte der Heimwege · Avereth</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#193f3c;--paper:#f5f2e9;--rust:#8d3c25;--rule:#d8d1c0}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 system-ui,sans-serif}
+header{background:#123d3c;color:#faf3e1;position:relative;overflow:hidden}
+header svg{position:absolute;height:100%;right:0;top:0;opacity:.8}
+.wrap{margin:auto;max-width:1230px;padding:0 36px;position:relative}
+header .wrap{padding-top:46px;padding-bottom:48px}
+.kicker,small{font:bold .73rem/1.5 system-ui;letter-spacing:.18em;text-transform:uppercase}
+.kicker{color:#edd099}
+h1,h2,p{margin:0}
+h1{font:normal clamp(2.4rem,5vw,4.35rem)/1.14 Georgia,serif;letter-spacing:-.04em;margin:10px 0}
+header p{max-width:58ch;color:#dae6df}
+form{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:14px;margin:26px 0 16px}
+label{font-weight:600;font-size:.86rem}
+input,select,button{font:inherit;color:inherit;background:#fffdf6;border:1px solid #bdbcae;border-radius:6px;min-height:44px;padding:9px 13px}
+input,select{display:block;width:100%;font-size:1rem;font-weight:400;margin-top:5px}
+button{cursor:pointer;font-size:.9rem;font-weight:600}
+button:disabled{opacity:.55;cursor:default}
+button:hover:enabled,button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid #b76925;outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--rule)}
+output{margin-right:auto;font-size:.95rem;font-weight:600}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0}
+article{background:#fffdf7;padding:24px 27px;border:1px solid var(--rule);border-radius:8px;display:flex;flex-direction:column;scroll-margin:20px;box-shadow:0 3px 7px #32281206}
+article:target{outline:3px solid #b76925}
+article div{display:flex;justify-content:space-between;align-items:center;gap:10px}
+article button{min-width:44px;font-size:1.45rem;padding:0 6px;border-color:transparent;color:var(--rust)}
+small{color:var(--rust);letter-spacing:.1em;overflow-wrap:anywhere}
+a{color:inherit;text-underline-offset:4px}
+h2{font:normal 1.75rem/1.12 Georgia,serif;margin:6px 0 8px;letter-spacing:-.02em}
+em{font-size:.87rem;font-style:normal;color:#65553e}
+article p{font:1.1rem/1.58 Georgia,serif;color:#283936;margin-top:14px;hyphens:auto}
+footer{padding:10px 0 42px;font-size:.88rem}
+#empty{margin:25px 0}
+@media(max-width:980px){header svg{opacity:.24}form{grid-template-columns:1fr 1fr}form label:first-child,output{grid-column:1/-1;width:100%}}
+@media(max-width:730px){.wrap{padding:0 16px}header .wrap{padding:30px 16px}form,#list{grid-template-columns:minmax(0,1fr)}article{padding:18px}nav button{flex-grow:1}}
+@media print{header svg,form,nav,button,footer{display:none}header,header p,.kicker{background:white;color:black}#list{display:block}article{break-inside:avoid}}
+</style>
+<header>
+<svg viewBox="0 0 690 260" aria-hidden="true" fill="none">
+<defs><g id="tree"><path d="M0 0l-7 14h4l-7 12h8v6h4v-6h8L3 14h4Z" fill="#0b302f"/></g></defs>
+<circle cx="477" cy="101" r="52" fill="#e2bb79"/>
+<g stroke="#cdb882" opacity=".52"><circle cx="477" cy="101" r="68"/><circle cx="477" cy="101" r="75"/><path d="M477 7v18M383 101h19M553 101h18"/></g>
+<path fill="#56746a" d="M116 260l148-111 39 14 67-71 43 40 22-13 31 16 84-78 85 92 55-17v128Z"/>
+<path fill="#decda2" d="M510 94l40-37 47 51-45-28-14 17 2-15ZM340 124l30-32 31 29-34-14Z"/>
+<path fill="#285654" d="M37 260l182-76 62 12 70-32 58 26 81-34 51 18 105-73 44 31v128Z"/>
+<path d="M471 170q-152 36-26 39T291 270" stroke="#92aba0" stroke-width="8"/>
+<path d="M632 251Q617 177 539 185T404 150Q372 117 325 148" stroke="#f4dba2" stroke-width="2.5" stroke-dasharray="4 6"/>
+<circle cx="325" cy="148" r="5" fill="#f4dba2"/>
+<path fill="#0b302f" d="M108 260l152-42 121 42M462 260l228-86v86"/>
+<use href="#tree" x="235" y="195"/><use href="#tree" x="258" y="188"/><use href="#tree" x="280" y="197"/><use href="#tree" x="595" y="183"/><use href="#tree" x="621" y="177"/><use href="#tree" x="650" y="160"/>
+</svg>
+<div class="wrap"><div class="kicker">Avereth &nbsp; / &nbsp; Abenteuerforschung</div>
+<h1>Die Karte der Heimwege</h1>
+<p>150 Geschichten, Aufträge und freie Begegnungen. Ein Lesekatalog mit Spoilern und offenen Vorschlägen für die Welt von Avereth.</p></div>
+</header>
+<main class="wrap">
+<form role="search">
+<label>Volltextsuche<input type="search" id="query" placeholder="Ort, Titel, Motiv oder Kennung"></label>
+<label>Kapitel<select id="chapter"><option value="">Alle Kapitel</option></select></label>
+<label>Spielart oder Auswahl<select id="topic"><option value="">Alle Ideen</option></select></label>
+</form>
+<nav aria-label="Leseliste"><output id="count" aria-live="polite"></output>
+<button id="clear">Alle zeigen</button><button id="random">Überrasch mich</button>
+<button id="fav" aria-pressed="false"></button><button id="download">Auswahl speichern ↓</button></nav>
+<p id="empty" hidden>Hier gibt es noch keine Treffer. „Alle zeigen“ hebt die Filter auf. Mit dem Stern an einer Idee merkst du sie dir.</p>
+<section id="list" aria-label="Abenteuer"></section>
+<footer>Die Sterne gelten für diese Sitzung. „Auswahl speichern“ lädt alle markierten Texte als Datei herunter. Die Filter ändern die Auswahl nicht. <a href="#top">Nach oben</a></footer>
+</main>
+<script>
+const data=[
+ {
+  "n": "V01",
+  "t": "Schaum mit Gegenwind",
+  "g": "Jagd · kurz",
+  "b": "Am Waschplatz von Bell Vale treibt zwischen Apfelschalen ein Fleck Schaum stromauf. Ein einzelner Flussschleim hat schon zwei Körbe mitsamt den Böden verschluckt. Die Gilde sucht jemanden, der ihn besiegt. Ein schöner erster Kampf für jemanden, der die Strömung lesen kann. Die Wäscherin ruft vom Ufer, dass der Held den dritten Korb behalten dürfe, wenn er ihn ihr jeden Waschtag leiht.",
+  "h": "Valedorn Crown"
+ },
+ {
+  "n": "V02",
+  "t": "Der Schatten des Maurers",
+  "g": "Streit · ein Nachmittag",
+  "b": "In Alder Head teilen die Höhenhäuser Schmelzwasser nach dem Schatten einer Zinne. Gestern hat man sie ausgebessert. Heute bekommt der letzte Hof nichts. Auf dem alten Gerüst lässt sich die frühere Kante mit einer Schnur nachbilden. Soll die Gruppe das vor allen vorführen, den Maurer allein ansprechen oder erst einmal selbst Wasser hinauftragen? Der neue Überhang schützt ausgerechnet den gemeinschaftlichen Wintervorrat vor Regen.",
+  "h": "Valedorn Crown"
+ },
+ {
+  "n": "V03",
+  "t": "Es läutet unter dem Rad",
+  "g": "Dungeon · F",
+  "b": "Die Müller können den Takt ihrer Räder am Klang der versunkenen Bronze von Bellwater Crypt hören. Seit Tagen überholt ein Schlag das Rad. Räumt die Ebene mit dem Ninth Witness und seinem knöchernen Begleiter. Dann steigt ein Seil aus dem schwarzen Wasser. Der alte Müller hat seinen ersten Arbeitstag hier verbracht. Er bittet darum, ein einziges Mal selbst daran ziehen zu dürfen.",
+  "h": "Valedorn Crown"
+ },
+ {
+  "n": "V04",
+  "t": "Die Haube fällt",
+  "g": "Wettstreit · kurz",
+  "b": "In Snowcount sucht eine Falknerin einen unerfahrenen Handelspartner für einen Wettbewerb. Was der Vogel heimbringt, muss der Mensch bis Sonnenuntergang gegen ein besseres Festessen tauschen. Der Sieger des Vorjahrs fing mit einem Hasen an. Euer Vogel lässt eine noch warme Pastete fallen. Hinter ihm kommt bereits die Bäckerin über den Platz.",
+  "h": "Valedorn Crown"
+ },
+ {
+  "n": "V05",
+  "t": "An der flachen Stufe",
+  "g": "Großjagd · E",
+  "b": "Auf den Crown Steps zerschellen Knochen immer auf derselben Platte. Ein Kronengreif hat sich auf die Adler eines Hauses eingeschossen. Die Gilde sucht die Gruppe, die genau diesen Angreifer stellt. Aus dem Tal ist nur der Absturz zu sehen. Wer schon oben lagert, erlebt, wie ein zweiter Schatten die Adler aus der Deckung treibt. Bleiben, Verstärkung holen oder den Ausflug der Falkner absagen lassen?",
+  "h": "Valedorn Crown"
+ },
+ {
+  "n": "V06",
+  "t": "Das Gewicht einer Bitte",
+  "g": "Stadtgeschichte · offen",
+  "b": "Auf den Petition Steps trägt eine Frau jeden Restday dieselbe Bitte um eine leichtere Waage vor. Vom House of Measures bekommt sie stets recht. Erst wenn man eine entladene Barke vom First Quay zurückzieht, versteht man sie. Die amtliche Waage selbst muss auf jedem Kontrollgang mit, und das Boot der beiden alten Wäger geht dabei fast unter. Ein zweiter Satz Gewichte würde einem anderen Kai Arbeit verschaffen.",
+  "h": "Valedorn Crown"
+ },
+ {
+  "n": "V07",
+  "t": "Die wandernde Blüte",
+  "g": "Geleit · mehrere Etappen",
+  "b": "Die Imker der Honeyfields ziehen mit der Blüte vor dem Hochwasser her. Eine Fracht ist verstummt. Im Schatten lauschen, Waben ansehen oder die Wagen trennen? In diesem Frühjahr sind die stillen Körbe längst leer. Der Schwarm sitzt unter dem Wagen der Konkurrenz. Beide brauchen ihn am selben Tag in verschiedenen Gärten. Wer die alten Obstbäume von Pippin kennt, kann eine gemeinsame Rast vorschlagen.",
+  "h": "Valedorn Crown"
+ },
+ {
+  "n": "V08",
+  "t": "Das störrische Floß",
+  "g": "Bergung · kurz",
+  "b": "An den Charter Banks verkeilen sich zwei Floße. Die Holzstempel liegen innen, der Streit am Ufer ist laut. Zwischen den Stämmen haben Floßotter Muscheln versteckt. Die Jungen, die sich sonst einen Spaß daraus machen, wissen, wie man die Tiere heranlockt. Sobald die Muscheln fort sind, gibt das Holz nach. Wer übernimmt welches Floß, bevor beide davontreiben?",
+  "h": "Valedorn Crown"
+ },
+ {
+  "n": "V09",
+  "t": "Drei Nächte weiß",
+  "g": "Verteidigung · wiederkehrend",
+  "b": "Die Stiftung von Westmoor liefert Birke für die Stege. Frische helle Rinde zieht Torfkeiler an. Einmal möchte ich auf dem neuen Steg stehen, wenn das Wasser unter den Planken zu kochen beginnt. Später könnte ich die Stifter überreden, das Holz vorher schälen zu lassen. Dann fehlt den Korbflechtern noch jemand, der ihnen die Rinde trocken über das Moor bringt.",
+  "h": "Valedorn Crown"
+ },
+ {
+  "n": "V10",
+  "t": "Der vierte Fuß",
+  "g": "Einzeljagd · oberes F",
+  "b": "In Copper Leaves läuft scheinbar ein schwerer Ochse auf drei Beinen durch die Obstgärten. Im vierten Abdruck stecken Holzsplitter. Ein einzelner Rindenwandler schleift einen abgebrochenen Spalierpfosten mit sich. Der Auftrag gilt diesem Tier. Beim ersten Anblick aus der Nähe wird klar, warum die Pflücker den unversehrten Teil der Ernte auf den Bäumen gelassen haben.",
+  "h": "Valedorn Crown"
+ },
+ {
+  "n": "V11",
+  "t": "Der letzte Sack",
+  "g": "Dungeon · F",
+  "b": "Für Blind Ledger lobt die Gilde eine Räumung aus. Ein Kornhändler wettet nebenher, dass von seiner einstigen Lieferung kein einziges Korn verdorben sei. Nach dem Kampf gegen den Last Collector bläst der Zug die Spreu von den Waagen. In den trockenen Ritzen keimt Gerste. Bei der Heimkehr schuldet einer von euch dem anderen ein Bier. Ob Keimen als Verderb zählt, dürfte ein langer Abend werden.",
+  "h": "Valedorn Crown"
+ },
+ {
+  "n": "V12",
+  "t": "Pferde ohne Käufer",
+  "g": "Handel · saisonal",
+  "b": "Auf der Harrier Heath kreisen die Pferde vor dem Trinken um warme Steinplatten. Diesmal bleibt ein ganzer Zug Verkaufsfohlen stehen, sobald man ihn auf kaltes Pflaster führt. Als Ersatz für die abgesagte Vorführung in Rookfair kann die Gruppe Interessenten zur Weide bringen, einen warmen Vorführplatz mieten oder den Tieren Zeit lassen. Im letzten Fall reisen die besten Käufer ab. Vielleicht sind unter den gebliebenen die besseren Reiter.",
+  "h": "Valedorn Crown"
+ },
+ {
+  "n": "V13",
+  "t": "Die unsichtbare Kapelle",
+  "g": "Entdeckung · zwei Besuche",
+  "b": "Reedmere liefert Schilfmatten für eine Kapelle am Hof. Jede Matte enthält einen andersfarbigen Streifen aus abgelegter Schlangenhaut. Legt man sie wie bestellt, ergeben die Streifen eine hässliche Treppe. Vom Chor aus sieht man den Weg über die schwimmenden Inseln der Weber. Ein Weber möchte ihn ändern, seit dort eine Familie Zuflucht gefunden hat. Es reicht, eine einzige Matte zu drehen.",
+  "h": "Valedorn Crown"
+ },
+ {
+  "n": "V14",
+  "t": "Ein Hafen für einen Tag",
+  "g": "Großereignis · selten",
+  "b": "Die braune und die helle Flut treffen sich in Crownheart so genau, dass die Lastkähne auf einer sonst trockenen Wiese zwischen den Märkten stranden. Die Besatzungen öffnen die Ladeluken zum Verkauf. Die Gruppe kann mit den Fährleuten einen Hafen aus Türen bauen, einen Händler gegen die Ansprüche zweier Waagen vertreten oder mit dem allerersten ablaufenden Wasser auf einem Kahn hinausfahren. Wer erst später eintrifft, findet Kreideschilder mit den Namen der Schiffe in den Bäumen. Ein Wirt will nächstes Jahr wiederkommen, auch bei trockenem Wetter.",
+  "h": "Valedorn Crown"
+ },
+ {
+  "n": "C01",
+  "t": "Eine Leiter aus Blau",
+  "g": "Jagd · kurz",
+  "b": "In Blue Loom hängen die gefärbten Garne hoch über den Wipfeln. An einem regennassen Stamm führen blaue Fäden bis zum Boden. Eine einzelne Indigomotte hat eine ganze Tagesarbeit eingesponnen. Ein kleiner Kampf am Fuß des Baumes. Die Färberin bietet danach an, die Stelle im fertigen Tuch mit einem winzigen Bild des Siegers zu übersticken.",
+  "h": "Caelreth"
+ },
+ {
+  "n": "C02",
+  "t": "Der erste Widerspruch",
+  "g": "Gesellschaft · kurz",
+  "b": "Der erste Mensch, der sich im unfertigen Spiegel erkennt, hat ein Recht auf Widerspruch. Ein Lehrling in Glassmere will damit seine schlecht bezahlte Mutter zu Wort kommen lassen. Sie will auf keinen Fall. Während ein bestellter Zeuge die Lantern Steps hinuntereilt, sucht der Junge Ersatz. Man kann einspringen, die spiegelnde Seite verhüllen oder dem Zeugen zuhören. Auch er hat einen guten Grund, den Schliff durchfallen zu lassen.",
+  "h": "Caelreth"
+ },
+ {
+  "n": "C03",
+  "t": "Die Fähre aus einem Baum",
+  "g": "Arbeit · wiederkehrend",
+  "b": "Im Mirror Weald schuldet jeder, der einen Mast schlägt, dem Wald ein Jahr Fährdienst. Eine Schiffbauerin kann ihre Seite kaum noch bewegen. Sie sucht jemanden für die schwierige Überfahrt am Markttag. Wer die Passagiere einteilt, muss entscheiden, ob ein langer Mast überhaupt noch ins Boot darf. Ein alter Fahrgast erkennt am Astloch den Baum, für den er selbst einst gerudert hat.",
+  "h": "Caelreth"
+ },
+ {
+  "n": "C04",
+  "t": "Ein Fuchs gibt Antwort",
+  "g": "Ermittlung · unterwegs",
+  "b": "Die Wegzeichner der Seal Heath empfangen von einem unbesetzten Hügel Entwarnung. Ein Glasfuchs imitiert Lichtblitze zwischen Steinmännchen. Eine Wolke beendet beide Signale. Möglich sind eine Probe mit verändertem Takt, der Aufstieg zum Spiegel oder eine Befragung der Leute, die das Zeichen schon befolgt haben. Eine vermisste Reisegruppe folgt dem schönsten Aufblitzen immer tiefer in die Heide.",
+  "h": "Caelreth"
+ },
+ {
+  "n": "C05",
+  "t": "Die Stimme im Schleifstaub",
+  "g": "Dungeon · F",
+  "b": "Eine kaputte Stimmgabel summt am Eingang der Singing Seam. Für die Räumung wartet hinter den Käfergruppen die Choir Shell mit einem zweiten Käfer, der aus der Entfernung angreift. Der letzte tiefe Ton öffnet die Ader zum Licht. Wer aus Glassmere einen gehörlosen Schleifer mitgebracht hat, sieht ihn sofort an der vibrierenden Ledertasche nach seinem teuersten Werkzeug tasten. Es hat dem Ton geantwortet.",
+  "h": "Caelreth"
+ },
+ {
+  "n": "C06",
+  "t": "Der Preis eines Wasserfalls",
+  "g": "Handel · Streit",
+  "b": "An der Shuttle Bank mieten Spinnereien Fallhöhe. Zwei Betriebe haben das gleiche Stück Gefälle bezahlt. Beide können es benutzen, solange der obere nachts läuft. Nur dann schlafen die Familien auf den Trockenböden. Eine Probeschicht führt mitten ins Getöse. Man kann mit den Schlafenden umziehen, eine leisere Tätigkeit nach oben verlegen oder einem Betrieb helfen, seine Bestellung bei den Webern persönlich abzusagen.",
+  "h": "Caelreth"
+ },
+ {
+  "n": "C07",
+  "t": "Rückwärts durchs Wasser",
+  "g": "Fährte · kurz",
+  "b": "Eine Spiegelhirschkuh aus dem Mirror Weald watet rückwärts, um ihre Spur zu verbergen. Zwei Lehrlinge der Akademie streiten über ihre Laufrichtung. Wer einen Sieger benennen soll, kann nach abgeknickten Halmen suchen oder sich still ans Ufer setzen. Das Tier kommt zurück, prüft jede der beiden falschen Fährten und führt ein Junges quer durch die Zuschauer.",
+  "h": "Caelreth"
+ },
+ {
+  "n": "C08",
+  "t": "Der Winter beginnt mittags",
+  "g": "Dungeon · E und Nachspiel",
+  "b": "Bei Crayfish Vault blüht Eis am heißen Abfluss. Nach der Räumung und dem Sieg über den Pearl Diver läuft die Quelle kalt. Vor dem Aufbruch zeigen die Gärtner von Wintercress auf ihre dampfenden Kressebeete. Wer ihren Verdacht ernst nimmt, kann beim Bau von Abdeckungen helfen oder die Ernte vorziehen. Das kalte Wasser bietet später den ersten bezahlbaren Kühlplatz für die kleinen Arzneiküchen. Vielleicht zieht eine davon in ein leeres Gewächshaus.",
+  "h": "Caelreth"
+ },
+ {
+  "n": "C09",
+  "t": "Stunden voller Schnee",
+  "g": "Rettung · anspruchsvoll",
+  "b": "In Last Snows greift ein Eiswidder Spiegelbilder an den vereisten Gruben an. Ein Träger sitzt in einer eingerutschten Grube fest. Jedes Mal, wenn er seinen blanken Medikamentenkasten hochhält, hört er schon das Scharren. Ein Mantel über dem Kasten könnte den Helfern Zeit verschaffen. Über die andere Seite kommt man ungesehen heran, muss den Mann aber über das brüchige Dach bergen.",
+  "h": "Caelreth"
+ },
+ {
+  "n": "C10",
+  "t": "Der Schiefergarten",
+  "g": "Entdeckung · ruhig",
+  "b": "Die Schieferkrähen von Slatefold klemmen Schnecken zwischen zerbrochene Tafeln. Auf jeder Hälfte steht die erste Zeile derselben Schreibübung. Eine pensionierte Lehrerin in Roofmarket erkennt die linkshändige Schrift ihrer ersten Klasse. Sucht mit ihr das frühere Schulzimmer unter freiem Himmel. Ausgerechnet die schlechten Schüler haben die Ortsnamen auf den Rückseiten so oft geübt, dass man sie noch lesen kann.",
+  "h": "Caelreth"
+ },
+ {
+  "n": "C11",
+  "t": "Zwei Kielwasser",
+  "g": "Einzelkampf · oberes F",
+  "b": "Hinter einer Schwimmerin ziehen an den Singing Banks zwei Spuren durchs Wasser. Als sie aussteigt, dreht die zweite um. Die Gilde sucht jemanden, der den Wasserschatten bezwingt. Besonders schön wäre das kurze Warten auf die nächste Welle, während am Ufer die Wetten laufen, wessen Umriss er mit an Land bringt.",
+  "h": "Caelreth"
+ },
+ {
+  "n": "C12",
+  "t": "Die dritte Abschrift",
+  "g": "Rätsel · Asterhall",
+  "b": "In den Great Archives fehlt in einer Reiserolle jede dritte Zeile. Die billigste Straßenkopie hat sie alle, dafür fehlen ihr die Ortsnamen. Anstelle der Namen stehen dort kleine Sternbilder. Hält man die Blätter an der Noon Needle übereinander, steht in jeder Lücke ein anderer Stern über demselben Hügel. Wer die Himmelsrichtungen daraus abliest, findet den Weg zu einer kleinen privaten Sternwarte. Die Besitzerin möchte endlich wissen, wer dauernd Fremde zu ihr schickt.",
+  "h": "Caelreth"
+ },
+ {
+  "n": "C13",
+  "t": "Das Recht auf einen Irrtum",
+  "g": "Rivalität · über Wochen",
+  "b": "Eine Kartografin verkauft die beiden plausibelsten Lesarten einer alten Tiefenangabe an verschiedene Expeditionen. Die andere Gruppe mietet schon die Packtiere für die Fälle. Fahrt ihr mit dem Boot auf dem See Glassmere oder schließt ihr euch ihnen an? Die Zahl bezeichnet die Länge einer ausgelegten Leine. Der starke Seitenzug ist der fehlende Teil der Rechnung. Wer sich zuerst irrt, hat den besten Grund, der Konkurrenz noch hinterherzureisen.",
+  "h": "Caelreth"
+ },
+ {
+  "n": "C14",
+  "t": "Das Land im geschlossenen Auge",
+  "g": "Kanonoption · Expedition",
+  "b": "Ein neuer Schliff am Great Eye lässt beim Blinzeln die Konturen eines längst abgebrochenen Bauwerks auf dem See zurück. Jeder Betrachter sieht es von seinem eigenen Ufer aus. Aus widersprüchlichen Skizzen mehrerer Fähren lässt sich sein alter Schattenplatz ermitteln. Dort führt bei klarem Wasser ein heller Pflasterstreifen in die Tiefe. Die Akademie möchte den Schliff vollenden. Damit verschwände der einzige Weg, die übrigen Gebäude zu sehen. Offen bleibt, ob man ihn absichtlich unvollkommen lässt.",
+  "h": "Caelreth"
+ },
+ {
+  "n": "D01",
+  "t": "Eine weiße Zeile",
+  "g": "Jagd · Einstieg",
+  "b": "In Plover Reach frisst ein Ährenschleim eine bleiche Zeile mitten durchs Korn. Die Gilde sucht jemanden, der ihn erledigt. Von der Straße aus sieht man nur das Ende des Streifens. Die Schnitter oben auf dem Wagen feuern den Neuling wie bei einem Rennen an und geben einander vollkommen widersprüchliche Ratschläge.",
+  "h": "Duskreach"
+ },
+ {
+  "n": "D02",
+  "t": "Die Brücke riecht nach Äpfeln",
+  "g": "Stadtjagd · F",
+  "b": "Ein Flusskeiler der Ashbridge March wühlt sonst im weißen Ablauf der Hide Yards. Jetzt folgt er einer Spur vergorener Schalen von Low Hides in Richtung Markt. Der Kampf gilt dem eingeklemmten, wütenden Tier. Wer danach die klebrigen Radspuren zurückgeht, kann einem Fuhrmann zeigen, warum seine teuren Obstfässer deutlich leichter geworden sind.",
+  "h": "Duskreach"
+ },
+ {
+  "n": "D03",
+  "t": "Der Hund, der den Lohn holt",
+  "g": "Heimkehr · kurz",
+  "b": "In Blackgate setzt sich bei jeder Teilung am Last Share ein alter Hund in die Reihe und trägt die Münzen fein säuberlich in einem Beutel fort. Ein neuer Zahlmeister verdächtigt den Trainer am Platz der Jagdhunde. Folgt dem Hund bis Quiet Square. Dort übt ein Versehrter jeden Morgen den Gang zur Auszahlung und kommt inzwischen fast bis zur Tür. Vielleicht kann man ihm das letzte Stück entgegengehen.",
+  "h": "Duskreach"
+ },
+ {
+  "n": "D04",
+  "t": "Himmel voller Drachen",
+  "g": "Dungeon · F",
+  "b": "Über der alten Zolltreppe von Scarp Hold hängen Signaldrachen. Für die Räumung muss die Gruppe zwischen den vorderen Goblins und den Stachelkäfern dahinter ihre Kräfte einteilen. Wenn nach dem letzten Ruf die Drachen heruntertreiben, rennt draußen eine Schar Kinder los. Wer einen Siegerdrachen für die Gildenhalle will, hat gerade seinen schwierigsten Gegner kennengelernt.",
+  "h": "Duskreach"
+ },
+ {
+  "n": "D05",
+  "t": "Schlafplatz für einen Bürgen",
+  "g": "Gastrecht · eine Nacht",
+  "b": "In Hearth Bog bittet eine Fremde um Obdach für den Mann, der morgen für sie bürgen soll. Der ist noch unterwegs. Mehrere Feuer spiegeln sich in den Tümpeln, aber zu einem fehlt das Dach. Sucht den Mann bei den Irrlichtern, gebt ihm den eigenen Platz oder schlaft gemeinsam unter dem umgestülpten Torfkarren. Am Morgen bürgt vielleicht die Fremde für euch.",
+  "h": "Duskreach"
+ },
+ {
+  "n": "D06",
+  "t": "Der Abstieg gehört uns",
+  "g": "Dungeon · F bis E",
+  "b": "Eine stolze Gruppe will Howling Cleft aus eigener Kraft bis zum Dampfschlot räumen. Für eine spätere gemeinsame Tour in die Tiefe sucht sie schon am Eingang erfahrene Partner. Oben könnten die Wölfe schon besiegt sein, unten wartet der Copper Sleeper. Für Anfänger ist die erste Etage ein eigenes Ziel. Monate später kann dieselbe Gruppe oben die Stimmen anderer Neulinge hören, während sie selbst vor dem klaren Wasser im alten Trog steht.",
+  "h": "Duskreach"
+ },
+ {
+  "n": "D07",
+  "t": "Ein guter Winter für Witwen",
+  "g": "Ermittlung · mehrere Tage",
+  "b": "Zwei Spuren laufen unter den Tannen von Widow Fir zusammen. Die Holzarbeiter halten das für einen einzigen ausdauernden Wolf und bieten einen kleinen privaten Lohn. Eine Begleiterin könnte am zweiten Hang nachsehen. Hier kann ein ganzes Rudel auf die Rückkehrer warten. Ein glaubwürdiger Bericht hält die Sägen an. Den Hinterbliebenen fehlen damit die Einnahmen. Wer in Lodge End bereits Freunde hat, kann einen Vorschuss auf das Frühjahr erbitten.",
+  "h": "Duskreach"
+ },
+ {
+  "n": "D08",
+  "t": "Erst die Möwen",
+  "g": "Rettung · kurz",
+  "b": "Auf Horn Cape übertönen schreiende Hornmöwen das Blöken eines abgerutschten Lamms. Ein Hirte möchte die Vögel vertreiben. Von der anderen Seite der Kuppe verraten sie auf den Schritt genau, wo das Tier liegt. Winkt den Hirten herüber, damit er die richtige Stelle findet. Dann schreit es schon wieder, diesmal von seinem eigenen Hut.",
+  "h": "Duskreach"
+ },
+ {
+  "n": "D09",
+  "t": "Das Fort auf Leihboden",
+  "g": "Konflikt · offen",
+  "b": "Auf Blackstep pachten die Forts ihre Steinbrüche von Hirten. Am Tag der Rückgabe fehlt die Weide. Der Boden liegt, Stein für Stein, in einer Mauer. Die Hirten treiben ihre Tiere die Rampe hinauf und verlangen den ersten Schnitt auf der grasbewachsenen Krone. Die Gruppe darf eine Probeherde führen, die Wache vertreten oder aus den alten Pachtmaßen einen Ersatzhang heraushandeln. Unterdessen lockt der losgetretene Staub eine Steinbruchviper an.",
+  "h": "Duskreach"
+ },
+ {
+  "n": "D10",
+  "t": "Die fünfte Kufe",
+  "g": "Geleit · Dämmerung",
+  "b": "In den Wain Hills wetzen unter den Holzschlitten Wolfsrücken entlang. Vier Kufen hinterlassen fünf Rinnen. Die Fuhrleute wollen den Zug noch bis ins Trockene bringen. Wer das hintere Gespann anhält, kann den dicht darunter laufenden Wolf stellen. Wer alle Schlitten auf freiem Grund sammelt, verliert das letzte Licht, sieht dafür, wie viele Tiere dem Zug wirklich folgen.",
+  "h": "Duskreach"
+ },
+ {
+  "n": "D11",
+  "t": "Die Farben des Sieges",
+  "g": "Handwerk · frei",
+  "b": "In Madderwood brauchen Färber und Jagdhäuser dieselbe Eichenrinde. Eine junge Färberin verspricht, das Banner des nächsten Siegers ohne einen Span davon rot zu färben. Auf den Suhlenwänden stehen rote Hauerstriche. Holt mit ihr eine Probe, solange der Keiler anderswo ist. Beim Waschen wird der Stoff braun. Der Auftraggeber findet allerdings großen Gefallen an einem Banner, das man nur bei Regen erkennt.",
+  "h": "Duskreach"
+ },
+ {
+  "n": "D12",
+  "t": "Vor der anderen Gruppe",
+  "g": "Rivalität · Mossback Warrens",
+  "b": "Zwei Gruppen brechen fast gleichzeitig über den alten Steinbruchpfad auf. Die schnellere verliert einen Lastesel. Einholen, am Tier bleiben oder unterwegs einen Tausch aushandeln? Wenn die anderen die Ebene räumen, gehört ihnen der Sieg. Wer den Esel zurückbringt, wird vielleicht zum ersten Mal an ihren Tisch im Copper Kettle gebeten. Dort fehlen ausgerechnet die beiden, die bei der Jagd am lautesten waren.",
+  "h": "Duskreach"
+ },
+ {
+  "n": "D13",
+  "t": "Das Wehr, das keiner abbaut",
+  "g": "Küstenereignis · eine Tide",
+  "b": "Am Eelwater bleibt ein Wehr entgegen dem Brauch über die Tide hinaus stehen. Bei ablaufendem Wasser jagen Wehrschlangen zwischen den Pfählen. Der Besitzer sitzt auf der falschen Seite des Netzes und lässt niemanden schneiden. Die Maschen tragen auch seine schwimmende Werkstatt. Ein zweites Boot könnte sie übernehmen. Ohne Hilfe reißt die Strömung das Ganze fort und Wicklowe bekommt morgen einen ungeplanten Markt für nasse Möbel.",
+  "h": "Duskreach"
+ },
+ {
+  "n": "D14",
+  "t": "Ein Zimmer in Ashbridge",
+  "g": "Langzeitgeschichte · freie Wahl",
+  "b": "Über den Gerberhöfen steht ein Zimmer billig leer. Wer es irgendwann mietet, kennt bald das Geräusch, mit dem sich unten eine Haut vom Rahmen löst. Nach der ersten langen Reise hört es sich anders an. Der alte Gerber schont die Hände, ein Lehrling macht die Arbeit, eine Nachbarin will das Zimmer zum Trocknen. Untervermieten, einen gemeinsamen Arbeitstisch bauen oder mit dem Gerber aufbrechen, der seit Jahren den Ursprung des Greywater sehen möchte? Die große Reise kann damit anfangen, dass zwei Leute keinen Platz zum Sitzen haben.",
+  "h": "Duskreach"
+ },
+ {
+  "n": "A01",
+  "t": "Die zweite Schale bleibt leer",
+  "g": "Alltag · kurz",
+  "b": "In Second Bowl steht vor dem Next Meal die leere Schale für den nächsten mittellosen Gast. Die Wirtin stellt eine dampfende Mahlzeit hinein, setzt sich auf die Schwelle und wartet. Ihr Sohn kommt mit einem zweiten Löffel heraus und fragt leise, ob sie heute wieder warten will, bis jemand mit ihr teilt. Teilt das Essen mit ihr, übernehmt für eine Stunde die Küche oder zieht satt weiter. Der nächste Gast darf ruhig jemand anders sein.",
+  "h": "Ashen Scale Dominion"
+ },
+ {
+  "n": "A02",
+  "t": "Die Unterschrift der Kröte",
+  "g": "Ermittlung · komisch",
+  "b": "In Clay Choir trägt ein frisch gebrannter Ehevertrag den Daumenabdruck eines dritten Partners. Die Ofenkröten hinterlassen ebensolche Spuren im feuchten Lehm. Eine öffentliche Vorführung mit einem Reststück Ton könnte den Streit klären. Jetzt meldet sich aber tatsächlich ein dritter Gast mit einer Abschrift des Vertrags. Er war als Zeuge da und behauptet, ausgerechnet die Kröte sei sein Eigentum. Fragt ihn, wie er seine Kröte erkennt. Oder bittet ihn, ihr die vereinbarte Mitgift auszuzahlen.",
+  "h": "Ashen Scale Dominion"
+ },
+ {
+  "n": "A03",
+  "t": "Ein Seil, das schmeckt",
+  "g": "Jagd · F",
+  "b": "An den Bleached Horns hängt ein Korb voller Ziegenhaar über dem Abgrund. Schwefelmotten nagen die gelbe Kruste alter Seile ab. Die Gilde sucht Jäger für die Motten, die Träger wollen erst den Korb bergen. Im Korb sitzt der Lehrling, der prüfen sollte, ob das neue Seil besser hält. Er hat bereits ein sehr bestimmtes Urteil.",
+  "h": "Ashen Scale Dominion"
+ },
+ {
+  "n": "A04",
+  "t": "Der kälteste Platz im Haus",
+  "g": "Bühne · ein Abend",
+  "b": "In Kilnvoice soll eine Sängerin vor Drachen und Kobolden zugleich auftreten. Von den heißen Stufen aus sieht man nur ihren Kopf, unter den Stegen nur die Füße. Die Gruppe darf eine Probe inszenieren. Die Schalltrichter leiten eine Stimme nach unten, die kleinen Werkbänke tragen den Takt nach oben. Oder man macht aus der Ballade zwei verschiedene Stücke, deren Figuren sich erst beim Schlussapplaus begegnen.",
+  "h": "Ashen Scale Dominion"
+ },
+ {
+  "n": "A05",
+  "t": "Die Rechnung im Glas",
+  "g": "Handel · über einen Brand hinweg",
+  "b": "Eine Familie hat Anteile ihres nächsten Glasbrands als Kredit vergeben. Beim Öffnen des Ofens kommen hunderte tadellose kleine Fläschchen zum Vorschein. Bestellt war ein einziges großes Gefäß. Wer kann in den Gastmärkten von Open Palm so viele kleine Käufer finden? Die teuerste Möglichkeit wäre, ein außergewöhnliches großes Stück aus Caelreth kommen zu lassen. Die kühnste wäre, den Gläubiger als Teilhaber für eine Parfümreise zu gewinnen.",
+  "h": "Ashen Scale Dominion"
+ },
+ {
+  "n": "A06",
+  "t": "Was der neunte Schlot ausatmet",
+  "g": "Dungeon · E",
+  "b": "In Nine Furnaces zieht ein toter Ofen Luft. Die Räumung führt ohne Verschnaufpause von den Glutkäfern bis zum Blue Draught. Wenn ein unbenutzter Kamin endlich klare Luft ausstößt, lassen die Kinder der Werkleute ihre Papierbänder darin spielen. Die alten Schichtmeister lesen an den Richtungen ab, in welchem Nachbarschacht noch jemand Luft holt. Eine Suche im Werkviertel kann sich anschließen.",
+  "h": "Ashen Scale Dominion"
+ },
+ {
+  "n": "A07",
+  "t": "Schnee von unten",
+  "g": "Spurenlesen · kurz",
+  "b": "In den Cold Chimneys läuft ein schmaler Buckel unter dem Schnee durch die Kohlbeete. Ein Reiffuchs folgt den warmen Furchen. Die Gärtner wollen wissen, wo sie morgen pflanzen können. Mit dem Fuchs Schritt halten, seine Spur mit einem alten Beet vergleichen oder auf das erste Tauwasser warten. Wer ihm bis ans Ende folgt, steht mitten im verschneiten Schlafzimmer einer Ziege.",
+  "h": "Ashen Scale Dominion"
+ },
+ {
+  "n": "A08",
+  "t": "Das Pfand auf dem Rücken",
+  "g": "Großjagd · E",
+  "b": "Ein Plattenkeiler der Oath Steps hat seine Flanken an den Kanten des Gastmarkts blank gerieben. Die Händlerin, deren Stand er jeden Morgen zerlegt, erkennt im Panzer den Abdruck ihrer verschollenen Siegelplatte. Die Gilde will das gefährliche Tier bezwungen sehen. Nach dem Kampf ist die spiegelverkehrte Prägung vielleicht das beste Stück auf dem Markt. Ausgerechnet die Händlerin weigert sich, dafür zu bieten.",
+  "h": "Ashen Scale Dominion"
+ },
+ {
+  "n": "A09",
+  "t": "Die falsche Küste",
+  "g": "Seenot · Wettlauf",
+  "b": "Die Lotsen der Ochre Shore wechseln je nach Licht die Farben ihrer Schwimmer. Ein Ockerrochen folgt einem abgerissenen Zeichen. Vom Hang aus sieht es aus, als schwenke die ganze Fahrrinne in die Bucht. Rudert dem Frachter entgegen, holt auf den Tauschterrassen von Ochre Quay frische Farbe für ein Zeichen am Kai oder holt die abtreibende Farbe ein. Geht die Ladung verloren, liegt tagelang ein kupferroter Teppich aus Stoff auf dem Wasser.",
+  "h": "Ashen Scale Dominion"
+ },
+ {
+  "n": "A10",
+  "t": "Der Scherbenkäufer",
+  "g": "Handelsgeheimnis · Black Mirror",
+  "b": "Wer Scherben im See hinterlässt, haftet dafür. Ein Mann zahlt den Polierern Geld für den genauen Ort jedes Missgeschicks und schweigt darüber. Im Lens Basin sammeln sich Glasaale dort, wo es glitzert. Die Spur führt zu einem nächtlichen Ausflug mit zahlenden Gästen. Der Bootsführer hat den schönsten Anblick der Stadt geschaffen und verdient inzwischen an jedem weiteren Bruch. Fahrt als Gäste mit oder bietet ihm einen Versuch mit unversehrten Spiegeln an.",
+  "h": "Ashen Scale Dominion"
+ },
+ {
+  "n": "A11",
+  "t": "Die fehlende Mahlzeit",
+  "g": "Karawane · wechselnde Gäste",
+  "b": "In den Guest Heights kreist ein Geier über dem letzten leeren Tisch. Eine Karawane hat genau so viele Portionen hinterlegt, wie Leute vor ihr über den Grat zogen. Heute kommen auch die Träger zurück, die sonst auf der anderen Seite bleiben. Ein Gast darf auf den Schutz seines Gastgebers zählen. Wem bietet die Gruppe zuerst einen Platz an? Eine der Trägerinnen kann den Rückweg durch den Dampf am Geruch erkennen.",
+  "h": "Ashen Scale Dominion"
+ },
+ {
+  "n": "A12",
+  "t": "Das Rad bei stiller See",
+  "g": "Kampf · knappes Zeitfenster",
+  "b": "An der Shard Coast lösen Brandungskrabben bei Stillwasser die Pflöcke der Schleifräder. Ein Rad hängt schon schief über den Klippen. Wer sich den Tieren stellt, hört durch den ganzen Kampf, wie das Rad langsamer schlägt. Wer den Werkhof zuerst räumt, kann es in die Tiefe stürzen lassen. Der Meister würde dann gern seinen Lehrling sprechen, der ihm seit Jahren einen besseren Standort empfiehlt.",
+  "h": "Ashen Scale Dominion"
+ },
+ {
+  "n": "A13",
+  "t": "Die erste Nacht nach hundert Jahren",
+  "g": "Beziehung · selten",
+  "b": "Ein alter Drache erwacht in Cinder Throne und bittet um die Fortsetzung einer vor seinem Schlaf begonnenen Partie. Die koboldische Gegenspielerin ist längst tot. Ihre Nachkommen haben jede versuchte Antwort in winzige Spielsteine geritzt. Spielt den überlieferten Zug, bittet um eine neue Partie oder sucht die Urenkelin, die das ganze Spiel hasst. Der Drache weiß noch, worüber die beiden während des Spiels sprachen. Die Familie weiß es nicht mehr.",
+  "h": "Ashen Scale Dominion"
+ },
+ {
+  "n": "A14",
+  "t": "Der Weg, der sich häutet",
+  "g": "Kanonoption · Fernabenteuer",
+  "b": "An Glass Molt hebt sich bei großer Hitze eine hauchdünne Obsidianhaut vom Boden. Auf ihrer Unterseite stehen die letzten Fußabdrücke einer verschwundenen Prozession. Eine Koboldgemeinschaft möchte die Bahn aufrollen und im Kühlen lesen. Ein alter Gast will sie an Ort und Stelle zerschlagen, damit niemand seinen Zufluchtsort findet. Wer mitläuft, muss sich zwischen dem Lesen des alten Weges und dem Schutz der nachrückenden Träger entscheiden. Hinter jedem Schritt splittert eine Zeile.",
+  "h": "Ashen Scale Dominion"
+ },
+ {
+  "n": "F01",
+  "t": "Eine Hand zu wenig",
+  "g": "Besuch · kurz",
+  "b": "In Palm Sign hält der Gastgeber den Becher, damit der Gast mit beiden Händen einen Fehler zurücknehmen kann. Der Gastgeber von heute hat nur eine freie Klaue und drei Gäste. Wie begrüßt man sich? Krüge auf den Boden, reihum trinken, einander die Becher halten. Die jüngste Gastgeberin will ihre Lösung am nächsten Abend mit ihrem ersten eigenen Gast ausprobieren.",
+  "h": "Verdant Fang Court"
+ },
+ {
+  "n": "F02",
+  "t": "Der Wald stimmt zweimal ab",
+  "g": "Untersuchung · Dämmerung",
+  "b": "In Still Chase spricht man jetzt mit Händen. Fast jedes Zeichen für die Öffnung eines Weges wird aus den Blättern erwidert. Ein Schweigegeist kann Jagdzeichen wiederholen. Wer sich versetzt aufstellt, eine sinnlose Geste einstreut oder nach dem letzten Licht wartet, erkennt, welche Stimmen aus Fleisch und Blut kamen. Eine einzelne echte Gegenstimme steht noch draußen im Dunkeln. Jemand muss ihr freies Geleit anbieten.",
+  "h": "Verdant Fang Court"
+ },
+ {
+  "n": "F03",
+  "t": "Ein Becher für zwei",
+  "g": "Dungeon · E",
+  "b": "Bei First Sip läuft Wasser an der Wurzel bergauf. Nach der Räumung von Heartwell und dem Sieg über den Last Cutting gibt sie einen Becher klares Wasser frei. Zwei freiwillige Begleiter haben vor dem Eintritt erzählt, wozu sie ihn brauchen. Einer trägt einen fast vertrockneten Ahnenspross. Die andere möchte das Wasser mit ihren Geschwistern kosten, um eine verschollene Quelle am Geschmack wiederzuerkennen. Was ist mit dem Becher nach dem ersten Schluck?",
+  "h": "Verdant Fang Court"
+ },
+ {
+  "n": "F04",
+  "t": "Ein Dach aus Diebesgut",
+  "g": "Wettbewerb · F",
+  "b": "Ein Riesenrabe der Rook Crags stiehlt helle Kiele für seinen Windschutz. Die Dachdecker von Crowlip setzen ein Essen darauf, wer zuerst eine ganze Dachhälfte gedeckt hat. Gegen den Raben antreten, ihm das glitzernde Material abkaufen, indem man blanke Kiesel auslegt, oder seinen Windschutz als Vorbild nehmen? Beim ersten Sturm kommen alle zum Zuschauen.",
+  "h": "Verdant Fang Court"
+ },
+ {
+  "n": "F05",
+  "t": "Unter der zweiten Schlinge",
+  "g": "Kampf · Root Ladder",
+  "b": "Die Seilpfleger lassen Wildwechsel unter ihren Wegen frei. Heute hängt unter einer Liane eine zweite Schlinge, die langsam atmet. Eine Kronenschlange hat den einzigen trockenen Übergang zum Arbeitsplatz besetzt. Ein klarer Jagdauftrag für eine Gruppe, die sich hinauftraut. Besonders gern würde ich hier unten stehen, während der sonst so wortreiche Seilmeister zum ersten Mal um die Hand eines Reisenden bittet.",
+  "h": "Verdant Fang Court"
+ },
+ {
+  "n": "F06",
+  "t": "Der Gast im Gastgeschenk",
+  "g": "Komödie · kurz",
+  "b": "In Thornheart hat jemand einen warmen Korb an die falsche Familie geschickt. Als die Gastgeber ihn feierlich öffnen, schläft darin ein Kronenmarder. Niemand will die Kosten für einen weiteren Gast übernehmen. Der Marder erwacht, verschmäht das teure Festmahl und läuft mit dem Korb auf dem Rücken schnurstracks zu dem Haushalt, aus dem er entwischt ist. Haltet eine feierliche Abschiedsrede oder rettet die Tischdecke.",
+  "h": "Verdant Fang Court"
+ },
+ {
+  "n": "F07",
+  "t": "Bohnen für den Hirsch",
+  "g": "Landnahme · offene Folge",
+  "b": "Ein frischer Windbruch in Sunbreak gibt Raum für die erste gemeinsame Bohnenpflanzung zweier Haushalte. Weiße Hirsche fressen nur auf solchen Flächen. Wer den Boden absteckt, kann einen Streifen frei lassen, mit dem Jagdhaus über eine Jagd sprechen oder einen ungeteilten Versuch wagen. Bei der Ernte erkennt man am Wuchs der Bohnen noch den Umriss des Hirsches, der hier geschlafen hat.",
+  "h": "Verdant Fang Court"
+ },
+ {
+  "n": "F08",
+  "t": "Der Wind steht falsch",
+  "g": "Großjagd · E",
+  "b": "In Pelt Sound wird nur bei ablandigem Wind gehandelt. Dann nähert sich der Salzlakebär den Trockengestellen gegen den Wind. Bei einem übervollen Markt betreten die Träger mit ihren Lasten genau seine Bahn. Stellt das Tier, bevor es die Reihen erreicht. Für die Heimreise zählt plötzlich, wer vorher bereit war, die Ballen der fremden Konkurrenz mitzutragen.",
+  "h": "Verdant Fang Court"
+ },
+ {
+  "n": "F09",
+  "t": "Ein Baum fährt zur See",
+  "g": "Reise · still",
+  "b": "Ein Trauerzug aus den Pale Boughs trägt einen Steckling bis zur Küste. Eine Angehörige möchte ihn an Bord behalten. Wer bietet ihm auf einem Salzboot Süßwasser, Schatten und Raum für Wurzeln? Verhandelt mit der Besatzung oder sucht einen Platz an Land, von dem aus er jede Abfahrt sehen könnte. Später erkennt man dasselbe Boot von Weitem am ersten grünen Blatt über dem Bug.",
+  "h": "Verdant Fang Court"
+ },
+ {
+  "n": "F10",
+  "t": "Der Geschmack von gestern",
+  "g": "Erkundung · Hart Stair",
+  "b": "Die Quellhüter laden Verwandte zum Wasserkosten ein. Eine Schale schmeckt nach Rauch, eine nach Beeren, eine nach gar nichts. Ordnet ihnen mit einer blinden Gastgeberin die Bäche zu. Alle drei Wasser kommen heute aus demselben Lauf. Die Schalen selbst sind aus dem Holz alter Rastplätze geschnitten. Mit der richtigen Schale könnte jemand erstmals seit Jahren den Weg nach Hause beschreiben.",
+  "h": "Verdant Fang Court"
+ },
+ {
+  "n": "F11",
+  "t": "Ruhe für die Brutwand",
+  "g": "Rettung · Wing Coast",
+  "b": "Die Brutwand darf niemand betreten. Eine kleine Fischergruppe sitzt am Fuß der Klippe zwischen Sturmrobben und steigendem Wasser. Die Robben treiben Fische an den Fels. Man kann den Schwarm von einem Boot aus ablenken, mit dem Klippenrat eine Ausnahme aushandeln oder die Fischer über eine freie Rinne herausholen. Ohne Hilfe klettern sie selbst. Im folgenden Jahr fehlen die Nester genau entlang ihrer Spur.",
+  "h": "Verdant Fang Court"
+ },
+ {
+  "n": "F12",
+  "t": "Der honigschwere Ast",
+  "g": "Bergung · gefährlich",
+  "b": "Vor der Teilung im Cub Wood verschwinden ganze Nussäste unter der Erde. Ein Höhlenbär zieht sie in sein Lager. In einem Ast steckt noch der kostbare Honigtopf, an dem die Familie seit Generationen die Anteile abmisst. Das Tier ist eine gewaltige Gefahr. Die Gruppe darf auch mit leeren Händen zurückkehren und beim härteren Teil der Arbeit helfen. Wie teilt man, wenn niemand mehr der Größe der anderen Hände traut?",
+  "h": "Verdant Fang Court"
+ },
+ {
+  "n": "F13",
+  "t": "Der Platz des Feindes",
+  "g": "Rollentausch · Thornheart",
+  "b": "Eine Sprecherin bittet euch vor der Verhandlung, in ihrer Mulde unter der Thorn Crown Platz zu nehmen. Jeder Schlag der Hollow Drums ist dort schmerzhaft. Oben auf den Ästen versteht man ohne sie kein Wort. Probiert im leeren Hain einen vollständigen Streit aus, tauscht Plätze und gebt am Abend beiden Seiten eine Form, einander zu antworten. Die eigentliche Streitfrage dürfen die Linien selbst entscheiden.",
+  "h": "Verdant Fang Court"
+ },
+ {
+  "n": "F14",
+  "t": "Die Nacht des langen Schattens",
+  "g": "Kanonoption · Verfolgung",
+  "b": "Bei einer seltenen Verdunkelung lösen sich die Schatten der Tiere im Rainwood und ziehen den alten Wechsel entlang. Ein Schatten hinkt und bleibt an jeder Stelle stehen, an der der Wald seither gerodet wurde. Eine Jägerin erkennt den Gang ihres seit Jahren vermissten Partners. Wer ihm folgt, verliert die Gruppe bald aus dem Blick. Wer die Schneisen mit gespannten Umhängen überbrückt, kann ihn vielleicht bis zu seinem Körper führen. Bei Tageslicht wartet dort etwas, das längst ohne Schatten leben gelernt hat.",
+  "h": "Verdant Fang Court"
+ },
+ {
+  "n": "N01",
+  "t": "Der Chor in der Schneewehe",
+  "g": "Suche · kurz",
+  "b": "An der Harp Shore antworten Schneehühner aus kleinen Höhlen auf das singende Eis. Ein Sehnenmacher bittet um den stillsten Platz für eine Hörprobe. Einfach die Vögel aufzuscheuchen hilft nur bis zum nächsten Knacken. Wer sich geduldig dazusetzt, erkennt zwischen den Stimmen einen einzigen gleichbleibenden Ton. Er kommt von der Sehne, die der Meister selbst im vorigen Jahr dort vergessen hat.",
+  "h": "Rimewall Wilds"
+ },
+ {
+  "n": "N02",
+  "t": "Das Boot mit den falschen Kindern",
+  "g": "Familie · Überfahrt",
+  "b": "Die Ufer von Split Fjord tauschen Pflegekinder aus. Zwei ehemalige Pflegekinder, inzwischen erwachsen, wollen zum ersten Mal selbst die Überfahrt führen. Bei Nebel ruft einer die Hausnamen in der Reihenfolge seiner Kindheit, die andere beginnt mit ihrer Rückreise. Helft ihnen vom Ufer her, die beiden Lieder ineinander zu singen. Wer mitfährt, sieht, in welcher Bucht sie das Boot auch ohne Zuruf ein Stück länger treiben lassen.",
+  "h": "Rimewall Wilds"
+ },
+ {
+  "n": "N03",
+  "t": "Das zweite Echo",
+  "g": "Dungeon · E",
+  "b": "In Frozen Fold klingelt ein Zaun aus Geweih über blauem Eis. Die aufgebrochene Expedition ist längst umgekehrt. Ein Teilnehmer hört seinen Bruder noch immer rufen. Räumt die Ebene bis zum White Plough. Nun wirft das Eis zum ersten Mal ein wahres Echo zurück. Ruft die Namen der Suchenden. Die zusätzliche Antwort kommt von einem erschöpften Nachzügler oberhalb des Eingangs, der seinerseits nach euch sucht.",
+  "h": "Rimewall Wilds"
+ },
+ {
+  "n": "N04",
+  "t": "Der Preis des Nagels",
+  "g": "Handel · Nail Bay",
+  "b": "Schiffszimmerer gewinnen Nägel aus Treibholz. Ein Bootsbesitzer erkennt am krummen Kopf den letzten Nagel seines verschollenen Schiffes und will den ganzen Neubau beanspruchen. Der Schmied kann eine ganze Schublade gleicher Nägel vorzeigen. Wer den Streit den Zimmerleuten überlässt, kann am Strand der Spur gleich alter Planken folgen. An der nächsten Landspitze schlägt ein fast unversehrter Rumpf gegen den Fels. Aus dem Inneren hämmert es zurück.",
+  "h": "Rimewall Wilds"
+ },
+ {
+  "n": "N05",
+  "t": "Rückkehr der Lampen",
+  "g": "Begleitung · Nacht",
+  "b": "Am warmen Hang von Candle Bight verstecken Kerzenfüchse ihre Jungen hinter Harzlampen. Eine Gesellschaft wandert nach dem letzten Festlicht heim, doch plötzlich folgt jeder Laterne ein winziger heller Schwanz. Führt den Zug im Bogen zu den Bauen zurück oder bleibt bis zum Morgen bei den Lampen. Der Fährmann legt ab, sobald er glaubt, die Lichter am Steg zu sehen.",
+  "h": "Rimewall Wilds"
+ },
+ {
+  "n": "N06",
+  "t": "Jagd im weißen Atem",
+  "g": "Großjagd · oberes E",
+  "b": "An den Whale Roads wartet ein weißer Bär am warmen Atemloch der Robben. Seit gestern liegt der Steg einer Ölsiederei im Dampf. Die Gilde sucht die Gruppe, die den Bären besiegt. Ein Fischer bietet eine Fahrt von der offenen Wasserseite her an. Vom Land aus ist der Rückweg kürzer, vom Boot aus sieht man, wie weit das Eis schon unterhöhlt ist.",
+  "h": "Rimewall Wilds"
+ },
+ {
+  "n": "N07",
+  "t": "Das Recht am Wind",
+  "g": "Fundrecht · komisch",
+  "b": "Auf Drift Horn hängt man Treibgut für seine Finder in den Wind. Ein Klippenadler stiehlt Trockenfleisch und lässt dafür fremde Dinge auf dem Gestell fallen. Meldet eine kostbare Brosche an, folgt ihm zum Fels oder vertretet in einer improvisierten Verhandlung die Interessen des Finders. Die Kinder von Windrack haben dafür bereits einen Stuhl auf den höchsten Pfahl gebunden.",
+  "h": "Rimewall Wilds"
+ },
+ {
+  "n": "N08",
+  "t": "Die Weide hält den Atem an",
+  "g": "Rettung · Milk Glacier",
+  "b": "Ein Milchwurm folgt Erschütterungen den Schmelzkanal hinauf. Ein ganzer Viehzug steht auf der dünnsten Stelle. Wer das erste panische Tier fortführt, lockt den Wurm hinter sich her. Ein Stampftanz auf tragfähigem Grund wäre eine Gegenidee. Der älteste Hirte kann kaum noch gehen. Er hat aber eine erstaunlich laute Truhe voller hölzerner Weideglocken bei sich.",
+  "h": "Rimewall Wilds"
+ },
+ {
+  "n": "N09",
+  "t": "Ein Stern fehlt",
+  "g": "Navigation · Expedition",
+  "b": "Unter der Narwhal Crown mieten Sternkundige ein Boot. In der spiegelnden Bucht fehlen jede Nacht dieselben Sterne. Die Löcher eines atmenden Narwals bilden selbst einen Stern, der in langsamen Sprüngen wandert. Wer beide Bilder auseinanderhält, kann den Wolken zum Trotz einen verschollenen Beobachter auf seiner Scholle finden. Wer ihm zuerst zuruft, erfährt, dass er gerade die Suchenden gezeichnet hat.",
+  "h": "Rimewall Wilds"
+ },
+ {
+  "n": "N10",
+  "t": "Das Dorf in der Tasche",
+  "g": "Begleiter · Heimkehr",
+  "b": "Eine alte Frau in Wick Sound verkauft Fingerpuppen. Einer aus der Gruppe erkennt seinen früheren Quartiermeister an der Art, wie eine Puppe beim Sitzen die Knie reibt. Die Frau kann das ganze aufgelöste Winterlager spielen, aber sie kennt den letzten Abend nur vom Hörensagen. Ein Reisender könnte mitspielen, den Ausgang verbessern oder still zusehen. Bei der nächsten Vorstellung sitzt ein kleiner Neuankömmling unter den Puppen.",
+  "h": "Rimewall Wilds"
+ },
+ {
+  "n": "N11",
+  "t": "Spur über dem Pass",
+  "g": "Grenzreise · anspruchsvoll",
+  "b": "Auf Rimewall fräsen die Flügel eines Reifgreifs kurz vor dem Sturz Rillen in die Schneewechte. Eine Gruppe am anderen Hang winkt euch auf genau diesen Grat. Kehrt um, zeigt ihr den Schatten im Schnee oder wartet, bis das Tier auffliegt. Hinter dem Grat fällt das Wasser in eine andere Richtung. Wer den falschen Bach begleitet, kommt mit einer guten Karte in einem ganz anderen Land an.",
+  "h": "Rimewall Wilds"
+ },
+ {
+  "n": "N12",
+  "t": "Ein Sommer auf Vorschuss",
+  "g": "Wirtschaft · mehrjährig denkbar",
+  "b": "Sounding kauft die erste Wolle schon im Winter gegen Öl. Die Herden bleiben im Frühling hinter einer neuen Schneewehe stehen. Übernehmt die Schur oben, bringt die Ölhändler selbst über den Grat oder handelt eine Rückfahrt mit leeren Booten aus. Ein Scherer hat oben eine Familie gegründet und möchte künftig bleiben. Aus einer schlechten Handelsfahrt könnte eine regelmäßige Verbindung entstehen.",
+  "h": "Rimewall Wilds"
+ },
+ {
+  "n": "N13",
+  "t": "Die rote Spur unter dem Firn",
+  "g": "Expedition · White Furnace",
+  "b": "Schwarzer Staub verrät warme Löcher im Schnee. In einem dunklen Wurmgang schmilzt rotes Wollgarn aus dem Eis, mit Knoten im Abstand einer Armlänge. Eine frühere Seilschaft hat ihren Heimweg hinterlassen. Das Garn führt jetzt direkt in den Pfad eines Glutwurms. Sucht den Gegenanfang am Fels, folgt dem Tier oder kehrt mit einem Stück Garn zu der Weberin zurück, die für jeden Abnehmer einen anderen Knoten bindet.",
+  "h": "Rimewall Wilds"
+ },
+ {
+  "n": "N14",
+  "t": "Der Winter, den man mieten kann",
+  "g": "Kanonoption · sehr selten",
+  "b": "Aus einer Gletscherspalte kommt für wenige Tage der Wind eines vergangenen Winters. Wer ihm ein Zelt in den Weg stellt, hört, was damals an genau dieser Stelle im Lager gesagt wurde. Zwei Familien schleppen ihre alten Gestänge herauf, ein Kaufmann vermietet die guten Plätze. Man kann den Lageplan aus Herdsteinen rekonstruieren, einen privaten Abend vor Zuhörern schützen oder die verpasste letzte Vorstellung einer fahrenden Spieltruppe besuchen. Deren älteste Darstellerin möchte aus dem Publikum endlich einmal ihr eigenes Stück sehen.",
+  "h": "Rimewall Wilds"
+ },
+ {
+  "n": "S01",
+  "t": "Der Käufer hat Schluckauf",
+  "g": "Marktszene · kurz",
+  "b": "In Shear Song singt der Käufer die Farbe, die Scherer antworten mit der Ballenzahl. Ein Händler bringt ausgerechnet beim teuersten Vlies keinen ganzen Ton heraus. Springt als zweite Stimme ein, lasst ihn den Takt klopfen oder sucht jemanden, dessen Lachen genau die fehlende Tonhöhe trifft. Im nächsten Ort pfeifen Kinder bereits die neue Weise.",
+  "h": "Saltgrass Downs"
+ },
+ {
+  "n": "S02",
+  "t": "Am grünen Rand",
+  "g": "Einzeljagd · oberes F",
+  "b": "Die Herden auf den Saltgrass Downs ziehen an einem schmalen Saum frischer Halme entlang. Eine Steppenkatze folgt immer der grünen Kante hinter dem letzten Tier. Der Hirt hat ihren Weg auf einen Wollballen gezeichnet. Rollt ihn auf der Weide aus. Die Linie beschreibt einen Bogen zurück zu dem Ort, an dem die langsamsten Lämmer heute lagern.",
+  "h": "Saltgrass Downs"
+ },
+ {
+  "n": "S03",
+  "t": "Schatten zu verkaufen",
+  "g": "Handel · Hurdle Sky",
+  "b": "Ein Fuhrmann hat für die Mittagsstunde den besten Schattenplatz auf Hurdle Sky gewonnen. Nur verteidigt eine Gruppe Dünenpferde dort ihre zerbrochenen Hürden. Tauscht die Stunde, kauft ihm das Los ab oder tragt den Schatten auf einer Plane hinaus. Gerade als man sich geeinigt hat, beginnt die erste Wolke seit Tagen ihren Zug über den Markt.",
+  "h": "Saltgrass Downs"
+ },
+ {
+  "n": "S04",
+  "t": "Die dreizehnte Muschel",
+  "g": "Dungeon · F",
+  "b": "Eine Wendeltreppe aus Schalen führt in Thirteenth Gate unter die Tide. Räumt das Archiv gegen den Drowned Clerk und seine Wache. Die Schleuse spuckt eine Kette leerer Muscheln aus. Ein Mädchen aus Shellbank legt sie sich um die Hüfte und stampft einen alten Tanz der Deicharbeiter. Beim dreizehnten Schritt antwortet ein Tritt von der anderen Seite des Deichs.",
+  "h": "Saltgrass Downs"
+ },
+ {
+  "n": "S05",
+  "t": "Die Stunde des schlechten Korns",
+  "g": "Gemeinschaft · eine Nacht",
+  "b": "In Free Measures leihen die Speicher einander Platz für nasses Korn. Nun liegt in der gemeinsamen Schaufel eine Kornotter. Bringt das Tier aus dem Weg oder besorgt Ersatz. Wer dann mithilft, merkt, dass ein reicher Speicher seine Hälfte leer hält. Der Verwalter erwartet eine Familie, die vor Jahren sein eigenes Korn aufgenommen hat. Bei Regen kommt ihr Boot vielleicht zu spät.",
+  "h": "Saltgrass Downs"
+ },
+ {
+  "n": "S06",
+  "t": "Eine Flut für die Kinderstube",
+  "g": "Konflikt · mehrere Orte",
+  "b": "Die Muschelbänke von Seedboat brauchen Süßwasser. In Fork Marsh trommeln Geister unter dem geschlossenen Tor. Die Schleusenleute wetten, dass man sie am anderen Ufer hören kann. Fahrt zur Probe mit einem leeren Setzkorb hinaus, verhandelt in Twin Sills über eine zusätzliche Öffnung oder zieht mit den Züchtern weiter. Je nachdem, wo der neue Satz gedeiht, verlagert sich später der Markt.",
+  "h": "Saltgrass Downs"
+ },
+ {
+  "n": "S07",
+  "t": "Der schönste Tag für Läuse",
+  "g": "Kleinarbeit · Fleece Beach",
+  "b": "Die Wolle wird vor dem Verschiffen im Regen gespült. Strandläufer picken Ungeziefer heraus. Eine Ladung, für die besondere Reinheit versprochen wurde, zieht alle Vögel der Bucht an. Bringt die Ballen vor den Augen der Käufer ein zweites Mal ins Wasser oder verkauft die Vorführung als besonders gründliche Arbeit. Der Kapitän will nur endlich seine Planken wiedersehen.",
+  "h": "Saltgrass Downs"
+ },
+ {
+  "n": "S08",
+  "t": "Die Post fährt dreimal",
+  "g": "Ermittlung · Sandlark Cape",
+  "b": "Eine Höhlenlerche im Kalk pfeift wie das Postboot. Zweimal rennen die Träger umsonst zum Strand. Beim dritten Mal fehlt ein Sack. Am Boden des Lagers liegt ein trockener Streifen im nassen Kalk, ein Bootsmann hat einen zweiten Pfiff von Land gehört, bei Dead Seal wird ein besonders breiter Mantel zum Trocknen abgegeben. Im Sack stecken Briefe eines ganzen Jahres an eine Frau, die gestern in Letterhaven ankam und heute schon wieder abreisen will. Sie hat ihren eigenen Sack geholt. Was daran war überhaupt ein Diebstahl?",
+  "h": "Saltgrass Downs"
+ },
+ {
+  "n": "S09",
+  "t": "Die Sonne gehört der letzten Pfanne",
+  "g": "Jagd · oberes F",
+  "b": "In White Heel treiben Glasschleime bis in das letzte besonnte Salzbecken. Zwei Salzer ziehen gleichzeitig ihre Sonnensegel ein und treiben die Tiere damit zu den Nachbarn. Die Gilde sucht eine Gruppe, die die Schleime bezwingt. Wer vor dem Kampf die Schatten auf dem Boden betrachtet, kann abschätzen, welche Pfanne als Nächstes glitzert. Die Salzer selbst werden nach Feierabend noch lange miteinander zu tun haben.",
+  "h": "Saltgrass Downs"
+ },
+ {
+  "n": "S10",
+  "t": "Der kleine Deichkrieg",
+  "g": "Verteidigung · E",
+  "b": "An den East Fans öffnen große Fächerkrabben Löcher im Muscheldamm. Eine Mannschaft stopft sie mit Schalen, eine zweite sammelt jede brauchbare Schale für den eigenen Abschnitt ein. Haltet die Tiere auf, während der Damm geschlossen wird. Kommt die Flut durch, werden die höher gelegenen Häuser zu einer Insel. Dann lohnt sich jeder Gefallen, den euch ein Bootseigner schuldet.",
+  "h": "Saltgrass Downs"
+ },
+ {
+  "n": "S11",
+  "t": "Ein Brief, der trocken ankommt",
+  "g": "Lieferung · Reise",
+  "b": "Der Auftrag bei The Dry Post klingt lächerlich leicht. Liefert eine einzige unbeschriebene Seite ganz trocken ab. Ein Papiermacher prüft die Lager entlang der Strecke. Wer sie am Körper trägt, schwitzt. Wer sie ins Fass legt, muss dem Fuhrmann trauen. Wer im Regen umkehrt, kann immer noch die erste nasse Ecke vorzeigen und dem Mann erklären, an welchem Dach er sein Geld am besten anlegt.",
+  "h": "Saltgrass Downs"
+ },
+ {
+  "n": "S12",
+  "t": "Der Markt läuft davon",
+  "g": "Weltereignis · Fair Rise",
+  "b": "Packstroh voller Nager lockt kreisende Weihen an. Von oben sieht man, wie der Markt an einem Ende abgebaut und am anderen aufgebaut wird. Die Händler folgen demjenigen Stand, der noch trocken steht. Aus dem Gedränge kann man Lasttiere führen, als Wegweiser arbeiten oder mit dem eigenen Einkauf auf einem fremden Wagen sitzen bleiben. Am Abend stehen zwei Menschen mit vertauschten Ladenschildern nebeneinander und entdecken ein gutes gemeinsames Geschäft.",
+  "h": "Saltgrass Downs"
+ },
+ {
+  "n": "S13",
+  "t": "Ein Gast ohne Zoll",
+  "g": "Diplomatie · Low Sill",
+  "b": "Ein Wäger aus Crownheart kommt privat, um bei Open Grain in Measure End zu lernen, wie man nach einer Überflutung noch brauchbares Korn erkennt. Niemand glaubt an den privaten Besuch. Ihr könnt ihn als Lehrling mitbringen, öffentlich um eine Vorführung bitten oder die Speicherleute auf seine Seite der Grenze einladen. Beim letzten Vorschlag darf er erklären, wie seine Kollegen die mitgebrachten Proben behandeln werden.",
+  "h": "Saltgrass Downs"
+ },
+ {
+  "n": "S14",
+  "t": "Die Adresse der kommenden Flut",
+  "g": "Kanonoption · langer Bogen",
+  "b": "Bei Lost Post findet sich eine Postsammlung mit Anschriften, die alle stimmen. Nur wohnen die genannten Menschen noch nicht dort. Auf jedem Umschlag ist derselbe salzige Fingerabdruck. Findet die Absenderin anhand eines alten Ringes oder begleitet eine der Familien im nächsten Sturm. Jede rechtzeitig zugestellte Warnung könnte einen Umzug verhindern und damit einen späteren Brief unzustellbar machen. Die aufregendste Sendung wäre für ein Gruppenmitglied bestimmt, das seinen Brief lieber ungeöffnet verbrennen möchte.",
+  "h": "Saltgrass Downs"
+ },
+ {
+  "n": "G01",
+  "t": "Die zweite Schicht",
+  "g": "Gildenidee · Ablösung",
+  "b": "Eine übermüdete Gruppe hält einen Ort, an dem sie sich längst nicht mehr selbst helfen kann. Übernehmt ihre Arbeit und ermöglicht den Abzug. Auf einer Kaimauer kann die Aufgabe im nächsten Angriff bestehen, in einem Moor im ununterbrochenen Wachhalten eines Weglichts. Einmal sind die Vorgänger dankbar. Ein andermal ist der Hauptmann überzeugt, frische Leute seien ein öffentliches Eingeständnis seines Versagens.",
+  "h": "Gildenarbeit und freie Gelegenheiten"
+ },
+ {
+  "n": "G02",
+  "t": "Die unverschämte Beute",
+  "g": "Gildenidee · Einzeljagd",
+  "b": "Ein gefährliches Tier hat gelernt, erfolgreichen Jägern den Fang abzunehmen. Sucht genau diesen Räuber. In einer armen Gegend verraten ihn unberührte Innereien neben sauberen Schleifspuren. An einer reichen Jagdstraße engagiert ihn der Volksmund längst als Zolleinnehmer. Wer seine Gewohnheit kennt, kann einen eigenen Fang riskieren oder sich mit dem nächsten heimkehrenden Trupp zusammentun.",
+  "h": "Gildenarbeit und freie Gelegenheiten"
+ },
+ {
+  "n": "G03",
+  "t": "Das offene Tor",
+  "g": "Gildenidee · Rückeroberung",
+  "b": "Erobert einen besetzten Außenposten so zurück, dass eine Ablösung tatsächlich hineinkommt. Ein harter Kampf gegen die Besatzer ist für sich ein gutes Abenteuer. Anders spielt es sich, wenn sie sich ergeben wollen und die Ablösung draußen ihr Kommen für einen Ausfall hält. Als Schauplatz taugen ein Harzhof mit schmalem Tor, ein offener Pferch oder ein Stapelplatz mit Zugang nur vom Wasser.",
+  "h": "Gildenarbeit und freie Gelegenheiten"
+ },
+ {
+  "n": "G04",
+  "t": "Eine Meile Frieden",
+  "g": "Gildenidee · Schutz",
+  "b": "Pilger, Scherer und müde Ernteleute müssen einen offen einsehbaren Abschnitt passieren. Die Gruppe darf Zeitpunkt und Reihenfolge selbst wählen. Ein schneller Zug lässt die Langsamen allein. Ein gemeinsamer Abmarsch verrät sich weithin. Beim zweiten Einsatz könnte der zu schützende Zug aus zwei Lagern bestehen, die nur einander fürchten. Der schönste Schluss ist der Augenblick, in dem alle in verschiedene Richtungen weitergehen.",
+  "h": "Gildenarbeit und freie Gelegenheiten"
+ },
+ {
+  "n": "G05",
+  "t": "Der falsche Berg",
+  "g": "Gildenidee · Suche",
+  "b": "Eine Expedition hat ein eindeutiges Bild ihres letzten Nachtlagers hinterlassen. Nur sieht der benannte Berg vom Lager aus ganz anders aus. Faltet die Skizze, vergleicht den Winkel zweier Gipfel oder fragt, welche Seite der Zeichner beim Abpausen oben hatte. An der Küste tritt an die Stelle des Berges ein bei Ebbe geteilter Fels. Am Ziel kann eine gescheiterte Expedition längst eine erfolgreiche Werkstatt betreiben.",
+  "h": "Gildenarbeit und freie Gelegenheiten"
+ },
+ {
+  "n": "G06",
+  "t": "Zahltag im Feindesland",
+  "g": "Frei · Verhandlung",
+  "b": "Eine Reisegesellschaft sitzt mit wertvollem, hier unbrauchbarem Lohn fest. Findet jemanden, der gerade diese Gegenleistung brauchen kann. Ein Fährdienst aus Caelreth wäre für einen Mastkäufer interessant, ein Anspruch auf den nächsten Glasbrand für einen Arzneihändler. Mit jeder gefundenen Person wird die Runde um das Feuer größer. Am Ende könnte es schneller sein, gemeinsam nach Hause zu gehen.",
+  "h": "Gildenarbeit und freie Gelegenheiten"
+ },
+ {
+  "n": "G07",
+  "t": "Der lange Rückweg",
+  "g": "Gildenidee · Bergung",
+  "b": "Hingehen ist leicht. Dann liegt da ein vollständiges Mühlrad, eine zerbrechliche Wandmalerei auf nassem Kalk oder ein Bett, in dem noch ein Patient schläft. Wählt, was am Stück zurückkommen muss, worüber sich mit dem Eigentümer reden lässt und wer beim Tragen hilft. Erst beim Umdrehen wird aus der niedrigen Tür am Eingang ein ernstes Abenteuer.",
+  "h": "Gildenarbeit und freie Gelegenheiten"
+ },
+ {
+  "n": "G08",
+  "t": "Ein großes und viele kleine",
+  "g": "Gildenidee · Kampf",
+  "b": "Hinter einer verwüsteten Weide steckt ein einzelner gefährlicher Räuber. Die kleineren Aasfresser am Rand haben bereits den Rückweg entdeckt. Wer den großen zuerst stellt, wird bei der Heimkehr erwartet. Wer die kleineren zuerst jagt, gibt dem großen Zeit zu verschwinden. Varianten wachsen aus dem Ort. An einer Klippe kreisen sie sichtbar, unter den Bohlen eines Marktes hört man sie nur.",
+  "h": "Gildenarbeit und freie Gelegenheiten"
+ },
+ {
+  "n": "G09",
+  "t": "Das zweite Ufer",
+  "g": "Frei · Erkundung",
+  "b": "Findet eine Möglichkeit, ein verabredetes Zeichen auf der anderen Seite eines Hindernisses zu erwidern. Über einen See helfen Spiegel oder ein Boot. In einem Bergtal wandert ein Lied durchs Echo. Im Wald könnten Trommler von Krone zu Krone antworten. Beim zweiten Besuch benutzen Fremde das vereinbarte Zeichen bereits als Gruß. Jetzt kann man sich selbst einmal verirren und auf eine Antwort hoffen.",
+  "h": "Gildenarbeit und freie Gelegenheiten"
+ },
+ {
+  "n": "G10",
+  "t": "Drei ehrliche Lügner",
+  "g": "Frei · Ermittlung",
+  "b": "Ein Augenzeuge saß hoch im Sattel, ein zweiter unter dem Wagen, ein dritter hörte nur den Aufprall. Stellt den Vorfall mit ihrem Einverständnis nach. Eine als Überfall gefürchtete Bewegung könnte die eigene Plane im Wind gewesen sein. Interessanter wird die Wiederholung im dunklen Zimmer eines Gasthauses, wenn plötzlich alle drei behaupten, es habe damals noch eine vierte Stimme gegeben.",
+  "h": "Gildenarbeit und freie Gelegenheiten"
+ },
+ {
+  "n": "G11",
+  "t": "Das leere Viertel",
+  "g": "Gildenidee · Evakuierung",
+  "b": "Ein Viertel muss vor Feuer, Treibeis oder einer näher rückenden Kreatur geräumt werden. Übernehmt den schwierigen Rest, während die Bewohner den größten Teil der Arbeit selbst tun. Ein Färber hat sein Gehör verloren. Eine Gastgesellschaft verweigert ohne Gastgeber den Aufbruch. In einem dritten Fall sind alle bereits draußen, aber die Leute von gegenüber laufen zum Plündern hinein.",
+  "h": "Gildenarbeit und freie Gelegenheiten"
+ },
+ {
+  "n": "G12",
+  "t": "Die letzte Lieferung vor dem Fest",
+  "g": "Frei · Handwerk",
+  "b": "Ausgerechnet das Material für den wichtigsten Festbrauch fehlt. Lasst euch den Brauch vorführen und entscheidet, was wirklich gebraucht wird. Eine durchscheinende Laterne muss Schatten werfen können, ein Festbrot lässt sich vielleicht aus vielen kleinen Laiben brechen. Eine knappe Lieferung quer durch die Nacht bleibt die naheliegende Lösung. Besonders schön, wenn ein Ersatz beim nächsten Fest als neue Tradition wiederkehrt.",
+  "h": "Gildenarbeit und freie Gelegenheiten"
+ },
+ {
+  "n": "G13",
+  "t": "Mit der anderen Mannschaft",
+  "g": "Gildenidee · zwei Expeditionen",
+  "b": "Eine Gruppe möchte eine Ebene räumen. Die andere braucht draußen jemanden, der überlebende Rückkehrer empfängt oder den gefährlichen Anmarsch sichert. Wählt die Arbeit, die euch reizt. Der gemeinsame Abend liefert zwei ungleiche Berichte. Bei einem späteren Aufbruch haben die damaligen Anfänger womöglich die schwierigere Arbeit übernommen. Wenn die anderen den Sieg errungen haben, ist es an euch, eine Runde auszugeben.",
+  "h": "Gildenarbeit und freie Gelegenheiten"
+ },
+ {
+  "n": "G14",
+  "t": "Der blinde Fleck der Zunft",
+  "g": "Frei · Berufsprobe",
+  "b": "Eine Meisterin braucht jemanden, der ihr Erzeugnis ohne jede Vorbildung ausprobiert. Tragt den berühmten Reisemantel durch den ersten Schauer, lasst euch nach einer Wegtafel führen oder übernachtet im neuen Gästehaus. Die ehrliche Rückmeldung darf vernichtend ausfallen. Einmal ist der Mantel perfekt. Auf dem Rückweg begegnet ihr einer Dutzendschaft Nachahmer, die der Meisterin die Ausstellung stehlen.",
+  "h": "Gildenarbeit und freie Gelegenheiten"
+ },
+ {
+  "n": "G15",
+  "t": "Die Jagd von morgen",
+  "g": "Gildenidee · gewöhnliche Jagd",
+  "b": "Eine Gilde braucht schlicht eine Verringerung der Gefahr durch eine verbreitete Kreaturenfamilie im benannten Umland. Wählt das eigene Revier. In der Nähe der Wege gibt es leichter Hilfe, weiter draußen vielleicht eine größere Gruppe. Der interessante Unterschied beim Wiederholen liegt im eigenen Können. Der frühere Angstgegner wird zur Gelegenheit, eine frisch gelernte Technik auszuprobieren oder nach einem einzigen guten Kampf heimzukehren.",
+  "h": "Gildenarbeit und freie Gelegenheiten"
+ },
+ {
+  "n": "G16",
+  "t": "Wer übernimmt hier?",
+  "g": "Frei · Nachfolge",
+  "b": "Manchmal ist der Auftraggeber selbst der letzte Grund, weshalb ein Dienst noch existiert. Helft einer müden Lotsin, einem Totengräber oder der Gastgeberin am Grat, einen freien Tag zu nehmen. Die Vertretung kann es besser, schlechter oder völlig anders machen. Beim nächsten Besuch könnte die bisherige Auftraggeberin auf der anderen Seite des Tresens stehen und erstmals Zeit für ein Abenteuer haben.",
+  "h": "Gildenarbeit und freie Gelegenheiten"
+ },
+ {
+  "n": "P01",
+  "t": "Heute führe ich",
+  "g": "Rollentausch · Tagesreise",
+  "b": "Eine sonst schweigsame Gefährtin bittet um die Führung für den Heimweg. Sie plant ausgezeichnet, macht jedoch an jedem zweiten Hof halt, um einen Hund zu begrüßen. Beim letzten Hof kommt kein Tier gelaufen. An der Tür hängt die Leine, frisch gefettet. Zum ersten Mal möchte sie, dass jemand anderes vorausgeht. Hinter dem Haus übt der alte Hund schon einen neuen Weg mit dem Bauern, der sein Augenlicht verliert.",
+  "h": "Persönliche Geschichten"
+ },
+ {
+  "n": "P02",
+  "t": "Das freie Bett",
+  "g": "Rückkehr · Gasthaus",
+  "b": "Die Gruppe kommt nach langer Abwesenheit zum alten Wirt zurück. Er hat die Sachen eines Ausgeschiedenen so in einer Kiste verstaut, wie sie auf dem Nachttisch lagen. Obenauf liegt ein einzelner Knopf von der Jacke eines noch Mitreisenden. Beim Auspacken kann man eine Freundschaft entdecken, von der unterwegs niemand etwas ahnte. Vielleicht möchte der Besitzer die Kiste selbst abholen.",
+  "h": "Persönliche Geschichten"
+ },
+ {
+  "n": "P03",
+  "t": "Nur die schlechten Tage",
+  "g": "Lernreise · mehrere Begegnungen",
+  "b": "Ein erfahrener Abenteurer will keinen Schüler mit Siegesgeschichten. Zeigt ihm die Stelle einer eigenen Umkehr, erzählt ihm von einem Irrtum oder begleitet ihn zu seiner eigenen peinlichsten Niederlage. Dort ist heute ein ausgesprochen harmloser Teich. Die Lehrstunde beginnt, als er zugeben muss, dass er an diesem Ufer immer noch Angst hat.",
+  "h": "Persönliche Geschichten"
+ },
+ {
+  "n": "P04",
+  "t": "Die zweite Geige",
+  "g": "Rivalität · Festabend",
+  "b": "Zwei Sänger tragen denselben gemeinsamen Sieg vor. In jeder Version ist der andere Kämpfer der komische Gehilfe. Wer führt die nächste Strophe? Mitspielen, den Liedpreis teilen, den schlafenden Wirt zum Helden machen. Die Verliererin des Abends reist vielleicht ab morgen in dieselbe Richtung, fest entschlossen, sich persönlich ein besseres Ende zu verdienen.",
+  "h": "Persönliche Geschichten"
+ },
+ {
+  "n": "P05",
+  "t": "Eine Bitte vor der Verwandlung",
+  "g": "Klassenwahl · freiwillig",
+  "b": "Ein Gefährte steht vor einem wichtigen Schritt seiner Entwicklung und bittet um eine letzte gemeinsame Jagd auf die alte Art. Danach lässt er sich von drei Leuten schildern, wie sie ihn in Gefahr erlebt haben. Eine Antwort trifft ihn unerwartet. Er darf die Wahl aufschieben. Dieselbe Bitte könnte vom Spieler selbst ausgehen, bevor er sich für eine Entwicklung entscheidet.",
+  "h": "Persönliche Geschichten"
+ },
+ {
+  "n": "P06",
+  "t": "Ein Abend ohne Übersetzer",
+  "g": "Nähe · Reise",
+  "b": "Zwei Mitreisende verständigen sich seit Wochen nur über einen Dritten. Der geht heute früh schlafen. Ein verkohlter Pfannkuchen, ein Stück Schnur und das Nachspielen des ersten Zusammentreffens reichen für einen erstaunlich langen Abend. Am Morgen möchte der Übersetzer wissen, warum beide lachen, sobald er seine Mütze aufsetzt.",
+  "h": "Persönliche Geschichten"
+ },
+ {
+  "n": "P07",
+  "t": "Der Berg ist mir egal",
+  "g": "Trennung · wieder offen",
+  "b": "Nach dem mühsamen Anstieg steht der Gipfel in Sicht. Die Freundin, die die Reise angeregt hat, räumt ein, dass sie hier nur nach jemandem Ausschau hielt. Sie hat ihn unten im Tal erkannt und will zurück. Weitersteigen, gemeinsam absteigen oder einen Treffpunkt ausmachen? Wer oben ankommt, kann ihr wenigstens erzählen, ob man die Lichter des Tals dort noch sieht.",
+  "h": "Persönliche Geschichten"
+ },
+ {
+  "n": "P08",
+  "t": "Die Hände der Heilerin",
+  "g": "Dank · ein Markttag",
+  "b": "Nach einem schweren Einsatz kann eine Heilerin vor Müdigkeit keinen Faden einfädeln. Sie möchte trotzdem ein zerrissenes Kleid fertigstellen. Jemand kann den Stoff halten, jemand ihre Patienten auf einen anderen Tag vertrösten. Erst beim Anprobieren wird klar, dass sie heute zum Tanz gehen will. Ob mit einem der Helden, entscheidet sie schon selbst.",
+  "h": "Persönliche Geschichten"
+ },
+ {
+  "n": "P09",
+  "t": "Bitte besieg mich schön",
+  "g": "Wettkampf · humorvoll",
+  "b": "Ein reisender Ringer bittet um eine eindrucksvolle Schau für ein Dorf, das ihn zuletzt als schüchternen Lehrling kannte. Er hat eine Verbeugung eingeübt, die länger dauert als sein ganzer Auftritt. Ihr könnt einen ehrlichen Wettkampf vereinbaren oder eine Pantomime spielen. Im Publikum sitzt seine alte Lehrmeisterin. Sie will unbedingt die Verbeugung lernen.",
+  "h": "Persönliche Geschichten"
+ },
+ {
+  "n": "P10",
+  "t": "Ein zweites Paar Stiefel",
+  "g": "Handel · Fürsorge",
+  "b": "Ein Kamerad verkauft nach jedem guten Fang sofort seinen Anteil und reist weiter in löchrigen Schuhen. Heute könnt ihr mit zum Schuster. Dort steht ein zweites Paar in einer ganz anderen Größe bereit. Er bezahlt einem jungen Rivalen die Ausrüstung und möchte das geheim halten. Am Nachmittag bietet genau dieser Rivale an, für euren Kameraden zu sammeln.",
+  "h": "Persönliche Geschichten"
+ },
+ {
+  "n": "P11",
+  "t": "Die Rechnung des Feiglings",
+  "g": "Konflikt · Rückblick",
+  "b": "Ein Rivale floh bei einer gemeinsamen Niederlage. Jetzt schickt er eine Rechnung für Lasttiere, Decken und den Lohn der Leute, die anschließend die Verwundeten heimtrugen. Der Fuhrmann nennt einen viel niedrigeren Betrag. Die Differenz ist der Lohn für die Helfer, die umsonst mitkamen. Wollt ihr nachzahlen, die Helfer selbst aufsuchen oder es auf ein öffentliches Streitgespräch ankommen lassen?",
+  "h": "Persönliche Geschichten"
+ },
+ {
+  "n": "P12",
+  "t": "Der Tag meiner Schwester",
+  "g": "Beziehung · freiwillige Pause",
+  "b": "Eine Begleiterin bittet um einen Tag für ihre Schwester. Wer ihr frei gibt, kann eigenen Plänen nachgehen. Wer eingeladen wird, findet sich als Schiedsrichter bei einer verzwickten Erbteilung wieder. Zur Verteilung steht genau ein sehr alter, sehr großer Tisch. Im Laufe des Essens wird klar, dass die beiden vor allem wissen wollen, bei wem künftig alle zusammenkommen.",
+  "h": "Persönliche Geschichten"
+ },
+ {
+  "n": "P13",
+  "t": "Eine schwierige Unterschrift",
+  "g": "Nachruhm · kurz",
+  "b": "Ein Kind bittet den berühmtesten Kämpfer am Tisch, auf einem Stück Leder zu unterschreiben. Der Mann kann es nicht. Er könnte sein Jagdzeichen setzen, sich den Namen vorzeichnen lassen oder dem Kind eine ganz andere Fertigkeit zeigen. Später kommt ein Brief mit großen ungelenken Buchstaben an. Der Absender fragt, ob seine Unterschrift inzwischen lesbar sei.",
+  "h": "Persönliche Geschichten"
+ },
+ {
+  "n": "P14",
+  "t": "Wir gehen auch ohne dich",
+  "g": "Autonomie · langer Bogen",
+  "b": "Eine frühere Gruppe plant eine Expedition zu einem Ort, den man gemeinsam immer aufgeschoben hat. Diesmal steht der Aufbruch fest. Mitgehen, Ausrüstung leihen, einen Brief für unterwegs mitgeben oder ein eigenes Vorhaben verfolgen. Wochen später trifft man einen der Reisenden vielleicht ganz zufällig beim Abendessen. Jetzt ist er derjenige, der eine Karte ausbreitet und fragt, wie viel Zeit man hat.",
+  "h": "Persönliche Geschichten"
+ },
+ {
+  "n": "L01",
+  "t": "Die Karte der Heimwege",
+  "g": "Atlas · eigener Lebensweg",
+  "b": "Ein Herbergswirt sammelt Wegbeschreibungen, die erst nach Einbruch der Dunkelheit funktionieren. Anfangs schenkt er einem Gast einen einzigen Satz über den Geruch von Knochenleim unter der Ash Bridge. Bringt ihm bei Gelegenheit einen besseren Heimweg bei. Im Norden hilft die Reihenfolge gerufener Häuser, in Kilnvoice die Wärme unter den Füßen. Die schönsten Wegbeschreibungen eignen sich nur für einen einzigen Menschen.~~Später kommt eine Reisende, die einen Ort aus ihrer Kindheit mit genau einem Geräusch beschreiben kann. Blättert in den eigenen Heimwegen oder führt sie an den Ort, den ihr vermutet. Selbst eine falsche Antwort könnte den Anfang einer gemeinsamen Reise ergeben.",
+  "h": "Fernziele und Legenden"
+ },
+ {
+  "n": "L02",
+  "t": "Wer jagt die Jäger?",
+  "g": "Wandernde Bedrohung · erfahrene Gruppen",
+  "b": "An der Grenze zweier Reviere häufen sich verlassene Lager. Jedes wurde ordentlich abgebaut, auf jedem Platz liegt ein einziger blutiger Handschuh. Eine berüchtigte Großwildgruppe gibt ihre alten Jagdgründe auf. Sie hat einen Teil ihrer Kundschaft wissentlich in zu große Gefahr geführt. Jetzt folgen ihr Hinterbliebene, die auf jedem Lagerplatz einen Namen vorlesen.~~Sucht die Abenteurer zuerst auf, führt die Familien über den Pass oder nehmt selbst an der nächsten gefährlichen Jagd teil. Vielleicht kehren diesmal alle heim. Wem glaubt man später, wenn die Gruppe in einer fernen Halle wieder Neulinge anwirbt?",
+  "h": "Fernziele und Legenden"
+ },
+ {
+  "n": "L03",
+  "t": "Das Heer der Unbesiegten",
+  "g": "Kanonoption · Großkampf",
+  "b": "Aus den Kreidespalten der Barrow Downs steigen bei einem weißen Morgen gepanzerte Gestalten. Sie tragen die Farben längst vergessener Wettkämpfe und ziehen zu den Red Lists in Crownheart. Jede Gruppe, die sie aufhält, bekommt einen Gegner gestellt. Wer den Weg räumt, sieht sie an allen Häusern vorbeimarschieren.~~Die ältesten Turnierrollen führen für ein einziges Jahr nur Sieger. Ein Besuch bei den Nachfahren der damaligen Schiedsrichter könnte einen letzten Wettkampftag ermöglichen. Oder die Gruppe fordert die Meister selbst heraus. Ein noch unerfahrener Abenteurer kann währenddessen die verloren gegangenen Zuschauerplätze für die Toten finden.",
+  "h": "Fernziele und Legenden"
+ },
+ {
+  "n": "L04",
+  "t": "Die große Mauser",
+  "g": "Kanonoption · Naturwunder und Wettlauf",
+  "b": "Über der Wing Coast fallen Federn von der Länge eines Fischerboots. Die erste zerbricht am Strand und gibt einen Schwarm winziger Vögel frei. Die zweite landet auf einer Brutwand, die niemand betreten darf. Weit draußen kämpft eine gewaltige Kreatur darum, mit dem letzten tragenden Flügel Höhe zu gewinnen.~~Ein Klippenrat will die Jungen schützen, ein fremder Kapitän die Mutter bis zu ihrem Nistplatz verfolgen. Aus einer Hilfsaktion kann eine Jagd bis zur Erschöpfung werden. Wer an Land bleibt, könnte Jahre später an der Färbung eines Vogels erkennen, aus welcher Feder er geschlüpft ist.",
+  "h": "Fernziele und Legenden"
+ },
+ {
+  "n": "L05",
+  "t": "Die unmögliche Bestellung",
+  "g": "Handwerk · eigene Karawane",
+  "b": "Eine Gastgeberin in Open Palm bestellt einen gemeinsamen Tisch für Gäste, die an völlig verschiedenen Temperaturen essen, auf Ästen sitzen oder den Boden nicht verlassen können. Ein Tischler verlangt zuerst ein Essen mit allen Beteiligten. Schon die Einladung ist eine Reise.~~Lasst den Tisch in Stücken von mehreren Werkstätten fertigen, überredet die Gäste zur gemeinsamen Probe oder richtet das Mahl auf verschiedenen Höhen einer Schlucht aus. Ein Wanderkoch nimmt die Idee vielleicht mit. Das nächste Treffen findet dann unter einer Brücke statt, deren Unterseite das schönste Gedeck trägt.",
+  "h": "Fernziele und Legenden"
+ },
+ {
+  "n": "L06",
+  "t": "Ein Tag im Bauch der Ebbe",
+  "g": "Kanonoption · Überleben",
+  "b": "Vor der Needle Coast zieht sich das Wasser so weit zurück, dass am Fuß von The Tilted Light ein langer, lebender Rücken sichtbar wird. Darauf stehen versalzene Hütten und die Überreste eines Bootshauses. Zwischen den Rippen wimmelt es von Krebsen. Eine alte Lotsin kennt alle Namen an den Türen.~~Man kann die Küstenleute hinunterführen, das große Tier aus den Ketten des gesunkenen Ankers befreien oder mit den Krabbenfängern ein Vermögen riskieren. Der Rückweg wird zuerst am tiefen Spalt neben dem Ufer unpassierbar. Der Rest des Rückens steht dann noch hell in der Sonne.",
+  "h": "Fernziele und Legenden"
+ },
+ {
+  "n": "L07",
+  "t": "Der längste Markt der Welt",
+  "g": "Reisen · selbst gesetzte Herausforderung",
+  "b": "Ein Prahler behauptet, man könne von Alderwatch bis zur freien Küste reisen und überall vom Erlös eines einzigen Apfels leben. Vor jedem nächsten Reiseabschnitt muss daraus etwas werden, das am Ziel tatsächlich jemand haben will. Ein Reisender mit Ortskenntnis weiß, dass trockenes Stroh an der Mündung besser gehen kann als Silberzier.~~Legt eigene Regeln fest. Darf man arbeiten? Gilt ein geschenkter Platz am Feuer als Gewinn? Ein Konkurrent startet mit einem Fass Most. Bei der nächsten Begegnung sitzt ihr vielleicht auf seinem leeren Fass und teilt den letzten Apfel.",
+  "h": "Fernziele und Legenden"
+ },
+ {
+  "n": "L08",
+  "t": "Die Stadt, die einen Drachen einlädt",
+  "g": "Diplomatie · große Gefahr",
+  "b": "Ein alter Drache des Dominion hat einem Fuhrmann im Scherz einen Gegenbesuch in Rookfair versprochen. Nun nimmt er die Einladung ernst. Der Rat braucht einen Rastplatz, die Pferdehändler einen Weg für ihre Tiere und der Fuhrmann eine ehrliche Erklärung, wem genau er Unterkunft versprochen hat. Der Gast reist mit seinem eigenen Gastgeber.~~Wer den Weg über die Gastmärkte aushandelt, kann den Zug begleiten. Wer vorausreist, findet vielleicht auf der Harrier Heath einen geeigneten Platz. Der Drache darf umkehren, wenn ihm der Empfang missfällt. Ausgerechnet dann könnten die enttäuschten Schaulustigen zur größten Gefahr für die Stadt werden.",
+  "h": "Fernziele und Legenden"
+ },
+ {
+  "n": "L09",
+  "t": "Die Nachhut des Frühlings",
+  "g": "Überregionale Rettung · ohne Weltuntergang",
+  "b": "Ein spätes Tauwetter am Rimewall schneidet eine Hochweide ab. Auf der einen Seite läuft die Schmelze zum Harp Lake, auf der anderen Richtung Crownwash. Zwei Rettungstrupps finden flussabwärts Bündel mit demselben Hauszeichen und schließen daraus, dass die Vermissten in ihrer Richtung unterwegs sein müssen.~~Geht mit einem Trupp, bringt die beiden Berichte zusammen oder sucht den letzten gemeinsamen Rastplatz oben. Dort hat eine Familie ihren schwersten Besitz über beide Seiten abgeworfen, um einen Verletzten tragen zu können. Wer zu spät kommt, könnte die Geschichte vom Bett des Überlebenden aus rückwärts spielen und Stück für Stück sein Zuhause zurückholen.",
+  "h": "Fernziele und Legenden"
+ },
+ {
+  "n": "L10",
+  "t": "Die letzte Tür des Königs",
+  "g": "Kanonoption · Expedition in Etappen",
+  "b": "Ein fahrender Schreiner hat in drei weit auseinanderliegenden Häusern dieselbe Tür ausgebessert. Die Beschädigung, die er in Alderwatch übersah, hat er in Glassmere behoben. In Ashbridge hat jemand auf der Innenseite die Maße seiner Hand eingeritzt. Drei Türen, drei verschiedene Ansichten, eine einzige Rückseite.~~Man kann Nachrichten einritzen, die Tür aus den Angeln heben lassen oder mit den Bewohnern eine Nachtwache vereinbaren. Niemand kann hindurchreisen. Auf der gemeinsamen Rückseite erscheint eines Morgens ein kleiner, von innen geschobener Riegel. Zum ersten Mal klopft es gleichzeitig in allen drei Häusern.",
+  "h": "Fernziele und Legenden"
+ },
+ {
+  "n": "L11",
+  "t": "Die sechste Stimme",
+  "g": "Kanonoption · Abenteuer für eine legendäre Gruppe",
+  "b": "Ein Chor an The Ninth Note hält mit fünf Stimmen einen einzigen Ton. Während er klingt, steht ein herabstürzender Eisbruch über einem Lager still. Jeder Sänger braucht irgendwann Luft. Wer hineinläuft, sieht, wie sich die Eissplitter bei jedem Atemholen um die Breite eines Fingers senken.~~Eine große Gruppe kann Träger, Ersatzstimmen und Kletterer stellen. Ein Einzelner könnte vom gegenüberliegenden Fels eine Antwort singen und das Echo für einen gemeinsamen Atemzug nutzen. Eine mächtige Magierin möchte die ganze Wand anheben. Dafür bittet sie alle Sänger, gleichzeitig zu schweigen. Kann sie zeigen, dass sie das Gewicht kennt?",
+  "h": "Fernziele und Legenden"
+ },
+ {
+  "n": "L12",
+  "t": "Ein Platz für den ersten Gegner",
+  "g": "Späte Heimkehr · still",
+  "b": "Ein Steinmetz möchte den größten Sieg eines bekannten Abenteurers über dem Eingang einer Herberge zeigen. Die Besitzerin möchte stattdessen den ersten Kampf, von dem damals alle durcheinander erzählten. Findet die Zeugen im Startort. Einer erinnert sich an eine glänzende Bestie, einer an den kaputten Korb, eine Dritte ausschließlich an die Angst des Siegers.~~Gebt dem Steinmetz eine eigene Fassung, überlasst sie den Zeugen oder verzichtet auf das Bild. Jahre später könnte ein Anfänger darunter sitzen und sich fragen, ob er gegen so einen kleinen Schleim überhaupt eine Chance hat.",
+  "h": "Fernziele und Legenden"
+ },
+ {
+  "n": "W01",
+  "t": "Die Hochzeit hört mit",
+  "g": "Fernruf · Emberback",
+  "b": "Einer Trägerin hat es die Stimme verschlagen. Ihr sollt eine Nachricht über eine tiefe Rinne pfeifen, wie es diese Familie seit Generationen tut. Auf der Gegenseite wird gerade Hochzeit gefeiert. Die Nachricht lautet, dass der Bräutigam seinen Platz in der nächsten Karawane bekommen hat und noch vor Einbruch der Dunkelheit aufbrechen könnte. Alle werden es hören. Nur seine Schwester erkennt vielleicht einen alten privaten Lockruf.",
+  "h": "Wunder am Weg"
+ },
+ {
+  "n": "W02",
+  "t": "Der fünfte Korb",
+  "g": "Taucherinnen · Oyster Hook",
+  "b": "Vier Taucherinnen schicken fünf gefüllte Körbe ans Ufer. Für den letzten beansprucht der Strandherr eine Gebühr, weil seine Leute ihn ohne Begleitung fanden. Begleitet die alte Meisterin auf ihrer letzten Runde oder übernehmt am Ufer die Ausgabe. Die fünfte Portion besteht ausschließlich aus jungen Muscheln. Wer sie mit der Meisterin zurückträgt, lernt, wo ihre Enkelin zum ersten Mal selbst eine Bank betreuen wird.",
+  "h": "Wunder am Weg"
+ },
+ {
+  "n": "W03",
+  "t": "Die Einladung im hohlen Baum",
+  "g": "Kanonoption · Tierpartnerschaft",
+  "b": "In Abbey Chase fliegt ein unscheinbarer Vogel immer nur bis zum nächsten Ast und schimpft. Wer ihm bis zu einer Wildwabe folgt und etwas Wachs zurücklässt, findet vielleicht einen Jagdgefährten ganz eigener Art. Eines Tages führt er die Gruppe an eine leere Höhlung und weigert sich weiterzufliegen. Im Stamm sitzt ein Imker fest, der denselben Ruf beherrscht.",
+  "h": "Wunder am Weg"
+ },
+ {
+  "n": "W04",
+  "t": "Das zweite Leben des Riesen",
+  "g": "Kanonoption · Fundort über Jahre",
+  "b": "An den Whale Roads sinkt ein ungeheurer Meeresriese im klaren Wasser einer tiefen Bucht. Beim ersten Besuch kämpfen die Ölboote um Platz. Später ziehen Schwärme dorthin, dann wachsen auf den freiliegenden Rippen leuchtende Kolonien. Wer über Jahre vom selben Fels aus Bilder anfertigt, entdeckt eine langsame Wanderung. Eine Rippe nach der anderen verschwindet. Etwas da unten baut mit Knochen.",
+  "h": "Wunder am Weg"
+ },
+ {
+  "n": "W05",
+  "t": "Das Rennen der Steine",
+  "g": "Naturspiel · Harp Lake",
+  "b": "Auf der schlammigen Flachseite des Sees ziehen Steine lange Spuren. Ein Händler verkauft für den nächsten klaren Morgen Plätze beim angeblichen Rennen der Geröllwächter. Dünnes Eis knackt, Wind drückt die Schollen gegen das Geröll und tatsächlich bewegen sich die Steine. Wählt einen Favoriten, entlarvt die Schaustellerei oder folgt dem einen Brocken, dessen Spur gegen den Wind bergauf geht. Dieser hier könnte wirklich gefährlich sein.",
+  "h": "Wunder am Weg"
+ },
+ {
+  "n": "W06",
+  "t": "Seide für einen Finger",
+  "g": "Kanonoption · Kunsthandwerk",
+  "b": "Eine seltene Muschel vor der Shard Coast hält sich mit goldbraunen Fäden am Fels. Von einem alten Netz lässt sich gerade genug davon lösen, um einen einzigen Finger eines Handschuhs zu weben. Eine Weberin aus Loomhaven und ein koboldischer Miniaturist aus Kilnvoice wollen beide das Stück. Der zweite kann daraus einen kompletten Festmantel machen. Die erste möchte einen Hochzeitsring weben, den ihre Mutter trotz der geschwollenen Hände noch tragen kann.",
+  "h": "Wunder am Weg"
+ },
+ {
+  "n": "W07",
+  "t": "Der Fels, der nach Hause wollte",
+  "g": "Atlas · Geologie",
+  "b": "Ein Geweihschnitzer bei Tine besitzt einen dunklen Stein voller heller Einschlüsse. Seine Großmutter nannte ihn den letzten Gast eines abgeschmolzenen Gletschers. Bringt ein Bruchstück zu den Felswänden, vergleicht es mit den Steinproben von Reisenden oder sucht weitere große Blöcke in der Ebene. Die Folge der Findlinge verrät einen früheren Eisstrom. Im Schutz der größten Blöcke haben Reisende seit Generationen kleine Rastlager eingerichtet.",
+  "h": "Wunder am Weg"
+ },
+ {
+  "n": "W08",
+  "t": "Das Vermögen im Torf",
+  "g": "Fund · Copper Sedge",
+  "b": "Beim Wechsel vom Eisenstich zum Torfstich kommt ein versiegeltes Fässchen zum Vorschein. Eine Witwe erkennt das Brandzeichen einer verschuldeten Familie. Darin liegt ein wachsiger Klumpen altes Fett. In den Dauben stecken dicht an dicht die Kerben derjenigen, die damals Anteile erwarben. Die Nachfahren könnten einen Schatzstreit beginnen oder gemeinsam das längst vergessene Fest nachholen, für das man den Vorrat einst vergrub.",
+  "h": "Wunder am Weg"
+ },
+ {
+  "n": "W09",
+  "t": "Der Laden, der Nein sagt",
+  "g": "Berufswechsel · Glassmere",
+  "b": "Übernehmt für einen Vormittag die Beratung eines Kristallhändlers bei Seven Colours. Eine Kundin will Käfer mit Schleifabfällen füttern. Ein Vater sucht für seinen Sohn den billigsten Beweis magischer Begabung. Ein Reisender möchte den See von zu Hause aus noch einmal sehen. Wer fragt, statt sofort zu verkaufen, könnte mit einem Ausflug zu wachsendem Kristall, einem Gespräch an der Akademie und einem Stück gewöhnlichen blauen Glases mehr erreichen als mit dem teuersten Stein.",
+  "h": "Wunder am Weg"
+ },
+ {
+  "n": "W10",
+  "t": "Der ganze Saal ist die Karte",
+  "g": "Gesellschaftsspiel · freier Abend",
+  "b": "In einer Herberge räumen die Gäste die Tische so, wie sie die Wege ihrer Heimat im Kopf haben. Die Tür ist der Pass, der Wirt bleibt der Fluss. Ein Neuling soll einen leeren Becher bis zur Küche bringen und darf unterwegs nur den Wegbeschreibungen der Sitzenden folgen. Beim dritten Versuch besteht eine Händlerin auf einem Gang zwischen zwei Bänken, den alle anderen für unmöglich halten. Sie bietet an, ihn morgen draußen zu zeigen.",
+  "h": "Wunder am Weg"
+ }
+], topics={"Jagd & Kampf":["V01","V05","V09","V10","C01","C11","D01","D02","D07","D10","A03","A08","A12","F05","F08","N06","S02","S09","S10","G01","G02","G03","G08","G15","P05","P09","L02","L03"],"Dungeon":["V03","V11","C05","C08","D04","D06","D12","A06","F03","N03","S04","G13"],"Suche & Entdeckung":["V13","C04","C07","C10","C12","C13","C14","D08","A07","A14","F10","F14","N01","N09","N11","N13","S14","G05","G09","L01","L06","L10","W03","W04","W05","W07","W10"],"Rettung & Schutz":["V08","V09","C09","D05","D08","D13","A03","A09","A12","F11","F12","N03","N05","N08","N09","S06","S10","G01","G03","G04","G07","G11","G13","L04","L06","L09","L11"],"Handel & Handwerk":["V04","V06","V07","V12","V14","C02","C06","C08","C10","D11","D14","A04","A05","A10","A13","F04","F07","F08","N04","N12","S01","S03","S05","S07","S11","S12","S13","G06","G12","G14","G16","P10","L05","L07","W02","W06","W08","W09"],"Reise & Geleit":["V07","C03","C13","D10","D12","A09","A11","F09","N02","N05","N11","N12","N13","S02","S11","G04","G07","G09","P01","P07","P14","L01","L04","L05","L07","L08","L09","W07"],"Streit & Ermittlung":["V02","V06","V08","C02","C04","C06","C12","C13","D03","D07","D09","A02","A10","F02","F10","F13","N04","N07","S05","S06","S08","S13","G10","P11","P12","L02","L08","L10","W01","W02","W08"],"Begegnung & Beziehung":["V03","V04","V11","C03","C07","D03","D05","D14","A01","A04","A11","A13","F01","F03","F06","F09","F13","N02","N10","N14","S01","S03","G16","P01","P02","P03","P04","P05","P06","P07","P08","P09","P10","P11","P12","P13","P14","L12","W01","W09","W10"],"Kanonoption":["C14","A14","F14","N14","S14","L03","L04","L06","L10","L11","W03","W04","W06"],"Persönliche Favoriten":["D01","A13","F02","C08","L01","G07","P14","L11"]};
+const el=id=>document.getElementById(id), q=el('query'), ch=el('chapter'), tp=el('topic'), marked=new Set();
+let only=false, shown=[];
+document.querySelector('form').onsubmit=e=>e.preventDefault();
+for(const name of new Set(data.map(d=>d.h)))ch.add(new Option(name,name));
+for(const name of Object.keys(topics))tp.add(new Option(name,name));
+function draw(){
+ const words=q.value.toLocaleLowerCase('de').trim().split(/\s+/);
+ shown=data.filter(d=>(!only||marked.has(d.n))&&(!ch.value||ch.value===d.h)&&(!tp.value||topics[tp.value].includes(d.n))&&words.every(w=>[d.n,d.t,d.g,d.h,d.b].join(' ').toLocaleLowerCase('de').includes(w)));
+ el('count').textContent=shown.length+' von '+data.length+' Ideen';
+ el('fav').textContent='Meine Sterne ('+marked.size+')';
+ el('fav').setAttribute('aria-pressed',String(only));
+ el('empty').hidden=shown.length>0;
+ el('random').disabled=!shown.length;
+ el('download').disabled=!marked.size;
+ el('list').innerHTML=shown.map(d=>'<article id="'+d.n+'"><div><small><a href="#'+d.n+'">'+d.n+'</a> · '+d.h+'</small><button aria-label="'+d.n+' merken" aria-pressed="'+marked.has(d.n)+'" data-pick="'+d.n+'">'+(marked.has(d.n)?'★':'☆')+'</button></div><h2>'+d.t+'</h2><em>'+d.g+'</em><p>'+d.b.replaceAll('~~','</p><p>')+'</p></article>').join('');
+}
+q.oninput=ch.onchange=tp.onchange=draw;
+el('list').onclick=e=>{
+ const n=e.target.dataset.pick;
+ if(!n)return;
+ if(marked.has(n))marked.delete(n);else marked.add(n);
+ draw();(document.querySelector('[data-pick="'+n+'"]')||el('fav')).focus({preventScroll:true});
+};
+el('fav').onclick=()=>{only=!only;draw()};
+el('clear').onclick=()=>{only=false;ch.value=tp.value=q.value='';history.replaceState(null,'',location.href.split('#')[0]);draw()};
+el('random').onclick=()=>{const id=shown[Math.floor(Math.random()*shown.length)].n; location.hash=id;el(id).scrollIntoView()};
+el('download').onclick=()=>{
+ const body=data.filter(d=>marked.has(d.n)).map(d=>d.n+' · '+d.t+'\n'+d.h+' / '+d.g+'\n\n'+d.b.replaceAll('~~','\n\n')).join('\n\n———\n\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Avereth · Meine Auswahl aus der Abenteuerforschung\n\n'+body],{type:'text/plain;charset=utf-8'}));a.download='Avereth-Auswahl.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+draw();
+if(location.hash)el(location.hash.slice(1))?.scrollIntoView();
+</script>
+</html>

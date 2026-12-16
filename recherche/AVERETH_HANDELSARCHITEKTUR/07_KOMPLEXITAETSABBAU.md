@@ -9,7 +9,8 @@
 - Der Abbau folgt einem Grundsatz: **ersetzen statt erweitern**. Jede Wortliste fällt nur, wenn ein typisiertes Feld
   ihre Aufgabe übernimmt. Gelöscht wird erst nach der Abnahme der jeweiligen Stufe; für Tests gilt ENT-415 (gezielt
   entfernen oder ersetzen, Schutztests behalten).
-- Geschätzte Bilanz über alle Stufen [E]: **etwa 1.000–2.150 Zeilen entfernt, 400–700 neu, netto etwa −300 bis −1.750**.
+- Geschätzte Bilanz über alle Stufen [E]: **etwa 1.000–2.150 Zeilen entfernt, 400–700 neu, netto etwa −300 bis −1.750**,
+  ohne einige ungeschätzte Neuteile (§7); während der Parallelversion von Stufe 3 wächst der Code vorübergehend.
   Wortmuster sinken von etwa 245 auf etwa 90–130, fast ganz in Stufe 3. Der große Teil hängt an Stufe 3 und damit am
   Folgelauf.
 - Ohne Stufe 3 gibt es kaum Zeilengewinn (netto etwa +100 bis −250 [E]). Der Wert der Stufen 0–2 liegt in klaren
@@ -56,14 +57,17 @@ Die AP-05-Wortliste `TERM_BIND`/`TERM_WORK` gehört nicht in diese Stufe (§6).
 | entfällt oder schrumpft | Ort | Größe | Ersatz |
 |---|---|---|---|
 | dreifache Händlererkennung | `counter.js` `ROLE_TRADES`, `tradeRole`, `roleTrade`, `shopKind`, `venueOf`, `SHOP_NAME` (19–67, 160–168); `settlement.js` `GEAR_WORDS`, `gearTradeTurn` (157–182); `catalog.js` `gearMarketDue`; `items.js` `openEquipmentStock` | ≈ 110 Zeilen, 20 Muster (18 Literale, 2 `RegExp()`) | eine Funktion `tradeOf` (≈ 20–30 Zeilen); für die Händlererkennung stehen die Muster und die 9 Wortlisten aus `rules.json` danach nur dort und fallen in Stufe 3. Die Gewerbesuche (`shopSearch`, `findTrades`) und das Szenenbild (`placeTrade`) lesen die Wortlisten weiter (`settlement.js`) |
-| Tresensperre und Nachschub | `counter.js` `available` (69–74), `replenish` (137–154) | 24 Zeilen, davon entfallen ≈ 19 [E]: `replenish` ganz, von `available` nur die Sperre (Z. 73); die übrigen Prüfungen braucht auch das Angebotsbuch | `stock: ample` |
+| Nachschub | `counter.js` `replenish` (137–154) | 18 Zeilen, entfallen ganz [E] | `stock: ample` |
+| Tresensperre | `counter.js` `available` (69–74), Bedingung in Z. 73 | eine Bedingung; die übrigen Prüfungen in `available` braucht auch das Angebotsbuch | verengt in Stufe 1 oder entfällt mit WANTS in Stufe 3 (offen, [08](08_NUTZERENTSCHEIDUNGEN.md) H10; hängt nicht an `stock: ample`); in der Bilanz nicht gezählt |
 | Erzählerpreis verdrängt das Regal | `counter.js:181`, `:201` | wenige Zeilen | ein Buch |
 | Erzählerblöcke PRICES und PENDING TRADE | `context.js:528–530`, `1227–1232` | ≈ 10–20 Zeilen mit dem GEAR-Gating (1282–1291); die Ersparnis liegt im Prompttext (§3), nicht im Code | Zeilen des Fokus-Händlers |
-| Kartenpfade für eindeutige Beträge | `commands.js` `pay`, `paymentProposal` (teilweise) | ≈ 50–100 Zeilen | `pay` direkt |
+| Kartenpfade für eindeutige Beträge | `commands.js` `pay`, `paymentProposal` (teilweise) | ≈ 50–100 Zeilen; für Zahlungen an NSC erst nach X-live-1 (H15) | `pay` direkt |
 | Erzählergebote für Beute | Teile von `world.js` `bid`, Extractor-Hinweise | ≈ 30–60 Zeilen | Ankaufsfenster |
 
 Neu: `tradeOf`, Preisschild, lokale Quittung, Block für den Erzähler, Ankauf im Freitext. Summe [E]: etwa 200–320
-Zeilen weniger, 100–200 neu.
+Zeilen weniger, 100–200 neu. Nicht geschätzt sind die Bestimmung des Händlers im Fokus ([06](06_ZIELEMPFEHLUNG.md)
+§7) und der Doppelbuchungsschutz der lokalen Quittung: Der Beuteschutz der Kampfforschung liegt nur auf deren
+Experimentierbranch; ein eigener Nachbau wäre neuer Code ([09](09_STUFENPLAN.md) §7).
 
 ### Stufe 2
 
@@ -100,6 +104,13 @@ gebaut bzw. schon in Stufe 1 ersetzt; `PRICE_QUESTION` wurde nicht ersetzt, sond
 Realistisch [E]: **etwa 900–1.800 Zeilen entfernt, 250–400 neu**. Davon sind etwa 50–100 Zeilen schon in Stufe 0–1
 gezählt (Namensabgleich in `trade.js`, Teile von `bid` und der Extractor-Hinweise); die Gesamtbilanz (§7) zieht sie ab.
 
+Die 250–400 neuen Zeilen stammen aus dem Gutachten Einfachheit, dessen Stufe 3 weder R5 noch offene Positionen enthält.
+Nicht darin geschätzt sind die offenen Positionen samt Erkennung „erzählt, nicht gebucht“ (Baustein nicht gebaut,
+[06](06_ZIELEMPFEHLUNG.md) §7), der atomare Korb je Gegenpartei sowie Schalter und Parallelbetrieb des
+Vertragsschnitts (H4-B1). Das Gutachten Zuverlässigkeit rechnet Preisschild, offene Positionen und Eigentum ausdrücklich
+in seine 600–800 neuen Zeilen ein. Während der Parallelversion laufen Alt- und Neupfad nebeneinander, und die
+Heuristiktests bleiben bis zur Abnahme; der Code wächst in dieser Zeit.
+
 ## 3 · Prompts
 
 | Rolle | Abbau [E] | Quelle |
@@ -128,6 +139,14 @@ reine Fragesätze (`src/v4/trade.js:148`) und ein Betragsleser für den eigenen 
 R4 legt das offen. Auch die 9 Wortlisten in `rules.json` bleiben, soweit Gewerbesuche und Szenenbild sie
 lesen (Stufe 1).
 
+Weiter bleiben:
+- **Namensprüfung für Objekte ohne Angebotsherkunft** (erzählte Funde, Beute ohne Profil): `useOf` (`src/v4/items.js:76`),
+  `qualityOf` (`items.js:116`, über `itemProfile`) sowie `gearProfile`, `gearOf` und `supply` im Ankauf (`resale`,
+  `src/v4/counter.js:114-124`). Die Warenklasse am Objekt ersetzt sie nur für Ware aus einer Angebotszeile
+  ([06](06_ZIELEMPFEHLUNG.md) R6).
+- **Übergangsweise der Empfänger-Wächter** für `pay` an NSC, falls er statt der Karte gewählt wird (H15): ein neuer
+  Namensabgleich auf dem Spielertext bis X-live-1, danach zu entfernen.
+
 ## 5 · Tests
 
 - Neue Tests entstehen aus den Fällen des Prototyps (F1–F25, S0a, S0b, Originalfälle). Historische Tests werden nicht
@@ -141,8 +160,8 @@ lesen (Stufe 1).
   248 `test(`-Aufrufe gezählt). Das ist eine Obergrenze: Darin stecken auch Invarianten-, Gabe- und Schutztests (etwa
   „BEGLEITERBOERSE“ und „Invarianten“ in `r281_trade`, „D2 protection“ in `d2_prices`, Gabe-Tests in `fix138_finance`
   und `fix142_finance`, `ap09_engine_prices`) und Tests ohne Handelsbezug (Kampf-PP in `patch123_pp_prices`,
-  Etagenmeldungen in `patch_payment_floor113`). Diese bleiben oder werden ersetzt (ENT-415). R7 schätzt den
-  Heuristikanteil der Handelstests auf ≈ 53 %.
+  Etagenmeldungen in `patch_payment_floor113`). Diese bleiben oder werden ersetzt (ENT-415). Die Bestandsaufnahme R7
+  schätzt den Heuristikanteil der Handelstests auf ≈ 53 %.
 - Die 19 Bestandsfehler von .301 betreffen keinen Handel und bleiben der Maßstab, bis sie behoben sind.
 
 ## 6 · Was bewusst bleibt
@@ -171,6 +190,12 @@ lesen (Stufe 1).
 Die Spannen sind addiert und deshalb breit. Die Überlappung von Stufe 3 mit Stufe 0–1 (Namensabgleich in `trade.js`,
 Teile von `bid` und der Extractor-Hinweise) ist abgezogen; das stille Überschreiben ist nur in Stufe 3 gezählt. Ohne
 Stufe 3 bleiben netto etwa +100 bis −250 Zeilen.
+
+Die Spalte „neu“ gilt **ohne** diese ungeschätzten Teile: Bestimmung des Händlers im Fokus und Doppelbuchungsschutz der
+lokalen Quittung (Stufe 1), offene Positionen mit ihrer Erkennung, atomarer Korb sowie Schalter und Parallelbetrieb
+(Stufe 3; §2). Die Untergrenze „netto −300“ ist deshalb nicht belastbar; das Gutachten Zuverlässigkeit, das offene
+Positionen einrechnet, setzt 600–800 neue Zeilen an. Während der Parallelversion wächst der Code vorübergehend, weil
+Alt- und Neupfad nebeneinander bestehen.
 
 Die Summe überlappt mit der Schätzung der Synthese (netto −800 bis −1.600) und der Gutachten (Zuverlässigkeit netto −700
 bis −1.200; Einfachheit brutto etwa −1.700 bis −2.200 entfernt, netto rechnerisch etwa −1.100 bis −1.750). Die

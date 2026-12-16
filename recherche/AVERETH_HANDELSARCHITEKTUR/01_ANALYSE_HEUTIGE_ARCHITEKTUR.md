@@ -28,7 +28,7 @@
 | **Tresen** | Händlerpanel der Bühnenoberfläche, in den Quellen auch „Theke“. Es bucht Routinegeschäfte ohne Erzählung ([ENT-486](../../02_DESIGN_KANON.md), Kanon Z. 145). |
 | **Zahlungskarte, `#pay`** | Sichtbare Bestätigungskarte für freie Zahlungen. Bezahlt wird erst durch die eigenständige Nachricht `#pay <ID>` (Kanon Z. 149). Gültig ist sie nur, solange Zug und Ort unverändert sind (`src/v4/native_pay.js:58-59`, [R2](analyse/bestandsaufnahme/R2_BUCHUNGSPFADE.md) Pfad 20); der Kanon nennt diese Bedingung nicht. |
 | **ENT-…** | Nutzerentscheidung im [Ideenregister](../../ideenregister/REGISTER.md). |
-| **K / N / D / P** | Ergebnisklassen aus dem Experiment ([Ergebnisse](prototyp/ERGEBNISSE.md)): **K** korrekt gebucht · **N** korrekt nicht gebucht und für den Spieler sichtbar · **D** stille Divergenz von Erzählung und Buch ohne Fehlbuchung · **P** Fehlbuchung. |
+| **K / N / D / P** | Ergebnisklassen aus dem Experiment ([Ergebnisse](prototyp/ERGEBNISSE.md)): **K** korrekt gebucht · **N** nicht gebucht und für den Spieler sichtbar (richtig bei unklarer Absicht, Frust bei klarer) · **D** stille Divergenz von Erzählung und Buch ohne Fehlbuchung · **P** Fehlbuchung. |
 | **R1–R8** | Bestandsaufnahmen dieses Berichts ([analyse/bestandsaufnahme](analyse/bestandsaufnahme/)). R8 ist die Gegenprüfung der übrigen. |
 
 ### 0.2 Kennzeichnung der Aussagen
@@ -399,12 +399,13 @@ Diese Eigenschaften sind belegt und sollten bei jeder Änderung erhalten bleiben
    - `bookPurchase` prüft vor jeder Buchung Angebot, Auswahl, Bindung, Zustimmung, Preisgrenze und Vorrat (`trade.js:826-944`; R1 §4).
    - Falsche Buchungen sind im echten Spiel selten. Die belegten Fehler liegen dort, wo eine klare Absicht nicht gebucht wird (I348, T88) oder Erzählung und Buch auseinanderlaufen (S1, S2).
    - Steht ein Angebot, bucht auch eine Zusage im Freitext meist (54 von 63 im Korpus, [Kapitel 2](02_BELEGE_SPIEL_UND_CODE.md) §3.6).
-2. **Tresen, HUD-Warenkorb und Gilde brauchen keine Modellaufrufe.**
+2. **Tresen-Routine und Gildenpanel brauchen keine Modellaufrufe.**
    - Ein Tresenkauf kostet 3 Klicks, 0 Aufrufe und 2 Nachrichten (R4).
    - Gildenauszahlung und Teilung (I265) laufen ganz aus Engine-Daten (R5-11).
+   - Der HUD-Warenkorb bucht ohne Modell und atomar vor der Erzählung, läuft aber als erzählter Zug (2 Aufrufe normal, 4 max; §1.3).
 3. **Kanonregeln schützen den Spieler.**
    - „Angebot ist keine Zustimmung“ (Kanon Z. 147).
-   - Freie Zahlungen gibt es nur über Karte und `#pay` (Z. 149).
+   - Freie Zahlungen gibt es nur über Karte und `#pay` (Z. 149). Das ist der heutige Kanonstand; die Empfehlung ändert ihn: `pay` mit genau einer Goldzahl bucht direkt, die Karte bleibt für unklare Beträge ([Kapitel 6](06_ZIELEMPFEHLUNG.md) R4, [Kapitel 8](08_NUTZERENTSCHEIDUNGEN.md) H15).
    - Unklare Beträge werden weder gebucht noch gerundet (Z. 151).
    - Belege: I52, bei dem die Karte verfiel und nichts gebucht wurde (R5-08), und L77, bei dem die erzählte Mahlzeit nicht gebucht und als Übergriff angezeigt wurde (R5-09).
 4. **Engine-Zahlen setzen sich gegen Erzählzahlen durch, wo die Engine sie kennt.**

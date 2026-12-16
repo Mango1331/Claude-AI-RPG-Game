@@ -13,7 +13,9 @@ Empfehlungen sind Vorschläge für die **GPT-Gegenprüfung** und die **Entscheid
 ## Kurzfassung
 
 1. **Was heute bucht, bucht meist richtig. Das Problem liegt davor und daneben.**
-   - Im OpenRouter-Naturtest II-B waren alle 13 Buchungen korrekt, alle über HUD, Tresen oder Gilde ohne Modellaufruf.
+   - Im OpenRouter-Naturtest II-B waren alle 13 Buchungen korrekt, alle über HUD, Tresen oder Gilde. 12 davon liefen
+     ohne Modellaufruf; der Tresenkauf des Gilden-Handbuchs I104 (kein Routinegeschäft) lief mit Erzähler und Extractor
+     (2 Aufrufe; [02](02_BELEGE_SPIEL_UND_CODE.md) §3.2).
    - Die echten Fehler sind:
      - Abweichungen zwischen erzähltem Preis und Engine-Preis (L14: erzählt 8, Engine-Angebot 80; T88: Engine-Gebot 123,
        erzählt 37–42, nichts gebucht);
@@ -51,10 +53,14 @@ Empfehlungen sind Vorschläge für die **GPT-Gegenprüfung** und die **Entscheid
      der Antwort, die breite Eigentumsregel, der Marktblock für den Erzähler und das Kriterium „0 Fehlbuchungen offline“,
      das auch A0 nicht erfüllt.
    - Bei den eingeschleusten Fehlertypen F1–F10 sinkt der Anteil an Fehlbuchungen und stillen Abweichungen von 11/22
-     Läufen (A0) auf 6/47 (Prototyp; `daten/fault_matrix.json`). In den adversarialen Fällen F11–F25 bleiben 9 P in 34
+     Läufen (A0) auf 6/45 (Prototyp; dazu zwei Zusatzläufe „alte Quote“ und „weggeswipte Zeile“, beide N;
+     `daten/fault_matrix.json`). In den adversarialen Fällen F11–F25 bleiben 9 P in 34
      Prototyp-Läufen. Einen A0-Vergleich gibt es dort nur für F11, F14, F15, F18 und F19 (A0: 3 P in 6 Läufen;
      `daten/adversarial_matrix.json`).
 6. **Empfehlung: Konsolidierung im bestehenden A0-Buch mit den Regeln aus V1, in Stufen.**
+   - Strukturell ist das der Rahmen von V4 (ein Buch aus `s.offers` und Engine-Projektionen, eine Händlererkennung,
+     ein Goldhelfer, Eigentum am Objekt) mit den Regeln aus V1; die typisierte Zustimmung folgt als Stufe 3
+     ([06 §1](06_ZIELEMPFEHLUNG.md#1--was-die-experimente-für-die-empfehlung-bedeuten)).
    - Leitsatz: *Der Preis steht da, bevor der Spieler zustimmt. Gebucht wird nur auf seine Zustimmung, im Spielerzug.
      Der Erzähler spricht, die Engine kassiert.*
    - Sechs Regeln: eine Kasse, ein Angebotsbuch, der Engine-Preis wo es eine Regel gibt, Zustimmung im Spielerzug, nach
@@ -66,8 +72,14 @@ Empfehlungen sind Vorschläge für die **GPT-Gegenprüfung** und die **Entscheid
      Empfängerwahl des Planners; bis zum Folgelauf bleibt `pay` an NSC deshalb gesichert.
    - Die Stufen 0–2 berühren Eigentum, Warenklasse und Ankaufspreis und damit ENT-498. Sie brauchen die Abstimmung mit
      dem gemeinsamen Fachplan oder eine ausdrückliche Freigabe als vorgezogen ([08](08_NUTZERENTSCHEIDUNGEN.md) H21).
+   - In Spielersicht: Nach Stufe 1–2 steht der Engine-Preis sichtbar unter der Antwort des Händlers, Beute verkauft
+     sich zu festen Ankaufswerten, und Freitext bucht weiter wie heute, meist als Zusage zu einem stehenden Angebot.
+     Erst mit Stufe 3 bucht ein Satz zu einer gezeigten Zeile sofort, und ein Wunsch ohne gezeigten Preis erzeugt statt
+     einer Rückfrage einen Knopf.
    - **Stufe 3**, Freitext über Zeilenbezug statt Worterkennung, hängt an einem kleinen bezahlten Folgelauf mit
-     vorab festgelegten Schwellen und einem festen Rückfall ([09](09_STUFENPLAN.md)).
+     vorab festgelegten Schwellen ([09](09_STUFENPLAN.md)). Welcher Rückfall bei einem schwachen Planner gilt
+     (Stufe 3 nur mit Knöpfen oder Verzicht auf Stufe 3), ist eine Teilentscheidung in
+     [08](08_NUTZERENTSCHEIDUNGEN.md#h1--welche-zielrichtung) H1.
    - Erst Stufe 3 baut den großen Teil des Altcodes ab: geschätzt netto etwa −300 bis −1.750 Zeilen über alle Stufen,
      Wortmuster von etwa 245 auf 90–130 ([07](07_KOMPLEXITAETSABBAU.md)).
 8. **Nebenbefund:** Die Doppelbuchungen und fehlenden Questlöhne, die bei der Korpusauswertung auffielen, sind Artefakte
@@ -119,7 +131,7 @@ Die Pflichtteile 1–9 des Auftrags entsprechen den Kapiteln 01–09.
 | `experiment/211-openrouter-helper-single-runner` @ `c5ba68ec` (.301) | Produktbasis der Untersuchung und des Experiments |
 | `experiment/211-openrouter-helper-single-runner` @ `8a79798b` (.302) | aktueller Produktstand; Handel unverändert |
 | `experiment/trade-architecture` @ `e3399c5f` | Prototyp `src/v5x`, Stufe 0, Tests `tests/v5x` (146/146), Werkzeuge `tools/v5x`, Dokumente `docs/v5x` |
-| Arbeitsbranch des Berichts | dieser Bericht; noch nicht auf `main` (nach dem Merge: `main`) |
+| `main` | dieser Bericht (erarbeitet auf `claude/modest-davinci-e8b45h`); keine Produktdateien |
 
 **Unabhängige Nachprüfung des Experimentierbranchs:**
 - `node --test tests/v5x/*.test.js` ergibt 146/146.
@@ -130,9 +142,13 @@ Die Pflichtteile 1–9 des Auftrags entsprechen den Kapiteln 01–09.
 
 - **Kein Modell hat die neuen Abläufe gesehen.** Alle Modellausgaben der Experimente sind geskriptet. Geprüft ist, ob die
   Engine eine gegebene Fehlausgabe sicher behandelt, nicht wie oft ein Modell sie erzeugt.
+- **Die empfohlene Konsolidierung ist nicht als Prototyp gebaut.** Gebaut und gemessen wurde der Synthese-Prototyp, dessen
+  Zusatzentscheidungen die Empfehlung verwirft. Ihre Stützen sind dieser Prototyp (ohne die verworfenen Teile), der
+  A0-Arm und Einzelproben der Gutachten (`had_pc`-Regel, V4-Probe P4, die das Gutachten Einfachheit nicht selbst
+  wiederholt hat). Die Regel „vom Preisschild gezeigt = gesehen“ (H12-A) ist offline ungetestet; der Prototyp lief mit M3.
 - **Tokens sind geschätzt** (Zeichen/4). Zeilen- und Abbauzahlen für die Zielarchitektur sind Schätzungen [E].
-- **Der Korpus ist überwiegend simuliert.** Die Batch-Läufe haben 1.204 Züge mit geskripteten Spielern; persönliche
-  Läufe und II-B sind klein.
+- **Der Korpus stammt überwiegend aus automatischen Testläufen.** Die Batch-Läufe (1.204 Züge) und II-B spielte ein
+  LLM-Testspieler nach einem Spielauftrag; echte Spielersätze liefern nur die persönlichen Läufe, und die sind klein.
 - Die DEMO-Preistabelle des Prototyps ist **nicht freigegeben**.
 - **Die Testbasis (19 Fehler) ist auf .301 gemessen.** .302 wurde nur mit gezielten Tests geprüft; vor Stufe 0 ist die
   Basis auf dem Ausgangsbuild neu zu messen ([09 §1](09_STUFENPLAN.md#1--stufe-0-fakten-und-aufräumen)).
@@ -145,9 +161,24 @@ Die Pflichtteile 1–9 des Auftrags entsprechen den Kapiteln 01–09.
 | II-B | OpenRouter-Naturtest vom 16.12.2026 mit drei Kampagnen |
 | Planner, Erzähler, Extractor | die drei Modellrollen je Zug: Absicht in Befehle übersetzen, Szene erzählen, Fakten aus der Erzählung lesen |
 | HUD, Tresen, Bühne | Oberflächen: klassischer Handels-Tab, Warenkorb „Am Tresen“, Spielbühne |
-| K / N / D / P | korrekt gebucht / korrekt nicht gebucht und sichtbar / stille Divergenz / Fehlbuchung |
+| K / N / D / P | korrekt gebucht / nicht gebucht und sichtbar (richtig oder Frust, [04](04_EXPERIMENTE.md) §2.2) / stille Divergenz / Fehlbuchung |
 | F1–F25 | geskriptete Fehlausgaben günstiger Modelle (Katalog und adversariale Fälle) |
 | X0–X9 | Experimente mit vorab festgelegten Erfolgs- und Stoppkriterien |
 | X-live | vorgeschlagener bezahlter Folgelauf mit echtem Modell |
 | H1–H22 | offene Nutzerentscheidungen dieses Berichts |
+| U1–U12 | Entscheidungsfragen der Synthese vor dem Experiment; in H1–H22 aufgegangen ([08](08_NUTZERENTSCHEIDUNGEN.md), Ende) |
+| V1–V5 | die fünf Architekturvarianten aus [03](03_VARIANTEN.md), V1 „Engine-Angebot zuerst“ bis V5 „Handel als Spielmodus“; V4 = konservative Konsolidierung |
+| Stufe 0–4 | Umsetzungsstufen des Vorschlags ([09](09_STUFENPLAN.md)); nur Stufe 3 hängt am Folgelauf |
+| R1–R6 · R1–R8 | in 06–09 die sechs Regeln der Zielempfehlung ([06](06_ZIELEMPFEHLUNG.md) §2); „Bestandsaufnahme R1–R8“ sind die Arbeitsnotizen in [analyse/bestandsaufnahme/](analyse/bestandsaufnahme/) |
+| S-Nummern | in [01](01_ANALYSE_HEUTIGE_ARCHITEKTUR.md) und bei Verweisen „[01] S…“ die Schwächen S1–S11; sonst Szenarien S1–S16 der Synthese (S0a, S0b: Proben der Stufe 0) |
+| A0-Buch, Angebotsbuch | die Angebote `s.offers` plus die Engine-Projektionen am Tresen (`counterQuotes`); in der Empfehlung das eine Buch für HUD, Tresen, Planner und Erzähler |
+| Warenklasse | typisierte Art einer Ware (SKU bzw. Klasse mit Preisregel) am Objekt statt Erkennung über den Namen |
+| Gewerbe | typisiertes Feld, was eine Person handelt; ersetzt die heutigen Händler-Wortlisten |
+| Preisschild | deutsche Systemzeile der Engine mit den gültigen Preisen unter der Antwort am Händler (H11) |
+| GEAR-MARKET-Text | Prompttext für den Erzähler mit Ausrüstungspreisen; heute in zwei abweichenden Fassungen |
+| `pay`, Zahlungskarte | Planner-Befehl für eine Zahlung mit eigenem Betrag; heute läuft eine freie Zahlung über eine Karte, die der Spieler mit `#pay` bestätigt |
+| Händlersitz, Marktblock | Prototyp: Händler aus dem Siedlungsinhalt beim Erstkontakt; Erzählerblock mit allen Händlern am Ort (beide verworfen) |
+| M3 | Prototyp-Regel: ein Preis gilt als „gesehen“ nur über den Tresen oder die eigenen Worte des Spielers (verworfen) |
+| Sonderlogik-Kategorie | Gruppe von Verzweigungen außerhalb des Grundmechanismus, gezählt in [prototyp/MESSUNG.md](prototyp/MESSUNG.md) X6 (Ziel ≤ 8) |
+| ENT-…, HANDEL-… | Einträge im [Ideenregister](../../ideenregister/REGISTER.md); ENT-498 = gemeinsamer Fachplan Kampf, Handel, Ausrüstung |
 | [E] | Schätzung |

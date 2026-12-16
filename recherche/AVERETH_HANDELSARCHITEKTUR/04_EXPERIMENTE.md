@@ -8,7 +8,7 @@
 2. **Nach den vorab festgelegten Kriterien gibt es keine Freigabe.** Im Endstand buchen roh 13 Prototyp-Läufe falsch (4 im Fehlerkatalog F1–F10, 9 in der adversarialen Prüfung). Mit dem verpflichtenden Literalwächter und M3 bleiben 7 (1 + 6). Szenarien (X2), Fehlerkatalog (X3) und Tokens (X4) lösen Stopps aus, Aufrufe (X5) sind nicht erfüllt. Code (X6) und Laufzeit (X7) bestehen.
 3. **Buchen vor der Erzählung senkt in den Tests die stille Divergenz (D 2 statt 7), erzeugt aber mehr Nichtbuchungen (N 37 von 70 Läufen statt 8 von 34) und mehr Modellaufrufe.** Die D-Zahl ist mit überwiegend Platzhalter-Erzählern gemessen (55 von 87 Erzählerausgaben); ein Erzähler, der NOT BOOKED übergeht, erzeugt P statt D (F18). Vor der Korrektur waren 16 der 36 Nichtbuchungen (gut 40 %) klare Absichten des Spielers.
 4. **Die verbleibenden Fehlbuchungen sind keine Programmierfehler, sie folgen aus dem Entwurf.** Die Engine vertraut der Wahl des Planners unterhalb der Blindgrenze und, sobald der Spieler eine Goldzahl nennt, auch darüber. Gaben eines NSC an die Spielfigur werden weiter nach der Erzählung gebucht, und Antworten von NSC ordnet der Extractor zu. Stufe 0 verhindert die Gratisrücknahme verkaufter Ware (B03), sperrt aber Dinge, die ein NSC dem Spieler hinlegt.
-5. Am Korpus wurde der Kurzmodus ohne Extractor verworfen (22,7 % > 10 %). NSC-Antworten sind nur zu 27,3 % eindeutig zuzuordnen. Ein Erfassungsweg für erzählte Angebote ist nötig, denn 50,5 % liegen außerhalb fester Katalogzeilen.
+5. Am Korpus wurde der Kurzmodus ohne Extractor verworfen (22,7 % > 10 %). NSC-Antworten sind nur zu 27,3 % eindeutig zuzuordnen. Ein Erfassungsweg für erzählte Angebote ist nötig, denn 50,5 % der erzählten Angebote und Freitextwünsche liegen außerhalb fester Katalogzeilen (nur Angebote: 58,9 %).
 6. Der Hauptautor hat den Endstand nachgeprüft: 146/146 Prototyp-Tests grün, volle Testsuite mit genau den 19 Bestandsfehlern von .301, keiner davon im Handel. Wie oft echte Modelle die geprüften Fehler machen, lässt sich offline nicht klären.
 
 ---
@@ -34,6 +34,7 @@
 | Stub-llm | Ersatz für das Sprachmodell im Test. Er liefert geskriptete Antworten und zählt die Aufrufe. |
 | K / N / D / P | Ergebnisklassen je Lauf (§2.2). |
 | Fälle | Originalfälle B07, L14, T88, L61, B03/L71, I52, L77 und I265 aus [02](02_BELEGE_SPIEL_UND_CODE.md) §2; Szenarien S1–S15 aus der [Synthese](analyse/entwurf/SYNTHESE_VOR_EXPERIMENT.md) §3. |
+| U1–U12 | Nutzerfragen der [Synthese](analyse/entwurf/SYNTHESE_VOR_EXPERIMENT.md) §5, auf die sich die Kriterien beziehen. In [Kapitel 8](08_NUTZERENTSCHEIDUNGEN.md) sind sie in H1–H22 aufgegangen; die Zuordnung steht dort am Ende (u. a. U2 → H6, U3 → H7, U4 → H9, U5 → H15, U7 → H12, U9 → H17). |
 
 **Quellen.**
 - Maßgeblich ist [prototyp/ERGEBNISSE.md](prototyp/ERGEBNISSE.md), der Endstand nach der Korrekturrunde. [prototyp/KRITIK.md](prototyp/KRITIK.md) beschreibt den Stand *vor* der Korrektur.
@@ -250,7 +251,7 @@ Quelle: [ERGEBNISSE](prototyp/ERGEBNISSE.md) §3; Zahlen gegen [daten/](daten/) 
 | X6 | ≤ 900 Zeilen; 0 Prosa-Regex; Spannen ≥ 1.500 | 765 Zeilen; 0 Regex auf Prosa in Buchungsentscheidungen; ersetzte Spannen 2.004, mit U5 2.412 [E]. Sonderlogik in 13 Kategorien statt ≤ 8 | **erfüllt**; Sonderlogik-Ziel **nicht erfüllt** |
 | X7 | Median ≤ 5 ms, p95 ≤ 20 ms | T88 1,29 / 1,91 ms; L77 0,39 / 0,50 ms [gemessen] | **erfüllt** |
 | X8a | ≤ 3 % Option, > 10 % verworfen | 22,7 % der reinen Handelszüge tragen einen behaltenen Nicht-Handelsfakt | **Stopp**, Kurzmodus verworfen |
-| X8b | > 25 % außerhalb → Erfassung Pflicht | 50,5 % außerhalb der Katalogzeilen, 8,2 % außerhalb jeder Preisklasse | Erfassung **Pflicht** gegen Zeilen; Randfall gegen Klassen |
+| X8b | > 25 % außerhalb → Erfassung Pflicht | 50,5 % außerhalb der Katalogzeilen, 8,2 % außerhalb jeder Preisklasse (Angebote und Freitextwünsche; nur Angebote 58,9 % bzw. 8,6 %) | Erfassung **Pflicht** gegen Zeilen; Randfall gegen Klassen |
 | X8c | > 20 % Wiederholgebote → Malus-Option | 3/8 = 37,5 %, alle nach gescheiterten A0-Buchungen; bewusstes Nachfeilschen 0/5 | formal überschritten, Option **nicht getragen**; U4 offen |
 | X9 | ≥ 90 % eindeutig | streng 3/11 = 27,3 %, großzügig 8/11 = 72,7 % | **Stopp**: strikte Rückfallregel |
 | Kopf = Posten | `headCovers` überall | ok in I265, S10 und Unit-Tests. F17 umging die Prüfung vor der Korrektur K7. Die 69 Batch-Transaktionen wurden nicht geprüft | **teilweise geprüft** |
@@ -555,7 +556,7 @@ Die Skripte liegen unter `tools/v5x/corpus/`, die Ergebnisse unter [daten/](date
 
 - **Frage:** Wie oft bietet ein Spieler am selben Tag erneut auf dieselbe Ware?
 - **Ergebnis** ([corpus_x8c.json](daten/corpus_x8c.json), Spielerseite händisch): 8 Feilschzüge, 3 davon Wiederholungen (37,5 %). Alle 3 folgen auf gescheiterte A0-Buchungen; bewusstes Nachfeilschen kam in 0 von 5 übrigen Fällen vor. Auf der Händlerseite wurden 4 von 176 Ware-Tag-Gruppen mehrfach bepreist (2,3 %), ohne Preisbewegung. Von Hand gefunden: Preisbewegungen bei fast gleichen Losen, User30 37 → 39 → 42 und User287a 42 → 45 (nur erzählt).
-- **Urteil:** Die Schwelle 20 % ist formal überschritten, aber aus einem anderen Grund. Der Korpus trägt die Option „zweiter Wurf mit Malus“ nicht. U4 (Feilschen) bleibt offen und braucht eine Probe mit echtem Modell. n = 8.
+- **Urteil:** Die Schwelle 20 % ist formal überschritten, aber aus einem anderen Grund. Der Korpus trägt die Option „zweiter Wurf mit Malus“ nicht. U4 (Feilschen, jetzt [08](08_NUTZERENTSCHEIDUNGEN.md) H9) bleibt offen und braucht eine Probe mit echtem Modell. n = 8.
 
 ### 6.4 X9 · Zuordnung von NSC-Antworten (V2)
 
@@ -585,7 +586,7 @@ Quelle: [corpus_prices.json](daten/corpus_prices.json), KORPUS_NOTIZ.
 | Dienst | 7/10 = 70 % | 30 % |
 
 - **Urteil:** Die Annahme „das Band greift selten“ ist erneut widerlegt. Ein festes Band würde bei Ausrüstung und Unikaten ständig greifen, bei kleinen Diensten kaum.
-- **Grenzen:** Für Unterkunft, Mahlzeit, Grundware und Dienst sind die Referenzen Tabellenwerte, die nicht freigegeben sind (U3); das ist teilweise zirkulär. Bei Referenzen von 1–2 Gold lässt das Band fast jeden Preis durch. Standardausrüstung stand in den Batchläufen als Marktliste im Prompt.
+- **Grenzen:** Für Unterkunft, Mahlzeit, Grundware und Dienst sind die Referenzen Tabellenwerte, die nicht freigegeben sind (U3, jetzt [08](08_NUTZERENTSCHEIDUNGEN.md) H7); das ist teilweise zirkulär. Bei Referenzen von 1–2 Gold lässt das Band fast jeden Preis durch. Standardausrüstung stand in den Batchläufen als Marktliste im Prompt.
 
 ### 6.6 Handelsarten
 

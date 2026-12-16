@@ -1,6 +1,6 @@
 # 2 · Belege aus echtem Spiel und Code
 
-[Bericht](README.md) · vorheriges Kapitel: [1 · Analyse der heutigen Architektur](01_ANALYSE_HEUTIGE_ARCHITEKTUR.md) · nächstes Kapitel: Kapitel 3 (Übersicht im [Bericht](README.md))
+[Bericht](README.md) · vorheriges Kapitel: [1 · Analyse der heutigen Architektur](01_ANALYSE_HEUTIGE_ARCHITEKTUR.md) · nächstes Kapitel: [3 · Varianten](03_VARIANTEN.md)
 
 **Kurzfassung**
 
@@ -317,7 +317,7 @@ Auffällig:
 Verglichen wird der erzählte Preis je Zeile mit einer Referenz:
 - Ausrüstung: `gearRetailPrice`;
 - Tränke und Skillsteine: `value_gold`;
-- Unterkunft, Mahlzeit, Grundware und Dienst: Tabellenwerte aus dem DEMO-Katalog. **Diese Tabellen sind nicht freigegeben** (Nutzerfrage U3 offen).
+- Unterkunft, Mahlzeit, Grundware und Dienst: Tabellenwerte aus dem DEMO-Katalog. **Diese Tabellen sind nicht freigegeben** (Nutzerfrage U3 der Synthese, jetzt [Kapitel 8](08_NUTZERENTSCHEIDUNGEN.md) H7, offen).
 
 | Auswertung | Zeilen | im Band ×0,5–×2 | im Band ×0,6–×1,6 | unter / über dem Band | Median Erzählpreis zu Referenz |
 |---|---:|---:|---:|---|---:|
@@ -378,7 +378,7 @@ II-B ist für Freitext klein. Deshalb wurde im ganzen Korpus der Experimentauswe
 | Planner-Befehl im Freitext | gebucht im selben Zug |
 |---|---:|
 | Zusage zu einem Angebot (`offer.accept`), ohne Gildenkanon | **54 von 63 (86 %)** |
-| – davon Verkauf · Unterkunft · Mahlzeit · Dienst · Kauf | 21/24 · 14/15 · 7/8 · 5/6 · 14/18 |
+| – nach Art: Verkauf · Unterkunft · Mahlzeit · Dienst · Kauf (ein Zug kann mehreren Arten angehören; die Teilwerte summieren sich deshalb auf 61/71) | 21/24 · 14/15 · 7/8 · 5/6 · 14/18 |
 | direkter Kaufbefehl `buy` | **1 von 22** (Unterkunft 0/16) |
 | direkter Verkaufsbefehl `sell` | **1 von 36** |
 
@@ -426,7 +426,7 @@ Quellen: [Problemliste .298](../AVERETH_GESAMTARCHITEKTUR_298_CLAUDE/ABSCHLIESSE
 
 ### 4.3 Was offen ist
 
-| Offener Punkt | Beleg | Bezug in Kapitel 1 |
+| Offener Punkt | Beleg | Bezug in Kapitel 1 (B = Baustein, S = Schwäche) |
 |---|---|---|
 | Klare Absichten im Freitext werden nicht gebucht (I348, T88; Erzählung ohne Buchung bei L77, I52) | in II-B buchte kein Freitextzug (0 von 9, davon 1 Produktfehler, §3.1); im Korpus bucht ein direkter Kauf- oder Verkaufsbefehl fast nie, eine Zusage zum Angebot meist (§3.6); AP-23 unverändert | S1, S2 |
 | Tresenpreise unsichtbar für Erzähler und Planner | `counterQuotes` nur in der Oberfläche; T88 123 gegen 37/39/42 | B6, S3 |
@@ -466,7 +466,7 @@ Die Bewertung von AP-24 in der Problemliste lautete „Keine Spielwirkung, wenn 
 4. **Identität und Eigentum der Ware sind nicht gesichert.** Gekaufter Proviant zählt nicht (B07). Verkaufte Ware wandert an den Ort und kann zurückgeholt werden (B03/L71). Erzählnamen finden keine Buchzeile (L14 F4).
 5. Die Korrekturen .300 und .301 haben die Originalformulierungen abgedeckt, überwiegend mit Wortlisten. Die drei Muster 2 bis 4 bestehen strukturell fort.
 
-Welche Richtung daraus folgt, behandelt [Kapitel 6](06_ZIELEMPFEHLUNG.md); die offenen Nutzerentscheidungen stehen in Kapitel 8 (Übersicht im [Bericht](README.md)).
+Welche Richtung daraus folgt, behandelt [Kapitel 6](06_ZIELEMPFEHLUNG.md); die offenen Nutzerentscheidungen stehen in [Kapitel 8](08_NUTZERENTSCHEIDUNGEN.md).
 
 ---
 

@@ -1,6 +1,6 @@
 # 03 · Mehrere Varianten mit Vor- und Nachteilen
 
-[Bericht](README.md) · zurück: Kapitel 02 (siehe Inhaltsverzeichnis im [Bericht](README.md)) · weiter: [04 Experimente](04_EXPERIMENTE.md)
+[Bericht](README.md) · zurück: [02 Belege aus Spiel und Code](02_BELEGE_SPIEL_UND_CODE.md) · weiter: [04 Experimente](04_EXPERIMENTE.md)
 
 **Kurzfassung**
 
@@ -22,10 +22,10 @@
 | Planner | Modellrolle, die den Spielertext in Engine-Befehle übersetzt (z. B. „Angebot annehmen, Zeile l1“). |
 | Erzähler | Modellrolle, die die Antwortprosa schreibt (im Code „Narrator“). |
 | Extractor | Modellrolle, die nach der Erzählung Fakten aus der Prosa liest, heute auch neue Angebote und Preise. |
-| HUD, Tresen | Handels-UI ohne Modellaufruf. „Tresen“ ist die Bühnenansicht mit Warenkorb. |
+| HUD, Tresen | Handels-UI; gebucht wird ohne Modellaufruf. Routinehandel am Tresen bleibt ganz ohne Aufruf, ein HUD-Kauf läuft danach als erzählter Zug ([01](01_ANALYSE_HEUTIGE_ARCHITEKTUR.md) §1.3). „Tresen“ ist die Bühnenansicht mit Warenkorb. |
 | SKU | Typisierte Artikelkennung, z. B. `potion.hp`, unabhängig vom erzählten Namen. |
 | Blindgrenze | Betrag, ab dem ein Kauf zu einem nicht gesehenen Preis nicht gebucht, sondern erst angeboten wird (Quote). |
-| K / N / D / P | Ergebnisklassen: korrekt gebucht · korrekt nicht gebucht, sichtbar · stille Divergenz (Prosa ≠ Buch, ohne Fehlbuchung) · Fehlbuchung. |
+| K / N / D / P | Ergebnisklassen: korrekt gebucht · nicht gebucht, sichtbar (richtig oder Frust) · stille Divergenz (Prosa ≠ Buch, ohne Fehlbuchung) · Fehlbuchung. |
 | ENT-…, L… | Einträge im [Entscheidungsregister](../../ideenregister/REGISTER.md) bzw. Zeilen im [Designkanon](../../02_DESIGN_KANON.md) (Zeilennummern nach Stand der Quelle). |
 
 **Belegfälle, auf die sich die Entwürfe stützen** (Einzelheiten in [R5](analyse/bestandsaufnahme/R5_BELEGE.md) und [R8](analyse/bestandsaufnahme/R8_GEGENPRUEFUNG.md)):
@@ -138,7 +138,7 @@ Quelle: [V1_ENGINE_ANGEBOT_ZUERST.md](analyse/entwurf/V1_ENGINE_ANGEBOT_ZUERST.m
 
 **Risiken und Bruchstelle.**
 - Bruchstelle ist der Moment, in dem ein Händler erst in der Erzählung entsteht (L14). Dort hängt alles an der Typisierung durch ein günstiges Modell. Freigabeschwellen laut Entwurf: 90 % richtige Zeilenwahl, 90 % Preistreue des Erzählers (nur live prüfbar).
-- Migration: `campaignSupport` akzeptiert nur Ruleset 2 (`src/v4/runtime.js:111-130`), und 202 Testdateien erben das Start-Ruleset. Kein Entwurf hatte das eingeplant (J3 §2.1).
+- Migration: `campaignSupport` akzeptiert nur Ruleset 2 (`src/v4/runtime.js:112-133`), und 202 Testdateien erben das Start-Ruleset. Kein Entwurf hatte das eingeplant (J3 §2.1).
 
 ### 2.2 V2 · Vertragsbuch
 
@@ -258,7 +258,7 @@ Quelle: [V5_HANDEL_ALS_SPIELMODUS.md](analyse/entwurf/V5_HANDEL_ALS_SPIELMODUS.m
 - Feilschen ist ein Wurf je Händler, Ware und Spieltag.
 - Dienste kommen aus einem Katalog mit Spielwirkung (Mahlzeit `well_fed`, Fährticket).
 - Freie Zahlungen und Geschenke bucht die Engine direkt aus dem Betrag im Spielertext, ohne Karte.
-- Käufe ohne genannten Preis über einer Blindgrenze (Vorschlag 25 Gold oder 10 % der Börse) werden zur Quote (Entwurf §7, U3).
+- Käufe ohne genannten Preis über einer Blindgrenze (Vorschlag 25 Gold oder 10 % der Börse) werden zur Quote (Entwurf §7, V5-K3).
 - Der Erzähler spricht 1–3 Sätze zur Quittung (maxTokens ≈ 150). Im reinen Handelszug wird der Extractor übersprungen (Kurzmodus).
 - Unikate gibt es als „Kuriosum“ mit einem Wochenplatz je Händler.
 
@@ -282,12 +282,12 @@ Quelle: [V5_HANDEL_ALS_SPIELMODUS.md](analyse/entwurf/V5_HANDEL_ALS_SPIELMODUS.m
 
 Nicht in dieser Liste, aber im Entwurf (§6) und bei J3 (§2.2) genannt: Der Kurzmodus braucht einen neuen Laufzeitzweig.
 
-**Kanonkonflikte** (Entwurf U0–U4):
-- U0: ENT-430 (Grundsatzentscheidung).
-- U1: Engine-Shop als Hauptweg gegen ENT-417, ENT-439, L149.
-- U2: verletzt ENT-481/HANDEL-19 („narrative Besonderheiten bewahren“), ENT-486 („Feilschen bleibt Gespräch“) und L354 „Handel bleibt erzählter Zug“.
-- U3: Direktzahlung und Blindgrenze gegen A4, ENT-41/42, ENT-425.
-- U4: `venue` als Gegenpartei gegen W9.
+**Kanonkonflikte** (im Entwurf als U0–U4 geführt; hier V5-K0–K4, um sie von den Nutzerfragen U1–U12 der Synthese zu unterscheiden):
+- V5-K0: ENT-430 (Grundsatzentscheidung).
+- V5-K1: Engine-Shop als Hauptweg gegen ENT-417, ENT-439, L149.
+- V5-K2: verletzt ENT-481/HANDEL-19 („narrative Besonderheiten bewahren“), ENT-486 („Feilschen bleibt Gespräch“) und L354 „Handel bleibt erzählter Zug“.
+- V5-K3: Direktzahlung und Blindgrenze gegen A4, ENT-41/42, ENT-425.
+- V5-K4: `venue` als Gegenpartei gegen W9.
 
 **Abbau [E].**
 - Code: Wegfall ≈ 3.400–3.800, neu ≈ 1.100–1.300. J3: über R7s Obergrenze; der Wegfall zählt `ui_trade.js` mit, dessen Abschaffung keine Nutzerentscheidung vorlegt.
@@ -392,7 +392,7 @@ Rangfolge der Synthese: V1, V5, V2, V4, V3.
 
 **Schätzungen** (§4, alle [E]): Code ≈ 1.700–2.400 Zeilen weniger, neu 600–900 (750–1.150 mit Tabellen), netto −800 bis −1.600. Wortmuster von 245 auf 110–140.
 
-**Offene Entscheidungen** U1–U12, darunter U2 Preisherkunft, U4 Feilschen als Wurf, U5 Direktzahlung, U6 Gewerbesitz, U7 Blindgrenze (≈ 5 Gold bzw. ≈ 10 % der Börse), U8 Kurzmodus, U9 `owner` ohne Gate (§5).
+**Offene Entscheidungen** U1–U12, darunter U2 Preisherkunft, U4 Feilschen als Wurf, U5 Direktzahlung, U6 Gewerbesitz, U7 Blindgrenze (≈ 5 Gold bzw. ≈ 10 % der Börse), U8 Kurzmodus, U9 `owner` ohne Gate (§5). Welche H-Frage aus [Kapitel 8](08_NUTZERENTSCHEIDUNGEN.md) jeweils an ihre Stelle tritt, steht in der Zuordnungstabelle am Ende von Kapitel 8.
 
 **Experimentplan** X0–X9 mit vorab festgelegten Erfolgs- und Stoppkriterien (§6.d). Gesamtregel: Eine einzige Fehlbuchung im Fehlerkatalog (X3) bedeutet keine Freigabe.
 
@@ -400,7 +400,7 @@ Die Synthese nannte drei offline prüfbare tragende Behauptungen (§0 Nr. 5). **
 
 | Behauptung der Synthese | Ergebnis im Experiment |
 |---|---|
-| Modellfehler führen höchstens zu Nichtbuchung | 10 Fehlbuchungsläufe bleiben (1 im Fehlerkatalog, 9 adversariale); X3 Stopp |
+| Modellfehler führen höchstens zu Nichtbuchung | Fehlbuchungsläufe bleiben: roh 13 (4 im Fehlerkatalog, 9 adversarial), mit Literalwächter und M3 7 (1 + 6; [04](04_EXPERIMENTE.md) §3.1); X3 Stopp |
 | Ein Grundmechanismus reicht | Sonderlogik in 13 Kategorien statt höchstens 8 |
 | Der Prompt wird kleiner | X4 Stopp: Erzähler +452 Tokens am Marktplatz ohne Handel; X5 (Aufrufe) nicht erfüllt |
 
@@ -447,4 +447,4 @@ Alle drei wurden vorab mit einem Kriterium versehen und dann am Korpus gemessen.
 
 ---
 
-[Bericht](README.md) · zurück: Kapitel 02 · weiter: [04 Experimente](04_EXPERIMENTE.md)
+[Bericht](README.md) · zurück: [02 Belege aus Spiel und Code](02_BELEGE_SPIEL_UND_CODE.md) · weiter: [04 Experimente](04_EXPERIMENTE.md)

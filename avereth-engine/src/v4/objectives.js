@@ -3,7 +3,16 @@
 // themselves (REACH, RECOVER, DEFEAT, CLEAR, TARGET and any a family adds) are defined once in ./quests/blocks.js; this
 // file judges a contract by them:
 //
-//   evaluate(s, content, q, o) -> {met, impossible, why, evidence, perf}: the objective's block (blocks.js evaluate)
+//   evaluate(s, content, q, o) -> {met, impossible, why, evidence, perf}: the objective's block (blocks.js evaluate),
+//     inside its time window where the terms give one (below)
+//
+//   the time window of an objective (Questarchitektur, research 11 §3; terms fixed at publication): o.window =
+//   {end, judge}, end in minutes after he took the contract (q.history), judge 'by' or 'at':
+//     by   met in time: met before the end it latches (windowEvents) and stays met; the reply that crosses the end
+//          still counts (the engine judges at the end of a reply); unmet after it, impossible
+//     at   held to the end: judged once the end has passed (windowEvents latches it if its block holds then); before it
+//          never met, impossible as soon as its block is (the thing to keep destroyed); unmet then, impossible
+//     the blocks know nothing of time: one rule for every block (Retten, Geleit, Unterbrechen: by; Halten, Vertreiben: at)
 //
 //   latchEvents(s, events, {haltAt}) -> quest.objective events
 //     the ordered events of this record (the reply's world application), from the first: each objective of a block that
@@ -12,9 +21,10 @@
 //     caught him, D9/U1/U2); idempotent (a latched objective stays as it was, the fold reads a repetition as nothing).
 //     Before every step that depends on it in the same record (the turn-in on arriving at the hall, the deferred
 //     turn-in, the slip marks) its caller runs it (GPT-D-01).
-import { lineage } from './domain.js';
+import { lineage, contracts } from './domain.js';
 import { isV2, objectiveAnchor } from './contract_terms.js';
 import { blockOf, none } from './quests/blocks.js';
+import { formatClock } from '../util.js';
 
 /** Whether objectives of this block latch at the event that shows them (blocks.js latch). */
 export const latches = (block) => typeof blockOf(block)?.latch === 'function';
@@ -30,10 +40,59 @@ export function blocksOf(q) {
     return [];
 }
 
+/** The minute he took the contract (its last acceptance), or null while it is not taken. */
+export function takenAt(q) {
+    const h = (q?.history || []).filter((x) => x.status === 'active').at(-1);
+    return h && Number.isFinite(h.minute) ? h.minute : null;
+}
+/** The end of an objective's window as a minute of the world, or null (no window, the contract not taken). */
+export function windowEnd(q, o) {
+    const t = o?.window ? takenAt(q) : null;
+    return t === null ? null : t + o.window.end;
+}
+/** Why a window of the terms is no window, or null. */
+export function windowWhy(w) {
+    if (w === undefined || w === null) return null;
+    if (!Number.isSafeInteger(w.end) || w.end <= 0) return 'a window ends a whole number of minutes (> 0) after the contract is taken';
+    if (!['by', 'at'].includes(w.judge)) return 'a window is judged by its end (by) or at its end (at)';
+    return null;
+}
+
 /** One objective's state now (Fachplan D §3.3: evaluate(state, contract, objective)). */
 export function evaluate(s, content, q, o) {
     const b = blockOf(o?.block);
-    return b ? b.evaluate(s, content, q, o) : none(`no block ${o?.block}`);
+    if (!b) return none(`no block ${o?.block}`);
+    if (!o.window) return b.evaluate(s, content, q, o);
+    const l = q.latched?.[o.id];
+    if (l) return { met: true, impossible: false, why: null, evidence: l, perf: l.perf || null };
+    const end = windowEnd(q, o);
+    const late = (why) => ({ ...none(why), impossible: true, evidence: { until: end } });
+    if (q.impossible?.[o.id]) return late(q.impossible[o.id].why || 'its time ran out');
+    const st = b.evaluate(s, content, q, o);
+    if (end === null || st.impossible) return st;
+    if (s.clock.minute < end) return o.window.judge === 'at' && st.met ? none(`it holds; judged at ${formatClock(end)}`) : st;
+    // the end has passed: what its block holds now decides (windowEvents latches it in this reply), else too late
+    return st.met ? st : late(`${o.window.judge === 'at' ? 'it did not hold to' : 'not done by'} ${formatClock(end)}`);
+}
+
+/**
+ * The window's judgement at the end of a reply (world.js, before impossibleEvents): an objective with a window met in
+ * time ('by': now; 'at': its end passed and its block holds) latches as quest.objective; one too late is booked by
+ * impossibleEvents from evaluate. Once per (contract, objective).
+ */
+export function windowEvents(s, content, emit) {
+    for (const q of contracts(s)) {
+        if (!isV2(q) || q.status !== 'active' || (q.taker || 'pc') !== 'pc') continue;
+        for (const o of q.objectives || []) {
+            if (!o.window || q.latched?.[o.id] || q.impossible?.[o.id]) continue;
+            const end = windowEnd(q, o);
+            if (end === null || (o.window.judge === 'at' && s.clock.minute < end)) continue;
+            const st = blockOf(o.block)?.evaluate(s, content, q, o);
+            if (!st?.met) continue;
+            emit({ t: 'quest.objective', d: { id: q.id, objective: o.id, state: 'met', turn: s.turn, seq: null, at: s.scene?.at ?? null, by: `window.${o.window.judge}`,
+                perf: st.perf || `${o.block.toLowerCase()}:${q.id}:${o.id}` } });
+        }
+    }
 }
 
 /**

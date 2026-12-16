@@ -49,7 +49,7 @@ import {
 } from './domain.js';
 import { takeOver, isArea, habitatOf, lifeStageOf, populationOf } from './population.js'; // Arch-P3/4 fix (§13.4.3): isArea for a halt out in his area; T5: the area of a halt
 import { completeContract, settlementSplit, contractReady, contractSettlement, reportEvents, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, openRegistration, countShort, tallyText, isHunt, statusCorrection, slipMarks, listingsGone, impossibleEvents } from './guild.js';
-import { latchEvents, isHalt, goalState } from './objectives.js';
+import { latchEvents, isHalt, goalState, windowEvents } from './objectives.js';
 import { bindAnchorEvents, anchorName } from './anchors.js';
 import { heldEvents, taggedThing, searchFailedNow } from './recovery.js';
 import { isV2 } from './contract_terms.js';
@@ -3279,6 +3279,8 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     if (cPath) syncEvents(s, content, emit, { touch: [trueDungeonOf(s, s.scene.at)] });
     latch(); // .281 D1a: what this reply's arrivals achieved, before the slip shows it
     // .281 Etappe 12 Teil C (D1a; Fachplan D §8.4 N12): a contract v2 whose goal this reply made impossible; no payment
+    // Questarchitektur (research 11 §3): an objective's time window judged at the end of the reply, before its impossibility
+    if (cPath) windowEvents(s, content, emit);
     if (cPath) impossibleEvents(s, content, emit);
     if (cPath) slipMarks(s, content, emit);
     // Arrival resets visibility as always. Only now, after this room's complete population (including

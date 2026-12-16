@@ -21,6 +21,7 @@ import { questXp } from '../../progression.js';
 import { establishAnchorEvents, questAnchorId } from '../anchors.js';
 import { TERMS_V, PARTIAL_SHARE, isV2 } from '../contract_terms.js';
 import { blockOf } from './blocks.js';
+import { windowWhy } from '../objectives.js';
 
 export const BOARD_PROFILE = 'engine';
 export const QTYPES = ['minor', 'standard', 'dangerous', 'major'];
@@ -292,7 +293,7 @@ export function offerWhy(w, o, bound) {
     const taken = o.keys.find((k) => bound.has(k));
     if (taken) return `${taken} is bound`;
     for (const p of o.parts) {
-        const why = blockOf(p.block)?.why?.(w, p);
+        const why = windowWhy(p.window) || blockOf(p.block)?.why?.(w, p);
         if (why) return why;
     }
     return null;
@@ -431,7 +432,8 @@ export function bookOffer(s, content, need, o, id, emit, booked = new Map()) {
     const objectives = [], anchors = {}, anchor_terms = {}, extra = {};
     // the booking context a block's book(b, part) writes into (./blocks.js)
     const b = { s, content, id, pl, emit, booked, anchors, anchor_terms, extra,
-        add(fields) { const oid = `o${objectives.length + 1}`; objectives.push({ id: oid, ...fields, status: 'open' }); return oid; },
+        // an objective of the part being booked, with the part's time window (objectives.js; terms fixed here)
+        add(fields) { const oid = `o${objectives.length + 1}`; objectives.push({ id: oid, ...fields, ...(b.part?.window ? { window: { end: b.part.window.end, judge: b.part.window.judge } } : {}), status: 'open' }); return oid; },
         anchor(key, rec, terms) {
             const record = { id: questAnchorId(id, key), kind: rec.kind, origin: 'guild', owner: { kind: 'quest', quest: id, key }, place: rec.place, ...(rec.spec ? { spec: rec.spec } : {}) };
             const r = establishAnchorEvents({ ...s, places: { ...s.places, ...Object.fromEntries(booked) } }, record, { by: 'guild' });
@@ -444,6 +446,7 @@ export function bookOffer(s, content, need, o, id, emit, booked = new Map()) {
     for (const p of o.parts) {
         const block = blockOf(p.block);
         if (!block) return { error: `no block ${p.block}` };
+        b.part = p;
         const r = block.book(b, p);
         if (r?.error) return { error: r.error };
     }

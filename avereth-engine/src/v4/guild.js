@@ -15,13 +15,13 @@ import { settleQuest, openOf } from '../party_rewards.js';
 import { awardXp, questXp, splitPool } from '../progression.js';
 import { lifeStageOf, isArea, habitatOf, populationsOf, populationFor, popKey } from './population.js';
 import { rankOf, rankIndex } from '../derived.js';
-import { slug, normText, hash32 } from '../util.js';
+import { slug, normText, hash32, formatClock } from '../util.js';
 import { itemProfile, pieceReturn } from './items.js';
 import { placeLabel, placeWords } from './place_book.js';
 import { hallOf, hallOfSettlement, settlementOf, realmOf, heldBy, membership, listingsOf, listedToday, boardKey, today, contracts, supportedRanks, placeName, validEncounterLevels, namesKind, namesPeople, peopleNamed, sameKinds, namesYoung, sameSpecies, OUTCOME_NOTE, progressKey, umlandOf, lineage, kindOf, familyOf, sameFamily } from './domain.js';
 import { isV2, recoverableWhy } from './contract_terms.js';
 import { contractKeys, contractId, bookOffer } from './quests/core.js';
-import { goalState, perfBase, fullTiers } from './objectives.js';
+import { goalState, perfBase, fullTiers, windowEnd } from './objectives.js';
 import { blockOf } from './quests/blocks.js';
 import { SITE, anchorsHere, wornByPc } from './anchors.js';
 import { KNOWN, boardPlaceEvents } from './known.js';
@@ -492,8 +492,7 @@ export function goalText(s, content, q, { board = false, danger = false } = {}) 
     const line = (o) => {
         const base = objectiveLine(o, q);
         const own = blockOf(o.block)?.desk?.({ s, content, q, o, base, st: st ? st[o.id] || {} : null, danger });
-        if (own != null) return own;
-        return st ? `${base}: ${st[o.id]?.met ? 'done ✓' : st[o.id]?.impossible ? 'no longer possible' : 'open'}` : base;
+        return `${own ?? (st ? `${base}: ${st[o.id]?.met ? 'done ✓' : st[o.id]?.impossible ? 'no longer possible' : 'open'}` : base)}${windowText(q, o)}`;
     };
     // the engine's goal met: READY until the turn-in (the HUD line; Questarchitektur: every hunt is a contract v2)
     return ` — ${(q.objectives || []).map(line).join('; ')}${part}${taken}${g?.ready ? ' · READY for turn-in' : ''}`;
@@ -642,6 +641,14 @@ export function amountText(o) {
  * Nutzertest D4 (ENT-431): the place of a thing to recover is where it was lost, a hint ("lost at"): found anywhere, it
  * counts; the REACH of that place in a recover contract is no condition of the full goal (objectives.js fullTiers).
  */
+/** An objective's time window in words: on the notice its length, once taken its end (objectives.js). */
+function windowText(q, o) {
+    if (!o.window) return '';
+    const end = windowEnd(q, o);
+    const span = o.window.end >= 120 && o.window.end % 60 === 0 ? `${o.window.end / 60} hours` : `${o.window.end} minutes`;
+    if (end === null) return o.window.judge === 'at' ? ` · to hold for ${span} after he takes it` : ` · within ${span} of taking it`;
+    return o.window.judge === 'at' ? ` · held until ${formatClock(end)}` : ` · by ${formatClock(end)}`;
+}
 const objectiveLine = (o, q = null) => blockOf(o.block)?.line(o, q) ?? `${o.block} ${o.what || 'the objective'}`;
 export function objectiveText(q) {
     const objectives = q?.objectives || [];

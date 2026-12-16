@@ -5,7 +5,8 @@
 //   available, a further fight besides it) over many seeds · no identity twice · the same state gives the same board ·
 //   a family registered by content, booked and settled like the reference families · a family's weight 0 pauses it ·
 //   the terms fixed at publication · the single target (TARGET): only that individual, only his own fight after he took it ·
-//   a new kind of work: a block and a family added by registration alone, booked, latched, READY and settled by the core.
+//   a new kind of work: a block and a family added by registration alone, booked, latched, READY and settled by the core ·
+//   the time window of an objective (by its end, held to its end), judged by the core for any block.
 // The rest of the chain keeps its standing tests: progress and counting (mech_hunt), READY and the turn-in with one payout
 // over swipe and reload (campaign_current, r281_contract_settle), a foreign clear and the renewal (r281_dungeon_lifecycle).
 import test from 'node:test';
@@ -15,9 +16,9 @@ import { GO } from './patch8_lib.js';
 import { applyEvent } from '../../src/state.js';
 import { setFactEvents } from '../../src/knowledge.js';
 import { today } from '../../src/v4/domain.js';
-import { FAMILIES, familiesOf, familyWhy, planBoard, bookOffer, worldView, contractKeys, contractReward, defineBlock, blockOf, blockWhy, BLOCKS } from '../../src/v4/quests/index.js';
-import { goalState, latchEvents } from '../../src/v4/objectives.js';
-import { contractSettlement, contractReady, goalText, objectiveText } from '../../src/v4/guild.js';
+import { FAMILIES, familiesOf, familyWhy, planBoard, bookOffer, worldView, contractKeys, contractReward, defineBlock, blockOf, blockWhy, BLOCKS, offerWhy } from '../../src/v4/quests/index.js';
+import { goalState, latchEvents, windowEvents, evaluate } from '../../src/v4/objectives.js';
+import { contractSettlement, contractReady, goalText, objectiveText, impossibleEvents } from '../../src/v4/guild.js';
 import { termsProblems } from '../../src/v4/contract_terms.js';
 import { lineage } from '../../src/v4/domain.js';
 
@@ -43,6 +44,7 @@ function blank(seed) {
 }
 const need = (s, missing = content.rules.guild.board.size) => ({ branch: BRANCH, rank: 'Novice', day: today(s), missing, have: [] });
 const fold = (s) => (e) => applyEvent(s, e);
+const offerWhyOf = (o) => { const s = blank(1); return offerWhy(worldView(s, content, need(s)), o, new Set()); };
 const book = (s, c, o, id) => { assert.deepEqual(bookOffer(s, c, need(s), o, id, fold(s)), { id }); return s.quests[id]; };
 
 test('the first board: engine notices only, no model call; its binding rules hold; every notice a contract v2 of a registered family', () => {
@@ -166,6 +168,81 @@ test('a new kind of work by registration alone: a block (defineBlock) and a fami
         assert.deepEqual([paid.ok, paid.mode, paid.amounts.pay_gold, paid.consume], [true, 'v2_full', q.settle.full.pay_gold, []]);
         assert.deepEqual(termsProblems(s).filter((x) => x.includes('sight_probe')), []);
     } finally { BLOCKS.delete('SIGHT'); }
+});
+
+test('the time window of an objective: judged by the core for any block; by its end (met in time stays met, the reply that crosses the end counts, later impossible) and held to its end', () => {
+    // CALM: a toy block, a place left in peace (tags: troubled → not yet, burnt → never); it knows nothing of time
+    defineBlock({
+        // its terms on the objective itself (o.place), not on a contract field: the block may stand twice in a contract
+        id: 'CALM',
+        book(b, p) { b.add({ block: 'CALM', place: p.place, what: b.pl.get(p.place).name }); },
+        keys: (s, q, o) => [`calm:${o.place}`],
+        check: (q, o) => (typeof o.place === 'string' ? null : 'CALM without its place'),
+        evaluate(s, content, q, o) {
+            const tags = s.places[o.place].tags || [];
+            if (tags.includes('burnt')) return { met: false, impossible: true, why: 'it burnt', evidence: null, perf: null };
+            return tags.includes('troubled') ? { met: false, impossible: false, why: 'troubled', evidence: null, perf: null } : { met: true, impossible: false, why: null, evidence: null, perf: null };
+        },
+        line: (o) => `CALM ${o.what}`,
+        result: (o) => `${o.what} calm`,
+    });
+    try {
+        const [lo] = content.rules.guild.rank_levels.Novice;
+        let n = 0;
+        const run = (judge, end) => {
+            const s = blank(13);
+            const place = s.scene.at;
+            const w = worldView(s, content, need(s));
+            const o = w.offer([{ block: 'CALM', keys: [`calm:${place}`], place, window: { end, judge } }], { level: lo, qtype: 'standard', scope: 0.3, frame: { title: `Keep the peace ${++n}` } });
+            const q = book(s, content, o, `quest.window_probe_${n}`);
+            assert.deepEqual(q.objectives[0].window, { end, judge }, 'the window is a term of the contract');
+            assert.match(goalText(s, content, q), judge === 'at' ? / · to hold for \d+ (hours|minutes) after he takes it$/ : / · within \d+ (hours|minutes) of taking it$/);
+            const tag = (tags) => applyEvent(s, { t: 'place.updated', d: { id: place, set: { tags } } });
+            const pass = (m) => { s.turn += 1; s.clock.minute += m; };
+            const judgeNow = () => { const out = []; windowEvents(s, content, (e) => { out.push(e); applyEvent(s, e); }); impossibleEvents(s, content, (e) => { out.push(e); applyEvent(s, e); }); return out.map((e) => e.t); };
+            const st = () => evaluate(s, content, s.quests[q.id], s.quests[q.id].objectives[0]);
+            pass(5);
+            applyEvent(s, { t: 'quest.status', d: { id: q.id, to: 'active', taker: 'pc' } });
+            assert.match(goalText(s, content, s.quests[q.id]), judge === 'at' ? / · held until Day \d+/ : / · by Day \d+/);
+            return { s, q, tag, pass, judgeNow, st, ready: () => goalState(s, content, s.quests[q.id]).ready, status: () => s.quests[q.id].status };
+        };
+        // by: met in time latches and stays met
+        let x = run('by', 60);
+        x.tag(['troubled']); x.pass(30);
+        assert.deepEqual([x.st().met, x.judgeNow()], [false, []]);
+        x.tag([]);
+        assert.deepEqual([x.st().met, x.judgeNow()], [true, ['quest.objective']]);
+        x.tag(['troubled']); x.pass(60);
+        assert.deepEqual([x.ready(), x.judgeNow(), x.status()], [true, [], 'active'], 'met in time stays met');
+        // by: the reply that crosses the end counts; one after it is too late
+        x = run('by', 60);
+        x.tag(['troubled']); x.pass(30); x.judgeNow();
+        x.tag([]); x.pass(45);
+        assert.deepEqual([x.judgeNow(), x.ready()], [['quest.objective'], true], 'met in the reply that crossed the end');
+        x = run('by', 60);
+        x.tag(['troubled']); x.pass(61);
+        assert.deepEqual([x.st().impossible, x.judgeNow(), x.status()], [true, ['quest.impossible', 'quest.status'], 'failed']);
+        x.tag([]);
+        assert.equal(x.st().met, false, 'too late stays too late');
+        // at: never met before its end; held to it, met; not held then, impossible; its block impossible, at once
+        x = run('at', 120);
+        x.pass(60);
+        assert.deepEqual([x.st().met, x.judgeNow()], [false, []]);
+        assert.match(x.st().why, /judged at Day/);
+        x.pass(61);
+        assert.deepEqual([x.judgeNow(), x.ready()], [['quest.objective'], true]);
+        x.tag(['troubled']);
+        assert.equal(x.ready(), true, 'judged at its end, it stays');
+        x = run('at', 120);
+        x.pass(60); x.tag(['troubled']); x.pass(61);
+        assert.deepEqual([x.judgeNow(), x.status()], [['quest.impossible', 'quest.status'], 'failed']);
+        x = run('at', 120);
+        x.pass(30); x.tag(['burnt']);
+        assert.deepEqual([x.st().impossible, x.judgeNow()], [true, ['quest.impossible', 'quest.status']], 'its block impossible before the end');
+        assert.deepEqual(termsProblems(x.s).filter((p) => p.includes('window_probe')), []);
+        const bad = worldView(blank(1), content, need(blank(1))).offer([{ block: 'CALM', keys: ['calm:x'], place: 'x', window: { end: 0, judge: 'by' } }], { level: lo });
+        assert.match(offerWhyOf(bad), /window ends/);
+    } finally { BLOCKS.delete('CALM'); }
 });
 
 test('a family weight 0 pauses it on new boards; its offers come back at weight > 0', () => {

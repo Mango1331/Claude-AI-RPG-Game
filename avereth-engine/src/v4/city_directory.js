@@ -1,10 +1,11 @@
 // The prepared public directory is a set of addresses. No occupants, offers,
 // stocks, discoveries or visits are generated here. Keep the original hall id.
+import {directory} from './routes_data.js';
 import {atlasChildren, fixedAddress} from './geography.js';
 import {hallOfSettlement, settlementOf} from './domain.js';
 
-const publicSymbols=new Set(['guild','inn','temple','chapel','market','forge','bei','jewel']);
-const publicDoor=r=>r.type==='service' && (publicSymbols.has(r.detail) ||
+const publicSymbols=new Set(['guild','inn','temple','chapel','market','forge','jewel']);
+const publicDoor=r=>r.type==='service' && (directory.has(r.id) || publicSymbols.has(r.detail) ||
     r.detail==='ward' && /Apotheke|Alchemie|Heilkundige/i.test(r.description));
 
 export function cityDirectory(s,to){

@@ -27,7 +27,12 @@ for(const {roads,land} of blocks)for(const {name,stops,points} of roads){
     });
 }
 for(const id of passes.keys())assert.ok(new Set(edges.filter(e=>e[0]===id||e[1]===id).map(e=>e[2])).size>=2,id);
+// The icon is decorative (a shop can be a tent or a tree). Prefer the
+// explicit service category; older plates carry only a symbol.
+const categories=new Set(['Ankauf','Alchemie','Schmiede','Ausrüstung','Heilung','Unterkunft','Versorgung','Kult','Markt','Gilde','Magie']);
+const directory=all.filter(o=>o.t==='service' && categories.has(o.tag)).map(o=>o.id);
 const text='// Generated from the canonical plates by tools/atlas/routes.mjs.\n'+
+    'export const directory=new Set('+JSON.stringify(directory)+');\n'+
     'export const anchors='+JSON.stringify(anchors)+';\nexport const roads=[\n'+edges.map(e=>JSON.stringify(e)).join(',\n')+'\n];\n';
 fs.writeFileSync('src/v4/routes_data.js',text);
 console.log(Object.keys(anchors).length,'anchors,',edges.length,'legs,',passes.size,'connections');

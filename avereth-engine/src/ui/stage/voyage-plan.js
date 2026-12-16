@@ -26,6 +26,7 @@ function route(o,from,to,s) {
         if(from.frame==='inside') return 'leave';
         if(from.frame==='street') return 'city';
     }
+    if(o.to && s.scene.passage?.to===o.to)return 'road';
     if(to?.town && !from.town) return 'return';
     return 'road';
 }

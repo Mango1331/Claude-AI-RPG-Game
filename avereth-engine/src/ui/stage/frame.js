@@ -253,6 +253,8 @@ export function installStage({context,composer,enabled,projection,content,record
         // stop is never a different control under the previous click (guardArea).
         by('avs-stop').hidden=!d.generating;
         if(page && page.key!=='options' && (changed || page.blocked!==d.busy || page.turn!==api.turn || !page.mount))mountPage(api,true);
+        // Once unlocked, a later unrelated lock must not reuse this receipt.
+        if(!d.busy && turn?.verified)turn=null;
         setScenery(by('avs-land'),state,content(),source);
         if(modules.atlas && !body.classList.contains('avs-routes')){
             body.classList.add('avs-routes');composer.refresh();

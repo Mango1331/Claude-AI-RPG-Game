@@ -193,7 +193,7 @@ function zoom(f,x,y){
 function pixel([x,y]){return [(x-view.left)*view.factor,(y-view.top)*view.factor]}
 const roleColors={city:'#8c3c2a',village:'#725535',D:'#5d2d50',H:'#782f22',F:'#285341',guest:'#345d64',site:'#335664',R:'#66435a'}
 function roles(){
- const now=project(at,page),qmap={}
+ const now=project(model.pin||at,page),qmap={}
  if(flags.goals)for(const job of quests()){
    const id=project(jobs[job].target,page)
    if(id)(qmap[id]??=[]).push(job)
@@ -268,7 +268,7 @@ function pins(){
    const capital=obj.art==='Herrschaftssitz',isLand=o.t==='realm'
    const detail=['wild','village','ward','city','scene'].includes(o.t)
    const bare=isLand&&obj.t==='scene'
-   const name=obj.n
+   const name=me && model.pin!==at && id===model.pin?'Vor '+obj.n:obj.n
    const showName=page!=='world'&&(urgent||flags.names&&(main||capital||detail||z>=1.55||obj.t==='city'))
    const txt=showName?word(name,x,y,r,bare,detail,detail||urgent):''
    if(!txt&&!r)continue

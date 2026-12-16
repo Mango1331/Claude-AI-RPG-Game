@@ -30,6 +30,9 @@ const option=(s,id)=>travelOptions(s,c).options.find(o=>o.to===id);
 test('Atlas II · known road bends, hidden junction, reverse pricing, crossing and terrain without a fake line',async()=>{
     const s=(await sample()).state();
     for(const id of ['town.raft-end','town.matwick','town.pippin','town.roofmarket','vale-09a','vale-01b'])applyEvent(s,address(id));
+    const doors=cityDirectory(s,'town.matwick').filter(e=>e.t==='place.created').map(e=>e.d.place.name);
+    for(const n of ['Reed Walk','The Silver Gill','Green Creel','Soft Step','Seven Oars'])assert.ok(doors.includes(n));
+    assert.ok(!doors.includes('Reed Loft'));
     const prices=new Map();
     for(const id of ['town.matwick','town.pippin','vale-09a','vale-01b','loc.glassmere']){
         s.places[id].known='reported';

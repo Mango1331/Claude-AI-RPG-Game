@@ -172,7 +172,9 @@ test('Points survive refresh, reserve once on a verified reply and expire on a c
         probe.state.entities.pc.sheet.free_points=n;
         const i=probe.chat.push({mes:'ok',extra:{avereth:{extraction:{status:'applied'}}}})-1;
         probe.stage.settle(probe.chat,i);
-        probe.change('');
+        // End the lab's simulated job as well as the stage receipt. Its
+        // delayed narration timer cannot reopen a finished generation.
+        document.getElementById('free').click();
     },n);
     await release(3);
     await p.waitForSelector('[data-a=assign]:disabled');

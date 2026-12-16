@@ -220,7 +220,12 @@ export function projectAtlas(state, content, index) {
         add(links.get(q.target), 'Auftragsziel',null,q.target);
     }
     const current = links.get(here) || currentLand;
-    return {db, entries, children, jobs, links, reverse, blocked, chain, isMap, targets, project, visited,
+    const start=state.places[here];
+    const verge=start?.by==='content' && here===start.parent+'.verge' && links.get(start.parent);
+    // Keep the outside area for the page hierarchy. On the sheet itself,
+    // the town marker is a better gate anchor than the area's centroid.
+    const pin=verge && db[verge]?.landscape===current?verge:current;
+    return {db, entries, children, jobs, links, reverse, blocked, pin, chain, isMap, targets, project, visited,
         at:db[current] ? current : null, coarse:!!here && !links.has(here), here, location:entries.get(here)?.name};
 }
 

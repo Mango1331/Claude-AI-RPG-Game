@@ -28,11 +28,11 @@ export function pocketModel(m,plan) {
         if(pin){pin[kind]=true;return;}
         pins.push({key,p:o.p,name:o.n,[kind]:true});
     }
-    if(!m.coarse)add(at,'here');
+    if(!m.coarse)add(m.pin||at,'here');
     add(target,'destination');
     for(const job of jobs)if(pins.length<5)add(job.target,'quest');
     const key=sheet+(['realm','world'].includes(page.t)?'-geo':'');
-    const here=pins.find(p=>p.here)?.name || page.n;
+    const here=m.pin && m.pin!==at?'Vor '+db[m.pin].n:pins.find(p=>p.here)?.name || page.n;
     const quest=jobs.find(j=>db[j.target]);
     const task=quest && quest.type+' · '+db[quest.target].n;
     return {key,bounds,pins,here,task,goal:goal?.name,area:page.n,coarse:!!(m.coarse || db[at].loose),

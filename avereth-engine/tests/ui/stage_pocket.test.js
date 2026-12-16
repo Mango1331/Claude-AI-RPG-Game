@@ -87,7 +87,8 @@ test('Atlas II · outside start, public directory on first entry, single stable 
     assert.equal(s.scene.at,town+'.verge');
     const start=projectAtlas(s,content,index);
     assert.equal(start.at,'vale-09c');
-    assert.equal(pocketModel(start).pins.find(p=>p.here).key,start.at);
+    assert.equal(pocketModel(start).pins.find(p=>p.here).key,'town.alderwatch');
+    assert.equal(pocketModel(start).here,'Vor Alderwatch');
     assert.ok(!start.db['town.alderwatch.at12']);
     assert.deepEqual(cityDirectory(s,s.scene.at),[]);
     s.mode='play';

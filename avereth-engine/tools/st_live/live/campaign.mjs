@@ -7,9 +7,9 @@ import {burrowTurn} from '../burrow.mjs';
 import {desktop} from './desktop.mjs';
 import {startStub} from './stub_provider.mjs';
 import {toJsonLines} from '../../extract_adapter.mjs';
-import {players,playerRequest,observe,perform,withComposerIds,validateNavigation,openBook} from './stage_player.mjs';
-import {Tape,gateway,hash,limits} from './campaign_calls.mjs';
-import {commit,versions,delta,project,fold,compare,append,read,audit} from './campaign_trace.mjs';
+import {players,playerRequest,checkNaturalAction,preferControls,stalled,observe,perform,withComposerIds,validateNavigation,openBook} from './stage_player.mjs';
+import {Tape,gateway,hash,liveBudget} from './campaign_calls.mjs';
+import {commit,versions,delta,project,fold,compare,append,read,audit,findings} from './campaign_trace.mjs';
 
 const script=['Mage','Mage wählen','Flame Lance','Arcane Wave','Auswahl senden',
     {text:'I look toward the city.'},'Letzte Antwort in SillyTavern neu generieren',
@@ -115,7 +115,7 @@ async function play(d,browser,ctx) {
     await d.page.locator('#avs-enter').click({timeout:10000});
     await settled(d,tape);
     let chat=await saved(d);
-    const head=recording?.head || {type:'start',format:'avereth-stage-1',campaign,versions:versions(),commit:commit(),
+    const head=recording?.head || {type:'start',format:'avereth-stage-2',campaign,versions:versions(),commit:commit(),
         browser,planned:ctx.count,budget:tape.config||null,opening:chat,state:fold(chat)};
     if (recording) compare('campaign start',head.opening,chat);
     // An interrupted reconstruction must never become a cheaper, shorter prefix.
@@ -123,9 +123,12 @@ async function play(d,browser,ctx) {
         {mode:0o600,flag:'wx',flush:true});
     if (output) append(output,head,key,seen);
     let previous=hash(head);
-    const memory=[], issued=new Set();
+    const memory=[], issued=new Set(), recent=[];
+    let inputCount=0;
     for (let i=0;i<ctx.count;i++) {
         const stepId=id+'/'+(i+1), expected=recording?.steps[i];
+        if (!expected && tape.config && inputCount>=tape.config.maxInputs) break;
+        const started=performance.now();
         ctx.step=i+1;
         if (ctx.stop || tape.fault) throw tape.fault || Error('interrupted at checkpoint');
         if (!expected && recording && !ctx.resume) throw Error('missing recorded decision');
@@ -138,10 +141,12 @@ async function play(d,browser,ctx) {
         const snapshot=await observe(d.page);
         let decision,action,actionIds;
         try {
-            const reply=await tape.answer(playerRequest(person,snapshot.view,memory.slice(-6)),'player');
+            const request=playerRequest(person,snapshot.view,memory.slice(-6));
+            const reply=await tape.answer(request,'player');
             try { decision=JSON.parse(reply.text); } catch { throw Error('invalid player decision'); }
             if (!decision || typeof decision!=='object' || (decision.stop!==undefined && typeof decision.stop!=='boolean') || [decision.stop===true,decision.text!==undefined,decision.key!==undefined].filter(Boolean).length!==1)
                 throw Error('ambiguous player decision');
+            if (!campaign.demo) checkNaturalAction(decision,request);
             const ready=await d.ready({requireReady:true});
             if (!ready.ok || ready.before.extraction==='pending' || d.pendingSaves.size) throw Error('not ready for action');
             compare('campaign identity',identity,await d.identity());
@@ -181,6 +186,7 @@ async function play(d,browser,ctx) {
         if (action.next && (calls.length!==1 || actionIds.length || hash(chat)!==hash(after)))
             throw Error('non-local book switch');
         const step={type:'step',id:stepId,previous,decision,action,actionIds,inputs,local:calls.length===1,
+            ms:expected?.ms ?? Math.round(performance.now()-started),
             calls,patch,revision:hash(after),state:fold(after),saved:true,
             visible:{panel:view.panel,latest:view.chat.at(-1),composer:view.composer,dialog:view.dialog}};
         if (campaign.demo && decision.text==='#item' && !/SYSTEM \/\/ BAG[\s\S]*50 gold/.test(view.chat.at(-1)))
@@ -196,7 +202,17 @@ async function play(d,browser,ctx) {
         }
         chat=after;
         previous=hash(step);
-        memory.push({move:action.next?.label || action.label || action.text,note:String(decision.note||'').slice(0,320)});
+        inputCount+=inputs.length;
+        const issues=findings(step);
+        if (issues.includes('extract.failed')) throw Error('failed extraction at saved checkpoint');
+        const useControls=preferControls(step,issues);
+        memory.push({move:action.next?.label || action.label || action.text,note:String(decision.note||'').slice(0,320),
+            ...(useControls ? {useControls:true} : {})});
+        if (!campaign.demo) {
+            recent.push(hash([step.revision,action,step.visible]));
+            if (recent.length>6) recent.shift();
+            if (stalled(recent)) throw Error('repeated navigation without progress');
+        }
         if (decision.stop) {
             if (i+1<(recording?.steps.length||0)) throw Error('decisions after stop');
             break;
@@ -212,12 +228,23 @@ async function play(d,browser,ctx) {
     else compare('desktop end',recording.end,end);
 }
 
+function checkStart(cfg) {
+    if (!Object.hasOwn(players,cfg.person) || !['Glassmere','Ashbridge','Alderwatch'].includes(cfg.city) ||
+        !Number.isInteger(cfg.seed) || cfg.seed<0 || cfg.seed>0xffffffff) throw Error('invalid campaign start');
+}
+
 async function run() {
     const [mode,file,configFile,...rest]=process.argv.slice(2);
     const key=['live','resume'].includes(mode) && process.env.OPENROUTER_API_KEY;
     delete process.env.OPENROUTER_API_KEY; // also keep it out of sandbox child processes
-    if (![...Object.keys(paths),'demo','battle','replay','verify','engine','live','resume'].includes(mode) || !file || rest.length ||
-        (['live','resume'].includes(mode)!==!!configFile)) throw Error('usage: campaign study|trade|atelier|party|guild|payout|demo|battle|replay|verify|engine FILE or live|resume NEW_FILE CONFIG');
+    if (![...Object.keys(paths),'demo','battle','replay','verify','engine','preflight','live','resume'].includes(mode) || !file || rest.length ||
+        (['live','resume'].includes(mode)!==!!configFile)) throw Error('usage: campaign study|trade|atelier|party|guild|field|payout|demo|battle|replay|verify|engine FILE or preflight CONFIG or live|resume NEW_FILE CONFIG');
+    if (mode==='preflight') {
+        const cfg=JSON.parse(fs.readFileSync(file,'utf8'));
+        const budget=liveBudget(cfg);
+        checkStart(cfg);
+        return {offline:true,versions:versions(),budget};
+    }
     const resume=mode==='resume',paid=resume || mode==='live';
     const cfg=paid ? JSON.parse(fs.readFileSync(configFile,'utf8')) : {};
     const recording=resume ? read(cfg.prefix) : ['replay','verify','engine'].includes(mode) ? read(file) : null;
@@ -226,13 +253,13 @@ async function run() {
     if (mode==='engine') return engine(recording);
     const output=mode==='replay'?null:file;
     if (output && (fs.existsSync(output) || fs.existsSync(output+'.pending'))) throw Error('recording already exists');
-    if (paid && (!key || cfg.approved!==true || !Number.isSafeInteger(cfg.steps) || cfg.steps<1 ||
-        !Object.hasOwn(players,cfg.person) || !['Glassmere','Ashbridge','Alderwatch'].includes(cfg.city) ||
-        !Number.isInteger(cfg.seed) || cfg.seed<0 || cfg.seed>0xffffffff)) throw Error('unapproved or incomplete configuration');
+    if (paid && (!key || cfg.approved!==true)) throw Error('unapproved or incomplete configuration');
+    if (paid) checkStart(cfg);
 
     const campaign=recording?.head.campaign || {id:randomUUID(),person:cfg.person||'Ivo',seed:cfg.seed??1234,city:cfg.city||(mode==='battle'?'Alderwatch':'Glassmere'),demo:!paid};
-    if (resume && (campaign.demo || campaign.person!==cfg.person || campaign.seed!==cfg.seed || campaign.city!==cfg.city ||
-        fs.existsSync(cfg.prefix+'.pending') || cfg.steps<=recording.steps.length || recording.steps.at(-1)?.decision.stop))
+    if (resume && (!recording.steps.length || campaign.demo || campaign.person!==cfg.person || campaign.seed!==cfg.seed || campaign.city!==cfg.city ||
+        fs.existsSync(cfg.prefix+'.pending') || cfg.steps<=recording.steps.length || cfg.maxInputs<=report.inputs ||
+        report.issues.some(x=>x.reasons.includes('extract.failed')) || recording.steps.at(-1)?.decision.stop))
         throw Error('prefix not eligible for continuation');
     if (Object.hasOwn(paths,mode)) campaign.path=mode;
     if (campaign.path && (!campaign.demo || !Object.hasOwn(paths,campaign.path))) throw Error('invalid rehearsal');
@@ -244,8 +271,10 @@ async function run() {
     const moves=campaign.path?paths[campaign.path]:mode==='battle'?battle:script;
     const rehearsing=Object.hasOwn(paths,mode) || ['demo','battle'].includes(mode);
     const stub=rehearsing ? await rehearsal(moves) : null;
-    const tape=new Tape({stub,config:paid?limits(cfg):null,liveKey:resume?null:key,
-        beforeDispatch:pending=>fs.writeFileSync(output+'.pending',JSON.stringify({pending,totals:tape.totals}),{mode:0o600,flush:true})});
+    const tape=new Tape({stub,config:paid?liveBudget(cfg):null,liveKey:resume?null:key,
+        beforeDispatch:pending=>fs.writeFileSync(output+'.pending',JSON.stringify({pending,totals:tape.totals,
+            charged:tape.calls.map(({id,role,response:r})=>({id,role,generation:r.generation,usd:r.usd,tokens:r.tokens}))}),
+            {mode:0o600,flush:true})});
     const ctx={tape,key,campaign,recording,output,resume,verbose:process.env.AVERETH_VERBOSE==='1',
         count:paid?cfg.steps:recording?.steps.length??moves.length};
     // Stop at a boundary. A result still in flight remains reserved.
@@ -263,7 +292,9 @@ async function run() {
         if (paid) {
             const reason=tape.fault?.message || e.message;
             const kind=/budget|unapproved role/.test(reason)?'budget or role':/save|revision/.test(reason)?'persistence':
-                /response|provider|cost/.test(reason)?'provider or billing':/interrupted/.test(reason)?'interrupt':'desktop or decision';
+                /response|provider|cost|usage/.test(reason)?'provider or billing':
+                /failed extraction/.test(reason)?'extraction':/navigation without progress/.test(reason)?'no progress':
+                /interrupted/.test(reason)?'interrupt':'desktop or decision';
             throw Error('live run stopped ('+kind+'). Check the last checkpoint and outstanding reservations before resuming.');
         }
         throw tape.fault || e;

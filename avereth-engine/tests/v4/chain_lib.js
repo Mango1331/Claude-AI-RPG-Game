@@ -34,8 +34,8 @@ export const ANSWER = (step, o) => JSON.stringify({ type: 'answer', step: String
 
 // ---- the campaign: Alaric (Mage) outside Alderwatch; the planner answers what a step gives it, the board posts BOARD
 /** A new campaign; board: the fixture notices of its boards (tests/v4/quest_fixture.js), null for the engine's own families. */
-export async function newCampaign(board = BOARD) {
-    const g = await campaign(content);
+export async function newCampaign(board = BOARD, seed) {
+    const g = await campaign(content, { seed });
     g.log = [];
     const ask = g.llm;
     g.llm = async (req) => { g.log.push(req.purpose); return ask(req); };
@@ -77,8 +77,8 @@ export function whole(g, label) {
 }
 
 // ---- the shared start: the hall (Maren met), registered, the board read
-export async function registered({ board = BOARD } = {}) {
-    const g = await newCampaign(board);
+export async function registered({ board = BOARD, seed } = {}) {
+    const g = await newCampaign(board, seed);
     await only(g, ['plan'], () => say(g, 'I walk to the Alderwatch Guild hall.', GO(HALL, 'I walk to the Alderwatch Guild hall')));
     await answer(g, 'Alaric enters the Guild hall. Maren, the clerk, looks up.', PERSON({ ref: 'Maren', name: 'Maren', role: 'guild clerk', desc: ['guild clerk'] }));
     const clerk = who(g, 'Maren');

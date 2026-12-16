@@ -15,6 +15,7 @@ export const paths={
         'Entwicklung','Verstand erhöhen','Entwurf prüfen','Punkte verteilen',
         'Spellbook','Lernen & Üben',{button:'Üben',near:'Arcane Wave'},'Aktion senden'],
     party:['Gruppe','Verwalten','Hier warten · Dann Weaver','Im Atlas alle Reiseoptionen anzeigen','➳ Alderwatch','Aktion senden'],
+    field:['Aufträge','A guide for the farrier','Annehmen','Aufträge','Mitnehmen · the travelling farrier'],
     guild:['Aufträge','Cull the Millpond Gnashers','Annehmen'],
     payout:["Adventurers' Guild hall, Alderwatch",'Aktion senden','Aufträge','Abgeben · 90 Gold'],
 };
@@ -29,10 +30,23 @@ export async function fixture(name) {
     // current campaign and supply only the test history before the first move.
     const chat=pairedOpening([source[0]],content,seed,city).concat(source.slice(1));
     const records=project(chat);
-    return chat.map((m,i)=>({...m,extra:records[i].extra}));
+    const opening=chat.map((m,i)=>({...m,extra:records[i].extra}));
+    if (name!=='field') return opening;
+    // The node harness has no host envelopes. Supply ST's initial swipe before
+    // the first save, so reloading the last reply does not invent a revision.
+    return opening.map((m,i)=>{
+        const send_date=new Date(Date.UTC(2026,0,1,0,i)).toISOString();
+        return {...m,send_date,name:m.is_user?'Alaric':m.is_system?'Avereth System':'Avereth Engine Test v4',
+            ...(!m.is_user && {swipe_id:0,swipes:[m.mes],swipe_info:[{send_date,extra:m.extra}]})};
+    });
 }
 
 async function scenario(name,content) {
+    if (name==='field') {
+        // Fresh .298 engine board. The UI chooses and accepts the actual posting.
+        const {registered}=await import('../../../tests/v4/chain_lib.js');
+        return (await registered({board:null,seed:25})).g.chat;
+    }
     if (name==='trade') {
         const {exampleChat}=await import('../../../tests/v4/counter_fixture.js');
         return exampleChat(content,'alchemist');
@@ -67,7 +81,7 @@ export function checkPath(name,i,step,before,after) {
         return found[0];
     };
     assert.equal(all('extract.failed').length,0);
-    const commits={study:[4],trade:[4],atelier:[10,14,18],party:[3,6],guild:[3],payout:[2,4]};
+    const commits={study:[4],trade:[4],atelier:[10,14,18],party:[3,6],guild:[3],field:[3,5],payout:[2,4]};
     if (!commits[name].includes(n)) {
         assert.deepEqual(after,before,'unexpected save change during preview or navigation');
         if (name==='atelier' && [4,9].includes(n)) assert.match(panel,/2 Änderungen geplant/);
@@ -130,6 +144,18 @@ export function checkPath(name,i,step,before,after) {
         if (name==='party') {
             assert.equal(s.party.members['npc.npcwiry_adventurer'].at,hall);
             assert.equal(s.party.members['npc.sera'].mode,'follow');
+        }
+    } else if (name==='field') {
+        const q=Object.values(s.quests).find(x=>x.family==='escort' && x.status==='active');
+        assert.ok(q);
+        const id=s.anchors[q.anchors[q.objectives[0].anchor]].bound.self.ref;
+        assert.ok(s.scene.present.includes(id));
+        if (n===3) assert.equal(one('quest.status').id,q.id);
+        else {
+            assert.equal(one('party.member').who,id);
+            assert.equal(s.party.members[id].mode,'follow');
+            assert.equal(s.party.members[id].duty,q.objectives[0].work);
+            assert.equal(step.calls.length,1);
         }
     } else if (name==='guild') {
         const q=one('quest.status');

@@ -22,7 +22,7 @@ export function limits(config) {
         throw Error('explicit budget and models required');
     for (const [role,m] of Object.entries(models)) {
         if (!['player','narrator','plan','extract','interpret','forge','forge_repair','party_decision'].includes(role) || !/^[\w.-]+\/[\w.:-]+$/.test(m?.id) ||
-            !positive(m.usdPerCall) || !integer(m.tokensPerCall)) throw Error('invalid model limits');
+            !positive(m.usdPerCall) || !integer(m.tokensPerCall) || !positive(priceCap(m).max_price.prompt)) throw Error('invalid model limits');
     }
     return {maxCalls,maxTokens,maxUsd,models:Object.fromEntries(Object.entries(models).map(([role,m])=>
         [role,{id:m.id,usdPerCall:m.usdPerCall,tokensPerCall:m.tokensPerCall}]))};
@@ -34,6 +34,24 @@ export function priceCap(model) {
     // OpenRouter quotes prompt and completion per million tokens.
     const perMillion=model.usdPerCall*1e6/model.tokensPerCall;
     return {allow_fallbacks:false,max_price:{prompt:perMillion,completion:perMillion,request:0}};
+}
+
+export function validateCharge(m,r) {
+    if (r.model!==m.id || r.finish!=='stop' || !integer(r.input) || !integer(r.output) || r.input+r.output!==r.tokens)
+        throw Error('unexpected provider model or inconsistent usage');
+    if (!cost(r.usd) || r.usd>m.usdPerCall || r.tokens>m.tokensPerCall)
+        throw Error('missing cost or exceeded reservation');
+}
+
+export function liveBudget(config) {
+    const budget=limits(config);
+    for (const role of ['plan','extract','party_decision','forge','forge_repair','interpret'])
+        if (!budget.models[role]) throw Error('missing campaign role '+role);
+    if (!integer(config.maxInputs) || !integer(config.steps) || config.maxInputs>config.steps)
+        throw Error('invalid input or step limit');
+    if (Object.values(budget.models).some(m=>m.tokensPerCall>budget.maxTokens || m.usdPerCall>budget.maxUsd))
+        throw Error('single reservation exceeds total budget');
+    return {...budget,maxInputs:config.maxInputs,steps:config.steps};
 }
 
 export class Tape {
@@ -60,7 +78,7 @@ export class Tape {
         this.id=null;
         return this.calls;
     }
-    async answer(body,role=roleOf(body)) {
+    async answer(body,role=roleOf(body,true)) {
         try {
             this.check();
             if (!this.id || !Array.isArray(body.messages) || body.stream) throw Error('unexpected request');
@@ -74,22 +92,24 @@ export class Tape {
                     typeof entry.response?.text !== 'string') throw Error('missing or mismatched response '+ref.id+' '+role);
             } else {
                 if (!this.stub && !this.key) throw Error('offline: missing response '+ref.id);
+                if (role==='other' || role==='board') throw Error('unapproved role '+role);
                 const model=this.stub ? 'stub-model' : this.reserve(role,request);
                 if (!this.stub) this.beforeDispatch({id:ref.id,role,reserved:this.config.models[role]});
                 const url=this.stub ? this.stub.url+'/chat/completions' : 'https://openrouter.ai/api/v1/chat/completions';
                 const provider=this.stub ? undefined : priceCap(this.config.models[role]);
+                const start=performance.now();
                 const r=await fetch(url,{method:'POST',redirect:'error',signal:AbortSignal.timeout(90000),
                     headers:{'content-type':'application/json',...(!this.stub ? {authorization:'Bearer '+this.key} : {})},
                     body:JSON.stringify({...request,model,...(!this.stub ? {provider,usage:{include:true}} : {})})});
                 if (!r.ok) throw Error('provider status '+r.status);
-                const {choices,usage,model:actual}=await r.json();
+                const {choices,usage,model:actual,id:generation,provider:servedBy}=await r.json();
+                const ms=Math.round(performance.now()-start);
                 const text=choices?.[0]?.message?.content;
-                if (typeof text!=='string' || choices[0].finish_reason!=='stop' || !integer(usage?.total_tokens))
+                if (typeof text!=='string' || !text.trim() || choices[0].finish_reason!=='stop' || !integer(usage?.total_tokens))
                     throw Error('incomplete provider response or missing usage');
-                const response={text,model:actual,finish:choices[0].finish_reason,
+                const response={text,model:actual,ms,...(!this.stub ? {generation,servedBy} : {}),finish:choices[0].finish_reason,
                     input:usage.prompt_tokens,output:usage.completion_tokens,tokens:usage.total_tokens,usd:this.stub?0:usage.cost};
-                if (!cost(response.usd) || (!this.stub && (response.usd>this.config.models[role].usdPerCall ||
-                    response.tokens>this.config.models[role].tokensPerCall))) throw Error('missing cost or exceeded reservation');
+                if (!this.stub) validateCharge(this.config.models[role],response);
                 entry=safe({...ref,model,response},this.key);
             }
             const {response}=entry;
@@ -103,13 +123,17 @@ export class Tape {
         finally { this.pending=false; }
     }
     reserve(role,request) {
-        const c=this.config, m=Object.hasOwn(c.models,role) && c.models[role], u=this.totals;
-        if (!m || !integer(request.max_tokens) || request.max_tokens>=m.tokensPerCall ||
-            Buffer.byteLength(JSON.stringify(request.messages))+request.max_tokens+64*request.messages.length>m.tokensPerCall ||
-            u.calls+1>c.maxCalls || u.tokens+m.tokensPerCall>c.maxTokens || u.usd+m.usdPerCall>c.maxUsd)
-            throw Error('unapproved role or insufficient budget for '+role);
-        return m.id;
+        return reserve(this.config,this.totals,role,request);
     }
+}
+
+export function reserve(c,u,role,request) {
+    const m=Object.hasOwn(c.models,role) && c.models[role];
+    if (!m || !integer(request.max_tokens) || request.max_tokens>=m.tokensPerCall ||
+        Buffer.byteLength(JSON.stringify(request.messages))+request.max_tokens+64*request.messages.length>m.tokensPerCall ||
+        u.calls+1>c.maxCalls || u.tokens+m.tokensPerCall>c.maxTokens || u.usd+m.usdPerCall>c.maxUsd)
+        throw Error('unapproved role or insufficient budget for '+role);
+    return m.id;
 }
 
 // ST only sees a nonce-scoped loopback endpoint. No proxy credentials,
@@ -131,7 +155,7 @@ export async function gateway(tape) {
                 if (raw.length>8e6) throw Error('oversize request');
             }
             const body=JSON.parse(raw);
-            const role=roleOf(body);
+            const role=roleOf(body,true);
             if (role==='player') throw Error('unexpected player request from host');
             const r=await tape.answer(body,role);
             send(200,{id:'campaign-'+tape.totals.calls,object:'chat.completion',model:'stub-model',

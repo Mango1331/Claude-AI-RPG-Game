@@ -107,7 +107,7 @@ test('Mock transport reserves before dispatch, never repeats an uncertain bill a
         assert.equal(body.provider.max_price.prompt,200);
         assert.equal(body.headers,undefined);
         return {ok:true,json:async()=>({model:model.id,choices:[{finish_reason:'stop',message:{content:'ok'}}],
-            usage:{total_tokens:12,...(reserved.length===1 ? {cost:0.01} : {})}})};
+            usage:{prompt_tokens:9,completion_tokens:3,total_tokens:12,...(reserved.length===1 ? {cost:0.01} : {})}})};
     });
     tape.begin('c/1');
     await tape.answer({...request,headers:'private'},'player');
@@ -190,4 +190,79 @@ test('Rehearsals use the current save protocol and preserve the exact action pre
         assert.equal(actionPrefix(copy),actionPrefix(chat),name);
         assert.equal(fold(copy),fold(chat),name);
     }
+});
+
+test('The first text refusal is retained and the next decision can use the quest controls', {skip}, async()=>{
+    const {checkNaturalAction,preferControls,stalled}=await import('../../tools/st_live/live/stage_player.mjs');
+    const {findings}=await import('../../tools/st_live/live/campaign_trace.mjs');
+    const first={action:{kind:'text',text:'I ask the farrier to come along.'},
+        patch:{tail:[{extra:{avereth:{events:[{t:'cmd.resolved',d:{status:'refused'}}]}}}]},
+        visible:{latest:'[SYSTEM // CLARIFY] Which one?'}};
+    const issues=findings(first);
+    assert.deepEqual(issues,['clarification','cmd.refused']);
+    const browser=await testBrowser();
+    try {
+        const page=await browser.newPage();
+        await page.setContent('<main id="avs-stage"><button onclick="this.disabled=true">Mitnehmen · Farrier</button></main><textarea id="send_textarea"></textarea>');
+        const shot=await observe(page);
+        const normal=playerRequest('Ivo',shot.view,[]);
+        checkNaturalAction({text:'How long have you worked here?'},normal);
+        assert.throws(()=>checkNaturalAction({text:'#field guide invented'},normal));
+        const request=playerRequest('Ivo',shot.view,[{move:first.action.text,useControls:preferControls(first,issues)}]);
+        assert.match(request.messages[0].content,/No text this step/);
+        assert.throws(()=>checkNaturalAction({text:'Come along, please.'},request));
+        const action={key:1};
+        checkNaturalAction(action,request);
+        await perform(page,shot,action);
+        assert.ok(await page.locator('button').isDisabled());
+        assert.equal(first.action.text,'I ask the farrier to come along.');
+        assert.equal(preferControls({action:{kind:'click'}},issues),false);
+        assert.ok(stalled(['a','a','a']));
+        assert.ok(stalled(['a','b','a','b','a','b']));
+        assert.equal(stalled(['a','b','a','b','a','c']),false);
+    } finally { await browser.close(); }
+});
+
+test('Campaign preflight covers helper roles and rejects guessed roles, unapproved models and incomplete usage',async()=>{
+    const {liveBudget,validateCharge}=await import('../../tools/st_live/live/campaign_calls.mjs');
+    const {roleOf}=await import('../../tools/st_live/live/calls.mjs');
+    const cfg={steps:12,maxInputs:4,maxCalls:40,maxUsd:1,maxTokens:4000,models:{}};
+    const m={id:'example/fictional',tokensPerCall:250,usdPerCall:0.02};
+    for (const role of ['player','plan','extract','narrator','forge','interpret','party_decision']) cfg.models[role]=m;
+    assert.throws(()=>liveBudget(cfg),/forge_repair/);
+    cfg.models.forge_repair=m;
+    assert.equal(liveBudget(cfg).maxInputs,4);
+    assert.throws(()=>liveBudget({...cfg,maxInputs:13}));
+    assert.throws(()=>liveBudget({...cfg,maxUsd:0.01}));
+    assert.equal(roleOf({...request,max_tokens:4000},true),'other');
+    assert.equal(roleOf({messages:[{content:'You read one reply of a text RPG narrator.'}]},true),'extract');
+    const r={finish:'stop',model:m.id,tokens:12,input:9,output:3,usd:0.01};
+    validateCharge(m,r);
+    for (const change of [{model:'another/model'},{input:null},{output:4},{usd:-1},{usd:0.03},{finish:'length'}])
+        assert.throws(()=>validateCharge(m,{...r,...change}));
+});
+
+test('Offline audit recomputes costs, input limits, latency and diagnostics independently of end totals',async()=>{
+    const {audit,fold,versions}=await import('../../tools/st_live/live/campaign_trace.mjs');
+    const {fixture}=await import('../../tools/st_live/live/campaign_paths.mjs');
+    const opening=project(await fixture('field'));
+    const id='00000000-0000-4000-8000-000000000001';
+    const model={id:'example/fictional',tokensPerCall:250,usdPerCall:0.02};
+    const models=Object.fromEntries(['player','plan','extract','narrator','forge','forge_repair','interpret','party_decision'].map(role=>[role,model]));
+    const budget={maxCalls:4,maxTokens:1000,maxUsd:0.08,steps:2,maxInputs:1,models};
+    const state=fold(opening);
+    const head={campaign:{id,demo:false},planned:2,versions:versions(),budget,opening,state};
+    const step={type:'step',id:id+'/1',previous:hash(head),local:true,saved:true,ms:82,inputs:[],patch:{from:opening.length,tail:[]},
+        decision:{key:1},action:{kind:'click'},revision:hash(opening),state,calls:[{id:id+'/1/0',role:'player',model:model.id,request,
+            response:{finish:'stop',model:model.id,ms:18,text:'{"key":1}',tokens:12,input:9,output:3,usd:0.01}}]};
+    const run=()=>audit({head,steps:[step],end:{type:'end',last:hash(step),totals:{calls:1,tokens:12,usd:step.calls[0].response.usd},state}});
+    const report=run();
+    assert.equal(report.byRole.player.ms,18);
+    assert.equal(report.elapsedMs,82);
+    assert.equal(report.ui,1);
+    step.inputs=[1];
+    assert.throws(run,/actual inputs/);
+    step.inputs=[];
+    step.calls[0].response.usd=0.07;
+    assert.throws(run,/exceeded reservation/);
 });

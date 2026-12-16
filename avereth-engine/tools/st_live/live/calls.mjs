@@ -9,7 +9,7 @@ import { parseServerLog } from '../../run_report.mjs';
 const ANSI = /\x1b\[[0-9;]*[A-Za-z]|\x1b\][^\x07]*\x07/g;
 const REQ = /^Chat Completion request: /gm;
 
-export function roleOf(req) {
+export function roleOf(req, strict = false) {
     const msgs = Array.isArray(req?.messages) ? req.messages : [];
     const sys = String(msgs[0]?.content ?? '');
     // Patch 9C-2c: the Forge had the planner's token limit (900): its own prompt tells it apart, its repair too
@@ -21,6 +21,7 @@ export function roleOf(req) {
     if (sys.startsWith("You write the official contracts on an Adventurers' Guild board")) return 'board';
     if (sys.startsWith('You are a test player') || sys.startsWith('You are a human test player')) return 'player';
     if (msgs.some((m) => String(m.content ?? '').startsWith('[AVERETH ENGINE'))) return 'narrator';
+    if (strict) return 'other'; // Token limits are historical hints, never authorization.
     // 4.3.0-c.6.6.51: the limits from .51 on (planner 2000, extractor 4000, Forge 1500) and those of the builds before
     return { 900: 'plan', 2000: 'plan', 2500: 'extract', 4000: 'extract', 1500: 'forge', 3000: 'board' }[req?.max_tokens] || 'other';
 }

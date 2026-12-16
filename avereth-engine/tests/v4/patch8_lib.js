@@ -43,9 +43,9 @@ export function progressionBoard(dungeon = 'Old Crown Catacombs') {
     });
 }
 
-export async function campaign(content, { greeting = ALDERWATCH, cls = 'Mage', skills = 'Flame Lance + Focused Ward', legacyPrivateQuests = false, fProgression = false } = {}) {
+export async function campaign(content, { seed, greeting = ALDERWATCH, cls = 'Mage', skills = 'Flame Lance + Focused Ward', legacyPrivateQuests = false, fProgression = false } = {}) {
     // B1 (.130): the planner campaigns of these suites pin path C on their start, as a product campaign does
-    const g = new Chat4(content, { greeting, legacyPrivateQuests, fProgression, planner: true });
+    const g = new Chat4(content, { seed, greeting, legacyPrivateQuests, fProgression, planner: true });
     await g.player(cls);
     await g.player(skills);
     const ask = g.llm;

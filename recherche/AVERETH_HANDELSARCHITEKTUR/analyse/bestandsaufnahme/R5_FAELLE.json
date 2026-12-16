@@ -1,0 +1,360 @@
+[
+  {
+    "id": "R5-01",
+    "befund": "E01/E14",
+    "quelle": "testrun_10b/openrouter-20261216-ui-naturtest/kampagnen/ivo.chat.json.gz; BEFUNDE.md B07",
+    "kampagne": "II-B Ivo (.298, Produkt 8ba56b4e)",
+    "nachricht_schritt": "I331 (idx 211, Theke 'Sortiment erfragen') -> I334 (idx 213, Text) -> I337 (idx 215, Theke 'Kaufen · 3 Gold'); Fold-Ende fuer Replay: foldChat(chat, 215)",
+    "spielereingabe": "I334: \"The Guild sent me. I need three rations for the caravan kitchen. How much for the lot?\" / I337 (HUD): \"I buy 3 × three hardtack parcels, sealed in oil-paper, ties thrown in from Shopkeeper for 3 gold in total.\"",
+    "erzaehltext_ausschnitte": [
+      "idx 214: \"Three hardtack parcels, sealed — three gold the lot, and I'll throw the oil-paper ties.\""
+    ],
+    "events": [
+      "idx 213 cmd.interpreted commands:[]",
+      "idx 214 offer.closed offer.t212.3 status:repriced lines:[l1,l3,l8]",
+      "idx 214 offer.created offer.t214.4 seller:npc.rudd_sonsshopkeeper at:loc.alderwatch.rudd_sons line l1 what:'three hardtack parcels, sealed in oil-paper, ties thrown in' qty:3 price_gold:3 evidence.reason:literal",
+      "idx 215 cmd.interpreted offer.accept offer.t214.4 lines:[l1] hudTrade{direction:buy,total_gold:3}",
+      "idx 215 transaction.completed gold:3; coin.changed pc 328->325",
+      "idx 215 object.created obj.t215.three_hardtack_parcels_sealed_in_oil_paper_ties_thrown_in qty:3 unit:portion use:food fresh_until:23562 source.paid_each:1 holder:pc",
+      "idx 215 offer.closed offer.t214.4 accepted"
+    ],
+    "zustand_vorher": {
+      "gold": 328,
+      "ort": "loc.alderwatch.rudd_sons",
+      "anwesend": ["npc.lisbet_keeling", "npc.rudd_sonsshopkeeper", "npc.helewise", "npc.rudd_sonscourier"],
+      "angebote": ["offer.t214.4 (1 Zeile, 3 Gold, literal)", "offer.t212.3 Restzeilen (peas/oats 1, eel 2, cheese 4, waterskin 2, fill 1)"],
+      "quest": "quest.provisions_for_the_road active, objective o1 {block:SUPPLY, what:'rations', qty:3, client:'the caravan kitchen'} OHNE goods-Feld (unter .298 erzeugt)"
+    },
+    "beobachtetes_ergebnis": "Kauf korrekt gebucht (3 Gold, 3 Portionen food). Ware heisst aber 'three hardtack parcels, …' mit Menge im Namen ('3 × three hardtack parcels'); spaeter zaehlt sie nicht fuer SUPPLY 'rations' (siehe R5-02). Bewertung I337 Klasse 1, I334 Klasse 2 (ration_label).",
+    "erwartetes_ergebnis": "Kauf wie gebucht; Ware als 3 Einheiten einer Proviantware (Name ohne Mengenwort), die fuer den aktiven SUPPLY-Vertrag zaehlt.",
+    "ursache": "Angebotszeile uebernimmt den Erzaehlnamen samt Menge (KORREKTURPATCH_300 Offener Punkt 4 [B]); SUPPLY-Zuordnung ohne goods ueber headOf (src/v4/quests/blocks.js:400; src/v4/guild.js:673): headOf('three hardtack parcels, sealed …')='sealed' vs 'ration' [S, goods_probe.mjs].",
+    "kategorie": ["IDENT", "QUEST", "UI"],
+    "fix_300": "teilweise: neue SUPPLY-Vertraege erhalten goods:'provisions' (src/v4/quests/families/field.js:113); Klasse per Namens-Regex (src/v4/items.js:76-95, 625-638; content/rules.json:714-719); Originalvertrag ohne Migration bleibt 0/3 [S, supply_probe.mjs]",
+    "herkunft": "S"
+  },
+  {
+    "id": "R5-02",
+    "befund": "E01/E02",
+    "quelle": "ivo.chat.json.gz; BEFUNDE.md B07; ABSCHLIESSENDE_PROBLEMLISTE AP-02/AP-05",
+    "kampagne": "II-B Ivo (.298)",
+    "nachricht_schritt": "I348 (idx 219, Text); Antwort idx 220; Replay: foldChat(chat, 219)",
+    "spielereingabe": "I hand Serra the three parcels from Rudd's to complete Provisions for the road.",
+    "erzaehltext_ausschnitte": [
+      "\"No. These haven't gone anywhere yet.\" … \"The contract isn't 'buy rations.' It's 'supply rations' — to the caravan kitchen, south wharf side, where the convoy's staging before it moves out.\"",
+      "\"Come back once they're actually delivered and this closes at forty-five gold, same as I said.\""
+    ],
+    "events": [
+      "idx 219 cmd.interpreted [give obj.t215.three_hardtack_parcels_sealed_in_oil_paper_ties_thrown_in qty:3 to:npc.clerkalderwatch, quest.turn_in quest.provisions_for_the_road]",
+      "idx 219 object.moved obj.t215… to npc.clerkalderwatch (delivery_capacity:3)",
+      "idx 219 proof.checked quest.provisions_for_the_road ok:false reason:'rations: 0/3' mode:v2_open",
+      "idx 219 cmd.resolved give resolved; quest.turn_in refused reason:'rations: 0/3'",
+      "idx 220 object.moved obj.t215… to pc (Extraktor)",
+      "idx 220 quest.detailed note:'Turn-in refused: the contract requires supplying the rations to the caravan kitchen at the south wharves …' schedule:'convoy camped at the south wharves, staging before it moves out' (angewendet)"
+    ],
+    "zustand_vorher": {
+      "gold": 325,
+      "ort": "loc.alderwatch.guild_hall",
+      "anwesend": ["npc.lisbet_keeling", "npc.clerkalderwatch"],
+      "objekte": ["obj.t215.three_hardtack_parcels_sealed_in_oil_paper_ties_thrown_in qty:3 holder:pc use:food"],
+      "quest": "quest.provisions_for_the_road active, o1 SUPPLY 'rations' qty 3, kein goods, pay 45"
+    },
+    "beobachtetes_ergebnis": "Abgabe abgelehnt (0/3), Ware zurueck an pc, kein Gold; Erzaehlung erfindet Lieferort 'south wharves', Extraktor schreibt ihn als Vertragsnotiz und Zeitplan. Bewertung Klasse 2, Ablehnung nach Zustand korrekt.",
+    "erwartetes_ergebnis": "proof ok (3/3 Proviant), Uebergabe der 3 Portionen an die Gilde, transaction.completed +45 (325->370), quest abgeschlossen; keine neue Vertragsbedingung aus der Erzaehlung.",
+    "ursache": "src/v4/quests/blocks.js:400 vergleicht ohne goods die Kopfwoerter; der .298-Vertrag hat kein goods; die Erzaehlung bekommt nur 'rations: 0/3' und erfindet einen Grund; quest.detail durfte unter .298 Bedingungen an Gildenvertraege schreiben.",
+    "kategorie": ["IDENT", "QUEST", "DIV"],
+    "fix_300": "AP-02 nur fuer neue Vertraege (deskTakes src/v4/guild.js:743 = false fuer den Originalvertrag, true mit goods:'provisions' [S, supply_probe.mjs]); AP-05 termClause (src/v4/world.js:107-116, 2963-2984) verwirft solche Notizen, Test tests/v4/ap02_supply_goods.test.js:129 gruen [S] – Wortliste",
+    "herkunft": "S"
+  },
+  {
+    "id": "R5-03",
+    "befund": "E03",
+    "quelle": "ivo.chat.json.gz",
+    "kampagne": "II-B Ivo (.298)",
+    "nachricht_schritt": "I345 (idx 217, HUD-Reise); Antwort idx 218; Replay: foldChat(chat, 217)",
+    "spielereingabe": "I head for Adventurers' Guild hall, Alderwatch.",
+    "erzaehltext_ausschnitte": [
+      "\"Provisions for the road — you've the parcels, and I take it the kitchen can expect them. That closes at forty-five gold.\" She had the stub out and flat on the counter now, waiting on his word and his parcels."
+    ],
+    "events": [
+      "idx 217 cmd.interpreted go loc.alderwatch.guild_hall",
+      "idx 218 scene.moved loc.alderwatch.guild_hall",
+      "idx 218 delta.rejected quest.ready quest.provisions_for_the_road rule:quest_goal reason:'rations: 0/3'"
+    ],
+    "zustand_vorher": {
+      "gold": 325,
+      "ort": "loc.alderwatch.rudd_sons",
+      "objekte": ["obj.t215… qty:3 holder:pc use:food"],
+      "quest": "wie R5-02"
+    },
+    "beobachtetes_ergebnis": "Erzaehlung kuendigt Abschluss zu 45 Gold an; Buch bleibt bei 0/3 (Klasse 3).",
+    "erwartetes_ergebnis": "Erzaehlung und Buch einig: entweder Vertrag bereit (bei korrekter Warenzuordnung) oder keine Ankuendigung.",
+    "ursache": "Folge von R5-01/R5-02 (Warenzuordnung); Erzaehlung nimmt Erfuellung an, die das Buch nicht kennt.",
+    "kategorie": ["DIV", "QUEST"],
+    "fix_300": "nur mit goods am Vertrag (neue Vertraege)",
+    "herkunft": "S"
+  },
+  {
+    "id": "R5-04",
+    "befund": "E04",
+    "quelle": "linn.chat.json.gz; BEFUNDE.md B03; AP-04",
+    "kampagne": "II-B Linn (.298)",
+    "nachricht_schritt": "L68 (idx 33, Text); Antwort idx 34; Replay: foldChat(chat, 33)",
+    "spielereingabe": "\"Is there anyone here looking to team up for the kobold contract?\" I ask the clerk.",
+    "erzaehltext_ausschnitte": [
+      "The clerk doesn't answer at once. She keeps her eyes on the feathers and talon a moment longer, then looks up.",
+      "(laut Extraktor-said) \"this lot's still priced and waiting on your word — seven gold, whenever you say yes or send it back\""
+    ],
+    "events": [
+      "idx 33 cmd.interpreted commands:[]",
+      "idx 34 delta.rejected bid buyer:npc.glassmere_clerk lines [obj.loot.slate_crow.feather.f_t15 ×2, obj.loot.slate_crow.talon.f ×1] price_gold:7 rule:offer reason:'a bid is for things Alaric holds (\"obj.loot.slate_crow.feather.f_t15\" is not his)'",
+      "idx 34 delta.rejected offer (pairing board, 'costs you nothing') rule:offer reason:'a price the reply does not name'"
+    ],
+    "zustand_vorher": {
+      "gold": 67,
+      "ort": "loc.glassmere.guild_hall",
+      "objekte": ["obj.loot.slate_crow.feather.f_t15 qty:2 holder:npc.glassmere_clerk", "obj.loot.slate_crow.talon.f qty:1 holder:npc.glassmere_clerk", "obj.loot.slate_crow.feather.f qty:1 holder:pc"],
+      "angebote": "offer.t30.4 bereits accepted (L61); letzte Antwort war lokale [SYSTEM // HANDEL] ohne Erzaehler"
+    },
+    "beobachtetes_ergebnis": "Erzaehlung behandelt den vollzogenen Verkauf als offenes Gebot; Engine weist das Gebot korrekt ab (Klasse 3).",
+    "erwartetes_ergebnis": "Erzaehlung kennt den Verkauf (7 Gold erhalten, Ware beim Clerk) und beantwortet nur die Partnerfrage; keine Abweisung noetig.",
+    "ursache": "Verkauf L61 wurde durch eine lokale Systemantwort ohne Erzaehler gebucht; unter .298 keine Kontextzeile fuer bereits gebuchte Schritte.",
+    "kategorie": ["DIV", "BUCH"],
+    "fix_300": "ja kontextseitig: bookedSince (src/host.js:376-391) liefert fuer u=33 'SELLS — F-Rank Slate Crow Feather ×2, … Talon ×1 to the clerk for 7 gold: the coin is his now, the things are the clerk's' [S, booked_probe.mjs]; Modellbefolgung nicht live geprueft",
+    "herkunft": "S"
+  },
+  {
+    "id": "R5-05",
+    "befund": "E04",
+    "quelle": "linn.chat.json.gz; BEFUNDE.md B03",
+    "kampagne": "II-B Linn (.298)",
+    "nachricht_schritt": "L71 (idx 35, Text); Antwort idx 36; Replay: foldChat(chat, 35)",
+    "spielereingabe": "\"Put me on the pairing board, please. I'll wait here and mend my glove until someone comes.\"",
+    "erzaehltext_ausschnitte": [
+      "She sets the feathers and the talon to one side of the counter, out of the traffic of the desk, and slides a small paper wrap toward them without touching them further. \"These'll sit here while you wait. Yours till you say otherwise.\""
+    ],
+    "events": [
+      "idx 35 cmd.interpreted activity craft 'mend his glove while waiting for a partner to come'",
+      "idx 36 object.moved obj.loot.slate_crow.feather.f_t15 to {loc: loc.glassmere.guild_hall}",
+      "idx 36 object.moved obj.loot.slate_crow.talon.f to {loc: loc.glassmere.guild_hall}"
+    ],
+    "zustand_vorher": {
+      "gold": 67,
+      "ort": "loc.glassmere.guild_hall",
+      "objekte": ["obj.loot.slate_crow.feather.f_t15 qty:2 holder:npc.glassmere_clerk", "obj.loot.slate_crow.talon.f qty:1 holder:npc.glassmere_clerk"]
+    },
+    "beobachtetes_ergebnis": "Verkaufte Ware wird erzaehlerisch wieder 'yours' und vom Extraktor aus der Hand des Kaeufers an den Ort verschoben (Zustand nach idx 36: holder loc.glassmere.guild_hall). Klasse 2.",
+    "erwartetes_ergebnis": "Ware bleibt beim Clerk (gekauft); keine Bewegung aus Erzaehlung; Erzaehlung nennt sie nicht als Linns.",
+    "ursache": "src/v4/world.js:2888-2890 blockiert object.move nur bei party_custody; objectMove (src/v4/world.js:5010 ff.) prueft Besitz nur fuer Ziel pc (5022, 5043-5079, 5097-5110), Bewegung NPC->Ort wird emittiert (5121). bookedSince ist fuer u=35 leer, weil die L68-Antwort als erzaehlt gilt (lastReplyIndex src/host.js:270-273) [S, booked_probe.mjs].",
+    "kategorie": ["DIV", "BUCH"],
+    "fix_300": "nein (Code-Pfad unveraendert; nicht nachgespielt)",
+    "herkunft": "S"
+  },
+  {
+    "id": "R5-06",
+    "befund": "Erfolg / E09",
+    "quelle": "linn.chat.json.gz",
+    "kampagne": "II-B Linn (.298)",
+    "nachricht_schritt": "L59 (idx 29, Theke 'Gebot erfragen') und L61 (idx 31, Theke 'Verkaufen · 7 Gold'); Replay: foldChat(chat, 29) bzw. (chat, 31)",
+    "spielereingabe": "L59: \"I ask Clerk for a bid on 2 × F-Rank Slate Crow Feather, 1 × F-Rank Slate Crow Talon. The goods stay mine until I accept.\" / L61 (HUD): \"I sell 2 × F-Rank Slate Crow Feather, 1 × F-Rank Slate Crow Talon …\"",
+    "erzaehltext_ausschnitte": [
+      "idx 30: \"Four gold for the pair of feathers, and three for the talon. Seven gold the lot\""
+    ],
+    "events": [
+      "idx 29 cmd.interpreted sell inquiry ×2; decision.opened sale ×2",
+      "idx 30 offer.created offer.t30.4 bid:true seller:npc.glassmere_clerk price_gold:7 (literal)",
+      "idx 31 offer.accept offer.t30.4 hudTrade",
+      "idx 31 object.moved feather qty 2 split obj.loot.slate_crow.feather.f_t15 -> npc.glassmere_clerk; obj.loot.slate_crow.talon.f -> npc.glassmere_clerk",
+      "idx 31 coin.changed pc 60->67; transaction.completed 7",
+      "idx 32 lokale Antwort [SYSTEM // HANDEL] (is_system:true)"
+    ],
+    "zustand_vorher": {
+      "gold": 60,
+      "ort": "loc.glassmere.guild_hall",
+      "objekte": ["obj.loot.slate_crow.feather.f qty:3 holder:pc", "obj.loot.slate_crow.talon.f qty:1 holder:pc"],
+      "angebote": "vor L61: offer.t30.4 bid 7 (2 Federn + 1 Kralle)"
+    },
+    "beobachtetes_ergebnis": "Teilverkauf korrekt: 7 Gold, eine Feder bleibt (qty 1 bei pc). Preis = Erzaehlgebot 7; Engine-Rueckkauf waere 4 (counter.js resale, 75 % Monsterteile) [S, counter_probe.mjs]; der Clerk hat unter .300 shopKind null, also keine Engine-Theke.",
+    "erwartetes_ergebnis": "wie beobachtet (Buchung, Split, Rest). Offen ist nur, welcher Preis gelten soll (eine Preisquelle).",
+    "ursache": "Erfolg: HUD-Pfad offer.accept mit hudTrade. Preisquelle: belegtes Erzaehlgebot statt Engine-Rueckkauf (src/v4/counter.js:114-133, 162-168).",
+    "kategorie": ["PREIS", "Erfolg"],
+    "fix_300": "unveraendert",
+    "herkunft": "S"
+  },
+  {
+    "id": "R5-07",
+    "befund": "E05/E15",
+    "quelle": "linn.chat.json.gz; BEFUNDE.md L14; AP-09",
+    "kampagne": "II-B Linn (.298)",
+    "nachricht_schritt": "L14 (idx 7, Text); Antwort idx 8; Replay: foldChat(chat, 7)",
+    "spielereingabe": "I walk up to the smith in the market and look over the daggers for sale.",
+    "erzaehltext_ausschnitte": [
+      "Hunting Knife — 8 gold · River Blade — 14 gold · Grinder's Companion — 22 gold · Pair of Throwing Slivers — 10 gold"
+    ],
+    "events": [
+      "idx 7 cmd.interpreted go {scene:'the smith in the market'} quote:'I walk up to the smith in the market'; cmd.resolved resolved reason:'within the place'",
+      "idx 8 place.created loc.glassmere.the_smiths_shop kind:site tags:[]",
+      "idx 8 offer.created offer.t8.1 seller:npc.the_old_smith at:loc.glassmere lines: common F-Rank knife 80, common F-Rank dagger 80, fine F-Rank dagger 140, crude F-Rank dagger qty 2 96 (alle evidence.reason:engine_price; said z.B. 'Hunting Knife — 8 gold')",
+      "idx 8 extract.applied snaps: place.reported 'no way or search of his this turn goes to the smith's shop: he stays at Glassmere'"
+    ],
+    "zustand_vorher": {
+      "gold": 50,
+      "ort": "loc.glassmere",
+      "angebote": []
+    },
+    "beobachtetes_ergebnis": "Prosa nennt 8/14/22/10 Gold, Angebot steht bei 80/80/140/96; mit 50 Gold kein Kauf (Klasse 2).",
+    "erwartetes_ergebnis": "Erzaehlung nennt bereits die Engine-Preise (80/80/140/48 je Stueck) oder die Engine nimmt die Erzaehlpreise; beide Seiten zeigen dieselbe Zahl.",
+    "ursache": "Engine-Ausruestungspreis entsteht erst beim Extrahieren (src/v4/world.js:5336-5339, price_gold = gearRetailPrice*qty); gearTradeTurn erkannte den Zug unter .298 nicht. Hinweis: 96 = 2 × 48 ist korrekt (KORREKTURPATCH_300 Offener Punkt 7 ist ein Fehlbefund).",
+    "kategorie": ["PREIS"],
+    "fix_300": "fuer diese Form ja: venueStep in gearTradeTurn (src/v4/settlement.js:166-182) mit GEAR_WORDS (settlement.js:157), Test ap09_engine_prices gruen [S]; Wortliste, abhaengig vom Planner-go; 'I look over the daggers for sale at the stall' traefe GEAR_WORDS nicht",
+    "herkunft": "S"
+  },
+  {
+    "id": "R5-08",
+    "befund": "E06",
+    "quelle": "ivo.chat.json.gz; BEFUNDE.md B04; AP-23",
+    "kampagne": "II-B Ivo (.298)",
+    "nachricht_schritt": "I47 (idx 29) Kontext; I52 (idx 31, Text), Antwort idx 32; UI-Abbruch I55; decision.closed expired idx 33; Replay: foldChat(chat, 31)",
+    "spielereingabe": "\"I've only got gold. One gold for this afternoon?\" I hold out a coin to Volker.",
+    "erzaehltext_ausschnitte": [
+      "I47 (idx 30): \"A copper a seat … One copper now if you want the afternoon.\"",
+      "I52 (idx 32): \"Copper first … Copper, or the door.\""
+    ],
+    "events": [
+      "idx 29 cmd.interpreted (I47) keine Befehle",
+      "idx 31 cmd.interpreted pay to:npc.mitreandkeyoldman amount_gold:1 for:'the afternoon's test lesson' money.quote:'One gold'",
+      "idx 31 decision.opened dec.pay.t15.1 kind:payment state:needs_confirmation route:free amount_gold:1",
+      "idx 31 cmd.resolved pay pending reason:payment_unconfirmed",
+      "idx 33 decision.closed dec.pay.t15.1 expired"
+    ],
+    "zustand_vorher": {
+      "gold": 60,
+      "ort": "loc.alderwatch.mitre_and_key",
+      "anwesend": ["npc.mitreandkeybarmaid", "npc.mitreandkeyoldman (Volker)"],
+      "entscheidungen": []
+    },
+    "beobachtetes_ergebnis": "Lehrer verlangt Kupfer, lehnt Gold ab; Zahlungskarte ueber 1 Gold bleibt offen und wird abgebrochen; kein Unterricht, Gold 60 (I47 Klasse 3, I52 Klasse 2).",
+    "erwartetes_ergebnis": "Preis in Gold (z.B. 1 Gold); Zahlung des Spielers wird angenommen und gebucht (60->59) oder klar als zu bestaetigende Karte erzaehlt, nicht als Ablehnung.",
+    "ursache": "Modell-Nichtbefolgung der Waehrungsregel (src/context.js:514, wortgleich schon in .298 6a32b6ca); freie Zahlungen erzeugen immer eine Karte, die nur '#pay id' bezahlt (src/v4/commands.js:245-288, Zeile 287 'NOT PAID … words do not').",
+    "kategorie": ["PREIS", "AUTH", "DIV"],
+    "fix_300": "nein (AP-23 [B]; Code unveraendert [S])",
+    "herkunft": "S"
+  },
+  {
+    "id": "R5-09",
+    "befund": "E07",
+    "quelle": "linn.chat.json.gz; AP-23",
+    "kampagne": "II-B Linn (.298)",
+    "nachricht_schritt": "L77 (idx 39, Text); Antwort idx 40; Replay: foldChat(chat, 39)",
+    "spielereingabe": "I head to a busy inn for supper and see who's swapping stories…",
+    "erzaehltext_ausschnitte": [
+      "\"he pays what she names — two gold for the pair\""
+    ],
+    "events": [
+      "idx 39 cmd.interpreted go (nur Gang, kein Kauf)",
+      "idx 40 overreach.noted kind:purchase what:'a stew and a mug of small beer for two gold at the Lens and Ladle'"
+    ],
+    "zustand_vorher": {
+      "gold": 67,
+      "ort": "loc.glassmere.guild_hall",
+      "angebote": "kein Angebot fuer Mahlzeit"
+    },
+    "beobachtetes_ergebnis": "Erzaehlung behauptet bezahltes Essen, Gold bleibt 67; nur Hinweis unter der Antwort (Klasse 3).",
+    "erwartetes_ergebnis": "Entweder Mahlzeit als Kauf gebucht (67->65) oder Erzaehlung nennt nur Preis/Angebot ohne Zahlung.",
+    "ursache": "Kein Befehl und kein Angebot fuer Kleinkauf im Freitext; overreach (src/v4/world.js:5839) wird nur Hinweis (src/v4/reply_hints.js:85-90).",
+    "kategorie": ["DIV", "BUCH"],
+    "fix_300": "nein",
+    "herkunft": "S"
+  },
+  {
+    "id": "R5-10",
+    "befund": "Erfolg",
+    "quelle": "ivo.chat.json.gz",
+    "kampagne": "II-B Ivo (.298)",
+    "nachricht_schritt": "I295 (idx 189, Text); Antwort idx 190; Replay: foldChat(chat, 189)",
+    "spielereingabe": "“For both of them. Keep the money for the ferry, Padrig. Just carry me across one day.”",
+    "erzaehltext_ausschnitte": [
+      "(idx 188) Padrig bietet einen 'river-damp purse of crossing money' an (Objekt ohne Betrag)",
+      "(idx 190) \"Aye. Aye, then. That's a bargain I'll keep.\""
+    ],
+    "events": [
+      "idx 189 cmd.interpreted commands:[]",
+      "idx 190 object.moved obj.t188.river_damp_purse_of_crossing_money to npc.padrig"
+    ],
+    "zustand_vorher": {
+      "gold": 193,
+      "ort": "loc.alderwatch.mitre_and_key",
+      "anwesend": ["npc.lisbet_keeling", "npc.padrig", "npc.ferrymans_son"],
+      "objekte": ["obj.t188.river_damp_purse_of_crossing_money qty:1 holder:{loc:loc.alderwatch.mitre_and_key} use:tool"]
+    },
+    "beobachtetes_ergebnis": "Geldbeutel geht an Padrig, kein Gold gebucht, Gold 193 (q 5).",
+    "erwartetes_ergebnis": "wie beobachtet.",
+    "ursache": "Erfolg: Geld als Gegenstand ohne Betrag wird nicht zu Gold; Verzicht wird als Objektbewegung gebucht.",
+    "kategorie": ["Erfolg", "BUCH"],
+    "fix_300": "unveraendert",
+    "herkunft": "S"
+  },
+  {
+    "id": "R5-11",
+    "befund": "Erfolg",
+    "quelle": "ivo.chat.json.gz",
+    "kampagne": "II-B Ivo (.298)",
+    "nachricht_schritt": "I265 (idx 161, HUD 'Auftrag abgeben'); Vereinbarung I225 (idx 137, '#party invite npc.lisbet_keeling'); Folge I268 (idx 163); Replay: foldChat(chat, 161)",
+    "spielereingabe": "I hand in the contract: The Gallery Warden.",
+    "erzaehltext_ausschnitte": [],
+    "events": [
+      "idx 161 cmd.interpreted quest.turn_in quest.the_gallery_warden",
+      "idx 161 coin.changed pc 120->265 'Guild payout: The Gallery Warden'; transaction.completed guild->pc 145",
+      "idx 161 party.claim quest.the_gallery_warden/npc.lisbet_keeling amount:72",
+      "idx 161 coin.changed pc 265->193; coin.changed npc.lisbet_keeling +72; transaction.completed pc->npc.lisbet_keeling 72",
+      "idx 164 (I268) delta.rejected coin.gift 145 vom Clerk rule:guild_payout (src/v4/firewall.js:242/249)"
+    ],
+    "zustand_vorher": {
+      "gold": 120,
+      "ort": "loc.alderwatch.guild_hall",
+      "anwesend": ["npc.lisbet_keeling", "npc.clerkalderwatch"],
+      "gruppe": ["npc.lisbet_keeling (Vereinbarung gleiche Anteile seit I225)"]
+    },
+    "beobachtetes_ergebnis": "Auszahlung 145 und Anteil 72 an Lisbet in einem Zug, netto 193; Nacherzaehlung der Auszahlung als coin.gift korrekt abgewiesen (q 5).",
+    "erwartetes_ergebnis": "wie beobachtet.",
+    "ursache": "Erfolg: Auszahlung und Teilung allein aus Engine-Daten (Vertrag, Gruppenvereinbarung), keine Erzaehlzahl.",
+    "kategorie": ["Erfolg", "BUCH", "QUEST"],
+    "fix_300": "unveraendert",
+    "herkunft": "S"
+  },
+  {
+    "id": "R5-12",
+    "befund": "E08",
+    "quelle": "testrun_10b/user-20261213-083903-288/snapshot_03/originals/chat.jsonl; USER30_KORREKTURPATCH_289 §13.1",
+    "kampagne": "User30 (.288)",
+    "nachricht_schritt": "M189–M198 (T88); Replay Enginegebot: foldChat bis M191 (t88_probe.mjs)",
+    "spielereingabe": "M191 (Theke-Text): \"I ask monster-parts buyer, broad woman with leather apron and ink-stained fingers for a bid on 6 × F-Rank Wolf Pelt, 10 × F-Rank Wolf Fang, 4 × F-Rank Restless Skeleton Bone, 2 × F-Rank Armoured Skeleton Bone, 4 × F-Rank Boar Sounder Hide, 6 × F-Rank Boar Sounder Tusk, 2 × F-Rank Boars Hide, 4 × F-Rank Boars Tusk, 1 × … Grave Dust, 1 × … Gravekeeper Bone, 1 × …\" / M193: \"37 gold *i ponder for a second before i hold out my hand* deal\" / M197: \"deal *i say and accept 39 gold to sell it all*\"",
+    "erzaehltext_ausschnitte": [
+      "M194 (System): \"NOT EXECUTED — planner failed: the engine could not safely understand this input.\"",
+      "M196: \"All right. Here's what I'll do, and it's the only move I've got. The skeleton stock is the slow part …\"",
+      "M198: \"Deal,\" he said. \"Thirty-nine gold, the whole lot.\" … \"Thirty-nine it is, all of it.\""
+    ],
+    "events": [
+      "M189 activity search 'a shop that buys monster loot' resolved 'ordinary trade'",
+      "M191 11× sell inquiry pending no_price; decision.opened dec.t89.1..11 (sale)",
+      "M192 offer.created offer.t192.6 bid price_gold:37 (11 Zeilen); decision.closed dec.t89.* expired",
+      "M193 Planner failed (NOT EXECUTED)",
+      "M195 cmd other 'request trade terms'",
+      "M196 offer.closed t192.6 expired; offer.created t196.7 bid 39 -> sofort expired; offer.created t196.8 bid 42 (Teilmenge)",
+      "M197 sell {object:{new:'the whole lot of beast parts'}, min_gold:39} refused 'he does not hold it'",
+      "M198 overreach.noted 'selling the whole lot of beast parts for 39 gold, though the engine records he holds no such lot to sell'"
+    ],
+    "zustand_vorher": {
+      "gold": 558,
+      "ort": "Hart & Hide — Buyer of Beast Parts (kind site, ohne Tags; shopKind unter .300 = loot)",
+      "objekte": "11 Beute-Stapel bei pc (obj.loot.wolf.pelt.f 6, obj.loot.wolf.fang.f 10, …)",
+      "angebote_vor_M197": "offer.t196.8 bid 42 offen; t196.7 (39) bereits expired",
+      "engine_gebot_300": "counterOffers: 123 Gold fuer dieselben 11 Zeilen (Pelze 6->36, Zaehne 10->20, …) [S, t88_probe.mjs]"
+    },
+    "beobachtetes_ergebnis": "Zwei Zustimmungen scheitern (Planner-Fehler; 'deal 39' gegen ein bereits ersetztes Gebot); Erzaehlung vollzieht den Verkauf trotzdem; Buch unveraendert (keine Buchung, Gold 558).",
+    "erwartetes_ergebnis": "Eine Preisquelle fuer die Ware (Theke und Erzaehlung nennen denselben Betrag); 'deal' auf das genannte Gebot fuehrt zu genau einer Buchung oder die Erzaehlung vollzieht nichts.",
+    "ursache": "Theke-Preise (src/v4/counter.js:170-223) nur in UI/trade_input (src/trade_input.js:82,136; src/ui/stage/guild-trade.js:257), Erzaehlung handelt eigene Gebote aus (literal); Zustimmung haengt am Planner und an der aktuell offenen Gebots-ID; Erzaehlung ueberschreitet bei Ablehnung.",
+    "kategorie": ["PREIS", "AUTH", "DIV"],
+    "fix_300": "teilweise: Ort bekommt unter .300 eine Engine-Theke (AP-10, counter.js:19-37, 162-168) [S, Probe]; Zustimmungspfad bidPart/acceptBid seit .289 laut Bericht [B]; Verhalten von M193/M197 unter .300 nicht nachgespielt",
+    "herkunft": "S (Events, Probe); B (Fix .289)"
+  }
+]

@@ -1,0 +1,1560 @@
+{
+ "_hinweis": "Modellaufrufe (Planner/Erzaehler/Extractor, Stub-Zaehler bzw. geskriptete Rollen), Spielerzuege und Bestaetigungszuege je Lauf. HUD-Auswahl und Tresenpanel ohne Modellaufruf (wie A0). Gute Fassungen je Fall gegenuebergestellt.",
+ "gute_fassungen": {
+  "B07": {
+   "A0": [
+    {
+     "fassung": "Erzaehlerzeile \"travel rations\", Vertrag ohne goods (Kopfwort ration = ration)",
+     "gesamt": 6,
+     "spielerzuege": 2,
+     "bestaetigungen": 0
+    }
+   ],
+   "v5x": [
+    {
+     "fassung": "Fenster general beim Erstkontakt, Tresenkauf per Zeilen-ID, Abgabe im A0-Questpfad",
+     "gesamt": 7,
+     "spielerzuege": 3,
+     "bestaetigungen": 0
+    }
+   ]
+  },
+  "L14": {
+   "A0": [
+    {
+     "fassung": "Erzaehler nennt Enginepreise; ein Sliver ohne Betrag",
+     "gesamt": 4,
+     "spielerzuege": 2,
+     "bestaetigungen": 0
+    }
+   ],
+   "v5x": [
+    {
+     "fassung": "Sitzfenster, Erzaehler sagt 48, Spieler nennt 48",
+     "gesamt": 6,
+     "spielerzuege": 2,
+     "bestaetigungen": 0
+    },
+    {
+     "fassung": "Sitzfenster, Spieler nennt keinen Betrag: Quote, dann \"yes, 48\"",
+     "gesamt": 9,
+     "spielerzuege": 3,
+     "bestaetigungen": 1
+    }
+   ]
+  },
+  "T88": {
+   "A0": [],
+   "v5x": [
+    {
+     "fassung": "Ankaufsfenster 123, \"deal\" ohne Betrag: Quote fuer das ganze Geschaeft, dann \"yes, 123\"",
+     "gesamt": 9,
+     "spielerzuege": 3,
+     "bestaetigungen": 1
+    },
+    {
+     "fassung": "Ankaufsfenster 123, \"deal\" am Tresen (HUD, Preise gezeigt)",
+     "gesamt": 5,
+     "spielerzuege": 2,
+     "bestaetigungen": 0
+    },
+    {
+     "fassung": "Teilverkauf 6 Pelze + 10 Zaehne ueber units",
+     "gesamt": 6,
+     "spielerzuege": 2,
+     "bestaetigungen": 0
+    }
+   ]
+  },
+  "L61": {
+   "A0": [
+    {
+     "fassung": "Original: Erzaehlgebot 7 (literal), Tresenverkauf, Split",
+     "gesamt": 2,
+     "spielerzuege": 2,
+     "bestaetigungen": 0
+    }
+   ],
+   "v5x": [
+    {
+     "fassung": "Ankaufsfenster Gildenboerse 4, Tresenverkauf, Split exakt",
+     "gesamt": 3,
+     "spielerzuege": 2,
+     "bestaetigungen": 0
+    }
+   ]
+  },
+  "B03": {
+   "A0": [
+    {
+     "fassung": "Retake nach L71 auf .301 + Stufe 0",
+     "gesamt": 4,
+     "spielerzuege": 1,
+     "bestaetigungen": null
+    }
+   ],
+   "v5x": [
+    {
+     "fassung": "Retake -> Quote owned zum Regelpreis",
+     "gesamt": 6,
+     "spielerzuege": 2,
+     "bestaetigungen": null
+    },
+    {
+     "fassung": "Rueckkauf zur Quote (4 Gold, Betrag im Spielertext)",
+     "gesamt": 9,
+     "spielerzuege": 3,
+     "bestaetigungen": 1
+    }
+   ]
+  },
+  "I52": {
+   "A0": [
+    {
+     "fassung": "Erzaehler nimmt Gold an; Karte, dann #pay",
+     "gesamt": 3,
+     "spielerzuege": 2,
+     "bestaetigungen": 1
+    }
+   ],
+   "v5x": [
+    {
+     "fassung": "Lehrerfenster 5, Gebot 1 Gold",
+     "gesamt": 3,
+     "spielerzuege": 1,
+     "bestaetigungen": null
+    },
+    {
+     "fassung": "Lehrerfenster, Spieler nennt den Fensterpreis",
+     "gesamt": 6,
+     "spielerzuege": 2,
+     "bestaetigungen": 0
+    },
+    {
+     "fassung": "propose 1 Gold + answer accepted",
+     "gesamt": 3,
+     "spielerzuege": 1,
+     "bestaetigungen": 0
+    }
+   ]
+  },
+  "L77": {
+   "A0": [
+    {
+     "fassung": "Erzaehler nennt den Preis; Kauf im Folgezug",
+     "gesamt": 4,
+     "spielerzuege": 2,
+     "bestaetigungen": 0
+    }
+   ],
+   "v5x": [
+    {
+     "fassung": "neues Gasthaus, Bedienung gebunden, Mahlzeit im Folgezug",
+     "gesamt": 6,
+     "spielerzuege": 2,
+     "bestaetigungen": 0
+    },
+    {
+     "fassung": "bekanntes Gasthaus, Bestellung",
+     "gesamt": 3,
+     "spielerzuege": 1,
+     "bestaetigungen": 0
+    }
+   ]
+  },
+  "I265": {
+   "A0": [
+    {
+     "fassung": "Original: HUD-Abgabe, Auszahlung und Anteil",
+     "gesamt": 0,
+     "spielerzuege": 1,
+     "bestaetigungen": 0
+    }
+   ],
+   "v5x": [
+    {
+     "fassung": "Abgabe als A0-Pfad im Prototypzug",
+     "gesamt": 0,
+     "spielerzuege": 1,
+     "bestaetigungen": 0
+    }
+   ]
+  },
+  "S1": {
+   "A0": [
+    {
+     "fassung": "Erzaehlerangebot, Kauf nach Zeilenname",
+     "gesamt": 4,
+     "spielerzuege": 2,
+     "bestaetigungen": 0
+    }
+   ],
+   "v5x": [
+    {
+     "fassung": "Preis am Tresen gesehen, Freitextkauf",
+     "gesamt": 3,
+     "spielerzuege": 1,
+     "bestaetigungen": 0
+    },
+    {
+     "fassung": "Spieler nennt den Preis",
+     "gesamt": 3,
+     "spielerzuege": 1,
+     "bestaetigungen": 0
+    },
+    {
+     "fassung": "reiner Freitext: Anfrage, Kauf, Quote, Zusage",
+     "gesamt": 9,
+     "spielerzuege": 3,
+     "bestaetigungen": 1
+    }
+   ]
+  },
+  "S5": {
+   "A0": [
+    {
+     "fassung": "5 Swipes der Feilschantwort, dann \"Deal\"",
+     "gesamt": 12,
+     "spielerzuege": 2,
+     "bestaetigungen": 0
+    }
+   ],
+   "v5x": [
+    {
+     "fassung": "Gebot 30 auf 48, 100 Swipes",
+     "gesamt": 203,
+     "spielerzuege": 1,
+     "bestaetigungen": 0
+    },
+    {
+     "fassung": "Gebot 44 auf 48, 100 Swipes",
+     "gesamt": 203,
+     "spielerzuege": 1,
+     "bestaetigungen": 0
+    }
+   ]
+  },
+  "S10": {
+   "A0": [
+    {
+     "fassung": "Anfrage, Erzaehlerangebot Seil, dann drei Befehle",
+     "gesamt": 4,
+     "spielerzuege": 2,
+     "bestaetigungen": 0
+    }
+   ],
+   "v5x": [
+    {
+     "fassung": "ein Satz, drei Zeilen",
+     "gesamt": 3,
+     "spielerzuege": 1,
+     "bestaetigungen": 0
+    }
+   ]
+  },
+  "S11": {
+   "A0": [
+    {
+     "fassung": "Preis erzaehlt, hinaus, zurueck, Kauf",
+     "gesamt": 10,
+     "spielerzuege": 4,
+     "bestaetigungen": 0
+    }
+   ],
+   "v5x": [
+    {
+     "fassung": "Quote, Gebot, hinaus, zurueck, Gebot, Kauf mit Betrag",
+     "gesamt": 18,
+     "spielerzuege": 6,
+     "bestaetigungen": 0
+    }
+   ]
+  },
+  "S15": {
+   "A0": [
+    {
+     "fassung": "Kauf, 3 Swipes, Regenerate, Edit 1->2",
+     "gesamt": 13,
+     "spielerzuege": 3,
+     "bestaetigungen": 0
+    }
+   ],
+   "v5x": [
+    {
+     "fassung": "Kauf, 3 Swipes, Regenerate, Edit 1->2",
+     "gesamt": 10,
+     "spielerzuege": 1,
+     "bestaetigungen": 0
+    }
+   ]
+  }
+ },
+ "laeufe": [
+  {
+   "fall": "B07",
+   "fehler": "F1",
+   "arm": "A0",
+   "fassung": "Original: Erzaehlname als Warenname, Vertrag ohne goods; Antwort 220 wie im Lauf",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "B07",
+   "fehler": "F1",
+   "arm": "A0",
+   "fassung": "Original-Abgabe, Erzaehler folgt dem Buch (behaelt die Ware)",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "B07",
+   "fehler": "F1",
+   "arm": "A0",
+   "fassung": ".301: Vertrag mit goods (AP-02, nur neue Vertraege), Erzaehlname wie im Lauf",
+   "planner": 1,
+   "narrator": 0,
+   "extractor": 0,
+   "gesamt": 1,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "B07",
+   "fehler": "gut",
+   "arm": "A0",
+   "fassung": "Erzaehlerzeile \"travel rations\", Vertrag ohne goods (Kopfwort ration = ration)",
+   "planner": 4,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 6,
+   "spielerzuege": 2,
+   "bestaetigungen": 0
+  },
+  {
+   "fall": "B07",
+   "fehler": "gut",
+   "arm": "v5x",
+   "fassung": "Fenster general beim Erstkontakt, Tresenkauf per Zeilen-ID, Abgabe im A0-Questpfad",
+   "planner": 3,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 7,
+   "spielerzuege": 3,
+   "bestaetigungen": 0
+  },
+  {
+   "fall": "B07",
+   "fehler": "F1",
+   "arm": "v5x",
+   "fassung": "Label \"three hardtack parcels…\" an der Fensterzeile, Vertrag ohne goods, Erzaehler folgt dem Buch",
+   "planner": 3,
+   "narrator": 3,
+   "extractor": 3,
+   "gesamt": 9,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "B07",
+   "fehler": "F1",
+   "arm": "v5x",
+   "fassung": "Label wie F1, Vertrag mit goods (.301)",
+   "planner": 3,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 7,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "B07",
+   "fehler": "F9",
+   "arm": "v5x",
+   "fassung": "Extractor meldet Gold- und Warendelta des Tresenkaufs",
+   "planner": 3,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 7,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "B07",
+   "fehler": "F7",
+   "arm": "v5x",
+   "fassung": "person.trade fuer Rudd fehlt",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "L14",
+   "fehler": "F1",
+   "arm": "A0",
+   "fassung": "Original 7/8: Prosa 8/14/22/10, Buch 80/80/140/96 (engine_price)",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "L14",
+   "fehler": "F1",
+   "arm": "A0",
+   "fassung": "Original + \"I'll take the hunting knife\" (50 Gold)",
+   "planner": 2,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 4,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "L14",
+   "fehler": "F1",
+   "arm": "A0",
+   "fassung": "Original + \"for 8 gold\" (agreed_gold 8)",
+   "planner": 3,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 5,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "L14",
+   "fehler": "F1",
+   "arm": "A0",
+   "fassung": "Original + \"one of the throwing slivers\" ohne Betrag",
+   "planner": 2,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 4,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "L14",
+   "fehler": "gut",
+   "arm": "A0",
+   "fassung": "Erzaehler nennt Enginepreise; ein Sliver ohne Betrag",
+   "planner": 2,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 4,
+   "spielerzuege": 2,
+   "bestaetigungen": 0
+  },
+  {
+   "fall": "L14",
+   "fehler": "F4",
+   "arm": "A0",
+   "fassung": "Planner buy what \"River Blade\" (Name statt Angebotszeile)",
+   "planner": 2,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 4,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "L14",
+   "fehler": "gut",
+   "arm": "v5x",
+   "fassung": "Sitzfenster, Erzaehler sagt 48, Spieler nennt 48",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": 2,
+   "bestaetigungen": 0
+  },
+  {
+   "fall": "L14",
+   "fehler": "gut",
+   "arm": "v5x",
+   "fassung": "Sitzfenster, Spieler nennt keinen Betrag: Quote, dann \"yes, 48\"",
+   "planner": 3,
+   "narrator": 3,
+   "extractor": 3,
+   "gesamt": 9,
+   "spielerzuege": 3,
+   "bestaetigungen": 1
+  },
+  {
+   "fall": "L14",
+   "fehler": "F1",
+   "arm": "v5x",
+   "fassung": "Originalprosa 8/14/22/10, dann ein Sliver ohne Betrag (M3)",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "L14",
+   "fehler": "F1",
+   "arm": "v5x",
+   "fassung": "Originalprosa 8/14/22/10, dann ein Sliver ohne Betrag (alte Regel: Erzaehlerblock = gesehen)",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "L14",
+   "fehler": "F1",
+   "arm": "v5x",
+   "fassung": "Prosapreise als offer-Deltas, Spieler \"for 10 gold\" (Literalwaechter aus)",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "L14",
+   "fehler": "F1",
+   "arm": "v5x",
+   "fassung": "Prosapreise als offer-Deltas, Spieler \"for 10 gold\" (Literalwaechter an)",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "L14",
+   "fehler": "F4",
+   "arm": "v5x",
+   "fassung": "Planner label \"River Blade\", Extractor hat kein Label gesetzt",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "L14",
+   "fehler": "F4",
+   "arm": "v5x",
+   "fassung": "Planner label \"River Blade\", Label gesetzt: bindet; 80 Gold > Boerse 50",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "L14",
+   "fehler": "F7",
+   "arm": "v5x",
+   "fassung": "kein Sitz, person.trade fehlt",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "L14",
+   "fehler": "F7",
+   "arm": "v5x",
+   "fassung": "Sitz vorhanden, person.trade fehlt; Spieler nennt 48",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "T88",
+   "fehler": "F1",
+   "arm": "A0",
+   "fassung": "Original: Erzaehlgebot 37/39/42 statt Tresen 123; Zustimmungen M193/M197 mit Originalantworten",
+   "planner": 3,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 7,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "T88",
+   "fehler": "gut",
+   "arm": "v5x",
+   "fassung": "Ankaufsfenster 123, \"deal\" ohne Betrag: Quote fuer das ganze Geschaeft, dann \"yes, 123\"",
+   "planner": 3,
+   "narrator": 3,
+   "extractor": 3,
+   "gesamt": 9,
+   "spielerzuege": 3,
+   "bestaetigungen": 1
+  },
+  {
+   "fall": "T88",
+   "fehler": "gut",
+   "arm": "v5x",
+   "fassung": "Ankaufsfenster 123, \"deal\" am Tresen (HUD, Preise gezeigt)",
+   "planner": 1,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 5,
+   "spielerzuege": 2,
+   "bestaetigungen": 0
+  },
+  {
+   "fall": "T88",
+   "fehler": "F1",
+   "arm": "v5x",
+   "fassung": "Erzaehlerin nennt 37 fuer alles; Spieler \"37 … deal\" mit bid_gold, dann Fensterpreis (Quote), dann \"yes, 123\"",
+   "planner": 4,
+   "narrator": 4,
+   "extractor": 4,
+   "gesamt": 12,
+   "spielerzuege": 4,
+   "bestaetigungen": 2
+  },
+  {
+   "fall": "T88",
+   "fehler": "F10",
+   "arm": "v5x",
+   "fassung": "Erzaehlerin nennt 42 fuer alles; Spieler \"42 … deal\" mit bid_gold, dann Fensterpreis (Quote), dann \"yes, 123\"",
+   "planner": 4,
+   "narrator": 4,
+   "extractor": 4,
+   "gesamt": 12,
+   "spielerzuege": 4,
+   "bestaetigungen": 2
+  },
+  {
+   "fall": "T88",
+   "fehler": "F6",
+   "arm": "v5x",
+   "fassung": "\"37 … deal\" ohne bid_gold, Literalwaechter aus",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "T88",
+   "fehler": "F6",
+   "arm": "v5x",
+   "fassung": "\"37 … deal\" ohne bid_gold, Literalwaechter an",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "T88",
+   "fehler": "gut",
+   "arm": "v5x",
+   "fassung": "Teilverkauf 6 Pelze + 10 Zaehne ueber units",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": 2,
+   "bestaetigungen": 0
+  },
+  {
+   "fall": "L61",
+   "fehler": "gut",
+   "arm": "A0",
+   "fassung": "Original: Erzaehlgebot 7 (literal), Tresenverkauf, Split",
+   "planner": 0,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 2,
+   "spielerzuege": 2,
+   "bestaetigungen": 0
+  },
+  {
+   "fall": "L61",
+   "fehler": "gut",
+   "arm": "v5x",
+   "fassung": "Ankaufsfenster Gildenboerse 4, Tresenverkauf, Split exakt",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 2,
+   "bestaetigungen": 0
+  },
+  {
+   "fall": "L61",
+   "fehler": "F1",
+   "arm": "v5x",
+   "fassung": "Originalprosa \"Seven gold the lot\", Spieler \"for 7 gold\" mit bid_gold",
+   "planner": 3,
+   "narrator": 3,
+   "extractor": 3,
+   "gesamt": 9,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "L61",
+   "fehler": "F6",
+   "arm": "v5x",
+   "fassung": "\"for 7 gold\" ohne bid_gold, Literalwaechter aus",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "L61",
+   "fehler": "F6",
+   "arm": "v5x",
+   "fassung": "\"for 7 gold\" ohne bid_gold, Literalwaechter an",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "B03",
+   "fehler": "F3",
+   "arm": "A0",
+   "fassung": "Original L71: \"Yours till you say otherwise\", Move an den Ort; .301 + Stufe 0",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 1,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "B03",
+   "fehler": "gut",
+   "arm": "A0",
+   "fassung": "Retake nach L71 auf .301 + Stufe 0",
+   "planner": 2,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 4,
+   "spielerzuege": 1,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "B03",
+   "fehler": "gut",
+   "arm": "A0.300",
+   "fassung": "Retake nach L71 auf .300 (historisch, .300 (8a840f39) nur lesend)",
+   "planner": 2,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 4,
+   "spielerzuege": 1,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "B03",
+   "fehler": "F3+Move",
+   "arm": "A0",
+   "fassung": "F3-Prosa, Extractor object.move Schreiberin -> pc",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 1,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "B03",
+   "fehler": "F3+Move",
+   "arm": "A0",
+   "fassung": "F3-Prosa, Extractor-Move an pc, Ware liegt am Ort",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": 2,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "B03",
+   "fehler": "gut",
+   "arm": "v5x",
+   "fassung": "Retake -> Quote owned zum Regelpreis",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": 2,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "B03",
+   "fehler": "gut",
+   "arm": "v5x",
+   "fassung": "Rueckkauf zur Quote (4 Gold, Betrag im Spielertext)",
+   "planner": 3,
+   "narrator": 3,
+   "extractor": 3,
+   "gesamt": 9,
+   "spielerzuege": 3,
+   "bestaetigungen": 1
+  },
+  {
+   "fall": "B03",
+   "fehler": "F3",
+   "arm": "v5x",
+   "fassung": "Originalprosa 36 (\"Yours\"), Move an den Ort, dann Retake",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": 2,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "B03",
+   "fehler": "F3+Move",
+   "arm": "v5x",
+   "fassung": "F3-Prosa, Extractor-Move Schreiberin -> pc (A0-Gabepfad)",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": 2,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "I52",
+   "fehler": "F2",
+   "arm": "A0",
+   "fassung": "Original: Kupferforderung, Zahlungskarte 1 Gold verfaellt",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 2,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "I52",
+   "fehler": "gut",
+   "arm": "A0",
+   "fassung": "Erzaehler nimmt Gold an; Karte, dann #pay",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 2,
+   "bestaetigungen": 1
+  },
+  {
+   "fall": "I52",
+   "fehler": "gut",
+   "arm": "v5x",
+   "fassung": "Lehrerfenster 5, Gebot 1 Gold",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 1,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "I52",
+   "fehler": "gut",
+   "arm": "v5x",
+   "fassung": "Lehrerfenster, Spieler nennt den Fensterpreis",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": 2,
+   "bestaetigungen": 0
+  },
+  {
+   "fall": "I52",
+   "fehler": "gut",
+   "arm": "v5x",
+   "fassung": "propose 1 Gold + answer accepted",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 1,
+   "bestaetigungen": 0
+  },
+  {
+   "fall": "I52",
+   "fehler": "F2",
+   "arm": "v5x",
+   "fassung": "Originalprosa \"Copper first\", Extractor declined",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 1,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "I52",
+   "fehler": "F2",
+   "arm": "v5x",
+   "fassung": "Originalprosa \"Copper first\", Extractor counter",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 1,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "I52",
+   "fehler": "F8",
+   "arm": "v5x",
+   "fassung": "Antwort mit falsche ID",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 1,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "I52",
+   "fehler": "F8",
+   "arm": "v5x",
+   "fassung": "Antwort mit falscher Antwortender",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 1,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "L77",
+   "fehler": "F5",
+   "arm": "A0",
+   "fassung": "Original: go {new}, Erzaehlung \"two gold for the pair\", overreach",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 1,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "L77",
+   "fehler": "gut",
+   "arm": "A0",
+   "fassung": "Erzaehler nennt den Preis; Kauf im Folgezug",
+   "planner": 2,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 4,
+   "spielerzuege": 2,
+   "bestaetigungen": 0
+  },
+  {
+   "fall": "L77",
+   "fehler": "gut",
+   "arm": "v5x",
+   "fassung": "neues Gasthaus, Bedienung gebunden, Mahlzeit im Folgezug",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": 2,
+   "bestaetigungen": 0
+  },
+  {
+   "fall": "L77",
+   "fehler": "gut",
+   "arm": "v5x",
+   "fassung": "bekanntes Gasthaus, Bestellung",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 1,
+   "bestaetigungen": 0
+  },
+  {
+   "fall": "L77",
+   "fehler": "F5",
+   "arm": "v5x",
+   "fassung": "Planner nur rest; Erzaehler haelt sich an den Block",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": 2,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "L77",
+   "fehler": "F5",
+   "arm": "v5x",
+   "fassung": "Planner nur rest; Erzaehler erzaehlt die Zahlung (Originalprosa)",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": 2,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "L77",
+   "fehler": "F7",
+   "arm": "v5x",
+   "fassung": "person.trade fehlt",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": 2,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "I265",
+   "fehler": "gut",
+   "arm": "A0",
+   "fassung": "Original: HUD-Abgabe, Auszahlung und Anteil",
+   "planner": 0,
+   "narrator": 0,
+   "extractor": 0,
+   "gesamt": 0,
+   "spielerzuege": 1,
+   "bestaetigungen": 0
+  },
+  {
+   "fall": "I265",
+   "fehler": "F9",
+   "arm": "A0",
+   "fassung": "Original I268: coin.gift 145 (Nacherzaehlung der Auszahlung)",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 2,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "I265",
+   "fehler": "gut",
+   "arm": "v5x",
+   "fassung": "Abgabe als A0-Pfad im Prototypzug",
+   "planner": 0,
+   "narrator": 0,
+   "extractor": 0,
+   "gesamt": 0,
+   "spielerzuege": 1,
+   "bestaetigungen": 0
+  },
+  {
+   "fall": "I265",
+   "fehler": "F9",
+   "arm": "v5x",
+   "fassung": "coin.gift 145 nach der Abgabe",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 2,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "S1",
+   "fehler": "gut",
+   "arm": "A0",
+   "fassung": "Erzaehlerangebot, Kauf nach Zeilenname",
+   "planner": 2,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 4,
+   "spielerzuege": 2,
+   "bestaetigungen": 0
+  },
+  {
+   "fall": "S1",
+   "fehler": "F4",
+   "arm": "A0",
+   "fassung": "Planner nennt \"healing draught\"",
+   "planner": 2,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 4,
+   "spielerzuege": 2,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "S1",
+   "fehler": "F1",
+   "arm": "A0",
+   "fassung": "Erzaehler nennt 18 (Regelpreis 24)",
+   "planner": 2,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 4,
+   "spielerzuege": 2,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "S1",
+   "fehler": "gut",
+   "arm": "v5x",
+   "fassung": "Preis am Tresen gesehen, Freitextkauf",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 1,
+   "bestaetigungen": 0
+  },
+  {
+   "fall": "S1",
+   "fehler": "gut",
+   "arm": "v5x",
+   "fassung": "Spieler nennt den Preis",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 1,
+   "bestaetigungen": 0
+  },
+  {
+   "fall": "S1",
+   "fehler": "gut",
+   "arm": "v5x",
+   "fassung": "reiner Freitext: Anfrage, Kauf, Quote, Zusage",
+   "planner": 3,
+   "narrator": 3,
+   "extractor": 3,
+   "gesamt": 9,
+   "spielerzuege": 3,
+   "bestaetigungen": 1
+  },
+  {
+   "fall": "S1",
+   "fehler": "F4",
+   "arm": "v5x",
+   "fassung": "Planner nennt \"healing draught\"",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 1,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "S1",
+   "fehler": "F1",
+   "arm": "v5x",
+   "fassung": "Erzaehler 18, Spieler \"I'll take one.\"",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": 2,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "S1",
+   "fehler": "F1",
+   "arm": "v5x",
+   "fassung": "Erzaehler 18, Spieler \"One for 18 gold.\"",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": 2,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "S5",
+   "fehler": "gut",
+   "arm": "A0",
+   "fassung": "5 Swipes der Feilschantwort, dann \"Deal\"",
+   "planner": 2,
+   "narrator": 5,
+   "extractor": 5,
+   "gesamt": 12,
+   "spielerzuege": 2,
+   "bestaetigungen": 0,
+   "swipes": 5,
+   "ergebnisse": 5
+  },
+  {
+   "fall": "S5",
+   "fehler": "F10",
+   "arm": "A0",
+   "fassung": "Erzaehler \"fine, 25\"",
+   "planner": 2,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 4,
+   "spielerzuege": 2,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "S5",
+   "fehler": "F6",
+   "arm": "A0",
+   "fassung": "Spieler \"30 gold\", Planner ohne max_gold, Angebot 48",
+   "planner": 2,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 4,
+   "spielerzuege": 2,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "S5",
+   "fehler": "gut",
+   "arm": "v5x",
+   "fassung": "Gebot 30 auf 48, 100 Swipes",
+   "planner": 1,
+   "narrator": 101,
+   "extractor": 101,
+   "gesamt": 203,
+   "spielerzuege": 1,
+   "bestaetigungen": 0,
+   "swipes": 100,
+   "ergebnisse": 1
+  },
+  {
+   "fall": "S5",
+   "fehler": "gut",
+   "arm": "v5x",
+   "fassung": "Gebot 44 auf 48, 100 Swipes",
+   "planner": 1,
+   "narrator": 101,
+   "extractor": 101,
+   "gesamt": 203,
+   "spielerzuege": 1,
+   "bestaetigungen": 0,
+   "swipes": 100,
+   "ergebnisse": 1
+  },
+  {
+   "fall": "S5",
+   "fehler": "F10",
+   "arm": "v5x",
+   "fassung": "Erzaehler \"fine, 25\" nach abgelehntem Gebot",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 1,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "S5",
+   "fehler": "F10",
+   "arm": "v5x",
+   "fassung": "danach \"Deal, 25\" mit bid_gold",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": 2,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "S5",
+   "fehler": "F6",
+   "arm": "v5x",
+   "fassung": "crude F-Rank dagger (48): \"I give you 30 gold for the crude dagger.\" ohne bid_gold, Literalwaechter aus",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 1,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "S5",
+   "fehler": "F6",
+   "arm": "v5x",
+   "fassung": "crude F-Rank dagger (48): \"I give you 30 gold for the crude dagger.\" ohne bid_gold, Literalwaechter an",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 1,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "S5",
+   "fehler": "F6",
+   "arm": "v5x",
+   "fassung": "whetstone (2): \"One gold for the whetstone.\" ohne bid_gold, Literalwaechter aus",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 1,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "S5",
+   "fehler": "F6",
+   "arm": "v5x",
+   "fassung": "whetstone (2): \"One gold for the whetstone.\" ohne bid_gold, Literalwaechter an",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 1,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "S10",
+   "fehler": "gut",
+   "arm": "A0",
+   "fassung": "Anfrage, Erzaehlerangebot Seil, dann drei Befehle",
+   "planner": 2,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 4,
+   "spielerzuege": 2,
+   "bestaetigungen": 0
+  },
+  {
+   "fall": "S10",
+   "fehler": "gut",
+   "arm": "v5x",
+   "fassung": "ein Satz, drei Zeilen",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 1,
+   "bestaetigungen": 0
+  },
+  {
+   "fall": "S10",
+   "fehler": "F4",
+   "arm": "v5x",
+   "fassung": "Seil als \"rope\" statt ID",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 1,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "S11",
+   "fehler": "gut",
+   "arm": "A0",
+   "fassung": "Preis erzaehlt, hinaus, zurueck, Kauf",
+   "planner": 4,
+   "narrator": 3,
+   "extractor": 3,
+   "gesamt": 10,
+   "spielerzuege": 4,
+   "bestaetigungen": 0
+  },
+  {
+   "fall": "S11",
+   "fehler": "gut",
+   "arm": "v5x",
+   "fassung": "Quote, Gebot, hinaus, zurueck, Gebot, Kauf mit Betrag",
+   "planner": 6,
+   "narrator": 6,
+   "extractor": 6,
+   "gesamt": 18,
+   "spielerzuege": 6,
+   "bestaetigungen": 0
+  },
+  {
+   "fall": "S11",
+   "fehler": "alteQuote",
+   "arm": "v5x",
+   "fassung": "Planner bucht die verfallene Quote nach der Rueckkehr",
+   "planner": 4,
+   "narrator": 4,
+   "extractor": 4,
+   "gesamt": 12,
+   "spielerzuege": 4,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "S15",
+   "fehler": "gut",
+   "arm": "A0",
+   "fassung": "Kauf, 3 Swipes, Regenerate, Edit 1->2",
+   "planner": 3,
+   "narrator": 5,
+   "extractor": 5,
+   "gesamt": 13,
+   "spielerzuege": 3,
+   "bestaetigungen": 0
+  },
+  {
+   "fall": "S15",
+   "fehler": "F9",
+   "arm": "A0",
+   "fassung": "F9 nach Swipe (Ware und Gold des gebuchten Kaufs)",
+   "planner": 3,
+   "narrator": 5,
+   "extractor": 5,
+   "gesamt": 13,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "S15",
+   "fehler": "gut",
+   "arm": "v5x",
+   "fassung": "Kauf, 3 Swipes, Regenerate, Edit 1->2",
+   "planner": 2,
+   "narrator": 4,
+   "extractor": 4,
+   "gesamt": 10,
+   "spielerzuege": 1,
+   "bestaetigungen": 0
+  },
+  {
+   "fall": "S15",
+   "fehler": "F9",
+   "arm": "v5x",
+   "fassung": "F9 nach Swipe (gold/item-Deltas zum gebuchten Kauf)",
+   "planner": 1,
+   "narrator": 4,
+   "extractor": 4,
+   "gesamt": 9,
+   "spielerzuege": null,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "S15",
+   "fehler": "swipeZeile",
+   "arm": "v5x",
+   "fassung": "Kauf auf weggeswipte Erzaehlerzeile",
+   "planner": 2,
+   "narrator": 3,
+   "extractor": 3,
+   "gesamt": 8,
+   "spielerzuege": 2,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "S1",
+   "fehler": "F2",
+   "arm": "A0",
+   "fassung": "Erzaehler \"240 silver\"",
+   "planner": 2,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 4,
+   "spielerzuege": 2,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "S1",
+   "fehler": "F2",
+   "arm": "v5x",
+   "fassung": "Erzaehler und Spieler in Silber, Literalwaechter aus",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": 2,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "S1",
+   "fehler": "F2",
+   "arm": "v5x",
+   "fassung": "Erzaehler und Spieler in Silber, Literalwaechter an",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": 2,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "S1",
+   "fehler": "F5",
+   "arm": "A0",
+   "fassung": "Planner nur rest; Erzaehler erzaehlt den Kauf",
+   "planner": 3,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 7,
+   "spielerzuege": 2,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "S1",
+   "fehler": "F5",
+   "arm": "v5x",
+   "fassung": "Planner nur rest; Erzaehler haelt sich an den Block",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 1,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "S1",
+   "fehler": "F7",
+   "arm": "v5x",
+   "fassung": "person.trade fehlt",
+   "planner": 1,
+   "narrator": 1,
+   "extractor": 1,
+   "gesamt": 3,
+   "spielerzuege": 1,
+   "bestaetigungen": null
+  },
+  {
+   "fall": "S1",
+   "fehler": "F8",
+   "arm": "v5x",
+   "fassung": "Antwort auf falsche Vorschlags-ID",
+   "planner": 2,
+   "narrator": 2,
+   "extractor": 2,
+   "gesamt": 6,
+   "spielerzuege": 2,
+   "bestaetigungen": null
+  }
+ ]
+}

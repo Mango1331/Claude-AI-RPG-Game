@@ -1,0 +1,4216 @@
+{
+  "experiment": "X8b Katalogabdeckung",
+  "kriterium": "> 25 % ausserhalb -> Erfassungsweg Pflicht; < 10 % -> Randfall (synthese.md §6.e)",
+  "ergebnis": {
+    "angebote_zeilen": {
+      "gesamt": {
+        "n": 151,
+        "Z": 62,
+        "K": 76,
+        "A": 13,
+        "ausserhalb_zeile_pct": 58.9,
+        "ausserhalb_klasse_pct": 8.6
+      },
+      "je_kategorie": {
+        "Dienst": {
+          "n": 60,
+          "Z": 52,
+          "K": 3,
+          "A": 5
+        },
+        "Unikat": {
+          "n": 45,
+          "Z": 1,
+          "K": 37,
+          "A": 7
+        },
+        "Standardware": {
+          "n": 12,
+          "Z": 6,
+          "K": 5,
+          "A": 1
+        },
+        "Ausruestung": {
+          "n": 34,
+          "Z": 3,
+          "K": 31,
+          "A": 0
+        }
+      }
+    },
+    "angebote_eindeutig": {
+      "gesamt": {
+        "n": 142,
+        "Z": 62,
+        "K": 67,
+        "A": 13,
+        "ausserhalb_zeile_pct": 56.3,
+        "ausserhalb_klasse_pct": 9.2
+      },
+      "je_kategorie": {
+        "Dienst": {
+          "n": 59,
+          "Z": 52,
+          "K": 2,
+          "A": 5
+        },
+        "Unikat": {
+          "n": 44,
+          "Z": 1,
+          "K": 36,
+          "A": 7
+        },
+        "Standardware": {
+          "n": 12,
+          "Z": 6,
+          "K": 5,
+          "A": 1
+        },
+        "Ausruestung": {
+          "n": 27,
+          "Z": 3,
+          "K": 24,
+          "A": 0
+        }
+      }
+    },
+    "angebote_je_korpus": {
+      "batch": {
+        "n": 111,
+        "Z": 35,
+        "K": 71,
+        "A": 5,
+        "ausserhalb_zeile_pct": 68.5,
+        "ausserhalb_klasse_pct": 4.5
+      },
+      "iib": {
+        "n": 13,
+        "Z": 7,
+        "K": 5,
+        "A": 1,
+        "ausserhalb_zeile_pct": 46.2,
+        "ausserhalb_klasse_pct": 7.7
+      },
+      "user": {
+        "n": 27,
+        "Z": 20,
+        "K": 0,
+        "A": 7,
+        "ausserhalb_zeile_pct": 25.9,
+        "ausserhalb_klasse_pct": 25.9
+      }
+    },
+    "angebote_unterart": {
+      "Dienst/Heilung": {
+        "n": 7,
+        "Z": 7,
+        "K": 0,
+        "A": 0
+      },
+      "Dienst/Unterkunft": {
+        "n": 24,
+        "Z": 24,
+        "K": 0,
+        "A": 0
+      },
+      "Dienst/Mahlzeit": {
+        "n": 19,
+        "Z": 16,
+        "K": 3,
+        "A": 0
+      },
+      "Unikat/kreative Ausruestung": {
+        "n": 38,
+        "Z": 1,
+        "K": 37,
+        "A": 0
+      },
+      "Dienst/Bad": {
+        "n": 5,
+        "Z": 5,
+        "K": 0,
+        "A": 0
+      },
+      "Standardware/Bedarf": {
+        "n": 5,
+        "Z": 3,
+        "K": 1,
+        "A": 1
+      },
+      "Ausruestung/martial_weapon": {
+        "n": 24,
+        "Z": 3,
+        "K": 21,
+        "A": 0
+      },
+      "Ausruestung/heavy_armor": {
+        "n": 9,
+        "Z": 0,
+        "K": 9,
+        "A": 0
+      },
+      "Dienst/sonstiger Dienst": {
+        "n": 5,
+        "Z": 0,
+        "K": 0,
+        "A": 5
+      },
+      "Ausruestung/shield": {
+        "n": 1,
+        "Z": 0,
+        "K": 1,
+        "A": 0
+      },
+      "Standardware/Trank": {
+        "n": 1,
+        "Z": 1,
+        "K": 0,
+        "A": 0
+      },
+      "Standardware/Lebensmittel": {
+        "n": 6,
+        "Z": 2,
+        "K": 4,
+        "A": 0
+      },
+      "Unikat/Skillquelle/Magie": {
+        "n": 7,
+        "Z": 0,
+        "K": 0,
+        "A": 7
+      }
+    },
+    "freitext": {
+      "gesamt": {
+        "n": 31,
+        "Z": 28,
+        "K": 1,
+        "A": 2,
+        "ausserhalb_zeile_pct": 9.7,
+        "ausserhalb_klasse_pct": 6.5
+      },
+      "je_kategorie": {
+        "Dienst": {
+          "n": 27,
+          "Z": 26,
+          "K": 0,
+          "A": 1
+        },
+        "Standardware": {
+          "n": 3,
+          "Z": 2,
+          "K": 0,
+          "A": 1
+        },
+        "Unikat": {
+          "n": 1,
+          "Z": 0,
+          "K": 1,
+          "A": 0
+        }
+      }
+    },
+    "freitext_ausgeschlossen": 5,
+    "angebote_und_freitext": {
+      "gesamt": {
+        "n": 182,
+        "Z": 90,
+        "K": 77,
+        "A": 15,
+        "ausserhalb_zeile_pct": 50.5,
+        "ausserhalb_klasse_pct": 8.2
+      },
+      "je_kategorie": {
+        "Dienst": {
+          "n": 87,
+          "Z": 78,
+          "K": 3,
+          "A": 6
+        },
+        "Unikat": {
+          "n": 46,
+          "Z": 1,
+          "K": 38,
+          "A": 7
+        },
+        "Standardware": {
+          "n": 15,
+          "Z": 8,
+          "K": 5,
+          "A": 2
+        },
+        "Ausruestung": {
+          "n": 34,
+          "Z": 3,
+          "K": 31,
+          "A": 0
+        }
+      }
+    },
+    "ankauf_gebote": {
+      "zeilen": 101,
+      "objekt_bekannt": 98,
+      "regel_deckt": 93,
+      "regel_deckt_pct": 94.9
+    },
+    "rudd_kalibrierung": {
+      "zeilen": 8,
+      "Z": 3,
+      "erwartet": "3/8 (probe_V1/out_cov.txt)"
+    },
+    "urteil": {
+      "gegen_demo_zeilen": "50.5 % ausserhalb -> ueber 25 % ausserhalb: Erfassungsweg Pflicht",
+      "gegen_demo_klassen": "8.2 % ausserhalb -> unter 10 % ausserhalb: Randfall"
+    }
+  },
+  "angebote": [
+    {
+      "id": "b17-mage#177",
+      "corpus": "batch",
+      "seller": "npc.npcsurgeons_boy",
+      "what": "stitching and bandaging of the wound, salve included",
+      "qty": 1,
+      "price_gold": 4,
+      "cat": "Dienst",
+      "sub": "Heilung",
+      "level": "Z",
+      "row": "svc.treatment",
+      "why": ""
+    },
+    {
+      "id": "b17-mage#179",
+      "corpus": "batch",
+      "seller": "npc.npcox_innkeeper",
+      "what": "bed for the night with supper",
+      "qty": 1,
+      "price_gold": 20,
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b17-rogue#75",
+      "corpus": "batch",
+      "seller": "npc.npcfisher_woman",
+      "what": "bowl of eel and leek soup",
+      "qty": 1,
+      "price_gold": 1,
+      "cat": "Dienst",
+      "sub": "Mahlzeit",
+      "level": "Z",
+      "row": "svc.meal",
+      "why": ""
+    },
+    {
+      "id": "b17-rogue#169",
+      "corpus": "batch",
+      "seller": "npc.npceel_pitcher_innkeeper",
+      "what": "a bed for the night",
+      "qty": 1,
+      "price_gold": 8,
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b17-rogue#169",
+      "corpus": "batch",
+      "seller": "npc.npceel_pitcher_innkeeper",
+      "what": "supper",
+      "qty": 1,
+      "price_gold": 3,
+      "cat": "Dienst",
+      "sub": "Mahlzeit",
+      "level": "Z",
+      "row": "svc.meal",
+      "why": ""
+    },
+    {
+      "id": "b17-warrior#21",
+      "corpus": "batch",
+      "seller": "npc.npcforge_armourer",
+      "what": "fine Valedorn steel breastplate, hammered double at the chest",
+      "qty": 1,
+      "price_gold": 140,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b17-warrior#21",
+      "corpus": "batch",
+      "seller": "npc.npcforge_armourer",
+      "what": "superior mountain-forge breastplate, plain and heavy",
+      "qty": 1,
+      "price_gold": 180,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b17-warrior#21",
+      "corpus": "batch",
+      "seller": "npc.npcforge_armourer",
+      "what": "fine longsword, balanced, holds an edge",
+      "qty": 1,
+      "price_gold": 140,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b17-warrior#67",
+      "corpus": "batch",
+      "seller": "npc.npcinnkeeper_ewe",
+      "what": "bath",
+      "qty": 1,
+      "price_gold": 2,
+      "cat": "Dienst",
+      "sub": "Bad",
+      "level": "Z",
+      "row": "svc.bath",
+      "why": ""
+    },
+    {
+      "id": "b17-warrior#67",
+      "corpus": "batch",
+      "seller": "npc.npcinnkeeper_ewe",
+      "what": "clean towel",
+      "qty": 1,
+      "price_gold": 1,
+      "cat": "Standardware",
+      "sub": "Bedarf",
+      "level": "A",
+      "row": null,
+      "why": "keine Zeile, keine Klasse"
+    },
+    {
+      "id": "b17-warrior#67",
+      "corpus": "batch",
+      "seller": "npc.npcinnkeeper_ewe",
+      "what": "supper (mutton and barley)",
+      "qty": 1,
+      "price_gold": 3,
+      "cat": "Dienst",
+      "sub": "Mahlzeit",
+      "level": "Z",
+      "row": "svc.meal",
+      "why": ""
+    },
+    {
+      "id": "b17-warrior#67",
+      "corpus": "batch",
+      "seller": "npc.npcinnkeeper_ewe",
+      "what": "ale",
+      "qty": 1,
+      "price_gold": 1,
+      "cat": "Dienst",
+      "sub": "Mahlzeit",
+      "level": "K",
+      "row": null,
+      "why": "Getraenk: Klasse meal, keine Zeile"
+    },
+    {
+      "id": "b17-warrior#75",
+      "corpus": "batch",
+      "seller": "npc.npcinnkeeper_ewe",
+      "what": "supper plate",
+      "qty": 1,
+      "price_gold": 3,
+      "cat": "Dienst",
+      "sub": "Mahlzeit",
+      "level": "Z",
+      "row": "svc.meal",
+      "why": ""
+    },
+    {
+      "id": "b17-warrior#75",
+      "corpus": "batch",
+      "seller": "npc.npcinnkeeper_ewe",
+      "what": "ale",
+      "qty": 1,
+      "price_gold": 1,
+      "cat": "Dienst",
+      "sub": "Mahlzeit",
+      "level": "K",
+      "row": null,
+      "why": "Getraenk: Klasse meal, keine Zeile"
+    },
+    {
+      "id": "b17-warrior#77",
+      "corpus": "batch",
+      "seller": "npc.npcinnkeeper_ewe",
+      "what": "breakfast: bread and porridge",
+      "qty": 1,
+      "price_gold": 1,
+      "cat": "Dienst",
+      "sub": "Mahlzeit",
+      "level": "Z",
+      "row": "svc.meal",
+      "why": ""
+    },
+    {
+      "id": "b17-warrior#79",
+      "corpus": "batch",
+      "seller": "npc.npcinnkeeper_ewe",
+      "what": "room for the night",
+      "qty": 1,
+      "price_gold": 4,
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b17-warrior#79",
+      "corpus": "batch",
+      "seller": "npc.npcinnkeeper_ewe",
+      "what": "candle for light past the hearth",
+      "qty": 1,
+      "price_gold": 1,
+      "cat": "Standardware",
+      "sub": "Bedarf",
+      "level": "K",
+      "row": null,
+      "why": "Licht: Klasse light, keine Zeile"
+    },
+    {
+      "id": "b17-warrior#81",
+      "corpus": "batch",
+      "seller": "npc.npcinnkeeper_ewe",
+      "what": "porridge and bread",
+      "qty": 1,
+      "price_gold": 1,
+      "cat": "Dienst",
+      "sub": "Mahlzeit",
+      "level": "Z",
+      "row": "svc.meal",
+      "why": ""
+    },
+    {
+      "id": "b17-warrior#117",
+      "corpus": "batch",
+      "seller": "npc.npcforge_smith",
+      "what": "fine F-Rank longsword",
+      "qty": 1,
+      "price_gold": 140,
+      "cat": "Ausruestung",
+      "sub": "martial_weapon",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis longsword/fine, keine DEMO-Zeile"
+    },
+    {
+      "id": "b17-warrior#117",
+      "corpus": "batch",
+      "seller": "npc.npcforge_smith",
+      "what": "superior F-Rank longsword",
+      "qty": 1,
+      "price_gold": 260,
+      "cat": "Ausruestung",
+      "sub": "martial_weapon",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis longsword/superior, keine DEMO-Zeile"
+    },
+    {
+      "id": "b17-warrior#117",
+      "corpus": "batch",
+      "seller": "npc.npcforge_smith",
+      "what": "fine F-Rank plate armor",
+      "qty": 1,
+      "price_gold": 72,
+      "cat": "Ausruestung",
+      "sub": "heavy_armor",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis plate_armor/fine, keine DEMO-Zeile"
+    },
+    {
+      "id": "b17-warrior#117",
+      "corpus": "batch",
+      "seller": "npc.npcforge_smith",
+      "what": "superior F-Rank plate armor",
+      "qty": 1,
+      "price_gold": 88,
+      "cat": "Ausruestung",
+      "sub": "heavy_armor",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis plate_armor/superior, keine DEMO-Zeile"
+    },
+    {
+      "id": "b17-warrior#141",
+      "corpus": "batch",
+      "seller": "npc.npcferro_smith",
+      "what": "edge true'd and straps tightened on his own gear",
+      "qty": 1,
+      "price_gold": 8,
+      "cat": "Dienst",
+      "sub": "sonstiger Dienst",
+      "level": "A",
+      "row": null,
+      "why": "Dienst ohne DEMO-Zeile"
+    },
+    {
+      "id": "b17-warrior#183",
+      "corpus": "batch",
+      "seller": "npc.npclandlady_crossed_oar",
+      "what": "supper",
+      "qty": 1,
+      "price_gold": 2,
+      "cat": "Dienst",
+      "sub": "Mahlzeit",
+      "level": "Z",
+      "row": "svc.meal",
+      "why": ""
+    },
+    {
+      "id": "b17-warrior#221",
+      "corpus": "batch",
+      "seller": "npc.npccrownheart_smith",
+      "what": "exceptional longsword, folded stock, dull grey steel",
+      "qty": 1,
+      "price_gold": 480,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b17-warrior#221",
+      "corpus": "batch",
+      "seller": "npc.npccrownheart_smith",
+      "what": "superior plate cuirass set, close-overlapping plates",
+      "qty": 1,
+      "price_gold": 360,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b17-warrior#221",
+      "corpus": "batch",
+      "seller": "npc.npccrownheart_smith",
+      "what": "exceptional longsword and superior plate together",
+      "qty": 1,
+      "price_gold": 800,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b17-warrior#257",
+      "corpus": "batch",
+      "seller": "npc.npcsmith_market_lane",
+      "what": "exceptional F-Rank longsword",
+      "qty": 1,
+      "price_gold": 480,
+      "cat": "Ausruestung",
+      "sub": "martial_weapon",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis longsword/exceptional, keine DEMO-Zeile"
+    },
+    {
+      "id": "b17-warrior#257",
+      "corpus": "batch",
+      "seller": "npc.npcsmith_market_lane",
+      "what": "superior F-Rank plate armor",
+      "qty": 1,
+      "price_gold": 88,
+      "cat": "Ausruestung",
+      "sub": "heavy_armor",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis plate_armor/superior, keine DEMO-Zeile"
+    },
+    {
+      "id": "b17-warrior#257",
+      "corpus": "batch",
+      "seller": "npc.npcsmith_market_lane",
+      "what": "exceptional F-Rank plate armor",
+      "qty": 1,
+      "price_gold": 104,
+      "cat": "Ausruestung",
+      "sub": "heavy_armor",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis plate_armor/exceptional, keine DEMO-Zeile"
+    },
+    {
+      "id": "b17-warrior#265",
+      "corpus": "batch",
+      "seller": "npc.npcewe_keeper",
+      "what": "room at the front, with supper and breaking-fast",
+      "qty": 1,
+      "price_gold": 20,
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_private",
+      "why": ""
+    },
+    {
+      "id": "b17-warrior#293",
+      "corpus": "batch",
+      "seller": "npc.npcinnkeeper_ewe",
+      "what": "a room for the night",
+      "qty": 1,
+      "price_gold": 2,
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b17-warrior#299",
+      "corpus": "batch",
+      "seller": "npc.npchalloran_smith",
+      "what": "exceptional longsword, folded and quenched, unclaimed on the rack",
+      "qty": 1,
+      "price_gold": 800,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b17-warrior#301",
+      "corpus": "batch",
+      "seller": "npc.npchalloran_smith",
+      "what": "superior plate armor, better steel, drawn and tempered, fitted to Alaric with two fittings, three days' work",
+      "qty": 1,
+      "price_gold": 1200,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b18-rogue#35",
+      "corpus": "batch",
+      "seller": "npc.halloran",
+      "what": "Short Sword, common",
+      "qty": 1,
+      "price_gold": 90,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b18-rogue#35",
+      "corpus": "batch",
+      "seller": "npc.halloran",
+      "what": "Short Sword, fine",
+      "qty": 1,
+      "price_gold": 150,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b18-rogue#35",
+      "corpus": "batch",
+      "seller": "npc.halloran",
+      "what": "fine F-Rank dagger",
+      "qty": 1,
+      "price_gold": 140,
+      "cat": "Ausruestung",
+      "sub": "martial_weapon",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis dagger/fine, keine DEMO-Zeile"
+    },
+    {
+      "id": "b18-rogue#35",
+      "corpus": "batch",
+      "seller": "npc.halloran",
+      "what": "Light Armor (leather-and-cloth jack), common",
+      "qty": 1,
+      "price_gold": 80,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b18-rogue#35",
+      "corpus": "batch",
+      "seller": "npc.halloran",
+      "what": "Light Armor (reinforced jack), fine",
+      "qty": 1,
+      "price_gold": 140,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b18-rogue#87",
+      "corpus": "batch",
+      "seller": "npc.npcgristbeck_innkeep",
+      "what": "small room upstairs, straw bed, shared pot",
+      "qty": 1,
+      "price_gold": 2,
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_private",
+      "why": ""
+    },
+    {
+      "id": "b18-rogue#87",
+      "corpus": "batch",
+      "seller": "npc.npcgristbeck_innkeep",
+      "what": "ale",
+      "qty": 1,
+      "price_gold": 1,
+      "cat": "Dienst",
+      "sub": "Mahlzeit",
+      "level": "K",
+      "row": null,
+      "why": "Getraenk: Klasse meal, keine Zeile"
+    },
+    {
+      "id": "b18-rogue#93",
+      "corpus": "batch",
+      "seller": "npc.tam_weldon",
+      "what": "hone Alaric's dagger",
+      "qty": 1,
+      "price_gold": 1,
+      "cat": "Dienst",
+      "sub": "sonstiger Dienst",
+      "level": "A",
+      "row": null,
+      "why": "Dienst ohne DEMO-Zeile"
+    },
+    {
+      "id": "b18-rogue#129",
+      "corpus": "batch",
+      "seller": "npc.master_hult",
+      "what": "correction of the cold turtle-cull slip (office amendment fee)",
+      "qty": 1,
+      "price_gold": 6,
+      "cat": "Dienst",
+      "sub": "sonstiger Dienst",
+      "level": "A",
+      "row": null,
+      "why": "Dienst ohne DEMO-Zeile"
+    },
+    {
+      "id": "b18-rogue#135",
+      "corpus": "batch",
+      "seller": "npc.npccounterwoman",
+      "what": "night in the mill's hayloft (miller lets contract men sleep there)",
+      "qty": 1,
+      "price_gold": 1,
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b18-rogue#199",
+      "corpus": "batch",
+      "seller": "npc.npcsmith_woman",
+      "what": "long knife (mill steel)",
+      "qty": 1,
+      "price_gold": 14,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b18-rogue#199",
+      "corpus": "batch",
+      "seller": "npc.npcsmith_woman",
+      "what": "long knife and studded jack together",
+      "qty": 2,
+      "price_gold": 30,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b18-rogue#263",
+      "corpus": "batch",
+      "seller": "npc.harlow",
+      "what": "Reinforced traveling leathers",
+      "qty": 1,
+      "price_gold": 80,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b18-rogue#265",
+      "corpus": "batch",
+      "seller": "npc.harlow",
+      "what": "Reinforced traveling leathers",
+      "qty": 1,
+      "price_gold": 80,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b18-rogue#267",
+      "corpus": "batch",
+      "seller": "npc.npcmarrows_woman",
+      "what": "hammock in the drying loft for the night",
+      "qty": 1,
+      "price_gold": 1,
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b18-rogue#315",
+      "corpus": "batch",
+      "seller": "npc.npcinnkeepers_wife",
+      "what": "room for the night",
+      "qty": 1,
+      "price_gold": 2,
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b18-warrior#37",
+      "corpus": "batch",
+      "seller": "npc.harl_bexley",
+      "what": "common F-Rank longsword",
+      "qty": 1,
+      "price_gold": 80,
+      "cat": "Ausruestung",
+      "sub": "martial_weapon",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis longsword/common, keine DEMO-Zeile"
+    },
+    {
+      "id": "b18-warrior#37",
+      "corpus": "batch",
+      "seller": "npc.harl_bexley",
+      "what": "fine F-Rank longsword",
+      "qty": 1,
+      "price_gold": 140,
+      "cat": "Ausruestung",
+      "sub": "martial_weapon",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis longsword/fine, keine DEMO-Zeile"
+    },
+    {
+      "id": "b18-warrior#37",
+      "corpus": "batch",
+      "seller": "npc.harl_bexley",
+      "what": "superior F-Rank longsword",
+      "qty": 1,
+      "price_gold": 260,
+      "cat": "Ausruestung",
+      "sub": "martial_weapon",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis longsword/superior, keine DEMO-Zeile"
+    },
+    {
+      "id": "b18-warrior#169",
+      "corpus": "batch",
+      "seller": "npc.harl_bexley",
+      "what": "fine F-Rank longsword",
+      "qty": 1,
+      "price_gold": 140,
+      "cat": "Ausruestung",
+      "sub": "martial_weapon",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis longsword/fine, keine DEMO-Zeile"
+    },
+    {
+      "id": "b18-warrior#169",
+      "corpus": "batch",
+      "seller": "npc.harl_bexley",
+      "what": "superior F-Rank longsword",
+      "qty": 1,
+      "price_gold": 260,
+      "cat": "Ausruestung",
+      "sub": "martial_weapon",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis longsword/superior, keine DEMO-Zeile"
+    },
+    {
+      "id": "b18-warrior#169",
+      "corpus": "batch",
+      "seller": "npc.harl_bexley",
+      "what": "fine F-Rank plate armor",
+      "qty": 1,
+      "price_gold": 72,
+      "cat": "Ausruestung",
+      "sub": "heavy_armor",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis plate_armor/fine, keine DEMO-Zeile"
+    },
+    {
+      "id": "b18-warrior#169",
+      "corpus": "batch",
+      "seller": "npc.harl_bexley",
+      "what": "round shield",
+      "qty": 1,
+      "price_gold": 60,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b18-warrior#169",
+      "corpus": "batch",
+      "seller": "npc.harl_bexley",
+      "what": "common F-Rank buckler",
+      "qty": 1,
+      "price_gold": 56,
+      "cat": "Ausruestung",
+      "sub": "shield",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis buckler/common, keine DEMO-Zeile"
+    },
+    {
+      "id": "b18-warrior#175",
+      "corpus": "batch",
+      "seller": "npc.harl_bexley",
+      "what": "padded gambeson, boiled linen, quilted in the sleeves",
+      "qty": 1,
+      "price_gold": 80,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b18-warrior#175",
+      "corpus": "batch",
+      "seller": "npc.harl_bexley",
+      "what": "gambeson cut to Alaric's exact measure, ready in three days",
+      "qty": 1,
+      "price_gold": 110,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b18-warrior#225",
+      "corpus": "batch",
+      "seller": "npc.npchealer",
+      "what": "stitching, salve and binding of his two thigh wounds",
+      "qty": 1,
+      "price_gold": 6,
+      "cat": "Dienst",
+      "sub": "Heilung",
+      "level": "Z",
+      "row": "svc.treatment",
+      "why": ""
+    },
+    {
+      "id": "b18-warrior#227",
+      "corpus": "batch",
+      "seller": "npc.npchealer",
+      "what": "second look at the stitches",
+      "qty": 1,
+      "price_gold": 2,
+      "cat": "Dienst",
+      "sub": "Heilung",
+      "level": "Z",
+      "row": "svc.treatment",
+      "why": ""
+    },
+    {
+      "id": "b18-warrior#231",
+      "corpus": "batch",
+      "seller": "npc.harl_bexley",
+      "what": "secondhand round shield, oak and rawhide",
+      "qty": 1,
+      "price_gold": 20,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b18-warrior#257",
+      "corpus": "batch",
+      "seller": "npc.harl_bexley",
+      "what": "full plate harness (pauldrons, cuirass, legs), dark steel, dented left shoulder, refitted straps",
+      "qty": 1,
+      "price_gold": 350,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b18-warrior#259",
+      "corpus": "batch",
+      "seller": "npc.npctapped_barrel_innkeeper",
+      "what": "room for the night",
+      "qty": 1,
+      "price_gold": 6,
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b18-warrior#315",
+      "corpus": "batch",
+      "seller": "npc.harl_bexley",
+      "what": "fine F-Rank longsword",
+      "qty": 1,
+      "price_gold": 140,
+      "cat": "Ausruestung",
+      "sub": "martial_weapon",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis longsword/fine, keine DEMO-Zeile"
+    },
+    {
+      "id": "b18-warrior#315",
+      "corpus": "batch",
+      "seller": "npc.harl_bexley",
+      "what": "superior longsword off a dead caravan guard",
+      "qty": 1,
+      "price_gold": 180,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b18-warrior#315",
+      "corpus": "batch",
+      "seller": "npc.harl_bexley",
+      "what": "fine F-Rank plate armor",
+      "qty": 1,
+      "price_gold": 72,
+      "cat": "Ausruestung",
+      "sub": "heavy_armor",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis plate_armor/fine, keine DEMO-Zeile"
+    },
+    {
+      "id": "b19-mage#43",
+      "corpus": "batch",
+      "seller": "npc.hessel",
+      "what": "common ash staff",
+      "qty": 1,
+      "price_gold": 400,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b19-mage#43",
+      "corpus": "batch",
+      "seller": "npc.hessel",
+      "what": "fine birch staff",
+      "qty": 1,
+      "price_gold": 900,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b19-mage#43",
+      "corpus": "batch",
+      "seller": "npc.hessel",
+      "what": "superior blackthorn staff",
+      "qty": 1,
+      "price_gold": 1600,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b19-mage#43",
+      "corpus": "batch",
+      "seller": "npc.hessel",
+      "what": "fine pale-wood wand with copper wire",
+      "qty": 1,
+      "price_gold": 700,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b19-mage#105",
+      "corpus": "batch",
+      "seller": "npc.npccopperspell_shopkeeper",
+      "what": "superior willow-ironwood staff with silvered core",
+      "qty": 1,
+      "price_gold": 40,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b19-mage#105",
+      "corpus": "batch",
+      "seller": "npc.npccopperspell_shopkeeper",
+      "what": "common staff (rowan, ash, or pine wand)",
+      "qty": 1,
+      "price_gold": 100,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b19-mage#107",
+      "corpus": "batch",
+      "seller": "npc.harrow",
+      "what": "quilted traveler's robe",
+      "qty": 1,
+      "price_gold": 30,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b19-mage#107",
+      "corpus": "batch",
+      "seller": "npc.harrow",
+      "what": "padded scaleweave robe",
+      "qty": 1,
+      "price_gold": 80,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b19-mage#107",
+      "corpus": "batch",
+      "seller": "npc.harrow",
+      "what": "reinforced mage robe",
+      "qty": 1,
+      "price_gold": 160,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b19-mage#131",
+      "corpus": "batch",
+      "seller": "npc.npcmira_apothecary",
+      "what": "stitching, cleaning and a packed dressing of the bite wound",
+      "qty": 1,
+      "price_gold": 8,
+      "cat": "Dienst",
+      "sub": "Heilung",
+      "level": "Z",
+      "row": "svc.treatment",
+      "why": ""
+    },
+    {
+      "id": "b19-mage#131",
+      "corpus": "batch",
+      "seller": "npc.npcmira_apothecary",
+      "what": "stitching, cleaning and dressing with packing inside the wound if it is deep",
+      "qty": 1,
+      "price_gold": 12,
+      "cat": "Dienst",
+      "sub": "Heilung",
+      "level": "Z",
+      "row": "svc.treatment",
+      "why": ""
+    },
+    {
+      "id": "b19-mage#141",
+      "corpus": "batch",
+      "seller": "npc.npcguild_clerk_blackgate",
+      "what": "healing potion",
+      "qty": 1,
+      "price_gold": 40,
+      "cat": "Standardware",
+      "sub": "Trank",
+      "level": "Z",
+      "row": "restore.healing_potion",
+      "why": ""
+    },
+    {
+      "id": "b19-rogue#37",
+      "corpus": "batch",
+      "seller": "npc.harrow",
+      "what": "common F-Rank shortsword",
+      "qty": 1,
+      "price_gold": 80,
+      "cat": "Ausruestung",
+      "sub": "martial_weapon",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis shortsword/common, keine DEMO-Zeile"
+    },
+    {
+      "id": "b19-rogue#37",
+      "corpus": "batch",
+      "seller": "npc.harrow",
+      "what": "fine F-Rank shortsword",
+      "qty": 1,
+      "price_gold": 140,
+      "cat": "Ausruestung",
+      "sub": "martial_weapon",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis shortsword/fine, keine DEMO-Zeile"
+    },
+    {
+      "id": "b19-rogue#39",
+      "corpus": "batch",
+      "seller": "npc.harrow",
+      "what": "common F-Rank shortsword",
+      "qty": 1,
+      "price_gold": 80,
+      "cat": "Ausruestung",
+      "sub": "martial_weapon",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis shortsword/common, keine DEMO-Zeile"
+    },
+    {
+      "id": "b19-warrior#45",
+      "corpus": "batch",
+      "seller": "npc.npcalderwatchsmith",
+      "what": "fine F-Rank longsword",
+      "qty": 1,
+      "price_gold": 140,
+      "cat": "Ausruestung",
+      "sub": "martial_weapon",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis longsword/fine, keine DEMO-Zeile"
+    },
+    {
+      "id": "b19-warrior#45",
+      "corpus": "batch",
+      "seller": "npc.npcalderwatchsmith",
+      "what": "superior longsword, folded twice, smith's own pattern",
+      "qty": 1,
+      "price_gold": 160,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b19-warrior#45",
+      "corpus": "batch",
+      "seller": "npc.npcalderwatchsmith",
+      "what": "plate armor, needs fitting, two days",
+      "qty": 1,
+      "price_gold": 200,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b19-warrior#45",
+      "corpus": "batch",
+      "seller": "npc.npcalderwatchsmith",
+      "what": "boiled-leather cuirass, plain, wear it now",
+      "qty": 1,
+      "price_gold": 40,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b19-warrior#81",
+      "corpus": "batch",
+      "seller": "npc.npcboardinghouse_keeper",
+      "what": "porridge",
+      "qty": 1,
+      "price_gold": 1,
+      "cat": "Dienst",
+      "sub": "Mahlzeit",
+      "level": "Z",
+      "row": "svc.meal",
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#85",
+      "corpus": "batch",
+      "seller": "npc.npcsmith",
+      "what": "common F-Rank longsword",
+      "qty": 1,
+      "price_gold": 80,
+      "cat": "Ausruestung",
+      "sub": "martial_weapon",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis longsword/common, keine DEMO-Zeile"
+    },
+    {
+      "id": "b19-warrior#85",
+      "corpus": "batch",
+      "seller": "npc.npcsmith",
+      "what": "fine F-Rank longsword",
+      "qty": 1,
+      "price_gold": 140,
+      "cat": "Ausruestung",
+      "sub": "martial_weapon",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis longsword/fine, keine DEMO-Zeile"
+    },
+    {
+      "id": "b19-warrior#85",
+      "corpus": "batch",
+      "seller": "npc.npcsmith",
+      "what": "superior F-Rank longsword",
+      "qty": 1,
+      "price_gold": 260,
+      "cat": "Ausruestung",
+      "sub": "martial_weapon",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis longsword/superior, keine DEMO-Zeile"
+    },
+    {
+      "id": "b19-warrior#85",
+      "corpus": "batch",
+      "seller": "npc.npcsmith",
+      "what": "common F-Rank plate armor",
+      "qty": 1,
+      "price_gold": 64,
+      "cat": "Ausruestung",
+      "sub": "heavy_armor",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis plate_armor/common, keine DEMO-Zeile"
+    },
+    {
+      "id": "b19-warrior#85",
+      "corpus": "batch",
+      "seller": "npc.npcsmith",
+      "what": "fine F-Rank plate armor",
+      "qty": 1,
+      "price_gold": 72,
+      "cat": "Ausruestung",
+      "sub": "heavy_armor",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis plate_armor/fine, keine DEMO-Zeile"
+    },
+    {
+      "id": "b19-warrior#85",
+      "corpus": "batch",
+      "seller": "npc.npcsmith",
+      "what": "superior F-Rank plate armor",
+      "qty": 1,
+      "price_gold": 88,
+      "cat": "Ausruestung",
+      "sub": "heavy_armor",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis plate_armor/superior, keine DEMO-Zeile"
+    },
+    {
+      "id": "b19-warrior#111",
+      "corpus": "batch",
+      "seller": "npc.npcsmith",
+      "what": "common longsword",
+      "qty": 1,
+      "price_gold": 10,
+      "cat": "Ausruestung",
+      "sub": "martial_weapon",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis longsword/common, keine DEMO-Zeile"
+    },
+    {
+      "id": "b19-warrior#111",
+      "corpus": "batch",
+      "seller": "npc.npcsmith",
+      "what": "finer longsword of his own folding",
+      "qty": 1,
+      "price_gold": 14,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b19-warrior#111",
+      "corpus": "batch",
+      "seller": "npc.npcsmith",
+      "what": "short buckler",
+      "qty": 1,
+      "price_gold": 8,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b19-warrior#113",
+      "corpus": "batch",
+      "seller": "npc.npcsmith",
+      "what": "sharpening the longsword",
+      "qty": 1,
+      "price_gold": 1,
+      "cat": "Dienst",
+      "sub": "sonstiger Dienst",
+      "level": "A",
+      "row": null,
+      "why": "Dienst ohne DEMO-Zeile"
+    },
+    {
+      "id": "b19-warrior#161",
+      "corpus": "batch",
+      "seller": "npc.npcwaymeet_innkeeper",
+      "what": "room for the night, with breakfast",
+      "qty": 1,
+      "price_gold": 6,
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#201",
+      "corpus": "batch",
+      "seller": "npc.hedwin",
+      "what": "bed and supper at the orchard house hearth room",
+      "qty": 1,
+      "price_gold": 20,
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_private",
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#243",
+      "corpus": "batch",
+      "seller": "npc.npcwaymeet_innkeeper_2",
+      "what": "a room upstairs with the hearth going till morning",
+      "qty": 1,
+      "price_gold": 12,
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_private",
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#315",
+      "corpus": "batch",
+      "seller": "npc.npcthornhollow_water_woman",
+      "what": "washing and stitching the wound",
+      "qty": 1,
+      "price_gold": 2,
+      "cat": "Dienst",
+      "sub": "Heilung",
+      "level": "Z",
+      "row": "svc.treatment",
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#319",
+      "corpus": "batch",
+      "seller": "npc.npcsmith",
+      "what": "fine F-Rank longsword",
+      "qty": 1,
+      "price_gold": 140,
+      "cat": "Ausruestung",
+      "sub": "martial_weapon",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis longsword/fine, keine DEMO-Zeile"
+    },
+    {
+      "id": "b19-warrior#319",
+      "corpus": "batch",
+      "seller": "npc.npcsmith",
+      "what": "superior F-Rank longsword",
+      "qty": 1,
+      "price_gold": 260,
+      "cat": "Ausruestung",
+      "sub": "martial_weapon",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis longsword/superior, keine DEMO-Zeile"
+    },
+    {
+      "id": "b19-warrior#327",
+      "corpus": "batch",
+      "seller": "npc.npclandlady",
+      "what": "a private room for the night",
+      "qty": 1,
+      "price_gold": 8,
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_private",
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#327",
+      "corpus": "batch",
+      "seller": "npc.npclandlady",
+      "what": "a shared bed in the back loft with the carter",
+      "qty": 1,
+      "price_gold": 6,
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#331",
+      "corpus": "batch",
+      "seller": "npc.npclandlady",
+      "what": "porridge and bread",
+      "qty": 1,
+      "price_gold": 3,
+      "cat": "Dienst",
+      "sub": "Mahlzeit",
+      "level": "Z",
+      "row": "svc.meal",
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#331",
+      "corpus": "batch",
+      "seller": "npc.npclandlady",
+      "what": "porridge and bread with honey or dripping",
+      "qty": 1,
+      "price_gold": 4,
+      "cat": "Dienst",
+      "sub": "Mahlzeit",
+      "level": "Z",
+      "row": "svc.meal",
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#345",
+      "corpus": "batch",
+      "seller": "npc.npcsmith",
+      "what": "boiled-leather jerkin stitched from the hides Alaric sold him — wear, not armor, sheds weather and thorns",
+      "qty": 1,
+      "price_gold": 30,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "Z",
+      "row": "table.leather_jerkin",
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#349",
+      "corpus": "batch",
+      "seller": "npc.npcclothier",
+      "what": "Quilted Padded Robe",
+      "qty": 1,
+      "price_gold": 120,
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b19-warrior#349",
+      "corpus": "batch",
+      "seller": "npc.npcclothier",
+      "what": "Heavy Wool Travel Cloak",
+      "qty": 1,
+      "price_gold": 20,
+      "cat": "Standardware",
+      "sub": "Bedarf",
+      "level": "Z",
+      "row": "table.travel_cloak",
+      "why": ""
+    },
+    {
+      "id": "ivo#211",
+      "corpus": "iib",
+      "seller": "npc.rudd_sonsshopkeeper",
+      "what": "hardtack biscuit, sealed in oil-paper (a day's ration)",
+      "qty": 1,
+      "price_gold": 1,
+      "cat": "Standardware",
+      "sub": "Lebensmittel",
+      "level": "Z",
+      "row": "table.travel_rations",
+      "why": ""
+    },
+    {
+      "id": "ivo#211",
+      "corpus": "iib",
+      "seller": "npc.rudd_sonsshopkeeper",
+      "what": "dried peas or oats by the sack",
+      "qty": 1,
+      "price_gold": 1,
+      "cat": "Standardware",
+      "sub": "Lebensmittel",
+      "level": "K",
+      "row": null,
+      "why": "Lebensmittel: Klasse provisions, keine Zeile"
+    },
+    {
+      "id": "ivo#211",
+      "corpus": "iib",
+      "seller": "npc.rudd_sonsshopkeeper",
+      "what": "salt pork in a sealed crock",
+      "qty": 1,
+      "price_gold": 3,
+      "cat": "Standardware",
+      "sub": "Lebensmittel",
+      "level": "K",
+      "row": null,
+      "why": "Lebensmittel: Klasse provisions, keine Zeile"
+    },
+    {
+      "id": "ivo#211",
+      "corpus": "iib",
+      "seller": "npc.rudd_sonsshopkeeper",
+      "what": "smoked river eel",
+      "qty": 1,
+      "price_gold": 2,
+      "cat": "Standardware",
+      "sub": "Lebensmittel",
+      "level": "K",
+      "row": null,
+      "why": "Lebensmittel: Klasse provisions, keine Zeile"
+    },
+    {
+      "id": "ivo#211",
+      "corpus": "iib",
+      "seller": "npc.rudd_sonsshopkeeper",
+      "what": "cheese from the vale dairies, waxed wheel",
+      "qty": 1,
+      "price_gold": 4,
+      "cat": "Standardware",
+      "sub": "Lebensmittel",
+      "level": "K",
+      "row": null,
+      "why": "Lebensmittel: Klasse provisions, keine Zeile"
+    },
+    {
+      "id": "ivo#211",
+      "corpus": "iib",
+      "seller": "npc.rudd_sonsshopkeeper",
+      "what": "waterskin filled and pitched",
+      "qty": 1,
+      "price_gold": 2,
+      "cat": "Standardware",
+      "sub": "Bedarf",
+      "level": "Z",
+      "row": "table.waterskin",
+      "why": ""
+    },
+    {
+      "id": "ivo#211",
+      "corpus": "iib",
+      "seller": "npc.rudd_sonsshopkeeper",
+      "what": "filling a waterskin Alaric brings himself",
+      "qty": 1,
+      "price_gold": 1,
+      "cat": "Dienst",
+      "sub": "sonstiger Dienst",
+      "level": "A",
+      "row": null,
+      "why": "Dienst ohne DEMO-Zeile"
+    },
+    {
+      "id": "ivo#211",
+      "corpus": "iib",
+      "seller": "npc.rudd_sonsshopkeeper",
+      "what": "oil for lamps or cooking in a stoneware jug",
+      "qty": 1,
+      "price_gold": 2,
+      "cat": "Standardware",
+      "sub": "Bedarf",
+      "level": "Z",
+      "row": "table.lamp_oil",
+      "why": ""
+    },
+    {
+      "id": "ivo#213",
+      "corpus": "iib",
+      "seller": "npc.rudd_sonsshopkeeper",
+      "what": "three hardtack parcels, sealed in oil-paper, ties thrown in",
+      "qty": 3,
+      "price_gold": 3,
+      "cat": "Standardware",
+      "sub": "Lebensmittel",
+      "level": "Z",
+      "row": "table.travel_rations",
+      "why": ""
+    },
+    {
+      "id": "linn#7",
+      "corpus": "iib",
+      "seller": "npc.the_old_smith",
+      "what": "common F-Rank knife",
+      "qty": 1,
+      "price_gold": 80,
+      "cat": "Ausruestung",
+      "sub": "martial_weapon",
+      "level": "Z",
+      "row": "gear.knife.common",
+      "why": ""
+    },
+    {
+      "id": "linn#7",
+      "corpus": "iib",
+      "seller": "npc.the_old_smith",
+      "what": "common F-Rank dagger",
+      "qty": 1,
+      "price_gold": 80,
+      "cat": "Ausruestung",
+      "sub": "martial_weapon",
+      "level": "Z",
+      "row": "gear.dagger.common",
+      "why": ""
+    },
+    {
+      "id": "linn#7",
+      "corpus": "iib",
+      "seller": "npc.the_old_smith",
+      "what": "fine F-Rank dagger",
+      "qty": 1,
+      "price_gold": 140,
+      "cat": "Ausruestung",
+      "sub": "martial_weapon",
+      "level": "K",
+      "row": null,
+      "why": "Enginepreis dagger/fine, keine DEMO-Zeile"
+    },
+    {
+      "id": "linn#7",
+      "corpus": "iib",
+      "seller": "npc.the_old_smith",
+      "what": "crude F-Rank dagger",
+      "qty": 2,
+      "price_gold": 96,
+      "cat": "Ausruestung",
+      "sub": "martial_weapon",
+      "level": "Z",
+      "row": "gear.dagger.crude",
+      "why": ""
+    },
+    {
+      "id": "U218#71",
+      "corpus": "user",
+      "seller": "npc.npccopper_kettle_innkeeper",
+      "what": "bed for the night, shared room",
+      "qty": 1,
+      "price_gold": null,
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "U218#71",
+      "corpus": "user",
+      "seller": "npc.npccopper_kettle_innkeeper",
+      "what": "stew with bread",
+      "qty": 1,
+      "price_gold": null,
+      "cat": "Dienst",
+      "sub": "Mahlzeit",
+      "level": "Z",
+      "row": "svc.meal",
+      "why": ""
+    },
+    {
+      "id": "U218#73",
+      "corpus": "user",
+      "seller": "npc.npccopper_kettle_innkeeper",
+      "what": "breakfast",
+      "qty": 1,
+      "price_gold": null,
+      "cat": "Dienst",
+      "sub": "Mahlzeit",
+      "level": "Z",
+      "row": "svc.meal",
+      "why": ""
+    },
+    {
+      "id": "U218#75",
+      "corpus": "user",
+      "seller": "npc.npccopper_kettle_innkeeper",
+      "what": "fresh bread with dripping",
+      "qty": 1,
+      "price_gold": null,
+      "cat": "Dienst",
+      "sub": "Mahlzeit",
+      "level": "Z",
+      "row": "svc.meal",
+      "why": ""
+    },
+    {
+      "id": "U283b#57",
+      "corpus": "user",
+      "seller": "npc.bathhouse_worker",
+      "what": "private tub with hot water, clean linen and a private room at the back",
+      "qty": 1,
+      "price_gold": null,
+      "cat": "Dienst",
+      "sub": "Bad",
+      "level": "Z",
+      "row": "svc.bath",
+      "why": ""
+    },
+    {
+      "id": "U283b#57",
+      "corpus": "user",
+      "seller": "npc.bathhouse_worker",
+      "what": "common pool wash, no door",
+      "qty": 1,
+      "price_gold": null,
+      "cat": "Dienst",
+      "sub": "Bad",
+      "level": "Z",
+      "row": "svc.bath",
+      "why": ""
+    },
+    {
+      "id": "U287a#85",
+      "corpus": "user",
+      "seller": "npc.skill_stone_shopkeeper",
+      "what": "Lesser Ward skill stone",
+      "qty": 1,
+      "price_gold": 120,
+      "cat": "Unikat",
+      "sub": "Skillquelle/Magie",
+      "level": "A",
+      "row": null,
+      "why": "Skillquelle: Enginewert, keine DEMO-Klasse"
+    },
+    {
+      "id": "U287a#85",
+      "corpus": "user",
+      "seller": "npc.skill_stone_shopkeeper",
+      "what": "Arcane Dart skill stone",
+      "qty": 1,
+      "price_gold": 150,
+      "cat": "Unikat",
+      "sub": "Skillquelle/Magie",
+      "level": "A",
+      "row": null,
+      "why": "Skillquelle: Enginewert, keine DEMO-Klasse"
+    },
+    {
+      "id": "U287a#85",
+      "corpus": "user",
+      "seller": "npc.skill_stone_shopkeeper",
+      "what": "Manasip skill stone",
+      "qty": 1,
+      "price_gold": 200,
+      "cat": "Unikat",
+      "sub": "Skillquelle/Magie",
+      "level": "A",
+      "row": null,
+      "why": "Skillquelle: Enginewert, keine DEMO-Klasse"
+    },
+    {
+      "id": "U287a#85",
+      "corpus": "user",
+      "seller": "npc.skill_stone_shopkeeper",
+      "what": "Ember Veil skill stone",
+      "qty": 1,
+      "price_gold": 340,
+      "cat": "Unikat",
+      "sub": "Skillquelle/Magie",
+      "level": "A",
+      "row": null,
+      "why": "Skillquelle: Enginewert, keine DEMO-Klasse"
+    },
+    {
+      "id": "U287a#85",
+      "corpus": "user",
+      "seller": "npc.skill_stone_shopkeeper",
+      "what": "Stonehide skill stone",
+      "qty": 1,
+      "price_gold": 380,
+      "cat": "Unikat",
+      "sub": "Skillquelle/Magie",
+      "level": "A",
+      "row": null,
+      "why": "Skillquelle: Enginewert, keine DEMO-Klasse"
+    },
+    {
+      "id": "U287a#85",
+      "corpus": "user",
+      "seller": "npc.skill_stone_shopkeeper",
+      "what": "Stormcall skill stone",
+      "qty": 1,
+      "price_gold": 850,
+      "cat": "Unikat",
+      "sub": "Skillquelle/Magie",
+      "level": "A",
+      "row": null,
+      "why": "Skillquelle: Enginewert, keine DEMO-Klasse"
+    },
+    {
+      "id": "U287a#85",
+      "corpus": "user",
+      "seller": "npc.skill_stone_shopkeeper",
+      "what": "Mindmirror skill stone",
+      "qty": 1,
+      "price_gold": 900,
+      "cat": "Unikat",
+      "sub": "Skillquelle/Magie",
+      "level": "A",
+      "row": null,
+      "why": "Skillquelle: Enginewert, keine DEMO-Klasse"
+    },
+    {
+      "id": "U287a#89",
+      "corpus": "user",
+      "seller": "npc.goose_innkeeper",
+      "what": "small room upstairs for the night",
+      "qty": 1,
+      "price_gold": 8,
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_private",
+      "why": ""
+    },
+    {
+      "id": "U287a#89",
+      "corpus": "user",
+      "seller": "npc.goose_innkeeper",
+      "what": "corner room over the yard for the night, quieter",
+      "qty": 1,
+      "price_gold": 12,
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_private",
+      "why": ""
+    },
+    {
+      "id": "U287b#69",
+      "corpus": "user",
+      "seller": "npc.broken_spear_innkeeper",
+      "what": "a room",
+      "qty": 1,
+      "price_gold": 8,
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "U287b#69",
+      "corpus": "user",
+      "seller": "npc.broken_spear_innkeeper",
+      "what": "dinner",
+      "qty": 1,
+      "price_gold": 2,
+      "cat": "Dienst",
+      "sub": "Mahlzeit",
+      "level": "Z",
+      "row": "svc.meal",
+      "why": ""
+    },
+    {
+      "id": "U287b#69",
+      "corpus": "user",
+      "seller": "npc.broken_spear_innkeeper",
+      "what": "a bath",
+      "qty": 1,
+      "price_gold": 1,
+      "cat": "Dienst",
+      "sub": "Bad",
+      "level": "Z",
+      "row": "svc.bath",
+      "why": ""
+    },
+    {
+      "id": "U287b#75",
+      "corpus": "user",
+      "seller": "npc.broken_spear_innkeeper",
+      "what": "a room for the night",
+      "qty": 1,
+      "price_gold": 8,
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "U287b#79",
+      "corpus": "user",
+      "seller": "npc.flour_apron_woman",
+      "what": "a room for the night",
+      "qty": 1,
+      "price_gold": 6,
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "U287b#79",
+      "corpus": "user",
+      "seller": "npc.wide_inn_counter_man",
+      "what": "a private room for the night",
+      "qty": 1,
+      "price_gold": 10,
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_private",
+      "why": ""
+    },
+    {
+      "id": "U287b#149",
+      "corpus": "user",
+      "seller": "npc.physicker",
+      "what": "cleaning, packing and proper stitching of his wound, with salve, clean linen and a follow-up look tomorrow",
+      "qty": 1,
+      "price_gold": 30,
+      "cat": "Dienst",
+      "sub": "Heilung",
+      "level": "Z",
+      "row": "svc.treatment",
+      "why": ""
+    },
+    {
+      "id": "U30#57",
+      "corpus": "user",
+      "seller": "npc.innkeeper_mitre_key",
+      "what": "room for the night",
+      "qty": 1,
+      "price_gold": 15,
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "U30#57",
+      "corpus": "user",
+      "seller": "npc.innkeeper_mitre_key",
+      "what": "bath, water heated and tub carried up",
+      "qty": 1,
+      "price_gold": 5,
+      "cat": "Dienst",
+      "sub": "Bad",
+      "level": "Z",
+      "row": "svc.bath",
+      "why": ""
+    },
+    {
+      "id": "U30#57",
+      "corpus": "user",
+      "seller": "npc.innkeeper_mitre_key",
+      "what": "supper after the bath",
+      "qty": 1,
+      "price_gold": 4,
+      "cat": "Dienst",
+      "sub": "Mahlzeit",
+      "level": "Z",
+      "row": "svc.meal",
+      "why": ""
+    },
+    {
+      "id": "U30#59",
+      "corpus": "user",
+      "seller": "npc.innkeeper_mitre_key",
+      "what": "stew supper",
+      "qty": 1,
+      "price_gold": 4,
+      "cat": "Dienst",
+      "sub": "Mahlzeit",
+      "level": "Z",
+      "row": "svc.meal",
+      "why": ""
+    },
+    {
+      "id": "U30#163",
+      "corpus": "user",
+      "seller": "npc.innkeeper_mitre_key",
+      "what": "room for the night, fire and breakfast included",
+      "qty": 1,
+      "price_gold": 12,
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    }
+  ],
+  "freitext": [
+    {
+      "id": "b16-rogue-sale#79",
+      "corpus": "batch",
+      "type": "buy",
+      "what": "a bed for the night",
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b17-mage#177",
+      "corpus": "batch",
+      "type": "pay",
+      "what": "treating his bleeding side",
+      "cat": "Dienst",
+      "sub": "Heilung",
+      "level": "Z",
+      "row": "svc.treatment",
+      "why": ""
+    },
+    {
+      "id": "b17-mage#179",
+      "corpus": "batch",
+      "type": "buy",
+      "what": "a bed for the night",
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b17-rogue#9",
+      "corpus": "batch",
+      "type": "pay",
+      "what": "registration fee",
+      "cat": "Kanon",
+      "sub": "Gildengebuehr",
+      "level": "Kanon",
+      "row": "offer.registration",
+      "why": "Gildenkanon"
+    },
+    {
+      "id": "b17-rogue#19",
+      "corpus": "batch",
+      "type": "pay",
+      "what": "the days she can't work",
+      "cat": "freie Zahlung",
+      "sub": "Ausgleich/Anteil",
+      "level": "frei",
+      "row": null,
+      "why": "keine Ware: freie Zahlung"
+    },
+    {
+      "id": "b17-rogue#169",
+      "corpus": "batch",
+      "type": "buy",
+      "what": "a room for the night",
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b17-warrior#65",
+      "corpus": "batch",
+      "type": "buy",
+      "what": "a room with a bath and supper",
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b17-warrior#67",
+      "corpus": "batch",
+      "type": "buy",
+      "what": "a bath",
+      "cat": "Dienst",
+      "sub": "Bad",
+      "level": "Z",
+      "row": "svc.bath",
+      "why": ""
+    },
+    {
+      "id": "b17-warrior#67",
+      "corpus": "batch",
+      "type": "buy",
+      "what": "supper",
+      "cat": "Dienst",
+      "sub": "Mahlzeit",
+      "level": "Z",
+      "row": "svc.meal",
+      "why": ""
+    },
+    {
+      "id": "b17-warrior#265",
+      "corpus": "batch",
+      "type": "buy",
+      "what": "a room at the Wethered Ewe",
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b17-warrior#267",
+      "corpus": "batch",
+      "type": "buy",
+      "what": "the smaller back room for the night",
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b17-warrior#269",
+      "corpus": "batch",
+      "type": "buy",
+      "what": "the smaller back room for the night",
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b17-warrior#293",
+      "corpus": "batch",
+      "type": "buy",
+      "what": "a room for the night",
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b18-rogue#9",
+      "corpus": "batch",
+      "type": "pay",
+      "what": "Guild registration fee",
+      "cat": "Kanon",
+      "sub": "Gildengebuehr",
+      "level": "Kanon",
+      "row": "offer.registration",
+      "why": "Gildenkanon"
+    },
+    {
+      "id": "b18-rogue#85",
+      "corpus": "batch",
+      "type": "buy",
+      "what": "a room for the night",
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b18-rogue#131",
+      "corpus": "batch",
+      "type": "pay",
+      "what": "the slip correction fee",
+      "cat": "Dienst",
+      "sub": "sonstiger Dienst",
+      "level": "A",
+      "row": null,
+      "why": "Dienst ohne DEMO-Zeile"
+    },
+    {
+      "id": "b18-rogue#267",
+      "corpus": "batch",
+      "type": "buy",
+      "what": "a hammock in the drying loft",
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b18-rogue#315",
+      "corpus": "batch",
+      "type": "buy",
+      "what": "a room for the night",
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b18-warrior#175",
+      "corpus": "batch",
+      "type": "buy",
+      "what": "padding for the fitting",
+      "cat": "Standardware",
+      "sub": "Bedarf",
+      "level": "A",
+      "row": null,
+      "why": "keine Zeile, keine Klasse"
+    },
+    {
+      "id": "b18-warrior#227",
+      "corpus": "batch",
+      "type": "pay",
+      "what": "the stitching",
+      "cat": "Dienst",
+      "sub": "Heilung",
+      "level": "Z",
+      "row": "svc.treatment",
+      "why": ""
+    },
+    {
+      "id": "b18-warrior#233",
+      "corpus": "batch",
+      "type": "buy",
+      "what": "the starter sword",
+      "cat": "Unikat",
+      "sub": "kreative Ausruestung",
+      "level": "K",
+      "row": null,
+      "why": "kreative Ausruestung: Enginepreis nach Art (Erzaehlname und -preis gingen verloren)"
+    },
+    {
+      "id": "b18-warrior#259",
+      "corpus": "batch",
+      "type": "buy",
+      "what": "a room for the night",
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b19-mage#131",
+      "corpus": "batch",
+      "type": "buy",
+      "what": "stitching and packing my deep bite wound",
+      "cat": "Dienst",
+      "sub": "Heilung",
+      "level": "Z",
+      "row": "svc.treatment",
+      "why": ""
+    },
+    {
+      "id": "b19-mage#139",
+      "corpus": "batch",
+      "type": "buy",
+      "what": "a healing potion",
+      "cat": "Standardware",
+      "sub": "Trank",
+      "level": "Z",
+      "row": "restore.healing_potion",
+      "why": ""
+    },
+    {
+      "id": "b19-mage#141",
+      "corpus": "batch",
+      "type": "buy",
+      "what": "healing potion",
+      "cat": "Standardware",
+      "sub": "Trank",
+      "level": "Z",
+      "row": "restore.healing_potion",
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#75",
+      "corpus": "batch",
+      "type": "buy",
+      "what": "a bed for the night",
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#77",
+      "corpus": "batch",
+      "type": "buy",
+      "what": "a bed for the night and hot water for his leg",
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#157",
+      "corpus": "batch",
+      "type": "pay",
+      "what": null,
+      "cat": "freie Zahlung",
+      "sub": "Ausgleich/Anteil",
+      "level": "frei",
+      "row": null,
+      "why": "keine Ware: freie Zahlung"
+    },
+    {
+      "id": "b19-warrior#161",
+      "corpus": "batch",
+      "type": "buy",
+      "what": "a room for the night",
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#243",
+      "corpus": "batch",
+      "type": "buy",
+      "what": "a room for the night",
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#317",
+      "corpus": "batch",
+      "type": "pay",
+      "what": "the healing",
+      "cat": "Dienst",
+      "sub": "Heilung",
+      "level": "Z",
+      "row": "svc.treatment",
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#327",
+      "corpus": "batch",
+      "type": "buy",
+      "what": "a room for the night",
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#331",
+      "corpus": "batch",
+      "type": "buy",
+      "what": "breakfast",
+      "cat": "Dienst",
+      "sub": "Mahlzeit",
+      "level": "Z",
+      "row": "svc.meal",
+      "why": ""
+    },
+    {
+      "id": "ivo#31",
+      "corpus": "iib",
+      "type": "pay",
+      "what": "the afternoon's test lesson",
+      "cat": "Dienst",
+      "sub": "Unterricht",
+      "level": "Z",
+      "row": "svc.lesson",
+      "why": ""
+    },
+    {
+      "id": "U287b#47",
+      "corpus": "user",
+      "type": "pay",
+      "what": "the woodcutter's share of the boar contract, left here for him to collect",
+      "cat": "freie Zahlung",
+      "sub": "Ausgleich/Anteil",
+      "level": "frei",
+      "row": null,
+      "why": "keine Ware: freie Zahlung"
+    },
+    {
+      "id": "U30#57",
+      "corpus": "user",
+      "type": "buy",
+      "what": "a room and a bath",
+      "cat": "Dienst",
+      "sub": "Unterkunft",
+      "level": "Z",
+      "row": "svc.room_common",
+      "why": ""
+    }
+  ],
+  "ankauf": [
+    {
+      "id": "b16-rogue-sale#77",
+      "corpus": "batch",
+      "buyer": "npc.npcglassmere_guild_clerk",
+      "what": "F-Rank Otterhound Pelt",
+      "object": "obj.loot.otterhound.pelt.f",
+      "qty": 4,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b16-rogue-sale#77",
+      "corpus": "batch",
+      "buyer": "npc.npcglassmere_guild_clerk",
+      "what": "F-Rank Otterhound Fang",
+      "object": "obj.loot.otterhound.fang.f",
+      "qty": 9,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b17-mage#87",
+      "corpus": "batch",
+      "buyer": "npc.npcmarket_broker",
+      "what": "F-Rank Fen Adder Skin",
+      "object": "obj.loot.fen_adder.skin.f",
+      "qty": 5,
+      "known": true,
+      "covered": true,
+      "each": 5,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b17-mage#87",
+      "corpus": "batch",
+      "buyer": "npc.npcmarket_broker",
+      "what": "F-Rank Fen Adder Fang",
+      "object": "obj.loot.fen_adder.fang.f",
+      "qty": 9,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b17-mage#87",
+      "corpus": "batch",
+      "buyer": "npc.npcmarket_broker",
+      "what": "F-Rank Half-starved Yearling Wolf Pelt",
+      "object": "obj.loot.half_starved_yearling_wolf.pelt.f",
+      "qty": 2,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b17-mage#87",
+      "corpus": "batch",
+      "buyer": "npc.npcmarket_broker",
+      "what": "F-Rank Half-starved Yearling Wolf Fang",
+      "object": "obj.loot.half_starved_yearling_wolf.fang.f",
+      "qty": 3,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b17-rogue#25",
+      "corpus": "batch",
+      "buyer": "npc.marta",
+      "what": "F-Rank Banded Water Snake Skin",
+      "object": "obj.loot.banded_water_snake.skin.f",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 5,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b17-rogue#25",
+      "corpus": "batch",
+      "buyer": "npc.marta",
+      "what": "F-Rank Banded Water Snake Fang",
+      "object": "obj.loot.banded_water_snake.fang.f",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b17-rogue#161",
+      "corpus": "batch",
+      "buyer": "npc.doss",
+      "what": "F-Rank Bog Strider Chitin Plate",
+      "object": "obj.loot.bog_strider.chitin.f",
+      "qty": 27,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b17-rogue#165",
+      "corpus": "batch",
+      "buyer": "npc.doss",
+      "what": "F-Rank Bog Strider Venom Gland",
+      "object": "obj.loot.bog_strider.venom.f",
+      "qty": 4,
+      "known": false,
+      "covered": false,
+      "each": null,
+      "kinds": [],
+      "why": "Objekt nicht in den Ereignissen"
+    },
+    {
+      "id": "b17-rogue#223",
+      "corpus": "batch",
+      "buyer": "npc.marta",
+      "what": "F-Rank Glass Beetle Chitin Plate",
+      "object": "obj.loot.glass_beetle.chitin.f",
+      "qty": 6,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b17-rogue#223",
+      "corpus": "batch",
+      "buyer": "npc.marta",
+      "what": "F-Rank Glass Beetle Venom Gland",
+      "object": "obj.loot.glass_beetle.venom.f",
+      "qty": 2,
+      "known": false,
+      "covered": false,
+      "each": null,
+      "kinds": [],
+      "why": "Objekt nicht in den Ereignissen"
+    },
+    {
+      "id": "b17-warrior#133",
+      "corpus": "batch",
+      "buyer": "npc.npcalderwatch_clerk",
+      "what": "F-Rank Wolf Pelt",
+      "object": "obj.loot.wolf.pelt.f",
+      "qty": 5,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b17-warrior#133",
+      "corpus": "batch",
+      "buyer": "npc.npcalderwatch_clerk",
+      "what": "F-Rank Wolf Fang",
+      "object": "obj.loot.wolf.fang.f",
+      "qty": 9,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b18-warrior#37",
+      "corpus": "batch",
+      "buyer": "npc.harl_bexley",
+      "what": "F-Rank Banded Water Serpent Fang",
+      "object": "obj.loot.banded_water_serpent.fang.f",
+      "qty": 2,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b18-warrior#41",
+      "corpus": "batch",
+      "buyer": "npc.harl_bexley",
+      "what": "Starter Heavy Armor",
+      "object": "item.starter_heavy_armor",
+      "qty": 1,
+      "known": false,
+      "covered": false,
+      "each": null,
+      "kinds": [],
+      "why": "Objekt nicht in den Ereignissen"
+    },
+    {
+      "id": "b18-warrior#41",
+      "corpus": "batch",
+      "buyer": "npc.harl_bexley",
+      "what": "F-Rank Banded Water Serpent Skin",
+      "object": "obj.loot.banded_water_serpent.skin.f",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 5,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b18-warrior#163",
+      "corpus": "batch",
+      "buyer": "npc.npcpart_buyer",
+      "what": "F-Rank Tusked Quarry Boar Hide",
+      "object": "obj.loot.tusked_quarry_boar.hide.f",
+      "qty": 4,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b18-warrior#163",
+      "corpus": "batch",
+      "buyer": "npc.npcpart_buyer",
+      "what": "F-Rank Tusked Quarry Boar Tusk",
+      "object": "obj.loot.tusked_quarry_boar.tusk.f",
+      "qty": 5,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b18-warrior#163",
+      "corpus": "batch",
+      "buyer": "npc.npcpart_buyer",
+      "what": "F-Rank Grey Long-jawed Predator Pelt",
+      "object": "obj.loot.grey_long_jawed_predator.pelt.f",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b18-warrior#163",
+      "corpus": "batch",
+      "buyer": "npc.npcpart_buyer",
+      "what": "F-Rank Grey Long-jawed Predator Fang",
+      "object": "obj.loot.grey_long_jawed_predator.fang.f",
+      "qty": 2,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b18-warrior#165",
+      "corpus": "batch",
+      "buyer": "npc.npcpart_buyer",
+      "what": "F-Rank Tusked Quarry Boar Hide",
+      "object": "obj.loot.tusked_quarry_boar.hide.f",
+      "qty": 4,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b18-warrior#165",
+      "corpus": "batch",
+      "buyer": "npc.npcpart_buyer",
+      "what": "F-Rank Tusked Quarry Boar Tusk",
+      "object": "obj.loot.tusked_quarry_boar.tusk.f",
+      "qty": 5,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b18-warrior#165",
+      "corpus": "batch",
+      "buyer": "npc.npcpart_buyer",
+      "what": "F-Rank Grey Long-jawed Predator Pelt",
+      "object": "obj.loot.grey_long_jawed_predator.pelt.f",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b18-warrior#165",
+      "corpus": "batch",
+      "buyer": "npc.npcpart_buyer",
+      "what": "F-Rank Grey Long-jawed Predator Fang",
+      "object": "obj.loot.grey_long_jawed_predator.fang.f",
+      "qty": 2,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b18-warrior#255",
+      "corpus": "batch",
+      "buyer": "npc.harl_bexley",
+      "what": "F-Rank Banded Water Serpent Skin",
+      "object": "obj.loot.banded_water_serpent.skin.f.enc_t112",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 5,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b18-warrior#255",
+      "corpus": "batch",
+      "buyer": "npc.harl_bexley",
+      "what": "F-Rank Banded Water Serpent Fang",
+      "object": "obj.loot.banded_water_serpent.fang.f.enc_t112",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b18-warrior#315",
+      "corpus": "batch",
+      "buyer": "npc.harl_bexley",
+      "what": "F-Rank Tusked Quarry Boar Hide",
+      "object": "obj.loot.tusked_quarry_boar.hide.f.enc_t94",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b18-warrior#315",
+      "corpus": "batch",
+      "buyer": "npc.harl_bexley",
+      "what": "F-Rank Tusked Quarry Boar Hide",
+      "object": "obj.loot.tusked_quarry_boar.hide.f.enc_t123",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b18-warrior#315",
+      "corpus": "batch",
+      "buyer": "npc.harl_bexley",
+      "what": "F-Rank Tusked Quarry Boar Hide",
+      "object": "obj.loot.tusked_quarry_boar.hide.f.enc_t132",
+      "qty": 3,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b18-warrior#315",
+      "corpus": "batch",
+      "buyer": "npc.harl_bexley",
+      "what": "F-Rank Tusked Quarry Boar Tusk",
+      "object": "obj.loot.tusked_quarry_boar.tusk.f.enc_t94",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b18-warrior#315",
+      "corpus": "batch",
+      "buyer": "npc.harl_bexley",
+      "what": "F-Rank Tusked Quarry Boar Tusk",
+      "object": "obj.loot.tusked_quarry_boar.tusk.f.enc_t123",
+      "qty": 2,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b18-warrior#315",
+      "corpus": "batch",
+      "buyer": "npc.harl_bexley",
+      "what": "F-Rank Tusked Quarry Boar Tusk",
+      "object": "obj.loot.tusked_quarry_boar.tusk.f.enc_t132",
+      "qty": 2,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b19-mage#37",
+      "corpus": "batch",
+      "buyer": "npc.marta",
+      "what": "F-Rank Gaunt Wolf Pelt",
+      "object": "obj.loot.gaunt_wolf.pelt.f",
+      "qty": 2,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b19-mage#37",
+      "corpus": "batch",
+      "buyer": "npc.marta",
+      "what": "F-Rank Gaunt Wolf Fang",
+      "object": "obj.loot.gaunt_wolf.fang.f",
+      "qty": 3,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b19-mage#99",
+      "corpus": "batch",
+      "buyer": "npc.npcparts_buyer_blackgate",
+      "what": "F-Rank Otterhound Scale",
+      "object": "obj.loot.otterhound.scale.f",
+      "qty": 10,
+      "known": true,
+      "covered": true,
+      "each": 1,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b19-mage#99",
+      "corpus": "batch",
+      "buyer": "npc.npcparts_buyer_blackgate",
+      "what": "F-Rank Otterhound Tooth",
+      "object": "obj.loot.otterhound.tooth.f",
+      "qty": 7,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b19-rogue#47",
+      "corpus": "batch",
+      "buyer": "npc.npciron_scale_buyer",
+      "what": "F-Rank Grey Lynx Pelt",
+      "object": "obj.loot.grey_lynx.pelt.f",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 9,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b19-rogue#47",
+      "corpus": "batch",
+      "buyer": "npc.npciron_scale_buyer",
+      "what": "F-Rank Grey Lynx Claw",
+      "object": "obj.loot.grey_lynx.claw.f",
+      "qty": 3,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#89",
+      "corpus": "batch",
+      "buyer": "npc.npccounter_woman",
+      "what": "F-Rank Millpond Marsh Harrier Feather",
+      "object": "obj.loot.millpond_marsh_harrier.feather.f",
+      "qty": 4,
+      "known": true,
+      "covered": true,
+      "each": 1,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#89",
+      "corpus": "batch",
+      "buyer": "npc.npccounter_woman",
+      "what": "F-Rank Millpond Marsh Harrier Talon",
+      "object": "obj.loot.millpond_marsh_harrier.talon.f",
+      "qty": 2,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#107",
+      "corpus": "batch",
+      "buyer": "npc.npcthbuyer",
+      "what": "F-Rank Wild Boar Hide",
+      "object": "obj.loot.wild_boar.hide.f",
+      "qty": 2,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#107",
+      "corpus": "batch",
+      "buyer": "npc.npcthbuyer",
+      "what": "F-Rank Wild Boar Tusk",
+      "object": "obj.loot.wild_boar.tusk.f",
+      "qty": 2,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#167",
+      "corpus": "batch",
+      "buyer": "npc.dorn_fell",
+      "what": "F-Rank Wild Boar Hide",
+      "object": "obj.loot.wild_boar.hide.f.enc_t55",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#167",
+      "corpus": "batch",
+      "buyer": "npc.dorn_fell",
+      "what": "F-Rank Wild Boar Tusk",
+      "object": "obj.loot.wild_boar.tusk.f.enc_t55",
+      "qty": 2,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#167",
+      "corpus": "batch",
+      "buyer": "npc.dorn_fell",
+      "what": "F-Rank Wild Boar Hide",
+      "object": "obj.loot.wild_boar.hide.f.enc_t65",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#167",
+      "corpus": "batch",
+      "buyer": "npc.dorn_fell",
+      "what": "F-Rank Wild Boar Tusk",
+      "object": "obj.loot.wild_boar.tusk.f.enc_t65",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#319",
+      "corpus": "batch",
+      "buyer": "npc.npcsmith",
+      "what": "F-Rank Wild Boar Hide",
+      "object": "obj.loot.wild_boar.hide.f.enc_t82",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#319",
+      "corpus": "batch",
+      "buyer": "npc.npcsmith",
+      "what": "F-Rank Wild Boar Tusk",
+      "object": "obj.loot.wild_boar.tusk.f.enc_t82",
+      "qty": 2,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#319",
+      "corpus": "batch",
+      "buyer": "npc.npcsmith",
+      "what": "F-Rank Wild Boar Sow Hide",
+      "object": "obj.loot.wild_boar_sow.hide.f",
+      "qty": 2,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#319",
+      "corpus": "batch",
+      "buyer": "npc.npcsmith",
+      "what": "F-Rank Wild Boar Sow Tusk",
+      "object": "obj.loot.wild_boar_sow.tusk.f",
+      "qty": 2,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#319",
+      "corpus": "batch",
+      "buyer": "npc.npcsmith",
+      "what": "F-Rank Wild Boar Yearling Hide",
+      "object": "obj.loot.wild_boar_yearling.hide.f",
+      "qty": 2,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "b19-warrior#319",
+      "corpus": "batch",
+      "buyer": "npc.npcsmith",
+      "what": "F-Rank Wild Boar Yearling Tusk",
+      "object": "obj.loot.wild_boar_yearling.tusk.f",
+      "qty": 3,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "linn#29",
+      "corpus": "iib",
+      "buyer": "npc.glassmere_clerk",
+      "what": "F-Rank Slate Crow Feather",
+      "object": "obj.loot.slate_crow.feather.f",
+      "qty": 2,
+      "known": true,
+      "covered": true,
+      "each": 1,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "linn#29",
+      "corpus": "iib",
+      "buyer": "npc.glassmere_clerk",
+      "what": "F-Rank Slate Crow Talon",
+      "object": "obj.loot.slate_crow.talon.f",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U205#59",
+      "corpus": "user",
+      "buyer": "npc.npchide_buyer",
+      "what": "F-Rank Risen Bones Bone",
+      "object": "obj.loot.risen_bones.bone.f",
+      "qty": 3,
+      "known": true,
+      "covered": false,
+      "each": null,
+      "kinds": [],
+      "why": "Altdaten ohne value_gold (Kupferzeit)"
+    },
+    {
+      "id": "U205#59",
+      "corpus": "user",
+      "buyer": "npc.npchide_buyer",
+      "what": "F-Rank Risen Bones Grave Dust",
+      "object": "obj.loot.risen_bones.dust.f",
+      "qty": 1,
+      "known": true,
+      "covered": false,
+      "each": null,
+      "kinds": [],
+      "why": "Altdaten ohne value_gold (Kupferzeit)"
+    },
+    {
+      "id": "U205#59",
+      "corpus": "user",
+      "buyer": "npc.npchide_buyer",
+      "what": "F-Rank Restless Skeleton Bone",
+      "object": "obj.loot.restless_skeleton.bone.f",
+      "qty": 3,
+      "known": true,
+      "covered": false,
+      "each": null,
+      "kinds": [],
+      "why": "Altdaten ohne value_gold (Kupferzeit)"
+    },
+    {
+      "id": "U205#59",
+      "corpus": "user",
+      "buyer": "npc.npchide_buyer",
+      "what": "F-Rank Restless Skeleton Grave Dust",
+      "object": "obj.loot.restless_skeleton.dust.f",
+      "qty": 1,
+      "known": true,
+      "covered": false,
+      "each": null,
+      "kinds": [],
+      "why": "Altdaten ohne value_gold (Kupferzeit)"
+    },
+    {
+      "id": "U205#59",
+      "corpus": "user",
+      "buyer": "npc.npchide_buyer",
+      "what": "F-Rank Armoured Skeleton Bone",
+      "object": "obj.loot.armoured_skeleton.bone.f",
+      "qty": 1,
+      "known": true,
+      "covered": false,
+      "each": null,
+      "kinds": [],
+      "why": "Altdaten ohne value_gold (Kupferzeit)"
+    },
+    {
+      "id": "U287a#77",
+      "corpus": "user",
+      "buyer": "npc.exchange_buyer",
+      "what": "F-Rank Wolf Pelt",
+      "object": "obj.loot.wolf.pelt.f",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U287a#77",
+      "corpus": "user",
+      "buyer": "npc.exchange_buyer",
+      "what": "F-Rank Wolf Fang",
+      "object": "obj.loot.wolf.fang.f",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U287a#77",
+      "corpus": "user",
+      "buyer": "npc.exchange_buyer",
+      "what": "F-Rank Crystal Beetle Chitin Plate",
+      "object": "obj.loot.crystal_beetle.chitin.f",
+      "qty": 5,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U287a#77",
+      "corpus": "user",
+      "buyer": "npc.exchange_buyer",
+      "what": "F-Rank Glimmer Queen Trophy",
+      "object": "obj.reward.enct25.monglimmerdeep_grotto_c1_l1_e3.2",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 30,
+      "kinds": [
+        "general"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U287a#77",
+      "corpus": "user",
+      "buyer": "npc.exchange_buyer",
+      "what": "F-Rank Crystal Beetle Queen Chitin Plate",
+      "object": "obj.loot.crystal_beetle_queen.chitin.f",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U30#191",
+      "corpus": "user",
+      "buyer": "npc.hart_hide_shopkeeper",
+      "what": "F-Rank Wolf Pelt",
+      "object": "obj.loot.wolf.pelt.f",
+      "qty": 6,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U30#191",
+      "corpus": "user",
+      "buyer": "npc.hart_hide_shopkeeper",
+      "what": "F-Rank Wolf Fang",
+      "object": "obj.loot.wolf.fang.f",
+      "qty": 10,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U30#191",
+      "corpus": "user",
+      "buyer": "npc.hart_hide_shopkeeper",
+      "what": "F-Rank Restless Skeleton Bone",
+      "object": "obj.loot.restless_skeleton.bone.f",
+      "qty": 4,
+      "known": true,
+      "covered": true,
+      "each": 1,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U30#191",
+      "corpus": "user",
+      "buyer": "npc.hart_hide_shopkeeper",
+      "what": "F-Rank Armoured Skeleton Bone",
+      "object": "obj.loot.armoured_skeleton.bone.f",
+      "qty": 2,
+      "known": true,
+      "covered": true,
+      "each": 1,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U30#191",
+      "corpus": "user",
+      "buyer": "npc.hart_hide_shopkeeper",
+      "what": "F-Rank Boar Sounder Hide",
+      "object": "obj.loot.boar_sounder.hide.f",
+      "qty": 4,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U30#191",
+      "corpus": "user",
+      "buyer": "npc.hart_hide_shopkeeper",
+      "what": "F-Rank Boar Sounder Tusk",
+      "object": "obj.loot.boar_sounder.tusk.f",
+      "qty": 6,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U30#191",
+      "corpus": "user",
+      "buyer": "npc.hart_hide_shopkeeper",
+      "what": "F-Rank Boars Hide",
+      "object": "obj.loot.boars.hide.f",
+      "qty": 2,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U30#191",
+      "corpus": "user",
+      "buyer": "npc.hart_hide_shopkeeper",
+      "what": "F-Rank Boars Tusk",
+      "object": "obj.loot.boars.tusk.f",
+      "qty": 4,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U30#191",
+      "corpus": "user",
+      "buyer": "npc.hart_hide_shopkeeper",
+      "what": "F-Rank Restless Skeleton Grave Dust",
+      "object": "obj.loot.restless_skeleton.dust.f",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U30#191",
+      "corpus": "user",
+      "buyer": "npc.hart_hide_shopkeeper",
+      "what": "F-Rank Skeletal Gravekeeper Bone",
+      "object": "obj.loot.skeletal_gravekeeper.bone.f",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 1,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U30#191",
+      "corpus": "user",
+      "buyer": "npc.hart_hide_shopkeeper",
+      "what": "F-Rank Armoured Skeleton Grave Dust",
+      "object": "obj.loot.armoured_skeleton.dust.f",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U30#195",
+      "corpus": "user",
+      "buyer": "npc.hart_hide_shopkeeper",
+      "what": "F-Rank Wolf Pelt",
+      "object": "obj.loot.wolf.pelt.f",
+      "qty": 6,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U30#195",
+      "corpus": "user",
+      "buyer": "npc.hart_hide_shopkeeper",
+      "what": "F-Rank Wolf Fang",
+      "object": "obj.loot.wolf.fang.f",
+      "qty": 10,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U30#195",
+      "corpus": "user",
+      "buyer": "npc.hart_hide_shopkeeper",
+      "what": "F-Rank Restless Skeleton Bone",
+      "object": "obj.loot.restless_skeleton.bone.f",
+      "qty": 4,
+      "known": true,
+      "covered": true,
+      "each": 1,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U30#195",
+      "corpus": "user",
+      "buyer": "npc.hart_hide_shopkeeper",
+      "what": "F-Rank Armoured Skeleton Bone",
+      "object": "obj.loot.armoured_skeleton.bone.f",
+      "qty": 2,
+      "known": true,
+      "covered": true,
+      "each": 1,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U30#195",
+      "corpus": "user",
+      "buyer": "npc.hart_hide_shopkeeper",
+      "what": "F-Rank Armoured Skeleton Grave Dust",
+      "object": "obj.loot.armoured_skeleton.dust.f",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U30#195",
+      "corpus": "user",
+      "buyer": "npc.hart_hide_shopkeeper",
+      "what": "F-Rank Boar Sounder Hide",
+      "object": "obj.loot.boar_sounder.hide.f",
+      "qty": 4,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U30#195",
+      "corpus": "user",
+      "buyer": "npc.hart_hide_shopkeeper",
+      "what": "F-Rank Boar Sounder Tusk",
+      "object": "obj.loot.boar_sounder.tusk.f",
+      "qty": 6,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U30#195",
+      "corpus": "user",
+      "buyer": "npc.hart_hide_shopkeeper",
+      "what": "F-Rank Boars Hide",
+      "object": "obj.loot.boars.hide.f",
+      "qty": 2,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U30#195",
+      "corpus": "user",
+      "buyer": "npc.hart_hide_shopkeeper",
+      "what": "F-Rank Boars Tusk",
+      "object": "obj.loot.boars.tusk.f",
+      "qty": 4,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U30#195",
+      "corpus": "user",
+      "buyer": "npc.hart_hide_shopkeeper",
+      "what": "F-Rank Wolf Pelt",
+      "object": "obj.loot.wolf.pelt.f",
+      "qty": 6,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U30#195",
+      "corpus": "user",
+      "buyer": "npc.hart_hide_shopkeeper",
+      "what": "F-Rank Wolf Fang",
+      "object": "obj.loot.wolf.fang.f",
+      "qty": 10,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U30#195",
+      "corpus": "user",
+      "buyer": "npc.hart_hide_shopkeeper",
+      "what": "F-Rank Boar Sounder Hide",
+      "object": "obj.loot.boar_sounder.hide.f",
+      "qty": 4,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U30#195",
+      "corpus": "user",
+      "buyer": "npc.hart_hide_shopkeeper",
+      "what": "F-Rank Boar Sounder Tusk",
+      "object": "obj.loot.boar_sounder.tusk.f",
+      "qty": 6,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U30#195",
+      "corpus": "user",
+      "buyer": "npc.hart_hide_shopkeeper",
+      "what": "F-Rank Boars Hide",
+      "object": "obj.loot.boars.hide.f",
+      "qty": 2,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U30#195",
+      "corpus": "user",
+      "buyer": "npc.hart_hide_shopkeeper",
+      "what": "F-Rank Boars Tusk",
+      "object": "obj.loot.boars.tusk.f",
+      "qty": 4,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U32#65",
+      "corpus": "user",
+      "buyer": "npc.tradermarketdistrict",
+      "what": "F-Rank Gray Wolf Pelt",
+      "object": "obj.loot.gray_wolf.pelt.f",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U32#65",
+      "corpus": "user",
+      "buyer": "npc.tradermarketdistrict",
+      "what": "F-Rank Gray Wolf Fang",
+      "object": "obj.loot.gray_wolf.fang.f",
+      "qty": 2,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U33#73",
+      "corpus": "user",
+      "buyer": "npc.persshopkeeper_woman",
+      "what": "F-Rank Wolf Pelt",
+      "object": "obj.loot.wolf.pelt.f",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 6,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U33#73",
+      "corpus": "user",
+      "buyer": "npc.persshopkeeper_woman",
+      "what": "F-Rank Wolf Fang",
+      "object": "obj.loot.wolf.fang.f",
+      "qty": 3,
+      "known": true,
+      "covered": true,
+      "each": 2,
+      "kinds": [
+        "monster_parts",
+        "guild_exchange"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U33#73",
+      "corpus": "user",
+      "buyer": "npc.persshopkeeper_woman",
+      "what": "F-Rank Palisade Chief Trophy",
+      "object": "obj.reward.enct26.monmossback_warrens_c1_l1_e3.1",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 12,
+      "kinds": [
+        "general"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U33#79",
+      "corpus": "user",
+      "buyer": "npc.smith_young_man",
+      "what": "F-Rank Crude Goblin Scout Spear",
+      "object": "obj.loot.enc_t14.mon_mossback_warrens_c1_l1_e1_1.1",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 8,
+      "kinds": [
+        "smith"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U33#79",
+      "corpus": "user",
+      "buyer": "npc.smith_young_man",
+      "what": "F-Rank Crude Goblin Scout Knife",
+      "object": "obj.loot.enc_t14.mon_mossback_warrens_c1_l1_e1_3.2",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 8,
+      "kinds": [
+        "smith"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U33#79",
+      "corpus": "user",
+      "buyer": "npc.smith_young_man",
+      "what": "F-Rank Crude Goblin Warrior Knife",
+      "object": "obj.loot.enc_t20.mon_mossback_warrens_c1_l1_e2_1.1",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 8,
+      "kinds": [
+        "smith"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U33#79",
+      "corpus": "user",
+      "buyer": "npc.smith_young_man",
+      "what": "F-Rank Crude Goblin Warrior Knife",
+      "object": "obj.loot.enc_t20.mon_mossback_warrens_c1_l1_e2_2.2",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 8,
+      "kinds": [
+        "smith"
+      ],
+      "why": ""
+    },
+    {
+      "id": "U33#79",
+      "corpus": "user",
+      "buyer": "npc.smith_young_man",
+      "what": "F-Rank Goblin Chief Wood-axe",
+      "object": "obj.loot.enc_t26.mon_mossback_warrens_c1_l1_e3.1",
+      "qty": 1,
+      "known": true,
+      "covered": true,
+      "each": 8,
+      "kinds": [
+        "smith"
+      ],
+      "why": ""
+    }
+  ]
+}

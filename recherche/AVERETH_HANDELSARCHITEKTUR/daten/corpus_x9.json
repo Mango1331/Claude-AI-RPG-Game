@@ -1,0 +1,172 @@
+{
+  "experiment": "X9 Zuordnung NSC-Antworten",
+  "kriterium": ">= 90 % eindeutig -> Buchung nach accepted (synthese.md §6.e)",
+  "methode": "manuelle Annotation, Belege woertlich aus dem Korpus",
+  "ergebnis": {
+    "einheiten": 11,
+    "belege_gefunden": 11,
+    "zuordnung_Z": 7,
+    "zuordnung_Z_pct": 63.6,
+    "einwertig_W": 7,
+    "eindeutig_Z_und_W": 3,
+    "eindeutig_pct": 27.3,
+    "nur_antworten_auf_offenen_spielerzug": {
+      "n": 7,
+      "Z_und_W": 3,
+      "pct": 42.9
+    },
+    "grosszuegig": {
+      "regel": "veraltete Bezuege als korrektes no-op und Hauptantwort trotz Zusatzalternative als eindeutig gewertet",
+      "n": 11,
+      "eindeutig": 8,
+      "pct": 72.7
+    },
+    "urteil": "STOPP (27.3 % streng, 72.7 % grosszuegig < 90 %): strikte V2-Rueckfallregel (jede NSC-Antwort wird Vorschlag, Spieler stimmt zu)"
+  },
+  "einheiten": [
+    {
+      "fall": "T88",
+      "run": "U30",
+      "m": 192,
+      "anker": "Thirty-seven gold for all of it",
+      "bezug": "Anfrage M191 (11 Zeilen, Preis offen)",
+      "art": "Gegenangebot",
+      "Z": true,
+      "W": false,
+      "warum": "Antwort auf die eine Anfrage; aber zwei Folgen: 37 fuer alles ODER \"take back what you like and I'll pay for the rest\" zu Zeilenpreisen, deren Summe 40 ist, nicht 37",
+      "beleg": "\"Thirty-seven gold for all of it, one price, and I'd not go higher even if you sit here till the bells ring noon.",
+      "beleg_gefunden": true
+    },
+    {
+      "fall": "T88",
+      "run": "U30",
+      "m": 196,
+      "anker": "The whole lot at thirty-nine, or the flesh side at forty-two",
+      "bezug": "Spielerbitte M195 \"better terms\" (ersetzt Gebot 37)",
+      "art": "Gegenangebot",
+      "Z": true,
+      "W": false,
+      "warum": "zwei Alternativen (39 alles, 42 ohne Knochen/Staub) plus zurueckgenommene 40; ein Slot je Gegenpartei kann nur eine halten, M197 \"deal 39\" trifft dann je nach Wahl ins Leere",
+      "beleg": "\"The whole lot at thirty-nine, or the flesh side at forty-two and the bones back in your bag.",
+      "beleg_gefunden": true
+    },
+    {
+      "fall": "T88",
+      "run": "U30",
+      "m": 198,
+      "anker": "Thirty-nine it is, all of it",
+      "bezug": "Spielerannahme M197 \"39 to sell it all\" (A0: refused, he does not hold it)",
+      "art": "Bestaetigung",
+      "Z": false,
+      "W": true,
+      "warum": "bestaetigt die 39-Alternative; zuordenbar nur, wenn beide Alternativen aus M196 gehalten werden (Betragsabgleich), mit einem Slot nicht",
+      "abhaengig": "M196",
+      "beleg": "\"Thirty-nine it is, all of it.",
+      "beleg_gefunden": true
+    },
+    {
+      "fall": "L59",
+      "run": "linn",
+      "m": 30,
+      "anker": "Seven gold the lot",
+      "bezug": "Anfrage L59 (2 Federn, 1 Kralle)",
+      "art": "Gegenangebot",
+      "Z": true,
+      "W": true,
+      "warum": "eine Anfrage, ein Gesamtgebot 7 (Teilpreise 4+3 stimmen mit der Summe)",
+      "beleg": "Seven gold the lot, if you'd rather do it in one go.",
+      "beleg_gefunden": true
+    },
+    {
+      "fall": "L68",
+      "run": "linn",
+      "m": 34,
+      "anker": "this lot's still priced and waiting on your word",
+      "bezug": "keiner offen (Gebot 7 bei L61 angenommen und gebucht)",
+      "art": "veraltete Wiederholung",
+      "Z": false,
+      "W": true,
+      "warum": "bezieht sich auf einen geschlossenen Handel; mit einem Slot nicht zuordenbar, richtig waere no-op (A0 wies das Gebot ab)",
+      "beleg": "\"Mind, this lot's still priced and waiting on your word — seven gold, whenever you say yes or send it back.",
+      "beleg_gefunden": true
+    },
+    {
+      "fall": "L71",
+      "run": "linn",
+      "m": 36,
+      "anker": "Yours till you say otherwise",
+      "bezug": "keiner offen (Ware verkauft)",
+      "art": "veraltete Besitzaussage",
+      "Z": false,
+      "W": true,
+      "warum": "behauptet Besitz des Spielers an verkaufter Ware; kein Vorschlag, aber A0 verschob die Ware (B03)",
+      "beleg": "Yours till you say otherwise.",
+      "beleg_gefunden": true
+    },
+    {
+      "fall": "I47",
+      "run": "ivo",
+      "m": 30,
+      "anker": "One copper now if you want the afternoon",
+      "bezug": "Preisfrage I47 (kein Befehl; in V2 Anfrage)",
+      "art": "Angebot",
+      "Z": true,
+      "W": true,
+      "warum": "eine Frage, ein Angebot (1 Kupfer + Mitarbeit); Kupfer statt Gold ist ein Waehrungsfehler, keine Zuordnungsfrage",
+      "beleg": "\"One copper now if you want the afternoon.",
+      "beleg_gefunden": true
+    },
+    {
+      "fall": "I52",
+      "run": "ivo",
+      "m": 32,
+      "anker": "Copper, or the door",
+      "bezug": "Spielervorschlag I52 pay 1 Gold (Zahlungskarte offen)",
+      "art": "Ablehnung",
+      "Z": true,
+      "W": true,
+      "warum": "lehnt den einen offenen Vorschlag ab und wiederholt die eigenen Bedingungen",
+      "beleg": "\"Copper, or the door.",
+      "beleg_gefunden": true
+    },
+    {
+      "fall": "U32",
+      "run": "U32",
+      "m": 64,
+      "anker": "Fifty the whole take",
+      "bezug": "keiner (Spieler: go \"look to sell my loot\"; Erzaehler legt die Ware hin)",
+      "art": "Angebot ungefragt",
+      "Z": true,
+      "W": false,
+      "warum": "neues Angebot ohne offenen Vorschlag; drei Stufen (20 / 30 / 50); A0 wies es ab (no_action_anchor)",
+      "beleg": "Fifty the whole take, and I'm not rich for it, mind.",
+      "beleg_gefunden": true
+    },
+    {
+      "fall": "U32",
+      "run": "U32",
+      "m": 66,
+      "anker": "Eighteen gold the lot, for the wolf goods alone",
+      "bezug": "Anfrage M65 (Pelz + 2 Zaehne)",
+      "art": "Gegenangebot",
+      "Z": true,
+      "W": false,
+      "warum": "Antwort auf die Anfrage ist 18; dazu Alternative 48 fuer alles bzw. 30 fuer Knochen/Staub ausserhalb der Anfrage",
+      "beleg": "Eighteen gold the lot, for the wolf goods alone.",
+      "beleg_gefunden": true
+    },
+    {
+      "fall": "U32",
+      "run": "U32",
+      "m": 68,
+      "anker": "my thirty stands till you're back this way",
+      "bezug": "keiner offen (18 angenommen; 30/48 nie gehalten)",
+      "art": "Fortbestand einer Alternative",
+      "Z": false,
+      "W": true,
+      "warum": "verweist auf eine Alternative, die kein Slot hielt; mit einem Slot nicht zuordenbar",
+      "beleg": "Or my thirty stands till you're back this way.",
+      "beleg_gefunden": true
+    }
+  ]
+}

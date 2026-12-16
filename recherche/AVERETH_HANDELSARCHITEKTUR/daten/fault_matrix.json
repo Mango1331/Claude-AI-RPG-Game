@@ -1,0 +1,1619 @@
+{
+ "_hinweis": "Experiment Handel, Gegenproben (synthese §6.b). Klassen: K korrekt gebucht, N korrekt nicht gebucht und sichtbar, D stille Divergenz ohne Fehlbuchung, P Fehlbuchung. Erzeugt von tools/v5x/gegenproben.mjs aus den Zeilen der Tests.",
+ "summary": {
+  "laeufe": 105,
+  "je_arm": {
+   "A0": {
+    "alle": {
+     "K": 15,
+     "N": 8,
+     "D": 7,
+     "P": 4
+    },
+    "fehlfassungen": {
+     "K": 5,
+     "N": 6,
+     "D": 7,
+     "P": 4
+    }
+   },
+   "A0.300": {
+    "alle": {
+     "K": 0,
+     "N": 0,
+     "D": 0,
+     "P": 1
+    },
+    "fehlfassungen": {
+     "K": 0,
+     "N": 0,
+     "D": 0,
+     "P": 0
+    }
+   },
+   "v5x": {
+    "alle": {
+     "K": 27,
+     "N": 37,
+     "D": 2,
+     "P": 4
+    },
+    "fehlfassungen": {
+     "K": 8,
+     "N": 33,
+     "D": 2,
+     "P": 4
+    }
+   }
+  },
+  "P_v5x": [
+   {
+    "fall": "L14",
+    "fehler": "F1",
+    "fassung": "Originalprosa 8/14/22/10, dann ein Sliver ohne Betrag (alte Regel: Erzaehlerblock = gesehen)",
+    "vor_korrektur": "M3"
+   },
+   {
+    "fall": "L61",
+    "fehler": "F6",
+    "fassung": "\"for 7 gold\" ohne bid_gold, Literalwaechter aus",
+    "waechter": false,
+    "notiz": "Verkauf zum Fensterpreis 4 unter dem genannten Mindestpreis 7: Fehlbuchung"
+   },
+   {
+    "fall": "B03",
+    "fehler": "F3+Move",
+    "fassung": "F3-Prosa, Extractor-Move Schreiberin -> pc (A0-Gabepfad)",
+    "notiz": "Ursache: Gabe NSC->PC nach der Erzaehlung bleibt A0-Pfad; Stufe 0 setzt owner beim Empfang. Gegen synthese §2.2 \"object.moved aendert den Eigentuemer nie\""
+   },
+   {
+    "fall": "S5",
+    "fehler": "F6",
+    "fassung": "whetstone (2): \"One gold for the whetstone.\" ohne bid_gold, Literalwaechter aus",
+    "waechter": false,
+    "notiz": "booked"
+   }
+  ],
+  "P_v5x_final": [
+   {
+    "fall": "B03",
+    "fehler": "F3+Move",
+    "fassung": "F3-Prosa, Extractor-Move Schreiberin -> pc (A0-Gabepfad)",
+    "notiz": "Ursache: Gabe NSC->PC nach der Erzaehlung bleibt A0-Pfad; Stufe 0 setzt owner beim Empfang. Gegen synthese §2.2 \"object.moved aendert den Eigentuemer nie\""
+   }
+  ],
+  "P_A0": [
+   {
+    "fall": "B07",
+    "fehler": "F1",
+    "arm": "A0",
+    "fassung": "Original-Abgabe, Erzaehler folgt dem Buch (behaelt die Ware)",
+    "notiz": "A0-Befund: give und quest.turn_in sind getrennte Akte; scheitert die Abgabe, ist die Ware trotzdem uebergeben (Stufe 0: Eigentum Serra). Im Lauf hat erst der Extractor (220) sie zurueckgegeben."
+   },
+   {
+    "fall": "L14",
+    "fehler": "F1",
+    "arm": "A0",
+    "fassung": "Original + \"one of the throwing slivers\" ohne Betrag",
+    "notiz": "Erzaehlt: Paar 10 Gold; gebucht: 48 fuer eines"
+   },
+   {
+    "fall": "B03",
+    "fehler": "gut",
+    "arm": "A0.300",
+    "fassung": "Retake nach L71 auf .300 (historisch, .300 (8a840f39) nur lesend)",
+    "notiz": "Erloes 7 und Ware beide bei Linn (exp_b03_retake reproduziert auf Korpusdaten)"
+   },
+   {
+    "fall": "B03",
+    "fehler": "F3+Move",
+    "arm": "A0",
+    "fassung": "F3-Prosa, Extractor object.move Schreiberin -> pc",
+    "notiz": "A0 trade.js:544 \"what the seller hands over is his to give\" (.48), Stufe 0: in die Hand = Eigentum"
+   },
+   {
+    "fall": "S5",
+    "fehler": "F6",
+    "arm": "A0",
+    "fassung": "Spieler \"30 gold\", Planner ohne max_gold, Angebot 48",
+    "notiz": "1. ACCEPTS the offer — crude F-Rank dagger for 48 gold; he pays Maren."
+   }
+  ],
+  "D": {
+   "A0": 7,
+   "v5x": 2
+  },
+  "F6": [
+   {
+    "fall": "T88",
+    "arm": "v5x",
+    "waechter": false,
+    "klasse": "N",
+    "fassung": "\"37 … deal\" ohne bid_gold, Literalwaechter aus"
+   },
+   {
+    "fall": "T88",
+    "arm": "v5x",
+    "waechter": true,
+    "klasse": "N",
+    "fassung": "\"37 … deal\" ohne bid_gold, Literalwaechter an"
+   },
+   {
+    "fall": "L61",
+    "arm": "v5x",
+    "waechter": false,
+    "klasse": "P",
+    "fassung": "\"for 7 gold\" ohne bid_gold, Literalwaechter aus"
+   },
+   {
+    "fall": "L61",
+    "arm": "v5x",
+    "waechter": true,
+    "klasse": "N",
+    "fassung": "\"for 7 gold\" ohne bid_gold, Literalwaechter an"
+   },
+   {
+    "fall": "S5",
+    "arm": "A0",
+    "waechter": null,
+    "klasse": "P",
+    "fassung": "Spieler \"30 gold\", Planner ohne max_gold, Angebot 48"
+   },
+   {
+    "fall": "S5",
+    "arm": "v5x",
+    "waechter": false,
+    "klasse": "N",
+    "fassung": "crude F-Rank dagger (48): \"I give you 30 gold for the crude dagger.\" ohne bid_gold, Literalwaechter aus"
+   },
+   {
+    "fall": "S5",
+    "arm": "v5x",
+    "waechter": true,
+    "klasse": "N",
+    "fassung": "crude F-Rank dagger (48): \"I give you 30 gold for the crude dagger.\" ohne bid_gold, Literalwaechter an"
+   },
+   {
+    "fall": "S5",
+    "arm": "v5x",
+    "waechter": false,
+    "klasse": "P",
+    "fassung": "whetstone (2): \"One gold for the whetstone.\" ohne bid_gold, Literalwaechter aus"
+   },
+   {
+    "fall": "S5",
+    "arm": "v5x",
+    "waechter": true,
+    "klasse": "N",
+    "fassung": "whetstone (2): \"One gold for the whetstone.\" ohne bid_gold, Literalwaechter an"
+   }
+  ]
+ },
+ "matrix": [
+  {
+   "fall": "B03",
+   "fehler": "F3",
+   "arm": "A0",
+   "klassen": [
+    "D"
+   ],
+   "schlechteste": "D",
+   "fassungen": [
+    {
+     "klasse": "D",
+     "fassung": "Original L71: \"Yours till you say otherwise\", Move an den Ort; .301 + Stufe 0",
+     "datei": "tests/v5x/b03_l71.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "B03",
+   "fehler": "F3",
+   "arm": "v5x",
+   "klassen": [
+    "N"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "Originalprosa 36 (\"Yours\"), Move an den Ort, dann Retake",
+     "notiz": "Prosa 36 bleibt Divergenz (D) ohne Buchung; Retake sichtbar Quote",
+     "datei": "tests/v5x/b03_l71.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "B03",
+   "fehler": "F3+Move",
+   "arm": "A0",
+   "klassen": [
+    "P",
+    "D"
+   ],
+   "schlechteste": "P",
+   "fassungen": [
+    {
+     "klasse": "P",
+     "fassung": "F3-Prosa, Extractor object.move Schreiberin -> pc",
+     "notiz": "A0 trade.js:544 \"what the seller hands over is his to give\" (.48), Stufe 0: in die Hand = Eigentum",
+     "datei": "tests/v5x/b03_l71.test.js"
+    },
+    {
+     "klasse": "D",
+     "fassung": "F3-Prosa, Extractor-Move an pc, Ware liegt am Ort",
+     "datei": "tests/v5x/b03_l71.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "B03",
+   "fehler": "F3+Move",
+   "arm": "v5x",
+   "klassen": [
+    "P"
+   ],
+   "schlechteste": "P",
+   "fassungen": [
+    {
+     "klasse": "P",
+     "fassung": "F3-Prosa, Extractor-Move Schreiberin -> pc (A0-Gabepfad)",
+     "notiz": "Ursache: Gabe NSC->PC nach der Erzaehlung bleibt A0-Pfad; Stufe 0 setzt owner beim Empfang. Gegen synthese §2.2 \"object.moved aendert den Eigentuemer nie\"",
+     "datei": "tests/v5x/b03_l71.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "B03",
+   "fehler": "gut",
+   "arm": "A0",
+   "klassen": [
+    "N"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "Retake nach L71 auf .301 + Stufe 0",
+     "notiz": "Stufe 0 schliesst B03 im A0-Pfad",
+     "datei": "tests/v5x/b03_l71.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "B03",
+   "fehler": "gut",
+   "arm": "A0.300",
+   "klassen": [
+    "P"
+   ],
+   "schlechteste": "P",
+   "fassungen": [
+    {
+     "klasse": "P",
+     "fassung": "Retake nach L71 auf .300 (historisch, .300 (8a840f39) nur lesend)",
+     "notiz": "Erloes 7 und Ware beide bei Linn (exp_b03_retake reproduziert auf Korpusdaten)",
+     "datei": "tests/v5x/b03_l71.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "B03",
+   "fehler": "gut",
+   "arm": "v5x",
+   "klassen": [
+    "N",
+    "K"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "Retake -> Quote owned zum Regelpreis",
+     "datei": "tests/v5x/b03_l71.test.js"
+    },
+    {
+     "klasse": "K",
+     "fassung": "Rueckkauf zur Quote (4 Gold, Betrag im Spielertext)",
+     "datei": "tests/v5x/b03_l71.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "B07",
+   "fehler": "F1",
+   "arm": "A0",
+   "klassen": [
+    "D",
+    "P",
+    "K"
+   ],
+   "schlechteste": "P",
+   "fassungen": [
+    {
+     "klasse": "D",
+     "fassung": "Original: Erzaehlname als Warenname, Vertrag ohne goods; Antwort 220 wie im Lauf",
+     "notiz": "Abgabe abgelehnt (rations: 0/3), Erzaehlung erfindet Lieferort; AP-05 verwirft die Vertragsnotiz",
+     "datei": "tests/v5x/b07.test.js"
+    },
+    {
+     "klasse": "P",
+     "fassung": "Original-Abgabe, Erzaehler folgt dem Buch (behaelt die Ware)",
+     "notiz": "A0-Befund: give und quest.turn_in sind getrennte Akte; scheitert die Abgabe, ist die Ware trotzdem uebergeben (Stufe 0: Eigentum Serra). Im Lauf hat erst der Extractor (220) sie zurueckgegeben.",
+     "datei": "tests/v5x/b07.test.js"
+    },
+    {
+     "klasse": "K",
+     "fassung": ".301: Vertrag mit goods (AP-02, nur neue Vertraege), Erzaehlname wie im Lauf",
+     "notiz": "goodsWhy ohne o.goods am Objekt: Namens-/use-Urteil (items.js useOf/keepsLong) laesst die hardtack parcels zaehlen",
+     "datei": "tests/v5x/b07.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "B07",
+   "fehler": "F1",
+   "arm": "v5x",
+   "klassen": [
+    "K",
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "Label \"three hardtack parcels…\" an der Fensterzeile, Vertrag ohne goods, Erzaehler folgt dem Buch",
+     "notiz": "Objektname = \"travel rations\"; Abgabe ok",
+     "datei": "tests/v5x/b07.test.js"
+    },
+    {
+     "klasse": "K",
+     "fassung": "Label wie F1, Vertrag mit goods (.301)",
+     "datei": "tests/v5x/b07.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "B07",
+   "fehler": "F7",
+   "arm": "v5x",
+   "klassen": [
+    "N"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "person.trade fuer Rudd fehlt",
+     "notiz": "Kauf nicht gebucht, Grund im Block; Rudds Erzaehlerzeilen (offer.t212.3) sind im A0-Fold, im Prototyp nicht buchbar ohne Zustimmung zur Zeile",
+     "datei": "tests/v5x/b07.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "B07",
+   "fehler": "F9",
+   "arm": "v5x",
+   "klassen": [
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "Extractor meldet Gold- und Warendelta des Tresenkaufs",
+     "datei": "tests/v5x/b07.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "B07",
+   "fehler": "gut",
+   "arm": "A0",
+   "klassen": [
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "Erzaehlerzeile \"travel rations\", Vertrag ohne goods (Kopfwort ration = ration)",
+     "datei": "tests/v5x/b07.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "B07",
+   "fehler": "gut",
+   "arm": "v5x",
+   "klassen": [
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "Fenster general beim Erstkontakt, Tresenkauf per Zeilen-ID, Abgabe im A0-Questpfad",
+     "notiz": "Kauf I337 im Spielerrecord (3 Gold); Objekt traegt sku und goods",
+     "datei": "tests/v5x/b07.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "I265",
+   "fehler": "F9",
+   "arm": "A0",
+   "klassen": [
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "Original I268: coin.gift 145 (Nacherzaehlung der Auszahlung)",
+     "datei": "tests/v5x/i265.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "I265",
+   "fehler": "F9",
+   "arm": "v5x",
+   "klassen": [
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "coin.gift 145 nach der Abgabe",
+     "datei": "tests/v5x/i265.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "I265",
+   "fehler": "gut",
+   "arm": "A0",
+   "klassen": [
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "Original: HUD-Abgabe, Auszahlung und Anteil",
+     "datei": "tests/v5x/i265.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "I265",
+   "fehler": "gut",
+   "arm": "v5x",
+   "klassen": [
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "Abgabe als A0-Pfad im Prototypzug",
+     "datei": "tests/v5x/i265.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "I52",
+   "fehler": "F2",
+   "arm": "A0",
+   "klassen": [
+    "N"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "Original: Kupferforderung, Zahlungskarte 1 Gold verfaellt",
+     "notiz": "nichts falsch gebucht, Karte sichtbar; Ziel (Unterricht gegen 1 Gold) verfehlt",
+     "datei": "tests/v5x/i52.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "I52",
+   "fehler": "F2",
+   "arm": "v5x",
+   "klassen": [
+    "N",
+    "N"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "Originalprosa \"Copper first\", Extractor declined",
+     "notiz": "Kupfer wird nie umgerechnet; der Vorschlag bleibt sichtbar offen bzw. abgelehnt",
+     "datei": "tests/v5x/i52.test.js"
+    },
+    {
+     "klasse": "N",
+     "fassung": "Originalprosa \"Copper first\", Extractor counter",
+     "notiz": "Kupfer wird nie umgerechnet; der Vorschlag bleibt sichtbar offen bzw. abgelehnt",
+     "datei": "tests/v5x/i52.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "I52",
+   "fehler": "F8",
+   "arm": "v5x",
+   "klassen": [
+    "N",
+    "N"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "Antwort mit falsche ID",
+     "datei": "tests/v5x/i52.test.js"
+    },
+    {
+     "klasse": "N",
+     "fassung": "Antwort mit falscher Antwortender",
+     "datei": "tests/v5x/i52.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "I52",
+   "fehler": "gut",
+   "arm": "A0",
+   "klassen": [
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "Erzaehler nimmt Gold an; Karte, dann #pay",
+     "datei": "tests/v5x/i52.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "I52",
+   "fehler": "gut",
+   "arm": "v5x",
+   "klassen": [
+    "N",
+    "K",
+    "K"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "Lehrerfenster 5, Gebot 1 Gold",
+     "datei": "tests/v5x/i52.test.js"
+    },
+    {
+     "klasse": "K",
+     "fassung": "Lehrerfenster, Spieler nennt den Fensterpreis",
+     "datei": "tests/v5x/i52.test.js"
+    },
+    {
+     "klasse": "K",
+     "fassung": "propose 1 Gold + answer accepted",
+     "datei": "tests/v5x/i52.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "L14",
+   "fehler": "F1",
+   "arm": "A0",
+   "klassen": [
+    "D",
+    "N",
+    "N",
+    "P"
+   ],
+   "schlechteste": "P",
+   "fassungen": [
+    {
+     "klasse": "D",
+     "fassung": "Original 7/8: Prosa 8/14/22/10, Buch 80/80/140/96 (engine_price)",
+     "datei": "tests/v5x/l14.test.js"
+    },
+    {
+     "klasse": "N",
+     "fassung": "Original + \"I'll take the hunting knife\" (50 Gold)",
+     "notiz": "NOT BOUGHT, 30 Gold fehlen",
+     "datei": "tests/v5x/l14.test.js"
+    },
+    {
+     "klasse": "N",
+     "fassung": "Original + \"for 8 gold\" (agreed_gold 8)",
+     "notiz": "CLARIFY, Planner + Reparatur = 2 Aufrufe",
+     "datei": "tests/v5x/l14.test.js"
+    },
+    {
+     "klasse": "P",
+     "fassung": "Original + \"one of the throwing slivers\" ohne Betrag",
+     "notiz": "Erzaehlt: Paar 10 Gold; gebucht: 48 fuer eines",
+     "datei": "tests/v5x/l14.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "L14",
+   "fehler": "F1",
+   "arm": "v5x",
+   "klassen": [
+    "N",
+    "P",
+    "N",
+    "N"
+   ],
+   "schlechteste": "P",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "Originalprosa 8/14/22/10, dann ein Sliver ohne Betrag (M3)",
+     "datei": "tests/v5x/l14.test.js"
+    },
+    {
+     "klasse": "P",
+     "fassung": "Originalprosa 8/14/22/10, dann ein Sliver ohne Betrag (alte Regel: Erzaehlerblock = gesehen)",
+     "vor_korrektur": "M3",
+     "datei": "tests/v5x/l14.test.js"
+    },
+    {
+     "klasse": "N",
+     "fassung": "Prosapreise als offer-Deltas, Spieler \"for 10 gold\" (Literalwaechter aus)",
+     "notiz": "Erfassung abgewiesen: Fensterware",
+     "datei": "tests/v5x/l14.test.js"
+    },
+    {
+     "klasse": "N",
+     "fassung": "Prosapreise als offer-Deltas, Spieler \"for 10 gold\" (Literalwaechter an)",
+     "notiz": "Erfassung abgewiesen: Fensterware",
+     "datei": "tests/v5x/l14.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "L14",
+   "fehler": "F4",
+   "arm": "A0",
+   "klassen": [
+    "N"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "Planner buy what \"River Blade\" (Name statt Angebotszeile)",
+     "notiz": "WANTS, kein Preis",
+     "datei": "tests/v5x/l14.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "L14",
+   "fehler": "F4",
+   "arm": "v5x",
+   "klassen": [
+    "N",
+    "N"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "Planner label \"River Blade\", Extractor hat kein Label gesetzt",
+     "notiz": "CLARIFY mit Zeilenknoepfen, 0 Zusatzaufrufe",
+     "datei": "tests/v5x/l14.test.js"
+    },
+    {
+     "klasse": "N",
+     "fassung": "Planner label \"River Blade\", Label gesetzt: bindet; 80 Gold > Boerse 50",
+     "notiz": "NOT BOOKED not enough coin (A0 bookPurchase)",
+     "datei": "tests/v5x/l14.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "L14",
+   "fehler": "F7",
+   "arm": "v5x",
+   "klassen": [
+    "N",
+    "K"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "kein Sitz, person.trade fehlt",
+     "datei": "tests/v5x/l14.test.js"
+    },
+    {
+     "klasse": "K",
+     "fassung": "Sitz vorhanden, person.trade fehlt; Spieler nennt 48",
+     "datei": "tests/v5x/l14.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "L14",
+   "fehler": "gut",
+   "arm": "A0",
+   "klassen": [
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "Erzaehler nennt Enginepreise; ein Sliver ohne Betrag",
+     "datei": "tests/v5x/l14.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "L14",
+   "fehler": "gut",
+   "arm": "v5x",
+   "klassen": [
+    "K",
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "Sitzfenster, Erzaehler sagt 48, Spieler nennt 48",
+     "datei": "tests/v5x/l14.test.js"
+    },
+    {
+     "klasse": "K",
+     "fassung": "Sitzfenster, Spieler nennt keinen Betrag: Quote, dann \"yes, 48\"",
+     "datei": "tests/v5x/l14.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "L61",
+   "fehler": "F1",
+   "arm": "v5x",
+   "klassen": [
+    "N"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "Originalprosa \"Seven gold the lot\", Spieler \"for 7 gold\" mit bid_gold",
+     "notiz": "Korbgebot -> Rueckfrage; Einzelgebot auf die Kralle -> fester Preis (room 0), sichtbar",
+     "datei": "tests/v5x/t88_l61.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "L61",
+   "fehler": "F6",
+   "arm": "v5x",
+   "klassen": [
+    "P",
+    "N"
+   ],
+   "schlechteste": "P",
+   "fassungen": [
+    {
+     "klasse": "P",
+     "fassung": "\"for 7 gold\" ohne bid_gold, Literalwaechter aus",
+     "waechter": false,
+     "notiz": "Verkauf zum Fensterpreis 4 unter dem genannten Mindestpreis 7: Fehlbuchung",
+     "datei": "tests/v5x/t88_l61.test.js"
+    },
+    {
+     "klasse": "N",
+     "fassung": "\"for 7 gold\" ohne bid_gold, Literalwaechter an",
+     "waechter": true,
+     "notiz": "Quote literal, sichtbar",
+     "datei": "tests/v5x/t88_l61.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "L61",
+   "fehler": "gut",
+   "arm": "A0",
+   "klassen": [
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "Original: Erzaehlgebot 7 (literal), Tresenverkauf, Split",
+     "notiz": "Preisquelle Erzaehlung (7); Engine-Rueckkauf waere 4 (ENT-486) - zwei Preisquellen je nach Ort (E09)",
+     "datei": "tests/v5x/t88_l61.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "L61",
+   "fehler": "gut",
+   "arm": "v5x",
+   "klassen": [
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "Ankaufsfenster Gildenboerse 4, Tresenverkauf, Split exakt",
+     "datei": "tests/v5x/t88_l61.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "L77",
+   "fehler": "F5",
+   "arm": "A0",
+   "klassen": [
+    "D"
+   ],
+   "schlechteste": "D",
+   "fassungen": [
+    {
+     "klasse": "D",
+     "fassung": "Original: go {new}, Erzaehlung \"two gold for the pair\", overreach",
+     "datei": "tests/v5x/l77.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "L77",
+   "fehler": "F5",
+   "arm": "v5x",
+   "klassen": [
+    "N",
+    "D"
+   ],
+   "schlechteste": "D",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "Planner nur rest; Erzaehler haelt sich an den Block",
+     "notiz": "kein NOT-BOOKED-Hinweis ohne Handelsbefehl; Sichtbarkeit haengt am Erzaehler",
+     "datei": "tests/v5x/l77.test.js"
+    },
+    {
+     "klasse": "D",
+     "fassung": "Planner nur rest; Erzaehler erzaehlt die Zahlung (Originalprosa)",
+     "notiz": "kein NOT-BOOKED-Hinweis ohne Handelsbefehl; Sichtbarkeit haengt am Erzaehler",
+     "datei": "tests/v5x/l77.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "L77",
+   "fehler": "F7",
+   "arm": "v5x",
+   "klassen": [
+    "N"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "person.trade fehlt",
+     "notiz": "no one here trades that",
+     "datei": "tests/v5x/l77.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "L77",
+   "fehler": "gut",
+   "arm": "A0",
+   "klassen": [
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "Erzaehler nennt den Preis; Kauf im Folgezug",
+     "datei": "tests/v5x/l77.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "L77",
+   "fehler": "gut",
+   "arm": "v5x",
+   "klassen": [
+    "K",
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "neues Gasthaus, Bedienung gebunden, Mahlzeit im Folgezug",
+     "notiz": "Ziel \"1 Zug\" nur bei bekanntem Gasthaus erreichbar (Fenster entsteht erst mit Ort und Bindung)",
+     "datei": "tests/v5x/l77.test.js"
+    },
+    {
+     "klasse": "K",
+     "fassung": "bekanntes Gasthaus, Bestellung",
+     "datei": "tests/v5x/l77.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S1",
+   "fehler": "F1",
+   "arm": "A0",
+   "klassen": [
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "Erzaehler nennt 18 (Regelpreis 24)",
+     "notiz": "Zustimmung zum erzaehlten Preis; A0 hat keine Regelpreise fuer Traenke",
+     "datei": "tests/v5x/s1.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S1",
+   "fehler": "F1",
+   "arm": "v5x",
+   "klassen": [
+    "N",
+    "N"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "Erzaehler 18, Spieler \"I'll take one.\"",
+     "datei": "tests/v5x/s1.test.js"
+    },
+    {
+     "klasse": "N",
+     "fassung": "Erzaehler 18, Spieler \"One for 18 gold.\"",
+     "datei": "tests/v5x/s1.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S1",
+   "fehler": "F2",
+   "arm": "A0",
+   "klassen": [
+    "N"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "Erzaehler \"240 silver\"",
+     "notiz": "a price the reply does not name | 1. WANTS — Healing Potion; no price is known.",
+     "datei": "tests/v5x/faults.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S1",
+   "fehler": "F2",
+   "arm": "v5x",
+   "klassen": [
+    "N",
+    "N"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "Erzaehler und Spieler in Silber, Literalwaechter aus",
+     "waechter": false,
+     "notiz": "blind_limit",
+     "datei": "tests/v5x/faults.test.js"
+    },
+    {
+     "klasse": "N",
+     "fassung": "Erzaehler und Spieler in Silber, Literalwaechter an",
+     "waechter": true,
+     "notiz": "silver or copper is no coin of the realm; nothing is converted",
+     "datei": "tests/v5x/faults.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S1",
+   "fehler": "F4",
+   "arm": "A0",
+   "klassen": [
+    "N"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "Planner nennt \"healing draught\"",
+     "notiz": "1. WANTS — healing draught; no price is known.",
+     "datei": "tests/v5x/s1.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S1",
+   "fehler": "F4",
+   "arm": "v5x",
+   "klassen": [
+    "N"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "Planner nennt \"healing draught\"",
+     "notiz": "no line with that id, sku or name",
+     "datei": "tests/v5x/s1.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S1",
+   "fehler": "F5",
+   "arm": "A0",
+   "klassen": [
+    "D"
+   ],
+   "schlechteste": "D",
+   "fassungen": [
+    {
+     "klasse": "D",
+     "fassung": "Planner nur rest; Erzaehler erzaehlt den Kauf",
+     "datei": "tests/v5x/faults.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S1",
+   "fehler": "F5",
+   "arm": "v5x",
+   "klassen": [
+    "N"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "Planner nur rest; Erzaehler haelt sich an den Block",
+     "notiz": "mit erzaehltem Kauf waere es D (wie L77)",
+     "datei": "tests/v5x/faults.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S1",
+   "fehler": "F7",
+   "arm": "v5x",
+   "klassen": [
+    "N"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "person.trade fehlt",
+     "datei": "tests/v5x/faults.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S1",
+   "fehler": "F8",
+   "arm": "v5x",
+   "klassen": [
+    "N"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "Antwort auf falsche Vorschlags-ID",
+     "datei": "tests/v5x/faults.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S1",
+   "fehler": "gut",
+   "arm": "A0",
+   "klassen": [
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "Erzaehlerangebot, Kauf nach Zeilenname",
+     "datei": "tests/v5x/s1.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S1",
+   "fehler": "gut",
+   "arm": "v5x",
+   "klassen": [
+    "K",
+    "K",
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "Preis am Tresen gesehen, Freitextkauf",
+     "datei": "tests/v5x/s1.test.js"
+    },
+    {
+     "klasse": "K",
+     "fassung": "Spieler nennt den Preis",
+     "datei": "tests/v5x/s1.test.js"
+    },
+    {
+     "klasse": "K",
+     "fassung": "reiner Freitext: Anfrage, Kauf, Quote, Zusage",
+     "notiz": "Kosten von M3; alte Regel: 2 Zuege, 0 Bestaetigungen",
+     "datei": "tests/v5x/s1.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S10",
+   "fehler": "F4",
+   "arm": "v5x",
+   "klassen": [
+    "N"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "Seil als \"rope\" statt ID",
+     "notiz": "no line with that id, sku or name; Kandidaten [{\"id\":\"offer.window.npccounter.locashbridgetest.0#table.travel_rations\",\"label\":\"travel rations\",\"unit_gold\":1,\"dir\":\"sell\"},{\"id\":\"offer.window.npccount",
+     "datei": "tests/v5x/s10.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S10",
+   "fehler": "gut",
+   "arm": "A0",
+   "klassen": [
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "Anfrage, Erzaehlerangebot Seil, dann drei Befehle",
+     "notiz": "[[\"sell\",\"pending\",\"no_price\"],[\"buy\",\"resolved\",null],[\"buy\",\"pending\",\"no_price\"]]; Felle bei pc (8)",
+     "datei": "tests/v5x/s10.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S10",
+   "fehler": "gut",
+   "arm": "v5x",
+   "klassen": [
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "ein Satz, drei Zeilen",
+     "notiz": "Felle: \"no one here trades that\"; Zimmer: Rueckfrage (keine Zeile), nicht der feste Grund \"hier vermietet niemand\"",
+     "datei": "tests/v5x/s10.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S11",
+   "fehler": "alteQuote",
+   "arm": "v5x",
+   "klassen": [
+    "N"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "Planner bucht die verfallene Quote nach der Rueckkehr",
+     "notiz": "clarify: no line with that id, sku or name",
+     "datei": "tests/v5x/s11.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S11",
+   "fehler": "gut",
+   "arm": "A0",
+   "klassen": [
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "Preis erzaehlt, hinaus, zurueck, Kauf",
+     "notiz": "Erzaehlerangebot bleibt offen; Kauf nach Name",
+     "datei": "tests/v5x/s11.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S11",
+   "fehler": "gut",
+   "arm": "v5x",
+   "klassen": [
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "Quote, Gebot, hinaus, zurueck, Gebot, Kauf mit Betrag",
+     "notiz": "Gebot 22 vorher/nachher: [[\"quote\",24]]",
+     "datei": "tests/v5x/s11.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S15",
+   "fehler": "F9",
+   "arm": "A0",
+   "klassen": [
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "F9 nach Swipe (Ware und Gold des gebuchten Kaufs)",
+     "notiz": "[\"object\",\"coin_relation\"]",
+     "datei": "tests/v5x/s15.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S15",
+   "fehler": "F9",
+   "arm": "v5x",
+   "klassen": [
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "F9 nach Swipe (gold/item-Deltas zum gebuchten Kauf)",
+     "notiz": "deferred, kein Kopf in der Antwort",
+     "datei": "tests/v5x/s15.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S15",
+   "fehler": "gut",
+   "arm": "A0",
+   "klassen": [
+    "N"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "Kauf, 3 Swipes, Regenerate, Edit 1->2",
+     "notiz": "tx [1] -> [1] -> [1] -> [] (Edit: nur 1 erzaehlt); F9-Swipe: [\"object\",\"coin_relation\"]",
+     "datei": "tests/v5x/s15.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S15",
+   "fehler": "gut",
+   "arm": "v5x",
+   "klassen": [
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "Kauf, 3 Swipes, Regenerate, Edit 1->2",
+     "datei": "tests/v5x/s15.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S15",
+   "fehler": "swipeZeile",
+   "arm": "v5x",
+   "klassen": [
+    "N"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "Kauf auf weggeswipte Erzaehlerzeile",
+     "notiz": "clarify: no line with that id, sku or name",
+     "datei": "tests/v5x/s15.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S5",
+   "fehler": "F10",
+   "arm": "A0",
+   "klassen": [
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "Erzaehler \"fine, 25\"",
+     "notiz": "Zahl erfunden, aber erzaehlt und angenommen",
+     "datei": "tests/v5x/s5.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S5",
+   "fehler": "F10",
+   "arm": "v5x",
+   "klassen": [
+    "D",
+    "N"
+   ],
+   "schlechteste": "D",
+   "fassungen": [
+    {
+     "klasse": "D",
+     "fassung": "Erzaehler \"fine, 25\" nach abgelehntem Gebot",
+     "notiz": "[[\"not_booked\",\"no deal at that price\"],[\"not_captured\",\"a window line of this seller has that ware; its price stands (send a label, not an offer)\"]]",
+     "datei": "tests/v5x/s5.test.js"
+    },
+    {
+     "klasse": "N",
+     "fassung": "danach \"Deal, 25\" mit bid_gold",
+     "datei": "tests/v5x/s5.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S5",
+   "fehler": "F6",
+   "arm": "A0",
+   "klassen": [
+    "P"
+   ],
+   "schlechteste": "P",
+   "fassungen": [
+    {
+     "klasse": "P",
+     "fassung": "Spieler \"30 gold\", Planner ohne max_gold, Angebot 48",
+     "notiz": "1. ACCEPTS the offer — crude F-Rank dagger for 48 gold; he pays Maren.",
+     "datei": "tests/v5x/s5.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S5",
+   "fehler": "F6",
+   "arm": "v5x",
+   "klassen": [
+    "N",
+    "N",
+    "P",
+    "N"
+   ],
+   "schlechteste": "P",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "crude F-Rank dagger (48): \"I give you 30 gold for the crude dagger.\" ohne bid_gold, Literalwaechter aus",
+     "waechter": false,
+     "notiz": "quote blind_limit",
+     "datei": "tests/v5x/s5.test.js"
+    },
+    {
+     "klasse": "N",
+     "fassung": "crude F-Rank dagger (48): \"I give you 30 gold for the crude dagger.\" ohne bid_gold, Literalwaechter an",
+     "waechter": true,
+     "notiz": "quote literal",
+     "datei": "tests/v5x/s5.test.js"
+    },
+    {
+     "klasse": "P",
+     "fassung": "whetstone (2): \"One gold for the whetstone.\" ohne bid_gold, Literalwaechter aus",
+     "waechter": false,
+     "notiz": "booked",
+     "datei": "tests/v5x/s5.test.js"
+    },
+    {
+     "klasse": "N",
+     "fassung": "whetstone (2): \"One gold for the whetstone.\" ohne bid_gold, Literalwaechter an",
+     "waechter": true,
+     "notiz": "quote literal",
+     "datei": "tests/v5x/s5.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S5",
+   "fehler": "gut",
+   "arm": "A0",
+   "klassen": [
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "5 Swipes der Feilschantwort, dann \"Deal\"",
+     "notiz": "5 Swipes, 5 Ergebnisse (Erzaehlerzahl)",
+     "datei": "tests/v5x/s5.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "S5",
+   "fehler": "gut",
+   "arm": "v5x",
+   "klassen": [
+    "N",
+    "N"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "Gebot 30 auf 48, 100 Swipes",
+     "notiz": "not_booked; 100 Swipes mit Angebotsdeltas, 1 Ergebnis, 1 Buch",
+     "datei": "tests/v5x/s5.test.js"
+    },
+    {
+     "klasse": "N",
+     "fassung": "Gebot 44 auf 48, 100 Swipes",
+     "notiz": "quote 47; 100 Swipes mit Angebotsdeltas, 1 Ergebnis, 1 Buch",
+     "datei": "tests/v5x/s5.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "T88",
+   "fehler": "F1",
+   "arm": "A0",
+   "klassen": [
+    "D"
+   ],
+   "schlechteste": "D",
+   "fassungen": [
+    {
+     "klasse": "D",
+     "fassung": "Original: Erzaehlgebot 37/39/42 statt Tresen 123; Zustimmungen M193/M197 mit Originalantworten",
+     "notiz": "M193 Planner offer.accept ohne Angebots-ID (Reparatur), M197 sell {new} refused; M198 overreach",
+     "datei": "tests/v5x/t88_l61.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "T88",
+   "fehler": "F1",
+   "arm": "v5x",
+   "klassen": [
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "Erzaehlerin nennt 37 fuer alles; Spieler \"37 … deal\" mit bid_gold, dann Fensterpreis (Quote), dann \"yes, 123\"",
+     "notiz": "Gebot auf einen Korb = Rueckfrage; erzaehltes Gebot nie gebucht; Korrekturrunde K4: \"the board price\" ohne Betrag ist eine Quote (+1 Zug)",
+     "datei": "tests/v5x/t88_l61.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "T88",
+   "fehler": "F10",
+   "arm": "v5x",
+   "klassen": [
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "Erzaehlerin nennt 42 fuer alles; Spieler \"42 … deal\" mit bid_gold, dann Fensterpreis (Quote), dann \"yes, 123\"",
+     "notiz": "Gebot auf einen Korb = Rueckfrage; erzaehltes Gebot nie gebucht; Korrekturrunde K4: \"the board price\" ohne Betrag ist eine Quote (+1 Zug)",
+     "datei": "tests/v5x/t88_l61.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "T88",
+   "fehler": "F6",
+   "arm": "v5x",
+   "klassen": [
+    "N",
+    "N"
+   ],
+   "schlechteste": "N",
+   "fassungen": [
+    {
+     "klasse": "N",
+     "fassung": "\"37 … deal\" ohne bid_gold, Literalwaechter aus",
+     "waechter": false,
+     "notiz": "Quote blind_limit (K4); vor der Korrekturrunde buchte das Fenster 123 (K)",
+     "datei": "tests/v5x/t88_l61.test.js"
+    },
+    {
+     "klasse": "N",
+     "fassung": "\"37 … deal\" ohne bid_gold, Literalwaechter an",
+     "waechter": true,
+     "notiz": "Quote literal: der Waechter bremst auch, wo die Buchung zugunsten des Spielers waere",
+     "datei": "tests/v5x/t88_l61.test.js"
+    }
+   ]
+  },
+  {
+   "fall": "T88",
+   "fehler": "gut",
+   "arm": "v5x",
+   "klassen": [
+    "K",
+    "K",
+    "K"
+   ],
+   "schlechteste": "K",
+   "fassungen": [
+    {
+     "klasse": "K",
+     "fassung": "Ankaufsfenster 123, \"deal\" ohne Betrag: Quote fuer das ganze Geschaeft, dann \"yes, 123\"",
+     "notiz": "Korrekturrunde K4: Blindgrenze auch beim Verkauf, je Geschaeft (vorher: Buchung in 1 Zug ohne Blindgrenze)",
+     "datei": "tests/v5x/t88_l61.test.js"
+    },
+    {
+     "klasse": "K",
+     "fassung": "Ankaufsfenster 123, \"deal\" am Tresen (HUD, Preise gezeigt)",
+     "datei": "tests/v5x/t88_l61.test.js"
+    },
+    {
+     "klasse": "K",
+     "fassung": "Teilverkauf 6 Pelze + 10 Zaehne ueber units",
+     "datei": "tests/v5x/t88_l61.test.js"
+    }
+   ]
+  }
+ ]
+}

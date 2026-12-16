@@ -1,0 +1,19 @@
+tests/replay/mechnt_waytime.test.js:25 B-01 guard: a turn without a way (M1-C-31006 turn 7) and a way to a Dungeon (M1-E-31008 turn 8) tell no WAY TIME; the booking is unchanged
+tests/replay/naturtest_chains.test.js:180 Kette D R-53-T1 #79–#81: a PULSE halt books half the way in the countryside he set out into (T5), the wait is his, the journey goes on and arrives
+tests/replay/naturtest_travel.test.js:170 T4 arrivalFloor: local only within the same settlement, area or Dungeon; two Umlands or an Umland and a Dungeon are a way elsewhere (K14: 15)
+tests/replay/nutzertest_desk_way.test.js:24 DESK-02 N2-W-42001-T1 #67: his way back to the town and the turn-in go on to the Guild hall; paid once
+tests/replay/nutzertest_dungeon_gate.test.js:38 DUN-01 #32 with the answer the line asks for (no halt): at the gate with the warden after an hour; #34 goes into level 1, not into a made-up countryside site
+tests/replay/r286_continuity.test.js:110 B3: a known place's full name with a locative tail is that place; its landmark, another class (a settlement, a place by the town), two candidates stay new (GPT-OPT-04)
+tests/replay/r286_continuity.test.js:354 D2 protections: a way to a far place or the whole town is coupled and the search runs there (Arch-P5, §13.4.2: was "waits for the arrival"); after a way to a new place it is rolled, but no search of the place he leaves; the save round trip keeps the held search
+tests/v4/fix182_quest_status_forms.test.js:216 .182 P2-5 Rogue T38 kind: a time without seq beside the arrival no longer loses the answer
+tests/v4/k1_korrektur.test.js:259 K1-04: Halt unterwegs – anteilig (20 von 60), ohne Minuten die Hälfte (30), überhöhte Minuten höchstens die autorisierte Dauer (60)
+tests/v4/k1_korrektur.test.js:291 K1-04: Reise mit anschließendem eigenem Ereignis ist kein Halt – Ankunft, Engine-Reisezeit, kein Anteil
+tests/v4/living_world.test.js:164 World | Scarp Hold through the host, mixed encounter, player targets, saved roles, clear
+tests/v4/patch2.test.js:327 11: the HUD and the journal show what Alaric knows: his goals, local hints, leads; not an NPC's private knowledge, not ids
+tests/v4/patch5.test.js:145 patch 5 (2, 4): a day on the road books its minutes once, puts him on the road toward Blackgate, not there, and heals nothing
+tests/v4/patch5.test.js:345 patch 5 (14, 15): the road is no generator: no leg is sure to bring something, the share follows the rule, the same leg draws the same, and no LLM call is added
+tests/v4/pulse_a.test.js:63 PULSE A2: frames and day parts set the base chance (street/inside/wild/travel x 5:59/6:00/18:59/19:00/21:59/22:00)
+tests/v4/pulse_a.test.js:101 PULSE A1: a first GO refused, a second authorized: the authorized one is the leg
+tests/v4/quest_families.test.js:502 the real walk from the hall takes 15 minutes, including after a saved event fold
+tests/v4/r277_places.test.js:38 a report of a place of the world names that place (no second one); it and its Guild hall are known by report
+tests/v4/r281_context_register.test.js:371 F5a switch off: the old packing, byte for byte the pre-stage block on representative turns of every profile

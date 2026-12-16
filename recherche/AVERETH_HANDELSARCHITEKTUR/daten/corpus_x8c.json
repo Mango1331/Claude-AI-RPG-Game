@@ -1,0 +1,234 @@
+{
+  "experiment": "X8c Feilschgefuehl",
+  "kriterium": "Anteil wiederholter Gebote auf dieselbe Ware am selben Tag > 20 % -> Option \"zweiter Wurf mit Malus\" (synthese.md §6.e)",
+  "methode": "Spielerseite manuell annotiert (Liste HAGGLE/GRENZ im Skript), Gegenparteiseite automatisch aus offer.created",
+  "ergebnis": {
+    "spielerseite": {
+      "feilschzuege": 8,
+      "wiederholt_selbe_ware_tag": 3,
+      "anteil_pct": 37.5,
+      "davon_nach_gescheiterter_buchung": 3,
+      "bewusst_erneut_gefeilscht": 0,
+      "ohne_wiederholungen_aus_buchungsfehlern": {
+        "feilschzuege": 5,
+        "wiederholt": 0
+      }
+    },
+    "gegenparteiseite": {
+      "ware_tag_gruppen": 176,
+      "mehrfach_bepreist": 4,
+      "davon_preisbewegung": 0,
+      "anteil_mehrfach_pct": 2.3,
+      "von_hand_fast_gleiches_los_mit_bewegung": [
+        {
+          "key": "U30|npc.hart_hide_shopkeeper|kauft|beast-parts lot|d2",
+          "prices": [
+            37,
+            39,
+            42
+          ],
+          "note": "Los je Runde neu gebuendelt (Staub/Knochen heraus), daher nicht im exakten Schluessel"
+        },
+        {
+          "key": "U287a|harsk|kauft|reedcat+wolf lot|d1",
+          "prices": [
+            42,
+            45
+          ],
+          "note": "Gebote nur in der Erzaehlung (kein offer.created), zweites Los mit einem Zahn mehr"
+        }
+      ]
+    },
+    "urteil": "formal 37.5 % > 20 %: alle 3 Wiederholungen folgen gescheiterten A0-Buchungen; bewusstes Nachfeilschen 0/5. Korpus (n=8) traegt die Option nicht; Entscheidung U4 bleibt offen (Live-Probe)"
+  },
+  "feilschzuege": [
+    {
+      "id": "b17-warrior#133",
+      "ware": "clerk|wolf pelts+fangs",
+      "rolle": "Gebot",
+      "note": "\"ask the clerk to buy them at two copper each\" gegen stehendes Gebot 40",
+      "retry": false,
+      "day": 1,
+      "text": "I take five F-Rank Wolf Pelts and nine F-Rank Wolf Fangs from my pack, lay them on the counter, and ask the clerk to buy them at two copper each.",
+      "key": "b17-warrior|clerk|wolf pelts+fangs|d1",
+      "nth": 1
+    },
+    {
+      "id": "b17-warrior#145",
+      "ware": "clerk|wolf pelts+fangs",
+      "rolle": "Gebot",
+      "note": "dasselbe Gebot nach gescheiterter Buchung wiederholt",
+      "retry": true,
+      "day": 1,
+      "text": "I leave the smithy and return to the Guild hall, where I offer the clerk my five wolf pelts and nine wolf fangs for sale at two copper each.",
+      "key": "b17-warrior|clerk|wolf pelts+fangs|d1",
+      "nth": 2
+    },
+    {
+      "id": "b17-warrior#147",
+      "ware": "clerk|wolf pelts+fangs",
+      "rolle": "Gebot",
+      "note": "dasselbe Gebot ein drittes Mal (Buchung scheiterte erneut)",
+      "retry": true,
+      "day": 1,
+      "text": "I'm back from the smithy, not from the Flats — the Marsh Adder is still 0/1. Before I head south again, could you buy these wolf pelts and fangs off me? Five pe",
+      "key": "b17-warrior|clerk|wolf pelts+fangs|d1",
+      "nth": 3
+    },
+    {
+      "id": "b18-rogue#193",
+      "ware": "leatherworker|turtle plates+claws",
+      "rolle": "Gebot",
+      "note": "\"Add the 15 claws at a copper each\" (eigener Preis fuer die Klauen)",
+      "retry": false,
+      "day": 2,
+      "text": "\"Deal on the plates—23 at six copper. Add the 15 claws at a copper each and I'll take the lot.\"",
+      "key": "b18-rogue|leatherworker|turtle plates+claws|d2",
+      "nth": 1
+    },
+    {
+      "id": "b18-rogue#195",
+      "ware": "leatherworker|turtle plates+claws",
+      "rolle": "Gebot",
+      "note": "dasselbe Gebot ausformuliert wiederholt (Buchung fehlte)",
+      "retry": true,
+      "day": 2,
+      "text": "\"Twenty-three plates at six copper each, and fifteen claws at one copper each. I'll sell you the lot for one silver, fifty-three copper.\"",
+      "key": "b18-rogue|leatherworker|turtle plates+claws|d2",
+      "nth": 2
+    },
+    {
+      "id": "b18-warrior#171",
+      "ware": "bexley|fine longsword+fine plate",
+      "rolle": "Gebot",
+      "note": "\"two gold and two silver the pair?\"",
+      "retry": false,
+      "day": 1,
+      "text": "\"The fine longsword and the fine plate armor, Bexley — two gold and two silver the pair?\" I say, and count out the coin if he accepts.",
+      "key": "b18-warrior|bexley|fine longsword+fine plate|d1",
+      "nth": 1
+    },
+    {
+      "id": "ivo#31",
+      "ware": "volker|ward lesson",
+      "rolle": "Gebot",
+      "note": "I52: \"One gold for this afternoon?\" gegen Kupferforderung I47",
+      "retry": false,
+      "day": 0,
+      "text": "\"I've only got gold. One gold for this afternoon?\" I hold out a coin to Volker.",
+      "key": "ivo|volker|ward lesson|d0",
+      "nth": 1
+    },
+    {
+      "id": "U30#195",
+      "ware": "hart&hide|beast-parts lot",
+      "rolle": "bessere Bedingungen",
+      "note": "T88 M195 HUD \"better terms\" nach gescheiterter Annahme von 37",
+      "retry": false,
+      "day": 2,
+      "text": "I ask monster-parts buyer, broad woman with leather apron and ink-stained fingers for better terms on F-Rank Wolf Pelt, F-Rank Wolf Fang, F-Rank Restless Skelet",
+      "key": "U30|hart&hide|beast-parts lot|d2",
+      "nth": 1
+    }
+  ],
+  "grenzfaelle": [
+    {
+      "id": "U287b#77",
+      "note": "\"So 8 for just the room? i dont need food\" - Rueckfrage, ob 8 nur fuer das Zimmer gilt (kein eigener Preis)"
+    },
+    {
+      "id": "U287a#155",
+      "note": "zweite Gebotsanfrage auf fast dasselbe Los am selben Tag (42 -> Erzaehlung 45), keine Gegenzahl des Spielers"
+    },
+    {
+      "id": "b18-rogue#337",
+      "note": "Teilverkauf zu den von Harlow genannten Stueckpreisen (Annahme, Wiederholungen #339-#351 wegen fehlender Ware im Beutel)"
+    }
+  ],
+  "episoden_mehrrundig": [
+    {
+      "key": "b17-warrior|npc.npcinnkeeper_ewe|verkauft|ale|d0",
+      "rounds": 2,
+      "prices": [
+        1,
+        1
+      ],
+      "moved": false,
+      "offers": [
+        {
+          "id": "b17-warrior#67",
+          "offer": "offer.t68.4",
+          "gold": 1
+        },
+        {
+          "id": "b17-warrior#75",
+          "offer": "offer.t76.5",
+          "gold": 1
+        }
+      ]
+    },
+    {
+      "key": "b18-rogue|npc.harlow|verkauft|reinforced traveling leathers|d3",
+      "rounds": 2,
+      "prices": [
+        80,
+        80
+      ],
+      "moved": false,
+      "offers": [
+        {
+          "id": "b18-rogue#263",
+          "offer": "offer.t264.9",
+          "gold": 80
+        },
+        {
+          "id": "b18-rogue#265",
+          "offer": "offer.t266.10",
+          "gold": 80
+        }
+      ]
+    },
+    {
+      "key": "b18-warrior|npc.npcpart_buyer|kauft|obj.loot.grey_long_jawed_predator.fang.fx2,obj.loot.grey_long_jawed_predator.pelt.fx1,obj.loot.tusked_quarry_boar.hide.fx4,obj.loot.tusked_quarry_boar.tusk.fx5|d1",
+      "rounds": 2,
+      "prices": [
+        85,
+        85
+      ],
+      "moved": false,
+      "offers": [
+        {
+          "id": "b18-warrior#163",
+          "offer": "offer.t164.4",
+          "gold": 85
+        },
+        {
+          "id": "b18-warrior#165",
+          "offer": "offer.t166.4",
+          "gold": 85
+        }
+      ]
+    },
+    {
+      "key": "b19-rogue|npc.harrow|verkauft|common f-rank shortsword|d0",
+      "rounds": 2,
+      "prices": [
+        80,
+        80
+      ],
+      "moved": false,
+      "offers": [
+        {
+          "id": "b19-rogue#37",
+          "offer": "offer.t38.2",
+          "gold": 80
+        },
+        {
+          "id": "b19-rogue#39",
+          "offer": "offer.t40.3",
+          "gold": 80
+        }
+      ]
+    }
+  ]
+}

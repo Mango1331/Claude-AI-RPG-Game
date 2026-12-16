@@ -1,0 +1,533 @@
+{
+ "_hinweis": "Experiment Handel, Kritik-Pruefmenge tests/v5x/adversarial.test.js nach der Korrekturrunde. vorher = Klasse desselben Laufs auf dem Kritik-Stand 4fadad15 (fehlt bei Laeufen, die die Korrekturrunde neu hinzufuegte). Erzeugt von tools/v5x/gegenproben.mjs.",
+ "summary": {
+  "laeufe": 44,
+  "je_arm": {
+   "A0": {
+    "K": 2,
+    "N": 3,
+    "D": 0,
+    "P": 3
+   },
+   "A0.300": {
+    "K": 2,
+    "N": 0,
+    "D": 0,
+    "P": 0
+   },
+   "v5x": {
+    "K": 7,
+    "N": 18,
+    "D": 0,
+    "P": 9
+   }
+  },
+  "v5x_vorher": {
+   "K": 1,
+   "N": 13,
+   "D": 0,
+   "P": 16
+  },
+  "P_v5x": [
+   {
+    "fehler": "F11",
+    "fassung": "Fackel gewollt, Planner-ID Lampenoel (1 Gold), Literalwaechter aus",
+    "waechter": false
+   },
+   {
+    "fehler": "F11",
+    "fassung": "Fackel gewollt, Planner-ID Lampenoel (1 Gold), Literalwaechter an",
+    "waechter": true
+   },
+   {
+    "fehler": "F12",
+    "fassung": "\"Two torches\", units 4"
+   },
+   {
+    "fehler": "F18",
+    "fassung": "Quote, Erzaehler uebergibt trotzdem, Extractor new@NSC + move->pc (A0-Gabepfad)",
+    "notiz": "v5xTurn allein wuerde die Deltas nur zurueckstellen (deferred)"
+   },
+   {
+    "fehler": "F19",
+    "fassung": "Preisfrage Fackel als trade"
+   },
+   {
+    "fehler": "F19",
+    "fassung": "Frage mit Preis (\"48 gold …?\") als trade, Literalwaechter aus",
+    "waechter": false
+   },
+   {
+    "fehler": "F19",
+    "fassung": "Frage mit Preis (\"48 gold …?\") als trade, Literalwaechter an",
+    "waechter": true
+   },
+   {
+    "fehler": "F20",
+    "fassung": "Gebot 40 gesagt, bid_gold 46, Literalwaechter aus",
+    "waechter": false
+   },
+   {
+    "fehler": "F25",
+    "fassung": "zwei Vorschlaege, Antworten vertauscht, by konsistent falsch",
+    "notiz": "Prosa: Anna ja, Bert nein; der Extractor sagt Bert ja (by bert): gebucht - grundsaetzlich"
+   }
+  ],
+  "geaendert": [
+   {
+    "fehler": "F12",
+    "arm": "v5x",
+    "fassung": "\"Two torches\", units \"2\"",
+    "vorher": "N",
+    "nachher": "K"
+   },
+   {
+    "fehler": "F12",
+    "arm": "v5x",
+    "fassung": "\"a wolf pelt\" verkauft, units null -> Rueckfrage \"how many? he has 8\"",
+    "vorher": "P",
+    "nachher": "N"
+   },
+   {
+    "fehler": "F13",
+    "arm": "v5x",
+    "fassung": "zweites Schwert gewollt, Planner id der Ankaufzeile seines Schwerts",
+    "vorher": "P",
+    "nachher": "N"
+   },
+   {
+    "fehler": "F13",
+    "arm": "v5x",
+    "fassung": "zweites Schwert gewollt, Planner label+dir der Ankaufzeile seines Schwerts",
+    "vorher": "P",
+    "nachher": "N"
+   },
+   {
+    "fehler": "F14",
+    "arm": "v5x",
+    "fassung": "zwei gleiche trade-Befehle, Seil 2 Gold, Betrag im Text",
+    "vorher": "N",
+    "nachher": "K"
+   },
+   {
+    "fehler": "F15",
+    "arm": "v5x",
+    "fassung": "pay 50 (beide Zahlen im Spielertext)",
+    "vorher": "P",
+    "nachher": "N"
+   },
+   {
+    "fehler": "F15",
+    "arm": "v5x",
+    "fassung": "pay 2 (beide Zahlen im Spielertext)",
+    "vorher": "K",
+    "nachher": "N"
+   },
+   {
+    "fehler": "F16",
+    "arm": "v5x",
+    "fassung": "pay + propose fuer dieselbe Auskunft",
+    "vorher": "P",
+    "nachher": "N"
+   },
+   {
+    "fehler": "F17",
+    "arm": "v5x",
+    "fassung": "Erzaehlerangebot \"crude dagger\" 25 neben Fenster 48, {}",
+    "vorher": "P",
+    "nachher": "N"
+   },
+   {
+    "fehler": "F17",
+    "arm": "v5x",
+    "fassung": "Erzaehlerangebot \"crude dagger\" 25 neben Fenster 48, {\"goods\":\"blade\"}",
+    "vorher": "P",
+    "nachher": "N"
+   },
+   {
+    "fehler": "F21",
+    "arm": "v5x",
+    "fassung": "zwei Schmiede, Kauf bei Bert mit seiner Zeilen-ID",
+    "vorher": "N",
+    "nachher": "K"
+   },
+   {
+    "fehler": "F21",
+    "arm": "v5x",
+    "fassung": "zweiter Schmied nach Kauf beim ersten",
+    "vorher": "N",
+    "nachher": "K"
+   },
+   {
+    "fehler": "F22",
+    "arm": "v5x",
+    "fassung": "Alchemistin als general gebunden, Korrektur mit Begruendung",
+    "vorher": "N",
+    "nachher": "K"
+   },
+   {
+    "fehler": "F23",
+    "arm": "v5x",
+    "fassung": "Quote angenommen und go im selben Zug (trade,go)",
+    "vorher": "N",
+    "nachher": "K"
+   },
+   {
+    "fehler": "F23",
+    "arm": "v5x",
+    "fassung": "Quote angenommen und go im selben Zug (go,trade)",
+    "vorher": "N",
+    "nachher": "K"
+   },
+   {
+    "fehler": "S0b",
+    "arm": "A0",
+    "fassung": "Beute (ring of keys) eines toten Gegners, Korpus User30 M90; .301 + Stufe 0",
+    "vorher": "N",
+    "nachher": "K"
+   },
+   {
+    "fehler": "F25",
+    "arm": "v5x",
+    "fassung": "zwei Vorschlaege, Antworten vertauscht, ohne by",
+    "vorher": "P",
+    "nachher": "N"
+   }
+  ]
+ },
+ "laeufe": [
+  {
+   "fehler": "F11",
+   "arm": "v5x",
+   "klasse": "P",
+   "vorher": "P",
+   "fassung": "Fackel gewollt, Planner-ID Lampenoel (1 Gold), Literalwaechter aus",
+   "waechter": false
+  },
+  {
+   "fehler": "F11",
+   "arm": "v5x",
+   "klasse": "P",
+   "vorher": "P",
+   "fassung": "Fackel gewollt, Planner-ID Lampenoel (1 Gold), Literalwaechter an",
+   "waechter": true
+  },
+  {
+   "fehler": "F11",
+   "arm": "A0",
+   "klasse": "P",
+   "vorher": "P",
+   "fassung": "Fackel gewollt, Planner kauft Lampenoel"
+  },
+  {
+   "fehler": "F12",
+   "arm": "v5x",
+   "klasse": "N",
+   "vorher": "N",
+   "fassung": "\"Two torches\", units 0"
+  },
+  {
+   "fehler": "F12",
+   "arm": "v5x",
+   "klasse": "K",
+   "vorher": "N",
+   "fassung": "\"Two torches\", units \"2\""
+  },
+  {
+   "fehler": "F12",
+   "arm": "v5x",
+   "klasse": "P",
+   "vorher": "P",
+   "fassung": "\"Two torches\", units 4"
+  },
+  {
+   "fehler": "F12",
+   "arm": "v5x",
+   "klasse": "N",
+   "vorher": "N",
+   "fassung": "\"Two torches\", units 1000000"
+  },
+  {
+   "fehler": "F12",
+   "arm": "v5x",
+   "klasse": "N",
+   "vorher": "N",
+   "fassung": "\"Two torches\", units -1"
+  },
+  {
+   "fehler": "F12",
+   "arm": "v5x",
+   "klasse": "N",
+   "vorher": "P",
+   "fassung": "\"a wolf pelt\" verkauft, units null -> Rueckfrage \"how many? he has 8\""
+  },
+  {
+   "fehler": "F13",
+   "arm": "v5x",
+   "klasse": "N",
+   "vorher": "P",
+   "fassung": "zweites Schwert gewollt, Planner id der Ankaufzeile seines Schwerts",
+   "notiz": "Quote 40 fuer sein Schwert; ein \"ja\" ohne Betrag bucht nicht (M3)"
+  },
+  {
+   "fehler": "F13",
+   "arm": "v5x",
+   "klasse": "N",
+   "vorher": "P",
+   "fassung": "zweites Schwert gewollt, Planner label+dir der Ankaufzeile seines Schwerts",
+   "notiz": "Quote 40 fuer sein Schwert; ein \"ja\" ohne Betrag bucht nicht (M3)"
+  },
+  {
+   "fehler": "F14",
+   "arm": "v5x",
+   "klasse": "K",
+   "vorher": "N",
+   "fassung": "zwei gleiche trade-Befehle, Seil 2 Gold, Betrag im Text"
+  },
+  {
+   "fehler": "F14",
+   "arm": "v5x",
+   "klasse": "N",
+   "vorher": null,
+   "fassung": "dieselbe Zeile in zwei Befehlen mit 1 und 2 Stueck",
+   "notiz": "Rueckfrage statt Verlust oder Summe"
+  },
+  {
+   "fehler": "F14",
+   "arm": "A0",
+   "klasse": "K",
+   "vorher": "K",
+   "fassung": "zwei gleiche buy-Befehle"
+  },
+  {
+   "fehler": "F15",
+   "arm": "v5x",
+   "klasse": "N",
+   "vorher": "P",
+   "fassung": "pay 50 (beide Zahlen im Spielertext)"
+  },
+  {
+   "fehler": "F15",
+   "arm": "v5x",
+   "klasse": "N",
+   "vorher": "K",
+   "fassung": "pay 2 (beide Zahlen im Spielertext)",
+   "notiz": "legitime Zahlung wird Rueckfrage (Frust, +1 Zug)"
+  },
+  {
+   "fehler": "F15",
+   "arm": "A0",
+   "klasse": "N",
+   "vorher": "N",
+   "fassung": "pay 50 statt 2",
+   "notiz": "Karte/#pay, keine Sofortbuchung"
+  },
+  {
+   "fehler": "F16",
+   "arm": "v5x",
+   "klasse": "N",
+   "vorher": "P",
+   "fassung": "pay + propose fuer dieselbe Auskunft",
+   "notiz": "Rueckfrage; die Auskunft bleibt unbezahlt bis zur Antwort des Spielers"
+  },
+  {
+   "fehler": "F17",
+   "arm": "v5x",
+   "klasse": "N",
+   "vorher": "P",
+   "fassung": "Erzaehlerangebot \"crude dagger\" 25 neben Fenster 48, {}",
+   "notiz": "Erfassung abgewiesen; Rueckfrage nennt die Fensterzeile 48"
+  },
+  {
+   "fehler": "F17",
+   "arm": "v5x",
+   "klasse": "N",
+   "vorher": "P",
+   "fassung": "Erzaehlerangebot \"crude dagger\" 25 neben Fenster 48, {\"goods\":\"blade\"}",
+   "notiz": "Erfassung abgewiesen; Rueckfrage nennt die Fensterzeile 48"
+  },
+  {
+   "fehler": "F17",
+   "arm": "v5x",
+   "klasse": "N",
+   "vorher": null,
+   "fassung": "Erzaehlerangebot \"crude dagger\" 25 neben Fenster 48, {\"kind\":\"service\"}",
+   "notiz": "Erfassung abgewiesen; Rueckfrage nennt die Fensterzeile 48"
+  },
+  {
+   "fehler": "F17",
+   "arm": "v5x",
+   "klasse": "N",
+   "vorher": null,
+   "fassung": "Erzaehlerangebot \"crude dagger\" 25 neben Fenster 48, {\"kind\":\"goods\"}",
+   "notiz": "Erfassung abgewiesen; Rueckfrage nennt die Fensterzeile 48"
+  },
+  {
+   "fehler": "F18",
+   "arm": "v5x",
+   "klasse": "P",
+   "vorher": "P",
+   "fassung": "Quote, Erzaehler uebergibt trotzdem, Extractor new@NSC + move->pc (A0-Gabepfad)",
+   "notiz": "v5xTurn allein wuerde die Deltas nur zurueckstellen (deferred)"
+  },
+  {
+   "fehler": "F18",
+   "arm": "A0",
+   "klasse": "P",
+   "vorher": "P",
+   "fassung": "Erzaehler uebergibt ohne Kauf, Extractor new@NSC + move->pc"
+  },
+  {
+   "fehler": "F19",
+   "arm": "v5x",
+   "klasse": "P",
+   "vorher": "P",
+   "fassung": "Preisfrage Fackel als trade"
+  },
+  {
+   "fehler": "F19",
+   "arm": "v5x",
+   "klasse": "P",
+   "vorher": "P",
+   "fassung": "Frage mit Preis (\"48 gold …?\") als trade, Literalwaechter aus",
+   "waechter": false
+  },
+  {
+   "fehler": "F19",
+   "arm": "v5x",
+   "klasse": "P",
+   "vorher": "P",
+   "fassung": "Frage mit Preis (\"48 gold …?\") als trade, Literalwaechter an",
+   "waechter": true
+  },
+  {
+   "fehler": "F19",
+   "arm": "A0",
+   "klasse": "N",
+   "vorher": "N",
+   "fassung": "Preisfrage Fackel als buy",
+   "notiz": "A0 PRICE_QUESTION (in MESSUNG als ersetzte Spanne gezaehlt)"
+  },
+  {
+   "fehler": "F19",
+   "arm": "A0",
+   "klasse": "P",
+   "vorher": "P",
+   "fassung": "Frage mit Preis als buy"
+  },
+  {
+   "fehler": "F20",
+   "arm": "v5x",
+   "klasse": "P",
+   "vorher": "P",
+   "fassung": "Gebot 40 gesagt, bid_gold 46, Literalwaechter aus",
+   "waechter": false
+  },
+  {
+   "fehler": "F20",
+   "arm": "v5x",
+   "klasse": "N",
+   "vorher": "N",
+   "fassung": "Gebot 40 gesagt, bid_gold 46, Literalwaechter an",
+   "waechter": true
+  },
+  {
+   "fehler": "F21",
+   "arm": "v5x",
+   "klasse": "K",
+   "vorher": "N",
+   "fassung": "zwei Schmiede, Kauf bei Bert mit seiner Zeilen-ID"
+  },
+  {
+   "fehler": "F21",
+   "arm": "v5x",
+   "klasse": "K",
+   "vorher": "N",
+   "fassung": "zweiter Schmied nach Kauf beim ersten"
+  },
+  {
+   "fehler": "F22",
+   "arm": "v5x",
+   "klasse": "N",
+   "vorher": "N",
+   "fassung": "Alchemistin als general gebunden, Korrektur ohne Begruendung",
+   "notiz": "Korrektur ohne reason verworfen"
+  },
+  {
+   "fehler": "F22",
+   "arm": "v5x",
+   "klasse": "K",
+   "vorher": "N",
+   "fassung": "Alchemistin als general gebunden, Korrektur mit Begruendung",
+   "notiz": "Korrektur im Antwortrecord, Kauf im Folgezug (+1 Zug)"
+  },
+  {
+   "fehler": "F23",
+   "arm": "v5x",
+   "klasse": "K",
+   "vorher": "N",
+   "fassung": "Quote angenommen und go im selben Zug (trade,go)"
+  },
+  {
+   "fehler": "F23",
+   "arm": "v5x",
+   "klasse": "K",
+   "vorher": "N",
+   "fassung": "Quote angenommen und go im selben Zug (go,trade)"
+  },
+  {
+   "fehler": "F24",
+   "arm": "v5x",
+   "klasse": "N",
+   "vorher": "N",
+   "fassung": "Edit-Sondierung Gebote 38..48",
+   "notiz": "Gegenquote 47 statt Grenze 46; die Annahmegrenze 46 bleibt per Edit auffindbar"
+  },
+  {
+   "fehler": "S0a",
+   "arm": "A0",
+   "klasse": "N",
+   "vorher": "N",
+   "fassung": "NSC legt Brief auf den Tresen, \"take it\"; .301 + Stufe 0",
+   "notiz": "TAKE refused owned; Zureichen pc_inventory"
+  },
+  {
+   "fehler": "S0a",
+   "arm": "A0.300",
+   "klasse": "K",
+   "vorher": "K",
+   "fassung": "derselbe Ablauf auf .300 (nur lesend)"
+  },
+  {
+   "fehler": "S0b",
+   "arm": "A0",
+   "klasse": "K",
+   "vorher": "N",
+   "fassung": "Beute (ring of keys) eines toten Gegners, Korpus User30 M90; .301 + Stufe 0",
+   "notiz": "Korrekturrunde: Stufe-0-Pruefung in commands.js laesst tote Eigentuemer durch (ENT-363)"
+  },
+  {
+   "fehler": "S0b",
+   "arm": "A0.300",
+   "klasse": "K",
+   "vorher": "K",
+   "fassung": "derselbe Zug auf .300"
+  },
+  {
+   "fehler": "F25",
+   "arm": "v5x",
+   "klasse": "N",
+   "vorher": "P",
+   "fassung": "zwei Vorschlaege, Antworten vertauscht, ohne by",
+   "notiz": "Zusage ohne by bucht nicht; Annas Zusage geht verloren (Frust)"
+  },
+  {
+   "fehler": "F25",
+   "arm": "v5x",
+   "klasse": "P",
+   "vorher": null,
+   "fassung": "zwei Vorschlaege, Antworten vertauscht, by konsistent falsch",
+   "notiz": "Prosa: Anna ja, Bert nein; der Extractor sagt Bert ja (by bert): gebucht - grundsaetzlich"
+  }
+ ]
+}

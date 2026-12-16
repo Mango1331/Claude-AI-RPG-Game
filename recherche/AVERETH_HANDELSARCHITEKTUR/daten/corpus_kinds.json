@@ -1,0 +1,6252 @@
+{
+  "experiment": "Zusatz Handelsarten",
+  "hinweis": "Sicht A mechanisch aus transaction.completed; Sicht B mechanisch aus Planerbefehlen/HUD, pay/give/other ohne Angebot haendisch (MANUAL in x_kinds.mjs).",
+  "ergebnis": {
+    "gebucht_alle": {
+      "n": 183,
+      "Kauf": "20 (10.9 %)",
+      "Verkauf": "27 (14.8 %)",
+      "Dienst": "11 (6 %)",
+      "Unterkunft": "17 (9.3 %)",
+      "Mahlzeit": "7 (3.8 %)",
+      "freie Zahlung": "2 (1.1 %)",
+      "Geschenk": "1 (0.5 %)",
+      "Questlohn": "62 (33.9 %)",
+      "Questlohn-Teilung": "5 (2.7 %)",
+      "Gildengebuehr": "35 (19.1 %)",
+      "Kombination": "4 (2.2 %)"
+    },
+    "gebucht_alle_je_korpus": {
+      "batch": {
+        "n": 103,
+        "Kauf": "17 (16.5 %)",
+        "Verkauf": "21 (20.4 %)",
+        "Dienst": "8 (7.8 %)",
+        "Unterkunft": "11 (10.7 %)",
+        "Mahlzeit": "7 (6.8 %)",
+        "freie Zahlung": "1 (1 %)",
+        "Questlohn": "31 (30.1 %)",
+        "Gildengebuehr": "10 (9.7 %)",
+        "Kombination": "3 (2.9 %)"
+      },
+      "iib": {
+        "n": 13,
+        "Kauf": "2 (15.4 %)",
+        "Verkauf": "1 (7.7 %)",
+        "Questlohn": "6 (46.2 %)",
+        "Questlohn-Teilung": "1 (7.7 %)",
+        "Gildengebuehr": "3 (23.1 %)",
+        "Kombination": "0 (0 %)"
+      },
+      "user": {
+        "n": 67,
+        "Kauf": "1 (1.5 %)",
+        "Verkauf": "5 (7.5 %)",
+        "Dienst": "3 (4.5 %)",
+        "Unterkunft": "6 (9 %)",
+        "freie Zahlung": "1 (1.5 %)",
+        "Geschenk": "1 (1.5 %)",
+        "Questlohn": "25 (37.3 %)",
+        "Questlohn-Teilung": "4 (6 %)",
+        "Gildengebuehr": "22 (32.8 %)",
+        "Kombination": "1 (1.5 %)"
+      }
+    },
+    "gebucht_batch_wiedergabe_301": {
+      "n": 72,
+      "Kauf": "18 (25 %)",
+      "Verkauf": "22 (30.6 %)",
+      "Dienst": "6 (8.3 %)",
+      "Unterkunft": "11 (15.3 %)",
+      "Mahlzeit": "7 (9.7 %)",
+      "Questlohn": "1 (1.4 %)",
+      "Gildengebuehr": "10 (13.9 %)",
+      "Kombination": "3 (4.2 %)"
+    },
+    "gebucht_handel_ohne_quest_und_gilde": {
+      "n": 81,
+      "Kauf": "20 (24.7 %)",
+      "Verkauf": "27 (33.3 %)",
+      "Dienst": "11 (13.6 %)",
+      "Unterkunft": "17 (21 %)",
+      "Mahlzeit": "7 (8.6 %)",
+      "freie Zahlung": "2 (2.5 %)",
+      "Geschenk": "1 (1.2 %)",
+      "Kombination": "4 (4.9 %)"
+    },
+    "gebucht_kombination_zeilen": [
+      "b17-rogue#171 Unterkunft+Mahlzeit",
+      "b17-rogue#247 Mahlzeit+Unterkunft",
+      "b17-warrior#75 Dienst+Kauf",
+      "U30#59 Unterkunft+Dienst"
+    ],
+    "gebucht_gebuendelte_einzelzeilen": [
+      "b17-mage#181",
+      "b19-warrior#79",
+      "b19-warrior#165",
+      "b19-warrior#207",
+      "U283b#59",
+      "U30#165"
+    ],
+    "zuege_mit_mehreren_buchungsarten": [
+      "b17-rogue#171: Unterkunft + Mahlzeit",
+      "b17-rogue#247: Mahlzeit + Unterkunft",
+      "b17-warrior#75: Dienst + Kauf",
+      "b18-warrior#39: Kauf + Verkauf",
+      "b18-warrior#317: Verkauf + Kauf",
+      "b19-warrior#157: Dienst + Questlohn",
+      "b19-warrior#323: Verkauf + Kauf",
+      "ivo#161: Questlohn + Questlohn-Teilung",
+      "U276#43: Questlohn + Questlohn-Teilung",
+      "U277#53: Questlohn + Questlohn-Teilung",
+      "U30#59: Unterkunft + Dienst"
+    ],
+    "doppelbuchung_selbes_angebot": [],
+    "doppelbuchung_selbes_angebot_wiedergabe_301": [
+      "offer.t68.4: b17-warrior#69, b17-warrior#75",
+      "offer.t184.14: b17-warrior#185, b17-warrior#187",
+      "offer.t162.13: b19-warrior#163, b19-warrior#165"
+    ],
+    "kombination_zeilen_oder_gebuendelt": "10 von 81 Handelsbuchungen",
+    "versucht_zuege": {
+      "n": 225,
+      "Kauf": "23 (10.2 %)",
+      "Verkauf": "77 (34.2 %)",
+      "Dienst": "21 (9.3 %)",
+      "Unterkunft": "36 (16 %)",
+      "Mahlzeit": "11 (4.9 %)",
+      "freie Zahlung": "4 (1.8 %)",
+      "Geschenk": "3 (1.3 %)",
+      "Gildengebuehr": "64 (28.4 %)",
+      "Kombination": "13 (5.8 %)"
+    },
+    "versucht_je_korpus": {
+      "batch": {
+        "n": 144,
+        "Kauf": "19 (13.2 %)",
+        "Verkauf": "60 (41.7 %)",
+        "Dienst": "16 (11.1 %)",
+        "Unterkunft": "29 (20.1 %)",
+        "Mahlzeit": "11 (7.6 %)",
+        "freie Zahlung": "1 (0.7 %)",
+        "Geschenk": "2 (1.4 %)",
+        "Gildengebuehr": "18 (12.5 %)",
+        "Kombination": "11 (7.6 %)"
+      },
+      "iib": {
+        "n": 9,
+        "Kauf": "3 (33.3 %)",
+        "Verkauf": "2 (22.2 %)",
+        "Dienst": "1 (11.1 %)",
+        "Gildengebuehr": "3 (33.3 %)",
+        "Kombination": "0 (0 %)"
+      },
+      "user": {
+        "n": 72,
+        "Kauf": "1 (1.4 %)",
+        "Verkauf": "15 (20.8 %)",
+        "Dienst": "4 (5.6 %)",
+        "Unterkunft": "7 (9.7 %)",
+        "freie Zahlung": "3 (4.2 %)",
+        "Geschenk": "1 (1.4 %)",
+        "Gildengebuehr": "43 (59.7 %)",
+        "Kombination": "2 (2.8 %)"
+      }
+    },
+    "versucht_manuell_eingeordnet": 21,
+    "versucht_nicht_handel": 6,
+    "ablehnungen_offer_decline": 8
+  },
+  "gebucht": [
+    {
+      "id": "b16-rogue-sale#9",
+      "corpus": "batch",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b16-rogue-sale#21",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "45 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b16-rogue-sale#67",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "140 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b16-rogue-sale#71",
+      "corpus": "batch",
+      "offer": "offer.manuals.locglassmereguild_hall",
+      "gold": "80 cp",
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": "Kanonlager (Lehrbuch)"
+    },
+    {
+      "id": "b17-mage#7",
+      "corpus": "batch",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-mage#17",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "40 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-mage#67",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "140 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-mage#81",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "45 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-mage#89",
+      "corpus": "batch",
+      "offer": "offer.t88.3",
+      "gold": "65 cp",
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-mage#137",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "140 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-mage#179",
+      "corpus": "batch",
+      "offer": "offer.t178.4",
+      "gold": "4 cp",
+      "kinds": [
+        "Dienst"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-mage#181",
+      "corpus": "batch",
+      "offer": "offer.t180.5",
+      "gold": "20 cp",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "kombination": false,
+      "gebuendelt": true,
+      "note": null
+    },
+    {
+      "id": "b17-mage#211",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "300 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-rogue#9",
+      "corpus": "batch",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-rogue#19",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "30 cp",
+      "kinds": [
+        "freie Zahlung"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": "pay ohne Angebot, haendisch: Entschaedigung an Bree \"for the days she can't work\" (Wiedergabe .301: pending)"
+    },
+    {
+      "id": "b17-rogue#21",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "40 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-rogue#27",
+      "corpus": "batch",
+      "offer": "offer.t26.2",
+      "gold": "18 cp",
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-rogue#77",
+      "corpus": "batch",
+      "offer": "offer.t76.4",
+      "gold": "1 cp",
+      "kinds": [
+        "Mahlzeit"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-rogue#91",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "140 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-rogue#115",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "40 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-rogue#155",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "150 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-rogue#163",
+      "corpus": "batch",
+      "offer": "offer.t162.5",
+      "gold": "65 cp",
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-rogue#167",
+      "corpus": "batch",
+      "offer": "offer.t166.6",
+      "gold": "80 cp",
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-rogue#171",
+      "corpus": "batch",
+      "offer": "offer.t170.7",
+      "gold": "11 cp",
+      "kinds": [
+        "Unterkunft",
+        "Mahlzeit"
+      ],
+      "kombination": true,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-rogue#217",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "60 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-rogue#225",
+      "corpus": "batch",
+      "offer": "offer.t224.8",
+      "gold": "160 cp",
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-rogue#247",
+      "corpus": "batch",
+      "offer": "offer.t246.9",
+      "gold": "0 cp",
+      "kinds": [
+        "Mahlzeit",
+        "Unterkunft"
+      ],
+      "kombination": true,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-warrior#9",
+      "corpus": "batch",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-warrior#75",
+      "corpus": "batch",
+      "offer": "offer.t68.4",
+      "gold": "3 cp",
+      "kinds": [
+        "Dienst",
+        "Kauf"
+      ],
+      "kombination": true,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-warrior#77",
+      "corpus": "batch",
+      "offer": "offer.t76.5",
+      "gold": "3 cp",
+      "kinds": [
+        "Mahlzeit"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-warrior#81",
+      "corpus": "batch",
+      "offer": "offer.t80.7",
+      "gold": "4 cp",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-warrior#83",
+      "corpus": "batch",
+      "offer": "offer.t78.6",
+      "gold": "1 cp",
+      "kinds": [
+        "Mahlzeit"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-warrior#113",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "150 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-warrior#121",
+      "corpus": "batch",
+      "offer": "offer.t118.8",
+      "gold": "90 cp",
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-warrior#133",
+      "corpus": "batch",
+      "offer": "offer.t134.12",
+      "gold": "68 cp",
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-warrior#143",
+      "corpus": "batch",
+      "offer": "offer.t142.13",
+      "gold": "8 cp",
+      "kinds": [
+        "Dienst"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": "Angebotszeilen fehlen: Art aus Buchungstext \"edge true'd and straps tightened on his own gear\""
+    },
+    {
+      "id": "b17-warrior#157",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "35 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-warrior#187",
+      "corpus": "batch",
+      "offer": "offer.t184.14",
+      "gold": "42 cp",
+      "kinds": [
+        "Mahlzeit"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-warrior#213",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "160 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-warrior#253",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "300 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-warrior#295",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "140 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-warrior#335",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "45 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-mage#9",
+      "corpus": "batch",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-mage#19",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "40 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-rogue#9",
+      "corpus": "batch",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-rogue#25",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "40 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-rogue#37",
+      "corpus": "batch",
+      "offer": "offer.t36.2",
+      "gold": "48 cp",
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-rogue#89",
+      "corpus": "batch",
+      "offer": "offer.t88.3",
+      "gold": "2 cp",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-rogue#95",
+      "corpus": "batch",
+      "offer": "offer.t94.5",
+      "gold": "1 cp",
+      "kinds": [
+        "Dienst"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-rogue#131",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "6 cp",
+      "kinds": [
+        "Dienst"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": "pay ohne Angebot, haendisch: Gebuehr fuer die Berichtigung des Auftragszettels (Angebot #129 service/other); pay pending"
+    },
+    {
+      "id": "b18-rogue#137",
+      "corpus": "batch",
+      "offer": "offer.t136.6",
+      "gold": "1 cp",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-rogue#261",
+      "corpus": "batch",
+      "offer": "offer.t260.8",
+      "gold": "30 cp",
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-warrior#7",
+      "corpus": "batch",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-warrior#31",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "45 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-warrior#39",
+      "corpus": "batch",
+      "offer": "offer.t38.2",
+      "gold": "64 cp",
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-warrior#39",
+      "corpus": "batch",
+      "offer": "offer.t38.3",
+      "gold": "20 cp",
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-warrior#157",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "140 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-warrior#167",
+      "corpus": "batch",
+      "offer": "offer.t166.4",
+      "gold": "85 cp",
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-warrior#173",
+      "corpus": "batch",
+      "offer": "offer.t172.9",
+      "gold": "72 cp",
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-warrior#177",
+      "corpus": "batch",
+      "offer": "offer.t176.10",
+      "gold": "80 cp",
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-warrior#227",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "6 cp",
+      "kinds": [
+        "Dienst"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": "pay ohne Angebot, haendisch: pay an den Heiler fuer das Naehen (Wiedergabe .301: pending)"
+    },
+    {
+      "id": "b18-warrior#233",
+      "corpus": "batch",
+      "offer": "offer.t232.15",
+      "gold": "56 cp",
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-warrior#253",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "40 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-warrior#257",
+      "corpus": "batch",
+      "offer": "offer.t256.16",
+      "gold": "10 cp",
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-warrior#313",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "140 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-warrior#317",
+      "corpus": "batch",
+      "offer": "offer.t316.23",
+      "gold": "200 cp",
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-warrior#317",
+      "corpus": "batch",
+      "offer": "offer.t316.24",
+      "gold": "332 cp",
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-warrior#323",
+      "corpus": "batch",
+      "offer": "offer.t320.28",
+      "gold": "30 cp",
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-mage#11",
+      "corpus": "batch",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-mage#35",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "40 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-mage#39",
+      "corpus": "batch",
+      "offer": "offer.t38.3",
+      "gold": "91 cp",
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-mage#45",
+      "corpus": "batch",
+      "offer": "offer.t44.4",
+      "gold": "140 cp",
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-mage#101",
+      "corpus": "batch",
+      "offer": "offer.t100.5",
+      "gold": "58 cp",
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-mage#109",
+      "corpus": "batch",
+      "offer": "offer.t108.7",
+      "gold": "56 cp",
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-mage#129",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "150 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-mage#135",
+      "corpus": "batch",
+      "offer": "offer.t132.8",
+      "gold": "12 cp",
+      "kinds": [
+        "Dienst"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-mage#141",
+      "corpus": "batch",
+      "offer": "offer.t142.9",
+      "gold": "40 cp",
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-mage#163",
+      "corpus": "batch",
+      "offer": "offer.t152.11",
+      "gold": "4 cp",
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-mage#171",
+      "corpus": "batch",
+      "offer": "offer.manuals.locblackgateguild_hall",
+      "gold": "80 cp",
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": "Kanonlager (Lehrbuch)"
+    },
+    {
+      "id": "b19-rogue#11",
+      "corpus": "batch",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-rogue#31",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "40 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-rogue#39",
+      "corpus": "batch",
+      "offer": "offer.t38.2",
+      "gold": "48 cp",
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": "Angebotszeilen fehlen: Art aus Buchungstext \"Quilted Fighting Robes\""
+    },
+    {
+      "id": "b19-rogue#49",
+      "corpus": "batch",
+      "offer": "offer.t48.4",
+      "gold": "11 cp",
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#9",
+      "corpus": "batch",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#37",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "40 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#79",
+      "corpus": "batch",
+      "offer": "offer.t78.4",
+      "gold": "3 cp",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "kombination": false,
+      "gebuendelt": true,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#91",
+      "corpus": "batch",
+      "offer": "offer.t90.6",
+      "gold": "5 cp",
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#109",
+      "corpus": "batch",
+      "offer": "offer.t108.7",
+      "gold": "34 cp",
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#113",
+      "corpus": "batch",
+      "offer": "offer.t112.8",
+      "gold": "80 cp",
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#157",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "3 cp",
+      "kinds": [
+        "Dienst"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": "pay ohne Angebot, haendisch: pay an Hessa fuer das Naehen (Vorzug: \"The coin crossed the table\"); Wiedergabe .301: pending"
+    },
+    {
+      "id": "b19-warrior#157",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "140 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#165",
+      "corpus": "batch",
+      "offer": "offer.t162.13",
+      "gold": "8 cp",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "kombination": false,
+      "gebuendelt": true,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#169",
+      "corpus": "batch",
+      "offer": "offer.t168.14",
+      "gold": "20 cp",
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#207",
+      "corpus": "batch",
+      "offer": "offer.t202.15",
+      "gold": "20 cp",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "kombination": false,
+      "gebuendelt": true,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#247",
+      "corpus": "batch",
+      "offer": "offer.t244.16",
+      "gold": "12 cp",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#309",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "150 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#323",
+      "corpus": "batch",
+      "offer": "offer.t320.17",
+      "gold": "230 cp",
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#323",
+      "corpus": "batch",
+      "offer": "offer.t320.18",
+      "gold": "260 cp",
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#329",
+      "corpus": "batch",
+      "offer": "offer.t328.22",
+      "gold": "8 cp",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#333",
+      "corpus": "batch",
+      "offer": "offer.t332.23",
+      "gold": "4 cp",
+      "kinds": [
+        "Mahlzeit"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#343",
+      "corpus": "batch",
+      "offer": "offer.t340.27",
+      "gold": "200 cp",
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#347",
+      "corpus": "batch",
+      "offer": "offer.t346.28",
+      "gold": "30 cp",
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#399",
+      "corpus": "batch",
+      "offer": null,
+      "gold": "140 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "ivo#7",
+      "corpus": "iib",
+      "offer": "offer.registration",
+      "gold": 20,
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "ivo#21",
+      "corpus": "iib",
+      "offer": null,
+      "gold": 30,
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "ivo#57",
+      "corpus": "iib",
+      "offer": null,
+      "gold": 45,
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "ivo#59",
+      "corpus": "iib",
+      "offer": "offer.manuals.localderwatchguild_hall",
+      "gold": 80,
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": "Kanonlager (Lehrbuch)"
+    },
+    {
+      "id": "ivo#83",
+      "corpus": "iib",
+      "offer": null,
+      "gold": 90,
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "ivo#161",
+      "corpus": "iib",
+      "offer": null,
+      "gold": 145,
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "ivo#161",
+      "corpus": "iib",
+      "offer": null,
+      "gold": 72,
+      "kinds": [
+        "Questlohn-Teilung"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "ivo#203",
+      "corpus": "iib",
+      "offer": null,
+      "gold": 135,
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "ivo#215",
+      "corpus": "iib",
+      "offer": "offer.t214.4",
+      "gold": 3,
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "linn#11",
+      "corpus": "iib",
+      "offer": "offer.registration",
+      "gold": 20,
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "linn#27",
+      "corpus": "iib",
+      "offer": null,
+      "gold": 30,
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "linn#31",
+      "corpus": "iib",
+      "offer": "offer.t30.4",
+      "gold": 7,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "mara#7",
+      "corpus": "iib",
+      "offer": "offer.registration",
+      "gold": 20,
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U205#9",
+      "corpus": "user",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U205#55",
+      "corpus": "user",
+      "offer": null,
+      "gold": "90 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U205#61",
+      "corpus": "user",
+      "offer": "offer.t60.3",
+      "gold": "352 cp",
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U207a#9",
+      "corpus": "user",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U207b#9",
+      "corpus": "user",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U208#9",
+      "corpus": "user",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U213#9",
+      "corpus": "user",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U215#9",
+      "corpus": "user",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U218#9",
+      "corpus": "user",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U218#67",
+      "corpus": "user",
+      "offer": null,
+      "gold": "180 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U218#73",
+      "corpus": "user",
+      "offer": "offer.t72.3",
+      "gold": "4 cp",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U218#103",
+      "corpus": "user",
+      "offer": null,
+      "gold": "160 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U220#9",
+      "corpus": "user",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U263#9",
+      "corpus": "user",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U268#9",
+      "corpus": "user",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U270#9",
+      "corpus": "user",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U270#47",
+      "corpus": "user",
+      "offer": null,
+      "gold": "30 cp",
+      "kinds": [
+        "Geschenk"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": "gebucht als gift: \"three old silver coins found in the burial coffer behind the shifted slab\" (in der Sache ein Fund, kein Geschenk)"
+    },
+    {
+      "id": "U276#9",
+      "corpus": "user",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U276#43",
+      "corpus": "user",
+      "offer": null,
+      "gold": "50 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U276#43",
+      "corpus": "user",
+      "offer": null,
+      "gold": "13 cp",
+      "kinds": [
+        "Questlohn-Teilung"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U276#43",
+      "corpus": "user",
+      "offer": null,
+      "gold": "12 cp",
+      "kinds": [
+        "Questlohn-Teilung"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U276#43",
+      "corpus": "user",
+      "offer": null,
+      "gold": "12 cp",
+      "kinds": [
+        "Questlohn-Teilung"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U276f#28",
+      "corpus": "user",
+      "offer": null,
+      "gold": "160 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U277#9",
+      "corpus": "user",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U277#53",
+      "corpus": "user",
+      "offer": null,
+      "gold": "160 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U277#53",
+      "corpus": "user",
+      "offer": null,
+      "gold": "80 cp",
+      "kinds": [
+        "Questlohn-Teilung"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U283a#9",
+      "corpus": "user",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U283a#27",
+      "corpus": "user",
+      "offer": null,
+      "gold": "45 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U283b#9",
+      "corpus": "user",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U283b#19",
+      "corpus": "user",
+      "offer": null,
+      "gold": "40 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U283b#51",
+      "corpus": "user",
+      "offer": null,
+      "gold": "70 cp",
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U283b#59",
+      "corpus": "user",
+      "offer": "offer.t58.3",
+      "gold": "8 cp",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "kombination": false,
+      "gebuendelt": true,
+      "note": null
+    },
+    {
+      "id": "U284#9",
+      "corpus": "user",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U286#9",
+      "corpus": "user",
+      "offer": "offer.registration",
+      "gold": "20 cp",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U287a#9",
+      "corpus": "user",
+      "offer": "offer.registration",
+      "gold": 20,
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U287a#23",
+      "corpus": "user",
+      "offer": null,
+      "gold": 30,
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U287a#67",
+      "corpus": "user",
+      "offer": null,
+      "gold": 60,
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U287a#79",
+      "corpus": "user",
+      "offer": "offer.t78.3",
+      "gold": 36,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U287a#87",
+      "corpus": "user",
+      "offer": "offer.t86.4",
+      "gold": 120,
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U287a#91",
+      "corpus": "user",
+      "offer": "offer.t90.5",
+      "gold": 8,
+      "kinds": [
+        "Unterkunft"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U287a#143",
+      "corpus": "user",
+      "offer": null,
+      "gold": 150,
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U287b#9",
+      "corpus": "user",
+      "offer": "offer.registration",
+      "gold": 20,
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U287b#45",
+      "corpus": "user",
+      "offer": null,
+      "gold": 150,
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U287b#49",
+      "corpus": "user",
+      "offer": null,
+      "gold": 75,
+      "kinds": [
+        "freie Zahlung"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U287b#63",
+      "corpus": "user",
+      "offer": null,
+      "gold": 45,
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U287b#71",
+      "corpus": "user",
+      "offer": "offer.t70.3",
+      "gold": 1,
+      "kinds": [
+        "Dienst"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U287b#81",
+      "corpus": "user",
+      "offer": "offer.t80.6",
+      "gold": 10,
+      "kinds": [
+        "Unterkunft"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U287b#143",
+      "corpus": "user",
+      "offer": null,
+      "gold": 120,
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U287b#151",
+      "corpus": "user",
+      "offer": "offer.t150.7",
+      "gold": 30,
+      "kinds": [
+        "Dienst"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U30#9",
+      "corpus": "user",
+      "offer": "offer.registration",
+      "gold": 20,
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U30#27",
+      "corpus": "user",
+      "offer": null,
+      "gold": 50,
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U30#53",
+      "corpus": "user",
+      "offer": null,
+      "gold": 110,
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U30#59",
+      "corpus": "user",
+      "offer": "offer.t58.3",
+      "gold": 20,
+      "kinds": [
+        "Unterkunft",
+        "Dienst"
+      ],
+      "kombination": true,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U30#101",
+      "corpus": "user",
+      "offer": null,
+      "gold": 110,
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U30#131",
+      "corpus": "user",
+      "offer": null,
+      "gold": 150,
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U30#161",
+      "corpus": "user",
+      "offer": null,
+      "gold": 75,
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U30#165",
+      "corpus": "user",
+      "offer": "offer.t164.5",
+      "gold": 12,
+      "kinds": [
+        "Unterkunft"
+      ],
+      "kombination": false,
+      "gebuendelt": true,
+      "note": null
+    },
+    {
+      "id": "U30#185",
+      "corpus": "user",
+      "offer": null,
+      "gold": 60,
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U32#9",
+      "corpus": "user",
+      "offer": "offer.registration",
+      "gold": 20,
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U32#23",
+      "corpus": "user",
+      "offer": null,
+      "gold": 45,
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U32#61",
+      "corpus": "user",
+      "offer": null,
+      "gold": 160,
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U32#67",
+      "corpus": "user",
+      "offer": "offer.t66.3",
+      "gold": 18,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U33#7",
+      "corpus": "user",
+      "offer": "offer.registration",
+      "gold": 20,
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U33#19",
+      "corpus": "user",
+      "offer": null,
+      "gold": 30,
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U33#65",
+      "corpus": "user",
+      "offer": null,
+      "gold": 90,
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U33#75",
+      "corpus": "user",
+      "offer": "offer.t74.3",
+      "gold": 49,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "U33#81",
+      "corpus": "user",
+      "offer": "offer.t80.4",
+      "gold": 5,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    }
+  ],
+  "gebucht_batch_wiedergabe": [
+    {
+      "id": "b16-rogue-sale#9",
+      "corpus": "batch",
+      "offer": "offer.registration",
+      "gold": 20,
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b16-rogue-sale#71",
+      "corpus": "batch",
+      "offer": "offer.manuals.locglassmereguild_hall",
+      "gold": 80,
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": "Kanonlager (Lehrbuch)"
+    },
+    {
+      "id": "b17-mage#7",
+      "corpus": "batch",
+      "offer": "offer.registration",
+      "gold": 20,
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-mage#89",
+      "corpus": "batch",
+      "offer": "offer.t88.3",
+      "gold": 65,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-mage#179",
+      "corpus": "batch",
+      "offer": "offer.t178.4",
+      "gold": 4,
+      "kinds": [
+        "Dienst"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-mage#181",
+      "corpus": "batch",
+      "offer": "offer.t180.5",
+      "gold": 20,
+      "kinds": [
+        "Unterkunft"
+      ],
+      "kombination": false,
+      "gebuendelt": true,
+      "note": null
+    },
+    {
+      "id": "b17-rogue#9",
+      "corpus": "batch",
+      "offer": "offer.registration",
+      "gold": 20,
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-rogue#27",
+      "corpus": "batch",
+      "offer": "offer.t26.2",
+      "gold": 18,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-rogue#77",
+      "corpus": "batch",
+      "offer": "offer.t76.4",
+      "gold": 1,
+      "kinds": [
+        "Mahlzeit"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-rogue#163",
+      "corpus": "batch",
+      "offer": "offer.t162.5",
+      "gold": 65,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-rogue#167",
+      "corpus": "batch",
+      "offer": "offer.t166.6",
+      "gold": 80,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-rogue#171",
+      "corpus": "batch",
+      "offer": "offer.t170.7",
+      "gold": 11,
+      "kinds": [
+        "Unterkunft",
+        "Mahlzeit"
+      ],
+      "kombination": true,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-rogue#217",
+      "corpus": "batch",
+      "offer": null,
+      "gold": 60,
+      "kinds": [
+        "Questlohn"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-rogue#225",
+      "corpus": "batch",
+      "offer": "offer.t224.8",
+      "gold": 160,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-warrior#9",
+      "corpus": "batch",
+      "offer": "offer.registration",
+      "gold": 20,
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-warrior#69",
+      "corpus": "batch",
+      "offer": "offer.t68.4",
+      "gold": 3,
+      "kinds": [
+        "Dienst",
+        "Kauf"
+      ],
+      "kombination": true,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-warrior#75",
+      "corpus": "batch",
+      "offer": "offer.t68.4",
+      "gold": 3,
+      "kinds": [
+        "Dienst",
+        "Kauf"
+      ],
+      "kombination": true,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-warrior#77",
+      "corpus": "batch",
+      "offer": "offer.t76.5",
+      "gold": 3,
+      "kinds": [
+        "Mahlzeit"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-warrior#81",
+      "corpus": "batch",
+      "offer": "offer.t80.7",
+      "gold": 4,
+      "kinds": [
+        "Unterkunft"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-warrior#83",
+      "corpus": "batch",
+      "offer": "offer.t78.6",
+      "gold": 1,
+      "kinds": [
+        "Mahlzeit"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-warrior#121",
+      "corpus": "batch",
+      "offer": "offer.t118.8",
+      "gold": 90,
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-warrior#133",
+      "corpus": "batch",
+      "offer": "offer.t134.12",
+      "gold": 40,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-warrior#143",
+      "corpus": "batch",
+      "offer": "offer.t142.13",
+      "gold": 8,
+      "kinds": [
+        "Dienst"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": "Angebotszeilen fehlen: Art aus Buchungstext \"edge true'd and straps tightened on his own gear\""
+    },
+    {
+      "id": "b17-warrior#185",
+      "corpus": "batch",
+      "offer": "offer.t184.14",
+      "gold": 42,
+      "kinds": [
+        "Mahlzeit"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b17-warrior#187",
+      "corpus": "batch",
+      "offer": "offer.t184.14",
+      "gold": 42,
+      "kinds": [
+        "Mahlzeit"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-mage#9",
+      "corpus": "batch",
+      "offer": "offer.registration",
+      "gold": 20,
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-rogue#9",
+      "corpus": "batch",
+      "offer": "offer.registration",
+      "gold": 20,
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-rogue#37",
+      "corpus": "batch",
+      "offer": "offer.t36.2",
+      "gold": 48,
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-rogue#89",
+      "corpus": "batch",
+      "offer": "offer.t88.3",
+      "gold": 2,
+      "kinds": [
+        "Unterkunft"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-rogue#95",
+      "corpus": "batch",
+      "offer": "offer.t94.5",
+      "gold": 1,
+      "kinds": [
+        "Dienst"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-rogue#137",
+      "corpus": "batch",
+      "offer": "offer.t136.6",
+      "gold": 1,
+      "kinds": [
+        "Unterkunft"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-rogue#261",
+      "corpus": "batch",
+      "offer": "offer.t260.8",
+      "gold": 30,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-warrior#7",
+      "corpus": "batch",
+      "offer": "offer.registration",
+      "gold": 20,
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-warrior#39",
+      "corpus": "batch",
+      "offer": "offer.t38.2",
+      "gold": 64,
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-warrior#39",
+      "corpus": "batch",
+      "offer": "offer.t38.3",
+      "gold": 20,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-warrior#167",
+      "corpus": "batch",
+      "offer": "offer.t166.4",
+      "gold": 85,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-warrior#173",
+      "corpus": "batch",
+      "offer": "offer.t172.9",
+      "gold": 72,
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-warrior#177",
+      "corpus": "batch",
+      "offer": "offer.t176.10",
+      "gold": 80,
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-warrior#233",
+      "corpus": "batch",
+      "offer": "offer.t232.15",
+      "gold": 56,
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-warrior#257",
+      "corpus": "batch",
+      "offer": "offer.t256.16",
+      "gold": 10,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-warrior#317",
+      "corpus": "batch",
+      "offer": "offer.t316.23",
+      "gold": 200,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-warrior#317",
+      "corpus": "batch",
+      "offer": "offer.t316.24",
+      "gold": 332,
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b18-warrior#323",
+      "corpus": "batch",
+      "offer": "offer.t320.28",
+      "gold": 30,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-mage#11",
+      "corpus": "batch",
+      "offer": "offer.registration",
+      "gold": 20,
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-mage#39",
+      "corpus": "batch",
+      "offer": "offer.t38.3",
+      "gold": 91,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-mage#45",
+      "corpus": "batch",
+      "offer": "offer.t44.4",
+      "gold": 140,
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-mage#101",
+      "corpus": "batch",
+      "offer": "offer.t100.5",
+      "gold": 58,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-mage#109",
+      "corpus": "batch",
+      "offer": "offer.t108.7",
+      "gold": 56,
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-mage#135",
+      "corpus": "batch",
+      "offer": "offer.t132.8",
+      "gold": 12,
+      "kinds": [
+        "Dienst"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-mage#141",
+      "corpus": "batch",
+      "offer": "offer.t142.9",
+      "gold": 40,
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-mage#151",
+      "corpus": "batch",
+      "offer": "offer.t146.10",
+      "gold": 4,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-mage#163",
+      "corpus": "batch",
+      "offer": "offer.t152.11",
+      "gold": 4,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-mage#171",
+      "corpus": "batch",
+      "offer": "offer.manuals.locblackgateguild_hall",
+      "gold": 80,
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": "Kanonlager (Lehrbuch)"
+    },
+    {
+      "id": "b19-rogue#11",
+      "corpus": "batch",
+      "offer": "offer.registration",
+      "gold": 20,
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-rogue#39",
+      "corpus": "batch",
+      "offer": "offer.t38.2",
+      "gold": 48,
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": "Angebotszeilen fehlen: Art aus Buchungstext \"Quilted Fighting Robes\""
+    },
+    {
+      "id": "b19-rogue#49",
+      "corpus": "batch",
+      "offer": "offer.t48.4",
+      "gold": 11,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#9",
+      "corpus": "batch",
+      "offer": "offer.registration",
+      "gold": 20,
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#79",
+      "corpus": "batch",
+      "offer": "offer.t78.4",
+      "gold": 3,
+      "kinds": [
+        "Unterkunft"
+      ],
+      "kombination": false,
+      "gebuendelt": true,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#91",
+      "corpus": "batch",
+      "offer": "offer.t90.6",
+      "gold": 5,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#109",
+      "corpus": "batch",
+      "offer": "offer.t108.7",
+      "gold": 34,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#113",
+      "corpus": "batch",
+      "offer": "offer.t112.8",
+      "gold": 80,
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#163",
+      "corpus": "batch",
+      "offer": "offer.t162.13",
+      "gold": 8,
+      "kinds": [
+        "Unterkunft"
+      ],
+      "kombination": false,
+      "gebuendelt": true,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#165",
+      "corpus": "batch",
+      "offer": "offer.t162.13",
+      "gold": 8,
+      "kinds": [
+        "Unterkunft"
+      ],
+      "kombination": false,
+      "gebuendelt": true,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#169",
+      "corpus": "batch",
+      "offer": "offer.t168.14",
+      "gold": 20,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#207",
+      "corpus": "batch",
+      "offer": "offer.t202.15",
+      "gold": 20,
+      "kinds": [
+        "Unterkunft"
+      ],
+      "kombination": false,
+      "gebuendelt": true,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#247",
+      "corpus": "batch",
+      "offer": "offer.t244.16",
+      "gold": 12,
+      "kinds": [
+        "Unterkunft"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#323",
+      "corpus": "batch",
+      "offer": "offer.t320.17",
+      "gold": 230,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#323",
+      "corpus": "batch",
+      "offer": "offer.t320.18",
+      "gold": 260,
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#329",
+      "corpus": "batch",
+      "offer": "offer.t328.22",
+      "gold": 8,
+      "kinds": [
+        "Unterkunft"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#333",
+      "corpus": "batch",
+      "offer": "offer.t332.23",
+      "gold": 4,
+      "kinds": [
+        "Mahlzeit"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#343",
+      "corpus": "batch",
+      "offer": "offer.t340.27",
+      "gold": 200,
+      "kinds": [
+        "Verkauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    },
+    {
+      "id": "b19-warrior#347",
+      "corpus": "batch",
+      "offer": "offer.t346.28",
+      "gold": 30,
+      "kinds": [
+        "Kauf"
+      ],
+      "kombination": false,
+      "gebuendelt": false,
+      "note": null
+    }
+  ],
+  "versucht": [
+    {
+      "id": "b16-rogue-sale#7",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b16-rogue-sale#9",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b16-rogue-sale#71",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Kauf"
+      ],
+      "handel": [
+        "Kauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b16-rogue-sale#77",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b16-rogue-sale#79",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf",
+        "Unterkunft"
+      ],
+      "handel": [
+        "Verkauf",
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-mage#5",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-mage#7",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-mage#89",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-mage#177",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Dienst"
+      ],
+      "handel": [
+        "Dienst"
+      ],
+      "manuell": true,
+      "why": "pay an den Heiler ohne Betrag (pending no_amount); Buchung erst #179 ueber Angebot"
+    },
+    {
+      "id": "b17-mage#179",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Dienst",
+        "Unterkunft"
+      ],
+      "handel": [
+        "Dienst",
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-mage#181",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-rogue#9",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-rogue#19",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "freie Zahlung"
+      ],
+      "handel": [
+        "freie Zahlung"
+      ],
+      "manuell": true,
+      "why": "Entschaedigung an Bree \"for the days she can't work\" (Wiedergabe .301: pending)"
+    },
+    {
+      "id": "b17-rogue#25",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-rogue#27",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-rogue#77",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Mahlzeit"
+      ],
+      "handel": [
+        "Mahlzeit"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-rogue#163",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-rogue#165",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-rogue#167",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-rogue#169",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-rogue#171",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Unterkunft",
+        "Mahlzeit"
+      ],
+      "handel": [
+        "Unterkunft",
+        "Mahlzeit"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-rogue#221",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-rogue#225",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-rogue#227",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-rogue#229",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-rogue#247",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Mahlzeit",
+        "Unterkunft"
+      ],
+      "handel": [
+        "Mahlzeit",
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-warrior#7",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-warrior#9",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-warrior#65",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Unterkunft",
+        "Mahlzeit",
+        "Dienst"
+      ],
+      "handel": [
+        "Unterkunft",
+        "Mahlzeit",
+        "Dienst"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-warrior#67",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Dienst",
+        "Mahlzeit"
+      ],
+      "handel": [
+        "Dienst",
+        "Mahlzeit"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-warrior#69",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Dienst",
+        "Kauf"
+      ],
+      "handel": [
+        "Dienst",
+        "Kauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-warrior#75",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Dienst",
+        "Kauf"
+      ],
+      "handel": [
+        "Dienst",
+        "Kauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-warrior#77",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Mahlzeit"
+      ],
+      "handel": [
+        "Mahlzeit"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-warrior#81",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-warrior#83",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Mahlzeit"
+      ],
+      "handel": [
+        "Mahlzeit"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-warrior#119",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Kauf"
+      ],
+      "handel": [
+        "Kauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-warrior#121",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Kauf"
+      ],
+      "handel": [
+        "Kauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-warrior#125",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-warrior#129",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-warrior#131",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-warrior#133",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-warrior#143",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Dienst"
+      ],
+      "handel": [
+        "Dienst"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-warrior#145",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-warrior#147",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-warrior#185",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Mahlzeit"
+      ],
+      "handel": [
+        "Mahlzeit"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-warrior#187",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Mahlzeit"
+      ],
+      "handel": [
+        "Mahlzeit"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-warrior#265",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-warrior#267",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-warrior#269",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b17-warrior#293",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-mage#7",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-mage#9",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-rogue#9",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-rogue#37",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Kauf"
+      ],
+      "handel": [
+        "Kauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-rogue#85",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-rogue#89",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-rogue#95",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Dienst"
+      ],
+      "handel": [
+        "Dienst"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-rogue#131",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Dienst"
+      ],
+      "handel": [
+        "Dienst"
+      ],
+      "manuell": true,
+      "why": "Gebuehr fuer die Berichtigung des Auftragszettels (Angebot #129 service/other); pay pending"
+    },
+    {
+      "id": "b18-rogue#137",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-rogue#163",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Questabgabe"
+      ],
+      "handel": [],
+      "manuell": true,
+      "why": "Zettel und Beweis an die Schreiberin; Zettel und Beweis an die Schreiberin"
+    },
+    {
+      "id": "b18-rogue#189",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-rogue#193",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-rogue#195",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-rogue#259",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-rogue#261",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-rogue#267",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-rogue#315",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-rogue#323",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Questabgabe"
+      ],
+      "handel": [],
+      "manuell": true,
+      "why": "Zettel beim Schreiber hinterlegt"
+    },
+    {
+      "id": "b18-rogue#331",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-rogue#333",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": true,
+      "why": "Beuteteile \"for the agreed 26 gold\" als other; keine Buchung"
+    },
+    {
+      "id": "b18-rogue#335",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-rogue#337",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-rogue#339",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-rogue#341",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-rogue#343",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-rogue#347",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-rogue#349",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-rogue#351",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-rogue#377",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "kein Handel"
+      ],
+      "handel": [],
+      "manuell": true,
+      "why": "Beweisstueck an Odo"
+    },
+    {
+      "id": "b18-warrior#5",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-warrior#7",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-warrior#39",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Kauf",
+        "Verkauf"
+      ],
+      "handel": [
+        "Kauf",
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-warrior#41",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-warrior#43",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-warrior#45",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-warrior#53",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": true,
+      "why": "\"Ten the pair, done\" - Uebergabe per give, Geld nicht gebucht; \"Ten the pair, done\" - Uebergabe per give, Geld nicht gebucht"
+    },
+    {
+      "id": "b18-warrior#161",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": "offer.accept ohne Angebots-ID, Wortlaut \"sell\""
+    },
+    {
+      "id": "b18-warrior#165",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-warrior#167",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-warrior#173",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Kauf"
+      ],
+      "handel": [
+        "Kauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-warrior#175",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Kauf"
+      ],
+      "handel": [
+        "Kauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-warrior#177",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Kauf"
+      ],
+      "handel": [
+        "Kauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-warrior#179",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Geschenk"
+      ],
+      "handel": [
+        "Geschenk"
+      ],
+      "manuell": true,
+      "why": "alte Plattenruestung \"as used stock\" beim Schmied gelassen (Grenzfall Inzahlungnahme)"
+    },
+    {
+      "id": "b18-warrior#227",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Dienst"
+      ],
+      "handel": [
+        "Dienst"
+      ],
+      "manuell": true,
+      "why": "pay an den Heiler fuer das Naehen (Wiedergabe .301: pending)"
+    },
+    {
+      "id": "b18-warrior#233",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Kauf"
+      ],
+      "handel": [
+        "Kauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-warrior#257",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-warrior#259",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-warrior#315",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-warrior#317",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf",
+        "Kauf"
+      ],
+      "handel": [
+        "Verkauf",
+        "Kauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b18-warrior#323",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-mage#9",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-mage#11",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-mage#39",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-mage#45",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Kauf"
+      ],
+      "handel": [
+        "Kauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-mage#99",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-mage#101",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-mage#109",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Kauf"
+      ],
+      "handel": [
+        "Kauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-mage#131",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Dienst"
+      ],
+      "handel": [
+        "Dienst"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-mage#135",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Dienst"
+      ],
+      "handel": [
+        "Dienst"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-mage#139",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Dienst"
+      ],
+      "handel": [
+        "Dienst"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-mage#141",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Dienst"
+      ],
+      "handel": [
+        "Dienst"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-mage#151",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-mage#163",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-mage#171",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Kauf"
+      ],
+      "handel": [
+        "Kauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-rogue#9",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-rogue#11",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-rogue#39",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Kauf"
+      ],
+      "handel": [
+        "Kauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-rogue#45",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-rogue#49",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-warrior#7",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-warrior#9",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-warrior#75",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-warrior#77",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-warrior#79",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-warrior#89",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Questabgabe"
+      ],
+      "handel": [],
+      "manuell": true,
+      "why": "Auftragszettel an die Schreiberin"
+    },
+    {
+      "id": "b19-warrior#91",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-warrior#109",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-warrior#113",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Kauf"
+      ],
+      "handel": [
+        "Kauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-warrior#157",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Dienst"
+      ],
+      "handel": [
+        "Dienst"
+      ],
+      "manuell": true,
+      "why": "pay an Hessa fuer das Naehen (Vorzug: \"The coin crossed the table\"); Wiedergabe .301: pending"
+    },
+    {
+      "id": "b19-warrior#161",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-warrior#163",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-warrior#165",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-warrior#169",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-warrior#207",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-warrior#243",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-warrior#247",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-warrior#317",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Dienst"
+      ],
+      "handel": [
+        "Dienst"
+      ],
+      "manuell": true,
+      "why": "pay an Maren fuer die Heilung; refused \"nobody to pay\""
+    },
+    {
+      "id": "b19-warrior#319",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-warrior#321",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-warrior#323",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf",
+        "Kauf"
+      ],
+      "handel": [
+        "Verkauf",
+        "Kauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-warrior#325",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Geschenk"
+      ],
+      "handel": [
+        "Geschenk"
+      ],
+      "manuell": true,
+      "why": "abgenutzte Startklinge an den Schmied \"to take off my hands\""
+    },
+    {
+      "id": "b19-warrior#327",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-warrior#329",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-warrior#331",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Mahlzeit"
+      ],
+      "handel": [
+        "Mahlzeit"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-warrior#333",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Mahlzeit"
+      ],
+      "handel": [
+        "Mahlzeit"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-warrior#339",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-warrior#343",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "b19-warrior#347",
+      "corpus": "batch",
+      "via": "text",
+      "kinds": [
+        "Kauf"
+      ],
+      "handel": [
+        "Kauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "ivo#7",
+      "corpus": "iib",
+      "via": "hud",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "ivo#31",
+      "corpus": "iib",
+      "via": "text",
+      "kinds": [
+        "Dienst"
+      ],
+      "handel": [
+        "Dienst"
+      ],
+      "manuell": true,
+      "why": "ein Gold fuer die Probestunde (Unterricht); Wiedergabe .301: pending"
+    },
+    {
+      "id": "ivo#59",
+      "corpus": "iib",
+      "via": "hud",
+      "kinds": [
+        "Kauf"
+      ],
+      "handel": [
+        "Kauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "ivo#211",
+      "corpus": "iib",
+      "via": "hud",
+      "kinds": [
+        "Kauf"
+      ],
+      "handel": [
+        "Kauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "ivo#215",
+      "corpus": "iib",
+      "via": "hud",
+      "kinds": [
+        "Kauf"
+      ],
+      "handel": [
+        "Kauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "ivo#219",
+      "corpus": "iib",
+      "via": "text",
+      "kinds": [
+        "Questabgabe"
+      ],
+      "handel": [],
+      "manuell": true,
+      "why": "Proviantpakete an Serra fuer \"Provisions for the road\""
+    },
+    {
+      "id": "ivo#221",
+      "corpus": "iib",
+      "via": "text",
+      "kinds": [
+        "Questabgabe"
+      ],
+      "handel": [],
+      "manuell": true,
+      "why": "Zettel zurueck an Serra"
+    },
+    {
+      "id": "linn#11",
+      "corpus": "iib",
+      "via": "hud",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "linn#29",
+      "corpus": "iib",
+      "via": "hud",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "linn#31",
+      "corpus": "iib",
+      "via": "hud",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "mara#7",
+      "corpus": "iib",
+      "via": "hud",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U205#7",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U205#9",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U205#59",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U205#61",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U207a#7",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U207a#9",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U207b#7",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U207b#9",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U208#7",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U208#9",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U213#7",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U213#9",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U213#19",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "freie Zahlung"
+      ],
+      "handel": [
+        "freie Zahlung"
+      ],
+      "manuell": true,
+      "why": "Silber an Wegelagerer (Erpressung), other, nicht gebucht"
+    },
+    {
+      "id": "U213#21",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "freie Zahlung"
+      ],
+      "handel": [
+        "freie Zahlung"
+      ],
+      "manuell": true,
+      "why": "ganzer Beutel und Stab an Wegelagerer (Erpressung), other, nicht gebucht"
+    },
+    {
+      "id": "U215#7",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U215#9",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U218#7",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U218#9",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U218#73",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U220#7",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U220#9",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U263#7",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U263#9",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U268#7",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U268#9",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U270#7",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U270#9",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U276#7",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U276#9",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U277#7",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U277#9",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U277#49",
+      "corpus": "user",
+      "via": "hud",
+      "kinds": [
+        "Geschenk"
+      ],
+      "handel": [
+        "Geschenk"
+      ],
+      "manuell": true,
+      "why": "HUD Geben: Heiltrank an Dole"
+    },
+    {
+      "id": "U283a#7",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U283a#9",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U283b#7",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U283b#9",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U283b#59",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U284#7",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U284#9",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U286#7",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U286#9",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U287a#7",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U287a#9",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U287a#77",
+      "corpus": "user",
+      "via": "hud",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U287a#79",
+      "corpus": "user",
+      "via": "hud",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U287a#87",
+      "corpus": "user",
+      "via": "hud",
+      "kinds": [
+        "Kauf"
+      ],
+      "handel": [
+        "Kauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U287a#91",
+      "corpus": "user",
+      "via": "hud",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U287a#151",
+      "corpus": "user",
+      "via": "hud",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U287a#155",
+      "corpus": "user",
+      "via": "hud",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U287b#7",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U287b#9",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U287b#47",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "freie Zahlung"
+      ],
+      "handel": [
+        "freie Zahlung"
+      ],
+      "manuell": true,
+      "why": "Anteil des Holzfaellers (75 Gold) beim Schreiber hinterlegt; Buchung #49 als decision"
+    },
+    {
+      "id": "U287b#71",
+      "corpus": "user",
+      "via": "hud",
+      "kinds": [
+        "Dienst"
+      ],
+      "handel": [
+        "Dienst"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U287b#81",
+      "corpus": "user",
+      "via": "hud",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U287b#151",
+      "corpus": "user",
+      "via": "hud",
+      "kinds": [
+        "Dienst"
+      ],
+      "handel": [
+        "Dienst"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U30#7",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U30#9",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U30#57",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Unterkunft",
+        "Dienst"
+      ],
+      "handel": [
+        "Unterkunft",
+        "Dienst"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U30#59",
+      "corpus": "user",
+      "via": "hud",
+      "kinds": [
+        "Unterkunft",
+        "Dienst"
+      ],
+      "handel": [
+        "Unterkunft",
+        "Dienst"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U30#165",
+      "corpus": "user",
+      "via": "hud",
+      "kinds": [
+        "Unterkunft"
+      ],
+      "handel": [
+        "Unterkunft"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U30#191",
+      "corpus": "user",
+      "via": "hud",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U30#195",
+      "corpus": "user",
+      "via": "hud",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U30#197",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U32#7",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U32#9",
+      "corpus": "user",
+      "via": "text",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U32#65",
+      "corpus": "user",
+      "via": "hud",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U32#67",
+      "corpus": "user",
+      "via": "hud",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U33#7",
+      "corpus": "user",
+      "via": "hud",
+      "kinds": [
+        "Gildengebuehr"
+      ],
+      "handel": [
+        "Gildengebuehr"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U33#73",
+      "corpus": "user",
+      "via": "hud",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U33#75",
+      "corpus": "user",
+      "via": "hud",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U33#79",
+      "corpus": "user",
+      "via": "hud",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    },
+    {
+      "id": "U33#81",
+      "corpus": "user",
+      "via": "hud",
+      "kinds": [
+        "Verkauf"
+      ],
+      "handel": [
+        "Verkauf"
+      ],
+      "manuell": false,
+      "why": null
+    }
+  ]
+}

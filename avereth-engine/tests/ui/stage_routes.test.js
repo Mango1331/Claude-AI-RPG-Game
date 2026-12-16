@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {itineraries} from '../../src/ui/stage/world/itinerary.js';
 import {printedRoad,travelCamera} from '../../src/ui/stage/world/navigator.js';
 import {projectAtlas,indexSheets} from '../../src/ui/stage/world/projection.js';
 import {readFileSync} from 'node:fs';
@@ -142,6 +143,11 @@ test('Atlas III · reverse from a saved bend, turn again, book only the remainin
         };
         let s=await halt(dest);
         assert.equal(option(s,home).minutes,87);
+        const preview=itineraries(s,c);
+        assert.equal(preview(home).heading,'Ab Haltepunkt');
+        assert.equal(preview(to).rows[0].minutes,27);
+        assert.equal(preview(dest).paid,87);
+        assert.equal(preview(dest).rows[0].minutes,88);
         assert.equal(option(s,to).minutes,27);
         assert.equal(option(s,'town.raft-end').minutes,28);
         const reverse=ride(s,home);
@@ -185,6 +191,9 @@ test('Atlas III · alternative paths and vehicles use only legal links',async()=
     const leg=(mode,prefer)=>travelPlan(s,c,from,'town.chalkhill',{mode,prefer});
     const foot=leg('foot'),quiet=leg('foot','sheltered'),coach=leg('coach');
     assert.ok(quiet.minutes>foot.minutes);
+    const preview=itineraries(s,c)('town.chalkhill');
+    assert.equal(preview.comparison.minutes,quiet.minutes);
+    assert.equal(preview.rows.reduce((n,r)=>n+r.minutes,0),foot.total);
     assert.ok(foot.legs.some(l=>l.type==='trail'));
     assert.ok(!quiet.legs.some(l=>l.type==='trail'));
     assert.ok(coach.legs.every(l=>ways[l.type].coach));

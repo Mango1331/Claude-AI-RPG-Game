@@ -11,7 +11,7 @@ const point=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t)];
 export function printedRoad(index,model,plan){
     const route=plan?.route;
     if(!route || route.to!==plan.to || model.coarse || model.here!==plan.from || !model.entries.has(plan.to))return null;
-    const points=[],names=new Set(),lands=new Set();
+    const points=[],names=new Set(),lands=new Set(),sections=[];
     let elapsed=0,walked=0,length=0;
     for(const leg of route.legs){
         const paid=clamp((route.paid-elapsed)/leg.minutes);
@@ -22,6 +22,7 @@ export function printedRoad(index,model,plan){
             [leg.from,leg.to].some(k=>!k.startsWith('@') && !model.db[k]) ||
             !index.roads.some(r=>r.land===leg.land && r.name===leg.name))return null;
         if(points.length && delta(points.at(-1),path[0])>.1)return null;
+        sections.push({path,type:leg.type});
         names.add(leg.name);
         lands.add(leg.land);
         const size=path.slice(1).reduce((d,p,i)=>d+delta(path[i],p),0);
@@ -30,7 +31,7 @@ export function printedRoad(index,model,plan){
         points.push(...path.slice(points.length?1:0));
     }
     if(!length || walked>=length)return null;
-    return {points,name:[...names].join(' · '),start:walked/length,
+    return {points,sections,name:[...names].join(' · '),start:walked/length,
         land:model.db[lands.size===1?[...lands][0]:'world'],lands:[...lands]};
 }
 
@@ -105,11 +106,13 @@ export function followRoad(svg,route,model,started){
     const {points}=route;
     const camera=travelCamera(points,route.start,route.stopped);
     const path='M'+points.join(' ');
+    const colors={pass:'#714563',forest:'#33673e',trail:'#6f5426',country:'#945c39',highway:'#985323'};
+    const strokes=route.sections?.map(({path,type})=>`<path d="M${path.join(' ')}" vector-effect="non-scaling-stroke" stroke="${colors[type]}" stroke-width="2" stroke-dasharray="${type==='trail'?'1 6':'3 6'}"/>`).join('');
     svg.innerHTML=`<g class="ap-land">${terrain(route,model)}
         <g stroke-linecap="round" stroke-linejoin="round" fill="none">
             <path d="${path}" vector-effect="non-scaling-stroke" stroke="#482913" stroke-width="8"/>
             <path d="${path}" vector-effect="non-scaling-stroke" stroke="#ffdfa1" stroke-width="5.2"/>
-            <path d="${path}" vector-effect="non-scaling-stroke" stroke="#985323" stroke-width="1.7" stroke-dasharray="3 6"/>
+            ${strokes||`<path d="${path}" vector-effect="non-scaling-stroke" stroke="#985323" stroke-width="1.7" stroke-dasharray="3 6"/>`}
             <path class="ap-wake" vector-effect="non-scaling-stroke" stroke="#2087ff" stroke-width="5"/>
         </g></g>
         <g class="ap-flag" stroke="#4e2617" stroke-width="2.3" stroke-linejoin="round">
@@ -118,7 +121,7 @@ export function followRoad(svg,route,model,started){
         <g class="ap-arrow">
             <circle r="21" fill="#128dff44" stroke="#77eaff" stroke-width="1"/>
             <circle r="14" fill="#0956b6" stroke="#fff9da" stroke-width="2.5"/>
-            <path d="M11 0-7 -8-4 0-7 8Z" fill="#edfcff" stroke="#99dfff"/>
+            ${route.stopped?'<circle r="18" stroke="#ffcd75" stroke-width="3" fill="none"/><circle r="6" fill="#fff6d2"/>':'<path d="M11 0-7 -8-4 0-7 8Z" fill="#edfcff" stroke="#99dfff"/>'}
         </g>`;
     const land=svg.querySelector('.ap-land'),arrow=svg.querySelector('.ap-arrow');
     const wake=svg.querySelector('.ap-wake'),flag=svg.querySelector('.ap-flag');

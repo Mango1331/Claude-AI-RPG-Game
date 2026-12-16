@@ -99,6 +99,12 @@ h1,h2,h3{font:normal 29px/1.12 var(--serif);color:#ffe7b3;margin:6px 0}
 .target,.detail{display:block;border-bottom:1px solid var(--line);padding:13px 5px}
 .target h3,.detail h3{font-size:21px}
 .target.focus,.detail{border-left:2px solid #dfb465;padding:12px;background:#21393a}
+.waylist{margin-top:10px;font:13px/1.45 system-ui;color:#dbe9df}
+.waylist summary{cursor:pointer;color:#a6d9cd}
+.waylist summary:hover{color:#fff3cb}
+.waylist[open]{max-height:160px;overflow:auto;padding-right:5px}
+.waylist div{display:flex;gap:8px;justify-content:space-between;border-top:1px solid var(--line);margin-top:5px;padding-top:4px}
+.waylist b{white-space:nowrap;color:var(--gold);font-weight:500}
 .pair{gap:8px;flex-wrap:wrap;margin-top:10px}
 .pair button{font-size:12px;color:var(--gold);border:1px solid var(--line);padding:6px 9px;border-radius:3px}
 .pair button:hover{background:#2b4a49}

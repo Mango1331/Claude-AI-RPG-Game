@@ -6,6 +6,7 @@ import {loadProductContent} from '../../tests/helpers.js';
 import {atlasPlaces} from '../../src/v4/geography.js';
 import {toJsonLines} from '../extract_adapter.mjs';
 
+const third=process.argv.includes('--atlas-iii');
 let leg=0;
 const goal='town.matwick';
 async function tour({page,seed,fixture,status,calls,idle,hold,shot,check,details}){
@@ -52,10 +53,11 @@ async function tour({page,seed,fixture,status,calls,idle,hold,shot,check,details
         assert.equal((await status()).revision,origin.revision);
         assert.equal(calls.length,cost);
         check.questDraft=true;
-        const g=await campaign(await loadProductContent(),{seed:2});
+        const g=await campaign(await loadProductContent(),{seed:third?667:2});
         const s=g.state();
         const events=[{t:'place.updated',d:{id:'loc.crownheart',set:{known:'reported'}}}];
-        for(const id of ['town.raft-end',goal]){
+        const extra=third?['town.birchplank','town.chalkhill','town.maltrow','town.pippin']:[];
+        for(const id of ['town.raft-end',goal,...extra]){
             const a=atlasPlaces.get(id);
             events.push({t:'place.created',d:{place:{id,name:a.name,kind:a.kind,parent:a.realm,realm:a.realm,tags:[],known:'reported',atlas:id}}});
         }
@@ -79,11 +81,30 @@ async function tour({page,seed,fixture,status,calls,idle,hold,shot,check,details
         details.neighbor=key;
         assert.equal((await status()).revision,start.revision);
         check.borders=true;
+        const inspect=async(id,minutes)=>{
+            await click('.avs-world button[data-id="vale"]');await board('vale');
+            await click('.avs-world #book button[data-id="'+id+'"]');await board(id);
+            const selector='.avs-world #title .waylist';
+            await click(selector+' summary');
+            const line=await page.innerText(selector);
+            assert.ok(line.includes(minutes+' Min.'),line);
+            return line;
+        };
+        if(third){
+            const comparison=await inspect('town.chalkhill',265);
+            assert.match(comparison,/Schmaler Pfad/);
+            await shot('alternative');
+            check.comparison=true;
+        }
         const select=async()=>{
             await click('.avs-world button[data-id="vale"]');await board('vale');
             await click('.avs-world #book button[data-id="'+goal+'"]');await board(goal);
             const go='.avs-world [data-travel="go:'+goal+':"]';
             await page.waitForSelector(go);
+            if(third){
+                await click('.avs-world #title .waylist summary');
+                assert.match(await page.innerText('.avs-world #title .waylist'),leg?/100 Min\./:/175 Min\./);
+            }
             await shot(leg?'continue':'target');
             await click(go);
         };
@@ -116,7 +137,7 @@ async function tour({page,seed,fixture,status,calls,idle,hold,shot,check,details
             if(leg===2)await page.waitForFunction(()=>SillyTavern.getContext().chat.findLast(m=>m.is_user)?.mes.startsWith('#assign'));
             await idle();
             console.log('Reise',leg,await book(),(await status()).user,calls.map(c=>c.purpose));
-            if(leg===1)assert.equal((await status()).extraction,'applied');
+            if(leg!==2)assert.equal((await status()).extraction,'applied');
             else{
                 assert.equal((await book()).free,1);
                 assert.equal(await page.evaluate(()=>SillyTavern.getContext().chat.filter(m=>m.is_user && m.mes.startsWith('#assign')).length),1);
@@ -126,14 +147,23 @@ async function tour({page,seed,fixture,status,calls,idle,hold,shot,check,details
         leg=1;
         await send('road');
         const pause=await book();
-        assert.equal(pause.paid,87);
-        assert.equal(pause.minute-s.clock.minute,87);
+        const paid=third?75:87;
+        assert.equal(pause.paid,paid);
+        assert.equal(pause.minute-s.clock.minute,paid);
+        const snapshot=third && await page.evaluate(()=>JSON.parse(JSON.stringify(SillyTavern.getContext().chat)));
         await page.waitForSelector('.ap-chart:has-text("Halt")');
         await shot('halt');
         await page.evaluate(async()=>{const c=SillyTavern.getContext();await c.saveChat();await c.reloadCurrentChat();});
         await idle();await enter();
         assert.deepEqual(await book(),pause);
         await click('.ap-chart');await locate();await board('vale-09c');
+        if(third){
+            await inspect('town.crownheart',15);
+            await shot('turn');
+            await inspect('town.alderwatch',75);
+            assert.deepEqual(await book(),pause);
+            check.backwardPreview=true;
+        }
         await select();
         leg=2;
         await send('resume');
@@ -152,6 +182,19 @@ async function tour({page,seed,fixture,status,calls,idle,hold,shot,check,details
         check.publicDirectory=true;
         check.road=check.continue=check.clock=true;
         details.minutes=[pause.minute-s.clock.minute,end.minute-pause.minute];
+        if(third){
+            await seed(snapshot);await enter();
+            await click('.ap-chart');await locate();await board('vale-09c');
+            await inspect('town.crownheart',15);
+            await click('.avs-world [data-travel="go:loc.crownheart:"]');
+            leg=3;
+            await send('back');
+            const returned=await book();
+            assert.equal(returned.at,'loc.crownheart');
+            assert.equal(returned.minute-s.clock.minute,90);
+            details.backMinutes=returned.minute-pause.minute;
+            check.returned=true;
+        }
         details.requests=calls.slice(before).map(c=>c.purpose);
     }catch(error){
         console.error('Atlas II',await status(),await book(),calls.map(c=>c.purpose));
@@ -159,10 +202,10 @@ async function tour({page,seed,fixture,status,calls,idle,hold,shot,check,details
         throw error;
     }
 }
-tour.windows=[{when:'Reise: Matwick',open:true,kind:'danger'},{when:'Weiter nach Matwick',open:false}];
+tour.windows=third?[]:[{when:'Reise: Matwick',open:true,kind:'danger'},{when:'Weiter nach Matwick',open:false}];
 tour.answer=call=>{
     if(!leg)return;
-    if(call.purpose==='narrator')return leg===1?'A fallen tree blocks the road. You stop.':'You enter Matwick and see the main square.';
-    if(call.purpose==='extract')return toJsonLines(JSON.stringify({scene:'here',expected:{1:{arrived:leg===2,at:leg===2?goal:null,with:null}},deltas:[]}));
+    if(call.purpose==='narrator')return leg===3?'You walk back into Crownheart.':leg===1?(third?'Travellers pass. Later a hostile group bars the road. You stop.':'A fallen tree blocks the road. You stop.'):'You enter Matwick and see the main square.';
+    if(call.purpose==='extract')return toJsonLines(JSON.stringify({scene:'here',expected:{1:{arrived:leg!==1,at:leg===3?'loc.crownheart':leg===2?goal:null,with:null}},deltas:[]}));
 };
 await runPlaytest(tour);

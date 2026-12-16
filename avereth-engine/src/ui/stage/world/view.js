@@ -1,3 +1,4 @@
+import { itineraries } from './itinerary.js';
 import { atlasMarks } from '../atlas-marks.js';
 import { layout } from './layout.js';
 import { icon, emblem } from './icons.js';
@@ -57,6 +58,7 @@ export function prepare(api) {
 
 export function show(host, api, index, journal) {
  const model = projectAtlas(api.state, api.content, index)
+ const itinerary=itineraries(api.state,api.content)
  const {db,at,jobs,targets,chain,project,isMap,visited,children:byParent} = model
  const marks=atlasMarks(api,model.entries)
  const favorites=marks.list()
@@ -328,13 +330,22 @@ function panel(){
  if(tab==='quests')jobList()
  else list()
 }
+function waylist(place){
+ const route=itinerary(place)
+ if(!route)return ''
+ const {rows,comparison,heading,paid}=route
+ const lines=items=>items.map(r=>`<div><span>${esc(r.title)}</span><b>${r.minutes} Min.</b></div>`).join('')
+ const summary=paid?paid+' Min. zurückgelegt':rows.length===1?rows[0].title:rows.length+' Abschnitte'
+ const other=comparison?`<p>Vergleich · defensivere Route · ${comparison.minutes} Min.</p>${lines(comparison.rows)}`:''
+ return `<details class="waylist"><summary>${heading} · ${esc(summary)}</summary>${lines(rows)}${other}</details>`
+}
 function travel(id,place=model.reverse.get(id)){
  const entry=model.entries.get(place)
  if(!entry || entry.here || model.links.get(place)!==id)return ''
  const option=entry.travel.find(o=>!o.disabled)||entry.travel[0]
  if(!option)return ''
  const lock=model.blocked || option.disabled || (api.blocked?'Zug läuft':'')
- return `<div class="pair"><button data-travel="${esc(option.key)}" ${lock?'disabled':''}>${icon('route')}Reise planen · ${esc(entry.name)}${option.minutes!=null?` · ${option.minutes} Min.`:'' }</button></div>${lock?'<small>'+esc(lock)+'</small>':''}`
+ return `${option.minutes!=null?waylist(place):''}<div class="pair"><button data-travel="${esc(option.key)}" ${lock?'disabled':''}>${icon('route')}Reise planen · ${esc(entry.name)}${option.minutes!=null?` · ${option.minutes} Min.`:'' }</button></div>${lock?'<small>'+esc(lock)+'</small>':''}`
 }
 function jobList(){
  const rows=quests().map(id=>{

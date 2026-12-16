@@ -36,6 +36,8 @@ Bei Reibung zuerst widersprüchliche Modellanweisungen, Ortsidentität und tats�
 
 **Neuausrichtung ab 08.12.2026:** Keine weiteren allgemeinen Reisearchitektur-A/B-Langläufe oder automatischen Review-/Korrekturkaskaden. Für die Planung gilt die neue Kanonentscheidung ENT-409/410: gewöhnliche Szenendetails und Micro-Orte brauchen keine mechanische Belegkette; tatsächliche Schutzfolgen bleiben streng. Bei der späteren Abnahme zuerst spielbare Folgehandlung und Wiederherstellung nach Modellfehler (Reswipe/zusätzlicher Zug), Rückkehr zu etablierten Orten und NPCs sowie Save/Revision prüfen. Fachlich aufgehobene technische Restriktionen dürfen nach ausdrücklicher Entscheidung aus Tests entfernt/ersetzt werden, nicht die fachlichen Schutzfälle. Konkrete Abnahmeschwellen und Begrenzung der Korrekturrunden werden im neuen Fachplan vor Umsetzung festgelegt. Keine Freigabe neuer Providerkosten oder Produktarbeit durch diese Dokumentation.
 
+**Deterministische UI-Aktionen und LLM-Fehlertoleranz (Nutzerpräzisierung 17.12.2026):** UI-Reisen, UI-Handel, UI-Kampf, Ausrüstung und Questaktionen werden durch die Engine korrekt und deterministisch verarbeitet; korrekte Ablehnung unzulässiger Aktionen zählt als korrekte Verarbeitung. 100 % ist die technische Anforderung, keine Behauptung fehlerfreier Software. LLM-Fehlertoleranz gilt für Sprachinterpretation, Erzählung und gewöhnliche Weltinformationen, nicht für mechanische Autorität, Besitz, Gold oder Save-Integrität. HUD und Freitext sollen dieselben mechanischen Handler nutzen; nachgelagerte Narration darf gebuchte Ergebnisse nicht verfälschen. Bei natürlichem Freitext ist über 90 %, möglichst 95 % unmittelbare korrekte Erkennung ein Ziel für die Fachplanung, kein pauschal gemessener Freigabewert. Bei Unklarheit sichtbare sichere Rückfalllösung statt zusätzlicher Wortlisten.
+
 ## Branches – ab dieser Etappe verbindlich
 
 1. **`main` nur für Dokumentation und Mess-/Testindizes.** Einträge bei Etappenabschluss bündeln; konkrete Runs dürfen ihren Originalordner bekommen, ohne dass `03`, `06` oder `recherche/README` jedes Mal geändert werden.
@@ -61,11 +63,20 @@ Ein Upload der Usertest-Dateien ist bereits der Auftrag zur Archivierung und una
 
 ## Modelle und Prüfaufwand (Arbeitsstandard nach .276)
 
-- Normaler größerer Claude-Auftrag: **Opus 5.5, Extra hoch, Ultracode aus, Schnellmodus aus**; kleine Korrekturen ggf. Hoch. Maximum nur bei konkreter schwieriger Aufgabe; Ultracode nur für ausdrücklich gewünschte Agenten-Großuntersuchungen. Fable 5.2 künftig nur für gezielte Analysen/Gegenreviews, Hoch oder Extra hoch, Ultracode aus. Modelleinstellungen bei jedem kopierbaren Auftrag separat nennen.
+- Normaler größerer Claude-Auftrag: **Opus 5.5, Extra hoch, Ultracode aus, Schnellmodus aus**; kleine Korrekturen ggf. Hoch. Maximum nur bei konkreter schwieriger Aufgabe; Ultracode nur ausdrücklich beauftragt und mit begründetem Erkenntnisziel; kein Automatismus für Forschung, Fachpläne oder Implementierung. Fable 5.2 künftig nur für gezielte Analysen/Gegenreviews, Hoch oder Extra hoch, Ultracode aus. Modelleinstellungen bei jedem kopierbaren Auftrag separat nennen.
 - Abgeschlossene Teilpakete sichern. Prüfumfang nach der [Abnahmestrategie](#abnahmestrategie); kein Gesamtaudit pro Zwischencommit. Bekannte Altfehler und Werkzeugabbrüche getrennt ausweisen.
 - Keine automatische mehrstufige Agenten-/Skeptiker-Kaskade oder pauschale Vollprüfung sämtlicher historischer Kampagnen. Bei laufenden Tests Prozessstatus, Exitcode und Fortschritt prüfen; Überwachungs-Timeout nicht mit Produktfehler verwechseln. Keine wiederholten vollständigen Läufe ohne Erkenntnisgewinn.
 - Forschung großzügig in Denktiefe, nicht in redundanten Langzeittests; getrennte Chats auf festem Checkout und ohne konkurrierende Produktwrites. Zwischenberichte rechtzeitig auf main sichern, vor Commit aktuellen HEAD einarbeiten. [Forschungsvorrat](07_ROADMAP_NACH_10B_ENTWURF.md).
 - Abschluss ausdrücklich als vollständig umgesetzt/geprüft, teilweise geprüft, bewusst zurückgestellt oder offen kennzeichnen. Produktcode gepusht allein bedeutet nicht abgeschlossene Abnahme. Denktiefe-/Token-/Zeitvergleiche nur mit tatsächlichen Messdaten.
+
+### Forschungsaufträge: Breite und Tiefe getrennt steuern (17.12.2026)
+
+- Jeder größere Forschungsauftrag nennt **Breite** (erlaubte Themen), **Tiefe** (Analysegrad), bekannte Arbeitshypothese, offene Erkenntnisfragen und Abschlusskriterium. Nicht bereits beschlossene Richtungen ohne sachlichen Anlass erneut als große Variantenstudie aufrollen.
+- Allgemeine Architekturprüfung: breit über Systeme, Zuständigkeiten, Doppelungen, Altpfade und Hardcoding; zunächst mittlere Tiefe, nach Relevanz priorisieren. Nur wichtige oder tatsächlich unklare Probleme gezielt vertiefen.
+- Schwierige Fachforschung: eng begrenzt, bei Bedarf sehr tief am Code und an aussagekräftigen Gegenproben. Ultracode kann hier sinnvoll sein; **mehr Tiefe bedeutet nicht mehr Themen, Varianten, Gutachten oder Prüfschleifen**.
+- Kreative Designforschung: bei Bedarf breit und experimentell, üblicherweise ohne Ultracode. Fachplan, Implementierung und Korrekturen: standardmäßig ohne Ultracode, mit gezielten Prüfungen und konkreter Abschlussgrenze. Abweichungen ausdrücklich begründen.
+- Beenden, sobald die offenen Kernfragen anhand von Belegen beantwortet sind und eine belastbare Entscheidung bzw. ein Fachplan möglich ist. Keine automatischen weiteren Gutachter-/Korrekturkaskaden. Lieber ein fokussierter Erstauftrag und ein bis zwei gezielte Korrekturrunden, sofern neue Befunde es erfordern.
+- Erfahrungsbeispiel: Kampfforschung brachte einen neuartigen adaptiven Kandidaten; Handelsforschung bestätigte nach sehr umfangreicher Varianten- und Prüfkette vor allem die angenommene Konsolidierung. Nutzer berichtete rund acht Stunden Handelslaufzeit; kein gemessener Vergleich mit einem kürzeren Auftrag. [Handels-Gegenreview](recherche/AVERETH_HANDELSARCHITEKTUR/10_PRUEFUNG.md) · [Kampfabschluss](recherche/AVERETH_HYBRIDE_KAMPFARCHITEKTUR/11_KAMPFFORSCHUNG3_GEGENREVIEW_UND_ABSCHLUSS.md).
 
 ## Testfolge
 

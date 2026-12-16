@@ -2,7 +2,7 @@
 
 **Aktueller Einstieg:** [Projektstand und nächste Entscheidung](03_AKTUELLER_PROJEKTSTAND.md). Die [Startnachricht für einen neuen GPT-Chat](#einstieg-eines-neuen-gpt-chats) steht unten zum Kopieren bereit. Den tatsächlichen Arbeitsstand immer anhand der Remote-HEADs bestätigen. Für den Einstieg nur 03 und den GPT-Kurzeinstieg in 01 lesen; die übrigen Links sind Nachschlagewerke.
 
-**[Ausrüstungsforschung abgeschlossen](recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md)** · ENT-495–498 · Designrichtung freigegeben. Gemeinsamer Fachplan mit Kampf und Handel steht aus. Keine Produktbeauftragung.
+**[Ausrüstungsforschung abgeschlossen](recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md)** · ENT-495–498 · Designrichtung freigegeben. Zwei Fachpläne und gemeinsame Schnittstellenabstimmung mit Kampf und Handel: [aktueller Stand in 03](03_AKTUELLER_PROJEKTSTAND.md). Keine Produktbeauftragung.
 
 **16.12.2026 · A0 .302 · [`8a79798b`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/8a79798b)** · Auf .301 nur zwei Übernahmen aus der abgeschlossenen [Kontext- und Modellforschung](recherche/AVERETH_KONTEXT_MODELLARCHITEKTUR/07_FORTSETZUNG.md): Narrator-Streaming in den drei Presets und ein Erinnerungsfilter, der bedeutungslose Wegbefehle nicht mehr als Erinnerung an den Erzähler gibt. Gezielte Kontext- und Streaming-Schutztests grün, keine Modellaufrufe. [ST-Einstellungen für den persönlichen Test](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/experiment/211-openrouter-helper-single-runner/avereth-engine/docs/BUILD_302_STREAMING_ERINNERUNG.md). GLM-5.3-Flash `low` bleibt für alle Rollen Standard.
 
@@ -14,7 +14,9 @@
 
 **Feinschliff I .294** · [Bestandsprüfung, Bilder und Update](recherche/AVERETH_FEINSCHLIFF_I/README.md) · [SillyTavern-Paket `3c8da461`](recherche/AVERETH_FEINSCHLIFF_I/Avereth-294-ST.zip) · [Heldenatelier, Atlas und Handel](recherche/AVERETH_WERKSTATT_CHARAKTER/UEBERNAHME.md)
 
-**Archiv der ersten UI-Phase · 15.12.2026.** [IV Plus · Gegenprüfung und Installation](recherche/AVERETH_UI_EXPERIMENT_IV/ABSCHLUSS.md) · [ST-ZIP · 9e570721](recherche/AVERETH_UI_EXPERIMENT_IV/pakete/Avereth-UI-290-IV-Plus-Abschluss.zip) · [Eigene Figur](recherche/AVERETH_UI_EXPERIMENT_IV/FIGUREN.md) · [11 Filme und 94 Proben](recherche/AVERETH_UI_EXPERIMENT_IV/GALERIE.md) · [Gesten](recherche/AVERETH_UI_EXPERIMENT_IV/GESTEN.md) · [Baukasten](recherche/AVERETH_UI_EXPERIMENT_IV/BAUKASTEN.md) · [Runde III](recherche/AVERETH_UI_EXPERIMENT_III/README.md).
+**[Medien- und Sichtungsindex](recherche/MEDIENINDEX.md)** · Karten, Filme, Animationen, UI-Studien und historische Pakete an einem Einstiegspunkt.
+
+**Archiv der ersten UI-Phase · 15.12.2026.** [IV Plus, Filme, Gesten und ST-Pakete im Medienindex](recherche/MEDIENINDEX.md#spielbühne-animationen-gesten-und-atlas-reisen).
 
 | Zweck | Maßgebliche Quelle |
 |---|---|

@@ -1,0 +1,89 @@
+{
+  "version": "156.0.8078.79",
+  "firstMs": 46.9000000001397,
+  "frames": 2373,
+  "p50Ms": 16.699999999953434,
+  "p95Ms": 42.5999999998603,
+  "samples": [
+    {
+      "elapsed": 700,
+      "phase": "Zug wird vorbereitet",
+      "activity": "speak",
+      "dom": 566,
+      "animations": 115,
+      "receipt": false,
+      "unchanged": true
+    },
+    {
+      "elapsed": 4201,
+      "phase": "Erzählung entsteht",
+      "activity": "speak",
+      "dom": 566,
+      "animations": 114,
+      "receipt": false,
+      "unchanged": true
+    },
+    {
+      "elapsed": 9800,
+      "phase": "Erzählung entsteht",
+      "activity": "speak",
+      "dom": 566,
+      "animations": 115,
+      "receipt": false,
+      "unchanged": true
+    },
+    {
+      "elapsed": 16400,
+      "phase": "Erzählung entsteht",
+      "activity": "speak",
+      "dom": 566,
+      "animations": 72,
+      "receipt": false,
+      "unchanged": true
+    },
+    {
+      "elapsed": 24600,
+      "phase": "Erzählung entsteht",
+      "activity": "speak",
+      "dom": 566,
+      "animations": 114,
+      "receipt": false,
+      "unchanged": true
+    },
+    {
+      "elapsed": 30000,
+      "phase": "Weltabgleich läuft",
+      "activity": "speak",
+      "dom": 566,
+      "animations": 115,
+      "receipt": false,
+      "unchanged": true
+    },
+    {
+      "elapsed": 38004,
+      "phase": "Weltabgleich läuft",
+      "activity": "speak",
+      "dom": 566,
+      "animations": 115,
+      "receipt": false,
+      "unchanged": true
+    },
+    {
+      "elapsed": 45571,
+      "phase": "Weltabgleich läuft",
+      "activity": "speak",
+      "dom": 566,
+      "animations": 72,
+      "receipt": false,
+      "unchanged": true
+    },
+    {
+      "elapsed": 45644,
+      "phase": "",
+      "dom": 538,
+      "animations": 40,
+      "receipt": false,
+      "unchanged": true
+    }
+  ]
+}

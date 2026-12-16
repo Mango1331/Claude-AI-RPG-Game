@@ -1471,6 +1471,8 @@ export function buildContext(state, content, opts = {}) {
     // Its own allowance, like the rules and the output line: it displaces no retrieved section (memories, lore)
     if (v4 && !opts.systemQuery && opts.envelope !== false) add('envelope', envelopeBlock(state, content, { c: !!(opts.outcome?.auth?.c || opts.outcome?.c), pulse: opts.outcome?.auth?.pulse || null }), 0, true);
     if (v4) add('chronicle', chronicleLine(opts.chronicle), 0, true);
+    // Kampfregie (experiment/hybrid-combat-architecture): the rounds no reply has told yet, and why this one is told
+    if (v4 && opts.combatSince) add('combat_since', opts.combatSince, 0, true);
     // .190 (N1): where he is, which travel this turn has and who he speaks of that is not here, at the head of the block;
     // the location sentences of the corrections it replaces are not repeated at their end
     const where = v4 && state.scene?.at && state.mode !== 'creation' ? whereLines(state, input, opts, content, people?.notHere) : null;

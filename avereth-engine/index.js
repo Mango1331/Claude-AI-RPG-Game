@@ -46,7 +46,7 @@ import { statusModel } from './src/ui/model/status.js';
 const MODULE = 'avereth';
 const PROMPT_KEY = 'avereth_engine';
 const LORE_KEY = 'avereth_lore_keys';
-const DEFAULTS = { enabled: true, compactHistory: true, turnCards: true, legacyHud: false, sceneBackground: true, backgroundMap: {}, compactOutput: false, budget: 1400, contextPlan: true, contextBudget: 2400, rulesBudget: 800, catalogCaps: true, hintSlot: true, boardVariable: true, recentTurns: 4, depth: 0, showDebug: false, loreSource: 'auto', wordSwaps: 'ledger=register', hud: 'closed', historyTurns: 4, stripTrackers: true, recoverReports: true, runtime: 'v4', planner: true, xpMultiplier: 1, settingsRev: SETTINGS_REV };
+const DEFAULTS = { enabled: true, compactHistory: true, turnCards: true, legacyHud: false, sceneBackground: true, backgroundMap: {}, compactOutput: false, budget: 1400, contextPlan: true, contextBudget: 2400, rulesBudget: 800, catalogCaps: true, hintSlot: true, boardVariable: true, recentTurns: 4, depth: 0, showDebug: false, loreSource: 'auto', wordSwaps: 'ledger=register', hud: 'closed', historyTurns: 4, stripTrackers: true, recoverReports: true, runtime: 'v4', planner: true, combatNarration: 'hybrid', xpMultiplier: 1, settingsRev: SETTINGS_REV };
 const REPORT_WAIT_MS = 60000; // the next turn waits this long at most for a report still being asked for
 const LLM_TIMEOUT_MS = 120000;
 
@@ -885,6 +885,11 @@ function mountSettings() {
         <option value="v3">V3 (fact report in the reply)</option>
       </select></label>
       <label class="avereth-row" title="V4-C, the product path (V4 campaigns): one planner call reads every free-text message, in fights too (skill aliases, free target references, skills on things, several actions); a validator checks it and the engine resolves it. Off: the historical V4-A path (regex in fights, interpreter in the story). Applies to campaigns started from now on; a running campaign keeps its path.">Semantic planner (V4-C) for new campaigns <input type="checkbox" id="avereth_planner"></label>
+      <label class="avereth-row" title="Kampfregie (experiment): how HUD rounds of a fight are told. Erzählt: every round is narrated (N + X), as on the product path. Hybrid: a HUD round without own words is resolved by the engine and shown on the stage and as a System panel, without a model call; the opening against people who can be talked to, turning points (a foe who can be talked to wavers, an ally falls, Alaric in peril, a champion badly hurt, the last foe, someone joins or leaves), developments and the end of the fight are narrated, with the untold rounds in the narrator's context. Mechanisch: every HUD round stays local, the end too; own words (typed text, HUD + own text, Erzählen) always open the story.">Kampfregie <select id="avereth_combatnarration">
+        <option value="hybrid">Hybrid (Wendepunkte erzählt)</option>
+        <option value="narrated">Erzählt (jede Runde)</option>
+        <option value="mechanical">Mechanisch (nur Bühne)</option>
+      </select></label>
       <label class="avereth-row" title=".281 F5a: the engine block packed by its source register: mandatory fields never displaced, rule texts in the rules allowance, scene and continuity in the flexible budget by the situation of the turn. Off: the old packing with the context budget below."><input type="checkbox" id="avereth_contextplan"> Context plan v2</label>
       <label class="avereth-row" title=".281 F5b: the planner's and the extractor's catalogs show their directories in tiers: what the turn refers to or needs, and the known names of the message and the last reply, always in full; places, objects, contracts and people beyond the starting caps short or by name (every id stays valid); the gear market in full only in a trade. Off: the full directories of .280."><input type="checkbox" id="avereth_catalogcaps"> Directory caps (planner/extractor)</label>
       <label class="avereth-row" title=".281 D1a: a NEW Guild board has one variable slot beside its hunts and its Dungeon clearance: a contract to reach a named place or to recover a client's thing there (contract v2), else the fallback hunt of the same answer; no second generator call. Off: new boards as in .280 (hunts and clearance only). Contracts already posted or taken keep their terms and are turned in and paid as before."><input type="checkbox" id="avereth_boardvariable"> Variable board slot (new Guild boards)</label>
@@ -947,6 +952,7 @@ function mountSettings() {
     bind('avereth_enabled', 'enabled');
     bind('avereth_runtime', 'runtime', String);
     bind('avereth_planner', 'planner');
+    bind('avereth_combatnarration', 'combatNarration', String);
     bind('avereth_contextplan', 'contextPlan');
     bind('avereth_catalogcaps', 'catalogCaps');
     bind('avereth_hintslot', 'hintSlot');

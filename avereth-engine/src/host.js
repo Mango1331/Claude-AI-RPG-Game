@@ -21,6 +21,8 @@ import { renderHud } from './hud.js';
 import { hash32, clone, normText, swapWords, hasTrackerBlocks, stripTrackerBlocks, ENGINE_VERSION } from './util.js';
 
 import { combatChronicle } from './v4/combat_truth.js';
+import { untoldRounds, combatSinceBlock } from './v4/combat_director.js';
+import { skillOf } from './content.js';
 import { restCutFacts } from './v4/pulse.js';
 // Arch-Paket 4 (§13.7.5): the correction block of the next narrator context keeps only P corrections
 import { pCorrections } from './v4/reply_hints.js';
@@ -407,6 +409,9 @@ export function turnBlock(chat, u, content, settings = {}) {
     // AP-04: what the engine booked of his since the last reply, for the context plan of a V4 campaign; the old packing
     // (settings.contextPlan false, and every V3 campaign) stays byte for byte as it was (context.js buildContext)
     const booked = settings.contextPlan !== false && state.meta?.runtime === 'v4' ? bookedSince(chat, p, u, state) : [];
+    // Kampfregie (experiment/hybrid-combat-architecture): rounds the engine resolved without a reply since the last one,
+    // and why this round is told (a beat), as one registered block (combat_director.js)
+    const combatSince = state.meta?.runtime === 'v4' ? combatSinceBlock(untoldRounds(chat, p, u, rec, messageEvents), { beats: r?.combat_cue?.beats || [], skillName: (id) => skillOf(content, id, state)?.name || id }) : '';
     const context = turnContext(state, content, {
         input: r?.own_phase_refused ? '' : chat[u].mes,
         hudSpeech: !!r?.action_input,
@@ -416,6 +421,7 @@ export function turnBlock(chat, u, content, settings = {}) {
         lastEnd: lastStoryEnd(chat, p),
         lastReply: p >= 0 ? chat[p].mes : '',
         chronicle: state.meta?.runtime === 'v4' && (state.encounter || state.last?.outcome?.kind === 'combat') ? combatChronicle(chat.slice(0, u + 1), messageEvents) : null,
+        combatSince,
         // .281 Etappe 8 (F5a): "Kontextplan v2" (settings.contextPlan, on unless false) packs with its own flexible budget
         // (settings.contextBudget, F-P4 A+ candidate 2.400; without it the given budget); off, the old packing keeps
         // settings.budget (1.400) byte for byte. .281 Gegenreview 1: both budgets go on and buildContext takes the one of

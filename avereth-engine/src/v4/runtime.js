@@ -65,6 +65,7 @@ import { PLANNER_VERSION, MECH_TYPES, planContext, withContentSkills, plannerReq
 import { unlistedIntent } from './unlisted.js';
 import { crowdCount, personWords, bystanderEvents } from './settlement.js';
 import { combatChronicle, chronicleLine } from './combat_truth.js';
+import { combatNarration, combatCue, localCombatPanel, DIRECTOR_VERSION } from './combat_director.js';
 import { skillOf, rulesetOf } from '../content.js';
 import { incompleteOf } from './reply_hints.js';
 
@@ -1015,6 +1016,18 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             const m=validateActionSelection(actionInput.selection,before,content).mapped;
             r=await executeMappedTurn(chat,content,{u,before,m,inputHash,llm,previous:null,typed:true,isCurrent:current,routine,hintSlot:settings.hintSlot !== false,
                 irRec:{v:IR_VERSION,route:m.route,reason:'hud',links:[],acts:[{...actionInput.selection,source:'hud'}]}});
+            // Kampfregie (experiment/hybrid-combat-architecture): a HUD round without own words may stay local (no N, no X):
+            // a System panel and the stage; its records reach the next told turn (combat_director.js combatSinceBlock)
+            const mode = combatNarration(settings);
+            if (mode !== 'narrated' && !r.action_error) {
+                const t1 = Date.now();
+                const done = after(before, r.events);
+                const cue = combatCue({ before, after: done, record: r, input: actionInput, mode });
+                if (cue.local) {
+                    r.command = { panels: [localCombatPanel(done, content, cue)], llm: null };
+                    r.combat_local = { v: DIRECTOR_VERSION, mode, reason: cue.reason, ...(cue.beats.length ? { beats: cue.beats } : {}), ms: Date.now() - t1 };
+                } else if (cue.beats.length) r.combat_cue = { v: DIRECTOR_VERSION, mode, reason: cue.reason, beats: cue.beats };
+            }
         } else
         if (isC && !control) {
             if (typeof llm !== 'function') throw new Error('Runtime V4 needs an LLM call for the planner');
@@ -1090,7 +1103,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
         r.command.posted = true;
         setRec(msg, r);
         // .281 Etappe 7 (ENT-356): a learning goal given up by #abandon leaves the Charakter pane at once
-        const updateHud = r.events.some(e => ['stat.assigned','growth.closed','item.equipped','resource.changed','time.advanced','party.member','party.agreement'].includes(e.t));
+        const updateHud = !!r.combat_local || r.events.some(e => ['stat.assigned','growth.closed','item.equipped','resource.changed','time.advanced','party.member','party.agreement'].includes(e.t));
         return { action: 'panels', panels: r.command.panels, index: u, dirty: true,
             ...(r.target_question?.length ? {hud:targetChoices(foldChat(chat).state,content,r.target_question,u)} : updateHud ? {hud:renderHud(foldChat(chat).state,content,hudMode(settings),{showFreePoints:true})} : {}) };
     }

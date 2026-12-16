@@ -69,7 +69,7 @@ const outcomeOf = (events = []) => events.findLast((e) => e.t === 'outcome.recor
  * The extension point for what the engine decides inside a step and the story may want to know: a piece of gear that
  * acted ("Flutwacht held in the narrow passage", source {kind: 'gear', ref: <object id>}), a foe's tactical decision of a
  * later combat AI (source {kind: 'tactic', ref: <combatant id>}). weight: 'always' and 'beat' make a round told as the
- * mode says (TOLD); 'quiet' (and a mark without weight in the receipt) is shown and passed on, never a reason to tell.
+ * mode says (TOLD), a mark without weight counts as 'beat'; 'quiet' is shown and passed on, never a reason to tell.
  * Nothing in the engine writes a mark yet: the path is ready, the systems that will write them are not built.
  */
 export const marksOf = (outcome) => [...(outcome?.marks || []), ...(outcome?.records || []).flatMap((r) => r.marks || [])].filter((m) => m && m.id && m.text);

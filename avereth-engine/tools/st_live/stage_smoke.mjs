@@ -11,6 +11,7 @@ import assert from 'node:assert/strict';
 import { assertSandbox, sandboxRoot, acquireLock, ST_PINS, PORTS } from './sandbox.mjs';
 
 let tour;
+export const mockWindows=()=>tour?.windows || [];
 let held = null;
 const hold = purpose => { held = purpose; };
 
@@ -43,6 +44,7 @@ export async function mockReply(call, text, response) {
         while (held === call.purpose && !response.destroyed && Date.now() < deadline)
             await new Promise(resolve => setTimeout(resolve, 25));
     }
+    if(tour?.answer)return tour.answer(call)??text;
     if (!tour && call.purpose === 'narrator' && call.lastUser.includes('I shout to my party members') && ++variants > 1)
         return text + ' Echo ' + variants + '.';
     return text;

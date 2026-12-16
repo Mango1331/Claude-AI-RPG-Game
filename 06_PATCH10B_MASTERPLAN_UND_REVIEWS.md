@@ -4,6 +4,13 @@ Wegweiser zu abgeschlossenen Etappen; aktueller Stand ausschließlich in [03](03
 
 | Etappe | Maßgebliche Quelle |
 |---|---|
+| 16.12.2026 · .302 auf A0 · Streaming und Erinnerungsfilter | [Experimentabschluss](recherche/AVERETH_KONTEXT_MODELLARCHITEKTUR/07_FORTSETZUNG.md) · [Produktcommit 8a79798b](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/8a79798b) |
+| 16.12.2026 · .301 auf A0 · Animationen, Atlas II/III und .300 | [Integration und technische Prüfungen](recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md) · [Medienindex](recherche/MEDIENINDEX.md) |
+| 16.12.2026 · Technik und F/E-Questgenerierung .300 | [Korrekturpaket](recherche/AVERETH_KORREKTURPATCH_300/README.md) · [Quellbefunde .298](recherche/AVERETH_GESAMTARCHITEKTUR_298_CLAUDE/ABSCHLIESSENDE_PROBLEMLISTE.md) |
+| 16.12.2026 · UI-Naturtest II-B .298, keine neue Referenz | [Abschlussbericht](testrun_10b/openrouter-20261216-ui-naturtest/ABSCHLUSSBERICHT.md) · [Abdeckung](testrun_10b/openrouter-20261216-ui-naturtest/TESTABDECKUNG.md) |
+| 16.12.2026 · .298 · Q07/Q08 | [Review](recherche/AVERETH_QUESTFORSCHUNG/14_REVIEW_298.md) · [Testspieler](recherche/AVERETH_TESTKONSOLIDIERUNG/11_VORBEREITUNG_II_B.md) |
+| 16.12.2026 · .297 · F/E-Questfamilien und Testmodernisierung I-B/II-A | [Familienintegration](recherche/AVERETH_QUESTFORSCHUNG/13_QUESTFAMILIEN_F_E.md) · [I-B](recherche/AVERETH_TESTKONSOLIDIERUNG/09_PHASE_I_B.md) · [II-A](recherche/AVERETH_TESTKONSOLIDIERUNG/10_PHASE_II_A.md) |
+| 16.12.2026 · .296 · Questarchitektur | [Gegenreview und Integration](recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md) |
 | 15.12.2026 · Lebendige Welt .295 auf A0 · ENT-491–493 | [Übernahme und Prüfungen](recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Aktualisierung](recherche/AVERETH_LEBENDIGE_WELT/INSTALLATION.md) · [Fachplan](recherche/AVERETH_LEBENDIGE_WELT/05_FACHPLAN.md) |
 | 15.12.2026 · Feinschliff I .294 auf A0 · ENT-490 | [Bericht und ST-Paket](recherche/AVERETH_FEINSCHLIFF_I/README.md) · [Bestandsprüfung](recherche/AVERETH_FEINSCHLIFF_I/BESTAND.md) · `3c8da461` auf `c6940e92` |
 | 15.12.2026 · Forschung Lebendige Welt auf .293 | [Weltwissen, Populationen und Begegnungen](recherche/AVERETH_LEBENDIGE_WELT/README.md) · [Kampf und Spielbühne](recherche/AVERETH_LEBENDIGE_WELT/01_KAMPF_UND_DUNGEONS.md) |

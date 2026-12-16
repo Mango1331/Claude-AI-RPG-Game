@@ -29,7 +29,22 @@ Nutzerentscheidung: Codex legt für die umfangreiche kreative UI-Implementierung
 | `experiment/287-codex-ab-control-optimisation` | K0–K3, Abschluss K3 `ac67d8aa`, technisch geprüft, keine Gesamtübernahme. [Bericht](recherche/AVERETH_CODEX_REGULAERE_ARCHITEKTUR_KONSOLIDIERUNG.md) |
 | `claude/ecstatic-tesla-y7f14h` | vorhandener Claude-Arbeits-/Dokumentationsbranch, beim Abgleich auf `383a19d4` (damaliger main); kein Produktbranch |
 
-Abgesehen von der ausdrücklich beauftragten Fast-Forward-Übernahme wurden keine weiteren Branches oder Tags bewegt, erzeugt oder gelöscht. Künftige Löschungen ausschließlich nach gesondertem Auftrag, geprüfter Sicherung und SHA-gebundener Löschung.
+**Nachtrag 17.12.2026 – weitere belegte Forschungs- und Experimentreferenzen:** siehe [03](03_AKTUELLER_PROJEKTSTAND.md) für die jeweils laufende Arbeit. Die folgenden Remote-HEADs wurden live geprüft; kein Branch wird hierfür bewegt.
+
+| Branch | Stand und Funktion |
+|---|---|
+| `experiment/299-living-stage` | `5f7e3048` Bühne/Atlas, in .301 integriert |
+| `experiment/combat-commentary` | `9b011d93` bevorzugter Kampfkandidat; Fachplan, noch keine Integration |
+| `experiment/hybrid-combat-architecture` | `c610c7bb` vorherige Kampfforschung, Referenz |
+| `experiment/trade-architecture` | `e3399c5f` Handelsversuch; kein Prototypmerge empfohlen |
+| `experiment/gear-research` | `0d3af7fb` Ausrüstungsforschung, keine mechanische Integration |
+| `experiment/context-model-architecture` | `c1a49aee` Kontext-/Modellforschung, nur zwei Teilübernahmen auf .302 |
+| `experiment/quest-architecture` | `11075d98` Questarchitektur-Referenz |
+| `experiment/test-modernisierung` | `3bfbed87` Testmodernisierungs-Referenz |
+
+Daneben existieren Claude-Arbeitsbranches; ihr lokaler Sitzungsstatus ist unbekannt. Nicht allein aus Namen oder Alter auf Löschbarkeit schließen.
+
+Bei der damaligen Fast-Forward-Pflege vom 14.12. wurden keine weiteren Branches oder Tags bewegt, erzeugt oder gelöscht. Künftige Löschungen ausschließlich nach gesondertem Auftrag, geprüfter Sicherung und SHA-gebundener Löschung.
 
 ## Archivierte Branches (Inventur und Abschluss 02.12.2026)
 

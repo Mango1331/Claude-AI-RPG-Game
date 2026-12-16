@@ -1,0 +1,34 @@
+# Avereth – Medien- und Sichtungsindex
+
+[← Forschungsindex](README.md) · [Aktueller Produkt- und Freigabestand](../03_AKTUELLER_PROJEKTSTAND.md)
+
+Ein Einstieg zu visuellen Proben und historischen Paketen. Galerien/HTML-Proben sind Berichtsbelege, keine aktuelle Installationsfreigabe. Produktressourcen liegen auf dem jeweiligen Entwicklungsbranch; historische Originale bleiben auf ihren bisherigen Pfaden.
+
+## Spielbühne, Animationen, Gesten und Atlas-Reisen
+
+- **Spielgefühl II / Atlas II und III (.301)** · [Sichtung mit Filmen und Bildern](AVERETH_LEBENDIGE_SPIELBUEHNE/Sichtung.html) · [Bericht](AVERETH_LEBENDIGE_SPIELBUEHNE/README.md) · [Atlas II](AVERETH_LEBENDIGE_SPIELBUEHNE/atlas-ii/README.md) · [Atlas III](AVERETH_LEBENDIGE_SPIELBUEHNE/atlas-iii/README.md) · [Produktintegration](AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md)
+- **Spielbühne IV Plus .290** · [Abschluss zur Gegenprüfung](AVERETH_UI_EXPERIMENT_IV/ABSCHLUSS.md) · [ST-Paket · 9e570721](AVERETH_UI_EXPERIMENT_IV/pakete/Avereth-UI-290-IV-Plus-Abschluss.zip) · [Eigene Figur](AVERETH_UI_EXPERIMENT_IV/FIGUREN.md) · [Entwicklung](AVERETH_UI_EXPERIMENT_IV/README.md) · [11 Filme und 94 Proben](AVERETH_UI_EXPERIMENT_IV/GALERIE.md) · [Bewegungen](AVERETH_UI_EXPERIMENT_IV/GESTEN.md) · [Komponenten](AVERETH_UI_EXPERIMENT_IV/BAUKASTEN.md)
+- **Spielbühne III .290** · [Medien, Komfort, Animation und Abnahme](AVERETH_UI_EXPERIMENT_III/README.md) · [72 Proben und 18 Filme](AVERETH_UI_EXPERIMENT_III/GALERIE.md) · [Alle Starter und Baukasten](AVERETH_UI_EXPERIMENT_III/ANIMATIONEN.md) · [User33](../testrun_10b/user-20261215-024428-290/CODEX_GEGENREVIEW.md)
+- **Spielbühne II .290** · [Abschluss und Paket](AVERETH_UI_EXPERIMENT_II/README.md) · [Filmvergleich und Atlas](AVERETH_UI_EXPERIMENT_II/GALERIE.md) · [User32-Gegenprüfung](../testrun_10b/user-20261214-180151-290/CODEX_GEGENREVIEW.md)
+- **UI-Experiment .290** · [Abschluss und Installationsanleitung](AVERETH_UI_EXPERIMENT_ABSCHLUSS.md) · [Galerie](AVERETH_UI_EXPERIMENT/GALERIE.md) · [Agentenproben](AVERETH_UI_EXPERIMENT/AGENTEN.md) · [Fortschritt und Abdeckung](AVERETH_UI_EXPERIMENT/START.md) · [Masterauftrag UI-0 bis UI-9](AVERETH_UI_EXPERIMENT_MASTER_AUFTRAG.md).
+- UI: [abgeschlossenes Codex-Labor](AVERETH_UI_UX_LABOR_CODEX/README.md) · [GPT-Gegenreview](AVERETH_UI_UX_LABOR_CODEX/GPT_REVIEW.md) · [verbindliche Planungsvorgaben und persönliches Feedback](AVERETH_UI_UX_LABOR_CODEX/USERFEEDBACK_01.md). Claude Phase I/II sind Vorstufen, keine laufenden Aufträge.
+- **Feinschliff I .294 auf A0** · [Abschlussbericht, direkte Vergleiche und ST-Paket](AVERETH_FEINSCHLIFF_I/README.md) · [Bestandsprüfung und offene Fragen](AVERETH_FEINSCHLIFF_I/BESTAND.md)
+- **Heldenatelier .293 auf A0** · [Übernahme, Tests und Paket](AVERETH_WERKSTATT_CHARAKTER/UEBERNAHME.md) · [Replay-Prüfung](AVERETH_WERKSTATT_CHARAKTER/REPLAY_293.md) · [Prototyp mit gemeinsamer Anprobe](AVERETH_WERKSTATT_CHARAKTER/SAGA.md) · [Studien](AVERETH_WERKSTATT_CHARAKTER/README.md)
+- **Handel .291** · [Offline-Probe](AVERETH_HANDEL_291/Avereth-Handel.html) · [Übernahme](AVERETH_HANDEL_291/UEBERNAHME.md)
+- **Ausrüstung** · [Kataloge und Sichtung](AVERETH_AUSRUESTUNGSFORSCHUNG/README.md) · [Offline-Paket](AVERETH_AUSRUESTUNGSFORSCHUNG/Avereth-Ruestkammer.zip)
+
+## Karten und Weltgestaltung
+
+- **Avereth · Gesamtatlas .292 auf A0** · [Produktübernahme, ST-Messungen und Installation](AVERETH_ATLAS/UEBERNAHME.md) · [Desktop-Kartentisch](AVERETH_ATLAS/Kartentisch.html) · [Persönliche Prüfpfade](AVERETH_ATLAS/README.md) · [Kartenbaukasten und Nachweise](AVERETH_ATLAS/WERKSTATT.md)
+- **Welterweiterung IIIC · Städte und Wildnis** · [Übersicht](AVERETH_WELTERWEITERUNG_PHASE_3C/README.md) · [Kartentisch](AVERETH_WELTERWEITERUNG_PHASE_3C/Kartentisch.html) · [107 Siedlungen](AVERETH_WELTERWEITERUNG_PHASE_3C/GALERIE.md) · [Entscheidungsvorlage](AVERETH_WELTERWEITERUNG_PHASE_3C/01_ENTWURF.md) · [Werkstatt](AVERETH_WELTERWEITERUNG_PHASE_3C/02_WERKSTATT.md)
+- **Welterweiterung IIIB · Stadt- und Gebietskarten** · [Entscheidungsvorlage](AVERETH_WELTERWEITERUNG_PHASE_3B/README.md) · [Kartentisch](AVERETH_WELTERWEITERUNG_PHASE_3B/Kartentisch.html) · [Ortsübersicht](AVERETH_WELTERWEITERUNG_PHASE_3B/06_INDEX.md) · [Werkstatt](AVERETH_WELTERWEITERUNG_PHASE_3B/08_WERKSTATT.md)
+- **Welterweiterung III · Ashbridge** · [Entscheidungsvorlage](AVERETH_WELTERWEITERUNG_PHASE_3/README.md) · [Kartentisch](AVERETH_WELTERWEITERUNG_PHASE_3/Kartentisch.html) · [Stadtgalerie](AVERETH_WELTERWEITERUNG_PHASE_3/STADT.md) · [Umlandgalerie](AVERETH_WELTERWEITERUNG_PHASE_3/UMLAND.md)
+- **Welterweiterung II · Landeskarten** · [Abnahme und Gebietsprofile](AVERETH_WELTERWEITERUNG_PHASE_2/README.md) · [Sieben Kartenpaare](AVERETH_WELTERWEITERUNG_PHASE_2/GALERIE.md) · [Bearbeitbare Quellen und Prüfung](AVERETH_WELTERWEITERUNG_PHASE_2/02_WERKSTATT.md)
+- **Welterweiterung I · Avereth** · [Kontinentabschluss und Beschlüsse ENT-479](AVERETH_WELTERWEITERUNG_PHASE_1/README.md) · [Reliefkarte](AVERETH_WELTERWEITERUNG_PHASE_1/Uebersicht.png) · [SVG](AVERETH_WELTERWEITERUNG_PHASE_1/Avereth.svg) · [Atlasentscheidung ENT-478](AVERETH_WELTERWEITERUNG_PHASE_1/03_ATLAS.md)
+- **Lebendige Welt** · [Acht Jagdgründe](AVERETH_LEBENDIGE_WELT/Jagdgruende.html) · [Umsetzung](AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md)
+
+## Archivpflege und Umfang
+
+Baum-Metadaten auf `main` @ `88c96303`, 17.12.2026: 16.594 versionierte Dateipfade, davon 10.730 im Runarchiv und 5.739 unter `recherche/` (108 Unterordner auf erster Ebene). Die größten Forschungsordner nach Dateipfaden: `gegenreview_275` (1.648), Welterweiterung IIIC (255), Questforschung (220), Langzeitforschung .277 F (219), Gesamtarchitektur .298 (209). UI-Experimente II/III/IV: 141/145/155, zusammen 441 Pfade; Lebendige Spielbühne inklusive Atlas II/III: 71. Über die gesamte Forschung: 51 MP4-Dateipfade, 740 JPG, 145 PNG, 70 WEBP, 154 SVG. 271 Forschungsdateipfade teilen einen bereits an anderer Stelle vorhandenen Blob (zusätzliche Pfade, keine Aussage zum Speicherverbrauch). Zahlen sind Pfad-/Blobzählungen, keine Bytegrößen, keine Aussage über tatsächlich entpackte ZIP-Inhalte.
+
+**Empfehlung:** Nicht an Dateizahl allein optimieren. Neue Berichte verlinken bestehende Medien, statt sie in jedem Folgeordner zu kopieren. Galerie mit ausgewählten repräsentativen Bildern/Filmen und einem nachweisbaren Originalpaket; Rohaufnahmen und Prüfartefakte nur, wenn als Beleg erforderlich, klar getrennt von Produktassets. Historische Belege, SHA256-Manifeste, feste Replay-/Galeriepfade und Nutzerpakete nicht still verschieben oder löschen. Für eine physische Archivbereinigung zuerst tatsächliche Blobgrößen, ZIP-Inhaltsüberschneidungen, Skript-/Linkverbraucher und Wiederherstellung prüfen; Löschung/Branchbereinigung getrennt freigeben. Git-Blob-Deduplikation bedeutet, dass weniger identische Pfade nicht automatisch weniger Repo-Speicher belegen.

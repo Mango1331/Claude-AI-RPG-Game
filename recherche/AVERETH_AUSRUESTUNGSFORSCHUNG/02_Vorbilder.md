@@ -1,0 +1,41 @@
+# Woher eine interessante Entscheidung kommt
+
+Quellensichtung am 16.12.2026. Die verlinkten Texte wurden direkt gelesen. Entwicklertexte beschreiben den jeweils genannten Stand, Wikis und Datenbanken sind Sekundärquellen. Keine eigenen Spieltests oder Aussagen über den neuesten Balancepatch. Die Bewertung und die Vorschläge für Avereth sind eigene Ableitungen.
+
+## Ein Stück ersetzen und trotzdem etwas behalten
+
+**1 · Diablo II.** [Diablo Wiki, Runewords](https://diablo2.diablowiki.net/Runewords) beschreibt passende Grundtypen, exakte Sockelzahl und Reihenfolge. Eine unscheinbare Basis wird plötzlich ein gesuchter Fund. Dafür kann ein unlesbarer Fehler die ganze Investition entwerten. Für Avereth könnte eine Handwerkerin vor einem Auftrag die Eignung eines gewöhnlichen Stücks bestätigen. Ein Ersatzstück bleibt am Markt erreichbar. Kein geheimes Rezept und kein Probieren auf Kosten des Besitzes.
+
+**2 · Diablo IV.** Der [Codex of Power, Community-Wiki](https://diablo4.wiki.fextralife.com/Codex+of+Power) beschreibt wiederverwendbare Aspekte auf kompatiblen Stücken und Verbesserungen durch Verwertung. Ein Build überlebt den Wechsel der Grundwerte. Umgekehrt droht der Fund zum bloßen Behälter eines stärkeren Zahlenwurfs zu werden. Im Werdegang lieber den bekannten Ursprung einer Technik bewahren. Ein neuer Auftrag kann eine verwandte Form zugänglich machen. Keine kontoübergreifende Kraftkopie.
+
+**3 · Last Epoch.** Im [Entwicklerbeitrag zur Eternity Cache](https://forum.lastepoch.com/t/legendary-items-and-eternity-cache/45738) bestimmt Legendary Potential von 0 bis 4, wie viele Eigenschaften eines passenden Exalted-Stücks übertragen werden können. Frühe Unikate sind tendenziell für mehr Potenzial vorgesehen. Damit verbinden sich zwei Suchziele und ein konkreter Dungeon. Der perfekte Doppelfund wird leicht zur eigentlichen Aufgabe. Übertragbar ist der besondere Ort der Umarbeitung und die zweite Chance einer alten Form. Ein Auftrag mit fest sichtbarem Ergebnis reicht.
+
+**4 · Skyrim.** [UESP, Enchanting](https://en.uesp.net/wiki/Skyrim:Enchanting) trennt erlernte Verzauberungsart von der Größe des ursprünglichen Bonus. Das Entzaubern zerstört den Gegenstand. So bleibt ein schwacher Fund wissenswert. Bei einem Geschenk kann derselbe Anreiz eine Geschichte vernichten. Eine Werkstatt darf den Schliff untersuchen und eine Notiz hinterlassen. Das Original bleibt erhalten, die Notiz bietet keine mechanische Verdopplung.
+
+**5 · World of Warcraft.** [Blizzard zu Dragonflight](https://worldofwarcraft.blizzard.com/en-us/news/23876529/dragonflight-making-it-with-professions) unterscheidet Herstellungsqualität und Seltenheit. [Heirlooms](https://warcraft.wiki.gg/wiki/Heirloom) skalieren bis zu ausbaubaren Grenzen mit dem Charakter. [Setboni](https://warcraft.wiki.gg/wiki/Set_bonus) schaffen Schwellen über mehrere getragene Teile. Drei Antworten auf drei Probleme. Handwerksqualität erklärt den Grundwert. Mitwachsen bewahrt ein Lieblingsstück, kann aber neue Beute entwerten. Schwellen erleichtern Planung, erschweren den Einzelwechsel. Für Avereth zwei getrennte Beschriftungen, kein automatisches Mitwachsen, Verlustwarnung vor dem zweiten Setplatz.
+
+## Eine Handlung verändern
+
+**6 · Path of Exile.** Die [offizielle Beschreibung](https://www.pathofexile.com/game) zeigt, wie Unterstützungen eine Fähigkeit teilen oder weiterleiten. Das [PoE-Wiki zu Support Gems](https://www.poewiki.net/wiki/Support_gem) ergänzt Kompatibilität und Kosten. [Unique Items](https://www.poewiki.net/wiki/Unique_item) haben vorgegebene Modifikatorlisten. Die Frage „Was macht mein Zauber jetzt?“ ist stärker als ein weiterer Prozentpunkt. Viele Kombinationen und ungültige Paarungen erhöhen den Erklärbedarf. Für Avereth eine einzige ausdrücklich wählbare Verengung von Arcane Wave mit Gegenpreis. Kein Sockelnetz.
+
+**7 · Grim Dawn.** Der [offizielle Leitfaden zu Components](https://www.grimdawn.com/guide/items/components/) zeigt Typgrenzen, Umwandlung und verliehene Aktionen wie Ice Spike. Ein Fund kann ein fehlendes Werkzeug vorübergehend bereitstellen. Permanente und geliehene Fähigkeiten werden dadurch leicht verwechselt. Eine Ausrüstungsaktion wie Heimruf bekäme eine klar markierte Quelle und verschwindet mit ihr. Keine PP und kein Eintrag als erlernte Fähigkeit.
+
+**8 · Elden Ring.** [Ashes of War, Fextralife](https://eldenring.wiki.fextralife.com/Ashes+of+War) verbindet Fertigkeit und Affinität mit geeigneten Waffen und Schilden. Vertraute Formen können in andere Spielweisen wechseln. Das erhöht die Zahl der zu vergleichenden Varianten und kann die Bedeutung des Fundorts schwächen. In Avereth wäre vor der Herstellung eine Wahl zwischen zwei festen Fassungen denkbar. Nachher bleibt die konkrete Version erhalten.
+
+**9 · Baldur’s Gate 3.** Die [Gloves of the Growling Underdog](https://bg3.wiki/wiki/Gloves_of_the_Growling_Underdog) machen Bedrängnis durch mindestens zwei Gegner attraktiv. [Lightning Charges](https://bg3.wiki/wiki/Lightning_Charges_(Condition)) verbinden Bonus, Schwelle, Verbrauch und Verfall. Der erste Fall lässt sich an der Schlachtlinie ablesen, der zweite braucht eine zusätzliche Zustandsanzeige. Zunächst den bereits prüfbaren Feindkontakt nutzen. Erst bei sichtbarer Ladung, eindeutigem Auslöser und geklärter Mehrfachtrefferfolge einen Nachhall ausprobieren.
+
+**10 · Monster Hunter World / Iceborne.** Die Datenbank [Kiranico, Skills](https://mhworld.kiranico.com/en/skilltrees) zeigt bei Legiana Favor auf Stufe zwei eine Belohnungswirkung, auf vier eine höhere maximale Bogenladung. [Rüstungsserien](https://mhworld.kiranico.com/en/armorseries) machen Herkunft zur Planungshilfe. Der qualitative Schwellenwechsel ist reizvoll. Eine Belohnungsoptimierung kann dagegen zum Pflichtkostüm für jeden Abschluss werden. Beim Fährpaar eine alternative Abwehrentscheidung geben, keinen Ertragsmultiplikator.
+
+## Wie viel Ausrüstung will ich verwalten?
+
+**11 · Terraria.** Das [offizielle Wiki zu Accessoires](https://terraria.wiki.gg/wiki/Accessories) beschreibt funktionale Plätze, kosmetische Gegenstücke und Sichtbarkeit. Der [Ankh Shield](https://terraria.wiki.gg/wiki/Ankh_Shield) bündelt zahlreiche Schutzfunktionen. Der Weg zum vielseitigen Stück motiviert, doch viele Einzelteile und Immunitäten können eine Checkliste erzeugen. Das Atelier sollte eine charakteristische Silhouette und eine klare Nutzenzeile getrennt zeigen. Lieber eine einzige konkrete Reiseerinnerung als sieben unsichtbare Immunitäten.
+
+**12 · Guild Wars 2.** Die [Ankündigung der Legendary Armory](https://www.guildwars2.com/en/news/the-legendary-armory-arrives-july-13/) macht legendäre Ausrüstung für geeignete Charaktere des Accounts zugänglich. Dauerwert entsteht auch durch bequemes Wechseln. Für eine Welt mit namentlichen Besitzern wäre dieser Zugriff problematisch. Das Atelier kann Pläne merken und beim nächsten Öffnen zeigen, welcher Teil gerade bei wem ist, soweit bekannt. Der Plan verleiht keinen Besitz.
+
+**13 · Warframe.** [Warframe Wiki, Mods und Polarität](https://wiki.warframe.com/w/Mod) beschreibt Kapazität und den geringeren Verbrauch bei passender Polarität. Kompatibilität kann ein weicher Anreiz sein. Bei vielen Modifikatoren wird Umbauen zur Rechnung. Ein regional passendes Paar könnte die gleiche Wahl auf einem anderen Weg anbieten. Für F/E wäre bereits eine weitere Kapazitätsleiste zu viel.
+
+**14 · Hollow Knight.** [Hollow Knight Wiki, Charms](https://hollowknight.wiki/w/Charms) beschreibt unterschiedliche Platzkosten und einen überzogenen Ausbau mit grundsätzlich doppeltem erlittenem Schaden. Das macht eine Grenze zu einer bewussten Wette. Ein verborgenes Risiko dieser Größe wäre in einer fortlaufenden Kampagne problematisch. Splitterchor bietet eine kleinere, lesbare Wette bis zum ersten eigenen HP-Verlust.
+
+## Auswahl für Avereth
+
+Am meisten tragen drei Beobachtungen. Einfache Basen brauchen eine Zukunft wie in Diablo II. Spielbare Bedingungen müssen so schnell erkennbar sein wie Bedrängnis in BG3. Ein ersetztes Stück darf im Gedächtnis bleiben. Dazu genügt in Avereth oft eine bekannte Person oder ein Eintrag im Werdegang. Gerade das unterscheidet eine persönliche Kampagne von Spielen, die denselben Dungeon für immer bessere Würfe wiederholen lassen.

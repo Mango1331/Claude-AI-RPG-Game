@@ -51,6 +51,7 @@ Nur teilweise umgesetzte bzw. zurückgestellte Pakete; kein automatischer Auftra
 
 | Thema | Fachquelle |
 |---|---|
+| Unabhängige Gesamtarchitekturprüfung A0 .298 · Claude (16.12.2026, Forschung, keine Freigabe) | [Bericht, Empfehlungen und offene Nutzerentscheidungen](AVERETH_GESAMTARCHITEKTUR_298_CLAUDE/README.md) · [87 Befunde mit Gegenprüfung](AVERETH_GESAMTARCHITEKTUR_298_CLAUDE/BEFUNDE.md) · [Messungen](AVERETH_GESAMTARCHITEKTUR_298_CLAUDE/MESSUNGEN.md) |
 | Reise, Ort und Szene · .287 | [Unabhängige Codex-Untersuchung mit Gegenproben und Architekturvergleich](AVERETH_REISE_ORT_SZENE_ARCHITEKTUR_CODEX_VERTIEFUNG.md) |
 | B · Welt/PULSE | [Fachplan B](AVERETH_FACHPLAN_B_WELT_UND_PULSE.md) |
 | C · NPC/Beziehungen | [Fachplan C](AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md) |

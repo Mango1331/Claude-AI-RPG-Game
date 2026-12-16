@@ -1,0 +1,34 @@
+--- a0/src/util.js
++++ prototyp/src/util.js
+@@ -48,7 +48,7 @@
+ }
+ 
+ export function clone(value) {
+-    if (value === undefined) return undefined;
++    if (value === undefined) return undefined; const g=(globalThis.__prof??={}); (g.clone??={n:0}); g.clone.n++;
+     return typeof structuredClone === 'function' ? structuredClone(value) : JSON.parse(JSON.stringify(value));
+ }
+ 
+--- a0/src/action_input.js
++++ prototyp/src/action_input.js
+@@ -50,7 +50,8 @@
+     });
+     return proof;
+ }
+-export function actionPrefix(chat, end = chat.length) {
++export function actionPrefix(chat, end = chat.length) { const __t=performance.now(); try { return __actionPrefix(chat,end); } finally { const g=(globalThis.__prof??={}); (g.actionPrefix??={n:0,ms:0}); g.actionPrefix.n++; g.actionPrefix.ms+=performance.now()-__t; } }
++function __actionPrefix(chat, end = chat.length) {
+     const compact = compactCampaign(chat);
+     return hash32(canonical(chat.slice(0, end).filter(m => !m.avereth_inactive && !m.avereth_unplayed).map(m => ({
+         user: !!m.is_user, system: !!m.is_system, text: m.mes, swipe: m.swipe_id ?? 0,
+--- a0/src/v4/runtime.js
++++ prototyp/src/v4/runtime.js
+@@ -1118,7 +1118,7 @@
+ 
+ // Include event payloads, not just their count: a swipe or an extraction can replace an equal-sized record.
+ function historyKey(chat, end) {
+-    return hash32(JSON.stringify(chat.slice(0, end).filter(m => activeMessage(m) && !m.avereth_unplayed).map((m) => [!!m.is_user, !!m.is_system, m.mes, messageEvents(m), rec(m)?.extraction?.status, actionInputHash(actionInputOf(m))])));
++    const __t=performance.now(); try { return hash32(JSON.stringify(chat.slice(0, end).filter(m => activeMessage(m) && !m.avereth_unplayed).map((m) => [!!m.is_user, !!m.is_system, m.mes, messageEvents(m), rec(m)?.extraction?.status, actionInputHash(actionInputOf(m))]))); } finally { const g=(globalThis.__prof??={}); (g.historyKey??={n:0,ms:0}); g.historyKey.n++; g.historyKey.ms+=performance.now()-__t; }
+ }
+ 
+ // ------------------------------------------------------------------------------------------------ after the reply

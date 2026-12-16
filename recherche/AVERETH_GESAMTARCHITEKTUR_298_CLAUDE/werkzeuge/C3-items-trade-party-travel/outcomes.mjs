@@ -1,0 +1,14 @@
+import { analyse } from './fnmap.mjs';
+const cmd = analyse('src/v4/commands.js'), w = analyse('src/v4/world.js'), t = analyse('src/v4/trade.js'), np = analyse('src/v4/native_pay.js');
+const body = (a, names) => names.map(n => { const f = a.fns.filter(f => f.name === n).sort((x,y)=>(y.end-y.start)-(x.end-x.start))[0]; return f ? a.src.split('\n').slice(f.start-1, f.end).join('\n') : ''; }).join('\n');
+const cmdTrade = body(cmd, ['provenNumber','unitOnly','tradeTarget','consentTarget','noThingOfHis','paymentProposal','exactPicks','purchaseCard','questionCard','registrationCard','registrationOpen','feeWords','feeConsent','deskTaker','registrationPaymentWords','expirePurchaseRequest','paymentFor','bidOfOffer','acceptBid','pay','buy','sell','offer.accept','offer.decline']);
+const wTrade = body(w, ['tradePositions','finishPayment','giftFree','receiptCard','coinRefusal','evidenced','settleCanonicalPurchases','offer','settleDeferred','offerLines','boughtAfter','priceOpen','dealTerms','chosenSale','bidRefused','bid','saleCard','sale']);
+const exits = (src) => (src.match(/status:\s*'(refused|clarify|pending|conditional|resolved)'/g) || []).length;
+const heads = (src) => new Set((src.match(/`(?:NOT [A-Z]+|CANNOT [A-Z]+|CLARIFY|PAID ALREADY|BUYS|SELLS|WANTS(?: TO SELL)?|ACCEPTS|PAYS|SOLD|AGREED|NOTHING TO DO|OPEN DECISION|NOT YET REGISTERED|NOT REGISTERED|NOT OFFERED)\b[^`$]{0,40}/g) || []).map(x => x.slice(1, 40)));
+console.log('commands.js Handelspfade: Rückgaben mit Status', exits(cmdTrade), '| verschiedene Systemzeilen-Anfänge', heads(cmdTrade).size);
+const rejects = new Set([...wTrade.matchAll(/reject\([^,]+,\s*'([a-z_]+)'/g)].map(m => m[1]));
+console.log('world.js Handelspfade: reject-Codes', rejects.size, [...rejects].join(', '));
+const corr = (wTrade.match(/corrections\.push/g) || []).length; console.log('world.js Handelspfade: corrections.push', corr, '| system.push', (wTrade.match(/system\.push/g)||[]).length);
+const tradeErrors = new Set([...t.src.matchAll(/error:\s*'([^']+)'/g)].map(m => m[1]));
+console.log('trade.js: verschiedene error-Texte', tradeErrors.size);
+const whyReturns = (t.src.match(/return '[^']{10,}'/g) || []).length; console.log('trade.js: Begründungs-Rückgaben (return "…")', whyReturns);

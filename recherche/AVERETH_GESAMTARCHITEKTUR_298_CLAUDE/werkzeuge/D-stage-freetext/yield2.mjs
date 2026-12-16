@@ -1,0 +1,24 @@
+import fs from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+const E='/home/user/a0/avereth-engine';
+const { rec } = await import(E+'/src/host.js');
+const read=(f)=>{let b=fs.readFileSync(f);if(f.endsWith('.gz'))b=gunzipSync(b);const t=b.toString();
+  if(f.includes('.jsonl'))return t.trim().split('\n').map(l=>JSON.parse(l)).filter(x=>x.mes!==undefined);
+  const j=JSON.parse(t);return Array.isArray(j)?j:j.chat;};
+const files=['user20_270.json.gz','user21_276_full.jsonl.gz','user22_277.jsonl.gz','user24_originals.json.gz','user26_286_originals.json.gz','user28_287_trade.json.gz','user29_287.json.gz','user30_288.json.gz'];
+const NOISE=new Set(['delta.rejected','extract.applied','outcome.recorded']);
+const agg={};
+for(const f of files){const chat=read(E+'/tests/v4/fixtures/'+f);
+  for(let i=0;i<chat.length;i++){const u=chat[i];if(!u.is_user||u.avereth_inactive)continue;const ur=rec(u);if(!ur)continue;
+    const ai=u.extra?.avereth_action_input;
+    let kind=/^\s*#/.test(u.mes)?'hash':ai?('hud:'+ai.mode+':'+ai.selection?.kind):'free';
+    if(['hud:hud_roleplay:attack','hud:hud_roleplay:phase','hud:hud_roleplay:move','hud:hud_roleplay:flee'].includes(kind))kind='hud:combat';
+    const r=chat[i+1]; const rr=r&&!r.is_user&&!r.is_system?rec(r):null; if(!rr?.text_hash)continue;
+    const ev=rr.events||[]; const useful=ev.filter(e=>!NOISE.has(e.t)); const usefulNoMem=useful.filter(e=>!['memory.recorded','pulse.outcome'].includes(e.t));
+    const inCombat=(ur.events||[]).some(e=>e.t==='outcome.recorded'&&e.d?.outcome?.kind==='combat');
+    const a=agg[kind]??={turns:0,zeroUseful:0,zeroUsefulNoMemPulse:0,rejected:0,xms:[],nms:[],combatTurns:0};
+    a.turns++; if(!useful.length)a.zeroUseful++; if(!usefulNoMem.length)a.zeroUsefulNoMemPulse++; a.rejected+=ev.filter(e=>e.t==='delta.rejected').length;
+    if(rr.extraction?.ms)a.xms.push(rr.extraction.ms); if(rr.narration?.ms)a.nms.push(rr.narration.ms); if(inCombat)a.combatTurns++;
+  }}
+const med=a=>{if(!a.length)return null;a=[...a].sort((x,y)=>x-y);return a[Math.floor(a.length/2)];};
+for(const [k,a] of Object.entries(agg).sort((x,y)=>y[1].turns-x[1].turns))console.log(JSON.stringify({k,turns:a.turns,combat:a.combatTurns,zeroAccepted:a.zeroUseful,zeroAcceptedBesidesMemoryPulse:a.zeroUsefulNoMemPulse,rejected:a.rejected,x_ms_median:med(a.xms),n_ms_median:med(a.nms),x_n:a.xms.length}));

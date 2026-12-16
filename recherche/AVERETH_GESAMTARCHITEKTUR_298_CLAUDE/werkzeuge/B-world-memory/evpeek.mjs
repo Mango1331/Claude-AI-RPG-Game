@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import { messageEvents } from '/home/user/a0/avereth-engine/src/host.js';
+const f = process.argv[2]; const t = process.argv[3]; const which = Number(process.argv[4] || 10);
+const lines = fs.readFileSync(f, 'utf8').split('\n').filter(Boolean);
+const chat = lines.slice(1).map(l => JSON.parse(l));
+const ev = chat.flatMap(m => messageEvents(m)).filter(e => e.t === t);
+const sz = (x) => Buffer.byteLength(JSON.stringify(x ?? null));
+const sub = {};
+const walk = (o, p) => { for (const [k,v] of Object.entries(o||{})) { const key = p ? p+'.'+k : k; (sub[key] ||= {n:0,b:0}); sub[key].n++; sub[key].b += sz(v); if (v && typeof v === 'object' && !Array.isArray(v) && key.split('.').length < 3) walk(v, key); } };
+for (const e of ev) walk(e.d, '');
+for (const [k,x] of Object.entries(sub).sort((a,b)=>b[1].b-a[1].b).slice(0,40)) console.log(k.padEnd(40), String(x.n).padStart(4), String(x.b).padStart(9));
+if (ev[which]) console.log(JSON.stringify(ev[which]).slice(0, 3000));

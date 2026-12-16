@@ -1,0 +1,87 @@
+--- a0/src/v4/guild.js
++++ prototyp/src/v4/guild.js
+@@ -10,6 +10,14 @@
+ import { O, S, I, E, A, N, validate } from './schema.js';
+ import { extractJsonObject } from './json.js';
+ import { setFactEvents, perceivers, knows, truth, currentFacts, entityLabel, PC_FULL_NAME_FACT, PC_NAME_FACT } from '../knowledge.js';
++const __stCache = new WeakMap();
++function statusFact(s, id) {
++    let c = __stCache.get(s);
++    const n = Object.keys(s.facts).length;
++    if (!c || c.n !== n) { const m = new Map(); for (const f of currentFacts(s, (f) => f.p === 'status')) if (!m.has(f.s)) m.set(f.s, f); c = { n, m }; __stCache.set(s, c); }
++    return c.m.get(id);
++}
++
+ import { formatGold } from '../economy.js';
+ import { settleQuest, openOf } from '../party_rewards.js';
+ import { awardXp, questXp, splitPool } from '../progression.js';
+@@ -262,7 +270,7 @@
+  */
+ export function defeatTally(s, content, q) {
+     const since = (q.history || []).find((h) => h.status === 'active')?.turn ?? 0;
+-    const status = (e) => truth(s, e.id, 'status')[0];
++    const status = (e) => statusFact(s, e.id);
+     const beings = Object.values(s.entities).filter((e) => e.kind === 'creature' || e.kind === 'npc');
+     // Arch-P4 (K0 found_dead): a death the reply only shows (the dead line, source narration) is no kill of his
+     const dead = beings.filter((e) => status(e)?.o === 'dead' && status(e).source?.kind !== 'narration' && (status(e).since?.turn ?? 0) >= since);
+@@ -328,7 +336,7 @@
+     const where = region ? placeName(s, region) : 'its area';
+     const windowed = (stage) => stage === 'adult' || namesYoung(content, h.species || '');
+     const engineEnd = (e) => {
+-        const f = truth(s, e.id, 'status')[0];
++        const f = statusFact(s, e.id);
+         if (f?.o === 'dead') return f.source?.kind === 'engine' && !!f.source.encounter;
+         return !!e.fled?.encounter;
+     };
+@@ -358,7 +366,7 @@
+  */
+ export function huntHereText(s, content, q) {
+     const why = huntWhyNot(s, content, q);
+-    const here = (s.scene?.present || []).map((id) => s.entities[id]).filter((e) => e?.kind === 'creature' && truth(s, e.id, 'status')[0]?.o !== 'dead');
++    const here = (s.scene?.present || []).map((id) => s.entities[id]).filter((e) => e?.kind === 'creature' && statusFact(s, e.id)?.o !== 'dead');
+     const yes = [], no = [];
+     for (const e of here) {
+         const r = why(e, { alive: true });
+@@ -388,7 +396,7 @@
+     if (!hunts.length) return out;
+     const need = (q) => (q.objectives || []).filter((o) => o.verb === 'DEFEAT' && Number.isInteger(o.qty) && o.qty > 0).reduce((n, o) => n + o.qty, 0);
+     const endOf = (e) => {
+-        const f = truth(s, e.id, 'status')[0];
++        const f = statusFact(s, e.id);
+         return f?.o === 'dead' ? f.since || null : e.fled ? { turn: e.fled.turn } : null;
+     };
+     const closed = (q) => {
+@@ -399,11 +407,11 @@
+     const rows = hunts.map((q) => ({ q, why: huntWhyNot(s, content, q), need: need(q), got: 0, closed: closed(q),
+         taken: (q.history || []).findLast((h) => h.status === 'active') }));
+     const count = (q) => q.count_rule === 'killed_or_fled';
+-    const ends = Object.values(s.entities).filter((e) => e.kind === 'creature' && (truth(s, e.id, 'status')[0]?.o === 'dead' || e.fled))
++    const ends = Object.values(s.entities).filter((e) => e.kind === 'creature' && (statusFact(s, e.id)?.o === 'dead' || e.fled))
+         .map((e) => ({ e, end: endOf(e), mark: s.end_marks?.[e.id] ?? Infinity }))
+         .sort((a, b) => a.mark - b.mark || (a.end?.turn ?? 0) - (b.end?.turn ?? 0) || (a.e.id < b.e.id ? -1 : a.e.id > b.e.id ? 1 : 0));
+     for (const { e, end } of ends) {
+-        const dead = truth(s, e.id, 'status')[0]?.o === 'dead';
++        const dead = statusFact(s, e.id)?.o === 'dead';
+         const open = rows.filter((r) => (dead || count(r.q)) && !r.why(e) && !(r.closed && end && end.turn > r.closed.turn));
+         if (!open.length) continue;
+         const rank = (r) => [r.got < r.need ? 0 : 1, e.habitat === r.q.hunt.area ? 0 : 1, sameSpecies(e.species || '', r.q.hunt.species || '') ? 0 : 1,
+@@ -424,8 +432,8 @@
+     const why = huntWhyNot(s, content, q);
+     const since = (q.history || []).find((h) => h.status === 'active')?.turn ?? 0;
+     const out = [];
+-    const ends = Object.values(s.entities).filter((e) => e.kind === 'creature' && (truth(s, e.id, 'status')[0]?.o === 'dead' || e.fled))
+-        .map((e) => ({ e, turn: truth(s, e.id, 'status')[0]?.since?.turn ?? e.fled?.turn ?? 0 }))
++    const ends = Object.values(s.entities).filter((e) => e.kind === 'creature' && (statusFact(s, e.id)?.o === 'dead' || e.fled))
++        .map((e) => ({ e, turn: statusFact(s, e.id)?.since?.turn ?? e.fled?.turn ?? 0 }))
+         .filter((x) => x.turn >= since).sort((a, b) => b.turn - a.turn);
+     for (const { e } of ends) {
+         if (alloc.get(e.id) === q.id) continue;
+@@ -435,7 +443,7 @@
+         const label = e.species || e.name || e.id;
+         if (r) out.push(`${label}: ${r.why}`);
+         else if (other) out.push(`${label}: counted for ${other.title}`);
+-        else if (!truth(s, e.id, 'status')[0] || truth(s, e.id, 'status')[0].o !== 'dead') out.push(`${label}: driven off (this contract counts kills)`);
++        else if (!statusFact(s, e.id) || statusFact(s, e.id).o !== 'dead') out.push(`${label}: driven off (this contract counts kills)`);
+         if (out.length >= 3) break;
+     }
+     return out;

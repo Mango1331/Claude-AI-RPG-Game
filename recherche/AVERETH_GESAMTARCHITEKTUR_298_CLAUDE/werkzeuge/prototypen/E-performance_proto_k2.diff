@@ -1,0 +1,12 @@
+--- a0/src/v4/action_persistence.js
++++ prototyp/src/v4/action_persistence.js
+@@ -11,7 +11,8 @@
+     ? Object.fromEntries(Object.keys(v).sort().map(k => [k, v[k]])) : v);
+ // ST persists the complete message objects, including names, generation times and future fields.
+ // A gameplay-only projection cannot prove that a native snapshot or its read-back is current.
+-export const recordSignature = chat => canonical(chat);
++export const recordSignature = chat => JSON.stringify(chat);
++const sameRecords = (a, b, objA, objB) => a === b || (objA !== undefined && objB !== undefined && canonical(objA) === canonical(objB));
+ 
+ export async function decodeSave(options) {
+     let body = options.body;

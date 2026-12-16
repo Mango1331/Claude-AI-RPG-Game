@@ -6,7 +6,7 @@
 import { rulesetOf as deliveryRuleset, speciesAnchor, speciesMatches } from '../content.js';
 import { deliveryStatus, confirmsOnly, nonphysicalDelivery, deliveryWhere, genericRecipient } from './delivery.js';
 import { nearDungeons, dungeonText, rankText, guildRecord, trueDungeonOf } from './dungeon.js';
-import { clearOf, clearDone, clearTarget, clearReference, cullPopulation, slotNameOf, floorAt, sinceTaken, livingOf, renewText } from './living.js';
+import { clearOf, clearDone, clearTarget, clearReference, cullPopulation, slotNameOf, floorAt, sinceTaken } from './living.js';
 import { O, S, I, E, A, N, validate } from './schema.js';
 import { extractJsonObject } from './json.js';
 import { setFactEvents, perceivers, knows, truth, currentFacts, entityLabel, PC_FULL_NAME_FACT, PC_NAME_FACT } from '../knowledge.js';
@@ -22,6 +22,7 @@ import { hallOf, hallOfSettlement, settlementOf, realmOf, heldBy, membership, li
 import { isV2, recoverableWhy } from './contract_terms.js';
 import { contractKeys, contractId, bookOffer } from './quests/core.js';
 import { goalState, perfBase, fullTiers } from './objectives.js';
+import { blockOf } from './quests/blocks.js';
 import { SITE, anchorsHere, wornByPc } from './anchors.js';
 import { KNOWN, boardPlaceEvents } from './known.js';
 
@@ -487,21 +488,11 @@ export function goalText(s, content, q, { board = false, danger = false } = {}) 
     const conflict = q.status === 'listed' ? activeConflict(s, q) : null;
     const taken = conflict ? ` — ALREADY ACTIVE: he holds ${conflict.why}; cannot take a second one` : '';
     const part = q.tiers?.partial ? ` (part: ${q.tiers.partial.name}${g?.partial && !g.ready ? ` ✓ reached — settles for ${q.settle?.partial?.pay_gold ?? 0} gold if he chooses` : ''})` : '';
+    // each objective's line by its block (quests/blocks.js desk), else its goal line and done / open
     const line = (o) => {
         const base = objectiveLine(o, q);
-        if (o.block === 'DEFEAT') {
-            const rule = huntRuleText(s, q) ? ` · ${huntRuleText(s, q)}` : '';
-            if (!st) return `${base}${rule}${danger ? ` · ${huntDangerText(s, q)}` : ''}`;
-            const tally = defeatTally(s, content, q);
-            const not = tally.flatMap((x) => x.not || []).slice(0, 2);
-            return `${base}: ${tally.map((x) => `${x.done}/${x.qty} defeated`).join(', ')}${st[o.id]?.met ? ' ✓' : ''}${rule}${not.length ? ` · not counted: ${not.join('; ')}` : ''}`;
-        }
-        if (o.block === 'CLEAR' && q.clear) {
-            if (st) return `${base}: ${clearDone(s, q).text}`;
-            const x = livingOf(s, q.clear.dungeon);
-            const done = x && q.status === 'listed' ? x.run.floors[q.clear.floor]?.cleared : null;
-            return `${base}${done ? ` · level ${q.clear.floor} already cleared this cycle (${done.credit === 'pc' ? 'by him' : 'by others'}); the Dungeon ${renewText(s, x)}: only his clear after the renewal fulfils it` : ''}`;
-        }
+        const own = blockOf(o.block)?.desk?.({ s, content, q, o, base, st: st ? st[o.id] || {} : null, danger });
+        if (own != null) return own;
         return st ? `${base}: ${st[o.id]?.met ? 'done ✓' : st[o.id]?.impossible ? 'no longer possible' : 'open'}` : base;
     };
     // the engine's goal met: READY until the turn-in (the HUD line; Questarchitektur: every hunt is a contract v2)
@@ -651,14 +642,7 @@ export function amountText(o) {
  * Nutzertest D4 (ENT-431): the place of a thing to recover is where it was lost, a hint ("lost at"): found anywhere, it
  * counts; the REACH of that place in a recover contract is no condition of the full goal (objectives.js fullTiers).
  */
-const objectiveLine = (o, q = null) => {
-    if (o.block === 'DEFEAT') return `DEFEAT ${o.qty} ${o.what}${o.where ? ` (seen at ${o.where})` : ''}`;
-    if (o.block === 'CLEAR') return `CLEAR ${o.what}`;
-    if (o.block === 'TARGET') return `TARGET ${o.what}${o.where ? ` (${o.where})` : ''} — this one individual, its end in his fight`;
-    const recover = (q?.objectives || []).some((x) => x.block === 'RECOVER');
-    const note = o.block === 'RECOVER' && o.where ? ` (lost at: ${o.where}; found anywhere, it counts)` : o.block === 'REACH' && recover ? ' (not needed for the full goal)' : o.where ? ` (search: ${o.where})` : '';
-    return `${o.block} ${o.what || 'the objective'}${note}`;
-};
+const objectiveLine = (o, q = null) => blockOf(o.block)?.line(o, q) ?? `${o.block} ${o.what || 'the objective'}`;
 export function objectiveText(q) {
     const objectives = q?.objectives || [];
     if (!objectives.length) return 'the stated objective';
@@ -723,7 +707,7 @@ export function proofTerms(q, content) {
 /** The TURNS IN line's word on what changes hands (Prototype C). */
 export function handoverTerms(q, content) {
     if (isV2(q)) {
-        const things = (q.objectives || []).filter((o) => o.block === 'RECOVER').map((o) => o.what);
+        const things = (q.objectives || []).filter((o) => blockOf(o.block)?.handover).map((o) => o.what);
         return things.length ? ` He hands over ${things.join(', ')}; the Guild takes it for its client.` : ' The slip\'s READY seal is the proof.';
     }
     if (goodsOf(q).length) return ` He hands over ${goodsText(q)}; the Guild keeps them.`;
@@ -737,18 +721,11 @@ export function handoverTerms(q, content) {
  * else, with the Guild) or gone for good. Read from the state only.
  */
 function progressText(s, content, q, o, st) {
-    if (o.block === 'REACH') return st?.met ? 'reached' : st?.impossible ? `no longer possible (${st.why})` : 'not yet reached since he took the contract';
-    if (o.block !== 'RECOVER') return st?.met ? 'done' : 'open';
-    const ref = s.anchors?.[q.anchors?.[o.anchor]]?.bound?.self?.ref;
-    const x = ref ? s.objects?.[ref] : null;
-    if (!x) return 'not yet found';
-    // .281 Gegenreview 2: worn by him is his (objectives.js RECOVER), never gone
-    if (wornByPc(x)) return 'found, he wears it';
-    if (x.holder?.consumed) return x.holder.consumed === 'guild' ? 'with the Guild' : `gone for good (${x.holder.consumed})`;
-    if (x.holder?.entity === 'pc') return 'found, in his pack';
-    if (x.holder?.entity) return `found, now held by ${s.entities[x.holder.entity]?.name || x.holder.entity}`;
-    return `found, lying at ${placeName(s, x.holder?.loc) || 'its place'}`;
+    return blockOf(o.block)?.progress?.(s, content, q, o, st) ?? (st?.met ? 'done' : 'open');
 }
+/** The objects the Guild takes for these objectives at a turn-in (quests/blocks.js handover). */
+const handedOver = (q, g, ids = null) => (q.objectives || []).filter((o) => !ids || ids.includes(o.id))
+    .flatMap((o) => blockOf(o.block)?.handover?.(g.objectives[o.id]) || []).map((id) => ({ id, qty: 1 }));
 /**
  * The short line of an active contract v2 (the mandatory contract data: status, each objective's state, the partial tier
  * and the amounts fixed at publication; Fachplan D §7.2 "CONTRACT … (ACTIVE): RECOVER the brass survey seal (not yet
@@ -847,8 +824,7 @@ export function contractReady(s, content, q, { c = false } = {}) {
     if (isV2(q)) {
         const g = goalState(s, content, q);
         if (!g.ready) return { ok: false, mode: g.impossible ? 'v2_impossible' : 'v2_open', reason: Object.values(g.objectives).filter((x) => !x.met).map((x) => x.why).join('; ') || 'the goal is not met', consume: [] };
-        const consume = (q.objectives || []).filter((o) => o.block === 'RECOVER').map((o) => g.objectives[o.id]?.evidence?.ref).filter(Boolean).map((id) => ({ id, qty: 1 }));
-        return { ok: true, mode: 'v2_full', reason: null, consume, perf: g.perf };
+        return { ok: true, mode: 'v2_full', reason: null, consume: handedOver(q, g), perf: g.perf };
     }
     // Patch 8: a contract to clear a level of a Dungeon is done when he cleared it (the engine's level state, his credit)
     const clear = c ? clearDone(s, q) : null;
@@ -916,8 +892,7 @@ export function contractReady(s, content, q, { c = false } = {}) {
 export function contractSettlement(s, content, q, { partial = false } = {}) {
     const g = goalState(s, content, q);
     const tier = q.tiers?.partial || null;
-    const taken = (ids) => (q.objectives || []).filter((o) => o.block === 'RECOVER' && ids.includes(o.id))
-        .map((o) => g.objectives[o.id]?.evidence?.ref).filter(Boolean).map((id) => ({ id, qty: 1 }));
+    const taken = (ids) => handedOver(q, g, ids);
     if (g.ready) {
         const alt = fullTiers(q).find((a) => a.length && a.every((id) => g.objectives[id]?.met)) || [];
         return { ok: true, mode: 'v2_full', result: 'full', tier: 'full', amounts: q.settle?.full || { pay_gold: 0, xp: 0 }, consume: taken(alt), perf: g.perf, reason: null };

@@ -18,13 +18,12 @@ import { umlandOf, today, contracts, hallOfSettlement, sameSpecies, placeName, l
 import { nearDungeons, guildRecord } from '../dungeon.js';
 import { livingOf, establishEvents, clearReference } from '../living.js';
 import { questXp } from '../../progression.js';
-import { establishAnchorEvents, questAnchorId, findAnchor } from '../anchors.js';
-import { TERMS_V, PARTIAL_SHARE, recoverableWhy } from '../contract_terms.js';
+import { establishAnchorEvents, questAnchorId } from '../anchors.js';
+import { TERMS_V, PARTIAL_SHARE, isV2 } from '../contract_terms.js';
+import { blockOf } from './blocks.js';
 
 export const BOARD_PROFILE = 'engine';
 export const QTYPES = ['minor', 'standard', 'dangerous', 'major'];
-const COMBAT = new Set(['DEFEAT', 'CLEAR', 'TARGET']);
-const SINGLE = ['DEFEAT', 'CLEAR', 'TARGET']; // at most one of each per contract (its fields q.hunt, q.clear, q.target)
 const SITE_TYPES = new Set(['site', 'R', 'H', 'F']); // atlas landmarks a thing can be lost at (never a Dungeon, D)
 
 // ------------------------------------------------------------------------------------------------ small helpers
@@ -187,12 +186,15 @@ export function worldView(s, content, { branch, rank, day = today(s) }) {
  * family may change only the frame (title, client, why) and the weight. keys: the identities the offer binds (§4.2).
  */
 function builders(w) {
-    const offer = (parts, { level, qtype, scope, frame, partial = null }) => ({
-        parts, keys: [...new Set(parts.flatMap((p) => p.keys))], level, qtype, scope, frame, partial, weight: 1, combat: parts.some((p) => COMBAT.has(p.block)),
-    });
+    const offer = (parts, { level, qtype, scope, frame, partial = null }) => {
+        for (const p of parts) if (!blockOf(p.block) || !Array.isArray(p.keys)) throw new Error(`offer: ${p.block} is no registered block or has no keys`);
+        return { parts, keys: [...new Set(parts.flatMap((p) => p.keys))], level, qtype, scope, frame, partial, weight: 1, combat: parts.some((p) => !!blockOf(p.block).combat) };
+    };
     const levelKeys = (lv) => [`clear:${lv.dungeon}:${lv.floor}`]; // a level's clearance and its head are one matter
     const siteKey = (site) => `site:${site.atlas || site.place}`;
     return {
+        /** Any registered block (./blocks.js): parts [{block, keys, …what its book() reads}], {level, qtype, scope, frame, partial}. */
+        offer,
         /** DEFEAT: qty of a population (default: a third of its largest group, at least one). */
         hunt(pop, { qty = null } = {}) {
             const max = Math.max(1, pop.group?.[1] || 1);
@@ -242,7 +244,7 @@ function builders(w) {
             const opts = items.length && !Array.isArray(items.at(-1)?.parts) ? items.pop() : {};
             const parts = [];
             for (const p of items.flatMap((o) => o.parts)) if (!parts.some((x) => x.block === p.block && x.keys.join() === p.keys.join())) parts.push(p);
-            for (const b of SINGLE) if (parts.filter((p) => p.block === b).length > 1) throw new Error(`combine: at most one ${b} per contract`);
+            for (const b of new Set(parts.map((p) => p.block))) if (blockOf(b).single && parts.filter((p) => p.block === b).length > 1) throw new Error(`combine: at most one ${b} per contract`);
             return offer(parts, {
                 level: Math.max(...items.map((o) => o.level)), qtype: QTYPES[Math.max(...items.map((o) => QTYPES.indexOf(o.qtype)))],
                 scope: Math.min(1, items.reduce((n, o) => n + o.scope, 0)), frame: { ...items[0].frame, ...(opts.frame || {}) }, partial: opts.partial || null,
@@ -254,6 +256,8 @@ function builders(w) {
 // ------------------------------------------------------------------------------------------------ availability
 /** The identities a booked contract binds (the keys its builders gave it). */
 export function contractKeys(s, q) {
+    // a contract v2: the identities its blocks bind (./blocks.js keys)
+    if (isV2(q)) return [...new Set((q.objectives || []).flatMap((o) => blockOf(o.block)?.keys(s, q, o) || []))];
     const keys = [];
     if (q.hunt?.area) keys.push(`population:${q.hunt.area}#${normText(q.hunt.species)}`);
     const lv = q.clear || q.target;
@@ -288,15 +292,8 @@ export function offerWhy(w, o, bound) {
     const taken = o.keys.find((k) => bound.has(k));
     if (taken) return `${taken} is bound`;
     for (const p of o.parts) {
-        if ((p.block === 'CLEAR' || p.block === 'TARGET') && p.lv.cleared) return `${p.lv.name}, level ${p.lv.floor} is cleared until it renews`;
-        if (p.block === 'TARGET' && (!p.lv.head || p.lv.head.gone)) return `the head of ${p.lv.name}, level ${p.lv.floor} is resolved until it renews`;
-        if (p.block === 'RECOVER') {
-            if (!p.thing.name) return 'a thing to recover needs a name';
-            const place = p.site.place || placeOfAtlas(w.s, p.site.atlas);
-            const a = place ? findAnchor(w.s, { kind: 'object', place, name: p.thing.name }) : null;
-            const why = a ? recoverableWhy(w.s, a) : null;
-            if (why) return why;
-        }
+        const why = blockOf(p.block)?.why?.(w, p);
+        if (why) return why;
     }
     return null;
 }
@@ -432,48 +429,25 @@ function placesOf(s, emit, booked) {
 export function bookOffer(s, content, need, o, id, emit, booked = new Map()) {
     const pl = placesOf(s, emit, booked);
     const objectives = [], anchors = {}, anchor_terms = {}, extra = {};
-    const next = () => `o${objectives.length + 1}`;
-    for (const p of o.parts) {
-        if (p.block === 'DEFEAT') {
-            const area = pl.area(p.pop.area);
-            const at = pl.site(p.pop.site, area);
-            const place = pl.get(area);
-            // the population hangs on its area once (the count reads it there: population.js, guild.js huntWhyNot)
-            if (!(place.populations || []).some((x) => sameSpecies(x.species, p.pop.species))) {
-                const populations = [...(place.populations || []), { anchor: p.pop.anchor, species: p.pop.species, levels: [...p.pop.levels] }];
-                emit({ t: 'place.updated', d: { id: area, set: { populations } } });
-                booked.set(area, { ...place, populations });
-            }
-            extra.hunt = { at, area, species: p.pop.species, anchor: p.pop.anchor, age: 'adult', levels: [...p.pop.levels] };
-            objectives.push({ id: next(), block: 'DEFEAT', verb: 'DEFEAT', what: p.qty === 1 ? p.pop.species : plural(p.pop.species), qty: p.qty, unit: null, where: pl.get(at)?.name || null, status: 'open' });
-        } else if (p.block === 'CLEAR' || p.block === 'TARGET') {
-            const lv = { dungeon: p.lv.dungeon, floor: p.lv.floor };
-            Object.assign(extra, { dungeon: lv.dungeon, floor: lv.floor });
-            if (p.block === 'CLEAR') {
-                extra.clear = lv;
-                objectives.push({ id: next(), block: 'CLEAR', what: `${p.lv.name}, level ${p.lv.floor}`, status: 'open' });
-            } else {
-                const h = p.lv.head;
-                extra.target = { ...lv, slot: h.slot, role: h.role, name: h.name || null };
-                objectives.push({ id: next(), block: 'TARGET', what: h.name || `the ${h.role} of ${p.lv.name}, level ${p.lv.floor}`, where: `${p.lv.name}, level ${p.lv.floor}`, status: 'open' });
-            }
-        } else if (p.block === 'REACH' || p.block === 'RECOVER') {
-            const at = pl.site(p.site, pl.area(p.site.area));
-            const key = p.block === 'REACH' ? 'site' : 'thing';
-            const record = p.block === 'REACH'
-                ? { id: questAnchorId(id, key), kind: 'site', origin: 'guild', owner: { kind: 'quest', quest: id, key }, place: at }
-                : { id: questAnchorId(id, key), kind: 'object', origin: 'guild', owner: { kind: 'quest', quest: id, key }, place: at,
-                    spec: { name: p.thing.name.slice(0, 80), ...(p.thing.desc ? { desc: String(p.thing.desc).slice(0, 200) } : {}), kind: 'item' } };
+    // the booking context a block's book(b, part) writes into (./blocks.js)
+    const b = { s, content, id, pl, emit, booked, anchors, anchor_terms, extra,
+        add(fields) { const oid = `o${objectives.length + 1}`; objectives.push({ id: oid, ...fields, status: 'open' }); return oid; },
+        anchor(key, rec, terms) {
+            const record = { id: questAnchorId(id, key), kind: rec.kind, origin: 'guild', owner: { kind: 'quest', quest: id, key }, place: rec.place, ...(rec.spec ? { spec: rec.spec } : {}) };
             const r = establishAnchorEvents({ ...s, places: { ...s.places, ...Object.fromEntries(booked) } }, record, { by: 'guild' });
             if (r.error) return { error: r.error };
             r.events.forEach(emit);
             anchors[key] = r.id;
-            anchor_terms[key] = p.block === 'REACH' ? { disclose: 'name' } : { disclose: 'spec' };
-            objectives.push({ id: next(), block: p.block, anchor: key, what: p.block === 'REACH' ? pl.get(at).name : record.spec.name,
-                ...(p.block === 'RECOVER' ? { where: pl.get(at).name } : {}), status: 'open' });
-        }
+            anchor_terms[key] = terms;
+            return r.id;
+        } };
+    for (const p of o.parts) {
+        const block = blockOf(p.block);
+        if (!block) return { error: `no block ${p.block}` };
+        const r = block.book(b, p);
+        if (r?.error) return { error: r.error };
     }
-    if (anchor_terms.thing && anchors.site) anchor_terms.thing.scope = ['site']; // the thing is searched for at the site, whatever the order of the parts
+    for (const bid of new Set(o.parts.map((p) => p.block))) blockOf(bid).finish?.(b);
     const reward = contractReward(content, o, s);
     const partial = o.partial ? { name: String(o.partial.name).slice(0, 80), needs: o.partial.needs.map((i) => objectives[i]?.id).filter(Boolean), share: PARTIAL_SHARE } : null;
     // how long the notice hangs: rules guild.board.hold_days, at most until the level it names renews (Fachplan §4.4)
@@ -481,8 +455,7 @@ export function bookOffer(s, content, need, o, id, emit, booked = new Map()) {
     const x = extra.dungeon ? livingOf(s, extra.dungeon) : null;
     const renews = x ? Math.floor((x.cycle_start + x.reset_min) / 1440) + 1 : Infinity;
     const until = Math.max(need.day, Math.min(need.day + hold - 1, renews - 1));
-    const goal = objectives.map((g) => (g.block === 'DEFEAT' ? `${g.qty} ${g.what} killed` : g.block === 'CLEAR' ? `${g.what} cleared` : g.block === 'TARGET' ? `${g.what} defeated`
-        : g.block === 'REACH' ? `${g.what} reached` : `${g.what} recovered`));
+    const goal = objectives.map((g) => blockOf(g.block).result(g));
     const quest = {
         id, title: String(o.frame?.title || 'Guild contract').slice(0, 80), kind: 'guild_contract', client: String(o.frame?.client || '').slice(0, 80) || null, giver: null,
         rank: need.rank, level: o.level, qtype: o.qtype, payout_gold: reward.pay_gold, reward: `${reward.pay_gold} gold`,

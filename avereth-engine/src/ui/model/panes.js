@@ -7,6 +7,7 @@ import { questVisible } from '../../content.js';
 import { contractReady, contractSettlement, readyText, goalText } from '../../v4/guild.js';
 import { isV2 } from '../../v4/contract_terms.js';
 import { goalState } from '../../v4/objectives.js';
+import { blockOf } from '../../v4/quests/blocks.js';
 import { awarenessOf, knownHandle, knownRole, knownSeller, visibleGround, visiblePeople } from './visibility.js';
 import { sideOf } from '../../v4/scene_handles.js';
 import { statusOf } from '../../knowledge.js';
@@ -53,7 +54,7 @@ export function questsModel(s, content) {
         // the REACH of it in a recover contract is no condition of the full goal
         const recover = (q.objectives || []).some((o) => o.block === 'RECOVER');
         const note = (o) => o.block === 'RECOVER' && o.where ? ` (verloren bei: ${o.where}; ein Fund anderswo zählt auch)` : o.block === 'REACH' && recover ? ' (für das volle Ziel nicht nötig)' : o.where ? ` (Suchgebiet: ${o.where})` : '';
-        const goals = g ? (q.objectives || []).map((o) => ({ text: `${o.block === 'REACH' ? 'Aufsuchen' : o.block === 'RECOVER' ? 'Bergen' : o.block}: ${o.what || o.id}${note(o)}`, done: !!g.objectives[o.id]?.met, impossible: !!g.objectives[o.id]?.impossible })) : null;
+        const goals = g ? (q.objectives || []).map((o) => ({ text: `${blockOf(o.block)?.label || o.block}: ${o.what || o.id}${note(o)}`, done: !!g.objectives[o.id]?.met, impossible: !!g.objectives[o.id]?.impossible })) : null;
         const partial = g && q.tiers?.partial ? { name: q.tiers.partial.name, reached: g.partial, pay: q.settle?.partial?.pay_gold ?? 0, ...(g.impossible ? { impossible: true } : {}) } : null;
         out.push({ id: q.id, title: q.title, status: q.status, rank: q.rank || null, guild, ready: !!ready?.ok, ...(goals ? { goals, partial } : {}),
             readyText: guild && active ? readyText(s, content, q, { c: true }) : null,

@@ -1,37 +1,23 @@
 // Runtime V4 .281 Etappe 12 Teil B – the objective blocks of a Guild contract v2 and the latch (D1a; Fachplan D §2.3 E3,
-// §3.3, §8.1, §8.2, §9.3, §9.4; GPT-D-01; ENT-123 O7-A). Pure readers of the folded state, no second stock:
+// §3.3, §8.1, §8.2, §9.3, §9.4; GPT-D-01; ENT-123 O7-A). Pure readers of the folded state, no second stock. The blocks
+// themselves (REACH, RECOVER, DEFEAT, CLEAR, TARGET and any a family adds) are defined once in ./quests/blocks.js; this
+// file judges a contract by them:
 //
-//   evaluate(s, content, q, o) -> {met, impossible, why, evidence, perf}
-//     REACH    Alaric arrived at the anchor's place or under it after he took the contract: a transient state, read
-//              from its latch (q.latched[o.id], booked by quest.objective in event order); impossible only where the place
-//              proved a false report (known 'false')
-//     RECOVER  the thing bound to the anchor (s.anchors[..].bound.self.ref) is in Alaric's hands or worn by him, not used
-//              up: read at the turn-in, never latched (a sale or a hand-over is no impossibility, GPT-D-02: he may get it
-//              back; wearing it is having it, Gegenreview 2); impossible once it is used up, destroyed or gone for good
-//              (object.consumed by anything but the Guild's turn-in and his wearing it: anchors.js goneForGood)
-//     DEFEAT   adapter of the existing hunt: the engine's count (guild.js countShort), unchanged
-//     CLEAR    adapter of the existing clearance: his credited clear (living.js clearDone), unchanged
-//     TARGET   (Questarchitektur, research 09 §3.4) the named head of a Dungeon level (q.target: dungeon, floor, slot):
-//              the individual of that slot in any instance of the level, its end in his fight after he took the contract
-//              (killed in the engine's combat, fled from it, surrendered); read from the individual's own record, which
-//              a renewal of the level keeps (entity.slot, status; living.js expiry changes no end), so no latch is needed.
-//              A death the story only tells, a head a company took and one ended before he took the contract never count
+//   evaluate(s, content, q, o) -> {met, impossible, why, evidence, perf}: the objective's block (blocks.js evaluate)
 //
 //   latchEvents(s, events, {haltAt}) -> quest.objective events
-//     the ordered events of this record (the reply's world application), from the first: each REACH of a contract that
-//     was his active one at that point latches at the first arrival (scene.moved with a place) at its place or under
-//     it; nothing at or after a halt (a PULSE halt or a trap that caught him, D9/U1/U2); idempotent (a latched objective
-//     stays as it was, the fold reads a repetition as nothing). Before every step that depends on it in the same record
-//     (the turn-in on arriving at the hall, the deferred turn-in, the slip marks) its caller runs it (GPT-D-01).
+//     the ordered events of this record (the reply's world application), from the first: each objective of a block that
+//     latches (blocks.js latch; REACH: the first arrival at its place or under it) of a contract that was his active one
+//     at that point latches at the first event that shows it; nothing at or after a halt (a PULSE halt or a trap that
+//     caught him, D9/U1/U2); idempotent (a latched objective stays as it was, the fold reads a repetition as nothing).
+//     Before every step that depends on it in the same record (the turn-in on arriving at the hall, the deferred
+//     turn-in, the slip marks) its caller runs it (GPT-D-01).
 import { lineage } from './domain.js';
-import { clearDone, sinceTaken } from './living.js';
-import { truth } from '../knowledge.js';
-import { countShort, tallyText, clearCreditKey } from './guild.js';
 import { isV2, objectiveAnchor } from './contract_terms.js';
-import { wornByPc, goneForGood } from './anchors.js';
+import { blockOf, none } from './quests/blocks.js';
 
-/** The blocks that latch at the event that shows them (D1a: REACH; FIND, BRING, HANDOVER, GUARD come later). */
-export const LATCHING = new Set(['REACH']);
+/** Whether objectives of this block latch at the event that shows them (blocks.js latch). */
+export const latches = (block) => typeof blockOf(block)?.latch === 'function';
 
 /** "reach:<place>" of "reach:<place>:<turn>.<seq>": the performance without its evidence (O7-A: an arrival again is no new performance). */
 export const perfBase = (key) => String(key || '').replace(/:\d+\.\d+$/, '');
@@ -44,59 +30,10 @@ export function blocksOf(q) {
     return [];
 }
 
-const none = (why = null) => ({ met: false, impossible: false, why, evidence: null, perf: null });
-
 /** One objective's state now (Fachplan D §3.3: evaluate(state, contract, objective)). */
 export function evaluate(s, content, q, o) {
-    switch (o?.block) {
-        case 'REACH': {
-            const l = q.latched?.[o.id];
-            if (l) return { met: true, impossible: false, why: null, evidence: l, perf: l.perf || null };
-            const a = s.anchors?.[objectiveAnchor(q, o)];
-            if (a && s.places?.[a.place]?.known === 'false') return { ...none(`${s.places[a.place].name} proved a false report`), impossible: true, evidence: { place: a.place } };
-            return none(`he has not arrived at ${o.what || 'the place'} since he took the contract`);
-        }
-        case 'RECOVER': {
-            const a = s.anchors?.[objectiveAnchor(q, o)];
-            const ref = a?.bound?.self?.ref || null;
-            const x = ref ? s.objects?.[ref] : null;
-            if (!x) return none(`${o.what || 'the thing'} has not been found`);
-            // .281 Gegenreview 2 (§3.3 "in Alarics Besitz", N12, GPT-D-02): in his hands or worn by him (the equip handler
-            // holds it as consumed 'equipped'; taking it off gives it back as it is): his, never gone; the turn-in takes it
-            // off before the Guild takes it (guild.js completeContract)
-            if (x.holder?.entity === 'pc' || wornByPc(x)) return { met: true, impossible: false, why: null, evidence: { ref }, perf: `recover:${ref}` };
-            // the Guild's own taking at a turn-in is the turn-in; any other end of the thing is its end for good (N12)
-            if (x.holder?.consumed === 'guild') return { met: false, impossible: false, why: `${x.name} is with the Guild`, evidence: { ref }, perf: `recover:${ref}` };
-            if (goneForGood(x)) return { ...none(`${x.name} is gone for good (${x.holder.consumed})`), impossible: true, evidence: { ref, consumed: x.holder.consumed } };
-            return none(`${x.name} is not in his hands`);
-        }
-        case 'DEFEAT': {
-            const short = countShort(s, content, q);
-            return short.length ? none(`the engine counts ${tallyText(short)}`) : { met: true, impossible: false, why: null, evidence: null, perf: null };
-        }
-        case 'CLEAR': {
-            const r = clearDone(s, q);
-            return r?.ok ? { met: true, impossible: false, why: null, evidence: q.clear_credit || null, perf: clearCreditKey(q) } : none(r?.text || 'not cleared');
-        }
-        case 'TARGET': {
-            const t = q.target;
-            const after = sinceTaken(s);
-            const head = t && Object.values(s.entities || {}).find((e) => e.slot?.dungeon === t.dungeon && Number(e.slot.floor) === Number(t.floor)
-                && e.slot.id === t.slot && e.slot.role === t.role && ownEnd(s, e) && after(q, e.id));
-            if (head) return { met: true, impossible: false, why: null, evidence: { ref: head.id, instance: head.slot.instance ?? null },
-                perf: `target:${t.dungeon}:${t.floor}:${head.slot.instance ?? head.slot.cycle}:${t.slot}` };
-            return none(`${o.what || 'the target'} has not fallen in his fight since he took the contract`);
-        }
-        default:
-            return none(`no block ${o?.block}`);
-    }
-}
-
-/** An end of his fight: killed in the engine's combat, fled from it, surrendered (never a death the story only tells). */
-function ownEnd(s, e) {
-    const f = truth(s, e.id, 'status')[0];
-    if (f?.o === 'dead') return f.source?.kind === 'engine' && !!f.source.encounter;
-    return !!e.fled?.encounter || !!e.surrendered_to;
+    const b = blockOf(o?.block);
+    return b ? b.evaluate(s, content, q, o) : none(`no block ${o?.block}`);
 }
 
 /**
@@ -163,18 +100,23 @@ export function latchEvents(s, events, { haltAt = null } = {}) {
     const open = [];
     for (const q of Object.values(s.quests || {})) {
         if (!isV2(q) || q.kind !== 'guild_contract') continue;
-        for (const o of q.objectives || []) if (LATCHING.has(o.block) && !q.latched?.[o.id]) open.push({ q, o, place: s.anchors?.[objectiveAnchor(q, o)]?.place });
+        for (const o of q.objectives || []) {
+            const latch = !q.latched?.[o.id] && blockOf(o.block)?.latch;
+            if (latch) open.push({ q, o, latch, place: s.anchors?.[objectiveAnchor(q, o)]?.place });
+        }
     }
     if (!open.length) return out;
     for (let i = 0; i < events.length; i++) {
         const e = events[i];
         if ((haltAt !== null && i >= haltAt) || isHalt(e)) break;
-        if (e.t !== 'scene.moved' || typeof e.d?.at !== 'string') continue;
-        const up = lineage(s, e.d.at);
+        let up = null; // the place's lineage, read once per event and only if a block asks
+        const x0 = { s, e, i, up: () => (up ??= typeof e.d?.at === 'string' ? lineage(s, e.d.at) : []) };
         for (const x of open) {
-            if (x.done || !x.place || !up.includes(x.place) || !activeAt(s, x.q, events, i)) continue;
+            if (x.done) continue;
+            const hit = x.latch({ ...x0, q: x.q, o: x.o, place: x.place });
+            if (!hit || !activeAt(s, x.q, events, i)) continue;
             x.done = true;
-            out.push({ t: 'quest.objective', d: { id: x.q.id, objective: x.o.id, state: 'met', turn: s.turn, seq: i, at: e.d.at, by: 'scene.moved', perf: `reach:${x.place}:${s.turn}.${i}` } });
+            out.push({ t: 'quest.objective', d: { id: x.q.id, objective: x.o.id, state: 'met', turn: s.turn, seq: i, at: hit.at, by: hit.by, perf: hit.perf } });
         }
     }
     return out;

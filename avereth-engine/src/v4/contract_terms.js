@@ -1,22 +1,17 @@
 // The terms of a Guild contract v2 (.281 Etappe 12 Teil B, D1a; Fachplan D §3.1, §3.4, §3.6; research 09
 // Questarchitektur). A contract v2 is the EXISTING contract object (kind 'guild_contract', s.quests) with `terms_v: 2`: no
 // second stock. Its terms are fixed at publication and never change after: `family`, `objectives` ([{id, block, …}] of
-// the closed list BLOCKS), the fields a hunt, a clearance and a head bind (q.hunt, q.clear, q.target), the `anchors` a
+// the registered blocks, src/v4/quests/blocks.js), the fields a hunt, a clearance and a head bind (q.hunt, q.clear, q.target), the `anchors` a
 // site and a thing bind (key -> the global id of an anchor in the one stock s.anchors, src/v4/anchors.js) with their
 // `anchor_terms` ({disclose, scope}), `tiers` ({full: [[ids]], partial: null | {name, needs, share}}) and `settle` (the
 // engine's amounts: src/v4/quests/core.js, never computed again). What happens later is the contract's lifecycle (status,
 // history), its latched objectives (q.latched, src/v4/objectives.js) and the anchors' own bindings (s.anchors).
 import { goneForGood } from './anchors.js';
+import { blockOf } from './quests/blocks.js';
 
 export const TERMS_V = 2;
-/** The closed list of objective blocks: a site, a thing, a hunt, a clearance and the head of a level (research 09 §3.2). */
-export const BLOCKS = ['REACH', 'RECOVER', 'DEFEAT', 'CLEAR', 'TARGET'];
-/** The field of the contract each block without an anchor reads. */
-const BLOCK_FIELD = { DEFEAT: 'hunt', CLEAR: 'clear', TARGET: 'target' };
 /** T1 (E-B2, Fachplan D §3.4): the share of the partial tier, in percent, fixed. */
 export const PARTIAL_SHARE = 50;
-/** The kind of anchor each block reads ('site' is anchors.js SITE; read when used: anchors.js imports this module's readers). */
-const BLOCK_ANCHOR = { REACH: 'site', RECOVER: 'object' };
 
 export const isV2 = (q) => q?.terms_v === TERMS_V;
 /** The global anchor id an objective of a contract refers to. */
@@ -38,7 +33,8 @@ export function recoverableWhy(s, anchor, name = anchor?.spec?.name) {
 // ------------------------------------------------------------------------------------------------ validation
 /**
  * What a whole fold must never hold of a contract v2 (Fachplan D §3.6 validateState; src/validate.js): objectives of
- * the closed list referring to existing anchors of the right kind; tiers of its own objectives, a partial tier a strict
+ * registered blocks with the contract field or the existing anchor of the right kind each reads (blocks.js field,
+ * anchor, check); tiers of its own objectives, a partial tier a strict
  * part of the full goal; the amounts by the formula (T1 floor, fixed); a latched objective only of an objective that
  * latches, only once his contract was active; a partial result only where there is a partial tier. (content: unused,
  * the amounts are checked as they were fixed, never against a later build's content)
@@ -49,18 +45,18 @@ export function termsProblems(state, content = null) {
         if (!isV2(q)) continue;
         const ids = new Set((q.objectives || []).map((o) => o.id));
         for (const o of q.objectives || []) {
-            if (!BLOCKS.includes(o.block)) p.push(`quest ${q.id} objective ${o.id}: block ${o.block} is not in the list`);
+            const b = blockOf(o.block);
+            if (!b) { p.push(`quest ${q.id} objective ${o.id}: block ${o.block} is no registered block`); continue; }
+            const bad = b.check?.(q, o);
+            if (bad) p.push(`quest ${q.id} objective ${o.id}: ${bad}`);
             // a hunt, a clearance and a head are bound by the contract's own field (q.hunt, q.clear, q.target), a site and a
             // thing by an anchor of the one stock
-            if (BLOCK_FIELD[o.block]) {
-                if (!q[BLOCK_FIELD[o.block]]) p.push(`quest ${q.id} objective ${o.id}: ${o.block} without the contract's ${BLOCK_FIELD[o.block]}`);
-                if (o.block === 'DEFEAT' && !(Number.isInteger(o.qty) && o.qty > 0)) p.push(`quest ${q.id} objective ${o.id}: DEFEAT without a number`);
-                continue;
-            }
+            if (b.field && !q[b.field]) p.push(`quest ${q.id} objective ${o.id}: ${o.block} without the contract's ${b.field}`);
+            if (!b.anchor && !o.anchor) continue;
             const id = objectiveAnchor(q, o);
             const a = id && state.anchors?.[id];
             if (!a) p.push(`quest ${q.id} objective ${o.id}: anchor ${o.anchor} (${id}) is in no stock`);
-            else if (BLOCK_ANCHOR[o.block] && a.kind !== BLOCK_ANCHOR[o.block]) p.push(`quest ${q.id} objective ${o.id}: ${o.block} on a ${a.kind} anchor`);
+            else if (b.anchor && a.kind !== b.anchor) p.push(`quest ${q.id} objective ${o.id}: ${o.block} on a ${a.kind} anchor`);
         }
         for (const [key, id] of Object.entries(q.anchors || {})) if (!state.anchors?.[id]) p.push(`quest ${q.id} anchor ${key}: ${id} is in no stock`);
         const full = q.tiers?.full;
@@ -77,7 +73,7 @@ export function termsProblems(state, content = null) {
         const active = (q.history || []).find((h) => h.status === 'active');
         for (const [oid, l] of Object.entries(q.latched || {})) {
             const o = (q.objectives || []).find((x) => x.id === oid);
-            if (!o || o.block !== 'REACH') p.push(`quest ${q.id}: latched ${oid}, which is no objective that latches`);
+            if (!o || typeof blockOf(o.block)?.latch !== 'function') p.push(`quest ${q.id}: latched ${oid}, which is no objective that latches`);
             if (!active || (l.turn ?? 0) < active.turn) p.push(`quest ${q.id}: ${oid} latched before he took the contract`);
         }
         if (q.result === 'partial' && !part) p.push(`quest ${q.id}: a partial result without a partial tier`);

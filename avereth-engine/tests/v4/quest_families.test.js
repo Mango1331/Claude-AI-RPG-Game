@@ -4,7 +4,8 @@
 //   the board without a model call · the binding rules (the first board's manageable fight, a clearance where one is
 //   available, a further fight besides it) over many seeds · no identity twice · the same state gives the same board ·
 //   a family registered by content, booked and settled like the reference families · a family's weight 0 pauses it ·
-//   the terms fixed at publication · the single target (TARGET): only that individual, only his own fight after he took it.
+//   the terms fixed at publication · the single target (TARGET): only that individual, only his own fight after he took it ·
+//   a new kind of work: a block and a family added by registration alone, booked, latched, READY and settled by the core.
 // The rest of the chain keeps its standing tests: progress and counting (mech_hunt), READY and the turn-in with one payout
 // over swipe and reload (campaign_current, r281_contract_settle), a foreign clear and the renewal (r281_dungeon_lifecycle).
 import test from 'node:test';
@@ -14,9 +15,11 @@ import { GO } from './patch8_lib.js';
 import { applyEvent } from '../../src/state.js';
 import { setFactEvents } from '../../src/knowledge.js';
 import { today } from '../../src/v4/domain.js';
-import { FAMILIES, familiesOf, familyWhy, planBoard, bookOffer, worldView, contractKeys, contractReward } from '../../src/v4/quests/index.js';
-import { goalState } from '../../src/v4/objectives.js';
-import { contractSettlement, contractReady } from '../../src/v4/guild.js';
+import { FAMILIES, familiesOf, familyWhy, planBoard, bookOffer, worldView, contractKeys, contractReward, defineBlock, blockOf, blockWhy, BLOCKS } from '../../src/v4/quests/index.js';
+import { goalState, latchEvents } from '../../src/v4/objectives.js';
+import { contractSettlement, contractReady, goalText, objectiveText } from '../../src/v4/guild.js';
+import { termsProblems } from '../../src/v4/contract_terms.js';
+import { lineage } from '../../src/v4/domain.js';
 
 /** content with other board weights (and families), the product content untouched */
 function withBoard(base, { weights, families } = {}) {
@@ -107,6 +110,62 @@ test('a family registered by content is drawn, booked and settled like the refer
     assert.deepEqual([q.family, q.terms_v, q.objectives.map((o) => [o.block, o.qty]), q.status], ['bounty', 2, [['DEFEAT', 2]], 'listed']);
     assert.match(q.title, /^A bounty on the /);
     assert.equal(q.settle.full.pay_gold, contractReward(c, own[0]).pay_gold, 'the one reward rule');
+});
+
+test('a new kind of work by registration alone: a block (defineBlock) and a family (w.offer) are drawn, booked, judged, latched, READY and settled by the core', () => {
+    // SIGHT: see a population at its area once after he took the contract (an observation; its own field, keys, latch)
+    assert.match(blockWhy({ id: 'sight', book() {}, keys() {}, evaluate() {}, line() {}, result() {} }), /upper-case/);
+    assert.match(blockWhy({ id: 'SIGHT', book() {} }), /keys/);
+    const SIGHT = defineBlock({
+        id: 'SIGHT', field: 'sight', label: 'Sichten',
+        book(b, p) {
+            const area = b.pl.area(p.pop.area);
+            b.extra.sight = { area, species: p.pop.species };
+            b.add({ block: 'SIGHT', what: `the ${p.pop.species}`, where: b.pl.get(area).name });
+        },
+        keys: (s, q) => [`sight:${q.sight.area}#${q.sight.species}`],
+        evaluate: (s, content, q, o) => (q.latched?.[o.id] ? { met: true, impossible: false, why: null, evidence: q.latched[o.id], perf: q.latched[o.id].perf }
+            : { met: false, impossible: false, why: `he has not seen ${o.what} since he took the contract`, evidence: null, perf: null }),
+        latch: (x) => (x.e.t === 'scene.moved' && x.up().includes(x.q.sight.area) ? { at: x.e.d.at, by: 'scene.moved', perf: `sight:${x.q.sight.area}` } : null),
+        line: (o) => `SIGHT ${o.what} (at ${o.where})`,
+        result: (o) => `${o.what} sighted`,
+    });
+    try {
+        assert.equal(blockOf('SIGHT'), SIGHT);
+        const watch = {
+            id: 'watch', weight: 1,
+            offers: (w) => w.populations().map((p) => w.offer([{ block: 'SIGHT', keys: [`sight-of:${p.key}`], pop: p }],
+                { level: p.levels[0], qtype: 'standard', scope: 0.2, frame: { title: `Count the ${p.species} of ${p.site.name}`, client: 'the reeve', why: 'he wants to know how many are left' } })),
+        };
+        assert.throws(() => worldView(blank(1), content, need(blank(1))).offer([{ block: 'NOPE', keys: [] }], { level: 1 }), /no registered block/);
+        const c = withBoard(content, { weights: { ...ZERO, watch: 1 }, families: [watch] });
+        const s = blank(9);
+        const plan = planBoard(s, c, need(s), familiesOf(c));
+        const own = plan.offers.filter((o) => o.family === 'watch');
+        assert.ok(own.length >= 1 && own.every((o) => !o.combat), 'its offers hang, no fight');
+        const q = book(s, c, own[0], 'quest.sight_probe');
+        assert.deepEqual([q.family, q.terms_v, q.objectives.map((o) => o.block), q.status], ['watch', 2, ['SIGHT'], 'listed']);
+        assert.match(q.desired_end_state, /sighted$/);
+        assert.match(objectiveText(q), /^SIGHT the /);
+        assert.match(goalText(s, c, q), /SIGHT the .* \(at /);
+        assert.deepEqual(contractKeys(s, q), [`sight:${q.sight.area}#${q.sight.species}`], 'its identities from its block');
+        assert.deepEqual(termsProblems(s).filter((x) => x.includes('sight_probe')), [], 'the terms check knows the block');
+        applyEvent(s, { t: 'quest.status', d: { id: q.id, to: 'active', taker: 'pc' } });
+        assert.equal(contractReady(s, c, s.quests[q.id], { c: true }).ok, false, 'open before he sees them');
+        // he walks to the area: the core latches the block at the event that shows it, once
+        s.turn += 1;
+        const at = Object.values(s.places).find((x) => lineage(s, x.id).includes(q.sight.area))?.id || q.sight.area;
+        const events = [{ t: 'scene.moved', d: { at } }];
+        const latched = latchEvents(s, events);
+        assert.deepEqual(latched.map((e) => [e.d.id, e.d.objective, e.d.perf]), [[q.id, 'o1', `sight:${q.sight.area}`]]);
+        latched.forEach(fold(s));
+        assert.deepEqual(latchEvents(s, events), [], 'latched once');
+        assert.equal(goalState(s, c, s.quests[q.id]).ready, true);
+        assert.match(goalText(s, c, s.quests[q.id]), /done ✓ · READY for turn-in$/);
+        const paid = contractSettlement(s, c, s.quests[q.id]);
+        assert.deepEqual([paid.ok, paid.mode, paid.amounts.pay_gold, paid.consume], [true, 'v2_full', q.settle.full.pay_gold, []]);
+        assert.deepEqual(termsProblems(s).filter((x) => x.includes('sight_probe')), []);
+    } finally { BLOCKS.delete('SIGHT'); }
 });
 
 test('a family weight 0 pauses it on new boards; its offers come back at weight > 0', () => {

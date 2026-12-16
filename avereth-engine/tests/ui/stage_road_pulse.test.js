@@ -65,6 +65,8 @@ test('Atlas III · hidden geography cannot leak through PULSE or be visited by t
     await g.reply('Something bars your way.',{expected:{1:{arrived:false,at:null,with:null}},deltas:[]});
     assert.equal(g.state().places[stop].known,'unknown');
     assert.notEqual(g.state().scene.at,stop);
+    assert.equal(g.state().places[g.state().scene.at].kind,'realm');
+    assert.equal(trip(g.state()).minutes,100);
     assert.equal(g.state().places['loc.crownheart'].known,'reported');
 });
 
@@ -103,4 +105,30 @@ test('Atlas III · time, habitat and road character affect the same PULSE decisi
         if(decide(s,plan)?.open)long++;
     }
     assert.ok(short>0 && long>short*5 && long<500);
+});
+
+test('Atlas III · long journey crosses midnight once, no implicit visits or extra travel time',async()=>{
+    const g=await campaign(c,{seed:2}),src='town.netcross',to='town.crowlip';
+    const events=[];
+    for(const [id,r] of atlasPlaces)if(r.kind==='settlement'){
+        events.push({t:'place.created',d:{place:{id,name:r.name,atlas:id,kind:'settlement',
+            parent:r.realm,realm:r.realm,tags:[],known:'reported'}}});
+    }
+    inject(g,[...events,{t:'scene.moved',d:{at:src,reset_present:true}}]);
+    const old=g.state(),plan=travelPlan(old,c,src,to);
+    assert.equal(plan.minutes,1655);
+    assert.equal(plan.legs.length,22);
+    try{
+        c.rules.pulse.force={open:false};
+        await say(g,'I walk to Crowlip.',{type:'go',to});
+        const r=await g.reply('After the long walk you reach Crowlip.',{
+            expected:{1:{arrived:true,at:to,with:null}},deltas:[{type:'time',during:'travel',minutes:2000,seq:1}]});
+        const s=g.state();
+        assert.equal(s.scene.at,to);
+        assert.equal(s.clock.minute,2195);
+        assert.deepEqual(r.record.events.filter(e=>e.t==='time.advanced').map(e=>e.d.minutes),[1655]);
+        for(const leg of plan.legs.slice(0,-1)){
+            if(!leg.to.startsWith('@'))assert.equal(s.places[leg.to].known,'reported');
+        }
+    }finally{c.rules.pulse.force=null;}
 });

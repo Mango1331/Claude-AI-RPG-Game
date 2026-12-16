@@ -81,8 +81,13 @@ async function tour({page,seed,fixture,status,calls,idle,hold,shot,check,details
         details.neighbor=key;
         assert.equal((await status()).revision,start.revision);
         check.borders=true;
+        const vale=async()=>{
+            if(!await page.locator('.avs-world #board[data-ready="vale"]').count())
+                await click('.avs-world button[data-id="vale"]');
+            await board('vale');
+        };
         const inspect=async(id,minutes)=>{
-            await click('.avs-world button[data-id="vale"]');await board('vale');
+            await vale();
             await click('.avs-world #book button[data-id="'+id+'"]');await board(id);
             const selector='.avs-world #title .waylist';
             await click(selector+' summary');
@@ -97,7 +102,7 @@ async function tour({page,seed,fixture,status,calls,idle,hold,shot,check,details
             check.comparison=true;
         }
         const select=async()=>{
-            await click('.avs-world button[data-id="vale"]');await board('vale');
+            await vale();
             await click('.avs-world #book button[data-id="'+goal+'"]');await board(goal);
             const go='.avs-world [data-travel="go:'+goal+':"]';
             await page.waitForSelector(go);
@@ -156,7 +161,7 @@ async function tour({page,seed,fixture,status,calls,idle,hold,shot,check,details
         await page.evaluate(async()=>{const c=SillyTavern.getContext();await c.saveChat();await c.reloadCurrentChat();});
         await idle();await enter();
         assert.deepEqual(await book(),pause);
-        await click('.ap-chart');await locate();await board('vale-09c');
+        await click('.ap-chart');await locate();await board(third?'vale':'vale-09c');
         if(third){
             await inspect('town.crownheart',15);
             await shot('turn');
@@ -184,7 +189,7 @@ async function tour({page,seed,fixture,status,calls,idle,hold,shot,check,details
         details.minutes=[pause.minute-s.clock.minute,end.minute-pause.minute];
         if(third){
             await seed(snapshot);await enter();
-            await click('.ap-chart');await locate();await board('vale-09c');
+            await click('.ap-chart');await locate();await board('vale');
             await inspect('town.crownheart',15);
             await click('.avs-world [data-travel="go:loc.crownheart:"]');
             leg=3;

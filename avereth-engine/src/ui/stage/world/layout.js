@@ -102,7 +102,7 @@ h1,h2,h3{font:normal 29px/1.12 var(--serif);color:#ffe7b3;margin:6px 0}
 .waylist{margin-top:10px;font:13px/1.45 system-ui;color:#dbe9df}
 .waylist summary{cursor:pointer;color:#a6d9cd}
 .waylist summary:hover{color:#fff3cb}
-.waylist[open]{max-height:160px;overflow:auto;padding-right:5px}
+.waylist[open]{max-height:min(235px,26vh);overflow:auto;padding-right:5px}
 .waylist div{display:flex;gap:8px;justify-content:space-between;border-top:1px solid var(--line);margin-top:5px;padding-top:4px}
 .waylist b{white-space:nowrap;color:var(--gold);font-weight:500}
 .pair{gap:8px;flex-wrap:wrap;margin-top:10px}

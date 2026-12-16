@@ -1562,7 +1562,11 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         // itself has no stop short of it at all, as before)
         const realm = realmOf(s, start), goals = new Set((auth.gos || []).map((x) => x.to)), area = openArea(start);
         const site=g.halt==='road' && pulse?.leg===g.seq && pulse.road?.site.at;
+        // Never attribute a distant encounter to the starting town's
+        // population. Use the existing anonymous realm road if no known
+        // habitat can host it. Scripted and legacy stops retain T5.
         const road = site && isArea(s,site) && !goals.has(site) ? site
+            : g.halt==='road' && pulse?.road && realm ? realm
             : halt && !goals.has(realm) && area && !goals.has(area) ? area : realm;
         // Arch-P3/4 fix (§13.4.1, §13.4.3): a way that stays in his settlement, his area or the Dungeon he is at (a known place
         // of it, a place not known yet nearby, a part of that Dungeon from its gate) and, but for PULSE's stop out on the road,

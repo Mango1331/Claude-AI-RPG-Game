@@ -88,7 +88,8 @@
 .avv-stop[data-motion=full] header {
     animation:avv-stop calc(.68 * var(--avv-beat)) cubic-bezier(.16,.76,.4,1) both;
 }
-.avv-stop header strong { font-size:clamp(17px,3.8cqw,38px); }
+.avv-stop header strong { font-size:clamp(15px,2.7cqw,31px); -webkit-line-clamp:2; }
+#avs-transit:has(~ .ap-map .ap-nav) .avv-journey.avv-stop header {max-width:70%;padding-inline:6cqw}
 .avv-stop header small { color:#ffd887; letter-spacing:.37em; }
 .avv-stop[data-motion=full] .avv-compass {
     position:relative; height:min(13cqw,14cqh);

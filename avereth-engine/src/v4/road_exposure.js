@@ -3,7 +3,7 @@
 import {hash32} from '../util.js';
 import {roads} from './routes_data.js';
 import {ways} from './routes.js';
-import {atlasPlaces} from './geography.js';
+import {atlasPlaces,navigationAddress} from './geography.js';
 import {knownPlace} from './place_book.js';
 import {isArea,populationsOf} from './population.js';
 import {regionalProfiles} from './habitats.js';
@@ -41,8 +41,13 @@ export function roadSection(plan,after){
 export function roadEvidence(s,plan){
     const visited=new Map();
     for(const p of Object.values(s.places)){
-        if(!p.atlas || !(p.visited || p.known==='visited') || !isArea(s,p.id) || !knownPlace(s,p.id))continue;
-        if(p.id!==plan.to)visited.set(p.atlas,p.id);
+        if(!isArea(s,p.id) || !knownPlace(s,p.id) || p.id===plan.to || !(p.visited || p.known==='visited'))continue;
+        // A known countryside can hold a local halt even without an atlas
+        // key on its place. Prefer a directly visited landscape over it.
+        if(p.umland_of && knownPlace(s,p.umland_of)){
+            const field=navigationAddress(s,p.id)?.id;
+            if(field && !visited.has(field))visited.set(field,p.id);
+        }else if(p.atlas)visited.set(p.atlas,p.id);
     }
     return after=>{
         const {type,area}=roadSection(plan,after);

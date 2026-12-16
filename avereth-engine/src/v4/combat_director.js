@@ -43,10 +43,11 @@
 //                 face, a companion, a boss, someone who leaves or turns, the end of a fight against minds) is told (N + X);
 //                 a turning point without that weight (his peril, a beast's last stand, an elite hurt, a mark) gets a
 //                 commentary; a round with no beat is mechanical (no call). Own words always open the story.
-//   A commentary binds nothing: it is never extracted, never a game event; the next told turn hears the last one as
-//   colour only (combatSinceBlock). Its failure leaves the round as a mechanical one (fail-soft).
+//   A commentary binds nothing: it is never extracted, never a game event, and never reaches the narrator (the next told
+//   turn gets the booked steps alone, combatSinceBlock). Its failure leaves the round as a mechanical one (fail-soft).
 //   One fight time in every mode (combatClock): the engine books it when a fight ends; the extractor books none for a
-//   fight turn (world.js time_authority).
+//   fight turn (world.js time_authority), and the told reply after a fight that ended untold counts its time against the
+//   fight's booked minutes first (world.js untoldFightMin).
 import { negotiators } from './surrender.js';
 import { turnPanel } from '../display.js';
 import { estimateTokens } from '../util.js';
@@ -237,7 +238,9 @@ export function combatCue({ before, after, record: r, input, mode = 'narrated', 
     const found = combatBeats(before, after, outcome, { content, end });
     const V = VOICES[mode];
     // a beat with people in it (socialBeat) is its own weight only where the mode gives it another voice than 'beat'
-    const all = V.social !== V.beat ? found.map((b) => (b.weight === 'beat' && socialBeat(b, { before, after, content }) ? { ...b, weight: 'social' } : b)) : found;
+    // a fight that opens and ends in this one input has no encounter before or after it: its fighters are in the round's events
+    const seen = before?.encounter || after?.encounter ? null : roundEncounter(r?.events);
+    const all = V.social !== V.beat ? found.map((b) => (b.weight === 'beat' && socialBeat(b, { before, after, content, enc: seen }) ? { ...b, weight: 'social' } : b)) : found;
     const told = all.filter((b) => V[b.weight] === 'C');
     // the voice of a local round: 'comment' (B: a short commentary call) or 'none' (A: the receipt and the stage alone)
     const strongest = all.reduce((x, b) => (RANK[V[b.weight] || 'A'] > RANK[x] ? V[b.weight] : x), V.none);
@@ -246,6 +249,12 @@ export function combatCue({ before, after, record: r, input, mode = 'narrated', 
     return no(always ? (['growth', 'world'].includes(always.beat) ? always.beat : 'always') : told.some((b) => b.weight === 'beat') ? 'beat' : told.some((b) => b.weight === 'social') ? 'social' : 'scope', told);
 }
 
+/** The panel of a round shown with its commentary: the receipt's head says so (index.js postPanel). */
+export const commentedPanel = (text) => String(text).replace('local round, no narration]', 'local round, short commentary]');
+
+/** The encounter a round's own events last showed (encounter.started/updated), for a fight that began and ended in it. */
+export const roundEncounter = (events) => (events || []).findLast((e) => e.t === 'encounter.updated' || e.t === 'encounter.started')?.d?.encounter || null;
+
 /** The combatant a beat names (its id after the colon: 'hurt:npc.x'), or null (a beat of the round as a whole). */
 const beatWho = (b) => (/^[a-z_]+:([^+]+)$/.exec(b.id || '')?.[1] || null);
 /**
@@ -253,8 +262,8 @@ const beatWho = (b) => (/^[a-z_]+:([^+]+)$/.exec(b.id || '')?.[1] || null);
  * be talked to (negotiators), a mind of its own (minded), a known face (known), his companions, a boss. A beast's last
  * stand, his own peril, an elite merely hurt, a mark: a commentary is enough.
  */
-export function socialBeat(b, { before, after, content }) {
-    const enc = after?.encounter || before?.encounter;
+export function socialBeat(b, { before, after, content, enc: round = null }) {
+    const enc = after?.encounter || before?.encounter || round;
     const c = (id) => enc?.combatants?.[id] || before?.encounter?.combatants?.[id] || null;
     // known before this round: the fight's own memory (booked at its end) makes no face known
     const person = (id) => { const x = c(id); return !!x && (minded(x, after, content) || known(before, id)); };
@@ -522,9 +531,8 @@ export function combatSinceBlock(rounds, { beats = [], skillName = (id) => id, c
     if (!rounds.length) return clip([why, length].filter(Boolean).join('\n'), cap);
     const labels = Object.assign({}, ...rounds.map((x) => x.outcome.board?.labels || {}));
     const fights = fightsOf(rounds);
-    // Kampfforschung III: the last commentary the player read, as colour (it binds nothing: the steps above are the facts)
-    const said = rounds.map((x) => x.local?.comment?.text).filter(Boolean).at(-1);
-    const colour = said ? `LAST COMMENTARY THE PLAYER READ (colour only, binding nothing; where it differs from the steps, the steps are right; do not repeat it): "${plain(said, 320)}"` : '';
+    // Kampfforschung III (GPT-Gegenreview): the commentaries of these rounds do not reach the narrator. It gets the booked
+    // steps alone; a commentary binds nothing and founds no fact of the world (combat_local.comment stays in the record)
     const ended = fights.filter((f) => f.at(-1).outcome.ended).length;
     const render = ({ late, pairs, ends = 'full', drop = 0 }) => {
         const kept = fights.slice(drop);
@@ -532,7 +540,7 @@ export function combatSinceBlock(rounds, { beats = [], skillName = (id) => id, c
         const span = fights.length === 1 && parts[0].rounds.length ? ` (round${parts[0].rounds.length > 1 ? `s ${parts[0].rounds[0]}–${parts[0].rounds.at(-1)}` : ` ${parts[0].rounds[0]}`})` : fights.length > 1 ? ` (${fights.length} fights)` : '';
         const head = `COMBAT SINCE THE LAST REPLY — ${rounds.length === 1 ? 'one turn of his' : `${rounds.length} turns of his`}${span}, resolved by the engine and already shown on the stage; no reply has told them (binding: these steps, this damage in HP lost († dead) and no others; fold them into one or two sentences as what has happened, never again blow by blow, then go on with this turn${ended ? `; tell the end of ${ended > 1 ? 'each fight' : 'the fight'} and its aftermath briefly` : ''}):`;
         const body = parts.flatMap((p, i) => (fights.length > 1 ? [`- Fight ${drop + i + 1}:`, ...p.lines.map((l) => `  ${l}`)] : p.lines));
-        return [head, ...(drop ? [foldedFights(fights.slice(0, drop))] : []), ...body, colour, why, length].filter(Boolean).join('\n');
+        return [head, ...(drop ? [foldedFights(fights.slice(0, drop))] : []), ...body, why, length].filter(Boolean).join('\n');
     };
     const steps = [{ late: 4, pairs: 12 }, { late: 2, pairs: 8 }, { late: 1, pairs: 6 }, { late: 0, pairs: 6 }, { late: 0, pairs: 3 }, { late: 0, pairs: 0 },
         { late: 0, pairs: 0, ends: 'earlier' }, { late: 0, pairs: 0, ends: 'all' },
@@ -608,7 +616,13 @@ export function commentRequest(before, after, outcome, content, { previous = nul
             const cls = content?.classes?.get?.(e.sheet?.class)?.name || e.sheet?.class;
             return [cls ? `a ${String(cls).toLowerCase()}` : null, w ? plain(unranked(w), 80) : null].filter(Boolean).join(', ');
         }
-        if ((c?.model || e.kind) === 'character' || e.kind === 'npc') return parts(e.traits ? String(e.traits).split(/,\s*/) : (e.descriptors || []).filter((d) => d !== id && !/^[a-z]+\.[a-z_]+$/.test(d)), 90);
+        // a person: the role and the first part of the look, up to a participle (the look was written where he was first
+        // met: "wiry man lounging on a bench by the contract board" -> "wiry man"); what he did there is no look in a fight
+        if ((c?.model || e.kind) === 'character' || e.kind === 'npc') {
+            const role = (e.descriptors || [])[0];
+            const first = String(e.traits || '').split(/,\s*/)[0].replace(/\s+[a-z]{3,}ing\s.*$/i, '').trim();
+            return parts([role && role !== id && !/^[a-z]+\.[a-z_]+$/.test(role) && !String(first).toLowerCase().includes(role) ? role : null, first].filter(Boolean), 90);
+        }
         return [e.species || null, c?.fixed?.body_plan || e.profile?.body_plan || null, c?.fixed?.attack?.name ? String(c.fixed.attack.name).toLowerCase() : null].filter(Boolean).map((x) => plain(x, 50)).join(', ');
     };
     const now = (id) => {

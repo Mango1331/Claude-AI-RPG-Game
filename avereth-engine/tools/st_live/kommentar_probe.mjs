@@ -4,7 +4,7 @@
 // Real stage clicks, the real host path (interceptor, panels path, commentary call, save, reload, Regenerate):
 //   commentary  s09 party fight: round 1 local with one commentary call (no narrator, no extractor); the film plays while
 //               the commentary is asked; the prose stands above the receipt; save + reload; Regenerate asks a new one and
-//               books nothing; round 2 ends the fight with a commentary; a free-text told turn hears it as colour
+//               books nothing; round 2 ends the fight with a commentary; a free-text told turn gets the booked steps, no commentary
 //   fail-soft   the commentary answers empty: the receipt alone, the round booked
 //   adaptive    s07 boss fight with Ossen: round 1 without a beat stays on the stage alone (no call at all); the boss
 //               badly hurt is told (N + X); s09: the last lizard gets a commentary, the end beside companions is told
@@ -141,7 +141,7 @@ async function probe({ page, idle, seed, shot, check, details, calls }) {
     const c1 = await round('commentary-r1', 'arcane_wave', (await alive())[0]);
     check.commentOneCall = c1.all === 1 && c1.comment === 1 && c1.narrator === 0 && c1.extract === 0;
     check.commentLocalBooked = !!c1.local && c1.userHidden && c1.errors === 0 && c1.local.voice === 'comment' && c1.local.comment?.text === SAID[0];
-    check.commentAbovePanel = (c1.panel || '').startsWith(`*${SAID[0]}*\n\n\`\`\`\n[SYSTEM // COMBAT — local round`) && c1.commentFlag;
+    check.commentAbovePanel = (c1.panel || '').startsWith(`*${SAID[0]}*\n\n\`\`\`\n[SYSTEM // COMBAT — local round, short commentary]`) && c1.commentFlag;
     check.commentCompact = c1.commentTokens[0] > 200 && c1.commentTokens[0] < 800 && c1.commentMaxTokens[0] === 220 && c1.commentTemp[0] === 0.8;
     check.commentFactsOnly = !!c1.commentFacts && !/CONTRACT|MEMORY|RULES|Guild|quest/i.test(c1.commentFacts.replace(/contract board/g, '')) && /\nWHAT HAPPENED, IN ORDER:\n1\. /.test(c1.commentFacts);
     // the film starts before the commentary is back: the commentary runs beside it
@@ -151,7 +151,8 @@ async function probe({ page, idle, seed, shot, check, details, calls }) {
     const c2 = await round('commentary-r2', 'arcane_wave', (await alive())[0]);
     check.commentEnd = !c2.encounter && c2.comment === 1 && c2.narrator === 0 && c2.extract === 0 && /COMBAT END/.test(c2.panel || '') && !!c2.local?.comment?.text;
     const told = await say('commentary-told-after', FREE);
-    check.commentColourInTold = told.narrator === 1 && told.since && !!told.colour && told.colour.includes(SAID[2].slice(0, 40)) && /colour only, binding nothing/.test(told.colour);
+    // GPT review: the narrator gets the booked steps alone; no commentary reaches it (none founds a fact of the world)
+    check.commentNotToNarrator = told.narrator === 1 && told.since && !told.colour && !told.commentInHistory;
     check.commentNotInHistory = told.panelsInHistory === 0 && !told.commentInHistory;
 
     // ---------------------------------------------------------------- fail-soft: an empty commentary
@@ -159,7 +160,7 @@ async function probe({ page, idle, seed, shot, check, details, calls }) {
     await seed(structuredClone(SC.s09_party.chat.slice(0, 31)));
     const f1 = await round('commentary-empty', 'arcane_wave', (await alive())[0]);
     emptyComment = false;
-    check.commentFailSoft = f1.comment === 1 && !!f1.local && f1.local.comment?.error === 'empty' && (f1.panel || '').startsWith('```\n[SYSTEM // COMBAT — local round') && !f1.commentFlag && f1.errors === 0;
+    check.commentFailSoft = f1.comment === 1 && !!f1.local && f1.local.comment?.error === 'empty' && (f1.panel || '').startsWith('```\n[SYSTEM // COMBAT — local round, no narration]') && !f1.commentFlag && f1.errors === 0;
 
     // ---------------------------------------------------------------- adaptive: s07, the Ossuary Lord with Ossen
     await setMode('adaptive');
@@ -174,7 +175,7 @@ async function probe({ page, idle, seed, shot, check, details, calls }) {
     const b1 = await round('adaptive-s09-r1', 'arcane_wave', (await alive())[0]);
     check.adaptiveLastCommented = b1.comment === 1 && b1.narrator === 0 && b1.local?.beats?.some((b) => b.beat === 'last');
     const b2 = await round('adaptive-s09-r2', 'arcane_wave', (await alive())[0]);
-    check.adaptiveEndTold = b2.narrator === 1 && b2.comment === 0 && !b2.encounter && b2.cue?.reason === 'social' && !!b2.colour;
+    check.adaptiveEndTold = b2.narrator === 1 && b2.comment === 0 && !b2.encounter && b2.cue?.reason === 'social' && !b2.colour;
     details.sizes = { comment: [...c1.commentTokens, ...c2.commentTokens, ...b1.commentTokens], narrator: [...told.narratorTokens, ...a2.narratorTokens, ...b2.narratorTokens] };
     assert.ok(true);
 }

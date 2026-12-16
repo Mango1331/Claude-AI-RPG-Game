@@ -9,10 +9,10 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { foldChat, rec } from '../../src/host.js';
-import { prepareGenerationAsync, commentRound, pendingExtraction, rereadableReply, LLM } from '../../src/v4/runtime.js';
+import { prepareGenerationAsync, commentRound, pendingExtraction, rereadableReply, processReplyAny, runExtraction, LLM } from '../../src/v4/runtime.js';
 import { actionPrefix, availableActions } from '../../src/action_input.js';
 import { naturalText } from '../../src/action_text.js';
-import { combatCue, commentText, commentRequest, proseTail, COMMENT_WORDS, COMBAT_NARRATION } from '../../src/v4/combat_director.js';
+import { combatCue, commentText, commentRequest, commentedPanel, proseTail, COMMENT_WORDS, COMBAT_NARRATION } from '../../src/v4/combat_director.js';
 import { estimateTokens } from '../../src/util.js';
 
 const content = await loadProductContent();
@@ -67,7 +67,7 @@ test('Kampfforschung III commentary: a local round asks for a commentary of its 
     assert.match(user.content, /\nFIGHTERS:\n- Alaric \(the player's character\): a mage/);
     assert.match(user.content, /\nWHAT HAPPENED, IN ORDER:\n1\. Sera closed in\.\n/);
     assert.match(user.content, /\n[0-9]+\. Alaric closed in and used Arcane Wave \(magical, area\) — Gnasher Lizard B: a crushing hit;/);
-    assert.match(user.content, /- Sera \(at his side\): woman with a bow/);
+    assert.match(user.content, /- Sera \(at his side\): adventurer, woman with a bow/);
     assert.doesNotMatch(user.content.replace(/^\d+\. /gm, ''), /\d/, 'no number reaches the commentator (but the steps\' order)');
     // nothing of the world: no contract, no rule text, no memory, no catalog, no engine block
     assert.doesNotMatch(user.content, /Cull the Millpond|CONTRACT|MEMORY|RULES|ENGINE|\bXP\b|\bHP\b|\bMP\b/);
@@ -153,9 +153,11 @@ test('Kampfforschung III adaptive: the beats choose the voice: a beast\'s last s
     assert.equal(r2.action, 'context', 'the end of a fight beside his companions is told');
     assert.deepEqual(rec(chat[u2]).combat_cue.beats.map((b) => [b.beat, b.weight]), [['closing', 'social']]);
     assert.equal(rec(chat[u2]).combat_cue.reason, 'social');
-    // the told turn hears the untold round and the commentary the player read, as colour that binds nothing
+    // the told turn hears the untold round's booked steps only; the commentary the player read does not reach the narrator
+    // (GPT review: a commentary founds no fact of the world)
     assert.match(r2.context.text, /COMBAT SINCE THE LAST REPLY — one turn of his/);
-    assert.match(r2.context.text, /LAST COMMENTARY THE PLAYER READ \(colour only, binding nothing; where it differs from the steps, the steps are right; do not repeat it\): "Arcane light rolled through the reeds\./);
+    assert.doesNotMatch(r2.context.text, /LAST COMMENTARY|Arcane light rolled through the reeds/);
+    assert.equal(rec(chat[u1]).combat_local.comment.text.slice(0, 30), SAID.slice(0, 30), 'it stays in the round\'s record');
     assert.deepEqual(calls.filter((p) => p !== 'comment'), [], 'no model call to choose a voice');
 });
 
@@ -208,7 +210,7 @@ test('Kampfforschung III: the request names a hit in words, a fight\'s end, the 
     const { facts } = commentRequest(before, after, outcome, content, { previous: 'Fire answered fire.', lastProse: 'The gallery stank of old bone.' });
     assert.match(facts, /THE STORY LAST LEFT THE SCENE SO: "The gallery stank of old bone\."/);
     assert.match(facts, /- Ossuary Lord \(foe, boss\): ghoul lord, Ghoul \/ flesh-eating undead, rending claws; now /);
-    assert.match(facts, /- Ossen \(at his side\): lean man in a patched leather jerkin, smell of cheap ale about him, dice cup in hand; now dead\n/);
+    assert.match(facts, /- Ossen \(at his side\): adventurer, lean man in a patched leather jerkin; now dead\n/);
     assert.match(facts, /^PLACE: Old Crown Catacombs — undead catacombs/);
     assert.match(facts, /\(the player's character\): a mage, fine arcane staff, dark ashwood/);
     assert.match(facts, /: (a graze|a solid hit|a heavy hit|a crushing hit|missed)/);
@@ -243,4 +245,81 @@ test('Kampfforschung III adaptive: a face is known from before the round: the me
     const met = { ...before, memories: [{ kind: 'meeting', who: ['pc', 'mon.x'] }] };
     assert.equal(socialBeat(closing, { before: met, after, content }), true, 'a foe met before is a known face');
     assert.equal(socialBeat({ beat: 'peril', id: 'peril', weight: 'beat' }, { before: met, after, content }), false, 'his own peril is no social moment');
+});
+
+// ------------------------------------------------------------------------------------------------ GPT review of III
+test('Kampfforschung III (GPT review): a told reply after a fight that ended untold books its time once; what follows the fight still books its own', async () => {
+    const play = async () => {
+        const chat = PARTY();
+        for (let n = 0; n < 6 && (n === 0 || foldChat(chat).state.encounter); n++) {
+            hudRound(chat);
+            const r = await prepareGenerationAsync(chat, content, { settings: SETTINGS('mechanical'), llm: noModel });
+            assert.equal(r.action, 'panels');
+            settle(chat, r);
+        }
+        const fight = chat.flatMap((m) => (rec(m)?.events || []).filter((e) => e.t === 'time.advanced' && e.d.why === 'combat'));
+        assert.deepEqual(fight.map((e) => e.d.minutes), [1], 'the engine timed the fight at its local end');
+        return chat;
+    };
+    const told = async (chat, minutes) => {
+        chat.push({ is_user: true, mes: 'I look over the carcasses, then search the bank for their nest.', extra: {} });
+        const planner = async ({ purpose }) => (/^plan/.test(purpose) ? JSON.stringify({ commands: [] }) : null);
+        assert.equal((await prepareGenerationAsync(chat, content, { settings: SETTINGS('mechanical'), llm: planner })).action, 'context');
+        chat.push({ is_user: false, mes: 'The last lizard had gone still in the reeds. Alaric searched the bank for a while.', extra: {} });
+        const id = chat.length - 1;
+        processReplyAny(chat, id, content, {});
+        let request = '';
+        await runExtraction(chat, id, content, async ({ messages, purpose }) => {
+            if (!purpose.startsWith('extract')) return null;
+            request = messages.map((m) => m.content).join('\n');
+            return `{"type":"time","minutes":${minutes}}`;
+        });
+        return { request, booked: (rec(chat[id]).events || []).filter((e) => e.t === 'time.advanced').map((e) => e.d.minutes) };
+    };
+    // the reply tells the fight's one minute again: nothing new is booked
+    const a = await play();
+    const r1 = await told(a, 1);
+    assert.match(r1.request, /FIGHT TIME: the fight that ended since the last reply \(this reply tells it as what has happened\) took 1 min, already booked by the engine: report no time for that fight; report a time only for what Alaric does after it\./);
+    assert.deepEqual(r1.booked, [], 'the fight is timed once');
+    // the reply tells the fight and a search after it: the search's time is booked (the fight's minute counted first)
+    const b = await play();
+    assert.deepEqual((await told(b, 12)).booked, [11]);
+    // the next told reply has no untold fight before it: its time is its own, in full, and it hears no fight time
+    const r3 = await told(b, 5);
+    assert.doesNotMatch(r3.request, /FIGHT TIME/);
+    assert.deepEqual(r3.booked, [5]);
+});
+
+test('Kampfforschung III (GPT review): a fight that opens and ends in one input reads its fighters from the round: a companion or a known face makes its end social', () => {
+    const beast = { id: 'mon.x', label: 'Lizard', side: 'hostile', model: 'creature', fixed: { type: 'normal', max_hp: 10 }, current: { hp: 0, defeated: true } };
+    const sera = { id: 'npc.sera', label: 'Sera', side: 'ally', model: 'creature', fixed: { type: 'normal', max_hp: 50 }, current: { hp: 50 } };
+    const pc = { id: 'pc', label: 'Alaric', side: 'pc', model: 'character', fixed: { max_hp: 80 }, current: { hp: 80 } };
+    const outcome = { kind: 'combat', records: [{ round: 1, actor: 'pc', kind: 'attack', strikes: [{ target: 'mon.x', defeated: true }] }], ended: { defeated: ['mon.x'], escaped: [], rounds: 1 }, board: { hp: [], labels: {} } };
+    const record = (list) => ({ events: [{ t: 'encounter.started', d: { encounter: { combatants: Object.fromEntries(list.map((c) => [c.id, c])) } } }, { t: 'encounter.ended', d: {} }, { t: 'outcome.recorded', d: { outcome } }] });
+    const world = (extra = {}) => ({ meta: { runtime: 'v4' }, scene: { present: [] }, entities: {}, memories: [], party: { members: {} }, encounter: null, ...extra });
+    const hud = { mode: 'hud_roleplay', text: 'a', label: 'b', generated: true };
+    const cue = (list, w) => combatCue({ before: w, after: { ...w, encounter: null }, record: record(list), input: hud, mode: 'adaptive', content });
+    const alone = cue([pc, beast], world());
+    assert.equal(alone.local, true, 'a beast alone: the end is a commentary');
+    assert.equal(alone.voice, 'comment');
+    const beside = cue([pc, beast, sera], world({ party: { members: { 'npc.sera': {} } } }));
+    assert.equal(beside.local, false, 'his companion is in the fight: the end is told');
+    assert.equal(beside.reason, 'social');
+    const met = cue([pc, beast], world({ memories: [{ kind: 'meeting', who: ['pc', 'mon.x'] }] }));
+    assert.equal(met.reason, 'social', 'a foe met before');
+});
+
+test('Kampfforschung III (GPT review): the commentary sees a person\'s look without where he was first met, and its receipt says it is a commentary', async () => {
+    const chat = PARTY();
+    const u = hudRound(chat);
+    const r = await prepareGenerationAsync(chat, content, { settings: SETTINGS('commentary'), llm: noModel });
+    const seen = [];
+    await commentRound(chat, u, content, commentator(SAID, seen));
+    const facts = seen[0].messages[1].content;
+    assert.match(facts, /- Dann Weaver \(at his side\): adventurer, wiry man; now /);
+    assert.match(facts, /- Sera \(at his side\): adventurer, woman with a bow; now /);
+    assert.doesNotMatch(facts, /lounging|contract board|quick to complain/);
+    const panel = r.panels.join('\n\n');
+    assert.match(panel, /^\[SYSTEM \/\/ COMBAT — local round, no narration\]/, 'without its commentary (fail-soft) the receipt stays as it was');
+    assert.match(commentedPanel(panel), /^\[SYSTEM \/\/ COMBAT — local round, short commentary\]/);
 });

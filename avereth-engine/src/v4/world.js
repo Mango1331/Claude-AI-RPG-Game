@@ -429,7 +429,7 @@ function noRoleWords(answer) {
     return { ...answer, deltas: answer.deltas.map((d) => (roleless(d) ? { ...d, role: null } : d)) };
 }
 
-export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=null, msg = null, prose = '', chronicle = null, invalid = [], planned = [], booked: bookedBands = [], untold = [] } = {}) {
+export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=null, msg = null, prose = '', chronicle = null, invalid = [], planned = [], booked: bookedBands = [], untold = [], untoldFightMin = 0 } = {}) {
     // Kampfregie (experiment/hybrid-combat-architecture): untold, the objects the fight ends of local rounds since the last
     // told reply granted (combat_director.js untoldGrants): this reply's telling of them is no new find either
     // diagnosis of this reply's movement (extract.applied moves): Arch-P3 a coupled arrival the reply contradicts
@@ -746,6 +746,10 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     // extractor's time for the same span is not booked again (its minutes cover the booked ones first)
     const booked = auth.c ? auth.booked_min || 0 : 0;
     let bookedLeft = booked;
+    // Kampfforschung III (GPT-Gegenreview): a fight that ended in local rounds since the last told reply has its time booked
+    // (combatClock, untoldFightMin); this reply tells it as what has happened. The reply's time counts against those minutes
+    // first and only the rest is new (what Alaric does after the fight books its own time), so no fight is timed twice
+    let fightLeft = fightTurn ? 0 : Math.max(0, Number(untoldFightMin) || 0);
     let timeUsed = booked;
     const actions = (outcome.resolutions || []).filter(r => ['resolved','authorized'].includes(r.status));
     const activities = actions.filter(r => r.type === 'activity');
@@ -2061,7 +2065,9 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                 const lost = separateSpan ? 0 : Math.min(cutLeft, d.minutes - covered);
                 cutLeft -= lost;
                 if (lost) reject(d, 'rest_cut', `${lost} min of the ${pulse.interrupt.of_min} min ${pulse.interrupt.kind} the engine cut short after ${pulse.interrupt.after_min} min are not booked`);
-                const want = d.minutes - covered - lost;
+                const fightCredit = Math.min(fightLeft, Math.max(0, d.minutes - covered - lost));
+                fightLeft -= fightCredit;
+                const want = d.minutes - covered - lost - fightCredit;
                 const timedAction = activities.some(r => expected[r.seq]?.done !== false && expected[r.seq]?.minutes >= want && r.status === 'authorized');
                 // A second, independently chosen task can take its own scene time alongside a timed pause.
                 const services = (s.services || []).filter(service => service.turn === s.turn);

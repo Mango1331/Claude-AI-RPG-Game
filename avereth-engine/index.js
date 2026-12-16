@@ -19,6 +19,7 @@ import { actionStatusView } from './src/action_status.js';
 import { loadContentPack } from './src/content.js';
 import { onEdited, foldChat, foldBlock, ensureCampaign, hasCampaign, hasStoredCampaign, projectPromptHistory, messageEvents, lastPlayerIndex, lastReplyIndex, showPanel, reportRequest, applyReportAnswer, rec, setRec } from './src/host.js';
 import { RECORD_V4, prepareGenerationAsync, commentRound, processReplyAny, runExtraction, applyExtraction, pendingExtraction, reopenExtraction, rereadableReply, campaignRuntime, campaignPath, campaignSupport, onEditedV4, onSwipedV4, restoreStoredReply, refreshRevisionDisplay, restoreEditedView, perfSummary } from './src/v4/runtime.js';
+import { commentedPanel } from './src/v4/combat_director.js';
 import { createNarratorRecovery, narratorProviderResponse, providerResponseError } from './src/v4/narrator_recovery.js';
 import { verifySavedChat } from './src/v4/continuation.js';
 import { createWorldJobs } from './src/v4/world_jobs.js';
@@ -284,7 +285,7 @@ function postPanel(text, hud = null, prose = null) {
     // never in the narrator's history; the next told turn hears it from the record as colour only)
     const message = {
         name: 'Avereth System', is_user: false, is_system: true, send_date: new Date().toLocaleString(),
-        mes: (prose ? `*${String(prose).replace(/\*/g, '')}*\n\n` : '') + '```\n' + text + '\n```', extra: { type: 'comment', isSmallSys: false, avereth_panel: true, ...(prose ? { avereth_comment: true } : {}) },
+        mes: (prose ? `*${String(prose).replace(/\*/g, '')}*\n\n` : '') + '```\n' + (prose ? commentedPanel(text) : text) + '\n```', extra: { type: 'comment', isSmallSys: false, avereth_panel: true, ...(prose ? { avereth_comment: true } : {}) },
     };
     if (hud) showPanel(message,'',hud,{playerFacing:true});
     c.chat.push(message);

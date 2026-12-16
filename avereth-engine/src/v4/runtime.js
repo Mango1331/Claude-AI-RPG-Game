@@ -1363,6 +1363,9 @@ export function extractionRequest(chat, id, content, { catalogCaps = true } = {}
     // User29 P33 (#136): what the engine's fight end created this turn, by id and holder: its telling is no new find
     // Kampfregie: and what the fight ends of local rounds since the last told reply created (combat_director.js untoldGrants)
     const untold = untoldOf(chat, id);
+    // Kampfforschung III: a fight that ended in those rounds was timed by the engine; this reply tells it, it books it no more
+    const pastFight = o.kind === 'combat' ? 0 : untoldFightMin(chat, id);
+    if (pastFight) actions += `\nFIGHT TIME: the fight that ended since the last reply (this reply tells it as what has happened) took ${pastFight} min, already booked by the engine: report no time for that fight; report a time only for what Alaric does after it.`;
     const granted = engineGrantGroups(engineGrants(state, untold));
     if (granted.length) actions += `\nENGINE GRANTED THIS TURN${untold.length ? ' OR IN A FIGHT END SINCE THE LAST REPLY' : ''} (the engine created these; already in Alaric's pack or with the one it names, not lying in the scene): ${granted.map((g) => `${g.qty > 1 ? `${g.qty}× ` : ''}${g.name} (${g.ids.join(', ')})`).join('; ')}. The reply showing them is no new find: write no object line for them; if you do write one for such a thing, give its id as same_as. Other, additional things the reply shows are reported as usual, without same_as.`;
     const expectedKeys = o.expected_keys || {};
@@ -1508,6 +1511,12 @@ function untoldOf(chat, id) {
     return untoldGrants(untoldRounds(chat, lastToldIndex(chat, id), id, rec, messageEvents));
 }
 
+/** Kampfforschung III: the minutes the engine booked for fights that ended in local rounds since the last told reply. */
+function untoldFightMin(chat, id) {
+    return untoldRounds(chat, lastToldIndex(chat, id), id, rec, messageEvents)
+        .flatMap((x) => messageEvents(chat[x.index])).filter((e) => e.t === 'time.advanced' && e.d?.why === 'combat').reduce((n, e) => n + (Number(e.d.minutes) || 0), 0);
+}
+
 /** The world of reply id from an answer: replyTurnV4 with the commands of the player's message (Fachplan §4.9, E1). */
 function replyWorld(chat, id, content, state, answer, { ms = null, repaired = false, invalid = [], moves = null } = {}) {
     // Fachplan Reise/Ort/Szene §4.9 (E1): the commands of the player's message, for the turn end's goals of the ways the
@@ -1523,7 +1532,7 @@ function replyWorld(chat, id, content, state, answer, { ms = null, repaired = fa
     // through the title and hunting ground. Only look back for such a claim.
     const oldQuest=q=>chat.slice(0,id).some(m=>activeMessage(m) && /^plan-c0\./.test(rec(m)?.plan?.version || '')
         && messageEvents(m).some(e=>e.t==='quest.created' && e.d.quest?.id===q.id));
-    return replyTurnV4(state, content, answer, { legacyMap, oldQuest, msg: id, prose: chat[id].mes, ms, repaired, invalid, planned, moves, booked, untold: untoldOf(chat, id), chronicle: state.encounter || state.last?.outcome?.kind === 'combat' ? combatChronicle(chat.slice(0, id), messageEvents) : null });
+    return replyTurnV4(state, content, answer, { legacyMap, oldQuest, msg: id, prose: chat[id].mes, ms, repaired, invalid, planned, moves, booked, untold: untoldOf(chat, id), untoldFightMin: untoldFightMin(chat, id), chronicle: state.encounter || state.last?.outcome?.kind === 'combat' ? combatChronicle(chat.slice(0, id), messageEvents) : null });
 }
 
 /**

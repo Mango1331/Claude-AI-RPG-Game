@@ -64,7 +64,7 @@ else{
  for(const [weapon,role] of Object.entries({sword:'warrior',staff:'mage',bow:'rogue',knife:'rogue',axe:'warrior',club:'warrior',spear:'warrior',focus:'mage',none:'mage'}))
  for(const armor of ['heavy','light','robe','cloth'])for(const shield of [true,false]){
  const key=[weapon,armor,shield].join('-');
- portraits[key]=rig({kind:'pc',archetype:role,weapon:weapon==='none'?'':weapon,armor,shield,look:{hair:'tied',hairColor:'silver',cloth:'teal',armor:'bronze'}});
+ portraits[key]=rig({kind:'pc',archetype:role,weapon:weapon==='none'?'':weapon,armor,shield,look:{hair:'tied',hairColor:'silver',eyes:'amber',cloth:'teal',armor:'bronze'}});
  }
  console.log(JSON.stringify({items,effects,facts,portraits}));
 }

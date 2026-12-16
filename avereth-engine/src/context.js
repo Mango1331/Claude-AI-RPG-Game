@@ -707,11 +707,33 @@ function isLocationId(state, content, id) {
     return content.locations.has(id) || state.entities[id]?.kind === 'location';
 }
 
+/**
+ * .302 memory filter: an episode whose words are only a way command ("I head for X.", the HUD's travel sentences,
+ * typed the same) tells nothing beyond its place and time. In the II-B recordings such episodes took one of the three
+ * episode places (MAX_EPISODES) in 42 of 69 turns with episodes; the player's earlier words with content lost their
+ * place to them. Only the narrator's retrieval skips them (Runtime V4); the memory itself stays stored.
+ * Research: recherche/AVERETH_KONTEXT_MODELLARCHITEKTUR/07_FORTSETZUNG.md §4.
+ */
+const WAY_COMMAND = /^I (?:head for the gate of|head for|head back to|head out to|travel on to|make my way out of|press on into the unexplored|take the way down, unexplored, to|enter) (.{1,100}?)(?:, keeping out of sight)?\.$/;
+const LEAVE_COMMAND = /^I leave (.{1,100}?) and head on to (.{1,100}?)(?:, keeping out of sight)?\.$/;
+/** Is the episode only a way command to known places? names: the normalised names of the campaign's places. */
+export function wayCommandEpisode(m, names) {
+    if (m?.kind !== 'episode') return false;
+    const said = String(m.text || '').match(/\{pc\}: "(.*)"$/s)?.[1]?.trim();
+    if (!said) return false;
+    if (/^I continue on my way(?:, keeping out of sight)?\.$/.test(said)) return true;
+    const place = (x) => names.has(normText(x).replace(/^the /, ''));
+    const way = said.match(WAY_COMMAND), leave = said.match(LEAVE_COMMAND);
+    return way ? place(way[1]) : leave ? place(leave[1]) && place(leave[2]) : false;
+}
+
 function retrievalItems(state, content, pinnedIds, recentTurns) {
     const items = [];
+    let placeNames = null;
     for (const m of state.memories) {
         if (m.turn > state.turn - recentTurns) continue; // still visible in the recent chat: do not duplicate it
         if (m.kind === 'meeting') continue; // "first saw Alaric" belongs on that NPC's card, not in the narrator's record
+        if (state.meta?.runtime === 'v4' && wayCommandEpisode(m, placeNames ??= new Set(Object.keys(state.places || {}).flatMap((id) => [state.places[id].name, placeName(state, id)]).map((x) => normText(x).replace(/^the /, ''))))) continue;
         const text = memoryText(state, m, null);
         items.push({ kind: m.kind === 'episode' ? 'episode' : 'memory', text, entities: [...(m.who || []), ...(m.about || [])], location: m.location, turn: m.turn, importance: (m.importance || 5) / 10, label: `[${day(m.minute)}] ${text}` });
     }

@@ -15,7 +15,7 @@
     "verbosity": "auto",
     "enable_web_search": false,
     "function_calling": false,
-    "stream_openai": false,
+    "stream_openai": true,
     "seed": -1,
     "n": 1,
     "squash_system_messages": false,

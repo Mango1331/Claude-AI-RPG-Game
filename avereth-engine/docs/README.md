@@ -2,6 +2,7 @@
 
 | Datei | Inhalt |
 |---|---|
+| [BUILD_302_STREAMING_ERINNERUNG.md](BUILD_302_STREAMING_ERINNERUNG.md) | Build .302: Narrator-Streaming in den Presets, Erinnerungsfilter für Wegbefehle, ST-Einstellungen für den persönlichen Test |
 | [BUILD_284_SPEICHERFORM.md](BUILD_284_SPEICHERFORM.md) | Kompakte Kampagnenanzeigen, Rückleseprüfung, Browserprobe und Messung |
 | [TESTS.md](TESTS.md) | Testprofile, Replay-Referenz, Hostintegration: welche Befehle es gibt |
 | [ARCH5_ABNAHME.json](ARCH5_ABNAHME.json) | Experiment Architekturtransformation: Abnahmebelege von Paket 5 (Referenzen, Prüfkommandos, Ergebnisse, Gegenproben, Rückbau, Kontextmessung, Zielwerte, Risiken), maschinenlesbar |

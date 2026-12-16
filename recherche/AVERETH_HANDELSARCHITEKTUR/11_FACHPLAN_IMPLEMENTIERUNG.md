@@ -25,6 +25,8 @@ Plan. Die Forschungskapitel bleiben als Beleg erhalten.
     Preis, kein Preiswiderspruch und keine reine Frage.
   - Sonst erscheint unter der normalen Antwort ein **Preisschild mit Knopf**: 0 Modellaufrufe, kein Bestätigungszug,
     keine neue Wortliste (§4).
+  - Planungsziel nach der Nutzerpräzisierung vom 17.12.2026: über 90 %, möglichst 95 % unmittelbar korrekte Erkennung.
+    UI-Handel arbeitet deterministisch, HUD und Freitext nutzen dieselben Handler.
 - **Zahlungen:**
   - Eine Zahlung für eine Buchzeile ist ein Kauf.
   - Eine freie Zahlung an einen NSC ohne Zeile ist bis zur Messung nur ein sichtbares Angebot mit Knopf. Eine Ablehnung
@@ -57,7 +59,7 @@ Plan. Die Forschungskapitel bleiben als Beleg erhalten.
 | Kampfforschung | Kandidat `experiment/combat-commentary` @ `9b011d93` (adaptiv; [Kapitel 11](../AVERETH_HYBRIDE_KAMPFARCHITEKTUR/11_KAMPFFORSCHUNG3_GEGENREVIEW_UND_ABSCHLUSS.md)); Beuteschutz [K3](../AVERETH_HYBRIDE_KAMPFARCHITEKTUR/09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#k3--beuteschutz-nach-lokalem-kampfende-g1-cs-08-06-r12) | gemeinsame Schnittstelle (§5) |
 | Kampf-Fachplan | [Kapitel 12](../AVERETH_HYBRIDE_KAMPFARCHITEKTUR/12_FACHPLAN_IMPLEMENTIERUNG.md), parallel veröffentlicht (`88c96303`): Etappen KI-0 bis KI-6, Vertrag V1–V6 und Reihenfolge ([§6](../AVERETH_HYBRIDE_KAMPFARCHITEKTUR/12_FACHPLAN_IMPLEMENTIERUNG.md#6-abstimmung-mit-dem-handel)) | Schnittstelle (§5), Reihenfolge (HF7) |
 | Ausrüstung | [ENT-495–498](../AVERETH_AUSRUESTUNGSFORSCHUNG/08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md) | Profil, Effekte, Auftragsarbeit (§6) |
-| Projektregeln | [Abnahmestrategie](../../01_ARBEITSWEISE_GPT_CODEX.md#abnahmestrategie), [Spielstände vor der Beta](../../01_ARBEITSWEISE_GPT_CODEX.md#spielstände-vor-der-beta--verbindlich-seit-30112026), [ENT-415](../../ideenregister/REGISTER.md#ent-415), [ENT-416](../../ideenregister/REGISTER.md#ent-416) | Tests, Migration, Kosten |
+| Projektregeln | [Abnahmestrategie](../../01_ARBEITSWEISE_GPT_CODEX.md#abnahmestrategie), [Spielstände vor der Beta](../../01_ARBEITSWEISE_GPT_CODEX.md#spielstände-vor-der-beta--verbindlich-seit-30112026), [ENT-415](../../ideenregister/REGISTER.md#ent-415), [ENT-416](../../ideenregister/REGISTER.md#ent-416), [deterministische UI-Aktionen und LLM-Fehlertoleranz](../../01_ARBEITSWEISE_GPT_CODEX.md) (Nutzerpräzisierung 17.12.2026, parallel veröffentlicht) | Tests, Migration, Kosten, Erkennungsziel und Rückfall (HF6) |
 
 Der Plan beruht auf keiner neuen Forschung und keinem neuen Prototyp. Für ihn wurden nur die Codestellen auf .302 nachgeschlagen,
 der Kampfkandidat gelesen und der Bericht gegen das Gegenreview und die Projektregeln geprüft.
@@ -367,8 +369,9 @@ Münzen (`world.js:4236`, `:4249`) gelten auch für diese Posten.
   gezeigten Zeile besteht jetzt Z2 und bucht. Der zweite Satz („gut, die nehme ich“) wirkt also genauso wie der Klick.
 - **Keine Heuristik:** Die Auslöser sind Zustände von Buch und Datensatz sowie die zwei vorhandenen Textprüfungen.
   „Unklar“ heißt: Die Engine kann die Zustimmung nicht prüfen. Es heißt nicht, dass Wörter nicht passen.
-- **Rückfall bei schwachem Planner (HF6-A):** Freitext bucht dann nie, er erzeugt nur das Preisschild mit Knopf. Das ist
-  dasselbe Element und kein zweiter Mechanismus, nur eine Einstellung.
+- **Rückfall bei schwachem Planner (HF6):** Bleibt der Vergleich unter der Schwelle, bleibt die heutige Zustimmung der
+  Stufen 1–2 mit Z3 (HF6-A). Nur wenn auch sie buchungswirksam fehlbindet, bucht Freitext nie und erzeugt nur das
+  Preisschild (HF6-B). Das ist dasselbe Element und kein zweiter Mechanismus, nur eine Einstellung.
 
 ## 5 · Gemeinsame Schnittstelle mit der Kampfarchitektur (Aufgabe 4)
 
@@ -657,6 +660,7 @@ Eigentum, Kasse, Verzeichnis, Oberfläche.
 |---|---|---|---|---|---|
 | O1 · Bindet der Planner Zeile, Menge und Richtung? | V1 neuer Arm, 151 Sätze (Zusammensetzung unter der Tabelle) | 151 | buchungswirksame Fehlbindung: Z1–Z6 bestanden, aber falsch gebucht | 0–1 von 151 (obere 95-%-Grenze etwa 2–3 %) und nicht schlechter als A0 | Stufe 3 voll. Bei 2–5: Stufe 3 mit „Rückgängig“. Bei mehr als 5 oder schlechter als A0: HF6 |
 | O1′ · A0-Vergleich | V1 A0-Arm: dieselben 151 Sätze mit dem heutigen Planner, offline von A0 gebucht | 151 | K/N/D/P | – | Vergleichsgröße für O1 |
+| O1″ · Unmittelbare Erkennung | aus V1, ohne weitere Aufrufe: die 51 echten und die 60 Batch-Sätze | – | im selben Zug richtig gebucht oder richtig abgelehnt. Ein Preisschild zählt als richtig, wenn der Spieler den Preis noch nicht kannte (GPT-H-02), sonst als nicht unmittelbar | Planungsziel über 90 %, möglichst 95 % (Nutzerpräzisierung 17.12.2026), kein Freigabewert | Entscheidungshilfe für HF6: Liegt der neue Arm darunter und unter dem A0-Arm, gilt HF6-A |
 | O2 · Zahlungen | in V1: mindestens 20 Zahlungssätze | (in V1) | Empfänger, Betrag, Einordnung bedingt/bedingungslos | ≥ 19/20 | HF4-A ab Stufe 3; sonst bleibt der Knopf |
 | O3 · Nennt der Erzähler die Engine-Preise? | V2: 4 Szenen × 6 (Kauf und Ankauf am Fokushändler, Markt mit zwei Händlern, lokale Quittung im Folgezug) | 24 | nennt die Engine-Zahl, erfindet keine für geregelte Ware, erzählt keine zweite Übergabe | ≥ 90 % | sonst Modus „keine Zahlen für geregelte Ware“ (A1) |
 | O4 · Feilschen bei festem Preis | V2: 1 Szene × 10 | 10 | erzählter Nachlass | ≤ 1/10 | sonst HF2-B (erfasste Gegenzeile) |
@@ -688,6 +692,11 @@ Es gelten die [Abnahmestrategie](../../01_ARBEITSWEISE_GPT_CODEX.md#abnahmestrat
 ### 9.1 Je Stufe
 
 - **Rot/Grün je Regel:** Jeder neue Test scheitert auf .302 und besteht nach der Änderung.
+- **UI-Handel deterministisch** (Nutzerpräzisierung 17.12.2026):
+  - Jeder UI-Weg hat einen deterministischen Test: Kauf, Verkauf, Korb, Rückkauf, Zahlungsknopf und Ablehnung. Eine
+    korrekte Ablehnung zählt als korrekte Verarbeitung.
+  - HUD, Tresen, Knopf und Freitext rufen dieselben Handler (`bookPurchase`, `bookSale`, `coinMove`). Ein Test prüft, dass
+    ein Klick und die gleichwertige Freitext-Zusage dieselben Ereignisse erzeugen.
 - **Betroffene Dateien** laufen über `npm run test:quick -- <Dateien>`.
 - **SillyTavern:** Eine isolierte Probe mit Mock wird je Stufe nur für sichtbare Änderungen erweitert:
   - Stufe 1: Klick → lokale Quittung, Preisschild mit Knopf, Block im nächsten erzählten Zug;
@@ -716,6 +725,7 @@ Es gelten die [Abnahmestrategie](../../01_ARBEITSWEISE_GPT_CODEX.md#abnahmestrat
 - Keine Gabe doppelt über lokale und erzählte Züge.
 - `owner` bleibt bei Reload und Revision stabil.
 - Ein Profil ändert sich nach der Entstehung nicht.
+- Klick und gleichwertige Freitext-Zusage erzeugen dieselben Ereignisse.
 
 ### 9.4 Verträge, Speichern und Host
 
@@ -859,11 +869,18 @@ Wort-Zustimmung, und der große Abbau entfällt.
 
 | Option | Inhalt |
 |---|---|
-| **A** | **UI-Rückfall: Freitext bucht nie, er erzeugt nur das Preisschild mit Knopf; der Altcode wird trotzdem abgebaut** |
-| B | Stufe 3 bleibt aus, die Wort-Zustimmung der Stufen 1–2 bleibt |
+| **A** | **Stufe 3 bleibt aus; die A0-Zustimmung der Stufen 1–2 bleibt mit Z3 und ohne neue Wörter; Unklares erhält das Preisschild mit Knopf** |
+| B | UI-Rückfall: Freitext bucht nie, er erzeugt nur das Preisschild mit Knopf; der Altcode wird trotzdem abgebaut |
 
-**Empfehlung: A, außer der A0-Arm bindet deutlich besser als der neue Arm; dann B.** Beide Wege nennt GPT als zulässig.
-A kostet die Freitext-Zusagen, die heute buchen (im Korpus 54 von 63), jeweils einen Klick.
+**Empfehlung: A; B nur, wenn auch der A0-Arm mehr als 5 buchungswirksame Fehlbindungen von 151 zeigt.** Beide Wege nennt
+GPT als zulässig.
+- Nach der Nutzerpräzisierung vom 17.12.2026 ist über 90 %, möglichst 95 % unmittelbar korrekte Erkennung das
+  Planungsziel für Freitext. B verwandelt jede Freitext-Zusage in einen Klick; im Korpus buchen heute 54 von 63 direkt.
+- Gold und Besitz bleiben in A geschützt: Preise setzt die Engine (Stufe 1), Z3 sperrt Preiswidersprüche, und eine Zusage
+  bucht nie zu einem anderen Betrag.
+- A verzichtet auf R5 und den großen Abbau der Stufe 3; die Wortlisten wachsen trotzdem nicht.
+- *Änderung gegenüber dem ersten Entwurf dieses Plans:* Dort war B (damals A) empfohlen. Die parallel veröffentlichte
+  Nutzerpräzisierung hat das Ziel für Freitext festgelegt.
 
 **HF7 · Reihenfolge und Freigabe.**
 

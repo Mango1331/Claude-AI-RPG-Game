@@ -1,0 +1,71 @@
+{
+  "checks": {
+    "atelier": true,
+    "questDraft": true,
+    "borders": true,
+    "comparison": true,
+    "mapDraft": true,
+    "backwardPreview": true,
+    "reserved": true,
+    "publicDirectory": true,
+    "clock": true,
+    "continue": true,
+    "road": true,
+    "returned": true,
+    "noKeyInBrowser": true,
+    "noUnexpectedBrowserError": true
+  },
+  "details": {
+    "locateMs": 572,
+    "neighbor": "vale-07c",
+    "roadMs": 1072,
+    "resumeMs": 1002,
+    "minutes": [
+      75,
+      100
+    ],
+    "backMs": 957,
+    "backMinutes": 15,
+    "requests": [
+      "narrator",
+      "extract",
+      "narrator",
+      "extract",
+      "narrator",
+      "extract"
+    ]
+  },
+  "pageErrors": [],
+  "calls": [
+    {
+      "purpose": "narrator",
+      "finished": true,
+      "durationMs": 2176
+    },
+    {
+      "purpose": "extract",
+      "finished": true,
+      "durationMs": 306
+    },
+    {
+      "purpose": "narrator",
+      "finished": true,
+      "durationMs": 3907
+    },
+    {
+      "purpose": "extract",
+      "finished": true,
+      "durationMs": 300
+    },
+    {
+      "purpose": "narrator",
+      "finished": true,
+      "durationMs": 2286
+    },
+    {
+      "purpose": "extract",
+      "finished": true,
+      "durationMs": 301
+    }
+  ]
+}

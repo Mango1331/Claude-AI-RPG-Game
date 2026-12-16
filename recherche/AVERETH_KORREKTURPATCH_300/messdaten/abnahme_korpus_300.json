@@ -1,5 +1,5 @@
 {
- "_doc": "Abnahme .300: Vergleich der Korpusphasen von npm run test:release auf .298 (6a32b6ca), Teil 3 (52c89e35) und Teil 4 (8a840f39). Modern: node tools/replay/modern.mjs (Referenz 2d6d393d, .292) mit AVERETH_REPLAY_AUDIT je Fall; Batch: tools/replay/replay.mjs --check mit accepted.json. Referenzen und Akzeptanzdateien unverändert.",
+ "_doc": "Abnahme .300: Vergleich der Korpusphasen von npm run test:release auf .298 (6a32b6ca), Teil 3 (52c89e35), Teil 4 (8a840f39) und dem Endstand nach der Abschlusskorrektur (b1cbd953, 0d86a074). Modern: node tools/replay/modern.mjs (Referenz 2d6d393d, .292) mit AVERETH_REPLAY_AUDIT je Fall; Batch: tools/replay/replay.mjs --check mit accepted.json. Referenzen und Akzeptanzdateien unverändert.",
  "batch": {
   "all_states": "2235 Fälle verglichen, 110 abweichend, 0 akzeptiert, 110 nicht akzeptiert (95 state:mechanical, 15 diagnostic); je Arm 0 Replay-, 0 Fold- und 0 Validierungsfehler; Exit 1 in allen drei Ständen",
   "p3_vs_298": "gleiche 110 Fälle, gleiche Ereignisse, gleiche Pfade",
@@ -10,23 +10,36 @@
    "298": {
     "open": 219,
     "accepted_exact": 37,
+    "known_error_changed": [
+     "vale-242#24",
+     "vale-242#34"
+    ],
+    "equal": 40,
+    "review_entries": 221,
     "classes": {
-     "prompts": 214,
-     "output+prompts+unused+world": 1,
+     "prompts": 212,
      "output+prompts+world": 1,
+     "output+prompts+unused+world": 1,
      "output+prompts+unexpected+world": 5
     }
    },
    "300": {
     "open": 237,
     "accepted_exact": 19,
+    "known_error_changed": [
+     "vale-242#24",
+     "vale-242#34"
+    ],
+    "equal": 40,
+    "review_entries": 239,
     "classes": {
-     "prompts": 230,
+     "prompts": 228,
      "output+prompts+world": 3,
      "output+prompts+unused+world": 1,
      "output+prompts+unexpected+world": 5
     }
-   }
+   },
+   "_doc": "Bereinigt mit der Abschlusskorrektur: classes zählt nur die offenen Fälle (vorher die Einträge der Review-Datei von --write-review, die auch die zwei geänderten Fälle mit bekanntem Fehler führt: 221 bzw. 239). Jeder Stand teilt die 298 Fälle vollständig auf: offen + accepted_exact + known_error_changed + equal."
   },
   "newly_open_at_300": [
    "elm-250#81",
@@ -80,6 +93,19 @@
    "hazel-248#15 prompt:plan_repair": "AP-08: die Reparaturmeldung nennt den neuen Mechanikbefehl field in der Typenliste",
    "heron-250#115, sage-248#97..#109 output+world": "AP-06: Brettzug mischt anders (andere Region und Aushänge); diese Fälle waren schon auf .298 gegenüber .292 offen"
   },
-  "unchanged": "in keinem Fall andere Aufrufreihenfolge, unbenutzte oder unerwartete Antworten; Fold-, validateState-, Persistenz- und Invariantenprüfung jedes Falls bestanden"
+  "unchanged": "in keinem Fall andere Aufrufreihenfolge, unbenutzte oder unerwartete Antworten; Fold-, validateState-, Persistenz- und Invariantenprüfung jedes Falls bestanden",
+  "class_changed_doc": "Darum +18 offen, aber nur +16 in prompts: hearth-243#57 und moss-242#53 waren schon auf .298 offen (prompts) und ändern jetzt auch Ausgabe und Welt (212 + 18 − 2 = 228; 7 + 2 = 9).",
+  "per_case_vs_298_doc": "teil1-3: 106 Fälle nur mit Erzählerprompt = die 100 des Endstands plus die 6 Brettfälle, die erst in Teil 4 auch Ausgabe und Welt ändern. Endstand gegen .298: 109 Fälle = 100 nur Erzählerprompt + 2 Abgabe (AP-02) + 6 Brett (AP-06), alle drei mit geändertem Erzählerprompt (108), + hazel-248#15 nur im Reparaturprompt."
+ },
+ "abschluss": {
+  "b1cbd953_vs_8a840f39": {
+   "modern": "237 offen, 19 akzeptiert, dieselben 2 bekannten Fehler; 6 Fälle mit anderem Eintrag, nur die Brettfälle heron-250#115, sage-248#97/#99/#101/#105/#109 (supply 1: anderer Brettzug); keine Änderung durch G1/G2/G3",
+   "batch": "2235 Fälle, 110 abweichend (95 state:mechanical, 15 diagnostic), dieselben Fälle und Klassen; in bereits abweichenden Fällen andere Brettinhalte (supply 1)"
+  },
+  "0d86a074_vs_b1cbd953": {
+   "modern": "alle 298 Fälle mit gleichem Eintrag",
+   "batch": "alle 110 abweichenden Fälle einzeln gleich (--show 200), Zusammenfassung gleich"
+  },
+  "release": "npm run test:release auf sauberem 0d86a074 (346 s): node 5041 Tests, 5038 bestanden, 3 gescheitert (K1-07, A2, vier Kurzläufe; AP-15), batch und modern Exit 1 wie zuvor (Einzelläufe auf demselben Baum: 110 abweichend, 237 offen). Auf b1cbd953: 5039 Tests, 3 gescheitert."
  }
 }

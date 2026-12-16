@@ -1,3 +1,4 @@
+import { everyday } from './rig-life.js';
 import { rest, limb } from './rig-form.js';
 import { steps, collapse, gestures } from './rig-step.js';
 import { fist, spell } from './rig-cues.js';
@@ -45,7 +46,7 @@ function twoLegs(type,action,weapon,recipe) {
     const family=gestureVariants[bone?'strike':action];
     const variant=family && !Object.hasOwn(family,recipe.variant) ? Object.keys(family)[0] : recipe.variant;
     const moves=bone ? boneSwipe(variant) : action==='dodge'||action==='sidestep' ? evade(variant,weapon) :
-        (action==='hit' && boneRecoil(variant,weapon)) || spell(action)||warrior(action,variant)||
+        everyday(action) || (action==='hit' && boneRecoil(variant,weapon)) || spell(action)||warrior(action,variant)||
         rogue(action,variant)||(action==='fist' && fist())||gestures(action,weapon);
     if(!moves)return breathing(start,type);
     // A larger body transfers more weight into the same local stroke.

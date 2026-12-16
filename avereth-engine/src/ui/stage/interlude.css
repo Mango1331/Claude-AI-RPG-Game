@@ -136,3 +136,4 @@
     .avi-ink,.avi-stall + .avi-ink { bottom:4px; top:auto; }
     .avi-counter { width:min(89cqw,75cqh); }
 }
+.avi-vendor svg:has([data-resident]) { scale:-1 1 }

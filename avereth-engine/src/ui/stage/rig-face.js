@@ -1,3 +1,4 @@
+import { features } from './rig-resident.js';
 import { ink, fill, pen, dot, night, sun, gold } from './cast-palette.js';
 import { hairstyle } from './rig-hair.js';
 
@@ -12,7 +13,7 @@ function eye([d,m,b,h]) {
 }
 
 function profile(look,type) {
-    const skin='#eb9f67',light='#ffd494',dark='#ab5942';
+    const [skin,light,dark]=look.skin||['#eb9f67','#ffd494','#ab5942'];
     const ear=ink(dark,'M-4 -14Q-12 -19 -10 -10Q-8 -5 -4 -6L-1 -9Z')+
         fill(skin,'M-8 -13 -4 -11 -7 -12 -6 -9 -4 -8 -8 -9Z');
     const brow=type==='warrior'?'M2 -21 8 -20 14 -18 12 -17.8 6 -18.7Z':'M1 -20 7 -21 15 -18 12 -18.2 6 -19.4Z';
@@ -40,7 +41,7 @@ function ribbon(j,c) {
 export function heroHead(type,j,look) {
     const hair=hairstyle(j,look);
     const ribbons=type==='warrior'?ribbon(j,look.cloth):'';
-    return ribbons+hair.back+profile(look,type)+hair.front+insignia(type,look.armor);
+    return ribbons+hair.back+profile(look,type)+hair.front+(look.resident?features(look):insignia(type,look.armor));
 }
 
 export function foldedHood(c,a) {

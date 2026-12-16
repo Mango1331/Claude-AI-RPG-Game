@@ -116,3 +116,12 @@
     23% { opacity:1; }
     to { opacity:0; transform:scale(2.4); }
 }
+
+.avv-friend {
+    position:absolute; height:min(26cqh,31cqw); bottom:25%; aspect-ratio:4/5;
+    left:calc(59% - min(20cqh,22cqw)); translate:-50% 0;
+    filter:drop-shadow(0 3px 2px #151324a0) brightness(.93);
+}
+.avv-friend + .avv-friend {left:calc(59% - min(36cqh,42cqw));height:min(24cqh,28cqw);bottom:26%}
+.avv-friend svg {display:block}
+.avv-friend:after {content:"";position:absolute;inset:96% 14% -2%;border-radius:50%;background:#1b141880;z-index:-1}

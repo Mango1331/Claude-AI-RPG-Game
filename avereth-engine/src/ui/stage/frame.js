@@ -18,6 +18,10 @@ const loaders={voyage:()=>import('./voyage.js'),interlude:()=>import('./interlud
 
 // A reversible layout around the host's actual editor, message list and action composer.
 // Only display preferences persist locally. The selected action stays in the composer.
+function residentArt(state,chat,f,content){
+    const actor=portrait(state,chat,f,content);
+    return actor.resident ? rig(actor) : art(actor);
+}
 export function installStage({context,composer,enabled,projection,content,record,profile,phase}) {
     if(!composer || by('avs-stage'))return;
     const body=document.body, entry=document.createElement('button');
@@ -98,7 +102,7 @@ export function installStage({context,composer,enabled,projection,content,record
             returnToChat:()=>{if(valid())setActive(false);},
             look,lookFor:closet.read,profile:tracked,historyEnd:projection.current(chat).failures?.[0]?.index,
             begin:(text,cls,dress)=>request(()=>closet.submit(cls,dress,()=>composer.sendSystem(text))),
-            art:f=>f.kind==='pc' ? rig(portrait(state,chat,{...f,role,look,stowed:true},content())) : art(portrait(state,chat,f,content())),
+            art:f=>f.kind==='pc' ? rig(portrait(state,chat,{...f,role,look,stowed:true},content())) : residentArt(state,chat,f,content()),
             registration:id=>modules.guild?.registration?.(api,id),
             command:text=>request(()=>composer.sendSystem(text)),
             go:(key,quiet=scene.querySelector('.avs-doors .avs-sneak input')?.checked ?? !!composer.selected()?.selection?.stealth)=>action('travelKey',key,quiet),

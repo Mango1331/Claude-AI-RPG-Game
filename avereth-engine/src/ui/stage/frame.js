@@ -315,9 +315,9 @@ export function installStage({context,composer,enabled,projection,content,record
         transition.style.top=by('avs-body').offsetTop+'px';
         waits.update(api,progress);
         if(modules.pocket && !map)map=modules.pocket.pocket();
-        const plan=waits.plan();
-        if(map && mapMode!=='off' && (mapMode!=='trip' || plan) && !fight && m && !m.creation && !m.dead &&
-            !by('avs-motion').firstElementChild && !transition.querySelector('.avi-counter') && (plan || !transition.querySelector('.avv-journey'))){
+        const plan=waits.plan(),stopping=!!state.scene?.passage && !!transition.querySelector('.avv-journey');
+        if(map && mapMode!=='off' && (mapMode!=='trip' || plan || stopping) && !fight && m && !m.creation && !m.dead &&
+            !by('avs-motion').firstElementChild && !transition.querySelector('.avi-counter') && (plan || stopping || !transition.querySelector('.avv-journey'))){
             const host=!plan && mapMode==='large'?by('avs-pools'):by('avs-field');
             host.style.setProperty('--ap-top',transition.style.top);
             map.draw(host,plan?{...api,state:waits.departure()}:api,mapMode,plan,()=>{

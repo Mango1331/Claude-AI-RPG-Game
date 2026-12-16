@@ -1,33 +1,37 @@
-// The arrow belongs only to the narrated interlude. Never expose a position,
-// distance, duration or arrival to the journal, atlas, composer or engine.
+import {geometry} from '../../../v4/routes.js';
+// The animation consumes a route. It never writes to the game clock.
 const clamp=x=>Math.max(0,Math.min(1,x));
 const smooth=x=>x*x*(3-2*x);
 const mix=(a,b,t)=>a+(b-a)*t;
 const delta=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const point=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t)];
 
-// Use a single printed road, in either direction. A town is an area anchor
-// for a gate or address. Do not solve a route or reveal intermediate stops.
+// Map paid minutes back to the arc length of the corresponding leg.
+// Access walks have no street geometry and never get an invented line.
 export function printedRoad(index,model,plan){
-    if(!plan?.to || model.coarse || model.here!==plan.from)return null;
-    const {db,links,chain}=model;
-    const anchor=id=>id && db[id] && chain(id).map(k=>db[k]).find(o=>db[o?.up]?.t==='realm' && o.p);
-    const from=anchor(model.at),to=anchor(links.get(plan.to));
-    if(!from || !to || from===to || from.up!==to.up)return null;
-    const routes=[];
-    for(const road of index.roads){
-        if(road.land!==from.up)continue;
-        const a=road.stops.indexOf(from.n),b=road.stops.indexOf(to.n);
-        if(a<0 || b<0 || a===b)continue;
-        const lo=Math.min(a,b),hi=Math.max(a,b);
-        const points=road.points.slice(lo,hi+1);
-        // Keep only direct sections (unlabelled bends are fine).
-        if(road.stops.slice(lo+1,hi).some(Boolean) || points.length<2)continue;
-        if(a>b)points.reverse();
-        if(delta(points[0],from.p)>.1 || delta(points.at(-1),to.p)>.1)continue;
-        routes.push({points,name:road.name,land:db[road.land]});
+    const route=plan?.route;
+    if(!route || route.to!==plan.to || model.coarse || model.here!==plan.from || !model.entries.has(plan.to))return null;
+    const points=[],names=new Set(),lands=new Set();
+    let elapsed=0,walked=0,length=0;
+    for(const leg of route.legs){
+        const paid=clamp((route.paid-elapsed)/leg.minutes);
+        elapsed+=leg.minutes;
+        if(leg.kind==='town')continue;
+        const path=geometry(leg);
+        if(!path || !model.db[leg.land] ||
+            [leg.from,leg.to].some(k=>!k.startsWith('@') && !model.db[k]) ||
+            !index.roads.some(r=>r.land===leg.land && r.name===leg.name))return null;
+        if(points.length && delta(points.at(-1),path[0])>.1)return null;
+        names.add(leg.name);
+        lands.add(leg.land);
+        const size=path.slice(1).reduce((d,p,i)=>d+delta(path[i],p),0);
+        length+=size;
+        walked+=paid*size;
+        points.push(...path.slice(points.length?1:0));
     }
-    return routes.length===1?routes[0]:null;
+    if(!length || walked>=length)return null;
+    return {points,name:[...names].join(' · '),start:walked/length,
+        land:model.db[lands.size===1?[...lands][0]:'world'],lands:[...lands]};
 }
 
 // A way vignette with no geographic anchors or extra locations, for trips
@@ -56,15 +60,15 @@ function terrain(route,model){
     const {land,points}=route;
     const [x,y,w,h]=land.box;
     const image=(id,[a,b,c,d])=>`<image href="${new URL('./plates/'+id+'.webp',import.meta.url).href}" x="${a}" y="${b}" width="${c}" height="${d}" preserveAspectRatio="none"/>`;
-    const base=image(land.id+'-geo',[x-w*.1,y-h*.1,w*1.2,h*1.2]);
+    const base=land.t==='world'?image('world-geo',land.box):image(land.id+'-geo',[x-w*.1,y-h*.1,w*1.2,h*1.2]);
     // Use detail illustrations only where the public atlas already has them.
-    const areas=(model.children[land.id]||[]).map(id=>model.db[id]).filter(o=>o?.t==='scene' && o.d && o.box &&
+    const areas=route.lands.filter(id=>model.visited.has(id)).flatMap(id=>model.children[id]||[]).map(id=>model.db[id]).filter(o=>o?.t==='scene' && o.d && o.box &&
         points.some(([a,b])=>a>=o.box[0] && a<=o.box[0]+o.box[2] && b>=o.box[1] && b<=o.box[1]+o.box[3]));
     return base+areas.slice(0,4).map((o,i)=>`<clipPath id="ap-area-${i}"><path d="${o.d}"/></clipPath>
         <g clip-path="url(#ap-area-${i})">${image(o.id,o.box)}</g>`).join('');
 }
 
-export function travelCamera(points){
+export function travelCamera(points,start=0,stopped=false){
     const lens=[0];
     for(let i=1;i<points.length;i++)lens.push(lens[i-1]+delta(points[i-1],points[i]));
     const length=lens.at(-1);
@@ -80,15 +84,15 @@ export function travelCamera(points){
     const centre=[Math.min(...xs)+width/2,Math.min(...ys)+height/2];
     const overview=Math.min(160/width,78/height);
     return seconds=>{
-        const zoom=smooth(clamp((seconds-.25)/1.65));
+        const zoom=stopped?1:smooth(clamp((seconds-.25)/1.65));
         // Slow the pan gracefully on long waits. The flag is never reached
         // by the clock. Only the existing voyage result can end the journey.
-        const t=.94*(1-Math.exp(-Math.max(0,seconds-.48)/31));
+        const t=stopped?start:mix(start,1,.94*(1-Math.exp(-Math.max(0,seconds-.48)/31)));
         const {pos,i}=at(t),next=at(t+.035).pos,prev=at(t-.035).pos;
         const angle=Math.atan2(next[1]-prev[1],next[0]-prev[0]);
-        const scale=overview*5.2**zoom;
+        const scale=overview*Math.max(5.2,Math.min(18,2.4/overview))**zoom;
         const eye=point(centre,pos,zoom);
-        const lead=zoom*mix(39,-7,smooth(clamp(seconds/16)));
+        const lead=stopped?0:zoom*mix(39,-7,smooth(clamp(seconds/16)));
         // Ease the pan independently of the arrow, even at a switchback.
         const span=Math.max(.001,length*(clamp(t+.035)-clamp(t-.035)));
         const dx=120-eye[0]*scale-lead*(next[0]-prev[0])/span;
@@ -99,7 +103,7 @@ export function travelCamera(points){
 
 export function followRoad(svg,route,model,started){
     const {points}=route;
-    const camera=travelCamera(points);
+    const camera=travelCamera(points,route.start,route.stopped);
     const path='M'+points.join(' ');
     svg.innerHTML=`<g class="ap-land">${terrain(route,model)}
         <g stroke-linecap="round" stroke-linejoin="round" fill="none">
@@ -122,8 +126,8 @@ export function followRoad(svg,route,model,started){
     let frame,last=-Infinity;
     function tick(now){
         if(!svg.isConnected)return;
-        frame=requestAnimationFrame(tick);
-        if(now-last<32 || document.hidden)return;
+        if(!route.stopped)frame=requestAnimationFrame(tick);
+        if(!route.stopped && (now-last<32 || document.hidden))return;
         last=now;
         const {scale,dx,dy,x,y,angle,i}=camera((now-started)/1000);
         land.setAttribute('transform',`translate(${dx} ${dy}) scale(${scale})`);

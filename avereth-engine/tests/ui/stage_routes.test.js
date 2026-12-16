@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {printedRoad,travelCamera} from '../../src/ui/stage/world/navigator.js';
+import {projectAtlas,indexSheets} from '../../src/ui/stage/world/projection.js';
+import {readFileSync} from 'node:fs';
 import {loadProductContent} from '../helpers.js';
 import {campaign,say,inject,outcomeOf} from '../v4/patch8_lib.js';
 import {foldChat} from '../../src/host.js';
@@ -20,6 +23,9 @@ function address(id){
     const row=atlasPlaces.get(id);
     return {t:'place.created',d:{place:{id,name:row.name,atlas:id,kind:row.kind,parent:row.realm,realm:row.realm,tags:[],known:'reported'}}};
 }
+const sheet=id=>JSON.parse(readFileSync(new URL('../../src/ui/stage/world/plates/'+id+'.json',import.meta.url)));
+const world=sheet('world'),index=indexSheets(world,world.filter(o=>o.realm).map(o=>sheet(o.id)));
+const ride=(s,to)=>printedRoad(index,projectAtlas(s,c,index),{from:s.scene.at,to,route:travelPlan(s,c,s.scene.at,to)});
 const option=(s,id)=>travelOptions(s,c).options.find(o=>o.to===id);
 test('Atlas II · known road bends, hidden junction, reverse pricing, crossing and terrain without a fake line',async()=>{
     const s=(await sample()).state();
@@ -49,6 +55,8 @@ test('Atlas II · known road bends, hidden junction, reverse pricing, crossing a
     assert.equal(geometry(hidden.legs[0]),null);
     assert.doesNotMatch(JSON.stringify(hidden),/raft|Kronstraße/i);
     assert.equal(across.total,215);
+    assert.equal(ride(s,'loc.glassmere').land.id,'world');
+    assert.equal(ride(s,'town.matwick'),null);
 });
 test('City, wilderness, unknown address and dungeon use separate scales',async()=>{
     const s=(await sample()).state();
@@ -86,6 +94,14 @@ for(const pulse of [true,false])test('Interrupted free-text GO, reload and conti
     assert.equal(option(s,'town.raft-end').minutes,115-paid);
     assert.equal(option(s,dest).group,'underway');
     assert.equal(travelPlan(s,c,s.scene.at,dest).legs.length,3);
+    const path=ride(s,dest);
+    assert.deepEqual(path.points,[[890,596],[957,630],[1012,669],[975,696],[984,721]]);
+    const resume=travelCamera(path.points,path.start),held=travelCamera(path.points,path.start,true);
+    assert.ok(path.start>0 && path.start<1);
+    assert.deepEqual(held(0),held(90));
+    assert.equal(held(0).t,resume(0).t);
+    assert.ok(resume(10).t>path.start && resume(1000).t<1);
+    assert.equal(held(0).i,pulse?2:1);
     const detour=structuredClone(s);
     applyEvent(detour,{t:'scene.moved',d:{at:to,reset_present:true}});
     assert.equal(detour.scene.passage,undefined);

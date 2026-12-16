@@ -1,3 +1,4 @@
+import {travelPlan} from '../../../v4/routes.js';
 import {projectAtlas} from './projection.js';
 import {loadSheets} from './view.js';
 import {printedRoad,vignette,followRoad} from './navigator.js';
@@ -83,12 +84,17 @@ export function pocket(){
         loadSheets().then(index=>{
             if(last?.el!==el || !el.isConnected)return;
             const model=projectAtlas(api.state,api.content,index);
-            const m=pocketModel(model,plan);
+            const pause=!plan && api.state.scene.passage;
+            const from=api.state.scene.at;
+            const trip=pause?{from,to:pause.to,route:travelPlan(api.state,api.content,from,pause.to)}:plan;
+            const m=pocketModel(model,trip);
             if(!m && !moving)return clear();
-            const ride=moving && (printedRoad(index,model,plan) || vignette(plan.mode));
-            const title=ride?[ride.name,m?.goal,'Simulierte Reise ohne Positionsmessung'].filter(Boolean).join(' · '):[m.area,m.coarse?'Nur Gebiet bekannt':'Standort · '+m.here,m.goal && 'Ziel · '+m.goal,m.task].filter(Boolean).join(' · ');
+            const ride=moving?(printedRoad(index,model,plan) || vignette(plan.mode)):pause && printedRoad(index,model,trip);
+            if(ride && pause)ride.stopped=true;
+            const caption=pause?`Halt · ${pause.paid} / ${pause.total} Min.`:'Simulierte Reise ohne Positionsmessung';
+            const title=ride?[ride.name,m?.goal,caption].filter(Boolean).join(' · '):[m.area,m.coarse?'Nur Gebiet bekannt':'Standort · '+m.here,m.goal && 'Ziel · '+m.goal,m.task].filter(Boolean).join(' · ');
             const face=ride?`<svg viewBox="0 0 240 148" aria-hidden="true" class="ap-nav"></svg>
-                <span>${esc(ride.name)} · simuliert</span>
+                <span>${pause?caption:esc(ride.name)+' · simuliert'}</span>
                 ${m?.goal?'<span class="ap-goal">⚑ '+esc(m.goal)+'</span>':''}`:`
                 ${drawing(m)}
                 <span>${m.coarse?'Gebiet':'◉'} ${esc(m.here)}</span>
@@ -98,7 +104,7 @@ export function pocket(){
                 ${face}
             </button><button type="button" class="ap-hide" aria-label="Minimap ausblenden" title="Ausblenden · über ⚙ wieder einblenden">×</button>`;
             el.lastElementChild.onclick=hide;
-            if(ride)last.stop=followRoad(el.querySelector('.ap-nav'),ride,model,departures.get(plan));
+            if(ride)last.stop=followRoad(el.querySelector('.ap-nav'),ride,model,departures.get(plan)??performance.now());
         }).catch(()=>{if(last?.el===el)clear();});
     }
     return {draw,clear};

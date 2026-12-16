@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {foldChat} from '../../src/host.js';
 import {loadProductContent} from '../helpers.js';
+import {travelPlan} from '../../src/v4/routes.js';
 import {printedRoad,vignette,travelCamera} from '../../src/ui/stage/world/navigator.js';
 import {pocketModel} from '../../src/ui/stage/world/pocket.js';
 import {indexSheets,projectAtlas,bordering} from '../../src/ui/stage/world/projection.js';
@@ -45,12 +46,14 @@ test('III and IV share a real edge, symmetrically and only among visible peers',
 
 test('The ride uses a visible direct road in either direction, never exposes hidden stops or invents an atlas link',()=>{
     const m=visible('s09_party'),plan={from:m.here,to:'loc.crownheart'};
+    const s=state('s09_party');
+    plan.route=travelPlan(s,content,plan.from,plan.to);
     const road=printedRoad(index,m,plan);
     assert.equal(road.name,'Kronstraße');
     assert.deepEqual(road.points,[[890,596],[957,630]]);
     assert.equal(printedRoad(index,m,{...plan,to:'secret'}),null);
     assert.equal(printedRoad(index,{...m,coarse:true},plan),null);
-    const reverse=printedRoad(index,{...m,at:m.links.get(plan.to),here:plan.to},{from:plan.to,to:plan.from});
+    const reverse=printedRoad(index,{...m,at:m.links.get(plan.to),here:plan.to},{from:plan.to,to:plan.from,route:travelPlan(s,content,plan.to,plan.from)});
     assert.deepEqual(reverse.points,[...road.points].reverse());
     const middle={land:'vale',name:'Test',stops:['Alderwatch','Secret','Crownheart'],points:[[890,596],[930,612],[957,630]]};
     assert.equal(printedRoad({roads:[middle]},m,plan),null);

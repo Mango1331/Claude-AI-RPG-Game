@@ -9,7 +9,7 @@ import { loadProductContent, offeringRecover } from '../helpers.js';
 import { campaign, say, hero, inject, GO } from './patch8_lib.js';
 import { today } from '../../src/v4/domain.js';
 import * as Guild from '../../src/v4/guild.js';
-import { VARIABLE_BOARD_PROFILE } from '../../src/v4/contract_terms.js';
+// (removed with the Board generator: VARIABLE_BOARD_PROFILE)
 
 const content = await loadProductContent();
 const HALL = 'loc.alderwatch.guild_hall';
@@ -42,7 +42,7 @@ async function member(answer, pack = content) {
 }
 const readBoard = (g) => say(g, '*I go to the Guild hall and read the board*', GO(HALL, 'I go to the Guild hall'), { type: 'board.read', rank: null, quote: 'read the board' });
 const atHall = (g, prose = 'He reads the board.') => g.reply(prose, { expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [] });
-const v2Of = (g) => Object.values(g.state().quests).find((q) => q.terms_v === 2);
+const v2Of = (g) => Object.values(g.state().quests).find((q) => q.terms_v === 2 && !!q.anchors?.site);
 const recoverIn = (s) => Object.values(s.quests || {}).filter((q) => (q.objectives || []).some((o) => o.block === 'RECOVER'));
 
 test('N9-04 the product content pauses recover: new boards offer reach alone (profile, prompt, shape)', async () => {
@@ -84,7 +84,7 @@ test('N9-04 a recover contract listed before the pause stays and is taken under 
     const g = await member(board(SEAL), open);
     await readBoard(g);
     await atHall(g);
-    const q = Object.values(g.state().quests).find((x) => x.terms_v === 2);
+    const q = Object.values(g.state().quests).find((x) => x.terms_v === 2 && !!x.anchors?.site);
     assert.equal(q?.title, 'The Lost Survey Seal');
     // the pause comes in: nothing of the listed contract changes, he takes it
     open.rules.guild.board.variable.families.recover.paused = true;

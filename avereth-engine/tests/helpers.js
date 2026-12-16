@@ -44,8 +44,8 @@ export async function loadContent() {
  * the content they play with, recover not paused.
  */
 export function offeringRecover(content) {
-    const f = content.rules.guild.board?.variable?.families?.recover;
-    if (f) delete f.paused;
+    const w = content.rules.guild.board?.weights;
+    if (w && !(w.recover > 0)) w.recover = 1;
     return content;
 }
 

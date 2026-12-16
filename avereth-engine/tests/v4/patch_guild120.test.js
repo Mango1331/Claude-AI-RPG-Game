@@ -6,7 +6,7 @@ import { fold, applyEvent } from '../../src/state.js';
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { resolveCommands } from '../../src/v4/commands.js';
 import { guildDestination, hallOfSettlement, today } from '../../src/v4/domain.js';
-import { acceptContract, parseBoard, boardRequest, goalText, defeatTally, contractReady, COUNT_BOARD_PROFILE } from '../../src/v4/guild.js';
+import { acceptContract, goalText, defeatTally, contractReady } from '../../src/v4/guild.js';
 import { validateState } from '../../src/validate.js';
 import { withAreas, areaEvents, validateRecorded } from '../helpers/area_model.js';
 const content = await loadProductContent();
@@ -127,47 +127,6 @@ test('120 conditional acceptance checks the active hunt again after actual Guild
     assert.ok(p.events.some(e => e.t === 'cmd.resolved' && e.d.seq === 2 && e.d.status === 'refused' && /active hunt/.test(e.d.reason)), JSON.stringify(p.events.map(e => e.d)));
     assert.ok(![...p.events, ...r.events].some(e => e.t === 'quest.status' && e.d.id === B));
     assert.deepEqual(fold(JSON.parse(JSON.stringify(r.events)), s), r.state);
-});
-test('120 original next-day Board response refuses the active Strider duplicate', () => {
-    const r = parse(structuredClone(bases.board));
-    assert.ok(r.refused.some(x => /Thin the Bog Striders/.test(x.title) && /duplicate|active.*hunt/i.test(x.why)));
-});
-test('120 Board prompt gives active counted hunts to the generator and Repair uses the same validator', () => {
-    const s = structuredClone(bases.board), text = boardRequest(s, content, need(s));
-    assert.match(text.system + JSON.stringify(text.messages), /ACTIVE HUNTS/);
-    assert.ok((text.system + JSON.stringify(text.messages)).includes(A));
-    const fixed = structuredClone(fx.cases.board.listings), l = fixed.find(l => /Thin the Bog Striders/.test(l.title));
-    l.title = 'Cull Bog Striders at the Eastern Reed Ponds'; l.objectives[0].where = 'Eastern Reed Ponds';
-    const r = parse(s, fixed); assert.equal(r.listings?.length, 5, JSON.stringify(r.refused));
-});
-test('120 two renamed notices for the same target on a new Board cannot coexist', () => {
-    const s = structuredClone(bases.board); s.quests[A].status = 'completed';
-    const ls = structuredClone(fx.cases.board.listings), source = ls.find(l => /Thin the Bog Striders/.test(l.title));
-    const i = ls.findIndex(l => l !== source && l.habitat && l.level > 1);
-    ls[i] = { ...structuredClone(source), title: 'Another Strider bounty' }; ls[i].objectives[0].qty = 4;
-    assert.ok(parse(s, ls).refused.some(x => /duplicate.*hunt/i.test(x.why)));
-});
-test('120 a retained listing is also protected against a duplicate during a partial refill', () => {
-    const s = structuredClone(bases.accept); s.quests[A].status = 'completed';
-    const ls = structuredClone(fx.cases.board.listings), old = ls.find(l => /Thin the Bog Striders/.test(l.title));
-    const rest = ls.filter(l => l !== old), i = rest.findIndex(l => l.habitat && l.level > 1);
-    rest[i] = { ...structuredClone(old), title: 'A fresh-looking Strider notice' };
-    const n = { ...need(s), missing: 4, have: [s.quests[B].title] };
-    assert.ok(parse(s, rest, n).refused.some(x => /duplicate.*hunt/i.test(x.why)));
-});
-test('120 actual Board Repair replaces the duplicate while preserving all five slots and leaves no partial state', async () => {
-    const { generateBoard } = await import('../../src/v4/runtime.js');
-    const s = structuredClone(bases.board), before = structuredClone(s), fixed = structuredClone(fx.cases.board.listings);
-    const l = fixed.find(l => /Thin the Bog Striders/.test(l.title));
-    l.title = 'Cull Bog Striders at the Eastern Reed Ponds'; l.objectives[0].where = 'Eastern Reed Ponds';
-    const requests = [];
-    const r = await generateBoard(async req => {
-        requests.push(req);
-        return JSON.stringify({ listings: requests.length === 1 ? fx.cases.board.listings : fixed });
-    }, s, content, need(s));
-    assert.equal(requests.length, 2); assert.equal(r.listings.length, 5);
-    assert.match(JSON.stringify(requests[1]), /duplicate counted hunt targets/);
-    assert.deepEqual(s, before);
 });
 test('120 original T141 through Planner, Runtime, extraction, Reload and Swipe pays the READY contract once', async () => {
     const { prepareGenerationAsync, processReplyAny, runExtraction } = await import('../../src/v4/runtime.js');

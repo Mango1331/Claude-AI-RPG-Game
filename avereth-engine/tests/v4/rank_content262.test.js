@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { loadContentPack } from '../../src/content.js';
 import { validEncounterLevels, validPopulationLevels } from '../../src/v4/domain.js';
-import { boardRequest, listingSchema } from '../../src/v4/guild.js';
+// (removed with the Board generator: boardRequest, listingSchema)
 import { gearMarketText, gearOfferProfile, gearRetailPrice } from '../../src/v4/items.js';
 import { extractorSystem } from '../../src/v4/extract.js';
 import { passiveDefErrors } from '../../src/passives.js';
@@ -15,7 +15,6 @@ const synthetic = await loadContentPack(async filename => {
     const data = JSON.parse(await readFile(new URL('../../content/' + filename, import.meta.url)));
     if (filename === 'monsters.json') data.outdoor.E = {windows:[[22,23]], danger:'Synthetic test terrain.'};
     if (filename === 'rules.json') {
-        data.guild.outdoor_boards.Proven = {introduction:'synthetic intro', open:'test board', payout:'test payout', legacy:'test legacy', legacy_required_levels:[]};
         data.ranks.order.push('SS');
         data.composer.entry_complexity = 2;
         data.passive_design.rank = 'E';
@@ -37,18 +36,10 @@ test('outdoor windows and subranges, area schema, board bounds and extractor wor
         assert.equal(validPopulationLevels(c,[2,6]), true);
         // ADAPTED (Arch-P3, area model): the area delta is removed; the extractor vocabulary has no level fields of its own
         assert.equal(c.deltaVocab.deltas.find(d=>d.type==='area'), undefined);
-        assert.equal(JSON.stringify(listingSchema(c)).includes('"maximum":23'), enabled);
+        // (Questarchitektur: the Board generator's listing schema is removed; the engine's board reads content.rules.guild.board)
         // ADAPTED (Arch-P3, area model): the windows were words of the removed area delta; the extractor names none now
         assert.equal(extractorSystem(c.deltaVocab).includes('12-14,22-23'), false);
     }
-});
-test('a synthetic board requires its own guild profile and the configured power-rank windows', () => {
-    const need = {rank:'Proven', branch:'town', missing:5, have:[], c:true, progression:true};
-    const s = {places:{town:{id:'town',name:'Town'}}, entities:{}, quests:{}, meta:{}, guild:{}, scene:{at:'town'}};
-    const messages = JSON.stringify(boardRequest(s, synthetic, need).messages);
-    assert.match(messages,/test payout/);
-    assert.match(messages,/Allowed fixed population windows: 22-23/);
-    assert.match(JSON.stringify(boardRequest(s,current,need).messages),/15-15.*26-29/);
 });
 test('market, crafted skills and passive bounds use separate parameters', () => {
     const offer = {base:'staff',quality:'common'};

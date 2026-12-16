@@ -111,11 +111,11 @@ test('AP6: Quest XP ×1.5 – a contract v1 at its turn-in (M131: 1125 → 1688)
     const posted = async (factor) => of(await hud(at(5, factor), 5), 'quest.created').map((e) => e.d.quest);
     const [q1, q15] = [await posted(null), await posted(1.5)];
     assert.deepEqual(q15.map((q) => q.id), q1.map((q) => q.id), 'the same board');
-    const v2 = (qs) => qs.find((q) => q.terms_v === 2).settle;
+    const v2 = (qs) => qs.find((q) => q.terms_v === 2 && !!q.anchors?.site).settle;
     assert.equal(v2(q1).full.xp, 115);
     assert.equal(v2(q15).full.xp, 173);
     assert.equal(v2(q15).full.pay_gold, v2(q1).full.pay_gold);
-    const share = q15.find((q) => q.terms_v === 2).tiers?.partial?.share;
+    const share = q15.find((q) => q.terms_v === 2 && !!q.anchors?.site).tiers?.partial?.share;
     if (v2(q15).partial) assert.equal(v2(q15).partial.xp, Math.floor((173 * share) / 100), 'partial from the multiplied full XP');
     assert.deepEqual(q15.map(({ settle, ...q }) => q), q1.map(({ settle, ...q }) => q), 'nothing else of the contracts changes');
 });

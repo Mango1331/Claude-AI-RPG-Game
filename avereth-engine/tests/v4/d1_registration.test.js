@@ -11,7 +11,7 @@ import { feeConsent } from '../../src/v4/commands.js';
 
 async function atDesk(prose = 'Alaric enters the Guild hall. Maren, the clerk, looks up.') {
     const g = await newCampaign();
-    await only(g, ['plan', 'board'], () => say(g, 'I walk to the Alderwatch Guild hall.', GO(HALL, 'I walk to the Alderwatch Guild hall')));
+    await only(g, ['plan'], () => say(g, 'I walk to the Alderwatch Guild hall.', GO(HALL, 'I walk to the Alderwatch Guild hall')));
     await answer(g, prose, PERSON({ ref: 'Maren', name: 'Maren', role: 'guild clerk', desc: ['guild clerk'] }));
     const clerk = who(g, 'Maren');
     assert.ok(clerk);

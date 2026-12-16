@@ -233,7 +233,7 @@ test('K1-04 rot→grün: Halt mit 0 Minuten auf einem Gebietsweg (Oak Wood → H
 test('K1-04: Halt mit 0 Minuten in der Siedlung (Halle → Rand der Stadt): Ursprung bleibt, keine Zeit', async () => {
     await withForce(QUIET, async () => {
         const g = await newCampaign();
-        await only(g, ['plan', 'board'], () => say(g, 'I walk to the Alderwatch Guild hall.', GO(HALL, 'I walk to the Alderwatch Guild hall')));
+        await only(g, ['plan'], () => say(g, 'I walk to the Alderwatch Guild hall.', GO(HALL, 'I walk to the Alderwatch Guild hall')));
         await answer(g, 'Alaric enters the Guild hall.');
         assert.equal(g.state().scene.at, HALL);
         const minute = clock(g);
@@ -435,7 +435,7 @@ test('K1-02: Schlaf ohne needs neben einem offenen Kauf am Ziel bleibt unabhäng
         const { g } = await outside();
         const coin = gold(g), minute = clock(g);
         // the night ends on a new day: the day's board goes up at the hall with it (one generator call, as in Gegenprobe C)
-        await only(g, ['plan', 'board'], () => say(g, 'I go back to the Guild hall and try to buy a hammock for up to 1 gold; either way I sleep by the fire in the yard until morning.', GO(HALL, 'I go back to the Guild hall'),
+        await only(g, ['plan'], () => say(g, 'I go back to the Guild hall and try to buy a hammock for up to 1 gold; either way I sleep by the fire in the yard until morning.', GO(HALL, 'I go back to the Guild hall'),
             { type: 'buy', what: 'a hammock', from: null, qty: null, max_gold: 1, any_price: false, price_evidence: { basis: 'total', quote: '1 gold' }, quote: 'try to buy a hammock for up to 1 gold' },
             SLEEPS({ quote: 'I sleep by the fire in the yard until morning' })));
         assert.deepEqual(resolutions(g).map((x) => [x[1], x[2]]), [['go', 'authorized'], ['buy', 'conditional'], ['activity', 'resolved']]);
@@ -574,10 +574,11 @@ test('K1-03: mehrere offene Wege – zwei nahe Suchen rasten beide ein; ein beka
 test('K1-03 rot→grün (Kette b19-warrior #93): ein ausdrücklich in einem anderen Gebiet gesuchter Ort (go within) liegt dort, mit dem Weg dorthin – kein Einrasten in die Siedlung', async () => {
     await withForce(QUIET, async () => {
         const { g } = await registered();
-        // ADAPTED (Mechanikrunde N4 B, ENT-420): the board's hunting ground without a parent of its own lies in Alderwatch's
-        // countryside (until K14 realm.valedorn_crown.oak_wood_1); it is still an area of its own outside the town
-        const wood = Object.values(g.state().places).find((p) => p.name === 'Oak Wood 1')?.id;
-        assert.equal(wood, 'loc.alderwatch.umland.oak_wood_1');
+        // ADAPTED (Questarchitektur, research 09): the hunting ground of the board's start fight, an atlas wilderness in
+        // Alderwatch's countryside (until the engine's board the generator's "Oak Wood 1"); an area of its own outside the town
+        const woodId = Object.values(g.state().quests).find((q) => q.source?.start)?.hunt.at;
+        const wood = woodId, woodName = g.state().places[wood]?.name;
+        assert.equal(g.state().places[wood]?.parent, 'loc.alderwatch.umland');
         assert.equal(g.state().places[wood]?.kind, 'wilderness');
         assert.equal(townOf(g), 'loc.alderwatch', 'he sets out from the hall in Alderwatch');
         const find = async (text, name, parent) => {
@@ -586,7 +587,7 @@ test('K1-03 rot→grün (Kette b19-warrior #93): ein ausdrücklich in einem ande
             const reply = await answer(g, `Among the oaks he finds the ${name}.`, PLACE({ ref: name, name, parent }));
             return { minutes: clock(g) - minute, snaps: JSON.stringify((reply.record.events || []).filter((e) => e.t === 'extract.applied').map((e) => e.d.snaps)) };
         };
-        const a = await find('I head out to Oak Wood 1 and look for the old charcoal kiln there.', 'old charcoal kiln', wood);
+        const a = await find(`I head out to ${woodName} and look for the old charcoal kiln there.`, 'old charcoal kiln', wood);
         const at = g.state().scene.at;
         assert.equal(g.state().places[at]?.name, 'old charcoal kiln');
         assert.equal(g.state().places[at].parent, wood, 'in the area of his way (b1436de0: snapped into Alderwatch)');
@@ -594,7 +595,7 @@ test('K1-03 rot→grün (Kette b19-warrior #93): ein ausdrücklich in einem ande
         assert.equal(a.minutes, content.rules.time.engine_clock.go_min_elsewhere, `the way out to the area (b1436de0: ${content.rules.time.engine_clock.go_min_same_settlement})`);
         assert.doesNotMatch(a.snaps, /where he searched/);
         // Gegenprobe (Arch-P3/4, unverändert): the line hangs the next find in Alderwatch – it lies in the area of his way
-        const b = await find('I look for the woodcutters\' shelter in Oak Wood 1.', 'woodcutters\' shelter', 'loc.alderwatch');
+        const b = await find(`I look for the woodcutters' shelter in ${woodName}.`, 'woodcutters\' shelter', 'loc.alderwatch');
         assert.equal(g.state().places[g.state().scene.at].parent, wood, 'snapped into the area of his way, not into the town');
         assert.match(b.snaps, /where his way went/);
         assert.ok(b.minutes <= content.rules.time.engine_clock.go_min_same_settlement, `a find inside the area he is in (${b.minutes})`);

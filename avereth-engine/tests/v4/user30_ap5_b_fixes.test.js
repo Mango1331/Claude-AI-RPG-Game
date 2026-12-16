@@ -66,22 +66,31 @@ const lines = (text, re) => String(text || '').split('\n').filter((l) => re.test
 const GERMAN = /\b(?:Weiter|Zum|Zur|Zurück|Eintreten|Ausgang|unerkundet|Hinab|Hinaus|Tor|nach)\b/;
 
 // ------------------------------------------------------------------------------------------------ B1
+// ADAPTED (Questarchitektur): every Guild contract is a contract v2; the recorded contract in that shape (its objectives
+// as blocks, a clearance as its CLEAR objective), the rules of these tests unchanged
+function asV2(s, id) {
+    const q = s.quests[id];
+    const objectives = q.clear ? [{ id: 'o1', block: 'CLEAR', what: `${s.places[q.clear.dungeon]?.name}, level ${q.clear.floor}`, status: 'open' }]
+        : q.objectives.map((o, i) => ({ id: `o${i + 1}`, block: o.verb, ...o }));
+    Object.assign(q, { terms_v: 2, objectives, tiers: { full: [objectives.map((o) => o.id)], partial: null } });
+    return s;
+}
 test('B1 (C30-04): an engine-counted hunt with its count met is READY wherever it is shown, by the engine\'s count; one fewer is not', () => {
-    const s = at(128).state(); // M127 killed the second grown boar: 2 of 2, the story booked no quest.ready yet
+    const s = asV2(at(128).state(), BOARS); // M127 killed the second grown boar: 2 of 2, the story booked no quest.ready yet
     const q = s.quests[BOARS];
     assert.equal(q.status, 'active', 'the state stays active until the turn-in (no second status)');
     assert.equal(q.ready, undefined);
-    assert.equal(contractReady(s, content, q, { c: true }).mode, 'engine_count');
+    assert.equal(contractReady(s, content, q, { c: true }).mode, 'v2_full'); // ADAPTED: until then engine_count
     const ready = readyText(s, content, q, { c: true });
-    assert.match(ready, /^READY FOR TURN-IN: the engine's count is met \(2 of 2 boars/);
+    assert.match(ready, /^READY FOR TURN-IN: its goal is met \(the engine's check\)/); // ADAPTED: the v2 line
     assert.doesNotMatch(ready, /listed proof/);
-    assert.match(goalText(s, content, q, { danger: true }), /— 2\/2 defeated .*· READY for turn-in$/);
+    assert.match(goalText(s, content, q, { danger: true }), /: 2\/2 defeated ✓ .*· READY for turn-in$/); // ADAPTED: the v2 line
     const pane = questsModel(s, content).find((x) => x.id === BOARS);
     assert.equal(pane.ready, true);
     assert.equal(pane.readyText, ready);
     assert.match(pane.goal, /READY for turn-in/);
     // counter-probe: one boar short (before M127)
-    const short = at(127).state();
+    const short = asV2(at(127).state(), BOARS);
     const q1 = short.quests[BOARS];
     assert.equal(contractReady(short, content, q1, { c: true }).ok, false);
     assert.doesNotMatch(goalText(short, content, q1, { danger: true }), /READY/);
@@ -204,7 +213,7 @@ test('B5 (C30-11): "Just call me Alaric" is his introduction; Garrick has his na
 
 // ------------------------------------------------------------------------------------------------ B6
 test('B6 (C30-17): a clearance of a level cleared this cycle says so on the board, with the Dungeon\'s renewal; once; a level not cleared does not', () => {
-    const s = at(174).state();
+    const s = asV2(at(174).state(), 'quest.clear_old_crown_catacombs_level_1_3');
     const q = s.quests['quest.clear_old_crown_catacombs_level_1_3'];
     assert.equal(q.status, 'listed');
     const goal = goalText(s, content, q, { board: true, danger: true });

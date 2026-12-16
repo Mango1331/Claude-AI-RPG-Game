@@ -6,9 +6,9 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { speciesAnchor, speciesMatches } from '../../src/content.js';
-import { parseBoard } from '../../src/v4/guild.js';
+// (removed with the Board generator: parseBoard)
 import { foldChat } from '../../src/host.js';
-import { boardFor, generateBoard, prepareGenerationAsync, processReplyAny, runExtraction } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
+import { boardFor, prepareGenerationAsync, processReplyAny, runExtraction } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { playerTurnV4 } from '../../src/v4/turn.js';
 
 const content = await loadProductContent();
@@ -132,7 +132,7 @@ const boardEvents = chat => chat[11].extra.avereth.events.filter(e =>
     ['place.created','quest.created','board.refreshed'].includes(e.t));
 test('User08 first board answer books the original five contracts and ten events in one board call', async () => {
     const replay = await play(11, [...f.boards]);
-    assert.deepEqual(replay.calls, ['plan','board']);
+    assert.deepEqual(replay.calls, ['plan']);
     const original = f.chat.slice(0,12);
     assert.equal(boardEvents(original).length, 10);
     // .281 Etappe 6 (E1-W3, W3-a; ENT-169, Fachplan E §D1): a new contract to clear a level is booked with the level's

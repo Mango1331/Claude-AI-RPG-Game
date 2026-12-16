@@ -21,7 +21,7 @@ import { foldChat, messageEvents, rec } from '../../src/host.js';
 import { applyEvent } from '../../src/state.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 import { runCommands } from '../../src/commands.js';
-import { bookBoard, parseBoard } from '../../src/v4/guild.js';
+import { bookBoard } from '../../src/v4/guild.js';
 import { hash32 } from '../../src/util.js';
 
 const content = await loadProductContent();
@@ -148,28 +148,6 @@ test('F4a career.recorded: a second record of a source still counts once, no lon
     assert.deepEqual(repeated?.map((r) => r.source), [again.d.source], 'until .280: a repetition left no trace');
     assert.deepEqual(stateHints(s), [`career source ${again.d.source} recorded again at turn ${s.turn} (counted once)`]);
     assert.throws(() => Prüfer.checkEvents(E, foldChat(u22Recorded, 30).state, [again], 'r281'), /career source recorded twice/, 'until .280: the Prüfer let it pass');
-});
-
-test('F4a S1 at its producer: a later Guild notice at "the X" hunts at the established X, never a second place of its name', () => {
-    const s = structuredClone(JSON.parse(fs.readFileSync(new URL('./fixtures/run13_boards.json', import.meta.url))).states[8]);
-    s.guild.boards = {};
-    for (const p of Object.values(s.places)) delete p.dungeon;
-    const need = { branch: 'loc.glassmere', rank: 'Novice', day: 1, have: [], missing: 1, c: true, progression: true };
-    const listing = (where, title) => ({ title, client: 'herders', rank: 'Novice', level: 4, qtype: 'standard', payout_gold: 120, task: 'Cull the wolves.',
-        desired_end_state: 'The wolves are culled.', proof: [], objectives: [{ verb: 'DEFEAT', what: 'grey wolf', qty: 2, unit: null, where }],
-        habitat: { species: 'grey wolf', anchor: 'wolf', min_level: 4, max_level: 7 } });
-    const book = (l) => {
-        const parsed = parseBoard(JSON.stringify({ listings: [l] }), content, need, s);
-        assert.deepEqual(parsed.refused, [], JSON.stringify(parsed.refused));
-        bookBoard(s, content, need, parsed.listings, (e) => applyEvent(s, e));
-        return Object.values(s.quests).find((q) => q.title === l.title);
-    };
-    const first = book(listing('Hollow Gorge cliff nests', 'Wolves at the nests'));
-    const second = book(listing('the Hollow Gorge cliff nests', 'More wolves at the nests'));
-    const sites = Object.values(s.places).filter((p) => /hollow gorge cliff nests/i.test(p.name));
-    assert.equal(sites.length, 1, `until .280: ${sites.map((p) => p.id).join(', ')}`);
-    assert.equal(second.hunt.at, first.hunt.at);
-    assert.deepEqual(validateState(s, content).filter((p) => p.startsWith('places ')), []);
 });
 
 test('F4a #audit: the integrity of the record on command only, as a display; nothing is booked', async () => {

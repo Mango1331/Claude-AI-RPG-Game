@@ -531,22 +531,7 @@
     }
   },
   "guild": {
-    "outdoor_boards": {
-      "Proven": {
-        "legacy_required_levels": [],
-        "open": "- Offer locally plausible E hunts. Where supported, include an approachable individual for a new Proven adventurer. Warn of groups and exceptional individuals.",
-        "payout": "- E hunt payout guidance in gold by recommended level: 15–17: 100–200; 18–21: 200–350; 22–25: 350–550; 26–29: 550–800. Adjust for actual group, body plan, route and work; these are guides."
-      },
-      "Novice": {
-        "legacy_required_levels": [[4, 7], [8, 14]],
-        "open": "- Choose locally plausible hunts across F (levels 1–14), independent of the reader. Where the region supports it, include an accessible low-risk single-foe job and some more demanding choices. Vary objective, route and nearby terrain. Warn about actual danger, including groups. The existing quest families still apply.",
-        "legacy": "- F WORLD PROGRESSION: The full board offers voluntary choices across F, never scaled to the player: one weak introductory level-1 hunt, at least one hunt at levels 4-7, and one at 8-14. Prefer separate 8-11 and 12-14 hunts when four outdoor notices fit. Keep the 4-hunt/1-clearance or 5-hunt distribution. Do not inflate group sizes for high levels.",
-        "introduction": "- At least one hunt is an introductory single-foe job: qty 1, level 1, qtype minor, one weak ordinary F-rank animal or Monster, no elite/boss or concealed required group. This is an available choice, not a compulsory fight.",
-        "payout": "- F hunt payout guidance by actual challenge: levels 1–3: 30–80 gold; 4–7: 90–180 gold; 8–11: 200–350 gold; 12–14: 350–600 gold. Consider actual quantity, elite/boss risk, supplies and travel; a level label alone does not justify a high price. These are guidelines, not validation limits."
-      }
-    },
     "src": "Lorebook v0.12 GUILD — Contract lifecycle (live run 27.09.2026 04:11)",
-    "contract": "A Guild contract (a quest with a Guild Quest Rank) is taken at the Guild and completed only when the player turns it in (his message says so: by name, or unnamed when it is the one active contract) in a city or capital with a Guild branch; the Guild accepts a turn-in once the story has credibly achieved the contract's desired outcome; posted proof is expected verification/world guidance, not an exclusive token checklist. The engine then pays the posted reward, one fixed payout, and Quest XP. Local clients inform, give access and confirm proof; they neither complete nor pay it. Work without a Quest Rank is private and settles directly (Quest XP, no Guild credit). The Guild registration is a procedure, not a contract.",
     "branch_kinds": ["city", "capital"],
     "registration_fee_gold": 20,
     "registration_fee_src": "Canon decision 27.09.2026 (2 silver = 20 copper), Einheitswährung Gold (ENT-417, Paket 1C): 20 gold at every branch (docs/RUNTIME_V4_PLAN.md §6.4)",
@@ -554,9 +539,9 @@
     "rank_levels": { "Novice": [1, 14], "Proven": [15, 29], "Veteran": [30, 44], "Elite": [45, 59], "Master": [60, 74], "Grandmaster": [75, 89], "Legend": [90, 104] },
     "rank_power": { "Novice": "F", "Proven": "E", "Veteran": "D", "Elite": "C", "Master": "B", "Grandmaster": "A", "Legend": "S" },
     "promotion_contracts": 5,
-    "drive_off": { "_doc": "Prototype C (4.3.0-c.6.6.6): a contract whose desired outcome or title allows the targets to be driven off (one of the verbs with off/away/out after it, or one of the words alone) counts each one the engine saw flee a fight with Alaric (escaped) as driven off; one the story only lets walk out of the scene is not (src/v4/guild.js defeatTally).", "verbs": "drive|driven|drove|driving|chase|chased|chasing|scare|scared|frighten|frightened|run|ran|send|sent", "after": "off|away|out", "alone": "clear|cleared|clearing|rout|routed|disperse|dispersed|banish|banished" },
     "supported_ranks": { "_status": "proposed (plan D10): runtime defaults for branches without their own list", "city": ["Novice", "Proven", "Veteran"], "capital": ["Novice", "Proven", "Veteran", "Elite"] },
-    "board": { "_status": "proposed (plan §6.4, D9, D11)", "size": 5, "taken_by_others_pct_per_day": 0, "payout_guide_gold": { "Novice": [30, 600], "Proven": [100, 800], "Veteran": [300, 1500], "Elite": [800, 4000] }, "variable": {"_status": ".281 Etappe 12 (D1a): calibration values [X] of Fachplan E §D2 (R-A, E-B1-A): the orientation of a variable contract's payout, the hunt payout guidance of its level band times this factor; a guideline in the board prompt, no validation limit, no extra pay per objective", "families": {"reach": {"payout_factor": [0.6, 0.8]}, "recover": {"payout_factor": [0.7, 1.0], "paused": true, "_paused": "N9-04 (Abschlusskorrektur N9, 11.12.2026): new boards offer no recover contract until it is reworked (D4, E2, E6 the basis); contracts already listed or taken keep their rules; remove paused to offer it again (src/v4/guild.js offeredFamilies)"}}} }
+    "board": { "_status": "research 09_FACHPLAN_QUESTARCHITEKTUR §4: the engine's board (src/v4/quests); size, start_level, radius, hold_days and weights are proposals for the counter-review", "size": 5, "start_level": 4, "radius": { "Novice": 2, "Proven": 4, "Veteran": 4, "Elite": 4 }, "hold_days": { "Novice": 3, "Proven": 3, "Veteran": 3, "Elite": 3 }, "weights": { "_doc": "relative weight of each quest family in the pool (src/v4/quests/families); 0 offers none. recover and composite stay 0 while N9-04 pauses recovery contracts on new boards (a canon decision)", "hunt": 3, "clear": 2, "head": 1, "recover": 0, "composite": 0 } },
+    "reward": { "_doc": "research 09_FACHPLAN_QUESTARCHITEKTUR §6: the gold of a contract by its quest level, [up to level, min, max]; its scope places it between min and max, rounded to 5; Quest XP by xp.quest_*. F as the old board guidance; E rising from the F top (an economy decision for the counter-review)", "pay_bands": [[3, 30, 80], [7, 90, 180], [11, 200, 350], [14, 350, 600], [17, 350, 450], [21, 400, 550], [25, 500, 650], [29, 600, 800]] }
   },
   "time": {
     "src": "Runtime V4 time caps per reply (docs/RUNTIME_V4_PLAN.md §6.7); runtime defaults, no world law",

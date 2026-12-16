@@ -17,9 +17,10 @@ import { contractReady } from '../../src/v4/guild.js';
 import { runCommands } from '../../src/commands.js';
 import { buildContext } from '../../src/context.js';
 import { journeyReady } from '../../src/v4/catalog.js';
-import { boardFor, generateBoard } from '../../src/v4/runtime.js';
+import { boardFor } from '../../src/v4/runtime.js';
 import { campaign, say, inject, GO } from './patch8_lib.js';
 import { rec } from '../../src/host.js';
+import { boardListings } from './quest_fixture.js';
 
 // N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
 const content = offeringRecover(await loadProductContent());
@@ -93,14 +94,14 @@ test('R1: READY, open again, READY again – each READY told once, the story\'s 
         const g = await campaign(content);
         inject(g, [{ t: 'guild.registered', d: { rank: 'Novice', branch: 'loc.alderwatch', power_rank: 'F' } }]);
         const ask = g.llm;
-        g.llm = async (req) => (req.purpose === 'board' ? JSON.stringify({ listings: [hunt(1), hunt(2), hunt(3), CLEAR], variable: SEAL, fallback_hunt: hunt(4) }) : ask(req));
+        g.listings = boardListings({ listings: [hunt(1), hunt(2), hunt(3), CLEAR], variable: SEAL, fallback_hunt: hunt(4) });
         const HALL = 'loc.alderwatch.guild_hall';
         await say(g, '*I go to the Guild hall and read the board*', GO(HALL, 'I go to the Guild hall'), { type: 'board.read', rank: null, quote: 'read the board' });
         await g.reply('He reads the board.', { expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [] });
-        const q = Object.values(g.state().quests).find((x) => x.terms_v === 2);
+        const q = Object.values(g.state().quests).find((x) => x.terms_v === 2 && !!x.anchors?.site);
         await say(g, '*I take that contract*', { type: 'quest.accept', quest: q.id, quote: 'I take that contract' });
         await g.reply('The clerk logs it.');
-        const hut = g.state().anchors[q.anchors.a1].place, ref = g.state().anchors[q.anchors.a2].reserved;
+        const hut = g.state().anchors[q.anchors.site].place, ref = g.state().anchors[q.anchors.thing].reserved;
         await say(g, '*I go to the hut*', GO(hut, 'I go to the hut'));
         await g.reply('He reaches the hut. Under a beam lies the brass survey seal.', { expected: { 1: { arrived: true, at: hut, with: null } }, deltas: [OBJ('brass survey seal', 'here', { anchor: ref })] });
         const step = async (text, prose, deltas = [], cmds = []) => {
@@ -148,21 +149,3 @@ const board = async (answers) => {
     return { calls: n, titles: b.listings.map((l) => l.title), failed: b.failed || null };
 };
 const edited = (fn) => { const v = JSON.parse(R.m11.answers[0]); fn(v); return JSON.stringify(v); };
-
-test('S14: the first answer, refused for its introductory hunt alone, is the board with the engine\'s own in one call', async () => {
-    const r = await board(R.m11.answers);
-    assert.equal(r.calls, 1, 'until 8e94fc35: a repair call (54.4 s in User23)');
-    assert.deepEqual(r.titles, ['Cull the Quarry-Track Wolves', 'Clear the Mossback Warrens, Level 1', 'Cull one wolf at the plots by the public roadside verge outside Ashbridge', 'Check the Verge Boundary Stone']);
-});
-
-test('S14 protection: another refusal, or a board still short with the engine\'s hunt, keeps the bounded repair', async () => {
-    // a second notice refused for another reason (a habitat window the rank does not have)
-    const other = edited((v) => { v.listings[0].habitat.max_level = 40; });
-    const a = await board([other, R.m11.answers[1]]);
-    assert.equal(a.calls, 2);
-    // only the introductory requirement refused, but the board is still short with the engine's hunt (a notice less)
-    const short = edited((v) => { v.listings = v.listings.filter((l) => !/Quarry-Track/.test(l.title)); });
-    const b = await board([short, R.m11.answers[1]]);
-    assert.equal(b.calls, 2);
-    assert.ok(!b.titles.includes('Cull one wolf at the plots by the public roadside verge outside Ashbridge') || b.titles.length >= 4);
-});

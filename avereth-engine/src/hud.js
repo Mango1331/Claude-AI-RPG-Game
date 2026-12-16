@@ -32,6 +32,7 @@ import { knownPlace } from './v4/place_book.js';
 import { hallOf, settlementOf, lineage, placeTrail } from './v4/domain.js';
 import { hudRows as livingRows, floorAt } from './v4/living.js';
 import { goalText, huntHereText, contractReady } from './v4/guild.js';
+import { isV2 } from './v4/contract_terms.js';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const attr = s => esc(s).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -128,7 +129,7 @@ export function characterRows(state, content, {showFreePoints=false} = {}) {
     const equip = Object.values(s.equipment || {}).map((r) => (typeof r === 'string' ? content.items.get(r)?.name || r : r.name));
     const inv = Object.entries(s.inventory || {}).map(([k, q]) => `${itemLabel(state, content, k)}${q > 1 ? ` ×${q}` : ''}`);
     const quests = Object.values(state.quests).filter(q => questVisible(state, q)).filter((q) => q.status === 'active' || q.status === 'offered')
-        .map((q) => `${q.title} (${[q.status, q.status === 'active' && q.count_rule && contractReady(state, content, q, { c: true }).mode === 'engine_count' ? 'READY for turn-in' : null, q.rank, q.giver ? playerLabel(state, q.giver) : null, q.reward ? `reward ${q.reward}` : null].filter(Boolean).join(' · ')})`);
+        .map((q) => `${q.title} (${[q.status, q.status === 'active' && isV2(q) && contractReady(state, content, q, { c: true }).ok ? 'READY for turn-in' : null, q.rank, q.giver ? playerLabel(state, q.giver) : null, q.reward ? `reward ${q.reward}` : null].filter(Boolean).join(' · ')})`);
     // Patch 10A.3: keep the expanded sheet scannable as a campaign accumulates gear and contracts.
     const brief = (items, limit, command) => `${list(items.slice(0, limit))}${items.length > limit ? ` · +${items.length - limit} more (${command})` : ''}`;
     const fx = state.encounter?.combatants?.pc?.current?.effects || [];

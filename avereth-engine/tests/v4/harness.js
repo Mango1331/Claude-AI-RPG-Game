@@ -1,13 +1,15 @@
 // Runtime V4 test harness: a chat transcript played through the product's host path (src/v4/runtime.js) the way the
-// SillyTavern extension plays it (index.js), with the three LLM calls scripted: the interpreter answers the commands a
-// test gives it, the extractor the answer a test gives it, the Board generator the listings of a fixture.
+// SillyTavern extension plays it (index.js), with the model calls scripted: the interpreter answers the commands a test
+// gives it, the extractor the answer a test gives it. The board is the engine's (src/v4/quests); a test's listings become
+// its notices through the fixture family (./quest_fixture.js).
 import { samePlace } from '../../src/v4/place_refs.js';
 import { ensureCampaign, foldChat, rec } from '../../src/host.js';
 import { prepareGenerationAsync, processReplyAny, runExtraction } from '../../src/v4/runtime.js';
 import { hasContract, contractValue } from '../../tools/replay/contract_c.mjs';
 import { hasFinanceContract, financeAnswer, financePlan } from '../../tools/replay/contract_f.mjs';
 import { toJsonLines, isJsonLines } from '../../tools/extract_adapter.mjs';
-import { linesModel } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
+import { linesModel } from './adapted/runtime.js';
+import { fixtureContent } from './quest_fixture.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 
 export const GREETING = 'SYSTEM INITIALIZATION COMPLETE\n`Location: Public roadside verge outside Redmarch, Veyrhold`';
 
@@ -25,11 +27,11 @@ export function generatorListing({ id, ...l }) {
 export class Chat4 {
     /**
      * @param {object} content the content pack
-     * @param {{seed?: number, greeting?: string, listings?: object[]|null, boardFails?: boolean}} opts listings: what the
-     *   Board generator answers (a fixture's listings, ids removed as the generator never writes ids)
+     * @param {{seed?: number, greeting?: string, listings?: object[]|null, boardFails?: boolean}} opts listings: the
+     *   notices of the board (fixture listings, ./quest_fixture.js; null: the engine's own board); boardFails: an empty board
      */
     constructor(content, { seed = 7, greeting = GREETING, listings = null, boardFails = false, legacyPrivateQuests = false, fProgression = false, fBalance = false, starterAoe = false, organicPlaces = false, planner } = {}) {
-        this.content = content;
+        this.content = fixtureContent(content, () => (this.boardFails ? [] : this.listings));
         this.chat = [{ mes: greeting, is_user: false, is_system: false, extra: {} }];
         ensureCampaign(this.chat, content, { seed, runtime: 'v4', planner });
         // Historical regression scenarios keep their original numeric policy; current-policy tests opt in.
@@ -63,10 +65,6 @@ export class Chat4 {
                 // ADAPTED MOCK (Arch-P4): converted from the recorded JSON envelope (tools/extract_adapter.mjs; no engine path)
                 this.adapted = (this.adapted || 0) + 1;
                 return toJsonLines(this.wireAnswer({ scene: 'here', ...this.map(answer) }));
-            }
-            if (purpose === 'board') {
-                if (this.boardFails || !this.listings) return 'The board is empty today.';
-                return JSON.stringify({ listings: this.listings.map(generatorListing) });
             }
             return null;
         };

@@ -25,7 +25,7 @@ import { Dice } from '../../src/rng.js';
 import { bindPartyEquipment } from '../../src/party.js';
 import { lootEvents } from '../../src/v4/loot.js';
 import { validateState } from '../../src/validate.js';
-import { parseBoard, bookBoard } from '../../src/v4/guild.js';
+import { bookBoard } from '../../src/v4/guild.js';
 import { questXp } from '../../src/progression.js';
 import * as Items from '../../src/v4/items.js';
 import * as Living from '../../src/v4/living.js';

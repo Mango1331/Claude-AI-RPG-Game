@@ -13,7 +13,7 @@ import { knows, PC_NAME_FACT, currentFacts } from '../../src/knowledge.js';
 import { interpreterSystem } from '../../src/v4/interpret.js';
 import { sceneHandle } from '../../src/v4/scene_handles.js';
 import { parseIntent } from '../../src/intent.js';
-import { boardRequest, checkProof, completeContract, parseBoard } from '../../src/v4/guild.js';
+import { checkProof, completeContract } from '../../src/v4/guild.js';
 import { worldPanel } from '../../src/display.js';
 import { playerTurn } from '../../src/engine.js';
 import { playerTurnV4 } from '../../src/v4/turn.js';
@@ -259,27 +259,6 @@ test('extractor contract carries exact Core Range Band semantics and booked-obje
     assert.match(rules, /ENGAGED = immediate contact\/melee reach/);
     assert.match(rules, /forty yards ahead is not ENGAGED/);
     assert.match(rules, /already grant or create a Guild plate, contract slip or other object/);
-});
-
-test('Guild board prompt uses structural quest design instead of the old chore checklist', async () => {
-    const g = await created();
-    const st = g.state();
-    const branch = Object.values(st.places).find((p) => p.kind === 'settlement')?.id;
-    assert.ok(branch);
-    const req = boardRequest(st, contentPack, { branch, rank: 'Novice', missing: 5, day: 1, have: [] });
-    assert.doesNotMatch(req.system, /vermin, escorts, gathering, lost animals, repairs, deliveries, watches/);
-    assert.match(req.system, /cause \(why now\), stakeholder\/client, current problem, desired end state/);
-    assert.match(req.system, /Rank limits scope, risk and complexity/);
-    assert.match(req.system, /wolves, goblins or feral dogs/);
-    assert.match(req.system, /Do not preferentially default to rats/);
-    assert.match(req.system, /examples demonstrate structure only/i);
-    assert.match(req.system, /Prefer \[\] when return, witnesses or a credible report can establish the outcome naturally/);
-    assert.match(req.system, /EVERY entry must be an object with all fields present/);
-    assert.match(req.system, /continuity memories for play, not a rigid checklist/);
-    assert.match(req.system, /NOVICE TEST PROFILE/);
-    assert.match(req.system, /at least 2 listings are explicit Monster culling\/clearance jobs/);
-    assert.match(req.system, /at least 1 is an escort whose route leaves the settlement/);
-    assert.match(req.system, /at least 1 is a delivery\/courier job whose destination leaves the settlement/);
 });
 
 
@@ -547,19 +526,6 @@ test('journey.continue is not inferred from generated objectives alone', async (
     });
     assert.equal(turn.outcome.resolutions[0].status, 'refused');
     assert.match(turn.outcome.actions.join('\n'), /no stored journey\/departure/);
-});
-
-test('Board generator may return no verification token when the outcome can be established naturally', () => {
-    const raw = JSON.stringify({listings:[{
-        title:'Find the Missing Carter', client:'East Gate carters', rank:'Novice', level:1, qtype:'standard', payout_gold:40,
-        desired_end_state:'the missing carter is found and the carters learn what happened',
-        objectives:[{verb:'FIND',what:'the missing carter',qty:null,unit:null,where:'the east road'}],
-        proof:[]
-    }]});
-    const p = parseBoard(raw, contentPack, {rank:'Novice',missing:1});
-    assert.deepEqual(p.errors, []);
-    assert.equal(p.listings.length, 1);
-    assert.deepEqual(p.listings[0].proof, []);
 });
 
 test('an empty verification-hint list does not make an untouched Guild contract auto-complete', async () => {

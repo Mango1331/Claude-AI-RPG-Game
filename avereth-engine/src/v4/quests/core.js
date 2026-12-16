@@ -1,0 +1,487 @@
+// Questarchitektur (research 09_FACHPLAN_QUESTARCHITEKTUR): the Guild board without a model call. A small core that reads
+// the world a hall reaches (worldView), binds each offer to world identities (the block builders), derives its quest
+// level, type, scope and reward (contractReward), picks a board from a weighted pool (planBoard) and books the chosen
+// offers as contracts v2 in the one store (bookOffer). Families (./families, ./index.js) choose among the world's targets
+// and write the creative frame; nothing here reads a text and nothing here asks a model.
+//
+// The blocks a contract is made of (src/v4/objectives.js evaluates each; nothing else decides READY):
+//   DEFEAT  a population of an area, counted by the existing rule (guild.js huntWhyNot, huntAllocation; ENT-420)
+//   CLEAR   a level of a Dungeon the Guild knows (living.js clearDone: the credit folded on the contract)
+//   TARGET  the named head (boss or guard) of such a level: one individual, his own end of it after he took the contract
+//   REACH   a site (anchor), latched at his arrival
+//   RECOVER a thing (anchor), in his hands at the turn-in (anchors.js binding, recovery.js finds)
+import { atlasPlaces, atlasChildren, fixedAddress } from '../geography.js';
+import { regionalProfiles } from '../habitats.js';
+import { REACH } from './reach_data.js';
+import { normText, slug, hash32 } from '../../util.js';
+import { umlandOf, today, contracts, hallOfSettlement, sameSpecies, placeName, listedToday } from '../domain.js';
+import { nearDungeons, guildRecord } from '../dungeon.js';
+import { livingOf, establishEvents, clearReference } from '../living.js';
+import { questXp } from '../../progression.js';
+import { establishAnchorEvents, questAnchorId, findAnchor } from '../anchors.js';
+import { TERMS_V, PARTIAL_SHARE, recoverableWhy } from '../contract_terms.js';
+
+export const BOARD_PROFILE = 'engine';
+export const QTYPES = ['minor', 'standard', 'dangerous', 'major'];
+const COMBAT = new Set(['DEFEAT', 'CLEAR', 'TARGET']);
+const SINGLE = ['DEFEAT', 'CLEAR', 'TARGET']; // at most one of each per contract (its fields q.hunt, q.clear, q.target)
+const SITE_TYPES = new Set(['site', 'R', 'H', 'F']); // atlas landmarks a thing can be lost at (never a Dungeon, D)
+
+// ------------------------------------------------------------------------------------------------ small helpers
+/** A deterministic share in [0, 1) of the campaign seed and a key (no dice are drawn: a swipe gives the same board). */
+export const share = (s, key) => parseInt(hash32(`${s.rng?.seed ?? 0}|${key}`), 16) / 0x100000000;
+const cap = (t) => String(t || '').replace(/^./, (c) => c.toUpperCase());
+/** English plural of a kind's name (its last word): grey wolf → grey wolves, crayfish stays. */
+export function plural(name) {
+    const m = /^(.*?)(\S+)$/.exec(String(name || '').trim());
+    if (!m) return String(name || '');
+    const [, head, last] = m;
+    const p = /(?:fish|deer|sheep|ibex|elk|moose|bison|swine)$/i.test(last) ? last
+        : /[^aeiou]y$/i.test(last) ? `${last.slice(0, -1)}ies`
+            : /(?:[^f]lf|arf|eaf)$/i.test(last) ? `${last.slice(0, -1)}ves`
+                : /(?:s|x|z|ch|sh)$/i.test(last) ? `${last}es` : `${last}s`;
+    return head + p;
+}
+const article = (t) => (/^[aeiou]/i.test(t) ? 'an' : 'a');
+/** The Rank of a level of a Dungeon by its classification (living.js levelRank). */
+const levelRank = (c, n) => c?.levels?.[n] || c?.rank || c?.levels?.[1] || { min: 'F', max: 'F' };
+/** The rank letters a Guild rank's quest levels overlap (Novice: F; as guild.js rankFits). */
+export function rankLetters(content, rank) {
+    const [lo, hi] = content.rules.guild.rank_levels[rank] || [1, 14];
+    return content.rules.ranks.bands.filter((b) => b.max >= lo && b.min <= hi).map((b) => b.rank);
+}
+const inRank = (content, rank, level) => { const [lo, hi] = content.rules.guild.rank_levels[rank] || [1, 14]; return level >= lo && level <= hi; };
+
+// ------------------------------------------------------------------------------------------------ reward
+/**
+ * The one reward rule (Fachplan §6): gold from the pay band of the quest level (rules.json guild.reward.pay_bands,
+ * [up to level, min, max]), placed by the scope (0 … 1) and rounded to 5; Quest XP by the existing rule (questXp). Both
+ * are fixed at publication (settle); a later content change computes nothing again.
+ */
+export function contractReward(content, { level, qtype = 'standard', scope = 0.5 }, state = null) {
+    const bands = content.rules.guild.reward?.pay_bands || [];
+    const band = bands.find((b) => level <= b[0]) || bands.at(-1) || [level, 0, 0];
+    const x = Math.min(1, Math.max(0, Number.isFinite(scope) ? scope : 0.5));
+    return { pay_gold: Math.round((band[1] + (band[2] - band[1]) * x) / 5) * 5, xp: questXp(level, qtype, content, state) };
+}
+
+/** The amounts of a contract v2 as contract_terms.js checks them: the full reward, its partial tier half of it (T1). */
+export function settleFor(reward, partial) {
+    const half = (n) => Math.floor((n * PARTIAL_SHARE) / 100);
+    return { full: { ...reward }, partial: partial ? { pay_gold: half(reward.pay_gold), xp: half(reward.xp) } : null, promotion: 'full_only' };
+}
+
+// ------------------------------------------------------------------------------------------------ the world a hall reaches
+const wildsOf = (scene) => (atlasChildren.get(scene) || []).filter((r) => r.type === 'wild');
+/** The place of the world that carries an atlas row, or null (one identity per atlas row). */
+export const placeOfAtlas = (s, id) => Object.values(s.places || {}).find((p) => p.atlas === id)?.id || null;
+
+/** The Dungeon record of a place as it stands, or as its establishment would draw it (deterministic; nothing is booked). */
+const livingOrDrawn = (s, content, id) => livingOf(s, id) || establishEvents(s, content, id)[0]?.d?.dungeon || null;
+
+/**
+ * What a branch's hall reaches (Fachplan §4.1): the hunting sites of its rings (R0 the city's own subarea, R1 the rest of
+ * its landscape, R2… along the roads: src/v4/quests/reach_data.js) up to the rank's radius (rules guild.board.radius),
+ * their populations, the levels of the Dungeons the Guild knows near it, and the landmarks for work at a place.
+ * Read-only. The builders (w.hunt, w.clear, …) bind an offer to these identities.
+ */
+export function worldView(s, content, { branch, rank, day = today(s) }) {
+    const town = fixedAddress(s, branch);
+    const radius = content.rules.guild.board?.radius?.[rank] ?? 2;
+    const umland = umlandOf(s, branch);
+    const letters = rankLetters(content, rank);
+    const sites = [];
+    if (town) {
+        const wild0 = atlasPlaces.get(town.detail);
+        const scene0 = wild0 && atlasPlaces.get(wild0.up);
+        if (wild0) sites.push({ row: wild0, ring: 0, scene: scene0 });
+        if (scene0) for (const x of wildsOf(scene0.id)) if (x.id !== wild0.id) sites.push({ row: x, ring: 1, scene: scene0 });
+        for (const [sc, ring] of REACH[town.id] || []) if (ring <= radius) for (const x of wildsOf(sc)) sites.push({ row: x, ring, scene: atlasPlaces.get(sc) });
+    }
+    // the area a site's work counts in (guild.js huntRegion): the city's countryside for its own landscape, else the landscape
+    const areaOf = (site) => (site.ring <= 1 && umland ? { place: umland } : { place: placeOfAtlas(s, site.scene.id), atlas: site.scene.id, realm: site.scene.realm });
+    const reachable = sites.filter((x) => (x.ring <= 1 ? !!umland : !!s.places[x.scene.realm]));
+    const areaKey = (a) => a.place || `atlas:${a.atlas}`;
+
+    const w = {
+        s, content, branch, rank, day, town, radius, letters,
+        realm: s.places[branch]?.realm || null,
+        landscape: town ? atlasPlaces.get(town.detail)?.up || null : null,
+        hall: hallOfSettlement(s, branch) || `${branch}.guild_hall`,
+        /** The hunting populations in reach, one per area and species (at its nearest site); established ones as they stand. */
+        populations() {
+            const out = new Map();
+            const add = (key, x) => { if (!out.has(key)) out.set(key, { key, ...x }); };
+            for (const site of reachable) {
+                const area = areaOf(site);
+                const booked = area.place ? s.places[area.place]?.populations || [] : [];
+                for (const p of regionalProfiles(site.row.id)) {
+                    const own = booked.find((b) => sameSpecies(b.species, p.species));
+                    const pop = own ? { ...p, species: own.species, anchor: own.anchor, levels: own.levels } : p;
+                    add(`population:${areaKey(area)}#${normText(pop.species)}`, { area, site: { atlas: site.row.id, name: site.row.name, ring: site.ring },
+                        species: pop.species, anchor: pop.anchor, levels: [...pop.levels], group: pop.group || [1, 1], sign: pop.sign || null, landscape: site.scene?.name || null });
+                }
+            }
+            // a population the world established on the countryside beyond the atlas (an earlier take-over, a story's)
+            for (const b of (umland && s.places[umland]?.populations) || []) {
+                add(`population:${umland}#${normText(b.species)}`, { area: { place: umland }, site: { place: umland, name: placeName(s, umland), ring: 0 },
+                    species: b.species, anchor: b.anchor, levels: [...b.levels], group: [1, 1], sign: null, landscape: null });
+            }
+            return [...out.values()];
+        },
+        /**
+         * The levels of the Dungeons the Guild knows near the city that its record shows as this rank's work (as guild.js
+         * fittingLevels reads it), with the named head of each level and the state of the level's instance that stands.
+         */
+        levels() {
+            const out = [];
+            for (const id of nearDungeons(s, branch, w.realm, { guild: true })) {
+                const p = s.places[id], c = p.dungeon, known = guildRecord(c, p.by);
+                const fits = (r) => letters.includes(r.min) && letters.includes(r.max);
+                const whole = known.includes('rank') && c.rank && fits(c.rank);
+                const x = livingOrDrawn(s, content, id);
+                if (!x) continue;
+                for (const n of Object.keys(x.floors).map(Number).sort((a, b) => a - b)) {
+                    if (!(whole || (known.includes(`level:${n}`) && c.levels?.[n] && fits(c.levels[n])))) continue;
+                    const f = x.floors[n], run = livingOf(s, id) ? x.run?.floors?.[n] : null;
+                    const spec = f.slots.find((sl) => sl.role === 'boss') || f.slots.find((sl) => sl.role === 'guard') || null;
+                    const now = spec && run ? run.slots.find((sl) => sl.id === spec.id) : null;
+                    const end = (e) => !e || e.status === 'dead' || !!e.fled || !!e.surrendered_to;
+                    out.push({ dungeon: id, name: p.name, floor: n, rank: levelRank(c, n), cleared: run?.cleared || null, instance: run?.instance || null,
+                        head: spec ? { slot: spec.id, role: spec.role, name: spec.name || null, species: [].concat(spec.species)[0] || null,
+                            level: (f.spans[spec.role] || f.spans.minion)[0],
+                            gone: !!(now && (now.taken || (now.entities.length && now.entities.every((e) => end(s.entities[e]))))) } : null });
+                }
+            }
+            return out;
+        },
+        /** The landmarks of the subareas in reach (atlas site, ruin, height, wood) for work at a place. */
+        sites() {
+            const out = [];
+            for (const site of reachable) for (const r of atlasChildren.get(site.row.id) || []) {
+                if (SITE_TYPES.has(r.type)) out.push({ atlas: r.id, name: r.name, type: r.type, detail: r.detail || null, ring: site.ring, wild: site.row, area: areaOf(site), landscape: site.scene?.name || null });
+            }
+            return out;
+        },
+        /** A place of the world as a site for work at a place (a handwritten family's fixed place, by its id), or null. */
+        place(id) {
+            const p = s.places[id];
+            if (!p || p.kind === 'realm') return null;
+            const row = p.atlas ? atlasPlaces.get(p.atlas) : null;
+            return { atlas: p.atlas || null, place: id, name: p.name, type: row?.type || null, detail: row?.detail || null, ring: 0,
+                wild: row?.type === 'wild' ? row : row ? atlasPlaces.get(row.up) || null : null, area: { place: id }, landscape: null };
+        },
+        /** The danger of a landmark's subarea: the lowest window of its populations (at least 1). */
+        dangerAt(site) {
+            const lows = regionalProfiles(site.wild?.id).map((p) => p.levels[0]);
+            return lows.length ? Math.max(1, Math.min(...lows)) : 1;
+        },
+    };
+    Object.assign(w, builders(w));
+    return w;
+}
+
+// ------------------------------------------------------------------------------------------------ block builders
+/**
+ * The block builders (Fachplan §3.2). Each binds its target to world identities and derives level, type and scope; a
+ * family may change only the frame (title, client, why) and the weight. keys: the identities the offer binds (§4.2).
+ */
+function builders(w) {
+    const offer = (parts, { level, qtype, scope, frame, partial = null }) => ({
+        parts, keys: [...new Set(parts.flatMap((p) => p.keys))], level, qtype, scope, frame, partial, weight: 1, combat: parts.some((p) => COMBAT.has(p.block)),
+    });
+    const levelKeys = (lv) => [`clear:${lv.dungeon}:${lv.floor}`]; // a level's clearance and its head are one matter
+    const siteKey = (site) => `site:${site.atlas || site.place}`;
+    return {
+        /** DEFEAT: qty of a population (default: a third of its largest group, at least one). */
+        hunt(pop, { qty = null } = {}) {
+            const max = Math.max(1, pop.group?.[1] || 1);
+            const n = Number.isInteger(qty) && qty >= 1 ? Math.min(qty, max) : Math.max(1, Math.round(1 + (max - 1) / 3));
+            const what = n === 1 ? pop.species : plural(pop.species);
+            return offer([{ block: 'DEFEAT', keys: [pop.key], pop, qty: n }], {
+                level: pop.levels[0], qtype: n === 1 ? 'minor' : 'standard', scope: max > 1 ? (n - 1) / (max - 1) : 0,
+                frame: { title: cap(`${n === 1 ? article(what) : n} ${what}${pop.landscape ? ` in ${pop.landscape}` : ''}`), client: 'the Guild desk',
+                    why: pop.sign ? `reported near ${pop.site.name}: ${pop.sign}` : `reported near ${pop.site.name}` },
+            });
+        },
+        /** CLEAR: a level of a Dungeon the Guild knows. */
+        clear(lv) {
+            const ref = clearReference(w.s, w.content, { dungeon: lv.dungeon, floor: lv.floor });
+            return offer([{ block: 'CLEAR', keys: levelKeys(lv), lv }], {
+                level: ref?.level ?? 1, qtype: ref?.qtype || 'standard', scope: 1,
+                frame: { title: `Clear ${lv.name}, level ${lv.floor}`, client: 'the Guild desk', why: 'the level is due for clearing' },
+            });
+        },
+        /** TARGET: the named head of a level (boss or guard): one individual. */
+        head(lv) {
+            const h = lv.head;
+            const name = h.name || `the ${h.role} of ${lv.name}, level ${lv.floor}`;
+            return offer([{ block: 'TARGET', keys: [...levelKeys(lv), `target:${lv.dungeon}:${lv.floor}:${h.slot}`], lv }], {
+                level: h.level, qtype: h.role === 'boss' ? 'dangerous' : 'standard', scope: 0.6,
+                frame: { title: cap(name), client: 'the Guild desk', why: `the ${h.role} of ${lv.name}, level ${lv.floor}` },
+            });
+        },
+        /** REACH: a landmark. */
+        reach(site) {
+            return offer([{ block: 'REACH', keys: [siteKey(site)], site }], {
+                level: w.dangerAt(site), qtype: 'minor', scope: 0.2,
+                frame: { title: `Word from ${site.name}`, client: 'the Guild desk', why: `someone must go to ${site.name}` },
+            });
+        },
+        /** RECOVER a thing lost at a landmark, with the REACH of the landmark (the partial tier where asked). */
+        recover(site, thing, { partial = true } = {}) {
+            const name = String(thing?.name || '').trim();
+            const lost = { block: 'RECOVER', keys: [`thing:${site.atlas || site.place}:${normText(name)}`], site, thing: { name, desc: thing?.desc || null } };
+            return offer([{ block: 'REACH', keys: [siteKey(site)], site }, lost], {
+                level: w.dangerAt(site), qtype: 'minor', scope: 0.3, partial: partial ? { name: `${site.name} searched`, needs: [0] } : null,
+                frame: { title: cap(`${name} lost at ${site.name}`), client: thing?.client || 'the Guild desk', why: thing?.why || `it was lost at ${site.name}` },
+            });
+        },
+        /** Several offers in one contract: every step makes the full goal; { partial: {name, needs: [indices of parts]} } optional. */
+        combine(...items) {
+            const opts = items.length && !Array.isArray(items.at(-1)?.parts) ? items.pop() : {};
+            const parts = [];
+            for (const p of items.flatMap((o) => o.parts)) if (!parts.some((x) => x.block === p.block && x.keys.join() === p.keys.join())) parts.push(p);
+            for (const b of SINGLE) if (parts.filter((p) => p.block === b).length > 1) throw new Error(`combine: at most one ${b} per contract`);
+            return offer(parts, {
+                level: Math.max(...items.map((o) => o.level)), qtype: QTYPES[Math.max(...items.map((o) => QTYPES.indexOf(o.qtype)))],
+                scope: Math.min(1, items.reduce((n, o) => n + o.scope, 0)), frame: { ...items[0].frame, ...(opts.frame || {}) }, partial: opts.partial || null,
+            });
+        },
+    };
+}
+
+// ------------------------------------------------------------------------------------------------ availability
+/** The identities a booked contract binds (the keys its builders gave it). */
+export function contractKeys(s, q) {
+    const keys = [];
+    if (q.hunt?.area) keys.push(`population:${q.hunt.area}#${normText(q.hunt.species)}`);
+    const lv = q.clear || q.target;
+    if (lv) keys.push(`clear:${lv.dungeon}:${lv.floor}`);
+    if (q.target) keys.push(`target:${q.target.dungeon}:${q.target.floor}:${q.target.slot}`);
+    for (const id of Object.values(q.anchors || {})) {
+        const a = s.anchors?.[id];
+        const at = a?.place ? s.places[a.place]?.atlas || a.place : null;
+        if (a?.kind === 'site' && at) keys.push(`site:${at}`);
+        if (a?.kind === 'object' && at) keys.push(`thing:${at}:${normText(a.spec?.name)}`, `object:${id}`);
+    }
+    return keys;
+}
+/** The identities bound now: his active contracts' and the notices hanging today (on any board). */
+export function boundKeys(s) {
+    const out = new Set();
+    for (const q of contracts(s)) if ((q.status === 'active' && (q.taker || 'pc') === 'pc') || listedToday(s, q)) for (const k of contractKeys(s, q)) out.add(k);
+    return out;
+}
+/** The active contract of his that binds an identity this contract binds, or null (the board's check, at acceptance). */
+export function boundConflict(s, q) {
+    const mine = new Set(contractKeys(s, q));
+    if (!mine.size) return null;
+    return contracts(s).find((x) => x.id !== q.id && x.status === 'active' && (x.taker || 'pc') === 'pc' && contractKeys(s, x).some((k) => mine.has(k))) || null;
+}
+/**
+ * Why an offer may not hang, or null (Fachplan §4.2): its level outside the rank's band, an identity of it bound, a level
+ * cleared in the instance that stands, a head resolved or taken there, a thing handed to the Guild or gone for good.
+ */
+export function offerWhy(w, o, bound) {
+    if (!Number.isInteger(o.level) || !inRank(w.content, w.rank, o.level)) return `level ${o.level} is not ${w.rank} work`;
+    const taken = o.keys.find((k) => bound.has(k));
+    if (taken) return `${taken} is bound`;
+    for (const p of o.parts) {
+        if ((p.block === 'CLEAR' || p.block === 'TARGET') && p.lv.cleared) return `${p.lv.name}, level ${p.lv.floor} is cleared until it renews`;
+        if (p.block === 'TARGET' && (!p.lv.head || p.lv.head.gone)) return `the head of ${p.lv.name}, level ${p.lv.floor} is resolved until it renews`;
+        if (p.block === 'RECOVER') {
+            if (!p.thing.name) return 'a thing to recover needs a name';
+            const place = p.site.place || placeOfAtlas(w.s, p.site.atlas);
+            const a = place ? findAnchor(w.s, { kind: 'object', place, name: p.thing.name }) : null;
+            const why = a ? recoverableWhy(w.s, a) : null;
+            if (why) return why;
+        }
+    }
+    return null;
+}
+
+// ------------------------------------------------------------------------------------------------ the board
+const draw = (list, r) => {
+    let x = r * list.reduce((n, o) => n + o.weight, 0);
+    for (const o of list) { x -= o.weight; if (x < 0) return o; }
+    return list.at(-1);
+};
+/** Whether he never took a Guild contract (a first board's manageable fight is for him). */
+const neverTook = (s) => !contracts(s).some((q) => (q.history || []).some((h) => h.status === 'active'));
+
+/**
+ * The new notices of a board (Fachplan §4.3), a pure function of the campaign seed, branch, rank, day and state:
+ * 1. his first F board: one manageable fight (one animal of a population whose window ends at rules guild.board.start_level
+ *    or lower, the weakest body first; binding, whatever the families weigh);
+ * 2. one clearance where a level is available and none hangs;
+ * 3. weighted draws without replacement (family weight × offer weight) up to need.missing, never one identity twice;
+ * 4. a combat contract besides the clearance (the hardest available one in place of the last other notice).
+ * No player level, no quota per family. need: {branch, rank, day, missing, have: [ids of notices hanging today]}.
+ * @returns {{offers: object[], pool: number, ms: number, refused: string[]}}
+ */
+export function planBoard(s, content, need, families) {
+    const t0 = performance.now();
+    const w = worldView(s, content, need);
+    const bound = boundKeys(s);
+    const weights = content.rules.guild.board?.weights || {};
+    const pool = [], refused = [];
+    for (const f of families) {
+        if (f.ranks && !f.ranks.includes(need.rank)) continue;
+        const fw = Number.isFinite(weights[f.id]) ? weights[f.id] : f.weight ?? 1;
+        if (!(fw > 0)) continue;
+        let made;
+        try { made = f.offers(w) || []; } catch (e) { refused.push(`${f.id}: ${e.message}`); continue; }
+        for (const o of made) if (o?.parts?.length && !offerWhy(w, o, bound)) pool.push({ ...o, family: f.id, weight: fw * (o.weight ?? 1) });
+    }
+    const hanging = (need.have || []).map((id) => s.quests[id]).filter(Boolean);
+    const chosen = [];
+    const free = (o) => !chosen.some((c) => c.keys.some((k) => o.keys.includes(k)));
+    const isClear = (o) => o.parts.some((p) => p.block === 'CLEAR');
+    const fight = (o) => o.combat && !isClear(o);
+    const z = (...k) => share(s, [need.branch, need.rank, need.day, ...k].join('|'));
+    const want = Math.max(0, need.missing ?? content.rules.guild.board?.size ?? 5);
+    const start = content.rules.guild.board?.start_level ?? 4; // the highest level of the first board's fight (0: none)
+    // 1. his first board: one manageable fight, of the world's populations whatever the families weigh (a family's
+    //    own one-animal offer of that population keeps its frame)
+    if (want && start > 0 && rankLetters(content, need.rank).includes('F') && neverTook(s) && !hanging.some((q) => q.source?.start)) {
+        const own = new Map(pool.filter((o) => o.parts.length === 1 && o.parts[0].block === 'DEFEAT' && o.parts[0].qty === 1).map((o) => [o.parts[0].pop.key, o]));
+        const easy = w.populations().filter((p) => p.levels[1] <= start)
+            .map((p) => own.get(p.key) || { ...w.hunt(p, { qty: 1 }), family: 'hunt' }).filter((o) => !offerWhy(w, o, bound));
+        const body = (o) => { const a = content.anchors.get(o.parts[0].pop.anchor); return [a?.hp ?? 999, a?.atk ?? 999, o.parts[0].pop.site.ring ?? 9]; };
+        const cmp = (a, b) => { const x = body(a), y = body(b); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
+        const sorted = [...easy].sort(cmp);
+        const ties = sorted.filter((o) => cmp(o, sorted[0]) === 0);
+        if (ties.length) chosen.push({ ...ties[Math.floor(z('start') * ties.length)], start: true });
+    }
+    // 2. one clearance
+    if (chosen.length < want && !hanging.some((q) => q.clear)) {
+        const clears = pool.filter((o) => isClear(o) && free(o));
+        if (clears.length) chosen.push(draw(clears, z('clear')));
+    }
+    // 3. weighted draws up to the size
+    let rest = pool.filter((o) => !isClear(o));
+    for (let i = 0; chosen.length < want; i++) {
+        rest = rest.filter(free);
+        if (!rest.length) break;
+        chosen.push(draw(rest, z('draw', i)));
+    }
+    // 4. a further combat contract besides the clearance
+    if (!chosen.some(fight) && !hanging.some((q) => !q.clear && (q.hunt || q.target))) {
+        const alt = pool.filter((o) => fight(o) && free(o)).sort((a, b) => b.level - a.level || (a.keys[0] < b.keys[0] ? -1 : 1))[0];
+        const swap = [...chosen].reverse().find((o) => !o.combat);
+        if (alt && swap) chosen.splice(chosen.indexOf(swap), 1, alt);
+        else if (alt && chosen.length < want) chosen.push(alt);
+    }
+    return { offers: chosen, pool: pool.length, refused, ms: performance.now() - t0 };
+}
+
+// ------------------------------------------------------------------------------------------------ booking
+/** The id of a new contract from its title, free in the store and in this booking. */
+export function contractId(s, title, taken = []) {
+    const base = `quest.${slug(title) || 'contract'}`;
+    let id = base;
+    for (let n = 2; s.quests[id] || taken.includes(id); n++) id = `${base}_${n}`;
+    return id;
+}
+
+/**
+ * The places an offer binds, made once each (place.created; known 'unknown': the Guild's notice makes them known when it
+ * is read, known.js boardPlaceEvents). booked: the places this booking made or changed, as it leaves them (its events
+ * may be applied after the whole board).
+ */
+function placesOf(s, emit, booked) {
+    const get = (id) => booked.get(id) || s.places[id];
+    const free = (base) => { let id = base; for (let k = 2; s.places[id] || booked.has(id); k++) id = `${base}_${k}`; return id; };
+    const ofAtlas = (row, parent, kind) => {
+        const have = placeOfAtlas(s, row.id) || [...booked.values()].find((p) => p.atlas === row.id)?.id;
+        if (have) return have;
+        const id = free(`${parent.startsWith('realm.') ? 'loc' : parent}.${slug(row.name) || 'place'}`);
+        const place = { id, name: row.name, kind, parent, realm: get(parent)?.realm ?? null, tags: [], atlas: row.id, known: 'unknown', reports: [], by: 'guild', created: { turn: s.turn, minute: s.clock.minute } };
+        emit({ t: 'place.created', d: { place } });
+        booked.set(id, place);
+        return id;
+    };
+    const area = (a) => a.place || ofAtlas(atlasPlaces.get(a.atlas), a.realm, 'region');
+    const site = (x, areaId) => {
+        if (x.place) return x.place;
+        const row = atlasPlaces.get(x.atlas);
+        if (row.type === 'wild') return ofAtlas(row, areaId, 'wilderness');
+        return ofAtlas(row, ofAtlas(atlasPlaces.get(row.up), areaId, 'wilderness'), 'site');
+    };
+    return { get, area, site };
+}
+
+/**
+ * Book one chosen offer as a contract v2 (quest.created, status listed) with the places, population and anchors it binds.
+ * The terms and the reward are fixed here (settle); nothing of them is read again from a text.
+ * @returns {{id: string}|{error: string}}
+ */
+export function bookOffer(s, content, need, o, id, emit, booked = new Map()) {
+    const pl = placesOf(s, emit, booked);
+    const objectives = [], anchors = {}, anchor_terms = {}, extra = {};
+    const next = () => `o${objectives.length + 1}`;
+    for (const p of o.parts) {
+        if (p.block === 'DEFEAT') {
+            const area = pl.area(p.pop.area);
+            const at = pl.site(p.pop.site, area);
+            const place = pl.get(area);
+            // the population hangs on its area once (the count reads it there: population.js, guild.js huntWhyNot)
+            if (!(place.populations || []).some((x) => sameSpecies(x.species, p.pop.species))) {
+                const populations = [...(place.populations || []), { anchor: p.pop.anchor, species: p.pop.species, levels: [...p.pop.levels] }];
+                emit({ t: 'place.updated', d: { id: area, set: { populations } } });
+                booked.set(area, { ...place, populations });
+            }
+            extra.hunt = { at, area, species: p.pop.species, anchor: p.pop.anchor, age: 'adult', levels: [...p.pop.levels] };
+            objectives.push({ id: next(), block: 'DEFEAT', verb: 'DEFEAT', what: p.qty === 1 ? p.pop.species : plural(p.pop.species), qty: p.qty, unit: null, where: pl.get(at)?.name || null, status: 'open' });
+        } else if (p.block === 'CLEAR' || p.block === 'TARGET') {
+            const lv = { dungeon: p.lv.dungeon, floor: p.lv.floor };
+            Object.assign(extra, { dungeon: lv.dungeon, floor: lv.floor });
+            if (p.block === 'CLEAR') {
+                extra.clear = lv;
+                objectives.push({ id: next(), block: 'CLEAR', what: `${p.lv.name}, level ${p.lv.floor}`, status: 'open' });
+            } else {
+                const h = p.lv.head;
+                extra.target = { ...lv, slot: h.slot, role: h.role, name: h.name || null };
+                objectives.push({ id: next(), block: 'TARGET', what: h.name || `the ${h.role} of ${p.lv.name}, level ${p.lv.floor}`, where: `${p.lv.name}, level ${p.lv.floor}`, status: 'open' });
+            }
+        } else if (p.block === 'REACH' || p.block === 'RECOVER') {
+            const at = pl.site(p.site, pl.area(p.site.area));
+            const key = p.block === 'REACH' ? 'site' : 'thing';
+            const record = p.block === 'REACH'
+                ? { id: questAnchorId(id, key), kind: 'site', origin: 'guild', owner: { kind: 'quest', quest: id, key }, place: at }
+                : { id: questAnchorId(id, key), kind: 'object', origin: 'guild', owner: { kind: 'quest', quest: id, key }, place: at,
+                    spec: { name: p.thing.name.slice(0, 80), ...(p.thing.desc ? { desc: String(p.thing.desc).slice(0, 200) } : {}), kind: 'item' } };
+            const r = establishAnchorEvents({ ...s, places: { ...s.places, ...Object.fromEntries(booked) } }, record, { by: 'guild' });
+            if (r.error) return { error: r.error };
+            r.events.forEach(emit);
+            anchors[key] = r.id;
+            anchor_terms[key] = p.block === 'REACH' ? { disclose: 'name' } : { disclose: 'spec' };
+            objectives.push({ id: next(), block: p.block, anchor: key, what: p.block === 'REACH' ? pl.get(at).name : record.spec.name,
+                ...(p.block === 'RECOVER' ? { where: pl.get(at).name } : {}), status: 'open' });
+        }
+    }
+    if (anchor_terms.thing && anchors.site) anchor_terms.thing.scope = ['site']; // the thing is searched for at the site, whatever the order of the parts
+    const reward = contractReward(content, o, s);
+    const partial = o.partial ? { name: String(o.partial.name).slice(0, 80), needs: o.partial.needs.map((i) => objectives[i]?.id).filter(Boolean), share: PARTIAL_SHARE } : null;
+    // how long the notice hangs: rules guild.board.hold_days, at most until the level it names renews (Fachplan §4.4)
+    const hold = content.rules.guild.board?.hold_days?.[need.rank] ?? 3;
+    const x = extra.dungeon ? livingOf(s, extra.dungeon) : null;
+    const renews = x ? Math.floor((x.cycle_start + x.reset_min) / 1440) + 1 : Infinity;
+    const until = Math.max(need.day, Math.min(need.day + hold - 1, renews - 1));
+    const goal = objectives.map((g) => (g.block === 'DEFEAT' ? `${g.qty} ${g.what} killed` : g.block === 'CLEAR' ? `${g.what} cleared` : g.block === 'TARGET' ? `${g.what} defeated`
+        : g.block === 'REACH' ? `${g.what} reached` : `${g.what} recovered`));
+    const quest = {
+        id, title: String(o.frame?.title || 'Guild contract').slice(0, 80), kind: 'guild_contract', client: String(o.frame?.client || '').slice(0, 80) || null, giver: null,
+        rank: need.rank, level: o.level, qtype: o.qtype, payout_gold: reward.pay_gold, reward: `${reward.pay_gold} gold`,
+        task: o.frame?.why ? String(o.frame.why).slice(0, 240) : null, desired_end_state: cap(goal.join('; ')).slice(0, 240),
+        terms_v: TERMS_V, family: o.family, anchors, anchor_terms, objectives,
+        tiers: { full: [objectives.map((g) => g.id)], partial }, settle: settleFor(reward, partial), ...extra, proof: [],
+        source: { board: hallOfSettlement(s, need.branch) || `${need.branch}.guild_hall`, branch: need.branch, listed: { turn: s.turn, minute: s.clock.minute, day: need.day, until },
+            profile: BOARD_PROFILE, family: o.family, ...(o.start ? { start: true } : {}) },
+        schedule: { starts_at: null, deadline: null }, status: 'listed', taker: null, history: [{ turn: s.turn, minute: s.clock.minute, status: 'listed' }],
+        details: [], notes: [],
+    };
+    emit({ t: 'quest.created', d: { quest } });
+    return { id };
+}

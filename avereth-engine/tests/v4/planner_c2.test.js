@@ -21,6 +21,10 @@ import { NARRATOR_CONTRACT_REVISION } from '../../src/util.js';
 
 const content = await loadContent();
 const live = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/v4/live_1003.json'), 'utf8'));
+// ADAPTED (Questarchitektur): escorts are no engine family; the recording's escort contract is booked as a hunt of the
+// same name and id (a test frame for the time, rest and slip rules of this file, not a statement on escorts)
+live.listings = live.listings.map((l) => l.id !== 'quest.wolves_on_the_salt_road' ? l
+    : { ...l, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 2, unit: null, where: 'the Salt Road' }] });
 const turn = (i) => live.turns.find((t) => t.i === i);
 const GREETING = `SYSTEM INITIALIZATION COMPLETE\n${live.greeting.trim()}`;
 const QUEST = 'quest.wolves_on_the_salt_road';

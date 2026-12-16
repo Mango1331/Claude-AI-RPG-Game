@@ -74,7 +74,7 @@ import { dungeonOf, trueDungeonOf, isRoom, roomKnown, wayBetween, knownRoomNamed
 import { livingOf, establishEvents, gateCheck, entryGroup, entryCompany, gateOfferEvents, gateOfferId, gateCard, namesGate, aheadEvents, insideOf, returnStone, sealRefusal, floorAt, gatherEvents, openEncountersAt, encounterOnWay } from './living.js';
 import {
     REGISTRATION_OFFER, feeOf, openRegistration, registerEvents, rankCanon, acceptContract, completeContract, abandonContract, contractReady, objectiveText,
-    promotion, takenByOthers, postBoard, isHunt, trophyText, proofTerms, handoverTerms, goalText, openGuildManuals, contractSettlement, settlementSplit, huntTermsText,
+    promotion, postBoard, isHunt, trophyText, proofTerms, handoverTerms, goalText, openGuildManuals, contractSettlement, settlementSplit, huntTermsText,
     guildSide,
 } from './guild.js';
 import { goalState } from './objectives.js';
@@ -2919,28 +2919,24 @@ const HANDLERS = {
         }
         // Prototype C (4.3.0-c.6): Alaric's five offers are his slice of the Guild's work: other adventurers have their
         // own and take none of his; the board turns over with the day instead (below)
-        if (envx.dice && !envx.c) takenByOthers(s, content, branch, rank, envx.dice, emit);
-        // the generator's listings for this board (host.js ran it before this turn, canonical first)
+        // the engine's new notices for this board (runtime.js engineBoard, made before this turn; research 09)
         const gen = envx.board && envx.board.branch === branch && envx.board.rank === rank ? envx.board : null;
         // .287 (GPT-287-01): on a way that may pass midnight the notices he would read there are those of the day he gets
         // there, unknown before his arrival is confirmed (runtime.js boardFor asks the generator for none): no notice of the
         // day he set out, no empty board; that day's board goes up at his first turn in the hall (runtime.js arrivalBoard)
         if (ahead && !sameDay(s, ctx.auth.timeCap)) {
-            if (gen?.listings?.length) postBoard(s, content, gen, emit, { expire: true }); // today's, world stock only
+            if (gen) postBoard(s, content, gen, emit); // today's, world stock only
             return { status: 'refused', reason: 'arrival day unconfirmed', line: 'READS the board, when he reaches the Guild hall — NOT CONFIRMED: his way may end on a later day, and the notices of the day he gets there are not confirmed before his arrival is. Tell no notice, title, client, goal, reward or number of notices, and do not describe the board as empty, thin, cleared or closed; he can read it once he is there.' };
         }
-        if (gen?.listings?.length) {
-            // Prototype C (4.3.0-c.6): the first reading of a new day finds a new board; the notices nobody took came
-            // down (expired: remembered, no longer to be taken). A board that could not be renewed is not taken down
-            // .281 (ENT-344, V4): through the one way a listing leaves its board; .287: guild.js postBoard, also on the way
-            postBoard(s, content, gen, emit, { expire: !!envx.c });
-        } else if (gen?.failed) emit({ t: 'board.failed', d: { branch, rank, error: gen.failed } }); // on record for #audit
-        const listed = listingsOf(s, branch, rank).filter((q) => !envx.c || listedToday(s, q));
+        // the first reading of a day posts the day's board: the notices whose time is over come down (expired), new ones
+        // fill the gaps (guild.js postBoard; research 09 §4.4)
+        if (gen) postBoard(s, content, gen, emit);
+        const listed = listingsOf(s, branch, rank).filter((q) => listedToday(s, q));
         const when = ahead ? ', when he reaches the Guild hall' : '';
         if (!listed.length) {
-            if (gen?.failed) ctx.engineLines.push('QUESTBOARD — Heute wurden keine neuen Aufträge bestätigt. Du kannst sofort erneut lesen.');
-            ctx.boardShown = { branch, rank, failed: true };
-            return { status: 'resolved', reason: 'generator_failed', line: `READS the board${when} — BOARD RESULT UNCONFIRMED (technical generation failure): no official notices were established by this read. This is not an empty board, closure, delivery schedule or waiting requirement in the world; invent none. The player may retry reading immediately, without waiting in-game.` };
+            // the world holds no work of his rank in the hall's reach today (the engine's pool was empty): a thin board
+            ctx.boardShown = { branch, rank, listings: [] };
+            return { status: 'resolved', reason: 'board_empty', line: `READS the ${rank} board${when} — no notice of his rank hangs on it today (the engine's board: no work of this rank in the hall's reach is open). Tell a thin board; invent no contract, client or reward.` };
         }
         // .281 Etappe 12 (R1, ENT-351): notices he has not read yet (a board posted for this hall while a reply never reached
         // it) are new to him at this reading, whether the generator ran now or earlier today
@@ -2956,11 +2952,11 @@ const HANDLERS = {
         // Prototype C (4.3.0-c.6.2): only the first reading of the day's notices shows them as new to him; a later reading
         // that day shows the same ones again, not as new. .287 (QUEST-06, GPT-U26-03): new to him, not to the world – the
         // notices hang on the board from the day's posting (its arrival generation or the reading's own), reading shows them
-        const fresh = !envx.c || !!gen?.listings?.length || unread;
+        const fresh = !!gen?.offers?.length || unread;
         const presentation = envx.c
             ? 'System cards display the official catalogue once this read is confirmed. Tell the reading briefly, atmosphere and NPC reactions; do not reproduce the catalogue or repeat every title, objective, reward and risk line. Discussing an individual contract or answering requested details is allowed. Invent no other official contract; '
             : 'show exactly these, invent no other official contract; present the notices in the existing title-first readable format; ';
-        const line = `READS the ${rank} board${when} — BOARD (${presentation}${fresh ? 'these notices already hang on today\'s board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads, and do not claim, withdraw or retroactively remove any of them during this first display' : 'these are the notices posted earlier today, the same as before, nothing new: do not call them new, fresh or just posted, and do not claim, withdraw or remove any of them during this display'}):\n${envx.c ? 'REFERENCE ONLY — authoritative contract data, not a prose catalogue:\n' : ''}${rows}\nStored objectives and any verification examples are continuity memory only.`;
+        const line = `READS the ${rank} board${when} — BOARD (${presentation}${fresh ? 'these notices already hang on today\'s board, posted before this reading; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads, and do not claim, withdraw or retroactively remove any of them during this first display' : 'these are the notices he read before, the same as then, nothing new: do not call them new, fresh or just posted, and do not claim, withdraw or remove any of them during this display'}):\n${envx.c ? 'REFERENCE ONLY — authoritative contract data, not a prose catalogue:\n' : ''}${rows}\nStored objectives and any verification examples are continuity memory only.`;
         if (ahead) return { status: 'conditional', condition: 'arrive_guild_hall', line: `${line}\nIf the reply does not reach the hall, he sees none of it.` };
         // Patch 8.1 (§11): the official listings as the engine has them, in the System card (the story may word the
         // notices; their number, client, reward, Rank and goal are these)

@@ -18,7 +18,7 @@ import { renderHud, worldRows } from '../../src/hud.js';
 import { runCommands } from '../../src/commands.js';
 import { buildCatalog, extractorCatalog } from '../../src/v4/catalog.js';
 import { dungeonOf, roomsOf, linkBetween, linksAt, exitsFrom } from '../../src/v4/dungeon.js';
-import { contractReady, boardRequest, parseBoard } from '../../src/v4/guild.js';
+import { contractReady } from '../../src/v4/guild.js';
 import { materialise } from '../../src/engine.js';
 import { applyEvent } from '../../src/state.js';
 import { Dice } from '../../src/rng.js';

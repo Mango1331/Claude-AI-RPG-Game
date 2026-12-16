@@ -15,12 +15,13 @@ import { sideOf } from '../../src/v4/scene_handles.js';
 import { reconcileHudPlan } from '../../src/action_input.js';
 import * as combat from '../../src/combat.js';
 import { Dice } from '../../src/rng.js';
-import { generateBoard } from '../../src/v4/runtime.js';
+// (removed with the Board generator: generateBoard)
 import { bookBoard } from '../../src/v4/guild.js';
 import { today } from '../../src/v4/domain.js';
 import { stepFields } from '../../src/v4/movement.js';
 import { playerTurn } from '../../src/engine.js';
 import { lineBand } from '../../src/party_line.js';
+import { boardListings } from './quest_fixture.js';
 
 // N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
 const content = offeringRecover(await loadProductContent());
@@ -214,29 +215,6 @@ test('review (area 1): a TAKE of a piece in someone\'s hands is no new piece by 
     }
 });
 
-test('review (area 1): the start board\'s introductory hunt never shares a site with the fallback hunt that took the variable slot', async () => {
-    const HALL = 'loc.alderwatch.guild_hall';
-    const BOAR = (i) => ({ title: `Thin the boar sounder ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 5, qtype: 'standard', payout_gold: 120, task: `Cull three boars at Oak Wood ${i}.`, desired_end_state: `Three boars at Oak Wood ${i} are defeated.`, objectives: [{ verb: 'DEFEAT', what: 'boar', qty: 3, unit: null, where: `Oak Wood ${i}` }], proof: [], habitat: { species: 'boar', anchor: 'boar', min_level: 4, max_level: 7 } });
-    const WOLVES = { title: 'Thin the wolves at Farm 9', client: 'Farmer 9', rank: 'Novice', level: 3, qtype: 'standard', payout_gold: 80, task: 'Cull three wolves at Farm 9.', desired_end_state: 'Three wolves at Farm 9 are defeated.', objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 3, unit: null, where: 'Farm 9' }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 3 } };
-    const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
-    const RATS = { ...BOAR(3), title: 'Rats in the catacombs', level: 40, objectives: [{ verb: 'DEFEAT', what: 'rat', qty: 3, unit: null, where: 'Old Crown Catacombs, level 1' }] };
-    delete RATS.habitat;
-    const g = await campaign(content);
-    inject(g, [{ t: 'guild.registered', d: { rank: 'Novice', branch: 'loc.alderwatch', power_rank: 'F' } }]);
-    await say(g, '*I go to the Guild hall*', GO(HALL, 'I go to the Guild hall'));
-    await g.reply('He reaches the hall.', { expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [] });
-    const s = g.state();
-    const need = { branch: 'loc.alderwatch', rank: 'Novice', missing: 5, day: today(s), have: [], c: true, profile: 'count_hunt_clear_v', progression: true, minimum: 4 };
-    const board = await generateBoard(async () => JSON.stringify({ listings: [BOAR(1), BOAR(2), RATS, CLEAR], variable: null, fallback_hunt: WOLVES }), s, content, need);
-    assert.ok(board.notes?.some((n) => /introductory hunt of the start board/.test(n)), 'the start board keeps its introductory hunt');
-    const sites = board.listings.filter((l) => l.habitat).map((l) => l.objectives[0].where);
-    assert.equal(new Set(sites).size, sites.length, `until the review "Cull one wolf at Farm 9" beside "Thin the wolves at Farm 9" (${sites})`);
-    // booked: no two contracts on one population
-    const t = structuredClone(s);
-    const at = bookBoard(t, content, need, board.listings, (e) => applyEvent(t, e)).map((id) => t.quests[id].hunt?.at).filter(Boolean);
-    assert.equal(new Set(at).size, at.length);
-});
-
 test('review (area 1): a recover anchor binds by the head of its name ("seal"), not by a shared word ("brass buckle") or its description ("family ring")', async () => {
     const HALL = 'loc.alderwatch.guild_hall';
     const hunt = (i) => ({ title: `Cull the wolf at Farm ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 30, task: `Cull one wolf at Farm ${i}.`, desired_end_state: `The wolf at Farm ${i} is defeated.`, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `Farm ${i}` }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 } });
@@ -253,19 +231,19 @@ test('review (area 1): a recover anchor binds by the head of its name ("seal"), 
             inject(g, [{ t: 'guild.registered', d: { rank: 'Novice', branch: 'loc.alderwatch', power_rank: 'F' } }]);
             hero(g);
             const ask = g.llm;
-            g.llm = async (req) => (req.purpose === 'board' ? JSON.stringify({ listings: [hunt(1), hunt(2), hunt(3), CLEAR], variable: SEAL, fallback_hunt: hunt(4) }) : ask(req));
+            g.listings = boardListings({ listings: [hunt(1), hunt(2), hunt(3), CLEAR], variable: SEAL, fallback_hunt: hunt(4) });
             await say(g, '*I go to the Guild hall and read the board*', GO(HALL, 'I go to the Guild hall'), { type: 'board.read', rank: null, quote: 'read the board' });
             await g.reply('He reads the board.', { expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [] });
-            const q = Object.values(g.state().quests).find((x) => x.terms_v === 2);
+            const q = Object.values(g.state().quests).find((x) => x.terms_v === 2 && !!x.anchors?.site);
             await say(g, '*I take that contract*', { type: 'quest.accept', quest: q.id, quote: 'I take that contract' });
             await g.reply('The clerk logs it.');
-            const at = g.state().anchors[q.anchors.a1].place;
+            const at = g.state().anchors[q.anchors.site].place;
             await say(g, '*I go there*', GO(at, 'I go there'));
             await g.reply('He reaches it.', { expected: { 1: { arrived: true, at, with: null } }, deltas: [] });
-            const ref = g.state().anchors[q.anchors.a2].reserved;
+            const ref = g.state().anchors[q.anchors.thing].reserved;
             await say(g, `*I take the ${found}*`, { type: 'take', object: { new: found }, qty: null, quote: `I take the ${found}` });
             await g.reply(`He picks up a ${found} from the rubble.`, { expected: { 1: { taken: true } }, deltas: [{ seq: 1, type: 'object.new', name: found, kind: 'item', qty: 1, unit: null, holder: 'pc', for_quest: null, in: null, effect: null, equipment: null, teaches: null, anchor: ref }] });
-            assert.equal(!!g.state().anchors[q.anchors.a2].bound?.self, binds, `${found}: ${binds ? 'protection: the seal itself binds' : 'until the review the survey seal was put in his hands'}`);
+            assert.equal(!!g.state().anchors[q.anchors.thing].bound?.self, binds, `${found}: ${binds ? 'protection: the seal itself binds' : 'until the review the survey seal was put in his hands'}`);
         }
     } finally { content.rules.pulse.force = was; }
 });

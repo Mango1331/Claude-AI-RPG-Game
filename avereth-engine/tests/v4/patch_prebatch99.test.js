@@ -10,8 +10,8 @@ import { bookPurchase, pickLines } from '../../src/v4/trade.js';
 import { buildCatalog, extractorCatalog } from '../../src/v4/catalog.js';
 import { parseExtraction as parseExtractionLines } from '../../src/v4/extract.js';
 import { parseExtraction } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
-import { generateBoard, runExtraction, processReplyAny, extractionRequest } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
-import { boardNeed, HUNT_BOARD_PROFILE, boardRequest } from '../../src/v4/guild.js';
+import { runExtraction, processReplyAny, extractionRequest } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
+// (removed with the Board generator: boardNeed, HUNT_BOARD_PROFILE, boardRequest)
 import { foldChat, rec } from '../../src/host.js';
 import { Dice } from '../../src/rng.js';
 import { campaign, say } from './patch8_lib.js';

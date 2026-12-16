@@ -6,7 +6,7 @@ import { campaign } from './patch8_lib.js';
 import { applyEvent } from '../../src/state.js';
 import { resolveCommands } from '../../src/v4/commands.js';
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
-import { contractReady, completeContract, parseBoard } from '../../src/v4/guild.js';
+import { contractReady, completeContract } from '../../src/v4/guild.js';
 import { transferCargo } from '../../src/v4/delivery.js';
 
 const content = await loadProductContent();
@@ -145,27 +145,11 @@ test('F60-3 an explicit recipient role is not replaced by another institutional 
 
 const listing = what => ({ title: 'Courier test', client: 'Brenna', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 40, task: `Deliver ${what} to Brenna at Quarry Depot.`, desired_end_state: `${what} reaches Brenna at Quarry Depot.`, objectives: [{ verb: 'DELIVER', what, qty: 1, unit: null, where: 'Brenna at Quarry Depot' }], proof: [] });
 const board = (s, what) => parseBoard(JSON.stringify({ listings: [listing(what)] }), content, { c: true, rank: 'Novice', missing: 1, branch: s.scene.location, have: [] }, s);
-test('F60-4 unsupported spoken warning is refused at board validation; a written warning is physical', () => {
-    const s = scene();
-    assert.equal(board(s, 'a spoken warning about the flood').listings?.length, 0);
-    assert.equal(board(s, 'a sealed letter containing a warning').listings?.length, 1);
-});
 test('F60-4 no physical cargo always means no physical delivery, even for old abstract objectives', () => {
     for (const what of ['sealed ledger', 'a spoken warning about the flood']) {
         const s = scene(); s.objects = {}; s.quests.q.objectives[0].what = what; s.quests.q.ready = true;
         assert.equal(contractReady(s, content, s.quests.q, { c: true }).ok, false, what);
     }
-});
-test('F60-4 physical fantasy deliveries remain valid; TALK and abstract deliveries retain Legacy board semantics', () => {
-    const s = scene();
-    for (const what of ['a message crystal', 'a warning stone', 'a written warning']) {
-        assert.equal(board(s, what).listings?.length, 1, what);
-    }
-    const l = listing('a spoken warning about the flood'); l.objectives[0].verb = 'TALK';
-    assert.equal(parseBoard(JSON.stringify({ listings: [l] }), content, { c: true, rank: 'Novice', missing: 1, branch: s.scene.location, have: [] }, s).listings?.length, 0);
-    s.meta.ruleset = 1;
-    assert.equal(parseBoard(JSON.stringify({ listings: [l] }), content, { c: true, rank: 'Novice', missing: 1, branch: s.scene.location, have: [] }, s).listings?.length, 1);
-    assert.equal(board(s, 'a spoken warning about the flood').listings?.length, 1);
 });
 test('F60-5 an unbound herb crate cannot satisfy a generic crate contract', () => {
     const s = scene(); s.objects.cargo.name = 'herb crate'; s.objects.cargo.for_quests = [];

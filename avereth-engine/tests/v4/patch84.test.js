@@ -11,7 +11,7 @@ import { loadProductContent, ROOT } from '../helpers.js';
 import { foldChat, rec } from '../../src/host.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 import { groupJoiners } from '../../src/v4/group_combat.js';
-import { parseBoard, bookBoard, goalText, objectiveText, amountText } from '../../src/v4/guild.js';
+import { bookBoard, goalText, objectiveText, amountText } from '../../src/v4/guild.js';
 import { Chat4 } from './harness.js';
 import { say, outcomeOf, hero, fightAll, inject } from './patch8_lib.js';
 
@@ -175,70 +175,6 @@ function book(listings, s = structuredClone(foldChat(fx.messages, 11).state)) {
     return { p, s, quests: events.filter((e) => e.t === 'quest.created').map((e) => e.d.quest) };
 }
 const beetleListing = (more = {}) => ({ ...generated()[0], ...more });
-
-test('8.4 cull 1 (live #11): the beetle cull says four everywhere: its task ("Cull four crystal beetles …", its place, level and purpose kept), its objective, its end state, the board and the HUD; the other listings keep their words', async () => {
-    const { quests, s } = book(generated());
-    const q = quests.find((x) => x.id === BEETLES);
-    assert.equal(q.objectives.find((o) => o.verb === 'DEFEAT').qty, 4);
-    assert.equal(q.task, 'Cull four crystal beetles in the outer galleries of Glimmerdeep Grotto, level 1, so the academy\'s apprentices can resume their gathering lessons in the cleft.');
-    assert.match(q.desired_end_state, /^4 crystal beetles in the outer galleries of level 1 of Glimmerdeep Grotto defeated/);
-    assert.equal(goalText(s, content, q, { board: true }), ' (4)');
-    assert.doesNotMatch(`${q.task} ${q.desired_end_state}`, /\bsix\b|\b6\b/);
-    // the other four listings: as the generator wrote them ("two wool carts" and the dogs' own count untouched)
-    const live11 = Object.fromEntries(rec(fx.messages[11]).events.filter((e) => e.t === 'quest.created').map((e) => [e.d.quest.id, e.d.quest]));
-    for (const x of quests.filter((y) => y.id !== BEETLES)) {
-        assert.equal(x.task, live11[x.id].task, x.id);
-        assert.equal(x.desired_end_state, live11[x.id].desired_end_state, x.id);
-    }
-    // the board read through the host, then the HUD of the contract taken
-    const listings = generated().map((l, i) => ({ id: `quest.l${i}`, ...l }));
-    const g = new Chat4(content, { listings, greeting: fx.messages[0].mes });
-    g.chat = fx.messages.slice(0, 11).map((m) => structuredClone(m));
-    g.listings = listings;
-    const ask = g.llm;
-    g.llm = async (req) => (req.purpose.startsWith('plan') ? g.plans.shift() ?? null : ask(req));
-    await say(g, fx.messages[11].mes, { type: 'board.read', rank: null, quote: 'i walk over to the board and look at it' });
-    const card = (outcomeOf(g).engine_lines || []).join('\n');
-    assert.match(card, /Cull the Crystal Beetles of the Outer Grottos \(4\) · 4 kills total · .*Novice · .* · Cull four crystal beetles in the outer galleries of Glimmerdeep Grotto, level 1/);
-    assert.match(outcomeOf(g).actions[0], /\*\*Cull the Crystal Beetles of the Outer Grottos\*\* \(4\) · 4 kills total · .* — .* · Cull four crystal beetles/);
-    await g.reply('He reads the board.', { expected: {}, deltas: [] });
-    const id = Object.values(g.state().quests).find((x) => x.title === 'Cull the Crystal Beetles of the Outer Grottos').id;
-    await say(g, '*i take the Cull the Crystal Beetles quest*', { type: 'quest.accept', quest: id, quote: 'i take the Cull the Crystal Beetles quest' });
-    const t = g.state();
-    assert.equal(goalText(t, content, t.quests[id]), ' — 0/4 defeated');
-    // the job memory names the amount once (.28: "DEFEAT 4 beetles crystal beetles in the outer galleries")
-    assert.match(objectiveText(t.quests[id]), /DEFEAT 4 crystal beetles in the outer galleries at Glimmerdeep Grotto, level 1/);
-});
-
-test('8.4 cull 2: a mixed Dungeon contract keeps every obligation (8.3 replaced its end state by the kill count): the beetles and the pump; a guarding cull keeps its other outcome and only its count follows', () => {
-    const mixed = beetleListing({
-        title: 'Beetles and the Academy Pump', task: 'Kill six crystal beetles in the outer galleries of Glimmerdeep Grotto, level 1, and repair the academy\'s water pump at the vein.',
-        desired_end_state: 'Six crystal beetles of the outer galleries are dead and the academy\'s water pump runs again.',
-        objectives: [{ verb: 'DEFEAT', what: 'crystal beetles in the outer galleries', qty: 6, unit: null, where: 'Glimmerdeep Grotto, level 1' }, { verb: 'REPAIR', what: 'the academy\'s water pump', qty: null, unit: null, where: 'Glimmerdeep Grotto, level 1' }],
-    });
-    const [m] = book([mixed]).quests;
-    assert.equal(m.desired_end_state, mixed.desired_end_state, 'the pump stays in it');
-    assert.equal(m.task, mixed.task);
-    assert.deepEqual(m.objectives.map((o) => [o.verb, o.qty]), [['DEFEAT', 6], ['REPAIR', null]], 'no hunt, no count fixed by the Dungeon (as before)');
-    const guarding = beetleListing({
-        title: 'Guard the Apprentices', task: 'Cull six crystal beetles in the outer galleries of Glimmerdeep Grotto, level 1, and guard the apprentices at the vein.',
-        desired_end_state: 'Six crystal beetles are dead and the apprentices at the vein come to no harm.',
-        objectives: [{ verb: 'DEFEAT', what: 'crystal beetles in the outer galleries', qty: 6, unit: null, where: 'Glimmerdeep Grotto, level 1' }, { verb: 'DEFEND', what: 'the apprentices at the vein', qty: null, unit: null, where: 'Glimmerdeep Grotto, level 1' }],
-    });
-    const [gq] = book([guarding]).quests;
-    assert.equal(gq.objectives[0].qty, 4);
-    assert.equal(gq.desired_end_state, 'Four crystal beetles are dead and the apprentices at the vein come to no harm.', 'the count follows, the apprentices stay');
-    assert.equal(gq.task, guarding.task, 'not a pure cull: its notice keeps its words');
-});
-
-test('8.4 cull 3: only the cull\'s own count changes: "level 1", other amounts and digits stay; a count said twice is ambiguous and the task is the engine\'s plain one; digits stay digits, a capital stays', () => {
-    const task = (t) => book([beetleListing({ task: t })]).quests[0].task;
-    assert.equal(task('Cull at least 6 crystal beetles on level 1 of Glimmerdeep Grotto for the academy\'s 3 apprentices.'), 'Cull 4 crystal beetles on level 1 of Glimmerdeep Grotto for the academy\'s 3 apprentices.');
-    assert.equal(task('Six crystal beetles foul the outer galleries of Glimmerdeep Grotto, level 1: cull them.'), 'Four crystal beetles foul the outer galleries of Glimmerdeep Grotto, level 1: cull them.');
-    assert.equal(task('Cull half a dozen beetles in the outer galleries of Glimmerdeep Grotto, level 1.'), 'Cull four beetles in the outer galleries of Glimmerdeep Grotto, level 1.');
-    assert.equal(task('Cull the crystal beetles in the outer galleries of Glimmerdeep Grotto, level 1, before the academy\'s two lessons.'), 'Cull the crystal beetles in the outer galleries of Glimmerdeep Grotto, level 1, before the academy\'s two lessons.', 'no count of the kind: nothing to contradict');
-    assert.equal(task('Cull six crystal beetles in Glimmerdeep Grotto, level 1, then six more beetles at the vein.'), 'Cull 4 crystal beetles in the outer galleries on level 1 of Glimmerdeep Grotto.', 'ambiguous: the engine\'s plain task');
-});
 
 test('8.4 text 1: an amount is said once where the what names its unit; a unit of its own stays', () => {
     assert.equal(amountText({ verb: 'DEFEAT', what: 'crystal beetles in the outer galleries', qty: 4, unit: 'beetles' }), '4 crystal beetles in the outer galleries');

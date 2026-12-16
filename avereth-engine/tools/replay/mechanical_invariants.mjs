@@ -164,7 +164,9 @@ function checkEvent(E,s,e,id,{closures,guildPaid,awarded}){
         assert.ok(!s.entities[d.id]?.expired,id+' expired individual acts again');
     // .281 Etappe 3 (ENT-350): a contract to clear a level is accepted as done only by the credit its clear folded on it
     // (src/v4/living.js creditContracts), whatever the record of clears still holds
-    if(e.t==='proof.checked' && d.ok && d.mode==='dungeon_clear')assert.ok(s.quests[d.quest]?.clear_credit,id+' clear accepted without its credit');
+    // Questarchitektur: every Guild contract is a contract v2, a clear is accepted by its CLEAR objective (mode v2_full)
+    if(e.t==='proof.checked' && d.ok && (d.mode==='dungeon_clear' || (d.mode==='v2_full' && (s.quests[d.quest]?.objectives||[]).some(o=>o.block==='CLEAR'))))
+        assert.ok(s.quests[d.quest]?.clear_credit,id+' clear accepted without its credit');
     if(e.rng_to!=null)assert.ok(e.rng_to>=s.rng.n,id+' RNG');
     if(e.t==='party.member'){
         assert.ok(s.entities[d.who],id+' party identity');

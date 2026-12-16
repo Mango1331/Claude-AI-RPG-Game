@@ -15,6 +15,7 @@ import { loadProductContent, offeringRecover } from '../helpers.js';
 import { campaign, say, hero, inject, outcomeOf, GO } from './patch8_lib.js';
 import { foldChat, rec } from '../../src/host.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
+import { boardListings } from './quest_fixture.js';
 
 // N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
 const content = offeringRecover(await loadProductContent());
@@ -68,16 +69,16 @@ async function sealThere() {
     inject(g, [{ t: 'guild.registered', d: { rank: 'Novice', branch: 'loc.alderwatch', power_rank: 'F' } }]);
     hero(g);
     const ask = g.llm;
-    g.llm = async (req) => (req.purpose === 'board' ? JSON.stringify({ listings: [hunt(1), hunt(2), hunt(3), CLEAR], variable: SEAL, fallback_hunt: hunt(4) }) : ask(req));
+    g.listings = boardListings({ listings: [hunt(1), hunt(2), hunt(3), CLEAR], variable: SEAL, fallback_hunt: hunt(4) });
     await say(g, '*I go to the Guild hall and read the board*', GO(HALL, 'I go to the Guild hall'), { type: 'board.read', rank: null, quote: 'read the board' });
     await g.reply('He reads the board.', { expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [] });
-    const q = Object.values(g.state().quests).find((x) => x.terms_v === 2);
+    const q = Object.values(g.state().quests).find((x) => x.terms_v === 2 && !!x.anchors?.site);
     await say(g, '*I take that contract*', { type: 'quest.accept', quest: q.id, quote: 'I take that contract' });
     await g.reply('The clerk logs it.');
-    const at = g.state().anchors[q.anchors.a1].place;
+    const at = g.state().anchors[q.anchors.site].place;
     await say(g, '*I go there*', GO(at, 'I go there'));
     await g.reply('He reaches it.', { expected: { 1: { arrived: true, at, with: null } }, deltas: [] });
-    return { g, q: g.state().quests[q.id], at, a2: q.anchors.a2, ref: g.state().anchors[q.anchors.a2].reserved };
+    return { g, q: g.state().quests[q.id], at, a2: q.anchors.thing, ref: g.state().anchors[q.anchors.thing].reserved };
 }
 
 test('(2) E12-01/C.4 (P1): a foreign TAKE, another thing under the anchor or a shut chest never put the seal in his hands; his own TAKE of it does', async () => {

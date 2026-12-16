@@ -112,7 +112,7 @@ test('Gegenprobe C – etablierte Person und Unterkunft: Maren bei der Rückkehr
         assert.ok(bed, 'the offer stands');
         const coin = gold(g), minute = g.state().clock.minute;
         // the night ends on a new day: the day's board goes up at the hall with it (.287 QUEST-06, one generator call)
-        await only(g, ['plan', 'board'], () => say(g, 'I pay for the bed and sleep until morning.', { type: 'offer.accept', offer: bed.id, lines: [bed.lines[0].id], qty: null, quote: 'I pay for the bed' }, SLEEP()));
+        await only(g, ['plan'], () => say(g, 'I pay for the bed and sleep until morning.', { type: 'offer.accept', offer: bed.id, lines: [bed.lines[0].id], qty: null, quote: 'I pay for the bed' }, SLEEP()));
         assert.deepEqual(lastUser(g).events.findLast((e) => e.t === 'outcome.recorded').d.outcome.resolutions.map((r) => [r.type, r.status]), [['offer.accept', 'resolved'], ['activity', 'resolved']]);
         assert.equal(gold(g), coin - 4);
         assert.ok(g.state().clock.minute > minute + 600, 'the night passes');
@@ -281,8 +281,8 @@ test('Gegenprobe F – Dungeon und Questobjekt: Ebene 1 der Katakomben geräumt,
         // out and to the tally hut: REACH latched; the seal found there (its anchor), then taken by his own choice
         await act(g, 'I climb back out of the catacombs.', GO(CATA, 'I climb back out'));
         await answer(g, 'He climbs back up into the ruined chapel.');
-        const hut = g.state().anchors[seal.anchors.a1].place;
-        const ref = g.state().anchors[seal.anchors.a2].reserved;
+        const hut = g.state().anchors[seal.anchors.site].place;
+        const ref = g.state().anchors[seal.anchors.thing].reserved;
         await act(g, 'I walk to the collapsed tally hut.', GO(hut, 'I walk to the collapsed tally hut'));
         await answer(g, 'He reaches the collapsed tally hut; beams lie across the floor, and under them glints brass.', OBJECT({ ref: 'seal', name: 'brass survey seal', at: hut, anchor: ref }));
         assert.equal(g.state().quests[seal.id].latched.o1.at, hut);

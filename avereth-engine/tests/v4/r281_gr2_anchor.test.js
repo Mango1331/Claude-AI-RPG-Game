@@ -27,6 +27,7 @@ import * as Guild from '../../src/v4/guild.js';
 import * as Validate from '../../src/validate.js';
 import { engineAt } from '../../tools/replay/replay.mjs';
 import * as Pruefer from '../../tools/replay/mechanical_invariants.mjs';
+import { boardListings } from './quest_fixture.js';
 
 // N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
 const content = offeringRecover(await loadProductContent());
@@ -63,7 +64,7 @@ async function member(answer) {
     g.from = g.chat.length - 1;
     g.boardAnswer = answer;
     const ask = g.llm;
-    g.llm = async (req) => (req.purpose === 'board' ? JSON.stringify(g.boardAnswer) : ask(req));
+    Object.defineProperty(g, 'listings', { get: () => boardListings(g.boardAnswer), configurable: true });
     return g;
 }
 const readBoard = (g) => say(g, '*I go to the Guild hall and read the board*', GO(HALL, 'I go to the Guild hall'), { type: 'board.read', rank: null, quote: 'read the board' });
@@ -76,10 +77,10 @@ async function takenAndThere(g, title) {
     const q = v2Of(g, title);
     await say(g, '*I take that contract*', { type: 'quest.accept', quest: q.id, quote: 'I take that contract' });
     await g.reply('The clerk logs it.');
-    const at = g.state().anchors[q.anchors.a1].place;
+    const at = g.state().anchors[q.anchors.site].place;
     await say(g, '*I go there*', GO(at, 'I go there'));
     await g.reply('He reaches it.', { expected: { 1: { arrived: true, at, with: null } }, deltas: [] });
-    return { q: g.state().quests[q.id], at, ref: g.state().anchors[q.anchors.a2].reserved };
+    return { q: g.state().quests[q.id], at, ref: g.state().anchors[q.anchors.thing].reserved };
 }
 /** He finds the thing where he stands (the extractor's typed field) and picks it up. */
 async function foundAndTaken(g, name, ref) {
@@ -152,7 +153,7 @@ test('Nr. 4 (§6.3, GPT-FG-01, O2-B): the thing is bound only where he finds it:
     await withForce(QUIET, async () => {
         const g = await member(board(SWORD));
         const { q, at, ref } = await takenAndThere(g, SWORD.title);
-        const a2 = q.anchors.a2;
+        const a2 = q.anchors.thing;
         // the story says it lies at the Guild hall in town: no find of his (until Gruppe 2: bound there)
         await say(g, '*I ask around about the sword*');
         const far = await g.reply('A carter says the sword was taken to the Guild hall in town.', { expected: {}, deltas: [{ seq: 1, type: 'object.new', name: 'the miller\'s heirloom sword', ...OBJ, holder: HALL, anchor: ref }] });
@@ -201,7 +202,7 @@ test('Nr. 5 (§8.4, §5.3; ENT-174, ENT-117): a new notice of a thing the Guild 
         await g.reply('He reads the board.');
         s = g.state();
         const posted = Object.values(s.quests).filter((x) => x.status === 'listed' && x.source?.listed?.day === today(s));
-        assert.ok(!posted.some((x) => x.terms_v === 2), `until Gruppe 2: ${posted.filter((x) => x.terms_v === 2).map((x) => `${x.id} → ${x.anchors.a2}`).join(', ')}`);
+        assert.ok(!posted.some((x) => x.terms_v === 2 && !!x.anchors?.site), `until Gruppe 2: ${posted.filter((x) => x.terms_v === 2 && !!x.anchors?.site).map((x) => `${x.id} → ${x.anchors.thing}`).join(', ')}`);
         assert.ok(posted.some((x) => x.title === 'Cull the wolf at Farm 4'), 'the slot takes the fallback hunt of the same answer');
         whole(g, 'r281_gr2_repost');
         // the check itself: with the Guild, gone for good: refused; with another or lying somewhere: the same anchor again
@@ -211,7 +212,7 @@ test('Nr. 5 (§8.4, §5.3; ENT-174, ENT-117): a new notice of a thing the Guild 
         assert.match(why({ consumed: 'fire' }), /brass survey seal is gone for good: it cannot be recovered again/);
         const npc = Object.keys(s.entities).find((id) => id !== 'pc');
         assert.equal(why({ entity: npc }), null, 'sold or given away: he may get it back (GPT-D-02)');
-        assert.equal(why({ loc: s.anchors[q.anchors.a1].place }), null);
+        assert.equal(why({ loc: s.anchors[q.anchors.site].place }), null);
     });
 });
 
@@ -228,7 +229,7 @@ test('Nr. 7 (ENT-351, §4, §6.2): a listing he takes without having read it is 
         const farm1 = Object.values(s.quests).find((x) => x.title === 'Cull the wolf at Farm 1');
         const stone = v2Of(g, STONE.title);
         const farm2 = Object.values(s.quests).find((x) => x.title === 'Cull the wolf at Farm 2');
-        const site = s.anchors[stone.anchors.a1].place;
+        const site = s.anchors[stone.anchors.site].place;
         for (const [x, at] of [[farm1, farm1.hunt.at], [stone, site], [farm2, farm2.hunt.at]]) assert.deepEqual([!!x.shown, s.places[at].known], [false, 'unknown']);
         // at the hall he names two of them at the desk without reading the board
         for (const [x, at] of [[farm1, farm1.hunt.at], [stone, site]]) {

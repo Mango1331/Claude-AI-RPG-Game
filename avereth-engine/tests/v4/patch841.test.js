@@ -11,7 +11,7 @@ import path from 'node:path';
 import { loadProductContent, ROOT } from '../helpers.js';
 import { foldChat, rec } from '../../src/host.js';
 import { spendsStatPoints } from '../../src/commands.js';
-import { parseBoard, boardRequest, BOARD_VERSION } from '../../src/v4/guild.js';
+import { BOARD_VERSION } from '../../src/v4/guild.js';
 import { trueDungeonOf } from '../../src/v4/dungeon.js';
 import { Chat4 } from './harness.js';
 import { say, outcomeOf, linesOf, slotDelta, ahead } from './patch8_lib.js';
@@ -146,26 +146,4 @@ test('8.4.1 dungeon 4: outside a Living Dungeon the story still brings creatures
     ] });
     assert.ok(!r.record.events.some((e) => e.t === 'delta.rejected' && e.d.rule === 'dungeon_foe'));
     assert.ok(Object.values(g.state().entities).some((e) => e.kind === 'creature' && e.species === 'grey wolf'));
-});
-
-// ------------------------------------------------------------------------------------------------ D. the board's words
-test('8.4.1 board: a clearance of a level is titled by clearing, never "Cull"; a numbered cull and other work keep their titles', () => {
-    const NEED = { branch: 'loc.alderwatch', rank: 'Novice', missing: 5, day: 1, have: [], c: true };
-    const listings = rec(fx.messages[9]).events.filter((e) => e.t === 'quest.created').map((e) => e.d.quest).map((q) => ({
-        title: q.title, client: q.client, rank: q.rank, level: q.level, qtype: q.qtype, payout_gold: q.payout_gold, task: q.task, desired_end_state: q.desired_end_state,
-        objectives: q.objectives.map(({ id, status, ...o }) => o), proof: q.proof.map(({ id, ...p }) => p),
-    }));
-    assert.equal(listings[0].title, 'Cull the Burial Gallery Skeletons', 'as the live board wrote it');
-    const p = parseBoard(JSON.stringify({ listings }), content, NEED, structuredClone(foldChat(fx.messages, 9).state));
-    assert.deepEqual(p.listings.map((l) => l.title), ['Clear the Burial Gallery Skeletons', 'Thin the Millpond Snappers', 'Shepherd the Dyers\' Cart', 'Medicine for the Quarry Camp', 'Drive Off the Coop Raiders']);
-    assert.equal(p.listings[0].dungeon, CATA);
-    // a numbered cull in the Dungeon keeps "Cull"
-    const cull = { ...listings[0], task: 'Cull four restless skeletons on level 1 of the Old Crown Catacombs.', desired_end_state: 'Four restless skeletons of level 1 of the Old Crown Catacombs are defeated.', objectives: listings[0].objectives.map((o) => (o.verb === 'DEFEAT' ? { ...o, qty: 4, unit: 'skeletons' } : o)) };
-    const q = parseBoard(JSON.stringify({ listings: [cull] }), content, { ...NEED, missing: 1 }, structuredClone(foldChat(fx.messages, 9).state));
-    assert.equal(q.listings[0]?.title ?? q.refused?.[0]?.title, 'Cull the Burial Gallery Skeletons');
-    const req = boardRequest(foldChat(fx.messages, 9).state, content, NEED);
-    assert.match(req.messages[0].content, /a clearance is titled by what is cleared \("Clear …", "Purge …", "Secure …"\), never "Cull" or "Thin"/);
-    // .281 Etappe 12 Teil B (D1a; Fachplan D §5, ENT-117): the variable slot changed the board prompt once (board-5.6); the
-    // clearance title rule above is the same text
-    assert.equal(BOARD_VERSION, 'board-5.9'); // .282 K3 (S14): the start board's intro line; .287 A3: no task or end state asked of a counted board User29 P31/P32: board-5.9 (recently completed work, shortened habitat copy).
 });

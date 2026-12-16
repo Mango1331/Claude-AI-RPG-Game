@@ -17,6 +17,7 @@ import * as Guild from '../../src/v4/guild.js';
 import * as Validate from '../../src/validate.js';
 import { engineAt } from '../../tools/replay/replay.mjs';
 import * as Pruefer from '../../tools/replay/mechanical_invariants.mjs';
+import { boardListings } from './quest_fixture.js';
 
 // N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
 const content = offeringRecover(await loadProductContent());
@@ -51,8 +52,9 @@ async function newCampaign() {
     const ask = g.llm;
     g.llm = async (req) => {
         g.asked[req.purpose] = (g.asked[req.purpose] || 0) + 1;
-        return req.purpose === 'board' ? JSON.stringify(BOARD) : ask(req);
+        return ask(req);
     };
+    g.listings = boardListings(BOARD);
     g.turns = { say: 0, reply: 0 };
     const reply = g.reply.bind(g);
     g.reply = (...a) => { g.turns.reply++; return reply(...a); };
@@ -84,19 +86,19 @@ test('T16 (D1a acceptance): a new campaign reads the board, takes the contract v
         const posted = g.chat.length - 1;
         await atHall(g, 'He reads the board.');
         let s = g.state();
-        let q = Object.values(s.quests).find((x) => x.terms_v === 2);
+        let q = Object.values(s.quests).find((x) => x.terms_v === 2 && !!x.anchors?.site);
         const listed = Object.values(s.quests).filter((x) => x.status === 'listed' && x.kind === 'guild_contract');
         assert.equal(listed.length, 5, 'T01: three hunts, the clearance and the variable contract');
-        assert.deepEqual(listed.filter((x) => x.terms_v === 2).map((x) => [x.title, x.family]), [['The Lost Survey Seal', 'recover']]);
+        assert.deepEqual(listed.filter((x) => x.terms_v === 2 && !!x.anchors?.site).map((x) => [x.title, x.family]), [['The Lost Survey Seal', 'recover']]);
         assert.ok(!listed.some((x) => x.title === 'Cull the wolf at Farm 4'), 'the fallback hunt only for an invalid slot');
         assert.equal(g.asked.board, 1, 'one board call');
         // the anchors: one stock, the site of kind "site" (the type of a place anchor), the thing only a reserved identity
-        const a1 = s.anchors[q.anchors.a1], a2 = s.anchors[q.anchors.a2];
+        const a1 = s.anchors[q.anchors.site], a2 = s.anchors[q.anchors.thing];
         assert.equal(a1.kind, A.SITE);
         assert.equal(A.SITE, 'site');
         assert.equal(a2.kind, 'object');
         const ref = a2.reserved;
-        assert.equal(ref, `obj.q.${q.id.replace(/^quest\./, '')}.a2`);
+        assert.equal(ref, `obj.q.${q.id.replace(/^quest\./, '')}.thing`);
         assert.ok(!s.objects[ref], 'a reserved identity is no thing of the world');
         const at = a1.place;
         const ev = eventsOf(g, posted);
@@ -201,7 +203,7 @@ test('T16 (D1a acceptance): a new campaign reads the board, takes the contract v
         whole(g, 'r281_d1a_acceptance');
 
         // ---- 8. the cost (T17): one board call; the planner once per message, the extractor once per reply
-        assert.deepEqual(Object.keys(g.asked).sort(), ['board', 'extract', 'plan']);
+        assert.deepEqual(Object.keys(g.asked).sort(), ['extract', 'plan']);
         assert.equal(g.asked.board, 1);
         assert.equal(g.asked.plan, g.turns.say, 'no repair, no second planner call');
         assert.equal(g.asked.extract, g.turns.reply, 'no second extractor call');

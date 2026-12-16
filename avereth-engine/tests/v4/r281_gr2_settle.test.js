@@ -31,6 +31,7 @@ import { questsModel } from '../../src/ui/model/panes.js';
 import { questsHtml } from '../../src/ui/view/hub.js';
 import { engineAt } from '../../tools/replay/replay.mjs';
 import * as Pruefer from '../../tools/replay/mechanical_invariants.mjs';
+import { boardListings } from './quest_fixture.js';
 
 // N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
 const content = offeringRecover(await loadProductContent());
@@ -124,7 +125,7 @@ async function member() {
     hero(g);
     g.from = g.chat.length - 1;
     const ask = g.llm;
-    g.llm = async (req) => (req.purpose === 'board' ? JSON.stringify({ listings: [hunt(1), hunt(2), hunt(3), CLEAR], variable: SEAL, fallback_hunt: hunt(4) }) : ask(req));
+    g.listings = boardListings({ listings: [hunt(1), hunt(2), hunt(3), CLEAR], variable: SEAL, fallback_hunt: hunt(4) });
     return g;
 }
 const atHall = (g, prose = 'He reads the board.') => g.reply(prose, { expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [] });
@@ -132,13 +133,13 @@ const atHall = (g, prose = 'He reads the board.') => g.reply(prose, { expected: 
 async function takenAndThere(g) {
     await say(g, '*I go to the Guild hall and read the board*', GO(HALL, 'I go to the Guild hall'), { type: 'board.read', rank: null, quote: 'read the board' });
     await atHall(g);
-    const q = Object.values(g.state().quests).find((x) => x.terms_v === 2);
+    const q = Object.values(g.state().quests).find((x) => x.terms_v === 2 && !!x.anchors?.site);
     await say(g, '*I take that contract*', { type: 'quest.accept', quest: q.id, quote: 'I take that contract' });
     await g.reply('The clerk logs it.');
-    const at = g.state().anchors[q.anchors.a1].place;
+    const at = g.state().anchors[q.anchors.site].place;
     await say(g, '*I go to the collapsed tally hut*', GO(at, 'I go to the collapsed tally hut'));
     await g.reply('He reaches the hut.', { expected: { 1: { arrived: true, at, with: null } }, deltas: [] });
-    return { q: g.state().quests[q.id], ref: `obj.q.${q.id.replace(/^quest\./, '')}.a2` };
+    return { q: g.state().quests[q.id], ref: `obj.q.${q.id.replace(/^quest\./, '')}.thing` };
 }
 const turnIn = (q, more = {}) => ({ type: 'quest.turn_in', quest: q.id, quote: 'I turn in the seal contract', ...more });
 const coinOf = (g) => g.state().entities.pc.sheet.gold;

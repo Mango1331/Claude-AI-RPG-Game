@@ -23,8 +23,8 @@ import zlib from 'node:zlib';
 import { content, playTurn, archivedAnswers, bare, scripted } from '../helpers/movement_chain.js';
 import { campaign, say, inject, outcomeOf, GO } from './patch8_lib.js';
 import { foldChat, rec } from '../../src/host.js';
-import { prepareGenerationAsync, onEditedV4, arrivalBoard, boardFor, generateBoard } from '../../src/v4/runtime.js';
-import { boardRequest, parseBoard } from '../../src/v4/guild.js';
+import { prepareGenerationAsync, onEditedV4, arrivalBoard, boardFor } from '../../src/v4/runtime.js';
+// (removed with the Board generator: boardRequest, parseBoard)
 import { today, boardKey } from '../../src/v4/domain.js';
 import { areaChat } from '../helpers/area_model.js';
 import { offeringRecover } from '../helpers.js';
@@ -120,24 +120,6 @@ test('A1/A2 as played (U26 M5–M13): the HUD journey posts the board before the
     assert.deepEqual(foldChat(JSON.parse(JSON.stringify(t13.chat))).state, s);
 });
 
-test('A2: habitat copies of the hunting site and an empty or repeated species_id are dropped; another site, species id or field still refuses (U26 M11, until d847e975)', async () => {
-    const s = foldChat(F5).state; // ADAPTED (Arch-P3, area model): F5
-    const need = arrivalBoard(s, content, { auth: { gos: [{ seq: 1, to: 'loc.ashbridge.guild_hall', hall: true }], timeCap: 120 } });
-    assert.ok(need);
-    const original = json(answer(15));
-    const habitats = original.listings.map((l) => l.habitat).filter(Boolean);
-    assert.ok(habitats.some((h) => 'where' in h || 'species_id' in h), 'the archived answer carries the copies');
-    const parsed = parseBoard(answer(15), content, need, s);
-    assert.deepEqual(parsed.errors || [], [], 'until d847e975: the whole answer refused for habitat.where/species_id');
-    assert.equal(parsed.listings.length, 4);
-    assert.deepEqual(parsed.refused.map((x) => x.why), ['introductory habitat needs a weak ordinary level-1 individual (max HP 35, ATK 10)'], 'its real error is still found (the fallback hunt takes its place)');
-    const change = (fn) => { const a = structuredClone(original); fn(a.listings.find((l) => l.habitat && 'where' in l.habitat).habitat, a); return JSON.stringify(a); };
-    const refused = (text) => parseBoard(text, content, need, s);
-    assert.equal(refused(change((h) => { h.where = 'the far side of the river'; })).listings, null, 'another site is no copy');
-    assert.equal(refused(change((h) => { h.species_id = 'mon.something_else'; })).listings, null, 'another species id is no copy');
-    assert.equal(refused(change((h) => { h.colour = 'grey'; })).listings, null, 'any other field still refuses');
-});
-
 test('A2 (User24 M11): the board answer refused for real errors still gets its one repair, now for those errors, and books as before (until d847e975: the repair named only the habitat copies)', async () => {
     const chat = U24.slice(0, 12).map((m, i) => (i === 11 ? bare(m) : m));
     const p = scripted([...archivedAnswers(U24[11]).filter((a) => a.purpose === 'plan'), ...U24B.answers]);
@@ -150,26 +132,6 @@ test('A2 (User24 M11): the board answer refused for real errors still gets its o
     assert.match(why, /habitat level window must be 1-1, 1-3, 4-7, 8-11 or 12-14/);
     assert.doesNotMatch(why, /additional propert|species_id|habitat\.where/i);
     assert.deepEqual(titles(rec(chat[11])), titles(rec(U24[11])), 'the same four notices as played');
-});
-
-// ------------------------------------------------------------------------------------------------ A3
-test('A3: a counted board is not asked for task and end state; an answer without them books the same quests (V3)', async () => {
-    const s = foldChat(F.chat, 5).state;
-    const need = arrivalBoard(s, content, { auth: { gos: [{ seq: 1, to: 'loc.ashbridge.guild_hall', hall: true }], timeCap: 120 } });
-    const req = boardRequest(s, content, need).messages.map((m) => m.content).join('\n');
-    assert.match(req, /- The engine writes the task and end state of each listing in "listings" and of the fallback hunt from its objectives: write neither there/);
-    assert.match(req, /- The variable contract keeps its own task and desired_end_state \(its shape below\)\./);
-    assert.match(req, /\{"listings": \[\{"title": "\.\.\.", "client": "\.\.\.", "rank": "\.\.\.", "level": 1, "qtype": "\.\.\.", "payout_gold": 0, "objectives": \[\.\.\.\]/, 'until d847e975: task and desired_end_state asked of every listing');
-    assert.doesNotMatch(req, /desired_end_state is the single semantic completion gate/);
-    assert.match(req, /"variable": \{"family": .*"task": "\.\.\.", "desired_end_state": "\.\.\."/, 'the variable contract keeps its own');
-    // the archived answer with and without the listings' task and end state: the same quests
-    const lean = json(answer(15));
-    for (const l of [...lean.listings, lean.fallback_hunt].filter(Boolean)) { delete l.task; delete l.desired_end_state; }
-    const play = async (text) => rec((await playTurn(F.chat.slice(0, 5), F.chat[5], F.chat[6], { plan: [{ purpose: 'board', content: text }] })).chat[5]);
-    const quests = (r) => r.events.filter((e) => e.t === 'quest.created').map((e) => e.d.quest);
-    const [a, b] = [await play(answer(15)), await play(JSON.stringify(lean))];
-    assert.deepEqual(quests(b), quests(a));
-    assert.ok(JSON.stringify(lean).length < answer(15).length * 0.85, 'the answer is shorter');
 });
 
 // ------------------------------------------------------------------------------------------------ A1 paths and cases

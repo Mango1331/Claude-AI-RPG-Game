@@ -45,7 +45,7 @@ test('typed role is independent of display where and survives JSON',()=>{
 });
 
 import fs from 'node:fs';
-import { parseBoard, bookBoard } from '../../src/v4/guild.js';
+import { bookBoard } from '../../src/v4/guild.js';
 import { transferCargo } from '../../src/v4/delivery.js';
 // Package C (.132): original answers predate the population contract; the documented conversion (tools/replay/contract_c.mjs)
 import { contractValue } from '../../tools/replay/contract_c.mjs';
@@ -57,25 +57,6 @@ test('original E146: six-body path becomes exactly three distant slot identities
  const created=r.events.filter(e=>e.t==='entity.created' && e.d.entity.kind==='creature').map(e=>e.d.entity.id);
  assert.equal(created.length,3); assert.ok(created.every(id=>r.state.entities[id].slot && !r.state.scene.present.includes(id)));
  assert.equal(r.events.filter(e=>e.t==='dungeon.slot' && e.d.set.entities).length,1);
-});
-for(const [i,b] of boards.entries()) test(`original board ${i}: field-specific repair and typed publication to receipt`,()=>{
- const bad=parseBoard(b,content,need,original.state); assert.equal(bad.refused.length,2);
- assert.ok(bad.refused.every(x=>x.why.includes('separator')));
- const answer=JSON.parse(b);
- for(const l of answer.listings) for(const o of l.objectives) if(o.verb==='DELIVER') {
-  o.delivery={v:1,mode:'give',recipient_kind:'role',recipient:'granary keeper',place:'Receiving Shed'};
- }
- const parsed=parseBoard(JSON.stringify(answer),content,need,original.state);assert.equal(parsed.listings.length,5);
- const s=structuredClone(base),events=[],emit=e=>{events.push(e);applyEvent(s,e);};
- bookBoard(s,content,need,parsed.listings,emit);
- const q=Object.values(s.quests).find(q=>q.objectives.some(o=>o.verb==='DELIVER'));q.status='active';const o=q.objectives[0];
- s.places.shed={id:'shed',name:'Receiving Shed',kind:'interior'};s.scene.at='shed';s.scene.present=['npc.keeper'];
- s.entities['npc.keeper']={id:'npc.keeper',kind:'npc',name:'Odell',descriptors:['granary keeper'],status:'alive'};
- s.objects.cargo={id:'cargo',kind:'item',name:o.what,qty:o.qty,holder:{entity:'pc'},for_quests:[q.id]};
- transferCargo(s,content,emit,s.objects.cargo,{entity:'npc.keeper'},o.qty,1);
- assert.equal(q.deliveries.length,1);assert.equal(q.deliveries[0].qty,o.qty);
- const replay=structuredClone(base);for(const e of events.filter(e=>e.t==='quest.created'))applyEvent(replay,JSON.parse(JSON.stringify(e)));
- assert.deepEqual(replay.quests[q.id].objectives[0].delivery,o.delivery);
 });
 test('typed delivery: parent, wrong role and floor drop cannot replace exact receiver',()=>{
  const {s,q,o}=delivery('granary keeper');o.delivery.recipient_kind='role';

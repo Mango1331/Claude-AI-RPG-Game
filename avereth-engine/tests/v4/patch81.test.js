@@ -11,7 +11,7 @@ import { foldChat, rec, turnBlock } from '../../src/host.js';
 import { prepareGenerationAsync, runExtraction } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { worldPanel } from '../../src/display.js';
 import { hudRows, gateCard, gateState, gateCheck, floorText, renewText, cullPopulation, waiverOf } from '../../src/v4/living.js';
-import { parseBoard, bookBoard, defeatTally, goalText } from '../../src/v4/guild.js';
+import { bookBoard, defeatTally, goalText } from '../../src/v4/guild.js';
 import { groupJoiners } from '../../src/v4/group_combat.js';
 import { extractorCatalog } from '../../src/v4/catalog.js';
 import { playerTurn } from '../../src/engine.js';

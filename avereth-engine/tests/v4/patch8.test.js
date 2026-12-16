@@ -11,7 +11,7 @@ import { worldRows } from '../../src/hud.js';
 import { buildContext } from '../../src/context.js';
 import { extractorCatalog } from '../../src/v4/catalog.js';
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
-import { contractReady, goalText, parseBoard, bookBoard } from '../../src/v4/guild.js';
+import { contractReady, goalText, bookBoard } from '../../src/v4/guild.js';
 import { applyEvent } from '../../src/state.js';
 import { resolved, occupancy, spansFor, establishEvents } from '../../src/v4/living.js';
 import { Chat4 } from './harness.js';

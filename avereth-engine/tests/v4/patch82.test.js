@@ -9,7 +9,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { loadContent, ROOT } from '../helpers.js';
 import { foldChat, rec, foldStats } from '../../src/host.js';
-import { prepareGenerationAsync, processReplyAny, runExtraction, pendingExtraction, generateBoard, callMeta, perfSummary, extractionRequest, EMPTY_REPLY_NOTICE } from '../../src/v4/runtime.js';
+import { prepareGenerationAsync, processReplyAny, runExtraction, pendingExtraction, callMeta, perfSummary, extractionRequest, EMPTY_REPLY_NOTICE } from '../../src/v4/runtime.js';
 import { Chat4 } from './harness.js';
 import { lastUser } from './patch8_lib.js';
 import { prepare, extractorRequests, pendingChat, variantBody, schedule, judge, measures, summarize, summaryText, rebuiltIdentical, dryRun, CONCISE, VARIANTS } from '../../tools/bench_extract.mjs';
@@ -104,15 +104,6 @@ test('8.2 telemetry 3: the extractor\'s calls, their ends and tokens are on the 
     // the status line reads the same records
     const line = perfSummary(g.chat);
     assert.equal(line, null, 'the live run\'s player message (build .26) has no perf yet: no line, no guess');
-});
-
-test('8.2 telemetry 4: the Board generator\'s calls are kept with its result; a failed board says how both attempts ended', async () => {
-    const before = foldChat(fx.messages.slice(0, 11)).state;
-    const need = { branch: 'loc.glassmere', rank: 'Novice', missing: 5, day: 1, have: [], c: true };
-    const llm = async () => ({ content: 'The board is empty today.', finish_reason: 'stop', usage: usage(1817, 0, 40) });
-    const b = await generateBoard(llm, before, content, need);
-    assert.ok(b.failed);
-    assert.deepEqual(b.calls.map((c) => [c.purpose, c.finish, c.prompt]), [['board', 'stop', 1817], ['board', 'stop', 1817]]);
 });
 
 // Arch-Paket 4 (§13.7.4): adapted expectation – two calls (primary + emergency retry) instead of three, marked as the

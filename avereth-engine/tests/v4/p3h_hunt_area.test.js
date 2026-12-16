@@ -21,7 +21,7 @@ import { campaign } from './patch8_lib.js';
 import { applyEvent } from '../../src/state.js';
 import { setFactEvents } from '../../src/knowledge.js';
 import { Dice } from '../../src/rng.js';
-import { defeatTally, huntGround, bookBoard } from '../../src/v4/guild.js';
+import { defeatTally, bookBoard } from '../../src/v4/guild.js';
 import { today } from '../../src/v4/domain.js';
 import { populationsOf, populationOf, habitatOf } from '../../src/v4/population.js';
 import { findIndividual, quarryTrail } from '../../src/v4/quarry.js';
@@ -176,56 +176,10 @@ const reach = (name, parent) => ({ family: 'reach', title: 'The Toll House Ledge
     task: 'Go to the toll house by the river and see whether its ledger is still kept.', desired_end_state: 'Someone of the Guild has been at the toll house.',
     anchors: [{ key: 'a1', kind: 'site', name, parent, desc: null, scope: null }], objectives: [{ id: 'o1', block: 'REACH', anchor: 'a1' }], partial: null });
 
-test('P3-H toll-house probe (contract site): an explicitly named parent wins over a similarly named place elsewhere', () => {
-    const s = tollHouse();
-    const need = { ...GLASSMERE, day: today(s) };
-    for (const name of ['the stone toll house by the river', 'the toll house by the river']) {
-        const r = terms.variableListingWhy(s, content, need, reach(name, 'loc.glassmere'));
-        assert.equal(r.why, null, name);
-        const site = r.plan.sites.a1;
-        assert.notEqual(site.place, 'loc.asterhall.toll_house', name);
-        assert.equal(site.fresh?.parent, 'loc.glassmere', `${name}: a new place under Glassmere`);
-    }
-    // without a parent the known place of the land is that place (no second one of its name)
-    assert.equal(terms.variableListingWhy(s, content, need, reach('the toll house by the river', null)).plan.sites.a1.place, 'loc.asterhall.toll_house');
-});
-
-test('P3-H toll-house probe (hunting ground): the parent a notice names bounds the place it hunts at', () => {
-    const s = tollHouse();
-    const need = { ...GLASSMERE, day: today(s) };
-    const named = huntGround(s, need, 'the toll house by the river, Glassmere');
-    assert.equal(named.why, undefined);
-    assert.notEqual(named.at, 'loc.asterhall.toll_house');
-    assert.match(named.area, /^loc\.glassmere/, 'an area of Glassmere');
-    const near = huntGround(s, need, 'the toll house by the river near Glassmere');
-    assert.notEqual(near.at, 'loc.asterhall.toll_house');
-    assert.match(near.area, /^loc\.glassmere/);
-    // the place's own name alone: the known toll house of Asterhall, hunted in its town's countryside
-    const known = huntGround(s, need, 'the toll house by the river');
-    assert.deepEqual([known.at, known.area], ['loc.asterhall.toll_house', 'loc.asterhall.umland']);
-});
-
 // ------------------------------------------------------------------------------------------------ the board
 const listing = (title, species, where, levels = [4, 7]) => ({ title, client: 'Farmers', rank: 'Novice', level: levels[0], qtype: 'standard', payout_gold: 60,
     desired_end_state: `The ${species}s are thinned.`, objectives: [{ verb: 'DEFEAT', what: `${species}s`, qty: 3, unit: null, where }], proof: [],
     habitat: { species, anchor: species === 'wolf' ? 'wolf' : 'boar', min_level: levels[0], max_level: levels[1], life_stage: 'adult' } });
-
-test('P3-H board: a new hunting ground is an area of its own in the countryside; one population per species there', () => {
-    const s = structuredClone(START);
-    const need = { branch: 'loc.alderwatch', rank: 'Novice', missing: 5, day: today(s), have: [], c: true, progression: true, minimum: 4 };
-    const events = [];
-    const ids = bookBoard(s, content, need, [listing('Boars of the Long Copse', 'wild boar', 'the Long Copse near Alderwatch'), listing('More Boars', 'wild boar', 'the Long Copse near Alderwatch'), listing('Wolves of the Copse', 'wolf', 'the Long Copse near Alderwatch')], (e) => { events.push(e); applyEvent(s, e); });
-    assert.equal(ids.length, 3);
-    const created = events.filter((e) => e.t === 'place.created').map((e) => e.d.place);
-    assert.equal(created.length, 1, 'one place for the three notices');
-    const copse = created[0];
-    assert.deepEqual([copse.kind, copse.parent, copse.population], ['wilderness', AREA, undefined]);
-    assert.deepEqual(populationsOf(s, copse.id).map((p) => p.species), ['wild boar', 'wolf'], 'one population per species');
-    for (const id of ids) assert.equal(s.quests[id].hunt.area, copse.id);
-    assert.deepEqual(s.quests[ids[0]].hunt, { at: copse.id, area: copse.id, species: 'wild boar', anchor: 'boar', age: 'adult', levels: [4, 7] });
-    // a site of a hunting area is that area's ground: the notice for it hunts the area's population
-    assert.equal(habitatOf(s, copse.id), copse.id);
-});
 
 // ------------------------------------------------------------------------------------------------ the quarry
 test('P3-H quarry: the animal his search finds is the engine\'s, of the area and of the contract\'s life stage', () => {

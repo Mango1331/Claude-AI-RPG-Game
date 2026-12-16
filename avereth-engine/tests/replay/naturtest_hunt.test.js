@@ -14,7 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { engineAt } from '../../tools/replay/replay.mjs';
 import { loadNaturtest, replayTurn } from '../../tools/replay/naturtest.mjs';
-import { defeatTally, huntGround, huntAllocation } from '../../src/v4/guild.js';
+import { defeatTally, huntAllocation } from '../../src/v4/guild.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const E = await engineAt(path.resolve(root));

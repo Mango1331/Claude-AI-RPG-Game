@@ -62,8 +62,10 @@ test('full cover, another band, insufficient MP and active encounter do not drag
 test('reported hunt danger separates four total kills from the visible six-boar group', () => {
     // ADAPTED MOCK (Arch-P3): the recorded hunt predates areas; carried over (tests/helpers/area_model.js)
     const s = withAreas(structuredClone(f.warrior.before)), q = s.quests['quest.thin_the_boar_sounder_in_the_tallowwood'];
+    // ADAPTED (Questarchitektur): every Guild contract is a contract v2; the recorded hunt in its shape (blocks)
+    Object.assign(q, { terms_v: 2, objectives: q.objectives.map((o, i) => ({ id: `o${i + 1}`, block: o.verb, ...o })) });
     const text = goalText(s, content, q, { board: true, danger: true });
-    assert.match(text, /4 kills? total/i);assert.match(text, /reported.*L4[–-]7/i);assert.match(text, /group|encounter/i);assert.match(text, /level 2/i);
+    assert.match(text, /DEFEAT 4 .*kills are a total contract goal, not encounter group size/i); // ADAPTED: the v2 line (until then "4 kills total")assert.match(text, /reported.*L4[–-]7/i);assert.match(text, /group|encounter/i);assert.match(text, /level 2/i);
     const visible = worldPanel(s, content, { state: s, events: [] });
     assert.match(visible, /6 visible/i);assert.match(visible, /contract.*total|total.*contract/i);
     const hidden = structuredClone(s);hidden.scene.concealed.push('mon.boarbig');

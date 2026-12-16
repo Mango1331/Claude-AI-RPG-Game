@@ -11,7 +11,7 @@ import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-
 import { playerTurnV4 } from '../../src/v4/turn.js';
 import { processReplyAny, runExtraction, extractionRequest } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { parseExtraction } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
-import { parseBoard, bookBoard } from '../../src/v4/guild.js';
+import { bookBoard } from '../../src/v4/guild.js';
 import { acceptanceWhy, heldUnits } from '../../src/v4/trade.js';
 import { personLabel } from '../../src/v4/catalog.js';
 
@@ -154,42 +154,6 @@ test('.146 descriptive party support never accepts an explicitly different named
         assert.equal(acceptanceWhy({ party_words }, offer, personLabel(f.beforeInput, content, offer.seller)), null);
     for (const party_words of ['Malla', 'the furrier', 'the old woman'])
         assert.match(acceptanceWhy({ party_words }, offer, personLabel(f.beforeInput, content, offer.seller)), /counterparty/);
-});
-
-for (const n of [48, 49, 178]) test(`.146 original Board Call${n}: grammatical species number preserves the established population`, () => {
-    const f = structuredClone(original.boards[n]);
-    const before = JSON.stringify(f.state);
-    const r = parseBoard(f.text, content, f.need, f.state);
-    assert.equal(r.listings?.length, 5);
-    assert.deepEqual(r.refused, []);
-    assert.deepEqual(r.errors, []);
-    assert.equal(JSON.stringify(f.state), before, 'validation does not alter existing world state');
-    const boar = r.listings.find(l => l.habitat?.anchor === 'boar');
-    assert.equal(boar.habitat.species, 'boars', 'stored species remains canonical');
-    const s = structuredClone(f.state), events = [];
-    bookBoard(s, content, f.need, r.listings, e => { events.push(e); applyEvent(s, e); });
-    assert.equal(events.filter(e => e.t === 'quest.created').length, 5);
-    assert.deepEqual(validateState(s, content), []);
-});
-
-test('.146 original Call179 still refuses missing habitats; real species, anchor, age and level conflicts stay refused', () => {
-    const broken = structuredClone(original.boards[179]);
-    assert.equal(parseBoard(broken.text, content, broken.need, broken.state).listings.length, 2);
-    for (const change of [h => h.species = 'red boars', h => h.anchor = 'wolf', h => h.min_level = 1,
-        h => h.max_level = 3, h => h.life_stage = 'young']) {
-        const f = structuredClone(original.boards[48]), a = JSON.parse(f.text.replace(/^```json\s*/, '').replace(/```\s*$/, ''));
-        change(a.listings.find(l => l.habitat?.anchor === 'boar').habitat);
-        assert.ok(parseBoard(JSON.stringify(a), content, f.need, f.state).refused.length);
-    }
-});
-
-test('.146 board duplicate targets do not become legal through singular/plural in one answer', () => {
-    const f = structuredClone(original.boards[48]), a = JSON.parse(f.text.replace(/^```json\s*/, '').replace(/```\s*$/, ''));
-    const boar = a.listings.find(l => l.habitat?.anchor === 'boar');
-    a.listings[2] = structuredClone(boar);
-    a.listings[2].title = 'Another boar contract'; a.listings[2].habitat.species = 'boars';
-    const r = parseBoard(JSON.stringify(a), content, f.need, f.state);
-    assert.ok(r.refused.some(x => /duplicate counted hunt/.test(x.why)));
 });
 
 test('.146 integration: return to smith, sell spare armor, buy/equip 260-cp sword once; exact event replay', () => {

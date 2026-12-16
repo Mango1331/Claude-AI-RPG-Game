@@ -14,7 +14,7 @@ import { catalogText } from '../../src/v4/interpret.js';
 import { resolveCommands } from '../../src/v4/commands.js';
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { applyEvent } from '../../src/state.js';
-import { SLIP_READY, SLIP_DONE, contractReady, boardRequest } from '../../src/v4/guild.js';
+import { SLIP_READY, SLIP_DONE, contractReady } from '../../src/v4/guild.js';
 import { NARRATOR_CONTRACT_REVISION } from '../../src/util.js';
 import { mapPlan, planContext, plannerUser } from '../../src/v4/planner.js';
 import { sceneHandle } from '../../src/v4/scene_handles.js';

@@ -17,6 +17,7 @@ import * as Validate from '../../src/validate.js';
 import { goalState } from '../../src/v4/objectives.js';
 import { engineAt } from '../../tools/replay/replay.mjs';
 import * as Pruefer from '../../tools/replay/mechanical_invariants.mjs';
+import { boardListings } from './quest_fixture.js';
 
 // N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
 const content = offeringRecover(await loadProductContent());
@@ -49,22 +50,22 @@ async function member(variable = SEAL) {
     hero(g);
     g.from = g.chat.length - 1;
     const ask = g.llm;
-    g.llm = async (req) => (req.purpose === 'board' ? JSON.stringify(board(variable)) : ask(req));
+    g.listings = boardListings(board(variable));
     return g;
 }
 /** He reads the board and takes the contract v2 at the hall; then he goes to the market square (not its place). */
 async function takenElsewhere(g) {
     await say(g, '*I go to the Guild hall and read the board*', GO(HALL, 'I go to the Guild hall'), { type: 'board.read', rank: null, quote: 'read the board' });
     await g.reply('He reads the board.', { expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [] });
-    const q = Object.values(g.state().quests).find((x) => x.terms_v === 2);
+    const q = Object.values(g.state().quests).find((x) => x.terms_v === 2 && !!x.anchors?.site);
     await say(g, '*I take that contract*', { type: 'quest.accept', quest: q.id, quote: 'I take that contract' });
     await g.reply('The clerk logs it.');
     await say(g, '*I go to the market*', GO({ new: 'the market square' }, 'I go to the market'));
     await g.reply('He crosses the market square.', { expected: { 1: { arrived: true, at: { new: { name: 'the market square', kind: 'site', parent: 'loc.alderwatch' } }, with: null } }, deltas: [] });
     const s = g.state();
-    const place = s.anchors[q.anchors.a1].place;
+    const place = s.anchors[q.anchors.site].place;
     assert.notEqual(s.scene.at, place, 'he is not at the contract\'s place');
-    return { q: s.quests[q.id], a2: q.anchors.a2, ref: s.anchors[q.anchors.a2].reserved, place, at: s.scene.at };
+    return { q: s.quests[q.id], a2: q.anchors.thing, ref: s.anchors[q.anchors.thing].reserved, place, at: s.scene.at };
 }
 /** The whole chat: the Prüfer from the end of the precondition, validateState at every player boundary, the fold. */
 function whole(g, label) {
@@ -234,7 +235,7 @@ test('D4: a reach contract keeps its REACH as its goal; the recover contract\'s 
         const g = await member(STONE);
         await say(g, '*I go to the Guild hall and read the board*', GO(HALL, 'I go to the Guild hall'), { type: 'board.read', rank: null, quote: 'read the board' });
         await g.reply('He reads the board.', { expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [] });
-        const q = Object.values(g.state().quests).find((x) => x.terms_v === 2);
+        const q = Object.values(g.state().quests).find((x) => x.terms_v === 2 && !!x.anchors?.site);
         await say(g, '*I take that contract*', { type: 'quest.accept', quest: q.id, quote: 'I take that contract' });
         await g.reply('The clerk logs it.');
         const s = g.state();

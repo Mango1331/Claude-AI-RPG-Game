@@ -15,8 +15,9 @@ import { campaign, say, hero, inject, GO } from './patch8_lib.js';
 import { rec } from '../../src/host.js';
 import * as Guild from '../../src/v4/guild.js';
 import * as Anchors from '../../src/v4/anchors.js';
-import { generateBoard } from '../../src/v4/runtime.js';
+// (removed with the Board generator: generateBoard)
 import { today } from '../../src/v4/domain.js';
+import { boardListings } from './quest_fixture.js';
 
 // N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
 const content = offeringRecover(await loadProductContent());
@@ -39,17 +40,17 @@ async function member(variable) {
     inject(g, [{ t: 'guild.registered', d: { rank: 'Novice', branch: 'loc.alderwatch', power_rank: 'F' } }]);
     hero(g);
     const ask = g.llm;
-    g.llm = async (req) => (req.purpose === 'board' ? JSON.stringify({ listings: [hunt(1), hunt(2), hunt(3), CLEAR], variable, fallback_hunt: hunt(4) }) : ask(req));
+    g.listings = boardListings({ listings: [hunt(1), hunt(2), hunt(3), CLEAR], variable, fallback_hunt: hunt(4) });
     await say(g, '*I go to the Guild hall and read the board*', GO(HALL, 'I go to the Guild hall'), { type: 'board.read', rank: null, quote: 'read the board' });
     await g.reply('He reads the board.', { expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [] });
-    return { g, q: Object.values(g.state().quests).find((x) => x.terms_v === 2) };
+    return { g, q: Object.values(g.state().quests).find((x) => x.terms_v === 2 && !!x.anchors?.site) };
 }
 const take = async (g, q) => { await say(g, '*I take that contract*', { type: 'quest.accept', quest: q.id, quote: 'I take that contract' }); return g.reply('The clerk logs it.'); };
 
 test('(1) E12-02: a listed contract whose thing the Guild has since received is not taken; the notice is withdrawn', async () => {
     await withForce(QUIET, async () => {
         const { g, q } = await member(SEAL);
-        const a2 = q.anchors.a2, ref = g.state().anchors[a2].reserved;
+        const a2 = q.anchors.thing, ref = g.state().anchors[a2].reserved;
         // the thing came to the Guild by another contract meanwhile (a test's precondition: its bound identity, handed over)
         inject(g, [{ t: 'object.created', d: { object: { id: ref, name: 'brass survey seal', kind: 'item', stack: false, qty: 1, unit: null, holder: { consumed: 'guild' }, marks: [], for_quests: [], source: { turn: 1, how: 'anchor', anchor: a2 } } } },
             { t: 'anchor.bound', d: { id: a2, key: 'self', ref, at: null, turn: 1, seq: null, how: 'existing' } }]);
@@ -60,9 +61,9 @@ test('(1) E12-02: a listed contract whose thing the Guild has since received is 
         assert.ok(!Object.values(s.objects).some((o) => o.id.startsWith('obj.slip.') && o.for_quests.includes(q.id)), 'no slip');
         // protection: a thing lying somewhere is still recoverable: the contract is taken
         const other = await member(SEAL);
-        const ref2 = other.g.state().anchors[other.q.anchors.a2].reserved;
-        inject(other.g, [{ t: 'object.created', d: { object: { id: ref2, name: 'brass survey seal', kind: 'item', stack: false, qty: 1, unit: null, holder: { loc: 'loc.alderwatch' }, marks: [], for_quests: [], source: { turn: 1, how: 'anchor', anchor: other.q.anchors.a2 } } } },
-            { t: 'anchor.bound', d: { id: other.q.anchors.a2, key: 'self', ref: ref2, at: null, turn: 1, seq: null, how: 'existing' } }]);
+        const ref2 = other.g.state().anchors[other.q.anchors.thing].reserved;
+        inject(other.g, [{ t: 'object.created', d: { object: { id: ref2, name: 'brass survey seal', kind: 'item', stack: false, qty: 1, unit: null, holder: { loc: 'loc.alderwatch' }, marks: [], for_quests: [], source: { turn: 1, how: 'anchor', anchor: other.q.anchors.thing } } } },
+            { t: 'anchor.bound', d: { id: other.q.anchors.thing, key: 'self', ref: ref2, at: null, turn: 1, seq: null, how: 'existing' } }]);
         await take(other.g, other.q);
         assert.equal(other.g.state().quests[other.q.id].status, 'active');
     });
@@ -72,7 +73,7 @@ test('(2) E12-03: a thing of the world of another description at the place is no
     await withForce(QUIET, async () => {
         const { g, q } = await member(SEAL);
         const s = g.state();
-        const a = s.anchors[q.anchors.a2];
+        const a = s.anchors[q.anchors.thing];
         const world = { id: 'anchor.world_seal', kind: 'object', place: a.place, owner: { kind: 'world' }, spec: { name: 'brass survey seal', desc: 'a forged seal of the smugglers', kind: 'item' } };
         const r = Anchors.establishAnchorEvents(s, world);
         assert.ok(!r.reused, `until .281: reused ${r.id} (the contract's seal) for another thing`);
@@ -91,7 +92,7 @@ test('(3) E12-04: the work of a REACH is of the member who reached it with him, 
             { t: 'scene.entered', d: { id: 'npc.brenna', band: 'SHORT' } },
             { t: 'party.member', d: { who: 'npc.brenna', mode: 'follow', at: HALL, source: { actor: 'pc', quote: 'join me', turn: s0.turn, at: HALL }, previous: 0, combat: true } }]);
         await take(g, q);
-        const at = g.state().anchors[q.anchors.a1].place;
+        const at = g.state().anchors[q.anchors.site].place;
         await say(g, '*Brenna and I go to the boundary stone*', GO(at, 'Brenna and I go to the boundary stone'));
         await g.reply('They reach the stone. Brenna wanders off into the trees.', { expected: { 1: { arrived: true, at, with: ['npc.brenna'] } }, deltas: [{ seq: 1, type: 'leave', who: 'npc.brenna', evidence: 'Brenna wanders off into the trees' }] });
         const work = Object.values(g.state().quests[q.id].party_work || {});
@@ -104,7 +105,7 @@ test('(4) E12-06/C.5: the partial tier he chose is settled on arriving at the ha
     await withForce(QUIET, async () => {
         const { g, q } = await member(SEAL);
         await take(g, q);
-        const at = g.state().anchors[q.anchors.a1].place;
+        const at = g.state().anchors[q.anchors.site].place;
         await say(g, '*I go to the hut*', GO(at, 'I go to the hut'));
         await g.reply('He reaches the hut.', { expected: { 1: { arrived: true, at, with: null } }, deltas: [] });
         assert.ok(g.state().quests[q.id].latched?.o1);
@@ -123,8 +124,8 @@ test('(5) E12-07: the seal shows READY while the goal is met, and the state it h
     await withForce(QUIET, async () => {
         const { g, q } = await member(SEAL);
         await take(g, q);
-        const at = g.state().anchors[q.anchors.a1].place;
-        const ref = g.state().anchors[q.anchors.a2].reserved;
+        const at = g.state().anchors[q.anchors.site].place;
+        const ref = g.state().anchors[q.anchors.thing].reserved;
         await say(g, '*I go to the hut*', GO(at, 'I go to the hut'));
         await g.reply('He reaches the hut. Under a beam lies the brass survey seal.', { expected: { 1: { arrived: true, at, with: null } }, deltas: [OBJ('brass survey seal', 'here', { anchor: ref })] });
         await say(g, '*I pick up the seal*', { type: 'take', object: ref, quote: 'I pick up the seal' });
@@ -147,28 +148,3 @@ test('(5) E12-07: the seal shows READY while the goal is met, and the state it h
 
 // ------------------------------------------------------------------------------------------------ (6) S14 start board
 const BOAR = (i) => ({ title: `Thin the boar sounder ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 5, qtype: 'standard', payout_gold: 120, task: `Cull three boars at Oak Wood ${i}.`, desired_end_state: `Three boars at Oak Wood ${i} are defeated.`, objectives: [{ verb: 'DEFEAT', what: 'boar', qty: 3, unit: null, where: `Oak Wood ${i}` }], proof: [], habitat: { species: 'boar', anchor: 'boar', min_level: 4, max_level: 7 } });
-
-test('(6) S14/GPT-282-04: the start board carries an introductory hunt where the answer and its fallback have none, in one call; a later board is the generator\'s', async () => {
-    const g = await campaign(content);
-    inject(g, [{ t: 'guild.registered', d: { rank: 'Novice', branch: 'loc.alderwatch', power_rank: 'F' } }]);
-    await say(g, '*I go to the Guild hall*', GO(HALL, 'I go to the Guild hall'));
-    await g.reply('He reaches the hall.', { expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [] });
-    const s = g.state();
-    const need = { branch: 'loc.alderwatch', rank: 'Novice', missing: 5, day: today(s), have: [], c: true, profile: 'count_hunt_clear_v', progression: true, minimum: 4 };
-    const answer = { listings: [BOAR(1), BOAR(2), BOAR(3), CLEAR], variable: null, fallback_hunt: BOAR(4) };
-    let calls = 0;
-    const board = await generateBoard(async () => { calls++; return JSON.stringify(answer); }, s, content, need);
-    assert.equal(calls, 1, 'no further call');
-    const intro = board.listings.filter((l) => l.level === 1 && l.qtype === 'minor' && l.objectives.some((o) => o.verb === 'DEFEAT' && o.qty === 1));
-    assert.equal(intro.length, 1, `until .281: no introductory hunt on the start board (${board.listings.map((l) => l.title).join('; ') || board.failed})`);
-    assert.ok(board.listings.length >= 4);
-    assert.match(board.notes?.[0] || '', /introductory hunt of the start board/);
-    // the start board's prompt asks for it; a later board's does not, and a later board is the generator's
-    assert.match(Guild.boardRequest(s, content, need).messages[0].content, /Start board: one hunt is an introductory single-foe job/);
-    const later = structuredClone(s);
-    later.guild.boards = { 'loc.alderwatch|Novice': { branch: 'loc.alderwatch', rank: 'Novice', day: 0, listings: [] } };
-    assert.doesNotMatch(Guild.boardRequest(later, content, need).messages[0].content, /Start board: one hunt is an introductory/);
-    const next = await generateBoard(async () => JSON.stringify(answer), later, content, need);
-    assert.ok(!next.listings.some((l) => l.level === 1 && l.objectives.some((o) => o.verb === 'DEFEAT' && o.qty === 1)), 'no engine hunt on a later board');
-    assert.ok(!next.notes);
-});

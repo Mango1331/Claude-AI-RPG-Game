@@ -22,15 +22,3 @@ test('trivial fights remain ineligible for PP',()=>{assert.equal(fightQualifies(
 test('B1: new campaigns persist no balance switch; the current balance values apply to them',()=>{const s=shop();assert.equal('f_balance' in s.meta,false);for(const ruleset of [1,2])assert.equal('f_balance' in startCampaign(c,{runtime:'v4',ruleset})[0].d,false);assert.equal(items.itemProfile(c,{name:'fine staff'}).matk,8);assert.deepEqual(advancePp(c,{prof:1,pp:0},{complexity:1},54),{prof:2,pp:4});});
 test('stock never permits remote purchase or low funds',()=>{const s=shop();items.openEquipmentStock(s,c,e=>applyEvent(s,e));const o=Object.values(s.offers)[0],sel=pickLines(o);s.scene.present=[];let writes=0;assert.ok(bookPurchase(s,()=>writes++,{offer:o,picks:sel.picks,gold:sel.gold,objectId:()=> 'obj.bad',content:c}).error);s.scene.present=['npc.alda'];s.entities.pc.sheet.gold=0;assert.ok(bookPurchase(s,()=>writes++,{offer:o,picks:sel.picks,gold:sel.gold,objectId:()=> 'obj.bad',content:c}).error);assert.equal(writes,0);});
 test('world completion publishes local specialist stock',async()=>{const {applyWorld}=await import('../../src/v4/world.js');const s=shop();s.last.outcome={c:true};const r=applyWorld(s,c,{v:'delta-1.0',deltas:[]},{text:'Alda works in her shop.',c:true,msg:2});assert.equal(Object.values(r.state.offers).filter(o=>o.stock==='f_gear').length,3);});
-test('Guild request supplies the new nonbinding payout guidance',async()=>{const {boardRequest,openGuildManuals}=await import('../../src/v4/guild.js');const s=shop();s.guild={rank:'Novice',boards:{}};s.places['loc.shop'].realm='realm.caelreth';const need={branch:'loc.glassmere',rank:'Novice',day:1,have:[],missing:5,c:true,progression:true,profile:'count_hunt_clear'};const r=boardRequest(s,c,need);assert.match(r.system,/350–600/);assert.match(r.system,/guidelines, not validation limits/);});
-
-test('new daily LP ceiling changes booked learning, not hours (B1: no state flag selects it)', async () => {
-    const { learningActivity } = await import('../../src/v4/growth.js');
-    const s = shop();
-    const modern = learningActivity(s, c, { kind: 'train', learn: 'STR', what: 'strength' }, 240, s.clock.minute);
-    assert.equal(modern.events.filter(e => e.t === 'growth.progress').reduce((n,e) => n+e.d.lp,0), 40);
-    // B1 (.130): a stale f_balance:false in a state changes nothing; the ceiling is the current rule
-    const stale = structuredClone(s); stale.meta.f_balance = false;
-    const same = learningActivity(stale, c, { kind: 'train', learn: 'STR', what: 'strength' }, 240, stale.clock.minute);
-    assert.equal(same.events.filter(e => e.t === 'growth.progress').reduce((n,e) => n+e.d.lp,0), 40);
-});

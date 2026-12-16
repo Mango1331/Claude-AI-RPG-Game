@@ -368,7 +368,7 @@ test('B10/B17 offline host: current/arrival (Arch-Paket 2: the NAMED card of the
         assert.ok(head?.includes(`; interest: ${INTEREST}`), head);
         if (arriving) assert.ok(!first.context.text.includes('NOT YET SHOWN') && first.context.diagnostics.arrivalNpcIds.includes(id) && first.context.text.includes(`\n- ${id} — Brenna, `));
         const saved = JSON.parse(JSON.stringify(chat)), before = foldChat(saved).state, count = calls.length;
-        assert.deepEqual(calls, arriving ? ['plan', 'board'] : ['plan'], 'one scripted planner call (arriving: and the day\'s board), no extractor/narrator/provider');
+        assert.deepEqual(calls, arriving ? ['plan'] : ['plan'], 'one scripted planner call (arriving: and the day\'s board), no extractor/narrator/provider');
         for (const type of ['swipe', 'regenerate']) {
             const again = await prepareGenerationAsync(saved, content, { ...opts, type });
             assert.deepEqual(again.context, first.context, type);

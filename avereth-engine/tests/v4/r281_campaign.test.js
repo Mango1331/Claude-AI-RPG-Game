@@ -28,6 +28,7 @@ import { hasFinanceContract, financeText } from '../../tools/replay/contract_f.m
 import * as Validate from '../../src/validate.js';
 import { engineAt } from '../../tools/replay/replay.mjs';
 import * as Pruefer from '../../tools/replay/mechanical_invariants.mjs';
+import { boardListings } from './quest_fixture.js';
 
 const content = await loadProductContent();
 const E = await engineAt();
@@ -66,8 +67,9 @@ async function newCampaign() {
     g.llm = async (req) => {
         g.log.push(req.purpose);
         g.seen[req.purpose] = req.messages;
-        return req.purpose === 'board' ? JSON.stringify(BOARD) : ask(req);
+        return ask(req);
     };
+    g.listings = boardListings(BOARD);
     return g;
 }
 /** fn makes exactly these model calls (by purpose, in order). */
@@ -129,7 +131,7 @@ test('.281 campaign (4a): registration, board v2, a halted leg, REACH and settle
 
         // ---- 1. registration at the desk (paid, not injected)
         // .287 (QUEST-06): the day's board goes up before the story tells his arrival (its one generator call, here)
-        await only(g, ['plan', 'board', 'extract'], () => walk(g, HALL, { text: 'I walk to the Alderwatch Guild hall.', prose: 'Alaric enters the Guild hall. Maren, the clerk, looks up.',
+        await only(g, ['plan', 'extract'], () => walk(g, HALL, { text: 'I walk to the Alderwatch Guild hall.', prose: 'Alaric enters the Guild hall. Maren, the clerk, looks up.',
             deltas: [{ seq: 2, type: 'person.new', ref: 'Maren', name: 'Maren', role: 'guild clerk', desc: ['guild clerk'], present: true, relevant: true, band: 'SHORT', scene: HALL }] }));
         const clerk = who(g, 'Maren');
         await act(g, 'I pay 20 gold to register at the Guild.', { type: 'pay', to: clerk, amount_gold: 20, for: 'Guild registration' });
@@ -141,16 +143,19 @@ test('.281 campaign (4a): registration, board v2, a halted leg, REACH and settle
         // .287 (QUEST-06): the call of his arrival, the reading asks none
         await only(g, ['plan'], () => say(g, 'I read the Guild board.', { type: 'board.read', rank: null }));
         await answer(g, 'The board hangs by the desk; Alaric reads the notices.');
-        assert.equal(BOARD_VERSION, 'board-5.9'); // .282 K3 (S14); .287 A3 User29 P31/P32: board-5.9 (recently completed work, shortened habitat copy).
-        assert.match(g.seen.board[0].content, /THE VARIABLE CONTRACT \("variable"\)/, 'the variable profile: boardVariable is on by default');
+        // ADAPTED (Questarchitektur, research 09): the engine's board, no generator prompt (the variable profile's prompt is gone)
+        assert.equal(BOARD_VERSION, 'board-engine-1');
         let s = g.state();
         const listed = Object.values(s.quests).filter((q) => q.kind === 'guild_contract' && q.status === 'listed');
-        assert.equal(listed.length, 5);
-        const q = listed.find((x) => x.terms_v === 2);
+        assert.equal(listed.length, 6, 'the fixture\'s five notices and the engine\'s start fight');
+        const q = listed.find((x) => x.terms_v === 2 && !!x.anchors?.site);
         const clear = listed.find((x) => x.title === CLEAR.title);
-        assert.deepEqual([q.title, q.family, clear.terms_v ?? null], ['The Boundary Stone', 'reach', null]);
-        const at = s.anchors[q.anchors.a1].place;
-        assert.deepEqual([s.places[at].kind, s.places[at].parent, s.places[at].known], ['site', REALM, 'reported'], 'the site: a place of this land, known by the reading of the notice');
+        // ADAPTED (research 09): every engine notice is a contract v2 (the clearance too); the reach contract's site is an atlas
+        // landmark of the hall's countryside (no invented place of the realm)
+        assert.deepEqual([q.title, q.objectives.map((o) => o.block), clear.terms_v], ['The Boundary Stone', ['REACH'], 2]);
+        const at = s.anchors[q.anchors.site].place;
+        const stone = s.places[at].name; // ADAPTED (research 09): the atlas landmark's name, until the engine's board "the boundary stone"
+        assert.deepEqual([s.places[at].kind, s.places[at].realm, !!s.places[at].atlas, s.places[at].known], ['site', REALM, true, 'reported'], 'the site: a place of this land, known by the reading of the notice');
         await act(g, 'I take the boundary stone contract and the skeletons contract.',
             { type: 'quest.accept', quest: q.id, quote: 'I take the boundary stone contract' }, { type: 'quest.accept', quest: clear.id, quote: 'the skeletons contract' });
         // Arch-P5: the original empty envelope again (the desk mock is gone, GPT-P34-06: it converts to the report of
@@ -171,14 +176,14 @@ test('.281 campaign (4a): registration, board v2, a halted leg, REACH and settle
         const halted = await answer(g, 'The ford below the hollow way is a brown torrent. Later he reaches the boundary stone anyway.', claim.map((l) => JSON.stringify(l)).join('\n'));
         assert.deepEqual(ruled(halted), []);
         assert.deepEqual(halted.record.events.find((e) => e.t === 'extract.applied').d.snaps.map((x) => [x.type, x.rule]), [['place.reported', 'halt']]);
-        assert.ok(!halted.record.corrections.some((c) => /boundary stone/.test(c)), halted.record.corrections.join(' | '));
+        assert.ok(!halted.record.corrections.some((c) => c.includes(stone)), halted.record.corrections.join(' | '));
         // Mechanikrunde T5 (ENT-424): REALM → the stop lies in the area he set out in, Alderwatch's Umland
         assert.equal(halted.record.events.find((e) => e.t === 'pulse.outcome').d.stop, 'loc.alderwatch.umland');
         assert.equal(g.state().scene.at, 'loc.alderwatch.umland', 'on the way, short of the site');
         assert.equal(g.state().quests[q.id].latched, undefined, 'nothing latches behind a halt');
         // the leg taken up again (journey.continue: his own goal; this window drawn closed): the arrival latches REACH after the move
         await act(g, 'When the water falls I wade across and continue on my way.', { type: 'journey.continue', quote: 'continue on my way' });
-        assert.match(outcomeOf(g).actions[0], /^1\. CONTINUES — toward the boundary stone/);
+        assert.ok(outcomeOf(g).actions[0].startsWith(`1. CONTINUES — toward ${stone}`), outcomeOf(g).actions[0]);
         const there = await answer(g, 'He wades across and reaches the boundary stone; it still stands.', { expected: { 1: { arrived: true, at, with: null } }, deltas: [] });
         const ev = there.record.events.map((e) => e.t);
         assert.ok(ev.indexOf('scene.moved') >= 0 && ev.indexOf('scene.moved') < ev.indexOf('quest.objective'), 'the latch after the arrival, in event order');
@@ -293,7 +298,7 @@ test('.281 campaign (4a): registration, board v2, a halted leg, REACH and settle
         // ---- 8. the whole chat, and the cost
         whole(g, 'r281_campaign');
         const count = (p) => g.log.filter((x) => x === p).length;
-        assert.deepEqual([...new Set(g.log)].sort(), ['board', 'extract', 'plan'], 'no repair, no other call');
-        assert.equal(count('board'), 1);
+        assert.deepEqual([...new Set(g.log)].sort(), ['extract', 'plan'], 'no repair, no other call');
+        assert.equal(count('board'), 0, 'the engine posts the board: no model call for it (research 09)');
     });
 });

@@ -41,7 +41,9 @@ export function scaleCreature(anchor, level, type, content, variation = null) {
         model: 'creature', anchor: anchor.id, body_plan: anchor.name, level, rank: rankOf(level, content), type: type || 'normal', ...(variation === 'strong' ? { variation } : {}),
         max_hp: p.hp, atk: p.atk, def: p.def, mdef: p.mdef, init: p.init,
         attack: { name: anchor.attack, damage_type: anchor.damage_type, range: anchor.range },
-        temperament: anchor.temperament,
+        // a body plan without a temperament (slime, skeleton, ghoul, goblin shaman) has none: no undefined field that a
+        // save and reload would drop (research 10: the start fight's slime showed the difference)
+        ...(anchor.temperament !== undefined ? { temperament: anchor.temperament } : {}),
     };
 }
 

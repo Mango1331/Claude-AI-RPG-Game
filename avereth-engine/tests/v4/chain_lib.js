@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import { loadProductContent } from '../helpers.js';
 import { campaign, say, GO } from './patch8_lib.js';
+import { boardListings } from './quest_fixture.js';
 import { foldChat, messageEvents, rec } from '../../src/host.js';
 import { NOTHING_LINE } from '../../src/v4/extract.js';
 import * as Validate from '../../src/validate.js';
@@ -31,12 +32,14 @@ export const OFFER = (seller, lines) => JSON.stringify({ type: 'offer', seller, 
 export const LINE = (what, gold, said, qty = 1, more = {}) => ({ what, kind: 'goods', service: null, qty, price_gold: gold, said, effect: null, teaches: null, equipment: null, base: null, quality: null, phase: 'firm', condition: null, pricing: { basis: 'total', quote: said }, ...more });
 export const ANSWER = (step, o) => JSON.stringify({ type: 'answer', step: String(step), ...o });
 
-// ---- the campaign: Alaric (Mage) outside Alderwatch; the planner answers what a step gives it, the Board BOARD
-export async function newCampaign() {
+// ---- the campaign: Alaric (Mage) outside Alderwatch; the planner answers what a step gives it, the board posts BOARD
+/** A new campaign; board: the fixture notices of its boards (tests/v4/quest_fixture.js), null for the engine's own families. */
+export async function newCampaign(board = BOARD) {
     const g = await campaign(content);
     g.log = [];
     const ask = g.llm;
-    g.llm = async (req) => { g.log.push(req.purpose); return req.purpose === 'board' ? JSON.stringify(BOARD) : ask(req); };
+    g.llm = async (req) => { g.log.push(req.purpose); return ask(req); };
+    g.listings = boardListings(board);
     g.start = g.state().entities.pc.sheet.gold;
     return g;
 }
@@ -74,9 +77,9 @@ export function whole(g, label) {
 }
 
 // ---- the shared start: the hall (Maren met), registered, the board read
-export async function registered() {
-    const g = await newCampaign();
-    await only(g, ['plan', 'board'], () => say(g, 'I walk to the Alderwatch Guild hall.', GO(HALL, 'I walk to the Alderwatch Guild hall')));
+export async function registered({ board = BOARD } = {}) {
+    const g = await newCampaign(board);
+    await only(g, ['plan'], () => say(g, 'I walk to the Alderwatch Guild hall.', GO(HALL, 'I walk to the Alderwatch Guild hall')));
     await answer(g, 'Alaric enters the Guild hall. Maren, the clerk, looks up.', PERSON({ ref: 'Maren', name: 'Maren', role: 'guild clerk', desc: ['guild clerk'] }));
     const clerk = who(g, 'Maren');
     assert.ok(clerk);
@@ -89,21 +92,23 @@ export async function registered() {
 }
 export const listed = (g) => Object.values(g.state().quests).filter((q) => q.kind === 'guild_contract' && q.status === 'listed');
 
-/** A and B: the hunt accepted, the wolf found in its area and killed. */
-export async function huntDone() {
-    const { g, clerk } = await registered();
+/** A and B: the start hunt accepted, its animal found in its area and killed. */
+export async function huntDone({ board = BOARD } = {}) {
+    const { g, clerk } = await registered({ board });
     const hunt = listed(g).find((q) => q.hunt && q.level === 1);
     assert.ok(hunt, 'the introductory hunt is on the board');
-    await act(g, 'I take the single-wolf hunt.', { type: 'quest.accept', quest: hunt.id, quote: 'I take the single-wolf hunt' });
+    await act(g, 'I take the single-animal hunt.', { type: 'quest.accept', quest: hunt.id, quote: 'I take the single-animal hunt' });
     await answer(g, 'Maren logs the contract and hands him the slip.');
     assert.equal(g.state().quests[hunt.id].status, 'active');
     const area = hunt.hunt.at;
     const name = g.state().places[area].name;
     const go = await act(g, `I walk out to ${name}.`, GO(area, `I walk out to ${name}`));
     assert.match(stepLines(go).join('\n'), new RegExp(`GOES — to ${name}`));
-    await answer(g, `Alaric reaches ${name}; a grey wolf bares its teeth.`, CREATURE({ ref: 'grey wolf', species: 'wolf', anchor: 'wolf', desc: ['grey wolf'] }));
+    // the engine's start fight: one animal of a world population (src/v4/quests/core.js planBoard rule 1)
+    const { species, anchor } = hunt.hunt;
+    await answer(g, `Alaric reaches ${name}; a ${species} bares its teeth.`, CREATURE({ ref: species, species, anchor, desc: [species] }));
     assert.equal(g.state().scene.at, area);
-    assert.equal(foes(g).length, 1, 'the wolf of his hunt is here');
+    assert.equal(foes(g).length, 1, 'the animal of his hunt is here');
     await fightOut(g, 'the hunt');
     return { g, clerk, hunt };
 }

@@ -80,7 +80,7 @@ async function sayWith(g, settings, text, ...commands) {
 }
 const readBoard = (g) => say(g, '*I go to the Guild hall and read the board*', GO(HALL, 'I go to the Guild hall'), { type: 'board.read', rank: null, quote: 'read the board' });
 const atHall = (g, prose = 'He reads the board.') => g.reply(prose, { expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [] });
-const v2Of = (g) => Object.values(g.state().quests).find((q) => q.terms_v === 2);
+const v2Of = (g) => Object.values(g.state().quests).find((q) => q.terms_v === 2 && !!q.anchors?.site);
 /** He reads the board, takes the contract v2 and walks to its place (the reply brings him there). */
 async function takenAndThere(g) {
     await readBoard(g);
@@ -88,7 +88,7 @@ async function takenAndThere(g) {
     const q = v2Of(g);
     await say(g, '*I take that contract*', { type: 'quest.accept', quest: q.id, quote: 'I take that contract' });
     await g.reply('The clerk logs it.');
-    const at = g.state().anchors[q.anchors.a1].place;
+    const at = g.state().anchors[q.anchors.site].place;
     await say(g, '*I go there*', GO(at, 'I go there'));
     const r = await g.reply('He reaches it.', { expected: { 1: { arrived: true, at, with: null } }, deltas: [] });
     return { q: g.state().quests[q.id], at, r };
@@ -177,7 +177,7 @@ test('T01 (ENT-117, O1-B): the variable slot holds a valid contract v2 of the sa
     assert.equal(g.calls.filter((x) => x.purpose === 'board').length, 1, 'no second call for the slot');
     const listed = Object.values(g.state().quests).filter((q) => q.status === 'listed');
     assert.equal(listed.length, 5);
-    assert.equal(listed.filter((q) => q.terms_v === 2).length, 1);
+    assert.equal(listed.filter((q) => q.terms_v === 2 && !!q.anchors?.site).length, 1);
     whole(g, 'r281_v2_board');
 });
 
@@ -199,10 +199,10 @@ test('T03/T05 (O2-B, N2, §5.4): the contract v2 is the existing contract object
         // one contract object, one anchor stock: no second store of contracts or anchors
         assert.equal(s.quests[q.id].kind, 'guild_contract');
         assert.deepEqual(Object.keys(q.anchors), ['a1', 'a2']);
-        const a1 = s.anchors[q.anchors.a1], a2 = s.anchors[q.anchors.a2];
+        const a1 = s.anchors[q.anchors.site], a2 = s.anchors[q.anchors.thing];
         assert.equal(a1.kind, 'site');
         assert.equal(a2.kind, 'object');
-        assert.equal(a2.reserved, `obj.q.${q.id.replace(/^quest\./, '')}.a2`);
+        assert.equal(a2.reserved, `obj.q.${q.id.replace(/^quest\./, '')}.thing`);
         assert.ok(!s.objects[a2.reserved], 'a reserved identity is no thing of the world: no sight, no find ahead of the binding');
         // Arch-P3/4 (§13.4.2): the site still unknown after his turn, read on the reply's arrival → his GO with the board
         // reading is coupled travel: the board is posted and read in his own turn; the site is the world's until that
@@ -264,11 +264,11 @@ test('T06/T07/T08 (GPT-D-01, O7-A): REACH latches in event order only after acce
         await readBoard(g);
         await atHall(g);
         let q = v2Of(g);
-        const place = g.state().anchors[q.anchors.a1].place;
+        const place = g.state().anchors[q.anchors.site].place;
         // before he took it: the extractor's typed find is no binding (an ordinary thing of the story, a correction)
-        const early = await g.reply('He wanders.', { expected: {}, deltas: [{ seq: 1, type: 'object.new', name: 'brass survey seal', kind: 'item', effect: null, qty: 1, unit: null, holder: 'here', for_quest: null, in: null, equipment: null, teaches: null, anchor: 'obj.q.the_lost_survey_seal.a2' }] });
-        assert.ok(!g.state().anchors[q.anchors.a2].bound?.self, 'T07 R: no binding before acceptance');
-        assert.ok(!g.state().objects['obj.q.the_lost_survey_seal.a2']);
+        const early = await g.reply('He wanders.', { expected: {}, deltas: [{ seq: 1, type: 'object.new', name: 'brass survey seal', kind: 'item', effect: null, qty: 1, unit: null, holder: 'here', for_quest: null, in: null, equipment: null, teaches: null, anchor: 'obj.q.the_lost_survey_seal.thing' }] });
+        assert.ok(!g.state().anchors[q.anchors.thing].bound?.self, 'T07 R: no binding before acceptance');
+        assert.ok(!g.state().objects['obj.q.the_lost_survey_seal.thing']);
         assert.ok(early.record.corrections?.some((c) => /is not brass survey seal of the contract/.test(c)) || (rec(g.chat.at(-1)).corrections || []).some((c) => /is not brass survey seal of the contract/.test(c)));
         // REACH before acceptance: no latch (T06 R)
         await say(g, '*I walk out to the collapsed tally hut*', GO(place, 'I walk out'));
@@ -294,14 +294,14 @@ test('T06/T07/T08 (GPT-D-01, O7-A): REACH latches in event order only after acce
         assert.deepEqual(marks(s, q), [Guild.SLIP_PARTIAL('the hut reached')]);
         assert.equal(Guild.contractReady(s, content, q, { c: true }).ok, false, 'not ready: the seal is not found');
         // out of its search area: the typed find binds nothing (T07 R); in it, his search finds it (the shared check)
-        const ref = `obj.q.${q.id.replace(/^quest\./, '')}.a2`;
+        const ref = `obj.q.${q.id.replace(/^quest\./, '')}.thing`;
         for (const w of ['the hut for the seal', 'the rubble for the seal', 'under the beams for the seal', 'the floor for the seal', 'the hearth for the seal', 'the corners for the seal', 'the roof for the seal', 'the doorway for the seal']) {
             await say(g, `*I search ${w}*`, { type: 'activity', kind: 'search', what: w, quote: `I search ${w}` });
             await g.reply('He searches.', { expected: { 1: { minutes: 20, done: true } }, deltas: [] });
-            if (g.state().anchors[q.anchors.a2].bound?.self) break;
+            if (g.state().anchors[q.anchors.thing].bound?.self) break;
         }
         s = g.state();
-        assert.equal(s.anchors[q.anchors.a2].bound.self.ref, ref, 'T07 G: found by his search in its area, the reserved identity');
+        assert.equal(s.anchors[q.anchors.thing].bound.self.ref, ref, 'T07 G: found by his search in its area, the reserved identity');
         assert.deepEqual(s.objects[ref].holder, { loc: place });
         assert.deepEqual(s.objects[ref].for_quests, [q.id]);
         const check = rec(g.chat.findLast((m) => m.is_user)).events.find((e) => e.t === 'check.recorded');
@@ -342,7 +342,7 @@ test('T06/T07/T08 (GPT-D-01, O7-A): REACH latches in event order only after acce
         const at = g.chat.indexOf(g.chat.find((m) => rec(m)?.events?.some((e) => e.t === 'quest.objective')));
         const before = foldChat(g.chat.slice(0, at)).state;
         assert.equal(before.quests[q.id].latched, undefined);
-        assert.ok(!before.objects[ref] && !before.anchors[q.anchors.a2].bound.self);
+        assert.ok(!before.objects[ref] && !before.anchors[q.anchors.thing].bound.self);
     });
 });
 
@@ -356,7 +356,7 @@ test('GPT-D-01 and O7-A: arrival at the place and the turn-in at the hall in ONE
             const q = v2Of(g);
             await say(g, '*I take that contract*', { type: 'quest.accept', quest: q.id, quote: 'I take that contract' });
             await g.reply('The clerk logs it.');
-            return { q, at: g.state().anchors[q.anchors.a1].place };
+            return { q, at: g.state().anchors[q.anchors.site].place };
         })();
         // one message: there and back, turned in on arrival; the reply shows both arrivals
         await say(g, '*I go to the boundary stone, come back to the Guild hall and turn in the contract*', GO(at, 'I go to the boundary stone'), GO(HALL, 'come back to the Guild hall'), { type: 'quest.turn_in', quest: q.id, quote: 'turn in the contract' });
@@ -405,7 +405,7 @@ test('GPT-D-01 and O7-A: arrival at the place and the turn-in at the hall in ONE
             await g.reply('The clerk logs it.');
         });
         const q = v2Of(g);
-        const at = g.state().anchors[q.anchors.a1].place;
+        const at = g.state().anchors[q.anchors.site].place;
         await say(g, '*I go to the boundary stone*', GO(at, 'I go to the boundary stone'));
         await g.reply('Wolves block the road; he fights his way to the stone anyway.', { expected: { 1: { arrived: true, at, with: null } }, deltas: [] });
         assert.equal(g.state().quests[q.id].latched, undefined, 'T06 R: nothing latches behind a halt');
@@ -419,11 +419,11 @@ test('§8.2/§8.4 (GPT-D-02, N12): a sale is no impossibility, a thing burnt is 
         const g = await member(board(SEAL));
         const { q, at } = await takenAndThere(g);
         // bound by the extractor's typed field in its search area (the shared check)
-        const ref = `obj.q.${q.id.replace(/^quest\./, '')}.a2`;
+        const ref = `obj.q.${q.id.replace(/^quest\./, '')}.thing`;
         await say(g, '*I look through the hut*', { type: 'activity', kind: 'other', what: 'look through the hut', quote: 'I look through the hut' });
         await g.reply('Under a fallen beam lies a brass seal with the Office crest.', { expected: { 1: { minutes: 10, done: true } }, deltas: [{ seq: 1, type: 'object.new', name: 'brass survey seal', kind: 'item', effect: null, qty: 1, unit: null, holder: 'here', for_quest: null, in: null, equipment: null, teaches: null, anchor: ref }] });
         let s = g.state();
-        assert.equal(s.anchors[q.anchors.a2].bound?.self?.ref, ref, 'bound through object.new anchor');
+        assert.equal(s.anchors[q.anchors.thing].bound?.self?.ref, ref, 'bound through object.new anchor');
         assert.deepEqual(s.objects[ref].holder, { loc: at });
         // GPT-D-02: in another's hands it is no impossibility (he may get it back)
         const sold = structuredClone(s);
@@ -458,7 +458,7 @@ test('§8.2/§8.4 (GPT-D-02, N12): a sale is no impossibility, a thing burnt is 
         part.quests[q.id].result = 'partial';
         assert.match(terms.termsProblems(part, content).join('\n'), /a partial result without a partial tier/);
         const lost = structuredClone(s);
-        delete lost.anchors[q.anchors.a1];
+        delete lost.anchors[q.anchors.site];
         assert.match(Validate.validateState(lost, content).join('\n'), /anchor a1 \(anchor\.q\.the_lost_survey_seal\.a1\) is in no stock/);
         // log keys and the Prüfer: an objective latches once, only of his active contract, only at its place
         const latch = rec(g.chat.find((x) => rec(x)?.events?.some((e) => e.t === 'quest.objective'))).events.find((e) => e.t === 'quest.objective');
@@ -516,7 +516,7 @@ test('The board profile switch only for new offers: a contract v2 published with
         assert.equal(Object.values(s.quests).filter((x) => x.status === 'listed' && x.source?.listed?.day === today(s)).length, 5);
         assert.ok(Object.values(s.quests).filter((x) => x.status === 'listed' && x.source?.listed?.day === today(s)).every((x) => x.terms_v !== 2));
         // the contract v2 stays his and is turned in and paid by the same handlers
-        const at = s.anchors[q.anchors.a1].place;
+        const at = s.anchors[q.anchors.site].place;
         await sayWith(g, { boardVariable: false }, '*I go to the boundary stone*', GO(at, 'I go to the boundary stone'));
         await g.reply('He reaches the stone.', { expected: { 1: { arrived: true, at, with: null } }, deltas: [] });
         await sayWith(g, { boardVariable: false }, '*I go back and turn it in*', GO(HALL, 'I go back'), { type: 'quest.turn_in', quest: q.id });
@@ -549,12 +549,12 @@ test('.287 GPT-287-03: a hunt at the place of a contract thing finds the beings 
             assert.match(outcomeOf(g).actions[0], /HUNT — an ordinary hunt, no roll → SUCCESS — he finds ditch serpent here/);
             assert.doesNotMatch(outcomeOf(g).actions[0], /seal/);
             await g.reply('He searches the rubble for serpents.', { expected: { 1: { minutes: 20, done: true } }, deltas: [] });
-            assert.ok(!g.state().anchors[q.anchors.a2].bound?.self, 'the seal stays unfound');
+            assert.ok(!g.state().anchors[q.anchors.thing].bound?.self, 'the seal stays unfound');
             // the combined search names it beside them: found, the thing of the contract
             await say(g, '*I search the hut for ditch serpents and the seal*', { type: 'activity', kind: 'search', what: 'the hut for ditch serpents and the seal', quote: 'I search the hut for ditch serpents and the seal' });
             assert.match(outcomeOf(g).actions[0], /SUCCESS — he finds brass survey seal \(obj\.q\.the_lost_survey_seal\.a2\), the thing of the contract "The Lost Survey Seal"/);
             await g.reply('Under a beam lies the brass seal.', { expected: { 1: { minutes: 20, done: true } }, deltas: [] });
-            assert.ok(g.state().anchors[q.anchors.a2].bound?.self);
+            assert.ok(g.state().anchors[q.anchors.thing].bound?.self);
         } finally { content.rules.checks.difficulty_scores.moderate = was; }
     });
 });

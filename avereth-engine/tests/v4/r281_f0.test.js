@@ -12,7 +12,7 @@ import { parseExtraction } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4
 import { foldChat, foldBlock } from '../../src/host.js';
 import * as State from '../../src/state.js';
 import { buildContext } from '../../src/context.js';
-import { bookBoard, parseBoard } from '../../src/v4/guild.js';
+import { bookBoard } from '../../src/v4/guild.js';
 import { checkEvents } from '../../tools/replay/mechanical_invariants.mjs';
 import * as Util from '../../src/util.js';
 import { campaign, inject } from './patch8_lib.js';

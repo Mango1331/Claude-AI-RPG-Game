@@ -513,12 +513,9 @@ export function applyDomainEvent(state, e) {
                 if (q && !q.shown) q.shown = { turn: state.turn, minute: state.clock.minute };
             }
             break;
-        // audit only: the record of what was interpreted, resolved, applied or refused
-        // .287 (GPT-287-01): a board the engine tried on its own (on his way to the hall or at his first turn there) and
-        // failed is tried once that day: the reading asks again (runtime.js boardNeed); a reading's failure stays audit only
+        // audit only: the record of what was interpreted, resolved, applied or refused (board.failed: a board of the
+        // generator before the engine's board, research 09; read as audit, nothing follows from it)
         case 'board.failed':
-            if (d.arrival && Number.isInteger(d.day)) state.guild.tried = { ...(state.guild.tried || {}), [boardKey(d.branch, d.rank)]: d.day };
-            break;
         case 'proof.checked':
         case 'cmd.interpreted':
         case 'cmd.resolved':
@@ -914,10 +911,16 @@ export function listingsOf(state, branch, rank) {
 }
 
 /**
- * Prototype C (4.3.0-c.6): Alaric's board is the day's: a notice posted on an earlier day came down when the day
- * changed, whether or not a reading of the board has retired it yet (src/v4/commands.js board.read)
+ * Whether a listed notice hangs today (research 09 §4.4): from the day it was posted until its last day (source.listed
+ * .until: rules guild.board.hold_days, at most until the Dungeon level it names renews; a notice without one hangs its
+ * day only). A notice whose time is over came down, whether or not a reading of the board has retired it yet
+ * (guild.js postBoard).
  */
-export const listedToday = (state, q) => q.status === 'listed' && (q.source?.listed?.day ?? today(state)) === today(state);
+export const listedToday = (state, q) => {
+    if (q?.status !== 'listed') return false;
+    const day = today(state), from = q.source?.listed?.day ?? day;
+    return from <= day && day <= (q.source?.listed?.until ?? from);
+};
 
 // Prototype C (4.3.0-c.6): the people a place keeps for a service (the Guild desk, a shop, an inn, a smithy): the same
 // person there when Alaric comes back (src/v4/world.js person.new); anyone else a reply only mentions is scene colour

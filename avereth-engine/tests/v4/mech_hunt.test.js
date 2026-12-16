@@ -56,8 +56,9 @@ function world() {
     return { s, emit };
 }
 function contract(w, id, { area = AREA, species = 'adder', qty = 1, levels = [1, 1], active = true } = {}) {
-    w.emit({ t: 'quest.created', d: { quest: { id, title: id.replace('quest.', ''), kind: 'guild_contract', status: 'listed', taker: null, rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 30,
-        objectives: [{ id: 'o1', verb: 'DEFEAT', what: species, qty, status: 'open' }], proof: [], history: [{ turn: w.s.turn, minute: w.s.clock.minute, status: 'listed' }],
+    // ADAPTED (Questarchitektur): every Guild contract is a contract v2 (terms_v 2, objectives by block)
+    w.emit({ t: 'quest.created', d: { quest: { id, title: id.replace('quest.', ''), kind: 'guild_contract', status: 'listed', taker: null, rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 30, terms_v: 2,
+        objectives: [{ id: 'o1', block: 'DEFEAT', verb: 'DEFEAT', what: species, qty, status: 'open' }], proof: [], history: [{ turn: w.s.turn, minute: w.s.clock.minute, status: 'listed' }],
         hunt: { at: area, area, species, anchor: 'serpent', age: 'adult', levels } } } });
     if (active) w.emit({ t: 'quest.status', d: { id, to: 'active', taker: 'pc' } });
 }

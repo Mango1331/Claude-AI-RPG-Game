@@ -12,7 +12,7 @@ import { buildContext } from '../../src/context.js';
 import { prepareGenerationAsync, processReplyAny } from '../../src/v4/runtime.js';
 import { levelVia } from '../../src/v4/dungeon.js';
 import { floorAt, levelSpan, sealRefusal, runNow, syncEvents } from '../../src/v4/living.js';
-import { parseBoard, bookBoard, defeatTally, goalText, contractReady, boardRequest } from '../../src/v4/guild.js';
+import { bookBoard, defeatTally, goalText, contractReady } from '../../src/v4/guild.js';
 import { Chat4 } from './harness.js';
 import { campaign, say, walk, inject, living, ahead, slotDelta, delve, hero, fightAll, linesOf, way, GO, CATA, GROTTO } from './patch8_lib.js';
 

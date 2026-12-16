@@ -11,6 +11,11 @@
 //              (object.consumed by anything but the Guild's turn-in and his wearing it: anchors.js goneForGood)
 //     DEFEAT   adapter of the existing hunt: the engine's count (guild.js countShort), unchanged
 //     CLEAR    adapter of the existing clearance: his credited clear (living.js clearDone), unchanged
+//     TARGET   (Questarchitektur, research 09 §3.4) the named head of a Dungeon level (q.target: dungeon, floor, slot):
+//              the individual of that slot in any instance of the level, its end in his fight after he took the contract
+//              (killed in the engine's combat, fled from it, surrendered); read from the individual's own record, which
+//              a renewal of the level keeps (entity.slot, status; living.js expiry changes no end), so no latch is needed.
+//              A death the story only tells, a head a company took and one ended before he took the contract never count
 //
 //   latchEvents(s, events, {haltAt}) -> quest.objective events
 //     the ordered events of this record (the reply's world application), from the first: each REACH of a contract that
@@ -19,7 +24,8 @@
 //     stays as it was, the fold reads a repetition as nothing). Before every step that depends on it in the same record
 //     (the turn-in on arriving at the hall, the deferred turn-in, the slip marks) its caller runs it (GPT-D-01).
 import { lineage } from './domain.js';
-import { clearDone } from './living.js';
+import { clearDone, sinceTaken } from './living.js';
+import { truth } from '../knowledge.js';
 import { countShort, tallyText, clearCreditKey } from './guild.js';
 import { isV2, objectiveAnchor } from './contract_terms.js';
 import { wornByPc, goneForGood } from './anchors.js';
@@ -72,9 +78,25 @@ export function evaluate(s, content, q, o) {
             const r = clearDone(s, q);
             return r?.ok ? { met: true, impossible: false, why: null, evidence: q.clear_credit || null, perf: clearCreditKey(q) } : none(r?.text || 'not cleared');
         }
+        case 'TARGET': {
+            const t = q.target;
+            const after = sinceTaken(s);
+            const head = t && Object.values(s.entities || {}).find((e) => e.slot?.dungeon === t.dungeon && Number(e.slot.floor) === Number(t.floor)
+                && e.slot.id === t.slot && e.slot.role === t.role && ownEnd(s, e) && after(q, e.id));
+            if (head) return { met: true, impossible: false, why: null, evidence: { ref: head.id, instance: head.slot.instance ?? null },
+                perf: `target:${t.dungeon}:${t.floor}:${head.slot.instance ?? head.slot.cycle}:${t.slot}` };
+            return none(`${o.what || 'the target'} has not fallen in his fight since he took the contract`);
+        }
         default:
             return none(`no block ${o?.block}`);
     }
+}
+
+/** An end of his fight: killed in the engine's combat, fled from it, surrendered (never a death the story only tells). */
+function ownEnd(s, e) {
+    const f = truth(s, e.id, 'status')[0];
+    if (f?.o === 'dead') return f.source?.kind === 'engine' && !!f.source.encounter;
+    return !!e.fled?.encounter || !!e.surrendered_to;
 }
 
 /**

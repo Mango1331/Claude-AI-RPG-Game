@@ -7,7 +7,6 @@ import {negotiationExtraction,reactionError,describeTerms} from './surrender.js'
 import {extractJsonObject} from './json.js';
 import { activeMessage, bindGeneratedReply, previousRevision, reconcileRevisions, rememberRevision } from './revisions.js';
 import { plannedNegotiation, actionInputOf, actionInputHash, actionPrefix, validateActionSelection, reconcileHudPlan, hostGuided, hudConflict } from '../action_input.js';
-import { boardRepairGuidance, boardSlotRepair, parseBoardSlot, parseInitialBoard, introOnly } from './guild.js';
 import { hasPartyTerms, ordinaryEqualSplit } from '../party.js';
 import { partyControl } from './party_actions.js';
 import { tradeDraft } from '../trade_input.js';
@@ -51,9 +50,10 @@ import { buildCatalog, extractorCatalog, guardContext } from './catalog.js';
 import { interpreterRequest, parseInterpretation, narrowConsent, INTERPRETER_VERSION } from './interpret.js';
 import { guardCommands } from './agency.js';
 import { COMPACT, extractorRequest, parseExtraction, EXTRACTOR_VERSION } from './extract.js';
-import { boardRequest, parseBoard, bookBoard, postBoard, startBoard, BOARD_VERSION, COUNT_BOARD_PROFILE, VARIABLE_BOARD_PROFILE } from './guild.js';
+import { postBoard, BOARD_VERSION } from './guild.js';
+import { planBoard, familiesOf } from './quests/index.js';
 import { extractionFailedEvents } from './world.js';
-import { hallOf, settlementOf, placeName, sameSettlement, membership, boardKey, today, sameDay, listingsOf, supportedRanks } from './domain.js';
+import { hallOf, settlementOf, placeName, sameSettlement, membership, boardKey, today, sameDay, listingsOf, listedToday, supportedRanks } from './domain.js';
 import { finalizeGrowth, growthDrafts, activationsOf, after } from './growth.js';
 import { FORGE_VERSION, forgeRequest, parseForge, passiveForgeRequest, parsePassiveForge } from './forge.js';
 import { passiveDrafts, offerPassives, deedEvidence } from './passive_growth.js';
@@ -355,7 +355,7 @@ function splitPartyDeparture(state, input, commands) {
     return [{type:'party', seq:1, act, who, quote:prefix}, {...commands[0], seq:2, quote:departure}];
 }
 
-async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previous = null, isCurrent = () => true, settings = {}, boardPrior = null }) {
+async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previous = null, isCurrent = () => true, settings = {} }) {
     const msg = chat[u];
     const p = lastReplyIndex(chat, u);
     const recent = p >= 0 ? recentText(chat[p].mes) : '';
@@ -404,13 +404,13 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
     if (pending && !pl.commands.some(c=>c.type==='negotiation_answer')) {
         if (pending.stage==='offered')
             return actionRefused(inputHash,'Antwort steht aus. Den Erzählzug wiederholen oder die Verhandlung abbrechen.',{plan,interp});
-        return executeMappedTurn(chat,content,{u,before,inputHash,llm,previous,boardPrior,plan,interp,typed:true,
+        return executeMappedTurn(chat,content,{u,before,inputHash,llm,previous,plan,interp,typed:true,
             m:{route:'v3',intent:{kind:'negotiation_answer',accept:false}},irRec:{v:IR_VERSION,route:'v3',reason:'counteroffer declined',links:[],acts:[]}});
     }
     const negotiated=plannedNegotiation(pl.commands,actionInput,hud,before,content,msg.mes);
     if (negotiated) {
         if (!negotiated.ok) return actionRefused(inputHash,negotiated.reason,{plan,interp});
-        return executeMappedTurn(chat,content,{u,before,m:negotiated.mapped,inputHash,llm,previous,boardPrior,plan,interp,typed:true,
+        return executeMappedTurn(chat,content,{u,before,m:negotiated.mapped,inputHash,llm,previous,plan,interp,typed:true,
             irRec:{v:IR_VERSION,route:'v3',reason:actionInput?'hud':'planner',links:[],acts:pl.commands}});
     }
     const combatChoice = hud?.phase || (actionInput?.selection.kind === 'phase' ? actionInput.selection : null);
@@ -426,7 +426,7 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
         }
         const valid = validateActionSelection(combatChoice,before,content);
         if (!valid.ok) return actionRefused(inputHash,valid.reason,{plan,interp});
-        return executeMappedTurn(chat,content,{u,before,m:valid.mapped,inputHash,llm,previous,boardPrior,plan,interp,typed:true,
+        return executeMappedTurn(chat,content,{u,before,m:valid.mapped,inputHash,llm,previous,plan,interp,typed:true,
             irRec:{v:IR_VERSION,route:'v3',reason:'hud',links:[],acts:combatChoice.steps.map(s=>({...s,source:'player'}))}});
     }
     if (!actionInput) pl.commands = splitPartyDeparture(before, msg.mes, pl.commands);
@@ -538,7 +538,7 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
         ...guarded.dropped.map((x) => ({ act: x.command?.type ?? null, seq: x.command?.seq ?? null, quote: x.command?.quote ?? null, source: 'planner', dropped: x.rule })),
     ].map(({ type, ...a }) => a);
     const irRec = { v: IR_VERSION, route: m.route === 'v4' ? 'v4' : 'v3', reason: 'planner', links: ir.links, acts };
-    const turn=await executeMappedTurn(chat,content,{u,before,m,guarded,inputHash,llm,previous,boardPrior,plan,interp,irRec,typed:!!actionInput,isCurrent,hintSlot:settings.hintSlot !== false,boardVariable:settings.boardVariable !== false});
+    const turn=await executeMappedTurn(chat,content,{u,before,m,guarded,inputHash,llm,previous,plan,interp,irRec,typed:!!actionInput,isCurrent,hintSlot:settings.hintSlot !== false});
     if (organisation && !turn.action_error) {
         turn.events=[...organisation.events,...turn.events];
         const outcome=turn.events.findLast(e=>e.t==='outcome.recorded')?.d.outcome;
@@ -564,7 +564,7 @@ async function nativePartyControl(before,content,input,ask,isCurrent) {
     return {events,party_calls:calls,command:{panels:['[SYSTEM // PARTY]\n'+lines.join('\n')],llm:null}};
 }
 
-async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},inputHash,llm,previous,plan,interp,irRec,typed=false,isCurrent=()=>true,hintSlot=true,boardVariable=true,boardPrior=null,routine=null}) {
+async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},inputHash,llm,previous,plan,interp,irRec,typed=false,isCurrent=()=>true,hintSlot=true,routine=null}) {
     const msg=chat[u],pl={ms:interp?.ms || 0,repaired:interp?.repaired};
     // Arch-Paket 4 (§13.6): the end of the last reply, as the planner read it (unlisted.js: the guard against invented targets)
     const lastReply = lastReplyIndex(chat, u);
@@ -600,9 +600,9 @@ async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},i
         const growth = await withGrowth(t, content, llm, previous);
         return { v: RECORD_V4, input_hash: inputHash, route: 'v3', ir: irRec, plan, interp, ...(ownPhaseRefused ? {own_phase_refused:true} : {}), ...growth, ...(m.intent.kind === 'ambiguous_target' ? {target_question:m.intent.candidates} : {}), events: [...(made && t.events.length ? made.events : []), ...growth.events], command: t.command ? { panels: t.command.panels, llm: t.command.llm } : null };
     }
-    // .281 Etappe 12 Teil B (D1a): the board profile switch (settings.boardVariable, on unless false; the caller's)
-    const need = boardFor(before, content, m.commands, { c: true, variable: boardVariable });
-    const board = need ? await generateBoard(llm, before, content, need, boardPrior) : null;
+    // research 09: the board a reading needs is the engine's, made before the story (no model call)
+    const need = boardFor(before, content, m.commands, { c: true });
+    const board = need ? engineBoard(before, content, need) : null;
     // .281 Etappe 10 (Fachplan B 2F): the hint slot's switch (settings.hintSlot, on unless false; the caller's)
     const sequence = storySequence(before, content, msg.mes, {
         invitations:true, panelUnlessOpen:!!routine, msg: u, commands: m.commands, dropped: guarded.dropped.filter((x) => !MECH_TYPES.includes(x.command?.type)), board, c: true, hintSlot, recent,
@@ -622,18 +622,12 @@ async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},i
     const t = step.value;
     // .287 (QUEST-06): the day's board of the hall his way leads to is up before the story tells his arrival; GPT-287-01:
     // where that day was not certain, before the story goes on in the hall he reached (arrivalBoard)
-    const arrival = !routine && !board && !t.command && t.state ? arrivalBoard(t.state, content, t.outcome, { variable: boardVariable }) : null;
-    const posted = arrival ? await generateBoard(llm, t.state, content, arrival, boardPrior) : null;
+    const arrival = !routine && !board && !t.command && t.state ? arrivalBoard(t.state, content, t.outcome) : null;
+    const posted = arrival ? engineBoard(t.state, content, arrival) : null;
     if (!isCurrent()) return actionRefused(inputHash,'Die Eingabe wurde geändert.');
     if (posted) postArrival(t, content, posted);
-    const pureBoardFailure = board?.failed && m.commands.length === 1 && m.commands[0].type === 'board.read'
-        && t.outcome?.resolutions?.[0]?.reason === 'generator_failed';
     const growth = await withGrowth(t, content, llm, previous);
     if (routine) t.command ||= routine.kind === 'trade.accept' ? localTradePanel(routine, t, growth) : localGuildPanel(routine, t, growth, content);
-    if (pureBoardFailure) t.command = {
-        panels:['[SYSTEM // QUESTBOARD]\nThe board could not be confirmed. You can read it again now.'],
-        llm:null,
-    };
     return {
         v: RECORD_V4, input_hash: inputHash, route: 'v4', ir: irRec, plan, interp,
         board: boardRecord(board || posted),
@@ -790,11 +784,9 @@ function implicitBoardRead(state, commands, input = '') {
 }
 
 /**
- * .281 Etappe 12 Teil B (D1a; Fachplan D §5.1; Auftrag §1 Rückfallschalter): `variable` (settings.boardVariable, on unless
- * false) chooses the profile of a NEW board only: count_hunt_clear_v with its variable slot, else count_hunt_clear as
- * .280. Contracts published or taken before keep their own terms and are turned in and paid by the same handlers.
+ * The board a message reads (board.read) needs: the hall he is in or the one an earlier GO of the message leads to.
  */
-export function boardFor(state, content, commands, { c = false, variable = true } = {}) {
+export function boardFor(state, content, commands, { c = false } = {}) {
     const read = commands.find((c) => c.type === 'board.read') || (c ? implicitBoardRead(state, commands) : null);
     if (!read) return null;
     let hall = hallOf(state, state.scene.at);
@@ -809,7 +801,7 @@ export function boardFor(state, content, commands, { c = false, variable = true 
         if (hall && c && !sameDay(state, cap)) return null;
     }
     if (!hall) return null;
-    return boardNeed(state, content, hall, read.rank || membership(state)?.rank || 'Novice', { c, variable });
+    return boardNeed(state, content, hall, read.rank || membership(state)?.rank || 'Novice', { c });
 }
 
 /**
@@ -820,10 +812,10 @@ export function boardFor(state, content, commands, { c = false, variable = true 
  * .287 (GPT-287-01): otherwise his confirmed arrival decides – the hall he stands in at this turn (an arrival an earlier
  * reply confirmed, over midnight or at a hall known only once he got there, or a day that turned while he was there)
  * gets the board of the day before the story goes on there, unless this turn's way leads him out of it. No reading needed,
- * none shown. One generation at most, and none where this turn posts a board anyway or today's stands.
+ * none shown. One board at most, and none where this turn posts a board anyway or today's stands.
  * @param s the state after this turn's engine steps (a registration in the same message counts)
  */
-export function arrivalBoard(s, content, outcome, { variable = true } = {}) {
+export function arrivalBoard(s, content, outcome) {
     if (!outcome || rulesetOf(s) < 2) return null;
     const rank = membership(s)?.rank || 'Novice';
     const here = hallOf(s, s.scene.at);
@@ -832,121 +824,51 @@ export function arrivalBoard(s, content, outcome, { variable = true } = {}) {
     const hall = go ? hallOf(s, go.to) : null;
     if (hall && hall !== here) {
         const cap = Number.isFinite(outcome.auth?.timeCap) ? outcome.auth.timeCap : content.rules.time.default_cap_min;
-        const need = sameDay(s, cap) ? boardNeed(s, content, hall, rank, { c: true, variable, auto: true }) : null;
+        const need = sameDay(s, cap) ? boardNeed(s, content, hall, rank, { c: true }) : null;
         return need ? { ...need, arrival: true } : null;
     }
     if (!here || gos.some((g) => typeof g.to !== 'string' || hallOf(s, g.to) !== here)) return null;
-    const need = boardNeed(s, content, here, rank, { c: true, variable, auto: true });
+    const need = boardNeed(s, content, here, rank, { c: true });
     return need ? { ...need, arrival: true, standing: true } : null;
 }
 
 /**
- * The generator's need for a hall's board of one rank, or null where today's is posted (or the rank has none here).
- * auto (.287 GPT-287-01): the engine's own try (arrivalBoard) – none where it failed today already (domain.js
- * guild.tried); a reading asks again.
+ * The need of a hall's board of one rank (research 09 §4.4), or null where today's is posted (or the rank has none
+ * here): the notices that still hang today (have) and how many new ones fill it to about rules guild.board.size
+ * (missing). The day's turnover takes down what no longer hangs (guild.js postBoard).
  */
-function boardNeed(state, content, hall, rank, { c = false, variable = true, auto = false } = {}) {
+function boardNeed(state, content, hall, rank, { c = false } = {}) {
     const branch = settlementOf(state, hall);
     if (!supportedRanks(state, content, branch).includes(rank)) return null;
     const board = state.guild.boards[boardKey(branch, rank)];
     if (board && board.day >= today(state)) return null;
-    if (auto && (state.guild.tried?.[boardKey(branch, rank)] ?? 0) >= today(state)) return null;
     const size = content.rules.guild.board?.size ?? 5;
-    // Prototype C (4.3.0-c.6): a new day's board is a new board: five notices, none of yesterday's (src/v4/commands.js
-    // board.read retires those), booked whole or not at all (generateBoard)
-    if (c) return { branch, rank, missing: size, day: today(state), have: [], c: true, ...(rulesetOf(state) >= 2 ? { profile: variable ? VARIABLE_BOARD_PROFILE : COUNT_BOARD_PROFILE, ...(content.rules.guild.outdoor_boards[rank] ? { progression: true, minimum: 4 } : {}) } : {}) };
-    const have = listingsOf(state, branch, rank);
-    const missing = size - have.length;
-    return missing > 0 ? { branch, rank, missing, day: today(state), have: have.map((q) => q.title) } : null;
+    const have = listingsOf(state, branch, rank).filter((q) => listedToday(state, q)).map((q) => q.id);
+    return { branch, rank, day: today(state), missing: Math.max(0, size - have.length), have, ...(c ? { c: true } : {}) };
 }
 
 /**
- * The Board generator with its one retry; listings validated (plan §6.4). A failure books nothing.
- * .287 A4 (V2): prior is the board an earlier resolution of this same player message generated (its record, kept over an
- * edit): where this request is the very one it answered (the same branch, rank, day, profile and every state the prompt
- * shows: req, its hash), its recorded answers are read again through the same checks against this state – no call. A
- * different request, or answers that no longer make a board, ask the generator as before.
+ * The engine's board (research 09 §4.3): the offers of the registered quest families the hall's world allows, chosen
+ * by weight, booked when the board is posted (guild.js postBoard). No model call; the same state, day and seed give the
+ * same board (swipe, regenerate and edit alike).
  */
-export async function generateBoard(llm, state, content, need, prior = null) {
-    const req = boardRequest(state, content, need);
-    const reqHash = hash32(JSON.stringify(req.messages));
-    if (prior?.answers?.length && !prior.failed && prior.req === reqHash) {
-        const answers = [...prior.answers];
-        const again = await generateBoard(async () => { if (!answers.length) throw new Error('no recorded answer'); return answers.shift(); }, state, content, need);
-        if (!again.failed) return { ...again, ms: 0, calls: [], reused: true };
-    }
-    const start = startBoard(state, need);
-    const valid = (x) => !!x?.listings?.length && !(need.c && x.listings.length < (need.minimum ?? need.missing));
-    const answers = []; // .282 K3: the parses of this start board's refused answers, latest last
-    let ms = 0;
-    let last = null;
-    const calls = [];
-    const said = []; // the answers in call order (A4: an edit of the message reads them again)
-    let repair = null;
-    let messages = req.messages;
-    for (let attempt = 0; attempt < 2; attempt++) {
-        if (attempt) messages = repair ? boardRequest(state, content, need, repair).messages : [...req.messages,
-            { role:'assistant', content:String(last?.answer || '') },
-            { role:'user', content:`That answer was not valid: ${(last?.errors || ['no answer']).join('; ')}. ${last?.hints ? last.hints + ' ' : ''}Answer again with only the corrected JSON object.` }];
-        const a = await ask(llm, messages, 'board');
-        ms += a.ms;
-        calls.push(a.call);
-        if (a.ok) said.push(a.content);
-        if (!a.ok) {
-            last = { errors: [a.error] };
-            if (need.minimum || !a.retryable) break;
-            continue;
-        }
-        const parseFull = attempt === 0 || need.minimum ? parseInitialBoard : parseBoard;
-        const slotRepair = repair;
-        const parse = (opts) => slotRepair ? parseBoardSlot(a.content, slotRepair, content, need, state, opts) : parseFull(a.content, content, need, state, opts);
-        let p = parse();
-        // .282 K3 (S14, GPT-282-04; ENT-377, ENT-384): the first board of a new campaign carries an introductory hunt. An
-        // answer valid without one gets the engine's own at once (guild.js introSubstitute); an answer the board's checks
-        // refuse keeps the existing bounded repair first, and gets it after the last attempt (below). Never a call more
-        if (start && valid(p)) { const q = parse({ intro: true }); if (valid(q)) p = q; }
-        else if (start) {
-            answers.push(parse);
-            // User23 (ENT-377): a first answer refused for the introductory requirement alone (guild.js introOnly) is a
-            // board with the engine's own introductory hunt where that makes it whole under all its checks: no repair
-            // call for it. Any other refusal keeps the bounded repair as before
-            if (!attempt && introOnly(p)) { const q = parse({ intro: true }); if (valid(q)) p = q; }
-        }
-        // Prototype C (4.3.0-c.6.1): fewer valid listings than the day's board asks for are no board (repaired once, else
-        // failed: yesterday's stays up), never a smaller day
-        const n = p.listings?.length;
-        const short = need.c && p.listings && n < (need.minimum ?? need.missing) ? [`${n} valid listing${n === 1 ? '' : 's'} of the ${need.missing} asked for${p.refused.length ? `; refused: ${p.refused.map((r) => `"${r.title}" (${r.why})`).join(', ')}` : ''}; write all ${need.missing}`] : null;
-        if (p.listings && p.listings.length && !short) return { ...need, listings: p.listings, refused: p.refused, ...(p.notes?.length ? { notes: p.notes } : {}), ms, calls, version: BOARD_VERSION, req: reqHash, answers: said };
-        if (!attempt && !need.minimum) repair = boardSlotRepair(a.content, p, state, content, need);
-        last = { answer: a.content, hints: boardRepairGuidance(a.content, content, need, false, p.refused), errors: [...(short || (p.errors.length ? p.errors : ['no valid listing'])), ...(!short ? (p.refused || []).map(r => `${r.title}: ${r.why}`) : [])].slice(0, 12) };
-    }
-    // .282 K3 (S14, GPT-282-04): no answer was valid: the start board takes the engine's introductory hunt into the latest
-    // answer whose other notices stand (the board's checks decide), else it fails as before
-    for (const parse of answers.reverse()) {
-        const p = parse({ intro: true });
-        if (valid(p)) return { ...need, listings: p.listings, refused: p.refused, ...(p.notes?.length ? { notes: p.notes } : {}), ms, calls, version: BOARD_VERSION, req: reqHash, answers: said };
-    }
-    return { ...need, listings: [], failed: (last?.errors || ['failed']).join('; ').slice(0, 200), ms, calls, version: BOARD_VERSION };
+export function engineBoard(state, content, need) {
+    const plan = planBoard(state, content, need, familiesOf(content));
+    return { ...need, offers: plan.offers, pool: plan.pool, ms: Math.round(plan.ms * 10) / 10, version: BOARD_VERSION };
 }
 
-/**
- * A board's entry in the player turn's record: what was generated, for whom, how long it took. .287: whether it was
- * posted on his way to the hall (arrival), read again from an earlier resolution (reused), and the answers it was made
- * from with its request's hash (A4; a failed board keeps none, a new resolution asks again).
- */
+/** A board's entry in the player turn's record: for whom, how many notices of how large a pool, how long it took. */
 function boardRecord(board) {
     if (!board) return undefined;
-    return { branch: board.branch, rank: board.rank, ms: board.ms, failed: board.failed || undefined, ...(board.failed && board.minimum ? {manualRetry:true} : {}), listings: board.listings.length, ...(board.calls?.length ? { llm: board.calls } : {}),
-        ...(board.arrival ? { arrival: true } : {}), ...(board.standing ? { standing: true } : {}), ...(board.reused ? { reused: true } : {}), ...(!board.failed && board.answers?.length ? { req: board.req, answers: board.answers } : {}) };
+    return { branch: board.branch, rank: board.rank, ms: board.ms, listings: board.offers.length, pool: board.pool, version: board.version,
+        ...(board.arrival ? { arrival: true } : {}), ...(board.standing ? { standing: true } : {}) };
 }
 
 /** .287 (QUEST-06): the board posted on his way to its hall joins this turn's record before its outcome (postBoard). */
 function postArrival(t, content, board) {
     const events = [];
     const emit = (e) => { applyEvent(t.state, e); events.push(e); };
-    if (board.listings?.length) postBoard(t.state, content, board, emit);
-    // on record for #audit; GPT-287-01: tried once that day (domain.js), the reading asks again
-    else emit({ t: 'board.failed', d: { branch: board.branch, rank: board.rank, error: board.failed, arrival: true, day: board.day } });
+    postBoard(t.state, content, board, emit);
     const at = t.events.findLastIndex((e) => e.t === 'outcome.recorded');
     t.events.splice(at < 0 ? t.events.length : at, 0, ...events);
 }
@@ -1009,11 +931,8 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
         const blocked = foldBlock(foldChat(chat,u+1));
         if (blocked) return {action:'fold_blocked',dirty:false,index:u,block:blocked,notice:blocked.notice};
     }
-    // an interpretation that failed is not cached: Regenerate asks again (plan §3.4); neither is a Board generation that
-    // failed: a new generation of the same message asks for the board again, with the interpretation it came with.
-    // .287 (QUEST-06): not the board of an arrival (nobody asked for it): its turn stays as it was, the reading asks again
-    const retryBoard = !!r && r.route === 'v4' && r.input_hash === inputHash && !r.interp?.failed && !!r.board?.failed && !r.board.manualRetry && !r.board.arrival;
-    if (type !== 'continue' && (!r || r.input_hash !== inputHash || r.action_input_hash!=null && r.action_input_hash!==actionHash || r.interp?.failed || retryBoard)) {
+    // an interpretation that failed is not cached: Regenerate asks again (plan §3.4)
+    if (type !== 'continue' && (!r || r.input_hash !== inputHash || r.action_input_hash!=null && r.action_input_hash!==actionHash || r.interp?.failed)) {
         const history = historyKey(chat, u);
         const current = () => isCurrent() && chat[u] === msg && lastPlayerIndex(chat) === u && hash32(msg.mes) === inputHash && actionInputHash(actionInputOf(msg))===actionHash && rec(msg) === originalRecord && historyKey(chat, u) === history;
         // Stage a missed extraction's gap too: a stale async request must leave every record untouched.
@@ -1066,9 +985,6 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             }
             if(reason){r=actionRefused(inputHash,reason);commit();return {action:'not_executed',dirty:true,index:u,notice:reason};}
         }
-        // .287 A4 (V2): the board an earlier resolution of this message generated (an edit keeps its record): generateBoard
-        // reads its answers again where the request is the same
-        const boardPrior = r?.route === 'v4' && r.board?.answers?.length && !r.board.failed ? r.board : null;
         const management = /^#party\s+(invite|tactic|wait|follow|remove|disband|accept|pay|help)(?:\s+(.+))?$/i.exec(msg.mes.trim());
         // User29 P06: a request for help in this fight is a party act in a fight too (his Turn there, as a tactical request)
         const partyMode = before.mode==='story' || (before.mode==='combat' && ['tactic','help'].includes(management?.[1].toLowerCase()));
@@ -1084,7 +1000,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             // decides everything else exactly as for the panel or the planner
             const choice = before.entities.pc?.status!=='dead' ? travelById(before, content, dest[1]) : null;
             r = choice
-                ? await executeMappedTurn(chat,content,{u,before,m:{route:'v4',commands:travelCommands(choice,{quote:msg.mes})},inputHash,llm,previous:null,boardPrior,typed:true,irRec:irRecord(ir),hintSlot:settings.hintSlot !== false,boardVariable:settings.boardVariable !== false})
+                ? await executeMappedTurn(chat,content,{u,before,m:{route:'v4',commands:travelCommands(choice,{quote:msg.mes})},inputHash,llm,previous:null,typed:true,irRec:irRecord(ir),hintSlot:settings.hintSlot !== false})
                 : actionRefused(inputHash,'Dieses Ziel ist von hier aus nicht verfügbar.');
         } else if (native?.combatRequest) {
             // A standalone coordination request already uses the PC's hold in battle.
@@ -1097,12 +1013,12 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             r = {v:RECORD_V4,input_hash:inputHash,route:'v4',ir:irRecord(ir),events:native.events,command:native.command,...(native.party_call?{party_call:native.party_call}:{}),...(native.party_calls?{party_calls:native.party_calls}:{})};
         } else if(actionInput?.mode==='hud_roleplay') {
             const m=validateActionSelection(actionInput.selection,before,content).mapped;
-            r=await executeMappedTurn(chat,content,{u,before,m,inputHash,llm,previous:null,boardPrior,typed:true,isCurrent:current,routine,hintSlot:settings.hintSlot !== false,boardVariable:settings.boardVariable !== false,
+            r=await executeMappedTurn(chat,content,{u,before,m,inputHash,llm,previous:null,typed:true,isCurrent:current,routine,hintSlot:settings.hintSlot !== false,
                 irRec:{v:IR_VERSION,route:m.route,reason:'hud',links:[],acts:[{...actionInput.selection,source:'hud'}]}});
         } else
         if (isC && !control) {
             if (typeof llm !== 'function') throw new Error('Runtime V4 needs an LLM call for the planner');
-            r = await plannedTurn(chat, content, { u, before, ir, inputHash, llm, previous: retryBoard ? r : null, isCurrent: current, settings, boardPrior });
+            r = await plannedTurn(chat, content, { u, before, ir, inputHash, llm, previous: null, isCurrent: current, settings });
             if (!current()) return stale();
             r.perf = turnPerf(r, t0, f0, waited);
             if(r.action_error){commit();return {action:'not_executed',dirty:true,index:u,notice:r.action_error};}
@@ -1122,7 +1038,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
         } else {
             if (typeof llm !== 'function') throw new Error('Runtime V4 needs an LLM call for the interpreter');
             const catalog = buildCatalog(before, content);
-            const ip = retryBoard ? { commands: r.interp.commands, ms: 0, repaired: !!r.interp.repaired, failed: false } : await interpretMessage(llm, content, catalog, msg.mes);
+            const ip = await interpretMessage(llm, content, catalog, msg.mes);
             if (!current()) return stale();
             if (ip.failed) {
                 r = {
@@ -1139,7 +1055,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             }
             const guarded = guardCommands(msg.mes, ip.commands, guardContext(before, content, catalog));
             const need = boardFor(before, content, guarded.kept);
-            const board = need ? await generateBoard(llm, before, content, need) : null;
+            const board = need ? engineBoard(before, content, need) : null;
             const t = playerTurnV4(before, content, msg.mes, {
                 msg: u, commands: guarded.kept, dropped: guarded.dropped, board,
                 interp: { version: INTERPRETER_VERSION, ms: ip.ms, source: ip.repaired ? 'json_repaired' : 'json', failed: false, error: null },

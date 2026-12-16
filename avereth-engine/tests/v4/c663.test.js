@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadContent, ROOT } from '../helpers.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
-import { contractReady, completeContract, boardRequest } from '../../src/v4/guild.js';
+import { contractReady, completeContract } from '../../src/v4/guild.js';
 import { CONTRACT_RULES, HANDOVER_RULES } from '../../src/v4/planner.js';
 import { rec } from '../../src/host.js';
 import { Chat4 } from './harness.js';

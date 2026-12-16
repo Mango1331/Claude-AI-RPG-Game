@@ -12,7 +12,7 @@ import { applyEvent } from '../../src/state.js';
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { resolveCommands } from '../../src/v4/commands.js';
 import { buildCatalog } from '../../src/v4/catalog.js';
-import { contractReady, isHunt as isHuntOf, boardRequest } from '../../src/v4/guild.js';
+import { contractReady, isHunt as isHuntOf } from '../../src/v4/guild.js';
 import { setFactEvents } from '../../src/knowledge.js';
 import { deedsOf, parseIntent } from '../../src/intent.js';
 import { questXp } from '../../src/progression.js';
@@ -167,13 +167,8 @@ test('a hunt without listed proof names trophies of the kills (4.1.2 wrote "Proo
     assert.match(line, /Proof: trophies of the kills brought to a Guild hall; no local inspection, witness or signature is required\./);
 });
 
-test('the Board generator is told the difference, and its version says the prompt changed', async () => {
-    const need = { branch: 'loc.redmarch', rank: 'Novice', missing: 5, day: 1, have: [] };
-    const req = boardRequest(base, content, need);
-    const text = JSON.stringify(req);
-    assert.match(text, /Mixed work \(repair the old watch post and clear out what nests in it\) keeps a fitting proof for each part/);
-    const { BOARD_VERSION } = await import('../../src/v4/guild.js');
-    assert.notEqual(BOARD_VERSION, 'board-4.4', '4.1.2 changed the prompt and schema (task, hunt proof) and kept board-4.4');
+test('the narrator is told that mixed work keeps the proof its other parts need', async () => {
+    // (Questarchitektur: the Board generator's half of this test is removed with the generator)
     assert.match(fs.readFileSync(path.join(ROOT, 'content/narrator/Avereth_Narrator_Contract_v4.txt'), 'utf8'), /Mixed work keeps the proof its other parts need/);
 });
 

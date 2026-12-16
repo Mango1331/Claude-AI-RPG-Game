@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { loadProductContent } from '../helpers.js';
-import { parseBoard, boardRequest, bookBoard, defeatTally } from '../../src/v4/guild.js';
+import { bookBoard, defeatTally } from '../../src/v4/guild.js';
 import { boardFor } from '../../src/v4/runtime.js';
 import { startCampaign, materialise } from '../../src/engine.js';
 import { applyEvent } from '../../src/state.js';
@@ -14,7 +14,7 @@ import { resolveCommands } from '../../src/v4/commands.js';
 import { setFactEvents } from '../../src/knowledge.js';
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { buildContext } from '../../src/context.js';
-import { generateBoard } from '../../src/v4/runtime.js';
+// (removed with the Board generator: generateBoard)
 import { validateState } from '../../src/validate.js';
 import { scaleCreature } from '../../src/npcgen.js';
 import { runCommands } from '../../src/commands.js';
@@ -69,52 +69,7 @@ test('F progression (B1 .130): world progression is the current rule, no campaig
         assert.equal('f_progression' in start, false); assert.match(start.engine_version, /^\d+\.\d+\.\d+-c\./);
     }
 });
-test('F progression: live board requests select world progression without changing the 5-notice family', () => {
-    // .281 Etappe 12 Teil B (D1a; Fachplan D §5.1, ENT-117): a new board's profile is the variable one by the switch
-    // (settings.boardVariable, on unless false); switched off it is count_hunt_clear as before. Both keep world progression
-    // and the board's five places (the variable slot is one of them) and never read the PC level
-    const s = state(), n = boardFor(s, c, [{ seq: 1, type: 'board.read', rank: 'Novice' }], { c: true });
-    assert.equal(n.profile, 'count_hunt_clear_v'); assert.equal(n.progression, true); assert.equal(n.missing, 5);
-    const off = boardFor(s, c, [{ seq: 1, type: 'board.read', rank: 'Novice' }], { c: true, variable: false });
-    assert.equal(off.profile, 'count_hunt_clear'); assert.equal(off.progression, true); assert.equal(off.missing, 5);
-    const level = s.entities.pc.sheet.level;
-    for (const x of [n, off]) {
-        const r = boardRequest(s, c, x);
-        assert.match(r.system, /habitat/); assert.match(r.system, /12.{0,8}14/);
-        const before = r.messages;
-        s.entities.pc.sheet.level = 14;
-        assert.deepEqual(boardRequest(s, c, x).messages, before, 'world offers never use the PC level');
-        s.entities.pc.sheet.level = level;
-    }
-});
-test('current Novice board accepts five low or five high hunts, while each contract must fit its habitat and rank', () => {
-    const s = state();
-    const n = { ...need(s), profile: 'count_hunt_clear' };
-    for (const [level, min_level, max_level] of [[1,1,3], [14,12,14]]) {
-        const ls = listings().map(l => ({ ...l, level, qtype:'standard', habitat:{...l.habitat,min_level,max_level} }));
-        assert.equal(parse(s,ls,n).listings?.length,5);
-        ls[0].level = 15;
-        assert.match(parse(s,ls,n).refused[0].why,/outside/);
-    }
-    assert.doesNotMatch(boardRequest(s,c,n).system,/at least one hunt at levels|At least one hunt is an introductory/);
-});
 
-test('F progression: a complete world-bound F board validates with one weak introductory hunt', () => {
-    const r = parse(state()); assert.equal(r.listings?.length, 5, JSON.stringify(r)); assert.equal(r.refused.length, 0);
-});
-test('F progression: all-L1 replacement boards and mismatched quest recommendations are refused', () => {
-    const s = state(), low = listings().map(l => ({ ...l, level: 1, habitat: { ...l.habitat, min_level: 1, max_level: 3 } }));
-    const refused = parse(s, low);
-    assert.ok(refused.errors.length || !refused.listings || refused.listings.length < 5, 'a fresh board must expose the full F range');
-    const ls = listings(); ls[2].level = 1;
-    assert.ok(parse(s, ls).refused.some(x => /level|population|habitat/i.test(x.why)));
-});
-test('F progression: a population cannot be assigned to a settlement or an unrelated species', () => {
-    const s = state(), ls = listings(); ls[2].objectives[0].where = 'Glassmere';
-    assert.ok(parse(s, ls).refused.length);
-    const other = listings(); other[2].habitat.species = 'cave beetle'; other[2].habitat.anchor = 'arthropod';
-    assert.ok(parse(s, other).refused.length);
-});
 test('F progression: booking fixes a reported world population without spawning or moving anyone', () => {
     const { s, base, events, quests } = booked();
     assert.equal(quests.length, 5);
@@ -169,13 +124,6 @@ test('F progression: JSON event replay preserves populations, contracts and crea
     const { s, base, events, emit, quests } = booked(); beast(s, emit, quests[3].hunt.at);
     const replay = copy(base); for (const e of JSON.parse(JSON.stringify(events))) applyEvent(replay, e);
     assert.deepEqual(replay.places, s.places); assert.deepEqual(replay.quests, s.quests); assert.deepEqual(replay.entities, s.entities);
-});
-test('F progression: a board request without world progression (an older rank\'s profile) needs no habitat', () => {
-    // B1 (.130): no campaign is without world progression any more; boardFor still asks a non-Novice rank without it
-    const s = state();
-    const ls = listings().map(({ habitat, ...l }) => ({ ...l, level: 1 }));
-    const n = { ...need(s) }; delete n.progression;
-    assert.equal(parse(s, ls, n).listings?.length, 5);
 });
 test('F progression: P2 gives Bolt a real cost benefit, remains monotonic and never makes a paid skill free', () => {
     const bolt = c.skills.get('mage.arcane_bolt');
@@ -243,30 +191,6 @@ test('F progression: actual arrival and extraction bind a creature to the report
     assert.equal(foes.length, 2, JSON.stringify(r.record?.rejected));
     assert.ok(foes.every(e => e.profile.level >= 4 && e.profile.level <= 7));
     assert.deepEqual(validateState(r.state, c), []);
-});
-test('F progression: a unique wolf anchor is corrected locally, a second bad contract still requires repair', async () => {
-    const s = state(), n = need(s), original = copy(s), bad = listings(); bad[2].habitat.anchor = 'ogre';
-    let calls = 0;
-    const r = await generateBoard(async () => JSON.stringify({ listings: ++calls === 1 ? bad : listings() }), s, c, n);
-    assert.equal(calls, 1); assert.deepEqual(r.listings, parse(s).listings); assert.deepEqual(s, original);
-    bad[1].habitat.max_level = 14;
-    calls = 0;
-    const repaired = await generateBoard(async () => JSON.stringify({ listings: ++calls === 1 ? bad : listings() }), s, c, n);
-    assert.equal(calls, 2); assert.deepEqual(repaired.listings, parse(s).listings); assert.deepEqual(s, original);
-    calls = 0;
-    const fail = await generateBoard(async () => { calls++; return JSON.stringify({ listings: bad }); }, s, c, n);
-    assert.equal(calls, 2); assert.equal(fail.listings.length, 0); assert.deepEqual(s, original);
-});
-test('F progression: four outdoor hunts plus the existing Dungeon clearance still validate', () => {
-    const s = copy(fixture.states[8]); s.guild.boards = {}; s.meta.f_progression = true;
-    const clear = JSON.parse(fixture.boards[0].answer).listings[4];
-    const r = parse(s, [...listings().slice(0, 4), clear]);
-    assert.equal(r.listings?.length, 5, JSON.stringify(r));
-});
-test('F progression: a hunt inside a Dungeon never replaces its canonical slot levels with a habitat', () => {
-    const s = copy(fixture.states[8]); s.guild.boards = {}; s.meta.f_progression = true;
-    const ls = listings(); ls[2].objectives[0].where = 'Glimmerdeep Grotto, level 1';
-    assert.ok(parse(s, ls).refused.length);
 });
 test('F progression: the narrator receives the same world population before meeting its creatures', () => {
     const { s, quests } = booked(); const q = quests[2]; q.status = 'active';
@@ -360,27 +284,6 @@ test('F progression: P2 display and a real Bolt agree at exactly nine available 
     const attack = outcomeOf(g).records?.find(r => r.actor === 'pc' && r.kind === 'attack');
     assert.ok(attack, JSON.stringify(outcomeOf(g))); assert.equal(attack.cost.amount, 9);
     assert.equal(g.state().entities.pc.sheet.mp, 0);
-});
-
-test('Proven board read binds the approved E population to each published outdoor contract', () => {
-    const s = state();
-    s.guild.membership = {...s.guild.membership, rank:'Proven'};
-    const n = boardFor(s,c,[{seq:1,type:'board.read',rank:'Proven'}],{c:true});
-    assert.equal(n?.progression,true);
-    const windows = c.monsters.outdoor.E.windows;
-    const notices = listings().map((l,i) => {
-        const [min_level,max_level] = windows[i];
-        return {...l,rank:'Proven',level:min_level,habitat:{...l.habitat,min_level,max_level}};
-    });
-    const result = parse(s,notices,n);
-    assert.equal(result.listings?.length,5,JSON.stringify(result));
-    const emit = event => applyEvent(s,event);
-    bookBoard(s,c,n,result.listings,emit);
-    for (const q of Object.values(s.quests).filter(q=>q.rank==='Proven' && q.status==='listed')) {
-        assert.ok(populationsOf(s,q.hunt.area)[0].levels[0]>=15); // ADAPTED (Arch-P3, area model)
-        const enemy=beast(s,emit,q.hunt.at,'mon.'+q.id);
-        assert.ok(enemy.profile.level>=15 && enemy.profile.level<=29);
-    }
 });
 
 test('an exceptional adult beside its F pack has its own fixed profile and no population credit',()=>{

@@ -19,37 +19,17 @@ import { slug, normText, hash32 } from '../util.js';
 import { itemProfile, pieceReturn } from './items.js';
 import { placeLabel, placeWords } from './place_book.js';
 import { hallOf, hallOfSettlement, settlementOf, realmOf, heldBy, membership, listingsOf, listedToday, boardKey, today, contracts, supportedRanks, placeName, validEncounterLevels, namesKind, namesPeople, peopleNamed, sameKinds, namesYoung, sameSpecies, OUTCOME_NOTE, progressKey, umlandOf, lineage, kindOf, familyOf, sameFamily } from './domain.js';
-import { isV2, VARIABLE_BOARD_PROFILE, FAMILIES, normalizeVariable, variableListingWhy, bookTerms, activeObjectiveConflict, recoverableWhy } from './contract_terms.js';
+import { isV2, recoverableWhy } from './contract_terms.js';
+import { contractKeys, contractId, bookOffer } from './quests/core.js';
 import { goalState, perfBase, fullTiers } from './objectives.js';
 import { SITE, anchorsHere, wornByPc } from './anchors.js';
 import { KNOWN, boardPlaceEvents } from './known.js';
 
 export const REGISTRATION_OFFER = 'offer.registration';
 export const PLATE_ID = 'obj.guild_plate';
-// board-5.6 (.281 Etappe 12 Teil B, D1a; Fachplan D §5, ENT-117 O1-B, Fachplan E §D2): the profile count_hunt_clear_v
-// (settings.boardVariable, on unless false; only for new boards) asks for the board's hunts and its Dungeon clearance
-// as before with one hunt fewer, plus ONE variable contract v2 in "variable" (family reach: arrive at a named place;
-// recover: a client's thing in the search area of a named place, optionally with the REACH of that place; anchors
-// {key, kind site|object, name, parent, desc, scope}, objectives {id, block REACH|RECOVER, anchor}, partial null or
-// {name, needs}) and ONE "fallback_hunt" in the hunt schema, both in the same answer: an invalid variable slot takes the
-// fallback hunt, an invalid fallback leaves a board of four (.208), never a second call. The generator writes no ids, XP,
-// partial amount or location or state of a thing; the PLACES OF THIS LAND line gives the known places a site may lie in.
-// Payout: the hunt guidance of the level band times the family's orientation (content rules.guild.board.variable,
-// calibration values [X]). Under count_hunt_clear (switch off) the rules are board-5.5's. Teil D (I-P0; Fachplan I §3,
-// Beleg 02 §4.1 rows 1 and 3; ENT-227, ENT-287) changed only example texts under this version, in every profile and in
-// the A and C prompts alike: the task and desired_end_state examples carry placeholders (<creature>, <place>, <what the
-// client needs>) instead of one live board's bog striders at the eel-weirs of the Reed Flats, and the delivery examples
-// <name>, <role>, <exact place> instead of Fenwick, the toll clerk, Quarry Gate Toll Station, Gretha at Thornhollow and
-// the Receiving Shed; the form words (task, desired_end_state, delivery:{v:1,mode:"give",…}, "<role> at <place>",
-// "deposit at") and every rule are unchanged.
-export const BOARD_VERSION = 'board-5.9'; // User29 P31: recently completed work of the branch in the prompt; P32: a shortened habitat copy dropped (board-5.8: .287 A3/A2)
-export const HUNT_BOARD_PROFILE = 'hunt_clear'; // cached historical board answers
-export const COUNT_BOARD_PROFILE = 'count_hunt_clear';
-export { VARIABLE_BOARD_PROFILE };
-/** The count profile and its variable form (.281 D1a): the same hunts and clearance, counted by the engine. */
-const counted = (profile) => profile === COUNT_BOARD_PROFILE || profile === VARIABLE_BOARD_PROFILE;
-const QTYPES = ['minor', 'standard', 'dangerous', 'major'];
-const VERBS = ['GO', 'FIND', 'TALK', 'GET', 'GATHER', 'GIVE', 'DELIVER', 'USE', 'REPAIR', 'DEFEND', 'ESCORT', 'ATTACK', 'DEFEAT'];
+// Questarchitektur (research 09_FACHPLAN_QUESTARCHITEKTUR): the board is the engine's (src/v4/quests): no generator,
+// no prompt, no repair. BOARD_VERSION names the engine board in a turn's record.
+export const BOARD_VERSION = 'board-engine-1';
 
 export const feeOf = (content) => content.rules.guild.registration_fee_gold ?? 20;
 export const ranksOf = (content) => content.rules.guild.ranks;
@@ -162,60 +142,33 @@ export function clearCreditKey(q) {
     return c?.dungeon && c.instance ? `clear:${c.dungeon}:${Number(c.floor)}:${c.instance}` : null;
 }
 
-/** One active PC clearance per canonical Dungeon/floor (its stable key). Existing active contracts are never revoked. */
-export function activeClearConflict(s, q) {
-    if (deliveryRuleset(s) < 2 || q.kind !== 'guild_contract') return null;
-    const key = clearKey(q);
-    return key && Object.values(s.quests).find(other => other.id !== q.id && other.kind === 'guild_contract' && other.status === 'active'
-        && (other.taker || 'pc') === 'pc' && clearKey(other) === key);
-}
-
-/** Existing mechanical targets, not notice titles, define duplicate hunts. No per-kill allocation. */
-function huntTargets(s, content, q, branch = q.source?.branch) {
-    if (!s || deliveryRuleset(s) < 2 || (q.kind && q.kind !== 'guild_contract') || clearOf(s, q)) return new Set();
-    const objectives = (q.objectives || []).filter(o => KILL_WORK.has(o.verb) && Number.isInteger(o.qty) && o.qty > 0);
-    if (!objectives.length) return new Set();
-    // Arch-Paket 3 (§13.4.5): a hunt's target is its population, its area and its species
-    if (q.hunt?.area) return new Set([`population:${popKey(q.hunt.area, q.hunt.species)}`]);
-    if (q.habitat) {
-        const where = objectives[0].where || '', ground = huntGround(s, { branch }, where);
-        // the species as the area's population names it (singular, plural, a general name): one population, one target
-        const pop = ground.area && !ground.fresh ? populationFor(s, ground.area, q.habitat.species || '') : null;
-        return new Set([ground.area && !ground.fresh ? `population:${popKey(ground.area, pop ? pop.species : q.habitat.species || '')}` : `new:${realmOf(s, branch)}:${normText(where)}:${normText(q.habitat.species || '')}`]);
+/**
+ * Questarchitektur (research 09 §4.2): one active contract of his per identity it binds – the population of an area, a
+ * Dungeon level (its clearance and its head are one matter), a thing to recover (quests/core.js contractKeys, the same
+ * keys the board checks). A site is no exclusive goal (N7: overlapping arrivals are allowed). Existing active contracts
+ * are never revoked. Returns {other, why} or null.
+ */
+export function activeConflict(s, q) {
+    if (q?.kind !== 'guild_contract') return null;
+    const mine = contractKeys(s, q).filter((k) => !k.startsWith('site:'));
+    if (!mine.length) return null;
+    for (const other of contracts(s)) {
+        if (other.id === q.id || other.status !== 'active' || (other.taker || 'pc') !== 'pc') continue;
+        const key = contractKeys(s, other).find((k) => mine.includes(k));
+        if (!key) continue;
+        const kind = key.split(':')[0];
+        const why = kind === 'population' ? `the active hunt ${other.id} for these counted targets` : kind === 'clear' || kind === 'target'
+            ? `the active contract ${other.id} for this Dungeon and level` : `the active contract ${other.id} for the same thing`;
+        return { other, why };
     }
-    const targets = new Set();
-    // .281 (ENT-348): an encounter's key is its floor instance and its slot (until .280 its ref, a text that encodes them)
-    if (q.dungeon) cullPopulation(s, content, q.dungeon, (sl, own) => {
-        if (objectives.some(o => cullKind(content, o, { species: sl.species, anchor: sl.anchor, role: sl.role, title: sl.name })))
-            targets.add(`slot:${q.dungeon}:${own.instance}:${sl.id}`);
-        return false;
-    // .281 Etappe 12 (V3): a booked contract by the level booked with it (q.floor), else the whole Dungeon, as its count
-    // reads it (areaOf); its words were read where it was booked (bookBoard), never again here. A listing still being
-    // read from the generator's answer (no status yet) by the levels its words name, as before
-    }, { levels: Number.isInteger(q.floor) ? [q.floor] : typeof q.status === 'string' ? null : levelsNamed(objectives.map(o => o.where || '').join('\n')) });
-    return targets;
-}
-
-function huntConflict(s, content, q, pool, branch) {
-    const targets = huntTargets(s, content, q, branch);
-    return targets.size ? pool.find(other => other !== q && (!q.id || other.id !== q.id)
-        && [...huntTargets(s, content, other, other.source?.branch || branch)].some(key => targets.has(key))) : null;
-}
-
-export function activeHuntConflict(s, content, q, branch = q.source?.branch) {
-    return huntConflict(s, content, q, Object.values(s.quests).filter(other => other.status === 'active'
-        && other.kind === 'guild_contract' && (other.taker || 'pc') === 'pc'), branch);
+    return null;
 }
 
 /** Accept a listed contract at its hall: active, the clerk logs it, Alaric receives its contract slip. */
 export function acceptContract(s, content, q, emit, { step } = {}) {
-    const conflict = activeClearConflict(s, q);
-    if (conflict) return { ok: false, reason: `he already holds the active contract ${conflict.id} for this Dungeon and level` };
-    const hunt = activeHuntConflict(s, content, q);
-    if (hunt) return { ok: false, reason: `he already holds the active hunt ${hunt.id} for these counted targets` };
-    // .281 Etappe 12 Teil B (D1a; Fachplan D §9.1): one active contract of his per thing to recover (its exclusive key)
-    const same = activeObjectiveConflict(s, q);
-    if (same) return { ok: false, reason: `he already holds the active contract ${same.id} for the same thing` };
+    // the board's own check of the identities a contract binds (research 09 §4.2), at the desk again
+    const conflict = activeConflict(s, q);
+    if (conflict) return { ok: false, reason: `he already holds ${conflict.why}` };
     // .282 K3 (GPT-281-E12-02): the thing of a listed contract v2, handed to the Guild or gone for good since it was
     // listed, cannot be recovered: the listing is withdrawn (the one way a listing leaves its board), nothing is taken
     if (isV2(q) && q.status === 'listed') {
@@ -311,7 +264,8 @@ export function defeatTally(s, content, q) {
     const beings = Object.values(s.entities).filter((e) => e.kind === 'creature' || e.kind === 'npc');
     // Arch-P4 (K0 found_dead): a death the reply only shows (the dead line, source narration) is no kill of his
     const dead = beings.filter((e) => status(e)?.o === 'dead' && status(e).source?.kind !== 'narration' && (status(e).since?.turn ?? 0) >= since);
-    const fled = (q.count_rule ? q.count_rule === 'killed_or_fled' : drivesOff(content, q)) ? beings.filter((e) => status(e)?.o !== 'dead' && e.fled && (e.fled.turn ?? 0) >= since) : [];
+    // a flight counts only where the contract says so (count_rule killed_or_fled); the engine's hunts count kills (research 09 §8)
+    const fled = q.count_rule === 'killed_or_fled' ? beings.filter((e) => status(e)?.o !== 'dead' && e.fled && (e.fled.turn ?? 0) >= since) : [];
     const same = sameKinds(content);
     // Patch 8: where a death counts for this contract: in the Dungeon (and level) it names, else in its branch's land
     // (wolves along the way to the den are the same hunt; a wolf of another realm is not). Only beings met in his own
@@ -442,7 +396,7 @@ export function huntAllocation(s, content) {
     };
     const rows = hunts.map((q) => ({ q, why: huntWhyNot(s, content, q), need: need(q), got: 0, closed: closed(q),
         taken: (q.history || []).findLast((h) => h.status === 'active') }));
-    const count = (q) => q.count_rule ? q.count_rule === 'killed_or_fled' : drivesOff(content, q);
+    const count = (q) => q.count_rule === 'killed_or_fled';
     const ends = Object.values(s.entities).filter((e) => e.kind === 'creature' && (truth(s, e.id, 'status')[0]?.o === 'dead' || e.fled))
         .map((e) => ({ e, end: endOf(e), mark: s.end_marks?.[e.id] ?? Infinity }))
         .sort((a, b) => a.mark - b.mark || (a.end?.turn ?? 0) - (b.end?.turn ?? 0) || (a.e.id < b.e.id ? -1 : a.e.id > b.e.id ? 1 : 0));
@@ -521,44 +475,37 @@ export function huntDangerText(s, q) {
 }
 
 /**
- * Patch 8: what a contract's goal is, as the board, the catalog and the HUD show it: "(4)" for a cull with its number
- * (on the board), "— 2/4 defeated" once taken; "— Clear Old Crown Catacombs, level 1" for a Dungeon level, with its
- * state once taken. Empty for other work.
+ * What a contract's goal is, as the board, the catalog and the HUD show it (research 09 §7): each objective, once taken
+ * with its state – a hunt with its number, the engine's count and its rule; a level to clear with his clear; a head, a
+ * site, a thing done or open – and the partial tier. A level cleared this cycle says so where the contract is offered
+ * (User30 .289 B6). '' for a contract that is no contract v2.
  */
 export function goalText(s, content, q, { board = false, danger = false } = {}) {
-    // .281 Etappe 12 Teil B (D1a; Fachplan D §8.2): a contract v2 by its objectives, each with its state once taken
-    if (isV2(q)) {
-        const g = q.status === 'active' && !board ? goalState(s, content, q) : null;
-        const st = g?.objectives || null;
-        const taken = q.status === 'listed' && activeObjectiveConflict(s, q) ? ' — ALREADY ACTIVE under another contract for the same thing; cannot take a second one' : '';
-        // .281 Teil C (§8.2): once taken, the partial tier says whether it is reached and what settling it pays (his choice)
-        const part = q.tiers?.partial ? ` (part: ${q.tiers.partial.name}${g?.partial && !g.ready ? ` ✓ reached — settles for ${q.settle?.partial?.pay_gold ?? 0} gold if he chooses` : ''})` : '';
-        return ` — ${(q.objectives || []).map((o) => `${objectiveLine(o, q)}${st ? `: ${st[o.id]?.met ? 'done ✓' : st[o.id]?.impossible ? 'no longer possible' : 'open'}` : ''}`).join('; ')}${part}${taken}`;
-    }
-    const clear = clearOf(s, q);
-    if (clear) {
-        const name = s.places[clear.dungeon]?.name || clear.dungeon;
-        // User30 .289 (B6, C30-17): a level cleared this cycle says so where the contract is offered, with the Dungeon's
-        // renewal (living.js renewText): taken now, only his clear after that renewal fulfils it
-        const x = livingOf(s, clear.dungeon);
-        const done = x && q.status === 'listed' ? x.run.floors[clear.floor]?.cleared : null;
-        const cycle = done ? ` · level ${clear.floor} already cleared this cycle (${done.credit === 'pc' ? 'by him' : 'by others'}); the Dungeon ${renewText(s, x)}: only his clear after the renewal fulfils it` : '';
-        if (board || q.status !== 'active') return ` — Clear ${name}, level ${clear.floor}${cycle}${q.status === 'listed' && activeClearConflict(s, q) ? ' — ALREADY ACTIVE under another contract; cannot take a second one' : ''}`;
-        return ` — Clear ${name}, level ${clear.floor}: ${clearDone(s, q).text}`;
-    }
-    const kills = (q.objectives || []).filter((o) => o.verb === 'DEFEAT' && Number.isInteger(o.qty) && o.qty > 0);
-    if (!kills.length) return '';
-    const risk = danger ? ` · ${kills.map(o => o.qty).join(' + ')} kills total · ${huntDangerText(s, q)}` : '';
-    // MECH-01: the board says what counts before he takes it (huntTermsText), not only the HUD once taken
-    const rule = board && huntRuleText(s, q) ? ` · ${huntRuleText(s, q)}` : '';
-    if (board || q.status !== 'active') return ` (${kills.map((o) => o.qty).join(' + ')})${rule}${risk}${q.status === 'listed' && activeHuntConflict(s, content, q) ? ' — ALREADY ACTIVE under another hunt; cannot take the same targets twice' : ''}`;
-    // T7 (Mechanikrunde): what the count of a world hunt takes, and why its latest ends of the family did not count
-    const tally = defeatTally(s, content, q);
-    const not = tally.flatMap((t) => t.not || []).slice(0, 2);
-    // User30 .289 (B1, C30-04): a hunt the engine counts is READY by that count, the desk's own check (contractReady),
-    // whether or not the story said so; derived here, never a second state of the contract
-    const ready = q.count_rule && contractReady(s, content, q, { c: true }).mode === 'engine_count' ? ' · READY for turn-in' : '';
-    return ` — ${tally.map((t) => `${t.done}/${t.qty} defeated`).join(', ')}${huntRuleText(s, q) ? ` · ${huntRuleText(s, q)}` : ''}${not.length ? ` · not counted: ${not.join('; ')}` : ''}${risk}${ready}`;
+    if (!isV2(q)) return '';
+    const g = q.status === 'active' && !board ? goalState(s, content, q) : null;
+    const st = g?.objectives || null;
+    const conflict = q.status === 'listed' ? activeConflict(s, q) : null;
+    const taken = conflict ? ` — ALREADY ACTIVE: he holds ${conflict.why}; cannot take a second one` : '';
+    const part = q.tiers?.partial ? ` (part: ${q.tiers.partial.name}${g?.partial && !g.ready ? ` ✓ reached — settles for ${q.settle?.partial?.pay_gold ?? 0} gold if he chooses` : ''})` : '';
+    const line = (o) => {
+        const base = objectiveLine(o, q);
+        if (o.block === 'DEFEAT') {
+            const rule = huntRuleText(s, q) ? ` · ${huntRuleText(s, q)}` : '';
+            if (!st) return `${base}${rule}${danger ? ` · ${huntDangerText(s, q)}` : ''}`;
+            const tally = defeatTally(s, content, q);
+            const not = tally.flatMap((x) => x.not || []).slice(0, 2);
+            return `${base}: ${tally.map((x) => `${x.done}/${x.qty} defeated`).join(', ')}${st[o.id]?.met ? ' ✓' : ''}${rule}${not.length ? ` · not counted: ${not.join('; ')}` : ''}`;
+        }
+        if (o.block === 'CLEAR' && q.clear) {
+            if (st) return `${base}: ${clearDone(s, q).text}`;
+            const x = livingOf(s, q.clear.dungeon);
+            const done = x && q.status === 'listed' ? x.run.floors[q.clear.floor]?.cleared : null;
+            return `${base}${done ? ` · level ${q.clear.floor} already cleared this cycle (${done.credit === 'pc' ? 'by him' : 'by others'}); the Dungeon ${renewText(s, x)}: only his clear after the renewal fulfils it` : ''}`;
+        }
+        return st ? `${base}: ${st[o.id]?.met ? 'done ✓' : st[o.id]?.impossible ? 'no longer possible' : 'open'}` : base;
+    };
+    // the engine's goal met: READY until the turn-in (the HUD line; Questarchitektur: every hunt is a contract v2)
+    return ` — ${(q.objectives || []).map(line).join('; ')}${part}${taken}${g?.ready ? ' · READY for turn-in' : ''}`;
 }
 
 /**
@@ -588,14 +535,6 @@ export function huntTermsText(s, q, { report = true } = {}) {
     if (!o) return '';
     const seen = report && o.what ? `; the notice's ${String(o.what).trim()}${o.where ? ` at ${String(o.where).trim()}` : ''} is only where they were seen, not a condition` : '';
     return `${o.qty} kill${o.qty === 1 ? '' : 's'} — ${rule}${seen}`;
-}
-
-/** Does the contract allow its targets to be driven off ("driven off or destroyed", "Clear the hounds from …")? */
-export function drivesOff(content, q) {
-    const w = content.rules.guild?.drive_off;
-    if (!w) return false;
-    const re = new RegExp(`\\b(?:${w.verbs})\\b(?:\\s+[a-z'-]+){0,3}?\\s+(?:${w.after})\\b|\\b(?:${w.alone})\\b`, 'i');
-    return re.test([q.title, q.desired_end_state, q.description].filter(Boolean).join(' '));
 }
 
 /** "3 of 4 bog striders": the tally as the engine block and the catalog show it. */
@@ -713,6 +652,9 @@ export function amountText(o) {
  * counts; the REACH of that place in a recover contract is no condition of the full goal (objectives.js fullTiers).
  */
 const objectiveLine = (o, q = null) => {
+    if (o.block === 'DEFEAT') return `DEFEAT ${o.qty} ${o.what}${o.where ? ` (seen at ${o.where})` : ''}`;
+    if (o.block === 'CLEAR') return `CLEAR ${o.what}`;
+    if (o.block === 'TARGET') return `TARGET ${o.what}${o.where ? ` (${o.where})` : ''} — this one individual, its end in his fight`;
     const recover = (q?.objectives || []).some((x) => x.block === 'RECOVER');
     const note = o.block === 'RECOVER' && o.where ? ` (lost at: ${o.where}; found anywhere, it counts)` : o.block === 'REACH' && recover ? ' (not needed for the full goal)' : o.where ? ` (search: ${o.where})` : '';
     return `${o.block} ${o.what || 'the objective'}${note}`;
@@ -1110,229 +1052,6 @@ export function impossibleEvents(s, content, emit) {
 }
 
 // ------------------------------------------------------------------------------------------------ board
-/**
- * A Board generator is needed when a branch's board for a rank was never filled, or on the first look of a later day
- * when it holds fewer than its size (plan §6.4: at least five per branch and rank; the listings seen stay, the day's
- * change is no reroll, only the gaps are filled). Within one day the board stays as seen.
- */
-export function boardNeed(s, content, { rank = null } = {}) {
-    const hall = hallOf(s, s.scene.at);
-    if (!hall) return null;
-    const branch = settlementOf(s, hall);
-    const r = rank || membership(s)?.rank || 'Novice';
-    if (!supportedRanks(s, content, branch).includes(r)) return null;
-    const board = s.guild.boards[boardKey(branch, r)];
-    if (board && board.day >= today(s)) return null;
-    const size = content.rules.guild.board?.size ?? 5;
-    const have = listingsOf(s, branch, r);
-    const missing = size - have.length;
-    return missing > 0 ? { branch, rank: r, missing, day: today(s), have: have.map((q) => q.title) } : null;
-}
-
-const DELIVERY = O({ v: I(1, 1), mode: E(['give', 'drop']), recipient_kind: N(E(['name', 'role'])), recipient: N(S()), place: S() });
-const OBJECTIVE = O({ delivery: N(DELIVERY), verb: E(VERBS), what: S(), qty: N(I(1)), unit: N(S()), where: N(S()) });
-const PROOF = O({ kind: E(['object', 'mark']), what: S(), qty: N(I(1)), unit: N(S()), on: N(S()), consume: N({ type: 'boolean' }) });
-
-export function listingSchema(content) {
-    return O({
-        listings: A(O({
-            title: S(), client: S(), rank: E(ranksOf(content)), level: I(1, 104), qtype: E(QTYPES), payout_gold: I(0),
-            task: N(S()), desired_end_state: S(), objectives: A(OBJECTIVE, 1), proof: A(PROOF),
-            habitat: N(O({ species: S(), anchor: E([...content.anchors.keys()]), min_level: I(1, content.outdoorMax), max_level: I(1, content.outdoorMax), life_stage: N(E(['adult', 'young'])) })),
-        })),
-    });
-}
-
-const progressive = (content, need) => need.c && need.progression && !!content.rules.guild.outdoor_boards[need.rank];
-const openDifficulty = (content, need) => progressive(content, need) && counted(need.profile);
-/**
- * .287 A3 (V3, User26 review §3.4): a counted board (boardProfile countOnly) gets the task and end state of each of its
- * notices from the engine – a numbered hunt from its DEFEAT objective (bookBoard count_rule), a Dungeon clearance from its
- * level (simpleListingWhy) – so its generator writes neither; the variable contract keeps its own (VARIABLE_SHAPE).
- */
-const leanBoard = (s, need) => !!(s && need.c && counted(need.profile) && deliveryRuleset(s) >= 2);
-
-/** Identity is local to the branch's land; an ambiguous or already incompatible place is never overwritten. */
-/**
- * Natural batch on .191: is a hunt site's label a place inside the Guild's town? Only its address form – the site, a
- * comma, the town's own name and nothing after it ("Millrace Row culvert, Ashbridge") – with no word that puts the site
- * outside, around or on the way to the town (no direction, road, track, field or wood: "the north road culvert,
- * Ashbridge" stays out in the realm). Returns {site} or null.
- */
-const OUT_OF_TOWN = /\b(?:outside|beyond|near|nearby|around|past|off|east|west|north|south|eastern|western|northern|southern|road|roads|track|tracks|trail|path|paths|lane to|bridge to|ford|fields?|meadows?|pastures?|woods?|forest|wood|hills?|moor|fen|marsh|heath|farms?|hamlet|village|camp|camps|quarry|mine|cave|caves|gully|valley|river|lake|shore|coast)\b/i;
-function townSite(s, branch, where) {
-    const town = s.places?.[branch];
-    if (!town || town.kind !== 'settlement' || !town.name) return null;
-    const m = String(where || '').trim().match(/^(.+?),\s*(?:the\s+)?(.+)$/i);
-    if (!m || normText(m[2]).replace(/^the /, '') !== normText(town.name).replace(/^the /, '')) return null;
-    const site = m[1].trim();
-    return site && !OUT_OF_TOWN.test(site) && normText(site) !== normText(town.name) ? { site } : null;
-}
-const PARENT_WORD = /\s+(?:(?:north|south|east|west|north-east|north-west|south-east|south-west|northeast|northwest|southeast|southwest)(?:\s+of)?|outside|beyond|near|around|past|below|above|behind|by)\s+(?:the\s+)?/gi;
-// Mechanikrunde (N4 B, ENT-420): the words that put a site in a town's land ("the barley fields of the Alderwatch
-// countryside", "scrub in the Glassmere countryside", "the west road from Alderwatch"); the rest must still be a town
-const LAND_WORD = /\s+(?:of|in|from)\s+(?:the\s+)?/gi;
-const LAND_SUFFIX = /\s+(?:countryside|environs|outskirts|surroundings|umland)$/;
-/**
- * Arch-Paket 3 (§13.4.5, the Codex toll-house counter-probe): the settlement of this land a hunt's where names explicitly as
- * its parent place – the address form "<site>, <town>" or "<site> east of / near / outside <town>" – or null. Every comma
- * and every such word is a possible split; the rest after it must be a town's name (a site's own "by the river" stays part
- * of its name). Returns {town, site, inTown}: inTown for the address form with no word that puts the site out of the town
- * (townSite). Mechanikrunde (N4 B, ENT-420): also the town's land ("<town> countryside", "of / in / from <town>") and a
- * site that carries the one town's name ("the millrace pond below the Ashbridge watermill"); never a guess between towns.
- */
-function namedParent(s, realm, where) {
-    const towns = Object.values(s.places || {}).filter((p) => p.kind === 'settlement' && realmOf(s, p.id) === realm);
-    const town = (name) => {
-        const n = placeLabel(name);
-        return towns.find((t) => placeLabel(t.name) === n || placeLabel(t.name) === n.replace(LAND_SUFFIX, '')) || null;
-    };
-    const split = (re) => {
-        for (const m of where.matchAll(re)) {
-            const site = where.slice(0, m.index).trim();
-            const t = town(where.slice(m.index + m[0].length));
-            if (t && site) return { t, site };
-        }
-        return null;
-    };
-    const comma = split(/,\s*(?:the\s+)?/g);
-    if (comma) return { town: comma.t.id, site: comma.site, inTown: !!townSite(s, comma.t.id, where) };
-    const near = split(PARENT_WORD) || split(LAND_WORD);
-    if (near) return { town: near.t.id, site: near.site, inTown: false };
-    const label = ` ${placeLabel(where)} `;
-    const carried = towns.filter((t) => placeLabel(t.name) && label.includes(` ${placeLabel(t.name)} `));
-    return carried.length === 1 ? { town: carried[0].id, site: where, inTown: false, carried: true } : null;
-}
-// N4 B: a parent word before a proper name of no town here ("north of Willow Ford", "around Hollowmere"), like a town of
-// another land it names ("Tanner cellar, Glassmere"): the notice places its ground in another landscape, not in the
-// posting town's countryside
-const OTHER_LAND = /\b(?:(?:north|south|east|west|north-east|north-west|south-east|south-west|northeast|northwest|southeast|southwest)(?:\s+of)?|outside|beyond|near|around|past|below|above|behind|by)\s+(?:the\s+)?[A-Z]/;
-/**
- * Arch-Paket 3 (§13.4.5): the hunting ground a notice's DEFEAT where names, resolved to an area (src/v4/population.js). A
- * place of this land of that name, compared as the place book compares names (.281 F4a); an explicitly named parent
- * settlement bounds that search to its own places and countryside, so a place of a similar name elsewhere is never
- * taken for it. An existing place hunts in its area (an area itself, else the area that holds it); a new one is a site of
- * the town for the address form inside it (its Umland the area, natural batch .191), else a named landscape (an area of
- * its own) in the named town's Umland or, without a parent, in the land. A site out on the open road, in no area,
- * becomes a named landscape (become: its new kind). Returns {at, area, become?} | {fresh: {id, place}, at, area} | {why}.
- */
-export function huntGround(s, need, where) {
-    const realm = realmOf(s, need.branch);
-    const label = String(where || '').trim();
-    if (!realm || !label) return { why: 'habitat needs a precise DEFEAT destination in where' };
-    const parent = namedParent(s, realm, label);
-    const countryside = parent ? umlandOf(s, parent.town) : null;
-    const within = (p) => !parent || settlementOf(s, p.id) === parent.town || (!!countryside && lineage(s, p.id).includes(countryside));
-    // the whole label is the place's own name (its parent words are part of it); the site's name alone is bounded by
-    // the parent it names
-    const named = (p) => placeLabel(p.name) === placeLabel(label) || (!!parent && placeLabel(p.name) === placeLabel(parent.site) && within(p));
-    const hits = Object.values(s.places || {}).filter((p) => p.id !== realm && realmOf(s, p.id) === realm && named(p));
-    if (hits.length > 1) return { why: 'habitat.place is ambiguous in this land' };
-    if (hits.length) {
-        const p = hits[0];
-        if (trueDungeonOf(s, p.id) || ['realm', 'settlement', 'district'].includes(p.kind)) return { why: 'habitat must be a hunting ground, not a whole town, land or Dungeon' };
-        const area = isArea(s, p.id) ? p.id : habitatOf(s, p.id);
-        if (area) return { at: p.id, area };
-        // a site out in the land, in no area (on the open road): the hunting ground becomes a named landscape, an area
-        if (p.kind === 'site' && s.places[p.parent]?.kind === 'realm') return { at: p.id, area: p.id, become: 'wilderness' };
-        return { why: `habitat: ${p.name} lies in no hunting area (name the land or the countryside around it)` };
-    }
-    if (parent?.inTown) {
-        if (!countryside) return { why: `habitat: ${s.places[parent.town].name} has no countryside to hunt in` };
-        let id = `${parent.town}.${slug(parent.site)}`;
-        for (let i = 2; s.places[id]; i++) id = `${parent.town}.${slug(label)}_${i}`;
-        return { fresh: { id, kind: 'site', parent: parent.town }, at: id, area: countryside };
-    }
-    // Mechanikrunde (N4 B, ENT-420): a ground with no parent it names lies in the countryside of the town whose board
-    // posts it; one placed by a parent word in another named landscape stays a landscape of the land
-    const foreign = !parent && Object.values(s.places || {}).some((p) => p.kind === 'settlement' && realmOf(s, p.id) !== realm
-        && placeLabel(p.name) && ` ${placeLabel(label)} `.includes(` ${placeLabel(p.name)} `));
-    const home = !parent && !foreign && !OTHER_LAND.test(label) ? umlandOf(s, settlementOf(s, need.branch)) : null;
-    const up = countryside || home || realm;
-    let id = `${up}.${slug(label)}`;
-    for (let i = 2; s.places[id]; i++) id = `${up}.${slug(label)}_${i}`;
-    return { fresh: { id, kind: 'wilderness', parent: up }, at: id, area: id };
-}
-/** The populations of the area a hunt's where resolves to (none for a new or unresolved ground). */
-const groundPopulations = (s, need, where) => {
-    const g = huntGround(s, need, where);
-    return g.area && !g.fresh ? populationsOf(s, g.area) : [];
-};
-const introAnchor = a => !!a && a.hp <= 35 && a.atk <= 10;
-const introAnchors = content => [...content.anchors.values()].filter(introAnchor).map(a => a.id);
-/** Targeted repair guidance uses the same eligibility rule as the validator and generator. */
-export function boardRepairGuidance(answer, content, need, slotOnly = false, refused = []) {
-    if (!need.c || !need.progression || need.rank !== 'Novice') return '';
-    const { value } = extractJsonObject(answer);
-    const candidates = (Array.isArray(value?.listings) ? value.listings : []).filter(l => l?.level === 1 &&
-        (!counted(need.profile) || refused.some(r => r.title === l.title && r.why.startsWith('introductory habitat'))));
-    if (!candidates.length) return '';
-    const current = candidates.map(l => {
-        const anchor = content.anchors.get(l.habitat?.anchor);
-        const objective = Array.isArray(l.objectives) ? l.objectives.find(o => o?.verb === 'DEFEAT') : null;
-        return `${l.title}: anchor ${l.habitat?.anchor}, HP ${anchor?.hp ?? 'unknown'}, ATK ${anchor?.atk ?? 'unknown'}, qty ${objective?.qty ?? 'unknown'}, qtype ${l.qtype}, window ${l.habitat?.min_level}-${l.habitat?.max_level}`;
-    });
-    const requirement = counted(need.profile) ? 'If the replacement is a level-1 single-foe minor hunt, use' : 'Include one';
-    return `INTRO REPAIR: ${requirement} qty 1, level 1, qtype minor hunt with habitat min_level=max_level=1 and an ordinary anchor HP <=35, ATK <=10. Eligible anchor IDs: ${introAnchors(content).join(', ')}. Current level-1 candidates: ${current.join('; ')}. Choose a species that really fits an eligible anchor; never relabel an incompatible species or weaken its fixed stats. ${slotOnly ? 'Return only the requested replacement.' : 'Preserve valid other notices and return the complete requested board.'}`;
-}
-
-const ANCHOR_CONFLICT = 'habitat.anchor contradicts the named species body plan';
-// the start board's introductory requirement: of one hunt (habitatWhy) and of the whole board (boardQuotaError)
-const INTRO_HABITAT = 'introductory habitat needs a weak ordinary level-1 individual (max HP 35, ATK 10)';
-const INTRO_MISSING = 'Novice board needs an introductory single-foe hunt (qty 1, level 1, qtype minor)';
-/**
- * User23 (ENT-377): whether a parsed board fails only for the introductory requirement – each refused notice and each
- * board error is that requirement and nothing else (runtime.js generateBoard then takes the engine's own introductory
- * hunt, parseBoard intro, before a repair call; every other check of the board stays as it is)
- */
-export const introOnly = (p) => [...(p?.refused || []).map((r) => r.why), ...(p?.errors || [])].length > 0
-    && (p?.refused || []).every((r) => r.why === INTRO_HABITAT) && (p?.errors || []).every((e) => e === INTRO_MISSING);
-
-function habitatWhy(s, content, need, l) {
-    const h = l.habitat;
-    if (!h) return 'habitat: a world hunt needs its population (species, anchor, min_level, max_level)';
-    const o = l.objectives.find(o => o.verb === 'DEFEAT');
-    if (!o.where?.trim() || !h.species.trim()) return 'habitat needs a species and a precise DEFEAT destination in where';
-    if (!namesKind(o.what, h.species, h.anchor, sameKinds(content))) return 'habitat.species/anchor does not match the hunted kind';
-    // Package C (.132): a hunt of the young is stated (habitat.life_stage "young") and its objective names the young; a
-    // hunt of the grown never asks for the young by its objective's kind words ("wolf pups" is not a hunt of wolves)
-    // by the objective's head nouns: "wolf pups" asks for the young, "the lamb-rending wolf" for a wolf
-    const young = [o.what, o.unit].some((t) => namesYoung(content, String(t || '').trim().split(/\s+/).at(-1) || ''));
-    if (h.life_stage === 'young' && !young) return 'habitat.life_stage young needs a DEFEAT objective that names the young of the kind (pups, cubs, yearlings ...)';
-    if (h.life_stage !== 'young' && young) return 'habitat.life_stage: a hunt of the young states life_stage "young"';
-    // Nutzertest N3 (YEAR-01, N2-M-42003 #69–#73): "Drive the Yearling Wolves from the Tannery Fields" with DEFEAT "wolf" and
-    // life_stage "adult": the story followed the title (two yearlings), the count the habitat (grown wolves only): his two
-    // kills counted 0 of 2. A hunt of the grown does not call the hunted kind young in its title either: a young word of
-    // the engine's (monsters.json) right before a word of the hunted kind ("Yearling Wolves"); a word for the group
-    // ("the Reedsnake Brood") is no age
-    const title = kindOf(l.title, { species: true }).list, hunted = kindOf(`${h.species} ${o.what} ${o.unit || ''}`, { species: true }).words;
-    if (h.life_stage !== 'young' && title.some((w, i) => hunted.has(title[i + 1]) && namesYoung(content, w)))
-        return 'the title calls the hunted kind young (yearlings, pups, cubs ...): a hunt of the grown does not; a hunt of the young states life_stage "young" and names them in its DEFEAT objective';
-    const rank = content.rules.guild.rank_power[need.rank];
-    if (!rank || !validEncounterLevels(content, [h.min_level, h.max_level], rank) || l.level < h.min_level || l.level > h.max_level)
-        return `habitat level window must be ${new Intl.ListFormat('en', {type:'disjunction', style:'short'}).format((content.monsters.outdoor[rank]?.windows || []).map(x => x.join('-'))).replace(', or ', ' or ')} and contain the quest recommendation`;
-    const anchor = content.anchors.get(h.anchor);
-    const named = speciesAnchor(content, h.species, h.anchor);
-    if (named && named.id !== h.anchor) return ANCHOR_CONFLICT;
-    if (l.level === 1 && o.qty === 1 && l.qtype === 'minor' && (h.max_level !== 1 || !introAnchor(anchor)))
-        return INTRO_HABITAT;
-    // Arch-Paket 3 (§13.4.5): the hunting ground is an area; a population of the same species established there is
-    // binding (its species, body plan and window), another species of the same area is a population of its own
-    const ground = huntGround(s, need, o.where);
-    if (ground.why) return ground.why;
-    // a species of the same kind under another name ("red boars" beside the area's "boars") is that population, never a
-    // second one of its kind there
-    const head = kindOf(h.species, { species: true }).head;
-    const known = ground.fresh ? null : populationFor(s, ground.area, h.species)
-        || populationsOf(s, ground.area).find((p) => head && kindOf(p.species, { species: true }).head === head) || null;
-    if (known && (!sameSpecies(known.species, h.species) && !populationFor(s, ground.area, h.species)))
-        return `habitat conflicts with an established population; in ${placeName(s, ground.area)} use species ${JSON.stringify(known.species)}, anchor ${known.anchor}, min_level ${known.levels[0]}, max_level ${known.levels[1]}`;
-    if (known && (known.anchor !== h.anchor || known.levels[0] !== h.min_level || known.levels[1] !== h.max_level))
-        return `habitat conflicts with an established population; in ${placeName(s, ground.area)} use species ${JSON.stringify(known.species)}, anchor ${known.anchor}, min_level ${known.levels[0]}, max_level ${known.levels[1]}`;
-    if (known) h.species = known.species;
-    return null;
-}
-
 /** Ordinary reusable primers, through the existing canonical offer/purchase path; no free Skill or extra lesson ledger. */
 export function openGuildManuals(s, content, emit, hall) {
     if (deliveryRuleset(s) < 2) return;
@@ -1349,643 +1068,11 @@ export function openGuildManuals(s, content, emit, hall) {
     emit({ t: 'offer.created', d: { offer: { id, seller, at: hall, status: 'open', canon: true, stock: 'manuals', turn: s.turn, lines } } });
 }
 
-// Newly generated V4-C boards use the simple profile; existing contracts and Legacy stay intact.
-function boardProfile(s, content, need) {
-    if (!need.c || deliveryRuleset(s) < 2) return null;
-    const dungeons = nearDungeons(s, need.branch, s.places[need.branch]?.realm, { guild: true })
-        .filter(id => { const ns = fittingLevels(s, content, need.rank, id); return ns === null || ns.length > 0; });
-    const noDelivery = need.rank === 'Proven' || [HUNT_BOARD_PROFILE, COUNT_BOARD_PROFILE, VARIABLE_BOARD_PROFILE].includes(need.profile);
-    // Already published deliveries count during a refill, but are never newly generated in this profile.
-    const delivery = noDelivery ? retainedListings(s, need).filter(l => boardFamily(s, content, l) === 'delivery').length : 2;
-    // .281 Etappe 12 Teil B (D1a; Fachplan D §5.1, N1): the variable profile keeps one slot of the hunts for a contract
-    // v2 of the families of this build (3 hunts + 1 clearance + 1 variable, or 4 hunts + 1 variable)
-    // N9-04: only the families not paused (offeredFamilies); none left, the slot is a hunt
-    const families = need.profile === VARIABLE_BOARD_PROFILE ? offeredFamilies(content) : [];
-    const variable = families.length ? 1 : 0;
-    return { dungeons, hunt: (content.rules.guild.board?.size ?? 5) - delivery - (dungeons.length ? 1 : 0) - variable, delivery, dungeon: dungeons.length ? 1 : 0, variable, families, noDelivery, countOnly: counted(need.profile) };
-}
-
-function boardFamily(s, content, l) {
-    if (isV2(l)) return 'variable';
-    if (clearTarget(s, { objectives: huntObjectives(l, content) })) return 'dungeon';
-    if (l.objectives.some(o => o.verb === 'DELIVER')) return 'delivery';
-    return 'hunt';
-}
-
-function simpleListingWhy(s, content, l, profile, family) {
-    const os = l.objectives;
-    if (l.proof.length) return 'simple board contracts have no additional proof or signature requirement';
-    if (family === 'delivery') {
-        if (profile.noDelivery) return 'new delivery generation is suspended; retain published contracts only';
-        if (os.length !== 1 || os[0].verb !== 'DELIVER') return 'delivery requires exactly one DELIVER objective; no duplicate GIVE or other duties';
-        const o = os[0];
-        if (!o.what.trim() || !Number.isInteger(o.qty) || (!o.delivery && !o.where?.trim())) return 'delivery needs physical goods, an exact quantity and one recipient/place';
-        if (!o.delivery) {
-            // Compatibility for cached pre-descriptor board answers, never existing quests.
-            const where = deliveryWhere(o.where);
-            if (!where) return 'objectives[0].where: missing separator " at "; provide delivery {v:1,mode,recipient_kind,recipient,place} instead of a comma address';
-            if (!where.place || (!where.drop && genericRecipient(where.recipient))) return 'objectives[0].delivery.recipient: name a person or specific role, not generic Recipient/someone/staff';
-            const role = /^(?:the )?(?:healer|midwife|clerk|keeper|physician|doctor|nurse|medic|surgeon|apothecary|quartermaster|warden|priest|priestess|abbot|abbess|brother|sister|ferryman|innkeeper|blacksmith|merchant)$/i;
-            if (!where.drop && !role.test(where.recipient) && !/^[A-Z][a-z'-]+(?: [A-Z][a-z'-]+)?$/.test(where.recipient))
-                return 'objectives[0].delivery: ambiguous free-text receiver; supply explicit recipient_kind name or role';
-            o.delivery = { v: 1, mode: where.drop ? 'drop' : 'give', recipient_kind: where.drop ? null : role.test(where.recipient) ? 'role' : 'name', recipient: where.recipient, place: where.place };
-        }
-        const d = o.delivery;
-        if (!d.place.trim() || (d.mode === 'give' && (!d.recipient_kind || !d.recipient?.trim() || genericRecipient(d.recipient)))
-            || (d.mode === 'drop' && (d.recipient !== null || d.recipient_kind !== null)))
-            return 'objectives[0].delivery: give requires a specific name/role and place; drop requires place with null receiver';
-        o.where = d.mode === 'drop' ? `deposit at ${d.place}` : `${d.recipient} at ${d.place}`;
-        const cargo = `${o.qty} × ${o.what}`;
-        const drop = /^deposit at /i.test(o.where);
-        l.task = drop ? `Deposit ${cargo} at ${o.where.slice(11)}.` : `Deliver ${cargo} to ${o.where}.`;
-        l.desired_end_state = drop ? `${cargo} deposited at ${o.where.slice(11)}.` : `${cargo} delivered to ${o.where}.`;
-        return null;
-    }
-    if (os.some(o => !['GO', 'FIND', 'DEFEAT'].includes(o.verb))) return 'automatic board work is a hunt, delivery or Dungeon clearance; no escort or mixed duties';
-    const kills = os.filter(o => o.verb === 'DEFEAT');
-    if (family === 'dungeon') {
-        const target = clearTarget(s, { objectives: huntObjectives(l, content) });
-        if (!profile.dungeons.includes(target.dungeon) || kills.length !== 1 || kills[0].qty !== null) return 'Dungeon clearance needs one known suitable level and no kill quota';
-        const name = s.places[target.dungeon].name;
-        l.task = `Clear level ${target.floor} of ${name}. Risk: groups and stronger foes; a matching rank does not guarantee a safe solo expedition.`;
-        l.desired_end_state = `Level ${target.floor} of ${name} is clear.`;
-        return null;
-    }
-    if (profile.countOnly && (os.length !== 1 || os[0].verb !== 'DEFEAT')) return 'new hunt needs exactly one numeric DEFEAT objective; put its destination in where, no separate GO/FIND duties';
-    if (kills.length !== 1 || !Number.isInteger(kills[0].qty) || !kills[0].where?.trim() || !isHunt(l, content)) return 'hunt needs one animal/Monster DEFEAT objective with an exact quantity and place';
-    return null;
-}
-
-/** The Board generator's call (plan §3.2): the missing listings of one branch and rank. */
-function retainedListings(s, need) {
-    return Object.values(s?.quests || {}).filter(q => q.status === 'listed' && q.rank === need.rank
-        && q.source?.branch === need.branch && (need.have || []).includes(q.title));
-}
-
-// .281 Etappe 12 Teil B (board-5.6, D1a; Fachplan D §5.2, §5.4, §13.1, §13.4; Fachplan E §D2): the variable contract's shape
-const VARIABLE_SHAPE = '{"family": "reach"|"recover", "title": "...", "client": "...", "rank": "...", "level": 1, "qtype": "minor"|"standard"|"dangerous", "payout_gold": 0, "task": "...", "desired_end_state": "...", "anchors": [{"key": "a1", "kind": "site", "name": "...", "parent": "<an id of PLACES OF THIS LAND>"|null, "desc": null, "scope": null}, {"key": "a2", "kind": "object", "name": "...", "desc": "...", "parent": null, "scope": ["a1"]}], "objectives": [{"id": "o1", "block": "REACH"|"RECOVER", "anchor": "a1"}], "partial": null|{"name": "...", "needs": ["o1"]}} or null';
-// N9-04 (Abschlusskorrektur N9; content rules guild.board.variable.families.<family>.paused): a family paused is not offered on new
-// boards – its prompt, its shape and its check; contracts already listed or taken keep their own rules. Reach alone: its shape
-const REACH_SHAPE = '{"family": "reach", "title": "...", "client": "...", "rank": "...", "level": 1, "qtype": "minor"|"standard"|"dangerous", "payout_gold": 0, "task": "...", "desired_end_state": "...", "anchors": [{"key": "a1", "kind": "site", "name": "...", "parent": "<an id of PLACES OF THIS LAND>"|null, "desc": null, "scope": null}], "objectives": [{"id": "o1", "block": "REACH", "anchor": "a1"}], "partial": null} or null';
-/** The families of the variable contract new boards offer: those of this build, less the paused ones (N9-04). */
-export function offeredFamilies(content) {
-    const f = content.rules.guild.board?.variable?.families || {};
-    return Object.keys(FAMILIES).filter((fam) => !f[fam]?.paused);
-}
-const variableShape = (content) => (offeredFamilies(content).includes('recover') ? VARIABLE_SHAPE : REACH_SHAPE);
-/** The known places of the branch's land a variable contract's site may be or lie in (no Dungeon, not the land itself). */
-function landPlaces(s, need) {
-    const realm = realmOf(s, need.branch);
-    return Object.values(s.places || {}).filter((p) => p.id !== realm && realmOf(s, p.id) === realm && ![KNOWN.unknown, KNOWN.false].includes(p.known)
-        && ['region', 'wilderness', 'settlement', 'district', 'site'].includes(p.kind) && !trueDungeonOf(s, p.id)).slice(-16);
-}
-function variableRules(content, need) {
-    const f = content.rules.guild.board?.variable?.families || {};
-    const band = (fam) => (f[fam]?.payout_factor ? `${f[fam].payout_factor[0]}–${f[fam].payout_factor[1]}` : '1');
-    // N9-04: recover paused – the variable contract is reach alone (no thing, no RECOVER, no partial)
-    if (!offeredFamilies(content).includes('recover')) return [
-        '- THE VARIABLE CONTRACT ("variable") is work beyond killing, of the family reach: someone needs a named place visited (is the boundary stone still standing, has anyone been at the charcoal-burner\'s hut since the storm); arriving there fulfils it, whatever is found; it promises no investigation. What happened and in what state things are is not predetermined and emerges in play. family is "reach"; no other family is offered on this board.',
-        '- Its one anchor names the place, no more: a site {key:"a1", kind:"site", name, parent, desc:null, scope:null}: a place of PLACES OF THIS LAND by its exact name, or a new small site (a hut, a ford, a stone) whose parent is one of their ids (null: in the land itself); never a Dungeon, never this town or its hall. No thing, no creature, no person, no monster.',
-        '- Its objectives: exactly one {id:"o1", block:"REACH", anchor:"a1"}; partial is null. Write no ids of the world, no XP, no partial amount: the engine fixes the amounts at publication.',
-        `- Its level lies in the established danger of the place (a population there or above it, its area's levels); without one, in this board's range, and qtype at most standard. payout_gold follows the hunt payout guidance of its level band × ${band('reach')} (a guideline, no limit).`,
-        '- "fallback_hunt" is one more hunt as the other hunts of this board (one numeric DEFEAT objective, its habitat): the Guild posts it in the variable slot only when the variable contract is not valid. It must not duplicate the other notices\' targets.',
-        '- If no plausible variable contract fits this branch today, write "variable": null; the fallback hunt takes its slot.',
-    ];
-    return [
-        '- THE VARIABLE CONTRACT ("variable") is work beyond killing, of one of two families. reach: someone needs a named place visited (is the boundary stone still standing, has anyone been at the charcoal-burner\'s hut since the storm); arriving there fulfils it, whatever is found; it promises no investigation. recover: a client\'s own thing lost or left at a named place is to be found there and brought back to the Guild (a survey seal in a collapsed hut, an heirloom at a ruin). What happened and in what state things are is not predetermined and emerges in play.',
-        '- Its anchors name what the contract is about, no more: a site {key, kind:"site", name, parent, desc:null, scope:null} is a place: a place of PLACES OF THIS LAND by its exact name, or a new small site (a hut, a ford, a stone) whose parent is one of their ids (null: in the land itself); never a Dungeon, never this town or its hall. A thing {key, kind:"object", name, desc (what it looks like), parent:null, scope:[the key of the site it may be found at]} is the client\'s thing; never where exactly it lies, in what state, or who has it. No creature, no person, no monster, nothing anyone sees before it is found.',
-        '- Its objectives are {id:"o1", block, anchor}: reach has exactly one REACH of its site; recover has exactly one RECOVER of its thing and at most one REACH of the site. partial is null unless a part of the goal is valuable on its own (the place reached although the thing cannot be recovered): {name, needs:[the ids of that part]}; never a mere first leg. Write no ids of the world, no XP, no partial amount: the engine fixes the amounts at publication.',
-        `- Its level lies in the established danger of the place (a population there or above it, its area's levels); without one, in this board's range, and qtype at most standard. payout_gold follows the hunt payout guidance of its level band × ${band('reach')} for reach and × ${band('recover')} for recover (guidelines, no limits; no extra pay per objective).`,
-        '- "fallback_hunt" is one more hunt as the other hunts of this board (one numeric DEFEAT objective, its habitat): the Guild posts it in the variable slot only when the variable contract is not valid. It must not duplicate the other notices\' targets.',
-        '- If no plausible variable contract fits this branch today, write "variable": null; the fallback hunt takes its slot.',
-    ];
-}
-
-export function boardRequest(s, content, need, repair = null) {
-    const outdoorBoard = content.rules.guild.outdoor_boards[need.rank];
-    const [lo, hi] = content.rules.guild.rank_levels[need.rank];
-    const guide = content.rules.guild.board?.payout_guide_gold?.[need.rank];
-    const town = s.places[need.branch];
-    const realm = town?.realm && s.places[town.realm] ? s.places[town.realm].name : null;
-    const profile = boardProfile(s, content, need);
-    const lean = !!profile?.countOnly; // .287 A3: no task or end state asked of a counted board (leanBoard)
-    const noviceProfile = !profile && need.rank === 'Novice' ? [
-        'NOVICE TEST PROFILE:',
-        '- Keep Novice work practical and immediately playable. For a fresh five-listing board: at least 2 listings are explicit Monster culling/clearance jobs whose obvious intended route can lead directly to combat; at least 1 is an escort whose route leaves the settlement; at least 1 is a delivery/courier job whose destination leaves the settlement; the fifth is another culling, escort or delivery job.',
-        '- Monster culling/clearance names a concrete creature threat and a concrete place/problem to clear, kill, drive off or make safe. Do not disguise both combat slots as open-ended investigations into an unknown culprit.',
-        '- Escort and delivery work that needs a Guild hand says why in its task where there is a reason: a stretch with reported waylayers or beasts, valuable or tempting cargo, a rival who wants it, a client with enemies. Weather and high water are one possible reason among many, not the default; a safe local errand needs none.',
-        '- Escort and delivery jobs must involve real travel beyond the city/settlement rather than a safe errand between two buildings in town. Route trouble may emerge naturally from the world; do not pre-script a mandatory ambush.',
-        '- For partial Board refills, prefer these same three job families and avoid filling the Novice Board with administrative errands, pure paperwork, abstract mysteries or local chores that provide little opportunity to test travel/combat gameplay.',
-    ] : [];
-    // Prototype C (4.3.0-c.6.1): a hunt is fulfilled by its outcome, which its contract slip shows (slipMarks); what the
-    // hunter takes from the kills is loot, no proof. Harvest, retrieval and delivery keep their things as objectives
-    const hunt = need.c
-        ? '- A hunt, cull or clearance contract (its work is killing animals or monsters: ATTACK/DEFEAT, with FIND/GO to reach the targets or DEFEND for what they threaten) is fulfilled by its outcome in the world: once the desired end state is reached, the Guild\'s magical contract slip shows it READY. Its proof is []: no body parts or trophies, and no local inspection, witness, sign-off or signature. What a hunter takes from the kills is loot to keep or sell, never the contract\'s proof. Mixed work (repair the old watch post and clear out what nests in it) keeps a proof only where its other work naturally needs one (a receipt for the repair), none for the kills. Harvest, retrieval and delivery work keeps the physical things it is about as its objectives (GATHER the herbs or the venom an apothecary asked for, GET the stolen strongbox back, DELIVER the parcel). Work against people (bandits, raiders, deserters) is no hunt: its proof fits the job (a leader\'s token, recovered goods, the reeve\'s word), never body parts.'
-        : '- A hunt or cull contract (its work is killing animals or monsters: ATTACK/DEFEAT, with FIND/GO to reach the targets or DEFEND for what they threaten) is proven by a species-appropriate body part of each kill (ears, teeth, claws, leg joints …) as its one proof entry. Add no local inspection, witness, sign-off or signature for it. Mixed work (repair the old watch post and clear out what nests in it) keeps a fitting proof for each part: trophies for the kills, a receipt or sign-off only where its other work naturally needs one. Work against people (bandits, raiders, deserters) is no hunt: its proof fits the job (a leader\'s token, recovered goods, the reeve\'s word), never body parts.';
-    const system = [
-        "You write the official contracts on an Adventurers' Guild board in a sandbox fantasy RPG. The engine books exactly what you return as canon; the narrator will only describe these listings. Write no story.",
-        '',
-        'Rules:',
-        '- A contract is a concrete request to change a current situation in the world. Build it from: cause (why now), stakeholder/client, current problem, desired end state, 1–4 useful objective memories, and reward. Verification is optional story guidance, not a mandatory token.',
-        ...(need.c && deliveryRuleset(s) >= 2 ? ['- No duplicate counted hunts: do not offer targets already assigned to an ACTIVE HUNT or another retained/new notice. A different title, client, quantity, day or Guild branch does not make the same population new work. Mechanically distinct targets (such as regular Dungeon foes and its named boss) remain independent; a Dungeon clearance is separate.'] : []),
-        ...(lean ? [`- The engine writes the task and end state of each listing${profile.variable ? ' in "listings" and of the fallback hunt' : ''} from its objectives: write neither there (title, client and objectives carry its situation).`,
-            ...(profile.variable ? ['- The variable contract keeps its own task and desired_end_state (its shape below).'] : [])] : [
-            '- task is what the notice asks the adventurer to do, one imperative sentence the board shows ("Hunt the <creature> at <place> so <what the client needs> can go on again."). desired_end_state is the COMPLETE outcome the Guild recognizes when it is reached ("The <creature> are culled and <what the client needs> goes on again."). Keep the two apart.',
-            '- desired_end_state is the single semantic completion gate and MUST cover every substantive result the contract actually requires. Never leave required work only in objectives. Objectives may remember useful route/work detail, but may not secretly add required results.']),
-        hunt,
-        ...(need.c && deliveryRuleset(s) >= 2 ? ['- DELIVER/GIVE objectives name physical cargo (a parcel, ledger, written letter), never spoken news, warnings or abstract services. Use TALK for a spoken message or warning; do not invent a cargo object for it.'] : []),
-        '- Rank limits scope, risk and complexity — not whether the subject is mundane or fantastical. Low-rank work may involve a manageable Monster, minor magic or a minor ruin, one dangerous animal, or a small clearly defined weak group such as wolves, goblins or feral dogs.',
-        '- Do not preferentially default to rats, cellar vermin or indistinct swarms. Rats are allowed occasionally, not the standard low-rank combat answer.',
-        '- The listings generated together must differ materially in underlying problem, location and likely play experience. Outside an explicit rank profile, do not make a balanced checklist of predefined quest categories.',
-        '- Let contracts arise from this branch and its surroundings: local trades, roads, wilderness, factions, ruins, ecology, magic and already-established places. Nothing world-shaking at low rank.',
-        `- Structural example only: a livestock owner reports repeated pen break-ins; identify the threat and stop the losses, ${need.c ? '' : 'with proof appropriate to '}whether it is killed or driven away. This demonstrates cause, modest scope, alternate solutions and verifiable completion.`,
-        '- Structural example only: a survey team failed to return from abandoned workings; locate them, rescue survivors if possible, and recover an official seal. What happened is not predetermined by the contract and emerges in play.',
-        '- These examples demonstrate structure only. Do not reuse their people, locations, creatures, objects, circumstances or exact objective sequence.',
-        ...noviceProfile,
-        ...(progressive(content, need) ? [
-            openDifficulty(content, need) ? outdoorBoard.open :
-            outdoorBoard.legacy || outdoorBoard.open,
-            `- For every non-Dungeon hunt copy the creature kind from DEFEAT.what into habitat.species and select its closest supported mechanical body-plan id for habitat.anchor. Keep level within its habitat min_level and max_level. Allowed fixed population windows: ${content.monsters.outdoor[content.rules.guild.rank_power[need.rank]].windows.map(([lo, hi]) => `${lo}-${hi}${lo === 1 && hi === 1 ? ' (intro)' : ''}`).join(', ')}. The quest level lies inside that window. This describes a world population, NOT a change to existing creatures or a spawn instruction. Other listings use habitat:null.`,
-            ...(need.rank === 'Novice' ? [`- Intro eligible body-plan ids (ordinary level 1, calculated from Content): ${introAnchors(content).join(', ')}. Species names must still fit their body plan.`,
-            `- Supported body-plan ids: ${[...content.anchors.keys()].join(', ')}. The DEFEAT objective where is the one canonical hunting-site label (no duplicate place field in habitat); use the same species/kind. A weak introduction has one ordinary level-1 animal/Monster, anchor HP <=35 and ATK <=10, no hidden group/elite/boss. Never relabel an incompatible species or weaken its fixed stats to meet these requirements.`] : [`- Supported body plans: ${[...content.anchors.keys()].join(', ')}. Use the actual site and species.`]),
-            '- A world hunt is for the grown animals of its population (habitat.life_stage "adult" or null). Only a notice whose DEFEAT objective names the young of the kind (pups, cubs, yearlings ...) is a hunt of the young: habitat.life_stage "young". The engine counts only members of the hunted population of that age within its level window.',
-            `- Established populations below are binding. New sites and species names are welcome, but never rename, move or upscale a known population. An area holds one population per species; a hunt of a known species there uses that population. Clearly warn of stronger groups and high-${content.rules.guild.rank_power[need.rank]} work; availability never means safe for the reader.`,
-        ] : []),
-        ...(profile ? [
-            `- FIXED BOARD: ${profile.hunt} monster hunts, ${profile.delivery} deliveries, ${profile.dungeon} Dungeon clearance${profile.variable ? ' in "listings", plus the variable contract in "variable" and one fallback hunt in "fallback_hunt" (below)' : ''}. Escort is not generated on this board. When no suitable known Dungeon exists, its slot is another hunt; never invent a Dungeon to fill the quota. Existing notices count towards these totals on a partial refill.`,
-            ...(profile.variable ? variableRules(content, need) : []),
-            ...(profile.noDelivery ? ['- New deliveries are suspended: generate only hunts or the separate Dungeon clearance, never delivery, GIVE, escort or mixed replacement work. Existing delivery notices count in a refill and stay valid; do not create another.'] : [
-                '- Each delivery objective MUST include delivery:{v:1,mode:"give",recipient_kind:"name" or "role",recipient:"<name>" or "<role>",place:"<exact place>"}. For an expressly permitted drop: mode:"drop", recipient_kind:null, recipient:null. Other objectives use delivery:null. Keep place a precise destination label, with no route directions appended. Name means only that person, role means an appropriate present holder of that role. Unknown destinations and people are permitted; they are encountered naturally.',
-                '- Each delivery has exactly one DELIVER objective, concrete physical cargo, integer qty and a specific receiver and exact destination: where "<role> at <place>" or "<name> at <place>", or "deposit at <place>". Name a person or a recognizable job role (healer, quartermaster, clerk), never "Recipient", "someone", "staff" or other placeholder. Place must name the ACTUAL destination, not only its parent settlement. A previously unknown interior must be visited before delivery can be confirmed. No GET/GIVE/ESCORT or other objective, signature, return trip, returned container, deadline or additional duty. proof is []. The engine renders task and desired_end_state from this objective; keep its title and client consistent. Travel and obtaining the cargo happen naturally in play; no mandatory ambush.',
-            ]),
-            '- Hunts have one DEFEAT objective with an exact quantity and a clear location, plus only optional FIND/GO guidance. proof is []. The target must be an animal or Monster, not people; distinguish living hostile plants from ordinary gardening.',
-            // .282 K3 (S14, ENT-377/384): the first board of a new campaign asks for its introductory hunt in every profile
-            ...(outdoorBoard?.introduction && !openDifficulty(content, need) ? [outdoorBoard.introduction] : []),
-            ...(outdoorBoard?.introduction && openDifficulty(content, need) && startBoard(s, need) ? ['- Start board: one hunt is an introductory single-foe job (qty 1, level 1, qtype minor, one weak ordinary animal or Monster).'] : []),
-            `- Dungeon clearance has one DEFEAT objective with qty null, where naming the exact known Dungeon and level number. proof is [].${lean ? '' : ' Include a short explicit danger/risk warning in task; a rank-compatible floor is not automatically safe for a fresh solo adventurer.'}`,
-        ] : []),
-        `- rank is "${need.rank}"; level is the quest level, an integer from ${lo} to ${hi}; qtype is minor, standard, dangerous or major.`,
-        ...(outdoorBoard ? [outdoorBoard.payout] : []),
-        `- payout_gold is the Guild's one fixed payout in gold${guide ? `; for ${need.rank} work ${guide[0]}–${guide[1]} gold is usual (a guide, not a limit)` : ''}.`,
-        `- A cull names how many its notice asks for: the DEFEAT objective's qty (4 wolves; 1 for a single beast). A clearance of a Dungeon level names the level ("level 1") and no number: the level is cleared when its threats are. One listing is one of the two, never both${lean ? '' : ": a cull's desired_end_state is that number of them dealt with, not a cleared level or place; a clearance's is the level cleared, with no number"}. Its title says the same: a clearance is titled by what is cleared ("Clear …", "Purge …", "Secure …"), never "Cull" or "Thin", which promise a number.`,
-        '- 1 to 4 objectives: {verb, what, qty, unit, where, delivery}; verb is one of GO, FIND, TALK, GET, GATHER, GIVE, DELIVER, USE, REPAIR, DEFEND, ESCORT, ATTACK, DEFEAT. These are continuity memories for play, not a rigid checklist the narrator must force in order.',
-        '- proof contains 0–2 optional verification examples the Guild could recognize. Prefer [] when return, witnesses or a credible report can establish the outcome naturally. If used, EVERY entry must be an object with all fields present: {"kind":"object"|"mark","what":"...","qty":integer>=1|null,"unit":string|null,"on":string|null,"consume":true|false|null}. These are story guidance, NOT exclusive completion tokens.',
-        '- Do not use GO merely as a travel checklist item. Objectives should describe meaningful work/outcomes (find, rescue, repair, defend, escort, investigate through FIND/TALK/GET, defeat, deliver, etc.); travel itself is normally just how play reaches them. Do not invent paperwork solely to make verification possible.',
-        '- client is who posted the work (a person, a trade, a hamlet); titles differ from the listings already on the board.',
-        ...(profile?.countOnly ? ['- Each numbered hunt has EXACTLY ONE DEFEAT objective with integer qty and destination in where, delivery:null. No GO/FIND objectives or additional duties. Engine-recorded kills of that population count; flight and narrative alternatives do not. Task and end state are generated from this objective.'] : profile?.noDelivery ? ['- Only GO/FIND guidance and one DEFEAT objective; delivery:null on these objectives. No delivery, retrieval, repair, escort or service duties.'] : []),
-        '',
-        `Return only one JSON object, no prose before or after it, no code fences: ${repair ? '{"slot":' + repair.slot + ',"listing":' : '{"listings": ['}{"title": "...", "client": "...", "rank": "...", "level": 1, "qtype": "...", "payout_gold": 0, ${lean ? '' : '"task": "...", "desired_end_state": "...", '}"objectives": [...], "proof": [...], "habitat": null}${repair ? '}' : profile?.variable && !repair ? `], "variable": ${variableShape(content)}, "fallback_hunt": {one hunt listing with the same fields as a listing}}` : ']'}'}. Every field is required; null where a field allows it and does not apply.`,
-    ].join('\n');
-    // review of Patch 7: the known Dungeons near this branch, by their names (the same places on every board); work
-    // there is clearance of a part whose Rank this board's work fits (a Novice board: the F-Rank part), one listing
-    // final review: only what the Guild was told or keeps on record (dungeon.guild), never the engine's hidden truth
-    const order = content.rules.ranks.order;
-    const fits = rankFits(content, need.rank);
-    const near = nearDungeons(s, need.branch, town?.realm, { guild: true });
-    const dungeons = near.map((id) => `${s.places[id].name} (${dungeonText(s, id, { guild: true }).replace(/^a Dungeon: /, '')}${s.places[id].where ? `; ${s.places[id].where}` : ''})`);
-    const up = profile ? retainedListings(s, need).some(l => boardFamily(s, content, l) === 'dungeon')
-        : need.have.some(t => dungeonNamed(s, near, t));
-    // a Dungeon of mixed Ranks: the work must name its fitting level by number (the check reads "level N")
-    const levelRule = near.map((id) => [id, fittingLevels(s, content, need.rank, id)]).filter(([, ns]) => ns?.length)
-        .map(([id, ns]) => ` In ${s.places[id].name} that part is ${levelWords(ns)}: write it with its number in ${lean ? 'its objective\'s where' : 'the task or an objective\'s where'} ("upper galleries" alone names no level).`).join('');
-    const user = [
-        `BRANCH: ${town?.name || need.branch}${realm ? `, ${realm}` : ''} (${town?.sub || 'settlement'})`,
-        ...(need.c && deliveryRuleset(s) >= 2 ? [`ACTIVE HUNTS (already assigned counted targets): ${Object.values(s.quests).filter(q => q.status === 'active' && (q.taker || 'pc') === 'pc' && huntTargets(s, content, q).size).map(q => `${q.id}: ${(q.objectives || []).filter(o => KILL_WORK.has(o.verb)).map(o => `${o.what} at ${q.hunt?.at ? placeName(s, q.hunt.at) : o.where}`).join('; ')}`).join(' · ') || 'none'}`] : []),
-        ...(progressive(content, need) ? [`ESTABLISHED HUNTING SITES: ${Object.values(s.places).filter(p => isArea(s, p.id) && realmOf(s, p.id) === realmOf(s, need.branch)).flatMap(p => populationsOf(s, p.id)).slice(-20).map(p => `${s.places[p.area].name}: ${p.species}, anchor ${p.anchor}, levels ${p.levels.join('-')}`).join(' | ') || 'none yet; new sites may be established by these contracts'}`] : []),
-        ...(dungeons.length ? [`KNOWN DUNGEONS NEAR THIS BRANCH (the Guild's records): ${dungeons.join(' · ')}. ${up ? (profile ? 'A Dungeon clearance is already listed: add no second clearance; numbered hunts in suitable parts remain allowed.' : 'A Dungeon job is on the board already: write no other work in them.') : `At most one listing may be clearance work in one of them, and only in a part whose danger Rank is ${fits.join(' or ')} (this board's work; ${order.filter((r) => !fits.includes(r)).length ? 'deeper or stronger parts are not this board\'s' : 'any part'}): name the Dungeon exactly as written, the part (a level, a gallery) and its concrete outcome; ${profile ? 'this is the separate Dungeon slot, and numbered hunts there do not consume it' : 'it counts as one of the culling jobs'}.${levelRule}`}`] : []),
-        // .281 D1a (board-5.6): the known places of this land a site of the variable contract may be or lie in
-        ...(profile?.variable ? [`PLACES OF THIS LAND (a site of the variable contract is one of these by its exact name, or a new site whose parent is one of these ids): ${landPlaces(s, need).map((p) => `${p.id}: ${p.name}`).join(' · ') || 'none known yet; parent null puts a new site in the land itself'}`] : []),
-        `RANK: ${need.rank} · DAY ${need.day}`,
-        // User29 P31 (U29 day 2): what this branch's contracts brought to an end lately, so a new notice is told from a repeat
-        ...recentlyCompletedLine(s, content, need),
-        `ON THE BOARD ALREADY: ${need.have.length ? need.have.join(' | ') : 'nothing'}`,
-        repair ? [
-            'The quotas apply to the whole board. Keep these notices fixed: ' + JSON.stringify(repair.retained),
-            `Replace only slot ${repair.slot} ("${repair.title}"). ${repair.why}. ${repair.guidance}`,
-        ].join('\n') : profile?.variable ? `WRITE: ${need.missing - 1} new listing${need.missing > 2 ? 's' : ''}, the variable contract and the fallback hunt.` : `WRITE: ${need.missing} new listing${need.missing > 1 ? 's' : ''}.`,
-    ].join('\n');
-    return { system, user, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] };
-}
-
-/** User29 P31: how many days back and how many contracts the board prompt names as recently completed. */
-export const RECENT_DONE_DAYS = 3;
-export const RECENT_DONE_MAX = 5;
-/**
- * User29 P31: "RECENTLY COMPLETED HERE (last 3 days): <title> — <kind> at <place>; …", the newest first, at most five, of
- * this branch's own contracts; no line when there are none. Information for variety only: nothing is barred, no pay
- * or composition changes, a repeat stays allowed where the world gives a reason.
- */
-export function recentlyCompleted(s, content, need) {
-    const now = s?.clock?.minute ?? 0;
-    const since = now - RECENT_DONE_DAYS * 1440;
-    const doneAt = (q) => (q.history || []).filter((h) => h.status === 'completed').at(-1)?.minute ?? null;
-    return contracts(s).filter((q) => q.status === 'completed' && (q.source?.branch || settlementOf(s, q.source?.board)) === need.branch)
-        .map((q) => ({ q, at: doneAt(q) })).filter((x) => x.at !== null && x.at >= since)
-        .sort((a, b) => b.at - a.at).slice(0, RECENT_DONE_MAX)
-        .map(({ q }) => {
-            const first = (q.objectives || [])[0] || {};
-            const where = q.hunt?.at && s.places[q.hunt.at] ? placeName(s, q.hunt.at) : q.clear?.dungeon && s.places[q.clear.dungeon] ? `${placeName(s, q.clear.dungeon)}, level ${q.clear.floor}`
-                : (q.objectives || []).map((o) => o.where).find(Boolean) || (q.family ? first.what : null) || null;
-            const kind = q.hunt ? `hunt of ${q.hunt.species || first.what || 'beasts'}` : q.clear ? 'clearance' : q.family ? `${q.family} contract` : String(first.verb || 'work').toLowerCase();
-            return `${q.title} — ${kind}${where ? ` at ${where}` : ''}`;
-        });
-}
-function recentlyCompletedLine(s, content, need) {
-    const done = s ? recentlyCompleted(s, content, need) : [];
-    return done.length ? [`RECENTLY COMPLETED HERE (last ${RECENT_DONE_DAYS} days): ${done.join('; ')}. Prefer variety; repeat one only when the world gives a reason (a new individual, a returning population).`] : [];
-}
-
-/** The danger Ranks whose level band meets a board Rank's quest levels (a Novice board: F). */
-function rankFits(content, rank) {
-    const [lo, hi] = content.rules.guild.rank_levels[rank];
-    return content.rules.ranks.bands.filter((b) => b.max >= lo && b.min <= hi).map((b) => b.rank);
-}
-
-/** The first of these Dungeons a text names (its exact name, any case). */
-function dungeonNamed(s, ids, text) {
-    const low = String(text || '').toLowerCase();
-    return ids.find((id) => low.includes(String(s.places[id].name).toLowerCase())) || null;
-}
-
 const ORDINAL = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6 };
-
-/**
- * Livetest 21.10.2026: the levels of a Dungeon a board of this Rank may send work to, by the Guild's record, or null
- * when its whole known range fits (no level needs naming). "the upper galleries" names no level the engine can check.
- */
-function fittingLevels(s, content, rank, id) {
-    const d = s.places[id];
-    const c = d.dungeon;
-    const known = guildRecord(c, d.by);
-    const fits = rankFits(content, rank);
-    if (known.includes('rank') && c.rank && fits.includes(c.rank.min) && fits.includes(c.rank.max)) return null;
-    return Object.entries(c.levels || {}).filter(([n, r]) => known.includes(`level:${n}`) && fits.includes(r.min) && fits.includes(r.max)).map(([n]) => Number(n));
-}
-const levelWords = (ns) => ns.map((n) => `"level ${n}"`).join(' or ');
-
-/**
- * Final review of Patch 7: a listing's Dungeon work must stay in a part the board's Rank fits, by the Guild's own
- * records. A Dungeon whose whole known range fits needs no part named; otherwise each level the listing names must be
- * on record with a fitting Rank. Returns the refusal, or null.
- */
-function dungeonPartWhy(s, content, rank, id, text) {
-    const d = s.places[id];
-    const c = d.dungeon;
-    const known = guildRecord(c, d.by);
-    const fits = rankFits(content, rank);
-    if (known.includes('rank') && c.rank && fits.includes(c.rank.min) && fits.includes(c.rank.max)) return null;
-    const levels = [...new Set([...text.matchAll(/\blevel\s+(\d+)\b/g)].map((m) => Number(m[1])).concat([...text.matchAll(/\b(first|second|third|fourth|fifth|sixth)\s+(?:level|floor)\b/g)].map((m) => ORDINAL[m[1]])))];
-    if (!levels.length) {
-        const ok = fittingLevels(s, content, rank, id) || [];
-        return `names no part of ${d.name}: only a part whose Rank is ${fits.join(' or ')} is ${rank} work${ok.length ? `; write ${levelWords(ok)} in its task or an objective's where (a gallery or "upper" alone names no level)` : ''}`;
-    }
-    for (const n of levels) {
-        const r = known.includes(`level:${n}`) ? c.levels?.[n] : null;
-        if (!r) return `level ${n} of ${d.name} has no Rank on the Guild's record: not ${rank} work`;
-        if (!fits.includes(r.min) || !fits.includes(r.max)) return `level ${n} of ${d.name} is Rank ${rankText(r)}: not ${rank} work`;
-    }
-    return null;
-}
-
-/** Patch 8.1 (§10): a Dungeon cull whose beasts no regular cycle of it holds is no Dungeon cull (refused, regenerated). */
-function noCullWhy(s, content, need, at, l, text) {
-    // Patch 8.3: a clearance of a level counts no kills (the level's state does): its foes' words are no cull's kind
-    if (!need.c || !isHunt(l, content) || clearTarget(s, { objectives: huntObjectives(l, content) })) return null;
-    const o = huntObjectives(l, content).find((x) => KILL_WORK.has(x.verb) && dungeonCull(s, content, at, x, levelsNamed(text)) === 0);
-    return o ? `${s.places[at].name} holds no "${o.what}" among its renewing foes (a guardian or boss only by its own name): no cull there` : null;
-}
-
-/** A listing's missing nullable fields as null (the generator may leave them out), in place. */
-/**
- * User29 P32 (GPT-FP08): the hunting site repeated in a habitat cut short at its comma ("Quarry Wood" for "Quarry Wood,
- * along the old quarry track east of Ashbridge"): the same site, not another. Only a leading piece that ends where the
- * full site has a comma and keeps a word of a place; anything else (another site, a later piece) is no copy.
- */
-function shortenedSite(a, b) {
-    if (typeof a !== 'string' || typeof b !== 'string') return false;
-    const [short, full] = a.trim().length <= b.trim().length ? [a.trim(), b.trim()] : [b.trim(), a.trim()];
-    if (!short || short.length === full.length) return false;
-    return full.toLowerCase().startsWith(short.toLowerCase()) && /^\s*,/.test(full.slice(short.length)) && placeWords(short).length > 0;
-}
-
-function normalizeListing(l, lean = false, pruned = null, path = '$.listings[?]') {
-    if (!l || typeof l !== 'object') return;
-    // a listing without its board text is still a listing: the board then shows the desired end state (as before 4.1.2)
-    if (l.task === undefined) l.task = null;
-    // .287 A3 (V3): a counted board's hunt or clearance is not asked for its end state (leanBoard): the engine writes it
-    // (bookBoard count_rule, simpleListingWhy); one the answer gives anyway is replaced there as before
-    if (lean && l.desired_end_state === undefined) l.desired_end_state = '';
-    if (l.habitat === undefined) l.habitat = null;
-    // Package C (.132): a hunt's age, stated by the generator; none stated is a hunt of the grown animals
-    const h = l.habitat;
-    if (h && typeof h === 'object' && !Array.isArray(h)) {
-        if (h.life_stage === undefined) h.life_stage = null;
-        const hunts = Array.isArray(l.objectives) ? l.objectives.filter(o => o?.verb === 'DEFEAT') : [];
-        // .287 A2 (User24, User26 M11): the hunting site repeated in the habitat (place, where) and an empty or repeated
-        // species_id say nothing the listing does not say already; the engine reads neither. Only these copies go, before
-        // the schema check: another site, another species id or any other field still refuses the listing
-        const same = (a, b) => typeof a === 'string' && typeof b === 'string' && !!a.trim() && normText(a) === normText(b);
-        for (const k of ['place', 'where']) if (hunts.length === 1 && same(h[k], hunts[0].where)) delete h[k];
-            // User29 P32: the site's copy cut short at its comma goes as well, noted with its path (board.pruned)
-            else if (hunts.length === 1 && shortenedSite(h[k], hunts[0].where)) { pruned?.push(`board.pruned: ${path}.habitat.${k} "${String(h[k]).slice(0, 80)}" (the hunt's site, shortened)`); delete h[k]; }
-        if ('species_id' in h && (h.species_id === null || same(h.species_id, h.anchor) || same(h.species_id, h.species))) delete h.species_id;
-    }
-    for (const o of Array.isArray(l.objectives) ? l.objectives : []) if (o && typeof o === 'object' && o.delivery === undefined) o.delivery = null;
-}
-
-/** Read the generator's answer: the listings that pass the hard checks, the rest refused with a reason. */
-export function parseBoard(answer, content, need, s = null, { intro = false } = {}) {
-    const { value, error } = extractJsonObject(answer);
-    if (!value) return { listings: null, errors: [error || 'no JSON object'] };
-    // .281 Etappe 12 Teil B (board-5.6, D1a; Fachplan D §5.2): the variable slot and its fallback hunt are fields of the
-    // same answer beside the listings; the listings keep their schema
-    const { variable: slotAnswer, fallback_hunt: fallbackAnswer, ...board } = value;
-    const lean = leanBoard(s, need);
-    const pruned = [];
-    (Array.isArray(board.listings) ? board.listings : []).forEach((l, i) => normalizeListing(l, lean, pruned, `$.listings[${i}]`));
-    const errors = validate(board, listingSchema(content));
-    if (errors.length) return { listings: null, errors: errors.slice(0, 8), ...(pruned.length ? { notes: pruned } : {}) };
-    for (const l of board.listings) for (const o of l.objectives) if (o.delivery === null) delete o.delivery;
-    const [lo, hi] = content.rules.guild.rank_levels[need.rank];
-    const ok = [];
-    const refused = [];
-    // final review of Patch 7: at most one Dungeon job on a board, the one already up counted (a refill adds none)
-    const near = s ? nearDungeons(s, need.branch, s.places[need.branch]?.realm, { guild: true }) : [];
-    let profile = boardProfile(s, content, need);
-    // .281 D1a: an answer without the variable slot's fields (an answer of the count profile's shape) has no variable
-    // contract: its slot is the hunt it would be without the slot (the fallback hunt of the same answer, O1-B)
-    if (profile?.variable && slotAnswer === undefined && fallbackAnswer === undefined) profile = { ...profile, hunt: profile.hunt + 1, variable: 0, families: [] };
-    const standard = need.missing - (profile?.variable || 0);
-    let inDungeon = profile ? retainedListings(s, need).some(l => boardFamily(s, content, l) === 'dungeon')
-        : (need.have || []).some(t => dungeonNamed(s, near, t));
-    /** The checks of one listing against this board (the listings taken so far, the board's profile). */
-    const check = (l) => {
-        const text = [l.title, l.task, l.desired_end_state, ...l.objectives.map((o) => `${o.what} ${o.where || ''}`)].join(' \n ').toLowerCase();
-        // Structured hunt/clearance contracts name their actual location in DEFEAT.where.
-        // A warning in task is not a second destination. Legacy listings retain their old interpretation.
-        const targetText = profile?.countOnly ? l.objectives.filter(o => o.verb === 'DEFEAT').map(o => o.where || '').join(' \n ').toLowerCase() : text;
-        const at = near.length ? dungeonNamed(s, near, targetText) : null;
-        const limited = profile ? boardFamily(s, content, l) === 'dungeon' : !!at;
-        let why = l.rank !== need.rank ? `rank ${l.rank} is not ${need.rank}` : l.level < lo || l.level > hi ? `level ${l.level} outside ${lo}–${hi}` : l.objectives.length > 4 ? 'more than 4 objectives' : l.proof.length > 2 ? 'more than 2 verification examples'
-            : need.c && (!s || deliveryRuleset(s) >= 2) && l.objectives.some(nonphysicalDelivery) ? 'DELIVER/GIVE requires physical cargo; use TALK for a spoken message or warning'
-                : limited && inDungeon ? (profile ? 'at most one Dungeon clearance on this board' : 'at most one Dungeon job on this board, and one is there already') : at ? dungeonPartWhy(s, content, need.rank, at, profile?.countOnly ? `${l.title.toLowerCase()} ${targetText}` : targetText) || noCullWhy(s, content, need, at, l, targetText) : null;
-        // Patch 8.1 (§3, §10): the Dungeon its work lies in, fixed with the listing (the gate and the count read this)
-        if (at) l.dungeon = at;
-        if (!why && profile) why = simpleListingWhy(s, content, l, profile, boardFamily(s, content, l));
-        if (!why && progressive(content, need) && boardFamily(s, content, l) === 'hunt' && !at) why = habitatWhy(s, content, need, l);
-        if (!why && l.habitat && (!progressive(content, need) || at || boardFamily(s, content, l) !== 'hunt')) why = `habitat is only for a new world-bound outdoor ${content.outdoorRanks} hunt`;
-        if (!why && l.habitat && ok.some(x => x.habitat && normText(x.objectives.find(o => o.verb === 'DEFEAT')?.where) === normText(l.objectives.find(o => o.verb === 'DEFEAT')?.where)
-            && (normText(x.habitat.species) !== normText(l.habitat.species) || x.habitat.anchor !== l.habitat.anchor
-                || x.habitat.min_level !== l.habitat.min_level || x.habitat.max_level !== l.habitat.max_level))) why = 'habitat conflicts with another notice in this board';
-        if (!why && need.c && s) {
-            const active = activeHuntConflict(s, content, l, need.branch);
-            const duplicate = active || huntConflict(s, content, l, [...retainedListings(s, need), ...ok], need.branch);
-            if (duplicate) why = `duplicate counted hunt targets: ${active ? 'active hunt' : 'another listing'} ${duplicate.id || duplicate.title}; choose different targets`;
-        }
-        // Patch 8.4.1 (live 22.10.2026 05:43: "Cull the Burial Gallery Skeletons", a clearance of level 1 with no number):
-        // a clearance's title says clearing; a cull's verb would promise a count the contract does not have
-        if (at && clearanceListing(l, text)) l.title = l.title.replace(CULL_VERB, 'Clear');
-        return { why, limited };
-    };
-    for (const l of board.listings) {
-        const { why, limited } = check(l);
-        if (why) refused.push({ title: l.title, why });
-        else {
-            ok.push(l);
-            if (limited && ok.length <= standard) inDungeon = true;
-        }
-    }
-    if (need.minimum === 4) {
-        const titles = board.listings.map(l => slug(l.title));
-        if (titles.length > standard || new Set(titles).size !== titles.length)
-            return { listings: null, refused, errors: ['ambiguous or oversized board'] };
-        if (ok.length === standard - 1) {
-            // Pairwise conflicts are order-dependent: neither member gets priority on a partial board.
-            const excluded = board.listings.find(l => !ok.includes(l));
-            if (excluded) {
-                const wireListing = {...excluded};
-                delete wireListing.dungeon; // derived above; not a generator field
-                const alone = parseBoard(JSON.stringify({listings:[wireListing]}), content, {...need, minimum:undefined}, s, { intro: false });
-                if (alone.listings?.length)
-                    return { listings:null, refused, errors:['conflicting listings or board composition'] };
-            }
-            if (['hunt','delivery','dungeon'].some(family => ok.filter(l => boardFamily(s,content,l) === family).length > profile[family]))
-                return { listings:null, refused, errors:['partial board exceeds its family quota'] };
-        }
-    }
-    const listings = ok.slice(0, standard);
-    // .281 Etappe 12 Teil B (D1a; Fachplan D §5.1–§5.3, ENT-117 O1-B, T01): the variable slot. A valid contract v2 takes it;
-    // an invalid one gives it to the fallback hunt of the same answer (the checks of every hunt of this board); an invalid
-    // fallback leaves the board with its other notices (.208: four valid offers). Never a second call for the slot
-    let slot = null;
-    let quota = profile;
-    if (profile?.variable) {
-        const v = normalizeVariable(slotAnswer && typeof slotAnswer === 'object' ? structuredClone(slotAnswer) : null);
-        const r = v ? variableListingWhy(s, content, need, v, profile) : { why: 'no variable contract offered' };
-        if (!r.why) slot = { ...v, terms_v: 2 };
-        else {
-            refused.push({ title: v?.title || 'variable', why: r.why, slot: 'variable' });
-            const fb = fallbackAnswer && typeof fallbackAnswer === 'object' && !Array.isArray(fallbackAnswer) ? structuredClone(fallbackAnswer) : null;
-            if (fb) normalizeListing(fb, lean, pruned, "$.fallback_hunt");
-            const fbErrors = fb ? validate({ listings: [fb] }, listingSchema(content)) : ['no fallback hunt offered'];
-            if (fb && !fbErrors.length) for (const o of fb.objectives) if (o.delivery === null) delete o.delivery;
-            const fbWhy = fbErrors.length ? fbErrors.slice(0, 3).join('; ') : boardFamily(s, content, fb) !== 'hunt' ? 'the fallback is a hunt' : check(fb).why;
-            if (!fbWhy) { slot = fb; quota = { ...profile, hunt: profile.hunt + 1, variable: 0 }; }
-            else refused.push({ title: fb?.title || 'fallback_hunt', why: fbWhy, slot: 'fallback_hunt' });
-        }
-    }
-    // .282 K3 (S14, GPT-282-04; ENT-377, ENT-384): the first board of a new campaign carries a suitable introductory hunt,
-    // also where the answer (its fallback hunt included) has none: the engine makes one from a hunting site of this very
-    // answer and a weak level-1 body plan, through every check of this board (habitat, conflict, board, knowledge). It
-    // takes the place of that site's hunt, or an open hunt place of a short board; no model call. Later boards unchanged.
-    // Only where the caller asks for it (runtime.js generateBoard: after the board's own replacements, the fallback hunt
-    // and the existing bounded repair, never before them)
-    const notes = [...pruned];
-    if (intro && s && startBoard(s, need) && profile && !(slot ? [...listings, slot] : listings).some((l) => introHunt(s, content, l))) {
-        // the hunts the board's listings may hold (a fallback hunt in the variable slot is the slot's, not theirs)
-        const quotaHunts = (quota?.hunt ?? profile.hunt) - (slot && !isV2(slot) ? 1 : 0);
-        // .282 Gegenreview (area 1, no. 2): a fallback hunt that took the variable slot is the slot's notice: its site is no
-        // free site, and the intro is checked against it as against every notice of the board
-        const made = introSubstitute(s, content, need, { listings, answers: [...board.listings, ...(fallbackAnswer && typeof fallbackAnswer === 'object' && !slot ? [fallbackAnswer] : [])], check, ok, quotaHunts, beside: slot ? [slot] : [] });
-        if (made) {
-            if (made.replaces) listings.splice(listings.indexOf(made.replaces), 1, made.listing);
-            else listings.push(made.listing);
-            notes.push(`the engine's introductory hunt of the start board: "${made.listing.title}"${made.replaces ? ` in place of "${made.replaces.title}"` : ''} (S14)`);
-        } else notes.push('the start board has no introductory hunt: no hunting site of this answer carries a weak level-1 individual under the board\'s checks (S14 limit)');
-    }
-    const all = slot ? [...listings, slot] : listings;
-    if (profile && all.length === need.missing
-        && need.missing + (need.have || []).length === (content.rules.guild.board?.size ?? 5)) {
-        const retained = retainedListings(s, need);
-        const error = boardQuotaError(s, content, need, quota, [...retained, ...all]);
-        if (error) return { listings: null, refused, errors: [error], notes };
-    }
-    return { listings: all, refused, errors: [], notes };
-}
-
-function boardQuotaError(s, content, need, profile, all) {
-    const count = kind => all.filter(l => boardFamily(s, content, l) === kind).length;
-    if (['hunt', 'delivery', 'dungeon'].some(kind => count(kind) !== profile[kind]) || count('variable') !== (profile.variable || 0)) return `board requires ${profile.hunt} hunts, ${profile.delivery} deliveries and ${profile.dungeon} suitable Dungeon clearance${profile.variable ? ' and the variable contract' : ''}; include existing notices`;
-    // .282 K3 (S14, ENT-377): in the open profile only the first board of a new campaign needs its introductory hunt
-    // (the engine's own introductory hunt guarantees it, parseBoard introSubstitute; a board without one is no reason for a
-    // second call: in the open profile its absence is a diagnosed limit, never a refused board)
-    if (openDifficulty(content, need)) return null;
-    if (need.rank === 'Novice' && !all.some(l => introHunt(s, content, l))) return INTRO_MISSING;
-    if (progressive(content, need) && content.rules.guild.outdoor_boards[need.rank].legacy_required_levels.some(([lo, hi]) =>
-        !all.some(l => boardFamily(s, content, l) === 'hunt' && l.level >= lo && l.level <= hi))) return 'F board needs voluntary mid-F (4-7) and upper-F (8-14) hunts as well as its introductory hunt; preserve the 4+1/5 family';
-    return null;
-}
-
-function strictBoardObject(answer) {
-    try { return JSON.parse(answer.trim().replace(/^```(?:json)?\s*([\s\S]*?)\s*```$/i, '$1')); }
-    catch { return null; }
-}
-
-/** On the first draft only, retry the full validator locally for one independently known body plan. */
-export function parseInitialBoard(answer, content, need, s, opts = {}) {
-    // .282 K3 (S14): the engine's introductory hunt only on the board this first draft finally is (after its own body-plan
-    // correction below), never in place of that correction
-    const final = (text, parsed) => opts.intro ? parseBoard(text, content, need, s, opts) : parsed;
-    const parsed = parseBoard(answer, content, need, s);
-    if (parsed.refused?.length !== 1 || parsed.refused[0].why !== ANCHOR_CONFLICT ||
-        parsed.listings?.length !== need.missing - 1 || parsed.errors.length) return final(answer, parsed);
-    const board = strictBoardObject(answer);
-    if (!Array.isArray(board?.listings) || board.listings.length !== need.missing) return final(answer, parsed);
-    const slots = board.listings.filter(l => l.title === parsed.refused[0].title);
-    if (slots.length !== 1) return final(answer, parsed);
-    const listing = slots[0];
-    const target = listing.objectives.find(o => o.verb === 'DEFEAT');
-    // A body plan must be named by both head nouns. "Pike" in "pike-heron" cannot make a bird aquatic.
-    const matches = speciesMatches(content, listing.habitat.species);
-    const heads = kindHeads({what:listing.habitat.species});
-    const targetHeads = kindHeads({what:target.what});
-    const proof = matches.find(([alias]) => heads.includes(alias) && targetHeads.includes(alias));
-    if (!proof) return final(answer, parsed);
-    const anchor = proof[1];
-    const evidence = [...matches, ...speciesMatches(content, target.what), ...speciesMatches(content, target.unit)];
-    if (evidence.some(([, id]) => id !== anchor) || groundPopulations(s, need, target.where).some(p => sameSpecies(p.species, listing.habitat.species))) return final(answer, parsed);
-    listing.habitat.anchor = anchor;
-    const checked = parseBoard(JSON.stringify(board), content, need, s);
-    return checked.listings?.length === need.missing && !checked.refused.length ? final(JSON.stringify(board), checked) : final(answer, parsed);
-}
-
-// Restrict the smaller second request to an independently invalid introductory habitat.
-// Read the untouched wire objects; parseBoard normalizes its own parsed copy.
-export function boardSlotRepair(answer, parsed, s, content, need) {
-    if (!progressive(content, need) || need.profile !== COUNT_BOARD_PROFILE || need.missing !== 5 || need.have?.length ||
-        parsed.listings?.length !== 4 || parsed.refused?.length !== 1 || parsed.errors.length) return null;
-    const original = strictBoardObject(answer)?.listings;
-    if (!Array.isArray(original) || original.length !== 5) return null;
-    const {title, why} = parsed.refused[0];
-    const index = original.findIndex(l => l.title === title);
-    if (index < 0 || original.findLastIndex(l => l.title === title) !== index) return null;
-    const l = original[index];
-    if (!introHunt(s, content, l) || habitatWhy(s, content, need, l) !== why) return null;
-    const profile = boardProfile(s, content, need);
-    if (!profile || activeHuntConflict(s, content, l, need.branch) ||
-        huntConflict(s, content, l, parsed.listings, need.branch) || boardQuotaError(s, content, need, profile, original)) return null;
-    const isolated = parseBoard(JSON.stringify({listings:[l]}), content, need, s, { intro: false });
-    if (isolated.refused?.[0]?.why !== why) return null;
-    const retained = original.flatMap((item, i) => i === index ? [] : [{
-        slot:i + 1, title:item.title, level:item.level, target:item.objectives.find(o => o.verb === 'DEFEAT'),
-    }]);
-    return { original, slot:index + 1, title, why, retained, guidance:boardRepairGuidance(answer, content, need, true, parsed.refused) };
-}
-
-/** .282 K3 (S14, ENT-377): the first board of a new campaign: no board was ever filed (a later board stays as it is). */
-export function startBoard(s, need) {
-    return !!s && need?.rank === 'Novice' && !!need.c && !Object.keys(s.guild?.boards || {}).length;
-}
-/**
- * .282 K3 (GPT-282-04, ENT-384): the engine's introductory hunt of a start board whose answer has none: one weak level-1
- * individual of an intro body plan (content: HP <= 35, ATK <= 10), at a hunting site of this answer's own hunts (its
- * place, a population there binding: only its own body plan, only at level 1), at the low end of the Guild's payout guide.
- * Every check of the board applies (check: habitat, conflicts with the other notices and his active hunts). In place of
- * that site's hunt; where the board is short of its hunts, beside them. null when none passes (the board then stays
- * refused by its quota, never filled with a contract that breaks a rule).
- */
-function introSubstitute(s, content, need, { listings, answers, check, ok, quotaHunts, beside = [] }) {
-    const guide = content.rules.guild.board?.payout_guide_gold?.[need.rank]?.[0] ?? 30;
-    // the body plans of the content's weak level-1 individuals (rats and bones last: not the standard low-rank answer)
-    const plans = introAnchors(content).map((id) => ({ id, species: String(content.anchors.get(id)?.name || id).split('/')[0].trim().toLowerCase() }))
-        .sort((a, b) => (['rat', 'skeleton'].includes(a.id) ? 1 : 0) - (['rat', 'skeleton'].includes(b.id) ? 1 : 0));
-    const hunts = listings.filter((l) => boardFamily(s, content, l) === 'hunt');
-    const room = hunts.length < quotaHunts;
-    const seen = new Set();
-    // where the board has room, a site of this answer no notice of the board takes first; otherwise the board's own hunts
-    const free = answers.filter((l) => l && Array.isArray(l.objectives) && !listings.includes(l));
-    const siteOf = (l, mode) => ({ l: listings.includes(l) ? l : null, where: l.objectives.find((o) => o?.verb === 'DEFEAT')?.where, client: l.client, own: l.habitat?.anchor, mode });
-    // replacing: the hunt of an intro kind first (the single wolf of a wolf pack's site), then the lowest level
-    const intros = new Set(plans.map((x) => x.id));
-    const order = [...hunts].sort((a, b) => (intros.has(b.habitat?.anchor) ? 1 : 0) - (intros.has(a.habitat?.anchor) ? 1 : 0) || a.level - b.level);
-    const sites = [...(room ? free.map((l) => siteOf(l, 'add')) : []), ...(room ? hunts.map((l) => siteOf(l, 'add')) : []), ...order.map((l) => siteOf(l, 'replace'))]
-        .filter((x) => typeof x.where === 'string' && x.where.trim() && !seen.has(`${x.mode}:${normText(x.where)}`) && seen.add(`${x.mode}:${normText(x.where)}`));
-    for (const site of sites) {
-        const replaces = site.mode === 'replace' ? site.l : null;
-        if (site.mode === 'replace' && !replaces) continue;
-        const there = groundPopulations(s, need, site.where);
-        // the site's own kind first, where it is one of them
-        for (const plan of [...plans.filter((x) => x.id === site.own), ...plans.filter((x) => x.id !== site.own)]) {
-            // Arch-Paket 3: a population of this body plan in the ground's area is binding (its species, level 1 only)
-            const known = there.find((p) => p.anchor === plan.id) || null;
-            if (known && (known.levels[0] !== 1 || known.levels[1] !== 1)) continue;
-            const species = known?.species || plan.species;
-            const l = { title: `Cull one ${species} at ${site.where}`, client: String(site.client || 'the Guild').slice(0, 80), rank: need.rank, level: 1, qtype: 'minor', payout_gold: guide,
-                task: `Cull one ${species} at ${site.where}.`, desired_end_state: `The ${species} at ${site.where} is defeated.`,
-                objectives: [{ verb: 'DEFEAT', what: species, qty: 1, unit: null, where: site.where }], proof: [], habitat: { species, anchor: plan.id, min_level: 1, max_level: 1, life_stage: null } };
-            normalizeListing(l);
-            if (validate({ listings: [l] }, listingSchema(content)).length) continue;
-            for (const o of l.objectives) if (o.delivery === null) delete o.delivery;
-            // checked against the board without the hunt it replaces
-            const at = replaces ? ok.indexOf(replaces) : -1;
-            if (at >= 0) ok.splice(at, 1);
-            const extra = beside.filter((x) => !ok.includes(x));
-            ok.push(...extra);
-            const why = check(l).why;
-            ok.splice(ok.length - extra.length, extra.length);
-            if (at >= 0) ok.splice(at, 0, replaces);
-            if (!why && introHunt(s, content, l)) return { listing: l, replaces };
-        }
-    }
-    return null;
-}
-
-function introHunt(s, content, l) {
-    return l?.level === 1 && l.qtype === 'minor' && Array.isArray(l.objectives) &&
-        l.objectives.some(o => o?.verb === 'DEFEAT' && o.qty === 1) && boardFamily(s, content, l) === 'hunt';
-}
-
-export function parseBoardSlot(answer, repair, content, need, s, opts = {}) {
-    const value = strictBoardObject(answer);
-    if (value?.slot !== repair.slot || Object.keys(value).length !== 2 || !value.listing)
-        return { listings:null, errors:['wrong replacement envelope or slot'] };
-    const all = repair.original.with(repair.slot - 1, value.listing);
-    return parseBoard(JSON.stringify({listings:all}), content, need, s, opts);
-}
-
-const CULL_VERB = /^\s*(?:cull|thin)(?:\s+out)?\b/i;
-/** A Dungeon listing that clears a level (it names one, and none of its kills has a number), titled as a cull? */
-function clearanceListing(l, text) {
-    return CULL_VERB.test(l.title || '') && /\blevel\s+\d+\b/.test(text) && !l.objectives.some((o) => KILL_WORK.has(o.verb) && Number(o.qty) > 0);
-}
-
 /** Does an objective name a Dungeon's guardian or boss by its own name ("the Glimmer Queen")? */
 function namesBoss(what, name) {
     const n = normText(name || '').replace(/^the /, '');
     return !!n && normText(what || '').includes(n);
-}
-
-/**
- * Patch 8.1 (§10, live 21.10.2026 10:17: "Cull the Crystal Beetles" of Glimmerdeep asked 6 where one cycle holds 2 to
- * 4): how many of an objective's kind a Living Dungeon holds in one regular cycle at the least, by its encounters'
- * roles: its ordinary foes by their kind, a guardian or boss only where the objective names it. Null when the
- * listing's work is not in a Living Dungeon (or names no kill).
- */
-function dungeonCull(s, content, root, o, levels) {
-    if (!s || !root || !KILL_WORK.has(o.verb)) return null;
-    const same = sameKinds(content);
-    // Patch 8.3: the encounters as drawn for the cycle he meets, by the rule the engine counts their kills with
-    return cullPopulation(s, content, root, (sl) => cullKind(content, o, { species: sl.species, anchor: sl.anchor, role: sl.role, title: sl.name }, same), { levels });
 }
 
 /**
@@ -2008,241 +1095,35 @@ function levelsNamed(text) {
     const ns = [...new Set([...t.matchAll(/\blevel\s+(\d+)\b/g)].map((m) => Number(m[1])).concat([...t.matchAll(/\b(first|second|third|fourth|fifth|sixth)\s+(?:level|floor)\b/g)].map((m) => ORDINAL[m[1]])))];
     return ns.length ? ns : null;
 }
-const listingText = (l) => [l.title, l.task, l.desired_end_state, ...l.objectives.map((o) => `${o.what} ${o.where || ''}`)].join(' \n ').toLowerCase();
 
 /**
- * Patch 8: a cull's number. A hunt the generator wrote without one (live 21.10.2026: "bog striders nesting in the weir
- * stakes", qty null) gets one from the engine, fixed now and shown on the board: one for a single named beast, else
- * three to five by the listing itself; a contract to clear a Dungeon's level counts no number (its level does).
+ * Questarchitektur (research 09 §4): book the board's new notices – the offers the engine chose (src/v4/quests planBoard),
+ * each a contract v2 with its places, population and anchors (quests/core.js bookOffer) – and file the board with the
+ * notices that still hang today. No model is asked; nothing of a notice is read again from a text.
  */
-function cullNumbers(s, content, l, need) {
-    const objectives = huntObjectives(l, content);
-    if (!need.c || !isHunt(l, content) || clearTarget(s, { objectives })) return objectives;
-    // its kills are what the engine counts (DEFEAT): an ATTACK of the notice is the same work
-    return objectives.map((o) => {
-        if (!KILL_WORK.has(o.verb)) return o;
-        // Patch 8.1 (§10): in a Living Dungeon never more than one regular cycle holds of them at the least
-        const most = l.dungeon ? dungeonCull(s, content, l.dungeon, o, levelsNamed(listingText(l))) : null;
-        const fit = (n) => (most ? Math.min(n, most) : n);
-        if (Number.isInteger(o.qty) && o.qty > 0) return { ...o, verb: 'DEFEAT', qty: fit(o.qty) };
-        const words = normText(o.what || '').split(' ');
-        const cut = words.findIndex((w) => RELATION.has(w));
-        const before = cut > 0 ? words.slice(0, cut) : words;
-        const plural = before.some((w) => w.length > 3 && /[^s]s$/.test(w));
-        return { ...o, verb: 'DEFEAT', qty: fit(plural ? 3 + (parseInt(hash32(`${l.title}|${o.what}`), 16) % 3) : 1) };
-    });
-}
-
-/**
- * Patch 8.3 (live 22.10.2026: "Skeletons in the Burial Galleries (3)", its desired end state "Level 1 of the Old Crown
- * Catacombs is cleared of restless skeletons …"): a numeric cull in a Living Dungeon is done by its count (the board
- * shows "(2)", the HUD "0/2 defeated", the turn-in counts the kills), so its desired end state, what the narrator and
- * the extractor are told the contract wants, says that count, never a cleared level: a clearance has no number
- * (clearTarget) and keeps its own words. Whether it allows driving them off stays as the generator wrote it (drivesOff
- * reads this text); the purpose stays in the task. Any other contract keeps its end state.
- */
-function cullEndState(s, content, q) {
-    const kills = (q.objectives || []).filter((o) => o.verb === 'DEFEAT' && Number.isInteger(o.qty) && o.qty > 0);
-    if (q.clear || !q.dungeon || !kills.length) return q.desired_end_state;
-    // Patch 8.4 (review of 8.3): mixed or guarding work keeps the generator's end state, its other outcomes in it; only
-    // the count of its kills follows the engine's number where the text names it plainly (countText)
-    if (!pureCull(q, content)) return countText(q.desired_end_state, kills).text;
-    const name = s.places[q.dungeon]?.name || q.dungeon;
-    const where = Number.isInteger(q.floor) ? `level ${q.floor} of ${name}` : name;
-    const how = drivesOff(content, q) ? 'defeated or driven off' : 'defeated';
-    return `${kills.map((o) => `${o.qty} ${o.what}`).join(' and ')} of ${where} ${how} (a cull: done at that count, whatever else is left on the level)`;
-}
-
-/** Patch 8.4: a pure cull's work is its kills and reaching them (GO, FIND); guarding (DEFEND) or other work besides is more. */
-const pureCull = (q, content) => isHunt(q, content) && (q.objectives || []).filter((o) => !confirmsOnly(o)).every((o) => KILL_WORK.has(o.verb) || o.verb === 'GO' || o.verb === 'FIND');
-
-// Patch 8.4: how a notice says a count ("at least six", "6", "half a dozen"): a number and the words that only qualify it
-const COUNT_WORDS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
-const COUNT_PHRASE = `(?:(?:at least|no fewer than|no less than|up to|some|about|around|roughly)\\s+)?(?:\\d+|${COUNT_WORDS.join('|')}|half a dozen|a dozen|a pair of|a couple of)`;
-const escapeRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-/** The forms a DEFEAT objective names its kind by: the head word of its what (before a relation word) and its unit. */
-function kindHeads(o) {
-    const words = normText(o.what || '').split(' ').filter(Boolean);
-    const cut = words.findIndex((w) => RELATION.has(w));
-    const head = (cut > 0 ? words.slice(0, cut) : words).at(-1);
-    return [...new Set([head, normText(o.unit || '').split(' ').at(-1)].filter((w) => w && w.length > 2).flatMap(wordForms).filter((w) => w.length > 2))];
-}
-
-/**
- * Patch 8.4 (live 22.10.2026 03:42: "Cull the Crystal Beetles of the Outer Grottos (4)", its task "Cull at least six
- * crystal beetles in the outer galleries of Glimmerdeep Grotto, level 1, …"): a text's own mention of a cull's count
- * follows the engine's number. Only a count that stands right before the objective's own kind word ("six crystal
- * beetles", "at least 6 beetles") is the cull's; other numbers ("level 1", "two wool carts") are left alone. Each kind
- * must be named once with a count: none leaves the text as it is (nothing to contradict), more than one is ambiguous.
- * @returns {{text: string, ambiguous: boolean}}
- */
-function countText(text, kills) {
-    if (!text) return { text, ambiguous: false };
-    let out = String(text);
-    let ambiguous = false;
-    for (const o of kills) {
-        const heads = kindHeads(o);
-        if (!heads.length) continue;
-        const re = new RegExp(`\\b(${COUNT_PHRASE})((?:\\s+[a-z'-]+){0,3}?\\s+(?:${heads.map(escapeRe).join('|')})(?:es|s)?)\\b`, 'gi');
-        const hits = [...out.matchAll(re)];
-        if (hits.length > 1) ambiguous = true;
-        if (hits.length !== 1) continue;
-        const [whole, count, rest] = hits[0];
-        const digits = /\d/.test(count);
-        let n = digits ? String(o.qty) : (COUNT_WORDS[o.qty - 1] || String(o.qty));
-        if (/^[A-Z]/.test(count)) n = n[0].toUpperCase() + n.slice(1);
-        out = out.slice(0, hits[0].index) + n + rest + out.slice(hits[0].index + whole.length);
-    }
-    return { text: out, ambiguous };
-}
-
-/**
- * Patch 8.4: a pure cull in a Living Dungeon says its count in its task as its objective and end state do: the notice's
- * own count follows the engine's (countText); where it names the kind with a count more than once, the task is the
- * engine's plain one (what, count, where), never a guess at which number is the cull's. Other contracts keep their task.
- */
-function cullTask(s, content, q) {
-    const kills = (q.objectives || []).filter((o) => o.verb === 'DEFEAT' && Number.isInteger(o.qty) && o.qty > 0);
-    if (q.clear || !q.dungeon || !kills.length || !q.task || !pureCull(q, content)) return q.task;
-    const r = countText(q.task, kills);
-    if (!r.ambiguous) return r.text;
-    const name = s.places[q.dungeon]?.name || q.dungeon;
-    return `Cull ${kills.map((o) => `${o.qty} ${o.what}`).join(' and ')} on ${Number.isInteger(q.floor) ? `level ${q.floor} of ${name}` : name}.`;
-}
-
-/**
- * .281 Etappe 12 Teil B (D1a; Fachplan D §3.1, §4, §5.4): book the variable slot's contract v2 on the existing contract
- * object: checked again against the state it is booked in (variableListingWhy), its sites and anchors established or
- * reused (contract_terms.js bookTerms: place.created, anchor.established before the contract that refers to them), its
- * level and type by the established danger (noted in its audit), its amounts fixed (settle). Returns whether it was booked.
- */
-function bookVariable(s, content, need, listing, id, emit, guide) {
-    // the generator's slot as it was checked (parseBoard marks it terms_v 2; a fixture may carry an id)
-    const { terms_v: _v, id: _id, ...l } = listing;
-    const r = variableListingWhy(s, content, need, l, boardProfile(s, content, need));
-    if (r.why) { emit({ t: 'board.failed', d: { branch: need.branch, rank: need.rank, error: `variable contract "${String(l.title).slice(0, 60)}" not booked: ${r.why}` } }); return false; }
-    const terms = bookTerms(s, content, need, l, r.plan, id, emit);
-    const audit = [...r.plan.audit, ...(guide && (l.payout_gold < guide[0] || l.payout_gold > guide[1]) ? [`payout ${l.payout_gold} gold outside the guide ${guide[0]}–${guide[1]} gold`] : [])];
-    const quest = {
-        id, title: String(l.title).slice(0, 80), kind: 'guild_contract', client: String(l.client || '').slice(0, 80) || null, giver: null,
-        rank: need.rank, level: r.plan.level, qtype: r.plan.qtype, payout_gold: l.payout_gold, reward: `${l.payout_gold} gold`,
-        task: l.task ? String(l.task).slice(0, 240) : null, desired_end_state: String(l.desired_end_state).slice(0, 240), ...terms, proof: [],
-        source: { board: hallOfSettlement(s, need.branch) || `${need.branch}.guild_hall`, branch: need.branch, listed: { turn: s.turn, minute: s.clock.minute, day: need.day }, profile: VARIABLE_BOARD_PROFILE },
-        schedule: { starts_at: null, deadline: null }, status: 'listed', taker: null, history: [{ turn: s.turn, minute: s.clock.minute, status: 'listed' }],
-        details: [], notes: [], ...(audit.length ? { audit } : {}),
-    };
-    emit({ t: 'quest.created', d: { quest } });
-    return true;
-}
-
-/** Book validated listings: quest.created (listed) for each, and the board. The payout is fixed from here on. */
-export function bookBoard(s, content, need, listings, emit) {
+export function bookBoard(s, content, need, offers, emit) {
     const ids = [];
-    const booked = new Map(); // Arch-Paket 3: the places this booking created or gave a population, as it leaves them
-    const guide = content.rules.guild.board?.payout_guide_gold?.[need.rank];
-    for (const l of listings) {
-        // the generator never names ids (its schema has none); a fixture's own id (tests) is kept when it is free
-        let id = typeof l.id === 'string' && /^quest\.[a-z0-9_]+$/.test(l.id) && !s.quests[l.id] ? l.id : `quest.${slug(l.title) || 'contract'}`;
-        for (let n = 2; s.quests[id] || ids.includes(id); n++) id = `quest.${slug(l.title) || 'contract'}_${n}`;
-        if (isV2(l)) {
-            if (bookVariable(s, content, need, l, id, emit, guide)) ids.push(id);
-            continue;
-        }
-        const quest = {
-            id, title: String(l.title).slice(0, 80), kind: 'guild_contract', client: String(l.client || '').slice(0, 80) || null, giver: null,
-            rank: need.rank, level: l.level, qtype: l.qtype, payout_gold: l.payout_gold, reward: `${l.payout_gold} gold`,
-            task: l.task ? String(l.task).slice(0, 240) : null, desired_end_state: l.desired_end_state, objectives: cullNumbers(s, content, l, need).map((o, i) => ({ id: `o${i + 1}`, ...o, status: 'open' })),
-            proof: l.proof.map((p, i) => ({ id: `p${i + 1}`, ...p, consume: p.kind === 'object' ? p.consume !== false : undefined })),
-            source: { board: hallOfSettlement(s, need.branch) || `${need.branch}.guild_hall`, branch: need.branch, listed: { turn: s.turn, minute: s.clock.minute, day: need.day } },
-            schedule: { starts_at: null, deadline: null }, status: 'listed', taker: null, history: [{ turn: s.turn, minute: s.clock.minute, status: 'listed' }],
-            details: [], notes: [], ...(guide && (l.payout_gold < guide[0] || l.payout_gold > guide[1]) ? { audit: [`payout ${l.payout_gold} gold outside the guide ${guide[0]}–${guide[1]} gold`] } : {}),
-        };
-        if (progressive(content, need) && l.habitat) {
-            const h = l.habitat;
-            const where = l.objectives.find(o => o.verb === 'DEFEAT').where.trim();
-            // Arch-Paket 3 (§13.4.5): the hunting ground is an area (huntGround: an existing place and its area, a site of
-            // the town in its Umland, or a named landscape of its own); the population hangs on the area, one per species
-            const ground = huntGround(s, need, where);
-            const population = { anchor: h.anchor, species: h.species.trim(), levels: [h.min_level, h.max_level] };
-            // the notice was validated against this land (habitatWhy); a ground it no longer resolves books no hunt. The
-            // places of this booking are read as it leaves them (booked: its events may be applied after the whole board)
-            const fresh = ground.fresh && !booked.has(ground.fresh.id) ? ground.fresh : null;
-            if (!ground.why) {
-                if (fresh) {
-                    // .281 Etappe 12 (Dungeonreview R1; ENT-351, GPT-DQ-06): the hunting ground is the world's from its
-                    // publication, not his knowledge: it becomes known by the Guild's written notice when a reading is confirmed
-                    // (board.shown with known.js boardPlaceEvents, in event order), or by a legitimate report
-                    const place = { id: fresh.id, name: where, kind: fresh.kind, parent: fresh.parent, realm: realmOf(s, need.branch), tags: [], known: 'unknown', reports: [], by: 'guild', created: { turn: s.turn, minute: s.clock.minute } };
-                    emit({ t: 'place.created', d: { place } });
-                    booked.set(place.id, place);
-                }
-                if (ground.become && (booked.get(ground.area) || s.places[ground.area]).kind !== ground.become) {
-                    emit({ t: 'place.updated', d: { id: ground.area, set: { kind: ground.become } } });
-                    booked.set(ground.area, { ...(booked.get(ground.area) || s.places[ground.area]), kind: ground.become });
-                }
-                const area = booked.get(ground.area) || s.places[ground.area];
-                const known = area ? populationFor({ ...s, places: { ...s.places, [ground.area]: area } }, ground.area, population.species) : null;
-                if (!known && area) {
-                    const populations = [...(area.populations || []), population];
-                    emit({ t: 'place.updated', d: { id: ground.area, set: { populations } } });
-                    booked.set(ground.area, { ...area, populations });
-                }
-                const pop = known || population;
-                // Package C (.132): the age the hunt allows, fixed at publication as the generator stated it (habitatWhy
-                // checked it against the objective): a hunt of the young only when stated, else of the grown animals
-                quest.hunt = { at: ground.at, area: ground.area, species: pop.species, anchor: pop.anchor, age: h.life_stage === 'young' ? 'young' : 'adult', levels: [...pop.levels] };
-            }
-        }
-        // Patch 8: a level of a Dungeon to clear, booked with the contract (src/v4/living.js)
-        const clear = need.c ? clearTarget(s, quest) : null;
-        if (clear) {
-            quest.clear = clear;
-            // .281 Etappe 6 (E1-W3, W3-a; ENT-169; Fachplan E §D1 with Fachplan D §5.4's rule): the quest level of a new
-            // contract to clear a level is the level's reference, a point (the lower bound of its fixed boss span), with
-            // its fixed type; a number of the generator's outside it is set to it and noted in the audit, so the same
-            // level gives the same quest XP. The payout stays the generator's within the guide (audit as before); a hunt
-            // and a contract already booked keep their own
-            const ref = clearReference(s, content, clear);
-            if (ref && (ref.level !== quest.level || ref.qtype !== quest.qtype)) {
-                quest.audit = [...(quest.audit || []), `quest level ${quest.level} ${quest.qtype} set to the level's clearance reference ${ref.level} ${ref.qtype}`];
-                Object.assign(quest, { level: ref.level, qtype: ref.qtype });
-            }
-        }
-        // Patch 8.1 (§3): the Dungeon its work lies in, a stable reference (its gate's waiver and its count read it)
-        const where = need.c ? clear?.dungeon || l.dungeon || null : null;
-        if (where) {
-            quest.dungeon = where;
-            const floors = clear ? [clear.floor] : levelsNamed(listingText(l));
-            if (floors?.length === 1) quest.floor = floors[0];
-            quest.desired_end_state = cullEndState(s, content, quest);
-            quest.task = cullTask(s, content, quest);
-        }
-        if (counted(need.profile) && !clear && quest.objectives.length === 1
-            && quest.objectives[0].verb === 'DEFEAT' && Number.isInteger(quest.objectives[0].qty)) {
-            quest.count_rule = 'killed';
-            quest.source.profile = COUNT_BOARD_PROFILE;
-            const o = quest.objectives[0];
-            quest.task = `Kill ${o.qty} ${o.what} at ${o.where}. Only engine-recorded kills of this population count. Return to the Guild to claim payment.`;
-            quest.desired_end_state = `${o.qty} ${o.what} killed at ${o.where}.`;
-        }
-        emit({ t: 'quest.created', d: { quest } });
-        ids.push(id);
+    const booked = new Map(); // the places this booking made or changed, as it leaves them
+    for (const o of offers || []) {
+        const id = contractId(s, o.frame?.title, ids);
+        const r = bookOffer(s, content, need, o, id, emit, booked);
+        if (!r.error) ids.push(id);
     }
     const key = boardKey(need.branch, need.rank);
-    const before = (s.guild.boards[key]?.listings || []).filter((id) => s.quests[id]?.status === 'listed');
+    const before = (s.guild.boards[key]?.listings || []).filter((id) => s.quests[id] && listedToday(s, s.quests[id]));
     emit({ t: 'board.refreshed', d: { key, branch: need.branch, rank: need.rank, day: need.day, listings: [...before, ...ids] } });
     return ids;
 }
 
 /**
- * .287 (QUEST-06, ENT-351): the day's new board goes up at its hall – the notices of an earlier day nobody took come down
- * (expired: remembered, no longer to be taken), the new ones are filed (bookBoard). World stock only: nobody has read them
- * (board.shown and the knowledge of their places are the reading's). The one way a board is posted, at a reading
- * (commands.js board.read) or on the way to its hall (runtime.js arrivalBoard). expire: false keeps the V3 path's own.
+ * The board of the day goes up at its hall (research 09 §4.4): the notices whose time is over come down (expired:
+ * remembered, no longer to be taken; rules guild.board.hold_days), the new ones fill the gaps (bookBoard). World stock
+ * only: nobody has read them (board.shown and the knowledge of their places are the reading's). The one way a board is
+ * posted, at a reading (commands.js board.read) or on the way to its hall (runtime.js arrivalBoard).
  */
-export function postBoard(s, content, gen, emit, { expire = true } = {}) {
-    if (expire) listingsGone(s, listingsOf(s, gen.branch, gen.rank).filter((x) => !listedToday(s, x)).map((q) => q.id), 'expired', 'board', emit, { refile: false });
-    return bookBoard(s, content, gen, gen.listings, emit);
+export function postBoard(s, content, board, emit) {
+    listingsGone(s, listingsOf(s, board.branch, board.rank).filter((x) => !listedToday(s, x)).map((q) => q.id), 'expired', 'board', emit, { refile: false });
+    return bookBoard(s, content, board, board.offers, emit);
 }
 
 /**
@@ -2263,28 +1144,6 @@ export function listingsGone(s, ids, why, by, emit, { refile = true } = {}) {
     if (refile) for (const [key, b] of Object.entries(s.guild.boards || {})) {
         if (b.listings.some((id) => gone.includes(id))) emit({ t: 'board.refreshed', d: { key, ...b, listings: b.listings.filter((id) => !gone.includes(id)) } });
     }
-    return gone;
-}
-
-/**
- * Other adventurers take work (plan §6.4, D9; PROPOSED rate): on the first look at a board on a later day, each listing
- * listed on an earlier day is gone with the configured chance, drawn with the engine's dice.
- */
-export function takenByOthers(s, content, branch, rank, dice, emit) {
-    const pct = content.rules.guild.board?.taken_by_others_pct_per_day ?? 0;
-    const key = boardKey(branch, rank);
-    const b = s.guild.boards[key];
-    const day = today(s);
-    if (!b || !pct || b.day >= day) return [];
-    const gone = [];
-    for (const q of listingsOf(s, branch, rank)) {
-        const days = day - (q.source?.listed?.day ?? b.day);
-        let taken = false;
-        for (let i = 0; i < days && !taken; i++) taken = dice.d100(`board ${q.id}`) <= pct;
-        // .281 (V4): through the one way, at its draw as before; its board is filed below for the new day
-        if (taken) gone.push(...listingsGone(s, [q.id], 'taken_by_other', 'board', emit, { refile: false }));
-    }
-    emit({ t: 'board.refreshed', d: { key, branch, rank, day, listings: b.listings.filter((id) => !gone.includes(id) && s.quests[id]?.status === 'listed') } });
     return gone;
 }
 

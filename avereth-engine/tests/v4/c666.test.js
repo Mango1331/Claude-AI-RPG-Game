@@ -9,7 +9,7 @@ import path from 'node:path';
 import { loadContent, ROOT } from '../helpers.js';
 import { foldChat, rec } from '../../src/host.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
-import { defeatTally, tallyText, countShort, drivesOff } from '../../src/v4/guild.js';
+import { defeatTally, tallyText, countShort } from '../../src/v4/guild.js';
 import { namesKind, sameKinds, namesYoung, progressKey } from '../../src/v4/domain.js';
 import { areaCaught, approachedBy } from '../../src/v4/scene_handles.js';
 import { bystanderEvents } from '../../src/v4/settlement.js';

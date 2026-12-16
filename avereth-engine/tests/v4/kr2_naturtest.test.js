@@ -82,7 +82,7 @@ import { agreesToAmount } from '../../src/v4/finance_evidence.js';
 
 async function atDesk() {
     const g = await newCampaign();
-    await only(g, ['plan', 'board'], () => say(g, 'I walk to the Alderwatch Guild hall.', GO(HALL, 'I walk to the Alderwatch Guild hall')));
+    await only(g, ['plan'], () => say(g, 'I walk to the Alderwatch Guild hall.', GO(HALL, 'I walk to the Alderwatch Guild hall')));
     await answer(g, 'Alaric enters the Guild hall. Maren, the clerk, looks up. "Registration is twenty gold the once."', PERSON({ ref: 'Maren', name: 'Maren', role: 'guild clerk', desc: ['guild clerk'] }));
     const clerk = who(g, 'Maren');
     assert.ok(clerk);
@@ -503,7 +503,7 @@ test('KR2-14 rolled back (N7 A): a find nearby out on the land carries no hint; 
 });
 
 test('KR2-10/14 counter-cases unchanged: a known place, a find in his town and a find within a place he names carry no hint either', async () => {
-    const known = await requestAfter('I walk to the Alderwatch Guild hall.', HALL, { onLand: false, calls: ['plan', 'board'] });
+    const known = await requestAfter('I walk to the Alderwatch Guild hall.', HALL, { onLand: false, calls: ['plan'] });
     assert.match(known.user, /nothing to answer about his arrival/);
     assert.doesNotMatch(known.user, /goes to find/);
     const town = await requestFrom(null, "I look for the cooper's yard.", { new: "the cooper's yard" });

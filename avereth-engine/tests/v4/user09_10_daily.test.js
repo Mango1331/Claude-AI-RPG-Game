@@ -6,7 +6,7 @@ import {gunzipSync} from 'node:zlib';
 import {loadProductContent} from '../helpers.js';
 import {foldChat, playerFacingLines} from '../../src/host.js';
 import {worldPanel} from '../../src/display.js';
-import {prepareGenerationAsync,boardFor,generateBoard} from '../../src/v4/runtime.js';
+import { prepareGenerationAsync, boardFor } from '../../src/v4/runtime.js';
 import {playerTurnV4} from '../../src/v4/turn.js';
 const content=await loadProductContent();
 const fixture=n=>JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/user'+n+'_207.json.gz',import.meta.url))));
@@ -29,7 +29,7 @@ async function play(chat,i,answers){
 const read=u10.chat[11].extra.avereth.interp.commands;
 test('User10 publishes the first four immediately; the next day rotates unaccepted contracts',async()=>{
     const chat=clone(u10.chat.slice(0,12));
-    assert.deepEqual(await play(chat,11,[u10.boards[13]]),['plan','board']);
+    assert.deepEqual(await play(chat,11,[u10.boards[13]]),['plan']);
     const state=fold(JSON.parse(JSON.stringify(chat)));
     const listed=Object.values(state.quests).filter(q=>q.status==='listed');
     // .282 K3 (S14, ENT-377/384): the first board of the campaign takes the engine's introductory hunt into its open place
@@ -60,27 +60,6 @@ test('User10 publishes the first four immediately; the next day rotates unaccept
     assert.equal(Object.values(renewed.quests).filter(q=>q.status==='listed').length,4);
     assert.equal(Object.values(renewed.places).filter(p=>/quarry track/i.test(p.name)).length,1);
     assert.ok(listed.slice(1).every(q=>renewed.quests[q.id].status==='expired'));
-});
-test('short readable board needs a new input; structural repair is bounded and can use the anchor correction',async()=>{
-    const s=fold(u10.chat.slice(0,11)),need=boardFor(s,content,read,{c:true});
-    async function check(answers,count,wanted){
-        let n=0;
-        const r=await generateBoard(async()=>{assert.ok(n<answers.length);return answers[n++];},s,content,need);
-        assert.equal(n,count);assert.equal(r.listings.length,wanted);return r;
-    }
-    const short=JSON.stringify({listings:u10.boards[18].listings.slice(0,3)});
-    const failed=await check([short],1,0);
-    const turn=playerTurnV4(s,content,'I read the board',{c:true,commands:read,board:failed});
-    assert.ok(boardFor(turn.state,content,read,{c:true}));
-    assert.match(turn.outcome.engine_lines.join('\n'),/erneut lesen/i);
-    await check(['garbage',JSON.stringify(u10.boards[14])],2,5);
-    await check(['garbage','garbage'],2,0);
-    await check([JSON.stringify(u10.boards[18])],1,5);
-    for(const idx of [0,4]){
-        const board=clone(u10.boards[18]);board.listings[1]=clone(board.listings[idx]);
-        board.listings[1].title+=' II';
-        await check([JSON.stringify(board),'invalid'],2,0);
-    }
 });
 for(const [i,before,after] of [[17,80,66],[21,66,58]])test('User09 booked hazard displayed once at M'+i,async()=>{
     const chat=clone(u9.chat.slice(0,i+1));

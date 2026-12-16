@@ -32,6 +32,7 @@ import { hasFinanceContract, financeText } from '../../tools/replay/contract_f.m
 import * as Validate from '../../src/validate.js';
 import { engineAt } from '../../tools/replay/replay.mjs';
 import * as Pruefer from '../../tools/replay/mechanical_invariants.mjs';
+import { boardListings } from './quest_fixture.js';
 
 // N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
 const content = offeringRecover(await loadProductContent());
@@ -71,8 +72,9 @@ async function newCampaign() {
     g.llm = async (req) => {
         g.log.push(req.purpose);
         g.seen[req.purpose] = req.messages;
-        return req.purpose === 'board' ? JSON.stringify(BOARD) : ask(req);
+        return ask(req);
     };
+    g.listings = boardListings(BOARD);
     return g;
 }
 async function only(g, purposes, fn) {
@@ -122,12 +124,13 @@ function whole(g, label) {
 test('.282 campaign (Gesamtabnahme): start city, start board with its introductory hunt, a solo fight with sprints, anchor ownership, a partial settlement with swipe and regenerate, a merchant\'s standing price with an edit, save and load; only the expected model calls', async () => {
     await withForce(QUIET, async () => {
         const g = await newCampaign();
-        assert.deepEqual([BOARD_VERSION, PLANNER_VERSION], ['board-5.9', 'plan-c1.0-atlas']); // Arch-Paket 4: plan-c0.8-exp-arch4 (unlisted, §13.6); Paket 1C: plan-c0.7-exp-arch1 (gold); .287 A3: board-5.8; User24: plan-c0.5 (LOCAL REACH way out); .285 E3: plan-c0.6 (the go's relation contract replaces it) User29 P31/P32: board-5.9 (recently completed work, shortened habitat copy).
+        assert.deepEqual([BOARD_VERSION, PLANNER_VERSION], ['board-engine-1', 'plan-c1.0-atlas']); // Questarchitektur (research 09): the engine's board // Arch-Paket 4: plan-c0.8-exp-arch4 (unlisted, §13.6); Paket 1C: plan-c0.7-exp-arch1 (gold); .287 A3: board-5.8; User24: plan-c0.5 (LOCAL REACH way out); .285 E3: plan-c0.6 (the go's relation contract replaces it) User29 P31/P32: board-5.9 (recently completed work, shortened habitat copy).
 
         // ---- 1. the first story turn: the start city once, compactly (E3-C); registration at the desk the next turn
         // .287 (QUEST-06): the day's board goes up before the story tells his arrival (one generator call, here)
-        const first = await only(g, ['plan', 'board'], () => say(g, 'I walk to the Alderwatch Guild hall.', GO(HALL, 'I walk to the Alderwatch Guild hall')));
-        assert.match(first.context.text, /^- TODAY'S Novice BOARD at .*: 5 notices posted today .*; Alaric has read none of them yet\./m);
+        const first = await only(g, ['plan'], () => say(g, 'I walk to the Alderwatch Guild hall.', GO(HALL, 'I walk to the Alderwatch Guild hall')));
+        // ADAPTED (Questarchitektur, research 09): the fixture's five notices and the engine's start fight beside them
+        assert.match(first.context.text, /^- TODAY'S Novice BOARD at .*: 6 notices posted today .*; Alaric has read none of them yet\./m);
         assert.deepEqual(lines(first.context?.text, /where his story begins/).length, 1);
         assert.match(lines(first.context?.text, /^SETTLEMENT — /)[0], /^SETTLEMENT — Alderwatch, where his story begins: known for [^.]+\. Landmark: .+ Custom: .+ Use where the story has not already shown otherwise\.$/);
         assert.doesNotMatch(first.context.text, /first visit/);
@@ -150,9 +153,12 @@ test('.282 campaign (Gesamtabnahme): start city, start board with its introducto
         const hunt = intro[0];
         // ADAPTED (Arch-P3, area model): the population hangs on the hunt's area (populations), of the hunt's species
         const popOf = (h) => s.places[h.area].populations.find((p) => p.species === h.species);
-        assert.deepEqual(popOf(hunt.hunt).levels, [1, 1], 'a weak level-1 individual where it is');
-        assert.equal(listed.filter((q) => /^Thin the boar sounder/.test(q.title)).length, 2, 'in place of one boar notice');
-        const seal = listed.find((q) => q.terms_v === 2);
+        // ADAPTED (Questarchitektur, research 09 §4.3 rule 1): one animal of a world population whose window ends at the
+        // start level (rules guild.board.start_level), the weakest body first; beside the fixture's notices, not in place of one
+        assert.ok(popOf(hunt.hunt).levels[1] <= content.rules.guild.board.start_level && hunt.level === popOf(hunt.hunt).levels[0], 'a weak low-level individual where it is');
+        assert.equal(hunt.source.start, true);
+        assert.equal(listed.filter((q) => /^Thin the boar sounder/.test(q.title)).length, 3, 'beside the boar notices');
+        const seal = listed.find((q) => q.terms_v === 2 && !!q.anchors?.site);
         assert.deepEqual([seal.title, seal.tiers?.partial?.name], ['The Lost Survey Seal', 'the hut reached']);
         await act(g, 'I take the single-wolf hunt and the survey seal contract.',
             { type: 'quest.accept', quest: hunt.id, quote: 'I take the single-wolf hunt' }, { type: 'quest.accept', quest: seal.id, quote: 'the survey seal contract' });
@@ -168,7 +174,13 @@ test('.282 campaign (Gesamtabnahme): start city, start board with its introducto
             deltas: [{ seq: 2, type: 'creature.new', scene: at, ref: pop.species, species: pop.species, anchor: pop.anchor, desc: [`a ${pop.species}`], count: 2, present: true, band: 'SHORT', threat: true }] });
         const [w1, w2] = g.state().scene.present.filter((id) => g.state().entities[id]?.kind === 'creature');
         assert.ok(w1 && w2);
-        await act(g, 'I cast Flame Lance at the first wolf.', { type: 'use_skill', skill: 'mage.flame_lance', target: w1 });
+        // ADAPTED (Questarchitektur, research 09): the start fight's animal is the world's weakest of the window (a river
+        // slime near Alderwatch), not the generator's one-lance wolf: he lances the first until it falls
+        for (let i = 0; i < 6; i++) {
+            await act(g, 'I cast Flame Lance at the first wolf.', { type: 'use_skill', skill: 'mage.flame_lance', target: w1 });
+            if (g.state().entities[w1].status === 'dead') break;
+            await answer(g, 'The lance scorches the first one; it still moves.');
+        }
         assert.equal(g.state().entities[w1].status, 'dead');
         assert.ok(g.state().encounter, 'the second wolf fights on');
         assert.ok(g.state().encounter.line && !g.state().encounter.participation, 'solo without group claims');
@@ -190,15 +202,15 @@ test('.282 campaign (Gesamtabnahme): start city, start board with its introducto
         assert.equal(g.state().encounter, null);
 
         // ---- 4. the contract's site: REACH latched; the seal found by a TAKE of a coin stays where it lies (ownership)
-        const hut = g.state().anchors[seal.anchors.a1].place;
-        const ref = g.state().anchors[seal.anchors.a2].reserved;
+        const hut = g.state().anchors[seal.anchors.site].place;
+        const ref = g.state().anchors[seal.anchors.thing].reserved;
         await act(g, 'I walk to the collapsed tally hut.', GO(hut, 'I walk to the collapsed tally hut'));
         await answer(g, 'He reaches the collapsed tally hut; beams lie across the floor.', { expected: { 1: { arrived: true, at: hut, with: null } }, deltas: [] });
         assert.equal(g.state().quests[seal.id].latched.o1.at, hut);
         await act(g, '*I take 1 gold coin from the rubble*', { type: 'take', object: { new: '1 gold coin' }, qty: null, quote: 'I take 1 gold coin from the rubble' });
         await answer(g, 'Among the rubble lies a brass survey seal; he pockets it with the coin.', { expected: { 1: { taken: true } }, deltas: [OBJ('brass survey seal', 'pc', { anchor: ref })] });
         s = g.state();
-        assert.equal(s.anchors[seal.anchors.a2].bound?.self?.ref, ref, 'found and bound to its anchor');
+        assert.equal(s.anchors[seal.anchors.thing].bound?.self?.ref, ref, 'found and bound to its anchor');
         assert.deepEqual(s.objects[ref].holder, { loc: hut }, 'never his by a TAKE of something else (E12-01/C.4)');
 
         // ---- 5. the desk: the hunt in full, the contract v2 at his explicit choice of its partial tier, in one reply
@@ -296,7 +308,7 @@ test('.282 campaign (Gesamtabnahme): start city, start board with its introducto
 
         // ---- 8. the whole chat, and the cost
         whole(g, 'r282_campaign');
-        assert.deepEqual([...new Set(g.log)].sort(), ['board', 'extract', 'plan'], 'no repair, no other call');
-        assert.equal(g.log.filter((x) => x === 'board').length, 1);
+        assert.deepEqual([...new Set(g.log)].sort(), ['extract', 'plan'], 'no repair, no other call');
+        assert.equal(g.log.filter((x) => x === 'board').length, 0, 'the engine posts the board: no model call for it (research 09)');
     });
 });

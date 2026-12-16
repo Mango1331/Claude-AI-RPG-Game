@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { loadProductContent } from '../helpers.js';
-import { parseBoard } from '../../src/v4/guild.js';
+// (removed with the Board generator: parseBoard)
 import { playerTurnV4 } from '../../src/v4/turn.js';
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { applyEvent } from '../../src/state.js';
@@ -24,20 +24,6 @@ const lineageOf = (st, id) => { const o = []; for (let x = id; x; x = st.places[
 const habitats = fixture.habitats.map((f) => ({ ...f, state: withAreas(structuredClone(f.state)) }));
 
 for (const answer of fixture.board.answers) {
-    test(`original board C${answer.call}: a forbidden-floor warning is not a second target`, () => {
-        const p = parseBoard(answer.text, c, fixture.board.need, boardState);
-        // .120 rejects the independent dog notice: that counted population already has an active hunt.
-        // The original Dungeon warning must still be accepted as a warning, not a second E-floor target.
-        assert.equal(p.listings.length, 4, JSON.stringify(p.refused));
-        assert.equal(p.refused.length, 1);
-        assert.match(p.refused[0].why, /duplicate counted hunt targets: active hunt/);
-        assert.ok(p.listings.some(l => l.title.includes('Mossback')));
-    });
-    test(`original board C${answer.call}: a real E objective stays forbidden`, () => {
-        const value = JSON.parse(answer.text.replace(/^```(?:json)?\s*|\s*```$/g, '').trim());
-        value.listings.find(l => l.title.includes('Mossback')).objectives[0].where = 'Mossback Warrens, level 2';
-        assert.ok(parseBoard(JSON.stringify(value), c, fixture.board.need, boardState).refused.some(x => /Rank E/.test(x.why)));
-    });
 }
 for (const [i, f] of habitats.entries()) {
     test(`original habitat ${i}: authorized local scope keeps levels, identity and replay`, () => {
@@ -123,11 +109,6 @@ test('schema error then ST200 transient error: one emergency retry, then the sta
     assert.equal(rec(g.chat[id]).events.filter(e => e.t === 'extract.applied').length, 0);
 });
 
-test('a contradictory E-level title cannot hide behind a floor-1 objective', () => {
-    const value = JSON.parse(fixture.board.answers[0].text.replace(/^```(?:json)?\s*|\s*```$/g, '').trim());
-    value.listings.find(l => l.title.includes('Mossback')).title = 'Clear Mossback Warrens Level 2';
-    assert.ok(parseBoard(JSON.stringify(value), c, fixture.board.need, fixture.board.state).refused.some(x => /Rank E/.test(x.why)));
-});
 // Arch-P3/4 (§13.4.1, §13.4.3): the scoped GO was refused → the scope is simply not taken: from Ashbridge the find of a new
 // place is a find in Ashbridge (resolved nearby, nothing moved), and a GO to a known place outside is an ordinary GO
 // (authorized, default arrival by the reply); neither books a move at command time nor names the hunting land

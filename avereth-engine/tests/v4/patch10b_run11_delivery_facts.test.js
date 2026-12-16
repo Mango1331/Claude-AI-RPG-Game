@@ -4,7 +4,7 @@ import { loadProductContent } from '../helpers.js';
 import { campaign } from './patch8_lib.js';
 import { applyEvent } from '../../src/state.js';
 import { validateState } from '../../src/validate.js';
-import { parseBoard } from '../../src/v4/guild.js';
+// (removed with the Board generator: parseBoard)
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { deliveryTarget, deliveryStatus, transferCargo, deliveryWhere, genericRecipient } from '../../src/v4/delivery.js';
 
@@ -50,17 +50,6 @@ function parse(to) {
     const need = { branch: 'loc.alderwatch', rank: 'Novice', missing: 5, have: [], day: 1, c: true };
     return parseBoard(JSON.stringify({ listings: board(to) }), content, need, base);
 }
-
-test('Run11 board: rejects a generic recipient, permits a healer, named person or deposit', () => {
-    for (const generic of ['Recipient', 'someone', 'anyone', 'staff', 'the person', 'representative', 'authorized person']) {
-        assert.equal(genericRecipient(generic), true, generic);
-        assert.ok(parse(generic + ' at Quarry Camp Infirmary').refused.some(x => x.title === 'Bandages'), generic);
-    }
-    assert.ok(parse('Healer at Quarry Camp Infirmary').listings?.some(x => x.title === 'Bandages'));
-    assert.ok(parse('Marta at Quarry Camp Infirmary').listings?.some(x => x.title === 'Bandages'));
-    assert.ok(parse('deposit at Receiving Shed').listings?.some(x => x.title === 'Bandages'));
-    assert.equal(deliveryWhere('Healer at Quarry Camp Infirmary').place, 'Quarry Camp Infirmary');
-});
 
 test('Run11 E83: unknown interior is not the parent camp, even with a correct receiving role', () => {
     for (const where of [recipient, 'Healer at the Quarry Camp Infirmary']) {

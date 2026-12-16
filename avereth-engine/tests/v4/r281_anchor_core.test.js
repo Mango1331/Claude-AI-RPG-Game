@@ -26,7 +26,7 @@ import { campaign, say, walk, delve, hero, fightAll, inject, lastUser, outcomeOf
 import { foldChat, messageEvents, rec, turnBlock } from '../../src/host.js';
 import { applyEvent, emptyState } from '../../src/state.js';
 import { buildCatalog } from '../../src/v4/catalog.js';
-import { activeClearConflict } from '../../src/v4/guild.js';
+// (removed with the Board generator: activeClearConflict)
 import { clearOf } from '../../src/v4/living.js';
 import { eventKind, engineOwned, ownershipViolation, stateRegions, effectViolation } from '../../src/v4/ownership.js';
 import { hash32 } from '../../src/util.js';
@@ -230,8 +230,8 @@ test('Ankerkern (G-M0, TG01–TG03): one stock, established once, bound under th
         inject(g, [...a2.events, ...hidden.events]);
         s = g.state();
         assert.equal(s.anchors[a2id].reserved, reservedObjectId(a2id));
-        assert.equal(s.anchors[a2id].reserved, 'obj.q.the_lost_survey_seal.a2');
-        assert.ok(!s.objects['obj.q.the_lost_survey_seal.a2'], 'a reserved identity is no thing of the world before its binding (O2-B)');
+        assert.equal(s.anchors[a2id].reserved, 'obj.q.the_lost_survey_seal.thing');
+        assert.ok(!s.objects['obj.q.the_lost_survey_seal.thing'], 'a reserved identity is no thing of the world before its binding (O2-B)');
         // TG01: established once; the same again books nothing, the fold reads a repetition as nothing
         assert.equal(establishAnchorEvents(s, s.anchors[a2id]).events.length, 0);
         const once = structuredClone(s);
@@ -258,7 +258,7 @@ test('Ankerkern (G-M0, TG01–TG03): one stock, established once, bound under th
         assert.match(bindAnchorEvents(s, a2id, { how: 'object.new', at: CATA }).error, /not his active one/, 'a contract\'s own anchor before he took it');
         inject(g, [{ t: 'quest.status', d: { id: Q, from: 'listed', to: 'active', taker: 'pc' } }]);
         s = g.state();
-        assert.deepEqual(anchorsHere(s, CATA, { audience: 'extractor' }).find((x) => x.id === a2id).reserved, 'obj.q.the_lost_survey_seal.a2');
+        assert.deepEqual(anchorsHere(s, CATA, { audience: 'extractor' }).find((x) => x.id === a2id).reserved, 'obj.q.the_lost_survey_seal.thing');
         assert.ok(anchorsHere(s, CATA, { audience: 'narrator' }).some((x) => x.id === a2id && !x.reserved));
         assert.ok(!anchorsHere(s, CATA, { audience: 'planner' }).some((x) => x.id === a2id));
         // Nutzertest D4 (ENT-431): the engine's own search places the thing only in its area; the story finds it anywhere
@@ -282,14 +282,14 @@ test('Ankerkern (G-M0, TG01–TG03): one stock, established once, bound under th
         assert.equal(bind.events[0].d.object.source.how, 'anchor');
         inject(g, bind.events);
         s = g.state();
-        assert.equal(s.anchors[a2id].bound.self.ref, 'obj.q.the_lost_survey_seal.a2');
-        assert.deepEqual(bindAnchorEvents(s, a2id, { how: 'search', at: CATA }), { events: [], ref: 'obj.q.the_lost_survey_seal.a2', already: true }, 'bound once');
+        assert.equal(s.anchors[a2id].bound.self.ref, 'obj.q.the_lost_survey_seal.thing');
+        assert.deepEqual(bindAnchorEvents(s, a2id, { how: 'search', at: CATA }), { events: [], ref: 'obj.q.the_lost_survey_seal.thing', already: true }, 'bound once');
         assert.ok(anchorsHere(s, CATA, { audience: 'player' }).some((x) => x.id === a2id && x.bound), 'once bound, a thing of the world like any other');
         // one identity each: the seal is no other anchor's thing
         const other = establishAnchorEvents(s, { id: 'anchor.w.valedorn_crown.office_seal', owner: { kind: 'world' }, kind: 'object', origin: 'content', place: CATA, spec: { name: 'office seal' } });
         inject(g, other.events);
         s = g.state();
-        assert.match(bindAnchorEvents(s, 'anchor.w.valedorn_crown.office_seal', { how: 'search', at: CATA, ref: 'obj.q.the_lost_survey_seal.a2' }).error, /is already brass survey seal/);
+        assert.match(bindAnchorEvents(s, 'anchor.w.valedorn_crown.office_seal', { how: 'search', at: CATA, ref: 'obj.q.the_lost_survey_seal.thing' }).error, /is already brass survey seal/);
         // a thing the story showed before, identified now as an anchor's: bound to it, its reserved identity stays unused
         const lampAnchor = establishAnchorEvents(s, { id: 'anchor.w.valedorn_crown.brass_lamp', owner: { kind: 'world' }, kind: 'object', origin: 'content', place: CATA, spec: { name: 'brass lamp' } });
         inject(g, [...lampAnchor.events, { t: 'object.created', d: { object: { id: 'obj.test.lamp', name: 'brass lamp', kind: 'item', stack: false, qty: 1, unit: null, holder: { loc: CATA }, marks: [], for_quests: [], source: { turn: s.turn, how: 'story' } } } }]);
@@ -322,10 +322,10 @@ test('Ankerkern (G-M0, TG01–TG03): one stock, established once, bound under th
         s = g.state();
         assert.deepEqual(anchorProblems(s), []);
         const twice = structuredClone(s);
-        twice.anchors['anchor.w.valedorn_crown.office_seal'].bound.self = { ref: 'obj.q.the_lost_survey_seal.a2', how: 'existing' };
+        twice.anchors['anchor.w.valedorn_crown.office_seal'].bound.self = { ref: 'obj.q.the_lost_survey_seal.thing', how: 'existing' };
         assert.match(anchorProblems(twice).join('\n'), /obj\.q\.the_lost_survey_seal\.a2 is bound to two anchors/);
         const loose = structuredClone(s);
-        loose.objects['obj.w.valedorn_crown.office_seal'] = { ...loose.objects['obj.q.the_lost_survey_seal.a2'], id: 'obj.w.valedorn_crown.office_seal' };
+        loose.objects['obj.w.valedorn_crown.office_seal'] = { ...loose.objects['obj.q.the_lost_survey_seal.thing'], id: 'obj.w.valedorn_crown.office_seal' };
         assert.match(anchorProblems(loose).join('\n'), /obj\.w\.valedorn_crown\.office_seal is a thing of the world without the binding/);
         const orphan = structuredClone(s);
         delete orphan.quests[Q];
@@ -339,7 +339,7 @@ test('Ankerkern (G-M0, TG01–TG03): one stock, established once, bound under th
         assert.throws(() => Pruefer.checkRecord(E, structuredClone(s), [{ t: 'anchor.found', d: { id: 'anchor.w.valedorn_crown.old_workings', stage: 'located', how: 'report' } }], 'report'), /by a report/);
         // revision: without the message of the binding the seal is no thing of the world and the anchor unbound; reload
         const prefix = foldChat(g.chat.slice(0, k)).state;
-        assert.ok(!prefix.objects['obj.q.the_lost_survey_seal.a2'] && !prefix.anchors[a2id].bound.self);
+        assert.ok(!prefix.objects['obj.q.the_lost_survey_seal.thing'] && !prefix.anchors[a2id].bound.self);
         whole(g, 'r281_anchor_core');
     });
 });

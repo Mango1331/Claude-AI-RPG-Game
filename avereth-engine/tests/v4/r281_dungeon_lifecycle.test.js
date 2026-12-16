@@ -64,8 +64,9 @@ async function member() {
 }
 /** At the Alderwatch desk: the board of the day (the generator's listings), read. */
 async function readBoard(g, listings) {
-    if (g.state().scene.at !== HALL) await walk(g, HALL, { text: '*I go to the Guild hall*', prose: 'The Guild hall.' });
+    // ADAPTED (research 09): the listings before the way there: his arrival posts the day's board (engine, no generator)
     g.listings = listings;
+    if (g.state().scene.at !== HALL) await walk(g, HALL, { text: '*I go to the Guild hall*', prose: 'The Guild hall.' });
     await say(g, '*I read the board*', { type: 'board.read', rank: null, quote: 'I read the board' });
     await g.reply('The board hangs by the desk.', { expected: {}, deltas: [] });
 }
@@ -119,7 +120,7 @@ test('ENT-350 B4: the clear he makes under his contract is its credit: READY, th
         assert.equal(cleared.d.credit, 'pc');
         // the credit is the contract's, from that clear (its instance, its turn)
         assert.deepEqual(s.quests[Q].clear_credit, { dungeon: CATA, floor: 1, instance: 'l1c1', cycle: 1, turn: cleared.d.turn, minute: cleared.d.minute }, 'until .280: no credit on the contract');
-        assert.equal(ready(s).mode, 'dungeon_clear');
+        assert.equal(ready(s).mode, 'v2_full'); // ADAPTED (research 09): the clearance is a contract v2 (CLEAR block), READY by its credit
         assert.deepEqual(marks(s), ['READY']);
         assert.match(goalText(s, content, s.quests[Q]), /level 1: cleared by him$/);
         // the representative revision (patch 8 (8) pattern): a swipe of the reply that sealed READY books the same seal and
@@ -139,7 +140,7 @@ test('ENT-350 B4: the clear he makes under his contract is its credit: READY, th
         s = g.state();
         assert.equal(s.dungeons[CATA].clears.length, 24);
         assert.ok(!s.dungeons[CATA].clears.some((c) => c.floor === 1), 'his own clear is gone from the record');
-        assert.equal(ready(s).mode, 'dungeon_clear', `until .280: ${ready(s).mode} — ${ready(s).reason}`);
+        assert.equal(ready(s).mode, 'v2_full', `until .280: ${ready(s).mode} — ${ready(s).reason}`);
         assert.match(goalText(s, content, s.quests[Q]), /level 1: cleared by him$/, 'until .280: "cleared by him before this contract"');
         // turned in at the desk: paid once by the credit; a second turn-in pays nothing
         await walk(g, CATA, { text: '*I go back up to the chapel*', prose: 'The chapel.' });
@@ -148,13 +149,13 @@ test('ENT-350 B4: the clear he makes under his contract is its credit: READY, th
         await turnIn(g);
         s = g.state();
         const paid = lastUser(g).events;
-        assert.deepEqual(paid.filter((e) => e.t === 'proof.checked').map((e) => [e.d.mode, e.d.ok]), [['dungeon_clear', true]], `until .280: ${JSON.stringify(paid.filter((e) => e.t === 'proof.checked').map((e) => e.d.reason))}`);
+        assert.deepEqual(paid.filter((e) => e.t === 'proof.checked').map((e) => [e.d.mode, e.d.ok]), [['v2_full', true]], `until .280: ${JSON.stringify(paid.filter((e) => e.t === 'proof.checked').map((e) => e.d.reason))}`);
         assert.equal(s.quests[Q].status, 'completed');
-        assert.equal(s.entities.pc.sheet.gold, coin + 60);
+        assert.equal(s.entities.pc.sheet.gold, coin + s.quests[Q].payout_gold);
         assert.ok(s.entities.pc.sheet.xp > xp || s.entities.pc.sheet.level > 40);
         assert.equal(paid.filter((e) => e.t === 'transaction.completed' && e.d.from === 'guild').length, 1);
         await turnIn(g);
-        assert.equal(g.state().entities.pc.sheet.gold, coin + 60, 'never twice');
+        assert.equal(g.state().entities.pc.sheet.gold, coin + g.state().quests[Q].payout_gold, 'never twice');
         assert.ok(!lastUser(g).events.some((e) => e.t === 'transaction.completed' || e.t === 'xp.changed' || e.t === 'quest.status'));
         whole(g, 'r281_credit');
         // the state region names a seal without its credit and a credit that is not its level's (src/validate.js credits)
@@ -189,7 +190,8 @@ test('ENT-344 B6/V4: another company\'s clear before and after he takes the cont
         s = g.state();
         assert.equal(s.quests[Q].status, 'active');
         assert.equal(ready(s).ok, false);
-        assert.match(ready(s).reason, /level 1: cleared by another company; the contract stays his: once the level renews, his clear of it counts for this contract/);
+        // ADAPTED (research 09): the reason of the contract v2's CLEAR objective (its level is named by the objective)
+        assert.match(ready(s).reason, /cleared by another company; the contract stays his: once the level renews, his clear of it counts for this contract/);
         assert.deepEqual(marks(s), []);
         // after he took it: the level renews, a company clears it again; the contract stays active (until .280: failed)
         await walk(g, CATA, { text: '*I go to the Old Crown Catacombs*', prose: 'The chapel.' });
@@ -211,7 +213,7 @@ test('ENT-344 B6/V4: another company\'s clear before and after he takes the cont
         s = g.state();
         assert.equal(floor(g).cleared.credit, 'pc');
         assert.equal(s.quests[Q].clear_credit.instance, mine);
-        assert.deepEqual([ready(s).mode, marks(s)], ['dungeon_clear', ['READY']]);
+        assert.deepEqual([ready(s).mode, marks(s)], ['v2_full', ['READY']]);
         // a later instance cleared by others leaves the credit he earned (ENT-350) and its seal
         await walk(g, CATA, { text: '*I go back up to the chapel*', prose: 'The chapel.' });
         toRenewal(g);
@@ -221,11 +223,11 @@ test('ENT-344 B6/V4: another company\'s clear before and after he takes the cont
         await wait(g, '*I wait at the chapel*');
         s = g.state();
         assert.equal(floor(g).cleared?.credit, 'others');
-        assert.deepEqual([s.quests[Q].status, s.quests[Q].clear_credit.instance, ready(s).mode, marks(s)], ['active', mine, 'dungeon_clear', ['READY']]);
+        assert.deepEqual([s.quests[Q].status, s.quests[Q].clear_credit.instance, ready(s).mode, marks(s)], ['active', mine, 'v2_full', ['READY']]);
         // the day's turnover: the first reading of the later day takes down the offers nobody took, with their reason,
         // through the one way (listingsGone), and files the new day's board; his contract is untouched
         const old = board().listings.filter((id) => id !== Q);
-        assert.equal(old.length, 4);
+        assert.equal(old.length, 5); // ADAPTED: four fixture notices and the engine's start fight
         const at = g.chat.length;
         await readBoard(g, [hunt(1, 'Mill'), hunt(2, 'Mill'), hunt(3, 'Mill'), hunt(4, 'Mill'), { ...CLEAR, title: 'Bones Below the Chapel' }]);
         s = g.state();
@@ -237,7 +239,7 @@ test('ENT-344 B6/V4: another company\'s clear before and after he takes the cont
         // turned in: paid once
         const coin = s.entities.pc.sheet.gold;
         await turnIn(g);
-        assert.deepEqual([g.state().quests[Q].status, g.state().entities.pc.sheet.gold], ['completed', coin + 60]);
+        assert.deepEqual([g.state().quests[Q].status, g.state().entities.pc.sheet.gold], ['completed', coin + g.state().quests[Q].payout_gold]);
         whole(g, 'r281_offers');
     });
 });
@@ -293,7 +295,7 @@ test('ENT-348/350 party work on the level he stands on at its reset is that inst
         assert.equal(s.quests[Q].status, 'completed');
         assert.equal(paid.filter((e) => e.t === 'transaction.completed' && e.d.from === 'guild').length, 1);
         assert.equal(Object.values(s.party.claims).filter((c) => c.who === 'npc.mara' && c.source === Q).length, 1, 'her share once');
-        assert.ok(s.entities.pc.sheet.gold >= coin && s.entities.pc.sheet.gold <= coin + 60);
+        assert.ok(s.entities.pc.sheet.gold >= coin && s.entities.pc.sheet.gold <= coin + s.quests[Q].payout_gold); // ADAPTED: the engine's pay (until then 60)
         whole(g, 'r281_party_work');
     });
 });

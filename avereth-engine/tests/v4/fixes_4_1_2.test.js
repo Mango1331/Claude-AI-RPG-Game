@@ -12,7 +12,7 @@ import { resolveCommands } from '../../src/v4/commands.js';
 import { catalogPlaces } from '../../src/v4/catalog.js';
 import { guardCommands } from '../../src/v4/agency.js';
 import { parseExtraction, extractorSystem } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
-import { parseBoard, defeatTally, tallyText, isHunt } from '../../src/v4/guild.js';
+import { defeatTally, tallyText, isHunt } from '../../src/v4/guild.js';
 import { namesKind } from '../../src/v4/domain.js';
 import { deedsOf, parseIntent } from '../../src/intent.js';
 import { setFactEvents } from '../../src/knowledge.js';

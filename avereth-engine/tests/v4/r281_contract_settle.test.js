@@ -36,9 +36,12 @@ import { estimateTokens } from '../../src/util.js';
 import { setFactEvents } from '../../src/knowledge.js';
 import { engineAt } from '../../tools/replay/replay.mjs';
 import * as Pruefer from '../../tools/replay/mechanical_invariants.mjs';
+import { boardListings, namedPlaces, payBand } from './quest_fixture.js';
 
 // N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
 const content = offeringRecover(await loadProductContent());
+// ADAPTED (Questarchitektur, research 09): the engine fixes the pay from its pay bands; the fixture's 90 gold for SEAL (level 3)
+payBand(content, 3, 90);
 const E = await engineAt();
 const T = await import('../../src/v4/contract_terms.js').catch(() => null);
 const REGISTER = (await import('../../src/context_sources.js').catch(() => null))?.REGISTER; // .281 Etappe 8
@@ -64,14 +67,15 @@ async function member(answer) {
     const g = await campaign(content);
     inject(g, [{ t: 'guild.registered', d: { rank: 'Novice', branch: 'loc.alderwatch', power_rank: 'F' } }]);
     hero(g);
+    namedPlaces(g, ['the collapsed tally hut', 'Farm 1']); // ADAPTED (research 09): the places the fixture names, in the world
     g.from = g.chat.length - 1;
     g.boardAnswer = answer;
     const ask = g.llm;
-    g.llm = async (req) => (req.purpose === 'board' ? JSON.stringify(g.boardAnswer) : ask(req));
+    Object.defineProperty(g, 'listings', { get: () => boardListings(g.boardAnswer), configurable: true });
     return g;
 }
 const atHall = (g, prose = 'He reads the board.') => g.reply(prose, { expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [] });
-const v2Of = (g) => Object.values(g.state().quests).find((q) => q.terms_v === 2);
+const v2Of = (g) => Object.values(g.state().quests).find((q) => q.terms_v === 2 && !!q.anchors?.site);
 /** He reads the board, takes the contract v2 and walks to its place: its REACH latches (the partial tier of SEAL). */
 async function takenAndThere(g) {
     await say(g, '*I go to the Guild hall and read the board*', GO(HALL, 'I go to the Guild hall'), { type: 'board.read', rank: null, quote: 'read the board' });
@@ -79,10 +83,10 @@ async function takenAndThere(g) {
     const q = v2Of(g);
     await say(g, '*I take that contract*', { type: 'quest.accept', quest: q.id, quote: 'I take that contract' });
     await g.reply('The clerk logs it.');
-    const at = g.state().anchors[q.anchors.a1].place;
+    const at = g.state().anchors[q.anchors.site].place;
     await say(g, '*I go to the collapsed tally hut*', GO(at, 'I go to the collapsed tally hut'));
     await g.reply('He reaches the hut.', { expected: { 1: { arrived: true, at, with: null } }, deltas: [] });
-    return { q: g.state().quests[q.id], at, ref: `obj.q.${q.id.replace(/^quest\./, '')}.a2` };
+    return { q: g.state().quests[q.id], at, ref: `obj.q.${q.id.replace(/^quest\./, '')}.thing` };
 }
 /** The extractor's typed find of the contract's thing in its search area (the shared binding check). */
 const findSeal = (g, ref) => say(g, '*I look through the hut*', { type: 'activity', kind: 'other', what: 'look through the hut', quote: 'I look through the hut' })
@@ -149,7 +153,7 @@ test('T10/T09/T11/T15 (ENT-120 O4-C, E-B2): the partial tier only on his explici
         assert.equal(coinOf(g), coin + 45);
         assert.deepEqual(marks(s, done), [Guild.SLIP_PARTIAL('the hut reached'), Guild.SLIP_SETTLED_PARTIAL]);
         assert.ok(!marks(s, done).includes(Guild.SLIP_DONE));
-        assert.ok(!s.objects[`obj.q.${q.id.replace(/^quest\./, '')}.a2`], 'no item, no thing of the contract handed out (O8-A)');
+        assert.ok(!s.objects[`obj.q.${q.id.replace(/^quest\./, '')}.thing`], 'no item, no thing of the contract handed out (O8-A)');
         // T11 (N14): a partial result is no contract for promotion; a full one is; a contract without a result as before
         const count = (st) => Number(/(\d+)\/\d+ Novice contracts/.exec(Guild.promotion(st, content).text)[1]);
         assert.equal(count(s), 0);
@@ -392,7 +396,7 @@ test('§10.1 (K1.1, GPT-D-03): a latched objective is work of Alaric and of the 
         inject(g, [{ t: 'party.member', d: { who: brenna, mode: 'follow', at: HALL, source: { actor: 'pc', quote: 'join me', turn: s.turn, at: HALL }, previous: 0, combat: true } }]);
         await say(g, '*I take that contract*', { type: 'quest.accept', quest: q.id, quote: 'I take that contract' });
         await g.reply('The clerk logs it.');
-        const at = g.state().anchors[q.anchors.a1].place;
+        const at = g.state().anchors[q.anchors.site].place;
         await say(g, '*We go to the boundary stone*', GO(at, 'We go to the boundary stone'));
         await g.reply('They reach the stone together.', { expected: { 1: { arrived: true, at, with: [brenna] } }, deltas: [] });
         const ev = eventsOf(g);
@@ -402,7 +406,7 @@ test('§10.1 (K1.1, GPT-D-03): a latched objective is work of Alaric and of the 
         await g.reply('The clerk pays out.', { expected: { 1: { arrived: true, at: HALL, with: [brenna] } }, deltas: [] });
         const done = g.state();
         assert.equal(done.quests[q.id].result, 'full');
-        assert.deepEqual(Object.values(done.party.claims).filter((x) => x.source === q.id).map((x) => [x.who, x.amount]), [[brenna, 20]], 'her ordinary share of the 40 gold');
+        assert.deepEqual(Object.values(done.party.claims).filter((x) => x.source === q.id).map((x) => [x.who, x.amount]), [[brenna, done.quests[q.id].settle.full.pay_gold / 2]], 'her ordinary share of the gold paid (ADAPTED, research 09: the engine\'s pay band, until then 40 gold)');
         whole(g, 'r281_settle_party_work');
     });
 });
@@ -418,14 +422,15 @@ test('Context register (Fachplan D §7.2): the pursued contract\'s data in the s
         const s = structuredClone(g.state());
         // a second active contract v2 elsewhere in the land (not pursued here)
         const farm = Object.values(s.places).find((p) => p.name === 'Farm 1');
-        s.anchors['anchor.q.the_boundary_stone.a1'] = { ...structuredClone(s.anchors[q.anchors.a1]), id: 'anchor.q.the_boundary_stone.a1', place: farm.id, owner: { kind: 'quest', quest: 'quest.the_boundary_stone', key: 'a1' } };
+        s.anchors['anchor.q.the_boundary_stone.a1'] = { ...structuredClone(s.anchors[q.anchors.site]), id: 'anchor.q.the_boundary_stone.a1', place: farm.id, owner: { kind: 'quest', quest: 'quest.the_boundary_stone', key: 'a1' } };
         s.quests['quest.the_boundary_stone'] = { ...structuredClone(s.quests[q.id]), id: 'quest.the_boundary_stone', title: 'The Boundary Stone', family: 'reach', anchors: { a1: 'anchor.q.the_boundary_stone.a1' },
             objectives: [{ id: 'o1', block: 'REACH', anchor: 'a1', what: 'Farm 1', status: 'open' }], tiers: { full: [['o1']], partial: null }, settle: { full: { pay_gold: 40, xp: 10 }, partial: null, promotion: 'full_only' }, latched: undefined };
         for (const plan of [true, false]) {
             const c = buildContext(s, content, { input: 'I look around the hut.', outcome: null, contextPlan: plan });
             const scene = c.sections.find((x) => x.name === 'contract_scene');
             assert.ok(scene, `the scene core holds the pursued contract (plan ${plan})`);
-            assert.match(c.text, /CONTRACT "The Lost Survey Seal" \(ACTIVE, pursued in this scene\): its client wants: The survey seal is back with the Survey Office\. RECOVER brass survey seal \(search area: the collapsed tally hut\): not yet found; REACH the collapsed tally hut: reached\. Partial tier "the hut reached": reached\./);
+            // ADAPTED (research 09): the desired end state is the engine's, derived from the objectives (no listing text)
+            assert.match(c.text, /CONTRACT "The Lost Survey Seal" \(ACTIVE, pursued in this scene\): its client wants: Brass survey seal recovered; the collapsed tally hut reached\. RECOVER brass survey seal \(search area: the collapsed tally hut\): not yet found; REACH the collapsed tally hut: reached\. Partial tier "the hut reached": reached\./);
             assert.match(c.text, /SEARCH AREA here: brass survey seal \(a palm-sized brass seal with the Office crest\) of this contract may be found here; where and in what state is open\./);
             assert.ok(!/CONTRACT "The Boundary Stone" \(ACTIVE, pursued/.test(c.text), 'the other contract: no scene data');
             assert.match(c.text, /- CONTRACT "The Boundary Stone" \(ACTIVE\): REACH Farm 1 \(not yet reached since he took the contract\) — partial tier: none \| payout 40 gold for the full goal; paid only by the Guild at his turn-in/);
@@ -452,32 +457,4 @@ test('Context register (Fachplan D §7.2): the pursued contract\'s data in the s
         assert.match(Guild.goalText(g.state(), content, g.state().quests[q.id]), /REACH the collapsed tally hut \(not needed for the full goal\): done ✓ \(part: the hut reached ✓ reached — settles for 45 gold if he chooses\)/);
         assert.ok(at);
     });
-});
-
-// ------------------------------------------------------------------------------------------------ 6. T17
-test('T17 (Fachplan D §5.5, §19): the board prompt and the generator\'s answer measured against fixed upper bounds; no further call', async () => {
-    built();
-    const g = await member(board(SEAL));
-    const s = g.state();
-    const need = { branch: 'loc.alderwatch', rank: 'Novice', missing: 5, day: today(s), have: [], c: true, profile: T.VARIABLE_BOARD_PROFILE, progression: true, minimum: 4 };
-    const v = Guild.boardRequest(s, content, need).messages;
-    const c = Guild.boardRequest(s, content, { ...need, profile: Guild.COUNT_BOARD_PROFILE }).messages;
-    // the plan's own measure (§19: characters / 4): system 2,400–2,550 today plus at most 800 for the slot
-    assert.ok(v[0].content.length / 4 <= 2550 + 800, `board system prompt ${Math.round(v[0].content.length / 4)} tokens (chars/4)`);
-    assert.ok(estimateTokens(v[0].content) <= 3200 && estimateTokens(v[1].content) <= 600, `estimateTokens: system ${estimateTokens(v[0].content)}, user ${estimateTokens(v[1].content)}`);
-    assert.ok(estimateTokens(v[0].content) - estimateTokens(c[0].content) <= 800);
-    // the answer: the whole board of the variable profile (four notices, the variable contract, the fallback hunt), as
-    // the fixtures write it and with long texts and three anchors, within a fixed bound far below the call's cap
-    const pad = (t, n) => `${t} ${'The client adds that the road has been quiet but the weather turned bad last week.'.repeat(4)}`.slice(0, n);
-    const long = (l) => ({ ...l, title: pad(l.title, 48), task: pad(l.task, 220), desired_end_state: pad(l.desired_end_state, 140) });
-    const SEAL3 = { ...long(SEAL), anchors: [SEAL.anchors[0], { ...SEAL.anchors[1], desc: pad(SEAL.anchors[1].desc, 200) }, { key: 'a3', kind: 'site', name: 'the old charcoal-burner\'s clearing', parent: null, desc: null, scope: null }] };
-    const plain = estimateTokens(JSON.stringify(board(SEAL)));
-    const big = estimateTokens(JSON.stringify({ listings: [hunt(1), hunt(2), hunt(3), CLEAR].map(long), variable: SEAL3, fallback_hunt: long(hunt(4)) }, null, 2));
-    assert.ok(plain <= 1000, `answer ${plain} tokens`);
-    assert.ok(big <= 1600, `long answer ${big} tokens`);
-    assert.ok(1600 <= LLM.board.maxTokens / 1.8, 'the bound leaves the call room');
-    // the parse of the answer the generator writes: one call, the variable slot from the same answer
-    const parsed = Guild.parseBoard(JSON.stringify(board(SEAL)), content, need, structuredClone(s));
-    assert.deepEqual(parsed.errors, []);
-    assert.equal(parsed.listings.filter((l) => l.terms_v === 2).length, 1);
 });

@@ -1,5 +1,7 @@
 # Avereth · Die Karte der Heimwege
 
+**Fortsetzung** · [II – Das Leben eines Abenteurers](II_ABENTEURERLEBEN/README.md) · 132 konkrete F- und E-Aufträge in 25 Familien. Die erste Sammlung folgt hier vollständig.
+
 **150 Ideen für Aufträge, Begegnungen und Abenteuer** · Kreative Forschung auf dem Weltstand .295 · 16. Dezember 2026
 
 Ein Drache wacht auf und ist am Zug. Seine Gegnerin ist seit drei Generationen tot. Die Nachfahren haben jede Antwort in winzige Spielsteine geritzt. Wer setzt sich zu ihm?

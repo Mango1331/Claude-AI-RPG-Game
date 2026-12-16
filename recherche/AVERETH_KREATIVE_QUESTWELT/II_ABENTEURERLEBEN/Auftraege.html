@@ -1,0 +1,2373 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das Leben eines Abenteurers · Avereth II</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#193f3c;--paper:#f5f2e9;--rust:#8d3c25;--rule:#d8d1c0}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+header{background:#123d3c;color:#faf3e1;position:relative;overflow:hidden}
+header svg{position:absolute;height:100%;right:max(0px,calc((100vw - 1300px)/2));top:0;opacity:.85}
+.wrap{margin:auto;max-width:1260px;padding:0 36px;position:relative}
+header .wrap{padding-top:38px;padding-bottom:38px}
+.kicker,small{font:bold .73rem/1.5 system-ui;letter-spacing:.16em;text-transform:uppercase}
+.kicker{color:#edd099}
+h1,h2,p{margin:0}
+h1{font:normal clamp(2.4rem,5vw,4.1rem)/1.12 Georgia,serif;letter-spacing:-.04em;margin:10px 0}
+header p{max-width:64ch;color:#dae6df}
+form{display:grid;grid-template-columns:1.55fr .85fr 1.5fr 1fr 1fr;gap:12px;margin:26px 0 16px}
+label{font-weight:600;font-size:.86rem}
+input,select,button{font:inherit;color:inherit;background:#fffdf6;border:1px solid #bdbcae;border-radius:6px;min-height:44px;padding:9px 13px}
+input,select{display:block;width:100%;font-size:1rem;font-weight:400;margin-top:5px}
+button,summary{cursor:pointer;font-size:.91rem;font-weight:600}
+button:disabled{opacity:.55;cursor:default}
+button:hover:enabled,button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid #b76925;outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--rule)}
+output{margin-right:auto;font-size:.95rem;font-weight:600}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0}
+article{background:#fffdf7;padding:23px 26px 17px;border:1px solid var(--rule);border-radius:8px;display:flex;flex-direction:column;scroll-margin:20px;box-shadow:0 3px 7px #32281206}
+article:target{outline:3px solid #b76925}
+article div{display:flex;justify-content:space-between;align-items:center;gap:10px}
+article button{min-width:44px;font-size:1.45rem;padding:0 6px;border-color:transparent;color:var(--rust)}
+small{color:var(--rust);letter-spacing:.09em;overflow-wrap:anywhere}
+a{color:inherit;text-underline-offset:4px}
+h2{font:normal 1.76rem/1.13 Georgia,serif;margin:5px 0 8px;letter-spacing:-.02em}
+em{font-size:.89rem;font-style:normal;color:#65553e}
+article p{font:1.12rem/1.54 Georgia,serif;color:#283936;margin:14px 0 18px;hyphens:auto}
+details{margin-top:auto;border-top:1px solid var(--rule)}
+details p{font:1rem/1.57 system-ui;margin:4px 0 12px}
+summary{padding:10px 0 4px;color:var(--rust)}
+footer{padding:10px 0 42px;font-size:.88rem}
+#empty{margin:25px 0}
+@media(max-width:1000px){header svg{opacity:.17}form{grid-template-columns:repeat(2,minmax(0,1fr))}form label:first-child,output{grid-column:1/-1;width:100%}}
+@media(max-width:730px){.wrap{padding:0 16px}header .wrap{padding:30px 16px}#list{grid-template-columns:minmax(0,1fr)}article{padding:18px}nav button{flex-grow:1}select{font-size:.93rem;padding:6px}}
+@media print{header svg,form,nav,button,footer{display:none}header,header p,.kicker{background:white;color:black}#list{display:block}article{break-inside:avoid}}
+</style>
+<header id="top">
+<svg viewBox="0 0 414 240" aria-hidden="true" fill="none" stroke="#dfc18d">
+<circle cx="238" cy="122" r="101"/><circle cx="238" cy="122" r="91" stroke-dasharray="1 5"/>
+<circle cx="238" cy="122" r="72" stroke-opacity=".5"/>
+<g transform="translate(238 122)">
+<path id="point" d="M0-113 16-18 0 0-16-18Z M0-113V0M-16-18-51-51-18-16Z"/>
+<use href="#point" transform="rotate(90)"/><use href="#point" transform="rotate(180)"/><use href="#point" transform="rotate(270)"/>
+<path d="M0-113 16-18 0 0ZM113 0 18 16 0 0ZM0 113-16 18 0 0ZM-113 0-18-16 0 0Z" fill="#dfc18d"/>
+<circle r="12" fill="#123d3c"/><circle r="5" fill="#dfc18d"/>
+</g></svg>
+<div class="wrap"><div class="kicker">Avereth &nbsp; / &nbsp; Forschung II &nbsp; / &nbsp; F und E</div>
+<h1>Das Leben eines Abenteurers</h1>
+<p>132 Auftragsideen in 25 Familien. Wähle eine Arbeit und klappe die Spielidee auf, wenn du mögliche Lösungswege sehen möchtest.</p></div>
+</header>
+<main class="wrap">
+<form role="search">
+<label>Volltext<input type="search" id="query" placeholder="Ort, Titel, Kennung …"></label>
+<label>Power Rank<select id="rank"><option value="">F und E</option><option value="F">F gesamt</option><option>F früh</option><option>F spät</option><option value="E">E gesamt</option><option>E hoch</option></select></label>
+<label>Familie<select id="topic"><option value="">Alle Familien</option></select></label>
+<label>Umfang<select id="span"><option value="">Alle</option><option>kurz</option><option>Tag</option><option>Etappen</option><option>Expedition</option></select></label>
+<label>Besetzung<select id="team"><option value="">Alle</option><option value="solo">Solo möglich</option><option value="Gruppe">Gruppe möglich</option><option value="fest">Gruppe empfohlen</option></select></label>
+</form>
+<nav aria-label="Leseliste"><output id="count" aria-live="polite"></output>
+<button id="clear">Alle zeigen</button><button id="options" aria-pressed="false">Kanonoptionen</button><button id="fav" aria-pressed="false"></button><button id="download">Auswahl speichern ↓</button></nav>
+<p id="empty" hidden>Keine passenden Aufträge. „Alle zeigen“ hebt die Filter auf. Der Stern merkt einen Auftrag für deine Auswahl vor.</p>
+<section id="list" aria-label="Aufträge"></section>
+<footer>Forschungsvorschläge ohne Freigabe. Die Sterne gelten für diese Sitzung. Der Download enthält alle markierten Ideen samt Erläuterungen. <a href="#top">Nach oben</a></footer>
+</main>
+<script>
+const data=[
+ {
+  "n": "J01",
+  "rk": "F früh",
+  "span": "kurz",
+  "team": "solo",
+  "loc": "Bell Vale",
+  "t": "Gegen die Strömung",
+  "goal": "Besiege den einzelnen Flussschleim am Waschplatz von Bell Vale.",
+  "play": "Warte am Schaumrand oder geh vom Ufer heran. Das eine Stück Schaum, das gegen den Strom schwimmt, verrät das Ziel. Ein Gegner aus der örtlichen Spanne 1–3, ein Sieg, Feierabend.",
+  "ch": "Jagd und lebende Beute",
+  "topic": "Jagd",
+  "file": "01_JAGD.md",
+  "op": false,
+  "families": [
+   "Jagd"
+  ]
+ },
+ {
+  "n": "J02",
+  "rk": "F",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Ashbridge March",
+  "t": "Drei für die Gerber",
+  "goal": "Erlege drei erwachsene Keiler im vereinbarten Jagdgebiet der Brückenmark.",
+  "play": "Am weißen Ablauf der Gerbereien ist die Spur leicht zu finden. Weiter draußen kann man sich nach einzelnen Tieren umsehen. Drei kurze Jagden oder die gemeinsame Auseinandersetzung mit einer Rotte sind verschiedene Wetten auf die eigene Kraft.",
+  "ch": "Jagd und lebende Beute",
+  "topic": "Jagd",
+  "file": "01_JAGD.md",
+  "op": false,
+  "families": [
+   "Jagd"
+  ]
+ },
+ {
+  "n": "J03",
+  "rk": "F spät",
+  "span": "Tag",
+  "team": "solo",
+  "loc": "Copper Leaves",
+  "t": "Der mit dem Spalier",
+  "goal": "Erlege den Rindenwandler, der einen abgebrochenen Spalierpfosten mitschleppt.",
+  "play": "Holzsplitter im Hufabdruck weisen auf die Art. Erst die hinterher gezogene Furche unterscheidet den Gesuchten. Hier würde ich eine neue Technik gegen einen einzelnen ausdauernden Gegner erproben.",
+  "ch": "Jagd und lebende Beute",
+  "topic": "Jagd",
+  "file": "01_JAGD.md",
+  "op": false,
+  "families": [
+   "Jagd"
+  ]
+ },
+ {
+  "n": "J04",
+  "rk": "E",
+  "span": "Tag",
+  "team": "Gruppe",
+  "loc": "Gorse Crown",
+  "t": "Zwei Schatten ohne Wolken",
+  "goal": "Besiegt das bestätigte Kammgreifenpaar über der Kuppe.",
+  "play": "Behaltet den zweiten Schatten im Blick, während der erste Greif den Boden erreicht. Zu zweit könnt ihr euch auf verschiedene Entfernungen einstellen. Das Paar ist die besondere Beute, ein einzelner beliebiger Greif genügt nicht.",
+  "ch": "Jagd und lebende Beute",
+  "topic": "Jagd",
+  "file": "01_JAGD.md",
+  "op": false,
+  "families": [
+   "Jagd"
+  ]
+ },
+ {
+  "n": "J05",
+  "rk": "E hoch",
+  "span": "Expedition",
+  "team": "Gruppe",
+  "loc": "Steam Neck",
+  "t": "Der Ringfresser",
+  "goal": "Stellt das Wollnashorn mit der abgebrochenen Hornspitze, das die letzten warmen Flechtenringe abschabt.",
+  "play": "An vollständig blanken Ringen lässt sich seine Zugrichtung abschätzen. Die Gruppe entscheidet, ob sie den langen Zugang mit erholten Kräften wiederholt oder noch einen Ring weitergeht. Ein großes, klar erkennbares Ziel aus der Spanne 22–25 reicht als ganzer Auftrag.",
+  "ch": "Jagd und lebende Beute",
+  "topic": "Jagd",
+  "file": "01_JAGD.md",
+  "op": false,
+  "families": [
+   "Jagd"
+  ]
+ },
+ {
+  "n": "J06",
+  "rk": "F früh",
+  "span": "kurz",
+  "team": "solo",
+  "loc": "Slatefold",
+  "t": "Eine Stunde ohne Krähen",
+  "goal": "Haltet die Schieferkrähen bis zum Ende der öffentlichen Schreibprobe von den Tafeln fern.",
+  "play": "Bietet ihnen abseits gespaltene Schieferstücke für ihre Schnecken an oder bleibt auf dem Dach und verscheucht sie. Die Probe dauert nur so lange, wie der Schreiber für einen einzigen Text braucht.",
+  "ch": "Jagd und lebende Beute",
+  "topic": "Vertreiben und umlenken",
+  "file": "01_JAGD.md",
+  "op": false,
+  "families": [
+   "Vertreiben und umlenken"
+  ]
+ },
+ {
+  "n": "J07",
+  "rk": "F",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Hurdle Sky",
+  "t": "Der wandernde Schatten",
+  "goal": "Führt die Dünenpferde lebend aus der Rennbahn auf den freien Rastplatz und haltet die Bahn für den ersten Lauf frei.",
+  "play": "Die Tiere verteidigen Schatten. Bewegt ein gespanntes Tuch, nutzt die wandernde Sonne oder arbeitet mit den Besitzern der Hürden. Am Mittag gibt es fast keinen natürlichen Schatten mehr.",
+  "ch": "Jagd und lebende Beute",
+  "topic": "Vertreiben und umlenken",
+  "file": "01_JAGD.md",
+  "op": false,
+  "families": [
+   "Vertreiben und umlenken"
+  ]
+ },
+ {
+  "n": "J08",
+  "rk": "E",
+  "span": "Tag",
+  "team": "Gruppe",
+  "loc": "Pelt Sound",
+  "t": "Ein Steg für die Salzer",
+  "goal": "Lenkt den Salzlakebären vom Landesteg weg, bis der letzte Ballen verladen ist. Das Tier soll unversehrt abziehen.",
+  "play": "Geht mit der Windrichtung um die Gestelle und entscheidet, welche geruchsintensive Fracht zuerst fortkommt. Die Gruppe kann den Verladeplatz abschirmen oder eine andere Geruchsspur legen. Beim Windwechsel verliert der alte Plan seinen Wert.",
+  "ch": "Jagd und lebende Beute",
+  "topic": "Vertreiben und umlenken",
+  "file": "01_JAGD.md",
+  "op": false,
+  "families": [
+   "Vertreiben und umlenken"
+  ]
+ },
+ {
+  "n": "J09",
+  "rk": "E hoch",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "Rimewall",
+  "t": "Über den falschen Grat",
+  "goal": "Bringt einen Reifgreif dazu, seinen Jagdflug während des Weidewechsels auf den menschenleeren Nebengrat zu verlegen.",
+  "play": "Von zwei Beobachtungsposten sieht man, welche Wechte er im Anflug streift. Ein auffälliger Lastenzug ohne Vieh oder eine überzeugende bewegte Attrappe könnte ihn hinüberlocken. Der sichere Rückzug der Lockgruppe gehört zum Auftrag.",
+  "ch": "Jagd und lebende Beute",
+  "topic": "Vertreiben und umlenken",
+  "file": "01_JAGD.md",
+  "op": false,
+  "families": [
+   "Vertreiben und umlenken"
+  ]
+ },
+ {
+  "n": "J10",
+  "rk": "F früh",
+  "span": "kurz",
+  "team": "solo",
+  "loc": "Wool Gate",
+  "t": "Der Dieb im Vlies",
+  "goal": "Übergebt den Webern den lebenden Wollfuchs aus ihrem Lager.",
+  "play": "Verfolgt den gezupften Wollfaden, lockt ihn mit gekämmtem Vlies in einen Tragekorb oder schließt ihn im leeren Sortierraum ein und holt den Tierpfleger. Ein Fell wäre wertlos.",
+  "ch": "Jagd und lebende Beute",
+  "topic": "Lebendfang",
+  "file": "01_JAGD.md",
+  "op": false,
+  "families": [
+   "Lebendfang"
+  ]
+ },
+ {
+  "n": "J11",
+  "rk": "F",
+  "span": "Tag",
+  "team": "solo",
+  "loc": "Clay Choir",
+  "t": "Eine Kröte mit sauberen Füßen",
+  "goal": "Fangt eine Ofenkröte für den Schreiberhof und bringt sie lebend in feuchtem, ungebranntem Ton nach Kilnvoice.",
+  "play": "Die Abdrücke im Lehm zeigen, wo sie sich aufhält. Eine kühle Rast schützt die Ladung, ein kurzer heißer Weg spart Zeit. Hier gehört die Pflege nach dem Fang zur eigentlichen Schwierigkeit.",
+  "ch": "Jagd und lebende Beute",
+  "topic": "Lebendfang",
+  "file": "01_JAGD.md",
+  "op": false,
+  "families": [
+   "Lebendfang"
+  ]
+ },
+ {
+  "n": "J12",
+  "rk": "F spät",
+  "span": "Tag",
+  "team": "Gruppe",
+  "loc": "Cress Pools",
+  "t": "Unter den Kressebeeten",
+  "goal": "Fangt einen ausgewachsenen Riesenkrebs für die Züchter und übergebt ihn im Wasserbecken am Rand der Beete.",
+  "play": "An den abgeschnittenen Bögen erkennt man die Fressrichtung. Zwei Leute können die Wasserführung ändern, während ein Dritter den Korb bewegt. Wer alle Beete trockenlegt, verliert den nassen Rückweg für den Fang.",
+  "ch": "Jagd und lebende Beute",
+  "topic": "Lebendfang",
+  "file": "01_JAGD.md",
+  "op": false,
+  "families": [
+   "Lebendfang"
+  ]
+ },
+ {
+  "n": "J13",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "Oath Steps",
+  "t": "Ein Gast mit Panzer",
+  "goal": "Bringt den lebenden Plattenkeiler aus dem eingestürzten Markthof in ein vorbereitetes Außengehege.",
+  "play": "Seine blank geriebenen Flanken verraten, durch welche Terrassenlücken er noch passt. Lasst ihn selbst gehen, verschiebt den Pferch Stück für Stück oder gewinnt die örtlichen Tierhalter. Der schwierigste Teil ist die enge letzte Wendung.",
+  "ch": "Jagd und lebende Beute",
+  "topic": "Lebendfang",
+  "file": "01_JAGD.md",
+  "op": false,
+  "families": [
+   "Lebendfang"
+  ]
+ },
+ {
+  "n": "J14",
+  "rk": "F",
+  "span": "kurz",
+  "team": "solo",
+  "loc": "Mirror Weald",
+  "t": "Der erste trockene Schritt",
+  "goal": "Finde heraus, auf welcher Uferseite die rückwärts watende Spiegelhirschkuh mit ihrem Jungen das Wasser verlässt.",
+  "play": "Ein Abdruck allein führt in die Irre. Bleib außer Sicht, wechsle auf einen erhöhten Platz oder warte am vermuteten Austritt. Für den Fährmann ist wichtig, wo er morgen keinen Landesteg auslegen sollte.",
+  "ch": "Jagd und lebende Beute",
+  "topic": "Feldbeobachtung",
+  "file": "01_JAGD.md",
+  "op": false,
+  "families": [
+   "Feldbeobachtung"
+  ]
+ },
+ {
+  "n": "J15",
+  "rk": "F",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Glassmere Lakelands",
+  "t": "Wer beginnt den Chor?",
+  "goal": "Bestimmt an einer wachsenden Kristallader, ob die Käfer vor oder erst nach dem ersten Schleifrad des Morgens zu rufen beginnen.",
+  "play": "Ein Beobachter hört von einer passenden Stelle aus beides. Zwei können mit einem verabredeten Lichtzeichen vergleichen. Die lauteste Stelle in der Werkstatt ist für diese Frage die schlechteste.",
+  "ch": "Jagd und lebende Beute",
+  "topic": "Feldbeobachtung",
+  "file": "01_JAGD.md",
+  "op": false,
+  "families": [
+   "Feldbeobachtung"
+  ]
+ },
+ {
+  "n": "J16",
+  "rk": "E",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Rainwood",
+  "t": "Der leere Rindenkelch",
+  "goal": "Beobachtet, welchen überlaufenden Rindenkelch eine Nebelkatze zum Sprungplatz wählt und wann der Sammler darunter passieren kann.",
+  "play": "Der bequeme Stand am Stamm liegt selbst in der Sprungbahn. Eine erhöhte Warte oder ein zweiter Blickwinkel lohnt sich. Ein verjagtes Tier liefert den Sammlern kein brauchbares Zeitfenster.",
+  "ch": "Jagd und lebende Beute",
+  "topic": "Feldbeobachtung",
+  "file": "01_JAGD.md",
+  "op": false,
+  "families": [
+   "Feldbeobachtung"
+  ]
+ },
+ {
+  "n": "J17",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "Narwhal Crown",
+  "t": "Eine Atempause lang",
+  "goal": "Ermittelt für die Fjordboote, wie weit der Narwal zwischen zwei Atemsternen unter dem Eis zieht.",
+  "play": "Die Löcher eines einzigen Sterns täuschen viele Tiere vor. Einer hält den ersten Ort im Blick, der andere folgt den Bewegungen vom Boot aus. Ein einziger vollständig beobachteter Zug beantwortet die Frage.",
+  "ch": "Jagd und lebende Beute",
+  "topic": "Feldbeobachtung",
+  "file": "01_JAGD.md",
+  "op": false,
+  "families": [
+   "Feldbeobachtung"
+  ]
+ },
+ {
+  "n": "K01",
+  "rk": "F",
+  "span": "kurz",
+  "team": "solo",
+  "loc": "Charterford",
+  "t": "Der Mann mit den zwei Stempeln",
+  "goal": "Stelle den überführten Flößerdieb und bringe ihn lebend zur vereinbarten Abholung am Stamp Yard.",
+  "play": "Er hat sich unter eine abfahrende Mannschaft gemischt. Der Floßmeister kann ihn identifizieren. Ruf ihn vor allen auf, verhandle eine freiwillige Rückkehr oder fordere Hilfe an, bevor die Stämme ablegen.",
+  "ch": "Kopfgeld, Lager und Wachdienst",
+  "topic": "Festsetzen und überstellen",
+  "file": "02_KAMPFAUFTRAEGE.md",
+  "op": false,
+  "families": [
+   "Festsetzen und überstellen"
+  ]
+ },
+ {
+  "n": "K02",
+  "rk": "F spät",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Blackgate",
+  "t": "Vor dem nächsten Wechsel",
+  "goal": "Überstellt eine entflohene Gefangene des Vertragsgerichts noch vor dem Wechsel der Begleitmannschaft an den Contract Court.",
+  "play": "Sie will sich ergeben, sobald ihr Schutz vor ihren ehemaligen Komplizen zugesagt ist. Wer das nicht versprechen will, kann die Wache zu ihr führen. Der Auftrag bleibt gleich, obwohl sich aus einer Verfolgung ein kurzer Schutzweg ergeben kann.",
+  "ch": "Kopfgeld, Lager und Wachdienst",
+  "topic": "Festsetzen und überstellen",
+  "file": "02_KAMPFAUFTRAEGE.md",
+  "op": false,
+  "families": [
+   "Festsetzen und überstellen"
+  ]
+ },
+ {
+  "n": "K03",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "Gate Vale",
+  "t": "Der lebende Hauptmann",
+  "goal": "Bringt den gesuchten Anführer einer Straßenbande aus Gate Vale nach Blackgate. Die übrigen Bandenmitglieder sind keine Kopfgeldziele.",
+  "play": "Eine starke Gruppe kann ihm im besetzten Lager entgegentreten. Wer mit ihm eine Übergabe außerhalb aushandelt, muss den Heimweg gegen seine früheren Leute durchstehen. Andere Gefangene ersetzen ihn nicht.",
+  "ch": "Kopfgeld, Lager und Wachdienst",
+  "topic": "Festsetzen und überstellen",
+  "file": "02_KAMPFAUFTRAEGE.md",
+  "op": false,
+  "families": [
+   "Festsetzen und überstellen"
+  ]
+ },
+ {
+  "n": "K04",
+  "rk": "F",
+  "span": "kurz",
+  "team": "solo oder Gruppe",
+  "loc": "Alder Vale",
+  "t": "Die besetzte Obstpresse",
+  "goal": "Gebt den Obstbauern die von zwei Erpressern besetzte Presse arbeitsfähig zurück.",
+  "play": "Die beiden fordern für jeden Korb einen Anteil. Ein entschiedener Auftritt kann genügen, sonst kommt es zum Kampf. Mit einer zerschlagenen Presse wäre auch nach einem Sieg niemandem gedient.",
+  "ch": "Kopfgeld, Lager und Wachdienst",
+  "topic": "Rückerobern",
+  "file": "02_KAMPFAUFTRAEGE.md",
+  "op": false,
+  "families": [
+   "Rückerobern"
+  ]
+ },
+ {
+  "n": "K05",
+  "rk": "F spät",
+  "span": "Tag",
+  "team": "Gruppe",
+  "loc": "Drowned Heel",
+  "t": "Das fremde Wehr",
+  "goal": "Holt das von Flussräubern besetzte Wehr für die Fischer vor dem nächsten ablaufenden Wasser zurück.",
+  "play": "Vom Ufer sind die Besetzer gut zu sehen, im Boot erreicht man die Fischer auf der anderen Seite. Der Zeitpunkt entscheidet, ob die Gruppe zusätzlich zwischen jagenden Wehrschlangen arbeiten muss.",
+  "ch": "Kopfgeld, Lager und Wachdienst",
+  "topic": "Rückerobern",
+  "file": "02_KAMPFAUFTRAEGE.md",
+  "op": false,
+  "families": [
+   "Rückerobern"
+  ]
+ },
+ {
+  "n": "K06",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "Blackstep",
+  "t": "Das Lager im Pachtbruch",
+  "goal": "Räumt das befestigte Banditenlager im gepachteten Steinbruch und ermöglicht die Übernahme durch die Hirten und Steinleute.",
+  "play": "Die Gruppe kann mehrere schwere Kämpfe suchen oder Teilen der Bande freien Abzug anbieten. Die Steinleute müssen am Ende ihren Arbeitsplatz erreichen können. Lose Beute und ein persönliches Kopfgeld wären andere Interessen.",
+  "ch": "Kopfgeld, Lager und Wachdienst",
+  "topic": "Rückerobern",
+  "file": "02_KAMPFAUFTRAEGE.md",
+  "op": false,
+  "families": [
+   "Rückerobern"
+  ]
+ },
+ {
+  "n": "K07",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "Grey Head",
+  "t": "Die Kohlenmeiler",
+  "goal": "Gebt den Köhlern beide von einer Bande besetzten Meilerplätze zurück.",
+  "play": "Beide Plätze werden von denselben Leuten beansprucht. Eine große Gruppe kann die Arbeitsmannschaften gleichzeitig zurückführen. Eine kleine braucht eine belastbare Abmachung über den Abzug. Wenn die Bande nur den Platz wechselt, ist die Arbeit noch offen.",
+  "ch": "Kopfgeld, Lager und Wachdienst",
+  "topic": "Rückerobern",
+  "file": "02_KAMPFAUFTRAEGE.md",
+  "op": false,
+  "families": [
+   "Rückerobern"
+  ]
+ },
+ {
+  "n": "K08",
+  "rk": "F",
+  "span": "kurz",
+  "team": "solo",
+  "loc": "Pippin Banks",
+  "t": "Der Pfiff für die Karren",
+  "goal": "Verhindert, dass eine nachweislich räuberische Bande den abfahrenden Obstzug durch einen falschen Ruf vom vereinbarten Weg abbringt.",
+  "play": "Die kurzen Antwortpfiffe tragen weit. Ihr könnt den falschen Führer stellen oder den Fuhrleuten rechtzeitig den richtigen Begleiter vorstellen. Wer nur einem fliehenden Rufer nachsetzt, verliert den Zug aus den Augen.",
+  "ch": "Kopfgeld, Lager und Wachdienst",
+  "topic": "Unterbrechen und abfangen",
+  "file": "02_KAMPFAUFTRAEGE.md",
+  "op": false,
+  "families": [
+   "Unterbrechen und abfangen"
+  ]
+ },
+ {
+  "n": "K09",
+  "rk": "F spät",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Seal Heath",
+  "t": "Ein Zeichen zu viel",
+  "goal": "Stoppt die falsche Wegweisung, bevor die letzte Abendkarawane am falschen Steinhügel abbiegt.",
+  "play": "Findet den Ursprung der Lichtblitze und setzt das Signal außer Kraft. Ein Glasfuchs lässt sich fortlocken, ein betrügerischer Wegweiser womöglich stellen. Wer sofort den richtigen Abzweig besetzt, kann die Gefahr für diese Fahrt auch dort abfangen.",
+  "ch": "Kopfgeld, Lager und Wachdienst",
+  "topic": "Unterbrechen und abfangen",
+  "file": "02_KAMPFAUFTRAEGE.md",
+  "op": false,
+  "families": [
+   "Unterbrechen und abfangen"
+  ]
+ },
+ {
+  "n": "K10",
+  "rk": "E",
+  "span": "Tag",
+  "team": "Gruppe",
+  "loc": "Ochre Shore",
+  "t": "Die gestohlene Lotsenfahrt",
+  "goal": "Verhindert, dass ein entführter Lotse auf ein auslaufendes Schiff gebracht wird.",
+  "play": "Ein schnelles Küstenboot kann den Wettlauf aufnehmen. Eine andere Gruppe könnte den Kapitän des großen Schiffs zum Beidrehen bewegen. Der Gefangene muss in Sicherheit sein, die Verfolgung der gesamten Bande ist entbehrlich.",
+  "ch": "Kopfgeld, Lager und Wachdienst",
+  "topic": "Unterbrechen und abfangen",
+  "file": "02_KAMPFAUFTRAEGE.md",
+  "op": false,
+  "families": [
+   "Unterbrechen und abfangen"
+  ]
+ },
+ {
+  "n": "K11",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "High Slag",
+  "t": "Kein neuer Brand",
+  "goal": "Haltet eine gewaltsame Ofenbesetzung davon ab, einen noch mit Arbeitern belegten Schacht anzuheizen.",
+  "play": "Die Gruppe kann die Besetzer bezwingen oder mit den erbenden Werkstätten die Feuerung rechtzeitig stilllegen. Schon ein einzelner Ofengeist aus der Tiefe macht den unteren Weg anspruchsvoll. Der Schacht soll kalt bleiben, auch wenn die Besetzung oben noch andauert.",
+  "ch": "Kopfgeld, Lager und Wachdienst",
+  "topic": "Unterbrechen und abfangen",
+  "file": "02_KAMPFAUFTRAEGE.md",
+  "op": false,
+  "families": [
+   "Unterbrechen und abfangen"
+  ]
+ },
+ {
+  "n": "K12",
+  "rk": "F früh",
+  "span": "kurz",
+  "team": "solo",
+  "loc": "Lime Sails",
+  "t": "Eine Pfanne lang",
+  "goal": "Halte die Kalkmöwen von der letzten offenen Kühlgrube fern, bis die Muscheln herausgenommen sind.",
+  "play": "Spanne eine Abdeckung, bewache den Rand oder hilf beim schnelleren Leeren. Du kannst einen Angreifer abwehren und trotzdem die Hälfte der Ladung verlieren. Hier zählt, was am Ende noch da ist.",
+  "ch": "Kopfgeld, Lager und Wachdienst",
+  "topic": "Halten und bewachen",
+  "file": "02_KAMPFAUFTRAEGE.md",
+  "op": false,
+  "families": [
+   "Halten und bewachen"
+  ]
+ },
+ {
+  "n": "K13",
+  "rk": "F",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Westmoor",
+  "t": "Bis die letzte Bohle sitzt",
+  "goal": "Schützt die Brückenbauer während eines gemeldeten Torfkeilerangriffs bis zur Fertigstellung des neuen Stegabschnitts.",
+  "play": "Neue Birkenrinde zieht die Tiere an. Haltet die Keiler im Kampf auf oder bringt die hellen Vorräte beiseite, sobald der erste Ansturm vorbei ist. Den fliehenden Tieren nachzusetzen lässt den Bautrupp allein.",
+  "ch": "Kopfgeld, Lager und Wachdienst",
+  "topic": "Halten und bewachen",
+  "file": "02_KAMPFAUFTRAEGE.md",
+  "op": false,
+  "families": [
+   "Halten und bewachen"
+  ]
+ },
+ {
+  "n": "K14",
+  "rk": "F spät",
+  "span": "Tag",
+  "team": "Gruppe",
+  "loc": "Thornfell",
+  "t": "Der letzte Wagen am Hirtensteig",
+  "goal": "Haltet eine angegriffene Sammelstelle, bis der letzte Hirtenwagen abgezogen ist.",
+  "play": "Die Spaltwölfe können in einem großen Rudel auftreten. Der einzelne Rufer abseits lenkt vom eigentlichen Schutzort ab. Eine Figur kann nahe Angreifer binden, während andere auf die zweite Richtung achten.",
+  "ch": "Kopfgeld, Lager und Wachdienst",
+  "topic": "Halten und bewachen",
+  "file": "02_KAMPFAUFTRAEGE.md",
+  "op": false,
+  "families": [
+   "Halten und bewachen"
+  ]
+ },
+ {
+  "n": "K15",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "Watchpine Rise",
+  "t": "Drei Stämme bis zur Ablösung",
+  "goal": "Bewahrt die drei noch brauchbaren Signalbäume vor einem bestätigten Harzbären, bis die Harzer den Ersatzdienst übernehmen.",
+  "play": "Der Bär reißt die Stämme in Kopfhöhe auf. Wer ihm geschlossen folgt, verliert die anderen Bäume aus dem Blick. Ein kräftiger Einzelkämpfer kann das Tier stellen, eine Gruppe kann zusätzlich den bedrohten Bestand halten.",
+  "ch": "Kopfgeld, Lager und Wachdienst",
+  "topic": "Halten und bewachen",
+  "file": "02_KAMPFAUFTRAEGE.md",
+  "op": false,
+  "families": [
+   "Halten und bewachen"
+  ]
+ },
+ {
+  "n": "R01",
+  "rk": "F früh",
+  "span": "kurz",
+  "team": "solo",
+  "loc": "Alderwatch",
+  "t": "Zwei Wagen, ein Läufer",
+  "goal": "Findet den ausgebliebenen Laufburschen vor Aufbruch der nächsten Suchmannschaft und klärt, ob er Hilfe braucht.",
+  "play": "Er durfte bei einem von zwei Fuhrleuten mitfahren. Fragt am Orchard Gate nach dem Ladegut und sucht den passenden Wagen bei den Obstleuten. Den Jungen gesund beim Abladen anzutreffen wäre ein vollkommen guter Ausgang.",
+  "ch": "Vermisste, Rettung und Geleit",
+  "topic": "Vermisste finden",
+  "file": "03_RETTUNG.md",
+  "op": false,
+  "families": [
+   "Vermisste finden"
+  ]
+ },
+ {
+  "n": "R02",
+  "rk": "F",
+  "span": "Tag",
+  "team": "solo",
+  "loc": "Mirror Weald",
+  "t": "Der leere zweite Sitz",
+  "goal": "Klärt, wo der zweite Fährmann geblieben ist, dessen Boot ohne ihn zurückkam.",
+  "play": "Prüft die Anlegestellen aus seiner Sitzhöhe, vergleicht den Wasserstand an den Pfählen oder lasst das leere Boot mit derselben Beladung treiben. Eine Gegenströmung kann das nächste Ufer wahrscheinlicher machen als das gegenüberliegende.",
+  "ch": "Vermisste, Rettung und Geleit",
+  "topic": "Vermisste finden",
+  "file": "03_RETTUNG.md",
+  "op": false,
+  "families": [
+   "Vermisste finden"
+  ]
+ },
+ {
+  "n": "R03",
+  "rk": "F spät",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Long Fen",
+  "t": "Der vierte auf dem Floß",
+  "goal": "Ermittelt den Verbleib des Schilfschneiders, der auf einer hellen Insel zurückblieb.",
+  "play": "Sucht nach frisch geschnittenen Halmen und lasst euch seine Bindung der Bündel zeigen. Unter hellen Schilfinseln lauern Panzertiere. Wer die Bündel vom Wasser aus lesen kann, muss nicht jeden verdächtigen Boden betreten.",
+  "ch": "Vermisste, Rettung und Geleit",
+  "topic": "Vermisste finden",
+  "file": "03_RETTUNG.md",
+  "op": false,
+  "families": [
+   "Vermisste finden"
+  ]
+ },
+ {
+  "n": "R04",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "White Furnace",
+  "t": "Schwarz auf Weiß",
+  "goal": "Klärt das Schicksal der beiden getrennten Erkundungstrupps am warmen Firn.",
+  "play": "Folgt dunklen Tunneln nur so weit, wie sie tatsächlich von Menschen genutzt wurden. Neue Gänge eines Glutwurms können eine ältere Spur kreuzen. Findet die Beteiligten oder rekonstruiert für jeden Trupp anhand eindeutiger Spuren, was geschehen ist.",
+  "ch": "Vermisste, Rettung und Geleit",
+  "topic": "Vermisste finden",
+  "file": "03_RETTUNG.md",
+  "op": false,
+  "families": [
+   "Vermisste finden"
+  ]
+ },
+ {
+  "n": "R05",
+  "rk": "E",
+  "span": "Expedition",
+  "team": "Gruppe",
+  "loc": "Rimewall",
+  "t": "Das letzte gemeinsame Lager",
+  "goal": "Findet eine Seilschaft, von der auf beiden Seiten der Wasserscheide persönliche Gegenstände aufgetaucht sind.",
+  "play": "Beginnt oben am letzten sicheren Lager oder arbeitet euch entlang der beiden Wasserläufe zurück. Unterscheidet verlorenes Gepäck von den Spuren der Personen. Die Expedition ist erfolgreich, wenn ihr den Verbleib aller erklären könnt, auch wenn ihr selbst keinen Verletzten tragen könnt.",
+  "ch": "Vermisste, Rettung und Geleit",
+  "topic": "Vermisste finden",
+  "file": "03_RETTUNG.md",
+  "op": false,
+  "families": [
+   "Vermisste finden"
+  ]
+ },
+ {
+  "n": "R06",
+  "rk": "F früh",
+  "span": "kurz",
+  "team": "solo",
+  "loc": "Charter Banks",
+  "t": "Zwischen den Stämmen",
+  "goal": "Holt den Flößer aus dem auseinandergetriebenen Holz und bringt ihn aufs feste Ufer.",
+  "play": "Eine einzelne Person kann vom Nachbarfloß aus helfen. Mit zwei Helfern lässt sich das Holz bis zur Landung zusammenhalten. Das Floß darf verlorengehen.",
+  "ch": "Vermisste, Rettung und Geleit",
+  "topic": "Retten und evakuieren",
+  "file": "03_RETTUNG.md",
+  "op": false,
+  "families": [
+   "Retten und evakuieren"
+  ]
+ },
+ {
+  "n": "R07",
+  "rk": "F",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Wain Hills",
+  "t": "Unter dem Schlitten",
+  "goal": "Befreit eine eingeklemmte Fuhrfrau und bringt sie zu ihrem wartenden Gespann zurück.",
+  "play": "Ladet die Stämme ab oder holt die Zugtiere des nächsten Wagens. Bei Dämmerung laufen Wölfe unter den Schlitten. Wer mit wenig Kraft auszieht, hat einen guten Grund, früher aufzubrechen.",
+  "ch": "Vermisste, Rettung und Geleit",
+  "topic": "Retten und evakuieren",
+  "file": "03_RETTUNG.md",
+  "op": false,
+  "families": [
+   "Retten und evakuieren"
+  ]
+ },
+ {
+  "n": "R08",
+  "rk": "F spät",
+  "span": "Tag",
+  "team": "Gruppe",
+  "loc": "Fork Marsh",
+  "t": "Vor der zweiten Glocke",
+  "goal": "Evakuiert alle Arbeiter aus dem tieferen Schleusengraben, bevor die Nachbargemeinde ihr Tor öffnet.",
+  "play": "Geht mit der Schichtliste einmal geschlossen durch den Graben oder bringt die Leute von beiden Enden heraus. Das Trommeln der Geister erschwert die Verständigung. Wer die Namen kennt, bemerkt auch den fehlenden Ablöser.",
+  "ch": "Vermisste, Rettung und Geleit",
+  "topic": "Retten und evakuieren",
+  "file": "03_RETTUNG.md",
+  "op": false,
+  "families": [
+   "Retten und evakuieren"
+  ]
+ },
+ {
+  "n": "R09",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "Mossback Warrens",
+  "t": "Rückweg mit einem Mann mehr",
+  "goal": "Bringt einen bekannten, gehunfähigen Abenteurer von der zweiten Ebene bis zur vereinbarten Tragehilfe vor dem Tor.",
+  "play": "Kämpft euch in Wegfolge zu ihm durch und plant schon beim Abstieg, wer auf dem Rückweg tragen kann. Ein Return Stone bringt nur seinen Benutzer fort. Eine eigene Räumung ist für diese Rettung kein Ersatz.",
+  "ch": "Vermisste, Rettung und Geleit",
+  "topic": "Retten und evakuieren",
+  "file": "03_RETTUNG.md",
+  "op": false,
+  "families": [
+   "Retten und evakuieren"
+  ]
+ },
+ {
+  "n": "R10",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "Pale Boughs",
+  "t": "Die eingeschlossene Pflanzkolonne",
+  "goal": "Holt die abgeschnittenen Träger und die verletzte Gärtnerin aus dem von Silberwölfen umstellten Lager.",
+  "play": "Ein einziger geschützter Abmarsch hilft allen zugleich. Mit einer kleinen Gruppe kann man die Verletzte zuerst herausbringen und zu den anderen zurückkehren. Die wertvollen Stecklinge bleiben zurück, wenn sie den Abzug gefährden.",
+  "ch": "Vermisste, Rettung und Geleit",
+  "topic": "Retten und evakuieren",
+  "file": "03_RETTUNG.md",
+  "op": false,
+  "families": [
+   "Retten und evakuieren"
+  ]
+ },
+ {
+  "n": "R11",
+  "rk": "E hoch",
+  "span": "Expedition",
+  "team": "Gruppe",
+  "loc": "Whale Roads",
+  "t": "Vom Eis auf den Kahn",
+  "goal": "Holt die Besatzungen zweier festliegender Küstenboote auf ein fahrbereites Schiff im offenen Strom.",
+  "play": "An einem warmen Atemloch wurde ein weißer Bär gesehen. Der kurze Weg über das Eis führt daran vorbei. Eine Bootskette muss mehrmals fahren. Wer sich allein auf die Jagd konzentriert, lässt die zweite Besatzung abtreiben.",
+  "ch": "Vermisste, Rettung und Geleit",
+  "topic": "Retten und evakuieren",
+  "file": "03_RETTUNG.md",
+  "op": false,
+  "families": [
+   "Retten und evakuieren"
+  ]
+ },
+ {
+  "n": "R12",
+  "rk": "F früh",
+  "span": "kurz",
+  "team": "solo",
+  "loc": "Pippin – Alderwatch",
+  "t": "Bis zum Orchard Gate",
+  "goal": "Begleite den Obstkäufer auf dem letzten Stück der Kronstraße bis zum Tor von Alderwatch.",
+  "play": "Der Käufer kann laufen und kennt den Weg. Halte mit seinem Tempo Schritt, führe ihn am gemeldeten Gefahrenpunkt vorbei oder warte mit ihm auf einen Wagen. Eine reibungslose Ankunft darf die ganze Sache sein.",
+  "ch": "Vermisste, Rettung und Geleit",
+  "topic": "Geleit",
+  "file": "03_RETTUNG.md",
+  "op": false,
+  "families": [
+   "Geleit"
+  ]
+ },
+ {
+  "n": "R13",
+  "rk": "F",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Blackgate – Spearbeck",
+  "t": "Bahn frei für den Hufarzt",
+  "goal": "Bringt den Hufarzt über den Jägersteg nach Spearbeck, solange er dort noch vor dem Abtrieb helfen kann.",
+  "play": "Er möchte bei jedem lahmenden Tier anhalten. Entscheidet mit ihm, wo ein kurzer Halt noch drin ist. An der Querung in Gate Vale suchen Wölfe gerade nach zurückfallenden Tieren.",
+  "ch": "Vermisste, Rettung und Geleit",
+  "topic": "Geleit",
+  "file": "03_RETTUNG.md",
+  "op": false,
+  "families": [
+   "Geleit"
+  ]
+ },
+ {
+  "n": "R14",
+  "rk": "F spät",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "Roofmarket – Glassmere",
+  "t": "Das langsame Ende",
+  "goal": "Bringt eine Reisegruppe mit unterschiedlich schnellen Packtieren über die Siegelstraße nach Glassmere.",
+  "play": "Ein schneller Vorläufer kann Quartier und Übergänge prüfen. Ein kompakter Zug hält die Schwächsten in Reichweite. An den Hecken von Lantern Edge verraten hängen gebliebene Stacheln die möglichen Angreifer.",
+  "ch": "Vermisste, Rettung und Geleit",
+  "topic": "Geleit",
+  "file": "03_RETTUNG.md",
+  "op": false,
+  "families": [
+   "Geleit"
+  ]
+ },
+ {
+  "n": "R15",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "Rookfair – Open Palm",
+  "t": "Über die Gastmärkte",
+  "goal": "Schützt die gesamte Händlerkarawane auf der Eidmarktstraße zum Oath Stair und weiter über die Gaststraße nach Open Palm.",
+  "play": "Wechselt die Führung, wenn die breite Pferdestraße in die Terrassen der Plattenkeiler übergeht. Die Lasttiere sind schreckhaft, die letzten Wagen langsam. Das Geleit gilt auch den Leuten, die absteigen und zu Fuß führen.",
+  "ch": "Vermisste, Rettung und Geleit",
+  "topic": "Geleit",
+  "file": "03_RETTUNG.md",
+  "op": false,
+  "families": [
+   "Geleit"
+  ]
+ },
+ {
+  "n": "R16",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "Wick Sound – Fence End",
+  "t": "Der leise Zug",
+  "goal": "Geleitet die Harzsammler über den Harzsteig bis Fence End am Milk Glacier.",
+  "play": "Auf der warmen Seite braucht das Harz Pausen im Kühlen. Am Schmelzkanal folgen Milchwürmer Erschütterungen. Ändert dort das Marschtempo, verteilt die Last oder sucht mit dem ortskundigen Führer einen Umweg. Die Gruppe darf auf den letzten Metern anders reisen als am ersten Tag.",
+  "ch": "Vermisste, Rettung und Geleit",
+  "topic": "Geleit",
+  "file": "03_RETTUNG.md",
+  "op": false,
+  "families": [
+   "Geleit"
+  ]
+ },
+ {
+  "n": "T01",
+  "rk": "F früh",
+  "span": "kurz",
+  "team": "solo",
+  "loc": "Ashbridge",
+  "t": "Wickel für die Brückenwache",
+  "goal": "Liefere das bereitliegende Paket frischer Verbände aus Blue Bottle beim Wachposten auf der Ash Bridge ab.",
+  "play": "Ein kurzer bezahlter Lauf durch die Stadt. Nimm das Paket, frag bei Bedarf nach dem Weg und bring es trocken hin. Eine nützliche erste Arbeit, wenn man gerade genug von Kämpfen hat.",
+  "ch": "Fracht, Beschaffung und Bergung",
+  "topic": "Transport",
+  "file": "04_FRACHT.md",
+  "op": false,
+  "families": [
+   "Transport"
+  ]
+ },
+ {
+  "n": "T02",
+  "rk": "F spät",
+  "span": "Tag",
+  "team": "solo",
+  "loc": "Sandprism – Icecell",
+  "t": "Mit der Öffnung nach oben",
+  "goal": "Bringe einen offenen, hauchdünnen Glaskörper über den Passweg zu Blue Vial. Er muss noch in die vorbereitete Fassung passen.",
+  "play": "Die vorhandene Kiste passt auf ein Lasttier, die federnde Trage ist zu Fuß angenehmer. Ein kleines Gepäckstück zwingt zur Wahl zwischen den eigenen Händen und einem schnellen Ritt.",
+  "ch": "Fracht, Beschaffung und Bergung",
+  "topic": "Transport",
+  "file": "04_FRACHT.md",
+  "op": false,
+  "families": [
+   "Transport"
+  ]
+ },
+ {
+  "n": "T03",
+  "rk": "F spät",
+  "span": "Etappen",
+  "team": "solo oder Gruppe",
+  "loc": "Icecell – Spillwell",
+  "t": "Das letzte Stück Schnee",
+  "goal": "Bringt die gekühlten Arzneien auf dem Passweg von Icecell zu Star Vial, solange im versiegelten Innenkasten noch Schnee liegt.",
+  "play": "Geht in der Kühle los, bezahlt ein frisches Tragtier oder wechselt euch beim Tragen ab. Ein langes Ausweichen vor einem Eiswidder ist sicherer, kostet aber die beste Stunde des Morgens.",
+  "ch": "Fracht, Beschaffung und Bergung",
+  "topic": "Transport",
+  "file": "04_FRACHT.md",
+  "op": false,
+  "families": [
+   "Transport"
+  ]
+ },
+ {
+  "n": "T04",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "Deep Grate – Open Palm",
+  "t": "Ein Stück für vier Rücken",
+  "goal": "Liefert eine bereits gegossene, unteilbare Ofenfassung über die Gaststraße an die Werkleute in Open Palm.",
+  "play": "Der Wagen trägt das Gewicht bis vor die erste zu enge Kehre. Erkundet die Kurve, leiht eine Tragmannschaft oder lasst den Werkhof eine andere Lagerung vorführen. Auf den Terrassen braucht die Gruppe noch freie Hände für das Geleit der Last.",
+  "ch": "Fracht, Beschaffung und Bergung",
+  "topic": "Transport",
+  "file": "04_FRACHT.md",
+  "op": false,
+  "families": [
+   "Transport"
+  ]
+ },
+ {
+  "n": "T05",
+  "rk": "E",
+  "span": "Expedition",
+  "team": "Gruppe",
+  "loc": "Windrack – Fence End – Wick Sound",
+  "t": "Zwei Lasten, ein Übergang",
+  "goal": "Bringt die empfindlichen gespannten Rahmen und die schweren Harztöpfe unbeschädigt über den Harzsteig nach Wick Sound.",
+  "play": "Gleichzeitig tragen spart einen Gang. Getrennt passen die Rahmen besser durch die Engstellen und die Töpfe lassen sich auf mehrere Rücken verteilen. Am Milk Glacier ist jede zusätzliche Passage mit dem Lärm schwerer Lasten eine eigene Gefahr.",
+  "ch": "Fracht, Beschaffung und Bergung",
+  "topic": "Transport",
+  "file": "04_FRACHT.md",
+  "op": false,
+  "families": [
+   "Transport"
+  ]
+ },
+ {
+  "n": "T06",
+  "rk": "F früh",
+  "span": "kurz",
+  "team": "solo",
+  "loc": "Honeyfields",
+  "t": "Trockenes Wachs",
+  "goal": "Beschaffe für einen Siegelhof einen handgroßen Block sauberes Wachs, frei von Stroh und Honig.",
+  "play": "Frage bei den wandernden Imkern, tausche Vorräte oder sortiere frische Waben mit ihrer Erlaubnis aus. Der Reiz der kurzen Arbeit liegt darin, einen guten Tausch zu finden und etwas vom Lohn zu behalten.",
+  "ch": "Fracht, Beschaffung und Bergung",
+  "topic": "Beschaffung",
+  "file": "04_FRACHT.md",
+  "op": false,
+  "families": [
+   "Beschaffung"
+  ]
+ },
+ {
+  "n": "T07",
+  "rk": "F",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Reedmere",
+  "t": "Eine Haut ohne Naht",
+  "goal": "Beschafft eine vollständig abgestreifte Schlangenhaut, lang genug für eine Messhülle.",
+  "play": "Die Schilfschlangen verweben alte Häute in schwimmende Matten. Folgt ihnen vom Ufer oder handelt mit Mattenwebern. Eine frische Jagdtrophäe hat die verlangte Form gerade nicht.",
+  "ch": "Fracht, Beschaffung und Bergung",
+  "topic": "Beschaffung",
+  "file": "04_FRACHT.md",
+  "op": false,
+  "families": [
+   "Beschaffung"
+  ]
+ },
+ {
+  "n": "T08",
+  "rk": "F spät",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Glassmere Lakelands",
+  "t": "Noch an der Spitze klar",
+  "goal": "Bringt den Schleifern von East Light einen natürlich gewachsenen Kristall mit ungebrochener Spitze aus dem bezeichneten Vorkommen.",
+  "play": "Die Antwort der Kristallkäfer auf Schleifgeräusche kann zur Ader führen. Eine Probe aus dem Abraum ist einfacher zu holen, doch die meisten Spitzen sind dort abgeschlagen. Ein ruhiger Rückweg ist plötzlich wertvoll.",
+  "ch": "Fracht, Beschaffung und Bergung",
+  "topic": "Beschaffung",
+  "file": "04_FRACHT.md",
+  "op": false,
+  "families": [
+   "Beschaffung"
+  ]
+ },
+ {
+  "n": "T09",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "Emberback",
+  "t": "Sinter nach der Brut",
+  "goal": "Beschafft eine einzige zusammenhängende Sinterplatte mit den leeren Kammern einer abgeschlossenen Käferbrut.",
+  "play": "Unterscheidet leere von noch warm belegten Stellen und sucht eine Platte, die den Abtransport übersteht. Glutkäfer halten sich an denselben Rändern auf. Wer den falschen Platz wählt, hat einen schweren Kampf und noch keine brauchbare Platte.",
+  "ch": "Fracht, Beschaffung und Bergung",
+  "topic": "Beschaffung",
+  "file": "04_FRACHT.md",
+  "op": false,
+  "families": [
+   "Beschaffung"
+  ]
+ },
+ {
+  "n": "T10",
+  "rk": "E",
+  "span": "Expedition",
+  "team": "Gruppe",
+  "loc": "Rainwood und Pelt Sound",
+  "t": "Ein Stoff für zwei Wetter",
+  "goal": "Liefert dem Werkhof einen Ballen Rindenfaser, der eine Regenprobe und das Trocknen im salzigen Wind übersteht.",
+  "play": "Sucht in Barkrain selbst geeignete Ware, kauft mehrere kleine Muster oder holt die beiden Fachleute zu einer gemeinsamen Probe. Bei dieser Bestellung kann die teuerste Reise entfallen, wenn man die richtige Person mitnimmt.",
+  "ch": "Fracht, Beschaffung und Bergung",
+  "topic": "Beschaffung",
+  "file": "04_FRACHT.md",
+  "op": false,
+  "families": [
+   "Beschaffung"
+  ]
+ },
+ {
+  "n": "T11",
+  "rk": "F früh",
+  "span": "kurz",
+  "team": "solo",
+  "loc": "Pipwater bei Alderwatch",
+  "t": "Unter den Fassreifen",
+  "goal": "Hole den markierten Eichreifen aus dem flachen Wasser unterhalb der Fassbinder zurück.",
+  "play": "Ein Dutzend Ringe liegt im Schlamm. Lass dir die Kerbe am Gegenstück zeigen oder vergleiche die Größe am alten Fass. Ein schneller Auftrag für jemanden mit guten Augen.",
+  "ch": "Fracht, Beschaffung und Bergung",
+  "topic": "Bergung",
+  "file": "04_FRACHT.md",
+  "op": false,
+  "families": [
+   "Bergung"
+  ]
+ },
+ {
+  "n": "T12",
+  "rk": "F",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Charter Banks",
+  "t": "Die schwimmende Truhe",
+  "goal": "Bringt die verschwundene Zahltruhe eines Holzverbands zum Stamp Yard in Charterford zurück.",
+  "play": "Die Stempel auf losen Stämmen zeigen, welches Floß auseinanderbrach. Ein Boot erleichtert die Verfolgung, vom Ufer lassen sich Verkantungen besser erkennen. Der Inhalt bleibt verschlossen.",
+  "ch": "Fracht, Beschaffung und Bergung",
+  "topic": "Bergung",
+  "file": "04_FRACHT.md",
+  "op": false,
+  "families": [
+   "Bergung"
+  ]
+ },
+ {
+  "n": "T13",
+  "rk": "F spät",
+  "span": "Etappen",
+  "team": "solo oder Gruppe",
+  "loc": "Needle Coast",
+  "t": "Die Nadel ohne Schatten",
+  "goal": "Bergt die zur Bergung freigegebene Lotsenkasse anhand einer alten Küstenskizze.",
+  "play": "Eine der eingezeichneten weißen Nadeln ist nur ihr Spiegelbild. Prüft die Peilung von Land oder fahrt bei ruhigem Wasser hinaus. Lohnend ist der Augenblick, in dem das falsche Felsbild von selbst verschwindet und die Bucht stimmt.",
+  "ch": "Fracht, Beschaffung und Bergung",
+  "topic": "Bergung",
+  "file": "04_FRACHT.md",
+  "op": false,
+  "families": [
+   "Bergung"
+  ]
+ },
+ {
+  "n": "T14",
+  "rk": "E",
+  "span": "Tag",
+  "team": "Gruppe",
+  "loc": "High Slag",
+  "t": "Ein Wagen ohne Weg",
+  "goal": "Holt das schwere Gussmodell aus einem verlassenen Werkhof an den Ofenschächten und liefert es oben vollständig ab.",
+  "play": "Es passt als Ganzes durch den Hof, aber kaum über die Stufen. Die ursprünglichen Fugen erlauben eine fachgerechte Zerlegung. Mit einer Gießerin im Team wird aus schwerer Schlepperei ein räumliches Puzzle.",
+  "ch": "Fracht, Beschaffung und Bergung",
+  "topic": "Bergung",
+  "file": "04_FRACHT.md",
+  "op": false,
+  "families": [
+   "Bergung"
+  ]
+ },
+ {
+  "n": "T15",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "White Furnace",
+  "t": "Die zerstreute Sternwarte",
+  "goal": "Bergt die drei zusammengehörenden Teile des Messgeräts einer abgebrochenen Expedition.",
+  "play": "Der dunkle Rahmen sinkt im Firn ein, die helle Skala ist aus der Nähe kaum zu sehen, der leichte Zeiger reist mit dem Wind. Lasst die Teile noch vor Ort zusammenpassen. Erst dann wisst ihr, ob ihr den zweiten Gang durch die Wurmgänge wagen müsst.",
+  "ch": "Fracht, Beschaffung und Bergung",
+  "topic": "Bergung",
+  "file": "04_FRACHT.md",
+  "op": false,
+  "families": [
+   "Bergung"
+  ]
+ },
+ {
+  "n": "T16",
+  "rk": "E",
+  "span": "Expedition",
+  "team": "Gruppe",
+  "loc": "Old Crown Catacombs",
+  "t": "Das Totenbuch im Stein",
+  "goal": "Bringt das bezeichnete steinerne Seitenpaar von der zweiten Ebene aus den Katakomben bis ans Tageslicht.",
+  "play": "Lasst beim Hinweg Platz für die Rücklast. Ob die Gruppe beide Platten zugleich tragen oder zweimal durch bereits bekannte Abschnitte ziehen will, hängt von den Überlebenden auf dem Weg ab. Eine Abschrift erfüllt diesen Bergungsauftrag nicht.",
+  "ch": "Fracht, Beschaffung und Bergung",
+  "topic": "Bergung",
+  "file": "04_FRACHT.md",
+  "op": false,
+  "families": [
+   "Bergung"
+  ]
+ },
+ {
+  "n": "W01",
+  "rk": "F früh",
+  "span": "kurz",
+  "team": "solo",
+  "loc": "Plover Reach",
+  "t": "Wo beginnt die weiße Zeile?",
+  "goal": "Finde den noch aktiven Fraßherd der Ährenschleime und führe den Schnitter direkt dorthin.",
+  "play": "Verfolge die gebleichten Streifen im Korn von ihrem frischen Ende her. Ein hoher Sitz auf dem Erntewagen zeigt die Richtung, unten erkennt man die neue Spur. Der Schnitter will den übrigen Schlag sofort freigeben.",
+  "ch": "Spuren, Karten und unbekannte Gefahren",
+  "topic": "Aufspüren und verfolgen",
+  "file": "05_ERKUNDUNG.md",
+  "op": false,
+  "families": [
+   "Aufspüren und verfolgen"
+  ]
+ },
+ {
+  "n": "W02",
+  "rk": "F",
+  "span": "Tag",
+  "team": "solo",
+  "loc": "Seal Heath",
+  "t": "Wem folgt der Blitz?",
+  "goal": "Verfolge den wandernden Lichtreflex bis zum Unterschlupf des Glasfuchses, ohne das Tier zu vertreiben.",
+  "play": "Wechsle die Hügel nur, wenn der Sonnenstand den nächsten Reflex verraten kann. Wer das Tier einmal von der Seite gesehen hat, weiß immer noch nicht, wo es ruht.",
+  "ch": "Spuren, Karten und unbekannte Gefahren",
+  "topic": "Aufspüren und verfolgen",
+  "file": "05_ERKUNDUNG.md",
+  "op": false,
+  "families": [
+   "Aufspüren und verfolgen"
+  ]
+ },
+ {
+  "n": "W03",
+  "rk": "F spät",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Blackstep",
+  "t": "Das Ende der Schleifspur",
+  "goal": "Findet den Lagerplatz, an dem die verschwundenen Steinblöcke gesammelt werden.",
+  "play": "Unterscheidet die Spuren der regulären Schlitten von den frischen Rillen eines überladenen Wagens. Eine Meldung mit einem auffindbaren Platz reicht. Das gestohlene Gestein bleibt liegen, auch wenn euch die Zahl der Wachen günstig erscheint.",
+  "ch": "Spuren, Karten und unbekannte Gefahren",
+  "topic": "Aufspüren und verfolgen",
+  "file": "05_ERKUNDUNG.md",
+  "op": false,
+  "families": [
+   "Aufspüren und verfolgen"
+  ]
+ },
+ {
+  "n": "W04",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "Widow Fir",
+  "t": "Wo die Spuren wieder auseinandergehen",
+  "goal": "Findet den gemeinsamen Ruheplatz des Wolfsrudels und weist den Holzleuten den betroffenen Hang.",
+  "play": "Zwei Fährten laufen unter den Tannen zusammen. Wer die Zahl der Tiere aus der Breite dieser Spur schätzt, kann sich übel täuschen. Vergleicht die Ausgänge in größerem Abstand und zieht euch mit der Ortskenntnis zurück.",
+  "ch": "Spuren, Karten und unbekannte Gefahren",
+  "topic": "Aufspüren und verfolgen",
+  "file": "05_ERKUNDUNG.md",
+  "op": false,
+  "families": [
+   "Aufspüren und verfolgen"
+  ]
+ },
+ {
+  "n": "W05",
+  "rk": "F früh",
+  "span": "kurz",
+  "team": "solo",
+  "loc": "Ashbridge",
+  "t": "Der breite Weg zum Wasser",
+  "goal": "Zeichne den kürzesten für ein breites Wasserfass befahrbaren Weg vom Bell Market zu einer nutzbaren Schöpfstelle.",
+  "play": "Nimm eine Schnur in Achsbreite mit. Eine Treppe kann die beste Fußstrecke und der schlechteste Weg für den Fuhrmann sein. Mit dem leeren Fass lässt sich eine knappe Ecke unmittelbar ausprobieren.",
+  "ch": "Spuren, Karten und unbekannte Gefahren",
+  "topic": "Wege und Flächen kartieren",
+  "file": "05_ERKUNDUNG.md",
+  "op": false,
+  "families": [
+   "Wege und Flächen kartieren"
+  ]
+ },
+ {
+  "n": "W06",
+  "rk": "F",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Root Ladder",
+  "t": "Eine Karte für schwere Gäste",
+  "goal": "Zeigt auf einer Skizze, wo ein bodengebundener Träger unter den Seilwegen bis zum vereinbarten Umschlagplatz durchkommt, ohne die Wechsel zu sperren.",
+  "play": "Oben sieht man nur Seile. Unten wechseln lichte und verwachsene Stellen. Eine zweite Schlinge unter der ersten kann eine Kronenschlange sein. Eine gute Zeichnung benennt genau die Stellen, an denen man besser umkehrt.",
+  "ch": "Spuren, Karten und unbekannte Gefahren",
+  "topic": "Wege und Flächen kartieren",
+  "file": "05_ERKUNDUNG.md",
+  "op": false,
+  "families": [
+   "Wege und Flächen kartieren"
+  ]
+ },
+ {
+  "n": "W07",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "solo oder Gruppe",
+  "loc": "East Fans",
+  "t": "Wenn das Wasser zurückkommt",
+  "goal": "Kartiert für die Muschelsammler einen Hinweg bei Niedrigwasser und einen auch später noch gangbaren Rückzug über die Dämme.",
+  "play": "Vergleicht nasse Ränder mit den Angaben der Anwohner an The Buried Mouth. Bei Flut kann der kürzeste trockene Weg eine Sackgasse werden. Gerade die dicken Dämme können von großen Fächerkrabben durchlöchert sein. Prüft den Rückweg, bevor die Tide ihn erzwingt.",
+  "ch": "Spuren, Karten und unbekannte Gefahren",
+  "topic": "Wege und Flächen kartieren",
+  "file": "05_ERKUNDUNG.md",
+  "op": false,
+  "families": [
+   "Wege und Flächen kartieren"
+  ]
+ },
+ {
+  "n": "W08",
+  "rk": "E",
+  "span": "Expedition",
+  "team": "Gruppe",
+  "loc": "Rimewall",
+  "t": "Das Blatt ohne Gipfel",
+  "goal": "Erstellt für die Träger eine Karte der sicheren Rastmöglichkeiten unterhalb des Kamms für Tage ohne Sicht auf die Gipfel.",
+  "play": "Nutzt tastbare Geländemerkmale, geschützte Mulden und die Richtung ablaufenden Wassers. Prüft den Rückweg von oben nach unten. Ein ansteigender Felsblock bei Fallen Snowline könnte ein Geröllwächter sein und taugt kaum als dauerhafte Wegmarke.",
+  "ch": "Spuren, Karten und unbekannte Gefahren",
+  "topic": "Wege und Flächen kartieren",
+  "file": "05_ERKUNDUNG.md",
+  "op": false,
+  "families": [
+   "Wege und Flächen kartieren"
+  ]
+ },
+ {
+  "n": "W09",
+  "rk": "F",
+  "span": "kurz",
+  "team": "solo oder Gruppe",
+  "loc": "Charter Banks",
+  "t": "Die schmale Floßgasse",
+  "goal": "Öffnet zwischen den verkeilten Stämmen einen Durchlass für das wartende Fährboot.",
+  "play": "Lasst einzelne Stämme durch die Floßleute aus dem Verband nehmen oder nutzt das nächste steigende Wasser. Die erste freie Bootslänge verführt zum Jubeln. Der lange Hecküberhang muss ebenfalls durch.",
+  "ch": "Spuren, Karten und unbekannte Gefahren",
+  "topic": "Einen Weg eröffnen",
+  "file": "05_ERKUNDUNG.md",
+  "op": false,
+  "families": [
+   "Einen Weg eröffnen"
+  ]
+ },
+ {
+  "n": "W10",
+  "rk": "F spät",
+  "span": "Tag",
+  "team": "Gruppe",
+  "loc": "Cress Pools",
+  "t": "Unter den Wurzelmatten",
+  "goal": "Macht den zugewachsenen Warmwasserlauf für ein flaches Ernteboot vom Feld bis zum Anleger passierbar.",
+  "play": "Der Kahn muss zweimal drehen können. Räumt die Engstellen vom Ufer her oder arbeitet euch mit dem Boot vor. Riesenkrebse in den Beeten können die kürzere Verbindung teurer machen als den alten Bogen.",
+  "ch": "Spuren, Karten und unbekannte Gefahren",
+  "topic": "Einen Weg eröffnen",
+  "file": "05_ERKUNDUNG.md",
+  "op": false,
+  "families": [
+   "Einen Weg eröffnen"
+  ]
+ },
+ {
+  "n": "W11",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "Crown Steps",
+  "t": "Der erste Lastzug nach dem Rutsch",
+  "goal": "Öffnet die verschüttete Stufe wieder für ein beladenes Saumtier oder schafft einen gleichwertigen örtlichen Übergang.",
+  "play": "Oben lassen Kronengreife Knochen auf dieselbe Platte fallen. Legt den Arbeitsort außerhalb dieses gefährlichen Flecks oder stellt euch den Tieren, bevor die Helfer anrücken. Ein Mensch allein kommt längst durch.",
+  "ch": "Spuren, Karten und unbekannte Gefahren",
+  "topic": "Einen Weg eröffnen",
+  "file": "05_ERKUNDUNG.md",
+  "op": false,
+  "families": [
+   "Einen Weg eröffnen"
+  ]
+ },
+ {
+  "n": "W12",
+  "rk": "E",
+  "span": "Expedition",
+  "team": "Gruppe",
+  "loc": "White Furnace",
+  "t": "Durch den warmen Firn",
+  "goal": "Richtet einen begehbaren Korridor über die Firnfläche für den bereits wartenden Rückzug ein.",
+  "play": "Schwarze Staubfelder markieren mögliche Hohlstellen. Geht um die Fläche herum oder gewinnt die Quellkundigen für einen kurzen Übergang mit tragfähigen Auflagen. Die Markierung allein trägt keinen Menschen. Eine unpassierbare Stelle kann die gesamte Arbeit entwerten.",
+  "ch": "Spuren, Karten und unbekannte Gefahren",
+  "topic": "Einen Weg eröffnen",
+  "file": "05_ERKUNDUNG.md",
+  "op": false,
+  "families": [
+   "Einen Weg eröffnen"
+  ]
+ },
+ {
+  "n": "W13",
+  "rk": "F früh",
+  "span": "kurz",
+  "team": "solo",
+  "loc": "Sandlark Cape",
+  "t": "Eine Fähre zu viel",
+  "goal": "Findet heraus, warum die Postträger regelmäßig ohne Boot zum Strand gerufen werden.",
+  "play": "Vergleicht Ruf und Tide, wartet vor der Kalkhöhle oder schickt einen Beobachter zum Liegeplatz. Erst wenn sich Vogelnachahmung und echter Bootspfiff unterscheiden lassen, kann die Post verlässlich reagieren.",
+  "ch": "Spuren, Karten und unbekannte Gefahren",
+  "topic": "Ursachen untersuchen",
+  "file": "05_ERKUNDUNG.md",
+  "op": false,
+  "families": [
+   "Ursachen untersuchen"
+  ]
+ },
+ {
+  "n": "W14",
+  "rk": "F",
+  "span": "Tag",
+  "team": "solo",
+  "loc": "Star Basin",
+  "t": "Der falsche Stern",
+  "goal": "Klärt, weshalb der Messhof über Nacht andere Wasserstände meldet als seine Nachbarn.",
+  "play": "Vergleicht die Zuflüsse am Abend und am Morgen. Ein verstopfter Messkanal durch Teichbiber, ein fehlerhaftes Maß und ein echter Anstieg des Wassers verlangen verschiedene Antworten. Ein einziges Gegenmaß am offenen Ufer kann viel Arbeit sparen.",
+  "ch": "Spuren, Karten und unbekannte Gefahren",
+  "topic": "Ursachen untersuchen",
+  "file": "05_ERKUNDUNG.md",
+  "op": false,
+  "families": [
+   "Ursachen untersuchen"
+  ]
+ },
+ {
+  "n": "W15",
+  "rk": "F spät",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Singing Banks",
+  "t": "Zwei hinter einer",
+  "goal": "Klärt, ob die zweite Spur hinter Schwimmern von der Strömung oder von einem Wasserschatten stammt.",
+  "play": "Beobachtet zuerst ein leeres treibendes Floß und dann eine bereits stattfindende Überfahrt. Ein Kielwasser, das eigenständig die Richtung wechselt, wäre ein starker Befund. Einmal ins gefährliche Wasser zu springen ist die schlechteste Art, beides gleichzeitig im Auge zu behalten.",
+  "ch": "Spuren, Karten und unbekannte Gefahren",
+  "topic": "Ursachen untersuchen",
+  "file": "05_ERKUNDUNG.md",
+  "op": false,
+  "families": [
+   "Ursachen untersuchen"
+  ]
+ },
+ {
+  "n": "W16",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "Milk Glacier",
+  "t": "Was den Kanal heraufkommt",
+  "goal": "Unterscheidet, ob der Milchkanal unter Last von selbst nachgibt oder ob ein Milchwurm den Erschütterungen folgt.",
+  "play": "Vergleicht Risse nach einer leeren Nacht mit den Spuren eines vorbeigezogenen Herdentrupps. Bei einem lebenden Verfolger läuft der Bruch nach dem Abbiegen der Herde weiter. Die Hirten brauchen die Antwort vor der nächsten Passage.",
+  "ch": "Spuren, Karten und unbekannte Gefahren",
+  "topic": "Ursachen untersuchen",
+  "file": "05_ERKUNDUNG.md",
+  "op": false,
+  "families": [
+   "Ursachen untersuchen"
+  ]
+ },
+ {
+  "n": "M01",
+  "rk": "F",
+  "span": "kurz",
+  "team": "solo",
+  "loc": "Star Basin",
+  "t": "Wasser für die Waage",
+  "goal": "Bringe den zugesetzten Messkanal wieder zum Laufen, bis der Hof den echten Wasserstand ablesen kann.",
+  "play": "Die Ursache ist bekannt. Ob du die Verstopfung mit den Hofleuten beseitigst oder den Zulauf über die alte Rinne umleitest, bleibt offen. Der Teich der Biber soll erhalten bleiben. Das ist der mögliche Folgeauftrag zu II-W14.",
+  "ch": "Zauber, Proben und gefährliche Arbeit",
+  "topic": "Wieder in Betrieb nehmen",
+  "file": "06_FELDARBEIT.md",
+  "op": false,
+  "families": [
+   "Wieder in Betrieb nehmen"
+  ]
+ },
+ {
+  "n": "M02",
+  "rk": "F",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Shuttle Bank",
+  "t": "Das hängende Rad",
+  "goal": "Bringt das stehen gebliebene Rad einer Spinnerei wenigstens für die ausstehende Lieferung wieder in Gang.",
+  "play": "Folgt der nassen Rinne bis zur Unterbrechung. Die Ziegen gelangen auf den schmalen Rand, ein beladener Handwerker kaum. Bringt das Ersatzstück selbst hinauf oder organisiert von oben einen sicheren Arbeitsplatz für die Mühlenleute.",
+  "ch": "Zauber, Proben und gefährliche Arbeit",
+  "topic": "Wieder in Betrieb nehmen",
+  "file": "06_FELDARBEIT.md",
+  "op": false,
+  "families": [
+   "Wieder in Betrieb nehmen"
+  ]
+ },
+ {
+  "n": "M03",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "High Slag",
+  "t": "Atem für zwei Öfen",
+  "goal": "Stellt den verschütteten Luftzug zu beiden übereinanderliegenden Werkhöfen wieder her.",
+  "play": "Ein kräftiger Luftstrom oben reicht nicht, wenn der untere Ofen dann erstickt. Lasst die Werkleute abwechselnd prüfen oder verteilt euch auf beide Höhen. Antwortet aus der Tiefe ein Ofengeist, kann ein anderer Zugang klüger sein als noch ein Versuch am selben Schacht.",
+  "ch": "Zauber, Proben und gefährliche Arbeit",
+  "topic": "Wieder in Betrieb nehmen",
+  "file": "06_FELDARBEIT.md",
+  "op": false,
+  "families": [
+   "Wieder in Betrieb nehmen"
+  ]
+ },
+ {
+  "n": "M04",
+  "rk": "E",
+  "span": "Expedition",
+  "team": "Gruppe",
+  "loc": "Whale Roads",
+  "t": "Ein Licht für den Rückweg",
+  "goal": "Bringt das erloschene Küstenlicht einer lokalen Bootsgemeinschaft vor der Rückkehr der letzten Ölfahrt wieder zum Leuchten.",
+  "play": "Schafft Brennstoff über Land heran oder nehmt eine Ersatzleuchte mit dem Boot mit. Die Gefahr durch einen weißen Bären an der eisfreien Stelle verändert beide Wege. Erst vom Wasser aus lässt sich erkennen, ob die Klippe den Schein verdeckt.",
+  "ch": "Zauber, Proben und gefährliche Arbeit",
+  "topic": "Wieder in Betrieb nehmen",
+  "file": "06_FELDARBEIT.md",
+  "op": false,
+  "families": [
+   "Wieder in Betrieb nehmen"
+  ]
+ },
+ {
+  "n": "M05",
+  "rk": "F",
+  "span": "kurz",
+  "team": "solo",
+  "loc": "Barley Reach",
+  "t": "Der Geist in der letzten Garbe",
+  "goal": "Befreit die für die Aussaat zurückgelegte Gerste vom Zugriff des Malzgeistes, ohne das Saatgut zu verlieren.",
+  "play": "Alle betroffenen Garben drehen sich zum Ofen. Folgt ihrer Ausrichtung, bietet dem Geist gewöhnliche Braugerste an oder stellt ihn. Prüft den Rest, sobald das Feuer wieder brennt. Die Bindung an Saatgut ist eine Kanonoption.",
+  "ch": "Zauber, Proben und gefährliche Arbeit",
+  "topic": "Eindämmen und lösen",
+  "file": "06_FELDARBEIT.md",
+  "op": true,
+  "families": [
+   "Eindämmen und lösen"
+  ]
+ },
+ {
+  "n": "M06",
+  "rk": "F spät",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Still Chase",
+  "t": "Die immergleiche Hand",
+  "goal": "Löst das festhängende Warnzeichen aus den Blättern am Jagdweg, ohne die stillen Verständigungszeichen der Jäger unbrauchbar zu machen.",
+  "play": "Ein Schweigegeist wiederholt seit Tagen dieselbe Geste. Lasst den ursprünglichen Zeichengeber den Ruf zurücknehmen, führt den Geist an einen anderen Ort oder versucht eine magische Lösung. Dass das Zeichen selbstständig fortdauert, ist eine Kanonoption.",
+  "ch": "Zauber, Proben und gefährliche Arbeit",
+  "topic": "Eindämmen und lösen",
+  "file": "06_FELDARBEIT.md",
+  "op": true,
+  "families": [
+   "Eindämmen und lösen"
+  ]
+ },
+ {
+  "n": "M07",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "Pale Boughs",
+  "t": "Die Wurzeln im falschen Haus",
+  "goal": "Löst die Verflechtung zweier Ahnenstecklinge, damit die Angehörigen sie lebend getrennt mitnehmen können.",
+  "play": "Bei jedem Schnitt an einem Trieb verliert der andere Blätter. Sucht die ursprüngliche Pfropfstelle, holt eine kundige Gärtnerin oder versucht, beide Pflanzen nacheinander in frischem Boden anwurzeln zu lassen. Die Fernwirkung zwischen ihnen ist eine Kanonoption. Draußen erschweren Silberwölfe die lange Arbeit.",
+  "ch": "Zauber, Proben und gefährliche Arbeit",
+  "topic": "Eindämmen und lösen",
+  "file": "06_FELDARBEIT.md",
+  "op": true,
+  "families": [
+   "Eindämmen und lösen"
+  ]
+ },
+ {
+  "n": "M08",
+  "rk": "E",
+  "span": "Expedition",
+  "team": "Gruppe",
+  "loc": "Emberback",
+  "t": "Der wandernde Brand",
+  "goal": "Begrenzt die durch den Sinter wandernde Glut auf den leeren oberen Ofen, bevor sie die darunterliegenden Arbeitsplätze erreicht.",
+  "play": "Die Hitze folgt hier den Abdrücken bereits erkalteter Käferkammern. Findet die durchgehende Platte, lasst einen unbewohnten Abschnitt herauslösen oder bietet der Glut einen zusammenhängenden leichteren Weg nach oben. Diese wandernde Glut ist eine Kanonoption.",
+  "ch": "Zauber, Proben und gefährliche Arbeit",
+  "topic": "Eindämmen und lösen",
+  "file": "06_FELDARBEIT.md",
+  "op": true,
+  "families": [
+   "Eindämmen und lösen"
+  ]
+ },
+ {
+  "n": "M09",
+  "rk": "F früh",
+  "span": "kurz",
+  "team": "solo",
+  "loc": "Glassmere",
+  "t": "Der blinde Spiegel",
+  "goal": "Findet für East Light heraus, welcher von zwei neuen Schliffen ein Zeichen am Steilufer auch bei tiefem Morgenlicht lesbar macht.",
+  "play": "Lasst jemanden ein unbekanntes Zeichen zeigen, wechselt die Spiegel am selben Platz und vergleicht eure Lesarten mit dem Original. Die teure Linse darf verlieren. Eine ortskundige Figur weiß, wo zuerst Schatten fällt.",
+  "ch": "Zauber, Proben und gefährliche Arbeit",
+  "topic": "Feldversuch und Bewährungsprobe",
+  "file": "06_FELDARBEIT.md",
+  "op": false,
+  "families": [
+   "Feldversuch und Bewährungsprobe"
+  ]
+ },
+ {
+  "n": "M10",
+  "rk": "F",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Ink Marsh",
+  "t": "Die Schrift unter Wasser",
+  "goal": "Prüft im schwarzen Schlamm, welche der gelieferten Wegmarken nach einer Überflutung noch gelesen werden kann.",
+  "play": "Bringt die Probeplättchen auf gleicher Höhe an. Eine klare Windung im Schlamm verrät die Spur einer Tintenschlange. Wer die Marken von der trockenen Seite aus zurückholen kann, hat es leichter. Die Tintenkocher brauchen auch die unleserlichen Stücke.",
+  "ch": "Zauber, Proben und gefährliche Arbeit",
+  "topic": "Feldversuch und Bewährungsprobe",
+  "file": "06_FELDARBEIT.md",
+  "op": false,
+  "families": [
+   "Feldversuch und Bewährungsprobe"
+  ]
+ },
+ {
+  "n": "M11",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "Rainwood",
+  "t": "Der Mantel am falschen Baum",
+  "goal": "Prüft, ob der neue Rindenumhang bei einem ganzen Aufstieg im Regen die darunterliegenden trockenen Zunderproben schützt.",
+  "play": "Tragt ein Vergleichsbündel in der üblichen Hülle. Der kurze Weg führt unter möglichen Sprungplätzen einer Nebelkatze vorbei. Über den langen Weg bekommt das Material mehr Wasser ab. Ein ehrlicher Fehlschlag spart den Regenfängern eine ganze Saison schlechter Ware.",
+  "ch": "Zauber, Proben und gefährliche Arbeit",
+  "topic": "Feldversuch und Bewährungsprobe",
+  "file": "06_FELDARBEIT.md",
+  "op": false,
+  "families": [
+   "Feldversuch und Bewährungsprobe"
+  ]
+ },
+ {
+  "n": "M12",
+  "rk": "E",
+  "span": "Expedition",
+  "team": "Gruppe",
+  "loc": "Oath Steps – High Slag",
+  "t": "Vom kalten Gastmarkt zum Ofen",
+  "goal": "Prüft, ob die verpackten Gastschalen den Weg bis an einen arbeitenden Ofenschacht und zurück ohne Haarrisse überstehen.",
+  "play": "Nehmt gleich gebrannte Stücke in zwei verschiedenen Hüllen mit. Der Aufstieg fordert die Träger, am Schacht gefährden Ofengeister die Ruhe für den Vergleich. Vor Ort warm geprüft können beide Hüllen gleich gut aussehen. Erst beim Auskühlen am Ausgangspunkt zeigt sich der Unterschied.",
+  "ch": "Zauber, Proben und gefährliche Arbeit",
+  "topic": "Feldversuch und Bewährungsprobe",
+  "file": "06_FELDARBEIT.md",
+  "op": false,
+  "families": [
+   "Feldversuch und Bewährungsprobe"
+  ]
+ },
+ {
+  "n": "D01",
+  "rk": "F",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Blind Ledger · Ebene 1",
+  "t": "Die Waage freikämpfen",
+  "goal": "Räumt die erste Ebene von Blind Ledger bis einschließlich des Last Collector.",
+  "play": "Fünf oder sieben Zählratten am Anfang machen einen guten Flächentreffer befriedigend. Hebt noch genug Kraft für den Ghul am Ende auf. Ich würde diese Räumung zweimal spielen, einmal ganz früh mit Gefährten und später auf eigene Faust.",
+  "ch": "Arbeit unter Tage",
+  "topic": "Eine Dungeonetage räumen",
+  "file": "07_DUNGEONS.md",
+  "op": false,
+  "families": [
+   "Eine Dungeonetage räumen"
+  ]
+ },
+ {
+  "n": "D02",
+  "rk": "F",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Scarp Hold · Ebene 1",
+  "t": "Der letzte Ruf",
+  "goal": "Räumt die Ebene mit dem Throat of the Scarp.",
+  "play": "Zwischen Goblins vorn und Stachelkäfern dahinter bringt eine einzige Lieblingsattacke weniger als in Blind Ledger. Wer den Abstand verändern oder aus der Entfernung handeln kann, hat eine zusätzliche Wahl. Nichts muss aus dem Dungeon getragen werden.",
+  "ch": "Arbeit unter Tage",
+  "topic": "Eine Dungeonetage räumen",
+  "file": "07_DUNGEONS.md",
+  "op": false,
+  "families": [
+   "Eine Dungeonetage räumen"
+  ]
+ },
+ {
+  "n": "D03",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "Howling Cleft · Ebene 2",
+  "t": "Hinunter zum warmen Trog",
+  "goal": "Räumt die zugängliche zweite Ebene mit dem Copper Sleeper.",
+  "play": "Oben kämpfte man gegen Wolfsgruppen. Unten können zwei Dampfluchse oder bereits ein Quellbär Kräfte kosten, bevor am Ende ein weiterer großer Bär wartet. Wer früher nach Split Ear umkehrte, kann den eigenen Fortschritt am selben Abstieg spüren.",
+  "ch": "Arbeit unter Tage",
+  "topic": "Eine Dungeonetage räumen",
+  "file": "07_DUNGEONS.md",
+  "op": false,
+  "families": [
+   "Eine Dungeonetage räumen"
+  ]
+ },
+ {
+  "n": "D04",
+  "rk": "E",
+  "span": "Expedition",
+  "team": "Gruppe",
+  "loc": "Nine Furnaces · Ebene 1",
+  "t": "Kein Atemzug dazwischen",
+  "goal": "Räumt die Ebene mit dem Blue Draught in den Furnace Roots.",
+  "play": "Die Kämpfe folgen ohne ruhigen Abschnitt aufeinander. Käfer, gepanzerte Gegner und Geister stellen verschiedene Anforderungen. Nehmt eine Gruppe mit, die Ausfälle auffangen kann, oder spart auf dem Hinweg genug Kraft für das Ende. Das wäre eine Reise wert, auch ohne zweiten Auftrag.",
+  "ch": "Arbeit unter Tage",
+  "topic": "Eine Dungeonetage räumen",
+  "file": "07_DUNGEONS.md",
+  "op": false,
+  "families": [
+   "Eine Dungeonetage räumen"
+  ]
+ },
+ {
+  "n": "D05",
+  "rk": "F",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Old Crown Catacombs · Ebene 1",
+  "t": "Der Gang bis zur Wache",
+  "goal": "Fertigt für eine nachfolgende Gruppe eine brauchbare Marschskizze bis zum Platz des Gallery Warden an.",
+  "play": "Kartierung. Vermerkt Ruhepunkte, Engstellen und wo eine Trage gewendet werden kann. Wer die Wache erreicht, muss für diesen Auftrag weder das Siegel öffnen noch eine zweite Ebene betreten. Eine spätere Gruppe darf sich auf eure Ortsbeschreibung verlassen, nicht auf dauerhaft leere Gänge.",
+  "ch": "Arbeit unter Tage",
+  "topic": "Andere Ziele auf bekanntem Grund",
+  "file": "07_DUNGEONS.md",
+  "op": false,
+  "families": [
+   "Wege und Flächen kartieren"
+  ]
+ },
+ {
+  "n": "D06",
+  "rk": "F",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Bellwater Crypt · Ebene 1",
+  "t": "Bronze und Mühlwasser",
+  "goal": "Klärt, ob die Schläge im Innern dem Mühlrad folgen, wenn die Müller draußen den Lauf für eine Pause ändern.",
+  "play": "Feldversuch. Vereinbart den Wechsel vorher und vergleicht den Takt am ersten geeigneten Abschnitt. Wer das Geräusch für einen sicheren Wegweiser hielt, kann eines Besseren belehrt werden. Kämpfe auf dem Weg bleiben bestehen.",
+  "ch": "Arbeit unter Tage",
+  "topic": "Andere Ziele auf bekanntem Grund",
+  "file": "07_DUNGEONS.md",
+  "op": false,
+  "families": [
+   "Feldversuch und Bewährungsprobe"
+  ]
+ },
+ {
+  "n": "D07",
+  "rk": "F",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Glimmerdeep Grotto · Ebene 1",
+  "t": "Eine Probe ohne Tageslicht",
+  "goal": "Bringt der Blue Academy eine lichtgeschützt verpackte Kristallprobe aus dem bezeichneten Abschnitt der Grotte.",
+  "play": "Beschaffung. Eine leere Hülle und eine freie Hand zum Verpacken sind diesmal ebenso willkommen wie Kraft gegen Käfer. Die gefundene Probe darf erst in Glassmere geöffnet werden. Ob die Glimmer Queen fällt, interessiert den Auftraggeber nicht.",
+  "ch": "Arbeit unter Tage",
+  "topic": "Andere Ziele auf bekanntem Grund",
+  "file": "07_DUNGEONS.md",
+  "op": false,
+  "families": [
+   "Beschaffung"
+  ]
+ },
+ {
+  "n": "D08",
+  "rk": "F",
+  "span": "Tag",
+  "team": "Gruppe",
+  "loc": "Singing Seam · Ebene 1",
+  "t": "Der eine helle Panzer",
+  "goal": "Erlegt den bereits gesichteten Prismenkäfer der ersten Gruppe und kehrt zurück.",
+  "play": "Einzeljagd. Nur für eine tatsächlich belegte Käfergruppe. Im anderen Fall kann dort ein Quarzschleim stehen. Selbst wenn am Ende noch ein Prismenkäfer wartet, ist der spätere nicht das bestellte Tier. Das frühe Ziel erlaubt einen kurzen entschlossenen Vorstoß.",
+  "ch": "Arbeit unter Tage",
+  "topic": "Andere Ziele auf bekanntem Grund",
+  "file": "07_DUNGEONS.md",
+  "op": false,
+  "families": [
+   "Jagd"
+  ]
+ },
+ {
+  "n": "D09",
+  "rk": "F",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "Thirteenth Gate · Ebene 1",
+  "t": "Drei Windungen zurück",
+  "goal": "Holt die namentlich markierte Tasche einer umgekehrten Expedition von der Muscheltreppe und bringt sie aus dem Tidenbereich.",
+  "play": "Bergung. Die Besitzer können den letzten sicheren Stand beschreiben. Entscheidet unterwegs, ob ihr beim Abstieg zu gründlich sucht und dabei den Rückweg unterschätzt. Die Tasche liegt an einem tatsächlich begangenen Abschnitt, kein neues Gewölbe ist nötig.",
+  "ch": "Arbeit unter Tage",
+  "topic": "Andere Ziele auf bekanntem Grund",
+  "file": "07_DUNGEONS.md",
+  "op": false,
+  "families": [
+   "Bergung"
+  ]
+ },
+ {
+  "n": "D10",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "Crayfish Vault · Ebene 1",
+  "t": "Vor dem ersten kalten Wasser",
+  "goal": "Bringt die Quellkundige zu ihrer Messstelle und schützt sie, bis sie dort die warme Probe entnommen hat.",
+  "play": "Geleit mit Wache. Eine vollständige Räumung ließe die Quelle kalt laufen. Das übliche stärkste Ergebnis einer Expedition würde ausgerechnet diese Arbeit vereiteln. Die Messstelle liegt vor dem letzten Kampf. Die Kundige gehört schon beim Eintritt zur Reisegruppe.",
+  "ch": "Arbeit unter Tage",
+  "topic": "Andere Ziele auf bekanntem Grund",
+  "file": "07_DUNGEONS.md",
+  "op": false,
+  "families": [
+   "Geleit",
+   "Halten und bewachen"
+  ]
+ },
+ {
+  "n": "D11",
+  "rk": "E",
+  "span": "Expedition",
+  "team": "Gruppe",
+  "loc": "Heartwell · Ebene 1",
+  "t": "Der eine Becher",
+  "goal": "Bringt nach eigener Räumung das klare Wasser der Wurzel in einem bereitgestellten Gefäß unverschüttet bis zum vereinbarten Treffpunkt bei First Sip.",
+  "play": "Räumung und Transport. Die Wurzel gibt nur einen Becher frei. Jetzt wird aus dem Rückweg die zweite Hälfte des Abenteuers. Wer trägt das Gefäß, wer hilft auf dem Weg, was bleibt dafür unten? Die Gilde bestellt beide Leistungen gemeinsam.",
+  "ch": "Arbeit unter Tage",
+  "topic": "Andere Ziele auf bekanntem Grund",
+  "file": "07_DUNGEONS.md",
+  "op": false,
+  "families": [
+   "Eine Dungeonetage räumen",
+   "Transport"
+  ]
+ },
+ {
+  "n": "D12",
+  "rk": "E",
+  "span": "Expedition",
+  "team": "Gruppe",
+  "loc": "Frozen Fold · Ebene 1",
+  "t": "Die Antwort vom Eis",
+  "goal": "Findet nach dem Sieg über den White Plough heraus, von welchem bekannten Abschnitt ein Ruf den Eingang am deutlichsten erreicht.",
+  "play": "Räumung und Feldversuch. Erst nach der Räumung gibt das Eis ein wahres Echo zurück. Vergleicht dieselbe kurze Rufprobe auf dem Rückweg. Der nächste Trupp braucht einen Ort, von dem aus er draußen um Hilfe bitten kann.",
+  "ch": "Arbeit unter Tage",
+  "topic": "Andere Ziele auf bekanntem Grund",
+  "file": "07_DUNGEONS.md",
+  "op": false,
+  "families": [
+   "Eine Dungeonetage räumen",
+   "Feldversuch und Bewährungsprobe"
+  ]
+ },
+ {
+  "n": "X01",
+  "rk": "F früh",
+  "span": "kurz",
+  "team": "solo",
+  "loc": "Miller’s Run",
+  "t": "Das verlorene Sieb",
+  "goal": "Besiege den einzelnen Flussschleim am Sieb und bringe das wieder freiliegende Sieb mit seinem Inhalt zurück.",
+  "play": "Jagd und Bergung. Das Wasser trägt den Fund unmittelbar nach dem Kampf fort. Sieh dich vor dem ersten Angriff nach einer guten Auffangstelle um oder bitte den Müller, weiter unten zu warten. Eine kleine Vorbereitung verändert einen sehr einfachen Kampf.",
+  "ch": "Verbundene Ziele und seltene Aufträge",
+  "topic": "Wenn der erste Erfolg die zweite Aufgabe verändert",
+  "file": "08_BESONDERE_AUFTRAEGE.md",
+  "op": false,
+  "families": [
+   "Jagd",
+   "Bergung"
+  ]
+ },
+ {
+  "n": "X02",
+  "rk": "F",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Pippin – Alderwatch",
+  "t": "Die Spur, die morgen noch hilft",
+  "goal": "Finde die Stelle, an der die Keiler einen Obsttransport aufgeschreckt haben, und bringe den nächsten Wagen auf einem geprüften Umweg zum Orchard Gate.",
+  "play": "Untersuchung und Geleit. Fußspuren am Weg sind billig. Erst der beladene Wagen zeigt, ob die Ausweichstrecke breit genug ist. Wenn die Händler die Stelle schon kennen, entfällt die Ermittlung und es bleibt gewöhnliches Geleit.",
+  "ch": "Verbundene Ziele und seltene Aufträge",
+  "topic": "Wenn der erste Erfolg die zweite Aufgabe verändert",
+  "file": "08_BESONDERE_AUFTRAEGE.md",
+  "op": false,
+  "families": [
+   "Ursachen untersuchen",
+   "Geleit"
+  ]
+ },
+ {
+  "n": "X03",
+  "rk": "F spät",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "Drowned Heel",
+  "t": "Das Wehr im falschen Takt",
+  "goal": "Kläre, warum ein besetztes Wehr die Tide verpasst, und stelle mit den Fischern einen vollständigen Fangzug wieder her.",
+  "play": "Untersuchung und Wiederherstellung. Eine verkantete Reihe Pfähle, falsch gedeutete Moorlichter bei Millwake oder eine Jagd der Wehrschlangen verlangen ganz verschiedene Eingriffe. Die nächste Tide ist die natürliche Gelegenheit, die eigene Erklärung zu widerlegen.",
+  "ch": "Verbundene Ziele und seltene Aufträge",
+  "topic": "Wenn der erste Erfolg die zweite Aufgabe verändert",
+  "file": "08_BESONDERE_AUFTRAEGE.md",
+  "op": false,
+  "families": [
+   "Ursachen untersuchen",
+   "Wieder in Betrieb nehmen"
+  ]
+ },
+ {
+  "n": "X04",
+  "rk": "F spät",
+  "span": "Etappen",
+  "team": "solo oder Gruppe",
+  "loc": "Glassmere – Singing Banks",
+  "t": "Ein Schatten für die Akademie",
+  "goal": "Findet den Abschnitt mit einem echten Wasserschatten und führt die Forscherin zu einer Stelle, von der aus sie ihn ungestört beobachten kann.",
+  "play": "Aufspüren und Geleit. Der bequemste Platz kann den Geist verscheuchen. Die Forscherin hat weniger Trittsicherheit als ihr und muss von dort aus etwas sehen können. Ein erschlagener Schatten lässt sich schlecht vorführen.",
+  "ch": "Verbundene Ziele und seltene Aufträge",
+  "topic": "Wenn der erste Erfolg die zweite Aufgabe verändert",
+  "file": "08_BESONDERE_AUFTRAEGE.md",
+  "op": false,
+  "families": [
+   "Aufspüren und verfolgen",
+   "Geleit"
+  ]
+ },
+ {
+  "n": "X05",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "Cairnwall – Blackstep",
+  "t": "Eine Zuflucht für die Besiegten",
+  "goal": "Befreit die eingeschlossenen Steinleute und bringt sie mit den von ihnen bereits festgesetzten Räubern getrennt nach Cairnwall.",
+  "play": "Rettung und Überstellung. Die Gefangenen haben sich selbst befreit und einen Teil der Bande überwältigt, sitzen aber noch im eingeschlossenen Lager fest. Verhandelt einen Abzug oder öffnet den Weg im Kampf. Die kurze Marschordnung auf dem Hinweg taugt für die Heimfahrt kaum.",
+  "ch": "Verbundene Ziele und seltene Aufträge",
+  "topic": "Wenn der erste Erfolg die zweite Aufgabe verändert",
+  "file": "08_BESONDERE_AUFTRAEGE.md",
+  "op": false,
+  "families": [
+   "Retten und evakuieren",
+   "Festsetzen und überstellen"
+  ]
+ },
+ {
+  "n": "X06",
+  "rk": "E",
+  "span": "Expedition",
+  "team": "Gruppe",
+  "loc": "Mossback Warrens",
+  "t": "Zurück unter die Palisade",
+  "goal": "Räumt die belegten beiden Ebenen derselben Expedition, bis der Moss Shaman besiegt ist, und bringt einen von ihm bewachten vermissten Kundschafter lebend heraus.",
+  "play": "Zweifache Räumung und Rettung. Der Palisade Chief oben ist für die Gruppe ein guter Maßstab für den eigenen Fortschritt. Der eigentliche Druck entsteht unten, weil nach dem Sieg noch jemand auf die Kräfte der Gruppe angewiesen ist. Nur sinnvoll, wenn alle drei Ziele gemeinsam erreichbar sind.",
+  "ch": "Verbundene Ziele und seltene Aufträge",
+  "topic": "Wenn der erste Erfolg die zweite Aufgabe verändert",
+  "file": "08_BESONDERE_AUFTRAEGE.md",
+  "op": false,
+  "families": [
+   "Eine Dungeonetage räumen",
+   "Retten und evakuieren"
+  ]
+ },
+ {
+  "n": "X07",
+  "rk": "E",
+  "span": "Expedition",
+  "team": "Gruppe",
+  "loc": "Furnace Roots – Deep Grate",
+  "t": "Der kalte Ofen zieht wieder",
+  "goal": "Räumt Nine Furnaces und nutzt den wieder einsetzenden Luftzug, um den bezeichneten stillgelegten Werkofen von Deep Grate erstmals wieder arbeiten zu lassen.",
+  "play": "Räumung und Wiederherstellung. Die Werkleute können die Probe nur vorbereiten, solange die Gruppe unterwegs ist. Wie verständigt ihr euch über den Augenblick, in dem der ungenutzte Kamin klare Luft ausstößt? Die angenommene Verbindung zu genau diesem Ofen ist eine Kanonoption.",
+  "ch": "Verbundene Ziele und seltene Aufträge",
+  "topic": "Wenn der erste Erfolg die zweite Aufgabe verändert",
+  "file": "08_BESONDERE_AUFTRAEGE.md",
+  "op": true,
+  "families": [
+   "Eine Dungeonetage räumen",
+   "Wieder in Betrieb nehmen"
+  ]
+ },
+ {
+  "n": "X08",
+  "rk": "E hoch",
+  "span": "Expedition",
+  "team": "Gruppe",
+  "loc": "Whale Roads – Sounding",
+  "t": "Die Fahrt mit der leeren Lampe",
+  "goal": "Bergt die abgetriebene Leuchte eines Küstenschiffs, richtet sie als Landzeichen auf und geleitet das beschädigte Schiff in die vereinbarte Bucht.",
+  "play": "Bergung, Wiederherstellung und Geleit. Wer die kostbare Leuchte direkt nach Hause bringt, lässt dem Schiff die dunkelste Strecke. Wer sie auf der ersten Klippe aufstellt, muss prüfen, ob sie auch beim letzten Kurswechsel sichtbar bleibt. Ein weißer Bär am warmen Atemloch kann die beste Stelle sperren.",
+  "ch": "Verbundene Ziele und seltene Aufträge",
+  "topic": "Wenn der erste Erfolg die zweite Aufgabe verändert",
+  "file": "08_BESONDERE_AUFTRAEGE.md",
+  "op": false,
+  "families": [
+   "Bergung",
+   "Wieder in Betrieb nehmen",
+   "Geleit"
+  ]
+ },
+ {
+  "n": "X09",
+  "rk": "F früh",
+  "span": "kurz",
+  "team": "solo",
+  "loc": "Alderwatch",
+  "t": "Die Jagd von der falschen Seite",
+  "goal": "Spiele für die Gilde den vermissten Wanderer. Erreiche eine der vereinbarten Stationen außerhalb des Übungshofs, bevor der Suchtrupp dich eindeutig erkennt.",
+  "play": "Erprobung mit vertauschten Rollen. Die Gilde will wissen, ob ihre Schüler einer Person folgen können, die nicht kooperiert. Auf dem offenen Platz sehen sie dich leicht, im Gedränge behindern dich dieselben Leute wie sie. Kein festes Ergebnis zugunsten der Schüler.",
+  "ch": "Verbundene Ziele und seltene Aufträge",
+  "topic": "Einzelstücke",
+  "file": "08_BESONDERE_AUFTRAEGE.md",
+  "op": false,
+  "families": [
+   "Feldversuch und Bewährungsprobe"
+  ]
+ },
+ {
+  "n": "X10",
+  "rk": "F",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Upper Ferry",
+  "t": "Eine Karte für die Rückfahrt",
+  "goal": "Sorge dafür, dass ein ortsfremder Steuermann das Boot allein anhand deiner vorher vorbereiteten Zeichen ans Ostufer zurückbringt.",
+  "play": "Kartierung als praktische Probe. Während der Rückfahrt darf der Kartenzeichner zur Sicherheit eingreifen. Dann muss er herausfinden, an welcher Stelle seine Zeichen versagten. Wer mit dem Finger eine Stunde lang den Kurs angibt, weiß noch immer nicht, ob die Karte etwas taugt.",
+  "ch": "Verbundene Ziele und seltene Aufträge",
+  "topic": "Einzelstücke",
+  "file": "08_BESONDERE_AUFTRAEGE.md",
+  "op": false,
+  "families": [
+   "Wege und Flächen kartieren",
+   "Feldversuch und Bewährungsprobe"
+  ]
+ },
+ {
+  "n": "X11",
+  "rk": "F spät",
+  "span": "Etappen",
+  "team": "solo oder Gruppe",
+  "loc": "Clay Choir",
+  "t": "Die ungeschriebene Botschaft",
+  "goal": "Überbringt einen noch weichen Toneid nach Kilnvoice, ohne dass er unterwegs einen weiteren Abdruck erhält. Am Ziel muss der Schreiber noch hineinprägen können.",
+  "play": "Transport. Trocknen löst die eine Hälfte und zerstört die andere. Eine frei schwingende Aufhängung, eine kühle Hülle oder ein vorsichtiger Marsch mit häufigem Wechsel sind drei ganz verschiedene Unternehmungen. Ofenkröten sind nur eine mögliche Störung.",
+  "ch": "Verbundene Ziele und seltene Aufträge",
+  "topic": "Einzelstücke",
+  "file": "08_BESONDERE_AUFTRAEGE.md",
+  "op": false,
+  "families": [
+   "Transport"
+  ]
+ },
+ {
+  "n": "X12",
+  "rk": "F spät",
+  "span": "Tag",
+  "team": "Gruppe",
+  "loc": "Fork Marsh",
+  "t": "Schichtwechsel für zwei Ufer",
+  "goal": "Wechselt die an beiden Fluttoren festsitzenden Wärter ab, ohne eines der Tore unbesetzt zu lassen.",
+  "play": "Geleit und Wache. Ein einziges Boot reicht, sofern jemand aus der Gruppe zeitweise einen Posten übernimmt. Unter dem geschlossenen Tor trommeln Geister. Wer zuerst sämtliche alten Wärter abholt, hat die Aufgabe bereits verfehlt.",
+  "ch": "Verbundene Ziele und seltene Aufträge",
+  "topic": "Einzelstücke",
+  "file": "08_BESONDERE_AUFTRAEGE.md",
+  "op": false,
+  "families": [
+   "Geleit",
+   "Halten und bewachen"
+  ]
+ },
+ {
+  "n": "X13",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "Gorse Crown",
+  "t": "Ein Greif im eigenen Schatten",
+  "goal": "Bringt einen im Schatten eines Kammgreifs festgehaltenen Wanderer vor Sonnenuntergang aus dessen Reichweite, ohne den Greif zu töten.",
+  "play": "Rettung als bewegliches Rätsel. In dieser Kanonoption hält nur der zusammenhängende Schatten fest. Die Gruppe kann das Tier zum Auffliegen bewegen, zusätzliches Licht an den Boden bringen oder einen Moment abwarten, in dem die Kuppe den Schatten abschneidet. Ein blinder Angriff könnte die einzige sichere Gelegenheit kosten.",
+  "ch": "Verbundene Ziele und seltene Aufträge",
+  "topic": "Einzelstücke",
+  "file": "08_BESONDERE_AUFTRAEGE.md",
+  "op": true,
+  "families": [
+   "Retten und evakuieren"
+  ]
+ },
+ {
+  "n": "X14",
+  "rk": "E",
+  "span": "Expedition",
+  "team": "Gruppe",
+  "loc": "The Waterglass",
+  "t": "Der Weg trägt euch",
+  "goal": "Führt eine Last auf dem Rücken eines bergauf wandernden Geröllwächters bis zu einer hoch gelegenen Arbeitsstelle und nehmt sie dort wieder ab. Das Wesen muss frei bleiben.",
+  "play": "Feldversuch und Transport. Die Auftraggeber möchten wissen, ob der Wächter freiwillig eine Last duldet. Der Weg der Gruppe verläuft neben dem Tier, nie ganz in seinem Tempo. Wenn es innehält, kann man Gewicht abnehmen. Dass der Wächter sich überhaupt darauf einlässt, ist eine Kanonoption.",
+  "ch": "Verbundene Ziele und seltene Aufträge",
+  "topic": "Einzelstücke",
+  "file": "08_BESONDERE_AUFTRAEGE.md",
+  "op": true,
+  "families": [
+   "Feldversuch und Bewährungsprobe",
+   "Transport"
+  ]
+ },
+ {
+  "n": "X15",
+  "rk": "E",
+  "span": "Expedition",
+  "team": "Gruppe",
+  "loc": "Heartwell",
+  "t": "Ein Becher bergauf",
+  "goal": "Leitet eine einzelne Gabe der Wurzel nach der Räumung lebend bis zu einem vertrocknenden Ahnenspross bei First Sip, ohne das Wasser von seiner Wurzel zu trennen.",
+  "play": "Bergung in umgekehrter Richtung. Als Kanonoption bleibt die Gabe nur wirksam, solange sie an lebendem Holz haftet. Bringt den Spross hinein, bittet die Quellhüter um eine Kette bewurzelter Stecklinge oder lasst zwei Pflanzen an Ort und Stelle zusammenwachsen. Der Becher aus II-D11 wäre hier die falsche Ausrüstung.",
+  "ch": "Verbundene Ziele und seltene Aufträge",
+  "topic": "Einzelstücke",
+  "file": "08_BESONDERE_AUFTRAEGE.md",
+  "op": true,
+  "families": [
+   "Eine Dungeonetage räumen",
+   "Transport"
+  ]
+ },
+ {
+  "n": "X16",
+  "rk": "E hoch",
+  "span": "Expedition",
+  "team": "Gruppe",
+  "loc": "Branching Ice – Rimewall",
+  "t": "Das Rennen gegen das eigene Echo",
+  "goal": "Übermittelt eine vereinbarte Warnung von einer Talseite zur anderen, ehe ein verspätetes magisches Echo dort das alte Entwarnungszeichen wiederholt.",
+  "play": "Botenlauf mit einer Kanonoption. Das Echo kehrt mit der nächsten Erwärmung zurück. Reicht die Nachricht entlang der Höhen weiter, benutzt sichtbare Zeichen oder vertraut einem einzigen schnellen Läufer mit der kürzesten Route. Die Gilde braucht diesmal eine Antwort vom anderen Hang. Ein lauter Ruf allein beweist keine Verständigung.",
+  "ch": "Verbundene Ziele und seltene Aufträge",
+  "topic": "Einzelstücke",
+  "file": "08_BESONDERE_AUFTRAEGE.md",
+  "op": true,
+  "families": [
+   "Transport"
+  ]
+ },
+ {
+  "n": "B01",
+  "rk": "F",
+  "span": "kurz",
+  "team": "solo",
+  "loc": "Plover Reach",
+  "t": "Die Spur am anderen Ende",
+  "goal": "Bringe einer neuen Schnitterin bei, einen aktiven Ährenschleim von einer verlassenen Fraßspur zu unterscheiden. Sie soll anschließend allein einen zweiten befallenen Streifen erkennen.",
+  "play": "Zeige ihr den Unterschied am ersten Feld. Wähle für den Versuch eine Stelle, die du selbst überprüft hast. Sie soll vom Rand aus die richtige Stelle zeigen, ohne sich dem Tier zu nähern.",
+  "ch": "Wofür die Gilde einen Namen sucht",
+  "topic": "Ausbilden",
+  "file": "09_VERTRAUEN.md",
+  "op": false,
+  "families": [
+   "Ausbilden"
+  ]
+ },
+ {
+  "n": "B02",
+  "rk": "F spät",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Ashbridge March",
+  "t": "Der erste eigene Sieg",
+  "goal": "Begleite einen freiwilligen Gildenneuling, bis er unter deiner Aufsicht seinen ersten einzelnen Ährenschleim in Plover Reach selbst besiegt hat.",
+  "play": "Wählt zusammen einen überschaubaren Gegner. Der Neuling entscheidet selbst, ob er antritt. Du darfst eingreifen, wenn es ernst wird. Dann habt ihr ihn geschützt, seinen eigenständigen Sieg könnt ihr an einem anderen Tag versuchen.",
+  "ch": "Wofür die Gilde einen Namen sucht",
+  "topic": "Ausbilden",
+  "file": "09_VERTRAUEN.md",
+  "op": false,
+  "families": [
+   "Ausbilden"
+  ]
+ },
+ {
+  "n": "B03",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "Gruppe",
+  "loc": "Scarp Hold",
+  "t": "Diesmal führt die andere",
+  "goal": "Befähigt eine bereits kampferfahrene F-Gruppe, den nächsten zugänglichen Abschnitt unter eigener Leitung zu bewältigen und geordnet zum Eingang zurückzukehren.",
+  "play": "Besprecht am Tor, woran die neue Leiterin Käfer in der zweiten Reihe erkennt und wann sie umkehrt. Begleitet sie als Reserve. Eine von euch übernommene Räumung würde den gewünschten Führungsversuch abbrechen. E beschreibt die gewünschte Erfahrung der Ausbilder, die Ebene bleibt F.",
+  "ch": "Wofür die Gilde einen Namen sucht",
+  "topic": "Ausbilden",
+  "file": "09_VERTRAUEN.md",
+  "op": false,
+  "families": [
+   "Ausbilden"
+  ]
+ },
+ {
+  "n": "B04",
+  "rk": "E",
+  "span": "Expedition",
+  "team": "Gruppe",
+  "loc": "Fence End",
+  "t": "Ein Winter ohne uns",
+  "goal": "Bildet eine örtliche Mannschaft aus, die bei schlechter Sicht einen verirrten Träger vom Rand des Gletschers nach Fence End holen kann.",
+  "play": "Wählt einen Probelauf mit einem freiwilligen Darsteller und wechselt die Führung für den Rückweg. Der entscheidende Moment kommt, wenn die Helfer selbst eine zu gefährliche Rinne erkennen und einen anderen Zugang finden. Bei einem echten Wurmfund wird die Übung abgebrochen.",
+  "ch": "Wofür die Gilde einen Namen sucht",
+  "topic": "Ausbilden",
+  "file": "09_VERTRAUEN.md",
+  "op": false,
+  "families": [
+   "Ausbilden"
+  ]
+ },
+ {
+  "n": "B05",
+  "rk": "F",
+  "span": "kurz",
+  "team": "solo",
+  "loc": "Charterford",
+  "t": "Platz auf dem letzten Floß",
+  "goal": "Sichere für zwei gestrandete Heiler samt Gepäck die Zustimmung des Floßmeisters zur Mitfahrt an diesem Abend.",
+  "play": "Finde Platz, indem du den Besitzer leerer Fässer zu einer späteren Sendung bewegst, oder nutze den angebotenen Tausch gegen einen Heilbesuch. Wer die Heiler selbst ans andere Ufer führt, hat eine andere Lösung für ihre Not gefunden, aber noch keinen Platz auf der Fernfahrt.",
+  "ch": "Wofür die Gilde einen Namen sucht",
+  "topic": "Eine Vereinbarung erwirken",
+  "file": "09_VERTRAUEN.md",
+  "op": false,
+  "families": [
+   "Eine Vereinbarung erwirken"
+  ]
+ },
+ {
+  "n": "B06",
+  "rk": "F spät",
+  "span": "Tag",
+  "team": "solo",
+  "loc": "Root Ladder",
+  "t": "Einmal durch die Wurzeln",
+  "goal": "Erwirke für einen zu breiten Packzug ein gemeinsames Durchlassfenster bei Seilpflegern und Hütern des Wildwechsels.",
+  "play": "Beweise vor Ort, wie weit sich die Lasten verkleinern lassen. Der eine Teil der Strecke steht nur bei Tageslicht offen, der andere braucht Ruhe in der Dämmerung. Zwei widersprüchliche Zusagen helfen dem Zug nicht.",
+  "ch": "Wofür die Gilde einen Namen sucht",
+  "topic": "Eine Vereinbarung erwirken",
+  "file": "09_VERTRAUEN.md",
+  "op": false,
+  "families": [
+   "Eine Vereinbarung erwirken"
+  ]
+ },
+ {
+  "n": "B07",
+  "rk": "E",
+  "span": "Etappen",
+  "team": "solo oder Gruppe",
+  "loc": "Open Palm – Deep Grate",
+  "t": "Gastrecht für die Rückkehrer",
+  "goal": "Gewinnt in beiden Orten verbindliche Aufnahme für eine erschöpfte Gruppe, die auf dem Rückweg die Gastgeber wechseln muss.",
+  "play": "Eine Werkstatt kann Wärme anbieten, das andere Haus Tragehilfe. Vereinbart den Wechsel dort, wo beide Dienste tatsächlich zusammenpassen. Als Unterhändler könnt ihr eure früheren Kontakte nutzen oder mit einer gemeinsamen Ortsbegehung Vertrauen gewinnen.",
+  "ch": "Wofür die Gilde einen Namen sucht",
+  "topic": "Eine Vereinbarung erwirken",
+  "file": "09_VERTRAUEN.md",
+  "op": false,
+  "families": [
+   "Eine Vereinbarung erwirken"
+  ]
+ },
+ {
+  "n": "B08",
+  "rk": "E",
+  "span": "Expedition",
+  "team": "Gruppe",
+  "loc": "Peltwater – Thornheart",
+  "t": "Die sichere Übergabe",
+  "goal": "Handelt für zwei verfeindete Reisegesellschaften einen Austausch ihrer festgehaltenen Gefährten aus und begleitet den vereinbarten Austausch bis zur Freilassung.",
+  "play": "Beide Seiten wählen vielleicht denselben neutralen Ort, aber verschiedene Zeiten. Holt die nötigen Zusagen auf dem Salzpfad ein, bietet getrennte Anmärsche oder nacheinander erfolgende Übergaben an. Nur freiwillige Zugeständnisse tragen. Die Freigelassenen bestimmen ihren weiteren Weg selbst.",
+  "ch": "Wofür die Gilde einen Namen sucht",
+  "topic": "Eine Vereinbarung erwirken",
+  "file": "09_VERTRAUEN.md",
+  "op": false,
+  "families": [
+   "Eine Vereinbarung erwirken",
+   "Retten und evakuieren"
+  ]
+ },
+ {
+  "n": "B09",
+  "rk": "F früh",
+  "span": "kurz",
+  "team": "solo",
+  "loc": "Alderwatch",
+  "t": "Vor dem zweiten Läuten",
+  "goal": "Gewinne für die Fassbinder den Botenlauf vom Hoop House zum Orchard Gate mit einem rollenden Reifen.",
+  "play": "Wer ihn durch enge Gassen führt, spart Weg und riskiert, ihn an einer Ecke zu verlieren. Auf dem Marktweg läuft er gleichmäßiger. Ein fallengelassener Reifen darf aufgehoben werden. Die anderen Läufer warten darauf nicht.",
+  "ch": "Wofür die Gilde einen Namen sucht",
+  "topic": "Einen Wettstreit gewinnen",
+  "file": "09_VERTRAUEN.md",
+  "op": false,
+  "families": [
+   "Einen Wettstreit gewinnen"
+  ]
+ },
+ {
+  "n": "B10",
+  "rk": "F spät",
+  "span": "Tag",
+  "team": "solo oder Gruppe",
+  "loc": "Rookfair",
+  "t": "Die offene Bahn",
+  "goal": "Erringt für den Stall den ersten Platz beim Hindernisritt mit wechselnden Pferden.",
+  "play": "Jeder Reiter muss einen Abschnitt auf dem Pferd eines Konkurrenten bestreiten. Die temperamentvollste Wahl beim ersten Lauf kann dem Rivalen die zweite Hälfte gewinnen. Als Variante könnten Zweierteams einen Teil der Strecke laufend mit dem Tier an der Hand übernehmen.",
+  "ch": "Wofür die Gilde einen Namen sucht",
+  "topic": "Einen Wettstreit gewinnen",
+  "file": "09_VERTRAUEN.md",
+  "op": false,
+  "families": [
+   "Einen Wettstreit gewinnen"
+  ]
+ },
+ {
+  "n": "B11",
+  "rk": "E",
+  "span": "Tag",
+  "team": "Gruppe",
+  "loc": "Crownheart",
+  "t": "Die Fahne der Gastmannschaft",
+  "goal": "Tragt für eine eingeladene Gildengruppe bei den Red Lists das gegnerische Tuch über die eigene Linie, bevor die andere Seite dasselbe schafft.",
+  "play": "Ein vereinbarter sportlicher Wettkampf mit klarer Aufgabe. Der schnellste Läufer braucht jemanden, der die eigene Linie verteidigt. Man kann den stärksten Gegner im Zweikampf bezwingen und währenddessen das Spiel verlieren. Die Teilnahme an einem solchen Gruppenspiel ist eine Kanonoption.",
+  "ch": "Wofür die Gilde einen Namen sucht",
+  "topic": "Einen Wettstreit gewinnen",
+  "file": "09_VERTRAUEN.md",
+  "op": true,
+  "families": [
+   "Einen Wettstreit gewinnen"
+  ]
+ },
+ {
+  "n": "B12",
+  "rk": "E",
+  "span": "Expedition",
+  "team": "Gruppe",
+  "loc": "Spring Hills – Glassmere",
+  "t": "Das Recht der ersten Probe",
+  "goal": "Gewinnt für eine kleine Schleiferei den offenen Wettlauf um die erste fachlich brauchbare Probe eines freigegebenen Schürftages.",
+  "play": "Alle starten mit derselben Herkunftsvorgabe. Entscheidet zwischen dem näheren, schon überlaufenen Platz und einer entlegenen Ader bei The Waterglass. Dort können Geröllwächter stehen. Der Rückweg zur gemeinsamen Begutachtung in Glassmere gehört mit zum Rennen.",
+  "ch": "Wofür die Gilde einen Namen sucht",
+  "topic": "Einen Wettstreit gewinnen",
+  "file": "09_VERTRAUEN.md",
+  "op": false,
+  "families": [
+   "Einen Wettstreit gewinnen"
+  ]
+ }
+];
+const el=id=>document.getElementById(id), form=document.querySelector('form'), marks=new Set(), expanded=new Set();
+let only=false, options=false;
+form.onsubmit=e=>e.preventDefault();
+for(const name of new Set(data.flatMap(d=>d.families)))el('topic').add(new Option(name,name));
+function draw(){
+ const [q,r,f,s,t]=[...form.elements].map(x=>x.value);
+ const words=q.toLocaleLowerCase('de').trim().split(/\s+/);
+ const shown=data.filter(d=>(!only||marks.has(d.n))&&(!options||d.op)&&d.rk.startsWith(r)&&(!f||d.families.includes(f))&&(!s||s===d.span)&&(t==='fest'?d.team==='Gruppe':d.team.includes(t))&&words.every(w=>['II-'+d.n,d.t,d.ch,d.loc,d.goal,d.play,d.topic,...d.families].join(' ').toLocaleLowerCase('de').includes(w)));
+ el('count').textContent=shown.length+' von '+data.length+' Aufträgen';
+ el('fav').textContent='Meine Sterne ('+marks.size+')';
+ el('fav').setAttribute('aria-pressed',String(only));el('options').setAttribute('aria-pressed',String(options));
+ el('empty').hidden=shown.length>0;
+ el('download').disabled=!marks.size;
+ el('list').innerHTML=shown.map(d=>'<article id="II-'+d.n+'"><div><small><a href="#II-'+d.n+'">II-'+d.n+'</a> · '+d.families.join(' + ')+'</small><button aria-label="II-'+d.n+' merken" aria-pressed="'+marks.has(d.n)+'" data-pick="'+d.n+'">'+(marks.has(d.n)?'★':'☆')+'</button></div><h2>'+d.t+'</h2><em>'+[d.rk,d.span,d.team,d.loc].join(' · ')+(d.op?' · <b>Kanonoption</b>':'')+'</em><p>'+d.goal+'</p><details data-n="'+d.n+'" '+(expanded.has(d.n)?'open':'')+'><summary>Spielidee</summary><p>'+d.play+'</p></details></article>').join('');
+}
+form.oninput=draw;
+el('list').addEventListener('toggle',e=>{if(e.target.isConnected){if(e.target.open)expanded.add(e.target.dataset.n);else expanded.delete(e.target.dataset.n)}},true);
+el('list').onclick=e=>{
+ const n=e.target.dataset.pick;
+ if(!n)return;
+ if(marks.has(n))marks.delete(n);else marks.add(n);
+ draw();(document.querySelector('[data-pick="'+n+'"]')||el('fav')).focus({preventScroll:true});
+};
+el('fav').onclick=()=>{only=!only;draw()};
+el('options').onclick=()=>{options=!options;draw()};
+el('clear').onclick=()=>{only=options=false;form.reset();draw()};
+el('download').onclick=()=>{
+ const body=data.filter(d=>marks.has(d.n)).map(d=>'II-'+d.n+' · '+d.t+'\n'+[d.families.join(' + '),d.rk,d.span,d.team,d.loc].join(' · ')+'\n\n'+d.goal+'\n\n'+d.play).join('\n\n———\n\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Avereth · Das Leben eines Abenteurers · Forschung II\n\n'+body],{type:'text/plain;charset=utf-8'}));a.download='Avereth-Auftraege.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+draw();
+if(location.hash)el(location.hash.slice(1))?.scrollIntoView();
+</script>
+</html>

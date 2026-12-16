@@ -31,7 +31,8 @@ Nach den Entscheidungen E-1, E-2, E-4 (übernommen), E-3 (verworfen) und E-5 (zu
 4. **Streaming** ist in den Narrator-Presets eingeschaltet. Leitfaden für den nächsten persönlichen Featherless-Test
    in 07 §6.
 5. **Prüfung:** `test:current` 5045/5045. Replay und modernes Korpus sind zeilengleich mit dem reinen .300. Mit
-   Atlas III und der Questarchitektur gibt es keine Textkonflikte.
+   Atlas III, der Questarchitektur und dem neuen .301 gibt es keine Textkonflikte. Auf .301 bringt das Experiment
+   keine neuen Fehlschläge; .301 hat aber schon selbst 19 Fehlschläge in Reise-Replays (07 §7).
 
 **Übernahmeempfehlung:** übernehmen:
 - Streaming

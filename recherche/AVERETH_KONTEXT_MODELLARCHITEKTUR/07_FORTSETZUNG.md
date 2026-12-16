@@ -243,9 +243,14 @@ Geprüft auf dem Endstand `c1a49aee` (Experiment + .300 bis `0d86a074`) und zum 
 | modernes Replay-Korpus (`tools/replay/modern.mjs`) | 298 Fälle, 40 offen (nur Prompts) | **identisch** |
 | `test:history` | 27/30 (drei bekannte historische Fälle) | wie zuvor auf .300 |
 | Dreiwege-Vergleich (`git merge-tree`) mit `experiment/299-living-stage` (`5f7e3048`) und `experiment/quest-architecture` (`11075d98`) | keine Textkonflikte | – |
+| Gegenprobe mit dem während der Arbeit erschienenen Produktstand **.301** (`c5ba68ec`, Bühne + Atlas II/III + .300): Probezusammenführung nur in einer Wegwerf-Arbeitskopie, `npm test` | 5066 / 5085, **19 Fehlschläge** | reines .301: 5051 / 5070, **dieselben 19 Fehlschläge** |
 
 Die drei Replay-Fehler und drei historischen Fehler bestehen unverändert auf .300 und sind nicht Teil dieses
-Auftrags. Keine Live-Fahrt in SillyTavern: Das Streaming ist eine bestehende Produktfunktion. Die Rollenprüfung ist
+Auftrags. Mit .301 gibt es keinen Textkonflikt (gemeinsame Datei `index.js`, automatisch zusammengeführt). Die 15
+zusätzlichen Tests des Experiments bestehen dort alle. Die 19 Fehlschläge in `test:current` stammen aus .301 selbst:
+Reise- und Weg-Replays, u. a. `mechnt_waytime`, `naturtest_chains`, `naturtest_travel`, `nutzertest_desk_way` und
+`nutzertest_dungeon_gate`. Sie treten auf dem reinen .301 identisch auf; dessen Bericht nennt nur gezielte Tests.
+**Hinweis an den .301-Strang.** Der Experimentbranch selbst bleibt auf dem geprüften .300-Stand. Keine Live-Fahrt in SillyTavern: Das Streaming ist eine bestehende Produktfunktion. Die Rollenprüfung ist
 statisch und über die Funktionen getestet; der Streaming-Lauf gehört in den persönlichen Test (6.1).
 
 ## 8. Kosten
@@ -264,6 +269,7 @@ Jeder Aufruf wurde vorher mit seinen Höchstkosten reserviert (Preisgrenze aus a
 | Parallelthema | Stand | Bezug |
 |---|---|---|
 | Korrekturpatch .300 (`experiment/211-openrouter-helper-single-runner`, `0d86a074`) | vollständig enthalten | keine Überschneidung mit den Experimentdateien; volle Tests grün |
+| Produktstand .301 (`c5ba68ec`, gleicher Branch, erschien zum Ende dieser Arbeit) | nicht enthalten, Probe ohne Konflikt | keine neuen Fehlschläge durch das Experiment; die 19 Fehlschläge von .301 bestehen auch ohne es (§7) |
 | Lebendige Spielbühne / Atlas III (`experiment/299-living-stage`, `5f7e3048`) | keine Textkonflikte | gemeinsame Datei nur `index.js` (3 Zeilen der Bühne). Der Atlas-III-Hinweis zu „optionalen Erzählerverträgen“ ist erledigt, denn der situative Vertrag ist entfernt. Haltminute und Ausschluss nachfolgender Schritte stehen damit unverändert im vollen Vertrag |
 | Questarchitektur (`experiment/quest-architecture`, `11075d98`) | keine Textkonflikte | – |
 | AP-20 Personen mehrfach im Engine-Block | offen | gehört dem Korrekturstrom (F2 Punkt 3) |

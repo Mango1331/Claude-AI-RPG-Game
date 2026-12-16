@@ -2,6 +2,9 @@
 
 [Bericht](README.md) · [07 Komplexitätsabbau](07_KOMPLEXITAETSABBAU.md) · [09 Stufenplan](09_STUFENPLAN.md)
 
+> **Stand 17.12.2026:** Nach dem GPT-Gegenreview fasst [11 Fachplan §10](11_FACHPLAN_IMPLEMENTIERUNG.md#10--entscheidungen-aufgabe-8)
+> H1–H22 zusammen. Offen sind nur noch HF1–HF7; dieses Kapitel bleibt als Begründung.
+
 **Kurzfassung**
 
 - 22 Entscheidungen H1–H22 in fünf Gruppen. Jede hat Optionen, eine Empfehlung mit Begründung und die Stufe, für die sie

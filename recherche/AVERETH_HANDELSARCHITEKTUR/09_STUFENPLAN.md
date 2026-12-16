@@ -2,6 +2,10 @@
 
 [Bericht](README.md) · [08 Nutzerentscheidungen](08_NUTZERENTSCHEIDUNGEN.md) · [10 Prüfung](10_PRUEFUNG.md)
 
+> **Stand 17.12.2026:** Für die Umsetzung gilt der Stufenplan in [11 Fachplan §7](11_FACHPLAN_IMPLEMENTIERUNG.md#7--stufenplan-mit-abbau-alter-handelslogik-aufgabe-1).
+> Er weicht hier ab: kein Parallelbetrieb (Spielstandsregel), Überschreiben schon in Stufe 1, Folgelauf verkleinert auf
+> etwa 390 Aufrufe ([11 §1.3](11_FACHPLAN_IMPLEMENTIERUNG.md#13-korrekturen-am-eigenen-bericht)).
+
 **Kurzfassung**
 
 - Fünf Stufen plus ein bezahlter Folgelauf. Jede Stufe ist einzeln lauffähig, hat eigene Abnahme- und Abbruchkriterien

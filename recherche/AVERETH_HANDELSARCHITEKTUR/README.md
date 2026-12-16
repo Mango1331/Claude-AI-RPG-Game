@@ -3,6 +3,10 @@
 **Forschungsbericht · 16.12.2026 · Basis A0 .301 (`experiment/211-openrouter-helper-single-runner` @ `c5ba68ec`).**
 Der seither erschienene Build .302 (`8a79798b`) ändert am Handel nichts.
 **Experimentierbranch:** `experiment/trade-architecture` @ `e3399c5f` (Prototyp, nicht integriert).
+**Fachplan (17.12.2026):** [11 Fachplan Implementierung](11_FACHPLAN_IMPLEMENTIERUNG.md) setzt den GPT-Gegenreview
+([10 §6](10_PRUEFUNG.md#6--unabhängiger-gpt-gegenreview-1617122026)) in einen umsetzbaren Stufenplan auf Basis A0 .302 um
+und fasst H1–H22 zu sieben Entscheidungen HF1–HF7 zusammen. Für Implementierungsaufträge gilt Kapitel 11; die Kapitel
+01–10 bleiben die Forschungsgrundlage.
 
 Keine bezahlten Modellaufrufe, keine Integration in den Produktbranch, keine Anpassung historischer Tests, keine
 Kanonänderung. Dies ist eine Forschungs- und Experimentierphase, keine Freigabe zur produktiven Umstrukturierung. Alle
@@ -102,7 +106,8 @@ Die Pflichtteile 1–9 des Auftrags entsprechen den Kapiteln 01–09.
 | [07 Komplexitätsabbau](07_KOMPLEXITAETSABBAU.md) | Abbau je Stufe mit Code-Spannen, Prompts, Wortmuster, Tests, Bilanz |
 | [08 Nutzerentscheidungen](08_NUTZERENTSCHEIDUNGEN.md) | H1–H22 mit Optionen und Empfehlung, Bedarf je Stufe, Zuordnung zu U1–U12 |
 | [09 Stufenplan](09_STUFENPLAN.md) | Stufen 0–4, Gates, Rückfälle, Folgelauf X-live, Abstimmung mit anderen Vorhaben |
-| [10 Prüfung](10_PRUEFUNG.md) | adversariale Prüfung dieses Berichts gegen Code und Daten |
+| [10 Prüfung](10_PRUEFUNG.md) | adversariale Prüfung dieses Berichts gegen Code und Daten; §6 unabhängiger GPT-Gegenreview |
+| [11 Fachplan Implementierung](11_FACHPLAN_IMPLEMENTIERUNG.md) | implementierungsreifer Plan nach GPT-Gegenreview: Übernahme und Abweichungen, Regeln, Lösung der Problemfelder, Rückfall, Kampfschnittstelle, Ausrüstungsvorbereitung, Stufen mit Abbau, OpenRouter-Vergleich, Tests, Entscheidungen HF1–HF7 |
 | [analyse/](analyse/) | Arbeitsnotizen: Bestandsaufnahme R1–R8, Varianten und Bewertungen, Synthese, Experimentnotizen, Neubewertung |
 | [prototyp/](prototyp/) | Dokumente des Experiments: Ergebnisse, Kritik, Messung, Aufbau (Kopie vom Experimentierbranch) |
 | [daten/](daten/) | maschinenlesbare Ergebnisse: Fehler- und Fallmatrix, Aufrufe, Korpusauswertungen, Metriken, Testbasis |

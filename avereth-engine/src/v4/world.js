@@ -145,7 +145,13 @@ export function endClass(rule, why = '') {
     return 'unconfirmed';
 }
 
-export function firewallContext(s, content, chronicle = null, excludedFoes = []) {
+/** Kampfregie: this turn's booked grants and objects, with the names of the untold local fight ends' grants added. */
+function untoldBooked(booked, engineObjects, untold) {
+    const names = untold.length ? engineObjects.filter((x) => untold.includes(x.id)).map((x) => x.name) : [];
+    return { ...booked, ...(names.length ? { grants: [...new Set([...(booked.grants || []), ...names])] } : {}), engineObjects };
+}
+
+export function firewallContext(s, content, chronicle = null, excludedFoes = [], untold = []) {
     const o = s.last?.outcome || {};
     const guildish = (id) => {
         const e = s.entities[id];
@@ -182,7 +188,9 @@ export function firewallContext(s, content, chronicle = null, excludedFoes = [])
         establishedBoardFact: d => truth(s, d.s, normPredicate(d.p)).some(f=>normText(String(f.o)) === normText(String(d.o))),
         // .281 Etappe 12 Teil C (D1a): a contract v2 is known as such (the firewall leaves its failure to the engine, N12)
         contracts: contracts(s).map((q) => ({ id: q.id, title: q.title, payout_gold: q.payout_gold ?? null, client: q.client || null, status: q.status, ...(q.terms_v ? { terms_v: q.terms_v } : {}) })),
-        booked: { ...(o.booked || { registration: false, grants: [], turnIns: [], accepted: [] }), engineObjects: engineGrants(s) },
+        // Kampfregie: the names of what untold local fight ends granted count as handed over this turn as well (firewall.js
+        // granted: the same refusal as the narrated path's own fight end, by outcome.booked.grants)
+        booked: untoldBooked(o.booked || { registration: false, grants: [], turnIns: [], accepted: [] }, engineGrants(s, untold), untold),
         // Fachplan Reise/Ort/Szene §6.1 B (E1): the authority to arrive anywhere is a step of his own, a way (gos) or a local
         // step (local); where it may end is the step's (the arrive case below), a search alone is no longer a free pass
         // (a record from before the local steps keeps its search as the pass it was)
@@ -421,7 +429,9 @@ function noRoleWords(answer) {
     return { ...answer, deltas: answer.deltas.map((d) => (roleless(d) ? { ...d, role: null } : d)) };
 }
 
-export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=null, msg = null, prose = '', chronicle = null, invalid = [], planned = [], booked: bookedBands = [] } = {}) {
+export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=null, msg = null, prose = '', chronicle = null, invalid = [], planned = [], booked: bookedBands = [], untold = [] } = {}) {
+    // Kampfregie (experiment/hybrid-combat-architecture): untold, the objects the fight ends of local rounds since the last
+    // told reply granted (combat_director.js untoldGrants): this reply's telling of them is no new find either
     // diagnosis of this reply's movement (extract.applied moves): Arch-P3 a coupled arrival the reply contradicts
     const moves = {};
     // Arch-P4 (§13.7.1, §13.8): the reply's lines as the one parser read them (extract.js parseExtraction). An authorized way
@@ -432,7 +442,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     // .269 (User19 M12): a free fact about a Guild contract becomes a note of that contract (firewall.js contractFactNote)
     const contractNotes = [];
     if (Array.isArray(answer?.deltas)) {
-        const fctx = firewallContext(state, content, chronicle);
+        const fctx = firewallContext(state, content, chronicle, [], untold);
         const deltas = answer.deltas.map((d) => { const n = contractFactNote(d, fctx); if (n) contractNotes.push(n); return n || d; });
         if (contractNotes.length) answer = { ...answer, deltas };
     }
@@ -565,7 +575,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
 
     // 1. authority first: what the story may not decide is never applied
     const excludedFoes = [];
-    const fw = firewall(answer.deltas, firewallContext(s, content, chronicle, excludedFoes));
+    const fw = firewall(answer.deltas, firewallContext(s, content, chronicle, excludedFoes, untold));
     const privateMode = cPath && rulesetOf(s) >= 2 && privateQuestsOf(s);
     const acceptanceOnly = privateMode && outcome.resolutions?.length > 0 && outcome.resolutions.every(r => r.type === 'quest.accept');
     const inventedWorkTime = acceptanceOnly && fw.accept.some(d => d.type === 'quest.close' && d.status === 'completed'
@@ -2005,7 +2015,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         // a P line naming a person whose own line of this answer broke stays open (never applied to a snapped person)
         if (d.open_identity) { openP(d, `"${String(d.open_identity).slice(0, 60)}" of this line cannot be identified: their own line was unreadable`); continue; }
         // Authority is checked again at the actual story step: earlier deltas may have changed its context.
-        const stepFw = firewall([d], firewallContext(s, content, chronicle, excludedFoes));
+        const stepFw = firewall([d], firewallContext(s, content, chronicle, excludedFoes, untold));
         if (!stepFw.accept.length) {
             for (const x of stepFw.reject) reject(x.delta, x.rule, x.why);
             for (const x of stepFw.corrections) if (!corrections.includes(x)) corrections.push(x);
@@ -2566,7 +2576,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                 // that states a contract's status, a payout, Quest XP, Guild rank or membership goes; the rest stays
                 // Patch 3 (review): nor an act of his he did not choose (the fact firewall's pc_decision, in a memory's words:
                 // "Alaric hunted and roasted wood pigeons" on a road he only travelled); what he did stays
-                const fw = firewallContext(s, content, chronicle, excludedFoes);
+                const fw = firewallContext(s, content, chronicle, excludedFoes, untold);
                 // "He" opening a later clause of a memory about Alaric is Alaric
                 const actOf = (c) => pcActIn(/^\s*alaric\b/i.test(d.text) ? c.replace(/^\s*he\b/i, 'Alaric') : c);
                 const invented = (c) => { const act = actOf(c); return !!act && !fw.actedOn(act); };
@@ -4936,7 +4946,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
      * @returns {{same?: true, possible?: {ids: string[]}}|null}
      */
     function engineDuplicate(d, holder) {
-        const grants = cPath ? engineGrants(s) : [];
+        const grants = cPath ? engineGrants(s, untold) : [];
         if (!grants.length || (holder.entity && holder.entity !== 'pc')) return null;
         const units = Number(d.qty) || 1;
         const kindOf = (x) => x.kind || 'item';

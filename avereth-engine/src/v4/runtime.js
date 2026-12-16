@@ -32,7 +32,7 @@ import { worldVocab } from './extract.js';
 // A V3 campaign never reaches this module's V4 branches: prepareGenerationAsync and processReplyAny hand it to host.js.
 import {
     rec, setRec, foldChat, foldBlock, hasCampaign, hudSelectionLine, lastUserIndex, lastPlayerIndex, lastReplyIndex, prepareGeneration, processReply,
-    turnBlock, laterTurns, showPanel, syncSwipe, messageEvents, foldStats, inputRecordError,
+    turnBlock, laterTurns, showPanel, syncSwipe, messageEvents, foldStats, inputRecordError, lastToldIndex,
 } from '../host.js';
 import { negotiationReaction, playerTurn } from '../engine.js';
 import { travelTargetLines } from './movement.js';
@@ -65,7 +65,8 @@ import { PLANNER_VERSION, MECH_TYPES, planContext, withContentSkills, plannerReq
 import { unlistedIntent } from './unlisted.js';
 import { crowdCount, personWords, bystanderEvents } from './settlement.js';
 import { combatChronicle, chronicleLine } from './combat_truth.js';
-import { combatNarration, combatCue, localCombatPanel, DIRECTOR_VERSION } from './combat_director.js';
+import { combatNarration, combatCue, localCombatPanel, localTurnEnd, combatClock, worldLines, untoldRounds, untoldGrants, DIRECTOR_VERSION } from './combat_director.js';
+import { specialTurn, panelTurn } from './turn_kind.js';
 import { skillOf, rulesetOf } from '../content.js';
 import { incompleteOf } from './reply_hints.js';
 
@@ -1020,14 +1021,29 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             // a System panel and the stage; its records reach the next told turn (combat_director.js combatSinceBlock)
             // (a round of a fight only; the classic view without the stage: settings.combatStage false)
             const mode = combatNarration(settings);
-            if (mode !== 'narrated' && !r.action_error && r.events.findLast((e) => e.t === 'outcome.recorded')?.d?.outcome?.kind === 'combat') {
+            const outcome = r.events.findLast((e) => e.t === 'outcome.recorded')?.d?.outcome;
+            if (mode !== 'narrated' && !r.action_error && outcome?.kind === 'combat') {
                 const t1 = Date.now();
+                // a fight this round ended took its time (every Kampfregie mode, told or local)
+                const clock = specialTurn(r) ? null : combatClock(outcome);
+                if (clock) r.events.push(clock);
                 const done = after(before, r.events);
-                const cue = combatCue({ before, after: done, record: r, input: actionInput, mode, stage: settings.combatStage, content });
+                const args = { before, after: done, record: r, input: actionInput, mode, stage: settings.combatStage, content };
+                let cue = combatCue(args);
+                // the turn end a reply would run (seals, a Dungeon level, perception, a committed fight): a local round runs it
+                // itself; a fight it opens or a word it has for the story makes the round a told one (beat 'world'), and the
+                // reply runs it as always (this one is dropped)
+                const end = cue.local ? localTurnEnd(done, content) : null;
+                if (end && (end.opened || end.corrections.length || end.rejected.length)) cue = combatCue({ ...args, end });
                 if (cue.local) {
+                    r.events.push(...end.events);
                     const seen = (cue.seen || []).filter((b) => b.weight !== 'scope');
-                    r.command = { panels: [localCombatPanel(done, content, cue)], llm: null };
-                    r.combat_local = { v: DIRECTOR_VERSION, mode, reason: cue.reason, ...(seen.length ? { beats: seen } : {}), ms: Date.now() - t1 };
+                    const world = worldLines(end.state, end);
+                    // what this fight end granted: the next told reply's extractor and turn end book it as the engine's
+                    const grants = outcome.ended ? engineGrants(end.state).map((g) => g.id) : [];
+                    r.command = { panels: [localCombatPanel(end.state, content, cue, { stage: settings.combatStage !== false, world, clock })], llm: null };
+                    r.combat_local = { v: DIRECTOR_VERSION, mode, reason: cue.reason, ...(seen.length ? { beats: seen } : {}), ...(world.length ? { world } : {}),
+                        ...(grants.length ? { grants } : {}), ...(clock ? { minutes: clock.d.minutes } : {}), end_ms: end.ms, ms: Date.now() - t1 };
                 } else if (cue.beats.length) r.combat_cue = { v: DIRECTOR_VERSION, mode, reason: cue.reason, beats: cue.beats };
             }
         } else
@@ -1037,6 +1053,11 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             if (!current()) return stale();
             r.perf = turnPerf(r, t0, f0, waited);
             if(r.action_error){commit();return {action:'not_executed',dirty:true,index:u,notice:r.action_error};}
+            // Kampfregie: a fight his typed step ended took its time, as a HUD round's does (combat_director.js combatClock)
+            if (!r.interp?.failed && combatNarration(settings) !== 'narrated' && !specialTurn(r)) {
+                const clock = combatClock(r.events.findLast((e) => e.t === 'outcome.recorded')?.d?.outcome);
+                if (clock) r.events.push(clock);
+            }
             if (r.interp?.failed) {
                 const hard = (r.plan?.llm || []).some(x => x.error && (x.unclassified || ['unknown','remote_unknown','cancelled','aborted'].includes(x.error_kind) || (x.error_kind === 'provider' && (x.provider_retryable === false || (x.provider_retryable !== true && x.status < 500 && ![408,429].includes(x.status))))));
                 if (!hard) r.continuation = {kind:'planner_not_executed', reason:'model'};
@@ -1100,7 +1121,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             notice: `Avereth Engine: ${r.plan ? 'planner' : 'interpreter'} failed${r.interp.error ? ` (${r.interp.error})` : ''}. Regenerate or send the message again; no story turn was generated.`,
         };
     }
-    if (r?.command && !r.command.llm) {
+    if (panelTurn(r)) {
         // Kampfregie: ST's Regenerate deletes a local round's panel (the last non-user message) before it asks; the round
         // stays booked, so its panel is posted again instead of a silent abort (a swipe or continue keeps the panel: abort)
         const lostPanel = !!r.combat_local && r.command.posted && u === chat.length - 1;
@@ -1273,8 +1294,10 @@ export function extractionRequest(chat, id, content, { catalogCaps = true } = {}
         // outcome decide the full GEAR MARKET as for the narrator (K3, F-P7/ENT-325)
         caps: catalogCaps !== false, player: player || '', outcome: o,
     });
+    // Kampfregie: the fight time the engine booked with this round (combat_director.js combatClock) is the fight's own
+    const fightMin = (rec(chat[lastUserIndex(chat, id)])?.events || []).filter((e) => e.t === 'time.advanced' && e.d?.why === 'combat').reduce((n, e) => n + e.d.minutes, 0);
     let actions = o.kind === 'v4' ? [...o.actions, ...(o.extra || [])].join('\n')
-        : o.kind === 'combat' ? 'COMBAT — the engine resolved this round (attacks, damage, movement); report only what else the reply established.'
+        : o.kind === 'combat' ? `COMBAT — the engine resolved this round (attacks, damage, movement)${fightMin ? ` and booked the fight's own time (${fightMin} min): report no time for the fight itself` : ''}; report only what else the reply established.`
             : o.kind === 'check' ? `CHECK — the engine resolved: ${o.check?.label || 'a check'}, ${o.check?.success ? 'success' : 'failure'}.`
                 : 'NOTHING TO BOOK — Alaric decided nothing the engine resolves.';
     // Arch-Paket 3 (§13.4.1): a step that waits for a prerequisite or a guide arrives by default like any way of his; the report
@@ -1302,8 +1325,10 @@ export function extractionRequest(chat, id, content, { catalogCaps = true } = {}
     }
     if (state.encounter || o.kind === 'combat') actions += `\n${chronicleLine(combatChronicle(chat.slice(0, id), messageEvents))}`;
     // User29 P33 (#136): what the engine's fight end created this turn, by id and holder: its telling is no new find
-    const granted = engineGrantGroups(engineGrants(state));
-    if (granted.length) actions += `\nENGINE GRANTED THIS TURN (the engine created these; already in Alaric's pack or with the one it names, not lying in the scene): ${granted.map((g) => `${g.qty > 1 ? `${g.qty}× ` : ''}${g.name} (${g.ids.join(', ')})`).join('; ')}. The reply showing them is no new find: write no object line for them; if you do write one for such a thing, give its id as same_as. Other, additional things the reply shows are reported as usual, without same_as.`;
+    // Kampfregie: and what the fight ends of local rounds since the last told reply created (combat_director.js untoldGrants)
+    const untold = untoldOf(chat, id);
+    const granted = engineGrantGroups(engineGrants(state, untold));
+    if (granted.length) actions += `\nENGINE GRANTED THIS TURN${untold.length ? ' OR IN A FIGHT END SINCE THE LAST REPLY' : ''} (the engine created these; already in Alaric's pack or with the one it names, not lying in the scene): ${granted.map((g) => `${g.qty > 1 ? `${g.qty}× ` : ''}${g.name} (${g.ids.join(', ')})`).join('; ')}. The reply showing them is no new find: write no object line for them; if you do write one for such a thing, give its id as same_as. Other, additional things the reply shows are reported as usual, without same_as.`;
     const expectedKeys = o.expected_keys || {};
     const vocab = worldVocab(content.deltaVocab, state);
     const req = extractorRequest(vocab, { catalog: cat.text, actions, player, expectedKeys, reply: msg.mes });
@@ -1442,6 +1467,11 @@ function parseNegotiation(state,content,text,prose) {
 /** The steps of the player's message whose answer the reply left open (never a way: it arrives by default, Arch-P3). */
 const leftOpen = (keys) => `Your last reply left open what happened to: ${keys.map((k) => `action ${k}`).join(', ')}; the engine treats it as not done.`;
 
+/** Kampfregie: what the fight ends of local rounds between the last told reply and reply id granted (object ids). */
+function untoldOf(chat, id) {
+    return untoldGrants(untoldRounds(chat, lastToldIndex(chat, id), id, rec, messageEvents));
+}
+
 /** The world of reply id from an answer: replyTurnV4 with the commands of the player's message (Fachplan §4.9, E1). */
 function replyWorld(chat, id, content, state, answer, { ms = null, repaired = false, invalid = [], moves = null } = {}) {
     // Fachplan Reise/Ort/Szene §4.9 (E1): the commands of the player's message, for the turn end's goals of the ways the
@@ -1457,7 +1487,7 @@ function replyWorld(chat, id, content, state, answer, { ms = null, repaired = fa
     // through the title and hunting ground. Only look back for such a claim.
     const oldQuest=q=>chat.slice(0,id).some(m=>activeMessage(m) && /^plan-c0\./.test(rec(m)?.plan?.version || '')
         && messageEvents(m).some(e=>e.t==='quest.created' && e.d.quest?.id===q.id));
-    return replyTurnV4(state, content, answer, { legacyMap, oldQuest, msg: id, prose: chat[id].mes, ms, repaired, invalid, planned, moves, booked, chronicle: state.encounter || state.last?.outcome?.kind === 'combat' ? combatChronicle(chat.slice(0, id), messageEvents) : null });
+    return replyTurnV4(state, content, answer, { legacyMap, oldQuest, msg: id, prose: chat[id].mes, ms, repaired, invalid, planned, moves, booked, untold: untoldOf(chat, id), chronicle: state.encounter || state.last?.outcome?.kind === 'combat' ? combatChronicle(chat.slice(0, id), messageEvents) : null });
 }
 
 /**

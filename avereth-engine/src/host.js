@@ -21,7 +21,8 @@ import { renderHud } from './hud.js';
 import { hash32, clone, normText, swapWords, hasTrackerBlocks, stripTrackerBlocks, ENGINE_VERSION } from './util.js';
 
 import { combatChronicle } from './v4/combat_truth.js';
-import { untoldRounds, combatSinceBlock } from './v4/combat_director.js';
+import { untoldRounds, combatSinceBlock, combatNarration } from './v4/combat_director.js';
+import { toldReply } from './v4/turn_kind.js';
 import { skillOf } from './content.js';
 import { restCutFacts } from './v4/pulse.js';
 // Arch-Paket 4 (§13.7.5): the correction block of the next narrator context keeps only P corrections
@@ -328,7 +329,7 @@ export function prepareGeneration(chat, content, { type = 'normal', settings = {
 /** Kampfregie: the last reply before u that told the story, past System answers and empty replies (they told nothing). */
 export function lastToldIndex(chat, u) {
     let q = lastReplyIndex(chat, u);
-    while (q >= 0 && (rec(chat[q])?.system_answer || rec(chat[q])?.narration?.empty)) q = lastReplyIndex(chat, q);
+    while (q >= 0 && rec(chat[q]) && !toldReply(rec(chat[q]))) q = lastReplyIndex(chat, q);
     return q;
 }
 
@@ -419,7 +420,9 @@ export function turnBlock(chat, u, content, settings = {}) {
     // Kampfregie (experiment/hybrid-combat-architecture): rounds the engine resolved without a reply since the last one,
     // and why this round is told (a beat), as one registered block (combat_director.js)
     // (from the last reply that told the story: a System answer or an empty reply told none of them)
-    const combatSince = state.meta?.runtime === 'v4' ? combatSinceBlock(untoldRounds(chat, lastToldIndex(chat, u), u, rec, messageEvents), { beats: r?.combat_cue?.beats || [], skillName: (id) => skillOf(content, id, state)?.name || id }) : '';
+    // (a told fight moment of a Kampfregie mode also carries the narrator's length guide: combat_director.js TOLD_WORDS)
+    const brief = combatNarration(settings) !== 'narrated' && state.last?.outcome?.kind === 'combat';
+    const combatSince = state.meta?.runtime === 'v4' ? combatSinceBlock(untoldRounds(chat, lastToldIndex(chat, u), u, rec, messageEvents), { beats: r?.combat_cue?.beats || [], skillName: (id) => skillOf(content, id, state)?.name || id, brief }) : '';
     const context = turnContext(state, content, {
         input: r?.own_phase_refused ? '' : chat[u].mes,
         hudSpeech: !!r?.action_input,

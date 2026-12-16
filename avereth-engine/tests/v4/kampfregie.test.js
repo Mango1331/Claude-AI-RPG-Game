@@ -72,10 +72,19 @@ test('Kampfregie hybrid: an opening against a speechless boss stays local, books
     const r = await prepareGenerationAsync(chat, content, { settings: { planner: true, combatNarration: 'hybrid', combatStage: true }, llm: noModel });
     assert.deepEqual(calls, [], 'no model call in a local round');
     assert.equal(r.action, 'panels');
-    assert.match(r.panels[0], /^\[SYSTEM \/\/ COMBAT — local round, no narration\]\nCOMBAT START/);
-    assert.match(r.panels[0], /Next: Alaric's Turn/);
+    // second stage: with the stage the receipt is compact (every step stays in the stage's Zugbilanz)
+    assert.equal(r.panels[0], [
+        '[SYSTEM // COMBAT — local round, no narration]',
+        'COMBAT START',
+        'R1: Alaric Flame Lance -> Ossuary Lord 161 (MP 451->437)',
+        'Alaric 224/275 HP · MP 437/472 · STA 100/100 — his side: Ossen 51/155 — foes: Ossuary Lord 272/540',
+        'Every step: the stage, Zugbilanz.',
+    ].join('\n'));
     assert.ok(r.hud, 'the HUD follows the local round');
-    assert.deepEqual(events(chat, u), events(told, t), 'the same player-turn events as the told round');
+    // the same player-turn events as the told round, then what the turn end a reply would run booked (perception)
+    const own = events(chat, u);
+    assert.deepEqual(own.slice(0, events(told, t).length), events(told, t), 'the same player-turn events as the told round');
+    assert.ok(own.slice(events(told, t).length).every((e) => !['outcome.recorded', 'extract.applied'].includes(e.t)), 'the turn end adds no outcome and no extraction summary');
     assert.equal(rec(chat[u]).combat_local.reason, 'local');
     settle(chat, r);
     assert.deepEqual(foldChat(chat).errors, []);

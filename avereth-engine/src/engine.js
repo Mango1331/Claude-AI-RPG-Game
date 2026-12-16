@@ -32,7 +32,7 @@ import { parseIntent } from './intent.js';
 import { runCommands, creationPanel } from './commands.js';
 import { stealthEvents, resolveCheck } from './checks.js';
 import { extractReport, reportToEvents, isGroupCreature } from './delta.js';
-import { truth, knows, perceivers, entityLabel, playerLabel, setFactEvents, PC_FULL_NAME_FACT, PC_NAME_FACT, PC_LOOK_FACT, PC_SURNAME_FACT, pcNameParts, pcNamesKnown, companionsHere, seenBy, pcNameRecipients } from './knowledge.js';
+import { truth, knows, perceivers, entityLabel, lookOf, playerLabel, setFactEvents, PC_FULL_NAME_FACT, PC_NAME_FACT, PC_LOOK_FACT, PC_SURNAME_FACT, pcNameParts, pcNamesKnown, companionsHere, seenBy, pcNameRecipients } from './knowledge.js';
 import { buildContext } from './context.js';
 import { targetQuestion } from './display.js';
 import { goldFromWords } from './economy.js';
@@ -45,6 +45,7 @@ import { attackTargetHere, tacticalHere, areaCaught, areaBand, approachedBy, sce
 import { actorTraits } from './v4/envelope.js';
 import { opensViolence } from './policy.js';
 import { lootEvents, speciesName } from './v4/loot.js';
+import { plural } from './v4/quests/core.js';
 import { groupJoiners } from './v4/group_combat.js';
 import { tradeObject, heldAmmo, ammoSpent } from './v4/trade.js';
 import { featureEvent } from './v4/features.js';
@@ -1231,6 +1232,40 @@ function fightRecord(s, enc, summary) {
         ...(Object.keys(fateAt).length ? { fate_at: fateAt } : {}), ...(Object.keys(when).length ? { when } : {}) };
 }
 
+/**
+ * Kampfregie, second stage (GPT counter-review: fight memories showed raw ids and cut descriptions, "the
+ * old_crown_catacombs_c1_l1_e2 1 — killed", "the gray-green, knee-high, big-eared and lea — killed"): the foes of a fight
+ * memory as a reader names them. A named one by name; creatures without a name by their kind, counted ("4 gnasher
+ * lizards — killed", "2 restless skeletons — 1 killed, 1 fled"); a person without a name as the world labels them.
+ */
+/**
+ * What an unnamed creature is called in a memory: its species, or its look when that is a short name of the same kind
+ * ("cellar rat" for a rat). A look cut off mid-sentence ("long-bodied, grey-brown, the length of") never stands for it.
+ */
+function creatureKind(e, c) {
+    const species = String(e.species || String(c.label || '').replace(/\s+(?:[A-Z]|\d+)$/, '') || '').trim().toLowerCase();
+    const look = String(lookOf(e) || '').trim().toLowerCase();
+    const head = species.split(/\s+/).at(-1);
+    return look && head && /^[a-z][a-z' -]*$/.test(look) && look.split(/\s+/).length <= 3 && look.split(/\s+/).at(-1) === head ? look : species;
+}
+
+function foeGroups(s, foes, fate) {
+    const groups = new Map();
+    for (const c of foes) {
+        const e = s.entities[c.id];
+        const kind = !e?.name && e?.kind === 'creature' ? creatureKind(e, c) : '';
+        const key = kind ? `kind:${kind}` : `id:${c.id}`;
+        (groups.get(key) || groups.set(key, { kind, ids: [], fates: [] }).get(key)).ids.push(c.id);
+        groups.get(key).fates.push(fate(c));
+    }
+    return [...groups.values()].map((g) => {
+        if (!g.kind) return `${entityLabel(s, g.ids[0])} — ${g.fates[0]}`;
+        const tally = [...new Set(g.fates)].map((f) => [f, g.fates.filter((x) => x === f).length]);
+        const fates = tally.length === 1 ? tally[0][0] : tally.map(([f, n]) => `${n} ${f}`).join(', ');
+        return g.ids.length === 1 ? `${/^[aeiou]/.test(g.kind) ? 'an' : 'a'} ${g.kind} — ${fates}` : `${g.ids.length} ${/[^s]s$/.test(g.kind) ? g.kind : plural(g.kind)} — ${fates}`;
+    });
+}
+
 function fightMemory(s, content, enc, summary) {
     const foes = Object.values(enc.combatants).filter((c) => c.id !== 'pc');
     const fate = (c) => (s.entities[c.id].status === 'dead' ? 'killed' : c.current.peace ? 'accepted terms' : c.current.escaped ? 'fled' : c.current.surrendered ? 'surrendered' : 'survived');
@@ -1238,7 +1273,7 @@ function fightMemory(s, content, enc, summary) {
     const allied = foes.filter(c=>enc.participation?.[c.id]);
     const together = allied.length ? ' with '+allied.map(c=>entityLabel(s,c.id)+' ('+fate(c)+')').join(', ') : '';
     const opponents = foes.filter(c=>!enc.participation?.[c.id]);
-    const text = `Fight at ${s.scene.place || entityLabel(s, s.scene.location)}: {pc}${together}${skills.length ? ` (${skills.join(', ')})` : ''} vs ${opponents.map((c) => `${entityLabel(s, c.id)} — ${fate(c)}`).join('; ')}${summary.pc_dead ? '; {pc} died' : ''}.`;
+    const text = `Fight at ${s.scene.place || entityLabel(s, s.scene.location)}: {pc}${together}${skills.length ? ` (${skills.join(', ')})` : ''} vs ${foeGroups(s, opponents, fate).join('; ')}${summary.pc_dead ? '; {pc} died' : ''}.`;
     const witnesses = uniq([...perceivers(s).filter((id) => s.scene.awareness[id] !== 'unaware'), ...foes.filter((c) => s.entities[c.id].status !== 'dead').map((c) => c.id)]);
     return {
         id: `m.${enc.id}`, turn: s.turn, minute: s.clock.minute, text, who: ['pc', ...foes.map((c) => c.id)], witnesses,

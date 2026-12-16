@@ -8,6 +8,14 @@
 //              REPLY" and the beat, round 3 told (the end), save + reload
 //   mechanical s09 party fight: every round local up to its end, save + reload
 //   narrated   s07 round 1 told (the product path) for comparison
+// Second stage (GPT counter-review): all four modes with save, reload and Regenerate:
+//   hybrid        the compact receipt (no Initiative, "Every step: the stage, Zugbilanz."), the length guide in the told
+//                 beat, Regenerate on the told end (nothing booked twice: foes, XP, objects, clock)
+//   hybrid_strict s07 with Ossen: told by its scope (companions), save + reload, Regenerate on the told reply
+//   mechanical    the end receipt (COMBAT END, LOOT on one line, Fight time), the fight's time booked, Regenerate on the
+//                 end panel; then a free-text told turn: the untold end in "COMBAT SINCE THE LAST REPLY", the extractor
+//                 told what the engine granted, and the reply's report of that loot refused (CS-08: no new stack)
+//   narrated      Regenerate on the told round, save + reload
 // Times are wall times of this sandbox with an instant mock: they show the local path's own cost, not a model's.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -18,6 +26,8 @@ const SC = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('../../tests/ui/fi
 const BOSS = 'mon.old_crown_catacombs_c1_l2_e2';
 const GNASHERS = ['mon.creaturegnashers_small_1', 'mon.creaturegnashers_small_2', 'mon.creaturegnashers_small_3', 'mon.creaturegnasher_scarred'];
 const PROSE = 'Fire crossed the low hall and the dark answered with claws; Alaric held his ground and drew breath for the next cast.';
+const FREE = 'I catch my breath and look over what is left of them.';
+let X_LINES = null; // what the scripted extractor reports on the next reply (null: nothing)
 
 async function probe({ page, idle, seed, shot, check, details, calls }) {
     await page.setViewportSize({ width: 1600, height: 940 });
@@ -34,6 +44,10 @@ async function probe({ page, idle, seed, shot, check, details, calls }) {
         const r = rec(chat[u]);
         const foes = Object.values(state.encounter?.combatants || {}).filter((c) => c.side === 'hostile').map((c) => [c.id, c.current.hp]);
         return { n: chat.length, errors: errors.length, encounter: !!state.encounter, round: state.encounter?.round ?? null, foes, xp: state.entities.pc.sheet.xp,
+            objects: Object.values(state.objects).map((o) => `${o.id}:${o.qty ?? 1}`).sort().join(','), minute: state.clock.minute,
+            panel: chat.at(-1).extra?.avereth_panel ? String(chat.at(-1).mes) : null, reason: r?.combat_cue?.reason || r?.combat_local?.reason || null,
+            combatTime: (r?.events || []).filter((e) => e.t === 'time.advanced' && e.d?.why === 'combat').map((e) => e.d.minutes),
+            rejected: (rec(chat.at(-1))?.rejected || []).map((x) => x.rule || null),
             local: r?.combat_local || null, beats: (r?.combat_cue?.beats || []).map((b) => b.id), userHidden: !!chat[u].is_system,
             after: chat.slice(u + 1).map((m) => ({ system: !!m.is_system, panel: !!m.extra?.avereth_panel, head: String(m.mes).slice(0, 90) })),
             extraction: rec(chat.at(-1))?.extraction?.status || null };
@@ -75,7 +89,8 @@ async function probe({ page, idle, seed, shot, check, details, calls }) {
         const s = await read();
         const prompt = calls.filter((c) => c.purpose === 'narrator').slice(n0).map((c) => c.messages.map((m) => String(m.content)).join('\n')).join('\n');
         details[key] = { ...s, askVisible, ms: { booked, film, idle: idleMs, world }, narrator: count(/^narrator$/) - n0, extract: count(/^extract/) - x0, all: calls.length - c0,
-            since: /COMBAT SINCE THE LAST REPLY/.test(prompt), beatLine: (prompt.match(/COMBAT BEAT[^\n]*/) || [null])[0], sinceBlock: (prompt.match(/COMBAT SINCE THE LAST REPLY[\s\S]*?(?=\n\n|\nRESOLVED|$)/) || [null])[0] };
+            since: /COMBAT SINCE THE LAST REPLY/.test(prompt), beatLine: (prompt.match(/COMBAT BEAT[^\n]*/) || [null])[0], sinceBlock: (prompt.match(/COMBAT SINCE THE LAST REPLY[\s\S]*?(?=\n\n|\nRESOLVED|$)/) || [null])[0],
+            length: (prompt.match(/LENGTH \(a told moment[^\n]*/) || [null])[0] };
         await shot(`kr-${key}-after`);
         return details[key];
     };
@@ -115,6 +130,40 @@ async function probe({ page, idle, seed, shot, check, details, calls }) {
         details[key] = { before: { n: before.n, panel: before.panel.slice(0, 90) }, after: { n: after.n, panel: after.panel.slice(0, 90), panelFlag: after.panelFlag }, calls: calls.length - c0 };
         return calls.length === c0 && JSON.stringify(before) === JSON.stringify(after);
     };
+    // ST's Regenerate on a told reply: the narrator is asked again; the turn's booking stays as it was (nothing twice)
+    const regenerateTold = async (key) => {
+        const keep = (x) => JSON.stringify({ n: x.n, errors: x.errors, encounter: x.encounter, foes: x.foes, xp: x.xp, objects: x.objects, minute: x.minute });
+        const before = await read(), n0 = count(/^narrator$/);
+        await page.evaluate(() => document.querySelector('#option_regenerate').click());
+        for (let i = 0; i < 100 && count(/^narrator$/) === n0; i++) await page.waitForTimeout(100);
+        await idle();
+        await waitWorld();
+        await page.waitForTimeout(300);
+        const after = await read();
+        details[key] = { narrator: count(/^narrator$/) - n0, before: keep(before), after: keep(after) };
+        return count(/^narrator$/) - n0 === 1 && keep(before) === keep(after) && after.errors === 0;
+    };
+    // a free-text told turn (the planner answers with no commands: talk and looking around)
+    const say = async (key, text) => {
+        const n0 = count(/^narrator$/), x0 = calls.filter((c) => /^extract/.test(c.purpose)).length;
+        await page.locator('#send_textarea').fill(text);
+        await click('#send_but');
+        for (let i = 0; i < 150 && count(/^narrator$/) === n0; i++) await page.waitForTimeout(100);
+        await idle();
+        await waitWorld();
+        await page.waitForTimeout(300);
+        const s = await read();
+        const prompt = calls.filter((c) => c.purpose === 'narrator').slice(n0).map((c) => c.messages.map((m) => String(m.content)).join('\n')).join('\n');
+        const xPrompt = calls.filter((c) => /^extract/.test(c.purpose)).slice(x0).map((c) => c.messages.map((m) => String(m.content)).join('\n')).join('\n');
+        details[key] = { ...s, narrator: count(/^narrator$/) - n0, sinceBlock: (prompt.match(/COMBAT SINCE THE LAST REPLY[\s\S]*?(?=\n\n|\nRESOLVED|$)/) || [null])[0],
+            granted: (xPrompt.match(/ENGINE GRANTED THIS TURN OR IN A FIGHT END SINCE THE LAST REPLY[^\n]*/) || [null])[0] };
+        return details[key];
+    };
+    const grantNames = (ids) => page.evaluate(async ({ b, ids }) => {
+        const { foldChat } = await import(b + 'host.js');
+        const s = foldChat(SillyTavern.getContext().chat).state;
+        return ids.map((id) => s.objects[id]?.name).filter(Boolean);
+    }, { b: base, ids });
 
     // ---------------------------------------------------------------- hybrid: s07, the Ossuary Lord with Ossen
     await setMode('hybrid');
@@ -123,14 +172,27 @@ async function probe({ page, idle, seed, shot, check, details, calls }) {
     check.hybridAskOffered = h1.askVisible;
     check.hybridLocalNoModel = h1.all === 0 && !!h1.local && h1.userHidden && h1.after.length === 1 && h1.after[0].panel && /COMBAT — local round, no narration/.test(h1.after[0].head);
     check.hybridLocalBooked = h1.encounter && h1.errors === 0;
+    const lines = (h1.panel || '').split('\n').filter((l) => !l.startsWith('```'));
+    check.hybridReceiptCompact = lines.length <= 8 && lines.at(-1) === 'Every step: the stage, Zugbilanz.' && !/Initiative/.test(h1.panel || '') && /^R\d+: Alaric Flame Lance -> Ossuary Lord/m.test(h1.panel || '');
     check.hybridReloadUntold = await reloadPending('hybrid-reload-untold');
     check.hybridRegenerateKeepsPanel = await regenerate('hybrid-regenerate');
     const h2 = await round('hybrid-r2', 'flame_lance', BOSS);
     check.hybridBeatTold = h2.narrator === 1 && h2.extract >= 1 && !h2.local && h2.beats.some((b) => b.startsWith('champion'));
     check.hybridPromptCarriesUntold = h2.since && /Ossuary Lord \(boss\) is badly hurt/.test(h2.beatLine || '');
+    check.hybridLengthGuide = /about 80–120 words is the guide, not a limit/.test(h2.length || '');
     const h3 = await round('hybrid-r3', 'flame_lance', BOSS);
     check.hybridEndTold = h3.narrator >= 1 && !h3.encounter && h3.errors === 0 && !h3.since;
+    check.hybridEndTime = h3.combatTime.length === 1 && h3.combatTime[0] >= 1;
     check.hybridReload = await reload('hybrid-reload');
+    check.hybridRegenerateTold = await regenerateTold('hybrid-regenerate-end');
+
+    // ---------------------------------------------------------------- hybrid_strict: s07, Ossen at his side (the N3 scope)
+    await setMode('hybrid_strict');
+    await seed(structuredClone(SC.s07_kampf.chat.slice(0, 75)));
+    const st1 = await round('strict-r1', 'flame_lance', BOSS);
+    check.strictScopeTold = st1.narrator === 1 && st1.extract >= 1 && !st1.local && st1.beats.includes('company') && st1.errors === 0 && st1.length !== null;
+    check.strictReload = await reload('strict-reload');
+    check.strictRegenerateTold = await regenerateTold('strict-regenerate');
 
     // ---------------------------------------------------------------- mechanical: s09, four gnashers with Dann and Sera
     await setMode('mechanical');
@@ -143,8 +205,22 @@ async function probe({ page, idle, seed, shot, check, details, calls }) {
         mech.push(await round(`mechanical-r${i + 1}`, 'arcane_wave', alive[0]));
     }
     check.mechanicalNoModel = mech.every((r) => r.all === 0 && r.local);
-    check.mechanicalEndLocal = !mech.at(-1).encounter && mech.at(-1).errors === 0 && /COMBAT END/.test((await page.evaluate(() => SillyTavern.getContext().chat.at(-1).mes)));
+    const end = mech.at(-1);
+    check.mechanicalEndLocal = !end.encounter && end.errors === 0 && /COMBAT END/.test(end.panel || '');
+    check.mechanicalEndReceipt = /^Fight time: \d+ min \(\d+ rounds?\)$/m.test(end.panel || '') && (end.panel || '').split('\n').filter((l) => /^LOOT:/.test(l)).length <= 1
+        && end.combatTime.length === 1 && end.local?.minutes === end.combatTime[0];
     check.mechanicalReload = await reloadPending('mechanical-reload');
+    check.mechanicalRegenerateEndPanel = await regenerate('mechanical-regenerate-end');
+    // CS-08 in the host: the next told reply tells the loot again; the extractor was told, the firewall refuses it
+    const names = await grantNames(end.local?.grants || []);
+    X_LINES = names.map((name) => JSON.stringify({ type: 'object', name, qty: 3 })).join('\n') || null;
+    const objectsBefore = (await read()).objects;
+    const told = await say('mechanical-told-after', FREE);
+    X_LINES = null;
+    check.mechanicalUntoldEndTold = told.narrator === 1 && /The fight ENDED in these rounds \(no reply has told its end\)/.test(told.sinceBlock || '') && /LOOT \(automatic at the fight's end, already in his pack[^\n]*no new find\)/.test(told.sinceBlock || '');
+    check.mechanicalGrantsNamedToExtractor = names.length > 0 && names.every((n) => (told.granted || '').includes(n));
+    check.mechanicalNoDuplicateLoot = told.objects === objectsBefore && told.rejected.filter((r) => r === 'engine_booked').length === names.length;
+    check.mechanicalToldReload = await reload('mechanical-told-reload');
 
     // ---------------------------------------------------------------- hybrid, "Runde erzählen" asked for: told
     await setMode('hybrid');
@@ -158,9 +234,11 @@ async function probe({ page, idle, seed, shot, check, details, calls }) {
     await setMode('narrated');
     await seed(structuredClone(SC.s07_kampf.chat.slice(0, 75)));
     const n1 = await round('narrated-r1', 'flame_lance', BOSS);
-    check.narratedAsProduct = n1.narrator === 1 && n1.extract >= 1 && !n1.local && !n1.since;
+    check.narratedAsProduct = n1.narrator === 1 && n1.extract >= 1 && !n1.local && !n1.since && n1.length === null && n1.combatTime.length === 0;
+    check.narratedRegenerateTold = await regenerateTold('narrated-regenerate');
+    check.narratedReload = await reload('narrated-reload');
     assert.ok(true);
 }
-probe.answer = (call) => (call.purpose === 'narrator' ? PROSE : /^extract/.test(call.purpose) ? '{"type":"nothing"}' : undefined);
+probe.answer = (call) => (call.purpose === 'narrator' ? PROSE : /^extract/.test(call.purpose) ? (X_LINES ?? '{"type":"nothing"}') : call.purpose === 'plan' ? JSON.stringify({ commands: [] }) : undefined);
 
 await runPlaytest(probe);

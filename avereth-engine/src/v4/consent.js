@@ -6,7 +6,7 @@
 import { goldEvidence } from '../economy.js';
 import { purchaseQuantityLimit, toldContradiction } from './trade.js';
 
-const QUESTION = /^\s*[^.!?;]+\?\s*$/;
+export const QUESTION = /^\s*[^.!?;]+\?\s*$/; // Z4: ein Schritt, dessen Zitat ein einziger Fragesatz ist (auch für pay)
 /** Der Betrag steht als ganze Goldsumme in diesem Text (die letzte Antwort zeigte den Preis), in Ziffern oder Worten –
  * gelesen vom Geldleser der Engine (goldEvidence), keine eigene Wortliste. */
 export const shownIn = (text, n) => Number.isInteger(n) && n > 0 && (new RegExp(`(?:^|[^\\d])${n}\\s+gold\\b`, 'i').test(String(text || ''))

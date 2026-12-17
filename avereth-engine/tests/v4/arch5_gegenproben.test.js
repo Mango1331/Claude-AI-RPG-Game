@@ -208,8 +208,8 @@ test('Gegenprobe E – Fehlertoleranz: kaputte Zeile, leere Antwort mit Notfalla
     await withForce(QUIET, async () => {
         const { g, clerk } = await registered();
         const coin = gold(g);
-        // (1) his conditional bed; the answer has a broken line between two good ones: the good ones stand, the bed is bought
-        // once at the price named within his limit
+        // (1) his conditional bed; the answer has a broken line between two good ones: the good ones stand – the clerk's bed
+        // at 4 gold is on offer (Handel Stufe 3, R5: the reply books nothing, his limit included)
         await act(g, "I'll take a bed if it's no more than 6 gold.", { type: 'buy', what: 'a bed for the night', from: clerk, qty: null, max_gold: 6, any_price: false, quote: "I'll take a bed if it's no more than 6 gold" });
         const broken = await readBy(g, '"A bed? 4 gold," says Maren, and he counts it out.', [J(
             OFFER(clerk, [LINE('a bed for the night', 4, '4 gold', 1, { kind: 'service', service: 'lodging' })]),
@@ -217,19 +217,20 @@ test('Gegenprobe E – Fehlertoleranz: kaputte Zeile, leere Antwort mit Notfalla
             ANSWER(1, { priced: true, taken_anyway: false }))]);
         assert.deepEqual([broken.r.extraction.status, broken.r.extraction.partial, broken.r.extraction.dropped], ['applied', true, 1]);
         assert.deepEqual(broken.calls, ['extract'], 'usable lines: no further call');
-        assert.equal(gold(g), coin - 4, 'bought once');
-        assert.equal((g.state().services || []).filter((x) => x.service === 'lodging').length, 1);
+        assert.equal(gold(g), coin, 'nothing bought from the reply');
+        assert.equal((g.state().services || []).filter((x) => x.service === 'lodging').length, 0);
+        assert.ok(Object.values(g.state().offers).some((o) => o.status === 'open' && o.lines.some((l) => l.service === 'lodging' && l.price_gold === 4)), 'the good offer line stands');
         // (2) an empty answer while a new person is met: the one emergency retry reads her
         await act(g, 'I greet the woman by the window.');
         const empty = await readBy(g, 'A grey-haired woman by the window nods back. "Ilse," she says.', ['', PERSON({ ref: 'Ilse', name: 'Ilse', role: 'traveller' })]);
         assert.deepEqual([empty.calls, empty.r.extraction.status, empty.r.extraction.emergency, empty.r.extraction.recovery], [['extract', 'extract_emergency'], 'applied', true, 'empty']);
         assert.ok(who(g, 'Ilse'), 'she is met');
-        assert.equal(gold(g), coin - 4);
+        assert.equal(gold(g), coin);
         // (3) a free personal payment is a payment card he pays himself (#pay, Build .144 S1): nothing is taken from him
         // by the reading; the reading stops at the token limit: what came stands, marked incomplete, no coin moves
         await act(g, 'I give Ilse 2 gold for the news.', { type: 'pay', to: who(g, 'Ilse'), amount_gold: 2, for: 'the news' });
         const paidNow = gold(g);
-        assert.equal(paidNow, coin - 4, 'a payment card, not paid by the plan');
+        assert.equal(paidNow, coin, 'a payment card, not paid by the plan');
         const cut = await readBy(g, 'Ilse pockets the coins and tells him of the road north.', [{ content: J(PERSON({ ref: 'Ilse', id: who(g, 'Ilse'), name: 'Ilse', role: 'traveller' }), '{"type":"memory","text":"Ilse told him of the ro'), finish_reason: 'length' }]);
         assert.deepEqual([cut.r.extraction.status, cut.r.extraction.partial, cut.r.extraction.cut], ['applied', true, true]);
         assert.ok(cut.hints.some((h) => h.kind === 'incomplete'), 'the player is told');

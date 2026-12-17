@@ -129,22 +129,7 @@ test('.48 live sequence (his command): the unnamed shopkeeper offers as "Drossel
     await activateAndCast(g, stones[0]);
 });
 
-test('.48 live sequence (his purchase decision): the hand-over told before the offer it pays is that purchase; told after it, too', async () => {
-    for (const order of ['hand-over first', 'offer first']) {
-        const g = await shop();
-        await buy(g, '*if the spark stone is no more than 50 gold i buy it*', { max_gold: 50 });
-        assert.equal(outcomeOf(g).resolutions[0].status, 'conditional', order);
-        const deltas = order === 'hand-over first' ? [...HANDED(1, 'Drossell'), OFFER(3)] : [OFFER(1), ...HANDED(2, 'Drossell')];
-        const y = await reply(g, `${CABINET} He pressed the Spark into Alaric's hand.`, deltas);
-        assert.deepEqual(rules(y).map(([, r]) => r), ['engine_booked', 'engine_booked'], order);
-        const stones = held(g, 'Spark');
-        assert.equal(stones.length, 1, order);
-        assert.deepEqual([stones[0].profile?.fn, stones[0].source.how, stones[0].source.from], ['bolt', 'bought', KEEPER], order);
-        assert.equal(coin(g), 10, order);
-        assert.ok(!Object.values(g.state().objects).some((o) => o.holder?.entity === KEEPER), `${order}: no stone left behind with him either`);
-        if (order === 'offer first') await activateAndCast(g, stones[0]);
-    }
-});
+// Handel Stufe 3: Test ".48 live sequence (his purchase decision): the hand-over told before the offer it pays is that purchase; told after it, too" entfernt – R5: kein Kauf aus der Antwort, daher keine auf ein Angebot wartende Übergabe (awaitsPurchase entfernt, Stufe 3)
 
 // ------------------------------------------------------------------------------------------------ the seller
 test('.48 seller: a name maps to the one person here whose own name or handle holds it; never by default to the only merchant or person here, never with two', async () => {

@@ -100,7 +100,7 @@ const LAGEN = [
     { id: 'handel_restbestand', art: 'Handel', run: trading(lampOil, 'And the last one?'), situations: ['trade', 'possession'], facts: [
         ['P', 'the position', 'bottles of lamp oil'], ['P', 'what is left and its price', '1 left, 3 gold for them'], ['P', 'the counterparty', `[${TAMC}]`]] },
     { id: 'handel_preisgrenze', art: 'Handel', run: trading(cheese, 'Well?'), situations: ['trade', 'possession'], facts: [
-        ['P', 'his open purchase', 'to buy wedge of cheese'], ['P', 'his limit', 'at most 5 gold (his own words)'], ['P', 'the lamp oil still on offer', '1 left, 3 gold for them']] },
+        ['P', 'his open purchase', 'to buy wedge of cheese'], ['P', 'no price agreed (Handel Stufe 3: a limit binds only its own message)', 'no price agreed'], ['P', 'the lamp oil still on offer', '1 left, 3 gold for them']] },
     { id: 'handel_preisliste_gebot', art: 'Handel', run: trading(() => structuredClone(R[123].state), 'What do you have?'), situations: ['trade', 'possession'], facts: [
         ['P', 'the smith\'s price list', 'fine F-Rank longsword'], ['P', 'its price', '1 for 140 gold'], ['P', 'the bid for his things', 'BID FOR HIS THINGS'],
         ['P', 'one package', '4 gold for all of it, one package'], ['P', 'the counterparty', '[npc.npcsmith]']] },

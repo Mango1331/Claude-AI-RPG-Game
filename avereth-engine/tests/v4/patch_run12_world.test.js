@@ -312,26 +312,8 @@ test('final evidence: successful private close may depend on a validated Guild d
  assert.equal(r.events.filter(e=>e.t==='transaction.completed').length,1);
  replayResult(s,r);
 });
-for(const sourceSeq of [1,2]) test(`final evidence: hand-over before its purchase offer, source seq=${sourceSeq}`,()=>{
- const s=evidenceScene();s.entities.pc.sheet.gold=20;
- const command={seq:1,type:'buy',what:'brass compass',from:'npc.marta',qty:1,max_gold:3,quote:'I buy a brass compass for at most 3 gold.'};
- const o=resolveCommands(s,content,[command],e=>applyEvent(s,e),{c:true,msg:201});
- s.last={...s.last,input:command.quote,outcome:{...o,c:true}};
- const r=applyWorld(s,content,{scene:'here',expected:{},deltas:[
-  {seq:1,type:'object.new',name:'brass compass',kind:'item',qty:1,holder:'npc.marta'},
-  {seq:2,type:'object.move',object:{new:'brass compass'},to:'pc'},
-  dependent(3,String(sourceSeq)),
-  {seq:4,type:'offer',seller:'npc.marta',lines:[{what:'brass compass',kind:'goods',qty:1,price_gold:3,said:'3 gold'}]},
-  dependent(5,'4','quest.last')
- // Build .142 (§3): the offer's price stands only as the reply's words carry it; this reply once named none
- ]},{msg:202,prose:'Marta hands him the brass compass. "3 gold," she says.'});
- assert.ok(r.rejected.some(x=>x.seq===sourceSeq&&x.rule==='engine_booked'));
- assert.equal(r.state.quests['quest.dependent'].ready,false);
- assert.equal(r.state.quests['quest.last'].ready,true,'the genuine offer itself remains accepted');
- assert.equal(Object.values(r.state.objects).filter(o=>o.name==='brass compass'&&o.holder?.entity==='pc').length,1);
- assert.equal(r.events.filter(e=>e.t==='coin.changed').length,1);
- replayResult(s,r);
-});
+// (Handel Stufe 3, R5: 'final evidence: hand-over before its purchase offer, source seq=1/2' entfällt – kein Kauf aus der
+// Antwort, daher keine auf ein Angebot wartende Übergabe; awaitsPurchase in world.js entfernt)
 
 test('final evidence: wages preceding their private close still support a later claim once settled',()=>{
  const s=evidenceScene(),q=s.quests['quest.source'];q.payout_gold=3;

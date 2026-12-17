@@ -277,19 +277,22 @@ test('Arch-P4: "Erneut übernehmen" after a partial takeover books its good line
     assert.deepEqual(g.state(), direct.state());
 });
 
-test('Arch-P4: "Erneut übernehmen" of a purchase reply books gold and the bed once, as a direct success does', async () => {
+// Handel Stufe 3 (R5): the clerk's price in the reply books nothing, his limit of the turn before included; the re-read
+// stores the same offer as a direct success, and nothing is paid twice or at all
+test('Arch-P4: "Erneut übernehmen" of a purchase reply stores the same offer as a direct success does, nothing paid', async () => {
     const direct = await bedAsked();
     const coin = direct.state().entities.pc.sheet.gold;
     await direct.reply('"A bed? 4 gold," says the clerk.', BED);
-    assert.equal(direct.state().entities.pc.sheet.gold, coin - 4);
+    assert.equal(direct.state().entities.pc.sheet.gold, coin);
+    assert.ok(Object.values(direct.state().offers).some((o) => o.status === 'open' && o.lines.some((l) => l.service === 'lodging' && l.price_gold === 4)), 'the bed at 4 gold on offer');
     const g = await bedAsked();
     const r = await g.reply('"A bed? 4 gold," says the clerk.', GARBAGE);
     assert.equal(r.record.extraction.status, 'failed');
     assert.equal(g.state().entities.pc.sheet.gold, coin, 'no total read: nothing bought yet');
     await reread(g, r.id, BED);
     const s = g.state();
-    assert.equal(s.entities.pc.sheet.gold, coin - 4, 'paid once');
-    assert.equal((s.services || []).filter((x) => x.service === 'lodging').length, 1, 'one bed');
+    assert.equal(s.entities.pc.sheet.gold, coin, 'nothing paid');
+    assert.equal((s.services || []).filter((x) => x.service === 'lodging').length, 0, 'no bed booked from the reply');
     assert.deepEqual(s.entities.pc.sheet.inventory, direct.state().entities.pc.sheet.inventory);
     assert.deepEqual(s, direct.state());
     assert.deepEqual(foldChat(structuredClone(g.chat)).state, s, 'a reload folds the same world');
@@ -358,7 +361,8 @@ test('Arch-P4 hint (a): an overreach (a P change Alaric had not decided) is not 
     const coin = g.state().entities.pc.sheet.gold;
     await g.reply('"No beds left," says the clerk.', fill({ expected: { 1: { priced: false, taken_anyway: false } }, deltas: [] }));
     await g.player('I want a bath.', [{ seq: 1, type: 'buy', what: 'a bath', from: null, qty: null, max_gold: null, any_price: false, quote: 'I want a bath.' }]);
-    const r = await g.reply('He sinks into the tub the clerk fills.', fill({ expected: { 1: { priced: false, taken_anyway: true } }, deltas: [] }));
+    // (Handel Stufe 3: a trade step asks no answer any more; the extractor names the overreach itself)
+    const r = await g.reply('He sinks into the tub the clerk fills.', fill({ expected: {}, deltas: [{ seq: 1, type: 'overreach', kind: 'purchase', what: 'the reply had Alaric take a bath he had not bought' }] }));
     assert.ok(r.record.events.some((e) => e.t === 'overreach.noted'));
     assert.equal(g.state().entities.pc.sheet.gold, coin);
     assert.match(panel(g, r.id), /OVERREACH — the reply decided for Alaric what he had not decided \(.+\); it was not applied · swipe to retell/);

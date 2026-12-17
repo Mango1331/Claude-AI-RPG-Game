@@ -130,6 +130,6 @@ test('Gegenprobe b16-rogue-sale#71: bought and read in one message (the planner 
     const out = await replayRun(await engineAt(), loadRun('b16-rogue-sale'));
     const c = out.cases['b16-rogue-sale#71'];
     const resolved = c.events.filter((e) => e.t === 'cmd.resolved').map((e) => [e.d.seq, e.d.type, e.d.status, e.d.reason || null]);
-    assert.deepEqual(resolved, [[1, 'offer.accept', 'resolved', null], [2, 'activity', 'clarify', 'how long?']], 'until .282: activity refused, "he holds no \\"the Primer of Mend\\" the engine knows"');
+    assert.deepEqual(resolved, [[1, 'trade', 'resolved', null], [2, 'activity', 'clarify', 'how long?']], 'until .282: activity refused, "he holds no \\"the Primer of Mend\\" the engine knows"');
     // protection: a {new} name he holds no manual of (or several of) stays refused
 });

@@ -681,8 +681,8 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     // were two stones, the bought one without its profile): goods a purchase of this turn booked are the purchase's,
     // with the offer's profile, in exactly the units paid. The story's hand-over of the same goods by that seller, in
     // that number, is that purchase and no second thing; a gift, another thing, a part of them or a unit beyond the
-    // paid ones stands as the story has it. Purchases: the one his command booked (offer.accept) and the ones his
-    // decision books on an offer of this answer (offer below); a hand-over told before that offer waits for it
+    // paid ones stands as the story has it. Purchases: the one his command booked (Handel Stufe 3, R5: nothing books from
+    // the answer, so no hand-over waits for an offer of it)
     const bought = cPath ? (outcome.booked?.goods || []).map((g) => ({ ...g, left: g.units })) : [];
     const refusedDuplicateTake = new Set();
     const takenByStep = new Map(); // .281 Etappe 5 (B15): a TAKE step's fallback object of a bare confirmation
@@ -691,12 +691,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     const foundNotTaken = [];
     const boughtNames = new Set(); // a refused object.new's name: its object.move {new: name} goes with it
     const grantedNames = new Set(); // User29 P33: the same for a line that retold the engine's grant (same_as)
-    const deferred = []; // the hand-overs waiting for the offer of this answer that his purchase decision may take
     const purchaseOf = (name, from, units) => bought.find((g) => g.left > 0 && g.seller === from && g.left === units && sameGoods(name, g.what)) || null;
-    const awaitsPurchase = (name, from, units, seq) => cPath
-        && s.decisions.some((x) => x.kind === 'purchase' && (x.max_gold !== null || x.any_price) && x.at === s.scene.at && (!x.seller || x.seller === from) && sameWant(x.what, name))
-        && fw.accept.some((y) => y.type === 'offer' && (y.seq ?? 0) > (seq ?? 0) && idOf(y.seller) === from
-            && (y.lines || []).some((l) => (l.kind ?? 'goods') === 'goods' && sameGoods(name, l.what) && (Number(l.qty) || 1) === units));
     const handedBought = (d, g) => {
         g.left = 0;
         reject(d, 'engine_booked', `the purchase of ${g.what} from ${entityLabel(s, g.seller)} handed it to him already, with the offer's profile`);
@@ -3090,8 +3085,6 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         acceptStep(d);
         if (waitingWay && !waitsHere(waitingWay.g)) setOut(); // Arch-P3/4 fix (§13.4.2): the step it waited for is settled
     }
-    // a hand-over whose offer never came to be (refused) stands as the story told it
-    settleDeferred();
     // Arch-P4 fix (Kanon §2 Namenswissen, §13.7.2): the part of a name this reply or his message says is what Alaric knows of
     // it, whatever lines the answer holds. The pass at the end of reportToEvents runs only where a line goes through it (v3);
     // a reply of other lines alone (a person met elsewhere, answer, place or time lines) learned nothing, so "Hild and I set
@@ -4834,7 +4827,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             && !Object.values(s.objects).some(o => o.holder?.loc === loc && sameGoods(o.name, d.name));
     }
 
-    function objectNew(d, settling = false) {
+    function objectNew(d) {
         // .281 Etappe 5 (B13, ENT-358): a thing exists at least once, in whole units (delta-1.20: object.new qty >= 1)
         // Refused like a schema error: no namesake fallback of his TAKE and no move of it by that name
         if (d.qty != null && !(Number.isSafeInteger(d.qty) && d.qty >= 1)) {
@@ -4848,7 +4841,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         let holder = holderOf(d.holder);
         if (!holder) { reject(d, 'object', `unknown holder ${String(d.holder).slice(0, 40)}`); return; }
         // User29 P33 (#136; Fachplan §6 P33, §16.3): what the engine's fight end granted this turn is no second object
-        const engineDup = settling ? null : engineDuplicate(d, holder);
+        const engineDup = engineDuplicate(d, holder);
         if (engineDup?.same) return;
         if (engineDup?.possible && holder.entity === 'pc') holder = { loc: s.scene.at };
         if (camp && holder.entity === 'pc' && !(camp.gather || []).some(n => sameGoods(n, d.name))) {
@@ -4859,14 +4852,14 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         // shared check (anchors.js bindAnchorEvents): a contract of his active, in its search area where he is, this world
         // event, no halt before it in this reply, one identity. Refused, it stays an ordinary thing of the story and the
         // narrator hears why; a thing of the same name without the field is never the contract's thing
-        if (cPath && rulesetOf(s) >= 2 && typeof d.anchor === 'string' && d.anchor.trim() && !settling && bindReported(d, holder)) return;
+        if (cPath && rulesetOf(s) >= 2 && typeof d.anchor === 'string' && d.anchor.trim() && bindReported(d, holder)) return;
         // Nutzertest D4 (ENT-431): a thing the reply ties to his active contract (for_quest) and calls by that contract's
         // thing is reported as that thing, wherever he finds it: the same check (a bound one makes it that thing, no copy)
-        const tagged = cPath && rulesetOf(s) >= 2 && !settling && !(typeof d.anchor === 'string' && d.anchor.trim()) && d.for_quest
+        const tagged = cPath && rulesetOf(s) >= 2 && !(typeof d.anchor === 'string' && d.anchor.trim()) && d.for_quest
             ? taggedThing(s, questRef(d.for_quest)?.id, d.name) : null;
         if (tagged && bindReported({ ...d, anchor: tagged }, holder)) return;
         // what the firewall let through only as a find in his own take (foundInTake) is his only as the contract's thing
-        if (holder.entity === 'pc' && !(auth.take || []).length && !auth.gather && !settling) {
+        if (holder.entity === 'pc' && !(auth.take || []).length && !auth.gather) {
             reject(d, 'pc_inventory', 'found in what he took, a thing is his only as his contract\'s thing; anything else needs his own take'); return;
         }
         // A real source (featureKey) can distinguish another item from an NPC's or PC's possession.
@@ -4902,7 +4895,6 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             const units = Number.isInteger(d.qty) && d.qty > 0 ? d.qty : 1;
             const g = purchaseOf(d.name, holder.entity, units);
             if (g) { boughtNames.add(normText(d.name)); handedBought(d, g); return; }
-            if (!settling && awaitsPurchase(d.name, holder.entity, units, d.seq)) { pendingSteps.add(d); deferred.push(d); return; }
         }
         const q = d.for_quest ? questRef(d.for_quest) : null;
         // .281 Etappe 9 (F5b Teil A; Fachplan F §3.4 2., ENT-267, ENT-333): a new report of a thing that is already here at
@@ -5067,13 +5059,12 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         return true;
     }
 
-    function objectMove(d, settling = false) {
+    function objectMove(d) {
         const fresh = typeof d.object?.new === 'string' ? normText(d.object.new) : null;
         if (fresh && grantedNames.has(fresh) && !objectsNew.get(fresh)) { reject(d, 'engine_booked', 'the engine granted it this turn already'); return; }
         if (fresh && objectsNew.has(fresh) && !objectsNew.get(fresh)) { reject(d, 'object', 'ambiguous new object name; distinguish the objects'); return; }
         if (fresh && !objectsNew.has(fresh)) {
             if (boughtNames.has(fresh)) { reject(d, 'engine_booked', 'the purchase handed it to him already'); return; }
-            if (!settling && deferred.some((x) => x.type === 'object.new' && normText(x.name) === fresh)) { pendingSteps.add(d); deferred.push(d); return; }
         }
         const o = objectRef(d.object);
         const to = holderOf(d.to);
@@ -5107,7 +5098,6 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             const units = d.qty && d.qty < (o.qty ?? 1) ? d.qty : (o.qty ?? 1);
             const g = purchaseOf(o.name, o.holder.entity, units);
             if (g) { handedBought(d, g); return; }
-            if (!settling && awaitsPurchase(o.name, o.holder.entity, units, d.seq)) { pendingSteps.add(d); deferred.push(d); return; }
         }
         // Mechanik-Naturtest BUY-01 (M4-F-31010 #10: "Fourteen gold the lot", his coin refused, the reply's own overreach
         // "Alaric buys the lot of pelts and tusks from the trader for fourteen gold, unbooked", and the bundle moved into his
@@ -5220,23 +5210,6 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     }
 
     function offer(d) {
-        offerLines(d);
-        settleDeferred();
-    }
-
-    function settleDeferred() {
-        const was = step;
-        for (const x of deferred.splice(0)) {
-            step = { kind: 'delta', type: x.type, seq: x.seq ?? 0, granted: new Set() };
-            pendingSteps.delete(x);
-            if (x.type === 'object.new') objectNew(x, true);
-            else objectMove(x, true);
-            acceptStep(x);
-        }
-        step = was;
-    }
-
-    function offerLines(d) {
         const seller = idOf(d.seller);
         // Naturtest KR2-04: a seller this reply brought in and its move left behind offers him at the place he reached: they
         // are with him there – the engine's own reading of the reply's lines, as at the arrival (admitPresence: the dead, a

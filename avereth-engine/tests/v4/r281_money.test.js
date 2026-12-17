@@ -120,7 +120,9 @@ test('MUENZLESER_MEHRFACH: one exact reader – whole gold or incomplete, for of
         raw.deltas = [bid]; raw.expected = {};
         s.decisions.push({ id: 'dec.test.sale', kind: 'sale', turn: s.turn, at: s.scene.at, seller: bid.buyer, object: ENC40, qty: 14, min_gold: 50, seq: 1 });
         const r = applyWorld(s, content, raw, { msg: 116, prose });
-        assert.deepEqual(coin(r), [50], 'B sale');
+        // Handel Stufe 3 (R5): a bid in the reply books nothing, an earlier consent to sell included; the bid stands at 50
+        assert.deepEqual(coin(r), [], 'B sale');
+        assert.equal(r.events.find((e) => e.t === 'offer.created')?.d.offer?.price_gold, 50, 'B bid of 50');
         assert.deepEqual(corrected(r), [], 'B no correction');
     }
     // C, D – gifts: "five gold" 5, "1,200 gold" 1200; a fraction of gold and a sum in silver book nothing
@@ -132,14 +134,16 @@ test('MUENZLESER_MEHRFACH: one exact reader – whole gold or incomplete, for of
         assert.deepEqual(coin(r), want, `${money} of "${prose}"`);
         assert.deepEqual(corrected(r), [], money);
     }
-    // E – his own payment card "I pay Tam five gold": the card for the planner's 5; 50 is no card
+    // E – his own payment "I pay Tam five gold" (Handel HF4-A: a pay with no purpose is a gift given now, no card): five
+    // gold leave his purse, never the 50 an old answer had made of his words
     {
         const m = 'I pay Tam five gold.';
         const pay = (amount, words = 'five gold', message = m) => [{ seq: 1, type: 'pay', to: TAM, amount_gold: amount, for: null, quote: message, money: { quote: words }, recipient_quote: null }];
-        const five = turn(hall(), m, pay(5));
-        assert.deepEqual(five.events.filter((e) => e.t === 'decision.opened').map((e) => e.d.decision.amount_gold), [5], 'E card of 5');
-        const fifty = turn(hall(), m, pay(50));
-        assert.deepEqual(fifty.events.filter((e) => e.t === 'decision.opened'), [], 'E no card of 50');
+        for (const amount of [5, 50]) {
+            const r = turn(hall(), m, pay(amount));
+            assert.deepEqual(coin(r), [-5], `E five gold given (${amount})`);
+            assert.deepEqual(r.events.filter((e) => e.t === 'decision.opened'), [], `E no card (${amount})`);
+        }
         // … and "I pay Tam five silver" is no gold: no card, no coin, whatever the planner made of it
         const s5 = 'I pay Tam five silver.';
         for (const amount of [5, 50]) {

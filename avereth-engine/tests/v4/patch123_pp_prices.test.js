@@ -66,10 +66,7 @@ test('illegal attacks and living opposition do not gain the new award (B1: no hi
  x.enc.combatants.strong.current.defeated=true;const award=fightProgress(x.state,c,x.enc);assert.equal(award.length,1);
  delete x.state.meta.f_balance;assert.deepEqual(fightProgress(x.state,c,x.enc),award);
 });
-test('an already correct new price can fulfill explicit advance consent normally',()=>{
- const s=shop();s.decisions=[{id:'dec.buy',kind:'purchase',turn:s.turn,seq:1,at:s.scene.at,seller:'npc.alda',what:'superior F-Rank sword',qty:1,max_gold:260,any_price:false}];
- const r=publish(s,'superior F-Rank sword',260);assert.equal(r.events.filter(e=>e.t==='transaction.completed').length,1);assert.equal(r.state.entities.pc.sheet.gold,1740);
-});
+// Handel Stufe 3: Test "an already correct new price can fulfill explicit advance consent normally" entfernt – R5: Vorabzustimmung erfüllt sich nicht mehr aus der Antwort (Stufe 3)
 // Handel Stufe 1.2 (Fachplan Handel 11 §3.1 „Kein Zwischenzustand“, R3; HF1-A) ersetzt „non-gear goods and lodging retain
 // their narrated prices“: Heilware hat ab Stufe 1 ihren Katalogwert als Engine-Preis; Unterkunft bleibt bis Stufe 2 erfasst
 test('healing goods take their catalog price from stage 1 on; lodging keeps its narrated price until stage 2',()=>{
@@ -90,9 +87,10 @@ test('real victory books PP while LP retains the old gate and no unrecorded deve
  const result=endEncounterEvents(g.state,c,enc);assert.equal(result.events.filter(e=>e.t==='skill.progress').length,1);
  assert.ok(!result.events.some(e=>e.t==='growth.noted'||e.t==='growth.progress'||e.t==='growth.evidence'));
 });
-test('D: a bounded package buys all corrected lines atomically',()=>{
+// Handel Stufe 3 (R5): the package offered in the reply books nothing, his limit included; the engine's prices stand
+test('D: a bounded package offered in the reply books nothing; its lines carry the corrected prices',()=>{
  const s=shop();s.decisions=[{id:'dec.buy',kind:'purchase',turn:s.turn,seq:1,at:s.scene.at,seller:'npc.alda',what:'superior F-Rank sword and fine F-Rank plate armor',qty:null,max_gold:1000,any_price:true}];
  const r=applyWorld(s,c,{scene:s.scene.at,expected:{},deltas:[{seq:1,type:'offer',seller:'npc.alda',lines:[{what:'superior F-Rank sword',kind:'goods',equipment:true,qty:1,price_gold:60,said:'60 gold for the sword.'},{what:'fine F-Rank plate armor',kind:'goods',equipment:true,qty:1,price_gold:30,said:'30 gold for the armor.'}]}]},{msg:20,prose:'60 gold for the sword. 30 gold for the armor.'});
- assert.equal(r.state.entities.pc.sheet.gold,1668);assert.equal(r.events.filter(e=>e.t==='transaction.completed').length,1);assert.equal(r.events.filter(e=>e.t==='object.created').length,2);
+ assert.equal(r.state.entities.pc.sheet.gold,2000);assert.equal(r.events.filter(e=>e.t==='transaction.completed').length,0);assert.equal(r.events.filter(e=>e.t==='object.created').length,0);
  assert.deepEqual(offered(r).lines.map(l=>l.price_gold),[260,72]);
 });

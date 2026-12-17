@@ -35,8 +35,9 @@ test('I-P0 (ENT-227/286/287): no world motif of a live run in the static prompts
     // the planner's hand-over: go, then give, to a role
     assert.match(prompts.planner, /\("I go to the healer and hand her the basket", "I'll follow you up to hand it over myself"\): go, then give \{object, to\}/);
     // the interpreter's examples: the same number and commands, smoked fish
-    assert.match(prompts.interpreter, /OFFERS: offer\.ferry \(ferryman: l1 crossing 2 gold, l2 smoked fish 3 for 2 gold\)\nMESSAGE: \*i paid the ferryman/);
-    assert.match(prompts.interpreter, /MESSAGE: Six of the fish, please\.\n→ \{"commands":\[\{"seq":1,"type":"offer\.accept","offer":"offer\.ferry","lines":\["l2"\],"qty":6,/);
+    // (Handel Stufe 3: the example catalog is the one book of trade lines, the command is trade)
+    assert.match(prompts.interpreter, /offer\.ferry\/l2 \(npc\.ferryman: ferryman SELLS to Alaric: smoked fish; 3 units; 2 gold for 3\)\nMESSAGE: \*i paid the ferryman/);
+    assert.match(prompts.interpreter, /MESSAGE: Six of the fish, please\.\n→ \{"commands":\[\{"seq":1,"type":"trade","line":"offer\.ferry\/l2","with":null,"what":"smoked fish","side":"buy","qty":6,/);
     assert.equal(EXAMPLE_MESSAGES.length, 15);
     // ENT-286 A: the city's day text names travellers of other realms
     assert.match(content.rules.settlements.crowd.city.day, /craftsmen at open fronts, now and then travellers from other realms in their own dress$/);

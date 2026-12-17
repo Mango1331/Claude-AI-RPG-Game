@@ -265,7 +265,9 @@ test('.281 campaign (4a): registration, board v2, a halted leg, REACH and settle
         assert.equal(s.offers[offer.id].lines.find((l) => l.id === lot).sold, 1);
         assert.deepEqual(active(g, 'transaction.completed').filter((e) => e.d.offer === offer.id).map((e) => [e.d.units, e.d.gold]), [[[1], 3]], 'one purchase booked: the edited one');
         const next = await act(g, 'And the rest of the bottles?');
-        assert.match(offersLine(g.seen.plan), /item="bottles of lamp oil"; 2 left, 6 gold for them/, 'the planner\'s catalog: what is left and its price');
+        // (Handel Stufe 3: the planner reads the one BOOK of trade lines – what is left of the lot and its price per unit)
+        const bookLine = (g.seen.plan || []).map((m) => m.content).join('\n').split('\n').find((l) => l.includes('BOOK (')) || '';
+        assert.match(bookLine, /SELLS to Alaric: bottles of lamp oil; 2 of 3 left; 9 gold for 3 \(3 each\)/, 'the planner\'s catalog: what is left and its price');
         assert.match(block(next.context?.text, 'TRADE HERE NOW'), /bottles of lamp oil: [^·]+ · 2 left, 6 gold for them/);
         await answer(g, 'Tam taps the two bottles left on the counter.');
         assert.match(offersLine(g.seen.extract), /item="bottles of lamp oil"; 2 left, 6 gold for them/, 'the extractor\'s catalog: the same rest');

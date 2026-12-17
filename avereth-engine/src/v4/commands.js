@@ -15,7 +15,7 @@ const resumable = (s, ctx, known, to) => !!known && !ctx.auth.journey && !!s.pla
 import { following, partyDecision, hasPartyTerms } from '../party.js';
 import { applyEvent } from '../state.js';
 import { tradeDraft, selectableLine, bookOf } from '../trade_input.js';
-import { consentOf, namedGold, shownIn } from './consent.js';
+import { consentOf, namedGold, shownIn, QUESTION } from './consent.js';
 import { campInspection, campLine, ordinarySupply, looksDownOnCamp } from './camp.js';
 import { floorRefusal, namedLevel } from './dungeon.js';
 import { questVisible } from '../content.js';
@@ -2259,10 +2259,12 @@ const HANDLERS = {
         // gold ist der Betrag, den seine Worte (die Zahl in seinem Zitat, eine Goldsumme der Nachricht) oder die letzte
         // Antwort nennen; eine Zahl, die nur der Planer nennt, ist keiner (er ist keine Betragsautorität): dann fehlt er
         const said = Number.isSafeInteger(c.gold) && c.gold > 0 ? c.gold : null;
-        const gold = said && (numberRuns(String(c.quote || '')).includes(said) || namedGold(env(ctx).text).gold?.includes(said) || shownIn(ctx.recent, said)) ? said : null;
-        if (!present(s, c.to)) return { status: 'refused', reason: 'nobody to pay', line: 'CANNOT PAY — the one he means to pay is not here.' };
-        const fee = registrationFee(s, content, c, gold, ctx, emit);
+        // Z4 wie beim Handel (consent.js): ein Schritt, dessen Zitat eine Frage ist, zahlt nichts – der Betrag bleibt offen
+        const gold = said && !QUESTION.test(String(c.quote || '')) && (numberRuns(String(c.quote || '')).includes(said) || namedGold(env(ctx).text).gold?.includes(said) || shownIn(ctx.recent, said)) ? said : null;
+        // die Gebühr der Gilde zuerst: ohne Empfänger (oder an das Personal des Schalters) ist sie die der Gilde (GPT-P1-02)
+        const fee = typeof c.to === 'string' && !present(s, c.to) ? null : registrationFee(s, content, c, gold, ctx, emit);
         if (fee) return fee;
+        if (!present(s, c.to)) return { status: 'refused', reason: 'nobody to pay', line: 'CANNOT PAY — the one he means to pay is not here.' };
         // die Münzen eines Handels, den diese Nachricht mit derselben Person bucht, sind die Münzen dieses Handels (ein Korb, nie zweimal)
         if ((ctx.consent?.baskets || []).some((b) => b.party === c.to && b.action === 'book' && (gold === null || gold === b.total)))
             return { status: 'resolved', done: true, line: 'TRADE — the coin of the trade above already pays this; nothing is paid again.' };

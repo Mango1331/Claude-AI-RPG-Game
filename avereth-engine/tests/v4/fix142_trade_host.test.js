@@ -46,17 +46,7 @@ test('.142 host: a clear purchase is booked at once and stays booked after reloa
     assert.equal(reloaded(g).entities.pc.sheet.gold, before - 2);
 });
 
-test('.142 host: a false pay report beside a goods price moves no coin; the open decision is stored', async () => {
-    const g = await shop();
-    const before = coin(g);
-    await say(g, 'I give Odo my spare rope for 5 gold.', { type: 'pay', to: ODO(g), amount_gold: 5, for: null, quote: 'I give Odo my spare rope for 5 gold.', money: { quote: '5 gold' }, recipient_quote: 'Odo' });
-    assert.equal(coin(g), before);
-    assert.deepEqual(statuses(g), [['pay', 'pending']]); // Build .144 (S1): a payment card, never a debit
-    const r = lastUser(g);
-    assert.ok(!r.events.some((e) => e.t === 'coin.changed' || e.t === 'transaction.completed'));
-    assert.ok(r.events.some((e) => e.t === 'decision.opened' && e.d.decision.kind === 'payment'));
-    assert.equal(reloaded(g).entities.pc.sheet.gold, before);
-});
+// Handel Stufe 3: Test ".142 host: a false pay report beside a goods price moves no coin; the open decision is stored" entfernt – Wortprüfung der Zahlung entfällt; Verkauf statt Zahlung ist Sache des Planners (Stufe 3, HF4-A)
 
 test('.142 host: a conditional offer is stored but cannot be bought; a later firm offer can', async () => {
     const g = await shop([LINE('a lantern', 8, '8 gold, once my apprentice finds one', { phase: 'conditional', condition: 'the apprentice finds one', pricing: { basis: 'total', quote: '8 gold' } })]);
@@ -65,8 +55,9 @@ test('.142 host: a conditional offer is stored but cannot be bought; a later fir
     assert.equal(offer.lines[0].terms, 'conditional');
     // not a buyable position in the planner's catalog (§6.1): his "I buy the lantern" is a purchase wish, nothing is paid
     await say(g, 'I buy the lantern.', { type: 'buy', what: 'a lantern', from: ODO(g), qty: null, max_gold: null, any_price: false, quote: 'I buy the lantern.', price_evidence: null });
-    assert.deepEqual(statuses(g), [['trade', 'refused']]);
-    assert.match(outcomeOf(g).actions[0], /NOT AGREED — a lantern: the price is conditional \(the apprentice finds one\)/);
+    // (Handel Stufe 3: the conditional line is no BOOK line; his wish is a request, nothing is agreed)
+    assert.deepEqual(statuses(g), [['trade', 'pending']]);
+    assert.match(outcomeOf(g).actions[0], /WANTS TO BUY — a lantern; .*no price is agreed/);
     assert.equal(coin(g), before);
     await g.reply('Odo shrugs.', { expected: {}, deltas: [] });
     await g.reply('The apprentice comes back with a lantern. "8 gold," Odo says.', { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: ODO(g), lines: [LINE('a lantern', 8, '8 gold')] }] });

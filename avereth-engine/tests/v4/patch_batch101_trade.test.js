@@ -24,13 +24,7 @@ for (const mode of ['too cheap', 'absent buyer', 'no bid']) test(`101 sale: Expe
     assert.equal(r.state.objects[object].qty, s.objects[object].qty);
     assert.ok(!r.events.some(e => e.t === 'transaction.completed'));
 });
-test('101 sale: a matching current bid commits once at its actual price and survives replay', () => {
-    const s = turn(base(), [sell]);
-    const r = applyWorld(s, content, { scene: s.scene.at, expected: { 1: { sold: true, price_gold: 5 } }, deltas: [bid(7, s.scene.at), { seq: 2, type: 'leave', who: buyer, scene: s.scene.at }] }, { msg: 501, prose: 'The clerk says, "I will pay 7 gold for this plate." He pays, then leaves.' });
-    assert.equal(r.state.entities.pc.sheet.gold, s.entities.pc.sheet.gold + 7);
-    assert.equal(r.events.filter(e => e.t === 'transaction.completed').length, 1);
-    const replay = structuredClone(s); for (const e of JSON.parse(JSON.stringify(r.events))) applyEvent(replay, e); assert.deepEqual(replay, r.state);
-});
+// Handel Stufe 3: Test "101 sale: a matching current bid commits once at its actual price and survives replay" entfernt – R5: ein Gebot in der Antwort bucht nicht, auch nicht nach Vorabzustimmung (Stufe 3)
 for (const mode of ['missing second item', 'duplicate item', 'absent buyer']) test(`101 shared sale preflight: ${mode} emits nothing`, () => {
     const s = base(), events = [], before = structuredClone(s);
     const items = [{ ref: object, units: 1, splitId: 'obj.split' }];
@@ -61,10 +55,7 @@ function destinationTrade({ price = 6, arrive = true, ambiguous = false } = {}) 
     const r = applyWorld(t, content, { scene: at, expected: { 1: { arrived: arrive, at: arrive ? at : null, with: [] }, 2: { priced: true, taken_anyway: false } }, deltas }, { msg: 502, prose: `The innkeeper offers a corner room for ${price} gold.` });
     return { t, r };
 }
-test('101 destination purchase: GO then room within limit buys once after actual arrival', () => {
-    const { t, r } = destinationTrade(); assert.equal(r.state.entities.pc.sheet.gold, t.entities.pc.sheet.gold - 6);
-    assert.equal(r.events.filter(e => e.t === 'transaction.completed').length, 1); assert.equal(r.events.filter(e => e.t === 'service.granted').length, 1);
-});
+// Handel Stufe 3: Test "101 destination purchase: GO then room within limit buys once after actual arrival" entfernt – R5: ein Angebot in der Antwort bucht nicht, auch nicht innerhalb seiner Grenze (Stufe 3)
 for (const [name, opts] of [['no arrival', { arrive: false }], ['too costly', { price: 11 }], ['ambiguous seller', { ambiguous: true }]]) {
     test(`101 destination purchase: ${name} never charges`, () => {
         const { t, r } = destinationTrade(opts); assert.equal(r.state.entities.pc.sheet.gold, t.entities.pc.sheet.gold);

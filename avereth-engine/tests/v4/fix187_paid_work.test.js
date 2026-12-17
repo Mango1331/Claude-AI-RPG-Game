@@ -90,14 +90,15 @@ test('.187 P1 against: services he buys stay purchases – a bath, a healer, a g
     }
 });
 
-test('.187 P1 against: a task with no direction is asked about, unless his own words hire it (no own decision of the engine)', async () => {
+test('.187 P1 against: a task with no direction is bought by his trade on it at its shown price (Handel Stufe 3: no hiring-word check)', async () => {
     const g = await village([LINE('clear the rats from your cellar', 4, '4 gold')], 'He goes to the well. The ratcatcher-cooper is there. "clear the rats from your cellar, 4 gold."');
     const o = open(g)[0];
     assert.ok(o, 'a task alone is stored (it may be bought)');
     const before = coin(g);
     await say(g, 'Agreed, 4 gold.', { type: 'offer.accept', offer: o.id, lines: ['l1'], qty: null, party_words: null, agreed_gold: 4, price_evidence: { basis: 'total', quote: '4 gold' }, quote: 'Agreed, 4 gold.' });
-    assert.equal(coin(g), before, 'asked, not booked');
-    assert.equal(lastUser(g).command?.panels?.[0]?.startsWith('[SYSTEM // CLARIFY]'), true, JSON.stringify(lastUser(g).command));
+    // Handel Stufe 3: no hiring-word check any more – his trade on the line at its shown price is his consent (consentOf);
+    // which side works is the planner's side field (a task he is paid for is no BOOK line: trade_input.js bookable)
+    assert.equal(coin(g), before - 4, 'his agreement to the shown price books it');
     const h = await village([LINE('clear the rats from your cellar', 4, '4 gold')], 'He goes to the well. The ratcatcher-cooper is there. "clear the rats from your cellar, 4 gold."');
     const hb = coin(h);
     await say(h, 'I hire you to clear the rats, 4 gold.', { type: 'offer.accept', offer: open(h)[0].id, lines: ['l1'], qty: null, party_words: null, agreed_gold: 4, price_evidence: { basis: 'total', quote: '4 gold' }, quote: 'I hire you to clear the rats, 4 gold.' });
@@ -122,7 +123,7 @@ test('.187 P1 paidWorkLine: both signs make work; the deed alone is unclear; a b
 // A hunter he hires does the deed himself and is paid by Alaric: "for my trouble", "my wages", "I'll track it down for
 // him" name the seller as the one who works. Such a line is a service he may buy (asked unless his words hire it), never
 // work Alaric would do. The village's hunt for Alaric (Rogue #116) stays work.
-test('.187 P1 follow-up: a hunter Alaric hires is a service he buys when his words hire it – never refused as his own work', async () => {
+test('.187 P1 follow-up: a hunter Alaric hires is a service he buys – never refused as his own work', async () => {
     for (const [what, said] of [
         ['track down and kill the wolf that took your goat', '"12 gold for my trouble, and I\'ll have it skinned by dusk."'],
         ['hunt the boar in the beech wood', '"My wages are 12 gold, paid before I go."'],
@@ -142,8 +143,7 @@ test('.187 P1 follow-up: a hunter Alaric hires is a service he buys when his wor
     const h = await village([LINE('track down and kill the wolf that took your goat', 12, '"12 gold for my trouble."')], 'He goes to the well. A hunter is there. "12 gold for my trouble."');
     const hb = coin(h);
     await say(h, 'Agreed, 12 gold.', { type: 'offer.accept', offer: open(h)[0].id, lines: ['l1'], qty: null, party_words: null, agreed_gold: 12, price_evidence: { basis: 'total', quote: '12 gold' }, quote: 'Agreed, 12 gold.' });
-    assert.equal(coin(h), hb, 'without his hiring words it is asked, not booked');
-    assert.equal(lastUser(h).command?.panels?.[0]?.startsWith('[SYSTEM // CLARIFY]'), true);
+    assert.equal(coin(h), hb - 12, 'Handel Stufe 3: his agreement to the shown price books it (no hiring-word check)');
     const t = (what, said = null) => paidWorkLine({ kind: 'service', service: 'other', what, said });
     // the review's probe (§3.3): a pest controller sells his own work, "for the village" names only who benefits
     assert.equal(t('kill the rats for the village', "Pay me 5 gold and I'll do it"), 'unclear');

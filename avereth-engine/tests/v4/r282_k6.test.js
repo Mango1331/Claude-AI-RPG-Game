@@ -47,13 +47,10 @@ const status = (r) => r.ctx.resolutions.map((x) => x.status);
 const L = (what, price_gold, said, qty = 1, more = {}) => ({ what, kind: 'goods', service: null, qty, price_gold, said, effect: null, teaches: null, equipment: false, phase: 'firm', condition: null, pricing: { basis: 'total', quote: said }, ...more });
 const tamOffer = (s) => Object.values(s.offers).filter((o) => o.status === 'open' && o.seller === TAM && !o.bid).at(-1);
 
-test('(1) E5-08: "Deal." to several separately priced positions the planner picked is a question; words that choose them buy them', () => {
+// Handel Stufe 3: which lines a bare "Deal." means is the planner's pick (trade names the line; no word check of the
+// selection any more – the half of E5-08 that asked about "Deal." is gone); words that choose them buy exactly them
+test('(1) E5-08: words that choose several separately priced positions buy exactly them', () => {
     const smith = () => { const s = next(clone(PLATES.state)); s.entities.pc.sheet.gold = 1000; return s; };
-    const ids = (s) => s.offers[LIST].lines.slice(0, 2).map((l) => l.id);
-    const s = smith();
-    const r = turn(s, 'Deal.', [{ seq: 1, type: 'offer.accept', offer: LIST, lines: ids(s), qty: null, quote: 'Deal.' }]);
-    assert.deepEqual([status(r), paid(r)], [['clarify'], []], 'until .281: the model\'s two positions were bought');
-    // his words naming them buy exactly them
     const t = smith();
     const [a, b] = t.offers[LIST].lines.slice(0, 2);
     const named = turn(t, `I take the ${a.what} and the ${b.what}.`, [{ seq: 1, type: 'offer.accept', offer: LIST, lines: [a.id, b.id], qty: null, quote: `I take the ${a.what} and the ${b.what}.` }]);

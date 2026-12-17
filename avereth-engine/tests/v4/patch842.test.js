@@ -45,12 +45,13 @@ test('8.4.2 fee 1 (live #9/#11, turns 5 and 6): 10 gold for the 2 silver fee is 
     assert.ok(!userEvents(g).some((e) => e.t === 'coin.changed' || e.t === 'transaction.completed'), 'the .30 run: coin.changed −10 "paid the guild registration clerk", transaction.completed');
     assert.equal(coin(g), 50);
     const lines = linesOf(g);
-    assert.match(lines, /^1\. NOT PAID — 10 gold is not the Guild's registration fee \(20 gold, one-time\): nothing is paid, his coin stays 50 gold\. Let the clerk name the fee; he has not paid it\./m);
+    // Handel Stufe 3 (HF4-A): a payment that is not the fee is a payment card, nothing is paid; the fee stands at 20 gold
+    assert.match(lines, /^1\. NOT PAID — payment card dec\.pay\.t5\.1: pay the guild registration clerk 10 gold for Guild registration\. Wallet 50 gold → 40 gold\. Nothing changed hands\./m);
     assert.match(lines, /^2\. REGISTERS — pending: the Guild's registration fee is 20 gold, one-time/m);
     assert.equal(g.state().offers[REGISTRATION_OFFER].status, 'open');
     assert.equal(g.state().offers[REGISTRATION_OFFER].lines[0].price_gold, 20);
     const r = await g.reply(fx.messages[10].mes, { expected: {}, deltas: [] });
-    assert.match(playerPanel(g, r.id), /ACTION NOT POSSIBLE — .*the Guild's registration fee is 20 gold, not 10 gold; nothing was paid/);
+    assert.match(playerPanel(g, r.id), /PAYMENT CARD — NOT PAID: 10 gold to the guild registration clerk for Guild registration/);
     // turn 6 as live: the fee
     await say(g, fx.messages[11].mes, ...planned(11));
     assert.equal(userEvents(g).find((e) => e.t === 'guild.registered')?.d.rank, 'Novice');
@@ -62,7 +63,7 @@ test('8.4.2 fee 2: a higher amount for the registration is no payment either; th
     const g = live(9);
     await say(g, '*I put 30 gold on the counter to register*', { type: 'pay', to: CLERK, amount_gold: 30, for: 'Guild registration', quote: 'I put 30 gold on the counter' }, { type: 'guild.register', quote: 'to register' });
     assert.equal(coin(g), 50);
-    assert.match(linesOf(g), /NOT PAID — 30 gold is not the Guild's registration fee \(20 gold/);
+    assert.match(linesOf(g), /NOT PAID — payment card dec\.pay\.t\d+\.1: pay the guild registration clerk 30 gold for Guild registration\..*\n2\. REGISTERS — pending: the Guild's registration fee is 20 gold/);
     await g.reply('"20 gold," she says, and pushes one coin back.', { expected: {}, deltas: [] });
     await say(g, '*I pay the two silver fee*', { type: 'pay', to: CLERK, amount_gold: 20, for: 'Guild registration fee', quote: 'I pay the two silver fee' });
     assert.ok(userEvents(g).some((e) => e.t === 'guild.registered'));

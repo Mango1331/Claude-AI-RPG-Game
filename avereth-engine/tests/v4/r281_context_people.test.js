@@ -273,11 +273,12 @@ test('PFLICHTANGABEN (Wirtschaft B1, B15, U4, U5, U6; ENT-354, ENT-360, ENT-361)
     assert.equal(s.offers[o.id].lines[0].sold, 2);
     assert.match(trade, /RECORDED GOODS: bottles of lamp oil: [^·]+ · 1 left, 3 gold for them — offered by .+\[npc\.[^\]]+\]/);
     assert.ok(isP(c, 'trade_open') && isP(c, 'price_contract'), 'mandatory, with a flexible budget and rules allowance of 0');
-    // his limit binds also a turn later: the narrator is told it (U4, a repeated limit)
+    // (Handel Stufe 3, R5: a limit binds only the message that names it – consentOf; nothing books from a later reply,
+    // so the open request is told without it: no advance consent)
     playTurn(s, 'I buy a wedge of cheese for at most 5 gold.', [{ seq: 1, type: 'buy', what: 'wedge of cheese', from: TAMC, qty: null, max_gold: 5, any_price: false, quote: 'I buy a wedge of cheese for at most 5 gold', price_evidence: TOTAL('5 gold') }]);
     next(s);
     c = tradeCtx(s, 'Well?');
-    assert.match(blockOf(c.text, 'TRADE HERE NOW'), /HIS OPEN TRADE DECISIONS HERE \(nothing changed hands yet\): to buy wedge of cheese from .+ · at most 5 gold \(his own words\)/);
+    assert.match(blockOf(c.text, 'TRADE HERE NOW'), /HIS OPEN TRADE DECISIONS HERE \(nothing changed hands yet\): to buy wedge of cheese from .+ · no price agreed/);
     // the last bottle bought: the position is gone (bought up), not a purchase option
     playTurn(s, 'I buy the last bottle.', [{ seq: 1, type: 'offer.accept', offer: o.id, lines: ['l1'], qty: null, quote: 'I buy the last bottle.' }]);
     next(s);

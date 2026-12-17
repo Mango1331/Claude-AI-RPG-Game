@@ -140,7 +140,11 @@ function translateWith(c, book, state, content, all) {
     const party = typeof c.to === 'string' ? c.to : null;
     const o = c.object ? tradeObject(state, content, c.object) : null;
     const id = o?.id ?? c.object ?? null;
-    const rows = book.filter((r) => r.side === 'sell' && (!party || r.party === party) && (r.object === id || (r.objects || []).some((x) => x.id === id)));
+    // ein Los, das noch anderes von ihm enthält, ist nicht dieser eine Gegenstand: dann eine Anfrage (wie beim Teil eines
+    // Loses) – außer seine Verkäufe dieser Nachricht nennen jedes Stück des Loses (dann ist es das Los)
+    const sold = new Set(all.filter((x) => x?.type === 'sell' && (!party || x.to === party)).map((x) => tradeObject(state, content, x.object)?.id ?? x.object));
+    const rows = book.filter((r) => r.side === 'sell' && (!party || r.party === party)
+        && (r.object === id || ((r.objects || []).some((x) => x.id === id) && r.objects.every((x) => sold.has(x.id)))));
     const limit = num(c.min_gold);
     const what = o?.name ?? (typeof c.object === 'string' ? c.object : null);
     if (!rows.length) return [trade(c, { with: party, what, side: 'sell', qty, limit })];

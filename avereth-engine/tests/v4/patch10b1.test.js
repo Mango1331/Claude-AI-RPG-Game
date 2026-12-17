@@ -97,8 +97,10 @@ test('10B-1 pending, failed and absent predecessors stay blocked; closed offer i
     }
 });
 test('10B-1 guard still removes only the redundant registration', () => {
-    const r = guardCommands('I register as Alaric Red. I pay the fee.', [register, accept], { registrationPending: true, registrationOffer: 'offer.registration' });
-    assert.deepEqual(r.kept, [accept]); assert.equal(r.dropped[0].rule, 'redundant');
+    // (Handel Stufe 3: the fee is a trade on the registration's BOOK line)
+    const fee = { seq: 2, type: 'trade', line: 'offer.registration/l1', with: null, what: 'registration', side: 'buy', qty: null, alt: [], limit: null, needs: 1, quote: 'I pay the fee' };
+    const r = guardCommands('I register as Alaric Red. I pay the fee.', [register, fee], { registrationPending: true, registrationOffer: 'offer.registration' });
+    assert.deepEqual(r.kept, [fee]); assert.equal(r.dropped[0].rule, 'redundant');
 });
 
 test('10B-1 explicit legacy event IDs and knowledge are not renamed during reload', () => {

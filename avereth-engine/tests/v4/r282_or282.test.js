@@ -33,23 +33,22 @@ const lines = (t) => (t.outcome.actions || []).join('\n');
 const catalogOf = (s) => catalogText(buildCatalog(s, content, { c: true }));
 
 // ------------------------------------------------------------------------------------------------ Wirtschaft
-test('C01: the package he ordered is bought once at its total and is the bed he paid; the same loft named dearer, shorter or reworded is a new offer and charges nothing (D2); a meal alone is its own line', () => {
+test('C01: the package he ordered is Whitlow\'s offer, nothing booked from the reply (R5); the same loft named dearer, shorter or reworded is a new offer and charges nothing (D2); a meal alone is its own line', () => {
     const c = R.c236; // M235 "I buy the lot — loft, stew and bread for two — for four coppers total"; M236 Whitlow names 4 cp the lot
     const line = c.raw.deltas[0].lines[0];
     const reply = (more) => { const said = more.said; return { raw: { ...c.raw, deltas: [{ ...c.raw.deltas[0], lines: [{ ...line, ...more, pricing: { basis: 'total', quote: said.split(' for ')[0] } }] }] }, prose: `"${said}," Whitlow said.` }; };
     const run = ({ raw, prose }) => { const s = at('c236'); const r = applyWorld(s, content, raw, { msg: 236, prose }); return { paid: coin(s) - coin(r.state), system: r.system.join('\n'), r }; };
+    // Handel Stufe 3 (R5): Whitlow's price for the package in the reply books nothing, his order of the turn before
+    // included; the package is Whitlow's offer, the loft line of M232 stays its own offer (the purchase of the package at its
+    // total is his next trade on it); his new offer of the loft in it replaces the loft line of M232 (repriced)
     const pkg = run({ raw: c.raw, prose: c.mes });
-    assert.equal(pkg.paid, 4, `until 6699fb75: PRICE STANDS on the old loft and nothing bought (${pkg.system})`);
-    assert.match(pkg.system, /^BOUGHT — 2 loft above the barn .* and stew with bread for two for 4 gold from Whitlow/m);
-    assert.equal(pkg.r.state.offers['offer.t232.17'].status, 'open', 'the loft line of M232 stays its own offer');
-    // GPT §15.2: what he bought is a bed – the package takes in the loft position (lodging) and names no kind of its own
-    // (the extractor's "other"); the paid bed holds on a fold of the events, at the original place, and the rest there is safe
-    assert.deepEqual(pkg.r.events.filter((e) => e.t === 'service.granted').map((e) => e.d.service), ['lodging'], 'until 825860c6: other');
+    assert.equal(pkg.paid, 0, pkg.system);
+    assert.doesNotMatch(pkg.system, /PRICE STANDS|^BOUGHT/m);
+    assert.ok(pkg.r.events.some((e) => e.t === 'offer.created' && e.d.offer.seller === 'npc.whitlow'), 'the package is his offer');
+    assert.equal(pkg.r.state.offers['offer.t232.17'].status, 'repriced', 'the old loft line gives way to his new offer');
     const folded = fold(pkg.r.events, at('c236'));
     assert.deepEqual(folded, pkg.r.state);
-    assert.deepEqual(paidLodging(folded).map((x) => [x.by, x.gold]), [['npc.whitlow', 4]]);
-    assert.equal(pauseSafety(folded, content), 'safe');
-    assert.match(catalogOf(folded), /4 gold to Whitlow \(npc\.whitlow\): paid, booked by the engine/);
+    assert.deepEqual(paidLodging(folded), []);
     // another night stays his to buy: Whitlow offers it, he takes it (no general block of a second bed)
     const night = '2 gold for the loft above the barn for another night for the two of you';
     const offered = applyWorld(structuredClone(folded), content, { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: 'npc.whitlow', lines: [{ ...line, what: 'loft above the barn for another night for the two of you', service: 'lodging', price_gold: 2, said: night, pricing: { basis: 'total', quote: '2 gold' } }] }] }, { msg: 238, prose: `"${night}," Whitlow said.` });

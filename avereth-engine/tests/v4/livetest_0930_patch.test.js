@@ -258,9 +258,10 @@ test('quest.detail may restate the posted payout in any coin and keep route memo
 });
 
 test('C7: an unpriced purchase is a hard stop before payment, service or consumption; invented consent counts as taken_anyway', () => {
-    const text = playerActionsBlock({ actions: ['1. WANTS — water; no price is known.'], extra: [], resolutions: [{ type: 'buy', status: 'pending' }], search_checks: [] });
+    // (Handel Stufe 3: the step is a trade; a buy step asks no answer any more – R5, nothing books from the reply)
+    const text = playerActionsBlock({ actions: ['1. WANTS TO BUY — water; no open line here sells it, so no price is agreed.'], extra: [], resolutions: [{ type: 'trade', status: 'pending' }], search_checks: [] });
     assert.match(text, /PENDING TRADE IS A HARD STOP/);
     assert.match(text, /BEFORE any payment, delivery, drinking/);
-    assert.match(content.deltaVocab.expected.buy.summary, /a nod or consent the reply invents for him is no agreement/);
+    assert.equal(content.deltaVocab.expected.buy, undefined);
     assert.match(content.deltaVocab.expected.pay.summary, /a nod or consent the reply invents for him is no agreement/);
 });

@@ -51,12 +51,7 @@ test('3B buying legitimate lodging stays a purchase offer', () => {
     const s=stall();const r=applyWorld(s,content,{expected:{},deltas:[{seq:1,type:'offer',seller:'npc.tam',lines:[line('a bed for tonight','lodging')]}]},{msg:200,prose:'You can rent a bed for 1 gold.'});
     assert.ok(Object.values(r.state.offers).some(o=>o.seller==='npc.tam'));
 });
-test('3B old misclassified service cannot charge an explicit employee acceptance', () => {
-    const s=stall(); s.offers.work={id:'work',seller:'npc.tam',status:'open',lines:[{id:'l1',...line('guarding the stall')}]};
-    const before=s.entities.pc.sheet.gold, events=[];
-    resolveCommands(s,content,[{seq:1,type:'offer.accept',offer:'work',quote:"I'll work the morning shift."}],e=>{events.push(e);applyEvent(s,e);},{c:true,msg:200});
-    assert.equal(s.entities.pc.sheet.gold,before); assert.ok(!events.some(e=>e.t==='service.granted'));
-});
+// Handel Stufe 3: Test "3B old misclassified service cannot charge an explicit employee acceptance" entfernt – Wortprüfung der Arbeitsrichtung (acceptanceWhy) entfällt; die Seite ist Sache des Planners (Stufe 3)
 function hall() {const s=stall();s.places.hall={id:'hall',name:'Guild hall',kind:'guild_hall',parent:s.scene.location,tags:['guild_hall']};s.scene.at='hall';return s;}
 test('3B asking for jobs in a hall can generate the real board even if planner returned other', () => {
     assert.ok(boardFor(hall(),content,[{seq:1,type:'other',quote:'Are there any available jobs?'}],{c:true}));
@@ -116,14 +111,7 @@ test('3B partial original cargo preserves capacity and replayed receipts',()=>{
     const replay=structuredClone(s);for(const receipt of q.deliveries)applyEvent(replay,{t:'quest.delivered',d:{id:q.id,receipt}});
     assert.deepEqual(replay.quests[q.id].deliveries,q.deliveries);
 });
-test('3B ambiguous agreement to old work offer asks rather than charging; explicit hiring still buys',()=>{
-    for(const [quote,buy] of [["Deal, I'm in.",false],['I hire you to guard the stall for 1 gold.',true]]) {
-        const s=stall();s.offers.work={id:'work',seller:'npc.tam',status:'open',lines:[{id:'l1',...line('guarding the stall')}]};
-        const before=s.entities.pc.sheet.gold;
-        resolveCommands(s,content,[{seq:1,type:'offer.accept',offer:'work',quote}],e=>applyEvent(s,e),{c:true,msg:200});
-        assert.equal(s.entities.pc.sheet.gold,before-(buy?1:0));
-    }
-});
+// Handel Stufe 3: Test "3B ambiguous agreement to old work offer asks rather than charging; explicit hiring still buys" entfernt – Wortprüfung der Anstellungsworte entfällt; Zustimmung zum gezeigten Preis bucht (Stufe 3)
 test('3B natural job inquiry books real listings once through the product planner path',async()=>{
     const g=await campaign(content); inject(g,[{t:'place.created',d:{place:{id:'loc.alderwatch.test_hall',name:'Guild hall',kind:'interior',parent:g.state().scene.location,tags:['guild_hall']}}},{t:'scene.moved',d:{at:'loc.alderwatch.test_hall',place:'Guild hall'}}]);
     g.listings=Array.from({length:5},(_,i)=>({title:`Cull the wolves at Farm ${i}`,client:`Farmer ${i}`,rank:'Novice',level:1,qtype:'minor',payout_gold:50,task:`Cull one wolf at Farm ${i}.`,desired_end_state:`The wolf at Farm ${i} is defeated.`,objectives:[{verb:'DEFEAT',what:'wolf',qty:1,where:`Farm ${i}`}],proof:[]}));

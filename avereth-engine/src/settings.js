@@ -14,7 +14,8 @@ export const PLAYER_MODES = Object.freeze(['adaptive', 'narrated', 'mechanical']
  * outside PLAYER_MODES, takes this default once; the player's choice after it stays. A fallback for running installs is
  * one line: a new revision with its mode (e.g. {mode: 'narrated', rev: <next>}).
  */
-export const COMBAT_DEFAULT = Object.freeze({ mode: 'narrated', rev: 1 });
+// .303 (N2 a): adaptive is the default from this build on; rev 2 moves every saved choice to it once
+export const COMBAT_DEFAULT = Object.freeze({ mode: 'adaptive', rev: 2 });
 
 /**
  * @param {object|undefined} saved what SillyTavern holds (extensionSettings.avereth), or nothing on a fresh install

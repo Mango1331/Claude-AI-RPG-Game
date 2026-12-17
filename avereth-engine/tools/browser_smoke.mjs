@@ -2,8 +2,8 @@
 // Chromium with a minimal mock of SillyTavern.getContext() and plays two campaigns.
 // Legacy page (B1, .130; formerly the V3 page): campaigns of retired protocols are refused at every host entry.
 // V4 page (default settings): the greeting starts a V4 campaign (SillyTavern 1.19 sends MESSAGE_RECEIVED for it) ->
-// creation -> three story turns of the V12 run (Guild hall, registration, fee and board) with the interpreter, the
-// extractor and the Board generator answered by a mock of SillyTavern's Chat Completion endpoint (source "Custom"):
+// creation -> three story turns (Guild hall, registration, fee) with the planner and extractor answered by
+// a mock of SillyTavern's Chat Completion endpoint (source "Custom"). The board is prepared by the engine.
 // PLAYER ACTIONS in the prompt, prose only, the reply read in the background, the commit barrier, the generateRaw
 // path, and what the requests carry (no key: SillyTavern adds it).
 // Requires Playwright (not a project dependency). Usage: node tools/browser_smoke.mjs
@@ -13,11 +13,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { testBrowser } from '../tests/helpers/browser.js';
-import { loadContent } from '../tests/helpers.js';
-import { progressionBoard } from '../tests/v4/patch8_lib.js';
+import { loadProductContent } from '../tests/helpers.js';
 import {toJsonLines} from './extract_adapter.mjs';
 import { V4_OUTPUT_LINE } from '../src/context.js';
-import { slug } from '../src/util.js';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 // Architecture patch B1 (.130): the former V3 page. New campaigns start only on V4-C; a chat that holds a campaign of a
@@ -83,14 +81,11 @@ window.__result = result;
 
 
 // ------------------------------------------------------------------------------------------------ Runtime V4 page
-const content = await loadContent();
+const content = await loadProductContent();
 // run V12 was played in Redmarch, Veyrhold, which Lorebook v0.14 removed: the smoke plays it in Alderwatch, Valedorn Crown
 const toAlderwatch = (text) => text.replace(/loc\.redmarch/g, 'loc.alderwatch').replace(/realm\.veyrhold/g, 'realm.valedorn_crown').replace(/Redmarch/g, 'Alderwatch').replace(/Veyrhold/g, 'Valedorn Crown');
 const gold = JSON.parse(toAlderwatch(fs.readFileSync(path.join(ROOT, 'tests/testrun_v12/gold_v4.json'), 'utf8')));
 const v12 = toAlderwatch(fs.readFileSync(path.join(ROOT, 'tests/eval/deltas.jsonl'), 'utf8')).trim().split('\n').map((l) => JSON.parse(l)).filter((t) => t.run === 'V12');
-// the Board generator writes no ids: a listing is booked as quest.<title> (src/v4/guild.js bookBoard)
-const booked = new Map(gold.board_generator.listings.map((l) => [l.id, `quest.${slug(l.title)}`]));
-const asBooked = (text) => [...booked].reduce((t, [a, b]) => t.split(a).join(b), text);
 /** A gold answer (delta-0.1 draft) in the product's vocabulary: fields delta-0.2 added are null (count 1). */
 function toProduct(answer) {
     const a = structuredClone(answer);
@@ -101,11 +96,11 @@ function toProduct(answer) {
     return a;
 }
 const TURNS = gold.turns.slice(0, 3).map((t, i) => ({ player: t.player, commands: t.commands, reply: v12[i].reply, answer: toProduct(t.recovery) }));
-// B1 (.130): the page plays V4-C. The historical V12 board of turn 3 does not meet the current board profile (4 hunts +
-// clearance, F level recommendations); its board turn is covered by the processing corpus (tools/replay). Turn 3 keeps
-// the fee payment through generateRaw, without the board read and the board's listing of the reply.
-TURNS[2] = { ...TURNS[2], player: '*I pay the 20 gold.*', commands: TURNS[2].commands.filter(c=>c.type!=='board.read')
-        .map(c=>({...c,agreed_gold:20,price_evidence:{basis:'total',quote:'20 gold'}})),
+// cmd-2.0: pay the fee through the canonical BOOK line. The V12 board and the obsolete
+// offer.accept command aren't part of this turn. No listing can be taken from this reply.
+TURNS[2] = { ...TURNS[2], player: '*I pay the 20 gold.*', commands: [
+        { seq: 1, type: 'trade', line: 'offer.registration/l1', with: null, what: null, side: 'buy',
+            qty: null, alt: [], limit: null, quote: 'I pay the 20 gold' }],
     answer: { ...TURNS[2].answer, deltas: TURNS[2].answer.deltas.filter((d) => d.type !== 'listing.gone') } };
 const warrior = content.classes.get('warrior');
 const EXTRACT_DELAY_MS = 1200;
@@ -115,7 +110,6 @@ const V4 = {
     turns: TURNS.map(({ player, reply }) => ({ player, reply })),
     outputLine: V4_OUTPUT_LINE,
     extractDelay: EXTRACT_DELAY_MS,
-    weasel: booked.get('quest.weasel_fenwick'),
     customUrl: 'http://127.0.0.1:1/v1', model: 'smoke-model', includeBody: 'reasoning:\n  enabled: false',
 };
 
@@ -209,7 +203,10 @@ async function v4Page(DATA) {
     const coin = state().entities.pc.sheet.gold;
     await send(DATA.turns[2].player);
     const p3 = window.__prompt || '';
-    result.generateRawPath = rawCalls === 1 && status().includes('LLM: generateRaw') && p3.includes('PAYS — the Guild registration fee, 20 gold');
+    const fee = rec(chat.at(-1))?.events || [];
+    result.generateRawPath = !aborted && rawCalls === 1 && status().includes('LLM: generateRaw') && p3.includes('PAYS — the Guild registration fee, 20 gold')
+        && fee.filter(e => e.t === 'guild.registered').length === 1
+        && JSON.stringify(fee.filter(e => e.t === 'coin.changed' && e.d.id === 'pc').map(e => e.d.delta)) === '[-20]';
     ctx.mainApi = 'openai';
     const r3 = await reply(DATA.turns[2].reply);
     await until(() => rec(chat[r3]).extraction?.status !== 'pending');
@@ -261,10 +258,7 @@ function mockAnswer(system, user) {
     if (system.startsWith('You read one reply')) {
         const t = TURNS.find((x) => user.includes(x.reply.slice(0, 60)));
         // B1 (.130): new campaigns play V4-C / Ruleset 2, whose extractor names the reply's scene ('here': no move)
-        return { purpose: 'extract', content: toJsonLines(asBooked(JSON.stringify({ scene: 'here', ...(t ? t.answer : { expected: {}, deltas: [] }) }))), delay: EXTRACT_DELAY_MS };
-    }
-    if (system.startsWith('You write the official contracts')) {
-        return { purpose: 'board', content: JSON.stringify({ listings: progressionBoard() }), delay: 400 };
+        return { purpose: 'extract', content: toJsonLines(JSON.stringify({ scene: 'here', ...(t ? t.answer : { expected: {}, deltas: [] }) })), delay: EXTRACT_DELAY_MS };
     }
     return { purpose: 'unknown', content: 'no' };
 }
@@ -326,11 +320,11 @@ server.close();
 
 // what the V4 page asked for, in order, and how: SillyTavern's endpoint with the custom source, the settings' URL and
 // model, the P0 temperatures, no streaming, the CSRF header SillyTavern's getRequestHeaders() gives, and no key
-const want = [['interpret', 'custom'], ['board','custom'], ['extract', 'custom'], ['interpret', 'custom'], ['extract', 'custom'], ['interpret', 'generateRaw'], ['extract', 'custom']];
+const want = [['interpret', 'custom'], ['extract', 'custom'], ['interpret', 'custom'], ['extract', 'custom'], ['interpret', 'generateRaw'], ['extract', 'custom']];
 v4.llmCalls = llmCalls.map((c) => `${c.purpose}/${c.path}${c.path === 'custom' ? ` t=${c.temperature}` : ''}`);
 v4.requests = JSON.stringify(llmCalls.map((c) => [c.purpose, c.path])) === JSON.stringify(want)
     && llmCalls.filter((c) => c.path === 'custom').every((c) => c.source === 'custom' && c.url === V4.customUrl && c.model === V4.model && c.stream === false
-        && c.includeBody === V4.includeBody && c.csrf === 'smoke-token' && !c.authHeader && !c.keyField.length && c.temperature === (c.purpose === 'board' ? 0.6 : 0.1));
+        && c.includeBody === V4.includeBody && c.csrf === 'smoke-token' && !c.authHeader && !c.keyField.length && c.temperature === 0.1);
 
 
 if (!v4.requests) console.log('V4 requests:', JSON.stringify(llmCalls, null, 1));

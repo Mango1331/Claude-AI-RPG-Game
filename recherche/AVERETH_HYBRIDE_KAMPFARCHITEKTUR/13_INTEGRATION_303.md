@@ -3,8 +3,8 @@
 [← Übersicht](README.md)
 
 **Stand:** 17.12.2026 · Umsetzung des [Fachplans 12](12_FACHPLAN_IMPLEMENTIERUNG.md), Etappen KI-0 bis KI-5.
-**Produkt:** A0 .303, `experiment/211-openrouter-helper-single-runner` @ `996833b8` (Engine `4.3.0-c.6.6.303`), aufbauend auf .302 `8a79798b`.
-**Auftrag:** Umsetzungsauftrag „Adaptive Kampfarchitektur“ vom 17.12.2026 mit sechs GPT-Korrekturen und den Nutzerentscheidungen N1 (Kanon), N2 a (`adaptive` ab KI-5 Standard) und N3 (gesondert, §5).
+**Produkt:** A0 .303, `experiment/211-openrouter-helper-single-runner` @ `91cd56d1` (Engine `4.3.0-c.6.6.303`; Code-Endstand `996833b8`, danach nur die Replay-Annahme nach N3 a), aufbauend auf .302 `8a79798b`.
+**Auftrag:** Umsetzungsauftrag „Adaptive Kampfarchitektur“ vom 17.12.2026 mit sechs GPT-Korrekturen und den Nutzerentscheidungen N1 (Kanon), N2 a (`adaptive` ab KI-5 Standard) und N3 a (gezielte Annahme der Replay-Abweichungen, §5.1).
 **Build-Dokument mit den ST-Einstellungen für den persönlichen Test:** [BUILD_303_KAMPFREGIE.md](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/experiment/211-openrouter-helper-single-runner/avereth-engine/docs/BUILD_303_KAMPFREGIE.md).
 
 Keine Modellaufrufe, keine Anbieterkosten, keine neue Grundlagenforschung, keine Reparatur unabhängiger Altfehler. Alle Sandbox-Läufe mit Mock-Antworten in der markierten Sandbox (ST 1.19.1). Statusmarken: vollständig geprüft · teilweise geprüft · zurückgestellt · offen.
@@ -16,7 +16,7 @@ Keine Modellaufrufe, keine Anbieterkosten, keine neue Grundlagenforschung, keine
 - Der Kandidat `9b011d93` ist als Ganzes übernommen, mit den Anpassungen P1–P8 aus [12 §2.2](12_FACHPLAN_IMPLEMENTIERUNG.md#22-produktanpassungen-gegenüber-dem-kandidaten) und den sechs GPT-Korrekturen (§2). Standard ist ab .303 **`adaptive`**; der Rückfall auf `narrated` ist eine Zeile mit neuer Revision und erreicht auch gespeicherte Einstellungen.
 - Kanon und Register: Absatz „Kampfregie“ in [02 §5](../../02_DESIGN_KANON.md#5-kampf-und-progression) mit dem N1-Text, Entscheidungen ENT-499–502.
 - **Abnahme:** `test:release` einmal am Abschlussstand, danach drei veraltete Ereigniserwartungen nachgezogen (§4.1); `smoke:st:isolated` und die Modi `kampfregie,kommentar` einmal am Endstand (§4.2). Keine neuen Fehlschläge gegenüber der Basis .302.
-- **Replay:** 186 neue offene Batch-Fälle und 24 geänderte Modern-Einträge, alle in den drei erwarteten Klassen (Kampferinnerung E16, Kampfzeit E22, abgelehnte Erzählzeit im Kampfzug). Am Endstand fingerabdruckgleich mit KI-1. Vorlage für N3 in §5.
+- **Replay:** 186 neue offene Batch-Fälle und 24 geänderte Modern-Einträge, alle in den drei erwarteten Klassen (Kampferinnerung E16, Kampfzeit E22, abgelehnte Erzählzeit im Kampfzug). Am Endstand fingerabdruckgleich mit KI-1. **N3 a umgesetzt** (`91cd56d1`): Die 186 Batch-Fälle sind mit Fingerabdruck angenommen. Die 24 Modern-Einträge waren schon an der Basis offen und bleiben offen (§5.1).
 - **Befunde** (§6): Nach einem Anbieterfehler des Kommentars greift die bestehende Anfragesperre „Remoteabschluss unbekannt“ (ein Klick gibt frei, die Runde bleibt gebucht). ST bietet auf Systempanels kein Swipe an. Interne Modi sind in ST nicht erreichbar. Nach einem Chatwechsel während des Kommentars fehlt im Ursprungschat das Panel der Runde; die Runde selbst ist gebucht und wird weitergegeben.
 - Erzählqualität, Tempo mit echtem Modell und Spielgefühl bleiben **offen** für KI-6 (persönlicher Test).
 
@@ -30,6 +30,7 @@ Keine Modellaufrufe, keine Anbieterkosten, keine neue Grundlagenforschung, keine
 | KI-3 | `3b5503d6` | P6 Sandbox-Modi `kampfregie` und `kommentar` in `smoke:st:isolated`; P7 `campaign_current` mit HUD-Runden in `adaptive` | Modi und Kampagnentest grün | vollständig geprüft (Endlauf §4.2) |
 | KI-4 | Dokumentation | Kanon nach N1, ENT-499–502 | `register.py` fehlerfrei | vollständig geprüft |
 | KI-5 | `5669ce9f`, `996833b8` | P3 Standard `adaptive` (Revision 2), Build .303, P8 Build-Dokument; drei Ereigniserwartungen an E22 angepasst | gezielte Tests 65/65; Abschlussabnahme §4 | vollständig geprüft |
+| N3 a | `91cd56d1` | 186 Batch-Fälle mit Fingerabdruck in `accepted.json`; `modern_accepted.json` unverändert | offline: 186 angenommen, 247 offen wie an der Basis, 0 stale | vollständig geprüft (§5.1) |
 | KI-6 | – | persönlicher Test des Nutzers ([12 §7.5](12_FACHPLAN_IMPLEMENTIERUNG.md#75-natürliche-spielprobe-ki-6)) | – | offen |
 
 **Umfang gegenüber .302:** 37 Dateien, +3154/−60; davon `src/` und `index.js` 16 Dateien, +1029/−42.
@@ -89,7 +90,7 @@ Beide Läufe an `996833b8` (sauber), ST 1.19.1 in der markierten Sandbox, Mockpr
 
 ## 5. Replay-Abweichungen und Vorlage N3
 
-Referenz ist weiterhin .292 (`2d6d393d`); `accepted.json` ist leer. Die Basis .302 hatte bereits 247 offene Batch-Fälle (233 zustandswirksam-mechanisch, 11 diagnostisch, 2 zustandswirksam-erzählerisch, 1 Protokoll) und 241 offene Modern-Fälle aus früheren Builds. Sie sind nicht Teil dieser Integration.
+Referenz ist weiterhin .292 (`2d6d393d`); `accepted.json` war bis N3 leer. Die Basis .302 hatte bereits 247 offene Batch-Fälle (233 zustandswirksam-mechanisch, 11 diagnostisch, 2 zustandswirksam-erzählerisch, 1 Protokoll) und 241 offene Modern-Fälle aus früheren Builds. Sie sind nicht Teil dieser Integration.
 
 **Batch (2.235 Fälle):** .303 hat 433 offene Fälle. Davon sind 247 die der Basis mit unverändertem Fingerabdruck, **186 sind neu**: 184 zustandswirksam-mechanisch, 2 diagnostisch. Am Endstand sind alle 433 Fingerabdrücke gleich denen von KI-1; KI-2 bis KI-5 ändern das Replay nicht (ohne Einstellungen bleibt die Engine bei `narrated`).
 
@@ -108,6 +109,42 @@ Referenz ist weiterhin .292 (`2d6d393d`); `accepted.json` ist leer. Die Basis .3
 - **a)** Ja, nur diese (Kategorie `mechanical`, Grund E16/E22). Die 247 bzw. 241 vorbestehenden offenen Fälle bleiben unverändert offen. **Empfehlung.**
 - **b)** Vollständiger `--rebase` auf .303. Das verlangt auch die Abnahme der vorbestehenden Fälle aus .293–.302 und wäre ein eigener Auftrag.
 - **c)** Nichts eintragen; die Abweichungen bleiben dokumentiert offen.
+
+### 5.1 Entscheidung N3 a und Umsetzung
+
+**Entscheidung des Nutzers (17.12.2026):** Option a. Die 186 neuen Batch-Abweichungen der Kampfregie werden gezielt angenommen. Bei den 24 Modern-Einträgen darf keine vorbestehende offene Abweichung mitfreigegeben werden. Kein vollständiger Rebase, keine weitere Vollsuite. Im Register als ENT-503.
+
+**Batch:** `tests/replay/reference/accepted.json` @ `91cd56d1`. Status: vollständig geprüft.
+
+| Ursache | Fälle | Kategorie | Inhalt |
+|---|---|---|---|
+| `KR303-END-E16E22` | 118 | `mechanical` | Kampfende: neuer Erinnerungstext (E16) und Kampfzeit (E22), dazu nur die Uhrfolge |
+| `KR303-END-E22` | 1 | `mechanical` | `b17-rogue#213`: Kampfzeit am Kampfende ohne neuen Erinnerungstext |
+| `KR303-AUTH-E22` | 65 | `mechanical` | Erzählzeit im Kampfzug abgelehnt. Folgen nur aus dem Uhrversatz: Uhr und Minutenfelder in Erinnerung, `thread.set`, `fact.asserted`, `entity.updated`. In 5 Fällen entfällt `dungeon.booked` mit der Uhr (`b17-rogue#188`, `#214`, `#244`, `#258`, `#270`) |
+| `KR303-REASON-E22` | 2 | `protocol` | `b17-mage#30`, `#44`: nur der Begründungstext der Ablehnung, Zustand gleich |
+
+- **Fingerabdruck:** Jeder Eintrag trägt den exakten Fingerabdruck seiner Ausgabe am Stand `5669ce9f`. Bis `996833b8` ist das Replay identisch, ebenso seit KI-1. Eine andere Ausgabe oder ein nicht mehr abweichender Fall lässt die Prüfung scheitern.
+- **Einzelprüfung vor dem Eintrag:**
+  - Alle 186 Fälle waren an der Basis .302 (`8a79798b`) referenzgleich. Je Fall wurden Ereignisse und Felder gegen den Basisstand verglichen.
+  - Als Abweichung kommen nur vor: der Kampferinnerungstext, die Kampfzeit, die abgelehnte Erzählzeit und deren Uhrfolge in Minutenfeldern.
+  - Die zunächst gemeldeten 24 Inhaltsabweichungen in `thread.set`, `fact.asserted` und `entity.updated` betreffen nur `since.minute`, `updated.minute` und `left.minute`.
+  - Bei `b17-mage#44` ändert sich nur der Begründungstext der ersten von zwei Ablehnungen.
+- **Verifikation** offline gegen das gespeicherte Endstand-Ergebnis:
+  - 2.235 Fälle verglichen, 433 abweichend: **186 angenommen, 247 offen, 0 stale**.
+  - Die 247 offenen Fälle stimmen in Kennung und Fingerabdruck mit der Basis .302 überein: 233 zustandswirksam-mechanisch, 11 diagnostisch, 2 zustandswirksam-erzählerisch, 1 Protokoll.
+  - `npm run replay:check` meldet sie weiter als offen; das entspricht dem Stand der Basis.
+- **Referenz:** Kein `--rebase`; die Referenz bleibt .292 (`2d6d393d`).
+- **Test A2:** Der Test A2 in `fold_integrity` liest aus `accepted.json` nur `b19-mage#13`, und dieser Fall ist nicht eingetragen.
+
+**Modern:** `modern_accepted.json` bleibt unverändert. Status: vollständig geprüft.
+- Die Kampfregie ändert 24 Einträge:
+  - cypress-250: #64, #66–68
+  - heron-250: #121–122
+  - moss-242: #49–52, #68, #70, #72, #74–76
+  - vale-242: #31–32, #36, #38–40
+  - y-234: #39–40
+- Alle 24 waren an der Basis .302 schon offen, mit Abweichungen aus früheren Builds.
+- Ein Fingerabdruck am .303-Stand würde diese älteren Abweichungen mitfreigeben. Deshalb bleiben die 24 Einträge offen, und Modern steht weiter bei 241 offen und 15 akzeptiert.
 
 ## 6. Befunde aus der Integration
 
@@ -133,5 +170,5 @@ Referenz ist weiterhin .292 (`2d6d393d`); `accepted.json` ist leer. Die Basis .3
 ## 8. Offen und nächste Schritte
 
 1. **KI-6:** persönlicher Test des Nutzers nach [12 §7.5](12_FACHPLAN_IMPLEMENTIERUNG.md#75-natürliche-spielprobe-ki-6) und dem Build-Dokument. Offen sind Erzählqualität, Tempo mit Featherless, Kommentarqualität, die Weltverluste an kommentierten Enden (R1) und B1/B7 im echten Spiel.
-2. **N3:** Entscheidung über die Replay-Abweichungen (§5).
+2. **N3:** erledigt, Option a umgesetzt (§5.1, ENT-503). Die 247 Batch- und 241 Modern-Fälle aus früheren Builds bleiben offen. Ein vollständiger `--rebase` wäre ein eigener Auftrag.
 3. Handel und Ausrüstung bleiben getrennte Aufträge.

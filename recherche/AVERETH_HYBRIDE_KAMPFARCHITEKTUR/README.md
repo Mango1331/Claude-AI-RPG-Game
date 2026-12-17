@@ -4,7 +4,7 @@
 **Experimentierbranch:** `experiment/hybrid-combat-architecture` @ `c610c7bb` (Prototyp, zweite Stufe nach dem GPT-Gegenreview, nicht integriert; erste Stufe `796b7155`)
 **Kampfforschung III:** `experiment/combat-commentary` @ `9b011d93` (Kampfkommentar und adaptive Narration, abgeleitet von `c610c7bb`, nach dem GPT-Gegenreview korrigiert; bevorzugter Integrationskandidat, nicht integriert)
 **Fachplan für die Übernahme:** [12 Fachplan Implementierung](12_FACHPLAN_IMPLEMENTIERUNG.md) (Etappen KI-0 bis KI-6, Schnittstellen zu Ausrüstung und Handel, Abnahme)
-**Integriert in .303:** `experiment/211-openrouter-helper-single-runner` @ `996833b8`, Standard `adaptive` · [13 Integration .303](13_INTEGRATION_303.md) (Umsetzung, GPT-Korrekturen, Abnahme, Replay und Vorlage N3; persönlicher Test KI-6 offen)
+**Integriert in .303:** `experiment/211-openrouter-helper-single-runner` @ `91cd56d1`, Standard `adaptive` · [13 Integration .303](13_INTEGRATION_303.md) (Umsetzung, GPT-Korrekturen, Abnahme, Replay und Entscheidung N3 a; persönlicher Test KI-6 offen)
 
 Keine bezahlten Modellaufrufe, keine Integration in den Produktbranch, keine Replay-Migration, keine vollständige historische Testsuite. Handelsforschung und selektive Kontextübernahme sind nicht berührt. Alle Empfehlungen sind Vorschläge für die **unabhängige GPT-Gegenprüfung** und die **Entscheidung des Nutzers**.
 
@@ -80,7 +80,7 @@ Keine bezahlten Modellaufrufe, keine Integration in den Produktbranch, keine Rep
 12. **Integration .303** ([13](13_INTEGRATION_303.md)), 17.12.2026 nach N1 und N2 a:
    - Kandidat übernommen mit sechs GPT-Korrekturen: Kommentar höchstens 15 s, gleiche Buchung in allen Modi, Beuteschutz auch für verbrauchte oder verkaufte Gaben, vollständiger Record neben der verdichteten Übergabe, Rückfall per Revision, keine Ausrüstungsplatzhalter.
    - Kanonabsatz „Kampfregie“, ENT-499–502; Standard `adaptive` ab .303.
-   - Abnahme ohne neue Fehlschläge gegenüber .302; Replay-Abweichungen nur in den Klassen E16/E22 (186 Batch-Fälle, 24 Modern-Einträge), Entscheidung N3 offen.
+   - Abnahme ohne neue Fehlschläge gegenüber .302; Replay-Abweichungen nur in den Klassen E16/E22 (186 Batch-Fälle, 24 Modern-Einträge). Nach N3 a sind die 186 Batch-Fälle angenommen; Modern bleibt unverändert, weil die 24 Einträge schon vorher offen waren (ENT-503).
 
 **Empfehlung** (Stand nach dem Abschluss, [11 §4](11_KAMPFFORSCHUNG3_GEGENREVIEW_UND_ABSCHLUSS.md#4-abschluss-der-kampfforschung-iii); Herleitung in [10 §8](10_KAMPFFORSCHUNG3_KOMMENTAR_UND_ADAPTIVE_NARRATION.md#8-empfehlung)):
 - **`adaptive` wird bevorzugter künftiger Standard**, `narrated` und `mechanical` bleiben erhalten. Integration in einem gesonderten Auftrag nach dem [Fachplan](12_FACHPLAN_IMPLEMENTIERUNG.md); bis dahin starten die Experimentierbuilds mit `narrated`. **Seit .303 umgesetzt** ([13](13_INTEGRATION_303.md)).
@@ -108,7 +108,7 @@ Keine bezahlten Modellaufrufe, keine Integration in den Produktbranch, keine Rep
 | [10 Kampfforschung III](10_KAMPFFORSCHUNG3_KOMMENTAR_UND_ADAPTIVE_NARRATION.md) | Kompakter Kampfkommentar und adaptive Narration: Machbarkeit in SillyTavern, Stimmentabelle, Vergleich der fünf Varianten, wo die Ersparnis liegt, Kampfzeit in allen Modi, Bewertung, Empfehlung, E18–E24 |
 | [11 Abschluss III](11_KAMPFFORSCHUNG3_GEGENREVIEW_UND_ABSCHLUSS.md) | GPT-Gegenreview: Kampfzeit nach unerzähltem Ende, soziale Erkennung in einer Eingabe, nur bestätigte Daten an den Erzähler, Kommentarqualität; Stand der Entscheidungen, Integrationskandidat |
 | [12 Fachplan Implementierung](12_FACHPLAN_IMPLEMENTIERUNG.md) | Zielbild und Invarianten, Übernahmeumfang, Etappen KI-0 bis KI-6 mit Gates, verbindliche Korrekturregeln, Schnittstelle zur Ausrüstung (ENT-498), Abstimmung mit dem Handel, Test- und Abnahmestrategie, Nutzerentscheidungen N1–N3, Vorlage für den Implementierungsauftrag; Abweichungen der Umsetzung markiert |
-| [13 Integration .303](13_INTEGRATION_303.md) | Umsetzung KI-0 bis KI-5, GPT-Korrekturen, Schutzfälle T1–T13, Abschlussabnahme, Replay-Abweichungen und Vorlage N3, Befunde, Schnittstellen zu Handel und Ausrüstung |
+| [13 Integration .303](13_INTEGRATION_303.md) | Umsetzung KI-0 bis KI-5, GPT-Korrekturen, Schutzfälle T1–T13, Abschlussabnahme, Replay-Abweichungen und Entscheidung N3 a, Befunde, Schnittstellen zu Handel und Ausrüstung |
 | [SICHTUNG.html](SICHTUNG.html) | Sichtung der Sandbox-Screenshots |
 | [daten/](daten/README.md) · [werkzeuge/](werkzeuge/README.md) · [analyse/](analyse/README.md) | maschinenlesbare Ergebnisse, Offline-Skripte, Arbeitsnotizen R1–R8 |
 
@@ -127,5 +127,5 @@ Keine bezahlten Modellaufrufe, keine Integration in den Produktbranch, keine Rep
 |---|---|---|
 | `experiment/hybrid-combat-architecture` | `c610c7bb` (Stufe 2), siehe [09 §10](09_STUFE2_GEGENREVIEW_UND_KORREKTUREN.md#10-stand-des-experimentierbranchs); Stufe 1 `796b7155`, siehe [08](08_PRUEFUNG.md#stand-des-experimentierbranchs) | Prototyp, Rückfalllösung |
 | `experiment/combat-commentary` | `9b011d93`, siehe [11 §4](11_KAMPFFORSCHUNG3_GEGENREVIEW_UND_ABSCHLUSS.md#4-abschluss-der-kampfforschung-iii); `27c9fdc6` siehe [10 §10](10_KAMPFFORSCHUNG3_KOMMENTAR_UND_ADAPTIVE_NARRATION.md#10-stand-des-experimentierbranchs) | Kampfforschung III, in .303 integriert |
-| `experiment/211-openrouter-helper-single-runner` | `996833b8` (.303), Basis `8a79798b` (.302) | Produkt mit Kampfregie, siehe [13](13_INTEGRATION_303.md) |
+| `experiment/211-openrouter-helper-single-runner` | `91cd56d1` (.303), Basis `8a79798b` (.302) | Produkt mit Kampfregie, siehe [13](13_INTEGRATION_303.md) |
 | Handels- und Kontext-Branches | unverändert | nicht berührt |

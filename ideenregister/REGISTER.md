@@ -7439,3 +7439,12 @@
 - **Inhalt/Grund:** Der Spieler wählt adaptive, narrated oder mechanical; Standard ist ab .303 adaptive (N2 a). Interne Prüfmodi sind nicht wählbar und fallen auf den Standard zurück. Der Standard ist eine Zeile mit Revision: eine neue Revision stellt auch gespeicherte Einstellungen einmal um, so ist der Rückfall auf narrated jederzeit eine Zeile. Ohne Einstellungen (Replay, Tests) bleibt die Engine bei narrated.
 - **Siehe:** [ENT-499](#ent-499)
 - **Belege:** [Kampfarchitektur · Fachplan Implementierung (Kapitel 12)](../recherche/AVERETH_HYBRIDE_KAMPFARCHITEKTUR/12_FACHPLAN_IMPLEMENTIERUNG.md) · [Kampfarchitektur · Integration .303 (Kapitel 13)](../recherche/AVERETH_HYBRIDE_KAMPFARCHITEKTUR/13_INTEGRATION_303.md)
+
+<a name="ent-503"></a>
+
+### ENT-503 · Replay-Abweichungen der Kampfregie gezielt angenommen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (N3 a, 17.12.2026) · **Gültigkeit:** gilt · **Seit:** 17.12.2026
+- **Inhalt/Grund:** Die 186 neuen Batch-Abweichungen aus .303 sind einzeln mit exaktem Fingerabdruck angenommen (Kampferinnerung E16, Kampfzeit E22, abgelehnte Erzählzeit im Kampfzug und deren Uhrfolge), ohne --rebase; die Referenz bleibt .292. Die 24 von der Kampfregie geänderten Modern-Einträge bleiben offen, weil sie schon vor .303 offen waren und ein Eintrag ältere Abweichungen mitfreigäbe. Die 247 Batch- und 241 Modern-Fälle aus früheren Builds bleiben offen.
+- **Siehe:** [ENT-501](#ent-501), [ENT-395](#ent-395)
+- **Belege:** [Kampfarchitektur · Integration .303 (Kapitel 13)](../recherche/AVERETH_HYBRIDE_KAMPFARCHITEKTUR/13_INTEGRATION_303.md) · [Angenommene Abweichungen (accepted.json @ 91cd56d1)](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/91cd56d1cdefe128e315d147832569a7fabfbd1b/avereth-engine/tests/replay/reference/accepted.json)

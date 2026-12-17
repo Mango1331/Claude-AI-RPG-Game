@@ -9,7 +9,7 @@ import { loadProductContent } from '../helpers.js';
 import { applyWorldLegacy as applyWorld, legacyCommands } from './finance_legacy.js'; // Build .142: recorded pre-delta-1.13/cmd-1.8 answers
 import { applyEvent } from '../../src/state.js';
 import { applyWorld as applyWorldNow } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
-import { sameGoods, rateUnits, acceptanceWhy } from '../../src/v4/trade.js';
+import { sameGoods, rateUnits } from '../../src/v4/trade.js';
 import { financeText } from '../../tools/replay/contract_f.mjs';
 import { priceEvidence, openConditionNear, payArgument, findQuote } from '../../src/v4/finance_evidence.js';
 import { goldEvidence } from '../../src/economy.js';
@@ -97,7 +97,7 @@ test('.138 T62 after #116: his 56 cp acceptance of the stored bid books exactly 
     const offer = Object.values(s.offers).find((o) => o.bid && o.status === 'open' && o.lines.some((l) => l.object === ENC40));
     const quote = "I accept the smith's standing bid: 4 gold per plate, 56 gold for all fourteen";
     const c = { seq: 1, type: 'offer.accept', offer: offer.id, lines: null, qty: null, party_words: null, agreed_gold: 56, quote };
-    assert.equal(acceptanceWhy(c, offer, 'the smith', rateUnits(offer.lines, (id) => s.objects[id])), null);
+    // Stufe 3: acceptanceWhy (quote word check) is removed; the booking below is the check.
     const before = s.entities.pc.sheet.gold;
     const events = [];
     resolveCommands(s, content, [c], (e) => { events.push(e); applyEvent(s, e); }, { c: true, msg: 123 });

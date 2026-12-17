@@ -557,7 +557,7 @@ export function buildCatalog(state, content, { extraPlaces = [], known = false, 
             : { id: o.id, seller: o.gate ? 'the gate' : o.canon ? 'Guild' : personLabel(state, content, o.seller), lines: o.lines.map((l) => ({ id: l.id, what: l.what, price_gold: l.price_gold, ...(gearText(l.profile) ? { equipment: gearText(l.profile) } : {}), ...(sourceText(l.profile) ? { source: sourceText(l.profile) } : {}), ...(l.qty > 1 ? { qty: l.qty } : {}),
                 // .281 Gegenreview 2 Nr. 19 (ENT-354/360; Etappe 5): part of a lot bought before (line.sold; the Guild's
                 // stock of manuals is no lot) – the units bought, so that the planner's check of his acceptance prices
-                // the rest as the booking boundary does (trade.js pickLines, acceptanceWhy), and what is left with its
+                // the rest as the booking boundary does (trade.js pickLines), and what is left with its
                 // price, read as TRADE HERE NOW reads it (trade.js leftText); the stored lot and price stay the truth
                 // .282 K6 (E9-06): also a lot gone otherwise (the thing shown sold to someone else, taken away)
                 ...(o.stock !== 'manuals' && (l.sold > 0 || purchaseQuantityLimit(state, o, l) < (l.qty ?? 1)) ? { ...(l.sold > 0 ? { sold: l.sold } : {}), left: leftText(state, o, l, null) || 'nothing of it left on offer' } : {}),

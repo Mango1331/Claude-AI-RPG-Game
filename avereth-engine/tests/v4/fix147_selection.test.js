@@ -4,7 +4,6 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { playerTurnV4 } from './adapted/turn.js';
-import { acceptanceWhy } from '../../src/v4/trade.js';
 import { applyEvent } from '../../src/state.js';
 // ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
 import { validateRecorded as validateState } from '../helpers/area_model.js';
@@ -31,21 +30,13 @@ for (const input of f.inputs) test(`.147 original T${input.turn} wording buys th
     assert.equal(economic(again).length, 0);
 });
 
-test('.147 quoted offer prose cannot become another article order', () => {
-    const offer = structuredClone(f.offer);
-    offer.lines[2].said = 'Hand me the coins and take it; good work, I say.';
-    assert.equal(acceptanceWhy(accept("I'll buy the common dagger and hand over the coins."), offer, 'smith'), null);
-});
+// Stufe 3: '.147 quoted offer prose cannot become another article order' entfernt – prüfte die entfernte Wortprüfung acceptanceWhy/selectionWhy; die Zeilenwahl ist Planner-Vertrag (BOOK-Zeile).
 
-test('.147 shared article names retain their explicit quality', () => {
-    assert.ok(acceptanceWhy(accept('I buy the fine dagger.'), f.offer, 'smith'));
-    assert.equal(acceptanceWhy({ ...accept('I buy the fine dagger.', ['l5']), agreed_gold: 140 }, f.offer, 'smith'), null);
-});
+// Stufe 3: '.147 shared article names retain their explicit quality' entfernt – prüfte die entfernte Wortprüfung acceptanceWhy/selectionWhy; die Zeilenwahl ist Planner-Vertrag (BOOK-Zeile).
 
-test('.147 real compound article and complete pair remain selectable; incomplete pair books nothing', () => {
+// Stufe 3: the incomplete-pair half (quote words against the selection, selectionWhy) is removed with that check.
+test('.147 real compound article and complete pair remain selectable', () => {
     for (const quote of ['I buy the common dagger and the common hand-axe.', 'I buy the common dagger. Please add the hand axe.']) {
-        const partial = playerTurnV4(f.before, content, quote, { commands: [accept(quote)], c: true, msg: 149 });
-        assert.equal(economic(partial).length, 0);
         const full = { ...accept(quote, ['l3', 'l4']), agreed_gold: 160 };
         // Original purse is too small for the pair: test the real booking boundary with sufficient funds.
         const s = structuredClone(f.before); s.entities.pc.sheet.gold = 200;
@@ -56,9 +47,4 @@ test('.147 real compound article and complete pair remain selectable; incomplete
     }
 });
 
-test('.147 comments and explicit exclusions cannot authorize additional goods', () => {
-    const quote = "I'll buy the common dagger. The hand-axe is too expensive.";
-    assert.equal(acceptanceWhy(accept(quote), f.offer, 'smith'), null);
-    assert.ok(acceptanceWhy(accept(quote, ['l3', 'l4']), f.offer, 'smith'));
-    assert.ok(acceptanceWhy(accept('I buy the common dagger, not the hand-axe.', ['l3', 'l4']), f.offer, 'smith'));
-});
+// Stufe 3: '.147 comments and explicit exclusions cannot authorize additional goods' entfernt – prüfte die entfernte Wortprüfung acceptanceWhy/selectionWhy; die Zeilenwahl ist Planner-Vertrag (BOOK-Zeile).

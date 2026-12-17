@@ -17,7 +17,7 @@ import { normText } from '../util.js';
 import { hallOf, lastingClaim, placeName } from './domain.js';
 import { rulesetOf } from '../content.js';
 import { trainingOfferWhy, usedLessons, lessonKey } from './growth.js';
-import { numbersIn, numberRuns, formatGold } from '../economy.js';
+import { numberRuns, formatGold } from '../economy.js';
 import { commercialAnchor } from './finance_evidence.js';
 import { socialSince } from '../knowledge.js';
 import { deriveCharacter } from '../derived.js';
@@ -45,61 +45,6 @@ export function saleOfferLines(state, seller, lines) {
         && !current.some(d => d.kind === 'purchase' && purchaseLines(d.what, [l]).length));
 }
 
-/** Explicit product words constrain a selection; a generic "deal" remains valid.
- * Use distinguishing words from this actual offer, not a dictionary of room/product special cases.
- */
-function selectionWhy(quote, offer, selected) {
-    const ignored = new Set(['the', 'for', 'and', 'with', 'night', 'one', 'per', 'pair', 'copper', 'silver', 'gold']);
-    const tokens = text => flat(String(text).replace(/\b[a-z][ -]rank\b/gi, '')).split(' ').map(w => w.replace(/s$/, ''));
-    // Catalog identities, never price/dialogue prose. A compound is one name component: "hand-axe" may be
-    // written "hand axe", but its fragment "hand" is not an article. Prefer a longer actual name at the same
-    // position ("common dagger") over its shared parts ("common", "dagger"); equal names remain alternatives.
-    const phrases = offer.lines.flatMap(line => [line.what, line.service].filter(Boolean).flatMap(label => {
-        const parts = (String(label).toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)*/g) || [])
-            .filter(w => !/^[a-z]-rank$/.test(w) && w.length > 2 && !ignored.has(w) && !numbersIn(w).length)
-            .map(tokens);
-        return parts.flatMap((_, i) => parts.slice(i).map((_, n) => ({ id: line.id, words: parts.slice(i, i + n + 1).flat() })));
-    }));
-    const cache = new Map();
-    const references = text => {
-        if (cache.has(text)) return cache.get(text);
-        const words = tokens(text), spans = new Map();
-        for (const phrase of phrases) for (let i = 0; i <= words.length - phrase.words.length; i++) {
-            if (!phrase.words.every((w, n) => words[i + n] === w)) continue;
-            const end = i + phrase.words.length, key = `${i}:${end}`;
-            if (!spans.has(key)) spans.set(key, { start: i, end, ids: new Set() });
-            spans.get(key).ids.add(phrase.id);
-        }
-        const all = [...spans.values()];
-        const groups = all.filter(a => !all.some(b => b.start <= a.start && b.end >= a.end
-            && b.end - b.start > a.end - a.start)).map(a => a.ids);
-        cache.set(text, groups);
-        return groups;
-    };
-    const names = (text, line) => references(text).some(ids => ids.has(line.id));
-    const exclusions = [...quote.matchAll(/\b(?:not|without|except)\s+([^,.;!?]*?)(?=\bbut\b|[,.;!?]|$)/gi)].map(m => m[1]);
-    if (selected.some(line => exclusions.some(text => names(text, line)))) return 'selected goods include a position he explicitly excluded';
-    // Separate buying clauses from comments; bare article orders keep the original matching.
-    const clauses = quote.split(/[.!?;]+/);
-    const buying = clauses.filter(text => /\b(?:buy|take|accept|purchase|order)\b/i.test(text)
-        || /^\s*(?:please\s+)?add\b/i.test(text));
-    const articleWords = new Set(offer.lines.flatMap(line => requestWords(line.what)));
-    const bareOrder = text => offer.lines.some(line => names(text, line))
-        && requestWords(text).every(word => articleWords.has(word) || ['too', 'also'].includes(word));
-    const order = buying.length ? clauses.filter(text => buying.includes(text) || bareOrder(text)).join(' ') : quote;
-    // Mechanik-Naturtest HAN-05 (M3-M-32051 #73–#76, #78, #80): a position whose price does not bind cannot be accepted
-    // (.142; the catalog shows it so); it is no part of his order that a selection must hold. Dowe's conditional plank
-    // crossing ("not offered tonight", "…walked while Dowe holds the rope") was ordered by "Dowe", "plank" and "hold" in
-    // every acceptance of the firm study trip, and each became a generic trade clarification
-    const binds = new Set(offer.lines.filter(line => (line.terms ?? 'firm') === 'firm').map(line => line.id));
-    const requested = references(order).map(ids => [...ids].filter(id => binds.has(id) && !exclusions.some(text => references(text).some(group => group.has(id)))))
-        .filter(ids => ids.length === 1); // an ambiguous shared name never orders every alternative
-    if (selected.length && requested.some(ids => !selected.some(p => ids.includes(p.id))))
-        return 'selected goods omit a position in his explicit order; clarify the offer positions';
-    if (!requested.length) return null;
-    return selected.some(line => !requested.some(ids => ids.includes(line.id)))
-        ? 'selected goods differ from his explicit order; clarify the offer positions' : null;
-}
 
 
 /**
@@ -116,52 +61,6 @@ export function toldContradiction(s, offer, lineIds = null) {
             || (offer.bid && x.bid && !!l.object && (x.objects || []).includes(l.object)));
         if (t) return { line: l, told: t };
     }
-    return null;
-}
-
-/** acceptanceWhy's reason for an acceptance asked as a question (Nutzertest N2-10: commands.js questionCard). */
-export const PRICE_QUESTION = 'a price or availability question does not accept an offer';
-
-export function acceptanceWhy(c, offer, party, units = null, { side = null } = {}) {
-    // Build .142 (§6.2, I4): his consent never makes the other side's open or unconfirmed price binding
-    const terms = tradeTermsWhy(offer, c.lines);
-    if (terms) return terms;
-    const addressed = String(c.quote || '').match(/\b(?:[Dd]one|[Dd]eal|[Yy]es|[Ff]ine|[Aa]greed|[Tt]hanks),\s+([A-Z][a-z'-]*(?:\s+[A-Z][a-z'-]*){0,2})(?=[.!?]|$)/);
-    for (const [named, directName] of [[c.party_words, false], [addressed?.[1], true]]) {
-        if (!named) continue;
-        // GELD-02: the words name the side of a Guild offer (guild.js guildSide)
-        if (side?.(named)) continue;
-        // The offer already identifies its party. Descriptive words may name that person's known look/role;
-        // a direct "Done, Tam" still has to address the name, not someone mentioned in a description.
-        const label = directName ? party.split(',')[0] : party;
-        // Naturtest KR2-09 (P1-C-31006-T1 #17 "I pay the innkeep three gold": "counterparty the innkeep is not innkeeper"):
-        // the short agent form of a role word (innkeep, barkeep, shopkeep) names the role its -er form names
-        const words = named.replace(/^the\s+/i, '');
-        if (!contains(label, words) && (directName || !contains(label, `${words}er`))) return `counterparty ${named} is not ${party}`;
-    }
-    const quote = String(c.quote || '');
-    // Arch-P5 fix (GPT-P34-02): an order asked as a question that he pays in the same message (commands.js buy: c.paid,
-    // finance_evidence.orderPaidNow) accepts the stored price, if the amount his question names is that price
-    if (/^\s*[^.!?;]+\?\s*$/.test(quote) && !c.paid) return PRICE_QUESTION;
-    const lines = (offer.lines || []).filter(l => !c.lines?.length || c.lines.includes(l.id));
-    const picked = offer.bid ? null : pickLines(offer, c.lines, c.qty ?? null);
-    const selection = !offer.bid && selectionWhy(quote, offer, lines);
-    if (selection) return selection;
-    // Build .144 (S2): the quantity check stays – one number for several positions is a selection to clarify, never a
-    // price guessed from his words (an unknown or unsplittable position is the handler's own refusal)
-    if (!offer.bid && picked.clarify) return 'one quantity for several positions; clarify which position and how many';
-    const total = offer.bid ? (lines.length === offer.lines.length && Number.isInteger(offer.price_gold) ? offer.price_gold : lines.reduce((n, l) => n + (l.price_gold || 0), 0)) : picked.gold;
-    // Build .144 (S2, plan §4.2): the stored price is the price he accepts. His message is not read for a second price
-    // (a purse he mentions, a side price, a comment: "I have 300 gold. I buy the superior longsword." for 260 gold is
-    // an acceptance); only an explicit agreed price or limit of his command (agreed_gold/max_gold/min_gold, checked against
-    // his own words by the planner) can stop it. A discount request is no acceptance of the old price.
-    const discount = /\bdiscount\b|\b\w*(?:pence|copper|silver|gold|percent)\s+off\b|\b(?:knock|take)\b[^.;]{0,25}\boff\b|\bfor less\b/i.test(quote);
-    if (discount && !(Number.isInteger(c.agreed_gold) && c.agreed_gold === total)) return 'a requested discount needs an agreed new price; the old offer is not accepted';
-    if (Number.isInteger(c.agreed_gold) && Number.isInteger(total) && c.agreed_gold !== total)
-        return `agreed price ${c.agreed_gold} gold differs from this offer's ${total} gold`;
-    if (c.paid?.amounts?.length && !(c.paid.amounts.length === 1 && c.paid.amounts[0] === total)) return `his words name ${c.paid.amounts.join(' or ')} gold, the offer ${total} gold; nothing is paid until he agrees to the one price`;
-    if (Number.isInteger(c.max_gold) && total > c.max_gold) return 'the offer is above his price limit';
-    if (Number.isInteger(c.min_gold) && total < c.min_gold) return 'the bid is below his price limit';
     return null;
 }
 

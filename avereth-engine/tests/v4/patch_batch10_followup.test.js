@@ -2,11 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { loadProductContent } from '../helpers.js';
-import { playerTurnV4 } from '../../src/v4/turn.js';
+import { playerTurnV4 } from './adapted/turn.js'; // Handel Stufe 3: scripted old trade commands translated (contract_s3)
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { applyEvent } from '../../src/state.js';
 import { validateState } from '../../src/validate.js';
-import { acceptanceWhy } from '../../src/v4/trade.js';
 import { Chat4 } from './harness.js';
 import { rec } from '../../src/host.js';
 import { processReplyAny, runExtraction } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
@@ -57,18 +56,8 @@ for (const [i, f] of habitats.entries()) {
         assert.ok((r.snaps || []).some((x) => /where he searched/.test(x.why)), 'the snap is diagnosed');
     });
 }
-test('original purchase: cot plus box bed is not consent for box bed plus stew', () => {
-    const f = fixture.purchase;
-    const offer = f.state.offers[f.command.offer];
-    assert.match(acceptanceWhy(f.command, offer, 'innkeeper'), /select|goods|position|order/i);
-    const turn = playerTurnV4(f.state, c, f.input, { c: true, commands: [f.command] });
-    assert.equal(turn.events.some(e => e.t === 'coin.changed' || e.t === 'service.granted'), false);
-});
-test('original purchase: correct explicit selection and unqualified deal remain valid', () => {
-    const f = fixture.purchase, offer = f.state.offers[f.command.offer];
-    assert.equal(acceptanceWhy({ ...f.command, lines: ['l2', 'l4'] }, offer, 'innkeeper'), null);
-    assert.equal(acceptanceWhy({ ...f.command, quote: 'Deal.', agreed_gold: null }, offer, 'innkeeper'), null);
-});
+// Handel Stufe 3: Test "original purchase: cot plus box bed is not consent for box bed plus stew" entfernt – prüfte entfernte Auswahl-Wortprüfung (acceptanceWhy/selectionWhy); Zeilenwahl ist Planner-Vertrag
+// Handel Stufe 3: Test "original purchase: correct explicit selection and unqualified deal remain valid" entfernt – reiner acceptanceWhy-Test (Funktion entfernt)
 test('ST200 server error status text gets exactly the existing narrator retry', async () => {
     let calls = 0;
     await recovery.narratorProviderResponse(async () => {
@@ -141,19 +130,10 @@ test('scope does not fabricate an unconfirmed arrival or relocate a known creatu
     assert.equal(made.length, 4);
     assert.ok(made.every(id => r.state.scene.present.includes(id) && r.state.entities[id].habitat === habitat), JSON.stringify(made.map(id => r.state.entities[id].habitat)));
 });
-test('selected products that are explicitly excluded are refused; excluding another product is allowed', () => {
-    const f = fixture.purchase, offer = f.state.offers[f.command.offer];
-    assert.match(acceptanceWhy({ ...f.command, quote: 'I take the box bed, not the cot.', lines: ['l3'], agreed_gold: null }, offer, 'innkeeper'), /excluded/);
-    assert.equal(acceptanceWhy({ ...f.command, quote: 'I take the box bed, not the cot.', lines: ['l4'], agreed_gold: null }, offer, 'innkeeper'), null);
-});
+// Handel Stufe 3: Test "selected products that are explicitly excluded are refused; excluding another product is allowed" entfernt – reiner acceptanceWhy-Test (Ausschluss-Wortregel entfernt)
 // Build .144 (S2): separately priced selections book their stored prices; item prices in his words are not read again
 // (the stored total is what he accepts; an explicit other total is agreed_gold and stops it)
-test('separately priced selections book their stored prices; an explicit other total stops them', () => {
-    const f = fixture.purchase, offer = f.state.offers[f.command.offer];
-    assert.equal(acceptanceWhy({ ...f.command, quote: 'I take the box bed for 4 gold and stew for 2 gold.', lines: ['l2', 'l4'] }, offer, 'innkeeper'), null);
-    assert.equal(acceptanceWhy({ ...f.command, quote: 'I take the box bed for 2 gold and stew for 4 gold.', lines: ['l2', 'l4'] }, offer, 'innkeeper'), null);
-    assert.ok(acceptanceWhy({ ...f.command, quote: 'I take the box bed and stew for 5 gold.', lines: ['l2', 'l4'], agreed_gold: 5 }, offer, 'innkeeper'));
-});
+// Handel Stufe 3: Test "separately priced selections book their stored prices; an explicit other total stops them" entfernt – reiner acceptanceWhy-Test (agreed_gold gibt es im cmd-2.0-Vertrag nicht)
 for (const status of [401, 403, 404]) test(`HTTP ${status} is not made transient by a misleading message`, () => {
     assert.equal(recovery.providerResponseError(status, { error: { message: 'Internal Server Error' } }).retryable, false);
 });

@@ -81,45 +81,75 @@ Ein Upload der Usertest-Dateien ist bereits der Auftrag zur Archivierung und una
 ## Testfolge
 
 1. Bei einem Fehler originalen Spielertext, tatsächlich gesendete P/N/X-Requests, Antworten, HUD, Events und gefalteten **Save nach Reload** trennen. Fehlerklasse und allgemeine Ursache prüfen, keine Namens-Sonderfälle.
-2. Rot auf dem Ausgangscommit, Grün auf dem Kandidaten; wichtige Gegenbeispiele; weiterer Umfang nach der [Abnahmestrategie](#abnahmestrategie). Die fehlende Ladepflicht für alte Saves ändert den vorgeschriebenen Replay-Umfang der jeweiligen Prüfung nicht. Replay-Abweichungen nur mit exakter sachlicher Begründung abnehmen.
+2. Rot auf dem Ausgangscommit, Grün auf dem Kandidaten; wichtige Gegenbeispiele; weiterer Umfang nach der [Abnahmestrategie](#abnahmestrategie). Bis zur Integration der Testarchitektur 2.0 auf A0 gilt dort weiter: Replay-Abweichungen nur mit exakter sachlicher Begründung abnehmen.
 3. **SillyTavern-Tests niemals auf persönliche Daten richten.** `tools/st_live/run_c.mjs` löscht Testchats im verbundenen Profil. Ausschließlich markierte Sandbox: `cd avereth-engine`, `npm run smoke:st:check`, `npm run smoke:st:isolated` (Standardkampagne `campaign_current`) oder gezielt `node tools/st_live/isolated.mjs --mode <Modus>`. Fehlt ein benötigter Browser/Provider, als **nicht ausgeführt**, nicht als PASS berichten.
 4. Natürliche Modellläufe sind andere Evidenz als Mock-/Replaytests. Echte Anfragen, Reasoning, Kosten, Revisionsfälle und Abbrüche getrennt dokumentieren. Laufende Tests auf **festem Checkout** beenden, nicht still im Prozess den Branch wechseln.
 5. GPT-Gegenreview vor allgemeiner Übernahme. Nur neue belegte Ursachen weiterverfolgen – keine endlose Patch-/Review-Schleife.
 
 <a name="abnahmestrategie"></a>
 
-## Abnahmestrategie – verbindlich seit 02.12.2026
+## Abnahmestrategie – verbindlich seit 02.12.2026, Testarchitektur 2.0 seit 17.12.2026
 
-Gilt für alle GPT-, Claude- und Codex-Aufträge, sofern ein Auftrag nichts anderes festlegt ([Konsolidierungsbericht](recherche/AVERETH_REPOSITORY_KONSOLIDIERUNG_UND_TESTSTRATEGIE.md)). Befehle im Ordner `avereth-engine`; alle Profile in [`docs/TESTS.md`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/experiment/211-openrouter-helper-single-runner/avereth-engine/docs/TESTS.md) am Entwicklungsbranch.
+Gilt für alle GPT-, Claude- und Codex-Aufträge, sofern ein Auftrag nichts anderes festlegt. Befehle im Ordner `avereth-engine`; Profile, Themen und Archiv in `docs/TESTS.md` am Zielbranch. Frühere Grundlagen: [Konsolidierungsbericht](recherche/AVERETH_REPOSITORY_KONSOLIDIERUNG_UND_TESTSTRATEGIE.md) · [Testprofile II-A](recherche/AVERETH_TESTKONSOLIDIERUNG/10_PHASE_II_A.md).
 
-**GPT-Auftragsverfassung (17.12.2026):** GPT legt bei Implementierungsaufträgen den Testumfang vorab je Teilschritt, Etappe, Integrationsmeilenstein und Abschlussabnahme konkret fest. Dazu die aktuelle `docs/TESTS.md` am Zielbranch und die folgende Abnahmestrategie prüfen und die tatsächlich verfügbaren Befehle/Profile sowie geeignete Datei-/Namensfilter im Auftrag nennen (z. B. `test:quick` mit betroffenen Dateien, `test:ui`, gezielte Hostprüfung, `test:core` am Integrationsmeilenstein, `test:release` am Abschluss gemäß Änderungsrisiko). Nicht allein die Auswahl an Claude/Codex delegieren. Keine vollständigen Core-/Release-Läufe nach einzelnen Teilschritten oder Zwischencommits, sofern nicht ausdrücklich als Meilenstein vorgesehen oder durch konkreten Regressionsverdacht begründet; zusätzliche Läufe und ihren Anlass knapp dokumentieren. Bereits belegte Teilmengen anrechnen. Historische Tests nur bei weiterhin relevanter Testabsicht anpassen; bestehende Schutzanforderungen und Freigabegrenzen für Replay-Referenzen bleiben unverändert. Ziel ist weniger Wiederholung, nicht geringere Prüftiefe.
+**Testarchitektur 2.0** ([Bericht](recherche/AVERETH_TESTARCHITEKTUR_2/README.md)): Kandidat `experiment/testarchitecture-2`; gilt auf A0 ab der Integration nach dem GPT-Gegenreview.
+- Zwei Profile: `npm run test:quick` (Kurzsatz aus 22 Dateien, 5 s, oder `-- <Thema|Datei>`) und `npm run test:release` (= `npm test`, alle 155 aktiven Dateien, 65 s).
+- Jede Testdatei steht in `tests/suite.json` unter genau einem Thema: `regeln`, `spielerhoheit`, `handel`, `quests`, `kampf`, `welt`, `save`, `vertraege`, `buehne`, `host`, `werkzeuge`.
+- Batch- und Modern-Korpus, Goldreferenz und historische Sollvergleiche sind archiviert (Archivstand `a4b83ba0`) und keine Abnahmepflicht mehr.
+- **Bis zur Integration** gelten auf A0 die bisherigen Profile (`test:core`, `test:replay`, `test:release` mit Batch und Modern) nach `docs/TESTS.md` am A0.
 
-**Gezielte Auswahl ist verbindlich.** Während der Entwicklung nach betroffenen Dateien und fachlichen Risiken auswählen. Am selben unveränderten Stand das größte erforderliche Profil einmal ausführen und belegte Teilmengen anrechnen. Nur echte Lücken und nach Änderungen betroffene Pfade nachprüfen. Host, Browser, Medien und Langzeitstabilität bei Bedarf separat belegen. Quick ersetzt keine Schlussabnahme.
+**GPT-Auftragsverfassung (17.12.2026):** GPT legt bei Implementierungsaufträgen den Testumfang vorab fest: je Teilschritt, Etappe, Integrationsmeilenstein und Abschlussabnahme.
+- Dazu die aktuelle `docs/TESTS.md` am Zielbranch und diese Abnahmestrategie prüfen.
+- Im Auftrag die tatsächlich verfügbaren Befehle und geeignete Themen- oder Dateifilter nennen, zum Beispiel `test:quick -- handel <neue Prüfdatei>`, gezielte Hostprüfung oder `test:release` am Abschluss gemäß Änderungsrisiko.
+- Die Auswahl nicht allein an Claude/Codex delegieren.
+- Keine Release-Läufe nach einzelnen Teilschritten oder Zwischencommits, sofern nicht als Meilenstein vorgesehen oder durch konkreten Regressionsverdacht begründet. Zusätzliche Läufe und ihren Anlass knapp dokumentieren.
+- Bereits belegte Teilmengen anrechnen.
 
-**Verfügbar auf A0 seit .297.** `npm run test:quick` ohne Filter startet die feste Auswahl aus 22 Dateien. Jeder angegebene Filter muss treffen. Exakte Dateipfade werden geprüft. Vorab `--list` verwenden. Für knappe Berichte z. B. `npm run --silent test:quick -- --json`. `test:deep` ergänzt Release um Tools und Legacy. `npm run campaign` ist für den Bühnenspieler verfügbar. Bezahlläufe brauchen weiterhin einen ausdrücklichen Auftrag. [Profile auf A0](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/experiment/211-openrouter-helper-single-runner/avereth-engine/docs/TESTS.md) · [Integration](recherche/AVERETH_TESTKONSOLIDIERUNG/10_PHASE_II_A.md) Seit .298 vor dem Pilot die [Offline-Vorprüfung](recherche/AVERETH_TESTKONSOLIDIERUNG/11_VORBEREITUNG_II_B.md) mit `npm run campaign -- preflight docs/phase-ii-b.pilot.json` verwenden. Die Vorlage ist gesperrt.
+Ziel ist weniger Wiederholung, nicht geringere Prüftiefe.
 
-**Nachweis.** Stand, Umfang, Status, Dauer, Fehlerstelle, Abweichungen und Auslassungen knapp festhalten. Vollständige Erfolgsprotokolle lokal belassen. Abbruch, fehlender Status, unvollständiger Vergleich, Skip und TODO zählen nie als bestanden. Bei großen Produktänderungen bleiben Batch und Modern in Release bis zu einer ausdrücklich geprüften Ersatzgrundlage verpflichtend. Die isolierte ST-Standardkampagne separat belegen.
+**Gezielte Auswahl ist verbindlich.**
+- Während der Entwicklung nach betroffenen Themen und Dateien auswählen; vorab `--list` verwenden. Jeder Filter muss treffen.
+- Am selben unveränderten Stand `test:release` einmal ausführen; Teilmengen nicht zusätzlich.
+- Host, Browser, Medien und Langzeitstabilität bei Bedarf separat belegen.
+- Quick ersetzt keine Schlussabnahme.
+- `npm run campaign` ist für Naturtests und ihre Offline-Prüfung verfügbar. Seit .298 vor einem Pilot die [Offline-Vorprüfung](recherche/AVERETH_TESTKONSOLIDIERUNG/11_VORBEREITUNG_II_B.md) mit `npm run campaign -- preflight docs/phase-ii-b.pilot.json` verwenden; die Vorlage ist gesperrt. Bezahlläufe brauchen einen ausdrücklichen Auftrag.
+
+**Nachweis.**
+- Stand, Umfang, Status, Dauer, Fehlerstelle, Abweichungen und Auslassungen knapp festhalten, z. B. mit `npm run --silent test:release -- --json`. Vollständige Erfolgsprotokolle lokal belassen.
+- Abbruch, fehlender Status, unvollständige Dateimeldung, Skip und TODO zählen nie als bestanden.
+- Bekannte Fehler (`tests/suite.json` → `bekannte_fehler`) und neue Fehler getrennt nennen. Ein Eintrag, der nicht mehr fehlschlägt (`stale`), wird entfernt.
+- Die isolierte ST-Standardkampagne separat belegen.
 
 | Änderung | Übliche Prüfung | Befehle |
 |---|---|---|
 | Dokumentation | Register, Links, Diff | `python3 -I ideenregister/register.py`; kein Node-/ST-Lauf |
-| Kleine kosmetische Änderung | gezielte UI-Tests | `npm run test:quick -- <Datei>` oder `npm run test:ui` |
+| Kleine kosmetische Änderung | gezielte UI-Tests | `npm run test:quick -- <Datei>` oder `-- buehne` |
 | Einzelner mechanischer Fehler | Rot/Grün und unmittelbar betroffene Schutzfälle | `npm run test:quick -- <neue Prüfdatei> <betroffene Dateien>` |
-| Größere mechanische Änderung | betroffene Core-Tests und erforderliche Integrationsprüfung | `npm run test:core`; bei Hostbezug gezielt `smoke:st:isolated` oder `--mode <Modus>` |
-| Modellvertragsänderung | Vertragsprüfungen und relevante moderne Replays | betroffene Tests, `npm run test:replay` |
-| Fold-/Save-/Hostarchitektur | Core, relevante Replays und gezielte Hostprüfung | `npm run test:core`, `npm run test:replay`, `npm run smoke:st:isolated` |
-| Großer zusammenhängender Produktpatch | **eine** aktuelle Release-Abnahme am Abschlussstand | `npm run test:release` und `npm run smoke:st:isolated` |
+| Größere mechanische Änderung | betroffene Themen und erforderliche Integrationsprüfung | `npm run test:quick -- <Themen>`; bei Hostbezug gezielt `smoke:st:isolated` oder `--mode <Modus>` |
+| Modellvertragsänderung | Verträge, betroffene Themen, Offline-Prüfung einer aktuellen Aufnahme | `npm run test:quick -- vertraege <Themen>`; `npm run campaign -- engine <Aufnahme>` |
+| Fold-/Save-/Hostarchitektur | Save, betroffene Themen und gezielte Hostprüfung | `npm run test:quick -- save <Themen>`, `npm run smoke:st:isolated` |
+| Großer zusammenhängender Produktpatch | **eine** Release-Abnahme am Abschlussstand | `npm run test:release` und `npm run smoke:st:isolated` |
 | Beta-Meilenstein | Release-Abnahme und gesondert freigegebene natürliche Spielabnahme | wie oben; natürliche Abnahme nur nach ausdrücklicher Freigabe |
 
-- `npm test` prüft Core, UI und aktuelle Replay-Fachfälle. `test:history` führt die drei historischen Sollvergleiche und die Fachfälle derselben Dateien aus. Auch Replay, Release, Deep und All behalten diese Vergleiche. Ein grüner aktueller Lauf allein gibt keinen Release frei. `test:host` prüft die Hostanbindung. `test:tools` und `test:legacy` bei Änderungen an Werkzeugen bzw. am V3-Hostpfad einsetzen.
-- **Keine** vollständige Node-Suite nach jeder einzelnen Korrektur oder jedem Zwischencommit. **Keine** zusätzlichen Vollkampagnen, Replays oder Simulationen allein wegen eines neuen Builds. **Keine** umfangreichen Tests allein wegen einer Versionsnummern- oder Dokumentationsänderung. **Keine** erneute Gesamtabnahme, wenn nur ein Testwerkzeugfehler korrigiert wurde und ein gezielter Nachlauf genügt. Gemeinsame Tests innerhalb eines Auftrags nicht mehrfach ausführen.
-- **Replay:**
-  - Verglichen wird gegen die aktive Referenz (`tests/replay/reference/`, aktuelle Referenz und Produktcommit siehe [03](03_AKTUELLER_PROJEKTSTAND.md)).
-  - Zustandswirksame Abweichungen (`state:mechanical`, `state:narrative`) werden einzeln mit exaktem Fingerabdruck abgenommen. Protokoll- und Diagnoseabweichungen (`protocol`, `diagnostic`) dürfen mit einer begründeten Regel abgenommen werden.
-  - Keine automatische Referenzänderung. `--rebase` nur nach gesonderter Prüfung und ausdrücklicher Freigabe, wenn nichts offen ist.
-  - Die historische .126-Vollprüfung nur bei konkretem Bedarf.
-- **Hostintegration:** eine fortlaufend gepflegte Standardkampagne `campaign_current`; neue Hostfunktionen bekommen einen kurzen Haken darin oder einen gezielten Modus, keine weitere Vollkampagne. Die historischen Modul-Smokes (`--mode both`) nur bei breiten Hoständerungen ausdrücklich.
-- **Testzahl ist kein Ziel:** keine Abschwächung von Assertions, kein pauschales Skippen, kein blindes Aktualisieren erwarteter Ergebnisse. Redundante Tests nur zusammenführen, wenn ihre Schutzfälle vollständig erhalten bleiben.
+- **Keine Mehrfachläufe:**
+  - keine vollständige Node-Suite nach jeder einzelnen Korrektur oder jedem Zwischencommit;
+  - keine zusätzlichen Vollkampagnen, Replays oder Simulationen allein wegen eines neuen Builds;
+  - keine umfangreichen Tests allein wegen einer Versionsnummern- oder Dokumentationsänderung;
+  - keine erneute Gesamtabnahme, wenn nur ein Testwerkzeugfehler korrigiert wurde und ein gezielter Nachlauf genügt;
+  - gemeinsame Tests innerhalb eines Auftrags nicht mehrfach ausführen.
+- **Spielprüfung und Replay:**
+  - Naturtests über `npm run campaign`; eine Aufnahme offline mit `verify`, `engine` und `replay` prüfen.
+  - Es gibt keine Korpusreferenz mehr.
+  - Ein historischer Korpusvergleich nur bei konkretem Bedarf, wiederhergestellt aus dem Archivstand (`git restore --source=a4b83ba0 -- <Pfad>`).
+- **Neue Tests:**
+  - in `tests/suite.json` genau einem Thema zuordnen;
+  - als Fachprüfung des Themas statt als Regressionsdatei je Build oder Usertest;
+  - keine Wortlautprüfungen, außer der Wortlaut ist der Vertrag.
+- **Hostintegration:** eine fortlaufend gepflegte Standardkampagne `campaign_current`. Neue Hostfunktionen bekommen einen kurzen Haken darin oder einen gezielten Modus, keine weitere Vollkampagne. Die historischen Modul-Smokes (`--mode both`) nur bei breiten Hoständerungen ausdrücklich.
+- **Testzahl ist kein Ziel:**
+  - keine Abschwächung von Assertions, kein pauschales Skippen, kein blindes Aktualisieren erwarteter Ergebnisse;
+  - Produktfehler als bekannte Fehler mit Befund dokumentieren;
+  - eine archivierte Prüfung lieber einzeln wiederherstellen und anpassen als einen Bereich ungeschützt lassen.
 - **Reviews:** unabhängige Reviews bleiben, risikoorientiert und ohne automatische mehrstufige Kaskade.
 - Keine GitHub Actions für Routineprüfungen.
 

@@ -29,14 +29,27 @@ test('TAKE-01 N2-M-42003 #27: the pot he is buying in the same message is not ta
     assert.equal(t.after.entities.pc.sheet.gold, 80);
 });
 
-test('TAKE-01 #28: his purchase for one gold gives him the one pot from the counter, no second one', async () => {
+// Handel Stufe 1.2/1.9 (Preisautorität, HF2-A): the salve is healing ware with the engine's price (24 gold); the clerk's
+// narrated 1 gold is no longer the line's price. "one gold for the pot" names another amount: nothing is booked (the
+// clarification of the standing offer), no pot is made or taken. Accepting the line at its price binds the one pot on the
+// counter, never a second one (the intent of TAKE-01, adapted: Fachplan Handel 11, list of replaced tests).
+test('TAKE-01 #28: one gold for the pot books nothing beside the engine price; accepting the line gives him the one pot from the counter, no second one', async () => {
     const t27 = await replayTurn(E, RUN, 27, { reply: true, carry: true });
     const chat = t27.chat.concat(run.messages.slice(t27.chat.length));
-    const t = await replayTurn(E, RUN, 28, { reply: true, chat, carry: true });
+    const offer = Object.values(t27.after.offers).find((o) => o.status === 'open' && o.lines?.some((l) => /salve/.test(l.what)));
+    assert.equal(offer.lines[0].price_gold, 24);
+    const t = await replayTurn(E, RUN, 28, { reply: false, chat, carry: true });
     assert.deepEqual(t.errors, []);
-    assert.match(actions(t), /ACCEPTS the offer — tallow-and-copper salve \(small clay pot\) for 1 gold/);
-    assert.deepEqual(pots(t.after).map((o) => o.id), [POT]);
-    assert.equal(t.after.entities.pc.sheet.gold, 79);
+    assert.equal(t.action, 'panels');
+    assert.deepEqual(pots(t.after), []);
+    assert.equal(t.after.entities.pc.sheet.gold, 80);
+    const accept = [{ purpose: 'plan', content: JSON.stringify({ commands: [
+        { seq: 1, type: 'offer.accept', offer: offer.id, lines: ['l1'], qty: null, party_words: null, agreed_gold: 24, price_evidence: { basis: 'total', quote: '24 gold for the pot' }, quote: '24 gold for the pot, then' }] }) }];
+    const paid = await replayTurn(E, RUN, 28, { reply: false, chat, answers: accept, text: '24 gold for the pot, then *i push the coins over to her*' });
+    assert.deepEqual(paid.errors, []);
+    assert.match(actions(paid), /ACCEPTS the offer — tallow-and-copper salve \(small clay pot\) for 24 gold/);
+    assert.deepEqual(pots(paid.after).map((o) => o.id), [POT]);
+    assert.equal(paid.after.entities.pc.sheet.gold, 56);
 });
 
 test('TAKE-01 guard: a buy of something else beside the take leaves the take as before', async () => {

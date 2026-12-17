@@ -1124,6 +1124,19 @@
 - **Siehe:** [KAMPF-01](#kampf-01), [KAMPF-04](#kampf-04), [KAMPF-09](#kampf-09), [KAMPF-18](#kampf-18), [KAMPF-19](#kampf-19), [KAMPF-24](#kampf-24), [PROG-15](#prog-15), [PARTY-01](#party-01)
 - **Belege:** [Bestehende Kampf- und Gruppenmechanik (fachlicher Bezug)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/02_KAMPF_DUNGEON_SOLO_PARTY.md) · [Ausrüstungsforschung: Abhängigkeit von der Kampfarchitektur](../recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/05_Machbarkeit.md)
 
+<a name="kampf-26"></a>
+
+### KAMPF-26 · Feldschlachten – taktischer Atlas, Formationen und skalierbare Kampfbühnen
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Nutzer (GPT-Designdiskussion, 17.12.2026) (Als langfristige Zukunftsidee sichern; keine Forschung, Implementierung oder konkrete Schlachtenarchitektur freigegeben.) · **Forschung:** –
+- **Offener Rest:** Ergebnisoffene Untersuchung skalierbarer Gefechte: taktischer Atlas mit Einheiten-Icons und Fernangriffsanimationen; Formationsdiorama mit repräsentativen Figuren; Zonenbühne mit Flanken, Zentrum und Reserve; dynamischer Wechsel zwischen taktischer Übersicht und persönlicher Spielbühne (GPT-Favorit); strategische Schlachten und Belagerungen über Welt-PULSE. Formationen, Moral, Rückzug, Gruppenbefehle und Schlachtenfortschritt sind mögliche zusätzliche Mechaniken.
+- **Beobachtung:** Nutzer erwartet Darstellungsprobleme der normalen Bühne ab etwa zehn Beteiligten; das ist eine Einschätzung, keine gemessene Leistungsgrenze. Größenklassen und Darstellungswechsel sind Diskussionsvarianten, keine festgelegten Schwellen.
+- **Bedingung:** Langfristig nach stabiler Kampf-, Ausrüstungs- und NPC-KI-Entwicklung; gesonderter Forschungsauftrag und Nutzerfreigabe nötig.
+- **Leitplanke:** Persönliches RPG erhalten, Teilnahme freiwillig. Möglichst gemeinsame Engine für Fähigkeiten, Schaden, Ressourcen und Ausrüstung; keine parallele Wahrheitsbank oder Vollsimulation jedes Kämpfers als Voraussetzung. Darstellung und adaptive Narration aus bestätigten Ergebnissen; Weltwahrheit und Spielerwissen trennen.
+- **Spielerwunsch:** Nutzer schlägt Atlas des Gebiets als Bühne vor, mit Gegner-/Verbündeten-Icons und kleinen Animationen etwa für Distanzangriffe. Diskussion und weitere Varianten sollen nicht verloren gehen (17.12.2026).
+- **Siehe:** [KAMPF-25](#kampf-25), [WELT-34](#welt-34), [UI-31](#ui-31), [ENT-488](#ent-488), [PROG-15](#prog-15)
+- **Belege:** [Nutzer-GPT-Designdiskussion vom 17.12.2026](../recherche/DISKUSSION_USER_GPT_FELDSCHLACHTEN_20261217.md)
+
 ## MON – Monster und Beute
 
 <a name="mon-01"></a>

@@ -3,9 +3,11 @@
 // wie im Produkt: GLM-5.3-Flash, wafer/us, keine Ausweichanbieter, reasoning low. Harte Kostengrenze über usage.cost aller
 // Läufe (out/trade_compare/spent.json); ab der Grenze kein Aufruf mehr.
 //   node tools/trade_compare/run.mjs [--probe] [--only id,id] [--limit-usd 0.40] [--jobs 3]
+// Nachvergleich (Auftrag 15): nur der neue Arm mit Gegenüber, eigene Ergebnisdatei und eigene Grenze für diesen Lauf:
+//   node tools/trade_compare/run.mjs --arms S3P --file v1b_results.jsonl --limit-usd 0.48 --run-cap 0.15
 import fs from 'node:fs';
 import path from 'node:path';
-import { ENG, OUT, content, prefixOf, input, readJson, writeJson } from './lib.mjs';
+import { ENG, OUT, content, prefixOf, input, readJson, writeJson, bookText } from './lib.mjs';
 import { stage3System, stage3User, parseAnswer, contractErrors } from './stage3.mjs';
 
 const { prepareGenerationAsync } = await import(ENG + '/src/v4/runtime.js');
@@ -17,15 +19,20 @@ const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] :
 export const HARD_CAP = 0.48;
 const LIMIT = Math.min(HARD_CAP, Number(opt('--limit-usd', '0.40')));
 const JOBS = Number(opt('--jobs', '3'));
+const ARMS = opt('--arms', 'A0,S3').split(',');
+// the run's own cap on top of the cumulative one; a margin of 0.01 USD keeps the calls in flight under it
+const RUN_CAP = Number(opt('--run-cap', 'Infinity'));
 const SPENT = path.join(OUT, 'spent.json');
 const CALLS = path.join(OUT, 'calls.jsonl');
 
 let spent = readJson(SPENT, { usd: 0, calls: 0 });
+const START = spent.usd;
 const saveSpent = () => writeJson(SPENT, spent);
 
 /** One chat completion on the product route; throws once the cost limit is reached. */
 export async function complete(messages, { temperature = 0.1, maxTokens = 2000, tag = '' } = {}) {
     if (spent.usd >= LIMIT) { const e = new Error(`cost limit ${LIMIT} USD reached (${spent.usd.toFixed(4)})`); e.code = 'CAP'; throw e; }
+    if (spent.usd - START >= RUN_CAP - 0.01) { const e = new Error(`run cap ${RUN_CAP} USD reached (${(spent.usd - START).toFixed(4)} this run)`); e.code = 'CAP'; throw e; }
     const body = { model: OPENROUTER_MODEL, messages, temperature, max_tokens: maxTokens, reasoning_effort: OPENROUTER_REASONING_EFFORT,
         provider: { order: [OPENROUTER_PROVIDER], allow_fallbacks: false }, usage: { include: true } };
     let res, j;
@@ -71,18 +78,20 @@ async function runA0(e) {
 
 // --------------------------------------------------------------------------------------------- Stage 3
 export const REPAIR = (errors) => `Your answer could not be used: ${errors.join('; ')}. Answer the PLAYER MESSAGE again with the corrected JSON object alone.`;
-async function runS3(e, systems) {
-    const system = stage3System(systems[e.system]).system;
-    const messages = [{ role: 'system', content: system }, { role: 'user', content: stage3User(e.user, e.bookText) }, ...(e.extra || [])];
-    const first = await complete(messages, { temperature: 0.1, maxTokens: 2000, tag: `S3:${e.id}:plan` });
+async function runS3(e, systems, { partner = false } = {}) {
+    const arm = partner ? 'S3P' : 'S3';
+    const system = stage3System(systems[e.system], { partner }).system;
+    const messages = [{ role: 'system', content: system }, { role: 'user', content: stage3User(e.user, partner ? bookText(e.book, { ids: true }) : e.bookText) }, ...(e.extra || [])];
+    const present = partner ? e.present || [] : null;
+    const first = await complete(messages, { temperature: 0.1, maxTokens: 2000, tag: `${arm}:${e.id}:plan` });
     const asked = [{ purpose: 'plan', content: first.content, usage: first.usage }];
     let p = parseAnswer(first.content);
-    let errors = p.error ? [p.error] : contractErrors(p.commands, e.book);
+    let errors = p.error ? [p.error] : contractErrors(p.commands, e.book, present);
     if (errors.length) {
-        const second = await complete([...messages, { role: 'assistant', content: String(first.content ?? '') }, { role: 'user', content: REPAIR(errors) }], { temperature: 0.1, maxTokens: 2000, tag: `S3:${e.id}:plan_repair` });
+        const second = await complete([...messages, { role: 'assistant', content: String(first.content ?? '') }, { role: 'user', content: REPAIR(errors) }], { temperature: 0.1, maxTokens: 2000, tag: `${arm}:${e.id}:plan_repair` });
         asked.push({ purpose: 'plan_repair', content: second.content, usage: second.usage });
         const q = parseAnswer(second.content);
-        const e2 = q.error ? [q.error] : contractErrors(q.commands, e.book);
+        const e2 = q.error ? [q.error] : contractErrors(q.commands, e.book, present);
         if (!e2.length || p.error) { p = q; errors = e2; }
     }
     return { asked, commands: p.commands || null, errors };
@@ -92,7 +101,7 @@ async function main() {
     const material = readJson(path.join(OUT, 'material.json'));
     const systems = readJson(path.join(OUT, 'systems.json'));
     const only = opt('--only', null)?.split(',');
-    const file = path.join(OUT, 'v1_results.jsonl');
+    const file = path.join(OUT, opt('--file', 'v1_results.jsonl'));
     const done = new Set(fs.existsSync(file) ? fs.readFileSync(file, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((x) => !x.error).map((x) => `${x.arm}:${x.id}`) : []);
     if (args.includes('--probe')) {
         const a = await complete([{ role: 'user', content: 'Answer with the JSON object {"ok": true} only.' }], { maxTokens: 200, tag: 'probe' });
@@ -103,17 +112,17 @@ async function main() {
     const worker = async () => {
         while (!stop && i < todo.length) {
             const e = todo[i++];
-            for (const arm of ['A0', 'S3']) {
+            for (const arm of ARMS) {
                 if (stop || done.has(`${arm}:${e.id}`)) continue;
                 try {
-                    const r = arm === 'A0' ? await runA0(e) : await runS3(e, systems);
+                    const r = arm === 'A0' ? await runA0(e) : await runS3(e, systems, { partner: arm === 'S3P' });
                     fs.appendFileSync(file, JSON.stringify({ id: e.id, arm, ...r }) + '\n');
                 } catch (err) {
                     if (err.code === 'CAP') { stop = true; console.log('\nSTOP', err.message); break; }
                     fs.appendFileSync(file, JSON.stringify({ id: e.id, arm, error: String(err.message || err).slice(0, 300) }) + '\n');
                 }
             }
-            process.stdout.write(`\r${i}/${todo.length} · ${spent.usd.toFixed(4)} USD · ${spent.calls} calls   `);
+            process.stdout.write(`\r${i}/${todo.length} · ${spent.usd.toFixed(4)} USD (this run ${(spent.usd - START).toFixed(4)}) · ${spent.calls} calls   `);
         }
     };
     await Promise.all(Array.from({ length: JOBS }, worker));

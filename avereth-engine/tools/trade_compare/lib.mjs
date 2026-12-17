@@ -129,13 +129,13 @@ export function bookOf(s) {
 }
 
 /** The planner's BOOK line (Stage 3 contract): every row with its id, side, ware and the engine's price. */
-export function bookText(rows) {
+export function bookText(rows, { ids = false } = {}) {
     if (!rows.length) return 'BOOK: no open trade lines here';
     const part = (r) => {
         const units = r.stock === 'ample' ? `${r.qty} on the shelf, more on request` : r.left < r.qty ? `${r.left} of ${r.qty} left` : r.qty > 1 ? `${r.qty} units` : '1 unit';
         const price = r.price === null ? 'price not named yet' : r.qty > 1 ? `${r.price} gold for ${r.qty} (${+(r.each).toFixed(2)} each)` : `${r.price} gold`;
         const firm = r.terms !== 'firm' ? '; price not binding yet' : '';
-        return `${r.ref} (${r.seller} ${r.side === 'buy' ? 'SELLS to Alaric' : 'BUYS from Alaric'}: ${r.what}${r.object ? ` [${r.object}]` : ''}; ${units}; ${price}${firm})`;
+        return `${r.ref} (${ids && r.party ? `${r.party}: ` : ''}${r.seller} ${r.side === 'buy' ? 'SELLS to Alaric' : 'BUYS from Alaric'}: ${r.what}${r.object ? ` [${r.object}]` : ''}; ${units}; ${price}${firm})`;
     };
     return `BOOK (the open trade lines here; trade names ONE line id; the engine holds every price): ${rows.map(part).join(' · ')}`;
 }

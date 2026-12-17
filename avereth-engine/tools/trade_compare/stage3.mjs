@@ -7,6 +7,10 @@ const { goldEvidence } = await import(ENG + '/src/economy.js');
 const { purchaseQuantityLimit, toldContradiction } = await import(ENG + '/src/v4/trade.js');
 
 export const TRADE = '- trade {line, what, side, qty, alt, limit}: Alaric buys or sells now. line: the BOOK line id he takes ("I\'ll take the room", "Deal.", "the 12 gold one", "sell her the pelts"), copied exactly; null when no BOOK line is what he wants (what then names it in his words). side: "buy" when he receives the ware or service and pays, "sell" when he hands over his own thing and is paid. qty: the units he names ("three of the flasks"); null for one unit, or for the line\'s lot as listed. alt: the other BOOK line ids his words fit just as well, else []. limit: the most (buy) or least (sell) gold for all of it when he makes it a condition ("if it\'s under 10 gold"), else null. Never write a price: the BOOK holds every price; his own numbers stay in quote. One trade per line he takes, in his order.';
+// Nachvergleich (Auftrag 15, GPT-HU Stufe 3): derselbe Vertrag mit dem Gegenüber. with nennt die Person, die seine Worte als Gegenseite nennen;
+// die Engine prüft in Z1, dass diese Person die Zeile führt (T18: "from the smith's boy" auf Harrows Zeile).
+export const TRADE_P = TRADE.replace('- trade {line, what, side, qty, alt, limit}:', '- trade {line, with, what, side, qty, alt, limit}:')
+    .replace(' side: "buy"', ' with: the PRESENT id of the person his words name as the other side of this trade ("from the smith\'s boy", "sell them to Mira", "pay the ferryman"), copied exactly; null when he names no one. Write the person he names, never the owner the BOOK shows: the engine checks that this person keeps that line. When he names someone whose BOOK lines do not include what he wants, still give the line he means and that person in with. side: "buy"');
 export const PAY = '- pay {to, gold, for}: Alaric hands over coin now to a present person outside any BOOK line: a tip, a gift, a bribe, alms, a fee, wage or debt no line lists. to: that person. gold: the amount in gold his words name; null when he names none. for: what the coin buys or settles when he expects something for it or owes it (a service, information, silence, passage, a debt or damages); null for a gift with nothing in return (a tip, alms, a present). Asking for, collecting or taking money is no pay. A PAYMENT CARD in the catalog is paid only by the player\'s own "#pay <id>" message: "yes", "I pay it" or nodding to it is no confirmation and no new pay for it.';
 
 // [the exact A0 line (start), its Stage 3 form or null to drop it]
@@ -35,15 +39,22 @@ export const SYSTEM_LINES = [
     ['Return only one JSON object,', (l) => l.replace('(any_price: false when he sets no price rule)', '(alt: [] when no other line fits)')],
 ];
 
+/** The new arm's examples: every trade carries with (the ferryman named in "i paid the ferryman", else null), every BOOK row its party id. */
+function partnered(line) {
+    return line.replace(/"type":"trade","line":("[^"]*"|null),/g, (m, l) => `${m}"with":${l === '"offer.ferry/l1"' ? '"npc.ferryman"' : 'null'},`)
+        .replace(/\((ferryman|innkeeper|furrier) (SELLS|BUYS)/g, (m, who, side) => `(npc.${who}: ${who} ${side}`);
+}
+
 /** The Stage 3 system prompt from the A0 one; also which replacements applied (a missing one is reported, not hidden). */
-export function stage3System(system) {
+export function stage3System(system, { partner = false } = {}) {
     const used = new Set();
     const out = [];
     for (const line of system.split('\n')) {
         const hit = SYSTEM_LINES.find(([start]) => line.startsWith(start));
         if (!hit) { out.push(line); continue; }
         used.add(hit[0]);
-        const to = typeof hit[1] === 'function' ? hit[1](line) : hit[1];
+        let to = typeof hit[1] === 'function' ? hit[1](line) : hit[1];
+        if (to !== null && partner) to = partnered(to === TRADE ? TRADE_P : to);
         if (to !== null) out.push(to);
     }
     return { system: out.join('\n'), missing: SYSTEM_LINES.map(([s]) => s).filter((s) => !used.has(s)) };
@@ -81,10 +92,12 @@ export function parseAnswer(text) {
 }
 
 /** Errors the engine would answer with its one repair: an unknown line id, a side that is not buy/sell. */
-export function contractErrors(commands, book) {
+export function contractErrors(commands, book, present = null) {
     const refs = new Set(book.map((r) => r.ref));
     const errors = [];
     for (const c of commands.filter((x) => x?.type === 'trade')) {
+        // the new arm: with is a PRESENT id or null (present is only given for that arm)
+        if (present && c.with !== null && c.with !== undefined && !present.includes(c.with)) errors.push(`trade seq ${c.seq}: with "${typeof c.with === 'string' ? c.with : JSON.stringify(c.with)}" is no PRESENT id; copy one exactly or null`);
         if (c.line !== null && c.line !== undefined && !refs.has(c.line)) errors.push(`trade seq ${c.seq}: line "${c.line}" is no BOOK line id; copy one exactly or null`);
         if (!['buy', 'sell'].includes(c.side)) errors.push(`trade seq ${c.seq}: side must be "buy" or "sell"`);
         for (const a of c.alt || []) if (!refs.has(a)) errors.push(`trade seq ${c.seq}: alt "${a}" is no BOOK line id`);
@@ -141,7 +154,11 @@ export function consentOf(s, entry, commands) {
         let wallet = purse;
         for (const it of items) {
             const { c, row, units, total } = it;
-            // Z1: line, side, stock, purse
+            // Z1: partner, line, side, stock, purse. The person he names must keep the line (new arm; without with no check).
+            // Only a line a present person keeps has a partner to compare: a line of the Guild or the gate is served by
+            // whoever stands for it there (the clerk takes the Guild's fee)
+            const keeper = (entry.present || []).includes(row.party);
+            if (keeper && c.with !== null && c.with !== undefined && c.with !== row.party) { z1 = z1 || 'partner'; continue; }
             if (c.side !== row.side) { z1 = z1 || 'wrong side'; continue; }
             const stored = s.offers?.[row.offer];
             const line = stored?.lines?.find((l) => l.id === row.line);

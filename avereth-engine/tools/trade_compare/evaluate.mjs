@@ -139,10 +139,17 @@ export function upper(k, n) {
 }
 const pct = (k, n) => n ? `${k}/${n} (${(100 * k / n).toFixed(1)} %)` : '–';
 
+// Nachvergleich (Auftrag 15): --arm S3P --file v1b_results.jsonl --out v1b_eval wertet den neuen Arm gegen den vorhandenen A0-Lauf aus.
+const argv = process.argv.slice(2);
+const opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
+const NEW = opt('--arm', 'S3');
+const NAME = opt('--out', 'v1_eval');
+
 async function main() {
     const material = readJson(path.join(OUT, 'material.json'));
     const ann = readJson(path.join(HERE, 'annotations.json')).items;
-    const results = fs.readFileSync(path.join(OUT, 'v1_results.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+    const read = (f) => fs.readFileSync(path.join(OUT, f), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+    const results = [...read('v1_results.jsonl'), ...(opt('--file') ? read(opt('--file')) : [])].map((r) => r.arm === NEW ? { ...r, arm: 'S3' } : r.arm === 'S3' && NEW !== 'S3' ? { ...r, arm: 'S3-alt' } : r);
     const last = new Map();
     for (const r of results) last.set(`${r.arm}:${r.id}`, r);
     const rows = [];
@@ -158,11 +165,11 @@ async function main() {
         }
         rows.push(row);
     }
-    fs.writeFileSync(path.join(OUT, 'v1_eval.json'), JSON.stringify(rows, null, 1));
+    fs.writeFileSync(path.join(OUT, NAME + '.json'), JSON.stringify(rows, null, 1));
     const groups = { user: 'echte Sätze (51)', batch: 'Batch-Sätze (60)', target: 'gezielte Sätze (40)' };
     const L = [];
     for (const arm of ['S3', 'A0']) {
-        L.push(`\n## ${arm === 'S3' ? 'Neuer Arm (Stufe 3)' : 'A0'}`);
+        L.push(`\n## ${arm === 'S3' ? `Neuer Arm (Stufe 3${NEW === 'S3P' ? ' mit Gegenüber' : ''})` : 'A0'}`);
         for (const g of [...Object.keys(groups), 'all']) {
             const rs = rows.filter((r) => g === 'all' || r.group === g);
             const c = (k) => rs.filter((r) => r[arm].cls === k).length;
@@ -202,8 +209,9 @@ async function main() {
         '', '## Korrekturen am Auswerter nach dem Lauf (Sollwerte und Modellantworten unverändert)',
         '- `consentOf` (deterministischer Teil): Z6 vergleicht einen genannten Betrag nun wie im Fachplan mit der Summe (Zeile, die mit denselben Worten genannten Zeilen oder der Korb); vorher nur je Zeile. Z3 über `state.told` ergänzt (in den Altläufen ohne told wirkungslos).',
         '- Zahlungen unter Kampf: das Münzangebot in den Ergebensbedingungen (`surrender`, coin give/drop) gilt in beiden Armen als bedingte Zahlung; eine Gruppenangabe `*(…)` nimmt auch die ganze Gegenseite (kein Einzelziel).',
-        '- Anzeige: neue Empfänger (`{new: …}`) als Text.');
-    fs.writeFileSync(path.join(OUT, 'v1_eval.md'), L.join('\n') + '\n');
+        '- Anzeige: neue Empfänger (`{new: …}`) als Text.',
+        ...(NEW === 'S3P' ? ['- Nachvergleich mit Gegenüber (Auftrag 15): Z1 vergleicht das genannte Gegenüber nur mit einer Zeile, die eine anwesende Person führt. Eine Zeile der Gilde oder des Tores (party "guild"/gate, keine Person) bedient, wer dort für sie steht; die erste Fassung lehnte deshalb 19 richtige Anmeldungen ab (Schreiberin statt "guild"). Modellantworten unverändert.'] : []));
+    fs.writeFileSync(path.join(OUT, NAME + '.md'), L.join('\n') + '\n');
     console.log(L.join('\n'));
 }
 

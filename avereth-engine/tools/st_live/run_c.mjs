@@ -301,6 +301,10 @@ page.on('pageerror', (e) => pageErrors.push(`${e.message} ${String(e.stack || ''
 page.on('console', (m) => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) (injectingSaveFailure ? injectedSaveErrors : pageErrors).push(`${m.text()} @ ${m.location()?.url?.split('/').pop()}:${m.location()?.lineNumber}`); });
 page.on('request', (r) => { if (`${JSON.stringify(r.headers())}\n${r.postData() || ''}`.includes(DUMMY_KEY)) keyInBrowser.push(r.url()); });
 page.on('response', async (r) => {
+    // A native 500 can otherwise surface only as a JSON parse error, with no endpoint.
+    // Keep query parameters, response bodies and request data out of the diagnostic.
+    if (r.status() >= 500) fs.appendFileSync(path.join(HERE, 'browser.log'),
+        `HTTP ${r.status()} ${r.request().method()} ${new URL(r.url()).pathname}\n`);
     try { if (/\/api\//.test(r.url()) && (await r.text()).includes(DUMMY_KEY)) keyInBrowser.push(`response ${r.url()}`); } catch { /* bodies of redirects and aborted requests */ }
 });
 let result = null;

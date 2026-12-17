@@ -712,7 +712,7 @@ Geprüft wird:
 
 Der Bericht eines Stub-Laufs trägt oben: **„STUB-SELBSTTEST — kein echter Livetest.“** Über das Verhalten der Engine oder eines Modells sagt er nichts.
 
-Die Bausteine ohne SillyTavern testen `tests/live_runner/*.test.js`, Teil von `npm test`:
+Die Bausteine ohne SillyTavern testeten historisch `tests/live_runner/*.test.js`. Seit der Testarchitektur 2.0 (17.12.2026) sind nur die Prüfungen der Naturtest-Kampagnen aktiv (`campaign`, `preflight`, `player_profile`, `player_completion`, `server_start`, Thema `werkzeuge` in `tests/suite.json`); die folgenden Prüfungen des alten Runners liegen im Archiv-Tag `archiv/testarchitektur-1-304` ([TESTS.md](TESTS.md)):
 - Auswertung am `.28`-Lauf;
 - Aufrufe aus einem Server-Log;
 - Scan und Schreibschutz;

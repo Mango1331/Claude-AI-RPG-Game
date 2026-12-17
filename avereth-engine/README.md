@@ -22,7 +22,7 @@ Grundsätzlich:
 - **Experiment .288 (User29-Verbesserungspatch, `experiment/287-architecture-simplification`):** Engine `4.3.0-c.6.6.288`, Erzählervertrag `Contract revision: 4.3.0-c.6.6.288` (eine Karte mit dem bisherigen Vertrag `4.3.0-c.6.6.282` wird als veraltet gemeldet; neu einzusetzen ist `content/narrator/Avereth_Narrator_Contract_v4.txt`), Extractor `extract-6.1-exp-u29`, Brett `board-5.9`. Intern technisch geprüft, nicht für Spieltests freigegeben; Inhalt und Grenzen in [docs/BUILD_288_USER29_VERBESSERUNGSPATCH.md](docs/BUILD_288_USER29_VERBESSERUNGSPATCH.md).
 - **Experiment .289 (User30-Korrekturpatch, `experiment/287-architecture-simplification`):** Engine `4.3.0-c.6.6.289`, Erzählervertrag unverändert `Contract revision: 4.3.0-c.6.6.288` (eine Karte mit dem Vertrag von .288 bleibt aktuell), Extractor `extract-6.2-exp-u30`, Brett `board-5.9`. Reise/PULSE, menschliche Gegnergruppen, Handelsvereinfachung, Populationen und Gruppenjagd sowie die B-Korrekturen. Dazu kommt die Testeinstellung „Test: XP-Multiplikator neuer Kampagnen“ (Standard 1; nur für neu gestartete Kampagnen). Intern technisch geprüft, nicht für Spieltests freigegeben; Inhalt, Aktivierung des XP-Faktors und Grenzen in [docs/BUILD_289_USER30_KORREKTURPATCH.md](docs/BUILD_289_USER30_KORREKTURPATCH.md).
 
-Runtime V4-C ist der Standard für neue Kampagnen; laufende Kampagnen behalten ihren Pfad. Runtime V3 bleibt wählbar; ihre historischen Testrun-Fixtures laufen im Profil `test:legacy`.
+Runtime V4-C ist der Standard für neue Kampagnen; laufende Kampagnen behalten ihren Pfad. Runtime V3 bleibt wählbar; ihre historischen Testrun-Fixtures sind seit der Testarchitektur 2.0 archiviert (Tag `archiv/testarchitektur-1-304`, [docs/TESTS.md](docs/TESTS.md)).
 
 ## Aufbau
 
@@ -31,21 +31,21 @@ Runtime V4-C ist der Standard für neue Kampagnen; laufende Kampagnen behalten i
 | `index.js`, `style.css`, `manifest.json` | SillyTavern-Einstieg |
 | `src/` | Engine (V3-Kern `engine.js`, `host.js`, `state.js` …), V4-Runtime `src/v4/`, UI `src/ui/` |
 | `content/`, `lorebook/`, `presets/`, `regex/`, `schemas/` | Spielinhalte, Erzählervertrag, Lorebook, Presets, Schemas |
-| `tests/` | Node-Tests, Replay-Korpora und aktive Replay-Referenz (`tests/replay/reference/`) |
-| `tools/` | Testprofile (`test_profile.mjs`), Replay, isolierter SillyTavern-Smoke und Live-Runner (`st_live/`), Simulator (`sim/`), P0-Werkzeuge |
+| `tests/` | aktive Node-Testsuite; Themen und Kurzsatz in `tests/suite.json` |
+| `tools/` | Testprofile (`test_profile.mjs`), Naturtest-Kampagnen und Offline-Replay (`st_live/live/campaign.mjs`), isolierter SillyTavern-Smoke und Live-Runner (`st_live/`), Simulator (`sim/`), P0-Werkzeuge |
 | `docs/` | aktive Engine-Dokumentation; historische Dokumente am Commit `920d1d7b` ([Index](docs/README.md)) |
 
 ## Tests
 
 ```bash
 cd avereth-engine
-npm test                      # aktueller Produktbestand: core + ui + replay
-npm run test:quick -- trade   # gezielt: Testdateien, deren Pfad "trade" enthält
-npm run test:release          # vollständige aktuelle Abnahme inkl. Replay-Korpusvergleich
+npm run test:quick            # kurzer Schutzsatz über alle Kernthemen
+npm run test:quick -- handel  # gezielt: ein Thema aus tests/suite.json oder Dateien, deren Pfad den Text enthält
+npm run test:release          # vollständige aktive Suite (= npm test)
 npm run smoke:st:isolated     # SillyTavern in der Sandbox (Mockprovider): Standardkampagne campaign_current
 ```
 
-Alle Profile, Replay-Referenz und Hostintegration: [docs/TESTS.md](docs/TESTS.md). Welche Prüfung zu welcher Änderung gehört, regelt die Arbeitsweise auf `main`.
+Profile, Themen, Archiv und Hostintegration: [docs/TESTS.md](docs/TESTS.md). Welche Prüfung zu welcher Änderung gehört, regelt die Arbeitsweise auf `main`.
 
 **SillyTavern-Tests niemals auf persönliche Daten richten.** Für Abnahmen nur `npm run smoke:st:check`, `npm run smoke:st:isolated` und `npm run smoke:st:clean` (markierte Sandbox).
 

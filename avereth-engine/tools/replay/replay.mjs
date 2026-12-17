@@ -1,3 +1,8 @@
+// Testarchitektur 2.0 (17.12.2026): Batch-Korpus, Referenz und Vergleichsaufruf sind archiviert (Tag
+// archiv/testarchitektur-1-304, docs/TESTS.md). Diese Datei bleibt als Bibliothek (engineAt, replayRun, recordFingerprint)
+// für den isolierten Host-Smoke (hud_matrix_smoke.mjs) und tools/replay/naturtest.mjs; der Kommandozeilenvergleich unten
+// braucht die archivierten Dateien und ist kein Bestandteil der Testprofile mehr.
+//
 // Architecture patch A (.127), A1: offline processing replay of the original batch corpus (tools/replay/build_corpus.mjs).
 // Every recorded player turn and narrator reply is processed again by the real product path on its original prior state
 // (the chat as saved up to that message), with the model answers the record made; no provider request. Player turns go

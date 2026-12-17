@@ -1,61 +1,47 @@
-// Repository-Konsolidierung 02.12.2026: the test profiles (tools/test_profile.mjs, docs/TESTS.md). No test file may drop
-// out of every profile unnoticed, none may run twice within one profile, and npm test stays the current product suite.
+// Testarchitektur 2.0 (17.12.2026): the test profiles (tools/test_profile.mjs, tests/suite.json, docs/TESTS.md). Every
+// test file has exactly one topic in the manifest, no listed file is missing, release runs each active file once, quick
+// is a subset, no aborted, skipped or incomplete run counts as passed, and only listed known failures are tolerated.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, PROFILES, run, outcome, classOf, select, testFiles } from '../../tools/test_profile.mjs';
+import { ROOT, PROFILES, run, outcome, select, suite, testFiles, topicOf, checkSuite, knownFailures } from '../../tools/test_profile.mjs';
 
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 
-test('profiles: every test file belongs to exactly one class, and every class to at least one profile', () => {
-    const files = testFiles();
-    assert.equal(new Set(files).size, files.length);
-    assert.deepEqual(files.filter((f) => !classOf(f)), [], 'a new test directory needs a class in tools/test_profile.mjs');
-    const used = new Set(Object.values(PROFILES).flatMap((p) => p.classes));
-    for (const c of new Set(files.map(classOf))) assert.ok(used.has(c), c);
-    // the named files of the explicit class lists exist (no stale name keeps a file in the wrong class)
-    const src = fs.readFileSync(path.join(ROOT, 'tools/test_profile.mjs'), 'utf8');
-    for (const [, f] of src.matchAll(/'(tests\/[^']+\.test\.js)'/g)) assert.ok(fs.existsSync(path.join(ROOT, f)), f);
+test('suite: every test file on disk has exactly one topic, and every listed file exists', () => {
+    assert.deepEqual(checkSuite(), []);
+    const s = suite();
+    for (const f of testFiles()) assert.ok(topicOf(f, s), f);
+    for (const t of Object.values(s.themen)) assert.ok(t.schutz && t.dateien.length, 'a topic names what it protects');
 });
 
-test('profiles: npm test is the current product suite; tools, legacy and corpus comparisons are explicit', () => {
-    const current = select('current');
-    assert.deepEqual([...new Set(current.map(classOf))].sort(), ['core', 'replay', 'ui']);
-    assert.equal(PROFILES.current.commands, undefined, 'no corpus comparison in npm test');
-    assert.ok(!current.some((f) => /^tests\/(live_runner|p0|sim|testrun_v)/.test(f)));
+test('profiles: release is the whole active suite once; quick is a subset and its filters hit topics or files', () => {
     const release = select('release');
     assert.equal(new Set(release).size, release.length, 'each file once');
-    for (const f of current) assert.ok(release.includes(f), f);
-    assert.ok(release.includes('tests/unit/st_sandbox.test.js'));
-    assert.equal(PROFILES.release.commands.length, 2, 'release compares both corpora with the active reference');
-    assert.deepEqual(select('all').sort(), testFiles().sort());
-    const pilot = select('quick');
-    assert.ok(pilot.includes('tests/v4/quest_field.test.js') && pilot.includes('tests/v4/quest_families.test.js'));
-    const history = testFiles().filter(f => f.startsWith('tests/replay/') && fs.readFileSync(path.join(ROOT, f), 'utf8').includes('referenceTest('));
-    assert.deepEqual(select('history'), history);
-    for (const p of ['history', 'release', 'deep', 'all', 'replay']) {
-        const plan = run(p, [], { list: true });
-        assert.equal(plan.replayScope, 'strict');
-        assert.ok(history.every(f => plan.files.includes(f)));
-    }
-    assert.equal(run('current', [], { list: true }).replayScope, 'current');
-    for (const f of ['ui/stage_atelier','ui/stage_polish','ui/living_world_context','v4/pulse_a','v4/living_world','v4/native_actions_212'])
-        assert.ok(pilot.includes('tests/' + f + '.test.js'), f);
-    assert.ok(pilot.every(f => current.includes(f)));
-    assert.deepEqual(select('quick', ['tests/v4/pulse_a.test.js', 'pulse_a.test.js']), ['tests/v4/pulse_a.test.js']);
-    assert.throws(() => select('quick', ['trade', 'missing_98000']), /missing_98000/);
-    assert.throws(() => select('release', ['trade']), /ungefiltert/);
-    assert.deepEqual(select('deep'), select('all'));
-    assert.ok(select('quick', ['r282_k6']).every((f) => f.includes('r282_k6')));
+    assert.deepEqual(release, testFiles());
+    const quick = select('quick');
+    assert.ok(quick.length < release.length / 4, 'quick stays short');
+    assert.ok(quick.every(f => release.includes(f)));
+    for (const topic of ['regeln', 'spielerhoheit', 'handel', 'quests', 'kampf', 'welt', 'save', 'vertraege', 'buehne'])
+        assert.ok(quick.some(f => topicOf(f) === topic), 'quick covers ' + topic);
+    assert.deepEqual(select('quick', ['handel']), suite().themen.handel.dateien.slice().sort());
+    assert.deepEqual(select('quick', ['tests/v4/quest_field.test.js', 'quest_field.test.js']), ['tests/v4/quest_field.test.js']);
+    assert.throws(() => select('quick', ['handel', 'missing_98000']), /missing_98000/);
+    assert.throws(() => select('release', ['handel']), /ungefiltert/);
+    assert.throws(() => select('history'), /Unbekanntes Profil/);
+    assert.deepEqual(run('quick', ['kampfregie4'], { list: true }).files, ['tests/v4/kampfregie4.test.js']);
 });
 
-test('profiles: the npm scripts call the profile runner and the active replay reference', () => {
+test('profiles: the npm scripts call the profile runner; the archived corpus comparisons are gone', () => {
     const s = pkg.scripts;
-    assert.equal(s.test, 'node tools/test_profile.mjs current');
-    for (const p of ['quick', 'core', 'ui', 'replay', 'history', 'host', 'release', 'tools', 'legacy', 'deep', 'all']) assert.match(s[`test:${p}`], new RegExp(`^node tools/test_profile\\.mjs ${p}\\b`), p);
-    assert.match(s['replay:check'], /tests\/replay\/reference\/batch\.json\.gz --accepted tests\/replay\/reference\/accepted\.json$/);
+    assert.equal(s.test, 'node tools/test_profile.mjs release');
+    assert.equal(s['test:release'], 'node tools/test_profile.mjs release');
+    assert.match(s['test:quick'], /^node tools\/test_profile\.mjs quick\b/);
+    for (const name of Object.keys(s).filter(n => n.startsWith('test:'))) assert.ok(Object.hasOwn(PROFILES, name.slice(5)), name);
+    assert.ok(!Object.keys(s).some(n => n.startsWith('replay:')), 'no corpus comparison script');
     assert.equal(s['smoke:st:isolated'], 'node tools/st_live/isolated.mjs');
+    assert.equal(s.campaign, 'node tools/st_live/live/campaign.mjs');
 });
 
 test('Aborted, missing and skipped work never yields a successful profile', () => {
@@ -66,13 +52,28 @@ test('Aborted, missing and skipped work never yields a successful profile', () =
     }
     const check = overrides => outcome({status:0,stdout:JSON.stringify({counts:{
         tests:1, passed:0, failed:0, cancelled:0, skipped:0, todo:0, ...overrides
-    },files:['x']})},'node',['x']).status;
+    },files:['x']})},['x']).status;
     assert.equal(check({passed:1}),'passed');
     assert.equal(check({failed:1}),'failed');
     assert.equal(check({cancelled:1}),'aborted');
     assert.equal(check({skipped:1}),'incomplete');
     assert.equal(check({todo:1}),'incomplete');
     assert.equal(check({}),'incomplete');
-    assert.equal(outcome({status:0,stdout:''}, 'batch').status,'incomplete');
-    assert.equal(outcome({status:0,stdout:'no results'}, 'modern').status,'incomplete');
+    assert.equal(outcome({status:0,stdout:JSON.stringify({counts:{tests:1,passed:1,failed:0,cancelled:0,skipped:0,todo:0},files:[]})},['x']).status,'incomplete');
+});
+
+test('known failures: a listed failure is reported apart; a new failure or a listed one that passes fails the profile', () => {
+    const K = { datei: 'x', test: 'known' };
+    const fail = name => ({ file: 'x', line: 1, name, status: 'failed', reason: 'r' });
+    const check = (problems, failed) => outcome({ status: failed ? 1 : 0, stdout: JSON.stringify({ counts: {
+        tests: 3, passed: 3 - failed, failed, cancelled: 0, skipped: 0, todo: 0 }, files: ['x'], problems }) }, ['x'], [K]);
+    const only = check([fail('known')], 1);
+    assert.deepEqual([only.status, only.known, only.problems], ['passed', [K], []]);
+    assert.equal(check([fail('known'), fail('new')], 2).status, 'failed');
+    assert.deepEqual([check([], 0).status, check([], 0).stale], ['stale', [K]]);
+    for (const k of suite().bekannte_fehler) {
+        assert.ok(testFiles().includes(k.datei) && k.test && k.befund, k.test);
+        assert.match(fs.readFileSync(path.join(ROOT, k.datei), 'utf8'), new RegExp(k.test.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), 'the named test exists');
+    }
+    assert.deepEqual(knownFailures(['tests/v4/quest_families.test.js']).map(k => k.datei), ['tests/v4/quest_families.test.js']);
 });

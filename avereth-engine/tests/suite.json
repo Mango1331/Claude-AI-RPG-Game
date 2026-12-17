@@ -1,0 +1,251 @@
+{
+  "_": "Aktive Testsuite (Testarchitektur 2.0, docs/TESTS.md). Jede Datei tests/**/*.test.js steht genau einmal unter einem Thema. Neue Testdatei: hier eintragen; tests/unit/test_profiles.test.js prüft Vollständigkeit. bekannte_fehler: rote Prüfungen mit dokumentiertem, nicht behobenem Befund; sie lassen ein Profil nicht scheitern, ein Eintrag, der nicht mehr fehlschlägt, schon.",
+  "themen": {
+    "regeln": {
+      "schutz": "Mechanische Kernregeln: Schadenskette, Initiative, XP und Stufen, Attributpunkte, Suche und Jagd ohne Wurf, Geometrie, Gruppenanteile, Lernen, Benutzen und Munition, Lager und Wache, Inhaltsintegrität.",
+      "dateien": [
+        "tests/scenarios/progression.test.js",
+        "tests/unit/content.test.js",
+        "tests/unit/rules.test.js",
+        "tests/unit/xp_balance.test.js",
+        "tests/v4/b278_camp.test.js",
+        "tests/v4/coverage.test.js",
+        "tests/v4/n10_1_search.test.js",
+        "tests/v4/n10_hunt_search.test.js",
+        "tests/v4/n10_per.test.js",
+        "tests/v4/n2_attack_rule.test.js",
+        "tests/v4/p03_geometry.test.js",
+        "tests/v4/r280_party.test.js",
+        "tests/v4/r281_learning.test.js",
+        "tests/v4/r281_use_ammo.test.js",
+        "tests/v4/stat_growth195.test.js"
+      ]
+    },
+    "spielerhoheit": {
+      "schutz": "Spielerhoheit: Agency- und Firewallgrenzen zwischen Modell und Engine, typisierte HUD-Aktionen, Wiederherstellung fehlender Handlungsmöglichkeiten.",
+      "dateien": [
+        "tests/unit/v4_agency.test.js",
+        "tests/unit/v4_firewall.test.js",
+        "tests/v4/action_input.test.js",
+        "tests/v4/arch4_unlisted.test.js"
+      ]
+    },
+    "handel": {
+      "schutz": "Buchungen und Handel: eine Kasse, Engine-Preis, Angebotsbuch und Zustimmung (Stufen 0–3), Ankauf, Tresen, Warenkorb, Dienste, keine Doppelbuchung.",
+      "dateien": [
+        "tests/ui/handel_stufe1_hud.test.js",
+        "tests/v4/ap02_supply_goods.test.js",
+        "tests/v4/ap04_booked_since.test.js",
+        "tests/v4/ap09_engine_prices.test.js",
+        "tests/v4/ap10_trade_venue.test.js",
+        "tests/v4/arch1_currency_context.test.js",
+        "tests/v4/arch1_offers.test.js",
+        "tests/v4/d2_prices.test.js",
+        "tests/v4/d3_trade.test.js",
+        "tests/v4/handel_stufe0.test.js",
+        "tests/v4/handel_stufe1.test.js",
+        "tests/v4/handel_stufe1_ankauf.test.js",
+        "tests/v4/handel_stufe1_fokus.test.js",
+        "tests/v4/handel_stufe1_karte.test.js",
+        "tests/v4/handel_stufe1_quittung.test.js",
+        "tests/v4/handel_stufe1_tresen.test.js",
+        "tests/v4/handel_stufe1_zahlung.test.js",
+        "tests/v4/handel_stufe2_richtpreise.test.js",
+        "tests/v4/handel_stufe3.test.js",
+        "tests/v4/k1_dienste.test.js",
+        "tests/v4/stage_trade_routine.test.js",
+        "tests/v4/trade_cart_207.test.js",
+        "tests/v4/trade_hud_207.test.js"
+      ]
+    },
+    "quests": {
+      "schutz": "Gilde und Aufträge: Brett, Questfamilien F/E, Feldarbeit, Bindung, Fristen, Abrechnung, Registrierung, Dungeonlebenszyklus, Weltjagd.",
+      "dateien": [
+        "tests/ui/stage_guild.test.js",
+        "tests/v4/ap06_board_mix.test.js",
+        "tests/v4/ap08_field_freetext.test.js",
+        "tests/v4/ap16_player_panels.test.js",
+        "tests/v4/d1_registration.test.js",
+        "tests/v4/gpt300_review.test.js",
+        "tests/v4/mech_hunt.test.js",
+        "tests/v4/p3h_hunt_area.test.js",
+        "tests/v4/quest_families.test.js",
+        "tests/v4/quest_field.test.js",
+        "tests/v4/r281_dungeon_lifecycle.test.js",
+        "tests/v4/stage_guild_recall.test.js",
+        "tests/v4/stage_guild_routine.test.js"
+      ]
+    },
+    "kampf": {
+      "schutz": "Kampf: Kampfregie und Kommentar, Flächenangriff und Taktik, Kampfbühne, Duell und Animationen.",
+      "dateien": [
+        "tests/ui/stage_combat.test.js",
+        "tests/ui/stage_combat_motion.test.js",
+        "tests/ui/stage_combat_timeline.test.js",
+        "tests/ui/stage_duel.test.js",
+        "tests/ui/stage_iv_aegis.test.js",
+        "tests/ui/stage_iv_body.test.js",
+        "tests/ui/stage_iv_body_browser.test.js",
+        "tests/ui/stage_iv_bridge.test.js",
+        "tests/ui/stage_iv_contact.test.js",
+        "tests/ui/stage_iv_counter_browser.test.js",
+        "tests/ui/stage_iv_gestures.test.js",
+        "tests/ui/stage_iv_magic.test.js",
+        "tests/ui/stage_iv_parts.test.js",
+        "tests/ui/stage_iv_steel.test.js",
+        "tests/v4/kampfregie.test.js",
+        "tests/v4/kampfregie2.test.js",
+        "tests/v4/kampfregie3.test.js",
+        "tests/v4/kampfregie4.test.js",
+        "tests/v4/r281_combat_choice.test.js"
+      ]
+    },
+    "welt": {
+      "schutz": "Welt, Reise und Atlas: Ortsintegrität, Unterkunft, Personen und Namen, lebendige Welt, Erinnerungsfilter, Erzählerkontext und Streaming, Atlas und Reise-Navi.",
+      "dateien": [
+        "tests/ui/living_world_context.test.js",
+        "tests/ui/stage_atlas.test.js",
+        "tests/ui/stage_atlas_round2.test.js",
+        "tests/ui/stage_atlas_round3.test.js",
+        "tests/ui/stage_iv_counter.test.js",
+        "tests/ui/stage_pocket.test.js",
+        "tests/ui/stage_road_pulse.test.js",
+        "tests/ui/stage_routes.test.js",
+        "tests/ui/stage_voyage.test.js",
+        "tests/ui/stage_world.test.js",
+        "tests/v4/ap01_place_integrity.test.js",
+        "tests/v4/ap07_lodging_identity.test.js",
+        "tests/v4/ap11_narrator_context.test.js",
+        "tests/v4/arch4_names.test.js",
+        "tests/v4/arch4_people.test.js",
+        "tests/v4/arch4_scene_setup.test.js",
+        "tests/v4/arch4_snapping.test.js",
+        "tests/v4/living_world.test.js",
+        "tests/v4/memory_way_commands.test.js",
+        "tests/v4/narrator_stream.test.js",
+        "tests/v4/narrator_stream_presets.test.js"
+      ]
+    },
+    "save": {
+      "schutz": "Save-Integrität: Node-Gegenstück der Hostkampagne, Commit-Schranke, Swipe/Edit/Regenerate/Reload, gezielte Speicherung, Verlaufsspeicher, Fold gleich Projektion, Fail-soft.",
+      "dateien": [
+        "tests/ui/projection.test.js",
+        "tests/v4/action_persistence.test.js",
+        "tests/v4/action_request_control.test.js",
+        "tests/v4/arch4_failsoft.test.js",
+        "tests/v4/arch5_gegenproben.test.js",
+        "tests/v4/campaign_current.test.js",
+        "tests/v4/history_storage.test.js",
+        "tests/v4/r281_integrity.test.js",
+        "tests/v4/runtime.test.js"
+      ]
+    },
+    "vertraege": {
+      "schutz": "Aktive Modellverträge: Versionen und Zeilenvertrag des Extractors.",
+      "dateien": [
+        "tests/unit/contracts.test.js",
+        "tests/unit/v4_extract.test.js",
+        "tests/v4/arch4_lines.test.js"
+      ]
+    },
+    "buehne": {
+      "schutz": "Spielbühne und HUD: Hub, Zugkarte, Aufträge, Inventar, Wachstum, Gruppe, Personen, Atmosphäre, Bühnenfiguren, Bücher, Atelier und Darstellung.",
+      "dateien": [
+        "tests/ui/e10_party_pane.test.js",
+        "tests/ui/e10_people.test.js",
+        "tests/ui/e11_atmosphere_audio_engine.test.js",
+        "tests/ui/e11_atmosphere_audio_select.test.js",
+        "tests/ui/e11_atmosphere_background.test.js",
+        "tests/ui/e11_atmosphere_bar.test.js",
+        "tests/ui/e11_atmosphere_catalog.test.js",
+        "tests/ui/e11_atmosphere_install.test.js",
+        "tests/ui/e11_atmosphere_purity.test.js",
+        "tests/ui/e3_hub.test.js",
+        "tests/ui/e4_turncard.test.js",
+        "tests/ui/e6_quests.test.js",
+        "tests/ui/e7_inventory.test.js",
+        "tests/ui/e8_growth.test.js",
+        "tests/ui/r276_input.test.js",
+        "tests/ui/stage_atelier.test.js",
+        "tests/ui/stage_books.test.js",
+        "tests/ui/stage_final_awareness.test.js",
+        "tests/ui/stage_final_costume.test.js",
+        "tests/ui/stage_final_takes.test.js",
+        "tests/ui/stage_fx.test.js",
+        "tests/ui/stage_interlude.test.js",
+        "tests/ui/stage_living.test.js",
+        "tests/ui/stage_living_browser.test.js",
+        "tests/ui/stage_look_panel.test.js",
+        "tests/ui/stage_look_rig.test.js",
+        "tests/ui/stage_look_store.test.js",
+        "tests/ui/stage_polish.test.js",
+        "tests/ui/stage_portraits.test.js",
+        "tests/ui/stage_portraits_cast.test.js",
+        "tests/ui/stage_presentation.test.js",
+        "tests/ui/stage_recipes.test.js",
+        "tests/ui/stage_resident.test.js",
+        "tests/ui/stage_rewards.test.js",
+        "tests/ui/stage_rig.test.js",
+        "tests/ui/stage_rig_cast.test.js",
+        "tests/ui/stage_scenery.test.js",
+        "tests/ui/stage_sfx.test.js",
+        "tests/ui/stage_visibility.test.js",
+        "tests/unit/display_10a.test.js"
+      ]
+    },
+    "host": {
+      "schutz": "Hostschutz: Sandbox-Wächter des isolierten SillyTavern-Smokes.",
+      "dateien": [
+        "tests/unit/st_sandbox.test.js"
+      ]
+    },
+    "werkzeuge": {
+      "schutz": "Werkzeuge: Testprofile, Bühnenspieler (OpenRouter-Naturtest mit Offline-Replay), Vorprüfung, Spielerprofile, Server, Kampfsimulator.",
+      "dateien": [
+        "tests/live_runner/campaign.test.js",
+        "tests/live_runner/player_completion.test.js",
+        "tests/live_runner/player_profile.test.js",
+        "tests/live_runner/preflight.test.js",
+        "tests/live_runner/server_start.test.js",
+        "tests/sim/combat.test.js",
+        "tests/unit/test_profiles.test.js"
+      ]
+    }
+  },
+  "quick": [
+    "tests/unit/rules.test.js",
+    "tests/unit/content.test.js",
+    "tests/v4/coverage.test.js",
+    "tests/unit/v4_agency.test.js",
+    "tests/v4/action_input.test.js",
+    "tests/v4/handel_stufe3.test.js",
+    "tests/v4/handel_stufe1_zahlung.test.js",
+    "tests/v4/stage_trade_routine.test.js",
+    "tests/v4/quest_families.test.js",
+    "tests/v4/quest_field.test.js",
+    "tests/v4/kampfregie.test.js",
+    "tests/v4/p03_geometry.test.js",
+    "tests/v4/living_world.test.js",
+    "tests/v4/ap01_place_integrity.test.js",
+    "tests/v4/campaign_current.test.js",
+    "tests/v4/action_persistence.test.js",
+    "tests/v4/history_storage.test.js",
+    "tests/unit/contracts.test.js",
+    "tests/ui/stage_atelier.test.js",
+    "tests/ui/stage_atlas.test.js",
+    "tests/ui/stage_combat.test.js",
+    "tests/unit/test_profiles.test.js"
+  ],
+  "bekannte_fehler": [
+    {
+      "datei": "tests/v4/living_world.test.js",
+      "test": "World | Scarp Hold through the host, mixed encounter, player targets, saved roles, clear",
+      "befund": "Nach dem Abstieg in \"Outer relay\" hat der erste Begegnungsplatz der Ebene 1 0 statt 3 Gegner im Spiel. Rot seit vor A0 e9929a83 (Handelsarchitektur Kapitel 17 §2); Ursache offen: Produkt oder Erwartung."
+    },
+    {
+      "datei": "tests/v4/quest_families.test.js",
+      "test": "the real walk from the hall takes 15 minutes, including after a saved event fold",
+      "befund": "Der Fußweg von der Gildenhalle zum Questort (source.branch) bucht 5 statt 15 Minuten; die Fristprüfung (Ende 14 oder 15) hängt an dieser Dauer. Rot seit vor A0 e9929a83 (Kapitel 17 §2); Ursache offen: Produkt oder Erwartung."
+    }
+  ]
+}

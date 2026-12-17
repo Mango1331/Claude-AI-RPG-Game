@@ -1,6 +1,6 @@
 # Unabhängiger technischer Gegenreview – Build .93 / Run-17-Reparaturen
 
-**Produkt:** `4.3.0-c.6.6.93`, [`471d5e8c3509bf9d2d22239ebf3688f6e1c3c835`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/471d5e8c3509bf9d2d22239ebf3688f6e1c3c835); Basis `.92`, `7a00e8f`. Extractor `extract-5.11`. **Referenz:** [Run-.92-Review](REVIEW.md), [Original-ZIP](20261026-012245Z-current_test.zip), 9.193.554 Bytes, SHA-256 `582c0baf7470fb64f5642a13456c7981ecdfea47f0cde3e0803efdab6fc5fef7`.
+**Produkt:** `4.3.0-c.6.6.93`, [`471d5e8c3509bf9d2d22239ebf3688f6e1c3c835`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/471d5e8c3509bf9d2d22239ebf3688f6e1c3c835); Basis `.92`, `7a00e8f`. Extractor `extract-5.11`. **Referenz:** [Run-.92-Review](REVIEW.md), [Original-ZIP](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/testrun_10b/archiv/20261026-012245Z-current_test/20261026-012245Z-current_test.zip), 9.193.554 Bytes, SHA-256 `582c0baf7470fb64f5642a13456c7981ecdfea47f0cde3e0803efdab6fc5fef7`.
 
 **Prüfung:** Github-Produktcommit/Diff einschließlich `economy.js`, `trade.js`, `commands.js`, `agency.js`, `growth.js`, `world.js`, `envelope.js`, `planner.js`, `tests/v4/patch_run17.test.js` und `docs/PATCH_RUN17_TRADE_AND_ACTIONS.md` unabhängig **statisch** gegengeprüft. Keine eigene Ausführung von Node-/ST-Tests, kein natürlicher GLM-Lauf auf .93, kein Produktpatch. Vom Implementierer gemeldete Testresultate werden als solche gekennzeichnet.
 

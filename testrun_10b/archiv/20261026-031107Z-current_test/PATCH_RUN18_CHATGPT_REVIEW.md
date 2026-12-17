@@ -1,7 +1,7 @@
 # Unabhängiger Gegenreview – Build .94, Dungeon-Erstkontakt (Run 18)
 
 **Produkt:** Build `4.3.0-c.6.6.94`, [Commit `21f3822a468c6d78d0bfc9feed4840eb8b276fbd`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/21f3822a468c6d78d0bfc9feed4840eb8b276fbd). Basis `.93` + Runner-Umstellung `f51336c`.  
-**Ursprung:** [Run-.93-Review](REVIEW.md), [verifiziertes Original-ZIP](20261026-031107Z-current_test.zip), SHA-256 `96966a0e853e6ca618998834f78e315ecb504fc3e0ea6efa2213935aa5898203`, 9.687.546 Bytes, Git-Blob `5716a69fd4d778dc39cad5e60e7ec136f6fe35da` (lokale SHA und Git-Blob erneut berechnet und mit `main` verglichen).  
+**Ursprung:** [Run-.93-Review](REVIEW.md), [verifiziertes Original-ZIP](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/testrun_10b/archiv/20261026-031107Z-current_test/20261026-031107Z-current_test.zip), SHA-256 `96966a0e853e6ca618998834f78e315ecb504fc3e0ea6efa2213935aa5898203`, 9.687.546 Bytes, Git-Blob `5716a69fd4d778dc39cad5e60e7ec136f6fe35da` (lokale SHA und Git-Blob erneut berechnet und mit `main` verglichen).  
 **Prüfgrundlage:** Commit-Diff und aktueller Code in `world.js`, `engine.js:materialise`, `living.js:establishEvents/levelSpan/floorAt/slotForNew`, `dungeon.js:rankAt`, acht neue Tests `patch_run18_entry.test.js`, Patchnote `PATCH_RUN18_DUNGEON_ENTRY.md`, Runner-Prompt und Stand auf `main`. **Statische, unabhängige Code-/Testfallprüfung; keine eigene Ausführung der Node-/SillyTavern-Tests und kein natürlicher GLM-Lauf. Produktcode unangetastet.**
 
 ## Entscheidung

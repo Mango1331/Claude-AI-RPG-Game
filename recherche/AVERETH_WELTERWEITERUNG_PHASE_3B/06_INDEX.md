@@ -18,9 +18,9 @@ Auch für eine **schlanke Landschaft** bleiben die im jeweiligen Landesblatt gen
 | Vell Scar | – | – | Red Sieve | schlank |
 | Charter Banks | – | – | Charterford | schlank |
 | Westmoor | – | – | Birchplank | schlank |
-| Alder Vale | [Alderwatch](karten/alderwatch.png) | – | Pippin | [Alder Vale](karten/vale.png) |
-| Crownmeet | [Crownheart](karten/crownheart.png) | – | – | schlank |
-| Harrier Heath | – | [Rookfair](karten/rookfair.png) | – | schlank |
+| Alder Vale | [Alderwatch](karten/alderwatch.svg) | – | Pippin | [Alder Vale](karten/vale.svg) |
+| Crownmeet | [Crownheart](karten/crownheart.svg) | – | – | schlank |
+| Harrier Heath | – | [Rookfair](karten/rookfair.svg) | – | schlank |
 | Barrow Downs | – | – | Chalkhill | schlank |
 | Barley Reach | – | – | Maltrow | schlank |
 | Reedmere | – | – | Raft End, Matwick | schlank |
@@ -34,11 +34,11 @@ Auch für eine **schlanke Landschaft** bleiben die im jeweiligen Landesblatt gen
 | Lens Steps | – | – | Sandprism | schlank |
 | Last Snows | – | – | Icecell | schlank |
 | Mirror Weald | – | – | Mast End | schlank |
-| Spring Hills | – | – | Spillwell | [Spring Hills](karten/hills.png) |
-| Glassmere Lakelands | [Glassmere](karten/glassmere.png) | – | Upper Ferry | schlank |
+| Spring Hills | – | – | Spillwell | [Spring Hills](karten/hills.svg) |
+| Glassmere Lakelands | [Glassmere](karten/glassmere.svg) | – | Upper Ferry | schlank |
 | Slatefold | – | – | Roofmarket | schlank |
 | Blue Loom | – | – | Loomhaven | schlank |
-| Star Basin | [Asterhall](karten/asterhall.png) | – | Weighton | schlank |
+| Star Basin | [Asterhall](karten/asterhall.svg) | – | Weighton | schlank |
 | Seal Heath | – | – | Sealpost | schlank |
 | Shuttle Bank | – | – | Bobbin | schlank |
 | Cress Pools | – | – | Wintercress | schlank |
@@ -53,15 +53,15 @@ Auch für eine **schlanke Landschaft** bleiben die im jeweiligen Landesblatt gen
 | Wain Hills | – | – | Waywain | schlank |
 | Thornfell | – | – | Gorse | schlank |
 | Watchpine Rise | – | – | Pinefold | schlank |
-| Ashbridge March | [Ashbridge](01_HEIMKEHR.md) | – | – | [Ashbridge March](../AVERETH_WELTERWEITERUNG_PHASE_3/karten/umland_bild.png) |
+| Ashbridge March | [Ashbridge](01_HEIMKEHR.md) | – | – | [Ashbridge March](../AVERETH_WELTERWEITERUNG_PHASE_3/karten/umland_bild.svg) |
 | Copper Sedge | – | – | Sickle, Redhurdle | schlank |
 | Blackstep | – | – | Cairnwall | schlank |
 | Horn Cape | – | – | East Croft | schlank |
-| Gate Vale | [Blackgate](karten/blackgate.png) | – | Spearbeck | schlank |
+| Gate Vale | [Blackgate](karten/blackgate.svg) | – | Spearbeck | schlank |
 | Madderwood | – | – | Dyewick | schlank |
 | Hearth Bog | – | – | Hospice End | schlank |
 | Widow Fir | – | – | Lodge End | schlank |
-| Long Fen | – | – | Reedcross | [Long Fen](karten/fen.png) |
+| Long Fen | – | – | Reedcross | [Long Fen](karten/fen.svg) |
 | Drowned Heel | – | – | Wicklowe, Netter | schlank |
 
 ## [Ashen Scale Dominion](../AVERETH_WELTERWEITERUNG_PHASE_2/blaetter/ash.md)
@@ -73,14 +73,14 @@ Auch für eine **schlanke Landschaft** bleiben die im jeweiligen Landesblatt gen
 | Yellow Thread | – | – | Threadwell | schlank |
 | Bleached Horns | – | – | Goat Loom | schlank |
 | Ochre Shore | – | – | Ochre Quay | schlank |
-| Oath Steps | – | [Open Palm](karten/palm.png) | – | schlank |
+| Oath Steps | – | [Open Palm](karten/palm.svg) | – | schlank |
 | High Slag | – | – | Deep Grate | schlank |
-| Open Caldera | [Cinder Throne](karten/cinder.png) | – | Black Mirror | schlank |
+| Open Caldera | [Cinder Throne](karten/cinder.svg) | – | Black Mirror | schlank |
 | Lens Basin | – | – | – | schlank |
 | Shard Coast | – | – | Wheelport | schlank |
 | Grey Head | – | – | Charpine | schlank |
 | Clay Choir | – | – | Kilnvoice | schlank |
-| Emberback | – | – | Red Landing, Stairfoot | [Red Stair](karten/stair.png) |
+| Emberback | – | – | Red Landing, Stairfoot | [Red Stair](karten/stair.svg) |
 | Copper Strand | – | – | Copperhaven | schlank |
 | Cinder Hook | – | – | Netcross | schlank |
 
@@ -92,13 +92,13 @@ Auch für eine **schlanke Landschaft** bleiben die im jeweiligen Landesblatt gen
 | Hart Stair | – | – | Blue Taste | schlank |
 | Rook Crags | – | – | Crowlip | schlank |
 | Rainwood | – | – | Barkrain | schlank |
-| Root Ladder | – | [Cordmarket](karten/cord.png) | – | schlank |
+| Root Ladder | – | [Cordmarket](karten/cord.svg) | – | schlank |
 | Wing Coast | – | – | Wingpost | schlank |
 | Still Chase | – | – | Palm Sign | schlank |
-| Thorn Crown | [Thornheart](karten/thornheart.png) | – | – | schlank |
+| Thorn Crown | [Thornheart](karten/thornheart.svg) | – | – | schlank |
 | Sunbreak | – | – | Suncourt | schlank |
 | Pelt Sound | – | – | Peltwater | schlank |
-| Doe Mirror | – | – | Little Reed | [Doe Mirror](karten/doe.png) |
+| Doe Mirror | – | – | Little Reed | [Doe Mirror](karten/doe.svg) |
 | Pale Boughs | – | – | Pale Nursery | schlank |
 | Cub Wood | – | – | Honeyshare | schlank |
 | Sleepers Cape | – | – | Cradle End | schlank |
@@ -113,10 +113,10 @@ Auch für eine **schlanke Landschaft** bleiben die im jeweiligen Landesblatt gen
 | Wool Skyline | – | – | High Wool | schlank |
 | Split Fjord | – | – | Twinboats | schlank |
 | White Furnace | – | – | Grey Hole | schlank |
-| Harp Shore | – | – | Gutstring | [Harp Lake](karten/harp.png) |
+| Harp Shore | – | – | Gutstring | [Harp Lake](karten/harp.svg) |
 | Rimewall | – | – | – | schlank |
 | Narwhal Crown | – | – | Skyhook | schlank |
-| Candle Bight | – | [Wick Sound](karten/wick.png) | – | schlank |
+| Candle Bight | – | [Wick Sound](karten/wick.svg) | – | schlank |
 | Milk Glacier | – | – | Fence End | schlank |
 | Drift Horn | – | – | Windrack | schlank |
 | Steam Neck | – | – | Lichen Ring | schlank |
@@ -132,9 +132,9 @@ Auch für eine **schlanke Landschaft** bleiben die im jeweiligen Landesblatt gen
 | Brine Beds | – | – | Saltcress | schlank |
 | Saltgrass Downs | – | – | Grasswake | schlank |
 | Free Measures | – | – | Measure End | schlank |
-| Fork Marsh | – | – | Twin Sills | [Fork Marsh](karten/fork.png) |
+| Fork Marsh | – | – | Twin Sills | [Fork Marsh](karten/fork.svg) |
 | East Fans | – | – | Shellbank | schlank |
-| Fleece Beach | – | [Fleeceport](karten/fleece.png) | – | schlank |
+| Fleece Beach | – | [Fleeceport](karten/fleece.svg) | – | schlank |
 | White Heel | – | – | White Room | schlank |
 | Sandlark Cape | – | – | Letterhaven | schlank |
 | Oyster Hook | – | – | Seedboat | schlank |

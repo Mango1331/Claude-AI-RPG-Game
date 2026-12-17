@@ -54,3 +54,5 @@ Eigene Abrechnung ab neuem Start, getrennt von der früheren A/B-Untersuchung. G
 | Rest über der Reserve | 0,4734 |
 
 `MANIFEST.sha256` deckt jede Datei dieses Ordners ab.
+
+> **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 419 Dateien (34.9 MiB; `*.jsonl.xz`, `*.log.xz`, `*.png`, `*.log`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../../recherche/AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

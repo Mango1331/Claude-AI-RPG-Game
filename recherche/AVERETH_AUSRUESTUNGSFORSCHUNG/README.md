@@ -12,7 +12,7 @@ Die folgenden Empfehlungen und der Stand in der Offline-Sichtung bleiben als urs
 
 **Kreative Ausrüstungsforschung · 16.12.2026 · A0 .302 · zur gemeinsamen Sichtung und zum GPT-Gegenreview.** Alle Stücke, Effekte und Verteilungen sind Entwürfe. Keine Änderung des Spielkanons, der Produktdateien oder der parallelen Arbeiten.
 
-[**Offline-Paket herunterladen**](Avereth-Ruestkammer.zip) · [Einzeldatei Sichtung.html](Sichtung.html) · [Experiment und Prüfwerkzeuge](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/0d3af7fba37e2d2e0be9a17ee3093d4b92574204/labor/gear)
+[**Offline-Paket herunterladen**](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/Avereth-Ruestkammer.zip) · [Einzeldatei Sichtung.html](Sichtung.html) · [Experiment und Prüfwerkzeuge](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/0d3af7fba37e2d2e0be9a17ee3093d4b92574204/labor/gear)
 
 Das ZIP enthält eine einzige Datei. Entpacken und **Sichtung.html** in einem Browser öffnen. Auf GitHub die Datei herunterladen, da die Quellansicht kein interaktives HTML ausführt. Kapitel, Gegenstände, Wirkungen, Schriften, Figuren und Kulissen sind eingebettet. Nur die externen Quellenlinks brauchen Netz. Keine Installation oder Verbindung zum Spiel. Neuladen setzt die Probe zurück.
 
@@ -54,3 +54,5 @@ Die beiden höchsten Qualitäten automatisch auszuzeichnen wäre leichter zu erk
 - Eigene Vektorsymbole, Screenshots der Sichtung und Bühnengrafiken aus A0 unter src/ui/stage mit rig.js, scenery und fonts. Die OFL-Lizenztexte der drei eingebetteten Schriften stehen im HTML. Keine übernommenen Grafiken der untersuchten Fremdspiele.
 
 **Nächster Entscheidungspunkt** ist die Sichtung mit unabhängigem GPT-Gegenreview. Die Ergebnisse von Kampf- und Handelsforschung sind vor einem Fachplan abzugleichen. Kein Integrationsauftrag.
+
+> **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 1 Dateien (1.3 MiB; `*.zip`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

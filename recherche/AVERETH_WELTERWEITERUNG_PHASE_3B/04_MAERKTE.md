@@ -6,9 +6,9 @@ Forschungsentwürfe. Die Punkte in der Legende sind eine Auswahl lokaler Anker. 
 
 **Valedorn Crown** · Harrier Heath · [Landesblatt](../AVERETH_WELTERWEITERUNG_PHASE_2/blaetter/vale.md)
 
-[![Rookfair](vorschau/rookfair.png)](karten/rookfair.png)
+[![Rookfair](vorschau/rookfair.png)](karten/rookfair.svg)
 
-[Großansicht](karten/rookfair.png) · [Bearbeitbare Grafik](karten/rookfair.svg)
+[Großansicht](karten/rookfair.svg) · [Bearbeitbare Grafik](karten/rookfair.svg)
 
 Nach drei Markttagen verschwindet eine ganze Zeltstadt. Ein Pferd bleibt mitten im Ring stehen. Sobald jemand aufsitzt, ist für Ross und Reiter wieder Hochbetrieb. Wem gehört das Tier auf der anderen Seite der Messe?
 
@@ -19,9 +19,9 @@ Im Winter bleiben die Altmeister. Eine davon bringt selbst einem Reiter mit nur 
 
 **Ashen Scale Dominion** · Oath Steps · [Landesblatt](../AVERETH_WELTERWEITERUNG_PHASE_2/blaetter/ash.md)
 
-[![Open Palm](vorschau/palm.png)](karten/palm.png)
+[![Open Palm](vorschau/palm.png)](karten/palm.svg)
 
-[Großansicht](karten/palm.png) · [Bearbeitbare Grafik](karten/palm.svg)
+[Großansicht](karten/palm.svg) · [Bearbeitbare Grafik](karten/palm.svg)
 
 Fünf Terrassen für Gäste verschiedener Größe. Auf der kältesten landen täglich fertige Glasvögel, die als glühende Tropfen vom höchsten Tisch gestartet sind. Der heutige trägt innen eine zusammengefaltete Landkarte. Ein Käufer bietet eine Jahresration für das Öffnen, ein anderer denselben Preis für den unversehrten Vogel.
 
@@ -32,9 +32,9 @@ Wer mit einem Former übt, erkennt an der Farbe einer Glasprobe, wann sie ein Ge
 
 **Verdant Fang Court** · Root Ladder · [Landesblatt](../AVERETH_WELTERWEITERUNG_PHASE_2/blaetter/fang.md)
 
-[![Cordmarket](vorschau/cord.png)](karten/cord.png)
+[![Cordmarket](vorschau/cord.png)](karten/cord.svg)
 
-[Großansicht](karten/cord.png) · [Bearbeitbare Grafik](karten/cord.svg)
+[Großansicht](karten/cord.svg) · [Bearbeitbare Grafik](karten/cord.svg)
 
 Jeder trägt beim Handeln ein Stück des Markts. Wenn schwere Körbe über die Seile laufen, müssen die Kletterer den Takt wechseln. Ein unerwarteter Gegenzug könnte eine Wipfelschlange verraten. Oder eine ganze Gruppe kleinerer Wesen, die auf der Unterseite mitbietet.
 
@@ -45,9 +45,9 @@ Die Seilpfleger lehren Lasten am Klang zu unterscheiden. Im Mastenwald einer fer
 
 **Rimewall Wilds** · Candle Bight · [Landesblatt](../AVERETH_WELTERWEITERUNG_PHASE_2/blaetter/nord.md)
 
-[![Wick Sound](vorschau/wick.png)](karten/wick.png)
+[![Wick Sound](vorschau/wick.png)](karten/wick.svg)
 
-[Großansicht](karten/wick.png) · [Bearbeitbare Grafik](karten/wick.svg)
+[Großansicht](karten/wick.svg) · [Bearbeitbare Grafik](karten/wick.svg)
 
 Am warmen Hang der Candle Bight gibt es in tiefster Nacht Licht ganz ohne Docht. Heute leuchtet eine Reihe winziger Pfotenabdrücke bis zum Ofen der Herberge. Jemand muss den neugierigen Fuchs finden, bevor er ins warme Stroh schlüpft.
 
@@ -58,9 +58,9 @@ Ein Wanderer kann hier ein nachtleuchtendes Reparaturharz erstehen. Ein Winterga
 
 **Saltgrass Downs** · Fleece Beach · [Landesblatt](../AVERETH_WELTERWEITERUNG_PHASE_2/blaetter/sued.md)
 
-[![Fleeceport](vorschau/fleece.png)](karten/fleece.png)
+[![Fleeceport](vorschau/fleece.png)](karten/fleece.svg)
 
-[Großansicht](karten/fleece.png) · [Bearbeitbare Grafik](karten/fleece.svg)
+[Großansicht](karten/fleece.svg) · [Bearbeitbare Grafik](karten/fleece.svg)
 
 Die Stadt verdient ihr Geld auf See, doch die Wolle beginnt ihre letzte Etappe auf dem Wagen. Eine Ballenmarke nennt eine längst überflutete Weide. Im White Sail sucht eine Schafhirtin Leute für einen Tauchgang nach der silbernen Herdenleite. Sie glaubt, dass ein einziger Glockenschlag die Herde vom Meeresboden holen wird.
 

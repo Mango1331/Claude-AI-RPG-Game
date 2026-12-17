@@ -1,7 +1,7 @@
 # Run 19 (.94) – Gegenreview-Korrekturen und ergänzende technische Befunde
 
 **Datum:** 26.10.2026. **Produktstand für den untersuchten Run:** `21f3822a468c6d78d0bfc9feed4840eb8b276fbd`, Build `.94`; aktuell geprüfter Produktbranch unverändert auf diesem SHA.  
-**Quellen:** [Original-ZIP auf `main`](20261026-044406Z-current_test.zip), [ursprüngliche GPT-Review](REVIEW.md), Sols vom Nutzer übermittelte ergebnisoffene Gegenbewertung sowie eigenständige Nachprüfung des ZIP-Exports und der betroffenen Codepfade auf `.94`. ZIP **14.548.770 Bytes**, SHA-256 `b8f2881a06ba8f8e19c122c94266bed97febc5ca3eb9ab3c99cb5301c42b12b4`, CRC ohne Fehler, Git-Blob **`25d0af5279a6e285ff07baf18516ee8eab779a2b`** – lokale bytes identisch mit archiviertem Original.  
+**Quellen:** [Original-ZIP auf `main`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/testrun_10b/archiv/20261026-044406Z-current_test/20261026-044406Z-current_test.zip), [ursprüngliche GPT-Review](REVIEW.md), Sols vom Nutzer übermittelte ergebnisoffene Gegenbewertung sowie eigenständige Nachprüfung des ZIP-Exports und der betroffenen Codepfade auf `.94`. ZIP **14.548.770 Bytes**, SHA-256 `b8f2881a06ba8f8e19c122c94266bed97febc5ca3eb9ab3c99cb5301c42b12b4`, CRC ohne Fehler, Git-Blob **`25d0af5279a6e285ff07baf18516ee8eab779a2b`** – lokale bytes identisch mit archiviertem Original.  
 **Umfang:** Statischer Produktcode-Review, relevante Chat-/Player-/Engine-Records und T89-Planner-Rohantworten überprüft. Die von Sol berichtete isolierte T89-Sonde (nur Bettposition erfolgreich) wurde **nicht eigenständig** ausgeführt. **Keine Produktänderung oder neue Engine-Testausführung.**
 
 ## Urteil

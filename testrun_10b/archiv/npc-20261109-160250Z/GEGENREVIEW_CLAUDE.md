@@ -1,6 +1,6 @@
 # NPC/PULSE-Pilot 01 – unabhängiger Gegenreview (Claude, 10.11.2026)
 
-**Run:** `20261109-160250Z-npc_pulse_test`, Build `4.3.0-c.6.6.174`, Runner [`2a8b54e`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/2a8b54e45a48ef525b69d62edb826fd3a2b77cbc), Profil `npc-sociable` (Warrior), 70 Eingaben. **Gegenstand:** die Originaldaten in [originals/originals.tar.xz](originals/originals.tar.xz) und der vorhandene [GPT-Review](REVIEW.md). **Ergebnis:** [Fachplan der Korrekturen](FACHPLAN_PILOT01_KORREKTUREN.md).
+**Run:** `20261109-160250Z-npc_pulse_test`, Build `4.3.0-c.6.6.174`, Runner [`2a8b54e`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/2a8b54e45a48ef525b69d62edb826fd3a2b77cbc), Profil `npc-sociable` (Warrior), 70 Eingaben. **Gegenstand:** die Originaldaten in [originals/originals.tar.xz](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/testrun_10b/archiv/npc-20261109-160250Z/originals/originals.tar.xz) und der vorhandene [GPT-Review](REVIEW.md). **Ergebnis:** [Fachplan der Korrekturen](FACHPLAN_PILOT01_KORREKTUREN.md).
 
 Zählweise wie im GPT-Review: T1–T70 sind die gesendeten Spielereingaben, I0–I140 die nullbasierten Chatnachrichten ohne Metazeile. Die Engine zählt eigene Züge (`state.turn`); diese Zahl liegt ab T22 um bis zu fünf unter T, weil Befehle wie `#assign` und `#status` keinen Erzählerzug bilden. Im Folgenden gilt immer T.
 

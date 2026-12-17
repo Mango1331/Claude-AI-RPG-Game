@@ -1,6 +1,6 @@
 # Avereth · Der Atlas
 
-**Im Produkt ab .292** · [Freigabe, Bedienung und Abnahme](UEBERNAHME.md) · [ST-Update herunterladen](Avereth-292-ST.zip)
+**Im Produkt ab .292** · [Freigabe, Bedienung und Abnahme](UEBERNAHME.md) · [ST-Update herunterladen](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_ATLAS/Avereth-292-ST.zip)
 
 ## Frühere Entwurfsprobe
 
@@ -45,3 +45,5 @@ Als Beispielstand oben rechts **Markttag** wählen. Die türkis umrandete Markie
 Die Sichtung ist abgeschlossen. Die folgenden Quellen dokumentieren die Entwicklung der Karten. Die fünf Beispielstände sind ausschließlich Teil des Kartentischs.
 
 [Kontinent](../AVERETH_WELTERWEITERUNG_PHASE_1/README.md) · [Landespaare](../AVERETH_WELTERWEITERUNG_PHASE_2/GALERIE.md) · [Ashbridge](../AVERETH_WELTERWEITERUNG_PHASE_3/README.md) · [Frühere Studien](../AVERETH_WELTERWEITERUNG_PHASE_3B/README.md) · [Orts- und Landschaftsbücher 3C](../AVERETH_WELTERWEITERUNG_PHASE_3C/README.md) · [Bearbeitbare Quellen](quelle/)
+
+> **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 1 Dateien (98.4 MiB; `*.zip`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

@@ -6,9 +6,9 @@
 
 Auf GitHub über „Download raw file“ speichern und die HTML-Datei lokal in einem aktuellen Browser öffnen. Sie funktioniert allein und offline. Eine Auswahl nach Land führt zu **33 Zeichnungen**. 23 sind neu, zehn stammen aus der [ersten Ashbridge-Studie](../AVERETH_WELTERWEITERUNG_PHASE_3/README.md). Der Kartentisch enthält auch die Geheimnisse der Autorenkarten.
 
-| [Glassmere](karten/glassmere.png) | [Cinder Throne](karten/cinder.png) | [Thornheart](karten/thornheart.png) |
+| [Glassmere](karten/glassmere.svg) | [Cinder Throne](karten/cinder.svg) | [Thornheart](karten/thornheart.svg) |
 |---|---|---|
-| [![Eine Stadt am klaren See](vorschau/glassmere.png)](karten/glassmere.png) | [![Warmsteine der offenen Caldera](vorschau/cinder.png)](karten/cinder.png) | [![Verflochtene Ratssitze](vorschau/thornheart.png)](karten/thornheart.png) |
+| [![Eine Stadt am klaren See](vorschau/glassmere.png)](karten/glassmere.svg) | [![Warmsteine der offenen Caldera](vorschau/cinder.png)](karten/cinder.svg) | [![Verflochtene Ratssitze](vorschau/thornheart.png)](karten/thornheart.svg) |
 
 ## Vier Vergleiche am Kartentisch
 
@@ -48,3 +48,5 @@ Mit dem Mausrad oder + und − zoomen, durch Ziehen verschieben. Die Prozentanze
 | Wie persönlich soll der spätere Atlas werden? | Freiwillige, zunächst ausgeblendete Sterne aus dem Werdegang bevorzugen. Den Textentwurf separat bewerten. Er lässt sich weglassen, ohne die Karten oder den Werdegang zu verändern. |
 
 Als nächsten Gestaltungsschritt empfehle ich eine gemeinsame Sichtung dieser drei Punkte. Erst danach lohnt sich die gezielte Überarbeitung einzelner Blätter. Die vorhandenen Karten der Ebenen 1 und 2, das bestehende Ortsgedächtnis und die Reisearchitektur bleiben unangetastet. Alle neuen lokalen Inhalte sind Vorschläge. Es gibt keine Produktübernahme, keine automatische Kanonänderung und keine ausgearbeitete Ebene 4.
+
+> **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 23 Dateien (242.2 MiB; `*.png`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

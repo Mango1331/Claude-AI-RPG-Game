@@ -2,7 +2,7 @@
 
 **Quelle:** [Originalfeedback](Userfeedback%20Spielgef%C3%BChl(20261215-043557).txt), 20 Zeilen, 2810 Bytes, SHA-256 `c5ecf9271292cfd47f77cdb4c0b3e3cab63113f093e46da5e0f6f5ac3a7239e1`, Git-Blob `b70695982b0b2c332c3310cef68f634f4aa709f2`. Originalbytes aus Upload geprüft, GitHub-Blob identisch. Keine Redigierung. Rein spielbezogener Text ohne erkennbare private Zugangsdaten.
 
-**Referenz:** [Bühne III](../README.md), Produktcommit `b27ca6c688d962d7d7fad643cbfb4ee66149d534`, [Animationsprüfstand](../pruefstand/index.html), [Rezepte](../ANIMATIONEN.md). Persönliche Sichtprobe der Galerie, keine neue Kampagne, keine persönliche Produktübernahme oder mechanische Abnahme. Nutzerfeedback ist maßgeblich; folgende technische Zuordnungen und Lösungsideen sind GPT-Vorschläge, nicht automatisch freigegebene Implementierung. Aktuelle Produktbasis unverändert.
+**Referenz:** [Bühne III](../README.md), Produktcommit `b27ca6c688d962d7d7fad643cbfb4ee66149d534`, [Animationsprüfstand](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_UI_EXPERIMENT_III/pruefstand/index.html), [Rezepte](../ANIMATIONEN.md). Persönliche Sichtprobe der Galerie, keine neue Kampagne, keine persönliche Produktübernahme oder mechanische Abnahme. Nutzerfeedback ist maßgeblich; folgende technische Zuordnungen und Lösungsideen sind GPT-Vorschläge, nicht automatisch freigegebene Implementierung. Aktuelle Produktbasis unverändert.
 
 ## 1. Nutzerbefunde und Besitzstand
 

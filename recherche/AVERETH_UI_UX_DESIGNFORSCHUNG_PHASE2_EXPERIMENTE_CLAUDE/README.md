@@ -42,3 +42,5 @@ node klickpruefung.cjs
 ```
 
 Die Klickprüfung braucht Playwright mit Chromium.
+
+> **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 79 Dateien (2.2 MiB; `*.json`, `*.md`, `*.py`, `*.cjs`, `*.mjs`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

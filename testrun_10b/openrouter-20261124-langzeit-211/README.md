@@ -24,3 +24,5 @@ Alle vier Bögen überschreiten im Weltzeitstand Mitternacht. Die festen Besitzt
 | [Empfänger](empfaenger-teilvergleich/) und [Leihschlüssel](schluessel-teilvergleich/) | Je vier echte einzelne Extractorantworten in AB/BA-Reihenfolge. Die Gegenprüfung mit dem Parser, der Weltstufe und den verworfenen Katalogänderungen ist lokal. |
 
 Die für jede relevante Diagnose nötigen Eingaben, Weltausschnitte und Vergleiche sind im [Szenenbericht](../../recherche/langzeittest_211/BEOBACHTUNGEN.md) referenziert. Die [Zugmessungen](messvergleich.json), [identischen Eingaben](gleiche-eingaben.json) und das [globale Kostenjournal in Zahlen](budget.json) lassen sich aus den Originalarchiven nachrechnen.
+
+> **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 169 Dateien (29.5 MiB; `*.jsonl.gz`, `*.json.gz`, `*.log.gz`, `*.gz`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../../recherche/AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

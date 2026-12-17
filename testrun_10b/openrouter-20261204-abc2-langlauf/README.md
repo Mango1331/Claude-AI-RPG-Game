@@ -88,3 +88,5 @@ Konsolenprotokolle aller Läufe.
 ## Prüfsummen
 
 `MANIFEST.sha256`, prüfbar mit `sha256sum -c MANIFEST.sha256` in diesem Ordner.
+
+> **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 30 Dateien (5.0 MiB; `*.jsonl.xz`, `*.log`, `*.log.xz`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../../recherche/AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

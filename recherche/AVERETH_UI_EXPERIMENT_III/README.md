@@ -4,13 +4,13 @@
 
 **Die größte sichtbare Änderung liegt zwischen zwei Eingaben.** In [M15](filme/M15.mp4) bleibt Alaric von der Auswahl bis zum Fall des Wolfs derselbe Magier. In [M29](filme/M29.mp4) trifft eine zusammenhängende Welle drei Goblins. Auf dem [Rückweg zur Gilde](filme/M17.mp4) läuft er während der Verarbeitung durch die Landschaft. Die Tür öffnet erst, wenn die Ankunft feststeht.
 
-[Filmarchiv und Bildvergleiche](GALERIE.md) · [72 lokale Proben](pruefstand/index.html) · [Fähigkeiten und Baukasten](ANIMATIONEN.md) · [Technische Ergebnisse](#abnahme) · [Offene Punkte](#grenzen)
+[Filmarchiv und Bildvergleiche](GALERIE.md) · [72 lokale Proben](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_UI_EXPERIMENT_III/pruefstand/index.html) · [Fähigkeiten und Baukasten](ANIMATIONEN.md) · [Technische Ergebnisse](#abnahme) · [Offene Punkte](#grenzen)
 
 ![Alaric löst die Lanze im Steinbruch](bilder/M15.jpg)
 
 ## Installation
 
-[Installationspaket herunterladen](pakete/Avereth-UI-290-III.zip) · [Separater Medienkatalog](pakete/Avereth-III-Medien.zip) · [Prüfsummen und Wiederherstellung](#herkunft-und-wiederherstellung)
+[Installationspaket herunterladen](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_UI_EXPERIMENT_III/pakete/Avereth-UI-290-III.zip) · [Separater Medienkatalog](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_UI_EXPERIMENT_III/pakete/Avereth-III-Medien.zip) · [Prüfsummen und Wiederherstellung](#herkunft-und-wiederherstellung)
 
 Auf der GitHub-Dateiseite lädt **Download raw file** das Archiv. Für das Spiel genügt das Installationspaket.
 
@@ -122,3 +122,5 @@ Die Installations-ZIP wurde zweimal bytegleich erzeugt. Vor und nach der Install
 - Mehr als acht Stufen rotieren mit den letzten acht Zahlen im Siegel. Die vollständige Folge steht im Text. Auf der Theke stehen höchstens fünf Warenbilder und sechs symbolische Münzen. Verbindlich sind die Textwerte.
 - Die Gildenkarte bleibt auf fünf Fakten und 170 Zeichen beschränkt. Weitere lange oder gleichzeitige Aufträge können gekürzt werden. Das spätere Antwortverhalten eines natürlichen Modells wurde nicht gemessen.
 - Fest angelegte Geografie, Stadtviertel und Händler, endgültige Ablösung alter Anzeigen und reguläre Übernahme bleiben gesonderte Entscheidungen. Die Engineversion lautet in beiden Linien `4.3.0-c.6.6.290`. Maßgeblich für diese Probe ist der Commit.
+
+> **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 57 Dateien (84.5 MiB; `*.webp`, `*.css`, `*.png`, `*.txt`, `*.woff2`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

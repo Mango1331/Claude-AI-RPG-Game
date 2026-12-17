@@ -1,6 +1,6 @@
 # Avereth · Lebendige Welt
 
-**Produktstand .295 auf A0** · [Umsetzung und technische Abnahme](06_UMSETZUNG.md) · [ST-Paket](Avereth-295-ST.zip) · [Installation](INSTALLATION.md) · [Jagdgründe](07_JAGDGRUENDE.md) · [Dungeons](08_DUNGEONS.md)
+**Produktstand .295 auf A0** · [Umsetzung und technische Abnahme](06_UMSETZUNG.md) · [ST-Paket](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_LEBENDIGE_WELT/Avereth-295-ST.zip) · [Installation](INSTALLATION.md) · [Jagdgründe](07_JAGDGRUENDE.md) · [Dungeons](08_DUNGEONS.md)
 
 E1 B, E2 A und E3 B sind als ENT-491 bis ENT-493 beschlossen. Der [Fachplan](05_FACHPLAN.md) verbindet das [Gegenreview](#gpt-gegenreview-und-nutzerentscheidungen--15122026) mit der Umsetzung. Die folgenden Empfehlungen, Messungen und offenen Fragen dokumentieren den Forschungsstand vor der Übernahme.
 
@@ -78,3 +78,4 @@ Review des Forschungsstands `b4c53226` auf Basis der fünf Berichte. Technische 
 - Lorebook #1, #2, #29, #47–49 sowie weitere tatsächlich betroffene Einträge, V4-Vertrag, Charakterkarte, dynamischen Kontext, Planner/Extractor und Design-Kanon konsistent an die feste Weltgrundlage anpassen. Geografie auf festen Ebenen respektieren, lokale Kreativität erhalten. Preset/Temperatur/Stil grundsätzlich beibehalten; redundante und überholte Regeln gezielt entfernen. Importdateien synchronisieren, keine doppelte Lore, keine unnötigen zusätzlichen Modellaufrufe.
 - Kreative Inhaltsvertiefung und anschließende gestufte Implementierung sind vom Nutzer beauftragt. Piloten sind technische Zwischenabnahmen, kein dauerhaftes Inhaltslimit. Wesentliche neue Balance- oder Grundsatzentscheidungen gesondert vorlegen. Laufende Questforschung und Feinschliff schützen. Natürliche Modellbefolgung und persönlicher Usertest bleiben offen.
 
+> **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 1 Dateien (98.5 MiB; `*.zip`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

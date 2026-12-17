@@ -1,6 +1,6 @@
 # Avereth · Feinschliff I
 
-**Engine 4.3.0-c.6.6.294** · [Produkt auf A0](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/3c8da461065d90bd7e0ddae98e71af212a1d96ba/avereth-engine) · [Komplettpaket für SillyTavern](Avereth-294-ST.zip) · [Bestandsprüfung und offene Fragen](BESTAND.md) · [ENT-490](../../ideenregister/REGISTER.md#ent-490)
+**Engine 4.3.0-c.6.6.294** · [Produkt auf A0](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/3c8da461065d90bd7e0ddae98e71af212a1d96ba/avereth-engine) · [Komplettpaket für SillyTavern](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_FEINSCHLIFF_I/Avereth-294-ST.zip) · [Bestandsprüfung und offene Fragen](BESTAND.md) · [ENT-490](../../ideenregister/REGISTER.md#ent-490)
 
 Der häufigste Anlass für eine Änderung war ein kleiner Bruch im Spielablauf. Nach der Inventarsuche verlor die Figur kurz ihre Bewegung. Beim Filtern des Angebots konnte ein Teil des bezahlten Betrags unsichtbar werden. Beim Schließen der großen Karte ging der Ausschnitt verloren. In allen drei Fällen genügte es, eine bestehende Ansicht gezielter zu aktualisieren oder wiederherzustellen.
 
@@ -8,7 +8,7 @@ Der häufigste Anlass für eine Änderung war ein kleiner Bruch im Spielablauf. 
 
 ## Lokal aktualisieren
 
-1. [ZIP laden](Avereth-294-ST.zip), SillyTavern schließen und den bisherigen Ordner `avereth-engine` einschließlich eigener Medien außerhalb von `extensions` sichern.
+1. [ZIP laden](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_FEINSCHLIFF_I/Avereth-294-ST.zip), SillyTavern schließen und den bisherigen Ordner `avereth-engine` einschließlich eigener Medien außerhalb von `extensions` sichern.
 2. Den vollständigen gleichnamigen Ordner aus dem Archiv unter `SillyTavern/data/<Benutzer>/extensions/avereth-engine/` einsetzen. `manifest.json` und `index.js` liegen direkt darin. Nur eigene Medien zurückkopieren.
 3. SillyTavern starten, mit **Strg+F5** neu laden und in der Erweiterungsverwaltung **4.3.0-c.6.6.294** prüfen. Von .293 aus bleiben Karte, Lorebook, Preset und Kampagne erhalten. Bei einer Ersteinrichtung der Anleitung `START-HIER.md` im Archiv folgen.
 
@@ -99,3 +99,5 @@ Nach technischer Abnahme wurde `experiment/211-openrouter-helper-single-runner` 
 Für die persönliche Sichtung bieten sich zwei kurze Wege an. Bei der Klassenwahl „Kurz“ und „Wellen“ im Spiegel vergleichen, anschließend im Spiel Cleave bei 1× ansehen. In einer laufenden Kampagne ein bekanntes Ziel markieren, die vergrößerte Karte schließen und wieder öffnen. Am Tresen zwei Positionen auswählen, eine davon herausfiltern und den gemeinsamen Betrag im Warenkorb prüfen.
 
 **Offen bleibt die Namensentscheidung** zu „Arcane Eruption“. Bis dahin heißt die Fähigkeit weiterhin „Arcane Wave“. Für eine mögliche Verdichtung langer Gruppengefechte, eine individuelle Hörprobe, das Anheften von Kampfzielen und die weiteren [zurückgestellten Punkte](BESTAND.md#verbleibende-fragen) gibt es keine automatische Freigabe.
+
+> **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 1 Dateien (98.5 MiB; `*.zip`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

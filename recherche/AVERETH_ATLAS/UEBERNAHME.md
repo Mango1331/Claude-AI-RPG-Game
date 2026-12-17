@@ -1,6 +1,6 @@
 # Avereth · Gesamtatlas auf der Spielbühne
 
-**Build `4.3.0-c.6.6.292` · [ST-Paket herunterladen](Avereth-292-ST.zip) · [Produktcommit 2d6d393d](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/2d6d393d12e3844377451683731b16bfacabb828)**
+**Build `4.3.0-c.6.6.292` · [ST-Paket herunterladen](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_ATLAS/Avereth-292-ST.zip) · [Produktcommit 2d6d393d](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/2d6d393d12e3844377451683731b16bfacabb828)**
 
 ## Freigabe und Grenzen
 
@@ -12,7 +12,7 @@ Die reguläre Entwicklungslinie `experiment/211-openrouter-helper-single-runner`
 
 ## Installation in SillyTavern
 
-[**Avereth-292-ST.zip**](Avereth-292-ST.zip) enthält den vollständigen Erweiterungsordner. Geprüft wurde die Desktopoberfläche mit ST 1.19.1 in einer isolierten Installation. Die persönliche Installation wurde nicht verändert.
+[**Avereth-292-ST.zip**](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_ATLAS/Avereth-292-ST.zip) enthält den vollständigen Erweiterungsordner. Geprüft wurde die Desktopoberfläche mit ST 1.19.1 in einer isolierten Installation. Die persönliche Installation wurde nicht verändert.
 
 Das Paket enthält 584 Dateien und ist 103.196.857 Byte groß. Die SHA-256-Prüfsumme der ZIP-Datei lautet `5ea295bb8e8fdd8e7f45a537607cab38e889cdcb56a977120cc98cbc145643df`. Die enthaltene Datei `SHA256SUMS.txt` deckt alle 583 Nutzdateien ab. Der ZIP-Test und die Einzelprüfsummen stimmen. Die Importdateien sind mit denen des .291-Pakets identisch.
 

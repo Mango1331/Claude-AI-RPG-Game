@@ -19,7 +19,7 @@ Keiner dieser Anschlüsse muss einzeln betreten werden. „Ich kehre von Mossbac
 
 ## Sechzehn Orte auf dem Autorenblatt
 
-Die Nummern gehören zur Legende der [Reliefkarte](karten/umland_bild.png). Die lokalen Namen sind Entwürfe. Ashbridge und Mossback sind Produktbestand. Howling Cleft und Scarp Hold sind zusätzlich fest verortete Landesziele mit angenommener Planungsrichtung.
+Die Nummern gehören zur Legende der [Reliefkarte](karten/umland_bild.svg). Die lokalen Namen sind Entwürfe. Ashbridge und Mossback sind Produktbestand. Howling Cleft und Scarp Hold sind zusätzlich fest verortete Landesziele mit angenommener Planungsrichtung.
 
 | Nr. | Ort | Spielraum |
 |---|---|---|

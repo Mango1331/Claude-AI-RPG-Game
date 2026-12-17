@@ -1,6 +1,6 @@
 # Avereth III · Spielproben
 
-[18 Aufnahmen](index.html) · [72 Szenen zum Abspielen](pruefstand/index.html) · [Fähigkeiten und Zeitabläufe](ANIMATIONEN.md) · [Abnahme](README.md)
+[18 Aufnahmen](index.html) · [72 Szenen zum Abspielen](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_UI_EXPERIMENT_III/pruefstand/index.html) · [Fähigkeiten und Zeitabläufe](ANIMATIONEN.md) · [Abnahme](README.md)
 
 **Einstieg.** Entpacke die Spielproben vollständig und öffne `index.html` im Browser. Oben rechts geht es von den Filmen direkt zu den Szenen. Ohne ST, Konto, Kampagne oder Internet. Die Repository-Ansicht zeigt den Quelltext. Für einen gesperrten lokalen Dateiaufruf genügt im entpackten Ordner `python -m http.server 8765 --bind 127.0.0.1` und anschließend `http://127.0.0.1:8765/`. Mit Strg+C beendest du den Server.
 

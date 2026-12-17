@@ -5,7 +5,7 @@
 
 **[Kartentisch herunterladen](Kartentisch.html)** · Auf GitHub „Download raw file“ wählen und die HTML-Datei lokal in einem aktuellen Browser öffnen. Die eine Datei enthält alle zehn Zeichnungen. Sie zeigt immer nur eine davon. Mit dem Mausrad oder den Tasten + und − vergrößern, durch Ziehen verschieben, mit L die Legende umschalten. Die Prozentanzeige setzt den Ausschnitt zurück, die Pfeiltasten wechseln im aktuellen Vergleich. Über „SVG ↓“ lässt sich das ganze Blatt sichern. Der Kartentisch ist eine Offline-Galerie für die Redaktion. Er enthält auch alle Geheimnisse der Autorenblätter und liest keine Spielstände.
 
-[![Ashbridge aus der Vogelschau](vorschau/stadt_bild.png)](karten/stadt_bild.png)
+[![Ashbridge aus der Vogelschau](vorschau/stadt_bild.png)](karten/stadt_bild.svg)
 
 ## Was ich für Ashbridge empfehle
 
@@ -13,13 +13,13 @@
 
 | Vergleich | Erstes Blatt | Zweites Blatt | Worauf achten? |
 |---|---|---|---|
-| Stadtgestalt | [Vogelschau](karten/stadt_bild.png) | [Grundriss](karten/stadt_plan.png) | Vom Markt über die Brücke zur Gilde |
-| Vorbereitungsaufwand | [Vier Anker](karten/riss_kern.png) | [Neun Anker](karten/riss_teil.png) | Was fehlt im Vergleich zu den 16 Ankern des Grundrisses? |
-| Leben in der Stadt | [Ankunft](karten/stadt_frueh.png) | [Heimkehr](karten/stadt_spaet.png) | Eine neue Flickstube und ein Keller, der auf keiner Landeskarte erscheint |
-| Wildnis | [Relief](karten/umland_bild.png) | [Fährtenblatt](karten/umland_plan.png) | Der Weg zur warmen Schlucht und die Wechsel der Tiere |
-| Entdeckungen | [Erste Auskunft](karten/umland_frueh.png) | [Nach der Jagd](karten/umland_spaet.png) | Der bekannte Mooshügel und ein weiter verborgenes Fort |
+| Stadtgestalt | [Vogelschau](karten/stadt_bild.svg) | [Grundriss](karten/stadt_plan.svg) | Vom Markt über die Brücke zur Gilde |
+| Vorbereitungsaufwand | [Vier Anker](karten/riss_kern.svg) | [Neun Anker](karten/riss_teil.svg) | Was fehlt im Vergleich zu den 16 Ankern des Grundrisses? |
+| Leben in der Stadt | [Ankunft](karten/stadt_frueh.svg) | [Heimkehr](karten/stadt_spaet.svg) | Eine neue Flickstube und ein Keller, der auf keiner Landeskarte erscheint |
+| Wildnis | [Relief](karten/umland_bild.svg) | [Fährtenblatt](karten/umland_plan.svg) | Der Weg zur warmen Schlucht und die Wechsel der Tiere |
+| Entdeckungen | [Erste Auskunft](karten/umland_frueh.svg) | [Nach der Jagd](karten/umland_spaet.svg) | Der bekannte Mooshügel und ein weiter verborgenes Fort |
 
-[![Die Mark zwischen Fluss und Steinbruch](vorschau/umland_bild.png)](karten/umland_bild.png)
+[![Die Mark zwischen Fluss und Steinbruch](vorschau/umland_bild.png)](karten/umland_bild.svg)
 
 ## Was aus den beiden Reviews folgt
 
@@ -40,3 +40,5 @@
 | Wie viel eigene Kartografie braucht die Jagd? | Relief als Standard. Fährtenblatt nur für Gebiete mit mehreren unterscheidbaren, bekannten Lebensräumen. | Wenige Spuren lassen sich im selben Gelände zeigen. Ein volles Jagdblatt bekommt einen eigenen Zweck. |
 
 **Danach** · Erst die ausgewählten Namen und örtlichen Beziehungen gemeinsam prüfen. Anhand einer Rückkehr zum Markt, einer Jagd und eines organischen Kellerfunds klären, wie viel lokale Tiefe wirklich gebraucht wird. Eine eigene Ebene 4 lohnt sich erst bei mehreren räumlich verbundenen und wiederholt relevanten Schauplätzen. Keine weitere Stadt, keine Produktintegration und keine technische Atlasarchitektur sind Bestandteil dieser Arbeit.
+
+> **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 10 Dateien (100.6 MiB; `*.png`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

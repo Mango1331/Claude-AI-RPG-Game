@@ -31,15 +31,17 @@ Jede Zeile führt zum vollständigen Bild, zur Vektorgrafik und zu den beiden B�
 
 | Gebiet | Landschaften | Teilgebiete | Siedlungen | Anlaufstellen | Nachschlagen |
 |---|---:|---:|---:|---:|---|
-| [Valedorn Crown](karten/wild-vale.png) · [SVG](karten/wild-vale.svg) | 15 | 71 | 19 | 116 | [Landschaft](beschreibungen/vale.md) · [Orte](orte/vale.md) |
-| [Caelreth](karten/wild-cael.png) · [SVG](karten/wild-cael.svg) | 15 | 62 | 17 | 100 | [Landschaft](beschreibungen/cael.md) · [Orte](orte/cael.md) |
-| [Duskreach](karten/wild-dusk.png) · [SVG](karten/wild-dusk.svg) | 13 | 51 | 16 | 96 | [Landschaft](beschreibungen/dusk.md) · [Orte](orte/dusk.md) |
-| [Ashen Scale Dominion](karten/wild-ash.png) · [SVG](karten/wild-ash.svg) | 15 | 74 | 16 | 89 | [Landschaft](beschreibungen/ash.md) · [Orte](orte/ash.md) |
-| [Verdant Fang Court](karten/wild-fang.png) · [SVG](karten/wild-fang.svg) | 14 | 51 | 14 | 71 | [Landschaft](beschreibungen/fang.md) · [Orte](orte/fang.md) |
-| [Rimewall Wilds](karten/wild-nord.png) · [SVG](karten/wild-nord.svg) | 13 | 44 | 12 | 44 | [Landschaft](beschreibungen/nord.md) · [Orte](orte/nord.md) |
-| [Saltgrass Downs](karten/wild-sued.png) · [SVG](karten/wild-sued.svg) | 13 | 39 | 13 | 62 | [Landschaft](beschreibungen/sued.md) · [Orte](orte/sued.md) |
+| [Valedorn Crown](karten/wild-vale.svg) · [SVG](karten/wild-vale.svg) | 15 | 71 | 19 | 116 | [Landschaft](beschreibungen/vale.md) · [Orte](orte/vale.md) |
+| [Caelreth](karten/wild-cael.svg) · [SVG](karten/wild-cael.svg) | 15 | 62 | 17 | 100 | [Landschaft](beschreibungen/cael.md) · [Orte](orte/cael.md) |
+| [Duskreach](karten/wild-dusk.svg) · [SVG](karten/wild-dusk.svg) | 13 | 51 | 16 | 96 | [Landschaft](beschreibungen/dusk.md) · [Orte](orte/dusk.md) |
+| [Ashen Scale Dominion](karten/wild-ash.svg) · [SVG](karten/wild-ash.svg) | 15 | 74 | 16 | 89 | [Landschaft](beschreibungen/ash.md) · [Orte](orte/ash.md) |
+| [Verdant Fang Court](karten/wild-fang.svg) · [SVG](karten/wild-fang.svg) | 14 | 51 | 14 | 71 | [Landschaft](beschreibungen/fang.md) · [Orte](orte/fang.md) |
+| [Rimewall Wilds](karten/wild-nord.svg) · [SVG](karten/wild-nord.svg) | 13 | 44 | 12 | 44 | [Landschaft](beschreibungen/nord.md) · [Orte](orte/nord.md) |
+| [Saltgrass Downs](karten/wild-sued.svg) · [SVG](karten/wild-sued.svg) | 13 | 39 | 13 | 62 | [Landschaft](beschreibungen/sued.md) · [Orte](orte/sued.md) |
 | **Gesamt** | **98** | **392** | **107** | **578** | [Flächendaten](gebiete/) · [Ortsdaten](orte/orte.json) |
 
-[![Die Flussläufe und Gebiete von Duskreach](vorschau/wild-dusk.png)](karten/wild-dusk.png)
+[![Die Flussläufe und Gebiete von Duskreach](vorschau/wild-dusk.png)](karten/wild-dusk.svg)
 
 **Empfehlung zur gemeinsamen Entscheidung.** Die 13 individuellen Siedlungskarten behalten, die 94 weiteren Blätter als anpassbare Grundrisse verwenden. In der Wildnis sieben zusammenhängende Übersichten mit auswählbaren Flächen nutzen. Die übliche Gefahr in der Redaktion farbig vergleichen und Reisenden nur verfügbare Hinweise zeigen. Namen, Zuordnungen, Gefahrenurteile und Zeichnungen aus 3C bleiben zur Sichtung offen. Keine Produktänderung.
+
+> **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 7 Dateien (62.8 MiB; `*.png`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

@@ -1,6 +1,6 @@
 # Avereth · Heldenatelier
 
-> **Auf A0 übernommen · .293** · [Installation und Abnahme](UEBERNAHME.md) · [SillyTavern-Paket](Avereth-293-ST.zip) · [Replay-Prüfung](REPLAY_293.md) · [Freigegebener Prototyp](Heldenatelier.html) · [Anprobe](SAGA.md#anprobe)
+> **Auf A0 übernommen · .293** · [Installation und Abnahme](UEBERNAHME.md) · [SillyTavern-Paket](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_WERKSTATT_CHARAKTER/Avereth-293-ST.zip) · [Replay-Prüfung](REPLAY_293.md) · [Freigegebener Prototyp](Heldenatelier.html) · [Anprobe](SAGA.md#anprobe)
 >
 > Die folgende erste Designstudie bleibt mit ihren drei getrennten Entwürfen erhalten.
 
@@ -58,3 +58,5 @@ node quelle/rundgang.cjs
 ```
 
 Für die Browserproben muss Node `playwright` auflösen können. Als Browser dient `/usr/bin/chromium` oder der Pfad aus `AVERETH_CHROMIUM_EXECUTABLE`. Der letzte Schritt benötigt zusätzlich FFmpeg mit libx264. Er nimmt 552 Einzelbilder der laufenden Seite bei 25 Bildern pro Sekunde auf. Standbilder können je nach Aufnahmezeitpunkt in der Bewegung abweichen.
+
+> **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 1 Dateien (98.5 MiB; `*.zip`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

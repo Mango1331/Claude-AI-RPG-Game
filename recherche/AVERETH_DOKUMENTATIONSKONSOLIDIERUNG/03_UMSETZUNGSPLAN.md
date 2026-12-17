@@ -1,6 +1,6 @@
 # Avereth – Umsetzungsplan der Dokumentationsbereinigung
 
-**Teil 3 der [Dokumentationskonsolidierung](README.md)** · Stand `main` `ae6ad48f` · Empfehlung, noch keine Ausführung. IDs wie `R4-24` verweisen auf [02 · Bestand und Empfehlungen](02_BESTAND_UND_EMPFEHLUNGEN.md).
+**Teil 3 der [Dokumentationskonsolidierung](README.md)** · Stand `main` `ae6ad48f` · Plan vor dem [GPT-Gegenreview](04_GPT_GEGENREVIEW.md). **Ausgeführt sind die Schritte 1–4 mit Änderungen; die Schritte 5–7 (Umzug, neue Indizes, Zusammenführungen) entfallen vorerst.** Siehe [Umsetzung](05_UMSETZUNG.md#7--abweichungen-vom-umsetzungsplan). IDs wie `R4-24` verweisen auf [02 · Bestand und Empfehlungen](02_BESTAND_UND_EMPFEHLUNGEN.md).
 
 ## Reihenfolge auf einen Blick
 

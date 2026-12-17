@@ -1,6 +1,6 @@
 # Batch 20 – unabhängige Review des natürlichen .137-Laufs
 
-**31.10.2026 · Sol · Analyse, keine Produktänderung.** Grundlage: vollständige [Original-ZIP](batch-20261031-140346Z.zip), Quellcode auf [Build .137 / 5124373](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/512437369242fcc498c27051514525c78c4f153b), gespeicherte Completion-Requests/-Antworten, Spielerinputs, Events und Zustände. Frühere Reviews sind kein Ersatz für diese Originalprüfung. Diese Review einschließlich des Preis-Nachtrags dient Claudes Gegenprüfung; noch kein freigegebener Implementierungsauftrag.
+**31.10.2026 · Sol · Analyse, keine Produktänderung.** Grundlage: vollständige [Original-ZIP](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/testrun_10b/archiv/batch-20261031-140346Z/batch-20261031-140346Z.zip), Quellcode auf [Build .137 / 5124373](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/512437369242fcc498c27051514525c78c4f153b), gespeicherte Completion-Requests/-Antworten, Spielerinputs, Events und Zustände. Frühere Reviews sind kein Ersatz für diese Originalprüfung. Diese Review einschließlich des Preis-Nachtrags dient Claudes Gegenprüfung; noch kein freigegebener Implementierungsauftrag.
 
 ## 1. Quellen, Umfang und Prüfgrenzen
 

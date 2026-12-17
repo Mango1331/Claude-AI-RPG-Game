@@ -1,12 +1,12 @@
 # Avereth · Am Tresen
 
-**Auf A0 übernommen · 4.3.0-c.6.6.291** · [Entscheidung, Abnahme und Update](UEBERNAHME.md) · [Aktuelles ST-Paket `c1ab5d84`](Avereth-291-ST.zip)
+**Auf A0 übernommen · 4.3.0-c.6.6.291** · [Entscheidung, Abnahme und Update](UEBERNAHME.md) · [Aktuelles ST-Paket `c1ab5d84`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_HANDEL_291/Avereth-291-ST.zip)
 
 ## Archiv der Reviewrunde vom 15.12.2026
 
 Bei Fenn zwei Rüstungen in den Korb legen, einmal bestätigen und den Restbeutel prüfen. In der Lernstube einen Skill Stone und Unterricht zusammen bezahlen. Im Reisebedarf alle Pfeile mitnehmen und einen Tag später nach dem Nachschub sehen.
 
-[Interaktiver Prüfstand](Avereth-Handel.html) · [Film, 31 Sekunden](Handelsprobe.mp4) · [Testpaket für SillyTavern](Avereth-Handel-291-ST.zip) · [Prüfbericht und Preisvergleich](PRUEFBERICHT.md) · [Quellstand 0c17b4f7](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/0c17b4f766ffc5d3c6088d71f807ee9d72190d1a/avereth-engine)
+[Interaktiver Prüfstand](Avereth-Handel.html) · [Film, 31 Sekunden](Handelsprobe.mp4) · [Testpaket für SillyTavern](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_HANDEL_291/Avereth-Handel-291-ST.zip) · [Prüfbericht und Preisvergleich](PRUEFBERICHT.md) · [Quellstand 0c17b4f7](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/0c17b4f766ffc5d3c6088d71f807ee9d72190d1a/avereth-engine)
 
 ![F-, E- und S-Waren desselben Händlers im gemeinsamen Korb](bilder/Raenge.jpg)
 
@@ -43,3 +43,5 @@ Falls der Browser lokale Dateien einschränkt, die HTML-Datei in einen eigenen O
 Der Film zeigt Anprobe, Doppelkauf, Ankauf von Fundstücken, Monsterteile, Nachschub und Lernstube. Die [Dokumentation der ersten Runde mit der früheren Preisregel](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/baae812b/recherche/AVERETH_HANDEL_291) bleibt im Verlauf erhalten.
 
 `experiment/291-trade-stage` bleibt als geprüfte Referenz erhalten. Die fünf Fragen für spätere Spielproben stehen im [Übernahmebericht](UEBERNAHME.md).
+
+> **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 2 Dateien (84.2 MiB; `*.zip`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

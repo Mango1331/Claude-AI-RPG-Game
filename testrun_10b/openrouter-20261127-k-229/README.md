@@ -1,3 +1,5 @@
 # Zwei Dienstleistungen am Copper Kettle
 
 Am unveränderten User15-Angebot wählt der Spieler im nativen Handel beide Zeilen. Genau ein Kauf senkt den Geldbeutel von 224 auf 219 cp, schreibt Unterkunft und Mahlzeit und lässt die Uhr auf Minute 1170. Der erste kombinierte Folgezug mit Ortswechsel, Ablegen des Stabes und vier Stunden Schlaf lässt den Schlaf wegen ausstehender Ankunft offen, obwohl die Prosa bereits das Bett schildert. Auf die alleinige Schlafentscheidung steigt die Uhr auf 1410. [Eingaben, Save und Providerabrechnung](SOURCE_MANIFEST.json)
+
+> **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 20 Dateien (0.6 MiB; `*.gz`, `*.jsonl.gz`, `*.json.gz`, `*.log.gz`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../../recherche/AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

@@ -1,6 +1,6 @@
 # Handel .291 auf A0 · Übernahme am 15.12.2026
 
-**Der Nutzer hat den überarbeiteten Handel nach positivem GPT-Review freigegeben.** Die reguläre Entwicklung läuft auf `experiment/211-openrouter-helper-single-runner` mit Build `4.3.0-c.6.6.291` weiter. [Produktcommit `c1ab5d84`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/c1ab5d84f2036046889426d438efbcb613598616) · [Installationspaket für SillyTavern](Avereth-291-ST.zip) · [HANDEL-19](../../ideenregister/REGISTER.md#handel-19) · [ENT-486](../../ideenregister/REGISTER.md#ent-486)
+**Der Nutzer hat den überarbeiteten Handel nach positivem GPT-Review freigegeben.** Die reguläre Entwicklung läuft auf `experiment/211-openrouter-helper-single-runner` mit Build `4.3.0-c.6.6.291` weiter. [Produktcommit `c1ab5d84`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/c1ab5d84f2036046889426d438efbcb613598616) · [Installationspaket für SillyTavern](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_HANDEL_291/Avereth-291-ST.zip) · [HANDEL-19](../../ideenregister/REGISTER.md#handel-19) · [ENT-486](../../ideenregister/REGISTER.md#ent-486)
 
 ## Herkunft und Umfang
 
@@ -61,7 +61,7 @@ Diese fünf Fragen bleiben für die Spielpraxis offen. Sie stehen der Übernahme
 ## Lokales Update von .290 oder der Handelsprobe
 
 1. SillyTavern schließen und den bisherigen Ordner `avereth-engine` einschließlich eigener Medien außerhalb von `extensions` sichern.
-2. Aus dem [Paket .291](Avereth-291-ST.zip) den vollständigen Ordner `avereth-engine` nach `SillyTavern/data/<Benutzer>/extensions/avereth-engine/` einsetzen. Eigene Medien übernehmen. Karte, Narrator-Vertrag (.288), Preset und Lorebook bleiben unverändert.
+2. Aus dem [Paket .291](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_HANDEL_291/Avereth-291-ST.zip) den vollständigen Ordner `avereth-engine` nach `SillyTavern/data/<Benutzer>/extensions/avereth-engine/` einsetzen. Eigene Medien übernehmen. Karte, Narrator-Vertrag (.288), Preset und Lorebook bleiben unverändert.
 3. ST neu starten, den Browser mit **Strg+F5** aktualisieren und die Versionsanzeige `4.3.0-c.6.6.291` prüfen. Alte Kampagnen behalten und für die Probe eine neue beginnen. Bei einem anwesenden Händler **✦ Bühne → Handel** öffnen.
 
 Das frühere [Versuchspaket](README.md) zeigt noch .290. Das neue ZIP enthält die Laufzeitdateien von A0 und unveränderte Importdateien. Alle 349 Einträge wurden auf Lesbarkeit und eindeutige Pfade geprüft, die 348 Nutzdateien gegen `SHA256SUMS.txt` und die Erweiterungsdateien zusätzlich gegen den Produktstand.

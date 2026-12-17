@@ -1,6 +1,6 @@
 # Avereth · Heldenatelier auf der Spielbühne
 
-**Build `4.3.0-c.6.6.293`** · [Vollständiges ST-Paket](Avereth-293-ST.zip) · [Produktstand c6940e92](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/c6940e92d779ca91fb9ed93b2af1813688634d8e/avereth-engine) · [Replay-Prüfung](REPLAY_293.md)
+**Build `4.3.0-c.6.6.293`** · [Vollständiges ST-Paket](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_WERKSTATT_CHARAKTER/Avereth-293-ST.zip) · [Produktstand c6940e92](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/c6940e92d779ca91fb9ed93b2af1813688634d8e/avereth-engine) · [Replay-Prüfung](REPLAY_293.md)
 
 ## Entscheidung vom 15.12.2026
 
@@ -9,7 +9,7 @@ Nach persönlicher Sichtung und positivem GPT-Review hat der Nutzer das [Heldena
 ## Installation für die Spielprobe
 
 1. SillyTavern schließen. Den bisherigen Ordner `avereth-engine` einschließlich eigener Medien außerhalb von `extensions` sichern.
-2. [Avereth-293-ST.zip](Avereth-293-ST.zip) entpacken und den vollständigen Ordner `avereth-engine` in `SillyTavern/data/<Benutzer>/extensions/` einsetzen. Direkt im Erweiterungsordner müssen `manifest.json` und `index.js` liegen. Nur eigene Medien aus der Sicherung übernehmen.
+2. [Avereth-293-ST.zip](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_WERKSTATT_CHARAKTER/Avereth-293-ST.zip) entpacken und den vollständigen Ordner `avereth-engine` in `SillyTavern/data/<Benutzer>/extensions/` einsetzen. Direkt im Erweiterungsordner müssen `manifest.json` und `index.js` liegen. Nur eigene Medien aus der Sicherung übernehmen.
 3. ST neu starten und das Browserfenster mit **Strg+F5** aktualisieren. In der Erweiterungsverwaltung `4.3.0-c.6.6.293` prüfen. Ab .292 bleiben Charakterkarte, Vertrag, Lorebook und Preset gleich. Bestehende Kampagnen können weiterlaufen. Die Ersteinrichtung steht in `START-HIER.md` im Paket.
 
 ## Kurze Sichtung

@@ -1,7 +1,7 @@
 # Unabhängiger Gegenreview – Build .92, Run-16-Fixes
 
 **Produkt:** `4.3.0-c.6.6.92`, Commit [`7a00e8f`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/7a00e8febaf0e5f1974353985c496d17d2137920), Basis .91 `b55a897`.  
-**Originalbeleg:** [Run .91](./REVIEW.md), [Sols Gegenprüfung](./SOL_COUNTERREVIEW.md), [Original-ZIP](./20261025-232041Z-current_test.zip).  
+**Originalbeleg:** [Run .91](./REVIEW.md), [Sols Gegenprüfung](./SOL_COUNTERREVIEW.md), [Original-ZIP](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/testrun_10b/archiv/20261025-232041Z-current_test/20261025-232041Z-current_test.zip).  
 **Gegenreview-Methode:** tatsächlicher Produkt-Diff und betroffene `planner.js`, `scene_handles.js`, `engine.js`, `world.js`, `extract.js`, `agency.js`, neue `tests/v4/patch_run16.test.js`, Fixture und `docs/PATCH_RUN16_TARGET_AND_WORLD.md` statisch geprüft. **Node-/ST-Tests nicht selbst ausgeführt; Testmetriken sind Sols dokumentierte Abnahme.** Keine Produkt- oder Konfigurationsänderung.
 
 ## Gesamtentscheidung

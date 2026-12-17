@@ -6,9 +6,9 @@ Forschungsentwürfe. Die Punkte in der Legende sind eine Auswahl lokaler Anker. 
 
 **Valedorn Crown** · Crownmeet · [Landesblatt](../AVERETH_WELTERWEITERUNG_PHASE_2/blaetter/vale.md)
 
-[![Crownheart](vorschau/crownheart.png)](karten/crownheart.png)
+[![Crownheart](vorschau/crownheart.png)](karten/crownheart.svg)
 
-[Großansicht](karten/crownheart.png) · [Bearbeitbare Grafik](karten/crownheart.svg)
+[Großansicht](karten/crownheart.svg) · [Bearbeitbare Grafik](karten/crownheart.svg)
 
 Zwei nasse Stiefel an einer Schnur hängen vor dem Hof. Wer an den Stufen vorliest, steht auf den Sohlen des Bittstellers. Ausgerechnet am Restday erscheinen Stiefel in den Farben eines verschollenen Ritterhauses. Eine Knappin sucht jemanden, der sie in dessen Farben in die Red Lists begleitet. Ein Heiler erkennt die alte Reparatur eines seiner Patienten.
 
@@ -19,9 +19,9 @@ Die Hospize nehmen jemanden, der einmal getragen wurde, vielleicht als Träger w
 
 **Caelreth** · Star Basin · [Landesblatt](../AVERETH_WELTERWEITERUNG_PHASE_2/blaetter/cael.md)
 
-[![Asterhall](vorschau/asterhall.png)](karten/asterhall.png)
+[![Asterhall](vorschau/asterhall.png)](karten/asterhall.svg)
 
-[Großansicht](karten/asterhall.png) · [Bearbeitbare Grafik](karten/asterhall.svg)
+[Großansicht](karten/asterhall.svg) · [Bearbeitbare Grafik](karten/asterhall.svg)
 
 Ein Monat öffentlicher Widerspruch erwartet jede erste Schrift am Tor des Kollegs. Eine Kopistin hängt einen leeren Bogen aus. Jeden Mittag steht für einen Atemzug eine vollständige Sternkarte darauf. Heute hat ein Stern die Scheibe verlassen und sitzt als winziger glühender Käfer auf ihrer Schulter. Sie sucht einen Reisegefährten, der ihn bis in die Nacht wach hält.
 
@@ -32,9 +32,9 @@ Wer hier als bezahlter Begleiter beginnt, kann später mit einer eigenen Beobach
 
 **Duskreach** · Gate Vale · [Landesblatt](../AVERETH_WELTERWEITERUNG_PHASE_2/blaetter/dusk.md)
 
-[![Blackgate](vorschau/blackgate.png)](karten/blackgate.png)
+[![Blackgate](vorschau/blackgate.png)](karten/blackgate.svg)
 
-[Großansicht](karten/blackgate.png) · [Bearbeitbare Grafik](karten/blackgate.svg)
+[Großansicht](karten/blackgate.svg) · [Bearbeitbare Grafik](karten/blackgate.svg)
 
 Das schwarze Osttor schließt nur, wenn die Feuer im Osten brennen. Im Westen würfelt derweil die halbe Stadt um die Ehre, einen ausgedienten Jagdhund zu übernehmen. Einer sucht sich seine Leute selbst aus. Er legt ihnen ein Bündel mit dem Abzeichen einer verschwundenen Kompanie vor die Füße und trabt zum Tor.
 
@@ -45,9 +45,9 @@ Aus einer Suchfahrt kann eine dauerhafte Partnerschaft mit den Hundeführern wer
 
 **Ashen Scale Dominion** · Open Caldera · [Landesblatt](../AVERETH_WELTERWEITERUNG_PHASE_2/blaetter/ash.md)
 
-[![Cinder Throne](vorschau/cinder.png)](karten/cinder.png)
+[![Cinder Throne](vorschau/cinder.png)](karten/cinder.svg)
 
-[Großansicht](karten/cinder.png) · [Bearbeitbare Grafik](karten/cinder.svg)
+[Großansicht](karten/cinder.svg) · [Bearbeitbare Grafik](karten/cinder.svg)
 
 Ein Gast legt die Hand auf warmen Stein. Eine ganze Drachenklaue würde die kleinen Zuhörer darunter begraben. Deshalb nimmt ein Kobold den Schwur durch die Sohle einer dünnen Basaltplatte ab. Wer hier Luftführung lernt, kann mit einem Hauch die Haut einer geschmolzenen Kugel abheben. Heute ist eine solche Kugel über den Ratshang davongestiegen, samt dem schlafenden Schwarzsegler darin.
 
@@ -58,9 +58,9 @@ Kleine Körper handeln unter den Wärmetischen, große ruhen über dem Abzug. Ni
 
 **Verdant Fang Court** · Thorn Crown · [Landesblatt](../AVERETH_WELTERWEITERUNG_PHASE_2/blaetter/fang.md)
 
-[![Thornheart](vorschau/thornheart.png)](karten/thornheart.png)
+[![Thornheart](vorschau/thornheart.png)](karten/thornheart.svg)
 
-[Großansicht](karten/thornheart.png) · [Bearbeitbare Grafik](karten/thornheart.svg)
+[Großansicht](karten/thornheart.svg) · [Bearbeitbare Grafik](karten/thornheart.svg)
 
 Die Schweren sprechen in den Boden, die Flieger schlagen den Takt in hohle Zweige. Erst wenn die Stimmen im verflochtenen Wuchs zugleich ankommen, ist ein Ratsspruch zu hören. Heute antwortet der gedeckte leere Platz mit einer Stimme aus der Zukunft. Die eine Linie möchte ihr folgen. Die andere hält sie für die Lockstimme eines hungrigen Waldwesens.
 

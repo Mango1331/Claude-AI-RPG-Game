@@ -13,3 +13,5 @@ Jeder Kampagnenordner enthält den vollständigen Chat, Eventexport, Spielmodell
 | [technik](technik/) | Entwicklung und Schutzproben, gezielte Originalreproduktionen, Einzelbewertung der Replay-Differenzen, isolierter SillyTavern |
 | [messung](messung/) | Kosten aller Versuche, Transportfehler und feste Providerroute |
 | [werkzeuge](werkzeuge/) | Eingesetzter Runner, Kostenwächter, Fold-, Bewertungs- und Auswertungsskripte |
+
+> **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 206 Dateien (46.8 MiB; `*.jsonl.xz`, `*.log.xz`, `*.jsonl.gz`, `*.png`, `*.log`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../../recherche/AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

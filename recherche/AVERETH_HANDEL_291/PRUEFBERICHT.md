@@ -123,7 +123,7 @@ Die HTML-Erzeugung nutzt esbuild. Optional nimmt sie als zweites Argument den Pf
 
 | Datei | SHA-256 |
 |---|---|
-| [ST-Paket](Avereth-Handel-291-ST.zip) | `2bf259fe9804ed95cc44ff25079f37b323fd6186c16062f13c0acf88967b9af2` |
+| [ST-Paket](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_HANDEL_291/Avereth-Handel-291-ST.zip) | `2bf259fe9804ed95cc44ff25079f37b323fd6186c16062f13c0acf88967b9af2` |
 | [Prüfstand](Avereth-Handel.html) | `8e30cdec749f2339afe80c19dd6372ad1afa0905e7a7866869b1a64a057836af` |
 | [Film](Handelsprobe.mp4) | `9fc44c26371516219704704dfdbb2de6b13b6eafeba1939c2325428133ed4895` |
 

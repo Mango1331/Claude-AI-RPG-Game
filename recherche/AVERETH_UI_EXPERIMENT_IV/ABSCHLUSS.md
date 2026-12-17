@@ -1,6 +1,6 @@
 # Abschluss der ersten UI-Phase · IV Plus
 
-15.12.2026 · [ST-Installationspaket](pakete/Avereth-UI-290-IV-Plus-Abschluss.zip) · [Prüfstand mit 94 Szenen](GALERIE.md) · [Persönliche Auswahl](USERFEEDBACK_ABNAHME.md) · [Messwerte und Einzelergebnisse](ABSCHLUSS.json)
+15.12.2026 · [ST-Installationspaket](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_UI_EXPERIMENT_IV/pakete/Avereth-UI-290-IV-Plus-Abschluss.zip) · [Prüfstand mit 94 Szenen](GALERIE.md) · [Persönliche Auswahl](USERFEEDBACK_ABNAHME.md) · [Messwerte und Einzelergebnisse](ABSCHLUSS.json)
 
 **Stand zur unabhängigen Gegenprüfung.** Das Paket enthält den Produktstand [`9e570721aabceacf93bc7629e9032a10c7e60193`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/9e570721aabceacf93bc7629e9032a10c7e60193/avereth-engine) aus `experiment/290-ui-stage`. Die persönliche Freigabe steht aus. Die reguläre .290 auf `experiment/211-openrouter-helper-single-runner` bleibt auf `bc4de7331ba1bf06d8bac366860411d689489c7f`. Keine Übernahme und keine Beta-Freigabe.
 
@@ -53,7 +53,7 @@ Die Szene und die Zielwahl beziehen ihren Wert aus derselben Sichtbarkeitsprüfu
 
 ## Prüfung und Grenzen
 
-Die Änderungen seit dem [vorigen Installationsstand](pakete/Avereth-UI-290-IV-Plus.zip) betreffen im Produkt genau 19 Dateien unter `avereth-engine/src/ui/`. Außerhalb davon liegen Tests und Prüfwerkzeuge. Im Archiv änderten sich daneben nur die Startanleitung und die Prüfsummenliste. Inhalt, Importdateien, Regelwerk, Ereignisformat, Modellanbindung und alle bisherigen Ressourcen sind gleich geblieben.
+Die Änderungen seit dem [vorigen Installationsstand](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_UI_EXPERIMENT_IV/pakete/Avereth-UI-290-IV-Plus.zip) betreffen im Produkt genau 19 Dateien unter `avereth-engine/src/ui/`. Außerhalb davon liegen Tests und Prüfwerkzeuge. Im Archiv änderten sich daneben nur die Startanleitung und die Prüfsummenliste. Inhalt, Importdateien, Regelwerk, Ereignisformat, Modellanbindung und alle bisherigen Ressourcen sind gleich geblieben.
 
 Nach [01](../../01_ARBEITSWEISE_GPT_CODEX.md) decken das UI-Profil, die isolierte Integration und gezielte Aktionsproben die geänderten Grenzen ab. Schaden, Preise, Reichweiten, Kosten, Treffer, Progression, Rüstungsregeln und narrative Verarbeitung wurden nicht geändert. Die [bestehenden Abnahmebelege](TESTS.md) bleiben erhalten. Deshalb wurde kein weiterer kompletter Release- oder Replay-Lauf angesetzt.
 
@@ -84,7 +84,7 @@ Jeweils genau zwei lokal beantwortete Anfragen für Erzählung und Extraktion, k
 
 ## Installieren und vergleichen
 
-**[ST-ZIP · Avereth-UI-290-IV-Plus-Abschluss.zip](pakete/Avereth-UI-290-IV-Plus-Abschluss.zip)** · 345 Dateien, 44.120.324 Bytes. Enthalten sind die Erweiterung mit 34 Kulissen und Klangbank, alle drei Importdateien, `START-HIER.md` und `SHA256SUMS.txt`.
+**[ST-ZIP · Avereth-UI-290-IV-Plus-Abschluss.zip](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_UI_EXPERIMENT_IV/pakete/Avereth-UI-290-IV-Plus-Abschluss.zip)** · 345 Dateien, 44.120.324 Bytes. Enthalten sind die Erweiterung mit 34 Kulissen und Klangbank, alle drei Importdateien, `START-HIER.md` und `SHA256SUMS.txt`.
 
 SHA-256 `47820c7d33b6d339233cf7c09f93c42288a6d19b9a10f55a0dc305c4a26a648c`
 
@@ -103,7 +103,7 @@ python3 -I spielproben.py /tmp/Avereth-IV-Plus-Abschluss-Spielproben.zip
 
 ## Referenzen und weitere Pflege
 
-Beim ersten Abruf entsprachen `main` (`5bfc8312`), der UI-Branch (`5a562c09`), das bisherige Installationspaket (`217958ba`) und die reguläre Linie (`bc4de733`) den angegebenen Referenzen. Die zwischenzeitlichen Arbeiten an Weltgrundlagen und Kartenstudien auf `main` blieben unberührt. Die früheren Pakete [IV](pakete/Avereth-UI-290-IV.zip) und [IV Plus](pakete/Avereth-UI-290-IV-Plus.zip) sowie die Aufnahmen bleiben verfügbar.
+Beim ersten Abruf entsprachen `main` (`5bfc8312`), der UI-Branch (`5a562c09`), das bisherige Installationspaket (`217958ba`) und die reguläre Linie (`bc4de733`) den angegebenen Referenzen. Die zwischenzeitlichen Arbeiten an Weltgrundlagen und Kartenstudien auf `main` blieben unberührt. Die früheren Pakete [IV](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_UI_EXPERIMENT_IV/pakete/Avereth-UI-290-IV.zip) und [IV Plus](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_UI_EXPERIMENT_IV/pakete/Avereth-UI-290-IV-Plus.zip) sowie die Aufnahmen bleiben verfügbar.
 
 | Teilpaket | Verifizierter Commit auf dem UI-Branch |
 |---|---|

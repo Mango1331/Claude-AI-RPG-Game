@@ -6,9 +6,9 @@ Jedes Blatt ist ein **Ausschnitt**. Der Titel benennt das Thema des Ausflugs. An
 
 **Valedorn Crown** · rund 52 × 38 km · [Landesblatt](../AVERETH_WELTERWEITERUNG_PHASE_2/blaetter/vale.md)
 
-[![Alder Vale](vorschau/vale.png)](karten/vale.png)
+[![Alder Vale](vorschau/vale.png)](karten/vale.svg)
 
-[Großansicht](karten/vale.png) · [Bearbeitbare Grafik](karten/vale.svg)
+[Großansicht](karten/vale.svg) · [Bearbeitbare Grafik](karten/vale.svg)
 
 Auf Ebene 2 liegen hier bereits Alderwatch, Old Crown Catacombs, Bellwater Crypt. Übernommen sind auch die Verläufe von Kronstraße, Kapellenritt, Glockenfurt.
 
@@ -21,9 +21,9 @@ Am Grey Cross tauschen Pilger eine Last. Man könnte hier zum ersten Mal einen f
 
 **Caelreth** · rund 60 × 44 km · [Landesblatt](../AVERETH_WELTERWEITERUNG_PHASE_2/blaetter/cael.md)
 
-[![Spring Hills](vorschau/hills.png)](karten/hills.png)
+[![Spring Hills](vorschau/hills.png)](karten/hills.svg)
 
-[Großansicht](karten/hills.png) · [Bearbeitbare Grafik](karten/hills.svg)
+[Großansicht](karten/hills.svg) · [Bearbeitbare Grafik](karten/hills.svg)
 
 Auf Ebene 2 liegen hier bereits Glassmere, Glimmerdeep Grotto, Singing Seam. Übernommen sind auch die Verläufe von Siegelstraße, Passweg, Bruchpfad.
 
@@ -36,9 +36,9 @@ Ein Käferpanzer ist leicht zu verkaufen. Wer stattdessen eine Häutung am leben
 
 **Duskreach** · rund 117 × 86 km · [Landesblatt](../AVERETH_WELTERWEITERUNG_PHASE_2/blaetter/dusk.md)
 
-[![Long Fen](vorschau/fen.png)](karten/fen.png)
+[![Long Fen](vorschau/fen.png)](karten/fen.svg)
 
-[Großansicht](karten/fen.png) · [Bearbeitbare Grafik](karten/fen.svg)
+[Großansicht](karten/fen.svg) · [Bearbeitbare Grafik](karten/fen.svg)
 
 Auf Ebene 2 liegen hier bereits Reedcross, Snappers Reach. Übernommen sind auch die Verläufe von Binsenweg.
 
@@ -51,9 +51,9 @@ Ein Flößer kann zeigen, wie man nachts am abreißenden Froschchor die Spur ein
 
 **Ashen Scale Dominion** · rund 125 × 92 km · [Landesblatt](../AVERETH_WELTERWEITERUNG_PHASE_2/blaetter/ash.md)
 
-[![Red Stair](vorschau/stair.png)](karten/stair.png)
+[![Red Stair](vorschau/stair.png)](karten/stair.svg)
 
-[Großansicht](karten/stair.png) · [Bearbeitbare Grafik](karten/stair.svg)
+[Großansicht](karten/stair.svg) · [Bearbeitbare Grafik](karten/stair.svg)
 
 Auf Ebene 2 liegen hier bereits Stairfoot, Red Stair. Übernommen sind auch die Verläufe von Rote Treppe, Kupferweg.
 
@@ -66,9 +66,9 @@ Auf der ersten Fahrt reichen Glasproben für eine Lehrstunde. Auf einer spätere
 
 **Verdant Fang Court** · rund 110 × 81 km · [Landesblatt](../AVERETH_WELTERWEITERUNG_PHASE_2/blaetter/fang.md)
 
-[![Doe Mirror](vorschau/doe.png)](karten/doe.png)
+[![Doe Mirror](vorschau/doe.png)](karten/doe.svg)
 
-[Großansicht](karten/doe.png) · [Bearbeitbare Grafik](karten/doe.svg)
+[Großansicht](karten/doe.svg) · [Bearbeitbare Grafik](karten/doe.svg)
 
 Auf Ebene 2 liegen hier bereits Little Reed, Otter Maze. Übernommen sind auch die Verläufe von Fellweg, Hainweg.
 
@@ -81,9 +81,9 @@ Manche Gäste wollen nur sehen, wie die Otter die Reusen öffnen. Andere könnte
 
 **Rimewall Wilds** · rund 144 × 106 km · [Landesblatt](../AVERETH_WELTERWEITERUNG_PHASE_2/blaetter/nord.md)
 
-[![Harp Lake](vorschau/harp.png)](karten/harp.png)
+[![Harp Lake](vorschau/harp.png)](karten/harp.svg)
 
-[Großansicht](karten/harp.png) · [Bearbeitbare Grafik](karten/harp.svg)
+[Großansicht](karten/harp.svg) · [Bearbeitbare Grafik](karten/harp.svg)
 
 Auf Ebene 2 liegen hier bereits Gutstring, The Ninth Note, Blue Scar. Übernommen sind auch die Verläufe von Saitenpfad, Schneegrat.
 
@@ -96,9 +96,9 @@ Im Sommer ist derselbe See ein guter Ort für ruhige Arbeit an Saiten und Netzen
 
 **Saltgrass Downs** · rund 104 × 76 km · [Landesblatt](../AVERETH_WELTERWEITERUNG_PHASE_2/blaetter/sued.md)
 
-[![Fork Marsh](vorschau/fork.png)](karten/fork.png)
+[![Fork Marsh](vorschau/fork.png)](karten/fork.svg)
 
-[Großansicht](karten/fork.png) · [Bearbeitbare Grafik](karten/fork.svg)
+[Großansicht](karten/fork.svg) · [Bearbeitbare Grafik](karten/fork.svg)
 
 Auf Ebene 2 liegen hier bereits Twin Sills, Thirteenth Gate, Shell Willow. Übernommen sind auch die Verläufe von Speicherweg, Deichkrone.
 

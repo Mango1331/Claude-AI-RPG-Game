@@ -1,3 +1,5 @@
 # Vollständiger erfolgreicher Nachtest am Türpfosten
 
 GPT-5.4-mini erzeugt in der echten erneuten M38-Extraktion beide kanonischen Slotgegner auf SHORT. Kein Eintritt und kein Kampf durch die Sichtung. Auf die unveränderte Spielerfrage nach dem Messerträger fällt dessen HP auf null, MP von 41 auf 25, 200 XP werden gebucht. Der zweite Goblin bleibt lebendig. Die Quelle der bis M37 angepassten Orts- und Erinnerungseinträge ist wie bei J ausdrücklich der Offline-Architekturreplay. [Eingaben, Saves und Providerdaten](SOURCE_MANIFEST.json)
+
+> **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 20 Dateien (0.5 MiB; `*.gz`, `*.json.gz`, `*.jsonl.gz`, `*.log.gz`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../../recherche/AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

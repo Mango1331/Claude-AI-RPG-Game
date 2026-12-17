@@ -15,4 +15,6 @@ Im dritten Zug wählte Alaric die Weiterreise mit Wren; die verdächtigen Spuren
 
 OpenRouter meldete für die 10 physischen Requests ({'planner': 3, 'narrator': 3, 'extractor': 4}) 132125 Input- und 3807 Outputtokens, darunter 94016 Cache- und 792 Reasoningtokens. Gesamtkosten 0.0044874309 USD. Alle 3 gespeicherten Eingaben wurden verifiziert und neu geladen.
 
-[Originale, Modellroute und SHA-256](SOURCE_MANIFEST.md) · [Einzelne Buchungen und Ablehnungen](zugauswertung.json.gz)
+[Originale, Modellroute und SHA-256](SOURCE_MANIFEST.md) · [Einzelne Buchungen und Ablehnungen](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/testrun_10b/openrouter-20261124-kontinuitaet-zusatz-wren-210/zugauswertung.json.gz)
+
+> **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 7 Dateien (0.6 MiB; `*.jsonl.gz`, `*.json.gz`, `*.log.gz`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../../recherche/AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

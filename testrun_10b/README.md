@@ -55,3 +55,5 @@ Neue Originale (Chat-JSONL, Eventexport, ST-Log, Feedback, ggf. Screenshots) im 
 [Runarchiv](archiv/README.md) · [Vollständiger vorheriger Runindex](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/383a19d464f20c25dd07a2bf338735b6b9607f98/testrun_10b/README.md) · [Projektstand](../03_AKTUELLER_PROJEKTSTAND.md). Originalpfade, Prüfsummen und Elternpräfixe bleiben unverändert.
 
 [Vorige ausführliche Fassung](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/430ea2675131a1f3701dfa5ee8a94c8bab02fd2a/testrun_10b/README.md).
+
+> **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 3 Dateien (0.0 MiB; `*.md`, `*.py`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../recherche/AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

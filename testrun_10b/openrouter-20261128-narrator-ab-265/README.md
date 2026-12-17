@@ -10,3 +10,5 @@ Beide Varianten liefen mit Engine `.265` auf SillyTavern 1.19 über OpenRouter, 
 * `MANIFEST.json` enthält Produkt- und Quellencommit, den abgerechneten Gesamtbetrag sowie SHA-256 für jedes Armarchiv und jede darin liegende Datei. `python verify.py` prüft die Daten ohne Entpacken auf die Festplatte, einschließlich Startgleichheit, Vertragsvorkommen, Paarvergleich der tatsächlich gesendeten Narratorrequests und Kostenreservierungen. `sha256sum -c SHA256SUMS` prüft zusätzlich die losen Dateien des Runordners.
 
 [User17-Quellen](../user-20261128-051828-263/README.md) · [User15-Quellen](../user-20261126-085419-218/README.md) · [Natürliche Ford- und Bank-Läufe](../openrouter-20261128-ortsidentitaet-264/README.md)
+
+> **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 30 Dateien (7.1 MiB; `*.tar.gz`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../../recherche/AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

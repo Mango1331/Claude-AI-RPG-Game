@@ -1,6 +1,6 @@
 # Lebendige Welt · Übernahme .295
 
-[Installation](INSTALLATION.md) · [ST-Paket](Avereth-295-ST.zip) · [Jagdgründe](07_JAGDGRUENDE.md) · [Dungeons](08_DUNGEONS.md) · [Fachplan](05_FACHPLAN.md) · [Gegenreview](README.md)
+[Installation](INSTALLATION.md) · [ST-Paket](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_LEBENDIGE_WELT/Avereth-295-ST.zip) · [Jagdgründe](07_JAGDGRUENDE.md) · [Dungeons](08_DUNGEONS.md) · [Fachplan](05_FACHPLAN.md) · [Gegenreview](README.md)
 
 **A0 · 15.12.2026 · [c7958ede](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/c7958ede8960a07794b1c5d13a6504baf937d4d3) einschließlich Feinschliff I.** Für bestehende Installationen sind neben der Erweiterung auch die Description der Charakterkarte, die Character Lore und das aktive Preset zu aktualisieren. [Prüfergebnisse](abnahme/release.txt) · [Persönliche Spielprobe](#persönliche-spielprobe)
 
@@ -157,7 +157,7 @@ Sowohl der Status als auch die passende Kampferinnerung blieben in allen fünf R
 
 ## Paket und Nachprüfung
 
-Das [Paket für SillyTavern](Avereth-295-ST.zip) umfasst 597 Dateien der Erweiterung, drei Importe, die Anleitung und `SHA256SUMS.txt`. Alle 597 stimmen bytegenau mit dem geprüften Produkt überein. Alle Pfade des .294-Pakets blieben erhalten. Die Prüfliste umfasst alle 601 übrigen Dateien. [Paketbau](labor/paket.py) verwendet die Kartenhülle aus dem Feinschliff-Paket und prüft beim Erzeugen auch die Zuordnung der Importe.
+Das [Paket für SillyTavern](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_LEBENDIGE_WELT/Avereth-295-ST.zip) umfasst 597 Dateien der Erweiterung, drei Importe, die Anleitung und `SHA256SUMS.txt`. Alle 597 stimmen bytegenau mit dem geprüften Produkt überein. Alle Pfade des .294-Pakets blieben erhalten. Die Prüfliste umfasst alle 601 übrigen Dateien. [Paketbau](labor/paket.py) verwendet die Kartenhülle aus dem Feinschliff-Paket und prüft beim Erzeugen auch die Zuordnung der Importe.
 
 SHA-256 des ZIP (103.318.463 Byte)
 

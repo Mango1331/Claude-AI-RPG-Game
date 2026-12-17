@@ -1,9 +1,0 @@
-{
-  fightStates: 102,
-  fightStatesWithAWrongCard: 82,
-  foeCards: 178,
-  cardDistanceDiffersFromCombatHud: 116,
-  foeActuallyNearerThanCardSays: 116,
-  foeActuallyFartherThanCardSays: 0,
-  chatsAffected: 26
-}

@@ -4,11 +4,11 @@
 
 Beim ersten Besuch hängt der nasse Mantel im Copper Kettle. Jahre später kommt dort eine Botin herein, sagt „Die mit den blauen Sohlen sind zurück“ und legt einen zweiten Schlüssel auf den Tisch. Wer die Gruppe sucht, wartet längst auf der anderen Seite der Brücke.
 
-[![Ashbridge nach Jahren](vorschau/heimkehr.png)](karten/heimkehr.png)
+[![Ashbridge nach Jahren](vorschau/heimkehr.png)](karten/heimkehr.svg)
 
 ## Was bleibt, was sich ändert
 
-Der [Stadtentwurf](../AVERETH_WELTERWEITERUNG_PHASE_3/karten/stadt_bild.png) mit sieben Vierteln und der [Reliefbogen](../AVERETH_WELTERWEITERUNG_PHASE_3/karten/umland_bild.png) bleiben die bevorzugten Blätter. Das schwarze Holz, die Lage zum Bruch und die Arbeitsteilung am Fluss tragen auch eine lange Geschichte. Die neue [Tagesansicht](karten/heimkehr.svg) führt die fiktive [Rückkehr](../AVERETH_WELTERWEITERUNG_PHASE_3/karten/stadt_spaet.png) fort. Sie zeigt eine Auswahl vertrauter Ziele. Die Nummern gelten jeweils nur im Blatt. Dachformen stellen Baugruppen dar, aus ihnen entstehen keine belegten Einzeladressen.
+Der [Stadtentwurf](../AVERETH_WELTERWEITERUNG_PHASE_3/karten/stadt_bild.svg) mit sieben Vierteln und der [Reliefbogen](../AVERETH_WELTERWEITERUNG_PHASE_3/karten/umland_bild.svg) bleiben die bevorzugten Blätter. Das schwarze Holz, die Lage zum Bruch und die Arbeitsteilung am Fluss tragen auch eine lange Geschichte. Die neue [Tagesansicht](karten/heimkehr.svg) führt die fiktive [Rückkehr](../AVERETH_WELTERWEITERUNG_PHASE_3/karten/stadt_spaet.svg) fort. Sie zeigt eine Auswahl vertrauter Ziele. Die Nummern gelten jeweils nur im Blatt. Dachformen stellen Baugruppen dar, aus ihnen entstehen keine belegten Einzeladressen.
 
 * **Früh** kennt Alaric nach einer Auskunft fünf Ziele. In der Kammer des Wirts ist kein Platz zum Trocknen einer ganzen Jagdausrüstung. Bei Moth & Needle (A) lässt er später den Mantel flicken. In dieser Geschichte lernt er, dass die Färberin Nera in den Regenwochen gern Gesellschaft hat.
 * **Nach vielen Rückkehren** lädt Nera ihn in ihren Hof (F) ein. Hier färben sie Sohlen mit einem blauen Rand, an dem sich ablesen lässt, wie hoch das Wasser einem Träger gestanden hat. Die Fertigkeit wäre auch eine schöne Geschichte ohne Systembonus. Der Keller (C) bleibt eine Erinnerung an ein Abenteuer, selbst wenn man kaum noch hinuntergeht.
@@ -19,9 +19,9 @@ Der [Stadtentwurf](../AVERETH_WELTERWEITERUNG_PHASE_3/karten/stadt_bild.png) mit
 
 ## Wissen im Feld
 
-[![Fährten in der Mark](vorschau/feldbuch.png)](karten/feldbuch.png)
+[![Fährten in der Mark](vorschau/feldbuch.png)](karten/feldbuch.svg)
 
-Im [Feldbuch](karten/feldbuch.svg) sah die Reisegruppe bei den nördlichen Wiesen Rehe. Am südlichen Kalk lernte sie den Ruf der Felskrähen kennen. Nur diese beiden Einträge des [vollständigen Fährtenblatts](../AVERETH_WELTERWEITERUNG_PHASE_3/karten/umland_plan.png) erscheinen hier. Die freie Stelle im Wald verrät nichts über andere Arten. Ein Gespräch könnte später eine grobe Angabe über einen Lebensraum rechtfertigen, ein Fund eine genauere Spur. Beides bleibt vergangenes Wissen. Heute kann der Hang leer sein. Keine Jagdgarantie, Ortung, Sperre oder Silhouette eines unbekannten Ziels. Als Sonderansicht nur dort sinnvoll, wo mehrere eigene Beobachtungen zusammen eine lesbare Geschichte ergeben.
+Im [Feldbuch](karten/feldbuch.svg) sah die Reisegruppe bei den nördlichen Wiesen Rehe. Am südlichen Kalk lernte sie den Ruf der Felskrähen kennen. Nur diese beiden Einträge des [vollständigen Fährtenblatts](../AVERETH_WELTERWEITERUNG_PHASE_3/karten/umland_plan.svg) erscheinen hier. Die freie Stelle im Wald verrät nichts über andere Arten. Ein Gespräch könnte später eine grobe Angabe über einen Lebensraum rechtfertigen, ein Fund eine genauere Spur. Beides bleibt vergangenes Wissen. Heute kann der Hang leer sein. Keine Jagdgarantie, Ortung, Sperre oder Silhouette eines unbekannten Ziels. Als Sonderansicht nur dort sinnvoll, wo mehrere eigene Beobachtungen zusammen eine lesbare Geschichte ergeben.
 
 ## Werdegang und Karte
 

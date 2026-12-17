@@ -1,7 +1,7 @@
 # Run .91 – Sols Gegenprüfung und technische Nachprüfung
 
 **Lauf:** `20261025-232041Z-current_test` · **Build:** `4.3.0-c.6.6.91` · Produkt-SHA `b55a897af686cb165f5812e4f0dd4287288565ff`  
-**Original:** [`20261025-232041Z-current_test.zip`](./20261025-232041Z-current_test.zip) · 9.200.287 Bytes · SHA-256 `3202d7de4bb80178abb9e249d7f14ca3d80f4558433537b07a2ee23359683ad0` · Git-Blob `9b6fb2e61fb95b0802b904f7a687f195aa487280`. Original wurde im lokalen Container nochmals mit `ZipFile.testzip()`, SHA-256 und `git hash-object` geprüft; GitHub-Dateigröße und Blob-SHA stimmen überein.
+**Original:** [`20261025-232041Z-current_test.zip`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/testrun_10b/archiv/20261025-232041Z-current_test/20261025-232041Z-current_test.zip) · 9.200.287 Bytes · SHA-256 `3202d7de4bb80178abb9e249d7f14ca3d80f4558433537b07a2ee23359683ad0` · Git-Blob `9b6fb2e61fb95b0802b904f7a687f195aa487280`. Original wurde im lokalen Container nochmals mit `ZipFile.testzip()`, SHA-256 und `git hash-object` geprüft; GitHub-Dateigröße und Blob-SHA stimmen überein.
 
 **Herkunft:** Fachliches Gegenreview von Sol, vom Nutzer nach [`REVIEW.md`](REVIEW.md) übermittelt. ChatGPT hat die markierten Original-LLM-Antworten und einschlägigen Produktcodepfade unabhängig **statisch** gegengeprüft, jedoch **keinen Node-Test oder simulierten Replay** dieser Fehler selbst ausgeführt. Sol berichtet seinerseits Original-Replay und technische Sonden; deren genaue Testprotokolle liegen mit dieser Nachricht nicht als separates Artefakt vor. **Keine Produktimplementierung und keine Freigabe hierzu.**
 

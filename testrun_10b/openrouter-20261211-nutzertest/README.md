@@ -70,3 +70,5 @@ Markdown und Bilder nicht.
 Unterbrechungen (alle Klasse 6) und Datenlücken: Abschlussbericht, Abschnitt 10.
 
 Prüfsummen aller Dateien stehen in `MANIFEST.sha256`.
+
+> **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 422 Dateien (43.9 MiB; `*.jsonl.xz`, `*.log.xz`, `*.png`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../../recherche/AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

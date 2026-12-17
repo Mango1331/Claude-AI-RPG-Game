@@ -1,3 +1,5 @@
 # Benannter Dungeoneintritt im Modellnachtest
 
 Der exakte gespeicherte Stand nach Lauf E, Zug 6, und derselbe Eintrittswunsch wie im fehlgeschlagenen E7. Der neue Planner wählt den richtigen Dungeon. Die Engine bucht die erste Sektion, Verbindung und Dungeonfortschritt. Im Innern beschreibt N zwei weitere Goblins in der Galerie. X meldet sie als Blick über die Schwelle mit paraphrasierten Belegen. Die Außenbeobachtungsregel weist diesen separaten Vorgang zurück. Folgeschritt und Gegnerzustände stehen im Weltabbild des zweiten Zugs. Diese Sichtung innerhalb eines bereits betretenen Dungeons ist ein eigener offener Befund. [Archiv](SOURCE_MANIFEST.json)
+
+> **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 18 Dateien (0.5 MiB; `*.gz`, `*.jsonl.gz`, `*.json.gz`, `*.log.gz`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../../recherche/AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

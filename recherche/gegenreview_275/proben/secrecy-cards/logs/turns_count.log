@@ -1,8 +1,0 @@
-{
-  pairs: 1617,
-  turnsWithRefusedArrival: 58,
-  turnsWithRefusedGameStep: 46,
-  refusedGameSteps: 70,
-  turnsWithEither: 99,
-  ofThoseCardHasNoWarningChipAtAll: 92
-}

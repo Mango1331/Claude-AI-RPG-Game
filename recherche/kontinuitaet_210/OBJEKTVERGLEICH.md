@@ -45,7 +45,7 @@ Die P-/X-Verträge verlangen bei Leihe und Rückgabe die vorhandene ID und den T
 | B8/M19–20: erlaubte Bretter aus Martas Stapel erstmals nehmen | Der katalogisch neue Gegenstand entsteht mit TAKE und `taken:true`. Das X meldet hier keine gesonderte `object.new`. Die Bretter sind bei Alaric. | Belegter Positivfall für das bestehende TAKE-Verfahren. |
 | B9/M21–22: die Bretter mit Ottys Hammer am Tisch befestigen | P liefert `craft` mit `material:null`. X meldet keinen verwertbaren Abgang der Bretter. Im Eventlog bleiben sie beim PC. | Die sichtbare Reparatur ist keine nachgewiesene Materialbuchung. Weder Brettzahl noch Verbrauch des fremden Werkzeugs dürfen aus dem erfolgreichen Handwerk geraten werden. |
 
-[Originalchat B](../../testrun_10b/openrouter-20261124-trust-b-208/original-chat.jsonl.gz) · [Originalchat C](../../testrun_10b/openrouter-20261124-trust-c-208/original-chat.jsonl.gz) · [Objektcommit mit Quellcode und Originalfixtures](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/81f1f79a6dc83c9babe116a34449efbddd33915e)
+[Originalchat B](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/testrun_10b/openrouter-20261124-trust-b-208/original-chat.jsonl.gz) · [Originalchat C](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/testrun_10b/openrouter-20261124-trust-c-208/original-chat.jsonl.gz) · [Objektcommit mit Quellcode und Originalfixtures](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/81f1f79a6dc83c9babe116a34449efbddd33915e)
 
 ## Ausgeschlossene Variante und Nachspiel
 

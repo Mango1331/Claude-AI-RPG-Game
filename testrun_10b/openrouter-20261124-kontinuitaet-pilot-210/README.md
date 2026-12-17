@@ -12,7 +12,7 @@ Alaric begann auf dem Halloran-Hof während eines Regenschauers. Der Farmarbeite
 
 ## Neue Eingaben
 
-Die sichtbare Erzählung, die feste Vorababsicht, die Buchungen beider Nachrichtenseiten und der verifizierte Endzustand stehen nebeneinander in der [Zugauswertung](zugauswertung.json.gz). Die Ortsangaben in der Tabelle sind gespeicherte Bewegungsereignisse. Physische Aufrufe einschliesslich Repairs sind dem betreffenden Spielerentschluss zugerechnet.
+Die sichtbare Erzählung, die feste Vorababsicht, die Buchungen beider Nachrichtenseiten und der verifizierte Endzustand stehen nebeneinander in der [Zugauswertung](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/testrun_10b/openrouter-20261124-kontinuitaet-pilot-210/zugauswertung.json.gz). Die Ortsangaben in der Tabelle sind gespeicherte Bewegungsereignisse. Physische Aufrufe einschliesslich Repairs sind dem betreffenden Spielerentschluss zugerechnet.
 
 | Zug | Tatsächliche Eingabe | Gebuchte Ankunft | Ablehnungsregeln im Narratorslot | Requests | Sichere Eingabe (s) |
 |---:|---|---|---|---:|---:|
@@ -31,3 +31,5 @@ Engine `0b713579c146167e83f992af6a7a5d0fb212292e`, SillyTavern 1.19.0 bei `7e866
 Der Median über 7 beobachtete sichtbare erste Sätze beträgt 9.90 s. Die sichere Eingabe nach Speichern/Read-back lag im Median über 7 Narrationszüge bei 46.52 s. Eine zusätzliche Prüf-Neuladung nach der Freigabe wird zeitlich separat erfasst. Vollständige Verteilungen stehen in [Messwerten](messwerte.json) und [Browserzeiten](browserzeiten.json). Die erzählerischen Verläufe und Antwortlängen unterscheiden sich. Geschwindigkeit ist damit beschreibbar; eine kausale Beschleunigung benötigt kontrollierte Paare.
 
 [Originale und SHA-256](SOURCE_MANIFEST.md) · [Begrenzung, Originalpräfixe und Wiederholung](../../recherche/kontinuitaet_209_naturtest/VERSUCHSPROTOKOLL.md)
+
+> **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 7 Dateien (1.1 MiB; `*.jsonl.gz`, `*.json.gz`, `*.log.gz`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../../recherche/AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

@@ -44,3 +44,5 @@ Zuordnung der Kennungen: R1/R2 = A, R3/R4 = B, R5/R6 = C (Seeds 285/286).
 **Prüfsummen:** `MANIFEST.sha256` (SHA-256 jeder Datei dieses Ordners außer README und Manifest).
 
 Kein API-Schlüssel und keine persönlichen Daten sind enthalten. Der Runner erhielt nur einen Platzhalterschlüssel; der reale Schlüssel wurde ausschließlich vom Netzwerkproxy der Arbeitsumgebung eingesetzt. Geheimnis-Scan des Runners je Lauf: sauber; zusätzliche Suche nach Schlüssel- und E-Mail-Mustern: 0 Treffer.
+
+> **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 25 Dateien (15.1 MiB; `*.jsonl.gz`, `*.log`, `*.jsonl`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../../recherche/AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

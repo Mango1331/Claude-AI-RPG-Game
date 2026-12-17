@@ -16,7 +16,7 @@ Die Mauern aus dem östlichen Bruch folgen den trockenen Rändern. An den Kaien 
 
 ## Sieben Viertel
 
-Die Zahlen beziehen sich hier auf die [volle Autorenkarte](karten/stadt_bild.png). Die Stadt ist ein Entwurf. Die Zuordnung zu Quellen steht in der [Werkstatt](04_WERKSTATT.md).
+Die Zahlen beziehen sich hier auf die [volle Autorenkarte](karten/stadt_bild.svg). Die Stadt ist ein Entwurf. Die Zuordnung zu Quellen steht in der [Werkstatt](04_WERKSTATT.md).
 
 | Viertel | Feste Anker im Entwurf | Was sich im Alltag lohnt |
 |---|---|---|

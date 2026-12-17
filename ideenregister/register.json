@@ -10254,14 +10254,14 @@
    "id": "HANDEL-01",
    "domaene": "HANDEL",
    "titel": "Engine-Shops mit Katalog als Alternativentwurf; Standardsortiment",
-   "status": "nicht umgesetzt",
+   "status": "teilweise",
    "entscheidung": {
     "stand": "zurückgestellt",
     "durch": "Kanon",
-    "hinweis": "Kanon §2: separat zu entscheidender Alternativentwurf"
+    "hinweis": "Kanon §2: separat zu entscheidender Alternativentwurf; Kernteile durch die Handelsarchitektur .303/.304 abgedeckt (Dokumentationskonsolidierung 17.12.2026)."
    },
-   "besitzstand": "",
-   "rest": "Designfragen D1–D6 des Fachplans; Alternativentwurf mit sechs offenen Designentscheidungen; Lootankauf, endliche Lager",
+   "besitzstand": "Seit .303/.304 (ENT-504, ENT-507): bindender Engine-Preis für geregelte Ware, ein gemeinsames Angebotsbuch je Händler für Planner, Erzähler und UI, Ankauf zur Engine-Zeile für jeden Käufer, `ample` statt Nachschub. Kein eigener Katalog-Shop als Alternativentwurf.",
+   "rest": "Vollständiger Engine-Katalog-Shop mit Standardsortiment als Alternativentwurf; endliche Lager; Designfragen D1–D6 des Fachplans nicht gegen .304 abgeglichen.",
    "bedingung": "ausdrücklich zurückgestellt (Review .207, Kanon §2); belegte Handelsreibung",
    "leitplanke": "nie als Fallback für ungültige Belege (ENT-36); kein Fallback für ungültige Extraktion, keine zwei Preisquellen",
    "einwaende": [
@@ -10273,7 +10273,9 @@
    "siehe": [
     "ENT-36",
     "HANDEL-06",
-    "ENT-368"
+    "ENT-368",
+    "ENT-504",
+    "ENT-507"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -10320,6 +10322,10 @@
     [
      "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
      "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
+    ],
+    [
+     "Handelsarchitektur · Umsetzung Stufe 3 (.304)",
+     "recherche/AVERETH_HANDELSARCHITEKTUR/16_UMSETZUNG_STUFE_3.md"
     ]
    ],
    "quellen_d": "Q1, Board-/Offer-Plan B, U08 Z11",
@@ -10649,7 +10655,7 @@
     "hinweis": "Stabilisierung .185: Z4/Z5 bewusst zurückgestellt; E-2 „nur bedingt ja“"
    },
    "besitzstand": "P1f: begrenzte Reparaturanweisung nach leerer Planner-Antwort (.187) OR282-A01/B01: kanonische Registrierungsgebühr aus seinen Worten: der eigene Zweck des Befehls darf direkt hinter dem Geld stehen, die Empfängerquote wird auch außerhalb des Geldsatzes in derselben Nachricht gesucht; Frage, fremdes Zitat, falscher Betrag zahlen weiter nichts. (Produkt 825860c6; unabhängiger GPT-Gegenreview §15 bestätigt, OR282-Restabschluss §17 auf 8e94fc35)",
-   "rest": "Belegpaket; Rabattsperre fällt heute durch übereinstimmendes agreed_cp; Status P1a–e/P1g und P9 nach .183 nicht dokumentiert",
+   "rest": "Weitgehend abgelöst: seit .304 bindet der Engine-Preis, ein erzählter Nachlass ändert ihn nicht (ENT-505), und die Zustimmung prüft das Angebotsbuch ohne Wortlisten (ENT-507). Einzelabgleich P1a–e/P1g und P9 gegen .304 nicht dokumentiert.",
    "bedingung": "nur bei Handelsreibung in User21",
    "leitplanke": "",
    "einwaende": [],
@@ -10663,7 +10669,9 @@
     "ENT-359",
     "ENT-360",
     "ENT-361",
-    "ENT-365"
+    "ENT-365",
+    "ENT-505",
+    "ENT-507"
    ],
    "klassifikation": "INV „ungeklärt“, HIS „zurückgestellt, nicht umgesetzt“. Quelle REVIEW_STABILIZATION_185 („bewusst zurückgestellten Z4/Z5“) und unveränderter Code (trade.js:123–124): Entscheidung zurückgestellt; da P1f als Reparaturanweisung in .187 umgesetzt ist, Umsetzung „teilweise“.",
    "kennungen": [
@@ -10711,6 +10719,10 @@
     [
      "Unabhängiger OR282-Codegegenreview und Abschluss (§15–§17)",
      "recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#17-unabhängige-gpt-restabnahme-c01"
+    ],
+    [
+     "Handelsarchitektur · Umsetzung Stufe 3 (.304)",
+     "recherche/AVERETH_HANDELSARCHITEKTUR/16_UMSETZUNG_STUFE_3.md"
     ]
    ],
    "beobachtung": "Wirtschaftsreview B2–B5/B16/U1–U4/U6: typisierte + konkrete Evidenz, ausdrückliche Preisgrenze nicht verlieren, Anrede/Rabattkommentar nur eng korrigieren. Erfundene oder doppelte Zahlungen, unbestätigte Preisänderungen weiterhin ablehnen. Keine neue Wortliste oder pauschale Felderfreigabe. .281 (Etappe 5): U4 behoben (dreiwertige Preisgrenzenevidenz; eine unbelegte Grenze ist keine Vorabzustimmung und nie any_price; Untergrenze beim Verkauf); exakter Münzleser (ENT-359)."
@@ -13036,15 +13048,15 @@
    "id": "TECH-03",
    "domaene": "TECH",
    "titel": "Altpfad-Rückbau (Ruleset 1, V3/V4-A, Pfad A, Privatquest-Reste) und Entflechtung world.js",
-   "status": "nicht umgesetzt",
+   "status": "teilweise",
    "entscheidung": {
-    "stand": "zurückgestellt",
-    "durch": "Roadmap",
-    "hinweis": "nach Nutzungskarte; seit 30.11. neu abzuwägen"
+    "stand": "beschlossen",
+    "durch": "Nutzer (Auftrag Codekonsolidierung Phase 1, .305)",
+    "hinweis": "Altpfad-Rückbau in .305 umgesetzt; Entflechtung von world.js und restliche Altstrukturen als Phase 2 offen, nicht beauftragt."
    },
-   "besitzstand": "",
-   "rest": "192 Ruleset-Weichen in 28 Dateien; vom C-Pfad mitbenutzte Altmodule; Testfixtures; 181 Ruleset-Weichen (41 Altpfade), Altklassen-Content, 78/356 Testdateien berühren Altpfade",
-   "bedingung": "Nutzungsinventar; durch Spielstandsentscheidung 30.11. neu bewertbar",
+   "besitzstand": ".305 (A0 004374b8): Runtime V3, Pfad A/Interpreter, Altkontextplan, Ruleset 1, private Quests und Alt-Save-Pfade entfernt; einziges Protokoll V4 · Pfad C · Ruleset 2; Chats vor 4.3.0-c.6.6.305 werden mit Begründung abgewiesen.",
+   "rest": "Entflechtung von world.js (applyWorld, etwa 5.350 Zeilen; Befund Z-03, Problemliste .298 AP-32); c-Flag, Vertrag v1, Alt-Räume und ruleset-geschlüsselte Contentdaten (Phase 2 der Codekonsolidierung).",
+   "bedingung": "Phase 2 erst nach gesondertem Nutzerauftrag.",
    "leitplanke": "gemeinsam genutzte Funktionen nicht als Legacy entfernen (Kanon §0); gemeinsam genutzte Pfade (Delivery/Escort) nicht entfernen; Mechaniktests erhalten",
    "einwaende": [],
    "spielerwunsch": "",
@@ -13102,6 +13114,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ],
+    [
+     "Codekonsolidierung Phase 1 · Umsetzung (.305)",
+     "recherche/AVERETH_CODEKONSOLIDIERUNG/05_UMSETZUNG_PHASE_1.md"
+    ],
+    [
+     "Codekonsolidierung · Befunde (Z-03 world.js)",
+     "recherche/AVERETH_CODEKONSOLIDIERUNG/02_BEFUNDE.md"
     ]
    ],
    "quellen_d": "T3, B2/E, B261",
@@ -15709,6 +15729,47 @@
    ]
   },
   {
+   "id": "QUEST-19",
+   "domaene": "QUEST",
+   "titel": "Kreative Questwelt: 150 Auftrags- und Abenteuerideen und 132 F/E-Aufträge (Sammeleintrag)",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "gewünscht",
+    "durch": "Nutzer (Diskussion 15.12.2026, Richtung „Abenteuer statt Besichtigung“)",
+    "hinweis": "Kreative Ideensammlung auf Weltstand .295; keine Auswahl oder Umsetzung beschlossen."
+   },
+   "besitzstand": "",
+   "rest": "Mehrstufige Abenteuer, vorgefertigte besondere Questgeschichten, regionale Geschichten und die Behandlung bereits angenommener Räumungsverträge über einen fremden Clear oder Reset hinaus (Diskussion §2.2) sind offen. Das lokale Brett mit zehn Familien (ENT-494) deckt die Grundrichtung ab.",
+   "bedingung": "Auswahl einzelner Ideen erst in einem gesonderten Questauftrag.",
+   "leitplanke": "Keine Pflichtquests; RECOVER nicht ungefragt reaktivieren; mechanische Autorität, Quittungen und Doppelzahlungsschutz bleiben.",
+   "einwaende": [],
+   "spielerwunsch": "Interessantere Ziele, kleine Geschichten und spielerische Entscheidungen statt Hinlaufen, Anschauen, Zurückgehen.",
+   "forschung": "D",
+   "codebelege": [],
+   "siehe": [
+    "ENT-494"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Kreative Questwelt · Karte der Heimwege",
+     "recherche/AVERETH_KREATIVE_QUESTWELT/README.md"
+    ],
+    [
+     "Kreative Questwelt II · Leben eines Abenteurers",
+     "recherche/AVERETH_KREATIVE_QUESTWELT/II_ABENTEURERLEBEN/README.md"
+    ],
+    [
+     "Diskussion Welterweiterung · Quests",
+     "recherche/DISKUSSION_USER_GPT_WELTERWEITERUNG_QUESTS_WELTKARTE_20261215.md#2-quests--derzeitiger-leitgedanke-des-nutzers"
+    ]
+   ],
+   "quellen_d": "",
+   "beobachtung": ""
+  },
+  {
    "id": "HANDEL-12",
    "domaene": "HANDEL",
    "titel": "Bedingte Formulierungen im Handel machen ein klares Geschäft unverbindlich (COND-01/FIN-UNV)",
@@ -16609,6 +16670,41 @@
      "recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md"
     ]
    ]
+  },
+  {
+   "id": "UI-32",
+   "domaene": "UI",
+   "titel": "UX-Ideenkatalog .289: fünf Gesamtvisionen und UX-01–UX-126 (Sammeleintrag)",
+   "status": "ungeklärt",
+   "entscheidung": {
+    "stand": "vorgeschlagen",
+    "durch": "Claude (UI/UX-Designforschung, 14.12.2026)",
+    "hinweis": "Ausdrücklich nicht freigegebene Forschungs- und Designideen; keine Einzelentscheidung."
+   },
+   "besitzstand": "",
+   "rest": "Einzelabgleich der 126 Ideen gegen UI-Experiment III/IV, Feinschliff I und die Spielbühne .301 nicht erfolgt; Teile sind dort bereits umgesetzt.",
+   "bedingung": "Nur als Ideenquelle bei künftigen UI-Aufträgen; Auswahl durch Nutzer.",
+   "leitplanke": "Kanon und UI-Masterplan bleiben maßgeblich; keine 126 Einzeleinträge.",
+   "einwaende": [],
+   "spielerwunsch": "",
+   "forschung": "A",
+   "codebelege": [],
+   "siehe": [],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "UI/UX-Designforschung · Gesamtvisionen",
+     "recherche/AVERETH_UI_UX_DESIGNFORSCHUNG_CLAUDE.md#b-fünf-gesamtvisionen"
+    ],
+    [
+     "UI/UX-Designforschung · Sammlung einzelner Ideen",
+     "recherche/AVERETH_UI_UX_DESIGNFORSCHUNG_CLAUDE.md#c-sammlung-einzelner-ideen"
+    ]
+   ],
+   "quellen_d": "",
+   "beobachtung": ""
   },
   {
    "id": "WELT-33",

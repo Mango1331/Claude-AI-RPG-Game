@@ -12,7 +12,7 @@ Wegweiser zu Berichten, nicht zweite Statusdatei. Aktuelle Arbeiten und Freigabe
 - **Codekonsolidierung auf A0 .304 · 17.12.2026** · [Bestandsaufnahme überflüssigen, doppelten und überkomplizierten Codes mit Umsetzungspaketen P0–P14](AVERETH_CODEKONSOLIDIERUNG/README.md) · [176 Befunde](AVERETH_CODEKONSOLIDIERUNG/02_BEFUNDE.md) · [Modulübersicht](AVERETH_CODEKONSOLIDIERUNG/03_MODULUEBERSICHT.md). Reine Analyse, keine Produktbeauftragung; Detailprüfung im [GPT-Gegenreview](AVERETH_CODEKONSOLIDIERUNG/04_GPT_GEGENREVIEW.md). **Phase 1 umgesetzt (.305):** [Umsetzungsbericht](AVERETH_CODEKONSOLIDIERUNG/05_UMSETZUNG_PHASE_1.md) · [GPT-Gegenreview](AVERETH_CODEKONSOLIDIERUNG/06_GPT_GEGENREVIEW_PHASE_1.md) · [Nachtrag GK305-01](AVERETH_CODEKONSOLIDIERUNG/07_NACHTRAG_GK305.md), A0 `004374b8`.
 - **Gesamtarchitektur .298** · [Bericht und Abschlussproblemliste](AVERETH_GESAMTARCHITEKTUR_298_CLAUDE/ABSCHLIESSENDE_PROBLEMLISTE.md) · [Korrekturpatch .300](AVERETH_KORREKTURPATCH_300/README.md).
 
-- **Ausrüstungsforschung auf A0 .302 · 16.12.2026** · [Vier Konzepte, Kataloge und Sichtung](AVERETH_AUSRUESTUNGSFORSCHUNG/README.md) · [Offline-Paket](AVERETH_AUSRUESTUNGSFORSCHUNG/Avereth-Ruestkammer.zip) · [Gegenreview und Nutzerfreigabe der Designrichtung](AVERETH_AUSRUESTUNGSFORSCHUNG/08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md) · PROG-15, ENT-495–498. Keine Produktbeauftragung.
+- **Ausrüstungsforschung auf A0 .302 · 16.12.2026** · [Vier Konzepte, Kataloge und Sichtung](AVERETH_AUSRUESTUNGSFORSCHUNG/README.md) · [Offline-Paket](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/Avereth-Ruestkammer.zip) · [Gegenreview und Nutzerfreigabe der Designrichtung](AVERETH_AUSRUESTUNGSFORSCHUNG/08_GEGENREVIEW_UND_ENTSCHEIDUNGEN.md) · PROG-15, ENT-495–498. Keine Produktbeauftragung.
 - **A0 .298 · 16.12.2026** · [Gildenbrett Q07/Q08](AVERETH_QUESTFORSCHUNG/14_REVIEW_298.md) · [Testspieler und Abnahme](AVERETH_TESTKONSOLIDIERUNG/11_VORBEREITUNG_II_B.md) · [Pilotvorschlag II-B](AVERETH_TESTKONSOLIDIERUNG/12_PILOTPLAN_II_B.md)
 - **A0 .297 · 16.12.2026** · [Questfamilien und W1–W5](AVERETH_QUESTFORSCHUNG/13_QUESTFAMILIEN_F_E.md) · [Questtests I-B](AVERETH_TESTKONSOLIDIERUNG/09_PHASE_I_B.md) · [Integration der Testprofile II-A](AVERETH_TESTKONSOLIDIERUNG/10_PHASE_II_A.md) · [Fachplan](AVERETH_QUESTFORSCHUNG/09_FACHPLAN_QUESTARCHITEKTUR.md)
 - **Questforschung · historischer Entwurf auf .295 (15.12.2026; Umsetzung siehe .296–.298)** · [Bericht und Entscheidungsvorlage](AVERETH_QUESTFORSCHUNG/README.md) · [Entscheidungen](AVERETH_QUESTFORSCHUNG/06_EMPFEHLUNG_UND_ENTSCHEIDUNGEN.md) · [Vereinfachung](AVERETH_QUESTFORSCHUNG/07_VEREINFACHUNG.md) · [Schlankes Brett](AVERETH_QUESTFORSCHUNG/Schlankes-Brett.html) · [Ausbau-Prototyp .292](AVERETH_QUESTFORSCHUNG/Gildenbrett.html)
@@ -22,6 +22,25 @@ Wegweiser zu Berichten, nicht zweite Statusdatei. Aktuelle Arbeiten und Freigabe
 
 - P03 · [Fachplan, Gegenreview und Nutzerentscheidungen](AVERETH_P03_KAMPFGEOMETRIE_FACHPLAN.md) · [Umsetzung, Restkorrekturen, GPT-GO und Schnittstelle .290](AVERETH_P03_KAMPFGEOMETRIE_UMSETZUNG_UND_ABNAHME.md).
 - Übernommene .289 · [User31-Mini-Patch](../testrun_10b/user-20261214-061727-289/MINIPATCH_UMSETZUNG_UND_ABNAHME.md) · [GPT-GO](../testrun_10b/user-20261214-061727-289/GPT_MINIPATCH_REVIEW.md).
+
+## Thematischer Zugang (Bibliothek)
+
+Logischer Index ohne Verschieben: Die Ordner bleiben an ihrem Ort. Den Umsetzungsstand nennt allein das [Register](../ideenregister/REGISTER.md). Codeangaben in Berichten vor .305 sind historisch (Runtime V3, Pfad A).
+
+| Thema | Einstieg |
+|---|---|
+| Ausrüstung, Handwerk | [Ausrüstungsforschung](AVERETH_AUSRUESTUNGSFORSCHUNG/README.md) · [Monsterdesign](MONSTERDESIGN_ANALYSE_20261028.md) |
+| Kampf, NPC-Kampf-KI, Feldschlachten | [Kampfarchitektur](AVERETH_HYBRIDE_KAMPFARCHITEKTUR/README.md) · [Kampf und Dungeons](AVERETH_LEBENDIGE_WELT/01_KAMPF_UND_DUNGEONS.md) · [Feldschlachten](DISKUSSION_USER_GPT_FELDSCHLACHTEN_20261217.md) |
+| Höhere Ränge D–S | [Forschung J](AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md) · [Fachplan E](AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md) · [E-Fachentscheidungen](AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md) · [Simulator v2](AVERETH_277_FACHPLAN_E_SIMULATOR_V2_KALIBRIERUNG.md) |
+| Wirtschaft, Handel | [Handelsarchitektur](AVERETH_HANDELSARCHITEKTUR/README.md) · [Handel .291](AVERETH_HANDEL_291/PRUEFBERICHT.md) |
+| Weltentwicklung, Politik, PULSE | [Fachplan B](AVERETH_FACHPLAN_B_WELT_UND_PULSE.md) · [Fachplan I](AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md) · [Welt-PULSE](DISKUSSION_USER_GPT_WELTPULSE_POLITIK_20261215.md) · [Atlas](AVERETH_ATLAS/UEBERNAHME.md) |
+| Dungeons, Quests | [Questforschung](AVERETH_QUESTFORSCHUNG/README.md) · [Kreative Questwelt](AVERETH_KREATIVE_QUESTWELT/README.md) · [Fachplan D](AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md) · [Fachplan G](AVERETH_FACHPLAN_G_SPIELVIELFALT_UND_WELTANKER.md) |
+| NPC, Beziehungen | [Fachplan C](AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md) |
+| Modelle und Kontext | [Kontext- und Modellarchitektur](AVERETH_KONTEXT_MODELLARCHITEKTUR/07_FORTSETZUNG.md) · [Fachplan F](AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md) · [AI-RPG-Recherche](AI_RPG_RECHERCHE_20261028.md) |
+| UI, Bühne, Animation | [Spielbühne .301](AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md) · [UX-Katalog](AVERETH_UI_UX_DESIGNFORSCHUNG_CLAUDE.md) · [Codex-Labor](AVERETH_UI_UX_LABOR_CODEX/README.md) · [Medienindex](MEDIENINDEX.md) |
+| Audiovisuell | [Fachplan IMM](AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md) |
+| Test, Qualität, Code | [Testarchitektur 2.0](AVERETH_TESTARCHITEKTUR_2/README.md) · [Codekonsolidierung](AVERETH_CODEKONSOLIDIERUNG/README.md) · [Problemliste .298](AVERETH_GESAMTARCHITEKTUR_298_CLAUDE/ABSCHLIESSENDE_PROBLEMLISTE.md) |
+| Dokumentation | [Konsolidierung 17.12.2026](AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/README.md) · [entfernte Rohdaten](AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv) |
 
 ## Karten, Spielbühne und visuelle Entwicklung
 
@@ -58,7 +77,7 @@ Nur teilweise umgesetzte bzw. zurückgestellte Pakete; kein automatischer Auftra
 | B · Welt/PULSE | [Fachplan B](AVERETH_FACHPLAN_B_WELT_UND_PULSE.md) |
 | C · NPC/Beziehungen | [Fachplan C](AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md) |
 | User-GPT-Diskussion · nächste Welterweiterung (15.12.2026, unverbindlich) | [UI-Phase 1, parallele Arbeit, Questvielfalt, Dungeonzyklen, F-Einstieg und Weltkarte](DISKUSSION_USER_GPT_WELTERWEITERUNG_QUESTS_WELTKARTE_20261215.md) |
-| Handel .291 auf A0 (15.12.2026) | [Übernahme, Abnahme und Beobachtungspunkte](AVERETH_HANDEL_291/UEBERNAHME.md) · [ST-Paket `c1ab5d84`](AVERETH_HANDEL_291/Avereth-291-ST.zip) |
+| Handel .291 auf A0 (15.12.2026) | [Übernahme, Abnahme und Beobachtungspunkte](AVERETH_HANDEL_291/UEBERNAHME.md) · [ST-Paket `c1ab5d84`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/recherche/AVERETH_HANDEL_291/Avereth-291-ST.zip) |
 | Am Tresen · Reviewrunde 291 (15.12.2026) | [Handel F–S und ST-Paket](AVERETH_HANDEL_291/README.md) · [Offline-Probe](AVERETH_HANDEL_291/Avereth-Handel.html) · [Preisvergleich und Gegenproben](AVERETH_HANDEL_291/PRUEFBERICHT.md) |
 | User-GPT-Feedback · Handelsvereinfachung (15.12.2026, Grundlage der Probe) | [Routinehandel, besondere Händler, offene Preis- und Dienstleistungsfragen](DISKUSSION_USER_GPT_HANDELSVEREINFACHUNG_20261215.md) |
 | D · Abenteuer | [Fachplan D](AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md) |

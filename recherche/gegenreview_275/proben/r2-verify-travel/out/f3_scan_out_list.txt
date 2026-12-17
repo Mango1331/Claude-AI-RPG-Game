@@ -1,3 +1,0 @@
-30 loc.alderwatch.guild_hall mode=travel enterRoot=-
-21 realm.valedorn_crown mode=travel enterRoot=-
-21 loc.alderwatch.market_square mode=travel enterRoot=-

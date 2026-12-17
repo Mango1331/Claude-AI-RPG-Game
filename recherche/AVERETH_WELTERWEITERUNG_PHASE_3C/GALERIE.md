@@ -6,18 +6,18 @@ Das Bild öffnet die gerenderte Karte. SVG führt zur bearbeitbaren Zeichnung. B
 
 ## Valedorn Crown
 
-[Ortsbuch](orte/vale.md) · [Erkundungsübersicht](karten/wild-vale.png) · [Landschaftsbuch](beschreibungen/vale.md)
+[Ortsbuch](orte/vale.md) · [Erkundungsübersicht](karten/wild-vale.svg) · [Landschaftsbuch](beschreibungen/vale.md)
 
 | Ort | Landschaft | Grundriss | Anlaufstellen | Karte |
 |---|---|---|---:|---|
-| **Crownheart** · Herrschaftssitz | Crownmeet | Eigenes Blatt | 19 | [Bild](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/crownheart.png) · [SVG](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/crownheart.svg) |
+| **Crownheart** · Herrschaftssitz | Crownmeet | Eigenes Blatt | 19 | [Bild](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/crownheart.svg) · [SVG](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/crownheart.svg) |
 | **Abbotshorn** · Stadt | Abbey Chase | Platzring | 7 | [Bild](vorschau/abbotshorn.jpg) · [SVG](karten/abbotshorn.svg) |
-| **Alderwatch** · Stadt | Alder Vale | Eigenes Blatt | 17 | [Bild](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/alderwatch.png) · [SVG](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/alderwatch.svg) |
+| **Alderwatch** · Stadt | Alder Vale | Eigenes Blatt | 17 | [Bild](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/alderwatch.svg) · [SVG](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/alderwatch.svg) |
 | **Charterford** · Stadt | Charter Banks | Geteilter Hof | 7 | [Bild](vorschau/charterford.jpg) · [SVG](karten/charterford.svg) |
 | **Combmarket** · Stadt | Honeyfields | Platzring | 6 | [Bild](vorschau/combmarket.jpg) · [SVG](karten/combmarket.svg) |
 | **Maltrow** · Stadt | Barley Reach | Platzring | 7 | [Bild](vorschau/maltrow.jpg) · [SVG](karten/maltrow.svg) |
 | **Matwick** · Stadt | Reedmere | Platzring | 6 | [Bild](vorschau/matwick.jpg) · [SVG](karten/matwick.svg) |
-| **Rookfair** · Stadt | Harrier Heath | Eigenes Blatt | 10 | [Bild](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/rookfair.png) · [SVG](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/rookfair.svg) |
+| **Rookfair** · Stadt | Harrier Heath | Eigenes Blatt | 10 | [Bild](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/rookfair.svg) · [SVG](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/rookfair.svg) |
 | **Snowcount** · Stadt | Crown Steps | Geteilter Hof | 7 | [Bild](vorschau/snowcount.jpg) · [SVG](karten/snowcount.svg) |
 | **Birchplank** · Dorf | Westmoor | Längszeile | 3 | [Bild](vorschau/birchplank.jpg) · [SVG](karten/birchplank.svg) |
 | **Chalkhill** · Dorf | Barrow Downs | Geteilter Hof | 3 | [Bild](vorschau/chalkhill.jpg) · [SVG](karten/chalkhill.svg) |
@@ -32,13 +32,13 @@ Das Bild öffnet die gerenderte Karte. SVG führt zur bearbeitbaren Zeichnung. B
 
 ## Caelreth
 
-[Ortsbuch](orte/cael.md) · [Erkundungsübersicht](karten/wild-cael.png) · [Landschaftsbuch](beschreibungen/cael.md)
+[Ortsbuch](orte/cael.md) · [Erkundungsübersicht](karten/wild-cael.svg) · [Landschaftsbuch](beschreibungen/cael.md)
 
 | Ort | Landschaft | Grundriss | Anlaufstellen | Karte |
 |---|---|---|---:|---|
-| **Asterhall** · Herrschaftssitz | Star Basin | Eigenes Blatt | 18 | [Bild](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/asterhall.png) · [SVG](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/asterhall.svg) |
+| **Asterhall** · Herrschaftssitz | Star Basin | Eigenes Blatt | 18 | [Bild](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/asterhall.svg) · [SVG](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/asterhall.svg) |
 | **Chalkport** · Stadt | Needle Coast | Geteilter Hof | 7 | [Bild](vorschau/chalkport.jpg) · [SVG](karten/chalkport.svg) |
-| **Glassmere** · Stadt | Glassmere Lakelands | Eigenes Blatt | 16 | [Bild](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/glassmere.png) · [SVG](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/glassmere.svg) |
+| **Glassmere** · Stadt | Glassmere Lakelands | Eigenes Blatt | 16 | [Bild](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/glassmere.svg) · [SVG](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/glassmere.svg) |
 | **Loomhaven** · Stadt | Blue Loom | Platzring | 8 | [Bild](vorschau/loomhaven.jpg) · [SVG](karten/loomhaven.svg) |
 | **Roofmarket** · Stadt | Slatefold | Platzring | 7 | [Bild](vorschau/roofmarket.jpg) · [SVG](karten/roofmarket.svg) |
 | **Sandprism** · Stadt | Lens Steps | Platzring | 7 | [Bild](vorschau/sandprism.jpg) · [SVG](karten/sandprism.svg) |
@@ -56,12 +56,12 @@ Das Bild öffnet die gerenderte Karte. SVG führt zur bearbeitbaren Zeichnung. B
 
 ## Duskreach
 
-[Ortsbuch](orte/dusk.md) · [Erkundungsübersicht](karten/wild-dusk.png) · [Landschaftsbuch](beschreibungen/dusk.md)
+[Ortsbuch](orte/dusk.md) · [Erkundungsübersicht](karten/wild-dusk.svg) · [Landschaftsbuch](beschreibungen/dusk.md)
 
 | Ort | Landschaft | Grundriss | Anlaufstellen | Karte |
 |---|---|---|---:|---|
-| **Blackgate** · Herrschaftssitz | Gate Vale | Eigenes Blatt | 17 | [Bild](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/blackgate.png) · [SVG](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/blackgate.svg) |
-| **Ashbridge** · Stadt | Ashbridge March | Eigenes Blatt | 20 | [Bild](../AVERETH_WELTERWEITERUNG_PHASE_3/karten/stadt_bild.png) · [SVG](../AVERETH_WELTERWEITERUNG_PHASE_3/karten/stadt_bild.svg) |
+| **Blackgate** · Herrschaftssitz | Gate Vale | Eigenes Blatt | 17 | [Bild](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/blackgate.svg) · [SVG](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/blackgate.svg) |
+| **Ashbridge** · Stadt | Ashbridge March | Eigenes Blatt | 20 | [Bild](../AVERETH_WELTERWEITERUNG_PHASE_3/karten/stadt_bild.svg) · [SVG](../AVERETH_WELTERWEITERUNG_PHASE_3/karten/stadt_bild.svg) |
 | **Cairnwall** · Stadt | Blackstep | Geteilter Hof | 7 | [Bild](vorschau/cairnwall.jpg) · [SVG](karten/cairnwall.svg) |
 | **Redhurdle** · Stadt | Copper Sedge | Geteilter Hof | 7 | [Bild](vorschau/redhurdle.jpg) · [SVG](karten/redhurdle.svg) |
 | **Spearbeck** · Stadt | Gate Vale | Platzring | 8 | [Bild](vorschau/spearbeck.jpg) · [SVG](karten/spearbeck.svg) |
@@ -79,15 +79,15 @@ Das Bild öffnet die gerenderte Karte. SVG führt zur bearbeitbaren Zeichnung. B
 
 ## Ashen Scale Dominion
 
-[Ortsbuch](orte/ash.md) · [Erkundungsübersicht](karten/wild-ash.png) · [Landschaftsbuch](beschreibungen/ash.md)
+[Ortsbuch](orte/ash.md) · [Erkundungsübersicht](karten/wild-ash.svg) · [Landschaftsbuch](beschreibungen/ash.md)
 
 | Ort | Landschaft | Grundriss | Anlaufstellen | Karte |
 |---|---|---|---:|---|
-| **Cinder Throne** · Herrschaftssitz | Open Caldera | Eigenes Blatt | 15 | [Bild](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/cinder.png) · [SVG](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/cinder.svg) |
+| **Cinder Throne** · Herrschaftssitz | Open Caldera | Eigenes Blatt | 15 | [Bild](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/cinder.svg) · [SVG](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/cinder.svg) |
 | **Black Mirror** · Stadt | Open Caldera | Platzring | 7 | [Bild](vorschau/black-mirror.jpg) · [SVG](karten/black-mirror.svg) |
 | **Copperhaven** · Stadt | Copper Strand | Platzring | 7 | [Bild](vorschau/copperhaven.jpg) · [SVG](karten/copperhaven.svg) |
 | **Ochre Quay** · Stadt | Ochre Shore | Geteilter Hof | 7 | [Bild](vorschau/ochre-quay.jpg) · [SVG](karten/ochre-quay.svg) |
-| **Open Palm** · Stadt | Oath Steps | Eigenes Blatt | 10 | [Bild](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/palm.png) · [SVG](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/palm.svg) |
+| **Open Palm** · Stadt | Oath Steps | Eigenes Blatt | 10 | [Bild](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/palm.svg) · [SVG](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/palm.svg) |
 | **Red Landing** · Stadt | Emberback | Geteilter Hof | 6 | [Bild](vorschau/red-landing.jpg) · [SVG](karten/red-landing.svg) |
 | **Second Bowl** · Stadt | Guest Heights | Platzring | 6 | [Bild](vorschau/second-bowl.jpg) · [SVG](karten/second-bowl.svg) |
 | **Wheelport** · Stadt | Shard Coast | Längszeile | 7 | [Bild](vorschau/wheelport.jpg) · [SVG](karten/wheelport.svg) |
@@ -102,13 +102,13 @@ Das Bild öffnet die gerenderte Karte. SVG führt zur bearbeitbaren Zeichnung. B
 
 ## Verdant Fang Court
 
-[Ortsbuch](orte/fang.md) · [Erkundungsübersicht](karten/wild-fang.png) · [Landschaftsbuch](beschreibungen/fang.md)
+[Ortsbuch](orte/fang.md) · [Erkundungsübersicht](karten/wild-fang.svg) · [Landschaftsbuch](beschreibungen/fang.md)
 
 | Ort | Landschaft | Grundriss | Anlaufstellen | Karte |
 |---|---|---|---:|---|
-| **Thornheart** · Herrschaftssitz | Thorn Crown | Eigenes Blatt | 15 | [Bild](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/thornheart.png) · [SVG](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/thornheart.svg) |
+| **Thornheart** · Herrschaftssitz | Thorn Crown | Eigenes Blatt | 15 | [Bild](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/thornheart.svg) · [SVG](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/thornheart.svg) |
 | **Blue Taste** · Stadt | Hart Stair | Platzring | 6 | [Bild](vorschau/blue-taste.jpg) · [SVG](karten/blue-taste.svg) |
-| **Cordmarket** · Stadt | Root Ladder | Eigenes Blatt | 11 | [Bild](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/cord.png) · [SVG](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/cord.svg) |
+| **Cordmarket** · Stadt | Root Ladder | Eigenes Blatt | 11 | [Bild](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/cord.svg) · [SVG](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/cord.svg) |
 | **Peltwater** · Stadt | Pelt Sound | Längszeile | 7 | [Bild](vorschau/peltwater.jpg) · [SVG](karten/peltwater.svg) |
 | **Suncourt** · Stadt | Sunbreak | Platzring | 7 | [Bild](vorschau/suncourt.jpg) · [SVG](karten/suncourt.svg) |
 | **Antler Rest** · Dorf | Antler Shelf | Längszeile | 3 | [Bild](vorschau/antler-rest.jpg) · [SVG](karten/antler-rest.svg) |
@@ -123,12 +123,12 @@ Das Bild öffnet die gerenderte Karte. SVG führt zur bearbeitbaren Zeichnung. B
 
 ## Rimewall Wilds
 
-[Ortsbuch](orte/nord.md) · [Erkundungsübersicht](karten/wild-nord.png) · [Landschaftsbuch](beschreibungen/nord.md)
+[Ortsbuch](orte/nord.md) · [Erkundungsübersicht](karten/wild-nord.svg) · [Landschaftsbuch](beschreibungen/nord.md)
 
 | Ort | Landschaft | Grundriss | Anlaufstellen | Karte |
 |---|---|---|---:|---|
 | **Sounding** · Stadt | Whale Roads | Platzring | 7 | [Bild](vorschau/sounding.jpg) · [SVG](karten/sounding.svg) |
-| **Wick Sound** · Stadt | Candle Bight | Eigenes Blatt | 10 | [Bild](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/wick.png) · [SVG](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/wick.svg) |
+| **Wick Sound** · Stadt | Candle Bight | Eigenes Blatt | 10 | [Bild](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/wick.svg) · [SVG](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/wick.svg) |
 | **Fence End** · Dorf | Milk Glacier | Längszeile | 3 | [Bild](vorschau/fence-end.jpg) · [SVG](karten/fence-end.svg) |
 | **Grey Hole** · Dorf | White Furnace | Längszeile | 2 | [Bild](vorschau/grey-hole.jpg) · [SVG](karten/grey-hole.svg) |
 | **Gutstring** · Dorf | Harp Shore | Geteilter Hof | 3 | [Bild](vorschau/gutstring.jpg) · [SVG](karten/gutstring.svg) |
@@ -142,11 +142,11 @@ Das Bild öffnet die gerenderte Karte. SVG führt zur bearbeitbaren Zeichnung. B
 
 ## Saltgrass Downs
 
-[Ortsbuch](orte/sued.md) · [Erkundungsübersicht](karten/wild-sued.png) · [Landschaftsbuch](beschreibungen/sued.md)
+[Ortsbuch](orte/sued.md) · [Erkundungsübersicht](karten/wild-sued.svg) · [Landschaftsbuch](beschreibungen/sued.md)
 
 | Ort | Landschaft | Grundriss | Anlaufstellen | Karte |
 |---|---|---|---:|---|
-| **Fleeceport** · Stadt | Fleece Beach | Eigenes Blatt | 11 | [Bild](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/fleece.png) · [SVG](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/fleece.svg) |
+| **Fleeceport** · Stadt | Fleece Beach | Eigenes Blatt | 11 | [Bild](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/fleece.svg) · [SVG](../AVERETH_WELTERWEITERUNG_PHASE_3B/karten/fleece.svg) |
 | **Grasswake** · Stadt | Saltgrass Downs | Geteilter Hof | 6 | [Bild](vorschau/grasswake.jpg) · [SVG](karten/grasswake.svg) |
 | **Highfair** · Stadt | Fair Rise | Platzring | 7 | [Bild](vorschau/highfair.jpg) · [SVG](karten/highfair.svg) |
 | **Letterhaven** · Stadt | Sandlark Cape | Geteilter Hof | 7 | [Bild](vorschau/letterhaven.jpg) · [SVG](karten/letterhaven.svg) |

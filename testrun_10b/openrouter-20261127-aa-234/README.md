@@ -5,3 +5,5 @@ Nach Y bleibt der getötete Messerträger im selben kanonischen Slot tot. Der Ei
 ## Tatsächliche Startgrenze
 
 Der Import verwendete 42 der 43 Nachrichten von Y3. Die letzte übernommene Nachricht stammt vom Spieler. Der gefaltete Startort war `loc.east_fold_below_the_moss_grown_hill`. [Vergleich mit dem vollständigen Elternzug](PREFIX.json)
+
+> **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 17 Dateien (0.4 MiB; `*.gz`, `*.jsonl.gz`, `*.json.gz`, `*.log.gz`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../../recherche/AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

@@ -2,7 +2,7 @@
 
 **Originalupload:** `20261109-160250Z-npc_pulse_test.zip` vom 09.11.2026. **ZIP:** 14.298.286 Byte, SHA-256 `5bec029a12f418eea657b705e32e2f3555a9d00cea7a588e76f420e95c2a8449`; alle 16 Archiveinträge CRC-geprüft und korrekt.
 
-**Git-Archiv mit ALLEN 14 unveränderten Originaldateien:** [originals/originals.tar.xz](originals/originals.tar.xz), **717.732 Byte**, SHA-256 `8a84430feb6557e82bbb1a86b7c4d1bb0007f715a002171a6dcc0c029fe2fe16`; Git-Blob-SHA **`cf5541f69f0276734e7294ec87656b000dfae210`**, beim Upload bytegenau mit lokalem `git hash-object` verglichen. Das TAR/XZ enthält exakt die 14 Original-Dateimitglieder aus dem ZIP ohne Veränderung der Einzeldateibytes; nur die äußere ZIP-Verpackung wurde nicht redundant archiviert. Entpacken: `tar -xJf originals/originals.tar.xz`. Unter Windows `Get-FileHash originals/originals.tar.xz -Algorithm SHA256` zur Kontrolle.
+**Git-Archiv mit ALLEN 14 unveränderten Originaldateien:** [originals/originals.tar.xz](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/testrun_10b/archiv/npc-20261109-160250Z/originals/originals.tar.xz), **717.732 Byte**, SHA-256 `8a84430feb6557e82bbb1a86b7c4d1bb0007f715a002171a6dcc0c029fe2fe16`; Git-Blob-SHA **`cf5541f69f0276734e7294ec87656b000dfae210`**, beim Upload bytegenau mit lokalem `git hash-object` verglichen. Das TAR/XZ enthält exakt die 14 Original-Dateimitglieder aus dem ZIP ohne Veränderung der Einzeldateibytes; nur die äußere ZIP-Verpackung wurde nicht redundant archiviert. Entpacken: `tar -xJf originals/originals.tar.xz`. Unter Windows `Get-FileHash originals/originals.tar.xz -Algorithm SHA256` zur Kontrolle.
 
 | Archiviertes Einzeloriginal | Bytes | SHA-256 |
 |---|---:|---|

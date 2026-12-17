@@ -19,3 +19,5 @@ Dieser Ordner gehört zum Bericht [AVERETH_275_FABLE_UNABHAENGIGER_MASTERPLAN_GE
 | `bilder/r2_*.jpg` | Bildschirmfotos der Gegenprüfung im Browser (Runde 2), darunter die Vergleichsläufe auf .270 (`r2_legacy270_*`) |
 
 Die Ergebnisdateien sind englisch, weil die Prüfagenten englisch gearbeitet haben; der Bericht ist die deutsche Auswertung. `R/` in den Dateien ist das Arbeitsverzeichnis des Reviews: `R/agents/<agent>/` entspricht `proben/<agent>/`; `R/p275`, `R/p270` und `R/head` waren Checkouts von `d853050e`, `5ae062b9` und `588de253`. Nicht archiviert sind Produktkopien, gesicherte Produktdateien der Mutationsproben und Rohausgaben über 100 KB; sie lassen sich mit den Skripten erneut erzeugen.
+
+> **Rohdaten aus dem Dateibaum entfernt (Dokumentationskonsolidierung, 17.12.2026).** 1559 Dateien (7.7 MiB; `*.mjs`, `*.txt`, `*.log`, `*.json`, `*.py`) liegen nur noch in der Git-Historie. Letzter vollständiger Stand: Commit `cedc7aef`; Originalpfade, Größen und Blob-SHA stehen in [entfernt.tsv](../AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/entfernt.tsv). Wiederherstellen: `git checkout cedc7aef -- <pfad>`. Auswertungen, Manifeste und Prüfsummen bleiben hier.

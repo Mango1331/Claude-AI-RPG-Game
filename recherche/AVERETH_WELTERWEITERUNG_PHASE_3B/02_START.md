@@ -6,9 +6,9 @@ Forschungsentwürfe. Die Punkte in der Legende sind eine Auswahl lokaler Anker. 
 
 **Caelreth** · Glassmere Lakelands · [Landesblatt](../AVERETH_WELTERWEITERUNG_PHASE_2/blaetter/cael.md)
 
-[![Glassmere](vorschau/glassmere.png)](karten/glassmere.png)
+[![Glassmere](vorschau/glassmere.png)](karten/glassmere.svg)
 
-[Großansicht](karten/glassmere.png) · [Bearbeitbare Grafik](karten/glassmere.svg)
+[Großansicht](karten/glassmere.svg) · [Bearbeitbare Grafik](karten/glassmere.svg)
 
 Nach Vollmond setzt jede Familie ein Licht für ihre Ertrunkenen aus. Ein Schürfer erkennt die Handschrift seiner noch lebenden Schwester in einem der gefalteten Boote. Wer mit ihm zur Glimmerdeep Grotto aufbricht, kann dort zuerst auf Felsottern treffen. Wer bleibt, kann im Great Eye lernen, wie sich Schrift über das Wasser spiegeln lässt.
 
@@ -17,17 +17,17 @@ Im Reed Court teilen sich Lehrlinge ein dunkles Zimmer. Ein Tuch an der falschen
 
 ### Glassmere im Grundriss
 
-[![Glassmere · Plan](vorschau/glassmere_plan.png)](karten/glassmere_plan.png)
+[![Glassmere · Plan](vorschau/glassmere_plan.png)](karten/glassmere_plan.svg)
 
-[Großansicht](karten/glassmere_plan.png) · [Bearbeitbare Grafik](karten/glassmere_plan.svg)
+[Großansicht](karten/glassmere_plan.svg) · [Bearbeitbare Grafik](karten/glassmere_plan.svg)
 
 ## Alderwatch · Das letzte Läuten am Westtor
 
 **Valedorn Crown** · Alder Vale · [Landesblatt](../AVERETH_WELTERWEITERUNG_PHASE_2/blaetter/vale.md)
 
-[![Alderwatch](vorschau/alderwatch.png)](karten/alderwatch.png)
+[![Alderwatch](vorschau/alderwatch.png)](karten/alderwatch.svg)
 
-[Großansicht](karten/alderwatch.png) · [Bearbeitbare Grafik](karten/alderwatch.svg)
+[Großansicht](karten/alderwatch.svg) · [Bearbeitbare Grafik](karten/alderwatch.svg)
 
 Die Westglocke läutet und eine ganze Reihe leerer Wagen rollt aus der Stadt. Die Fuhrleute holen Nachzügler von der alten Kapelle. Abenteuerlustige können sich der Suche anschließen, die Old Crown Catacombs erkunden oder dem jungen Fassbinder helfen, der jedes Jahr vergeblich mit einem bestimmten Namen an der Grey Lodge wartet.
 
@@ -36,6 +36,6 @@ An der Werkbank neben den sieben Rädern hört man am Klang, wann ein Fass dicht
 
 ### Alderwatch im Grundriss
 
-[![Alderwatch · Plan](vorschau/alderwatch_plan.png)](karten/alderwatch_plan.png)
+[![Alderwatch · Plan](vorschau/alderwatch_plan.png)](karten/alderwatch_plan.svg)
 
-[Großansicht](karten/alderwatch_plan.png) · [Bearbeitbare Grafik](karten/alderwatch_plan.svg)
+[Großansicht](karten/alderwatch_plan.svg) · [Bearbeitbare Grafik](karten/alderwatch_plan.svg)

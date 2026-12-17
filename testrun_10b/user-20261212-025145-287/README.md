@@ -22,7 +22,7 @@ Prüfungen:
 - vollständige Korpora gegen den Ausgangsstand analysiert (117 geänderte Batch-Datensätze, nur U28-03 und U28-15), aber weiter offen;
 - isolierte ST-Prüfung: `trade_hud` 46/46, `hud_matrix` 98/98, `campaign_current` 72/72.
 
-[Umsetzungs- und Abnahmebericht](UMSETZUNG_KORREKTUREN.md). Es ist ein Implementiererbericht: Der GPT-Gegenreview ist abgeschlossen (statische Prüfung aller fünf Diffs, relevanter Mechanik, Tests und Replay-Annahmen; keine eigenen Node-/Browser-/Modellläufe). Angenommen, GO-Empfehlung für neuen persönlichen Entwicklungsspieltest; Nutzer entscheidet sich für User29. Kleine HUD-Textanmerkung U28-02-R1 [für den nächsten Patch vorgemerkt](../user29-vorbereitung/PATCH_VORMERKUNG.md). Keine Versionsanhebung, nachgewiesene Installation oder reguläre Produktfreigabe.
+[Umsetzungs- und Abnahmebericht](UMSETZUNG_KORREKTUREN.md). Es ist ein Implementiererbericht: Der GPT-Gegenreview ist abgeschlossen (statische Prüfung aller fünf Diffs, relevanter Mechanik, Tests und Replay-Annahmen; keine eigenen Node-/Browser-/Modellläufe). Angenommen, GO-Empfehlung für neuen persönlichen Entwicklungsspieltest; Nutzer entscheidet sich für User29. Kleine HUD-Textanmerkung U28-02-R1 [für den nächsten Patch vorgemerkt](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/cedc7aef047655cba55b608a4596893874ba9ac7/testrun_10b/user29-vorbereitung/PATCH_VORMERKUNG.md). Keine Versionsanhebung, nachgewiesene Installation oder reguläre Produktfreigabe.
 
 Die kumulativen Originale M0–M156 sind archiviert:
 - [chat_02.jsonl](originals/chat_02.jsonl), byteidentisch

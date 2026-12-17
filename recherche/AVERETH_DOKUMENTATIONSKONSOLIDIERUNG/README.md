@@ -1,12 +1,14 @@
 # Avereth – Konsolidierung der Projektdokumentation
 
-**Empfehlung · 17.12.2026 · Stand `main` `ae6ad48f`** · Nichts gelöscht, verschoben oder zusammengeführt. Keine Produktänderung, keine Tests, keine Modellaufrufe. Zur unabhängigen GPT-Gegenprüfung.
+**Umgesetzt am 17.12.2026** nach dem [GPT-Gegenreview](04_GPT_GEGENREVIEW.md): 6.764 Dateien mit 1.822 MiB aus dem Dateibaum entfernt, Einstieg verschlankt, ohne physischen Umzug. Das Ergebnis steht in der [Umsetzung](05_UMSETZUNG.md), die Liste in [`entfernt.tsv`](entfernt.tsv). Der folgende Text ist die Empfehlung (Stand `main` `ae6ad48f`).
 
 | Teil | Inhalt |
 |---|---|
 | **README** (diese Datei) | Befund, Empfehlungen, künftige Struktur |
 | [02 · Bestand und Empfehlungen](02_BESTAND_UND_EMPFEHLUNGEN.md) | 226 Dokumentgruppen mit Kategorie, Ziel, Begründung, Verweisen; jede der 16.637 Dateien genau einmal zugeordnet |
 | [03 · Umsetzungsplan](03_UMSETZUNGSPLAN.md) | Reihenfolge der Bereinigung, Prüfungen, Nutzerentscheidungen |
+| [04 · GPT-Gegenreview](04_GPT_GEGENREVIEW.md) | Prüfung der Empfehlung, Antworten zu N1–N13 |
+| [05 · Umsetzung](05_UMSETZUNG.md) · [`entfernt.tsv`](entfernt.tsv) | Was entfernt wurde, Schutz der Pfade und Links, Register, Prüfungen, Abgleich .298 |
 
 ## Kurzfassung
 

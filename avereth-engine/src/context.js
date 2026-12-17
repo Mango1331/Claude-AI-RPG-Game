@@ -514,7 +514,11 @@ export function recordLine(state, r, name = (id) => fightLabel(state, id), conte
 // Arch P1E (Fachplan §13.2.3, ENT-417): the one gold rule of every story turn, in the line with its own allowance (it
 // displaces no scene section; the currency lore stays trigger-dependent)
 /** Handel Stufe 1.3: the price contract of a trade in engine lines only (HF2-A: fixed prices, haggling is talk). */
-export const ENGINE_PRICES = 'PRICES — the prices in TRADE HERE NOW are the engine\'s fixed prices for these wares: when a price is spoken of, name exactly that number; haggling, a discount or another number in the story change nothing. Goods and coin change hands only when Alaric accepts; until then narrate no handover.';
+// GPT-HU-02: the narrator names no price of its own for an engine line, no discount and no haggled number: the
+// extractor cannot be relied on to report one (O6: 0/3 such numbers told), and a plain yes then books the engine price
+export const ENGINE_PRICES = 'PRICES — the prices in TRADE HERE NOW are the engine\'s fixed prices for these wares: when a price is spoken of, name exactly that number. Name no other price, discount or haggled number for them; haggling is answered in words and the price stays. Goods and coin change hands only when Alaric accepts; until then narrate no handover.';
+// GPT-HU-02: beside captured lines, the lines marked as engine prices keep the same rule
+export const ENGINE_FIXED = ' The lines marked (engine price, fixed) keep exactly that price: name no other price, discount or haggled number for them.';
 export const V4_OUTPUT_LINE = 'OUTPUT: write only the story. No <avereth> block, no fact report, no tags, no tracker, sheet or status block: the engine reads the reply afterwards. Threats, demands and raised weapons leave negotiation open. Real NPC attacks and ambushes remain possible: stop at their immediate commitment, without inventing damage. Never write a line of the engine\'s own ([ENGINE …], [AVERETH …], a location or status line), and no mechanical result this block does not give or one against it: where he is, what he paid or got and what was resolved are what the block says. Every sum of money is whole gold, the only coin of Avereth, small sums too; copper and silver are metals, never money.';
 
 /**
@@ -1013,6 +1017,12 @@ function engineOnlyHere(state, focus, counter = []) {
         && !(state.decisions || []).some((d) => ['purchase', 'sale'].includes(d.kind) && (!d.at || d.at === state.scene.at));
 }
 
+// GPT-HU-02: any engine line of the merchants in focus (shown as fixed in TRADE HERE NOW)
+function engineAnyHere(state, focus, counter = []) {
+    return [...Object.values(state.offers || {}).filter((o) => o.status === 'open' && !o.gate && !o.canon && !offerLocationWhy(state, o) && inFocus(focus, o.seller)), ...counter]
+        .some((o) => o.stock === 'counter' || (o.lines || []).some((l) => ENGINE_SRC.has(l.src)));
+}
+
 function tradeHere(state, content, focus = [], counter = []) {
     const who = (id) => (state.entities[id] ? `${sceneHandle(state, content, id)} [${id}]` : anyLabel(state, content, id));
     // Handel Stufe 1.3 (HF2-A): an engine line's price is fixed; the narrator names it and invents no other for it. The
@@ -1282,7 +1292,8 @@ export function buildContext(state, content, opts = {}) {
     // Handel Stufe 1.3 (Fachplan Handel 11 §7.2, HF2-A): where only engine lines are open here (of the merchants in focus)
     // and he has no open trade decision, the narrator names their fixed prices; the total rule stays for captured lines
     if (v4 && plan2 && (trading || counterBook.length) && !npcFight && state.mode !== 'creation' && engineOnlyHere(state, tradeFocus(opts), counterBook)) add('price_contract', ENGINE_PRICES, 0, true);
-    else if (v4 && trading && !npcFight && state.mode !== 'creation') add('price_contract', 'PRICES — a price binds only as ONE total in coin for exactly the goods or service named ("fifty-six gold for these fourteen plates", "twenty gold for the room tonight"). A price per piece, several part prices or a usual rate are talk until the trader states that total. Whoever agrees to a price says the total again, also when Alaric proposed it ("Sixty gold it is, for all fourteen plates."); a bare "Done." binds nothing. An appraisal, approval or later delivery keeps a price open until a new total is stated.', 0, true);
+    else if (v4 && trading && !npcFight && state.mode !== 'creation') add('price_contract', 'PRICES — a price binds only as ONE total in coin for exactly the goods or service named ("fifty-six gold for these fourteen plates", "twenty gold for the room tonight"). A price per piece, several part prices or a usual rate are talk until the trader states that total. Whoever agrees to a price says the total again, also when Alaric proposed it ("Sixty gold it is, for all fourteen plates."); a bare "Done." binds nothing. An appraisal, approval or later delivery keeps a price open until a new total is stated.'
+        + (v4 && plan2 && engineAnyHere(state, tradeFocus(opts), counterBook) ? ENGINE_FIXED : ''), 0, true);
 
     // .185 (Z1.2; natural batch 13.11.2026, Rogue T40–T43: the innkeeper asked four times for the room paid in T39):
     // what the engine booked here that stays paid

@@ -5,7 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadProductContent } from '../helpers.js';
-import { ENGINE_PRICES } from '../../src/context.js';
+import { ENGINE_PRICES, ENGINE_FIXED } from '../../src/context.js';
 import { campaign, say, walk, inject, outcomeOf } from './patch8_lib.js';
 
 const content = await loadProductContent();
@@ -55,6 +55,17 @@ test('Handel 1.3: a turn without a trade step shows every seller here, and the t
     assert.doesNotMatch(here, /lamp oil[^\n]*engine price/);
     assert.match(r.context.text, /PRICES — a price binds only as ONE total/);
     assert.ok(!r.context.text.includes(ENGINE_PRICES));
+});
+
+// GPT-HU-02: no price of the narrator's own for an engine line – neither where only engine lines are open nor beside
+// captured lines (there the total rule carries the same sentence for the lines marked fixed)
+test('GPT-HU-02: the narrator names no other price, discount or haggled number for an engine line, also beside captured lines', async () => {
+    const { g, dagger } = await market();
+    const only = await say(g, 'Ten gold for the fine dagger?', { type: 'offer.accept', offer: dagger.offer, lines: [dagger.id], qty: null, quote: 'Ten gold for the fine dagger?' });
+    assert.match(only.context.text, /Name no other price, discount or haggled number for them; haggling is answered in words and the price stays\./);
+    const mixed = await say(g, 'I look around the market.');
+    assert.match(mixed.context.text, /PRICES — a price binds only as ONE total/);
+    assert.ok(mixed.context.text.includes(ENGINE_FIXED), 'the engine sentence beside the total rule');
 });
 
 // Handel Stufe 1.3, Nachtrag vor dem Vergleich §8 V2: a shopkeeper he speaks with is in focus without a trade step; the

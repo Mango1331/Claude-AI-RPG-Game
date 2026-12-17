@@ -99,13 +99,15 @@ test('Handel 2 / HF2-A: a later reply naming supper at another price makes no se
     reloaded(g);
 });
 
+// Nutzerentscheidung 17.12.2026: the eleven values are released; the Rückbau (approved false) still switches the table off
 test('Handel 2 / §7.3 Rückbau: without released values the table is not read; the captured price stands as before', async () => {
-    assert.equal(product.prices.approved, false, 'the shipped values are a proposal');
-    const { g, line } = await inn(2, product);
+    assert.equal(product.prices.approved, true, 'the shipped values are released');
+    const off = { ...product, prices: { ...product.prices, approved: false } };
+    const { g, line } = await inn(2, off);
     assert.deepEqual([line.key ?? null, line.src ?? null, line.price_gold], [null, null, 2]);
-    assert.equal(tableKey(product, { what: 'Torch', kind: 'goods' }), null);
-    assert.equal(priceOf(product, 'service:meal'), null);
-    reloaded(g, product);
+    assert.equal(tableKey(off, { what: 'Torch', kind: 'goods' }), null);
+    assert.equal(priceOf(off, 'service:meal'), null);
+    reloaded(g, off);
 });
 
 test('Handel 2: table keys come only from typed data – the service kind, or a supply by its exact catalog name', () => {

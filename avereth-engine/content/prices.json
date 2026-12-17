@@ -1,7 +1,7 @@
 {
   "src": "Handel Stufe 2 (recherche/AVERETH_HANDELSARCHITEKTUR/11_FACHPLAN_IMPLEMENTIERUNG.md §7.3; HF1 c, HF3-A; src/v4/items.js priceOf, tableKey): the guide prices of ordinary services and supplies. A line of a service kind the extractor types (offer line service) or of a supply by its exact catalog name gets this price as the engine's (src table), as F-gear gets its market price: a narrated other amount is only told (price tag). Without approval the table is not read (Fachplan §7.3 Rückbau: without released values the stage stays off).",
-  "status": "proposal: values for the user's balancing review (HF3-A), not released",
-  "approved": false,
+  "status": "released: the user's decision of 17.12.2026 (Auftrag Handelskorrektur, Nutzerentscheidung 3) after the correction GPT-HU-04 (one market reference for every engine price, the plural rule of tableKey); trade, region and effect factors stay neutral until they are used centrally",
+  "approved": true,
   "basis": "corpus: recherche/AVERETH_HANDELSARCHITEKTUR/daten/corpus_prices.json (captured narrator prices, median per unit); demo: the prototype's placeholder table (experiment/trade-architecture content/v5x_market.json, never released)",
   "services": {
     "lodging": { "gold": 7, "per": "night", "label": "a bed or room for one night", "basis": "corpus median 7 (n 18, quartiles 2 / 8.5, range 1-15); demo 3" },

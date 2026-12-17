@@ -81,7 +81,7 @@ Ein Upload der Usertest-Dateien ist bereits der Auftrag zur Archivierung und una
 ## Testfolge
 
 1. Bei einem Fehler originalen Spielertext, tatsächlich gesendete P/N/X-Requests, Antworten, HUD, Events und gefalteten **Save nach Reload** trennen. Fehlerklasse und allgemeine Ursache prüfen, keine Namens-Sonderfälle.
-2. Rot auf dem Ausgangscommit, Grün auf dem Kandidaten; wichtige Gegenbeispiele; weiterer Umfang nach der [Abnahmestrategie](#abnahmestrategie). Bis zur Integration der Testarchitektur 2.0 auf A0 gilt dort weiter: Replay-Abweichungen nur mit exakter sachlicher Begründung abnehmen.
+2. Rot auf dem Ausgangscommit, Grün auf dem Kandidaten; wichtige Gegenbeispiele; weiterer Umfang nach der [Abnahmestrategie](#abnahmestrategie).
 3. **SillyTavern-Tests niemals auf persönliche Daten richten.** `tools/st_live/run_c.mjs` löscht Testchats im verbundenen Profil. Ausschließlich markierte Sandbox: `cd avereth-engine`, `npm run smoke:st:check`, `npm run smoke:st:isolated` (Standardkampagne `campaign_current`) oder gezielt `node tools/st_live/isolated.mjs --mode <Modus>`. Fehlt ein benötigter Browser/Provider, als **nicht ausgeführt**, nicht als PASS berichten.
 4. Natürliche Modellläufe sind andere Evidenz als Mock-/Replaytests. Echte Anfragen, Reasoning, Kosten, Revisionsfälle und Abbrüche getrennt dokumentieren. Laufende Tests auf **festem Checkout** beenden, nicht still im Prozess den Branch wechseln.
 5. GPT-Gegenreview vor allgemeiner Übernahme. Nur neue belegte Ursachen weiterverfolgen – keine endlose Patch-/Review-Schleife.
@@ -92,11 +92,11 @@ Ein Upload der Usertest-Dateien ist bereits der Auftrag zur Archivierung und una
 
 Gilt für alle GPT-, Claude- und Codex-Aufträge, sofern ein Auftrag nichts anderes festlegt. Befehle im Ordner `avereth-engine`; Profile, Themen und Archiv in `docs/TESTS.md` am Zielbranch. Frühere Grundlagen: [Konsolidierungsbericht](recherche/AVERETH_REPOSITORY_KONSOLIDIERUNG_UND_TESTSTRATEGIE.md) · [Testprofile II-A](recherche/AVERETH_TESTKONSOLIDIERUNG/10_PHASE_II_A.md).
 
-**Testarchitektur 2.0** ([Bericht](recherche/AVERETH_TESTARCHITEKTUR_2/README.md)): Kandidat `experiment/testarchitecture-2`; gilt auf A0 ab der Integration nach dem GPT-Gegenreview.
+**Testarchitektur 2.0** ([Bericht](recherche/AVERETH_TESTARCHITEKTUR_2/README.md)): seit 17.12.2026 auf A0 (`15c56899`).
 - Zwei Profile: `npm run test:quick` (Kurzsatz aus 22 Dateien, 5 s, oder `-- <Thema|Datei>`) und `npm run test:release` (= `npm test`, alle 155 aktiven Dateien, 65 s).
 - Jede Testdatei steht in `tests/suite.json` unter genau einem Thema: `regeln`, `spielerhoheit`, `handel`, `quests`, `kampf`, `welt`, `save`, `vertraege`, `buehne`, `host`, `werkzeuge`.
 - Batch- und Modern-Korpus, Goldreferenz und historische Sollvergleiche sind archiviert (Archivstand `a4b83ba0`) und keine Abnahmepflicht mehr.
-- **Bis zur Integration** gelten auf A0 die bisherigen Profile (`test:core`, `test:replay`, `test:release` mit Batch und Modern) nach `docs/TESTS.md` am A0.
+- Die früheren Profile (`test:core`, `test:replay`, `test:history`, `test:deep` u. a.) gibt es nicht mehr. Ältere Berichte, die sie nennen, beziehen sich auf den Archivstand.
 
 **GPT-Auftragsverfassung (17.12.2026):** GPT legt bei Implementierungsaufträgen den Testumfang vorab fest: je Teilschritt, Etappe, Integrationsmeilenstein und Abschlussabnahme.
 - Dazu die aktuelle `docs/TESTS.md` am Zielbranch und diese Abnahmestrategie prüfen.

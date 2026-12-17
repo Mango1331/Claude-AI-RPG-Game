@@ -100,6 +100,6 @@ Tests (1.024 → 1.027) und ändert nur Testwerkzeug, Manifest und Testdateien.
 
 ## 6 · Stand
 
-Der Kandidat ist bereit für das GPT-GO zur Integration in A0 und noch nicht integriert. Danach folgt der nächste
+Der Kandidat war bereit für das GPT-GO zur Integration in A0. Das GO kam mit [04](04_GPT_ABSCHLUSSGEGENREVIEW.md); integriert ist er am 17.12.2026 ([README §7](README.md#7--integration)). Danach folgt der nächste
 OpenRouter-Naturtest auf .304, wie im Review empfohlen. Die übrigen Abdeckungslücken aus dem Bericht bleiben bis zur
 jeweiligen Fachentwicklung offen. Die beiden ST-Befunde aus Handel .304 werden bei der nächsten Hostprobe beobachtet.

@@ -1,12 +1,13 @@
 # Testarchitektur 2.0 · Produktstand .304
 
-**17.12.2026 · Kandidat [`experiment/testarchitecture-2`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/experiment/testarchitecture-2)
-@ `b8eb426b` auf A0 `a4b83ba0` (.304).** Nicht in A0 integriert; GPT-Gegenreview steht aus. Kein Produktcode
-geändert (`src`, `content`, `lorebook`, `presets`, `regex`, `schemas`, Einstieg identisch mit `a4b83ba0`). Keine
-Modellaufrufe. Profile, Themen und Regeln stehen am Kandidaten in
-[`avereth-engine/docs/TESTS.md`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/experiment/testarchitecture-2/avereth-engine/docs/TESTS.md).
+**17.12.2026 · Auf A0 integriert: `experiment/211-openrouter-helper-single-runner` @ `15c56899` (.304, §7).** Entwickelt
+auf [`experiment/testarchitecture-2`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/experiment/testarchitecture-2),
+Bericht zum Stand `b8eb426b`. Kein Produktcode geändert (`src`, `content`, `lorebook`, `presets`, `regex`, `schemas`,
+Einstieg identisch mit `a4b83ba0`). Keine Modellaufrufe. Profile, Themen und Regeln stehen in
+[`avereth-engine/docs/TESTS.md`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/experiment/211-openrouter-helper-single-runner/avereth-engine/docs/TESTS.md).
 
-**Gegenreview und Nachtrag:** [02 · GPT-Gegenreview](02_GPT_GEGENREVIEW.md) · [03 · Nachtrag](03_NACHTRAG_GEGENREVIEW.md). Der Nachtrag
+**Gegenreview, Nachtrag und GO:** [02 · GPT-Gegenreview](02_GPT_GEGENREVIEW.md) · [03 · Nachtrag](03_NACHTRAG_GEGENREVIEW.md) ·
+[04 · GPT-Abschlussgegenreview mit GO](04_GPT_ABSCHLUSSGEGENREVIEW.md). Der Nachtrag
 umfasst TA2-01 bis TA2-03. Danach steht der Kandidat auf `15c56899`: bekannte Fehler nur mit exakter Signatur,
 HU-07/HU-08 in `handel_stufe3`, Runindex und alte Runner gekennzeichnet.
 
@@ -152,6 +153,20 @@ Für diese Bereiche ist die eigene Fachprüfung archiviert. Aktive Tests berühr
 - **Neue Tests:** als Fachprüfung im passenden Thema eintragen, nicht als Regressionsdatei je Build oder Usertest.
   Keine Wortlautprüfungen, außer der Wortlaut ist der Vertrag.
 - **Produktfehler:** mit Befund in `bekannte_fehler` dokumentieren, nicht den Test abschwächen.
-- **Integration:** nach GPT-Gegenreview `experiment/testarchitecture-2` auf A0 übernehmen. Bis dahin gelten auf A0 die
-  bisherigen Profile. Die Regeln in [01 · Abnahmestrategie](../../01_ARBEITSWEISE_GPT_CODEX.md#abnahmestrategie)
-  nennen beide Stände.
+- **Integration:** erfolgt am 17.12.2026 (§7).
+
+## 7 · Integration
+
+Auf Nutzerauftrag und nach dem [GPT-GO](04_GPT_ABSCHLUSSGEGENREVIEW.md) wurde A0 per Fast-Forward von `a4b83ba0` auf
+`15c56899` gesetzt. Es gab keinen Force-Push und keinen Merge-Commit. Vorher geprüft: A0 remote unverändert, Diff in den
+Produktpfaden leer.
+
+Wie beauftragt liefen keine erneute Vollsuite und keine Browser-Matrix. Am integrierten, sauberen Stand lief einmal
+`npm run test:quick`: 22 Dateien ohne Browserprüfung, 231 Tests, 229 bestanden, 2 bekannte Fehler mit exakter Signatur,
+Status OK, 4,9 s. Die Belege bleiben getrennt:
+- Release-Messung am Testkandidaten `e9f7665b`: 65,1 s;
+- gezielter Nachtrag: [03 §5](03_NACHTRAG_GEGENREVIEW.md#5--prüfung-des-nachtrags);
+- dieser Quick-Lauf.
+
+Keine Produkt- oder Installationsfreigabe. Offen bleiben die Abdeckungslücken aus §5 und die beiden bekannten Fehler.
+Die ST-Befunde Swipe/N9 werden bei der nächsten realen Hostprobe beobachtet.

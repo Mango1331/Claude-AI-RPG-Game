@@ -1,5 +1,5 @@
 // A HUD choice is a request against the folded state. It owns no stock, prices or transactions.
-import { counterQuotes, ordinaryOffer } from './v4/counter.js';
+import { counterQuotes, lineLocked, ordinaryOffer } from './v4/counter.js';
 import { personLabel } from './v4/catalog.js';
 import { knownLabel, lookOf, truth } from './knowledge.js';
 import { visibleToPc } from './party_line.js';
@@ -82,7 +82,13 @@ export function saleStock(s, content) {
 export function counterOffers(s, content, party) {
     if (!tradePartners(s).includes(party)) return [];
     const offers = localOffers(s, party);
-    return [...offers.filter(o => ordinaryOffer(s, content, o)), ...counterQuotes(s, content, party, offers, saleStock(s, content))];
+    // Handel Stufe 1.6: eine Zeile mit offener Entscheidung fehlt am Tresen, der Rest des Händlers bleibt; ein Gebot ist
+    // ein Ganzes und fehlt mit seiner gesperrten Zeile
+    const unlocked = (o) => {
+        const lines = o.lines.filter((l) => !lineLocked(s, o, l));
+        return lines.length === o.lines.length ? o : o.bid || !lines.length ? null : { ...o, lines };
+    };
+    return [...offers.filter(o => ordinaryOffer(s, content, o)), ...counterQuotes(s, content, party, offers, saleStock(s, content))].map(unlocked).filter(Boolean);
 }
 
 const fail = reason => ({ok:false, reason});
@@ -175,6 +181,8 @@ export function tradeDraft(s, content, {kind, party, offer = null, rows = []}) {
     for (const p of positions) {
         const line = o.lines.find(l => l.id === p.id);
         if (!selectableLine(o, line)) return fail('Gebühren, Arbeit für die Gegenseite und Angebote unter Bedingungen werden im Gespräch vereinbart.');
+        // Handel Stufe 1.6: ein veraltetes Angebot im HUD (Doppelklick, offene Karte) bucht keine gesperrte Zeile
+        if (lineLocked(s, o, line)) return fail('Diese Ware wartet auf eine offene Entscheidung (Karte oder bedingter Handel).');
         if (o.bid ? !stock.some(item => item.id === line.object) : p.units > purchaseQuantityLimit(s,o,line))
             return fail('Die ausgewählte Ware ist in dieser Menge nicht verfügbar.');
         const gold = o.bid ? (Number.isSafeInteger(line.price_gold) ? pricePositions(o,[p]).picks?.[0]?.gold ?? null : null)

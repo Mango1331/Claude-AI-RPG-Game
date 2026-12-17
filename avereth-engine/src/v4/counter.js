@@ -4,12 +4,12 @@ import { rulesetOf } from '../content.js';
 import { deriveCharacter, rankIndex } from '../derived.js';
 import { knownRole } from '../ui/model/visibility.js';
 import { gearOf, gearOfferName, gearOfferProfile, gearProfile, gearRetailPrice, itemProfile,
-    openEquipmentStock, spoiled, useOf, valueOf } from './items.js';
+    openEquipmentStock, spoiled, useOf, valueOf, wareKey } from './items.js';
 import { settlementSize } from './settlement.js';
 import { atlasPlaces } from './geography.js';
 import { settlementOf } from './domain.js';
 import { trueDungeonOf } from './dungeon.js';
-import { deferredTreatment, paidWorkLine, tradeObject, treatmentPatient } from './trade.js';
+import { deferredTreatment, paidWorkLine, purchaseLines, tradeObject, treatmentPatient } from './trade.js';
 import { trainingOfferWhy } from './growth.js';
 
 const trades = { monster_parts:'loot', smith:'smith', general:'goods', apothecary:'herbs', arcane:'arcane', leather:'armor' };
@@ -66,12 +66,27 @@ export function shopKind(s, party, content) {
     return null;
 }
 
+// Handel Stufe 1.6 (Fachplan Handel 11 §7.2): eine offene Kauf- oder Verkaufsentscheidung sperrt nicht mehr den ganzen
+// Tresen, nur die Zeile, auf die sie sich bezieht (lineLocked)
 function available(s, party) {
     return rulesetOf(s) >= 2 && s.mode === 'story' && (!s.entities[party]?.at || s.entities[party].at === s.scene.at)
         && !s.party?.members?.[party] && !s.scene.threats?.includes(party)
-        && !['unaware','suspicious'].includes(s.scene.awareness?.[party])
-        && !s.decisions?.some(d => d.kind === 'purchase' || d.kind === 'sale' || d.party === party);
+        && !['unaware','suspicious'].includes(s.scene.awareness?.[party]);
 }
+
+/**
+ * Handel Stufe 1.6: die Zeile wartet auf eine offene Entscheidung – eine Kaufkarte mit genau dieser Zeile, ein bedingter
+ * Kauf (E-1) dieser Ware bei diesem Händler oder ein bedingter Verkauf dieses Objekts. Nur sie ist am Tresen gesperrt;
+ * Doppelbuchungsschutz über die konkrete Zeile und Objekt-ID statt über den ganzen Händler.
+ */
+export function lineLocked(s, o, l) {
+    return (s.decisions || []).some((d) => (d.kind === 'payment' && d.picks?.some((p) => p.offer === o.id && p.line === l.id))
+        || (d.kind === 'purchase' && !o.bid && (!d.seller || d.seller === o.seller) && typeof d.what === 'string' && purchaseLines(d.what, [l]).length > 0)
+        || (d.kind === 'sale' && !!l.object && l.object === d.object));
+}
+
+/** Der Warenschlüssel einer Zeile: gespeichert oder, bei Regalzeilen älterer Stände, aus ihrem Profil. */
+const keyOf = (content, o, l) => l.key ?? (o.stock && l.profile ? wareKey(content, l.profile) : null);
 
 const supply = (content, name) => gearOf(content, name)?.slot === 'ammo'
     || /^(?:(?:travel|trail|dried|iron) )?rations?$|^(?:rope|torches?|lamp oil|bedroll|waterskin|lantern|torch)$/i.test(name);
@@ -132,26 +147,9 @@ function resale(s, content, kind, obj) {
     return Math.max(1, material ? Math.round(basis * 0.75) : Math.floor(basis / 2));
 }
 
-// Reoffer a sold-out standard lot only after 24 game hours. A newer line (including
-// a withdrawal or a special price) supersedes every older one for the same article.
-function replenish(s, content, history, common, key) {
-    const latest = new Map();
-    for (const o of history) for (const l of [...(o.settled || []), ...(o.lines || [])]) {
-        if (typeof l.what === 'string') latest.set(l.what.toLowerCase(), {o,l});
-    }
-    const quotes = [];
-    for (const [name,{o,l}] of latest) {
-        if (history.some(other=>other.status === 'open' && other.lines?.some(line=>line.what?.toLowerCase() === name))
-            || o.canon || o.condition || o.gate || (o.terms ?? 'firm') !== 'firm' || !firm(l)
-            || l.kind !== 'goods' || l.object || (l.status ?? o.status) !== 'accepted'
-            || !(l.sold >= l.qty && s.clock.minute - l.sold_minute >= 1440)
-            || !(supply(content,name) || (l.profile?.kind === 'restore' && Object.values(types).flat().includes(l.what)))) continue;
-        const {id, what, kind, qty, price_gold, profile} = l;
-        const next = key + 'refill.' + hash32(JSON.stringify([name,o.id,l.sold_minute]));
-        if (!s.offers[next]) quotes.push({...common,id:next,lines:[{id,what,kind,qty,price_gold,profile:profile ?? null}]});
-    }
-    return quotes;
-}
+// Handel Stufe 1.2 (Fachplan Handel 11 §7.2; ENT-438, HF1 d): der 24-h-Nachschub (replenish) entfällt. Alltagsware am
+// Regal hat Bestand ample: ein ausverkauftes Regallos steht sofort wieder da, zum Engine-Preis, nie zum alten
+// Erzählerpreis; erfasste Zeilen liefern nicht nach.
 
 // AP-10 (N-01; User30 .288 T88 "Hart & Hide — Buyer of Beast Parts", a monster-parts buyer at a site without a shop word):
 // premises of a trade are known by their function: a trade tag or kind of the place (as before), an atlas service of a
@@ -172,19 +170,22 @@ export function counterQuotes(s, content, party, offers, stock) {
     if (!available(s, party)) return [];
     const key = 'offer.counter.' + hash32(JSON.stringify([at, party])) + '.';
     const common = { seller: party, at, status: 'open', canon: false, stock: 'counter' };
-    const history = Object.values(s.offers).filter(o=>o.seller === party && o.at === at && !o.bid);
-    const quotes = replenish(s,content,history,common,key);
+    const quotes = [];
     const venue = venueOf(s, place, party, content);
-    if (!kind || !venue) return quotes.filter(o=>ordinaryOffer(s,content,o));
+    if (!kind || !venue) return [];
+    // Handel Stufe 1.2 (§3.1 Regel 2–4): je Händler und Schlüssel eine offene Zeile. Eine erzählte oder erfasste Zeile
+    // verdrängt das Regal nicht mehr; das Regal zeigt nur Schlüssel, die noch keine offene Zeile hat
+    const held = new Set(Object.values(s.offers).filter(o=>o.status === 'open' && !o.bid && o.seller === party && o.at === at)
+        .flatMap(o=>o.lines.map(l=>keyOf(content,o,l))).filter(Boolean));
     const specialist = ['smith','armor','arcane'].includes(kind);
-    // A real price list takes priority. Keep the existing daily specialist keys.
-    if (specialist && !history.some(o=>!o.stock)) {
+    // Keep the existing daily specialist keys (openEquipmentStock skips a key already held).
+    if (specialist) {
         const role = knownRole(s,party);
         const base = kind === 'armor' ? 'chainmail' : kind === 'arcane' ? 'staff' : /fletcher/i.test(role) ? 'bow' : 'sword';
         const job = {chainmail:'armorer', staff:'staffmaker', bow:'fletcher', sword:'smith'}[base];
         const visible = {...s, scene:{...s.scene,present:[party]}, entities:{[party]:{kind:'npc',at}},
             places:{[at]:{...place,name:'shop'}},facts:{role:{s:party,p:'occupation',o:job}}};
-        if (!offers.some(o=>!o.bid)) openEquipmentStock(visible,content,e=>quotes.push(e.d.offer));
+        openEquipmentStock(visible,content,e=>quotes.push(e.d.offer));
         // One better piece at an established city master. Other ranks require
         // actual world evidence (a shop tag or an explicit offer).
         const ranks = content.rules.ranks.order;
@@ -198,18 +199,24 @@ export function counterQuotes(s, content, party, offers, stock) {
                 base,quality,profile,equipment:true,kind:'goods',qty:1,price_gold}]});
         }
     }
-    if (!history.length && !quotes.length && types[kind]) {
+    // the shelf of a trade without specialist stock (an arcane shop with its staves shows no potion shelf, as before)
+    if (types[kind] && !quotes.length && !Object.values(s.offers).some(o=>o.seller === party && o.at === at && o.stock === 'f_gear')) {
         const lines = types[kind].flatMap(what => {
             const profile = itemProfile(content, { name: what });
             if (profile?.kind !== 'restore' || !positive(profile.value_gold)) return [];
+            const ware = wareKey(content, profile);
+            if (held.has(ware)) return [];
             const qty = kind === 'herbs' ? 5 : 2;
-            return [{ id: profile.resource, what, kind: 'goods', qty, profile, price_gold: qty * profile.value_gold }];
+            return [{ id: profile.resource, what, kind: 'goods', qty, profile, price_gold: qty * profile.value_gold, key: ware, src: 'engine', stock: 'ample' }];
         });
-        if (lines.length) quotes.push({ ...common, id: key + 'shelf', lines });
+        // ample: ein neues Regallos, sobald das alte im Buch steht (gekauft oder angebrochen); die Nummer bleibt stabil,
+        // bis das nächste Los ausgegeben ist, damit Auswahl und Prüfung dieselbe Kennung sehen
+        const issued = Object.keys(s.offers).filter(id=>id === key + 'shelf' || id.startsWith(key + 'shelf.')).length;
+        if (lines.length) quotes.push({ ...common, id: issued ? key + 'shelf.' + issued : key + 'shelf', lines });
     }
     if (!offers.some(o => o.bid)) {
-        const taken = new Set(Object.values(s.offers).filter(o => o.status === 'open')
-            .flatMap(o => o.lines.map(l => l.object)));
+        const taken = new Set([...Object.values(s.offers).filter(o => o.status === 'open').flatMap(o => o.lines.map(l => l.object)),
+            ...(s.decisions || []).filter(d => d.kind === 'sale').map(d => d.object)]);
         const lines = stock.flatMap(obj => {
             const price = resale(s,content,kind,obj), qty = obj.qty ?? 1;
             if (taken.has(obj.id) || !positive(price) || !positive(price * qty)) return [];

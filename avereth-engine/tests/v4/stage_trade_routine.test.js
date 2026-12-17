@@ -65,7 +65,10 @@ test('Counter · a single paid basket survives reload. Rest and stock persist ac
     assert.equal(bookings(replay.events),0);
     const second = await run(saved,input(saved,[3,2,5]));
     assert.equal(second.result.action,'panels');
-    assert.equal(offers(second.state).filter(o=>!o.bid).length,0);
+    // Handel Stufe 1.2 (Fachplan Handel 11 §7.2; ENT-438): das Regal hat Bestand ample, ein neues Los steht sofort da
+    const fresh = offers(second.state).filter(o=>!o.bid);
+    assert.deepEqual(fresh.map(o=>o.lines.map(l=>[l.what,l.qty,l.sold||0,l.stock])),[[['Healing Potion',5,0,'ample'],['Mana Potion',5,0,'ample'],['Stamina Tonic',5,0,'ample']]]);
+    assert.notEqual(fresh[0].id,a.selection.offer);
     assert.equal(coin(second.state),85);
 });
 test('Counter · 120 fangs and part of a second stack in a single bid, no implicit sale of other goods',async()=>{
@@ -290,26 +293,26 @@ test('Counter II · 7 stacks of ranked loot, rounding at 1/2/5 gold and large lo
     assert.equal(coin(state),380+bid.price_gold);
     assert.ok(!offers(state).length);
 });
-test('Counter II · supply replenishes from a proven lot only after a full day. No restock on reopen', async()=>{
+// Handel Stufe 1.2 (Fachplan Handel 11 §7.2; ENT-438, HF1 d) ersetzt „supply replenishes from a proven lot only after a
+// full day“: der 24-h-Nachschub entfällt. Das Regal (Engine-Ware) steht mit ample sofort wieder da, zum Engine-Preis;
+// ein erfasstes Erzähllos (Pfeile, Rationen, Fackeln: bis Stufe 2 ohne Preisregel) liefert nie nach, auch nicht nach einem Tag
+test('Counter II · ample: a sold-out shelf lot stands again at once; a captured lot never restocks, not after a day either', async()=>{
     for (const key of ['road','alchemist']) {
         const chat=exampleChat(content,key), first=offers(fold(chat))[0];
         const {state}=await run(chat,input(chat,first.lines.map(l=>l.qty)));
-        assert.equal(offers(state).filter(o=>!o.bid).length,0);
-        const line=state.offers[first.id].lines[0];
-        if (key==='road') assert.equal(heldAmmo(state,content,'pc').standard_arrow,10);
+        const left=offers(state).filter(o=>!o.bid);
+        if (key==='road') {
+            assert.equal(heldAmmo(state,content,'pc').standard_arrow,10);
+            assert.ok(!left.some(o=>o.id===first.id || o.lines.some(l=>l.what==='Standard Arrow')),JSON.stringify(left));
+        } else {
+            assert.equal(left.length,1);
+            assert.notEqual(left[0].id,first.id);
+            assert.deepEqual(left[0].lines.map(l=>[l.what,l.qty,l.price_gold]),first.lines.map(l=>[l.what,l.qty,l.price_gold]));
+        }
         chat.at(-1).is_system=true;
-        const jump={t:'time.advanced',d:{minutes:line.sold_minute+1439-state.clock.minute,why:'fixture'}};
-        rec(chat.at(-1)).events.push(jump);
-        assert.equal(offers(fold(chat)).filter(o=>!o.bid).length,0);
-        jump.d.minutes++;
-        const refill=offers(fold(chat)).filter(o=>!o.bid);
-        assert.deepEqual(refill.map(o=>o.lines[0].price_gold),first.lines.map(l=>l.price_gold));
-        assert.deepEqual(offers(fold(reload(chat))).filter(o=>!o.bid),refill);
-        const again=await run(chat,multiple(chat,refill));
-        assert.equal(bookings(again.events),3);
-        assert.equal(again.result.action,'panels');
-        assert.equal(offers(again.state).filter(o=>!o.bid).length,3);
-        assert.ok(offers(again.state).filter(o=>!o.bid).every(o=>o.lines[0].sold===1));
+        rec(chat.at(-1)).events.push({t:'time.advanced',d:{minutes:1441,why:'fixture'}});
+        assert.deepEqual(offers(fold(chat)).filter(o=>!o.bid).map(o=>o.id),left.map(o=>o.id),'a day changes nothing');
+        assert.deepEqual(offers(fold(reload(chat))).filter(o=>!o.bid),offers(fold(chat)).filter(o=>!o.bid));
     }
 });
 test('Counter II · city master, village, site tags and organic merchant. No level scaling',()=>{
@@ -333,7 +336,9 @@ test('Counter II · city master, village, site tags and organic merchant. No lev
 test('Counter II · services, treatment, qualified lesson and stone purchase have different effects',async()=>{
     for (const key of ['stay','care','study']) {
         const chat=exampleChat(content,key), before=fold(chat);
-        const {events,state,result}=await run(chat,key==='study'?multiple(chat):input(chat,key==='stay'?[1,1]:[1]));
+        // Handel Stufe 1.2: der Stabbestand des Händlers steht jetzt neben seinen erzählten Angeboten (keine Verdrängung);
+        // gekauft werden wie bisher die erzählten
+        const {events,state,result}=await run(chat,key==='study'?multiple(chat,offers(fold(chat)).filter(o=>!o.stock)):input(chat,key==='stay'?[1,1]:[1]));
         assert.equal(result.action,'panels',key);
         assert.deepEqual(state.entities.pc.sheet.skills,before.entities.pc.sheet.skills);
         assert.equal(events.filter(e=>e.t==='service.granted').length,key==='stay'?2:1);
@@ -346,7 +351,7 @@ test('Counter II · services, treatment, qualified lesson and stone purchase hav
     }
     const s=fold(exampleChat(content,'study'));
     delete s.entities[party].sheet;
-    assert.equal(offers(s).length,1);
+    assert.equal(offers(s).filter(o=>!o.stock).length,1);
 });
 test('Counter II · stale second price, injected terms, insufficient funds and open PULSE',async()=>{
     const chat=shopChat(content,'armorer'),a=multiple(chat);

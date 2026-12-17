@@ -240,6 +240,7 @@
 .avereth-action-controls input[type="checkbox"] { display:inline-block; width:1em; min-width:1em; height:1em; vertical-align:middle; margin-right:.35em; }
 .avereth-action-controls { box-sizing:border-box; max-width:100%; white-space:normal; overflow-wrap:anywhere; }
 #avereth-action-send-row > label { flex:1 1 14em; min-width:0; max-width:100%; }
+#avereth-action-send-row > #avereth-action-narrate-row:not([hidden]) { flex:0 0 auto; display:inline-flex; align-items:center; gap:.3em; white-space:nowrap; }
 #avereth-action-mode { box-sizing:border-box; width:100%; min-width:0; }
 
 /* Saved messages from older builds may still carry the old live action. */

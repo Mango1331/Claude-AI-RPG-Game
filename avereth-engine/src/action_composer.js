@@ -49,7 +49,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         <label id="avereth-move-target-label" hidden>Bewegungsziel <select id="avereth-move-target" aria-label="Bewegungsziel"></select></label>
         <button type="button" id="avereth-order" aria-label="Reihenfolge umkehren" hidden>⇄ Tauschen</button></div>
       <div id="avereth-action-chip" class="av-ui" hidden><span role="status"></span><label id="avereth-travel-stealth" class="av-check" hidden><input type="checkbox"> <span>Leise gehen</span></label><button id="avereth-action-clear" type="button">Entfernen</button></div>
-      <div id="avereth-action-send-row" hidden><label>Optionaler Text im ST-Eingabefeld: <select id="avereth-action-mode" aria-label="Bedeutung des Begleittexts"><option value="hud_free">Auch Handlungen im Text berücksichtigen</option><option value="hud_roleplay">Text ist nur Rollenspiel</option></select></label><button id="avereth-action-send" type="button">Aktion senden</button></div>
+      <div id="avereth-action-send-row" hidden><label>Optionaler Text im ST-Eingabefeld: <select id="avereth-action-mode" aria-label="Bedeutung des Begleittexts"><option value="hud_free">Auch Handlungen im Text berücksichtigen</option><option value="hud_roleplay">Text ist nur Rollenspiel</option></select></label><label id="avereth-action-narrate-row" hidden title="Kampfregie: diese Runde erzählen lassen, auch ohne eigenen Text"><input type="checkbox" id="avereth-action-narrate"> Runde erzählen</label><button id="avereth-action-send" type="button">Aktion senden</button></div>
       <details id="avereth-tactic-ask" hidden><summary></summary><select aria-label="Taktische Anfrage"></select> <button type="button" id="avereth-tactic-send"></button><div class="av-note av-dim" id="avereth-tactic-note"></div></details>
       <button id="avereth-action-revise" type="button" hidden>Ungebuchte Eingabe: nur Auswahl mit Rollenspiel ausführen</button>`;
     box.querySelector('#avereth-action-home').append(controls);
@@ -477,6 +477,10 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         }
         controls.querySelector('#avereth-action-targets').innerHTML=aims;
         const d=draft();chip.hidden=!d && !choice.hint;controls.querySelector('#avereth-action-send-row').hidden=!d;
+        // Kampfregie (experiment): in a fight that is not told round by round, the player may ask for this round's story
+        const narrateRow=controls.querySelector('#avereth-action-narrate-row');
+        narrateRow.hidden=!(d && (state().encounter || ['attack','phase'].includes(d.selection.kind)) && ['hybrid','hybrid_strict','mechanical','commentary','adaptive'].includes(settings().combatNarration));
+        if(narrateRow.hidden)narrateRow.querySelector('input').checked=false;
         chip.querySelector('span').textContent=d?.label || choice.hint || '';
         if(d)mode.value=d.mode;
         // D11: one stealth switch, in the row of the chosen travel step; its label and scope follow the step
@@ -825,7 +829,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const input={v:1,id:uid(),revision:1,origin:{...origin(),campaign:c.chat[0]?.extra?.avereth?.events?.find(e=>e.t==='campaign.started')?.d?.seed},base_revision:d.base_revision,
             encounter:state().encounter?.id || null,mode:capture.generatedLabel===text?'hud_roleplay':d.mode,selection:structuredClone(d.selection),text,label:d.label,
             ...(d.tradeRoutine && text===d.label && text===d.expectedText ? {tradeRoutine:true} : {}),
-            ...(capture.generatedLabel===text && text!==d.label?{generated:true,...(d.guildRoutine?{guildRoutine:true}:{})}:{})};
+            ...(capture.generatedLabel===text && text!==d.label?{generated:true,...(d.guildRoutine?{guildRoutine:true}:{})}:{}),
+            ...(!document.getElementById('avereth-action-narrate-row')?.hidden && document.getElementById('avereth-action-narrate')?.checked?{narrate:true}:{})};
         c.chatMetadata.pending_action_input={index:c.chat.length,input,expectedText:text};capture.reserved=true;
     }
     async function bind(index){

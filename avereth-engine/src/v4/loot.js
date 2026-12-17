@@ -278,11 +278,14 @@ export const lootedHere = (s) => (s.scene?.present || []).filter((id) => s.entit
  * special reward and its loot objects, with id, name, units and holder. Read from the state, nothing new is stored.
  * @returns {{id: string, name: string, qty: number, holder: object, kind: string, use: string|null}[]}
  */
-export function engineGrants(s) {
+export function engineGrants(s, untold = []) {
     const o = s?.last?.outcome;
-    if (!o?.ended) return [];
-    const ids = new Set((o.rewards || []).flatMap((r) => r.objects || []));
-    for (const x of Object.values(s.objects || {})) if (x?.source?.how === 'loot' && x.source.turn === s.turn) ids.add(x.id);
+    // Kampfregie (experiment/hybrid-combat-architecture): what the fight ends of local rounds since the last told reply
+    // granted (combat_director.js untoldGrants) counts as this turn's grant: the reply that tells them books none again
+    if (!o?.ended && !untold.length) return [];
+    const ids = new Set(o?.ended ? (o.rewards || []).flatMap((r) => r.objects || []) : []);
+    if (o?.ended) for (const x of Object.values(s.objects || {})) if (x?.source?.how === 'loot' && x.source.turn === s.turn) ids.add(x.id);
+    for (const id of untold) ids.add(id);
     return [...ids].map((id) => s.objects?.[id]).filter((x) => x && !x.holder?.consumed)
         .map((x) => ({ id: x.id, name: x.name, qty: x.qty ?? 1, holder: x.holder, kind: x.kind || 'item', use: x.use || null }));
 }

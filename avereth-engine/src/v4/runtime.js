@@ -10,7 +10,7 @@ import { plannedNegotiation, actionInputOf, actionInputHash, actionPrefix, valid
 import { hasPartyTerms, ordinaryEqualSplit } from '../party.js';
 import { partyControl } from './party_actions.js';
 import { tradeDraft } from '../trade_input.js';
-import { localTradePanel } from './counter.js';
+import { localTradePanel, tradeLocalOf, untoldTrade } from './counter.js';
 import { guildRoutine, localGuildPanel, readArrivalBoard } from './guild_routine.js';
 import { nativeAction } from './native_actions.js';
 import { localApproach } from './travel_continuation.js';
@@ -37,6 +37,7 @@ import {
 import { negotiationReaction, playerTurn } from '../engine.js';
 import { travelTargetLines } from './movement.js';
 import { recordLine, loreKeys } from '../context.js';
+import { entityLabel } from '../knowledge.js';
 import { extractReport } from '../delta.js';
 import { renderHud, boardView, targetChoices, hudMode } from '../hud.js';
 import { worldPanel } from '../display.js';
@@ -631,9 +632,14 @@ async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},i
     if (!isCurrent()) return actionRefused(inputHash,'Die Eingabe wurde geändert.');
     if (posted) postArrival(t, content, posted);
     const growth = await withGrowth(t, content, llm, previous);
-    if (routine) t.command ||= routine.kind === 'trade.accept' ? localTradePanel(routine, t, growth) : localGuildPanel(routine, t, growth, content);
+    const local = routine && !t.command ? (routine.kind === 'trade.accept' ? localTradePanel(routine, t, growth) : localGuildPanel(routine, t, growth, content)) : null;
+    if (local) t.command = local;
+    // Handel Stufe 1.7 (Fachplan Handel 11 §5.1, V1): a trade booked with a local receipt keeps what it booked with its
+    // record, for the next told reply (untoldTrade: extractor, firewall, the block trade_since)
+    const tradeLocal = local && routine.kind === 'trade.accept' ? tradeLocalOf(t.state, growth.events, routine.party) : null;
     return {
         v: RECORD_V4, input_hash: inputHash, route: 'v4', ir: irRec, plan, interp,
+        ...(tradeLocal ? { trade_local: tradeLocal } : {}),
         board: boardRecord(board || posted),
         ...(calls.length ? {party_calls:calls} : {}),
         ...growth, command: t.command ? { panels: t.command.panels, llm: null } : null,
@@ -1363,11 +1369,16 @@ export function extractionRequest(chat, id, content, { catalogCaps = true } = {}
     // User29 P33 (#136): what the engine's fight end created this turn, by id and holder: its telling is no new find
     // Kampfregie: and what the fight ends of local rounds since the last told reply created (combat_director.js untoldGrants)
     const untold = untoldOf(chat, id);
+    // Handel Stufe 1.7 (Vertrag V3): and what local trades since then booked (bought, given up, coin)
+    const traded = untoldTradeOf(chat, id);
     // Kampfforschung III: a fight that ended in those rounds was timed by the engine; this reply tells it, it books it no more
     const pastFight = o.kind === 'combat' ? 0 : untoldFightMin(chat, id);
     if (pastFight) actions += `\nFIGHT TIME: the fight that ended since the last reply (this reply tells it as what has happened) took ${pastFight} min, already booked by the engine: report no time for that fight; report a time only for what Alaric does after it.`;
     const granted = engineGrantGroups(engineGrants(state, untold));
-    if (granted.length) actions += `\nENGINE GRANTED THIS TURN${untold.length ? ' OR IN A FIGHT END SINCE THE LAST REPLY' : ''} (the engine created these; already in Alaric's pack or with the one it names, not lying in the scene): ${granted.map((g) => `${g.qty > 1 ? `${g.qty}× ` : ''}${g.name} (${g.ids.join(', ')})`).join('; ')}. The reply showing them is no new find: write no object line for them; if you do write one for such a thing, give its id as same_as. Other, additional things the reply shows are reported as usual, without same_as.`;
+    const since = untold.length ? [untold.some((x) => !traded.grants.includes(x)) && 'IN A FIGHT END', traded.grants.length && 'IN A LOCAL TRADE'].filter(Boolean).join(' OR ') : '';
+    if (granted.length) actions += `\nENGINE GRANTED THIS TURN${since ? ` OR ${since} SINCE THE LAST REPLY` : ''} (the engine created these; already in Alaric's pack or with the one it names, not lying in the scene): ${granted.map((g) => `${g.qty > 1 ? `${g.qty}× ` : ''}${g.name} (${g.ids.join(', ')})`).join('; ')}. The reply showing them is no new find: write no object line for them; if you do write one for such a thing, give its id as same_as. Other, additional things the reply shows are reported as usual, without same_as.`;
+    const gone = traded.gone.map((x) => state.objects?.[x]).filter(Boolean);
+    if (gone.length || traded.coin.length) actions += `\nLOCAL TRADE SINCE THE LAST REPLY (booked by the engine with a receipt, already in effect)${gone.length ? `: Alaric no longer has ${gone.map((o) => `${(o.qty ?? 1) > 1 ? `${o.qty}× ` : ''}${o.name} (${o.id}, now with ${entityLabel(state, o.holder?.entity) || 'its buyer'})`).join('; ')}` : ''}${traded.coin.length ? `; coin already booked: ${traded.coin.map((c) => `${c.delta > 0 ? '+' : '−'}${Math.abs(c.delta)} gold (${String(c.why || '').slice(0, 60)})`).join(', ')}` : ''}. The reply telling this trade books nothing again: no object line for these things (if you write one, give its id as same_as), no coin line for this coin.`;
     const expectedKeys = o.expected_keys || {};
     const vocab = worldVocab(content.deltaVocab, state);
     const req = extractorRequest(vocab, { catalog: cat.text, actions, player, expectedKeys, reply: msg.mes });
@@ -1507,8 +1518,15 @@ function parseNegotiation(state,content,text,prose) {
 const leftOpen = (keys) => `Your last reply left open what happened to: ${keys.map((k) => `action ${k}`).join(', ')}; the engine treats it as not done.`;
 
 /** Kampfregie: what the fight ends of local rounds between the last told reply and reply id granted (object ids). */
+// Handel Stufe 1.7 (Vertrag V5, one reader): and what local trades since then brought him (trade_local.grants)
 function untoldOf(chat, id) {
-    return untoldGrants(untoldRounds(chat, lastToldIndex(chat, id), id, rec, messageEvents));
+    const p = lastToldIndex(chat, id);
+    return [...new Set([...untoldGrants(untoldRounds(chat, p, id, rec, messageEvents)), ...untoldTrade(chat, p, id, rec).grants])];
+}
+
+/** Handel Stufe 1.7 (Vertrag V1, V4): the local trades between the last told reply and reply id (counter.js untoldTrade). */
+function untoldTradeOf(chat, id) {
+    return untoldTrade(chat, lastToldIndex(chat, id), id, rec);
 }
 
 /** Kampfforschung III: the minutes the engine booked for fights that ended in local rounds since the last told reply. */
@@ -1532,7 +1550,7 @@ function replyWorld(chat, id, content, state, answer, { ms = null, repaired = fa
     // through the title and hunting ground. Only look back for such a claim.
     const oldQuest=q=>chat.slice(0,id).some(m=>activeMessage(m) && /^plan-c0\./.test(rec(m)?.plan?.version || '')
         && messageEvents(m).some(e=>e.t==='quest.created' && e.d.quest?.id===q.id));
-    return replyTurnV4(state, content, answer, { legacyMap, oldQuest, msg: id, prose: chat[id].mes, ms, repaired, invalid, planned, moves, booked, untold: untoldOf(chat, id), untoldFightMin: untoldFightMin(chat, id), chronicle: state.encounter || state.last?.outcome?.kind === 'combat' ? combatChronicle(chat.slice(0, id), messageEvents) : null });
+    return replyTurnV4(state, content, answer, { legacyMap, oldQuest, msg: id, prose: chat[id].mes, ms, repaired, invalid, planned, moves, booked, untold: untoldOf(chat, id), untoldTrade: untoldTradeOf(chat, id), untoldFightMin: untoldFightMin(chat, id), chronicle: state.encounter || state.last?.outcome?.kind === 'combat' ? combatChronicle(chat.slice(0, id), messageEvents) : null });
 }
 
 /**

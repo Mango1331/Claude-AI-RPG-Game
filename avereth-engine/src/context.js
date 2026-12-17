@@ -1474,6 +1474,8 @@ export function buildContext(state, content, opts = {}) {
     // Kampfregie (experiment/hybrid-combat-architecture): the rounds no reply has told yet, and why this one is told
     // (never in a System answer: it tells nothing, and its rounds stay untold for the next story turn)
     if (v4 && opts.combatSince && !opts.systemQuery) add('combat_since', opts.combatSince, 0, true);
+    // Handel Stufe 1.7 (Fachplan Handel 11 §5.1, V3): the trades booked with a local receipt since the last told reply
+    if (v4 && opts.tradeSince && !opts.systemQuery) add('trade_since', opts.tradeSince, 0, true);
     // .190 (N1): where he is, which travel this turn has and who he speaks of that is not here, at the head of the block;
     // the location sentences of the corrections it replaces are not repeated at their end
     const where = v4 && state.scene?.at && state.mode !== 'creation' ? whereLines(state, input, opts, content, people?.notHere) : null;

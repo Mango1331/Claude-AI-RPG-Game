@@ -13,6 +13,7 @@ import { deferredTreatment, paidWorkLine, purchaseLines, tradeObject, treatmentP
 import { trainingOfferWhy } from './growth.js';
 import { deskStaff } from './guild.js';
 import { hallOf } from './domain.js';
+import { activeMessage } from './revisions.js';
 
 const trades = { monster_parts:'loot', smith:'smith', general:'goods', apothecary:'herbs', arcane:'arcane', leather:'armor' };
 const types = { herbs: ['Healing Potion', 'Mana Potion', 'Stamina Tonic'], goods: ['Stamina Tonic'], arcane: ['Mana Potion'] };
@@ -280,4 +281,40 @@ export function localTradePanel(order, turn, growth) {
         if (e.t === 'resource.changed' && e.d.resource === 'hp' && e.d.id === 'pc') notes.push('HP jetzt ' + e.d.value);
     }
     return { panels: [['[SYSTEM // HANDEL]',line,...notes].join('\n')], llm:null };
+}
+
+/**
+ * Handel Stufe 1.7 (Fachplan Handel 11 §5.1, Vertrag V1 der Kampfintegration): what a local trade booked (a click at the
+ * counter or in the HUD, a System receipt, no reply), kept with its input's record like combat_local: the objects that
+ * came to Alaric (grants), the objects that left him (gone, by the id the moved part has after a split) and the coin
+ * posts {id, delta, why, with}. The next told reply's extractor, firewall and narrator read it (untoldTrade).
+ */
+export function tradeLocalOf(s, events, party) {
+    const moved = (d) => (d.split && s.objects?.[d.split] ? d.split : d.id);
+    const grants = [], gone = [], coin = [];
+    for (const e of events) {
+        if (e.t === 'object.created' && e.d.object?.holder?.entity === 'pc') grants.push(e.d.object.id);
+        else if (e.t === 'object.moved' && e.d.to?.entity === 'pc') grants.push(moved(e.d));
+        else if (e.t === 'object.moved' && e.d.sold_to) gone.push(moved(e.d));
+        else if (e.t === 'coin.changed' && e.d.id === 'pc' && e.d.delta) coin.push({ id: 'pc', delta: e.d.delta, why: e.d.why, with: party });
+    }
+    return grants.length || gone.length || coin.length ? { grants, gone, coin } : null;
+}
+
+/**
+ * Handel Stufe 1.7 (Vertrag V2, V5): the local trades between the last told reply p (host.js lastToldIndex) and input u,
+ * read from their records the way untoldRounds reads the local rounds; one list each, oldest first.
+ */
+export function untoldTrade(chat, p, u, recOf) {
+    const out = { grants: [], gone: [], coin: [], inputs: [] };
+    for (let i = Math.max(p, -1) + 1; i < u; i++) {
+        const m = chat[i];
+        const r = m?.is_user && activeMessage(m) ? recOf(m) : null;
+        if (!r?.trade_local) continue;
+        out.grants.push(...(r.trade_local.grants || []));
+        out.gone.push(...(r.trade_local.gone || []));
+        out.coin.push(...(r.trade_local.coin || []));
+        out.inputs.push(i);
+    }
+    return out;
 }

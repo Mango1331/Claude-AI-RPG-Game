@@ -147,13 +147,17 @@ export function endClass(rule, why = '') {
     return 'unconfirmed';
 }
 
-/** Kampfregie: this turn's booked grants and objects, with the names of the untold local fight ends' grants added. */
-function untoldBooked(booked, engineObjects, untold) {
-    const names = untold.length ? engineObjects.filter((x) => untold.includes(x.id)).map((x) => x.name) : [];
+/**
+ * Kampfregie: this turn's booked grants and objects, with the names of the untold local fight ends' grants added.
+ * Handel Stufe 1.7 (Vertrag V4, GPT-H-04): and the names of what local trades since the last told reply took from him
+ * (gone): a reply that creates such a thing again books nothing (engine_booked).
+ */
+function untoldBooked(booked, engineObjects, untold, gone = []) {
+    const names = [...(untold.length ? engineObjects.filter((x) => untold.includes(x.id)).map((x) => x.name) : []), ...gone];
     return { ...booked, ...(names.length ? { grants: [...new Set([...(booked.grants || []), ...names])] } : {}), engineObjects };
 }
 
-export function firewallContext(s, content, chronicle = null, excludedFoes = [], untold = []) {
+export function firewallContext(s, content, chronicle = null, excludedFoes = [], untold = [], untoldTrade = null) {
     const o = s.last?.outcome || {};
     const guildish = (id) => {
         const e = s.entities[id];
@@ -192,7 +196,8 @@ export function firewallContext(s, content, chronicle = null, excludedFoes = [],
         contracts: contracts(s).map((q) => ({ id: q.id, title: q.title, payout_gold: q.payout_gold ?? null, client: q.client || null, status: q.status, ...(q.terms_v ? { terms_v: q.terms_v } : {}) })),
         // Kampfregie: the names of what untold local fight ends granted count as handed over this turn as well (firewall.js
         // granted: the same refusal as the narrated path's own fight end, by outcome.booked.grants)
-        booked: untoldBooked(o.booked || { registration: false, grants: [], turnIns: [], accepted: [] }, engineGrants(s, untold), untold),
+        booked: untoldBooked(o.booked || { registration: false, grants: [], turnIns: [], accepted: [] }, engineGrants(s, untold), untold,
+            (untoldTrade?.gone || []).map((id) => s.objects?.[id]?.name).filter(Boolean)),
         // Fachplan Reise/Ort/Szene §6.1 B (E1): the authority to arrive anywhere is a step of his own, a way (gos) or a local
         // step (local); where it may end is the step's (the arrive case below), a search alone is no longer a free pass
         // (a record from before the local steps keeps its search as the pass it was)
@@ -431,7 +436,7 @@ function noRoleWords(answer) {
     return { ...answer, deltas: answer.deltas.map((d) => (roleless(d) ? { ...d, role: null } : d)) };
 }
 
-export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=null, msg = null, prose = '', chronicle = null, invalid = [], planned = [], booked: bookedBands = [], untold = [], untoldFightMin = 0 } = {}) {
+export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=null, msg = null, prose = '', chronicle = null, invalid = [], planned = [], booked: bookedBands = [], untold = [], untoldTrade = null, untoldFightMin = 0 } = {}) {
     // Kampfregie (experiment/hybrid-combat-architecture): untold, the objects the fight ends of local rounds since the last
     // told reply granted (combat_director.js untoldGrants): this reply's telling of them is no new find either
     // diagnosis of this reply's movement (extract.applied moves): Arch-P3 a coupled arrival the reply contradicts
@@ -444,7 +449,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     // .269 (User19 M12): a free fact about a Guild contract becomes a note of that contract (firewall.js contractFactNote)
     const contractNotes = [];
     if (Array.isArray(answer?.deltas)) {
-        const fctx = firewallContext(state, content, chronicle, [], untold);
+        const fctx = firewallContext(state, content, chronicle, [], untold, untoldTrade);
         const deltas = answer.deltas.map((d) => { const n = contractFactNote(d, fctx); if (n) contractNotes.push(n); return n || d; });
         if (contractNotes.length) answer = { ...answer, deltas };
     }
@@ -577,7 +582,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
 
     // 1. authority first: what the story may not decide is never applied
     const excludedFoes = [];
-    const fw = firewall(answer.deltas, firewallContext(s, content, chronicle, excludedFoes, untold));
+    const fw = firewall(answer.deltas, firewallContext(s, content, chronicle, excludedFoes, untold, untoldTrade));
     const privateMode = cPath && rulesetOf(s) >= 2 && privateQuestsOf(s);
     const acceptanceOnly = privateMode && outcome.resolutions?.length > 0 && outcome.resolutions.every(r => r.type === 'quest.accept');
     const inventedWorkTime = acceptanceOnly && fw.accept.some(d => d.type === 'quest.close' && d.status === 'completed'
@@ -2030,7 +2035,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         // a P line naming a person whose own line of this answer broke stays open (never applied to a snapped person)
         if (d.open_identity) { openP(d, `"${String(d.open_identity).slice(0, 60)}" of this line cannot be identified: their own line was unreadable`); continue; }
         // Authority is checked again at the actual story step: earlier deltas may have changed its context.
-        const stepFw = firewall([d], firewallContext(s, content, chronicle, excludedFoes, untold));
+        const stepFw = firewall([d], firewallContext(s, content, chronicle, excludedFoes, untold, untoldTrade));
         if (!stepFw.accept.length) {
             for (const x of stepFw.reject) reject(x.delta, x.rule, x.why);
             for (const x of stepFw.corrections) if (!corrections.includes(x)) corrections.push(x);
@@ -2594,7 +2599,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                 // that states a contract's status, a payout, Quest XP, Guild rank or membership goes; the rest stays
                 // Patch 3 (review): nor an act of his he did not choose (the fact firewall's pc_decision, in a memory's words:
                 // "Alaric hunted and roasted wood pigeons" on a road he only travelled); what he did stays
-                const fw = firewallContext(s, content, chronicle, excludedFoes, untold);
+                const fw = firewallContext(s, content, chronicle, excludedFoes, untold, untoldTrade);
                 // "He" opening a later clause of a memory about Alaric is Alaric
                 const actOf = (c) => pcActIn(/^\s*alaric\b/i.test(d.text) ? c.replace(/^\s*he\b/i, 'Alaric') : c);
                 const invented = (c) => { const act = actOf(c); return !!act && !fw.actedOn(act); };
@@ -4271,8 +4276,10 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         // second booking and never a card to confirm (a989a370: "payment for the sale" or "for the goods" booked a sale
         // twice, and without amount words the receipt card offered it again).
         const separate = extra || /\b(?:another|additional|extra|bonus|gift|tip|thanks|thank\w*|separate)\b/i.test(d.why || '');
+        // Handel Stufe 1.7 (Vertrag V4): and the coin a local trade with this giver since the last told reply booked
         const credited = from ? [...events.filter((e) => e.t === 'transaction.completed' && e.d.to === 'pc' && e.d.from === from && !e.d.gift).map((e) => e.d),
-            ...(s.credits || []).filter((c) => !c.gift && c.from === from && Number.isInteger(c.turn) && c.turn >= s.turn - 1)]
+            ...(s.credits || []).filter((c) => !c.gift && c.from === from && Number.isInteger(c.turn) && c.turn >= s.turn - 1),
+            ...(untoldTrade?.coin || []).filter((c) => c.with === from && c.delta > 0).map((c) => ({ gold: c.delta, for: c.why }))]
             .find((c) => !separate || (!told && c.gold === d.gold)) : null;
         if (credited) return { credited: true, rule: 'engine_booked', why: `the engine credited ${entityLabel(s, from)}'s ${credited.gold} gold (${String(credited.for || 'a payment').slice(0, 80)}) to him already; the reply shows that coin handed over, not new coin`, fix: `the ${credited.gold} gold for ${String(credited.for || 'that payment').slice(0, 80)} are already in his purse; a separate gift needs words that make it one` };
         // Build .142 (§4.3 "Quell-, Transaktions-… prüfungen bleiben nötig"; batch 20 T26): coin whose own why names it the

@@ -23,6 +23,7 @@ import { hash32, clone, normText, swapWords, hasTrackerBlocks, stripTrackerBlock
 import { combatChronicle } from './v4/combat_truth.js';
 import { untoldRounds, combatSinceBlock, combatNarration } from './v4/combat_director.js';
 import { toldReply } from './v4/turn_kind.js';
+import { untoldTrade } from './v4/counter.js';
 import { skillOf } from './content.js';
 import { restCutFacts } from './v4/pulse.js';
 // Arch-Paket 4 (§13.7.5): the correction block of the next narrator context keeps only P corrections
@@ -391,6 +392,8 @@ export function bookedSince(chat, p, u, state) {
         const events = messageEvents(m);
         // a #pay card paid by its command has its own line (paidCardFacts, the same messages and events)
         if (!events.length || events.some((e) => String(e.t).startsWith('creation.')) || (rec(m)?.command && events.some((e) => e.t === 'decision.closed' && e.d?.expect))) continue;
+        // Handel Stufe 1.7: a local trade with its receipt has its own block (tradeSinceBlock, from the last told reply)
+        if (rec(m)?.trade_local) continue;
         const outcome = events.findLast((e) => e.t === 'outcome.recorded')?.d?.outcome;
         const resolved = new Set(events.filter((e) => e.t === 'cmd.resolved' && e.d?.status === 'resolved').map((e) => String(e.d.seq)));
         const steps = (outcome?.actions || []).filter((l) => resolved.has(/^(\d+)\./.exec(String(l))?.[1]));
@@ -399,6 +402,25 @@ export function bookedSince(chat, p, u, state) {
     if (!lines.length) return [];
     const shown = lines.slice(-4);
     return [`BOOKED SINCE THE LAST REPLY (his own steps the engine has already booked before this input; no reply has told them yet: they stand as done and in effect; nobody offers, asks for, pays or books them again)${lines.length > shown.length ? ` (${lines.length - shown.length} earlier not shown)` : ''}: ${shown.join(' · ')}`];
+}
+
+/**
+ * Handel Stufe 1.7 (Fachplan Handel 11 §5.1, Vertrag V3): the trades booked with a local receipt between the last told
+ * reply p (lastToldIndex: a System answer or an empty reply told none of them) and input u, as the registered block
+ * trade_since beside combat_since: only booked steps, one line each (their resolved step), the last ones within the cap.
+ */
+export const TRADE_SINCE_CAP = 6;
+export function tradeSinceBlock(chat, p, u) {
+    const lines = [];
+    for (const i of untoldTrade(chat, p, u, rec).inputs) {
+        const events = messageEvents(chat[i]);
+        const outcome = events.findLast((e) => e.t === 'outcome.recorded')?.d?.outcome;
+        const resolved = new Set(events.filter((e) => e.t === 'cmd.resolved' && e.d?.status === 'resolved').map((e) => String(e.d.seq)));
+        lines.push(...(outcome?.actions || []).filter((l) => resolved.has(/^(\d+)\./.exec(String(l))?.[1])).map(receiptLine));
+    }
+    if (!lines.length) return '';
+    const shown = lines.slice(-TRADE_SINCE_CAP);
+    return `LOCAL TRADE SINCE THE LAST REPLY (Alaric's clicks at the counter, booked by the engine with a receipt and no reply; they stand as done: the goods and the coin changed hands; nobody offers, asks for, pays or hands them over again)${lines.length > shown.length ? `, the last ${shown.length} of ${lines.length}` : ''}:\n${shown.map((l) => `- ${l}`).join('\n')}`;
 }
 
 export function turnBlock(chat, u, content, settings = {}) {
@@ -433,6 +455,8 @@ export function turnBlock(chat, u, content, settings = {}) {
         lastReply: p >= 0 ? chat[p].mes : '',
         chronicle: state.meta?.runtime === 'v4' && (state.encounter || state.last?.outcome?.kind === 'combat') ? combatChronicle(chat.slice(0, u + 1), messageEvents) : null,
         combatSince,
+        // Handel Stufe 1.7 (V3): the trades booked with a local receipt since the last told reply
+        tradeSince: state.meta?.runtime === 'v4' ? tradeSinceBlock(chat, lastToldIndex(chat, u), u) : '',
         // .281 Etappe 8 (F5a): "Kontextplan v2" (settings.contextPlan, on unless false) packs with its own flexible budget
         // (settings.contextBudget, F-P4 A+ candidate 2.400; without it the given budget); off, the old packing keeps
         // settings.budget (1.400) byte for byte. .281 Gegenreview 1: both budgets go on and buildContext takes the one of

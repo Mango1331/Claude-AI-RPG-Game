@@ -93,7 +93,9 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
     function send(renegotiate) {
         const result = currentChoice(renegotiate);
         if (!result.ok) return notice(result.reason);
-        submit(result,stamp,!renegotiate && companion.checked);
+        // Handel Stufe 1.7 (Fachplan Handel 11 §3.4, Kanon L363 in HF1): a pure click at a line of the ledger books locally
+        // with a receipt, as at the stage's counter (the composer sends it as a routine only without words of his)
+        submit(!renegotiate && result.routine ? {...result,direct:true} : result,stamp,!renegotiate && companion.checked);
         companion.checked = false;
     }
     function updatePrice() {

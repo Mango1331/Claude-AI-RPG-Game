@@ -5,7 +5,7 @@
 // Die aktive Suite steht in tests/suite.json: jede Testdatei genau einmal unter einem Thema (regeln, spielerhoheit,
 // handel, quests, kampf, welt, save, vertraege, buehne, host, werkzeuge). Ein Profil läuft in EINEM `node --test`-Aufruf,
 // jede Datei genau einmal. Keine Korpusvergleiche mehr: Batch- und Modern-Korpus samt Vergleichswerkzeugen sind
-// archiviert (Tag archiv/testarchitektur-1-304). Keine Abhängigkeit außer Node.
+// archiviert (Archivstand a4b83ba0, docs/TESTS.md §5). Keine Abhängigkeit außer Node.
 //
 //   quick     ohne Argument der kurze Schutzsatz (suite.json "quick"), sonst die genannten Themen oder Dateien
 //   release   alle aktiven Testdateien: Abschlussprüfung, ungefiltert; Hostintegration zusätzlich: npm run smoke:st:isolated

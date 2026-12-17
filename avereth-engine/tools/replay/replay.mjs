@@ -1,5 +1,5 @@
-// Testarchitektur 2.0 (17.12.2026): Batch-Korpus, Referenz und Vergleichsaufruf sind archiviert (Tag
-// archiv/testarchitektur-1-304, docs/TESTS.md). Diese Datei bleibt als Bibliothek (engineAt, replayRun, recordFingerprint)
+// Testarchitektur 2.0 (17.12.2026): Batch-Korpus, Referenz und Vergleichsaufruf sind archiviert (Archivstand
+// a4b83ba0, docs/TESTS.md §5). Diese Datei bleibt als Bibliothek (engineAt, replayRun, recordFingerprint)
 // für den isolierten Host-Smoke (hud_matrix_smoke.mjs) und tools/replay/naturtest.mjs; der Kommandozeilenvergleich unten
 // braucht die archivierten Dateien und ist kein Bestandteil der Testprofile mehr.
 //

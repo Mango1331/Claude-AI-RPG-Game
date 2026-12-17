@@ -86,11 +86,13 @@ Stand .304: zwei Einträge, beide seit vor A0 `e9929a83` rot. Ihre Ursache ist o
 
 ## 5 · Archiv
 
-Der vollständige Testbestand vor dieser Umstellung liegt im annotierten Tag `archiv/testarchitektur-1-304`
-(= A0 `a4b83ba0`). Wiederherstellung einzelner Dateien oder Verzeichnisse:
+Der vollständige Testbestand vor dieser Umstellung ist der Archivstand `a4b83ba0` (A0-HEAD .304, zugleich
+Elterncommit der Archivierung `ba4fc7f6` auf `experiment/testarchitecture-2`). Die lokale Marke dafür heißt
+`archiv/testarchitektur-1-304`; der Push des Tags wurde aus der Arbeitsumgebung abgewiesen. Wiederherstellung einzelner
+Dateien oder Verzeichnisse:
 
 ```bash
-git restore --source=archiv/testarchitektur-1-304 -- avereth-engine/tests/replay/reference
+git restore --source=a4b83ba0 -- avereth-engine/tests/replay/reference
 ```
 
 Archiviert und aus der aktiven Architektur entfernt:

@@ -19,7 +19,7 @@ import { foldChat, rec, lastToldIndex, messageEvents } from '../../src/host.js';
 import { prepareGenerationAsync, commentRound, processReplyAny, runExtraction } from '../../src/v4/runtime.js';
 import { actionPrefix, availableActions } from '../../src/action_input.js';
 import { naturalText } from '../../src/action_text.js';
-import { untoldRounds, untoldGrants, combatSinceBlock, COMMENT_TIMEOUT_MS, SINCE_CAP, PLAYER_MODES as DIRECTOR_MODES } from '../../src/v4/combat_director.js';
+import { untoldRounds, untoldGrants, combatSinceBlock, combatBeats, COMMENT_TIMEOUT_MS, SINCE_CAP, PLAYER_MODES as DIRECTOR_MODES } from '../../src/v4/combat_director.js';
 import { migrateSettings, PLAYER_MODES, COMBAT_DEFAULT } from '../../src/settings.js';
 import { estimateTokens } from '../../src/util.js';
 
@@ -28,6 +28,20 @@ const scenarios = JSON.parse(gunzipSync(readFileSync(new URL('../ui/fixtures/sce
 const noModel = async () => null;
 const SETTINGS = (mode) => ({ planner: true, combatNarration: mode, combatStage: true });
 const PARTY = () => structuredClone(scenarios.s09_party.chat.slice(0, 31));
+/**
+ * s09 with its contract counting (synthetic, as kampfregie2.test.js): the fixture's contract is of an older build (hunt.at
+ * instead of hunt.area, the lizards without a habitat), so the engine counts none of its kills; here it counts them.
+ */
+function countingParty() {
+    const chat = PARTY();
+    const q = rec(chat[13]).events.find((e) => e.t === 'quest.created').d.quest;
+    q.hunt = { area: q.hunt.at, species: 'gnasher lizard', anchor: 'aquatic', age: 'adult' };
+    for (const m of chat) for (const e of rec(m)?.events || []) if (e.t === 'entity.created' && e.d.entity?.species === 'gnasher lizard') e.d.entity.habitat = q.hunt.area;
+    return chat;
+}
+const QUEST = 'quest.cull_the_millpond_gnashers';
+const SLIP = 'obj.slip.cull_the_millpond_gnashers';
+const HALL = 'loc.alderwatch.guild_hall';
 const TOOTH = 'obj.loot.gnasher_lizard.tooth.f';
 const SCALE = 'obj.loot.gnasher_lizard.scale.f';
 const SAID = 'Arcane light rolled through the reeds. One gnasher thrashed and went still, then another, until a single lizard remained, hissing at the water\'s edge while Sera and Dann closed in beside Alaric.';
@@ -62,13 +76,14 @@ async function reply(chat, prose, lines) {
 /**
  * The s09 party fight (four gnasher lizards) played to its end with the same HUD rounds in `mode`. A told round gets a
  * reply that answers its step and reports nothing else; a commented round gets the scripted commentary.
+ * @param mode a mode, or the mode of round n (n => mode: the player switches it mid-fight)
  * @returns the voices of the rounds (C told, B commentary, A receipt alone)
  */
-async function fight(chat, mode) {
+async function fight(chat, mode, skill = 'mage.arcane_wave') {
     const voices = [];
     for (let n = 0; n < 8 && (n === 0 || foldChat(chat).state.encounter); n++) {
-        const u = hudRound(chat);
-        const r = await prepareGenerationAsync(chat, content, { settings: SETTINGS(mode), llm: noModel });
+        const u = hudRound(chat, skill);
+        const r = await prepareGenerationAsync(chat, content, { settings: SETTINGS(typeof mode === 'function' ? mode(n) : mode), llm: noModel });
         if (r.action === 'panels') {
             const said = r.comment ? await commentRound(chat, u, content, async () => ({ content: SAID })) : null;
             voices.push(r.comment ? 'B' : 'A');
@@ -239,4 +254,131 @@ test('Kampfregie .303 (T11): three player modes; a value outside them and a choi
     assert.match(host, /combatNarration: COMBAT_DEFAULT\.mode/);
     const options = [...host.match(/<select id="avereth_combatnarration">([\s\S]*?)<\/select>/)[1].matchAll(/<option value="([a-z_]+)"/g)].map((m) => m[1]);
     assert.deepEqual(options, PLAYER_MODES);
+});
+
+// ------------------------------------------------------------------------------------------------ KI-2: T2 guild hunt to its payout
+/** A typed turn with a scripted planner (`commands`) and its reply with the extractor's `lines`. */
+async function typed(chat, mes, commands, prose, lines = '{"type":"nothing"}', mode = 'mechanical') {
+    chat.push({ is_user: true, mes, extra: {} });
+    const u = chat.length - 1;
+    const planner = async ({ purpose }) => (/^plan/.test(purpose) ? JSON.stringify({ commands }) : null);
+    const r = await prepareGenerationAsync(chat, content, { settings: SETTINGS(mode), llm: planner });
+    assert.equal(r.action, 'context', JSON.stringify(r).slice(0, 300));
+    const told = await reply(chat, prose, lines);
+    return { u, ...told, context: r.context.text };
+}
+const coins = (chat) => chat.flatMap((m) => (rec(m)?.events || []).filter((e) => e.t === 'coin.changed')).map((e) => [e.d.id, e.d.delta]);
+
+test('Kampfregie .303 (T2): a Guild hunt ended untold is sealed, turned in at the desk and paid once, in adaptive and mechanical as in narrated', async () => {
+    const runs = {};
+    for (const mode of ['narrated', 'adaptive', 'mechanical']) {
+        const chat = countingParty();
+        const paidBefore = coins(chat).length;
+        await fight(chat, mode);
+        const sealed = foldChat(chat).state;
+        assert.deepEqual(sealed.objects[SLIP].marks.map((m) => m.text), ['READY — the Guild seal shows the contract fulfilled'], mode);
+        assert.equal(sealed.quests[QUEST].status, 'active', `${mode}: sealed, not yet turned in`);
+        const back = await typed(chat, 'We walk back to the Guild hall and I turn in the contract.', [
+            { seq: 1, type: 'go', to: HALL, quote: 'We walk back to the Guild hall' },
+            { seq: 2, type: 'quest.turn_in', quest: QUEST, quote: 'I turn in the contract' }], 'The clerk broke the seal, checked the ledger and counted out the coin.', '{"type":"nothing"}', mode);
+        const s = foldChat(chat).state;
+        assert.equal(s.scene.at, HALL, mode);
+        assert.equal(s.quests[QUEST].status, 'completed', mode);
+        const paid = coins(chat).slice(paidBefore);
+        // the desk pays him, and the companions their equal shares from it (the party's agreement)
+        assert.ok(paid.some(([id, d]) => id === 'pc' && d > 0), `${mode}: ${JSON.stringify(paid)}`);
+        // a later told turn pays nothing again
+        await typed(chat, 'I thank the clerk.', [], 'The clerk nodded and went back to the ledger.');
+        assert.deepEqual(coins(chat).slice(paidBefore), paid, `${mode}: paid once`);
+        runs[mode] = { paid, gold: foldChat(chat).state.entities.pc.sheet.gold, back };
+    }
+    assert.deepEqual(runs.adaptive.paid, runs.narrated.paid);
+    assert.deepEqual(runs.mechanical.paid, runs.narrated.paid);
+    assert.equal(runs.adaptive.gold, runs.narrated.gold);
+    assert.equal(runs.mechanical.gold, runs.narrated.gold);
+});
+
+// ------------------------------------------------------------------------------------------------ KI-2: T5 save and reload
+test('Kampfregie .303 (T5): saved and loaded between untold rounds, the next told turn gets the same block, grants and fight time', async () => {
+    // every round local with a commentary (its end too), so that the told turn has every round to hand on
+    const chat = PARTY();
+    await fight(chat, 'commentary');
+    assert.ok(chat.some((m) => rec(m)?.combat_local?.comment?.text));
+    const loaded = JSON.parse(JSON.stringify(chat));
+    assert.deepEqual(foldChat(loaded).state, foldChat(chat).state, 'the fold of the saved chat is the same');
+    const said = 'I look over the carcasses, then search the bank for their nest.';
+    const a = await typed(chat, said, [], 'The reeds were quiet again.', '{"type":"time","minutes":12}', 'adaptive');
+    const b = await typed(loaded, said, [], 'The reeds were quiet again.', '{"type":"time","minutes":12}', 'adaptive');
+    assert.match(a.context, /COMBAT SINCE THE LAST REPLY/);
+    assert.equal(b.context, a.context, 'combat_since and the whole context');
+    assert.match(a.request, /ENGINE GRANTED THIS TURN OR IN A FIGHT END SINCE THE LAST REPLY/);
+    assert.match(a.request, /FIGHT TIME: the fight that ended since the last reply/);
+    assert.equal(b.request, a.request, 'untoldOf and untoldFightMin');
+    assert.deepEqual(bookings(loaded), bookings(chat));
+});
+
+// ------------------------------------------------------------------------------------------------ KI-2: T7 the mode switched mid-fight
+test('Kampfregie .303 (T7): the mode switched mid-fight (adaptive, narrated, mechanical) hands every untold round on and books nothing twice', async () => {
+    const order = ['adaptive', 'narrated', 'mechanical'];
+    const chat = PARTY();
+    const voices = await fight(chat, (n) => order[Math.min(n, 2)]);
+    assert.equal(voices[1], 'C', 'the narrated round is told');
+    const control = PARTY();
+    await fight(control, 'narrated');
+    assert.deepEqual(bookings(chat), bookings(control), 'the same bookings as a fight told round by round');
+    // the next told turn: every round after the last told one, none before it
+    chat.push({ is_user: true, mes: 'I look over the carcasses.', extra: {} });
+    const u = chat.length - 1;
+    const rounds = untoldRounds(chat, lastToldIndex(chat, u), u, rec, messageEvents);
+    assert.equal(rounds.length, voices.length - 1 - voices.lastIndexOf('C'), `voices ${voices.join('')}`);
+    assert.ok(rounds.every((x) => x.index > lastToldIndex(chat, u)));
+    chat.pop();
+    const told = await typed(chat, 'I look over the carcasses.', [], 'The reeds were quiet again.');
+    if (rounds.length) assert.match(told.context, /COMBAT SINCE THE LAST REPLY/);
+    assert.deepEqual(bookings(chat).objects, bookings(control).objects, 'the told turn books no loot again');
+});
+
+// ------------------------------------------------------------------------------------------------ KI-2: T10 a known face
+test('Kampfregie .303 (T10): a told round of adaptive carries the card of a known person in the fight, as the narrated round does', async () => {
+    const cardOf = (text) => {
+        const lines = text.split('\n');
+        const at = lines.findIndex((l) => l.startsWith('• Ossen — person'));
+        assert.ok(at >= 0, 'the card is in the context');
+        const card = [lines[at]];
+        for (const l of lines.slice(at + 1)) { if (!/^ {2}\S/.test(l)) break; card.push(l); }
+        return card;
+    };
+    const contexts = {};
+    for (const mode of ['adaptive', 'narrated']) {
+        const chat = structuredClone(scenarios.s07_kampf.chat.slice(0, 75));
+        const seen = [];
+        for (let n = 0; n < 2; n++) {
+            const u = hudRound(chat, 'mage.flame_lance');
+            const r = await prepareGenerationAsync(chat, content, { settings: SETTINGS(mode), llm: noModel });
+            seen.push(r);
+            if (r.action === 'panels') settle(chat, r);
+            else await reply(chat, 'Fire and bone.', '{"type":"answer","step":"1"}');
+            assert.ok(rec(chat[u]));
+        }
+        contexts[mode] = seen;
+    }
+    assert.deepEqual(contexts.adaptive.map((r) => r.action), ['panels', 'context'], 'a quiet round local, the boss badly hurt told (social)');
+    const card = cardOf(contexts.adaptive[1].context.text);
+    assert.ok(card.some((l) => /^ {2}shared with Alaric: in his party since/.test(l)), card.join('\n'));
+    assert.ok(card.some((l) => /^ {2}also remembers: .*\[Day 1, 12:35\] Fight at Old Crown Catacombs/.test(l)), card.join('\n'));
+    // (the line "knows:" follows the words of the turn, its input and the last told reply (context.js focusWords), and so
+    // the two last replies here: the fixture's own before the local round, the test's "Fire and bone." in narrated)
+    const same = (lines) => lines.filter((l) => !l.startsWith('  knows: '));
+    assert.deepEqual(same(card), same(cardOf(contexts.narrated[1].context.text)), 'the same card as the narrated round');
+});
+
+// ------------------------------------------------------------------------------------------------ KI-2: Z-K10 the opening's baseline
+test('Kampfregie .303 (Z-K10): a fight\'s first round counts from the HP his sheet had before it: who enters hurt crosses no threshold he was below', () => {
+    const fighter = (id, side, hp, max) => ({ id, side, label: id, model: id === 'pc' ? 'character' : 'creature', fixed: { max_hp: max, type: 'normal' }, current: { hp } });
+    const after = { encounter: { combatants: { pc: fighter('pc', 'pc', 18, 100), w: fighter('w', 'hostile', 20, 30) } }, entities: {}, scene: { present: [] }, memories: [] };
+    const outcome = { kind: 'combat', records: [{ round: 1, actor: 'w', kind: 'attack' }] };
+    const peril = (before) => combatBeats(before, after, outcome).some((b) => b.beat === 'peril');
+    assert.equal(peril({ encounter: null, entities: { pc: { sheet: { hp: 100 } } } }), true, 'from full strength into peril: a beat');
+    assert.equal(peril({ encounter: null, entities: { pc: { sheet: { hp: 22 } } } }), false, 'he entered the fight in peril already');
+    assert.equal(peril({ encounter: null, entities: {} }), true, 'no sheet: full strength, as before');
 });

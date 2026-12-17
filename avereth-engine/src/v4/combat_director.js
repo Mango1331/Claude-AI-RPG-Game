@@ -103,8 +103,15 @@ const fallen = (c) => !!(c?.current?.defeated || c?.current?.hp <= 0);
 const fate = (c) => (fallen(c) ? 'fell' : c?.current?.escaped ? 'escaped' : c?.current?.surrendered ? 'surrendered' : c?.current?.peace ? 'stood down' : null);
 const crossed = (b, a, limit) => !!b && !!a && share(b) > limit && share(a) <= limit;
 const crossedAny = (b, a, limits) => limits.some((x) => crossed(b, a, x));
-/** Before a fight's first round there is no encounter: everyone in it starts at full strength, on the side they hold now. */
-const baseline = (enc) => ({ combatants: Object.fromEntries(Object.entries(enc.combatants).map(([id, c]) => [id, { ...c, current: { ...c.current, hp: c.fixed?.max_hp ?? c.current.hp, defeated: false, escaped: false, surrendered: false, peace: false } }])) });
+/**
+ * Before a fight's first round there is no encounter: everyone in it starts on the side they hold now, with the HP their
+ * sheet had before the fight (Alaric, a companion: who enters it hurt crosses no threshold he was already below), or at
+ * full strength (a creature without a sheet).
+ */
+const baseline = (enc, before) => ({ combatants: Object.fromEntries(Object.entries(enc.combatants).map(([id, c]) => {
+    const hp = before?.entities?.[id]?.sheet?.hp;
+    return [id, { ...c, current: { ...c.current, hp: Number.isFinite(hp) ? hp : c.fixed?.max_hp ?? c.current.hp, defeated: false, escaped: false, surrendered: false, peace: false } }];
+})) });
 /** A foe with a mind of its own (combat.js tactical): a person's sheet, a sapient creature, a humanoid body plan. */
 const minded = (c, after, content) => c.model === 'character' || !!c.fixed?.sapient || !!content?.monsters?.loot?.anchors?.[after?.entities?.[c.id]?.profile?.anchor]?.humanoid;
 /**
@@ -193,7 +200,7 @@ export const BEATS = [
 export function combatBeats(before, after, outcome, { content = null, end = null } = {}) {
     const enc1 = after?.encounter || null;
     const opening = !before?.encounter && !!enc1;
-    const enc0 = before?.encounter || (enc1 ? baseline(enc1) : null);
+    const enc0 = before?.encounter || (enc1 ? baseline(enc1, before) : null);
     const labels = { ...(before?.encounter ? Object.fromEntries(Object.values(before.encounter.combatants).map((c) => [c.id, c.label])) : {}), ...(outcome?.board?.labels || {}) };
     const name = (id) => (id === 'pc' ? 'Alaric' : labels[id] || enc1?.combatants?.[id]?.label || after?.entities?.[id]?.name || after?.entities?.[id]?.species || id);
     return BEATS.flatMap((b) => b.test({ before, after, outcome, enc0, enc1, opening, name, content, end }).map((x) => ({ weight: b.weight, ...x, beat: b.id })));

@@ -511,6 +511,8 @@ export function recordLine(state, r, name = (id) => fightLabel(state, id), conte
 /** Runtime V4: the narrator writes only prose; the engine reads the reply afterwards (src/v4/extract.js). */
 // Arch P1E (Fachplan §13.2.3, ENT-417): the one gold rule of every story turn, in the line with its own allowance (it
 // displaces no scene section; the currency lore stays trigger-dependent)
+/** Handel Stufe 1.3: the price contract of a trade in engine lines only (HF2-A: fixed prices, haggling is talk). */
+export const ENGINE_PRICES = 'PRICES — the prices in TRADE HERE NOW are the engine\'s fixed prices for these wares: when a price is spoken of, name exactly that number; haggling, a discount or another number in the story change nothing. Goods and coin change hands only when Alaric accepts; until then narrate no handover.';
 export const V4_OUTPUT_LINE = 'OUTPUT: write only the story. No <avereth> block, no fact report, no tags, no tracker, sheet or status block: the engine reads the reply afterwards. Threats, demands and raised weapons leave negotiation open. Real NPC attacks and ambushes remain possible: stop at their immediate commitment, without inventing damage. Never write a line of the engine\'s own ([ENGINE …], [AVERETH …], a location or status line), and no mechanical result this block does not give or one against it: where he is, what he paid or got and what was resolved are what the block says. Every sum of money is whole gold, the only coin of Avereth, small sums too; copper and silver are metals, never money.';
 
 /**
@@ -996,21 +998,34 @@ function dungeonWork(state, quests) {
 // AP-11: words of his own message that ask about his Guild rank or its next step
 const RANK_ASK = /\b(?:guild )?ranks?\b|\bpromot\w*|\bmov(?:e|ing) up\b|\bstep(?:ping)? up\b|\bnext rank\b/i;
 
-function tradeHere(state, content) {
+// Handel Stufe 1.3 (Fachplan Handel 11 §7.2): the merchants of this turn's trade steps (commands.js, outcome.auth.trade);
+// none: every seller here, as before
+const tradeFocus = (opts) => opts.outcome?.auth?.trade || [];
+const inFocus = (focus, id) => !focus.length || !id || focus.includes(id);
+/** Handel Stufe 1.3: the open positions here (of the merchants in focus) are all engine lines, and he has no open trade decision here. */
+function engineOnlyHere(state, focus) {
+    const offers = Object.values(state.offers || {}).filter((o) => o.status === 'open' && !o.gate && !o.canon && !offerLocationWhy(state, o) && inFocus(focus, o.seller));
+    return offers.length > 0 && offers.every((o) => (o.lines || []).every((l) => l.src === 'engine'))
+        && !(state.decisions || []).some((d) => ['purchase', 'sale'].includes(d.kind) && (!d.at || d.at === state.scene.at));
+}
+
+function tradeHere(state, content, focus = []) {
     const who = (id) => (state.entities[id] ? `${sceneHandle(state, content, id)} [${id}]` : anyLabel(state, content, id));
+    // Handel Stufe 1.3 (HF2-A): an engine line's price is fixed; the narrator names it and invents no other for it
+    const fixed = (l) => (l.src === 'engine' ? ' (engine price, fixed)' : '');
     // .282 K6 (GPT-281-E9-06): a price that does not bind says so, with its condition
     const terms = (l) => ((l.terms ?? 'firm') !== 'firm' ? ` (price not binding yet${l.condition ? `: only ${String(l.condition).slice(0, 80)}` : ''})` : '');
     // .282 K6 (GPT-281-E8-02): a bid names only what he still holds; separately priced positions are no package
     const his = (l) => !l.object || state.objects?.[l.object]?.holder?.entity === 'pc';
     const goods = [], services = [], bids = [], decisions = [];
     for (const o of Object.values(state.offers || {})) {
-        if (o.status !== 'open' || o.gate || offerLocationWhy(state, o)) continue;
+        if (o.status !== 'open' || o.gate || offerLocationWhy(state, o) || !inFocus(focus, o.seller)) continue;
         if (o.bid) {
             const lines = (o.lines || []).filter(his);
             if (!lines.length) continue; // a bid for things he no longer holds is no bid here
             const each = lines.every((l) => Number.isInteger(l.price_gold));
             const whole = lines.length === (o.lines || []).length;
-            const price = each ? lines.map((l) => `${l.qty > 1 ? `${l.qty} ` : ''}${l.what} ${l.price_gold} gold`).join(', ')
+            const price = each ? lines.map((l) => `${l.qty > 1 ? `${l.qty} ` : ''}${l.what} ${l.price_gold} gold${fixed(l)}`).join(', ')
                 : Number.isInteger(o.price_gold) && whole ? `${o.price_gold} gold for all of it, one package` : 'no price named';
             bids.push(`${lines.map((l) => `${l.qty > 1 ? `${l.qty} ` : ''}${l.what}`).join(', ')} (his) · ${price}${(o.terms ?? 'firm') !== 'firm' ? ' (not binding yet)' : ''} — bid by ${who(o.seller)}`);
             continue;
@@ -1021,7 +1036,7 @@ function tradeHere(state, content) {
             if (!price) continue; // nothing of it is left on offer here
             const kind = l.kind === 'service' ? '' : `: ${gearText(l.profile) || sourceText(l.profile) || 'ordinary merchandise'}`;
             const shown = l.object && state.objects?.[l.object] ? ', the one shown here' : '';
-            rows.push([l.kind === 'service' ? services : goods, `${l.what}${kind} · ${price}${o.stock === 'manuals' ? ' (Guild stock)' : ''}${shown}${terms(l)}`]);
+            rows.push([l.kind === 'service' ? services : goods, `${l.what}${kind} · ${price}${fixed(l)}${o.stock === 'manuals' ? ' (Guild stock)' : ''}${shown}${terms(l)}`]);
         }
         for (const list of [goods, services]) {
             const mine = rows.filter(([x]) => x === list).map(([, t]) => t);
@@ -1029,7 +1044,7 @@ function tradeHere(state, content) {
         }
     }
     for (const d of state.decisions || []) {
-        if (!['purchase', 'sale'].includes(d.kind) || (d.at && d.at !== state.scene.at)) continue;
+        if (!['purchase', 'sale'].includes(d.kind) || (d.at && d.at !== state.scene.at) || !inFocus(focus, d.seller)) continue;
         // .282 K6 (GPT-281-E8-02): a limit he named bounds "any price" (the booking boundary reads it first, too)
         if (d.kind === 'purchase') decisions.push(`to buy ${d.qty ? `${d.qty} ` : ''}${d.what}${d.seller ? ` from ${who(d.seller)}` : ''} · ${Number.isInteger(d.max_gold) ? `at most ${d.max_gold} gold (his own words)` : d.any_price ? 'at any price (his own words)' : 'no price agreed'}`);
         else decisions.push(`to sell ${d.qty > 1 ? `${d.qty} ` : ''}${d.what}${d.object ? ` [${d.object}]` : ''}${d.seller ? ` to ${who(d.seller)}` : ''} · ${Number.isInteger(d.min_gold) ? `at least ${d.min_gold} gold (his own words)` : 'no price agreed'}`);
@@ -1251,7 +1266,10 @@ export function buildContext(state, content, opts = {}) {
     // allowance, like the situational rules: it displaces no scene section)
     const trading = (opts.situations || []).includes('trade') || Object.values(state.offers || {}).some((o) => o.status === 'open' && !o.canon && o.at === state.scene.at)
         || (state.decisions || []).some((d) => (d.kind === 'purchase' || d.kind === 'sale') && (!d.at || d.at === state.scene.at));
-    if (v4 && trading && !npcFight && state.mode !== 'creation') add('price_contract', 'PRICES — a price binds only as ONE total in coin for exactly the goods or service named ("fifty-six gold for these fourteen plates", "twenty gold for the room tonight"). A price per piece, several part prices or a usual rate are talk until the trader states that total. Whoever agrees to a price says the total again, also when Alaric proposed it ("Sixty gold it is, for all fourteen plates."); a bare "Done." binds nothing. An appraisal, approval or later delivery keeps a price open until a new total is stated.', 0, true);
+    // Handel Stufe 1.3 (Fachplan Handel 11 §7.2, HF2-A): where only engine lines are open here (of the merchants in focus)
+    // and he has no open trade decision, the narrator names their fixed prices; the total rule stays for captured lines
+    if (v4 && plan2 && trading && !npcFight && state.mode !== 'creation' && engineOnlyHere(state, tradeFocus(opts))) add('price_contract', ENGINE_PRICES, 0, true);
+    else if (v4 && trading && !npcFight && state.mode !== 'creation') add('price_contract', 'PRICES — a price binds only as ONE total in coin for exactly the goods or service named ("fifty-six gold for these fourteen plates", "twenty gold for the room tonight"). A price per piece, several part prices or a usual rate are talk until the trader states that total. Whoever agrees to a price says the total again, also when Alaric proposed it ("Sixty gold it is, for all fourteen plates."); a bare "Done." binds nothing. An appraisal, approval or later delivery keeps a price open until a new total is stated.', 0, true);
 
     // .185 (Z1.2; natural batch 13.11.2026, Rogue T40–T43: the innkeeper asked four times for the room paid in T39):
     // what the engine booked here that stays paid
@@ -1316,7 +1334,7 @@ export function buildContext(state, content, opts = {}) {
     // data of "Kontextplan v2": the positions with what is left and their price, the counterparty, a bid as one package,
     // his limits; closed offers and bought-up positions are none of it. The old packing keeps RECORDED GOODS above
     if (plan2 && (trading || gearTurn) && !npcFight && state.mode !== 'creation') {
-        const lines = tradeHere(state, content);
+        const lines = tradeHere(state, content, tradeFocus(opts));
         if (lines.length) add('trade_open', `TRADE HERE NOW (the engine's record; only these can be bought or sold here now: what was bought up, sold or closed is not on offer; a price not shown is not set):\n${lines.join('\n')}`, 0);
     }
 

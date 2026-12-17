@@ -3757,6 +3757,11 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         // a later step of the message builds on it: it does not carry him onward in this reply (no other way is offered)
         if (failedAttempt && r.line && ordered.some((x) => x.needs === c.seq)) r.line = r.line.replace(/This method fails\. A plausible alternative within his declared course may still carry him onward/, 'This method fails; he does not get past it in this reply').replace(/ another way, a tool or more care may still work\./, ' another way, a tool or more care may work another time.');
         if (!failedAttempt && (r.done || !['refused', 'pending', 'clarify'].includes(r.status))) happened.add(c.seq);
+        // Handel Stufe 1.3 (Fachplan Handel 11 §7.2, Leser): the partner of a trade step is the merchant in the narrator's
+        // focus (context.js tradeHere): his lines alone are shown, by the step's own reference, no word reading
+        const partner = c.type === 'buy' ? c.from : c.type === 'sell' || c.type === 'pay' ? c.to
+            : c.type === 'offer.accept' || c.type === 'offer.decline' ? s.offers?.[c.offer]?.seller : null;
+        if (typeof partner === 'string' && s.entities[partner] && !(ctx.auth.trade ||= []).includes(partner)) ctx.auth.trade.push(partner);
         ctx.resolutions.push({ seq: c.seq, type: c.type, status: r.status, ...(r.reason ? { reason: r.reason } : {}), ...(r.cap ? { cap: r.cap } : {}), ...(r.condition ? { condition: r.condition } : {}), quote: c.quote ?? null,
             ...(envx.c && rulesetOf(s) >= 2 && c.job && jobAction(c) && jobOf(s, c.job) ? { job: c.job, ...(typeof r.success === 'boolean' ? { work_ok: r.success } : {}) } : {}) });
         if (ctx.resolutions.at(-1).job && r.line) r.line += ` For "${jobOf(s, c.job).title}": "${String(c.quote || '').slice(0, 200)}" is his chosen work action, not an automatic success or completion.`;

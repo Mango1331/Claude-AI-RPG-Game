@@ -21,7 +21,8 @@ const g=await campaign(c,{greeting:'SYSTEM INITIALIZATION COMPLETE\n`Location: P
 const base=structuredClone(g.state());
 base.last={outcome:{auth:{c:true},c:true}};
 const read=k=>JSON.parse(readFileSync(new URL('../../src/ui/stage/world/plates/'+k+'.json',import.meta.url)));
-const world=read('world'), stock=indexSheets(world,world.filter(o=>o.realm).map(o=>read(o.id)));
+const world=read('world'), blocks=world.filter(o=>o.realm).map(o=>read(o.id));
+const stock=indexSheets(world,blocks), printed=new Map(blocks.flatMap(b=>b.items).map(o=>[o.id,o.n]));
 function apply(s,...rows) {
     const ids={places:Object.keys(s.places),quests:Object.keys(s.quests),objects:Object.keys(s.objects)};
     const p=parseExtraction(rows.map(r=>JSON.stringify(r)).join('\n'),c.deltaVocab,ids,{}, {state:s});
@@ -39,8 +40,7 @@ test('World | plate identity, scope, supported families and approved windows',()
     assert.equal(atlasPlaces.size,stock.all.length-1);
     let lands=0, wilds=0;
     for(const row of atlasPlaces.values()) {
-        const pin=stock.db[row.id];
-        assert.deepEqual([row.name,row.type,row.up],[pin.n,pin.t,pin.up]);
+        assertPlateIdentity(row,stock.db[row.id]);
         if(row.type!=='realm') {
             const parent=atlasPlaces.get(row.up);
             const scoped={places:{from:{atlas:parent.id,realm:parent.realm}}};
@@ -75,13 +75,13 @@ test('World | real line contract, local places, fixed margins and no invented to
 });
 test('World | the district and its eponymous landmark have distinct identities',()=>{
     const [s,town]=report(base,'Open Palm','settlement');
-    const [x,ward]=report(s,'Cold Table','district',{parent:town.id});
-    assert.equal(ward.atlas,'town.palm.0');
-    const [y]=report(x,'Cold Table','site',{parent:ward.id});
-    const [z]=report(y,'Cold Table','site',{parent:town.id});
-    const both=Object.values(z.places).filter(p=>p.name==='Cold Table');
-    assert.deepEqual(both.map(p=>p.atlas).sort(),['town.palm.0','town.palm.at1']);
-    assert.equal(new Set(both.map(p=>p.id)).size,2);
+    assert.equal(town.atlas,'town.palm');
+    const [x,ward]=reportColdTable(s,town,'district','town.palm.0');
+    const [y,site]=reportColdTable(x,ward,'site','town.palm.at1');
+    const [z,again]=reportColdTable(y,town,'site','town.palm.at1');
+    assert.notEqual(ward.id,site.id);
+    assert.equal(again.id,site.id);
+    assert.deepEqual([z.places[ward.id].parent,again.parent],[town.id,town.id]);
 });
 test('World | terrain is public, risk is not. Projecting another revision never pollutes the shared plates',()=>{
     const draw=s=>projectAtlas(s,c,stock).db['dusk-02d']?.sub;
@@ -194,3 +194,37 @@ test('World | Scarp Hold through the host, mixed encounter, player targets, save
     assert.equal(group.filter(e=>e.anchor==='goblin_shaman').at(-1).profile.attack.range,'MEDIUM');
     assert.deepEqual(foldChat(snapshot).state.dungeons[root].run.floors[1].slots[0],seen);
 });
+
+function assertPlateIdentity(row,pin) {
+    assert.deepEqual([pin.id,pin.t,pin.up],[row.id,row.type,row.up],row.id);
+    if(row.type!=='ward') return assert.equal(pin.n,row.name,row.id);
+    // Atlas IV keeps the printed name as an alias even when the map shows only the function.
+    const alias=printed.get(row.id);
+    assert.ok(alias,row.id);
+    assert.deepEqual([pin.alias,row.alias],[alias,alias],row.id);
+    assert.equal(pin.n,row.district,row.id);
+    assert.equal(row.name,row.functions.join(' & ')+' District · '+alias,row.id);
+    const town=atlasPlaces.get(row.up);
+    const scoped={places:{from:{atlas:town.id,realm:town.realm}}};
+    assert.equal(matchAddress(scoped,{name:alias,kind:'district'},'from'),row,row.id);
+}
+
+function reportColdTable(s,parent,kind,atlas) {
+    const {state,events,rejected}=apply(s,{type:'place',name:'Cold Table',kind,parent:parent.id,known:'told',how:'map'});
+    assert.deepEqual(rejected,[]);
+    const hits=Object.values(state.places).filter(p=>p.atlas===atlas);
+    assert.equal(hits.length,1,atlas);
+    const [place]=hits;
+    assert.deepEqual(events.filter(e=>e.t==='place.updated' && e.d.report).map(e=>e.d.id),[place.id]);
+    // The plate nests the landmark under the ward. Both reports belong to the same settlement in the place book.
+    const pin=stock.db[atlas];
+    if(kind==='district') {
+        assert.deepEqual([pin.up,pin.n,pin.alias],['town.palm','Market District','Cold Table']);
+        assert.equal(place.name,'Market District · Cold Table');
+    } else {
+        assert.deepEqual([pin.up,pin.n],['town.palm.0','Cold Table']);
+        assert.equal(place.name,'Cold Table');
+    }
+    assert.equal(place.kind,kind);
+    return [state,place];
+}

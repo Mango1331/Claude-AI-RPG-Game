@@ -191,7 +191,10 @@ export async function hudMatrixSmoke({ page, idle, calls, out, getDriver, setDri
 
         // ---- N9 B through the HUD: the sale card of K14-R #16 in the status bar's own row
         if (!only || only.test('n9')) {
-            const r = await replayTurn(E, 'K14-R', 16);
+            // Handel Stufe 3: der aufgezeichnete cmd-1.x-Plan verkaufte das Fell allein, das keine Zeile des Buchs ist (jetzt eine
+            // Anfrage); geprüft wird die Karte mit dem cmd-2.0-Plan auf Malessas Los wie in naturtest_finance (K16_PLAN): 2 Gold
+            const K16_PLAN = [{ purpose: 'plan', content: JSON.stringify({ commands: [{ seq: 1, type: 'trade', line: 'offer.t30.3', with: 'npc.malessa', what: 'F-Rank Feral Dog Pelt', side: 'sell', qty: null, alt: [], limit: 1, quote: "One gold for the pelt, if you'll have it that way" }] }) }];
+            const r = await replayTurn(E, 'K14-R', 16, { answers: K16_PLAN });
             const id = (r.after.decisions || []).find((d) => d.kind === 'payment' && d.state === 'needs_confirmation')?.id;
             await seed(r.chat);
             const gold = (chat) => foldChat(chat).state.entities.pc.sheet.gold;
@@ -215,7 +218,7 @@ export async function hudMatrixSmoke({ page, idle, calls, out, getDriver, setDri
                 events: events.map((e) => e.t), purposes: since(n), coin: [gold(before), gold(paid)], run: a.steps };
             checks.n9CardShownInHud = !!id && shown.includes(`pay:${id}`) && asked.includes(`pay-yes:${id}`) && asked.includes(`pay-no:${id}`);
             checks.n9DeclineBooksNothing = declined.length === before.length && afterNo.includes(`pay:${id}`) && !afterNo.includes(`pay-yes:${id}`);
-            checks.n9PayYesSellsOnce = paid[u]?.mes === `#pay ${id}` && events.filter((e) => e.t === 'coin.changed').length === 1 && gold(paid) === gold(before) + 1
+            checks.n9PayYesSellsOnce = paid[u]?.mes === `#pay ${id}` && events.filter((e) => e.t === 'coin.changed').length === 1 && gold(paid) === gold(before) + 2
                 && foldChat(paid).state.objects['obj.loot.feral_dog.pelt.f']?.holder?.entity === 'npc.malessa' && !(await keys()).some((k) => k.startsWith('pay'));
             await getDriver().reload(); setDriver(); await idle();
             const again = await chatNow();

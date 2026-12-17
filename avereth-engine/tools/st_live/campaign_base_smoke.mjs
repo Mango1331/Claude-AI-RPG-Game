@@ -95,7 +95,7 @@ export async function campaignBaseSmoke({ page, idle, calls, send, getDriver, se
         notes.hall = hall;
         checks.atGuildHall = hall.at === HALL && !!hall.clerk && !!hall.hild;
         let n = calls.length;
-        reply([{ seq: 1, type: 'guild.register', quote: 'Register me' }, { seq: 2, type: 'pay', to: hall.clerk, amount_gold: 20, for: 'the fee', quote: 'here are the 20 gold', money: { quote: '20 gold' }, recipient_quote: null }],
+        reply([{ seq: 1, type: 'guild.register', quote: 'Register me' }, { seq: 2, type: 'pay', to: hall.clerk, gold: 20, for: 'the fee', quote: 'here are the 20 gold' } /* Handel Stufe 3: pay im Vertrag cmd-2.0 */],
             'The clerk dips his pen. "Alaric, then," he says, writes him into the ledger and slides a Guild plate across the counter.',
             [{ seq: 1, type: 'learn', who: hall.clerk, s: 'Alaric', p: 'name', o: 'Alaric', how: 'told', from: 'pc' }, { seq: 2, type: 'learn', who: hall.hild, s: 'Alaric', p: 'name', o: 'Alaric', how: 'witnessed', from: null }]);
         await send(REGISTER);

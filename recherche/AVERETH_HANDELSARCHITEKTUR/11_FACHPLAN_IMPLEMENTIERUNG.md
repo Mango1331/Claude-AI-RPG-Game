@@ -6,6 +6,12 @@
 soll er unmittelbar als Grundlage eines Implementierungsauftrags dienen. Wo er von den Kapiteln 06–09 abweicht, gilt dieser
 Plan. Die Forschungskapitel bleiben als Beleg erhalten.
 
+> **Umsetzungsstand (17.12.2026, HF1–HF7 jeweils A):**
+> - Die Stufen 0–2 sind umgesetzt und abgenommen ([12](12_UMSETZUNG_STUFEN_0_2.md), [14](14_ABSCHLUSSABNAHME.md)).
+> - Der Vergleich nach §8 lief mit 433 Aufrufen für 0,29 USD ([13](13_OPENROUTER_VERGLEICH.md)). Nach O1 gilt HF6-A:
+>   Stufe 3 und ihr Abbau sind nicht umgesetzt (ENT-506).
+> - Die Richtpreise (HF3) und die Replay-Annahmen warten auf Freigabe ([14 §5](14_ABSCHLUSSABNAHME.md#5--offene-nutzerentscheidungen-und-folgeaufträge)).
+
 **Kurzfassung**
 
 - **Basis:** A0 .302 `8a79798b` auf `experiment/211-openrouter-helper-single-runner`. Der Handelscode ist dort gleich wie in

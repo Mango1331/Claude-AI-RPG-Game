@@ -1,0 +1,605 @@
+{
+ "cases": {
+  "b16-rogue-sale#71": {
+   "fingerprint": "sha256:bf5f9ced19bd99fe31637e9ab1c7fc1f501408a0bfdcd176238b2122ddb727e6",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b16-rogue-sale#77": {
+   "fingerprint": "sha256:e0f02015a871a12b3be6cd107fd638891a02429eac0a031f6bc66a87bc52075e",
+   "category": "semantic",
+   "cause": "KH-ANKAUF",
+   "reason": "Handel Stufe 1.5 (L61, T88): Ankauf zur Engine-Zeile für jeden Käufer, der Gildenclerk kauft Monsterressourcen; ein Verkaufswunsch ohne Preis wird die Ankaufszeile (Preisschild), ein eigener Mindestbetrag bis zum Engine-Preis verkauft sofort zu diesem (Z6)"
+  },
+  "b16-rogue-sale#78": {
+   "fingerprint": "sha256:c737844c728e2afe3a0248c764ef9505e0ebbaf32c6656e51ddf27c4217d8912",
+   "category": "semantic",
+   "cause": "KH-TOLD",
+   "reason": "Handel Stufe 1.2/1.4/1.5 (R3, HF2-A, GPT-Korrektur 4): eine erzählte Zahl für Ware mit Engine-Preis wird told (delta.rejected price_told, Korrektur, PREISSCHILD statt PRICE CONFIRMED); die Zeile, ein Kauf oder Ankauf gilt zum Engine-Preis"
+  },
+  "b17-mage#89": {
+   "fingerprint": "sha256:a9352680fc35081176fc10f87595977c651fc4c5d987c1522bab2ed1f892ad04",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b17-mage#177": {
+   "fingerprint": "sha256:fdbe0369a1995dffcac25c4e8d685f7958e92d8dea3ff345879d95e90518b3ac",
+   "category": "semantic",
+   "cause": "KH-HINT",
+   "reason": "Handel Stufe 1.3 (F) mit .281 C-2: auth.trade nennt den Partner der gebuchten Behandlung; talkingWith liest ihn wie jeden Partner gebuchter Aktionen als Gesprächspartner, der optionale C-Hinweis zu einer anderen Person entfällt"
+  },
+  "b17-mage#181": {
+   "fingerprint": "sha256:d4941afa2bce0595b0000ab3dd25518deb2a9a3f2309fd15843122b121a07f3b",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b17-rogue#9": {
+   "fingerprint": "sha256:7ec0e106aea12279e91a7d6f6f68cc596bd540c7578d45620edf03abba184368",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b17-rogue#19": {
+   "fingerprint": "sha256:c32f5a84770b4f80510454d483a5265fefe8c7f34da8f55a60b8f619d470b5fb",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b17-rogue#26": {
+   "fingerprint": "sha256:fdaec5ac85ead660fcaa94cc2b154d36f0e7e809ecd9827443c9a440a29afa5f",
+   "category": "semantic",
+   "cause": "KH-TOLD",
+   "reason": "Handel Stufe 1.2/1.4/1.5 (R3, HF2-A, GPT-Korrektur 4): eine erzählte Zahl für Ware mit Engine-Preis wird told (delta.rejected price_told, Korrektur, PREISSCHILD statt PRICE CONFIRMED); die Zeile, ein Kauf oder Ankauf gilt zum Engine-Preis"
+  },
+  "b17-rogue#27": {
+   "fingerprint": "sha256:e30b895cdfe59f75be75793e5067609d4fa58b892af059dc3ba8c9206adf599f",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b17-rogue#77": {
+   "fingerprint": "sha256:5ceb72fa6a9a91cb7a52cdd29c2bc8cfbab2883f46dc388adbbd0b590d1502a8",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b17-rogue#163": {
+   "fingerprint": "sha256:fcc09960ceedcbdf0ac89d2f6ad45e81016fb8f20bd4c0011c30ad9b62f7c0fd",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b17-rogue#165": {
+   "fingerprint": "sha256:c4b1d272c1c63db3e04c0543003937c7ed4ba11b1418e287e1eaa91e0883417d",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b17-rogue#167": {
+   "fingerprint": "sha256:106961c4e50eaed46fb85f3b98d1ed221553d931b7cb227b460ac077ffb02e20",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b17-rogue#171": {
+   "fingerprint": "sha256:08de4fe4932fb2f56aec67abca45ad624d6a1eeb93ed3a07154f436aa1812fd8",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b17-rogue#224": {
+   "fingerprint": "sha256:a4e3a1ce588a25e07994249dc0d756e4872cfa117e39c713f66e23dc6f2e0a17",
+   "category": "semantic",
+   "cause": "KH-TOLD",
+   "reason": "Handel Stufe 1.2/1.4/1.5 (R3, HF2-A, GPT-Korrektur 4): eine erzählte Zahl für Ware mit Engine-Preis wird told (delta.rejected price_told, Korrektur, PREISSCHILD statt PRICE CONFIRMED); die Zeile, ein Kauf oder Ankauf gilt zum Engine-Preis"
+  },
+  "b17-rogue#225": {
+   "fingerprint": "sha256:ee3c9b7ee80168fcd093845c7a76002486184b317f55499f9540e6c9dd9ad728",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b17-rogue#227": {
+   "fingerprint": "sha256:05e0306a2b3270f91deed201eb95535eea2ebb72da575f9b45731b7324e0f09f",
+   "category": "semantic",
+   "cause": "KH-ANKAUF",
+   "reason": "Handel Stufe 1.5 (L61, T88): Ankauf zur Engine-Zeile für jeden Käufer, der Gildenclerk kauft Monsterressourcen; ein Verkaufswunsch ohne Preis wird die Ankaufszeile (Preisschild), ein eigener Mindestbetrag bis zum Engine-Preis verkauft sofort zu diesem (Z6)"
+  },
+  "b17-rogue#229": {
+   "fingerprint": "sha256:f3396483610b4e7a349c36eb96b81064ed392028b76c0e07db264f33e22e0ffd",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b17-rogue#247": {
+   "fingerprint": "sha256:dbf623d5252046193ce31e6ecfabad11db2832c89fd5ba2d71cdf3b643ca4d8f",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b17-warrior#23": {
+   "fingerprint": "sha256:145c2fdf0580e41f94cf043de595f87cba85742ddabbdc8a4b1c2d14beee36b6",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b17-warrior#65": {
+   "fingerprint": "sha256:e0dd72bfc23cd4507026747155aaeb38da5fd3c3b1bd2b8e21f84020e34339ca",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b17-warrior#67": {
+   "fingerprint": "sha256:9534015f4508eb20e325b83b62a13e1c67efe160d98df90179a92f921e7991a8",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b17-warrior#69": {
+   "fingerprint": "sha256:1c09fe7424596f3882341f268b92a4951717eaad9144763f0cd4beb665f3323c",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b17-warrior#75": {
+   "fingerprint": "sha256:481b509c0d1b5c08791f3a20e1bacd6638bc75c0d92de5e559dfc1aac14d151b",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b17-warrior#77": {
+   "fingerprint": "sha256:5bb9fac80018ae45baf60a155a6015f0913502c32fe66dfeefcb78dd0de66ad7",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b17-warrior#81": {
+   "fingerprint": "sha256:a1c1666db77ea754612698d905014593cc723e94ae75026cd8c5c001ec5f307a",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b17-warrior#83": {
+   "fingerprint": "sha256:9092dc1d0ccb38e40bfbeb347601a82f3656790accabecd227ff8d9578f96bfe",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b17-warrior#121": {
+   "fingerprint": "sha256:88d7b1fd8a9464a11e47c318e7ae5e7a60245e28fdfe1c70ecd691ac0e7d2d2a",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b17-warrior#134": {
+   "fingerprint": "sha256:59d9fe8909ff0852591e5c523dd551c28bcb2ea9d87a8296c56bdf80c93343c7",
+   "category": "semantic",
+   "cause": "KH-TOLD",
+   "reason": "Handel Stufe 1.2/1.4/1.5 (R3, HF2-A, GPT-Korrektur 4): eine erzählte Zahl für Ware mit Engine-Preis wird told (delta.rejected price_told, Korrektur, PREISSCHILD statt PRICE CONFIRMED); die Zeile, ein Kauf oder Ankauf gilt zum Engine-Preis"
+  },
+  "b17-warrior#143": {
+   "fingerprint": "sha256:76aa05b9391384d0c1a16f3c2fabd0bdce3729532e8a2eddb427b9c0f259dc92",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b17-warrior#185": {
+   "fingerprint": "sha256:45cb4bf0f6b79bb478ecae857016bb9e1cd1e4b1b8837713c59ca810895d484e",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b17-warrior#187": {
+   "fingerprint": "sha256:e2e64ec32716ef2b230101860936846ba6fbdfecf7d8e8f0c2399a6581042b8b",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b17-warrior#223": {
+   "fingerprint": "sha256:464bbba5deea6bde1eb5fdd9114073ae309620c958b72348c13038d61f77993a",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b17-warrior#303": {
+   "fingerprint": "sha256:b6c7669945b0937027cc885cda143c5684b6b0e4a0bdd15db0b4aca6e351e6b7",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b18-rogue#9": {
+   "fingerprint": "sha256:a2f794aae4cafcea3e455474ecbb4a8048cf07b2b3893dd6e53fa8b5d33fdd55",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b18-rogue#37": {
+   "fingerprint": "sha256:0b13b40d92490060cb7efd3874bde2d3e670f5e0b2bd1ff14f976067311fb422",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b18-rogue#89": {
+   "fingerprint": "sha256:31de0875b3af9b90bab1c9d265485d9c38bea8c3866e5622597729d4cfab0453",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b18-rogue#95": {
+   "fingerprint": "sha256:23ee432caccd4b2f2be5a862e3542b59a55d8909c7e8186925977854f5c4d91d",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b18-rogue#131": {
+   "fingerprint": "sha256:36efd5549a8a2f518b7e25ef08c125544055d7a5997b8e399b5fbc66afee72f0",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b18-rogue#137": {
+   "fingerprint": "sha256:eb5ed2db5f0055b45ef71ae1bea4125cfaeddf36aff67a9af63fd64e13ab3f88",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b18-rogue#201": {
+   "fingerprint": "sha256:6cdd7249572f707292d548c230f4bcba60969dd4de23ad22ffd066957ec690e6",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b18-rogue#259": {
+   "fingerprint": "sha256:6d9ac6549e06aca7d7b8541729752bbd8dba75a363998feb2496c039a60c3ef0",
+   "category": "semantic",
+   "cause": "KH-ANKAUF",
+   "reason": "Handel Stufe 1.5 (L61, T88): Ankauf zur Engine-Zeile für jeden Käufer, der Gildenclerk kauft Monsterressourcen; ein Verkaufswunsch ohne Preis wird die Ankaufszeile (Preisschild), ein eigener Mindestbetrag bis zum Engine-Preis verkauft sofort zu diesem (Z6)"
+  },
+  "b18-rogue#261": {
+   "fingerprint": "sha256:74e9b0df40155efcd80a0503feadfe8b3dc0dbbebc7a5a50ae7aa50f05ea0dbc",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b18-warrior#38": {
+   "fingerprint": "sha256:81507d60e90f3371d86abd1547279d46a2559a9ac4ed67ff0ac06501b7c38623",
+   "category": "semantic",
+   "cause": "KH-TOLD",
+   "reason": "Handel Stufe 1.2/1.4/1.5 (R3, HF2-A, GPT-Korrektur 4): eine erzählte Zahl für Ware mit Engine-Preis wird told (delta.rejected price_told, Korrektur, PREISSCHILD statt PRICE CONFIRMED); die Zeile, ein Kauf oder Ankauf gilt zum Engine-Preis"
+  },
+  "b18-warrior#39": {
+   "fingerprint": "sha256:77c644998a1fa301bf5891e7e229b316c1ca80355d9e4c1c02f420decdaa0eff",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b18-warrior#41": {
+   "fingerprint": "sha256:5098024ca4b67f48243c34e31a5d552ad489e6da7171993726c871701991ad32",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b18-warrior#43": {
+   "fingerprint": "sha256:2fd2ad88d6e31f663cc0569168e8fa6d4f83020d91dd000a3885b8161d0af81b",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b18-warrior#45": {
+   "fingerprint": "sha256:75253286023a764542fc441ad4c4a1088c80cda5aff98357a96f297c79c298ba",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b18-warrior#165": {
+   "fingerprint": "sha256:010e08eb373c2142e1006ccebb0f3f5323e99ea60812a202a4205e57a6a98676",
+   "category": "semantic",
+   "cause": "KH-ANKAUF",
+   "reason": "Handel Stufe 1.5 (L61, T88): Ankauf zur Engine-Zeile für jeden Käufer, der Gildenclerk kauft Monsterressourcen; ein Verkaufswunsch ohne Preis wird die Ankaufszeile (Preisschild), ein eigener Mindestbetrag bis zum Engine-Preis verkauft sofort zu diesem (Z6)"
+  },
+  "b18-warrior#166": {
+   "fingerprint": "sha256:592ae4a1c349cfe9d7db506fcbfdb621af8a990d3e03d402df49009ce61b7413",
+   "category": "semantic",
+   "cause": "KH-TOLD",
+   "reason": "Handel Stufe 1.2/1.4/1.5 (R3, HF2-A, GPT-Korrektur 4): eine erzählte Zahl für Ware mit Engine-Preis wird told (delta.rejected price_told, Korrektur, PREISSCHILD statt PRICE CONFIRMED); die Zeile, ein Kauf oder Ankauf gilt zum Engine-Preis"
+  },
+  "b18-warrior#167": {
+   "fingerprint": "sha256:7cf9c0140b6810d875cde352f81813a81fe08b47a7085fd4f8d0104f671d8bed",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b18-warrior#173": {
+   "fingerprint": "sha256:da7e7ed2f70961ab1ede8bb8f425afab7a35c1f8a18efefbdfc8a139057382b7",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b18-warrior#175": {
+   "fingerprint": "sha256:78b4d16b445493c4801bf25de0ee7aad4456161fd56301c07071a4f38ca2b224",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b18-warrior#177": {
+   "fingerprint": "sha256:afc2675d8f8c3d1d51070f42b152fed4c26ff9062dd073551c7f571f321c8379",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b18-warrior#227": {
+   "fingerprint": "sha256:e3cfdac2b6adf4f13b410052fde4c901c1833da508d25523c06aa40cfb90ee87",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b18-warrior#233": {
+   "fingerprint": "sha256:9aab0156b1f7f79f8197f64c733320d4eebe910a60d629122391429593be9abe",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b18-warrior#257": {
+   "fingerprint": "sha256:75eeadf72b455288408272f4b9cde2fc5b3a88e06aa01ecf790c01cb9ac4b4c0",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b18-warrior#259": {
+   "fingerprint": "sha256:436cfa3db7845f3d4f3868aa4459f4cb908655a205d755d09a110f7f786c5657",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b18-warrior#317": {
+   "fingerprint": "sha256:045236baab1a812a870087740fd47afd5e307ab5085736682316354f7dd67a28",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b18-warrior#323": {
+   "fingerprint": "sha256:29f1b503552e3aa35121e5f9282600f9271657c84c248a7a4402952e5b3ce64a",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b19-mage#39": {
+   "fingerprint": "sha256:cb69ee8e9479da7e85b5d07a94490f43be39957ec6e2848744f18cd27bcbc108",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b19-mage#45": {
+   "fingerprint": "sha256:b64737dd5341ef081fdde95ef5406f691a2579dbd69dd87d24b70f8a8623ef3d",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b19-mage#99": {
+   "fingerprint": "sha256:f1a3f550c584cfa4656630102102e9eeaf6d13beca8c8ab99cad8020e4d8c6fd",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b19-mage#101": {
+   "fingerprint": "sha256:1372b09b886951912a048c32b981d9cf239ac900c2a3878406615a9cb5b13f80",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b19-mage#107": {
+   "fingerprint": "sha256:0ace443f5818d4f26c915dee73b4ceff88116c0a63c6f5b6330bc02934c9e605",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b19-mage#109": {
+   "fingerprint": "sha256:5a81980d14a4e4da327ea03951d6c04dbcdc63ecbac59e901b8e88476fe2e12d",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b19-mage#135": {
+   "fingerprint": "sha256:264eb7409c2faa43794aa8d4091e255853415501148e464e6a13cf33be21dbac",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b19-mage#142": {
+   "fingerprint": "sha256:f428a9aac0179129c65bcf33b065533ddd251bfde1a6f48c5612952451838978",
+   "category": "semantic",
+   "cause": "KH-TOLD",
+   "reason": "Handel Stufe 1.2/1.4/1.5 (R3, HF2-A, GPT-Korrektur 4): eine erzählte Zahl für Ware mit Engine-Preis wird told (delta.rejected price_told, Korrektur, PREISSCHILD statt PRICE CONFIRMED); die Zeile, ein Kauf oder Ankauf gilt zum Engine-Preis"
+  },
+  "b19-mage#171": {
+   "fingerprint": "sha256:065ac4dcc0bd9530ce57db5a0c38f7e715e77fc05d42bf3f865810fd2c38c8f7",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b19-rogue#39": {
+   "fingerprint": "sha256:251502064eeaad11ebe0f3fefad613014fa0aa7ad33a24179f6b236d61cc55ef",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b19-rogue#40": {
+   "fingerprint": "sha256:9ba07a04e531eaab462817dea54a6eadee3660851cf74ee16581d193fa0b7309",
+   "category": "semantic",
+   "cause": "KH-TOLD",
+   "reason": "Handel Stufe 1.2/1.4/1.5 (R3, HF2-A, GPT-Korrektur 4): eine erzählte Zahl für Ware mit Engine-Preis wird told (delta.rejected price_told, Korrektur, PREISSCHILD statt PRICE CONFIRMED); die Zeile, ein Kauf oder Ankauf gilt zum Engine-Preis"
+  },
+  "b19-rogue#45": {
+   "fingerprint": "sha256:1eaf97668476d762ab52cea4e4a7780a58a3c76832f011b35763226c96cd90eb",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b19-rogue#48": {
+   "fingerprint": "sha256:c896482805c8339668a4e60012635c9799a51d0dd2b282629e29e8449e6c0bc5",
+   "category": "semantic",
+   "cause": "KH-TOLD",
+   "reason": "Handel Stufe 1.2/1.4/1.5 (R3, HF2-A, GPT-Korrektur 4): eine erzählte Zahl für Ware mit Engine-Preis wird told (delta.rejected price_told, Korrektur, PREISSCHILD statt PRICE CONFIRMED); die Zeile, ein Kauf oder Ankauf gilt zum Engine-Preis"
+  },
+  "b19-rogue#49": {
+   "fingerprint": "sha256:b3d480bb94112be00a0863d97c2f572a444745c535c7f05ef773d7d88178343e",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b19-warrior#77": {
+   "fingerprint": "sha256:2efed599a451b444f74e9b7b1a87e8899c24010e9f16ed4766646e275e326eed",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b19-warrior#79": {
+   "fingerprint": "sha256:e6c660b66a17cc1d08a89b55f5f2fcc9fd97bc369d4e17ad278db4f77c454fb6",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b19-warrior#86": {
+   "fingerprint": "sha256:cef882e0b3598468052eafe51f92a0a99de675cbfef9c469029cb9079f75fdca",
+   "category": "semantic",
+   "cause": "KH-TOLD",
+   "reason": "Handel Stufe 1.2/1.4/1.5 (R3, HF2-A, GPT-Korrektur 4): eine erzählte Zahl für Ware mit Engine-Preis wird told (delta.rejected price_told, Korrektur, PREISSCHILD statt PRICE CONFIRMED); die Zeile, ein Kauf oder Ankauf gilt zum Engine-Preis"
+  },
+  "b19-warrior#90": {
+   "fingerprint": "sha256:9017e5ecb8979ea517f5ae50ff6d5e9098e79aad114d65a0dee6585119aeb561",
+   "category": "semantic",
+   "cause": "KH-TOLD",
+   "reason": "Handel Stufe 1.2/1.4/1.5 (R3, HF2-A, GPT-Korrektur 4): eine erzählte Zahl für Ware mit Engine-Preis wird told (delta.rejected price_told, Korrektur, PREISSCHILD statt PRICE CONFIRMED); die Zeile, ein Kauf oder Ankauf gilt zum Engine-Preis"
+  },
+  "b19-warrior#91": {
+   "fingerprint": "sha256:d75d12aacfba811bf2b505e2e6acfff2f5e08bb5dda72f3523236e811d1d8442",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b19-warrior#109": {
+   "fingerprint": "sha256:ef06f76719f1b341a6b1afa3efa3753fd0de2b791dedeffb6176d6dc51abdecb",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b19-warrior#112": {
+   "fingerprint": "sha256:0340950dfc1ec8f0bdfcef34a30e5e8f1b673fc614f65498be1dabb98722788c",
+   "category": "semantic",
+   "cause": "KH-TOLD",
+   "reason": "Handel Stufe 1.2/1.4/1.5 (R3, HF2-A, GPT-Korrektur 4): eine erzählte Zahl für Ware mit Engine-Preis wird told (delta.rejected price_told, Korrektur, PREISSCHILD statt PRICE CONFIRMED); die Zeile, ein Kauf oder Ankauf gilt zum Engine-Preis"
+  },
+  "b19-warrior#113": {
+   "fingerprint": "sha256:da6997ce998e6f339c000e85dffadba610e0cd2069a4f440c664144bc99757eb",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b19-warrior#163": {
+   "fingerprint": "sha256:ee8f32acee5441aa56a2e7cfb3a0a7ad15d9692be1258db24141b304670fb593",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b19-warrior#165": {
+   "fingerprint": "sha256:17512be924e69cacedbdd69338cf1c938c607b6926c6aeff76130e08366010c1",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b19-warrior#169": {
+   "fingerprint": "sha256:6f2ebf9cf4eab3e3ec9553f8d02010fb901efa90c3a200aa85be117cc7911842",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b19-warrior#207": {
+   "fingerprint": "sha256:c8b97dd85ecc6e6a9b149f63d23e51c93e2de0756a8d42fa050674cb3e87ca6f",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b19-warrior#247": {
+   "fingerprint": "sha256:ee3c3754f46156f59d276bd743e6584f74feb308e1d34ca4cd08474eb5bd790e",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b19-warrior#320": {
+   "fingerprint": "sha256:56a12911c4207e65497dbae2d55b4966a6bcdf21334d1607b3811773099b854c",
+   "category": "semantic",
+   "cause": "KH-TOLD",
+   "reason": "Handel Stufe 1.2/1.4/1.5 (R3, HF2-A, GPT-Korrektur 4): eine erzählte Zahl für Ware mit Engine-Preis wird told (delta.rejected price_told, Korrektur, PREISSCHILD statt PRICE CONFIRMED); die Zeile, ein Kauf oder Ankauf gilt zum Engine-Preis"
+  },
+  "b19-warrior#323": {
+   "fingerprint": "sha256:75ee00a8986d4bc7f7a8032fbf136b57ee47f93e766141a66d803b5c8fc7e478",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b19-warrior#329": {
+   "fingerprint": "sha256:6cff6bf28323aa36bf04885336397ed7947fdc48d5e35dfd7020b9a093afecab",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b19-warrior#331": {
+   "fingerprint": "sha256:343bf0456549c74ab3ca92497d2609d25a130b4c86ccf57b830b4a3a7ced26ea",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b19-warrior#333": {
+   "fingerprint": "sha256:f0559c2e12279a1809d1c33cc7e8270f58b68af80a1181f87e974221677cc9eb",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b19-warrior#334": {
+   "fingerprint": "sha256:ed5c67465507f1ca63f0ff22eeeb16da152223a4f368d912f455aa6c7b878d70",
+   "category": "semantic",
+   "cause": "KH-AMPLE",
+   "reason": "Handel Stufe 0.4/1.2 (ENT-438): ein GEAR-MARKET-Wertesatz je Händler; das offene Regal bleibt stehen (ample) und überspringt Schlüssel, die es hält, statt jede Woche einen weiteren offenen Satz derselben Waffen anzulegen"
+  },
+  "b19-warrior#339": {
+   "fingerprint": "sha256:7f188cb44382a66511f6df36021ae51938d4484e7c32d7611f8d3446ad991ed1",
+   "category": "protocol",
+   "cause": "KH-AUTH",
+   "reason": "Handel Stufe 1.3 (F) und 1.8: der Zug hält seinen Handelspartner (outcome.auth.trade, Fokus des Erzählerblocks) und an einer freien Zahlungskarte die optionale Antwort card (expected_keys); Buchung, Welt und Text des Zuges gleich"
+  },
+  "b19-warrior#343": {
+   "fingerprint": "sha256:d791d99dc8f56bf42fb8f85e74a5e3ea1eefe824e5c5c5a94cef0eab5237da51",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  },
+  "b19-warrior#347": {
+   "fingerprint": "sha256:95fce6d68258b61d6bef0bd550dd7cd44d195b9fd33beaccd1e37f75e9f79379",
+   "category": "mechanical",
+   "cause": "KH-WARE",
+   "reason": "Handel Stufe 0.2/0.3: ein gekauftes Objekt trägt seinen Warenschlüssel samt Zeile und Verkäufer (object.ware), ein verkauftes seinen Käufer (object.moved sold_to, Eigentum); Angebotszeilen tragen ihren Schlüssel; Mengen, Preise und Gold gleich; dazu ggf. auth.trade (1.3)"
+  }
+ },
+ "base_open_changed": {
+  "b16-rogue-sale#79": "KH-ANKAUF",
+  "b17-mage#179": "KH-AUTH",
+  "b17-warrior#118": "KH-TOLD",
+  "b17-warrior#258": "KH-TOLD",
+  "b18-rogue#36": "KH-TOLD",
+  "b18-warrior#164": "KH-TOLD",
+  "b18-warrior#170": "KH-TOLD",
+  "b18-warrior#230": "KH-AMPLE",
+  "b18-warrior#256": "KH-WARE",
+  "b18-warrior#316": "KH-TOLD",
+  "b19-mage#151": "KH-WARE",
+  "b19-mage#163": "KH-WARE",
+  "b19-rogue#38": "KH-TOLD",
+  "b19-warrior#46": "KH-TOLD",
+  "b19-warrior#157": "KH-AUTH",
+  "b19-warrior#168": "KH-TOLD",
+  "b19-warrior#351": "KH-AUTH"
+ }
+}

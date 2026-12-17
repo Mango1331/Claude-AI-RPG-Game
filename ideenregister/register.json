@@ -28245,7 +28245,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Wirtschaftsdiskussion zum Architekturfachplan, 08.12.2026)",
    "gueltig": "gilt",
-   "grund": "Eine einzige erzählte Münzsorte Gold mit abstraktem ganzzahligem Guthaben, keine Stückelung, Umrechnung oder Wechselgeld. Vorhandene Werte wertgleich auf die kleinste bisherige Einheit abbilden, keine Neubalance. Standardwaren mit vorhandenen Engineprofilen/-preisen; kreative Waren und Dienstleistungen frei vom Narrator, einmal durch Extractor als konkretes Angebot erfassen, Engine speichert Identität, Preis, Menge und bucht bei eindeutiger Zustimmung. Gemeinsames Handels-HUD und Freitext; keine erneute Preisinterpretation beim Kauf, Feilschen bleibt. Geschützte Mechanik, Preisgrenzen, Empfänger, atomarer Besitz-/Geldwechsel und Schutz vor Doppelzahlung bleiben; Leistungserbringung nicht mit Zahlung gleichsetzen. Keine separate Shop-/Lagerwirtschaft; HANDEL-01/06 bleiben zurückgestellt. Nutzerpräzisierung nach GPT-Gegenreview: Gold als einzige Währung konsistent in Weltlore, Lorebook und regulären Modellkontexten (auch ohne Wirtschafts-Trigger); keine stillen Buchungen aus anderen Münzeinheiten. Gegenstandswerte unabhängig vom Handelspreis, verbindlicher Enginepreis nur mit gedeckter Spielerzustimmung. Bestehende Balanceregeln und Preisrichtwerte unverändert. In Paket 1 mit Vertrags-/HUD-Anbindung in Paket 4 geplant, nicht implementiert oder beauftragt.",
+   "grund": "Eine einzige erzählte Münzsorte Gold mit abstraktem ganzzahligem Guthaben, keine Stückelung, Umrechnung oder Wechselgeld. Vorhandene Werte wertgleich auf die kleinste bisherige Einheit abbilden, keine Neubalance. Standardwaren mit vorhandenen Engineprofilen/-preisen; kreative Waren und Dienstleistungen frei vom Narrator, einmal durch Extractor als konkretes Angebot erfassen, Engine speichert Identität, Preis, Menge und bucht bei eindeutiger Zustimmung. Gemeinsames Handels-HUD und Freitext; keine erneute Preisinterpretation beim Kauf, Feilschen bleibt. Geschützte Mechanik, Preisgrenzen, Empfänger, atomarer Besitz-/Geldwechsel und Schutz vor Doppelzahlung bleiben; Leistungserbringung nicht mit Zahlung gleichsetzen. Keine separate Shop-/Lagerwirtschaft; HANDEL-01/06 bleiben zurückgestellt. Nutzerpräzisierung nach GPT-Gegenreview: Gold als einzige Währung konsistent in Weltlore, Lorebook und regulären Modellkontexten (auch ohne Wirtschafts-Trigger); keine stillen Buchungen aus anderen Münzeinheiten. Gegenstandswerte unabhängig vom Handelspreis, verbindlicher Enginepreis nur mit gedeckter Spielerzustimmung. Bestehende Balanceregeln und Preisrichtwerte unverändert. In Paket 1 mit Vertrags-/HUD-Anbindung in Paket 4 geplant, nicht implementiert oder beauftragt. Seit 17.12.2026 (HF1 c, ENT-504): Tabellendienste und Grundwaren erhalten nach der Balancing-Freigabe einen Engine-Preis aus der Richtpreistabelle; kreative Waren bepreist weiter der Erzähler.",
    "aliase": [],
    "kennungen": [],
    "seit": "08.12.2026 (Fachplan, noch nicht implementiert)",
@@ -28257,7 +28257,8 @@
     "HANDEL-03",
     "HANDEL-04",
     "HANDEL-06",
-    "HANDEL-07"
+    "HANDEL-07",
+    "ENT-504"
    ],
    "belege": [
     [
@@ -28648,7 +28649,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Auftrag „Designvereinfachungen, nutzerorientierter OpenRouter-Naturtest und experimentelle Weiterentwicklung“, 10.12.2026)",
    "gueltig": "gilt",
-   "grund": "D2 Variante B: Händler dürfen Angebote und Preise ändern. Geschützt ist der Preis einer konkreten, vom Spieler bereits angenommenen Kaufentscheidung, nicht jeder irgendwann genannte Preis. Keine ungefragte höhere Abbuchung; ein abweichendes Angebot ist eine neue Entscheidung des Spielers. PRICE-01/02/03 werden nicht durch weitere Wortähnlichkeitsheuristiken fortgeführt. Umsetzung im Experiment (`f15fd527`): Block „PRICE STANDS“ (`.282 K6 S13`), PRICE-01 `listsMore`, PRICE-02 `closest` und Hinweis HAN-05 entfernt; ein neues Angebot ersetzt das alte (`repriced`); gebucht wird nur, was er annimmt. Ersetzt im Experiment ENT-376 (S13-B) und den S13-Teil von ENT-383; HANDEL-11 ist damit gegenstandslos. Natürliches Ergebnis: Neu genannte Preise wurden zum neuen Preis gekauft (N2-M-42003 #28, N4-M-42009 #37, auf N8 P3-W-43001-N8 #23), keine höhere Abbuchung als angenommen, kein Preiswächter mehr nötig. Offen bleibt der Listenpreis gewöhnlicher F-Ausrüstung (HANDEL-14). Keine Produktübernahme: A0 `851f6278` bleibt der reguläre Stand; empfohlener Experimentstand N8 `b7dc9559`.",
+   "grund": "D2 Variante B: Händler dürfen Angebote und Preise ändern. Geschützt ist der Preis einer konkreten, vom Spieler bereits angenommenen Kaufentscheidung, nicht jeder irgendwann genannte Preis. Keine ungefragte höhere Abbuchung; ein abweichendes Angebot ist eine neue Entscheidung des Spielers. PRICE-01/02/03 werden nicht durch weitere Wortähnlichkeitsheuristiken fortgeführt. Umsetzung im Experiment (`f15fd527`): Block „PRICE STANDS“ (`.282 K6 S13`), PRICE-01 `listsMore`, PRICE-02 `closest` und Hinweis HAN-05 entfernt; ein neues Angebot ersetzt das alte (`repriced`); gebucht wird nur, was er annimmt. Ersetzt im Experiment ENT-376 (S13-B) und den S13-Teil von ENT-383; HANDEL-11 ist damit gegenstandslos. Natürliches Ergebnis: Neu genannte Preise wurden zum neuen Preis gekauft (N2-M-42003 #28, N4-M-42009 #37, auf N8 P3-W-43001-N8 #23), keine höhere Abbuchung als angenommen, kein Preiswächter mehr nötig. Offen bleibt der Listenpreis gewöhnlicher F-Ausrüstung (HANDEL-14). Keine Produktübernahme: A0 `851f6278` bleibt der reguläre Stand; empfohlener Experimentstand N8 `b7dc9559`. Seit 17.12.2026 (HF1 b, ENT-504): Angebot und Preis ändern sich nur bei erfassten Zeilen; Engine-Zeilen geregelter Ware bleiben fest.",
    "aliase": [],
    "kennungen": [],
    "seit": "10.12.2026 (Nutzerauftrag; im Experiment umgesetzt ab `f15fd527`, empfohlener Experimentstand N8 `b7dc9559`, keine Produktübernahme)",
@@ -28664,7 +28665,8 @@
     "ENT-431",
     "ENT-432",
     "ENT-433",
-    "ENT-434"
+    "ENT-434",
+    "ENT-504"
    ],
    "belege": [
     [
@@ -28989,7 +28991,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Nutzerentscheidungen E1–E6 nach dem GPT-Gegenreview, 11.12.2026)",
    "gueltig": "gilt",
-   "grund": "E4 Variante B: Gewöhnliche Stückwaren ohne ausdrückliche Mengenbeschränkung gelten als ausreichend verfügbar. Einzelstücke und ausdrücklich begrenzter Vorrat bleiben begrenzt. Wegen geringer praktischer Relevanz kein eigenes Warenwirtschaftssystem und nur eine kleine Änderung. Umsetzungsstand: beschlossen, nicht implementiert; Umsetzung bewusst zurückgestellt (ENT-441, Auftrag N9): nicht Voraussetzung für den persönlichen Usertest.",
+   "grund": "E4 Variante B: Gewöhnliche Stückwaren ohne ausdrückliche Mengenbeschränkung gelten als ausreichend verfügbar. Einzelstücke und ausdrücklich begrenzter Vorrat bleiben begrenzt. Wegen geringer praktischer Relevanz kein eigenes Warenwirtschaftssystem und nur eine kleine Änderung. Umsetzungsstand: beschlossen, nicht implementiert; Umsetzung bewusst zurückgestellt (ENT-441, Auftrag N9): nicht Voraussetzung für den persönlichen Usertest. Seit 17.12.2026 umgesetzt (Handelsstufe 1.2, ENT-504): Alltagsware am Regal hat ausreichenden Bestand (ample).",
    "aliase": [],
    "kennungen": [],
    "seit": "11.12.2026 (Nutzerentscheidung nach GPT-Gegenreview)",
@@ -28997,7 +28999,8 @@
    "siehe": [
     "ENT-430",
     "ENT-441",
-    "HANDEL-13"
+    "HANDEL-13",
+    "ENT-504"
    ],
    "belege": [
     [
@@ -29016,7 +29019,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Nutzerentscheidungen E1–E6 nach dem GPT-Gegenreview, 11.12.2026)",
    "gueltig": "gilt",
-   "grund": "E5 Variante B: Der Listenpreis ist Orientierung und ersetzt einen glaubwürdigen konkreten Händlerpreis nicht zwingend. D2 und der Schutz des akzeptierten Preises gelten; keine allgemeine Ökonomie-Neubalance. Umsetzungsstand: beschlossen, nicht implementiert; Umsetzung bewusst zurückgestellt (ENT-441, Auftrag N9): nicht Voraussetzung für den persönlichen Usertest.",
+   "grund": "E5 Variante B: Der Listenpreis ist Orientierung und ersetzt einen glaubwürdigen konkreten Händlerpreis nicht zwingend. D2 und der Schutz des akzeptierten Preises gelten; keine allgemeine Ökonomie-Neubalance. Umsetzungsstand: beschlossen, nicht implementiert; Umsetzung bewusst zurückgestellt (ENT-441, Auftrag N9): nicht Voraussetzung für den persönlichen Usertest. Seit 17.12.2026 für geregelte Ware abgelöst (HF1 a, ENT-504): Dort ist der Engine-Preis bindend, ein erzählter anderer Preis wird nur told.",
    "aliase": [],
    "kennungen": [],
    "seit": "11.12.2026 (Nutzerentscheidung nach GPT-Gegenreview)",
@@ -29024,7 +29027,8 @@
    "siehe": [
     "ENT-429",
     "ENT-441",
-    "HANDEL-14"
+    "HANDEL-14",
+    "ENT-504"
    ],
    "belege": [
     [
@@ -30481,14 +30485,15 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Übernahmeauftrag nach positivem GPT-Review)",
    "gueltig": "gilt",
-   "grund": "Den geprüften Stand 0c17b4f7 vollständig übernehmen. Beim Ankauf gelten 75 Prozent für Monsterressourcen und 50 Prozent für Ausrüstung und gewöhnliche Handelswaren. Preise bleiben dynamisch über die Ränge hinweg. Vollständig ausverkaufte Standardlose können nach 24 Spielstunden nachgeliefert werden. Die fünf Beobachtungspunkte in HANDEL-19 bleiben späteren Usertests vorbehalten.",
+   "grund": "Den geprüften Stand 0c17b4f7 vollständig übernehmen. Beim Ankauf gelten 75 Prozent für Monsterressourcen und 50 Prozent für Ausrüstung und gewöhnliche Handelswaren. Preise bleiben dynamisch über die Ränge hinweg. Vollständig ausverkaufte Standardlose können nach 24 Spielstunden nachgeliefert werden. Die fünf Beobachtungspunkte in HANDEL-19 bleiben späteren Usertests vorbehalten. Seit 17.12.2026 (HF1 d, ENT-504): Der 24-h-Nachschub entfällt für Alltagsware mit ausreichendem Bestand (ample); der Ankauf 75/50 % bleibt und gilt für jeden Käufer.",
    "aliase": [],
    "kennungen": [],
    "seit": "15.12.2026",
    "reaktivierung": "",
    "siehe": [
     "HANDEL-19",
-    "ENT-481"
+    "ENT-481",
+    "ENT-504"
    ],
    "belege": [
     [
@@ -30960,6 +30965,109 @@
     [
      "Angenommene Abweichungen (accepted.json @ 91cd56d1)",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/91cd56d1cdefe128e315d147832569a7fabfbd1b/avereth-engine/tests/replay/reference/accepted.json"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-504",
+   "titel": "Preisautorität und lokaler Handel (HF1-A)",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Umsetzungsauftrag Handels- und Zahlungsarchitektur, 17.12.2026, HF1–HF7 jeweils A)",
+   "gueltig": "gilt",
+   "grund": "Kanonpaket HF1-A, umgesetzt in den Handelsstufen 0–2 auf A0 nach .303. (a) Für geregelte Ware (reguläre F-Ausrüstung, Heil- und Stärkungsware, nach Freigabe die Richtpreise) ist der Engine-Preis bindend; ein erzählter anderer Betrag wird nur als told festgehalten und im Preisschild gezeigt, eine Zusage dazu bucht nicht, sondern bietet einen Knopf zum Engine-Preis. (b) Angebot und Preis ändern sich nur bei erfassten Zeilen (Unikate, Sonderdienste, Ware ohne Preisregel); Engine-Zeilen bleiben fest, je Händler und Warenklasse eine offene Zeile. (c) Tabellendienste erhalten einen Engine-Preis aus der Richtpreistabelle; die vorgeschlagenen Werte bleiben bis zur Balancing-Freigabe aus. Kreative Waren bepreist weiter der Erzähler. (d) Alltagsware hat ausreichenden Bestand (ample) statt 24-h-Nachschub; der Ankauf 75/50 % gilt als Engine-Zeile für jeden Käufer, der Gildenclerk kauft Monsterressourcen. (e) Ein reiner Klickhandel in HUD oder Bühne ist eine Systemaktion mit lokaler Quittung; der nächste erzählte Zug erhält ihn als gebuchte Fakten (trade_since) und bucht nichts doppelt. Handel mit eigenen Worten bleibt ein erzählter Zug. (f) Freie Zahlungen bleiben Karte und #pay; eine abgelehnte Zahlung schließt ihre Karte ohne ausführbaren Knopf. Der bedingte Kauf am Antwortende (E-1) bleibt, weil Stufe 3 ausbleibt (ENT-506). Verkauftes gehört dem Käufer und ist für Alaric nicht frei zu nehmen; Rückgabe oder Geschenk durch den Eigentümer hebt das auf. ENT-430 bleibt sinngemäß erfüllt.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "17.12.2026 (Handelsstufen 0–2 auf A0 nach .303)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-417",
+    "ENT-429",
+    "ENT-430",
+    "ENT-438",
+    "ENT-439",
+    "ENT-486",
+    "ENT-505",
+    "ENT-506"
+   ],
+   "belege": [
+    [
+     "Handelsarchitektur · Fachplan Implementierung (Kapitel 11)",
+     "recherche/AVERETH_HANDELSARCHITEKTUR/11_FACHPLAN_IMPLEMENTIERUNG.md"
+    ],
+    [
+     "Handelsarchitektur · Umsetzung der Stufen 0–2 (Kapitel 12)",
+     "recherche/AVERETH_HANDELSARCHITEKTUR/12_UMSETZUNG_STUFEN_0_2.md"
+    ],
+    [
+     "Handelsarchitektur · Abschlussabnahme und Vorlagen (Kapitel 14)",
+     "recherche/AVERETH_HANDELSARCHITEKTUR/14_ABSCHLUSSABNAHME.md"
+    ],
+    [
+     "Design-Kanon §2 · Preisautorität und lokaler Handel",
+     "02_DESIGN_KANON.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-505",
+   "titel": "Feilschen ohne Wirkung auf den Engine-Preis (HF2-A)",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Umsetzungsauftrag Handels- und Zahlungsarchitektur, 17.12.2026, HF1–HF7 jeweils A)",
+   "gueltig": "gilt",
+   "grund": "Feilschen bleibt Gespräch. Ein erzählter Nachlass oder ein neuer Preis für Ware mit Engine-Preis ändert diesen nicht und erzeugt keine Gegenzeile; der Betrag wird nur told (GPT-Korrektur „Verbindliche Standardpreise auch bei fehlerhaft erzähltem Feilschen beibehalten“). Die vorab festgelegte Folge HF2-B des OpenRouter-Vergleichs (O4: 2 von 10 erzählten Nachlässen) ist dadurch ausgeschlossen. Restrisiko: Erfasst der Extractor einen erzählten Nachlass nicht (O6: 0 von 3), bucht eine spätere einfache Zusage zum Engine-Preis, den die Quittung zeigt. Ein Modus ohne Zahlen in Feilschszenen wäre eine eigene Folgeentscheidung. Ein Feilschwurf bleibt Stufe 4.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "17.12.2026 (Handelsstufen 0–2 auf A0 nach .303)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-504",
+    "ENT-506",
+    "ENT-376"
+   ],
+   "belege": [
+    [
+     "Handelsarchitektur · Fachplan Implementierung (Kapitel 11)",
+     "recherche/AVERETH_HANDELSARCHITEKTUR/11_FACHPLAN_IMPLEMENTIERUNG.md"
+    ],
+    [
+     "Handelsarchitektur · Umsetzung der Stufen 0–2 (Kapitel 12)",
+     "recherche/AVERETH_HANDELSARCHITEKTUR/12_UMSETZUNG_STUFEN_0_2.md"
+    ],
+    [
+     "Handelsarchitektur · OpenRouter-Vergleich und Entscheidung über Stufe 3 (Kapitel 13)",
+     "recherche/AVERETH_HANDELSARCHITEKTUR/13_OPENROUTER_VERGLEICH.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-506",
+   "titel": "Stufe 3 des Handels bleibt aus: Rückfall HF6-A nach dem OpenRouter-Vergleich",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (HF5 A und HF6 A im Umsetzungsauftrag, 17.12.2026), angewandt nach der vorab festgelegten Schwelle O1",
+   "gueltig": "gilt",
+   "grund": "Der Vergleich nach Fachplan 11 §8 (433 Aufrufe, 0,29 USD, GLM-5.3-Flash low, mit A0-Arm) ergab für den Planner-Vertrag der Stufe 3 eine buchungswirksame Fehlbindung von 151 (gezielter Satz an den falschen Händler; dem Vertrag fehlt das Gegenüber), für A0 keine. Nach der Regel „0–1 von 151 und nicht schlechter als A0“ gilt HF6-A: Stufe 3 bleibt aus, die A0-Zustimmung der Stufen 1–2 bleibt mit Z3 und ohne neue Wörter, Unklares erhält das Preisschild mit Knopf. R5 und der Abbau der Wort-Zustimmung (etwa 875–1.750 Zeilen) entfallen; die Wortlisten wachsen nicht. Unmittelbar richtig erkannt wurden 96,4 % (A0 93,7 %). Ein neuer Lauf braucht einen neuen Auftrag; naheliegend sind ein Gegenüber-Feld im Vertrag und eine Prüfung des Verkäufers in consentOf.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "17.12.2026",
+   "reaktivierung": "neuer Auftrag mit Gegenüber-Feld und Nachmessung des neuen Arms (Fachplan 11 §8)",
+   "siehe": [
+    "ENT-504",
+    "ENT-505",
+    "ENT-416",
+    "ENT-430"
+   ],
+   "belege": [
+    [
+     "Handelsarchitektur · Fachplan Implementierung (Kapitel 11)",
+     "recherche/AVERETH_HANDELSARCHITEKTUR/11_FACHPLAN_IMPLEMENTIERUNG.md"
+    ],
+    [
+     "Handelsarchitektur · OpenRouter-Vergleich und Entscheidung über Stufe 3 (Kapitel 13)",
+     "recherche/AVERETH_HANDELSARCHITEKTUR/13_OPENROUTER_VERGLEICH.md"
+    ],
+    [
+     "Handelsarchitektur · Abschlussabnahme und Vorlagen (Kapitel 14)",
+     "recherche/AVERETH_HANDELSARCHITEKTUR/14_ABSCHLUSSABNAHME.md"
     ]
    ]
   }

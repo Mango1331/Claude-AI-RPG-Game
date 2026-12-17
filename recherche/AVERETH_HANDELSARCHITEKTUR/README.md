@@ -8,9 +8,18 @@ Der seither erschienene Build .302 (`8a79798b`) ändert am Handel nichts.
 und fasst H1–H22 zu sieben Entscheidungen HF1–HF7 zusammen. Für Implementierungsaufträge gilt Kapitel 11; die Kapitel
 01–10 bleiben die Forschungsgrundlage.
 
-Keine bezahlten Modellaufrufe, keine Integration in den Produktbranch, keine Anpassung historischer Tests, keine
-Kanonänderung. Dies ist eine Forschungs- und Experimentierphase, keine Freigabe zur produktiven Umstrukturierung. Alle
-Empfehlungen sind Vorschläge für die **GPT-Gegenprüfung** und die **Entscheidung des Nutzers**.
+**Umsetzung (17.12.2026, HF1–HF7 jeweils A):**
+- Die Stufen 0–2 sind auf der Kampfregie .303 umgesetzt und abgenommen ([12](12_UMSETZUNG_STUFEN_0_2.md),
+  [14](14_ABSCHLUSSABNAHME.md)); Produktstand siehe [Branches und Stände](#branches-und-stände).
+- Der OpenRouter-Vergleich nach §8 lief mit 433 Aufrufen für 0,29 USD ([13](13_OPENROUTER_VERGLEICH.md)). Der neue
+  Planner-Vertrag erkannte 96,4 % unmittelbar richtig (A0 93,7 %), buchte aber einen Satz beim falschen Händler (A0
+  keinen). Nach der vorab festgelegten Regel gilt HF6-A: Stufe 3 und ihr großer Abbau sind nicht umgesetzt.
+- Offen sind die Freigabe der Richtpreise und der 97 Replay-Annahmen
+  ([14 §5](14_ABSCHLUSSABNAHME.md#5--offene-nutzerentscheidungen-und-folgeaufträge)). Kanon und Register: ENT-504–506.
+
+Für die Forschungsphase (Kapitel 01–10) galt: keine bezahlten Modellaufrufe, keine Integration in den Produktbranch,
+keine Anpassung historischer Tests, keine Kanonänderung. Sie war eine Forschungs- und Experimentierphase, keine Freigabe zur produktiven Umstrukturierung. Alle
+Empfehlungen waren Vorschläge für die **GPT-Gegenprüfung** und die **Entscheidung des Nutzers**.
 
 ---
 
@@ -108,9 +117,12 @@ Die Pflichtteile 1–9 des Auftrags entsprechen den Kapiteln 01–09.
 | [09 Stufenplan](09_STUFENPLAN.md) | Stufen 0–4, Gates, Rückfälle, Folgelauf X-live, Abstimmung mit anderen Vorhaben |
 | [10 Prüfung](10_PRUEFUNG.md) | adversariale Prüfung dieses Berichts gegen Code und Daten; §6 unabhängiger GPT-Gegenreview |
 | [11 Fachplan Implementierung](11_FACHPLAN_IMPLEMENTIERUNG.md) | implementierungsreifer Plan nach GPT-Gegenreview: Übernahme und Abweichungen, Regeln, Lösung der Problemfelder, Rückfall, Kampfschnittstelle, Ausrüstungsvorbereitung, Stufen mit Abbau, OpenRouter-Vergleich, Tests, Entscheidungen HF1–HF7 |
+| [12 Umsetzung der Stufen 0–2](12_UMSETZUNG_STUFEN_0_2.md) | was gebaut ist, je Stufe und Commit; die sieben GPT-Korrekturen; neue und angepasste Tests; Abbaubilanz; bekannte Altfehler; Verträge und Build |
+| [13 OpenRouter-Vergleich](13_OPENROUTER_VERGLEICH.md) | Vergleich nach §8 (V1 Planner, V2 Erzähler, V3 Extractor), Kosten, Ergebnisse O1–O7, Folgen nach den vorab festgelegten Regeln, Entscheidung HF6-A |
+| [14 Abschlussabnahme](14_ABSCHLUSSABNAHME.md) | Release-Profil und SillyTavern-Probe, Replay-Abweichungen mit Annahmevorschlag, Richtpreise zur Balancing-Durchsicht, offene Entscheidungen |
 | [analyse/](analyse/) | Arbeitsnotizen: Bestandsaufnahme R1–R8, Varianten und Bewertungen, Synthese, Experimentnotizen, Neubewertung |
 | [prototyp/](prototyp/) | Dokumente des Experiments: Ergebnisse, Kritik, Messung, Aufbau (Kopie vom Experimentierbranch) |
-| [daten/](daten/) | maschinenlesbare Ergebnisse: Fehler- und Fallmatrix, Aufrufe, Korpusauswertungen, Metriken, Testbasis |
+| [daten/](daten/) | maschinenlesbare Ergebnisse: Fehler- und Fallmatrix, Aufrufe, Korpusauswertungen, Metriken, Testbasis; [vergleich_8/](daten/vergleich_8/) Vergleich nach §8; [Replay-Annahmevorschlag](daten/replay_annahmen_vorschlag.json) |
 
 ## Vorgehen
 
@@ -136,6 +148,7 @@ Die Pflichtteile 1–9 des Auftrags entsprechen den Kapiteln 01–09.
 | `experiment/211-openrouter-helper-single-runner` @ `c5ba68ec` (.301) | Produktbasis der Untersuchung und des Experiments |
 | `experiment/211-openrouter-helper-single-runner` @ `8a79798b` (.302) | aktueller Produktstand; Handel unverändert |
 | `experiment/trade-architecture` @ `e3399c5f` | Prototyp `src/v5x`, Stufe 0, Tests `tests/v5x` (146/146), Werkzeuge `tools/v5x`, Dokumente `docs/v5x` |
+| `experiment/trade-consolidation` | Umsetzung der Stufen 0–2 auf der Kampfregie .303 (`91cd56d1`), Vergleichswerkzeug `tools/trade_compare`; nach der Abnahme in den Produktbranch übernommen |
 | `main` | dieser Bericht (erarbeitet auf `claude/modest-davinci-e8b45h`); keine Produktdateien |
 
 **Unabhängige Nachprüfung des Experimentierbranchs:**

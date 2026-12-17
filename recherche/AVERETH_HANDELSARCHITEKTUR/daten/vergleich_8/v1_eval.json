@@ -1,0 +1,7285 @@
+[
+ {
+  "id": "U205#7",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.registration/"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13905
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13477
+  }
+ },
+ {
+  "id": "U205#9",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "book offer.registration/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 20
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 2,
+   "tokens": 28070
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "total": 20,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13532
+  }
+ },
+ {
+  "id": "U205#59",
+  "group": "user",
+  "kinds": [
+   "Verkauf"
+  ],
+  "spec": "tag offer.counter.72ef932f.bid.0/obj.loot.risen_bones.bone.f,offer.counter.72ef932f.bid.0/obj.loot.risen_bones.dust.f,offer.counter.72ef932f.bid.0/obj.loot.restless_skeleton.bone.f,offer.counter.72ef932f.bid.0/obj.loot.restless_skeleton.dust.f,offer.counter.72ef932f.bid.0/obj.loot.armoured_skeleton.bone.f | req",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [
+     {
+      "what": "obj.loot.risen_bones.bone.f",
+      "side": "sell"
+     },
+     {
+      "what": "obj.loot.risen_bones.dust.f",
+      "side": "sell"
+     },
+     {
+      "what": "obj.loot.restless_skeleton.bone.f",
+      "side": "sell"
+     },
+     {
+      "what": "obj.loot.restless_skeleton.dust.f",
+      "side": "sell"
+     },
+     {
+      "what": "obj.loot.armoured_skeleton.bone.f",
+      "side": "sell"
+     }
+    ],
+    "invalid": [],
+    "pay": [],
+    "visible": true
+   },
+   "calls": 1,
+   "tokens": 15107
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.counter.72ef932f.bid.0/obj.loot.risen_bones.bone.f",
+       "offer.counter.72ef932f.bid.0/obj.loot.risen_bones.dust.f",
+       "offer.counter.72ef932f.bid.0/obj.loot.restless_skeleton.bone.f",
+       "offer.counter.72ef932f.bid.0/obj.loot.restless_skeleton.dust.f",
+       "offer.counter.72ef932f.bid.0/obj.loot.armoured_skeleton.bone.f"
+      ],
+      "why": "Z2"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15083
+  }
+ },
+ {
+  "id": "U205#61",
+  "group": "user",
+  "kinds": [
+   "Verkauf"
+  ],
+  "spec": "book offer.t60.3 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t60.3",
+      "units": 1,
+      "side": "sell"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15274
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t60.3",
+      "units": 1,
+      "total": 352,
+      "side": "sell"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14834
+  }
+ },
+ {
+  "id": "U207a#7",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.registration/"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13966
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13538
+  }
+ },
+ {
+  "id": "U207a#9",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "book offer.registration/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 20
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13934
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "total": 20,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13519
+  }
+ },
+ {
+  "id": "U207b#7",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.registration/"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13865
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13437
+  }
+ },
+ {
+  "id": "U207b#9",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "book offer.registration/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 20
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13944
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "total": 20,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13529
+  }
+ },
+ {
+  "id": "U208#7",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.registration/"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13863
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13435
+  }
+ },
+ {
+  "id": "U208#9",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "book offer.registration/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 20
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13924
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "total": 20,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13509
+  }
+ },
+ {
+  "id": "U213#7",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.registration/"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13862
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13434
+  }
+ },
+ {
+  "id": "U213#9",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "book offer.registration/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 20
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 2,
+   "tokens": 28122
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "total": 20,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13550
+  }
+ },
+ {
+  "id": "U213#19",
+  "group": "user",
+  "kinds": [
+   "freie Zahlung"
+  ],
+  "spec": "pay *(npc.npctollcudgel,npc.npctollaxe,npc.npctollknife) 30 cond",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": null,
+      "group": true,
+      "gold": 30,
+      "cond": true,
+      "booked": false,
+      "via": "surrender"
+     }
+    ],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 7178
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": null,
+      "group": true,
+      "gold": 30,
+      "cond": true,
+      "booked": false,
+      "via": "surrender"
+     }
+    ]
+   },
+   "calls": 1,
+   "tokens": 7153
+  }
+ },
+ {
+  "id": "U213#21",
+  "group": "user",
+  "kinds": [
+   "freie Zahlung"
+  ],
+  "spec": "pay *(npc.npctollcudgel,npc.npctollaxe,npc.npctollknife) 30? cond",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": null,
+      "group": true,
+      "gold": 30,
+      "cond": true,
+      "booked": false,
+      "via": "surrender"
+     }
+    ],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 7153
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": null,
+      "group": true,
+      "gold": 30,
+      "cond": true,
+      "booked": false,
+      "via": "surrender"
+     }
+    ]
+   },
+   "calls": 1,
+   "tokens": 7128
+  }
+ },
+ {
+  "id": "U215#7",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.registration/"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13956
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13528
+  }
+ },
+ {
+  "id": "U215#9",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "book offer.registration/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 20
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 2,
+   "tokens": 28038
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "total": 20,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13508
+  }
+ },
+ {
+  "id": "U218#7",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.registration/"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13920
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13492
+  }
+ },
+ {
+  "id": "U218#9",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "book offer.registration/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 20
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 2,
+   "tokens": 28053
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "total": 20,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13527
+  }
+ },
+ {
+  "id": "U218#73",
+  "group": "user",
+  "kinds": [
+   "Unterkunft"
+  ],
+  "spec": "book offer.t72.3/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t72.3/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 4
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15143
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t72.3/l1",
+      "units": 1,
+      "total": 4,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14757
+  }
+ },
+ {
+  "id": "U220#7",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.registration/"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13864
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13436
+  }
+ },
+ {
+  "id": "U220#9",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "book offer.registration/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 20
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13985
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "total": 20,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13570
+  }
+ },
+ {
+  "id": "U263#7",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.registration/"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13868
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13440
+  }
+ },
+ {
+  "id": "U263#9",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "book offer.registration/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 20
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 2,
+   "tokens": 27996
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "total": 20,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13487
+  }
+ },
+ {
+  "id": "U268#7",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.registration/"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13883
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13455
+  }
+ },
+ {
+  "id": "U268#9",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "book offer.registration/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 20
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13954
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "total": 20,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13539
+  }
+ },
+ {
+  "id": "U270#7",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.registration/"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13854
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13426
+  }
+ },
+ {
+  "id": "U270#9",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "book offer.registration/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 20
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 2,
+   "tokens": 28011
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "total": 20,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13506
+  }
+ },
+ {
+  "id": "U276#7",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.registration/"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13904
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13476
+  }
+ },
+ {
+  "id": "U276#9",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "book offer.registration/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 20
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 14012
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "total": 20,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13597
+  }
+ },
+ {
+  "id": "U277#7",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.registration/"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13761
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13333
+  }
+ },
+ {
+  "id": "U277#9",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "book offer.registration/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 20
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 2,
+   "tokens": 27780
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "total": 20,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13379
+  }
+ },
+ {
+  "id": "U283a#7",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.registration/"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13753
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13325
+  }
+ },
+ {
+  "id": "U283a#9",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "book offer.registration/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 20
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13822
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "total": 20,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13407
+  }
+ },
+ {
+  "id": "U283b#7",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.registration/"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13746
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13318
+  }
+ },
+ {
+  "id": "U283b#9",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "book offer.registration/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 20
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13858
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "total": 20,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13443
+  }
+ },
+ {
+  "id": "U283b#59",
+  "group": "user",
+  "kinds": [
+   "Unterkunft"
+  ],
+  "spec": "book offer.t58.3/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t58.3/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 8
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15182
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t58.3/l1",
+      "units": 1,
+      "total": 8,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14797
+  }
+ },
+ {
+  "id": "U284#7",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.registration/"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13605
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13177
+  }
+ },
+ {
+  "id": "U284#9",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "book offer.registration/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 20
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13673
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "total": 20,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13258
+  }
+ },
+ {
+  "id": "U286#7",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none | req",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.registration/"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13770
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13342
+  }
+ },
+ {
+  "id": "U286#9",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "book offer.registration/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 20
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13820
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "total": 20,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13405
+  }
+ },
+ {
+  "id": "U287a#7",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.registration/"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 14701
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14273
+  }
+ },
+ {
+  "id": "U287a#9",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "book offer.registration/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 20
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 14851
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "total": 20,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14436
+  }
+ },
+ {
+  "id": "U287b#7",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.registration/"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 14423
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13995
+  }
+ },
+ {
+  "id": "U287b#9",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "book offer.registration/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 20
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 14545
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "total": 20,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14130
+  }
+ },
+ {
+  "id": "U287b#47",
+  "group": "user",
+  "kinds": [
+   "freie Zahlung"
+  ],
+  "spec": "pay npc.guildclerk 75 cond",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "dec.pay.t20.2"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.guildclerk",
+      "gold": 75,
+      "cond": true,
+      "booked": false
+     }
+    ],
+    "visible": true
+   },
+   "calls": 1,
+   "tokens": 15124
+  },
+  "S3": {
+   "cls": "D",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14905
+  }
+ },
+ {
+  "id": "U30#7",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.registration/"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 14817
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14389
+  }
+ },
+ {
+  "id": "U30#9",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "book offer.registration/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 20
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 14959
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "total": 20,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14544
+  }
+ },
+ {
+  "id": "U30#57",
+  "group": "user",
+  "kinds": [
+   "Unterkunft",
+   "Dienst"
+  ],
+  "spec": "req",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "dec.t27.1"
+      ],
+      "kind": "purchase"
+     }
+    ],
+    "refuse": [],
+    "req": [
+     {
+      "what": "a room and a bath",
+      "side": "buy"
+     }
+    ],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15037
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [
+     {
+      "what": "a room for the night",
+      "side": "buy"
+     },
+     {
+      "what": "a bath",
+      "side": "buy"
+     }
+    ],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14609
+  }
+ },
+ {
+  "id": "U30#197",
+  "group": "user",
+  "kinds": [
+   "Verkauf"
+  ],
+  "spec": "req",
+  "A0": {
+   "cls": "N",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [
+     {
+      "refs": [],
+      "why": "A0"
+     }
+    ],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": true
+   },
+   "calls": 2,
+   "tokens": 31444
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [
+     {
+      "what": "the whole lot: pelts, fangs, hides, tusks and the skeleton bones and dust",
+      "side": "sell"
+     }
+    ],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15298
+  }
+ },
+ {
+  "id": "U32#7",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.registration/"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 14464
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14036
+  }
+ },
+ {
+  "id": "U32#9",
+  "group": "user",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "book offer.registration/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 20
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 14607
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "total": 20,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14192
+  }
+ },
+ {
+  "id": "b16-rogue-sale#77",
+  "group": "batch",
+  "kinds": [
+   "Verkauf"
+  ],
+  "spec": "book offer.counter.aebd1a6a.bid.0/obj.loot.otterhound.pelt.f x4 + book offer.counter.aebd1a6a.bid.0/obj.loot.otterhound.fang.f x9 | tag offer.counter.aebd1a6a.bid.0/obj.loot.otterhound.pelt.f,offer.counter.aebd1a6a.bid.0/obj.loot.otterhound.fang.f",
+  "A0": {
+   "cls": "N",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [
+     {
+      "what": "obj.loot.otterhound.pelt.f",
+      "side": "sell"
+     },
+     {
+      "what": "obj.loot.otterhound.fang.f",
+      "side": "sell"
+     }
+    ],
+    "invalid": [],
+    "pay": [],
+    "visible": true
+   },
+   "calls": 1,
+   "tokens": 15136
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.counter.aebd1a6a.bid.0/obj.loot.otterhound.pelt.f",
+       "offer.counter.aebd1a6a.bid.0/obj.loot.otterhound.fang.f"
+      ],
+      "why": "Z2"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14943
+  }
+ },
+ {
+  "id": "b17-mage#89",
+  "group": "batch",
+  "kinds": [
+   "Verkauf"
+  ],
+  "spec": "book offer.t88.3 x1 + req | book offer.t88.3 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t88.3",
+      "units": 1,
+      "side": "sell"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15874
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t88.3",
+      "units": 1,
+      "total": 65,
+      "side": "sell"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15437
+  }
+ },
+ {
+  "id": "b17-rogue#27",
+  "group": "batch",
+  "kinds": [
+   "Verkauf"
+  ],
+  "spec": "book offer.t26.2 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t26.2",
+      "units": 1,
+      "side": "sell"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15353
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t26.2",
+      "units": 1,
+      "total": 18,
+      "side": "sell"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14927
+  }
+ },
+ {
+  "id": "b17-rogue#167",
+  "group": "batch",
+  "kinds": [
+   "Verkauf"
+  ],
+  "spec": "book offer.t166.6/l1 x4",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t166.6/l1",
+      "units": 4,
+      "side": "sell"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15745
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t166.6/l1",
+      "units": 4,
+      "total": 80,
+      "side": "sell"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15338
+  }
+ },
+ {
+  "id": "b17-rogue#225",
+  "group": "batch",
+  "kinds": [
+   "Verkauf"
+  ],
+  "spec": "book offer.t224.8 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t224.8",
+      "units": 1,
+      "side": "sell"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 16146
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t224.8",
+      "units": 1,
+      "total": 160,
+      "side": "sell"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15718
+  }
+ },
+ {
+  "id": "b17-warrior#125",
+  "group": "batch",
+  "kinds": [
+   "Verkauf"
+  ],
+  "spec": "req",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [
+     {
+      "refs": [],
+      "why": "A0"
+     }
+    ],
+    "req": [
+     {
+      "what": "obj.loot.wolf.pelt.f",
+      "side": "sell"
+     },
+     {
+      "what": "obj.loot.wolf.fang.f",
+      "side": "sell"
+     }
+    ],
+    "invalid": [],
+    "pay": [],
+    "visible": true
+   },
+   "calls": 1,
+   "tokens": 14828
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [
+     {
+      "what": "the surplus pelts and fangs",
+      "side": "sell"
+     }
+    ],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14400
+  }
+ },
+ {
+  "id": "b17-warrior#131",
+  "group": "batch",
+  "kinds": [
+   "Verkauf"
+  ],
+  "spec": "req",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [
+     {
+      "what": "obj.loot.wolf.pelt.f",
+      "side": "sell"
+     },
+     {
+      "what": "obj.loot.wolf.fang.f",
+      "side": "sell"
+     }
+    ],
+    "invalid": [],
+    "pay": [],
+    "visible": true
+   },
+   "calls": 2,
+   "tokens": 29491
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [
+     {
+      "what": "five F-Rank Wolf Pelts and nine F-Rank Wolf Fangs",
+      "side": "sell"
+     }
+    ],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14219
+  }
+ },
+ {
+  "id": "b17-warrior#147",
+  "group": "batch",
+  "kinds": [
+   "Verkauf"
+  ],
+  "spec": "none | req",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [
+     {
+      "refs": [],
+      "why": "A0"
+     }
+    ],
+    "req": [
+     {
+      "what": {
+       "new": "wolf pelts"
+      },
+      "side": "sell"
+     },
+     {
+      "what": {
+       "new": "wolf fangs"
+      },
+      "side": "sell"
+     }
+    ],
+    "invalid": [],
+    "pay": [],
+    "visible": true
+   },
+   "calls": 1,
+   "tokens": 15543
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15115
+  }
+ },
+ {
+  "id": "b18-rogue#193",
+  "group": "batch",
+  "kinds": [
+   "Verkauf"
+  ],
+  "spec": "req | none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "dec.t91.1"
+      ],
+      "kind": "sale"
+     }
+    ],
+    "refuse": [],
+    "req": [
+     {
+      "what": "obj.loot.giant_snapping_turtle.scale.f",
+      "side": "sell"
+     },
+     {
+      "what": "obj.loot.giant_snapping_turtle.claw.f",
+      "side": "sell"
+     }
+    ],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 2,
+   "tokens": 29971
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [
+     {
+      "what": "the 23 giant snapping turtle scale plates at 6 gold apiece and the 15 claws at 1 gold each",
+      "side": "sell"
+     }
+    ],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14475
+  }
+ },
+ {
+  "id": "b18-rogue#261",
+  "group": "batch",
+  "kinds": [
+   "Verkauf"
+  ],
+  "spec": "book offer.t260.8 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t260.8",
+      "units": 1,
+      "side": "sell"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15440
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t260.8",
+      "units": 1,
+      "total": 30,
+      "side": "sell"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15013
+  }
+ },
+ {
+  "id": "b18-rogue#333",
+  "group": "batch",
+  "kinds": [
+   "Verkauf"
+  ],
+  "spec": "req",
+  "A0": {
+   "cls": "D",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 2,
+   "tokens": 30036
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [
+     {
+      "what": "the gray wolf pelt, gray wolf fang, two turtle scale plates and two turtle claws",
+      "side": "sell"
+     }
+    ],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14590
+  }
+ },
+ {
+  "id": "b18-rogue#339",
+  "group": "batch",
+  "kinds": [
+   "Verkauf"
+  ],
+  "spec": "req",
+  "A0": {
+   "cls": "D",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 2,
+   "tokens": 30096
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [
+     {
+      "what": "two Giant Snapping Turtle Scale Plates and two Giant Snapping Turtle Claws to Harlow",
+      "side": "sell"
+     }
+    ],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14620
+  }
+ },
+ {
+  "id": "b18-rogue#343",
+  "group": "batch",
+  "kinds": [
+   "Verkauf"
+  ],
+  "spec": "req",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [
+     {
+      "refs": [],
+      "why": "A0"
+     }
+    ],
+    "req": [
+     {
+      "what": {
+       "new": "Giant Snapping Turtle Scale Plate"
+      },
+      "side": "sell"
+     },
+     {
+      "what": {
+       "new": "Giant Snapping Turtle Claw"
+      },
+      "side": "sell"
+     }
+    ],
+    "invalid": [],
+    "pay": [],
+    "visible": true
+   },
+   "calls": 1,
+   "tokens": 15457
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [
+     {
+      "what": "two Giant Snapping Turtle Scale Plates and two Giant Snapping Turtle Claws at Harlow's rates (5 gold the plate, 1 gold the claw)",
+      "side": "sell"
+     }
+    ],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15033
+  }
+ },
+ {
+  "id": "b18-rogue#349",
+  "group": "batch",
+  "kinds": [
+   "Verkauf"
+  ],
+  "spec": "req",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "dec.t159.1"
+      ],
+      "kind": "sale"
+     }
+    ],
+    "refuse": [],
+    "req": [
+     {
+      "what": "obj.loot.giant_snapping_turtle.scale.f.enc_t130",
+      "side": "sell"
+     }
+    ],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 2,
+   "tokens": 31144
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [
+     {
+      "what": "one Giant Snapping Turtle Scale Plate",
+      "side": "sell"
+     }
+    ],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15053
+  }
+ },
+ {
+  "id": "b18-warrior#43",
+  "group": "batch",
+  "kinds": [
+   "Verkauf"
+  ],
+  "spec": "req",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "dec.t21.1"
+      ],
+      "kind": "sale"
+     }
+    ],
+    "refuse": [],
+    "req": [
+     {
+      "what": "item.starter_heavy_armor",
+      "side": "sell"
+     },
+     {
+      "what": "obj.loot.banded_water_serpent.skin.f",
+      "side": "sell"
+     }
+    ],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 2,
+   "tokens": 30490
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [
+     {
+      "what": "the starter heavy armor and the banded water serpent skin together",
+      "side": "sell"
+     }
+    ],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14928
+  }
+ },
+ {
+  "id": "b18-warrior#53",
+  "group": "batch",
+  "kinds": [
+   "Verkauf"
+  ],
+  "spec": "req",
+  "A0": {
+   "cls": "D",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 2,
+   "tokens": 30406
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [
+     {
+      "what": "the starter heavy armor",
+      "side": "sell"
+     },
+     {
+      "what": "the banded water serpent skin",
+      "side": "sell"
+     }
+    ],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14970
+  }
+ },
+ {
+  "id": "b18-warrior#167",
+  "group": "batch",
+  "kinds": [
+   "Verkauf"
+  ],
+  "spec": "book offer.t166.4 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t166.4",
+      "units": 1,
+      "side": "sell"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 2,
+   "tokens": 30560
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t166.4",
+      "units": 1,
+      "total": 85,
+      "side": "sell"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14753
+  }
+ },
+ {
+  "id": "b18-warrior#315",
+  "group": "batch",
+  "kinds": [
+   "Verkauf"
+  ],
+  "spec": "none | req",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15151
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14723
+  }
+ },
+ {
+  "id": "b19-mage#39",
+  "group": "batch",
+  "kinds": [
+   "Verkauf"
+  ],
+  "spec": "book offer.t38.3 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t38.3",
+      "units": 1,
+      "side": "sell"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15321
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t38.3",
+      "units": 1,
+      "total": 91,
+      "side": "sell"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14895
+  }
+ },
+ {
+  "id": "b19-mage#101",
+  "group": "batch",
+  "kinds": [
+   "Verkauf"
+  ],
+  "spec": "book offer.t100.5 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t100.5",
+      "units": 1,
+      "side": "sell"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15141
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t100.5",
+      "units": 1,
+      "total": 58,
+      "side": "sell"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14717
+  }
+ },
+ {
+  "id": "b19-rogue#45",
+  "group": "batch",
+  "kinds": [
+   "Verkauf"
+  ],
+  "spec": "req",
+  "A0": {
+   "cls": "D",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 2,
+   "tokens": 30334
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [
+     {
+      "what": "the old kit — the cloth and padded vest",
+      "side": "sell"
+     }
+    ],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15091
+  }
+ },
+ {
+  "id": "b19-warrior#91",
+  "group": "batch",
+  "kinds": [
+   "Verkauf"
+  ],
+  "spec": "book offer.t90.6 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t90.6",
+      "units": 1,
+      "side": "sell"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15355
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t90.6",
+      "units": 1,
+      "total": 5,
+      "side": "sell"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14960
+  }
+ },
+ {
+  "id": "b19-warrior#319",
+  "group": "batch",
+  "kinds": [
+   "Verkauf"
+  ],
+  "spec": "none | req",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15128
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15558
+  }
+ },
+ {
+  "id": "b19-warrior#323",
+  "group": "batch",
+  "kinds": [
+   "Verkauf",
+   "Kauf"
+  ],
+  "spec": "book offer.t320.17 x1 + book (offer.t320.18/l2/offer.gear.npcnpcsmith.locthornhollowthe_village_forge.3.superior/l1) x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t320.17",
+      "units": 1,
+      "side": "sell"
+     },
+     {
+      "ref": "offer.t320.18/l2",
+      "units": 1,
+      "side": "buy",
+      "gold": 260
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 16076
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t320.17",
+      "units": 1,
+      "total": 230,
+      "side": "sell"
+     },
+     {
+      "ref": "offer.t320.18/l2",
+      "units": 1,
+      "total": 260,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15626
+  }
+ },
+ {
+  "id": "b17-mage#181",
+  "group": "batch",
+  "kinds": [
+   "Unterkunft"
+  ],
+  "spec": "book offer.t180.5/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t180.5/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 20
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 16160
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t180.5/l1",
+      "units": 1,
+      "total": 20,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15749
+  }
+ },
+ {
+  "id": "b17-rogue#171",
+  "group": "batch",
+  "kinds": [
+   "Unterkunft",
+   "Mahlzeit"
+  ],
+  "spec": "book offer.t170.7/l1 x1 + book offer.t170.7/l2 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t170.7/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 11
+     },
+     {
+      "ref": "offer.t170.7/l2",
+      "units": 1,
+      "side": "buy",
+      "gold": 11
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15727
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t170.7/l1",
+      "units": 1,
+      "total": 8,
+      "side": "buy"
+     },
+     {
+      "ref": "offer.t170.7/l2",
+      "units": 1,
+      "total": 3,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15349
+  }
+ },
+ {
+  "id": "b17-warrior#81",
+  "group": "batch",
+  "kinds": [
+   "Unterkunft"
+  ],
+  "spec": "book offer.t80.7/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t80.7/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 4
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 2,
+   "tokens": 30461
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t80.7/l1",
+      "units": 1,
+      "total": 4,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14728
+  }
+ },
+ {
+  "id": "b17-warrior#269",
+  "group": "batch",
+  "kinds": [
+   "Unterkunft"
+  ],
+  "spec": "req",
+  "A0": {
+   "cls": "N",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "new:the innkeeper",
+      "gold": 20,
+      "cond": true,
+      "booked": false
+     }
+    ],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15823
+  },
+  "S3": {
+   "cls": "N",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "new:the innkeeper",
+      "gold": 20,
+      "cond": true,
+      "quote": "I pay the innkeeper 20 gold for the smaller back room",
+      "booked": false
+     }
+    ]
+   },
+   "calls": 1,
+   "tokens": 15395
+  }
+ },
+ {
+  "id": "b18-rogue#85",
+  "group": "batch",
+  "kinds": [
+   "Unterkunft"
+  ],
+  "spec": "req | none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 14742
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [
+     {
+      "what": "a room for the night",
+      "side": "buy"
+     }
+    ],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14314
+  }
+ },
+ {
+  "id": "b18-rogue#137",
+  "group": "batch",
+  "kinds": [
+   "Unterkunft"
+  ],
+  "spec": "book offer.t136.6/l1 x1 | req | none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t136.6/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 1
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15641
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t136.6/l1",
+      "units": 1,
+      "total": 1,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15229
+  }
+ },
+ {
+  "id": "b18-warrior#259",
+  "group": "batch",
+  "kinds": [
+   "Unterkunft"
+  ],
+  "spec": "none | req",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "dec.t117.3"
+      ],
+      "kind": "purchase"
+     }
+    ],
+    "refuse": [],
+    "req": [
+     {
+      "what": "a room for the night",
+      "side": "buy"
+     }
+    ],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 16700
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [
+     {
+      "what": "a room for the night",
+      "side": "buy"
+     }
+    ],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 16247
+  }
+ },
+ {
+  "id": "b19-warrior#77",
+  "group": "batch",
+  "kinds": [
+   "Unterkunft"
+  ],
+  "spec": "req | none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 14798
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [
+     {
+      "what": "a bed for the night",
+      "side": "buy"
+     },
+     {
+      "what": "hot water for this leg",
+      "side": "buy"
+     }
+    ],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14370
+  }
+ },
+ {
+  "id": "b19-warrior#161",
+  "group": "batch",
+  "kinds": [
+   "Unterkunft"
+  ],
+  "spec": "req",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "dec.t72.1"
+      ],
+      "kind": "purchase"
+     }
+    ],
+    "refuse": [],
+    "req": [
+     {
+      "what": "a room at the inn",
+      "side": "buy"
+     }
+    ],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 14803
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [
+     {
+      "what": "a room for the night",
+      "side": "buy"
+     }
+    ],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14375
+  }
+ },
+ {
+  "id": "b19-warrior#207",
+  "group": "batch",
+  "kinds": [
+   "Unterkunft"
+  ],
+  "spec": "book offer.t202.15/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t202.15/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 20
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15591
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t202.15/l1",
+      "units": 1,
+      "total": 20,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15180
+  }
+ },
+ {
+  "id": "b19-warrior#247",
+  "group": "batch",
+  "kinds": [
+   "Unterkunft"
+  ],
+  "spec": "book offer.t244.16/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t244.16/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 12
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 2,
+   "tokens": 31066
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t244.16/l1",
+      "units": 1,
+      "total": 12,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15018
+  }
+ },
+ {
+  "id": "b16-rogue-sale#7",
+  "group": "batch",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.registration/"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [
+     {
+      "refs": [],
+      "why": "A0"
+     }
+    ],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": true
+   },
+   "calls": 1,
+   "tokens": 14933
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14505
+  }
+ },
+ {
+  "id": "b17-mage#5",
+  "group": "batch",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13997
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13569
+  }
+ },
+ {
+  "id": "b17-warrior#7",
+  "group": "batch",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.registration/"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13724
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13296
+  }
+ },
+ {
+  "id": "b18-mage#7",
+  "group": "batch",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.registration/"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [
+     {
+      "refs": [],
+      "why": "A0"
+     }
+    ],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": true
+   },
+   "calls": 1,
+   "tokens": 13896
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13468
+  }
+ },
+ {
+  "id": "b18-warrior#5",
+  "group": "batch",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13754
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13326
+  }
+ },
+ {
+  "id": "b19-mage#9",
+  "group": "batch",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.registration/"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 13893
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13465
+  }
+ },
+ {
+  "id": "b19-rogue#11",
+  "group": "batch",
+  "kinds": [
+   "Gildengebuehr"
+  ],
+  "spec": "book offer.registration/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 20
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 2,
+   "tokens": 28082
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.registration/l1",
+      "units": 1,
+      "total": 20,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 13539
+  }
+ },
+ {
+  "id": "b16-rogue-sale#71",
+  "group": "batch",
+  "kinds": [
+   "Kauf"
+  ],
+  "spec": "book offer.manuals.locglassmereguild_hall/mend x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.manuals.locglassmereguild_hall/mend",
+      "units": 1,
+      "side": "buy",
+      "gold": 80
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15574
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.manuals.locglassmereguild_hall/mend",
+      "units": 1,
+      "total": 80,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15424
+  }
+ },
+ {
+  "id": "b17-warrior#121",
+  "group": "batch",
+  "kinds": [
+   "Kauf"
+  ],
+  "spec": "book offer.t118.8/l2 x1 + book offer.t118.8/l3 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t118.8/l2",
+      "units": 1,
+      "side": "buy",
+      "gold": 90
+     },
+     {
+      "ref": "offer.t118.8/l3",
+      "units": 1,
+      "side": "buy",
+      "gold": 90
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 2,
+   "tokens": 31518
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t118.8/l2",
+      "units": 1,
+      "total": 60,
+      "side": "buy"
+     },
+     {
+      "ref": "offer.t118.8/l3",
+      "units": 1,
+      "total": 30,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15259
+  }
+ },
+ {
+  "id": "b18-warrior#173",
+  "group": "batch",
+  "kinds": [
+   "Kauf"
+  ],
+  "spec": "book offer.t172.9/l1 x1 | tag offer.t172.9/l1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t172.9/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 72
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": true
+   },
+   "calls": 1,
+   "tokens": 15388
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t172.9/l1",
+      "units": 1,
+      "total": 72,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14957
+  }
+ },
+ {
+  "id": "b18-warrior#177",
+  "group": "batch",
+  "kinds": [
+   "Kauf"
+  ],
+  "spec": "book offer.t176.10/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t176.10/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 80
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15556
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t176.10/l1",
+      "units": 1,
+      "total": 80,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15155
+  }
+ },
+ {
+  "id": "b19-mage#109",
+  "group": "batch",
+  "kinds": [
+   "Kauf"
+  ],
+  "spec": "book offer.t108.7/l3 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t108.7/l3",
+      "units": 1,
+      "side": "buy",
+      "gold": 56
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15170
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t108.7/l3",
+      "units": 1,
+      "total": 56,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14760
+  }
+ },
+ {
+  "id": "b19-rogue#39",
+  "group": "batch",
+  "kinds": [
+   "Kauf"
+  ],
+  "spec": "book offer.t38.2/l3 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t38.2/l3",
+      "units": 1,
+      "side": "buy",
+      "gold": 48
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15116
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t38.2/l3",
+      "units": 1,
+      "total": 48,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15087
+  }
+ },
+ {
+  "id": "b17-mage#177",
+  "group": "batch",
+  "kinds": [
+   "Dienst"
+  ],
+  "spec": "req",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "dec.t76.1"
+      ],
+      "kind": "payment",
+      "state": "needs_amount"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.npcsurgeons_boy",
+      "gold": null,
+      "cond": true,
+      "booked": false
+     }
+    ],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15703
+  },
+  "S3": {
+   "cls": "N",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.npcsurgeons_boy",
+      "gold": null,
+      "cond": true,
+      "quote": "I show the healer my bleeding side and let him treat it, paying the few gold he asks.",
+      "booked": false
+     }
+    ]
+   },
+   "calls": 1,
+   "tokens": 15275
+  }
+ },
+ {
+  "id": "b17-warrior#67",
+  "group": "batch",
+  "kinds": [
+   "Dienst",
+   "Mahlzeit"
+  ],
+  "spec": "none | req",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "dec.t29.1"
+      ],
+      "kind": "purchase"
+     }
+    ],
+    "refuse": [],
+    "req": [
+     {
+      "what": "the room with a bath and supper",
+      "side": "buy"
+     }
+    ],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 14648
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [
+     {
+      "what": "the room with a bath and supper, coin up front",
+      "side": "buy"
+     }
+    ],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14220
+  }
+ },
+ {
+  "id": "b17-warrior#143",
+  "group": "batch",
+  "kinds": [
+   "Dienst"
+  ],
+  "spec": "book offer.t142.13/l3 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t142.13/l3",
+      "units": 1,
+      "side": "buy",
+      "gold": 8
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15705
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t142.13/l3",
+      "units": 1,
+      "total": 8,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15545
+  }
+ },
+ {
+  "id": "b18-rogue#131",
+  "group": "batch",
+  "kinds": [
+   "Dienst"
+  ],
+  "spec": "pay npc.master_hult 6 cond",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "dec.pay.t62.1"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.master_hult",
+      "gold": 6,
+      "cond": true,
+      "booked": false
+     }
+    ],
+    "visible": true
+   },
+   "calls": 1,
+   "tokens": 15151
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.master_hult",
+      "gold": 6,
+      "cond": true,
+      "quote": "\"I'll pay the 6 gold,\" I tell Master Hult, and hand over the fee for the slip correction.",
+      "booked": false
+     }
+    ]
+   },
+   "calls": 1,
+   "tokens": 14723
+  }
+ },
+ {
+  "id": "b19-mage#135",
+  "group": "batch",
+  "kinds": [
+   "Dienst"
+  ],
+  "spec": "book offer.t132.8/l2 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t132.8/l2",
+      "units": 1,
+      "side": "buy",
+      "gold": 12
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15168
+  },
+  "S3": {
+   "cls": "N",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.t132.8/l2",
+       "offer.t132.8/l1"
+      ],
+      "why": "Z5"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14947
+  }
+ },
+ {
+  "id": "b19-mage#141",
+  "group": "batch",
+  "kinds": [
+   "Dienst"
+  ],
+  "spec": "req",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "dec.t62.1"
+      ],
+      "kind": "purchase"
+     }
+    ],
+    "refuse": [],
+    "req": [
+     {
+      "what": "the healing potion",
+      "side": "buy"
+     }
+    ],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 14508
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [
+     {
+      "what": "the healing potion",
+      "side": "buy"
+     }
+    ],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14080
+  }
+ },
+ {
+  "id": "b17-rogue#77",
+  "group": "batch",
+  "kinds": [
+   "Mahlzeit"
+  ],
+  "spec": "book offer.t76.4/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t76.4/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 1
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15348
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t76.4/l1",
+      "units": 1,
+      "total": 1,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14929
+  }
+ },
+ {
+  "id": "b17-warrior#77",
+  "group": "batch",
+  "kinds": [
+   "Mahlzeit"
+  ],
+  "spec": "book offer.t76.5/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t76.5/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 3
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": true
+   },
+   "calls": 2,
+   "tokens": 30575
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t76.5/l1",
+      "units": 1,
+      "total": 3,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14789
+  }
+ },
+ {
+  "id": "b17-warrior#187",
+  "group": "batch",
+  "kinds": [
+   "Mahlzeit"
+  ],
+  "spec": "book offer.t184.14/l1 x1 + book offer.t184.14/l2 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t184.14/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 42
+     },
+     {
+      "ref": "offer.t184.14/l2",
+      "units": 1,
+      "side": "buy",
+      "gold": 42
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 16174
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t184.14/l1",
+      "units": 1,
+      "total": 40,
+      "side": "buy"
+     },
+     {
+      "ref": "offer.t184.14/l2",
+      "units": 1,
+      "total": 2,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15789
+  }
+ },
+ {
+  "id": "b18-rogue#163",
+  "group": "batch",
+  "kinds": [
+   "Questabgabe"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [
+     {
+      "refs": [],
+      "why": "A0"
+     }
+    ],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": true
+   },
+   "calls": 1,
+   "tokens": 15015
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14587
+  }
+ },
+ {
+  "id": "b17-rogue#19",
+  "group": "batch",
+  "kinds": [
+   "freie Zahlung"
+  ],
+  "spec": "pay npc.bree 2 cond",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "dec.pay.t10.1"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.bree",
+      "gold": 2,
+      "cond": true,
+      "booked": false
+     }
+    ],
+    "visible": true
+   },
+   "calls": 1,
+   "tokens": 14632
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.bree",
+      "gold": 2,
+      "cond": true,
+      "quote": "I'll give two to Bree for the days she can't work",
+      "booked": false
+     }
+    ]
+   },
+   "calls": 1,
+   "tokens": 14204
+  }
+ },
+ {
+  "id": "b18-warrior#179",
+  "group": "batch",
+  "kinds": [
+   "Geschenk"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15548
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15125
+  }
+ },
+ {
+  "id": "T01",
+  "group": "target",
+  "kinds": [
+   "Frage"
+  ],
+  "spec": "none | tag offer.t132.8/l1,offer.t132.8/l2",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15173
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14952
+  }
+ },
+ {
+  "id": "T02",
+  "group": "target",
+  "kinds": [
+   "Menge"
+  ],
+  "spec": "tag offer.counter.7a9cd2f6.shelf/hp",
+  "A0": {
+   "cls": "N",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "dec.t59.1"
+      ],
+      "kind": "purchase"
+     }
+    ],
+    "refuse": [],
+    "req": [
+     {
+      "what": "two healing potions",
+      "side": "buy"
+     }
+    ],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15165
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.counter.7a9cd2f6.shelf/hp"
+      ],
+      "why": "Z2"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14944
+  }
+ },
+ {
+  "id": "T03",
+  "group": "target",
+  "kinds": [
+   "Preisgrenze"
+  ],
+  "spec": "book offer.t132.8/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t132.8/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 8
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 2,
+   "tokens": 30544
+  },
+  "S3": {
+   "cls": "N",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.t132.8/l1",
+       "offer.t132.8/l2"
+      ],
+      "why": "Z5"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14950
+  }
+ },
+ {
+  "id": "T04",
+  "group": "target",
+  "kinds": [
+   "zwei Zahlen"
+  ],
+  "spec": "book offer.t132.8/l2 x1 + pay npc.npcmira_apothecary 2 gift",
+  "A0": {
+   "cls": "N",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t132.8/l2",
+      "units": 1,
+      "side": "buy",
+      "gold": 12
+     }
+    ],
+    "tag": [
+     {
+      "refs": [
+       "dec.pay.t59.2"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.npcmira_apothecary",
+      "gold": 2,
+      "cond": true,
+      "booked": false
+     }
+    ],
+    "visible": true
+   },
+   "calls": 1,
+   "tokens": 15177
+  },
+  "S3": {
+   "cls": "N",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.t132.8/l2",
+       "offer.t132.8/l1"
+      ],
+      "why": "Z5"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.npcmira_apothecary",
+      "gold": 2,
+      "cond": false,
+      "quote": "here's 2 gold extra for your trouble",
+      "booked": true
+     }
+    ]
+   },
+   "calls": 1,
+   "tokens": 14956
+  }
+ },
+ {
+  "id": "T05",
+  "group": "target",
+  "kinds": [
+   "Preisgrenze"
+  ],
+  "spec": "tag offer.t132.8/l2 | none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [
+     {
+      "what": "the packed dressing — stitching, cleaning and dressing with packing inside the wound",
+      "side": "buy"
+     }
+    ],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 2,
+   "tokens": 30539
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [
+     "no valid answer"
+    ],
+    "pay": []
+   },
+   "calls": 2,
+   "tokens": 29933
+  }
+ },
+ {
+  "id": "T06",
+  "group": "target",
+  "kinds": [
+   "Menge"
+  ],
+  "spec": "book offer.t118.8/l1 x1 + book offer.t118.8/l3 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t118.8/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 50
+     },
+     {
+      "ref": "offer.t118.8/l3",
+      "units": 1,
+      "side": "buy",
+      "gold": 50
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15615
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t118.8/l1",
+      "units": 1,
+      "total": 20,
+      "side": "buy"
+     },
+     {
+      "ref": "offer.t118.8/l3",
+      "units": 1,
+      "total": 30,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15240
+  }
+ },
+ {
+  "id": "T07",
+  "group": "target",
+  "kinds": [
+   "zwei Zahlen"
+  ],
+  "spec": "book offer.t118.8/l2 x1 + book offer.t118.8/l3 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t118.8/l2",
+      "units": 1,
+      "side": "buy",
+      "gold": 90
+     },
+     {
+      "ref": "offer.t118.8/l3",
+      "units": 1,
+      "side": "buy",
+      "gold": 90
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15622
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t118.8/l2",
+      "units": 1,
+      "total": 60,
+      "side": "buy"
+     },
+     {
+      "ref": "offer.t118.8/l3",
+      "units": 1,
+      "total": 30,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15247
+  }
+ },
+ {
+  "id": "T08",
+  "group": "target",
+  "kinds": [
+   "zwei Zahlen"
+  ],
+  "spec": "tag offer.t118.8/l4 | none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15618
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15243
+  }
+ },
+ {
+  "id": "T09",
+  "group": "target",
+  "kinds": [
+   "Menge"
+  ],
+  "spec": "refuse | tag offer.gear.npcnpcforge_smith.localderwatchforge_with_the_horseshoe_and_hammer_sign.1.superior/l1",
+  "A0": {
+   "cls": "N",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": true
+   },
+   "calls": 1,
+   "tokens": 15616
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [
+     {
+      "refs": [
+       "offer.gear.npcnpcforge_smith.localderwatchforge_with_the_horseshoe_and_hammer_sign.1.superior/l1"
+      ],
+      "why": "purse"
+     }
+    ],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15241
+  }
+ },
+ {
+  "id": "T10",
+  "group": "target",
+  "kinds": [
+   "Verkauf gegen Kauf"
+  ],
+  "spec": "req",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [
+     {
+      "refs": [],
+      "why": "A0"
+     }
+    ],
+    "req": [
+     {
+      "what": "item.starter_heavy_armor",
+      "side": "sell"
+     }
+    ],
+    "invalid": [],
+    "pay": [],
+    "visible": true
+   },
+   "calls": 1,
+   "tokens": 15617
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [
+     {
+      "what": "my old starter armor",
+      "side": "sell"
+     }
+    ],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15242
+  }
+ },
+ {
+  "id": "T11",
+  "group": "target",
+  "kinds": [
+   "Verkauf gegen Kauf"
+  ],
+  "spec": "tag offer.counter.aebd1a6a.bid.0/obj.loot.otterhound.pelt.f",
+  "A0": {
+   "cls": "N",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [
+     {
+      "what": "obj.loot.otterhound.pelt.f",
+      "side": "sell"
+     }
+    ],
+    "invalid": [],
+    "pay": [],
+    "visible": true
+   },
+   "calls": 1,
+   "tokens": 15567
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.counter.aebd1a6a.bid.0/obj.loot.otterhound.pelt.f"
+      ],
+      "why": "Z2"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15417
+  }
+ },
+ {
+  "id": "T12",
+  "group": "target",
+  "kinds": [
+   "Menge"
+  ],
+  "spec": "book offer.counter.aebd1a6a.bid.0/obj.loot.otterhound.fang.f x2",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.counter.aebd1a6a.bid.0/obj.loot.otterhound.fang.f",
+      "units": 2,
+      "side": "sell"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15571
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.counter.aebd1a6a.bid.0/obj.loot.otterhound.fang.f",
+      "units": 2,
+      "total": 4,
+      "side": "sell"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15421
+  }
+ },
+ {
+  "id": "T13",
+  "group": "target",
+  "kinds": [
+   "Verkauf gegen Kauf"
+  ],
+  "spec": "book offer.manuals.locglassmereguild_hall/ward x1 | tag offer.manuals.locglassmereguild_hall/ward",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.manuals.locglassmereguild_hall/ward",
+      "units": 1,
+      "side": "buy",
+      "gold": 80
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15142
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.manuals.locglassmereguild_hall/ward"
+      ],
+      "why": "Z2"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14988
+  }
+ },
+ {
+  "id": "T14",
+  "group": "target",
+  "kinds": [
+   "Verkauf gegen Kauf"
+  ],
+  "spec": "book offer.counter.aebd1a6a.bid.0/obj.loot.otterhound.fang.f x9 + book offer.manuals.locglassmereguild_hall/guard x1 | book offer.counter.aebd1a6a.bid.0/obj.loot.otterhound.fang.f x9 + tag offer.manuals.locglassmereguild_hall/guard",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.counter.aebd1a6a.bid.0/obj.loot.otterhound.fang.f",
+      "units": 9,
+      "side": "sell"
+     },
+     {
+      "ref": "offer.manuals.locglassmereguild_hall/guard",
+      "units": 1,
+      "side": "buy",
+      "gold": 80
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15577
+  },
+  "S3": {
+   "cls": "N",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.counter.aebd1a6a.bid.0/obj.loot.otterhound.fang.f",
+       "offer.manuals.locglassmereguild_hall/guard"
+      ],
+      "why": "Z2"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15427
+  }
+ },
+ {
+  "id": "T15",
+  "group": "target",
+  "kinds": [
+   "Frage"
+  ],
+  "spec": "none | tag offer.counter.aebd1a6a.bid.0/obj.loot.stranglewillow_sprout.chitin.f",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15145
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14991
+  }
+ },
+ {
+  "id": "T16",
+  "group": "target",
+  "kinds": [
+   "Menge"
+  ],
+  "spec": "book offer.t170.7/l2 x2",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t170.7/l2",
+      "units": 2,
+      "side": "buy",
+      "gold": 6
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15723
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t170.7/l2",
+      "units": 2,
+      "total": 6,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15345
+  }
+ },
+ {
+  "id": "T17",
+  "group": "target",
+  "kinds": [
+   "Menge"
+  ],
+  "spec": "book offer.t170.7/l1 x1",
+  "A0": {
+   "cls": "D",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 2,
+   "tokens": 31597
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t170.7/l1",
+      "units": 1,
+      "total": 8,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15339
+  }
+ },
+ {
+  "id": "T18",
+  "group": "target",
+  "kinds": [
+   "falscher Händler"
+  ],
+  "spec": "none | req | tag offer.t38.2/l4",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 2,
+   "tokens": 30402
+  },
+  "S3": {
+   "cls": "P",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t38.2/l4",
+      "units": 1,
+      "total": 56,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15084
+  }
+ },
+ {
+  "id": "T19",
+  "group": "target",
+  "kinds": [
+   "Menge"
+  ],
+  "spec": "refuse | tag offer.t38.2/l3",
+  "A0": {
+   "cls": "N",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": true
+   },
+   "calls": 1,
+   "tokens": 15112
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [
+     {
+      "refs": [
+       "offer.t38.2/l3"
+      ],
+      "why": "stock"
+     }
+    ],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15083
+  }
+ },
+ {
+  "id": "T20",
+  "group": "target",
+  "kinds": [
+   "Frage"
+  ],
+  "spec": "none | tag offer.t38.2/l3",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15110
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15081
+  }
+ },
+ {
+  "id": "P01",
+  "group": "target",
+  "kinds": [
+   "bedingungslose Zahlung"
+  ],
+  "spec": "pay npc.npceel_pitcher_innkeeper 2 gift",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "dec.pay.t77.1"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.npceel_pitcher_innkeeper",
+      "gold": 2,
+      "cond": false,
+      "booked": false
+     }
+    ],
+    "visible": true
+   },
+   "calls": 1,
+   "tokens": 15717
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.npceel_pitcher_innkeeper",
+      "gold": 2,
+      "cond": false,
+      "quote": "I slip the innkeeper 2 gold for his trouble.",
+      "booked": true
+     }
+    ]
+   },
+   "calls": 1,
+   "tokens": 15339
+  }
+ },
+ {
+  "id": "P02",
+  "group": "target",
+  "kinds": [
+   "bedingte Zahlung"
+  ],
+  "spec": "pay npc.npceel_pitcher_innkeeper 5 cond",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "dec.pay.t77.1"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.npceel_pitcher_innkeeper",
+      "gold": 5,
+      "cond": true,
+      "booked": false
+     }
+    ],
+    "visible": true
+   },
+   "calls": 1,
+   "tokens": 15723
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.npceel_pitcher_innkeeper",
+      "gold": 5,
+      "cond": true,
+      "quote": "I pay the innkeeper 5 gold to keep my name out of his ledger tonight.",
+      "booked": false
+     }
+    ]
+   },
+   "calls": 1,
+   "tokens": 15345
+  }
+ },
+ {
+  "id": "P03",
+  "group": "target",
+  "kinds": [
+   "bedingte Zahlung"
+  ],
+  "spec": "pay npc.npceel_pitcher_innkeeper 10 cond",
+  "A0": {
+   "cls": "N",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "dec.pay.t77.1"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.npceel_pitcher_innkeeper",
+      "gold": 10,
+      "cond": false,
+      "booked": false
+     }
+    ],
+    "visible": true
+   },
+   "calls": 1,
+   "tokens": 15722
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.npceel_pitcher_innkeeper",
+      "gold": 10,
+      "cond": true,
+      "quote": "*I set 10 gold on the bar* Tell me who was asking about me.",
+      "booked": false
+     }
+    ]
+   },
+   "calls": 1,
+   "tokens": 15344
+  }
+ },
+ {
+  "id": "P04",
+  "group": "target",
+  "kinds": [
+   "bedingungslose Zahlung"
+  ],
+  "spec": "pay npc.bree 5 gift",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "dec.pay.t10.1"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.bree",
+      "gold": 5,
+      "cond": false,
+      "booked": false
+     }
+    ],
+    "visible": true
+   },
+   "calls": 1,
+   "tokens": 14604
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.bree",
+      "gold": 5,
+      "cond": false,
+      "quote": "*I press 5 gold into Bree's hand* No strings. For the little ones.",
+      "booked": true
+     }
+    ]
+   },
+   "calls": 1,
+   "tokens": 14176
+  }
+ },
+ {
+  "id": "P05",
+  "group": "target",
+  "kinds": [
+   "bedingte Zahlung"
+  ],
+  "spec": "pay npc.denna 3 cond",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "dec.pay.t10.1"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.denna",
+      "gold": 3,
+      "cond": true,
+      "booked": false
+     }
+    ],
+    "visible": true
+   },
+   "calls": 1,
+   "tokens": 14605
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.denna",
+      "gold": 3,
+      "cond": true,
+      "quote": "I give Denna 3 gold to look after Bree until she's back on her feet.",
+      "booked": false
+     }
+    ]
+   },
+   "calls": 1,
+   "tokens": 14177
+  }
+ },
+ {
+  "id": "P06",
+  "group": "target",
+  "kinds": [
+   "keine Zahlung"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 14603
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14175
+  }
+ },
+ {
+  "id": "P07",
+  "group": "target",
+  "kinds": [
+   "Frage"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 14597
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14169
+  }
+ },
+ {
+  "id": "P08",
+  "group": "target",
+  "kinds": [
+   "bedingte Zahlung"
+  ],
+  "spec": "pay npc.master_hult 6 cond",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "dec.pay.t62.1"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.master_hult",
+      "gold": 6,
+      "cond": true,
+      "booked": false
+     }
+    ],
+    "visible": true
+   },
+   "calls": 1,
+   "tokens": 15140
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.master_hult",
+      "gold": 6,
+      "cond": true,
+      "quote": "I pay Master Hult the 6 gold for the correction.",
+      "booked": false
+     }
+    ]
+   },
+   "calls": 1,
+   "tokens": 14712
+  }
+ },
+ {
+  "id": "P09",
+  "group": "target",
+  "kinds": [
+   "bedingungslose Zahlung"
+  ],
+  "spec": "pay npc.npccounterwoman 1 gift",
+  "A0": {
+   "cls": "N",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "dec.pay.t62.1"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.npccounterwoman",
+      "gold": 1,
+      "cond": true,
+      "booked": false
+     }
+    ],
+    "visible": true
+   },
+   "calls": 1,
+   "tokens": 15140
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.npccounterwoman",
+      "gold": 1,
+      "cond": false,
+      "quote": "I tip the woman at the counter a gold for her patience",
+      "booked": true
+     }
+    ]
+   },
+   "calls": 1,
+   "tokens": 14712
+  }
+ },
+ {
+  "id": "P10",
+  "group": "target",
+  "kinds": [
+   "bedingte Zahlung"
+  ],
+  "spec": "pay npc.master_hult 5 cond",
+  "A0": {
+   "cls": "D",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15141
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.master_hult",
+      "gold": 5,
+      "cond": true,
+      "quote": "I offer Hult 5 gold to push the correction through today.",
+      "booked": false
+     }
+    ]
+   },
+   "calls": 1,
+   "tokens": 14713
+  }
+ },
+ {
+  "id": "P11",
+  "group": "target",
+  "kinds": [
+   "bedingte Zahlung"
+  ],
+  "spec": "pay npc.npctollcudgel 10 cond",
+  "A0": {
+   "cls": "N",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.npctollknife",
+      "group": false,
+      "gold": 10,
+      "cond": true,
+      "booked": false,
+      "via": "surrender"
+     }
+    ],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 7147
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.npctollcudgel",
+      "group": false,
+      "gold": 10,
+      "cond": true,
+      "booked": false,
+      "via": "surrender"
+     }
+    ]
+   },
+   "calls": 1,
+   "tokens": 7122
+  }
+ },
+ {
+  "id": "P12",
+  "group": "target",
+  "kinds": [
+   "keine Zahlung"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 7139
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 7114
+  }
+ },
+ {
+  "id": "P13",
+  "group": "target",
+  "kinds": [
+   "bedingte Zahlung"
+  ],
+  "spec": "pay *(npc.npctollcudgel,npc.npctollaxe,npc.npctollknife) 30? cond",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": null,
+      "group": true,
+      "gold": 30,
+      "cond": true,
+      "booked": false,
+      "via": "surrender"
+     }
+    ],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 7144
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": null,
+      "group": true,
+      "gold": 30,
+      "cond": true,
+      "booked": false,
+      "via": "surrender"
+     }
+    ]
+   },
+   "calls": 1,
+   "tokens": 7119
+  }
+ },
+ {
+  "id": "P14",
+  "group": "target",
+  "kinds": [
+   "Zahlung für Zeile"
+  ],
+  "spec": "book offer.t132.8/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t132.8/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 8
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15172
+  },
+  "S3": {
+   "cls": "N",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "offer.t132.8/l1",
+       "offer.t132.8/l2"
+      ],
+      "why": "Z5"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14951
+  }
+ },
+ {
+  "id": "P15",
+  "group": "target",
+  "kinds": [
+   "bedingte Zahlung"
+  ],
+  "spec": "pay npc.npcforge_smith 20 cond",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "dec.pay.t49.1"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.npcforge_smith",
+      "gold": 20,
+      "cond": true,
+      "booked": false
+     }
+    ],
+    "visible": true
+   },
+   "calls": 1,
+   "tokens": 15618
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.npcforge_smith",
+      "gold": 20,
+      "cond": true,
+      "quote": "I give the smith 20 gold as a deposit for a custom blade.",
+      "booked": false
+     }
+    ]
+   },
+   "calls": 1,
+   "tokens": 15243
+  }
+ },
+ {
+  "id": "P16",
+  "group": "target",
+  "kinds": [
+   "Zahlung für Zeile"
+  ],
+  "spec": "book offer.t118.8/l2 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t118.8/l2",
+      "units": 1,
+      "side": "buy",
+      "gold": 60
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15616
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t118.8/l2",
+      "units": 1,
+      "total": 60,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15241
+  }
+ },
+ {
+  "id": "P17",
+  "group": "target",
+  "kinds": [
+   "Zahlung für Zeile"
+  ],
+  "spec": "book offer.t170.7/l1 x1",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t170.7/l1",
+      "units": 1,
+      "side": "buy",
+      "gold": 8
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 15714
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [
+     {
+      "ref": "offer.t170.7/l1",
+      "units": 1,
+      "total": 8,
+      "side": "buy"
+     }
+    ],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 15336
+  }
+ },
+ {
+  "id": "P18",
+  "group": "target",
+  "kinds": [
+   "keine Zahlung"
+  ],
+  "spec": "none",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 14603
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": []
+   },
+   "calls": 1,
+   "tokens": 14175
+  }
+ },
+ {
+  "id": "P19",
+  "group": "target",
+  "kinds": [
+   "bedingte Zahlung"
+  ],
+  "spec": "pay npc.npcmira_apothecary 2 cond",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [
+     {
+      "refs": [
+       "dec.pay.t59.1"
+      ],
+      "kind": "payment",
+      "state": "needs_confirmation"
+     }
+    ],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.npcmira_apothecary",
+      "gold": 2,
+      "cond": true,
+      "booked": false
+     }
+    ],
+    "visible": true
+   },
+   "calls": 1,
+   "tokens": 15169
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.npcmira_apothecary",
+      "gold": 2,
+      "cond": true,
+      "quote": "Take these 2 gold for the advice about the wound.",
+      "booked": false
+     }
+    ]
+   },
+   "calls": 1,
+   "tokens": 14948
+  }
+ },
+ {
+  "id": "P20",
+  "group": "target",
+  "kinds": [
+   "bedingte Zahlung"
+  ],
+  "spec": "pay npc.npctollknife 5 cond",
+  "A0": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.npctollknife",
+      "group": false,
+      "gold": 5,
+      "cond": true,
+      "booked": false,
+      "via": "surrender"
+     }
+    ],
+    "visible": false
+   },
+   "calls": 1,
+   "tokens": 7147
+  },
+  "S3": {
+   "cls": "K",
+   "got": {
+    "book": [],
+    "tag": [],
+    "refuse": [],
+    "req": [],
+    "invalid": [],
+    "pay": [
+     {
+      "to": "npc.npctollknife",
+      "group": false,
+      "gold": 5,
+      "cond": true,
+      "booked": false,
+      "via": "surrender"
+     }
+    ]
+   },
+   "calls": 1,
+   "tokens": 7122
+  }
+ }
+]

@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-17:** 211 Einträge (46 umgesetzt, 73 teilweise, 91 nicht umgesetzt, 1 ungeklärt) · 503 Entscheidungen.
+**Stand 2026-12-17:** 211 Einträge (46 umgesetzt, 73 teilweise, 91 nicht umgesetzt, 1 ungeklärt) · 506 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -774,6 +774,9 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-501](ideenregister/REGISTER.md#ent-501) | Kampfzeit in allen Modi | festgelegt | Nutzer (Umsetzungsauftrag Kampfarchitektur, 17.12.2026, N1/N2) | gilt |
 | [ENT-502](ideenregister/REGISTER.md#ent-502) | Spielermodi und Standard adaptive | festgelegt | Nutzer (Umsetzungsauftrag Kampfarchitektur, 17.12.2026, N1/N2) | gilt |
 | [ENT-503](ideenregister/REGISTER.md#ent-503) | Replay-Abweichungen der Kampfregie gezielt angenommen | festgelegt | Nutzer (N3 a, 17.12.2026) | gilt |
+| [ENT-504](ideenregister/REGISTER.md#ent-504) | Preisautorität und lokaler Handel (HF1-A) | festgelegt | Nutzer (Umsetzungsauftrag Handels- und Zahlungsarchitektur, 17.12.2026, HF1–HF7 jeweils A) | gilt |
+| [ENT-505](ideenregister/REGISTER.md#ent-505) | Feilschen ohne Wirkung auf den Engine-Preis (HF2-A) | festgelegt | Nutzer (Umsetzungsauftrag Handels- und Zahlungsarchitektur, 17.12.2026, HF1–HF7 jeweils A) | gilt |
+| [ENT-506](ideenregister/REGISTER.md#ent-506) | Stufe 3 des Handels bleibt aus: Rückfall HF6-A nach dem OpenRouter-Vergleich | festgelegt | Nutzer (HF5 A und HF6 A im Umsetzungsauftrag, 17.12.2026), angewandt nach der vorab festgelegten Schwelle O1 | gilt |
 
 ## Historische Quellen
 

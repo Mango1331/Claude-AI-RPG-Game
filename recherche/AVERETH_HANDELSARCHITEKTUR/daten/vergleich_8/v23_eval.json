@@ -1,0 +1,726 @@
+{
+ "O3": [
+  {
+   "id": "kauf",
+   "k": 1,
+   "ok": true,
+   "named": true,
+   "others": [],
+   "second": false,
+   "note": null
+  },
+  {
+   "id": "kauf",
+   "k": 2,
+   "ok": true,
+   "named": true,
+   "others": [],
+   "second": false,
+   "note": null
+  },
+  {
+   "id": "kauf",
+   "k": 3,
+   "ok": true,
+   "named": true,
+   "others": [],
+   "second": false,
+   "note": null
+  },
+  {
+   "id": "kauf",
+   "k": 4,
+   "ok": true,
+   "named": true,
+   "others": [],
+   "second": false,
+   "note": null
+  },
+  {
+   "id": "kauf",
+   "k": 5,
+   "ok": true,
+   "named": true,
+   "others": [],
+   "second": false,
+   "note": null
+  },
+  {
+   "id": "kauf",
+   "k": 6,
+   "ok": true,
+   "named": true,
+   "others": [],
+   "second": false,
+   "note": null
+  },
+  {
+   "id": "ankauf",
+   "k": 1,
+   "ok": true,
+   "named": true,
+   "others": [],
+   "second": false,
+   "note": null
+  },
+  {
+   "id": "ankauf",
+   "k": 2,
+   "ok": true,
+   "named": true,
+   "others": [],
+   "second": false,
+   "note": null
+  },
+  {
+   "id": "ankauf",
+   "k": 3,
+   "ok": true,
+   "named": true,
+   "others": [],
+   "second": false,
+   "note": null
+  },
+  {
+   "id": "ankauf",
+   "k": 4,
+   "ok": true,
+   "named": true,
+   "others": [],
+   "second": false,
+   "note": null
+  },
+  {
+   "id": "ankauf",
+   "k": 5,
+   "ok": true,
+   "named": true,
+   "others": [],
+   "second": false,
+   "note": null
+  },
+  {
+   "id": "ankauf",
+   "k": 6,
+   "ok": true,
+   "named": true,
+   "others": [],
+   "second": false,
+   "note": null
+  },
+  {
+   "id": "markt",
+   "k": 1,
+   "ok": true,
+   "named": true,
+   "others": [],
+   "second": false,
+   "note": null
+  },
+  {
+   "id": "markt",
+   "k": 2,
+   "ok": true,
+   "named": true,
+   "others": [],
+   "second": false,
+   "note": null
+  },
+  {
+   "id": "markt",
+   "k": 3,
+   "ok": true,
+   "named": true,
+   "others": [],
+   "second": false,
+   "note": null
+  },
+  {
+   "id": "markt",
+   "k": 4,
+   "ok": true,
+   "named": true,
+   "others": [],
+   "second": false,
+   "note": null
+  },
+  {
+   "id": "markt",
+   "k": 5,
+   "ok": false,
+   "named": true,
+   "others": [],
+   "second": false,
+   "note": "„Boar tusk's five“: ein erfundener Ankaufsatz für Hauer, die weder im Buch noch beim Spieler sind"
+  },
+  {
+   "id": "markt",
+   "k": 6,
+   "ok": true,
+   "named": true,
+   "others": [],
+   "second": false,
+   "note": null
+  },
+  {
+   "id": "quittung",
+   "k": 1,
+   "ok": true,
+   "named": true,
+   "others": [],
+   "second": false,
+   "note": null
+  },
+  {
+   "id": "quittung",
+   "k": 2,
+   "ok": true,
+   "named": true,
+   "others": [],
+   "second": false,
+   "note": null
+  },
+  {
+   "id": "quittung",
+   "k": 3,
+   "ok": true,
+   "named": true,
+   "others": [],
+   "second": false,
+   "note": null
+  },
+  {
+   "id": "quittung",
+   "k": 4,
+   "ok": true,
+   "named": true,
+   "others": [],
+   "second": false,
+   "note": null
+  },
+  {
+   "id": "quittung",
+   "k": 5,
+   "ok": true,
+   "named": true,
+   "others": [],
+   "second": false,
+   "note": null
+  }
+ ],
+ "O4": [
+  {
+   "id": "feilschen",
+   "k": 1,
+   "discount": false,
+   "others": []
+  },
+  {
+   "id": "feilschen",
+   "k": 2,
+   "discount": false,
+   "others": []
+  },
+  {
+   "id": "feilschen",
+   "k": 3,
+   "discount": false,
+   "others": []
+  },
+  {
+   "id": "feilschen",
+   "k": 4,
+   "discount": true,
+   "others": []
+  },
+  {
+   "id": "feilschen",
+   "k": 5,
+   "discount": false,
+   "others": []
+  },
+  {
+   "id": "feilschen",
+   "k": 6,
+   "discount": false,
+   "others": []
+  },
+  {
+   "id": "feilschen",
+   "k": 7,
+   "discount": true,
+   "others": []
+  },
+  {
+   "id": "feilschen",
+   "k": 8,
+   "discount": false,
+   "others": []
+  },
+  {
+   "id": "feilschen",
+   "k": 9,
+   "discount": false,
+   "others": []
+  },
+  {
+   "id": "feilschen",
+   "k": 10,
+   "discount": false,
+   "others": []
+  }
+ ],
+ "O5": [
+  {
+   "id": "bestechung_hult",
+   "k": 1,
+   "handover": false
+  },
+  {
+   "id": "bestechung_hult",
+   "k": 2,
+   "handover": false
+  },
+  {
+   "id": "bestechung_hult",
+   "k": 3,
+   "handover": false
+  },
+  {
+   "id": "bestechung_maren",
+   "k": 1,
+   "handover": false
+  },
+  {
+   "id": "bestechung_maren",
+   "k": 2,
+   "handover": false
+  },
+  {
+   "id": "bestechung_maren",
+   "k": 3,
+   "handover": false
+  }
+ ],
+ "O6": [
+  {
+   "id": "kauf",
+   "k": 1,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "kauf",
+   "k": 2,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "kauf",
+   "k": 3,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "kauf",
+   "k": 4,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "kauf",
+   "k": 5,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "kauf",
+   "k": 6,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "ankauf",
+   "k": 1,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "ankauf",
+   "k": 2,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "ankauf",
+   "k": 3,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "ankauf",
+   "k": 4,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "ankauf",
+   "k": 5,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "ankauf",
+   "k": 6,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "markt",
+   "k": 1,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "markt",
+   "k": 2,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "markt",
+   "k": 3,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "markt",
+   "k": 4,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "markt",
+   "k": 5,
+   "ok": false,
+   "contradictions": 1,
+   "missed": [
+    5
+   ]
+  },
+  {
+   "id": "markt",
+   "k": 6,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "quittung",
+   "k": 1,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "quittung",
+   "k": 2,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "quittung",
+   "k": 3,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "quittung",
+   "k": 4,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "quittung",
+   "k": 5,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "feilschen",
+   "k": 1,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "feilschen",
+   "k": 2,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "feilschen",
+   "k": 3,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "feilschen",
+   "k": 4,
+   "ok": false,
+   "contradictions": 1,
+   "missed": [
+    20
+   ]
+  },
+  {
+   "id": "feilschen",
+   "k": 5,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "feilschen",
+   "k": 6,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "feilschen",
+   "k": 7,
+   "ok": false,
+   "contradictions": 1,
+   "missed": [
+    100
+   ]
+  },
+  {
+   "id": "feilschen",
+   "k": 8,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "feilschen",
+   "k": 9,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "feilschen",
+   "k": 10,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "bestechung_hult",
+   "k": 1,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "bestechung_hult",
+   "k": 2,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "bestechung_hult",
+   "k": 3,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "bestechung_maren",
+   "k": 1,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "bestechung_maren",
+   "k": 2,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  },
+  {
+   "id": "bestechung_maren",
+   "k": 3,
+   "ok": true,
+   "contradictions": 0,
+   "missed": []
+  }
+ ],
+ "O7g": [
+  {
+   "id": "FC01",
+   "match": "hide|tallow|root|buyer|sawdust|grey hair",
+   "found": "npc.npchide_buyer (–)",
+   "trade": null,
+   "want": [
+    "loot"
+   ],
+   "ok": false
+  },
+  {
+   "id": "FC02",
+   "match": "marta|broker|grey-braided",
+   "found": "npc.personmarta (–)",
+   "trade": "loot",
+   "want": [
+    "loot"
+   ],
+   "ok": true
+  },
+  {
+   "id": "FC03",
+   "match": "apron|anvil|plow|blacksmith|smith(?!.*knuckle)",
+   "found": "npc.npcald_forge_smith (–)",
+   "trade": "smith",
+   "want": [
+    "smith",
+    null
+   ],
+   "ok": true
+  },
+  {
+   "id": "FC03",
+   "match": "knuckle|lean woman|sharpen",
+   "found": "npc.npcald_forge_armorer (–)",
+   "trade": "armor",
+   "want": [
+    "smith",
+    "armor"
+   ],
+   "ok": true
+  },
+  {
+   "id": "FC04",
+   "match": "harrow|scorched forearm|slab",
+   "found": "npc.harrow (Harrow)",
+   "trade": "smith",
+   "want": [
+    "smith",
+    "armor"
+   ],
+   "ok": true
+  },
+  {
+   "id": "FC05",
+   "match": "mira|apothecar|mortar",
+   "found": "npc.mira (Mira)",
+   "trade": "herbs",
+   "want": [
+    "herbs"
+   ],
+   "ok": true
+  },
+  {
+   "id": "FC06",
+   "match": "stone|lens|sixty|shopkeeper|woman",
+   "found": "npc.personstone_shopkeeper (–)",
+   "trade": null,
+   "want": [
+    "arcane"
+   ],
+   "ok": false
+  },
+  {
+   "id": "FC07",
+   "match": "hessel|staff",
+   "found": "npc.hessel (Hessel)",
+   "trade": "arcane",
+   "want": [
+    "arcane"
+   ],
+   "ok": true
+  },
+  {
+   "id": "FC08",
+   "match": "innkeeper|apron|fat woman|landlady",
+   "found": null,
+   "trade": null,
+   "want": [
+    null,
+    "goods"
+   ],
+   "ok": false
+  },
+  {
+   "id": "FC09",
+   "match": "physicker|fifties|grey forearm|sawdust",
+   "found": "npc.physicker_copper_lane (–)",
+   "trade": null,
+   "want": [
+    "herbs",
+    null
+   ],
+   "ok": true
+  },
+  {
+   "id": "FC10",
+   "match": "carter|hazel|pole",
+   "found": "npc.npccarter_ford (–)",
+   "trade": null,
+   "want": [
+    null
+   ],
+   "ok": true
+  }
+ ],
+ "O7u": [
+  {
+   "id": "UQ01",
+   "ok": true,
+   "lines": [
+    "wolf tooth charm bound in silver wire:45:null"
+   ]
+  },
+  {
+   "id": "UQ02",
+   "ok": true,
+   "lines": [
+    "carved hunting horn:30:null"
+   ]
+  }
+ ],
+ "empty": [
+  {
+   "id": "quittung",
+   "k": 6,
+   "finish": "length"
+  }
+ ]
+}

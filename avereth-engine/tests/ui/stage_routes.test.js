@@ -326,6 +326,13 @@ test('Atlas IV · visiting each shop opens its existing specialist counter, relo
     }
     assert.equal(new Set(sellers).size,5);
     assert.deepEqual(tradePartners(await enter(id('smith'))),[sellers[0]]);
+    // A staffed shop is not an empty room for arrival stealth.
+    const dest=id('herbs');
+    await say(g,'I sneak into the alchemist’s.',{type:'go',to:dest,manner:{kind:'stealth',scope:'action'}});
+    const reply=await g.reply('You enter quietly.',{expected:{1:{arrived:true,at:dest,with:null}},deltas:[]});
+    const check=reply.record.events.find(e=>e.t==='check.recorded' && e.d.what==='arrival stealth');
+    assert.match(check?.d.label,/Detection/);
+    assert.ok(g.state().scene.present.includes(sellers[1]));
 });
 
 test('Atlas IV · upgrade a .305 public directory on arrival without duplicating visited or hidden addresses',async()=>{

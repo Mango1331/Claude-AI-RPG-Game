@@ -240,7 +240,7 @@ export function projectAtlas(state, content, index) {
         at:db[current] ? current : null, coarse:!!here && !links.has(here), here, location:entries.get(here)?.name};
 }
 
-// Compare exact shared boundary segments in the *visible* layer. Touching a
+// Compare shared segments and explicitly printed river crossings. Touching a
 // corner, overlapping bounding rectangles and approximate distances do not count.
 const outlines=new WeakMap();
 export function bordering({db},page) {
@@ -262,6 +262,7 @@ export function bordering({db},page) {
     return Object.keys(db).filter(k=>{
         const other=db[k];
         return k!==page && other.t===o.t && other.d && (o.t!=='ward'||other.up===o.up) &&
-            edges(other).some(edge=>here.has(edge));
+            (edges(other).some(edge=>here.has(edge)) ||
+                (o.t==='ward' && (o.across===other.id || other.across===o.id)));
     });
 }

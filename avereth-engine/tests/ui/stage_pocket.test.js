@@ -122,3 +122,18 @@ test('Atlas II · real common borders across two regions and two countries, neve
         assert.deepEqual(bordering({db},a),[]);
     }
 });
+
+test('Atlas IV · every city is connected through visible borders or its printed bridges',()=>{
+    for(const town of index.all.filter(o=>o.t==='city')){
+        const wards=index.all.filter(o=>o.up===town.id && o.t==='ward').map(o=>o.id);
+        const reached=new Set([wards[0]]);
+        for(const ward of reached)for(const next of bordering(index,ward)){
+            assert.ok(bordering(index,next).includes(ward));
+            reached.add(next);
+        }
+        assert.deepEqual(reached,new Set(wards),town.n);
+    }
+    const west='town.stadt_bild.2',east='town.stadt_bild.4';
+    assert.ok(bordering(index,west).includes(east));
+    assert.deepEqual(bordering({db:{[west]:index.db[west]}},west),[]);
+});

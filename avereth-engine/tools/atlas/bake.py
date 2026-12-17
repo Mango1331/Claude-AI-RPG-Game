@@ -26,6 +26,13 @@ def record(i):
 stock={i:record(i) for i,a in db.items() if a['t']!='guest' and a.get('visibility')!='extra'}
 # The Guild is known before any report about the nearby dungeon.
 stock['town.stadt_bild.at3']['sub']='Gildenhalle und Auftragsbuch'
+# Cinder's shared vertex was rounded in opposite directions by the two polygons.
+cinder=stock['town.cinder.1']
+cinder['d']=cinder['d'].replace('719.11,449.24','719.11,449.25')
+# The two bridges on the Ashbridge plate connect banks with no shared edge.
+# One end suffices. The viewer checks both ends, never the travel graph.
+stock['town.stadt_bild.2']['across']='town.stadt_bild.4'
+stock['town.stadt_bild.3']['across']='town.stadt_bild.6'
 assert len([i for i in stock.values() if i['t']=='service'])==578
 for realm in BLATT:
     stock[realm]['realm']=BLATT[realm][0]

@@ -176,7 +176,9 @@ test('Atlas IV | city entry, spatial neighbors, unified search, travel drafts an
         assert.equal(await page.locator('#labels button[aria-label="'+shop+'"]').count(),1);
     }
     await shot('05-markt');
-    await neighbor(key+'.2',key+'.1');
+    await neighbor(key+'.2',key+'.4');
+    assert.match(await page.innerText('#title'),/Guild District/);
+    assert.match(await page.innerText('#book'),/Adventurers.*Guild/);
     await shot('06-viertel');
     await page.fill('#search','Magic Shop');
     await page.press('#search','Enter');

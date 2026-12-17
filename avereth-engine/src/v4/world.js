@@ -3318,6 +3318,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     if (cPath) windowEvents(s, content, emit);
     if (cPath) impossibleEvents(s, content, emit);
     if (cPath) slipMarks(s, content, emit);
+    if (cPath && (events.some(e=>e.t==='scene.moved' && e.d.at===s.scene.at) ||
+        auth.gos?.some(g=>g.booked && g.to===s.scene.at))) staffCounter(s,content,emit);
     // Arrival resets visibility as always. Only now, after this room's complete population (including
     // the Living Dungeon fallback), can the existing opposed Stealth check resolve this one GO.
     const arrivedStealth = stealthGo && stealthAt === s.scene.at && s.scene.at !== startAt && s.scene.at !== transit && !s.encounter;
@@ -3341,8 +3343,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // .286 (GPT-OPT-05, C2-s286 T132): what follows is the engine's own turn end (perception, his introduction, the episode
     // memory of the reply), never a write of the reply's last delta (a leave does not write memory: Decision Ownership)
     step = { kind: 'engine' };
-    if (cPath && (events.some(e=>e.t==='scene.moved' && e.d.at===s.scene.at) ||
-        auth.gos?.some(g=>g.booked && g.to===s.scene.at))) staffCounter(s,content,emit);
     if (cPath) foesTogether(); // User30 .289 (A2, C30-08)
     perceive();
     selfIntro(s, emit, content.start.pc.full_name);

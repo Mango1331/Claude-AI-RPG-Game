@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {testBrowser,skip} from '../helpers/browser.js';
+import {loadProductContent} from '../helpers.js';
+import {ALDERWATCH,campaign,say} from '../v4/patch8_lib.js';
 import {lab} from '../../tools/living_stage/lab.mjs';
 
 async function open(t){
@@ -213,5 +215,40 @@ test('Combat pencil expires on loss of target, skill, resource or reply',{skip},
         await p.waitForFunction(()=>!document.querySelector('.ac-notes b') || document.querySelector('.ac-notes b').innerText!=='Weltabgleich');
         assert.equal(await p.locator('.ac-notes').count(),0,cause);
         assert.equal(await p.evaluate(()=>!!probe.composer.stageState().draft),false,cause);
+    }
+});
+
+test('Atlas IV · the real stage drafts a shop visit, the confirmed scene has an active counter',{skip},async t=>{
+    const {scene,p}=await open(t);
+    const content=await loadProductContent();
+    const g=await campaign(content,{seed:2,greeting:ALDERWATCH.replace('Alderwatch, Valedorn Crown','Ashbridge, Duskreach')});
+    const shop='loc.town.stadt_bild.public.arcane';
+    const visit=async to=>{
+        await say(g,'I enter '+g.state().places[to].name+'.',{type:'go',to});
+        await g.reply('You enter '+g.state().places[to].name+'.',{expected:{1:{arrived:true,at:to,with:null}},deltas:[]});
+        assert.equal(g.state().scene.at,to);
+    };
+    await p.route('**/sample/lane',route=>route.fulfill({json:{chat:g.chat,state:g.state()}}));
+    await visit('loc.ashbridge');
+    await scene('lane');
+    await p.click('.avs-head nav [data-avs-open=atlas]');
+    await p.click('#labels [data-id="town.stadt_bild.2"]');
+    await p.click('#labels [aria-label="Magic Shop"]');
+    assert.ok(await p.evaluate(()=>probe.unchanged() && !probe.composer.stageState().draft));
+    await p.click('#book [data-travel="go:'+shop+':"]');
+    await p.waitForSelector('.avs-world',{state:'detached'});
+    assert.match(await p.evaluate(()=>probe.composer.stageState().draft.label),/Magic Shop/);
+    assert.ok(await p.evaluate(()=>probe.unchanged()));
+    // Supply the confirmed movement through the engine, without sending to a provider.
+    await visit(shop);
+    await scene('lane');
+    await p.click('.avs-head nav [data-avs-open=trade]');
+    await p.waitForSelector('.ct-main');
+    assert.match(await p.innerText('.ct-main'),/staff|stab/i);
+    assert.ok(await p.evaluate(()=>probe.unchanged()));
+    if(process.env.AVERETH_ATLAS_SHOTS){
+        await p.mouse.move(1,1);
+        await p.waitForLoadState('networkidle');
+        await p.locator('#avs-book').screenshot({path:process.env.AVERETH_ATLAS_SHOTS+'/09-tresen.jpg',quality:92});
     }
 });

@@ -85,7 +85,7 @@ export function show(host, api, index) {
  }
  const routes=()=>flags.goals?jobs.map(j=>j.route).filter(r=>r?.land===page):[]
 
-const types={world:'Kontinent',realm:'Land',scene:'Landschaft',city:'Stadt',village:'Dorf',wild:'Teilgebiet',ward:'Stadtviertel',D:'Dungeon',R:'Ruine',F:'Wald',H:'Jagdgebiet',site:'Entdeckung',service:'Anlaufstelle',guest:'Entdeckung'}
+const types={world:'Kontinent',realm:'Land',scene:'Region',city:'Stadt',village:'Dorf',wild:'Teilgebiet',ward:'Stadtviertel',D:'Dungeon',R:'Ruine',F:'Wald',H:'Jagdgebiet',site:'Entdeckung',service:'Anlaufstelle',guest:'Entdeckung'}
 function label(id){
  const o=db[id]
  if(o.t==='realm')return ['sued','nord'].includes(id)?'Freies Randgebiet':'Reich'
@@ -297,7 +297,7 @@ function pins(){
    const capital=obj.art==='Herrschaftssitz',isLand=o.t==='realm'
    const detail=['wild','village','ward','city','scene'].includes(o.t)
    const bare=isLand&&obj.t==='scene'
-   const name=me && model.pin!==at && id===model.pin?'Vor '+obj.n:obj.title||obj.n
+   const name=me && model.pin!==at && id===model.pin?'Vor '+obj.n:obj.role==='market'?obj.n:obj.title||obj.n
    const showName=page!=='world'&&(urgent||flags.names&&(main||capital||detail||z>=1.55||obj.t==='city'))
    const txt=showName?word(name,x,y,r,bare,detail,detail||urgent):''
    if(!txt&&!r)continue
@@ -363,7 +363,9 @@ function panel(){
    sub=[o.sub,...o.water,...o.roads].join(' · ')
  }
  const head=vault?model.entries.get(vault)?.name:o.n
- el('title').innerHTML=`<small>${vault?'Dungeon':esc(label(page))}</small><h1>${esc(head)}</h1>`
+ const current=model.entries.get(place)
+ const status=current && !selected && !vault && place===model.reverse.get(page)?' · '+panelBook.status(current):''
+ el('title').innerHTML=`<small>${vault?'Dungeon':esc(label(page))+status}</small><h1>${esc(head)}</h1>`
  if(!vault && tab==='places' && !selected && !query()){
    if(sub && !o.n.includes(sub))el('title').insertAdjacentHTML('beforeend','<p>'+esc(sub)+'</p>')
    if(place && place===model.reverse.get(page))el('title').insertAdjacentHTML('beforeend',panelBook.travel(place))
@@ -436,6 +438,7 @@ function list(){
    let sub=['service','site','realm','guest'].includes(a.t)?a.sub:area?a.sub:''
    if(a.t==='ward')sub=a.sub
    if(a.title)sub=a.n
+   if(a.role==='market')sub=a.title
    const status=model.entries.get(model.reverse.get(id))
    if(status?.visited && !me)sub=[sub,'Besucht'].filter(Boolean).join(' · ')
    if(qs?.includes(tracking)&&a.t==='wild')sub='Suchgebiet · '+a.sub
@@ -443,19 +446,20 @@ function list(){
    if(['D','R','H','F'].includes(a.t))sub=label(id)
    if(mode==='pol'&&a.rule)sub=a.rule
    if(a.t==='realm'&&!visited.has(id))sub='Landeskarte nach dem ersten Besuch'
-   return `<button class="row ${selected===id?'chosen':''}" data-id="${id}"><span class="badge ${me?'here':''}" style="${a.color?'color:#fff2c4;background:'+a.color:''}">${icon(emblem(a))}</span><span class="name">${esc(a.title||a.n)}${sub?'<em>'+esc(sub)+'</em>':''}</span>${me?'<span class="here" title="Mein Standort">'+icon('here')+'</span>':''}${qs?'<span class="hot" title="Aufträge">'+icon('quest')+'</span>':''}${isMap(id)?icon('next'):''}</button>`
+   return `<button class="row ${selected===id?'chosen':''}" data-id="${id}"><span class="badge ${me?'here':''}" style="${a.color?'color:#fff2c4;background:'+a.color:''}">${icon(emblem(a))}</span><span class="name">${esc(a.role==='market'?a.n:a.title||a.n)}${sub?'<em>'+esc(sub)+'</em>':''}</span>${me?'<span class="here" title="Mein Standort">'+icon('here')+'</span>':''}${qs?'<span class="hot" title="Aufträge">'+icon('quest')+'</span>':''}${isMap(id)?icon('next'):''}</button>`
  }
  for(const section of order)if(groups[section]){
    const ids0=groups[section]
    text+='<small>'+section+'</small>'+ids0.map(row).join('')
  }
  if(o.landscape)text+=`<div class="pair"><button data-id="${db[o.landscape].up}">${icon('geo')}Umland · ${esc(db[db[o.landscape].up].n)}</button></div>`
- if(!ids.length)text+='<p class="empty">Hier sind derzeit keine weiteren Ziele verzeichnet.</p>'
+ if(!ids.length)text+='<p class="empty">'+(['city','village'].includes(o.t)&&!visited.has(page)?'Beim Betreten werden öffentliche Anlaufstellen eingetragen.':'Hier sind derzeit keine weiteren Ziele verzeichnet.')+'</p>'
  if(o.t==='scene'){
     const related=(byParent[page]||[]).map(i=>db[i])
     const links=[...new Set(related.flatMap(a=>[...(a.water||[]),...(a.roads||[])]))]
     if(links.length)text+='<small>Wasser und Wege</small><p class="empty">'+esc(links.join(' · '))+'</p>'
  }
+ if(p && !selected && place===model.reverse.get(page))text+=panelBook.visits(place)
  el('book').innerHTML=text
 }
 function change(id,focus=null,keepTab=false,exact,remember=true){
@@ -590,6 +594,13 @@ root.addEventListener('click',e=>{
    return
  }
  if(b.dataset.quest!==undefined)return api.open('quests',b.dataset.quest||undefined)
+ if(b.dataset.history){
+   el('history').click()
+   const stop=el('book').querySelectorAll('[data-place]')[Number(b.dataset.history)-1]
+   stop?.scrollIntoView({block:'nearest'})
+   stop?.focus({preventScroll:true})
+   return
+ }
  if(b.dataset.favorite!==undefined)return choose(b.dataset.favorite)
  if(b.id==='star' && model.entries.has(place)){marks.toggle(model.entries.get(place));contents()}
  if(b.dataset.id)change(b.dataset.id)

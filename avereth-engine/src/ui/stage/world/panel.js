@@ -34,7 +34,7 @@ export function sidePanel(api,model,marks,waylist) {
     };
     function trip(o,compact=false) {
         const lock=blocked||o.disabled;
-        const label=compact && o.kind==='go' && !o.enter && !o.gate && !o.more && o.group!=='out' ? 'Reise planen' : o.label;
+        const label=compact && o.kind==='go' && !o.enter && !o.gate && !o.more && !['out','underway','exits'].includes(o.group) ? 'Reise planen' : o.label;
         const info=[o.sub,...o.tags||[]].filter(Boolean).join(' · ');
         return `<div class="trip"><button data-travel="${esc(o.key)}" ${lock?'disabled':''}>${icon('route')}<span>${esc(label)}</span>${o.minutes!=null?'<b>'+o.minutes+' Min.</b>':''}</button>${lock?note(lock):''}${!compact&&info?note(info):''}${o.detail?'<details><summary>Details</summary>'+note(o.detail)+'</details>':''}</div>`;
     }
@@ -50,6 +50,13 @@ export function sidePanel(api,model,marks,waylist) {
     function info(p) {
         return p.quests.map(q=>`<button class="hot" data-quest="${esc(q.id)}">✦ ${esc(q.label+' · '+q.title)}</button>`).join('')+
             p.hints.map(note).join('');
+    }
+    function visits(id) {
+        const stays=recent.flatMap((p,i)=>p===id?[i+1]:[]);
+        if(!stays.length)return '';
+        const step=stays.at(-1);
+        const previous=step>1 && !get(id)?.room?station(recent[step-2],'‹','Vorherige Station'):'';
+        return previous+`<button class="toQuest" data-history="${step}">Im Verlauf · ${stays.join(', ')} ›</button>`;
     }
     function detail(id) {
         const p=get(id);
@@ -81,8 +88,7 @@ export function sidePanel(api,model,marks,waylist) {
         }
         if(p.parent)text+=station(p.parent,'↑','Übergeordneter Ort');
         if(p.children.length && !p.room)text+='<details><summary>Unterorte · '+p.children.length+'</summary>'+p.children.map(i=>station(i)).join('')+'</details>';
-        const step=recent.lastIndexOf(id);
-        if(step>0)text+=station(recent[step-1],'‹','Vorherige Station');
+        text+=visits(id);
         return text+'</div>';
     }
     function tree() {
@@ -121,6 +127,6 @@ export function sidePanel(api,model,marks,waylist) {
         }
         return text+(count?'':note('Keine passenden Wege.'));
     }
-    const history=()=>small('Letzte Stationen')+recent.map((id,i)=>station(id,String(i+1).padStart(2,'0'),path(id))).join('');
-    return {options,shortcuts,shortcutsBar,station,detail,info,tree,search,routes,history,travel};
+    const history=()=>small('Letzte Stationen')+(recent.map((id,i)=>station(id,String(i+1).padStart(2,'0'),path(id))).join('')||note('Noch keine Stationen vermerkt.'));
+    return {options,shortcuts,shortcutsBar,station,detail,info,status,visits,tree,search,routes,history,travel};
 }

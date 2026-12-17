@@ -123,7 +123,7 @@ export function atlasShortcuts(model, id = model.here) {
     const region = town && places.find(p => p.umlandFor === town.id);
     const halls = places.filter(p => p.art === 'guild');
     const guild = halls.find(p => p.quests.some(q => q.label === 'Abgabe')) ||
-        halls.find(p => p.parent === town?.id) || (halls.length === 1 ? halls[0] : null);
+        halls.find(p => town && ancestry(model,p.id).includes(town.id)) || (halls.length === 1 ? halls[0] : null);
     // The quest model supplies a hall only for a contract that can be settled.
     // Keep both locations in the index, but lead the player to the next stop.
     const ready = new Set(places.flatMap(p => p.quests.filter(q => q.label==='Abgabe').map(q => q.id)));

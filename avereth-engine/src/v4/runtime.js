@@ -1080,7 +1080,12 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             dirty = true;
         } else if (ir.route === 'v3') {
             const t = playerTurn(before, content, msg.mes, { msg: u, intent: ir.intent, auditLog: () => ({ problems: scanChat(chat, { eventsOf: messageEvents, recordOf: rec }, u), notes: reasoningNotes(chat, u) }) });
-            r = { v: RECORD_V4, input_hash: inputHash, route: 'v3', ir: irRecord(ir), events: t.events, command: t.command ? { panels: t.command.panels, llm: t.command.llm } : null };
+            // GPT-HU-01: a card "#pay" paid (purchase, sale, receipt, fee, payment) keeps what it booked with its record as a
+            // local trade does, for the same reader and firewall of the next told reply (untoldTrade); its narrator line
+            // stays paidCardFacts
+            const paid = t.command ? t.events.find((e) => e.t === 'decision.closed' && e.d?.expect) : null;
+            const tradeLocal = paid ? tradeLocalOf(t.state, t.events, paid.d.expect.seller) : null;
+            r = { v: RECORD_V4, input_hash: inputHash, route: 'v3', ir: irRecord(ir), ...(tradeLocal ? { trade_local: tradeLocal } : {}), events: t.events, command: t.command ? { panels: t.command.panels, llm: t.command.llm } : null };
         } else {
             if (typeof llm !== 'function') throw new Error('Runtime V4 needs an LLM call for the interpreter');
             const catalog = buildCatalog(before, content);

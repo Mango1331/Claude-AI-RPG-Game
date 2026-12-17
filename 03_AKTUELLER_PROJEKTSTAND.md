@@ -4,7 +4,9 @@
 
 ## Stand 17.12.2026
 
-**A0 .305 · Codekonsolidierung Phase 1 · [`004374b8`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/004374b8)** · [GPT-GO](recherche/AVERETH_CODEKONSOLIDIERUNG/08_GPT_ABSCHLUSSGEGENREVIEW_PHASE_1.md). Runtime V3, Pfad A, Ruleset 1, private Quests und Alt-Save-Pfade sind entfernt. Einziges Protokoll: V4 · Pfad C · Ruleset 2. Chats vor `4.3.0-c.6.6.305` werden mit Begründung abgewiesen; für ältere Chats eine neue Kampagne beginnen. In ST nur den Erweiterungsordner ersetzen. Bewusst offen für Phase 2: c-Flag und `applyWorld`/world.js, Vertrag v1, Alt-Räume, ruleset-geschlüsselte Contentdaten ([Umsetzung](recherche/AVERETH_CODEKONSOLIDIERUNG/05_UMSETZUNG_PHASE_1.md)). Phase 2 ist nicht beauftragt.
+**A0 .306 · [Atlas IV](recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/atlas-iv/INTEGRATION_306.md) · [`2a3df80a`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/2a3df80ae9e1019c907a3dc617579408de0c63a6)**. Karte, Ortsbuch und Reiseplanung sind vereint. Öffentliche Adressen werden beim Stadtbesuch bekannt. Von .305 nur die ST-Erweiterung ersetzen, Kampagne fortsetzen.
+
+**.305 · [Codekonsolidierung Phase 1](recherche/AVERETH_CODEKONSOLIDIERUNG/05_UMSETZUNG_PHASE_1.md)** · [GPT-GO](recherche/AVERETH_CODEKONSOLIDIERUNG/08_GPT_ABSCHLUSSGEGENREVIEW_PHASE_1.md). Es gilt ausschließlich V4, Pfad C, Ruleset 2 ohne private Quests. Für Chats vor .305 gilt ein Neustart. Offen für die unbeauftragte Phase 2 bleiben c-Flag, `applyWorld`/world.js, Vertrag v1, Alt-Räume und ruleset-geschlüsselte Contentdaten.
 
 **Darunter auf A0:**
 - [Testarchitektur 2.0 `15c56899`](recherche/AVERETH_TESTARCHITEKTUR_2/README.md): 155 Testdateien, `test:quick` und `test:release`. Replay-Korpus und Goldreferenz sind archiviert; Spielprüfung über `npm run campaign`.
@@ -18,8 +20,8 @@
 | Zweck | Stand |
 |---|---|
 | Dokumentation und Originale | `main`. Produktcode liegt nur auf Branches. |
-| Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · .305 `004374b8` |
-| Aktive Verträge | Engine `4.3.0-c.6.6.305` (`CONTRACT_SINCE` .305) · Planner `plan-c2.0-book` mit `cmd-2.0-trade-book` · Narrator `4.3.0-c.6.6.295` · Extractor `extract-6.3-atlas` · Deltas `delta-2.4-trade` · Brett `board-engine-1` |
+| Entwicklungslinie A0 | `experiment/211-openrouter-helper-single-runner` · .306 `2a3df80a` |
+| Aktive Verträge | Engine `4.3.0-c.6.6.306` (`CONTRACT_SINCE` .305) · Planner `plan-c2.0-book` mit `cmd-2.0-trade-book` · Narrator `4.3.0-c.6.6.295` · Extractor `extract-6.3-atlas` · Deltas `delta-2.4-trade` · Brett `board-engine-1` |
 | Experimentreferenzen (nicht mergen) | Bühne `experiment/299-living-stage` (in .301 enthalten) · Handel 291 `0c17b4f7` · UI `experiment/290-ui-stage` `52a197ec` · Kampf `9b011d93` (in .303) · Handelsversuch `e3399c5f` · Ausrüstung `0d3af7fb` · Kontext `c1a49aee` |
 
 Gleiche Versionsnummer bedeutet nicht gleicher Commit. Der lokale Installations-SHA, ungepushte Arbeit und laufende lokale Prozesse sind unbekannt.
@@ -38,7 +40,7 @@ Gleiche Versionsnummer bedeutet nicht gleicher Commit. Der lokale Installations-
 | **Quests** | [F/E-Familien](recherche/AVERETH_QUESTFORSCHUNG/13_QUESTFAMILIEN_F_E.md) auf A0. Häufigkeiten und Balance offen; höhere Ränge unverändert. Kreative Ideen: [Questwelt](recherche/AVERETH_KREATIVE_QUESTWELT/README.md) (QUEST-19). |
 | **Codekonsolidierung Phase 2** | [Befund-Backlog](recherche/AVERETH_CODEKONSOLIDIERUNG/02_BEFUNDE.md), offen und nicht beauftragt. Offene Punkte der [Problemliste .298](recherche/AVERETH_GESAMTARCHITEKTUR_298_CLAUDE/ABSCHLIESSENDE_PROBLEMLISTE.md) siehe [Abgleich](recherche/AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/05_UMSETZUNG.md#abgleich-problemliste-298-n13). |
 | **Bühnenpflege** | [Restfragen Feinschliff I](recherche/AVERETH_FEINSCHLIFF_I/BESTAND.md): Gruppeninszenierung, Name von Arcane Wave, IMM-Medienprüfung. Keine weitere UI-Großrunde. |
-| **Welt und Atlas** | Ebenen 1–4 abgenommen ([ENT-478–488](recherche/AVERETH_ATLAS/UEBERNAHME.md)). Beide Kontinentansichten bleiben erhalten. Welt-PULSE nur als Zukunftsidee (WELT-34). |
+| **Welt und Atlas** | [ENT-508](ideenregister/REGISTER.md#ent-508) ergänzt [ENT-478–488](recherche/AVERETH_ATLAS/UEBERNAHME.md). Beide Kontinentansichten bleiben erhalten. Welt-PULSE nur als Zukunftsidee (WELT-34). |
 
 ## Letzter persönlicher Usertest
 

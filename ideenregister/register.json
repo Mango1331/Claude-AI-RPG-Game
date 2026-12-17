@@ -12366,7 +12366,7 @@
     "durch": "Nutzer (15.12.2026)",
     "hinweis": "ENT-486 und ENT-488 bestätigen die Übernahme der Bühne mit Handel und die Integration des Gesamtatlas auf A0."
    },
-   "besitzstand": "Bekannte Orte, Verbindungen und beobachtete Wege im Ortsbuch. Auf A0 ab .292 zusätzlich geografischer Atlas mit Kartenpfad, Filter, Standort, Auftragsmarkern und bekannten Eskortenstrecken. Lokale Favoriten und Kartenansicht beim Wiederöffnen am selben Ort. Der Stern führt zum bekannten Eintrag.",
+   "besitzstand": "Bekannte Orte, Verbindungen und beobachtete Wege im Ortsbuch. Auf A0 ab .292 zusätzlich geografischer Atlas mit Kartenpfad, Filter, Standort, Auftragsmarkern und bekannten Eskortenstrecken. Lokale Favoriten und Kartenansicht beim Wiederöffnen am selben Ort. Der Stern führt zum bekannten Eintrag. Ab .306 auf A0 sind Atlas und Ortsbuch eine Oberfläche. Regionen und Viertel zeigen ihre räumlichen Nachbarn. Reiseentwurf, Questziele und Dungeonpläne bleiben auf der Karte erreichbar.",
    "rest": "",
    "bedingung": "",
    "leitplanke": "keine erfundene Geometrie, keine unbekannten Orte",
@@ -12380,7 +12380,8 @@
     "ENT-473",
     "WELT-33",
     "ENT-488",
-    "ENT-490"
+    "ENT-490",
+    "ENT-508"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -12434,6 +12435,10 @@
     [
      "Feinschliff I · Produktprüfung und Pflege .294",
      "recherche/AVERETH_FEINSCHLIFF_I/README.md"
+    ],
+    [
+     "Atlas IV auf A0 · .306",
+     "recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/atlas-iv/INTEGRATION_306.md"
     ]
    ],
    "nutzen": "Bekannte Siedlungen, Orte und tatsächlich bekannte Verbindungen außerhalb von Dungeons; bessere Orientierung und Reiseentwürfe, keine erfundene Geometrie oder Offenlegung unbekannter Orte.",
@@ -16462,7 +16467,7 @@
     "durch": "Nutzer (15.12.2026)",
     "hinweis": "ENT-486, ENT-488, ENT-489 und ENT-490 dokumentieren Bühne mit Handel, Atlas, Heldenatelier und Pflege."
    },
-   "besitzstand": "Spielbühne IV Plus mit Handel ab .291 auf A0 (ENT-486), ergänzt um den Gesamtatlas ab .292 (ENT-488). Charakterkarte, Inventar, Spellbook und Ausrüstungsplätze führen ins gemeinsame Heldenatelier. Kleine Bühnenpflege mit sieben Frisuren, überarbeiteter Lichtspur von Cleave und dezentem Kulissenlicht. Ab .295 auf A0. Gildenrang von Atelier und Erzähler gemeinsam gelesen. Bekannte Gefahr auf dem Teilgebietsblatt.",
+   "besitzstand": "Spielbühne IV Plus mit Handel ab .291 auf A0 (ENT-486), ergänzt um den Gesamtatlas ab .292 (ENT-488). Charakterkarte, Inventar, Spellbook und Ausrüstungsplätze führen ins gemeinsame Heldenatelier. Kleine Bühnenpflege mit sieben Frisuren, überarbeiteter Lichtspur von Cleave und dezentem Kulissenlicht. Ab .295 auf A0. Gildenrang von Atelier und Erzähler gemeinsam gelesen. Bekannte Gefahr auf dem Teilgebietsblatt. Atlas IV ersetzt ab .306 die separate Gemäldeansicht und den Wechsel zum Ortsbuch auf A0.",
    "rest": "Endgültige Ablösung früherer HUDs bleibt offen.",
    "beobachtung": "Erster integrierter Experimentstand dfcc537a auf Basis von .290 (bc4de733). Die konkreten Grafiken, Anordnungen und Varianten sind Versuchsergebnisse. Die sechs verbindlichen Antworten aus den persönlichen Bedienproben stehen in ENT-465 bis ENT-470. User32 erprobte die erste Bühne. Runde II auf 4b246b8f ergänzt drei Kampfvarianten, Atlas, Figuren, Ausrüstung, Beute und unverbindliche Entwürfe. ENT-471 und ENT-472 ergänzen die Nutzerentscheidungen. Das Experiment liegt außerhalb der regulären Linie. Die persönliche Spielprobe von Runde II liegt als User33 vor. Bühne III (.290, b27ca6c6) · User33 wurde an 654 Ereignissen gegengeprüft. Runde III verbindet 34 Kulissen, neue Figuren, 46 Effekte, einen gemeinsamen Übergang, alle 21 Startaktionen und eine lokale Galerie. Die drei Entscheidungen dieser Runde gelten für den Versuch. Die reguläre Übernahme bleibt offen. Bühne IV (.290, b5a52d87) · P34-01 bis 08 anhand der Aufnahmen nachgeprüft. Gemeinsame Hand- und Schulterführung, sichtbare Nahkontakte, je drei Warrior- und Rogue-Bewegungen, drei Wellen, 43 Formen im lokalen Baukasten. Durchgehende Zielwahl und Rückkehr in ST, Schimmer bei bestätigtem Eigenschutz, unterscheidbare Reise- und Handelsfolgen. Die Auswahl der gestalterischen Varianten bleibt vorläufig. IV Plus (217958ba) · P34-09 nach Abschluss von IV. Die drei Klassen behalten ihre Optik in der Szene, beim Zielen, im Kampf, auf Reisen und am Ladentisch. Acht Kostümproben im Atelier. IV Plus (9e570721) · Persönliche Standards pro Fähigkeit. Die Galerie hat 94 Proben mit weiterhin wählbaren Alternativen. Ausrüstungsformen, Wahrnehmung und Figurenkontinuität ergänzt. Gegenprüfung und persönliche Freigabe offen. Charakterwerkstatt · 15.12.2026 · Designstudie ohne Produktübernahme. Drei interaktive Ansichten mit der persönlichen IV-Plus-Figur. Codex empfiehlt eine gemeinsame Charakteransicht mit Anprobe, einer Buchseite für Details und Zugriff auf Künste von der Bühne. Heldenatelier · Chronikprobe vom 15.12.2026 ohne Produktänderung. Persönliche Sichtung der konsolidierten Oberfläche mit Bühne, Sternensaal für Charakter und Gepäck sowie Reisebuch für Künste und Chronik ausstehend. Übernahme der Bühne mit Handel auf A0 am 15.12.2026 bestätigt. Übernahme .293 auf A0 am 15.12.2026 · Charakterkarte, Inventar, Spellbook und Ausrüstungsplätze führen ins gemeinsame Heldenatelier. Forschung Lebendige Welt (.293, keine neue Freigabe). Im .293-Prüfkorpus nennt das Atelier Proven, die Engine-Zeile für den Narrator Novice. Gemeinsamen Leser prüfen. Die Bühnenprobe mit acht sichtbaren Zielen ergibt 58,4 s Rezeptdauer bei 1× in einem Eröffnungszug. Abgleich A0 .294 am 15.12.2026 · Kleine Bühnenpflege mit sieben Frisuren, überarbeiteter Lichtspur von Cleave und dezentem Kulissenlicht.",
    "bedingung": "Nachweis der Funktionsabdeckung, unabhängiger Gegenreview und persönlicher Usertest vor der Entscheidung über eine Übernahme.",
@@ -16495,7 +16500,8 @@
     "ENT-488",
     "ENT-489",
     "ENT-490",
-    "ENT-491"
+    "ENT-491",
+    "ENT-508"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -16668,6 +16674,10 @@
     [
      "Lebendige Welt · Umsetzung und Abnahme .295",
      "recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md"
+    ],
+    [
+     "Atlas IV auf A0 · .306",
+     "recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/atlas-iv/INTEGRATION_306.md"
     ]
    ]
   },
@@ -16710,15 +16720,15 @@
    "id": "WELT-33",
    "domaene": "WELT",
    "titel": "Vorgezeichneter Kontinent Avereth mit Reichen, festen Vierteln und vertrauten Geschäften",
-   "status": "teilweise",
+   "status": "umgesetzt",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (15.12.2026)",
     "hinweis": "ENT-486 und ENT-488 bestätigen die Übernahme der Bühne mit Handel und die Integration des Gesamtatlas auf A0."
    },
-   "besitzstand": "Gesamtatlas .292 mit beiden Ansichten, sieben Landesblättern, 98 Landschaften, 392 Teilgebieten, 107 Siedlungen, 132 Vierteln und 578 vorbereiteten Anlaufstellen. Sichtbare Adressen, Entdeckungen, Standort und Ziele hängen von der jeweiligen Kampagne ab. Ab .295 auf A0. Ortsindex 1 für den gesamten Atlas, feste Anlaufstellen, Vorlagen und belegte Gebietsgefahr. Kampagnenorte bleiben eigenständig.",
-   "rest": "Die Karte allein erschließt keine Geschäfte. Die tatsächliche spielerische Ausstattung der vorbereiteten Adressen und die Verringerung wiederholter Suchen bleiben gesondert zu prüfen.",
-   "beobachtung": "Der hierarchische Atlas der dritten Bühne zeigt bereits bekannte Orte. Häuser und Landformen darin sind Illustrationen. Die Forschung 3B vergleicht Vorbereitungstiefen in sieben Gebieten, eine Rückkehr nach Jahren, erworbene Fährten und eine freiwillige Textvorlage für bekannte Ziele. Kein Reiseauslöser und keine Übernahme ins Produkt. Die Studie 3C ergänzt den Kartentisch um 94 regional angepasste Grundrisse, feste Anlaufstellen für alle 107 Siedlungen und sieben Übersichten der Wildnis. Mehrere Dienste können eine Adresse teilen. Die genaue Ausgestaltung ist offen. Der eigenständige Kartentisch verbindet vier Ebenen und demonstriert die Standort- und Auftragsanzeige mit Beispielen. Der Kartentisch bleibt als historische Entwurfsprobe erhalten. Im Produkt ohne Beispielstände. Beobachten, wie viele lokale Adressen sich eindeutig zuordnen lassen und wie flüssig große Karten in der persönlichen ST-Installation laufen. Forschung Lebendige Welt (.293, keine neue Freigabe). Alle 392 Teilgebiete stimmen in ID, Name, Habitat und Typ überein. 578 vorbereitete Anlaufstellen sind keine automatisch aktiven Geschäfte.",
+   "besitzstand": "Gesamtatlas .292 mit beiden Ansichten, sieben Landesblättern, 98 Landschaften, 392 Teilgebieten, 107 Siedlungen, 132 Vierteln und 578 vorbereiteten Anlaufstellen. Sichtbare Adressen, Entdeckungen, Standort und Ziele hängen von der jeweiligen Kampagne ab. Ab .295 auf A0. Ortsindex 1 für den gesamten Atlas, feste Anlaufstellen, Vorlagen und belegte Gebietsgefahr. Kampagnenorte bleiben eigenständig. Auf A0 ab .306 erhalten 42 Städte je fünf Standardgeschäfte, 65 Dörfer eine abgestufte Versorgung und acht Haupt- und Startstädte je ein Adelsviertel. Öffentliche Adressen werden beim bestätigten Eintritt bekannt. Die Handelsrollen sind an erreichbare Geschäfte gebunden.",
+   "rest": "",
+   "beobachtung": "Der hierarchische Atlas der dritten Bühne zeigt bereits bekannte Orte. Häuser und Landformen darin sind Illustrationen. Die Forschung 3B vergleicht Vorbereitungstiefen in sieben Gebieten, eine Rückkehr nach Jahren, erworbene Fährten und eine freiwillige Textvorlage für bekannte Ziele. Kein Reiseauslöser und keine Übernahme ins Produkt. Die Studie 3C ergänzt den Kartentisch um 94 regional angepasste Grundrisse, feste Anlaufstellen für alle 107 Siedlungen und sieben Übersichten der Wildnis. Mehrere Dienste können eine Adresse teilen. Die genaue Ausgestaltung ist offen. Der eigenständige Kartentisch verbindet vier Ebenen und demonstriert die Standort- und Auftragsanzeige mit Beispielen. Der Kartentisch bleibt als historische Entwurfsprobe erhalten. Im Produkt ohne Beispielstände. Beobachten, wie viele lokale Adressen sich eindeutig zuordnen lassen und wie flüssig große Karten in der persönlichen ST-Installation laufen. Forschung Lebendige Welt (.293, keine neue Freigabe). Alle 392 Teilgebiete stimmen in ID, Name, Habitat und Typ überein. 578 vorbereitete Anlaufstellen sind keine automatisch aktiven Geschäfte. Ab .306 im persönlichen Spiel beobachten, wie gut die funktionalen Viertel wiederholte Suchanfragen vermeiden. Besondere Geschäfte und individuelle Adressen können sich im Spiel ergeben.",
    "bedingung": "",
    "leitplanke": "Keine neuen Ziele oder Handelsangebote allein aus einer Kartenzeichnung ableiten.",
    "einwaende": [],
@@ -16740,7 +16750,8 @@
     "ENT-484",
     "ENT-485",
     "ENT-488",
-    "ENT-491"
+    "ENT-491",
+    "ENT-508"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -16805,6 +16816,10 @@
     [
      "Lebendige Welt · Umsetzung und Abnahme .295",
      "recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md"
+    ],
+    [
+     "Atlas IV auf A0 · .306",
+     "recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/atlas-iv/INTEGRATION_306.md"
     ]
    ]
   },
@@ -31206,6 +31221,44 @@
     [
      "Patchnote .304 Handel (BUILD_304_HANDEL.md @ ce9f897c)",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/ce9f897c48381e47d74af672d3e0bd7f55727c2c/avereth-engine/docs/BUILD_304_HANDEL.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-508",
+   "titel": "Atlas IV und funktionale Stadtviertel auf A0 übernehmen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer nach GPT-Gegenreview und Korrektur AT4-GPT-01",
+   "gueltig": "gilt",
+   "grund": "Ab .306 vereint der vierstufige Atlas Karte und Ortsbuch mit Reiseplanung. Ein Fokuswechsel kostet keinen Spielzug. Bekannte Ziele, öffentliche Einrichtungen nach dem Stadtbesuch und tatsächliche Aufenthalte bleiben getrennt. Alle 42 Städte erhalten fünf Standardgeschäfte, die 65 Dörfer eine abgestufte Versorgung. Die fünf Herrschaftssitze und drei großen Startstädte haben je ein Adelsviertel. Es ist auch ohne vorgegebene Einrichtung ein Reiseziel.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "17.12.2026 (Build .306, 2a3df80a)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-33",
+    "UI-I1",
+    "UI-31",
+    "ENT-485",
+    "ENT-488",
+    "ENT-490"
+   ],
+   "belege": [
+    [
+     "Nutzerdiskussion Atlas IV",
+     "recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/ATLAS_IV_NUTZERDISKUSSION.md"
+    ],
+    [
+     "Übernahme auf A0 · .306",
+     "recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/atlas-iv/INTEGRATION_306.md"
+    ],
+    [
+     "AT4-GPT-01 und Adelsviertel",
+     "recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/atlas-iv/KORREKTUR_AT4_GPT_01.md"
+    ],
+    [
+     "Produktstand .306",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/2a3df80ae9e1019c907a3dc617579408de0c63a6/avereth-engine/docs/BUILD_306_ATLAS_IV.md"
     ]
    ]
   }

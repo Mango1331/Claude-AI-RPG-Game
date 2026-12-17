@@ -4,6 +4,7 @@ Wegweiser zu abgeschlossenen Etappen; aktueller Stand ausschließlich in [03](03
 
 | Etappe | Maßgebliche Quelle |
 |---|---|
+| 17.12.2026 · .306 auf A0 · Atlas IV mit funktionalen Stadtvierteln (ENT-508) | [Integration](recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/atlas-iv/INTEGRATION_306.md) · [GPT-Gegenreview](recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/atlas-iv/GPT_GEGENREVIEW.md) · [AT4-GPT-01](recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/atlas-iv/KORREKTUR_AT4_GPT_01.md) · `2a3df80a` |
 | 17.12.2026 · Dokumentationskonsolidierung auf `main` · 6.764 Rohdateien und Arbeitskopien (1.822 MiB) aus dem Dateibaum, Inhalt in der Historie bis `cedc7aef` | [Umsetzung](recherche/AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/05_UMSETZUNG.md) · [Bestand und Empfehlungen](recherche/AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/README.md) · [GPT-Gegenreview](recherche/AVERETH_DOKUMENTATIONSKONSOLIDIERUNG/04_GPT_GEGENREVIEW.md) |
 | 17.12.2026 · .305 auf A0 · Codekonsolidierung Phase 1 (V3, Pfad A, Ruleset 1, private Quests und Alt-Saves entfernt; GK305-01) | [Umsetzung](recherche/AVERETH_CODEKONSOLIDIERUNG/05_UMSETZUNG_PHASE_1.md) · [Nachtrag](recherche/AVERETH_CODEKONSOLIDIERUNG/07_NACHTRAG_GK305.md) · [GPT-GO](recherche/AVERETH_CODEKONSOLIDIERUNG/08_GPT_ABSCHLUSSGEGENREVIEW_PHASE_1.md) · `004374b8` |
 | 17.12.2026 · Testarchitektur 2.0 auf A0 (155 Testdateien, Replay-Korpus archiviert) | [Bericht](recherche/AVERETH_TESTARCHITEKTUR_2/README.md) · [GPT-GO](recherche/AVERETH_TESTARCHITEKTUR_2/04_GPT_ABSCHLUSSGEGENREVIEW.md) · `15c56899` |

@@ -1,6 +1,8 @@
 # Atlas IV · Ein Atlas für Karte, Orte und Reisen
 
-**[AT4-GPT-01 korrigiert · Adelsviertel in acht Städten](KORREKTUR_AT4_GPT_01.md)** · [`31a5047aa`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/31a5047aa7993d244888744c940aa8cb50596bc8) · [GPT-Gegenreview](GPT_GEGENREVIEW.md). Der Nachtrag enthält die neuen Stadtansichten und 42 gezielte Prüfungen. Die Übernahme in A0 steht weiterhin aus.
+**[Auf A0 integriert · Build .306](INTEGRATION_306.md)** · [`2a3df80ae`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/2a3df80ae9e1019c907a3dc617579408de0c63a6) · 17.12.2026. Beim Wechsel von .305 genügt der vollständige Austausch der Erweiterung.
+
+**[AT4-GPT-01 korrigiert · Adelsviertel in acht Städten](KORREKTUR_AT4_GPT_01.md)** · [`31a5047aa`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/31a5047aa7993d244888744c940aa8cb50596bc8) · [GPT-Gegenreview](GPT_GEGENREVIEW.md). Der Nachtrag enthält die neuen Stadtansichten und 42 gezielte Prüfungen.
 
 ## Erstfassung vor dem Gegenreview
 

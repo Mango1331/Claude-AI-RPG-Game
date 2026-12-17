@@ -9,7 +9,7 @@ import { buildCatalog } from '../../src/v4/catalog.js';
 import { planContext, parsePlan, plannerUser } from '../../src/v4/planner.js';
 import { interpreterSchema } from '../../src/v4/interpret.js';
 import { validate } from '../../src/v4/schema.js';
-import { resolveCommands } from '../../src/v4/commands.js';
+import { resolveCommands } from './adapted/commands.js';
 import { trueDungeonOf } from '../../src/v4/dungeon.js';
 // ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
 import { validateRecorded as validateState } from '../helpers/area_model.js';

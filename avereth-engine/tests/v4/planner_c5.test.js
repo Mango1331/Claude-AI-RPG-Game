@@ -16,7 +16,7 @@ import { rec, turnBlock } from '../../src/host.js';
 import { buildCatalog } from '../../src/v4/catalog.js';
 import { catalogText } from '../../src/v4/interpret.js';
 import { parsePlan, planContext, withContentSkills, plannerSystem } from '../../src/v4/planner.js';
-import { playerTurnV4 } from '../../src/v4/turn.js';
+import { playerTurnV4 } from './adapted/turn.js';
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { applyEvent } from '../../src/state.js';
 

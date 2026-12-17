@@ -12,7 +12,7 @@ import { loadContent, ROOT } from '../helpers.js';
 import { Chat4 } from './harness.js';
 import { awardXp, defeatXp, questXp } from '../../src/progression.js';
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
-import { resolveCommands } from '../../src/v4/commands.js';
+import { resolveCommands } from './adapted/commands.js';
 import { guardCommands } from '../../src/v4/agency.js';
 import { buildCatalog, journeyReady } from '../../src/v4/catalog.js';
 import { firewall } from '../../src/v4/firewall.js';

@@ -254,19 +254,6 @@ test('Nutzertest N1-T-41003 #8: a line the plan names twice is counted twice; hi
     reloaded(g);
 });
 
-test('Nutzertest N1-T-41003 #8 protection: the counted lines price exactly; another amount stays a conflict naming only his choice', async () => {
-    const { pickLines } = await import('../../src/v4/trade.js');
-    const { priceConflictNote } = await import('../../src/v4/planner.js');
-    const offer = { seller: 'Wenna', lines: [{ id: 'l1', what: 'stew', kind: 'service', service: 'meal', qty: 1, price_gold: 3 }, { id: 'l2', what: 'bread', kind: 'goods', qty: 1, price_gold: 1 }, { id: 'l3', what: 'ale', kind: 'goods', qty: 1, price_gold: 2 }] };
-    const two = pickLines(offer, ['l1', 'l1', 'l2']);
-    assert.equal(two.gold, 7);
-    assert.deepEqual(two.picks.map((p) => [p.line.id, p.units]), [['l1', 2], ['l2', 1]]);
-    assert.equal(pickLines(offer, ['l1', 'l2']).gold, 4, 'named once: one lot each, as before');
-    assert.equal(pickLines(offer, ['l1'], 3).gold, 9, 'a quantity of one line, as before');
-    assert.ok(pickLines(offer, ['l1', 'l1', 'l2'], 2).clarify, 'one quantity for several positions stays a question');
-    assert.match(priceConflictNote(offer, 7, 10, ['l1', 'l1', 'l2']), /^Wenna's standing offer is 7 gold for 2 × stew, bread; you named 10 gold/);
-    assert.match(priceConflictNote(offer, 6, 5, null), /for stew, bread, ale;/, 'without a choice every line, as before');
-});
 
 test('Nutzertest N1-T-41003 #8 protection: a served meal named twice is two servings, bought once for their total', async () => {
     const g = await inn();

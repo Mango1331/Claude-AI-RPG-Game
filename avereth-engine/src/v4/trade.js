@@ -101,21 +101,6 @@ function selectionWhy(quote, offer, selected) {
         ? 'selected goods differ from his explicit order; clarify the offer positions' : null;
 }
 
-/**
- * .282 K6 (GPT-281-E5-08): do his words choose these several positions of a price list? They name one of them (its words,
- * a name they share: "both rooms"), or take all that is open with a word for all of it ("both", "all", "everything",
- * "the lot"), or the seller priced them as one package (the offer's one total). "Deal, I'll take it" with several
- * separately priced positions the planner picked is none of these: a question, never the model's choice.
- */
-export function wordsChoose(quote, offer, selected) {
-    if (!selected?.length || selected.length < 2) return true;
-    const open = offer.lines || [];
-    if (Number.isInteger(offer.price_gold) && selected.length === open.length) return true;
-    const text = String(quote || '');
-    if (selected.length === open.length && /\b(?:both|all|everything|the lot|each of them)\b/i.test(text)) return true;
-    const words = new Set(requestWords(text));
-    return selected.some((l) => requestWords(l.what).some((w) => words.has(w)));
-}
 
 /**
  * Handel Stufe 1.9 (Fachplan Handel 11 §3.2 Z3; L14 F1): nannte die letzte Antwort für eine gewählte Zeile dieses Händlers
@@ -137,12 +122,6 @@ export function toldContradiction(s, offer, lineIds = null) {
 /** acceptanceWhy's reason for an acceptance asked as a question (Nutzertest N2-10: commands.js questionCard). */
 export const PRICE_QUESTION = 'a price or availability question does not accept an offer';
 
-/** Explicit consent constraints, shared by the planner repair and the command handler. No inferred new party. */
-/** User30 .289 A3: do his words for the counterparty name this party (its label; "innkeep" names the innkeeper)? */
-export function namesParty(named, party) {
-    const words = String(named ?? '').replace(/^the\s+/i, '');
-    return !!words.trim() && (contains(party, words) || contains(party, `${words}er`));
-}
 export function acceptanceWhy(c, offer, party, units = null, { side = null } = {}) {
     // Build .142 (§6.2, I4): his consent never makes the other side's open or unconfirmed price binding
     const terms = tradeTermsWhy(offer, c.lines);
@@ -374,14 +353,6 @@ export function leadingCount(value) {
     const count = n > lead ? numberRuns(words.slice(lead, n).join(' ')) : [];
     return count.length === 1 && count[0] > 0 ? { count: count[0], rest: words.slice(n).join(' ') } : { count: null, rest: String(value ?? '') };
 }
-/** How many units of a stored line his words name when the step names none: the count before the goods, unless the
- * line's own name carries that count (a lot "two crate plates" is bought whole). */
-export function wantedUnits(want, lines = []) {
-    const n = leadingCount(want).count;
-    if (!n || lines.length !== 1) return null;
-    const own = leadingCount(lines[0].what).count;
-    return own === n || (own === null && (Number(lines[0].qty) || 1) === n) ? null : n;
-}
 const requestWords = value => flat(leadingCount(value).rest).split(' ').filter(w => !['a','an','the','for','of','with','and','some','please'].includes(w)).map(w => w.replace(/s$/, '')).sort();
 /** A shared generic noun is not consent. Extra offered detail is allowed, conflicting modifiers are not. */
 export function purchaseLines(want, lines) {
@@ -394,11 +365,6 @@ export function purchaseLines(want, lines) {
     if (parts.length < 2) return [];
     const picks = parts.map(part => purchaseLines(part, lines));
     return picks.every(p => p.length === 1) ? [...new Set(picks.flat())] : [];
-}
-export function samePurchaseRequest(a, b, seller = null) {
-    return a.kind === 'purchase' && b.kind === 'purchase' && a.at === b.at
-        && (a.seller || seller) === (b.seller || seller) && (a.qty ?? null) === (b.qty ?? null)
-        && JSON.stringify(requestWords(a.what)) === JSON.stringify(requestWords(b.what));
 }
 export function purchaseDecisionMatches(d, offer, picks) {
     if (d.kind !== 'purchase' || d.at !== offer.at || (d.seller && d.seller !== offer.seller)) return false;
@@ -673,10 +639,6 @@ export function paidServices(s, seller) {
         .filter((x) => x.line);
 }
 
-/** The paid service of this person still owed to him that these words name (paidServices), or null. */
-export function claimFor(s, seller, what) {
-    return seller && what ? paidServices(s, seller).find((x) => sameWords(what, x.line.what)) || null : null;
-}
 
 /** How a claim is named to the models: its words, its price, to whom and when it was paid. */
 export function claimText(s, x, who = s.entities?.[x.by]?.name || x.by) {
@@ -1039,24 +1001,7 @@ export function treatmentText(s, x) {
         : `TREATMENT HELD — ${x.what}: paid, not given now (${x.why}); nothing healed. It stays his claim; it is given when he asks ${name(x.by)} for it with ${name(x.who)} there.`;
 }
 
-const TREAT_WORDS = /\b(?:treat\w*|heal\w*|stitch\w*|sew\w*|wounds?|dress\w*|bandag\w*|patch\w*|follow[- ]?up|tend\w*|physick\w*|surgeon|leech\w*|clean\w* (?:it|the wound|my wound)|what i paid for|already paid)\b/;
 
-/**
- * The held treatment his words ask for: the claim of this provider these words name (claimFor), or the one held
- * treatment of a provider here when his words speak of a treatment and name no other service.
- */
-const GOODS_WORDS = /\b(?:potions?|draughts?|tonics?|elixirs?|vials?|flasks?|phials?|bottles?|jars?|pots?)\b/;
-export function heldTreatmentFor(s, seller, what, { loose = false } = {}) {
-    const direct = claimFor(s, seller, what);
-    if (direct) return direct.service === 'healing' && direct.id ? direct : null;
-    // loose (only where no open offer is meant): his words speak of a treatment, never of a ware ("a healing potion")
-    const words = normText(what || '');
-    if (!loose || !TREAT_WORDS.test(words) || GOODS_WORDS.test(words)) return null;
-    const by = seller ? [seller] : (s.scene?.present || []).filter((id) => id !== 'pc');
-    const held = by.flatMap((id) => paidServices(s, id)).filter((x) => x.service === 'healing' && x.id);
-    // units of one purchased line are alike: the oldest is given first; claims of different lines or providers are a question
-    return new Set(held.map((x) => `${x.by}|${x.offer}|${x.line.id}`)).size === 1 ? held[0] : null;
-}
 
 /** His words redeem a held treatment (Fachplan §6 P11 point 3): the engine gives it as in a purchase, or says why not. */
 export function redeemTreatment(s, content, claim, emit) {
@@ -1155,18 +1100,6 @@ export function ammoSpent(s, content, holder, item, n, why) {
     return events;
 }
 
-/**
- * The units a sale is of: the number he names, never more than he holds; without a number an object goes whole and a
- * sheet item one at a time (as before).
- * @returns {{units: number} | {error: string}}
- */
-export function saleUnits(s, ref, qty = null) {
-    ref = objectRef(s, ref);
-    const held = heldUnits(s, ref);
-    if (!held) return { error: 'he does not hold it' };
-    if (qty && qty > held) return { error: `he holds only ${held}` };
-    return { units: qty || (String(ref).startsWith('item.') ? 1 : held) };
-}
 
 /**
  * Book a sale: exactly `units` of each thing leave Alaric (the rest of a stack stays his, with its Rank and origin),
@@ -1291,55 +1224,6 @@ export function bidSale(s, offer, lineIds = null, positions = null) {
     return { lines, gold };
 }
 
-/**
- * User30 .289 GPT-U30-01 (GPT-Codereview: "Deal, but I keep the bones" to one price for the fangs, pelts and bones sold
- * the bones with them): what his own words take of a buyer's lot. A good is named by the last word of its name ("bones"
- * names every line of bones). Kept back: the lines a clause of his names after "keep", "hold back", "except", "but not",
- * "apart from", "without", "leave out", or before "stay(s) with me". Chosen: the lines named after "only" or "just". A
- * count right before goods of a line ("five of the fangs") that is fewer than its units is that many units; in a
- * kept-back clause it is the units he keeps. Only what his words name: words that name no goods of the lot change nothing.
- * @returns {{kept: object[], only: object[], units: Map<string, number>}}
- */
-const KEEP_BACK = /\b(?:keep(?:s|ing)?|kept|hold(?:s|ing)?\s+back|except(?:ing)?|but\s+not|apart\s+from|without|leav(?:e|es|ing)\s+out)\b/;
-const STAYS_WITH_ME = /\b(?:stays?|staying|remains?)\s+with\s+(?:me|him|alaric)\b/;
-const PRICE_WORD = /^(?:gold|golds|silver|silvers|copper|coppers|coin|coins|cp|sp|gp|crown|crowns|piece|pieces)$/;
-export function bidPart(quote, lines = []) {
-    const head = (what) => flat(what).split(' ').at(-1)?.replace(/s$/, '');
-    const named = (text) => { const words = new Set(flat(text).split(' ').map((w) => w.replace(/s$/, ''))); return lines.filter((l) => words.has(head(l.what))); };
-    const kept = new Set(), only = new Set(), units = new Map();
-    // a count is the whole run of number words ("twenty-seven" is 27, never "seven"), read right before goods of a line
-    const counts = (text, keeping) => {
-        const words = flat(text).split(' ');
-        const numeric = (w) => !/^(?:a|an|and)$/.test(w) && numberRuns(w).length === 1;
-        for (let i = 0; i < words.length; i++) {
-            if (!numeric(words[i]) || (i > 0 && numeric(words[i - 1]))) continue;
-            let end = i + 1;
-            while (end < words.length && numeric(words[end])) end++;
-            const n = numberRuns(words.slice(i, end).join(' '));
-            if (n.length !== 1 || !(n[0] > 0)) continue;
-            for (const next of words.slice(end, end + 5)) {
-                if (PRICE_WORD.test(next) || numeric(next)) break;
-                const l = lines.find((x) => head(x.what) === next.replace(/s$/, ''));
-                if (!l) continue;
-                const sold = keeping ? (l.qty ?? 1) - n[0] : n[0];
-                if (sold > 0 && sold < (l.qty ?? 1)) units.set(l.id, sold);
-                break;
-            }
-        }
-    };
-    for (const clause of String(quote || '').split(/[.;!?]+/)) {
-        const t = flat(clause);
-        const k = t.search(KEEP_BACK);
-        const stay = t.match(STAYS_WITH_ME);
-        const [take, keep] = k >= 0 ? [t.slice(0, k), t.slice(k)] : stay ? ['', t.slice(0, stay.index)] : [t, ''];
-        counts(take, false);
-        counts(keep, true);
-        for (const l of named(keep)) if (!units.has(l.id)) kept.add(l);
-        const o = take.match(/\b(?:only|just)\b(.*)$/);
-        if (o) named(o[1]).forEach((l) => only.add(l));
-    }
-    return { kept: [...kept], only: [...only].filter((l) => !kept.has(l)), units };
-}
 
 /** "F-Rank Mudwyrm Skin ×2, F-Rank Mudwyrm Fang ×2": the things of a bid. */
 export const bidText = (lines) => lines.map((l) => `${l.what} ×${l.qty}`).join(', ');

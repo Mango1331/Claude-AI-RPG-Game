@@ -17,7 +17,7 @@ import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { applyEvent } from '../../src/state.js';
 import { applyWorld } from '../../src/v4/world.js';
-import { resolveCommands } from '../../src/v4/commands.js';
+import { resolveCommands } from './adapted/commands.js';
 import { guardCommands } from '../../src/v4/agency.js';
 import { guardContext, buildCatalog, paidHereTexts } from '../../src/v4/catalog.js';
 import { gearOfferProfile } from '../../src/v4/items.js';

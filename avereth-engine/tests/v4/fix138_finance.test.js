@@ -16,7 +16,7 @@ import { goldEvidence } from '../../src/economy.js';
 import { guardCommands } from '../../src/v4/agency.js';
 import { guardContext, buildCatalog } from '../../src/v4/catalog.js';
 import { resolveCommandsLegacy as resolveCommands } from './finance_legacy.js';
-import { planContext, withContentSkills, parsePlan, priceConflictNote } from '../../src/v4/planner.js';
+import { planContext, withContentSkills, parsePlan } from '../../src/v4/planner.js';
 import { planMessage } from '../../src/v4/runtime.js';
 import { parseExtraction, worldVocab } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 
@@ -248,16 +248,6 @@ test('.138 T62 (#123): a known price conflict is named in the safe clarification
     assert.doesNotMatch(p.commands[0].question, /agreed_gold|\$\.commands/);
 });
 
-test('.138 clarification: the general question stays for a conflict without a known price', async () => {
-    const s = R[123].state;
-    const ctx = withContentSkills(planContext(s, content, buildCatalog(s, content, { known: true, c: true })), content, s);
-    const offer = Object.values(s.offers).find((o) => o.bid && o.status === 'open');
-    const answer = JSON.stringify({ commands: [{ seq: 1, type: 'offer.accept', offer: offer.id, lines: null, qty: null, party_words: 'Bram', agreed_gold: null, quote: 'I accept' }] });
-    const answers = [answer, answer];
-    const p = await planMessage(async () => answers.shift(), content, ctx, 'I accept');
-    assert.match(p.commands[0].question, /^Do you buy or sell, which goods, with whom, and at what total price\?/);
-    assert.match(priceConflictNote({ seller: 'Doss, the steward', bid: false, lines: [{ what: 'Rope', qty: 1 }] }, 20, 15), /^Doss's standing offer is 20 gold for Rope; you named 15 gold/);
-});
 
 // ------------------------------------------------------------------------------------------------ sale stays sale
 const issues = (i, raw = R[i].raw) => {
@@ -378,14 +368,17 @@ test('.139 corpus b17-rogue#19: "I have 30 gold—I\'ll give two to Bree" pays t
     // the recorded repair alone (the 30 gold he holds) is not the coin of his act: nothing paid
     const repairOnly = await play([financeText(recorded[1], 'plan', null, content, { message: run.chat[19].mes })]);
     assert.deepEqual(repairOnly.r.events.filter((e) => e.t === 'coin.changed'), []);
-    // the planner's amount check and the handler read the same act: neither his purse nor the old 20 is what he gives
-    const { amountErrors } = await import('../../src/v4/interpret.js');
+    // Handel Stufe 3: the planner's amount check is gone; the pay handler reads the act. A number his words do not name
+    // is no amount (20: no card of it); with two numbers in his words (his purse 30, the two he gives) no coin moves
+    // without his #pay: a card, never a direct gift of the 30 he holds
     const quote = "I have 30 gold—I'll give two to Bree for the days she can't work";
-    const cmd = (amount_gold) => [{ seq: 1, type: 'pay', to: 'npc.bree', amount_gold, for: null, quote, money: { quote: 'two' }, recipient_quote: null }];
-    const catalog = { present: [{ id: 'npc.bree', handle: 'Bree' }] };
-    assert.deepEqual(amountErrors(cmd(2), catalog, quote), []);
-    assert.equal(amountErrors(cmd(30), catalog, quote).length, 1, 'the 30 gold he holds are not what he gives');
-    assert.equal(amountErrors(cmd(20), catalog, quote).length, 1, 'two gold are not twenty');
+    const gift = (gold) => JSON.stringify({ commands: [{ seq: 1, type: 'pay', to: 'npc.bree', gold, for: null, quote }] });
+    const thirty = await play([gift(30)]);
+    assert.deepEqual(thirty.r.events.filter((e) => e.t === 'coin.changed'), []);
+    assert.deepEqual(card(thirty.r), [30]);
+    const twenty = await play([gift(20)]);
+    assert.deepEqual(twenty.r.events.filter((e) => e.t === 'coin.changed'), []);
+    assert.deepEqual(card(twenty.r), []);
 });
 
 // .141: a quantity of goods is not coin, and linked conditions retain their prerequisites.

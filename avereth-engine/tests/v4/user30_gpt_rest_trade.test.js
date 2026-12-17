@@ -181,16 +181,3 @@ test('GPT-U30-01: the position his step chose of a seller\'s offer stays his cho
     assert.equal(gold(g), before);
 });
 
-test('GPT-U30-01 his words for a lot (bidPart): kept-back goods, "only", fewer units – and a count is the whole run of number words (batch b17-rogue#163 "the twenty-seven plates" is all 27, never seven)', async () => {
-    const { bidPart } = await import('../../src/v4/trade.js');
-    const lines = [{ id: 'l1', what: 'F-Rank Bog Strider Chitin Plate', qty: 27 }, { id: 'l2', what: 'F-Rank Wolf Fang', qty: 10 }, { id: 'l3', what: 'F-Rank Restless Skeleton Bone', qty: 4 }];
-    const read = (q) => { const r = bidPart(q, lines); return { kept: r.kept.map((l) => l.id), only: r.only.map((l) => l.id), units: [...r.units] }; };
-    assert.deepEqual(read("I accept Doss's offer of 65 gold for the twenty-seven plates"), { kept: [], only: [], units: [] });
-    assert.deepEqual(read('Deal for the 27 plates and 10 fangs.'), { kept: [], only: [], units: [] });
-    assert.deepEqual(read('Deal, fifty-two gold.'), { kept: [], only: [], units: [] });
-    assert.deepEqual(read('Deal, but I keep the bones.'), { kept: ['l3'], only: [], units: [] });
-    assert.deepEqual(read('Deal, but the bones stay with me.'), { kept: ['l3'], only: [], units: [] });
-    assert.deepEqual(read('Deal, but only five of the fangs.'), { kept: [], only: ['l2'], units: [['l2', 5]] });
-    assert.deepEqual(read('Deal, but I keep three of the fangs.'), { kept: [], only: [], units: [['l2', 7]] });
-    assert.deepEqual(read('Deal, keep the change.'), { kept: [], only: [], units: [] }, 'words that name no goods of the lot change nothing');
-});

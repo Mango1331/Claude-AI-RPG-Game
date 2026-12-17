@@ -9,7 +9,7 @@ import { parseExtraction, worldVocab } from './adapted/extract.js'; // ADAPTED M
 import { extractorCatalog, buildCatalog } from '../../src/v4/catalog.js';
 import { planContext } from '../../src/v4/planner.js';
 import { planMessage } from '../../src/v4/runtime.js';
-import { playerTurnV4 } from '../../src/v4/turn.js';
+import { playerTurnV4 } from './adapted/turn.js';
 const content = await loadProductContent();
 const f = JSON.parse(fs.readFileSync(new URL('./fixtures/batch2_trade_people.json', import.meta.url)));
 const clone = structuredClone;

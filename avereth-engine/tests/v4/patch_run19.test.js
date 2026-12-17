@@ -1,4 +1,4 @@
-import { financeHints } from '../../src/v4/interpret.js';
+
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -31,14 +31,6 @@ test('Run19 T82: current bed and soup have separate explicit prices',()=>{
 });
 // Build .144 (S2): the engine reads no second price out of his words; a price he names is agreed_gold (his explicit
 // limit, planner-checked against his words) and stops a different stored total. A discount stays no acceptance.
-test('Run19 (.144) a different agreed total or a discount is no acceptance; item prices in his words are no second price reader',()=>{
- const o=before(163).offers['offer.t162.7'];
- for(const [quote,agreed_gold] of [['2 gold for the bed and 2 gold for the soup. I take both.',4],["I take both for 2 gold.",2]])
-  assert.ok(acceptanceWhy({lines:['l1','l2'],quote,agreed_gold},o,'Widow Hale'),quote);
- assert.ok(acceptanceWhy({lines:['l1','l2'],quote:"I want a discount: 2 gold for the bed and 1 gold for the soup."},o,'Widow Hale'));
- assert.equal(acceptanceWhy({lines:['l1','l2'],quote:'2 gold for the soup and 1 gold for the bed. I take both.'},o,'Widow Hale'),null,'the stored total is accepted');
- assert.ok(financeHints([{seq:1,type:'offer.accept',offer:o.id,lines:['l1','l2'],agreed_gold:null,quote:"I take both for 2 gold."}]).length,'the planner is asked to carry his price as agreed_gold');
-});
 test('Run19 explicit total and mixed currency remain valid',()=>{
  const o=before(163).offers['offer.t162.7'];assert.equal(acceptanceWhy({lines:['l1','l2'],quote:'I take both for 3 gold.'},o,'Widow Hale'),null);
  const x={...o,lines:[{...o.lines[0],price_gold:15}]};assert.equal(acceptanceWhy({lines:['l1'],quote:'I take it for 15 gold.'},x,'Widow Hale'),null);

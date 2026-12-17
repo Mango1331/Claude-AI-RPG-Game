@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
-import { playerTurnV4 } from '../../src/v4/turn.js';
+import { playerTurnV4 } from './adapted/turn.js';
 import { acceptanceWhy } from '../../src/v4/trade.js';
 import { applyEvent } from '../../src/state.js';
 // ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted

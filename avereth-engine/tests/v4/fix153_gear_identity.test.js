@@ -6,7 +6,7 @@ import { loadProductContent } from '../helpers.js';
 import { foldChat, rec } from '../../src/host.js';
 import { prepareGenerationAsync, processReplyAny, runExtraction, onEditedV4 } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { buildCatalog } from '../../src/v4/catalog.js';
-import { tradeObject, heldUnits, saleUnits, bookSale } from '../../src/v4/trade.js';
+import { tradeObject, heldUnits, bookSale } from '../../src/v4/trade.js';
 import { resolveCommands } from '../../src/v4/commands.js';
 import { applyEvent } from '../../src/state.js';
 // ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
@@ -108,7 +108,6 @@ test('153 physical alias stack sales keep quantities/profile and reject alias+ra
     const s = before();
     const id = 'obj.test.coats', o = { ...structuredClone(s.objects[OLD]), id, stack: true, qty: 3, holder: { entity: 'pc' } };
     applyEvent(s, { t: 'object.created', d: { object: o } });
-    assert.deepEqual(saleUnits(s, `item.${id}`), { units: 3 });
     let events = [];
     const emit = e => { events.push(e); applyEvent(s, e); };
     const gold = coin(s);

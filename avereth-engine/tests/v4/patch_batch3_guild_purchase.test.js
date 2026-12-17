@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { loadProductContent } from '../helpers.js';
-import { playerTurnV4 } from '../../src/v4/turn.js';
+import { playerTurnV4 } from './adapted/turn.js';
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { acceptContract } from '../../src/v4/guild.js';
 import { clearDone } from '../../src/v4/living.js';

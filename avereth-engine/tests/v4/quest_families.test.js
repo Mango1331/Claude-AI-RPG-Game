@@ -23,7 +23,7 @@ import { termsProblems } from '../../src/v4/contract_terms.js';
 import { questsModel } from '../../src/ui/model/panes.js';
 import { establishEvents, waiverOf } from '../../src/v4/living.js';
 import { takeOver } from '../../src/v4/population.js';
-import { playerTurnV4, replyTurnV4 } from '../../src/v4/turn.js';
+import { playerTurnV4, replyTurnV4 } from './adapted/turn.js';
 import { turnContext } from '../../src/engine.js';
 import { lineage } from '../../src/v4/domain.js';
 

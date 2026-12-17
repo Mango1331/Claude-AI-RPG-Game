@@ -2260,8 +2260,9 @@ const HANDLERS = {
         }
         const coin = s.entities.pc.sheet.gold;
         if (gold > coin) return { status: 'refused', reason: 'not enough coin', line: `NOT PAID — ${formatGold(gold)} to ${who(s, c.to)}: ${shortfallText(gold, coin)}. Nothing changed hands.` };
-        // eine Gabe ohne Gegenleistung bucht sofort; was etwas dafür erwartet oder begleicht, ist die Zahlungskarte
-        if (c.for) return paymentProposal(s, content, { ...c, amount_gold: gold }, ctx, emit);
+        // eine Gabe ohne Gegenleistung bucht sofort, wenn ihr Betrag eindeutig ist (sein Zitat nennt keine andere Zahl, etwa
+        // die Börse in "I have 30 gold—I'll give two"); was etwas dafür erwartet oder begleicht, ist die Zahlungskarte
+        if (c.for || numberRuns(String(c.quote || '')).some((n) => n !== gold)) return paymentProposal(s, content, { ...c, amount_gold: gold }, ctx, emit);
         emit(coinMove(s, { id: 'pc', delta: -gold, why: `gave ${who(s, c.to)} ${formatGold(gold)}`, base: coin }));
         emit({ t: 'transaction.completed', d: { to: c.to, gold, at: s.scene.at, for: null, given: true } });
         return { status: 'resolved', line: `GIVES — ${formatGold(gold)} to ${who(s, c.to)}, a gift with nothing asked in return. Wallet ${coin} gold → ${coin - gold} gold.` };

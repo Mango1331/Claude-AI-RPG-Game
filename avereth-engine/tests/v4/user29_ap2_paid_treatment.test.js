@@ -9,7 +9,7 @@ import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { applyEvent } from '../../src/state.js';
 import { foldChat } from '../../src/host.js';
-import { resolveCommands } from '../../src/v4/commands.js';
+import { resolveCommands } from './adapted/commands.js';
 import { applyWorld } from '../../src/v4/world.js';
 import { deriveCharacter } from '../../src/derived.js';
 import { validateState } from '../../src/validate.js';

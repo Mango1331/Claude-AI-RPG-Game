@@ -538,7 +538,6 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     // Mechanikrunde N9 B: the System line of a card this reply makes, said at its end (a card his way on in the same reply
     // lapsed is told as lapsed, never offered for #pay)
     const cardLines = new Map();
-    const lotCards = new Set(); // Nutzertest D3: the things of a sale card for a lot (saleCard)
     const reject = (d, rule, why) => {
         rejected.push({ seq: d?.seq ?? 0, type: d?.type ?? 'expected', rule, why });
         emit({ t: 'delta.rejected', d: { item: d, rule, reason: why } });
@@ -690,14 +689,6 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     // Korrekturrunde 1 (K1-06): the contract's things this reply put in his hands that no TAKE of his names (bindReported:
     // found and bound where he is): no bare confirmation of a TAKE of a new thing makes an ordinary piece beside them
     const foundNotTaken = [];
-    // .281 GR1 (ENT-358): what a purchase booked in this reply handed him (bookPurchase, the one booking boundary) came
-    // to him by that purchase, never by a TAKE: no USE waiting for a TAKE uses it, and it is no arrival of his TAKE
-    const boughtIds = new Set();
-    const buyEmit = (e) => {
-        if (e.t === 'object.moved' && e.d.to?.entity === 'pc') boughtIds.add(e.d.split || e.d.id);
-        if (e.t === 'object.created' && e.d.object.holder?.entity === 'pc') boughtIds.add(e.d.object.id);
-        emit(e);
-    };
     const boughtNames = new Set(); // a refused object.new's name: its object.move {new: name} goes with it
     const grantedNames = new Set(); // User29 P33: the same for a line that retold the engine's grant (same_as)
     const deferred = []; // the hand-overs waiting for the offer of this answer that his purchase decision may take
@@ -3155,7 +3146,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         const own = (id) => !!auth.takeNames?.[k] && !!s.objects[id] && sameGoods(auth.takeNames[k], s.objects[id].name);
         const gift = (from) => { const h = events.find((x) => x.t === 'object.created' && x.d.object.id === from)?.d.object.holder;
             return !!h?.entity && h.entity !== 'pc' && statusOf(s, h.entity) !== 'dead'; };
-        const takeArrival = (id, from = id) => (gift(from) ? own(id) : !boughtIds.has(id) || own(id));
+        const takeArrival = (id, from = id) => (gift(from) ? own(id) : true);
         if (!camp && type === 'take' && e.taken === true && !events.some((x) => x.t === 'object.created' && x.d.object.holder?.entity === 'pc' && takeArrival(x.d.object.id)) && !events.some((x) => x.t === 'object.moved' && x.d.to?.entity === 'pc' && takeArrival(x.d.split || x.d.id, x.d.id))) {
             const name = (auth.takeNames || {})[k];
             // A bare confirmation cannot override a refused duplicate declaration. A genuinely new find
@@ -3270,8 +3261,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                 if (from?.loc || (from?.entity && from.entity !== 'pc' && statusOf(s, from.entity) === 'dead')) ids.push(e.d.split || e.d.id);
             }
         }
-        // .281 GR1: a displayed ware (holder loc) he bought came by that purchase (boughtIds), not by his TAKE
-        return [...new Set(ids)].filter((id) => s.objects[id]?.holder?.entity === 'pc' && !boughtIds.has(id));
+        return [...new Set(ids)].filter((id) => s.objects[id]?.holder?.entity === 'pc');
     };
     for (const k of conditionals.filter((x) => !x.done && x.kind === 'use')) {
         const own = String(k.take);

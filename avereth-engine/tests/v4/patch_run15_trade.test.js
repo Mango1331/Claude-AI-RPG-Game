@@ -6,7 +6,7 @@ import { applyEvent } from '../../src/state.js';
 import { resolveCommandsLegacy as resolveCommands } from './finance_legacy.js'; // Build .142: pre-cmd-1.8 scripted commands
 import { applyWorldLegacy as applyWorld } from './finance_legacy.js'; // Build .142: pre-delta-1.13 scripted answers
 import { planContext, parsePlan, withContentSkills } from '../../src/v4/planner.js';
-import { amountErrors } from '../../src/v4/interpret.js';
+
 import { buildCatalog } from '../../src/v4/catalog.js';
 import { campaign, inject, say, lastUser } from './patch8_lib.js';
 import { prepareGenerationAsync, processReplyAny, runExtraction } from '../../src/v4/runtime.js';
@@ -226,13 +226,6 @@ test('a different explicit price is returned to planner repair', () => {
     const c = f.cases.wrongParty, text = 'Deal, Doss. 120 gold for the lot.';
     const p = plan(c.state, text, [{ ...c.commands[0], quote: text, party_words: 'Doss', agreed_gold: 120 }]);
     assert.equal(p.commands, null); assert.match(p.errors.join(' '), /price/i);
-});
-test('constraint fields cannot conceal a contradictory quoted party or price', () => {
-    const c = f.cases.wrongParty;
-    const r = commands(c.state, [{ ...c.commands[0], party_words: 'Doss', agreed_gold: 1 }]); assert.equal(coins(r).length, 0);
-    // Build .144 (S2): a price in his words is checked by the planner against agreed_gold (no engine re-reading)
-    const cs = [{ ...c.commands[0], seq: 1, quote: '120 gold for the lot.', agreed_gold: 1, price_evidence: { basis: 'total', quote: '120 gold' } }];
-    assert.ok(amountErrors(cs, {}, '120 gold for the lot.').length);
 });
 test('a role description mentioning another trader is no identity alias', () => {
     const c = f.cases.wrongParty, s = clone(c.state); s.entities['npc.doss'].descriptors.push('Hessel is his friend');

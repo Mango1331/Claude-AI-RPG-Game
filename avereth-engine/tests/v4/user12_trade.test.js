@@ -7,7 +7,7 @@ import { openConditionNear } from '../../src/v4/finance_evidence.js';
 import { parseExtraction, worldVocab } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { loadProductContent } from '../helpers.js';
 import { applyEvent } from '../../src/state.js';
-import { resolveCommands } from '../../src/v4/commands.js';
+import { resolveCommands } from './adapted/commands.js';
 
 const originals = JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/user12_bids.json.gz', import.meta.url))));
 const content = await loadProductContent();

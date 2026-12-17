@@ -23,11 +23,11 @@ import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { applyEvent } from '../../src/state.js';
 import { applyWorld, assertOwnership } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
-import { resolveCommands } from '../../src/v4/commands.js';
+import { resolveCommands } from './adapted/commands.js';
 import { guardCommands } from '../../src/v4/agency.js';
 import { guardContext, buildCatalog } from '../../src/v4/catalog.js';
 import { bookSale } from '../../src/v4/trade.js';
-import { playerTurnV4 } from '../../src/v4/turn.js';
+import { playerTurnV4 } from './adapted/turn.js';
 import { foldChat } from '../../src/host.js';
 import { goldEvidence } from '../../src/economy.js';
 import { moneyLiteral } from '../../src/v4/finance_evidence.js';

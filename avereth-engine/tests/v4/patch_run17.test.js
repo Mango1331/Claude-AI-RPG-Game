@@ -1,4 +1,4 @@
-import { financeHints } from '../../src/v4/interpret.js';
+
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -87,12 +87,6 @@ test('Run17 T56: the two narrated mana vials are one engine line at the catalog 
 });
 // Build .144 (S2): his named price is his explicit agreed_gold (the planner carries it, asked by a hint when it is left
 // out); the engine compares it with the stored total and reads no second price from the quote
-test('Run17 (.144) explicit compound consent: an agreed total other than the posted price pays nothing', () => {
-    const c = { ...f.cases.accept.commands[0], quote: "I'll take it for 15 gold.", agreed_gold: 15, price_evidence: { basis: 'total', quote: '15 gold' } };
-    assert.equal(money(run(purchaseState(50), [c])).length, 0);
-    assert.equal(money(run(purchaseState(15), [c]))[0].d.delta, -15);
-    assert.ok(financeHints([{ ...c, agreed_gold: null, price_evidence: null }]).length, 'left out, the planner is asked for it');
-});
 test('Run17 (.144) short-unit consent: the agreed 10 gold is not the posted 50 gold', () => {
     assert.equal(money(run(purchaseState(50), [{ ...f.cases.accept.commands[0], quote: "I'll take it for 10 gold.", agreed_gold: 10, price_evidence: { basis: 'total', quote: '10 gold' } }])).length, 0);
 });

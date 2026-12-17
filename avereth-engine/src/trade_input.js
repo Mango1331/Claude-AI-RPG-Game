@@ -121,7 +121,7 @@ export function bookOf(s, content) {
             rows.push({
                 ref: `${o.id}/${l.id}`, offer: o.id, line: l.id, party: o.seller ?? null, seller, side: o.bid ? 'sell' : 'buy',
                 what: l.what || l.object, object: l.object || null, qty, left, price, each: price !== null && qty ? price / qty : null,
-                key: l.key || wareKey(content, l.profile || l, { offer: o }) || null, src: l.src || (o.bid || o.stock ? 'engine' : 'captured'),
+                key: l.key || wareKey(content, l.profile || l, { offer: o }) || null, src: l.src || (o.stock ? 'engine' : 'captured'),
                 stock: l.stock ?? null, terms: l.terms ?? 'firm', origin, canon: !!o.canon, gate: !!o.gate,
             });
         }

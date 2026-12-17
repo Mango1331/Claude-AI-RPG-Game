@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { loadProductContent } from '../helpers.js';
 import { applyWorldLegacy as applyWorld } from './finance_legacy.js'; // Build .142: pre-delta-1.13 scripted answers
-import { amountErrors } from '../../src/v4/interpret.js';
+
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 import { rec } from '../../src/host.js';
 import { campaign } from './patch8_lib.js';
@@ -233,53 +233,11 @@ test('protect107: a persistence block stays with its chat (A fails -> B unaffect
 // unit, quoting exactly the money) instead of guessing a rate from the whole quote; without it the number is simply
 // unproven (no consent in advance), so each control states the evidence a fresh answer gives.
 const held = { objects: [{ id: 'obj.pelts', name: 'wolf pelt', qty: 4 }, { id: 'obj.fangs', name: 'wolf fang', qty: 9 }, { id: 'obj.sword', name: 'old sword', qty: 1 }] };
-const price = (type, c) => amountErrors([{ seq: 1, type, ...c }], held);
 const ev = (basis, quote) => ({ price_evidence: { basis, quote } });
 
-test('protect107: the three confirmed price misreadings', () => {
-    assert.deepEqual(price('sell', { object: 'obj.sword', min_gold: 50, quote: '50 gold and not a gold less', ...ev('total', '50 gold') }), []);
-    assert.deepEqual(price('buy', { qty: 1, max_gold: 15, quote: 'a room at 15 gold a night', ...ev('total', '15 gold') }), []);
-    assert.deepEqual(price('sell', { object: 'obj.pelts', min_gold: 20, quote: 'the pelts for 20 gold a fair deal', ...ev('total', '20 gold') }), [], '"a fair deal" is no rate');
-});
 
 // Build .144 (S2): his limit binds only as a TOTAL; a price per unit for several units is a wish (no limit, no repair),
 // one unit's price is its total, and the amount itself is still checked
-test('protect107 (.144): price controls keep their meaning as totals', () => {
-    assert.deepEqual(price('sell', { object: 'obj.pelts', min_gold: 8, quote: '2 gold a pelt', ...ev('unit', '2 gold') }), []);
-    assert.deepEqual(price('sell', { object: 'obj.pelts', min_gold: 2, quote: '2 gold a pelt', ...ev('unit', '2 gold') }), []);
-    // the unit price called the total of four pelts: the rate right after it says otherwise (gate 2) – no limit either
-    assert.deepEqual(price('sell', { object: 'obj.pelts', min_gold: 2, quote: '2 gold a pelt', ...ev('total', '2 gold') }), []);
-    assert.deepEqual(price('sell', { object: 'obj.pelts', min_gold: 8, quote: '8 gold for the four pelts', ...ev('total', '8 gold') }), []);
-    assert.deepEqual(price('buy', { max_gold: 2, quote: 'a healing potion at 2 gold each', ...ev('total', '2 gold') }), [], 'one unit stays a normal purchase');
-    assert.deepEqual(price('buy', { max_gold: 2, quote: 'a healing potion at 2 gold each', ...ev('unit', '2 gold') }), [], 'one unit: its price is the total');
-    assert.equal(price('sell', { object: 'obj.sword', min_gold: 40, quote: '50 gold and not a gold less', ...ev('total', '50 gold') }).length, 1, 'the amount itself is still checked');
-    assert.deepEqual(price('sell', { object: 'obj.sword', min_gold: 40, quote: '50 gold and not a gold less', price_evidence: null }), [], 'no evidence: nothing to check, the number is unproven');
-});
 
-test('protect107 (.144): a unit rate for several torches is no limit, never multiplied or asserted for one unit', () => {
-    // without qty the unit price for one torch is its total: the 6 cp the model names are not that total (repair)
-    const [e] = price('buy', { max_gold: 6, quote: 'three torches at 2 gold each', ...ev('unit', '2 gold') });
-    assert.ok(e, 'the mismatch is still reported to the one repair');
-    assert.match(e, /TOTAL/);
-    assert.deepEqual(price('buy', { qty: 3, max_gold: 6, quote: 'three torches at 2 gold each', ...ev('unit', '2 gold') }), []);
-    assert.deepEqual(price('buy', { qty: 3, max_gold: 2, quote: 'three torches at 2 gold each', ...ev('total', '2 gold') }), []);
-    assert.deepEqual(price('buy', { qty: 3, max_gold: 6, quote: 'three torches for 6 gold', ...ev('total', '6 gold') }), []);
-    assert.ok(price('buy', { qty: 3, max_gold: 7, quote: 'three torches for 6 gold', ...ev('total', '6 gold') }).length, 'a total is still checked');
-});
 
 // ------------------------------------------------------------------------------------------------ 6. NOT EXECUTED
-test('protect107: NOT EXECUTED names the cause the planner validation actually found, and nothing it did not', async () => {
-    const g = await campaign(content);
-    g.chat.push({ mes: 'I wait.', is_user: true, extra: {} });
-    const plan = JSON.stringify({ commands: [{ seq: 1, type: 'activity', kind: 'wait', quote: 'I juggle three apples', what: null, minutes: null, until: null, learn: null, teacher: null, tags: null, aspects: null, material: null }] });
-    const r = await prepareGenerationAsync(g.chat, content, { llm: async () => plan, settings: { planner: true } });
-    assert.equal(r.action, 'not_executed');
-    assert.match(r.notice, /NOT EXECUTED/);
-    assert.match(r.notice, /could not be matched to the exact words/);
-    assert.deepEqual(rec(g.chat.at(-1)).events, []);
-    const h = await campaign(content);
-    h.chat.push({ mes: 'I wait.', is_user: true, extra: {} });
-    const bad = await prepareGenerationAsync(h.chat, content, { llm: async () => '{bad', settings: { planner: true } });
-    assert.equal(bad.action, 'not_executed');
-    assert.doesNotMatch(bad.notice, /price|exact words|target/, 'an unparseable answer gets no invented cause');
-});

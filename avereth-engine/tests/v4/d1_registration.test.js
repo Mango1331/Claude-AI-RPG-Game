@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { newCampaign, act, answer, only, who, gold, all, HALL, PERSON, OFFER, listed, whole } from './chain_lib.js';
 import { say, GO, inject } from './patch8_lib.js';
-import { feeConsent } from '../../src/v4/commands.js';
+
 
 async function atDesk(prose = 'Alaric enters the Guild hall. Maren, the clerk, looks up.') {
     const g = await newCampaign();
@@ -143,13 +143,3 @@ test('D1 already a member: no second fee, no card; a contract is accepted as bef
     assert.equal(member(g), 1); assert.equal(gold(g), coin); assert.deepEqual(cards(g), []);
 });
 
-test('D1 the consent words: a question, a doubt, a condition or a later time stop it; plain words of paying do not', () => {
-    const c = (quote) => ({ quote });
-    for (const t of ['Here\'s twenty gold — I\'d like to register with the Guild.', 'Yes, register me — twenty gold for the Guild registration.', 'i pay and finish the registration',
-        'Twenty gold the once — done.', 'I would like to register; here is the fee.', 'I place twenty gold on the counter for the clerk.', 'Fine, twenty gold. Sign me up.',
-        'Twenty gold? Done.', '"I\'ll register. 20 gold, was it?" I count out 20 gold and slide them across the counter.', '"I\'ll register." I count out 20 gold.'])
-        assert.equal(feeConsent(t, c(t.replace(/[.]$/, ''))), true, t);
-    for (const t of ['Twenty gold? That\'s steep.', 'If it\'s twenty gold, deal.', 'I\'ll pay the twenty gold tomorrow.', 'Maybe I pay the fee.', 'I don\'t pay twenty gold.',
-        'I pay the fee when I am back.', 'I could pay the twenty gold.', 'I will think about the twenty gold.', 'No, not twenty gold.', 'Twenty gold? No.', 'Twenty gold? That\'s steep. I\'ll think about it.'])
-        assert.equal(feeConsent(t, c(t.replace(/[.?]$/, ''))), false, t);
-});

@@ -15,7 +15,7 @@ import { recording } from '../../tools/gold/convert.mjs';
 import { campaign, say, walk, delve, hero, fightAll, ahead, living, slotDelta, room, GO, CATA } from './patch8_lib.js';
 import { unlistedDecision } from '../../src/v4/unlisted.js';
 import { floorAt } from '../../src/v4/living.js';
-import { resolveCommands } from '../../src/v4/commands.js';
+import { resolveCommands } from './adapted/commands.js';
 import { applyEvent } from '../../src/state.js';
 import { guardCommands } from '../../src/v4/agency.js';
 import { guardContext, buildCatalog } from '../../src/v4/catalog.js';

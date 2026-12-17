@@ -7,7 +7,7 @@ import { applyEvent } from '../../src/state.js';
 import { materialise } from '../../src/engine.js';
 import { Dice } from '../../src/rng.js';
 import { guardCommands } from '../../src/v4/agency.js';
-import { resolveCommands } from '../../src/v4/commands.js';
+import { resolveCommands } from './adapted/commands.js';
 
 const content = await loadProductContent();
 const base = (await campaign(content)).state();

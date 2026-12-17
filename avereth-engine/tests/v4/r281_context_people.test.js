@@ -24,7 +24,7 @@ import { turnContext } from '../../src/engine.js';
 import { buildContext } from '../../src/context.js';
 import { applyEvent } from '../../src/state.js';
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
-import { resolveCommands } from '../../src/v4/commands.js';
+import { resolveCommands } from './adapted/commands.js';
 import { guardCommands } from '../../src/v4/agency.js';
 import { guardContext, buildCatalog } from '../../src/v4/catalog.js';
 import { loadRun } from '../../tools/replay/replay.mjs';

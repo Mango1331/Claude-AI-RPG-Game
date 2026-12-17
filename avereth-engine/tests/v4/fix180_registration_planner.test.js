@@ -15,7 +15,7 @@ import { rec } from '../../src/host.js';
 import { payArgument } from '../../src/v4/finance_evidence.js';
 import { emptyState, applyEvent } from '../../src/state.js';
 import { rulesetOf } from '../../src/content.js';
-import { resolveCommands } from '../../src/v4/commands.js';
+import { resolveCommands } from './adapted/commands.js';
 import { guardCommands } from '../../src/v4/agency.js';
 import { buildCatalog, guardContext } from '../../src/v4/catalog.js';
 import * as planner from '../../src/v4/planner.js';

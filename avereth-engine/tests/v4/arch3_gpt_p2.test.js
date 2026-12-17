@@ -14,10 +14,10 @@ import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { applyEvent } from '../../src/state.js';
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
-import { resolveCommands } from '../../src/v4/commands.js';
+import { resolveCommands } from './adapted/commands.js';
 import { guardCommands } from '../../src/v4/agency.js';
 import { guardContext, buildCatalog } from '../../src/v4/catalog.js';
-import { narrowConsent } from '../../src/v4/interpret.js';
+
 import { paidServices } from '../../src/v4/trade.js';
 import { foldChat } from '../../src/host.js';
 import { membership } from '../../src/v4/domain.js';
@@ -45,44 +45,8 @@ const ev = (quote) => ({ basis: 'total', quote });
 const SMITH = 'npc.arch3_smith';
 const buy = (what, quote, more = {}) => ({ seq: 1, type: 'buy', what, from: SMITH, qty: null, max_gold: null, any_price: false, price_evidence: null, quote, ...more });
 
-test('GPT-P2-01 (1) ein gemeinsames Wort ist keine gleiche Ware: iron sword wird nicht zu iron shield', () => {
-    const m = 'I buy the iron sword from the smith';
-    let [c] = narrowConsent([buy('iron shield', m)], answer([buy('iron sword', m)]), m);
-    assert.match(String(c.unclear), /goods|what/, 'until GPT-P2-01 "iron" alone made it the same goods');
-    // a form repair of the same goods stays his choice (a shorter or a fuller name of the same thing)
-    [c] = narrowConsent([buy('sword', m)], answer([buy('iron sword', m)]), m);
-    assert.equal(c.unclear, undefined);
-    [c] = narrowConsent([buy('two loaves of rye bread', m)], answer([buy('rye bread loaves', m)]), m);
-    assert.equal(c.unclear, undefined);
-    // across two kinds of step (his coin for the same words) the same holds
-    const pay = { seq: 1, type: 'pay', to: SMITH, amount_gold: 8, for: 'the iron shield', money: { quote: '8 gold' }, recipient_quote: null, quote: m };
-    [c] = narrowConsent([pay], answer([buy('iron sword', m, { max_gold: 8, price_evidence: ev('8 gold') })]), m + ' for 8 gold');
-    assert.ok(c.unclear, 'a payment for other goods than his first reading');
-});
 
-test('GPT-P2-01 (2) eins zu eins: ein Handelsschritt der ersten Lesung autorisiert keine zwei reparierten Schritte', () => {
-    const m = 'I buy the iron sword from the smith for at most 9 gold';
-    const first = buy('iron sword', m, { max_gold: 9, price_evidence: ev('at most 9 gold') });
-    const out = narrowConsent([first, { ...first, seq: 2 }], answer([first]), m);
-    assert.equal(out[0].unclear, undefined);
-    assert.ok(out[1].unclear, 'until GPT-P2-01 the one consent was given twice');
-    // several steps of the first reading for the same words each keep their own (sell him the lot)
-    const lot = 'I sell him the lot';
-    const sell = (seq, object) => ({ seq, type: 'sell', object, to: SMITH, qty: null, min_gold: null, price_evidence: null, quote: lot });
-    const both = narrowConsent([sell(1, 'obj.a'), sell(2, 'obj.b')], answer([sell(1, 'obj.a'), sell(2, 'obj.b')]), lot);
-    assert.deepEqual(both.map((x) => x.unclear), [undefined, undefined]);
-});
 
-test('GPT-P2-01 (3) eine Empfängerbedingung der ersten Lesung bleibt in der Reparatur', () => {
-    const m = 'I pay only the senior clerk 20 gold';
-    const pay = { seq: 1, type: 'pay', to: 'npc.x', amount_gold: 20, for: null, money: { quote: '20 gold' }, recipient_quote: 'the senior clerk', quote: m };
-    const [c] = narrowConsent([{ ...pay, recipient_quote: null }], answer([pay]), m);
-    assert.equal(c.recipient_quote, 'the senior clerk', 'a dropped condition of his would widen whom he pays');
-    const acc = { seq: 1, type: 'offer.accept', offer: 'offer.registration', lines: null, qty: null, agreed_gold: null, price_evidence: null, party_words: 'the senior clerk', quote: m };
-    assert.equal(narrowConsent([{ ...acc, party_words: null }], answer([acc]), m)[0].party_words, 'the senior clerk');
-    // a repair that adds his own condition only narrows
-    assert.equal(narrowConsent([pay], answer([{ ...pay, recipient_quote: null }]), m)[0].recipient_quote, 'the senior clerk');
-});
 
 // ------------------------------------------------------------------------------------------------ GPT-P2-02
 // The Guild's fee on the original K0-24042 before E4 (as tests/v4/arch2_gpt_p1.test.js GPT-P1-02)

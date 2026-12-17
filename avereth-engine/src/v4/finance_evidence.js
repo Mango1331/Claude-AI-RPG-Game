@@ -555,32 +555,6 @@ const namesHead = (words, n) => {
     return at >= 0 && !/^['’]s?\b/.test(words.slice(at + n.length)) && !/\bof\s+(?:the\s+)?$/.test(words.slice(0, at));
 };
 
-/**
- * Paket 2, GPT-P1-02 (review of Paket 1; Fachplan §13.2.2 b, ENT-413): the recipient his own payment words name where the
- * planner gave none (recipient_quote null) – read only in the narrow core of the act, as above: the words between his
- * paying verb and the coin or the fee ("I pay the guildmaster 20 gold", "hand the porter the fee"), or "to …" right
- * after them ("20 gold to the clerk's assistant", "the fee only to the guildmaster himself"). No person is resolved
- * here; the caller decides whether those words are the desk. Null when his words name no recipient.
- */
-export function namedRecipient(message, c, present = []) {
-    const raw = String(message ?? '');
-    const q = typeof c?.quote === 'string' ? findQuote(raw, c.quote) : { state: 'missing' };
-    if (q.state !== 'found') return null;
-    const sentence = sentenceOf(raw, q.start, q.end);
-    const text = raw.slice(q.start, Math.max(q.end, sentence.end));
-    const low = text.toLowerCase().replace(/[‘’]/g, "'");
-    const names = present.flatMap((p) => (p.names || []).map(label)).filter((n) => n.length >= 2);
-    const NOT_SOMEONE = String.raw`(?:registration|membership|guild\s+fee|fee|fees|coins?|gold|money|payment|sum|amount|rest|full|whole|usual|same|required|price|cost|bill|tab)\b`;
-    const who = String.raw`(?:${names.map((n) => escape(n).replace(/\s+/g, '\\s+')).join('|') || 'x^'}|him|her|them|you|(?:the|a|an)\s+(?!${NOT_SOMEONE})[a-z'-]+(?:\s+(?!(?:fee|gold|coins?)\b)[a-z'-]+){0,3}?)`;
-    const m = c?.money?.quote ? findQuote(text, c.money.quote) : { state: 'missing' };
-    const fee = /\b(?:the|my|his|her|your)\s+(?:(?!(?:the|my|his|her|your)\b)[a-z0-9-]+\s+){0,2}?fee\b/.exec(low);
-    const at = m.state === 'found' ? m : fee ? { start: fee.index, end: fee.index + fee[0].length } : null;
-    if (!at) return null;
-    const before = low.slice(0, at.start), after = low.slice(at.end);
-    const verb = new RegExp(String.raw`${GIVING}\s+(?:(?:back|over)\s+)?(${who})\s+(?:(?:back|over)\s+)?${DET}$`, 'i').exec(before);
-    const to = new RegExp(String.raw`^\s*(?:(?:coins?|pieces?|fee|payment)\b\s*)?(?:(?:only|just|directly|personally|straight)\s+)?(?:in(?:to)?\s+the\s+hands?\s+of|to)\s+(${who})(?:\s+(?:himself|herself|themselves|alone|in person))?\s*(?:$|[,;.!?—–*"”]|\b(?:and|then|for|to|as|so)\b)`, 'i').exec(after);
-    return (verb || to)?.[1] ?? null;
-}
 
 /**
  * Arch-P5 fix (GPT-P34-02; A0-24049 #24: "Two fish stews — that's six gold up front, yes?" I hand her the coins): an order
@@ -604,41 +578,6 @@ export function orderPaidNow(message, quote) {
     return { act: hit.trim(), amounts };
 }
 
-/**
- * Is `money.quote` the coin Alaric hands over in this act, to this payee, and for how much (§5)?
- * names: [{id, names[]}] of present people; payee: the command's `to`. Returns
- *   { state: verified|missing|incomplete|contradicted, act: outgoing|claim|other|unclear, gold, reason }.
- * `act: outgoing` only for the narrow core; `claim` when the act asks for his own money; `other` when it pays
- * someone else or another amount. A payment verb alone without money ("I pay for the room") is `act: will` with
- * state missing: a known obligation may give its price, never an invented one.
- */
-/**
- * Naturtest KR2-02 (§13.2.2 b; P1-A-31001 #16: "Twenty gold the once — done. I'll register, sign your rolls"): his own
- * agreement to an amount, in his words: the money words with a word of agreement in their clause ("Twenty gold the once
- * — done.", "Twenty gold, deal!", "Done — twenty gold."), or the money words echoed as a question and agreed in the next
- * sentence alone ("Twenty gold? Done."). Never a question, a refusal ("no deal", "not done"), a condition ("if it's twenty
- * gold, deal") or someone else's words. It reads agreement only; what it agrees to is the caller's check.
- */
-const AGREE = String.raw`(?:done|deal|agreed|settled|fair\s+enough|(?:it'?s|that'?s)\s+a\s+deal|you'?ve\s+(?:got\s+)?a\s+deal|i\s+agree)`;
-export function agreesToAmount(message, moneyQuote) {
-    const raw = String(message ?? '').replace(/[‘’]/g, "'");
-    const at = typeof moneyQuote === 'string' && moneyQuote.trim() ? findQuote(raw, moneyQuote.replace(/[‘’]/g, "'")) : { state: 'missing' };
-    if (at.state !== 'found') return false;
-    const sentence = sentenceOf(raw, at.start, at.end);
-    const before = raw.slice(sentence.start, at.start), after = raw.slice(at.end, sentence.end);
-    if (/\b(?:if|unless|should|whether|would|might)\b/i.test(before)) return false;
-    const closes = (i) => raw[i] !== '?';
-    const tail = String.raw`\s*[!"”*)]*\s*$`;
-    if (closes(sentence.end) && new RegExp(String.raw`^[^,;:—–?!]{0,30}[,:—–]\s*(?:then\s+|and\s+)?${AGREE}${tail}`, 'i').test(after)) return true;
-    if (closes(sentence.end) && new RegExp(String.raw`(?:^|["“*(\s])${AGREE}\s*[,:—–]+\s*(?:(?:it'?s|that'?s)\s+)?$`, 'i').test(before)
-        && /^[^,;:—–]{0,30}$/.test(after)) return true;
-    // "Twenty gold? Done." – the echo alone, then his agreement as a sentence of its own
-    if (raw[sentence.end] === '?' && /^\s*["“*]?\s*$/.test(before) && /^[^,;:—–]{0,30}$/.test(after)) {
-        const next = raw.slice(sentence.end + 1);
-        return new RegExp(String.raw`^\s*(?:then\s+)?${AGREE}\s*[.!]`, 'i').test(next);
-    }
-    return false;
-}
 
 export function payArgument(message, c, { present = [] } = {}) {
     const raw = String(message ?? '');
@@ -738,16 +677,3 @@ export function payArgument(message, c, { present = [] } = {}) {
     }
 }
 
-/** A player's own price words for a limit or an agreed price (§4.1): total or unit × the selected units. */
-export function playerPrice(message, evidence, { units = 1, goods = [], anchor = null } = {}) {
-    if (!evidence || typeof evidence !== 'object') return result(EVIDENCE.MISSING, { reason: 'no_price_evidence' });
-    // .281 Etappe 5 (Wirtschaftsreview U4; ENT-361): words that stand more than once in his message ("Five copper? Fine. I
-    // buy it for at most five copper.") are read where the command's own quote (anchor: his exact words of this step,
-    // the planner's typed source) holds them once; anywhere else, or twice there too, they stay ambiguous
-    let within = findQuote(message, evidence.quote);
-    if (within.state === 'ambiguous' && typeof anchor === 'string' && anchor.trim()) {
-        const clause = findQuote(message, anchor);
-        if (clause.state === 'found') within = findQuote(message, evidence.quote, clause);
-    }
-    return priceEvidence({ basis: evidence.basis, quote: evidence.quote }, { source: message, units, goods, within });
-}

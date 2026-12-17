@@ -15,10 +15,10 @@ import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { applyEvent } from '../../src/state.js';
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
-import { resolveCommands } from '../../src/v4/commands.js';
+import { resolveCommands } from './adapted/commands.js';
 import { guardCommands } from '../../src/v4/agency.js';
 import { guardContext, buildCatalog } from '../../src/v4/catalog.js';
-import { narrowConsent } from '../../src/v4/interpret.js';
+
 import { paidServices } from '../../src/v4/trade.js';
 import { tradeDraft } from '../../src/trade_input.js';
 
@@ -57,89 +57,10 @@ const shop = () => {
 const answer = (commands) => JSON.stringify({ commands });
 const ev = (quote) => ({ basis: 'total', quote });
 // the repaired plan as the runtime takes it (narrowConsent with the planner's catalog), then booked
-const repaired = (s, message, first, repair) => turn(next(clone(s)), message, narrowConsent(repair, answer(first), message, catalogOf(s)));
 
-test('GPT-P1-01 (1) mehrere Beträge: die Reparatur übernimmt keine höhere Grenze aus anderer Münze seiner Nachricht', () => {
-    const { s, tam } = shop();
-    const message = 'I buy the flute for at most 5 gold, and I pay Tam 20 gold for the map';
-    const buy = { seq: 1, type: 'buy', what: 'carved bone flute', from: TAM, qty: null, max_gold: 5, any_price: false, price_evidence: ev('at most 5 gold'), quote: 'I buy the flute for at most 5 gold' };
-    const pay = { seq: 2, type: 'pay', to: TAM, amount_gold: 20, for: 'the map', money: { quote: '20 gold' }, recipient_quote: null, quote: 'I pay Tam 20 gold for the map' };
-    const r = repaired(s, message, [buy, pay], [{ ...buy, max_gold: 20, price_evidence: ev('20 gold') }, pay]);
-    assert.equal(r.ctx.resolutions[0].status === 'resolved' && r.events.some((e) => e.t === 'transaction.completed' && e.d.offer === tam.id), false, 'the flute (7) is above his limit of 5');
-    assert.deepEqual(narrowConsent([{ ...buy, max_gold: 20, price_evidence: ev('20 gold') }], answer([buy, pay]), message)[0].max_gold, 5);
-    // a misread number of the first answer is corrected to what the same words say (b17-warrior#269), and a lower limit stands
-    assert.equal(narrowConsent([{ ...buy, max_gold: 5 }], answer([{ ...buy, max_gold: 2 }]), message)[0].max_gold, 5);
-    assert.equal(narrowConsent([{ ...buy, max_gold: 4, price_evidence: ev('4') }], answer([buy]), message)[0].max_gold, 4);
-});
 
-test('GPT-P1-01 (2) anderer Partner, andere Ware, Position oder Menge: Rückfrage, keine Buchung, kein stiller Teilkauf', () => {
-    const { s, tam, oda } = shop();
-    const flute = tam.lines.find((l) => /flute/.test(l.what)), whistle = tam.lines.find((l) => /whistle/.test(l.what));
-    const accept = (msg, more = {}) => ({ seq: 1, type: 'offer.accept', offer: tam.id, lines: [flute.id], qty: null, agreed_gold: null, price_evidence: null, quote: msg, ...more });
-    // another seller of the same goods (Oda's dearer flute)
-    let m = 'I buy the flute from Tam';
-    let r = repaired(s, m, [accept(m)], [{ ...accept(m), offer: oda.id, lines: [oda.lines[0].id] }]);
-    assert.deepEqual([paid(r), r.ctx.resolutions[0].status, r.ctx.resolutions[0].reason], [[], 'clarify', 'choice unclear']);
-    // other goods of the same seller
-    m = 'I buy the flute';
-    const buy = { seq: 1, type: 'buy', what: 'carved bone flute', from: TAM, qty: null, max_gold: null, any_price: false, price_evidence: null, quote: m };
-    r = repaired(s, m, [buy], [{ ...buy, what: 'reed whistle' }]);
-    assert.deepEqual([paid(r), r.ctx.resolutions[0].reason], [[], 'choice unclear']);
-    // the first reading's positions are not cut down to a part of his purchase, nor widened
-    m = 'I take the flute and a whistle';
-    r = repaired(s, m, [accept(m)], [accept(m, { lines: [flute.id, whistle.id] })]);
-    assert.deepEqual([paid(r), r.ctx.resolutions[0].reason], [[], 'choice unclear']);
-    r = repaired(s, m, [accept(m, { lines: [flute.id, whistle.id] })], [accept(m)]);
-    assert.deepEqual([paid(r), r.ctx.resolutions[0].reason], [[], 'choice unclear']);
-    // nor its units
-    m = 'I take two whistles';
-    const two = accept(m, { lines: [whistle.id], qty: 2 });
-    r = repaired(s, m, [{ ...two, qty: 1 }], [two]);
-    assert.deepEqual([paid(r), r.ctx.resolutions[0].reason], [[], 'choice unclear']);
-    r = repaired(s, m, [two], [{ ...two, qty: 3 }]);
-    assert.deepEqual([paid(r), r.ctx.resolutions[0].reason], [[], 'choice unclear']);
-    // the repair that repeats his first reading buys it, once
-    r = repaired(s, m, [two], [two]);
-    assert.deepEqual(paid(r), [-6]);
-});
 
-test('GPT-P1-01 (3) ein von der Reparatur neu hinzugefügter Handel bucht nichts; eine nur dort genannte Grenze anderer Münze auch nicht', () => {
-    const { s, tam } = shop();
-    let m = 'I look over the flute, and I pay Tam 20 gold for the map';
-    const look = { seq: 1, type: 'other', what: 'looks over the flute', quote: 'I look over the flute' };
-    const pay = { seq: 2, type: 'pay', to: TAM, amount_gold: 20, for: 'the map', money: { quote: '20 gold' }, recipient_quote: null, quote: 'I pay Tam 20 gold for the map' };
-    const buy = { seq: 1, type: 'buy', what: 'carved bone flute', from: TAM, qty: null, max_gold: null, any_price: false, price_evidence: null, quote: 'I look over the flute' };
-    let r = repaired(s, m, [look, pay], [buy, pay]);
-    assert.ok(!r.events.some((e) => e.t === 'transaction.completed' && e.d.offer === tam.id), 'no flute bought');
-    assert.equal(r.ctx.resolutions.find((x) => x.seq === 1).reason, 'choice unclear');
-    // a price the first answer did not set stands in the repair only where his words of this step carry it
-    m = 'I want the flute, and I pay Tam 20 gold for the map';
-    const want = { ...buy, quote: 'I want the flute' };
-    assert.equal(narrowConsent([{ ...want, max_gold: 20, price_evidence: ev('20 gold') }], answer([want, pay]), m)[0].unclear, 'a price his first reading did not set');
-    m = 'I want the flute for 9 gold at most';
-    const own = { ...buy, quote: m };
-    assert.equal(narrowConsent([{ ...own, max_gold: 9, price_evidence: ev('9 gold at most') }], answer([own]), m)[0].unclear, undefined);
-});
 
-test('GPT-P1-01 (4) ungültige erste Antwort: eine erfundene Einschränkung bindet nichts; unlesbare erste Antwort ist ein erster Plan', () => {
-    const { s, tam } = shop();
-    const m = 'I buy the flute from Tam';
-    const accept = { seq: 1, type: 'offer.accept', offer: tam.id, lines: [tam.lines[0].id], qty: null, agreed_gold: null, price_evidence: null, quote: m };
-    // the first answer named an offer and a seller the catalog does not hold: the repair's valid ones stand
-    let r = repaired(s, m, [{ ...accept, offer: 'offer.invented' }], [accept]);
-    assert.deepEqual(paid(r), [-7]);
-    const buy = { seq: 1, type: 'buy', what: 'carved bone flute', from: 'npc.invented', qty: null, max_gold: null, any_price: false, price_evidence: null, quote: m };
-    r = repaired(s, m, [buy], [{ ...buy, from: TAM }]);
-    assert.deepEqual(paid(r), [-7]);
-    // an unreadable first answer holds nothing: the repaired plan is the first plan and books exactly as a first plan
-    // does (the checks of every plan: his words, evidence, payee, funds)
-    const said = 'I pay Tam for the flute';
-    const guessed = [{ seq: 1, type: 'pay', to: TAM, amount_gold: 9, for: 'the flute', money: { quote: '9 gold' }, recipient_quote: null, quote: said }];
-    assert.equal(narrowConsent(guessed, 'not json', said, catalogOf(s)), guessed);
-    const asFirst = turn(next(clone(s)), said, guessed), asRepair = turn(next(clone(s)), said, narrowConsent(guessed, 'not json', said, catalogOf(s)));
-    assert.deepEqual([paid(asRepair), asRepair.ctx.resolutions], [paid(asFirst), asFirst.ctx.resolutions]);
-    assert.ok(!paid(asRepair).includes(-9), 'money his words do not name is paid by no plan');
-});
 
 // ------------------------------------------------------------------------------------------------ GPT-P1-02
 // The Guild's fee with a recipient he chose (Fachplan §13.2.2 b, ENT-413), on the original K0-24042 before E4: Alaric
@@ -165,27 +86,6 @@ const REGISTER = { seq: 1, type: 'guild.register', quote: 'I register with the G
 const fee = (quote, more = {}) => ({ seq: 2, type: 'pay', to: CLERK, amount_gold: 20, for: 'Guild registration', money: { quote: '20 gold' }, recipient_quote: null, quote, ...more });
 const registered = (s, message, commands) => { const r = turn(next(s), message, commands); return { member: !!membership(r.state), paid: paid(r), r }; };
 
-test('GPT-P1-01 (5) dieselben Worte als anderer Zahlungsschritt (A0-24049 E25): kein neuer Handel, die Grenze seiner Worte bleibt', () => {
-    // Original A0-24049 E25: the first answer accepts an offer that is not there; the repair pays the stall woman for the
-    // same words. Until the cross reading the candidate of GPT-P1-01 asked "which trade?" instead of the story turn
-    const message = '"6 gold for the two fish stews, as you say." I count 6 gold into her palm and give Petch his bowl.';
-    const catalog = { present: [{ id: 'npc.stall_woman' }, { id: 'npc.pickpocket_boy' }], objects: [], offers: [] };
-    const first = [{ seq: 1, type: 'offer.accept', offer: 'offer.t46.2', lines: ['l1'], qty: null, party_words: null, agreed_gold: 6, price_evidence: ev('6 gold for the two fish stews, as you say'), quote: '6 gold for the two fish stews, as you say.' }];
-    const pay = (amount, quote = '6 gold') => ({ seq: 1, type: 'pay', to: 'npc.stall_woman', amount_gold: amount, for: 'two bowls of fish stew', money: { quote }, recipient_quote: null, quote: '6 gold for the two fish stews, as you say.' });
-    const [same] = narrowConsent([pay(6)], answer(first), message, catalog);
-    assert.equal(same.unclear, undefined, 'the same words, another step: no new trade');
-    assert.equal(same.amount_gold, 6);
-    // the repair may not raise what his words agreed to
-    const [more] = narrowConsent([pay(9, 'I count 6 gold')], answer(first), message, catalog);
-    assert.equal(more.amount_gold, 6);
-    // a payment for other words of his is still a trade his first reading did not have
-    const [other] = narrowConsent([{ ...pay(6), quote: 'give Petch his bowl' }], answer(first), message, catalog);
-    assert.match(other.unclear, /did not have/);
-    // a limit read as an acceptance takes the stored offer only within it
-    const buy = [{ seq: 1, type: 'buy', what: 'two fish stews', from: 'npc.stall_woman', qty: null, max_gold: 6, any_price: false, price_evidence: ev('6 gold for the two fish stews'), quote: '6 gold for the two fish stews, as you say.' }];
-    const [acc] = narrowConsent([{ ...first[0], offer: 'offer.real', agreed_gold: null, price_evidence: null }], answer(buy), message, { ...catalog, offers: [{ id: 'offer.real' }] });
-    assert.deepEqual([acc.unclear, acc.max_gold], [undefined, 6]);
-});
 
 test('GPT-P1-02 (1) eine Empfängerbedingung seiner Worte bindet auch ohne recipient_quote; die einfache Gebühr bleibt institutionell', () => {
     let m = 'I register with the Guild and pay the 20 gold fee only to the guildmaster himself';

@@ -78,7 +78,7 @@ test('KR2-01 counter-cases: a lot of goods, a meal tied to a thing shown and a b
 // not blocked. Host path (prepareGenerationAsync) with scripted planner and SYNTHETIC extractor answers.
 import { newCampaign, act, answer, only, who, gold, all, HALL, PERSON, listed } from './chain_lib.js';
 import { say, GO, inject, lastUser } from './patch8_lib.js';
-import { agreesToAmount } from '../../src/v4/finance_evidence.js';
+
 
 async function atDesk() {
     const g = await newCampaign();
@@ -133,13 +133,6 @@ test('KR2-02 counter-cases: registration alone, a question, a refusal, another a
     assert.equal(member(g), 0); assert.equal(gold(g), 5);
 });
 
-test('KR2-02 the reading of agreement: echo and agreement, never a question, refusal or condition; free payments are not read by it', () => {
-    for (const [t, q] of [['"Twenty gold the once — done. I\'ll register."', 'Twenty gold the once'], ['Twenty gold, deal!', 'Twenty gold'], ['Done — twenty gold.', 'twenty gold'], ['"Twenty gold? Done." I nod.', 'Twenty gold']])
-        assert.equal(agreesToAmount(t, q), true, t);
-    for (const [t, q] of [['Twenty gold? That\'s steep.', 'Twenty gold'], ['Twenty gold — no deal.', 'Twenty gold'], ['Twenty gold — done?', 'Twenty gold'], ['If it\'s twenty gold, deal.', 'twenty gold'],
-        ['Twenty gold? Done? I don\'t think so.', 'Twenty gold'], ['I register. Twenty gold.', 'Twenty gold'], ['Twenty gold, they say — done, I suppose.', 'Twenty gold'], ['Twenty gold — done.', 'Thirty gold']])
-        assert.equal(agreesToAmount(t, q), false, t);
-});
 
 // ------------------------------------------------------------------------------------------------ KR2-03
 // P1-B-31003 #16/#17 (Ashbridge market, Manfrey): the reply priced a jar of teeth ("a gold, and I'm being friendly"), the

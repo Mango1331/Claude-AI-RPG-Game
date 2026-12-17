@@ -213,8 +213,8 @@ export function registrationClerks(state, content) {
 }
 
 export function registrationCommand({ clerk, fee }) {
-    return { seq: 1, type: 'pay', for: 'Guild registration', to: clerk, hudClerk: clerk,
-        amount_gold: fee, money: { quote: fee + ' gold', gold: fee },
+    // Handel Stufe 3 (cmd-2.0): der Betrag steht in gold; hudClerk macht die Zahlung zur Registrierung am Schalter
+    return { seq: 1, type: 'pay', for: 'Guild registration', to: clerk, hudClerk: clerk, gold: fee,
         quote: 'I pay the clerk ' + fee + ' gold for Guild registration and give my name.' };
 }
 

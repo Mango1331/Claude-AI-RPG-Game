@@ -35,7 +35,7 @@ CATALOG: OBJECTS: item.starter_longsword (Starter Longsword, held by Alaric, equ
 MESSAGE: *I get my sword out and hold it ready.*
 → {"commands":[]}
 MESSAGE: I'll take a bed if it's no more than 6 gold, then sleep till morning.
-→ {"commands":[{"seq":1,"type":"trade","line":null,"with":null,"what":"a bed for the night","side":"buy","qty":null,"alt":[],"limit":6,"quote":"I'll take a bed if it's no more than 6 gold"},{"seq":2,"type":"activity","kind":"sleep","what":null,"minutes":null,"until":"morning","needs":1,"quote":"then sleep till morning"}]}
+→ {"commands":[{"seq":1,"type":"trade","line":null,"with":null,"what":"a bed for the night","side":"buy","qty":null,"alt":[],"limit":6,"quote":"I'll take a bed if it's no more than 6 gold"},{"seq":2,"type":"activity","kind":"sleep","what":null,"minutes":null,"until":"morning","quote":"then sleep till morning"}]}
 MESSAGE: *the guard waves me through and i nod to him*
 → {"commands":[]}
 CATALOG: HERE: Kestrel Ford › east gate (loc.kf.gate) · PRESENT: npc.warden (gate warden)

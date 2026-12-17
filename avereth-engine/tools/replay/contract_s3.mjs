@@ -13,15 +13,18 @@
 //   - Die alten Preisfelder (max_gold, min_gold, agreed_gold mit price_evidence) werden zur Grenze limit, nie zum Preis:
 //     der Preis ist der der Engine. pay.amount_gold wird gold (null, wenn sein money-Zitat eine andere Münze nennt: der neue
 //     Vertrag nennt nur Gold); money, recipient_quote, party_words entfallen. Ein pay, dessen
-//     Zweck die Registrierung nennt (die Lesart der alten Engine), wird guild.register mit dieser Zahlung; ein pay, dessen
+//     Zweck die Registrierung nennt (die Lesart der alten Engine), wird trade auf die offene Registrierungszeile des BOOK, ohne
+//     sie guild.register mit dieser Zahlung; ein pay, dessen
 //     Zweck eine BOOK-Kaufzeile derselben Person trifft (purchaseLines), wird trade auf diese Zeile mit dem Betrag als limit –
-//     außer ein anderer Befehl derselben Nachricht handelt diese Zeile schon (dann war die Zahlung dessen Münze und entfällt).
+//     außer ein anderer Befehl derselben Nachricht handelt diese Zeile schon (dann war die Zahlung dessen Münze und entfällt);
+//     ergeben die Preise mehrerer getroffener Zeilen genau den Betrag, je Zeile ein trade.
 //   - seq wird fortlaufend neu vergeben, needs folgt (auf den ersten Schritt eines aufgeteilten Befehls).
 //   - Eine Antwort, die schon den neuen Vertrag spricht, bleibt, wie sie ist. Archiv und Aufzeichnungen bleiben unverändert;
 //     dies läuft auf der Kopie, die die Engine erhält. Kein Beleg für die Erkennung frischer Modellantworten
 //     (die misst tools/trade_compare, Nachvergleich S3P).
 import { extractJsonObject } from '../../src/v4/json.js';
 import { goldEvidence } from '../../src/economy.js';
+import { REGISTRATION_OFFER } from '../../src/v4/guild.js';
 import { bookOf } from '../../src/trade_input.js';
 import { purchaseLines, tradeObject } from '../../src/v4/trade.js';
 
@@ -30,7 +33,7 @@ export const hasTradeContract = (vocab) => !!(vocab?.commands || []).find((c) =>
 
 const OLD = new Set(['buy', 'sell', 'offer.accept']);
 const DROP = ['price_evidence', 'agreed_gold', 'max_gold', 'min_gold', 'any_price', 'money', 'recipient_quote', 'party_words', 'confirmation', 'amount_gold',
-    'offer', 'lines', 'from', 'to', 'object', 'unclear'];
+    'offer', 'lines', 'from', 'to', 'object', 'unclear', 'for'];
 const num = (v) => (Number.isSafeInteger(v) && v >= 0 ? v : null);
 
 function trade(c, fields) {
@@ -45,19 +48,35 @@ const FROM_PAY = Symbol('from pay');
 
 /** Ein alter Befehl als Folge neuer (ohne seq). */
 function translate(c, book, state, content, all) {
+    // the Guild or a gate as a row's party is no person: the new contract's `with` names a PRESENT id or null
+    const person = (p) => (typeof p === 'string' && state?.entities?.[p] ? p : null);
+    return translateWith(c, book.map((r) => ({ ...r, party: person(r.party) })), state, content, all);
+}
+function translateWith(c, book, state, content, all) {
     if (!c || typeof c !== 'object') return [c];
     if (c.type === 'pay' && !('gold' in c)) {
         const other = typeof c.money?.quote === 'string' && goldEvidence(c.money.quote).sums.some((x) => x.other);
         const out = { ...c, gold: other ? null : num(c.amount_gold) || null, for: c.for ?? null };
         for (const k of ['amount_gold', 'money', 'recipient_quote', 'confirmation', 'unclear']) delete out[k];
-        // im neuen Vertrag ist das die Registrierung mit ihrer Gebühr (der Schritt guild.register vor der Zahlung)
-        if (REGISTRATION.test(String(c.for || '')) && !all.some((x) => x?.type === 'guild.register')) return [{ type: 'guild.register', quote: c.quote }, out];
+        // im neuen Vertrag ist das die Registrierung mit ihrer Gebühr: steht ihre Zeile im BOOK, der trade auf diese Zeile (so
+        // antwortet der gemessene Planner, Nachvergleich S3P U205#9 u. a.); sonst der Schritt guild.register vor der Zahlung
+        if (REGISTRATION.test(String(c.for || '')) && !all.some((x) => x?.type === 'guild.register')) {
+            const reg = book.find((r) => r.offer === REGISTRATION_OFFER && r.side === 'buy' && r.line);
+            if (reg) return [trade(c, { line: reg.ref, with: typeof c.to === 'string' ? c.to : null, what: reg.what, side: 'buy', limit: num(c.amount_gold) })];
+            return [{ type: 'guild.register', quote: c.quote }, out];
+        }
         // ein pay für eine Ware oder Leistung, die eine BOOK-Zeile dieser Person führt, war der Kauf dieser Zeile (die alte
         // Engine ordnete ihn per Wortabgleich zu); im neuen Vertrag liegt pay außerhalb des BOOK: trade auf diese Zeile,
         // der Betrag ist seine Grenze
         const party = typeof c.to === 'string' ? c.to : null;
-        const rows = party && c.for ? book.filter((r) => r.side === 'buy' && r.party === party && r.line && purchaseLines(String(c.for), [{ id: r.line, what: r.what, object: r.object }]).length) : [];
-        if (rows.length) return [{ ...trade(c, { line: rows[0].ref, with: party, what: c.for, side: 'buy', alt: rows.slice(1).map((r) => r.ref), limit: num(c.amount_gold) }), [FROM_PAY]: true }];
+        // der Wortabgleich der alten Engine über alle Kaufzeilen dieser Person zugleich (wie wordsChoose über ein Angebot)
+        const cand = party && c.for ? book.filter((r) => r.side === 'buy' && r.party === party && r.line) : [];
+        const rows = cand.length ? purchaseLines(String(c.for), cand.map((r) => ({ id: r.ref, what: r.what, object: r.object }))).map((h) => cand.find((r) => r.ref === h.id)).filter(Boolean) : [];
+        // mehrere Zeilen, deren Preise zusammen genau seinen Betrag ergeben (Zimmer 6 + Essen 4 = 10): je Zeile ein trade
+        const gold = num(c.amount_gold);
+        if (rows.length > 1 && gold !== null && rows.reduce((a, r) => a + (Number.isInteger(r.price) ? r.price : NaN), 0) === gold)
+            return rows.map((r) => ({ ...trade(c, { line: r.ref, with: party, what: r.what, side: 'buy' }), [FROM_PAY]: true }));
+        if (rows.length) return [{ ...trade(c, { line: rows[0].ref, with: party, what: c.for, side: 'buy', alt: rows.slice(1).map((r) => r.ref), limit: gold }), [FROM_PAY]: true }];
         return [out];
     }
     if (!OLD.has(c.type)) return [c];

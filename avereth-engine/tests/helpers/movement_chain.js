@@ -20,6 +20,7 @@ import { placeName, lineage } from '../../src/v4/domain.js';
 import { narratedInside, holderOf, placeIdentity } from '../../src/v4/place_refs.js';
 import { actionPrefix } from '../../src/action_input.js';
 import { toJsonLines } from '../../tools/extract_adapter.mjs';
+import { hasTradeContract, tradeText } from '../../tools/replay/contract_s3.mjs';
 
 export const content = await loadProductContent();
 
@@ -75,7 +76,7 @@ export function bare(msg, { prose = null } = {}) {
 }
 
 /** A scripted model: the answers in order; a request of another role, or one too many, fails the case. */
-export function scripted(answers, where = '') {
+export function scripted(answers, where = '', map = null) {
     const queue = [...answers];
     const asked = [];
     const llm = async ({ purpose }) => {
@@ -87,7 +88,7 @@ export function scripted(answers, where = '') {
         const text = typeof next.content === 'string' ? next.content : JSON.stringify(next.content);
         // ADAPTED MOCK (Arch-P4): a recorded extractor answer of the old envelope is converted to JSON Lines
         // (tools/extract_adapter.mjs; no engine path); JSON Lines and any other text pass unchanged
-        return role(purpose) === 'extract' ? toJsonLines(text) : text;
+        return role(purpose) === 'extract' ? toJsonLines(text) : map ? map(text, purpose) : text;
     };
     return { llm, asked, left: () => queue.length };
 }
@@ -109,7 +110,11 @@ export async function playTurn(chat, player, reply, { plan = null, extract = nul
     out.push(typeof player === 'string' ? { name: 'You', is_user: true, is_system: false, send_date: '', mes: player, extra: {} } : bare(player));
     // a HUD input binds to the chat it was given on (the extension sets the same revision when it books the input)
     if (out[u].extra?.avereth_action_input) out[u].extra.avereth_action_input.base_revision = actionPrefix(out, u);
-    const p = scripted(plan ?? archivedAnswers(typeof player === 'string' ? out[u] : player), `M${u}`);
+    // Handel Stufe 3: ein Plan aus der Zeit vor cmd-2.0 auf das Angebotsbuch des Zustands vor dem Zug übersetzt
+    // (tools/replay/contract_s3.mjs; ein Plan in cmd-2.0 bleibt unverändert)
+    const before = hasTradeContract(content.commandVocab) ? foldChat(chat).state : null;
+    const p = scripted(plan ?? archivedAnswers(typeof player === 'string' ? out[u] : player), `M${u}`,
+        before ? (text, purpose) => (/^(?:plan|interpret)/.test(purpose) ? tradeText(text, before, content) : text) : null);
     const prep = await prepareGenerationAsync(out, content, { type: 'normal', llm: p.llm });
     assert.equal(p.left(), 0, `movement chain: unused planner answers at M${u}`);
     const x = out.length;

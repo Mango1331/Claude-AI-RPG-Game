@@ -139,7 +139,7 @@ test('t3: the elided quote of a clear payment stands: 20 gold once, Guild Rank N
     await g.turn('t3');
     const o = outcome(g);
     assert.deepEqual(o.dropped || [], [], 'the guard keeps it: "i push 20 gold …" stands in "i say and push 20 gold …"');
-    assert.deepEqual(o.resolutions.map((r) => [r.type, r.status]), [['offer.accept', 'resolved']]);
+    assert.deepEqual(o.resolutions.map((r) => [r.type, r.status]), [['trade', 'resolved']]);
     const s = g.state();
     assert.equal(s.entities.pc.sheet.gold, 30, 'exactly the canon fee, once');
     assert.equal(s.guild.membership.rank, 'Novice');

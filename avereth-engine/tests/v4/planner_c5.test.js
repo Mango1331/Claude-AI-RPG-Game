@@ -327,5 +327,5 @@ test('the same cause, registration: "go to the Guild and register" opens the fee
     // the read that needed the registration: the guard dropped the second "register" (paying completes it), and the fee
     // paid in between registered him
     assert.deepEqual(last(g).plan.dropped.map((x) => [x.type, x.rule]), [['guild.register', 'redundant']]);
-    assert.deepEqual(outcomeOf(g).resolutions.map((r) => [r.type, r.status]), [['offer.accept', 'resolved'], ['board.read', 'resolved']]);
+    assert.deepEqual(outcomeOf(g).resolutions.map((r) => [r.type, r.status]), [['trade', 'resolved'], ['board.read', 'resolved']]);
 });

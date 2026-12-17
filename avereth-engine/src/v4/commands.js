@@ -555,7 +555,8 @@ const deskStaff = (s, id) => !!s.entities[id] && DESK_STAFF.test(deskText(s, id)
  * jemanden hier diese Zeile; ohne Betrag die Eintragungskarte. Ein anderer Betrag bleibt eine gewöhnliche Zahlung.
  */
 function registrationFee(s, content, c, gold, ctx, emit) {
-    const asked = (env(ctx).commands || []).some((x) => x.type === 'guild.register') || s.offers?.[REGISTRATION_OFFER]?.status === 'open';
+    // the HUD's registration button (src/action_input.js registrationCommand) is the registration itself
+    const asked = !!c.hudClerk || (env(ctx).commands || []).some((x) => x.type === 'guild.register') || s.offers?.[REGISTRATION_OFFER]?.status === 'open';
     if (!asked || !hallOf(s, s.scene.at) || membership(s)) return null;
     const fee = feeOf(content);
     if (gold !== null && gold !== fee) return null;

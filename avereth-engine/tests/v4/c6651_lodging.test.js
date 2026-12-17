@@ -48,7 +48,7 @@ test('.51 (1): two hours of training, then the room paid, then sleep until morni
         const minute = g.state().clock.minute;
         const offer = openOffer(g);
         await say(g, MSG, TRAIN, { type: 'offer.accept', offer: offer.id, lines: ['l1'], qty: null, quote: 'pay for the room' }, SLEEP(needs ? { needs } : {}));
-        assert.deepEqual(statuses(g), [['activity', 'resolved', null], ['offer.accept', 'resolved', null], ['activity', 'resolved', null]], String(needs));
+        assert.deepEqual(statuses(g), [['activity', 'resolved', null], ['trade', 'resolved', null], ['activity', 'resolved', null]], String(needs));
         assert.equal(sheet(g).gold, coin - 4);
         assert.equal(lodging(g).length, 1, 'the night he paid for');
         assert.ok(types(g).includes('growth.progress'), 'the training on its own');
@@ -64,9 +64,9 @@ test('.51 (2): the room\'s price not known yet ("pay for another night\'s room",
         const coin = sheet(g).gold;
         const minute = g.state().clock.minute;
         await say(g, MSG, TRAIN, { type: 'buy', what: "another night's room", from: 'npc.keeper', qty: null, max_gold: null, any_price: false, quote: 'pay for the room' }, SLEEP(needs ? { needs } : {}));
-        assert.deepEqual(statuses(g), [['activity', 'resolved', null], ['buy', 'pending', 'no_price'], ['activity', 'refused', 'room not booked']], String(needs));
+        assert.deepEqual(statuses(g), [['activity', 'resolved', null], ['trade', 'pending', 'no_price'], ['activity', 'refused', 'room not booked']], String(needs));
         assert.match(outcomeOf(g).actions[2], /^3\. NOT DONE — "sleep until morning": he would sleep in the room or bed of step 2, and it is not his yet: no price is agreed and nothing is paid for it\. He does not sleep in this reply; tell no night in it\./);
-        assert.ok(outcomeOf(g).extra.some((x) => /^OPEN DECISION — Alaric wants another night's room; no price is known\./.test(x)));
+        assert.ok(outcomeOf(g).extra.some((x) => /^OPEN DECISION — Alaric asks for another night's room; no price is agreed\./.test(x)));
         assert.ok(types(g).includes('growth.progress'), 'the training stands on its own');
         assert.equal(g.state().clock.minute, minute + 120, 'only the training passes');
         assert.equal(sheet(g).gold, coin);
@@ -77,26 +77,27 @@ test('.51 (2): the room\'s price not known yet ("pay for another night\'s room",
         assert.equal(lodging(g).length, 0);
         // he pays and sleeps: now he sleeps in it
         await say(g, 'I pay the 4 gold and sleep until morning.', { type: 'offer.accept', offer: openOffer(g).id, lines: ['l1'], qty: null, quote: 'I pay the 4 gold' }, SLEEP());
-        assert.deepEqual(statuses(g), [['offer.accept', 'resolved', null], ['activity', 'resolved', null]]);
+        assert.deepEqual(statuses(g), [['trade', 'resolved', null], ['activity', 'resolved', null]]);
         assert.equal(sheet(g).gold, coin - 4);
         assert.equal(lodging(g).length, 1);
     }
 });
 
-test('.51 (2b): a room taken only "if it is no more than 6 gold" is not booked yet: no sleep in it in this reply; the price named within it books the room, not the night', async () => {
+test('.51 (2b): a room taken only "if it is no more than 6 gold" is not booked yet: no sleep in it in this reply; the price the reply names books nothing (Stufe 3, R5)', async () => {
     const g = await atInn(null);
     const coin = sheet(g).gold;
     const minute = g.state().clock.minute;
     await say(g, "I'll take a room if it's no more than 6 gold, then sleep till morning.",
         { type: 'buy', what: 'a room for the night', from: 'npc.keeper', qty: null, max_gold: 6, any_price: false, quote: "I'll take a room if it's no more than 6 gold" },
         SLEEP({ needs: 1, quote: 'then sleep till morning' }));
-    assert.deepEqual(statuses(g), [['buy', 'conditional', null], ['activity', 'refused', 'room not booked']]);
-    assert.match(outcomeOf(g).actions[1], /it is not his yet: its price is still to be named, nothing is paid for it yet\. He does not sleep in this reply/);
+    // Handel Stufe 3: no line sells a room yet – his request with his limit, no purchase in advance
+    assert.deepEqual(statuses(g), [['trade', 'pending', 'no_price'], ['activity', 'refused', 'room not booked']]);
+    assert.match(outcomeOf(g).actions[1], /it is not his yet: no price is agreed and nothing is paid for it\. He does not sleep in this reply/);
     assert.equal(g.state().clock.minute, minute, 'no night passes');
     await g.reply('"4 gold," the innkeeper says, and he counts it out.', { expected: { 1: { priced: true, taken_anyway: false } }, deltas: [ROOM(4, 'npc.keeper', 1, '4 gold')] });
-    assert.equal(sheet(g).gold, coin - 4, 'the purchase he agreed to in advance');
-    assert.equal(lodging(g).length, 1);
-    assert.equal(g.state().clock.minute < minute + 600, true, 'the night was not booked with it');
+    assert.equal(sheet(g).gold, coin, 'the reply sells nothing (R5); the room is on offer at its price');
+    assert.equal(lodging(g).length, 0);
+    assert.equal(openOffer(g).lines[0].price_gold, 4);
 });
 
 // ------------------------------------------------------------------------------------------------ 3 a booking that fails
@@ -105,7 +106,7 @@ test('.51 (3): a booking that fails makes no paid night: too little coin, or a p
     const coin = sheet(g).gold;
     const minute = g.state().clock.minute;
     await say(g, 'I pay for the room and sleep until morning.', { type: 'offer.accept', offer: openOffer(g).id, lines: ['l1'], qty: null, quote: 'I pay for the room' }, SLEEP());
-    assert.deepEqual(statuses(g).map((x) => x.slice(0, 2)), [['offer.accept', 'refused'], ['activity', 'refused']]);
+    assert.deepEqual(statuses(g).map((x) => x.slice(0, 2)), [['trade', 'refused'], ['activity', 'refused']]);
     assert.match(outcomeOf(g).actions[1], /it is not his yet: that step did not happen\. He does not sleep in this reply/);
     assert.equal(sheet(g).gold, coin);
     assert.equal(lodging(g).length, 0);
@@ -114,7 +115,7 @@ test('.51 (3): a booking that fails makes no paid night: too little coin, or a p
     const h = await atInn(null);
     await say(h, "I'll take a room if it's no more than 3 gold, then sleep till morning.",
         { type: 'buy', what: 'a room for the night', from: 'npc.keeper', qty: null, max_gold: 3, any_price: false, quote: "I'll take a room if it's no more than 3 gold" }, SLEEP({ quote: 'then sleep till morning' }));
-    assert.deepEqual(statuses(h), [['buy', 'conditional', null], ['activity', 'refused', 'room not booked']]);
+    assert.deepEqual(statuses(h), [['trade', 'pending', 'no_price'], ['activity', 'refused', 'room not booked']]);
     await h.reply('"9 gold," the innkeeper says. He shakes his head.', { expected: { 1: { priced: true, taken_anyway: false } }, deltas: [ROOM(9, 'npc.keeper', 1, '9 gold')] });
     assert.equal(sheet(h).gold, coin);
     assert.equal(lodging(h).length, 0);
@@ -134,14 +135,14 @@ test('.51 (4): the other "needs" stay as they were: the ferry (go after the pay,
     };
     // Arch-P3/4 (§13.4.3): the go to a new place of the town after the pay: authorized (waiting for an arrival) → resolved at
     // command time (a nearby new place: where the story shows him get there, he is there); the payment before it as ever
-    assert.deepEqual(await ferry(2), [['offer.accept', 'resolved'], ['go', 'resolved']]);
-    assert.deepEqual(await ferry(900), [['offer.accept', 'refused'], ['go', 'refused']]);
+    assert.deepEqual(await ferry(2), [['trade', 'resolved'], ['go', 'resolved']]);
+    assert.deepEqual(await ferry(900), [['trade', 'refused'], ['go', 'refused']]);
     // Build .142: a limit he names in advance is consent, and the story decides the crossing, as before; the same
     // command with a limit his words never named (the old fixture's 5 cp beside "i pay the ferryman") is no consent
     // (I1, gate 4): the purchase waits for a price, and the go that needs it does not happen
     assert.deepEqual(await ferry(null, { type: 'buy', what: 'the crossing', from: 'npc.keeper', qty: null, max_gold: 5, any_price: false, quote: 'i pay the ferryman up to 5 gold' },
-        '*i pay the ferryman up to 5 gold and cross to the far bank*'), [['buy', 'conditional'], ['go', 'resolved']], 'the story decides the crossing, as before'); // Arch-P3/4 (§13.4.3): go authorized → resolved
-    assert.deepEqual(await ferry(null, { type: 'buy', what: 'the crossing', from: 'npc.keeper', qty: null, max_gold: 5, any_price: false, quote: 'i pay the ferryman' }), [['buy', 'pending'], ['go', 'refused']], 'no limit in his words');
+        '*i pay the ferryman up to 5 gold and cross to the far bank*'), [['trade', 'pending'], ['go', 'refused']], 'Stufe 3 (R5): no purchase in advance; the crossing waits for its price'); // until .303: conditional, go resolved
+    assert.deepEqual(await ferry(null, { type: 'buy', what: 'the crossing', from: 'npc.keeper', qty: null, max_gold: 5, any_price: false, quote: 'i pay the ferryman' }), [['trade', 'pending'], ['go', 'refused']], 'no limit in his words');
     // a sleep after a go: as ever; a training before a pending room: on its own
     const g = await atInn(null);
     const coin = sheet(g).gold;
@@ -196,7 +197,7 @@ test('.51 review (7): a room he asks for does not hold up a sleep he places else
     const minute = g.state().clock.minute;
     await say(g, '*i ask the innkeeper for a room, but i sleep in the hayloft until morning*', { ...BUY, quote: 'i ask the innkeeper for a room' },
         SLEEP({ what: 'in the hayloft', quote: 'i sleep in the hayloft until morning' }));
-    assert.deepEqual(statuses(g), [['buy', 'pending', 'no_price'], ['activity', 'resolved', null]]);
+    assert.deepEqual(statuses(g), [['trade', 'pending', 'no_price'], ['activity', 'resolved', null]]);
     assert.ok(g.state().clock.minute > minute, 'the night passes, in the hayloft');
     assert.equal(lodging(g).length, 0, 'and no room is his by it');
     // he goes out to the stable and sleeps there, marked as building on the go or not
@@ -211,7 +212,7 @@ test('.51 review (7): a room he asks for does not hold up a sleep he places else
         // is resolved at command time, the sleep there is booked; the room he only asked about stays unpaid and not his.
         // Korrekturrunde 1 (K1-02, R05): the sleep in the stable waits for the arrival there again – never for the room he only
         // asked about (its reason is the arrival, not the room)
-        assert.deepEqual(statuses(h).map((x) => x.slice(0, 2)), [['buy', 'pending'], ['go', 'resolved'], ['activity', 'refused']], String(needs));
+        assert.deepEqual(statuses(h).map((x) => x.slice(0, 2)), [['trade', 'pending'], ['go', 'resolved'], ['activity', 'refused']], String(needs));
         assert.equal(statuses(h)[2][2], 'arrival pending', String(needs));
         assert.equal(lodging(h).length, 0, 'no room is his by it');
         assert.equal(sheet(h).gold, coin);
@@ -221,7 +222,7 @@ test('.51 review (7): a room he asks for does not hold up a sleep he places else
     await say(k, '*i ask about a room, go up to it and sleep until morning*', { ...BUY, quote: 'i ask about a room' },
         { type: 'go', to: { new: 'the room upstairs' }, quote: 'go up to it' }, SLEEP());
     // Arch-P3/4 (§13.4.3): go authorized → resolved (a new place of the town); the sleep in the room still waits for that room
-    assert.deepEqual(statuses(k).map((x) => x.slice(0, 2)), [['buy', 'pending'], ['go', 'resolved'], ['activity', 'refused']]);
+    assert.deepEqual(statuses(k).map((x) => x.slice(0, 2)), [['trade', 'pending'], ['go', 'resolved'], ['activity', 'refused']]);
     assert.equal(statuses(k)[2][2], 'room not booked');
     assert.equal(lodging(k).length, 0);
 });
@@ -233,15 +234,16 @@ test('.51 review (8): only a room or bed booked for him lets him sleep in it: a 
     const coin = sheet(g).gold;
     const minute = g.state().clock.minute;
     await say(g, 'I pay the innkeeper 4 gold for the room and sleep until morning.', PAY(4, '4 gold for the room'), SLEEP());
-    assert.deepEqual(statuses(g), [['pay', 'conditional', null], ['activity', 'refused', 'room not booked']]);
-    assert.match(outcomeOf(g).actions[1], /it is not his yet: its price is still to be named, nothing is paid for it yet\. He does not sleep in this reply/);
+    // Handel Stufe 3: a pay outside the BOOK is its card (nothing moves without #pay); it books no room
+    assert.deepEqual(statuses(g), [['pay', 'pending', 'payment_unconfirmed'], ['activity', 'refused', 'room not booked']]);
+    assert.match(outcomeOf(g).actions[1], /it is not his yet: no price is agreed and nothing is paid for it\. He does not sleep in this reply/);
     assert.equal(sheet(g).gold, coin, 'no money leaves without the room booking');
     assert.equal(lodging(g).length, 0);
     assert.equal(g.state().clock.minute, minute);
     // a part of the price of the room on offer (2 of 4 cp)
     const h = await atInn(4);
     await say(h, 'I pay the innkeeper 2 gold toward the room and sleep until morning.', PAY(2, '2 gold toward the room'), SLEEP());
-    assert.equal(statuses(h)[0][1], 'refused');
+    assert.deepEqual(statuses(h)[0], ['trade', 'pending', 'price tag'], 'Stufe 3: his 2 gold is not the room\'s price (Z6)');
     assert.equal(sheet(h).gold, coin, 'a too-low purchase limit is no free payment');
     assert.deepEqual(statuses(h)[1], ['activity', 'refused', 'room not booked']);
     assert.equal(lodging(h).length, 0);
@@ -249,6 +251,6 @@ test('.51 review (8): only a room or bed booked for him lets him sleep in it: a 
     // its whole price: the room is booked, he sleeps in it
     const k = await atInn(4);
     await say(k, 'I pay the innkeeper 4 gold for the room and sleep until morning.', PAY(4, '4 gold for the room'), SLEEP());
-    assert.deepEqual(statuses(k), [['pay', 'resolved', null], ['activity', 'resolved', null]]);
+    assert.deepEqual(statuses(k), [['trade', 'resolved', null], ['activity', 'resolved', null]]); // Stufe 3: the room's line, traded
     assert.equal(lodging(k).length, 1);
 });

@@ -40,7 +40,7 @@ test('.142 host: a clear purchase is booked at once and stays booked after reloa
     const offer = open(g)[0];
     assert.equal(offer.lines[0].terms, 'firm');
     await say(g, 'I buy the torch for 2 gold.', { type: 'offer.accept', offer: offer.id, lines: ['l1'], qty: null, party_words: null, agreed_gold: 2, quote: 'I buy the torch for 2 gold.', price_evidence: { basis: 'total', quote: '2 gold' } });
-    assert.deepEqual(statuses(g), [['offer.accept', 'resolved']]);
+    assert.deepEqual(statuses(g), [['trade', 'resolved']]);
     assert.equal(coin(g), before - 2);
     assert.ok(rec(g.chat.findLast((m) => m.is_user)).events.some((e) => e.t === 'transaction.completed' && e.d.gold === 2));
     assert.equal(reloaded(g).entities.pc.sheet.gold, before - 2);
@@ -65,7 +65,7 @@ test('.142 host: a conditional offer is stored but cannot be bought; a later fir
     assert.equal(offer.lines[0].terms, 'conditional');
     // not a buyable position in the planner's catalog (§6.1): his "I buy the lantern" is a purchase wish, nothing is paid
     await say(g, 'I buy the lantern.', { type: 'buy', what: 'a lantern', from: ODO(g), qty: null, max_gold: null, any_price: false, quote: 'I buy the lantern.', price_evidence: null });
-    assert.deepEqual(statuses(g), [['buy', 'refused']]);
+    assert.deepEqual(statuses(g), [['trade', 'refused']]);
     assert.match(outcomeOf(g).actions[0], /NOT AGREED — a lantern: the price is conditional \(the apprentice finds one\)/);
     assert.equal(coin(g), before);
     await g.reply('Odo shrugs.', { expected: {}, deltas: [] });

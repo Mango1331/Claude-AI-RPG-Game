@@ -110,7 +110,7 @@ test('Gegenprobe C – etablierte Person und Unterkunft: Maren bei der Rückkehr
         const coin = gold(g), minute = g.state().clock.minute;
         // the night ends on a new day: the day's board goes up at the hall with it (.287 QUEST-06, one generator call)
         await only(g, ['plan'], () => say(g, 'I pay for the bed and sleep until morning.', { type: 'offer.accept', offer: bed.id, lines: [bed.lines[0].id], qty: null, quote: 'I pay for the bed' }, SLEEP()));
-        assert.deepEqual(lastUser(g).events.findLast((e) => e.t === 'outcome.recorded').d.outcome.resolutions.map((r) => [r.type, r.status]), [['offer.accept', 'resolved'], ['activity', 'resolved']]);
+        assert.deepEqual(lastUser(g).events.findLast((e) => e.t === 'outcome.recorded').d.outcome.resolutions.map((r) => [r.type, r.status]), [['trade', 'resolved'], ['activity', 'resolved']]);
         assert.equal(gold(g), coin - 4);
         assert.ok(g.state().clock.minute > minute + 600, 'the night passes');
         assert.equal((g.state().services || []).filter((x) => x.service === 'lodging').length, 1);

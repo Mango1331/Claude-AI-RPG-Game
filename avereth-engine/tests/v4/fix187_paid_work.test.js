@@ -65,7 +65,7 @@ test('.187 P1 Rogue #117: an offer of that kind stored before (an older chat) is
     await say(g, 'I accept the 14 gold, fetch the barrow and head down the west lane.', ACCEPT('offer.t116.6'));
     assert.equal(coin(g), before);
     assert.match(linesOf(g), /NOT BOUGHT — kill the gander on the west road, for the village; the bird's remains stay Alaric's: this is work Alaric would do for [^,]+, who would pay him; accepting it pays nobody and no coin changes hands now/);
-    assert.deepEqual(outcomeOf(g).resolutions.map((x) => [x.type, x.status]), [['offer.accept', 'refused']]);
+    assert.deepEqual(outcomeOf(g).resolutions.map((x) => [x.type, x.status]), [['trade', 'refused']]);
 });
 
 test('.187 P1 against: his pay handed to him stays coin.gift (Rogue #114: +8 "the cooper\'s thanks")', async () => {

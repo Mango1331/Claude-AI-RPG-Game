@@ -58,46 +58,38 @@ function folded(chat) {
 }
 
 // ------------------------------------------------------------------------------------------------ K14-R #16: the sale card
-test('N9 B K14-R #16: the sale the reply tells (1 gold for the pelt) is a sale card, no refusal; nothing sold before his #pay', async () => {
+test('N9 B K14-R #16 (Stufe 3): his own counter (1 gold for the pelt alone) is no price of Malessa\'s lot: its price tag, nothing sold before his #pay', async () => {
+    // Handel Stufe 3 (R5): the sale the reply tells no longer makes a sale card; his own words name the lot's line with
+    // another sum (Z6): the price tag of exactly that line (the whole lot for 2 gold), never a sale at his number
     const r = await replayTurn(E, 'K14-R', 16);
     assert.deepEqual(r.errors, []);
-    assert.deepEqual(rejected(r, 'sale_evidence'), [], 'K14: refused as sale_evidence');
     const [card] = openCards(r.after);
-    assert.deepEqual({ ...card, source: null }, {
-        id: 'dec.pay.t16.s1', kind: 'payment', state: 'needs_confirmation', route: 'sale', seller: 'npc.malessa', at: 'loc.alderwatch.guild_hall',
-        amount_gold: 1, what: 'F-Rank Feral Dog Pelt', object: 'obj.loot.feral_dog.pelt.f', units: 1, floor: 1, turn: 16, source: null,
-    });
+    assert.deepEqual([card.route, card.seller, card.amount_gold, card.items], ['sale', 'npc.malessa', 2, [{ object: 'obj.loot.feral_dog.pelt.f', units: 1 }, { object: 'obj.loot.feral_dog.fang.f', units: 2 }]]);
     assert.deepEqual(coins(all(r)), [], 'no coin');
     assert.ok(!all(r).some((e) => e.t === 'object.moved'), 'the pelt stays his');
     assert.equal(r.after.objects['obj.loot.feral_dog.pelt.f'].holder.entity, 'pc');
     assert.equal(gold(r.after), gold(r.before));
-    // the card in the HUD row (its own words), the catalog's OPEN DECISION and the narrator's view
+    assert.match(actions(r), /NOT TRADED YET — the amount or limit he names is not the price of the whole lot/);
     const [row] = paymentsModel(r.after, E.content);
-    assert.deepEqual({ id: row.id, route: row.route, amount: row.amount, enough: row.enough }, { id: card.id, route: 'sale', amount: 1, enough: true });
-    assert.equal(row.afterText, `${gold(r.after) + 1} gold`);
-    assert.match(paymentsHtml([row]), /Verkauf offen: F-Rank Feral Dog Pelt an .* für <b>1 gold<\/b>.*data-av-pay="dec\.pay\.t16\.s1"/s);
-    assert.match(paymentsHtml([row], { confirm: card.id }), /Wirklich verkaufen\? Geldbeutel danach \d+ gold\..*Ja, verkaufen/s);
-    assert.match(openDecisionTexts(r.after).join('\n'), /SALE CARD/);
-    // the reply's own System line names the card and its one way of confirmation
-    assert.deepEqual(E.host.rec(r.chat[r.index + 1]).system, ['SALE CARD — NOT SOLD YET: F-Rank Feral Dog Pelt to Malessa for 1 gold, as the reply tells it; the engine books a sale only by an accepted bid. To sell exactly this, send on its own: #pay dec.pay.t16.s1']);
+    assert.deepEqual({ id: row.id, route: row.route, amount: row.amount }, { id: card.id, route: 'sale', amount: 2 });
+    assert.ok(!(E.host.rec(r.chat[r.index + 1]).system || []).some((l) => /SALE CARD/.test(l)), 'no card of the reply (R5)');
 });
 
-test('N9 B K14-R #16: his #pay sells exactly the pelt to Malessa for 1 gold, once; a second #pay sells nothing', async () => {
+test('N9 B K14-R #16 (Stufe 3): his #pay sells exactly the card\'s lot to Malessa for 2 gold, once; a second #pay sells nothing', async () => {
     const r = await replayTurn(E, 'K14-R', 16);
     const id = openCards(r.after)[0].id;
     const before = gold(r.after);
     const pay = await send(r.chat, `#pay ${id}`);
-    assert.match(pay.text, /SOLD — F-Rank Feral Dog Pelt to Malessa for 1 gold \(card dec\.pay\.t16\.s1\)/);
-    assert.deepEqual(pay.events.map((e) => e.t), ['decision.closed', 'object.moved', 'coin.changed', 'transaction.completed']);
+    assert.match(pay.text, /SOLD — the whole lot: F-Rank Feral Dog Pelt ×1, F-Rank Feral Dog Fang ×2 to Malessa for 2 gold/);
     let s = folded(r.chat);
-    assert.equal(gold(s), before + 1);
+    assert.equal(gold(s), before + 2);
     assert.equal(s.objects['obj.loot.feral_dog.pelt.f'].holder.entity, 'npc.malessa');
     assert.deepEqual(openCards(s), []);
     const again = await send(r.chat, `#pay ${id}`);
-    assert.match(again.text, /there is no open payment card dec\.pay\.t16\.s1/);
+    assert.match(again.text, /there is no open payment card/);
     assert.deepEqual(coins(again.events), []);
     s = folded(r.chat);
-    assert.equal(gold(s), before + 1, 'no double booking');
+    assert.equal(gold(s), before + 2, 'no double booking');
 });
 
 test('N9 B K14-R #16 → #17: the card lapses with his next acting message (K14-R #17 "I pick up the gold": no sale, no coin)', async () => {
@@ -182,21 +174,23 @@ test('N9 B M-59 #72: a non-acting command (#audit) keeps the card open', async (
 // Nutzertest D3 (ENT-430, variant B): his plain "I count out twelve gold and pay the barman" is his will to pay; 12 gold
 // for lines of which only 10 gold are firm (the bath has no binding price) is a purchase up to his limit of 12, whose total
 // the seller names (the buy rule), not "NOT PAID — no hand-over". No card, nothing booked in this message
-test('N9 B K14-R #68 original: 12 gold for room, supper and the conditional bath: no card (the firm lines cost 10), nothing booked', async () => {
+test('N9 B K14-R #68 original (Stufe 3): his 12 gold "for the big room, supper and the bath" names no BOOK line: nothing booked, the reply\'s taking of the coin is not applied', async () => {
+    // the recorded answer pays the barman outside the BOOK (pay with a purpose: a card, buying no line); nothing is booked
     const r = await replayTurn(E, 'K14-R', 68);
     assert.deepEqual(r.errors, []);
-    assert.deepEqual(openCards(r.after), []);
     assert.deepEqual(coins(all(r)), []);
-    assert.match(actions(r), /^1\. BUYS — the big room, supper and the bath if the price is at most 12 gold: the seller may name ONE total/);
-    const offer = r.before.offers['offer.t134.5'];
-    assert.equal(offer.lines.find((l) => /bath/.test(l.what)).terms, 'conditional', 'the bath line has no binding price');
+    assert.deepEqual(all(r).filter((e) => e.t === 'service.granted'), []);
+    assert.deepEqual(openCards(r.after).map((d) => [d.route, d.amount_gold]), [['free', 12]]);
+    assert.match(E.host.rec(r.chat[r.index + 1]).system.join('\n'), /NOT APPLIED — the barman takes twelve gold/);
 });
 
 // Nutzertest D3: the card is for words that carry the amount without his will to pay ("I reach for my purse"); his plain
 // "I count out ten gold and pay the barman" for exactly the open lines buys them at once (test below)
-const TEN = '"Ten gold all told, then — the small room at six, supper at four." I reach for my purse before sitting down.';
-const TEN_PLAN = [{ purpose: 'plan', content: JSON.stringify({ commands: [{ seq: 1, type: 'pay', to: 'npc.mitre_key_barman', amount_gold: 10, for: 'the small room and supper',
-    money: { quote: 'Ten gold all told' }, recipient_quote: 'the barman', quote: 'Ten gold all told, then — the small room at six, supper at four.' }] }) }];
+// Handel Stufe 3: the card is the price tag of his question about exactly the two lines (Z4); his plain taking of them books
+const TEN_Q = 'Ten gold for the small room and the supper, then?';
+const TEN = `"${TEN_Q}" I reach for my purse before sitting down.`;
+const TEN_PLAN = [{ purpose: 'plan', content: JSON.stringify({ commands: ['l1', 'l2'].map((l, i) => ({ seq: i + 1, type: 'trade', line: `offer.t132.4/${l}`,
+    with: 'npc.mitre_key_barman', what: null, side: 'buy', qty: null, alt: [], limit: null, quote: TEN_Q })) }) }];
 const tenGold = () => replayTurn(E, 'K14-R', 68, { reply: false, text: TEN, answers: TEN_PLAN });
 
 const TEN_PAID = '"Ten gold all told, then — the small room at six, supper at four." I count out ten gold and pay the barman before sitting down.';
@@ -213,7 +207,7 @@ test('Nutzertest D3 K14-R #68: his clear payment of exactly the open lines (6 + 
     assert.equal(gold(r.after), gold(r.before) - 10);
 });
 
-test('N9 B K14-R #68 counter-check: the open offer\'s own lines for exactly the named 10 gold make a purchase card; nothing paid before #pay', async () => {
+test('N9 B K14-R #68 counter-check: his question about the open offer\'s two lines for 10 gold makes their price tag; nothing paid before #pay', async () => {
     const r = await tenGold();
     assert.deepEqual(r.errors, []);
     const [card] = openCards(r.after);
@@ -222,10 +216,9 @@ test('N9 B K14-R #68 counter-check: the open offer\'s own lines for exactly the 
     assert.equal(card.amount_gold, 10);
     assert.deepEqual(card.picks, [{ offer: 'offer.t132.4', line: 'l1', units: 1, gold: 6 }, { offer: 'offer.t132.4', line: 'l2', units: 1, gold: 4 }]);
     assert.deepEqual(coins(r.events), []);
-    assert.match(actions(r), /NOT PAID — the small room and supper: .*Confirmation card dec\.pay\.t\d+\.1: buy small room .*\(6 gold\); hot supper.*\(4 gold\) from the barman for 10 gold/);
+    assert.match(actions(r), /NOT TRADED YET — his words ask about small room .*Price tag card dec\.pay\.t\d+\.1: buy small room .*\(6 gold\); hot supper.*\(4 gold\) from the barman for 10 gold/);
     const [row] = paymentsModel(r.after, E.content);
     assert.match(paymentsHtml([row]), /Kauf offen: <b>10 gold<\/b> an .*Bezahlen…/s);
-    assert.match(openDecisionTexts(r.after).join('\n'), /PURCHASE CARD/);
 });
 
 test('N9 B K14-R #68 counter-check: his #pay buys exactly those lines (lodging and supper granted), once', async () => {
@@ -318,22 +311,16 @@ test('N9 B: every card route lapses with a change of place (arrival.js), as the 
 // (CONCESSIVE), and words that only say which of his goods stay out of a lot delimit it (lotDelimitation). Frozen again
 test('N9 B: the finance reader is frozen (src/v4/finance_evidence.js unchanged; a change needs a decision of its own)', () => {
     const text = fs.readFileSync(path.join(root, 'src/v4/finance_evidence.js'), 'utf8').replace(/\r\n/g, '\n');
-    assert.equal(crypto.createHash('sha256').update(text).digest('hex'), '2e58dc21abeb1bcfab082c9a6c450cff84890f13719ae3155fea058a32aaa95a');
+    // Handel Stufe 3 (Auftrag 15, Entscheidung des Nutzers: Stufe 3 umsetzen): the reader's word helpers namedRecipient,
+    // agreesToAmount and playerPrice are removed; the rest is unchanged
+    assert.equal(crypto.createHash('sha256').update(text).digest('hex'), 'edb5a1829227b8413ee5a5b14b9f19fabaf314572bf732fe0bca500d458fa904');
 });
 
-test('N9 B batch b16-rogue-sale #80: sale cards of a reply that then takes him elsewhere lapse in it and are told as lapsed, never offered for #pay', async () => {
+test('N9 B batch b16-rogue-sale #80 (Stufe 3, R5): the sale the reply tells makes no card and moves no coin; nothing is offered for #pay', async () => {
     const id = 'b16-rogue-sale#80';
     const c = (await replayRun(E, loadRun('b16-rogue-sale'), { only: new Set([id]) })).cases[id];
-    // Nutzertest D3 (ENT-430): the pelts and the fangs the reply sells to the clerk for 17 gold are one lot, one card
-    // (before: two cards of 17 gold each, for one told price)
-    const opened = c.events.filter((e) => e.t === 'decision.opened' && e.d.decision.route === 'sale').map((e) => e.d.decision);
-    assert.equal(opened.length, 1);
-    assert.deepEqual(opened[0].items.map((x) => [x.object, x.units]), [['obj.loot.otterhound.pelt.f', 4], ['obj.loot.otterhound.fang.f', 9]]);
-    assert.equal(opened[0].amount_gold, 17);
-    for (const card of opened.map((d) => d.id)) assert.ok(c.events.some((e) => e.t === 'decision.closed' && e.d.id === card && e.d.status === 'expired'), card);
-    const lines = c.system.filter((l) => /SALE CARD/.test(l));
-    assert.equal(lines.length, 1);
-    for (const l of lines) assert.match(l, /^SALE CARD LAPSED — .* was not sold: he is no longer where it was made\. Nothing changed hands\.$/);
-    assert.ok(!c.system.some((l) => /#pay/.test(l)));
+    // until .303 the reply's sale of pelts and fangs to the clerk for 17 gold was one sale card that lapsed when he left
+    assert.deepEqual(c.events.filter((e) => e.t === 'decision.opened' && e.d.decision.route === 'sale'), []);
+    assert.ok(!(c.system || []).some((l) => /#pay/.test(l)));
     assert.ok(!c.events.some((e) => e.t === 'coin.changed'));
 });

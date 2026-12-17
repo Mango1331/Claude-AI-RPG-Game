@@ -122,7 +122,7 @@ test('8.1 gate 4: "pay and enter" does both in order; "enter" with the fee open 
     await g.reply('The watchman holds up a hand.', { expected: {}, deltas: [] });
     await say(g, fx.messages[23].mes, PAY, ENTER);
     const res = outcomeOf(g).resolutions.map((r) => [r.type, r.status]);
-    assert.deepEqual(res, [['offer.accept', 'resolved'], ['go', 'authorized']]);
+    assert.deepEqual(res, [['trade', 'resolved'], ['go', 'authorized']]);
     assert.equal(coin(g), before - 10);
 });
 

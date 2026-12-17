@@ -42,13 +42,16 @@ const reloads = (chat) => {
 
 // ------------------------------------------------------------------------------------------------ (a) consent
 const K3 = original('K3-24042');
+// Handel Stufe 3 (cmd-2.0): der erste Plan von E26 ist im neuen Vertrag gültig (trade ohne Grenze aus dem Bruchteil, kein
+// "any price"); die aufgezeichnete Reparatur wird nicht mehr erfragt
+const E26 = { plan: K3.answers(26, 'plan').slice(0, 1) };
 
 test('K3-24042 E26 original: a half-copper bid repaired to "any price" books nothing; the seller names his price', async () => {
     const base = K3.before(26);
-    const t = await K3.play(base, 26);
+    const t = await K3.play(base, 26, E26);
     assert.equal(coin(t.chat), coin(base), 'no coin for the bread');
     assert.equal(held(t.chat, 'loaves'), held(base, 'loaves'), 'no bread');
-    const buy = resolutions(t).find((r) => r.type === 'buy');
+    const buy = resolutions(t).find((r) => r.type === 'trade');
     assert.ok(['refused', 'pending'].includes(buy.status), JSON.stringify(buy));
     assert.ok(!(state(t.chat).decisions || []).some((d) => d.kind === 'purchase' && d.any_price), 'no consent at any price');
     // the price the reply named stands as the seller's offer
@@ -58,7 +61,7 @@ test('K3-24042 E26 original: a half-copper bid repaired to "any price" books not
 
 test('K3-24042 E27 original after E26: the named copper buys the two loaves exactly once', async () => {
     const base = K3.before(26);
-    const a = await K3.play(base, 26);
+    const a = await K3.play(base, 26, E26);
     const b = await K3.play(a.chat, 27);
     assert.equal(coin(base) - coin(b.chat), 1);
     assert.equal(held(b.chat, 'loaves') - held(base, 'loaves'), 2, 'one pair of loaves');
@@ -66,86 +69,33 @@ test('K3-24042 E27 original after E26: the named copper buys the two loaves exac
 });
 
 test('a half-copper bid for a stored offer accepts nothing, also when the repair drops the number', async () => {
-    const a = await K3.play(K3.before(26), 26);
+    // Handel Stufe 3 (cmd-2.0): trade auf die BOOK-Zeile; ein Bruchteil, eine fremde Münze oder ein Betrag, der nicht der
+    // Preis ist, bucht nichts – Z6 öffnet ein Preisschild mit dem Buchpreis (früher: Gründe "no whole amount"/"other coin"
+    // der entfernten Betragsleser, GPT-W-03, b19-mage#146)
+    const a = await K3.play(K3.before(26), 26, E26);
     const offer = Object.values(state(a.chat).offers).find((o) => o.status === 'open' && o.lines.some((l) => /loaves/.test(l.what)));
-    const text = 'I buy the two small loaves for a half-copper.';
-    const step = { seq: 1, type: 'buy', what: 'two small loaves of bread', from: offer.seller, qty: null, quote: text.slice(0, -1) };
-    const first = PLAN([{ ...step, max_gold: 0.5, any_price: false, price_evidence: { basis: 'total', quote: 'a half-copper' } }]);
-    const repair = { purpose: 'plan', content: JSON.stringify({ commands: [{ ...step, max_gold: null, any_price: false, price_evidence: null }] }) };
-    const t = await playTurn(a.chat, text, 'The innkeeper shakes his head: 1 gold the pair.', { plan: [first, repair], extract: [quiet] });
-    assert.equal(coin(t.chat), coin(a.chat));
-    assert.equal(held(t.chat, 'loaves'), held(a.chat, 'loaves'));
-    assert.equal(state(t.chat).offers[offer.id].status, 'open');
-    assert.equal(resolutions(t)[0].reason, 'no whole amount');
-    // Paket 1C: half a Gold is no whole Gold either (the repair that drops it gets it back); a copper is no coin of this
-    // world and is asked, never converted (GPT-W-03)
-    // nor is a coin of other lands (b19-mage#146: "two shillings and four copper for the lot")
-    for (const [bid, max, evidence, reason] of [['half a gold', 0.5, 'for half a gold', 'no whole amount'], ['a copper', 1, 'for a copper', 'other coin'], ['two shillings', 2, 'for two shillings', 'other coin']]) {
+    const line = offer.lines.find((l) => /loaves/.test(l.what));
+    for (const [bid, limit] of [['a half-copper', null], ['half a gold', null], ['a copper', 1], ['two shillings', 2]]) {
         const said = `I buy the two small loaves for ${bid}.`;
-        const own = { ...step, quote: said.slice(0, -1) };
-        const plan = [PLAN([{ ...own, max_gold: max, any_price: false, price_evidence: { basis: 'total', quote: evidence } }])];
-        if (!Number.isInteger(max)) plan.push({ purpose: 'plan', content: JSON.stringify({ commands: [{ ...own, max_gold: null, any_price: false, price_evidence: null }] }) });
-        const u = await playTurn(a.chat, said, 'The innkeeper waits.', { plan, extract: [quiet] });
+        const step = { seq: 1, type: 'trade', line: `${offer.id}/${line.id}`, with: offer.seller, what: 'two small loaves of bread', side: 'buy', qty: null, alt: [], limit, quote: said.slice(0, -1) };
+        const u = await playTurn(a.chat, said, 'The innkeeper waits.', { plan: [PLAN([step])], extract: [quiet] });
         assert.equal(coin(u.chat), coin(a.chat), said);
         assert.equal(held(u.chat, 'loaves'), held(a.chat, 'loaves'), said);
         assert.equal(state(u.chat).offers[offer.id].status, 'open', said);
-        if (reason === 'other coin') assert.match(rec(u.chat[u.u]).command.panels[0], /names money in another coin \(silver, copper or a coin of other lands\); gold is the only coin of Avereth and nothing is converted: how much gold/, said);
-        else assert.equal(resolutions(u)[0].reason, reason, `${said} ${JSON.stringify(resolutions(u))}`);
+        assert.deepEqual(resolutions(u).map((r) => [r.status, r.reason]), [['pending', 'price tag']], said);
+        assert.ok((state(u.chat).decisions || []).some((d) => d.state === 'needs_confirmation' && d.amount_gold === line.price_gold), `${said}: the card names the book price`);
     }
 });
 
-test('narrowConsent: a repair may narrow his consent or correct it to his own words, never widen it', () => {
-    const first = (commands) => JSON.stringify({ commands });
-    const words = (quote) => ({ basis: 'total', quote });
-    const message = 'I buy the bread for five gold, two loaves at most eight gold, and sell the skin for at least ten gold.';
-    const n = (repaired, before, m = message) => interpret.narrowConsent([repaired], first([before]), m)[0];
-    const buy = { seq: 1, type: 'buy', what: 'bread', from: null, qty: 2, max_gold: 5, any_price: false, price_evidence: words('five gold'), quote: 'q' };
-    // a limit his words carry in the first answer bounds a repair that carries none
-    assert.equal(n({ ...buy, max_gold: 8, price_evidence: null }, buy).max_gold, 5, 'no higher limit');
-    assert.deepEqual(n({ ...buy, max_gold: null, price_evidence: null }, buy).price_evidence, words('five gold'), 'a dropped limit comes back with its words');
-    assert.equal(n({ ...buy, max_gold: 3, price_evidence: null }, buy).max_gold, 3, 'a lower limit stands');
-    // a misread number of the first answer is corrected to what its own words give (b17-warrior#269: "one silver and ten
-    // copper", first 12, repaired 20); Paket 2, GPT-P1-01: other money of his message ("eight gold" of the two loaves)
-    // never replaces the first answer's words of this step (until Paket 2 it widened the limit to 8)
-    assert.equal(n({ ...buy, max_gold: 5, price_evidence: words('five gold') }, { ...buy, max_gold: 12 }).max_gold, 5);
-    assert.equal(n({ ...buy, max_gold: 8, price_evidence: words('eight gold') }, buy).max_gold, 5);
-    // a number of the first answer his words do not carry bounds nothing (b17-warrior#129, b18-warrior#165)
-    assert.equal(n({ ...buy, max_gold: null, price_evidence: null }, { ...buy, max_gold: 400, price_evidence: null }).max_gold, null);
-    // the fraction he named stays a fraction (K3-24042 E26), never "any price" and never dropped
-    const half = 'I buy the two small loaves for a half-copper.';
-    const r = n({ ...buy, max_gold: null, any_price: true, price_evidence: words('for a half-copper') }, { ...buy, max_gold: 0.5, price_evidence: words('a half-copper') }, half);
-    assert.equal(r.max_gold, 0.5); assert.equal(r.any_price, false);
-    assert.equal(n({ ...buy, max_gold: null, any_price: true }, { ...buy, max_gold: null, price_evidence: null }).any_price, false, 'no consent at any price');
-    assert.equal(n({ ...buy, any_price: true, max_gold: null, price_evidence: null }, { ...buy, any_price: true, max_gold: null, price_evidence: null }).any_price, true, 'his own any price stays');
-    // no more units; Paket 2, GPT-P1-01: and none cut down from his choice either – another number of units is asked
-    assert.ok(n({ ...buy, qty: 3 }, buy).unclear, 'no more units');
-    const sell = { seq: 1, type: 'sell', object: 'obj.skin', to: null, qty: null, min_gold: 10, price_evidence: words('ten gold'), quote: 'q' };
-    assert.equal(n({ ...sell, min_gold: 6, price_evidence: null }, sell).min_gold, 10, 'no lower floor');
-    assert.equal(n({ ...sell, min_gold: null, price_evidence: null }, sell).min_gold, 10, 'no dropped floor');
-    assert.equal(n({ ...sell, min_gold: 12, price_evidence: null }, sell).min_gold, 12);
-    const accept = { seq: 1, type: 'offer.accept', offer: 'offer.a', lines: ['l1'], qty: null, agreed_gold: 5, price_evidence: words('five gold'), quote: 'q' };
-    assert.equal(n({ ...accept, agreed_gold: null, price_evidence: null }, accept).agreed_gold, 5, 'no acceptance at the stored price instead of his');
-    // the first answer's words correct its misread number; other money of his message does not (GPT-P1-01)
-    assert.equal(n({ ...accept, agreed_gold: 5, price_evidence: words('five gold') }, { ...accept, agreed_gold: 80 }).agreed_gold, 5, 'his words correct a misread number');
-    assert.equal(n({ ...accept, agreed_gold: 8, price_evidence: words('eight gold') }, { ...accept, agreed_gold: 80 }).agreed_gold, 5, 'other words do not');
-    assert.ok(n({ ...accept, lines: ['l1', 'l2'] }, accept).unclear, 'no further lines (asked, GPT-P1-01)');
-    const pay = { seq: 1, type: 'pay', to: 'npc.a', amount_gold: 5, for: 'x', money: { quote: 'five gold' }, recipient_quote: null, quote: 'q' };
-    assert.equal(n({ ...pay, amount_gold: 20, money: null }, pay).amount_gold, 5, 'no higher payment');
-    assert.equal(n({ ...pay, amount_gold: null, money: null }, pay).amount_gold, 5);
-    // a step the first answer lacks gets no consent at any price; an unreadable first answer holds nothing
-    assert.equal(interpret.narrowConsent([{ ...buy, seq: 2, what: 'cheese', any_price: true, max_gold: null }], first([buy, { ...buy, seq: 3 }]), message)[0].any_price, false);
-    assert.equal(interpret.narrowConsent([{ ...buy, max_gold: 8, price_evidence: null }], 'no json', message)[0].max_gold, 8);
-    // nothing else is touched
-    const go = { seq: 2, type: 'go', to: { scene: 'a table' }, quote: 'q' };
-    assert.equal(interpret.narrowConsent([go], first([go]), message)[0], go);
-});
+
+// Handel Stufe 3: Test "narrowConsent: a repair may narrow his consent or correct it to his own words, never widen it" entfernt – narrowConsent (Reparatur-Einengung von max_gold/min_gold/agreed_gold/amount_gold) entfiel mit cmd-2.0: der Preis kommt aus dem BOOK, seine Worte prüft consentOf Z6
 
 // ------------------------------------------------------------------------------------------------ (b) fees
 const K0 = original('K0-24042');
 const CLERK = 'npc.glassmere_guild_clerk';
 const REGISTER = { seq: 1, type: 'guild.register', quote: 'register with the Guild' };
-const PAY = (amount, money, recipient, quote) => ({ seq: 2, type: 'pay', to: CLERK, amount_gold: amount, for: 'Guild registration',
-    money: { quote: money }, recipient_quote: recipient, quote });
+// Handel Stufe 3 (cmd-2.0): pay {to, gold, for}
+const PAY = (gold, to, quote) => ({ seq: 2, type: 'pay', to, gold, for: 'Guild registration', quote });
 
 test('K0-24042 E4 original: "I pay the clerk 20 gold to register" registers him with one fee, whoever the engine thinks the clerk is', async () => {
     const base = K0.before(4);
@@ -175,30 +125,28 @@ test('K3-24042 E4 original: "I register with the Guild and pay the 20 gold" – 
 
 test('a recipient he chose binds the fee: the clerk\'s assistant or the porter takes no Guild fee; asking or another amount pays nothing', async () => {
     const base = K0.before(4);
-    const cases = [
-        ['I pay 20 gold to the clerk\'s assistant to register with the Guild.', 'the clerk\'s assistant'],
-        ['I pay 20 gold to the assistant of the clerk to register with the Guild.', 'the assistant of the clerk'],
-        ['I pay the porter 20 gold to register with the Guild.', 'the porter'],
-    ];
-    for (const [text, recipient] of cases) {
-        const t = await playTurn(base, text, 'Nobody takes the coin.', { plan: [PLAN([REGISTER, PAY(20, '20 gold', recipient, text.slice(0, -1))])], extract: [quiet] });
-        assert.equal(membership(state(t.chat)), null, text);
-        assert.equal(coin(t.chat), coin(base), text);
-    }
+    // Handel Stufe 3 (cmd-2.0): pay {to, gold, for}; die Empfängerworte (recipient_quote) sind kein Vertragsfeld mehr – der
+    // Planner nennt eine PRESENT-Id. Die Fälle "the clerk's assistant" / "the porter" (niemand davon ist hier) sind damit
+    // ein Plan ohne Empfänger: nichts wird gezahlt.
+    const nobody = 'I pay 20 gold to the clerk\'s assistant to register with the Guild.';
+    const n = await playTurn(base, nobody, 'Nobody takes the coin.', { plan: [PLAN([REGISTER, PAY(20, null, nobody.slice(0, -1))])], extract: [quiet] });
+    assert.equal(membership(state(n.chat)), null);
+    assert.equal(coin(n.chat), coin(base));
     const ask = 'Should I pay the clerk 20 gold to register with the Guild?';
-    const q = await playTurn(base, ask, 'The clerk shrugs.', { plan: [PLAN([REGISTER, PAY(20, '20 gold', 'the clerk', ask.slice(0, -1))])], extract: [quiet] });
+    const q = await playTurn(base, ask, 'The clerk shrugs.', { plan: [PLAN([REGISTER, PAY(20, CLERK, ask.slice(0, -1))])], extract: [quiet] });
     assert.equal(membership(state(q.chat)), null);
     assert.equal(coin(q.chat), coin(base));
     const one = 'I pay the clerk 10 gold to register with the Guild.';
-    const o = await playTurn(base, one, 'He slides the coin back.', { plan: [PLAN([REGISTER, PAY(10, '10 gold', 'the clerk', one.slice(0, -1))])], extract: [quiet] });
+    const o = await playTurn(base, one, 'He slides the coin back.', { plan: [PLAN([REGISTER, PAY(10, CLERK, one.slice(0, -1))])], extract: [quiet] });
     assert.equal(membership(state(o.chat)), null);
     assert.equal(coin(o.chat), coin(base));
-    // the desk by a pronoun or as the one behind the counter takes it
+    // the desk by a pronoun takes it
     const her = 'I pay him 20 gold to register with the Guild.';
-    const h = await playTurn(base, her, 'He takes the coin and writes.', { plan: [PLAN([REGISTER, PAY(20, '20 gold', 'him', her.slice(0, -1))])], extract: [quiet] });
+    const h = await playTurn(base, her, 'He takes the coin and writes.', { plan: [PLAN([REGISTER, PAY(20, CLERK, her.slice(0, -1))])], extract: [quiet] });
     assert.ok(membership(state(h.chat)));
     assert.equal(coin(base) - coin(h.chat), 20);
 });
+
 
 test('a personal payment needs its payee as the head of his words, never as the owner of someone else', () => {
     const petch = [{ id: 'npc.petch', names: ['Petch'] }];

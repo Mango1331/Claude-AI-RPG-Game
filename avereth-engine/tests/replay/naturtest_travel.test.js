@@ -127,7 +127,7 @@ test('T6 M-51-T1 #19: the paid passage is the payment and his way (offer.accept 
     assert.equal(original.after.scene.at, original.before.scene.at);
     const r = await replayTurn(E, 'M-51-T1', 19, { answers: plan([ACCEPT19(), ROAD19]) });
     assert.deepEqual(r.errors, []);
-    assert.deepEqual(outcome(r).resolutions.map((x) => [x.type, x.status]), [['offer.accept', 'resolved'], ['go', 'resolved']]);
+    assert.deepEqual(outcome(r).resolutions.map((x) => [x.type, x.status]), [['trade', 'resolved'], ['go', 'resolved']]);
     assert.equal(r.before.entities.pc.sheet.gold - r.after.entities.pc.sheet.gold, 2, 'paid once');
     assert.equal(r.after.places[r.after.scene.at].name, 'the Ashbridge road');
     assert.deepEqual(travel(r), [T.go_min_same_settlement]);
@@ -138,7 +138,7 @@ test('T6 M-51-T1 #59: the poled ride back across the ford is paid and taken', as
         { seq: 1, type: 'offer.accept', offer: 'offer.t116.9', lines: ['l1'], qty: null, party_words: null, agreed_gold: 2, price_evidence: { basis: 'total', quote: 'pay him two gold for the poled ride back across the ford' }, quote: "I accept the net-mender's confirmed offer and pay him two gold" },
         { seq: 2, type: 'go', to: { new: 'the far side of the ford' }, needs: 1, quote: 'for the poled ride back across the ford with Tam, the kid' }]) });
     assert.deepEqual(r.errors, []);
-    assert.deepEqual(outcome(r).resolutions.map((x) => [x.type, x.status]), [['offer.accept', 'resolved'], ['go', 'resolved']]);
+    assert.deepEqual(outcome(r).resolutions.map((x) => [x.type, x.status]), [['trade', 'resolved'], ['go', 'resolved']]);
     assert.equal(r.before.entities.pc.sheet.gold - r.after.entities.pc.sheet.gold, 2);
     assert.equal(r.after.places[r.after.scene.at].name, 'the far side of the ford');
 });
@@ -148,7 +148,7 @@ test('T6 counter-cases: no valid payment, no way – too little coin refuses bot
     const chat = structuredClone(run.messages);
     chat[userIndex(run, 19) - 1].extra.avereth.events.push({ t: 'coin.changed', d: { id: 'pc', value: 1, delta: -27, why: 'test: a purse of one gold' } });
     const poor = await replayTurn(E, 'M-51-T1', 19, { reply: false, chat, answers: plan([ACCEPT19(), ROAD19]) });
-    assert.deepEqual(outcome(poor).resolutions.map((x) => [x.type, x.status, x.reason]), [['offer.accept', 'refused', 'not enough coin'], ['go', 'refused', 'needs step 1']]);
+    assert.deepEqual(outcome(poor).resolutions.map((x) => [x.type, x.status, x.reason]), [['trade', 'refused', 'not enough coin'], ['go', 'refused', 'needs step 1']]);
     assert.equal(poor.after.scene.at, poor.before.scene.at);
     assert.equal(poor.after.entities.pc.sheet.gold, 1);
     const text = 'I agree to the crossing and pay the forty gold to the ferryman, asking him to pole me up to the Ashbridge road.';

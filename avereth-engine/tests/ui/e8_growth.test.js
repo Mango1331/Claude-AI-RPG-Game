@@ -228,8 +228,9 @@ test('E8: a payment card of this turn and place is paid by exactly #pay <id> (as
     // the card as the engine opens it: his own words of a payment without a fixed sale (tests/v4/fix143_host.test.js)
     const chat = structuredClone(SC.s07_kampf.chat.slice(0, 25)), s = foldChat(chat).state;
     const seller = s.scene.present.find((id) => id !== 'pc' && s.entities[id]?.kind === 'npc' && s.entities[id]?.name);
-    const name = s.entities[seller].name, m = `I leave 5 gold on the counter for ${name}.`;
-    await planned(chat, { type: 'pay', to: seller, amount_gold: 5, for: null, money: { quote: '5 gold' }, recipient_quote: name }, m);
+    // Handel Stufe 3 (cmd-2.0): ein Geschenk mit genau einem Betrag zahlt sofort (HF4-A); die Karte entsteht aus einem Zweck
+    const name = s.entities[seller].name, m = `I leave 5 gold on the counter for ${name} for the stew.`;
+    await planned(chat, { type: 'pay', to: seller, gold: 5, for: 'the stew' }, m);
     chat.push({ mes: `${name} looks at the coins.`, is_user: false, is_system: false, extra: {} });
     const i = chat.length - 1;
     if (processReplyAny(chat, i, content, {})?.extract) await runExtraction(chat, i, content, scripted([{ purpose: 'extract', content: JSON.stringify({ scene: 'here', expected: {}, deltas: [], memory: null }) }]));

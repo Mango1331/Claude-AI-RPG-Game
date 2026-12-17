@@ -164,7 +164,7 @@ test('K1-01: abhängiger Kauf, persönliche Zahlung, Annahme, Aufnahme am Ziel b
             { type: 'quest.accept', quest: other.id, quote: 'take the next boar contract' },
             { type: 'take', object: { new: 'spare slip' }, qty: null, quote: 'pick up a spare slip from the desk' });
         const res = resolutions(g);
-        assert.deepEqual(res.map((x) => x.slice(1, 3)), [['give', 'resolved'], ['go', 'authorized'], ['pay', 'refused'], ['buy', 'refused'], ['quest.accept', 'refused'], ['take', 'refused']]);
+        assert.deepEqual(res.map((x) => x.slice(1, 3)), [['give', 'resolved'], ['go', 'authorized'], ['pay', 'refused'], ['trade', 'refused'], ['quest.accept', 'refused'], ['take', 'refused']]);
         assert.ok(res.slice(2).every((x) => x[3] === 'way conditional'), JSON.stringify(res));
         assert.equal(g.state().objects[spare.id]?.holder?.entity, odo, 'his own hand-over before the way is booked');
         assert.equal(gold(g), coin, 'no coin moved');
@@ -361,7 +361,7 @@ test('K1-02: Kauf bleibt offen (kein Preis in der Antwort) und zu wenig Gold –
         const room = Object.values(g.state().offers).find((o) => o.status === 'open' && o.lines.some((l) => /guest room/.test(l.what)));
         const before = clock(g);
         await act(g, 'I take the guest room and sleep until morning.', { type: 'offer.accept', offer: room.id, lines: [room.lines[0].id], qty: null, quote: 'I take the guest room' }, SLEEPS({ needs: 1 }));
-        assert.deepEqual(resolutions(g).map((x) => [x[1], x[2]]), [['offer.accept', 'refused'], ['activity', 'refused']]);
+        assert.deepEqual(resolutions(g).map((x) => [x[1], x[2]]), [['trade', 'refused'], ['activity', 'refused']]);
         assert.equal(clock(g), before);
         await answer(g, 'He cannot pay for it.');
         assert.deepEqual(lodging(g), []);
@@ -380,7 +380,7 @@ test('K1-02: Kauf am Ziel nach gekoppeltem Weg – die Verkäuferin ist erst in 
         await act(g, 'I go back to the Guild hall, pay up to 4 gold for the bed in the dormitory and sleep until morning.', GO(HALL, 'I go back to the Guild hall'),
             { type: 'buy', what: 'bed in the Guild dormitory', from: null, qty: null, max_gold: 4, any_price: false, price_evidence: { basis: 'total', quote: '4 gold' }, quote: 'pay up to 4 gold for the bed in the dormitory' },
             SLEEPS({ needs: 2 }));
-        assert.deepEqual(resolutions(g).map((x) => [x[1], x[2]]), [['go', 'authorized'], ['buy', 'conditional'], ['activity', 'refused']]);
+        assert.deepEqual(resolutions(g).map((x) => [x[1], x[2]]), [['go', 'authorized'], ['trade', 'conditional'], ['activity', 'refused']]);
         assert.equal(g.state().scene.at, HALL, 'the coupled way arrived');
         assert.equal(gold(g), coin);
         assert.ok(clock(g) - minute <= 60, 'no night');
@@ -402,7 +402,7 @@ test('K1-02: Zahlung, Weg und Schlaf bei erfüllten Bedingungen – bezahlt, ang
         const coin = gold(g);
         await say(g, 'I pay for the bed, go up to the dormitory and sleep until morning.', { type: 'offer.accept', offer: bed.id, lines: [bed.lines[0].id], qty: null, quote: 'I pay for the bed' },
             GO(dorm, 'go up to the dormitory'), SLEEPS({ needs: 1 }));
-        assert.deepEqual(resolutions(g).map((x) => [x[1], x[2]]), [['offer.accept', 'resolved'], ['go', 'authorized'], ['activity', 'resolved']]);
+        assert.deepEqual(resolutions(g).map((x) => [x[1], x[2]]), [['trade', 'resolved'], ['go', 'authorized'], ['activity', 'resolved']]);
         assert.equal(gold(g), coin - 4);
         assert.equal(g.state().scene.at, dorm, 'the way up arrived before the night');
         const woke = clock(g);
@@ -438,7 +438,7 @@ test('K1-02: Schlaf ohne needs neben einem offenen Kauf am Ziel bleibt unabhäng
         await only(g, ['plan'], () => say(g, 'I go back to the Guild hall and try to buy a hammock for up to 1 gold; either way I sleep by the fire in the yard until morning.', GO(HALL, 'I go back to the Guild hall'),
             { type: 'buy', what: 'a hammock', from: null, qty: null, max_gold: 1, any_price: false, price_evidence: { basis: 'total', quote: '1 gold' }, quote: 'try to buy a hammock for up to 1 gold' },
             SLEEPS({ quote: 'I sleep by the fire in the yard until morning' })));
-        assert.deepEqual(resolutions(g).map((x) => [x[1], x[2]]), [['go', 'authorized'], ['buy', 'conditional'], ['activity', 'resolved']]);
+        assert.deepEqual(resolutions(g).map((x) => [x[1], x[2]]), [['go', 'authorized'], ['trade', 'conditional'], ['activity', 'resolved']]);
         assert.equal(g.state().scene.at, HALL, 'arrived before the night');
         assert.equal(clock(g) % 1440, content.rules.time.until.morning);
         assert.equal(gold(g), coin);

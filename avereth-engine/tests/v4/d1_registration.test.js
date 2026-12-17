@@ -108,22 +108,25 @@ test('D1 the fee named only in the clerk\'s words (the reported fee line the fir
     assert.equal(member(g), 1); assert.equal(gold(g), coin - 20);
 });
 
-test('D1 protective cases: no registration and no coin moved for a question, a condition, a later time, an unnamed fee, another amount, another payee, too little coin', async () => {
+test('D1 protective cases: no registration and no coin moved for a question, another amount, a wish without his yes, too little coin', async () => {
+    // Handel Stufe 3: the planner names the BOOK's registration line (trade, as the measured planner does: S3P U205#9) or the
+    // step guild.register; the engine tags a question (Z4) and another sum (Z6) and leaves a wish to register as its card. A
+    // later time, a condition and another payee are the planner's (no trade; cmd-2.0), no longer word rules of the engine
+    const LINE = (quote, more = {}) => ({ type: 'trade', line: 'offer.registration/l1', with: null, what: 'Guild registration fee', side: 'buy', qty: null, alt: [], limit: null, quote, ...more });
     const cases = [
-        ['Twenty gold? That\'s steep. I\'ll think about it.', [FEE(null, 'Twenty gold', 'Twenty gold? That\'s steep')], true],
-        ['If it\'s twenty gold, deal. First tell me what the rolls bind me to.', [FEE(null, 'twenty gold', 'If it\'s twenty gold, deal')], true],
-        ['I\'ll pay the twenty gold tomorrow, register me then.', [REGISTER('register me then'), FEE(null, 'twenty gold', 'I\'ll pay the twenty gold tomorrow')], true],
-        ['Register me, I pay the fee.', [REGISTER('Register me'), FEE(null, null, 'I pay the fee', { amount_gold: null })], true],
-        ['Fifteen gold — done. Register me.', [REGISTER('Register me'), FEE(null, 'Fifteen gold', 'Fifteen gold — done', { amount_gold: 15 })], false],
-        ['Twenty gold — done, but only to the guildmaster himself. Register me.', [REGISTER('Register me'), FEE(null, 'Twenty gold', 'Twenty gold — done, but only to the guildmaster himself', { recipient_quote: 'the guildmaster himself' })], false],
+        ['Twenty gold for the registration?', [LINE('Twenty gold for the registration?')]],
+        ['Fifteen gold — done. Register me.', [LINE('Fifteen gold — done', { limit: 15 })]],
+        ['Register me.', [REGISTER('Register me')]],
     ];
-    for (const [text, plan, card] of cases) {
-        const { g, clerk } = await atDesk();
+    for (const [text, plan] of cases) {
+        const { g } = await atDesk();
+        await act(g, 'I am here to register.', REGISTER('I am here to register'));
+        await answer(g, 'Maren names the fee: twenty gold, once.');
         const coin = gold(g);
-        await say(g, text, ...plan.map((c) => (c.type === 'pay' ? { ...c, to: clerk } : c)));
+        await say(g, text, ...plan);
         assert.equal(member(g), 0, text);
         assert.equal(gold(g), coin, text);
-        if (card) assert.equal(cards(g).length, 1, `${text}: the registration card`);
+        assert.equal((g.state().decisions || []).filter((d) => d.kind === 'payment' && d.state === 'needs_confirmation').length, 1, `${text}: one card`);
     }
     const { g, clerk } = await atDesk('Maren: "Registration is twenty gold, once."');
     await act(g, 'Register me.', REGISTER('Register me'));

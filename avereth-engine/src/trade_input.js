@@ -114,7 +114,11 @@ export function bookOf(s, content) {
                 key: null, src: o.stock ? 'engine' : 'captured', stock: null, terms: o.terms ?? 'firm', origin, canon: false, gate: false, lot: true });
             return;
         }
+        // GELD-03 (M3-R-32053 #37): eine bezahlte, noch geschuldete Leistung (das Frühstück zum Bett) ist keine Kaufzeile,
+        // solange sie geschuldet ist – sie steht in PAID HERE; eine bezahlte Behandlung ist ihre eigene Zeile (claim, unten)
+        const owed = o.bid || !o.seller ? [] : paidServices(s, o.seller).filter((x) => x.offer === o.id && !(x.service === 'healing' && x.id && x.patient));
         for (const l of o.lines || []) {
+            if (owed.some((x) => x.line.id === l.id)) continue;
             const qty = l.qty ?? 1;
             const left = Math.max(0, qty - (l.sold || 0));
             const price = Number.isInteger(l.price_gold) ? l.price_gold : o.bid && o.lines.length === 1 ? o.price_gold : null;

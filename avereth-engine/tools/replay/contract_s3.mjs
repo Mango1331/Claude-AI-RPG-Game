@@ -54,6 +54,7 @@ function translate(c, book, state, content, all) {
 }
 function translateWith(c, book, state, content, all) {
     if (!c || typeof c !== 'object') return [c];
+    const person = (p) => (typeof p === 'string' && state?.entities?.[p] ? p : null);
     if (c.type === 'pay' && !('gold' in c)) {
         const other = typeof c.money?.quote === 'string' && goldEvidence(c.money.quote).sums.some((x) => x.other);
         // der neue Planner schreibt den Betrag seiner Worte (money.quote), nicht den Betrag, den der alte Plan daneben setzte
@@ -108,6 +109,10 @@ function translateWith(c, book, state, content, all) {
         const rows = book.filter((r) => r.offer === c.offer);
         const lot = rows.find((r) => r.lot);
         const limit = num(c.agreed_gold);
+        // die gewählten Zeilen stehen nicht (mehr) im BOOK (bezahlt und noch geschuldet, GELD-03): eine Anfrage nach ihnen
+        const named = Array.isArray(c.lines) && c.lines.length ? (state?.offers?.[c.offer]?.lines || []).filter((l) => c.lines.includes(l.id)) : [];
+        if (!lot && named.length && !rows.some((r) => c.lines.includes(r.line)))
+            return [trade(c, { with: person(state?.offers?.[c.offer]?.seller), what: named.map((l) => l.what).join(', '), qty, limit })];
         if (!rows.length) return [trade(c, { line: typeof c.offer === 'string' ? c.offer : null, qty, limit })];
         const side = rows[0].side, party = rows[0].party;
         if (lot) {

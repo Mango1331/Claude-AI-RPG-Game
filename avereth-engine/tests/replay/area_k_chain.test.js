@@ -65,6 +65,8 @@ test('K1-07: no quest is paid twice over a pair, and the totals over all pairs a
     for (const [id, pair] of Object.entries(EXPECT.paare)) if (pair.verschiebung) assert.deepEqual(now[id].antwort.lohn, [], `${id}: the reply books again`);
     const totals = totalsOf(Object.values(now).flatMap((x) => [x.spieler, x.antwort]));
     // (ADAPTED, DESK-02: b17-mage#199 above, one more completion and payout of the contract #211 pays in its own pair)
-    assert.deepEqual(totals, { ...EXPECT.summen, abschluesse: 29, auszahlungen: 29, gold: 3415, xp: 18950 });
+    // (ADAPTED, Handel Stufe 3 HF4-A: b19-warrior#157 "I pay Hessa the 3 gold" – a pay with no purpose is given now, no
+    // payment card any more: one payment of 3 gold more, no quest payout changes)
+    assert.deepEqual(totals, { ...EXPECT.summen, abschluesse: 29, auszahlungen: 30, gold: 3412, xp: 18950 });
     assert.deepEqual(EXPECT.summen, { abschluesse: 28, auszahlungen: 28, gold: 3115, xp: 16925, ready: 6 });
 });

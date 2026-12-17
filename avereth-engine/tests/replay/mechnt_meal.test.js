@@ -41,7 +41,9 @@ test('GELD-03 M3-R-32053 #37: the paid breakfast told again in other words is no
     assert.ok(!all.some((e) => e.t === 'transaction.completed'));
     assert.ok(!all.some((e) => e.t === 'offer.created' && e.d.offer.seller === INN), 'until GELD-03: offer.t74.4 "pottage and toasted yesterday\'s bread", 1 gold');
     assert.ok(!all.some((e) => e.t === 'offer.closed' && e.d.status === 'repriced'), 'until GELD-03: the paid position was priced anew');
-    assert.match(actions(t37)[0], /^1\. CANNOT BUY null — nothing of bread and pottage in the morning is left on offer\./, 'the served line bought once is not bought again by itself (trade.js pickLines)');
+    // Handel Stufe 3: the breakfast paid and still owed is no BOOK line (trade_input.js bookOf, GELD-03); the old plan's
+    // acceptance of it is only a request, nothing is bought again
+    assert.match(actions(t37)[0], /^1\. WANTS TO BUY — bread and pottage in the morning; no open line here sells it, so no price is agreed\./, 'the served line bought once is not bought again by itself');
 });
 
 test('GELD-03 M3-R-32053 #38: "the breakfast I paid for" in the morning books nothing (until GELD-03: −1 gold, a second breakfast)', () => {

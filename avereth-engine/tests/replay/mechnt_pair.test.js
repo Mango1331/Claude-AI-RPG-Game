@@ -19,18 +19,20 @@ const BESS = 'npc.bess_carrow';
 const gold = (s) => s.entities.pc.sheet.gold;
 const offers = (r) => r.replyEvents.filter((e) => e.t === 'offer.created' && e.d.offer.seller === BESS).map((e) => e.d.offer);
 
-test('PAIR-01 M4-A-31002 #13: the pair total that takes in the cider he bought in this message is not offered or booked; only the cider is paid (until PAIR-01: 6 gold, the cider twice)', async () => {
+// Handel Stufe 3: his "that's five gold the pair" is no price of the cider (Z6): a price tag for the cider, the stew a
+// request – nothing is paid in his message, so Bess's pair at 5 gold takes in nothing he bought and is her offer; the
+// cider is never paid twice (until PAIR-01: 6 gold, the cider twice)
+test('PAIR-01 M4-A-31002 #13: the pair total he names is no price of the cider: nothing is paid twice or at all; Bess\'s pair at 5 gold is her offer', async () => {
     const r = await replayTurn(E, A02, 13, { reply: true });
     assert.deepEqual(r.errors, []);
     assert.equal(gold(r.before), 20);
-    assert.equal(gold(r.after), 19, 'the cider, 1 gold');
-    const paid = [...r.events, ...r.replyEvents].filter((e) => e.t === 'transaction.completed').map((e) => [e.d.offer, e.d.lines, e.d.gold]);
-    assert.deepEqual(paid, [['offer.t24.3', ['l3'], 1]]);
-    assert.deepEqual(offers(r), [], 'until PAIR-01: offer.t26.4 "mutton stew with barley, the pair with the cider", 5 gold');
-    const said = JSON.stringify(r.chat.at(-1).extra || {});
-    assert.match(said, /NOT OFFERED — mutton stew with barley, the pair with the cider for 5 gold takes in cider from the valley, the mug, which he bought from Bess Carrow in this message and paid already/);
-    assert.ok(r.after.decisions.every((d) => d.id !== 'dec.t13.1'), 'the order lapses with the turn, unbooked');
+    assert.equal(gold(r.after), 20, 'nothing paid');
+    const paid = [...r.events, ...r.replyEvents].filter((e) => e.t === 'transaction.completed');
+    assert.deepEqual(paid, []);
+    assert.deepEqual(offers(r).map((o) => o.lines.map((l) => [l.what, l.price_gold])), [[['mutton stew with barley, the pair with the cider', 5]]]);
+    assert.ok(r.after.decisions.every((d) => d.id !== 'dec.t13.2'), 'the request lapses with the turn, unbooked');
 });
+
 
 test('PAIR-01 guard: a price list in a message that bought nothing (#12: porridge, small beer, cider) is offered as before', async () => {
     const r = await replayTurn(E, A02, 12, { reply: true });

@@ -53,7 +53,8 @@ test('Nutzertest N1-TX-41004-T1 #6 (D3): his order asked "that\'s 6 gold, right?
     assert.equal(cards.length, 1);
     assert.deepEqual({ route: cards[0].route, amount: cards[0].amount_gold, picks: cards[0].picks.map((p) => [p.line, p.units, p.gold]) },
         { route: 'offer', amount: 6, picks: [['l3', 1, 2], ['l5', 1, 4]] });
-    assert.match(actions(t), /NOT PAID YET — .*Flint and tinder kit.*Road rations.*6 gold: yes, that is the open offer's price\. Confirmation card dec\.pay\.t6\.1/);
+    // (Handel Stufe 3: the question is Z4 – a price tag card at the engine's price for exactly his lines, consentOf)
+    assert.match(actions(t), /NOT TRADED YET — his words ask about .*Price tag card dec\.pay\.t6\.1: buy Flint and tinder kit \(2 gold\); Road rations, day's worth \(4 gold\) from the storekeeper for 6 gold/);
     assert.doesNotMatch(actions(t), /choose none of them|CLARIFY/);
     assert.equal(bought([...t.events, ...t.replyEvents]).length, 0);
     assert.equal(gold(t.after), gold(t.before), 'no coin moved');
@@ -84,19 +85,16 @@ test('Nutzertest #6 then #7 (his order again without the question): bought once;
 });
 
 test('Nutzertest N2-10 protections: another price, no lines, or a question in several sentences: no purchase; only lines at their exact price make a card', async () => {
-    // his price is not the offer's (he says 5, the lines cost 6): no card, the question's refusal as before
+    // his price is not the offer's (he says 5, the lines cost 6): nothing bought; the card is the price tag at the engine's
+    // price 6, never at his 5 (Handel Stufe 3, consentOf Z4/Z6)
     const said = t6message().replace('6 gold', '5 gold');
     const five = await replayTurn(E, variant('five', { message: said, plan: (c) => c.replaceAll('6 gold', '5 gold').replace('"agreed_gold": 6', '"agreed_gold": 5') }), 6, { reply: false });
     assert.deepEqual(five.errors, []);
-    assert.equal(opened(five.events).length, 0);
-    assert.match(actions(five), /NOT AGREED — a price or availability question does not accept an offer/);
+    assert.deepEqual(opened(five.events).map((c) => c.amount_gold), [6]);
+    assert.match(actions(five), /NOT TRADED YET — /);
     assert.equal(bought(five.events).length, 0);
-    // no lines: the planner's check stands as before N2 (its repair, then the question about the lines); nothing booked, no card
-    const open = await replayTurn(E, variant('nolines', { plan: (c) => c.replace('"lines": ["l3", "l5"]', '"lines": null') }), 6, { reply: false });
-    assert.equal(E.host.rec(open.chat[open.index]).plan.repaired, true);
-    assert.equal(opened(open.events).length, 0);
-    assert.equal(bought(open.events).length, 0);
-    assert.equal(gold(E.host.foldChat(open.chat).state), gold(open.before));
+    // (Handel Stufe 3: the old plan without lines – the planner's repair and its question – is gone with cmd-2.0: trade
+    // names a BOOK line or none)
     // a question in two sentences, which trade.js's one-sentence question test does not see: still a card, never bought
     const words = 'The flint and tinder kit and the road rations? That\'s 6 gold, right?';
     const two = await replayTurn(E, variant('two', { message: words, plan: (c) => c.replace(/"quote": "I'll take a flint[^"]*right\?"/, `"quote": ${JSON.stringify(words)}`) }), 6, { reply: false });

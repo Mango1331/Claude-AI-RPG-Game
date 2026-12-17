@@ -244,6 +244,14 @@ const unitAsk = (verb, what, quote) => ({ status: 'clarify', reason: 'limit per 
  * "#pay <id>" pays it (src/v4/native_pay.js). The card lasts until his next acting message or a change of place
  * (resolveCommands); a new card for the same payee replaces the open one, cards for other people stay open.
  */
+/**
+ * Handel Stufe 1.8 (GPT-Korrektur 3, NSC-Autonomie): a step that opened a payment card asks the reply's extractor whether
+ * the payee or seller refused (answer type "card", optional: an answer left out is no incomplete takeover). A refusal
+ * closes the card in that reply: no button stays that could pay against the other side's will (world.js refusedCards).
+ */
+function cardAnswer(ctx, c) {
+    if (c.seq !== undefined && c.seq !== null && !ctx.expectedKeys[String(c.seq)]) ctx.expectedKeys[String(c.seq)] = 'card';
+}
 function paymentProposal(s, content, c, ctx, emit, ev = null) {
     if (!present(s, c.to)) return { status: 'refused', reason: 'nobody to pay', line: 'CANNOT PAY — the one he means to pay is not here.' };
     // Build .144 (plan §6.2): a card needs the complete amount in his own words; a number of the model alone (no money
@@ -283,6 +291,7 @@ function paymentProposal(s, content, c, ctx, emit, ev = null) {
     // checks it before the coin (src/v4/domain.js)
     const source = { message: env(ctx).msg ?? null, seq: c.seq, input_hash: hash32(String(env(ctx).text ?? c.quote ?? '')) };
     emit({ t: 'decision.opened', d: { decision: { id, kind: 'payment', state: 'needs_confirmation', route: 'free', seller: c.to, at: s.scene.at, amount_gold: c.amount_gold, what: c.for || 'a payment', turn: s.turn, source } } });
+    cardAnswer(ctx, c);
     const after = coin - c.amount_gold;
     return {
         status: 'pending', reason: 'payment_unconfirmed',
@@ -326,6 +335,7 @@ function purchaseCard(s, content, c, ctx, emit, ev) {
     const source = { message: env(ctx).msg ?? null, seq: c.seq, input_hash: hash32(String(env(ctx).text ?? c.quote ?? '')) };
     emit({ t: 'decision.opened', d: { decision: { id, kind: 'payment', state: 'needs_confirmation', route: 'offer', seller: c.to, at: s.scene.at, amount_gold: c.amount_gold, what,
         picks: picks.map(({ offer, line, units, gold }) => ({ offer, line, units, gold })), turn: s.turn, source } } });
+    cardAnswer(ctx, c);
     const after = coin - c.amount_gold;
     return {
         status: 'pending', reason: 'payment_unconfirmed',
@@ -357,6 +367,7 @@ function questionCard(s, content, c, o, ctx, emit) {
     const source = { message: env(ctx).msg ?? null, seq: c.seq, input_hash: hash32(String(env(ctx).text ?? c.quote ?? '')) };
     emit({ t: 'decision.opened', d: { decision: { id, kind: 'payment', state: 'needs_confirmation', route: 'offer', seller: o.seller, at: s.scene.at, amount_gold: c.agreed_gold, what,
         picks: picked.picks.map((p) => ({ offer: o.id, line: p.line.id, units: p.units, gold: p.gold })), turn: s.turn, source } } });
+    cardAnswer(ctx, c);
     const after = coin - c.agreed_gold;
     return {
         status: 'pending', reason: 'payment_unconfirmed',
@@ -384,6 +395,7 @@ function priceTagCard(s, content, c, o, ctx, emit, z3) {
     const source = { message: env(ctx).msg ?? null, seq: c.seq, input_hash: hash32(String(env(ctx).text ?? c.quote ?? '')) };
     emit({ t: 'decision.opened', d: { decision: { id, kind: 'payment', state: 'needs_confirmation', route: 'offer', seller: o.seller, at: s.scene.at, amount_gold: sel.gold, what,
         picks: sel.picks.map((p) => ({ offer: o.id, line: p.line.id, units: p.units, gold: p.gold })), turn: s.turn, source } } });
+    cardAnswer(ctx, c);
     const after = coin - sel.gold;
     return {
         status: 'pending', reason: PRICE_TOLD,

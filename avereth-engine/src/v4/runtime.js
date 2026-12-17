@@ -50,7 +50,7 @@ import { readTurn, irRecord, interpretedActs, IR_VERSION } from '../ir.js';
 import { buildCatalog, extractorCatalog, guardContext } from './catalog.js';
 import { interpreterRequest, parseInterpretation, narrowConsent, INTERPRETER_VERSION } from './interpret.js';
 import { guardCommands } from './agency.js';
-import { COMPACT, extractorRequest, parseExtraction, EXTRACTOR_VERSION } from './extract.js';
+import { COMPACT, extractorRequest, parseExtraction, EXTRACTOR_VERSION, OPTIONAL_ANSWERS } from './extract.js';
 import { postBoard, BOARD_VERSION } from './guild.js';
 import { planBoard, familiesOf } from './quests/index.js';
 import { extractionFailedEvents } from './world.js';
@@ -1586,7 +1586,7 @@ function failedExtraction(chat, id, content, state, r, { hash, ms, error, hud, c
     const events = [...res.events.filter((_, i) => i !== summary), ...extractionFailedEvents(why, ms)];
     const corrections = [...res.corrections];
     const keys = state.last?.outcome?.expected_keys || {};
-    const open = Object.keys(keys).filter((k) => keys[k] !== 'go');
+    const open = Object.keys(keys).filter((k) => keys[k] !== 'go' && !OPTIONAL_ANSWERS.has(keys[k]));
     if (open.length) corrections.push(leftOpen(open));
     const view = display(msg, content, state, { ...res, events, incomplete }, hud);
     setRec(msg, {

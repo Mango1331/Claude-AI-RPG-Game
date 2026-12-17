@@ -68,6 +68,12 @@
         "taken_anyway": "true|false"
       }
     },
+    "card": {
+      "summary": "a payment card waits for this step (Alaric has not paid): did the payee or seller refuse the coin or the deal in this reply, by their own choice (refused true closes the card; nothing changed hands). This answer may be left out",
+      "shape": {
+        "refused": "true|false"
+      }
+    },
     "sell": {
       "summary": "did a buyer take it and pay, and how much",
       "shape": {

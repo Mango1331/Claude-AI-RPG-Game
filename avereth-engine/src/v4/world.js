@@ -3178,6 +3178,9 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                 takenByStep.set(String(k), id);
             }
         }
+        // Handel Stufe 1.8 (GPT-Korrektur 3, NSC-Autonomie): the payee or seller refused in this reply: the step's open card
+        // closes now, no button stays that could pay against that choice (commands.js cardAnswer)
+        if (type === 'card' && e.refused === true) refusedCard(k);
         if ((type === 'buy' || type === 'pay') && e.taken_anyway === true) overreach(type === 'buy' ? 'purchase' : 'payment', `the reply had Alaric ${type === 'buy' ? 'take or use what he had not bought' : 'pay'} although he had not agreed`);
         if ((type === 'buy' || type === 'pay') && e.priced === true) {
             for (const dec of s.decisions.filter((x) => x.seq === Number(k) && x.turn === s.turn && !x.priced)) emit({ t: 'decision.opened', d: { decision: { ...dec, priced: true } } });
@@ -4230,6 +4233,16 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         const coin = s.entities.pc.sheet.gold;
         emit(coinMove(s, { id: 'pc', delta: gold, why: `${from ? entityLabel(s, from) : d.from}: ${String(d.why || 'a gift').slice(0, 80)}`, base: coin }));
         emit({ t: 'transaction.completed', d: { to: 'pc', from: from || String(d.from), gold, at: s.scene.at, gift: { id: giftId, said: String(money.quote).slice(0, 300), why: String(d.why || 'a gift').slice(0, 120) } } });
+    }
+
+    /** Handel Stufe 1.8: close the open payment cards of step k of this turn that the other side refused in the reply. */
+    function refusedCard(k) {
+        for (const d of (s.decisions || []).filter((x) => x.kind === 'payment' && x.state === 'needs_confirmation' && x.turn === s.turn && String(x.source?.seq) === String(k))) {
+            emit({ t: 'decision.closed', d: { id: d.id, status: 'refused' } });
+            const line = `ZAHLUNG ABGELEHNT — ${entityLabel(s, d.seller)} nimmt ${d.amount_gold} Gold (${String(d.what).slice(0, 80)}) nicht an. Die Karte ist geschlossen; nichts hat den Besitzer gewechselt.`;
+            if (!system.includes(line)) system.push(line);
+            corrections.push(`PAYMENT REFUSED — ${entityLabel(s, d.seller)} refused ${d.amount_gold} gold (${String(d.what).slice(0, 80)}) in the last reply; that card is closed and nothing changed hands. Alaric may ask again.`);
+        }
     }
 
     /**

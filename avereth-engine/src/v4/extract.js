@@ -109,7 +109,11 @@ const EXPECTED_SHAPES = {
     buy: () => O({ priced: B(), taken_anyway: B() }),
     pay: () => O({ priced: B(), taken_anyway: B() }),
     sell: () => O({ sold: B(), price_gold: N(I(0)) }),
+    // Handel Stufe 1.8 (GPT-Korrektur 3): a step with an open payment card; an optional answer (OPTIONAL_ANSWERS)
+    card: () => O({ refused: N(B()) }),
 };
+/** Answer types a reply may leave out without leaving the takeover incomplete (commands.js cardAnswer). */
+export const OPTIONAL_ANSWERS = new Set(['card']);
 /** The schema of the answer line of an asked step of this command type. */
 export const expectedShape = (t) => (EXPECTED_SHAPES[t] || (() => O({ done: B() })))();
 
@@ -576,7 +580,7 @@ export function parseExtraction(text, vocab, ids = {}, expectedKeys = {}, { stat
             issues.push({ index: -1, seq: Number(k), why: `expected.${k}.priced is true, but no offer reports that price: if this reply has the seller name one binding total in coin for ${String(dec.what).slice(0, 60)}, report that offer (seller, lines with price_gold, said and pricing in the reply's own words); otherwise priced is false. Never make up an offer or a price` });
         }
     }
-    const want = Object.keys(expectedKeys || {});
+    const want = Object.keys(expectedKeys || {}).filter((k) => !OPTIONAL_ANSWERS.has(expectedKeys[k]));
     const missing = want.filter((k) => !expected[k]);
     const usable = usableLines.length + Object.keys(expected).length;
     const dropped = rejected.filter((x) => !x.unasked && !x.free_help).length;

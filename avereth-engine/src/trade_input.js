@@ -118,9 +118,10 @@ export function bookOf(s, content) {
         // solange sie geschuldet ist – sie steht in PAID HERE; eine bezahlte Behandlung ist ihre eigene Zeile (claim, unten)
         const owed = o.bid || !o.seller ? [] : paidServices(s, o.seller).filter((x) => x.offer === o.id && !(x.service === 'healing' && x.id && x.patient));
         for (const l of o.lines || []) {
-            if (owed.some((x) => x.line.id === l.id)) continue;
             const qty = l.qty ?? 1;
             const left = Math.max(0, qty - (l.sold || 0));
+            // nur eine ganz verkaufte Zeile; der Rest einer Mehrfachleistung (zwei von drei Lektionen) bleibt kaufbar (GPT-P2-03)
+            if (left === 0 && owed.some((x) => x.line.id === l.id)) continue;
             const price = Number.isInteger(l.price_gold) ? l.price_gold : o.bid && o.lines.length === 1 ? o.price_gold : null;
             rows.push({
                 ref: `${o.id}/${l.id}`, offer: o.id, line: l.id, party: o.seller ?? null, seller, side: o.bid ? 'sell' : 'buy',

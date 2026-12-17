@@ -120,7 +120,10 @@ function translateWith(c, book, state, content, all) {
             // Nachricht ist eine Anfrage nach diesem Teil
             const lines = state?.offers?.[c.offer]?.lines || [];
             const part = Array.isArray(c.lines) && c.lines.length ? lines.filter((l) => c.lines.includes(l.id)) : [];
-            if (part.length && part.length < lines.length) return [trade(c, { with: party, what: part.map((l) => l.what).join(', '), side, qty: null, limit })];
+            // Positionen ohne eigenen Preis sind kein Teil: ein Ein-Preis-Los ist unteilbar, die gewählte Zeile wählt das
+            // ganze Los wie in A0 (c665 trade 1-4, GPT-U30-01: die kopierten Zeilen-IDs des Planers sind keine Wahl)
+            if (part.length && part.length < lines.length && part.every((l) => Number.isSafeInteger(l.price_gold)))
+                return [trade(c, { with: party, what: part.map((l) => l.what).join(', '), side, qty: null, limit })];
             return [trade(c, { line: lot.ref, with: party, side, qty: null, limit })];
         }
         const picked = Array.isArray(c.lines) && c.lines.length ? c.lines.map((l) => rows.find((r) => r.line === l)).filter(Boolean) : [];

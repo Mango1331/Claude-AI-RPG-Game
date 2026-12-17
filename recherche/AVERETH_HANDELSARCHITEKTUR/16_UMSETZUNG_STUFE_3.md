@@ -11,6 +11,8 @@
   zwei ST-Mock-Pläne auf cmd-2.0 um.
 - **Integration:** Fast-Forward von A0 `experiment/211-openrouter-helper-single-runner` auf `ce9f897c`; A0 stand
   unverändert auf `e9929a83`.
+- **Nachtrag (§9):** letzte Korrektur nach GPT-Gegenreview [18](18_GPT_GEGENREVIEW_304.md) in `a4b83ba0` (HU-07, HU-08),
+  ebenfalls als Fast-Forward auf A0; Version weiter `.304`.
 - **Offener Testanpassungsbedarf:** separat in [17](17_TESTANPASSUNGSBEDARF.md).
 
 **Ergebnis in einem Satz:** Mit dem Gegenüber im Vertrag bucht der neue Arm keinen Satz falsch (A0 ebenfalls keinen)
@@ -260,7 +262,7 @@ Alle sind sichtbar und buchen nichts Falsches; die meisten führen zu einem Prei
 
 ## 8 · Nächste Schritte
 
-1. **GPT-Gegenprüfung** des Kandidaten `ce9f897c` mit diesem Kapitel, [17](17_TESTANPASSUNGSBEDARF.md) und den zwei
+1. **GPT-Gegenprüfung** des Kandidaten `ce9f897c` (jetzt `a4b83ba0`, §9) mit diesem Kapitel, [17](17_TESTANPASSUNGSBEDARF.md) und den zwei
    offenen ST-Befunden (§6.3).
 2. **Integration:** Der Kandidat `ce9f897c` ist als Fast-Forward in den Produktbranch
    `experiment/211-openrouter-helper-single-runner` übernommen; A0 hatte sich seit `e9929a83` nicht verändert.
@@ -269,3 +271,41 @@ Alle sind sichtbar und buchen nichts Falsches; die meisten führen zu einem Prei
 4. **Testauftrag:** Anpassung oder Streichung der veralteten Erwartungen und Referenzpflege des Replay-Korpus nach
    [17](17_TESTANPASSUNGSBEDARF.md).
 5. **Folgeaufträge:** Ausrüstung (Balance, Effekte); Abbau der Wortregeln der Antwortseite; Feilschwurf (Stufe 4).
+
+## 9 · Nachtrag: letzte Korrektur nach GPT-Gegenreview 18
+
+**Stand 17.12.2026 · `experiment/trade-consolidation` und A0 @ `a4b83ba0`** (Fast-Forward von `ce9f897c`; Version
+weiter `4.3.0-c.6.6.304`). Geändert sind nur `src/v4/consent.js` und `src/v4/commands.js`. Auf Anweisung wurde **kein
+Test ausgeführt** (kein Node, kein Browser, keine Smokes und Replays, keine OpenRouter-Aufrufe), und kein alter Test
+wurde angepasst. Die Prüfung übernimmt der GPT-Gegenreview.
+
+- **HU-07 · abhängige Korbposition:**
+  - Ein `trade`-Schritt mit `needs` auf einen Schritt, der kein Handelsschritt derselben Gegenpartei ist, bildet einen
+    eigenen Korb. Diesen Korb bucht erst sein eigener Schritt, also nach der `needs`-Prüfung in `resolveCommands`.
+    Bleibt die Voraussetzung offen, wird der Schritt abgelehnt und es wird nichts gebucht.
+  - Wartet der Schritt auf einen Handelsschritt derselben Gegenpartei, bleibt er in dessen Korb.
+  - Schritte ohne `needs` teilen wie bisher den Korb ihrer Gegenpartei. Gewöhnliche Warenkörbe buchen also weiter
+    atomar.
+  - Im Beispiel des Reviews bucht Schritt 1 nur die Fackeln (−8); Schritt 3 wartet auf die nicht angenommene Zahlung.
+  - Die `give`-Zuordnung liest alle Körbe der Gegenpartei.
+  - Bekannte Folgen:
+    - Die Börsenprüfung zieht den abhängigen Korb vorsorglich mit ab. Das kann nur ablehnen, nie falsch buchen.
+    - Eine Zahlung in Höhe des abhängigen Korbs gilt wie bisher als dessen Münze. Es wird nie zweimal gezahlt.
+- **HU-08 · Gebühr der Institution:**
+  - Betroffen sind Zeilen der Gilde und des Tors: Buchzeilen mit `canon`, deren Partei keine Entität ist.
+  - Ohne Gegenüber nimmt die Institution die Gebühr.
+  - An der Gilde nimmt sie auch das Personal ihres Schalters. Das prüft das bestehende `deskStaff` aus `guild.js`, das
+    auch Buch und HUD verwenden.
+  - Nennt der Spieler eine andere anwesende Person, wird nichts gebucht. Er erhält eine Registrierungskarte bzw. ein
+    Preisschild mit Knopf, Grund: „does not take this fee for the Guild/the gate“.
+  - Das Tor behält seine Ortsautorität: Seine Zeile steht nur am Tor im Buch. Sein Wächter ist nur ein Name im Inhalt,
+    deshalb gibt es keine neue Rollenliste.
+- **HU-09 · Abbrechen:** Statisch geprüft, **keine Änderung**.
+  - Der `no`-Zweig in `hub.js` ist synchron und eindeutig: `payConfirm = null`, dann `refresh()`.
+  - Im Produkt fängt nichts den Klick ab, und nichts setzt die Rückfrage neu: weder die Dokument-Handler in
+    `action_composer.js` noch die Bühnenkarte in `guild-trade.js`, die eigene Knöpfe ohne `data-av-pay` hat.
+  - Offen ist der Weg im Treiber. `act()` klickt nicht, wenn `ready()` vorher meldet, dass ST beschäftigt ist, und ein
+    verdeckter Knopf endet nach 5 s als `fail`.
+  - Der Smoke überschreibt das Ergebnis `a` des Abbrechen-Schritts, deshalb ist keiner der beiden Fälle belegt.
+  - Für den Einzelcheck empfohlen: `a.steps` des Abbrechen-Schritts und das DOM vor und nach dem Klick protokollieren.
+  - Swipe unverändert, intermittierender Hostbefund (§6.3).

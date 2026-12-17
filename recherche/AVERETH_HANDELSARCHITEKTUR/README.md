@@ -31,7 +31,7 @@ Empfehlungen waren Vorschläge für die **GPT-Gegenprüfung** und die **Entschei
 
 ## Nächster persönlicher Usertest
 
-**Stand:** A0 `experiment/211-openrouter-helper-single-runner` @ `ce9f897c`, Engine `4.3.0-c.6.6.304`.
+**Stand:** A0 `experiment/211-openrouter-helper-single-runner` @ `a4b83ba0`, Engine `4.3.0-c.6.6.304` (HU-07/08 nach [18](18_GPT_GEGENREVIEW_304.md), [16 §9](16_UMSETZUNG_STUFE_3.md#9--nachtrag-letzte-korrektur-nach-gpt-gegenreview-18)).
 Patchnote im Produkt: `avereth-engine/docs/BUILD_304_HANDEL.md`.
 Den Test erst nach der GPT-Gegenprüfung von Kapitel 16 durchführen.
 
@@ -196,8 +196,8 @@ Die Pflichtteile 1–9 des Auftrags entsprechen den Kapiteln 01–09.
 | `experiment/211-openrouter-helper-single-runner` @ `c5ba68ec` (.301) | Produktbasis der Untersuchung und des Experiments |
 | `experiment/211-openrouter-helper-single-runner` @ `8a79798b` (.302) | Produktstand zur Zeit des Berichts; Handel unverändert |
 | `experiment/trade-architecture` @ `e3399c5f` | Prototyp `src/v5x`, Stufe 0, Tests `tests/v5x` (146/146), Werkzeuge `tools/v5x`, Dokumente `docs/v5x` |
-| `experiment/trade-consolidation` @ `ce9f897c` | Stufen 0–3 auf der Kampfregie .303 (`91cd56d1`), Build `.304`, Vergleichswerkzeug `tools/trade_compare`; als Fast-Forward in den Produktbranch übernommen |
-| `experiment/211-openrouter-helper-single-runner` @ `ce9f897c` (.304) | aktueller Produktstand mit Handel Stufe 3 |
+| `experiment/trade-consolidation` @ `a4b83ba0` | Stufen 0–3 auf der Kampfregie .303 (`91cd56d1`), Build `.304`, Vergleichswerkzeug `tools/trade_compare`; als Fast-Forward in den Produktbranch übernommen |
+| `experiment/211-openrouter-helper-single-runner` @ `a4b83ba0` (.304) | aktueller Produktstand mit Handel Stufe 3 |
 | `main` | dieser Bericht (erarbeitet auf `claude/modest-davinci-e8b45h`); keine Produktdateien |
 
 **Unabhängige Nachprüfung des Experimentierbranchs:**

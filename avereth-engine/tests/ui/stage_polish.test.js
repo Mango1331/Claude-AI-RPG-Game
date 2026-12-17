@@ -74,8 +74,8 @@ test('Bühne · Bücher, Teilstapel, Kartenkamera und Spielende im Browser',{
                 state.entities.pc.status='dead';
                 return tableau(host,{...api,state,chat:city.chat,art:()=>''},{dead:true,name:'Alaric',cls:'Warrior'});
             }
-            if(book==='world'||book==='journal'){
-                if(book==='journal')api.placeId={target:'journal',id:vault.state.scene.at};
+            if(book==='world'||book==='rooms'){
+                if(book==='rooms')api.placeId=vault.state.scene.at;
                 close=mountWorldBook(host,api);
             }else close=mountBook(host,api);
         };
@@ -103,12 +103,12 @@ test('Bühne · Bücher, Teilstapel, Kartenkamera und Spielende im Browser',{
     await page.locator('.bb-quantity button').nth(1).click();
     await page.locator('.bb-quantity .bb-highlight').click();
     assert.deepEqual((await log()).at(-1),['take','obj.test',2]);
-    await show('journal');
-    assert.match(await page.locator('.at-pane').innerText(),/bekannten Räumen besucht/);
-    assert.match(await page.locator('.at-pane').innerText(),/8 × Mondglas/);
-    await page.locator('.at-favorite').click();
+    await show('rooms');await page.waitForSelector('#vault:not([hidden])');
+    assert.match(await page.locator('#book').innerText(),/bekannten Räumen besucht/);
+    assert.match(await page.locator('#book').innerText(),/8 × Mondglas/);
+    await page.locator('#star').click();
     await page.getByText('Ortsbaum',{exact:true}).click();
-    assert.match(await page.locator('.at-pane').innerText(),/Favoriten/i);
+    assert.match(await page.locator('#book').innerText(),/Favoriten/i);
     const ready=()=>page.waitForSelector('#board[data-ready]');
     await show('world');await ready();
     assert.equal(await page.locator('[data-favorite]').count(),1);

@@ -111,8 +111,7 @@ test('299 · gate, jointed party, skip, map modes, local hiding and atlas neighb
     await p.setViewportSize({width:1366,height:840});
     await p.click('.ap-small .ap-chart');
     await p.click('.avs-world #locate');
-    await p.click('.avs-world #nearby summary');
-    const next=p.locator('.avs-world #nearby button').first(),title=await next.innerText();
+    const next=p.locator('.avs-world #labels .edge').first(),title=await next.getAttribute('aria-label');
     await next.click();
     assert.equal(await p.innerText('.avs-world h1'),title);
     await p.click('#avs-back');await p.click('.ap-hide');

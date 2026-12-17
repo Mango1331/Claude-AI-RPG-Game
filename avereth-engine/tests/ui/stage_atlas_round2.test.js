@@ -10,38 +10,12 @@ import { loadProductContent } from '../helpers.js';
 import { foldChat } from '../../src/host.js';
 import { dungeonMapModel } from '../../src/ui/model/dungeon_map.js';
 import { atlasModel, atlasShortcuts } from '../../src/ui/stage/atlas-model.js';
-import { atlasLayout, atlasPage, mapGenre, markerArt } from '../../src/ui/stage/atlas-layout.js';
+import { dungeonLayout } from '../../src/ui/stage/world/dungeon.js';
+import { ALDERWATCH, campaign, say } from '../v4/patch8_lib.js';
 
 const content = await loadProductContent();
 const chat = JSON.parse(gunzipSync(fs.readFileSync(new URL('../v4/fixtures/user30_288.json.gz',import.meta.url)))).chat;
 const state = n => structuredClone(foldChat(chat,n).state);
-
-test('Atlas II | the same anchors survive adding a seventh and thirteenth place', () => {
-    const places = Array.from({length:13},(_,i)=>({id:String(i),art:i===4 ? 'guild' : 'house'}));
-    for (const [w,h] of [[482,392],[740,448],[984,554],[1180,720]]) {
-        for (const genre of ['world','land','region','city']) {
-            const all = new Map(places.map(p => {
-                const sheet = atlasPage(places,p.id);
-                return [p.id,atlasLayout(places,genre,w,h,sheet).pos.get(p.id)];
-            }));
-            for (let n=1;n<=13;n++) {
-                const slice = places.slice(0,n);
-                const page = atlasPage(slice,slice.at(-1).id);
-                const drawn = atlasLayout(slice,genre,w,h,page);
-                assert.equal(drawn.pages,Math.ceil(n/6));
-                for (const [id,point] of drawn.pos) assert.deepEqual(point,all.get(id));
-                for (const [x,y] of drawn.pos.values()) {
-                    assert.ok(x>0 && y>0 && x<drawn.width && y<drawn.height);
-                    for (const [u,v] of drawn.pos.values()) {
-                        if (x===u && y===v) continue;
-                        assert.ok(Math.abs(x-u)>=(drawn.compact ? 132 : 186) ||
-                            Math.abs(y-v)>=(drawn.compact ? 124 : 166),genre+' · pins overlap');
-                    }
-                }
-            }
-        }
-    }
-});
 
 test('Atlas II | a return to the hall and the surrounding country uses visible locations only', () => {
     const s = state(199);
@@ -51,12 +25,7 @@ test('Atlas II | a return to the hall and the surrounding country uses visible l
     assert.equal(links.guild,'loc.alderwatch.guild_hall');
     assert.equal(links.region,'loc.alderwatch.umland');
     assert.equal(m.entries.get(links.region).umlandFor,links.town);
-    assert.equal(mapGenre(m.entries.get(links.town)), 'city');
-    assert.equal(mapGenre(m.entries.get(links.region)), 'region');
-    assert.equal(mapGenre(m.entries.get(m.roots[0])), 'land');
-    assert.equal(mapGenre(null), 'world');
-    assert.equal(mapGenre(null,true),'vault');
-    assert.equal(markerArt({name:'sheep pastures',art:'forest'}),'meadow');
+
     assert.deepEqual(atlasShortcuts(m,links.region),links);
     for (const id of [links.guild,links.region]) s.places[id].known='unknown';
     // An unreported hall is discoverable in a known city by design (knownPlace).
@@ -70,12 +39,12 @@ test('Atlas II | a return to the hall and the surrounding country uses visible l
 test('Atlas II | chambers occupy their recorded floors and changing a sheet never creates a room', () => {
     const rooms = [{id:'gate',room:{gate:true}}];
     for (let i=0;i<8;i++) rooms.push({id:String(i),room:{level:1+Math.floor(i/4),section:1+i%4}});
-    const layout = atlasLayout(rooms,'vault',850,430);
+    const layout = dungeonLayout(rooms,850,430,false);
     assert.equal(layout.pos.size,rooms.length);
     assert.deepEqual(layout.bands.map(b=>b.level),[1,2]);
     assert.ok(layout.pos.get('3')[1] < layout.bands[1].y && layout.bands[1].y < layout.pos.get('4')[1]);
     assert.equal(layout.pages,1);
-    const first = atlasLayout(rooms.slice(0,3),'vault',850,430);
+    const first = dungeonLayout(rooms.slice(0,3),850,430,false);
     for (const [id,xy] of first.pos) assert.deepEqual(layout.pos.get(id),xy);
 });
 
@@ -121,92 +90,129 @@ test('Atlas II | an old Dungeon has its remembered topology but no remote action
 });
 
 const root = new URL('../../',import.meta.url);
-const html = '<!doctype html><link rel="stylesheet" href="/src/ui/stage/frame.css"><link rel="stylesheet" href="/src/ui/stage/atlas.css">'+
-    '<style>body{margin:0}#app{width:calc(96vw - 2px);height:calc(100vh - 156px)}</style>'+
-    '<body class="avs-active"><section id="avs-stage"><main id="app"></main></section>';
-test('Atlas II | fractional scale, real scrollbars, remount, search and zoom', {
-    skip,
-}, async t => {
-    // At 125 % display scaling the old port repeatedly gained/lost a vertical
-    // scrollbar at 1355×755 and reset 120 % to fit after each resize.
-    const browser = await testBrowser({ignoreDefaultArgs:['--hide-scrollbars'],
-        args:['--force-device-scale-factor=1.25']});
+const html = '<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/src/ui/stage/atlas.css">'+
+    '<style>body{margin:0}#avs-book{height:100vh}</style><main id="avs-book"></main>';
+test('Atlas IV | city entry, spatial neighbors, unified search, travel drafts and remembered chambers', {skip},async t=>{
+    const g=await campaign(content,{seed:2,greeting:ALDERWATCH.replace('Alderwatch, Valedorn Crown','Ashbridge, Duskreach')});
+    const start=g.state();
+    const town='loc.ashbridge';
+    assert.equal(start.scene.at,town+'.verge');
+    await say(g,'I enter Ashbridge.',{type:'go',to:town});
+    await g.reply('You enter Ashbridge.',{expected:{1:{arrived:true,at:town,with:null}},deltas:[]});
+    const city=g.state();
+    assert.equal(city.scene.at,town);
+    const browser=await testBrowser({ignoreDefaultArgs:['--hide-scrollbars']});
     t.after(()=>browser.close());
-    const page = await browser.newPage({viewport:{width:1355,height:755}});
-    const errors = [];
+    const page=await browser.newPage({viewport:{width:1536,height:880},deviceScaleFactor:1.25});
+    page.setDefaultTimeout(7500);
+    const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
+    page.on('console',m=>{if(m.text().includes('[Avereth]'))errors.push(m.text())});
     await page.route('**/*',route=>{
-        const url = new URL(route.request().url());
-        if (url.pathname==='/') return route.fulfill({contentType:'text/html',body:html});
-        if (!/^\/(src|content)\//.test(url.pathname)) return route.abort();
+        const url=new URL(route.request().url());
+        if(url.pathname==='/')return route.fulfill({contentType:'text/html',body:html});
+        if(!/^\/(src|content)\//.test(url.pathname))return route.abort();
         return route.fulfill({path:fileURLToPath(new URL(url.pathname.slice(1),root))});
     });
-    await page.goto('http://avereth.test/');
-    await page.evaluate(async state=>{
-        const {mountAtlas} = await import('/src/ui/stage/atlas.js');
-        const {loadContentPack} = await import('/src/content.js');
-        const content = await loadContentPack(file => fetch('/content/'+file).then(r=>r.json()));
-        const api = {state,content,memory:{},motion:'off'};
-        let cleanup;
-        window.reopen = (fresh=false)=>{
-            cleanup?.();
-            if (fresh) api.memory = {};
-            cleanup = mountAtlas(document.getElementById('app'),api);
-        };
-        window.reopen();
-    },state(199));
-    const stable = async zoom=>{
-        const report = await page.evaluate(async ()=>{
-            const frame = () => new Promise(requestAnimationFrame);
-            const port = document.querySelector('.at-port');
-            await frame();
-            await frame();
-            const sizes = new Set();
-            let draws = 0;
-            const observer = new MutationObserver(()=>draws++);
-            observer.observe(document.querySelector('.at-map'),{childList:true});
-            for (let i=0;i<8;i++) {
-                await frame();
-                sizes.add([port.clientWidth,port.clientHeight,port.scrollWidth,port.scrollHeight].join(','));
-            }
-            observer.disconnect();
-            return [sizes.size,draws,document.querySelector('.at-scale').textContent];
-        });
-        assert.deepEqual(report,[1,0,zoom+' %']);
+    const output=process.env.AVERETH_ATLAS_SHOTS;
+    if(output)fs.mkdirSync(output,{recursive:true});
+    const shot=async name=>{
+        if(!output)return;
+        await page.mouse.move(1,1);
+        await page.waitForLoadState('networkidle');
+        await page.screenshot({path:output+'/'+name+'.jpg',quality:92,scale:'css'});
     };
-    await stable(100);
-    const first = page.locator('.at-pin').first();
-    await first.hover();
-    assert.equal(await first.evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)');
-    assert.equal(await page.inputValue('.at-edition'),'game');
-    await page.selectOption('.at-edition','paint');
-    await first.hover();
-    assert.equal(await first.evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)');
-    await page.click('[aria-label="Vergrößern"]');
-    await stable(120);
-    const anchors = () => page.locator('.at-pin').evaluateAll(nodes=>nodes.map(n=>[n.style.left,n.style.top]));
-    const before = await anchors();
-    await page.selectOption('.at-edition','sky');
-    assert.deepEqual(await anchors(),before);
-    await page.fill('.at-search','leat');
-    await page.evaluate(()=>window.reopen());
-    assert.equal(await page.inputValue('.at-search'),'leat');
-    assert.ok(await page.locator('.at-search').evaluate(el=>document.activeElement===el));
-    await page.press('.at-search','Enter');
-    assert.match(await page.innerText('.at-title'),/leat/i);
-    await page.setViewportSize({width:760,height:740});
-    await stable(120);
-    await page.evaluate(()=>window.reopen(true));
-    assert.equal(await page.innerText('.at-title'),'Hart & Hide');
-    assert.equal(await page.inputValue('.at-edition'),'sky');
-    await stable(120);
-    await page.fill('.at-search','Old Crown Catacombs');
-    await page.press('.at-search','Enter');
-    await page.click('.at-open');
-    assert.equal(await page.locator('.at-pin').count(),5);
-    assert.equal(await page.locator('.at-map > svg g').count(),4);
-    assert.equal(await page.locator('.at-map .is-return,.at-map .is-here').count(),0);
-    await page.click('.at-home');
-    assert.equal(await page.innerText('.at-title'),'Hart & Hide');
+    t.after(async()=>{if(!t.passed && output)await shot('failure')});
+    await page.goto('http://avereth.test/');
+    await page.evaluate(async()=>{
+        const {mountWorldBook}=await import('/src/ui/stage/atlas.js');
+        const {loadContentPack}=await import('/src/content.js');
+        const content=await loadContentPack(file=>fetch('/content/'+file).then(r=>r.json()));
+        let cleanup;
+        window.log=[];
+        window.show=(s,focus)=>{
+            cleanup?.();
+            const api={state:s,content,memory:{},motion:'off',placeId:focus,go:(...a)=>window.log.push(a)};
+            cleanup=mountWorldBook(document.querySelector('#avs-book'),api);
+        };
+    });
+    const ready=async id=>page.waitForSelector('#board[data-ready'+(id?'="'+id+'"':'')+']');
+    const show=async(s,focus)=>{await page.evaluate(([s,f])=>window.show(s,f),[s,focus]);await ready()};
+    const click=sel=>page.locator(sel).first().click();
+    const to=async(sel,id)=>{await click(sel+'[data-id="'+id+'"]');await ready(id)};
+    const name=()=>page.getAttribute('#board','data-ready');
+    const log=()=>page.evaluate(()=>window.log);
+    const neighbor=async (from,other)=>{
+        const id=other||await page.locator('#labels .edge').first().getAttribute('data-id');
+        await to('#labels .edge',id);
+        assert.equal(await name(),id);
+        assert.ok(await page.locator('#map .neighbor[data-id="'+from+'"]').count());
+    };
+    await show(start);
+    assert.equal(await name(),'dusk-04a');
+    assert.equal(await page.locator('#journal,.avs-atlas').count(),0);
+    assert.match(await page.innerText('#follow'),/Ashbridge/);
+    await shot('01-tor');
+    await neighbor('dusk-04a');
+    await click('#locate');await ready('dusk-04a');
+    await to('#crumbs button','dusk-04');
+    assert.equal(await page.locator('#map .hit:not(.neighbor)').count(),4);
+    await shot('02-region');
+    await neighbor('dusk-04','dusk-05');
+    await shot('03-region-wechsel');
+    await click('#previous');await ready('dusk-04');
+    await page.fill('#search','Magic Shop');
+    assert.equal(await page.locator('#book [data-place]').count(),0);
+    await show(city);
+    const key='town.stadt_bild';
+    assert.equal(await name(),key);
+    assert.equal(await page.locator('#book .row[data-id^="town.stadt_bild."]').count(),7);
+    await shot('04-stadt');
+    await to('#labels button',key+'.2');
+    assert.match(await page.innerText('#title'),/Market District/);
+    for(const shop of ['Blacksmith','Game Store','Magic Shop','Alchemist','General Store']){
+        assert.ok((await page.innerText('#book')).includes(shop),shop);
+        assert.equal(await page.locator('#labels button[aria-label="'+shop+'"]').count(),1);
+    }
+    await shot('05-markt');
+    await neighbor(key+'.2',key+'.1');
+    await shot('06-viertel');
+    await page.fill('#search','Magic Shop');
+    await page.press('#search','Enter');
+    await ready(key+'.2');
+    const magic='loc.'+key+'.public.arcane';
+    const action='[data-travel="go:'+magic+':"]';
+    await page.waitForSelector(action);
+    await shot('07-weg');
+    await click('#star');
+    await click('#tree');
+    assert.match(await page.innerText('#book'),/Favoriten/);
+    await click('#routes');
+    await page.fill('#search','Magic Shop');
+    await click('#quiet');
+    assert.deepEqual(await log(),[]);
+    await click(action);
+    assert.deepEqual(await log(),[['go:'+magic+':',true]]);
+    await click('#history');
+    assert.match(await page.innerText('#book'),/verge/i);
+    await show(state(199));
+    await page.setViewportSize({width:1100,height:620});
+    await page.fill('#search','leat');
+    await page.press('#search','Enter');
+    assert.match(await page.innerText('#book'),/leat/i);
+    await click('#locate');
+    assert.match(await page.innerText('#book'),/Hart & Hide/);
+    await page.fill('#search','Old Crown Catacombs');
+    await page.press('#search','Enter');
+    await page.waitForSelector('#vault:not([hidden])');
+    assert.equal(await page.locator('#vault button').count(),5);
+    assert.equal(await page.locator('#vault svg g').count(),4);
+    assert.equal(await page.locator('#vault .is-return,#vault .here').count(),0);
+    await click('#locate');
+    await click('#plus');
+    await page.waitForTimeout(140);
+    assert.notEqual(await page.innerText('#scale'),'100 %');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    assert.deepEqual(await log(),[['go:'+magic+':',true]]);
     assert.deepEqual(errors,[]);
 });

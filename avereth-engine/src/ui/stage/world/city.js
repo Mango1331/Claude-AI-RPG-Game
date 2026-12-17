@@ -10,10 +10,7 @@ export function citySheets(printed) {
     for (const row of atlasPlaces.values()) {
         const old = sheets.get(row.id);
         if (row.type==='ward' && old) {
-            // The Cinder Throne ward lines share a vertex rounded
-            // to 449.24 on one side and 449.25 on the other.
-            const d = old.id==='town.cinder.1' ? old.d.replace('719.11,449.24','719.11,449.25') : old.d;
-            sheets.set(row.id,{...old,d, n:row.district, alias:row.alias,
+            sheets.set(row.id,{...old, n:row.district, alias:row.alias,
                 sub:old.sub||row.alias});
         }
         if (!row.role || (!old && !row.added) || !sheets.has(row.up)) continue;

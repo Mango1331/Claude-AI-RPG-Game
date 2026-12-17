@@ -118,7 +118,7 @@ dialog::backdrop{background:#061218c9}
 .tag{min-width:2px;min-height:2px}
 #options p{color:var(--dim);font-size:12px;padding:8px 8px 4px;margin:6px 0 0;border-top:1px solid var(--line)}
 
-#journal{border-left:1px solid var(--line);padding-left:16px;color:var(--gold)}
+
 #loose{position:absolute;bottom:10px;left:10px;max-width:90%;display:flex;align-items:center;gap:8px;z-index:5;overflow:auto;background:#10252ad9;border-radius:4px;padding:8px}
 #loose:empty{display:none}
 #loose .tag{position:relative;transform:none;display:flex;min-width:fit-content;font-size:13px;font-weight:400;padding-right:6px}
@@ -127,6 +127,82 @@ dialog::backdrop{background:#061218c9}
 #board.busy #map{opacity:.3;pointer-events:none}
 #board.busy #map *{pointer-events:none}
 #book,.name,#follow,#title{overflow-wrap:anywhere}
+/* Atlas IV · the sheet stays mounted while its right margin changes. */
+.screen{min-width:0;min-height:0}
+header{height:56px;padding-inline:16px;gap:12px}
+#back .icon{transform:rotate(90deg)}
+#previous,#back{color:var(--gold);flex:none}
+#previous:disabled{display:none}
+#shortcuts{display:flex;gap:4px;overflow:auto;scrollbar-width:thin}
+#shortcuts button{white-space:nowrap;color:var(--gold);padding-inline:9px}
+#shortcuts button:hover{background:#173139}
+#search{display:block;color:var(--ink);font:14px system-ui;background:#081b22;padding:9px 13px;border:1px solid var(--line);border-radius:4px;min-width:0;margin:9px 13px 0}
+#search:focus{outline:1px solid var(--foam)}
+#search::placeholder{color:var(--dim)}
+aside{width:clamp(314px,24vw,375px)}
+#title{padding:15px 16px 10px;max-height:39%;overflow:auto;scrollbar-width:thin;flex:none}
+#title h1{font-size:clamp(22px,1.9vw,29px)}
+#title p{margin-top:5px}
+#tabs{margin-inline:10px}
+#tabs button{padding:9px 4px;flex:auto;font-size:12px}
+#confirm{border-top:1px solid var(--line);padding:9px 12px;color:var(--dim);font-size:11px;display:flex;align-items:center;gap:13px}
+#confirm label{display:flex;align-items:center;gap:4px;color:var(--ink);font-size:13px;cursor:pointer}
+#confirm input{accent-color:var(--foam)}
+#follow{padding:10px 15px}
+#follow span{min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#book{min-height:65px}
+#book summary,#title summary{color:var(--foam);cursor:pointer;padding:5px 0;font-size:13px}
+#book details.branch{padding-left:12px;border-left:1px solid var(--line)}
+#book details.branch>summary{color:var(--gold);font:17px/1.3 var(--serif)}
+#dismiss,#star,.toQuest{font-size:13px;color:var(--gold);padding:7px}
+#star[aria-pressed=true]{color:#ffe28c}
+.detail #star{float:right;font-size:22px;border:1px solid var(--line);border-radius:50%;width:34px;height:34px}
+.note{font-size:12px;line-height:1.45;color:#afc5bf;margin:5px 0}
+.trip{margin-top:9px}
+.trip button{display:flex;gap:7px;width:100%;padding:10px 12px;text-align:left;justify-content:start;background:linear-gradient(#2b5553,#173638);border-radius:4px;color:#dcfff8;border:1px solid #6f9c8b;font-size:13px}
+.trip button:not(:disabled):hover{background:#386b60}
+.trip b{margin-left:auto;white-space:nowrap;color:#ffe1a3}
+.trip span{min-width:0;overflow-wrap:anywhere}
+.trip .note{font-size:11px;margin-bottom:10px}
+#map .neighbor{fill:#071a20;fill-opacity:.51;stroke:#c6a566;stroke-width:1.4}
+.edge{color:#f9e9c7;padding:6px 9px;border:1px solid #b1b2939c;box-shadow:0 2px 6px #0006;background:#10292fe8;border-radius:20px;z-index:3;font-size:14px}
+.edge i{color:#8ed6ca;font:12px system-ui}
+.edge span{overflow:hidden;text-overflow:ellipsis}
+.edge:hover,.edge.over{border-color:var(--gold);background:#285052}
+#vault{position:absolute;inset:0;overflow:auto;z-index:8;cursor:auto;touch-action:auto;background:radial-gradient(ellipse,#344341,#14252a 75%);scrollbar-width:thin}
+#vault svg{position:absolute;inset:0;width:100%;height:100%;stroke:#e2c586;fill:none;stroke-width:2}
+#vault .bed{stroke:#05202a;stroke-width:10}
+#vault .floor{stroke:#9c8770;stroke-width:4}
+#vault .pavers{stroke:#443828;stroke-width:4;stroke-dasharray:3 8}
+#vault .trace{stroke:none}
+#vault .is-return .trace{stroke:#85efdb;stroke-width:3}
+#vault .is-barred path{stroke:#d57353}
+#vault button,#vault small{position:absolute}
+#vault small{padding:9px 16px;border-top:1px solid var(--line);width:100%;color:#e2bd82}
+#vault button{transform:translate(-50%,-50%);border:1px solid #d5b879;border-radius:6px;background:#1a2829;box-shadow:inset 0 0 0 3px #122026,0 6px 18px #041215b8;font:17px var(--serif);width:min(27%,172px);padding:12px}
+#vault button.chosen,#vault button:hover{background:#285456;border-color:#fff1b1}
+@media(max-width:1100px){
+ header{height:47px;gap:6px;padding-inline:10px}
+ #brand div,#filter .icon,#locate .icon{display:none}
+ #tools{gap:4px}
+ #tools button,#shortcuts button{padding-inline:6px;font-size:12px}
+ #shortcuts{max-width:39%}
+ main{padding:9px;gap:11px}
+ aside{width:288px}
+ #tools{margin-bottom:8px}
+ #tools .icon{width:16px}
+ #tabs button{font-size:11px}
+}
+@media(max-height:650px){
+ #title{max-height:35%;padding-block:6px}
+ #title h1{font-size:21px}
+ #follow{padding:6px 11px}
+ #follow small{display:none}
+ #search{padding-block:5px}
+ #confirm{padding-block:5px}
+ header{height:44px}
+ #brand svg{height:34px}
+}
 </style><div class="screen">
 <header>
  <div id="brand"><svg viewBox="-35 -35 70 70" width="49" height="49" aria-hidden="true">
@@ -135,15 +211,16 @@ dialog::backdrop{background:#061218c9}
  <path d="M-19 -19 0 -8 19 -19 8 0 19 19 0 8 -19 19 -8 0Z" fill="#acdaC9" stroke="#366769"/>
  <use href="#needle"/><use href="#needle" transform="rotate(90)"/><use href="#needle" transform="rotate(180)"/><use href="#needle" transform="rotate(270)"/><circle r="5" fill="#152931" stroke="#e9b869" stroke-width="2"/></g></defs>
  <use href="#rose"/></svg><div>Avereth<small>Weltatlas</small></div></div>
+ <button id="previous" title="Vorherige Ansicht" aria-label="Vorherige Ansicht"></button>
  <button id="back" title="Eine Ebene zurück" aria-label="Zurück"></button>
  <nav id="crumbs" aria-label="Kartenpfad"></nav>
  <button id="locate">Mein Standort</button>
- <button id="journal">Ortsbuch &amp; Reisen</button>
+
 </header>
 <main>
  <section id="chart">
   <div id="tools">
-   <div id="modes"></div>
+   <div id="modes"></div><div id="shortcuts"></div>
    <div id="display">
     <button id="filter" aria-expanded="false">Filter</button>
     <div id="options" hidden></div>
@@ -154,20 +231,22 @@ dialog::backdrop{background:#061218c9}
   <div id="board" tabindex="0" aria-label="Karte. Mausrad oder Plus und Minus zum Zoomen, ziehen oder Pfeiltasten zum Verschieben.">
    <svg id="map" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" stroke-linecap="round" stroke-linejoin="round"></svg>
    <svg id="leaders"></svg><div id="labels"></div>
-   <div id="loose"></div><div id="ornament"></div><div id="tip" hidden></div>
+   <div id="vault" hidden></div><div id="loose"></div><div id="ornament"></div><div id="tip" hidden></div>
   </div>
   <footer><span id="level"></span><span id="caption" aria-live="polite"></span><button id="help">Hilfe</button></footer>
  </section>
  <aside>
   <section id="title"></section>
-  <div id="tabs"><button id="places">Orte</button><button id="quests">Aufträge</button></div>
+  <div id="tabs"><button id="places">Karte</button><button id="tree">Ortsbaum</button><button id="routes">Wege</button><button id="history">Verlauf</button><button id="quests">Ziele</button></div>
+  <input id="search" type="search" autocomplete="off" placeholder="Ort, Viertel oder Geschäft suchen …" aria-label="Atlas durchsuchen">
   <section id="book"></section>
+  <div id="confirm" hidden><label><input id="quiet" type="checkbox">Schleichen</label>Erst Senden startet die Reise.</div>
   <div id="follow"></div>
  </aside>
 </main>
 <dialog id="guide"><form method="dialog"><button>Schließen</button></form>
 <small>Am Kartentisch</small><h2>Den Atlas lesen</h2>
 <p>Eine Fläche, ein Symbol oder einen Eintrag rechts wählen. Über die Pfadleiste direkt zurückspringen. Mausrad zum Zoomen, Karte ziehen, 0 für die Gesamtansicht, Esc zum Schließen, L für das Seitenbuch.</p>
-<p><b>Türkis</b> zeigt Alarics Standort. <b>Goldene Rauten</b> stehen für aktive Aufträge. Die Zahl fasst Aufträge am selben Ziel zusammen. Im Buch unter „Aufträge“ ein Ziel hervorheben oder auf der Karte zeigen. Eine gestrichelte goldene Linie folgt einer vereinbarten Strecke.</p>
-<p>Ein Land öffnet sich nach dem ersten Besuch. Ortszeichen am unteren Rand gehören zum Blatt, ihre genaue Lage ist unbekannt. Das Ortsbuch enthält die bekannten Wege, Reiseaktionen und Dungeonpläne.</p>
+<p><b>Türkis</b> zeigt Alarics Standort. <b>Goldene Rauten</b> stehen für aktive Aufträge. Die Zahl fasst Aufträge am selben Ziel zusammen. Im Buch unter „Ziele“ ein Ziel hervorheben oder auf der Karte zeigen. Eine gestrichelte goldene Linie folgt einer vereinbarten Strecke.</p>
+<p>Ein Land öffnet sich nach dem ersten Besuch. Ortszeichen am unteren Rand gehören zum Blatt, ihre genaue Lage ist unbekannt. Unter „Wege“ findest du Reiseaktionen. „Ortsbaum“ zeigt auch Adressen ohne genaue Lage und bekannte Dungeonräume. Ein Klick auf eine dunkle Nachbarfläche rückt sie ins Zentrum.</p>
 <p>Das Blättern ändert weder Standort noch Zeit.</p></dialog></div>`;

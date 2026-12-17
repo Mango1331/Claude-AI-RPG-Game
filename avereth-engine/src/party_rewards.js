@@ -1,3 +1,4 @@
+import { coinMove } from './v4/cash.js';
 import { splitPool } from './progression.js';
 import { isV2 } from './v4/contract_terms.js';
 
@@ -119,7 +120,7 @@ export function payClaim(s, emit, row, gold) {
     if (same.length && same.reduce((n,r)=>n+r.paid+heldOf(r),gold)>questEntitlement(same)) return false;
     const why = row.agreement ? 'Party agreement ' + row.agreement : 'Shared quest reward '+row.source;
     for (const [id,delta] of [['pc',-gold],[row.who,gold]])
-        emit({t:'coin.changed',d:{id,value:s.entities[id].sheet.gold + delta,delta,why}});
+        emit(coinMove(s,{id,delta,why,base:s.entities[id].sheet.gold}));
     emit({t:'transaction.completed',d:{from:'pc',to:row.who,gold,for:why,at:s.scene.at,claim:row.id}});
     emit({t:'party.claim',d:{...row,paid:row.paid + gold,previous:row.revision}});
     if (same.length>1) claim(s,emit,s.party.agreements[row.agreement],row.source,questEntitlement(same));
@@ -183,7 +184,7 @@ export function settleQuest(s, emit, q, pool = q.payout_gold || 0) {
         if (gold<=0) continue;
         cover-=gold;
         const why='Guild custody: '+(q.title || q.id);
-        emit({t:'coin.changed',d:{id:'pc',value:s.entities.pc.sheet.gold-gold,delta:-gold,why}});
+        emit(coinMove(s,{id:'pc',delta:-gold,why,base:s.entities.pc.sheet.gold}));
         emit({t:'transaction.completed',d:{from:'pc',to:'guild',gold,for:why,at:s.scene.at,claim:row.id,custody:true}});
         emit({t:'party.claim',d:{...row,custody:{amount:heldOf(row)+gold,by:q.source?.branch || null,since:{turn:s.turn,minute:s.clock?.minute ?? 0}},previous:row.revision}});
     }
@@ -202,7 +203,7 @@ export function custodyPickups(s, emit, inHall) {
         const gold=heldOf(row);
         if (!gold || !s.scene.present.includes(row.who) || s.entities[row.who]?.status==='dead' || !s.entities[row.who]?.sheet) continue;
         const why='Guild custody: '+(s.quests?.[row.source]?.title || row.source);
-        emit({t:'coin.changed',d:{id:row.who,value:s.entities[row.who].sheet.gold+gold,delta:gold,why}});
+        emit(coinMove(s,{id:row.who,delta:gold,why,base:s.entities[row.who].sheet.gold}));
         emit({t:'transaction.completed',d:{from:'guild',to:row.who,gold,for:why,at:s.scene.at,claim:row.id,custody:true}});
         const { custody: _held, ...rest } = row;
         emit({t:'party.claim',d:{...rest,paid:row.paid+gold,previous:row.revision}});

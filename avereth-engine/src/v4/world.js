@@ -1,3 +1,4 @@
+import { coinMove } from './cash.js';
 import { formatGold } from '../economy.js';
 import { recordWork, vestQuest, custodyPickups } from '../party_rewards.js';
 import { following, partyDecision, bindPartyEquipment } from '../party.js';
@@ -56,7 +57,7 @@ import { bindAnchorEvents, anchorName } from './anchors.js';
 import { heldEvents, taggedThing, searchFailedNow } from './recovery.js';
 import { isV2 } from './contract_terms.js';
 import { blockOf } from './quests/blocks.js';
-import { paidWorkLine, paidServices, claimText, askedAnew, keyWords, sameWords, tradeObject, pickLines, linePrice, claimsGiven, tradeContradictions, bookPurchase, bookSale, saleUnits, unitsText, offerAdvice, purchaseLines, samePurchaseRequest, saleOfferLines, offerAvailability, rateUnits, displayedWare, wareOnSale, shortfallText, bidAnchor, closeLines } from './trade.js';
+import { foreignOwner, paidWorkLine, paidServices, claimText, askedAnew, keyWords, sameWords, tradeObject, pickLines, linePrice, claimsGiven, tradeContradictions, bookPurchase, bookSale, saleUnits, unitsText, offerAdvice, purchaseLines, samePurchaseRequest, saleOfferLines, offerAvailability, rateUnits, displayedWare, wareOnSale, shortfallText, bidAnchor, closeLines } from './trade.js';
 import { commercialAnchor, findQuote, priceEvidence, reportedPrice, openConditionNear, moneyLiteral, clauseOf, lotDelimitation } from './finance_evidence.js';
 import { reportPlace, boardPlaceEvents, knownByName } from './known.js'; // Arch-P3/4 fix (§13.4.3): knownByName for a find's name
 import { setIntentEvents, endIntentEvents } from './intents.js';
@@ -2970,7 +2971,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                 const wage = privateMode ? paymentJob(s, d, from, fw.accept.filter(x => x.type === 'quest.close' && x.status === 'completed').map(x => x.quest)) : null;
                 if (wage) { deferSettlement(d, () => finishPayment(d, wage, from, gold), wage.job?.id); break; }
                 grant('envelope.give');
-                emit({ t: 'coin.changed', d: { id: 'pc', value: coin + gold, delta: gold, why: `${from ? entityLabel(s, from) : d.from}: ${String(d.why || 'a gift').slice(0, 80)}` } });
+                emit(coinMove(s, { id: 'pc', delta: gold, why: `${from ? entityLabel(s, from) : d.from}: ${String(d.why || 'a gift').slice(0, 80)}`, base: coin }));
                 break;
             }
             case 'coerce':
@@ -3647,7 +3648,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             : q.payout_gold != null && q.payout_gold !== gold ? 'payment differs from the agreed job reward' : null);
         if (why) { reject(d, 'private_payment', why); corrections.push(`No private-job wages were booked: ${why}. Independent genuine gifts remain possible; never rename unpaid wages as a gift.`); return; }
         grant('envelope.give');
-        emit({ t: 'coin.changed', d: { id: 'pc', value: s.entities.pc.sheet.gold + gold, delta: gold, why: `Private job: ${q.title}` } });
+        emit(coinMove(s, { id: 'pc', delta: gold, why: `Private job: ${q.title}`, base: s.entities.pc.sheet.gold }));
         emit({ t: 'transaction.completed', d: { to: 'pc', from, gold, job: q.id, for: q.title, at: s.scene.at } });
     }
 
@@ -4217,7 +4218,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         if (at) giftRanges.push(at);
         grant('envelope.give');
         const coin = s.entities.pc.sheet.gold;
-        emit({ t: 'coin.changed', d: { id: 'pc', value: coin + gold, delta: gold, why: `${from ? entityLabel(s, from) : d.from}: ${String(d.why || 'a gift').slice(0, 80)}` } });
+        emit(coinMove(s, { id: 'pc', delta: gold, why: `${from ? entityLabel(s, from) : d.from}: ${String(d.why || 'a gift').slice(0, 80)}`, base: coin }));
         emit({ t: 'transaction.completed', d: { to: 'pc', from: from || String(d.from), gold, at: s.scene.at, gift: { id: giftId, said: String(money.quote).slice(0, 300), why: String(d.why || 'a gift').slice(0, 120) } } });
     }
 
@@ -5153,6 +5154,10 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         // D5 (.175): a ware on open sale becomes his by buying it, never by a take or a story move
         const onSale = to.entity === 'pc' ? wareOnSale(s, o) : null;
         if (onSale) { reject(d, 'for_sale', `${o.name} is ${entityLabel(s, onSale.offer.seller)}'s ware for sale (${onSale.offer.id}${onSale.open ? '' : `, ${onSale.offer.status}`}); it becomes his by buying it`); return; }
+        // Handel Stufe 0 (Fachplan Handel 11 §3.3, B03): what belongs to someone else (sold, handed in) and lies here is no
+        // take of his; its owner's own handover from their hands stays a gift (domain.js clears the owner)
+        const owned = to.entity === 'pc' && o.holder?.loc ? foreignOwner(s, o) : null;
+        if (owned) { reject(d, 'owned', `${o.name} belongs to ${entityLabel(s, owned)}; it becomes his by buying it back or by their gift, not by a take`); return; }
         const box = o.in ? s.features?.[o.in] : o.in_name && o.holder?.loc ? featureNamed(s, o.holder.loc, o.in_name) : null;
         if (to.entity === 'pc' && box?.status === 'active' && box.kind === 'obstacle') { reject(d, 'shut_in', `it lies in ${box.name} (${box.id}), which is not open yet`); return; }
         const receipts = to.entity === 'pc' ? conditionals.filter(k => k.kind === 'receive' && k.object === o.id && k.from === o.holder?.entity) : [];
@@ -5848,7 +5853,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         const sheet = s.entities.pc.sheet;
         if (d.gold) {
             const gold = Math.min(d.gold, sheet.gold);
-            if (gold > 0) emit({ t: 'coin.changed', d: { id: 'pc', value: sheet.gold - gold, delta: -gold, why: `${d.kind} by ${entityLabel(s, by)}: ${String(d.because).slice(0, 80)}` } });
+            if (gold > 0) emit(coinMove(s, { id: 'pc', delta: -gold, why: `${d.kind} by ${entityLabel(s, by)}: ${String(d.because).slice(0, 80)}`, base: sheet.gold }));
         }
         if (d.object) {
             const o = objectRef(d.object) || heldBy(s, 'pc').find((x) => normText(x.name).includes(normText(d.object)));

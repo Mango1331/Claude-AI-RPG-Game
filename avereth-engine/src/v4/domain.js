@@ -241,6 +241,7 @@ export function applyDomainEvent(state, e) {
             // hands to a place); any other move clears it (the shopkeeper who shelves what he sold him). had_pc stays
             // what it was: ever his
             const laid = o.holder?.entity === 'pc' && !!d.to?.loc;
+            const giver = o.holder?.entity ?? null;
             if (d.split && d.qty && d.qty < (o.qty ?? 1)) {
                 // part of a stack changes hands: the part becomes its own object
                 state.objects[d.split] = { ...clone(o), id: d.split, qty: d.qty, holder: clone(d.to), ...(o.holder?.entity === 'pc' ? { had_pc: true } : {}) };
@@ -254,6 +255,15 @@ export function applyDomainEvent(state, e) {
                 o.holder = clone(d.to);
                 if (laid) o.laid_by_pc = true;
                 else delete o.laid_by_pc;
+            }
+            // Handel Stufe 0 (Fachplan Handel 11 §3.3): Eigentum wechselt nur durch eine Buchung mit Gegenleistung – ein Verkauf
+            // (sold_to: der Käufer), ein Kauf oder Rückkauf (paid_each an ihn) – oder durch die Übergabe des Eigentümers selbst
+            // an ihn (Gabe, Rückgabe: die frühere Sperre fällt). Ablegen, Verwahren und jede andere Bewegung ändern es nicht;
+            // ein Teilstapel erbt es. Ohne Feld ist die Sache frei (seine oder herrenlos).
+            {
+                const moved = state.objects[d.split || d.id];
+                if (typeof d.sold_to === 'string' && d.sold_to !== 'pc') moved.owner = d.sold_to;
+                else if (moved.owner && d.to?.entity === 'pc' && (Number.isSafeInteger(d.paid_each) || giver === moved.owner)) delete moved.owner;
             }
             if (Number.isSafeInteger(d.paid_each)) {
                 const bought = state.objects[d.split || d.id];

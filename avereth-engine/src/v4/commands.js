@@ -1,3 +1,4 @@
+import { coinMove } from './cash.js';
 import { chosenQuarry, findIndividual, quarryTrail } from './quarry.js';
 import { knownRouteTarget } from './known_routes.js';
 import { arrivalEvents, arrivalFloor, travelTimeEvents, travelManaEvent, nearbyNewPlace, onTheWay } from './arrival.js';
@@ -61,7 +62,7 @@ import { jobAction, jobOf } from './private_jobs.js';
 import { acceptPassive, declinePassive } from './passive_growth.js';
 import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './skill_growth.js';
 import { classOffer, classSelection, acceptClass } from './class_growth.js';
-import { PRICE_QUESTION, paidWorkLine, claimFor, claimText, heldTreatmentFor, redeemTreatment, treatmentText, askedAnew, wantedUnits, leadingCount, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidPart, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose, offerAvailability, purchaseQuantityLimit, namesParty, heldUnits } from './trade.js';
+import { foreignOwner, PRICE_QUESTION, paidWorkLine, claimFor, claimText, heldTreatmentFor, redeemTreatment, treatmentText, askedAnew, wantedUnits, leadingCount, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidPart, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose, offerAvailability, purchaseQuantityLimit, namesParty, heldUnits } from './trade.js';
 import { sceneStep, sceneSprint, sceneHandle, tacticalHere } from './scene_handles.js';
 import { fieldChoices, fieldChoice, fieldEvents, playerPanelLine } from './field_action.js';
 import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved, huntPrey, huntedBefore } from './pulse.js';
@@ -2224,12 +2225,16 @@ const HANDLERS = {
         // also after its offer closed (the other quill on display), then by a new offer of the seller
         const sale = wareOnSale(s, o);
         if (sale) return { status: 'refused', reason: 'for sale', line: `CANNOT TAKE — ${o.name} is ${who(s, sale.offer.seller)}'s ware for sale${Number.isInteger(sale.line.price_gold) ? ` (${formatGold(sale.line.price_gold)})` : ''}; it becomes his by buying it (${sale.open ? 'accepting the offer' : `a new offer from ${who(s, sale.offer.seller)}`}), not by taking it.` };
+        // Handel Stufe 0 (Fachplan Handel 11 §3.3, B03): what he sold or handed in belongs to its buyer; he gets it back by
+        // buying it back or when its owner gives it to him, never by taking it where it lies
+        const owner = !body ? foreignOwner(s, o) : null;
+        if (owner) return { status: 'refused', reason: 'owned', line: `CANNOT TAKE — ${o.name} belongs to ${who(s, owner)} now (he sold it); he gets it back only by buying it back or when ${who(s, owner)} gives it to him, not by taking it.` };
         if (Number.isSafeInteger(o.source?.surrender_gold) && o.source.surrender_gold>0) {
             const units=c.qty ?? o.qty ?? 1;
             if (!Number.isSafeInteger(units) || units<1 || units>(o.qty ?? 1)) return {status:'refused',reason:'invalid coin quantity',line:'CANNOT TAKE — choose available loose coin.'};
             const gold=o.source.surrender_gold*units;
             emit({t:'object.consumed',d:{id:o.id,qty:units,by:'returned to purse'}});
-            emit({t:'coin.changed',d:{id:'pc',value:s.entities.pc.sheet.gold+gold,delta:gold,why:'recovered loose coin'}});
+            emit(coinMove(s,{id:'pc',delta:gold,why:'recovered loose coin',base:s.entities.pc.sheet.gold}));
             return {status:'resolved',line:`TAKES — ${gold} gold returned to his purse.`};
         }
         // Arch-P5 fix (GPT-P34-01; Fachplan §13.1 P Besitz, §13.2.1 rule 1): using a thing where it lies is no acquisition.
@@ -3794,7 +3799,7 @@ export function surrenderTransfers(state, content, lines, assets, {target, relea
         if (line.object==='coin') {
             const value=s.entities.pc.sheet.gold-qty;
             if (value<0) throw new SurrenderTransferError('Insufficient funds.');
-            emit({t:'coin.changed',d:{id:'pc',value,delta:-qty,why:'combat surrender'}});
+            emit(coinMove(s,{id:'pc',delta:-qty,why:'combat surrender',base:value+qty}));
             const id=freeObjectId(s,'obj.surrender_coin_t'+s.turn);
             emit({t:'object.created',d:{object:{id,name:'Loose coin',kind:'item',qty,unit:'gold',stack:true,
                 holder:ground?{loc:s.scene.at}:{entity:target},source:{how:ground?'dropped':'given',surrender_gold:1}}}});

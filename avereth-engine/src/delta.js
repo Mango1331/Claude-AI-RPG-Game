@@ -1,3 +1,4 @@
+import { coinMove } from './v4/cash.js';
 import { privateQuestsOf } from './content.js';
 // Narrative fact report (<avereth>{...}</avereth>) -> validated events.
 // The LLM proposes; the engine disposes. Accepted items become events; everything else is rejected with a reason
@@ -814,7 +815,7 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
         const res = applyGold(purse.has(who) ? purse.get(who) : state.entities[who].sheet.gold, gold);
         if (!res.ok) { reject(c, res.error); continue; }
         purse.set(who, res.value);
-        events.push({ t: 'coin.changed', d: { id: who, value: res.value, delta: gold, why: String(c.why || '').slice(0, 120) } });
+        events.push(coinMove(state, { id: who, delta: gold, why: String(c.why || '').slice(0, 120), base: res.value - gold }));
         accepted.push(`coin ${who} ${gold >= 0 ? '+' : ''}${gold} gold`);
     }
     // rest / healing outside combat (Core #14: the narrator decides the amount; never in combat, never above max)
@@ -922,7 +923,7 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
         if (reward) {
             const value = (purse.has('pc') ? purse.get('pc') : state.entities.pc.sheet.gold) + reward;
             purse.set('pc', value);
-            events.push({ t: 'coin.changed', d: { id: 'pc', value, delta: reward, why: `Guild reward: ${quest.title}`.slice(0, 120) } });
+            events.push(coinMove(state, { id: 'pc', delta: reward, why: `Guild reward: ${quest.title}`.slice(0, 120), base: value - reward }));
             accepted.push(`Guild reward +${reward} gold`);
         }
         if (quest.status === 'completed' && cur?.status !== 'completed' && pcXp) {

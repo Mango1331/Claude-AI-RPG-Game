@@ -1,3 +1,4 @@
+import { coinMove } from './cash.js';
 import { hasPartner, activePartner } from '../combat_roles.js';
 // One material line per physical source. Equipped slots and bag copies are separate choices.
 import { goldEvidence, numbersIn } from '../economy.js';
@@ -409,7 +410,7 @@ export function allyReceiptEvents(s,content,reply) {
         if(!a || p.instance && p.instance!==(a.ref || a.wornTemplate || a.template) || a.qty<p.qty || !Number.isSafeInteger(p.qty) || p.qty<1) throw Error('Pledged property is no longer available.');
         const recipient={entity:reply.speaker};
         if(a.object==='coin') {
-            events.push({t:'coin.changed',d:{id:m.id,value:s.entities[m.id].sheet.gold-p.qty,delta:-p.qty,why:'agreed surrender'}});
+            events.push(coinMove(s,{id:m.id,delta:-p.qty,why:'agreed surrender',base:s.entities[m.id].sheet.gold}));
             events.push({t:'object.created',d:{object:{id:'obj.'+s.encounter.negotiation.id+'.'+m.id+'.coin',name:'Loose coin',kind:'item',qty:p.qty,unit:'gold',holder:recipient,source:{surrender_gold:1}}}});
             events.push({t:'transaction.completed',d:{from:m.id,to:reply.speaker,gold:p.qty,for:'combat surrender'}});
         } else {

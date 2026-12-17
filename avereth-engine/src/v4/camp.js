@@ -3,7 +3,7 @@ import { trailingNumber } from '../economy.js';
 import { itemProfile } from './items.js';
 import { normText } from '../util.js';
 import { featuresAt, groundAccess } from './features.js';
-import { wareOnSale } from './trade.js';
+import { foreignOwner, wareOnSale } from './trade.js';
 
 const CAMP = /\b(?:camp|campsite|encampment)\b/i;
 const LOOK = /\b(?:look(?:ing)? (?:around|over|at)|inspect|examine|survey|check|search|what (?:lies|is|can I see))\b/i;
@@ -51,7 +51,7 @@ export function campInspection(s, text) {
 
 export function campObjects(s, at) {
     if (!at || at !== s.scene.at) return [];
-    return Object.values(s.objects).filter(o => !o.in && !o.in_name && groundAccess(s,o).ok && !wareOnSale(s,o));
+    return Object.values(s.objects).filter(o => !o.in && !o.in_name && groundAccess(s,o).ok && !wareOnSale(s,o) && !foreignOwner(s,o));
 }
 
 export function campLine(s, view) {

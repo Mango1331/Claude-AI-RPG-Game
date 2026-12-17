@@ -3,6 +3,7 @@
 // board and its listings (planned and booked locally before the narrator describes them), the
 // acceptance with its contract slip, the turn-in with the proof check, the payout, Quest XP, the contract count and
 // the promotion. The narrator only tells what the engine booked; the extractor's deltas cannot change any of it.
+import { coinMove } from './cash.js';
 import { rulesetOf as deliveryRuleset, speciesAnchor, speciesMatches } from '../content.js';
 import { deliveryStatus, confirmsOnly, nonphysicalDelivery, deliveryWhere, genericRecipient } from './delivery.js';
 import { nearDungeons, dungeonText, rankText, guildRecord, trueDungeonOf } from './dungeon.js';
@@ -979,7 +980,7 @@ export function completeContract(s, content, q, emit, { step, c = false, partial
     // clients may both pay for it, the XP comes once)
     const pay = v2 ? check.amounts.pay_gold ?? 0 : q.payout_gold || 0;
     if (pay) {
-        emit({ t: 'coin.changed', d: { id: 'pc', value: sheet.gold + pay, delta: pay, why: `Guild payout: ${q.title}` } });
+        emit(coinMove(s, { id: 'pc', delta: pay, why: `Guild payout: ${q.title}`, base: sheet.gold }));
         // the engine's credit, by place: the payout the clerk counts out on the counter is this coin (src/v4/world.js)
         emit({ t: 'transaction.completed', d: { to: 'pc', from: 'guild', gold: pay, for: q.title, quest: q.id, at: s.scene.at } });
     }

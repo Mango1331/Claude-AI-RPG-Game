@@ -1,3 +1,4 @@
+import { coinMove } from './cash.js';
 import { claim, payClaim } from '../party_rewards.js';
 // Runtime V4: the quantities and prices of trade, one model for buying and selling (docs/INTEGRATION_4_1.md §7):
 //
@@ -174,7 +175,7 @@ export function acceptanceWhy(c, offer, party, units = null, { side = null } = {
  * and how they were found do not make them different goods. Different qualities or units never share a rate because
  * their names agree.
  */
-const STACK_BOOKKEEPING = new Set(['id', 'qty', 'holder', 'source', 'marks', 'for_quests', 'had_pc', 'laid_by_pc', 'in_name']);
+const STACK_BOOKKEEPING = new Set(['id', 'qty', 'holder', 'source', 'marks', 'for_quests', 'had_pc', 'laid_by_pc', 'in_name', 'owner']);
 export function sameGoods(a, b) {
     if (!a || !b) return false;
     const keys = new Set([...Object.keys(a), ...Object.keys(b)].filter((k) => !STACK_BOOKKEEPING.has(k)));
@@ -525,6 +526,18 @@ export function displayedWare(s, line, { seller, at, taken = null }) {
     if (gear && !sameGear(line.profile, o.profile)) return null;
     return o.id;
 }
+/**
+ * Handel Stufe 0 (Fachplan Handel 11 §3.3, B03): wem eine Sache gehört, die er nicht nehmen darf – der lebende Eigentümer
+ * aus einer Buchung (domain.js owner: verkauft, abgegeben), der weder er noch ein Gruppenmitglied ist; sonst null. Was ein
+ * Toter besaß, ist frei (ENT-363). Ausgelegte Händlerware an einer Angebotszeile schützt wareOnSale.
+ */
+export function foreignOwner(s, o) {
+    const owner = o?.owner;
+    if (!owner || owner === 'pc' || (s.party?.members?.[owner] && s.party.members[owner].mode !== 'left')) return null;
+    const e = s.entities?.[owner];
+    return e && e.status !== 'dead' ? owner : null;
+}
+
 /**
  * D5 (.175): the offer of someone else that a thing lying here or held by its seller is the ware of (or null): named
  * by a line (K2), or of the same name as a goods line of the seller's offer at the place where it lies. His own things,
@@ -882,8 +895,8 @@ export function bookPurchase(s, emit, { offer, picks, gold, objectId, content = 
     }
     const counted = picks.some((p) => p.units !== (Number(p.line.qty) || 1));
     emit({ t: 'transaction.completed', d: { offer: offer.id, lines: picks.map((p) => p.line.id), ...(counted ? { units: picks.map((p) => p.units) } : {}), gold, seller: offer.seller } });
-    emit({ t: 'coin.changed', d: { id: 'pc', value: coin - gold, delta: -gold, why: picksText(picks) } });
-    if (purse !== null && gold > 0) emit({ t: 'coin.changed', d: { id: offer.seller, value: purse + gold, delta: gold, why: `sold ${picksText(picks)}` } });
+    emit(coinMove(s, { id: 'pc', delta: -gold, why: picksText(picks), base: coin }));
+    if (purse !== null && gold > 0) emit(coinMove(s, { id: offer.seller, delta: gold, why: `sold ${picksText(picks)}`, base: purse }));
     const story = new Set(shownIds);
     for (const p of picks.filter((x) => x.line.kind === 'goods')) {
         // K2: the thing shown is the thing sold (all of it, or the bought units split off its stack); nothing is created
@@ -1192,15 +1205,15 @@ export function bookSale(s, emit, { items = null, ref, units, buyer, gold, what,
         const o = s.objects[it.ref];
         if (o?.holder?.entity === 'pc') {
             const part = it.units < (o.qty ?? 1) ? it.units : null;
-            emit({ t: 'object.moved', d: { id: o.id, to: buyer ? { entity: buyer } : { loc: s.scene.at }, ...(part ? { qty: part, split: it.splitId } : {}) } });
+            emit({ t: 'object.moved', d: { id: o.id, to: buyer ? { entity: buyer } : { loc: s.scene.at }, ...(part ? { qty: part, split: it.splitId } : {}), ...(buyer ? { sold_to: buyer } : {}) } });
         } else if (String(it.ref).startsWith('item.')) {
             emit({ t: 'item.changed', d: { id: 'pc', item: String(it.ref).slice(5), qty: -it.units, why: 'sold' } });
             // I2: what a companion buys is theirs to carry, not gone
             if (purse !== null) emit({ t: 'item.changed', d: { id: buyer, item: String(it.ref).slice(5), qty: it.units, why: 'bought' } });
         }
     }
-    emit({ t: 'coin.changed', d: { id: 'pc', value: s.entities.pc.sheet.gold + gold, delta: gold, why: `sold ${what}` } });
-    if (purse !== null && gold > 0) emit({ t: 'coin.changed', d: { id: buyer, value: purse - gold, delta: -gold, why: `bought ${what}` } });
+    emit(coinMove(s, { id: 'pc', delta: gold, why: `sold ${what}`, base: s.entities.pc.sheet.gold }));
+    if (purse !== null && gold > 0) emit(coinMove(s, { id: buyer, delta: -gold, why: `bought ${what}`, base: purse }));
     emit({ t: 'transaction.completed', d: { to: 'pc', from: buyer, gold, for: what, at: s.scene.at, ...(offer ? { offer: offer.id } : {}) } });
     // User30 .289 A3 (GPT-Gegenreview A3): what he sold is no longer his to sell. Every other open bid, of anyone, for
     // goods he no longer holds in its units is gone with this sale (the alternatives of the same counter included); a bid

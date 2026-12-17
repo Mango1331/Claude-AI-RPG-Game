@@ -1,3 +1,4 @@
+import { coinMove } from './cash.js';
 import { sharedFight } from '../combat_roles.js';
 // Prototype C (4.3.0-c.6.6.4): automatic loot at the end of a fight Alaric won. A video-game comfort the engine owns:
 // no "I loot the corpse", no SEARCH check, no time spent. What each foe killed in the fight leaves is credited once, in
@@ -222,7 +223,7 @@ export function lootEvents(s, content, enc) {
         });
         const recipients=present.some(id=>s.party?.members[id]?.standard) && present.includes(carrier) ? present : [carrier];
         for(const [id,amount] of Object.entries(splitPool(coin,recipients))) if(amount) {
-            events.push({t:'coin.changed',d:{id,value:(s.entities[id].sheet.gold || 0)+amount,delta:amount,why:'loot'}});
+            events.push(coinMove(s,{id,delta:amount,why:'loot',base:s.entities[id].sheet.gold || 0}));
             lines.push(recipients.length===1 ? amount+' gold' : amount+' gold → '+s.entities[id].name);
         }
     }

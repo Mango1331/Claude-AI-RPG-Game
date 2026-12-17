@@ -14,6 +14,7 @@
 // (route "receipt", world.js). #pay books it through the existing paths (trade.js bookPurchase, bookSale; the gift's
 // credit) and checks everything again at that moment: the card itself (this turn, this place, the other side here),
 // the offer lines and their prices, his coin, the thing he sells, the handover not booked already.
+import { coinMove } from './cash.js';
 import { entityLabel } from '../knowledge.js';
 import { formatGold } from '../economy.js';
 import { cardSnapshot } from './domain.js';
@@ -66,7 +67,7 @@ export function nativePay(s, content, text) {
         if (coin < d.amount_gold) return no(`${formatGold(d.amount_gold)} needed, he has ${coin} gold.`);
         const events = [
             closed,
-            { t: 'coin.changed', d: { id: 'pc', value: coin - d.amount_gold, delta: -d.amount_gold, why: `paid ${name}${what ? ` for ${what}` : ''}` } },
+            coinMove(s, { id: 'pc', delta: -d.amount_gold, why: `paid ${name}${what ? ` for ${what}` : ''}`, base: coin }),
             { t: 'transaction.completed', d: { to: d.seller, gold: d.amount_gold, for: what, decision: id, native: true } },
         ];
         return { events, paid: true, line: `PAID — ${formatGold(d.amount_gold)} to ${name}${what ? ` for ${what}` : ''} (card ${id}). Wallet ${coin} gold → ${coin - d.amount_gold} gold.` };
@@ -126,7 +127,7 @@ export function nativePay(s, content, text) {
     }
     // receipt: the coin the reply told him handed, once (the gift's own identity, as the free path books it)
     if ((s.credits || []).some((c) => c.gift?.id === d.gift)) return no(`the ${formatGold(d.amount_gold)} from ${name} are booked already.`);
-    add({ t: 'coin.changed', d: { id: 'pc', value: coin + d.amount_gold, delta: d.amount_gold, why: `${name}: ${String(what || 'a gift').slice(0, 80)}` } });
+    add(coinMove(s, { id: 'pc', delta: d.amount_gold, why: `${name}: ${String(what || 'a gift').slice(0, 80)}`, base: coin }));
     add({ t: 'transaction.completed', d: { to: 'pc', from: d.seller, gold: d.amount_gold, at: s.scene.at, gift: { id: d.gift, said: String(d.said || '').slice(0, 300), why: String(what || 'a gift').slice(0, 120) }, decision: id, native: true } });
     return { events, paid: true, line: `RECEIVED — ${formatGold(d.amount_gold)} from ${name}${what ? ` (${what})` : ''} (card ${id}). Wallet ${coin} gold → ${coin + d.amount_gold} gold.` };
 }

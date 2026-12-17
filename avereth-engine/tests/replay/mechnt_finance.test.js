@@ -16,11 +16,12 @@ import { fileURLToPath } from 'node:url';
 import { engineAt } from '../../tools/replay/replay.mjs';
 import { loadNaturtest } from '../../tools/replay/naturtest.mjs';
 import { LOG_KEYS } from '../../src/validate.js';
+import { tradeText } from '../../tools/replay/contract_s3.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const E = await engineAt(path.resolve(root));
 const none = async (q) => { throw new Error(`no model call expected (${q.purpose})`); };
-const scripted = (list) => { const q = [...list]; return async ({ purpose }) => { const n = q.shift(); if (!n) throw new Error(`no recorded answer for ${purpose}`); return n.content; }; };
+const scripted = (list, map = null) => { const q = [...list]; return async ({ purpose }) => { const n = q.shift(); if (!n) throw new Error(`no recorded answer for ${purpose}`); return map ? map(n.content, purpose) : n.content; }; };
 
 /** His recorded turn i and the recorded reply, the reply's extraction with one more line (gift); append: words added to the reply. */
 async function withGift(id, i, gift, { append = '' } = {}) {
@@ -29,7 +30,9 @@ async function withGift(id, i, gift, { append = '' } = {}) {
     const user = structuredClone(run.messages[i]);
     delete user.extra.avereth;
     chat.push(user);
-    await E.runtime.prepareGenerationAsync(chat, E.content, { llm: scripted(run.answers[i] || []) });
+    // Handel Stufe 3: der aufgezeichnete Plan (vor cmd-2.0) auf das Angebotsbuch vor dem Zug übersetzt (contract_s3.mjs)
+    const before = E.host.foldChat(chat, i).state;
+    await E.runtime.prepareGenerationAsync(chat, E.content, { llm: scripted(run.answers[i] || [], (t, p) => (/^(?:plan|interpret)/.test(p) ? tradeText(t, before, E.content) : t)) });
     const narr = structuredClone(run.messages[i + 1]);
     delete narr.extra.avereth;
     narr.mes += append;

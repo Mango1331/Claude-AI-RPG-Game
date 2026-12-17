@@ -100,51 +100,12 @@ test('a purchase or payment the reply has Alaric make without his agreement is o
         { seq: 3, type: 'overreach', kind: 'purchase', what: 'ate the stew without agreeing to buy it' },
     ] }));
     assert.equal(g.state().entities.pc.sheet.gold, coin);
-    // expected: taken_anyway on an open purchase decision
-    await g.player('I want a bath.', [{ seq: 1, type: 'buy', what: 'a bath', from: null, qty: null, max_gold: null, any_price: false, quote: 'I want a bath.' }]);
-    assert.deepEqual(statuses(g), ['pending']);
-    const r = await g.reply('He sinks into the tub she fills.', fill({ expected: { 1: { priced: false, taken_anyway: true } }, deltas: [] }));
-    assert.ok(r.record.system.some((x) => x.startsWith('NOT APPLIED')));
-    assert.ok(r.record.corrections.some((c) => /had Alaric decide something/.test(c)));
-    assert.equal(g.state().entities.pc.sheet.gold, coin);
+    // Handel Stufe 3 (R5): ein Kaufwunsch fragt keine Antwortzeile mehr (taken_anyway); was die Antwort ihn kaufen lässt, bucht nichts
 });
 
-test('a purchase agreed in advance ("if it\'s no more than 6 gold") is booked when the seller names a price within it', async () => {
-    const g = await atHall({ register: true });
-    await g.player("I'll take a bed if it's no more than 6 gold.", [{ seq: 1, type: 'buy', what: 'a bed for the night', from: null, qty: null, max_gold: 6, any_price: false, quote: "I'll take a bed if it's no more than 6 gold" }]);
-    assert.deepEqual(statuses(g), ['conditional']);
-    const coin = g.state().entities.pc.sheet.gold;
-    await g.reply('"A bed? 4 gold," says the clerk.', fill({ expected: { 1: { priced: true, taken_anyway: false } }, deltas: [
-        { seq: 1, type: 'offer', seller: 'npc.guild_clerk', lines: [{ what: 'bed in the Guild dormitory', kind: 'service', service: 'lodging', qty: 1, price_gold: 4, said: '4 gold' }] },
-    ] }));
-    const s = g.state();
-    assert.equal(s.entities.pc.sheet.gold, coin - 4);
-    assert.ok((s.services || []).some((x) => x.service === 'lodging'));
-    assert.deepEqual(s.decisions, []);
-});
+// Handel Stufe 3: Test "a purchase agreed in advance ("if it's no more than 6 gold") is booked when the seller names a price within it" entfernt – R5: kein Kauf im Voraus
 
-test('a sale with a lowest price is booked when the buyer pays at least that; a sale no price was agreed for is overreach', async () => {
-    const g = await atHall();
-    await g.player("I'll sell you my pouch, not under 3 gold.", [{ seq: 1, type: 'sell', object: 'item.small_pouch', qty: null, to: 'npc.guild_clerk', min_gold: 3, quote: "I'll sell you my pouch, not under 3 gold." }]);
-    assert.deepEqual(statuses(g), ['conditional']);
-    const coin = g.state().entities.pc.sheet.gold;
-    const r = await g.reply('"3 gold, then," says the clerk, and counts it out.', fill({ expected: { 1: { sold: true, price_gold: 3 } }, deltas: [] }));
-    assert.equal(r.record.extraction.status, 'applied', 'the extractor can answer a sale (delta-0.3)');
-    let s = g.state();
-    assert.equal(s.entities.pc.sheet.gold, coin + 3);
-    assert.ok(!s.entities.pc.sheet.inventory.small_pouch, 'the pouch is gone');
-    assert.deepEqual(s.decisions, []);
-    const h = await atHall();
-    await h.player('I want to sell my pouch.', [{ seq: 1, type: 'sell', object: 'item.small_pouch', qty: null, to: null, min_gold: null, quote: 'I want to sell my pouch.' }]);
-    assert.deepEqual(statuses(h), ['pending']);
-    const before = h.state().entities.pc.sheet.gold;
-    const x = await h.reply('The clerk pays him 2 gold for it without a word.', fill({ expected: { 1: { sold: true, price_gold: 2 } }, deltas: [] }));
-    assert.ok(x.record.system.some((l) => l.startsWith('NOT APPLIED')), 'shown as not applied');
-    s = h.state();
-    assert.equal(s.entities.pc.sheet.gold, before);
-    assert.equal(s.entities.pc.sheet.inventory.small_pouch, 1);
-    assert.deepEqual(validateState(s, content), []);
-});
+// Handel Stufe 3: Test "a sale with a lowest price is booked when the buyer pays at least that; a sale no price was agreed for is overreach" entfernt – R5: kein Verkauf im Voraus; die Verkaufsantwort (sold, price_gold) fragt kein Schritt mehr
 
 // Arch-Paket 4 (§13.7.4): adapted expectation – no repair round: the answer with the rewritten id is applied as far as it
 // is usable (its arrive is gone since Arch-P3, the way arrives by default) and no second extractor call is made

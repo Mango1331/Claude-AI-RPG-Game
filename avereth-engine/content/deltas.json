@@ -54,13 +54,6 @@
         "taken": "true|false"
       }
     },
-    "buy": {
-      "summary": "did someone name a price (priced true: report that price as the seller's offer line too (he can buy it now), never only as a fact); did the reply show Alaric take, use, consume or pay for it before he himself agreed to that price (a nod or consent the reply invents for him is no agreement)",
-      "shape": {
-        "priced": "true|false",
-        "taken_anyway": "true|false"
-      }
-    },
     "pay": {
       "summary": "did someone name the amount; did the reply show Alaric pay before he himself agreed to it (a nod or consent the reply invents for him is no agreement)",
       "shape": {
@@ -72,13 +65,6 @@
       "summary": "a payment card waits for this step (Alaric has not paid): did the payee or seller refuse the coin or the deal in this reply, by their own choice (refused true closes the card; nothing changed hands). This answer may be left out",
       "shape": {
         "refused": "true|false"
-      }
-    },
-    "sell": {
-      "summary": "did a buyer take it and pay, and how much",
-      "shape": {
-        "sold": "true|false",
-        "price_gold": "int or null"
       }
     },
     "desk": {

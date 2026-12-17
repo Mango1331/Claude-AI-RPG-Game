@@ -13,6 +13,7 @@ import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 import { attackCommitted } from '../../src/v4/envelope.js';
 // Package C (.132): original answers predate the population contract; the documented conversion (tools/replay/contract_c.mjs)
 import { contractValue } from '../../tools/replay/contract_c.mjs';
+import { tradeText } from '../../tools/replay/contract_s3.mjs'; // Handel Stufe 3: scripted old trade plan translated into cmd-2.0
 
 const content = await loadProductContent();
 const f = JSON.parse(fs.readFileSync(new URL('./fixtures/run17.json', import.meta.url)));
@@ -48,8 +49,10 @@ async function act(commands, text, mutate = () => {}) {
     // record; the isolated consumer turn reads no price_told of the original publication
     rec(chat[112]).events = rec(chat[112]).events.filter(e => !(e.t === 'delta.rejected' && e.d.rule === 'price_told'));
     mutate(rec(chat[112]));
+    // Handel Stufe 3 (Z2): the reply that published the offer is the one he answers; its text shows him the price
+    chat[112].mes = price.text;
     chat[113] = { mes: text, is_user: true, is_system: false, extra: {} };
-    const result = await prepareGenerationAsync(chat, content, { type: 'normal', settings: { planner: true }, llm: async () => JSON.stringify({ commands }) });
+    const result = await prepareGenerationAsync(chat, content, { type: 'normal', settings: { planner: true }, llm: async () => tradeText(JSON.stringify({ commands }), foldChat(chat, 113).state, content) });
     return { result, record: rec(chat[113]), state: foldChat(chat).state, chat };
 }
 

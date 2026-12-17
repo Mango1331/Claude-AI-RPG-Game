@@ -108,7 +108,14 @@ function translateWith(c, book, state, content, all) {
         const limit = num(c.agreed_gold);
         if (!rows.length) return [trade(c, { line: typeof c.offer === 'string' ? c.offer : null, qty, limit })];
         const side = rows[0].side, party = rows[0].party;
-        if (lot) return [trade(c, { line: lot.ref, with: party, side, qty: null, limit })];
+        if (lot) {
+            // ein Teil eines Loses ist keine BOOK-Zeile (das BOOK führt nur das ganze Los): der Planner wählt keine Zeile, die
+            // Nachricht ist eine Anfrage nach diesem Teil
+            const lines = state?.offers?.[c.offer]?.lines || [];
+            const part = Array.isArray(c.lines) && c.lines.length ? lines.filter((l) => c.lines.includes(l.id)) : [];
+            if (part.length && part.length < lines.length) return [trade(c, { with: party, what: part.map((l) => l.what).join(', '), side, qty: null, limit })];
+            return [trade(c, { line: lot.ref, with: party, side, qty: null, limit })];
+        }
         const picked = Array.isArray(c.lines) && c.lines.length ? c.lines.map((l) => rows.find((r) => r.line === l)).filter(Boolean) : [];
         if (picked.length) {
             // dieselbe Zeile mehrmals gewählt (["l1","l1"]) ist eine Menge
@@ -116,6 +123,8 @@ function translateWith(c, book, state, content, all) {
             for (const r of picked) units.set(r, (units.get(r) || 0) + 1);
             return [...units].map(([r, n]) => trade(c, { line: r.ref, with: party, side, qty: n > 1 ? n * (r.qty || 1) : qty, limit: units.size === 1 ? limit : null }));
         }
+        // seine Annahme eines ganzen Gebots (keine Zeile gewählt): der Planner nimmt jede Zeile des Gebots, ein Korb
+        if (side === 'sell' && qty === null) return rows.map((r) => trade(c, { line: r.ref, with: party, side, limit: rows.length === 1 ? limit : null }));
         return [trade(c, { line: rows[0].ref, with: party, side, qty, alt: rows.slice(1).map((r) => r.ref), limit })];
     }
     if (c.type === 'buy') {

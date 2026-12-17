@@ -15,6 +15,7 @@ import { Chat4 } from './harness.js';
 import { prepareGenerationAsync, processReplyAny, runExtraction, extractionRequest } from '../../src/v4/runtime.js';
 import { knows, currentFacts, PC_NAME_FACT } from '../../src/knowledge.js';
 import { validateState } from '../../src/validate.js';
+import { tradeText } from '../../tools/replay/contract_s3.mjs'; // Handel Stufe 3: recorded plans of the old trade contract translated into cmd-2.0
 import { toJsonLines } from '../../tools/extract_adapter.mjs'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 
 const content = await loadContent();
@@ -31,7 +32,7 @@ class Live extends Chat4 {
             const kind = purpose.startsWith('interpret') ? 'interpret' : purpose.startsWith('extract') ? 'extract' : purpose === 'board' ? 'board' : null;
             assert.ok(kind && this.queue[kind].length, `a recorded answer for ${purpose}`);
             const next = this.queue[kind].shift();
-            return kind === 'extract' ? toJsonLines(next) : next; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
+            return kind === 'extract' ? toJsonLines(next) : kind === 'interpret' ? tradeText(next, this.state(), content) : next; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
         };
     }
 

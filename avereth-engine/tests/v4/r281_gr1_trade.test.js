@@ -54,40 +54,7 @@ const reported = (s, ctx, message) => {
 };
 
 // ------------------------------------------------------------------------------------------------ ENT-358
-test('GR1 ENT-358: the USE after his TAKE uses what that TAKE got him, never what a purchase of the reply handed him', () => {
-    const run = (want) => {
-        const s = clone(T50.state); s.entities.pc.sheet.gold = 200;
-        object(s, 'obj.gr1.loaf', 'loaf of bread', { loc: s.scene.at }); // a ware lying on Tam's crate
-        s.turn += 1;
-        const message = `I buy the loaf of bread for at most 4 gold. I take ${want === 'apple' ? 'an apple from the bowl' : 'the loaf'} and eat it.`;
-        const { ctx } = turn(s, message, [
-            { seq: 1, type: 'buy', what: 'loaf of bread', from: TAM, qty: null, max_gold: 4, any_price: false, quote: 'I buy the loaf of bread for at most 4 gold', price_evidence: { basis: 'total', quote: '4 gold' } },
-            { seq: 2, type: 'take', object: { new: want }, qty: null, quote: `I take ${want === 'apple' ? 'an apple from the bowl' : 'the loaf'}` },
-            { seq: 3, type: 'use', object: { new: want }, qty: null, quote: 'and eat it' },
-        ]);
-        assert.deepEqual(ctx.resolutions.map((r) => r.status), ['conditional', 'authorized', 'conditional']);
-        reported(s, ctx, message);
-        const prose = `Tam taps the loaf on the crate. "2 gold for the loaf of bread." Alaric takes ${want === 'apple' ? 'an apple from the bowl' : 'the loaf'} and bites into it.`;
-        // the test-mode Decision Ownership check (tests/helpers.js) has no gate yet for an offer that books a ware lying at
-        // the place (holder loc), on HEAD as now; the product runs without it. Off for this one reply, as in the review probe
-        assertOwnership(false);
-        try { return applyWorld(clone(s), content, { scene: 'here', expected: { 2: { taken: true } }, deltas: [{ seq: 1, type: 'offer', seller: TAM, lines: [{ what: 'loaf of bread', kind: 'goods', service: null, qty: 1, price_gold: 2, said: '2 gold for the loaf of bread', phase: 'firm', condition: null, pricing: { basis: 'total', quote: '2 gold' }, equipment: false }] }] }, { msg: 700, prose }); } finally { assertOwnership(true); }
-    };
-    // until GR1: the bought loaf (holder loc before the purchase) was taken for the TAKE's thing and eaten; no apple existed
-    let w = run('apple');
-    assert.ok(w.events.some((e) => e.t === 'transaction.completed'), 'the purchase is booked once');
-    assert.deepEqual(w.state.objects['obj.gr1.loaf'].holder, { entity: 'pc' }, 'until GR1: the bought loaf was used up by the USE of the apple');
-    const apples = Object.values(w.state.objects).filter((o) => o.name === 'apple');
-    assert.equal(apples.length, 1, 'until GR1: the bare confirmation of his TAKE made no apple (the purchase stood in for it)');
-    assert.deepEqual(apples[0].holder, { consumed: 'pc' }, 'the apple his TAKE got him is what he eats');
-    assert.deepEqual(w.events.find((e) => e.t === 'cmd.completed' && e.d.seq === 3)?.d, { seq: 3, ok: true, reason: null });
-    assert.deepEqual(validateState(w.state, content), []);
-    // protection: a TAKE of the very goods he bought makes no second piece of them, and the purchase is no TAKE to use up
-    w = run('loaf of bread');
-    assert.equal(Object.values(w.state.objects).filter((o) => /loaf/.test(o.name)).length, 1, 'no second loaf out of nothing');
-    assert.deepEqual(w.state.objects['obj.gr1.loaf'].holder, { entity: 'pc' });
-    assert.ok(!w.events.some((e) => e.t === 'object.consumed'));
-});
+// Handel Stufe 3: Test "GR1 ENT-358: the USE after his TAKE uses what that TAKE got him, never what a purchase of the reply handed him" entfernt – setzt Kauf mit Vorab-Grenze und Buchung aus der Antwort voraus (R5 entfernt)
 
 // ------------------------------------------------------------------------------------------------ ENT-355
 test('GR1 ENT-355: a companion whose purse is not booked is no trader of the story: no purchase from them, no sale to them', () => {
@@ -128,42 +95,7 @@ test('GR1 ENT-355: a companion whose purse is not booked is no trader of the sto
 });
 
 // ------------------------------------------------------------------------------------------------ ENT-360/361
-test('GR1 ENT-360/361: a buy at the destination of a GO of the same message binds his limit as the buy handler does', () => {
-    const f = JSON.parse(fs.readFileSync(new URL('./fixtures/run22_prebatch.json', import.meta.url)));
-    const clerk = 'npc.npclodging_clerk', at = 'loc.alderwatch.test_inn';
-    const destination = (text, buy, price) => {
-        const s = applyWorldLegacy(clone(f.purchase.state), content, clone(f.purchase.answers[0]), { msg: f.purchase.i, prose: f.purchase.prose }).state;
-        s.offers = {}; s.entities.pc.sheet.gold = 200;
-        s.places[at] = { id: at, name: 'Test Inn', kind: 'site', parent: 'loc.alderwatch', realm: 'realm.valedorn_crown', tags: [] };
-        const p = playerTurnV4(s, content, text, { c: true, msg: 500, commands: [{ seq: 1, type: 'go', to: at, quote: 'I go to the Test Inn' }, { seq: 2, type: 'buy', what: 'a corner room', from: clerk, ...buy }] });
-        const offer = { seq: 3, type: 'offer', seller: clerk, scene: at, lines: [{ what: 'a corner room', kind: 'service', service: 'lodging', qty: buy.qty || 1, price_gold: price, said: `The innkeeper offers a corner room for ${price} gold.`, equipment: false }] };
-        const r = applyWorldLegacy(clone(p.state), content, { scene: at, expected: { 1: { arrived: true, at, with: [] }, 2: { priced: true, taken_anyway: false } }, deltas: [{ seq: 1, type: 'arrive', at, with: [], forced_by: null }, { seq: 2, type: 'enter', who: clerk, scene: at }, offer] }, { msg: 502, prose: `The innkeeper offers a corner room for ${price} gold.` });
-        return { p, r };
-    };
-    // until GR1: a limit of 500 cp his words ("fifty copper") do not carry opened a decision of 500 cp; 60 cp were paid
-    let { p, r } = destination('I go to the Test Inn and take a corner room for at most 50 gold.',
-        { max_gold: 500, any_price: false, quote: 'take a corner room for at most 50 gold', price_evidence: { basis: 'total', quote: '50 gold' } }, 60);
-    const res = p.state.last.outcome.resolutions.find((x) => x.seq === 2);
-    assert.equal(res.status, 'pending', 'until GR1: BUYS AT DESTINATION within 500 gold');
-    assert.equal(res.reason, 'limit not proven');
-    // Arch-P3/4 (§13.4.2): no purchase decision at all → the coupled buy runs through the buy handler at the command, as at
-    // a present seller: its open decision carries no limit and no "any price" (no consent in advance); nothing is paid
-    assert.deepEqual(p.state.decisions.filter((d) => d.kind === 'purchase').map((d) => [d.max_gold, d.any_price, d.priced]), [[null, false, false]], 'no consent in advance');
-    assert.ok(!r.events.some((e) => e.t === 'transaction.completed'), 'until GR1: 60 cp paid against his "50 gold"');
-    assert.equal(r.state.entities.pc.sheet.gold, p.state.entities.pc.sheet.gold);
-    // a price per unit for several units is no total, at the destination as here
-    ({ p, r } = destination('I go to the Test Inn and take two corner rooms, at most 10 gold each.',
-        { qty: 2, max_gold: 20, any_price: false, quote: 'take two corner rooms, at most 10 gold each', price_evidence: { basis: 'unit', quote: '10 gold' } }, 20));
-    assert.equal(p.state.last.outcome.resolutions.find((x) => x.seq === 2).status, 'clarify');
-    assert.ok(!p.state.decisions.some((d) => d.kind === 'purchase'));
-    assert.ok(!r.events.some((e) => e.t === 'transaction.completed'));
-    // protection: a limit his words carry is his consent at the destination, booked once after the arrival
-    ({ p, r } = destination('I go to the Test Inn and take a corner room for at most 50 gold.',
-        { max_gold: 50, any_price: false, quote: 'take a corner room for at most 50 gold', price_evidence: { basis: 'total', quote: '50 gold' } }, 40));
-    assert.equal(p.state.last.outcome.resolutions.find((x) => x.seq === 2).status, 'conditional');
-    assert.equal(r.events.filter((e) => e.t === 'transaction.completed').length, 1);
-    assert.equal(r.state.entities.pc.sheet.gold, p.state.entities.pc.sheet.gold - 40);
-});
+// Handel Stufe 3: Test "GR1 ENT-360/361: a buy at the destination of a GO of the same message binds his limit as the buy handler does" entfernt – Vorab-Einwilligung mit Grenze am Ziel (R5 entfernt)
 
 // ------------------------------------------------------------------------------------------------ ENT-354
 test('GR1 ENT-354: a position he sells of a bid priced per line is settled; the others stay open at their own prices', () => {
@@ -180,7 +112,9 @@ test('GR1 ENT-354: a position he sells of a bid priced per line is settled; the 
     let s = hall();
     let r = turn(s, 'Deal for the pelt. And the fangs, deal.', [accept(['l1'], 'Deal for the pelt'), accept(['l2'], 'And the fangs, deal', 2)]);
     assert.deepEqual(r.ctx.resolutions.map((x) => x.status), ['resolved', 'resolved']);
-    assert.match(r.ctx.actions[1], /SELLS — wolf fang ×2 to Tam for 6 gold/, 'until GR1: "SOLD — with the lot above." and no booking');
+    // Handel Stufe 3: both lines of one message with Tam are one basket, booked once (step 2 refers to step 1)
+    assert.match(r.ctx.actions[0], /SELLS — wolf pelt ×1, wolf fang ×2 to Tam for 21 gold/, 'until GR1: "SOLD — with the lot above." and no booking');
+    assert.match(r.ctx.actions[1], /part of the trade with Tam in step 1 above; nothing is booked twice/);
     assert.equal(s.entities.pc.sheet.gold, 71);
     assert.equal(s.objects['obj.gr1.fang'].holder.entity, TAM);
     assert.equal(s.offers['offer.gr1.bid'].status, 'accepted');
@@ -197,14 +131,13 @@ test('GR1 ENT-354: a position he sells of a bid priced per line is settled; the 
     assert.equal(s.entities.pc.sheet.gold, 71);
     assert.equal(s.offers['offer.gr1.bid'].status, 'accepted');
     // what is left of the bid is sold only at a price of its own: never for nothing, never at the lot's price
+    // Handel Stufe 3: a bid with a position of no price of its own is one lot in the BOOK (21 gold for all); the pelt alone
+    // is no line of it – his words ask for it (WANTS TO SELL) and nothing is booked; formerly the pelt sold at its 15 gold
     s = hall(null);
-    turn(s, 'Deal, but only for the pelt.', [accept(['l1'], 'Deal, but only for the pelt')]);
-    assert.equal(s.entities.pc.sheet.gold, 65);
-    s.turn += 1;
-    r = turn(s, 'And the fangs, deal.', [accept(['l2'], 'And the fangs, deal')], 601);
-    assert.equal(r.ctx.resolutions[0].status, 'refused');
-    assert.match(r.ctx.actions[0], /for 2 wolf fang the buyer has named no price of its own/);
-    assert.equal(s.entities.pc.sheet.gold, 65);
+    r = turn(s, 'Deal, but only for the pelt.', [accept(['l1'], 'Deal, but only for the pelt')]);
+    assert.equal(s.entities.pc.sheet.gold, 50);
+    assert.match(r.ctx.actions[0], /WANTS TO SELL/);
+    assert.deepEqual(s.objects['obj.gr1.pelt'].holder, { entity: 'pc' });
     assert.deepEqual(s.objects['obj.gr1.fang'].holder, { entity: 'pc' });
     // protection: the whole lot accepted whole is sold at the lot's price and closes the bid as one event, as before
     s = hall();
@@ -214,8 +147,10 @@ test('GR1 ENT-354: a position he sells of a bid priced per line is settled; the 
     // ... and a second acceptance of what that sale booked is "with the lot above", booking nothing again
     s = hall();
     r = turn(s, 'Deal. The fangs too.', [accept(null, 'Deal.'), accept(['l2'], 'The fangs too', 2)]);
-    assert.equal(r.ctx.actions[1], '2. SOLD — with the lot above.');
-    assert.equal(s.entities.pc.sheet.gold, 71);
+    // Handel Stufe 3 (consentOf Z1 stock): the fangs twice in one message are more than he holds; the basket with Tam is refused
+    // as a whole and nothing is booked, never twice (formerly the second step was "SOLD — with the lot above.")
+    assert.ok(r.ctx.resolutions.every((x) => x.status === 'refused'), JSON.stringify(r.ctx.resolutions));
+    assert.equal(s.entities.pc.sheet.gold, 50);
 });
 
 // ------------------------------------------------------------------------------------------------ Etappe 7 / ENT-356

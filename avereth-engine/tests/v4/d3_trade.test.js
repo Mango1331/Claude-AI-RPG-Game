@@ -44,13 +44,14 @@ test('D3 M3-W-32063 #31: his plain "pay the innkeeper" for the named price buys 
     const g = await inn();
     const keeper = idOf(g, 'Brenna');
     await say(g, 'I ask about a bed.');
-    await g.reply(INN_REPLY, { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: keeper, lines: [LINE('a cot upstairs and breakfast', 5, 'Five gold, the night')] }] });
+    // Testarchitektur 2.0: die Wirtin nennt den Richtpreis 7 (content/prices.json); geprüft wird die Zahlung ohne Übergabeverb
+    await g.reply(INN_REPLY.replace(/Five gold/g, 'Seven gold').replace(/five gold/g, 'seven gold'), { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: keeper, lines: [LINE('a cot upstairs and breakfast', 7, 'Seven gold, the night')] }] });
     const offer = open(g, (o) => o.seller === keeper)[0];
     assert.equal(offer?.lines[0].terms, 'firm', 'the price is stored and binds');
     const before = coin(g);
-    await say(g, 'I book the cot for the night at five gold, pay the innkeeper, then sleep until morning.', { type: 'pay', to: keeper, amount_gold: 5, for: 'the cot upstairs and breakfast',
-        money: { quote: 'five gold' }, recipient_quote: 'the innkeeper', quote: 'I book the cot for the night at five gold, pay the innkeeper' });
-    assert.equal(coin(g), before - 5, steps(g));
+    await say(g, 'I book the cot for the night at seven gold, pay the innkeeper, then sleep until morning.', { type: 'pay', to: keeper, amount_gold: 7, for: 'the cot upstairs and breakfast',
+        money: { quote: 'seven gold' }, recipient_quote: 'the innkeeper', quote: 'I book the cot for the night at seven gold, pay the innkeeper' });
+    assert.equal(coin(g), before - 7, steps(g));
     assert.doesNotMatch(steps(g), /NOT PAID/);
     reloaded(g);
 });

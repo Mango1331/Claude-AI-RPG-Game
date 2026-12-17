@@ -131,7 +131,10 @@ test('(5) Feilschen: ein gesenkter Preis derselben Begegnung ersetzt die Positio
     assert.notEqual(n.id, o.id);
     assert.equal(n.lines[0].price_gold, 8);
     assert.deepEqual(paid(accept(haggled.state, n, 'Deal, 8 gold.', { agreed_gold: 8, price_evidence: { basis: 'total', quote: '8 gold' } })), [-8]);
-    assert.deepEqual(status(accept(haggled.state, o, 'I take the cloak.')), ['refused'], 'the old price is no longer on offer');
+    // Stufe 3: die Annahme des ersetzten Angebots ist eine Anfrage ohne vereinbarten Preis; gezahlt wird nichts
+    const old = accept(haggled.state, o, 'I take the cloak.');
+    assert.deepEqual([status(old), paid(old)], [['pending'], []], 'the old price is no longer on offer');
+    assert.equal(old.ctx.resolutions[0].reason, 'no_price');
 });
 
 test('(6) Preisgrenze und Guthaben: über der Grenze oder ohne Deckung wird nichts gebucht', () => {

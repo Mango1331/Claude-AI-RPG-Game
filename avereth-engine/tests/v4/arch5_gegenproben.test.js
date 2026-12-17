@@ -103,15 +103,16 @@ test('Gegenprobe C – etablierte Person und Unterkunft: Maren bei der Rückkehr
         assert.ok(g.state().scene.present.includes(clerk), 'she is here');
         // a bed: her offer, his payment and his sleep in one message (Arch-P4 (7): the night runs in the bed booked)
         await act(g, 'Is there a bed for the night?');
-        await answer(g, 'Maren nods. "A bed in the Guild dormitory is 4 gold a night."',
-            OFFER(clerk, [LINE('bed in the Guild dormitory', 4, '4 gold a night', 1, { kind: 'service', service: 'lodging' })]));
+        // Testarchitektur 2.0: der Richtpreis eines Betts ist 7 (content/prices.json); erzählt wird er, damit die Zusage bucht
+        await answer(g, 'Maren nods. "A bed in the Guild dormitory is 7 gold a night."',
+            OFFER(clerk, [LINE('bed in the Guild dormitory', 7, '7 gold a night', 1, { kind: 'service', service: 'lodging' })]));
         const bed = openOffer(g, clerk, /bed in the Guild dormitory/);
         assert.ok(bed, 'the offer stands');
         const coin = gold(g), minute = g.state().clock.minute;
         // the night ends on a new day: the day's board goes up at the hall with it (.287 QUEST-06, one generator call)
         await only(g, ['plan'], () => say(g, 'I pay for the bed and sleep until morning.', { type: 'offer.accept', offer: bed.id, lines: [bed.lines[0].id], qty: null, quote: 'I pay for the bed' }, SLEEP()));
         assert.deepEqual(lastUser(g).events.findLast((e) => e.t === 'outcome.recorded').d.outcome.resolutions.map((r) => [r.type, r.status]), [['trade', 'resolved'], ['activity', 'resolved']]);
-        assert.equal(gold(g), coin - 4);
+        assert.equal(gold(g), coin - 7);
         assert.ok(g.state().clock.minute > minute + 600, 'the night passes');
         assert.equal((g.state().services || []).filter((x) => x.service === 'lodging').length, 1);
         const night = g.state().clock.minute - minute;
@@ -123,7 +124,7 @@ test('Gegenprobe C – etablierte Person und Unterkunft: Maren bei der Rückkehr
         await act(g, 'I greet Maren.');
         await answer(g, 'Maren returns his greeting.', PERSON({ ref: 'Maren', id: clerk, name: 'Maren', role: 'guild clerk' }));
         assert.equal(people(g).length, npcs);
-        assert.equal(gold(g), coin - 4, 'nothing booked twice');
+        assert.equal(gold(g), coin - 7, 'nothing booked twice');
         whole(g, 'C');
     });
 });
@@ -209,7 +210,7 @@ test('Gegenprobe E – Fehlertoleranz: kaputte Zeile, leere Antwort mit Notfalla
         const { g, clerk } = await registered();
         const coin = gold(g);
         // (1) his conditional bed; the answer has a broken line between two good ones: the good ones stand – the clerk's bed
-        // at 4 gold is on offer (Handel Stufe 3, R5: the reply books nothing, his limit included)
+        // is on offer, recorded at the engine's reference price 7 (Handel Stufe 2/3, R5: the reply books nothing, his limit included)
         await act(g, "I'll take a bed if it's no more than 6 gold.", { type: 'buy', what: 'a bed for the night', from: clerk, qty: null, max_gold: 6, any_price: false, quote: "I'll take a bed if it's no more than 6 gold" });
         const broken = await readBy(g, '"A bed? 4 gold," says Maren, and he counts it out.', [J(
             OFFER(clerk, [LINE('a bed for the night', 4, '4 gold', 1, { kind: 'service', service: 'lodging' })]),
@@ -219,7 +220,7 @@ test('Gegenprobe E – Fehlertoleranz: kaputte Zeile, leere Antwort mit Notfalla
         assert.deepEqual(broken.calls, ['extract'], 'usable lines: no further call');
         assert.equal(gold(g), coin, 'nothing bought from the reply');
         assert.equal((g.state().services || []).filter((x) => x.service === 'lodging').length, 0);
-        assert.ok(Object.values(g.state().offers).some((o) => o.status === 'open' && o.lines.some((l) => l.service === 'lodging' && l.price_gold === 4)), 'the good offer line stands');
+        assert.ok(Object.values(g.state().offers).some((o) => o.status === 'open' && o.lines.some((l) => l.service === 'lodging' && l.price_gold === 7)), 'the good offer line stands (at the reference price 7, Testarchitektur 2.0)');
         // (2) an empty answer while a new person is met: the one emergency retry reads her
         await act(g, 'I greet the woman by the window.');
         const empty = await readBy(g, 'A grey-haired woman by the window nods back. "Ilse," she says.', ['', PERSON({ ref: 'Ilse', name: 'Ilse', role: 'traveller' })]);

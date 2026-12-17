@@ -1,6 +1,7 @@
 // AP-07 Unterkunft und Personenidentität (Abschließende Problemliste .298; N-02/B-03, User30 .288 msg 62/64/68): sein Zimmer
 // bei gebuchter Unterkunft ist das Gasthaus, kein neuer Ort der Stadt; der Wirt wird dort wiedererkannt. Zwei Wirte in zwei
 // Gasthäusern bleiben zwei Personen. Node-Hostpfad mit Mock-Planer und Mock-Extractor, ohne Modell.
+// Testarchitektur 2.0: das Zimmer kostet den Richtpreis 7 (content/prices.json), damit die Zusage bucht; geprüft werden Ort und Person.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadProductContent } from '../helpers.js';
@@ -8,14 +9,14 @@ import { campaign, say, walk, GO, inject } from './patch8_lib.js';
 
 const content = await loadProductContent();
 const KEEPER = (ref, desc) => ({ seq: 1, type: 'person.new', ref, name: null, role: 'innkeeper', desc: [desc], present: true, relevant: true, threat: false, at: null, band: 'SHORT' });
-const ROOM = (seller) => ({ seq: 2, type: 'offer', seller, lines: [{ what: 'a room for the night', kind: 'service', service: 'lodging', qty: 1, price_gold: 4, said: '4 gold a night' }] });
+const ROOM = (seller) => ({ seq: 2, type: 'offer', seller, lines: [{ what: 'a room for the night', kind: 'service', service: 'lodging', qty: 1, price_gold: 7, said: '7 gold a night' }] });
 const innkeepers = (g) => Object.values(g.state().entities).filter((e) => e.kind === 'npc' && (e.descriptors || []).some((d) => /innkeeper/.test(d)));
 const roomOffer = (g) => Object.values(g.state().offers).find((o) => o.status === 'open' && o.lines.some((l) => l.service === 'lodging'));
 
 async function lodged() {
     const g = await campaign(content, { cls: 'Mage', skills: 'Arcane Bolt + Arcane Ward' });
     await walk(g, 'loc.alderwatch', { text: '*i walk into town to the inn*', at: { new: { name: 'The Dented Kettle', kind: 'site', parent: 'loc.alderwatch' } },
-        deltas: [KEEPER('keeper', 'stout innkeeper'), ROOM('keeper')], prose: 'He goes. "A room is 4 gold a night," the innkeeper says.' });
+        deltas: [KEEPER('keeper', 'stout innkeeper'), ROOM('keeper')], prose: 'He goes. "A room is 7 gold a night," the innkeeper says.' });
     const inn = g.state().scene.at;
     await say(g, 'I pay for the room.', { type: 'offer.accept', offer: roomOffer(g).id, lines: ['l1'], qty: null, quote: 'I pay for the room' });
     await g.reply('He pays; the innkeeper hands him a key.', { expected: {}, deltas: [] });

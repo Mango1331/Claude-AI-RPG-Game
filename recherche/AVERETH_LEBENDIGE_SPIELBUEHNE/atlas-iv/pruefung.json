@@ -1,0 +1,1 @@
+{"profile":"quick","files":13,"version":"4.3.0-c.6.6.305","sha":"e41f9cfd21096bdb59eb60bd663931e9d55f9aad","dirty":false,"ms":85710,"ok":true,"phases":[{"phase":"node","ms":85710,"status":"passed","counts":{"tests":76,"failed":0,"passed":76,"cancelled":0,"skipped":0,"todo":0,"topLevel":76,"suites":0},"known":[],"stale":[],"problems":[]}]}

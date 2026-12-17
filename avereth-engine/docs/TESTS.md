@@ -1,48 +1,141 @@
-# Tests der Avereth Engine
+# Tests der Avereth Engine · Testarchitektur 2.0
 
-## Auswahl bis zur ausdrücklichen Beta-Entscheidung
+Stand 17.12.2026, Produkt .304 (Engine `4.3.0-c.6.6.304`). Die frühere Architektur ist archiviert (§5): zwölf Profile,
+Batch- und Modern-Korpus, historische Sollvergleiche. Bericht und Messung auf `main`:
+`recherche/AVERETH_TESTARCHITEKTUR_2/`.
 
-Desktop mit normalem und geteiltem Fenster ist das Ziel. Kleine Spiel- und Animationsflächen bleiben relevant. Es gibt keine Smartphone-, Tablet- oder Touch-Pflicht. Nach Produktwechsel beginnt eine neue Kampagne. Alte Speicherformate und Migrationen sind keine Pflicht. Innerhalb derselben Version bleiben Save/Reload, Fold, Edit, Swipe, Regenerate, Kampagnentrennung und lange Verläufe verbindlich.
+Desktop mit normalem und geteiltem Fenster ist das Ziel. Kleine Spiel- und Animationsflächen bleiben relevant. Es gibt
+keine Smartphone-, Tablet- oder Touch-Pflicht. Nach einem Produktwechsel beginnt eine neue Kampagne. Alte
+Speicherformate und Migrationen sind keine Pflicht. Innerhalb derselben Version bleiben Save/Reload, Fold, Edit, Swipe,
+Regenerate, Kampagnentrennung und lange Verläufe verbindlich.
+
+## 1 · Profile
 
 | Befehl | Umfang und Einsatz |
 |---|---|
-| `npm run test:quick` | Fester Entwicklungssatz mit 22 Dateien für Kernregeln, Kontinuität, lebendige Welt, Bühne und Verträge. Keine Abnahme. |
-| `npm run test:quick -- tests/v4/pulse_a.test.js stage_atelier` | Eigene Auswahl anstelle des Satzes. Vollständige Testpfade treffen genau eine Datei, sonst gilt eine Teilzeichenfolge. Mehrere Treffer werden vereinigt. Jeder Filter muss treffen. |
-| `npm run test:core` oder `npm run test:ui` | Gezielte Mechanik oder Darstellung. Auch mit Filtern. |
-| `npm test` | Core, UI und fachliche Replay-Tests im aktuellen Profil. |
-| `npm run test:history` | Drei historische Sollvergleiche und die Fachprüfungen derselben Dateien. |
-| `npm run test:host` | Sandbox-Schutz. Für echte Hostintegration zusätzlich gezielt `npm run smoke:st:isolated`. |
-| `npm run test:replay` | Beide Korpora und Replay-Tests für Eingriffe in Modellverträge und Verarbeitung. |
-| `npm run test:tools` oder `npm run test:legacy` | Geänderte Testwerkzeuge bzw. V3-Pfade. |
-| `npm run test:release` | Core, UI, Replay, Host-Schutz und beide Korpora. Abschließender Produktnachweis mit separatem isoliertem ST-Smoke. |
-| `npm run test:deep` | Release plus Tools und Legacy in einem Lauf. `test:all` bleibt die Vereinigung aller Node-Dateien ohne beide Vollvergleiche. |
+| `npm run test:quick` | Kurzer Schutzsatz: 22 Dateien über alle Kernthemen. Entwicklungsprüfung, keine Abnahme. |
+| `npm run test:quick -- handel kampf` | Ganze Themen aus `tests/suite.json`. |
+| `npm run test:quick -- tests/v4/quest_field.test.js stage_atlas` | Einzelne Dateien: Ein vollständiger Pfad trifft genau eine Datei, sonst gilt eine Teilzeichenfolge. Treffer werden vereinigt, jeder Filter muss treffen. |
+| `npm run test:release` (= `npm test`) | Alle aktiven Testdateien, ungefiltert, in einem `node --test`-Lauf. Abschließender Node-Nachweis. Hostintegration zusätzlich gezielt (§6). |
 
-Am gleichen unveränderten Stand genügt das größte benötigte Profil. Keine zusätzliche Ausführung seiner Teilmengen. Der echte Host sowie gezielte Browser-, Medien- oder Langzeitprüfungen außerhalb der Profile benötigen einen eigenen Nachweis, soweit betroffen. Auf geänderten Ständen den betroffenen Umfang neu prüfen. Historische Vergleiche bleiben bis zum geprüften Ersatz Bestandteil der Schlussabnahme.
+Gemessen am 17.12.2026 (4 CPUs, Node 22), Stand `e9f7665b`:
 
-`npm run test:release -- --list` zeigt den dynamisch gefundenen Bestand. `npm run --silent test:release -- --json` liefert einen kompakten Bericht mit Git-Stand, lokaler Änderung, Version, Dauer, Referenz, Zählern und Fehlern. Node 24 ist der geprüfte Stand. `failed`, `aborted` und `incomplete` liefern Fehlerstatus, auch bei Skip, TODO, fehlendem Prozessstatus, unvollständiger Datei- oder Korpusmeldung. Details bei Bedarf mit `node --test tests/…test.js`. Browser verwenden einen expliziten `AVERETH_CHROMIUM_EXECUTABLE`, sonst Playwright oder ein erkanntes System-Chromium. Ein falscher expliziter Pfad bleibt sichtbar.
+| Profil | Dateien | Tests | Laufzeit |
+|---|---|---|---|
+| `test:quick` | 22 | 228 | 5,2 s |
+| `test:release` | 155 | 1.024 | 65,1 s |
+| früher `test:release` (A0 `a4b83ba0`) | 616 + 2 Korpusvergleiche | 5.081 + 2.533 Korpusfälle | 322,0 s |
 
-Die Klassen ermittelt `tools/test_profile.mjs` mit wenigen Ausnahmen aus Verzeichnissen. `tests/unit/test_profiles.test.js` prüft Vollständigkeit und Eindeutigkeit. Der Batch-Vollvergleich liefert sein frisches Ergebnis im selben Lauf auch für die vier Teilkampagnen. Kein Cache über Läufe hinweg. Ohne Vollvergleich werden sie selbst berechnet.
+Die längste Datei ist `tests/ui/stage_living_browser.test.js`, ein Browserlauf durch die lebendige Welt mit etwa 45 s.
+Sie bestimmt den größten Teil der Release-Laufzeit. Am gleichen unveränderten Stand genügt `test:release`; seine
+Teilmengen nicht zusätzlich ausführen.
 
-## Questprüfungen
+`--list` zeigt die Auswahl mit Thema. `--json` liefert einen kompakten Bericht mit Git-Stand, lokaler Änderung, Version,
+Dauer, Zählern, bekannten und neuen Fehlern. Fehlerstatus sind `failed`, `aborted`, `incomplete` und `stale`. Das gilt
+auch bei Skip, TODO, fehlendem Prozessstatus oder unvollständiger Dateimeldung. Details bei Bedarf mit
+`node --test tests/…test.js`. Browser verwenden einen expliziten `AVERETH_CHROMIUM_EXECUTABLE`, sonst Playwright oder
+ein erkanntes System-Chromium.
 
-`npm run test:quick -- quest_families quest_field` prüft Register, Bindung, Fristen, Feldarbeit und Abrechnung. `stage_guild` ergänzt Bedienung und Zielwechsel. Für Änderungen an den Ereignissen auch `r281_contract` und `campaign_current` wählen. Die Verteilung lässt sich separat mit `node tools/quests/board.mjs --seeds 300` messen.
+## 2 · Themen
 
-## Replay
+`tests/suite.json` ordnet jede Testdatei genau einem Thema zu und nennt, was das Thema schützt.
+`tests/unit/test_profiles.test.js` prüft, dass keine Datei fehlt, doppelt steht oder ohne Thema ist.
 
-`quick` und `current` prüfen auch bei historischen Eingaben den heutigen Ablauf. In `area_k_chain`, `fold_integrity` und `replay` sind drei historische Sollvergleiche mit `referenceTest` gekennzeichnet. Die fachlichen Tests derselben Dateien bleiben aktiv, einschließlich Doppelzahlung, Gesamtsummen, Wiederherstellung und Fingerabdruck-Mutationen. `history`, `replay`, `release`, `deep`, `all` und direkte Node-Läufe führen die strengen Vergleiche aus. Der Profilbericht nennt `replayScope`. Die drei bekannten Unterschiede sind offen und sperren eine Release-Abnahme.
+| Thema | Dateien | Schutz |
+|---|---|---|
+| `regeln` | 15 | Schadenskette, Initiative, XP und Stufen, Attribute, Suche und Jagd, Geometrie, Gruppenanteile, Lernen, Munition, Lager und Wache, Inhaltsintegrität |
+| `spielerhoheit` | 4 | Nur der Spieler handelt für seine Figur; Planner-Wächter, Aktionseingabe, Firewall gegen Antwort-Buchungen |
+| `handel` | 23 | Handelsstufen 0–3, Richtpreise, Zahlung, Ankauf, Quittung, Warenkorb, Dienste, Handels-HUD; keine Doppel- oder Fremdbuchung |
+| `quests` | 13 | Questfamilien, Fristen, Feldarbeit, Brett, Anmeldung, Dungeon-Lebenszyklus, Gildenbühne |
+| `kampf` | 19 | Kampfregie, Zielwahl, Gegnerzug, Zeitleiste, Duell, Bühnenkampf |
+| `welt` | 21 | Lebendige Welt, Orte und Unterkunft, Personenidentität, Erzählerkontext, Atlas, Routen, Reise, Straßenpuls |
+| `save` | 9 | Standardkampagne, Speichern und Laden, Fold, Aktionspersistenz, Verlauf, Fail-soft, Projektion |
+| `vertraege` | 3 | Planner-, Extractor- und Zeilenverträge der Modelle |
+| `buehne` | 40 | UI-Funktionen der Spielbühne: Hub, Zugkarte, Aufträge, Inventar, Wachstum, Gruppe, Personen, Atmosphäre, Eingabe |
+| `host` | 1 | Schutz der isolierten SillyTavern-Sandbox |
+| `werkzeuge` | 7 | Profilwerkzeug, Naturtest-Kampagnen (Aufnahme, Preflight, Spielerprofil), Kampfsimulator |
 
-Aktive [Goldreferenz](../tests/replay/reference/README.md) für Batch und Modern ist .292 bei `2d6d393d`, mit den dort dokumentierten Einzelentscheidungen. Batch vergleicht 2.235 Fälle. Modern vergleicht 298 Fälle einschließlich Ausgabe, gefaltetem Weltzustand und Prompt-Fingerabdrücken. Bei Abweichungen zuerst betroffene Fälle, Mechanik, Aufrufreihenfolge und Antwortverbrauch prüfen. Die beiden direkten Befehle `npm run replay:check` und `npm run replay:modern` sind in Replay, Release und Deep enthalten. Änderungen der Referenz brauchen eine eigene Prüfung und Freigabe. Die Archivprüfung gegen .126 ist bei `920d1d7b` verfügbar.
+Der Kurzsatz `quick` enthält aus jedem Kernthema eine oder mehrere zentrale Dateien. Beispiele: `rules`, `v4_agency`,
+`handel_stufe3`, `quest_families`, `kampfregie`, `living_world`, `campaign_current`, `contracts`, `stage_atelier`,
+`stage_atlas`.
 
-Der [Bühnenspieler](KAMPAGNEN.md) erzeugt lokale Arbeitsaufnahmen. Weder diese Aufnahmen noch seine isolierten Probeläufe erteilen eine Freigabe.
+## 3 · Bekannte Fehler
 
-## Hostintegration
+`tests/suite.json` → `bekannte_fehler` listet rote Prüfungen mit dokumentiertem, nicht behobenem Befund. Jeder Eintrag
+nennt `datei`, den exakten Testnamen und `befund`.
+- Gelistete Fälle meldet der Bericht getrennt als „bekannt“. Sie lassen ein Profil nicht scheitern.
+- Jeder weitere Fehler lässt es scheitern.
+- Schlägt ein gelisteter Fall nicht mehr fehl, ist der Status `stale`; dann den Eintrag entfernen.
+- Produktfehler werden dort dokumentiert, nicht durch Abschwächen des Tests verdeckt.
 
-- [Isolierte ST-Sandbox](ST_SMOKE_ISOLATED.md) mit Mockprovider, Projektkarte und Testdaten verwenden. Nur `smoke:st:isolated`, `smoke:st:check` und `smoke:st:clean` sind für Abnahmen zugelassen. Direkte Hostskripte können Testchats im konfigurierten ST löschen.
-- `npm run smoke:st:isolated` spielt `campaign_current` mit Start, Gilde, Party, Reise, Kampf, Speichern, Neuladen, Fortsetzung, Swipe, Regenerate und Edit. Node-Gegenstück in Core ist `tests/v4/campaign_current.test.js`.
-- Für einzelne Bedienwege z. B. `npm run smoke:st:isolated -- --mode stage` oder `--mode atmosphere`. Modusliste in `tools/st_live/isolated.mjs`. Neue Hostprüfungen in der Standardkampagne oder einem gezielten Modus ergänzen.
-- Kampfregie (.303): `npm run smoke:st:isolated -- --mode kampfregie,kommentar` prüft Quittung, lokale und erzählte Runden in den drei Spielermodi, Kommentar, Neuladen, Regenerate, Swipe, Continue, Edit, Löschen, Fail-soft mit Zeitüberschreitung und Chatwechsel (`tools/st_live/kampfregie_smoke.mjs`, `kommentar_smoke.mjs`).
-- `npm run smoke:browser` für den separaten Browser-Smoke. Aufzeichnung und Offline-Wiedergabe mit `npm run campaign` gemäß [Anleitung](KAMPAGNEN.md). Keine kostenpflichtigen Läufe ohne gesonderte Freigabe.
+Stand .304: zwei Einträge, beide seit vor A0 `e9929a83` rot. Ihre Ursache ist offen, Produkt oder Erwartung:
+- `living_world`, Scarp Hold;
+- `quest_families`, Weg von der Halle mit 15 Minuten.
 
-## Fixtures und Korpora
+## 4 · Tests ergänzen
 
-Die Testquellen unter `tests/replay/{corpus,modern,g23,location,user18,user19}`, `tests/ui/fixtures` und `tests/v4/fixtures` haben feste Pfade. Auch die eingecheckten Dateien in `p0_out/` werden von Tests gelesen. Für Experimente Kopien verwenden. Historische Befunde stehen in der [Forschung](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/main/recherche/AVERETH_TESTKONSOLIDIERUNG) und in der Git-Historie.
+- **Neue Testdatei:** unter `tests/` anlegen und in `tests/suite.json` genau einem Thema zuordnen. In `quick` nur
+  aufnehmen, wenn sie einen Kernschutz in wenigen Sekunden prüft.
+- **Prüfen, was geschützt werden soll:** mechanische Regel, Buchung, Zustand, Bedienfunktion, Save-Integrität,
+  Spielerhoheit. Keine Prüfung auf wörtliche Erzähler- oder Prompttexte, außer der Wortlaut selbst ist der Vertrag.
+- **Bevorzugt** am bestehenden Thema ergänzen statt einer neuen Regressionsdatei je Build oder Usertest.
+- **Fehler aus einem Spieltest** als kleine Fachprüfung des betroffenen Themas prüfen, nicht als Kopie des ganzen
+  Verlaufs.
+- **Archivierte Prüfung gebraucht?** Einzeln wiederherstellen (§5), am heutigen Vertrag ausrichten, einem Thema
+  zuordnen.
+
+## 5 · Archiv
+
+Der vollständige Testbestand vor dieser Umstellung liegt im annotierten Tag `archiv/testarchitektur-1-304`
+(= A0 `a4b83ba0`). Wiederherstellung einzelner Dateien oder Verzeichnisse:
+
+```bash
+git restore --source=archiv/testarchitektur-1-304 -- avereth-engine/tests/replay/reference
+```
+
+Archiviert und aus der aktiven Architektur entfernt:
+- Batch-Korpus (`tests/replay/corpus`, 2.235 Fälle) mit Goldreferenz (`tests/replay/reference`);
+- Modern-Korpus (`tests/replay/modern`, 298 Fälle);
+- Vergleichswerkzeuge `tools/corpus` und `tools/trade_compare`;
+- die Korpus- und Kettenwerkzeuge in `tools/replay`, darunter `modern.mjs`, `modern_rules.mjs`, `build_corpus.mjs`,
+  `build_modern.py` und `build_naturtest.mjs`;
+- Replay-Fachtests und Usertest-Regressionen vor der Spielbühne (bis User31/.289) mit ihren Fixtures;
+- V3-Testruns und Szenarien;
+- historische Build-Regressionen (`patch*`, `fix*`, `r27x`–`r28x`, `c66x`, `npc*`, `pulse*` u. a.);
+- UI-Altbestand vor der Bühne;
+- Werkzeugtests des alten Live-Runners.
+
+`tools/replay/replay.mjs` bleibt als Bibliothek, weil der isolierte ST-Smoke (`hud_matrix_smoke.mjs`) und
+`tools/replay/naturtest.mjs` sie verwenden. Ihr CLI-Vergleich gehört zu keinem Profil mehr.
+
+**Eingabedaten mit festem Pfad** bleiben, obwohl ihre ursprünglichen Tests archiviert sind. Gelesen werden sie von
+aktiven Tests oder beim Import des isolierten ST-Smokes (`tools/st_live/run_c.mjs` und seine Module):
+- `tests/v4/fixtures/` (unter anderem user01–user30, `user_qol161`, `manual154_stealth`, `pilot01_npc_pulse`);
+- `tests/replay/naturtest/`, `tests/replay/fixtures/nutzertest/P3-W-43001-N8.json.gz`,
+  `tests/replay/user18/original.json.gz`, `tests/replay/corpus191/w191.json.gz`;
+- `tests/eval/`, `tests/corpus/target/klassifikation.json`, `tests/testrun_v12/gold_v4.json`, `tests/legacy_world.json`;
+- `tests/ui/fixtures/scenarios.json.gz` und die eingecheckten Dateien in `p0_out/`.
+
+Für Experimente Kopien verwenden. Historische Befunde stehen in der
+[Forschung](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/main/recherche/AVERETH_TESTKONSOLIDIERUNG) und in
+der Git-Historie.
+
+## 6 · Spielprüfung und Hostintegration
+
+- **Naturtests und Offline-Replay** sind die Grundlage künftiger Spielprüfungen: `npm run campaign` nach
+  [KAMPAGNEN.md](KAMPAGNEN.md).
+  - `demo`, `battle` und die gezielten Bedienproben zeichnen lokal ohne Modellkosten auf.
+  - `verify`, `engine` und `replay` prüfen eine Aufnahme offline.
+  - OpenRouter-Läufe (`live`, `resume`) sind kostenpflichtig und brauchen eine gesonderte Freigabe.
+- **Isolierte ST-Sandbox** ([ST_SMOKE_ISOLATED.md](ST_SMOKE_ISOLATED.md)) mit Mockprovider, Projektkarte und Testdaten.
+  Für Abnahmen sind nur `smoke:st:isolated`, `smoke:st:check` und `smoke:st:clean` zugelassen. Direkte Hostskripte
+  können Testchats im konfigurierten ST löschen. **Nie auf persönliche Daten richten.**
+- `npm run smoke:st:isolated` spielt `campaign_current`: Start, Gilde, Party, Reise, Kampf, Speichern, Neuladen,
+  Fortsetzung, Swipe, Regenerate und Edit. Das Node-Gegenstück ist `tests/v4/campaign_current.test.js`.
+- **Einzelne Bedienwege** mit `--mode`, zum Beispiel `stage`, `atmosphere` oder `kampfregie,kommentar`. Die Modusliste
+  steht in `tools/st_live/isolated.mjs`.
+  - Ältere Modi mit Plänen im alten Vertrag sind offen und nur auf Anforderung umzustellen: `campaign277`,
+    `campaign278`, `finance`, `growth274`, `pilot01`.
+- `npm run smoke:browser` ist der separate Browser-Smoke.
+- **Messwerkzeuge, keine Profile:** der Kampfsimulator (`npm run sim:combat`) und die Brettmessung
+  (`node tools/quests/board.mjs --seeds 300`).

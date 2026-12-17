@@ -1,0 +1,761 @@
+{
+ "equal": 151,
+ "total": 151,
+ "rows": [
+  {
+   "id": "U205#7",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U205#9",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U205#59",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U205#61",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U207a#7",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U207a#9",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U207b#7",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U207b#9",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U208#7",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U208#9",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U213#7",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U213#9",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U213#19",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U213#21",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U215#7",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U215#9",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U218#7",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U218#9",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U218#73",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U220#7",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U220#9",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U263#7",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U263#9",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U268#7",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U268#9",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U270#7",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U270#9",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U276#7",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U276#9",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U277#7",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U277#9",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U283a#7",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U283a#9",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U283b#7",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U283b#9",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U283b#59",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U284#7",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U284#9",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U286#7",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U286#9",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U287a#7",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U287a#9",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U287b#7",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U287b#9",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U287b#47",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U30#7",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U30#9",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U30#57",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U30#197",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U32#7",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "U32#9",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b16-rogue-sale#77",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b17-mage#89",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b17-rogue#27",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b17-rogue#167",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b17-rogue#225",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b17-warrior#125",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b17-warrior#131",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b17-warrior#147",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b18-rogue#193",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b18-rogue#261",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b18-rogue#333",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b18-rogue#339",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b18-rogue#343",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b18-rogue#349",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b18-warrior#43",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b18-warrior#53",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b18-warrior#167",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b18-warrior#315",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b19-mage#39",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b19-mage#101",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b19-rogue#45",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b19-warrior#91",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b19-warrior#319",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b19-warrior#323",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b17-mage#181",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b17-rogue#171",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b17-warrior#81",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b17-warrior#269",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b18-rogue#85",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b18-rogue#137",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b18-warrior#259",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b19-warrior#77",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b19-warrior#161",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b19-warrior#207",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b19-warrior#247",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b16-rogue-sale#7",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b17-mage#5",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b17-warrior#7",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b18-mage#7",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b18-warrior#5",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b19-mage#9",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b19-rogue#11",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b16-rogue-sale#71",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b17-warrior#121",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b18-warrior#173",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b18-warrior#177",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b19-mage#109",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b19-rogue#39",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b17-mage#177",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b17-warrior#67",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b17-warrior#143",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b18-rogue#131",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b19-mage#135",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b19-mage#141",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b17-rogue#77",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b17-warrior#77",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b17-warrior#187",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b18-rogue#163",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b17-rogue#19",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "b18-warrior#179",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "T01",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "T02",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "T03",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "T04",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "T05",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "T06",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "T07",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "T08",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "T09",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "T10",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "T11",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "T12",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "T13",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "T14",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "T15",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "T16",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "T17",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "T18",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "T19",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "T20",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "P01",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "P02",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "P03",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "P04",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "P05",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "P06",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "P07",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "P08",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "P09",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "P10",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "P11",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "P12",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "P13",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "P14",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "P15",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "P16",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "P17",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "P18",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "P19",
+   "equal": true,
+   "diffs": []
+  },
+  {
+   "id": "P20",
+   "equal": true,
+   "diffs": []
+  }
+ ]
+}

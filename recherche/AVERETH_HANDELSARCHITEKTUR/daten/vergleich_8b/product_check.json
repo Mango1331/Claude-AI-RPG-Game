@@ -1,0 +1,1921 @@
+{
+ "rows": [
+  {
+   "id": "U205#7",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "U205#9",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "U205#59",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "pending",
+     "reason": "price tag"
+    },
+    {
+     "seq": 2,
+     "type": "trade",
+     "status": "pending",
+     "reason": "price tag"
+    },
+    {
+     "seq": 3,
+     "type": "trade",
+     "status": "pending",
+     "reason": "price tag"
+    },
+    {
+     "seq": 4,
+     "type": "trade",
+     "status": "pending",
+     "reason": "price tag"
+    },
+    {
+     "seq": 5,
+     "type": "trade",
+     "status": "pending",
+     "reason": "price tag"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "U205#61",
+   "equal": false,
+   "diffs": [
+    {
+     "calls": [
+      "plan",
+      "plan_repair"
+     ],
+     "measured": [
+      "plan"
+     ]
+    },
+    {
+     "plan": "failed",
+     "why": "commands[0] (trade): quote \"ill sell it all to you then *i say and sell her all the loot\" is not in the message (copy his exact words)"
+    }
+   ],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "U207b#7",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "U207a#9",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "U207a#7",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "U208#9",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "U208#7",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "U207b#9",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "U213#7",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "U213#9",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "U215#7",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "U213#21",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "U218#7",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "U215#9",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "U213#19",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "U218#9",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "U218#73",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "U220#7",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "U220#9",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "U263#7",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "U268#7",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "U268#9",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "U263#9",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "U270#7",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "U270#9",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "U276#7",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "U277#7",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "U277#9",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "U276#9",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "U283b#7",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "U283a#9",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "U283a#7",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "U283b#9",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "U283b#59",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "U284#7",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "U286#7",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "U287a#7",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "U286#9",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "U287b#7",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "U287a#9",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "U287b#9",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "U284#9",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "U30#7",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "U287b#47",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "pay",
+     "status": "pending",
+     "reason": "payment_unconfirmed"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "U30#9",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "U32#7",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "U30#57",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "pending",
+     "reason": "no_price"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "U30#197",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "pending",
+     "reason": "no_price"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b16-rogue-sale#77",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "pending",
+     "reason": "price tag"
+    },
+    {
+     "seq": 2,
+     "type": "trade",
+     "status": "pending",
+     "reason": "price tag"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b17-rogue#27",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b17-mage#89",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "U32#9",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b17-rogue#225",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b17-rogue#167",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b17-warrior#147",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "b17-warrior#125",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "pending",
+     "reason": "no_price"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b18-rogue#261",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b17-warrior#131",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "pending",
+     "reason": "no_price"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b18-rogue#193",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "pending",
+     "reason": "no_price"
+    },
+    {
+     "seq": 2,
+     "type": "trade",
+     "status": "pending",
+     "reason": "no_price"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b18-rogue#339",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "pending",
+     "reason": "no_price"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b18-rogue#333",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "pending",
+     "reason": "no_price"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b18-rogue#343",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "pending",
+     "reason": "no_price"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b18-warrior#43",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "pending",
+     "reason": "no_price"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b18-warrior#167",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b18-rogue#349",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "pending",
+     "reason": "no_price"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b19-mage#39",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b18-warrior#53",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "pending",
+     "reason": "no_price"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b19-mage#101",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b18-warrior#315",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "b19-warrior#91",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b19-warrior#319",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "b19-rogue#45",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "pending",
+     "reason": "no_price"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b19-warrior#323",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    },
+    {
+     "seq": 2,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b17-rogue#171",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    },
+    {
+     "seq": 2,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b17-warrior#81",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b17-mage#181",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b18-rogue#137",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b18-rogue#85",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "b18-warrior#259",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 2,
+     "type": "trade",
+     "status": "pending",
+     "reason": "no_price"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b19-warrior#161",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 2,
+     "type": "trade",
+     "status": "pending",
+     "reason": "no_price"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b19-warrior#207",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b17-warrior#269",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "pending",
+     "reason": "no_price"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b19-warrior#77",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "pending",
+     "reason": "no_price"
+    },
+    {
+     "seq": 2,
+     "type": "trade",
+     "status": "pending",
+     "reason": "no_price"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b16-rogue-sale#7",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "b19-warrior#247",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b17-warrior#7",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "b17-mage#5",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "b19-mage#9",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "b18-warrior#5",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "b19-rogue#11",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b18-mage#7",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "b16-rogue-sale#71",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b18-warrior#173",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b17-warrior#121",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "refused",
+     "reason": "partner"
+    },
+    {
+     "seq": 2,
+     "type": "trade",
+     "status": "refused",
+     "reason": "partner"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b19-rogue#39",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b19-mage#109",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b17-mage#177",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "pay",
+     "status": "pending",
+     "reason": "no_amount"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b18-warrior#177",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b17-warrior#143",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b18-rogue#131",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "pay",
+     "status": "pending",
+     "reason": "payment_unconfirmed"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b19-mage#135",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "pending",
+     "reason": "price tag"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b17-warrior#67",
+   "equal": false,
+   "diffs": [
+    {
+     "calls": [
+      "plan",
+      "plan_repair"
+     ],
+     "measured": [
+      "plan"
+     ]
+    },
+    {
+     "plan": "failed",
+     "why": "commands[1] (other): unknown field needs (the engine decides outcomes; write only what, quote); commands[2] (other): unknown field needs (the engine decides outcomes; write only what, quote)"
+    }
+   ],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "b17-rogue#77",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b17-warrior#77",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b19-mage#141",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "pending",
+     "reason": "no_price"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b17-rogue#19",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "pay",
+     "status": "pending",
+     "reason": "payment_unconfirmed"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "b17-warrior#187",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    },
+    {
+     "seq": 2,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "T01",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "b18-rogue#163",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "T03",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "pending",
+     "reason": "price tag"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "T02",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "pending",
+     "reason": "price tag"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "T04",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "pending",
+     "reason": "price tag"
+    },
+    {
+     "seq": 2,
+     "type": "pay",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "T06",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    },
+    {
+     "seq": 2,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "T05",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "pending",
+     "reason": "price tag"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "T08",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "T07",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    },
+    {
+     "seq": 2,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "T09",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "refused",
+     "reason": "purse"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "T11",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "pending",
+     "reason": "price tag"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "T10",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "pending",
+     "reason": "no_price"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "T12",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "T13",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "pending",
+     "reason": "price tag"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "T14",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "pending",
+     "reason": "price tag"
+    },
+    {
+     "seq": 2,
+     "type": "trade",
+     "status": "refused",
+     "reason": "needs step 1"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "T15",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "b18-warrior#179",
+   "equal": false,
+   "diffs": [
+    {
+     "calls": [
+      "plan"
+     ],
+     "measured": [
+      "plan",
+      "plan_repair"
+     ]
+    }
+   ],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "T17",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "T16",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "T19",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "refused",
+     "reason": "stock"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "T18",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "refused",
+     "reason": "partner"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "T20",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "P01",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "pay",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "P02",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "pay",
+     "status": "pending",
+     "reason": "payment_unconfirmed"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "P03",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "pay",
+     "status": "pending",
+     "reason": "payment_unconfirmed"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "P04",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "pay",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "P06",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "P07",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "P05",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "pay",
+     "status": "pending",
+     "reason": "payment_unconfirmed"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "P08",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "pay",
+     "status": "pending",
+     "reason": "payment_unconfirmed"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "P09",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "pay",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "P12",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "P10",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "P13",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "P14",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "P15",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "pay",
+     "status": "pending",
+     "reason": "payment_unconfirmed"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "P16",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "P17",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "trade",
+     "status": "resolved",
+     "reason": null
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "P18",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "P19",
+   "equal": true,
+   "diffs": [],
+   "steps": [
+    {
+     "seq": 1,
+     "type": "pay",
+     "status": "pending",
+     "reason": "payment_unconfirmed"
+    }
+   ],
+   "consent": true
+  },
+  {
+   "id": "P20",
+   "equal": true,
+   "diffs": [],
+   "steps": [],
+   "consent": true
+  },
+  {
+   "id": "P11",
+   "equal": false,
+   "diffs": [
+    {
+     "calls": [
+      "plan",
+      "plan_recovery"
+     ],
+     "measured": [
+      "plan",
+      "plan_repair"
+     ]
+    }
+   ],
+   "steps": [],
+   "consent": true
+  }
+ ],
+ "statuses": {
+  "trade:resolved": 62,
+  "trade:pending": 35,
+  "pay:pending": 10,
+  "trade:refused": 6,
+  "pay:resolved": 4
+ }
+}

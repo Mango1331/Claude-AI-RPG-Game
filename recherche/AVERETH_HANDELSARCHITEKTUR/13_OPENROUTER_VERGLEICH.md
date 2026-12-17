@@ -7,6 +7,10 @@
 - **Werkzeug:** `avereth-engine/tools/trade_compare/`. Rohantworten und Auswertungen liegen in
   [daten/vergleich_8/](daten/vergleich_8/).
 
+> **Nachtrag 17.12.2026:** Nach dem GPT-Gegenreview ([15](15_GPT_GEGENREVIEW_UMSETZUNG.md)) erhielt der Vertrag ein
+> Gegenüber-Feld, und die Engine prüft den Handelspartner. Der Nachvergleich nur des neuen Arms bestand. Stufe 3 ist mit
+> Build .304 umgesetzt, HF6-A und ENT-506 sind abgelöst ([16](16_UMSETZUNG_STUFE_3.md), ENT-507).
+
 **Ergebnis in einem Satz:** Der neue Planner-Vertrag erkennt Freitext öfter unmittelbar richtig als A0 (96,4 % gegen
 93,7 %). Er bucht aber einen gezielten Störsatz beim falschen Händler, A0 keinen. Nach der vorab festgelegten Regel gilt
 damit **HF6-A**: Stufe 3 bleibt aus, und der große Abbau der Wort-Zustimmung entfällt in diesem Auftrag.

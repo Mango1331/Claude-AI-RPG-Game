@@ -1,0 +1,176 @@
+== tests/v4/arch2_gpt_p1.test.js (narrowConsent)
+OTHER	const repaired = (s, message, first, repair) => turn(next(clone(s)), message, na
+TEST 	GPT-P1-01 (1) mehrere Beträge: die Reparatur übernimmt keine höhere Grenze aus anderer Münze seiner Nachricht
+TEST 	GPT-P1-01 (3) ein von der Reparatur neu hinzugefügter Handel bucht nichts; eine nur dort genannte Grenze anderer Münze auch nicht
+TEST 	GPT-P1-01 (4) ungültige erste Antwort: eine erfundene Einschränkung bindet nichts; unlesbare erste Antwort ist ein erster Plan
+TEST 	GPT-P1-01 (5) dieselben Worte als anderer Zahlungsschritt (A0-24049 E25): kein neuer Handel, die Grenze seiner Worte bleibt
+TEST 	GPT-P1-01 (2) anderer Partner, andere Ware, Position oder Menge: Rückfrage, keine Buchung, kein stiller Teilkauf
+== tests/v4/arch3_gpt_p2.test.js (narrowConsent)
+TEST 	GPT-P2-01 (1) ein gemeinsames Wort ist keine gleiche Ware: iron sword wird nicht zu iron shield
+TEST 	GPT-P2-01 (2) eins zu eins: ein Handelsschritt der ersten Lesung autorisiert keine zwei reparierten Schritte
+TEST 	GPT-P2-01 (3) eine Empfängerbedingung der ersten Lesung bleibt in der Reparatur
+== tests/v4/d1_registration.test.js (feeConsent)
+TEST 	D1 the consent words: a question, a doubt, a condition or a later time stop it; plain words of paying do not
+== tests/v4/d3_trade.test.js (priceConflictNote)
+TEST 	Nutzertest N1-T-41003 #8 protection: the counted lines price exactly; another amount stays a conflict naming only his choice
+== tests/v4/patch_failsoft_part2.test.js (amountErrors,playerPrice)
+TEST 	price (.144): ${quote} each for ${qty} is no limit of ${gold} (no repair either); the total in his words is
+TEST 	price (.144): a unit price for several units binds no limit, also no underprice: ${c.price_evidence.quote}
+TEST 	price (.144): missing qty uses the whole held stack: a unit price for it is no limit and no error
+TEST 	price: a number without its words is no error here; the handler leaves it unproven
+TEST 	price control: ${quote} ${basis}
+TEST 	price control: pay and buy limits keep currency and total semantics
+== tests/v4/patch_protect107.test.js (amountErrors)
+OTHER	const price = (type, c) => amountErrors([{ seq: 1, type, ...c }], held);
+TEST 	protect107: the three confirmed price misreadings
+TEST 	protect107 (.144): price controls keep their meaning as totals
+TEST 	protect107 (.144): a unit rate for several torches is no limit, never multiplied or asserted for one unit
+TEST 	protect107: NOT EXECUTED names the cause the planner validation actually found, and nothing it did not
+== tests/v4/patch_run15_trade.test.js (amountErrors)
+TEST 	constraint fields cannot conceal a contradictory quoted party or price
+== tests/v4/patch_run17.test.js (financeHints)
+TEST 	Run17 (.144) explicit compound consent: an agreed total other than the posted price pays nothing
+== tests/v4/patch_run19.test.js (financeHints)
+TEST 	Run19 (.144) a different agreed total or a discount is no acceptance; item prices in his words are no second price reader
+== tests/v4/fix138_finance.test.js (priceConflictNote,amountErrors)
+TEST 	.138 clarification: the general question stays for a conflict without a known price
+== tests/v4/fix153_gear_identity.test.js: eine Zusicherung saleUnits (entfernter Wortleser) entfernt, Test bleibt
+== tests/v4/user30_gpt_rest_trade.test.js (bidPart)
+TEST 	GPT-U30-01 his words for a lot (bidPart): kept-back goods, "only", fewer units – and a count is the whole run of number words (batch b17-rogue#163 "the twenty-seven plates" is all 27, never seven)
+== tests/v4/kr2_naturtest.test.js (agreesToAmount)
+TEST 	KR2-02 the reading of agreement: echo and agreement, never a question, refusal or condition; free payments are not read by it
+== tests/v4/fix142_finance.test.js: entfernt 'pay direction: eight .141 counterexamples', 'pay direction: goods price 5 gold', 'completeness: incomplete handover' (Richtungs-/Vollständigkeitsleser); angepasst: Lohn+Trinkgeld, positive Kontrollen, Karte/#pay mit Zweck (HF4-A), Preisbasis/Bindung (R5)
+== tests/v4/fix143_finance.test.js: entfernt '.143 Z2: registration purpose never creates a free payment proposal' (Wortmuster); angepasst Q3/Q4, G1-G3, Karten mit Zweck, spätere Gabe (HF4-A)
+fix144_finance (13/13): S1 "every normal way…card" → HF4-A (Geschenk mit einem Betrag sofort, Zweck → Karte; Kupfer → gold null, nichts gezahlt); Q5/Karten-Tests mit for; Lohnforderung entfernt (Planner-Vertrag: Kassieren ist kein pay); "5 dann 3 mehr" als Geschenke [-5,-3]; Vokabelversion cmd-2.0; B15 Trinkgeld sofort; B9 → Z6-Preisschild (Börse/anderer Betrag/Grenze), Rabatt-Unterfall entfernt (Wortleser; Einschränkung); Limit-Test: Stückpreis-Teil entfernt (price_evidence), Gesamtteil → WANTS TO BUY-Anfrage. contract_s3: pay mit money in anderer Münze → gold null.
+fix144_host (6/6): Zahlungen mit Zweck (for 'minding the counter') bleiben Karten (HF4-A); Erzählregex nennt den Zweck. patch8_lib: Stufe-3-Übersetzung unabhängig von g.contract (nur contractS3:false sendet roh).
+fix143_host (2/2): Karte mit Zweck; Registrierung außerhalb der Halle → guild.register führt zur Halle mit Registrierungskarte; geprüft: kein Geld/keine Karte an Odo, keine Mitgliedschaft.
+fix138_finance (18/18): #116/T58 Verkaufskarte der Antwort entfällt (R5); T50 Lohnforderung mit Zweck → Karte, kein Geld (payArgument-Wortleser entfernt); T62 entfernt (Planner-Preiskonflikt tradeConflict/tradeNote entfällt, Z6 übernimmt); .139 b17-rogue#19 über adapted/runtime.
+v4/patch_run15_trade.test.js: entfernt "Run15 T97 original: a requested discount is not unconditional consent to the old price" – Rabattwunsch ohne Goldzahl ('sixpence off') war Wortleser; Stufe 3 bucht den gezeigten Preis (dokumentierte Einschränkung)
+v4/patch_run15_trade.test.js: entfernt "planner repair receives an explicit mismatch, not another merchant substituted silently" – Planner-Prüfung des Gegenübers entfällt; Z1 der Engine (Run15 T29, acceptance constraints)
+v4/patch_run15_trade.test.js: entfernt "a different explicit price is returned to planner repair" – Planner-Preisprüfung entfällt (cmd-2.0 ohne Preis); Z6 der Engine
+v4/patch_run15_trade.test.js: entfernt "a role description mentioning another trader is no identity alias" – Namenslesung aus Worten/Beschreibungen entfällt; Gegenüber ist die ID des Planners (with)
+v4/patch_run15_trade.test.js: entfernt "party evidence must be copied from the player message" – Planner-Prüfung von party_words entfällt (cmd-2.0: with als ID, Engine Z1)
+patch_run15_trade: T29/constraints mit cmd-2.0-Befehlen (with/limit → Z1/Z6); gleicher Betrag neben gebuchtem Handel = dessen Münze (Trinkgeld-Tests angepasst, keine Zweitzahlung); Ruleset 1 wie 2; T94: Platte nur mit Münze. contract_s3: pay-Übersetzung entfällt, wenn derselbe Plan die Zeile schon handelt. Produkt: Übergabe eines Gegenstands, den ein trade derselben Nachricht verkauft, gehört zum Handel (give).
+naturtest_finance (17/17): #16 Spielerseite → Preisschild des ganzen Loses (Z6), #pay verkauft das Los einmal (R5: keine Verkaufskarte der Antwort); #68 original → pay außerhalb BOOK = Karte, nichts gebucht; TEN → Frage (Z4) → Preisschild l1+l2; Lesehash finance_evidence nach Entfernen der Wortleser neu; b16-rogue-sale#80 → keine Karte der Antwort. contract_s3: Zweckabgleich über alle Kaufzeilen einer Person; mehrere Zeilen mit genau dem Betrag → trade je Zeile; 'for' fällt bei pay→trade weg.
+c6651_lodging (alle grün): Typ trade; Zimmer ohne Zeile → Anfrage (keine Vorauszustimmung, R5), Preis der Antwort bucht nichts; pay 'for the room' ohne Zeile → Karte; 2 von 4 → Preisschild (Z6); Fähre mit Grenze → Anfrage, Überfahrt wartet. Produkt: Bettbeispiel des V4-A-Interpreters wieder ohne needs (Planner-Prompt unverändert 151/151).
+d1_registration (7/7): Schutzfälle auf cmd-2.0 (trade auf Registrierungszeile nach Anfrage: Frage → Z4, anderer Betrag → Z6, Wunsch → Karte); Später/Bedingung/anderer Empfänger sind Planner-Vertrag statt Wortregeln. contract_s3: pay 'für Registrierung' → trade auf offene Registrierungszeile (wie S3P U205#9).
+v4/arch1_p_errors.test.js: entfernt "narrowConsent: a repair may narrow his consent or correct it to his own words, never widen it" – narrowConsent (Reparatur-Einengung von max_gold/min_gold/agreed_gold/amount_gold) entfiel mit cmd-2.0: der Preis kommt aus dem BOOK, seine Worte prüft consentOf Z6
+== tests/v4/arch1_p_errors.test.js (angepasst)
+K3 E26/E27: nur der erste (gültige) Plan; Halbkupfer-Gebot: trade auf BOOK-Zeile → Preisschild Z6 statt Gründe 'no whole amount'/'other coin'; Empfänger-Fall: recipient_quote entfällt (PRESENT-Id), Assistent/Pförtner-Fälle → Plan ohne Empfänger
+v4/d3_trade.test.js: entfernt "D3 M3-W-32063 #28: "Five gold, the night" said twice binds; his limit of 5 buys the bed after the reply" – R5: keine Vorauskäufe – seine Grenze ohne BOOK-Zeile wird Kaufwunsch, die Antwort bucht nicht
+v4/d3_trade.test.js: entfernt "D3 M3-M-32059-T1 #76/#77: the sale the reply tells for the lot is one card for all three; #pay sells the lot once" – R5: eine erzählte Verkaufshandlung bucht nicht und erzeugt keine Verkaufskarte
+v4/d3_trade.test.js: entfernt "D3 protection: sale steps the reply prices apart stay apart (two cards, own prices); the same told total is one lot" – R5: aus Antwortpreisen entstehen keine Verkaufskarten mehr
+== tests/v4/d3_trade.test.js (angepasst)
+put-off-Zahlung: Wortregel entfällt (Planner); Loskarte → nur Preisleser; Treiber #16: pay mit for → Karte, Kauf ohne Zeile → WANTS TO BUY; N1 #8: Bestandsmeldung neuer Wortlaut
+== tests/v4/patch_run15_gear.test.js (angepasst)
+Kauf nennt den Engine-Preis (Gear-Richtwert 72 statt erzählter 80): Z2 verlangt gezeigten Preis
+v4/user30_ap3_trade.test.js: entfernt "C30-A3 M196/M197: two alternatives of one reply stand together; "the skeleton bones and dust stay with Alaric" only delimits the lot; "the whole lot" " – Wortheuristik lotOnTable/bid.lot.completed ("the whole lot" ergänzt die Waren des Tisches) mit Stufe 3 entfernt; das Los besteht aus den vom Extraktor genannten Waren
+== tests/v4/user30_ap3_trade.test.js (angepasst)
+Deal ohne Angebot: Z5-Preisschild statt CLARIFY-Panel; bedingtes Gebot: kein Verkauf statt Meldung NOT AGREED; Übersetzung wählt BOOK-Zeile nach party_words/Betrag
+v4/review_4_1.test.js: entfernt "purchase: a purchase agreed in advance (a limit, no price yet) books the number he named when the reply names the price" – R5: kein Vorauskauf; die Antwort mit Preis bucht nicht
+v4/review_4_1.test.js: entfernt "purchase: an interpreter answer may leave out offer.accept's qty (null), as every nullable argument" – Typ offer.accept existiert im cmd-2.0-Vertrag nicht mehr (trade)
+v4/review_4_1.test.js: entfernt "sale: never more than he holds; a part of a stack leaves him and the rest stays; he is paid the agreed price once" – R5: der erzählte Verkauf (sold: true) bucht nicht; Bestandsgrenze prüft consentOf Z1 an der BOOK-Zeile
+v4/review_4_1.test.js: entfernt "sale: a sheet item sells in whole units he has, never below zero; what left him before the sale is not sold" – R5: der erzählte Verkauf (sold: true) bucht nicht
+== tests/v4/review_4_1.test.js (angepasst)
+Wechselgeld: Kauf zum gezeigten Preis, pay cmd-2.0, erzählter Verkaufsteil entfernt (R5); Bestandsmeldung; Bündelteil/mehrere Zeilen → Preisschild (pending) statt refused/clarify
+== tests/v4/arch1_offers.test.js (angepasst)
+recent der letzten Antwort im Harness; Zusage nach korrigiertem Erzählpreis → Preisschild (Fachplan 11 §3.2); Korb eine Münzbewegung; erneute Zahlung bezahlter Leistung → Karte statt 'paid already'; Tonic-Kauf nennt Engine-Preis
+== tools/replay/contract_s3.mjs: HUD-offer.accept mit hudTrade bleibt unübersetzt (Fehler der Übersetzung, kein Produktfehler)
+v4/arch2_gpt_p1.test.js: entfernt "GPT-P1-02 (3) der direkte Annahmepfad der Gebühr bindet seinen Empfänger wie die Zahlung" – der Freitextpfad offer.accept existiert im cmd-2.0-Vertrag nicht; die Registrierungszeile ist eine BOOK-Zeile (trade) erst nach geöffneter Registrierung, die Empfängerworte liest der Planner
+v4/arch3_gpt_p2.test.js: entfernt "GPT-P2-02 (1) "only the senior clerk" bei einem gewöhnlichen Schreiber: Rückfrage, keine Buchung" – Wortleser der Empfängerbedingung ("only the senior clerk", "the head registrar himself") entfällt; der Planner nennt die PRESENT-Id
+== tests/v4/arch2_gpt_p1.test.js (angepasst)
+fee cmd-2.0; Empfängerworte → Planner (to); Zwillingsfall entfällt; 'paid already' → Karte/Wunsch ohne Abbuchung
+== src/v4/commands.js registrationFee: deskStaff-Prüfung des Empfängers wiederhergestellt (GPT-P1-02)
+== tests/v4/pilot01_lib.js: playerCase übersetzt Pläne (contract_s3); pilot01_k7: NOT TRADED statt NOT BOUGHT
+== tests/v4/d133_gear.test.js (entfernt)
+- same turn corrected gear price obeys explicit total limit (259/260/500): R5: kein Vorauskauf – eine Zustimmung mit Grenze vor dem Preis bucht nicht, wenn die Antwort den Preis nennt
+- complete package buys two profiles atomically, then replay and duplicate purchase stay safe: R5: kein Vorauskauf – eine Zustimmung mit Grenze vor dem Preis bucht nicht, wenn die Antwort den Preis nennt
+- quantity scales the unit retail price and bounded purchase: R5: kein Vorauskauf – eine Zustimmung mit Grenze vor dem Preis bucht nicht, wenn die Antwort den Preis nennt
+- unchanged proven engine price allows a previously authorized any-price purchase: R5: kein Vorauskauf – eine Zustimmung mit Grenze vor dem Preis bucht nicht, wenn die Antwort den Preis nennt
+v4/fix180_registration_planner.test.js: entfernt ".180 P2-1 against: unclear consent pays nothing – coin counted out but not laid down, or only shown" – Wortleser für "count out … keep in my hand", "20 gold in my purse" entfällt; ob gezahlt wird, liest der Planner (D1: "I count out 20 gold" ist die Zahlung)
+== tests/v4/fix180_registration_planner.test.js (angepasst)
+R2PAY cmd-2.0; anderer Betrag → Karte ohne Abbuchung; freie Zahlung mit einem Betrag → HF4-A Geschenk (-20), keine Registrierung
+v4/patch3.test.js: entfernt "amounts in his own words: a pay whose number differs from "20 gold" goes back to the planner's repair; the right number passes" – der Planner-Check von amount_gold gegen money entfällt mit cmd-2.0; der pay-Handler nimmt gold nur aus seinen Worten (sonst Betragskarte)
+v4/u28_trade_ids.test.js: entfernt "U28 T68 (free text): the same request in his own words is assigned through its open sales" – cmd-2.0 trade hat kein object-Feld: eine Verkaufsanfrage im Freitext nennt keinen Stapel; die Zuordnung (U28-15) bleibt für die HUD-Anfrage (Einschränkung dokumentiert)
+== src/v4/world.js: U28-15 chosenSale (Gebot mit fremden IDs → Stapel der offenen HUD-Verkaufsanfrage) wiederhergestellt – war in ae06a58f versehentlich mit entfernt
+== Testhelfer mit Übersetzung: c664, c665, c666, hotfix_721, patch71, planner_c5, u28_trade_ids, patch3
+c665.test.js | c.6.6.5 trade 7 | angepasst: falsch herum gespeichertes Angebot – cmd-2.0 trade side 'sell' auf ihrer Verkaufszeile wird abgelehnt (Z1 side), Münze bleibt 337 statt Verkauf für 80; Aal-Fall ebenfalls Ablehnung statt CLARIFY
+v4/patch_batch3_guild_purchase.test.js: entfernt "Batch3 arrival plus actual seller presence buys the canonical Primer once without a new narrated offer" – R5: kein Kauf im Voraus am Ziel einer Reise (wie d133)
+v4/patch_batch3_guild_purchase.test.js: entfernt "Batch3 canonical purchase settles at an intermediate shop before a later authorized departure" – R5: kein Kauf im Voraus am Zwischenziel (wie d133)
+patch_batch3_guild_purchase | T153 angepasst (WANTS TO BUY statt NOT BOUGHT); refuses no arrival: Ankunft steht, kein Kauf (R5); erzählte Übergabe: 0 Handbücher, 0 Buchungen (R5)
+mechnt_trade | 4 angepasst: accept-Helfer als cmd-2.0 trade; verworfene Zusage heißt trade; HAN-01 T7 NOT TRADED YET (2 Zeilen, Korb); HAN-05 resolved trade
+unit/v4_agency | 4 angepasst: Frage als trade bleibt (Z4); Registrierungsgebühr als trade auf offer.registration/l1; Messung 27.09. und Held-out-Sätze mit Übersetzung buy/sell/offer.accept→trade vor dem Wächter (Messung 27.09. unverändert; Held-out: 4 Fragen bleiben als trade → Z4-Preisschild statt Verwerfen, ho_P05 bleibt)
+arch5_gpt_p34 | P34-02 (2 Tests) in cmd-2.0 neu: Frage → Preisschild für genau 2 Eintöpfe, #25 zahlt einmal; Gegenfälle Z6/Z1/Z4; Wortregeln 'two-handed' und 'Zahlung für die Ware' entfallen (Planner); erneut gezahlte Ware bucht erneut (Einschränkung); P34-04: 'I buy it.' → Preisschild 80, 'for 80 gold' kauft; P34-06: Pflichtantwort über Warten statt Kaufanfrage (R5)
+== src: extract.js Antwortschemata buy/sell und Reparatur .185 Z3.1 entfernt (kein Schritt fragt sie mehr); world.js tradePositions 'buy'→trade portiert; trade_input.js Zeilenschlüssel mit Angebots-ID statt [object Object]
+k1_korrektur | K1-02 (2): Kaufwunsch am Ziel ist trade 'pending' (Wunsch ohne Zeile, R5) statt 'conditional'; 2 K1-04-Fehler bestehen auf A0
+v4/patch_failsoft_part2.test.js: entfernt "Batch4 corrected control: original exact clauses produce total minima eight and nine" – cmd-1.x sell.min_gold gibt es nicht mehr; cmd-2.0 trade trägt keinen Preis (limit nur als Bedingung)
+patch_failsoft_part2 | C403/C404: alter sell-Plan wird als Nicht-Befehl abgewiesen (Regex ergänzt); offer control in cmd-2.0 (falsche ID prüft der Planer)
+patch_guild_start111 | 111 tip (5 Gold, cmd-2.0) / 112 außerhalb (pay for → Karte) / 112 Halle (guild.register + pay) in cmd-2.0; Schleife shortened entfällt (Planner liest die ganze Nachricht). Einschränkung: Trinkgeld genau in Höhe der Gebühr bei offener Eintragung gilt als Gebühr
+r281_trade | 4 Tests in cmd-2.0 neu: B3 Z5-Preisschild statt CLARIFY; Korb als eine Buchung (-5); Bestand Z1; R5-Teile (Zustimmung im Voraus geld/p03, drei vorab, PREISGRENZE_EVIDENZ price_evidence/max_gold/any_price/min_gold) entfallen; limit → Z6-Preisschild auch unter der Grenze (wie T05)
+v4/patch_prebatch99.test.js: entfernt "99 a new explicit buy limit cancels an old pending consent even when the present offer is too expensive" – R5: keine Zustimmung im Voraus (Kaufentscheidung mit max_gold) mehr
+patch_prebatch99 | Run22 i112: Antwort bucht nichts (R5), Replay identisch; ungültige Zeile in cmd-2.0; zwei Verkäufer → Z5 pending
+user29_ap2_paid_treatment | Einlösung bezahlter Behandlung jetzt über Buchzeile claim:<id> (neu in bookOf/consentOf/trade-Handler); Testhelfer übersetzt buy→trade auf die Claim-Zeile; Heiltrank-Fall: Planner nennt keine Claim-Zeile
+== src: bookOf führt bezahlte, gehaltene Behandlungen als Zeile claim:<id> (OWES Alaric); consentOf action 'claim'; trade-Handler gibt sie über redeemTreatment (Ersatz der A0-Wortsuche heldTreatmentFor/TREAT_WORDS)
+user30_gpt_rest_trade | keep the bones: cmd-2.0 trade ohne Zeile → WANTS TO SELL (alte Wege und Worterkennung entfallen); 'only five' nur in Worten → Planner (Weg entfernt); lotOnTable: Verkaufsentscheidung ohne object; Salz: Übersetzer wählt Zeilen-IDs ohne Angebot, 'Deal.' → Z5-Preisschild statt CLARIFY
+== tools/replay/contract_s3.mjs: offer.accept ohne Angebot wählt nach den Zeilen-IDs seines Schritts
+v4/fix185_payment.test.js: entfernt ".185 Z3.1 Rogue T38: "priced: true" with no offer asks the one repair for the seller's offer (or priced false); with the offer, or one open for it, no" – Stufe 3: kein Schritt fragt mehr eine Kaufantwort (R5); Antwortschema buy und Reparatur .185 Z3.1 aus extract.js entfernt
+v4/clusters.test.js: entfernt "a purchase agreed in advance ("if it's no more than 6 gold") is booked when the seller names a price within it" – R5: kein Kauf im Voraus
+v4/clusters.test.js: entfernt "a sale with a lowest price is booked when the buyer pays at least that; a sale no price was agreed for is overreach" – R5: kein Verkauf im Voraus; die Verkaufsantwort (sold, price_gold) fragt kein Schritt mehr
+clusters | Kauf/Verkauf im Voraus (2) entfallen (R5); Überreichungs-Test ohne buy-Antwortteil
+mechnt_finance | Testhelfer übersetzt den aufgezeichneten Plan (wie naturtest.mjs); alle 3 grün ohne Erwartungsänderung
+fix138_finance: '.138 T62 after #116' – Assertion auf acceptanceWhy entfernt (Funktion entfernt), Buchungsprüfung bleibt
+fix147_selection: '.147 quoted offer prose cannot become another article order' – prüfte entfernte acceptanceWhy/selectionWhy-Wortlogik
+fix147_selection: '.147 shared article names retain their explicit quality' – prüfte entfernte acceptanceWhy/selectionWhy-Wortlogik
+fix147_selection: '.147 comments and explicit exclusions cannot authorize additional goods' – prüfte entfernte acceptanceWhy/selectionWhy-Wortlogik
+fix147_selection: '.147 real compound article…' – Teil 'incomplete pair books nothing' entfernt (selectionWhy), vollständiges Paar bleibt
+v4/patch_batch10_followup.test.js: entfernt "original purchase: cot plus box bed is not consent for box bed plus stew" – prüfte entfernte Auswahl-Wortprüfung (acceptanceWhy/selectionWhy); Zeilenwahl ist Planner-Vertrag
+v4/patch_batch10_followup.test.js: entfernt "original purchase: correct explicit selection and unqualified deal remain valid" – reiner acceptanceWhy-Test (Funktion entfernt)
+v4/patch_batch10_followup.test.js: entfernt "selected products that are explicitly excluded are refused; excluding another product is allowed" – reiner acceptanceWhy-Test (Ausschluss-Wortregel entfernt)
+v4/patch_batch10_followup.test.js: entfernt "separately priced selections book their stored prices; an explicit other total stops them" – reiner acceptanceWhy-Test (agreed_gold gibt es im cmd-2.0-Vertrag nicht)
+d134_review: 'reject incomplete explicit article selection: ${quote}' – prüfte entfernte acceptanceWhy/selectionWhy-Wortlogik bzw. Vorab-Einwilligung (R5)
+d134_review: 'retain explicit single purchase: ${quote}' – prüfte entfernte acceptanceWhy/selectionWhy-Wortlogik bzw. Vorab-Einwilligung (R5)
+d134_review: 'explicit complete selection and generic acceptance remain valid' – prüfte entfernte acceptanceWhy/selectionWhy-Wortlogik bzw. Vorab-Einwilligung (R5)
+d134_review: 'offer.accept cannot book only the sword from an explicitly accepted pair; replay stays unchanged' – prüfte entfernte acceptanceWhy/selectionWhy-Wortlogik bzw. Vorab-Einwilligung (R5)
+d134_review: 'buy any_price plus max_gold announces a bounded consent' – prüfte entfernte acceptanceWhy/selectionWhy-Wortlogik bzw. Vorab-Einwilligung (R5)
+d134_review: 'unlimited consent without a limit remains available' – prüfte entfernte acceptanceWhy/selectionWhy-Wortlogik bzw. Vorab-Einwilligung (R5)
+d134_review: 'single order with a separate article comment: ${quote}' – prüfte entfernte acceptanceWhy/selectionWhy-Wortlogik bzw. Vorab-Einwilligung (R5)
+d134_review: 'a comment cannot authorize adding armor to the actual sword order' – prüfte entfernte acceptanceWhy/selectionWhy-Wortlogik bzw. Vorab-Einwilligung (R5)
+d134_review: 'orders in two sentences still require both selected articles' – prüfte entfernte acceptanceWhy/selectionWhy-Wortlogik bzw. Vorab-Einwilligung (R5)
+d134_review: 'a bare multi-article order still requires the full selection' – prüfte entfernte acceptanceWhy/selectionWhy-Wortlogik bzw. Vorab-Einwilligung (R5)
+d134_review: 'short article continuations remain part of a multi-article order' – prüfte entfernte acceptanceWhy/selectionWhy-Wortlogik bzw. Vorab-Einwilligung (R5)
+d134_review: 'explicit add request cannot be dropped: ${quote}' – prüfte entfernte acceptanceWhy/selectionWhy-Wortlogik bzw. Vorab-Einwilligung (R5)
+d134_review: 'the complete selection satisfies an explicit add request' – prüfte entfernte acceptanceWhy/selectionWhy-Wortlogik bzw. Vorab-Einwilligung (R5)
+d134_review: 'offer.accept refuses a partial selection when the player asks to add armor' – prüfte entfernte acceptanceWhy/selectionWhy-Wortlogik bzw. Vorab-Einwilligung (R5)
+d134_review: 'an add verb in a separate descriptive comment is not a purchase request' – prüfte entfernte acceptanceWhy/selectionWhy-Wortlogik bzw. Vorab-Einwilligung (R5)
+fix154_repair_diagnostics: I172–I176 und 'invalid sale ID is rejected once' – Erwartung angepasst: aufgezeichnete sell-Antworten werden nicht mehr gefragt (R5); bleibt nur das ungültige Gebot, folgt der eine Notfallaufruf (failed); Vermögen unverändert
+patch_run15_trade_review: review A (Stückpreis 1 gold a plate; Stückpreis bei Mengen) – Erwartung umgekehrt: Z6-Preisschild statt Buchung; 'unconfirmed requested discount' – jetzt einmalige Buchung der genannten 80 (Rabatt ohne Goldbetrag = dokumentierte Einschränkung)
+v4/r281_gr1_trade.test.js: entfernt "GR1 ENT-358: the USE after his TAKE uses what that TAKE got him, never what a purchase of the reply handed him" – setzt Kauf mit Vorab-Grenze und Buchung aus der Antwort voraus (R5 entfernt)
+v4/r281_gr1_trade.test.js: entfernt "GR1 ENT-360/361: a buy at the destination of a GO of the same message binds his limit as the buy handler does" – Vorab-Einwilligung mit Grenze am Ziel (R5 entfernt)
+r281_gr1_trade: ENT-354 angepasst – Korb mit Tam (Text), Teil eines Loses = Anfrage (WANTS TO SELL), doppelte Zeile im Korb = Z1-Ablehnung ohne Buchung
+mechnt_trade: 'GELD-02 guard: another person is not the Guild's side…' – prüfte acceptanceWhy-Gegenüberworte (entfernt; ersetzt durch consentOf Z1 with)
+mechnt_trade: HAN-05 guard / HAN-05 non-binding position – acceptanceWhy-Teil entfernt, Guard-Teil bleibt
+v4/patch_run19.test.js: entfernt "Run19 explicit total and mixed currency remain valid" – reiner acceptanceWhy-Test (Funktion entfernt)
+v4/patch_run19.test.js: entfernt "Run19 positional evidence respects quantities and counterparty" – reiner acceptanceWhy-Test; Gegenüber jetzt consentOf Z1 (with)
+v4/fix146_batch21_integration.test.js: entfernt ".146 descriptive party support never accepts an explicitly different named person" – Gegenüber-Wortprüfung acceptanceWhy entfernt; Gegenüber jetzt consentOf Z1 (with)
+v4/kr2_naturtest.test.js: entfernt "KR2-09 the short agent form of his role names the party: innkeep, barkeep, shopkeep" – Gegenüber-Wortprüfung acceptanceWhy entfernt; Gegenüber jetzt consentOf Z1 (with)
+v4/kr2_naturtest.test.js: entfernt "KR2-09 counter-cases: another word, a part of the word and a direct address stay another party" – Gegenüber-Wortprüfung acceptanceWhy entfernt; Gegenüber jetzt consentOf Z1 (with)
+fix144_finance: '.144 S2: engine arithmetic…' – acceptanceWhy-Assertion entfernt, pickLines bleibt
+v4/patch_run19.test.js: entfernt "Run19 original T89 two invalid scopes become a safe panel, with no booking" – prüfte Planner-Konflikt agreed_gold gegen Zitat (Feld im cmd-2.0-Vertrag entfallen)
+v4/patch_run19.test.js: entfernt "Run19 pure trade conflict survives malformed repair as a side-effect-free clarification" – prüfte Planner-Konflikt agreed_gold gegen Zitat (Feld im cmd-2.0-Vertrag entfallen)
+v4/patch_run19.test.js: entfernt "Run19 pure trade conflict survives a repair transport failure without executing the rejected plan" – prüfte Planner-Konflikt agreed_gold gegen Zitat (Feld im cmd-2.0-Vertrag entfallen)
+kr2_naturtest: KR2-02 Fall 'Twenty gold? That's steep' – Zitat auf die Frage gekürzt (Planner-Verantwortung, Z4); KR2-03 Original – Reparatur unproven_price entfällt (kein price_evidence), Anfrage WANTS TO BUY
+kr2_naturtest: KR2-02 Fälle Ablehnung ('no deal'), Bedingung ('If it's…'), anderer Empfänger ('only to the guildmaster') entfernt – Planner-Verantwortung im cmd-2.0-Vertrag; Wortprüfungen von pay entfernt
+mechnt_offer: HAN-04 Regel des buy-Schritts entfernt (kein buy-Schritt, R5); Guard ohne NOT-BOUGHT-Korrektur
+arch4_trade: '(7) Zahlung bleibt bedingt…' umgeschrieben (R5): Anfrage ohne Preis, Schlaf NOT DONE, Antwort bucht nichts, nächste Nachricht bucht und schläft
+patch_batch2_review: 3× 'Batch2 review B: pure initial trade conflict survives … repair' – tradeConflict des Planners entfällt mit cmd-2.0
+v4/patch_batch2_trade_people.test.js: entfernt "Batch2 T123 original two Planner answers produce a playable clarification with no commands booked" – Planner-Handelskonflikt (tradeConflict) entfällt mit cmd-2.0
+v4/patch_batch101_trade.test.js: entfernt "101 sale: a matching current bid commits once at its actual price and survives replay" – R5: ein Gebot in der Antwort bucht nicht, auch nicht nach Vorabzustimmung (Stufe 3)
+v4/patch_batch101_trade.test.js: entfernt "101 destination purchase: GO then room within limit buys once after actual arrival" – R5: ein Angebot in der Antwort bucht nicht, auch nicht innerhalb seiner Grenze (Stufe 3)
+v4/patch123_pp_prices.test.js: entfernt "an already correct new price can fulfill explicit advance consent normally" – R5: Vorabzustimmung erfüllt sich nicht mehr aus der Antwort (Stufe 3)
+v4/patch10b3b.test.js: entfernt "3B old misclassified service cannot charge an explicit employee acceptance" – Wortprüfung der Arbeitsrichtung (acceptanceWhy) entfällt; die Seite ist Sache des Planners (Stufe 3)
+v4/patch10b3b.test.js: entfernt "3B ambiguous agreement to old work offer asks rather than charging; explicit hiring still buys" – Wortprüfung der Anstellungsworte entfällt; Zustimmung zum gezeigten Preis bucht (Stufe 3)
+v4/patch9c2b_live.test.js: entfernt ".48 live sequence (his purchase decision): the hand-over told before the offer it pays is that purchase; told after it, too" – R5: kein Kauf aus der Antwort, daher keine auf ein Angebot wartende Übergabe (awaitsPurchase entfernt, Stufe 3)
+v4/patch_run12_world.test.js: entfernt "final evidence: hand-over before its purchase offer, source seq=1 und seq=2" – R5: kein Kauf aus der Antwort, daher keine auf ein Angebot wartende Übergabe (awaitsPurchase entfernt, Stufe 3)
+v4/fix142_trade_host.test.js: entfernt ".142 host: a false pay report beside a goods price moves no coin; the open decision is stored" – Wortprüfung der Zahlung entfällt; Verkauf statt Zahlung ist Sache des Planners (Stufe 3, HF4-A)
+v4/r282_k6.test.js: Teil entfernt aus "(1) E5-08" – „Deal.“ zu mehreren vom Planner gewählten Zeilen als Rückfrage (Wortprüfung der Auswahl entfällt, Stufe 3)
+replay/nutzertest_question_card.test.js: Teil entfernt aus "N2-10 protections" – alter Plan ohne Zeilen (Planner-Reparatur und Rückfrage entfallen mit cmd-2.0)

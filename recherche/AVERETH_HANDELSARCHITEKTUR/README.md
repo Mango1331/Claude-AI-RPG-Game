@@ -10,16 +10,61 @@ und fasst H1–H22 zu sieben Entscheidungen HF1–HF7 zusammen. Für Implementie
 
 **Umsetzung (17.12.2026, HF1–HF7 jeweils A):**
 - Die Stufen 0–2 sind auf der Kampfregie .303 umgesetzt und abgenommen ([12](12_UMSETZUNG_STUFEN_0_2.md),
-  [14](14_ABSCHLUSSABNAHME.md)); Produktstand siehe [Branches und Stände](#branches-und-stände).
-- Der OpenRouter-Vergleich nach §8 lief mit 433 Aufrufen für 0,29 USD ([13](13_OPENROUTER_VERGLEICH.md)). Der neue
-  Planner-Vertrag erkannte 96,4 % unmittelbar richtig (A0 93,7 %), buchte aber einen Satz beim falschen Händler (A0
-  keinen). Nach der vorab festgelegten Regel gilt HF6-A: Stufe 3 und ihr großer Abbau sind nicht umgesetzt.
-- Offen sind die Freigabe der Richtpreise und der 97 Replay-Annahmen
-  ([14 §5](14_ABSCHLUSSABNAHME.md#5--offene-nutzerentscheidungen-und-folgeaufträge)). Kanon und Register: ENT-504–506.
+  [14](14_ABSCHLUSSABNAHME.md)). Der erste OpenRouter-Vergleich nach §8 ([13](13_OPENROUTER_VERGLEICH.md)) führte
+  wegen einer Fehlbindung beim falschen Händler zunächst zu HF6-A.
+- Nach dem GPT-Gegenreview ([15](15_GPT_GEGENREVIEW_UMSETZUNG.md)) sind HU-01 bis HU-06 korrigiert. Der Vertrag hat
+  ein Gegenüber-Feld, und die Engine prüft den Handelspartner. Der Nachvergleich nur des neuen Arms (0,10 USD) ergab keine
+  Fehlbindung und 97,3 % unmittelbar richtig (A0 93,7 %).
+- **Stufe 3 ist umgesetzt** (Build `.304`, [16](16_UMSETZUNG_STUFE_3.md)):
+  - ein gemeinsames Angebotsbuch;
+  - Zustimmung Z1–Z6 ohne Wortlisten;
+  - nichts wird aus der Antwort gebucht;
+  - die elf Richtpreise sind freigegeben;
+  - netto −1.160 Zeilen in `src`.
+  Kanon und Register: ENT-504–507; ENT-506 ist abgelöst.
+- Offen ist ein eigener Testauftrag für veraltete Testerwartungen und die Replay-Referenz ([17](17_TESTANPASSUNGSBEDARF.md)).
+  Einrichtung des nächsten persönlichen Tests: [unten](#nächster-persönlicher-usertest).
 
 Für die Forschungsphase (Kapitel 01–10) galt: keine bezahlten Modellaufrufe, keine Integration in den Produktbranch,
 keine Anpassung historischer Tests, keine Kanonänderung. Sie war eine Forschungs- und Experimentierphase, keine Freigabe zur produktiven Umstrukturierung. Alle
 Empfehlungen waren Vorschläge für die **GPT-Gegenprüfung** und die **Entscheidung des Nutzers**.
+
+## Nächster persönlicher Usertest
+
+**Stand:** A0 `experiment/211-openrouter-helper-single-runner` @ `ce9f897c`, Engine `4.3.0-c.6.6.304`.
+Patchnote im Produkt: `avereth-engine/docs/BUILD_304_HANDEL.md`.
+Den Test erst nach der GPT-Gegenprüfung von Kapitel 16 durchführen.
+
+**Voraussetzungen:**
+
+1. **Erweiterung:**
+   - Den Ordner `avereth-engine/` im Erweiterungsverzeichnis von SillyTavern vollständig ersetzen, nicht darüberkopieren.
+   - `manifest.json` muss `4.3.0-c.6.6.304` nennen.
+   - Geprüft ist SillyTavern 1.19.1.
+2. **Preset, Verbindung, Karte, Lorebook:** wie bei .303.
+   - Streaming an, `reasoning_effort: low`.
+   - Modell wie im Vergleich: GLM-5.3-Flash, low.
+3. **Planner:** Er muss eingeschaltet bleiben, wie seit c.6.6.21 voreingestellt. Freitexthandel läuft nur noch über ihn.
+4. **Kampagne:**
+   - Am besten neu, sonst ein Spielstand ohne offenen Handel.
+   - Ein in .303 angebotener Kauf, den erst die folgende Antwort gebucht hätte, bucht nicht mehr.
+   - Offene Preisschilder und Zahlungskarten bleiben gültig.
+5. **Worauf achten:**
+   - Handel über HUD, Tresen und Bühne bucht sofort mit Quittung.
+   - Freitext zu einer Zeile, deren Preis vorher zu sehen war, bucht sofort. Sonst erscheint ein Preisschild mit Knopf
+     oder eine Anfrage.
+   - Zimmer, Mahlzeit, Bad und Grundwaren kosten den Richtpreis. Ein erzählter anderer Preis erscheint im Preisschild.
+   - „Ich gebe ihr 5 Gold“ ohne Zweck ist ein sofortiges Geschenk.
+   - Bitte notieren:
+     - Preisschilder, die bei klarer Zusage überflüssig wirken;
+     - Erzählungen, die trotz Regel einen Nachlass nennen;
+     - Zahlungen, die als Geschenk gebucht wurden, obwohl eine Gegenleistung gemeint war.
+
+**Nicht geprüft:**
+- Das Verhalten eines echten Modells in SillyTavern; die isolierte Probe nutzt einen Mock-Provider.
+- Persönliche Profile.
+
+Bekannte Einschränkungen: [16 §7](16_UMSETZUNG_STUFE_3.md#7--verbleibende-einschränkungen).
 
 ---
 
@@ -120,9 +165,12 @@ Die Pflichtteile 1–9 des Auftrags entsprechen den Kapiteln 01–09.
 | [12 Umsetzung der Stufen 0–2](12_UMSETZUNG_STUFEN_0_2.md) | was gebaut ist, je Stufe und Commit; die sieben GPT-Korrekturen; neue und angepasste Tests; Abbaubilanz; bekannte Altfehler; Verträge und Build |
 | [13 OpenRouter-Vergleich](13_OPENROUTER_VERGLEICH.md) | Vergleich nach §8 (V1 Planner, V2 Erzähler, V3 Extractor), Kosten, Ergebnisse O1–O7, Folgen nach den vorab festgelegten Regeln, Entscheidung HF6-A |
 | [14 Abschlussabnahme](14_ABSCHLUSSABNAHME.md) | Release-Profil und SillyTavern-Probe, Replay-Abweichungen mit Annahmevorschlag, Richtpreise zur Balancing-Durchsicht, offene Entscheidungen |
+| [15 GPT-Gegenreview der Umsetzung](15_GPT_GEGENREVIEW_UMSETZUNG.md) | unabhängiger Review der Stufen 0–2: Befunde GPT-HU-01 bis HU-06, Bewertung von HF6-A, Auftrag für Stufe 3 |
+| [16 Korrektur, Stufe 3 und Abschluss](16_UMSETZUNG_STUFE_3.md) | HU-01 bis HU-06, Gegenüber und Nachvergleich, Stufe 3 im Produkt, tatsächlicher Codeabbau, Nutzerentscheidungen, Abschlussprüfung, Einschränkungen |
+| [17 Testanpassungsbedarf](17_TESTANPASSUNGSBEDARF.md) | veraltete Testerwartungen nach .304, vorbestehende Fehler, offene Replay- und Modern-Fälle, Vorgehen für den Testauftrag |
 | [analyse/](analyse/) | Arbeitsnotizen: Bestandsaufnahme R1–R8, Varianten und Bewertungen, Synthese, Experimentnotizen, Neubewertung |
 | [prototyp/](prototyp/) | Dokumente des Experiments: Ergebnisse, Kritik, Messung, Aufbau (Kopie vom Experimentierbranch) |
-| [daten/](daten/) | maschinenlesbare Ergebnisse: Fehler- und Fallmatrix, Aufrufe, Korpusauswertungen, Metriken, Testbasis; [vergleich_8/](daten/vergleich_8/) Vergleich nach §8; [Replay-Annahmevorschlag](daten/replay_annahmen_vorschlag.json) |
+| [daten/](daten/) | maschinenlesbare Ergebnisse: Fehler- und Fallmatrix, Aufrufe, Korpusauswertungen, Metriken, Testbasis; [vergleich_8/](daten/vergleich_8/) Vergleich nach §8; [vergleich_8b/](daten/vergleich_8b/) Nachvergleich des neuen Arms; [Replay-Annahmevorschlag](daten/replay_annahmen_vorschlag.json); [SillyTavern .304](daten/smoke_st_isolated_304.md) |
 
 ## Vorgehen
 
@@ -146,9 +194,10 @@ Die Pflichtteile 1–9 des Auftrags entsprechen den Kapiteln 01–09.
 | Stand | Rolle |
 |---|---|
 | `experiment/211-openrouter-helper-single-runner` @ `c5ba68ec` (.301) | Produktbasis der Untersuchung und des Experiments |
-| `experiment/211-openrouter-helper-single-runner` @ `8a79798b` (.302) | aktueller Produktstand; Handel unverändert |
+| `experiment/211-openrouter-helper-single-runner` @ `8a79798b` (.302) | Produktstand zur Zeit des Berichts; Handel unverändert |
 | `experiment/trade-architecture` @ `e3399c5f` | Prototyp `src/v5x`, Stufe 0, Tests `tests/v5x` (146/146), Werkzeuge `tools/v5x`, Dokumente `docs/v5x` |
-| `experiment/trade-consolidation` | Umsetzung der Stufen 0–2 auf der Kampfregie .303 (`91cd56d1`), Vergleichswerkzeug `tools/trade_compare`; nach der Abnahme in den Produktbranch übernommen |
+| `experiment/trade-consolidation` @ `ce9f897c` | Stufen 0–3 auf der Kampfregie .303 (`91cd56d1`), Build `.304`, Vergleichswerkzeug `tools/trade_compare`; als Fast-Forward in den Produktbranch übernommen |
+| `experiment/211-openrouter-helper-single-runner` @ `ce9f897c` (.304) | aktueller Produktstand mit Handel Stufe 3 |
 | `main` | dieser Bericht (erarbeitet auf `claude/modest-davinci-e8b45h`); keine Produktdateien |
 
 **Unabhängige Nachprüfung des Experimentierbranchs:**

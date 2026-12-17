@@ -30974,7 +30974,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Umsetzungsauftrag Handels- und Zahlungsarchitektur, 17.12.2026, HF1–HF7 jeweils A)",
    "gueltig": "gilt",
-   "grund": "Kanonpaket HF1-A, umgesetzt in den Handelsstufen 0–2 auf A0 nach .303. (a) Für geregelte Ware (reguläre F-Ausrüstung, Heil- und Stärkungsware, nach Freigabe die Richtpreise) ist der Engine-Preis bindend; ein erzählter anderer Betrag wird nur als told festgehalten und im Preisschild gezeigt, eine Zusage dazu bucht nicht, sondern bietet einen Knopf zum Engine-Preis. (b) Angebot und Preis ändern sich nur bei erfassten Zeilen (Unikate, Sonderdienste, Ware ohne Preisregel); Engine-Zeilen bleiben fest, je Händler und Warenklasse eine offene Zeile. (c) Tabellendienste erhalten einen Engine-Preis aus der Richtpreistabelle; die vorgeschlagenen Werte bleiben bis zur Balancing-Freigabe aus. Kreative Waren bepreist weiter der Erzähler. (d) Alltagsware hat ausreichenden Bestand (ample) statt 24-h-Nachschub; der Ankauf 75/50 % gilt als Engine-Zeile für jeden Käufer, der Gildenclerk kauft Monsterressourcen. (e) Ein reiner Klickhandel in HUD oder Bühne ist eine Systemaktion mit lokaler Quittung; der nächste erzählte Zug erhält ihn als gebuchte Fakten (trade_since) und bucht nichts doppelt. Handel mit eigenen Worten bleibt ein erzählter Zug. (f) Freie Zahlungen bleiben Karte und #pay; eine abgelehnte Zahlung schließt ihre Karte ohne ausführbaren Knopf. Der bedingte Kauf am Antwortende (E-1) bleibt, weil Stufe 3 ausbleibt (ENT-506). Verkauftes gehört dem Käufer und ist für Alaric nicht frei zu nehmen; Rückgabe oder Geschenk durch den Eigentümer hebt das auf. ENT-430 bleibt sinngemäß erfüllt.",
+   "grund": "Kanonpaket HF1-A, umgesetzt in den Handelsstufen 0–2 auf A0 nach .303. (a) Für geregelte Ware (reguläre F-Ausrüstung, Heil- und Stärkungsware, nach Freigabe die Richtpreise) ist der Engine-Preis bindend; ein erzählter anderer Betrag wird nur als told festgehalten und im Preisschild gezeigt, eine Zusage dazu bucht nicht, sondern bietet einen Knopf zum Engine-Preis. (b) Angebot und Preis ändern sich nur bei erfassten Zeilen (Unikate, Sonderdienste, Ware ohne Preisregel); Engine-Zeilen bleiben fest, je Händler und Warenklasse eine offene Zeile. (c) Tabellendienste erhalten einen Engine-Preis aus der Richtpreistabelle; die elf Werte sind seit .304 freigegeben (ENT-507); Gewerbe-, Regions- und Effektfaktoren bleiben neutral. Kreative Waren bepreist weiter der Erzähler. (d) Alltagsware hat ausreichenden Bestand (ample) statt 24-h-Nachschub; der Ankauf 75/50 % gilt als Engine-Zeile für jeden Käufer, der Gildenclerk kauft Monsterressourcen. (e) Ein reiner Klickhandel in HUD oder Bühne ist eine Systemaktion mit lokaler Quittung; der nächste erzählte Zug erhält ihn als gebuchte Fakten (trade_since) und bucht nichts doppelt. Handel mit eigenen Worten bleibt ein erzählter Zug. (f) Freie Zahlungen bleiben Karte und #pay; eine abgelehnte Zahlung schließt ihre Karte ohne ausführbaren Knopf. Der bedingte Kauf am Antwortende (E-1) entfällt mit Stufe 3 seit .304: Aus der Antwort wird nichts gebucht (R5, ENT-507). Verkauftes gehört dem Käufer und ist für Alaric nicht frei zu nehmen; Rückgabe oder Geschenk durch den Eigentümer hebt das auf. ENT-430 bleibt sinngemäß erfüllt.",
    "aliase": [],
    "kennungen": [],
    "seit": "17.12.2026 (Handelsstufen 0–2 auf A0 nach .303)",
@@ -30987,7 +30987,8 @@
     "ENT-439",
     "ENT-486",
     "ENT-505",
-    "ENT-506"
+    "ENT-506",
+    "ENT-507"
    ],
    "belege": [
     [
@@ -31044,17 +31045,18 @@
    "titel": "Stufe 3 des Handels bleibt aus: Rückfall HF6-A nach dem OpenRouter-Vergleich",
    "art": "festgelegt",
    "entscheider": "Nutzer (HF5 A und HF6 A im Umsetzungsauftrag, 17.12.2026), angewandt nach der vorab festgelegten Schwelle O1",
-   "gueltig": "gilt",
+   "gueltig": "historisch",
    "grund": "Der Vergleich nach Fachplan 11 §8 (433 Aufrufe, 0,29 USD, GLM-5.3-Flash low, mit A0-Arm) ergab für den Planner-Vertrag der Stufe 3 eine buchungswirksame Fehlbindung von 151 (gezielter Satz an den falschen Händler; dem Vertrag fehlt das Gegenüber), für A0 keine. Nach der Regel „0–1 von 151 und nicht schlechter als A0“ gilt HF6-A: Stufe 3 bleibt aus, die A0-Zustimmung der Stufen 1–2 bleibt mit Z3 und ohne neue Wörter, Unklares erhält das Preisschild mit Knopf. R5 und der Abbau der Wort-Zustimmung (etwa 875–1.750 Zeilen) entfallen; die Wortlisten wachsen nicht. Unmittelbar richtig erkannt wurden 96,4 % (A0 93,7 %). Ein neuer Lauf braucht einen neuen Auftrag; naheliegend sind ein Gegenüber-Feld im Vertrag und eine Prüfung des Verkäufers in consentOf.",
    "aliase": [],
    "kennungen": [],
    "seit": "17.12.2026",
-   "reaktivierung": "neuer Auftrag mit Gegenüber-Feld und Nachmessung des neuen Arms (Fachplan 11 §8)",
+   "reaktivierung": "Abgelöst durch ENT-507: Der neue Auftrag vom 17.12.2026 ergänzte das Gegenüber-Feld und die Z1-Prüfung des Handelspartners; der Nachvergleich des neuen Arms bestand, Stufe 3 ist mit .304 umgesetzt.",
    "siehe": [
     "ENT-504",
     "ENT-505",
     "ENT-416",
-    "ENT-430"
+    "ENT-430",
+    "ENT-507"
    ],
    "belege": [
     [
@@ -31068,6 +31070,46 @@
     [
      "Handelsarchitektur · Abschlussabnahme und Vorlagen (Kapitel 14)",
      "recherche/AVERETH_HANDELSARCHITEKTUR/14_ABSCHLUSSABNAHME.md"
+    ],
+    [
+     "Handelsarchitektur · Korrektur, Stufe 3 und Abschluss (Kapitel 16)",
+     "recherche/AVERETH_HANDELSARCHITEKTUR/16_UMSETZUNG_STUFE_3.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-507",
+   "titel": "Handel Stufe 3 umgesetzt: Zustimmung über das gemeinsame Angebotsbuch (Build .304)",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag „Handelskorrektur und Abschluss der Architekturvereinfachung“, 17.12.2026), angewandt nach den Abnahmekriterien des Nachvergleichs",
+   "gueltig": "gilt",
+   "grund": "Nach GPT-Gegenreview 15 erhielt der Planner-Vertrag das Gegenüber (`with`), consentOf prüft den Handelspartner deterministisch (Z1). Der Nachvergleich nur des neuen Arms (GLM-5.3-Flash low, 162 Aufrufe, 0,10 USD) ergab keine buchungswirksame Fehlbindung, 97,3 % unmittelbar richtig (A0 93,7 %) und alle 51 echten Sätze richtig; damit gilt Stufe 3 statt HF6-A. Planner, Erzähler, HUD und Bühne lesen dasselbe Buch (`bookOf`). Der Vertrag `cmd-2.0-trade-book` kennt nur `trade` auf eine Buchzeile und `pay`; die Zustimmung prüft Z1–Z6 ohne Wortlisten, Unklares wird Preisschild mit Knopf oder Anfrage. Aus der Antwort wird nichts gebucht (R5); der bedingte Kauf am Antwortende (E-1) entfällt. `pay` ohne Zweck ist ein sofortiges Geschenk, mit Zweck eine Zahlungskarte (HF4-A). Eine mit #pay bezahlte Karte gehört zum gemeinsamen Doppelbuchungsschutz (HU-01); der Erzähler nennt für Engine-Zeilen keine eigenen Preise (HU-02). Die elf Richtpreise sind freigegeben, Faktoren bleiben neutral. Abbau in src netto −1.160 Zeilen gegenüber e9929a83 (42 Funktionen, 16 Wortmuster). Die Replay-Annahmen des Vorschlags sind nach Prüfung der Korrekturfolgen nur für die 15 unveränderten Fälle eingetragen, die übrigen bleiben bis zur Referenzpflege offen (Kapitel 17). Waffen- und Rüstungsbalance sowie Ausrüstungseffekte bleiben dem Ausrüstungsauftrag vorbehalten.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "17.12.2026 (Build .304, `ce9f897c`)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-504",
+    "ENT-505",
+    "ENT-506",
+    "ENT-503"
+   ],
+   "belege": [
+    [
+     "Handelsarchitektur · GPT-Gegenreview der Umsetzung (Kapitel 15)",
+     "recherche/AVERETH_HANDELSARCHITEKTUR/15_GPT_GEGENREVIEW_UMSETZUNG.md"
+    ],
+    [
+     "Handelsarchitektur · Korrektur, Stufe 3 und Abschluss (Kapitel 16)",
+     "recherche/AVERETH_HANDELSARCHITEKTUR/16_UMSETZUNG_STUFE_3.md"
+    ],
+    [
+     "Handelsarchitektur · Testanpassungsbedarf nach .304 (Kapitel 17)",
+     "recherche/AVERETH_HANDELSARCHITEKTUR/17_TESTANPASSUNGSBEDARF.md"
+    ],
+    [
+     "Patchnote .304 Handel (BUILD_304_HANDEL.md @ ce9f897c)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/ce9f897c48381e47d74af672d3e0bd7f55727c2c/avereth-engine/docs/BUILD_304_HANDEL.md"
     ]
    ]
   }

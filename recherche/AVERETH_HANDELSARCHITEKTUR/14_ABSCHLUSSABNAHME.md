@@ -7,6 +7,15 @@
 - **Ausgangsbuild:** `91cd56d1`, die Kampfregie .303 aus KI-5 mit den angenommenen Kampf-Replay-Abweichungen. Die
   Fehlermenge dieses Builds ist die Basis (Fachplan §9.6).
 
+> **Nachtrag 17.12.2026:** Die offenen Punkte aus §5 sind in [16](16_UMSETZUNG_STUFE_3.md) entschieden und umgesetzt:
+> - Die Replay-Annahmen sind nach Prüfung der Korrekturfolgen nur für die 15 unveränderten Fälle eingetragen; die
+>   übrigen bleiben offen ([17](17_TESTANPASSUNGSBEDARF.md)).
+> - Die elf Richtpreise sind freigegeben.
+> - Stufe 3 ist umgesetzt.
+> - Build .304.
+>
+> Der Gewerbe-Hinweis (O7) und die Gebinde am Tresen sind in HU-06 enthalten.
+
 ## 1 · Technische Abnahme
 
 Die Abnahme lief einmal am Kandidaten: das Release-Profil (`core`, `ui`, `replay`, `host`, Replay-Check und Modern-Korpus)

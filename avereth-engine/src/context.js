@@ -1001,18 +1001,20 @@ const RANK_ASK = /\b(?:guild )?ranks?\b|\bpromot\w*|\bmov(?:e|ing) up\b|\bstep(?
 // Handel Stufe 1.3 (Fachplan Handel 11 §7.2): the merchants of this turn's trade steps (commands.js, outcome.auth.trade);
 // none: every seller here, as before
 const tradeFocus = (opts) => opts.outcome?.auth?.trade || [];
+// Handel Stufe 2: a table line's guide price (content/prices.json) is the engine's as much as a market price
+const ENGINE_SRC = new Set(['engine', 'table']);
 const inFocus = (focus, id) => !focus.length || !id || focus.includes(id);
 /** Handel Stufe 1.3: the open positions here (of the merchants in focus) are all engine lines, and he has no open trade decision here. */
 function engineOnlyHere(state, focus) {
     const offers = Object.values(state.offers || {}).filter((o) => o.status === 'open' && !o.gate && !o.canon && !offerLocationWhy(state, o) && inFocus(focus, o.seller));
-    return offers.length > 0 && offers.every((o) => (o.lines || []).every((l) => l.src === 'engine'))
+    return offers.length > 0 && offers.every((o) => (o.lines || []).every((l) => ENGINE_SRC.has(l.src)))
         && !(state.decisions || []).some((d) => ['purchase', 'sale'].includes(d.kind) && (!d.at || d.at === state.scene.at));
 }
 
 function tradeHere(state, content, focus = []) {
     const who = (id) => (state.entities[id] ? `${sceneHandle(state, content, id)} [${id}]` : anyLabel(state, content, id));
     // Handel Stufe 1.3 (HF2-A): an engine line's price is fixed; the narrator names it and invents no other for it
-    const fixed = (l) => (l.src === 'engine' ? ' (engine price, fixed)' : '');
+    const fixed = (l) => (ENGINE_SRC.has(l.src) ? ' (engine price, fixed)' : '');
     // .282 K6 (GPT-281-E9-06): a price that does not bind says so, with its condition
     const terms = (l) => ((l.terms ?? 'firm') !== 'firm' ? ` (price not binding yet${l.condition ? `: only ${String(l.condition).slice(0, 80)}` : ''})` : '');
     // .282 K6 (GPT-281-E8-02): a bid names only what he still holds; separately priced positions are no package

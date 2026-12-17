@@ -22,6 +22,7 @@
     "campaign_start": "campaign_start.json",
     "commands": "commands.json",
     "deltas": "deltas.json",
-    "npc_names": "names/npc_names.json"
+    "npc_names": "names/npc_names.json",
+    "prices": "prices.json"
   }
 }

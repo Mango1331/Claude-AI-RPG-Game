@@ -49,6 +49,8 @@ export function indexContent(pack) {
         deltaVocab: pack.deltas || null,
         // User29 P18: the curated pool of ordinary names for new people (content/names/npc_names.json; src/v4/new_names.js)
         npcNames: pack.npc_names || null,
+        // Handel Stufe 2 (Fachplan Handel 11 §7.3): the guide prices of ordinary services and supplies (src/v4/items.js priceOf)
+        prices: pack.prices || null,
     };
     const outdoor = Object.entries(c.monsters.outdoor);
     c.outdoorRanks = outdoor.map(([rank]) => rank).join('/');

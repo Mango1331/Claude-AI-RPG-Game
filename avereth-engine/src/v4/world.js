@@ -63,8 +63,9 @@ import { reportPlace, boardPlaceEvents, knownByName } from './known.js'; // Arch
 import { setIntentEvents, endIntentEvents } from './intents.js';
 import { featureNamed, featureEvent, applySpring, featuresAt, placeState } from './features.js';
 import { complexOf, dungeonOf, trueDungeonOf, classified, rankText, linkBetween, sameWay, linksAt, wayBetween, roomByName, roomKnown, markEvents, newLink, linkEvent, levelVia, blockerOf, visited } from './dungeon.js';
-import { ankaufGold } from './counter.js';
-import { wareKey, freeObjectId, itemTraits, itemProfile, priceAudit, gearRetailPrice, gearOfferProfile, gearOfferName, gearOfferWhy, openEquipmentStock, creativeGearProfile, standardGearFields } from './items.js';
+import { ankaufGold, tradeOf } from './counter.js';
+import { wareKey, freeObjectId, itemTraits, itemProfile, priceAudit, gearOfferProfile, gearOfferName, gearOfferWhy, openEquipmentStock, creativeGearProfile, standardGearFields, priceOf, tableKey } from './items.js';
+import { settlementSize } from './settlement.js';
 import { groupMembers, groupWords as groupWordsOf, resolveRef, resolvePersonRef } from './identity.js';
 import { combatTruth, stripFalseDeaths } from './combat_truth.js';
 import { anchorFor, speciesAnchor, templateFor, npcTemplate, rulesetOf } from '../content.js';
@@ -5306,6 +5307,8 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             try { admitPresence(seller, { seq: d.seq ?? 0, type: 'person' }); } finally { step = was; }
         }
         if (!seller || seller === 'pc' || !s.scene.present.includes(seller)) { reject(d, 'offer', `the seller ${String(d.seller).slice(0, 40)} is not present`); return; }
+        // Handel Stufe 2 (Fachplan Handel 11 §2.2): Gewerbe und Ort des Verkäufers für priceOf (Faktoren, anfangs neutral)
+        const market = { trade: tradeOf(s, seller, content), region: settlementSize(s, content) };
         // Patch 8.1 (live 21.10.2026 10:17: the watchman's own "entry, 10 cp" was paid and no pass followed): at a Living
         // Dungeon's gate, entry is sold only by the gate's own fee, the engine's; his other wares (a torch) stand
         const gateRoot = cPath ? trueDungeonOf(s, s.scene.at) : null;
@@ -5416,11 +5419,22 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                     const terms = dealTerms(l, {units:l.qty ?? 1, reported:l.price_gold});
                     return {...l, profile, revised, raw_line:l, raw_price:l.price_gold, price_gold:terms.price, terms:terms.terms, condition:terms.condition, evidence:terms.evidence, why:terms.why};
                 }
-                const price_gold = gearRetailPrice(content,profile) * (l.qty ?? 1);
+                const price_gold = priceOf(content, profile, market) * (l.qty ?? 1);
                 // the engine's price needs no words; whether the seller offers it now still does
                 const t = dealTerms(l, { units: l.qty ?? 1, reported: l.price_gold, enginePrice: price_gold });
                 return {...l, what:gearOfferName(profile), appearance:l.what, profile, price_gold, engine_price:true, price_changed: said !== price_gold, told_gold: said ?? l.price_gold,
                     terms: t.terms, condition: t.condition, evidence: t.evidence, why: t.why};
+            }
+            // Handel Stufe 2 (Fachplan Handel 11 §7.3; HF1 c, HF3-A): ein Tabellendienst oder eine Tabellenware hat ihren
+            // Richtpreis als Engine-Preis, wie F-Ausrüstung ihren Marktpreis; der Preis braucht keine Worte, das Angebot
+            // schon. Ein erzählter anderer Betrag ist told (unten: Preisschild, Z3)
+            const table = cPath && rulesetOf(s) >= 2 && !regular && !creative && !named ? tableKey(content, l) : null;
+            const each = table ? priceOf(content, table, market) : null;
+            if (Number.isSafeInteger(each)) {
+                const told = quoted(l) ?? l.price_gold;
+                const t = dealTerms(l, { units: l.qty ?? 1, reported: l.price_gold, enginePrice: each * (l.qty ?? 1) });
+                return { ...l, raw_line: l, raw_price: l.price_gold, price_gold: each * (l.qty ?? 1), table, told_gold: told,
+                    terms: t.terms, condition: t.condition, evidence: t.evidence, why: t.why };
             }
             const t = dealTerms(l, { units: l.qty ?? 1, reported: l.price_gold });
             const own = creative ? { profile: creative, creative: true } : {};
@@ -5449,6 +5463,11 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         let lines = priced.filter((l) => !unproven.includes(l)).map((l, i) => {
             const line = { id: `l${i + 1}`, what: l.what, ...(l.engine_price ? {base:l.base,quality:l.quality,appearance:l.appearance} : {}), kind: l.kind, service: l.service ?? null, qty: l.qty ?? 1, price_gold: l.price_gold, ...(l.said !== undefined ? { said: l.said } : {}),
                 ...(l.terms ? { terms: l.terms, condition: l.condition ?? null, evidence: l.evidence, ...(Number.isInteger(l.raw_price) && l.raw_price !== l.price_gold ? { reported_gold: l.raw_price } : {}) } : {}) };
+            // Handel Stufe 2: die Tabellenzeile trägt ihren Schlüssel (src table); ein erzählter anderer Betrag wird told
+            if (l.table) {
+                Object.assign(line, { key: l.table, src: 'table' });
+                if (Number.isInteger(l.told_gold) && l.told_gold !== line.price_gold) { correctedPrices.add(line.id); toldLines.push({ line, told: l.told_gold }); }
+            }
             // Patch 7.2: a restorative's kind as the extractor gave it (effect), checked by itemProfile (a consumable at all)
             // Patch 9C-2b: a Skill Stone or a manual by what the reply says it teaches (fixed with the line)
             let profile = l.profile || (line.kind === 'goods' ? itemProfile(content, { name: line.what, balance: true, effect: l.effect ?? null, teaches: l.teaches ?? null }) : null);
@@ -5467,8 +5486,9 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
             if (!profile) return line;
             // Handel Stufe 1.2 (Fachplan Handel 11 §3.1, R3; HF1 a/b): Heil- und Stärkungsware hat ihren Katalogwert als
             // Engine-Preis wie F-Ausrüstung ihren Marktpreis; ein erzählter anderer Betrag ändert ihn nicht
-            const restoreEach = cPath && rulesetOf(s) >= 2 && profile.kind === 'restore' && !l.creative && Number.isSafeInteger(profile.value_gold) && profile.value_gold > 0 ? profile.value_gold : null;
-            const retail = cPath && profile.rank === 'F' && !l.creative && !l.revised ? gearRetailPrice(content, profile) ?? restoreEach : restoreEach;
+            // Handel Stufe 2: beide über priceOf (eine Preisquelle je Schlüssel, Faktoren und Effektaufschlag)
+            const restoreEach = cPath && rulesetOf(s) >= 2 && profile.kind === 'restore' && !l.creative ? priceOf(content, profile, market) : null;
+            const retail = cPath && profile.rank === 'F' && !l.creative && !l.revised ? (profile.kind === 'gear' ? priceOf(content, profile, market) : null) ?? restoreEach : restoreEach;
             // Repeating an existing bargain never silently reprices that stored contract.
             const existing = openOffers(s).filter(o => !o.bid && o.seller === seller).flatMap(o => o.lines)
                 .find(x => sameArticle(line,x)

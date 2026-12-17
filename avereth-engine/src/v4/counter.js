@@ -4,7 +4,7 @@ import { rulesetOf } from '../content.js';
 import { deriveCharacter, rankIndex } from '../derived.js';
 import { knownRole } from '../ui/model/visibility.js';
 import { gearOf, gearOfferName, gearOfferProfile, gearProfile, gearRetailPrice, itemProfile,
-    openEquipmentStock, spoiled, useOf, valueOf, wareKey } from './items.js';
+    openEquipmentStock, priceOf, spoiled, useOf, valueOf, wareKey } from './items.js';
 import { settlementSize } from './settlement.js';
 import { atlasPlaces } from './geography.js';
 import { settlementOf } from './domain.js';
@@ -204,6 +204,8 @@ export function counterQuotes(s, content, party, offers, stock) {
     const quotes = [];
     const venue = kind === 'guild' || venueOf(s, place, party, content);
     if (!kind || !venue) return [];
+    // Handel Stufe 2 (Fachplan Handel 11 §2.2): ein Preis je Schlüssel über priceOf (Gewerbe- und Regionalfaktor, anfangs 1)
+    const market = { trade: kind, region: settlementSize(s, content) };
     // Handel Stufe 1.2 (§3.1 Regel 2–4): je Händler und Schlüssel eine offene Zeile. Eine erzählte oder erfasste Zeile
     // verdrängt das Regal nicht mehr; das Regal zeigt nur Schlüssel, die noch keine offene Zeile hat
     const held = new Set(Object.values(s.offers).filter(o=>o.status === 'open' && !o.bid && o.seller === party && o.at === at)
@@ -225,9 +227,11 @@ export function counterQuotes(s, content, party, offers, stock) {
         const id = key + 'special.' + rank;
         if (rank && rank !== ranks[0] && !s.offers[id]) {
             const quality = 'fine', profile = gearOfferProfile(content,{base,quality,rank});
-            const price_gold = gearRetailPrice(content,profile);
+            const price_gold = priceOf(content, profile, market);
+            // Handel Stufe 2 (Fachplan Handel 11 §6, Sonderzeile special): ein Einzelstück mit festem Profil schon vor dem
+            // Kauf, zum Profilpreis, Bestand 1 (verkauft, steht es nicht wieder da: die Kennung bleibt im Buch)
             if (positive(price_gold)) quotes.push({...common,id,lines:[{id:'piece',what:gearOfferName(profile),
-                base,quality,profile,equipment:true,kind:'goods',qty:1,price_gold}]});
+                base,quality,profile,equipment:true,kind:'goods',qty:1,price_gold,key:wareKey(content,profile),src:'engine',stock:1}]});
         }
     }
     // the shelf of a trade without specialist stock (an arcane shop with its staves shows no potion shelf, as before)
@@ -238,7 +242,7 @@ export function counterQuotes(s, content, party, offers, stock) {
             const ware = wareKey(content, profile);
             if (held.has(ware)) return [];
             const qty = kind === 'herbs' ? 5 : 2;
-            return [{ id: profile.resource, what, kind: 'goods', qty, profile, price_gold: qty * profile.value_gold, key: ware, src: 'engine', stock: 'ample' }];
+            return [{ id: profile.resource, what, kind: 'goods', qty, profile, price_gold: qty * priceOf(content, profile, market), key: ware, src: 'engine', stock: 'ample' }];
         });
         // ample: ein neues Regallos, sobald das alte im Buch steht (gekauft oder angebrochen); die Nummer bleibt stabil,
         // bis das nächste Los ausgegeben ist, damit Auswahl und Prüfung dieselbe Kennung sehen

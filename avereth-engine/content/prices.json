@@ -1,0 +1,27 @@
+{
+  "src": "Handel Stufe 2 (recherche/AVERETH_HANDELSARCHITEKTUR/11_FACHPLAN_IMPLEMENTIERUNG.md §7.3; HF1 c, HF3-A; src/v4/items.js priceOf, tableKey): the guide prices of ordinary services and supplies. A line of a service kind the extractor types (offer line service) or of a supply by its exact catalog name gets this price as the engine's (src table), as F-gear gets its market price: a narrated other amount is only told (price tag). Without approval the table is not read (Fachplan §7.3 Rückbau: without released values the stage stays off).",
+  "status": "proposal: values for the user's balancing review (HF3-A), not released",
+  "approved": false,
+  "basis": "corpus: recherche/AVERETH_HANDELSARCHITEKTUR/daten/corpus_prices.json (captured narrator prices, median per unit); demo: the prototype's placeholder table (experiment/trade-architecture content/v5x_market.json, never released)",
+  "services": {
+    "lodging": { "gold": 7, "per": "night", "label": "a bed or room for one night", "basis": "corpus median 7 (n 18, quartiles 2 / 8.5, range 1-15); demo 3" },
+    "meal": { "gold": 3, "label": "a meal", "basis": "corpus median 3 (n 13, range 1-4); demo 2" },
+    "bath": { "gold": 2, "label": "a bath", "basis": "corpus median 2 (n 3, range 1-5); demo 1" },
+    "laundry": { "gold": 1, "label": "washing his clothes", "basis": "no corpus line; assumed like the cheapest service" },
+    "healing": { "gold": 6, "label": "wound care", "basis": "corpus median 6 (n 7, range 2-30); demo 4" }
+  },
+  "goods": {
+    "torch": { "name": "Torch", "gold": 1, "basis": "demo 1; corpus candle 1" },
+    "rope": { "name": "Rope", "gold": 2, "basis": "demo 2 (fifty feet); no corpus line" },
+    "travel_rations": { "name": "Travel Rations", "gold": 1, "basis": "demo 1; corpus hardtack 1 a day's portion (n 2)" },
+    "lamp_oil": { "name": "Lamp Oil", "gold": 2, "basis": "corpus 2 (a jug, n 1); demo 1" },
+    "bedroll": { "name": "Bedroll", "gold": 3, "basis": "demo 3; no corpus line" },
+    "waterskin": { "name": "Waterskin", "gold": 2, "basis": "corpus 2 (n 1); demo 2" }
+  },
+  "factors": {
+    "note": "priceOf = base price x (1 + sum of effect surcharges) x trade factor x region factor (Fachplan §6, ENT-495/496): hooks, neutral until set. effects: surcharge by effect id (0 = none); trade: factor by the seller's trade (counter.js tradeOf); region: factor by settlement size (settlement.js settlementSize)",
+    "effects": {},
+    "trade": {},
+    "region": {}
+  }
+}

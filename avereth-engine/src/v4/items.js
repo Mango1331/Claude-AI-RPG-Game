@@ -456,6 +456,48 @@ export function wareKeyOf(content, o) {
 /** Art und Basis eines Schlüssels ("restore:healing_potion"): die Klasse ohne Rang, Qualität und Effekte, oder null. */
 export const wareBase = (key) => typeof key === 'string' && !key.startsWith('line:') ? key.split(':').slice(0, 2).join(':') : null;
 
+// ------------------------------------------------------------------------------------------------ Handel Stufe 2
+// Fachplan Handel 11 §7.3 (HF1 c, HF3-A): Richtpreise als Daten (content/prices.json). Ein Tabellenschlüssel kommt nur aus
+// schon typisierten Angaben – der Dienstart der Angebotszeile (extract.js SERVICES) oder dem genauen Katalognamen einer
+// Tabellenware (Einzahl oder Mehrzahl auf -s/-es) –, nie aus neuen Wortlisten. Ohne Freigabe (approved) liest niemand die
+// Tabelle: die Stufe bleibt aus (§7.3 Rückbau).
+
+const tableOf = (content) => (content?.prices?.approved === true ? content.prices : null);
+const stem = (t) => normText(t).replace(/(?:es|s)$/, '');
+
+/** Der Tabellenschlüssel einer Angebotszeile ("service:meal", "goods:torch") oder null (keine freigegebene Tabelle). */
+export function tableKey(content, l) {
+    const t = tableOf(content);
+    if (!t || !l || typeof l.what !== 'string' || l.profile) return null;
+    if (l.kind === 'service') return t.services?.[l.service] ? `service:${l.service}` : null;
+    if (l.kind !== 'goods') return null;
+    const id = Object.keys(t.goods || {}).find((k) => stem(t.goods[k].name) === stem(l.what));
+    return id ? `goods:${id}` : null;
+}
+
+/**
+ * Der Engine-Preis je Einheit (Fachplan Handel 11 §2.2, §6): für ein Profil der Marktpreis der F-Ausrüstung
+ * (gearRetailPrice, Qualität eingerechnet) oder der Katalogwert einer Heil- und Stärkungsware, für einen Tabellenschlüssel
+ * der Richtpreis; mal (1 + Summe der Effektaufschläge) mal Gewerbe- und Regionalfaktor (Daten, anfangs neutral). null: kein
+ * Engine-Preis (der erfasste Preis gilt).
+ */
+export function priceOf(content, x, { trade = null, region = null } = {}) {
+    const t = content?.prices || {};
+    let base = null, fx = [];
+    if (typeof x === 'string') {
+        const [kind, id] = x.split(':');
+        const row = tableOf(content)?.[kind === 'service' ? 'services' : kind === 'goods' ? 'goods' : '']?.[id];
+        base = Number.isSafeInteger(row?.gold) && row.gold > 0 ? row.gold : null;
+    } else if (x?.kind === 'gear') base = gearRetailPrice(content, x);
+    else if (x?.kind === 'restore') base = Number.isSafeInteger(x.value_gold) && x.value_gold > 0 ? x.value_gold : null;
+    if (base === null) return null;
+    if (x && typeof x === 'object') fx = [...new Set([x.effect, ...(Array.isArray(x.effects) ? x.effects.map((e) => e?.id ?? e?.kind ?? e) : [])].filter((e) => typeof e === 'string'))];
+    const f = t.factors || {};
+    const surcharge = fx.reduce((n, e) => n + (Number(f.effects?.[e]) || 0), 0);
+    const factor = (Number(f.trade?.[trade]) || 1) * (Number(f.region?.[region]) || 1);
+    return Math.max(1, Math.round(base * (1 + surcharge) * factor));
+}
+
 /**
  * A guideline price in copper for a profile (content gear instances.value): what an ordinary merchant would ask for an
  * item like it; a stronger variant of the same kind is worth more. Never a price itself: offers keep their own.
@@ -722,7 +764,7 @@ export function openEquipmentStock(s, content, emit) {
             const what = gearOfferName(profile);
             if (held.has(wareKey(content, profile))) continue;
             emit({ t: 'offer.created', d: { offer: { id: key, seller: id, at: s.scene.at, status: 'open', canon: false, stock: 'f_gear', turn: s.turn,
-                lines: [{ id: 'l1', what, base, quality, kind: 'goods', equipment: true, qty: 1, price_gold: gearRetailPrice(content, profile), profile, key: wareKey(content, profile), src: 'engine' }] } } });
+                lines: [{ id: 'l1', what, base, quality, kind: 'goods', equipment: true, qty: 1, price_gold: priceOf(content, profile), profile, key: wareKey(content, profile), src: 'engine' }] } } });
         }
     }
 }

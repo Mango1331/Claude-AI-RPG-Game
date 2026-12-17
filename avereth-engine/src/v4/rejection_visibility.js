@@ -23,7 +23,7 @@ export const REJECTION_VISIBILITY = {
     party_custody: 'player', party_decision: 'player', party_recovery: 'player', party_share: 'player',
     party_wait: 'player', pc_decision: 'player', pc_inventory: 'player', private_payment: 'player',
     purchase_unbooked: 'player', quest_delivery: 'player', sale: 'player', search_failed: 'player',
-    gate_fee: 'player', gear_offer: 'player', sale_evidence: 'player', trade_direction: 'player', training_offer: 'player',
+    gate_fee: 'player', gear_offer: 'player', price_told: 'player', sale_evidence: 'player', trade_direction: 'player', training_offer: 'player',
     work_not_purchase: 'player',
     // the rest: the world reading's refusals, in the turn card's details (and the level of any rule not listed here)
     anchor_absent: 'detail', anchor_development: 'detail', anchor_first_contact: 'detail', anchor_mood: 'detail',

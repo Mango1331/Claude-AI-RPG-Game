@@ -98,9 +98,12 @@ test('K2 equipment of the same name but another profile is not the offered artic
     assert.equal(offer.lines[0].object, undefined, 'a crude dagger object is not the fine dagger on offer');
 });
 
+// Handel Stufe 1.9 (Fachplan Handel 11 §3.2 Z3, L14 F1): erzählt die Antwort für die Engine-Ware einen anderen Betrag
+// (vorher 15 Gold), bucht die Zusage im nächsten Zug nicht, sie zeigt das Preisschild; die Absicht dieses Tests (das
+// gezeigte Objekt wird gebucht) prüft der Laden darum mit dem Engine-Preis (feiner Dolch 140 Gold)
 test('K2 equipment shown with exactly the offered profile is linked and bought as that object', async () => {
-    const proseG = 'The shopkeeper laid a fine dagger on the counter. "Fine dagger, 15 gold."';
-    const lineG = { ...line('dagger', 1, 15, 'Fine dagger, 15 gold'), equipment: true, base: 'dagger', quality: 'fine' };
+    const proseG = 'The shopkeeper laid a fine dagger on the counter. "Fine dagger, 140 gold."';
+    const lineG = { ...line('dagger', 1, 140, 'Fine dagger, 140 gold'), equipment: true, base: 'dagger', quality: 'fine' };
     const probe = await shopWith([], proseG, [lineG]);
     const offered = probe.offer.lines[0];
     assert.equal(offered.profile?.kind, 'gear');

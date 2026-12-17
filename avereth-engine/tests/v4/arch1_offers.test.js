@@ -56,7 +56,8 @@ test('(1) Standardware: der Enginepreis bindet, der erzählte Preis wird korrigi
     const w = offered([L('staff', 30, '30 gold', 1, { equipment: true, base: 'staff', quality: 'common' })], 'Tam lifts a plain staff. "30 gold."');
     const o = tamOffer(w.state);
     assert.ok(o.lines[0].price_gold > 30, `engine price, not the narrated 30 (${o.lines[0].price_gold})`);
-    assert.match(w.system.join('\n'), /PRICE CONFIRMED/);
+    // Handel Stufe 1.2 (Fachplan Handel 11 §7.2): „PRICE CONFIRMED“ entfällt, das Preisschild nennt Engine-Preis und Erzählung
+    assert.match(w.system.join('\n'), /^PREISSCHILD — .*staff · \d+ Gold \(erzählt: 30 Gold; es gilt der Engine-Preis\)$/m);
     const price = o.lines[0].price_gold;
     // his consent to the narrated 30 is no consent to the engine price
     const cheap = accept(w.state, o, 'I buy the staff for 30 gold.', { agreed_gold: 30, price_evidence: { basis: 'total', quote: '30 gold' } });

@@ -44,6 +44,9 @@ async function act(commands, text, mutate = () => {}) {
     setRec(chat[112], { events: applyWorld(before(112), content, contractValue(price.answer, before(112), content), { msg: 112, prose: price.text }).events });
     // Isolate consumer regressions on the agreed price; the original T56 publication is tested separately.
     rec(chat[112]).events.find(e => e.t === 'offer.created').d.offer.lines[0].price_gold = 50;
+    // Handel Stufe 1.9 (Fachplan Handel 11 Z3): with the line set to the told 50 gold there is no contradiction left to
+    // record; the isolated consumer turn reads no price_told of the original publication
+    rec(chat[112]).events = rec(chat[112]).events.filter(e => !(e.t === 'delta.rejected' && e.d.rule === 'price_told'));
     mutate(rec(chat[112]));
     chat[113] = { mes: text, is_user: true, is_system: false, extra: {} };
     const result = await prepareGenerationAsync(chat, content, { type: 'normal', settings: { planner: true }, llm: async () => JSON.stringify({ commands }) });
@@ -72,9 +75,14 @@ test('Run17 numeric currency abbreviations stay supported consistently', () => {
 });
 // Build .144 (S2): tradePrice, the second price reader of his acceptance words, is removed (finance simplification
 // §4.2); compound and mixed coin groups stay covered by goldFromWords/goldMentions above and finance_evidence.
-test('Run17 original T56 creates the two actual 50/30 prices without a false correction', () => {
+// Handel Stufe 1.2 (Fachplan Handel 11 R3, §3.1; HF1-A) ersetzt „Run17 original T56 creates the two actual 50/30
+// prices“: beide Fläschchen sind derselbe Katalogtrank; es entsteht eine Zeile zum Katalogwert, 50 und 30 sind told
+test('Run17 T56: the two narrated mana vials are one engine line at the catalog price; 50 and 30 are recorded as told', () => {
     const c = f.cases.price, r = applyWorld(before(c.i), content, contractValue(c.answer, before(c.i), content), { msg: c.i, prose: c.text });
-    assert.deepEqual(r.events.find(e => e.t === 'offer.created').d.offer.lines.map(l => l.price_gold), [50, 30]);
+    const lines = r.events.find(e => e.t === 'offer.created').d.offer.lines;
+    assert.equal(lines.length, 1);
+    assert.deepEqual([lines[0].what, lines[0].price_gold, lines[0].src], ['her own small mana draught vial', lines[0].profile.value_gold, 'engine']);
+    assert.deepEqual(r.events.filter(e => e.t === 'delta.rejected' && e.d.rule === 'price_told').map(e => e.d.item.told_gold), [50, 30]);
     assert.ok(!r.events.some(e => e.t === 'note' && e.d.kind === 'amount.corrected'));
 });
 // Build .144 (S2): his named price is his explicit agreed_gold (the planner carries it, asked by a hint when it is left
@@ -127,9 +135,11 @@ test('Run17 unrelated, premature and ambiguous new-item uses remain unowned', as
     assert.equal(alone.state.entities.pc.sheet.mp, 49);
     const backwards = await act([use, { ...f.cases.accept.commands[0], seq: 2, quote: 'I buy the brew', agreed_gold: null }], 'I drink the vial, then I buy the brew.');
     assert.equal(backwards.state.entities.pc.sheet.mp, 49);
+    // Handel Stufe 1.2 (Fachplan Handel 11 §3.1 Regel 4): beide Fläschchen sind derselbe Katalogtrank, das Buch hält eine
+    // Zeile; „both brews“ kauft diese eine, das Trinken ist nicht mehr mehrdeutig und verbraucht genau sie
     const both = await act([{ ...f.cases.accept.commands[0], lines: null, qty: null, agreed_gold: null, quote: 'I buy both brews' }, { ...use, seq: 2 }], 'I buy both brews. I drink the vial.');
-    assert.equal(both.state.entities.pc.sheet.mp, 49);
-    assert.ok(!both.record.events.some(e => e.t === 'object.consumed'));
+    assert.equal(both.state.entities.pc.sheet.mp, 74);
+    assert.equal(both.record.events.filter(e => e.t === 'object.consumed').length, 1);
 });
 test('Run17 guards do not mistake a wish to use the newly bought item for activation', async () => {
     const c = structuredClone(f.cases.accept.commands);

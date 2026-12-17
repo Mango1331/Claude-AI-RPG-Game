@@ -63,7 +63,7 @@ import { jobAction, jobOf } from './private_jobs.js';
 import { acceptPassive, declinePassive } from './passive_growth.js';
 import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './skill_growth.js';
 import { classOffer, classSelection, acceptClass } from './class_growth.js';
-import { foreignOwner, PRICE_QUESTION, paidWorkLine, claimFor, claimText, heldTreatmentFor, redeemTreatment, treatmentText, askedAnew, wantedUnits, leadingCount, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidPart, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose, offerAvailability, purchaseQuantityLimit, namesParty, heldUnits } from './trade.js';
+import { foreignOwner, PRICE_QUESTION, PRICE_TOLD, toldContradiction, paidWorkLine, claimFor, claimText, heldTreatmentFor, redeemTreatment, treatmentText, askedAnew, wantedUnits, leadingCount, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidPart, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose, offerAvailability, purchaseQuantityLimit, namesParty, heldUnits } from './trade.js';
 import { sceneStep, sceneSprint, sceneHandle, tacticalHere } from './scene_handles.js';
 import { fieldChoices, fieldChoice, fieldEvents, playerPanelLine } from './field_action.js';
 import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved, huntPrey, huntedBefore } from './pulse.js';
@@ -362,6 +362,33 @@ function questionCard(s, content, c, o, ctx, emit) {
         status: 'pending', reason: 'payment_unconfirmed',
         line: `NOT PAID YET — his words ask whether ${what} come to ${formatGold(c.agreed_gold)}: yes, that is the open offer's price. Confirmation card ${id}: buy ${priced} from ${who(s, o.seller)} for ${formatGold(c.agreed_gold)}. Wallet ${coin} gold → ${after < 0 ? 'not enough coin' : `${after} gold`}. Nothing changed hands. Only the player's own message "#pay ${id}", sent on its own (the card's button), buys exactly this; words do not.`,
         extra: [`OPEN DECISION — the seller may confirm the price; Alaric has NOT paid ${who(s, o.seller)} yet, and no coin or goods change hands in this reply. Narrate no handover.`],
+    };
+}
+/**
+ * Handel Stufe 1.4/1.9 (Fachplan Handel 11 §3.2 Z3, §4; L14 F1): seine Zusage zu Zeilen, für die die letzte Antwort einen
+ * anderen Betrag nannte, bucht nicht. Sie bekommt das Preisschild mit Knopf: eine Kaufkarte (Route "offer") genau dieser
+ * Zeilen zum Engine-Preis; "#pay <id>" bzw. der Knopf bucht sie lokal (native_pay.js), sonst verfällt sie mit seiner
+ * nächsten Eingabe. Ein zweiter Satz mit derselben Zusage im nächsten Zug bucht, denn dann gilt kein anderer Betrag mehr.
+ */
+function priceTagCard(s, content, c, o, ctx, emit, z3) {
+    if (o.bid || o.canon || o.gate || o.at !== s.scene.at || !present(s, o.seller) || offerAvailability(s, o)) return null;
+    const picked = pickLines(o, c.lines, c.qty ?? null);
+    if (!picked.picks?.length || picked.clarify || picked.error) return null;
+    const sel = pricePositions(o, picked.picks.map((p) => ({ id: p.line.id, units: p.units })));
+    if (sel.error || !Number.isInteger(sel.gold) || sel.gold <= 0) return null;
+    const mine = (s.decisions || []).filter((d) => d.kind === 'payment' && d.state === 'needs_confirmation' && d.seller === o.seller);
+    for (const old of mine) emit({ t: 'decision.closed', d: { id: old.id, status: 'replaced' } });
+    const id = `dec.pay.t${s.turn}.${c.seq}`;
+    const coin = s.entities.pc.sheet.gold;
+    const what = sel.picks.map((p) => unitsText(p.line.what, p.units)).join('; ');
+    const source = { message: env(ctx).msg ?? null, seq: c.seq, input_hash: hash32(String(env(ctx).text ?? c.quote ?? '')) };
+    emit({ t: 'decision.opened', d: { decision: { id, kind: 'payment', state: 'needs_confirmation', route: 'offer', seller: o.seller, at: s.scene.at, amount_gold: sel.gold, what,
+        picks: sel.picks.map((p) => ({ offer: o.id, line: p.line.id, units: p.units, gold: p.gold })), turn: s.turn, source } } });
+    const after = coin - sel.gold;
+    return {
+        status: 'pending', reason: PRICE_TOLD,
+        line: `NOT BOUGHT YET — the last reply named ${z3.told.told_gold} gold for ${z3.told.what}; the binding price is the engine's. Price tag card ${id}: buy ${what} from ${who(s, o.seller)} for ${formatGold(sel.gold)}. Wallet ${coin} gold → ${after < 0 ? 'not enough coin' : `${after} gold`}. Nothing changed hands.`,
+        extra: [`OPEN DECISION — the price of ${what} is ${formatGold(sel.gold)}, the engine's fixed price, not the ${z3.told.told_gold} gold the story named; Alaric has NOT bought it yet. Narrate no handover of goods or coin.`],
     };
 }
 /**
@@ -2685,6 +2712,11 @@ const HANDLERS = {
             const card = why === PRICE_QUESTION ? questionCard(s, content, c, o, ctx, emit) : null;
             if (card) return card;
             if (why) return { status: 'refused', reason: why, line: `NOT AGREED — ${why}. Nothing changes hands; clarify the party or price.` };
+            // Handel Stufe 1.9 (Z3): die letzte Antwort nannte für diese Zeile einen anderen Betrag – Preisschild mit Knopf.
+            // Nennt er selbst den Preis (agreed_gold, oben gegen die Summe geprüft: Z6) oder kauft er über HUD/Tresen, wo
+            // der Preis gezeigt ist (Z2), widerspricht nichts
+            const z3 = !c.hudTrade && !o.bid && !Number.isSafeInteger(c.agreed_gold) ? toldContradiction(s, o, c.lines) : null;
+            if (z3) return priceTagCard(s, content, c, o, ctx, emit, z3) || { status: 'refused', reason: PRICE_TOLD, line: `NOT BOUGHT — ${PRICE_TOLD} (${z3.told.told_gold} gold); its price is the engine's ${formatGold(z3.told.price_gold)}. Nothing changes hands.` };
         }
         if (o.bid) return acceptBid(s, content, c, ctx, emit, o);
         const employeeQuote = /\b(?:I(?:'ll| will)? (?:work|guard|watch|keep)|my (?:wage|pay)|hire me)\b/i.test(c.quote || '');

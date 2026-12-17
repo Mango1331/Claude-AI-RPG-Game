@@ -27,9 +27,11 @@ test('Nutzertest N1-T-41004 #10: a conditional line says "not binding" once, wit
     assert.ok(sys.some((x) => /^NOT A BINDING OFFER — common F-Rank dagger \(80 gold\): it is conditional/.test(x)), JSON.stringify(sys));
     // until this fix: also "PRICE CONFIRMED — common F-Rank dagger: 80 gold for 1. The engine price is binding; …"
     assert.ok(!sys.some((x) => /^PRICE CONFIRMED — common F-Rank dagger/.test(x)), JSON.stringify(sys));
+    assert.ok(!sys.some((x) => /^PREISSCHILD — .*dagger/.test(x)), JSON.stringify(sys));
 });
 
-test('Nutzertest N1-T-41004 #5 protected: a firm line of ordinary gear keeps its PRICE CONFIRMED at the engine price', async () => {
+// Handel Stufe 1.2 (Fachplan Handel 11 §7.2: „PRICE CONFIRMED“ entfällt): die feste Zeile zeigt jetzt das Preisschild
+test('Nutzertest N1-T-41004 #5 protected: a firm line of ordinary gear shows its price tag at the engine price', async () => {
     const sys = await notices(5);
-    assert.ok(sys.some((x) => /^PRICE CONFIRMED — common F-Rank hatchet: 80 gold for 1\. The engine price is binding/.test(x)), JSON.stringify(sys));
+    assert.ok(sys.some((x) => /^PREISSCHILD — Hoblin · common F-Rank hatchet · 80 Gold \(erzählt: 6 Gold; es gilt der Engine-Preis\)$/.test(x)), JSON.stringify(sys));
 });

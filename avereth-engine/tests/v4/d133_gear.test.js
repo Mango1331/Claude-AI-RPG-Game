@@ -30,13 +30,17 @@ test('a stored bargain keeps its profile and price when re-mentioned',()=>{const
 test('final purchase boundary never lets any_price override an explicit limit',()=>{const r=publish(shop(),[line()]);const o=offer(r),p=pickLines(o),events=[];const out=bookPurchase(r.state,e=>events.push(e),{offer:o,picks:p.picks,gold:p.gold,content:c,consent:{max_gold:1,any_price:true}});assert.ok(out.error);assert.deepEqual(events,[]);});
 test('same base with different qualities is distinct stock, not mutual repricing',()=>{const r=publish(shop(),[line('sword','fine','blue blade')]);const second=publish(r.state,[line('sword','superior','red blade')]);const fine=Object.values(second.state.offers).find(o=>o.lines.some(l=>l.profile?.quality==='fine'));assert.equal(fine.status,'open');});
 
-test('291 · witnessed counteroffer supersedes an ordinary list price only on the exact article',()=>{
+// Handel Stufe 1.2 (Fachplan Handel 11 HF2-A, §3.1 Regel 2; GPT-Korrektur 4) ersetzt den Test „291 · witnessed
+// counteroffer supersedes an ordinary list price“: erzähltes Feilschen ändert den Engine-Preis nicht, es entsteht keine
+// zweite Zeile, der erzählte Betrag ist nur told
+test('Handel 1.2 · a narrated discount on ordinary F gear keeps the engine price and its one line; the told amount is recorded',()=>{
     const article=line('sword','superior','superior F-Rank sword');
     const before=publish(shop(),[article]);
     assert.equal(offer(before).lines[0].price_gold,260);
     const latest=publish(before.state,[article],'Alda offers the superior F-Rank sword for 60 gold.');
-    assert.equal(offer(latest)?.lines[0].price_gold,60);
-    assert.equal(latest.state.offers[offer(before).id].status,'repriced');
+    assert.equal(latest.state.offers[offer(before).id].status,'open');
+    assert.deepEqual(Object.values(latest.state.offers).filter(o=>o.status==='open').flatMap(o=>o.lines).filter(l=>l.key==='gear:martial_weapon.melee:f:superior').map(l=>l.price_gold),[260],'one line for the ware, the shelf adds none');
+    assert.ok(latest.system.some(x=>/^PREISSCHILD — .*superior F-Rank sword · 260 Gold \(erzählt: 60 Gold/.test(x)),JSON.stringify(latest.system));
 });
 test('291 · an explicitly offered high-rank item keeps its own terms and its engine profile',()=>{
     const r=publish(shop(),[line('sword','fine','fine S-Rank sword')],'Alda offers the fine S-Rank sword for 60 gold.');

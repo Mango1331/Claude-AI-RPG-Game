@@ -707,14 +707,19 @@ export function openEquipmentStock(s, content, emit) {
         const role = normText(`${occupation} ${(e.descriptors || []).join(' ')}`);
         if (!/\b(?:blacksmith|smith|weaponsmith|armou?rer|fletcher|staffmaker|wandmaker|weapon merchant)\b/.test(role) || /\b(?:former|retired|ex|not)\b/.test(role)) continue;
         const kind = /staffmaker|wandmaker/.test(role) ? 'staff' : /fletcher/.test(role) ? 'bow' : /armou?rer/.test(role) ? 'chainmail' : 'sword';
+        // Handel Stufe 1.2 (Fachplan Handel 11 §3.1 Regel 4): je Händler und Warenschlüssel eine offene Zeile; eine erzählte
+        // Engine-Zeile derselben Ware steht schon im Buch
+        const held = new Set(Object.values(s.offers).filter((o) => o.status === 'open' && !o.bid && o.seller === id && o.at === s.scene.at)
+            .flatMap((o) => o.lines.map((x) => x.key ?? (o.stock && x.profile ? wareKey(content, x.profile) : null))).filter(Boolean));
         for (const quality of ['fine', 'superior', 'exceptional']) {
             const key = `offer.gear.${slug(id)}.${slug(s.scene.at)}.${Math.floor(s.clock.minute / 1440)}.${quality}`;
             if (s.offers[key]) continue; // consumed stock stays consumed for this day, including replay
             const base = slug(kind);
             const profile = gearOfferProfile(content, {base, quality});
             const what = gearOfferName(profile);
+            if (held.has(wareKey(content, profile))) continue;
             emit({ t: 'offer.created', d: { offer: { id: key, seller: id, at: s.scene.at, status: 'open', canon: false, stock: 'f_gear', turn: s.turn,
-                lines: [{ id: 'l1', what, base, quality, kind: 'goods', equipment: true, qty: 1, price_gold: gearRetailPrice(content, profile), profile }] } } });
+                lines: [{ id: 'l1', what, base, quality, kind: 'goods', equipment: true, qty: 1, price_gold: gearRetailPrice(content, profile), profile, key: wareKey(content, profile), src: 'engine' }] } } });
         }
     }
 }

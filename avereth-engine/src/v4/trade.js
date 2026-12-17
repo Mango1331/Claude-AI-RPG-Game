@@ -117,6 +117,22 @@ export function wordsChoose(quote, offer, selected) {
     return selected.some((l) => requestWords(l.what).some((w) => words.has(w)));
 }
 
+/**
+ * Handel Stufe 1.9 (Fachplan Handel 11 §3.2 Z3; L14 F1): nannte die letzte Antwort für eine gewählte Zeile dieses Händlers
+ * einen anderen Betrag (state.told, world.js price_told), ist seine Zusage kein Einverständnis mit dem Engine-Preis – die
+ * Zeile bekommt das Preisschild mit Knopf, gebucht wird nicht. Bezug über Angebot und Zeile, sonst über den Schlüssel.
+ */
+export const PRICE_TOLD = 'the last reply named another price for it';
+export function toldContradiction(s, offer, lineIds = null) {
+    const told = (s?.told || []).filter((t) => t.seller === offer?.seller && t.told_gold !== t.price_gold);
+    if (!told.length) return null;
+    for (const l of (offer.lines || []).filter((x) => !lineIds?.length || lineIds.includes(x.id))) {
+        const t = told.find((x) => (x.offer === offer.id && x.line === l.id) || (x.key && x.key === l.key));
+        if (t) return { line: l, told: t };
+    }
+    return null;
+}
+
 /** acceptanceWhy's reason for an acceptance asked as a question (Nutzertest N2-10: commands.js questionCard). */
 export const PRICE_QUESTION = 'a price or availability question does not accept an offer';
 

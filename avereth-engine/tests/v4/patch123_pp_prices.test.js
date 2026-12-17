@@ -70,9 +70,14 @@ test('an already correct new price can fulfill explicit advance consent normally
  const s=shop();s.decisions=[{id:'dec.buy',kind:'purchase',turn:s.turn,seq:1,at:s.scene.at,seller:'npc.alda',what:'superior F-Rank sword',qty:1,max_gold:260,any_price:false}];
  const r=publish(s,'superior F-Rank sword',260);assert.equal(r.events.filter(e=>e.t==='transaction.completed').length,1);assert.equal(r.state.entities.pc.sheet.gold,1740);
 });
-test('non-gear goods and lodging retain their narrated prices',()=>{
+// Handel Stufe 1.2 (Fachplan Handel 11 §3.1 „Kein Zwischenzustand“, R3; HF1-A) ersetzt „non-gear goods and lodging retain
+// their narrated prices“: Heilware hat ab Stufe 1 ihren Katalogwert als Engine-Preis; Unterkunft bleibt bis Stufe 2 erfasst
+test('healing goods take their catalog price from stage 1 on; lodging keeps its narrated price until stage 2',()=>{
  const s=shop();const deltas=[{seq:1,type:'offer',seller:'npc.alda',lines:[{what:'healing potion',kind:'goods',qty:1,price_gold:7,said:'7 gold for the potion.'},{what:'a room',kind:'service',service:'lodging',qty:1,price_gold:9,said:'9 gold for the room.'}]}];
- const r=applyWorld(s,c,{scene:s.scene.at,expected:{},deltas},{msg:20,prose:'7 gold for the potion. 9 gold for the room.'});assert.deepEqual(offered(r).lines.map(l=>l.price_gold),[7,9]);
+ const r=applyWorld(s,c,{scene:s.scene.at,expected:{},deltas},{msg:20,prose:'7 gold for the potion. 9 gold for the room.'});
+ const potion=offered(r).lines[0].profile?.value_gold;assert.ok(Number.isInteger(potion)&&potion!==7,'the catalog value of the potion');
+ assert.deepEqual(offered(r).lines.map(l=>[l.price_gold,l.src??null]),[[potion,'engine'],[9,null]]);
+ assert.ok(r.system.some(x=>/^PREISSCHILD — .*healing potion · \d+ Gold \(erzählt: 7 Gold; es gilt der Engine-Preis\)$/.test(x)),JSON.stringify(r.system));
 });
 test('real victory books PP while LP retains the old gate and no unrecorded development pattern is invented',async()=>{
  const { initEncounter, runCombat, endEncounterEvents }=await import('../../src/combat.js');

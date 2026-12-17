@@ -160,11 +160,14 @@ test('.146 integration: return to smith, sell spare armor, buy/equip 260-cp swor
     const f = source(40);
     let r = applyWorld(f.before, content, returnedSmith(f.answer), { msg: 80, prose: f.prose });
     replay(f.before, r);
-    const offer = r.events.find(e => e.t === 'offer.created')?.d.offer;
-    assert.ok(offer);
-    const sword = offer.lines.find(l => l.profile?.quality === 'superior' && l.profile?.base === 'longsword')
-        || offer.lines.find(l => /superior/.test(l.what));
+    // Handel Stufe 1.2 (Fachplan Handel 11 §3.1 Regel 2): der erzählte Säbel zu 180 Gold wird keine zweite Zeile neben
+    // der Regalzeile derselben Ware; gekauft wird die eine Engine-Zeile zu 260 Gold
+    assert.ok(r.events.find(e => e.t === 'offer.created')?.d.offer);
+    const offer = Object.values(r.state.offers).find(o => o.status === 'open' && o.seller === 'npc.npcalderwatchsmith'
+        && o.lines.some(l => l.profile?.kind === 'gear' && l.profile.quality === 'superior' && /sword/.test(l.what)));
+    const sword = offer.lines[0];
     assert.equal(sword.price_gold, 260);
+    assert.ok(r.system.some(x => /^PREISSCHILD — the blacksmith · superior F-Rank sword · 260 Gold \(erzählt: 180 Gold/.test(x)), JSON.stringify(r.system));
     const input = 'I sell my spare starter armor to the smith for 30 gold.';
     const sale = playerTurnV4(r.state, content, input, { msg: 201, c: true, commands: [{ seq: 1, type: 'sell',
         object: 'item.starter_heavy_armor', qty: 1, to: 'npc.npcalderwatchsmith', min_gold: 30,

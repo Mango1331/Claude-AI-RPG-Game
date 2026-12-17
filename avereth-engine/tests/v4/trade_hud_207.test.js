@@ -72,7 +72,10 @@ test('User08 M61 direct acceptance reproduces the physical sale, purse and origi
     append(chat,accept,f.accept);
     const result=await prepareGenerationAsync(chat,content,{llm:noPlanner});assert.equal(result.action,'context');
     const ref=rec(reference.at(-1)).events.filter(money);
-    assert.deepEqual(ref,f.expectedEvents.filter(money));
+    // Handel Stufe 0.3 (Fachplan Handel 11 §4): ein Verkauf trägt jetzt den Käufer (sold_to, Eigentum); die Referenzdatei
+    // stammt von vorher und bleibt unverändert, verglichen wird ohne dieses Feld
+    const unsold=e=>e.t==='object.moved'&&e.d.sold_to?{...e,d:Object.fromEntries(Object.entries(e.d).filter(([k])=>k!=='sold_to'))}:e;
+    assert.deepEqual(ref.map(unsold),f.expectedEvents.filter(money));
     assert.deepEqual(rec(chat.at(-1)).events.filter(money),ref);
     const after=state(chat);
     assert.equal(after.entities.pc.sheet.gold,472);

@@ -231,11 +231,13 @@ test('D3 protection: an offered ware he only "takes" stays the seller\'s; a purc
 // Nutzertest Phase 1, N1-T-41003 #8 (Stand N1 a4f346c6): „the small draft twice and the full draught *i say and pay 10
 // gold*“; der Planer nannte die Zeilen ["l1","l1","l2"]. pickLines las l1 einmal: „standing offer is 8 gold for small
 // draft …, full draught …, concentrate …“ (alle Zeilen), eine falsche Ablehnung seiner richtigen 10 Gold.
+// Handel Stufe 1.2 (Fachplan Handel 11 §3.1, HF1-A): Manatränke haben jetzt ihren Katalogpreis (Engine-Zeile, eine je
+// Schlüssel); die Absicht dieses Tests (Mengenzählung, Bestand, sein Betrag) prüft dieselbe Lage mit Ware ohne Preisregel.
 async function apothecary() {
     const g = await campaign(content, { cls: 'Mage', skills: 'Arcane Bolt + Arcane Ward' });
     const GOODS = (what, price_gold, said) => ({ ...LINE(what, price_gold, said), kind: 'goods', service: null, equipment: false });
     await walk(g, 'loc.alderwatch', { text: '*i walk to the apothecary*', at: { new: { name: 'Apothecary', kind: 'site', parent: 'loc.alderwatch' } },
-        deltas: [PERSON('keeper', 'Wenna', 'apothecary'), { seq: 2, type: 'offer', seller: 'keeper', lines: [GOODS('small draft mana potion', 2, 'Two gold'), GOODS('full draught mana potion', 6, 'Six gold'), GOODS('mana concentrate', 4, 'Four gold')] }],
+        deltas: [PERSON('keeper', 'Wenna', 'apothecary'), { seq: 2, type: 'offer', seller: 'keeper', lines: [GOODS('small draft of lamp oil', 2, 'Two gold'), GOODS('full draught of lamp oil', 6, 'Six gold'), GOODS('mana concentrate', 4, 'Four gold')] }],
         prose: 'Wenna sets out three vials. "Small draft, two gold. Full draught, six gold. The concentrate, four gold."' });
     return { g, offer: open(g, (o) => o.seller === idOf(g, 'Wenna'))[0] };
 }
@@ -247,7 +249,7 @@ test('Nutzertest N1-T-41003 #8: a line the plan names twice is counted twice; hi
         agreed_gold: 10, price_evidence: { basis: 'total', quote: 'i say and pay 10 gold' }, quote: 'the small draft twice and the full draught *i say and pay 10 gold*' });
     const out = steps(g);
     assert.doesNotMatch(out, /standing offer is 8 gold|differs from this offer's 8 gold/, 'his 10 gold is the price of what he chose');
-    assert.match(out, /only 1 of small draft mana potion is on offer/, 'one small draft is stored; the supply rule says so');
+    assert.match(out, /only 1 of small draft of lamp oil is on offer/, 'one small draft is stored; the supply rule says so');
     assert.equal(coin(g), before, 'nothing bought, nothing paid');
     reloaded(g);
 });

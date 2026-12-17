@@ -63,7 +63,7 @@ import { reportPlace, boardPlaceEvents, knownByName } from './known.js'; // Arch
 import { setIntentEvents, endIntentEvents } from './intents.js';
 import { featureNamed, featureEvent, applySpring, featuresAt, placeState } from './features.js';
 import { complexOf, dungeonOf, trueDungeonOf, classified, rankText, linkBetween, sameWay, linksAt, wayBetween, roomByName, roomKnown, markEvents, newLink, linkEvent, levelVia, blockerOf, visited } from './dungeon.js';
-import { freeObjectId, itemTraits, itemProfile, priceAudit, gearRetailPrice, gearOfferProfile, gearOfferName, gearOfferWhy, openEquipmentStock, creativeGearProfile, standardGearFields } from './items.js';
+import { wareKey, freeObjectId, itemTraits, itemProfile, priceAudit, gearRetailPrice, gearOfferProfile, gearOfferName, gearOfferWhy, openEquipmentStock, creativeGearProfile, standardGearFields } from './items.js';
 import { groupMembers, groupWords as groupWordsOf, resolveRef, resolvePersonRef } from './identity.js';
 import { combatTruth, stripFalseDeaths } from './combat_truth.js';
 import { anchorFor, speciesAnchor, templateFor, npcTemplate, rulesetOf } from '../content.js';
@@ -5378,7 +5378,9 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                 const profile = gearOfferProfile(content,l);
                 // A fresh F listing follows the canonical retail rules. A witnessed new
                 // price for the exact existing article is a counteroffer, at this site only.
-                const revised = Number.isSafeInteger(said) && said > 0 && openOffers(s).some(o=>
+                // Handel Stufe 1.2 (Fachplan Handel 11 HF2-A; GPT-Korrektur 4): auf dem Planner-Pfad ist der Preis fest, auch wenn
+                // die Erzählung feilscht; der erzählte Betrag wird told (unten), kein Gegenangebot mehr
+                const revised = !cPath && Number.isSafeInteger(said) && said > 0 && openOffers(s).some(o=>
                     !o.bid && o.seller === seller && o.at === s.scene.at && o.lines.some(x=>
                         x.profile?.kind === 'gear' && x.profile.rank === profile.rank && x.profile.quality === profile.quality
                         && normText(x.what) === normText(l.what) && (x.qty ?? 1) === (l.qty ?? 1)));
@@ -5389,7 +5391,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                 const price_gold = gearRetailPrice(content,profile) * (l.qty ?? 1);
                 // the engine's price needs no words; whether the seller offers it now still does
                 const t = dealTerms(l, { units: l.qty ?? 1, reported: l.price_gold, enginePrice: price_gold });
-                return {...l, what:gearOfferName(profile), appearance:l.what, profile, price_gold, engine_price:true, price_changed: said !== price_gold,
+                return {...l, what:gearOfferName(profile), appearance:l.what, profile, price_gold, engine_price:true, price_changed: said !== price_gold, told_gold: said ?? l.price_gold,
                     terms: t.terms, condition: t.condition, evidence: t.evidence, why: t.why};
             }
             const t = dealTerms(l, { units: l.qty ?? 1, reported: l.price_gold });
@@ -5415,6 +5417,7 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         // the engine's, fixed now with the offer. Ordinary F-balance gear also gets its retail price here;
         // historical and other goods keep flexible prices with an advisory audit.
         const correctedPrices = new Set();
+        const toldLines = [];
         let lines = priced.filter((l) => !unproven.includes(l)).map((l, i) => {
             const line = { id: `l${i + 1}`, what: l.what, ...(l.engine_price ? {base:l.base,quality:l.quality,appearance:l.appearance} : {}), kind: l.kind, service: l.service ?? null, qty: l.qty ?? 1, price_gold: l.price_gold, ...(l.said !== undefined ? { said: l.said } : {}),
                 ...(l.terms ? { terms: l.terms, condition: l.condition ?? null, evidence: l.evidence, ...(Number.isInteger(l.raw_price) && l.raw_price !== l.price_gold ? { reported_gold: l.raw_price } : {}) } : {}) };
@@ -5434,21 +5437,57 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
                 if (!profile) return { ...line, profile: null };
             }
             if (!profile) return line;
-            const retail = cPath && profile.rank === 'F' && !l.creative && !l.revised ? gearRetailPrice(content, profile) : null;
+            // Handel Stufe 1.2 (Fachplan Handel 11 §3.1, R3; HF1 a/b): Heil- und Stärkungsware hat ihren Katalogwert als
+            // Engine-Preis wie F-Ausrüstung ihren Marktpreis; ein erzählter anderer Betrag ändert ihn nicht
+            const restoreEach = cPath && rulesetOf(s) >= 2 && profile.kind === 'restore' && !l.creative && Number.isSafeInteger(profile.value_gold) && profile.value_gold > 0 ? profile.value_gold : null;
+            const retail = cPath && profile.rank === 'F' && !l.creative && !l.revised ? gearRetailPrice(content, profile) ?? restoreEach : restoreEach;
             // Repeating an existing bargain never silently reprices that stored contract.
             const existing = openOffers(s).filter(o => !o.bid && o.seller === seller).flatMap(o => o.lines)
                 .find(x => sameArticle(line,x)
                     && x.price_gold === line.price_gold && (x.qty ?? 1) === line.qty);
+            const key = Number.isInteger(retail) || l.engine_price ? wareKey(content, profile) : null;
+            if (key) Object.assign(line, { key, src: 'engine' });
             if (l.price_changed || (Number.isInteger(retail) && !existing && line.price_gold !== retail * line.qty)) {
                 correctedPrices.add(line.id);
+                // Handel Stufe 1.2/1.9 (Fachplan Handel 11 §3.1, §3.2 Z3; GPT-Korrektur 4): der erzählte Betrag bleibt als
+                // told festgehalten (auch erzähltes Feilschen), der Engine-Preis gilt; eine Zusage auf diese Zeile im
+                // nächsten Zug bucht nicht, sie bekommt das Preisschild mit Knopf (commands.js offer.accept)
+                const told = l.price_changed ? l.told_gold : line.price_gold;
                 line.price_gold = retail * line.qty;
-                // Nutzertest Phase 1 (N1-T-41004 #10): a line that is not binding yet (conditional: "three days' wait for
-                // the made blade") has its "NOT A BINDING OFFER" notice; "binding" beside it said the opposite of the same line
-                if (!(l.terms && l.terms !== 'firm')) system.push(`PRICE CONFIRMED — ${line.what}: ${line.price_gold} gold for ${line.qty}. The engine price is binding; purchase requires matching consent and a sufficient explicit total limit, or acceptance of this offer.`);
+                if (Number.isInteger(told) && told !== line.price_gold) toldLines.push({ line, told });
             }
             const audit = priceAudit(content, profile, line.price_gold, line.qty);
             return { ...line, profile, ...(l.creative ? {creative:true} : {}), ...(audit ? { audit } : {}) };
         }).filter(Boolean);
+        // Handel Stufe 1.2 (Fachplan Handel 11 §3.1 Regel 2–4; GPT-Korrektur 1): je Händler und Warenschlüssel eine offene
+        // Zeile. Eine erzählte Zeile für einen Schlüssel, den dieser Händler hier schon offen hat, wird keine zweite; ihr
+        // Betrag ist nur told. Der Schlüssel ist die Klasse; die Richtung (Gebot) und die Objekt-ID bleiben getrennt
+        const standing = openOffers(s).filter((o) => !o.bid && !o.canon && o.seller === seller && o.at === s.scene.at)
+            .flatMap((o) => o.lines.map((x) => ({ ...x, key: x.key ?? (o.stock && x.profile ? wareKey(content, x.profile) : null) }))
+                .filter((x) => x.key && (x.terms ?? 'firm') === 'firm').map((x) => ({ offer: o.id, line: x })));
+        const standingOf = (l) => (l.key ? standing.find((x) => x.line.key === l.key) : null);
+        for (const { line, told } of toldLines) {
+            const at = standingOf(line);
+            const target = at?.line || line;
+            const each = Math.round(target.price_gold / Math.max(1, target.qty ?? 1));
+            reject({ seq: d.seq ?? 0, type: 'offer', seller, what: target.what, key: target.key, qty: line.qty, told_gold: told, price_gold: each * line.qty, ...(at ? { offer: at.offer, line: at.line.id } : {}) },
+                'price_told', `the reply named ${told} gold for ${unitsText(target.what, line.qty)}; the engine's price is ${each * line.qty} gold and stays`);
+            const correction = `${entityLabel(s, seller)} sells ${target.what} at the engine's fixed price, ${formatGold(each)} each; the ${told} gold the story named (or haggled) does not apply. Tell that price if the story names one.`;
+            if (!corrections.includes(correction)) corrections.push(correction);
+            // Nutzertest N1-T-41004 #10: eine bedingte Zeile hat ihre Notiz NOT A BINDING OFFER; kein Preisschild daneben
+            if ((target.terms ?? 'firm') === 'firm') system.push(`PREISSCHILD — ${entityLabel(s, seller)} · ${unitsText(target.what, line.qty)} · ${each * line.qty} Gold (erzählt: ${told} Gold; es gilt der Engine-Preis)`);
+        }
+        // dieselbe Ware zweimal in einer Erzählung („ihr eigener Trank, der vom Fuhrmann“, beide derselbe Katalogtrank) ist
+        // eine Zeile, die erste Nennung, zum Engine-Preis; der Betrag der zweiten ist told (oben). Keine Summe der Mengen:
+        // eine Zusage ohne Menge nimmt das ganze Los einer Zeile (trade.js pickLines), aus einem Trank würden zwei
+        const firstOf = new Set();
+        lines = lines.filter((l) => {
+            if (standingOf(l)) return false;
+            if (!l.key || (l.terms ?? 'firm') !== 'firm') return true;
+            if (firstOf.has(l.key)) return false;
+            firstOf.add(l.key);
+            return true;
+        });
         if (!lines.length) return;
         // Paket 1D (Fachplan §13.2.3, ENT-417): a service he has paid this seller for and is still owed (trade.js
         // paidServices), reported again (the same service: every key word of one name in the other's), is that paid claim,

@@ -57,11 +57,17 @@ function folded(chat) {
     return f.state;
 }
 
+// Handel Stufe 3: his "Two gold the lot works. I'll take it. But — fangs stay mine. One gold for the pelt …" as a planner
+// that names Malessa's lot line with his own 1 gold (the recorded cmd-1.x plan sold the pelt alone, which the plan
+// translation now makes a request: the pelt alone is no line of the BOOK). The card path of the lot is tested on this plan.
+const K16_PLAN = [{ purpose: 'plan', content: JSON.stringify({ commands: [{ seq: 1, type: 'trade', line: 'offer.t30.3', with: 'npc.malessa', what: 'F-Rank Feral Dog Pelt', side: 'sell', qty: null, alt: [], limit: 1, quote: "One gold for the pelt, if you'll have it that way" }] }) }];
+const k16 = (opts = {}) => replayTurn(E, 'K14-R', 16, { ...opts, answers: K16_PLAN });
+
 // ------------------------------------------------------------------------------------------------ K14-R #16: the sale card
 test('N9 B K14-R #16 (Stufe 3): his own counter (1 gold for the pelt alone) is no price of Malessa\'s lot: its price tag, nothing sold before his #pay', async () => {
     // Handel Stufe 3 (R5): the sale the reply tells no longer makes a sale card; his own words name the lot's line with
     // another sum (Z6): the price tag of exactly that line (the whole lot for 2 gold), never a sale at his number
-    const r = await replayTurn(E, 'K14-R', 16);
+    const r = await k16();
     assert.deepEqual(r.errors, []);
     const [card] = openCards(r.after);
     assert.deepEqual([card.route, card.seller, card.amount_gold, card.items], ['sale', 'npc.malessa', 2, [{ object: 'obj.loot.feral_dog.pelt.f', units: 1 }, { object: 'obj.loot.feral_dog.fang.f', units: 2 }]]);
@@ -76,7 +82,7 @@ test('N9 B K14-R #16 (Stufe 3): his own counter (1 gold for the pelt alone) is n
 });
 
 test('N9 B K14-R #16 (Stufe 3): his #pay sells exactly the card\'s lot to Malessa for 2 gold, once; a second #pay sells nothing', async () => {
-    const r = await replayTurn(E, 'K14-R', 16);
+    const r = await k16();
     const id = openCards(r.after)[0].id;
     const before = gold(r.after);
     const pay = await send(r.chat, `#pay ${id}`);
@@ -93,7 +99,7 @@ test('N9 B K14-R #16 (Stufe 3): his #pay sells exactly the card\'s lot to Maless
 });
 
 test('N9 B K14-R #16 → #17: the card lapses with his next acting message (K14-R #17 "I pick up the gold": no sale, no coin)', async () => {
-    const r = await replayTurn(E, 'K14-R', 16);
+    const r = await k16();
     const id = openCards(r.after)[0].id;
     const run = loadNaturtest('K14-R');
     const next = await replayTurn(E, 'K14-R', 17, { chat: [...r.chat, ...structuredClone(run.messages.slice(r.chat.length))] });
@@ -107,7 +113,7 @@ test('N9 B K14-R #16 → #17: the card lapses with his next acting message (K14-
 });
 
 test('N9 B K14-R #16: at the confirmation the sale is checked again (the pelt gone, the buyer away, another place)', async () => {
-    const r = await replayTurn(E, 'K14-R', 16);
+    const r = await k16();
     const id = openCards(r.after)[0].id;
     // the pelt no longer his
     let s = structuredClone(r.after);
@@ -292,7 +298,7 @@ test('N9 B K14-R #68 counter-check: a typed "Yes." is no confirmation: the card 
 });
 
 test('N9 B: every card route lapses with a change of place (arrival.js), as the free payment card did', async () => {
-    const cards = [await replayTurn(E, 'K14-R', 16), await replayTurn(E, 'M-59', 71), await tenGold()];
+    const cards = [await k16(), await replayTurn(E, 'M-59', 71), await tenGold()];
     for (const r of cards) {
         const [card] = openCards(r.after);
         const closed = arrivalEvents(r.after, E.content, { to: 'loc.alderwatch' }).filter((e) => e.t === 'decision.closed');

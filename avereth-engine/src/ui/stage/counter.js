@@ -31,13 +31,28 @@ function face(parent, f, api, inspect = false) {
     if (inspect) playRig(parent, 'inspect', 790);
 }
 
+/**
+ * GPT-HU-06: die Zeilen des Tresens. Ein Los, dessen Preis sich nicht auf ganze Gold je Stück teilt (2 Gold für 3), wird
+ * in ganzen Losen gewählt und als Lospreis gezeigt (trade.js linePrice); ein Regal ohne Grenze (MAX_SAFE_INTEGER) ist
+ * "vorrätig", keine Zahl, ohne Höchstmenge im Feld.
+ */
+export function counterRows(s, offers) {
+    return offers.flatMap(offer => offerRows(s,offer).rows.filter(r => r.max > 0).map(r => {
+        const lot = Math.max(1, r.line.qty ?? 1), step = r.line.price_gold % lot === 0 ? 1 : lot;
+        return {...r, max:r.line.kind === 'service' ? 1 : r.max, offer, step, price:r.line.price_gold / lot,
+            cost:n => step === 1 ? n * (r.line.price_gold / lot) : (n / lot) * r.line.price_gold,
+            tag:step === 1 ? (r.line.price_gold / lot) + ' G' : r.line.price_gold + ' G je ' + lot};
+    }));
+}
+export const unlimited = r => !Number.isSafeInteger(r.max) || r.max >= Number.MAX_SAFE_INTEGER;
+export const stock = (r, where) => unlimited(r) ? 'vorrätig' : r.max + where;
+
 // Only the order lives in this view. The host owns the turn, funds and stock.
 export function mountCounter(api, stamp, page, party, offers, pick) {
     const { state:s, content, trade } = api;
     const kind = shopKind(s, party, content) || 'shop';
     const gold = s.entities.pc.sheet.gold;
-    const all = offers.flatMap(offer => offerRows(s,offer).rows.filter(r => r.max > 0).map(r =>
-        ({...r, max:r.line.kind === 'service' ? 1 : r.max, offer, price:r.line.price_gold / r.line.qty})));
+    const all = counterRows(s, offers);
     const main = el('div','ct-main');
     const stage = el('div','ct-stage ct-'+kind);
     const hero = el('div','ct-hero'), vendor = el('div','ct-vendor'), desk = el('div','ct-desk'), sign = el('div','ct-sign');
@@ -131,7 +146,7 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
             chosen:all.indexOf(chosen),invalid:[...invalid].map(([r,v])=>[all.indexOf(r),v]),rows:[...cart].map(([r,n])=>[all.indexOf(r),n])};
         for (const [r, paint] of controls) paint(cart.get(r) || 0);
         const draft = order(s);
-        const total = [...cart].reduce((n,[r,q]) => n + r.price*q, 0);
+        const total = [...cart].reduce((n,[r,q]) => n + r.cost(q), 0);
         const after = gold + (sale ? total : -total);
         const count=new Set([...cart.keys(),...invalid.keys()]).size;
         tally.disabled=!count;
@@ -145,7 +160,7 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
         reset.disabled = !count;
         if(invalid.size){
             const r=invalid.keys().next().value;
-            tip.textContent = r.line.what + ' · Ganze Menge zwischen 0 und ' + r.max + ' wählen.';
+            tip.textContent = r.line.what + ' · ' + (r.step > 1 ? 'Menge in Losen zu ' + r.step : 'Ganze Menge') + (unlimited(r) ? ' wählen.' : ' zwischen 0 und ' + r.max + ' wählen.');
             send.disabled=true;
         }
         send.textContent = (sale ? 'Verkaufen' : 'Kaufen') + (total ? ' · ' + total + ' Gold' : '');
@@ -190,7 +205,7 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
                 healing:'Sofortige Behandlung · bis zu ' + content.rules.recovery.treatment_pct + ' % der maximalen HP',
                 training:'Unterricht bezahlen · Lernen separat'};
             detail.append(el('p','',info[l.service]));
-        } else detail.append(el('p','',line(r.max + (sale ? ' im Gepäck' : ' verfügbar'), r.price + ' Gold je Stück')));
+        } else detail.append(el('p','',line(stock(r, sale ? ' im Gepäck' : ' verfügbar'), r.step > 1 ? r.tag : r.price + ' Gold je Stück')));
         if (r.offer.stock === 'counter' && sale) detail.append(el('small','ct-caption',
             ((s.objects[l.object]?.kind === 'resource' && (s.objects[l.object]?.material || s.objects[l.object]?.source?.how === 'loot')) ? '¾ Richtwert · gerundet' : '½ Richtwert · abgerundet') + ' · Kaufpreis als Obergrenze'));
     }
@@ -212,7 +227,8 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
             return line(r.line.what,p.rank && 'Rang '+p.rank,grade[p.quality]).toLocaleLowerCase('de').includes(needle);
         });
         for (const r of matches) {
-            const {line:l, max, price} = r;
+            const {line:l, max, price, step} = r;
+            const endless = unlimited(r);
             const card = el('div','ct-card');
             const view = button('',() => inspect(r), 'ct-view');
             const symbol = el('span','ct-symbol');
@@ -220,12 +236,12 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
             const desc = el('span','ct-desc');
             const p = l.profile || s.objects[l.object]?.profile || s.objects[l.object] || {};
             card.dataset.grade = p.quality || '';
-            desc.append(el('strong','',l.what),el('small','',line(p.rank && 'Rang '+p.rank,grade[p.quality],max+' verfügbar')));
-            const cost=el('b',price > gold && !sale ? 'ct-down' : '',price + ' G');
+            desc.append(el('strong','',l.what),el('small','',line(p.rank && 'Rang '+p.rank,grade[p.quality],stock(r,' verfügbar'))));
+            const cost=el('b',price > gold && !sale ? 'ct-down' : '',r.tag);
             view.append(symbol,desc,cost);
             const qty = el('div','ct-qty');
             function set(n) {
-                if (!Number.isSafeInteger(n) || n < 0 || n > max) {
+                if (!Number.isSafeInteger(n) || n < 0 || n > max || n % step !== 0) {
                     invalid.set(r,input.value);
                     update();
                     return;
@@ -242,11 +258,12 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
                 if (r !== chosen) inspect(r);
                 update();
             }
-            const minus = button('−',() => set((cart.get(r)||0)-1));
+            const minus = button('−',() => set((cart.get(r)||0)-step));
             const input = el('input');
             input.type = 'number';
             input.min = 0;
-            input.max = max;
+            if (!endless) input.max = max;
+            input.step = step;
             input.setAttribute('aria-label','Menge ' + l.what);
             input.addEventListener('input',() => {
                 const empty = !input.value;
@@ -254,12 +271,12 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
                 if (empty) input.value = '';
             });
             input.addEventListener('blur',() => updateInput());
-            const plus = button('+',() => set((cart.get(r)||0)+1));
+            const plus = button('+',() => set((cart.get(r)||0)+step));
             const take = button(max === 1 ? 'Einlegen' : 'Alle',() => set(cart.get(r) === max ? 0 : max));
             minus.setAttribute('aria-label','Weniger ' + l.what);
             plus.setAttribute('aria-label','Mehr ' + l.what);
             if (max > 1) qty.append(minus,input,plus);
-            qty.append(take);
+            if (!endless) qty.append(take);
             const updateInput = () => {
                 input.setAttribute('aria-invalid',String(invalid.has(r)));
                 if(input!==document.activeElement || !invalid.has(r))input.value = invalid.get(r) ?? cart.get(r) ?? 0;
@@ -267,10 +284,10 @@ export function mountCounter(api, stamp, page, party, offers, pick) {
             controls.set(r,n => {
                 view.setAttribute('aria-pressed',String(chosen === r));
                 card.classList.toggle('ct-picked',n > 0);
-                if(review)cost.textContent=invalid.has(r)?'–':n+' × '+price+' = '+(n*price)+' G';
+                if(review)cost.textContent=invalid.has(r)?'–':step > 1 ? n+' × ('+r.tag+') = '+r.cost(n)+' G' : n+' × '+price+' = '+r.cost(n)+' G';
                 updateInput();
                 minus.disabled = !n;
-                plus.disabled = n === max;
+                plus.disabled = n + step > max;
                 take.textContent = n === max ? 'Entfernen' : max === 1 ? 'Einlegen' : 'Alle';
                 take.setAttribute('aria-label',take.textContent + ' ' + l.what);
             });

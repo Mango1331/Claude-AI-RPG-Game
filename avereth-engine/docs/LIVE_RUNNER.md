@@ -1,5 +1,11 @@
 # Live-Runner: automatisierte echte SillyTavern-Livetests
 
+> **Historisch seit der Testarchitektur 2.0 (17.12.2026).** Einzel- und Batch-Runner stammen aus der Zeit vor der
+> Spielbühne. Gemeint sind `live:st`, `live:st:openrouter`, `live:st:batch`, `live:st:npc`, `live:st:npc-eval`,
+> `live:st:check` und `live:st:selftest`. Sie gehören nicht zur aktiven Testarchitektur. Neue Spielprüfungen laufen mit
+> `npm run campaign` ([KAMPAGNEN.md](KAMPAGNEN.md), [TESTS.md](TESTS.md) §6). Die Befehle bleiben für die Auswertung
+> alter Läufe erhalten; Teile der Module nutzt die Kampagne mit.
+
 Werkzeug: `tools/st_live/live/` (ab Build 4.3.0-c.6.6.29). Er spielt einen Livetest in einem echten SillyTavern mit dem echten Provider, ohne Mocks. Am Ende liegen Chat, Engine-Ereignisse, alle Chat-Completion-Aufrufe und ein Bericht in einem eigenen Ordner pro Lauf.
 
 **Grundsatz.** Der Runner übernimmt nur die Spielerentscheidungen. Er manipuliert keine Engine-Zustände, setzt keinen Questfortschritt und tötet keine Gegner. Er regeneriert, swipt und editiert keine Nachricht. Dein SillyTavern-Profil wird nur gelesen, nie geschrieben. Der Stub-Selbsttest (§10) prüft nur den Runner und **zählt nicht als Livetest**.

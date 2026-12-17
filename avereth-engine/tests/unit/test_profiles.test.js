@@ -1,11 +1,13 @@
 // Testarchitektur 2.0 (17.12.2026): the test profiles (tools/test_profile.mjs, tests/suite.json, docs/TESTS.md). Every
 // test file has exactly one topic in the manifest, no listed file is missing, release runs each active file once, quick
-// is a subset, no aborted, skipped or incomplete run counts as passed, and only listed known failures are tolerated.
+// is a subset, no aborted, skipped or incomplete run counts as passed, and only a listed known failure with its exact signature is tolerated.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { ROOT, PROFILES, run, outcome, select, suite, testFiles, topicOf, checkSuite, knownFailures } from '../../tools/test_profile.mjs';
+import { signature } from '../../tools/test_reporter.mjs';
 
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 
@@ -62,18 +64,36 @@ test('Aborted, missing and skipped work never yields a successful profile', () =
     assert.equal(outcome({status:0,stdout:JSON.stringify({counts:{tests:1,passed:1,failed:0,cancelled:0,skipped:0,todo:0},files:[]})},['x']).status,'incomplete');
 });
 
-test('known failures: a listed failure is reported apart; a new failure or a listed one that passes fails the profile', () => {
-    const K = { datei: 'x', test: 'known' };
-    const fail = name => ({ file: 'x', line: 1, name, status: 'failed', reason: 'r' });
+test('known failures (TA2-01): only the exact documented failure is reported apart; another failure of the same test, a new failure or a listed one that does not occur fails the profile', () => {
+    const scarp = suite().bekannte_fehler.find((k) => k.datei === 'tests/v4/living_world.test.js');
+    const fail = (name, signature, file = scarp.datei) => ({ file, line: 164, name, status: 'failed', signature, reason: 'r' });
     const check = (problems, failed) => outcome({ status: failed ? 1 : 0, stdout: JSON.stringify({ counts: {
-        tests: 3, passed: 3 - failed, failed, cancelled: 0, skipped: 0, todo: 0 }, files: ['x'], problems }) }, ['x'], [K]);
-    const only = check([fail('known')], 1);
-    assert.deepEqual([only.status, only.known, only.problems], ['passed', [K], []]);
-    assert.equal(check([fail('known'), fail('new')], 2).status, 'failed');
-    assert.deepEqual([check([], 0).status, check([], 0).stale], ['stale', [K]]);
+        tests: 3, passed: 3 - failed, failed, cancelled: 0, skipped: 0, todo: 0 }, files: [scarp.datei], problems }) }, [scarp.datei], [scarp]);
+    const only = check([fail(scarp.test, scarp.signatur)], 1);
+    assert.deepEqual([only.status, only.known, only.problems], ['passed', [scarp], []]);
+    // GPT-Gegenreview TA2-01: the same file and test name, but a new error – never "known"
+    const other = check([fail(scarp.test, { error: 'TypeError', code: null, message: "Cannot read properties of undefined (reading 'unrelated_new_problem')", at: 'tests/v4/living_world.test.js:170' })], 1);
+    assert.deepEqual([other.status, other.known, other.problems.length, other.stale], ['failed', [], 1, [scarp]]);
+    assert.equal(check([fail(scarp.test, { ...scarp.signatur, actual: 1 })], 1).status, 'failed', 'another assertion value');
+    assert.equal(check([fail(scarp.test, undefined)], 1).status, 'failed', 'no signature');
+    assert.equal(check([fail(scarp.test, scarp.signatur), fail('new', scarp.signatur)], 2).status, 'failed');
+    assert.deepEqual([check([], 0).status, check([], 0).stale], ['stale', [scarp]]);
     for (const k of suite().bekannte_fehler) {
         assert.ok(testFiles().includes(k.datei) && k.test && k.befund, k.test);
+        assert.ok(k.signatur?.code && k.signatur.at?.startsWith(k.datei + ':'), 'an exact signature with the line of the test file');
         assert.match(fs.readFileSync(path.join(ROOT, k.datei), 'utf8'), new RegExp(k.test.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), 'the named test exists');
     }
     assert.deepEqual(knownFailures(['tests/v4/quest_families.test.js']).map(k => k.datei), ['tests/v4/quest_families.test.js']);
+});
+
+test('reporter signature: error, code, assertion values and the line of the test file, no absolute path', () => {
+    const file = fileURLToPath(import.meta.url), rel = 'tests/unit/test_profiles.test.js';
+    let thrown;
+    try { assert.equal(0, 3); } catch (e) { thrown = e; }
+    const sig = signature({ cause: thrown }, file, rel);
+    assert.deepEqual({ ...sig, at: undefined }, { error: 'AssertionError', code: 'ERR_ASSERTION', operator: 'strictEqual', actual: 0, expected: 3, at: undefined });
+    assert.match(sig.at, /^tests\/unit\/test_profiles\.test\.js:\d+$/);
+    const type = signature({ cause: new TypeError('boom') }, file, rel);
+    assert.deepEqual([type.error, type.code, type.message, 'actual' in type], ['TypeError', null, 'boom', false]);
+    assert.ok(!JSON.stringify([sig, type]).includes(path.dirname(file)), 'no absolute path');
 });

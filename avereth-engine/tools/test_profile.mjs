@@ -77,9 +77,18 @@ export function knownFailures(files, s = suite()) {
     return (s.bekannte_fehler || []).filter(k => files.includes(k.datei));
 }
 
+/** A known failure matches a failed test only by file, exact name and every field of its signature (TA2-01). */
+export function matchesKnown(k, p) {
+    if (p.status !== 'failed' || p.file !== k.datei || p.name !== k.test) return false;
+    const want = k.signatur, got = p.signature;
+    return !!want && !!got && Object.keys(want).length > 0
+        && Object.entries(want).every(([key, v]) => JSON.stringify(got[key]) === JSON.stringify(v));
+}
+
 // A signal, an OS error and an absent summary are all distinct from a passing suite. A failure listed in
-// tests/suite.json "bekannte_fehler" is reported apart and does not fail the profile; any other failure does, and so
-// does a listed failure that no longer fails (its entry is stale and must go).
+// tests/suite.json "bekannte_fehler" with its exact signature is reported apart and does not fail the profile; any
+// other failure does – also another failure of the same test – and so does a listed failure that did not occur as
+// documented (its entry is stale: fixed, renamed or failing otherwise).
 export function outcome(child, files = [], known = []) {
     const { status, signal, error, stdout = '', stderr = '' } = child;
     const diagnostic = String(stderr || stdout || '').slice(-1800);
@@ -91,9 +100,8 @@ export function outcome(child, files = [], known = []) {
     const missing = files.filter(f => !seen.includes(f));
     if (!c || !c.tests || missing.length || c.passed + c.failed + c.cancelled + c.skipped + c.todo !== c.tests)
         return {status: 'incomplete', counts:c, problems, missing, reason: 'missing files or inconsistent counts'};
-    const isKnown = p => known.some(k => k.datei === p.file && k.test === p.name);
-    const failed = problems.filter(p => p.status === 'failed');
-    const hit = known.filter(k => failed.some(p => p.file === k.datei && p.name === k.test));
+    const isKnown = p => known.some(k => matchesKnown(k, p));
+    const hit = known.filter(k => problems.some(p => matchesKnown(k, p)));
     const stale = known.filter(k => !hit.includes(k));
     const fresh = c.failed > hit.length || (status && !c.failed);
     return { status: c.cancelled ? 'aborted' : fresh ? 'failed' : stale.length ? 'stale'
@@ -134,7 +142,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
                     c ? `${c.passed}/${c.tests} · Fehler ${c.failed} · Abbruch ${c.cancelled} · Skip ${c.skipped} · TODO ${c.todo}` : '');
                 if (p.reason) console.error(p.reason, p.missing?.slice(0,5) || '');
                 for (const k of p.known || []) console.log(`bekannt ${k.datei} · ${k.test}`);
-                for (const k of p.stale || []) console.error(`bekannter Fehler tritt nicht mehr auf, Eintrag in tests/suite.json entfernen: ${k.datei} · ${k.test}`);
+                for (const k of p.stale || []) console.error(`bekannter Fehler nicht wie dokumentiert aufgetreten (bestanden, umbenannt oder andere Signatur), Eintrag in tests/suite.json prüfen: ${k.datei} · ${k.test}`);
                 for (const x of p.problems?.slice(0,10) || []) console.error(`${x.status} ${x.file}:${x.line} ${x.name}\n${x.reason}`);
             }
             console.log(`[test:${profile}] ${result.version} ${result.sha?.slice(0,8) || 'export'}${result.dirty ? '+lokal' : ''} · ${result.files} Dateien · ${(result.ms/1000).toFixed(1)} s · ${result.ok ? 'OK':'FEHLER'}${result.phases[0].known?.length ? ` · ${result.phases[0].known.length} bekannte Fehler` : ''}`);

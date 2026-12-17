@@ -1,5 +1,5 @@
 {
-  "_": "Aktive Testsuite (Testarchitektur 2.0, docs/TESTS.md). Jede Datei tests/**/*.test.js steht genau einmal unter einem Thema. Neue Testdatei: hier eintragen; tests/unit/test_profiles.test.js prüft Vollständigkeit. bekannte_fehler: rote Prüfungen mit dokumentiertem, nicht behobenem Befund; sie lassen ein Profil nicht scheitern, ein Eintrag, der nicht mehr fehlschlägt, schon.",
+  "_": "Aktive Testsuite (Testarchitektur 2.0, docs/TESTS.md). Jede Datei tests/**/*.test.js steht genau einmal unter einem Thema. Neue Testdatei: hier eintragen; tests/unit/test_profiles.test.js prüft Vollständigkeit. bekannte_fehler: rote Prüfungen mit dokumentiertem, nicht behobenem Befund und exakter Fehlersignatur (Fehler, Code, Operator, actual, expected, Zeile der Testdatei; tools/test_reporter.mjs). Nur genau dieser Fehlschlag lässt ein Profil nicht scheitern; ein anderer Fehler desselben Tests oder ein Eintrag, der nicht wie dokumentiert auftritt, schon.",
   "themen": {
     "regeln": {
       "schutz": "Mechanische Kernregeln: Schadenskette, Initiative, XP und Stufen, Attributpunkte, Suche und Jagd ohne Wurf, Geometrie, Gruppenanteile, Lernen, Benutzen und Munition, Lager und Wache, Inhaltsintegrität.",
@@ -240,11 +240,27 @@
     {
       "datei": "tests/v4/living_world.test.js",
       "test": "World | Scarp Hold through the host, mixed encounter, player targets, saved roles, clear",
+      "signatur": {
+        "error": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "operator": "strictEqual",
+        "actual": 0,
+        "expected": 3,
+        "at": "tests/v4/living_world.test.js:178"
+      },
       "befund": "Nach dem Abstieg in \"Outer relay\" hat der erste Begegnungsplatz der Ebene 1 0 statt 3 Gegner im Spiel. Rot seit vor A0 e9929a83 (Handelsarchitektur Kapitel 17 §2); Ursache offen: Produkt oder Erwartung."
     },
     {
       "datei": "tests/v4/quest_families.test.js",
       "test": "the real walk from the hall takes 15 minutes, including after a saved event fold",
+      "signatur": {
+        "error": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "operator": "strictEqual",
+        "actual": 5,
+        "expected": 15,
+        "at": "tests/v4/quest_families.test.js:513"
+      },
       "befund": "Der Fußweg von der Gildenhalle zum Questort (source.branch) bucht 5 statt 15 Minuten; die Fristprüfung (Ende 14 oder 15) hängt an dieser Dauer. Rot seit vor A0 e9929a83 (Kapitel 17 §2); Ursache offen: Produkt oder Erwartung."
     }
   ]

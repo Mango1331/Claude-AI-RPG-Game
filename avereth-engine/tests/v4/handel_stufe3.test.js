@@ -1,7 +1,8 @@
 // Handel Stufe 3 (Fachplan Handel 11 §7.4, GPT-Gegenreview 15, Auftrag Handelskorrektur): der Vertrag cmd-2.0 – trade
 // auf eine Zeile des einen Angebotsbuchs (bookOf), pay außerhalb davon – mit der einen Zustimmung consentOf (Z1–Z6) und
 // R5 (nichts bucht aus der Antwort). Deterministische Prüfungen ohne Modell: Buchung, Preisschild, Partnerprüfung, Fragen,
-// Korb, Verkauf mit Erlös, Geschenk (HF4-A), geschuldete Leistung, Tresenzeilen (GPT-HU-06).
+// Korb, Verkauf mit Erlös, Geschenk (HF4-A), geschuldete Leistung, Tresenzeilen (GPT-HU-06), abhängige Korbposition (GPT-HU-07)
+// und Empfänger der Gildengebühr (GPT-HU-08; Gegenproben aus GPT-Gegenreview 18 §5, Testarchitektur 2.0 TA2-02).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { foldChat } from '../../src/host.js';
@@ -11,6 +12,7 @@ import { applyWorld } from '../../src/v4/world.js';
 import { bookOf, bookText } from '../../src/trade_input.js';
 import { counterRows, unlimited, stock } from '../../src/ui/stage/counter.js';
 import { QUESTION } from '../../src/v4/consent.js';
+import { openRegistration } from '../../src/v4/guild.js';
 import { shopChat, exampleChat, party } from './counter_fixture.js';
 import { loadProductContent } from '../helpers.js';
 
@@ -143,4 +145,42 @@ test('GPT-HU-06: a lot whose price does not divide into whole gold per piece is 
     assert.ok(unlimited(primer));
     assert.equal(stock(primer, ' verfügbar'), 'vorrätig');
     assert.equal(stock(fish, ' verfügbar'), '3 verfügbar');
+});
+
+test('GPT-HU-07: a later purchase of the same party that waits on an open step of his message is not booked with the first; once that step is done it books', () => {
+    const s = shop('road');
+    const news = { type: 'pay', to: party, gold: 5, for: 'news', quote: 'I pay 5 gold for news' };
+    const r = play(s, 'I buy the torches. I pay 5 gold for news, then I take the rations too if she accepts.',
+        [T('offer.test.road/l2', 'I buy the torches.'), news, T('offer.test.road/l1', 'I take the rations too if she accepts.', { needs: 2 })]);
+    assert.deepEqual(r.coin, [-8], 'the torches only, not 20 gold');
+    assert.deepEqual(r.status, [['trade', 'resolved'], ['pay', 'pending'], ['trade', 'refused']]);
+    assert.equal(r.events.filter((e) => e.t === 'transaction.completed').length, 1);
+    // the step it waits on is done (a gift given now): the rations book after it
+    const t = shop('road');
+    const gift = { type: 'pay', to: party, gold: 5, for: null, quote: 'I give Maren 5 gold' };
+    const done = play(t, 'I buy the torches. I give Maren 5 gold, then I take the rations too.',
+        [T('offer.test.road/l2', 'I buy the torches.'), gift, T('offer.test.road/l1', 'I take the rations too.', { needs: 2 })]);
+    assert.deepEqual(done.coin, [-8, -5, -12]);
+});
+
+test('GPT-HU-08: the Guild fee named to a present person who does not work its desk books nothing and registers nothing; the desk clerk or the Guild itself take it', () => {
+    const hall = () => {
+        const s = shop('road');
+        s.places[s.scene.at].tags = [...(s.places[s.scene.at].tags || []), 'guild_hall'];
+        openRegistration(s, content, (e) => applyEvent(s, e));
+        return s;
+    };
+    const fee = 'I pay Maren the 20 gold registration fee.';
+    const registered = (r) => r.events.filter((e) => e.t === 'guild.registered').length;
+    // Maren is the provisioner here, not the Guild's desk staff
+    const wrong = play(hall(), fee, [T('offer.registration/l1', fee)]);
+    assert.deepEqual([wrong.coin, registered(wrong)], [[], 0]);
+    assert.match(wrong.lines, /does not take this fee/);
+    const desk = hall();
+    desk.entities[party].descriptors = ['guild clerk'];
+    const clerk = play(desk, fee, [T('offer.registration/l1', fee)]);
+    assert.deepEqual([clerk.coin, registered(clerk)], [[-20], 1]);
+    const plain = 'I pay the 20 gold registration fee.';
+    const guild = play(hall(), plain, [T('offer.registration/l1', plain, { with: null })]);
+    assert.deepEqual([guild.coin, registered(guild)], [[-20], 1]);
 });

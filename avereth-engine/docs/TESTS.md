@@ -62,10 +62,14 @@ Der Kurzsatz `quick` enthält aus jedem Kernthema eine oder mehrere zentrale Dat
 ## 3 · Bekannte Fehler
 
 `tests/suite.json` → `bekannte_fehler` listet rote Prüfungen mit dokumentiertem, nicht behobenem Befund. Jeder Eintrag
-nennt `datei`, den exakten Testnamen und `befund`.
-- Gelistete Fälle meldet der Bericht getrennt als „bekannt“. Sie lassen ein Profil nicht scheitern.
-- Jeder weitere Fehler lässt es scheitern.
-- Schlägt ein gelisteter Fall nicht mehr fehl, ist der Status `stale`; dann den Eintrag entfernen.
+nennt `datei`, den exakten Testnamen, `signatur` und `befund`.
+- Die Signatur liefert `tools/test_reporter.mjs` je Fehlschlag ohne absoluten Pfad: Fehlerart und Code, bei Assertions
+  Operator, `actual` und `expected`, dazu die Zeile der Testdatei (`at`). Sie wird aus dem echten Fehlschlag übernommen.
+- Nur ein Fehlschlag mit genau dieser Signatur gilt als „bekannt“ und lässt ein Profil nicht scheitern.
+- Jeder weitere Fehler lässt es scheitern, auch ein anderer Fehler desselben Tests (GPT-Gegenreview TA2-01).
+- Tritt ein gelisteter Fall nicht wie dokumentiert auf (bestanden, umbenannt, andere Signatur), ist der Status `stale`
+  bzw. bei anderem Fehler `failed`; dann den Eintrag prüfen. Verschiebt eine Änderung an der Testdatei die Zeile, wird
+  der Eintrag rot, bis `at` nachgetragen ist.
 - Produktfehler werden dort dokumentiert, nicht durch Abschwächen des Tests verdeckt.
 
 Stand .304: zwei Einträge, beide seit vor A0 `e9929a83` rot. Ihre Ursache ist offen, Produkt oder Erwartung:
@@ -139,5 +143,10 @@ der Git-Historie.
   - Ältere Modi mit Plänen im alten Vertrag sind offen und nur auf Anforderung umzustellen: `campaign277`,
     `campaign278`, `finance`, `growth274`, `pilot01`.
 - `npm run smoke:browser` ist der separate Browser-Smoke.
+- **Historische Runner, kein Teil der Testarchitektur:** der Einzel- und Batch-Runner vor der Spielbühne mit
+  `live:st`, `live:st:openrouter`, `live:st:batch`, `live:st:npc`, `live:st:npc-eval`, `live:st:check` und
+  `live:st:selftest` ([LIVE_RUNNER.md](LIVE_RUNNER.md)), dazu die direkten Hostskripte `smoke:st`, `smoke:st:v4` und
+  `smoke:st:c`. Die Skripte bleiben eingetragen. Die alten Werkzeuge nennen sie in ihren Wiederaufnahme-Hinweisen, und
+  Teile ihrer Module nutzt die Naturtest-Kampagne mit. Für neue Spielprüfungen gilt `npm run campaign`.
 - **Messwerkzeuge, keine Profile:** der Kampfsimulator (`npm run sim:combat`) und die Brettmessung
   (`node tools/quests/board.mjs --seeds 300`).

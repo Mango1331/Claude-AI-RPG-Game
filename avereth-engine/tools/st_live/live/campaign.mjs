@@ -13,7 +13,7 @@ import {commit,versions,delta,project,fold,compare,append,read,audit,findings} f
 
 const script=['Mage','Mage wählen','Flame Lance','Arcane Wave','Auswahl senden',
     {text:'I look toward the city.'},'Letzte Antwort in SillyTavern neu generieren',
-    {text:'#item'},'Atlas','Ortsbuch & Reisen',{button:'Buch schließen',thenOpen:'Inventar'},'Zur Spielbühne','Aufträge'];
+    {text:'#item'},'Atlas','Ortsbaum',{button:'Buch schließen',thenOpen:'Inventar'},'Zur Spielbühne','Aufträge'];
 const burrow=burrowTurn((command)=>({commands:[{seq:1,...command}]}));
 const battle=[...script.slice(0,5),{text:burrow.player},'Kampf','Flame Lance','Barkscorpion A','Aktion senden'];
 async function rehearsal(moves) {

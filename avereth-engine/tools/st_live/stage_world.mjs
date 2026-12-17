@@ -57,9 +57,11 @@ await runPlaytest(async ({page,seed,fixture,status,calls,idle,shot,check,details
     const before = await status(), count = calls.length;
     check.lazy = !(await asset()).length;
     details.before = await memory();
-    ms.first = await sample(open,'world');
+    ms.first = await sample(open,'town.stadt_bild.4');
     details.firstAssets = await asset();
-    check.onlyWorld = (await asset()).filter(n=>n.endsWith('.webp')).join() === 'world-geo.webp';
+    check.localStart = await has('#labels .player') && !await has('[data-ready=world]');
+    await click('.avs-world #crumbs button[data-id=world]');
+    await wait('world');
     check.overview = await has('.player') && await has('.quest') && !await has('#save');
     await shot('world');
     await click('#book [data-id="vale"]');
@@ -111,13 +113,14 @@ await runPlaytest(async ({page,seed,fixture,status,calls,idle,shot,check,details
     await click('.avs-world #filter');
     await click('.avs-world [data-flag=goals]');
     check.filter = !await has('#loose .hot');
-    await click('.avs-world #journal');
-    await page.locator('.at-home').waitFor();
-    check.journal = !!await page.locator('.at-port').count();
-    await click('.at-links button:first-child');
+    await click('.avs-world #tree');
+    check.tree = await has('#book .branch');
+    await click('.avs-world #crumbs button[data-id=world]');
     await wait('world');
     await click(close);
     details.warm = await memory();
+    const fetches = () => asset().filter(n=>n==='world-geo.webp').length;
+    const previously = fetches();
     ms.reopen = [];
     for (let i=0;i<10;i++) {
         ms.reopen.push(await sample(open,'world'));
@@ -125,7 +128,7 @@ await runPlaytest(async ({page,seed,fixture,status,calls,idle,shot,check,details
     }
     details.after = await memory();
     details.reuse = (await asset()).filter(n=>n.endsWith('.webp'));
-    check.reuse = details.reuse.filter(n=>n==='world-geo.webp').length === 2;
+    check.reuse = fetches() === previously;
     check.closed = await page.locator('.avs-world').count() === 0;
     check.readOnly = JSON.stringify(before) === JSON.stringify(await status()) && count === calls.length;
     for (const [n,id,selector] of [
@@ -134,10 +137,10 @@ await runPlaytest(async ({page,seed,fixture,status,calls,idle,shot,check,details
         [71,'town.stadt_bild.2','.player'],
         [83,'town.stadt_bild','#loose .player'],
         [11,'town.stadt_bild.4','[data-id="town.stadt_bild.at3"] .player'],
-        [3,'dusk-04','.player'],
+        [3,'dusk-04a','.player'],
     ]) {
         await load(n);
-        await click(open);await wait('world');
+        await click(open);
         await click('.avs-world #locate');await wait(id);
         const s = await status();
         check['reload'+n] = await has(selector) && s.n === n && !s.errors;
@@ -154,7 +157,8 @@ await runPlaytest(async ({page,seed,fixture,status,calls,idle,shot,check,details
         await click(close);
     }
     await fixture('user30',199);await enter();
-    await click(open);await wait('world');
+    await click(open);
+    await click('.avs-world #crumbs button[data-id=world]');await wait('world');
     check.alderwatch = await has('#labels [data-id=vale] .player');
     await click(close);
     await idle();

@@ -75,8 +75,8 @@ async function tour({page,seed,fixture,status,calls,idle,hold,shot,check,details
         const t=performance.now();
         await click('.ap-chart');await locate();await board('vale-09c');
         details.locateMs=Math.round(performance.now()-t);
-        await click('#nearby summary');await shot('start');
-        const neighbor=page.locator('#nearby button:not([data-id^="vale-09"])').first();
+        await shot('start');
+        const neighbor=page.locator('#labels .edge:not([data-id^="vale-09"])').first();
         const key=await neighbor.getAttribute('data-id');await neighbor.click();await board(key);
         details.neighbor=key;
         assert.equal((await status()).revision,start.revision);

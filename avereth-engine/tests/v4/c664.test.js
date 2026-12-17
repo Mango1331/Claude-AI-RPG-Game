@@ -14,6 +14,7 @@ import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 import { foldChat, rec, turnBlock } from '../../src/host.js';
 import { Chat4 } from './harness.js';
 import { toJsonLines } from '../../tools/extract_adapter.mjs';
+import { tradeText } from '../../tools/replay/contract_s3.mjs';
 
 const content = await loadContent();
 const fx = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/v4/live_1007.json'), 'utf8'));
@@ -23,7 +24,7 @@ function live(extra = []) {
     g.chat = fx.messages.slice(0, 47).map((m) => ({ mes: m.mes, is_user: m.user, is_system: !!m.system, extra: m.events ? { avereth: { v: 3, events: structuredClone(m.events) } } : {} }));
     g.chat.findLast((m) => m.extra?.avereth).extra.avereth.events.push(...extra);
     const ask = g.llm;
-    g.llm = async (req) => (req.purpose.startsWith('plan') ? g.plans.shift() ?? null : ask(req));
+    g.llm = async (req) => (req.purpose.startsWith('plan') ? tradeText(g.plans.shift() ?? null, g.state(), g.content) : ask(req)); // Handel Stufe 3: alte Pläne ins Angebotsbuch (contract_s3)
     return g;
 }
 async function say(g, text, ...commands) {
@@ -247,7 +248,7 @@ test('c.6.6.4 compatibility: the c.6.6.3 campaign of 15.10.2026 loads unchanged 
     assert.ok(!s.entities['mon.c1'].looted, 'the old fight is not looted after the fact');
     assert.equal(lootOf(s).length, 0);
     const ask = g.llm;
-    g.llm = async (req) => (req.purpose.startsWith('plan') ? g.plans.shift() ?? null : ask(req));
+    g.llm = async (req) => (req.purpose.startsWith('plan') ? tradeText(g.plans.shift() ?? null, g.state(), g.content) : ask(req)); // Handel Stufe 3: alte Pläne ins Angebotsbuch (contract_s3)
     const r = await say(g, '*i look at the quest board*', { type: 'board.read', rank: null, quote: 'i look at the quest board' });
     assert.ok(outcomeOf(r).actions.length);
     await g.reply('The board hangs where it did.', { expected: {}, deltas: [] });

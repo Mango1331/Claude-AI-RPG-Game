@@ -12,7 +12,7 @@ test('K7 original T27: the refusal names 80 gold needed, 70 gold in his purse, 1
     const { chat, r } = await playerCase(content, 53);
     const out = events(r, 'outcome.recorded')[0].d.outcome;
     const line = out.actions.join('\n');
-    assert.match(line, /NOT BOUGHT/);
+    assert.match(line, /NOT TRADED/); // Handel Stufe 3: Z1 Börse (tradeRefusal)
     assert.match(line, /80 gold needed; he has 70 gold, 10 gold short/);
     // Arch P1C: no coin ladder to explain (A0: "one purse (1 silver = 10 copper, 1 gold = 100 copper)")
     assert.match(line, /Gold is the one coin: nothing needs changing, and changing coin makes up nothing/);

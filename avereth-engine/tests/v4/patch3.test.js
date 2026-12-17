@@ -18,6 +18,7 @@ import { deriveCharacter } from '../../src/derived.js';
 import { currentFacts } from '../../src/knowledge.js';
 import { goldFromWords } from '../../src/economy.js';
 import { Chat4 } from './harness.js';
+import { tradeText } from '../../tools/replay/contract_s3.mjs';
 
 const content = await loadProductContent();
 const fx = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/v4/live_1018_weald.json'), 'utf8'));
@@ -29,7 +30,8 @@ function plannerOn(g) {
     g.purposes = [];
     g.llm = async (req) => {
         g.purposes.push(req.purpose);
-        return req.purpose.startsWith('plan') ? g.plans.shift() ?? null : ask(req);
+        // Handel Stufe 3: ein Plan aus der Zeit vor cmd-2.0 auf das Angebotsbuch des Zustands vor der Nachricht
+        return req.purpose.startsWith('plan') ? tradeText(g.plans.shift() ?? null, foldChat(g.chat.slice(0, -1)).state, content) : ask(req);
     };
     return g;
 }
@@ -305,18 +307,7 @@ test('mechanical facts: Alaric\'s HP and gear are no free facts; a wound at full
     assert.ok(!/claw raked/.test(buildContext(s, content, { input: 'my ribs', lastReply: '' }).text.split('RELEVANT')[1]?.split('\n\n')[0] || ''));
 });
 
-test('amounts in his own words: a pay whose number differs from "20 gold" goes back to the planner\'s repair; the right number passes', () => {
-    const s = foldChat(fx.messages, 18).state;
-    const ctx = withContentSkills(planContext(s, content, buildCatalog(s, content, { c: true })), content);
-    const msg = '*i pay her 20 gold*';
-    // Build .142 (cmd-1.8): the planner names the coin of his act (money); its amount is checked against those words
-    const money = { money: { quote: '20 gold' }, recipient_quote: null };
-    const bad = parsePlan(JSON.stringify({ commands: [{ seq: 1, type: 'pay', to: 'npc.npcfletcher', amount_gold: 200, for: null, quote: 'i pay her 20 gold', ...money }] }), content.commandVocab, ctx, msg);
-    assert.equal(bad.commands, null);
-    assert.match(bad.errors.join('\n'), /amount_gold 200.*"20 gold".*20 gold/);
-    const ok = parsePlan(JSON.stringify({ commands: [{ seq: 1, type: 'pay', to: 'npc.npcfletcher', amount_gold: 20, for: null, quote: 'i pay her 20 gold', ...money }] }), content.commandVocab, ctx, msg);
-    assert.equal(ok.errors.length, 0, ok.errors.join('; '));
-});
+// Handel Stufe 3: Test "amounts in his own words: a pay whose number differs from "20 gold" goes back to the planner's repair; the right number passes" entfernt – der Planner-Check von amount_gold gegen money entfällt mit cmd-2.0; der pay-Handler nimmt gold nur aus seinen Worten (sonst Betragskarte)
 
 test('a gift of coin in words is the words\' amount; words not in the reply prove nothing', async () => {
     const g = await campaign();

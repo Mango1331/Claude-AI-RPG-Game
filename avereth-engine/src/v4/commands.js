@@ -558,6 +558,9 @@ function registrationFee(s, content, c, gold, ctx, emit) {
     // the HUD's registration button (src/action_input.js registrationCommand) is the registration itself
     const asked = !!c.hudClerk || (env(ctx).commands || []).some((x) => x.type === 'guild.register') || s.offers?.[REGISTRATION_OFFER]?.status === 'open';
     if (!asked || !hallOf(s, s.scene.at) || membership(s)) return null;
+    // GPT-P1-02: eine genannte Person nimmt die Gebühr nur als Personal des Schalters (deskStaff); ohne Empfänger ist sie die
+    // der Gilde. Sonst bleibt es eine gewöhnliche Zahlung (Karte), keine Registrierung
+    if (typeof c.to === 'string' && !c.hudClerk && !deskStaff(s, c.to)) return null;
     const fee = feeOf(content);
     if (gold !== null && gold !== fee) return null;
     openRegistration(s, content, emit);

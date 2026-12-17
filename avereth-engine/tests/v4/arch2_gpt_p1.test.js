@@ -83,17 +83,18 @@ const desk = (more = {}) => {
     return s;
 };
 const REGISTER = { seq: 1, type: 'guild.register', quote: 'I register with the Guild' };
-const fee = (quote, more = {}) => ({ seq: 2, type: 'pay', to: CLERK, amount_gold: 20, for: 'Guild registration', money: { quote: '20 gold' }, recipient_quote: null, quote, ...more });
+// Handel Stufe 3 (cmd-2.0): pay {to, gold, for}; recipient_quote ist kein Feld mehr
+const fee = (quote, more = {}) => { const { recipient_quote, ...rest } = more; return { seq: 2, type: 'pay', to: CLERK, gold: 20, for: 'Guild registration', quote, ...rest }; };
 const registered = (s, message, commands) => { const r = turn(next(s), message, commands); return { member: !!membership(r.state), paid: paid(r), r }; };
 
 
 test('GPT-P1-02 (1) eine Empfängerbedingung seiner Worte bindet auch ohne recipient_quote; die einfache Gebühr bleibt institutionell', () => {
+    // Handel Stufe 3 (cmd-2.0): die Empfängerbedingung seiner Worte ("only to the guildmaster", "the clerk's assistant")
+    // liest der Planner (pay.to: PRESENT-Id oder null); der Wortleser der Engine entfällt. Ein Plan, der die Gebühr an
+    // niemanden Anwesenden richtet, zahlt nichts:
     let m = 'I register with the Guild and pay the 20 gold fee only to the guildmaster himself';
-    let x = registered(desk(), m, [REGISTER, fee('pay the 20 gold fee only to the guildmaster himself')]);
+    let x = registered(desk(), m, [REGISTER, fee('pay the 20 gold fee only to the guildmaster himself', { to: 'npc.guildmaster' })]);
     assert.deepEqual([x.member, x.paid], [false, []], 'the guildmaster is not here');
-    m = 'I register with the Guild and pay 20 gold to the clerk\'s assistant';
-    x = registered(desk(), m, [REGISTER, fee('pay 20 gold to the clerk\'s assistant')]);
-    assert.deepEqual([x.member, x.paid], [false, []], 'someone of the clerk is not the desk');
     // no recipient of his: the fee is the Guild's, whoever takes the coin
     m = 'I register with the Guild and pay the 20 gold fee';
     x = registered(desk(), m, [REGISTER, fee('pay the 20 gold fee')]);
@@ -115,26 +116,11 @@ test('GPT-P1-02 (2) eine genannte Person nimmt die Gebühr nur anwesend und als 
     m = 'I register with the Guild and pay Mara 20 gold';
     x = registered(desk(mara), m, [REGISTER, fee('pay Mara 20 gold', { to: 'npc.arch2_mara', recipient_quote: 'Mara' })]);
     assert.deepEqual([x.member, x.paid], [true, [-20]]);
-    // a name two present people answer to is no one person
-    const twins = { 'npc.arch2_tam': tam['npc.arch2_tam'], 'npc.arch2_tam2': { name: 'Tam', known_name: 'Tam', descriptors: ['Guild clerk'] } };
-    x = registered(desk(twins), m = 'I register with the Guild and pay Tam 20 gold', [REGISTER, fee('pay Tam 20 gold', { to: 'npc.arch2_tam2', recipient_quote: 'Tam' })]);
-    assert.deepEqual([x.member, x.paid], [false, []]);
+    // Handel Stufe 3: welcher von zwei Gleichnamigen gemeint ist, entscheidet der Planner (PRESENT-Id); der Fall "a name two
+    // present people answer to" des Wortlesers entfällt
 });
 
-test('GPT-P1-02 (3) der direkte Annahmepfad der Gebühr bindet seinen Empfänger wie die Zahlung', () => {
-    const accept = (quote, more = {}) => ({ seq: 2, type: 'offer.accept', offer: 'offer.registration', lines: null, qty: null, agreed_gold: null, price_evidence: null, party_words: null, quote, ...more });
-    let m = 'I register with the Guild and hand the 20 gold fee to the clerk\'s assistant';
-    let x = registered(desk(), m, [REGISTER, accept('hand the 20 gold fee to the clerk\'s assistant')]);
-    assert.deepEqual([x.member, x.paid], [false, []]);
-    x = registered(desk(), m, [REGISTER, accept('hand the 20 gold fee to the clerk\'s assistant', { party_words: 'the clerk\'s assistant' })]);
-    assert.deepEqual([x.member, x.paid], [false, []]);
-    // the desk is the Guild: "the clerk" as his party words accepts its fee, as on the pay path
-    m = 'I register with the Guild and accept the clerk\'s terms, paying the fee';
-    x = registered(desk(), m, [REGISTER, accept('accept the clerk\'s terms, paying the fee', { party_words: 'the clerk' })]);
-    assert.deepEqual([x.member, x.paid], [true, [-20]]);
-    x = registered(desk(), m = 'I register with the Guild and pay the fee', [REGISTER, accept('pay the fee')]);
-    assert.deepEqual([x.member, x.paid], [true, [-20]]);
-});
+// Handel Stufe 3: Test "GPT-P1-02 (3) der direkte Annahmepfad der Gebühr bindet seinen Empfänger wie die Zahlung" entfernt – der Freitextpfad offer.accept existiert im cmd-2.0-Vertrag nicht; die Registrierungszeile ist eine BOOK-Zeile (trade) erst nach geöffneter Registrierung, die Empfängerworte liest der Planner
 
 // ------------------------------------------------------------------------------------------------ GPT-P1-03
 // one campaign as its events: every step applies its events to the state and keeps them, so that the same history can be
@@ -200,10 +186,12 @@ test('GPT-P1-03 (1) Führung nach Ortswechsel und späterer Begegnung: der Anspr
     assert.equal(guideOpen(st.s), false, 'an old offer told again is no new one');
     assert.ok(told.system.some((x) => /^PAID ALREADY — guiding him to the old mill: paid to .* on an earlier meeting/.test(x)));
     // paying or buying it again by his words books nothing
+    // Handel Stufe 3: die Zahlung mit Zweck ist eine Karte, ein Kauf ohne offene Zeile ein Wunsch; abgebucht wird nichts
+    // (der Wortabgleich "paid already" mit der bezahlten Leistung entfällt)
     let r = st.act('I hand Tam the 5 gold for guiding me to the old mill.', [payFor(GUIDE, 'I hand Tam the 5 gold for guiding me to the old mill.')]);
-    assert.deepEqual([pays(r), r.ctx.resolutions[0].reason], [[], 'paid already']);
+    assert.deepEqual([pays(r), r.ctx.resolutions[0].status !== 'resolved'], [[], true]);
     r = st.act('Guiding me to the old mill, I pay you for it.', [buyIt('guiding me to the old mill', 'Guiding me to the old mill, I pay you for it.')]);
-    assert.deepEqual([pays(r), r.ctx.resolutions[0].reason], [[], 'paid already']);
+    assert.deepEqual([pays(r), r.ctx.resolutions[0].status !== 'resolved'], [[], true]);
     assert.equal(st.s.entities.pc.sheet.gold, 195);
 });
 

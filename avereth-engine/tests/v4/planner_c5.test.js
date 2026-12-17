@@ -19,6 +19,7 @@ import { parsePlan, planContext, withContentSkills, plannerSystem } from '../../
 import { playerTurnV4 } from './adapted/turn.js';
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { applyEvent } from '../../src/state.js';
+import { tradeText } from '../../tools/replay/contract_s3.mjs';
 
 const content = await loadContent();
 const fx = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/v4/live_1004.json'), 'utf8'));
@@ -37,7 +38,8 @@ function live() {
         if (!req.purpose.startsWith('plan')) return ask(req);
         g.planRequest = req;
         const a = g.plans.shift();
-        return a === undefined ? null : typeof a === 'string' ? a : JSON.stringify(a);
+        // Handel Stufe 3: alte Pläne ins Angebotsbuch (contract_s3)
+        return a === undefined ? null : tradeText(typeof a === 'string' ? a : JSON.stringify(a), g.state(), g.content);
     };
     return g;
 }
@@ -309,7 +311,7 @@ test('6. official listings come only from the engine\'s board: the invented ones
 test('the same cause, registration: "go to the Guild and register" opens the fee at the hall he goes to', async () => {
     const g = new Chat4(content);
     const ask = g.llm;
-    g.llm = async (req) => (req.purpose.startsWith('plan') ? JSON.stringify(g.plans.shift()) : ask(req));
+    g.llm = async (req) => (req.purpose.startsWith('plan') ? tradeText(JSON.stringify(g.plans.shift()), g.state(), g.content) : ask(req));
     await g.player('Warrior');
     await g.player(content.classes.get('warrior').skill_pool.slice(0, 2).map((id) => content.skills.get(id).name).join(' and '));
     const hall = 'loc.redmarch.guild_hall';

@@ -66,16 +66,7 @@ const REGISTER = { seq: 1, type: 'guild.register', quote: 'I register with the G
 const fee = (quote, more = {}) => ({ seq: 2, type: 'pay', to: CLERK, amount_gold: 20, for: 'Guild registration', money: { quote: '20 gold' }, recipient_quote: null, quote, ...more });
 const registered = (s, message, commands) => { const r = turn(next(s), message, commands); return { member: !!membership(r.state), paid: paid(r), r }; };
 
-test('GPT-P2-02 (1) "only the senior clerk" bei einem gewöhnlichen Schreiber: Rückfrage, keine Buchung', () => {
-    let m = 'I register with the Guild and only pay the senior clerk 20 gold';
-    let x = registered(desk(), m, [REGISTER, fee('pay the senior clerk 20 gold', { recipient_quote: 'the senior clerk' })]);
-    assert.deepEqual([x.member, x.paid], [false, []], 'until GPT-P2-02 the role pattern took "senior clerk" for the desk');
-    x = registered(desk(), m, [REGISTER, fee('pay the senior clerk 20 gold')]);
-    assert.deepEqual([x.member, x.paid], [false, []], 'also from his own words without recipient_quote');
-    m = 'I register with the Guild and hand the 20 gold to the head registrar himself';
-    x = registered(desk(), m, [REGISTER, fee('hand the 20 gold to the head registrar himself', { recipient_quote: 'the head registrar' })]);
-    assert.deepEqual([x.member, x.paid], [false, []]);
-});
+// Handel Stufe 3: Test "GPT-P2-02 (1) "only the senior clerk" bei einem gewöhnlichen Schreiber: Rückfrage, keine Buchung" entfernt – Wortleser der Empfängerbedingung ("only the senior clerk", "the head registrar himself") entfällt; der Planner nennt die PRESENT-Id
 
 test('GPT-P2-02 (2) die so bezeichnete Person ist da: gebucht; die gewöhnliche Gebühr bleibt unkompliziert', () => {
     const senior = { 'npc.arch3_senior': { name: 'Odile', known_name: null, descriptors: ['senior clerk of the Guild, grey-haired'] } };

@@ -13,6 +13,7 @@ import { rec } from '../../src/host.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 import { Chat4 } from './harness.js';
 import { toJsonLines } from '../../tools/extract_adapter.mjs';
+import { tradeText } from '../../tools/replay/contract_s3.mjs';
 
 // ADAPTED MOCK (Arch-P3/4): an old answer with an arrive delta for the city and "arrived": false for a later leg read as
 // JSON Lines: tools/extract_adapter.mjs writes a halt only for an answer without any arrive, so the halt of that leg (the
@@ -42,7 +43,7 @@ function live() {
     const g = new Chat4(content, { listings: LISTINGS });
     g.chat = fx.messages.slice(0, 5).map((m) => structuredClone(m));
     const ask = g.llm;
-    g.llm = async (req) => (req.purpose.startsWith('plan') ? g.plans.shift() ?? null : ask(req));
+    g.llm = async (req) => (req.purpose.startsWith('plan') ? tradeText(g.plans.shift() ?? null, g.state(), g.content) : ask(req)); // Handel Stufe 3: alte Pläne ins Angebotsbuch (contract_s3)
     return g;
 }
 async function say(g, text, ...commands) {

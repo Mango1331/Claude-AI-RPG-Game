@@ -37,7 +37,7 @@ import { sceneHandle } from './scene_handles.js';
 import { conflictReference, helperRefusal } from './fight_help.js';
 import { helperNow } from '../combat.js';
 // .279 (K1.2): the predicates of a name (.280 W4: one list, knowledge.js NAME_PREDICATE)
-import { engineGrantGroups, engineGrants } from './loot.js';
+import { engineGrantGroups, engineGrants, lootStackOf } from './loot.js';
 import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore, sharedDevelopment, stanceShown, deniesOrRefuses, socialSince, shownBy, REGARD_FACETS, pcNamePart, pcNamesKnown, heldDocument, spokeBeforeLeaving, documentReading, NAME_PREDICATE, writtenAsName, PC_LOOK_FACT } from '../knowledge.js';
 import { perceiveAll, selfIntro, episode, openCommitted, materialise } from '../engine.js';
 import { firewall, pcWound, pcActIn, contractFactNote } from './firewall.js';
@@ -5616,6 +5616,19 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
     }
 
     /** U28-15: a bid that is not recorded is told, to the player (System) and to the next reply (correction), with why. */
+    /**
+     * User28 U28-15 (T68/T69): die offene Verkaufsanfrage seiner HUD-Wahl (tradeRequest, kind sale mit Objekt) beweist,
+     * welchen seiner Stapel ein Gebot meint, das die IDs gleichartiger Stücke des Käufers nennt; nur bei genau einer.
+     */
+    function chosenSale(buyer, o, l, assigned, named) {
+        const stack = lootStackOf(o);
+        if (!stack || !Number.isInteger(l.qty)) return null;
+        const fits = (s.decisions || []).filter((x) => x.kind === 'sale' && x.seller === buyer && x.at === s.scene.at && x.qty === l.qty
+            && typeof x.object === 'string' && !assigned.has(x.id) && !named.has(x.object))
+            .map((x) => ({ decision: x, object: tradeObject(s, content, x.object) }))
+            .filter((x) => x.object?.holder?.entity === 'pc' && (x.object.qty ?? 1) >= l.qty && lootStackOf(x.object) === stack);
+        return fits.length === 1 ? fits[0] : null;
+    }
     function bidRefused(buyer, d, why) {
         const party = entityLabel(s, buyer);
         const line = `BID NOT RECORDED — ${party}${Number.isInteger(d.price_gold) ? ` (${d.price_gold} gold)` : ''}: ${why}. Nothing was sold; Alaric still holds his goods and his coin is unchanged. To sell, ask ${party} again for a bid on exactly what he offers.`;
@@ -5639,8 +5652,16 @@ export function applyWorld(state, content, answer, { legacyMap=false, oldQuest=n
         }
         const lines = [];
         const given = [];
+        const assigned = new Set();
+        const named = new Set((d.lines || []).map((l) => l.object).filter((x) => typeof x === 'string'));
         for (const l of d.lines || []) {
-            const o = typeof l.object === 'string' ? tradeObject(s, content, l.object) : objectRef(l.object);
+            let o = typeof l.object === 'string' ? tradeObject(s, content, l.object) : objectRef(l.object);
+            const chosen = o && o.holder?.entity !== 'pc' ? chosenSale(buyer, o, l, assigned, named) : null;
+            if (chosen) {
+                assigned.add(chosen.decision.id);
+                emit({ t: 'note', d: { kind: 'bid.object.assigned', seq: d.seq ?? 0, buyer, named: o.id, object: chosen.object.id, decision: chosen.decision.id, qty: l.qty } });
+                o = chosen.object;
+            }
             if (!o || o.holder?.entity !== 'pc') {
                 reject(d, 'offer', `a bid is for things Alaric holds (${JSON.stringify(l.object).slice(0, 60)} is not his)`);
                 bidRefused(buyer, d, o ? `${o.name} [${o.id}] is not his${o.holder?.entity ? ` (${entityLabel(s, o.holder.entity)} holds it)` : ''}` : `${JSON.stringify(l.object).slice(0, 60)} is nothing he holds`);

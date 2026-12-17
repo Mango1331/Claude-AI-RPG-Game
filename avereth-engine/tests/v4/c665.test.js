@@ -18,6 +18,8 @@ import { strengthOf, defeatXp } from '../../src/progression.js';
 import { scaleCreature } from '../../src/npcgen.js';
 import { npcDecide } from '../../src/combat.js';
 import { Chat4 } from './harness.js';
+import { tradeText } from '../../tools/replay/contract_s3.mjs';
+import { bookOf } from '../../src/trade_input.js';
 
 const content = await loadContent();
 const fx = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/v4/live_1016.json'), 'utf8'));
@@ -29,7 +31,7 @@ function live(n) {
     const g = new Chat4(content);
     g.chat = fx.messages.slice(0, n).map((m) => structuredClone(m));
     const ask = g.llm;
-    g.llm = async (req) => (req.purpose.startsWith('plan') ? g.plans.shift() ?? null : ask(req));
+    g.llm = async (req) => (req.purpose.startsWith('plan') ? tradeText(g.plans.shift() ?? null, g.state(), g.content) : ask(req)); // Handel Stufe 3: alte Pläne ins Angebotsbuch (contract_s3)
     return g;
 }
 async function say(g, text, ...commands) {
@@ -140,8 +142,10 @@ test('c.6.6.5 trade 7: an offer stored the wrong way round (the c.6.6.4 extracto
     await g.reply(fx.messages[90].mes, { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: KEEPER, lines: [{ what: 'F-Rank mudwyrm parts: 2 skins, 2 fangs, 2 venom sacs, 3 scale plates — the lot', kind: 'goods', service: null, qty: 1, said: '80 gold for the lot', price_gold: 80 }] }] });
     const offer = Object.values(g.state().offers).find((o) => o.status === 'open' && o.seller === KEEPER);
     assert.ok(!offer.bid);
-    await say(g, SELL, { type: 'offer.accept', offer: offer.id, lines: ['l1'], qty: null, quote: 'i accept and sell all parts to her' });
-    assert.equal(coin(g), 417, 'the live words sell, never buy');
+    // Handel Stufe 3 (cmd-2.0): der Planer trägt die Richtung der Worte in side; ihre Verkaufszeile nimmt keinen Verkauf an (Z1 side)
+    const row = bookOf(g.state(), content).find((r) => r.offer === offer.id);
+    await say(g, SELL, { type: 'trade', line: row.ref, with: KEEPER, what: 'all parts', side: 'sell', qty: null, alt: [], limit: null, quote: 'i accept and sell all parts to her' });
+    assert.equal(coin(g), 337, 'the live words sell, never buy');
     assert.ok(!Object.values(g.state().objects).some((o) => o.source?.how === 'bought'));
     // an offer that names none of his things: no purchase, a question
     const h = live(89);
@@ -149,11 +153,12 @@ test('c.6.6.5 trade 7: an offer stored the wrong way round (the c.6.6.4 extracto
     await h.reply('"Salted eel skins, three for 10 gold."', { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: KEEPER, lines: [{ what: 'salted eel skins', kind: 'goods', service: null, qty: 3, said: 'three for 10 gold', price_gold: 10 }] }] });
     const eel = Object.values(h.state().offers).find((o) => o.status === 'open' && o.seller === KEEPER);
     h.chat.push({ mes: 'I accept and sell them to her', is_user: true, is_system: false, extra: {} });
-    h.plans = [JSON.stringify({ commands: [{ seq: 1, type: 'offer.accept', offer: eel.id, lines: null, qty: null, quote: 'I accept and sell them to her' }] })];
+    const eelRow = bookOf(h.state(), content).find((r) => r.offer === eel.id);
+    h.plans = [JSON.stringify({ commands: [{ seq: 1, type: 'trade', line: eelRow.ref, with: KEEPER, what: 'salted eel skins', side: 'sell', qty: null, alt: [], limit: null, quote: 'I accept and sell them to her' }] })];
     const r = await prepareGenerationAsync(h.chat, content, { type: 'normal', settings: { planner: true }, llm: h.llm });
-    assert.equal(r.action, 'panels');
-    assert.match(r.panels[0], /CLARIFY/);
+    assert.notEqual(r.action, 'panels', 'Stufe 3: die Gegenrichtung wird abgelehnt, keine Rückfrage');
     assert.equal(coin(h), 337);
+    assert.ok(!Object.values(h.state().objects).some((o) => o.source?.how === 'bought'));
 });
 
 test('c.6.6.5 trade 8-9: a gift stays a give, showing is none; buying from an offer still pays; "here to deliver" and the hand-over are as in c.6.6.4', async () => {

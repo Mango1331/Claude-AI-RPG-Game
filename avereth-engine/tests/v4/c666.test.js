@@ -18,6 +18,7 @@ import { scaleCreature } from '../../src/npcgen.js';
 import { addCombatant, attackAction } from '../../src/combat.js';
 import { Dice } from '../../src/rng.js';
 import { Chat4 } from './harness.js';
+import { tradeText } from '../../tools/replay/contract_s3.mjs';
 
 const content = await loadContent();
 const fx = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/v4/live_1018.json'), 'utf8'));
@@ -43,7 +44,7 @@ function live(n) {
     const g = new Chat4(content);
     g.chat = fx.messages.slice(0, n).map((m) => structuredClone(m));
     const ask = g.llm;
-    g.llm = async (req) => (req.purpose.startsWith('plan') ? g.plans.shift() ?? null : ask(req));
+    g.llm = async (req) => (req.purpose.startsWith('plan') ? tradeText(g.plans.shift() ?? null, g.state(), g.content) : ask(req)); // Handel Stufe 3: alte Pläne ins Angebotsbuch (contract_s3)
     return g;
 }
 async function say(g, text, ...commands) {

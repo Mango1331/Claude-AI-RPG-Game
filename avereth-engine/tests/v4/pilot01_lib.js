@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { foldChat, rec } from '../../src/host.js';
+import { hasTradeContract, tradeText } from '../../tools/replay/contract_s3.mjs';
 import { processReplyAny, runExtraction, prepareGenerationAsync } from '../../src/v4/runtime.js';
 // ADAPTED (Arch-P3, area model): the pilot recording's hunts predate areas (no migration of old saves); exactly they are excepted
 import { validateRecorded as validateState } from '../helpers/area_model.js';
@@ -40,7 +41,10 @@ export async function replyCase(content, i, { answer = null, chat = null } = {})
 export async function playerCase(content, i, { answers = null, chat = null } = {}) {
     const c = chat || upTo(i);
     const queue = [...(answers || pilot[i].extra.avereth.plan?.raw || [])];
-    const res = await prepareGenerationAsync(c, content, { type: 'normal', settings: {}, llm: async () => (queue.length ? queue.shift() : '{}') });
+    // Handel Stufe 3: ein Plan aus der Zeit vor cmd-2.0 auf das Angebotsbuch des Zustands vor der Nachricht (contract_s3.mjs)
+    const before = hasTradeContract(content.commandVocab) ? foldChat(c.slice(0, i)).state : null;
+    const llm = async (req) => { const t = queue.length ? queue.shift() : '{}'; return before && /^(?:plan|interpret)/.test(req?.purpose || '') ? tradeText(t, before, content) : t; };
+    const res = await prepareGenerationAsync(c, content, { type: 'normal', settings: {}, llm });
     return { chat: c, r: rec(c[i]), res };
 }
 /**

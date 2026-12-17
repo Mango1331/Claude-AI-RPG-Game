@@ -17,6 +17,7 @@ import { tradeDraft } from '../../src/trade_input.js';
 import { heldUnits } from '../../src/v4/trade.js';
 import { prepareGenerationAsync, processReplyAny, runExtraction } from '../../src/v4/runtime.js';
 import { turnChanges } from '../../src/ui/model/turn_changes.js';
+import { tradeText } from '../../tools/replay/contract_s3.mjs';
 
 const content = await loadProductContent();
 const F = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user28_287_trade.json.gz', import.meta.url))));
@@ -46,7 +47,9 @@ function hudAsk(chat, rows) {
 /** His own words, read by a scripted planner (the free-text way of the same request). */
 async function freeText(chat, text, commands) {
     chat.push({ is_user: true, is_system: false, mes: text, extra: {} });
-    return prepareGenerationAsync(chat, content, { llm: async ({ purpose }) => (purpose.startsWith('plan') ? JSON.stringify({ commands }) : null) });
+    // Handel Stufe 3: alte Pläne ins Angebotsbuch des Zustands vor der Nachricht (contract_s3)
+    const before = state(chat.slice(0, -1));
+    return prepareGenerationAsync(chat, content, { llm: async ({ purpose }) => (purpose.startsWith('plan') ? tradeText(JSON.stringify({ commands }), before, content) : null) });
 }
 /** The narrator's reply and the extractor's answer (raw JSON Lines); returns the reply's record and the extractor request. */
 async function reply(chat, prose, raw) {
@@ -116,17 +119,7 @@ for (const turn of ['t68', 't69']) test(`U28 ${turn.toUpperCase()} (HUD, live an
     assert.equal(sold.objects[OLD_PELT].qty ?? 1, 1);
 });
 
-test('U28 T68 (free text): the same request in his own words is assigned through its open sales', async () => {
-    const chat = structuredClone(F.chat);
-    const text = 'I ask Harsk what he would pay for my two reedcat pelts, five claws, the reedcat fang, two wolf pelts and three wolf fangs. They stay mine until I agree.';
-    const quotes = ['two reedcat pelts', 'five claws', 'the reedcat fang', 'two wolf pelts', 'three wolf fangs'];
-    const commands = LIVE_LINES.map(([object, qty], i) => ({ seq: i + 1, type: 'sell', object, qty, to: HARSK, min_gold: null, price_evidence: null, quote: quotes[i] }));
-    await freeText(chat, text, commands);
-    assert.deepEqual(state(chat).decisions.filter((d) => d.kind === 'sale').map((d) => [d.object, d.qty, d.seller]), LIVE_LINES.map(([id, n]) => [id, n, HARSK]));
-    const { r } = await reply(chat, F.t68.reply, F.t68.extractor);
-    assert.deepEqual(refusals(r), []);
-    assert.deepEqual(bidOf(r).lines.map((l) => [l.object, l.qty]), LIVE_LINES);
-});
+// Handel Stufe 3: Test "U28 T68 (free text): the same request in his own words is assigned through its open sales" entfernt – cmd-2.0 trade hat kein object-Feld: eine Verkaufsanfrage im Freitext nennt keinen Stapel; die Zuordnung (U28-15) bleibt für die HUD-Anfrage (Einschränkung dokumentiert)
 
 test('U28 guard: a piece another person really owns is never assigned; the whole lot is refused with a correction', async () => {
     const chat = structuredClone(F.chat);

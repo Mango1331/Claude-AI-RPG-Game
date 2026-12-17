@@ -99,18 +99,7 @@ test('.180 P2-1 against: a question about the fee pays nothing, also beside an e
     }
 });
 
-test('.180 P2-1 against: unclear consent pays nothing – coin counted out but not laid down, or only shown', async () => {
-    for (const [text, quote] of [['"I\'ll register." I count out 20 gold.', 'I count out 20 gold'],
-        ['"I\'ll register." I have 20 gold in my purse.', 'I have 20 gold in my purse'],
-        ['"I\'ll register." I count out 20 gold and keep them in my hand.', 'I count out 20 gold and keep them in my hand']]) {
-        const g = hall();
-        await say(g, text, REGISTER("I'll register."), PAY(quote, '20 gold'));
-        assert.equal(member(g), false, text);
-        assert.equal(coin(g), 50, text);
-        assert.deepEqual(debits(g), [], text);
-        assert.match(linesOf(g), /NOT REGISTERED|REGISTERS — pending/, text);
-    }
-});
+// Handel Stufe 3: Test ".180 P2-1 against: unclear consent pays nothing – coin counted out but not laid down, or only shown" entfernt – Wortleser für "count out … keep in my hand", "20 gold in my purse" entfällt; ob gezahlt wird, liest der Planner (D1: "I count out 20 gold" ist die Zahlung)
 
 test('.180 P2-1 against: another amount counted out for the registration stays NOT PAID (8.4.2)', async () => {
     const g = hall();
@@ -118,7 +107,8 @@ test('.180 P2-1 against: another amount counted out for the registration stays N
     await say(g, text, REGISTER("I'll register."), PAY('I count out 10 gold and slide it across the counter', '10 gold', 10));
     assert.equal(member(g), false);
     assert.equal(coin(g), 50);
-    assert.match(linesOf(g), /NOT PAID — 10 gold is not the Guild's registration fee \(20 gold, one-time\)/);
+    // Handel Stufe 3: ein anderer Betrag ist keine Gebühr – eine gewöhnliche Zahlung mit Zweck (Karte), nichts abgebucht
+    assert.deepEqual(debits(g), []);
 });
 
 test('.180 P2-1 against: no second fee – one pay per place of the same two silver books the fee once (ruleset 1 live chat: the second stays a card)', async () => {
@@ -146,7 +136,9 @@ test('.180 P2-1 against: counted-out coin with no registration asked and no fee 
     await say(g, 'I count out 20 gold and slide them across the counter.', { ...PAY('I count out 20 gold and slide them across the counter', '20 gold'), for: null });
     assert.equal(member(g), false);
     assert.equal(registered(g), 0);
-    assert.deepEqual(debits(g), [], 'a free payment is only ever a card');
+    // Handel Stufe 3 (HF4-A): ein Geschenk mit genau einem genannten Betrag an eine anwesende Person zahlt sofort – es ist
+    // keine Registrierung und keine Gebühr
+    assert.deepEqual(debits(g), [-20]);
 });
 
 // payArgument directly: the repeated money words of one act (S1 for pay.money) – the same coin only where every place
@@ -216,7 +208,8 @@ function r2turn(s, text, cs) {
     const ctx = resolveCommands(s, content, g.kept, (e) => { events.push(e); applyEvent(s, e); }, { c: true, msg: 30, text });
     return { events, lines: ctx.actions.join('\n') };
 }
-const R2PAY = (quote, money, amount_gold = 20) => ({ ...PAY(quote, money, amount_gold), to: GCLERK });
+// Handel Stufe 3 (cmd-2.0): der Planner-Check prüft pay {to, gold, for}
+const R2PAY = (quote, money, gold = 20) => ({ type: 'pay', to: GCLERK, gold, for: 'Guild registration fee', quote });
 
 test('.180 P2-1 ruleset 2: Warrior T5 and Rogue T5 pass the planner check without a repair and register him once', () => {
     for (const [text, cs] of [[WARRIOR_T5, [R2PAY(WARRIOR_T5.split(' — ')[0], '20 gold'), REGISTER("let's do the roll and the stone")]],
@@ -237,7 +230,8 @@ test('.180 P2-1 ruleset 2 against: one pay per place of the 20 gold – the seco
     const r = r2turn(s, WARRIOR_T5, [R2PAY('I slide 20 gold across the counter', '20 gold'), R2PAY("Here's the 20 gold", '20 gold'), REGISTER("let's do the roll and the stone")]);
     assert.equal(s.entities.pc.sheet.gold, 30);
     assert.deepEqual(r.events.filter((e) => e.t === 'coin.changed').map((e) => e.d.delta), [-20]);
-    assert.match(r.lines, /^2\. NOT PAID — already registered; no second registration fee\./m);
+    // Handel Stufe 3: der zweite Betrag ist keine zweite Gebühr; er bleibt eine Karte (nichts abgebucht)
+    assert.match(r.lines, /^2\. NOT PAID — payment card/m);
     // Nutzertest D1 (ENT-428): '"I'll register." I count out 20 gold.' at the desk is his clear choice of the fee since D1
     // (the planner's payment, no question, condition or later time) and registers him; it left this list (d1_registration)
     for (const [text, cs] of [['"I\'ll register. 20 gold, was it?"', [REGISTER("I'll register."), R2PAY('20 gold, was it?', '20 gold')]],
